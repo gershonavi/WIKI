@@ -777,7 +777,7 @@ Additive number theory:
 - [x] Leonardo number
 - [x] Löschian number
 - [x] Lucky numbers of Euler
-- [ ] Magic constant
+- [x] Magic constant
 - [x] Nonhypotenuse number
 - [x] Odious number
 - [x] Perrin number
