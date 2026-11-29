@@ -768,7 +768,7 @@ Additive number theory:
 - [x] Hofstadter sequence
 - [x] Hyperfactorial
 - [x] Integer complexity
-- [ ] Interprime
+- [x] Interprime
 - [x] Jacobsthal number
 - [x] Jordan–Pólya number
 - [ ] K-regular sequence
