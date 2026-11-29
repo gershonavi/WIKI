@@ -733,7 +733,7 @@ Additive number theory:
 - [x] Plane partition
 - [x] Solid partition
 - [x] Triangle of partition numbers
-- [ ] Alcuin's sequence
+- [x] Alcuin's sequence
 - [ ] Alternating factorial
 - [ ] Arithmetico-geometric sequence
 - [ ] Automatic sequence
