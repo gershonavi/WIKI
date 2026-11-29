@@ -54,7 +54,7 @@
 * '''(ונדיבר)''' תחת ההנחות האלה, אם בנוסף <math>p \gt 3</math>, אז <math>x^p\equiv x</math>, <math>y^p\equiv y</math> ו-<math>z^p\equiv z \pmod{p^3}</math>.
 
 === חזקות מודולו רוב הראשוניים ===
-בעזרת חוק אייזנשטיין אפשר להוכיח את המשפט הבא (של טרוסט, אנקני ורוג'רס):{{הערה|1=K. Ireland, M. Rosen, ch. 14.6, Thm. 4. זה חלק ממשפט כללי יותר: נניח ש-<math>x^n\equiv a\pmod{p}</math> פתירה לכל הראשוניים <math>p</math> פרט למספר סופי. אז אם <math>8\nmid n</math>, <math>a=b^n</math>; ואם <math>8\mid n</math>, <math>a=b^n</math> או <math>a=2^{n/2}b^n</math>.|כיווון=שמאל}} נניח ש-<math>a\in\mathbb{Z}</math> ו-<math>l\nmid a</math>, כאשר <math>l</math> ראשוני אי-זוגי. אם <math>x^l\equiv a \pmod{p}</math> פתירה לכל הראשוניים <math>p</math> פרט למספר סופי, אז <math>a=b^l</math> עבור מספר שלם <math>b</math>. (התנאי <math>8 \nmid n</math> בהכללה הכרחי: <math>16 = 2^{8/2}</math> הוא חזקה שמינית מודולו כל ראשוני אי-זוגי, אף על פי שאינו חזקה שמינית של מספר שלם.)
+בעזרת חוק אייזנשטיין אפשר להוכיח את המשפט הבא (של טרוסט, אנקני ורוג'רס):{{הערה|1=K. Ireland, M. Rosen, ch. 14.6, Thm. 4. זה חלק ממשפט כללי יותר: נניח ש-<math>x^n\equiv a\pmod{p}</math> פתירה לכל הראשוניים <math>p</math> פרט למספר סופי. אז אם <math>8\nmid n</math>, <math>a=b^n</math>; ואם <math>8\mid n</math>, <math>a=b^n</math> או <math>a=2^{n/2}b^n</math>.|כיווון=שמאל}} נניח ש-<math>a\in\mathbb{Z}</math> ו-<math>l\nmid a</math>, כאשר <math>l</math> ראשוני אי-זוגי. אם <math>x^l\equiv a \pmod{p}</math> פתירה לכל הראשוניים <math>p</math> פרט למספר סופי, אז <math>a=b^l</math> עבור מספר שלם <math>b</math>. (התנאי <math>8 \nmid n</math> בהכללה הכרחי: <math>16 = 2^{8/2}</math> הוא [[חזקה שמינית]] מודולו כל ראשוני אי-זוגי, אף על פי שאינו חזקה שמינית של מספר שלם.)
 
 == ראו גם ==
 * [[הדדיות ממעלה רביעית]]

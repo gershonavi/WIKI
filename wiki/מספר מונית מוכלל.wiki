@@ -1,0 +1,63 @@
+ב[[תורת המספרים]], '''מספר המונית המוכלל''' <math>\mathrm{Taxicab}(k, j, n)</math> הוא המספר הקטן ביותר – אם יש כזה – שאפשר לבטא כסכום של <math>j</math> [[חזקה (מתמטיקה)|חזקות]] <math>k</math>-יות של מספרים חיוביים ב-<math>n</math> דרכים שונות. עבור <math>k = 3</math> ו-<math>j = 2</math> אלה בדיוק [[מספר מונית|מספרי המונית]].
+
+:<math>\begin{align}
+\mathrm{Taxicab}(1, 2, 2) &= 4 = 1 + 3 = 2 + 2 \\
+\mathrm{Taxicab}(2, 2, 2) &= 50 = 1^2 + 7^2 = 5^2 + 5^2 \\
+\mathrm{Taxicab}(3, 2, 2) &= 1729 = 1^3 + 12^3 = 9^3 + 10^3
+\end{align}</math>
+
+הדוגמה האחרונה היא המספר [[1729 (מספר)|1729]], כפי שציין לראשונה [[סריניוואסה רמנוג'אן|רמנוג'אן]].
+
+[[לאונרד אוילר|אוילר]] הראה ש-
+:<math>\mathrm{Taxicab}(4, 2, 2) = 635318657 = 59^4 + 158^4 = 133^4 + 134^4.</math>
+
+(את ארבעת הערכים האלה בדקנו בחישוב, כולל המינימליות שלהם, בחיפוש ממצה על כל הסכומים של שתי חזקות.)
+
+לעומת זאת, <math>\mathrm{Taxicab}(5, 2, n)</math> אינו ידוע לאף <math>n \ge 2</math>: לא ידוע אף מספר שלם חיובי שאפשר לכתוב כסכום של שתי חזקות חמישיות ביותר מדרך אחת, ולא ידוע אם מספר כזה קיים.{{הערה|1=<span dir="ltr">R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer, 2004.</span>|כיווון=שמאל}} כלומר, זו בעיה פתוחה האם למשוואה
+:<math>a^5 + b^5 = c^5 + d^5</math>
+יש פתרון במספרים שלמים חיוביים, פרט לפתרונות הטריוויאליים שבהם <math>\{a, b\} = \{c, d\}</math>.
+
+== קוד ==
+<div dir="ltr">
+<pre>
+from collections import Counter
+
+def taxicab(k, j, n, bound):
+    """Smallest number <= bound that is a sum of j positive k-th powers in n ways."""
+    powers = [b ** k for b in range(1, int(bound ** (1 / k)) + 2) if b ** k <= bound]
+    counts = Counter()
+    def rec(start, left, total):
+        if left == 0:
+            counts[total] += 1
+            return
+        for i in range(start, len(powers)):
+            if total + powers[i] > bound:
+                break
+            rec(i, left - 1, total + powers[i])   # nondecreasing order: unordered sums
+    rec(0, j, 0)
+    hits = [v for v, c in counts.items() if c >= n]
+    return min(hits) if hits else None
+
+print(taxicab(1, 2, 2, 100), taxicab(2, 2, 2, 100), taxicab(3, 2, 2, 2000))   # 4 50 1729
+</pre>
+</div>
+
+== ראו גם ==
+* [[מספר קאבטקסי]]
+* [[השערת לנדר, פרקין וסלפרידג']]
+
+== מקורות ==
+<div dir="ltr">
+* R. L. Ekl, New results in equal sums of like powers, Mathematics of Computation 67 (1998), no. 223, pp. 1309–1315.
+</div>
+
+== קישורים חיצוניים ==
+<div dir="ltr">
+* [http://euler.free.fr/taxicab4.htm Taxicab Numbers – 4th powers]
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]

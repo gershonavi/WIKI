@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (616)
+## ערכים (618)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -225,6 +225,7 @@
 * [השערת אוילר על סכומי חזקות](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%90%D7%95%D7%99%D7%9C%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%9B%D7%95%D7%9E%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA.md) – Euler's sum of powers conjecture
 * [השערת חורמחטיח](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%97%D7%95%D7%A8%D7%9E%D7%97%D7%98%D7%99%D7%97.md) – Goormaghtigh conjecture
 * [השערת לנדר, פרקין וסלפרידג'](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%9C%D7%A0%D7%93%D7%A8%2C%20%D7%A4%D7%A8%D7%A7%D7%99%D7%9F%20%D7%95%D7%A1%D7%9C%D7%A4%D7%A8%D7%99%D7%93%D7%92%27.md) – Lander, Parkin, and Selfridge conjecture
+* [מספר מונית מוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%95%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%9B%D7%9C%D7%9C.md)
 * [מספר מרקוב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A7%D7%95%D7%91.md) – Markov number
 * [מספר קאבטקסי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%90%D7%91%D7%98%D7%A7%D7%A1%D7%99.md) – Cabtaxi number
 * [משוואת ארדש–מוזר](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%9E%D7%95%D7%96%D7%A8.md) – Erdős–Moser equation
@@ -293,6 +294,7 @@
 * [חזקה מושלמת](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%9E%D7%95%D7%A9%D7%9C%D7%9E%D7%AA.md) – Perfect power
 * [חזקה רביעית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A8%D7%91%D7%99%D7%A2%D7%99%D7%AA.md) – Fourth power
 * [חזקה שלישית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%9C%D7%99%D7%A9%D7%99%D7%AA.md) – Cube (algebra)
+* [חזקה שמינית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%9E%D7%99%D7%A0%D7%99%D7%AA.md) – Eighth power
 * [לא-טוטיינט](pages/%D7%9C%D7%90-%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Nontotient
 * [מנת וילסון](pages/%D7%9E%D7%A0%D7%AA%20%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md) – Wilson quotient
 * [מספר אולם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%9C%D7%9D.md) – Ulam number

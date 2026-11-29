@@ -481,7 +481,7 @@ Additive number theory:
 - [x] Ducci sequence
 - [x] Durfee square
 - [ ] Eichler order
-- [ ] Eighth power
+- [x] Eighth power
 - [ ] Eisenstein–Kronecker number
 - [ ] Elkies trinomial curves
 - [x] Erdős arcsine law
