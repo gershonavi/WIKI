@@ -521,7 +521,7 @@ Additive number theory:
 - [ ] Kubilius model
 - [ ] Local analysis
 - [ ] Lone divider
-- [ ] Magic square of squares
+- [x] Magic square of squares
 - [ ] Minimal polynomial of 2cos(2pi/n)
 - [ ] Mirimanoff's congruence
 - [ ] Multipartition
