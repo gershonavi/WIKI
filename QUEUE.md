@@ -690,7 +690,7 @@ Additive number theory:
 - [x] Continuant (mathematics)
 - [ ] Convergence problem
 - [x] Engel expansion
-- [ ] Gaussian brackets
+- [x] Gaussian brackets
 - [x] Khinchin's constant
 - [x] Lévy's constant
 - [ ] Markov constant
