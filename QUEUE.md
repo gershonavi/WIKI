@@ -536,7 +536,7 @@ Additive number theory:
 - [ ] P-adic distribution
 - [ ] P-adic gamma function
 - [ ] P-adic Teichmüller theory
-- [ ] Paley graph
+- [x] Paley graph
 - [x] Persistence of a number
 - [ ] Poussin proof
 - [ ] Prime geodesic

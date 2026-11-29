@@ -1,0 +1,134 @@
+ב[[מתמטיקה]], '''גרפי פיילי''' (באנגלית: '''Paley graphs''') הם [[גרף (תורת הגרפים)|גרפים לא מכוונים]] שנבנים מאיברי [[שדה סופי]] מתאים: מחברים בקשת כל זוג איברים שההפרש ביניהם הוא [[שארית ריבועית]]. גרפי פיילי יוצרים משפחה אינסופית של "גרפי ועידה" (conference graphs), שמהם מתקבלת משפחה אינסופית של מטריצות ועידה סימטריות. הם מאפשרים להפעיל כלים מ[[תורת הגרפים]] על תורת המספרים של שאריות ריבועיות, ויש להם תכונות מעניינות שהופכות אותם לשימושיים בתורת הגרפים באופן כללי.
+
+גרפי פיילי קרויים על שם ריימונד פיילי. הם קשורים קשר הדוק לבנייה של פיילי למטריצות הדמרד משאריות ריבועיות.{{הערה|1=<span dir="ltr">R. E. A. C. Paley, On orthogonal matrices, J. Math. Phys. 12 (1933), 311–320.</span>|כיווון=שמאל}} כגרפים הם הוצגו באופן בלתי תלוי על ידי הורסט זקס (1962) ועל ידי [[פאול ארדש]] ו[[אלפרד רניי]] (1963). זקס התעניין בהם בגלל תכונת ההשלמה העצמית שלהם,{{הערה|1=<span dir="ltr">H. Sachs, Über selbstkomplementäre Graphen, Publicationes Mathematicae Debrecen 9 (1962), 270–288.</span>|כיווון=שמאל}} וארדש ורניי חקרו את הסימטריות שלהם.{{הערה|1=<span dir="ltr">P. Erdős, A. Rényi, Asymmetric graphs, Acta Mathematica Academiae Scientiarum Hungaricae 14 (1963), 295–315.</span>|כיווון=שמאל}}
+
+'''גרפי פיילי מכוונים''' הם המקבילים המכוונים של גרפי פיילי, ומהם מתקבלות מטריצות ועידה אנטי-סימטריות. גרהם וספנסר הציגו אותם ב-1971 (באופן בלתי תלוי בזקס, בארדש וברניי) כדרך לבנות טורנירים בעלי תכונה שקודם לכן הייתה ידועה רק לטורנירים מקריים: בגרף פיילי מכוון, כל תת-קבוצה קטנה של קודקודים "נשלטת" על ידי קודקוד אחר.{{הערה|1=<span dir="ltr">R. L. Graham, J. H. Spencer, A constructive solution to a tournament problem, Canadian Mathematical Bulletin 14 (1971), 45–48.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>q</math> [[חזקה של ראשוני]] כך ש-<math>q \equiv 1 \pmod 4</math>. כלומר, <math>q</math> הוא חזקה כלשהי של ראשוני השקול ל-1 מודולו 4 (ראשוני פיתגורי), או חזקה זוגית של ראשוני אי-זוגי שאינו פיתגורי. הבחירה הזו מבטיחה שבשדה הסופי היחיד <math>\mathbb{F}_q</math> מסדר <math>q</math> ל-<math>-1</math> יש שורש ריבועי.
+
+נגדיר <math>V = \mathbb{F}_q</math> ו-
+:<math>E= \left \{\{a,b\} \,:\, a-b\in (\mathbb{F}_q^{\times})^2 \right \},</math>
+כלומר <math>a</math> ו-<math>b</math> מחוברים אם ההפרש ביניהם הוא ריבוע שונה מאפס. ההגדרה אינה תלויה בסדר של <math>a</math> ו-<math>b</math>: <math>a-b=-(b-a)</math>, ו-<math>-1</math> הוא ריבוע, ולכן <math>a-b</math> ריבוע [[אם ורק אם]] <math>b-a</math> ריבוע. הגרף <math>G = (V, E)</math> הוא '''גרף פיילי מסדר <math>q</math>'''.
+
+סדרת הסדרים של גרפי פיילי מתחילה כך:
+:5, 9, 13, 17, 25, 29, 37, 41, 49, 53, 61, 73, ...
+(ב-OEIS, סדרה A085759, הסדרה מתחילה גם ב-1.)
+
+== דוגמה ==
+עבור <math>q = 13</math>, השדה <math>\mathbb{F}_{13}</math> הוא פשוט חשבון השלמים מודולו 13. המספרים שיש להם שורש ריבועי מודולו 13 הם:
+* <math>\pm1</math> (שורשים <math>\pm1</math> של <math>+1</math>, ו-<math>\pm5</math> של <math>-1</math>, כי <math>5^2=25\equiv -1</math>);
+* <math>\pm3</math> (שורשים <math>\pm4</math> של <math>+3</math>, ו-<math>\pm6</math> של <math>-3</math>);
+* <math>\pm4</math> (שורשים <math>\pm2</math> של <math>+4</math>, ו-<math>\pm3</math> של <math>-4</math>).
+לכן בגרף פיילי יש קודקוד לכל שלם בתחום <math>[0,12]</math>, וכל שלם <math>x</math> מחובר לשישה שכנים: <math>x\pm1</math>, <math>x\pm3</math> ו-<math>x\pm4</math> (מודולו 13).
+
+== תכונות ==
+=== השלמה עצמית ===
+גרפי פיילי '''משלימים לעצמם''': ה[[משלים של גרף|משלים]] של כל גרף פיילי איזומורפי לו. איזומורפיזם אחד הוא ההעתקה ששולחת קודקוד <math>x</math> ל-<math>xk</math>, כאשר <math>k</math> אי-שארית ריבועית כלשהי. אכן, <math>a-b</math> ריבוע אם ורק אם <math>k(a-b)</math> אינו ריבוע.
+
+=== רגולריות חזקה ===
+גרפי פיילי הם גרפים רגולריים חזק (strongly regular) עם הפרמטרים
+:<math>\mathrm{srg} \left (q,\ \tfrac{1}{2}(q-1),\ \tfrac{1}{4}(q-5),\ \tfrac{1}{4}(q-1) \right ).</math>
+כלומר: יש <math>q</math> קודקודים, לכל קודקוד <math>\tfrac{q-1}{2}</math> שכנים, לכל שני קודקודים שכנים יש <math>\tfrac{q-5}{4}</math> שכנים משותפים, ולכל שני קודקודים שאינם שכנים יש <math>\tfrac{q-1}{4}</math> שכנים משותפים. עבור <math>q=13</math> הפרמטרים הם <math>(13,6,2,3)</math>. זה נובע מכך שהגרף טרנזיטיבי על הקשתות ומשלים לעצמו. גרפים רגולריים חזק עם פרמטרים מהצורה הזו (עבור <math>q</math> כלשהו) נקראים '''גרפי ועידה''', ולכן גרפי פיילי הם משפחה אינסופית של גרפי ועידה. מ[[מטריצת שכנות|מטריצת השכנות]] של גרף ועידה אפשר לבנות '''מטריצת ועידה''', ולהפך: מטריצה שמקדמיה <math>\pm1</math>, עם אפסים על האלכסון, שמכפלתה ב[[שחלוף (מתמטיקה)|משוחלפת]] שלה היא כפולה בסקלר של [[מטריצת היחידה]].{{הערה|1=<span dir="ltr">A. E. Brouwer, A. M. Cohen, A. Neumaier, Distance-regular graphs, Springer, 1989, p. 10.</span>|כיווון=שמאל}}
+
+=== ערכים עצמיים ===
+ה[[ערך עצמי|ערכים העצמיים]] של גרף פיילי הם <math>\tfrac{1}{2}(q-1)</math> (בריבוי 1) ו-<math>\tfrac{1}{2} (-1 \pm \sqrt{q})</math> (כל אחד בריבוי <math>\tfrac{1}{2}(q-1)</math>). אפשר לחשב אותם בעזרת [[סכום גאוס ריבועי|סכומי גאוס ריבועיים]] או בעזרת התורה של גרפים רגולריים חזק.{{הערה|1=<span dir="ltr">A. E. Brouwer, W. H. Haemers, Spectra of graphs, Springer, 2012, pp. 114–115.</span>|כיווון=שמאל}} למשל, עבור <math>q=13</math>: 6 בריבוי 1, ו-<math>\tfrac{-1\pm\sqrt{13}}{2}\approx 1.303,\ -2.303</math> כל אחד בריבוי 6. סכום כל הערכים העצמיים הוא <math>6+6\cdot(-1)=0</math>, כמו העקבה של מטריצת השכנות.
+
+=== תכונות נוספות ===
+* אם <math>q</math> ראשוני, המספר האיזופרימטרי <math>i(G)</math> של גרף פיילי מקיים <math>\tfrac{q-\sqrt{q}}{4}\leq i(G) \leq \tfrac{q-1}{4}</math>.{{הערה|1=<span dir="ltr">K. Cramer, M. Krebs, N. Shabazi, A. Shaheen, E. Voskanian, The isoperimetric and Kazhdan constants associated to a Paley graph, Involve 9 (2016), 293–306.</span>|כיווון=שמאל}}
+* אם <math>q</math> ראשוני, גרף פיילי הוא גרף מעגלי (circulant), ויש בו [[מסלול המילטוני|מעגל המילטוני]]: למשל <math>0,1,2,\dots,q-1</math>, כי 1 הוא ריבוע.
+* גרפי פיילי '''מעין-מקריים''': מספר ההופעות של כל גרף בגודל קבוע כתת-גרף של גרף פיילי שווה (בגבול, כש-<math>q</math> גדל) למספר בגרף מקרי, ולקבוצות גדולות של קודקודים יש בערך אותו מספר קשתות כמו ב[[גרף מקרי]].{{הערה|1=<span dir="ltr">F. R. K. Chung, R. L. Graham, R. M. Wilson, Quasi-random graphs, Combinatorica 9 (1989), 345–362.</span>|כיווון=שמאל}}
+* גרף פיילי מסדר 9 הוא גרף "ליניארי מקומית", והוא גרף הצריח של לוח <math>3\times 3</math> (שתי משבצות מחוברות אם הן באותה שורה או באותה עמודה).
+* לגרף פיילי מסדר 13 יש עובי ספר 4 ומספר תור 3.
+* גרף פיילי מסדר 17 הוא הגרף היחיד מהגודל המקסימלי, <math>G</math>, שבו לא <math>G</math> ולא המשלים שלו מכילים [[גרף שלם]] על 4 קודקודים.{{הערה|1=<span dir="ltr">R. J. Evans, J. R. Pulham, J. Sheehan, On the number of complete subgraphs contained in certain graphs, Journal of Combinatorial Theory B 30 (1981), 364–371.</span>|כיווון=שמאל}} מכאן ש[[משפט רמזי|מספר רמזי]] <math>R(4,4)</math> שווה ל-18.
+* גרף פיילי מסדר 101 הוא כיום הגרף הגדול ביותר הידוע <math>G</math> שבו לא <math>G</math> ולא המשלים שלו מכילים גרף שלם על 6 קודקודים.
+* ססקורה ושותפיו (1993) השתמשו בגרפי פיילי כדי להכליל את הבנייה של צרור הורוקס–ממפורד.
+
+== גרפי פיילי מכוונים ==
+יהי <math>q</math> חזקה של ראשוני כך ש-<math>q \equiv 3 \pmod 4</math>. אז בשדה הסופי <math>\mathbb{F}_q</math> אין שורש ריבועי ל-<math>-1</math>. לכן לכל זוג <math>(a,b)</math> של איברים שונים ב-<math>\mathbb{F}_q</math>, בדיוק אחד מבין <math>a - b</math> ו-<math>b - a</math> הוא ריבוע. '''גרף פיילי המכוון''' הוא הגרף המכוון שקבוצת קודקודיו <math>V = \mathbb{F}_q</math> וקבוצת קשתותיו
+:<math>A = \left \{(a,b)\in \mathbb{F}_q\times\mathbb{F}_q \,:\, b-a\in (\mathbb{F}_q^{\times})^2 \right \}.</math>
+גרף פיילי מכוון הוא '''טורניר''', כי כל שני קודקודים שונים מחוברים בקשת בכיוון אחד בלבד. למשל, עבור <math>q=7</math> הריבועים הם 1, 2, 4, ולכן יש קשת מ-<math>a</math> ל-<math>a+1</math>, ל-<math>a+2</math> ול-<math>a+4</math>. מגרף פיילי המכוון מתקבלות מטריצות ועידה אנטי-סימטריות וגאומטריות "דו-מישוריות" (biplanes).
+
+== גנוס ==
+ששת השכנים של כל קודקוד בגרף פיילי מסדר 13 מחוברים במעגל; כלומר, הגרף '''מעגלי מקומית'''. לכן אפשר לשכן את הגרף כטריאנגולציה של [[טורוס]], שבה כל פאה היא משולש וכל משולש בגרף הוא פאה. באופן כללי יותר, אילו היה אפשר לשכן גרף פיילי מסדר <math>q</math> כך שכל פאותיו משולשים, היה אפשר לחשב את הגנוס של המשטח המתקבל בעזרת [[מאפיין אוילר|מאפיין אוילר]]:
+:<math>\tfrac{1}{24}(q^2 - 13q + 24).</math>
+החישוב: יש <math>V=q</math> קודקודים ו-<math>E=\tfrac{q(q-1)}{4}</math> קשתות. אם כל הפאות משולשים, <math>F=\tfrac{2E}{3}</math>, ולכן <math>\chi=V-E+F=q-\tfrac{q(q-1)}{12}</math>, והגנוס הוא <math>\tfrac{2-\chi}{2}=\tfrac{q^2-13q+24}{24}</math>. עבור <math>q=13</math> מתקבל 1, כלומר טורוס.
+
+בויאן מוהר שיער שהגנוס המינימלי של משטח שאפשר לשכן בו גרף פיילי קרוב לחסם הזה כאשר <math>q</math> ריבוע, ושאל האם חסם כזה נכון גם באופן כללי יותר. בפרט, מוהר שיער שאפשר לשכן גרפי פיילי מסדר ריבועי במשטחים מגנוס
+:<math>(q^2 - 13q + 24)\left(\tfrac{1}{24} + o(1)\right),</math>
+כאשר <math>o(1)</math> הוא פונקציה כלשהי של <math>q</math> ששואפת לאפס כש-<math>q</math> שואף לאינסוף.{{הערה|1=<span dir="ltr">B. Mohar, Triangulations and the Hajós conjecture, Electronic Journal of Combinatorics 12 (2005), N15.</span>|כיווון=שמאל}}
+
+וייט (2001) מצא שיכונים של גרפי פיילי מסדר <math>q\equiv 1 \pmod 8</math> שהם סימטריים מאוד ודואליים לעצמם, ומכלילים שיכון טבעי של גרף פיילי מסדר 9 כרשת ריבועית <math>3\times 3</math> על טורוס. אבל הגנוס של השיכונים של וייט גדול בערך פי שלושה מהחסם שמוהר שיער.
+
+== בדיקה בחישוב ==
+התוכנית הבאה בונה גרפי פיילי מסדר ראשוני, ובודקת את הפרמטרים של הרגולריות החזקה, את ההשלמה העצמית, את הערכים העצמיים, את היות גרף פיילי מסדר 13 מעגלי מקומית, ואת היעדר <math>K_4</math> בגרף מסדר 17 ובמשלים שלו.
+<div dir="ltr"><pre>
+from itertools import combinations
+import numpy as np
+
+def paley(q):                       # q prime, q = 1 (mod 4)
+    squares = {x * x % q for x in range(1, q)}
+    return {a: {b for b in range(q) if b != a and (a - b) % q in squares}
+            for a in range(q)}, squares
+
+def srg_params(G):
+    q = len(G)
+    k = {len(G[v]) for v in G}
+    lam = {len(G[a] & G[b]) for a in G for b in G[a]}
+    mu = {len(G[a] & G[b]) for a in G for b in G if b != a and b not in G[a]}
+    return q, k, lam, mu
+
+for q in (5, 13, 17, 29):
+    G, sq = paley(q)
+    print(srg_params(G), ((q - 1) // 2, (q - 5) // 4, (q - 1) // 4))
+
+G, sq = paley(13)
+print(sorted(sq))
+k = next(x for x in range(2, 13) if x not in sq)          # a non-residue
+complement_ok = all(((a * k) % 13 in G[(b * k) % 13]) != (a in G[b])
+                    for a in range(13) for b in range(13) if a != b)
+print("self-complementary via x -> %d x:" % k, complement_ok)
+
+A = np.array([[1 if b in G[a] else 0 for b in range(13)] for a in range(13)])
+print(np.round(sorted(np.linalg.eigvalsh(A)), 3))
+
+def is_cycle(vertices, G):          # neighbourhood forms one cycle
+    vs = set(vertices)
+    if any(len(G[v] & vs) != 2 for v in vs):
+        return False
+    start = next(iter(vs)); prev, cur, n = None, start, 0
+    while True:
+        nxt = next(w for w in G[cur] & vs if w != prev)
+        prev, cur, n = cur, nxt, n + 1
+        if cur == start:
+            return n == len(vs)
+print("locally cyclic:", all(is_cycle(G[v], G) for v in G))
+
+G17, _ = paley(17)
+def has_k4(adj):
+    return any(all(b in adj[a] for a, b in combinations(c, 2))
+               for c in combinations(range(17), 4))
+comp = {a: {b for b in range(17) if b != a and b not in G17[a]} for a in G17}
+print("K4 in P17:", has_k4(G17), " K4 in complement:", has_k4(comp))
+print([(q * q - 13 * q + 24) / 24 for q in (13, 17, 25)])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+(5, {2}, {0}, {1}) (2, 0, 1)
+(13, {6}, {2}, {3}) (6, 2, 3)
+(17, {8}, {3}, {4}) (8, 3, 4)
+(29, {14}, {6}, {7}) (14, 6, 7)
+[1, 3, 4, 9, 10, 12]
+self-complementary via x -> 2 x: True
+[-2.303 -2.303 -2.303 -2.303 -2.303 -2.303  1.303  1.303  1.303  1.303
+  1.303  1.303  6.   ]
+locally cyclic: True
+K4 in P17: False  K4 in complement: False
+[1.0, 3.8333333333333335, 13.5]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:שדות סופיים]]
