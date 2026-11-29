@@ -550,7 +550,7 @@ Additive number theory:
 - [ ] Random Fibonacci sequence
 - [x] Remainder (קיים: חילוק עם שארית)
 - [ ] Residue-class-wise affine group
-- [ ] Ruler function
+- [x] Ruler function
 - [ ] Schnorr group
 - [ ] Schoof–Elkies–Atkin algorithm
 - [ ] Schwartz–Bruhat function
