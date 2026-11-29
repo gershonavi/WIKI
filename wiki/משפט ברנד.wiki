@@ -1,0 +1,62 @@
+ב[[קומבינטוריקה]] אריתמטית, '''משפט ברנד''' (באנגלית: '''Behrend's theorem''') קובע שלתת-קבוצות של המספרים השלמים מ-1 עד <math>n</math>, שבהן אף איבר אינו כפולה של איבר אחר, יש [[צפיפות (תורת המספרים)|צפיפות לוגריתמית]] ששואפת לאפס כש-<math>n</math> גדל. המשפט קרוי על שם פליקס ברנד, שפרסם אותו ב-1935. (אין לבלבל אותו עם הבנייה של ברנד לקבוצות בלי סדרות חשבוניות באורך 3.)
+
+== ניסוח ==
+הצפיפות הלוגריתמית של קבוצת מספרים שלמים מ-1 עד <math>n</math> מוגדרת כך: נותנים לכל מספר שלם <math>i</math> משקל <math>1/i</math>, ומחלקים את המשקל הכולל של הקבוצה בסכום החלקי ה-<math>n</math>-י של [[הסדרה ההרמונית]] (או, באופן שקול מבחינה אסימפטוטית, ב-<math>\log n</math>). המספר שמתקבל הוא 1 או קרוב ל-1 כשהקבוצה כוללת את כל המספרים בתחום, וקטן יותר כשחסרים מספרים רבים, ובמיוחד כשהמספרים החסרים קטנים.{{הערה|name=s13|1=<span dir="ltr">A. Sárközy, On divisibility properties of sequences of integers, in: R. L. Graham, J. Nešetřil (eds.), The mathematics of Paul Erdős, I, 2nd ed., Springer, 2013, pp. 221–232 (see p. 222).</span>|כיווון=שמאל}}
+
+תת-קבוצה של <math>\{1,\dots, n\}</math> נקראת '''פרימיטיבית''' אם אף איבר שלה אינו כפולה של איבר אחר שלה. משפט ברנד קובע שהצפיפות הלוגריתמית של כל קבוצה פרימיטיבית קטנה. ליתר דיוק, היא
+:<math>O\!\left(\frac{1}{\sqrt{\log\log n}}\right).</math>
+עבור סדרות פרימיטיביות אינסופיות הצפיפות המקסימלית האפשרית קטנה עוד יותר, <math>o\left(1/\sqrt{\log\log n}\right)</math>.{{הערה|1=<span dir="ltr">P. Erdős, A. Sárközy, E. Szemerédi, On a theorem of Behrend, Journal of the Australian Mathematical Society 7 (1967), 9–16.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+יש תת-קבוצות פרימיטיביות גדולות של <math>\{1,\dots, n\}</math>, אבל גם להן יש צפיפות לוגריתמית קטנה.
+* בתת-הקבוצה <math>\{\lceil (n+1)/2 \rceil,\dots, n\}</math>, כל שני מספרים קרובים זה לזה עד פי פחות משניים, ולכן אף אחד מהם אינו כפולה של אחר. היא כוללת בערך חצי מהמספרים מ-1 עד <math>n</math>. לפי משפט דילוורת' (עם חלוקה של המספרים לשרשראות מהצורה <math>m, 2m, 4m, \dots</math> עבור <math>m</math> אי-זוגי) זו תת-הקבוצה בגודל המקסימלי מבין כל התת-קבוצות הפרימיטיביות: בכל שרשרת אפשר לבחור לכל היותר איבר אחד, ויש <math>\lceil n/2\rceil</math> שרשראות. אבל מכיוון שכל איבריה גדולים, הצפיפות הלוגריתמית שלה נמוכה, רק <math>O(1/\log n)</math> (בערך <math>\tfrac{\log 2}{\log n}</math>).
+* קבוצה פרימיטיבית אחרת היא קבוצת ה[[מספר ראשוני|מספרים הראשוניים]]. אף שיש פחות ראשוניים ממספר האיברים בדוגמה הקודמת, הצפיפות הלוגריתמית שלה גדולה יותר, <math>O(\log\log n/\log n)</math>, לפי ההתבדרות של סכום ההופכיים של הראשוניים.
+
+לשתי הקבוצות האלה צפיפות לוגריתמית קטנה בהרבה מהחסם במשפט ברנד. ארדש ופיליי פתרו השערה של [[גודפרי הרולד הרדי|הרדי]], והראו שעבור <math>k\approx\log\log n</math>, לקבוצת המספרים שיש להם בדיוק <math>k</math> גורמים ראשוניים (עם ריבוי) יש צפיפות לוגריתמית
+:<math>\frac{1+o(1)}{\sqrt{2\pi\log\log n}},</math>
+שמתאימה בדיוק לצורה של משפט ברנד.{{הערה|1=<span dir="ltr">P. Erdős, On the integers having exactly K prime factors, Annals of Mathematics 49 (1948), 53–66.</span>|כיווון=שמאל}} קבוצה זו פרימיטיבית: אם <math>a\mid b</math> ול-<math>a</math> ול-<math>b</math> יש אותו מספר גורמים ראשוניים עם ריבוי, אז <math>a=b</math>. הדוגמה הזו הטובה ביותר האפשרית, במובן שאין קבוצה פרימיטיבית אחרת שצפיפותה הלוגריתמית היא מאותה צורה עם קבוע מוביל גדול יותר.{{הערה|1=<span dir="ltr">P. Erdős, A. Sárközy, E. Szemerédi, On an extremal problem concerning primitive sequences, Journal of the London Mathematical Society 42 (1967), 484–488.</span>|כיווון=שמאל}}
+
+== היסטוריה ==
+המשפט נקרא על שם פליקס ברנד, שהוכיח אותו ב-1934 ופרסם אותו ב-1935.{{הערה|1=<span dir="ltr">F. Behrend, On sequences of numbers not divisible one by another, Journal of the London Mathematical Society 10 (1935), 42–44.</span>|כיווון=שמאל}} [[פאול ארדש]] הוכיח את אותה תוצאה ב-1934, במסע ברכבת מהונגריה ל[[קיימברידג']], כשנמלט מה[[אנטישמיות]] הגוברת באירופה, אבל כשהגיע גילה שההוכחה של ברנד כבר ידועה.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת עבור <math>n=10^6</math> את הצפיפות הלוגריתמית של חצי הקטע העליון, של הראשוניים ושל המספרים בעלי בדיוק <math>k</math> גורמים ראשוניים, ומשווה ל-<math>1/\sqrt{2\pi\log\log n}</math>. בטווח הזה <math>\log\log n\approx 2.63</math>, ולכן ההתכנסות לאסימפטוטיקה איטית מאוד; עם זאת הצפיפות המקסימלית (עבור <math>k=2</math>) כבר קרובה לערך שבנוסחה.
+<div dir="ltr"><pre>
+from math import log, sqrt, pi
+
+N = 10**6
+H = sum(1 / i for i in range(1, N + 1))
+
+spf = list(range(N + 1))                 # smallest prime factor sieve
+for i in range(2, int(N ** 0.5) + 1):
+    if spf[i] == i:
+        for j in range(i * i, N + 1, i):
+            if spf[j] == j:
+                spf[j] = i
+Omega = [0] * (N + 1)                    # prime factors with multiplicity
+for n in range(2, N + 1):
+    Omega[n] = Omega[n // spf[n]] + 1
+
+upper_half = sum(1 / i for i in range((N + 2) // 2, N + 1)) / H
+print(round(upper_half, 4), round(log(2) / log(N), 4))
+print([(k, round(sum(1 / i for i in range(2, N + 1) if Omega[i] == k) / H, 4))
+       for k in range(1, 7)])
+print(round(1 / sqrt(2 * pi * log(log(N))), 4))
+
+# primitivity of {n : Omega(n) = 3} up to 2000
+S = [n for n in range(2, 2001) if Omega[n] == 3]
+print(any(b % a == 0 for a in S for b in S if b > a))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+0.0482 0.0502
+[(1, 0.2006), (2, 0.2555), (3, 0.208), (4, 0.1307), (5, 0.0707), (6, 0.0351)]
+0.2462
+False
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האנליטית]]

@@ -566,7 +566,7 @@ Additive number theory:
 - [ ] Weyl's inequality (number theory)
 - [ ] Artin–Verdier duality
 - [ ] Ax–Kochen theorem
-- [ ] Behrend's theorem
+- [x] Behrend's theorem
 - [ ] Brauer's theorem on forms
 - [x] Carmichael's theorem
 - [ ] Converse theorem
