@@ -1,0 +1,120 @@
+ב[[תורת החבורות]], '''אלגוריתם צעד תינוק–צעד ענק''' (baby-step giant-step) הוא [[אלגוריתם]] מסוג "היפגשות באמצע" לחישוב ה[[בעיית הלוגריתם הבדיד|לוגריתם הבדיד]] או ה[[סדר (תורת החבורות)|סדר]] של איבר ב[[חבורה אבלית]] [[חבורה סופית|סופית]]. האלגוריתם הוא של [[דניאל שנקס]].{{הערה|שם=shanks|1=<span dir="ltr">D. Shanks, Class number, a theory of factorization and genera, in: Proc. Symp. Pure Math. 20, American Mathematical Society, Providence, R.I., 1971, pp. 415–440.</span>|כיווון=שמאל}} לבעיית הלוגריתם הבדיד חשיבות יסודית ב[[הצפנה אסימטרית|הצפנת מפתח ציבורי]].
+
+רבות ממערכות ההצפנה הנפוצות ביותר מבוססות על ההנחה שחישוב הלוגריתם הבדיד קשה מאוד; ככל שהוא קשה יותר, ההעברה מאובטחת יותר. אחת הדרכים להקשות את בעיית הלוגריתם הבדיד היא לבסס את מערכת ההצפנה על חבורה גדולה יותר.
+
+== הרעיון ==
+האלגוריתם מבוסס על פשרה בין זמן לזיכרון. זהו שינוי פשוט למדי של שיטת הניסוי הנאיבית: ניסוי כל החזקות אחת אחרי השנייה.
+
+בהינתן [[חבורה ציקלית]] <math>G</math> מסדר <math>n</math>, יוצר <math>\alpha</math> של החבורה ואיבר <math>\beta</math> בחבורה, הבעיה היא למצוא מספר שלם <math>x</math> כך ש-
+:<math>\alpha^x = \beta.</math>
+
+האלגוריתם מבוסס על כתיבת <math>x</math> בצורה
+:<math>x = im + j, \qquad m = \left\lceil \sqrt{n} \right\rceil, \qquad 0 \leq i \lt m, \qquad 0 \leq j \lt m.</math>
+(כל <math>0 \le x \lt n \le m^2</math> נכתב כך: <math>i</math> ו-<math>j</math> הם המנה והשארית בחלוקת <math>x</math> ב-<math>m</math>.) לכן
+:<math>\alpha^x = \beta \iff \alpha^{im + j} = \beta \iff \alpha^j = \beta\left(\alpha^{-m}\right)^i.</math>
+האלגוריתם מחשב מראש את <math>\alpha^j</math> לכל <math>0 \le j \lt m</math> – אלה "צעדי התינוק". אחר כך הוא מנסה ערכים של <math>i</math> באגף ימין – "צעדי הענק", שבכל אחד מהם כופלים ב-<math>\alpha^{-m}</math> – ובודק אם התוצאה מופיעה בין הערכים המחושבים מראש.
+
+== האלגוריתם ==
+'''קלט''': חבורה ציקלית <math>G</math> מסדר <math>n</math>, עם יוצר <math>\alpha</math> ואיבר <math>\beta</math>.
+
+'''פלט''': ערך <math>x</math> המקיים <math>\alpha^x = \beta</math>.
+
+# <math>m \leftarrow \lceil \sqrt{n}\, \rceil</math>.
+# לכל <math>j</math> עם <math>0 \le j \lt m</math>:
+## מחשבים את <math>\alpha^j</math> ושומרים את הזוג <math>(j, \alpha^j)</math> בטבלה (ראו הסעיף "בפועל").
+# מחשבים את <math>\alpha^{-m}</math>.
+# <math>\gamma \leftarrow \beta</math>.
+# לכל <math>i</math> עם <math>0 \le i \lt m</math>:
+## בודקים אם <math>\gamma</math> הוא הרכיב השני (<math>\alpha^j</math>) של זוג כלשהו בטבלה.
+## אם כן, מחזירים <math>im + j</math>.
+## אם לא, <math>\gamma \leftarrow \gamma \cdot \alpha^{-m}</math>.
+
+== דוגמה מלאה ==
+נפתור <math>2^x \equiv 37 \pmod{101}</math>. המספר 2 הוא [[איבר פרימיטיבי|שורש פרימיטיבי]] מודולו 101 (ראו [[סדר כפלי]]), ולכן <math>G = (\mathbb Z/101\mathbb Z)^\times</math> ציקלית מסדר <math>n = 100</math> עם יוצר <math>\alpha = 2</math>, ו-<math>m = \lceil\sqrt{100}\,\rceil = 10</math>.
+
+'''צעדי תינוק''' – החזקות <math>2^j \bmod 101</math> עבור <math>0 \le j \lt 10</math>:
+
+{| class="wikitable" style="text-align:center"
+! <math>j</math>
+| 0 || 1 || 2 || 3 || 4 || 5 || 6 || 7 || 8 || 9
+|-
+! <math>2^j \bmod 101</math>
+| 1 || 2 || 4 || 8 || 16 || 32 || 64 || 27 || 54 || 7
+|}
+
+'''צעד הענק''': <math>2^{10} = 1024 = 10\cdot 101 + 14</math>, כלומר <math>\alpha^{m} \equiv 14</math>. ההופכי של 14 מודולו 101 הוא 65 (כי <math>14 \cdot 65 = 910 = 9\cdot 101 + 1</math>), ולכן <math>\alpha^{-m} \equiv 65</math>.
+
+'''צעדי ענק''' – מתחילים מ-<math>\gamma = 37</math> וכופלים כל פעם ב-65:
+
+{| class="wikitable" style="text-align:center"
+! <math>i</math> !! <math>\gamma = 37\cdot 65^i \bmod 101</math> !! בטבלה?
+|-
+| 0 || 37 || לא
+|-
+| 1 || <math>37\cdot 65 = 2405 \equiv 82</math> || לא
+|-
+| 2 || <math>82\cdot 65 = 5330 \equiv 78</math> || לא
+|-
+| 3 || <math>78\cdot 65 = 5070 \equiv 20</math> || לא
+|-
+| 4 || <math>20\cdot 65 = 1300 \equiv 88</math> || לא
+|-
+| 5 || <math>88\cdot 65 = 5720 \equiv 64</math> || כן: <math>64 = 2^6</math>, כלומר <math>j = 6</math>
+|}
+
+לכן <math>x = im + j = 5\cdot 10 + 6 = 56</math>, ואכן <math>2^{56} \equiv 37 \pmod{101}</math> (בדקנו בחישוב). במקום עד 100 ניסיונות נדרשו 10 צעדי תינוק ו-6 צעדי ענק.
+
+== בפועל ==
+הדרך הטובה ביותר להאיץ את האלגוריתם היא להשתמש בשיטת חיפוש יעילה בטבלה, ובמקרה הזה הטובה ביותר היא [[טבלת גיבוב]]. הגיבוב נעשה על הרכיב השני, וכדי לבצע את הבדיקה בלולאה הראשית מגבבים את <math>\gamma</math> ובודקים את הכתובת המתקבלת בזיכרון. מכיוון שבטבלאות גיבוב אפשר לאחזר ולהוסיף איברים בזמן <math>O(1)</math> (זמן קבוע), הדבר אינו מאט את האלגוריתם כולו.
+
+סיבוכיות הזיכרון של האלגוריתם היא <math>O(\sqrt n)</math>, וגם סיבוכיות הזמן היא <math>O(\sqrt n)</math>. זה טוב יותר מזמן הריצה <math>O(n)</math> של החיפוש הנאיבי.
+
+מצותת יכול להשתמש באלגוריתם כדי לגלות את המפתח הפרטי שנוצר ב[[פרוטוקול דיפי-הלמן|החלפת מפתחות דיפי–הלמן]], כשהמודולוס הוא ראשוני לא גדול מדי. אם סדר החבורה, <math>p - 1</math>, מתפרק לגורמים ראשוניים קטנים, [[אלגוריתם פוליג-הלמן]] יעיל יותר בהרבה, והוא פותר את אותה בעיה.{{הערה|1=<span dir="ltr">U. M. Maurer, S. Wolf, The Diffie–Hellman protocol, Designs, Codes and Cryptography 19 (2000), pp. 147–171.</span>|כיווון=שמאל}}{{הערה|1=בערך האנגלי נכתב שאלגוריתם פוליג–הלמן עדיף "אם המודולוס אינו ראשוני". אבל מה שקובע את היתרון של פוליג–הלמן הוא הפירוק של '''סדר החבורה''' (עבור מודולוס ראשוני <math>p</math>, הסדר הוא <math>p - 1</math>, שתמיד פריק), ולא הראשוניות של המודולוס; כך גם מנוסח בערך האנגלי עצמו בסעיף ההערות.|כיווון=שמאל}}
+
+== הערות ==
+* האלגוריתם הוא אלגוריתם גנרי: הוא עובד בכל חבורה ציקלית סופית.
+* אין צורך לדעת מראש את הסדר המדויק של החבורה <math>G</math>. האלגוריתם עובד גם אם <math>n</math> הוא רק חסם עליון על סדר החבורה.
+* בדרך כלל משתמשים באלגוריתם בחבורות שסדרן ראשוני. אם סדר החבורה פריק, אלגוריתם פוליג–הלמן יעיל יותר.
+* האלגוריתם דורש זיכרון <math>O(m)</math>. אפשר להשתמש בפחות זיכרון על ידי בחירת <math>m</math> קטן יותר בצעד הראשון; זה מגדיל את זמן הריצה, שהופך ל-<math>O(n/m)</math>. לחלופין אפשר להשתמש ב[[אלגוריתם רו של פולרד ללוגריתם הבדיד]], שזמן הריצה שלו דומה אבל הוא דורש מעט מאוד זיכרון.
+* אף שהאלגוריתם מיוחס לדניאל שנקס, שפרסם ב-1971 את המאמר שבו הוא מופיע לראשונה, מאמר של נצ'ייב מ-1994 טוען שהוא היה ידוע ל[[אלכסנדר גלפונד]] כבר ב-1962.{{הערה|1=<span dir="ltr">V. I. Nechaev, Complexity of a determinate algorithm for the discrete logarithm, Mathematical Notes 55 (1994), pp. 165–172.</span>|כיווון=שמאל}}
+* יש גרסאות משופרות של האלגוריתם המקורי, למשל עם טבלאות חיפוש מקוצרות ללא התנגשויות,{{הערה|1=<span dir="ltr">P. Chatzigiannis, K. Chalkias, V. Nikolaenko, Homomorphic decryption in blockchains via compressed discrete-log lookup tables, CBT workshop 2021 (ESORICS), 2021.</span>|כיווון=שמאל}} או עם מפות שלילה והיפוך מודולרי בו-זמני של מונטגומרי.{{הערה|1=<span dir="ltr">S. D. Galbraith, P. Wang, F. Zhang, Computing elliptic curve discrete logarithms with improved baby-step giant-step algorithm, Advances in Mathematics of Communications, 2016.</span>|כיווון=שמאל}}
+
+== מימוש בפייתון ==
+<div dir="ltr">
+<pre>
+from math import isqrt
+
+def bsgs(alpha, beta, p, n=None):
+    """Find x with alpha^x = beta (mod p), 0 <= x < n."""
+    n = n or p - 1
+    m = isqrt(n - 1) + 1                  # ceil(sqrt(n))
+    table = {}
+    e = 1
+    for j in range(m):                    # baby steps
+        table.setdefault(e, j)
+        e = e * alpha % p
+    factor = pow(alpha, -m, p)            # alpha^(-m)
+    gamma = beta % p
+    for i in range(m):                    # giant steps
+        if gamma in table:
+            return i * m + table[gamma]
+        gamma = gamma * factor % p
+    return None
+</pre>
+</div>
+למשל <code>bsgs(2, 37, 101)</code> מחזיר 56.
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* H. Cohen, ''A Course in Computational Algebraic Number Theory'', Springer, 1996.
+* D. Shanks, Class number, a theory of factorization and genera, in: ''Proc. Symp. Pure Math.'' 20, AMS, Providence, R.I., 1971, pp. 415–440.
+* A. Stein, E. Teske, Optimized baby step–giant step methods, ''Journal of the Ramanujan Mathematical Society'' 20 (2005), pp. 1–32.
+* A. V. Sutherland, [https://math.mit.edu/~drew/sutherland-phd.pdf Order computations in generic groups], PhD thesis, M.I.T., 2007.
+* D. C. Terr, A modification of Shanks' baby-step giant-step algorithm, ''Mathematics of Computation'' 69 (2000), pp. 767–773.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:תורת החבורות]]

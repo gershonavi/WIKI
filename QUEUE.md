@@ -441,6 +441,6 @@ Additive number theory:
 - [x] Fermat quotient
 - [x] Tonelli–Shanks algorithm
 - [x] Cipolla's algorithm
-- [ ] Baby-step giant-step
+- [x] Baby-step giant-step
 - [ ] Montgomery modular multiplication
 - [ ] Barrett reduction
