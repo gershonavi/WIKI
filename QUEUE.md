@@ -555,7 +555,7 @@ Additive number theory:
 - [ ] Schoof–Elkies–Atkin algorithm
 - [ ] Schwartz–Bruhat function
 - [x] Seventh power
-- [ ] Signed-digit representation
+- [x] Signed-digit representation
 - [x] Sixth power
 - [x] Skew binary number system
 - [x] Sparse ruler
