@@ -443,4 +443,4 @@ Additive number theory:
 - [x] Cipolla's algorithm
 - [x] Baby-step giant-step
 - [x] Montgomery modular multiplication
-- [ ] Barrett reduction
+- [x] Barrett reduction

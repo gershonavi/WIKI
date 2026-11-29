@@ -1,0 +1,186 @@
+ב[[חשבון מודולרי]], '''צמצום בארט''' (Barrett reduction) הוא [[אלגוריתם]] שנועד לייעל את החישוב של <math>a \bmod n</math> (השארית בחלוקת <math>a</math> ב-<math>n</math>) בלי צורך באלגוריתם חילוק מהיר. הוא מחליף חילוקים בכפלים, ואפשר להשתמש בו כש-<math>n</math> קבוע ו-<math>a \lt n^2</math>. את האלגוריתם הציג פ. ד. בארט ב-1986.{{הערה|שם=barrett|1=<span dir="ltr">P. Barrett, Implementing the Rivest Shamir and Adleman public key encryption algorithm on a standard digital signal processor, in: Advances in Cryptology – CRYPTO '86, Lecture Notes in Computer Science 263, Springer, 1986, pp. 311–323.</span>|כיווון=שמאל}}
+
+בעבר, עבור ערכים <math>a, b \lt n</math>, חישבו את <math>ab \bmod n</math> על ידי הפעלת צמצום בארט על המכפלה המלאה <math>ab</math>. ב-2021 הראו בקר ושותפיו שאין צורך במכפלה המלאה אם אפשר לבצע חישוב מוקדם על אחד הגורמים.{{הערה|שם=neon|1=<span dir="ltr">H. Becker, V. Hwang, M. J. Kannwischer, B.-Y. Yang, S.-Y. Yang, Neon NTT: faster Dilithium, Kyber, and Saber on Cortex-A72 and Apple M1, IACR Transactions on Cryptographic Hardware and Embedded Systems 2022(1), pp. 221–244.</span>|כיווון=שמאל}}
+
+== הרעיון הכללי ==
+פונקציה <math>\left[ \, \right]: \mathbb{R} \to \mathbb{Z}</math> נקראת ''קירוב שלם'' אם <math>|\left[z\right] - z| \leq 1</math> לכל <math>z</math>. עבור מודולוס <math>n</math> וקירוב שלם <math>\left[\,\right]</math> מגדירים
+:<math>a \bmod^{\left[\,\right]} n = a - \left[a / n\right] n.</math>
+בחירות נפוצות של <math>\left[\,\right]</math> הן [[פונקציית הערך השלם|רצפה]], תקרה ועיגול.
+
+באופן כללי, כפל בארט מתחיל בבחירת שני קירובים שלמים <math>\left[\,\right]_0, \left[\,\right]_1</math>, ומחשב קירוב קרוב למדי של <math>ab \bmod n</math>:
+:<math>a b - \left[ \frac{a \, \left[ \frac{b R}{n} \right]_0 }{R} \right]_1 n,</math>
+כאשר <math>R</math> קבוע, בדרך כלל חזקה של 2, שנבחר כך שאפשר לכפול ולחלק בו ביעילות. התוצאה תמיד חופפת ל-<math>ab</math> מודולו <math>n</math>, כי מחסרים ממנה כפולה שלמה של <math>n</math>; השאלה היא רק כמה רחוקה היא מהתחום <math>[0, n)</math>.
+
+את המקרה <math>b = 1</math> הציג בארט,{{הערה|שם=barrett}} עבור פונקציות רצפה <math>\left[\,\right]_0 = \left[\,\right]_1 = \lfloor \, \rfloor</math>. המקרה הכללי של <math>b</math> מופיע בספרייה NTL של ויקטור שופ.{{הערה|1=<span dir="ltr">V. Shoup, [https://libntl.org NTL: A Library for doing Number Theory].</span>|כיווון=שמאל}} את נקודת המבט של הקירובים השלמים ואת ההתאמה בין [[כפל מונטגומרי]] לכפל בארט גילו בקר, הוואנג, קאנוויסשר, בו-יין יאנג ושאנג-יי יאנג.{{הערה|שם=neon}}
+
+== צמצום בארט במילה אחת ==
+בארט שקל בתחילה גרסה בשלמים של האלגוריתם, כשהערכים נכנסים במילות מכונה. נתאר את הרעיון במקרה של פונקציית הרצפה, עם <math>b=1</math> ו-<math>R=2^k</math>.
+
+כשמחשבים <math>a \bmod n</math> למספרים שלמים ללא סימן, הדרך הישירה היא לחלק ב-<math>n</math>:
+<div dir="ltr">
+<pre>
+func reduce(a uint) uint {
+    q := a / n  // Division implicitly returns the floor of the result.
+    return a - q * n
+}
+</pre>
+</div>
+אבל חילוק עשוי להיות יקר, ובהקשרים קריפטוגרפיים הוראת החילוק אינה מתבצעת בזמן קבוע בחלק מהמעבדים, וזה חושף את הפעולה ל[[התקפת תזמון]]. לכן צמצום בארט מקרב את <math>1/n</math> בערך <math>m/2^k</math>, כי חילוק ב-<math>2^k</math> הוא רק הזזה ימינה, וזה זול.
+
+כדי לחשב את הערך הטוב ביותר של <math>m</math> בהינתן <math>2^k</math>, נשים לב ש-
+:<math>\frac{m}{2^k} = \frac{1}{n} \iff m = \frac{2^k}{n}.</math>
+כדי ש-<math>m</math> יהיה שלם צריך לעגל את <math>2^k/n</math> איכשהו. עיגול למספר השלם הקרוב נותן את הקירוב הטוב ביותר, אבל עלול לגרום ל-<math>m/2^k</math> להיות גדול מ-<math>1/n</math>, וזה עלול לגרום לגלישה מתחת לאפס. לכן בחשבון ללא סימן משתמשים ב-<math>m = \lfloor 2^k/n \rfloor</math>, ומקרבים את הפונקציה שלמעלה כך:
+<div dir="ltr">
+<pre>
+func reduce(a uint) uint {
+    q := (a * m) >> k  // ">> k" denotes bitshift by k.
+    return a - q * n
+}
+</pre>
+</div>
+אבל מכיוון ש-<math>m/2^k \le 1/n</math>, הערך של <code>q</code> בפונקציה הזו עשוי לצאת קטן באחד מהנכון, ולכן מובטח רק ש-<code>a</code> בתחום <math>[0, 2n)</math> ולא <math>[0, n)</math> כנדרש. חיסור מותנה מתקן זאת:
+<div dir="ltr">
+<pre>
+func reduce(a uint) uint {
+    q := (a * m) >> k
+    a := a - q * n
+    if a >= n {
+        a := a - n
+    }
+    return a
+}
+</pre>
+</div>
+
+'''דוגמה.''' נניח <math>n = 97</math>. כדי לצמצם כל <math>a \lt n^2 = 9409</math> ניקח <math>k = 14</math> (<math>2^{14} = 16\,384 \ge 9409</math>), ואז <math>m = \lfloor 16\,384/97 \rfloor = 168</math>.
+* עבור <math>a = 9000</math>: <math>am = 1\,512\,000</math>, ו-<math>q = 1\,512\,000 \gg 14 = 92</math> (כי <math>1\,512\,000/16\,384 \approx 92.3</math>). אז <math>a - qn = 9000 - 8924 = 76</math>, וזו התשובה הנכונה, בלי תיקון.
+* עבור <math>a = 9362</math>: <math>am = 1\,572\,816</math>, ו-<math>1\,572\,816/16\,384 \approx 95.996</math>, ולכן <math>q = 95</math> – אחד פחות מהמנה האמיתית 96. אז <math>a - qn = 9362 - 9215 = 147 \ge 97</math>, והחיסור המותנה נותן <math>147 - 97 = 50</math>. ואכן <math>9362 = 96\cdot 97 + 50</math>.
+בדקנו בחישוב שעבור <math>n = 97</math> ו-<math>k = 14</math>, התוצאה לפני התיקון נמצאת תמיד ב-<math>[0, 2n)</math> לכל <math>a \lt n^2</math>, ושב-2486 מתוך 9409 הערכים נדרש התיקון.
+
+== כפל בארט במילה אחת ==
+נניח ש-<math>b</math> ידוע מראש. אז אפשר לחשב מראש את <math>\left\lfloor \frac{b R}{n} \right\rfloor</math>, עוד לפני שמקבלים את <math>a</math>. כפל בארט מחשב את <math>ab</math>, מקרב את "החלק העליון" של <math>ab</math> בעזרת
+<math>\left\lfloor \frac{a \left\lfloor \frac{b R}{n} \right\rfloor}{R} \right\rfloor n</math>,
+ומחסר את הקירוב. מכיוון שהקירוב הוא כפולה של <math>n</math>, הערך המתקבל
+:<math>a b - \left\lfloor \frac{a \left\lfloor \frac{b R}{n} \right\rfloor}{R} \right\rfloor n</math>
+הוא נציג של <math>ab \bmod n</math>.
+
+'''דוגמה.''' <math>n = 97</math>, <math>b = 55</math> קבוע ו-<math>R = 128</math>. מחשבים מראש <math>\lfloor 55\cdot 128/97 \rfloor = \lfloor 7040/97 \rfloor = 72</math>. עבור <math>a = 90</math>: <math>ab = 4950</math>, <math>a\cdot 72 = 6480</math>, ו-<math>\lfloor 6480/128 \rfloor = 50</math>, ולכן התוצאה היא <math>4950 - 50\cdot 97 = 100</math>. חיסור אחד של 97 נותן 3, ואכן <math>4950 = 51\cdot 97 + 3</math> (בדקנו בחישוב). שימו לב שהחלוקה היחידה היא ב-<math>R = 128</math>, כלומר הזזה של 7 סיביות.
+
+== ההתאמה בין כפל בארט לכפל מונטגומרי ==
+[[כפל מונטגומרי]] ללא סימן מחשב נציג של <math>ab \bmod n</math> כ-
+:<math>\frac{a \left(b R \bmod n \right) + \Bigl( a \cdot \bigl( - (b R \bmod n) \bigr) \cdot n^{-1} \bmod R \Bigr) n}{R}.</math>
+למעשה, הערך הזה שווה בדיוק ל-<math>a b - \left\lfloor \frac{a \left\lfloor \frac{b R}{n} \right\rfloor}{R} \right\rfloor n</math>.{{הערה|שם=sign|1=בערך האנגלי הביטוי נכתב "<math>(-bR \bmod n)</math>". הזהות נכונה כשקוראים אותו כ-<math>-(bR \bmod n)</math>, ואינה נכונה כשקוראים אותו כ-<math>(-bR) \bmod n</math>; בדקנו את שתי הקריאות בחישוב על 20,000 דוגמאות אקראיות.|כיווון=שמאל}}
+
+'''הוכחה.''' נכתוב <math>\left\lfloor \frac{bR}{n} \right\rfloor = \frac{bR - (bR \bmod n)}{n}</math> ו-<math>\left\lfloor \frac{X}{R} \right\rfloor = \frac{X - (X \bmod R)}{R}</math>. אז
+:<math>\begin{align}
+a b - \left\lfloor \frac{a \left\lfloor \frac{b R}{n} \right\rfloor}{R} \right\rfloor n
+&= a b - \frac{a \left\lfloor \frac{bR}{n} \right\rfloor - \left( a \left\lfloor \frac{bR}{n} \right\rfloor \bmod R \right) }{R} \, n \\
+&= \left( \frac{a b R}{n} - a \left\lfloor \frac{bR}{n} \right\rfloor + \left( a \left\lfloor \frac{bR}{n} \right\rfloor \bmod R \right) \right) \frac{n}{R} \\
+&= \left( \frac{a b R}{n} - a \frac{bR - \left(b R \bmod n \right)}{n} + \left( a \left\lfloor \frac{bR}{n} \right\rfloor \bmod R \right) \right) \frac{n}{R} \\
+&= \left( \frac{a \left(b R \bmod n \right)}{n} + \left( a \left\lfloor \frac{bR}{n} \right\rfloor \bmod R \right) \right) \frac{n}{R}.
+\end{align}</math>
+לבסוף, מודולו <math>R</math> מתקיים <math>bR \equiv 0</math>, ולכן <math>\left\lfloor \frac{bR}{n} \right\rfloor = \frac{bR - (bR \bmod n)}{n} \equiv -(bR \bmod n)\, n^{-1} \pmod R</math>. הצבה נותנת את הביטוי של מונטגומרי.
+
+באופן כללי, עבור קירובים שלמים <math>\left[\,\right]_0, \left[\,\right]_1</math>,
+:<math>a b - \left[ \frac{a \, \left[ \frac{b R}{n} \right]_0 }{R} \right]_1 n
+= \frac{a \left( b R \bmod^{\left[\,\right]_0} n \right) + \left( a \cdot \bigl( - (b R \bmod^{\left[\,\right]_0} n) \bigr) \cdot n^{-1} \bmod^{\left[\,\right]_1} R \right) n}{R}.</math>{{הערה|שם=neon}}{{הערה|1=בערך האנגלי מופיע בנוסחה הכללית "<math>\bmod q</math>" במקום "<math>\bmod n</math>"; זו טעות דפוס (כנראה שריד לסימון <math>q</math> למודולוס במאמר המקורי).|כיווון=שמאל}}
+
+== הטווח של כפל בארט ==
+מהזהות שלמעלה מקבלים חסם על הפלט:
+:<math>a b - \left\lfloor \frac{a \left\lfloor \frac{b R}{n} \right\rfloor}{R} \right\rfloor n
+= \frac{a \left(b R \bmod n \right) + \Bigl( a \bigl( - (b R \bmod n) \bigr) n^{-1} \bmod R \Bigr) n}{R}
+\leq \frac{a n + R n}{R} = n \left(1 + \frac{a}{R}\right).</math>
+חסמים דומים מתקיימים לפונקציות קירוב אחרות. למשל, אם בוחרים <math>\left[\,\right]_0 = \left[\,\right]_1 = \left\lfloor\,\right\rceil</math>, פונקציית העיגול כלפי מעלה בחצאים, ו-<math>\bmod^{\pm}</math> מסמן את השארית הסימטרית, אז
+:<math>\left| a b - \left\lfloor \frac{a \left\lfloor \frac{b R}{n} \right\rceil}{R} \right\rceil n \right|
+\leq \frac{|a| \frac{n}{2} + \frac{R}{2} n}{R} = \frac{n}{2} \left(1 + \frac{|a|}{R} \right).</math>
+נהוג לבחור את <math>R</math> כך ש-<math>a/R \lt 1</math> (או <math>|a|/R \lt 1</math> במקרה של עיגול), כדי שהפלט יישאר בין <math>0</math> ל-<math>2n</math> (בין <math>-n</math> ל-<math>n</math>, בהתאמה), ואז מספיקה בדיקה אחת כדי לקבל תוצאה בין <math>0</math> ל-<math>n</math>. אפשר גם לדלג על הבדיקה ולבצע אותה פעם אחת בסוף האלגוריתם, במחיר של קלטים גדולים יותר לפעולות האריתמטיות.
+
+== כפל בארט עם גורמים שאינם קבועים ==
+כפל בארט שתואר עד כה דורש גורם קבוע <math>b</math> כדי לחשב מראש את <math>\left[\frac{bR}{n}\right]_{0}</math>; אחרת הפעולה אינה יעילה. כששני הגורמים משתנים נהוג להשתמש בכפל מונטגומרי, שביצועיו טובים יותר. אבל כפל מונטגומרי דורש המרה אל צורת מונטגומרי וממנה, ולכן הוא יקר כשצריך רק כפלים מודולריים מעטים.
+
+כדי לבצע כפל בארט עם גורמים שאינם קבועים, אפשר לקחת את <math>a</math> כמכפלת הגורמים ואת <math>b</math> כ-1. אז
+:<math>a-\left[\frac{a\,\left[\frac{R}{n}\right]_{0}}{R}\right]_{1}\,n=\frac{a\left(R\bmod^{\left[\,\right]_{0}}n\right)+\left(a\cdot\bigl(-(R\bmod^{\left[\,\right]_{0}}n)\bigr)\cdot n^{-1}\bmod^{\left[\,\right]_{1}}R\right)n}{R}.</math>
+בדיקת החסמים במקרה <math>\left[\,\right]_{0}=\left[\,\right]_{1}=\left\lfloor \,\right\rfloor</math> נותנת
+:<math>a-\left\lfloor \frac{a\,\left\lfloor \frac{R}{n}\right\rfloor }{R}\right\rfloor n \leq\frac{a(R\bmod n)+Rn}{R}=n\left(1+\frac{a(R\bmod n)}{Rn}\right),</math>
+ובמקרה <math>\left[\,\right]_{0}=\left[\,\right]_{1}=\left\lfloor \,\right\rceil</math>
+:<math>\left|a-\left\lfloor \frac{a\left\lfloor \frac{R}{n}\right\rceil }{R}\right\rceil n\right| \leq\frac{|a(R\bmod^{\pm}n)|+\frac{R}{2}n}{R} =\frac{n}{2}\left(1+\frac{|a(R\bmod^{\pm}n)|}{Rn}\right).</math>
+הבחירה <math>R>|a|</math> תמיד מבטיחה בדיקה אחת על הפלט. אבל ייתכן שאפשר להסתפק בתנאי חלש יותר על <math>R</math>, כי <math>R\bmod^{\left[\,\right]_{0}}n</math> הוא קבוע, שלעיתים קטן בהרבה מ-<math>n</math>.
+
+בעיה קטנה מתעוררת בחישוב המכפלה <math>a\left[\frac{R}{n}\right]_{0}</math>, כי <math>a</math> כבר מכפלה של שני גורמים. אם <math>n</math> נכנס ב-<math>w</math> סיביות, אז <math>a</math> נכנס ב-<math>2w</math> סיביות ו-<math>\left[\frac{R}{n}\right]_{0}</math> ב-<math>w</math> סיביות, והמכפלה שלהם דורשת כפל <math>2w\times w</math>, שאולי יש לפצל במערכות שאינן יכולות לבצע אותו בפעולה אחת.
+
+גישה חלופית היא לבצע את צמצום בארט הבא:
+:<math>a-\left[\frac{\left[\frac{a}{R_{0}}\right]_{2}\left[\frac{R}{n}\right]_{0}}{R_{1}}\right]_{1}n,</math>
+כאשר <math>R_{0}=2^{k-\beta}</math>, <math>R_1=2^{\alpha+\beta}</math>, <math>R=R_{0}R_{1}=2^{k+\alpha}</math>, ו-<math>k</math> הוא אורך <math>n</math> בסיביות. כך מקצצים את <math>a</math> לפני הכפל. הערך שווה ל-
+:<math>\frac{a\left(R\bmod^{\left[\,\right]_{0}}n\right)+\left(a\bmod^{\left[\,\right]_{2}}R_{0}\right)\left(R-R\bmod^{\left[\,\right]_{0}}n\right) +\left(\left[\frac{a}{R_{0}}\right]_{2}\left[\frac{R}{n}\right]_{0}\bmod^{\left[\,\right]_{1}}R_{1}\right)R_{0}n}{R}.</math>
+בדיקת החסמים במקרה <math>\left[\,\right]_{0}=\left[\,\right]_{1}=\left[\,\right]_{2}=\left\lfloor \,\right\rfloor</math> נותנת
+:<math>a-\left\lfloor \frac{\left\lfloor \frac{a}{R_{0}}\right\rfloor \left\lfloor \frac{R}{n}\right\rfloor }{R_{1}}\right\rfloor n \le n\left(1+\frac{a(R\bmod n)}{Rn}+\frac{R_{0}}{n}-\frac{R\bmod n}{R_{1}n}\right),</math>
+ובמקרה של עיגול
+:<math>\left|a-\left\lfloor \frac{\left\lfloor \frac{a}{R_{0}}\right\rceil \left\lfloor \frac{R}{n}\right\rceil }{R_{1}}\right\rceil n\right| \le\frac{n}{2}\left(1+\frac{2|a(R\bmod^{\pm}n)|}{Rn}+\frac{R_{0}}{n}+\frac{|R\bmod^{\pm}n|}{R_{1}n}\right).</math>
+לכל מודולוס, ובהנחה ש-<math>|a|\lt 2^{k+\gamma}</math>, החסם שבסוגריים בשני המקרים קטן או שווה ל-
+:<math>1+\frac{2^{k+\gamma}n}{2^{k+\alpha}n}+\frac{2^{k-\beta}}{n}+\epsilon\le1+2^{\gamma-\alpha}+2^{1-\beta}+\epsilon,</math>
+כאשר <math>\epsilon=-\frac{1}{R_{1}}</math> במקרה של רצפה ו-<math>\epsilon=\frac{1}{2R_{1}}</math> במקרה של עיגול (השתמשנו ב-<math>n \ge 2^{k-1}</math>). הבחירה <math>\beta=2</math> ו-<math>\alpha=\gamma+1</math> (או <math>\alpha=\gamma+2</math> במקרה של עיגול) תמיד מבטיחה בדיקה אחת. לפעמים בדיקת החסמים מאפשרת ערכים קטנים יותר של <math>\alpha</math> או <math>\beta</math>. (בדקנו בחישוב, על 20,000 דוגמאות אקראיות, שבמקרה של רצפה עם <math>\beta = 2</math> ו-<math>\alpha = \gamma + 1</math> הפלט תמיד בתחום <math>[0, 2n)</math>.)
+
+== צמצום בארט קטן ==
+אפשר לבצע צמצום בארט עם כפל אחד פחות:
+:<math>a-\left[\frac{a}{R}\right]_{1} n, \qquad R=2^{k},</math>
+כאשר <math>k</math> הוא אורך <math>n</math> בסיביות. כל מודולוס אפשר לכתוב בצורה <math>n=2^{k}-c=R-c</math> עבור מספר שלם <math>c</math> כלשהו, ואז
+:<math>\begin{align}
+a-\left[\frac{a}{R}\right]_{1} n&=a-\frac{a-(a\bmod^{\left[\,\right]_{1}}R)}{R}n
+=\frac{aR-an+(a\bmod^{\left[\,\right]_{1}}R)n}{R}
+=\frac{ac+(a\bmod^{\left[\,\right]_{1}}R)n}{R}\\
+&=n\left(\frac{a\bmod^{\left[\,\right]_{1}}R}{R}+\frac{ac}{Rn}\right)
+=n\left(\frac{a\bmod^{\left[\,\right]_{1}}R}{R}+\frac{a}{\frac{R^{2}}{c}-R}\right).
+\end{align}</math>
+לכן צמצום של כל <math>a\lt\frac{R^{2}}{c}-R</math> במקרה של רצפה, או של כל <math>|a|\lt\left(\frac{R^{2}}{c}-R\right)/2</math> במקרה של עיגול, דורש בדיקה אחת. מהניתוח רואים שהחסם על <math>a</math> גדול יותר כש-<math>c</math> קטן יותר, כלומר כש-<math>n</math> קרוב יותר ל-<math>R</math>. למשל, עבור <math>n = 97 = 128 - 31</math> החסם הוא <math>128^2/31 - 128 \approx 400</math>, אבל עבור <math>n = 127 = 128 - 1</math> הוא <math>128^2 - 128 = 16\,256</math>.
+
+== חילוק בארט ==
+אפשר להשתמש בצמצום בארט כדי לחשב חילוק עם רצפה, עיגול או תקרה <math>\left[\frac{a}{n}\right]</math> בלי חילוק ארוך יקר. יתרה מזו, אפשר לחשב בעזרתו את <math>\left[\frac{ab}{n}\right]</math>. אחרי חישוב מוקדם של הקבועים, השלבים הם:
+# מחשבים את המנה המקורבת <math>\tilde{q}=\left[\frac{a\,\left[\frac{bR}{n}\right]_{0}}{R}\right]_{1}</math>.
+# מחשבים את שארית בארט <math>\tilde{r}=ab-\tilde{q}n</math>.
+# מחשבים את שגיאת המנה <math>e=(\tilde{r}-r)/n</math>, כאשר <math>r=ab\bmod^{\left[\,\right]}n</math>. עושים זאת על ידי חיסור כפולה של <math>n</math> מ-<math>\tilde{r}</math> עד שמתקבל <math>r</math>.{{הערה|1=בערך האנגלי נכתב כאן <math>r=a \bmod^{[\,]} n</math>; מכיוון שמחשבים את <math>[ab/n]</math>, השארית הנכונה היא <math>ab \bmod^{[\,]} n</math> (במקרה <math>b = 1</math> אין הבדל).|כיווון=שמאל}}
+# מחשבים את המנה <math>q=\tilde{q}+e</math>.
+אם התנאים לצמצום בארט נבחרו כך שמספיקה בדיקה אחת, אז ה[[ערך מוחלט|ערך המוחלט]] של <math>e</math> בשלב 3 הוא לכל היותר 1. עם <math>\left[\,\right]_{0}=\left[\,\right]_{1}=\left\lfloor \,\right\rceil</math> ותנאים מתאימים, אפשר לקבל את השגיאה <math>e</math> מהסימן של <math>\tilde{r}</math>.
+
+בדוגמה של הכפל שלמעלה, <math>\tilde q = 50</math>, <math>\tilde r = 100</math>, <math>r = 3</math>, ולכן <math>e = 1</math> ו-<math>\lfloor 4950/97 \rfloor = 51</math>.
+
+== צמצום בארט רב-מילתי ==
+המניע העיקרי של בארט היה מימוש של [[RSA]], שבו הערכים כמעט תמיד גדולים ממילת מכונה. לשם כך נתן בארט אלגוריתם שמקרב את הגרסה החד-מילתית שלמעלה, אבל עבור ערכים רב-מילתיים. לפרטים ראו סעיף 14.3.3 ב-''Handbook of Applied Cryptography''.{{הערה|1=<span dir="ltr">A. Menezes, P. van Oorschot, S. Vanstone, Handbook of Applied Cryptography, CRC Press, 1997, section 14.3.3.</span>|כיווון=שמאל}}
+
+== אלגוריתם בארט לפולינומים ==
+אפשר להשתמש באלגוריתם בארט גם לחילוק פולינומים, על ידי היפוך סדר המקדמים של הפולינומים ושימוש בחשבון <math>X</math>-אדי.{{הערה|1=<span dir="ltr">[https://www.corsix.org/content/barrett-reduction-polynomials Barrett reduction for polynomials], corsix.org.</span>|כיווון=שמאל}}
+
+== מימוש בפייתון ==
+<div dir="ltr">
+<pre>
+class Barrett:
+    def __init__(self, n):
+        self.n = n
+        self.k = 2 * n.bit_length()       # 2^k >= n^2
+        self.m = (1 << self.k) // n       # floor(2^k / n)
+
+    def reduce(self, a):                  # requires 0 <= a < n*n
+        q = (a * self.m) >> self.k
+        r = a - q * self.n
+        return r - self.n if r >= self.n else r
+
+    def mul(self, a, b):
+        return self.reduce(a * b)
+</pre>
+</div>
+למשל <code>Barrett(97).reduce(9362)</code> מחזיר 50.
+
+== ראו גם ==
+* [[כפל מונטגומרי]], אלגוריתם דומה.
+* [[העלאה בחזקה מודולרית]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* A. Bosselaers, R. Govaerts, J. Vandewalle, Comparison of three modular reduction functions, in: ''Advances in Cryptology – Crypto '93'', Lecture Notes in Computer Science 773, Springer, 1993, pp. 175–186.
+* W. Hasenplaugh, G. Gaubatz, V. Gopal, Fast modular reduction, in: ''18th IEEE Symposium on Computer Arithmetic (ARITH '07)'', 2007, pp. 225–229.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
