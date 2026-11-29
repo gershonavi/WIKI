@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (716)
+## ערכים (718)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -239,6 +239,7 @@
 * [בעיית כדורי התותח](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%9B%D7%93%D7%95%D7%A8%D7%99%20%D7%94%D7%AA%D7%95%D7%AA%D7%97.md) – Cannonball problem
 * [בעיית מאה העופות](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%9E%D7%90%D7%94%20%D7%94%D7%A2%D7%95%D7%A4%D7%95%D7%AA.md) – Hundred Fowls Problem
 * [בעיית פרוהה–טארי–אסקוט](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%A4%D7%A8%D7%95%D7%94%D7%94%E2%80%93%D7%98%D7%90%D7%A8%D7%99%E2%80%93%D7%90%D7%A1%D7%A7%D7%95%D7%98.md) – Prouhet–Tarry–Escott problem
+* [גרף ארדש–דיופנטי](pages/%D7%92%D7%A8%D7%A3%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99.md)
 * [הבעיה של ברהמגופטה](pages/%D7%94%D7%91%D7%A2%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%A8%D7%94%D7%9E%D7%92%D7%95%D7%A4%D7%98%D7%94.md) – Brahmagupta's problem
 * [הלמה של בהסקרה](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%94%D7%A1%D7%A7%D7%A8%D7%94.md) – Bhaskara's lemma
 * [המשוואה x^y=y^x](pages/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20x%5Ey%3Dy%5Ex.md) – Equation xy = yx
@@ -253,6 +254,7 @@
 * [מספר קאבטקסי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%90%D7%91%D7%98%D7%A7%D7%A1%D7%99.md) – Cabtaxi number
 * [מערכת לא מסוימת](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9C%D7%90%20%D7%9E%D7%A1%D7%95%D7%99%D7%9E%D7%AA.md) – Indeterminate system
 * [משוואת ארדש–מוזר](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%9E%D7%95%D7%96%D7%A8.md) – Erdős–Moser equation
+* [משוואת יעקובי–מדן](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%99%E2%80%93%D7%9E%D7%93%D7%9F.md) – Jacobi–Madden equation
 * [משוואת ליונגרן](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%9C%D7%99%D7%95%D7%A0%D7%92%D7%A8%D7%9F.md) – Ljunggren's equation
 * [משוואת רמנוג'אן–נגל](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F%E2%80%93%D7%A0%D7%92%D7%9C.md) – Ramanujan–Nagell equation
 * [משוואת תואה](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%AA%D7%95%D7%90%D7%94.md) – Thue equation

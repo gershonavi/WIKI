@@ -709,7 +709,7 @@ Additive number theory:
 - [x] Equation xy = yx
 - [ ] Erdős–Diophantine graph
 - [ ] Heegner's lemma
-- [ ] Jacobi–Madden equation
+- [x] Jacobi–Madden equation
 - [x] Lonely runner conjecture
 - [x] The monkey and the coconuts
 - [ ] Norm form

@@ -1,0 +1,82 @@
+'''גרף ארדש–דיופנטי''' (באנגלית: '''Erdős–Diophantine graph''') הוא אובייקט בתחום ה[[משוואה דיופנטית|משוואות הדיופנטיות]]: קבוצה של נקודות שריג במישור, שכל המרחקים ביניהן שלמים, ושאי אפשר להוסיף לה אף נקודת שריג נוספת. בשפת תורת הגרפים הגאומטרית, זה [[גרף שלם]] שקודקודיו נמצאים על השריג <math>\mathbb{Z}^2</math>, כל המרחקים בין הקודקודים שלמים, ולכל נקודת שריג אחרת יש מרחק לא שלם מקודקוד אחד לפחות.
+
+הגרפים נקראים על שם [[פאול ארדש]] ו[[דיופנטוס]]. הם תת-קבוצה של '''הצורות הדיופנטיות''': גרפים שלמים במישור הדיופנטי (השריג) שאורכי כל צלעותיהם שלמים. גרפי ארדש–דיופנטיים הם בדיוק הצורות הדיופנטיות שאי אפשר להרחיב. הקיום שלהם נובע מ[[משפט ארדש–אנינג]], שלפיו צורה דיופנטית אינסופית חייבת להיות על ישר אחד. לכן כל תהליך של הרחבת צורה דיופנטית שאינה על ישר אחד, בהוספת קודקודים, חייב להיעצר בשלב כלשהו בצורה שאי אפשר להרחיב עוד.
+
+== דוגמאות ==
+כל קבוצה של אפס נקודות או נקודה אחת אפשר להרחיב באופן טריוויאלי, וכל קבוצה דיופנטית של שתי נקודות אפשר להרחיב בנקודות על אותו ישר. לכן אין גרפי ארדש–דיופנטיים עם פחות משלושה קודקודים.
+
+קוהנרט וקורץ הראו בחיפוש ממוחשב שיש גרפי ארדש–דיופנטיים עם שלושה קודקודים.{{הערה|name=KK|1=<span dir="ltr">A. Kohnert, S. Kurz, A note on Erdős–Diophantine graphs and Diophantine carpets, Mathematica Balkanica (New Series) 21 (2007), 1–5.</span>|כיווון=שמאל}} המשולש הארדש–דיופנטי הקטן ביותר הוא בעל הצלעות 2066, 1803 ו-505, והבא אחריו בעל הצלעות 2549, 2307 ו-1492. בשני המקרים סכום אורכי הצלעות זוגי. ברנצ'בה הוכיחה שזה נכון לכל משולש ארדש–דיופנטי, ובאופן כללי יותר, האורך הכולל של כל מסלול סגור בגרף ארדש–דיופנטי זוגי.
+
+דוגמה לגרף ארדש–דיופנטי עם ארבעה קודקודים היא הגרף השלם על ארבעת הקודקודים של מלבן שצלעותיו 4 ו-3 (האלכסונים באורך 5).
+
+== בדיקה שאי אפשר להרחיב ==
+כדי לבדוק שקבוצה נתונה <math>A,B,C,\dots</math> (לא על ישר אחד) אי אפשר להרחיב, מספיק למצוא את כל נקודות השריג <math>X</math> שהמרחקים שלהן מ-<math>A</math>, <math>B</math> ו-<math>C</math> שלמים. נסמן <math>r=|XA|</math>, <math>|XB|=r-k_1</math>, <math>|XC|=r-k_2</math>. לפי [[אי-שוויון המשולש]] <math>|k_1|\le|AB|</math> ו-<math>|k_2|\le|AC|</math>, ולכן יש רק מספר סופי של זוגות <math>(k_1,k_2)</math>. אם מציבים <math>A</math> בראשית, ההפרשים <math>|XB|^2-|XA|^2</math> ו-<math>|XC|^2-|XA|^2</math> נותנים שתי משוואות לינאריות ב-<math>X</math>, ולכן <math>X</math> הוא פונקציה אפינית של <math>r</math>. הצבה ב-<math>|X|^2=r^2</math> נותנת משוואה ריבועית ב-<math>r</math>, שיש לה לכל היותר שני פתרונות. כך מקבלים רשימה סופית ומלאה של מועמדים, ובודקים אותם.
+
+בדקנו כך שאי אפשר להרחיב את המלבן <math>4\times3</math>, ואת שני המשולשים שלמעלה (אחרי שמיקמנו אותם על השריג). לעומת זאת, את המשולש <math>(0,0),(4,0),(0,3)</math> אפשר להרחיב בדיוק בשלוש נקודות: <math>(4,3)</math>, <math>(-4,0)</math> ו-<math>(0,-3)</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import isqrt
+
+def is_sq(n):
+    return isqrt(n) ** 2 == n
+
+def extensions(pts):
+    """all lattice points at integer distance from every point of pts (first three not collinear)"""
+    (ax, ay), (bx, by), (cx, cy) = pts[:3]
+    b1, b2, c1, c2 = bx - ax, by - ay, cx - ax, cy - ay
+    D = b1 * c2 - b2 * c1
+    nB, nC = b1 * b1 + b2 * b2, c1 * c1 + c2 * c2
+    found = set()
+    for k1 in range(-isqrt(nB), isqrt(nB) + 1):          # |XB| = r - k1
+        P0 = nB - k1 * k1
+        for k2 in range(-isqrt(nC), isqrt(nC) + 1):      # |XC| = r - k2
+            Q0 = nC - k2 * k2
+            al, be = P0 * c2 - Q0 * b2, k1 * c2 - k2 * b2  # 2D x = al + 2 r be
+            ga, de = b1 * Q0 - c1 * P0, b1 * k2 - c1 * k1  # 2D y = ga + 2 r de
+            A2, A1, A0 = 4 * (be * be + de * de - D * D), 4 * (al * be + ga * de), al * al + ga * ga
+            if A2 == 0:
+                assert A1 or A0
+                rs = [-A0 // A1] if A1 and A0 % A1 == 0 else []
+            else:
+                disc = A1 * A1 - 4 * A2 * A0
+                if disc < 0 or not is_sq(disc):
+                    continue
+                s = isqrt(disc)
+                rs = [(-A1 + e * s) // (2 * A2) for e in (1, -1) if (-A1 + e * s) % (2 * A2) == 0]
+            for r in rs:
+                X, Y = al + 2 * r * be, ga + 2 * r * de
+                if min(r, r - k1, r - k2) < 0 or X % (2 * D) or Y % (2 * D):
+                    continue
+                x, y = X // (2 * D) + ax, Y // (2 * D) + ay
+                if (x, y) not in pts and all(is_sq((x - u) ** 2 + (y - v) ** 2) for u, v in pts):
+                    found.add((x, y))
+    return found
+
+def place(p, q, r):
+    """put a triangle with sides p = |AB|, q = |AC|, r = |BC| on the lattice, A at the origin"""
+    vecs = lambda n: [(x, s * isqrt(n * n - x * x)) for x in range(-n, n + 1) if is_sq(n * n - x * x) for s in (1, -1)]
+    return next([(0, 0), B, C] for B in vecs(p) for C in vecs(q) if (B[0] - C[0]) ** 2 + (B[1] - C[1]) ** 2 == r * r)
+
+print("rectangle 4x3:", extensions([(0, 0), (4, 0), (0, 3), (4, 3)]))
+print("triangle 3-4-5:", sorted(extensions([(0, 0), (4, 0), (0, 3)])))
+for sides in ((505, 1803, 2066), (1492, 2549, 2307)):
+    T = place(*sides)
+    print("triangle", sides, "at", T, " extensions:", extensions(T), " perimeter even:", sum(sides) % 2 == 0)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+rectangle 4x3: set()
+triangle 3-4-5: [(-4, 0), (0, -3), (4, 3)]
+triangle (505, 1803, 2066) at [(0, 0), (-377, 336), (1653, 720)]  extensions: set()  perimeter even: True
+triangle (1492, 2549, 2307) at [(0, 0), (-1100, 1008), (700, 2451)]  extensions: set()  perimeter even: True
+</pre></div>
+
+== ראו גם ==
+* [[משפט ארדש–אנינג]]
+* [[שלשה פיתגורית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
