@@ -486,7 +486,7 @@ Additive number theory:
 - [ ] Elkies trinomial curves
 - [x] Erdős arcsine law
 - [x] Erdős–Tenenbaum–Ford constant
-- [ ] Euler function
+- [x] Euler function
 - [ ] Proofs of Fermat's little theorem
 - [x] Fifth power (algebra)
 - [ ] Fontaine–Mazur conjecture
