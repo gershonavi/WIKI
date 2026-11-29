@@ -1,0 +1,90 @@
+ב[[מתמטיקה]], '''מספרי ז'ורדן–פויה''' (באנגלית: '''Jordan–Pólya numbers''') הם המספרים שאפשר לקבל ככפל של [[עצרת|עצרת]] אחת או יותר, לא בהכרח שונות זו מזו. למשל, 480 הוא מספר ז'ורדן–פויה, כי <math>480=2!\cdot2!\cdot5!</math>.
+
+לכל [[עץ (תורת הגרפים)|עץ]] יש מספר סימטריות שהוא מספר ז'ורדן–פויה, וכל מספר ז'ורדן–פויה מתקבל כ[[סדר (תורת החבורות)|סדר]] של [[חבורת האוטומורפיזמים]] של עץ כלשהו. המספרים נקראים על שם [[קאמי ז'ורדן|קמי ז'ורדן]] ו[[ג'ורג' פוליה]], ששניהם כתבו עליהם בהקשר של סימטריות של עצים.{{הערה|1=<span dir="ltr">C. Jordan, Sur les assemblages de lignes, Journal für die reine und angewandte Mathematik 70 (1869), 185–190.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">G. Pólya, Kombinatorische Anzahlbestimmungen für Gruppen, Graphen und chemische Verbindungen, Acta Mathematica 68 (1937), 145–254.</span>|כיווון=שמאל}} הם מופיעים גם כמספר האוריינטציות הטרנזיטיביות של גרפי השוואה,{{הערה|1=<span dir="ltr">M. C. Golumbic, Comparability graphs and a new matroid, Journal of Combinatorial Theory, Series B 22 (1977), 68–90.</span>|כיווון=שמאל}} ובבעיה של מציאת עצרות שהן מכפלה של עצרות קטנות יותר.
+
+== סימטריות של עצים ==
+דוגמה: נניח שבעץ יש שלושה קודקודים פנימיים, שלאחד יש שני ילדים שהם עלים, לשני שני ילדים שהם עלים, ולשלישי חמישה ילדים שהם עלים. כל תמורה של הילדים של קודקוד אחד היא סימטריה של העץ, ולכן יש <math>2!\cdot2!\cdot5!=480</math> סימטריות.
+
+הסיבה הכללית: אם משרישים את העץ במרכזו, כל סימטריה שומרת על השורש. חבורת הסימטריות נבנית באינדוקציה: לכל קודקוד, מחלקים את תת-העצים של ילדיו למחלקות של תת-עצים איזומורפיים; אם במחלקה יש <math>k</math> תת-עצים, אפשר לתמר אותם ב-<math>k!</math> דרכים, ובנוסף לפעול בתוך כל אחד מהם. לכן מספר הסימטריות הוא מכפלה של עצרות.{{הערה|1=כאשר למרכז העץ יש שני קודקודים (צלע מרכזית), משרישים בצלע, ואם שני חצאי העץ איזומורפיים מתווסף גורם <math>2!</math>.}}
+
+== הסדרה וקצב הגידול ==
+הסדרה מתחילה כך:{{הערה|name=oeis|1=<span dir="ltr">OEIS A001013, Jordan-Polya numbers: products of factorial numbers.</span>|כיווון=שמאל}}
+:1, 2, 4, 6, 8, 12, 16, 24, 32, 36, 48, 64, 72, 96, 120, 128, 144, 192, 216, 240, 256, …
+(סדרה A001013 ב-OEIS; בדקנו בחישוב). זוהי הקבוצה הקטנה ביותר הסגורה לכפל שמכילה את כל העצרות. כל [[חזקה של שתיים]] היא מספר ז'ורדן–פויה (<math>2^k=(2!)^k</math>), וכך גם כל מספר מהצורה <math>2^a3^b</math> עם <math>a\ge b</math> (כי <math>3!=2\cdot3</math>). לעומת זאת, למשל 18 אינו מספר ז'ורדן–פויה.
+
+המספר ה-<math>n</math> בסדרה גדל מהר יותר מכל [[פולינום]] ב-<math>n</math>, אבל לאט יותר מכל [[פונקציה מעריכית]] ב-<math>n</math>. ליתר דיוק, לכל <math>\varepsilon\gt0</math> ולכל <math>x</math> גדול מספיק (בהתאם ל-<math>\varepsilon</math>), מספר מספרי ז'ורדן–פויה שאינם עולים על <math>x</math>, <math>J(x)</math>, מקיים{{הערה|1=<span dir="ltr">J.-M. De Koninck, N. Doyon, A. A. B. Razafindrasoanaivolala, W. Verreault, Bounds for the counting function of the Jordan-Pólya numbers, Archivum Mathematicum 56 (2020), 141–152.</span>|כיווון=שמאל}}
+:<math>\exp\frac{(2-\varepsilon)\sqrt{\log x}}{\log\log x}\lt J(x)\lt\exp\frac{(4+\varepsilon)\sqrt{\log x}\,\log\log\log x}{\log\log x}.</math>
+
+== עצרות שהן מכפלה של עצרות קטנות יותר ==
+לכל מספר ז'ורדן–פויה <math>n</math>, פרט ל-2, יש תכונה מיוחדת: את <math>n!</math> אפשר לכתוב כמכפלה של עצרות קטנות יותר. כותבים <math>n!=n\cdot(n-1)!</math>, ומחליפים את <math>n</math> בהצגה שלו כמכפלת עצרות. למשל, <math>6=3!</math> ולכן <math>6!=3!\cdot5!</math>, ו-<math>16=(2!)^4</math> ולכן <math>16!=(2!)^4\cdot15!</math>.
+
+משערים, אך לא הוכח, שהמספרים <math>n</math> היחידים שעבורם <math>n!</math> הוא מכפלה של עצרות קטנות יותר הם מספרי ז'ורדן–פויה (פרט ל-2) ושני מספרים חריגים, 9 ו-10:
+:<math>9!=2!\cdot3!\cdot3!\cdot7!,\qquad 10!=6!\cdot7!=3!\cdot5!\cdot7!.</math>
+ההצגה הידועה היחידה הנוספת של עצרת כמכפלה של עצרות קטנות יותר, שאינה מתקבלת מהבנייה שלמעלה, היא
+:<math>16!=2!\cdot5!\cdot14!,</math>
+אבל 16 עצמו הוא מספר ז'ורדן–פויה, ולכן יש לו גם את ההצגה <math>16!=(2!)^4\cdot15!</math>.{{הערה|name=oeis}}{{הערה|1=<span dir="ltr">R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer, 2004, problem B23, p. 123.</span>|כיווון=שמאל}}
+
+בדקנו בחישוב שעבור <math>n\lt400</math> אין הצגות נוספות: הקוד שלמטה מחפש, לכל <math>n</math>, הצגה של <math>n!</math> שבה העצרת הגדולה ביותר היא <math>m!</math> עם <math>m\le n-2</math>. כיוון שמספר ראשוני <math>p</math> בתחום <math>m\lt p\le n</math> מחלק את <math>n!</math> אבל לא אף עצרת <math>k!</math> עם <math>k\le m</math>, מספיק לבדוק ערכי <math>m</math> שאינם קטנים מהראשוני הגדול ביותר שאינו עולה על <math>n</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import factorial
+from functools import lru_cache
+from sympy import isprime, prevprime
+
+@lru_cache(None)
+def jp(x, maxk):
+    # a representation of x as a product of factorials k! with k <= maxk, or None
+    if x == 1:
+        return ()
+    for k in range(maxk, 1, -1):
+        fk = factorial(k)
+        if fk <= x and x % fk == 0:
+            rest = jp(x // fk, k)
+            if rest is not None:
+                return (k,) + rest
+    return None
+
+J = [x for x in range(1, 300) if jp(x, 10) is not None]
+print("Jordan-Polya numbers:", J[:21])
+print("480 =", " * ".join("%d!" % k for k in jp(480, 10)))
+print("18 is a Jordan-Polya number?", jp(18, 10) is not None)
+
+# n! as a product of smaller factorials, the largest being m! with m <= n-2
+found = []
+for n in range(3, 400):
+    p = n if isprime(n) else prevprime(n)
+    for m in range(p, n - 1):
+        rep = jp(factorial(n) // factorial(m), m)
+        if rep is not None:
+            found.append((n, m, rep))
+for n, m, rep in found:
+    print("%d! = %d! * %s" % (n, m, " * ".join("%d!" % k for k in rep)))
+
+print("checks:",
+      factorial(9) == factorial(2) * factorial(3) ** 2 * factorial(7),
+      factorial(10) == factorial(6) * factorial(7)
+                    == factorial(3) * factorial(5) * factorial(7),
+      factorial(16) == factorial(2) * factorial(5) * factorial(14)
+                    == factorial(2) ** 4 * factorial(15))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Jordan-Polya numbers: [1, 2, 4, 6, 8, 12, 16, 24, 32, 36, 48, 64, 72, 96, 120, 128, 144, 192, 216, 240, 256]
+480 = 5! * 2! * 2!
+18 is a Jordan-Polya number? False
+9! = 7! * 3! * 3! * 2!
+10! = 7! * 6!
+16! = 14! * 5! * 2!
+checks: True True True
+</pre></div>
+
+== ראו גם ==
+* [[סופר-עצרת]] – המכפלה של <math>n</math> העצרות הראשונות
+* [[עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קומבינטוריקה]]

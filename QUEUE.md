@@ -770,7 +770,7 @@ Additive number theory:
 - [ ] Integer complexity
 - [ ] Interprime
 - [x] Jacobsthal number
-- [ ] Jordan–Pólya number
+- [x] Jordan–Pólya number
 - [ ] K-regular sequence
 - [ ] Katydid sequence
 - [x] Kolakoski sequence
