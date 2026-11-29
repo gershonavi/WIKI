@@ -1,0 +1,93 @@
+בתורה המטרית של [[שבר משולב|שברים משולבים]] פשוטים, '''המנה המלאה''' ה-<math>k</math> (באנגלית: '''complete quotient''') <math>\zeta_k</math> של מספר ממשי היא מה שמתקבל כשמשמיטים את <math>k</math> המקדמים הראשונים <math>a_i</math> בשבר המשולב שלו.{{הערה|1=<span dir="ltr">A. M. Rockett, P. Szüsz, Continued Fractions, World Scientific, 1992, pp. 4–8.</span>|כיווון=שמאל}} כלומר, אם
+:<math>x = [a_0; a_1, a_2, a_3, \dots] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{a_3 + \cfrac{1}{\ddots}}}},</math>
+אז המנות המלאות הן
+:<math>\zeta_0 = [a_0; a_1, a_2, \dots],\quad \zeta_1 = [a_1; a_2, a_3, \dots],\quad \dots,\quad \zeta_k = [a_k; a_{k+1}, a_{k+2}, \dots].</math>
+המקדם <math>a_k</math> הוא החלק השלם של <math>\zeta_k</math>, ולכן <math>a_k</math> נקרא לעיתים "מנה חלקית" לעומת <math>\zeta_k</math>, ה"מנה המלאה".
+
+== נוסחת נסיגה ==
+מההגדרה נובע מיד
+:<math>\zeta_k = a_k + \frac{1}{\zeta_{k+1}},</math>
+כלומר
+:<math>\zeta_{k+1} = \frac{1}{\zeta_k - a_k}.</math>
+זה בדיוק האלגוריתם לחישוב השבר המשולב: <math>a_k=\lfloor\zeta_k\rfloor</math>, ו-<math>\zeta_{k+1}</math> הוא ההופכי של החלק השברי. למשל, עבור <math>\pi</math>: <math>\zeta_0=\pi</math>, <math>a_0=3</math>, <math>\zeta_1=\tfrac{1}{\pi-3}=7.0625\ldots</math>, <math>a_1=7</math>, <math>\zeta_2=15.996\ldots</math>, וכן הלאה.
+
+== מנות מלאות ומנות מתקרבות ==
+נסמן את המנות המתקרבות של <math>x=[a_0;a_1,a_2,\dots]</math> ב-<math>A_0/B_0,\ A_1/B_1,\ A_2/B_2,\dots</math>. אז לכל <math>k\ge0</math>
+:<math>x = \frac{A_k\, \zeta_{k+1} + A_{k-1}}{B_k\, \zeta_{k+1} + B_{k-1}},</math>
+(עם <math>A_{-1}=1,\ B_{-1}=0</math>). זה נובע מכך ש-<math>x=[a_0;a_1,\dots,a_k,\zeta_{k+1}]</math>, ומנוסחת הנסיגה של המנות המתקרבות, <math>A_{k+1}=a_{k+1}A_k+A_{k-1}</math>, כשמציבים את <math>\zeta_{k+1}</math> במקום <math>a_{k+1}</math>.
+
+המנות המתקרבות של שבר משולב אינסופי מתקרבות ל-<math>x</math> בזיגזג:
+:<math>\frac{A_0}{B_0} \lt \frac{A_2}{B_2} \lt \frac{A_4}{B_4} \lt \cdots \lt x \lt \cdots \lt \frac{A_5}{B_5} \lt \frac{A_3}{B_3} \lt \frac{A_1}{B_1}.</math>
+לכן <math>x</math> תמיד בין שתי מנות מתקרבות עוקבות, והנוסחה שלמעלה מבטאת אותו כ"ממוצע משוקלל" מדויק שלהן: הפונקציה <math>t\mapsto \frac{A_kt+A_{k-1}}{B_kt+B_{k-1}}</math> עוברת בין <math>A_{k-1}/B_{k-1}</math> (ב-<math>t=0</math>) ל-<math>A_k/B_k</math> (כש-<math>t\to\infty</math>), וערכיה בשלמים <math>t</math> הם המנות המתקרבות למחצה. המנה המלאה <math>\zeta_{k+1}</math> היא הערך הממשי היחיד של <math>t</math> שנותן בדיוק את <math>x</math>.
+
+== מנות מלאות ומספרים שקולים ==
+=== יחס שקילות בעזרת העתקות מביוס ===
+נתבונן ב[[העתקת מביוס|העתקות]]
+:<math>f(x) = \frac{a + bx}{c + dx},</math>
+כאשר <math>a,b,c,d</math> שלמים ו-<math>ad-bc=\pm1</math>. הקבוצה הזו מכילה את הזהות, סגורה להרכבה, ולכל איבר יש בה הופכי. לכן היא [[חבורה (מבנה אלגברי)|חבורה]], <math>GL(2,\mathbb Z)</math>.
+
+נאמר ששני מספרים ממשיים <math>x</math> ו-<math>y</math> '''שקולים''' (<math>x\sim y</math>) אם <math>y=f(x)</math> עבור העתקה כזו. זה [[יחס שקילות]]. כל המספרים הרציונליים שקולים זה לזה, כי כל רציונלי שקול ל-0. מה לגבי המספרים האי-רציונליים?
+
+=== משפט על מספרים אי-רציונליים שקולים ===
+שני מספרים אי-רציונליים שקולים [[אם ורק אם]] ה"זנבות" האינסופיים של השברים המשולבים שלהם זהים. במדויק: יהיו <math>x,y</math> אי-רציונליים, ונסמן ב-<math>\zeta_k</math> ו-<math>\psi_k</math> את המנות המלאות שלהם. אז <math>x\sim y</math> אם ורק אם יש שלמים חיוביים <math>m,n</math> כך ש-<math>\zeta_m=\psi_n</math>.
+
+כיוון אחד פשוט: <math>x</math> שקול לכל מנה מלאה שלו, לפי הנוסחה של הסעיף הקודם (הדטרמיננטה של המקדמים היא <math>A_kB_{k-1}-A_{k-1}B_k=\pm1</math>). לכן אם <math>\zeta_m=\psi_n</math>, אז <math>x\sim\zeta_m=\psi_n\sim y</math>.
+
+=== דוגמה ===
+ל[[יחס הזהב]] יש השבר המשולב הפשוט ביותר האפשרי: <math>\varphi=[1;1,1,1,\dots]</math>. לפי המשפט, אם בשבר המשולב של <math>x</math> מופיע מנקודה מסוימת הזנב האינסופי <math>[1,1,1,\dots]</math>, אז יש שלמים <math>a,b,c,d</math> עם <math>ad-bc=\pm1</math> כך ש-
+:<math>x = \frac{a + b\varphi}{c + d\varphi}.</math>
+בכיוון ההפוך, השבר המשולב של כל מספר מהצורה הזו מגיע בסופו של דבר לזנב שנראה בדיוק כמו השבר המשולב של <math>\varphi</math>. למשל, <math>\tfrac{-1+3\varphi}{-1+4\varphi}=[0;1,2,2,1,1,1,\dots]</math>.
+
+== קוד ==
+התוכנית מחשבת את המנות המלאות של <math>\pi</math>, בודקת את הנוסחה <math>x=\tfrac{A_k\zeta_{k+1}+A_{k-1}}{B_k\zeta_{k+1}+B_{k-1}}</math>, ומראה שהשברים המשולבים של כמה מספרים מהצורה <math>\tfrac{a+b\varphi}{c+d\varphi}</math> מסתיימים בזנב של אחדות.
+<div dir="ltr"><pre>
+import random
+from mpmath import mp, floor, pi, phi
+
+mp.dps = 200
+def complete_quotients(x, n):
+    z, a = [x], []
+    for _ in range(n):
+        a.append(int(floor(z[-1])))
+        z.append(1 / (z[-1] - a[-1]))
+    return a, z
+
+a, z = complete_quotients(pi, 12)
+print("partial quotients of pi:", a)
+print("complete quotients:", [mp.nstr(t, 8) for t in z[:5]])
+A, B = [1, a[0]], [0, 1]                       # A_{-1}, A_0 and B_{-1}, B_0
+for k in range(1, 12):
+    A.append(a[k] * A[-1] + A[-2])
+    B.append(a[k] * B[-1] + B[-2])
+err = max(abs(pi - (A[k + 1] * z[k + 1] + A[k]) / (B[k + 1] * z[k + 1] + B[k])) for k in range(10))
+print("max error of x = (A_k z_k+1 + A_k-1)/(B_k z_k+1 + B_k-1):", mp.nstr(err, 3))
+
+random.seed(2)
+for _ in range(5):
+    while True:
+        p, q, r, s = (random.randint(-9, 9) for _ in range(4))
+        if p * s - q * r in (1, -1) and r + s * phi != 0:
+            break
+    print((p, q, r, s), complete_quotients((p + q * phi) / (r + s * phi), 14)[0])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+partial quotients of pi: [3, 7, 15, 1, 292, 1, 1, 1, 2, 1, 3, 1]
+complete quotients: ['3.1415927', '7.0625133', '15.996594', '1.0034172', '292.63459']
+max error of x = (A_k z_k+1 + A_k-1)/(B_k z_k+1 + B_k-1): 3.27e-201
+(-1, 3, -1, 4) [0, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+(-1, 1, 0, 1) [0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+(-8, -3, 3, 1) [-3, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+(-8, -5, -5, -3) [1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+(-4, -9, 3, 7) [-2, 1, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+</pre></div>
+
+== ראו גם ==
+* [[שבר משולב]]
+* [[קונטיננט (מתמטיקה)]]
+* [[סוגרי גאוס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]

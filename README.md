@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (710)
+## ערכים (712)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -603,6 +603,7 @@
 * [הוכחה ש-e אי-רציונלי](pages/%D7%94%D7%95%D7%9B%D7%97%D7%94%20%D7%A9-e%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99.md) – Proof that e is irrational
 * [הלמה של זיגל](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%96%D7%99%D7%92%D7%9C.md) – Siegel's lemma
 * [מידת אי-רציונליות](pages/%D7%9E%D7%99%D7%93%D7%AA%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%95%D7%AA.md) – Irrationality measure
+* [מנה מלאה (שבר משולב)](pages/%D7%9E%D7%A0%D7%94%20%D7%9E%D7%9C%D7%90%D7%94%20%28%D7%A9%D7%91%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%91%29.md) – Complete quotient
 * [מנות חלקיות חסומות](pages/%D7%9E%D7%A0%D7%95%D7%AA%20%D7%97%D7%9C%D7%A7%D7%99%D7%95%D7%AA%20%D7%97%D7%A1%D7%95%D7%9E%D7%95%D7%AA.md) – Restricted partial quotients
 * [מספר בריונו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A8%D7%99%D7%95%D7%A0%D7%95.md) – Brjuno number
 * [מספר לגראנז'](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%92%D7%A8%D7%90%D7%A0%D7%96%27.md) – Lagrange number
@@ -616,6 +617,7 @@
 * [משפט שניידר–לאנג](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A9%D7%A0%D7%99%D7%99%D7%93%D7%A8%E2%80%93%D7%9C%D7%90%D7%A0%D7%92.md) – Schneider–Lang theorem
 * [משפט תת-המרחב](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%AA%D7%AA-%D7%94%D7%9E%D7%A8%D7%97%D7%91.md) – Subspace theorem
 * [סדרה שוות-התפלגות](pages/%D7%A1%D7%93%D7%A8%D7%94%20%D7%A9%D7%95%D7%95%D7%AA-%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA.md) – Equidistributed sequence
+* [סוגרי גאוס](pages/%D7%A1%D7%95%D7%92%D7%A8%D7%99%20%D7%92%D7%90%D7%95%D7%A1.md)
 * [ספקטרום מרקוב](pages/%D7%A1%D7%A4%D7%A7%D7%98%D7%A8%D7%95%D7%9D%20%D7%9E%D7%A8%D7%A7%D7%95%D7%91.md) – Markov spectrum
 * [עץ שטרן–ברוקו](pages/%D7%A2%D7%A5%20%D7%A9%D7%98%D7%A8%D7%9F%E2%80%93%D7%91%D7%A8%D7%95%D7%A7%D7%95.md) – Stern–Brocot tree
 * [קונטיננט (מתמטיקה)](pages/%D7%A7%D7%95%D7%A0%D7%98%D7%99%D7%A0%D7%A0%D7%98%20%28%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94%29.md) – Continuant (mathematics)

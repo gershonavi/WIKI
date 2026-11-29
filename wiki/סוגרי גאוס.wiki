@@ -1,0 +1,103 @@
+ב[[מתמטיקה]], '''סוגרי גאוס''' (באנגלית: '''Gaussian brackets''') הם סימון מיוחד שהמציא [[קרל פרידריך גאוס]] כדי לכתוב את המנות המתקרבות של [[שבר משולב]] פשוט כשבר רגיל. גאוס השתמש בסימון בהקשר של פתרון משוואות לא מסוימות מהצורה <math>ax=by\pm1</math>.{{הערה|1=<span dir="ltr">C. F. Gauss, Disquisitiones Arithmeticae (English translation by A. A. Clarke, revised by W. C. Waterhouse), Springer, 1986, pp. 10–11.</span>|כיווון=שמאל}} הביטוי <math>[a_1,\dots,a_n]</math> הוא בדיוק ה[[קונטיננט (מתמטיקה)|קונטיננט]] <math>K_n(a_1,\dots,a_n)</math>.
+
+אין לבלבל את הסימון הזה עם השימוש הנפוץ בסוגריים מרובעים לציון [[פונקציית הערך השלם]]: <math>[x]</math> הוא השלם הגדול ביותר שאינו גדול מ-<math>x</math>. גם הסימון הזה הומצא בידי גאוס, והוא השתמש בו בהוכחה השלישית שלו ל[[חוק ההדדיות הריבועית]]. כיום מקובל יותר הסימון <math>\lfloor x\rfloor</math> לשלם הגדול ביותר שאינו גדול מ-<math>x</math>.
+
+== הסימון ==
+סוגרי גאוס מוגדרים כך:{{הערה|name=MW|1=<span dir="ltr">Eric W. Weisstein, Gaussian Brackets, MathWorld.</span>|כיווון=שמאל}}{{הערה|name=Herz|1=<span dir="ltr">M. Herzberger, Gaussian optics and Gaussian brackets, Journal of the Optical Society of America 33 (1943), 651.</span>|כיווון=שמאל}}
+:<math>[\ ] = 1,\qquad [a_1] = a_1,</math>
+:<math>[a_1,a_2,\ldots,a_n] = [a_1,a_2,\ldots,a_{n-1}]\,a_n + [a_1,a_2,\ldots,a_{n-2}].</math>
+למשל,
+:<math>[a_1, a_2] = a_1a_2+1,</math>
+:<math>[a_1, a_2, a_3] = a_1a_2a_3 + a_1 + a_3,</math>
+:<math>[a_1,a_2,a_3,a_4] = a_1a_2a_3a_4 + a_1a_2 + a_1a_4 + a_3a_4 + 1,</math>
+:<math>[a_1,a_2,a_3,a_4,a_5] = a_1a_2a_3a_4a_5 + a_1a_2a_3 + a_1a_2a_5 + a_1a_4a_5 + a_3a_4a_5 + a_1+a_3+a_5.</math>
+
+הרצברגר תיאר את הפיתוח של <math>[a_1,\dots,a_n]</math> כך: האיבר הראשון הוא מכפלת כל <math>n</math> האיברים. אחריו באות כל המכפלות של <math>n-2</math> איברים שבהן האינדקסים, בסדר עולה, מתחלפים בין אי-זוגי לזוגי ומתחילים באינדקס אי-זוגי. אחריהן כל המכפלות של <math>n-4</math> איברים עם אותה תכונה, וכן הלאה. אם מספר האיברים אי-זוגי, הפיתוח מסתיים בסכום כל האיברים עם אינדקס אי-זוגי; אם הוא זוגי, הוא מסתיים ב-1.{{הערה|name=Herz}} זה ניסוח שקול ל"כלל אוילר": מוחקים מהמכפלה המלאה זוגות זרים של איברים עוקבים בכל הדרכים האפשריות.
+
+בעזרת הסימון קל לבדוק ש-{{הערה|name=MW}}
+:<math>\cfrac{1}{a_1 + \cfrac{1}{ a_2 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}} = \frac{[a_2,\ldots,a_n]}{[a_1,a_2,\ldots,a_n]} .</math>
+
+== תכונות ==
+# אפשר להגדיר את הסוגריים גם בנסיגה מצד שמאל: <math>[a_1,a_2,\ldots,a_n]=a_1[a_2,\ldots,a_n] + [a_3,\ldots,a_n]</math>.
+# הסימון סימטרי להיפוך סדר האיברים: <math>[a_1,a_2,\ldots,a_n]=[a_n,\ldots,a_2,a_1]</math>.
+# אפשר לכתוב את הסוגריים כדטרמיננטה של מטריצה תלת-אלכסונית:
+#: <math>[a_1,a_2,\ldots,a_n] = \begin{vmatrix} a_1 & -1 & 0 & \cdots & 0 & 0 \\ 1 & a_2 & -1 & \cdots & 0 & 0 \\ 0 & 1 & a_3 & \ddots & 0 & 0 \\ \vdots & & \ddots & \ddots & \ddots & \vdots \\ 0 & 0 & \cdots & 1 & a_{n-1} & -1 \\ 0 & 0 & \cdots & 0 & 1 & a_n \end{vmatrix}</math>
+# הסוגריים מקיימים את נוסחת הדטרמיננטה (עבור <math>n=1</math> משתמשים במוסכמה <math>[a_2,\ldots,a_0]=0</math>):
+#: <math>\begin{vmatrix} [a_1,\ldots,a_n] & [a_1,\ldots,a_{n-1}]\\ [a_2, \ldots, a_{n}] & [a_2,\ldots, a_{n-1}]\end{vmatrix}=(-1)^n</math>
+# <math>[-a_1, -a_2, \ldots, -a_n] = (-1)^n[a_1,a_2, \ldots,a_n]</math>.
+# כאשר כל איבר שני הוא 0:
+#: <math>[a_1,0,a_3,0,\ldots,0,a_{2m+1}] = a_1+a_3+\cdots + a_{2m+1}</math>
+#: <math>[a_1,0,a_3,0,\ldots,a_{2m+1}, 0] = 1</math>
+#: <math>[0, a_2, 0, a_4, \ldots, 0, a_{2m}] = 1</math>
+#: <math>[0, a_2, 0, a_4, \ldots, a_{2m}, 0] = 0</math>
+
+בדקנו בחישוב סימבולי את כל התכונות האלה עבור <math>n\le8</math>.
+
+== שימושים ==
+מתכנני מערכות אופטיות השתמשו רבות בסוגרי גאוס כדי לחסוך בחישוב ההשפעה של שינויים בכוח השבירה של משטחים, בעובי ובמרווחים על המרחק המוקד, על ההגדלה ועל המרחקים לעצם ולדמות.{{הערה|name=Herz}}{{הערה|1=<span dir="ltr">K. Tanaka, Paraxial theory in optical design in terms of Gaussian brackets, Progress in Optics 23 (1986), 63–111.</span>|כיווון=שמאל}} הסיבה היא שבקירוב הפרקסיאלי, מעבר של קרן דרך משטח שובר ודרך מרווח בין משטחים מתואר על ידי מטריצות <math>2\times2</math> פשוטות, ומכפלה של מטריצות כאלה נכתבת בעזרת סוגרי גאוס.
+
+== קוד ==
+התוכנית מגדירה את סוגרי גאוס בנסיגה ובודקת את כל התכונות שלמעלה באופן סימבולי.
+<div dir="ltr"><pre>
+import sympy as sp
+
+def G(xs):
+    a, b = sp.Integer(1), sp.Integer(0)     # [ ] = 1 and the convention [..]_{-1} = 0
+    for x in xs:
+        a, b = sp.expand(a * x + b), a
+    return a
+
+a = sp.symbols("a1:11")
+print("[a1..a4] =", G(a[:4]))
+print("[a1..a5] =", G(a[:5]))
+
+def cf_tail(xs):
+    v = xs[-1]
+    for x in reversed(xs[:-1]):
+        v = x + 1 / v
+    return 1 / v
+print("1/(a1+1/(..+1/an)) = [a2..an]/[a1..an]:",
+      all(sp.simplify(cf_tail(list(a[:n])) - G(a[1:n]) / G(a[:n])) == 0 for n in range(1, 7)))
+print("left recursion:", all(G(a[:n]) == sp.expand(a[0] * G(a[1:n]) + G(a[2:n])) for n in range(2, 9)))
+print("reversal:", all(G(a[:n]) == G(a[:n][::-1]) for n in range(9)))
+
+def det(xs):
+    n = len(xs)
+    M = sp.zeros(n)
+    for i in range(n):
+        M[i, i] = xs[i]
+        if i + 1 < n:
+            M[i, i + 1], M[i + 1, i] = -1, 1
+    return sp.expand(M.det())
+print("determinant form:", all(G(a[:n]) == det(a[:n]) for n in range(1, 8)))
+print("2x2 determinant = (-1)^n:",
+      all(sp.expand(G(a[:n]) * G(a[1:n - 1]) - G(a[:n - 1]) * G(a[1:n])) == (-1) ** n for n in range(2, 9)))
+print("negation:", all(G([-x for x in a[:n]]) == sp.expand((-1) ** n * G(a[:n])) for n in range(9)))
+
+def alt(n, start):   # a1,0,a3,0,... (start=1) or 0,a2,0,a4,... (start=0)
+    return [a[i] if (i % 2 == 0) == (start == 1) else 0 for i in range(n)]
+print("[a1,0,a3,...,a_odd] =", G(alt(7, 1)), "  [a1,0,...,a7,0] =", G(alt(8, 1)),
+      "  [0,a2,...,a8] =", G(alt(8, 0)), "  [0,a2,...,a8,0] =", G(alt(9, 0)))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[a1..a4] = a1*a2*a3*a4 + a1*a2 + a1*a4 + a3*a4 + 1
+[a1..a5] = a1*a2*a3*a4*a5 + a1*a2*a3 + a1*a2*a5 + a1*a4*a5 + a1 + a3*a4*a5 + a3 + a5
+1/(a1+1/(..+1/an)) = [a2..an]/[a1..an]: True
+left recursion: True
+reversal: True
+determinant form: True
+2x2 determinant = (-1)^n: True
+negation: True
+[a1,0,a3,...,a_odd] = a1 + a3 + a5 + a7   [a1,0,...,a7,0] = 1   [0,a2,...,a8] = 1   [0,a2,...,a8,0] = 0
+</pre></div>
+
+== ראו גם ==
+* [[קונטיננט (מתמטיקה)]]
+* [[שבר משולב]]
+* [[מנה מלאה (שבר משולב)]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]

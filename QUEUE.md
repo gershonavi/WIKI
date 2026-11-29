@@ -686,7 +686,7 @@ Additive number theory:
 - [ ] Quadratic residuosity problem
 - [ ] Table of costs of operations in elliptic curves
 - [ ] Chain sequence
-- [ ] Complete quotient
+- [x] Complete quotient
 - [x] Continuant (mathematics)
 - [ ] Convergence problem
 - [x] Engel expansion
