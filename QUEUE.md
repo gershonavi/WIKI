@@ -710,7 +710,7 @@ Additive number theory:
 - [ ] Erdős–Diophantine graph
 - [ ] Heegner's lemma
 - [ ] Jacobi–Madden equation
-- [ ] Lonely runner conjecture
+- [x] Lonely runner conjecture
 - [x] The monkey and the coconuts
 - [ ] Norm form
 - [x] Optic equation
