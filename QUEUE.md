@@ -558,7 +558,7 @@ Additive number theory:
 - [ ] Signed-digit representation
 - [x] Sixth power
 - [x] Skew binary number system
-- [ ] Sparse ruler
+- [x] Sparse ruler
 - [x] Stoneham number
 - [ ] Sums of powers
 - [ ] Taniyama's problems
