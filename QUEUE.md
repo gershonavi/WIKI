@@ -641,7 +641,7 @@ Additive number theory:
 - [ ] Lazard's universal ring
 - [ ] Local Euler characteristic formula
 - [ ] Lubin–Tate formal group law
-- [ ] Maillet's determinant
+- [x] Maillet's determinant
 - [ ] Minkowski space (number field)
 - [ ] Modulus (algebraic number theory)
 - [ ] Norm group
