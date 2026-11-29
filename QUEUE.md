@@ -527,7 +527,7 @@ Additive number theory:
 - [ ] Multipartition
 - [x] Multiplicative digital root
 - [ ] Multiplicative independence
-- [ ] Multiplicative partition
+- [x] Multiplicative partition
 - [x] Niven's constant
 - [ ] Non-integer base of numeration
 - [ ] Noncommutative unique factorization domain
