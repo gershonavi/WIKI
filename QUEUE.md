@@ -659,7 +659,7 @@ Additive number theory:
 - [x] 6174 (קיים: קבוע קפרקר)
 - [ ] Arboreal Galois representation
 - [ ] Arithmetic billiards
-- [ ] Dudeney number
+- [x] Dudeney number
 - [ ] Eventually stable polynomial
 - [x] Factorion
 - [x] Juggler sequence
