@@ -666,7 +666,7 @@ Additive number theory:
 - [x] Kaprekar's routine
 - [x] Meertens number
 - [x] Narcissistic number
-- [ ] Perfect digit-to-digit invariant
+- [x] Perfect digit-to-digit invariant
 - [ ] Perfect digital invariant
 - [x] Self number
 - [ ] Sum-product number

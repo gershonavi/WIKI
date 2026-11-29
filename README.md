@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (642)
+## ערכים (644)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -331,11 +331,13 @@
 * [מספר טריזי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%A8%D7%99%D7%96%D7%99.md) – Sphenic number
 * [מספר לוקאס–קרמייקל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1%E2%80%93%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C.md) – Lucas–Carmichael number
 * [מספר מחוספס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%A1%D7%A4%D7%A1.md) – Rough number
+* [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant
 * [מספר מעשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%A9%D7%99.md) – Practical number
 * [מספר מרטנס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%98%D7%A0%D7%A1.md) – Meertens number
 * [מספר מרסן כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A1%D7%9F%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Double Mersenne number
 * [מספר משוכלל אוניטרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%90%D7%95%D7%A0%D7%99%D7%98%D7%A8%D7%99.md) – Unitary perfect number
 * [מספר נרקיסיסטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%A8%D7%A7%D7%99%D7%A1%D7%99%D7%A1%D7%98%D7%99.md) – Narcissistic number
+* [מספר סכום-מכפלה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9B%D7%95%D7%9D-%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.md)
 * [מספר עצמי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%A6%D7%9E%D7%99.md) – Self number
 * [מספר עתיר טוטיינט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%AA%D7%99%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Highly totient number
 * [מספר עתיר קוטוטיינט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%AA%D7%99%D7%A8%20%D7%A7%D7%95%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Highly cototient number
