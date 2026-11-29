@@ -1,0 +1,133 @@
+ב[[מתמטיקה]], '''יחס הכסף העליון''' (באנגלית: '''supersilver ratio''') הוא היחס הגאומטרי שערכו המדויק הוא הפתרון הממשי היחיד של המשוואה
+:<math>x^3=2x^2+1.</math>
+הוא מסומן בדרך כלל <math>\varsigma</math>, וערכו קרוב ל-<math>75/34</math>:{{הערה|name=wp|1=<span dir="ltr">Supersilver ratio, English Wikipedia.</span>|כיווון=שמאל}}
+:<math>\varsigma=2.20556943040059031170\ldots</math>
+(סדרה A356035 ב-OEIS; בדקנו בחישוב). השם בא מאנלוגיה ל[[יחס הכסף]] <math>1+\sqrt2</math>, הפתרון החיובי של <math>x^2=2x+1</math>, ול[[יחס הזהב העליון]].
+
+== הגדרה וצורות סגורות ==
+הגדרה גאומטרית: תיבות שנפחיהן <math>\varsigma^3</math>, <math>\varsigma^2+1</math> ו-<math>\varsigma^2</math> (כשצלע אחת היא 1) מקיימות <math>\varsigma^3=(\varsigma^2+1)+\varsigma^2</math>, וזו המשוואה <math>\varsigma^3-2\varsigma^2-1=0</math>.
+
+הפולינום המינימלי של ההופכי <math>1/\varsigma</math> הוא <math>x^3+2x-1</math>, ולכן <math>1/\varsigma</math> הוא נקודת שבת "על-יציבה" של איטרציית ניוטון
+:<math>x\leftarrow\frac{2x^3+1}{3x^2+2},</math>
+וגם נקודת השבת של האיטרציה <math>x\leftarrow\sqrt{-1+\sqrt{1+x}}</math>, שמקורה בכתיבת המשוואה כ-<math>(x^2+1)^2=1+x</math> (בדקנו בחישוב את שתי האיטרציות).{{הערה|name=wp}} צורה סגורה לפי נוסחת קרדנו היא{{הערה|1=<span dir="ltr">OEIS A356035, Decimal expansion of the real root of x^3 - 2*x^2 - 1.</span>|כיווון=שמאל}}
+:<math>\varsigma=\frac16\left(4+\sqrt[3]{172+12\sqrt{177}}+\sqrt[3]{172-12\sqrt{177}}\right)=\frac23\left(1+2\cosh\left(\frac13\ln\frac{43+3\sqrt{177}}{16}\right)\right).</math>
+
+השבר המשולב של <math>\varsigma</math> הוא <math>[2;4,1,6,2,1,1,1,1,1,1,2,2,1,2,1,\dots]</math> (לא מחזורי), והמתכנסים הראשונים הם <math>2,\ \tfrac94,\ \tfrac{11}5,\ \tfrac{75}{34},\ \tfrac{161}{73},\ \tfrac{236}{107},\dots</math> (בדקנו בחישוב).
+
+== תכונות ==
+* חלוקת <math>x^3-2x^2-1</math> ב-<math>x-\varsigma</math> נותנת <math>x^2+x/\varsigma^2+1/\varsigma</math>, ולכן הצמודים של <math>\varsigma</math> הם
+::<math>x_{1,2}=\frac{-1\pm i\sqrt{8\varsigma^2+3}}{2\varsigma^2}\approx-0.1028\pm0.6655i,</math>
+:שערכם המוחלט <math>1/\sqrt\varsigma\approx0.673</math>.{{הערה|1=בערך האנגלי (בגרסה שראינו) הנוסחה מופיעה בלי המכנה <math>\varsigma^2</math>; בדקנו בחישוב שהמכנה <math>2\varsigma^2</math> הוא הנכון.}} לכן <math>\varsigma</math> הוא מספר פיזו, וחזקותיו קרובות מאוד למספרים שלמים.
+* '''מלבן כסף עליון''' מכיל שני עותקים מוקטנים של עצמו; הזהות המתאימה היא <math>\varsigma=\dfrac{(\varsigma-1)^2+2(\varsigma-1)+1}{\varsigma}</math> (בדקנו בחישוב).
+* <math>\varsigma-1\approx1.2056</math> הוא קצב הגידול של הערך הממוצע של <math>|t_n|</math> ב'''סדרת פיבונאצ'י אקראית''' <math>t_n=t_{n-1}\pm t_{n-2}</math>, שבה הסימן נבחר בהטלת מטבע.{{הערה|name=wp}} חישוב מדויק של הממוצע על כל <math>2^{24}</math> בחירות הסימנים נותן יחסים עוקבים של כ-1.2055 (בדקנו בחישוב).
+
+== סדרות פל מסדר שלישי ==
+מספרי פל מסדר שלישי קשורים ליחס הכסף העליון כפי ש[[סדרת פל|מספרי פל]] ומספרי פל–לוקאס קשורים ליחס הכסף. הסדרה הבסיסית מוגדרת על ידי
+:<math>A_n=2A_{n-1}+A_{n-3},</math>
+ואיבריה הראשונים הם
+:1, 2, 4, 9, 20, 44, 97, 214, 472, 1041, 2296, 5064, …
+(סדרה A008998 ב-OEIS; בדקנו בחישוב). היחס בין איברים עוקבים שואף ל-<math>\varsigma</math>. המספרים מתקבלים כחזקות של המטריצה
+:<math>M=\begin{pmatrix}2&0&1\\1&0&0\\0&1&0\end{pmatrix},</math>
+שהערך העצמי הממשי שלה הוא <math>\varsigma</math>, ו'''סדרת פל–לוקאס מסדר שלישי''' היא העקבות <math>\operatorname{tr}(M^n)</math>: 3, 2, 4, 11, 24, 52, 115, 254, 560, 1235, …
+
+לסדרת פל–לוקאס מסדר שלישי יש '''תכונת פרמה''': אם <math>p</math> ראשוני, אז <math>\operatorname{tr}(M^p)\equiv\operatorname{tr}(M)=2\pmod p</math>. הכיוון ההפוך אינו נכון, אבל המספר הקטן של פסאודו-ראשוניים אי-זוגיים הופך את הסדרה למיוחדת.{{הערה|name=wp}} מתחת ל-200,000 הפסאודו-ראשוניים האי-זוגיים היחידים הם 9, 25, 125, 315 ו-99297 (בדקנו בחישוב). הסדרה משמשת לחיזוק [[מספרי פרן|מבחן הראשוניות של פרן]].
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+import sympy as sp
+from fractions import Fraction
+from collections import Counter
+
+mp.mp.dps = 40
+s = mp.findroot(lambda x: x ** 3 - 2 * x ** 2 - 1, 2.2)
+print("supersilver ratio:", mp.nstr(s, 22))
+print("Cardano:", mp.nstr(((172 + 12 * mp.sqrt(177)) ** (mp.mpf(1) / 3)
+                           + (172 - 12 * mp.sqrt(177)) ** (mp.mpf(1) / 3) + 4) / 6, 22))
+
+x, cf = s, []
+for _ in range(16):
+    a = int(mp.floor(x))
+    cf.append(a)
+    x = 1 / (x - a)
+print("continued fraction:", cf)
+conv = []
+for k in range(1, 7):
+    v = Fraction(cf[k - 1])
+    for a in reversed(cf[:k - 1]):
+        v = a + 1 / v
+    conv.append(str(v))
+print("convergents:", conv)
+
+y = mp.mpf(0.5)
+for _ in range(8):
+    y = (2 * y ** 3 + 1) / (3 * y ** 2 + 2)
+z = mp.mpf(0.5)
+for _ in range(200):
+    z = mp.sqrt(-1 + mp.sqrt(1 + z))
+print("iterations minus 1/s:", mp.nstr(y - 1 / s, 3), mp.nstr(z - 1 / s, 3))
+
+t = sp.symbols('t')
+print("conjugates:", sp.Poly(t ** 3 - 2 * t ** 2 - 1).nroots()[1:])
+print("formula:   ", complex((-1 + 1j * mp.sqrt(8 * s ** 2 + 3)) / (2 * s ** 2)))
+print("rectangle identity:", mp.nstr(s - ((s - 1) ** 2 + 2 * (s - 1) + 1) / s, 3))
+
+A = [1, 2, 4]
+for n in range(3, 14):
+    A.append(2 * A[-1] + A[-3])
+print("third-order Pell:", A[:12])
+M = sp.Matrix([[2, 0, 1], [1, 0, 0], [0, 1, 0]])
+print("traces:", [(M ** n).trace() for n in range(10)])
+
+def trace_mod(n):
+    def mul(X, Y):
+        return [[sum(X[i][k] * Y[k][j] for k in range(3)) % n for j in range(3)] for i in range(3)]
+    R, P, e = [[1, 0, 0], [0, 1, 0], [0, 0, 1]], [[2, 0, 1], [1, 0, 0], [0, 1, 0]], n
+    while e:
+        if e & 1:
+            R = mul(R, P)
+        P = mul(P, P)
+        e >>= 1
+    return (R[0][0] + R[1][1] + R[2][2]) % n
+print("Fermat property for primes < 2000:", all(trace_mod(p) == 2 % p for p in sp.primerange(2, 2000)))
+print("odd pseudoprimes below 200000:",
+      [n for n in range(3, 200000, 2) if trace_mod(n) == 2 and not sp.isprime(n)])
+
+dist, means = Counter({(1, 1): 1}), []
+for n in range(2, 26):
+    new = Counter()
+    for (a, b), c in dist.items():
+        new[(b, b + a)] += c
+        new[(b, b - a)] += c
+    dist = new
+    means.append(sum(abs(b) * c for (a, b), c in dist.items()) / 2 ** (n - 1))
+print("random Fibonacci, ratios of mean |t_n|:", [round(means[i + 1] / means[i], 4) for i in range(18, 23)])
+print("s - 1 =", mp.nstr(s - 1, 6))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+supersilver ratio: 2.205569430400590311702
+Cardano: 2.205569430400590311702
+continued fraction: [2, 4, 1, 6, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1, 2, 1]
+convergents: ['2', '9/4', '11/5', '75/34', '161/73', '236/107']
+iterations minus 1/s: -5.74e-42 1.72e-41
+conjugates: [-0.102784715200295 - 0.665456951152813*I, -0.102784715200295 + 0.665456951152813*I]
+formula:    (-0.10278471520029515+0.6654569511528134j)
+rectangle identity: 4.95e-42
+third-order Pell: [1, 2, 4, 9, 20, 44, 97, 214, 472, 1041, 2296, 5064]
+traces: [3, 2, 4, 11, 24, 52, 115, 254, 560, 1235]
+Fermat property for primes < 2000: True
+odd pseudoprimes below 200000: [9, 25, 125, 315, 99297]
+random Fibonacci, ratios of mean |t_n|: [1.2061, 1.2055, 1.2053, 1.2058, 1.2055]
+s - 1 = 1.20557
+</pre></div>
+
+== ראו גם ==
+* [[יחס הזהב העליון]]
+* [[מספרי פרן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:סדרות של מספרים שלמים]]
