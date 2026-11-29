@@ -593,7 +593,7 @@ Additive number theory:
 - [ ] Meyer's theorem
 - [x] Midy's theorem
 - [ ] Multiplicity-one theorem
-- [ ] Proizvolov's identity
+- [x] Proizvolov's identity
 - [ ] Quintuple product identity
 - [ ] Roth's theorem on arithmetic progressions
 - [ ] Schauenburg–Ng theorem
