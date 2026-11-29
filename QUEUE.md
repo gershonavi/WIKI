@@ -606,7 +606,7 @@ Additive number theory:
 - [ ] Turán–Kubilius inequality
 - [ ] Wiener–Ikehara theorem
 - [x] Zsigmondy's theorem
-- [ ] Erdős–Ulam problem
+- [x] Erdős–Ulam problem
 - [ ] Field with one element
 - [x] Hall's conjecture
 - [x] Mason–Stothers theorem

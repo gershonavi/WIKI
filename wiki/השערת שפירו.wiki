@@ -1,0 +1,58 @@
+ב[[תורת המספרים]], '''השערת שפירו''' (באנגלית: '''Szpiro's conjecture''') קושרת בין ה[[מוליך של עקום אליפטי|מוליך]] של [[עקום אליפטי]] לבין הדיסקרימיננטה שלו. בגרסה מעט שונה היא שקולה ל[[השערת abc]] הידועה. ההשערה קרויה על שם לוסיאן שפירו, שניסח אותה בשנות ה-80 של המאה ה-20.
+
+השערת שפירו והגרסאות השקולות לה תוארו כ"בעיה הפתוחה החשובה ביותר באנליזה דיופנטית",{{הערה|1=<span dir="ltr">D. Goldfeld, Beyond the last theorem, Math Horizons 4 (1996), 26–34.</span>|כיווון=שמאל}} בין השאר בגלל מספר המסקנות הגדול שלה בתורת המספרים, ובהן [[משפט רות]], [[משפט פאלטינגס]],{{הערה|name=Elkies|1=<span dir="ltr">N. D. Elkies, ABC implies Mordell, International Mathematics Research Notices 1991, 99–109.</span>|כיווון=שמאל}} [[השערת פרמה–קטלן]] ובעיית ברוקאר (<math>n!+1=m^2</math>).{{הערה|1=<span dir="ltr">E. Bombieri, Roth's theorem and the abc-conjecture, preprint, ETH Zürich, 1994; C. Pomerance, Computational Number Theory, in: The Princeton Companion to Mathematics, Princeton University Press, 2008, pp. 361–362; A. Dąbrowski, On the diophantine equation x! + A = y<sup>2</sup>, Nieuw Archief voor Wiskunde (IV) 14 (1996), 321–324.</span>|כיווון=שמאל}}
+
+== הניסוח המקורי ==
+ההשערה קובעת שלכל <math>\varepsilon\gt 0</math> יש קבוע <math>C(\varepsilon)</math> כך שלכל עקום אליפטי <math>E</math> המוגדר מעל <math>\mathbb{Q}</math>, עם דיסקרימיננטה מינימלית <math>\Delta</math> ומוליך <math>f</math>,
+:<math>|\Delta| \le C(\varepsilon ) \cdot f^{6+\varepsilon}.</math>
+כלומר, היחס <math>\tfrac{\log|\Delta|}{\log f}</math> ("יחס שפירו") חסום, עד כדי <math>\varepsilon</math>, ב-6 עבור כמעט כל העקומים. המוליך הוא בערך מכפלת הראשוניים שבהם לעקום יש רדוקציה רעה, כלומר הראשוניים שמחלקים את <math>\Delta</math> (עם מעריכים קטנים). לכן ההשערה אומרת שהדיסקרימיננטה אינה יכולה להיות מתחלקת בחזקות גבוהות מאוד של מעט ראשוניים.
+
+'''דוגמה.''' לעקום <math>y^2+y=x^3-x^2-10x-20</math>, העקום בעל המוליך הקטן ביותר, המוליך הוא 11 והדיסקרימיננטה המינימלית <math>-11^5</math>, כך שיחס שפירו שלו הוא 5.
+
+== השערת שפירו המתוקנת ==
+'''השערת שפירו המתוקנת''' קובעת שלכל <math>\varepsilon\gt 0</math> יש קבוע <math>C(\varepsilon)</math> כך שלכל עקום אליפטי <math>E</math> המוגדר מעל <math>\mathbb{Q}</math>, עם האינווריאנטים <math>c_4</math>, <math>c_6</math> (בסימון של [[האלגוריתם של טייט]]) ומוליך <math>f</math>,
+:<math>\max\{|c_4|^3,\ |c_6|^2\} \le C(\varepsilon) \cdot f^{6+\varepsilon}.</math>
+מכיוון ש-<math>1728\Delta=c_4^3-c_6^2</math>, הגרסה המתוקנת חזקה מהמקורית.
+
+=== השערת abc ===
+השערת abc נולדה מניסיונות של ז'וזף אסטרלה ודייוויד מאסר להבין את השערת שפירו,{{הערה|1=<span dir="ltr">I. Fesenko, Arithmetic deformation theory via arithmetic fundamental groups and nonarchimedean theta functions, notes on the work of Shinichi Mochizuki, European Journal of Mathematics 1 (2015), 405–440.</span>|כיווון=שמאל}} ואחר כך הוכח שהיא שקולה להשערת שפירו המתוקנת.{{הערה|1=<span dir="ltr">J. Oesterlé, Nouvelles approches du "théorème" de Fermat, Séminaire Bourbaki exp. 694, Astérisque 161 (1988), 165–186.</span>|כיווון=שמאל}} כיוון אחד של הקשר עובר דרך [[עקום פריי|עקומי פריי]]: לשלשה זרה <math>a+b=c</math> מתאימים את העקום <math>y^2=x(x-a)(x+b)</math>, שהדיסקרימיננטה שלו היא בערך <math>(abc)^2</math> (עד כדי חזקה של 2) והמוליך שלו הוא בערך <math>\operatorname{rad}(abc)</math>. לכן שלשת abc "טובה", שבה <math>c</math> גדול בהרבה מ-<math>\operatorname{rad}(abc)</math>, נותנת עקום עם יחס שפירו גדול.
+
+== מסקנות ==
+ידוע שהשערת שפירו והגרסה המתוקנת שלה גוררות כמה תוצאות והשערות מתמטיות חשובות, ובהן משפט רות,{{הערה|1=<span dir="ltr">M. Waldschmidt, Lecture on the abc Conjecture and Some of Its Consequences, in: Mathematics in the 21st Century, Springer Proceedings in Mathematics & Statistics 98, 2015, pp. 211–230.</span>|כיווון=שמאל}} משפט פאלטינגס,{{הערה|name=Elkies}} השערת פרמה–קטלן, ופתרון שלילי ל[[בעיית ארדש–אולם]].{{הערה|1=<span dir="ltr">H. Pasten, Definability of Frobenius orbits and a result on rational distance sets, Monatshefte für Mathematik 182 (2017), 99–126.</span>|כיווון=שמאל}}
+
+== הוכחות נטענות ==
+באוגוסט 2012 טען שיניצ'י מוצ'יזוקי שהוכיח את השערת שפירו, בעזרת תורה חדשה שפיתח, "תורת טייכמילר הבין-יקומית".{{הערה|1=<span dir="ltr">P. Ball, Proof claimed for deep connection between primes, Nature, 10 September 2012.</span>|כיווון=שמאל}} אבל הקהילה המתמטית לא קיבלה את המאמרים כהוכחה של ההשערה. במרץ 2018 הגיעו פטר שולצה ויאקוב שטיקס למסקנה שיש בהוכחה בעיות חמורות כל כך, ששינויים קטנים לא יצילו את אסטרטגיית ההוכחה.{{הערה|1=<span dir="ltr">P. Scholze, J. Stix, Why abc is still a conjecture, 2018; E. Klarreich, Titans of Mathematics Clash Over Epic Proof of ABC Conjecture, Quanta Magazine, 20 September 2018.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+התוכנית הבאה בודקת כמה מהשלשות הידועות של abc עם "איכות" גבוהה, <math>q=\log c/\log\operatorname{rad}(abc)</math>. שלשות כאלה נותנות, דרך עקומי פריי, עקומים אליפטיים עם יחס שפירו גדול.
+<div dir="ltr"><pre>
+from math import log, prod
+from sympy import primefactors
+
+def rad(n):
+    return prod(primefactors(n))
+
+triples = [(2, 3**10 * 109, 23**5),
+           (11**2, 3**2 * 5**6 * 7**3, 2**21 * 23),
+           (19 * 1307, 7 * 29**2 * 31**8, 2**8 * 3**22 * 5**4),
+           (283, 5**11 * 13**2, 2**8 * 3**8 * 17**3)]
+for a, b, c in triples:
+    print(a + b == c, round(log(c) / log(rad(a * b * c)), 4))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+True 1.6299
+True 1.626
+True 1.6235
+True 1.5808
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Lang, Survey of Diophantine Geometry, Springer, 1997, p. 51.</span>
+* <span dir="ltr">L. Szpiro, Propriétés numériques du faisceau dualisant rélatif, in: Séminaire sur les pinceaux des courbes de genre au moins deux, Astérisque 86 (1981), 44–78.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]
+[[קטגוריה:עקומים אליפטיים]]

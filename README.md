@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (688)
+## ערכים (690)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -49,6 +49,7 @@
 
 ### [בעיות פתוחות בתורת המספרים](categories/%D7%91%D7%A2%D7%99%D7%95%D7%AA%20%D7%A4%D7%AA%D7%95%D7%97%D7%95%D7%AA%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md)
 
+* [בעיית ארדש–אולם](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%90%D7%95%D7%9C%D7%9D.md) – Erdős–Ulam problem
 * [השערות מרסן](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A8%D7%A1%D7%9F.md) – Mersenne conjectures
 * [השערת אנדריקה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%90%D7%A0%D7%93%D7%A8%D7%99%D7%A7%D7%94.md) – Andrica's conjecture
 * [השערת בוניאקובסקי](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%91%D7%95%D7%A0%D7%99%D7%90%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99.md) – Bunyakovsky conjecture
@@ -58,6 +59,7 @@
 * [השערת המתאם הזוגי של מונטגומרי](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%9E%D7%AA%D7%90%D7%9D%20%D7%94%D7%96%D7%95%D7%92%D7%99%20%D7%A9%D7%9C%20%D7%9E%D7%95%D7%A0%D7%98%D7%92%D7%95%D7%9E%D7%A8%D7%99.md) – Montgomery's pair correlation conjecture
 * [השערת ניומן](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A0%D7%99%D7%95%D7%9E%D7%9F.md) – Newman's conjecture
 * [השערת פוליניאק](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%99%D7%90%D7%A7.md) – Polignac's conjecture
+* [השערת שפירו](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A9%D7%A4%D7%99%D7%A8%D7%95.md)
 * [חבורה למחצה 3x+1](pages/%D7%97%D7%91%D7%95%D7%A8%D7%94%20%D7%9C%D7%9E%D7%97%D7%A6%D7%94%203x%2B1.md) – 3x + 1 semigroup
 * [מספר אידוניאלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%99%D7%93%D7%95%D7%A0%D7%99%D7%90%D7%9C%D7%99.md) – Idoneal number
 * [מערכת מכסה](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9E%D7%9B%D7%A1%D7%94.md) – Covering system
