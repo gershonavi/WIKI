@@ -1,0 +1,110 @@
+ב[[מתמטיקה]], '''הקבוע של לוי''' (באנגלית: '''Lévy's constant''', ולעיתים '''הקבוע של חינצ'ין–לוי''') מופיע בתיאור הקצב האסימפטוטי שבו גדלים המכנים של המנות המתקרבות של [[שבר משולב|שברים משולבים]] פשוטים.{{הערה|1=<span dir="ltr">A. Ya. Khinchin, Continued Fractions, Dover, 1997, p. 66.</span>|כיווון=שמאל}}
+
+[[אלכסנדר חינצ'ין]] הראה{{הערה|1=<span dir="ltr">A. Khintchine, Zur metrischen Kettenbruchtheorie, Compositio Mathematica 3 (1936), 275–285.</span>|כיווון=שמאל}} שהמכנים <math>q_n</math> של המנות המתקרבות <math>p_n/q_n</math> בפיתוח לשבר משולב של [[כמעט כל (מתמטיקה)|כמעט כל]] מספר ממשי מקיימים
+:<math>\lim_{n \to \infty}{q_n}^{1/n}= e^{\beta}</math>
+עבור קבוע <math>\beta</math> כלשהו. זמן קצר אחר כך מצא [[פול לוי]]{{הערה|1=<span dir="ltr">P. Lévy, Théorie de l'addition des variables aléatoires, Paris, 1937, p. 320.</span>|כיווון=שמאל}} את הביטוי המפורש
+:<math>e^{\beta} = e^{\pi^2/(12\ln2)} = 3.27582\,29187\,21811\,15978\,7\ldots</math>
+(סדרה A086702 ב-OEIS).
+
+לעיתים השם "הקבוע של לוי" מתייחס ללוגריתם של הביטוי הזה,
+:<math>\beta=\frac{\pi^2}{12\ln2}\approx 1.18656\,91104\ldots</math>
+
+במילים אחרות, עבור מספר "טיפוסי" המכנה של המנה המתקרבת ה-<math>n</math> הוא בערך <math>3.2758^n</math>, והשגיאה <math>|x-p_n/q_n|</math>, שקטנה מ-<math>1/q_n^2</math>, קטנה בערך פי <math>3.2758^2\approx 10.73</math> בכל צעד.
+
+== הקשר לממוצע של יחסי המכנים ==
+הערך של <math>\beta</math> נובע מהתוחלת האסימפטוטית של הלוגריתם של היחס <math>z=q_n/q_{n-1}</math> בין מכנים עוקבים, כי <math>\ln q_n</math> הוא סכום הלוגריתמים של היחסים האלה. מתקיים
+:<math>\frac{q_{n-1}}{q_n}=[0;a_n,a_{n-1},\dots,a_1],</math>
+וההתפלגות של השבר הזה שואפת להתפלגות גאוס–קוזמין, שצפיפותה <math>\tfrac{1}{(1+t)\ln 2}</math> על <math>(0,1)</math>. לכן ליחס <math>z</math> יש צפיפות אסימפטוטית
+:<math>f(z)=\frac{1}{z(z+1)\ln 2}</math>
+עבור <math>z\ge1</math> (ואפס אחרת). זו אכן צפיפות, כי <math>\int_1^\infty \tfrac{dz}{z(z+1)}=\ln 2</math>. מכאן
+:<math>\beta=\int_1^\infty\frac{\ln z}{z(z+1)\ln 2}\,dz=\int_0^1\frac{\ln (1/t)}{(1+t)\ln 2}\,dt=\frac{\pi^2}{12\ln 2}.</math>
+השוויון האחרון נובע מהפיתוח <math>\int_0^1 \frac{-\ln t}{1+t}dt=\sum_{k\ge0}\frac{(-1)^k}{(k+1)^2}=\frac{\pi^2}{12}</math>.
+
+== הקשר למשפט לוכס ==
+ה[[לוגריתם]] בבסיס 10 של הקבוע, <math>\log_{10}e^{\beta}\approx 0.51532\,04171</math>, שווה לחצי מההופכי של הגבול שב[[משפט לוכס]]:
+:<math>\log_{10}e^\beta=\frac{\pi^2}{12\ln2\,\ln10}=\frac12\cdot\frac{\pi^2}{6\ln2\,\ln10}.</math>
+הסיבה: כל מנה מתקרבת מוסיפה בערך <math>2\log_{10}e^\beta\approx1.03</math> ספרות עשרוניות נכונות, ולכן לכל ספרה עשרונית דרושים בערך <math>0.9703</math> איברים.
+
+== הוכחה ==
+ההוכחה הבאה משתמשת ב[[התורה הארגודית|תורה הארגודית]] ובתכונות בסיסיות של שברים משולבים.{{הערה|1=<span dir="ltr">Ergodic Theory with Applications to Continued Fractions, lecture notes, UNCG Summer School in Computational Number Theory, 2020, Lesson 9.</span>|כיווון=שמאל}} נעבוד עם <math>x\in(0,1)</math> אי-רציונלי, ונסמן ב-<math>T(x)=1/x-\lfloor 1/x\rfloor</math> את העתקת גאוס, שמזיזה את השבר המשולב באיבר אחד: <math>T([0;a_1,a_2,\dots])=[0;a_2,a_3,\dots]</math>.
+
+=== למה ===
+לכל <math>n\ge1</math>,
+:<math>\left|\ln x - \ln \frac{p_n(x)}{q_n(x)}\right| \leq \frac{1}{q_n(x)} \leq \frac{1}{F_n},</math>
+כאשר <math>F_n</math> הוא מספר פיבונאצ'י ה-<math>n</math>.
+
+'''הוכחה.''' נגדיר <math>f(t) = \ln\frac{p_n + p_{n-1}t}{q_n + q_{n-1}t}</math>. מתקיים <math>x=\frac{p_n+p_{n-1}T^nx}{q_n+q_{n-1}T^nx}</math>, ולכן הגודל שצריך לחסום הוא <math>|f(T^n x) - f(0)|</math>. מכיוון ש-<math>p_{n-1}q_n-p_nq_{n-1}=\pm1</math>,
+:<math>|f'(t)|=\frac{1}{(p_n + tp_{n-1})(q_n + tq_{n-1})}\le\frac{1}{p_nq_n}\le\frac{1}{q_n}</math>
+לכל <math>t\in[0,1]</math> (כאן <math>p_n\ge1</math> כי <math>n\ge1</math>). לפי [[משפט הערך הממוצע של לגראנז'|משפט הערך הממוצע]], <math>|f(t)-f(0)|\le 1/q_n</math>. המכנים מקיימים <math>q_n=a_nq_{n-1}+q_{n-2}\ge q_{n-1}+q_{n-2}</math> עם <math>q_0=1</math>, <math>q_1\ge1</math>, ולכן הם לפחות כמו [[סדרת פיבונאצ'י]]: <math>q_n\ge F_{n+1}\ge F_n</math>.
+
+=== הטיעון הארגודי ===
+מתקיים <math>p_n(x)=q_{n-1}(Tx)</math> ו-<math>p_1=1</math>. לכן המכפלה הבאה טלסקופית:
+:<math>-\ln q_n(x) = \ln\frac{p_n(x)}{q_n(x)} + \ln\frac{p_{n-1}(Tx)}{q_{n-1}(Tx)} + \dots + \ln\frac{p_1(T^{n-1}x)}{q_1(T^{n-1} x)}.</math>
+לפי הלמה, כל איבר בסכום קרוב ל-<math>\ln T^kx</math>, ולכן
+:<math>-\ln q_n = \ln x + \ln Tx + \dots + \ln T^{n-1}x + \delta,</math>
+כאשר <math>|\delta| \leq \sum_{k=1}^\infty 1/F_k\approx 3.36</math> (קבוע פיבונאצ'י ההופכי). השגיאה חסומה, ולכן לא משפיעה על הגבול של <math>\tfrac1n\ln q_n</math>.
+
+לפי המשפט הארגודי של בירקהוף, מכיוון ש-<math>T</math> ארגודית ביחס למידת גאוס עם הצפיפות <math>\rho(t) = \frac{1}{(1+t) \ln 2}</math>, הגבול <math>\lim_{n \to \infty}\frac{\ln q_n}{n}</math> שווה כמעט תמיד ל-
+:<math>\int_0^1 ( -\ln t )\rho(t)\, dt = \frac{\pi^2}{12\ln 2}.</math>
+
+== דוגמאות ==
+* עבור [[יחס הזהב]] <math>\varphi=[1;1,1,\dots]</math>, המכנים הם מספרי פיבונאצ'י, ולכן <math>q_n^{1/n}\to\varphi\approx1.618</math>, הקטן ביותר האפשרי.
+* עבור <math>\sqrt2=[1;2,2,\dots]</math>, מתקיים <math>q_n=2q_{n-1}+q_{n-2}</math>, ולכן <math>q_n^{1/n}\to1+\sqrt2\approx2.414</math>. באופן כללי, לכל [[אי-רציונל ריבועי]] השבר המשולב מחזורי, והגבול קיים ושווה לשורש מסדר <math>\ell</math> (אורך המחזור) של הערך העצמי הגדול של מכפלת המטריצות <math>\begin{pmatrix}a_k&1\\1&0\end{pmatrix}</math> לאורך המחזור. זהו [[מספר אלגברי]].
+* עבור <math>e=[2;1,2,1,1,4,1,1,6,\dots]</math>, המקדמים גדלים, ו-<math>q_n^{1/n}\to\infty</math>.
+* עבור <math>\pi</math> משערים שהגבול הוא <math>e^\beta</math>, אך הדבר לא הוכח.
+
+== קוד ==
+התוכנית מחשבת את <math>q_n^{1/n}</math> עבור <math>n=2000</math> לכמה מספרים, ובודקת את הערך של <math>\beta</math>, את האינטגרל ואת הקשר למשפט לוכס.
+<div dir="ltr"><pre>
+import math, random
+from mpmath import mp, mpf, floor, log, pi, e, sqrt, phi, quad, inf, exp
+
+mp.dps = 3000
+def qn_root(x, n):
+    """n-th root of the denominator of the n-th convergent of x"""
+    q0, q1 = 0, 1          # q_{-1}, q_0
+    for _ in range(n):
+        x = 1 / (x - floor(x))
+        a = int(floor(x))
+        q0, q1 = q1, a * q1 + q0
+    return math.exp(math.log(q1) / n)
+
+random.seed(3)
+n = 2000
+for name, x in (("pi", pi), ("random", mpf("0." + "".join(random.choice("0123456789") for _ in range(3000)))),
+                ("sqrt(2)", sqrt(2)), ("phi", phi), ("e", e)):
+    print(f"{name:8} q_n^(1/n) = {qn_root(x, n):.4f}")
+
+mp.dps = 25
+beta = pi ** 2 / (12 * log(2))
+print("beta       =", mp.nstr(beta, 15))
+print("e^beta     =", mp.nstr(exp(beta), 22))
+print("integral   =", mp.nstr(quad(lambda z: log(z) / (z * (z + 1) * log(2)), [1, inf]), 15))
+print("log10 e^beta =", mp.nstr(beta / log(10), 10),
+      " half of 1/Lochs =", mp.nstr(pi ** 2 / (6 * log(2) * log(10)) / 2, 10))
+print("1+sqrt(2) =", mp.nstr(1 + sqrt(2), 6), " phi =", mp.nstr(phi, 6))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+pi       q_n^(1/n) = 3.2505
+random   q_n^(1/n) = 3.3547
+sqrt(2)  q_n^(1/n) = 2.4140
+phi      q_n^(1/n) = 1.6178
+e        q_n^(1/n) = 7.4145
+beta       = 1.18656911041563
+e^beta     = 3.275822918721811159788
+integral   = 1.18656911041563
+log10 e^beta = 0.5153204171  half of 1/Lochs = 0.5153204171
+1+sqrt(2) = 2.41421  phi = 1.61803
+</pre></div>
+עבור <math>\pi</math> ועבור המספר האקראי הערכים קרובים ל-<math>3.2758</math>. ההתכנסות איטית, כי התנודות של <math>\tfrac1n\ln q_n</math> סביב <math>\beta</math> הן מסדר גודל <math>1/\sqrt n</math>. עבור <math>e</math> הערך גדול בהרבה ועוד ממשיך לגדול.
+
+== ראו גם ==
+* [[הקבוע של חינצ'ין]]
+* [[משפט לוכס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:קירובים דיופנטיים]]

@@ -691,7 +691,7 @@ Additive number theory:
 - [ ] Convergence problem
 - [ ] Engel expansion
 - [ ] Gaussian brackets
-- [ ] Khinchin's constant
+- [x] Khinchin's constant
 - [ ] Lévy's constant
 - [ ] Markov constant
 - [x] Periodic continued fraction

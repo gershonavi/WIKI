@@ -1,0 +1,138 @@
+ב[[תורת המספרים]], '''הקבוע של חינצ'ין''' (באנגלית: '''Khinchin's constant''') הוא [[קבוע מתמטי]] הקשור לפיתוח ל[[שבר משולב]] פשוט של מספרים ממשיים. [[אלכסנדר חינצ'ין]] הוכיח שעבור [[כמעט כל (מתמטיקה)|כמעט כל]] מספר ממשי <math>x</math>, ל[[ממוצע|ממוצע ההנדסי]] של המקדמים <math>a_1,a_2,\dots</math> בשבר המשולב של <math>x</math> יש גבול סופי, ושהגבול הזה אינו תלוי ב-<math>x</math>. הגבול מסומן <math>K_0</math>.
+
+כלומר, אם
+:<math>x = a_0+\cfrac{1}{a_1+\cfrac{1}{a_2+\cfrac{1}{a_3+\cfrac{1}{\ddots}}}}</math>
+אז כמעט תמיד מתקיים
+:<math>\lim_{n\to\infty}\left(a_1a_2\cdots a_n\right)^{1/n}=K_0 = 2.68545\,20010\,65306\,44530\ldots</math>
+(סדרה A002210 ב-OEIS).
+
+בספרות ישנה יותר השם מופיע לעיתים בתעתיק הצרפתי Khintchine.
+
+== אילו מספרים מקיימים את התכונה ==
+אף שכמעט כל המספרים מקיימים את התכונה, היא לא הוכחה לאף מספר ממשי שלא נבנה במיוחד לשם כך.{{הערה|1=<span dir="ltr">T. Wieting, A Khinchin sequence, Proceedings of the American Mathematical Society 136 (2008), 815–824.</span>|כיווון=שמאל}} על סמך נתונים מספריים משערים שהתכונה מתקיימת, למשל, עבור:
+* [[פאי|<math>\pi</math>]];
+* שורשים של משוואות ממעלה גדולה מ-2, כמו <math>\sqrt[3]{2}</math>;
+* [[לוגריתם טבעי|לוגריתמים טבעיים]] כמו <math>\ln 2</math> ו-<math>\ln 3</math>;
+* [[קבוע אוילר-מסקרוני|קבוע אוילר–מסקרוני]] <math>\gamma</math>;
+* הקבוע של אפרי <math>\zeta(3)</math>;
+* [[קבועי פייגנבאום]] <math>\delta</math> ו-<math>\alpha</math>;
+* הקבוע של חינצ'ין עצמו. אם זה נכון, נובע מכך ש-<math>K_0</math> [[מספר אי-רציונלי|אי-רציונלי]], כי לשבר המשולב של מספר רציונלי יש רק מספר סופי של מקדמים.
+
+מספרים שידוע שאינם מקיימים את התכונה:
+* [[מספר רציונלי|מספרים רציונליים]], שהשבר המשולב שלהם סופי;
+* שורשים של משוואות ריבועיות, כמו שורשים ריבועיים של שלמים ו[[יחס הזהב]] <math>\varphi</math>. השבר המשולב שלהם [[שבר משולב מחזורי|מחזורי]], ולכן הממוצע ההנדסי מתכנס לממוצע ההנדסי של המחזור. למשל, עבור <math>\sqrt2=[1;2,2,2,\dots]</math> הגבול הוא 2, ועבור <math>\varphi</math> הגבול הוא 1;
+* [[E (קבוע מתמטי)|<math>e</math>]], שהשבר המשולב שלו הוא <math>[2;1,2,1,1,4,1,1,6,\dots]</math>. המקדמים הגדולים בו גדלים לינארית, ולכן הממוצע ההנדסי שואף לאינסוף, אם כי לאט מאוד.
+
+בדקנו בחישוב את 10,000 המקדמים הראשונים: הממוצע ההנדסי שלהם הוא כ-2.663 עבור <math>\pi</math>, כ-2.655 עבור <math>\sqrt[3]{2}</math>, בדיוק 2 עבור <math>\sqrt2</math>, וכ-5.63 עבור <math>e</math>, ערך שעוד ממשיך לעלות.
+
+== ביטויים כטורים ומכפלות ==
+הקבוע נתון על ידי המכפלה האינסופית
+:<math>K_0=\prod_{r=1}^\infty \left( 1+\frac{1}{r(r+2)}\right)^{\log_2 r},</math>
+כלומר
+:<math>\ln K_0=\sum_{r=1}^\infty \ln\left( 1+\frac{1}{r(r+2)}\right)\log_2 r .</math>
+הטור הזה מתכנס לאט מאוד: האיבר ה-<math>r</math> הוא בערך <math>\log_2 r/r^2</math>, והזנב אחרי <math>N</math> איברים הוא בערך <math>(\ln N+1)/(N\ln 2)</math>. בדקנו בחישוב: סכום של שני מיליון איברים נותן <math>2.68542\ldots</math>, ורק אחרי תיקון הזנב מתקבל <math>2.6854520\ldots</math>.
+
+ביטוי מתכנס מהר הרבה יותר הוא טור זטא רציונלי:{{הערה|1=<span dir="ltr">D. H. Bailey, J. M. Borwein, R. E. Crandall, On the Khintchine constant, Mathematics of Computation 66 (1997), 417–431.</span>|כיווון=שמאל}}
+:<math>\ln K_0 = \frac{1}{\ln 2} \sum_{n=1}^\infty \frac {\zeta (2n)-1}{n} \sum_{k=1}^{2n-1} \frac{(-1)^{k+1}}{k},</math>
+כאשר <math>\zeta</math> היא [[פונקציית זטא של רימן]]. מכיוון ש-<math>\zeta(2n)-1\approx 4^{-n}</math>, כל איבר מוסיף בערך 0.6 ספרות עשרוניות. כדי להאיץ עוד יותר אפשר להפריד את <math>N-1</math> האיברים הראשונים:
+:<math>\ln K_0 = \frac{1}{\ln 2} \left[ -\sum_{k=2}^N \ln \frac{k-1}{k}\, \ln \frac{k+1}{k} + \sum_{n=1}^\infty \frac {\zeta (2n,N+1)}{n} \sum_{k=1}^{2n-1} \frac{(-1)^{k+1}}{k} \right],</math>
+כאשר <math>\zeta(s,a)</math> היא פונקציית זטא של הורוויץ. יש גם ביטוי בעזרת הדילוגריתם <math>\operatorname{Li}_2</math>:
+:<math>\ln \frac{K_0}{2} = \frac{1}{\ln 2} \left[ \operatorname{Li}_2 \left( -\frac{1}{2} \right) + \frac{1}{2}\sum_{k=2}^\infty (-1)^k \operatorname{Li}_2 \left( \frac{4}{k^2} \right) \right].</math>
+בדקנו בחישוב ששלושת הביטויים (המכפלה, טור הזטא וטור הדילוגריתם) נותנים את אותו ערך.
+
+== אינטגרלים ==
+כמה [[אינטגרל]]ים קשורים לקבוע:{{הערה|1=<span dir="ltr">Eric W. Weisstein, Khinchin's Constant, MathWorld.</span>|כיווון=שמאל}}
+:<math>\int_0^1 \frac{\log_2 \lfloor 1/x \rfloor}{x+1}\, dx = \ln K_0</math>
+:<math>\int_0^1 \frac{\log_2\big(\Gamma(2+x)\Gamma(2-x)\big)}{x(x+1)}\, dx = \ln K_0-\ln2</math>
+:<math>\int_0^1 \frac{1}{x(x+1)}\log_2\left(\frac{\pi x (1-x^2)}{\sin \pi x}\right) dx = \ln K_0 - \ln2</math>
+:<math>\int_0^\pi \frac{\log_2(x|\cot x|)}{x}\, dx = \ln K_0 - \frac12\ln2 - \frac{\pi^2}{12\ln 2}</math>
+כאן <math>\Gamma</math> היא [[פונקציית גמא]]. האינטגרל הראשון שקול ישירות למכפלה: על הקטע <math>\left(\tfrac{1}{k+1},\tfrac1k\right]</math> מתקיים <math>\lfloor 1/x\rfloor = k</math>, ו-
+:<math>\int_{1/(k+1)}^{1/k}\frac{dx}{1+x}=\ln\frac{1+1/k}{1+1/(k+1)}=\ln\left(1+\frac{1}{k(k+2)}\right).</math>
+בדקנו בחישוב את ארבעת האינטגרלים.
+
+== סקיצה של ההוכחה ==
+ההוכחה שלהלן היא של צ'סלב ריל-נרדזבסקי,{{הערה|1=<span dir="ltr">C. Ryll-Nardzewski, On the ergodic theorems (II) (Ergodic theory of continued fractions), Studia Mathematica 12 (1951), 74–79.</span>|כיווון=שמאל}} והיא פשוטה בהרבה מההוכחה המקורית של חינצ'ין, שלא השתמשה ב[[התורה הארגודית|תורה הארגודית]].
+
+המקדם <math>a_0</math> אינו משפיע על הגבול, ו[[מידת לבג]] של קבוצת הרציונליים היא אפס. לכן מספיק לטפל במספרים האי-רציונליים בקטע היחידה, <math>I=[0,1]\setminus\mathbb{Q}</math>. הם נמצאים בהתאמה חד-חד-ערכית עם שברים משולבים אינסופיים <math>[0;a_1,a_2,\dots]</math>, שנכתוב בקיצור <math>[a_1,a_2,\dots]</math>. נגדיר את העתקת ההזזה
+:<math>T([a_1,a_2,a_3,\dots])=[a_2,a_3,\dots],</math>
+כלומר <math>T(x)=1/x-\lfloor 1/x\rfloor</math> (העתקת גאוס). לכל קבוצת בורל <math>E\subseteq I</math> נגדיר את מידת גאוס–קוזמין
+:<math>\mu(E)=\frac{1}{\ln 2}\int_E\frac{dx}{1+x}.</math>
+זו [[אקסיומות ההסתברות|מידת הסתברות]], שקולה למידת לבג (יש להן אותן קבוצות ממידה אפס), ו-<math>T</math> שומרת עליה. החלק הקשה בהוכחה הוא להראות ש-<math>T</math> ארגודית ביחס ל-<math>\mu</math>. מכאן, לפי המשפט הארגודי של בירקהוף, לכל פונקציה <math>f</math> אינטגרבילית ביחס ל-<math>\mu</math>:
+:<math>\lim_{n\to\infty} \frac 1n\sum_{k=0}^{n-1}f\left(T^k x\right)=\int_I f \,d\mu</math>
+עבור <math>\mu</math>-כמעט כל <math>x\in I</math>. נבחר <math>f([a_1,a_2,\dots])=\ln a_1</math>. אז <math>f(T^kx)=\ln a_{k+1}</math>, ו-<math>f</math> קבועה ושווה ל-<math>\ln r</math> על הקטע <math>\left(\tfrac{1}{r+1},\tfrac1r\right)</math>, שמידתו <math>\log_2\left(1+\tfrac{1}{r(r+2)}\right)</math>. לכן
+:<math>\lim_{n\to\infty}\frac 1n\sum_{k=1}^{n}\ln a_k = \sum_{r=1}^\infty\ln r\,\log_2\left(1+\frac{1}{r(r+2)}\right)=\ln K_0 .</math>
+לקיחת אקספוננט בשני האגפים נותנת את הממוצע ההנדסי משמאל ואת <math>K_0</math> מימין.
+
+ההסתברות <math>\log_2\left(1+\tfrac{1}{r(r+2)}\right)</math> שמקדם "טיפוסי" שווה ל-<math>r</math> היא התפלגות גאוס–קוזמין. לפיה, למשל, בערך 41.5% מהמקדמים שווים ל-1.
+
+== הכללות ==
+אפשר לראות את <math>K_0</math> כאיבר הראשון בסדרה של [[ממוצע מוכלל|ממוצעים מוכללים]] (ממוצעי הלדר) של מקדמי השבר המשולב. הממוצע המוכלל מסדר <math>p</math> של סדרה <math>a_n</math> הוא
+:<math>K_p=\lim_{n\to\infty} \left[\frac{1}{n}\sum_{k=1}^n a_k^p \right]^{1/p}.</math>
+עבור מקדמים של שבר משולב, לפי התפלגות גאוס–קוזמין, מתקבל כמעט תמיד
+:<math>K_p=\left[\sum_{k=1}^\infty -k^p \log_2\left( 1-\frac{1}{(k+1)^2} \right) \right]^{1/p}.</math>
+האיבר ה-<math>k</math> בטור הוא בערך <math>k^{p-2}/\ln2</math>, ולכן הטור סופי בדיוק כאשר <math>p\lt 1</math>. הערך <math>K_0</math> מתקבל בגבול <math>p\to0</math>.
+
+ה[[ממוצע הרמוני|ממוצע ההרמוני]] (<math>p=-1</math>) הוא
+:<math>K_{-1}=1.74540\,56624\,0734\ldots</math>
+(סדרה A087491 ב-OEIS).
+
+הממוצע החשבוני (<math>p=1</math>) מתבדר: <math>\tfrac1n\sum_{k=1}^n a_k\to\infty</math> כמעט תמיד. בפרט, המקדמים אינם חסומים כמעט תמיד. מספרים שמקדמיהם חסומים, כמו המספרים עם [[מנות חלקיות חסומות]], הם קבוצה ממידה אפס.
+
+== בעיות פתוחות ==
+כאמור, לא ידוע אף מספר "טבעי" (כמו <math>\pi</math> או <math>\gamma</math>) שעבורו הוכח שהממוצע ההנדסי של המקדמים שואף ל-<math>K_0</math>. גם לא ידוע אם <math>K_0</math> עצמו רציונלי, [[מספר אלגברי|אלגברי]] אי-רציונלי או [[מספר טרנסצנדנטי|טרנסצנדנטי]].
+
+== קוד ==
+התוכנית הבאה מחשבת את <math>K_0</math> מטור הזטא, משווה אותו לערך המובנה ב-mpmath, מחשבת את <math>K_{-1}</math>, ובודקת את הממוצע ההנדסי של 3,000 המקדמים הראשונים של כמה מספרים. היא גם בודקת את שכיחות המקדם 1 לעומת התחזית <math>\log_2(4/3)</math>.
+<div dir="ltr"><pre>
+import math
+from mpmath import mp, mpf, zeta, log, exp, nsum, inf, floor, pi, e, sqrt, cbrt, khinchin
+
+mp.dps = 30
+# rational zeta series, 60 terms
+s = 0
+for n in range(1, 61):
+    inner = sum(mpf((-1) ** (k + 1)) / k for k in range(1, 2 * n))
+    s += (zeta(2 * n) - 1) / n * inner
+K0 = exp(s / log(2))
+print("K0 (zeta series) =", mp.nstr(K0, 22))
+print("K0 (mpmath)      =", mp.nstr(khinchin, 22))
+Km1 = 1 / nsum(lambda k: -log(1 - 1 / (k + 1) ** 2, 2) / k, [1, inf])
+print("K_-1 =", mp.nstr(Km1, 15))
+
+mp.dps = 4000
+def cf(x, n):
+    out = []
+    for _ in range(n):
+        a = int(floor(x))
+        out.append(a)
+        x = 1 / (x - a)
+    return out
+
+for name, x in (("pi", pi), ("cbrt(2)", cbrt(2)), ("sqrt(2)", sqrt(2)), ("e", e)):
+    c = cf(x, 3001)[1:]
+    gm = math.exp(sum(math.log(a) for a in c) / len(c))
+    ones = c.count(1) / len(c)
+    print(f"{name:8} geometric mean {gm:.4f}   share of 1s {ones:.3f}")
+print("predicted share of 1s", round(math.log2(4 / 3), 3))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+K0 (zeta series) = 2.68545200106530644531
+K0 (mpmath)      = 2.68545200106530644531
+K_-1 = 1.74540566240735
+pi       geometric mean 2.6664   share of 1s 0.420
+cbrt(2)  geometric mean 2.6308   share of 1s 0.423
+sqrt(2)  geometric mean 2.0000   share of 1s 0.000
+e        geometric mean 5.4741   share of 1s 0.585
+predicted share of 1s 0.415
+</pre></div>
+
+== ראו גם ==
+* [[משפט לוכס]]
+* [[הקבוע של לוי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:קירובים דיופנטיים]]
