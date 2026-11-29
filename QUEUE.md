@@ -722,7 +722,7 @@ Additive number theory:
 - [ ] Table of prime factors
 - [x] Singly and doubly even
 - [x] Geometry of numbers
-- [ ] Minkowski's second theorem
+- [x] Minkowski's second theorem
 - [ ] Doignon's theorem
 - [ ] Ehrhart's volume conjecture
 - [ ] Klein polyhedron
