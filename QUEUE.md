@@ -574,7 +574,7 @@ Additive number theory:
 - [ ] Davenport–Schmidt theorem
 - [x] Eisenstein's theorem
 - [x] Erdős–Fuchs theorem
-- [ ] Erdős–Szemerédi theorem
+- [x] Erdős–Szemerédi theorem
 - [x] Euclid–Euler theorem (קיים: מספר משוכלל)
 - [ ] Faltings' product theorem
 - [x] Freiman's theorem
