@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (628)
+## ערכים (630)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -276,6 +276,7 @@
 * [משפט לוקאס](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1.md) – Lucas's theorem
 * [משפט ליניק](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9C%D7%99%D7%A0%D7%99%D7%A7.md) – Linnik's theorem
 * [משפט מידי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%93%D7%99.md) – Midy's theorem
+* [משפט סופי ז'רמן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%95%D7%A4%D7%99%20%D7%96%27%D7%A8%D7%9E%D7%9F.md) – Sophie Germain's theorem
 * [משפט סקולם–מאהלר–לך](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%A7%D7%95%D7%9C%D7%9D%E2%80%93%D7%9E%D7%90%D7%94%D7%9C%D7%A8%E2%80%93%D7%9C%D7%9A.md) – Skolem–Mahler–Lech theorem
 * [משפט פויטר–פוליה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%99%D7%98%D7%A8%E2%80%93%D7%A4%D7%95%D7%9C%D7%99%D7%94.md) – Fueter–Pólya theorem
 * [משפט פון שטאודט–קלאוזן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%9F%20%D7%A9%D7%98%D7%90%D7%95%D7%93%D7%98%E2%80%93%D7%A7%D7%9C%D7%90%D7%95%D7%96%D7%9F.md) – Von Staudt–Clausen theorem
@@ -347,6 +348,7 @@
 * [סדרת מיאן–צ'אולה](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%9E%D7%99%D7%90%D7%9F%E2%80%93%D7%A6%27%D7%90%D7%95%D7%9C%D7%94.md) – Mian–Chowla sequence
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
+* [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md)
 * [ראשוני בית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%99%D7%AA.md) – Home prime
 * [ראשוני פרימוריאלי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%99%D7%9E%D7%95%D7%A8%D7%99%D7%90%D7%9C%D7%99.md) – Primorial prime
 

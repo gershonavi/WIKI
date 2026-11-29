@@ -599,7 +599,7 @@ Additive number theory:
 - [ ] Schauenburg–Ng theorem
 - [ ] Shimura's reciprocity law
 - [ ] Siegel–Weil formula
-- [ ] Sophie Germain's theorem
+- [x] Sophie Germain's theorem
 - [x] Størmer's theorem
 - [ ] Szemerédi's theorem
 - [ ] Thomae's formula
