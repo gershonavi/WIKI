@@ -471,7 +471,7 @@ Additive number theory:
 - [ ] Character group
 - [ ] Cobham's theorem
 - [ ] Contou-Carrère symbol
-- [ ] Covering set
+- [x] Covering set
 - [ ] Cube (algebra)
 - [ ] Cunningham number
 - [ ] Cyclic number (group theory)
