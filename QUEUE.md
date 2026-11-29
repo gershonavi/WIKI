@@ -442,5 +442,5 @@ Additive number theory:
 - [x] Tonelli–Shanks algorithm
 - [x] Cipolla's algorithm
 - [x] Baby-step giant-step
-- [ ] Montgomery modular multiplication
+- [x] Montgomery modular multiplication
 - [ ] Barrett reduction

@@ -1,0 +1,257 @@
+ב[[חשבון מודולרי]] חישובי, '''כפל מודולרי של מונטגומרי''', או בקיצור '''כפל מונטגומרי''', הוא שיטה לביצוע מהיר של כפל מודולרי. את השיטה הציג ב-1985 המתמטיקאי האמריקאי [[פיטר מונטגומרי]].{{הערה|שם=montg1985|1=<span dir="ltr">P. Montgomery, Modular multiplication without trial division, Mathematics of Computation 44 (1985), pp. 519–521.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">M. Kochanski, [https://web.archive.org/web/20100327211550/http://www.nugae.com/encryption/fap4/montgomery.htm Montgomery Multiplication] (an informal explanation).</span>|כיווון=שמאל}}
+
+כפל מונטגומרי מתבסס על הצגה מיוחדת של מספרים, שנקראת '''צורת מונטגומרי'''. האלגוריתם משתמש בצורות המונטגומרי של <math>a</math> ושל <math>b</math> כדי לחשב ביעילות את צורת המונטגומרי של <math>ab \bmod N</math>. היעילות נובעת מהימנעות מפעולות חילוק יקרות. בכפל מודולרי רגיל מצמצמים את המכפלה <math>ab</math>, שאורכה כפול, על ידי חילוק ב-<math>N</math> ושמירת השארית בלבד; החילוק הזה דורש הערכה של ספרות המנה ותיקונים. צורת מונטגומרי, לעומת זאת, תלויה בקבוע <math>R > N</math> ש[[מספרים זרים|זר]] ל-<math>N</math>, והחילוק היחיד שנדרש בכפל מונטגומרי הוא חילוק ב-<math>R</math>. אפשר לבחור את <math>R</math> כך שהחילוק בו יהיה קל, וזה משפר מאוד את מהירות האלגוריתם. במחשבים בינאריים <math>R</math> הוא תמיד חזקה של 2, כי חילוק בחזקת 2 מתבצע בהזזת סיביות.
+
+מכיוון שצריך להמיר את <math>a</math> ואת <math>b</math> לצורת מונטגומרי ואת המכפלה בחזרה ממנה, חישוב של מכפלה בודדת בכפל מונטגומרי איטי יותר מהאלגוריתם הרגיל או מ[[צמצום בארט]]. אבל כשמבצעים כפלים רבים ברצף, כמו ב[[העלאה בחזקה מודולרית]], אפשר להשאיר את תוצאות הביניים בצורת מונטגומרי, ואז ההמרות בהתחלה ובסוף הן חלק זניח מהחישוב. מערכות הצפנה חשובות רבות, כמו [[RSA]] ו[[פרוטוקול דיפי-הלמן|החלפת מפתחות דיפי–הלמן]], מבוססות על פעולות אריתמטיות מודולו מספר אי-זוגי גדול, ועבורן חישוב בכפל מונטגומרי עם <math>R</math> שהוא חזקה של 2 מהיר יותר מהחלופות הזמינות.{{הערה|1=<span dir="ltr">A. J. Menezes, P. C. van Oorschot, S. A. Vanstone, Handbook of Applied Cryptography, CRC Press, 1996, chapter 14.</span>|כיווון=שמאל}}
+
+== חשבון מודולרי ==
+יהי <math>N</math> מודולוס, מספר שלם חיובי. [[חוג מנה|חוג המנה]] <math>\mathbf{Z}/N\mathbf{Z}</math> מורכב ממחלקות השאריות מודולו <math>N</math>, כלומר מקבוצות מהצורה
+:<math>\{ a + kN \colon k \in \mathbf{Z} \},</math>
+כאשר <math>a</math> עובר על השלמים. מחלקת השאריות של <math>a</math> מסומנת <math>\bar a</math>, ושוויון בין מחלקות שאריות נקרא חפיפה ומסומן <math>\bar a \equiv \bar b \pmod{N}</math>. אי אפשר לשמור מחלקת שאריות שלמה במחשב, כי יש בה אינסוף איברים. במקום זאת שומרים נציגים, ולפי המוסכמה אלה המספרים <math>a</math> עם <math>0 \le a \le N - 1</math>. הנציג של <math>\bar a</math> נכתב <math>a \bmod N</math>. כשכותבים חפיפות נהוג לזהות מספר שלם עם המחלקה שהוא מייצג, ואז השוויון שלמעלה נכתב <math>a \equiv b \pmod N</math>.
+
+פעולות על מחלקות שאריות מתבצעות קודם כפעולות על המספרים השלמים המייצגים אותן, ואז מחשבים את הנציג של מחלקת התוצאה. למשל, אם <math>N = 17</math>, הסכום של <math>\bar 7</math> ו-<math>\bar{15}</math> מחושב על ידי הסכום השלם <math>7 + 15 = 22</math>, ואז <math>22 \bmod 17 = 5</math>, ולכן <math>\bar 7 + \bar{15} \equiv \bar 5 \pmod{17}</math>.
+
+== צורת מונטגומרי ==
+אם <math>a</math> ו-<math>b</math> מספרים שלמים בתחום <math>[0, N - 1]</math>, הסכום שלהם בתחום <math>[0, 2N - 2]</math> וההפרש בתחום <math>[-N + 1, N - 1]</math>, ולכן כדי לקבל את הנציג ב-<math>[0, N - 1]</math> צריך לכל היותר חיסור או חיבור אחד של <math>N</math>. אבל המכפלה <math>ab</math> נמצאת בתחום <math>[0, (N-1)^2]</math>. אחסון המכפלה השלמה <math>ab</math> דורש פי שניים סיביות, וכדי למצוא ביעילות את הנציג ב-<math>[0, N - 1]</math> צריך חילוק. מבחינה מתמטית, המספר בין 0 ל-<math>N - 1</math> החופף ל-<math>ab</math> נתון על ידי [[חילוק עם שארית]]:
+:<math>ab = qN + r,</math>
+כאשר <math>q = \lfloor ab / N \rfloor</math> והשארית <math>r = ab \bmod N</math> נמצאת בתחום <math>[0, N - 1]</math>. למשל, שוב עם <math>N = 17</math>, המכפלה <math>\bar 7 \cdot \bar{15}</math> מחושבת כך: <math>7 \cdot 15 = 105</math>, <math>\lfloor 105 / 17 \rfloor = 6</math>, ו-<math>105 - 6 \cdot 17 = 105 - 102 = 3</math>.
+
+מכיוון שחישוב <math>q</math> דורש חילוק, הוא יקר על רוב סוגי החומרה. צורת מונטגומרי היא דרך אחרת להציג את איברי החוג, שבה אפשר לחשב מכפלות מודולריות בלי חילוקים יקרים. חילוקים עדיין נחוצים, אבל הם מתבצעים במחלק אחר, <math>R</math>. אפשר לבחור את המחלק הזה כחזקה של 2, שבה החילוק מוחלף בהזזה, או כמספר שלם של מילות מכונה, שבו החילוק מוחלף בהשמטת מילים. החילוקים האלה מהירים, ולכן רוב העלות של חישוב מכפלות מודולריות בצורת מונטגומרי היא העלות של מכפלות רגילות.
+
+המודולוס העזר <math>R</math> צריך להיות מספר שלם חיובי עם <math>\gcd(R, N) = 1</math>. לצורכי חישוב צריך גם שחילוק וצמצום מודולו <math>R</math> יהיו זולים, והמודולוס אינו שימושי לכפל מודולרי אלא אם <math>R > N</math>. '''צורת המונטגומרי''' של מחלקת השאריות <math>\bar a</math> ביחס ל-<math>R</math> היא <math>aR \bmod N</math>, כלומר הנציג של המחלקה <math>\overline{aR}</math>. למשל, אם <math>N = 17</math> ו-<math>R = 100</math>, צורות המונטגומרי של 3, 5, 7 ו-15 הן <math>300 \bmod 17 = 11</math>, <math>500 \bmod 17 = 7</math>, <math>700 \bmod 17 = 3</math> ו-<math>1500 \bmod 17 = 4</math>.
+
+חיבור וחיסור בצורת מונטגומרי זהים לחיבור ולחיסור מודולריים רגילים, בגלל חוק הפילוג:
+:<math>aR + bR = (a + b)R, \qquad aR - bR = (a - b)R.</math>
+הפעולה בצורת מונטגומרי אינה מאבדת מידע לעומת הפעולה בחוג המנה <math>\mathbf{Z}/N\mathbf{Z}</math>: מכיוון ש-<math>\gcd(R, N) = 1</math>, הכפל ב-<math>R</math> הוא [[איזומורפיזם]] של החבורה החיבורית <math>\mathbf{Z}/N\mathbf{Z}</math>. למשל, <math>(7 + 15) \bmod 17 = 5</math>, ובצורת מונטגומרי <math>(3 + 4) \bmod 17 = 7</math>, וזו אכן צורת המונטגומרי של 5.
+
+הכפל בצורת מונטגומרי, לעומת זאת, נראה מסובך יותר. המכפלה הרגילה של <math>aR</math> ו-<math>bR</math> אינה מייצגת את המכפלה של <math>a</math> ו-<math>b</math>, כי יש בה גורם <math>R</math> מיותר:
+:<math>(aR \bmod N)(bR \bmod N) \bmod N = (abR)R \bmod N.</math>
+כדי לחשב מכפלות בצורת מונטגומרי צריך להיפטר מהגורם <math>R</math> המיותר. חילוק ב-<math>R</math> הוא זול, אבל המכפלה <math>(aR \bmod N)(bR \bmod N)</math> אינה מתחלקת ב-<math>R</math>, כי פעולת המודולו הרסה את התכונה הזו. למשל, המכפלה של צורות המונטגומרי של 7 ו-15 מודולו 17, עם <math>R = 100</math>, היא המכפלה של 3 ו-4, כלומר 12, ו-12 אינו מתחלק ב-100.
+
+אפשר להיפטר מהגורם <math>R</math> על ידי כפל במספר שלם <math>R'</math> המקיים <math>RR' \equiv 1 \pmod N</math>, כלומר <math>R'</math> שמחלקת השאריות שלו היא ה[[הופכי כפלי מודולרי|הופכי המודולרי]] של <math>R</math> מודולו <math>N</math>. אז, מודולו <math>N</math>,
+:<math>(aR \bmod N)(bR \bmod N)R' \equiv (aR)(bR)R^{-1} \equiv (ab)R \pmod{N}.</math>
+המספר <math>R'</math> קיים כי <math>R</math> ו-<math>N</math> זרים, ואפשר לבנות אותו ב[[אלגוריתם אוקלידס המורחב]]. האלגוריתם מוצא ביעילות מספרים <math>R'</math> ו-<math>N'</math> המקיימים את [[הלמה של בזו|זהות בזו]] עם <math>0 \lt R' \lt N</math>, <math>0 \lt N' \lt R</math> ו-
+:<math>RR' - NN' = 1.</math>
+כך אפשר לכפול בצורת מונטגומרי: כופלים את <math>aR \bmod N</math>, את <math>bR \bmod N</math> ואת <math>R'</math> כמספרים שלמים ומצמצמים מודולו <math>N</math>.
+
+למשל, כדי לכפול את 7 ו-15 מודולו 17 בצורת מונטגומרי עם <math>R = 100</math>, מחשבים את המכפלה של 3 ו-4 ומקבלים 12, כמו למעלה. לפי אלגוריתם אוקלידס המורחב <math>8\cdot 100 - 47\cdot 17 = 1</math>, ולכן <math>R' = 8</math>. כופלים את 12 ב-8, מקבלים 96, ומצמצמים מודולו 17: <math>96 = 5\cdot 17 + 11</math>, כלומר 11. זו אכן צורת המונטגומרי של <math>3 = 7\cdot 15 \bmod 17</math>.
+
+== האלגוריתם REDC ==
+האלגוריתם שלמעלה נכון, אבל הוא איטי יותר מכפל בהצגה הרגילה, כי צריך לכפול ב-<math>R'</math> ולחלק ב-<math>N</math>. '''צמצום מונטגומרי''' (REDC) הוא אלגוריתם שמבצע בבת אחת את הכפל ב-<math>R'</math> ואת הצמצום מודולו <math>N</math>, מהר יותר מהשיטה הנאיבית. בניגוד לצמצום מודולרי רגיל, שמטרתו להקטין את המספר מתחת ל-<math>N</math>, צמצום מונטגומרי מתמקד בהפיכת המספר למתחלק ב-<math>R</math>. הוא עושה זאת על ידי הוספת כפולה קטנה של <math>N</math>, שנבחרת בתחכום כך שהשארית מודולו <math>R</math> תתבטל. חילוק התוצאה ב-<math>R</math> נותן מספר קטן בהרבה – קטן כל כך שהוא כמעט הצמצום מודולו <math>N</math>, וכדי לקבל את הצמצום מודולו <math>N</math> צריך רק חיסור מותנה אחד בסוף. מכיוון שכל החישובים מתבצעים רק עם צמצום וחילוק ביחס ל-<math>R</math> ולא ל-<math>N</math>, האלגוריתם מהיר יותר מצמצום מודולרי ישיר באמצעות חילוק.
+<div dir="ltr">
+<pre>
+function REDC is
+    input: Integers R and N with gcd(R, N) = 1,
+           Integer N′ in [0, R − 1] such that NN′ ≡ −1 mod R,
+           Integer T in the range [0, RN − 1].
+    output: Integer S in the range [0, N − 1] such that S ≡ TR^(−1) mod N
+
+    m ← ((T mod R)N′) mod R
+    t ← (T + mN) / R
+    if t ≥ N then
+        return t − N
+    else
+        return t
+    end if
+end function
+</pre>
+</div>
+
+'''נכונות.''' ראשית, <math>m</math> נבחר בדיוק כך ש-<math>T + mN</math> יתחלק ב-<math>R</math>. מספר מתחלק ב-<math>R</math> אם ורק אם הוא חופף לאפס מודולו <math>R</math>, ואכן
+:<math>T + mN \equiv T + (((T \bmod R)N') \bmod R)N \equiv T + T N' N \equiv T - T \equiv 0 \pmod{R}.</math>
+לכן <math>t</math> הוא מספר שלם. שנית, הפלט הוא <math>t</math> או <math>t - N</math>, ושניהם חופפים ל-<math>t</math> מודולו <math>N</math>; לכן כדי להוכיח שהפלט חופף ל-<math>TR^{-1}</math> מודולו <math>N</math> מספיק להראות זאת עבור <math>t</math>:
+:<math>t \equiv (T + mN)R^{-1} \equiv TR^{-1} + (mR^{-1})N \equiv TR^{-1} \pmod{N}.</math>
+שלישית, <math>m</math> נמצא בתחום <math>[0, R - 1]</math>, ולכן <math>T + mN</math> נמצא בין 0 ל-<math>(RN - 1) + (R - 1)N \lt 2RN</math>. לכן <math>t \lt 2N</math>, ומכיוון שהוא שלם, <math>t \in [0, 2N - 1]</math>. כדי להביא את <math>t</math> לתחום הרצוי צריך לכל היותר חיסור אחד, ולכן הפלט בתחום הנכון.
+
+'''דוגמה.''' כדי לחשב בעזרת REDC את המכפלה של 7 ו-15 מודולו 17, ממירים קודם לצורת מונטגומרי וכופלים כמספרים שלמים, ומקבלים 12 כמו למעלה. מפעילים REDC עם <math>R = 100</math>, <math>N = 17</math>, <math>N' = 47</math> ו-<math>T = 12</math> (אכן <math>17\cdot 47 = 799 \equiv -1 \pmod{100}</math>). הצעד הראשון: <math>m = 12 \cdot 47 \bmod 100 = 564 \bmod 100 = 64</math>. הצעד השני: <math>t = (12 + 64 \cdot 17) / 100</math>; <math>12 + 64\cdot 17 = 1100</math>, כפולה של 100 כמצופה, ולכן <math>t = 11</math>. מכיוון ש-<math>11 \lt 17</math>, התוצאה היא 11, בהתאם לחישוב בסעיף הקודם.
+
+'''דוגמה נוספת''', הפעם עם <math>R = 10</math>: לפי אלגוריתם אוקלידס המורחב <math>-5 \cdot 10 + 3 \cdot 17 = 1</math>, ולכן <math>N' = -3 \bmod 10 = 7</math>. צורות המונטגומרי של 7 ו-15 הן <math>70 \bmod 17 = 2</math> ו-<math>150 \bmod 17 = 14</math>. המכפלה שלהן, 28, היא הקלט <math>T</math> ל-REDC, ומכיוון ש-<math>28 \lt RN = 170</math>, ההנחות של REDC מתקיימות. מחשבים <math>m = (28 \bmod 10) \cdot 7 \bmod 10 = 56 \bmod 10 = 6</math>.{{הערה|1=בערך האנגלי נכתב כאן "<math>196 \bmod 10</math>", כלומר <math>28\cdot 7</math> במקום <math>(28 \bmod 10)\cdot 7 = 56</math>. התוצאה, 6, זהה בשני המקרים.|כיווון=שמאל}} אז <math>28 + 6 \cdot 17 = 130</math>, ולכן <math>t = 13</math>. מכיוון ש-<math>30 \bmod 17 = 13</math>, זו צורת המונטגומרי (עם <math>R = 10</math>) של <math>3 = 7 \cdot 15 \bmod 17</math>.
+
+== פירוש בעזרת משפט השאריות הסיני ==
+בהינתן המודולוס <math>N</math> והבסיס <math>R</math>, נתבונן בחוג השאריות
+:<math>\mathbb{Z}/(NR)\mathbb{Z}\;\cong\;\mathbb{Z}/N\mathbb{Z}\;\times\;\mathbb{Z}/R\mathbb{Z},</math>
+איזומורפיזם שנובע מ[[משפט השאריות הסיני]].{{הערה|1=<span dir="ltr">G. Xu, Y. Jia, Y. Yang, Chinese remainder theorem approach to Montgomery-type algorithms, 2024, arXiv:2402.00675.</span>|כיווון=שמאל}}
+
+עבור מספר שלם <math>T</math> עם <math>0 \le T \lt NR</math> (כמו שקורה כש-<math>T</math> הוא מכפלה של שתי שאריות), נסמן <math>T_N = T \bmod N</math> ו-<math>T_R = T \bmod R</math>. משפט השאריות הסיני נותן את נוסחת השחזור
+:<math>T \equiv \bigl(T_N R^{-1} \bmod N\bigr) R + \bigl(T_R N^{-1} \bmod R\bigr) N \pmod{NR}.</math>
+כל אחד משני המחוברים נמצא בתחום <math>[0, NR)</math>, ולכן הסכום שלהם (שהוא שלם בתחום <math>[0, 2NR)</math>) שווה כ'''מספר שלם''' ל-<math>T</math> או ל-<math>T + NR</math>. נבודד את המחובר הראשון ונחלק ב-<math>R</math> (כל הגדלים שלמים, והמחובר הראשון מתחלק ב-<math>R</math>):
+:<math>\frac{T - \bigl(T_R N^{-1} \bmod R\bigr) N}{R} = T_N R^{-1}\bmod N</math> או <math>T_N R^{-1}\bmod N - N.</math>
+מכאן שתי עובדות:
+* '''חפיפה''': <math>\dfrac{T - \bigl(T_R N^{-1}\bmod R\bigr) N}{R} \equiv T_N R^{-1} \equiv T R^{-1} \pmod{N}.</math>
+* '''חסם''': <math>-N \le \dfrac{T - \bigl(T_R N^{-1}\bmod R\bigr) N}{R} \lt N.</math>
+לכן צמצום נוסף אחד מודולו <math>N</math> (הוספה של <math>N</math> אם התוצאה שלילית) נותן את השארית האי-שלילית <math>T R^{-1}\bmod N</math>. זו גרסה של REDC עם חיסור במקום חיבור: כאן <math>N^{-1} \bmod R</math> מחליף את <math>N' = -N^{-1} \bmod R</math>.
+
+'''דוגמה.''' עם <math>N = 17</math>, <math>R = 100</math> ו-<math>T = 12</math>: <math>T_R = 12</math>, ו-<math>17^{-1} \bmod 100 = 53</math> (כי <math>17\cdot 53 = 901</math>), ולכן <math>T_R N^{-1} \bmod R = 12\cdot 53 \bmod 100 = 36</math>. אז <math>(12 - 36\cdot 17)/100 = (12 - 612)/100 = -6</math>, ו-<math>-6 + 17 = 11</math> – אותה תוצאה כמו ב-REDC (בדקנו בחישוב).
+
+== אריתמטיקה בצורת מונטגומרי ==
+פעולות רבות מודולו <math>N</math> אפשר לבצע באותה מידה בצורת מונטגומרי. חיבור, חיסור, שלילה, בדיקת שוויון, כפל במספר שלם שאינו בצורת מונטגומרי ו[[מחלק משותף מקסימלי]] עם <math>N</math> – כולם מתבצעים באלגוריתמים הרגילים. את [[סימן יעקובי]] אפשר לחשב כ-<math>\big(\tfrac{a}{N}\big) = \big(\tfrac{aR}{N}\big) / \big(\tfrac{R}{N}\big)</math>, בתנאי ש-<math>\big(\tfrac{R}{N}\big)</math> שמור.
+
+כאשר <math>R > N</math>, את רוב הפעולות האריתמטיות האחרות אפשר לבטא בעזרת REDC. ההנחה הזו מבטיחה שהמכפלה של שני נציגים מודולו <math>N</math> קטנה מ-<math>RN</math>, וזו בדיוק ההנחה ש-REDC צריך כדי לתת פלט נכון. בפרט, המכפלה של <math>aR \bmod N</math> ו-<math>bR \bmod N</math> היא <math>\operatorname{REDC}\bigl((aR \bmod N)(bR \bmod N)\bigr)</math>. הפעולה המשולבת של כפל ו-REDC נקראת לעיתים קרובות '''כפל מונטגומרי'''.
+
+* המרה לצורת מונטגומרי: <math>\operatorname{REDC}\bigl((a \bmod N)(R^2 \bmod N)\bigr)</math>.
+* המרה מצורת מונטגומרי: <math>\operatorname{REDC}(aR \bmod N)</math>.
+* ההופכי המודולרי של <math>aR \bmod N</math>: <math>\operatorname{REDC}\bigl((aR \bmod N)^{-1}(R^3 \bmod N)\bigr)</math>.
+* העלאה בחזקה מודולרית: ב[[העלאה בחזקה על ידי ריבוע חוזר]], כשהמכפלה ההתחלתית היא הצורה של 1, כלומר <math>R \bmod N</math>, וכל כפל והעלאה בריבוע מוחלפים בכפל מונטגומרי.
+
+כדי לבצע את הפעולות האלה צריך לדעת לפחות את <math>N'</math> ואת <math>R^2 \bmod N</math>. כאשר <math>R</math> הוא חזקה של מספר שלם חיובי קטן <math>b</math>, אפשר לחשב את <math>N'</math> בעזרת [[הלמה של הנזל]]: את ההופכי של <math>N</math> מודולו <math>b</math> מחשבים באלגוריתם נאיבי (למשל, אם <math>b = 2</math> ההופכי הוא 1), ואז מפעילים שוב ושוב את הלמה של הנזל כדי למצוא את ההופכי מודולו חזקות גבוהות יותר ויותר של <math>b</math>, עד שמגיעים להופכי מודולו <math>R</math>; <math>N'</math> הוא הנגדי של ההופכי הזה. את הקבועים <math>R \bmod N</math> ו-<math>R^3 \bmod N</math> אפשר לקבל כ-<math>\operatorname{REDC}(R^2 \bmod N)</math> וכ-<math>\operatorname{REDC}\bigl((R^2 \bmod N)(R^2 \bmod N)\bigr)</math>. הפעולה הבסיסית היא חישוב REDC של מכפלה; כשצריך REDC לבד, אפשר לחשב אותו כ-REDC של מכפלה ב-<math>1 \bmod N</math>. המקום היחיד שבו צריך צמצום ישיר מודולו <math>N</math> הוא החישוב המוקדם של <math>R^2 \bmod N</math>.
+
+== מימוש בפייתון ==
+<div dir="ltr">
+<pre>
+class Montgomery:
+    def __init__(self, N, k):            # R = 2**k > N, N odd
+        self.N, self.k, self.R = N, k, 1 << k
+        self.mask = self.R - 1
+        self.Nprime = (-pow(N, -1, self.R)) % self.R   # N*N' = -1 (mod R)
+        self.R2 = self.R * self.R % N
+
+    def redc(self, T):
+        m = ((T & self.mask) * self.Nprime) & self.mask
+        t = (T + m * self.N) >> self.k
+        return t - self.N if t >= self.N else t
+
+    def to_mont(self, a):   return self.redc((a % self.N) * self.R2)
+    def from_mont(self, x): return self.redc(x)
+    def mul(self, x, y):    return self.redc(x * y)
+
+    def pow(self, a, e):
+        r, x = self.to_mont(1), self.to_mont(a)
+        while e:
+            if e & 1:
+                r = self.mul(r, x)
+            x = self.mul(x, x)
+            e >>= 1
+        return self.from_mont(r)
+</pre>
+</div>
+כל החילוקים כאן הם הזזות (<code>&gt;&gt;</code>) ומסכות (<code>&amp;</code>); הצמצום היחיד מודולו <math>N</math> הוא בחישוב <code>R2</code>. למשל <code>Montgomery(497, 9).pow(4, 13)</code> מחזיר 445, כמו בדוגמה שבערך [[העלאה בחזקה מודולרית]].
+
+== אריתמטיקה של מונטגומרי על מספרים רב-מילתיים ==
+רוב היישומים הקריפטוגרפיים דורשים מספרים באורך מאות ואפילו אלפי סיביות. מספרים כאלה גדולים מכדי להיכנס במילת מכונה אחת. בדרך כלל החומרה מבצעת כפל מודולו בסיס <math>B</math>, ולכן כפל של מספרים גדולים יותר דורש שילוב של כפלים קטנים רבים. הבסיס <math>B</math> הוא בדרך כלל 2 ביישומים מיקרו-אלקטרוניים, <math>2^8</math> בקושחה של 8 סיביות,{{הערה|שם=kizh|1=<span dir="ltr">Z. Liu, J. Großschädl, I. Kizhvatov, Efficient and side-channel resistant RSA implementation for 8-bit AVR microcontrollers, 1st International Workshop on the Security of the Internet of Things, Tokyo, 2010.</span>|כיווון=שמאל}} או <math>2^{32}</math> או <math>2^{64}</math> ביישומי תוכנה.
+
+האלגוריתם REDC דורש מכפלות מודולו <math>R</math>, ובדרך כלל <math>R > N</math> כדי שאפשר יהיה להשתמש ב-REDC לחישוב מכפלות. אבל כאשר <math>R</math> הוא חזקה של <math>B</math>, יש גרסה של REDC שדורשת מכפלות של מספרים בגודל מילת מכונה בלבד. נניח שמספרים שלמים חיוביים רב-מילתיים שמורים בסדר [[סדר בתים|little endian]], כלומר <math>x</math> שמור כמערך <math>x[0], \dots, x[\ell - 1]</math> עם <math>0 \le x[i] \lt B</math> לכל <math>i</math> ו-<math>x = \sum x[i] B^i</math>. האלגוריתם מתחיל במספר רב-מילתי <math>T</math> ומצמצם אותו מילה אחת בכל פעם. קודם מוסיפים כפולה מתאימה של <math>N</math> כדי ש-<math>T</math> יתחלק ב-<math>B</math>; אחר כך כפולה של <math>N</math> כדי ש-<math>T</math> יתחלק ב-<math>B^2</math>, וכן הלאה. לבסוף <math>T</math> מתחלק ב-<math>R</math>, ואחרי החילוק ב-<math>R</math> האלגוריתם נמצא באותו מקום שבו REDC נמצא אחרי חישוב <math>t</math>.
+<div dir="ltr">
+<pre>
+function MultiPrecisionREDC is
+    Input: Integer N with gcd(B, N) = 1, stored as an array of p words,
+           Integer R = B^r,   -- thus, r = log_B R
+           Integer N′ in [0, B − 1] such that NN′ ≡ −1 (mod B),
+           Integer T in the range 0 ≤ T < RN, stored as an array of r + p words.
+    Output: Integer S in [0, N − 1] such that TR^(−1) ≡ S (mod N),
+            stored as an array of p words.
+
+    Set T[r + p] = 0  (extra carry word)
+    for 0 ≤ i < r do
+        -- loop1: make T divisible by B^(i+1)
+        c ← 0
+        m ← T[i] ⋅ N′ mod B
+        for 0 ≤ j < p do
+            -- loop2: add m ⋅ N[j] and the carry, find the new carry
+            x ← T[i + j] + m ⋅ N[j] + c
+            T[i + j] ← x mod B
+            c ← ⌊x / B⌋
+        end for
+        for p ≤ j ≤ r + p − i do
+            -- loop3: continue carrying
+            x ← T[i + j] + c
+            T[i + j] ← x mod B
+            c ← ⌊x / B⌋
+        end for
+    end for
+
+    for 0 ≤ i ≤ p do
+        S[i] ← T[i + r]
+    end for
+
+    if S ≥ N then
+        return S − N
+    else
+        return S
+    end if
+end function
+</pre>
+</div>
+ההשוואה והחיסור בסוף מתבצעים באלגוריתמים הרגילים.
+
+האלגוריתם נכון בעיקרו מאותן סיבות ש-REDC נכון. בכל סיבוב של הלולאה על <math>i</math>, <math>m</math> נבחר כך ש-<math>T[i] + mN[0]</math> יתחלק ב-<math>B</math>. אחר כך מוסיפים ל-<math>T</math> את <math>mNB^i</math>. מכיוון שהגודל הזה הוא אפס מודולו <math>N</math>, ההוספה אינה משנה את <math>T \bmod N</math>. אם <math>m_i</math> מסמן את ערך <math>m</math> שחושב בסיבוב ה-<math>i</math>, אז האלגוריתם מציב ב-<math>S</math> את <math>\bigl(T + (\textstyle\sum m_i B^i)N\bigr)/R</math>.{{הערה|1=בערך האנגלי נכתב שהאלגוריתם מציב ב-<math>S</math> את <math>T + (\sum m_i B^i)N</math>, בלי החילוק ב-<math>R</math>. החילוק הוא העתקת המילים <math>T[r], \dots, T[r+p]</math> ל-<math>S</math>.|כיווון=שמאל}} מכיוון ש-MultiPrecisionREDC ו-REDC נותנים אותו פלט, הסכום <math>\sum m_i B^i</math> שווה לבחירה של <math>m</math> שהאלגוריתם REDC היה עושה.
+
+המילה האחרונה של <math>T</math>, <math>T[r + p]</math> (ולכן גם <math>S[p]</math>), משמשת רק לשמירת נשא, כי תוצאת הצמצום הראשונית חסומה בתחום <math>0 \le S \lt 2N</math>. לכן אפשר לוותר לגמרי על מילת הנשא הזו אם ידוע מראש ש-<math>R \ge 2N</math>. במימוש בינארי טיפוסי זה אומר שאפשר לוותר עליה אם מספר הסיביות של <math>N</math> קטן ממספר הסיביות של <math>R</math>. אחרת, הנשא יהיה 0 או 1, ובמעבדים מסוימים אפשר לשמור אותו בדגל נשא במקום במילה שלמה.
+
+אפשר לשלב כפל רב-מילתי ו-REDC באלגוריתם אחד, שבדרך כלל נקרא כפל מונטגומרי. כמה מימושים שונים תוארו על ידי קוץ', אקר וקליסקי.{{הערה|1=<span dir="ltr">Ç. K. Koç, T. Acar, B. S. Kaliski Jr., Analyzing and comparing Montgomery multiplication algorithms, IEEE Micro 16 (1996), pp. 26–33.</span>|כיווון=שמאל}} האלגוריתם יכול להסתפק ב-<math>p + 2</math> מילים של זיכרון (ועוד סיבית נשא).
+
+=== דוגמה מלאה ===
+יהיו <math>B = 10</math>, <math>N = 997</math> ו-<math>R = 1000</math> (כלומר <math>r = p = 3</math>), ונניח ש-<math>a = 314</math> ו-<math>b = 271</math>. צורות המונטגומרי של <math>a</math> ו-<math>b</math> הן <math>314000 \bmod 997 = 942</math> ו-<math>271000 \bmod 997 = 813</math>. מחשבים <math>942 \cdot 813 = 765846</math>. הקלט ההתחלתי <math>T</math> ל-MultiPrecisionREDC יהיה [6, 4, 8, 5, 6, 7] (ספרות מהנמוכה לגבוהה), ו-<math>N</math> יוצג כ-[7, 9, 9]. לפי אלגוריתם אוקלידס המורחב <math>-299 \cdot 10 + 3 \cdot 997 = 1</math>, ולכן <math>N' = 7</math> (ואכן <math>997\cdot 7 = 6979 \equiv -1 \pmod{10}</math>).
+
+בטבלאות הבאות <math>T</math> כתוב משמאל לימין מהספרה הנמוכה (<math>T[0]</math>) לגבוהה (<math>T[6]</math>, מילת הנשא), ו-<math>c</math> הוא הנשא.
+
+{| class="wikitable" style="text-align:center"
+|+ <math>i = 0</math>, <math>m = 6 \cdot 7 \bmod 10 = 2</math>
+! <math>j</math> !! <math>T</math> !! <math>c</math>
+|-
+| 0 || 0485670 || 2
+|-
+| 1 || 0485670 || 2
+|-
+| 2 || 0485670 || 2
+|-
+| 3 || 0487670 || 0
+|-
+| 4 || 0487670 || 0
+|-
+| 5 || 0487670 || 0
+|-
+| 6 || 0487670 || 0
+|}
+{| class="wikitable" style="text-align:center"
+|+ <math>i = 1</math>, <math>m = 4 \cdot 7 \bmod 10 = 8</math>
+! <math>j</math> !! <math>T</math> !! <math>c</math>
+|-
+| 0 || 0087670 || 6
+|-
+| 1 || 0067670 || 8
+|-
+| 2 || 0067670 || 8
+|-
+| 3 || 0067470 || 1
+|-
+| 4 || 0067480 || 0
+|-
+| 5 || 0067480 || 0
+|}
+{| class="wikitable" style="text-align:center"
+|+ <math>i = 2</math>, <math>m = 6 \cdot 7 \bmod 10 = 2</math>
+! <math>j</math> !! <math>T</math> !! <math>c</math>
+|-
+| 0 || 0007480 || 2
+|-
+| 1 || 0007480 || 2
+|-
+| 2 || 0007480 || 2
+|-
+| 3 || 0007400 || 1
+|-
+| 4 || 0007401 || 0
+|}
+(השורות <math>j = 0, 1, 2</math> הן לולאה 2, והשאר לולאה 3. למשל בסיבוב הראשון, <math>j = 0</math>: <math>T[0] + m N[0] = 6 + 2\cdot 7 = 20</math>, כלומר ספרה 0 ונשא 2.)
+
+לכן לפני ההשוואה והחיסור בסוף <math>S = T[3..6] = 1047</math>. החיסור נותן <math>1047 - 997 = 50</math>. מכיוון שצורת המונטגומרי של <math>314 \cdot 271 \bmod 997 = 349</math> היא <math>349000 \bmod 997 = 50</math>, זו התוצאה המצופה (בדקנו בחישוב את כל השלבים בטבלאות).
+
+כשעובדים בבסיס 2, קל במיוחד לקבוע את <math>m</math> הנכון בכל שלב: אם הסיבית הנוכחית היא 0, <math>m</math> הוא 0, ואם היא 1, <math>m</math> הוא 1. יתרה מזו, מכיוון שכל צעד של MultiPrecisionREDC צריך לדעת רק את הסיבית הנמוכה, קל לשלב כפל מונטגומרי עם מחבר מסוג carry-save.
+
+== התקפות ערוץ צדדי ==
+מכיוון שצמצום מונטגומרי נמנע מצעדי התיקון שחילוק רגיל צריך כשהערכות ספרות המנה אינן מדויקות, הוא כמעט נקי מהסתעפויות מותנות, שהן המטרה העיקרית של [[התקפת ערוץ צדדי|התקפות ערוץ צדדי]] של תזמון וצריכת הספק: רצף ההוראות המבוצעות אינו תלוי בערכי הקלט. החריג היחיד הוא החיסור המותנה של המודולוס בסוף, אבל קל לשנות אותו (לחסר תמיד משהו – את המודולוס או אפס) כדי שיהיה עמיד.{{הערה|שם=kizh}} כמובן, צריך לוודא שגם אלגוריתם ההעלאה בחזקה הבנוי על פעולת הכפל עמיד, למשל בעזרת הסולם של מונטגומרי (ראו [[העלאה בחזקה על ידי ריבוע חוזר]]).{{הערה|1=<span dir="ltr">M. Joye, S.-M. Yen, The Montgomery powering ladder, 2002.</span>|כיווון=שמאל}}
+
+== ראו גם ==
+* [[צמצום בארט]]
+* [[העלאה בחזקה מודולרית]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* Henry S. Warren, Jr., ''Theory and practice of Montgomery multiplication'', 2012.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
