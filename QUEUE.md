@@ -750,7 +750,7 @@ Additive number theory:
 - [ ] Ergodic sequence
 - [x] Evil number
 - [x] Factorial prime
-- [ ] Factoriangular number
+- [x] Factoriangular number
 - [ ] Fermi–Dirac prime
 - [ ] Figurate number
 - [ ] Fractal sequence
