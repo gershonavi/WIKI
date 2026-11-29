@@ -965,7 +965,7 @@ Additive number theory:
 - [ ] Proof of Fermat's Last Theorem for specific exponents
 - [ ] Wiles's proof of Fermat's Last Theorem
 - [ ] Krasner's lemma
-- [ ] Lifting-the-exponent lemma
+- [x] Lifting-the-exponent lemma
 - [ ] Pisot–Vijayaraghavan number
 - [ ] Principal root of unity
 - [ ] Salem number

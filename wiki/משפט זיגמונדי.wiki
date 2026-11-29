@@ -1,0 +1,57 @@
+ב[[תורת המספרים]], '''משפט זיגמונדי''', הקרוי על שם קרל זיגמונדי, קובע שאם <math>a>b>0</math> הם [[מספרים זרים|מספרים שלמים זרים]], אז לכל מספר שלם <math>n \ge 1</math> יש [[מספר ראשוני]] <math>p</math> (שנקרא ''מחלק ראשוני פרימיטיבי'') שמחלק את <math>a^n-b^n</math> ואינו מחלק את <math>a^k-b^k</math> לאף מספר שלם חיובי <math>k \lt n</math>, פרט לחריגים הבאים:
+* <math>n=1</math>, <math>a-b=1</math>: אז <math>a^n-b^n=1</math>, ואין לו מחלקים ראשוניים;
+* <math>n=2</math>, ו-<math>a+b</math> [[חזקה של 2]]: אז כל גורם ראשוני [[זוגיות (מתמטיקה)|אי-זוגי]] של <math>a^2-b^2=(a+b)(a-b)</math> חייב להיות מוכל ב-<math>a-b</math>, וגם הוא זוגי;
+* <math>n=6</math>, <math>a=2</math>, <math>b=1</math>: אז <math>a^6-b^6=63=3^2\times 7=(a^2-b^2)^2 (a^3-b^3)</math>.
+
+המשפט מכליל את משפט באנג,{{הערה|1=<span dir="ltr">A. S. Bang, Taltheoretiske Undersøgelser, Tidsskrift for Mathematik (5) 4 (1886), pp. 70–80 and 130–137.</span>|כיווון=שמאל}} שלפיו אם <math>n>1</math> ו-<math>n \ne 6</math>, אז ל-<math>2^n-1</math> יש מחלק ראשוני שאינו מחלק אף <math>2^k-1</math> עם <math>k \lt n</math>.
+
+באופן דומה, ל-<math>a^n+b^n</math> יש לפחות מחלק ראשוני פרימיטיבי אחד, פרט לחריג <math>2^3+1^3=9</math> (שני הגורמים שלו, 3, כבר מחלקים את <math>2^1 + 1^1 = 3</math>).
+
+'''דוגמאות.''' עבור <math>a = 2</math>, <math>b = 1</math> (מספרי מרסן):
+{| class="wikitable" style="text-align:center"
+! <math>n</math> !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11 !! 12
+|-
+! <math>2^n - 1</math>
+| 1 || 3 || 7 || 15 || 31 || 63 || 127 || 255 || 511 || 1023 || 2047 || 4095
+|-
+! מחלקים פרימיטיביים
+| — || 3 || 7 || 5 || 31 || — || 127 || 17 || 73 || 11 || 23, 89 || 13
+|}
+למשל <math>2^{10} - 1 = 1023 = 3\cdot 11\cdot 31</math>: 3 כבר מחלק את <math>2^2 - 1</math> ו-31 את <math>2^5 - 1</math>, אבל 11 חדש. ובשורה <math>n = 6</math>: <math>63 = 3^2\cdot 7</math>, ו-3 ו-7 כבר הופיעו ב-<math>n = 2</math> וב-<math>n = 3</math>. מחלק ראשוני פרימיטיבי <math>p</math> של <math>a^n - b^n</math> הוא ראשוני שעבורו [[סדר כפלי|הסדר הכפלי]] של <math>a/b</math> מודולו <math>p</math> הוא בדיוק <math>n</math>; לכן <math>p \equiv 1 \pmod n</math> (בטבלה: <math>11 \equiv 1 \pmod{10}</math>, <math>17 \equiv 1 \pmod 8</math>, <math>13 \equiv 1 \pmod{12}</math>).
+
+בדקנו בחישוב שעבור כל <math>2 \le a \le 12</math>, <math>1 \le b \lt a</math> זרים ו-<math>1 \le n \le 24</math>, המקרים היחידים שאין בהם מחלק פרימיטיבי הם שלושת החריגים שלמעלה; ושעבור <math>a^n + b^n</math> (עם <math>n \le 19</math>) החריג היחיד הוא <math>2^3 + 1</math>.
+
+משפט זיגמונדי שימושי במקרים רבים, בעיקר ב[[תורת החבורות]], שם משתמשים בו כדי להוכיח של[[חבורה|חבורות]] שונות יש [[סדר (תורת החבורות)|סדרים]] שונים, פרט למקרים שבהם ידוע שהם שווים.{{הערה|1=<span dir="ltr">H. Montgomery, Divisibility of Mersenne numbers, NMBRTHRY mailing list, 17 Sep 2001.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">E. Artin, The orders of the linear groups, Comm. Pure Appl. Math. 8 (1955), pp. 355–365.</span>|כיווון=שמאל}} משתמשים בו גם ב[[אולימפיאדת המתמטיקה הבין-לאומית|אולימפיאדות במתמטיקה]].
+
+== היסטוריה ==
+את המשפט גילה והוכיח קרל זיגמונדי ב-1892.
+
+== הכללות ==
+תהי <math>(a_n)_{n\ge1}</math> [[סדרה (מתמטיקה)|סדרה]] של מספרים שלמים שונים מאפס. '''קבוצת זיגמונדי''' של הסדרה היא הקבוצה
+:<math>\mathcal{Z}(a_n) = \{n \ge 1 : P(a_n) = \varnothing\},</math>
+כאשר <math>P(a_n)</math> היא קבוצת המחלקים הראשוניים הפרימיטיביים של <math>a_n</math>; כלומר קבוצת האינדקסים <math>n</math> שעבורם כל ראשוני המחלק את <math>a_n</math> מחלק גם <math>a_m</math> כלשהו עם <math>m \lt n</math>. משפט זיגמונדי אומר אפוא ש-<math>\mathcal{Z}(a^n-b^n)\subseteq\{1,2,6\}</math>; משפט קרמייקל אומר שקבוצת זיגמונדי של [[סדרת פיבונאצ'י]] היא <math>\{1,2,6,12\}</math>, ושל [[מספר פל|סדרת פל]] היא <math>\{1\}</math> (בדקנו בחישוב עבור 70 האיברים הראשונים של סדרת פיבונאצ'י ו-50 של סדרת פל). למשל <math>F_{12} = 144 = 2^4\cdot 3^2</math>, ו-2 ו-3 כבר מחלקים את <math>F_3 = 2</math> ו-<math>F_4 = 3</math>. ב-2001 הוכיחו בילו, אנרו ווטייה{{הערה|1=<span dir="ltr">Y. Bilu, G. Hanrot, P. M. Voutier, Existence of primitive divisors of Lucas and Lehmer numbers, J. Reine Angew. Math. 539 (2001), pp. 75–122.</span>|כיווון=שמאל}} שבאופן כללי, אם <math>(a_n)_{n\ge1}</math> היא [[סדרת לוקאס]] או [[סדרת להמר]], אז <math>\mathcal{Z}(a_n) \subseteq \{ 1 \le n \le 30 \}</math>. (ראו סדרה A285314 ב-OEIS: יש רק 13 ערכים כאלה של <math>n</math>, והם 1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 13, 18, 30.) סדרות לוקאס וסדרות להמר הן דוגמאות ל[[סדרת התחלקות|סדרות התחלקות]].
+
+ידוע גם שאם <math>(W_n)_{n\ge1}</math> היא [[סדרת התחלקות אליפטית]], אז קבוצת זיגמונדי שלה <math>\mathcal{Z}(W_n)</math> [[קבוצה סופית|סופית]].{{הערה|1=<span dir="ltr">J. H. Silverman, Wieferich's criterion and the abc-conjecture, J. Number Theory 30 (1988), pp. 226–237.</span>|כיווון=שמאל}} אבל התוצאה אינה אפקטיבית, במובן שההוכחה אינה נותנת [[חסם עליון]] מפורש לאיבר הגדול ביותר ב-<math>\mathcal{Z}(W_n)</math>, אף שאפשר לתת חסם עליון אפקטיבי למספר האיברים ב-<math>\mathcal{Z}(W_n)</math>.{{הערה|1=<span dir="ltr">P. Ingram, J. H. Silverman, Uniform estimates for primitive divisors in elliptic divisibility sequences, in: Number Theory, Analysis and Geometry, Springer, 2010, pp. 233–263.</span>|כיווון=שמאל}}
+
+== ראו גם ==
+* משפט קרמייקל
+* [[הלמה של הרמת המעריך]]
+* [[המשפט הקטן של פרמה]]
+* משפט דיריכלה על ראשוניים בסדרות חשבוניות
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* K. Zsigmondy, Zur Theorie der Potenzreste, ''Monatshefte für Mathematik'' 3 (1892), pp. 265–284.
+* Th. Schmid, Karl Zsigmondy, ''Jahresbericht der Deutschen Mathematiker-Vereinigung'' 36 (1927), pp. 167–168.
+* Moshe Roitman, On Zsigmondy primes, ''Proceedings of the American Mathematical Society'' 125 (1997), pp. 1913–1919.
+* Walter Feit, On large Zsigmondy primes, ''Proceedings of the American Mathematical Society'' 102 (1988), pp. 29–36.
+* Graham Everest, Alf van der Poorten, Igor Shparlinski, Thomas Ward, ''Recurrence Sequences'', Mathematical Surveys and Monographs 104, AMS, 2003, pp. 103–104.
+</div>
+
+== קישורים חיצוניים ==
+* <span dir="ltr">E. W. Weisstein, [https://mathworld.wolfram.com/ZsigmondyTheorem.html Zsigmondy Theorem], MathWorld</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

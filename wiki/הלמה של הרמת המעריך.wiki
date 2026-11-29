@@ -1,0 +1,81 @@
+ב[[תורת המספרים]] האלמנטרית, '''הלמה של הרמת המעריך''' (באנגלית: Lifting-the-exponent lemma, ובקיצור LTE) נותנת כמה נוסחאות לחישוב ה[[הערכה p-אדית|הערכה ה-<math>p</math>-אדית]] <math>\nu_p</math> של ביטויים שהם הפרשים (או סכומים) של חזקות של מספרים שלמים: כלומר, כמה גורמים של ראשוני <math>p</math> יש בביטויים כאלה. הלמה מתארת את הצעדים הדרושים כדי "להרים" את המעריך של <math>p</math> בביטויים כאלה. היא קשורה ל[[הלמה של הנזל]], ומשתמשים בה לעיתים קרובות ב[[אולימפיאדת המתמטיקה הבין-לאומית|אולימפיאדות במתמטיקה]].
+
+== היסטוריה ==
+כבר ב-1878 הופיעו כמה מהרעיונות של הלמה בעבודתו של המתמטיקאי אדואר לוקא, שהיה אז פרופסור בליסה שרלמאן. לוקא תיאר תוצאות התחלקות קשורות (עם טעות קטנה במקרה <math>p = 2</math>).{{הערה|1=<span dir="ltr">É. Lucas, Théorie des fonctions numériques simplement périodiques [continued], American Journal of Mathematics 1 (1878), pp. 197–240.</span>|כיווון=שמאל}}
+
+ב-2006 פרסם המתמטיקאי הרומני מיהאי מנאה לראשונה את הניסוח המודרני והשיטתי של הלמה, בייחוד בהקשר של מתמטיקה אולימפית.{{הערה|1=<span dir="ltr">M. Manea, Some a<sup>n</sup> ± b<sup>n</sup> problems in number theory, Mathematics Magazine 79 (2006), pp. 140–145.</span>|כיווון=שמאל}} עד 2011 הפכה הלמה למוכרת היטב בפולקלור של האולימפיאדות, בעיקר בזכות השימוש בה בפורומים כמו Art of Problem Solving.{{הערה|שם=parvardi|1=<span dir="ltr">A. H. Parvardi, [https://s3.amazonaws.com/aops-cdn.artofproblemsolving.com/resources/articles/lifting-the-exponent.pdf Lifting the exponent lemma (LTE)], 2011.</span>|כיווון=שמאל}}
+
+== הניסוח ==
+עבור [[מספר ראשוני]] <math>p</math>, נסמן <math>\nu_p(x) = k</math>, כאשר <math>p^k</math> היא החזקה הגבוהה ביותר של <math>p</math> המ[[מחלק|חלקת]] את <math>x</math>, כלומר <math>p^k \mid x</math> אבל <math>p^{k+1}\nmid x</math>. לכל שני מספרים שלמים <math>x</math> ו-<math>y</math> עם <math>p \nmid x</math> ו-<math>p \nmid y</math>, ולכל מספר שלם חיובי <math>n</math>, מתקיימות הטענות הבאות:
+
+* כאשר <math>p</math> אי-זוגי:
+** אם <math>p \mid x-y</math>, אז <math>\nu_p(x^n-y^n) = \nu_p(x-y)+\nu_p(n)</math>.
+** אם <math>p \mid x+y</math> ו-<math>n</math> אי-זוגי, אז <math>\nu_p(x^n+y^n) = \nu_p(x+y)+\nu_p(n)</math>.
+** אם <math>p \mid x+y</math> ו-<math>n</math> זוגי, אז <math>\nu_p(x^n+y^n) = 0</math>.
+* כאשר <math>p = 2</math>:
+** אם <math>2 \mid x-y</math> ו-<math>n</math> זוגי, אז <math>\nu_2(x^n-y^n) = \nu_2(x-y)+\nu_2(x+y)+\nu_2(n)-1 = \nu_2\!\left(\frac{x^2-y^2}{2}\right)+\nu_2(n)</math>.
+** אם <math>2 \mid x-y</math> ו-<math>n</math> אי-זוגי, אז <math>\nu_2(x^n-y^n) = \nu_2(x-y)</math> (נובע מהמקרה הכללי שלהלן).
+** מסקנות:
+*** אם <math>4 \mid x-y</math> (ו-<math>x</math>, <math>y</math> שניהם אי-זוגיים), אז <math>\nu_2(x+y)=1</math>, ולכן <math>\nu_2(x^n-y^n) = \nu_2(x-y)+\nu_2(n)</math>.
+*** אם <math>2 \mid x+y</math> ו-<math>n</math> זוגי, אז <math>\nu_2(x^n+y^n) = 1</math>.
+*** אם <math>2 \mid x+y</math> ו-<math>n</math> אי-זוגי, אז <math>\nu_2(x^n+y^n) = \nu_2(x+y)</math>.
+* לכל <math>p</math>:
+** אם <math>p \mid x-y</math> ו-<math>p \nmid n</math>, אז <math>\nu_p(x^n-y^n) = \nu_p(x-y)</math>.
+** אם <math>p \mid x+y</math>, <math>p \nmid n</math> ו-<math>n</math> אי-זוגי, אז <math>\nu_p(x^n+y^n) = \nu_p(x+y)</math>.
+
+(בדקנו בחישוב את כל הטענות לכל הראשוניים <math>p \lt 12</math>, לכל <math>-30 \le x, y \le 30</math> שאינם מתחלקים ב-<math>p</math> ולכל <math>1 \le n \le 12</math>.)
+
+'''דוגמאות.'''
+* <math>\nu_3(10^9 - 1)</math>: כאן <math>3 \mid 10 - 1 = 9</math>, ולכן <math>\nu_3(10^9 - 1) = \nu_3(9) + \nu_3(9) = 2 + 2 = 4</math>. ואכן <math>999\,999\,999 = 3^4 \cdot 12\,345\,679</math>.
+* <math>\nu_2(3^{100} - 1)</math>: כאן <math>2 \mid 3 - 1</math> ו-100 זוגי, ולכן <math>\nu_2(3^{100} - 1) = \nu_2(2) + \nu_2(4) + \nu_2(100) - 1 = 1 + 2 + 2 - 1 = 4</math>.
+* <math>\nu_7(2^{21} + 5^{21})</math>: כאן <math>7 \mid 2 + 5</math> ו-21 אי-זוגי, ולכן <math>\nu_7 = \nu_7(7) + \nu_7(21) = 1 + 1 = 2</math>.
+(בדקנו בחישוב את שלוש הדוגמאות.)
+
+== הכללות ==
+הלמה הוכללה לערכים מרוכבים של <math>x, y</math>, בתנאי שהערך <math>\tfrac{x^n-y^n}{x-y}</math> הוא מספר שלם.{{הערה|1=<span dir="ltr">S. Riasat, [https://sriasat.wordpress.com/wp-content/uploads/2014/10/general-lte.pdf Generalising 'LTE' and application to Fibonacci-type sequences].</span>|כיווון=שמאל}} כך אפשר להחיל אותה, למשל, על [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]], שהם מהצורה <math>\tfrac{\varphi^n - \psi^n}{\varphi - \psi}</math>.
+
+== קווי הוכחה ==
+=== מקרה הבסיס ===
+מוכיחים קודם את מקרה הבסיס <math>\nu_p(x^n-y^n) = \nu_p(x-y)</math> כאשר <math>p \nmid n</math>. מכיוון ש-<math>p \mid x-y \iff x \equiv y \pmod{p}</math>,
+:<math>x^{n-1}+x^{n-2}y+x^{n-3}y^2+\dots+y^{n-1} \equiv nx^{n-1} \not\equiv 0 \pmod{p}. \qquad (1)</math>
+העובדה ש-<math>x^n-y^n = (x-y)(x^{n-1}+x^{n-2}y+x^{n-3}y^2+\dots+y^{n-1})</math> משלימה את ההוכחה. הטענה <math>\nu_p(x^n+y^n) = \nu_p(x+y)</math> עבור <math>n</math> אי-זוגי דומה: ההוכחה שלמעלה נכונה לכל שני מספרים שלמים <math>x</math> ו-<math>y</math>, ולכן אפשר להציב <math>-y</math> במקום <math>y</math> ולקבל את הנדרש.
+
+=== המקרה הכללי (<math>p</math> אי-זוגי) ===
+בעזרת [[הבינום של ניוטון|פיתוח בינומי]], ההצבה <math>y = x+kp</math> ב-(1) מראה ש-<math>\nu_p(x^p-y^p) = \nu_p(x-y)+1</math>, כי הגודל ב-(1) (עם <math>n = p</math>) הוא כפולה של <math>p</math> אבל לא של <math>p^2</math>.{{הערה|שם=parvardi}} באופן דומה <math>\nu_p(x^p+y^p) = \nu_p(x+y)+1</math>.
+
+'''פירוט.''' עם <math>y = x + kp</math>, כל איבר בסכום הוא <math>x^{p-1-j}y^j = x^{p-1-j}(x+kp)^j \equiv x^{p-1} + jkp\,x^{p-2} \pmod{p^2}</math>, ולכן הסכום כולו שקול ל-<math>p\,x^{p-1} + kp\,x^{p-2}\cdot\tfrac{(p-1)p}{2} \equiv p\,x^{p-1} \pmod{p^2}</math> (כאן משתמשים בכך ש-<math>p</math> אי-זוגי, ולכן <math>\tfrac{p-1}{2}</math> שלם). מכיוון ש-<math>p \nmid x</math>, הסכום מתחלק ב-<math>p</math> בדיוק פעם אחת.
+
+אחר כך, אם כותבים <math>n = p^a b</math> עם <math>p \nmid b</math>, מקרה הבסיס נותן <math>\nu_p(x^n-y^n) = \nu_p\bigl((x^{p^a})^b-(y^{p^a})^b\bigr) = \nu_p(x^{p^a}-y^{p^a})</math>. באינדוקציה על <math>a</math> (ההעלאה בחזקת <math>p</math> מבוצעת <math>a</math> פעמים בכל איבר) מקבלים
+:<math>\nu_p(x^{p^a}-y^{p^a}) = \nu_p(x-y)+a.</math>
+טיעון דומה תקף עבור <math>\nu_p(x^n+y^n)</math>.
+
+=== המקרה הכללי (<math>p = 2</math>) ===
+אי אפשר להחיל את ההוכחה למקרה של <math>p</math> אי-זוגי ישירות כאשר <math>p = 2</math>, כי ה[[מקדם בינומי]] <math>\binom{p}{2} = \frac{p(p-1)}{2}</math> הוא כפולה שלמה של <math>p</math> רק כאשר <math>p</math> אי-זוגי.
+
+עם זאת, אפשר להראות ש-<math>\nu_2(x^n-y^n) = \nu_2(x-y)+\nu_2(n)</math> כאשר <math>4 \mid x-y</math>: כותבים <math>n = 2^a b</math> עם <math>b</math> אי-זוגי, ומשתמשים בפירוק ההפרש לגורמים:
+:<math>\begin{align}
+\nu_2(x^n-y^n) &= \nu_2\bigl((x^{2^a})^b-(y^{2^a})^b\bigr) = \nu_2(x^{2^a}-y^{2^a}) \\
+&= \nu_2\bigl((x^{2^{a-1}}+y^{2^{a-1}})(x^{2^{a-2}}+y^{2^{a-2}})\cdots(x^2+y^2)(x+y)(x-y)\bigr) \\
+&= \nu_2(x-y)+a,
+\end{align}</math>
+כי מ-<math>x \equiv y \equiv \pm 1 \pmod{4}</math> נובע שכל גורם מהצורה <math>x^{2^k}+y^{2^k}</math> שקול ל-2 מודולו 4. הטענה החזקה יותר <math>\nu_2(x^n-y^n) = \nu_2(x-y)+\nu_2(x+y)+\nu_2(n)-1</math> כאשר <math>2 \mid x-y</math> ו-<math>n</math> זוגי מוכחת באופן דומה.{{הערה|שם=parvardi}}
+
+== בעיה לדוגמה ==
+בעיה 12 ב-AIME של מרץ 2020:{{הערה|1=<span dir="ltr">[https://artofproblemsolving.com/wiki/index.php?title=2020_AIME_I_Problems/Problem_12 2020 AIME I Problems/Problem 12], Art of Problem Solving.</span>|כיווון=שמאל}}
+:יהי <math>n</math> המספר השלם החיובי הקטן ביותר שעבורו <math>149^n-2^n</math> מתחלק ב-<math>3^3\cdot5^5\cdot7^7</math>. מצאו את מספר המחלקים החיוביים של <math>n</math>.
+
+=== פתרון ===
+נשים לב ש-<math>149-2 = 147 = 3\cdot 7^2</math>.
+
+לפי הלמה של הרמת המעריך, מכיוון ש-<math>3 \nmid 149</math>, <math>3 \nmid 2</math> ו-<math>3 \mid 147</math>, מתקיים <math>\nu_3(149^n-2^n) = \nu_3(147)+\nu_3(n) = \nu_3(n)+1</math>. לכן <math>3^3 \mid 149^n-2^n</math> אם ורק אם <math>3^2 \mid n</math>.
+
+באופן דומה, <math>7 \nmid 149</math>, <math>7 \nmid 2</math> ו-<math>7 \mid 147</math>, ולכן <math>\nu_7(149^n-2^n) = \nu_7(147)+\nu_7(n) = \nu_7(n)+2</math>, ו-<math>7^7 \mid 149^n-2^n</math> אם ורק אם <math>7^5 \mid n</math>.
+
+מכיוון ש-<math>5 \nmid 147</math>, מטפלים בגורמי 5 אחרת. השאריות של <math>149^n</math> מודולו 5 חוזרות במחזור <math>4, 1, 4, 1</math>, ושל <math>2^n</math> במחזור <math>2, 4, 3, 1</math>, ולכן השאריות של <math>149^n-2^n</math> מודולו 5 חוזרות במחזור <math>2, 2, 1, 0</math>. לכן <math>5 \mid 149^n-2^n</math> אם ורק אם <math>n = 4k</math> עבור מספר שלם חיובי <math>k</math>. עכשיו אפשר להפעיל שוב את הלמה: <math>\nu_5(149^{4k}-2^{4k}) = \nu_5\bigl((149^4)^k-(2^4)^k\bigr) = \nu_5(149^4-2^4)+\nu_5(k)</math>. מכיוון ש-<math>149^4-2^4 \equiv (-1)^4-2^4 = -15 \pmod{25}</math>, מתקיים <math>\nu_5(149^4-2^4) = 1</math>. לכן <math>5^5 \mid 149^n-2^n</math> אם ורק אם <math>5^4 \mid k</math>, כלומר אם ורק אם <math>4\cdot 5^4 \mid n</math>.
+
+משילוב שלוש התוצאות מקבלים <math>n = 2^2\cdot 3^2\cdot 5^4\cdot 7^5</math>, שיש לו <math>(2+1)(2+1)(4+1)(5+1) = 270</math> מחלקים חיוביים. (בדקנו בחישוב ש-<math>n</math> הזה אכן מקיים את התנאי, ושאף מחלק ממש שלו אינו מקיים אותו.)
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:למות בתורת המספרים]]
