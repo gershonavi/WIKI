@@ -739,7 +739,7 @@ Additive number theory:
 - [ ] Automatic sequence
 - [ ] Ban number
 - [ ] Behrend sequence
-- [ ] Boustrophedon transform
+- [x] Boustrophedon transform
 - [x] Calkin–Wilf tree
 - [ ] Centered hexagonal number
 - [ ] Complete sequence

@@ -360,7 +360,7 @@
 * [התאמת שימורה](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%A9%D7%99%D7%9E%D7%95%D7%A8%D7%94.md) – Shimura correspondence · בקורס: [שיעור 21](course/21-%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%95%D7%AA.md), [שיעור 23](course/23-%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md)
 * [התבנית הטרנרית של רמנוג'אן](pages/%D7%94%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%94%D7%98%D7%A8%D7%A0%D7%A8%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F.md) – Ramanujan's ternary quadratic form · בקורס: [שיעור 19](course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md)
 * [התהליך של קפרקר](pages/%D7%94%D7%AA%D7%94%D7%9C%D7%99%D7%9A%20%D7%A9%D7%9C%20%D7%A7%D7%A4%D7%A8%D7%A7%D7%A8.md) – Kaprekar's routine · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
-* [התמרת בוסטרופדון](pages/%D7%94%D7%AA%D7%9E%D7%A8%D7%AA%20%D7%91%D7%95%D7%A1%D7%98%D7%A8%D7%95%D7%A4%D7%93%D7%95%D7%9F.md)
+* [התמרת בוסטרופדון](pages/%D7%94%D7%AA%D7%9E%D7%A8%D7%AA%20%D7%91%D7%95%D7%A1%D7%98%D7%A8%D7%95%D7%A4%D7%93%D7%95%D7%9F.md) – Boustrophedon transform · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [התמרת מלין](pages/%D7%94%D7%AA%D7%9E%D7%A8%D7%AA%20%D7%9E%D7%9C%D7%99%D7%9F.md) – Mellin transform · בקורס: [שיעור כלים כ11](course/T11-%D7%92%D7%9E%D7%90-%D7%A4%D7%95%D7%A8%D7%99%D7%99%D7%94-%D7%95%D7%AA%D7%98%D7%90.md), [שיעור 11](course/11-%D7%98%D7%95%D7%A8%D7%99-%D7%93%D7%99%D7%A8%D7%99%D7%9B%D7%9C%D7%94-%D7%95%D7%96%D7%98%D7%90.md)
 
 ### ו
