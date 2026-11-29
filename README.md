@@ -283,7 +283,7 @@
 * [משפט קובהם](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%95%D7%91%D7%94%D7%9D.md) – Cobham's theorem
 * [משפט קומר (מקדמים בינומיים)](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%95%D7%9E%D7%A8%20%28%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D%20%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%99%D7%9D%29.md) – Kummer's theorem
 * [משפט קפלנסקי על תבניות ריבועיות](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%A4%D7%9C%D7%A0%D7%A1%D7%A7%D7%99%20%D7%A2%D7%9C%20%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA.md) – Kaplansky's theorem on quadratic forms
-* [משפט קרמייקל (מחלקים פרימיטיביים)](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C%20%28%D7%9E%D7%97%D7%9C%D7%A7%D7%99%D7%9D%20%D7%A4%D7%A8%D7%99%D7%9E%D7%99%D7%98%D7%99%D7%91%D7%99%D7%99%D7%9D%29.md)
+* [משפט קרמייקל (מחלקים פרימיטיביים)](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C%20%28%D7%9E%D7%97%D7%9C%D7%A7%D7%99%D7%9D%20%D7%A4%D7%A8%D7%99%D7%9E%D7%99%D7%98%D7%99%D7%91%D7%99%D7%99%D7%9D%29.md) – Carmichael's theorem
 * [משפט רומנוב](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A8%D7%95%D7%9E%D7%A0%D7%95%D7%91.md) – Romanov's theorem
 * [משפט רוסר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A8%D7%95%D7%A1%D7%A8.md) – Rosser's theorem
 * [משפט שטרמר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A9%D7%98%D7%A8%D7%9E%D7%A8.md) – Størmer's theorem
