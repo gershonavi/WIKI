@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (759)
+## ערכים (761)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -379,6 +379,7 @@
 * [מספר טוטיינט משוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C.md) – Perfect totient number
 * [מספר טריזי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%A8%D7%99%D7%96%D7%99.md) – Sphenic number
 * [מספר לוקאס–קרמייקל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1%E2%80%93%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C.md) – Lucas–Carmichael number
+* [מספר לשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%A9%D7%99.md) – Löschian number
 * [מספר מחוספס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%A1%D7%A4%D7%A1.md) – Rough number
 * [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant
 * [מספר מלבני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%9C%D7%91%D7%A0%D7%99.md) – Pronic number
@@ -427,6 +428,7 @@
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
 * [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md) – Random Fibonacci sequence
 * [סדרת קולקוסקי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%95%D7%9C%D7%A7%D7%95%D7%A1%D7%A7%D7%99.md) – Kolakoski sequence
+* [סדרת קטידיד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%98%D7%99%D7%93%D7%99%D7%93.md)
 * [סדרת רקמאן](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A8%D7%A7%D7%9E%D7%90%D7%9F.md) – Recamán's sequence
 * [סופר-עצרת](pages/%D7%A1%D7%95%D7%A4%D7%A8-%D7%A2%D7%A6%D7%A8%D7%AA.md) – Superfactorial
 * [עץ קלקין–וילף](pages/%D7%A2%D7%A5%20%D7%A7%D7%9C%D7%A7%D7%99%D7%9F%E2%80%93%D7%95%D7%99%D7%9C%D7%A3.md) – Calkin–Wilf tree

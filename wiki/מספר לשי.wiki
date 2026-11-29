@@ -1,0 +1,79 @@
+ב[[תורת המספרים]], '''מספרי לשי''' (באנגלית: '''Löschian numbers''') הם המספרים מהצורה
+:<math>x^2+xy+y^2</math>
+עבור <math>x,y</math> שלמים. הם נקראים על שם הכלכלן הגרמני אוגוסט לש, שחקר אותם בהקשר של תורת המקומות המרכזיים – גדלי אזורי שוק משושים ברשת משושית.{{הערה|1=<span dir="ltr">J. U. Marshall, The Loeschian numbers as a problem in number theory, Geographical Analysis 7 (1975), 421–426.</span>|כיווון=שמאל}} אלה הן ה[[נורמה (אלגברה)|נורמות]] של שלמי אייזנשטיין: אם <math>\omega=e^{2\pi i/3}</math>, אז <math>|x-y\omega|^2=x^2+xy+y^2</math>. מבחינה גאומטרית, אלה הם ריבועי המרחקים בין נקודות בסריג המשולשי שבו המרחק בין שכנים הוא 1.
+
+המספרים הראשונים הם
+:0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31, 36, 37, 39, 43, 48, …
+(סדרה A003136 ב-OEIS; בדקנו בחישוב).
+
+== אפיון ==
+מספר שלם <math>n\gt0</math> הוא מספר לשי אם ורק אם בפירוק שלו ל[[גורם ראשוני|גורמים ראשוניים]], כל ראשוני <math>p\equiv2\pmod3</math> מופיע בחזקה זוגית. אין הגבלה על ראשוניים <math>p\equiv0</math> או <math>1\pmod3</math>. האפיון דומה ל[[סכום של שני ריבועים|משפט על סכומי שני ריבועים]], שבו התפקיד של הראשוניים <math>p\equiv3\pmod4</math> עובר כאן לראשוניים <math>p\equiv2\pmod3</math>. הסיבה: ב[[חוג (מבנה אלגברי)|חוג]] שלמי אייזנשטיין, שהוא [[תחום פריקות יחידה]], ראשוני <math>p\equiv1\pmod3</math> מתפרק למכפלה של שני ראשוניים צמודים, ולכן הוא נורמה; 3 מסתעף (<math>3=1+1+1</math>); וראשוני <math>p\equiv2\pmod3</math> נשאר ראשוני, ולכן רק <math>p^2</math> הוא נורמה. למשל, <math>7=2^2+2\cdot1+1^2</math>, אבל 2 ו-5 אינם מספרי לשי, ו-<math>4=2^2+2\cdot0+0</math> כן.
+
+== תכונות ==
+* כל מספר לשי אי-שלילי, כי <math>x^2+xy+y^2=\tfrac12\big(x^2+y^2+(x+y)^2\big)</math>.
+* כל [[מספר ריבועי|ריבוע]] הוא מספר לשי (בוחרים <math>y=0</math>). יותר מזה, כל מספר מהצורה <math>(m^2+m+1)x^2</math> עם <math>m,x</math> שלמים הוא מספר לשי (בוחרים <math>y=mx</math>).
+* יש אינסוף מספרי לשי.
+* מספר לשי זוגי מתחלק ב-4, כי <math>x^2+xy+y^2</math> זוגי רק כאשר <math>x</math> ו-<math>y</math> שניהם זוגיים; ואז <math>n=4m</math> כאשר <math>m</math> גם הוא מספר לשי. מכאן שהמספרים הזוגיים הם בערך רבע ממספרי לשי, והאי-זוגיים בערך שלושה רבעים. ההתכנסות איטית מאוד: עד <math>10^3</math> שיעור האי-זוגיים הוא 0.711, ועד <math>2\cdot10^5</math> הוא 0.732 (בדקנו בחישוב).{{הערה|1=בערך האנגלי ההסבר לשיעור 0.75 מבוסס על "ההסתברות" ש-<math>x</math> ו-<math>y</math> שניהם זוגיים, אבל זהו טיעון על זוגות <math>(x,y)</math> ולא על המספרים עצמם. ההסבר הנכון הוא ההתאמה <math>m\leftrightarrow4m</math> בין מספרי לשי לבין מספרי לשי זוגיים, יחד עם העובדה שמספר מספרי הלשי עד <math>N</math> גדל כמו <math>cN/\sqrt{\log N}</math>, כך שעד <math>N</math> יש בערך רבע מספרים זוגיים.}}
+* [[מחלק משותף מקסימלי|המחלק המשותף המקסימלי]] ו[[כפולה משותפת מינימלית|הכפולה המשותפת המינימלית]] של שני מספרי לשי (או יותר) הם מספרי לשי – זה נובע מיד מהאפיון בעזרת חזקות הראשוניים.
+* מכפלה של שני מספרי לשי היא מספר לשי, כלומר הקבוצה סגורה לכפל ויוצרת [[מונואיד]]. זה נובע מכפליות הנורמה, או מהזהות
+::<math>(a^2+ab+b^2)(c^2+cd+d^2)=(ac-bd)^2+(ac-bd)(ad+bc+bd)+(ad+bc+bd)^2.</math>
+* מכפלה של מספר לשי חיובי במספר שאינו מספר לשי לעולם אינה מספר לשי.{{הערה|1=בערך האנגלי לא נכתבה ההסתייגות "חיובי"; 0 הוא מספר לשי, ומכפלתו בכל מספר היא 0.}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import factorint
+
+N = 200000
+L = set()
+for x in range(-500, 501):
+    for y in range(-500, 501):
+        v = x * x + x * y + y * y
+        if v <= N:
+            L.add(v)
+Ls = sorted(L)
+print("first Loeschian numbers:", Ls[:20])
+
+def characterization(n):
+    return n == 0 or all(e % 2 == 0 for p, e in factorint(n).items() if p % 3 == 2)
+print("prime characterization:", all((n in L) == characterization(n) for n in range(N + 1)))
+
+a, b, c, d = 3, -5, 7, 2
+lhs = (a*a + a*b + b*b) * (c*c + c*d + d*d)
+u, v = a*c - b*d, a*d + b*c + b*d
+print("product identity:", lhs == u*u + u*v + v*v)
+
+print("gcd and lcm:", all(gcd(p, q) in L and p * q // gcd(p, q) in L
+                          for p in Ls[1:150] for q in Ls[1:150] if p * q // gcd(p, q) <= N))
+non = [n for n in range(1, 500) if n not in L]
+print("Loeschian * non-Loeschian:", all(p * q not in L for p in Ls[1:100] for q in non[:100]))
+print("(m^2+m+1) x^2:", all((m*m + m + 1) * x * x in L for m in range(10) for x in range(10)))
+print("even ones are 4 * Loeschian:",
+      all(n % 4 == 0 and n // 4 in L for n in Ls if n % 2 == 0))
+for M in (10**3, 10**4, 10**5, 2 * 10**5):
+    s = [n for n in Ls if 0 < n <= M]
+    print("share of odd numbers up to %6d: %.4f" % (M, sum(n % 2 for n in s) / len(s)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first Loeschian numbers: [0, 1, 3, 4, 7, 9, 12, 13, 16, 19, 21, 25, 27, 28, 31, 36, 37, 39, 43, 48]
+prime characterization: True
+product identity: True
+gcd and lcm: True
+Loeschian * non-Loeschian: True
+(m^2+m+1) x^2: True
+even ones are 4 * Loeschian: True
+share of odd numbers up to   1000: 0.7112
+share of odd numbers up to  10000: 0.7234
+share of odd numbers up to 100000: 0.7301
+share of odd numbers up to 200000: 0.7318
+</pre></div>
+
+== ראו גם ==
+* [[שלשת אייזנשטיין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:תבניות ריבועיות]]
