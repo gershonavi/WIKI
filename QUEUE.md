@@ -669,7 +669,7 @@ Additive number theory:
 - [x] Perfect digit-to-digit invariant
 - [ ] Perfect digital invariant
 - [x] Self number
-- [ ] Sum-product number
+- [x] Sum-product number
 - [ ] Arithmetic geometry
 - [ ] Complex multiplication of abelian varieties
 - [ ] Anabelian geometry
