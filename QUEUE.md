@@ -508,7 +508,7 @@ Additive number theory:
 - [ ] Hodge–Tate module
 - [x] Hundred Fowls Problem
 - [ ] Hurwitz class number
-- [ ] Hyperharmonic number
+- [x] Hyperharmonic number
 - [ ] Ideal number
 - [ ] Indeterminate system
 - [ ] Integer square root
