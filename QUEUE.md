@@ -687,7 +687,7 @@ Additive number theory:
 - [ ] Table of costs of operations in elliptic curves
 - [ ] Chain sequence
 - [ ] Complete quotient
-- [ ] Continuant (mathematics)
+- [x] Continuant (mathematics)
 - [ ] Convergence problem
 - [x] Engel expansion
 - [ ] Gaussian brackets
