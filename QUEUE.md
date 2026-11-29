@@ -544,7 +544,7 @@ Additive number theory:
 - [x] Primefree sequence
 - [ ] Primon gas
 - [ ] Prosolvable group
-- [ ] Prouhet–Thue–Morse constant
+- [x] Prouhet–Thue–Morse constant
 - [ ] Q-Pochhammer symbol
 - [x] Quadratic irrational number
 - [x] Random Fibonacci sequence

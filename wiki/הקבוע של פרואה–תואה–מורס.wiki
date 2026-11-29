@@ -1,0 +1,78 @@
+ב[[מתמטיקה]], '''הקבוע של פרואה–תואה–מורס''' (באנגלית: '''Prouhet–Thue–Morse constant'''), הקרוי על שם אז'ן פרואה, אקסל תואה ומרסטון מורס, הוא המספר <math>\tau</math> שהפיתוח הבינארי שלו
+:<math>0.01101001100101101001011001101001\ldots</math>
+נתון על ידי סדרת פרואה–תואה–מורס. כלומר,
+:<math>\tau = \sum_{n=0}^{\infty} \frac{t_n}{2^{n+1}} = 0.412454033640\ldots,</math>
+כאשר <math>t_n</math> הוא האיבר ה-<math>n</math>-י בסדרת פרואה–תואה–מורס.
+
+== סדרת פרואה–תואה–מורס ==
+האיבר <math>t_n</math> הוא הזוגיות של מספר הספרות 1 בייצוג הבינארי של <math>n</math>: <math>t_n=0</math> אם מספר האחדות זוגי, ו-<math>t_n=1</math> אם הוא אי-זוגי. למשל, <math>6=110_2</math>, ולכן <math>t_6=0</math>; <math>7=111_2</math>, ולכן <math>t_7=1</math>. באופן שקול, הסדרה מקיימת <math>t_0=0</math>, <math>t_{2n}=t_n</math> ו-<math>t_{2n+1}=1-t_n</math>.
+
+דרך אחרת לבנות את הסדרה: מתחילים במילה 0, ובכל שלב משרשרים למילה את המשלים שלה (מחליפים 0 ב-1 ו-1 ב-0):
+:0 → 01 → 0110 → 01101001 → 0110100110010110 → ...
+
+== ייצוגים נוספים ==
+אפשר לבטא את הקבוע גם בלי <math>t_n</math>, כמכפלה אינסופית:
+:<math>\tau = \frac{1}{4}\left[2-\prod_{n=0}^{\infty}\left(1-\frac{1}{2^{2^n}}\right)\right].</math>
+הנוסחה מתקבלת מהצבת <math>x=\tfrac12</math> בפונקציה היוצרת
+:<math>F(x) = \sum_{n=0}^{\infty} (-1)^{t_n} x^n = \prod_{n=0}^{\infty} \left( 1 - x^{2^n} \right).</math>
+את הזהות האחרונה אפשר לראות כך: כשפותחים את המכפלה, כל <math>n</math> מתקבל באופן יחיד כסכום של חזקות שונות של 2 (הייצוג הבינארי שלו), וכל חזקה כזו תורמת סימן מינוס. לכן המקדם של <math>x^n</math> הוא 1 אם מספר האחדות בייצוג הבינארי של <math>n</math> זוגי, ו-1- אם הוא אי-זוגי, כלומר <math>(-1)^{t_n}</math>. כעת, מכיוון ש-<math>(-1)^{t_n}=1-2t_n</math>,
+:<math>F\!\left(\tfrac12\right)=\sum_{n=0}^\infty\frac{1-2t_n}{2^n}=2-4\tau,</math>
+ומכאן הנוסחה ל-<math>\tau</math>.
+
+הפיתוח של הקבוע ל[[שבר משולב]] הוא
+:<math>[0; 2, 2, 2, 1, 4, 3, 5, 2, 1, 4, 2, 1, 5, 44, 1, 4, 1, 2, 4, 1, \ldots]</math>
+(סדרה A014572 ב-OEIS). יאן בוז'ו ומרטין קפלק הראו שאינסוף מהמנות החלקיות בשבר המשולב הזה שוות ל-4 או ל-5, ושאינסוף מהן גדולות או שוות ל-50.{{הערה|1=<span dir="ltr">Y. Bugeaud, M. Queffélec, On Rational Approximation of the Binary Thue-Morse-Mahler Number, Journal of Integer Sequences 16 (2013), Article 13.2.3.</span>|כיווון=שמאל}} (בדקנו בחישוב ש-<math>a_{26}=50</math>, וש-<math>a_{24}=14</math>.)
+
+== טרנסצנדנטיות ==
+קורט מאהלר הוכיח ב-1929 שהקבוע של פרואה–תואה–מורס הוא [[מספר טרנסצנדנטי|טרנסצנדנטי]].{{הערה|1=<span dir="ltr">K. Mahler, Arithmetische Eigenschaften der Lösungen einer Klasse von Funktionalgleichungen, Mathematische Annalen 101 (1929), 342–366.</span>|כיווון=שמאל}} הוא הראה גם שהמספר
+:<math>\sum_{n=0}^{\infty} t_n \, \alpha^n</math>
+טרנסצנדנטי לכל [[מספר אלגברי]] <math>\alpha</math> עם <math>0 \lt |\alpha| \lt 1</math>. השיטה שלו, שמבוססת על המשוואה הפונקציונלית <math>F(x)=(1-x)F(x^2)</math>, נקראת היום "שיטת מאהלר" (ראו [[תורת המספרים הטרנסצנדנטיים]]).
+
+יאן בוז'ו הוכיח של[[מידת אי-רציונליות|מידת האי-רציונליות]] של הקבוע שווה ל-2,{{הערה|1=<span dir="ltr">Y. Bugeaud, On the rational approximation to the Thue–Morse–Mahler numbers, Annales de l'Institut Fourier 61 (2011), 2065–2076.</span>|כיווון=שמאל}} כלומר הוא אינו ניתן לקירוב ברציונליים טוב יותר מ"רוב" המספרים.
+
+== הופעות ==
+הקבוע מופיע ב[[הסתברות]]. נניח ש[[שפה פורמלית]] <math>L</math> מעל האלפבית <math>\{0,1\}</math> נבחרת באקראי, על ידי הטלת מטבע הוגן לכל מילה <math>w</math> כדי להחליט אם <math>w\in L</math>. ההסתברות ש-<math>L</math> מכילה לפחות מילה אחת מכל אורך היא{{הערה|1=<span dir="ltr">J.-P. Allouche, J. Shallit, The Ubiquitous Prouhet–Thue–Morse Sequence, 1999, p. 11.</span>|כיווון=שמאל}}
+:<math>p = \prod_{n=0}^{\infty}\left(1-\frac{1}{2^{2^n}}\right) = \sum_{n=0}^{\infty} \frac{(-1)^{t_n}}{2^{n}} = 2 - 4 \tau = 0.35018386544\ldots</math>
+אכן, יש <math>2^n</math> מילים באורך <math>n</math>, וההסתברות שאף אחת מהן אינה ב-<math>L</math> היא <math>2^{-2^n}</math>. ההחלטות עבור אורכים שונים בלתי תלויות, ולכן ההסתברות לקבל לפחות מילה אחת מכל אורך היא מכפלת הגורמים <math>1-2^{-2^n}</math>.{{הערה|1=בערך האנגלי הסכום האמצעי כתוב עם <math>2^{n+1}</math> במכנה. הסכום הזה שווה ל-<math>1-2\tau\approx 0.1751</math>, כלומר לחצי מהערך הנכון; המכנה הנכון הוא <math>2^n</math>. בדקנו זאת בחישוב.}}
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את הקבוע מהגדרתו ומהמכפלה האינסופית, את ההסתברות <math>p</math>, ואת תחילת השבר המשולב.
+<div dir="ltr"><pre>
+from fractions import Fraction
+from mpmath import mp, mpf
+
+mp.dps = 40
+N = 400
+t = [bin(n).count("1") % 2 for n in range(N)]
+print("".join(map(str, t[:32])))
+
+tau = sum(mpf(t[n]) / 2**(n + 1) for n in range(N))
+prod = mpf(1)
+for n in range(12):
+    prod *= 1 - mpf(2) ** (-2**n)
+print(mp.nstr(tau, 15), mp.nstr((2 - prod) / 4, 15))
+print(mp.nstr(prod, 12), mp.nstr(2 - 4 * tau, 12))
+print(mp.nstr(sum(mpf((-1) ** t[n]) / 2**n for n in range(N)), 12))
+
+x = Fraction(int("".join(map(str, t)), 2), 2**N)   # exact truncation
+cf = []
+for _ in range(27):
+    a = x.numerator // x.denominator
+    cf.append(a)
+    x = 1 / (x - a)
+print(cf)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+01101001100101101001011001101001
+0.412454033640108 0.412454033640108
+0.35018386544 0.35018386544
+0.35018386544
+[0, 2, 2, 2, 1, 4, 3, 5, 2, 1, 4, 2, 1, 5, 44, 1, 4, 1, 2, 4, 1, 1, 1, 5, 14, 1, 50]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:מספרים טרנסצנדנטיים]]
