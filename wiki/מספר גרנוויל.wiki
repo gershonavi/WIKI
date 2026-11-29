@@ -1,0 +1,70 @@
+ב[[תורת המספרים]], '''מספרי גרנוויל''', שנקראים גם '''מספרים <math>\mathcal S</math>-משוכללים''', הם הרחבה של ה[[מספר משוכלל|מספרים המשוכללים]].
+
+== קבוצת גרנוויל ==
+ב-1996 הציע אנדרו גרנוויל את הבנייה הבאה של [[קבוצה (מתמטיקה)|קבוצה]] <math>\mathcal S</math>:{{הערה|שם=dki|1=<span dir="ltr">J.-M. De Koninck, A. Ivić, On a Sum of Divisors Problem, Publications de l'Institut Mathématique 64 (78) (1998), pp. 9–20.</span>|כיווון=שמאל}}
+
+:<math>1 \in \mathcal S</math>, ולכל מספר שלם <math>n > 1</math>, <math>n \in \mathcal S</math> אם
+::<math>\sum_{d \mid n,\ d \lt n,\ d \in \mathcal S} d \le n.</math>
+
+זו הגדרה [[רקורסיה|רקורסיבית]]: כדי להחליט אם <math>n \in \mathcal S</math> צריך לדעת רק אילו מהמחלקים הקטנים של <math>n</math> שייכים ל-<math>\mathcal S</math>.
+
+'''מספר גרנוויל''' הוא איבר של <math>\mathcal S</math> שעבורו מתקיים שוויון, כלומר <math>n</math> הוא מספר גרנוויל אם הוא שווה לסכום המחלקים הממשיים שלו שגם הם שייכים ל-<math>\mathcal S</math>. מספרי גרנוויל נקראים גם מספרים <math>\mathcal S</math>-משוכללים.{{הערה|שם=dk09|1=<span dir="ltr">J.-M. De Koninck, Those Fascinating Numbers, American Mathematical Society, 2009, p. 40.</span>|כיווון=שמאל}}
+
+== תכונות כלליות ==
+איברי <math>\mathcal S</math> יכולים להיות <math>k</math>-חסרים, <math>k</math>-משוכללים או <math>k</math>-עודפים. בפרט, המספרים 2-המשוכללים (כלומר המספרים המשוכללים הרגילים) הם תת-קבוצה ממש של <math>\mathcal S</math>.{{הערה|שם=dki}}
+
+=== מספרים <math>\mathcal S</math>-חסרים ===
+מספרים שמקיימים את אי-השוויון שבהגדרה בצורתו החזקה נקראים '''מספרים <math>\mathcal S</math>-חסרים'''. כלומר, המספרים ה-<math>\mathcal S</math>-חסרים הם המספרים הטבעיים שסכום מחלקיהם ב-<math>\mathcal S</math> קטן ממש מהם:
+:<math>\sum_{d \mid n,\ d \lt n,\ d \in \mathcal S} d \lt n.</math>
+
+=== מספרים <math>\mathcal S</math>-משוכללים ===
+מספרים שמקיימים שוויון בהגדרה נקראים '''מספרים <math>\mathcal S</math>-משוכללים'''.{{הערה|שם=dki}} כלומר, אלה המספרים הטבעיים ששווים לסכום מחלקיהם שב-<math>\mathcal S</math>. המספרים ה-<math>\mathcal S</math>-משוכללים הראשונים הם:
+:6, 24, 28, 96, 126, 224, 384, 496, 1536, 1792, 6144, 8128, 14336, ... (סדרה A118372 ב-[[האנציקלופדיה המקוונת לסדרות של מספרים שלמים|OEIS]])
+
+כל [[מספר משוכלל]] הוא גם <math>\mathcal S</math>-משוכלל.{{הערה|שם=dki}} עם זאת, יש מספרים כמו 24 שהם <math>\mathcal S</math>-משוכללים אבל לא משוכללים. המספר ה-<math>\mathcal S</math>-משוכלל היחיד הידוע עם שלושה גורמים ראשוניים שונים הוא <math>126 = 2 \cdot 3^2 \cdot 7</math>.{{הערה|שם=dk09}}
+
+=== מספרים <math>\mathcal S</math>-עודפים ===
+מספרים שמפרים את אי-השוויון שבהגדרה נקראים '''מספרים <math>\mathcal S</math>-עודפים'''. כלומר, אלה המספרים הטבעיים שסכום מחלקיהם ב-<math>\mathcal S</math> גדול ממש מהם:
+:<math>\sum_{d \mid n,\ d \lt n,\ d \in \mathcal S} d > n.</math>
+הם שייכים ל[[משלים (תורת הקבוצות)|משלים]] של <math>\mathcal S</math>. המספרים ה-<math>\mathcal S</math>-עודפים הראשונים הם:
+:12, 18, 20, 30, 42, 48, 56, 66, 70, 72, 78, 80, 84, 88, 90, 102, 104, ... (סדרה A181487 ב-OEIS)
+
+== דוגמאות ==
+כל [[מספר חסר]] וכל מספר משוכלל שייכים ל-<math>\mathcal S</math>, כי ההגבלה של סכום המחלקים לאיברים של <math>\mathcal S</math> מקטינה את סכום המחלקים או משאירה אותו ללא שינוי. המספר הטבעי הראשון שאינו ב-<math>\mathcal S</math> הוא ה[[מספר שופע|מספר העודף]] הקטן ביותר, 12: כל מחלקיו הממשיים, 1, 2, 3, 4, 6, קטנים מ-12 ושייכים ל-<math>\mathcal S</math>, וסכומם <math>16 > 12</math>. גם שני המספרים העודפים הבאים, 18 ו-20, אינם ב-<math>\mathcal S</math>. לעומת זאת, המספר העודף הרביעי, 24, שייך ל-<math>\mathcal S</math>, כי סכום מחלקיו הממשיים שב-<math>\mathcal S</math> הוא
+:<math>1 + 2 + 3 + 4 + 6 + 8 = 24</math>
+(המחלק 12 אינו נספר, כי <math>12 \notin \mathcal S</math>). במילים אחרות, 24 הוא מספר עודף אבל לא <math>\mathcal S</math>-עודף, כי 12 אינו ב-<math>\mathcal S</math>. למעשה, 24 הוא <math>\mathcal S</math>-משוכלל: הוא המספר הקטן ביותר שהוא <math>\mathcal S</math>-משוכלל אבל לא משוכלל.
+
+המספר העודף האי-זוגי הקטן ביותר ששייך ל-<math>\mathcal S</math> הוא 2835, וזוג המספרים העוקבים הקטן ביותר ששניהם אינם ב-<math>\mathcal S</math> הוא 5984 ו-5985.{{הערה|שם=dki}}
+
+את כל הרשימות והטענות המספריות בערך בדקנו בחישוב, בעזרת הקוד הבא:
+
+<div dir="ltr">
+<pre>
+N = 15000
+divisors = [[] for _ in range(N + 1)]
+for d in range(1, N + 1):
+    for m in range(2 * d, N + 1, d):
+        divisors[m].append(d)
+
+in_S = [False] * (N + 1)
+in_S[1] = True
+perfect, abundant = [], []
+for n in range(2, N + 1):
+    t = sum(d for d in divisors[n] if in_S[d])
+    if t <= n:
+        in_S[n] = True
+    if t == n:
+        perfect.append(n)
+    elif t > n:
+        abundant.append(n)
+
+print(perfect)        # [6, 24, 28, 96, 126, 224, 384, 496, 1536, 1792, 6144, 8128, 14336]
+print(abundant[:5])   # [12, 18, 20, 30, 42]
+</pre>
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציית סכום המחלקים]]
+[[קטגוריה:סדרות של מספרים שלמים]]

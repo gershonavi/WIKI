@@ -1,0 +1,64 @@
+ב[[מתמטיקה]], '''פולינום בעל ערכים שלמים''' (נקרא גם '''פולינום נומרי''') הוא [[פולינום]] שערכו [[מספר שלם]] לכל קלט שלם. כל פולינום עם [[מקדם (מתמטיקה)|מקדמים]] שלמים הוא בעל ערכים שלמים, אבל ההפך אינו נכון. למשל, הפולינום
+:<math>P(t) = \frac{t^2 + t}{2} = \frac{t(t+1)}{2}</math>
+מקבל ערכים שלמים בכל פעם ש-<math>t</math> שלם, כי אחד מהמספרים <math>t</math> ו-<math>t + 1</math> חייב להיות [[זוגיות (מתמטיקה)|זוגי]]. (הערכים שהפולינום הזה מקבל הם בדיוק ה[[מספר משולשי|מספרים המשולשיים]].)
+
+פולינומים בעלי ערכים שלמים הם נושא מחקר בפני עצמו באלגברה, והם מופיעים לעתים קרובות ב[[טופולוגיה אלגברית]].{{הערה|1=<span dir="ltr">K. Johnson, Stable homotopy theory, formal group laws, and integer-valued polynomials, in: M. Fontana, S. Frisch, S. Glaz (eds.), Commutative Algebra: Recent Advances in Commutative Rings, Integer-Valued Polynomials, and Polynomial Functions, Springer, 2014, pp. 213–223.</span>|כיווון=שמאל}}
+
+== סיווג ==
+את מחלקת הפולינומים בעלי הערכים השלמים תיאר במלואה [[ג'ורג' פוליה]].{{הערה|1=<span dir="ltr">G. Pólya, Über ganzwertige ganze Funktionen, Rendiconti del Circolo Matematico di Palermo 40 (1915), pp. 1–16.</span>|כיווון=שמאל}} בתוך [[חוג פולינומים|חוג הפולינומים]] <math>\mathbb Q[t]</math> עם מקדמים [[מספר רציונלי|רציונליים]], [[חוג (מבנה אלגברי)|תת-החוג]] של הפולינומים בעלי הערכים השלמים הוא [[חבורה אבלית חופשית]] עם [[בסיס (אלגברה)|בסיס]] הפולינומים
+:<math>P_k(t) = \binom{t}{k} = \frac{t(t-1)\cdots(t-k+1)}{k!}, \qquad k = 0, 1, 2, \dots,</math>
+כלומר ה[[מקדם בינומי|מקדמים הבינומיים]]. במילים אחרות, כל פולינום בעל ערכים שלמים אפשר לכתוב כ[[צירוף לינארי]] עם מקדמים שלמים של מקדמים בינומיים, ובדרך אחת בלבד.
+
+'''הוכחה (טור טיילור בדיד).''' נגדיר את אופרטור ההפרש <math>\Delta P(t) = P(t+1) - P(t)</math>. מתקיים <math>\Delta \binom{t}{k} = \binom{t}{k-1}</math> ([[משולש פסקל|כלל פסקל]]). כל פולינום <math>P</math> ממעלה <math>d</math> אפשר לכתוב, באופן יחיד, כ-<math>P(t) = \sum_{k=0}^d c_k \binom{t}{k}</math> עם <math>c_k \in \mathbb Q</math> (כי <math>\binom tk</math> ממעלה <math>k</math>), ואז, אם מפעילים <math>\Delta</math> שוב ושוב ומציבים <math>t = 0</math>, מקבלים
+:<math>c_k = (\Delta^k P)(0) = \sum_{j=0}^k (-1)^{k-j}\binom{k}{j} P(j)</math>
+(טור ניוטון). אם <math>P</math> בעל ערכים שלמים, אגף ימין שלם, ולכן כל <math>c_k</math> שלם. ולהפך, המקדמים הבינומיים עצמם מקבלים ערכים שלמים בכל המספרים השלמים, ולכן כך גם כל צירוף שלם שלהם.
+
+'''דוגמה.''' עבור <math>P(t) = t(t+1)/2</math>: <math>P(0) = 0</math>, <math>P(1) = 1</math>, <math>P(2) = 3</math>. לכן <math>c_0 = 0</math>, <math>c_1 = 1 - 0 = 1</math>, <math>c_2 = 3 - 2 + 0 = 1</math>, ו-<math>\frac{t(t+1)}{2} = \binom t2 + \binom t1</math>. אכן <math>\frac{t(t-1)}{2} + t = \frac{t^2 + t}{2}</math>.
+
+== מחלקים ראשוניים קבועים ==
+אפשר להשתמש ביעילות בפולינומים בעלי ערכים שלמים כדי לענות על שאלות על המחלקים הקבועים של פולינומים. למשל, הפולינומים <math>P</math> עם מקדמים שלמים שתמיד מקבלים ערכים זוגיים הם בדיוק אלה שעבורם <math>P/2</math> בעל ערכים שלמים. אלה, בתורם, הם בדיוק הפולינומים שאפשר לבטא כצירוף לינארי של מקדמים בינומיים עם מקדמים שלמים זוגיים.
+
+בשאלות בתורת המספרים הראשוניים, כמו [[השערה H של שינצל]] ו[[השערת בייטמן-הורן|השערת בייטמן–הורן]], חשוב להבין את המקרה שבו ל-<math>P</math> אין מחלק ראשוני קבוע (תכונה שנקראת לפעמים "תכונת בוניאקובסקי", על שם ויקטור בוניאקובסקי). אם כותבים את <math>P</math> במונחי המקדמים הבינומיים, רואים ש[[מחלק משותף מקסימלי|המחלק המשותף המקסימלי]] של כל ערכי <math>P</math> (המחלק הקבוע הגדול ביותר) שווה למחלק המשותף המקסימלי של המקדמים בייצוג הזה. לכן תכונת בוניאקובסקי שקולה לכך שהמקדמים זרים.
+
+'''דוגמה.''' זוג הפולינומים <math>n</math> ו-<math>n^2 + 2</math> מפר את התנאי ב-<math>p = 3</math>: לכל <math>n</math> המכפלה
+:<math>n(n^2 + 2)</math>
+מתחלקת ב-3, וזה נובע מהייצוג
+:<math>n(n^2 + 2) = 6\binom{n}{3} + 6\binom{n}{2} + 3\binom{n}{1}</math>
+בבסיס הבינומי: המחלק המשותף המקסימלי של המקדמים, ולכן המחלק הקבוע הגדול ביותר של <math>n(n^2+2)</math>, הוא 3. (בדיקה: <math>n(n-1)(n-2) + 3n(n-1) + 3n = n^3 + 2n</math>.) דוגמה מוכרת נוספת: <math>n^3 - n = 6\binom n3 + 6\binom n2</math>, ולכן <math>n^3 - n</math> מתחלק תמיד ב-6 (ולא במספר גדול יותר, כי <math>2^3 - 2 = 6</math>).
+
+<div dir="ltr">
+<pre>
+from math import comb
+
+def binomial_coeffs(P, d):
+    """Coefficients c_k with P(t) = sum c_k * C(t, k), for deg P <= d."""
+    return [sum((-1) ** (k - j) * comb(k, j) * P(j) for j in range(k + 1))
+            for k in range(d + 1)]
+
+print(binomial_coeffs(lambda t: t * (t + 1) // 2, 2))   # [0, 1, 1]
+print(binomial_coeffs(lambda n: n * (n * n + 2), 3))     # [0, 3, 6, 6]
+</pre>
+</div>
+
+== חוגים אחרים ==
+אפשר להגדיר פולינומים נומריים גם מעל חוגים ושדות אחרים; במקרה הזה הפולינומים בעלי הערכים השלמים שתוארו כאן נקראים '''פולינומים נומריים קלאסיים'''.
+
+== שימושים ==
+התורת K של המרחב המסווג <math>BU(n)</math> מתוארת על ידי פולינומים נומריים (סימטריים).
+
+פולינום הילברט של חוג פולינומים ב-<math>k + 1</math> משתנים הוא הפולינום הנומרי <math>\binom{t+k}{k}</math>.
+
+== מקורות ==
+<div dir="ltr">
+* A. Baker, F. Clarke, N. Ray, L. Schwartz, On the Kummer congruences and the stable homotopy of BU, Transactions of the American Mathematical Society 316 (1989), no. 2, pp. 385–432.
+* P.-J. Cahen, J.-L. Chabert, Integer-Valued Polynomials, Mathematical Surveys and Monographs 48, American Mathematical Society, 1997.
+* T. Ekedahl, On minimal models in integral homotopy theory, Homology, Homotopy and Applications 4 (2002), no. 2, pp. 191–218.
+* J. Elliott, Binomial rings, integer-valued polynomials, and λ-rings, Journal of Pure and Applied Algebra 207 (2006), no. 1, pp. 165–185.
+* J. R. Hubbuck, Numerical forms, Journal of the London Mathematical Society (2) 55 (1997), no. 1, pp. 65–75.
+* W. Narkiewicz, Polynomial Mappings, Lecture Notes in Mathematics 1600, Springer, 1995.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]

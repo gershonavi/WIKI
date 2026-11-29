@@ -512,7 +512,7 @@ Additive number theory:
 - [ ] Ideal number
 - [ ] Indeterminate system
 - [ ] Integer square root
-- [ ] Integer-valued polynomial
+- [x] Integer-valued polynomial
 - [ ] Inter-universal Teichmüller theory
 - [ ] Irrationality sequence
 - [ ] Iwasawa algebra
