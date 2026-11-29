@@ -469,7 +469,7 @@ Additive number theory:
 - [ ] Cabtaxi number
 - [ ] Change-making problem
 - [ ] Character group
-- [ ] Cobham's theorem
+- [x] Cobham's theorem
 - [ ] Contou-Carrère symbol
 - [x] Covering set
 - [ ] Cube (algebra)
