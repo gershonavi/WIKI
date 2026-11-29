@@ -5,7 +5,7 @@
 :<math>n=\prod_{i=1}^kp_i^{e_i}</math>
 הוא הפירוק של <math>n\gt1</math> לגורמים ראשוניים שונים, מגדירים את מכפלת המעריכים
 :<math>\operatorname{prodex}(n)=\prod_{i=1}^ke_i</math>
-(סדרה A005361 ב-OEIS). המספר <math>n</math> נקרא '''חזק במיוחד''' אם לכל <math>1\le m\lt n</math> מתקיים <math>\operatorname{prodex}(m)\lt\operatorname{prodex}(n)</math>, כלומר <math>n</math> קובע שיא חדש של מכפלת המעריכים.{{הערה|name=ls|1=<span dir="ltr">C. B. Lacampagne, J. L. Selfridge, Large highly powerful numbers are cubeful, Proceedings of the AMS 91 (1984), 173–181.</span>|כיווון=שמאל}} ההגדרה מקבילה להגדרה של [[מספר פריק עליון|מספרים עתירי מחלקים]], שבהם הפונקציה היא מספר המחלקים <math>\prod(e_i+1)</math> במקום <math>\prod e_i</math>.
+(סדרה A005361 ב-OEIS). המספר <math>n</math> נקרא '''חזק במיוחד''' אם לכל <math>1\le m\lt n</math> מתקיים <math>\operatorname{prodex}(m)\lt\operatorname{prodex}(n)</math>, כלומר <math>n</math> קובע שיא חדש של מכפלת המעריכים.{{הערה|name=ls|1=<span dir="ltr">C. B. Lacampagne, J. L. Selfridge, Large highly powerful numbers are cubeful, Proceedings of the AMS 91 (1984), 173–181.</span>|כיווון=שמאל}} ההגדרה מקבילה להגדרה של מספרים עתירי מחלקים, שבהם הפונקציה היא מספר המחלקים <math>\prod(e_i+1)</math> במקום <math>\prod e_i</math>.
 
 25 המספרים החזקים במיוחד הראשונים הם:
 :1, 4, 8, 16, 32, 64, 128, 144, 216, 288, 432, 864, 1296, 1728, 2592, 3456, 5184, 7776, 10368, 15552, 20736, 31104, 41472, 62208, 86400

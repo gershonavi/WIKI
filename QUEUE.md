@@ -798,7 +798,7 @@ Additive number theory:
 - [ ] Supersilver ratio
 - [ ] Tribonacci ratio
 - [ ] Unusual number
-- [ ] Zeisel number
+- [x] Zeisel number
 - [ ] Zimmert set
 - [ ] Endoscopic group
 - [ ] Fundamental lemma (Langlands program)

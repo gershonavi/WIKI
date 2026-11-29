@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (767)
+## ערכים (769)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -222,6 +222,7 @@
 * [חתימה ראשונית](pages/%D7%97%D7%AA%D7%99%D7%9E%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%AA.md) – Prime signature
 * [מבחן הראשוניות של פרמה](pages/%D7%9E%D7%91%D7%97%D7%9F%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%9E%D7%94.md) – Fermat primality test
 * [מבחן ראשוניות](pages/%D7%9E%D7%91%D7%97%D7%9F%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA.md) – Primality test
+* [מספר סופר-פולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%95%D7%A4%D7%A8-%D7%A4%D7%95%D7%9C%D7%94.md)
 * [מספר פורצ'ן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%95%D7%A8%D7%A6%27%D7%9F.md) – Fortunate number
 * [מספר שרפינסקי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%A8%D7%A4%D7%99%D7%A0%D7%A1%D7%A7%D7%99.md) – Sierpiński number
 * [משפט פרות](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%A8%D7%95%D7%AA.md) – Proth's theorem
@@ -374,6 +375,7 @@
 * [מספר וודול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%95%D7%95%D7%93%D7%95%D7%9C.md) – Woodall number
 * [מספר וולסטנהולם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%95%D7%95%D7%9C%D7%A1%D7%98%D7%A0%D7%94%D7%95%D7%9C%D7%9D.md) – Wolstenholme number
 * [מספר ז'ורדן–פויה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%96%27%D7%95%D7%A8%D7%93%D7%9F%E2%80%93%D7%A4%D7%95%D7%99%D7%94.md) – Jordan–Pólya number
+* [מספר זייזל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%96%D7%99%D7%99%D7%96%D7%9C.md) – Zeisel number
 * [מספר חופשי מריבועים](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%95%D7%A4%D7%A9%D7%99%20%D7%9E%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%9D.md) – Square-free integer
 * [מספר חזק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%96%D7%A7.md) – Powerful number
 * [מספר טאו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%90%D7%95.md) – Refactorable number
