@@ -693,7 +693,7 @@ Additive number theory:
 - [x] Gaussian brackets
 - [x] Khinchin's constant
 - [x] Lévy's constant
-- [ ] Markov constant
+- [x] Markov constant
 - [x] Periodic continued fraction
 - [x] Restricted partial quotients
 - [x] Śleszyński–Pringsheim theorem

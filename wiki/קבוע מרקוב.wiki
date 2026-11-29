@@ -1,0 +1,128 @@
+ב[[תורת המספרים]], ובפרט בתורת ה[[קירוב דיופנטי|קירובים הדיופנטיים]], '''קבוע מרקוב''' <math>M(\alpha)</math> של [[מספר אי-רציונלי]] <math>\alpha</math> (באנגלית: '''Markov constant''') הוא הגורם שבו אפשר לשפר את [[משפט הקירוב של דיריכלה]] עבור <math>\alpha</math>. אין לבלבל אותו עם [[מספר מרקוב|מספרי מרקוב]], שהם פתרונות של משוואת מרקוב, אף שהשניים קשורים.
+
+== היסטוריה ומוטיבציה ==
+יש מספרים שאפשר לקרב היטב על ידי רציונליים מסוימים. המנות המתקרבות של ה[[שבר משולב|שבר המשולב]] הן הקירובים הרציונליים הטובים ביותר בין השברים שהמכנה שלהם חסום. למשל, <math>\pi\approx\tfrac{22}{7}</math> הוא הקירוב הטוב ביותר בין השברים שהמכנה שלהם לכל היותר 56 (הקירוב הבא שמשפר אותו הוא <math>\tfrac{179}{57}</math>).
+
+[[יוהאן פטר גוסטב לז'ן דיריכלה|דיריכלה]] הוכיח ב-1840 שלכל מספר <math>\alpha</math> יש אינסוף זוגות של שלמים זרים <math>(p,q)</math> כך ש-
+:<math>\left|\alpha - \frac{p}{q}\right| \lt \frac{1}{q^2}</math>
+אם ורק אם <math>\alpha</math> אי-רציונלי. כלומר, המספרים הרציונליים הם הקשים ביותר לקירוב במובן הזה.
+
+51 שנה אחר כך שיפר [[אדולף הורוויץ|הורוויץ]] את משפט דיריכלה בגורם <math>\sqrt5</math>:{{הערה|1=<span dir="ltr">A. Hurwitz, Ueber die angenäherte Darstellung der Irrationalzahlen durch rationale Brüche, Mathematische Annalen 39 (1891), 279–284.</span>|כיווון=שמאל}} לכל אי-רציונלי <math>\alpha</math> יש אינסוף שברים עם
+:<math>\left|\alpha - \frac{p}{q}\right| \lt \frac{1}{\sqrt{5}\,q^2}.</math>
+התוצאה הזו אינה ניתנת לשיפור, כי עבור [[יחס הזהב]] <math>\varphi</math>, אם מחליפים את <math>\sqrt5</math> במספר גדול יותר, יש רק מספר סופי של שברים שמקיימים את אי-השוויון. הורוויץ הראה גם שבין המספרים האי-רציונליים, הקשים ביותר לקירוב הם המספרים מהצורה <math>\tfrac{a\varphi+b}{c\varphi+d}</math> עם <math>a,b,c,d</math> שלמים ו-<math>ad-bc=\pm1</math>, כלומר המספרים ה[[מנה מלאה (שבר משולב)|שקולים]] ל-<math>\varphi</math>. אם משמיטים אותם, אפשר להגדיל את <math>\sqrt5</math> ל-<math>2\sqrt2</math>, ושוב זה החסם הטוב ביותר, הפעם בגלל <math>\sqrt2</math> והמספרים השקולים לו. אם משמיטים גם אותם, אפשר להגדיל ל-<math>\tfrac{\sqrt{221}}{5}</math>, ואז המספרים השקולים ל-<math>\tfrac{1+\sqrt{221}}{10}</math> קובעים את החסם.{{הערה|name=MW|1=<span dir="ltr">Eric W. Weisstein, Hurwitz's Irrational Number Theorem, MathWorld.</span>|כיווון=שמאל}}
+
+במקום לראות את משפט הורוויץ והרחבותיו כתכונה של כל המספרים הממשיים פרט למספרים מיוחדים, אפשר לראות אותו כתכונה של כל מספר בנפרד: עד כמה אפשר להגדיל את הגורם במשפט דיריכלה עבור '''המספר הזה'''.
+
+== הגדרה ==
+קבוע מרקוב של מספר אי-רציונלי <math>\alpha</math> הוא החסם העליון של קבוצת המספרים הממשיים <math>\lambda</math> שעבורם לאי-השוויון{{הערה|name=LV|1=<span dir="ltr">W. LeVeque, Fundamentals of Number Theory, Addison-Wesley, 1977, pp. 251–254.</span>|כיווון=שמאל}}
+:<math>\left| \alpha - \frac{p}{q} \right|\lt\frac{1}{\lambda q^2}</math>
+יש אינסוף פתרונות בטבעיים <math>p,q</math>. אם הקבוצה אינה חסומה מגדירים <math>M(\alpha)=\infty</math>. באופן שקול,
+:<math>M(\alpha)=\limsup_{k\to\infty}\frac{1}{k^2\left| \alpha-\frac{f(k)}{k} \right|},</math>
+כאשר <math>f(k)</math> הוא השלם הקרוב ביותר ל-<math>\alpha k</math>.
+
+== תכונות ==
+* לפי [[משפט הורוויץ (תורת המספרים)|משפט הורוויץ]], <math>M(\alpha)\ge\sqrt5</math> לכל <math>\alpha</math> אי-רציונלי.
+* אם <math>\alpha=[a_0;a_1,a_2,\dots]</math>, אז{{הערה|name=LV}}
+:<math>M(\alpha)=\limsup_{k\to\infty}\Big([a_{k+1}; a_{k+2}, a_{k+3}, \dots] + [0; a_{k}, a_{k-1}, \dots,a_1]\Big).</math>
+* מכאן, אם <math>p=\limsup_{k}a_k</math>, אז <math>p\le M(\alpha)\le p+2</math>. לכן <math>M(\alpha)=\infty</math> אם ורק אם המקדמים <math>a_k</math> אינם חסומים (ראו [[מנות חלקיות חסומות]]). בפרט <math>M(\alpha)\lt\infty</math> לכל [[אי-רציונל ריבועי]]. אפשר לחזק את החסם התחתון ל-<math>M(\alpha)\ge\sqrt{p^2+4}</math>, והוא הדוק.{{הערה|1=<span dir="ltr">J. Hančl, Second basic theorem of Hurwitz, Lithuanian Mathematical Journal 56 (2016), 72–76.</span>|כיווון=שמאל}}
+* המספרים <math>\alpha</math> עם <math>M(\alpha)\lt3</math> הם משפחות של אי-רציונלים ריבועיים, והערכים <math>M(\alpha)</math> עבורם הם בדיוק [[מספר לגראנז'|מספרי לגראנז']] <math>\sqrt{9m^2-4}/m</math>, כאשר <math>m</math> [[מספר מרקוב]]. לעומת זאת, יש [[קבוצה שאינה בת מנייה|אינסוף שאינו בן מנייה]] של מספרים (לא שקולים זה לזה) עם <math>M(\alpha)=3</math>; למשל, כל מספר מהצורה
+:<math>\alpha = [1;\underbrace{1,\dots,1}_{r_1},2,2,\underbrace{1,\dots,1}_{r_2},2,2,\underbrace{1,\dots,1}_{r_3},2,2,\dots]</math>
+:עם <math>r_1\lt r_2\lt r_3\lt\cdots</math>.{{הערה|name=LV}}
+* אם <math>\beta=\tfrac{p\alpha+q}{r\alpha+s}</math> עם <math>p,q,r,s</math> שלמים, אז <math>M(\beta)\ge\tfrac{M(\alpha)}{|ps-rq|}</math>.{{הערה|1=<span dir="ltr">E. Pelantová, Š. Starosta, M. Znojil, Markov constant and quantum instabilities, Journal of Physics A 49 (2016), 155201.</span>|כיווון=שמאל}} בפרט, אם <math>|ps-rq|=1</math> אז <math>M(\beta)=M(\alpha)</math> (מספרים שקולים הם בעלי אותו קבוע מרקוב).
+* הקבוצה <math>L=\{M(\alpha)\mid\alpha\notin\mathbb Q\}</math> היא [[ספקטרום מרקוב|ספקטרום לגראנז']]. היא מכילה את כל הקרן <math>[F,\infty]</math>, כאשר <math>F\approx4.52783</math> הוא הקבוע של פרימן. לכן לכל <math>m\gt F</math> יש מספר אי-רציונלי שקבוע מרקוב שלו הוא <math>m</math>.
+
+=== מספרים עם קבוע מרקוב קטן מ-3 ===
+בורגר ואחרים (2002) נתנו נוסחה לאי-רציונל הריבועי <math>\alpha_n</math> שקבוע מרקוב שלו הוא מספר לגראנז' ה-<math>n</math>:{{הערה|1=<span dir="ltr">E. B. Burger, A. Folsom, A. Pekker, R. Roengpitya, J. Snyder, On a quantitative refinement of the Lagrange spectrum, Acta Arithmetica 102 (2002).</span>|כיווון=שמאל}}
+:<math>\alpha_n=\frac{2u-3m_n+\sqrt{9m_n^2-4}}{2m_n},</math>
+כאשר <math>m_n</math> הוא מספר מרקוב ה-<math>n</math>, ו-<math>u</math> השלם החיובי הקטן ביותר כך ש-<math>m_n\mid u^2+1</math>. ניקולס (1978) נתן הוכחה גאומטרית לכך, בעזרת מעגלים משיקים, שנותנת שיטה למציאת המספרים האלה.{{הערה|1=<span dir="ltr">P. Nicholls, Diophantine approximation via the modular group, Journal of the London Mathematical Society (2) 17 (1978), 11–17.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+'''<math>\sqrt{10}/2</math>.''' מכיוון ש-<math>\tfrac{\sqrt{10}}{2}=[1;\overline{1,1,2}]</math>, הגבול העליון מתקבל על שלוש ההזזות המחזוריות:
+:<math>M\left(\frac{\sqrt{10}}{2}\right) = \max\left([1;\overline{2,1,1}]+[0;\overline{1,2,1}],\ [1;\overline{1,2,1}]+[0;\overline{2,1,1}],\ [2;\overline{1,1,2}]+[0;\overline{1,1,2}]\right)= \max\left( \tfrac{2\sqrt{10}}{3},\tfrac{2\sqrt{10}}{3},\sqrt{10} \right) = \sqrt{10}.</math>
+
+'''<math>e</math>.''' מכיוון ש-<math>e = [2; 1, 2, 1, 1, 4, 1, 1, 6, \ldots]</math> והמקדמים אינם חסומים, <math>M(e)=\infty</math>.
+
+'''<math>\alpha_6</math>.''' עבור <math>n=6</math>, מספר מרקוב הוא <math>m_6=34</math>, והשלם הקטן ביותר עם <math>34\mid u^2+1</math> הוא <math>u=13</math> (<math>170=5\cdot34</math>). לכן
+:<math>\alpha_6 = \frac{2\cdot13-3\cdot34+\sqrt{9\cdot34^2-4}}{2\cdot34} = \frac{-76+\sqrt{10400}}{68} = \frac{-19+5\sqrt{26}}{17} = [0;\overline{2,1,1,1,1,1,1,2}],</math>
+וקבוע מרקוב שלו הוא <math>\tfrac{\sqrt{10400}}{34}\approx2.99942</math>.
+
+== קוד ==
+התוכנית מחשבת את קבוע מרקוב מהשבר המשולב, לפי הנוסחה שלמעלה (על חלון סופי של אינדקסים), ומשווה אותו לערכים הצפויים. היא גם בודקת את הנוסחה של בורגר ואחרים עבור תשעת מספרי מרקוב הראשונים, ואת הדוגמה עם <math>M(\alpha)=3</math>.
+<div dir="ltr"><pre>
+import math
+from mpmath import mp, mpf, sqrt, floor, e
+
+mp.dps = 600
+def cf(x, n):
+    out = []
+    for _ in range(n):
+        a = int(floor(x))
+        out.append(a)
+        x = 1 / (x - a)
+    return out
+
+def value(c):
+    x = mpf(c[-1])
+    for a in reversed(c[:-1]):
+        x = a + 1 / x
+    return x
+
+def markov(c, lo, hi):
+    """max over k in [lo, hi) of [a_k+1; a_k+2, ...] + [0; a_k, ..., a_1]"""
+    return max(value(c[k + 1:k + 80]) + value([0] + c[k:0:-1]) for k in range(lo, hi))
+
+for name, x, expected in (("phi", (1 + sqrt(5)) / 2, sqrt(5)), ("sqrt2", sqrt(2), 2 * sqrt(2)),
+                          ("sqrt10/2", sqrt(10) / 2, sqrt(10)), ("(1+sqrt221)/10", (1 + sqrt(221)) / 10, sqrt(221) / 5)):
+    c = cf(x, 400)
+    print(f"{name:15} cf {c[:8]}  M ~ {mp.nstr(markov(c, 200, 300), 10)}  expected {mp.nstr(expected, 10)}")
+
+for m in (1, 2, 5, 13, 29, 34, 89, 169, 194):
+    u = next(u for u in range(1, m + 2) if (u * u + 1) % m == 0)
+    a = (2 * u - 3 * m + sqrt(9 * m * m - 4)) / (2 * m)
+    c = cf(a, 400)
+    print(f"m = {m:3}, u = {u:2}: cf {c[:11]}  M ~ {mp.nstr(markov(c, 200, 300), 10)}  sqrt(9m^2-4)/m = {mp.nstr(sqrt(9 * m * m - 4) / m, 10)}")
+
+c = [1]                                  # [1; 1^r1, 2, 2, 1^r2, 2, 2, ...] with r_k = k
+for r in range(1, 40):
+    c += [1] * r + [2, 2]
+print("M = 3 example: max over a late window ~", mp.nstr(markov(c, len(c) - 200, len(c) - 90), 10))
+print("e: largest partial quotient among the first 60:", max(cf(e, 60)))
+
+best, d = [], 10
+for q in range(1, 120):
+    p = round(math.pi * q)
+    if abs(math.pi - p / q) < d:
+        d = abs(math.pi - p / q)
+        best.append(f"{p}/{q}")
+print("successively better approximations of pi:", best)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+phi             cf [1, 1, 1, 1, 1, 1, 1, 1]  M ~ 2.236067977  expected 2.236067977
+sqrt2           cf [1, 2, 2, 2, 2, 2, 2, 2]  M ~ 2.828427125  expected 2.828427125
+sqrt10/2        cf [1, 1, 1, 2, 1, 1, 2, 1]  M ~ 3.16227766  expected 3.16227766
+(1+sqrt221)/10  cf [1, 1, 1, 2, 2, 1, 1, 2]  M ~ 2.973213749  expected 2.973213749
+m =   1, u =  1: cf [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]  M ~ 2.236067977  sqrt(9m^2-4)/m = 2.236067977
+m =   2, u =  1: cf [0, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]  M ~ 2.828427125  sqrt(9m^2-4)/m = 2.828427125
+m =   5, u =  2: cf [0, 2, 1, 1, 2, 2, 1, 1, 2, 2, 1]  M ~ 2.973213749  sqrt(9m^2-4)/m = 2.973213749
+m =  13, u =  5: cf [0, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1]  M ~ 2.99605263  sqrt(9m^2-4)/m = 2.99605263
+m =  29, u = 12: cf [0, 2, 2, 2, 1, 1, 2, 2, 2, 2, 1]  M ~ 2.999207188  sqrt(9m^2-4)/m = 2.999207188
+m =  34, u = 13: cf [0, 2, 1, 1, 1, 1, 1, 1, 2, 2, 1]  M ~ 2.999423243  sqrt(9m^2-4)/m = 2.999423243
+m =  89, u = 34: cf [0, 2, 1, 1, 1, 1, 1, 1, 1, 1, 2]  M ~ 2.999915834  sqrt(9m^2-4)/m = 2.999915834
+m = 169, u = 70: cf [0, 2, 2, 2, 2, 2, 1, 1, 2, 2, 2]  M ~ 2.999976658  sqrt(9m^2-4)/m = 2.999976658
+m = 194, u = 75: cf [0, 2, 1, 1, 2, 2, 1, 1, 1, 1, 2]  M ~ 2.999982286  sqrt(9m^2-4)/m = 2.999982286
+M = 3 example: max over a late window ~ 3.0
+e: largest partial quotient among the first 60: 40
+successively better approximations of pi: ['3/1', '13/4', '16/5', '19/6', '22/7', '179/57', '201/64', '223/71', '245/78', '267/85', '289/92', '311/99', '333/106', '355/113']
+</pre></div>
+
+== ראו גם ==
+* [[מידת אי-רציונליות]]
+* [[מספר לגראנז']]
+* [[ספקטרום מרקוב]]
+* [[משפט הורוויץ (תורת המספרים)]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]

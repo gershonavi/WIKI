@@ -1,0 +1,67 @@
+בתורה האנליטית של [[שבר משולב|שברים משולבים]] מוכללים, '''סדרת שרשרת''' (באנגלית: '''chain sequence''') היא סדרה אינסופית <math>\{a_n\}</math> של מספרים ממשיים אי-שליליים, ש"משורשרת" עם סדרה <math>\{g_n\}</math> של מספרים ממשיים אי-שליליים על ידי המשוואות
+:<math>a_1 = (1-g_0)g_1,\quad a_2 = (1-g_1)g_2,\quad \dots,\quad a_n = (1-g_{n-1})g_n ,</math>
+כאשר <math>0\le g_n\lt1</math> לכל <math>n</math>, או <math>0\lt g_n\le1</math> לכל <math>n</math>. הסדרה <math>\{g_n\}</math> נקראת '''סדרת פרמטרים''' (או סדרה יוצרת) של סדרת השרשרת. סדרות שרשרת מופיעות בחקר [[בעיית ההתכנסות (שברים משולבים)|בעיית ההתכנסות]] של שברים משולבים: גם בהקשר של משפט הפרבולה, וגם כחלק מהתורה של שברים משולבים חיוביים בהחלט.
+
+בשבר המשולב של [[בעיית ההתכנסות (שברים משולבים)#משפט וורפיצקי|משפט וורפיצקי]] מופיעה סדרת שרשרת. משפט קרוב (שוול מייחס לאוסקר פרון) קובע שהשבר המשולב{{הערה|1=<span dir="ltr">H. S. Wall, Analytic Theory of Continued Fractions, Van Nostrand, 1948, p. 48.</span>|כיווון=שמאל}}
+:<math>f(z) = \cfrac{a_1z}{1 + \cfrac{a_2z}{1 + \cfrac{a_3z}{1 + \cfrac{a_4z}{1+\ddots}}}}</math>
+מתכנס במידה שווה בעיגול הסגור <math>|z|\le1</math> אם המקדמים <math>\{a_n\}</math> הם סדרת שרשרת.
+
+== דוגמה ==
+הסדרה <math>\left\{\tfrac14,\tfrac14,\tfrac14,\dots\right\}</math> מופיעה כמקרה גבולי בניסוח של משפט וורפיצקי. היא מתקבלת מ-<math>g_0=g_1=g_2=\cdots=\tfrac12</math>, ולכן היא סדרת שרשרת. יש לה שתי תכונות חשובות:
+* מכיוון שהפונקציה <math>x-x^2</math> מקבלת את המקסימום שלה ב-<math>x=\tfrac12</math>, זו סדרת השרשרת ה"גדולה ביותר" שאפשר לקבל מפרמטר קבוע אחד. במדויק: אם <math>g_n=x</math> לכל <math>n</math> ו-<math>x\ne\tfrac12</math>, מתקבלת סדרה קבועה <math>a_n=x-x^2\lt\tfrac14</math>.
+* סדרת הפרמטרים <math>g_n=\tfrac12</math> אינה הסדרה היחידה שיוצרת את סדרת השרשרת הזו. גם
+:<math>g_0 = 0,\quad g_1 = \tfrac{1}{4},\quad g_2 = \tfrac{1}{3},\quad g_3 = \tfrac{3}{8},\quad \dots,\quad g_n=\frac{n}{2(n+1)}</math>
+:יוצרת את אותה סדרה, כי <math>\left(1-\tfrac{n-1}{2n}\right)\tfrac{n}{2(n+1)}=\tfrac{n+1}{2n}\cdot\tfrac{n}{2(n+1)}=\tfrac14</math>.
+:באופן כללי, אם <math>a_n</math> סדרת שרשרת, אז <math>g_0</math> קובע את כל השאר דרך <math>g_n=\tfrac{a_n}{1-g_{n-1}}</math>, ובדוגמה הזו כל בחירה <math>0\le g_0\le\tfrac12</math> נותנת סדרת פרמטרים חוקית; <math>g_0=0</math> נותנת את סדרת הפרמטרים המינימלית.
+
+== קוד ==
+התוכנית מחשבת סדרות פרמטרים לסדרה הקבועה <math>\tfrac14</math> מכמה ערכים התחלתיים, ובודקת שהשבר המשולב <math>f(z)</math> מתכנס בנקודות על מעגל היחידה כשהמקדמים הם <math>\tfrac14</math>.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+import cmath
+
+def parameters(a, g0, n):
+    g = [F(g0)]
+    for k in range(1, n):
+        if g[-1] >= 1:                    # the chain breaks
+            break
+        g.append(a(k) / (1 - g[-1]))
+    return g
+
+quarter = lambda k: F(1, 4)
+print("g0 = 0:  ", [str(x) for x in parameters(quarter, 0, 8)])
+print("g0 = 1/2:", [str(x) for x in parameters(quarter, F(1, 2), 8)])
+g = parameters(quarter, F(1, 5), 200)
+print("g0 = 1/5: g_199 =", float(g[-1]), " all in [0,1):", all(0 <= x < 1 for x in g))
+g = parameters(quarter, F(3, 5), 8)
+print("g0 = 3/5 reaches 1:", [str(x) for x in g])
+
+def f(z, a, n):
+    t = 0
+    for k in range(n, 0, -1):
+        t = a(k) * z / (1 + t)
+    return t
+for theta in (0, 1, 2, 3.14159):
+    z = cmath.exp(1j * theta)
+    print(f"z = e^({theta}i): n=1000: {f(z, lambda k: 0.25, 1000):.6f}   n=2000: {f(z, lambda k: 0.25, 2000):.6f}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+g0 = 0:   ['0', '1/4', '1/3', '3/8', '2/5', '5/12', '3/7', '7/16']
+g0 = 1/2: ['1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2', '1/2']
+g0 = 1/5: g_199 = 0.49750830564784054  all in [0,1): True
+g0 = 3/5 reaches 1: ['3/5', '5/8', '2/3', '3/4', '1']
+z = e^(0i): n=1000: 0.207107+0.000000j   n=2000: 0.207107+0.000000j
+z = e^(1i): n=1000: 0.141820+0.163884j   n=2000: 0.141820+0.163884j
+z = e^(2i): n=1000: -0.043867+0.249187j   n=2000: -0.043867+0.249187j
+z = e^(3.14159i): n=1000: -0.499427+0.000424j   n=2000: -0.499437+0.000586j
+</pre></div>
+
+== ראו גם ==
+* [[בעיית ההתכנסות (שברים משולבים)]]
+* [[משפט שלשינסקי–פרינגסהיים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
