@@ -1,0 +1,67 @@
+ב[[תורת המספרים]], '''משפט דבנפורט–ארדש''' (באנגלית: '''Davenport–Erdős theorem''') קובע שעבור קבוצות של כפולות של מספרים שלמים, כמה מושגים שונים של [[צפיפות (תורת המספרים)|צפיפות]] שקולים.{{הערה|name=ak|1=<span dir="ltr">R. Ahlswede, L. H. Khachatrian, Classical results on primitive and recent results on cross-primitive sequences, in: The Mathematics of Paul Erdős, I, Springer, 1997, Theorem 1.11, p. 107; R. R. Hall, Sets of Multiples, Cambridge Tracts in Mathematics 118, Cambridge University Press, 1996, Theorem 0.2, p. 5; G. Tenenbaum, Introduction to Analytic and Probabilistic Number Theory, 3rd ed., AMS, 2015, Theorem 249, p. 422.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תהי <math>A=a_1,a_2,\dots</math> סדרה של מספרים שלמים חיוביים. '''קבוצת הכפולות''' של <math>A</math> היא
+:<math>M(A)=\{ka\mid k\in\mathbb{N},\ a\in A\},</math>
+כלומר כל המספרים שמתקבלים מהכפלת איבר של <math>A</math> במספר שלם חיובי כלשהו.
+
+לפי משפט דבנפורט–ארדש, עבור קבוצה <math>M(A)</math> כזו, מושגי הצפיפות הבאים שקולים, במובן ששלושתם נותנים את אותו מספר:
+* '''הצפיפות הטבעית התחתונה''': ה[[גבול עליון וגבול תחתון|גבול התחתון]], כש-<math>n</math> שואף לאינסוף, של החלק של איברי <math>M(A)</math> בקטע <math>[1,n]</math>.
+* '''הצפיפות הלוגריתמית''' (או הכפלית): החלק המשוקלל של איברי <math>M(A)</math> בקטע <math>[1,n]</math>, שוב בגבול, כאשר המשקל של איבר <math>a</math> הוא <math>1/a</math> (ומחלקים ב-<math>\sum_{i\le n}1/i\approx\log n</math>).
+* '''הצפיפות הסדרתית''': הגבול, כש-<math>i</math> שואף לאינסוף, של הצפיפויות של הקבוצות <math>M(\{a_1,\dots ,a_i\})</math>, הכפולות של <math>i</math> האיברים הראשונים של <math>A</math>. אפשר לפרק קבוצות כאלה למספר סופי של [[סדרה חשבונית|סדרות חשבוניות]] זרות, ולכן הצפיפויות שלהן מוגדרות היטב בלי צורך בגבולות.
+
+'''דוגמה.''' עבור <math>A=\{2,3,5\}</math>, לפי [[עקרון ההכלה וההפרדה]] הצפיפות של קבוצת הכפולות היא
+:<math>\frac12+\frac13+\frac15-\frac16-\frac1{10}-\frac1{15}+\frac1{30}=\frac{11}{15}\approx 0.733.</math>
+זו הצפיפות הסדרתית, והיא שווה גם לצפיפות הטבעית ולצפיפות הלוגריתמית. בדקנו בחישוב שעד <math>10^6</math> החלק של הכפולות הוא <math>0.7333</math>; הצפיפות הלוגריתמית מתכנסת לאט יותר (בשגיאה מסדר <math>1/\log n</math>), ועד <math>10^6</math> היא <math>0.7029</math>.
+
+== סדרות ברנד ==
+'''סדרת ברנד''' היא סדרה <math>A</math> ששלוש הצפיפויות של <math>M(A)</math> שמתאר המשפט שוות בה ל-1.{{הערה|1=<span dir="ltr">R. R. Hall, G. Tenenbaum, On Behrend sequences, Mathematical Proceedings of the Cambridge Philosophical Society 112 (1992), 467–482.</span>|כיווון=שמאל}} במקרה זה גם הצפיפות הטבעית העליונה (שבה לוקחים גבול עליון במקום גבול תחתון), וגם הצפיפות הטבעית עצמה (הגבול של אותה סדרה של ערכים), שוות ל-1. דוגמה פשוטה היא סדרת [[מספר ראשוני|הראשוניים]], שכן כל מספר גדול מ-1 הוא כפולה של ראשוני. לעומת זאת, יש סדרות <math>A</math> שעבור קבוצת הכפולות שלהן <math>M(A)</math> הצפיפות הטבעית העליונה שונה מהתחתונה, ואז הצפיפות הטבעית עצמה אינה קיימת (בסיקוביץ', 1935).{{הערה|1=<span dir="ltr">A. S. Besicovitch, On the density of certain sequences of integers, Mathematische Annalen 110 (1935), 336–341.</span>|כיווון=שמאל}}
+
+כאן נכנס [[משפט ברנד]]: אם <math>A</math> פרימיטיבית (אף איבר אינו כפולה של אחר), אז הצפיפות הלוגריתמית של <math>A</math> עצמה קטנה; משפט דבנפורט–ארדש עוסק בצפיפות של קבוצת הכפולות.
+
+== היסטוריה ==
+המשפט קרוי על שם הרולד דבנפורט ו[[פאול ארדש]], שפרסמו אותו ב-1936.{{הערה|1=<span dir="ltr">H. Davenport, P. Erdős, On sequences of positive integers, Acta Arithmetica 2 (1936), 147–151.</span>|כיווון=שמאל}} ההוכחה המקורית שלהם השתמשה במשפט הטאוברי של הרדי וליטלווד; מאוחר יותר פרסמו הוכחה אחרת, אלמנטרית.{{הערה|1=<span dir="ltr">H. Davenport, P. Erdős, On sequences of positive integers, J. Indian Math. Soc. (New Series) 15 (1951), 19–24.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from itertools import combinations
+from math import lcm
+
+def sequential_density(A):
+    """density of the multiples of a finite set, by inclusion-exclusion"""
+    total = F(0)
+    for r in range(1, len(A) + 1):
+        for c in combinations(A, r):
+            total += F((-1) ** (r + 1), lcm(*c))
+    return total
+
+A = [2, 3, 5]
+print(sequential_density(A))
+
+N = 10**6
+is_multiple = [False] * (N + 1)
+for a in A:
+    for m in range(a, N + 1, a):
+        is_multiple[m] = True
+H = sum(1 / i for i in range(1, N + 1))
+natural = sum(is_multiple) / N
+logarithmic = sum(1 / i for i in range(1, N + 1) if is_multiple[i]) / H
+print(round(natural, 4), round(logarithmic, 4))
+
+# first primes: sequential densities 1 - prod(1 - 1/p) increase towards 1
+primes = [2, 3, 5, 7, 11, 13, 17, 19]
+print([round(float(sequential_density(primes[:i])), 4) for i in range(1, 9)])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+11/15
+0.7333 0.7029
+[0.5, 0.6667, 0.7333, 0.7714, 0.7922, 0.8082, 0.8195, 0.829]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האנליטית]]

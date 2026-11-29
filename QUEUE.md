@@ -570,7 +570,7 @@ Additive number theory:
 - [ ] Brauer's theorem on forms
 - [x] Carmichael's theorem
 - [ ] Converse theorem
-- [ ] Davenport–Erdős theorem
+- [x] Davenport–Erdős theorem
 - [ ] Davenport–Schmidt theorem
 - [x] Eisenstein's theorem
 - [x] Erdős–Fuchs theorem
