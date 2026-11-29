@@ -711,7 +711,7 @@ Additive number theory:
 - [ ] Heegner's lemma
 - [ ] Jacobi–Madden equation
 - [ ] Lonely runner conjecture
-- [ ] The monkey and the coconuts
+- [x] The monkey and the coconuts
 - [ ] Norm form
 - [x] Optic equation
 - [ ] Polynomial Diophantine equation
