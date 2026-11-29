@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (755)
+## ערכים (757)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -411,6 +411,8 @@
 * [סדרת אי-רציונליות](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%95%D7%AA.md) – Irrationality sequence
 * [סדרת ביטי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%99%D7%98%D7%99.md) – Beatty sequence
 * [סדרת ברנד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%A8%D7%A0%D7%93.md) – Behrend sequence
+* [סדרת גבל](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%91%D7%9C.md) – Göbel's sequence
+* [סדרת גולד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%95%D7%9C%D7%93.md)
 * [סדרת גולומב](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%95%D7%9C%D7%95%D7%9E%D7%91.md) – Golomb sequence
 * [סדרת גייסווייט](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%99%D7%99%D7%A1%D7%95%D7%95%D7%99%D7%99%D7%98.md) – Gijswijt's sequence
 * [סדרת דוצ'י](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%93%D7%95%D7%A6%27%D7%99.md) – Ducci sequence

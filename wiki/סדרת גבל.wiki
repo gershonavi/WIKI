@@ -1,0 +1,81 @@
+ב[[מתמטיקה]], '''סדרת גבל''' (באנגלית: '''Göbel's sequence''') היא סדרה של [[מספר רציונלי|מספרים רציונליים]] המוגדרת על ידי [[נוסחת נסיגה|נוסחת הנסיגה]]
+:<math>x_n=\frac{x_0^2+x_1^2+\cdots+x_{n-1}^2}{n-1}\qquad(n\ge2),</math>
+עם ערכי ההתחלה <math>x_0=x_1=1</math>. הסדרה מתחילה כך:
+:1, 1, 2, 3, 5, 10, 28, 154, 3520, 1551880, …
+(סדרה A003504 ב-OEIS; בדקנו בחישוב). כל איבר הוא סכום הריבועים של כל האיברים הקודמים, מחולק ב-<math>n-1</math>. כיוון ש-<math>x_{n+1}\approx x_n^2/n</math>, הסדרה גדלה מהר מאוד – בערך כמו <math>c^{2^n}</math>.
+
+הסדרה מפורסמת כדוגמה להתנהגות מטעה של סדרות: האיברים הראשונים כולם שלמים, ונראה טבעי לשער שכך יימשך לעד, אבל האיבר הראשון שאינו שלם הוא <math>x_{44}</math>.{{הערה|name=guy|1=<span dir="ltr">R. K. Guy, Unsolved Problems in Number Theory, Springer, 1981, p. 120.</span>|כיווון=שמאל}}
+
+== דוגמה ==
+* <math>x_2=\tfrac{1^2+1^2}1=2</math>.
+* <math>x_3=\tfrac{1+1+4}2=3</math>.
+* <math>x_4=\tfrac{1+1+4+9}3=5</math>.
+* <math>x_5=\tfrac{1+1+4+9+25}4=10</math>.
+* <math>x_6=\tfrac{40+100}5=28</math>, <math>x_7=\tfrac{140+784}6=154</math>.
+כדאי לשים לב לכך ש-<math>(n-1)x_n=S_n</math>, כאשר <math>S_n=\sum_{i\lt n}x_i^2</math>, ולכן <math>S_{n+1}=S_n+x_n^2=(n-1)x_n+x_n^2</math>, כלומר
+:<math>x_{n+1}=\frac{x_n\,(x_n+n-1)}{n}.</math>
+בנוסחה הזו רואים שהשאלה אם <math>x_{n+1}</math> שלם היא שאלה על התחלקות של <math>x_n(x_n+n-1)</math> ב-<math>n</math>, ולכן על השאריות של <math>x_n</math> מודולו גורמי <math>n</math>.
+
+== היסטוריה ==
+את הסדרה הגה המתמטיקאי הגרמני פריץ גבל בשנות ה-70 של המאה ה-20. ב-1975 הראה המתמטיקאי ההולנדי הנדריק לנסטרה שהאיבר ה-44 אינו שלם.{{הערה|name=qm|1=<span dir="ltr">A. Stone, The Astonishing Behavior of Recursive Sequences, Quanta Magazine, November 2023.</span>|כיווון=שמאל}} אי אפשר לחשב את <math>x_{44}</math> ישירות – יש לו מספר אסטרונומי של ספרות – ולכן הבדיקה נעשית בחשבון מודולרי.
+
+== חישוב מודולרי ==
+כדי לבדוק אם <math>x_n</math> שלם, אין צורך לדעת את ערכו המדויק, אלא רק את <math>S_n</math> מודולו <math>n-1</math>. אבל כדי לדעת את <math>x_i=S_i/(i-1)</math> מודולו <math>m</math>, צריך לדעת את <math>S_i</math> מודולו <math>m(i-1)</math>. לכן מתחילים במודולוס גדול מספיק, למשל <math>M=N!\cdot K</math>, ובכל חלוקה ב-<math>i-1</math> מחלקים גם את המודולוס ב-<math>i-1</math>. כך המודולוס נשאר כפולה של כל מה שנדרש עד הצעד <math>N</math>, והמספרים נשארים בגודל סביר (מאות ספרות במקום מספר אסטרונומי). זו השיטה שבה משתמש הקוד שלמטה.
+
+== הכללה ==
+אפשר להכליל את סדרת גבל לחזקות <math>k</math>:
+:<math>y_n=\frac{1+y_0^k+y_1^k+\cdots+y_{n-1}^k}{n},\qquad y_0=1.</math>
+עבור <math>k=2</math> מתקבלת סדרת גבל המקורית עם הזזת אינדקס: <math>y_n=x_{n+1}</math>. האינדקסים הקטנים ביותר שבהם סדרות <math>k</math>-גבל מקבלות ערך לא שלם, עבור <math>k=2,3,\dots,11</math>, הם
+:43, 89, 97, 214, 19, 239, 37, 79, 83, 239, …
+(סדרה A108394 ב-OEIS; בדקנו בחישוב). ב-2024 הוכיחו מצוהירה, מצוסקה וצוצ'ידה שלכל <math>k</math>, 19 האיברים הראשונים <math>y_0,\dots,y_{18}</math> הם תמיד שלמים.{{הערה|1=<span dir="ltr">R. Matsuhira, T. Matsusaka, K. Tsuchida, How Long Can k-Göbel Sequences Remain Integers?, American Mathematical Monthly 131 (2024), 784–793.</span>|כיווון=שמאל}}{{הערה|name=qm}} החסם הזה הדוק: עבור <math>k=6</math> (וגם, למשל, <math>k=14,24,32</math>) האיבר <math>y_{19}</math> אינו שלם. בחישוב לכל <math>2\le k\lt120</math>, האינדקס הלא-שלם הראשון אכן אינו קטן מ-19 (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+from math import factorial
+
+# exact values of the first terms
+x = [Fraction(1), Fraction(1)]
+for n in range(2, 10):
+    x.append(sum(t * t for t in x) / (n - 1))
+print("first terms:", [int(t) for t in x])
+print("x_(n+1) = x_n (x_n + n - 1) / n:",
+      all(x[n + 1] == x[n] * (x[n] + n - 1) / n for n in range(2, 9)))
+
+def first_non_integer(k, N):
+    # y_n = (1 + y_0^k + ... + y_(n-1)^k) / n, y_0 = 1.
+    # T = 1 + sum y_i^k is kept modulo Mod; dividing by n also divides Mod by n.
+    Mod = factorial(N) * 10 ** 6
+    T = 2 % Mod                       # 1 + y_0^k
+    for n in range(1, N):
+        if T % n:
+            return n                  # y_n is not an integer
+        y = T // n                    # y_n, known modulo Mod // n
+        Mod //= n
+        T = (T + pow(y, k, Mod)) % Mod
+    return None
+
+print("Goebel (k = 2): first non-integer is x_%d" % (first_non_integer(2, 100) + 1))
+print("k = 2..11:", [first_non_integer(k, 300) for k in range(2, 12)])
+
+first = {k: first_non_integer(k, 400) for k in range(2, 120)}
+print("smallest index for 2 <= k < 120:", min(v for v in first.values() if v))
+print("k with index 19:", [k for k, v in first.items() if v == 19][:6])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first terms: [1, 1, 2, 3, 5, 10, 28, 154, 3520, 1551880]
+x_(n+1) = x_n (x_n + n - 1) / n: True
+Goebel (k = 2): first non-integer is x_44
+k = 2..11: [43, 89, 97, 214, 19, 239, 37, 79, 83, 239]
+smallest index for 2 <= k < 120: 19
+k with index 19: [6, 14, 24, 32, 42, 50]
+</pre></div>
+
+== ראו גם ==
+* [[סדרת סומוס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
