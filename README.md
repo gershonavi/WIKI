@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (648)
+## ערכים (650)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -56,6 +56,7 @@
 * [השערת המתאם הזוגי של מונטגומרי](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%9E%D7%AA%D7%90%D7%9D%20%D7%94%D7%96%D7%95%D7%92%D7%99%20%D7%A9%D7%9C%20%D7%9E%D7%95%D7%A0%D7%98%D7%92%D7%95%D7%9E%D7%A8%D7%99.md) – Montgomery's pair correlation conjecture
 * [השערת ניומן](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A0%D7%99%D7%95%D7%9E%D7%9F.md) – Newman's conjecture
 * [השערת פוליניאק](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%99%D7%90%D7%A7.md) – Polignac's conjecture
+* [חבורה למחצה 3x+1](pages/%D7%97%D7%91%D7%95%D7%A8%D7%94%20%D7%9C%D7%9E%D7%97%D7%A6%D7%94%203x%2B1.md)
 * [מספר אידוניאלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%99%D7%93%D7%95%D7%A0%D7%99%D7%90%D7%9C%D7%99.md) – Idoneal number
 * [מערכת מכסה](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9E%D7%9B%D7%A1%D7%94.md) – Covering system
 * [ריבוע קסם של ריבועים](pages/%D7%A8%D7%99%D7%91%D7%95%D7%A2%20%D7%A7%D7%A1%D7%9D%20%D7%A9%D7%9C%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%9D.md) – Magic square of squares
@@ -338,6 +339,7 @@
 * [מספר מרטנס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%98%D7%A0%D7%A1.md) – Meertens number
 * [מספר מרסן כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A1%D7%9F%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Double Mersenne number
 * [מספר משוכלל אוניטרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%90%D7%95%D7%A0%D7%99%D7%98%D7%A8%D7%99.md) – Unitary perfect number
+* [מספר נוח](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%95%D7%97.md) – Amenable number
 * [מספר נרקיסיסטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%A8%D7%A7%D7%99%D7%A1%D7%99%D7%A1%D7%98%D7%99.md) – Narcissistic number
 * [מספר סכום-מכפלה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9B%D7%95%D7%9D-%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.md) – Sum-product number
 * [מספר עצמי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%A6%D7%9E%D7%99.md) – Self number
