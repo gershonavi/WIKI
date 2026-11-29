@@ -1046,7 +1046,7 @@ Additive number theory:
 - [ ] Dihedral prime
 - [ ] Emirp
 - [ ] Extravagant number
-- [ ] Frugal number
+- [x] Frugal number
 - [ ] Kempner series
 - [ ] Maris–McGwire–Sosa pair
 - [ ] Palindromic number
