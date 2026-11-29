@@ -720,7 +720,7 @@ Additive number theory:
 - [ ] Table of divisors
 - [ ] Half-integer
 - [ ] Table of prime factors
-- [ ] Singly and doubly even
+- [x] Singly and doubly even
 - [ ] Geometry of numbers
 - [ ] Minkowski's second theorem
 - [ ] Doignon's theorem
