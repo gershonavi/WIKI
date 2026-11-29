@@ -503,7 +503,7 @@ Additive number theory:
 - [ ] Half-period ratio
 - [ ] Hall–Higman theorem
 - [ ] Haran's diamond theorem
-- [ ] Harmonic number
+- [x] Harmonic number (קיים: הסדרה ההרמונית)
 - [ ] Hodge–Arakelov theory
 - [ ] Hodge–Tate module
 - [ ] Hundred Fowls Problem
@@ -575,7 +575,7 @@ Additive number theory:
 - [ ] Eisenstein's theorem
 - [ ] Erdős–Fuchs theorem
 - [ ] Erdős–Szemerédi theorem
-- [ ] Euclid–Euler theorem
+- [x] Euclid–Euler theorem (קיים: מספר משוכלל)
 - [ ] Faltings' product theorem
 - [ ] Freiman's theorem
 - [ ] Glaisher's theorem
@@ -613,7 +613,7 @@ Additive number theory:
 - [ ] N conjecture
 - [ ] Szpiro's conjecture
 - [ ] Vojta's conjecture
-- [ ] Wieferich prime
+- [x] Wieferich prime
 - [ ] Abhyankar's lemma
 - [ ] Additive polynomial
 - [ ] Arithmetic and geometric Frobenius
