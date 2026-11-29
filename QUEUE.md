@@ -589,7 +589,7 @@ Additive number theory:
 - [ ] Local trace formula
 - [x] Lochs's theorem
 - [ ] Mahler's compactness theorem
-- [ ] Marsaglia's theorem
+- [x] Marsaglia's theorem
 - [ ] Meyer's theorem
 - [x] Midy's theorem
 - [ ] Multiplicity-one theorem
