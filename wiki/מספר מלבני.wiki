@@ -1,0 +1,134 @@
+'''מספר מלבני''' (באנגלית: '''pronic number''', וגם '''oblong number''' או '''rectangular number''') הוא מספר שהוא מכפלה של שני מספרים שלמים עוקבים, כלומר מספר מהצורה <math>n(n+1)</math>.{{הערה|name=bon|1=<span dir="ltr">J. H. Conway, R. K. Guy, The Book of Numbers, Copernicus, New York, 1996, Figure 2.15, p. 34.</span>|כיווון=שמאל}} חקר המספרים האלה מגיע לפחות עד [[אריסטו]]. המונח "מספר מלבני" שימש לעיתים גם במובן אחר, ל[[מספר פריק|מספרים פריקים]] – מספרים שאפשר לסדר כמלבן שאינו שורה אחת.
+
+שישים המספרים המלבניים הראשונים הם:
+:0, 2, 6, 12, 20, 30, 42, 56, 72, 90, 110, 132, 156, 182, 210, 240, 272, 306, 342, 380, 420, 462, 506, 552, 600, 650, 702, 756, 812, 870, 930, 992, 1056, 1122, 1190, 1260, 1332, 1406, 1482, 1560, 1640, 1722, 1806, 1892, 1980, 2070, 2162, 2256, 2352, 2450, 2550, 2652, 2756, 2862, 2970, 3080, 3192, 3306, 3422, 3540, …
+(סדרה A002378 ב-OEIS).
+
+אם מסמנים <math>P_n=n(n+1)</math>, אז <math>P_{-n}=(-n)(-n+1)=n(n-1)=P_{n-1}</math>. לכן אפשר להניח בלי הגבלת הכלליות ש-<math>n\ge0</math>, וכך נעשה בהמשך.
+
+== כמספר צורני ==
+המספרים המלבניים נחקרו כמספרים צורניים לצד ה[[מספר משולשי|מספרים המשולשיים]] וה[[מספר ריבועי|ריבועיים]] ב"מטפיזיקה" של אריסטו, ואת גילויים מייחסים ל[[פיתגוראים]], שקדמו לו.{{הערה|1=<span dir="ltr">W. R. Knorr, The Evolution of the Euclidean Elements, D. Reidel, 1975, pp. 144–150.</span>|כיווון=שמאל}} כמספר צורני, <math>n(n+1)</math> הוא מספר הנקודות במלבן של <math>n</math> שורות ו-<math>n+1</math> עמודות:
+{| style="text-align:center; margin:auto" dir="ltr"
+|- style="vertical-align:bottom"
+| style="padding:0 1em" | ● ●
+| style="padding:0 1em" | ● ● ●<br>● ● ●
+| style="padding:0 1em" | ● ● ● ●<br>● ● ● ●<br>● ● ● ●
+| style="padding:0 1em" | ● ● ● ● ●<br>● ● ● ● ●<br>● ● ● ● ●<br>● ● ● ● ●
+|-
+| 1×2 || 2×3 || 3×4 || 4×5
+|}
+
+המספר המלבני ה-<math>n</math> הוא סכום <math>n</math> המספרים הזוגיים החיוביים הראשונים:
+:<math>2+4+\cdots+2n=n(n+1).</math>
+לכן הוא כפליים המספר המשולשי ה-<math>n</math>, <math>T_n=\tfrac{n(n+1)}2</math>: שני משולשים זהים של נקודות מרכיבים מלבן. בנוסף, <math>n(n+1)=n^2+n</math>, כלומר המספר המלבני גדול ב-<math>n</math> מהריבוע ה-<math>n</math>, וקטן ב-<math>n+1</math> מהריבוע ה-<math>(n+1)</math>. היחס בין המספר המלבני לריבוע הוא יחס סופרפרטיקולרי:
+:<math>\frac{n(n+1)}{n^2}=\frac{n+1}{n}.</math>
+
+עוד זהות: המספר המלבני ה-<math>n</math> הוא ההפרש בין הריבוע האי-זוגי <math>(2n+1)^2</math> לבין ה[[מספר משושה ממורכז|מספר המשושה הממורכז]] ה-<math>(n+1)</math>, <math>H_{n+1}=3n(n+1)+1</math>:
+:<math>(2n+1)^2-\big(3n(n+1)+1\big)=n^2+n.</math>
+למשל, עבור <math>n=3</math>: <math>49-37=12</math>.
+
+מספר הכניסות שמחוץ לאלכסון ב[[מטריצה ריבועית]] מסדר <math>n+1</math> הוא <math>(n+1)^2-(n+1)=n(n+1)</math>, כלומר מספר מלבני.
+
+== סכומים ==
+הסכום החלקי של <math>n</math> המספרים המלבניים החיוביים הראשונים הוא כפליים המספר הטטראדרי ה-<math>n</math>:
+:<math>\sum_{k=1}^nk(k+1)=\frac{n(n+1)(n+2)}3=2\,\mathrm{Te}_n.</math>
+למשל, <math>2+6+12+20=40=\tfrac{4\cdot5\cdot6}3</math>.
+
+סכום ההופכיים של המספרים המלבניים החיוביים הוא [[טור טלסקופי]] שסכומו 1:{{הערה|name=tel|1=<span dir="ltr">M. Frantz, The telescoping series in perspective, in: C. L. Diefenderfer, R. B. Nelsen (eds.), The Calculus Collection, MAA, 2010, pp. 467–468.</span>|כיווון=שמאל}}
+:<math>\sum_{i=1}^\infty\frac1{i(i+1)}=\frac12+\frac16+\frac1{12}+\frac1{20}+\cdots=1.</math>
+הסיבה היא ש-<math>\tfrac1{i(i+1)}=\tfrac1i-\tfrac1{i+1}</math>, ולכן הסכום החלקי מצטמצם ל-<math>\sum_{i=1}^n\tfrac1{i(i+1)}=1-\tfrac1{n+1}=\tfrac n{n+1}</math>.{{הערה|name=tel}} בפרט, ההפרש בין שני [[שבר יסודי|שברים יסודיים]] עוקבים הוא הופכי של מספר מלבני.
+
+הסכום המתחלף של ההופכיים מתכנס ל:
+:<math>\sum_{i=1}^\infty\frac{(-1)^{i+1}}{i(i+1)}=\frac12-\frac16+\frac1{12}-\frac1{20}+\cdots=\ln4-1.</math>
+כדי לראות זאת, מפרקים שוב <math>\tfrac1{i(i+1)}=\tfrac1i-\tfrac1{i+1}</math>; הטור <math>\sum(-1)^{i+1}/i</math> הוא <math>\ln2</math>, והטור <math>\sum(-1)^{i+1}/(i+1)</math> הוא <math>1-\ln2</math>, ולכן ההפרש הוא <math>2\ln2-1=\ln4-1\approx0.386294</math>.
+
+== במכניקת הקוונטים ==
+ב[[מכניקת הקוונטים]], גודל [[ספין]] של חלקיק בעל מספר קוונטי ספין <math>s=\tfrac n2</math> (שלם או חצי-שלם) הוא
+:<math>L=\hbar\sqrt{s(s+1)},</math>
+כאשר <math>\hbar</math> הוא [[קבוע פלאנק]] המצומצם. כאן <math>s(s+1)</math> הוא "מספר מלבני" של חצי-שלם; למשל, לאלקטרון <math>s=\tfrac12</math> ו-<math>L=\tfrac{\sqrt3}2\hbar</math>.
+
+== תכונות נוספות ==
+* כל מספר מלבני זוגי, כי אחד משני הגורמים העוקבים זוגי. לכן 2 הוא המספר המלבני הראשוני היחיד.
+* 2 הוא המספר המלבני החיובי היחיד ב[[סדרת פיבונאצ'י]],{{הערה|1=בערך האנגלי נכתב ש-2 הוא המספר המלבני היחיד בסדרת פיבונאצ'י; זה נכון רק אם מתעלמים מ-<math>F_0=0=0\cdot1</math>, שגם הוא מספר מלבני.}} והמספר המלבני היחיד בין [[מספרי לוקאס]].{{הערה|1=<span dir="ltr">W. L. McDaniel, Pronic Fibonacci numbers, Fibonacci Quarterly 36 (1998), 56–59; Pronic Lucas numbers, ibid., 60–62.</span>|כיווון=שמאל}}
+* הממוצע של שני מספרים מלבניים עוקבים הוא ריבוע:
+::<math>\frac{n(n+1)+(n+1)(n+2)}2=(n+1)^2.</math>
+:זהו הריבוע היחיד ביניהם, כי <math>n^2\le n(n+1)\lt(n+1)^2\lt(n+1)(n+2)\lt(n+2)^2</math>.
+* מאותה שרשרת אי-שוויונות נובע שאם <math>m</math> מלבני אז <math>\lfloor\sqrt m\rfloor\cdot\lceil\sqrt m\rceil=m</math>. למשל, <math>\sqrt{42}\approx6.48</math> ו-<math>6\cdot7=42</math>.
+* מספר <math>m\ge0</math> הוא מלבני אם ורק אם <math>4m+1</math> הוא ריבוע, כי <math>4n(n+1)+1=(2n+1)^2</math>.
+* כיוון ש-<math>n</math> ו-<math>n+1</math> [[מספרים זרים|זרים]], כל גורם ראשוני של <math>n(n+1)</math> מופיע רק באחד מהם. לכן <math>n(n+1)</math> חופשי מריבועים אם ורק אם גם <math>n</math> וגם <math>n+1</math> חופשיים מריבועים, ומספר הגורמים הראשוניים השונים של <math>n(n+1)</math> הוא סכום המספרים המתאימים של <math>n</math> ושל <math>n+1</math>.
+* אם מוסיפים את הספרות 25 בסוף ההצגה העשרונית של מספר מלבני, מתקבל ריבוע של מספר שמסתיים ב-5, כי
+::<math>100n(n+1)+25=(10n+5)^2.</math>
+:למשל, <math>6\to625=25^2</math> ו-<math>12\to1225=35^2</math>. זו גם שיטה מוכרת לחישוב בעל-פה של ריבועים של מספרים שמסתיימים ב-5.
+
+== קוד ==
+הקוד הבא בודק את כל התכונות שבערך. את בדיקת ה"מלבניות" הוא עושה בעזרת הקריטריון <math>4m+1=k^2</math>.
+<div dir="ltr"><pre>
+from fractions import Fraction
+from math import isqrt, log
+from sympy import isprime, factorint, fibonacci, lucas
+
+def is_pronic(m):
+    k = isqrt(4 * m + 1)
+    return m >= 0 and k * k == 4 * m + 1
+
+P = [n * (n + 1) for n in range(3000)]
+print("first terms:", P[:15])
+print("criterion 4m+1 = square:",
+      [m for m in range(400) if is_pronic(m)] == P[:20])
+
+print("sum of first n = n(n+1)(n+2)/3:",
+      all(sum(P[1:n+1]) == n * (n + 1) * (n + 2) // 3 for n in range(200)))
+print("partial sums of 1/(i(i+1)) = n/(n+1):",
+      all(sum(Fraction(1, P[i]) for i in range(1, n + 1)) == Fraction(n, n + 1)
+          for n in range(1, 60)))
+alt = sum(Fraction((-1) ** (i + 1), P[i]) for i in range(1, 2001))
+print("alternating sum (2000 terms) = %.6f, ln 4 - 1 = %.6f"
+      % (float(alt), log(4) - 1))
+
+print("(2n+1)^2 - centered hexagonal:",
+      all((2 * n + 1) ** 2 - (3 * n * (n + 1) + 1) == P[n] for n in range(500)))
+print("mean of consecutive = square:",
+      all((P[n] + P[n + 1]) // 2 == (n + 1) ** 2 for n in range(2999)))
+print("floor(sqrt m) * ceil(sqrt m) = m:",
+      all(isqrt(m) * (isqrt(m) + 1) == m for m in P[1:]))
+print("appending 25 gives a square:",
+      all(is_pronic(m) and isqrt(100 * m + 25) ** 2 == 100 * m + 25 for m in P))
+
+def squarefree(x):
+    return all(e == 1 for e in factorint(x).values())
+print("squarefree iff both factors are:",
+      all(squarefree(n * (n + 1)) == (squarefree(n) and squarefree(n + 1))
+          for n in range(1, 3000)))
+
+print("prime pronic numbers:", [m for m in P if isprime(m)])
+print("pronic Fibonacci numbers:",
+      sorted({fibonacci(k) for k in range(400) if is_pronic(fibonacci(k))}))
+print("pronic Lucas numbers:",
+      sorted({lucas(k) for k in range(400) if is_pronic(lucas(k))}))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first terms: [0, 2, 6, 12, 20, 30, 42, 56, 72, 90, 110, 132, 156, 182, 210]
+criterion 4m+1 = square: True
+sum of first n = n(n+1)(n+2)/3: True
+partial sums of 1/(i(i+1)) = n/(n+1): True
+alternating sum (2000 terms) = 0.386294, ln 4 - 1 = 0.386294
+(2n+1)^2 - centered hexagonal: True
+mean of consecutive = square: True
+floor(sqrt m) * ceil(sqrt m) = m: True
+appending 25 gives a square: True
+squarefree iff both factors are: True
+prime pronic numbers: [2]
+pronic Fibonacci numbers: [0, 2]
+pronic Lucas numbers: [2]
+</pre></div>
+
+== ראו גם ==
+* [[מספר משולשי]]
+* [[מספר ריבועי]]
+* [[מספר משושה ממורכז]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

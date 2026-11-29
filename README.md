@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (748)
+## ערכים (750)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -378,6 +378,7 @@
 * [מספר לוקאס–קרמייקל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1%E2%80%93%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C.md) – Lucas–Carmichael number
 * [מספר מחוספס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%A1%D7%A4%D7%A1.md) – Rough number
 * [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant
+* [מספר מלבני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%9C%D7%91%D7%A0%D7%99.md) – Pronic number
 * [מספר מעשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%A9%D7%99.md) – Practical number
 * [מספר מרושע](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%95%D7%A9%D7%A2.md) – Evil number
 * [מספר מרטנס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%98%D7%A0%D7%A1.md) – Meertens number
@@ -398,6 +399,7 @@
 * [מספר קנינגהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham number
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number
+* [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md)
 * [מספרי פרן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A4%D7%A8%D7%9F.md) – Perrin number
 * [משולש מספרי החלוקה](pages/%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%94%D7%97%D7%9C%D7%95%D7%A7%D7%94.md) – Triangle of partition numbers
 * [סדרה חסרת ראשוניים](pages/%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A1%D7%A8%D7%AA%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) – Primefree sequence

@@ -785,7 +785,7 @@ Additive number theory:
 - [ ] Pillai sequence
 - [ ] Poly-Bernoulli number
 - [ ] Power of 10
-- [ ] Pronic number
+- [x] Pronic number
 - [ ] Rauzy fractal
 - [x] Recamán's sequence
 - [ ] Spt function

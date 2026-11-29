@@ -3,7 +3,7 @@
 ## קטגוריות
 
 * [משפטים בתורת המספרים](categories/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (115)
-* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (110)
+* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (112)
 * [תורת המספרים האנליטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA.md) (98)
 * [פונקציות זטא](categories/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%96%D7%98%D7%90.md) (82)
 * [מספרים ראשוניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) (69)
@@ -138,7 +138,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (748)
+## כל הערכים לפי סדר האלף-בית (750)
 
 
 ### א
@@ -514,6 +514,7 @@
 * [מספר מונית מוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%95%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%9B%D7%9C%D7%9C.md) – Generalized taxicab number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר מחוספס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%A1%D7%A4%D7%A1.md) – Rough number · בקורס: [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
 * [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
+* [מספר מלבני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%9C%D7%91%D7%A0%D7%99.md) – Pronic number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מנומס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A0%D7%95%D7%9E%D7%A1.md) – Polite number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מעשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%A9%D7%99.md) – Practical number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר מרושע](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%95%D7%A9%D7%A2.md) – Evil number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
@@ -546,6 +547,7 @@
 * [מספר שופע-על](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%A4%D7%A2-%D7%A2%D7%9C.md) – Superabundant number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר שרפינסקי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%A8%D7%A4%D7%99%D7%A0%D7%A1%D7%A7%D7%99.md) – Sierpiński number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
+* [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md)
 * [מספרי פרן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A4%D7%A8%D7%9F.md) – Perrin number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספרים מאורסים](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%9E%D7%90%D7%95%D7%A8%D7%A1%D7%99%D7%9D.md) – Betrothed numbers · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מערכת לא מסוימת](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9C%D7%90%20%D7%9E%D7%A1%D7%95%D7%99%D7%9E%D7%AA.md) – Indeterminate system · בקורס: [שיעור 2](course/02-%D7%9E%D7%97%D7%9C%D7%A7-%D7%9E%D7%A9%D7%95%D7%AA%D7%A3-%D7%9E%D7%A7%D7%A1%D7%99%D7%9E%D7%9C%D7%99.md)

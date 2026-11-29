@@ -1,0 +1,154 @@
+ב[[מתמטיקה]], '''מספרי יעקובסטל''' (באנגלית: '''Jacobsthal numbers''') הם סדרה של מספרים שלמים הנקראת על שם המתמטיקאי הגרמני ארנסט יעקובסטל. בדומה ל[[סדרת פיבונאצ'י]], זוהי [[סדרת לוקאס]] <math>U_n(P,Q)</math>, הפעם עם <math>P=1</math> ו-<math>Q=-2</math>:{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Jacobsthal Number, MathWorld.</span>|כיווון=שמאל}} הסדרה מתחילה ב-0 ו-1, וכל איבר הבא הוא סכום האיבר שלפניו ופעמיים האיבר שלפני כן. האיברים הראשונים הם
+:0, 1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, 2731, 5461, 10923, 21845, 43691, 87381, 174763, 349525, …
+(סדרה A001045 ב-OEIS).
+
+'''ראשוני יעקובסטל''' הוא מספר יעקובסטל שהוא גם [[מספר ראשוני|ראשוני]]. הראשונים שבהם הם
+:3, 5, 11, 43, 683, 2731, 43691, 174763, 2796203, 715827883, 2932031007403, 768614336404564651, 201487636602438195784363, 845100400152152934331135470251, 56713727820156410577229101238628035243, …
+(סדרה A049883 ב-OEIS; בדקנו בחישוב).
+
+== מספרי יעקובסטל ==
+מספרי יעקובסטל מוגדרים על ידי נוסחת הנסיגה
+:<math>J_0=0,\qquad J_1=1,\qquad J_n=J_{n-1}+2J_{n-2}\quad(n\gt1).</math>
+אפשר לחשב את האיבר הבא גם בעזרת כל אחת מהנוסחאות
+:<math>J_{n+1}=2J_n+(-1)^n,\qquad J_{n+1}=2^n-J_n.</math>
+הנוסחה השנייה אומרת שסכום של שני מספרי יעקובסטל עוקבים הוא [[חזקה של 2]]: <math>J_n+J_{n+1}=2^n</math>, למשל <math>21+43=64</math>.
+
+=== נוסחה מפורשת ===
+ה[[פולינום אופייני|פולינום האופייני]] של הנסיגה הוא <math>x^2-x-2=(x-2)(x+1)</math>, ששורשיו 2 ו-<math>-1</math>. לכן <math>J_n=a\cdot2^n+b(-1)^n</math>, ומתנאי ההתחלה <math>a+b=0</math> ו-<math>2a-b=1</math> מקבלים <math>a=\tfrac13</math>, <math>b=-\tfrac13</math>:{{הערה|name=jl|1=<span dir="ltr">OEIS A014551, Jacobsthal–Lucas numbers.</span>|כיווון=שמאל}}
+:<math>J_n=\frac{2^n-(-1)^n}3.</math>
+במילים אחרות, <math>J_n</math> הוא השלם הקרוב ביותר ל-<math>2^n/3</math>. למשל, <math>J_{10}=\tfrac{1024-1}3=341</math>. מהנוסחה רואים גם ש-<math>J_n</math> אי-זוגי לכל <math>n\ge1</math>, ובבסיס 2 הוא נכתב כ-<math>1010\ldots1</math> (למשל <math>341=101010101_2</math>).
+
+ה[[פונקציה יוצרת|פונקציה היוצרת]] היא
+:<math>\sum_{n\ge0}J_nx^n=\frac x{(1+x)(1-2x)}=\frac{x}{1-x-2x^2}.</math>
+
+סכום ההופכיים של מספרי יעקובסטל הוא בערך 2.7186, מעט יותר מ-[[e (קבוע מתמטי)|e]] (בדקנו בחישוב: <math>\sum_{n\ge1}1/J_n\approx2.718592</math>, לעומת <math>e\approx2.718282</math>).
+
+=== אינדקסים שליליים וזהויות ===
+בעזרת הנסיגה או הנוסחה המפורשת אפשר להרחיב את הסדרה לאינדקסים שליליים, ומקבלים
+:<math>J_{-n}=\frac{(-1)^{n+1}J_n}{2^n}.</math>
+מתקיימות הזהויות
+:<math>2^n\,(J_{-n}+J_n)=3J_n^2,\qquad J_n=F_n+\sum_{i=0}^{n-2}J_iF_{n-i-1},</math>
+כאשר <math>F_n</math> הוא [[מספר פיבונאצ'י]] ה-<math>n</math>.
+
+כמו בכל סדרת לוקאס לא מנוונת, מתקיים <math>\gcd(J_m,J_n)=J_{\gcd(m,n)}</math> (בדקנו בחישוב לכל <math>m,n\lt60</math>). מכאן ש-<math>J_m\mid J_n</math> כאשר <math>m\mid n</math>, ולכן אם <math>J_n</math> ראשוני אז <math>n</math> ראשוני – למעט המקרה <math>n=4</math>, שבו <math>J_4=5</math> ראשוני כי <math>J_2=1</math>. האינדקסים של ראשוני יעקובסטל הם 3, 4, 5, 7, 11, 13, 17, 19, 23, 31, 43, 61, 79, 101, 127, 167, 191, 199, … (בדקנו בחישוב).
+
+=== פירוש קומבינטורי ===
+<math>J_{n+1}</math> הוא מספר הדרכים לרצף לוח בגודל <math>2\times n</math> באבני דומינו בגודל <math>1\times2</math> ובריבועים בגודל <math>2\times2</math>: העמודה האחרונה מכוסה בדומינו אנכי (ונשאר לוח <math>2\times(n-1)</math>), או שתי העמודות האחרונות מכוסות בשתי אבני דומינו אופקיות או בריבוע (שתי אפשרויות, ונשאר לוח <math>2\times(n-2)</math>). זו בדיוק הנסיגה <math>t_n=t_{n-1}+2t_{n-2}</math>. למשל, ללוח <math>2\times2</math> יש 3 ריצופים: שתי אבנים אנכיות, שתי אבנים אופקיות, או ריבוע אחד.
+
+== מספרי יעקובסטל–לוקאס ==
+מספרי יעקובסטל–לוקאס הם סדרת לוקאס המשלימה <math>V_n(1,-2)</math>. הם מקיימים אותה נסיגה, עם ערכי התחלה אחרים:
+:<math>j_0=2,\qquad j_1=1,\qquad j_n=j_{n-1}+2j_{n-2}\quad(n\gt1).</math>
+הם מקיימים גם <math>j_{n+1}=2j_n-3(-1)^n</math>, והנוסחה המפורשת היא{{הערה|name=jl}}
+:<math>j_n=2^n+(-1)^n.</math>
+האיברים הראשונים:
+:2, 1, 5, 7, 17, 31, 65, 127, 257, 511, 1025, 2047, 4097, 8191, 16385, 32767, 65537, 131071, 262145, 524287, 1048577, …
+(סדרה A014551 ב-OEIS). כלומר, אלה בדיוק המספרים <math>2^n\pm1</math> לסירוגין, ולכן ברשימה מופיעים [[מספר מרסן|מספרי מרסן]] (כמו 7, 31, 127) ו[[מספר פרמה|מספרי פרמה]] (כמו 5, 17, 257, 65537). שתי הסדרות קשורות בזהויות <math>J_{2n}=J_nj_n</math> ו-<math>j_n^2-9J_n^2=4(-2)^n</math> (בדקנו בחישוב).
+
+== מספרי יעקובסטל המלבניים ==
+מספרי יעקובסטל המלבניים הם <math>Jo_n=J_nJ_{n+1}</math>, בדומה ל[[מספר מלבני|מספרים המלבניים]] <math>n(n+1)</math>. הראשונים שבהם:
+:0, 1, 3, 15, 55, 231, 903, 3655, 14535, 58311, …
+(סדרה A084175 ב-OEIS).
+
+== קוד ==
+הקוד הבא מחשב את הסדרות ובודק את כל הזהויות שבערך, כולל ספירה ישירה של ריצופי הלוח <math>2\times n</math>.
+<div dir="ltr"><pre>
+from fractions import Fraction
+from math import gcd, e
+from sympy import isprime, fibonacci
+
+N = 300
+J = [0, 1]
+for n in range(2, N):
+    J.append(J[-1] + 2 * J[-2])
+jl = [2, 1]
+for n in range(2, N):
+    jl.append(jl[-1] + 2 * jl[-2])
+print("J:", J[:21])
+print("j:", jl[:21])
+
+print("J_n = (2^n - (-1)^n)/3:",
+      all(3 * J[n] == 2 ** n - (-1) ** n for n in range(N)))
+print("J_(n+1) = 2J_n + (-1)^n = 2^n - J_n:",
+      all(J[n + 1] == 2 * J[n] + (-1) ** n == 2 ** n - J[n] for n in range(N - 1)))
+print("j_n = 2^n + (-1)^n, j_(n+1) = 2j_n - 3(-1)^n:",
+      all(jl[n] == 2 ** n + (-1) ** n and jl[n + 1] == 2 * jl[n] - 3 * (-1) ** n
+          for n in range(N - 1)))
+
+def J_any(n):  # works for negative n too
+    return (Fraction(2) ** n - Fraction(-1) ** n) / 3
+print("J_-n = (-1)^(n+1) J_n / 2^n and 2^n (J_-n + J_n) = 3 J_n^2:",
+      all(J_any(-n) == Fraction((-1) ** (n + 1) * J[n], 2 ** n) and
+          2 ** n * (J_any(-n) + J[n]) == 3 * J[n] ** 2 for n in range(1, 100)))
+
+F = [fibonacci(k) for k in range(N)]
+print("J_n = F_n + sum J_i F_(n-i-1):",
+      all(J[n] == F[n] + sum(J[i] * F[n - i - 1] for i in range(n - 1))
+          for n in range(2, 120)))
+print("gcd(J_m, J_n) = J_gcd(m,n):",
+      all(gcd(J[m], J[n]) == J[gcd(m, n)] for m in range(1, 60) for n in range(1, 60)))
+print("J_2n = J_n j_n and j_n^2 - 9J_n^2 = 4(-2)^n:",
+      all(J[2 * n] == J[n] * jl[n] and jl[n] ** 2 - 9 * J[n] ** 2 == 4 * (-2) ** n
+          for n in range(N // 2)))
+
+s = sum(Fraction(1, J[n]) for n in range(1, 200))
+print("sum of reciprocals = %.6f  (e = %.6f)" % (float(s), e))
+
+idx = [n for n in range(N) if isprime(J[n])]
+print("indices of Jacobsthal primes:", idx[:18])
+print("first Jacobsthal primes:", [J[n] for n in idx[:10]])
+
+def tilings(n):  # 2 x n board, 1x2 dominoes and 2x2 squares
+    if n <= 1:
+        return 1
+    return tilings(n - 1) + 2 * tilings(n - 2)
+
+def tilings_brute(n):
+    # fill column by column; state = which cells of the current column are filled
+    from functools import lru_cache
+    @lru_cache(None)
+    def go(col, top, bottom):
+        if col == n:
+            return 1 if not (top or bottom) else 0
+        if top and bottom:
+            return go(col + 1, False, False)
+        if top or bottom:            # one cell left: horizontal domino sticking out
+            return go(col + 1, not top, not bottom) if col + 1 < n else 0
+        ways = go(col + 1, False, False)             # vertical domino
+        if col + 1 < n:
+            ways += go(col + 1, True, True)          # two horizontal dominoes
+            ways += go(col + 1, True, True)          # one 2x2 square
+        return ways
+    return go(0, False, False)
+print("tilings of 2 x n:", [tilings_brute(n) for n in range(1, 12)])
+print("equal to J_(n+1):", all(tilings_brute(n) == J[n + 1] for n in range(1, 25)))
+
+print("Jacobsthal oblong numbers:", [J[n] * J[n + 1] for n in range(10)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+J: [0, 1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365, 2731, 5461, 10923, 21845, 43691, 87381, 174763, 349525]
+j: [2, 1, 5, 7, 17, 31, 65, 127, 257, 511, 1025, 2047, 4097, 8191, 16385, 32767, 65537, 131071, 262145, 524287, 1048577]
+J_n = (2^n - (-1)^n)/3: True
+J_(n+1) = 2J_n + (-1)^n = 2^n - J_n: True
+j_n = 2^n + (-1)^n, j_(n+1) = 2j_n - 3(-1)^n: True
+J_-n = (-1)^(n+1) J_n / 2^n and 2^n (J_-n + J_n) = 3 J_n^2: True
+J_n = F_n + sum J_i F_(n-i-1): True
+gcd(J_m, J_n) = J_gcd(m,n): True
+J_2n = J_n j_n and j_n^2 - 9J_n^2 = 4(-2)^n: True
+sum of reciprocals = 2.718592  (e = 2.718282)
+indices of Jacobsthal primes: [3, 4, 5, 7, 11, 13, 17, 19, 23, 31, 43, 61, 79, 101, 127, 167, 191, 199]
+first Jacobsthal primes: [3, 5, 11, 43, 683, 2731, 43691, 174763, 2796203, 715827883]
+tilings of 2 x n: [1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365]
+equal to J_(n+1): True
+Jacobsthal oblong numbers: [0, 1, 3, 15, 55, 231, 903, 3655, 14535, 58311]
+</pre></div>
+
+== ראו גם ==
+* [[סדרת לוקאס]]
+* [[סדרת פיבונאצ'י]]
+* [[מספר מלבני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
