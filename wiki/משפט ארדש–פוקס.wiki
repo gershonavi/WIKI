@@ -1,0 +1,83 @@
+ב[[מתמטיקה]], ב[[תורת המספרים האדיטיבית]], '''משפט ארדש–פוקס''' (באנגלית: '''Erdős–Fuchs theorem''') עוסק במספר הדרכים לייצג מספרים כסכום של איברים מ[[בסיס אדיטיבי]] נתון. הוא קובע שהסדר הממוצע של המספר הזה אינו יכול להיות קרוב מדי לפונקציה ליניארית. המשפט קרוי על שם [[פאול ארדש]] ווולפגנג פוקס, שפרסמו אותו ב-1956.{{הערה|1=<span dir="ltr">P. Erdős, W. H. J. Fuchs, On a Problem of Additive Number Theory, Journal of the London Mathematical Society 31 (1956), 67–73.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תהי <math>\mathcal{A}\subseteq\mathbb{N}</math> תת-קבוצה אינסופית של המספרים הטבעיים, ותהי <math>r_{\mathcal{A},h}(n)</math> '''פונקציית הייצוג''' שלה: מספר הדרכים לכתוב מספר טבעי <math>n</math> כסכום של <math>h</math> איברים של <math>\mathcal{A}</math> (כשהסדר נחשב). נתבונן ב'''פונקציית הייצוג המצטברת'''
+:<math>s_{\mathcal{A},h}(x) := \sum_{n\le x} r_{\mathcal{A},h}(n),</math>
+שסופרת (גם כאן עם חשיבות לסדר) את מספר הפתרונות של <math>k_1 + \cdots + k_h \le x</math> עם <math>k_1,\ldots,k_h \in \mathcal{A}</math>. המשפט קובע שלכל <math>c\gt 0</math> הקשר
+:<math>s_{\mathcal{A},2}(n) = cn + o\left(n^{1/4}(\log n)^{-1/2} \right)</math>
+'''אינו''' יכול להתקיים. כלומר, אין קבוצה <math>\mathcal{A}\subseteq\mathbb{N}</math> שמקיימת את האומדן הזה.
+
+במילים אחרות: גם אם מספר הייצוגים של מספרים כסכום של שני איברים מ-<math>\mathcal A</math> הוא "בממוצע" קבוע, אי אפשר שהסכום המצטבר יהיה קרוב מאוד לקו ישר; תמיד יש סטייה בגודל של לפחות בערך <math>n^{1/4}</math>.
+
+== משפטים מסוג ארדש–פוקס ==
+למשפט ארדש–פוקס היסטוריה מעניינת של תוצאות קודמות והכללות. כבר ב-1915 ידע [[גודפרי הרולד הרדי|הרדי]]{{הערה|1=<span dir="ltr">G. H. Hardy, On the expression of a number as the sum of two squares, Quarterly Journal of Mathematics 46 (1915), 263–283.</span>|כיווון=שמאל}} תוצאה מהסוג הזה עבור סכומים של שני ריבועים. אם <math>N(n)</math> הוא מספר נקודות הסריג <math>(a,b)\in\mathbb{Z}^2</math> עם <math>a^2+b^2\le n</math> (כלומר <math>N(n)=\sum_{m\le n} r_2(m)</math>, ראו [[בעיית המעגל של גאוס]]), אז
+:<math>\limsup_{n\to \infty} \frac{\left|N(n)- \pi n\right|}{n^{1/4}(\log n)^{1/4}} \gt 0.</math>
+{{הערה|1=בערך האנגלי התוצאה מנוסחת במונחי <math>s_{\mathcal{Q},2}(n)</math> עבור <math>\mathcal{Q}=\{0,1,4,9,\dots\}</math>, עם האיבר הראשי <math>\pi n</math>. אבל <math>s_{\mathcal{Q},2}(n)</math> סופר רק זוגות של ריבועים של מספרים אי-שליליים, כלומר נקודות סריג ברבע עיגול כולל הצירים, ולכן הוא בערך <math>\tfrac{\pi}{4}n+\sqrt n</math>; משפט הרדי עוסק בכל נקודות הסריג בעיגול, שמספרן בערך <math>\pi n</math>. בדקנו בחישוב: עבור <math>n=10^6</math>, <math>s_{\mathcal{Q},2}(n)=786388</math> ואילו <math>N(n)=3141549</math>.}}
+האומדן הזה טוב מעט יותר מזה של ארדש ופוקס, אבל במחיר אובדן קטן של דיוק הם השיגו כלליות מלאה (לפחות עבור <math>h=2</math>). סיבה נוספת לפרסום של התוצאה היא שב-1941 שיערו ארדש ו[[פאל טוראן]]{{הערה|1=<span dir="ltr">P. Erdős, P. Turán, On a problem of Sidon in additive number theory, and some related problems, Journal of the London Mathematical Society 16 (1941), 212–215.</span>|כיווון=שמאל}} שבאותן הנחות הקשר
+:<math>s_{\mathcal{A},2}(n) = cn + O(1)</math>
+אינו יכול להתקיים. ההשערה לא הוכחה עד 1956, כשארדש ופוקס הוכיחו את המשפט שלהם, שהוא חזק עוד יותר מההשערה.
+
+=== גרסאות משופרות עבור h = 2 ===
+המשפט הוכלל בכמה כיוונים. ב-1980 בחן אנדראש שארקזי שתי סדרות "קרובות" במובן מסוים, והוכיח:{{הערה|1=<span dir="ltr">A. Sárközy, On a theorem of Erdős and Fuchs, Acta Arithmetica 37 (1980), 333–338.</span>|כיווון=שמאל}}
+* '''משפט''' (שארקזי, 1980). אם <math>\mathcal{A} = \{a_1 \lt a_2 \lt \cdots\}</math> ו-<math>\mathcal{B} = \{b_1 \lt b_2 \lt \cdots\}</math> שתי תת-קבוצות אינסופיות של המספרים הטבעיים, עם <math>a_i - b_i = o\left(a_i ^{1/2}(\log a_i)^{-1} \right)</math>, אז <math>|\{(i,j):a_i+b_j \le n\}| = cn + o\left(n^{1/4}(\log n)^{-1/2} \right)</math> אינו יכול להתקיים לשום קבוע <math>c \gt 0</math>.
+
+ב-1990 הצליחו יו מונטגומרי ורוברט ווהן להסיר את הלוגריתם מהאגף הימני בניסוח המקורי של ארדש–פוקס, והראו שגם{{הערה|1=<span dir="ltr">H. L. Montgomery, R. C. Vaughan, On the Erdős–Fuchs theorem, in: A. Baker, B. Bollobás, A. Hajnal (eds.), A tribute to Paul Erdős, Cambridge University Press, 1990, pp. 331–338.</span>|כיווון=שמאל}}
+:<math>s_{\mathcal{A},2}(n) = cn + o(n^{1/4})</math>
+אינו יכול להתקיים. ב-2004 הכליל גאבור הורוואט את שתי התוצאות:{{הערה|1=<span dir="ltr">G. Horváth, An improvement of an extension of a theorem of Erdős and Fuchs, Acta Mathematica Hungarica 104 (2004), 27–37.</span>|כיווון=שמאל}}
+* '''משפט''' (הורוואט, 2004). אם <math>\mathcal{A}=\{a_1\lt a_2\lt\cdots\}</math> ו-<math>\mathcal{B}=\{b_1\lt b_2\lt\cdots\}</math> תת-קבוצות אינסופיות של המספרים הטבעיים, עם <math>a_i-b_i = o\left(a_i^{1/2}\right)</math> ו-<math>|\mathcal{A}\cap[0,n]| - |\mathcal{B}\cap[0,n]| = O(1)</math>, אז <math>|\{(i,j):a_i+b_j \le n\}| = cn + o\left(n^{1/4} \right)</math> אינו יכול להתקיים לשום קבוע <math>c\gt 0</math>.
+
+=== המקרה הכללי (h ≥ 2) ===
+ידוע שההכללה הטבעית למקרה <math>h \ge 3</math> נכונה באותה עוצמה כמו הגרסה של מונטגומרי וווהן. מין טאנג הראה ב-2009 שבאותם תנאים כמו בניסוח המקורי, לכל <math>h \ge 2</math> הקשר
+:<math>s_{\mathcal{A},h}(n) = cn + o(n^{1/4})</math>
+אינו יכול להתקיים.{{הערה|1=<span dir="ltr">M. Tang, On a generalization of a theorem of Erdős and Fuchs, Discrete Mathematics 309 (2009), 6288–6293.</span>|כיווון=שמאל}} בכיוון אחר, ב-2002 נתן הורוואט הכללה מדויקת של התוצאה של שארקזי מ-1980:{{הערה|1=<span dir="ltr">G. Horváth, On a theorem of Erdős and Fuchs, Acta Arithmetica 103 (2002), 321–328.</span>|כיווון=שמאל}}
+* '''משפט''' (הורוואט, 2002). אם <math>\mathcal{A}^{(j)}=\{a^{(j)}_1\lt a^{(j)}_2\lt\cdots\}</math>, עבור <math>j=1,\ldots,k</math>, הן <math>k\ge 2</math> תת-קבוצות אינסופיות של המספרים הטבעיים, ומתקיימים האומדנים
+*# <math>a^{(1)}_i - a^{(2)}_i = o\left((a^{(1)}_i) ^{1/2}(\log a_i^{(1)})^{-k/2} \right)</math>;
+*# <math>|\mathcal{A}^{(j)}\cap[0,n]| = \Theta\left(|\mathcal{A}^{(1)}\cap[0,n]|\right)</math> עבור <math>j=3,\ldots,k</math>,
+: אז מספר ה-<math>k</math>-יות <math>(i_1,\dots,i_k)</math> שמקיימות <math>a^{(1)}_{i_1}+\cdots+a^{(k)}_{i_k} \le n</math> אינו יכול להיות <math>cn + o\left(n^{1/4}(\log n)^{1-3k/4} \right)</math> לשום קבוע <math>c \gt 0</math>.
+
+=== קירובים לא ליניאריים ===
+כיוון נוסף לשיפור המשפט הוא להשתמש בקירובים ל-<math>s_{\mathcal{A},h}(n)</math> שאינם מהצורה <math>cn</math>. ב-1963 הוכיחו פול בייטמן, יוג'ין קולבקר וג'ק טול גרסה מעט חזקה יותר של המשפט הבא:{{הערה|1=<span dir="ltr">P. T. Bateman, E. E. Kohlbecker, J. P. Tull, On a theorem of Erdős and Fuchs in additive number theory, Proceedings of the American Mathematical Society 14 (1963), 278–284.</span>|כיווון=שמאל}}
+* '''משפט''' (בייטמן–קולבקר–טול, 1963). תהי <math>L(x)</math> פונקציה בעלת השתנות איטית, שהיא [[פונקציה קמורה|קמורה]] או קעורה החל מנקודה מסוימת. אז, באותם תנאים כמו במשפט ארדש–פוקס המקורי, לא ייתכן ש-<math>s_{\mathcal{A},2}(n) = nL(n) + o\left(n^{1/4}(\log n)^{-1/2}L(n)^\alpha \right)</math>, כאשר <math>\alpha = 3/4</math> אם <math>L(x)</math> חסומה, ו-<math>\alpha=1/4</math> אחרת.
+בסוף המאמר הם ציינו שאפשר להרחיב את השיטה לקירובים מהצורה <math>n^{\gamma}</math> עם <math>\gamma \ne 1</math>, אבל לדעתם תוצאות כאלה אינן סופיות מספיק.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את <math>N(n)</math>, מספר נקודות הסריג בעיגול, ואת <math>s_{\mathcal{Q},2}(n)</math> עבור הריבועים, ובודקת את היחס <math>|N(n)-\pi n|/\left(n^{1/4}(\log n)^{1/4}\right)</math> בכמה קטעים. היחס נשאר מסדר גודל של קבוע, בהתאם למשפט הרדי.
+<div dir="ltr"><pre>
+from math import isqrt, pi, log
+
+def N(n):
+    """lattice points (a, b) in Z^2 with a^2 + b^2 <= n"""
+    return sum(2 * isqrt(n - a * a) + 1 for a in range(-isqrt(n), isqrt(n) + 1))
+
+def s_squares(n):
+    """pairs (a, b), a, b >= 0, with a^2 + b^2 <= n"""
+    return sum(isqrt(n - a * a) + 1 for a in range(isqrt(n) + 1))
+
+n = 10**6
+print(N(n), round(pi * n), s_squares(n), round(pi / 4 * n))
+for M in (10**4, 10**5, 10**6):
+    worst = max(abs(N(n) - pi * n) / (n ** 0.25 * log(n) ** 0.25)
+                for n in range(M, M + 2000))
+    print(M, round(worst, 3))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+3141549 3141593 786388 785398
+10000 2.919
+100000 2.463
+1000000 2.004
+</pre></div>
+
+== ראו גם ==
+* [[משפט ארדש-טטלי]]: לכל <math>h \ge 2</math> יש קבוצה <math>\mathcal{A}\subseteq \mathbb{N}</math> שמקיימת <math>r_{\mathcal{A},h}(n) = \Theta(\log n)</math> (קיום בסיסים "חסכוניים").
+* [[השערת ארדש-טוראן על בסיסים אדיטיביים]]: אם <math>\mathcal{A}\subseteq\mathbb{N}</math> בסיס אדיטיבי מסדר 2, אז <math>r_{\mathcal{A},2}(n) \ne O(1)</math> (בסיסים אינם יכולים להיות חסכוניים '''מדי''').
+
+== לקריאה נוספת ==
+* <span dir="ltr">D. J. Newman, Analytic number theory, GTM 177, Springer, 1998, pp. 31–38.</span>
+* <span dir="ltr">H. Halberstam, K. F. Roth, Sequences, 2nd ed., Springer, 1983.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האדיטיבית]]
