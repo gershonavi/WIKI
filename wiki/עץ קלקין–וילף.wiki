@@ -1,0 +1,135 @@
+ב[[תורת המספרים]], '''עץ קלקין–וילף''' (באנגלית: '''Calkin–Wilf tree''') הוא [[עץ (תורת הגרפים)|עץ]] שקודקודיו נמצאים ב[[פונקציה חד-חד-ערכית ועל|התאמה חד-חד-ערכית]] עם [[מספר רציונלי|המספרים הרציונליים]] החיוביים. שורש העץ הוא 1, ולכל מספר רציונלי <math>q</math>, שבשבר מצומצם הוא <math>\tfrac ab</math>, יש שני ילדים:
+:<math>\frac{1}{1+1/q}=\frac{a}{a+b},\qquad q+1=\frac{a+b}{b}.</math>
+כל מספר רציונלי חיובי מופיע בעץ בדיוק פעם אחת. העץ נקרא על שם ניל קלקין והרברט וילף, אבל הוא מופיע גם בעבודות קודמות, כולל ב"הרמוניות העולם" של [[יוהאנס קפלר|קפלר]].
+
+סדרת המספרים הרציונליים שמתקבלת בסריקה לרוחב של העץ נקראת '''סדרת קלקין–וילף'''. סדרת המונים שלה (ובהזזה באחד, גם סדרת המכנים) היא '''הסדרה הדיאטומית של שטרן''', שאפשר לחשב בעזרת '''פונקציית fusc'''.
+
+== היסטוריה ==
+העץ נקרא על שם קלקין ווילף, שדנו בו במאמר מ-2000.{{הערה|name=CW|1=<span dir="ltr">N. Calkin, H. Wilf, Recounting the rationals, American Mathematical Monthly 107 (2000), 360–363.</span>|כיווון=שמאל}} במאמר מ-1997 קראו לו ז'אן ברסטל ואלדו דה לוקה "עץ רייני", כי שאבו רעיונות ממאמר של ג'ורג' רייני מ-1973.{{הערה|1=<span dir="ltr">J. Berstel, A. de Luca, Sturmian words, Lyndon words and trees, Theoretical Computer Science 178 (1997), 171–203, Section 6; G. N. Raney, On continued fractions and finite automata, Mathematische Annalen 206 (1973), 265–283.</span>|כיווון=שמאל}} את הסדרה הדיאטומית ניסח הרבה קודם מוריץ שטרן, שהמציא גם את [[עץ שטרן–ברוקו]] הקרוב. ועוד קודם, עץ דומה (שמכיל רק את השברים בין 0 ל-1) מופיע ב"הרמוניות העולם" של קפלר (1619).
+
+== הגדרה ומבנה ==
+אפשר להגדיר את העץ כ[[גרף מכוון]] שבו כל רציונלי חיובי <math>\tfrac ab</math> הוא קודקוד עם קשת יוצאת אחת, להורה שלו, פרט לשורש 1. ההורה של <math>q\ne1</math>, כשהוא כתוב כשבר מצומצם <math>\tfrac ab</math>: אם <math>q\lt1</math>, ההורה הוא <math>\tfrac{1}{1/q-1}=\tfrac{a}{b-a}</math>; אם <math>q\gt1</math>, ההורה הוא <math>q-1=\tfrac{a-b}{b}</math>. בשני המקרים סכום המונה והמכנה של ההורה קטן יותר, ולכן צעדים חוזרים מגיעים בסוף ל-1. גרף שבו לכל קודקוד יש קשת יוצאת אחת ושורש אחד שאליו מגיעים מכל קודקוד הוא עץ.
+
+הילדים מתקבלים מהיפוך הנוסחה להורה: לכל <math>\tfrac ab</math> יש ילד אחד קטן מ-1, <math>\tfrac{a}{a+b}</math> (הילד השמאלי), וילד אחד גדול מ-1, <math>\tfrac{a+b}{b}</math> (הילד הימני). לכן העץ בינארי. אבל הוא אינו עץ חיפוש בינארי: הסריקה התוכית שלו אינה בסדר עולה. הוא קשור קשר הדוק לעץ חיפוש בינארי אחר על אותם קודקודים, עץ שטרן–ברוקו: הקודקודים בכל רמה של שני העצים זהים, וקשורים זה לזה בתמורת היפוך הביטים.{{הערה|name=GLB|1=<span dir="ltr">J. Gibbons, D. Lester, R. Bird, Functional pearl: Enumerating the rationals, Journal of Functional Programming 16 (2006), 281–291.</span>|כיווון=שמאל}}
+
+== סריקה לרוחב ==
+סדרת קלקין–וילף היא
+:<math>\tfrac11,\ \tfrac12,\ \tfrac21,\ \tfrac13,\ \tfrac32,\ \tfrac23,\ \tfrac31,\ \tfrac14,\ \tfrac43,\ \tfrac35,\ \tfrac52,\ \tfrac25,\ \tfrac53,\ \tfrac34,\ \dots</math>
+מכיוון שכל רציונלי חיובי מופיע בעץ בדיוק פעם אחת, גם בסדרה הזו.{{הערה|name=CW}} המכנה של כל שבר שווה למונה של השבר הבא. אפשר לחשב את הסדרה גם ישירות בנוסחה של משה ניומן:{{הערה|1=<span dir="ltr">D. E. Knuth, C. P. Rupert, A. Smith, R. Stong, Recounting the rationals, continued: 10906, American Mathematical Monthly 110 (2003), 642–643.</span>|כיווון=שמאל}}
+:<math>q_{i+1} = \frac{1}{2\lfloor q_i\rfloor - q_i + 1},\qquad q_1=1 .</math>
+
+אפשר גם לחשב את <math>q_i</math> ישירות מ"קידוד אורכי הריצות" של ההצגה הבינארית של <math>i</math>: מספר האחדות הרצופות החל מהספרה הפחות משמעותית, אחר כך מספר האפסים הרצופים, וכן הלאה. הסדרה המתקבלת היא [[שבר משולב|השבר המשולב]] של <math>q_i</math> (אם <math>i</math> זוגי, השבר מתחיל ב-0). למשל:
+* <math>i=1081=10000111001_2</math>: הריצות הן 1, 2, 3, 4, 1, ולכן <math>q_{1081}=[1;2,3,4,1]=\tfrac{53}{37}</math>.
+* <math>i=1990=11111000110_2</math>: <math>q_{1990}=[0;1,2,3,5]=\tfrac{37}{53}</math>.
+בכיוון ההפוך, השבר המשולב של <math>q_i</math> נותן את <math>i</math>. למשל, <math>\tfrac34=[0;1,3]</math> נותן <math>i=1110_2=14</math>. עבור <math>\tfrac43=[1;3]</math> צריך שבר משולב באורך אי-זוגי, ולכן כותבים <math>[1;2,1]</math> ומקבלים <math>i=1001_2=9</math>. המרה דומה בין ריצות בינאריות לשברים משולבים משמשת לחישוב [[פונקציית סימן השאלה של מינקובסקי]], אלא ששם המספרים הבינאריים הם ממשיים בין 0 ל-1.
+
+== הסדרה הדיאטומית של שטרן ==
+'''הסדרה הדיאטומית של שטרן''' היא סדרת השלמים
+:0, 1, 1, 2, 1, 3, 2, 3, 1, 4, 3, 5, 2, 5, 3, 4, 1, …
+(סדרה A002487 ב-OEIS). האיבר ה-<math>n</math> (החל מ-0) הוא <math>\operatorname{fusc}(n)</math>. את השם נתן [[אדסחר דייקסטרה]] ב-1976, בגלל המראה ה"מעורפל" (obfuscated) של הסדרה. הפונקציה מוגדרת בנוסחאות הנסיגה
+:<math>\operatorname{fusc}(2n) = \operatorname{fusc}(n),\qquad \operatorname{fusc}(2n+1) = \operatorname{fusc}(n) + \operatorname{fusc}(n+1),</math>
+עם <math>\operatorname{fusc}(0)=0</math> ו-<math>\operatorname{fusc}(1)=1</math>.
+
+המספר ה-<math>n</math> בסדרת קלקין–וילף הוא <math>\tfrac{\operatorname{fusc}(n)}{\operatorname{fusc}(n+1)}</math>.{{הערה|name=CW}} לכן הסדרה הדיאטומית היא גם סדרת המונים וגם סדרת המכנים של סדרת קלקין–וילף.
+
+<math>\operatorname{fusc}(n+1)</math> הוא מספר ה[[מקדם בינומי|מקדמים הבינומיים]] האי-זוגיים מהצורה <math>\binom{n-r}{r}</math> עם <math>0\le 2r\le n</math>,{{הערה|1=בערך האנגלי נכתב <math>0\le 2r\lt n</math>. בדקנו בחישוב שעם אי-שוויון חזק הספירה שגויה עבור כל <math>n</math> זוגי (חסר האיבר <math>\binom{n/2}{n/2}=1</math>), ושעם <math>2r\le n</math> היא נכונה לכל <math>n\lt40</math>.}} וגם מספר הדרכים לכתוב את <math>n</math> כסכום של [[חזקה של 2|חזקות של 2]] שבו כל חזקה מופיעה לכל היותר פעמיים (הצגה "היפר-בינארית"). זה נובע מנוסחת הנסיגה: הצגות של מספר זוגי <math>2n</math> הן או בלי אחדות (ואז הן כפל של הצגה של <math>n</math>), או עם שתי אחדות (ואז השאר הוא כפל של הצגה של <math>n-1</math>); והצגות של <math>2n+1</math> הן כפל של הצגה של <math>n</math> ועוד 1. למשל,
+:<math>6 = 4+2 = 4+1+1 = 2+2+1+1,</math>
+שלוש הצגות, ואכן <math>\operatorname{fusc}(7)=3</math>.
+
+== הקשר לעץ שטרן–ברוקו ==
+עץ קלקין–וילף דומה ל[[עץ שטרן–ברוקו]]: שניהם עצים בינאריים שבהם כל רציונלי חיובי מופיע בדיוק פעם אחת, והמספרים בכל רמה זהים. אפשר לקבל עץ אחד מהשני בתמורת היפוך הביטים של המספרים בכל רמה,{{הערה|name=GLB}} או בהיפוך סדר השבר המשולב של המספר בכל קודקוד.{{הערה|1=<span dir="ltr">B. Bates, M. Bunder, K. Tognetti, Linking the Calkin–Wilf and Stern–Brocot trees, European Journal of Combinatorics 31 (2010), 1637–1661.</span>|כיווון=שמאל}} אבל בדברים אחרים הם שונים: עץ שטרן–ברוקו הוא עץ חיפוש בינארי, ועץ קלקין–וילף לא.
+
+== קוד ==
+התוכנית מחשבת את פונקציית fusc ואת סדרת קלקין–וילף בנוסחה של ניומן, בודקת שהם מתלכדים, מחשבת את הדוגמאות של קידוד הריצות, ובודקת את שתי הפרשנויות הקומבינטוריות של <math>\operatorname{fusc}(n+1)</math> ואת הקשר לעץ שטרן–ברוקו.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from functools import lru_cache
+from math import comb, floor
+
+def fusc(n):
+    a, b = 1, 0
+    while n:
+        if n & 1:
+            b += a
+        else:
+            a += b
+        n >>= 1
+    return b
+
+print("fusc:", [fusc(n) for n in range(17)])
+q, seq = F(1), [F(1)]
+for _ in range(30):
+    q = 1 / (2 * floor(q) - q + 1)                  # Newman's formula
+    seq.append(q)
+print("Calkin-Wilf:", " ".join(str(x) for x in seq[:14]))
+print("q_i = fusc(i)/fusc(i+1) for i <= 31:", all(seq[i - 1] == F(fusc(i), fusc(i + 1)) for i in range(1, 32)))
+
+def runs(i):
+    s = bin(i)[2:][::-1]                            # from the least significant bit
+    out, cur, c = ([0] if s[0] == "0" else []), s[0], 0
+    for ch in s:
+        if ch == cur:
+            c += 1
+        else:
+            out, cur, c = out + [c], ch, 1
+    return out + [c]
+def cf_value(c):
+    x = F(c[-1])
+    for a in reversed(c[:-1]):
+        x = a + 1 / x
+    return x
+for i in (1081, 1990, 14, 9):
+    print(f"i = {i} = {bin(i)[2:]}: runs {runs(i)} -> {cf_value(runs(i))},  fusc ratio {F(fusc(i), fusc(i + 1))}")
+
+@lru_cache(None)
+def hyper(n, k=0):                                  # n as a sum of powers 2^j (j >= k), each at most twice
+    if n == 0:
+        return 1
+    if 1 << k > n:
+        return 0
+    return sum(hyper(n - m * (1 << k), k + 1) for m in range(3) if m * (1 << k) <= n)
+print("hyperbinary representations = fusc(n+1), n < 300:", all(hyper(n) == fusc(n + 1) for n in range(300)))
+odd = lambda n, strict: sum(1 for r in range(n + 1) if (2 * r < n if strict else 2 * r <= n) and comb(n - r, r) % 2)
+print("odd C(n-r, r) with 2r <= n equals fusc(n+1), n < 40:", all(odd(n, False) == fusc(n + 1) for n in range(1, 40)),
+      "  with 2r < n:", all(odd(n, True) == fusc(n + 1) for n in range(1, 40)))
+
+cw = [ [F(1)] ]
+for _ in range(9):
+    cw.append([c for x in cw[-1] for c in (x / (x + 1), x + 1)])
+def sb_rows(depth):                                 # Stern-Brocot rows by mediant insertion
+    seq, rows = [(0, 1), (1, 0)], []
+    for _ in range(depth):
+        new, row = [seq[0]], []
+        for (a, b), (c, d) in zip(seq, seq[1:]):
+            new += [(a + c, b + d), (c, d)]
+            row.append(F(a + c, b + d))
+        seq, rows = new, rows + [row]
+    return rows
+rev = lambda i, n: int(format(i, f"0{n}b")[::-1], 2) if n else 0
+sb = sb_rows(10)
+print("Calkin-Wilf rows = bit-reversed Stern-Brocot rows:",
+      all([sb[d][rev(i, d)] for i in range(2 ** d)] == cw[d] for d in range(10)))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+fusc: [0, 1, 1, 2, 1, 3, 2, 3, 1, 4, 3, 5, 2, 5, 3, 4, 1]
+Calkin-Wilf: 1 1/2 2 1/3 3/2 2/3 3 1/4 4/3 3/5 5/2 2/5 5/3 3/4
+q_i = fusc(i)/fusc(i+1) for i <= 31: True
+i = 1081 = 10000111001: runs [1, 2, 3, 4, 1] -> 53/37,  fusc ratio 53/37
+i = 1990 = 11111000110: runs [0, 1, 2, 3, 5] -> 37/53,  fusc ratio 37/53
+i = 14 = 1110: runs [0, 1, 3] -> 3/4,  fusc ratio 3/4
+i = 9 = 1001: runs [1, 2, 1] -> 4/3,  fusc ratio 4/3
+hyperbinary representations = fusc(n+1), n < 300: True
+odd C(n-r, r) with 2r <= n equals fusc(n+1), n < 40: True   with 2r < n: False
+Calkin-Wilf rows = bit-reversed Stern-Brocot rows: True
+</pre></div>
+
+== ראו גם ==
+* [[עץ שטרן–ברוקו]]
+* [[פונקציית סימן השאלה של מינקובסקי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קירובים דיופנטיים]]

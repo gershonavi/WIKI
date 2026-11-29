@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (734)
+## ערכים (736)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -343,6 +343,7 @@
 ### [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md)
 
 * [בסיס ספירה לא שלם](pages/%D7%91%D7%A1%D7%99%D7%A1%20%D7%A1%D7%A4%D7%99%D7%A8%D7%94%20%D7%9C%D7%90%20%D7%A9%D7%9C%D7%9D.md) – Non-integer base of numeration
+* [הסדרה של אלקווין](pages/%D7%94%D7%A1%D7%93%D7%A8%D7%94%20%D7%A9%D7%9C%20%D7%90%D7%9C%D7%A7%D7%95%D7%95%D7%99%D7%9F.md)
 * [התהליך של קפרקר](pages/%D7%94%D7%AA%D7%94%D7%9C%D7%99%D7%9A%20%D7%A9%D7%9C%20%D7%A7%D7%A4%D7%A8%D7%A7%D7%A8.md) – Kaprekar's routine
 * [זוגי פשוט וזוגי כפול](pages/%D7%96%D7%95%D7%92%D7%99%20%D7%A4%D7%A9%D7%95%D7%98%20%D7%95%D7%96%D7%95%D7%92%D7%99%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Singly and doubly even
 * [חזקה חמישית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%97%D7%9E%D7%99%D7%A9%D7%99%D7%AA.md) – Fifth power (algebra)
@@ -407,6 +408,7 @@
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
 * [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md) – Random Fibonacci sequence
+* [עץ קלקין–וילף](pages/%D7%A2%D7%A5%20%D7%A7%D7%9C%D7%A7%D7%99%D7%9F%E2%80%93%D7%95%D7%99%D7%9C%D7%A3.md) – Calkin–Wilf tree
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
 * [פקטוריון](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%95%D7%9F.md) – Factorion
 * [ראשוני בית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%99%D7%AA.md) – Home prime
