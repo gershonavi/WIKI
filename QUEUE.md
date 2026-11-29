@@ -702,7 +702,7 @@ Additive number theory:
 - [ ] Discrepancy of hypergraphs
 - [ ] Harmonious set
 - [ ] Van der Corput inequality
-- [ ] Van der Corput sequence
+- [x] Van der Corput sequence
 - [ ] Diophantine quintuple
 - [ ] Diophantus II.VIII
 - [x] Eisenstein triple
