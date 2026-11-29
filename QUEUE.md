@@ -548,7 +548,7 @@ Additive number theory:
 - [ ] Q-Pochhammer symbol
 - [ ] Quadratic irrational number
 - [ ] Random Fibonacci sequence
-- [ ] Remainder
+- [x] Remainder (קיים: חילוק עם שארית)
 - [ ] Residue-class-wise affine group
 - [ ] Ruler function
 - [ ] Schnorr group
@@ -665,7 +665,7 @@ Additive number theory:
 - [ ] Juggler sequence
 - [x] Kaprekar's routine
 - [ ] Meertens number
-- [ ] Narcissistic number
+- [x] Narcissistic number
 - [ ] Perfect digit-to-digit invariant
 - [ ] Perfect digital invariant
 - [ ] Self number

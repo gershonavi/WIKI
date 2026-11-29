@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (634)
+## ערכים (636)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -332,6 +332,7 @@
 * [מספר מעשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%A9%D7%99.md) – Practical number
 * [מספר מרסן כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A1%D7%9F%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Double Mersenne number
 * [מספר משוכלל אוניטרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%90%D7%95%D7%A0%D7%99%D7%98%D7%A8%D7%99.md) – Unitary perfect number
+* [מספר נרקיסיסטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%A8%D7%A7%D7%99%D7%A1%D7%99%D7%A1%D7%98%D7%99.md) – Narcissistic number
 * [מספר עתיר טוטיינט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%AA%D7%99%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Highly totient number
 * [מספר עתיר קוטוטיינט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%AA%D7%99%D7%A8%20%D7%A7%D7%95%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Highly cototient number
 * [מספר פסאודו-משוכלל ראשוני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99.md) – Primary pseudoperfect number
@@ -353,6 +354,7 @@
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
+* [פקטוריון](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%95%D7%9F.md)
 * [ראשוני בית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%99%D7%AA.md) – Home prime
 * [ראשוני פרימוריאלי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%99%D7%9E%D7%95%D7%A8%D7%99%D7%90%D7%9C%D7%99.md) – Primorial prime
 

@@ -1,0 +1,107 @@
+ב[[תורת המספרים]], '''פקטוריון''' ב[[בסיס ספירה]] נתון <math>b</math> הוא [[מספר טבעי]] ששווה לסכום ה[[עצרת|עצרות]] של [[ספרה|ספרותיו]].{{הערה|1=סדרה A014080 ב-[[האנציקלופדיה המקוונת לסדרות של מספרים שלמים|OEIS]]; <span dir="ltr">M. Gardner, Factorial Oddities, in: Mathematical Magic Show, Vintage Books, 1978, pp. 61, 64; J. S. Madachy, Madachy's Mathematical Recreations, Dover, 1979, p. 167.</span>|כיווון=שמאל}} את השם טבע הסופר קליפורד פיקובר.{{הערה|1=<span dir="ltr">C. A. Pickover, The Loneliness of the Factorions, in: Keys to Infinity, John Wiley & Sons, 1995, pp. 169–171, 319–320.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>n</math> מספר טבעי. עבור בסיס <math>b > 1</math>, נגדיר את '''סכום העצרות של הספרות''' של <math>n</math>, <math>\operatorname{SFD}_b : \mathbb N \to \mathbb N</math>:{{הערה|שם=gupta|1=<span dir="ltr">S. S. Gupta, Sum of the Factorials of the Digits of Integers, The Mathematical Gazette 88 (2004), no. 512, pp. 258–261.</span>|כיווון=שמאל}}
+:<math>\operatorname{SFD}_b(n) = \sum_{i=0}^{k-1} d_i!,</math>
+כאשר <math>k = \lfloor \log_b n \rfloor + 1</math> הוא מספר הספרות של <math>n</math> בבסיס <math>b</math>, ו-<math>d_i</math> היא הספרה במקום ה-<math>i</math>. מספר טבעי <math>n</math> הוא '''<math>b</math>-פקטוריון''' אם הוא [[נקודת שבת]] של <math>\operatorname{SFD}_b</math>, כלומר אם <math>\operatorname{SFD}_b(n) = n</math>.{{הערה|שם=abbott|1=<span dir="ltr">S. Abbott, SFD Chains and Factorion Cycles, The Mathematical Gazette 88 (2004), no. 512, pp. 261–263.</span>|כיווון=שמאל}} 1 ו-2 הם נקודות שבת בכל בסיס <math>b</math>, ולכן הם '''פקטוריונים טריוויאליים''', וכל שאר הפקטוריונים '''לא-טריוויאליים'''.
+
+למשל, המספר 145 בבסיס 10 הוא פקטוריון, כי <math>1! + 4! + 5! = 1 + 24 + 120 = 145</math>. גם <math>40585 = 4! + 0! + 5! + 8! + 5! = 24 + 1 + 120 + 40320 + 120</math> הוא פקטוריון.
+
+עבור <math>b = 2</math>, סכום העצרות של הספרות הוא פשוט מספר הספרות <math>k</math> בייצוג הבינארי, כי <math>0! = 1! = 1</math>.
+
+מספר טבעי <math>n</math> הוא '''פקטוריון חברותי''' אם הוא נקודה מחזורית של <math>\operatorname{SFD}_b</math>, כלומר <math>\operatorname{SFD}_b^c(n) = n</math> עבור <math>c</math> שלם חיובי, והוא יוצר מחזור באורך <math>c</math>. פקטוריון הוא פקטוריון חברותי עם <math>c = 1</math>, ו'''פקטוריון ידידותי''' הוא פקטוריון חברותי עם <math>c = 2</math>.
+
+'''כל סדרה מגיעה למחזור.''' כל המספרים הטבעיים בבסיס <math>b</math> בעלי <math>k</math> ספרות מקיימים <math>b^{k-1} \le n \lt b^k</math>. כל ספרה היא לכל היותר <math>b - 1</math>, ולכן <math>\operatorname{SFD}_b(n) \le (b-1)!\,k</math>. אבל כאשר <math>k \ge b</math>, מתקיים <math>b^{k-1} > (b-1)!\,k</math> (עבור <math>b > 2</math>), ולכן כל <math>n</math> מקיים <math>n > \operatorname{SFD}_b(n)</math> כל עוד <math>n \ge b^b</math>. יש רק מספר סופי של מספרים טבעיים שקטנים מ-<math>b^b</math>, ולכן הסדרה מגיעה בהכרח למחזור או לנקודת שבת שקטנה מ-<math>b^b</math>. מכאן גם שבכל בסיס יש רק מספר סופי של פקטוריונים ושל מחזורים. (עבור <math>b = 2</math>, מספר הספרות <math>k \le n</math>, ושוב המסקנה זהה.)
+
+מספר הצעדים שדרושים כדי ש-<math>\operatorname{SFD}_b^i(n)</math> יגיע לנקודת שבת הוא ה[[עקשנות של מספר|עקשנות]] של <math>n</math> ביחס לפונקציה <math>\operatorname{SFD}_b</math>.
+
+== משפחות של פקטוריונים ==
+=== <math>b = (m - 1)!</math> ===
+יהי <math>m</math> שלם חיובי, ויהי הבסיס <math>b = (m - 1)!</math>. אז לכל <math>m \ge 4</math>, המספרים <math>n_1 = mb + 1</math> ו-<math>n_2 = mb + 2</math> הם פקטוריונים. ההוכחה: הספרות של <math>n_1</math> בבסיס <math>b</math> הן <math>m</math> ו-1 (כי <math>m \lt b</math> עבור <math>m \ge 4</math>), ולכן
+:<math>\operatorname{SFD}_b(n_1) = m! + 1! = m \cdot (m-1)! + 1 = mb + 1 = n_1,</math>
+ובאותו אופן <math>\operatorname{SFD}_b(n_2) = m! + 2! = mb + 2 = n_2</math>.
+
+{| class="wikitable" style="direction:ltr; text-align:center"
+! m !! b !! n<sub>1</sub> (in base b) !! n<sub>2</sub> (in base b)
+|-
+| 4 || 6 || 41 || 42
+|-
+| 5 || 24 || 51 || 52
+|-
+| 6 || 120 || 61 || 62
+|-
+| 7 || 720 || 71 || 72
+|}
+
+=== <math>b = m! - m + 1</math> ===
+יהי הבסיס <math>b = m! - m + 1</math>. אז <math>n_1 = b + m</math> הוא פקטוריון לכל <math>m \ge 3</math>: הספרות שלו הן 1 ו-<math>m</math>, ו-
+:<math>\operatorname{SFD}_b(n_1) = 1! + m! = (m! - m + 1) + m = b + m = n_1.</math>
+
+{| class="wikitable" style="direction:ltr; text-align:center"
+! m !! b !! n<sub>1</sub> (in base b)
+|-
+| 3 || 4 || 13
+|-
+| 4 || 21 || 14
+|-
+| 5 || 116 || 15
+|-
+| 6 || 715 || 16
+|}
+
+== טבלת פקטוריונים ומחזורים ==
+כל המספרים כתובים בבסיס <math>b</math>. את הטבלה בדקנו בחיפוש ממצה על כל המספרים הקטנים מ-<math>b^b</math> (ועד <math>2 \cdot 10^6</math> בבסיסים 9 ו-10).
+
+{| class="wikitable" style="direction:ltr"
+! b !! nontrivial factorions !! cycles
+|-
+| 2 || ∅ || ∅
+|-
+| 3 || ∅ || ∅
+|-
+| 4 || 13 || 3 → 12 → 3
+|-
+| 5 || 144 || ∅
+|-
+| 6 || 41, 42 || ∅
+|-
+| 7 || ∅ || 36 → 2055 → 465 → 2343 → 53 → 240 → 36
+|-
+| 8 || ∅ || 3 → 6 → 1320 → 12 → 3; 175 → 12051 → 175
+|-
+| 9 || 62558 || 308 → 61277 → 15733 → 7077 → 22661 → 1875 → 68344 → 62330 → 1006 → 883 → 132556 → 1286 → 62263 → 1881 → 132552 → 308
+|-
+| 10 || 145, 40585 || 871 → 45361 → 871; 872 → 45362 → 872; 169 → 363601 → 1454 → 169
+|}
+{{הערה|1=<span dir="ltr">בערך האנגלי כתוב שבבסיס 9 אין מחזורים. בחיפוש שלנו מצאנו את המחזור באורך 15 שבטבלה; למשל, ‏308<sub>9</sub> = 251, ‏SFD<sub>9</sub>(251) = 3! + 0! + 8! = 40327 = 61277<sub>9</sub>.</span>|כיווון=שמאל}}
+
+<div dir="ltr">
+<pre>
+from math import factorial
+
+def sfd(n, b=10):
+    s = 0
+    while n:
+        s += factorial(n % b)
+        n //= b
+    return s
+
+print([n for n in range(3, 10**6) if sfd(n) == n])   # [145, 40585]
+x, cycle = 169, []
+for _ in range(4):
+    cycle.append(x)
+    x = sfd(x)
+print(cycle)                                         # [169, 363601, 1454, 169]
+</pre>
+</div>
+
+== ראו גם ==
+* [[מספר נרקיסיסטי]]
+* [[מספר קפרקר]]
+* [[התהליך של קפרקר]]
+* [[מספר שמח]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
