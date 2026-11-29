@@ -662,7 +662,7 @@ Additive number theory:
 - [ ] Dudeney number
 - [ ] Eventually stable polynomial
 - [x] Factorion
-- [ ] Juggler sequence
+- [x] Juggler sequence
 - [x] Kaprekar's routine
 - [ ] Meertens number
 - [x] Narcissistic number
