@@ -759,7 +759,7 @@ Additive number theory:
 - [ ] Genocchi number
 - [ ] Gijswijt's sequence
 - [ ] Göbel's sequence
-- [ ] Golomb sequence
+- [x] Golomb sequence
 - [ ] Goodstein's theorem
 - [ ] Gould's sequence
 - [ ] Hemiperfect number

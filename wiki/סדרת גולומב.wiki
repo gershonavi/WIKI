@@ -1,0 +1,56 @@
+ב[[מתמטיקה]], '''סדרת גולומב''' (באנגלית: '''Golomb sequence'''), על שם סולומון גולומב (ונקראת גם '''סדרת סילברמן'''), היא סדרה לא יורדת של שלמים, שבה <math>a_n</math> הוא מספר הפעמים ש-<math>n</math> מופיע בסדרה. מתחילים ב-<math>a_1=1</math>, ולכל <math>n\gt1</math> בוחרים את <math>a_n</math> להיות השלם החיובי הקטן ביותר שמאפשר לקיים את התנאי. למשל, <math>a_1=1</math> אומר ש-1 מופיע בסדרה פעם אחת בלבד, ולכן <math>a_2</math> אינו יכול להיות 1; הוא יכול להיות 2, ולכן הוא 2. האיברים הראשונים הם
+:1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12, …
+(סדרה A001462 ב-OEIS).
+
+== דוגמה ==
+* <math>a_1=1</math>: לכן 1 מופיע פעם אחת בדיוק.
+* <math>a_2\gt1</math>, ולכן <math>a_2=2</math>: 2 מופיע פעמיים, ולכן גם <math>a_3=2</math>.
+* <math>a_3=2</math>: 3 מופיע פעמיים, ולכן <math>a_4=a_5=3</math>.
+* <math>a_4=a_5=3</math>: 4 ו-5 מופיעים כל אחד שלוש פעמים, ולכן <math>a_6=a_7=a_8=4</math> ו-<math>a_9=a_{10}=a_{11}=5</math>.
+וכן הלאה. הסדרה "מתארת את עצמה": היא סדרת אורכי הריצות של עצמה.
+
+== נוסחת נסיגה ואסימפטוטיקה ==
+קולין מאלוז נתן נוסחת נסיגה מפורשת:{{הערה|name=oeis|1=<span dir="ltr">OEIS A001462, Golomb's sequence.</span>|כיווון=שמאל}}
+:<math>a(1) = 1,\qquad a(n+1) = 1 + a\big(n + 1 - a(a(n))\big).</math>
+ביטוי אסימפטוטי ל-<math>a_n</math> הוא{{הערה|name=oeis}}
+:<math>a_n\sim\varphi^{2-\varphi}\,n^{\varphi-1},</math>
+כאשר <math>\varphi\approx1.618034</math> הוא [[יחס הזהב]]. ההסבר ההיוריסטי: אם <math>a_n\approx cn^\alpha</math>, אז האינדקס שבו מגיעים לערך <math>m</math> הוא בערך <math>\sum_{k\le m}a_k\approx\tfrac{c}{\alpha+1}m^{\alpha+1}</math>; השוואה עם <math>a_n\approx cn^\alpha</math> נותנת <math>\alpha(\alpha+1)=1</math>, כלומר <math>\alpha=\varphi-1</math>.{{הערה|1=<span dir="ltr">G. Everest, A. van der Poorten, I. Shparlinski, T. Ward, Recurrence Sequences, AMS, 2003, pp. 10, 256; R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer, 2004, §E25.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from collections import Counter
+
+def golomb(n):
+    a = [0, 1]                                    # a[0] unused
+    for k in range(1, n):
+        a.append(1 + a[k + 1 - a[a[k]]])          # Mallows' recurrence
+    return a[1:]
+
+g = golomb(200000)
+print(g[:44])
+count = Counter(g[:190000])
+print("each n occurs a_n times (n < 2000):", all(count[n] == g[n - 1] for n in range(1, 2000)))
+phi = (1 + 5 ** 0.5) / 2
+for n in (10, 100, 1000, 10000, 100000, 200000):
+    print(f"a({n}) = {g[n - 1]},  phi^(2-phi) n^(phi-1) = {phi ** (2 - phi) * n ** (phi - 1):.3f}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[1, 2, 2, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 9, 10, 10, 10, 10, 10, 11, 11, 11, 11, 11, 12, 12, 12, 12, 12, 12]
+each n occurs a_n times (n < 2000): True
+a(10) = 5,  phi^(2-phi) n^(phi-1) = 4.987
+a(100) = 21,  phi^(2-phi) n^(phi-1) = 20.696
+a(1000) = 86,  phi^(2-phi) n^(phi-1) = 85.887
+a(10000) = 356,  phi^(2-phi) n^(phi-1) = 356.420
+a(100000) = 1479,  phi^(2-phi) n^(phi-1) = 1479.095
+a(200000) = 2269,  phi^(2-phi) n^(phi-1) = 2270.089
+</pre></div>
+
+== ראו גם ==
+* [[סדרת גייסווייט]]
+* [[יחס הזהב]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

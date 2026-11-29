@@ -1,0 +1,86 @@
+ב[[מתמטיקה]], '''סדרת קולקוסקי''' (באנגלית: '''Kolakoski sequence'''), שנקראת לעיתים גם '''סדרת אולדנבורגר–קולקוסקי''', היא סדרה אינסופית של הסמלים 1 ו-2 שהיא סדרת אורכי הריצות של עצמה.{{הערה|name=O|1=<span dir="ltr">OEIS A000002, Kolakoski sequence.</span>|כיווון=שמאל}} היא נקראת על שם המתמטיקאי החובב ויליאם קולקוסקי (1944–1997), שתיאר אותה ב-1965,{{הערה|1=<span dir="ltr">W. Kolakoski, Problem 5304, American Mathematical Monthly 72 (1965), 674; partial solution: N. Üçoluk, Self generating runs, American Mathematical Monthly 73 (1966), 681–682.</span>|כיווון=שמאל}} אבל רופוס אולדנבורגר דן בה כבר ב-1939.{{הערה|1=<span dir="ltr">R. Oldenburger, Exponent trajectories in symbolic dynamics, Transactions of the AMS 46 (1939), 453–466.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+האיברים הראשונים של הסדרה הם
+:1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 1, …
+(סדרה A000002 ב-OEIS). כל סמל מופיע ב"ריצה" (רצף של איברים שווים) של איבר אחד או שניים, וכשרושמים את אורכי הריצות מקבלים בדיוק את אותה סדרה:
+:1 | 2,2 | 1,1 | 2 | 1 | 2,2 | 1 | 2,2 | 1,1 | 2 | 1,1 | 2,2 | …
+:אורכי הריצות: 1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2, …
+
+לכן אפשר לומר שכל איבר בסדרה "מייצר" ריצה של איבר אחד או שניים בהמשך הסדרה. ה-1 הראשון מייצר ריצה "1" (את עצמו); ה-2 הראשון מייצר ריצה "22" שכוללת אותו; ה-2 השני מייצר "11"; וכן הלאה. כל מספר בסדרה הוא '''אורך''' הריצה הבאה, והסמל שמיוצר מתחלף בין 1 ל-2:
+:1,2 (אורך 2, סכום 3)
+:1,2,2 (אורך 3, סכום 5)
+:1,2,2,1,1 (אורך 5, סכום 7)
+:1,2,2,1,1,2,1 (אורך 7, סכום 10)
+:1,2,2,1,1,2,1,2,2,1 (אורך 10, סכום 15)
+:1,2,2,1,1,2,1,2,2,1,2,2,1,1,2 (אורך 15, סכום 23)
+בכל שלב, האורך שווה לסכום האיברים בשלב הקודם. בגלל תכונות "הייצור העצמי" האלה, שנשמרות גם אם משמיטים את ה-1 הראשון, אפשר לתאר את הסדרה כ[[פרקטל]]: אובייקט שמקודד את עצמו בקני מידה אחרים. ברטרן שטיינסקי מצא נוסחה רקורסיבית לאיבר ה-<math>i</math>.{{הערה|name=St|1=<span dir="ltr">B. Steinsky, A recursive formula for the Kolakoski sequence A000002, Journal of Integer Sequences 9 (2006), Article 06.3.7.</span>|כיווון=שמאל}}
+
+== מחקר ==
+=== חזרתיות ===
+הסדרה אינה מחזורית מנקודה מסוימת. יותר מזה, היא '''חופשית מקוביות''': אין בה תת-מחרוזת מהצורה <math>www</math> עבור מחרוזת סופית לא ריקה <math>w</math>.{{הערה|1=<span dir="ltr">A. Carpi, On repeated factors in C<sup>∞</sup>-words, Information Processing Letters 52 (1994), 289–294.</span>|כיווון=שמאל}} לא ידוע אם כל מחרוזת שמופיעה בסדרה מופיעה אינסוף פעמים, וגם לא אם הופעה של מחרוזת גוררת הופעה של המחרוזת ההפוכה לה; ידוע ששתי השאלות שקולות.{{הערה|1=<span dir="ltr">A. Della Corte, Kolakoski sequence: links between recurrence, symmetry and limit density, Open Journal of Discrete Applied Mathematics 4 (2020), 29–44.</span>|כיווון=שמאל}}
+
+=== צפיפות ===
+סביר שהצפיפות של האחדות בסדרה היא <math>\tfrac12</math>, אבל זה לא הוכח. ואצלב חוואטל הוכיח שהצפיפות העליונה של האחדות קטנה מ-0.50084,{{הערה|1=<span dir="ltr">V. Chvátal, Notes on the Kolakoski sequence, DIMACS Technical Report 93-84, 1993.</span>|כיווון=שמאל}} ונילסון השתמש באותה שיטה עם כוח חישוב גדול בהרבה וקיבל את החסם 0.500080. חישוב של <math>3\cdot10^8</math> האיברים הראשונים נראה כאילו הצפיפות מתכנסת לערך מעט שונה מ-<math>\tfrac12</math>,{{הערה|name=St}} אבל חישובים מאוחרים יותר של <math>10^{13}</math> האיברים הראשונים הראו שהסטייה מ-<math>\tfrac12</math> הולכת וקטנה, כצפוי אם הצפיפות הגבולית היא אכן <math>\tfrac12</math>.{{הערה|name=N|1=<span dir="ltr">J. Nilsson, A space-efficient algorithm for calculating the digit distribution in the Kolakoski sequence, Journal of Integer Sequences 15 (2012), Article 12.6.7.</span>|כיווון=שמאל}}
+
+=== מערכות תגים ===
+אפשר לתאר את הסדרה גם כפלט של מערכת תגים מחזורית פשוטה. אבל זו מערכת 2-תגים (היא מחליפה זוגות של סמלים), ובתחום הפרמטרים הזה מערכות תגים הן [[שלמות טיורינג|שלמות טיורינג]], ולכן קשה להשתמש בייצוג הזה כדי להסיק דברים על הסדרה.
+
+== אלגוריתמים ==
+אפשר לייצר את הסדרה באלגוריתם שבצעד ה-<math>i</math> קורא את הערך <math>x_i</math> שכבר נכתב במקום ה-<math>i</math> (או, אם עוד לא נכתב, <math>x_i=i</math>). אם <math>i</math> אי-זוגי הוא כותב <math>x_i</math> עותקים של 1, ואם <math>i</math> זוגי, <math>x_i</math> עותקים של 2. האלגוריתם רץ בזמן לינארי, אבל צריך לשמור את כל הסדרה. אלגוריתם אחר, שמייצר כמה עותקים של הסדרה במהירויות שונות (כל עותק משתמש בפלט של הקודם), רץ בזמן לינארי ובזיכרון לוגריתמי בלבד.{{הערה|name=N}}
+
+== קוד ==
+התוכנית מייצרת <math>10^7</math> איברים, בודקת את תכונת אורכי הריצות, מחשבת את צפיפות האחדות, בודקת שאין קוביות ב-3000 האיברים הראשונים, ומחשבת את אורכי השלבים בתהליך הייצור.
+<div dir="ltr"><pre>
+def kolakoski(n):
+    a, i = [1, 2, 2], 2
+    while len(a) < n:
+        a += [1 if i % 2 == 0 else 2] * a[i]          # term i is the length of the next run
+        i += 1
+    return a[:n]
+
+K = kolakoski(10 ** 7)
+print(K[:29])
+runs, c = [], 1
+for x, y in zip(K, K[1:]):
+    if x == y:
+        c += 1
+    else:
+        runs.append(c)
+        c = 1
+print("run lengths reproduce the sequence (first 200000 runs):", runs[:200000] == K[:200000])
+for n in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6, 10 ** 7):
+    print(f"density of 1s among the first {n:>8} terms: {K[:n].count(1) / n:.7f}")
+
+S = K[:3000]
+cube = any(S[i:i + L] == S[i + L:i + 2 * L] == S[i + 2 * L:i + 3 * L]
+           for L in range(1, 1000) for i in range(len(S) - 3 * L + 1))
+print("a cube www among the first 3000 terms:", cube)
+
+length, stages = 2, []
+for _ in range(8):
+    stages.append((length, sum(K[:length])))
+    length = sum(K[:length])
+print("(length, sum) at each stage:", stages)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[1, 2, 2, 1, 1, 2, 1, 2, 2, 1, 2, 2, 1, 1, 2, 1, 1, 2, 2, 1, 2, 1, 1, 2, 1, 2, 2, 1, 1]
+run lengths reproduce the sequence (first 200000 runs): True
+density of 1s among the first     1000 terms: 0.5020000
+density of 1s among the first    10000 terms: 0.4996000
+density of 1s among the first   100000 terms: 0.4997200
+density of 1s among the first  1000000 terms: 0.4999860
+density of 1s among the first 10000000 terms: 0.5000046
+a cube www among the first 3000 terms: False
+(length, sum) at each stage: [(2, 3), (3, 5), (5, 7), (7, 10), (10, 15), (15, 23), (23, 34), (34, 50)]
+</pre></div>
+
+== ראו גם ==
+* [[סדרת גולומב]]
+* [[סדרת גייסווייט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

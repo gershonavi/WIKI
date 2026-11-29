@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (743)
+## ערכים (746)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -404,6 +404,8 @@
 * [סדרת אי-רציונליות](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%95%D7%AA.md) – Irrationality sequence
 * [סדרת ביטי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%99%D7%98%D7%99.md) – Beatty sequence
 * [סדרת ברנד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%A8%D7%A0%D7%93.md) – Behrend sequence
+* [סדרת גולומב](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%95%D7%9C%D7%95%D7%9E%D7%91.md) – Golomb sequence
+* [סדרת גייסווייט](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%99%D7%99%D7%A1%D7%95%D7%95%D7%99%D7%99%D7%98.md)
 * [סדרת דוצ'י](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%93%D7%95%D7%A6%27%D7%99.md) – Ducci sequence
 * [סדרת התחלקות אליפטית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%AA.md) – Elliptic divisibility sequence
 * [סדרת להטוטן](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%9C%D7%94%D7%98%D7%95%D7%98%D7%9F.md) – Juggler sequence
@@ -413,6 +415,7 @@
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
 * [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md) – Random Fibonacci sequence
+* [סדרת קולקוסקי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%95%D7%9C%D7%A7%D7%95%D7%A1%D7%A7%D7%99.md)
 * [עץ קלקין–וילף](pages/%D7%A2%D7%A5%20%D7%A7%D7%9C%D7%A7%D7%99%D7%9F%E2%80%93%D7%95%D7%99%D7%9C%D7%A3.md) – Calkin–Wilf tree
 * [עצרת מתחלפת](pages/%D7%A2%D7%A6%D7%A8%D7%AA%20%D7%9E%D7%AA%D7%97%D7%9C%D7%A4%D7%AA.md) – Alternating factorial
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
