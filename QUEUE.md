@@ -451,7 +451,7 @@ Additive number theory:
 
 - [ ] 3x + 1 semigroup
 - [ ] Amenable number
-- [ ] Amicable triple
+- [x] Amicable triple
 - [ ] Arithmetic Fuchsian group
 - [ ] Arithmetic group
 - [ ] Arithmetic hyperbolic 3-manifold
