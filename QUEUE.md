@@ -541,7 +541,7 @@ Additive number theory:
 - [ ] Poussin proof
 - [ ] Prime geodesic
 - [ ] Prime signature
-- [ ] Primefree sequence
+- [x] Primefree sequence
 - [ ] Primon gas
 - [ ] Prosolvable group
 - [ ] Prouhet–Thue–Morse constant
