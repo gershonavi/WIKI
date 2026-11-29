@@ -688,7 +688,7 @@ Additive number theory:
 - [ ] Chain sequence
 - [x] Complete quotient
 - [x] Continuant (mathematics)
-- [ ] Convergence problem
+- [x] Convergence problem
 - [x] Engel expansion
 - [x] Gaussian brackets
 - [x] Khinchin's constant
