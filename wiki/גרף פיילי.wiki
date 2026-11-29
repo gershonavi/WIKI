@@ -89,7 +89,7 @@ complement_ok = all(((a * k) % 13 in G[(b * k) % 13]) != (a in G[b])
                     for a in range(13) for b in range(13) if a != b)
 print("self-complementary via x -> %d x:" % k, complement_ok)
 
-A = np.array([[1 if b in G[a] else 0 for b in range(13)] for a in range(13)])
+A = np.array([ [1 if b in G[a] else 0 for b in range(13)] for a in range(13)])
 print(np.round(sorted(np.linalg.eigvalsh(A)), 3))
 
 def is_cycle(vertices, G):          # neighbourhood forms one cycle

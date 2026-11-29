@@ -95,7 +95,7 @@ print("sum of reciprocals = %.6f  (e = %.6f)" % (float(s), e))
 
 idx = [n for n in range(N) if isprime(J[n])]
 print("indices of Jacobsthal primes:", idx[:18])
-print("first Jacobsthal primes:", [J[n] for n in idx[:10]])
+print("first Jacobsthal primes:", [J[n] for n in idx[:10] ])
 
 def tilings(n):  # 2 x n board, 1x2 dominoes and 2x2 squares
     if n <= 1:

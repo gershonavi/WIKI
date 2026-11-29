@@ -99,7 +99,7 @@ def cf(P, D, Q, terms):
 for n in (2, 3, 7, 13, 19):
     print(n, cf(0, n, 1, 12))
 
-# (5 - sqrt 3)/2 = (-5 + sqrt 3)/(-2), image of sqrt 3 under [[2,1],[1,1]]
+# (5 - sqrt 3)/2 = (-5 + sqrt 3)/(-2), image of sqrt 3 under [ [2,1],[1,1] ]
 print(cf(-5, 3, -2, 10))
 </pre></div>
 הפלט הוא

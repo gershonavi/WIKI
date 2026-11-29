@@ -35,7 +35,7 @@ for i in range(2, int(N ** 0.5) + 1):
                 spf[j] = i
 Omega = [0] * (N + 1)                    # prime factors with multiplicity
 for n in range(2, N + 1):
-    Omega[n] = Omega[n // spf[n]] + 1
+    Omega[n] = Omega[n // spf[n] ] + 1
 
 upper_half = sum(1 / i for i in range((N + 2) // 2, N + 1)) / H
 print(round(upper_half, 4), round(log(2) / log(N), 4))

@@ -105,9 +105,9 @@ print("partial sums:", all(
     sum(P[2*k] for k in range(n + 1)) == P[2*n+3]
     for n in range(50)))
 print("determinant -23:", all(
-    Matrix([[P[n+2], P[n+1], P[n]],
-            [P[n+1], P[n], P[n-1]],
-            [P[n], P[n-1], P[n-2]]]).det() == -23
+    Matrix([ [P[n+2], P[n+1], P[n] ],
+            [P[n+1], P[n], P[n-1] ],
+            [P[n], P[n-1], P[n-2] ] ]).det() == -23
     for n in range(-50, 50)))
 print("P(2n)=P(n)^2-2P(-n):",
       all(P[2*n] == P[n]**2 - 2*P[-n] for n in range(-55, 55)))

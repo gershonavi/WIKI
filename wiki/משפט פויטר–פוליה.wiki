@@ -44,7 +44,7 @@ def cantor(*xs):
         s += comb(k - 1 + t, k)
     return s
 
-print([cantor(x, y) for (x, y) in [(0, 0), (0, 1), (1, 0), (0, 2), (1, 1), (2, 0)]])   # [0, 1, 2, 3, 4, 5]
+print([cantor(x, y) for (x, y) in [(0, 0), (0, 1), (1, 0), (0, 2), (1, 1), (2, 0)] ])   # [0, 1, 2, 3, 4, 5]
 </pre>
 </div>
 

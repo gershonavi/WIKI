@@ -55,7 +55,7 @@ for n, R, trials in ((2, 8, 300), (3, 4, 60)):
         for _ in range(trials):
             B = np.zeros((n, n))
             while abs(np.linalg.det(B)) < 0.5:                       # avoid very flat lattices
-                B = np.array([[random.uniform(-1.5, 1.5) for _ in range(n)] for _ in range(n)])
+                B = np.array([ [random.uniform(-1.5, 1.5) for _ in range(n)] for _ in range(n)])
             lams = successive_minima(B, norm, R)
             ratios.append(math.prod(lams) * vol / abs(np.linalg.det(B)))
         print(f"n={n} {name:6}: ratio in [{min(ratios):.4f}, {max(ratios):.4f}]   bounds [{2 ** n / math.factorial(n):.4f}, {2 ** n}]")

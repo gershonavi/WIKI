@@ -99,7 +99,7 @@ for _ in range(9):
 def sb_rows(depth):                                 # Stern-Brocot rows by mediant insertion
     seq, rows = [(0, 1), (1, 0)], []
     for _ in range(depth):
-        new, row = [seq[0]], []
+        new, row = [seq[0] ], []
         for (a, b), (c, d) in zip(seq, seq[1:]):
             new += [(a + c, b + d), (c, d)]
             row.append(F(a + c, b + d))

@@ -80,7 +80,7 @@ print("1 - prod(1 - x^n):  ", [gf.coeff(x, n) for n in range(1, 16)])
 7^n: True   (-3)^n: True
 sigma(n): True
 Lucas numbers: True
-tr(A^n) for A = [[-2, -3, 0], [-3, 3, 3], [3, 2, -1]] : True
+tr(A^n) for A = [ [-2, -3, 0], [-3, 3, 3], [3, 2, -1] ] : True
 Lyndon words over 2 letters: [2, 1, 2, 3, 6, 9, 18, 30, 56, 99]
 c for Lucas numbers: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 c for sigma:         [1, 1, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1]

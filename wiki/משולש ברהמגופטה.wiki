@@ -64,7 +64,7 @@ print("search:", found)
 
 x, y = [2], [1]
 for _ in range(7):
-    x, y = x + [2 * x[-1] + 3 * y[-1]], y + [x[-1] + 2 * y[-1]]
+    x, y = x + [2 * x[-1] + 3 * y[-1] ], y + [x[-1] + 2 * y[-1] ]
 print("Pell x:", x)
 print("Pell y:", y)
 print("same triangles, area = 3xy:", found == [(2 * a - 1, 2 * a, 2 * a + 1, 3 * a * b) for a, b in zip(x, y)])

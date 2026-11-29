@@ -31,7 +31,7 @@
 :<math>[1;2,3,1]=[1;2,4]=1+\cfrac1{2+\frac14}=\frac{13}{9}.</math>
 
 בכיוון ההפוך, לכל <math>q = [a_0; a_1, \ldots, a_k] = [a_0; a_1, \ldots, a_k-1,1]</math> יש בדיוק שני ילדים:
-:<math>[a_0; a_1, \ldots, a_k+1]\qquad\text{ו-}\qquad [a_0; a_1, \ldots, a_k-1,2].</math>
+:<math>[a_0; a_1, \ldots, a_k+1]</math> ו-<math>[a_0; a_1, \ldots, a_k-1,2].</math>
 אחד מהם קטן מ-<math>q</math> והוא הילד השמאלי, והשני גדול מ-<math>q</math> והוא הילד הימני. הביטוי הראשון נותן את הילד השמאלי כאשר <math>k</math> אי-זוגי, ואת הימני כאשר <math>k</math> זוגי. למשל, <math>\tfrac{13}{9}=[1;2,4]</math> (כאן <math>k=2</math>), וילדיו הם <math>[1;2,5]=\tfrac{16}{11}</math> (הילד הימני) ו-<math>[1;2,3,2]=\tfrac{23}{16}</math> (הילד השמאלי).
 
 מכל שבר משולב סופי אפשר לעלות שוב ושוב להורה, ולהגיע לשורש <math>[1;]=\tfrac11</math> אחרי מספר סופי של צעדים, בדיוק <math>a_0+a_1+\dots+a_k-1</math>. לכן כל רציונלי חיובי מופיע בעץ בדיוק פעם אחת. נוסף על כך, כל הצאצאים של הילד השמאלי של <math>q</math> קטנים מ-<math>q</math>, וכל הצאצאים של הילד הימני גדולים ממנו. המספרים בעומק <math>d</math> בעץ הם בדיוק המספרים שסכום מקדמי השבר המשולב שלהם הוא <math>d+1</math>.
@@ -85,7 +85,7 @@ def levels(depth):
     """rows of the Stern-Brocot tree, built by mediant insertion between 0/1 and 1/0"""
     seq, rows = [(0, 1), (1, 0)], []
     for _ in range(depth):
-        new, row = [seq[0]], []
+        new, row = [seq[0] ], []
         for (a, b), (c, d) in zip(seq, seq[1:]):
             m = (a + c, b + d)
             new += [m, (c, d)]
@@ -119,7 +119,7 @@ def path(p, q):
 rows = levels(12)
 nodes = [x for r in rows for x in r]
 S = set(nodes)
-print("rows 1-4:", [" ".join(f"{a}/{b}" for a, b in r) for r in rows[:4]])
+print("rows 1-4:", [" ".join(f"{a}/{b}" for a, b in r) for r in rows[:4] ])
 print("reduced, no repeats:", all(gcd(a, b) == 1 for a, b in nodes) and len(nodes) == len(S))
 print("every p/q with p+q<=13 present:",
       all((p, q) in S for p in range(1, 13) for q in range(1, 13) if p + q <= 13 and gcd(p, q) == 1))

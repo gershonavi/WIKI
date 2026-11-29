@@ -99,21 +99,21 @@ print("complementary:", in_R.isdisjoint(in_S) and
 
 G = [0]
 for n in range(1, N):
-    G.append(n - G[G[n - 1]])
+    G.append(n - G[G[n - 1] ])
 print("G:", G[:21])
 print("G(n) = floor((n+1)/phi):", all(G[n] == floor((n + 1) / phi) for n in range(N)))
 
 H = [0]
 for n in range(1, N):
-    H.append(n - H[H[H[n - 1]]])
+    H.append(n - H[H[H[n - 1] ] ])
 r = 0.6823278038280193          # real root of x^3 + x - 1
 print("H:", H[:21])
 print("max |H(n) - (n+1) r| for n < N: %.3f" % max(abs(H[n] - (n + 1) * r) for n in range(N)))
 
 F, M = [1], [0]
 for n in range(1, N):
-    M.append(n - F[M[n - 1]])
-    F.append(n - M[F[n - 1]])
+    M.append(n - F[M[n - 1] ])
+    F.append(n - M[F[n - 1] ])
 print("F:", F[:21])
 print("M:", M[:21])
 fib = set()
@@ -142,12 +142,12 @@ for r_, s_ in [(1, 2), (1, 4), (2, 4), (1, 3), (2, 3), (3, 4), (1, 5), (2, 5)]:
 
 P = [None, 1, 1]
 for n in range(3, 30):
-    P.append(P[n - P[n - 1]] + P[n - 1 - P[n - 2]])
+    P.append(P[n - P[n - 1] ] + P[n - 1 - P[n - 2] ])
 print("Pinn F_(0,1):", P[1:21])
 
 A = [None, 1, 1]
 for n in range(3, 2 ** 20 + 1):
-    A.append(A[A[n - 1]] + A[n - A[n - 1]])
+    A.append(A[A[n - 1] ] + A[n - A[n - 1] ])
 print("Hofstadter-Conway:", A[1:21])
 print("a(2^k):", [A[2 ** k] for k in range(1, 12)])
 for n in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6):

@@ -54,8 +54,8 @@ import math, random
 import numpy as np
 
 s2 = math.sqrt(2)
-print("covol Z[sqrt2]:", abs(np.linalg.det([[1, s2], [1, -s2]])), " sqrt(8) =", math.sqrt(8))
-print("covol Z[i] (as R^2):", abs(np.linalg.det([[1, 0], [0, 1]])), " 2^-1 sqrt(4) =", math.sqrt(4) / 2)
+print("covol Z[sqrt2]:", abs(np.linalg.det([ [1, s2], [1, -s2] ])), " sqrt(8) =", math.sqrt(8))
+print("covol Z[i] (as R^2):", abs(np.linalg.det([ [1, 0], [0, 1] ])), " 2^-1 sqrt(4) =", math.sqrt(4) / 2)
 
 for d, disc, r2 in ((-1, -4, 1), (-5, -20, 1), (-23, -23, 1), (2, 8, 0), (10, 40, 0)):
     bound = (4 / math.pi) ** r2 * math.factorial(2) / 2 ** 2 * math.sqrt(abs(disc))
@@ -64,7 +64,7 @@ for d, disc, r2 in ((-1, -4, 1), (-5, -20, 1), (-23, -23, 1), (2, 8, 0), (10, 40
 random.seed(2)
 ok = True
 for _ in range(500):
-    B = np.array([[random.uniform(-2, 2) for _ in range(2)] for _ in range(2)])
+    B = np.array([ [random.uniform(-2, 2) for _ in range(2)] for _ in range(2)])
     covol = abs(np.linalg.det(B))
     if covol < 0.2:
         continue

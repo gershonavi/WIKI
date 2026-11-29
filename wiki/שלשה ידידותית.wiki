@@ -37,7 +37,7 @@ for d in range(1, N + 1):
 
 groups = defaultdict(list)
 for n in range(2, N + 1):
-    groups[sigma[n]].append(n)
+    groups[sigma[n] ].append(n)
 
 triples = sorted(t for v, L in groups.items()
                  for t in combinations(L, 3) if sum(t) == v)

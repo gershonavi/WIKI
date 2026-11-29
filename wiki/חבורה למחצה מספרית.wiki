@@ -118,8 +118,8 @@ def members(A, L):
 def describe(A):
     L = 2 * max(A) ** 2
     S = members(A, L)
-    gaps = [n for n in range(L + 1) if not S[n]]
-    pos = [n for n in range(1, L + 1) if S[n]]
+    gaps = [n for n in range(L + 1) if not S[n] ]
+    pos = [n for n in range(1, L + 1) if S[n] ]
     minimal = [n for n in pos if not any(S[n - m] for m in pos if m < n)]
     m = minimal[0]
     apery = sorted(min(n for n in range(L + 1) if S[n] and n % m == r)

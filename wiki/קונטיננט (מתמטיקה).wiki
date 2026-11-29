@@ -67,7 +67,7 @@ def euler(xs):
         if i >= n:
             out.append(sp.Mul(*kept))
             return
-        rec(i + 1, kept + [xs[i]])
+        rec(i + 1, kept + [xs[i] ])
         if i + 1 < n:
             rec(i + 2, kept)
     rec(0, [])
@@ -94,8 +94,8 @@ for n in range(2, 9):
     xs = X[:n]
     P = sp.eye(2)
     for x in xs:
-        P = P * sp.Matrix([[x, 1], [1, 0]])
-    Q = sp.Matrix([[K(xs), K(xs[:-1])], [K(xs[1:]), K(xs[1:-1])]])
+        P = P * sp.Matrix([ [x, 1], [1, 0] ])
+    Q = sp.Matrix([ [K(xs), K(xs[:-1])], [K(xs[1:]), K(xs[1:-1])] ])
     ok_m &= sp.expand(P - Q) == sp.zeros(2)
     ok_d1 &= sp.expand(K(xs) * K(xs[1:-1]) - K(xs[:-1]) * K(xs[1:])) == (-1) ** n
 for n in range(1, 8):
