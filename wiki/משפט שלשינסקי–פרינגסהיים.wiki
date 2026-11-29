@@ -1,0 +1,90 @@
+ב[[מתמטיקה]], '''משפט שלשינסקי–פרינגסהיים''' (באנגלית: '''Śleszyński–Pringsheim theorem''') הוא תנאי מספיק להתכנסות של [[שבר משולב|שברים משולבים]] מוכללים. גילו אותו איוואן שלשינסקי (1889){{הערה|1=<span dir="ltr">И. В. Слешинскій, Дополненiе къ замѣткѣ о сходимости непрерывныхъ дробей, Матем. Сб. 14 (1889), 436–438.</span>|כיווון=שמאל}} ואלפרד פרינגסהיים (1898){{הערה|1=<span dir="ltr">A. Pringsheim, Ueber die Convergenz unendlicher Kettenbrüche, Münch. Ber. 28 (1898), 295–324.</span>|כיווון=שמאל}} בסוף המאה ה-19. ו. ג'. ת'רון מצא עדויות לכך שפרינגסהיים הכיר את עבודתו של שלשינסקי לפני שפרסם את מאמרו.{{הערה|1=<span dir="ltr">W. J. Thron, Should the Pringsheim criterion be renamed the Śleszyński criterion?, Comm. Anal. Theory Contin. Fractions 1 (1992), 13–20.</span>|כיווון=שמאל}}
+
+== הניסוח ==
+יהיו <math>(a_n)</math>, <math>(b_n)</math> סדרות של מספרים ממשיים (או מרוכבים) כך ש-
+:<math>|b_n| \geq |a_n| + 1</math>
+לכל <math>n</math>. אז השבר המשולב
+:<math>\cfrac{a_1}{b_1 + \cfrac{a_2}{b_2 + \cfrac{a_3}{b_3 + \ddots}}}</math>
+מתכנס בהחלט למספר <math>x</math> שמקיים <math>|x| \leq 1</math>.{{הערה|1=<span dir="ltr">L. Lorentzen, H. Waadeland, Continued Fractions: Convergence Theory, Atlantis Press, 2008, p. 129.</span>|כיווון=שמאל}} "מתכנס בהחלט" פירושו שהטור
+:<math>x = \sum_{n\ge1} \left( \frac{A_n}{B_n} - \frac{A_{n - 1}}{B_{n - 1}} \right)</math>
+מתכנס בהחלט, כאשר <math>A_n / B_n</math> הן המנות המתקרבות של השבר המשולב.
+
+החסם <math>|x|\le1</math> הדוק: עבור <math>a_n=-1</math>, <math>b_n=2</math> (כאן <math>|b_n|=|a_n|+1</math>) השבר המשולב מתכנס ל-<math>-1</math>, כי <math>-1</math> היא נקודת השבת היחידה של <math>x\mapsto\tfrac{-1}{2+x}</math>.
+
+== הוכחה ==
+המנות המתקרבות <math>\tfrac{A_n}{B_n}</math> מחושבות בנוסחאות הנסיגה
+:<math>A_n = b_n A_{n - 1} + a_n A_{n - 2},\qquad B_n = b_n B_{n - 1} + a_n B_{n - 2},\qquad n \geq 2,</math>
+עם <math>A_0 = 0</math>, <math>A_1 = a_1</math>, <math>B_0 = 1</math>, <math>B_1 = b_1</math>.
+
+=== המנה המתקרבת כטור ===
+'''טענה.''' לכל <math>n\ge1</math>,
+:<math>A_n B_{n - 1} - A_{n - 1} B_n = (-1)^{n - 1} a_1 a_2 \cdots a_n .</math>
+
+'''הוכחה''' ב[[אינדוקציה מתמטית|אינדוקציה]]. עבור <math>n=1</math> זה מיידי. אם הטענה נכונה עבור <math>k</math>, אז לפי נוסחאות הנסיגה
+:<math>A_{k + 1} B_k - A_k B_{k + 1} = a_{k + 1} \left(A_{k - 1} B_k - A_k B_{k - 1}\right) = - a_{k + 1} \cdot (-1)^{k - 1} a_1 \cdots a_k = (-1)^k a_1 \cdots a_{k + 1},</math>
+כי האיברים עם <math>b_{k+1}</math> מצטמצמים.
+
+חלוקה ב-<math>B_nB_{n-1}</math> נותנת
+:<math>\frac{A_n}{B_n} - \frac{A_{n - 1}}{B_{n - 1}} = (-1)^{n - 1} \frac{a_1 a_2 \cdots a_n}{B_{n - 1} B_n},</math>
+ומסכימה טלסקופית (עם <math>A_0/B_0=0</math>):
+:<math>\frac{A_n}{B_n} = \frac{a_1}{B_0 B_1} - \frac{a_1 a_2}{B_1 B_2} + \frac{a_1 a_2 a_3}{B_2 B_3} - \cdots + (-1)^{n - 1} \frac{a_1 a_2 \cdots a_n}{B_{n - 1} B_n}.</math>
+
+=== חסם על הערכים המוחלטים ===
+נניח עכשיו ש-<math>|b_n| \geq |a_n| + 1</math> לכל <math>n</math>. מנוסחת הנסיגה של <math>B_n</math> ומ[[אי-שוויון המשולש]],
+:<math>|B_n| \geq |b_n|\,|B_{n - 1}| - |a_n|\,|B_{n - 2}| \geq (|a_n| + 1)\,|B_{n - 1}| - |a_n|\,|B_{n - 2}|,</math>
+כלומר
+:<math>|B_n| - |B_{n - 1}| \geq |a_n| \left( |B_{n - 1}| - |B_{n - 2}| \right).</math>
+מכיוון ש-<math>|B_1| - |B_0| = |b_1| - 1 \geq |a_1|</math>, באינדוקציה
+:<math>|B_n| - |B_{n - 1}| \geq \prod_{i=1}^{n} |a_i| .</math>
+בפרט, הסדרה <math>|B_n|</math> לא יורדת, וחסומה מלמטה על ידי <math>|B_0| = 1</math>, ולכן <math>B_n\ne0</math>. מכאן
+:<math>\frac{|a_1 a_2\cdots a_n|}{|B_n B_{n - 1}|} \leq \frac{|B_n| - |B_{n - 1}|}{|B_n B_{n - 1}|} = \frac{1}{|B_{n - 1}|} - \frac{1}{|B_n|} .</math>
+האגף הימני הוא איבר של טור טלסקופי, ולכן
+:<math>\frac{|a_1|}{|B_0 B_1|} + \frac{|a_1 a_2|}{|B_1 B_2|} + \cdots + \frac{|a_1 a_2 \cdots a_n|}{|B_{n - 1} B_n|} \leq 1 - \frac{1}{|B_n|} \lt 1</math>
+לכל <math>n</math>. כלומר, סכום הערכים המוחלטים של איברי הטור שמייצג את <math>\tfrac{A_n}{B_n}</math> חסום ב-1. לכן הטור מתכנס בהחלט, והגבול <math>x</math> מקיים <math>|x|\le1</math>.
+
+== קוד ==
+התוכנית בודקת את המשפט על 2000 שברים משולבים אקראיים שמקיימים את התנאי, ומחשבת שתי דוגמאות קיצון.
+<div dir="ltr"><pre>
+import random
+
+def check(a, b):
+    A, B = [0, a[0]], [1, b[0]]
+    for k in range(1, len(a)):
+        A.append(b[k] * A[-1] + a[k] * A[-2])
+        B.append(b[k] * B[-1] + a[k] * B[-2])
+    terms = sum(abs(A[k] / B[k] - A[k - 1] / B[k - 1]) for k in range(1, len(A)))
+    monotone = all(abs(B[k]) >= abs(B[k - 1]) for k in range(1, len(B)))
+    return abs(A[-1] / B[-1]), terms, monotone
+
+random.seed(1)
+worst_x = worst_sum = 0
+all_monotone = True
+for _ in range(2000):
+    a = [random.uniform(-5, 5) for _ in range(40)]
+    b = [(abs(t) + 1 + random.uniform(0, 3)) * random.choice((-1, 1)) for t in a]
+    x, s, m = check(a, b)
+    worst_x, worst_sum, all_monotone = max(worst_x, x), max(worst_sum, s), all_monotone and m
+print("largest |x|:", round(worst_x, 6), " largest sum of |terms|:", round(worst_sum, 6), " |B_n| nondecreasing:", all_monotone)
+
+for a0 in (1, -1):              # constant a_n = a0, b_n = 2
+    x = 0.0
+    for _ in range(10**6):
+        x = a0 / (2 + x)
+    print(f"a_n = {a0}, b_n = 2: x = {x:.6f}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+largest |x|: 0.945386  largest sum of |terms|: 0.945395  |B_n| nondecreasing: True
+a_n = 1, b_n = 2: x = 0.414214
+a_n = -1, b_n = 2: x = -0.999999
+</pre></div>
+עבור <math>a_n=1</math> הגבול הוא <math>\sqrt2-1</math>, ועבור <math>a_n=-1</math> הגבול הוא <math>-1</math> (ההתכנסות איטית, כמו <math>1/n</math>).
+
+== ראו גם ==
+* [[שבר משולב]]
+* [[בעיית ההתכנסות (שברים משולבים)]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]

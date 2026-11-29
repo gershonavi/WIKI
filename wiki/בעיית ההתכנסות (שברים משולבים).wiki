@@ -1,0 +1,129 @@
+בתורה האנליטית של [[שבר משולב|שברים משולבים]] מוכללים, '''בעיית ההתכנסות''' (באנגלית: '''convergence problem''') היא מציאת תנאים על '''המונים החלקיים''' <math>a_i</math> ו'''המכנים החלקיים''' <math>b_i</math> שמספיקים כדי להבטיח שהשבר המשולב האינסופי
+:<math>x = b_0 + \cfrac{a_1}{b_1 + \cfrac{a_2}{b_2 + \cfrac{a_3}{b_3 + \cfrac{a_4}{b_4 + \ddots}}}}</math>
+מתכנס. הבעיה קשה מטבעה יותר מהבעיה המקבילה ל[[טור (מתמטיקה)|טורים]] אינסופיים.
+
+== תוצאות אלמנטריות ==
+כשכל איברי השבר המשולב הם מספרים ממשיים חיוביים, אפשר להשתמש בנוסחת הדטרמיננטה
+:<math>\frac{A_{n+1}}{B_{n+1}}-\frac{A_n}{B_n}=(-1)^n\frac{a_1a_2\cdots a_{n+1}}{B_nB_{n+1}}</math>
+כדי לקבוע מתי השבר מתכנס. במקרה הזה המכנים <math>B_n</math> אינם מתאפסים, והבעיה מצטמצמת להראות שהמכפלה <math>B_nB_{n+1}</math> גדלה מהר יותר מהמכפלה <math>a_1a_2\cdots a_{n+1}</math>. הבעיה קשה הרבה יותר כשהאיברים [[מספר מרוכב|מרוכבים]].
+
+=== שברים משולבים מחזוריים ===
+שבר משולב מחזורי אינסופי הוא שבר מהצורה
+:<math>x = \cfrac{a_1}{b_1 + \cfrac{a_2}{\ddots + \cfrac{a_k}{b_k + \cfrac{a_1}{b_1 + \cfrac{a_2}{\ddots}}}}}</math>
+כאשר <math>k\ge1</math>, אף אחד מהמונים <math>a_1,\dots,a_k</math> אינו 0, והמונים והמכנים חוזרים על עצמם עם מחזור <math>k</math>.
+
+נסמן ב-<math>A_{k-1}/B_{k-1}</math> ו-<math>A_k/B_k</math> את המנות המתקרבות ה-<math>(k-1)</math> וה-<math>k</math>. מכיוון שהזנב של השבר אחרי <math>k</math> איברים שווה לשבר כולו, <math>x</math> מקיים <math>x=s(x)</math>, כאשר
+:<math>s(w) = \frac{A_{k-1}w + A_k}{B_{k-1}w + B_k}</math>
+היא [[העתקת מביוס]]. בעזרת התורה של העתקות כאלה אפשר להראות שאם השבר מתכנס, הוא מתכנס לאחת מנקודות השבת של <math>s</math>, שהן שורשי המשוואה הריבועית
+:<math>B_{k-1}w^2 + (B_k - A_{k-1})w - A_k = 0 .</math>
+נסמן אותם <math>r_1,r_2</math>. אם שניהם סופיים, השבר המחזורי מתכנס אם ורק אם
+# השורשים שווים; או
+# המנה המתקרבת ה-<math>(k-1)</math> קרובה יותר ל-<math>r_1</math> מאשר ל-<math>r_2</math>, ואף אחת מ-<math>k</math> המנות המתקרבות הראשונות אינה שווה ל-<math>r_2</math>.
+במקרה השני השבר מתכנס ל-<math>r_1</math>. הסיבה: המנות המתקרבות שמספרן <math>mk+j</math> הן <math>s^m(f_j)</math>, כאשר <math>f_j</math> היא המנה המתקרבת ה-<math>j</math>, ו-<math>r_1</math> היא נקודת השבת המושכת של <math>s</math> בדיוק כשהיא קרובה יותר ל-<math>s(\infty)=A_{k-1}/B_{k-1}</math>.
+
+אם <math>B_{k-1}=0</math>, אז אינסוף מהמכנים <math>B_{nk-1}</math> מתאפסים, והשבר אינו מתכנס לערך סופי. אם <math>r_1</math> ו-<math>r_2</math> במרחק שווה מהמנה המתקרבת ה-<math>(k-1)</math>, או ש-<math>r_1</math> קרובה יותר אבל אחת מ-<math>k</math> המנות המתקרבות הראשונות שווה ל-<math>r_2</math>, השבר מתבדר בתנודות.{{הערה|1=<span dir="ltr">O. Stolz, Vorlesungen über allgemeine Arithmetik, 1886, pp. 299–304; A. Pringsheim, Über die Konvergenz unendlicher Kettenbrüche, Sb. München 30 (1900); O. Perron, Über die Konvergenz periodischer Kettenbrüche, Sb. München 35 (1905).</span>|כיווון=שמאל}}
+
+=== המקרה של מחזור 1 ===
+אם המחזור הוא 1, כלומר <math>x=\cfrac{a}{b+\cfrac{a}{b+\ddots}}</math> עם <math>b\ne0</math>, מקבלים תוצאה חזקה במיוחד. בעזרת טרנספורמציית שקילות רואים ש-<math>x</math> מתכנס אם ורק אם
+:<math>y = 1 + \cfrac{z}{1 + \cfrac{z}{1 + \cfrac{z}{1 + \ddots}}},\qquad z = \frac{a}{b^2},</math>
+מתכנס. מהתוצאה הכללית נובע ש-<math>y</math> מתכנס לכל מספר מרוכב <math>z</math>, '''פרט''' למקרה ש-<math>z</math> ממשי ו-<math>z\lt-\tfrac14</math>. יתרה מזו, <math>y</math> מתכנס לערך
+:<math>y = \frac{1}{2}\left(1 \pm \sqrt{4z + 1}\right)</math>
+בעל הערך המוחלט הגדול יותר. כאשר <math>z</math> ממשי ו-<math>z\lt-\tfrac14</math>, לשתי נקודות השבת של ההעתקה אותו ערך מוחלט, ו-<math>y</math> מתבדר בתנודות.
+
+בטרנספורמציית שקילות נוספת אפשר לקבוע גם מתי
+:<math>x = \cfrac{1}{z + \cfrac{1}{z + \cfrac{1}{z + \ddots}}}</math>
+מתכנס: עבור <math>z\ne0</math> הוא שווה ל-<math>\cfrac{z^{-1}}{1 + \cfrac{z^{-2}}{1 + \cfrac{z^{-2}}{1 + \ddots}}}</math>. מכאן ש-<math>x</math> מתכנס אם ורק אם <math>z^2</math> אינו מספר ממשי בקטע <math>-4\lt z^2\le0</math>; כלומר, אם ורק אם <math>z\ne0</math> ו-<math>z</math> אינו מספר מדומה טהור שהחלק המדומה שלו בין <math>-2</math> ל-<math>2</math> (לא כולל הקצוות).
+
+=== משפט וורפיצקי ===
+נתבונן בשבר המשולב
+:<math>x = \cfrac{1}{1 + \cfrac{a_2}{1 + \cfrac{a_3}{1 + \cfrac{a_4}{1 + \ddots}}}}</math>
+ונניח ש-<math>|a_i|\le\tfrac14</math> לכל <math>i\ge2</math>. אז:
+* השבר מתכנס לערך סופי, ומתכנס במידה שווה אם המונים <math>a_i</math> הם משתנים מרוכבים.{{הערה|1=<span dir="ltr">J. Worpitzky, Untersuchungen über die Entwickelung der monodromen und monogenen Functionen durch Kettenbrüche, Jahresbericht Friedrichs-Gymnasium und Realschule, 1865.</span>|כיווון=שמאל}}
+* הערך של <math>x</math> וכל המנות המתקרבות שלו נמצאים בעיגול שרדיוסו <math>\tfrac23</math> ומרכזו <math>\tfrac43</math>, כלומר בתחום <math>\Omega = \left\{ z: \left|z - \tfrac43\right| \leq \tfrac23 \right\}</math>.{{הערה|name=PW|1=<span dir="ltr">J. F. Paydon, H. S. Wall, The continued fraction as a sequence of linear transformations, Duke Mathematical Journal 9 (1942).</span>|כיווון=שמאל}}
+* הרדיוס <math>\tfrac14</math> הוא הגדול ביותר שעבורו אפשר להבטיח התכנסות בלי יוצא מן הכלל, והתחום <math>\Omega</math> הוא התחום הקטן ביותר שמכיל את כל הערכים האפשריים של <math>x</math>.{{הערה|name=PW}} למשל, עבור <math>a_i=-\tfrac14</math> קבוע מתקבל <math>x=2</math>, על שפת <math>\Omega</math>.
+
+ההוכחה של משפט וורפיצקי משתמשת בנוסחת השבר המשולב של אוילר כדי לבנות טור שקול שמתכנס בהחלט. לכן אפשר להפעיל את [[מבחן M של ויירשטראס]] על גרסה מוכללת: אם
+:<math>f(z) = \cfrac{1}{1 + \cfrac{c_2z}{1 + \cfrac{c_3z}{1 + \ddots}}}</math>
+ויש <math>M\gt0</math> כך ש-<math>|c_i|\le M</math> לכל <math>i</math>, אז המנות המתקרבות <math>f_i(z)</math> מתכנסות במידה שווה בעיגול <math>|z|\lt\tfrac{1}{4M}</math>, ו-<math>f(z)</math> [[פונקציה אנליטית|אנליטית]] בו.
+
+== תנאי שלשינסקי–פרינגסהיים ==
+{{ערך מורחב|משפט שלשינסקי–פרינגסהיים}}
+בסוף המאה ה-19 הראו שלשינסקי ואחריו פרינגסהיים ששבר משולב, שבו ה-<math>a</math>-ים וה-<math>b</math>-ים יכולים להיות מרוכבים, מתכנס לערך סופי אם <math>|b_n|\ge|a_n|+1</math> לכל <math>n\ge1</math>.{{הערה|name=JT|1=<span dir="ltr">W. B. Jones, W. J. Thron, Continued Fractions: Analytic Theory and Applications, Encyclopedia of Mathematics and its Applications 11, Addison-Wesley, 1980.</span>|כיווון=שמאל}}
+
+== משפט ואן ולק ==
+ג'ונס ות'רון מייחסים לאדוארד ואן ולק את התוצאה הבאה.{{הערה|name=JT}} נניח שכל ה-<math>a_i</math> שווים ל-1, ושלכל ה-<math>b_i</math> יש [[מספר מרוכב|ארגומנטים]] שמקיימים
+:<math>- \frac\pi2 + \varepsilon \lt \arg ( b_i) \lt \frac\pi2 - \varepsilon ,\qquad i \geq 1,</math>
+עבור <math>0\lt\varepsilon\lt\tfrac\pi2</math>. כלומר, כל ה-<math>b_i</math> נמצאים בגזרה שקודקודה בראשית, זווית הפתיחה שלה <math>\pi-2\varepsilon</math>, והיא סימטרית סביב החלק החיובי של הציר הממשי. אז המנות המתקרבות <math>f_i</math> סופיות, והארגומנט שלהן מקיים את אותו אי-שוויון. נוסף על כך, סדרת המנות המתקרבות הזוגיות מתכנסת, וכך גם סדרת האי-זוגיות. השבר המשולב עצמו מתכנס אם ורק אם הטור <math>\sum|b_i|</math> מתבדר.
+
+== קוד ==
+התוכנית בודקת מספרית את הטענות שלמעלה: את המקרה של מחזור 1, את השבר <math>K(1/z)</math> עבור <math>z</math> מדומה טהור, את התחום של משפט וורפיצקי, ואת משפט ואן ולק עבור <math>b_i=1/i</math> (הטור מתבדר, והשבר מתכנס) ועבור <math>b_i=1/i^2</math> (הטור מתכנס, והמנות המתקרבות הזוגיות והאי-זוגיות שואפות לגבולות שונים).
+<div dir="ltr"><pre>
+import cmath, random
+from mpmath import mp, mpf, mpc, sqrt
+
+mp.dps = 30
+def tail(a, b, n):
+    """value of a/(b + a/(b + ...)) truncated after n levels (constant a, b)"""
+    t = mpc(0)
+    for _ in range(n):
+        t = a / (b + t)
+    return t
+
+print("y = 1 + K(z/1):")
+for z in (mpf("-0.3"), mpf("-0.25"), mpf("-0.2"), mpc(-1, 0.01), mpc(2, 3)):
+    big = max(((1 + s * sqrt(4 * z + 1)) / 2 for s in (1, -1)), key=abs)
+    print("  z =", mp.nstr(z, 3), " n=2000:", mp.nstr(1 + tail(z, 1, 2000), 7), " n=2001:", mp.nstr(1 + tail(z, 1, 2001), 7),
+          " root of larger modulus:", mp.nstr(big, 7))
+print("x = K(1/z), z = i t:")
+for t in (0.5, 1.9, 2.0, 2.1):
+    print("  t =", t, [mp.nstr(tail(1, mpc(0, t), n), 6) for n in (3000, 3001, 3002)])
+
+random.seed(5)
+worst = 0
+for _ in range(3000):
+    a = [cmath.rect(0.25 * random.random() ** 0.3, random.uniform(0, 2 * cmath.pi)) for _ in range(30)]
+    t = 0j
+    for ai in reversed(a):
+        t = ai / (1 + t)
+    worst = max(worst, abs(1 / (1 + t) - 4 / 3))
+print("Worpitzky: largest |x - 4/3| over 3000 random examples:", round(worst, 4), "(bound 2/3)")
+print("a_i = -1/4: x =", mp.nstr(1 / (1 + tail(mpf(-0.25), 1, 10**5)), 6))
+
+for p in (1, 2):
+    A0, A1, B0, B1 = 1, 0, 0, 1
+    for i in range(1, 200001):
+        b = 1 / i ** p
+        A0, A1, B0, B1 = A1, b * A1 + A0, B1, b * B1 + B0
+        if i >= 199999:
+            print(f"Van Vleck, b_i = 1/i^{p}: convergent {i} = {A1 / B1:.6f}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+y = 1 + K(z/1):
+  z = -0.3  n=2000: (0.04597219 + 0.0j)  n=2001: (-5.525685 + 0.0j)  root of larger modulus: (0.5 + 0.2236068j)
+  z = -0.25  n=2000: (0.5002499 + 0.0j)  n=2001: (0.5002498 + 0.0j)  root of larger modulus: 0.5
+  z = -0.2  n=2000: (0.7236068 + 0.0j)  n=2001: (0.7236068 + 0.0j)  root of larger modulus: 0.7236068
+  z = (-1.0 + 0.01j)  n=2000: (0.5057751 + 0.8660612j)  n=2001: (0.5057868 + 0.8660349j)  root of larger modulus: (0.5057734 + 0.8660446j)
+  z = (2.0 + 3.0j)  n=2000: (2.232051 + 0.8660254j)  n=2001: (2.232051 + 0.8660254j)  root of larger modulus: (2.232051 + 0.8660254j)
+x = K(1/z), z = i t:
+  t = 0.5 ['(0.0 + 2.0326j)', '(0.0 - 0.394851j)', '(0.0 - 9.51029j)']
+  t = 1.9 ['(0.0 - 0.789607j)', '(0.0 - 0.900582j)', '(0.0 - 1.00058j)']
+  t = 2.0 ['(0.0 - 0.999667j)', '(0.0 - 0.999667j)', '(0.0 - 0.999667j)']
+  t = 2.1 ['(0.0 - 0.729844j)', '(0.0 - 0.729844j)', '(0.0 - 0.729844j)']
+Worpitzky: largest |x - 4/3| over 3000 random examples: 0.5816 (bound 2/3)
+a_i = -1/4: x = (1.99998 + 0.0j)
+Van Vleck, b_i = 1/i^1: convergent 199999 = 0.570800
+Van Vleck, b_i = 1/i^1: convergent 200000 = 0.570792
+Van Vleck, b_i = 1/i^2: convergent 199999 = 0.819875
+Van Vleck, b_i = 1/i^2: convergent 200000 = 0.289695
+</pre></div>
+
+== ראו גם ==
+* [[משפט שלשינסקי–פרינגסהיים]]
+* [[פתרון משוואות ריבועיות בעזרת שברים משולבים]]
+* [[שבר משולב מחזורי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
