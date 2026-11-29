@@ -829,7 +829,7 @@ Additive number theory:
 - [x] Fermat primality test
 - [ ] Kochanski multiplication
 - [ ] Modulo
-- [ ] Pisano period
+- [x] Pisano period
 - [ ] Pocklington's algorithm
 - [ ] Polydivisible number
 - [ ] Residue number system
