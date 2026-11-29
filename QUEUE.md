@@ -556,7 +556,7 @@ Additive number theory:
 - [ ] Schwartz–Bruhat function
 - [ ] Seventh power
 - [ ] Signed-digit representation
-- [ ] Sixth power
+- [x] Sixth power
 - [ ] Skew binary number system
 - [ ] Sparse ruler
 - [ ] Stoneham number
@@ -911,7 +911,7 @@ Additive number theory:
 - [ ] Scholz conjecture
 - [ ] Sexy primes
 - [ ] Singmaster's conjecture
-- [ ] Safe and Sophie Germain primes
+- [x] Safe and Sophie Germain primes (קיים: ראשוני ז'רמן)
 - [ ] Tate conjecture
 - [ ] Wagstaff prime
 - [ ] Wall–Sun–Sun prime
