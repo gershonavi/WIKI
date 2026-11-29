@@ -507,7 +507,7 @@ Additive number theory:
 - [ ] Hodge–Arakelov theory
 - [ ] Hodge–Tate module
 - [x] Hundred Fowls Problem
-- [ ] Hurwitz class number
+- [x] Hurwitz class number
 - [x] Hyperharmonic number
 - [ ] Ideal number
 - [ ] Indeterminate system
