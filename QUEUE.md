@@ -791,7 +791,7 @@ Additive number theory:
 - [ ] Spt function
 - [ ] Størmer number
 - [x] Strobogrammatic number
-- [ ] Sublime number
+- [x] Sublime number
 - [ ] Super-Poulet number
 - [x] Superfactorial
 - [ ] Supergolden ratio
