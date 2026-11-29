@@ -698,7 +698,7 @@ Additive number theory:
 - [x] Restricted partial quotients
 - [ ] Śleszyński–Pringsheim theorem
 - [ ] Solving quadratic equations with continued fractions
-- [ ] Stern–Brocot tree
+- [x] Stern–Brocot tree
 - [ ] Discrepancy of hypergraphs
 - [ ] Harmonious set
 - [ ] Van der Corput inequality

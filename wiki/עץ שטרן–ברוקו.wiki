@@ -1,0 +1,197 @@
+ב[[תורת המספרים]], '''עץ שטרן–ברוקו''' (באנגלית: '''Stern–Brocot tree''') הוא [[עץ בינארי]] שלם ואינסופי שקודקודיו נמצאים ב[[פונקציה חד-חד-ערכית|התאמה חד-חד-ערכית]] עם [[מספר רציונלי|המספרים הרציונליים]] החיוביים, וערכיהם מסודרים משמאל לימין כמו ב[[עץ חיפוש|עץ חיפוש בינארי]].
+
+העץ הוצג באופן בלתי תלוי על ידי מוריץ שטרן (1858){{הערה|1=<span dir="ltr">M. A. Stern, Ueber eine zahlentheoretische Funktion, Journal für die reine und angewandte Mathematik 55 (1858), 193–220.</span>|כיווון=שמאל}} ועל ידי אשיל ברוקו (1861).{{הערה|1=<span dir="ltr">A. Brocot, Calcul des rouages par approximation, nouvelle méthode, Revue Chronométrique 3 (1861), 186–194.</span>|כיווון=שמאל}} שטרן היה מתמטיקאי גרמני שעסק בתורת המספרים. ברוקו היה [[שעון|שען]] צרפתי, והשתמש בעץ כדי לתכנן מערכות של גלגלי שיניים שיחס התמסורת שלהן קרוב לערך רצוי. לשם כך חיפש יחס בין מספרים חלקים (מספרים שכל גורמיהם הראשוניים קטנים) הקרוב לערך הזה.
+
+שורש העץ הוא המספר 1. את היחס בין הורה לילדיו אפשר להגדיר בעזרת [[שבר משולב|שברים משולבים]] או בעזרת '''מדיאנטים''' (המדיאנט של <math>\tfrac ab</math> ו-<math>\tfrac cd</math> הוא <math>\tfrac{a+c}{b+d}</math>). המסלול מהשורש למספר <math>q</math> נותן סדרה של [[קירוב דיופנטי|קירובים]] ל-<math>q</math> עם מכנים קטנים יותר משל <math>q</math>. מכיוון שכל רציונלי חיובי מופיע בעץ בדיוק פעם אחת, [[אלגוריתם חיפוש לרוחב|סריקה לרוחב]] של העץ נותנת רשימה של כל הרציונליים החיוביים, הקשורה קשר הדוק לסדרות פארי. תת-העץ השמאלי, שמכיל את הרציונליים בקטע <math>(0,1)</math>, נקרא '''עץ פארי'''.
+
+השורות הראשונות של העץ הן:
+:<math>\tfrac11</math>
+:<math>\tfrac12\quad\tfrac21</math>
+:<math>\tfrac13\quad\tfrac23\quad\tfrac32\quad\tfrac31</math>
+:<math>\tfrac14\quad\tfrac25\quad\tfrac35\quad\tfrac34\quad\tfrac43\quad\tfrac53\quad\tfrac52\quad\tfrac41</math>
+
+== כלל היצירה ==
+לכל קודקוד בעץ אפשר להתאים שלשה של שברים: השבר הסמוך לו מלמטה (הקטן ממנו), השבר בקודקוד עצמו, והשבר הסמוך לו מלמעלה (הגדול ממנו), כפי שהם מופיעים כשמסדרים לפי הגודל את כל השורות עד לשורה שלו. השברים הסמוכים אינם בשורה של הקודקוד אלא בשורה קודמת (או שהם הערכים הקבועים <math>\tfrac01</math> ו-<math>\tfrac10</math>). האיבר האמצעי בשלשה הוא תמיד המדיאנט של שני האחרים. למשל, לשורש מתאימה השלשה <math>\bigl(\tfrac{0}{1}, \tfrac{1}{1}, \tfrac{1}{0}\bigr)</math>, ולילדיו השמאלי והימני מתאימות <math>\bigl(\tfrac{0}{1}, \tfrac{1}{2}, \tfrac{1}{1}\bigr)</math> ו-<math>\bigl(\tfrac{1}{1}, \tfrac{2}{1}, \tfrac{1}{0}\bigr)</math>.
+
+העץ נוצר לפי הכלל הבא: אם לקודקוד מתאימה השלשה <math>\left(\tfrac{a}{b}, \tfrac{c}{d}, \tfrac{e}{f}\right)</math>, אז לילד השמאלי שלו מתאימה השלשה
+:<math>\left(\frac{a}{b}, \frac{a+c}{b+d}, \frac{c}{d}\right)</math>
+ולילד הימני השלשה
+:<math>\left(\frac{c}{d}, \frac{c+e}{d+f}, \frac{e}{f}\right).</math>
+
+== עץ של שברים משולבים ==
+כל מספר רציונלי חיובי <math>q</math> אפשר לכתוב כשבר משולב
+:<math>q = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots+\cfrac1{a_k}}}}= [a_0; a_1, a_2, \ldots, a_k],</math>
+כאשר <math>k</math> ו-<math>a_0</math> שלמים אי-שליליים, ושאר המקדמים שלמים חיוביים. ההצגה אינה יחידה, כי
+:<math>[a_0; a_1, \ldots, a_{k-1}, 1] = [a_0; a_1, \ldots, a_{k-1}+1],</math>
+אבל לכל רציונלי יש הצגה יחידה שבה המקדם האחרון גדול מ-1. אם <math>q\ne1</math>, ההורה של <math>q</math> בעץ הוא
+:<math>[a_0; a_1, a_2, \ldots, a_k-1].</math>
+כלומר, מקטינים ב-1 את המקדם הפנימי ביותר, ואם התקבל 1, מצרפים אותו למקדם הקודם. למשל,
+:<math>\frac{23}{16}=1+\cfrac1{2+\cfrac1{3+\frac12}} = [1;2,3,2],</math>
+ולכן ההורה של <math>\tfrac{23}{16}</math> הוא
+:<math>[1;2,3,1]=[1;2,4]=1+\cfrac1{2+\frac14}=\frac{13}{9}.</math>
+
+בכיוון ההפוך, לכל <math>q = [a_0; a_1, \ldots, a_k] = [a_0; a_1, \ldots, a_k-1,1]</math> יש בדיוק שני ילדים:
+:<math>[a_0; a_1, \ldots, a_k+1]\qquad\text{ו-}\qquad [a_0; a_1, \ldots, a_k-1,2].</math>
+אחד מהם קטן מ-<math>q</math> והוא הילד השמאלי, והשני גדול מ-<math>q</math> והוא הילד הימני. הביטוי הראשון נותן את הילד השמאלי כאשר <math>k</math> אי-זוגי, ואת הימני כאשר <math>k</math> זוגי. למשל, <math>\tfrac{13}{9}=[1;2,4]</math> (כאן <math>k=2</math>), וילדיו הם <math>[1;2,5]=\tfrac{16}{11}</math> (הילד הימני) ו-<math>[1;2,3,2]=\tfrac{23}{16}</math> (הילד השמאלי).
+
+מכל שבר משולב סופי אפשר לעלות שוב ושוב להורה, ולהגיע לשורש <math>[1;]=\tfrac11</math> אחרי מספר סופי של צעדים, בדיוק <math>a_0+a_1+\dots+a_k-1</math>. לכן כל רציונלי חיובי מופיע בעץ בדיוק פעם אחת. נוסף על כך, כל הצאצאים של הילד השמאלי של <math>q</math> קטנים מ-<math>q</math>, וכל הצאצאים של הילד הימני גדולים ממנו. המספרים בעומק <math>d</math> בעץ הם בדיוק המספרים שסכום מקדמי השבר המשולב שלהם הוא <math>d+1</math>.
+
+== מדיאנטים וחיפוש בינארי ==
+עץ שטרן–ברוקו הוא עץ חיפוש בינארי אינסופי ביחס לסדר הרגיל של הרציונליים.{{הערה|1=<span dir="ltr">R. L. Graham, D. E. Knuth, O. Patashnik, Concrete Mathematics, 2nd ed., Addison-Wesley, 1994, pp. 116–118.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">J. Gibbons, D. Lester, R. Bird, Functional pearl: Enumerating the rationals, Journal of Functional Programming 16 (2006), 281–291.</span>|כיווון=שמאל}} קבוצת הרציונליים שיורדים מקודקוד <math>q</math> היא הקטע הפתוח <math>(L_q, H_q)</math>, כאשר <math>L_q</math> הוא האב הקדמון של <math>q</math> שקטן ממנו וקרוב אליו ביותר בעץ (או 0 אם אין כזה), ו-<math>H_q</math> הוא האב הקדמון שגדול ממנו וקרוב אליו ביותר (או <math>+\infty</math> אם אין כזה).
+
+את המסלול מהשורש 1 למספר <math>q</math> אפשר למצוא ב[[חיפוש בינארי]] פשוט בעזרת מדיאנטים. מוסיפים לרציונליים האי-שליליים את הערך <math>\tfrac10</math>, שמייצג <math>+\infty</math> וגדול מכל רציונלי. האלגוריתם:
+* מאתחלים <math>L=\tfrac01</math> ו-<math>H=\tfrac10</math>.
+* חוזרים על הצעדים הבאים עד שמוצאים את <math>q</math>:
+** אם <math>L=\tfrac ab</math> ו-<math>H=\tfrac cd</math>, מחשבים את המדיאנט <math>M=\tfrac{a+c}{b+d}</math>.
+** אם <math>M\lt q</math>, אז <math>q</math> בקטע הפתוח <math>(M,H)</math>: מחליפים את <math>L</math> ב-<math>M</math>.
+** אם <math>M\gt q</math>, אז <math>q</math> בקטע הפתוח <math>(L,M)</math>: מחליפים את <math>H</math> ב-<math>M</math>.
+** אחרת <math>q=M</math>, ועוצרים.
+סדרת המדיאנטים שמתקבלת היא בדיוק סדרת הקודקודים במסלול מהשורש ל-<math>q</math>. כל קטע <math>(L,H)</math> שמופיע בשלב כלשהו הוא הקטע <math>(L_M,H_M)</math> של צאצאי המדיאנט <math>M</math>. ההורה של <math>q</math> הוא המדיאנט האחרון שנמצא לפני <math>q</math>. למשל, המסלול ל-<math>\tfrac{23}{16}</math> הוא
+:<math>\tfrac11,\ \tfrac21,\ \tfrac32,\ \tfrac43,\ \tfrac75,\ \tfrac{10}{7},\ \tfrac{13}{9},\ \tfrac{23}{16},</math>
+שבעה צעדים, כמו <math>1+2+3+2-1=7</math>.
+
+אפשר להשתמש בחיפוש הזה כדי להמיר מספרי [[נקודה צפה]] למספרים רציונליים: עוצרים כשמגיעים לדיוק הרצוי, וכך מקרבים את המספר בכל דיוק שרוצים.{{הערה|1=<span dir="ltr">R. Sedgewick, K. Wayne, Introduction to Programming in Java.</span>|כיווון=שמאל}} אם מספר ממשי <math>x</math> מקורב על ידי רציונלי <math>\tfrac ab</math> שאינו בסדרת המדיאנטים של האלגוריתם, אז בסדרת המדיאנטים יש קירוב טוב יותר ל-<math>x</math> עם מכנה שאינו גדול מ-<math>b</math>. במובן הזה, המדיאנטים הם הקירובים הרציונליים הטובים ביותר ל-<math>x</math>.
+
+אפשר גם להגדיר את העץ ישירות בעזרת מדיאנטים: הילד השמאלי של <math>q</math> הוא המדיאנט של <math>q</math> עם האב הקדמון הקטן ממנו הקרוב ביותר, והילד הימני הוא המדיאנט של <math>q</math> עם האב הקדמון הגדול ממנו הקרוב ביותר. כאן יש לכתוב את <math>q</math> ואת האב הקדמון בשברים מצומצמים, ואם אין אב קדמון קטן או גדול משתמשים ב-<math>\tfrac01</math> או ב-<math>\tfrac10</math>. למשל, המסלול ל-<math>\tfrac75</math> הוא <math>\tfrac11,\tfrac21,\tfrac32,\tfrac43,\tfrac75</math>. האב הקדמון הקטן הקרוב ביותר הוא <math>\tfrac43</math>, ולכן הילד השמאלי הוא <math>\tfrac{4+7}{3+5}=\tfrac{11}{8}</math>. האב הקדמון הגדול הקרוב ביותר הוא <math>\tfrac32</math>, ולכן הילד הימני הוא <math>\tfrac{7+3}{5+2}=\tfrac{10}{7}</math>.
+
+== הקשר לסדרות פארי ==
+סדרת פארי מסדר <math>n</math> היא הסדרה הממוינת של השברים בקטע הסגור <math>[0,1]</math> שהמכנה שלהם לכל היותר <math>n</math>. כמו בחיפוש הבינארי, אפשר לבנות סדרות פארי בעזרת מדיאנטים: סדרת פארי מסדר <math>n+1</math> מתקבלת מסדרת פארי מסדר <math>n</math> כשמחשבים את המדיאנט של כל שני איברים סמוכים, שומרים רק את המדיאנטים שהמכנה שלהם בדיוק <math>n+1</math>, ומכניסים אותם בין שני האיברים שמהם חושבו.
+
+תהליך דומה של הכנסת מדיאנטים, שמתחיל מזוג הקצוות <math>\bigl[ \tfrac{0}{1}, \tfrac{1}{0} \bigr]</math>, בונה את קודקודי העץ שורה אחר שורה. '''סדרת שטרן–ברוקו''' מסדר 0 היא <math>\bigl[ \tfrac{0}{1}, \tfrac{1}{0} \bigr]</math>, וסדרת שטרן–ברוקו מסדר <math>i</math> מתקבלת מזו שמסדר <math>i-1</math> כשמכניסים מדיאנט בין כל שני איברים סמוכים. היא מורכבת מכל הערכים ב-<math>i</math> השורות הראשונות של העץ, יחד עם ערכי הקצה <math>\tfrac01</math> ו-<math>\tfrac10</math>, בסדר עולה.
+
+לכן סדרות שטרן–ברוקו שונות מסדרות פארי בשני דברים: בסופו של דבר הן מכילות את כל הרציונליים החיוביים, ולא רק את אלה שבקטע <math>[0,1]</math>; ובכל שלב נכנסים כל המדיאנטים, ולא רק אלה שהמכנה שלהם שווה ל-<math>n</math>. את סדרת פארי מסדר <math>n</math> אפשר לקבל מסריקה תוכית (in-order) של תת-העץ השמאלי, עם נסיגה בכל פעם שמגיעים למספר שהמכנה שלו גדול מ-<math>n</math>.
+
+== תכונות נוספות ==
+אם <math>\tfrac{p_1}{q_1}, \dots, \tfrac{p_n}{q_n}</math> הם כל הרציונליים באותו עומק בעץ, אז
+:<math>\sum_{k=1}^n \frac{1}{p_kq_k} = 1.</math>
+למשל, בשורה השלישית: <math>\tfrac13+\tfrac16+\tfrac16+\tfrac13=1</math>.
+
+אם <math>\tfrac{p}{q} \lt \tfrac{p'}{q'}</math> הם שני שברים סמוכים ברמה מסוימת או מעליה (כלומר, כל שבר שביניהם נמצא ברמה נמוכה יותר בעץ), אז
+:<math>p'q - pq' = 1.</math>
+את התכונה הזו מייחס בוגומולני לפייר לאמות, תאורטיקן מוזיקה קנדי.
+
+נוסף על ההגדרות בעזרת שברים משולבים ומדיאנטים, אפשר להגדיר את העץ גם כ'''עץ קרטזי''' של הרציונליים, שבו העדיפות נקבעת לפי המכנה. כלומר, זה עץ החיפוש הבינארי היחיד של הרציונליים שבו להורה של כל קודקוד <math>q</math> יש מכנה קטן משל <math>q</math> (ואם <math>q</math> וההורה שלו שלמים, ההורה קטן מ-<math>q</math>). מתורת העצים הקרטזיים נובע שהאב הקדמון המשותף הנמוך ביותר של שני מספרים <math>q</math> ו-<math>r</math> בעץ הוא המספר הרציונלי בקטע הסגור <math>[q,r]</math> שהמכנה שלו הקטן ביותר.
+
+אם מתמירים את הקודקודים בכל רמה של העץ בתמורת היפוך הביטים, מתקבל עץ אחר, '''עץ קלקין–וילף''', שבו ילדיו של <math>\tfrac ab</math> הם <math>\tfrac{a}{a+b}</math> ו-<math>\tfrac{a+b}{b}</math>. כמו עץ שטרן–ברוקו, גם עץ קלקין–וילף מכיל כל רציונלי חיובי בדיוק פעם אחת, אבל הוא אינו עץ חיפוש בינארי.
+
+== קוד ==
+התוכנית בונה את 12 השורות הראשונות של העץ בהכנסת מדיאנטים, ובודקת את התכונות שתוארו בערך: שכל רציונלי מופיע פעם אחת, שהעומק שווה לסכום מקדמי השבר המשולב פחות 1, את זהות <math>\sum 1/(pq)=1</math>, את תכונת הדטרמיננטה, את כלל הילדים, את האב הקדמון המשותף, את הקשר לעץ קלקין–וילף ואת בניית סדרת פארי.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import gcd
+import random
+
+def levels(depth):
+    """rows of the Stern-Brocot tree, built by mediant insertion between 0/1 and 1/0"""
+    seq, rows = [(0, 1), (1, 0)], []
+    for _ in range(depth):
+        new, row = [seq[0]], []
+        for (a, b), (c, d) in zip(seq, seq[1:]):
+            m = (a + c, b + d)
+            new += [m, (c, d)]
+            row.append(m)
+        seq, rows = new, rows + [row]
+    return rows
+
+def cf(p, q):
+    out = []
+    while q:
+        out.append(p // q)
+        p, q = q, p % q
+    return out
+
+def value(c):
+    x = F(c[-1])
+    for a in reversed(c[:-1]):
+        x = a + 1 / x
+    return x
+
+def path(p, q):
+    """binary search by mediants: nodes from the root 1/1 to p/q"""
+    L, H, out = (0, 1), (1, 0), []
+    while True:
+        M = (L[0] + H[0], L[1] + H[1])
+        out.append(M)
+        if M == (p, q):
+            return out
+        L, H = (M, H) if M[0] * q < p * M[1] else (L, M)
+
+rows = levels(12)
+nodes = [x for r in rows for x in r]
+S = set(nodes)
+print("rows 1-4:", [" ".join(f"{a}/{b}" for a, b in r) for r in rows[:4]])
+print("reduced, no repeats:", all(gcd(a, b) == 1 for a, b in nodes) and len(nodes) == len(S))
+print("every p/q with p+q<=13 present:",
+      all((p, q) in S for p in range(1, 13) for q in range(1, 13) if p + q <= 13 and gcd(p, q) == 1))
+print("depth = sum(cf)-1:", all(sum(cf(a, b)) - 1 == d for d, r in enumerate(rows) for a, b in r))
+print("sum 1/(pq) per row:", {sum(F(1, a * b) for a, b in r) for r in rows})
+dets = set()
+for i in range(12):
+    s = sorted((x for r in rows[:i + 1] for x in r), key=lambda t: F(*t))
+    dets |= {c * b - a * d for (a, b), (c, d) in zip(s, s[1:])}
+print("p'q - pq' for neighbours:", dets)
+
+# children rule: [..,a_k+1] is the left child iff k is odd
+ok = True
+for d, r in enumerate(rows[:-1]):
+    for i, (a, b) in enumerate(r):
+        c = cf(a, b); k = len(c) - 1
+        ch1 = value(c[:-1] + [c[-1] + 1])
+        ch2 = value(c[:-1] + [c[-1] - 1, 2])
+        left, right = F(*rows[d + 1][2 * i]), F(*rows[d + 1][2 * i + 1])
+        ok &= (ch1, ch2) == ((left, right) if k % 2 else (right, left))
+print("children rule:", ok)
+print("path to 23/16:", " ".join("%d/%d" % m for m in path(23, 16)))
+
+random.seed(1)
+ok = True
+for _ in range(200):
+    (a, b), (c, d) = random.sample(nodes[:2000], 2)
+    lca = [x for x, y in zip(path(a, b), path(c, d)) if x == y][-1]
+    lo, hi = sorted([F(a, b), F(c, d)])
+    q = 1
+    while not any(lo <= F(p, q) <= hi for p in range(int(lo * q), int(hi * q) + 2)):
+        q += 1
+    best = min(F(p, q) for p in range(int(lo * q), int(hi * q) + 2) if lo <= F(p, q) <= hi)
+    ok &= F(*lca) == best
+print("LCA has the smallest denominator in [q, r]:", ok)
+
+cw, row = [], [(1, 1)]
+for _ in range(10):
+    cw.append(row)
+    row = [x for a, b in row for x in ((a, a + b), (a + b, b))]
+rev = lambda i, n: int(format(i, f"0{n}b")[::-1], 2) if n else 0
+print("Calkin-Wilf = bit-reversed rows:", all([rows[d][rev(i, d)] for i in range(2 ** d)] == cw[d] for d in range(10)))
+
+def farey(n, L=(0, 1), H=(1, 1)):
+    M = (L[0] + H[0], L[1] + H[1])
+    return [] if M[1] > n else farey(n, L, M) + [M] + farey(n, M, H)
+f7 = [(0, 1)] + farey(7) + [(1, 1)]
+print("Farey order 7 from the tree:", [F(*t) for t in f7] == sorted({F(p, q) for q in range(1, 8) for p in range(q + 1)}),
+      len(f7), "terms")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+rows 1-4: ['1/1', '1/2 2/1', '1/3 2/3 3/2 3/1', '1/4 2/5 3/5 3/4 4/3 5/3 5/2 4/1']
+reduced, no repeats: True
+every p/q with p+q<=13 present: True
+depth = sum(cf)-1: True
+sum 1/(pq) per row: {Fraction(1, 1)}
+p'q - pq' for neighbours: {1}
+children rule: True
+path to 23/16: 1/1 2/1 3/2 4/3 7/5 10/7 13/9 23/16
+LCA has the smallest denominator in [q, r]: True
+Calkin-Wilf = bit-reversed rows: True
+Farey order 7 from the tree: True 19 terms
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית סימן השאלה של מינקובסקי]], שהגדרתה על הרציונליים קשורה לעץ שטרן–ברוקו
+* [[שבר משולב]]
+* [[הקבוע של חינצ'ין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
+[[קטגוריה:קומבינטוריקה]]
