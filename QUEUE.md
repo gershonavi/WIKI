@@ -1045,7 +1045,7 @@ Additive number theory:
 - [ ] Digit-reassembly number
 - [ ] Dihedral prime
 - [ ] Emirp
-- [ ] Extravagant number
+- [x] Extravagant number
 - [x] Frugal number
 - [ ] Kempner series
 - [ ] Maris–McGwire–Sosa pair
