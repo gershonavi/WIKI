@@ -1,0 +1,135 @@
+ב[[קומבינטוריקה אריתמטית|קומבינטוריקה אדיטיבית]], '''משפט פריימן''' (באנגלית: '''Freiman's theorem''') הוא תוצאה מרכזית שמתארת את המבנה המקורב של קבוצות שקבוצת הסכומים שלהן קטנה. בקירוב, הוא קובע שאם <math>|A+A|/|A|</math> קטן, אז <math>A</math> מוכלת בסדרה חשבונית מוכללת קטנה.
+
+== ניסוח ==
+'''סדרה חשבונית מוכללת''' ממימד <math>d</math> היא קבוצה מהצורה
+:<math>P=\{x_0+k_1x_1+\cdots+k_dx_d:\ 0\le k_i\lt L_i\}.</math>
+היא נקראת '''נאותה''' אם כל <math>L_1\cdots L_d</math> הצירופים נותנים מספרים שונים, כלומר <math>|P|=L_1\cdots L_d</math>. למשל, <math>\{0,1,2\}+\{0,100,200,300\}</math> היא סדרה חשבונית מוכללת נאותה ממימד 2 עם 12 איברים.
+
+'''משפט.''' אם <math>A</math> תת-קבוצה סופית של <math>\mathbb{Z}</math> עם <math>|A+A|\le K|A|</math>, אז <math>A</math> מוכלת בסדרה חשבונית מוכללת ממימד לכל היותר <math>d(K)</math> ובגודל לכל היותר <math>f(K)|A|</math>, כאשר <math>d(K)</math> ו-<math>f(K)</math> קבועים שתלויים רק ב-<math>K</math>.
+
+== דוגמאות ==
+לכל קבוצה סופית <math>A</math> של שלמים מתקיים
+:<math>|A + A| \ge 2|A|-1,</math>
+עם שוויון בדיוק כאשר <math>A</math> היא [[סדרה חשבונית]]. אכן, אם <math>a_1\lt\cdots\lt a_m</math>, אז <math>a_1+a_1\lt a_1+a_2\lt a_2+a_2\lt a_2+a_3\lt\cdots\lt a_m+a_m</math> הם <math>2m-1</math> סכומים שונים.
+
+באופן כללי יותר, נניח ש-<math>A</math> מוכלת בסדרה חשבונית מוכללת נאותה סופית <math>P</math> ממימד <math>d</math>, כך ש-<math>|P| \le C|A|</math> עבור <math>C \ge 1</math> ממשי. אז <math>|P+P| \le 2^d |P|</math> (כי בכל קואורדינטה הטווח רק מוכפל), ולכן
+:<math>|A+A| \le |P+P| \le 2^d |P| \le C2^d|A|.</math>
+משפט פריימן הוא ההפך: הוא אומר שזו, למעשה, הדרך היחידה לקבל קבוצת סכומים קטנה.
+
+== היסטוריה ==
+התוצאה היא של גרגורי פריימן (1964, 1966).{{הערה|1=<span dir="ltr">G. A. Freiman, Addition of finite sets, Soviet Mathematics. Doklady 5 (1964), 1366–1370; G. A. Freiman, Foundations of a Structural Theory of Set Addition (in Russian), Kazan, 1966; M. B. Nathanson, Additive Number Theory: Inverse Problems and Geometry of Sumsets, GTM 165, Springer, 1996, p. 252.</span>|כיווון=שמאל}} רוב העניין בו והשימושים שלו נבעו מהוכחה חדשה של אימרה רוזשה (1992, 1994).{{הערה|1=<span dir="ltr">I. Z. Ruzsa, Arithmetical progressions and the number of sums, Periodica Mathematica Hungarica 25 (1992), 105–111; I. Z. Ruzsa, Generalized arithmetical progressions and sumsets, Acta Mathematica Hungarica 65 (1994), 379–388.</span>|כיווון=שמאל}} מיי-צ'ו צ'אנג הוכיחה ב-2002 חסמים פולינומיים חדשים לגודל הסדרות החשבוניות שמופיעות במשפט,{{הערה|1=<span dir="ltr">M.-C. Chang, A polynomial bound in Freiman's theorem, Duke Mathematical Journal 113 (2002), 399–419.</span>|כיווון=שמאל}} והחסמים הטובים ביותר כיום הם של טום סנדרס.{{הערה|1=<span dir="ltr">T. Sanders, The structure theory of set addition revisited, Bulletin of the American Mathematical Society 50 (2013), 93–127.</span>|כיווון=שמאל}}
+
+== כלים בהוכחה ==
+ההוכחה שמובאת כאן מבוססת על רשימות ההרצאה של יופיי ז'או.{{הערה|1=<span dir="ltr">Y. Zhao, Graph Theory and Additive Combinatorics, lecture notes, MIT, 2017.</span>|כיווון=שמאל}}
+
+=== אי-שוויון פלונקה–רוזשה ===
+אם <math>|A+A|\le K|A|</math>, אז לכל <math>m,n\ge 0</math> מתקיים <math>|mA-nA|\le K^{m+n}|A|</math>, כאשר <math>mA-nA</math> היא קבוצת כל הביטויים <math>a_1+\cdots+a_m-a'_1-\cdots-a'_n</math>.
+
+=== למת הכיסוי של רוזשה ===
+:תהיינה <math>A</math> ו-<math>S</math> תת-קבוצות סופיות של [[חבורה אבלית]], <math>S</math> לא ריקה, ויהי <math>K</math> מספר ממשי חיובי. אם <math>|A+S| \le K|S|</math>, אז יש תת-קבוצה <math>T\subseteq A</math> עם לכל היותר <math>K</math> איברים כך ש-<math>A \subseteq T+S-S</math>.
+הלמה חוסמת כמה עותקים מוזזים של <math>S-S</math> צריך כדי לכסות את <math>A</math>, ומכאן שמה. ההוכחה היא למעשה [[אלגוריתם חמדן]]:
+
+'''הוכחה.''' תהי <math>T</math> תת-קבוצה מקסימלית של <math>A</math> כך שהקבוצות <math>t+S</math>, עבור <math>t\in T</math>, זרות זו לזו.{{הערה|1=בערך האנגלי נכתב כאן "עבור <math>A</math>" במקום "עבור <math>t\in T</math>".}} אז <math>|T+S|=|T| \cdot |S|</math>, וגם <math>|T+S| \le |A+S| \le K|S|</math>, ולכן <math>|T| \le K</math>. בנוסף, לכל <math>a \in A</math> יש <math>t \in T</math> כך ש-<math>t+S</math> נחתכת עם <math>a+S</math>, שאם לא כן הוספת <math>a</math> ל-<math>T</math> הייתה סותרת את המקסימליות של <math>T</math>. לכן <math>a \in T+S-S</math>, ומכאן <math>A \subseteq T+S-S</math>.
+
+=== הומומורפיזמים של פריימן ולמת המידול של רוזשה ===
+יהי <math>s \ge 2</math> שלם, ויהיו <math>\Gamma,\Gamma'</math> חבורות אבליות, <math>A \subseteq \Gamma</math> ו-<math>B \subseteq \Gamma'</math>. העתקה <math>\varphi \colon A \to B</math> היא '''<math>s</math>-הומומורפיזם של פריימן''' אם
+:<math>\varphi(a_1) + \cdots + \varphi(a_s) = \varphi(a_1') + \cdots + \varphi(a_s')</math>
+בכל פעם ש-<math>a_1 + \cdots + a_s = a_1' + \cdots + a_s'</math>, עבור <math>a_1, \ldots, a_s, a_1', \ldots, a_s' \in A</math>. אם בנוסף <math>\varphi</math> חד-חד-ערכית ועל, וגם <math>\varphi^{-1}</math> היא <math>s</math>-הומומורפיזם של פריימן, אז <math>\varphi</math> היא '''<math>s</math>-איזומורפיזם של פריימן'''. כל <math>s</math>-הומומורפיזם של פריימן הוא גם <math>t</math>-הומומורפיזם לכל <math>2\le t \le s</math>.
+
+'''למת המידול של רוזשה''':
+:תהי <math>A</math> קבוצה סופית של שלמים, יהי <math>s \ge 2</math> שלם, ויהי <math>N\ge |sA-sA|</math> שלם. אז יש תת-קבוצה <math>A'\subseteq A</math> עם לפחות <math>|A|/s</math> איברים, שהיא <math>s</math>-איזומורפית לפי פריימן לתת-קבוצה של <math>\mathbb{Z}/N\mathbb{Z}</math>.
+
+'''רעיון ההוכחה.''' בוחרים ראשוני <math>q</math> גדול מספיק כך שהרדוקציה מודולו <math>q</math> היא <math>s</math>-איזומורפיזם של פריימן מ-<math>A</math> לתמונתה. כופלים בגורם <math>\lambda\ne 0</math> מודולו <math>q</math> (גם זה <math>s</math>-איזומורפיזם), מרימים כל שארית לנציג שלה ב-<math>\{1,\dots,q\}</math>, ובוחרים תת-קבוצה של לפחות <math>1/s</math> מהאיברים שבה ההרמה היא <math>s</math>-איזומורפיזם (למשל, האיברים שנופלים בקטע אחד מתוך <math>s</math> קטעים שווים). לבסוף, יש בחירה של <math>\lambda</math> כך שהרדוקציה מודולו <math>N</math> על התמונה היא <math>s</math>-איזומורפיזם.
+
+=== קבוצות בוהר והלמה של בוגוליובוב ===
+אף שמשפט פריימן עוסק בקבוצות של שלמים, למת המידול מאפשרת לעבור לתת-קבוצות של [[חבורה ציקלית|חבורות ציקליות]] סופיות. לכן נוח לעבוד תחילה בשדה סופי, ואחר כך להכליל לשלמים. בוגוליובוב הוכיח:
+:תהי <math>A \subseteq \mathbb{F}_2^n</math> ו-<math>\alpha= |A|/2^n</math>. אז <math>4A</math> מכילה תת-מרחב של <math>\mathbb{F}_2^n</math> ממימד לפחות <math>n-\alpha^{-2}</math>.
+
+כדי להכליל את הלמה לחבורות ציקליות כלשהן צריך מושג מקביל ל"תת-מרחב": '''קבוצת בוהר'''. תהי <math>R\subseteq\mathbb{Z}/N\mathbb{Z}</math>, כאשר <math>N</math> ראשוני. קבוצת בוהר ממימד <math>|R|</math> ורוחב <math>\varepsilon</math> היא
+:<math>\operatorname{Bohr}(R, \varepsilon) = \{ x \in \mathbb{Z}/N\mathbb{Z} : \|rx/N\| \le \varepsilon\ \ \forall r \in R \},</math>
+כאשר <math>\|rx/N\|</math> הוא המרחק מ-<math>rx/N</math> לשלם הקרוב ביותר. ההכללה של הלמה של בוגוליובוב:
+:תהי <math>A \subseteq \mathbb{Z}/N\mathbb{Z}</math> ו-<math>\alpha = |A|/N</math>. אז <math>2A-2A</math> מכילה קבוצת בוהר ממימד לכל היותר <math>\alpha^{-2}</math> ורוחב <math>1/4</math>.
+כאן המימד של קבוצת בוהר מקביל לקו-מימד של תת-מרחב ב-<math>\mathbb{F}_2^n</math>. ההוכחה משתמשת בשיטות של [[טור פורייה|אנליזת פורייה]]. הטענה הבאה מקשרת בין קבוצות בוהר לסדרות חשבוניות מוכללות:
+:תהי <math>X</math> קבוצת בוהר ב-<math>\mathbb{Z}/N\mathbb{Z}</math> ממימד <math>d</math> ורוחב <math>\varepsilon</math>. אז <math>X</math> מכילה סדרה חשבונית מוכללת נאותה ממימד לכל היותר <math>d</math> ובגודל לפחות <math>(\varepsilon/d)^dN</math>.
+ההוכחה של הטענה הזו משתמשת ב[[משפט מינקובסקי]] מגאומטריה של מספרים.
+
+== ההוכחה ==
+# לפי אי-שוויון פלונקה–רוזשה, <math>|8A-8A|\le K^{16}|A|</math>.
+# לפי [[השערת ברטראן|הפוסטולט של ברטראן]], יש ראשוני <math>N</math> עם <math>|8A-8A|\le N\le 2K^{16}|A|</math>.
+# לפי למת המידול של רוזשה, יש <math>A'\subseteq A</math> עם לפחות <math>|A|/8</math> איברים, שהיא 8-איזומורפית לפי פריימן לקבוצה <math>B\subseteq \mathbb{Z}/N\mathbb{Z}</math>. הצפיפות של <math>B</math> היא <math>\alpha\ge\tfrac{|A|/8}{2K^{16}|A|}=\tfrac{1}{16K^{16}}</math>.
+# לפי ההכללה של הלמה של בוגוליובוב, <math>2B-2B</math> מכילה סדרה חשבונית מוכללת נאותה ממימד <math>d\le\alpha^{-2}\le 256K^{32}</math> ובגודל לפחות <math>(1/(4d))^dN</math>. מכיוון ש-<math>A'</math> ו-<math>B</math> הן 8-איזומורפיות, <math>2A'-2A'</math> ו-<math>2B-2B</math> הן 2-איזומורפיות, ולכן התמונה של הסדרה הזו היא סדרה חשבונית מוכללת נאותה <math>P\subseteq 2A'-2A'\subseteq 2A-2A</math>.
+# מכיוון ש-<math>P\subseteq 2A-2A</math>, מתקיים <math>P+A\subseteq 3A-2A</math>, ולכן
+#: <math>|P+A|\le |3A-2A|\le |8A-8A|\le N\le (4d)^d|P|.</math>
+# לפי למת הכיסוי של רוזשה, <math>A\subseteq X+P-P</math> עבור <math>X\subseteq A</math> עם לכל היותר <math>(4d)^d</math> איברים. הקבוצה <math>X+P-P</math> מוכלת בסדרה חשבונית מוכללת ממימד <math>|X|+d</math> ובגודל לכל היותר <math>2^{|X|}2^{d}|P|\le 2^{|X|+d}|2A-2A|\le 2^{|X|+d}K^4|A|</math>, וזה מסיים את ההוכחה.
+
+== הכללות ==
+בן גרין ואימרה רוזשה הכלילו את משפט פריימן לחבורות אבליות כלשהן. הם השתמשו במושג מקביל לסדרות חשבוניות מוכללות, שנקרא '''סדרת קוסטים''': קבוצה מהצורה <math>P+H</math>, כאשר <math>P</math> סדרה חשבונית מוכללת נאותה ו-<math>H</math> תת-חבורה של <math>G</math>. המימד שלה הוא המימד של <math>P</math>, וגודלה הוא מספר האיברים בקבוצה כולה. הם הוכיחו:{{הערה|1=<span dir="ltr">I. Z. Ruzsa, B. Green, Freiman's theorem in an arbitrary abelian group, Journal of the London Mathematical Society 75 (2007), 163–175.</span>|כיווון=שמאל}}
+:תהי <math>A</math> קבוצה סופית בחבורה אבלית <math>G</math> עם <math>|A+A| \le K|A|</math>. אז <math>A</math> מוכלת בסדרת קוסטים ממימד לכל היותר <math>d(K)</math> ובגודל לכל היותר <math>f(K)|A|</math>, כאשר <math>d(K)</math> ו-<math>f(K)</math> אינם תלויים ב-<math>G</math>.
+גרין ורוזשה נתנו את החסמים <math>d(K)=CK^4\log (K+2)</math> ו-<math>f(K)=e^{CK^4\log^2(K+2)}</math> עבור קבוע מוחלט <math>C</math>.
+
+[[טרנס טאו]] הכליל ב-2010 את משפט פריימן ל[[חבורה פתירה|חבורות פתירות]] בעלות אורך נגזר חסום.{{הערה|1=<span dir="ltr">T. Tao, Freiman's theorem for solvable groups, Contributions to Discrete Mathematics 5 (2010), 137–184.</span>|כיווון=שמאל}} הרחבה של משפט פריימן לחבורה לא אבלית כלשהי עדיין פתוחה. תוצאות עבור <math>K\lt 2</math>, כשלקבוצה יש הכפלה קטנה מאוד, נקראות משפטים מסוג קנזר.
+
+=== השערת פריימן–רוזשה הפולינומית ===
+השערת פריימן–רוזשה הפולינומית היא הכללה שפורסמה במאמר של אימרה רוזשה, אבל הוא ייחס אותה לקטלין מרטון. לפיה, אם לתת-קבוצה <math>A</math> של חבורה <math>G</math> (חזקה של חבורה ציקלית) יש קבוע הכפלה <math>|A+A|\le K|A|</math>, אז אפשר לכסות אותה במספר חסום, <math>K^{C}</math>, של קוסטים של תת-חבורה <math>H\subseteq G</math> עם <math>|H|\le |A|</math>. ב-2012 נתן טום סנדרס חסם כמעט פולינומי להשערה עבור חבורות אבליות. ב-2023 פרסמו [[טימותי גוורס]], [[בן גרין]], פרדי מאנרס וטרנס טאו הוכחה עבור <math>G=\mathbb{F}_2^n</math> כמאמר טרום-פרסום.{{הערה|1=<span dir="ltr">W. T. Gowers, B. Green, F. Manners, T. Tao, On a conjecture of Marton, arXiv:2311.05762 (2023).</span>|כיווון=שמאל}} ההוכחה פורמלזה במלואה בשפת ההוכחות הפורמלית Lean 4, בפרויקט שיתופי שנחשב לאבן דרך בפורמליזציה של מתמטיקה עכשווית.
+
+== בדיקה בחישוב ==
+התוכנית הבאה בודקת בחיפוש ממצה, עבור תת-קבוצות קטנות של <math>\{0,\dots,11\}</math>, ש-<math>|A+A|\ge 2|A|-1</math> עם שוויון רק בסדרות חשבוניות; מחשבת את <math>|P+P|</math> עבור סדרה חשבונית מוכללת; ומריצה את האלגוריתם החמדן של למת הכיסוי של רוזשה.
+<div dir="ltr"><pre>
+from itertools import combinations
+import random
+
+def sumset(A, B=None):
+    B = A if B is None else B
+    return {a + b for a in A for b in B}
+
+def is_ap(A):
+    A = sorted(A)
+    return len({b - a for a, b in zip(A, A[1:])}) <= 1
+
+ok = True
+for m in range(1, 7):
+    for A in combinations(range(12), m):
+        s = len(sumset(A))
+        ok &= s >= 2 * m - 1 and ((s == 2 * m - 1) == is_ap(A))
+print(ok)
+
+P = {x + 100 * y for x in range(3) for y in range(4)}     # proper GAP, d = 2
+print(len(P), len(sumset(P)), 2 ** 2 * len(P))
+
+def ruzsa_cover(A, S):
+    T, used = [], set()
+    for a in A:                       # greedy: keep a if a + S is disjoint
+        aS = {a + s for s in S}
+        if not aS & used:
+            T.append(a)
+            used |= aS
+    return T
+
+random.seed(2)
+A = random.sample(range(0, 400, 3), 40) + random.sample(range(1, 400, 3), 20)
+S = list(range(0, 30, 3))
+K = len(sumset(A, S)) / len(S)
+T = ruzsa_cover(A, S)
+diff = {s - t for s in S for t in S}
+covered = all(any(a - t in diff for t in T) for a in A)
+print(round(K, 2), len(T), len(T) <= K, covered)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+True
+12 35 48
+23.3 17 True True
+</pre></div>
+
+== ראו גם ==
+* [[משפט ארדש–סמרדי]]
+* [[קומבינטוריקה אריתמטית]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">G. A. Freiman, Structure theory of set addition, Astérisque 258 (1999), 1–33.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האדיטיבית]]

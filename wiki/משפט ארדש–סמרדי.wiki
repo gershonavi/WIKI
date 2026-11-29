@@ -1,0 +1,142 @@
+ב[[קומבינטוריקה אריתמטית]], '''משפט ארדש–סמרדי''' (באנגלית: '''Erdős–Szemerédi theorem''') קובע שלכל [[קבוצה סופית]] <math>A</math> של [[מספר שלם|מספרים שלמים]], לפחות אחת מהקבוצות <math>A+A</math> ו-<math>A\cdot A</math> (קבוצת הסכומים של זוגות וקבוצת המכפלות של זוגות) גדולה באופן משמעותי. ליתר דיוק, קיימים קבועים חיוביים <math>c</math> ו-<math>\varepsilon</math> כך שלכל קבוצה לא ריקה <math>A\subset\mathbb{N}</math>
+:<math>\max( |A+A|, |A \cdot A| ) \ge c |A|^{1+\varepsilon}.</math>
+את המשפט הוכיחו [[פאול ארדש]] ואנדרה סמרדי ב-1983.{{הערה|name=ES|1=<span dir="ltr">P. Erdős, E. Szemerédi, On sums and products of integers, in: Studies in Pure Mathematics. To the memory of Paul Turán, Birkhäuser, Basel, 1983, pp. 213–218.</span>|כיווון=שמאל}} הסימון <math>|A|</math> מציין את מספר האיברים בקבוצה <math>A</math>.
+
+קבוצת הסכומים היא <math>A+A=\{a+b:a,b\in A\}</math>, וקבוצת המכפלות היא <math>A\cdot A=\{a\cdot b:a,b\in A\}</math>, שנכתבת גם <math>AA</math>.
+
+המשפט הוא גרסה של העיקרון ש"מבנה חיבורי ומבנה כפלי אינם יכולים להתקיים יחד". אפשר לראות בו גם טענה שבישר הממשי אין קבוצה שדומה לתת-חוג סופי או לתת-שדה סופי. זו הדוגמה הראשונה למה שנקרא היום '''תופעת הסכום-מכפלה''', שידוע היום שהיא מתקיימת בחוגים ובשדות רבים, כולל [[שדה סופי|שדות סופיים]].{{הערה|1=<span dir="ltr">T. Tao, The sum-product phenomenon in arbitrary rings, Contributions to Discrete Mathematics 4 (2009), 59–82.</span>|כיווון=שמאל}}
+
+== השערת הסכום-מכפלה ==
+השערת הסכום-מכפלה אומרת, באופן לא פורמלי, שאחת מהקבוצות <math>A+A</math> או <math>A\cdot A</math> חייבת להיות גדולה כמעט ככל האפשר. ארדש שיער אותה במקור ב-1974, עבור קבוצות של מספרים שלמים, ממשיים או מרוכבים. ליתר דיוק, ההשערה היא שלכל <math>A\subset\mathbb{C}</math>
+:<math>\max(|A+A|,|A \cdot A|) \ge |A|^{2-o(1)},</math>
+כאשר <math>o(1)</math> מתייחס ל-<math>|A|\to\infty</math>.
+
+=== הפרכה מעל הממשיים ===
+לפי מאמר טרום-פרסום מ-2026 של בלום, סוין, שילדקראוט וז'לזוב, ההשערה אינה נכונה מעל הממשיים (ולכן גם מעל המרוכבים). הם בנו קבוצות גדולות כרצוננו <math>A\subset\mathbb{R}</math> של שלמים אלגבריים, בשדות מספרים ממעלה פרופורציונלית ל-<math>\log|A|</math>, כך ש-
+:<math>\max(|A+A|,|A \cdot A|) \le |A|^{2-c}</math>
+עבור קבוע מוחלט <math>c\gt 0</math>.{{הערה|1=<span dir="ltr">T. F. Bloom, W. Sawin, C. Schildkraut, D. Zhelezov, The sum-product conjecture is false for real numbers, arXiv:2605.28781 (2026).</span>|כיווון=שמאל}} באותו מאמר מופרכת גם השערת "סכומים ומכפלות רבים", ומתקבלות בניות דומות מעל מספרים <math>p</math>-אדיים, שדות סופיים ושדות פונקציות במאפיין חיובי. ההשערה עדיין פתוחה מעל המספרים השלמים.
+
+== דוגמאות ==
+* '''סדרה חשבונית.''' אם <math>A=\{1,2,\dots,n\}</math>, אז <math>|A+A|=2|A|-1=O(|A|)</math>. כלומר, קבוצת הסכומים גדלה רק באופן פרופורציוני ל-<math>|A|</math>. מצד שני, קבוצת המכפלות מקיימת <math>|A\cdot A|\ge|A|^{2-\varepsilon}</math> לכל <math>\varepsilon\gt 0</math> ולכל <math>n</math> גדול דיו. זה קשור לבעיית [[לוח הכפל]] של ארדש (ראו [[הקבוע של ארדש–טננבאום–פורד]]). את החסם התחתון הטוב ביותר ל-<math>|A\cdot A|</math> עבור הקבוצה הזו נתן קווין פורד.
+: הדוגמה הזו היא מקרה של גרסת "מעט סכומים, הרבה מכפלות" של בעיית הסכום-מכפלה, של גיורגי אלקש ואימרה רוזשה. מהתוצאה שלהם נובע שלכל קבוצה עם קבוצת סכומים קטנה (כמו סדרה חשבונית) יש חסם תחתון לקבוצת המכפלות:{{הערה|name=ER|1=<span dir="ltr">G. Elekes, I. Z. Ruzsa, Few sums, many products, Studia Scientiarum Mathematicarum Hungarica 40 (2003), 301–308.</span>|כיווון=שמאל}}
+:<math>|A\cdot A|=\Omega\left(\frac{|A|^2}{\log|A|}\right).</math>
+: שו וג'ואו הוכיחו בצורה חזקה יותר ש-<math>|A\cdot A|=\Omega\left(|A|^2(\log|A|)^{1-2\log 2-o(1)}\right)</math> לכל תת-קבוצה צפופה של סדרה חשבונית בשלמים, וזה חד עד כדי ה-<math>o(1)</math> במעריך.{{הערה|1=<span dir="ltr">M. W. Xu, Y. Zhou, On product sets of arithmetic progressions, Discrete Analysis 2023:10.</span>|כיווון=שמאל}}
+* '''סדרה הנדסית.''' כדוגמה לגרסה ההפוכה, "מעט מכפלות, הרבה סכומים", הקבוצה <math>B=\{2,4,8,\dots,2^n\}</math> מקיימת <math>|B\cdot B|=2|B|-1</math>, אבל יש לה הרבה סכומים: <math>|B+B| = \tbinom{|B|+1}{2}</math>. זה נובע מהייצוג הבינארי: כל סכום <math>2^i+2^j</math> עם <math>i\le j</math> נקבע ביחידות על ידי <math>i</math> ו-<math>j</math>.
+* '''קבוצה אקראית.''' עבור קבוצה אקראית של <math>n</math> מספרים, גם לקבוצת המכפלות וגם לקבוצת הסכומים יש בהסתברות גבוהה <math>\tbinom{n+1}{2}</math> איברים, כלומר אין חזרות.
+
+=== חדות ההשערה ===
+ארדש וסמרדי נתנו דוגמה לקבוצה של שלמים [[מספר חלק|חלקים]] מספיק <math>A</math>, עם החסם{{הערה|name=ES}}
+:<math>\max\{|A+A|,|A\cdot A|\} \le |A|^{2} e^{-\frac{c \log|A|}{\log\log|A|} }.</math>
+זה מראה שהאיבר <math>o(1)</math> בהשערה הכרחי.
+
+=== מקרי קיצון ===
+לעיתים קרובות חוקרים את מקרי הקיצון של ההשערה:
+* '''מעט סכומים, הרבה מכפלות''': אם <math>|A+A|\ll|A|</math>, אז <math>|A\cdot A|\ge|A|^{2-o(1)}</math>.{{הערה|name=ER}}
+* '''מעט מכפלות, הרבה סכומים''': אם <math>|A\cdot A|\ll|A|</math>, אז <math>|A+A|\ge|A|^{2-o(1)}</math>.
+
+== היסטוריה ותוצאות עדכניות ==
+הטבלה הבאה מסכמת את ההתקדמות בבעיית הסכום-מכפלה מעל הממשיים: המעריך <math>\delta</math> כך ש-<math>\max(|A+A|,|A\cdot A|)\ge|A|^{1+\delta-o(1)}</math> לכל <math>A\subset\mathbb{R}</math>. המעריכים <math>\tfrac14</math> של אלקש ו-<math>\tfrac13</math> של סולימושי נחשבים לתוצאות דרך. כל השיפורים אחרי 2009 הם מהצורה <math>\tfrac13+c</math>, והם עידונים של הטיעונים של קוניאגין ושקרדוב.
+{| class="wikitable" style="text-align:center"
+! שנה !! מעריך !! מחברים !! הערות
+|-
+| 1983 || <math>\delta\gt 0</math> לא מפורש || ארדש וסמרדי || רק עבור <math>A\subset\mathbb{Z}</math>
+|-
+| 1997 || <math>\tfrac{1}{31}</math> || נתנזון || רק עבור <math>A\subset\mathbb{Z}</math>
+|-
+| 1998 || <math>\tfrac{1}{15}</math> || פורד || רק עבור <math>A\subset\mathbb{Z}</math>
+|-
+| 1997 || <math>\tfrac{1}{4}</math> || אלקש || נכון גם מעל <math>\mathbb{C}</math>
+|-
+| 2005 || <math>\tfrac{3}{11}</math> || סולימושי || נכון גם מעל <math>\mathbb{C}</math>
+|-
+| 2009 || <math>\tfrac{1}{3}</math> || סולימושי ||
+|-
+| 2015 || <math>\tfrac{1}{3}+\tfrac{1}{20598}</math> || קוניאגין ושקרדוב ||
+|-
+| 2016 || <math>\tfrac{1}{3}+\tfrac{5}{9813}</math> || קוניאגין ושקרדוב ||
+|-
+| 2016 || <math>\tfrac{1}{3}+\tfrac{1}{1509}</math> || רודנב, שקרדוב וסטיבנס ||
+|-
+| 2019 || <math>\tfrac{1}{3}+\tfrac{5}{5277}</math> || שאקאן ||
+|-
+| 2020 || <math>\tfrac{1}{3}+\tfrac{2}{1167}</math> || רודנב וסטיבנס ||
+|-
+| 2025 || <math>\tfrac{1}{3}+\tfrac{2}{951}</math> || בלום || השיא הנוכחי
+|}
+
+=== מספרים מרוכבים ===
+טכניקות הוכחה שמשתמשות רק במשפט סמרדי–טרוטר עוברות אוטומטית למספרים המרוכבים, כי לפי משפט של טות, משפט סמרדי–טרוטר נכון גם מעל <math>\mathbb{C}^2</math>. קוניאגין ורודנב השיגו את המעריך <math>\tfrac43</math> מעל המרוכבים. התוצאות עם מעריכים מהצורה <math>\tfrac43+c</math> טרם הושגו מעל המרוכבים.
+
+== מעל שדות סופיים ==
+בעיית הסכום-מכפלה נחקרה במיוחד מעל שדות סופיים. בהשראת השערת קקייה מעל שדות סופיים, שיער וולף שכאשר <math>p</math> ראשוני (גדול), לכל תת-קבוצה <math>A\subseteq\mathbb{F}_p</math> מתקיים <math>\max(|A+A|,|A\cdot A|)\ge\min(p,|A|^{1+\varepsilon})</math> עבור קבוע מוחלט <math>\varepsilon\gt 0</math>. השערה זו נוסחה גם בשנות ה-90 על ידי [[אבי ויגדרזון]], בהשראת "מחלצי אקראיות" במדעי המחשב.
+
+אי אפשר לצפות לתופעת הסכום-מכפלה בשדות סופיים בלי תנאים: אם <math>\mathbb{F}</math> שדה סופי ו-<math>A=\mathbb{F}</math>, אז <math>A+A=A\cdot A=\mathbb{F}</math>, ולכן <math>|A+A|=|A\cdot A|=|A|</math>. הדוגמה הזו נכונה גם לכל תת-שדה של השדה.
+
+מבחינה איכותית, הבעיה נפתרה מעל שדות סופיים:
+* '''משפט''' (בורגן, כץ, [[טרנס טאו|טאו]], 2004).{{הערה|name=BKT|1=<span dir="ltr">J. Bourgain, N. Katz, T. Tao, A sum-product estimate in finite fields, and applications, Geometric and Functional Analysis 14 (2004), 27–57.</span>|כיווון=שמאל}} יהי <math>p</math> ראשוני ותהי <math>A\subset\mathbb{F}_p</math> עם <math>p^{\delta}\lt|A|\lt p^{1-\delta}</math> עבור <math>0\lt\delta\lt 1</math> כלשהו. אז <math>\max(|A+A|,|A\cdot A|)\ge c_\delta|A|^{1+\varepsilon}</math> עבור <math>\varepsilon=\varepsilon(\delta)\gt 0</math> כלשהו.
+* '''משפט''' (בורגן, כץ, טאו, 2004).{{הערה|name=BKT}} תהי <math>A</math> תת-קבוצה של שדה סופי <math>\mathbb{F}</math> עם <math>|A|\gt|\mathbb{F}|^{\delta}</math>, ונניח ש-<math>|A+A|,|A\cdot A|\le K|A|</math>. אז יש תת-שדה <math>G\subset \mathbb{F}</math> עם <math>|G|\le K^{C_\delta}|A|</math>, איבר <math>x\ne 0</math> וקבוצה <math>X</math> עם <math>|X|\le K^{C_\delta}</math> כך ש-<math>A\subseteq xG\cup X</math>. כלומר, קבוצה גדולה מספיק שאינה גדלה לא בחיבור ולא בכפל מוכלת ברובה במתיחה של תת-שדה.
+
+תוצאות כמותיות מתחלקות בדרך כלל לשני מקרים: כש-<math>A</math> קטנה ביחס למאפיין של השדה, וכשהיא גדולה. עבור קבוצות קטנות, השיא הנוכחי הוא של מוחמדי וסטיבנס (2021): מעריך <math>\tfrac14</math>, כלומר <math>\max(|A+A|,|A\cdot A|)\gg|A|^{5/4-o(1)}</math>, עבור <math>|A|\lt p^{1/2}</math>. עבור קבוצות גדולות ב-<math>\mathbb{F}_p</math>, הבעיה נחשבת פתורה בזכות התוצאה של גראייב:{{הערה|1=<span dir="ltr">M. Z. Garaev, The sum-product estimate for large subsets of prime fields, Proceedings of the American Mathematical Society 136 (2008), 2735–2739.</span>|כיווון=שמאל}}
+:<math>\max(|A+A|,|A\cdot A|)\gg\min\left(p^{1/2}|A|^{1/2},\ |A|^2p^{-1/2}\right),</math>
+שהיא אופטימלית בתחום <math>|A|\ge p^{2/3}</math>. וין הרחיב את התוצאה לשדות סופיים מסדר שאינו ראשוני ב-2011.
+
+== וריאציות והכללות ==
+בורגן ומיי-צ'ו צ'אנג הוכיחו גדילה ללא תנאים עבור <math>A\subset\mathbb{Z}</math>, אם לוקחים מספיק סכומים או מכפלות:{{הערה|1=<span dir="ltr">J. Bourgain, M.-C. Chang, On the size of k-fold sum and product sets of integers, Journal of the American Mathematical Society 17 (2004), 473–497.</span>|כיווון=שמאל}}
+* '''משפט''' (בורגן, צ'אנג, 2003). לכל <math>b\in\mathbb{N}</math> יש <math>k\in\mathbb{N}</math> כך שלכל <math>A\subset\mathbb{Z}</math>
+:<math>\max\left(|A+A+\cdots+A|,\ |A\cdot A\cdots A|\right)\ge|A|^b,</math>
+: כאשר בכל צד יש <math>k</math> עותקים של <math>A</math>.
+
+בעבודות רבות משלבים חיבור וכפל בביטוי אחד. לפי העיקרון שחיבור וכפל אינם יכולים להתקיים יחד, מצפים שכל צירוף לא טריוויאלי של חיבור וכפל של קבוצה יבטיח גדילה. למשל, עבור <math>A\subset\mathbb{R}</math>:
+* <math>|A\cdot A+A|\gg|A|^{3/2+3/170-o(1)}</math> (סטיבנס ווורן);
+* <math>|A\cdot(A+A)|\gg|A|^{3/2+5/242-o(1)}</math> (מרפי, רוש-ניוטון ושקרדוב);
+* <math>|A\cdot(A+1)|\gg|A|^{49/38-o(1)}</math> (סטיבנס ווורן);
+* <math>|(A\cdot A)+(A\cdot A)|\gg|A|^{127/80-o(1)}</math> (סטיבנס ורודנב).
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את <math>|A+A|</math> ואת <math>|A\cdot A|</math> עבור סדרה חשבונית, סדרה הנדסית וקבוצה אקראית, ועבור השדה <math>\mathbb{F}_p</math> כולו.
+<div dir="ltr"><pre>
+import random
+
+def sizes(A, mod=None):
+    if mod:
+        return (len({(a + b) % mod for a in A for b in A}),
+                len({a * b % mod for a in A for b in A}))
+    return len({a + b for a in A for b in A}), len({a * b for a in A for b in A})
+
+n = 200
+print("AP     ", n, sizes(range(1, n + 1)), 2 * n - 1)
+B = [2 ** k for k in range(1, 41)]
+print("GP     ", len(B), sizes(B), 2 * len(B) - 1, len(B) * (len(B) + 1) // 2)
+random.seed(0)
+R = random.sample(range(10**9), n)
+print("random ", n, sizes(R), n * (n + 1) // 2)
+p = 101
+print("F_p    ", p, sizes(range(p), mod=p))
+
+# product set of {1..n} grows almost quadratically (multiplication table)
+for n in (100, 1000, 3000):
+    s, m = sizes(range(1, n + 1))
+    print(n, s, m, round(m / n**2, 3))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+AP      200 (399, 11131) 399
+GP      40 (820, 79) 79 820
+random  200 (20100, 20100) 20100
+F_p     101 (101, 101)
+100 199 2906 0.291
+1000 1999 248083 0.248
+3000 5999 2121063 0.236
+</pre></div>
+
+== ראו גם ==
+* [[סכום קבוצות מוגבל]]
+* [[קומבינטוריקה אריתמטית]]
+* [[תורת המספרים הכפלית]]
+* [[משפט פריימן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האדיטיבית]]

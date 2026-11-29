@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (675)
+## ערכים (677)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -271,6 +271,7 @@
 * [משפט ארדש-טטלי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%90%D7%A8%D7%93%D7%A9-%D7%98%D7%98%D7%9C%D7%99.md) – Erdős–Tetali theorem
 * [משפט ארדש-קאץ](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%90%D7%A8%D7%93%D7%A9-%D7%A7%D7%90%D7%A5.md) – Erdős–Kac theorem
 * [משפט ארדש–דלאנז'](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%93%D7%9C%D7%90%D7%A0%D7%96%27.md) – Erdős–Delange theorem
+* [משפט ארדש–סמרדי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%A1%D7%9E%D7%A8%D7%93%D7%99.md)
 * [משפט ארדש–פוקס](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%A4%D7%95%D7%A7%D7%A1.md) – Erdős–Fuchs theorem
 * [משפט בומביירי-וינוגרדוב](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91%D7%95%D7%9E%D7%91%D7%99%D7%99%D7%A8%D7%99-%D7%95%D7%99%D7%A0%D7%95%D7%92%D7%A8%D7%93%D7%95%D7%91.md) – Bombieri–Vinogradov theorem
 * [משפט ברון-טיצ'מרש](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91%D7%A8%D7%95%D7%9F-%D7%98%D7%99%D7%A6%27%D7%9E%D7%A8%D7%A9.md) – Brun–Titchmarsh theorem
@@ -296,6 +297,7 @@
 * [משפט סקולם–מאהלר–לך](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%A7%D7%95%D7%9C%D7%9D%E2%80%93%D7%9E%D7%90%D7%94%D7%9C%D7%A8%E2%80%93%D7%9C%D7%9A.md) – Skolem–Mahler–Lech theorem
 * [משפט פויטר–פוליה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%99%D7%98%D7%A8%E2%80%93%D7%A4%D7%95%D7%9C%D7%99%D7%94.md) – Fueter–Pólya theorem
 * [משפט פון שטאודט–קלאוזן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%9F%20%D7%A9%D7%98%D7%90%D7%95%D7%93%D7%98%E2%80%93%D7%A7%D7%9C%D7%90%D7%95%D7%96%D7%9F.md) – Von Staudt–Clausen theorem
+* [משפט פריימן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%A8%D7%99%D7%99%D7%9E%D7%9F.md) – Freiman's theorem
 * [משפט צ'ן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A6%27%D7%9F.md) – Chen's theorem
 * [משפט קובהם](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%95%D7%91%D7%94%D7%9D.md) – Cobham's theorem
 * [משפט קומר (מקדמים בינומיים)](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%95%D7%9E%D7%A8%20%28%D7%9E%D7%A7%D7%93%D7%9E%D7%99%D7%9D%20%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%99%D7%9D%29.md) – Kummer's theorem
