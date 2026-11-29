@@ -661,7 +661,7 @@ Additive number theory:
 - [ ] Arithmetic billiards
 - [ ] Dudeney number
 - [ ] Eventually stable polynomial
-- [ ] Factorion
+- [x] Factorion
 - [ ] Juggler sequence
 - [x] Kaprekar's routine
 - [ ] Meertens number

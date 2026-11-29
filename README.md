@@ -354,7 +354,7 @@
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
-* [פקטוריון](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%95%D7%9F.md)
+* [פקטוריון](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%95%D7%9F.md) – Factorion
 * [ראשוני בית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%99%D7%AA.md) – Home prime
 * [ראשוני פרימוריאלי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%99%D7%9E%D7%95%D7%A8%D7%99%D7%90%D7%9C%D7%99.md) – Primorial prime
 
