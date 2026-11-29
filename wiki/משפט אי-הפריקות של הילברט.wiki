@@ -1,0 +1,64 @@
+ב[[תורת המספרים]], '''משפט אי-הפריקות של הילברט''' (באנגלית: '''Hilbert's irreducibility theorem'''), שהגה [[דויד הילברט]] ב-1892, קובע שלכל קבוצה סופית של [[פולינום אי פריק|פולינומים אי-פריקים]] בכמה משתנים, עם מקדמים [[מספר רציונלי|רציונליים]], אפשר להציב מספרים רציונליים במקום חלק מהמשתנים (משותף לכל הפולינומים) כך שכל הפולינומים יישארו אי-פריקים.{{הערה|1=<span dir="ltr">D. Hilbert, Ueber die Irreducibilität ganzer rationaler Functionen mit ganzzahligen Coefficienten, J. reine angew. Math. 110 (1892), 104–129.</span>|כיווון=שמאל}} זהו משפט בולט בתורת המספרים. שדות שבהם מתקיים המשפט נקראים [[שדה הילברטי|שדות הילברטיים]].
+
+== ניסוח ==
+'''משפט אי-הפריקות של הילברט.''' יהיו
+:<math>f_1(X_1, \ldots, X_r, Y_1, \ldots, Y_s), \ldots, f_n(X_1, \ldots, X_r, Y_1, \ldots, Y_s)</math>
+פולינומים אי-פריקים בחוג <math>\mathbb{Q}(X_1, \ldots, X_r)[Y_1, \ldots, Y_s]</math>. אז קיימת <math>r</math>-יה של מספרים רציונליים <math>(a_1, \ldots, a_r)</math> כך שהפולינומים
+:<math>f_1(a_1, \ldots, a_r, Y_1,\ldots, Y_s), \ldots, f_n(a_1, \ldots, a_r, Y_1,\ldots, Y_s)</math>
+אי-פריקים בחוג <math>\mathbb{Q}[Y_1,\ldots, Y_s]</math>.
+
+'''הערות.'''
+* מהמשפט נובע שיש אינסוף <math>r</math>-יות כאלה. למעשה, קבוצת כל ההצבות שבהן הפולינומים נשארים אי-פריקים, שנקראת '''קבוצת הילברט''', גדולה במובנים רבים. למשל, היא צפופה בטופולוגיית זריסקי ב-<math>\mathbb{Q}^r</math>.
+* תמיד יש (אינסוף) הצבות בשלמים, כלומר הטענה נכונה גם אם דורשים ש-<math>a_1, \ldots, a_r</math> יהיו שלמים.
+* יש [[שדה הילברטי|שדות הילברטיים]] רבים, כלומר שדות שמקיימים את משפט אי-הפריקות של הילברט. למשל, כל [[שדה מספרים]] הוא הילברטי.{{הערה|name=L|1=<span dir="ltr">S. Lang, Survey of Diophantine Geometry, Springer, 1997, pp. 41–42.</span>|כיווון=שמאל}}
+* התכונה שבמשפט היא הכללית ביותר, ויש לה צמצומים רבים; למשל, מספיק לקחת <math>n=r=s=1</math>. תוצאה של ליאור בארי-סורוקר מראה שכדי ששדה <math>K</math> יהיה הילברטי, מספיק לבדוק את המקרה <math>n=r=s=1</math> עם <math>f=f_1</math> אי-פריק לחלוטין, כלומר אי-פריק בחוג <math>\bar K[X,Y]</math>, כאשר <math>\bar K</math> ה[[סגור אלגברי|סגור האלגברי]] של <math>K</math>.
+
+== דוגמאות ==
+* הפולינום <math>f(X,Y)=Y^2-X</math> אי-פריק. ההצבה <math>X=a</math> נותנת פולינום פריק בדיוק כאשר <math>a</math> הוא ריבוע של רציונלי. בין השלמים <math>1\le a\le N</math> יש רק כ-<math>\sqrt N</math> ריבועים, ולכן "כמעט כל" ההצבות טובות.
+* הפולינום <math>Y^4+X</math> אי-פריק. בין השלמים <math>-60\le a\le 60</math> (פרט ל-0), ההצבה פריקה רק עבור <math>a=-b^2</math> (כי <math>Y^4-b^2=(Y^2-b)(Y^2+b)</math>) ועבור <math>a=4</math>, בזכות הזהות של סופי ז'רמן <math>Y^4+4=(Y^2+2Y+2)(Y^2-2Y+2)</math>.
+* הפולינום <math>Y^3-XY-1</math> אי-פריק, ובין <math>1\le a\lt 400</math> ההצבה פריקה רק עבור <math>a=2</math>, שבו <math>Y=-1</math> שורש.
+בדקנו בחישוב את שלוש הדוגמאות.
+
+== שימושים ==
+למשפט אי-הפריקות של הילברט שימושים רבים בתורת המספרים ובאלגברה. למשל:
+* '''בעיית גלואה ההפוכה''', שהייתה המוטיבציה המקורית של הילברט. מהמשפט נובע כמעט מיד שאם חבורה סופית <math>G</math> מתקבלת כ[[חבורת גלואה]] של [[הרחבת גלואה]] <math>N</math> של <math>E=\mathbb{Q}(X_1, \ldots, X_r)</math>, אז אפשר "להציב" ולקבל הרחבת גלואה <math>N_0</math> של המספרים הרציונליים עם חבורת גלואה <math>G</math>.{{הערה|name=L}} כדי לראות זאת, בוחרים פולינום מתוקן אי-פריק <math>f(X_1, \ldots, X_r, Y)</math> ששורשו יוצר את <math>N</math> מעל <math>E</math>. אם <math>f(a_1, \ldots, a_r, Y)</math> אי-פריק עבור <math>a_i</math> מסוימים, אז שורש שלו יוצר את <math>N_0</math> המבוקש. למשל, הפולינום הכללי <math>Y^n+X_1Y^{n-1}+\cdots+X_n</math> הוא בעל חבורת גלואה <math>S_n</math> מעל <math>\mathbb{Q}(X_1,\dots,X_n)</math>, ולכן יש הרחבות של <math>\mathbb{Q}</math> עם חבורת גלואה <math>S_n</math> לכל <math>n</math>.
+* בניית [[עקום אליפטי|עקומים אליפטיים]] בעלי דרגה גבוהה.{{הערה|name=L}}
+* אם פולינום <math>g(x) \in \mathbb{Z}[x]</math> הוא ריבוע שלם לכל ערך שלם גדול מספיק של <math>x</math>, אז <math>g(x)</math> הוא ריבוע של פולינום ב-<math>\mathbb{Z}[x]</math>. זה נובע מהמשפט עם <math>n=r=s=1</math> ו-<math>f_1(X, Y) = Y^2 - g(X)</math>. (יש גם הוכחות אלמנטריות יותר.) אותה תוצאה נכונה כשמחליפים "ריבוע" ב"חזקה שלישית", "חזקה רביעית" וכן הלאה.
+
+== הכללות ==
+המשפט נוסח מחדש והוכלל בהרחבה בשפת ה[[גאומטריה אלגברית|גאומטריה האלגברית]], בעזרת המושג של "קבוצות דקות" של [[ז'אן-פייר סר|סר]].
+
+== בדיקה בחישוב ==
+<div dir="ltr"><pre>
+from math import isqrt
+from sympy import symbols, factor_list
+
+Y = symbols("Y")
+
+def reducible(poly):
+    factors = factor_list(poly)[1]
+    return len(factors) > 1 or factors[0][1] > 1
+
+print([a for a in range(-60, 61) if a != 0 and reducible(Y**4 + a)])
+print([a for a in range(1, 400) if reducible(Y**3 - a * Y - 1)])
+N = 10**6
+print(sum(1 for a in range(1, N + 1) if isqrt(a) ** 2 == a), isqrt(N))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[-49, -36, -25, -16, -9, -4, -1, 4]
+[2]
+1000 1000
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">J.-P. Serre, Lectures on the Mordell–Weil Theorem, Vieweg, 1989.</span>
+* <span dir="ltr">M. D. Fried, M. Jarden, Field Arithmetic, Springer, 2005.</span>
+* <span dir="ltr">H. Völklein, Groups as Galois Groups, Cambridge University Press, 1996.</span>
+* <span dir="ltr">G. Malle, B. H. Matzat, Inverse Galois Theory, Springer, 1999.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האלגברית]]

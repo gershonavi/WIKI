@@ -1,0 +1,91 @@
+ב[[מתמטיקה]], '''פונקציית אוילר''' (באנגלית: '''Euler function''') היא
+:<math>\phi(q)=\prod_{k=1}^\infty (1-q^k),\qquad |q|\lt 1.</math>
+(אין לבלבל אותה עם [[פונקציית אוילר]] של תורת המספרים, <math>\varphi(n)</math>.) הפונקציה קרויה על שם [[לאונרד אוילר]], והיא דוגמה מרכזית לטור q, ודוגמה אב-טיפוסית לקשר בין [[קומבינטוריקה]] ל[[אנליזה מרוכבת]].
+
+== תכונות ==
+המקדם <math>p(k)</math> בפיתוח של <math>1/\phi(q)</math> לטור חזקות פורמלי הוא מספר ה[[פונקציית החלוקה (תורת המספרים)|חלוקות]] של <math>k</math>:
+:<math>\frac{1}{\phi(q)}=\sum_{k=0}^\infty p(k) q^k = 1+q+2q^2+3q^3+5q^4+7q^5+\cdots</math>
+
+'''זהות אוילר''', שנקראת גם [[משפט המספרים המחומשים]], היא
+:<math>\phi(q)=\sum_{n=-\infty}^\infty (-1)^n q^{(3n^2-n)/2}=1-q-q^2+q^5+q^7-q^{12}-q^{15}+\cdots</math>
+המעריכים <math>\tfrac{3n^2-n}{2}</math> הם [[מספר מחומש|מספרים מחומשים]] (מוכללים).
+
+פונקציית אוילר קשורה ל'''פונקציית אטא של דדקינד''' דרך
+:<math>\phi(e^{2\pi i\tau})= e^{-\pi i\tau/12}\, \eta(\tau).</math>
+אפשר לכתוב אותה גם כ[[סימן פוכהמר q]]: <math>\phi(q) = (q;q)_{\infty}</math>.
+
+=== הלוגריתם ===
+ה[[לוגריתם]] של פונקציית אוילר הוא סכום הלוגריתמים של הגורמים במכפלה. כשמפתחים כל אחד מהם סביב <math>q=0</math> מתקבל
+:<math>\ln\phi(q) = -\sum_{n=1}^\infty\frac{1}{n}\,\frac{q^n}{1-q^n},</math>
+שהוא [[טור למברט]] עם המקדמים <math>-1/n</math>. לכן אפשר לכתוב
+:<math>\ln\phi(q) = \sum_{n=1}^\infty b_n q^n,\qquad b_n=-\sum_{d\mid n}\frac{1}{d},</math>
+כלומר <math>-b_n</math> הם <math>\tfrac11,\tfrac32,\tfrac43,\tfrac74,\tfrac65,\tfrac{12}6,\tfrac87,\tfrac{15}8,\tfrac{13}9,\tfrac{18}{10},\dots</math>. בגלל הזהות <math>\sigma(n) = \sum_{d\mid n} d = \sum_{d\mid n} \tfrac{n}{d}</math>, כאשר <math>\sigma(n)</math> היא [[פונקציית מחלקים|פונקציית סכום המחלקים]], אפשר לכתוב גם
+:<math>\ln\phi(q) = -\sum_{n=1}^\infty \frac{\sigma(n)}{n}\, q^n.</math>
+
+=== משוואה פונקציונלית ===
+אם <math>a,b\gt 0</math> ו-<math>ab=\pi ^2</math>, אז{{הערה|1=<span dir="ltr">B. C. Berndt et al., The Rogers–Ramanujan Continued Fraction.</span>|כיווון=שמאל}}
+:<math>a^{1/4}e^{-a/12}\phi (e^{-2a})=b^{1/4}e^{-b/12}\phi (e^{-2b}).</math>
+זו הצורה הממשית של התכונה המודולרית של פונקציית אטא, <math>\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)</math>.
+
+== ערכים מיוחדים ==
+הזהויות הבאות לקוחות מהמחברות של [[סריניוואסה רמנוג'אן|רמנוג'אן]]:{{הערה|1=<span dir="ltr">B. C. Berndt, Ramanujan's Notebooks Part V, Springer, 1998, p. 326.</span>|כיווון=שמאל}}
+:<math>\phi(e^{-\pi})=\frac{e^{\pi/24}\Gamma\left(\frac14\right)}{2^{7/8}\pi^{3/4}},\qquad \phi(e^{-2\pi})=\frac{e^{\pi/12}\Gamma\left(\frac14\right)}{2\pi^{3/4}},</math>
+:<math>\phi(e^{-4\pi})=\frac{e^{\pi/6}\Gamma\left(\frac14\right)}{2^{11/8}\pi^{3/4}},\qquad \phi(e^{-8\pi})=\frac{e^{\pi/3}\Gamma\left(\frac14\right)}{2^{29/16}\pi^{3/4}}(\sqrt{2}-1)^{1/4}.</math>
+כאן <math>\Gamma</math> היא [[פונקציית גמא]].
+
+בעזרת משפט המספרים המחומשים, החלפת סדר הסכום והאינטגרל, ושימוש בשיטות של אנליזה מרוכבת, מקבלים (סדרה A258232 ב-OEIS)
+:<math>\int_0^1\phi(q)\,\mathrm{d}q = \frac{8 \sqrt{\frac{3}{23}}\, \pi \sinh \left(\frac{\sqrt{23}\, \pi }{6}\right)}{2 \cosh \left(\frac{\sqrt{23}\, \pi }{3}\right)-1}\approx 0.368412535931.</math>
+
+== בדיקה בחישוב ==
+התוכנית הבאה (שרצה כדקה) בודקת את משפט המספרים המחומשים, את ארבעת הערכים של רמנוג'אן, את המשוואה הפונקציונלית, את הפיתוח של הלוגריתם ואת האינטגרל.
+<div dir="ltr"><pre>
+from mpmath import mp, mpf, exp, pi, gamma, sqrt, sinh, cosh, quad, log, nsum, inf
+
+mp.dps = 30
+def phi(q):
+    r, t = mpf(1), q
+    while abs(t) > mpf(10) ** -40:
+        r *= 1 - t
+        t *= q
+    return r
+
+q = mpf("0.37")
+pent = nsum(lambda n: (-1) ** int(n) * q ** ((3 * n * n - n) / 2), [-inf, inf])
+print(mp.nstr(phi(q) - pent, 3))
+
+G = gamma(mpf(1) / 4)
+special = [(exp(-pi),     exp(pi / 24) * G / (2 ** (mpf(7) / 8) * pi ** 0.75)),
+           (exp(-2 * pi), exp(pi / 12) * G / (2 * pi ** 0.75)),
+           (exp(-4 * pi), exp(pi / 6) * G / (2 ** (mpf(11) / 8) * pi ** 0.75)),
+           (exp(-8 * pi), exp(pi / 3) * G / (2 ** (mpf(29) / 16) * pi ** 0.75)
+                          * (sqrt(2) - 1) ** 0.25)]
+print([mp.nstr(phi(x) - v, 3) for x, v in special])
+
+a = mpf("1.3"); b = pi ** 2 / a
+print(mp.nstr(a ** 0.25 * exp(-a / 12) * phi(exp(-2 * a))
+              - b ** 0.25 * exp(-b / 12) * phi(exp(-2 * b)), 3))
+
+sigma = lambda n: sum(d for d in range(1, n + 1) if n % d == 0)
+print(mp.nstr(log(phi(q)) + sum(sigma(n) * q ** n / n for n in range(1, 150)), 3))
+
+I = quad(phi, [0, 0.5, 0.9, 0.99, 0.9999])
+rhs = 8 * sqrt(mpf(3) / 23) * pi * sinh(sqrt(23) * pi / 6) / (2 * cosh(sqrt(23) * pi / 3) - 1)
+print(mp.nstr(I, 12), mp.nstr(rhs, 12))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+-9.86e-32
+['-1.97e-31', '-9.86e-32', '9.86e-32', '1.97e-31']
+0.0
+-3.94e-31
+0.368412535931 0.368412535931
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">T. M. Apostol, Introduction to Analytic Number Theory, Springer, 1976.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:תבניות מודולריות]]
