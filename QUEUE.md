@@ -472,7 +472,7 @@ Additive number theory:
 - [x] Cobham's theorem
 - [ ] Contou-Carrère symbol
 - [x] Covering set
-- [ ] Cube (algebra)
+- [x] Cube (algebra)
 - [x] Cunningham number
 - [ ] Cyclic number (group theory)
 - [ ] Deformation ring
