@@ -1,0 +1,126 @@
+ב[[תורת המספרים]], '''ראשוני פרמי–דיראק''' (באנגלית: '''Fermi–Dirac prime''') הוא חזקה של [[מספר ראשוני]] שהמעריך שלה הוא [[חזקה של שתיים]]. לכל מספר שלם חיובי יש הצגה יחידה כמכפלה של ראשוני פרמי–דיראק '''ללא חזרות'''. השם בא מאנלוגיה ל[[סטטיסטיקת פרמי-דיראק]] ב[[פיזיקה]], על בסיס היעדר החזרות בפירוקים האלה.
+
+כל איבר בסדרת ראשוני פרמי–דיראק הוא המספר החיובי הקטן ביותר שאינו מחלק את מכפלת כל האיברים הקודמים. [[סריניוואסה רמנוג'אן]] הראה שמכפלת <math>k</math> ראשוני פרמי–דיראק הקטנים ביותר היא המספר הקטן ביותר שמספר מחלקיו הוא <math>2^k</math>. ראשוני פרמי–דיראק הם בסיס לשיטת ספירה בינארית שבה אפשר לבצע כפל ספרה אחר ספרה.
+
+== הגדרה ==
+ראשוני פרמי–דיראק הם המספרים מהצורה
+:<math>p^{2^k},</math>
+כאשר <math>p</math> ראשוני ו-<math>k\ge0</math> שלם. במילים אחרות, זה מה שמתקבל מהעלאה חוזרת בריבוע, <math>k</math> פעמים, החל מ-<math>p</math>: <math>p\to p^2\to p^4\to\cdots</math>.{{הערה|name=oeis|1=<span dir="ltr">OEIS A050376, Fermi-Dirac primes: numbers of the form p^(2^k) where p is prime and k ≥ 0.</span>|כיווון=שמאל}}
+
+ראשוני פרמי–דיראק, בסדר עולה, הם:
+:2, 3, 4, 5, 7, 9, 11, 13, 16, 17, 19, 23, 25, 29, 31, 37, …
+(סדרה A050376 ב-OEIS; בדקנו בחישוב). כל מספר בסדרה הוא המספר החיובי הקטן ביותר שאינו מחלק את מכפלת כל קודמיו: 2 הוא המספר החיובי הקטן ביותר שאינו מחלק את [[מכפלה ריקה|המכפלה הריקה]] 1; 3 אינו מחלק את 2; 4 אינו מחלק את <math>2\cdot3=6</math>; 5 אינו מחלק את <math>2\cdot3\cdot4=24</math>; וכן הלאה (בדקנו בחישוב ל-60 האיברים הראשונים). קבוצת ראשוני פרמי–דיראק היא הקבוצה המינימלית שמכילה את כל הראשוניים וסגורה להעלאה בריבוע.{{הערה|name=oeis}}
+
+== פירוק ==
+לכל מספר שלם חיובי יש [[המשפט היסודי של האריתמטיקה|פירוק יחיד לגורמים ראשוניים]], שבו ראשוניים יכולים לחזור. באופן דומה, לכל מספר שלם חיובי יש פירוק יחיד כמכפלה של ראשוני פרמי–דיראק, שבה '''אסור''' לחזור על גורם. את הפירוק הזה מקבלים מהפירוק הרגיל על ידי קיבוץ העותקים של כל ראשוני לחזקות של 2, לפי ה[[בסיס בינארי|הצגה הבינארית]] של מספר העותקים.{{הערה|1=<span dir="ltr">S. Litsyn, V. Shevelev, On factorization of integers with restrictions on the exponents, Integers 7 (2007), A33.</span>|כיווון=שמאל}} למשל,
+:<math>\begin{align}2400&=2\cdot2\cdot2\cdot2\cdot2\cdot3\cdot5\cdot5\\&=2^{4+1}\cdot3\cdot5^2\\&=16\cdot2\cdot3\cdot25\\&=2\cdot3\cdot16\cdot25,\end{align}</math>
+כאשר בשורה השנייה מספר העותקים של 2 (חמישה) נכתב כסכום של חזקות של 2: <math>5=101_2=4+1</math>.
+
+השם בא מאנלוגיה ל[[פיזיקת החלקיקים]]: [[בוזון|בוזונים]] מצייתים ל[[סטטיסטיקת בוז-איינשטיין]], שבה כמה חלקיקים יכולים להיות באותו מצב; [[פרמיון|פרמיונים]] מצייתים לסטטיסטיקת פרמי–דיראק, שמתירה רק חלקיק אחד בכל מצב. באותו אופן, בפירוק הרגיל אותו ראשוני יכול להופיע כמה פעמים, ואילו בפירוק לראשוני פרמי–דיראק כל גורם מופיע פעם אחת לכל היותר.
+
+== הצגה ספרתית ==
+פירוק פרמי–דיראק נותן שיטה של "ספרות בינאריות" למספרים החיוביים, שונה מההצגה הבינארית הרגילה: הביט במקום <math>i</math> הוא 1 אם ראשוני פרמי–דיראק ה-<math>i</math> מופיע בפירוק, ו-0 אחרת. כותבים מהביט המשמעותי ביותר לפחות משמעותי.{{הערה|name=u|1=<span dir="ltr">J. K. Uhlmann, Dynamic map building and localization: new theoretical foundations, Ph.D. thesis, University of Oxford, 1995, Appendix A16, p. 243.</span>|כיווון=שמאל}} למשל, ההצגה של 2400 היא 1000100000011: אחדות במקומות של 25, 16, 3 ו-2 (המקומות 12, 8, 1, 0) ואפסים בשאר.{{הערה|1=בערך האנגלי ההצגה של 2400 נכתבה 10001000011, אבל 25 הוא ראשוני פרמי–דיראק השלושה-עשר (מקום 12), ולכן ההצגה הנכונה היא בת 13 ספרות.}}
+
+ההצגה מאפשרת לבצע כפל וחילוק ספרה אחר ספרה, כמו חיבור וחיסור בהצגה הבינארית הרגילה. כדי לכפול שני מספרים, משווים במקום כלשהו את שני הביטים ואת ביט ה"נשא" שהגיע ממקומות קודמים. אם מספר אי-זוגי מבין שלושת הביטים הוא 1, במכפלה יש 1 במקום הזה; אחרת 0 – בדיוק כמו בחיבור בינארי. ואם שניים או שלושה מהביטים הם 1, מועבר נשא – אבל לא למקום הבא, אלא '''למקום של הריבוע''' של ראשוני פרמי–דיראק שבמקום הנוכחי. הסיבה: <math>q\cdot q=q^2</math>, ו-<math>q^2</math> הוא שוב ראשוני פרמי–דיראק.{{הערה|name=u}} בדקנו בחישוב שהכלל הזה נותן את המכפלה הנכונה לכל הזוגות <math>a,b\lt120</math>.
+
+== תכונות נוספות ==
+בעזרת ראשוני פרמי–דיראק אפשר למצוא את המספר הקטן ביותר שיש לו בדיוק <math>n</math> [[מחלק|מחלקים]], במקרה ש-<math>n=2^k</math>. כפי ש[[סריניוואסה רמנוג'אן|רמנוג'אן]] הוכיח, המספר הקטן ביותר בעל <math>2^k</math> מחלקים הוא מכפלת <math>k</math> ראשוני פרמי–דיראק הקטנים ביותר.{{הערה|1=<span dir="ltr">S. Ramanujan, Highly Composite Numbers, Proceedings of the London Mathematical Society s2-14 (1915), 347–409, section 47.</span>|כיווון=שמאל}} מחלקיו הם בדיוק המכפלות של תת-קבוצות של <math>k</math> הגורמים האלה. למשל, המספר הקטן ביותר בעל 1024 מחלקים הוא מכפלת עשרת ראשוני פרמי–דיראק הראשונים:{{הערה|1=<span dir="ltr">M. E. Grost, The smallest number with a given number of divisors, American Mathematical Monthly 75 (1968), 725–729.</span>|כיווון=שמאל}}
+:<math>294053760=2\cdot3\cdot4\cdot5\cdot7\cdot9\cdot11\cdot13\cdot16\cdot17.</math>
+(בדקנו בחישוב את הטענה לכל <math>k\le15</math>.)
+
+בתורת ה'''מחלקים האינפיניטריים''' של כהן – <math>d</math> הוא מחלק אינפיניטרי של <math>n</math> אם לכל ראשוני, הביטים הדולקים במעריך שלו ב-<math>d</math> הם תת-קבוצה של הביטים הדולקים במעריך שלו ב-<math>n</math> – ראשוני פרמי–דיראק הם בדיוק המספרים שהמחלקים האינפיניטריים היחידים שלהם הם 1 והמספר עצמו.{{הערה|1=<span dir="ltr">G. L. Cohen, On an integer's infinitary divisors, Mathematics of Computation 54 (1990), 395–411, Corollary 1.</span>|כיווון=שמאל}} במובן הזה הם ה"ראשוניים" של האריתמטיקה האינפיניטרית.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import prod
+from sympy import factorint, divisors, primerange
+
+def is_fermi_dirac(m):
+    f = factorint(m)
+    if len(f) != 1:
+        return False
+    e = next(iter(f.values()))
+    return e & (e - 1) == 0          # exponent is a power of two
+
+FD = [m for m in range(2, 20000) if is_fermi_dirac(m)]
+print("Fermi-Dirac primes:", FD[:16])
+
+seq, P = [], 1
+while len(seq) < 60:
+    m = 2
+    while P % m == 0:
+        m += 1
+    seq.append(m)
+    P *= m
+print("smallest non-divisor of the product so far:", seq == FD[:60])
+
+def fd_factor(n):
+    out = []
+    for p, e in factorint(n).items():
+        k = 0
+        while e:
+            if e & 1:
+                out.append(p ** (2 ** k))
+            e >>= 1
+            k += 1
+    return sorted(out)
+pos = {q: i for i, q in enumerate(FD)}
+def to_bits(n):
+    return sum(1 << pos[q] for q in fd_factor(n))
+def from_bits(b):
+    return prod(FD[i] for i in range(b.bit_length()) if b >> i & 1)
+print("2400 =", " * ".join(map(str, fd_factor(2400))), "  digits:", bin(to_bits(2400))[2:])
+
+def multiply(a, b):
+    x, y = to_bits(a), to_bits(b)
+    carry = [0] * len(FD)
+    result = 0
+    for i in range(len(FD)):
+        s = (x >> i & 1) + (y >> i & 1) + carry[i]
+        if s % 2:
+            result |= 1 << i
+        if s >= 2:
+            carry[pos[FD[i] ** 2]] = 1   # carry to the position of the square
+    return from_bits(result)
+print("digit-by-digit multiplication:",
+      all(multiply(a, b) == a * b for a in range(1, 120) for b in range(1, 120)))
+
+primes = list(primerange(2, 100))
+def smallest_with_divisors(t):
+    best = [None]
+    def search(t, i, max_e, cur):
+        if best[0] is not None and cur >= best[0]:
+            return
+        if t == 1:
+            best[0] = cur
+            return
+        for d in range(2, t + 1):
+            if t % d == 0 and d - 1 <= max_e:
+                search(t // d, i + 1, d - 1, cur * primes[i] ** (d - 1))
+    search(t, 0, 10 ** 9, 1)
+    return best[0]
+print("Ramanujan:", all(smallest_with_divisors(2 ** k) == prod(FD[:k]) for k in range(1, 16)),
+      "  smallest with 1024 divisors:", smallest_with_divisors(1024))
+
+def infinitary_divisors(n):
+    fn = factorint(n)
+    return [d for d in divisors(n)
+            if all((factorint(d).get(p, 0) & e) == factorint(d).get(p, 0) for p, e in fn.items())]
+print("exactly two infinitary divisors:",
+      [n for n in range(2, 60) if len(infinitary_divisors(n)) == 2])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Fermi-Dirac primes: [2, 3, 4, 5, 7, 9, 11, 13, 16, 17, 19, 23, 25, 29, 31, 37]
+smallest non-divisor of the product so far: True
+2400 = 2 * 3 * 16 * 25   digits: 1000100000011
+digit-by-digit multiplication: True
+Ramanujan: True   smallest with 1024 divisors: 294053760
+exactly two infinitary divisors: [2, 3, 4, 5, 7, 9, 11, 13, 16, 17, 19, 23, 25, 29, 31, 37, 41, 43, 47, 49, 53, 59]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:סדרות של מספרים שלמים]]

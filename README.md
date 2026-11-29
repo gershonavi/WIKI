@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (777)
+## ערכים (779)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -232,6 +232,7 @@
 * [פונקציות אומגה ראשוניות](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%90%D7%95%D7%9E%D7%92%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA.md) – Prime omega function
 * [ראשוני ויפריך](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%95%D7%99%D7%A4%D7%A8%D7%99%D7%9A.md) – Wieferich prime
 * [ראשוני על-סינגולרי (ירח מטורף)](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A2%D7%9C-%D7%A1%D7%99%D7%A0%D7%92%D7%95%D7%9C%D7%A8%D7%99%20%28%D7%99%D7%A8%D7%97%20%D7%9E%D7%98%D7%95%D7%A8%D7%A3%29.md) – Supersingular prime (moonshine theory)
+* [ראשוני פרמי–דיראק](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%9E%D7%99%E2%80%93%D7%93%D7%99%D7%A8%D7%90%D7%A7.md) – Fermi–Dirac prime
 * [ראשוניים בסדרה חשבונית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D%20%D7%91%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA.md) – Primes in arithmetic progression
 * [שרשרת קנינגהם](pages/%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham chain
 
@@ -417,6 +418,7 @@
 * [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md) – Equidigital number
 * [מספר שטרמר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%98%D7%A8%D7%9E%D7%A8.md) – Størmer number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number
+* [מספרי הרמיט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%94%D7%A8%D7%9E%D7%99%D7%98.md)
 * [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal number
 * [מספרי לאונרדו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%9C%D7%90%D7%95%D7%A0%D7%A8%D7%93%D7%95.md) – Leonardo number
 * [מספרי פרן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A4%D7%A8%D7%9F.md) – Perrin number

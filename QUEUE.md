@@ -751,7 +751,7 @@ Additive number theory:
 - [x] Evil number
 - [x] Factorial prime
 - [x] Factoriangular number
-- [ ] Fermi–Dirac prime
+- [x] Fermi–Dirac prime
 - [ ] Figurate number
 - [ ] Fractal sequence
 - [ ] Gauss congruence
