@@ -522,7 +522,7 @@ Additive number theory:
 - [ ] Local analysis
 - [ ] Lone divider
 - [x] Magic square of squares
-- [ ] Minimal polynomial of 2cos(2pi/n)
+- [x] Minimal polynomial of 2cos(2pi/n)
 - [x] Mirimanoff's congruence
 - [ ] Multipartition
 - [x] Multiplicative digital root
