@@ -772,7 +772,7 @@ Additive number theory:
 - [x] Jacobsthal number
 - [x] Jordan–Pólya number
 - [ ] K-regular sequence
-- [ ] Katydid sequence
+- [x] Katydid sequence
 - [x] Kolakoski sequence
 - [x] Leonardo number
 - [x] Löschian number

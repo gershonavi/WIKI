@@ -730,7 +730,7 @@
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence · בקורס: [שיעור 15](course/15-%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D-%D7%90%D7%A7%D7%A1%D7%A4%D7%95%D7%A0%D7%A0%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D.md)
 * [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md) – Random Fibonacci sequence · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [סדרת קולקוסקי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%95%D7%9C%D7%A7%D7%95%D7%A1%D7%A7%D7%99.md) – Kolakoski sequence · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
-* [סדרת קטידיד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%98%D7%99%D7%93%D7%99%D7%93.md)
+* [סדרת קטידיד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%98%D7%99%D7%93%D7%99%D7%93.md) – Katydid sequence · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [סדרת רקמאן](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A8%D7%A7%D7%9E%D7%90%D7%9F.md) – Recamán's sequence · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [סדרת שרשרת](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA.md) – Chain sequence · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [סוגרי גאוס](pages/%D7%A1%D7%95%D7%92%D7%A8%D7%99%20%D7%92%D7%90%D7%95%D7%A1.md) – Gaussian brackets · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
