@@ -1,0 +1,174 @@
+ב[[מתמטיקה]], ובמיוחד ב[[קומבינטוריקה]], '''חלוקה מישורית''' (באנגלית: '''plane partition''') היא מערך דו-ממדי של שלמים אי-שליליים <math>\pi_{i,j}</math> (עם אינדקסים שלמים חיוביים <math>i,j</math>) שאינו עולה בשני האינדקסים:
+:<math>\pi_{i,j} \ge \pi_{i,j+1},\qquad \pi_{i,j} \ge \pi_{i+1,j}</math>
+לכל <math>i,j</math>, ורק מספר סופי של <math>\pi_{i,j}</math> שונים מאפס. חלוקות מישוריות הן הכללה של [[פונקציית החלוקה (תורת המספרים)|חלוקות של מספר שלם]].
+
+אפשר לייצג חלוקה מישורית כערימות של קוביות יחידה: מעל הנקודה <math>(i,j)</math> במישור מניחים ערימה של <math>\pi_{i,j}</math> קוביות, ומתקבל גוף תלת-ממדי. למשל, המערך
+:<math> \begin{matrix} 4 & 4 & 3 & 2 & 1\\ 4 & 3 & 1 & 1\\ 3 & 2 & 1\\ 1 \end{matrix} </math>
+הוא חלוקה מישורית של 30. באופן שקול, חלוקה מישורית היא קבוצה סופית <math>\mathcal{P}</math> של נקודות שלמות חיוביות <math>(i,j,k)</math>, כך שאם <math>(r,s,t)\in\mathcal P</math> ו-<math>1\le i\le r</math>, <math>1\le j\le s</math>, <math>1\le k\le t</math>, אז גם <math>(i,j,k)\in\mathcal P</math>.
+
+'''הסכום''' של חלוקה מישורית הוא <math>n=\sum_{i,j} \pi_{i,j}</math>, מספר הקוביות. מספר החלוקות המישוריות עם סכום <math>n</math> מסומן <math>\operatorname{PL}(n)</math>. למשל, יש שש חלוקות מישוריות עם סכום 3:
+:<math> \begin{matrix} 3 \end{matrix} \qquad \begin{matrix} 2 & 1 \end{matrix} \qquad \begin{matrix} 1 & 1 & 1 \end{matrix} \qquad \begin{matrix} 2 \\ 1 \end{matrix} \qquad \begin{matrix} 1 & 1 \\ 1 \end{matrix} \qquad \begin{matrix} 1 \\ 1 \\ 1 \end{matrix} </math>
+ולכן <math>\operatorname{PL}(3)=6</math>.
+
+== הפונקציה היוצרת ==
+[[פונקציה יוצרת|הפונקציה היוצרת]] של <math>\operatorname{PL}(n)</math> היא{{הערה|name=St|1=<span dir="ltr">R. P. Stanley, Enumerative Combinatorics, Vol. 2, Corollary 7.20.3.</span>|כיווון=שמאל}}
+:<math> \sum_{n=0}^\infty \operatorname{PL}(n)\, x^n = \prod_{k=1}^\infty \frac{1}{(1-x^k)^k} = 1+x+3x^2+6x^3+13x^4+24x^5+\cdots</math>
+(סדרה A000219 ב-OEIS). היא נקראת לעיתים '''פונקציית מקמהון''', על שם פרסי אלכסנדר מקמהון שגילה אותה. זו המקבילה הדו-ממדית לנוסחת המכפלה של [[לאונרד אוילר|אוילר]] למספר החלוקות. לא ידועה נוסחה מקבילה לחלוקות בממדים גבוהים יותר ([[חלוקה מוצקה|חלוקות מוצקות]]).
+
+מגזירה לוגריתמית של הפונקציה היוצרת מתקבלת נוסחת נסיגה נוחה לחישוב:
+:<math>n\,\operatorname{PL}(n)=\sum_{k=1}^n\sigma_2(k)\,\operatorname{PL}(n-k),\qquad \sigma_2(k)=\sum_{d\mid k}d^2 .</math>
+
+את האסימפטוטיקה של <math>\operatorname{PL}(n)</math> חישב לראשונה א. מ. רייט.{{הערה|1=<span dir="ltr">E. M. Wright, Asymptotic partition formulae I. Plane partitions, Quarterly Journal of Mathematics 1 (1931), 177–189; the misprint in Wright's paper was corrected by L. Mutafchiev, E. Kamenov, C. R. Acad. Bulgare Sci. 59 (2006), 361.</span>|כיווון=שמאל}} עבור <math>n</math> גדול,
+:<math>\operatorname{PL}(n)\sim \frac{ \zeta(3)^{7/36}}{\sqrt{12\pi}}\left(\frac{n}{2}\right)^{-25/36} \exp\left(3\, \zeta(3)^{1/3} \left(\frac{n}2\right)^{2/3}+ \zeta'(-1)\right),</math>
+ובערכים מספריים
+:<math>\ln \operatorname{PL}(n) \approx 2.00945\,n^{2/3} -0.69444 \ln n -1.4631 .</math>
+בדקנו בחישוב: עבור <math>n=3000</math> היחס בין <math>\operatorname{PL}(n)</math> המדויק לנוסחה האסימפטוטית הוא <math>0.9988</math>.
+
+== חלוקות מישוריות בתיבה ==
+בערך ב-1896 מצא מקמהון את הפונקציה היוצרת של החלוקות המישוריות שהן תת-קבוצות של התיבה <math>\mathcal{B}(r,s,t)=\{(i,j,k): 1\le i\le r,\ 1\le j\le s,\ 1\le k\le t\}</math>, כלומר בעלות לכל היותר <math>r</math> שורות, <math>s</math> עמודות ו-<math>t</math> קוביות בכל ערימה:{{הערה|1=<span dir="ltr">P. A. MacMahon, Memoir on the theory of the partition of numbers, Part I, Philosophical Transactions of the Royal Society A 187 (1896); P. A. MacMahon, Combinatory Analysis, Vol. 2, Cambridge, 1916, §429, §494–495.</span>|כיווון=שמאל}}
+:<math> \sum_{\pi\subseteq\mathcal{B}(r,s,t)}q^{|\pi|}=\prod_{i=1}^r\prod_{j=1}^s\frac{1-q^{i+j+t-1}}{1-q^{i+j-1}}=\prod_{i=1}^r\prod_{j=1}^s\prod_{k=1}^t\frac{1-q^{i+j+k-1}}{1-q^{i+j+k-2}} .</math>
+הצבת <math>q=1</math> (אחרי צמצום) נותנת את המספר הכולל <math>N_1(r,s,t)</math> של החלוקות המישוריות בתיבה:
+:<math>N_1(r,s,t)=\prod_{i=1}^{r}\prod_{j=1}^{s}\frac{i+j+t-1}{i+j-1}=\prod_{k=1}^t \frac{(r+s+k-1)!\,(k-1)!}{(r+k-1)!\,(s+k-1)!}.</math>
+במקרה המישורי <math>t=1</math> מתקבל ה[[מקדם בינומי|מקדם הבינומי]] <math>\binom{r+s}{r}</math> (מספר המסלולים בשריג). למשל, <math>N_1(2,2,2)=20</math> ו-<math>N_1(4,4,4)=232848</math>.
+
+ההטלה האיזומטרית של הקוביות נותנת התאמה חד-חד-ערכית בין החלוקות המישוריות בתיבה <math>r\times s\times t</math> לבין ריצופים של משושה שצלעותיו <math>r,s,t,r,s,t</math> במעוינים.{{הערה|name=Ku|1=<span dir="ltr">G. Kuperberg, Symmetries of plane partitions and the permanent-determinant method, Journal of Combinatorial Theory, Series A 68 (1994), 115–151.</span>|כיווון=שמאל}}
+
+== חלוקות מישוריות מיוחדות ==
+על קבוצות הקוביות פועלת [[החבורה הסימטרית]] <math>S_3</math>, שמתמירה את שלוש הקואורדינטות; היא מכלילה את פעולת ה"צמידות" של חלוקות רגילות. בעזרתה מגדירים כמה מחלקות סימטריה. נסמן ב-<math>N_i(r,s,t)</math> את מספר החלוקות בתיבה מהמחלקה ה-<math>i</math>.
+
+=== חלוקות סימטריות ===
+חלוקה מישורית '''סימטרית''' אם <math>\pi_{i,j}=\pi_{j,i}</math> לכל <math>i,j</math>, כלומר הגוף סימטרי ביחס למישור <math>x=y</math>. למשל:
+:<math> \begin{matrix} 4 &3 &3 &2 &1\\ 3 &3 &2 &1 \\ 3 &2 &2 &1 \\ 2 &1 &1 \\ 1 \end{matrix} </math>
+(סכום 35). ב-1898 ניסח מקמהון השערה על הפונקציה היוצרת של החלוקות הסימטריות ב-<math>\mathcal B(r,r,t)</math> ('''השערת מקמהון'''). ב-1972 שיערו אדוארד בנדר ו[[דונלד קנות']] נוסחה סגורה פשוטה לפונקציה היוצרת של חלוקות מישוריות עם לכל היותר <math>r</math> שורות וירידה ממש לאורך השורות,{{הערה|1=<span dir="ltr">E. A. Bender, D. E. Knuth, Enumeration of plane partitions, Journal of Combinatorial Theory, Series A 13 (1972), 40–54.</span>|כיווון=שמאל}} וג'ורג' אנדרוז הראה ששתי ההשערות שקולות. השערת מקמהון הוכחה בידי אנדרוז ב-1977, ומקדונלד נתן הוכחה אחרת. עבור <math>q=1</math>:
+:<math>N_2(r,r,t)=\prod_{i=1}^{r}\frac{2i+t-1}{2i-1}\prod_{1\le i\lt j\le r}\frac{i+j+t-1}{i+j-1}.</math>
+
+=== חלוקות סימטריות מחזורית ===
+חלוקה מישורית '''סימטרית מחזורית''' אם קבוצת הקוביות שלה סגורה תחת <math>(i,j,k)\mapsto(j,k,i)</math>. באופן שקול, השורה ה-<math>i</math> (כחלוקה רגילה) צמודה לעמודה ה-<math>i</math>. מקדונלד שיער נוסחה למספרן ב-<math>\mathcal B(r,r,r)</math> ('''השערת מקדונלד'''). אנדרוז הוכיח ב-1979 את המקרה <math>q=1</math> (ה"השערה החלשה"), ושלוש שנים אחר כך הוכיחו מילס, רובינס ורמזי את המקרה הכללי:{{הערה|1=<span dir="ltr">W. H. Mills, D. P. Robbins, H. Rumsey, Proof of the Macdonald conjecture, Inventiones Mathematicae 66 (1982), 73–88.</span>|כיווון=שמאל}}
+:<math>N_3(r,r,r)=\prod_{i=1}^{r}\left[\frac{3i-1}{3i-2}\prod_{j=i}^r\frac{i+j+r-1}{2i+j-1}\right].</math>
+
+=== חלוקות סימטריות לחלוטין ===
+חלוקה מישורית '''סימטרית לחלוטין''' אם היא סימטרית וגם סימטרית מחזורית, כלומר קבוצת הקוביות סגורה תחת כל שש התמורות של הקואורדינטות. מקדונלד מצא את מספרן ב-<math>\mathcal B(r,r,r)</math>:
+:<math> N_4(r,r,r)=\prod_{1\le i\le j\le k\le r} \frac{i+j+k-1}{i+j+k-2}.</math>
+את הנוסחה הוכיח לראשונה ג'ון סטמברידג' ב-1995,{{הערה|1=<span dir="ltr">J. R. Stembridge, The enumeration of totally symmetric plane partitions, Advances in Mathematics 111 (1995), 227–243.</span>|כיווון=שמאל}} ואחר כך (2005) אנדרוז, פאולה ושניידר. אנדרוז ורובינס ניסחו גם q-אנלוג ('''השערת q-TSPP'''):
+:<math> \sum_{\pi\subseteq\mathcal{B}(r,r,r)/S_3}q^{|\pi|}=\prod_{1\leq i\leq j\leq k\leq r} \frac{1-q^{i+j+k-1}}{1-q^{i+j+k-2}},</math>
+כאשר בצד שמאל סוכמים על מסלולי הקוביות. ההשערה הוכחה ב-2011 בידי כריסטוף קוטשן, מנואל קאוורס ודורון צילברגר, בעזרת חישוב סימבולי ממוחשב.{{הערה|1=<span dir="ltr">C. Koutschan, M. Kauers, D. Zeilberger, A proof of George Andrews' and David Robbins' q-TSPP conjecture, PNAS 108 (2011), 2196–2199.</span>|כיווון=שמאל}}
+
+=== חלוקות משלימות את עצמן ===
+חלוקה מישורית בתיבה <math>r\times s\times t</math> '''משלימה את עצמה''' אם <math>\pi_{i,j}+\pi_{r-i+1,s-j+1}=t</math> לכל <math>i,j</math>, כלומר המשלים שלה בתיבה, מסובב ב-180°, הוא היא עצמה. לשם כך <math>rst</math> חייב להיות זוגי. למשל, בתיבה <math>3\times5\times4</math>:
+:<math> \begin{matrix} 4 &4 &3 &2 &1\\ 4 &2 &2 &2 &0\\ 3 &2 &1 &0 &0 \end{matrix} </math>
+ריצ'רד סטנלי שיער ואחר כך הוכיח נוסחאות למספרן:{{הערה|name=St86|1=<span dir="ltr">R. P. Stanley, Symmetries of plane partitions, Journal of Combinatorial Theory, Series A 43 (1986), 103–113.</span>|כיווון=שמאל}}
+:<math> N_5(2r,2s,2t)=N_1(r,s,t)^2,</math>
+:<math> N_5(2r+1,2s,2t)=N_1(r,s,t)\,N_1(r+1,s,t),</math>
+:<math> N_5(2r+1,2s+1,2t)=N_1(r+1,s,t)\,N_1(r,s+1,t).</math>
+ההוכחה משתמשת בפונקציות שור, והיא נותנת גם q-אנלוג.
+
+=== חלוקות סימטריות מחזורית ומשלימות את עצמן ===
+רובינס שיער (בהתכתבות עם סטנלי) שמספר החלוקות המישוריות שהן גם סימטריות מחזורית וגם משלימות את עצמן בתיבה <math>2r\times2r\times2r</math> הוא
+:<math> N_6(2r,2r,2r)=D_r^2,\qquad D_r=\prod_{j=0}^{r-1}\frac{(3j+1)!}{(r+j)!},</math>
+כאשר <math>D_r</math> הוא מספר מטריצות הסימנים המתחלפים מגודל <math>r\times r</math> (<math>D_1,D_2,\dots=1,2,7,42,429,\dots</math>). גרג קופרברג הוכיח זאת ב-1994.{{הערה|name=Ku}}
+
+=== חלוקות סימטריות לחלוטין ומשלימות את עצמן ===
+מילס, רובינס ורמזי שיערו שמספר החלוקות המישוריות הסימטריות לחלוטין והמשלימות את עצמן בתיבה <math>2r\times2r\times2r</math> הוא
+:<math> N_7(2r,2r,2r)=D_r ,</math>
+כלומר שווה למספר מטריצות הסימנים המתחלפים. אנדרוז הוכיח זאת ב-1994.{{הערה|1=<span dir="ltr">G. E. Andrews, Plane partitions V: The TSSCPP conjecture, Journal of Combinatorial Theory, Series A 66 (1994), 28–39.</span>|כיווון=שמאל}} עד היום לא ידועה התאמה חד-חד-ערכית מפורשת בין שתי המשפחות.
+
+== קוד ==
+התוכנית מחשבת את <math>\operatorname{PL}(n)</math> בנוסחת הנסיגה ומשווה לאסימפטוטיקה, ואחר כך מונה בחיפוש ישיר את כל החלוקות המישוריות בתיבות קטנות ובודקת את כל נוסחאות הספירה שבערך.
+<div dir="ltr"><pre>
+import itertools, math
+from fractions import Fraction as F
+from mpmath import mp, mpf, zeta, sqrt, pi, exp, diff
+
+N = 3000
+sig2 = [0] * (N + 1)
+for d in range(1, N + 1):
+    for m in range(d, N + 1, d):
+        sig2[m] += d * d
+PL = [1] + [0] * N
+for n in range(1, N + 1):
+    PL[n] = sum(sig2[k] * PL[n - k] for k in range(1, n + 1)) // n
+print("PL(n):", PL[:11])
+mp.dps = 30
+for n in (100, 1000, 3000):
+    asym = zeta(3) ** (mpf(7) / 36) / sqrt(12 * pi) * (mpf(n) / 2) ** (-mpf(25) / 36) * \
+           exp(3 * zeta(3) ** (mpf(1) / 3) * (mpf(n) / 2) ** (mpf(2) / 3) + diff(zeta, -1))
+    print(f"n={n}: PL(n)/asymptotic = {mp.nstr(PL[n] / asym, 6)}")
+
+def plane_partitions(r, s, t):
+    rows = [w for w in itertools.product(range(t, -1, -1), repeat=s) if all(w[i] >= w[i + 1] for i in range(s - 1))]
+    def rec(prev, acc):
+        if len(acc) == r:
+            yield tuple(acc)
+            return
+        for w in rows:
+            if prev is None or all(a <= b for a, b in zip(w, prev)):
+                yield from rec(w, acc + [w])
+    return list(rec(None, []))
+
+cubes = lambda P: {(i, j, k) for i, w in enumerate(P) for j, h in enumerate(w) for k in range(h)}
+symmetric = lambda P: all(P[i][j] == P[j][i] for i in range(len(P)) for j in range(len(P)))
+cyclic = lambda P: (lambda C: all((j, k, i) in C for i, j, k in C))(cubes(P))
+selfcompl = lambda P, t: all(P[i][j] + P[-1 - i][-1 - j] == t for i in range(len(P)) for j in range(len(P[0])))
+
+N1 = lambda r, s, t: math.prod(F(i + j + t - 1, i + j - 1) for i in range(1, r + 1) for j in range(1, s + 1))
+N2 = lambda r, t: math.prod(F(2 * i + t - 1, 2 * i - 1) for i in range(1, r + 1)) * \
+                  math.prod(F(i + j + t - 1, i + j - 1) for i in range(1, r + 1) for j in range(i + 1, r + 1))
+N3 = lambda r: math.prod(F(3 * i - 1, 3 * i - 2) * math.prod(F(i + j + r - 1, 2 * i + j - 1) for j in range(i, r + 1))
+                         for i in range(1, r + 1))
+N4 = lambda r: math.prod(F(i + j + k - 1, i + j + k - 2) for i in range(1, r + 1) for j in range(i, r + 1) for k in range(j, r + 1))
+D = lambda r: math.prod(F(math.factorial(3 * j + 1), math.factorial(r + j)) for j in range(r))
+
+for box in ((2, 2, 2), (2, 3, 4), (3, 3, 3), (4, 4, 4)):
+    print("box", box, ": count", len(plane_partitions(*box)), " formula", N1(*box))
+for r, t in ((2, 3), (3, 3), (4, 4), (3, 5)):
+    print(f"symmetric in {r}x{r}x{t}:", sum(map(symmetric, plane_partitions(r, r, t))), " formula", N2(r, t))
+for r in (2, 3, 4):
+    P = plane_partitions(r, r, r)
+    print(f"r={r}: cyclically symmetric {sum(map(cyclic, P))} (formula {N3(r)}),",
+          f"totally symmetric {sum(1 for p in P if cyclic(p) and symmetric(p))} (formula {N4(r)})")
+for r, s, t in ((2, 2, 4), (3, 4, 2), (3, 3, 2), (4, 4, 2)):
+    R, S, T = r // 2, s // 2, t // 2
+    formula = {(0, 0): N1(R, S, T) ** 2, (1, 0): N1(R, S, T) * N1(R + 1, S, T), (1, 1): N1(R + 1, S, T) * N1(R, S + 1, T)}[(r % 2, s % 2)]
+    print(f"self-complementary in {r}x{s}x{t}:", sum(selfcompl(p, t) for p in plane_partitions(r, s, t)), " formula", formula)
+for r in (1, 2):
+    P = plane_partitions(2 * r, 2 * r, 2 * r)
+    print(f"box {2 * r}^3: cyclic + self-compl. {sum(1 for p in P if cyclic(p) and selfcompl(p, 2 * r))} (D_r^2 = {D(r) ** 2}),",
+          f"totally sym. + self-compl. {sum(1 for p in P if cyclic(p) and symmetric(p) and selfcompl(p, 2 * r))} (D_r = {D(r)})")
+print("alternating sign matrix numbers D_r:", [int(D(r)) for r in range(1, 7)])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+PL(n): [1, 1, 3, 6, 13, 24, 48, 86, 160, 282, 500]
+n=100: PL(n)/asymptotic = 0.988807
+n=1000: PL(n)/asymptotic = 0.997598
+n=3000: PL(n)/asymptotic = 0.998846
+box (2, 2, 2) : count 20  formula 20
+box (2, 3, 4) : count 490  formula 490
+box (3, 3, 3) : count 980  formula 980
+box (4, 4, 4) : count 232848  formula 232848
+symmetric in 2x2x3: 20  formula 20
+symmetric in 3x3x3: 112  formula 112
+symmetric in 4x4x4: 2772  formula 2772
+symmetric in 3x3x5: 672  formula 672
+r=2: cyclically symmetric 5 (formula 5), totally symmetric 5 (formula 5)
+r=3: cyclically symmetric 20 (formula 20), totally symmetric 16 (formula 16)
+r=4: cyclically symmetric 132 (formula 132), totally symmetric 66 (formula 66)
+self-complementary in 2x2x4: 9  formula 9
+self-complementary in 3x4x2: 18  formula 18
+self-complementary in 3x3x2: 9  formula 9
+self-complementary in 4x4x2: 36  formula 36
+box 2^3: cyclic + self-compl. 1 (D_r^2 = 1), totally sym. + self-compl. 1 (D_r = 1)
+box 4^3: cyclic + self-compl. 4 (D_r^2 = 4), totally sym. + self-compl. 2 (D_r = 2)
+alternating sign matrix numbers D_r: [1, 2, 7, 42, 429, 7436]
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית החלוקה (תורת המספרים)]]
+* [[חלוקה מוצקה]]
+* [[משולש מספרי החלוקה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:פונקציות אריתמטיות]]

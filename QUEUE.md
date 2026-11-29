@@ -730,7 +730,7 @@ Additive number theory:
 - [x] Nosarzewska's inequality
 - [x] Schinzel's theorem
 - [ ] Core partition
-- [ ] Plane partition
+- [x] Plane partition
 - [ ] Solid partition
 - [x] Triangle of partition numbers
 - [ ] Alcuin's sequence
