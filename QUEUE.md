@@ -523,7 +523,7 @@ Additive number theory:
 - [ ] Lone divider
 - [x] Magic square of squares
 - [ ] Minimal polynomial of 2cos(2pi/n)
-- [ ] Mirimanoff's congruence
+- [x] Mirimanoff's congruence
 - [ ] Multipartition
 - [x] Multiplicative digital root
 - [ ] Multiplicative independence

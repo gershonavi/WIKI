@@ -1,0 +1,76 @@
+ב[[תורת המספרים]], '''קונגרואנציה של מירימנוף''' (באנגלית: '''Mirimanoff's congruence''') היא אחת ממשפחה של קונגרואנציות ב[[חשבון מודולרי]] שכל פתרון של משוואת פרמה (במקרה הראשון) חייב לקיים. לכן, אם מראים שאין אפשרות לקיים אותן, נובע [[המשפט האחרון של פרמה]] עבור המעריך המתאים.{{הערה|1=בערך האנגלי נכתב שאלה ביטויים ש"אם הם מתקיימים, נובע מהם המשפט האחרון של פרמה". הכיוון הלוגי הפוך: הקונגרואנציות הן תנאים הכרחיים שפתרון נגדי היה חייב לקיים, ולכן הפרכה שלהן עבור ראשוני <math>p</math> נותנת את המשפט עבורו.}} מאז שהמשפט הוכח, לקונגרואנציות האלה יש בעיקר חשיבות היסטורית, אבל פולינומי מירימנוף מעניינים גם כשלעצמם. התוצאה היא של המתמטיקאי דמיטרי מירימנוף.
+
+== הגדרה ==
+פולינום מירימנוף ה-<math>n</math>-י עבור ראשוני <math>p</math> הוא
+:<math>\phi_n(t) = 1^{n-1}t + 2^{n-1}t^2 + \cdots + (p-1)^{n-1} t^{p-1}=\sum_{k=1}^{p-1}k^{n-1}t^k.</math>
+
+נניח ש-<math>X^p+Y^p+Z^p=0</math>, עם <math>X,Y,Z</math> שלמים שאף אחד מהם אינו מתחלק ב-<math>p</math> (זה "המקרה הראשון" של המשפט האחרון של פרמה). יהי <math>t</math> אחד מששת הערכים
+:<math>-\frac XY,\ -\frac YX,\ -\frac XZ,\ -\frac ZX,\ -\frac YZ,\ -\frac ZY,</math>
+כשהם מתפרשים כשאריות מודולו <math>p</math>. אז
+:<math>\phi_{p-1}(t) \equiv 0 \pmod p,</math>
+:<math>\phi_{p-j}(t)\,\phi_{j}(t) \equiv 0 \pmod p,\qquad j=2,3,\dots,\tfrac{p-1}{2}.</math>
+כלומר, הרשימה היא <math>\phi_{p-2}\phi_2,\ \phi_{p-3}\phi_3,\ \dots,\ \phi_{(p+1)/2}\phi_{(p-1)/2}</math>.
+
+'''דוגמה.''' עבור <math>p=5</math>:
+:<math>\phi_1(t)=t+t^2+t^3+t^4,\quad \phi_2(t)=t+2t^2+3t^3+4t^4,\quad \phi_4(t)=t+8t^2+27t^3+64t^4.</math>
+מודולו 5 מתקיים <math>\phi_4(t)\equiv t+3t^2+2t^3+4t^4</math>.
+
+== קונגרואנציות נוספות ==
+מירימנוף הוכיח גם את התוצאות הבאות:
+* אם <math>p</math> ראשוני אי-זוגי (גדול מ-9) שאינו מחלק לפחות אחד מהמונים של [[מספרי ברנולי]] <math>B_{p-3},B_{p-5},B_{p-7},B_{p-9}</math>, אז המקרה הראשון של המשפט האחרון של פרמה, שבו <math>p</math> אינו מחלק את <math>X</math>, <math>Y</math> או <math>Z</math> במשוואה <math>X^p+Y^p+Z^p=0</math>, נכון עבור <math>p</math>.
+* אם המקרה הראשון של המשפט האחרון של פרמה נכשל עבור הראשוני <math>p</math>, אז <math>3^{p-1} \equiv 1 \pmod{p^2}</math>.
+
+=== ראשוני מירימנוף ===
+[[מספר ראשוני]] שמקיים <math>3^{p-1} \equiv 1 \pmod{p^2}</math> נקרא לעיתים '''ראשוני מירימנוף''', בהקבלה ל[[ראשוני ויפריך]], שהוא ראשוני המקיים <math>2^{p-1} \equiv 1 \pmod{p^2}</math>. באופן שקול, <math>p</math> הוא ראשוני מירימנוף אם [[מנת פרמה]] <math>q_p(3)=\tfrac{3^{p-1}-1}{p}</math> מתחלקת ב-<math>p</math>.
+
+קיומם של ראשוניים שמקיימים קונגרואנציות כאלה היה ידוע הרבה לפני שהתגלה הקשר שלהם למקרה הראשון של המשפט האחרון של פרמה. אבל בעוד שראשוני ויפריך הראשון נמצא רק אחרי ההתפתחויות התאורטיות האלה ובעקבותיהן, ראשוני מירימנוף הראשון קטן כל כך שהוא היה ידוע עוד לפני שמירימנוף ניסח את הקשר למשפט פרמה ב-1910. ייתכן שזו הסיבה שחלק מהכותבים נמנעים מהשם "ראשוני מירימנוף".
+
+כבר במאמרו מ-1895 רמז מירימנוף למבחן מסובך למדי לראשוניים האלה, שנובע מנוסחה ש[[ג'יימס ג'וזף סילבסטר|סילבסטר]] פרסם ב-1861. למבחן זה ערך חישובי קטן אך עניין תאורטי רב. לרך (Lerch) פישט אותו מאוד ב-1905, והראה שבאופן כללי, עבור <math>p\gt 3</math>,
+:<math>3^{p-1} \equiv 1-\frac 23\, p\left( 1 + \frac 12 + \frac 13 + \cdots + \frac{1}{\lfloor p/3 \rfloor}\right) \pmod {p^2},</math>
+כאשר החילוק מתפרש כהופכי מודולו <math>p^2</math>. לכן ראשוני הוא ראשוני מירימנוף אם ורק אם הוא מחלק את הביטוי שבסוגריים, כלומר את המונה של המספר ההרמוני <math>H_{\lfloor p/3\rfloor}</math> (ראו [[הסדרה ההרמונית]]).
+
+'''דוגמה.''' עבור <math>p=11</math>: <math>\lfloor 11/3\rfloor=3</math> ו-<math>1+\tfrac12+\tfrac13=\tfrac{11}{6}</math>, שהמונה שלו מתחלק ב-11. אכן, <math>3^{10}=59049=488\cdot 121+1</math>, כלומר <math>3^{10}\equiv 1 \pmod{121}</math>.
+
+התנאי עודן במאמר חשוב של אמה להמר (1938), שבו היא עסקה בשאלה, הפתוחה עד היום, האם ייתכן שראשוני יקיים בו-זמנית את הקונגרואנציה של ויפריך ואת זו של מירימנוף.{{הערה|1=<span dir="ltr">E. Lehmer, On Congruences involving Bernoulli Numbers and the Quotients of Fermat and Wilson, Annals of Mathematics 39 (1938), 350–360.</span>|כיווון=שמאל}} ראשוני מירימנוף היחידים הידועים הם 11 ו-1006003 (סדרה A014127 ב-OEIS). נראה שהשני התגלה על ידי ק. א. קלוס ב-1965.{{הערה|1=<span dir="ltr">K. E. Kloss, Some Number-Theoretic Calculations, Journal of Research of the National Bureau of Standards B 69 (1965), 335–336.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחפשת ראשוני מירימנוף עד <math>1.1\cdot 10^6</math>, ובודקת את הנוסחה של לרך לכל הראשוניים <math>5\le p\lt 2000</math>. בדקנו בחישוב שהנוסחה מתקיימת לכל הראשוניים האלה.
+<div dir="ltr"><pre>
+from sympy import primerange
+
+def is_mirimanoff(p):
+    return pow(3, p - 1, p * p) == 1
+
+print([p for p in primerange(5, 1_100_000) if is_mirimanoff(p)])
+
+def lerch_rhs(p):
+    m = p * p
+    H = sum(pow(k, -1, m) for k in range(1, p // 3 + 1)) % m
+    return (1 - 2 * pow(3, -1, m) * H * p) % m
+
+print(all(pow(3, p - 1, p * p) == lerch_rhs(p) for p in primerange(5, 2000)))
+print(3**10 % 121)
+
+def phi(n, p):
+    """Coefficients (k^(n-1) mod p) of the n-th Mirimanoff polynomial."""
+    return [pow(k, n - 1, p) for k in range(1, p)]
+print(phi(4, 5))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[11, 1006003]
+True
+1
+[1, 3, 2, 4]
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">D. Mirimanoff, Sur le dernier théorème de Fermat, Comptes rendus de l'Académie des Sciences 150 (1910), 204–206.</span>
+* <span dir="ltr">M. Lerch, Zur Theorie des Fermatschen Quotienten, Mathematische Annalen 60 (1905), 471–490.</span>
+* <span dir="ltr">P. Ribenboim, 13 Lectures on Fermat's Last Theorem, Springer, 1979.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:המשפט האחרון של פרמה]]
+[[קטגוריה:חשבון מודולרי]]
