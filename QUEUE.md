@@ -742,7 +742,7 @@ Additive number theory:
 - [x] Boustrophedon transform
 - [x] Calkin–Wilf tree
 - [x] Centered hexagonal number
-- [ ] Complete sequence
+- [x] Complete sequence
 - [ ] Constant-recursive sequence
 - [ ] Coordination sequence
 - [x] Doubly triangular number

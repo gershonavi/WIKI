@@ -15,7 +15,7 @@
 עבור <math>n \gt 2</math>, כל שלושה מספרי אולם עוקבים <math>(U_{n-1}, U_n, U_{n+1})</math>, כאורכי צלעות שלמים, יוצרים משולש.{{הערה|1={{OEIS|A330909}}|כיווון=שמאל}}
 :''הוכחה:'' מהתכונה הקודמת, עבור <math>n \gt 2</math>, <math>U_{n-2} + U_n \ge U_{n+1}</math>. לכן <math>U_{n-1} + U_n \gt U_{n+1}</math>, וכיוון ש-<math>U_{n-1} \lt U_n \lt U_{n+1}</math>, [[אי-שוויון המשולש]] מתקיים.
 
-סדרת מספרי אולם היא סדרה שלמה.
+סדרת מספרי אולם היא [[סדרה שלמה]].
 :''הוכחה:'' לפי ההגדרה, <math>U_n = U_j + U_k</math>, כאשר <math>j \lt k \lt n</math>, והוא השלם הקטן ביותר שהוא סכום של שני מספרי אולם קטנים ושונים בדרך אחת בדיוק. פירוש הדבר שלכל <math>U_n</math> עם <math>n \gt 3</math>, הערך הגדול ביותר האפשרי של <math>U_j</math> הוא <math>U_{n-3}</math>, והערך הגדול ביותר האפשרי של <math>U_k</math> הוא <math>U_{n-1}</math>.{{הערה|שם=Recaman}}{{הערה|שם=Gibbs|1=<span dir="ltr">P. Gibbs, J. McCranie, The Ulam numbers up to one trillion, 2017, p. 1.</span>|כיווון=שמאל}} לכן <math>U_n \le U_{n-1} + U_{n-3} \lt 2U_{n-1}</math>, ו-<math>U_1 = 1</math>, <math>U_2 = 2</math>, <math>U_3 = 3</math>. זה תנאי מספיק לכך שמספרי אולם יהיו סדרה שלמה.
 
 לכל שלם <math>n \gt 1</math> יש תמיד לפחות מספר אולם אחד <math>U_j</math> כך ש-<math>n \le U_j \lt 2n</math>.
