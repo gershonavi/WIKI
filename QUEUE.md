@@ -779,7 +779,7 @@ Additive number theory:
 - [ ] Lucky numbers of Euler
 - [ ] Magic constant
 - [ ] Nonhypotenuse number
-- [ ] Odious number
+- [x] Odious number
 - [ ] Perrin number
 - [ ] Pi prime
 - [ ] Pillai sequence
