@@ -463,7 +463,7 @@ Additive number theory:
 - [x] Binomial number
 - [ ] Bost–Connes system
 - [ ] Brandt matrix
-- [ ] Brewer sum
+- [x] Brewer sum
 - [ ] Brjuno number
 - [ ] Büchi's problem
 - [ ] Cabtaxi number

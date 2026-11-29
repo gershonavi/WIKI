@@ -1,0 +1,54 @@
+ב[[מתמטיקה]], '''סכומי ברואר''' הם [[סכום קרקטרים|סכומי קרקטרים]] סופיים שהציג ב. ו. ברואר, וקשורים לסכומי יעקובסטל.{{הערה|שם=b61|1=<span dir="ltr">B. W. Brewer, On certain character sums, Transactions of the American Mathematical Society 99 (1961), no. 2, pp. 241–245.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">B. W. Brewer, On primes of the form u<sup>2</sup> + 5v<sup>2</sup>, Proceedings of the American Mathematical Society 17 (1966), no. 2, pp. 502–509.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>p</math> [[מספר ראשוני]] אי-זוגי ויהי <math>a \in \mathbb Z/p\mathbb Z</math>. '''סכום ברואר''' מוגדר כך:
+:<math>\Lambda_n(a) = \sum_{x \bmod p} \left(\frac{D_{n+1}(x, a)}{p}\right),</math>
+כאשר <math>\left(\frac{\cdot}{p}\right)</math> הוא [[שארית ריבועית|סמל לז'נדר]] ו-<math>D_n</math> הוא פולינום דיקסון, שמוגדר על ידי
+:<math>D_0(x, a) = 2, \quad D_1(x, a) = x, \quad D_{n+1}(x, a) = xD_n(x, a) - aD_{n-1}(x, a).</math>
+(בערך האנגלי <math>a</math> נלקח ב-<math>\mathbb Z/q\mathbb Z</math> עבור <math>q</math> חזקה של <math>p</math>, אבל הסכום והסמל הם מודולו <math>p</math>; כאן הניסוח הוא עבור <math>q = p</math>.)
+
+לפולינומי דיקסון יש תכונה מרכזית: <math>D_n\!\left(u + \tfrac{a}{u}, a\right) = u^n + \left(\tfrac{a}{u}\right)^n</math>. למשל <math>D_2(x, a) = x^2 - 2a</math> ו-<math>D_3(x, a) = x^3 - 3ax</math>, ואכן <math>(u + a/u)^3 - 3a(u + a/u) = u^3 + a^3/u^3</math>.
+
+'''דוגמה.''' עבור <math>p = 7</math>, <math>a = 1</math> ו-<math>n = 1</math>: <math>D_2(x, 1) = x^2 - 2</math>. הערכים עבור <math>x = 0, 1, \dots, 6</math> הם <math>-2, -1, 2, 7, 14, 23, 34</math>, כלומר מודולו 7: <math>5, 6, 2, 0, 0, 2, 6</math>. ה[[שארית ריבועית|שאריות הריבועיות]] מודולו 7 הן 1, 2, 4, ולכן סמלי לז'נדר הם <math>-1, -1, 1, 0, 0, 1, -1</math>, וסכומם <math>\Lambda_1(1) = -1</math>.
+
+== התאפסות ==
+סכום ברואר מתאפס כאשר <math>n + 1</math> [[מספרים זרים|זר]] ל-<math>p^2 - 1</math>.{{הערה|1=<span dir="ltr">בערך האנגלי נכתב שהסכום מתאפס כאשר n זר ל-q<sup>2</sup> − 1. עם ההגדרה שם (שמשתמשת ב-D<sub>n+1</sub>) זה אינו נכון: למשל עבור p = 3, n = 1, a = 1 מתקבל Λ<sub>1</sub>(1) = −1, אף ש-gcd(1, 8) = 1. בדקנו בחישוב שהתנאי gcd(n + 1, p<sup>2</sup> − 1) = 1 נותן התאפסות בכל המקרים, לכל ראשוני 3 ≤ p &lt; 40, ‏1 ≤ n &lt; 30 ו-a ≠ 0.</span>|כיווון=שמאל}}
+
+'''הסבר.''' כש-<math>m = n + 1</math> זר ל-<math>p^2 - 1</math>, ההעתקה <math>x \mapsto D_m(x, a)</math> היא [[תמורה (מתמטיקה)|פרמוטציה]] של <math>\mathbb F_p</math> (זו תכונה ידועה של פולינומי דיקסון עבור <math>a \ne 0</math>). לכן <math>D_m(x, a)</math> עובר על כל השאריות מודולו <math>p</math> בדיוק פעם אחת, והסכום שווה ל-<math>\sum_{y \bmod p} \left(\frac{y}{p}\right) = 0</math>, כי יש בדיוק <math>\tfrac{p-1}{2}</math> שאריות ריבועיות ואותו מספר של אי-שאריות.
+
+'''דוגמה.''' עבור <math>p = 7</math> (<math>p^2 - 1 = 48</math>) ו-<math>a = 1</math>, הערכים של <math>\Lambda_n(1)</math> עבור <math>n = 1, \dots, 7</math> הם <math>-1, 0, -1, 0, 3, 0, 3</math> (בדקנו בחישוב). הערכים עבור <math>n = 4</math> ו-<math>n = 6</math> מתאפסים בהתאם למשפט, כי <math>n + 1 = 5, 7</math> זרים ל-48. (גם עבור <math>n = 2</math> הסכום מתאפס, אף ש-<math>3 \mid 48</math>; התנאי מספיק אבל אינו הכרחי.)
+
+<div dir="ltr">
+<pre>
+from sympy import legendre_symbol
+
+def dickson(n, x, a, p):
+    d0, d1 = 2 % p, x % p
+    if n == 0:
+        return d0
+    for _ in range(n - 1):
+        d0, d1 = d1, (x * d1 - a * d0) % p
+    return d1
+
+def brewer(n, a, p):
+    s = 0
+    for x in range(p):
+        v = dickson(n + 1, x, a, p)
+        s += legendre_symbol(v, p) if v else 0
+    return s
+
+print([brewer(n, 1, 7) for n in range(1, 8)])   # [-1, 0, -1, 0, 3, 0, 3]
+</pre>
+</div>
+
+== מקורות ==
+<div dir="ltr">
+* B. C. Berndt, R. J. Evans, Sums of Gauss, Eisenstein, Jacobi, Jacobsthal, and Brewer, Illinois Journal of Mathematics 23 (1979), no. 3, pp. 374–437.
+* R. Lidl, H. Niederreiter, Finite Fields, 2nd ed., Encyclopedia of Mathematics and Its Applications 20, Cambridge University Press, 1997.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]
+[[קטגוריה:חשבון מודולרי]]
