@@ -774,7 +774,7 @@ Additive number theory:
 - [ ] K-regular sequence
 - [ ] Katydid sequence
 - [x] Kolakoski sequence
-- [ ] Leonardo number
+- [x] Leonardo number
 - [ ] Löschian number
 - [ ] Lucky numbers of Euler
 - [ ] Magic constant
