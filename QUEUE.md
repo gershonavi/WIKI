@@ -437,7 +437,7 @@ Additive number theory:
 - [x] Modular exponentiation
 - [x] Exponentiation by squaring
 - [x] Multiplicative order
-- [ ] Reduced residue system
+- [x] Reduced residue system
 - [ ] Fermat quotient
 - [ ] Tonelli–Shanks algorithm
 - [ ] Cipolla's algorithm

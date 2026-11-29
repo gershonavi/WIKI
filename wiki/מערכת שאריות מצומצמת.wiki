@@ -1,0 +1,82 @@
+ב[[מתמטיקה]], תת-קבוצה <math>R</math> של ה[[מספר שלם|מספרים השלמים]] נקראת '''מערכת שאריות מצומצמת מודולו''' <math>n</math> אם:
+# <math>\gcd(r, n) = 1</math> לכל <math>r</math> ב-<math>R</math>;
+# ב-<math>R</math> יש <math>\varphi(n)</math> איברים;
+# אין ב-<math>R</math> שני איברים [[חשבון מודולרי|שקולים]] מודולו <math>n</math>.{{הערה|שם=long|1=<span dir="ltr">C. T. Long, Elementary Introduction to Number Theory, 2nd ed., D. C. Heath, 1972, p. 85.</span>|כיווון=שמאל}}{{הערה|שם=pb|1=<span dir="ltr">A. J. Pettofrezzo, D. R. Byrkit, Elements of Number Theory, Prentice Hall, 1970, p. 104.</span>|כיווון=שמאל}}
+
+כאן <math>\varphi</math> היא [[פונקציית אוילר]]. במילים אחרות, מערכת שאריות מצומצמת מכילה נציג אחד בדיוק מכל מחלקת שאריות מודולו <math>n</math> שזרה ל-<math>n</math>.
+
+אפשר לקבל מערכת שאריות מצומצמת מודולו <math>n</math> ממערכת שאריות שלמה מודולו <math>n</math> על ידי השמטת כל המספרים שאינם [[מספרים זרים|זרים]] ל-<math>n</math>. למשל, מערכת שאריות שלמה מודולו 12 היא <math>\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11\}</math>. המספרים 1, 5, 7 ו-11 הם היחידים בקבוצה הזו שזרים ל-12, ולכן מערכת השאריות המצומצמת המתאימה מודולו 12 היא <math>\{1, 5, 7, 11\}</math>. את גודל הקבוצה הזו אפשר לחשב בעזרת פונקציית אוילר: <math>\varphi(12) = 12\cdot\left(1 - \tfrac12\right)\left(1 - \tfrac13\right) = 4</math>. מערכות שאריות מצומצמות אחרות מודולו 12 הן למשל:
+* <math>\{13, 17, 19, 23\}</math>
+* <math>\{-11, -7, -5, -1\}</math>
+* <math>\{-7, -13, 13, 31\}</math>
+* <math>\{35, 43, 53, 61\}</math>
+
+בכל אחת מהן השאריות מודולו 12 הן שוב 1, 5, 7, 11, בסדר כלשהו. למשל בקבוצה השלישית: <math>-7 \equiv 5</math>, <math>-13 \equiv 11</math>, <math>13 \equiv 1</math> ו-<math>31 \equiv 7</math> (בדקנו בחישוב את כל ארבע הקבוצות).
+
+== תכונות ==
+* כל מספר במערכת שאריות מצומצמת מודולו <math>n</math> הוא [[חבורה ציקלית|יוצר]] של ה[[חבורה]] החיבורית של השלמים מודולו <math>n</math>: אם <math>\gcd(r, n) = 1</math>, הכפולות <math>r, 2r, \dots, nr</math> עוברות על כל השאריות מודולו <math>n</math>.
+* מחלקות השאריות של איברי מערכת שאריות מצומצמת מודולו <math>n</math> יוצרות חבורה ביחס לכפל מודולו <math>n</math> – [[חבורת אוילר|החבורה הכפלית של השלמים מודולו <math>n</math>]].
+* אם <math>\{r_1, r_2, \dots, r_{\varphi(n)}\}</math> מערכת שאריות מצומצמת מודולו <math>n</math> ו-<math>n > 2</math>, אז <math>\textstyle\sum_i r_i \equiv 0 \pmod n</math>.
+* אם <math>\{r_1, r_2, \dots, r_{\varphi(n)}\}</math> מערכת שאריות מצומצמת מודולו <math>n</math>, ו-<math>a</math> מספר שלם עם <math>\gcd(a, n) = 1</math>, אז גם <math>\{ar_1, ar_2, \dots, ar_{\varphi(n)}\}</math> מערכת שאריות מצומצמת מודולו <math>n</math>.{{הערה|1=<span dir="ltr">C. T. Long, Elementary Introduction to Number Theory, 2nd ed., D. C. Heath, 1972, p. 86; A. J. Pettofrezzo, D. R. Byrkit, Elements of Number Theory, Prentice Hall, 1970, p. 108.</span>|כיווון=שמאל}}
+
+=== הוכחות ===
+'''הכפלה ב-<math>a</math>.''' כל <math>ar_i</math> זר ל-<math>n</math>, כי גם <math>a</math> וגם <math>r_i</math> זרים ל-<math>n</math>. אם <math>ar_i \equiv ar_j \pmod n</math>, אז אפשר לכפול בהופכי של <math>a</math> מודולו <math>n</math> ולקבל <math>r_i \equiv r_j</math>, ולכן <math>i = j</math>. כך יש <math>\varphi(n)</math> מספרים זרים ל-<math>n</math> ששונים זה מזה מודולו <math>n</math>, כלומר מערכת שאריות מצומצמת.
+
+דוגמה: מודולו 12 עם <math>a = 7</math>, הקבוצה <math>\{1, 5, 7, 11\}</math> הופכת ל-<math>\{7, 35, 49, 77\} \equiv \{7, 11, 1, 5\}</math> – אותן שאריות בסדר אחר.
+
+'''הסכום.''' אם <math>r</math> זר ל-<math>n</math> אז גם <math>n - r</math> זר ל-<math>n</math>. עבור <math>n > 2</math> אף שארית אינה שווה לנגדית שלה (<math>r \equiv -r</math> היה נותן <math>n \mid 2r</math>, ובגלל ש-<math>\gcd(r, n) = 1</math>, <math>n \mid 2</math>). לכן השאריות מתחלקות לזוגות <math>\{r, -r\}</math> שסכום כל אחד מהם 0 מודולו <math>n</math>. למשל <math>1 + 5 + 7 + 11 = 24 \equiv 0 \pmod{12}</math>. עבור <math>n = 2</math> הטענה אינה נכונה: המערכת <math>\{1\}</math> סכומה 1.
+
+== שימוש: הוכחת משפט אוילר ==
+התכונה של ההכפלה ב-<math>a</math> נותנת הוכחה קצרה ל[[משפט אוילר]]: אם <math>\gcd(a, n) = 1</math> אז <math>a^{\varphi(n)} \equiv 1 \pmod n</math>.
+
+מכיוון ש-<math>\{ar_i\}</math> ו-<math>\{r_i\}</math> הן שתיהן מערכות שאריות מצומצמות, הן מכילות אותן שאריות בסדר אחר, ולכן המכפלות שלהן שקולות:
+:<math>\prod_{i=1}^{\varphi(n)} (ar_i) \equiv \prod_{i=1}^{\varphi(n)} r_i \pmod n,</math>
+ולכן
+:<math>a^{\varphi(n)} P \equiv P \pmod n,</math>
+כאשר <math>P = \prod r_i</math>. המכפלה <math>P</math> זרה ל-<math>n</math>, ולכן אפשר לצמצם בה ולקבל <math>a^{\varphi(n)} \equiv 1</math>.
+
+'''דוגמה מלאה: <math>n = 12</math>, <math>a = 7</math>.''' כאן <math>P = 1\cdot 5\cdot 7\cdot 11 = 385 = 32\cdot 12 + 1 \equiv 1 \pmod{12}</math>. המכפלה של הקבוצה המוכפלת היא <math>7^4 \cdot 385</math>, והיא חייבת להיות שקולה ל-385, ולכן <math>7^4 \equiv 1 \pmod{12}</math>. ואכן <math>7^2 = 49 \equiv 1</math>, ולכן <math>7^4 \equiv 1</math>.
+
+== המכפלה של מערכת שאריות מצומצמת ==
+המכפלה <math>P</math> של מערכת שאריות מצומצמת היא תמיד <math>\pm 1</math> מודולו <math>n</math>, כי כל שארית מתבטלת עם ההופכי שלה, ונשארות רק השאריות שהן ההופכיות של עצמן (פתרונות של <math>x^2 \equiv 1</math>). לפי הכללה של גאוס ל[[משפט וילסון]]:
+:<math>P \equiv -1 \pmod n</math> אם <math>n = 4</math>, <math>n = p^k</math> או <math>n = 2p^k</math> (כאשר <math>p</math> ראשוני אי-זוגי), ו-<math>P \equiv 1</math> בכל מקרה אחר עם <math>n > 2</math>.
+אלה בדיוק הערכים של <math>n</math> שעבורם יש [[איבר פרימיטיבי|שורש פרימיטיבי]] מודולו <math>n</math>. כשהמודולוס ראשוני, <math>P = (p-1)!</math>, וזה משפט וילסון עצמו.
+
+דוגמאות (בדקנו בחישוב):
+{| class="wikitable" style="text-align:center"
+! <math>n</math> !! מערכת שאריות מצומצמת !! <math>P</math> !! <math>P \bmod n</math>
+|-
+| 7 || 1, 2, 3, 4, 5, 6 || 720 || <math>6 \equiv -1</math>
+|-
+| 8 || 1, 3, 5, 7 || 105 || 1
+|-
+| 9 || 1, 2, 4, 5, 7, 8 || 2240 || <math>8 \equiv -1</math>
+|-
+| 10 || 1, 3, 7, 9 || 189 || <math>9 \equiv -1</math>
+|-
+| 12 || 1, 5, 7, 11 || 385 || 1
+|-
+| 15 || 1, 2, 4, 7, 8, 11, 13, 14 || 896&nbsp;896 || 1
+|}
+
+== ראו גם ==
+* [[חבורת אוילר]]
+* [[יחס שקילות]]
+* [[פונקציית אוילר]]
+* [[מחלק משותף מקסימלי]]
+* [[חשבון מודולרי]]
+* [[סדר כפלי]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* Calvin T. Long, ''Elementary Introduction to Number Theory'', 2nd ed., D. C. Heath and Company, Lexington, 1972.
+* Anthony J. Pettofrezzo, Donald R. Byrkit, ''Elements of Number Theory'', Prentice Hall, Englewood Cliffs, 1970.
+</div>
+
+== קישורים חיצוניים ==
+* <span dir="ltr">[https://mathworld.wolfram.com/ReducedResidueSystem.html Reduced residue system], MathWorld</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
