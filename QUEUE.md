@@ -773,7 +773,7 @@ Additive number theory:
 - [ ] Jordan–Pólya number
 - [ ] K-regular sequence
 - [ ] Katydid sequence
-- [ ] Kolakoski sequence
+- [x] Kolakoski sequence
 - [ ] Leonardo number
 - [ ] Löschian number
 - [ ] Lucky numbers of Euler
