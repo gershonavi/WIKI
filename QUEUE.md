@@ -506,7 +506,7 @@ Additive number theory:
 - [x] Harmonic number (קיים: הסדרה ההרמונית)
 - [ ] Hodge–Arakelov theory
 - [ ] Hodge–Tate module
-- [ ] Hundred Fowls Problem
+- [x] Hundred Fowls Problem
 - [ ] Hurwitz class number
 - [ ] Hyperharmonic number
 - [ ] Ideal number
