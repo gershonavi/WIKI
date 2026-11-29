@@ -146,8 +146,12 @@ x^2=\left(\frac{2at}{t^2+1}\right)^2
 
 
 ---
+**בקורס:** [שיעור 8: משוואות דיופנטיות וסכומי ריבועים](../course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
+
+
+---
 קטגוריות: [משוואות דיופנטיות](../categories/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 
 
 ---
-<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%91%D7%A2%D7%99%D7%94%20II.8%20%D7%A9%D7%9C%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%95%D7%A1.wiki)</sub>
+<sub>מבוסס על הערך [Diophantus II.VIII](https://en.wikipedia.org/wiki/Diophantus_II.VIII) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Diophantus_II.VIII&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%91%D7%A2%D7%99%D7%94%20II.8%20%D7%A9%D7%9C%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%95%D7%A1.wiki)</sub>
