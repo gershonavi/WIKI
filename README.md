@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (611)
+## ערכים (613)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -226,6 +226,7 @@
 * [השערת חורמחטיח](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%97%D7%95%D7%A8%D7%9E%D7%97%D7%98%D7%99%D7%97.md) – Goormaghtigh conjecture
 * [השערת לנדר, פרקין וסלפרידג'](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%9C%D7%A0%D7%93%D7%A8%2C%20%D7%A4%D7%A8%D7%A7%D7%99%D7%9F%20%D7%95%D7%A1%D7%9C%D7%A4%D7%A8%D7%99%D7%93%D7%92%27.md) – Lander, Parkin, and Selfridge conjecture
 * [מספר מרקוב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A7%D7%95%D7%91.md) – Markov number
+* [מספר קאבטקסי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%90%D7%91%D7%98%D7%A7%D7%A1%D7%99.md) – Cabtaxi number
 * [משוואת ארדש–מוזר](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%9E%D7%95%D7%96%D7%A8.md) – Erdős–Moser equation
 * [משוואת ליונגרן](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%9C%D7%99%D7%95%D7%A0%D7%92%D7%A8%D7%9F.md) – Ljunggren's equation
 * [משוואת רמנוג'אן–נגל](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F%E2%80%93%D7%A0%D7%92%D7%9C.md) – Ramanujan–Nagell equation
@@ -299,6 +300,7 @@
 * [מספר בלום](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%9C%D7%95%D7%9D.md) – Blum integer
 * [מספר ג'וגה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%92%27%D7%95%D7%92%D7%94.md) – Giuga number
 * [מספר הילברט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%94%D7%99%D7%9C%D7%91%D7%A8%D7%98.md) – Hilbert number
+* [מספר הרמוני-על](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%94%D7%A8%D7%9E%D7%95%D7%A0%D7%99-%D7%A2%D7%9C.md)
 * [מספר וודול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%95%D7%95%D7%93%D7%95%D7%9C.md) – Woodall number
 * [מספר וולסטנהולם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%95%D7%95%D7%9C%D7%A1%D7%98%D7%A0%D7%94%D7%95%D7%9C%D7%9D.md) – Wolstenholme number
 * [מספר חופשי מריבועים](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%95%D7%A4%D7%A9%D7%99%20%D7%9E%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%9D.md) – Square-free integer

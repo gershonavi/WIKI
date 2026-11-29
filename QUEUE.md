@@ -466,7 +466,7 @@ Additive number theory:
 - [x] Brewer sum
 - [ ] Brjuno number
 - [ ] Büchi's problem
-- [ ] Cabtaxi number
+- [x] Cabtaxi number
 - [x] Change-making problem
 - [ ] Character group
 - [x] Cobham's theorem

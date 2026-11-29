@@ -1,0 +1,79 @@
+ב[[מתמטיקה]], '''המספר ההרמוני-על''' ה-<math>n</math>-י מסדר <math>r</math>, שמסומן <math>H_n^{(r)}</math>, מוגדר באופן [[רקורסיה|רקורסיבי]] על ידי
+:<math>H_n^{(0)} = \frac{1}{n}</math>
+ו-
+:<math>H_n^{(r)} = \sum_{k=1}^n H_k^{(r-1)} \qquad (r > 0).</math>
+בפרט, <math>H_n = H_n^{(1)}</math> הוא [[הסדרה ההרמונית|המספר ההרמוני]] ה-<math>n</math>-י. כלומר, המספרים ההרמוניים-על מסדר <math>r</math> הם הסכומים החלקיים של המספרים ההרמוניים-על מסדר <math>r - 1</math>.
+
+'''דוגמה.''' המספרים ההרמוניים הם <math>1, \tfrac32, \tfrac{11}{6}, \tfrac{25}{12}, \dots</math>, ולכן המספרים ההרמוניים-על מסדר 2 הם הסכומים החלקיים שלהם:
+:<math>H_1^{(2)} = 1,\quad H_2^{(2)} = 1 + \tfrac32 = \tfrac52,\quad H_3^{(2)} = \tfrac52 + \tfrac{11}6 = \tfrac{13}3,\quad H_4^{(2)} = \tfrac{77}{12},\quad H_5^{(2)} = \tfrac{87}{10}.</math>
+
+[[ג'ון הורטון קונוויי|ג'ון קונוויי]] וריצ'רד גיי דנו במספרים ההרמוניים-על בספרם מ-1995, ''The Book of Numbers''.{{הערה|1=<span dir="ltr">J. H. Conway, R. K. Guy, The Book of Numbers, Copernicus, 1995, p. 258.</span>|כיווון=שמאל}}
+
+== זהויות ==
+מההגדרה נובע שהמספרים ההרמוניים-על מקיימים את [[נוסחת נסיגה|יחס הנסיגה]]
+:<math>H_n^{(r)} = H_{n-1}^{(r)} + H_n^{(r-1)}.</math>
+במקום הנסיגה יש נוסחה יעילה יותר לחישוב המספרים האלה:
+:<math>H_n^{(r)} = \binom{n+r-1}{r-1}\left(H_{n+r-1} - H_{r-1}\right).</math>
+למשל, <math>H_3^{(2)} = \binom{4}{1}\left(H_4 - H_1\right) = 4\left(\tfrac{25}{12} - 1\right) = \tfrac{13}{3}</math>. (בדקנו בחישוב את הנוסחה לכל <math>n \lt 15</math> ו-<math>r \lt 8</math>.)
+
+למספרים ההרמוניים-על יש קשר חזק לקומבינטוריקה של [[תמורה (מתמטיקה)|תמורות]]. ההכללה של הזהות
+:<math>H_n = \frac{1}{n!}\left[{n+1 \atop 2}\right]</math>
+(שבה <math>\left[{n \atop k}\right]</math> הוא [[מספר סטרלינג|מספר סטירלינג מהסוג הראשון]]) היא
+:<math>H_n^{(r)} = \frac{1}{n!}\left[{n+r \atop r+1}\right]_r,</math>
+כאשר <math>\left[{n \atop k}\right]_r</math> הוא מספר <math>r</math>-סטירלינג מהסוג הראשון.{{הערה|1=<span dir="ltr">A. T. Benjamin, D. Gaebler, R. Gaebler, A combinatorial approach to hyperharmonic numbers, Integers 3 (2003), pp. 1–9.</span>|כיווון=שמאל}}
+
+== התנהגות אסימפטוטית ==
+מהנוסחה עם המקדם הבינומי נובע בקלות שלכל סדר קבוע <math>r \ge 2</math>:{{הערה|שם=md10|1=<span dir="ltr">I. Mező, A. Dil, Hyperharmonic series involving Hurwitz zeta function, Journal of Number Theory 130 (2010), no. 2, pp. 360–369.</span>|כיווון=שמאל}}
+:<math>H_n^{(r)} \sim \frac{1}{(r-1)!}\, n^{r-1}\ln n,</math>
+כלומר המנה בין שני האגפים שואפת ל-1 כש-<math>n</math> שואף לאינסוף. (הסיבה: <math>\binom{n+r-1}{r-1} \sim \frac{n^{r-1}}{(r-1)!}</math>, ו-<math>H_{n+r-1} \sim \ln n</math>.) מסקנה מיידית היא ש-
+:<math>\sum_{n=1}^\infty \frac{H_n^{(r)}}{n^m} \lt \infty</math>
+כאשר <math>m > r</math>.
+
+== פונקציה יוצרת וטורים אינסופיים ==
+ה[[פונקציה יוצרת|פונקציה היוצרת]] של המספרים ההרמוניים-על היא
+:<math>\sum_{n=0}^\infty H_n^{(r)} z^n = -\frac{\ln(1 - z)}{(1 - z)^r}.</math>
+זה נובע מכך שהפונקציה היוצרת של <math>H_n^{(0)} = 1/n</math> היא <math>-\ln(1-z)</math>, ומעבר לסכומים חלקיים מתאים לכפל ב-<math>\frac{1}{1 - z}</math>. (בדקנו בחישוב עבור <math>r = 1, 2, 3</math>.)
+
+את הפונקציה היוצרת המעריכית קשה הרבה יותר למצוא. לכל <math>r = 1, 2, \dots</math>:
+:<math>\sum_{n=0}^\infty H_n^{(r)}\frac{t^n}{n!} = e^t\left(\sum_{n=1}^{r-1} H_n^{(r-n)}\frac{t^n}{n!} + \frac{(r-1)!}{(r!)^2}t^r\, {}_2F_2\left(1, 1; r+1, r+1; -t\right)\right),</math>
+כאשר <math>{}_2F_2</math> היא [[פונקציה היפרגאומטרית]]. המקרה <math>r = 1</math>, של המספרים ההרמוניים, הוא תוצאה קלאסית; את המקרה הכללי הוכיחו מזו ודיל ב-2009.{{הערה|1=<span dir="ltr">I. Mező, A. Dil, Euler–Seidel method for certain combinatorial numbers and a new characterization of Fibonacci sequence, Central European Journal of Mathematics 7 (2009), no. 2, pp. 310–321.</span>|כיווון=שמאל}}
+
+הקשר הבא מחבר את המספרים ההרמוניים-על ל[[פונקציית זטא של הורוויץ]]:{{הערה|שם=md10}}
+:<math>\sum_{n=1}^\infty \frac{H_n^{(r)}}{n^m} = \sum_{n=1}^\infty H_n^{(r-1)}\zeta(m, n) \qquad (r \ge 1,\ m \ge r + 1).</math>
+
+== מספרים הרמוניים-על שלמים ==
+ידוע שהמספרים ההרמוניים אינם שלמים לעולם, פרט למקרה <math>n = 1</math>. אפשר לשאול את אותה שאלה על המספרים ההרמוניים-על: האם יש מספרים הרמוניים-על שלמים? איסטוואן מזו הוכיח{{הערה|1=<span dir="ltr">I. Mező, About the non-integer property of the hyperharmonic numbers, Annales Univ. Sci. Budapest., Sect. Math. 50 (2007), pp. 13–20.</span>|כיווון=שמאל}} שעבור <math>r = 2</math> או <math>r = 3</math>, המספרים האלה אינם שלמים לעולם, פרט למקרה הטריוויאלי <math>n = 1</math>. הוא שיער שזה המצב תמיד, כלומר שהמספרים ההרמוניים-על מסדר <math>r</math> אינם שלמים לעולם פרט ל-<math>n = 1</math>. ר. אמראן וח. בלבשיר אישרו את ההשערה עבור מחלקה של פרמטרים.{{הערה|1=<span dir="ltr">R. A. Amrane, H. Belbachir, Non-integerness of class of hyperharmonic numbers, Annales Mathematicae et Informaticae 37 (2010), pp. 7–11. בערך האנגלי התוצאה שלהם מנוסחת באופן משובש ("H<sub>n</sub><sup>(4)</sup> is not integer for all r &lt; 26"), ולכן לא הבאנו את פרטיה.</span>|כיווון=שמאל}} גוראל וסרטבש הרחיבו את התוצאות לסדרים גבוהים,{{הערה|1=<span dir="ltr">H. Göral, D. C. Sertbaş, Almost all hyperharmonic numbers are not integers, Journal of Number Theory 171 (2017), pp. 495–526.</span>|כיווון=שמאל}} והראו גם ש-<math>H_n^{(r)}</math> אינו שלם לעולם כאשר <math>n</math> זוגי או [[חזקה של ראשוני]], או כאשר <math>r</math> אי-זוגי (ו-<math>n \gt 1</math>). בדקנו בחישוב שאין מספר הרמוני-על שלם עם <math>2 \le n \lt 40</math> ו-<math>1 \le r \lt 40</math>.
+
+תוצאה נוספת:{{הערה|1=<span dir="ltr">E. Alkan, H. Göral, D. C. Sertbaş, Hyperharmonic numbers can rarely be integers, Integers 18 (2018).</span>|כיווון=שמאל}} נסמן ב-<math>S(x)</math> את מספר המספרים ההרמוניים-על הלא-שלמים <math>H_n^{(r)}</math> עם <math>(n, r) \in [0, x] \times [0, x]</math>. אז, בהנחת [[השערת קרמר]],
+:<math>S(x) = x^2 + O(x\log^3 x).</math>
+מכיוון שמספר נקודות הסריג השלמות ב-<math>[0, x] \times [0, x]</math> הוא <math>x^2 + O(x)</math>, זה מראה שרוב המספרים ההרמוניים-על אינם שלמים.{{הערה|1=<span dir="ltr">בערך האנגלי נכתב x<sup>2</sup> + O(x<sup>2</sup>), שאינו מספיק למסקנה; מספר הנקודות הוא (⌊x⌋ + 1)<sup>2</sup> = x<sup>2</sup> + O(x).</span>|כיווון=שמאל}}
+
+השאלה הוכרעה לבסוף על ידי ד. צ'. סרטבש, שמצא שיש אינסוף מספרים הרמוניים-על שלמים, אם כי הם עצומים. המספר ההרמוני-על השלם הקטן ביותר שנמצא עד כה הוא{{הערה|1=<span dir="ltr">D. C. Sertbaş, Hyperharmonic integers exist, Comptes Rendus Mathématique 358 (2020).</span>|כיווון=שמאל}}
+:<math>H_{33}^{(64(2^{2659} - 1) + 32)}.</math>
+
+== קוד ==
+<div dir="ltr">
+<pre>
+from fractions import Fraction
+from math import comb
+
+def harmonic(n):
+    return sum((Fraction(1, k) for k in range(1, n + 1)), Fraction(0))
+
+def hyperharmonic(n, r):
+    return comb(n + r - 1, r - 1) * (harmonic(n + r - 1) - harmonic(r - 1))
+
+print([hyperharmonic(n, 2) for n in range(1, 6)])   # 1, 5/2, 13/3, 77/12, 87/10
+</pre>
+</div>
+
+== קישורים חיצוניים ==
+<div dir="ltr">
+* Eric W. Weisstein, [http://mathworld.wolfram.com/HarmonicNumber.html Harmonic Number], MathWorld
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:תורת המספרים]]
