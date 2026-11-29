@@ -1,0 +1,94 @@
+ב[[תורת המספרים]], '''חלוקה כפלית''' (באנגלית: '''multiplicative partition''') או '''פירוק לא סדור''' (unordered factorization) של מספר שלם <math>n</math> היא דרך לכתוב את <math>n</math> כמכפלה של מספרים שלמים גדולים מ-1, כאשר שתי מכפלות שנבדלות רק בסדר הגורמים נחשבות לאותה חלוקה. המספר <math>n</math> עצמו נחשב לאחת המכפלות האלה.
+
+חלוקות כפליות מקבילות לחקר של '''חלוקות רב-חלקיות''' (multipartite partitions), שהן [[פונקציית החלוקה (תורת המספרים)|חלוקות]] חיבוריות של סדרות סופיות של מספרים שלמים חיוביים, כשהחיבור נעשה רכיב-רכיב.{{הערה|1=<span dir="ltr">G. Andrews, The Theory of Partitions, Addison-Wesley, 1976, chapter 12.</span>|כיווון=שמאל}} אף שחקר החלוקות הכפליות נמשך לפחות מאז 1923, נראה שהשם "חלוקה כפלית" הוצג לראשונה על ידי יוז ושליט ב-1983.{{הערה|1=<span dir="ltr">J. F. Hughes, J. Shallit, On the number of multiplicative partitions, American Mathematical Monthly 90 (1983), 468–471.</span>|כיווון=שמאל}} קודם לכן השתמשו בשם הלטיני ''factorisatio numerorum''.
+
+== דוגמאות ==
+* למספר 20 יש ארבע חלוקות כפליות: <math>2\cdot 2\cdot 5</math>, <math>2\cdot 10</math>, <math>4\cdot 5</math> ו-<math>20</math>.
+* למספר <math>81 = 3^4</math> יש חמש חלוקות כפליות: <math>3\cdot 3\cdot 3\cdot 3</math>, <math>3\cdot 3\cdot 9</math>, <math>3\cdot 27</math>, <math>9\cdot 9</math> ו-<math>81</math>. מכיוון ש-81 הוא חזקה רביעית של [[מספר ראשוני]], מספר החלוקות הכפליות שלו שווה למספר החלוקות החיבוריות של 4, שהוא 5 (<math>1+1+1+1,\ 1+1+2,\ 1+3,\ 2+2,\ 4</math>). באופן כללי, מספר החלוקות הכפליות של <math>p^k</math> הוא <math>p(k)</math>, מספר החלוקות של <math>k</math>.
+* למספר 30 יש חמש חלוקות כפליות: <math>2\cdot 3\cdot 5</math>, <math>2\cdot 15</math>, <math>6\cdot 5</math>, <math>3\cdot 10</math> ו-<math>30</math>.
+* באופן כללי, מספר החלוקות הכפליות של מספר [[חופשי מריבועים]] בעל <math>i</math> גורמים ראשוניים הוא [[מספרי בל|מספר בל]] ה-<math>i</math>-י, <math>B_i</math>. הסיבה: חלוקה כפלית של מספר כזה מתאימה בדיוק לחלוקה של קבוצת הגורמים הראשוניים שלו לתת-קבוצות. למשל <math>B_3=5</math>, בהתאם לדוגמה של 30.
+
+== שימוש: מספרים עם מספר מחלקים נתון ==
+יוז ושליט תיארו שימוש בחלוקות כפליות למיון המספרים השלמים בעלי מספר נתון של [[מחלק]]ים. למשל, המספרים השלמים בעלי בדיוק 12 מחלקים הם מהצורות
+:<math>p^{11},\quad p\cdot q^5,\quad p^2\cdot q^3,\quad p\cdot q\cdot r^2,</math>
+כאשר <math>p,q,r</math> ראשוניים שונים. הצורות האלה מתאימות לחלוקות הכפליות <math>12</math>, <math>2\cdot 6</math>, <math>3\cdot 4</math> ו-<math>2\cdot 2\cdot 3</math>. באופן כללי, לכל חלוקה כפלית
+:<math>k = \prod t_i</math>
+של המספר <math>k</math> מתאימה מחלקה של מספרים בעלי בדיוק <math>k</math> מחלקים, מהצורה
+:<math>\prod p_i^{t_i-1},</math>
+כאשר <math>p_i</math> ראשוניים שונים. ההתאמה נובעת מכך ש[[פונקציית מחלקים|פונקציית מספר המחלקים]] היא כפלית: מספר המחלקים של <math>\prod p_i^{e_i}</math> הוא <math>\prod (e_i+1)</math>.
+
+למשל, המספר הקטן ביותר בעל 12 מחלקים מתקבל כשבוחרים לכל צורה את הראשוניים הקטנים ביותר, כשהמעריך הגדול ביותר הולך לראשוני הקטן ביותר: <math>2^{11}=2048</math>, <math>2^5\cdot 3=96</math>, <math>2^3\cdot 3^2=72</math>, <math>2^2\cdot 3\cdot 5=60</math>. הקטן מבין אלה הוא 60.
+
+== חסמים למספר החלוקות ==
+אופנהיים (1926) מייחס את בעיית הספירה של החלוקות הכפליות של <math>n</math> למקמהון (1923); מאז נחקרה הבעיה בשם הלטיני ''factorisatio numerorum''.{{הערה|1=<span dir="ltr">P. A. MacMahon, Dirichlet series and the theory of partitions, Proceedings of the London Mathematical Society 22 (1923), 404–411; A. Oppenheim, On an arithmetic function, Journal of the London Mathematical Society 1 (1926), 205–211.</span>|כיווון=שמאל}} אם נסמן ב-<math>a_n</math> את מספר החלוקות הכפליות של <math>n</math>, מקמהון ואופנהיים הבחינו שלפונקציה היוצרת שלה כ[[טור דיריכלה]] יש הצגה כמכפלה:
+:<math>f(s)=\sum_{n=1}^{\infty}\frac{a_n}{n^s}=\prod_{k=2}^{\infty}\frac{1}{1-k^{-s}}.</math>
+זה מקביל לפונקציה היוצרת של אוילר לחלוקות חיבוריות: כל גורם <math>\tfrac{1}{1-k^{-s}}=1+k^{-s}+k^{-2s}+\cdots</math> קובע כמה פעמים מופיע הגורם <math>k</math> בפירוק.
+
+הסדרה <math>a_n</math> מתחילה כך (סדרה A001055 ב-OEIS):
+:1, 1, 1, 2, 1, 2, 1, 3, 2, 2, 1, 4, 1, 2, 2, 5, 1, 4, 1, 4, 2, 2, 1, 7, 2, 2, 3, 4, 1, 5, 1, 7, 2, 2, 2, 9, 1, 2, 2, ...
+
+אופנהיים טען גם לחסם עליון מהצורה
+:<math>a_n\le n\left(\exp\frac{\log n\log\log\log n}{\log\log n}\right)^{-2+o(1)},</math>
+אבל קנפילד, [[פאול ארדש|ארדש]] ופומרנס הראו ב-1983 שהחסם הזה שגוי, ושהחסם הנכון הוא{{הערה|1=<span dir="ltr">E. R. Canfield, P. Erdős, C. Pomerance, On a problem of Oppenheim concerning "factorisatio numerorum", Journal of Number Theory 17 (1983), 1–28.</span>|כיווון=שמאל}}
+:<math>a_n\le n\left(\exp\frac{\log n\log\log\log n}{\log\log n}\right)^{-1+o(1)}.</math>
+שני החסמים אינם רחוקים מליניאריים ב-<math>n</math>: שניהם מהצורה <math>n^{1-o(1)}</math>. אבל הערך הטיפוסי של <math>a_n</math> קטן בהרבה, ובממוצע הוא מהצורה <math>n^{o(1)}</math>.
+
+== תוצאות נוספות ==
+קנפילד, ארדש ופומרנס ציינו (בלי הוכחה), ולוקה, מוקהופדיאי וסריניוואס הוכיחו ב-2010, שרוב המספרים אינם יכולים להופיע כמספר החלוקות הכפליות <math>a_n</math> של מספר <math>n</math> כלשהו: מספר הערכים הקטנים מ-<math>N</math> שמתקבלים כך הוא <math>N^{O(\log\log\log N/\log\log N)}</math>, ובפרט <math>N^{o(1)}</math>. בנוסף, לוקה ושותפיו הראו שעבור רוב המספרים <math>n</math>, המספר <math>n</math> אינו כפולה של <math>a_n</math>: מספר הערכים <math>n\le N</math> שעבורם <math>a_n</math> מחלק את <math>n</math> הוא <math>N/(\log N)^{1+o(1)}</math>.{{הערה|1=<span dir="ltr">F. Luca, A. Mukhopadhyay, K. Srinivas, Some results on Oppenheim's "factorisatio numerorum" function, Acta Arithmetica 142 (2010), 41–50.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+התוכנית הבאה סופרת חלוקות כפליות ברקורסיה (בוחרים את הגורם הקטן ביותר, וממשיכים עם גורמים שאינם קטנים ממנו), מדפיסה את תחילת הסדרה ובודקת את הקשר למספרי בל ולמספר החלוקות של <math>k</math>. היא גם בודקת את הנוסחה של טור דיריכלה: מכפלת הגורמים <math>\tfrac{1}{1-k^{-s}}</math> מקדמת את <math>a_n</math> כמספר הדרכים לבחור ריבוי לכל <math>k\ge 2</math> כך שמכפלת החזקות היא <math>n</math>.
+<div dir="ltr"><pre>
+def count(n, smallest=2):
+    """Number of ways to write n as a product of factors >= smallest."""
+    if n == 1:
+        return 1
+    total = 0
+    for d in range(smallest, n + 1):
+        if n % d == 0:
+            total += count(n // d, d)
+    return total
+
+N = 200
+a = [None] + [count(n) for n in range(1, N + 1)]
+print(a[1:40])
+print(a[20], a[81], a[30])
+
+# Dirichlet series: multiply the factors 1/(1 - k^-s), k = 2..N, truncated at N
+c = [0] * (N + 1)
+c[1] = 1
+for k in range(2, N + 1):
+    for n in range(k, N + 1):        # multiplying by 1/(1 - k^-s)
+        if n % k == 0:
+            c[n] += c[n // k]
+print(c[1:] == a[1:])
+
+# square-free with i primes -> Bell numbers; p^k -> partitions of k
+print([count(m) for m in (2, 6, 30, 210, 2310)])   # Bell: 1, 2, 5, 15, 52
+print([count(2**k) for k in range(1, 9)])          # p(k): 1, 2, 3, 5, 7, 11, 15, 22
+
+# numbers with exactly 12 divisors
+def tau(n):
+    return sum(1 for d in range(1, n + 1) if n % d == 0)
+print([n for n in range(1, 200) if tau(n) == 12])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[1, 1, 1, 2, 1, 2, 1, 3, 2, 2, 1, 4, 1, 2, 2, 5, 1, 4, 1, 4, 2, 2, 1, 7, 2, 2, 3, 4, 1, 5, 1, 7, 2, 2, 2, 9, 1, 2, 2]
+4 5 5
+True
+[1, 2, 5, 15, 52]
+[1, 2, 3, 5, 7, 11, 15, 22]
+[60, 72, 84, 90, 96, 108, 126, 132, 140, 150, 156, 160, 198]
+</pre></div>
+
+== ראו גם ==
+* [[מחלק]]
+* [[פונקציית החלוקה (תורת המספרים)]]
+* [[מספרי בל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:סדרות של מספרים שלמים]]

@@ -525,7 +525,7 @@ Additive number theory:
 - [ ] Minimal polynomial of 2cos(2pi/n)
 - [ ] Mirimanoff's congruence
 - [ ] Multipartition
-- [ ] Multiplicative digital root
+- [x] Multiplicative digital root
 - [ ] Multiplicative independence
 - [ ] Multiplicative partition
 - [x] Niven's constant
