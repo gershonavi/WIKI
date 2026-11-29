@@ -408,7 +408,7 @@
 * [חזקה שלישית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%9C%D7%99%D7%A9%D7%99%D7%AA.md) – Cube (algebra) · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [חזקה שמינית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%9E%D7%99%D7%A0%D7%99%D7%AA.md) – Eighth power · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [חלוקה כפלית](pages/%D7%97%D7%9C%D7%95%D7%A7%D7%94%20%D7%9B%D7%A4%D7%9C%D7%99%D7%AA.md) – Multiplicative partition · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
-* [חלוקה מוצקה](pages/%D7%97%D7%9C%D7%95%D7%A7%D7%94%20%D7%9E%D7%95%D7%A6%D7%A7%D7%94.md)
+* [חלוקה מוצקה](pages/%D7%97%D7%9C%D7%95%D7%A7%D7%94%20%D7%9E%D7%95%D7%A6%D7%A7%D7%94.md) – Solid partition · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [חלוקה מישורית](pages/%D7%97%D7%9C%D7%95%D7%A7%D7%94%20%D7%9E%D7%99%D7%A9%D7%95%D7%A8%D7%99%D7%AA.md) – Plane partition · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [חלוקה ניסיונית](pages/%D7%97%D7%9C%D7%95%D7%A7%D7%94%20%D7%A0%D7%99%D7%A1%D7%99%D7%95%D7%A0%D7%99%D7%AA.md) – Trial division · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [חמישייה דיופנטית](pages/%D7%97%D7%9E%D7%99%D7%A9%D7%99%D7%99%D7%94%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%AA.md) – Diophantine quintuple · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)

@@ -731,7 +731,7 @@ Additive number theory:
 - [x] Schinzel's theorem
 - [ ] Core partition
 - [x] Plane partition
-- [ ] Solid partition
+- [x] Solid partition
 - [x] Triangle of partition numbers
 - [ ] Alcuin's sequence
 - [ ] Alternating factorial
