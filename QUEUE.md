@@ -514,7 +514,7 @@ Additive number theory:
 - [ ] Integer square root
 - [x] Integer-valued polynomial
 - [ ] Inter-universal Teichmüller theory
-- [ ] Irrationality sequence
+- [x] Irrationality sequence
 - [ ] Iwasawa algebra
 - [x] Jacobsthal sum
 - [x] Knödel number

@@ -1,0 +1,39 @@
+ב[[מתמטיקה]], [[סדרה (מתמטיקה)|סדרה]] של מספרים שלמים חיוביים <math>a_n</math> נקראת '''סדרת אי-רציונליות''' אם לכל סדרה <math>x_n</math> של מספרים שלמים חיוביים, סכום הטור
+:<math>\sum_{n=1}^\infty \frac{1}{a_n x_n}</math>
+קיים (כלומר הטור [[טור מתכנס|מתכנס]]) והוא [[מספר אי-רציונלי]].{{הערה|שם=guy|1=<span dir="ltr">R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer, 2004, E24: Irrationality sequences, p. 346.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">P. Erdős, R. L. Graham, Old and New Problems and Results in Combinatorial Number Theory, Monographies de L'Enseignement Mathématique 28, Geneva, 1980, p. 128.</span>|כיווון=שמאל}} את הבעיה של אפיון סדרות האי-רציונליות הציגו [[פול ארדש]] וארנסט שטראוס, שקראו במקור לתכונה של היות סדרת אי-רציונליות "תכונה P".{{הערה|1=<span dir="ltr">P. Erdős, Some problems and results on the irrationality of the sum of infinite series, Journal of Mathematical Sciences 10 (1975), pp. 1–7.</span>|כיווון=שמאל}}
+
+שימו לב לכמה חזקה הדרישה: הסכום צריך להיות אי-רציונלי לא רק עבור <math>\sum 1/a_n</math>, אלא לכל דרך "לקלקל" את המכנים על ידי כפל בגורמים שלמים חיוביים כלשהם <math>x_n</math>.
+
+== דוגמאות ==
+[[חזקה של שתיים|חזקות של 2 שהמעריכים שלהן הם חזקות של 2]], <math>2^{2^n}</math>, יוצרות סדרת אי-רציונליות.
+
+לעומת זאת, [[סדרת סילבסטר]]
+:2, 3, 7, 43, 1807, 3263443, ...
+(שבה כל איבר גדול ב-1 ממכפלת כל האיברים הקודמים) גדלה גם היא מעריכית-כפולה, אבל אינה סדרת אי-רציונליות. אם בוחרים <math>x_n = 1</math> לכל <math>n</math>, מקבלים
+:<math>\frac{1}{2} + \frac{1}{3} + \frac{1}{7} + \frac{1}{43} + \cdots = 1,</math>
+טור שמתכנס ל[[מספר רציונלי]]. הסיבה: אם <math>s_{k+1} = s_1 s_2 \cdots s_k + 1</math>, אז הסכום החלקי של <math>k</math> האיברים הראשונים הוא <math>1 - \frac{1}{s_{k+1} - 1}</math>; למשל <math>\frac12 + \frac13 + \frac17 = \frac{41}{42} = 1 - \frac{1}{42}</math>.
+
+באופן דומה, ה[[עצרת|עצרות]] <math>n!</math> אינן יוצרות סדרת אי-רציונליות, כי הבחירה <math>x_n = n + 2</math> לכל <math>n</math> נותנת טור עם סכום רציונלי:
+:<math>\sum_{n=0}^{\infty} \frac{1}{(n+2)\,n!} = \frac{1}{2} + \frac{1}{3} + \frac{1}{8} + \frac{1}{30} + \frac{1}{144} + \cdots = 1.</math>{{הערה|שם=guy}}
+הסיבה: <math>\frac{1}{(n+2)\,n!} = \frac{n+1}{(n+2)!} = \frac{1}{(n+1)!} - \frac{1}{(n+2)!}</math>, ולכן הטור [[טור טלסקופי|טלסקופי]] וסכומו <math>\frac{1}{1!} = 1</math>. (בדקנו בחישוב את שני הסכומים, עם 30 איברים.)
+
+== קצב גידול ==
+כדי שסדרה <math>a_n</math> תהיה סדרת אי-רציונליות, היא חייבת לגדול בקצב כזה ש-
+:<math>\limsup_{n\to\infty} \frac{\log\log a_n}{n} \ge \log 2.</math>{{הערה|1=<span dir="ltr">J. Hančl, Expression of real numbers with the help of infinite series, Acta Arithmetica 59 (1991), no. 2, pp. 97–104.</span>|כיווון=שמאל}}
+זה כולל סדרות שגדלות מהר יותר מקצב מעריכי-כפול, וגם כמה סדרות מעריכיות-כפולות שגדלות מהר יותר מחזקות-של-חזקות-של-2.{{הערה|שם=guy}} (עבור <math>a_n = 2^{2^n}</math> מתקיים <math>\log\log a_n = n\log 2 + \log\log 2</math>, ולכן הגבול העליון שווה בדיוק ל-<math>\log 2</math>.)
+
+כל סדרת אי-רציונליות חייבת לגדול מהר מספיק כך ש-
+:<math>\lim_{n\to\infty} a_n^{1/n} = \infty.</math>
+עם זאת, לא ידוע אם יש סדרה כזו שבה [[מחלק משותף מקסימלי|המחלק המשותף המקסימלי]] של כל זוג איברים הוא 1 (בניגוד לחזקות-של-חזקות-של-2), ושעבורה
+:<math>\lim_{n\to\infty} a_n^{1/2^n} \lt \infty.</math>{{הערה|1=<span dir="ltr">P. Erdős, On the irrationality of certain series: problems and results, in: New Advances in Transcendence Theory (Durham, 1986), Cambridge University Press, 1988, pp. 102–109.</span>|כיווון=שמאל}}
+
+== תכונות קשורות ==
+באנלוגיה לסדרות אי-רציונליות, הנצ'ל הגדיר ב-1996 '''סדרה טרנסצנדנטית''': סדרת מספרים שלמים <math>a_n</math> כך שלכל סדרה <math>x_n</math> של מספרים שלמים חיוביים, סכום הטור
+:<math>\sum_{n=1}^\infty \frac{1}{a_n x_n}</math>
+קיים והוא [[מספר טרנסצנדנטי]].{{הערה|1=<span dir="ltr">J. Hančl, Transcendental sequences, Mathematica Slovaca 46 (1996), no. 2–3, pp. 177–179.</span>|כיווון=שמאל}}
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:מספרים טרנסצנדנטיים]]
