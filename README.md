@@ -302,7 +302,7 @@
 * [חזקה חמישית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%97%D7%9E%D7%99%D7%A9%D7%99%D7%AA.md) – Fifth power (algebra)
 * [חזקה מושלמת](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%9E%D7%95%D7%A9%D7%9C%D7%9E%D7%AA.md) – Perfect power
 * [חזקה רביעית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A8%D7%91%D7%99%D7%A2%D7%99%D7%AA.md) – Fourth power
-* [חזקה שביעית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%91%D7%99%D7%A2%D7%99%D7%AA.md)
+* [חזקה שביעית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%91%D7%99%D7%A2%D7%99%D7%AA.md) – Seventh power
 * [חזקה שישית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%99%D7%A9%D7%99%D7%AA.md) – Sixth power
 * [חזקה שלישית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%9C%D7%99%D7%A9%D7%99%D7%AA.md) – Cube (algebra)
 * [חזקה שמינית](pages/%D7%97%D7%96%D7%A7%D7%94%20%D7%A9%D7%9E%D7%99%D7%A0%D7%99%D7%AA.md) – Eighth power

@@ -554,7 +554,7 @@ Additive number theory:
 - [ ] Schnorr group
 - [ ] Schoof–Elkies–Atkin algorithm
 - [ ] Schwartz–Bruhat function
-- [ ] Seventh power
+- [x] Seventh power
 - [ ] Signed-digit representation
 - [x] Sixth power
 - [ ] Skew binary number system
