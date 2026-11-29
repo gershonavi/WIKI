@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (779)
+## ערכים (781)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -164,6 +164,7 @@
 * [סדר כפלי](pages/%D7%A1%D7%93%D7%A8%20%D7%9B%D7%A4%D7%9C%D7%99.md) – Multiplicative order
 * [סכום יעקובסטל](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal sum
 * [צמצום בארט](pages/%D7%A6%D7%9E%D7%A6%D7%95%D7%9D%20%D7%91%D7%90%D7%A8%D7%98.md) – Barrett reduction
+* [קונגרואנציית גאוס](pages/%D7%A7%D7%95%D7%A0%D7%92%D7%A8%D7%95%D7%90%D7%A0%D7%A6%D7%99%D7%99%D7%AA%20%D7%92%D7%90%D7%95%D7%A1.md)
 
 ### [יריעות אבליות](categories/%D7%99%D7%A8%D7%99%D7%A2%D7%95%D7%AA%20%D7%90%D7%91%D7%9C%D7%99%D7%95%D7%AA.md)
 
@@ -418,6 +419,7 @@
 * [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md) – Equidigital number
 * [מספר שטרמר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%98%D7%A8%D7%9E%D7%A8.md) – Størmer number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number
+* [מספרי ג'נוקי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%92%27%D7%A0%D7%95%D7%A7%D7%99.md) – Genocchi number
 * [מספרי הרמיט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%94%D7%A8%D7%9E%D7%99%D7%98.md) – Hermite number
 * [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal number
 * [מספרי לאונרדו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%9C%D7%90%D7%95%D7%A0%D7%A8%D7%93%D7%95.md) – Leonardo number

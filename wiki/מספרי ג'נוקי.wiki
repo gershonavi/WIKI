@@ -1,0 +1,91 @@
+ב[[מתמטיקה]], '''מספרי ג'נוקי''' (באנגלית: '''Genocchi numbers''') <math>G_n</math>, הנקראים על שם אנג'לו ג'נוקי, הם סדרה של מספרים שלמים המקיימים
+:<math>\frac{2t}{1+e^t}=\sum_{n=0}^\infty G_n\frac{t^n}{n!}.</math>
+מספרי ג'נוקי הראשונים הם
+:0, 1, −1, 0, 1, 0, −3, 0, 17, 0, −155, 0, 2073, 0, −38227, …
+(סדרה A226158 ב-OEIS; בדקנו בחישוב).
+
+== קשר למספרי ברנולי ולפונקציית זטא ==
+מספרי ג'נוקי קשורים ל[[מספרי ברנולי]] <math>B_n</math> בנוסחה
+:<math>G_n=2\,(1-2^n)\,B_n,</math>
+במוסכמה <math>B_1=-\tfrac12</math> (בדקנו בחישוב). הסיבה: <math>\frac{2t}{1+e^t}=\frac{2t}{e^t-1}-\frac{4t}{e^{2t}-1}</math>, ושני האיברים באגף ימין הם הפונקציות היוצרות <math>\sum 2B_n\tfrac{t^n}{n!}</math> ו-<math>\sum 2^{n+1}B_n\tfrac{t^n}{n!}</math>.
+
+בעזרת [[פונקציית זטא של רימן]], <math>B_n=-n\zeta(1-n)</math> לכל <math>n\ge2</math>, ולכן
+:<math>G_n=2(1-2^n)\big(-n\zeta(1-n)\big)\qquad(n\ge2).</math>{{הערה|1=<span dir="ltr">P. H. N. Luschny, An Introduction to the Bernoulli Function, arXiv:2009.06743 (2020).</span>|כיווון=שמאל}}{{הערה|1=בערך האנגלי הנוסחה מוצגת ללא הגבלה על <math>n</math>; עבור <math>n=1</math> היא נותנת <math>2(1-2)\cdot(-\zeta(0))=-1</math>, ולא <math>G_1=1</math>, כי <math>-\zeta(0)=+\tfrac12</math> מתאים למוסכמה <math>B_1=+\tfrac12</math>.}}
+
+== תכונות ==
+* מההגדרה בעזרת פונקציה יוצרת נובע רק שמספרי ג'נוקי רציונליים, אבל למעשה הם שלמים: <math>G_{2n+1}=0</math> לכל <math>n\ge1</math>, ו-<math>(-1)^nG_{2n}</math> הוא מספר שלם חיובי '''אי-זוגי'''. (הסיבה ש-<math>G_{2n+1}=0</math>: <math>\tfrac{2t}{1+e^t}-t</math> היא פונקציה זוגית.)
+* המספרים הראשוניים היחידים בסדרה הם <math>-3=G_6</math> ו-<math>17=G_8</math> (תלוי איך מגדירים ראשוניים שליליים); הוכח שאין ראשוניים נוספים. בדקנו בחישוב שעד <math>n=158</math> אכן אין אחרים.
+
+== פירושים קומבינטוריים ==
+הפונקציה היוצרת המעריכית של '''מספרי ג'נוקי הזוגיים עם סימן''' <math>(-1)^nG_{2n}</math> היא
+:<math>t\tan\left(\frac t2\right)=\sum_{n\ge1}(-1)^nG_{2n}\frac{t^{2n}}{(2n)!}.</math>
+המספרים <math>1,1,3,17,155,2073,\dots</math> סופרים את העצמים הבאים:{{הערה|1=<span dir="ltr">R. P. Stanley, Enumerative Combinatorics, Volume 2, Cambridge University Press, 1999, Exercise 5.8; G. Viennot, Interprétations combinatoires des nombres d'Euler et de Genocchi, Séminaire de Théorie des Nombres de Bordeaux 11 (1981–1982).</span>|כיווון=שמאל}}
+* [[תמורה|תמורות]] של <math>\{1,\dots,2n-1\}</math> שבהן אחרי כל מספר זוגי יש ירידה ואחרי כל מספר אי-זוגי יש עלייה (בכל מקום שאינו האחרון).
+* תמורות <math>\pi</math> של <math>\{1,\dots,2n-2\}</math> שבהן <math>1\le\pi(2i-1)\le2n-2i</math> ו-<math>2n-2i\le\pi(2i)\le2n-2</math>.
+* זוגות <math>(a_1,\dots,a_{n-1})</math> ו-<math>(b_1,\dots,b_{n-1})</math> שבהם <math>a_i</math> ו-<math>b_i</math> בין 1 ל-<math>i</math>, וכל <math>k</math> בין 1 ל-<math>n-1</math> מופיע לפחות פעם אחת בין ה-<math>a_i</math> וה-<math>b_i</math>.
+* תמורות מתחלפות הפוכות <math>a_1\lt a_2\gt a_3\lt a_4\gt\cdots\gt a_{2n-1}</math> של <math>\{1,\dots,2n-1\}</math>, שבטבלת האינברסיות שלהן כל הערכים זוגיים.
+בדקנו בחישוב, בספירה ישירה, שכל ארבעת הפירושים נותנים <math>1,1,3,17,155</math> עבור <math>n=1,\dots,5</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import sympy as sp
+from itertools import permutations, product
+from sympy import bernoulli, Rational, isprime, zeta
+
+t = sp.symbols('t')
+s = sp.series(2 * t / (1 + sp.exp(t)), t, 0, 21).removeO()
+G = [s.coeff(t, n) * sp.factorial(n) for n in range(21)]
+print("G_0..G_20:", G)
+B = lambda n: Rational(-1, 2) if n == 1 else bernoulli(n)
+print("G_n = 2(1-2^n) B_n:", all(G[n] == 2 * (1 - 2 ** n) * B(n) for n in range(21)))
+print("zeta formula for n = 1..8:", [2 * (1 - 2 ** n) * (-n * zeta(1 - n)) for n in range(1, 9)])
+s2 = sp.series(t * sp.tan(t / 2), t, 0, 16).removeO()
+print("t tan(t/2):", [s2.coeff(t, 2 * n) * sp.factorial(2 * n) for n in range(1, 8)])
+
+big = [abs(2 * (1 - 2 ** (2 * n)) * bernoulli(2 * n)) for n in range(1, 80)]
+print("all integers:", all(g.q == 1 for g in big), " odd:", all(int(g) % 2 for g in big),
+      " primes:", [int(g) for g in big if isprime(int(g))])
+
+def count1(n):      # descents after even values, ascents after odd values
+    m = 2 * n - 1
+    return sum(all((p[i] > p[i+1]) if p[i] % 2 == 0 else (p[i] < p[i+1]) for i in range(m - 1))
+               for p in permutations(range(1, m + 1)))
+def count2(n):
+    m = 2 * n - 2
+    return sum(all(1 <= p[2*i-2] <= 2*n-2*i and 2*n-2*i <= p[2*i-1] <= 2*n-2 for i in range(1, n))
+               for p in permutations(range(1, m + 1)))
+def count3(n):
+    ranges = [range(1, i + 1) for i in range(1, n)]
+    return sum(set(a) | set(b) >= set(range(1, n)) for a in product(*ranges) for b in product(*ranges))
+def inversion_table(p):
+    return [sum(1 for j in range(p.index(v)) if p[j] > v) for v in range(1, len(p) + 1)]
+def count4(n):
+    m = 2 * n - 1
+    return sum(all((p[i] < p[i+1]) if i % 2 == 0 else (p[i] > p[i+1]) for i in range(m - 1))
+               and all(e % 2 == 0 for e in inversion_table(list(p)))
+               for p in permutations(range(1, m + 1)))
+for f in (count1, count2, count3, count4):
+    print(f.__name__, [f(n) for n in range(1, 6)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+G_0..G_20: [0, 1, -1, 0, 1, 0, -3, 0, 17, 0, -155, 0, 2073, 0, -38227, 0, 929569, 0, -28820619, 0, 1109652905]
+G_n = 2(1-2^n) B_n: True
+zeta formula for n = 1..8: [-1, -1, 0, 1, 0, -3, 0, 17]
+t tan(t/2): [1, 1, 3, 17, 155, 2073, 38227]
+all integers: True  odd: True  primes: [3, 17]
+count1 [1, 1, 3, 17, 155]
+count2 [1, 1, 3, 17, 155]
+count3 [1, 1, 3, 17, 155]
+count4 [1, 1, 3, 17, 155]
+</pre></div>
+
+== ראו גם ==
+* [[מספרי ברנולי]]
+* [[מספרי אוילר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קומבינטוריקה]]

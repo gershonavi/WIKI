@@ -1,0 +1,97 @@
+ב[[מתמטיקה]], '''קונגרואנציית גאוס''' (באנגלית: '''Gauss congruence''') היא תכונה של סדרות מסוימות של מספרים שלמים, ביניהן [[מספרי לוקאס]] וסדרת [[פונקציית מחלקים|סכומי המחלקים]]. סדרות בעלות התכונה נקראות גם סדרות דולד, סדרות פרמה, סדרות ניוטון וסדרות "ניתנות למימוש".{{הערה|name=dold|1=<span dir="ltr">J. Byszewski, G. Graff, T. Ward, Dold sequences, periodic points, and dynamics, Bulletin of the LMS 53 (2021), 1263–1298.</span>|כיווון=שמאל}} התכונה נקראת על שם [[קרל פרידריך גאוס]], אף שגאוס עצמו מעולם לא הגדיר אותה במפורש.{{הערה|1=<span dir="ltr">C. Smyth, A coloring proof of a generalisation of Fermat's little theorem, American Mathematical Monthly 93 (1986), 469–471.</span>|כיווון=שמאל}}
+
+סדרות שמקיימות את קונגרואנציית גאוס מופיעות באופן טבעי ב[[מערכת דינמית|דינמיקה טופולוגית]], ב[[תורת המספרים האלגברית]] וב[[קומבינטוריקה]].{{הערה|name=tr|1=<span dir="ltr">A. V. Zarelua, On congruences for the traces of powers of some matrices, Trudy Mat. Inst. Steklova 263 (2008), 85–105.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+סדרה של מספרים שלמים <math>(a_1,a_2,\dots)</math> מקיימת את קונגרואנציית גאוס אם
+:<math>\sum_{d\mid n}\mu(d)\,a_{n/d}\equiv0\pmod n</math>
+לכל <math>n\ge1</math>, כאשר <math>\mu</math> היא [[פונקציית מביוס]]. לפי [[נוסחת ההיפוך של מביוס]], התנאי שקול לקיום סדרה של מספרים שלמים <math>(b_1,b_2,\dots)</math> כך ש-
+:<math>a_n=\sum_{d\mid n}d\,b_d</math>
+לכל <math>n\ge1</math>. התנאי שקול גם לקיום סדרה של מספרים שלמים <math>(c_1,c_2,\dots)</math> כך ש-
+:<math>a_n=c_1a_{n-1}+c_2a_{n-2}+\cdots+c_{n-1}a_1+n\,c_n</math>
+לכל <math>n\ge1</math>.{{הערה|1=<span dir="ltr">B.-S. Du, S.-S. Huang, M.-C. Li, Newton, Fermat and exactly realizable sequences, Journal of Integer Sequences 8 (2005), Article 05.1.2.</span>|כיווון=שמאל}} (זו בדיוק צורתן של [[זהויות ניוטון]], המקשרות סכומי חזקות לפולינומים סימטריים יסודיים – ומכאן השם "סדרות ניוטון".) אם <math>c_n=0</math> מנקודה מסוימת, הסדרה מקיימת נוסחת נסיגה ליניארית.
+
+הקשר הישיר בין <math>(b_n)</math> ל-<math>(c_n)</math> נתון בשוויון של [[פונקציה יוצרת|פונקציות יוצרות]]
+:<math>\sum_{n\ge1}c_nx^n=1-\prod_{n\ge1}(1-x^n)^{b_n}.</math>
+
+=== הקשר למשפט פרמה הקטן ===
+עבור <math>n=p</math> ראשוני התנאי הוא <math>a_p\equiv a_1\pmod p</math>, ועבור <math>a_n=a^n</math> זהו בדיוק [[המשפט הקטן של פרמה]]. עבור <math>n=p^r</math> התנאי הוא <math>a_{p^r}\equiv a_{p^{r-1}}\pmod{p^r}</math> – הכללה של [[משפט אוילר]].
+
+== דוגמאות ==
+הסדרות הבאות <math>(a_n)_{n\ge1}</math> מקיימות את קונגרואנציית גאוס (בדקנו בחישוב את כולן):
+* <math>(a^n)</math> לכל שלם <math>a</math>, עם <math>c_1=a</math> ו-<math>c_n=0</math> עבור <math>n\gt1</math>.
+* <math>\operatorname{tr}(A^n)</math> לכל [[מטריצה ריבועית]] <math>A</math> בעלת כניסות שלמות.{{הערה|name=tr}}
+* סדרת סכומי המחלקים <math>(1,3,4,7,6,12,\dots)</math>, עם <math>b_n=1</math> לכל <math>n</math>. במקרה זה <math>1-\prod(1-x^n)=x+x^2-x^5-x^7+\cdots</math> לפי [[משפט המספרים המחומשים|משפט המספרים המחומשים של אוילר]], ולכן <math>c_n\in\{0,\pm1\}</math> – זו נוסחת הנסיגה הידועה של אוילר ל-<math>\sigma(n)</math>.
+* [[מספרי לוקאס]] <math>(1,3,4,7,11,18,\dots)</math>, עם <math>c_1=c_2=1</math> ו-<math>c_n=0</math> עבור <math>n\gt2</math>.
+
+== במערכות דינמיות ==
+נתבונן ב[[מערכת דינמית]] בזמן בדיד: קבוצה <math>X</math> והעתקה <math>T:X\to X</math>. נסמן ב-<math>T^n</math> את האיטרציה ה-<math>n</math>, ונאמר שלאיבר <math>x\in X</math> יש '''מחזור''' <math>n</math> אם <math>T^nx=x</math>.
+
+נניח שמספר הנקודות בעלות מחזור <math>n</math> סופי לכל <math>n\ge1</math>, ונסמן אותו ב-<math>a_n</math>. אז הסדרה <math>(a_n)</math> מקיימת את קונגרואנציית גאוס, והסדרה המתאימה <math>(b_n)</math> סופרת את המסלולים בגודל <math>n</math> בדיוק.{{הערה|name=dold}} הסיבה: כל נקודה שמחזורה מחלק את <math>n</math> שייכת למסלול שגודלו <math>d\mid n</math>, וכל מסלול בגודל <math>d</math> מכיל <math>d</math> נקודות; לכן <math>a_n=\sum_{d\mid n}d\,b_d</math>.
+
+לדוגמה, נקבע מספר שלם חיובי <math>\alpha</math>, ותהי <math>X</math> קבוצת המילים האינסופיות המחזוריות באלפבית בן <math>\alpha</math> אותיות, כאשר <math>T</math> מזיז כל מילה באות אחת. אז <math>a_n=\alpha^n</math>, ו-<math>b_n</math> סופר את מילות לינדון באורך <math>n</math> – "שרשראות" א-מחזוריות של <math>n</math> חרוזים ב-<math>\alpha</math> צבעים. עבור <math>\alpha=2</math>: <math>b_n=2,1,2,3,6,9,18,30,56,99,\dots</math> (בדקנו בחישוב).
+
+== בתורת המספרים האלגברית ==
+אפשר להרחיב את קונגרואנציית גאוס לסדרות של [[מספר רציונלי|מספרים רציונליים]]: סדרה <math>(a_n)</math> מקיימת את קונגרואנציית גאוס '''בראשוני''' <math>p</math> אם
+:<math>\sum_{d\mid n}\mu(d)\,a_{n/d}\equiv0\pmod n</math>
+לכל <math>n=p^r</math> עם <math>r\ge1</math>, או באופן שקול, אם <math>a_{p^r}\equiv a_{p^{r-1}}\pmod{p^r}</math> לכל <math>r\ge1</math>.
+
+סדרה של מספרים רציונליים המוגדרת על ידי נוסחת נסיגה ליניארית מקיימת את קונגרואנציית גאוס בכל הראשוניים פרט למספר סופי אם ורק אם
+:<math>a_n=\sum_{i=1}^rq_i\operatorname{Tr}_{\mathbb K/\mathbb Q}(\theta_i^n),</math>
+כאשר <math>\mathbb K</math> הוא [[שדה מספרים]], <math>\theta_1,\dots,\theta_r\in\mathbb K</math>, ו-<math>q_1,\dots,q_r\in\mathbb Q</math>.{{הערה|1=<span dir="ltr">G. Minton, Linear recurrence sequences satisfying congruence conditions, Proceedings of the AMS 142 (2014), 2337–2352.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+import sympy as sp
+from sympy import mobius, divisors, divisor_sigma, lucas, Matrix
+
+def gauss(a, N):
+    return all(sum(mobius(d) * a(n // d) for d in divisors(n)) % n == 0 for n in range(1, N))
+
+print("7^n:", gauss(lambda n: 7 ** n, 80), "  (-3)^n:", gauss(lambda n: (-3) ** n, 80))
+print("sigma(n):", gauss(lambda n: int(divisor_sigma(n)), 300))
+print("Lucas numbers:", gauss(lambda n: lucas(n), 200))
+random.seed(1)
+A = Matrix(3, 3, [random.randint(-4, 4) for _ in range(9)])
+tr = [None] + [(A ** n).trace() for n in range(1, 40)]
+print("tr(A^n) for A =", A.tolist(), ":", gauss(lambda n: tr[n], 40))
+
+def b(a, n):   # orbits of size n (Lyndon words when a(n) = alpha^n)
+    return sum(mobius(d) * a(n // d) for d in divisors(n)) // n
+print("Lyndon words over 2 letters:", [b(lambda k: 2 ** k, n) for n in range(1, 11)])
+
+def c(a, N):   # a_n = c_1 a_(n-1) + ... + c_(n-1) a_1 + n c_n
+    out = [0]
+    for n in range(1, N):
+        out.append(sp.Rational(a(n) - sum(out[k] * a(n - k) for k in range(1, n)), n))
+    return out[1:]
+print("c for Lucas numbers:", c(lambda n: lucas(n), 12))
+print("c for sigma:        ", c(lambda n: int(divisor_sigma(n)), 16))
+x = sp.symbols('x')
+prod = 1
+for n in range(1, 16):
+    prod *= (1 - x ** n)
+gf = sp.expand(1 - prod)
+print("1 - prod(1 - x^n):  ", [gf.coeff(x, n) for n in range(1, 16)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+7^n: True   (-3)^n: True
+sigma(n): True
+Lucas numbers: True
+tr(A^n) for A = [[-2, -3, 0], [-3, 3, 3], [3, 2, -1]] : True
+Lyndon words over 2 letters: [2, 1, 2, 3, 6, 9, 18, 30, 56, 99]
+c for Lucas numbers: [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+c for sigma:         [1, 1, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1]
+1 - prod(1 - x^n):   [1, 1, 0, 0, -1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 1]
+</pre></div>
+
+== ראו גם ==
+* [[המשפט הקטן של פרמה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:סדרות של מספרים שלמים]]
