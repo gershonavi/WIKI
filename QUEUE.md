@@ -540,7 +540,7 @@ Additive number theory:
 - [x] Persistence of a number
 - [ ] Poussin proof
 - [ ] Prime geodesic
-- [ ] Prime signature
+- [x] Prime signature
 - [x] Primefree sequence
 - [ ] Primon gas
 - [ ] Prosolvable group
