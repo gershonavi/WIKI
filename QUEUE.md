@@ -689,7 +689,7 @@ Additive number theory:
 - [ ] Complete quotient
 - [ ] Continuant (mathematics)
 - [ ] Convergence problem
-- [ ] Engel expansion
+- [x] Engel expansion
 - [ ] Gaussian brackets
 - [x] Khinchin's constant
 - [x] Lévy's constant

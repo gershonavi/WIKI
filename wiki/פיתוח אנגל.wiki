@@ -1,0 +1,143 @@
+ב[[תורת המספרים]], '''פיתוח אנגל''' (באנגלית: '''Engel expansion''') של מספר ממשי חיובי <math>x</math> הוא הסדרה היחידה הלא-יורדת של מספרים שלמים חיוביים <math>(a_1,a_2,a_3,\dots)</math> שעבורה
+:<math>x=\frac{1}{a_1}+\frac{1}{a_1a_2}+\frac{1}{a_1a_2a_3}+\cdots = \frac{1}{a_1}\left(1 + \frac{1}{a_2}\left(1 + \frac{1}{a_3}\left(1+\cdots\right)\right)\right).</math>
+
+למשל, פיתוח אנגל של [[E (קבוע מתמטי)|<math>e</math>]] הוא <math>(1,1,2,3,4,5,6,\dots)</math> (סדרה A028310 ב-OEIS), והוא מתאים לטור
+:<math>e=\frac{1}{1}+\frac{1}{1}+\frac{1}{1\cdot 2}+\frac{1}{1\cdot 2\cdot 3}+\frac{1}{1\cdot 2\cdot 3\cdot 4}+\cdots</math>
+
+ל[[מספר רציונלי|מספרים רציונליים]] יש פיתוח אנגל סופי, ול[[מספר אי-רציונלי|מספרים אי-רציונליים]] פיתוח אינסופי. עבור <math>x</math> רציונלי, פיתוח אנגל נותן הצגה של <math>x</math> כ[[שבר מצרי]], כלומר כסכום של שברי יחידה שונים (המכנים <math>a_1, a_1a_2, a_1a_2a_3,\dots</math> מחלקים זה את זה בזה אחר זה). הפיתוח נקרא על שם פרידריך אנגל, שחקר אותו ב-1913.{{הערה|1=<span dir="ltr">F. Engel, Entwicklung der Zahlen nach Stammbruechen, Verhandlungen der 52. Versammlung deutscher Philologen und Schulmaenner in Marburg (1913), 190–191.</span>|כיווון=שמאל}}
+
+פיתוח דומה, שבו האיברים מתחלפים בסימנם, נקרא '''פיתוח פירס''' (Pierce expansion).{{הערה|1=<span dir="ltr">T. A. Pierce, On an algorithm and its use in approximating roots of algebraic equations, American Mathematical Monthly 36 (1929), 523–525.</span>|כיווון=שמאל}}
+
+== פיתוח אנגל, שברים משולבים ופיבונאצ'י ==
+קראייקמפ ו-וו{{הערה|1=<span dir="ltr">C. Kraaikamp, J. Wu, On a new continued fraction expansion with non-decreasing partial quotients, Monatshefte für Mathematik 143 (2004), 285–298.</span>|כיווון=שמאל}} מציינים שאפשר לכתוב פיתוח אנגל כגרסה "עולה" של [[שבר משולב]]:
+:<math>x = \cfrac{1+\cfrac{1+\cfrac{1+\cdots}{a_3}}{a_2}}{a_1}.</math>
+לטענתם, שברים משולבים עולים כאלה נחקרו כבר ב"ליבר אבאקי" של [[פיבונאצ'י]] (1202). נראה שהכוונה לסימון השברים המורכבים של פיבונאצ'י, שבו סדרה של מונים ומכנים תחת אותו קו שבר מייצגת שבר משולב עולה:
+:<math>\frac{a\ b\ c\ d}{e\ f\ g\ h} = \dfrac{d+\cfrac{c+\cfrac{b+\cfrac{a}{e}}{f}}{g}}{h}.</math>
+כאשר כל המונים בסימון כזה הם 0 או 1, כפי שקורה בכמה מקומות בספר, מתקבל פיתוח אנגל. עם זאת, נראה שפיבונאצ'י לא תיאר את פיתוח אנגל כשיטה כללית.
+
+== אלגוריתם לחישוב הפיתוח ==
+כדי למצוא את פיתוח אנגל של <math>x</math>, מגדירים
+:<math>u_1 = x,\qquad a_k = \left\lceil \frac{1}{u_k} \right\rceil,\qquad u_{k+1} = u_k a_k - 1,</math>
+כאשר <math>\lceil r\rceil</math> היא [[פונקציית הערך השלם|פונקציית התקרה]] (השלם הקטן ביותר שאינו קטן מ-<math>r</math>). אם <math>u_i=0</math> עבור <math>i</math> כלשהו, עוצרים.
+
+הסיבה שהאלגוריתם עובד: <math>x = \tfrac{1}{a_1}(1+u_2)</math>, ובחירת <math>a_1=\lceil 1/u_1\rceil</math> מבטיחה ש-<math>0\le u_2\lt u_1</math>. לכן <math>a_2\ge a_1</math>, וכן הלאה.
+
+=== דוגמה ===
+נחשב את פיתוח אנגל של 1.175:
+:<math>u_1 = 1.175,\quad a_1 = \left\lceil \tfrac{1}{1.175} \right\rceil = 1</math>
+:<math>u_2 = 1.175\cdot 1 - 1 = 0.175,\quad a_2 = \left\lceil\tfrac{1}{0.175}\right\rceil = 6</math>
+:<math>u_3 = 0.175\cdot 6 - 1 = 0.05,\quad a_3 = \left\lceil\tfrac{1}{0.05}\right\rceil = 20</math>
+:<math>u_4 = 0.05\cdot 20 - 1 = 0</math>
+הסדרה נעצרת כאן, ולכן
+:<math>1.175=\frac{1}{1}+\frac{1}{1\cdot6}+\frac{1}{1\cdot6\cdot20},</math>
+ופיתוח אנגל של 1.175 הוא <math>(1,6,20)</math>.
+
+=== העתקת אנגל ===
+שיטה שקולה משתמשת ב[[פונקציה|העתקה]] (סדרה A220335 ב-OEIS)
+:<math>g(x) = x\left( 1 + \left\lfloor 1/x\right\rfloor \right) - 1</math>
+על הקטע <math>(0,1]</math>, ומגדירה
+:<math>a_k = 1 + \left\lfloor \frac{1}{g^{(k-1)} (x)} \right\rfloor,</math>
+כאשר <math>g^{(k)}</math> היא ההרכבה ה-<math>k</math> של <math>g</math> ו-<math>g^{(0)}(x)=x</math>.{{הערה|1=בערך האנגלי הנוסחה נכתבה עם האינדקס <math>u_k</math> בצד שמאל ו-<math>n-1</math> בצד ימין. כאן תיקנו לאינדקס אחיד. הערך האנגלי מציג גם "פיתוח אנגל מתוקן" בעזרת העתקה <math>h(x)=\lfloor 1/x\rfloor g(x)</math>. בדקנו בחישוב את הנוסחה שם עבור <math>x=\pi-3</math>, והיא נותנת <math>(8,14,2,2,\dots)</math> במקום פיתוח אנגל <math>(8,8,17,19,\dots)</math> ובמקום המכפלות החלקיות שלו, ולכן השמטנו אותה.}} ההבדל היחיד מהאלגוריתם הקודם הוא כאשר <math>1/u</math> שלם: אז <math>1+\lfloor 1/u\rfloor</math> גדול ב-1 מ-<math>\lceil 1/u\rceil</math>, וההעתקה נותנת את הפיתוח האינסופי של מספר רציונלי (ראו בהמשך) במקום הפיתוח הסופי.
+
+על הקטע <math>\left(\tfrac{1}{n+1},\tfrac1n\right]</math> ההעתקה היא לינארית, <math>g(x)=(n+1)x-1</math>, והיא מעתיקה אותו על <math>\left(0,\tfrac1n\right]</math>. לכן אופרטור ההעברה של פרובניוס–פרון של <math>g</math> הוא
+:<math>[\mathcal{L}_g f] (x) = \sum_{y:\, g (y) = x} \frac{f (y)}{|g'(y)|} = \sum_{n = 1}^{\lfloor 1/x\rfloor} \frac{1}{n + 1}\,f \left( \frac{x + 1}{n + 1} \right).</math>
+{{הערה|1=בערך האנגלי הסכום נכתב על כל <math>n\ge1</math>. אבל <math>\tfrac{x+1}{n+1}</math> שייך לקטע <math>\left(\tfrac{1}{n+1},\tfrac1n\right]</math> רק כאשר <math>x\le \tfrac1n</math>, ולכן רק הענפים עם <math>n\le 1/x</math> תורמים מקור של <math>x</math>.}}
+
+== הקשר לפונקציית זטא של רימן ==
+[[התמרת מלין]] של ההעתקה <math>g</math> קשורה ל[[פונקציית זטא של רימן]]: עבור <math>\operatorname{Re}s\gt 0</math>,
+:<math>\int_0^1 g(x)\, x^{s-1} \,dx = \sum_{n=1}^\infty \int_{1/(n+1)}^{1/n} \big((n+1)x - 1\big) x^{s-1} \,dx = \frac{\zeta(s+1)}{s+1} - \frac{1}{s(s+1)}.</math>
+החישוב: האינטגרל על הקטע ה-<math>n</math> הוא
+:<math>\frac{(n+1)\left(n^{-s-1}-(n+1)^{-s-1}\right)}{s+1} - \frac{n^{-s}-(n+1)^{-s}}{s}.</math>
+הסכום של החלק השני טלסקופי ושווה ל-<math>1/s</math>. בחלק הראשון, <math>(n+1)n^{-s-1}-(n+1)^{-s}=n^{-s-1}+\left(n^{-s}-(n+1)^{-s}\right)</math>, והסכום הוא <math>\zeta(s+1)+1</math>. יחד מתקבל <math>\tfrac{\zeta(s+1)+1}{s+1}-\tfrac1s</math>, שזה הביטוי שלמעלה.
+
+== פיתוח אנגל של מספרים רציונליים ==
+לכל מספר רציונלי חיובי יש פיתוח אנגל סופי יחיד. באלגוריתם, אם <math>u_i=x/y</math> רציונלי, אז <math>u_{i+1} = \frac{(-y) \bmod x}{y}</math>. המונה קטן בכל צעד, ולכן התהליך נעצר אחרי מספר סופי של צעדים.
+
+לכל מספר רציונלי יש גם פיתוח אנגל אינסופי יחיד. מהזהות
+:<math>\frac{1}{n}=\sum_{r=1}^{\infty}\frac{1}{(n+1)^r}</math>
+אפשר להחליף את האיבר האחרון <math>n</math> בפיתוח סופי בסדרה אינסופית של <math>n+1</math> בלי לשנות את הערך. למשל,
+:<math>1.175 = (1,6,20) = (1,6,21,21,21,\dots).</math>
+זה מקביל לכך שלכל מספר רציונלי עם פיתוח עשרוני סופי יש גם פיתוח עשרוני אינסופי (כמו 0.999...). פיתוח אנגל אינסופי שכל איבריו שווים הוא [[טור הנדסי]].
+
+ארדש, רניי וסוס שאלו על חסמים לא טריוויאליים לאורך הפיתוח הסופי של מספר רציונלי <math>x/y</math>. [[פול ארדש|ארדש]] ושליט הוכיחו שמספר האיברים הוא <math>O(y^{1/3+\varepsilon})</math> לכל <math>\varepsilon\gt0</math>.{{הערה|1=<span dir="ltr">P. Erdős, A. Rényi, P. Szüsz, On Engel's and Sylvester's series, Ann. Univ. Sci. Budapest. Eötvös Sect. Math. 1 (1958), 7–32; P. Erdős, J. Shallit, New bounds on the length of finite Pierce and Engel series, Journal de théorie des nombres de Bordeaux 3 (1991), 43–53.</span>|כיווון=שמאל}}
+
+== פיתוח אנגל של סדרות חשבוניות ==
+עבור שלמים <math>0\lt\alpha\le\beta</math>, הסדרה הלא-יורדת <math>(\alpha,\alpha+\beta,\alpha+2\beta,\dots)</math> היא פיתוח אנגל של
+:<math>\sum_{k = 1}^{\infty} \frac{1}{ \prod_{i = 0}^{k - 1} (\alpha + i\beta)}= \frac{1}{\alpha} + \frac{1}{\alpha(\alpha+\beta)} + \frac{1}{\alpha(\alpha+\beta)(\alpha+2\beta)} + \cdots= \beta^{\alpha/\beta-1}\, e^{1/\beta}\, \gamma\left(\frac{\alpha}{\beta}, \frac{1}{\beta}\right),</math>
+כאשר <math>\gamma</math> היא [[פונקציית גמא#פונקציית גמא החלקית|פונקציית גמא החלקית התחתונה]].{{הערה|1=בערך האנגלי הצד הימני של השוויון נכתב כסדרת המכפלות <math>\alpha,\ \alpha(\alpha+\beta),\ \dots</math> (המכנים בטור), ולא כסדרת איברי הפיתוח עצמם. בדקנו בחישוב, עבור <math>\alpha=2,\ \beta=3</math>, שהאלגוריתם מחזיר את <math>(2,5,8,11,\dots)</math>.}}
+
+בפרט, כאשר <math>\alpha=\beta</math>, פיתוח אנגל של <math>e^{1/\beta}-1</math> הוא <math>(\beta,2\beta,3\beta,\dots)</math>. זה נובע ישירות מהטור <math>e^{1/\beta}-1=\sum_{k\ge1}\frac{1}{\beta^k\,k!}</math>.
+
+== פיתוח אנגל של חזקות של q ==
+זהות של גאוס (מתחום ה-q-אנלוגים) נותנת, עבור שלם <math>q\ge2</math>,
+:<math>\prod_{n=1}^\infty \frac{1 - q^{-2n}}{1 - q^{-(2n-1)}} =\prod_{n=1}^\infty \left(1 - \frac{1}{q^n} \right)^{(-1)^n}= \sum_{n=0}^\infty \frac{1}{q^{n(n+1)/2}} .</math>
+מכיוון ש-<math>q^{n(n+1)/2}=1\cdot q\cdot q^2\cdots q^n</math>, פיתוח אנגל של המספר הזה הוא <math>(1,q,q^2,q^3,\dots)</math>. בעזרת [[פונקציית תטא|פונקציית התטא]] השנייה אפשר לכתוב אותו בצורה סגורה:
+:<math>\sum_{n=0}^\infty q^{-n(n+1)/2}=\frac{q^{1/8}\,\vartheta_2\left(q^{-1/2}\right)}{2}.</math>
+{{הערה|1=בערך האנגלי נכתב שהפיתוח הוא <math>\{1, q, q^3, q^6, q^{10}, \ldots\}</math>. אלה המכפלות החלקיות (המכנים בטור), ולא איברי הפיתוח.}}
+למשל, עבור <math>q=10</math> מתקבל <math>1.1010010001\ldots</math>. בדקנו בחישוב את כל השוויונות עבור <math>q=2,3,10</math>.
+
+== פיתוח אנגל של קבועים ידועים ==
+:<math>\pi= (1, 1, 1, 8, 8, 17, 19, 300, 1991, 2492, \ldots)</math> (סדרה A006784 ב-OEIS)
+:<math>\sqrt2= (1, 3, 5, 5, 16, 18, 78, 102, 120, 144, \ldots)</math> (סדרה A028254 ב-OEIS)
+:<math>e= (1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, \ldots)</math> (סדרה A028310 ב-OEIS)
+
+== קצב הגידול של האיברים ==
+האיברים <math>a_n</math> בפיתוח אנגל גדלים בדרך כלל [[גדילה מעריכית|מעריכית]]. ליתר דיוק, עבור [[כמעט כל (מתמטיקה)|כמעט כל]] המספרים בקטע <math>(0,1]</math> הגבול <math>\lim_{n\to\infty} a_n^{1/n}</math> קיים ושווה ל-<math>e</math>. וו מייחס את התוצאה ליאנוש גלמבוש. עם זאת, לקבוצת המספרים שעבורם זה לא מתקיים יש [[ממד האוסדורף]] 1.{{הערה|1=<span dir="ltr">J. Wu, A problem of Galambos on Engel expansions, Acta Arithmetica 92 (2000), 383–386.</span>|כיווון=שמאל}}
+
+אותו קצב גידול אופייני מתקיים גם עבור האיברים שמתקבלים מ[[שבר מצרי#אלגוריתם חמדן|האלגוריתם החמדן לשברים מצריים]]. עם זאת, לקבוצת המספרים בקטע <math>(0,1]</math> שפיתוח אנגל שלהם מתלכד עם הפיתוח החמדן יש מידה אפס וממד האוסדורף <math>\tfrac12</math>.{{הערה|1=<span dir="ltr">J. Wu, How many points have the same Engel and Sylvester expansions?, Journal of Number Theory 103 (2003), 16–26.</span>|כיווון=שמאל}}
+
+ההתכנסות ל-<math>e</math> איטית. בדקנו בחישוב מדויק (עם שברים) על שלושה מספרים אקראיים: <math>a_{200}^{1/200}</math> יצא <math>2.70</math>, <math>2.63</math> ו-<math>2.55</math>.
+
+== קוד ==
+התוכנית מחשבת פיתוחי אנגל בחשבון מדויק של שברים (חשבון בנקודה צפה מאבד דיוק מהר, כי השגיאה מוכפלת ב-<math>a_k</math> בכל צעד), בודקת את הדוגמאות שלמעלה, ומשחזרת את המספר מהפיתוח.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import prod
+from mpmath import mp, pi, sqrt, e, mpf, floor
+
+def engel(x, n=30):
+    """Engel expansion of a positive Fraction x (at most n terms)"""
+    out, u = [], x
+    while u and len(out) < n:
+        a = -(-u.denominator // u.numerator)        # ceil(1/u)
+        out.append(a)
+        u = u * a - 1
+    return out
+
+def value(a):
+    return sum(F(1, prod(a[:k])) for k in range(1, len(a) + 1))
+
+a = engel(F(47, 40))
+print("1.175 ->", a, " back:", value(a))
+print("infinite form check:", abs(value([1, 6] + [21] * 40) - F(47, 40)) < F(1, 10**50))
+
+def rat(c, digits=400):           # rational approximation of an mpmath constant
+    return F(int(floor(c * 10**digits)), 10**digits)
+mp.dps = 450
+for name, c in (("pi", pi), ("sqrt2", sqrt(2)), ("e", e)):
+    print(name, engel(rat(c), 10))
+
+print("alpha=2, beta=3:", engel(rat(sum(1 / mpf(prod(2 + 3 * i for i in range(k))) for k in range(1, 300))), 6))
+print("q=10:", engel(F(sum(10**(400 - n * (n + 1) // 2) for n in range(28)), 10**400), 6))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+1.175 -> [1, 6, 20]  back: 47/40
+infinite form check: True
+pi [1, 1, 1, 8, 8, 17, 19, 300, 1991, 2492]
+sqrt2 [1, 3, 5, 5, 16, 18, 78, 102, 120, 144]
+e [1, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+alpha=2, beta=3: [2, 5, 8, 11, 14, 17]
+q=10: [1, 10, 100, 1000, 10000, 100000]
+</pre></div>
+
+== ראו גם ==
+* [[שבר מצרי]]
+* [[שבר משולב]]
+* [[הקבוע של חינצ'ין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:שברים מצריים]]
+[[קטגוריה:קירובים דיופנטיים]]
