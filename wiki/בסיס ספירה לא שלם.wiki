@@ -1,0 +1,97 @@
+'''ייצוג בבסיס לא שלם''' (באנגלית: '''non-integer base of numeration''') משתמש במספר שאינו [[מספר שלם|שלם]] כבסיס של [[שיטת ספירה]] מיקומית. עבור בסיס לא שלם <math>\beta\gt 1</math>, הערך של
+:<math>x = d_n \dots d_2d_1d_0.d_{-1}d_{-2}\dots d_{-m}</math>
+הוא
+:<math>x = \beta^nd_n + \cdots + \beta^2d_2 + \beta d_1 + d_0 + \beta^{-1}d_{-1} + \beta^{-2}d_{-2} + \cdots + \beta^{-m}d_{-m}.</math>
+הספרות <math>d_i</math> הן שלמים אי-שליליים הקטנים מ-<math>\beta</math>. ייצוג כזה נקרא גם '''פיתוח <math>\beta</math>'''; המושג הוצג על ידי [[אלפרד רניי]] ב-1957, ונחקר לראשונה לעומק על ידי ויליאם פארי ב-1960.{{הערה|1=<span dir="ltr">A. Rényi, Representations for real numbers and their ergodic properties, Acta Math. Acad. Sci. Hungar. 8 (1957), 477–493; W. Parry, On the β-expansions of real numbers, Acta Math. Acad. Sci. Hungar. 11 (1960), 401–416.</span>|כיווון=שמאל}} לכל [[מספר ממשי]] יש לפחות פיתוח <math>\beta</math> אחד (אולי אינסופי). קבוצת כל המספרים שיש להם פיתוח <math>\beta</math> סופי מוכלת בחוג <math>\mathbb{Z}[\beta,\beta^{-1}]</math>.
+
+לפיתוחי <math>\beta</math> יש שימושים בתורת הקידוד ובמודלים של [[קוואזי-גביש|קוואזי-גבישים]].{{הערה|1=<span dir="ltr">W. H. Kautz, Fibonacci codes for synchronization control, IEEE Transactions on Information Theory 11 (1965), 284–292; Č. Burdík, Ch. Frougny, J. P. Gazeau, R. Krejcar, Beta-integers as natural counting systems for quasicrystals, J. Phys. A 31 (1998), 6449–6472.</span>|כיווון=שמאל}}
+
+== בנייה ==
+פיתוחי <math>\beta</math> הם הכללה של פיתוחים עשרוניים. פיתוחים עשרוניים אינסופיים אינם יחידים (למשל <math>1.000\ldots=0.999\ldots</math>, ראו [[0.999...]]), אבל כל הפיתוחים העשרוניים הסופיים יחידים. לעומת זאת, אפילו פיתוחי <math>\beta</math> סופיים אינם בהכרח יחידים: למשל, עבור <math>\beta=\varphi</math>, [[יחס הזהב]], מתקיים <math>\varphi+1=\varphi^2</math>, כלומר <math>11_\varphi=100_\varphi</math>. בחירה קנונית של פיתוח <math>\beta</math> למספר נתון נעשית בעזרת ה[[אלגוריתם חמדן|אלגוריתם החמדן]] הבא, שבעיקרו הוא של רניי, ובניסוח של פרוני (Frougny).{{הערה|1=<span dir="ltr">Ch. Frougny, How to write integers in non-integer base, in: LATIN '92, Lecture Notes in Computer Science 583, Springer, 1992, pp. 154–164.</span>|כיווון=שמאל}}
+
+יהי <math>\beta\gt 1</math> הבסיס ו-<math>x\ge 0</math> מספר ממשי. נסמן ב-<math>\lfloor x\rfloor</math> את [[פונקציית הערך השלם|הערך השלם]] של <math>x</math>, וב-<math>\{x\} = x - \lfloor x\rfloor</math> את החלק השברי. יש שלם <math>k</math> כך ש-<math>\beta^k\le x\lt\beta^{k+1}</math>. נגדיר
+:<math>d_k = \lfloor x/\beta^k\rfloor,\qquad r_k = \{x/\beta^k\},</math>
+ועבור <math>k-1\ge j\gt -\infty</math>
+:<math>d_j = \lfloor\beta r_{j+1}\rfloor, \qquad r_j = \{\beta r_{j+1}\}.</math>
+במילים אחרות, בוחרים את <math>d_k</math> הגדול ביותר כך ש-<math>\beta^kd_k\le x</math>, אחר כך את <math>d_{k-1}</math> הגדול ביותר כך ש-<math>\beta^kd_k + \beta^{k-1}d_{k-1}\le x</math>, וכן הלאה. כך בוחרים את המחרוזת שהיא [[יחס סדר מילוני|הגדולה ביותר בסדר המילוני]] מבין אלה שמייצגות את <math>x</math>. עבור בסיס שלם, זהו פיתוח הספרות הרגיל, והבנייה מרחיבה את האלגוריתם הרגיל לבסיסים לא שלמים.
+
+'''דוגמאות.''' בבסיס <math>\varphi</math> האלגוריתם החמדן נותן <math>2=10.01_\varphi</math> (כי <math>\varphi+\varphi^{-2}=2</math>), <math>3=100.01_\varphi</math> ו-<math>10=10100.0101_\varphi</math>. בבסיס <math>\pi</math> מתקבל <math>10=100.0102212\ldots_\pi</math>.
+
+== דוגמאות לבסיסים ==
+=== בסיס √2 ===
+בסיס <math>\sqrt2</math> מתנהג באופן דומה מאוד לבסיס 2: כדי להמיר מספר מבינארי לבסיס <math>\sqrt2</math> מספיק להוסיף ספרה 0 בין כל שתי ספרות בינאריות, כי <math>(\sqrt2)^{2i}=2^i</math>. למשל, <math>1911_{10} = 11101110111_2</math> הופך ל-<math>101010001010100010101_{\sqrt{2}}</math>, ו-<math>5118_{10} = 1001111111110_2</math> הופך ל-<math>1000001010101010101010100_{\sqrt{2}}</math>. כלומר, כל מספר שלם ניתן לכתיבה בבסיס <math>\sqrt2</math> בלי נקודה עשרונית.
+
+הבסיס מראה גם את הקשר בין צלע של ריבוע לאלכסון שלו: לריבוע שאורך צלעו <math>1_{\sqrt{2}}</math> יש אלכסון <math>10_{\sqrt{2}}</math>, ולריבוע שאורך צלעו <math>10_{\sqrt{2}}</math> יש אלכסון <math>100_{\sqrt{2}}</math>. [[יחס הכסף]] <math>1+\sqrt2</math> נכתב בבסיס זה פשוט <math>11_{\sqrt{2}}</math>. בנוסף, השטח של [[מתומן]] משוכלל שאורך צלעו <math>1_{\sqrt{2}}</math> הוא <math>2+2\sqrt2=1100_{\sqrt{2}}</math>; אם אורך הצלע <math>10_{\sqrt{2}}</math>, השטח <math>110000_{\sqrt{2}}</math>; ואם <math>100_{\sqrt{2}}</math>, השטח <math>11000000_{\sqrt{2}}</math>, וכן הלאה.
+
+=== בסיס יחס הזהב ===
+בבסיס יחס הזהב יש מספרים שיש להם יותר מייצוג אחד: הם '''דו-משמעיים'''. למשל <math>11_\varphi = 100_\varphi</math>, כי <math>\varphi^2 = \varphi + 1</math>.
+
+=== בסיס ψ ===
+גם בבסיס <math>\psi\approx 1.4656</math>, "יחס העל-זהב" (השורש הממשי של <math>x^3=x^2+1</math>), יש מספרים דו-משמעיים. למשל <math>101_\psi = 1000_\psi</math>, כי <math>\psi^3 = \psi^2 + 1</math>.
+
+=== בסיס e ===
+בבסיס <math>e</math> ([[E (קבוע מתמטי)|הקבוע של אוילר]]), ה[[לוגריתם טבעי|לוגריתם הטבעי]] מתנהג כמו הלוגריתם העשרוני בבסיס 10: <math>\ln(1_e) = 0</math>, <math>\ln(10_e) = 1</math>, <math>\ln(100_e) = 2</math>, <math>\ln(1000_e) = 3</math>. כלומר, החלק השלם של הלוגריתם הטבעי של מספר שווה למספר הספרות לפני הנקודה בייצוג שלו בבסיס <math>e</math>, פחות 1.
+
+הבסיס <math>e</math> הוא הבחירה ה"חסכונית" ביותר מבין הבסיסים <math>\beta\gt 1</math>, כאשר היעילות נמדדת כמכפלה של הבסיס במספר הסמלים הדרוש כדי לבטא טווח נתון של ערכים.{{הערה|1=<span dir="ltr">B. Hayes, Third base, American Scientist 89 (2001), 490–494.</span>|כיווון=שמאל}} בבסיס 2 יש רק שתי ספרות שונות, אבל צריך הרבה ספרות כדי לייצג מספר; בבסיס 10 המספרים קצרים יותר, אבל צריך 10 ספרות שונות. האיזון ביניהם הוא בבסיס <math>e</math>: כדי לייצג <math>N</math> ערכים בבסיס <math>\beta</math> צריך <math>\log_\beta N</math> ספרות, והמכפלה <math>\beta\log_\beta N=\tfrac{\beta}{\ln\beta}\ln N</math> מינימלית כאשר <math>\beta=e</math>.
+
+=== בסיס π ===
+בבסיס <math>\pi</math> ([[פיי]]) קל להראות את הקשר בין קוטר המעגל להיקפו: מעגל שקוטרו <math>1_\pi</math> הוא בעל היקף <math>10_\pi</math>, מעגל שקוטרו <math>10_\pi</math> הוא בעל היקף <math>100_\pi</math>, וכן הלאה. בנוסף, מכיוון ששטח העיגול הוא <math>\pi r^2</math>, לעיגול שרדיוסו <math>1_\pi</math> יש שטח <math>10_\pi</math>, לעיגול שרדיוסו <math>10_\pi</math> יש שטח <math>1000_\pi</math>, ולעיגול שרדיוסו <math>100_\pi</math> יש שטח <math>100000_\pi</math>.
+
+== תכונות ==
+בכל שיטת ספירה מיקומית יש מספרים שאין להם ייצוג יחיד. למשל, בבסיס 10 למספר 1 יש שני ייצוגים: <math>1.000\ldots</math> ו-<math>0.999\ldots</math>. קבוצת המספרים בעלי שני ייצוגים שונים [[קבוצה צפופה|צפופה]] בממשיים,{{הערה|1=<span dir="ltr">M. Petkovšek, Ambiguous numbers are dense, American Mathematical Monthly 97 (1990), 408–411.</span>|כיווון=שמאל}} אבל השאלה אילו מספרים ממשיים הם בעלי פיתוח <math>\beta</math> יחיד עדינה הרבה יותר מאשר בבסיסים שלמים.{{הערה|1=<span dir="ltr">P. Glendinning, N. Sidorov, Unique representations of real numbers in non-integer bases, Mathematical Research Letters 8 (2001), 535–543.</span>|כיווון=שמאל}}
+
+בעיה נוספת היא לאפיין את המספרים הממשיים שפיתוח ה-<math>\beta</math> שלהם מחזורי. יהי <math>\beta\gt 1</math>, ויהי <math>\mathbb{Q}(\beta)</math> ה[[הרחבת שדות|הרחבה]] הקטנה ביותר של הרציונליים שמכילה את <math>\beta</math>. אז כל מספר ממשי ב-<math>[0,1)</math> שיש לו פיתוח <math>\beta</math> מחזורי שייך ל-<math>\mathbb{Q}(\beta)</math>. מצד שני, ההפך אינו נכון בהכרח. ההפך נכון אם <math>\beta</math> הוא מספר פיזו (מספר אלגברי שלם גדול מ-1 שכל צמודיו האחרים בערך מוחלט קטן מ-1),{{הערה|1=<span dir="ltr">K. Schmidt, On periodic expansions of Pisot numbers and Salem numbers, Bulletin of the London Mathematical Society 12 (1980), 269–278.</span>|כיווון=שמאל}} אבל תנאי הכרחי ומספיק אינו ידוע.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מממשת את האלגוריתם החמדן, ובודקת את הדוגמאות שלמעלה בדיוק גבוה.
+<div dir="ltr"><pre>
+from mpmath import mp, mpf, sqrt, pi, e, floor, log, phi, findroot
+
+mp.dps = 60
+
+def value(s, b):
+    ip, _, fp = s.partition(".")
+    v = sum(int(c) * b ** i for i, c in enumerate(reversed(ip)))
+    return v + sum(int(c) * b ** -i for i, c in enumerate(fp, 1))
+
+def greedy(x, b, frac=12):
+    k = int(floor(log(x) / log(b))) if x >= 1 else 0
+    out, r = "", x
+    for j in range(k, -frac - 1, -1):
+        d = int(floor(r / b ** j + mpf(10) ** -40))
+        r -= d * b ** j
+        out += str(d) + ("." if j == 0 else "")
+    return out.rstrip("0").rstrip(".")
+
+s2 = sqrt(2)
+print(value("101010001010100010101", s2), value("1000001010101010101010100", s2))
+tiny = lambda v: abs(v) < mpf(10) ** -50
+psi = findroot(lambda t: t ** 3 - t ** 2 - 1, 1.46)
+print(tiny(value("11", s2) - (1 + s2)), tiny(value("1100", s2) - 2 * (1 + s2)),
+      tiny(value("110000", s2) - 4 * (1 + s2)))
+print(tiny(value("11", phi) - value("100", phi)),
+      tiny(value("101", psi) - value("1000", psi)))
+print(tiny(value("1000", pi) - pi ** 3), tiny(value("100000", pi) - pi ** 5))
+for x in (2, 3, 10):
+    print(x, greedy(mpf(x), phi), greedy(mpf(x), pi))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+1911.0 5118.0
+True True True
+True True
+True True
+2 10.01 2
+3 100.01 3
+10 10100.0101 100.010221222211
+</pre></div>
+
+== ראו גם ==
+* [[שיטה בינארית מוטה]]
+* [[ייצוג בספרות מסומנות]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קירובים דיופנטיים]]
