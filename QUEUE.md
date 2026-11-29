@@ -745,7 +745,7 @@ Additive number theory:
 - [ ] Complete sequence
 - [ ] Constant-recursive sequence
 - [ ] Coordination sequence
-- [ ] Doubly triangular number
+- [x] Doubly triangular number
 - [x] Equidigital number
 - [ ] Ergodic sequence
 - [x] Evil number

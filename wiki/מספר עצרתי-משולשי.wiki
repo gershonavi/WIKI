@@ -1,0 +1,147 @@
+ב[[תורת המספרים]], '''מספר עצרתי-משולשי''' (באנגלית: '''factoriangular number''') הוא מספר שלם שמתקבל מחיבור של [[עצרת]] ושל [[מספר משולשי]] בעלי אותו אינדקס.
+
+== הגדרה ==
+לכל <math>n\ge1</math>, המספר העצרתי-משולשי ה-<math>n</math>, <math>\operatorname{Ft}_n</math>, הוא סכום העצרת ה-<math>n</math> והמספר המשולשי ה-<math>n</math>:{{הערה|name=r|1=<span dir="ltr">S. G. Rayaguru, J. Odjoumani, G. K. Panda, Factoriangular numbers in balancing and Lucas-balancing sequence, Boletín de la Sociedad Matemática Mexicana 26 (2020), 865–878.</span>|כיווון=שמאל}}
+:<math>\operatorname{Ft}_n=n!+T_n=n!+\frac{n(n+1)}2.</math>
+המספרים הראשונים:
+{| class="wikitable" style="text-align:right;"
+! <math>n</math> !! <math>n!</math> !! <math>T_n</math> !! <math>\operatorname{Ft}_n</math>
+|-
+| 1 || 1 || 1 || 2
+|-
+| 2 || 2 || 3 || 5
+|-
+| 3 || 6 || 6 || 12
+|-
+| 4 || 24 || 10 || 34
+|-
+| 5 || 120 || 15 || 135
+|-
+| 6 || 720 || 21 || 741
+|-
+| 7 || 5,040 || 28 || 5,068
+|-
+| 8 || 40,320 || 36 || 40,356
+|-
+| 9 || 362,880 || 45 || 362,925
+|-
+| 10 || 3,628,800 || 55 || 3,628,855
+|}
+(סדרה A101292 ב-OEIS).
+
+== תכונות ==
+=== נוסחאות נסיגה ===
+לכל <math>n\ge1</math>:
+:<math>\operatorname{Ft}_{n+1}=(n+1)\left(\operatorname{Ft}_n-\frac{n^2-2}2\right),</math>
+ולכל <math>n\ge2</math>:
+:<math>\operatorname{Ft}_n=n\left(\operatorname{Ft}_{n-1}-\frac{n^2-2n-1}2\right).</math>
+אלה נוסחאות נסיגה ליניאריות לא הומוגניות מסדר ראשון עם מקדמים משתנים. הראשונה נובעת מ-<math>(n+1)!=(n+1)\,n!</math> ומהזהות <math>(n+1)T_n-T_{n+1}=(n+1)\tfrac{n^2-2}2</math> (בדקנו בחישוב את שתיהן).
+
+=== פונקציות יוצרות ===
+אם מרחיבים את הסדרה עם <math>\operatorname{Ft}_0=0!+T_0=1</math>, ה[[פונקציה יוצרת|פונקציה היוצרת המעריכית]] היא (עבור <math>|x|\lt1</math>)
+:<math>\sum_{n\ge0}\operatorname{Ft}_n\frac{x^n}{n!}=\frac{2+(2x-x^2-x^3)e^x}{2(1-x)}.</math>
+הנגזרת שלה,
+:<math>\frac{2+(2-5x^2+2x^3+x^4)e^x}{2(1-x)^2}=\sum_{n\ge0}\operatorname{Ft}_{n+1}\frac{x^n}{n!},</math>
+היא הפונקציה היוצרת המעריכית של הסדרה המוזזת <math>2,5,12,34,\dots</math> (בדקנו בחישוב את שתי הנוסחאות).{{הערה|1=בערך האנגלי הפונקציה השנייה מוצגת כ-<math>\sum_{n\ge0}\operatorname{Ft}_nx^n/n!</math> ללא <math>\operatorname{Ft}_0</math>; פיתוח לטור מראה שהמקדמים שלה הם <math>\operatorname{Ft}_{n+1}</math>, כלומר יש הזזה של האינדקס.}}
+
+=== הצגה כסכום של מספרים משולשיים ===
+* <math>\operatorname{Ft}_n=2T_n</math> אם ורק אם <math>n=1</math> או <math>n=3</math> (כלומר <math>n!=T_n</math>).
+* <math>\operatorname{Ft}_n=T_x+T_n</math> אם ורק אם <math>n!=T_x</math>, כלומר אם ורק אם <math>8\,n!+1</math> הוא ריבוע. עבור <math>n\ne x</math>, הפתרון הידוע היחיד הוא <math>\operatorname{Ft}_5=T_5+T_{15}=15+120</math>. בחיפוש עד <math>n\lt300</math>, <math>8\,n!+1</math> הוא ריבוע רק עבור <math>n=1,3,5</math> (בדקנו בחישוב).
+* <math>\operatorname{Ft}_n=T_x+T_y</math> אם ורק אם <math>8\operatorname{Ft}_n+2</math> הוא סכום של שני ריבועים. הסיבה: <math>8T_x+1=(2x+1)^2</math>, ולכן <math>8(T_x+T_y)+2=(2x+1)^2+(2y+1)^2</math>; ובכיוון ההפוך, מספר ששקול ל-2 מודולו 8 יכול להיות סכום של שני ריבועים רק אם שניהם אי-זוגיים.
+
+=== הצגה כסכום של שני ריבועים ===
+מספרים עצרתיים-משולשיים מסוימים הם [[סכום של שני ריבועים]]. עבור <math>n\le20</math>, אלה הם (בדקנו בחישוב):
+* <math>\operatorname{Ft}_1=2=1^2+1^2</math>
+* <math>\operatorname{Ft}_2=5=1^2+2^2</math>
+* <math>\operatorname{Ft}_4=34=3^2+5^2</math>
+* <math>\operatorname{Ft}_9=362925=195^2+570^2</math>
+* <math>\operatorname{Ft}_{16}=20922789888136=2^3\cdot29\cdot90184439173</math> ו-<math>\operatorname{Ft}_{17}=355687428096153=3^2\cdot17\cdot298373\cdot7791437</math>.{{הערה|1=בערך האנגלי מופיעים רק ארבעת הראשונים; לפי האפיון בעזרת גורמים ראשוניים, גם <math>\operatorname{Ft}_{16}</math> ו-<math>\operatorname{Ft}_{17}</math> הם סכומים של שני ריבועים, כי כל גורמיהם הראשוניים מהצורה <math>4k+3</math> (רק 3) מופיעים בחזקה זוגית.}}
+זה קשור ל[[סכום של שני ריבועים|משפט על סכום שני ריבועים]]: מספר חיובי הוא סכום של שני ריבועים אם ורק אם כל גורם ראשוני שלו מהצורה <math>4k+3</math> מופיע בחזקה זוגית.
+
+=== מספרי פיבונאצ'י, פל וקטלן ===
+* יש בדיוק שלושה מספרים שהם גם [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]] וגם עצרתיים-משולשיים: <math>\operatorname{Ft}_1=2=F_3</math>, <math>\operatorname{Ft}_2=5=F_5</math>, <math>\operatorname{Ft}_4=34=F_9</math>. את זה שיער רומר קסטיו, והוכיחו גומס רואיס ולוקה.{{הערה|1=<span dir="ltr">C. A. Gómez Ruiz, F. Luca, Fibonacci factoriangular numbers, Indagationes Mathematicae 28 (2017), 796–804.</span>|כיווון=שמאל}}{{הערה|name=r}}
+* יש בדיוק שלושה מספרים שהם גם [[סדרת פל|מספרי פל]] וגם עצרתיים-משולשיים: 2, 5 ו-12. את זה הוכיחו לוקה, אודז'ומאני וטוגבה.{{הערה|1=<span dir="ltr">F. Luca, J. Odjoumani, A. Togbé, Pell Factoriangular Numbers, Publications de l'Institut Mathématique 105 (119) (2019), 93–100.</span>|כיווון=שמאל}}{{הערה|1=בערך האנגלי התוצאה מיוחסת בטקסט ל"לוקה וגומס-רואיס", אבל המקור המצוטט הוא המאמר של לוקה, אודז'ומאני וטוגבה.}}
+* המספרים היחידים שהם גם [[מספרי קטלן]] וגם עצרתיים-משולשיים (כולל <math>\operatorname{Ft}_0=1</math>) הם 1, 2 ו-5; ובאותו מאמר הוכח שהמקדמים הבינומיים המרכזיים היחידים שהם עצרתיים-משולשיים הם 1 ו-2.{{הערה|1=<span dir="ltr">F. Luca, J. Odjoumani, A. Togbé, Catalan numbers which are factoriangular numbers, Annales Mathematicae et Informaticae 60 (2024), 93–97.</span>|כיווון=שמאל}}
+בדקנו בחישוב שאין מקרים נוספים עבור <math>n\lt120</math>.
+
+== הכללות ==
+אפשר להכליל למספרים עצרתיים-משולשיים מסוג <math>(n,k)</math>: <math>\operatorname{Ft}_{n,k}=n!+T_k</math>. המקרה <math>n=k</math> הוא המקרה המקורי. מההכללה נוצרים שני "משולשים", בדומה ל[[משולש פסקל]]:
+* משולש שהשורה ה-<math>n</math> שלו היא <math>\operatorname{Ft}_{n,k}</math> עבור <math>k\le n</math>: 2; 3, 5; 7, 9, 12; 25, 27, 30, 34; …
+* משולש שהשורה ה-<math>k</math> שלו היא <math>\operatorname{Ft}_{n,k}</math> עבור <math>n\le k</math>: 2; 4, 5; 7, 8, 12; 11, 12, 16, 34; …
+בשני המקרים, האיברים האחרונים בשורות הם המספרים העצרתיים-משולשיים המקוריים.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import factorial as fact, isqrt, comb
+import sympy as sp
+
+def T(n):
+    return n * (n + 1) // 2
+
+def Ft(n):
+    return fact(n) + T(n)
+
+print("Ft(1..10):", [Ft(n) for n in range(1, 11)])
+print("recurrences:",
+      all(2 * Ft(n + 1) == (n + 1) * (2 * Ft(n) - (n * n - 2)) for n in range(1, 80)),
+      all(2 * Ft(n) == n * (2 * Ft(n - 1) - (n * n - 2 * n - 1)) for n in range(2, 80)))
+
+x = sp.symbols('x')
+for name, E in [("E0", (2 + (2*x - x**2 - x**3) * sp.exp(x)) / (2 * (1 - x))),
+                ("E1", (2 + (2 - 5*x**2 + 2*x**3 + x**4) * sp.exp(x)) / (2 * (1 - x)**2))]:
+    s = sp.series(E, x, 0, 10).removeO()
+    print(name, "coefficients * n!:", [s.coeff(x, n) * sp.factorial(n) for n in range(10)])
+
+print("Ft(n) = 2T(n):", [n for n in range(1, 40) if Ft(n) == 2 * T(n)])
+print("8 n! + 1 square for n < 300:", [n for n in range(1, 300) if isqrt(8 * fact(n) + 1) ** 2 == 8 * fact(n) + 1])
+
+def two_squares(m):
+    f = sp.factorint(m)
+    return all(e % 2 == 0 for p, e in f.items() if p % 4 == 3)
+print("sum of two squares, n <= 20:", [n for n in range(1, 21) if two_squares(Ft(n))])
+print("362925 = 195^2 + 570^2:", 195 ** 2 + 570 ** 2 == 362925)
+
+fib, a, b = set(), 0, 1
+while a < 10 ** 250:
+    fib.add(a)
+    a, b = b, a + b
+pell, a, b = set(), 0, 1
+while a < 10 ** 250:
+    pell.add(a)
+    a, b = b, 2 * b + a
+catalan = {comb(2 * n, n) // (n + 1) for n in range(500)}
+central = {comb(2 * n, n) for n in range(500)}
+print("Fibonacci:", [Ft(n) for n in range(1, 120) if Ft(n) in fib])
+print("Pell:     ", [Ft(n) for n in range(1, 120) if Ft(n) in pell])
+print("Catalan:  ", [Ft(n) for n in range(0, 120) if Ft(n) in catalan])
+print("central binomial:", [Ft(n) for n in range(0, 120) if Ft(n) in central])
+
+print([fact(n) + T(k) for n in range(1, 5) for k in range(1, n + 1)])
+print([fact(n) + T(k) for k in range(1, 5) for n in range(1, k + 1)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Ft(1..10): [2, 5, 12, 34, 135, 741, 5068, 40356, 362925, 3628855]
+recurrences: True True
+E0 coefficients * n!: [1, 2, 5, 12, 34, 135, 741, 5068, 40356, 362925]
+E1 coefficients * n!: [2, 5, 12, 34, 135, 741, 5068, 40356, 362925, 3628855]
+Ft(n) = 2T(n): [1, 3]
+8 n! + 1 square for n < 300: [1, 3, 5]
+sum of two squares, n <= 20: [1, 2, 4, 9, 16, 17]
+362925 = 195^2 + 570^2: True
+Fibonacci: [2, 5, 34]
+Pell:      [2, 5, 12]
+Catalan:   [1, 2, 5]
+central binomial: [1, 2]
+[2, 3, 5, 7, 9, 12, 25, 27, 30, 34]
+[2, 4, 5, 7, 8, 12, 11, 12, 16, 34]
+</pre></div>
+
+== ראו גם ==
+* [[מספר משולשי כפול]]
+* [[ראשוני עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

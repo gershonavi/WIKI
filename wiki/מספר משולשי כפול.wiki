@@ -1,0 +1,76 @@
+ב[[מתמטיקה]], '''המספרים המשולשיים הכפולים''' (באנגלית: '''doubly triangular numbers''') הם המספרים שמופיעים בסדרת ה[[מספר משולשי|מספרים המשולשיים]] במקומות שהם עצמם מספרים משולשיים. כלומר, אם <math>T_n=n(n+1)/2</math> הוא המספר המשולשי ה-<math>n</math>, אז המספרים המשולשיים הכפולים הם המספרים מהצורה <math>T_{T_n}</math>.
+
+== הסדרה והנוסחה ==
+המספרים המשולשיים הכפולים הם{{הערה|name=oeis|1=<span dir="ltr">OEIS A002817, Doubly triangular numbers.</span>|כיווון=שמאל}}
+:0, 1, 6, 21, 55, 120, 231, 406, 666, 1035, 1540, 2211, …
+(בדקנו בחישוב). המספר ה-<math>n</math> נתון על ידי הביטוי ממעלה רביעית{{הערה|name=gul|1=<span dir="ltr">T. A. Gulliver, Sequences from squares of integers, International Mathematical Journal 1 (2002), 323–332.</span>|כיווון=שמאל}}
+:<math>T_{T_n}=\frac{n(n+1)(n^2+n+2)}8.</math>
+זה מתקבל מהצבה ישירה: <math>T_{T_n}=\tfrac12T_n(T_n+1)=\tfrac12\cdot\tfrac{n(n+1)}2\cdot\tfrac{n^2+n+2}2</math>.
+
+סכומי השורות של משולש פלויד מסתכמים למספרים המשולשיים הכפולים: סכום כל המספרים ב-<math>n</math> השורות הראשונות של משולש פלויד הוא המספר המשולשי הכפול ה-<math>n</math>.{{הערה|name=oeis}}{{הערה|name=gul}} הסיבה פשוטה: ב-<math>n</math> השורות הראשונות של משולש פלויד מופיעים בדיוק המספרים <math>1,2,\dots,T_n</math>, וסכומם <math>T_{T_n}</math>. למשל, ארבע השורות הראשונות הן 1; 2, 3; 4, 5, 6; 7, 8, 9, 10, וסכומן <math>55=T_{10}=T_{T_4}</math>.
+
+== סכום ההופכיים ==
+לסכום ההופכיים של המספרים המשולשיים הכפולים יש נוסחה סגורה:
+:<math>\sum_{n=1}^\infty\frac1{T_{T_n}}=\sum_{n=1}^\infty\frac8{n(n+1)(n^2+n+2)}=6-\frac{4\pi}{\sqrt7}\tanh\left(\frac{\pi\sqrt7}2\right)=1.252690\ldots</math>
+(בדקנו בחישוב). הנוסחה מתקבלת מ[[פירוק לשברים חלקיים]]: <math>\tfrac8{n(n+1)(n^2+n+2)}=\tfrac4{n(n+1)}-\tfrac4{n^2+n+2}</math>; החלק הראשון הוא [[טור טלסקופי]] שסכומו 4, ואת השני מחשבים בעזרת הנוסחה הידועה לסכום <math>\sum1/(n^2+a^2)</math>, שבה מופיע ה[[פונקציות היפרבוליות|טנגנס ההיפרבולי]], כי שורשי <math>n^2+n+2</math> הם <math>-\tfrac12\pm\tfrac{\sqrt7}2i</math>.
+
+== בספירה קומבינטורית ==
+המספרים המשולשיים הכפולים מופיעים באופן טבעי כמספר ה'''זוגות הלא סדורים של זוגות לא סדורים''' של עצמים, כולל זוגות שבהם שני העצמים זהים:
+* דוגמה מכימיה מתמטית: מספר "אינטגרלי החפיפה" בין אורביטלים מסוג סלייטר.{{הערה|1=<span dir="ltr">M. P. Barnett, Molecular integrals and information processing, International Journal of Quantum Chemistry 95 (2003), 791–805.</span>|כיווון=שמאל}}
+* דוגמה מ[[קומבינטוריקה]]: מספר ה[[מולטיגרף|מולטיגרפים]] הלא מכוונים בעלי שתי צלעות על קודקודים מסומנים. צלע היא זוג לא סדור של קודקודים, וגרף בעל שתי צלעות הוא זוג לא סדור של צלעות (ייתכן ששתיהן מחברות אותם שני קודקודים). על <math>n</math> קודקודים יש <math>T_{n-1}=\binom n2</math> צלעות אפשריות, ולכן <math>T_{T_{n-1}}</math> גרפים כאלה.{{הערה|1=<span dir="ltr">R. J. Mathar, Statistics on small graphs, arXiv:1709.09000 (2017), table 60.</span>|כיווון=שמאל}}
+* באותו אופן, המספרים המשולשיים הכפולים סופרים את הדרכים לצבוע את ארבעת הקודקודים (או ארבע הצלעות) של [[ריבוע]] ב-<math>n</math> צבעים, כשמותר שחלק מהצבעים לא ישמשו וכששתי צביעות נחשבות זהות אם הן נבדלות רק בסיבוב או בשיקוף של הריבוע. מספר הבחירות של צבעים לשני קודקודים נגדיים הוא <math>T_n</math>, וצביעה של הריבוע כולו משלבת שתיים מהצביעות האלה של זוגות נגדיים, בלי חשיבות לסדר.{{הערה|name=oeis}} למשל, יש 21 צביעות כאלה בשלושה צבעים. אותו מספר מתקבל מ[[הלמה של ברנסייד]]: <math>\tfrac18(n^4+2n^3+3n^2+2n)=T_{T_n}</math>.
+כשלא מתירים זוגות שבהם שני העצמים זהים, מתקבלת סדרה אחרת – '''המספרים התלת-משולשיים''' <math>3,15,45,105,\dots</math>, הנתונים על ידי <math>\binom{\binom n2}2</math>.{{הערה|1=<span dir="ltr">OEIS A050534, Tritriangular numbers.</span>|כיווון=שמאל}}
+
+== בנומרולוגיה ==
+יש נומרולוגים וחוקרי מקרא שמייחסים חשיבות לכך ש-[[666 (מספר)|666]], "מספר החיה" מ[[חזון יוחנן|ספר ההתגלות]], הוא מספר משולשי כפול: <math>666=T_{36}=T_{T_8}</math>.{{הערה|1=<span dir="ltr">W. C. Watt, 666, Semiotica 77 (1989); O. W. Heick, The Antichrist in the Book of Revelation, Consensus 11 (1985).</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+from math import comb, pi, sqrt, tanh
+
+def T(n):
+    return n * (n + 1) // 2
+
+print("T(T(n)):", [T(T(n)) for n in range(12)])
+print("quartic formula:", all(8 * T(T(n)) == n * (n + 1) * (n * n + n + 2) for n in range(500)))
+
+start, total, ok = 1, 0, True
+for r in range(1, 50):                     # Floyd's triangle, row by row
+    total += sum(range(start, start + r))
+    start += r
+    ok &= total == T(T(r))
+print("Floyd's triangle:", ok)
+
+s = sum(Fraction(8, n * (n + 1) * (n * n + n + 2)) for n in range(1, 5000))
+print("sum of reciprocals (5000 terms): %.9f" % float(s))
+print("closed form:                     %.9f" % (6 - 4 * pi / sqrt(7) * tanh(pi * sqrt(7) / 2)))
+
+print("two-edge multigraphs on n vertices:", [comb(comb(n, 2) + 1, 2) for n in range(1, 8)])
+print("square colorings (Burnside):      ",
+      [(n ** 4 + 2 * n ** 3 + 3 * n ** 2 + 2 * n) // 8 for n in range(1, 8)])
+print("tritriangular:", [comb(comb(n, 2), 2) for n in range(3, 7)])
+print("666 = T(T(8)):", T(T(8)) == 666)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+T(T(n)): [0, 1, 6, 21, 55, 120, 231, 406, 666, 1035, 1540, 2211]
+quartic formula: True
+Floyd's triangle: True
+sum of reciprocals (5000 terms): 1.252690649
+closed form:                     1.252690649
+two-edge multigraphs on n vertices: [0, 1, 6, 21, 55, 120, 231]
+square colorings (Burnside):       [1, 6, 21, 55, 120, 231, 406]
+tritriangular: [3, 15, 45, 105]
+666 = T(T(8)): True
+</pre></div>
+
+== ראו גם ==
+* [[מספר משולשי]]
+* [[מספר עצרתי-משולשי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קומבינטוריקה]]
