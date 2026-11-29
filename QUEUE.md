@@ -608,7 +608,7 @@ Additive number theory:
 - [x] Zsigmondy's theorem
 - [ ] Erdős–Ulam problem
 - [ ] Field with one element
-- [ ] Hall's conjecture
+- [x] Hall's conjecture
 - [x] Mason–Stothers theorem
 - [ ] N conjecture
 - [ ] Szpiro's conjecture

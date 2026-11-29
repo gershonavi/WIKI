@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (687)
+## ערכים (688)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -54,6 +54,7 @@
 * [השערת בוניאקובסקי](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%91%D7%95%D7%A0%D7%99%D7%90%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99.md) – Bunyakovsky conjecture
 * [השערת דיקסון](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%93%D7%99%D7%A7%D7%A1%D7%95%D7%9F.md) – Dickson's conjecture
 * [השערת הארדי-ליטלווד הראשונה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%90%D7%A8%D7%93%D7%99-%D7%9C%D7%99%D7%98%D7%9C%D7%95%D7%95%D7%93%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94.md) – First Hardy–Littlewood conjecture
+* [השערת הול](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%95%D7%9C.md) – Hall's conjecture
 * [השערת המתאם הזוגי של מונטגומרי](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%9E%D7%AA%D7%90%D7%9D%20%D7%94%D7%96%D7%95%D7%92%D7%99%20%D7%A9%D7%9C%20%D7%9E%D7%95%D7%A0%D7%98%D7%92%D7%95%D7%9E%D7%A8%D7%99.md) – Montgomery's pair correlation conjecture
 * [השערת ניומן](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A0%D7%99%D7%95%D7%9E%D7%9F.md) – Newman's conjecture
 * [השערת פוליניאק](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%99%D7%90%D7%A7.md) – Polignac's conjecture
