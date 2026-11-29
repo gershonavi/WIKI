@@ -895,7 +895,7 @@ Additive number theory:
 - [ ] Baillie–PSW primality test
 - [ ] Casas-Alvero conjecture
 - [ ] Cousin prime
-- [ ] Covering system
+- [x] Covering system
 - [ ] Feit–Thompson conjecture
 - [ ] Fibonacci prime
 - [ ] Gillies' conjecture
