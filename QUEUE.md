@@ -485,7 +485,7 @@ Additive number theory:
 - [ ] Eisenstein–Kronecker number
 - [ ] Elkies trinomial curves
 - [x] Erdős arcsine law
-- [ ] Erdős–Tenenbaum–Ford constant
+- [x] Erdős–Tenenbaum–Ford constant
 - [ ] Euler function
 - [ ] Proofs of Fermat's little theorem
 - [x] Fifth power (algebra)

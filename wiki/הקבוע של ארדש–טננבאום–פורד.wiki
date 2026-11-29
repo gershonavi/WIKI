@@ -1,0 +1,66 @@
+'''הקבוע של ארדש–טננבאום–פורד''' (באנגלית: '''Erdős–Tenenbaum–Ford constant''') הוא [[קבוע מתמטי]] שמופיע ב[[תורת המספרים]]. הוא קרוי על שם [[פאול ארדש]], ז'ראלד טננבאום וקווין פורד (המתמטיקאי), ומוגדר כך:
+:<math>\delta := 1 - \frac{1 + \log \log 2}{\log 2} = 0.0860713320\ldots</math>
+כאן <math>\log</math> הוא ה[[לוגריתם טבעי|לוגריתם הטבעי]]. הספרות העשרוניות שלו הן הסדרה A074738 ב-OEIS.
+
+== חישוב הערך ==
+<math>\log 2\approx 0.693147</math>, ולכן <math>\log\log 2\approx -0.366513</math>. מכאן
+:<math>\delta\approx 1-\frac{0.633487}{0.693147}\approx 1-0.913929=0.086071.</math>
+
+== מאין בא הקבוע ==
+אפשר להסביר באופן אינטואיטיבי מדוע דווקא הביטוי הזה מופיע. מספר טבעי טיפוסי <math>n\le x</math> הוא בעל כ-<math>\log\log x</math> גורמים ראשוניים שונים ([[משפט הארדי-רמנוג'אן|משפט הרדי–רמנוג'ן]]). כדי שמספר יופיע ב[[לוח הכפל]] של <math>N\times N</math>, צריך שיהיה לו מחלק בסביבת <math>N</math>, ולשם כך צריך לו "הרבה" גורמים ראשוניים: בערך <math>\tfrac{\log\log N}{\log 2}</math> במקום <math>\log\log N</math>. ההסתברות שלמספר יש <math>\alpha\log\log x</math> גורמים ראשוניים, כאשר <math>\alpha\gt 1</math>, היא בערך <math>(\log x)^{-Q(\alpha)}</math>, כאשר
+:<math>Q(\alpha)=\alpha\log\alpha-\alpha+1.</math>
+הצבה של <math>\alpha=1/\log 2</math> נותנת
+:<math>Q\!\left(\frac{1}{\log 2}\right)=\frac{-\log\log 2}{\log 2}-\frac{1}{\log 2}+1=1-\frac{1+\log\log 2}{\log 2}=\delta.</math>
+
+== בעיית לוח הכפל ==
+לכל מספר טבעי <math>N</math> נסמן ב-<math>M(N)</math> את מספר המספרים השונים שמופיעים בלוח הכפל של <math>N\times N</math>, כלומר מספר הערכים השונים של <math>ab</math> עבור <math>1\le a,b\le N</math>. למשל, בלוח של <math>4\times 4</math> מופיעים המספרים
+:1, 2, 3, 4, 6, 8, 9, 12, 16,
+ולכן <math>M(4)=9</math>, אף שבלוח יש 16 משבצות.
+
+ב-1960 חקר ארדש את ההתנהגות ה[[סימון אסימפטוטי|אסימפטוטית]] של <math>M(N)</math> והוכיח ש-{{הערה|1=<span dir="ltr">P. Erdős, An asymptotic inequality in the theory of numbers, Vestnik Leningrad. Univ. 15 (1960), 41–49.</span>|כיווון=שמאל}}
+:<math>M(N) = \frac{N^2}{(\log N)^{\delta + o(1)}}, \qquad N \to \infty.</math>
+בפרט, <math>M(N)/N^2\to 0</math>: רוב המספרים עד <math>N^2</math> אינם מופיעים בלוח. טננבאום שיפר את האומדן של ארדש,{{הערה|1=<span dir="ltr">G. Tenenbaum, Sur la probabilité qu'un entier possède un diviseur dans un intervalle donné, Compositio Mathematica 51 (1984), 243–263.</span>|כיווון=שמאל}} ופורד קבע את סדר הגודל המדויק:{{הערה|1=<span dir="ltr">K. Ford, The distribution of integers with a divisor in a given interval, Annals of Mathematics 168 (2008), 367–433.</span>|כיווון=שמאל}}
+:<math>M(N)\asymp \frac{N^2}{(\log N)^{\delta}(\log\log N)^{3/2}},</math>
+כלומר היחס בין שני הצדדים חסום מלמעלה ומלמטה בקבועים חיוביים.
+
+== מספרים בעלי מחלק בקטע ==
+פורד השתמש בקבוע, בהמשך לעבודתו המוקדמת של טננבאום, בניתוח של <math>H(x,y,z)</math>: מספר המספרים השלמים שאינם גדולים מ-<math>x</math> ויש להם מחלק בקטע <math>[y,z]</math>. למשל, הוא הראה שעבור <math>3\le y\le\sqrt{x}</math>
+:<math>H(x,y,2y)\asymp \frac{x}{(\log y)^{\delta}(\log\log y)^{3/2}}.</math>
+הבעיה של לוח הכפל היא מקרה פרטי של השאלה הזו. הקבוע מופיע גם בעבודה של דימיטריס קוקולופולוס על מחלקים של ראשוניים מוזזים,{{הערה|1=<span dir="ltr">D. Koukoulopoulos, Divisors of shifted primes, International Mathematics Research Notices 2010, 4585–4627.</span>|כיווון=שמאל}} ובעבודה של פלוריאן לוקה וקרל פומרנס על טווח הערכים של [[פונקציית קרמייקל]].{{הערה|1=<span dir="ltr">F. Luca, C. Pomerance, On the range of Carmichael's universal-exponent function, Acta Arithmetica 162 (2014), 289–308.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את <math>\delta</math>, סופרת את <math>M(N)</math> ומשווה לביטוי של פורד. היחס בעמודה האחרונה עדיין משתנה בטווח הזה; משפט פורד מבטיח רק שהוא נשאר בין שני קבועים חיוביים, ולא שהוא מתכנס. הערך המודפס של <math>\delta</math> מעוגל ל-10 ספרות אחרי הנקודה. בדקנו בחישוב ש-<math>M(4)=9</math> ו-<math>M(10)=42</math>.
+<div dir="ltr"><pre>
+from math import log
+
+delta = 1 - (1 + log(log(2))) / log(2)
+print(f"delta = {delta:.10f}")
+
+Q = lambda a: a * log(a) - a + 1
+print(f"Q(1/log 2) = {Q(1 / log(2)):.10f}")
+
+def M(N):
+    return len({a * b for a in range(1, N + 1) for b in range(a, N + 1)})
+
+print(M(4), M(10))
+for N in (10, 100, 1000, 2000):
+    m = M(N)
+    ford = N**2 / (log(N)**delta * log(log(N))**1.5)
+    print(N, m, round(m / N**2, 4), round(m / ford, 4))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+delta = 0.0860713321
+Q(1/log 2) = 0.0860713321
+9 42
+10 42 0.42 0.3437
+100 2906 0.2906 0.6255
+1000 248083 0.2481 0.7872
+2000 959759 0.2399 0.8253
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:תורת המספרים האנליטית]]

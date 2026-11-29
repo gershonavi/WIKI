@@ -1,0 +1,104 @@
+ב[[מתמטיקה]], '''מספר בריונו''' (באנגלית: '''Brjuno number''', ולעיתים בתעתיקים Bruno או Bryuno) הוא סוג מיוחד של [[מספר אי-רציונלי]]. המספרים קרויים על שם המתמטיקאי הרוסי אלכסנדר בריונו, שהציג אותם ב-1971.{{הערה|1=<span dir="ltr">A. D. Brjuno, Analytic form of differential equations. I, II, Trudy Moskovskogo Matematičeskogo Obščestva 25 (1971), 119–262.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+מספר אי-רציונלי <math>\alpha</math> נקרא מספר בריונו אם הטור
+:<math>B(\alpha) = \sum_{n=0}^\infty \frac{\log q_{n+1}}{q_n}</math>
+[[טור מתכנס|מתכנס]]. כאן <math>q_n</math> הוא המכנה של המנה המתקרבת ה-<math>n</math>-ית <math>\tfrac{p_n}{q_n}</math> בפיתוח של <math>\alpha</math> ל[[שבר משולב]], ו-<math>B</math> נקראת '''פונקציית בריונו''' (ראו בהמשך).
+
+נזכיר שאם <math>\alpha=[a_0;a_1,a_2,\dots]</math>, המכנים מקיימים את [[נוסחת נסיגה|נוסחת הנסיגה]]
+:<math>q_0=1,\quad q_1=a_1,\quad q_{n}=a_{n}q_{n-1}+q_{n-2}.</math>
+מכאן ש-<math>q_{n+1}\approx a_{n+1}q_n</math>, ולכן האיבר <math>\tfrac{\log q_{n+1}}{q_n}</math> גדול כאשר המקדם <math>a_{n+1}</math> גדול מאוד ביחס ל-<math>q_n</math>.
+
+== דוגמאות ==
+=== יחס הזהב ===
+נתבונן ב[[יחס הזהב]]:
+:<math>\varphi = \frac{1+\sqrt{5}}{2} = 1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{\ddots}}}}.</math>
+המנה המתקרבת ה-<math>n</math>-ית <math>\tfrac{p_n}{q_n}</math> מתקבלת מנוסחת הנסיגה
+:<math>p_n = p_{n-1} + p_{n-2},\ p_0=1,\ p_1=2;\qquad q_n = q_{n-1} + q_{n-2},\ q_0=q_1=1.</math>
+כלומר המונים והמכנים הם מספרי [[סדרת פיבונאצ'י|פיבונאצ'י]], והמנות המתקרבות הן <math>\tfrac11,\tfrac21,\tfrac32,\tfrac53,\tfrac85,\dots</math>. קל לראות ש-<math>q_{n+1}\lt q_n^2</math> לכל <math>n\ge 2</math>, ולכן
+:<math>\frac{\log{q_{n+1}}}{q_n} \lt \frac{2\log{q_{n}}}{q_n}, \qquad n \ge 2.</math>
+לכל מספר אי-רציונלי, המכנים <math>q_n</math> גדלים לפחות כמו מספרי פיבונאצ'י, כלומר באופן מעריכי, ולכן <math>\sum_{n} \tfrac{\log q_n}{q_n} \lt \infty</math>. מכאן ש-<math>\varphi</math> הוא מספר בריונו. באותה דרך מוכיחים שכל מספר אי-רציונלי שהפיתוח שלו לשבר משולב מסתיים ברצף אינסופי של 1 הוא מספר בריונו.{{הערה|1=<span dir="ltr">E. F. Lee, The structure and topology of the Brjuno numbers, Topology Proceedings 24 (1999), 189–201.</span>|כיווון=שמאל}}
+
+באופן כללי יותר, כל מספר שהמקדמים <math>a_n</math> שלו חסומים (למשל כל אי-רציונל ריבועי, כמו <math>\sqrt2=[1;2,2,2,\dots]</math>) הוא מספר בריונו, כי אז <math>q_{n+1}\le (A+1)q_n</math> כאשר <math>A</math> חסם למקדמים.
+
+=== מספר שאינו מספר בריונו ===
+כדי לקבל מספר שאינו מספר בריונו, בוחרים את המקדמים כך שיגדלו מהר מאוד. למשל, נבחר <math>a_0=0</math>, <math>a_1=2</math>, ובכל שלב <math>a_{n+1}=q_n^{\,q_n}</math>. אז
+:<math>q_{n+1}\ge a_{n+1}q_n\ge q_n^{\,q_n},</math>
+ולכן
+:<math>\frac{\log q_{n+1}}{q_n}\ge \log q_n\ge \log 2.</math>
+איברי הטור אינם שואפים לאפס, ולכן הטור מתבדר, והמספר <math>\alpha=[0;2,4,9^9,\dots]</math> אינו מספר בריונו.{{הערה|1=בערך האנגלי מוגדרת דוגמה נגדית על ידי <math>a_n=q_n^{q_{n-1}}</math> עבור <math>n\ge2</math>. אבל <math>q_n</math> עצמו מחושב מ-<math>a_n</math> (לפי <math>q_n=a_nq_{n-1}+q_{n-2}</math>), כך שההגדרה מעגלית: היא דורשת <math>q_n\gt q_n^{q_{n-1}}</math>, וזה בלתי אפשרי. כאן הבאנו בנייה פשוטה אחרת שבה כל מקדם נקבע לפי המכנים הקודמים.}}
+
+== חשיבות ==
+מספרי בריונו חשובים ב"בעיות מחלקים קטנים" אנליטיות בממד אחד. [[קרל לודוויג זיגל|זיגל]] הוכיח ב-1942 שנבט של [[פונקציה הולומורפית]] מהצורה <math>f(z)=\lambda z+O(z^2)</math>, עם <math>\lambda=e^{2\pi i\alpha}</math>, ניתן ללינאריזציה (כלומר צמוד אנליטית בסביבת 0 לסיבוב <math>z\mapsto\lambda z</math>) אם <math>\alpha</math> מקיים תנאי דיופנטי. בריונו שיפר את התנאי הזה והראה שמספיק ש-<math>\alpha</math> יהיה מספר בריונו. ז'אן-כריסטוף יוקוז הוכיח ב-1987 (הפרסום המלא ב-1995{{הערה|1=<span dir="ltr">J.-C. Yoccoz, Théorème de Siegel, nombres de Bruno et polynômes quadratiques, in: Petits diviseurs en dimension 1, Astérisque 231 (1995), 3–88.</span>|כיווון=שמאל}}) שתנאי בריונו חד: עבור הפולינום הריבועי <math>P(z)=\lambda z+z^2</math> התנאי לא רק מספיק אלא גם הכרחי ללינאריזציה.
+
+== תכונות ==
+באופן אינטואיטיבי, למספרים האלה אין "קפיצות" גדולות רבות בסדרת המנות המתקרבות, כלומר אין הרבה מקרים שבהם המכנה של המנה ה-<math>(n+1)</math>-ית גדול מעריכית מהמכנה של המנה ה-<math>n</math>-ית. לכן, בניגוד ל[[מספר ליוביל|מספרי ליוביל]], אין להם [[קירוב דיופנטי|קירובים רציונליים]] טובים באופן חריג.
+
+כל מספר שעומד בתנאי הדיופנטי של זיגל (כלומר קיימים <math>c,\tau\gt 0</math> כך ש-<math>\left|\alpha-\tfrac pq\right|\ge \tfrac{c}{q^{2+\tau}}</math> לכל <math>p/q</math>) הוא מספר בריונו, אבל ההפך אינו נכון. בפרט, אי-רציונלים ריבועיים ו[[מספר אלגברי|מספרים אלגבריים]] הם מספרי בריונו.
+
+== פונקציית בריונו ==
+=== סכום בריונו ===
+סכום בריונו, או פונקציית בריונו, הוא
+:<math>B(\alpha) = \sum_{n=0}^\infty \frac{\log q_{n+1}}{q_n},</math>
+כאשר <math>q_n</math> הם המכנים של המנות המתקרבות של <math>\alpha</math>, כמו בהגדרה.
+
+=== הגרסה הממשית ===
+פונקציית בריונו הממשית מוגדרת על המספרים האי-רציונליים,{{הערה|1=<span dir="ltr">S. Marmi, P. Moussa, J.-C. Yoccoz, Complex Brjuno functions, Journal of the American Mathematical Society 14 (2001), 783–841.</span>|כיווון=שמאל}}
+:<math>B : \mathbb{R} \setminus \mathbb{Q} \to \mathbb{R} \cup \{ +\infty \},</math>
+והיא מקיימת את המשוואות הפונקציונליות
+:<math>B(\alpha) = B(\alpha+1), \qquad B(\alpha) = - \log \alpha + \alpha\, B(1/\alpha)</math>
+לכל <math>\alpha</math> אי-רציונלי בין 0 ל-1. המשוואה השנייה מתאימה לצעד אחד באלגוריתם של השבר המשולב: <math>1/\alpha=a_1+\alpha_1</math>.
+
+=== הגרסה של יוקוז ===
+יוקוז הגדיר גרסה של סכום בריונו כך:
+:<math>Y(\alpha)=\sum_{n=0}^{\infty} \alpha_0\cdots \alpha_{n-1} \log \frac{1}{\alpha_n},</math>
+כאשר <math>\alpha_0</math> הוא החלק השברי של <math>\alpha</math>, ו-<math>\alpha_{n+1}</math> הוא החלק השברי של <math>\tfrac{1}{\alpha_n}</math> (עבור <math>n=0</math> המכפלה הריקה שווה ל-1). הטור הזה מתכנס אם ורק אם סכום בריונו מתכנס, ולמעשה ההפרש בין השניים חסום בקבוע אוניברסלי.
+
+'''דוגמה.''' עבור יחס הזהב, <math>\alpha_0=\varphi-1=1/\varphi</math>, ומכיוון ש-<math>\tfrac{1}{\alpha_0}=\varphi</math>, גם <math>\alpha_1=1/\varphi</math>, וכן הלאה: כל <math>\alpha_n=1/\varphi</math>. לכן
+:<math>Y(\varphi)=\sum_{n=0}^\infty \varphi^{-n}\log\varphi=\frac{\log\varphi}{1-1/\varphi}=\varphi^2\log\varphi\approx 1.2598,</math>
+כי <math>1-1/\varphi=1/\varphi^2</math>.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את סכום בריונו החלקי עבור יחס הזהב ועבור <math>\sqrt2</math>, ואת סכום יוקוז ליחס הזהב, ומשווה אותו לנוסחה <math>\varphi^2\log\varphi</math>. בדקנו בחישוב שהסכומים מתייצבים כבר אחרי כמה עשרות איברים.
+<div dir="ltr"><pre>
+from math import log, sqrt
+from mpmath import mp, mpf, sqrt as msqrt, log as mlog, floor
+
+def brjuno_partial(coeffs):
+    """Partial Brjuno sum from continued-fraction coefficients a_1, a_2, ..."""
+    q_prev, q = 1, coeffs[0]          # q_0 = 1, q_1 = a_1
+    total = log(q) / 1                # term n = 0: log q_1 / q_0
+    for a in coeffs[1:]:
+        q_prev, q = q, a * q + q_prev # q_{n+1} = a_{n+1} q_n + q_{n-1}
+        total += log(q) / q_prev
+    return total
+
+print(round(brjuno_partial([1] * 80), 6))   # golden ratio
+print(round(brjuno_partial([2] * 80), 6))   # sqrt(2)
+
+mp.dps = 50
+phi = (1 + msqrt(5)) / 2
+x = phi - floor(phi)                       # alpha_0
+prod, Y = mpf(1), mpf(0)
+for n in range(200):
+    Y += prod * mlog(1 / x)
+    prod *= x
+    x = 1 / x - floor(1 / x)
+print(mp.nstr(Y, 12), mp.nstr(phi**2 * mlog(phi), 12))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+3.28613
+2.562256
+1.25982891379 1.25982891379
+</pre></div>
+
+== ראו גם ==
+* [[מספר ליוביל]]
+* [[קירוב דיופנטי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
+[[קטגוריה:מערכות דינמיות]]
