@@ -628,7 +628,7 @@
 * [סוגרי גאוס](pages/%D7%A1%D7%95%D7%92%D7%A8%D7%99%20%D7%92%D7%90%D7%95%D7%A1.md) – Gaussian brackets
 * [ספקטרום מרקוב](pages/%D7%A1%D7%A4%D7%A7%D7%98%D7%A8%D7%95%D7%9D%20%D7%9E%D7%A8%D7%A7%D7%95%D7%91.md) – Markov spectrum
 * [עץ שטרן–ברוקו](pages/%D7%A2%D7%A5%20%D7%A9%D7%98%D7%A8%D7%9F%E2%80%93%D7%91%D7%A8%D7%95%D7%A7%D7%95.md) – Stern–Brocot tree
-* [פתרון משוואות ריבועיות בעזרת שברים משולבים](pages/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA%20%D7%91%D7%A2%D7%96%D7%A8%D7%AA%20%D7%A9%D7%91%D7%A8%D7%99%D7%9D%20%D7%9E%D7%A9%D7%95%D7%9C%D7%91%D7%99%D7%9D.md)
+* [פתרון משוואות ריבועיות בעזרת שברים משולבים](pages/%D7%A4%D7%AA%D7%A8%D7%95%D7%9F%20%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA%20%D7%91%D7%A2%D7%96%D7%A8%D7%AA%20%D7%A9%D7%91%D7%A8%D7%99%D7%9D%20%D7%9E%D7%A9%D7%95%D7%9C%D7%91%D7%99%D7%9D.md) – Solving quadratic equations with continued fractions
 * [קונטיננט (מתמטיקה)](pages/%D7%A7%D7%95%D7%A0%D7%98%D7%99%D7%A0%D7%A0%D7%98%20%28%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94%29.md) – Continuant (mathematics)
 * [שבר משולב מחזורי](pages/%D7%A9%D7%91%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%91%20%D7%9E%D7%97%D7%96%D7%95%D7%A8%D7%99.md) – Periodic continued fraction
 * [תורת אי-ההתאמה](pages/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%90%D7%99-%D7%94%D7%94%D7%AA%D7%90%D7%9E%D7%94.md) – Discrepancy theory
