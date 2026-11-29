@@ -583,7 +583,7 @@ Additive number theory:
 - [ ] Katz–Lang finiteness theorem
 - [ ] Kronecker's congruence
 - [x] Kummer's theorem
-- [ ] Lambek–Moser theorem
+- [x] Lambek–Moser theorem
 - [x] Lamé's theorem
 - [ ] Langlands–Tunnell theorem
 - [ ] Local trace formula
