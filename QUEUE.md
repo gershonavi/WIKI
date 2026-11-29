@@ -531,7 +531,7 @@ Additive number theory:
 - [x] Niven's constant
 - [ ] Non-integer base of numeration
 - [ ] Noncommutative unique factorization domain
-- [ ] Numerical semigroup
+- [x] Numerical semigroup
 - [ ] P-adic analysis
 - [ ] P-adic distribution
 - [ ] P-adic gamma function

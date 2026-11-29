@@ -1,0 +1,172 @@
+ב[[מתמטיקה]], '''חבורה למחצה מספרית''' (באנגלית: '''numerical semigroup''') היא סוג מיוחד של [[חבורה למחצה]]. הקבוצה שלה היא קבוצת כל המספרים השלמים האי-שליליים פרט למספר סופי של מספרים, והפעולה היא חיבור. בנוסף, המספר 0 חייב להיות איבר בה. למשל, הקבוצה <math>\{0, 2, 3, 4, 5, 6, \dots\}</math> היא חבורה למחצה מספרית, אבל הקבוצה <math>\{0, 1, 3, 5, 6, \dots\}</math> אינה כזו, כי 1 שייך לקבוצה ו-<math>1 + 1 = 2</math> אינו שייך לה. חבורות למחצה מספריות הן [[מונואיד (מבנה אלגברי)|מונואידים]] קומוטטיביים, ולכן הן נקראות גם '''מונואידים מספריים'''.{{הערה|1=<span dir="ltr">J. C. Rosales, P. A. García-Sánchez, Numerical Semigroups, Springer, 2009.</span>|כיווון=שמאל}}
+
+ההגדרה קשורה קשר הדוק לבעיה: אילו מספרים שלמים אי-שליליים אפשר לכתוב בצורה <math>x_1n_1 + x_2 n_2 + \cdots + x_r n_r</math>, עבור קבוצה נתונה <math>\{n_1, \dots, n_r\}</math> של שלמים חיוביים ו-<math>x_1,\dots,x_r</math> שלמים אי-שליליים כלשהם. בבעיה הזו עסקו בסוף המאה ה-19 כמה מתמטיקאים, ביניהם [[פרדיננד גאורג פרובניוס|פרובניוס]] ו[[ג'יימס ג'וזף סילבסטר|סילבסטר]] (ראו [[בעיית המטבעות של פרובניוס]]). במחצית השנייה של המאה ה-20 התחדש העניין בחבורות למחצה מספריות בגלל שימושיהן ב[[גאומטריה אלגברית]].
+
+== הגדרה ודוגמאות ==
+=== הגדרה ===
+נסמן ב-<math>\mathbb{N}</math> את קבוצת המספרים השלמים האי-שליליים. תת-קבוצה <math>S\subseteq\mathbb{N}</math> נקראת חבורה למחצה מספרית אם:
+# <math>0\in S</math>;
+# המשלים <math>\mathbb{N}\setminus S</math> סופי;
+# אם <math>x,y\in S</math> אז <math>x + y\in S</math>.
+
+יש שיטה פשוטה לבנות חבורות למחצה מספריות. תהי <math>A = \{n_1, \dots, n_r\}</math> קבוצה לא ריקה של שלמים חיוביים. קבוצת כל המספרים מהצורה <math>x_1 n_1 + \cdots + x_r n_r</math> (עם <math>x_i\ge 0</math> שלמים) נקראת התת-קבוצה של <math>\mathbb{N}</math> הנוצרת על ידי <math>A</math>, ומסומנת <math>\langle A \rangle</math>.
+
+=== משפט ===
+תהי <math>S=\langle A\rangle</math>. אז <math>S</math> היא חבורה למחצה מספרית [[אם ורק אם]] <math>\gcd(A) = 1</math> (ראו [[מחלק משותף מקסימלי]]). יתרה מזו, כל חבורה למחצה מספרית מתקבלת כך.
+
+הכיוון "רק אם" קל: אם <math>d=\gcd(A)\gt 1</math>, כל איברי <math>\langle A\rangle</math> מתחלקים ב-<math>d</math>, ולכן אינסוף מספרים חסרים בה.
+
+=== דוגמאות ===
+התת-קבוצות הבאות של <math>\mathbb{N}</math> הן חבורות למחצה מספריות:
+# <math>\langle 1 \rangle = \{0, 1, 2, 3, \dots\}</math>.
+# <math>\langle 1, 2 \rangle = \{0, 1, 2, 3, \dots\}</math>.
+# <math>\langle 2, 3 \rangle = \{0, 2, 3, 4, 5, 6, \dots\}</math>.
+# יהי <math>a</math> שלם חיובי. אז <math>\langle a, a + 1, \dots, 2a - 1 \rangle = \{0, a, a + 1, a + 2, \dots\}</math>.
+# יהי <math>b\gt 1</math> שלם אי-זוגי. אז <math>\langle 2, b \rangle = \{0, 2, 4, \dots, b - 3 , b - 1, b, b + 1, b + 2, \dots\}</math>.
+
+דוגמה מתורת המוזיקה היא "החבורה למחצה ההרמונית המשווה", שנחקרה בקשר לסולמות מוזיקליים.{{הערה|1=<span dir="ltr">M. Bras-Amorós, Tempered monoids of real numbers, the golden fractal monoid, and the well-tempered harmonic semigroup, Semigroup Forum 99 (2019), 496–516.</span>|כיווון=שמאל}}
+
+== ממד השיכון וריבוי ==
+הקבוצה <math>A</math> היא קבוצת יוצרים של <math>\langle A \rangle</math>. קבוצת יוצרים נקראת '''מערכת יוצרים מינימלית''' אם אף תת-קבוצה ממש שלה אינה יוצרת את אותה חבורה למחצה. ידוע שלכל חבורה למחצה מספרית <math>S</math> יש מערכת יוצרים מינימלית יחידה, ושהיא סופית: היא מורכבת מהאיברים החיוביים של <math>S</math> שאינם סכום של שני איברים חיוביים של <math>S</math>. מספר האיברים במערכת היוצרים המינימלית נקרא '''ממד השיכון''' של <math>S</math> ומסומן <math>e(S)</math>. האיבר הקטן ביותר במערכת היוצרים המינימלית נקרא '''הריבוי''' של <math>S</math> ומסומן <math>m(S)</math>. תמיד <math>e(S)\le m(S)</math>, כי היוצרים המינימליים נמצאים במחלקות שארית שונות מודולו <math>m(S)</math>.
+
+== מספר פרובניוס וגנוס ==
+לכל חבורה למחצה מספרית <math>S</math> מתאימים כמה מספרים חשובים:
+# הקבוצה <math>\mathbb{N}\setminus S</math> נקראת '''קבוצת הפערים''' של <math>S</math> ומסומנת <math>G(S)</math>.
+# מספר האיברים ב-<math>G(S)</math> נקרא '''הגנוס''' של <math>S</math> (או דרגת הסינגולריות של <math>S</math>) ומסומן <math>g(S)</math>.
+# האיבר הגדול ביותר ב-<math>G(S)</math> נקרא '''מספר פרובניוס''' של <math>S</math> ומסומן <math>F(S)</math>.
+# האיבר הקטן ביותר של <math>S</math> שכל המספרים הגדולים ממנו שייכים ל-<math>S</math> נקרא '''המוליך''' (conductor); הוא שווה ל-<math>F(S) + 1</math>.
+
+=== דוגמה ===
+תהי <math>S = \langle 5, 7, 9 \rangle</math>. אז:
+* <math>S = \{0, 5, 7, 9, 10, 12, 14, 15, 16, \dots\}</math>.
+* מערכת היוצרים המינימלית: <math>\{5, 7, 9\}</math>.
+* ממד השיכון: <math>e(S) = 3</math>.
+* הריבוי: <math>m(S) = 5</math>.
+* קבוצת הפערים: <math>G(S) = \{1, 2, 3, 4, 6, 8, 11, 13\}</math>.
+* מספר פרובניוס: <math>F(S) = 13</math>, והמוליך הוא 14.
+* הגנוס: <math>g(S) = 8</math>.
+
+=== חבורות למחצה עם מספר פרובניוס או גנוס קטנים ===
+{| class="wikitable"
+! <math>n</math> !! חבורות למחצה עם <math>F(S)=n</math> !! חבורות למחצה עם <math>g(S)=n</math>
+|-
+| 1 || <math>\langle 2, 3 \rangle</math> || <math>\langle 2, 3 \rangle</math>
+|-
+| 2 || <math>\langle 3, 4, 5 \rangle</math> || <math>\langle 3, 4, 5 \rangle</math>, <math>\langle 2, 5 \rangle</math>
+|-
+| 3 || <math>\langle 4, 5, 6, 7 \rangle</math>, <math>\langle 2, 5 \rangle</math> || <math>\langle 4, 5, 6, 7 \rangle</math>, <math>\langle 3, 5, 7 \rangle</math>, <math>\langle 3, 4 \rangle</math>, <math>\langle 2, 7 \rangle</math>
+|-
+| 4 || <math>\langle 5, 6, 7, 8, 9 \rangle</math>, <math>\langle 3, 5, 7 \rangle</math> || <math>\langle 5, 6, 7, 8, 9 \rangle</math>, <math>\langle 4, 6, 7, 9 \rangle</math>, <math>\langle 3, 7, 8 \rangle</math>, <math>\langle 4, 5, 7 \rangle</math>, <math>\langle 4, 5, 6 \rangle</math>, <math>\langle 3, 5 \rangle</math>, <math>\langle 2, 9 \rangle</math>
+|}
+בדקנו בחישוב שהטבלה שלמה: אלה כל החבורות למחצה המספריות עם מספר פרובניוס או גנוס בין 1 ל-4.
+
+== קבוצת אפרי ==
+תהי <math>S</math> חבורה למחצה מספרית ויהי <math>m\in S</math> חיובי. '''קבוצת אפרי''' של <math>S</math> ביחס ל-<math>m</math> היא
+:<math>\mathrm{Ap}(S,m) = \{a \in S : a - m \notin S\}.</math>
+באופן שקול, <math>\mathrm{Ap}(S,m)</math> מכילה את האיבר הקטן ביותר של <math>S</math> בכל מחלקת שארית מודולו <math>m</math>, ולכן יש בה בדיוק <math>m</math> איברים. בדרך כלל לוקחים את <math>m</math> להיות הריבוי <math>m(S)</math>, ואז כותבים פשוט <math>\mathrm{Ap}(S)</math>. אפשר לחשב את מספר פרובניוס מכל קבוצת אפרי:
+:<math>F(S) = \max \mathrm{Ap}(S,m) - m,</math>
+וגם את הגנוס, בנוסחה של סלמר:
+:<math>g(S)=\frac1m\sum_{w\in\mathrm{Ap}(S,m)}w-\frac{m-1}{2}.</math>
+
+'''דוגמה.''' עבור <math>S=\langle 5,7,9\rangle</math> ו-<math>m=5</math>: האיברים הקטנים ביותר בכל מחלקת שארית מודולו 5 הם <math>0, 16, 7, 18, 9</math> (בשאריות 0, 1, 2, 3, 4). לכן <math>\mathrm{Ap}(S,5)=\{0,7,9,16,18\}</math>, ו-<math>F(S)=18-5=13</math>. בנוסף <math>g(S)=\tfrac{50}{5}-2=8</math>.
+
+== חישוב מספר פרובניוס ==
+=== ממד שיכון 2 ===
+התוצאות הבאות היו ידועות לסילבסטר. יהיו <math>a,b</math> שלמים חיוביים עם <math>\gcd(a,b) = 1</math>. אז
+:<math>F(\langle a, b \rangle) = (a - 1)(b - 1) - 1 = ab - a - b,\qquad g(\langle a, b \rangle) = \frac{(a - 1)(b - 1)}{2}.</math>
+למשל, <math>F(\langle 3,5\rangle)=15-8=7</math> ו-<math>g(\langle 3,5\rangle)=4</math>: הפערים הם 1, 2, 4, 7. כאן <math>g=\tfrac{F+1}{2}</math>, כלומר בדיוק חצי מהמספרים <math>0,\dots,F</math> שייכים ל-<math>S</math>.
+
+=== ממד שיכון 3 ומעלה ===
+לא ידועה נוסחה כללית למספר פרובניוס של חבורות למחצה מספריות בעלות ממד שיכון 3 או יותר. קרטיס הוכיח שאין נוסחה פולינומית למספר פרובניוס או לגנוס של חבורה למחצה מספרית בעלת ממד שיכון 3.{{הערה|1=<span dir="ltr">F. Curtis, On formulas for the Frobenius number of a numerical semigroup, Mathematica Scandinavica 67 (1990), 190–192.</span>|כיווון=שמאל}} כל מספר שלם חיובי הוא מספר פרובניוס של חבורה למחצה מספרית כלשהי בעלת ממד שיכון 3.{{הערה|1=<span dir="ltr">J. C. Rosales et al., Every positive integer is the Frobenius number of a numerical semigroup with three generators, Mathematica Scandinavica 94 (2004), 5–12.</span>|כיווון=שמאל}}
+
+=== האלגוריתם של רדסת ===
+האלגוריתם הבא, הקרוי על שם רדסת (Rödseth),{{הערה|1=<span dir="ltr">Ö. J. Rödseth, On a linear Diophantine problem of Frobenius, J. Reine Angew. Math. 301 (1978), 171–178; J. L. Ramírez Alfonsín, The Diophantine Frobenius Problem, Oxford University Press, 2005, pp. 4–6.</span>|כיווון=שמאל}} מחשב את מספר פרובניוס של <math>S=\langle a_1,a_2,a_3\rangle</math>, כאשר <math>a_1 \lt a_2 \lt a_3</math> ו-<math>\gcd(a_1,a_2)=1</math>.{{הערה|1=בערך האנגלי מופיעה רק ההנחה <math>\gcd(a_1,a_2,a_3)=1</math>. אבל הצעד הראשון דורש הופכי של <math>a_2</math> מודולו <math>a_1</math>, ולכן צריך <math>\gcd(a_1,a_2)=1</math>. את המקרה הכללי מצמצמים למקרה הזה בנוסחה של ג'ונסון: אם <math>d=\gcd(a_1,a_2)</math>, אז <math>F(\langle a_1,a_2,a_3\rangle)=d\,F(\langle a_1/d,a_2/d,a_3\rangle)+(d-1)a_3</math>. בדקנו בחישוב את שתי הטענות על כל השלשות הקטנות.}} סיבוכיות המקרה הגרוע שלו פחות טובה משל האלגוריתם של גרינברג, אבל הוא פשוט הרבה יותר לתיאור.
+* יהי <math>s_0</math> השלם היחיד כך ש-<math>a_2 s_0 \equiv a_3 \pmod{a_1}</math> ו-<math>0 \le s_0 \lt a_1</math>.
+* מפעילים על היחס <math>a_1/s_0</math> אלגוריתם של [[שבר משולב]] עם חיסור:
+:<math>a_1 = q_1s_0 - s_1,\quad s_0 = q_2s_1 - s_2,\quad s_1 = q_3s_2 - s_3,\quad\dots,\quad s_{m-1} = q_{m+1}s_m,\quad s_{m+1} = 0,</math>
+: כאשר <math>0 \le s_{i+1} \lt s_i</math>, <math>q_i \ge 2</math> לכל <math>i</math>.
+* מגדירים <math>p_{-1} = 0</math>, <math>p_0 = 1</math>, <math>p_{i+1} = q_{i+1}p_i - p_{i-1}</math>, ו-<math>r_i = \tfrac{s_ia_2 - p_ia_3}{a_1}</math> (עם <math>s_{-1}=a_1</math>).
+* יהי <math>v</math> השלם היחיד כך ש-<math>r_{v+1} \le 0 \lt r_v</math>, או באופן שקול
+:<math>\frac{s_{v+1}}{p_{v+1}} \le \frac{a_3}{a_2} \lt \frac{s_v}{p_v}.</math>
+* אז
+:<math>F(S) = -a_1 + a_2(s_v - 1) + a_3(p_{v+1} - 1) - \min\{a_2s_{v+1},\ a_3p_v\}.</math>
+
+'''דוגמה.''' עבור <math>\langle 5,7,9\rangle</math>: <math>7s_0\equiv 9\pmod 5</math>, כלומר <math>2s_0\equiv 4</math>, ולכן <math>s_0=2</math>. אז <math>5=3\cdot 2-1</math> (<math>q_1=3</math>, <math>s_1=1</math>) ו-<math>2=2\cdot 1-0</math> (<math>q_2=2</math>, <math>s_2=0</math>). מכאן <math>p_1=3</math>, <math>p_2=5</math>, ו-<math>r_{-1}=7</math>, <math>r_0=1</math>, <math>r_1=\tfrac{7-27}{5}=-4</math>. לכן <math>v=0</math>, ו-
+:<math>F=-5+7\cdot(2-1)+9\cdot(3-1)-\min\{7\cdot 1,\ 9\cdot 1\}=-5+7+18-7=13,</math>
+בהתאם לדוגמה הקודמת.
+
+== סוגים מיוחדים ==
+חבורה למחצה מספרית נקראת '''אי-פריקה''' אם אי אפשר לכתוב אותה כחיתוך של שתי חבורות למחצה מספריות שמכילות אותה ממש. חבורה למחצה מספרית <math>S</math> אי-פריקה אם ורק אם היא מקסימלית (ביחס להכלה) בין כל החבורות למחצה המספריות שמספר פרובניוס שלהן הוא <math>F(S)</math>.
+
+חבורה למחצה מספרית <math>S</math> נקראת '''סימטרית''' אם היא אי-פריקה ו-<math>F(S)</math> אי-זוגי, ו'''פסאודו-סימטרית''' אם היא אי-פריקה ו-<math>F(S)</math> זוגי. יש להן אפיונים פשוטים במונחי מספר פרובניוס והגנוס:
+* <math>S</math> סימטרית אם ורק אם <math>g(S) = \tfrac{F(S) + 1}{2}</math>.
+* <math>S</math> פסאודו-סימטרית אם ורק אם <math>g(S) = \tfrac{F(S) + 2}{2}</math>.
+למשל, כל <math>\langle a,b\rangle</math> עם <math>\gcd(a,b)=1</math> סימטרית, לפי הנוסחאות של סילבסטר. <math>\langle 5,7,9\rangle</math> אינה סימטרית ואינה פסאודו-סימטרית, כי <math>g=8\ne 7</math>.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את איברי החבורה למחצה, את היוצרים המינימליים, את מספר פרובניוס, את הגנוס ואת קבוצת אפרי, ומשווה את האלגוריתם של רדסת לחישוב ישיר על כל השלשות הקטנות.
+<div dir="ltr"><pre>
+from math import gcd
+
+def members(A, L):
+    S = [False] * (L + 1)
+    S[0] = True
+    for n in range(1, L + 1):
+        S[n] = any(n >= a and S[n - a] for a in A)
+    return S
+
+def describe(A):
+    L = 2 * max(A) ** 2
+    S = members(A, L)
+    gaps = [n for n in range(L + 1) if not S[n]]
+    pos = [n for n in range(1, L + 1) if S[n]]
+    minimal = [n for n in pos if not any(S[n - m] for m in pos if m < n)]
+    m = minimal[0]
+    apery = sorted(min(n for n in range(L + 1) if S[n] and n % m == r)
+                   for r in range(m))
+    return minimal, gaps, max(gaps), len(gaps), apery
+
+print(describe([5, 7, 9]))
+
+def rodseth(a1, a2, a3):
+    s = [a1, (a3 * pow(a2, -1, a1)) % a1]        # s_{-1}, s_0
+    q = []
+    while s[-1] != 0:
+        qi = -(-s[-2] // s[-1])                  # ceiling
+        s.append(qi * s[-1] - s[-2])
+        q.append(qi)
+    p = [0, 1]                                   # p_{-1}, p_0
+    for qi in q:
+        p.append(qi * p[-1] - p[-2])
+    S = lambda i: s[i + 1]
+    P = lambda i: p[i + 1]
+    r = lambda i: S(i) * a2 - P(i) * a3          # sign of r_i
+    for v in range(-1, len(s) - 2):
+        if r(v + 1) <= 0 < r(v):
+            return (-a1 + a2 * (S(v) - 1) + a3 * (P(v + 1) - 1)
+                    - min(a2 * S(v + 1), a3 * P(v)))
+
+ok = True
+for a1 in range(2, 15):
+    for a2 in range(a1 + 1, 20):
+        for a3 in range(a2 + 1, 25):
+            if gcd(a1, a2) != 1 or (a3 * pow(a2, -1, a1)) % a1 == 0:
+                continue                         # need s_0 > 0
+            ok &= rodseth(a1, a2, a3) == describe([a1, a2, a3])[2]
+print(rodseth(5, 7, 9), ok)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+([5, 7, 9], [1, 2, 3, 4, 6, 8, 11, 13], 13, 8, [0, 7, 9, 16, 18])
+13 True
+</pre></div>
+
+== ראו גם ==
+* [[בעיית המטבעות של פרובניוס]]
+* [[חבורה למחצה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]
+[[קטגוריה:משוואות דיופנטיות]]
