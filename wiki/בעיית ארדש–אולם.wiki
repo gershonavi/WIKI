@@ -1,7 +1,7 @@
 ב[[מתמטיקה]], '''בעיית ארדש–אולם''' (באנגלית: '''Erdős–Ulam problem''') שואלת האם יש במישור [[קבוצה צפופה]] של נקודות שכל ה[[מרחק אוקלידי|מרחקים האוקלידיים]] ביניהן הם [[מספר רציונלי|מספרים רציונליים]]. הבעיה קרויה על שם [[פאול ארדש]] ו[[סטניסלב אולם]], והיא עדיין פתוחה.
 
 == קבוצות גדולות של נקודות עם מרחקים רציונליים ==
-משפט ארדש–אנינג קובע שקבוצת נקודות שכל המרחקים ביניהן שלמים היא סופית, או שהיא מוכלת בישר אחד.{{הערה|1=<span dir="ltr">N. H. Anning, P. Erdős, Integral distances, Bulletin of the American Mathematical Society 51 (1945), 598–600.</span>|כיווון=שמאל}} עם זאת, יש קבוצות אינסופיות אחרות של נקודות עם מרחקים רציונליים. למשל, על [[מעגל היחידה]], תהי <math>S</math> קבוצת הנקודות
+[[משפט ארדש–אנינג]] קובע שקבוצת נקודות שכל המרחקים ביניהן שלמים היא סופית, או שהיא מוכלת בישר אחד.{{הערה|1=<span dir="ltr">N. H. Anning, P. Erdős, Integral distances, Bulletin of the American Mathematical Society 51 (1945), 598–600.</span>|כיווון=שמאל}} עם זאת, יש קבוצות אינסופיות אחרות של נקודות עם מרחקים רציונליים. למשל, על [[מעגל היחידה]], תהי <math>S</math> קבוצת הנקודות
 :<math>(\cos\theta,\sin\theta),</math>
 כאשר <math>\theta</math> מוגבל לערכים שעבורם <math>\tan\tfrac{\theta}{4}</math> רציונלי. לכל נקודה כזו גם <math>\sin\tfrac{\theta}{2}</math> וגם <math>\cos\tfrac\theta 2</math> רציונליים: אם <math>t=\tan\tfrac\theta4</math>, אז <math>\sin\tfrac\theta2=\tfrac{2t}{1+t^2}</math> ו-<math>\cos\tfrac\theta2=\tfrac{1-t^2}{1+t^2}</math>. אם <math>\theta</math> ו-<math>\varphi</math> מגדירים שתי נקודות ב-<math>S</math>, המרחק ביניהן הוא המספר הרציונלי
 :<math>2\left|\sin\frac{\theta-\varphi}{2}\right|=\left| 2\sin\frac \theta 2 \cos\frac \varphi 2 -2\sin\frac \varphi 2 \cos\frac \theta 2 \right|.</math>

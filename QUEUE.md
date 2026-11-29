@@ -1037,7 +1037,7 @@ Additive number theory:
 - [ ] Halton sequence
 - [ ] Quasi-Monte Carlo method
 - [ ] Sobol sequence
-- [ ] Erdős–Anning theorem
+- [x] Erdős–Anning theorem
 - [ ] Harborth's conjecture
 - [ ] Heronian triangle
 - [ ] Aronson's sequence
