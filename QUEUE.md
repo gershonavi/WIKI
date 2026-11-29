@@ -761,7 +761,7 @@ Additive number theory:
 - [x] Göbel's sequence
 - [x] Golomb sequence
 - [ ] Goodstein's theorem
-- [ ] Gould's sequence
+- [x] Gould's sequence
 - [ ] Hemiperfect number
 - [ ] Hermite number
 - [ ] Highly powerful number
