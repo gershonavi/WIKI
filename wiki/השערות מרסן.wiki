@@ -62,7 +62,7 @@
 
 כלומר, בממוצע צריכים להיות בערך <math>e^\gamma\cdot\log_2 10 \approx 5.92</math> ראשוניים <math>p</math> בעלי מספר ספרות עשרוניות נתון שעבורם <math>M_p</math> ראשוני. ההשערה מדויקת למדי עבור 40 ראשוני מרסן הראשונים (עד <math>2^{20{,}996{,}011}</math>), אבל בין <math>2^{20{,}000{,}000}</math> ל-<math>2^{85{,}000{,}000}</math> יש לפחות 12,{{הערה|1=M. Le Page, [https://www.newscientist.com/article/mg24332420-800-inside-the-race-to-find-the-first-billion-digit-prime-number/ Inside the race to find the first billion-digit prime number], New Scientist, 10 באוגוסט 2019|כיווון=שמאל}} ולא המספר הצפוי, שהוא בערך 3.7. (החשבון: <math>e^\gamma \log_2(85/20) \approx 1.781 \times 2.087 \approx 3.72</math>.)
 
-באופן כללי יותר, מספר הראשוניים <math>p \le y</math> שעבורם <math>\frac{a^p-b^p}{a-b}</math> ראשוני (כאשר <math>a</math>, <math>b</math> [[מספרים זרים|שלמים זרים]], <math>a \gt 1</math>, <math>-a \lt b \lt a</math>, <math>a</math> ו-<math>b</math> אינם שניהם חזקות <math>r</math> שלמות לאף מספר טבעי <math>r \gt 1</math>, ו-<math>-4ab</math> אינו חזקה רביעית שלמה) הוא אסימפטוטית
+באופן כללי יותר, מספר הראשוניים <math>p \le y</math> שעבורם <math>\frac{a^p-b^p}{a-b}</math> ראשוני (כאשר <math>a</math>, <math>b</math> [[מספרים זרים|שלמים זרים]], <math>a \gt 1</math>, <math>-a \lt b \lt a</math>, <math>a</math> ו-<math>b</math> אינם שניהם חזקות <math>r</math> שלמות לאף מספר טבעי <math>r \gt 1</math>, ו-<math>-4ab</math> אינו [[חזקה רביעית]] שלמה) הוא אסימפטוטית
 :<math>(e^\gamma+m\cdot\ln 2)\cdot\log_a y,</math>
 כאשר <math>m</math> הוא השלם האי-שלילי הגדול ביותר כך ש-<math>a</math> ו-<math>-b</math> שניהם חזקות <math>2^m</math> שלמות. המקרה של ראשוני מרסן הוא המקרה <math>(a, b) = (2, 1)</math>.
 

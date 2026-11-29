@@ -491,7 +491,7 @@ Additive number theory:
 - [ ] Fifth power (algebra)
 - [ ] Fontaine–Mazur conjecture
 - [ ] Formulas for generating Pythagorean triples
-- [ ] Fourth power
+- [x] Fourth power
 - [ ] Frobenioid
 - [ ] Fueter–Pólya theorem
 - [ ] GCD matrix
