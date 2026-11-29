@@ -1,0 +1,136 @@
+ב[[תורת המספרים החישובית]], '''האלגוריתם של צ'יפולה''' הוא שיטה לפתרון [[חשבון מודולרי|קונגרואנציה]] מהצורה
+:<math>x^2\equiv n \pmod{p},</math>
+כאשר <math>x,n \in \mathbf{F}_{p}</math> (כלומר <math>n</math> הוא הריבוע של <math>x</math>), ו-<math>p</math> [[מספר ראשוני|ראשוני]] [[זוגיות (מתמטיקה)|אי-זוגי]]. כאן <math>\mathbf{F}_p</math> מסמן את ה[[שדה סופי|שדה הסופי]] בן <math>p</math> האיברים <math>\{0,1,\dots,p-1\}</math>. האלגוריתם קרוי על שם המתמטיקאי האיטלקי מיקלה צ'יפולה, שגילה אותו ב-1907.
+
+מלבד מודולוס ראשוני, האלגוריתם של צ'יפולה מסוגל לחשב שורשים ריבועיים גם מודולו חזקות של ראשוניים.{{הערה|שם=dickson|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, vol. 1, Carnegie Institution of Washington, 1919, p. 218.</span>|כיווון=שמאל}}
+
+== האלגוריתם ==
+'''קלט:'''
+* <math>p</math>, ראשוני אי-זוגי;
+* <math>n \in \mathbf{F}_p</math>, שהוא ריבוע.
+
+'''פלט:'''
+* <math>x \in \mathbf{F}_p</math> המקיים <math>x^2= n</math>.
+
+'''שלב 1''': מוצאים <math>a \in \mathbf{F}_p</math> כך ש-<math>a^2 - n</math> '''אינו''' ריבוע. לא ידוע אלגוריתם דטרמיניסטי למציאת <math>a</math> כזה, אבל אפשר להשתמש בשיטת ניסוי וטעייה: בוחרים <math>a</math>, ובעזרת חישוב [[סימן לז'נדר]] <math>\left(\frac{a^2-n}p\right)</math> בודקים אם הוא מקיים את התנאי. אם הסימן הוא אפס, <math>a</math> הוא שורש ריבועי של <math>n</math> וסיימנו. אחרת, מחצית מהניחושים נותנים אי-ריבוע,{{הערה|1=<span dir="ltr">R. Crandall, C. Pomerance, Prime Numbers: A Computational Perspective, Springer, 2001, p. 157.</span>|כיווון=שמאל}} ולכן תוחלת מספר הניסיונות עד שמוצאים <math>a</math> מתאים היא בערך 2.
+
+'''שלב 2''': מחשבים את <math>x</math> על ידי חישוב
+:<math>x=\left( a + \sqrt{a^2-n} \right)^{(p+1)/2}</math>
+ב[[הרחבת שדות|הרחבת השדה]] <math>\mathbf{F}_{p^2} = \mathbf{F}_p(\sqrt{a^2-n})</math>. ה-<math>x</math> הזה מקיים <math>x^2 = n</math>.
+
+שני השורשים הריבועיים הם <math>\pm x</math>. מכיוון ש-<math>p</math> אי-זוגי (ו-<math>n \ne 0</math>), שני הפתרונות האלה תמיד שונים.
+
+== דוגמאות ==
+=== <math>x^2 = 10</math> ב-<math>\mathbf{F}_{13}</math> ===
+(כל האיברים לפני שלב 2 הם איברים של <math>\mathbf{F}_{13}</math>, וכל האיברים בשלב 2 הם איברים של <math>\mathbf{F}_{13^2}</math>.)
+
+לפני הפעלת האלגוריתם צריך לוודא ש-10 אכן ריבוע ב-<math>\mathbf{F}_{13}</math>, כלומר שסימן לז'נדר <math>(10 \mid 13)</math> שווה ל-1. אפשר לחשב אותו לפי הקריטריון של אוילר: <math>(10 \mid 13) \equiv 10^6 \equiv 1 \pmod{13}</math>. לכן 10 ריבוע, ואפשר להפעיל את האלגוריתם.
+* '''שלב 1''': מוצאים <math>a</math> שעבורו <math>a^2 - n</math> אינו ריבוע. כאמור, עושים זאת בניסוי וטעייה. נבחר <math>a=2</math>. אז <math>a^2 - n = 4 - 10 = -6 \equiv 7</math>. סימן לז'נדר <math>(7 \mid 13)</math> צריך להיות <math>-1</math>, ושוב לפי הקריטריון של אוילר: <math>7^6 = 343^2 \equiv 5^2 = 25 \equiv -1 \pmod{13}</math>. לכן <math>a=2</math> מתאים.
+* '''שלב 2''': מחשבים <math>x = \left( a + \sqrt{a^2-n} \right)^{(p+1)/2} = \left( 2 + \sqrt{-6}\right)^7</math> בשדה <math>\mathbf{F}_{13}(\sqrt{-6})</math>, תוך שימוש ב-<math>\left(\sqrt{-6}\right)^2 = -6</math>:
+:<math>\left(2+\sqrt{-6}\right)^2 = 4 + 4\sqrt{-6} - 6 = -2 + 4 \sqrt{-6},</math>
+:<math>\left(2+\sqrt{-6}\right)^4 = \left(-2+4\sqrt{-6}\right)^2 = 4 - 16\sqrt{-6} - 96 = -92 - 16\sqrt{-6} \equiv -1-3\sqrt{-6},</math>
+:<math>\left(2+\sqrt{-6}\right)^6 = \left(-2 + 4\sqrt{-6}\right)\left(-1-3\sqrt{-6}\right) = 2 + 2\sqrt{-6} + 72 \equiv 9+2\sqrt{-6},</math>
+:<math>\left(2+\sqrt{-6}\right)^7 = \left(9+2\sqrt{-6}\right)\left(2+ \sqrt{-6}\right) = 18 + 13\sqrt{-6} - 12 \equiv 6.</math>
+לכן <math>x = 6</math> הוא פתרון, וכך גם <math>x = -6 \equiv 7</math>. ואכן <math>6^2 = 36 = 2\cdot 13 + 10 \equiv 10 \pmod{13}</math> (בדקנו בחישוב).
+
+=== <math>x^2 = 26</math> ב-<math>\mathbf{F}_{113}</math> ===
+זו אותה קונגרואנציה שנפתרה בערך [[אלגוריתם טונלי–שנקס]], ושם האלגוריתם נזקק לשלושה סיבובים כי <math>113 - 1 = 7\cdot 2^4</math>.
+* '''שלב 1''': <math>a = 1</math> נותן <math>1 - 26 \equiv 88</math>, ו-<math>a = 2</math> נותן <math>4 - 26 \equiv 91</math>; שניהם ריבועים מודולו 113. <math>a = 3</math> נותן <math>9 - 26 \equiv 96</math>, ו-<math>96^{56} \equiv -1 \pmod{113}</math>, ולכן <math>a = 3</math> ו-<math>\omega^2 = 96</math>.
+* '''שלב 2''': <math>(p+1)/2 = 57 = 111001_2</math>. בשיטה הבינארית משמאל לימין (מעלים בריבוע, ואם הסיבית היא 1 מכפילים ב-<math>3 + \omega</math>), המעריכים העוברים הם 1, 3, 7, 14, 28, 57:
+
+{| class="wikitable" style="text-align:center"
+! מעריך !! 1 !! 3 !! 7 !! 14 !! 28 !! 57
+|-
+! <math>(3 + \omega)^{e}</math>
+| <math>3 + \omega</math> || <math>100 + 10\omega</math> || <math>53 + 62\omega</math> || <math>63 + 18\omega</math> || <math>43 + 8\omega</math> || <math>79</math>
+|}
+התוצאה היא <math>x = 79</math>, ורכיב ה-<math>\omega</math> אכן התאפס. <math>79^2 = 6241 = 55\cdot 113 + 26</math>, כמו באלגוריתם טונלי–שנקס (בדקנו בחישוב).
+
+== הוכחה ==
+החלק הראשון של ההוכחה הוא לוודא ש-<math>\mathbf{F}_{p^2} = \mathbf{F}_p(\sqrt{a^2-n}) = \{x + y\sqrt{a^2-n} : x,y \in \mathbf{F}_p\}</math> הוא אכן [[שדה (מבנה אלגברי)|שדה]]. לנוחות הסימון נגדיר <math>\omega = \sqrt{a^2-n}</math>. מכיוון ש-<math>a^2-n</math> אי-שארית ריבועית, אין לו [[שורש ריבועי]] ב-<math>\mathbf{F}_p</math>. אפשר לחשוב על <math>\omega</math> כמקבילה של היחידה המדומה <math>i</math>.
+
+החיבור מוגדר כ-
+:<math>\left(x_1 + y_1 \omega \right) + \left(x_2 + y_2 \omega \right) = \left(x_1 + x_2 \right) + \left(y_1 + y_2\right) \omega.</math>
+גם הכפל מוגדר כרגיל; בהתחשב ב-<math>\omega^2 = a^2-n</math> הוא נותן
+:<math>\left(x_1 + y_1 \omega \right)\left(x_2 + y_2 \omega \right) = \left( x_1 x_2 + y_1 y_2 \left(a^2-n\right)\right) + \left(x_1 y_2 + y_1 x_2 \right) \omega.</math>
+סגירות לחיבור ולכפל, [[אסוציאטיביות]], [[קומוטטיביות]] ו[[דיסטריביוטיביות]] קלות לבדיקה, בדיוק כמו ב[[מספר מרוכב|מספרים המרוכבים]] (כש-<math>\omega</math> מחליף את <math>i</math>). האיבר הנייטרלי לחיבור הוא <math>0 + 0\omega</math>, והאיבר הנייטרלי לכפל הוא <math>1 + 0\omega</math>. ההופכי החיבורי של <math>x+y\omega</math> הוא <math>-x-y\omega</math>.
+
+נותר להראות שלכל איבר <math>\alpha = x + y\omega \ne 0</math> יש הופכי כפלי. כמו במספרים המרוכבים, כופלים ב"צמוד":
+:<math>(x + y\omega)(x - y\omega) = x^2 - y^2\left(a^2-n\right).</math>
+הביטוי הזה הוא איבר של <math>\mathbf{F}_p</math>, והוא אינו אפס: אם <math>y = 0</math> הוא <math>x^2 \ne 0</math>, ואם <math>y \ne 0</math> השוויון <math>x^2 = y^2(a^2-n)</math> היה נותן <math>a^2-n = (x/y)^2</math>, בסתירה לכך ש-<math>a^2-n</math> אינו ריבוע. לכן
+:<math>\alpha^{-1} = \frac{x - y\omega}{x^2 - y^2\left(a^2-n\right)} \in \mathbf{F}_{p^2}.</math>{{הערה|1=בערך האנגלי ההופכי ניתן בנוסחה <math>x_2 = -y_1^{-1}x_1\left(y_1\left(a^2-n\right)-x_1^2y_1^{-1}\right)^{-1}</math>, <math>y_2 = \left( y_1 \left(a^2-n\right) - x_1^2y_1^{-1}\right)^{-1}</math>, שמניחה <math>y_1 \ne 0</math> (במקרה <math>y_1 = 0</math> ההופכי הוא פשוט <math>x_1^{-1}</math>). הנוסחה שכאן שקולה לה ומכסה את שני המקרים.|כיווון=שמאל}}
+בכך הושלם החלק הראשון: <math>\mathbf{F}_{p^2}</math> הוא שדה.
+
+החלק השני הוא להראות שלכל איבר <math>x+y\omega \in \mathbf{F}_{p^2}</math> מתקיים <math>(x+y\omega)^p = x - y\omega</math>. לפי ההגדרה, <math>\omega^2=a^2-n</math> אינו ריבוע ב-<math>\mathbf{F}_p</math>, ולכן לפי הקריטריון של אוילר
+:<math>\omega^{p-1} = \left(\omega^2\right)^{\frac{p-1}{2}} = -1,</math>
+כלומר <math>\omega^p = -\omega</math>. יחד עם [[המשפט הקטן של פרמה]] (<math>x^p = x</math> לכל <math>x \in \mathbf{F}_{p}</math>) ועם העובדה שבשדות מ[[מאפיין (אלגברה)|מאפיין]] <math>p</math> מתקיים <math>\left(a+b\right)^p = a^p + b^p</math>, מקבלים
+:<math>(x+y\omega)^p = x^p + y^p \omega^p = x - y\omega.</math>
+(ההעלאה בחזקת <math>p</math> היא אפוא ה"הצמדה" של השדה, ה[[אוטומורפיזם פרובניוס]].)
+
+החלק השלישי והאחרון הוא להראות שאם <math>x_0=\left(a+\omega \right)^{\frac{p+1}{2}} \in \mathbf{F}_{p^2}</math>, אז <math>x_0^2=n \in \mathbf{F}_p</math>. ואכן,
+:<math>x_0^2 = \left(a+\omega \right)^{p+1} = (a+\omega)(a+\omega)^{p}=(a+\omega)(a-\omega)=a^2 - \omega^2 = a^2 - \left(a^2 - n \right) = n.</math>
+החישוב הזה נעשה ב-<math>\mathbf{F}_{p^2}</math>, ולכן לעת עתה ידוע רק ש-<math>x_0 \in \mathbf{F}_{p^2}</math>. אבל לפי משפט לגראנז', ל[[פולינום]] שונה מאפס ממעלה <math>d</math> יש לכל היותר <math>d</math> שורשים בכל שדה; ול-<math>x^2-n</math> יש כבר שני שורשים ב-<math>\mathbf{F}_p</math> (כי <math>n</math> ריבוע). לכן אלה כל השורשים שלו גם ב-<math>\mathbf{F}_{p^2}</math>. הראינו ש-<math>x_0</math> ו-<math>-x_0</math> הם שורשים של <math>x^2-n</math> ב-<math>\mathbf{F}_{p^2}</math>, ולכן <math>x_0, -x_0 \in \mathbf{F}_p</math>.{{הערה|1=<span dir="ltr">M. Baker, Cipolla's algorithm for finding square roots mod p, 2011 (lecture notes, Georgia Tech).</span>|כיווון=שמאל}}
+
+== מהירות ==
+אחרי שמוצאים <math>a</math> מתאים, האלגוריתם דורש <math>4m + 2k - 4</math> כפלים ו-<math>4m-2</math> חיבורים, כאשר <math>m</math> הוא מספר הספרות ב[[בסיס בינארי|הצגה הבינארית]] של <math>p</math> ו-<math>k</math> מספר האחדות בה. למציאת <math>a</math> בניסוי וטעייה, התוחלת של מספר החישובים של סימן לז'נדר היא 2; אפשר להצליח כבר בניסיון הראשון, ולפעמים צריך יותר משני ניסיונות. בשדה <math>\mathbf{F}_{p^2}</math> מתקיימים שני השוויונות הבאים:
+:<math>(x+y\omega)^2 = \left(x^2 + y^2 \omega^2 \right) + \left(\left(x+y\right)^2-x^2-y^2\right)\omega,</math>
+כאשר <math>\omega^2 = a^2-n</math> ידוע מראש. החישוב הזה דורש 4 כפלים ו-4 חיבורים.
+:<math>\left(x+y\omega\right)^2\left(a + \omega \right) = \left( ad^2 - b\left(x+d\right)\right) + \left(d^2 - by\right)\omega,</math>
+כאשר <math>d=x+ya</math> ו-<math>b=ny</math>. הפעולה הזו דורשת 6 כפלים ו-4 חיבורים. (בדקנו את שתי הזהויות בחישוב.)
+
+נניח ש-<math>p \equiv 1 \pmod 4</math> (במקרה <math>p \equiv 3 \pmod 4</math> החישוב הישיר <math>x \equiv \pm n^{\frac{p+1}{4}}</math> מהיר בהרבה). אז להצגה הבינארית של <math>(p+1)/2</math> יש <math>m-1</math> ספרות, מתוכן <math>k</math> אחדות. לכן, כדי להעלות את <math>a + \omega</math> בחזקת <math>(p+1)/2</math>, משתמשים בנוסחה הראשונה <math>m-k-1</math> פעמים ובשנייה <math>k-1</math> פעמים.{{הערה|1=בערך האנגלי נכתב "<math>n-k-1</math> פעמים", וזו טעות דפוס: <math>n</math> הוא הריבוע שאת שורשו מחפשים. המספר הנכון הוא <math>m-k-1</math>: יש <math>m-2</math> צעדים אחרי הספרה המובילה, ובדיוק <math>k-1</math> מהם עם סיבית 1. למשל עבור <math>p = 113</math>: <math>113 = 1110001_2</math>, כלומר <math>m = 7</math> ו-<math>k = 4</math>, ו-<math>57 = 111001_2</math> נותן 2 שימושים בנוסחה הראשונה ו-3 בשנייה (ראו הטבלה בדוגמה).|כיווון=שמאל}}
+
+לפי זה, האלגוריתם של צ'יפולה עדיף על [[אלגוריתם טונלי–שנקס]] אם ורק אם <math>S(S-1) > 8m+20</math>, כאשר <math>2^{S}</math> היא החזקה הגבוהה ביותר של 2 המחלקת את <math>p-1</math>.{{הערה|1=<span dir="ltr">G. Tornaría, Square roots modulo p, in: LATIN 2002: Theoretical Informatics, Lecture Notes in Computer Science 2286, Springer, 2002, pp. 430–434.</span>|כיווון=שמאל}} כלומר טונלי–שנקס מהיר יותר עבור רוב הראשוניים, וצ'יפולה עדיף כש-<math>p - 1</math> מתחלק בחזקה גבוהה מאוד של 2 (למשל עבור ראשוני פרמה).
+
+== מודולוס שהוא חזקה של ראשוני ==
+לפי ''History of the Theory of Numbers'' של דיקסון, הנוסחה הבאה של צ'יפולה מוצאת שורשים ריבועיים מודולו חזקות של ראשוניים:{{הערה|שם=dickson}}{{הערה|1=<span dir="ltr">M. Cipolla, Rendiconto dell'Accademia delle Scienze Fisiche e Matematiche, Napoli (3) 10 (1904), pp. 144–150.</span>|כיווון=שמאל}}
+:<math>2^{-1}q^{t}\left((k+\sqrt{k^{2}-q})^{s}+(k-\sqrt{k^{2}-q})^{s}\right)\bmod{p^{\lambda}},</math>
+כאשר <math>t=(p^{\lambda}-2p^{\lambda-1}+1)/2</math> ו-<math>s=p^{\lambda-1}(p+1)/2</math>. כאן <math>q</math> הוא המספר שאת שורשו מחפשים ו-<math>k</math> ממלא את התפקיד של <math>a</math> מהאלגוריתם; בדוגמה שלמעלה <math>q=10</math> ו-<math>k=2</math>.
+
+נבדוק את הנוסחה על הדוגמה עם <math>p = 13</math> ו-<math>\lambda = 3</math>. השורשים הריבועיים של 10 מודולו <math>13^3 = 2197</math> הם 1046 ו-1151. ראשית,
+:<math>2^{-1}\cdot 10^{(13^{3} - 2\cdot 13^{2} + 1)/2} \bmod{13^{3}} = 1086.</math>
+אחר כך מחשבים את <math>(2+ \sqrt{2^{2}-10})^{13^{2}\cdot 7}</math> ואת <math>(2- \sqrt{2^{2}-10})^{13^{2}\cdot 7}</math> מודולו <math>13^{3}</math> (חשבון דומה לחשבון במספרים מרוכבים, עם <math>\sqrt{-6}</math> במקום <math>i</math>):
+:<math>(2+\sqrt{-6})^{13^{2}\cdot 7}\equiv 1540, \qquad (2-\sqrt{-6})^{13^{2}\cdot 7}\equiv 1540 \pmod{13^{3}},</math>
+ובשניהם רכיב ה-<math>\sqrt{-6}</math> מתאפס. לבסוף
+:<math>1086\cdot (1540+1540) \equiv 1046 \pmod{13^{3}},</math>
+וזו התשובה: <math>1046^2 \equiv 10 \pmod{2197}</math> (בדקנו בחישוב את כל הערכים).
+
+== מימוש בפייתון ==
+<div dir="ltr">
+<pre>
+def cipolla(n, p):
+    n %= p
+    if n == 0:
+        return 0
+    if pow(n, (p - 1) // 2, p) != 1:
+        return None                      # no square root
+    a = 0
+    while pow((a * a - n) % p, (p - 1) // 2, p) != p - 1:
+        a += 1
+    w2 = (a * a - n) % p                 # omega^2
+
+    def mul(u, v):
+        return ((u[0] * v[0] + u[1] * v[1] * w2) % p,
+                (u[0] * v[1] + u[1] * v[0]) % p)
+
+    r, base, e = (1, 0), (a, 1), (p + 1) // 2
+    while e:
+        if e & 1:
+            r = mul(r, base)
+        base = mul(base, base)
+        e >>= 1
+    return r[0]
+</pre>
+</div>
+למשל <code>cipolla(10, 13)</code> מחזיר 6 ו-<code>cipolla(26, 113)</code> מחזיר 79.
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* Eric Bach, Jeffrey Shallit, ''Algorithmic Number Theory, Vol. 1: Efficient Algorithms'', MIT Press, 1996.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

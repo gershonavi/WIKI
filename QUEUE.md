@@ -440,7 +440,7 @@ Additive number theory:
 - [x] Reduced residue system
 - [x] Fermat quotient
 - [x] Tonelli–Shanks algorithm
-- [ ] Cipolla's algorithm
+- [x] Cipolla's algorithm
 - [ ] Baby-step giant-step
 - [ ] Montgomery modular multiplication
 - [ ] Barrett reduction
