@@ -605,7 +605,7 @@ Additive number theory:
 - [ ] Thomae's formula
 - [ ] Turán–Kubilius inequality
 - [ ] Wiener–Ikehara theorem
-- [ ] Zsigmondy's theorem
+- [x] Zsigmondy's theorem
 - [ ] Erdős–Ulam problem
 - [ ] Field with one element
 - [ ] Hall's conjecture
