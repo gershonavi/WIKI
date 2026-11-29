@@ -769,7 +769,7 @@ Additive number theory:
 - [ ] Hyperfactorial
 - [ ] Integer complexity
 - [ ] Interprime
-- [ ] Jacobsthal number
+- [x] Jacobsthal number
 - [ ] Jordan–Pólya number
 - [ ] K-regular sequence
 - [ ] Katydid sequence
