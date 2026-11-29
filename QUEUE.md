@@ -479,7 +479,7 @@ Additive number theory:
 - [x] Digit sum
 - [ ] Distribution (number theory)
 - [x] Ducci sequence
-- [ ] Durfee square
+- [x] Durfee square
 - [ ] Eichler order
 - [ ] Eighth power
 - [ ] Eisenstein–Kronecker number
