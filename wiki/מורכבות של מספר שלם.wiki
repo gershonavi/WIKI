@@ -1,0 +1,97 @@
+ב[[תורת המספרים]], ה'''מורכבות''' של מספר שלם חיובי (באנגלית: '''integer complexity''') היא המספר הקטן ביותר של אחדות שבעזרתן אפשר לייצג אותו, כשמותר להשתמש רק באחדות, ב[[חיבור]], ב[[כפל]] ובסוגריים. מסמנים אותה <math>\|n\|</math>. המורכבות תמיד נמצאת בטווח של כפולה קבועה של ה[[לוגריתם]] של המספר.
+
+== דוגמה ==
+את המספר 11 אפשר לייצג בעזרת שמונה אחדות:
+:<math>11=(1+1+1)\times(1+1+1)+1+1.</math>
+אין לו ייצוג בשבע אחדות או פחות, ולכן המורכבות שלו היא 8.
+
+המורכבויות של 1, 2, 3, … הן
+:1, 2, 3, 4, 5, 5, 6, 6, 6, 7, 8, 7, 8, 8, 8, 8, 9, 8, …
+(סדרה A005245 ב-OEIS; בדקנו בחישוב). למשל <math>\|6\|=5</math>, כי <math>6=(1+1)\times(1+1+1)</math>, ו-<math>\|12\|=7</math>, כי <math>12=(1+1)\times(1+1)\times(1+1+1)</math> – פחות מ-<math>\|11\|=8</math>.
+
+המספרים הקטנים ביותר בעלי מורכבות 1, 2, 3, … הם
+:1, 2, 3, 4, 5, 7, 10, 11, 17, 22, 23, 41, 47, …
+(סדרה A005520 ב-OEIS; בדקנו בחישוב).
+
+== חישוב ==
+מההגדרה נובעת נוסחת נסיגה: הביטוי האופטימלי ל-<math>n\gt1</math> הוא סכום או מכפלה של שני ביטויים קטנים יותר, ולכן
+:<math>\|n\|=\min\Big(\min_{a+b=n}\big(\|a\|+\|b\|\big),\ \min_{ab=n,\ a,b\gt1}\big(\|a\|+\|b\|\big)\Big).</math>
+כך אפשר לחשב את <math>\|n\|</math> לכל <math>n\le N</math> בתכנון דינמי פשוט בזמן <math>O(N^2)</math>. אלגוריתמים מתוחכמים יותר מחשבים את המורכבות של כל המספרים עד <math>N</math> בזמן כולל <math>O(N\log^{O(1)}N)</math>, ואת המורכבות של מספר בודד <math>n</math> בזמן תת-ליניארי, <math>O(n^{0.6514})</math>.{{הערה|1=<span dir="ltr">Q. He, Improved algorithms for integer complexity, in: 2024 Symposium on Simplicity in Algorithms (SOSA 2024), SIAM, 2024, 107–114.</span>|כיווון=שמאל}}
+
+== חסמים עליונים ותחתונים ==
+את השאלה של ייצוג מספרים בדרך זו העלו לראשונה מאהלר ופופקן ב-1953. הם שאלו מהו המספר הגדול ביותר שאפשר לייצג ב-<math>k</math> אחדות.{{הערה|1=<span dir="ltr">K. Mahler, J. Popken, On a maximum problem in arithmetic, Nieuw Archief voor Wiskunde 1 (1953), 1–15.</span>|כיווון=שמאל}} מאוחר יותר הראה סלפרידג' שעבור <math>k\ge2</math> המספר הזה הוא
+:<math>2^x\cdot3^{(k-2x)/3},\qquad x=(-k)\bmod3.</math>
+למשל, עבור <math>k=10</math>: <math>x=2</math>, והמספר הגדול ביותר שאפשר לבטא בעשר אחדות הוא <math>2^2\cdot3^2=36</math>, בביטוי
+:<math>(1+1)\times(1+1)\times(1+1+1)\times(1+1+1).</math>
+הרעיון: בביטוי אופטימלי כדאי לכפול כמה שיותר "שלשות" <math>(1+1+1)</math>, כי <math>3^{1/3}\approx1.442</math> הוא הערך הגדול ביותר של <math>m^{1/m}</math> לשלם <math>m</math>; שארית של אחדות מנוצלת בעזרת "זוגות" <math>(1+1)</math>, כי <math>2\cdot2\gt3\cdot1</math>.
+
+מכאן נובע שהמורכבות של <math>n</math> היא לפחות <math>3\log_3n</math>. מצד שני, המורכבות של <math>n</math> היא לכל היותר <math>3\log_2n\approx4.755\log_3n</math> (עבור <math>n\ge2</math>): ביטוי באורך כזה מתקבל משיטת הורנר על ה[[בסיס בינארי|הצגה הבינארית]] של <math>n</math>, שבה כל ספרה בינארית עולה לכל היותר שלוש אחדות – <math>(1+1)\times(\cdots)</math> ועוד אולי <math>+1</math>.{{הערה|name=guy|1=<span dir="ltr">R. K. Guy, Some suspiciously simple sequences, American Mathematical Monthly 93 (1986), 186–190.</span>|כיווון=שמאל}} כמעט לכל המספרים יש ייצוג שאורכו חסום בקבוע קטן יותר, <math>3.529\log_3n</math>.{{הערה|1=<span dir="ltr">C. E. Shriver, Applications of Markov chain analysis to integer complexity, arXiv:1511.07842 (2015).</span>|כיווון=שמאל}} בחישוב עד 3000, היחס <math>\|n\|/\log_3n</math> אינו עולה על 3.93 (בדקנו בחישוב).
+
+== דוגמאות נגדיות ==
+אלגוריתמים לחישוב המורכבות שימשו להפרכת כמה השערות. בפרט, הביטוי האופטימלי ל-<math>n</math> אינו תמיד מתקבל מ-<math>n-1</math> ועוד 1 או ממכפלה של שני גורמים קטנים יותר. הדוגמה הקטנה ביותר לכך היא 353942783. זהו [[מספר ראשוני]], ולכן הוא מפריך גם השערה של ריצ'רד גיי שלכל ראשוני <math>p</math> מתקיים <math>\|p\|=1+\|p-1\|</math>.{{הערה|1=<span dir="ltr">M. N. Fuller, Program to calculate A005245, A005520, A005421, OEIS, 2008.</span>|כיווון=שמאל}} למעשה,
+:<math>\|353942783\|=\|353942782\|=63.</math>
+
+ונסיה וואנג נתנה דוגמאות נוספות שבהן המורכבות אינה משקפת את הנוסחה ה"צפויה":{{הערה|1=<span dir="ltr">V. Wang, A counterexample to the prime conjecture of expressing numbers using just ones, Journal of Number Theory 133 (2013), 391–397.</span>|כיווון=שמאל}}
+:<math>\|743\times2\|=\|743\|=22,</math>
+:<math>\|166571\times3\|=\|166571\|=39,</math>
+:<math>\|97103\times5\|=\|97103\|=38,</math>
+:<math>2\|23\|=22\gt\|23^2\|=20.</math>
+כלומר, הכפלה ב-2 (או ב-3, או ב-5) אינה תמיד מוסיפה את המורכבות של הגורם, ולריבוע יכולה להיות מורכבות קטנה ממכפלה של שני עותקים. בדקנו את כל ארבע הדוגמאות בחישוב: את הראשונה והאחרונה בקוד שלמטה, ואת שתי האמצעיות בתוכנה מהירה יותר שחישבה את <math>\|n\|</math> לכל <math>n\le600{,}000</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import log
+
+N = 3000
+c = [0, 1] + [0] * (N - 1)          # c[n] = ||n||
+for n in range(2, N + 1):
+    best = c[n - 1] + 1
+    for a in range(2, n // 2 + 1):  # sums
+        best = min(best, c[a] + c[n - a])
+    d = 2
+    while d * d <= n:               # products
+        if n % d == 0:
+            best = min(best, c[d] + c[n // d])
+        d += 1
+    c[n] = best
+
+print("||1..18||:", c[1:19])
+first = {}
+for n in range(1, N + 1):
+    first.setdefault(c[n], n)
+print("smallest with complexity 1..13:", [first[k] for k in range(1, 14)])
+
+def selfridge(k):
+    x = (-k) % 3
+    return 2 ** x * 3 ** ((k - 2 * x) // 3)
+print("largest number with complexity <= k (k = 2..19):",
+      [max(n for n in range(1, N + 1) if c[n] <= k) for k in range(2, 20)])
+print("Selfridge's formula agrees:",
+      all(max(n for n in range(1, N + 1) if c[n] <= k) == selfridge(k)
+          for k in range(2, 20)))
+
+print("3 log_3 n <= ||n|| <= 3 log_2 n:",
+      all(3 * log(n, 3) - 1e-9 <= c[n] <= 3 * log(n, 2) + 1e-9 for n in range(2, N + 1)))
+print("max ||n|| / log_3 n for 2 <= n <= N: %.3f"
+      % max(c[n] / log(n, 3) for n in range(2, N + 1)))
+
+print("||743|| =", c[743], " ||1486|| =", c[1486])
+print("2||23|| =", 2 * c[23], " ||529|| =", c[529])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+||1..18||: [1, 2, 3, 4, 5, 5, 6, 6, 6, 7, 8, 7, 8, 8, 8, 8, 9, 8]
+smallest with complexity 1..13: [1, 2, 3, 4, 5, 7, 10, 11, 17, 22, 23, 41, 47]
+largest number with complexity <= k (k = 2..19): [2, 3, 4, 6, 9, 12, 18, 27, 36, 54, 81, 108, 162, 243, 324, 486, 729, 972]
+Selfridge's formula agrees: True
+3 log_3 n <= ||n|| <= 3 log_2 n: True
+max ||n|| / log_3 n for 2 <= n <= N: 3.928
+||743|| = 22  ||1486|| = 22
+2||23|| = 22  ||529|| = 20
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]

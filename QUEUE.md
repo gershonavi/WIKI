@@ -767,7 +767,7 @@ Additive number theory:
 - [ ] Highly powerful number
 - [x] Hofstadter sequence
 - [x] Hyperfactorial
-- [ ] Integer complexity
+- [x] Integer complexity
 - [ ] Interprime
 - [x] Jacobsthal number
 - [x] Jordan–Pólya number
