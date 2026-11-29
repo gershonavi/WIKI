@@ -1,0 +1,49 @@
+ב[[תורת המספרים]], '''אי-שוויון וייל''' (באנגלית: '''Weyl's inequality'''), הקרוי על שם [[הרמן וייל]], קובע את הדבר הבא. יהיו <math>M,N,a,q</math> שלמים, עם <math>a</math> ו-<math>q</math> זרים ו-<math>q\gt 0</math>, ויהי <math>f</math> [[פולינום]] ממשי ממעלה <math>k</math> שהמקדם המוביל שלו <math>c</math> מקיים
+:<math>\left|c-\frac aq\right|\le \frac{t}{q^{2}}</math>
+עבור <math>t\ge 1</math> כלשהו. אז לכל <math>\varepsilon\gt 0</math>
+:<math>\sum_{x=M}^{M+N}e^{2\pi if(x)}=O\!\left(N^{1+\varepsilon}\left(\frac{t}{q}+\frac{1}{N}+\frac{t}{N^{k-1}}+\frac{q}{N^k}\right)^{2^{1-k}}\right),\qquad N\to\infty.</math>
+
+אי-השוויון שימושי רק כאשר <math>q \lt N^k</math>, כי אחרת החסם הטריוויאלי, שמתקבל מ[[אי-שוויון המשולש]] על כל אחד מ-<math>N+1</math> המחוברים, <math>\left|\sum\right|\le N+1</math>, טוב יותר.
+
+== משמעות ==
+הסכום בצד שמאל הוא [[סכום אקספוננציאלי]] ("סכום וייל"). כל מחובר הוא נקודה על מעגל היחידה, ואי-השוויון אומר שכאשר המקדם המוביל <math>c</math> "קרוב לרציונלי עם מכנה בינוני" (כלומר <math>q</math> לא קטן מדי ולא גדול מדי ביחס ל-<math>N</math>), הנקודות מפוזרות בערך באופן אחיד, והסכום קטן בהרבה מ-<math>N</math>. למשל, אם <math>q</math> בסביבת <math>N^{k/2}</math> ו-<math>t</math> חסום, הביטוי בסוגריים הוא בערך <math>N^{-1}</math>, והחסם הוא בערך <math>N^{1-2^{1-k}+\varepsilon}</math>.
+
+לפי משפט דיריכלה על קירוב דיופנטי, לכל <math>c</math> אי-רציונלי יש אינסוף שברים <math>a/q</math> עם <math>|c-a/q|\le q^{-2}</math> (עם <math>t=1</math>); המנות המתקרבות של ה[[שבר משולב|שבר המשולב]] של <math>c</math> הן כאלה. מכאן נובע, למשל, [[משפט ההתפלגות השווה]] של וייל: לכל פולינום <math>f</math> שיש לו מקדם אי-רציונלי שאינו המקדם החופשי, הסדרה <math>f(1),f(2),\dots</math> מתפלגת באופן שווה מודולו 1.
+
+אי-השוויון הוא כלי מרכזי בשיטת המעגל של הרדי וליטלווד, למשל ב[[בעיית וארינג|בעיית וורינג]], לטיפול ב"קשתות המינוריות". שיפורים חזקים שלו התקבלו בשיטות של [[איוואן וינוגרדוב|וינוגרדוב]] (ראו [[משפט הערך הממוצע של וינוגרדוב]]).{{הערה|1=<span dir="ltr">I. M. Vinogradov, The method of trigonometrical sums in the theory of numbers, translated by K. F. Roth and A. Davenport, Interscience, New York, 1954; I. A. Allakov, On One Estimate by Weyl and Vinogradov, Siberian Mathematical Journal 43 (2002), 1–4.</span>|כיווון=שמאל}}
+
+== רעיון ההוכחה: המקרה k = 2 ==
+ההוכחה מבוססת על "הפרשים של וייל": מעלים את הסכום בריבוע, וכך מורידים את מעלת הפולינום ב-1. עבור <math>f(x)=cx^2+\cdots</math> ו-<math>S=\sum_{x=1}^N e(f(x))</math>, כאשר <math>e(y)=e^{2\pi iy}</math>,
+:<math>|S|^2=\sum_{x,y}e\big(f(x)-f(y)\big)=\sum_{|h|\lt N}\ \sum_{y}e\big(f(y+h)-f(y)\big).</math>
+הפונקציה <math>f(y+h)-f(y)</math> ליניארית ב-<math>y</math>, עם השיפוע <math>2ch</math>, ולכן הסכום הפנימי הוא סכום של סדרה הנדסית, שערכו המוחלט לכל היותר <math>\min\left(N,\tfrac{1}{2\|2ch\|}\right)</math>, כאשר <math>\|\cdot\|</math> המרחק לשלם הקרוב. מכאן
+:<math>|S|^2\le N+2\sum_{h=1}^{N}\min\left(N,\frac{1}{2\|2ch\|}\right),</math>
+והחלק האחרון של ההוכחה הוא להראות, בעזרת הקירוב <math>c\approx a/q</math>, שרוב הערכים <math>\|2ch\|</math> אינם קטנים. עבור <math>k\gt 2</math> חוזרים על הצעד <math>k-1</math> פעמים, ומכאן המעריך <math>2^{1-k}</math>.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את <math>\left|\sum_{x=1}^N e(\sqrt2\,x^2)\right|</math>, בחשבון שלם מדויק לשלב (בעזרת קירוב של <math>\sqrt2</math> ב-30 ספרות), ומשווה ל-<math>\sqrt N</math>. הסכום קטן בהרבה מ-<math>N</math>, ומסדר הגודל של <math>\sqrt N</math>, כפי שאי-השוויון (עם <math>k=2</math>) צופה עד כדי גורם <math>N^\varepsilon</math>.
+<div dir="ltr"><pre>
+from math import isqrt, sqrt, pi, cos, sin
+
+D = 10**30
+A = isqrt(2 * D * D)                     # floor(sqrt(2) * 10^30)
+for N in (10**3, 10**4, 10**5, 10**6):
+    re = im = 0.0
+    for x in range(1, N + 1):
+        t = (A * x * x % D) / D * 2 * pi # fractional part of sqrt(2) x^2
+        re += cos(t)
+        im += sin(t)
+    print(N, round((re * re + im * im) ** 0.5, 1), round(sqrt(N), 1))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+1000 16.5 31.6
+10000 98.6 100.0
+100000 132.6 316.2
+1000000 853.2 1000.0
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האנליטית]]
+[[קטגוריה:קירובים דיופנטיים]]
