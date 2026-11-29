@@ -516,7 +516,7 @@ Additive number theory:
 - [ ] Inter-universal Teichmüller theory
 - [ ] Irrationality sequence
 - [ ] Iwasawa algebra
-- [ ] Jacobsthal sum
+- [x] Jacobsthal sum
 - [x] Knödel number
 - [ ] Kubilius model
 - [ ] Local analysis

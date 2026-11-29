@@ -1,0 +1,49 @@
+ב[[מתמטיקה]], '''סכומי יעקובסטל''' הם סכומים סופיים של [[שארית ריבועית|סמלי לז'נדר]], שקשורים ל[[סכום גאוס|סכומי גאוס]]. הציג אותם ארנסט יעקובסטל ב-1907.{{הערה|שם=j07|1=<span dir="ltr">E. Jacobsthal, Über die Darstellung der Primzahlen der Form 4n + 1 als Summe zweier Quadrate, Journal für die reine und angewandte Mathematik 132 (1907), pp. 238–245.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+סכום יעקובסטל מוגדר כך:
+:<math>\phi_n(a) = \sum_{m \bmod p} \left(\frac{m(m^n + a)}{p}\right),</math>
+כאשר <math>p</math> הוא [[מספר ראשוני]] אי-זוגי ו-<math>\left(\frac{\cdot}{p}\right)</math> הוא [[שארית ריבועית|סמל לז'נדר]].
+
+== המקרה <math>n = 1</math> ==
+עבור <math>n = 1</math> ו-<math>a \not\equiv 0 \pmod p</math>, הסכום הוא תמיד <math>-1</math>:
+:<math>\phi_1(a) = \sum_{m \bmod p}\left(\frac{m^2 + am}{p}\right) = -1.</math>
+'''הוכחה.''' האיבר <math>m = 0</math> תורם 0. עבור <math>m \ne 0</math>, <math>\left(\frac{m^2 + am}{p}\right) = \left(\frac{m^2}{p}\right)\left(\frac{1 + a m^{-1}}{p}\right) = \left(\frac{1 + a m^{-1}}{p}\right)</math>. כש-<math>m</math> עובר על כל השאריות השונות מאפס, <math>1 + a m^{-1}</math> עובר על כל השאריות פרט ל-1. סכום סמלי לז'נדר על כל השאריות הוא 0, ולכן הסכום כאן הוא <math>0 - \left(\frac{1}{p}\right) = -1</math>. (בדקנו בחישוב עבור <math>p = 7</math> ו-<math>p = 13</math> וכל <math>a \ne 0</math>.)
+
+== המקרה <math>n = 2</math> וסכומים של שני ריבועים ==
+המטרה המקורית של יעקובסטל הייתה נוסחה מפורשת להצגה של ראשוני <math>p \equiv 1 \pmod 4</math> כסכום של שני ריבועים (ראו [[משפט פרמה על סכום של שני ריבועים|משפט פרמה על סכומים של שני ריבועים]]).{{הערה|שם=j07}} הוא הראה שאם <math>r</math> הוא אי-שארית ריבועית מודולו <math>p</math>, אז <math>\phi_2(1)</math> ו-<math>\phi_2(r)</math> זוגיים, ו-
+:<math>p = \left(\frac{\phi_2(1)}{2}\right)^2 + \left(\frac{\phi_2(r)}{2}\right)^2.</math>
+
+'''דוגמה.''' עבור <math>p = 13</math> ו-<math>r = 2</math> (2 אינו שארית ריבועית מודולו 13): <math>\phi_2(1) = 6</math> ו-<math>\phi_2(2) = -4</math>, ואכן <math>3^2 + (-2)^2 = 9 + 4 = 13</math>. עבור <math>p = 29</math>: <math>\phi_2(1) = -10</math> ו-<math>\phi_2(2) = -4</math>, ו-<math>25 + 4 = 29</math>. (בדקנו בחישוב גם עבור <math>p = 5, 17, 37, 41</math>.)
+
+<div dir="ltr">
+<pre>
+from sympy import legendre_symbol
+
+def jacobsthal(n, a, p):
+    s = 0
+    for m in range(p):
+        v = m * (pow(m, n, p) + a) % p
+        s += legendre_symbol(v, p) if v else 0
+    return s
+
+p = 13
+r = next(x for x in range(2, p) if legendre_symbol(x, p) == -1)
+a, b = jacobsthal(2, 1, p) // 2, jacobsthal(2, r, p) // 2
+print(a, b, a * a + b * b)   # 3 -2 13
+</pre>
+</div>
+
+סכומי יעקובסטל קשורים גם ל[[סכום ברואר|סכומי ברואר]].
+
+== מקורות ==
+<div dir="ltr">
+* B. C. Berndt, R. J. Evans, Sums of Gauss, Eisenstein, Jacobi, Jacobsthal, and Brewer, Illinois Journal of Mathematics 23 (1979), no. 3, pp. 374–437.
+* T. Storer, Cyclotomy and Difference Sets, Markham Publishing Company, Chicago, 1967.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:תבניות ריבועיות]]
