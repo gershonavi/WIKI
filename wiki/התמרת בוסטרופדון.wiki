@@ -1,0 +1,79 @@
+ב[[מתמטיקה]], '''התמרת בוסטרופדון''' (באנגלית: '''boustrophedon transform''') היא פעולה שמעבירה [[סדרה (מתמטיקה)|סדרה]] אחת לסדרה אחרת. מחשבים את הסדרה החדשה בעזרת חיבורים, במילוי של משולש מספרים בצורת "בוסטרופדון" (כמו שור החורש שדה: שורה אחת משמאל לימין, והבאה מימין לשמאל), ולא בסריקה רגילה שבה כל השורות באותו כיוון.{{הערה|name=MSY|1=<span dir="ltr">J. Millar, N. J. A. Sloane, N. E. Young, A new operation on sequences: the boustrophedon transform, Journal of Combinatorial Theory, Series A 76 (1996), 44–54.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+בהינתן סדרה <math>(a_0,a_1,a_2,\dots)</math>, ההתמרה נותנת סדרה <math>(b_0,b_1,b_2,\dots)</math> עם <math>b_0=a_0</math>. בונים משולש מספרים: בשורה <math>k</math> (החל מ-0) יש <math>k+1</math> מספרים.
+* אם <math>k</math> זוגי, שמים את <math>a_k</math> בקצה השמאלי של השורה וממלאים משמאל לימין: כל מספר הוא סכום של המספר שמשמאלו ושל המספר שמעליו משמאל. <math>b_k</math> הוא המספר בקצה הימני.
+* אם <math>k</math> אי-זוגי, שמים את <math>a_k</math> בקצה הימני וממלאים מימין לשמאל: כל מספר הוא סכום של המספר שמימינו ושל המספר שמעליו מימין. <math>b_k</math> הוא המספר בקצה השמאלי.
+
+== נוסחת נסיגה ==
+הגדרה פורמלית: מגדירים מספרים <math>T_{k,n}</math> עם <math>k\ge n\ge0</math> על ידי
+:<math>T_{k,0} = a_k,\qquad T_{k,n} = T_{k,n-1} + T_{k-1,k-n}\quad (k\ge n\gt0),</math>
+ואז <math>b_n = T_{n,n}</math>. כאן <math>T_{k,n}</math> הוא המספר ה-<math>n</math> בשורה <math>k</math>, כשסופרים מהקצה שבו מתחילים למלא אותה; ההחלפה <math>k-n</math> בנוסחה משקפת את היפוך הכיוון בין שורה לשורה.
+
+=== משולש זיידל–אנטרינגר–ארנולד ===
+במקרה <math>a_0=1</math>, <math>a_n=0</math> (<math>n\gt0</math>), המשולש נקרא '''משולש זיידל–אנטרינגר–ארנולד''', והמספרים <math>T_{k,n}</math> נקראים '''מספרי אנטרינגר''' (סדרה A008281 ב-OEIS). הסדרה המתקבלת היא סדרת '''מספרי מעלה-מטה של אוילר'''
+:<math>E_n = 1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, \dots</math>
+(סדרה A000111 ב-OEIS), שסופרים את התמורות המתחלפות של <math>n</math> אותיות: תמורות <math>\sigma</math> עם <math>\sigma(1)\lt\sigma(2)\gt\sigma(3)\lt\cdots</math>. הם קשורים ל[[מספרי אוילר]] ול[[מספרי ברנולי]]: האיברים בעלי אינדקס זוגי הם מספרי הסקנס, ובעלי אינדקס אי-זוגי הם מספרי הטנגנס.
+
+== הגדרה אלגברית ==
+אפשר לבטא את ההתמרה ישירות בעזרת מספרי מעלה-מטה:{{הערה|1=<span dir="ltr">Eric W. Weisstein, Boustrophedon Transform, MathWorld.</span>|כיווון=שמאל}}
+:<math>b_n = \sum_{k=0}^n \binom{n}{k} a_k E_{n-k} ,</math>
+וההתמרה ההפוכה היא
+:<math>a_n = \sum_{k=0}^n (-1)^{n-k} \binom{n}{k} b_k E_{n-k} .</math>
+
+== הפונקציה היוצרת המעריכית ==
+הפונקציה היוצרת המעריכית של סדרה <math>(a_n)</math> היא
+:<math> \operatorname{EG}(a_n;x)=\sum _{n=0}^{\infty} a_n \frac{x^n}{n!}. </math>
+הפונקציה היוצרת המעריכית של התמרת הבוסטרופדון קשורה לזו של הסדרה המקורית על ידי
+:<math> \operatorname{EG}(b_n;x) = (\sec x + \tan x)\, \operatorname{EG}(a_n;x). </math>
+הפונקציה היוצרת המעריכית של הסדרה <math>1,0,0,\dots</math> היא 1, ולכן זו של מספרי מעלה-מטה היא <math>\sec x+\tan x</math>. מכיוון ש-<math>(\sec x+\tan x)(\sec x-\tan x)=1</math> ו-<math>\sec x-\tan x=\sum_n(-1)^nE_n\tfrac{x^n}{n!}</math>, מתקבלת נוסחת ההתמרה ההפוכה שלמעלה.
+
+== קוד ==
+התוכנית מחשבת את ההתמרה בנוסחת הנסיגה, משווה את מספרי מעלה-מטה לפיתוח של <math>\sec x+\tan x</math> ולספירה ישירה של תמורות מתחלפות, ובודקת את הנוסחה האלגברית ואת ההתמרה ההפוכה על סדרה אקראית.
+<div dir="ltr"><pre>
+import itertools, random
+from math import comb, factorial
+import sympy as sp
+
+def boustrophedon(a):
+    T = {}
+    for k in range(len(a)):
+        T[k, 0] = a[k]
+        for m in range(1, k + 1):
+            T[k, m] = T[k, m - 1] + T[k - 1, k - m]
+    return [T[k, k] for k in range(len(a))]
+
+E = boustrophedon([1] + [0] * 14)
+print("up/down numbers:", E)
+x = sp.symbols("x")
+ser = sp.series(sp.sec(x) + sp.tan(x), x, 0, 15).removeO()
+print("from sec x + tan x:", [int(ser.coeff(x, n) * factorial(n)) for n in range(15)])
+alt = lambda n: sum(1 for p in itertools.permutations(range(n)) if all((p[i] < p[i + 1]) == (i % 2 == 0) for i in range(n - 1)))
+print("alternating permutations:", [alt(n) for n in range(1, 9)])
+
+random.seed(1)
+a = [random.randint(-5, 5) for _ in range(12)]
+b = boustrophedon(a)
+print("b_n = sum C(n,k) a_k E_(n-k):", b == [sum(comb(n, k) * a[k] * E[n - k] for k in range(n + 1)) for n in range(12)])
+print("inverse formula recovers a:", a == [sum((-1) ** (n - k) * comb(n, k) * b[k] * E[n - k] for k in range(n + 1)) for n in range(12)])
+print("transform of 1,1,1,...:", boustrophedon([1] * 10))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+up/down numbers: [1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, 50521, 353792, 2702765, 22368256, 199360981]
+from sec x + tan x: [1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, 50521, 353792, 2702765, 22368256, 199360981]
+alternating permutations: [1, 1, 2, 5, 16, 61, 272, 1385]
+b_n = sum C(n,k) a_k E_(n-k): True
+inverse formula recovers a: True
+transform of 1,1,1,...: [1, 2, 4, 9, 24, 77, 294, 1309, 6664, 38177]
+</pre></div>
+
+== ראו גם ==
+* [[מספרי אוילר]]
+* [[מספרי ברנולי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קומבינטוריקה]]

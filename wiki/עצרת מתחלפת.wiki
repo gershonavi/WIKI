@@ -1,0 +1,53 @@
+ב[[מתמטיקה]], '''עצרת מתחלפת''' (באנגלית: '''alternating factorial''') היא הערך המוחלט של הסכום המתחלף של <math>n</math> ה[[עצרת|עצרות]] הראשונות של השלמים החיוביים.{{הערה|name=o|1=<span dir="ltr">OEIS A005165, Alternating factorials: n! − (n−1)! + (n−2)! − ... 1!.</span>|כיווון=שמאל}} כלומר,
+:<math>\operatorname{af}(n) = \sum_{i = 1}^n (-1)^{n - i}\, i! = n!-(n-1)!+(n-2)!-\cdots\pm1!,</math>
+או בנוסחת הנסיגה
+:<math>\operatorname{af}(n) = n! - \operatorname{af}(n - 1),\qquad \operatorname{af}(1)=1 .</math>
+בלי תלות בזוגיות של <math>n</math>, למחובר האחרון <math>n!</math> יש סימן חיובי, למחובר ה-<math>(n-1)</math> סימן שלילי, וכן הלאה לסירוגין. למשל, <math>\operatorname{af}(3)=1!-2!+3!=5</math> ו-<math>\operatorname{af}(4)=-1!+2!-3!+4!=19</math>.
+
+העצרות המתחלפות הראשונות הן
+:1, 1, 5, 19, 101, 619, 4421, 35899, 326981, 3301819, 36614981, 442386619, 5784634181, 81393657019, …
+(סדרה A005165 ב-OEIS).
+
+== עצרות מתחלפות ראשוניות ==
+מיודראג ז'יבקוביץ' הוכיח ב-1999 שיש רק מספר סופי של עצרות מתחלפות שהן [[מספר ראשוני|מספרים ראשוניים]].{{הערה|1=<span dir="ltr">M. Živković, The number of primes Σ(−1)<sup>n−i</sup>i! is finite, Mathematics of Computation 68 (1999), 403–409.</span>|כיווון=שמאל}} הסיבה: <math>p=3612703</math> ראשוני ומחלק את <math>\operatorname{af}(3612702)=\operatorname{af}(p-1)</math>. לכל <math>n\ge p</math> מתקיים <math>p\mid n!</math>, ולכן מנוסחת הנסיגה <math>\operatorname{af}(n)\equiv-\operatorname{af}(n-1)\pmod p</math>; באינדוקציה, <math>p</math> מחלק את <math>\operatorname{af}(n)</math> לכל <math>n\ge p-1</math>. מכיוון ש-<math>\operatorname{af}(n)\gt p</math> עבור <math>n</math> כזה, אף אחד מהם אינו ראשוני.
+
+העצרת המתחלפת <math>\operatorname{af}(n)</math> ראשונית עבור
+:<math>n=3, 4, 5, 6, 7, 8, 10, 15, 19, 41, 59, 61, 105, 160, 661, \dots</math>
+(סדרה A001272 ב-OEIS), ויש עוד כמה ערכים גדולים יותר שבהם <math>\operatorname{af}(n)</math> הוא ראשוני מסתבר שלא הוכח שהוא ראשוני.
+
+מעניין לבדוק למה דווקא <math>p-1</math>: אם <math>p\mid\operatorname{af}(m)</math> עבור <math>m\lt p-1</math>, אז <math>p\mid\operatorname{af}(m+1)</math> רק אם <math>p\mid(m+1)!</math>, וזה לא קורה. כלומר, ראשוני <math>p</math> מחלק את כל העצרות המתחלפות מנקודה מסוימת והלאה אם ורק אם <math>p\mid\operatorname{af}(p-1)</math>. ז'יבקוביץ' מצא בחיפוש ממוחשב ש-3612703 הוא ראשוני כזה.
+
+== קוד ==
+התוכנית מחשבת את העצרות המתחלפות, מוצאת את הראשוניות שביניהן עבור <math>n\lt700</math> (בעזרת מבחן ראשוניות הסתברותי), ובודקת ש-3612703 מחלק את <math>\operatorname{af}(3612702)</math> בחישוב מודולרי.
+<div dir="ltr"><pre>
+from sympy import isprime
+
+af, f = [0], 1
+for n in range(1, 700):
+    f *= n
+    af.append(f - af[-1])
+print("af(1..14):", af[1:15])
+print("n with af(n) (probable) prime, n < 700:", [n for n in range(1, 700) if isprime(af[n])])
+
+p = 3612703
+a, fac = 0, 1
+for n in range(1, p):                       # af(n) mod p for n = 1 .. p-1
+    fac = fac * n % p
+    a = (fac - a) % p
+print("p =", p, "prime:", isprime(p), "  af(p-1) mod p =", a)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+af(1..14): [1, 1, 5, 19, 101, 619, 4421, 35899, 326981, 3301819, 36614981, 442386619, 5784634181, 81393657019]
+n with af(n) (probable) prime, n < 700: [3, 4, 5, 6, 7, 8, 10, 15, 19, 41, 59, 61, 105, 160, 661]
+p = 3612703 prime: True   af(p-1) mod p = 0
+</pre></div>
+
+== ראו גם ==
+* [[עצרת]]
+* [[ראשוני עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

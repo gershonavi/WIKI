@@ -1,0 +1,59 @@
+'''ראשוני עצרת''' (באנגלית: '''factorial prime''') הוא [[מספר ראשוני]] שקטן או גדול ב-1 מ[[עצרת]]: <math>n!-1</math> או <math>n!+1</math>. (כל העצרות הגדולות מ-1 זוגיות, ולכן אלה "השכנים" האי-זוגיים שלהן.){{הערה|1=<span dir="ltr">Eric W. Weisstein, Factorial Prime, MathWorld.</span>|כיווון=שמאל}}
+
+עשרת ראשוני העצרת הראשונים (סדרה A088054 ב-OEIS) הם:
+:2 (<math>0!+1</math> או <math>1!+1</math>), 3 (<math>2!+1</math>), 5 (<math>3!-1</math>), 7 (<math>3!+1</math>), 23 (<math>4!-1</math>), 719 (<math>6!-1</math>), 5039 (<math>7!-1</math>), 39916801 (<math>11!+1</math>), 479001599 (<math>12!-1</math>), 87178291199 (<math>14!-1</math>), …
+
+<math>n!-1</math> ראשוני עבור (סדרה A002982 ב-OEIS)
+:<math>n = 3, 4, 6, 7, 12, 14, 30, 32, 33, 38, 94, 166, 324, 379, 469, 546, 974, 1963, 3507, 3610, 6917, 21480, 34790, 94550, 103040, 147855, 208003, 632760,</math>
+ו-<math>n!+1</math> ראשוני עבור (סדרה A002981 ב-OEIS)
+:<math>n = 0, 1, 2, 3, 11, 27, 37, 41, 73, 77, 116, 154, 320, 340, 399, 427, 872, 1477, 6380, 26951, 110059, 150209, 288465, 308084, 422429.</math>
+{{הערה|1=<span dir="ltr">C. Caldwell, Factorial primes, The Prime Pages (The Top Twenty).</span>|כיווון=שמאל}}
+יחד אלה 52 ראשוני עצרת שונים (הראשוני 2 מופיע פעמיים ברשימה השנייה). לפי הערך האנגלי, נכון ליוני 2025 לא ידועים ראשוני עצרת נוספים, והגדול שבהם הוא <math>632760!-1</math>. לא ידוע אם יש אינסוף ראשוני עצרת.
+
+== פערים בין ראשוניים ==
+אם גם <math>n!+1</math> וגם <math>n!-1</math> פריקים, יש לפחות <math>2n+1</math> מספרים פריקים רצופים סביב <math>n!</math>: מלבד <math>n!\pm1</math> ו-<math>n!</math> עצמו, כל מספר מהצורה <math>n!\pm k</math> עם <math>2\le k\le n</math> מתחלק ב-<math>k</math>. עם זאת, האורך הזה של פער קטן אסימפטוטית מאורך הממוצע של רצפי פריקים בסביבה של מספרים בגודל דומה: לפי [[משפט המספרים הראשוניים]], הפער הממוצע ליד <math>n!</math> הוא בערך <math>\ln(n!)\approx n\ln n</math>.
+
+== קוד ==
+התוכנית מוצאת את כל ה-<math>n\le340</math> שעבורם <math>n!\pm1</math> ראשוני (במבחן ראשוניות הסתברותי), ומחשבת עבור כמה <math>n</math> את אורך רצף הפריקים שמכיל את <math>n!</math>.
+<div dir="ltr"><pre>
+from sympy import isprime, nextprime, prevprime
+from math import factorial
+
+f, minus, plus = 1, [], []
+for n in range(0, 341):
+    if n > 0:
+        f *= n
+    if f - 1 > 1 and isprime(f - 1):
+        minus.append(n)
+    if isprime(f + 1):
+        plus.append(n)
+print("n! - 1 prime for n =", minus)
+print("n! + 1 prime for n =", plus)
+print("first factorial primes:", sorted({factorial(n) - 1 for n in minus} | {factorial(n) + 1 for n in plus})[:10])
+
+for n in (5, 8, 9, 10, 13, 20):
+    F = factorial(n)
+    run = nextprime(F) - prevprime(F) - 1
+    print(f"n = {n:2}: composite run around n! has length {run}  (guaranteed >= {2 * n + 1} when n!+-1 are composite)")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+n! - 1 prime for n = [3, 4, 6, 7, 12, 14, 30, 32, 33, 38, 94, 166, 324]
+n! + 1 prime for n = [0, 1, 2, 3, 11, 27, 37, 41, 73, 77, 116, 154, 320, 340]
+first factorial primes: [2, 3, 5, 7, 23, 719, 5039, 39916801, 479001599, 87178291199]
+n =  5: composite run around n! has length 13  (guaranteed >= 11 when n!+-1 are composite)
+n =  8: composite run around n! has length 53  (guaranteed >= 17 when n!+-1 are composite)
+n =  9: composite run around n! has length 29  (guaranteed >= 19 when n!+-1 are composite)
+n = 10: composite run around n! has length 21  (guaranteed >= 21 when n!+-1 are composite)
+n = 13: composite run around n! has length 89  (guaranteed >= 27 when n!+-1 are composite)
+n = 20: composite run around n! has length 59  (guaranteed >= 41 when n!+-1 are composite)
+</pre></div>
+
+== ראו גם ==
+* [[עצרת מתחלפת]]
+* [[עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

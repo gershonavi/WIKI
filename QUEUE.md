@@ -734,7 +734,7 @@ Additive number theory:
 - [x] Solid partition
 - [x] Triangle of partition numbers
 - [x] Alcuin's sequence
-- [ ] Alternating factorial
+- [x] Alternating factorial
 - [ ] Arithmetico-geometric sequence
 - [ ] Automatic sequence
 - [ ] Ban number
