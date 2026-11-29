@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (646)
+## ערכים (648)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -362,6 +362,7 @@
 * [סדרת מיאן–צ'אולה](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%9E%D7%99%D7%90%D7%9F%E2%80%93%D7%A6%27%D7%90%D7%95%D7%9C%D7%94.md) – Mian–Chowla sequence
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
+* [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md)
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
 * [פקטוריון](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%95%D7%9F.md) – Factorion
 * [ראשוני בית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%99%D7%AA.md) – Home prime
@@ -536,6 +537,7 @@
 
 ### [קבועים מתמטיים](categories/%D7%A7%D7%91%D7%95%D7%A2%D7%99%D7%9D%20%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%99%D7%9D.md)
 
+* [הקבוע של ניבן](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%A0%D7%99%D7%91%D7%9F.md) – Niven's constant
 * [קבוע בקהאוס](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%91%D7%A7%D7%94%D7%90%D7%95%D7%A1.md) – Backhouse's constant
 * [קבוע לז'נדר](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%9C%D7%96%27%D7%A0%D7%93%D7%A8.md) – Legendre's constant
 * [קבוע לנדאו-רמנוג'אן](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%9C%D7%A0%D7%93%D7%90%D7%95-%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F.md) – Landau–Ramanujan constant
