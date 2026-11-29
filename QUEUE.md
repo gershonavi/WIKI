@@ -707,7 +707,7 @@ Additive number theory:
 - [x] Diophantus II.VIII
 - [x] Eisenstein triple
 - [x] Equation xy = yx
-- [ ] Erdős–Diophantine graph
+- [x] Erdős–Diophantine graph
 - [ ] Heegner's lemma
 - [x] Jacobi–Madden equation
 - [x] Lonely runner conjecture
