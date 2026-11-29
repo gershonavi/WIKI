@@ -797,7 +797,7 @@ Additive number theory:
 - [ ] Supergolden ratio
 - [ ] Supersilver ratio
 - [ ] Tribonacci ratio
-- [ ] Unusual number
+- [x] Unusual number
 - [x] Zeisel number
 - [ ] Zimmert set
 - [ ] Endoscopic group
