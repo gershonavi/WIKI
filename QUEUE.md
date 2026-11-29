@@ -438,7 +438,7 @@ Additive number theory:
 - [x] Exponentiation by squaring
 - [x] Multiplicative order
 - [x] Reduced residue system
-- [ ] Fermat quotient
+- [x] Fermat quotient
 - [ ] Tonelli–Shanks algorithm
 - [ ] Cipolla's algorithm
 - [ ] Baby-step giant-step

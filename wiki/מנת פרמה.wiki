@@ -1,0 +1,160 @@
+ב[[תורת המספרים]], '''מנת פרמה''' של [[מספר שלם]] <math>a</math> ביחס ל[[מספר ראשוני|ראשוני]] [[זוגיות (מתמטיקה)|אי-זוגי]] <math>p</math> מוגדרת כ-{{הערה|שם=mw|1=<span dir="ltr">E. W. Weisstein, [https://mathworld.wolfram.com/FermatQuotient.html Fermat Quotient], MathWorld.</span>|כיווון=שמאל}}{{הערה|שם=pg|1=<span dir="ltr">[https://t5k.org/glossary/page.php?sort=FermatQuotient The Prime Glossary: Fermat quotient], t5k.org.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">P. Ribenboim, 13 Lectures on Fermat's Last Theorem, Springer, 1979, especially pp. 152, 159–161; P. Ribenboim, My Numbers, My Friends: Popular Lectures on Number Theory, Springer, 2000, p. 216.</span>|כיווון=שמאל}}
+:<math>q_p(a) = \frac{a^{p-1}-1}{p},</math>
+או כ-
+:<math>\delta_p(a) = \frac{a - a^p }{p}.</math>
+הערך הזה עוסק בראשונה; השנייה נקראת גם <math>p</math>-גזירה. המנה קרויה על שם [[פייר דה פרמה]].
+
+אם הבסיס <math>a</math> [[מספרים זרים|זר]] ל-<math>p</math>, אז לפי [[המשפט הקטן של פרמה]] <math>q_p(a)</math> הוא מספר שלם. אם <math>a</math> הוא גם [[איבר פרימיטיבי|יוצר של החבורה הכפלית של השלמים מודולו <math>p</math>]], אז <math>q_p(a)</math> הוא [[מספר ציקלי]] בבסיס <math>a</math>, ו-<math>p</math> הוא ראשוני בעל מחזור מלא בבסיס <math>a</math>. למשל, 10 הוא שורש פרימיטיבי מודולו 7, ו-<math>q_7(10) = (10^6 - 1)/7 = 142\,857</math> – המספר הציקלי המפורסם, שהוא גם מחזור השבר העשרוני של <math>1/7</math>.
+
+'''דוגמה.''' עבור <math>p = 7</math>: <math>q_7(2) = (2^6 - 1)/7 = 63/7 = 9</math>, <math>q_7(3) = (3^6 - 1)/7 = 728/7 = 104</math> ו-<math>q_7(6) = (6^6 - 1)/7 = 46\,655/7 = 6665</math>. מודולו 7 אלה 2, 6 ו-1. כל הערכים מודולו 7:
+
+{| class="wikitable" style="text-align:center"
+! <math>a</math> !! 1 !! 2 !! 3 !! 4 !! 5 !! 6
+|-
+! <math>q_7(a) \bmod 7</math>
+| 0 || 2 || 6 || 4 || 6 || 1
+|}
+(בדקנו בחישוב.) בטבלה רואים את התכונות שבסעיף הבא: למשל <math>q_7(6) = q_7(2\cdot 3) \equiv 2 + 6 = 8 \equiv 1</math> ו-<math>q_7(4) = q_7(2^2) \equiv 2\cdot 2 = 4</math>.
+
+== תכונות ==
+מההגדרה ברור ש-
+:<math>q_p(1) \equiv 0 \pmod{p},</math>
+:<math>q_p(-a)\equiv q_p(a) \pmod{p},</math>
+השנייה משום ש-<math>p - 1</math> זוגי, ולכן <math>(-a)^{p-1} = a^{p-1}</math>.
+
+ב-1850 הוכיח [[גוטהולד אייזנשטיין]] שאם <math>a</math> ו-<math>b</math> זרים שניהם ל-<math>p</math>, אז:{{הערה|1=<span dir="ltr">G. Eisenstein, Neue Gattung zahlentheoret. Funktionen, die v. 2 Elementen abhangen und durch gewisse lineare Funktional-Gleichungen definirt werden, Bericht über die zur Bekanntmachung geeigneten Verhandlungen der Königl. Preuß. Akademie der Wissenschaften zu Berlin 1850, pp. 36–42.</span>|כיווון=שמאל}}
+:<math>\begin{align}
+q_p(ab) &\equiv q_p(a)+q_p(b) &&\pmod{p} \\
+q_p(a^r) &\equiv rq_p(a) &&\pmod{p} \\
+q_p(p \mp a) &\equiv q_p(a) \pm \tfrac{1}{a} &&\pmod{p} \\
+q_p(p \mp 1) &\equiv \pm 1 && \pmod{p}
+\end{align}</math>
+(כאן <math>\tfrac1a</math> פירושו ההופכי של <math>a</math> מודולו <math>p</math>.)
+
+'''הוכחת הכלל הראשון.''' נכתוב <math>a^{p-1} = 1 + p\,q_p(a)</math> ו-<math>b^{p-1} = 1 + p\,q_p(b)</math>. אז
+:<math>(ab)^{p-1} = 1 + p\bigl(q_p(a) + q_p(b)\bigr) + p^2 q_p(a)q_p(b),</math>
+ולכן <math>q_p(ab) = q_p(a) + q_p(b) + p\,q_p(a)q_p(b) \equiv q_p(a) + q_p(b) \pmod p</math>. הכלל השני נובע ממנו באינדוקציה.
+
+אייזנשטיין השווה את שתי ה[[חשבון מודולרי|קונגרואנציות]] הראשונות לתכונות של [[לוגריתם|לוגריתמים]]: מנת פרמה מתנהגת כמו "לוגריתם" מהחבורה הכפלית מודולו <math>p^2</math> לחבורה החיבורית מודולו <math>p</math>. מהתכונות האלה נובע
+:<math>\begin{align}
+q_p \!\left(\tfrac{1}{a} \right) &\equiv -q_p(a) && \pmod{p} \\
+q_p \!\left(\tfrac{a}{b} \right) &\equiv q_p(a) - q_p(b) &&\pmod{p}
+\end{align}</math>
+
+ב-1895 הראה דמיטרי מירימנוב שהפעלה חוזרת של כללי אייזנשטיין נותנת את המסקנה{{הערה|1=<span dir="ltr">D. Mirimanoff, Sur la congruence (r<sup>p − 1</sup> − 1):p = q<sub>r</sub> (mod p), Journal für die reine und angewandte Mathematik 115 (1895), pp. 295–300.</span>|כיווון=שמאל}}
+:<math>q_p(a+np)\equiv q_p(a)-n\cdot\tfrac{1}{a} \pmod{p}.</math>
+מכאן נובע{{הערה|1=<span dir="ltr">P. Bachmann, Niedere Zahlentheorie, 2 vols., Leipzig, 1902, vol. 1, p. 159.</span>|כיווון=שמאל}}
+:<math>q_p(a+np^2)\equiv q_p(a) \pmod{p},</math>
+כלומר <math>q_p(a) \bmod p</math> תלוי רק בשארית של <math>a</math> מודולו <math>p^2</math>.
+
+'''דוגמה.''' עבור <math>p = 7</math> ו-<math>a = 2</math>: <math>q_7(5) = q_7(7 - 2) \equiv q_7(2) + \tfrac12 \equiv 2 + 4 = 6 \pmod 7</math> (כי <math>2\cdot 4 = 8 \equiv 1</math>), בהתאם לטבלה. וגם <math>q_7(9) = q_7(2 + 7) \equiv 2 - 4 = -2 \equiv 5</math>; ואכן <math>9^6 = 531\,441</math> ו-<math>(531\,441 - 1)/7 = 75\,920 \equiv 5 \pmod 7</math>.
+
+כל הזהויות בסעיף הזה נבדקו בחישוב לכל הראשוניים <math>3 \le p \lt 200</math> ולכל <math>a, b</math> זרים ל-<math>p</math>.
+
+== הנוסחה של לרך ==
+מתיאס לרך הוכיח ב-1905 ש-{{הערה|שם=lerch|1=<span dir="ltr">M. Lerch, Zur Theorie des Fermatschen Quotienten (a<sup>p−1</sup> − 1)/p = q(a), Mathematische Annalen 60 (1905), pp. 471–490.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">J. Sondow, Lerch quotients, Lerch primes, Fermat–Wilson quotients, and the Wieferich-non-Wilson primes 2, 3, 14771, 2014, arXiv:1110.3113; J. Sondow, K. MacMillan, Reducing the Erdős–Moser equation 1<sup>n</sup> + 2<sup>n</sup> + ⋯ + k<sup>n</sup> = (k+1)<sup>n</sup> modulo k and k<sup>2</sup>, 2011, arXiv:1011.2154.</span>|כיווון=שמאל}}
+:<math>\sum_{j=1}^{p-1}q_p(j)\equiv W_p\pmod{p}.</math>
+כאן <math>W_p = \frac{(p-1)! + 1}{p}</math> היא [[מנת וילסון]].
+
+'''דוגמה.''' עבור <math>p = 7</math> סכום השורה בטבלה הוא <math>0 + 2 + 6 + 4 + 6 + 1 = 19 \equiv 5</math>, ו-<math>W_7 = (720 + 1)/7 = 103 \equiv 5 \pmod 7</math> (בדקנו בחישוב).
+
+== ערכים מיוחדים ==
+אייזנשטיין גילה שאפשר לבטא את מנת פרמה בבסיס 2 בעזרת סכום [[הופכי כפלי מודולרי|ההופכיים מודולו <math>p</math>]] של המספרים שבחצי הראשון של הטווח <math>\{1, \dots, p-1\}</math>:
+:<math>-2q_p(2) \equiv \sum_{k=1}^{\frac{p-1}{2}} \frac{1}{k} \pmod{p}.</math>
+למשל, עבור <math>p = 7</math>: <math>1 + \tfrac12 + \tfrac13 \equiv 1 + 4 + 5 = 10 \equiv 3</math>, ו-<math>-2q_7(2) = -18 \equiv 3 \pmod 7</math>.
+
+מחברים מאוחרים יותר הראו שאפשר לצמצם את מספר האיברים הדרוש בהצגה כזו מחצי לרבע, לחמישית ואפילו לשישית:
+:<math>-3q_p(2) \equiv \sum_{k=1}^{\lfloor\frac{p}{4}\rfloor} \frac{1}{k} \pmod{p},</math>{{הערה|1=<span dir="ltr">J. W. L. Glaisher, On the residues of r<sup>p − 1</sup> to modulus p<sup>2</sup>, p<sup>3</sup>, etc., Quarterly Journal of Pure and Applied Mathematics 32 (1901), pp. 1–27.</span>|כיווון=שמאל}}
+:<math>4q_p(2) \equiv \sum_{k=\lfloor\frac{p}{10}\rfloor + 1}^{\lfloor\frac{2p}{10}\rfloor} \frac{1}{k} + \sum_{k=\lfloor\frac{3p}{10}\rfloor + 1}^{\lfloor\frac{4p}{10}\rfloor} \frac{1}{k} \pmod{p},</math>{{הערה|1=<span dir="ltr">L. Skula, A note on some relations among special sums of reciprocals modulo p, Mathematica Slovaca 58 (2008), pp. 5–10.</span>|כיווון=שמאל}}
+:<math>2q_p(2) \equiv \sum_{k=\lfloor\frac{p}{6}\rfloor+1}^{\lfloor\frac{p}{3}\rfloor} \frac{1}{k} \pmod{p}.</math>{{הערה|1=<span dir="ltr">E. Lehmer, On congruences involving Bernoulli numbers and the quotients of Fermat and Wilson, Annals of Mathematics 39 (1938), pp. 350–360, pp. 356ff; K. Dilcher, L. Skula, A new criterion for the first case of Fermat's last theorem, Mathematics of Computation 64 (1995), pp. 363–392.</span>|כיווון=שמאל}}{{הערה|שם=small|1=בדקנו בחישוב את כל הנוסחאות בסעיף הזה לכל הראשוניים <math>3 \le p \lt 200</math>. הנוסחה עם עשיריות נכשלת עבור <math>p = 5</math> והנוסחה עם שישיות נכשלת עבור <math>p = 3</math>, ולכן יש להבינן עבור <math>p > 5</math> ו-<math>p > 3</math> בהתאמה; הערך האנגלי אינו מציין זאת.|כיווון=שמאל}}
+
+לטור של אייזנשטיין יש גם קשר, מסובך יותר ויותר, למנות פרמה בבסיסים אחרים. הדוגמאות הראשונות:
+:<math>-3q_p(3) \equiv 2\sum_{k=1}^{\lfloor\frac{p}{3}\rfloor} \frac{1}{k} \pmod{p},</math>{{הערה|1=<span dir="ltr">J. W. L. Glaisher, A general congruence theorem relating to the Bernoullian function, Proceedings of the London Mathematical Society 33 (1900–1901), pp. 27–56, at pp. 49–50.</span>|כיווון=שמאל}}
+:<math>-5q_p(5) \equiv 4\sum_{k=1}^{\lfloor\frac{p}{5}\rfloor} \frac{1}{k} + 2\sum_{k=\lfloor\frac{p}{5}\rfloor+1}^{\lfloor\frac{2p}{5}\rfloor} \frac{1}{k} \pmod{p}.</math>{{הערה|שם=lerch}}
+(הראשונה עבור <math>p > 3</math> והשנייה עבור <math>p > 5</math>.)
+
+== ראשוני ויפריך מוכללים ==
+אם <math>q_p(a) \equiv 0 \pmod p</math>, אז <math>a^{p-1} \equiv 1 \pmod{p^2}</math>. ראשוניים שעבורם זה מתקיים עם <math>a = 2</math> נקראים [[ראשוני ויפריך]]. באופן כללי הם נקראים "ראשוני ויפריך בבסיס <math>a</math>". למשל <math>q_{11}(3) = (3^{10} - 1)/11 = 59\,048/11 = 5368 = 488\cdot 11</math>, ולכן 11 הוא ראשוני ויפריך בבסיס 3.
+
+הפתרונות הידועים של <math>q_p(a) \equiv 0 \pmod p</math> עבור ערכים קטנים של <math>a</math> הם:{{הערה|שם=pg}}{{הערה|1=בטבלה מופיע גם <math>p = 2</math>, אף שההגדרה למעלה היא לראשוני אי-זוגי. עבור <math>p = 2</math> התנאי <math>a^{p-1} \equiv 1 \pmod{p^2}</math> פירושו <math>a \equiv 1 \pmod 4</math>, ולכן 2 מופיע בדיוק בשורות של <math>a = 5, 9, 13, 17, 21, 25, 29</math>.|כיווון=שמאל}}
+
+{| class="wikitable"
+! <math>a</math> !! <math>p</math> (נבדק עד <math>5 \times 10^{13}</math>) !! סדרה ב-OEIS
+|-
+| 1 || 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, ... (כל הראשוניים) || A000040
+|-
+| 2 || 1093, 3511 || A001220
+|-
+| 3 || 11, 1006003 || A014127
+|-
+| 4 || 1093, 3511 ||
+|-
+| 5 || 2, 20771, 40487, 53471161, 1645333507, 6692367337, 188748146801 || A123692
+|-
+| 6 || 66161, 534851, 3152573 || A212583
+|-
+| 7 || 5, 491531 || A123693
+|-
+| 8 || 3, 1093, 3511 ||
+|-
+| 9 || 2, 11, 1006003 ||
+|-
+| 10 || 3, 487, 56598313 || A045616
+|-
+| 11 || 71 ||
+|-
+| 12 || 2693, 123653 || A111027
+|-
+| 13 || 2, 863, 1747591 || A128667
+|-
+| 14 || 29, 353, 7596952219 || A234810
+|-
+| 15 || 29131, 119327070011 || A242741
+|-
+| 16 || 1093, 3511 ||
+|-
+| 17 || 2, 3, 46021, 48947, 478225523351 || A128668
+|-
+| 18 || 5, 7, 37, 331, 33923, 1284043 || A244260
+|-
+| 19 || 3, 7, 13, 43, 137, 63061489 || A090968
+|-
+| 20 || 281, 46457, 9377747, 122959073 || A242982
+|-
+| 21 || 2 ||
+|-
+| 22 || 13, 673, 1595813, 492366587, 9809862296159 || A298951
+|-
+| 23 || 13, 2481757, 13703077, 15546404183, 2549536629329 || A128669
+|-
+| 24 || 5, 25633 ||
+|-
+| 25 || 2, 20771, 40487, 53471161, 1645333507, 6692367337, 188748146801 ||
+|-
+| 26 || 3, 5, 71, 486999673, 6695256707 ||
+|-
+| 27 || 11, 1006003 ||
+|-
+| 28 || 3, 19, 23 ||
+|-
+| 29 || 2 ||
+|-
+| 30 || 7, 160541, 94727075783 ||
+|}
+
+בדקנו בחישוב שכל הראשוניים בטבלה אכן מקיימים <math>a^{p-1} \equiv 1 \pmod{p^2}</math>, ושמתחת ל-<math>4 \times 10^6</math> אין פתרונות אחרים. חלק מהשורות נובעות זו מזו: למשל השורות של 4, 8 ו-16 מכילות את 1093 ו-3511 כי הן חזקות של 2, ולפי <math>q_p(a^r) \equiv r\,q_p(a)</math>, אם <math>p</math> הוא ראשוני ויפריך בבסיס <math>a</math> אז גם בבסיס <math>a^r</math>.
+
+הפתרונות הקטנים ביותר של <math>q_p(a) \equiv 0 \pmod p</math> עם <math>a = n</math> הם:
+:2, 1093, 11, 1093, 2, 66161, 5, 3, 2, 3, 71, 2693, 2, 29, 29131, 1093, 2, 5, 3, 281, 2, 13, 13, 5, 2, 3, 11, 3, 2, 7, 7, 5, 2, 46145917691, 3, 66161, 2, 17, 8039, 11, 2, 23, 5, 3, 2, 3, ... (סדרה A039951 ב-OEIS)
+
+זוג <math>(p, r)</math> של ראשוניים שעבורו <math>q_p(r) \equiv 0 \pmod p</math> וגם <math>q_r(p) \equiv 0 \pmod r</math> נקרא [[זוג ויפריך]].
+
+== קישורים חיצוניים ==
+* <span dir="ltr">Gottfried Helms, [http://go.helms-net.de/math/expdioph/fermatquotients.pdf Fermat-/Euler-quotients (a<sup>p−1</sup> − 1)/p<sup>k</sup> with arbitrary k]</span>
+* <span dir="ltr">Richard Fischer, [http://www.fermatquotient.com/FermatQuotienten/ Fermat quotients B^(P−1) == 1 (mod P^2)]</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:מספרים ראשוניים]]
