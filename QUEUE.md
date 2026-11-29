@@ -557,7 +557,7 @@ Additive number theory:
 - [x] Seventh power
 - [ ] Signed-digit representation
 - [x] Sixth power
-- [ ] Skew binary number system
+- [x] Skew binary number system
 - [ ] Sparse ruler
 - [x] Stoneham number
 - [ ] Sums of powers
