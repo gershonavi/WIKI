@@ -685,7 +685,7 @@ Additive number theory:
 - [ ] Lenstra–Lenstra–Lovász lattice basis reduction algorithm
 - [ ] Quadratic residuosity problem
 - [ ] Table of costs of operations in elliptic curves
-- [ ] Chain sequence
+- [x] Chain sequence
 - [x] Complete quotient
 - [x] Continuant (mathematics)
 - [x] Convergence problem
