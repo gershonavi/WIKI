@@ -765,7 +765,7 @@ Additive number theory:
 - [ ] Hemiperfect number
 - [ ] Hermite number
 - [ ] Highly powerful number
-- [ ] Hofstadter sequence
+- [x] Hofstadter sequence
 - [x] Hyperfactorial
 - [ ] Integer complexity
 - [ ] Interprime
