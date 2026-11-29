@@ -716,7 +716,7 @@ Additive number theory:
 - [x] Optic equation
 - [ ] Polynomial Diophantine equation
 - [ ] Siegel identity
-- [ ] Brahmagupta triangle
+- [x] Brahmagupta triangle
 - [ ] Table of divisors
 - [ ] Half-integer
 - [ ] Table of prime factors

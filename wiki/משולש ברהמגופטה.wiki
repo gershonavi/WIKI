@@ -1,0 +1,106 @@
+'''משולש ברהמגופטה''' (באנגלית: '''Brahmagupta triangle''') הוא [[משולש]] שאורכי צלעותיו הם שלושה [[מספר שלם|שלמים]] חיוביים עוקבים ושטחו מספר שלם.{{הערה|name=BS|1=<span dir="ltr">R. A. Beauregard, E. R. Suryanarayan, The Brahmagupta triangles, The College Mathematics Journal 29 (1998), 13–17.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">H. Bailey, W. Gosnell, Heronian triangles with sides in arithmetic progression: an inradius perspective, Mathematics Magazine 85 (2012), 290–294.</span>|כיווון=שמאל}} המשולשים עם הצלעות 3, 4, 5 ו-13, 14, 15 הם משולשי ברהמגופטה. משולש ברהמגופטה הוא מקרה פרטי של '''משולש הרוני''', כלומר משולש שאורכי צלעותיו ושטחו שלמים, בלי דרישה שהצלעות יהיו עוקבות. השם ניתן לכבוד המתמטיקאי והאסטרונום ההודי ברהמגופטה (בערך 598–668), שנתן רשימה של שמונת המשולשים הראשונים כאלה, בלי להסביר איך חישב אותה.{{הערה|name=BS}}
+
+משולש ברהמגופטה נקרא גם '''משולש פלינור-הרוני''', על שם צ'רלס ר. פלינור שדן במושג במאמר מ-1996,{{הערה|1=<span dir="ltr">C. R. Fleenor, Heronian triangles with consecutive integer sides, Journal of Recreational Mathematics 28 (1996), 113–115.</span>|כיווון=שמאל}} '''משולש סופר-הרוני''', ו'''משולש הרוני כמעט שווה-צלעות'''.{{הערה|1=<span dir="ltr">R. B. Nelsen, Almost equilateral Heronian triangles, Mathematics Magazine 93 (2020), 378–379.</span>|כיווון=שמאל}}
+
+הבעיה של מציאת כל משולשי ברהמגופטה ישנה. פתרון בצורה סגורה מצא ריינהולד הופה ב-1880.{{הערה|1=<span dir="ltr">H. W. Gould, A triangle with integral sides and area, Fibonacci Quarterly 11 (1973), 27–39.</span>|כיווון=שמאל}}
+
+== מציאת משולשי ברהמגופטה ==
+נסמן את אורכי הצלעות <math>t-1</math>, <math>t</math>, <math>t+1</math>, כאשר <math>t\gt1</math> שלם. לפי [[נוסחת הרון]], השטח הוא
+:<math>A = \frac{t}{2} \sqrt{3 \left( \left(\tfrac{t}{2}\right)^2 -1 \right) } = \frac t4\sqrt{3(t^2-4)} .</math>
+כדי ש-<math>A</math> יהיה שלם, <math>t</math> חייב להיות זוגי. אכן, אם <math>t</math> אי-זוגי, אז <math>3(t^2-4)\equiv 3\cdot5=15\equiv7\pmod 8</math>, ואילו ריבוע של מספר אי-זוגי שקול ל-1 מודולו 8. לכן <math>t=2x</math> עבור <math>x</math> שלם, ו-
+:<math>A = x\sqrt{3(x^2-1)} .</math>
+כדי ש-<math>\sqrt{3(x^2-1)}</math> יהיה שלם, <math>x^2-1</math> חייב להיות שווה ל-<math>3y^2</math> עבור <math>y</math> שלם (כי 3 מחלק את הריבוע <math>3(x^2-1)</math>, ולכן 9 מחלק אותו). מכאן ש-<math>x</math> מקיים את ה[[משוואה דיופנטית|משוואה הדיופנטית]]
+:<math>x^2 - 3y^2 = 1 ,</math>
+שהיא [[משוואת פל]] <math>x^2-Ny^2=1</math> עם <math>N=3</math>. השטח הוא אז <math>A=3xy</math>.
+
+הפתרון היסודי הוא <math>x_1=2</math>, <math>y_1=1</math>. כל הפתרונות מתקבלים מנוסחאות הנסיגה{{הערה|name=BS}}
+:<math>x_{n+1} = 2x_n + 3y_n,\qquad y_{n+1} = x_n + 2y_n,</math>
+או מהנסיגות מסדר שני
+:<math>x_{n+1} = 4x_n - x_{n-1},\qquad y_{n+1} = 4y_n - y_{n-1},</math>
+עם <math>x_1=2,\ x_2=7,\ y_1=1,\ y_2=4</math>, או מהזהות
+:<math>x_n+\sqrt{3}\, y_n = \left(2 + \sqrt{3}\right)^n .</math>
+
+שמונת הערכים הראשונים, ומשולשי ברהמגופטה המתאימים (הצלעות הן <math>2x_n-1,\ 2x_n,\ 2x_n+1</math>):
+{| class="wikitable" style="direction:ltr"
+! n !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8
+|-
+| x<sub>n</sub> || 2 || 7 || 26 || 97 || 362 || 1351 || 5042 || 18817
+|-
+| y<sub>n</sub> || 1 || 4 || 15 || 56 || 209 || 780 || 2911 || 10864
+|-
+| sides || 3, 4, 5 || 13, 14, 15 || 51, 52, 53 || 193, 194, 195 || 723, 724, 725 || 2701, 2702, 2703 || 10083, 10084, 10085 || 37633, 37634, 37635
+|-
+| area || 6 || 84 || 1170 || 16296 || 226974 || 3161340 || 44031786 || 613283664
+|}
+הסדרה <math>x_n</math> היא סדרה A001075 ב-OEIS, והסדרה <math>y_n</math> היא סדרה A001353.
+
+== משולשי ברהמגופטה מוכללים ==
+במשולש ברהמגופטה הצלעות יוצרות [[סדרה חשבונית]] של שלמים עם הפרש 1. '''משולש ברהמגופטה מוכלל''' הוא משולש הרוני שבו הצלעות יוצרות סדרה חשבונית כלשהי של שלמים חיוביים. ממשולש ברהמגופטה <math>t-1,t,t+1</math> מקבלים לכל <math>k</math> חיובי משולש מוכלל <math>k(t-1),kt,k(t+1)</math>, אבל יש משולשים מוכללים שאינם מתקבלים כך. משולש מוכלל נקרא '''פרימיטיבי''' אם לצלעותיו אין גורם משותף פרט ל-1.{{הערה|name=Mac|1=<span dir="ltr">J. A. MacDougall, Heron triangles with sides in arithmetic progression, Journal of Recreational Mathematics 31 (2003), 189–196.</span>|כיווון=שמאל}}
+
+נסמן את הצלעות <math>t-d,\ t,\ t+d</math>, כאשר <math>1\le d</math> ו-<math>2d\lt t</math> (כדי שיתקיים אי-שוויון המשולש). לפי נוסחת הרון,
+:<math>A = \frac{t}{4}\sqrt{3(t^2-4d^2)}.</math>
+{{הערה|1=בערך האנגלי הגורם שלפני השורש נכתב <math>b/4</math>, כש-<math>b</math> אינו מוגדר; צריך להיות <math>t/4</math>. כמו כן נכתב שם התנאי <math>d\le t</math>, אבל כדי שיהיה משולש לא מנוון צריך <math>(t-d)+t\gt t+d</math>, כלומר <math>t\gt2d</math>.}}
+שוב <math>t</math> חייב להיות זוגי, <math>t=2x</math>, ואז <math>A=x\sqrt{3(x^2-d^2)}</math>. לכן <math>x^2-d^2=3y^2</math>, וצריך לפתור את המשוואה הדיופנטית ההומוגנית
+:<math>x^2-3y^2=d^2 .</math>
+כל הפתרונות הפרימיטיביים שלה נתונים על ידי{{הערה|name=Mac}}
+:<math>d = \frac{|m^2 - 3n^2|}{g},\qquad x = \frac{m^2 + 3n^2}{g},\qquad y = \frac{2mn}{g},</math>
+כאשר <math>m,n</math> שלמים חיוביים זרים ו-<math>g=\gcd\left(m^2-3n^2,\ 2mn,\ m^2+3n^2\right)</math>.
+
+עבור <math>m=n=1</math> מתקבל משולש ברהמגופטה <math>(3,4,5)</math>, ועבור <math>m=2,n=1</math> מתקבל <math>(13,14,15)</math>. אבל עבור <math>m=1,n=2</math> מתקבל המשולש המוכלל <math>(15,26,37)</math>, שאינו כפולה של משולש ברהמגופטה. בדקנו בחישוב שהנוסחה נותנת בדיוק את 56 המשולשים המוכללים הפרימיטיביים עם <math>t\lt400</math>.
+
+== קוד ==
+התוכנית מוצאת את משולשי ברהמגופטה בחיפוש ישיר בעזרת נוסחת הרון, משווה אותם לפתרונות משוואת פל, ובודקת את הנוסחה למשולשים המוכללים הפרימיטיביים.
+<div dir="ltr"><pre>
+from math import isqrt, gcd
+
+def area(a, b, c):
+    """area if it is an integer, else None (Heron: 16A^2 = product)"""
+    v = (a + b + c) * (-a + b + c) * (a - b + c) * (a + b - c)
+    r = isqrt(v)
+    return r // 4 if r * r == v and r % 4 == 0 else None
+
+found = [(t - 1, t, t + 1, area(t - 1, t, t + 1)) for t in range(3, 40000) if area(t - 1, t, t + 1)]
+print("search:", found)
+
+x, y = [2], [1]
+for _ in range(7):
+    x, y = x + [2 * x[-1] + 3 * y[-1]], y + [x[-1] + 2 * y[-1]]
+print("Pell x:", x)
+print("Pell y:", y)
+print("same triangles, area = 3xy:", found == [(2 * a - 1, 2 * a, 2 * a + 1, 3 * a * b) for a, b in zip(x, y)])
+print("x_n+1 = 4x_n - x_n-1:", all(x[i + 1] == 4 * x[i] - x[i - 1] for i in range(1, 7)))
+
+T = 400
+gen = {(t - d, t, t + d) for t in range(2, T) for d in range(1, (t + 1) // 2)
+       if gcd(t, d) == 1 and area(t - d, t, t + d)}
+par = set()
+for m in range(1, 60):
+    for n in range(1, 60):
+        if gcd(m, n) == 1:
+            g = gcd(gcd(abs(m * m - 3 * n * n), 2 * m * n), m * m + 3 * n * n)
+            d, X = abs(m * m - 3 * n * n) // g, (m * m + 3 * n * n) // g
+            if 2 * X < T:
+                par.add((2 * X - d, 2 * X, 2 * X + d))
+print(len(gen), "primitive generalized triangles with t <", T, "; formula agrees:", gen == par)
+print("first ones:", sorted(gen, key=lambda s: s[1])[:8])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+search: [(3, 4, 5, 6), (13, 14, 15, 84), (51, 52, 53, 1170), (193, 194, 195, 16296), (723, 724, 725, 226974), (2701, 2702, 2703, 3161340), (10083, 10084, 10085, 44031786), (37633, 37634, 37635, 613283664)]
+Pell x: [2, 7, 26, 97, 362, 1351, 5042, 18817]
+Pell y: [1, 4, 15, 56, 209, 780, 2911, 10864]
+same triangles, area = 3xy: True
+x_n+1 = 4x_n - x_n-1: True
+56 primitive generalized triangles with t < 400 ; formula agrees: True
+first ones: [(3, 4, 5), (13, 14, 15), (15, 26, 37), (15, 28, 41), (17, 28, 39), (25, 38, 51), (51, 52, 53), (29, 52, 75)]
+</pre></div>
+
+== ראו גם ==
+* [[הבעיה של ברהמגופטה]]
+* [[משוואת פל]]
+* [[נוסחת הרון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
