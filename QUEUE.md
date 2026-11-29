@@ -467,7 +467,7 @@ Additive number theory:
 - [ ] Brjuno number
 - [ ] Büchi's problem
 - [ ] Cabtaxi number
-- [ ] Change-making problem
+- [x] Change-making problem
 - [ ] Character group
 - [x] Cobham's theorem
 - [ ] Contou-Carrère symbol
