@@ -509,7 +509,7 @@ Additive number theory:
 - [x] Hundred Fowls Problem
 - [x] Hurwitz class number
 - [x] Hyperharmonic number
-- [ ] Ideal number
+- [x] Ideal number
 - [ ] Indeterminate system
 - [x] Integer square root
 - [x] Integer-valued polynomial
