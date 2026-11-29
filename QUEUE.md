@@ -826,7 +826,7 @@ Additive number theory:
 - [ ] No-three-in-line problem
 - [ ] Poisson summation formula
 - [ ] Congruence of squares
-- [ ] Fermat primality test
+- [x] Fermat primality test
 - [ ] Kochanski multiplication
 - [ ] Modulo
 - [ ] Pisano period
