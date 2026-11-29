@@ -526,7 +526,7 @@ Additive number theory:
 - [x] Mirimanoff's congruence
 - [x] Multipartition
 - [x] Multiplicative digital root
-- [ ] Multiplicative independence
+- [x] Multiplicative independence
 - [x] Multiplicative partition
 - [x] Niven's constant
 - [x] Non-integer base of numeration

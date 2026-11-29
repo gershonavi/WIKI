@@ -1,0 +1,60 @@
+ב[[תורת המספרים]], שני [[מספר שלם|מספרים שלמים]] חיוביים <math>a</math> ו-<math>b</math> נקראים '''בלתי תלויים כפלית''' (באנגלית: '''multiplicatively independent''') אם החזקה השלמה המשותפת היחידה שלהם היא 1. כלומר, עבור שלמים <math>n</math> ו-<math>m</math>, השוויון <math>a^n=b^m</math> גורר <math>n=m=0</math>.{{הערה|1=<span dir="ltr">A. Bès, A survey of Arithmetical Definability.</span>|כיווון=שמאל}} שני שלמים שאינם בלתי תלויים כפלית נקראים '''תלויים כפלית'''.
+
+למשל, 36 ו-216 תלויים כפלית, כי <math>36^3=(6^2)^3=(6^3)^2=216^2</math>, ואילו 2 ו-3 בלתי תלויים כפלית (חזקה של 2 זוגית וחזקה חיובית של 3 אי-זוגית).
+
+== תכונות ==
+אפשר לאפיין אי-תלות כפלית בכמה דרכים.
+* <math>a</math> ו-<math>b</math> בלתי תלויים כפלית אם ורק אם <math>\log a/\log b</math> הוא [[מספר אי-רציונלי]]. התכונה אינה תלויה בבסיס הלוגריתם. אכן, <math>a^n=b^m</math> עם <math>n\ne 0</math> שקול ל-<math>\tfrac{\log a}{\log b}=\tfrac mn</math>. כך, למשל, <math>\log 3/\log 2=\log_2 3</math> אי-רציונלי.
+* יהיו <math>a = p_1^{\alpha_1}p_2^{\alpha_2} \cdots p_k^{\alpha_k}</math> ו-<math>b = q_1^{\beta_1}q_2^{\beta_2} \cdots q_l^{\beta_l}</math> הפירוקים הקנוניים של <math>a</math> ו-<math>b</math> לגורמים ראשוניים (ראו [[המשפט היסודי של האריתמטיקה]]). אז <math>a</math> ו-<math>b</math> תלויים כפלית אם ורק אם <math>k=l</math>, <math>p_i=q_i</math> לכל <math>i</math>, ו-<math>\tfrac{\alpha_i}{\beta_i}=\tfrac{\alpha_j}{\beta_j}</math> לכל <math>i,j</math>. במילים אחרות, שני המספרים הם חזקות של אותו מספר: <math>a=c^r</math> ו-<math>b=c^s</math>. למשל, <math>36=6^2</math> ו-<math>216=6^3</math>.
+
+== שימושים ==
+* האריתמטיקה של ביכי בבסיס <math>a</math> ובבסיס <math>b</math> מגדירות את אותן קבוצות אם ורק אם <math>a</math> ו-<math>b</math> תלויים כפלית. זה קשור ל[[משפט קובהם]], שלפיו קבוצה של מספרים טבעיים שניתנת לזיהוי על ידי [[אוטומט סופי]] גם בבסיס <math>a</math> וגם בבסיס <math>b</math> בלתי תלוי כפלית, היא בהכרח מחזורית מנקודה מסוימת (איחוד של קבוצה סופית ומספר סופי של סדרות חשבוניות).{{הערה|1=<span dir="ltr">V. Bruyère, G. Hansel, C. Michaux, R. Villemaire, Logic and p-recognizable sets of integers, Bull. Belg. Math. Soc. 1 (1994), 191–238.</span>|כיווון=שמאל}}
+* יהיו <math>a</math> ו-<math>b</math> תלויים כפלית, כלומר יש <math>n,m\ge 1</math> כך ש-<math>a^n=b^m</math>. אז השלמים <math>c</math> שאורך הפיתוח שלהם ב[[בסיס (אריתמטיקה)|בסיס]] <math>a</math> הוא לכל היותר <math>n</math> הם בדיוק השלמים שאורך הפיתוח שלהם בבסיס <math>b</math> הוא לכל היותר <math>m</math> (אלה המספרים הקטנים מ-<math>a^n=b^m</math>).{{הערה|1=בערך האנגלי התפקידים של <math>n</math> ו-<math>m</math> הפוכים כאן ("לכל היותר <math>m</math> ספרות בבסיס <math>a</math>, לכל היותר <math>n</math> ספרות בבסיס <math>b</math>"). אבל אורך לכל היותר <math>m</math> בבסיס <math>a</math> פירושו <math>c\lt a^m</math>, וזה שווה ל-<math>b^n</math> רק אם <math>a^m=b^n</math>, ולא בהנחה <math>a^n=b^m</math>. למשל עבור <math>a=4</math>, <math>b=8</math>, <math>4^3=8^2</math>: המספרים בני לכל היותר 3 ספרות בבסיס 4 הם בדיוק אלה בני לכל היותר 2 ספרות בבסיס 8 (כולם קטנים מ-64).}} מכאן שאפשר לחשב את הפיתוח בבסיס <math>b</math> של מספר מתוך הפיתוח שלו בבסיס <math>a</math>, על ידי המרה של כל רצף של <math>n</math> ספרות עוקבות בבסיס <math>a</math> לרצף של <math>m</math> ספרות בבסיס <math>b</math>. המקרה המוכר הוא המעבר בין בסיס 2 לבסיס 16: כל 4 ספרות בינאריות הן ספרה הקסדצימלית אחת.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מכריעה תלות כפלית לפי הפירוק לגורמים, ומדגימה המרה בבלוקים בין בסיס 4 לבסיס 8.
+<div dir="ltr"><pre>
+from fractions import Fraction
+from sympy import factorint
+
+def dependent(a, b):
+    fa, fb = factorint(a), factorint(b)
+    if set(fa) != set(fb):
+        return False
+    return len({Fraction(fa[p], fb[p]) for p in fa}) == 1
+
+print(dependent(36, 216), dependent(2, 3), dependent(12, 18), dependent(8, 32))
+print(36 ** 3 == 216 ** 2, 8 ** 5 == 32 ** 3)
+
+def digits(x, b):
+    out = []
+    while x:
+        x, d = divmod(x, b)
+        out.append(d)
+    return out[::-1] or [0]
+
+# 4^3 = 8^2: blocks of 3 base-4 digits <-> blocks of 2 base-8 digits
+x = 987654321
+d4 = digits(x, 4)
+d4 = [0] * (-len(d4) % 3) + d4
+blocks = [d4[i:i + 3] for i in range(0, len(d4), 3)]
+d8 = []
+for blk in blocks:
+    v = blk[0] * 16 + blk[1] * 4 + blk[2]
+    d8 += [v // 8, v % 8]
+print(d8 == [0] * (len(d8) - len(digits(x, 8))) + digits(x, 8))
+print(all((len(digits(c, 4)) <= 3) == (len(digits(c, 8)) <= 2) for c in range(1, 1000)))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+True False False True
+True True
+True
+True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]
+[[קטגוריה:פונקציות אריתמטיות]]
