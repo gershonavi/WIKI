@@ -749,7 +749,7 @@ Additive number theory:
 - [ ] Equidigital number
 - [ ] Ergodic sequence
 - [ ] Evil number
-- [ ] Factorial prime
+- [x] Factorial prime
 - [ ] Factoriangular number
 - [ ] Fermi–Dirac prime
 - [ ] Figurate number

@@ -414,7 +414,7 @@
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
 * [פקטוריון](pages/%D7%A4%D7%A7%D7%98%D7%95%D7%A8%D7%99%D7%95%D7%9F.md) – Factorion
 * [ראשוני בית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%99%D7%AA.md) – Home prime
-* [ראשוני עצרת](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A2%D7%A6%D7%A8%D7%AA.md)
+* [ראשוני עצרת](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A2%D7%A6%D7%A8%D7%AA.md) – Factorial prime
 * [ראשוני פרימוריאלי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%99%D7%9E%D7%95%D7%A8%D7%99%D7%90%D7%9C%D7%99.md) – Primorial prime
 * [שורש ספרתי כפלי](pages/%D7%A9%D7%95%D7%A8%D7%A9%20%D7%A1%D7%A4%D7%A8%D7%AA%D7%99%20%D7%9B%D7%A4%D7%9C%D7%99.md) – Multiplicative digital root
 * [שיטה בינארית מוטה](pages/%D7%A9%D7%99%D7%98%D7%94%20%D7%91%D7%99%D7%A0%D7%90%D7%A8%D7%99%D7%AA%20%D7%9E%D7%95%D7%98%D7%94.md) – Skew binary number system
