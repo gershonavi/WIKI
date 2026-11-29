@@ -748,7 +748,7 @@ Additive number theory:
 - [ ] Doubly triangular number
 - [ ] Equidigital number
 - [ ] Ergodic sequence
-- [ ] Evil number
+- [x] Evil number
 - [x] Factorial prime
 - [ ] Factoriangular number
 - [ ] Fermi–Dirac prime

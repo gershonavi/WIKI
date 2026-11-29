@@ -1,0 +1,52 @@
+ב[[תורת המספרים]], '''מספר מתועב''' (באנגלית: '''odious number''') הוא שלם חיובי שבהצגה ה[[בסיס בינארי|בינארית]] שלו יש מספר אי-זוגי של אחדות. שלמים אי-שליליים שאינם מתועבים נקראים [[מספר מרושע|מספרים מרושעים]]. במדעי המחשב אומרים על מספר מתועב שיש לו זוגיות אי-זוגית (odd parity).
+
+== דוגמאות ==
+המספרים המתועבים הראשונים הם{{הערה|1=<span dir="ltr">OEIS A000069, Odious numbers: numbers with an odd number of 1's in their binary expansion.</span>|כיווון=שמאל}}
+:1, 2, 4, 7, 8, 11, 13, 14, 16, 19, 21, 22, 25, 26, 28, 31, 32, 35, 37, 38, …
+
+== תכונות ==
+* אם <math>a(n)</math> הוא המספר המתועב ה-<math>n</math> (עם <math>a(0)=1</math>), אז <math>a(a(n))=2a(n)</math> לכל <math>n</math>.{{הערה|1=<span dir="ltr">J.-P. Allouche, B. Cloitre, V. Shevelev, Beyond odious and evil, Aequationes Mathematicae 90 (2016), 341–353.</span>|כיווון=שמאל}} ההסבר: בכל זוג <math>\{2m,2m+1\}</math> יש בדיוק מספר מתועב אחד, ולכן <math>a(m)\in\{2m,2m+1\}</math>; ומכיוון ש-<math>a(n)</math> מתועב, גם <math>2a(n)</math> מתועב (הכפלה ב-2 לא משנה את מספר האחדות), ולכן <math>a(a(n))=2a(n)</math>.
+* לכל שלם חיובי <math>n</math> יש כפולה מתועבת שאינה גדולה מ-<math>n(n+4)</math>. החסם הדוק בדיוק עבור [[מספר מרסן|מספרי מרסן]] עם מעריך זוגי, <math>n=2^{2r}-1</math> (כמו 3, 15, 63, …), ועבורם הכפולה המתועבת הקטנה ביותר היא בדיוק <math>n(n+4)=2^{4r}+2^{2r+1}-3</math>.{{הערה|1=<span dir="ltr">J. F. Morgenbesser, J. Shallit, T. Stoll, Thue–Morse at multiples of an integer, Journal of Number Theory 131 (2011), 1498–1512.</span>|כיווון=שמאל}} למשל, הכפולות של 3 עד 20 הן <math>3,6,9,12,15,18</math>, וכולן מרושעות; הכפולה המתועבת הראשונה של 3 היא <math>21=10101_2</math>.
+
+== סדרות קשורות ==
+המספרים המתועבים הם המקומות שבהם [[הקבוע של פרואה–תואה–מורס|סדרת תואה–מורס]] מקבלת את הערך 1. כל [[חזקה של 2]] היא מספר מתועב, כי יש בה אחד בודד. פרט ל-3, כל [[ראשוני מרסן]] הוא מתועב, כי ההצגה הבינארית של <math>2^p-1</math> היא <math>p</math> אחדות, ו-<math>p</math> ראשוני אי-זוגי.
+
+החלוקה של השלמים האי-שליליים למתועבים ולמרושעים היא החלוקה היחידה לשתי קבוצות עם אותה מולטי-קבוצה של סכומים בזוגות (ראו [[מספר מרושע]]).{{הערה|1=<span dir="ltr">J. Lambek, L. Moser, On some two way classifications of integers, Canadian Mathematical Bulletin 2 (1959), 85–89.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+ones = lambda n: bin(n).count("1")
+a = [n for n in range(1, 200000) if ones(n) % 2 == 1]
+print("odious:", a[:20])
+print("a(a(n)) = 2 a(n) for n < 5000:", all(a[a[n]] == 2 * a[n] for n in range(5000)))
+
+def least_odious_multiple(n):
+    m = n
+    while ones(m) % 2 == 0:
+        m += n
+    return m
+M = 5000
+print("least odious multiple <= n(n+4) for n < 5000:", all(least_odious_multiple(n) <= n * (n + 4) for n in range(1, M)))
+print("n with equality:", [n for n in range(1, M) if least_odious_multiple(n) == n * (n + 4)])
+print("multiples of 3:", [(m, bin(m)[2:]) for m in range(3, 24, 3)])
+print("Mersenne primes 2^p-1 for p < 130 are odious except 3:",
+      all(ones(2 ** p - 1) % 2 == 1 for p in (3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127)), " 3 is", bin(3))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+odious: [1, 2, 4, 7, 8, 11, 13, 14, 16, 19, 21, 22, 25, 26, 28, 31, 32, 35, 37, 38]
+a(a(n)) = 2 a(n) for n < 5000: True
+least odious multiple <= n(n+4) for n < 5000: True
+n with equality: [3, 15, 63, 255, 1023, 4095]
+multiples of 3: [(3, '11'), (6, '110'), (9, '1001'), (12, '1100'), (15, '1111'), (18, '10010'), (21, '10101')]
+Mersenne primes 2^p-1 for p < 130 are odious except 3: True  3 is 0b11
+</pre></div>
+
+== ראו גם ==
+* [[מספר מרושע]]
+* [[הקבוע של פרואה–תואה–מורס|סדרת תואה–מורס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

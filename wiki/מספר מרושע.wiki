@@ -1,0 +1,59 @@
+ב[[תורת המספרים]], '''מספר מרושע''' (באנגלית: '''evil number''') הוא שלם אי-שלילי שבהצגה ה[[בסיס בינארי|בינארית]] שלו יש מספר זוגי של אחדות.{{הערה|name=E|1=<span dir="ltr">OEIS A001969, Evil numbers: numbers with an even number of 1's in their binary expansion.</span>|כיווון=שמאל}} המספרים המרושעים הם המקומות שבהם [[הקבוע של פרואה–תואה–מורס|סדרת תואה–מורס]] מקבלת את הערך 0, ולכן קוראים לקבוצה שלהם גם '''קבוצת תואה–מורס'''.{{הערה|1=<span dir="ltr">É. Charlier, C. Cisternino, A. Massuir, State complexity of the multiples of the Thue–Morse set, EPTCS 305 (2019), 34–49.</span>|כיווון=שמאל}} שלמים אי-שליליים שאינם מרושעים נקראים [[מספר מתועב|מספרים מתועבים]]. השמות הם משחק מילים באנגלית: evil מתחיל כמו even (זוגי), ו-odious מתחיל כמו odd (אי-זוגי).
+
+== דוגמאות ==
+המספרים המרושעים הראשונים הם
+:0, 3, 5, 6, 9, 10, 12, 15, 17, 18, 20, 23, 24, 27, 29, 30, 33, 34, 36, 39, …
+למשל, <math>5=101_2</math> ו-<math>6=110_2</math> מרושעים, ואילו <math>7=111_2</math> אינו.
+
+בכל זוג <math>\{2m,2m+1\}</math> יש בדיוק מספר מרושע אחד, כי שני המספרים נבדלים רק בספרה האחרונה. לכן המספר המרושע ה-<math>m</math> (החל מ-0) הוא <math>2m</math> או <math>2m+1</math>, לפי הזוגיות של מספר האחדות ב-<math>m</math>.
+
+== סכומים שווים ==
+החלוקה של השלמים האי-שליליים למרושעים ולמתועבים היא החלוקה היחידה של השלמים האי-שליליים לשתי קבוצות שבהן ה[[מולטי קבוצה|מולטי-קבוצות]] של הסכומים בזוגות שוות: לכל <math>n</math>, מספר הדרכים לכתוב <math>n=a+b</math> עם <math>a\lt b</math> מרושעים שווה למספר הדרכים לכתוב אותו עם <math>a\lt b</math> מתועבים.{{הערה|1=<span dir="ltr">J. Lambek, L. Moser, On some two way classifications of integers, Canadian Mathematical Bulletin 2 (1959), 85–89.</span>|כיווון=שמאל}}
+
+כפי שהראה המתמטיקאי הצרפתי אז'ן פרואה במאה ה-19, החלוקה של המספרים מ-0 עד <math>2^k-1</math> למרושעים ולמתועבים נותנת פתרון ל[[בעיית פרוהה–טארי–אסקוט]]: לשתי הקבוצות יש סכומים שווים של חזקות מסדר <math>j</math> לכל <math>j=0,1,\dots,k-1</math>.{{הערה|1=<span dir="ltr">E. M. Wright, Prouhet's 1851 solution of the Tarry–Escott problem of 1910, American Mathematical Monthly 66 (1959), 199–201.</span>|כיווון=שמאל}}{{הערה|1=בערך האנגלי נכתב שהסכומים שווים "עד החזקה ה-<math>k</math>". בדקנו בחישוב שהם שווים עד החזקה ה-<math>(k-1)</math> בלבד: למשל עבור <math>k=2</math>, הקבוצות <math>\{0,3\}</math> ו-<math>\{1,2\}</math> שוות בסכום (3) אבל לא בסכום הריבועים (9 לעומת 5).}} למשל, עבור <math>k=3</math>:
+:<math>0+3+5+6=1+2+4+7=14,\qquad 0^2+3^2+5^2+6^2=1^2+2^2+4^2+7^2=70 .</math>
+
+== במדעי המחשב ==
+במדעי המחשב, אומרים על מספר מרושע שיש לו [[ביט זוגיות|זוגיות]] זוגית (even parity).
+
+== קוד ==
+<div dir="ltr"><pre>
+from collections import Counter
+
+ones = lambda n: bin(n).count("1")
+evil = [n for n in range(2000) if ones(n) % 2 == 0]
+odious = [n for n in range(2000) if ones(n) % 2 == 1]
+print("evil:", evil[:20])
+
+N = 2000
+rE = Counter(a + b for i, a in enumerate(evil) for b in evil[i + 1:] if a + b < N)
+rO = Counter(a + b for i, a in enumerate(odious) for b in odious[i + 1:] if a + b < N)
+print("same number of pair sums a<b for every n < 2000:", all(rE[n] == rO[n] for n in range(N)))
+
+for k in range(1, 7):
+    e = [n for n in range(2 ** k) if ones(n) % 2 == 0]
+    o = [n for n in range(2 ** k) if ones(n) % 2 == 1]
+    same = [j for j in range(k + 2) if sum(x ** j for x in e) == sum(x ** j for x in o)]
+    print(f"k = {k}: equal power sums for exponents {same}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+evil: [0, 3, 5, 6, 9, 10, 12, 15, 17, 18, 20, 23, 24, 27, 29, 30, 33, 34, 36, 39]
+same number of pair sums a<b for every n < 2000: True
+k = 1: equal power sums for exponents [0]
+k = 2: equal power sums for exponents [0, 1]
+k = 3: equal power sums for exponents [0, 1, 2]
+k = 4: equal power sums for exponents [0, 1, 2, 3]
+k = 5: equal power sums for exponents [0, 1, 2, 3, 4]
+k = 6: equal power sums for exponents [0, 1, 2, 3, 4, 5]
+</pre></div>
+
+== ראו גם ==
+* [[מספר מתועב]]
+* [[הקבוע של פרואה–תואה–מורס|סדרת תואה–מורס]]
+* [[בעיית פרוהה–טארי–אסקוט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
