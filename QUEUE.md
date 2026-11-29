@@ -464,7 +464,7 @@ Additive number theory:
 - [ ] Bost–Connes system
 - [ ] Brandt matrix
 - [x] Brewer sum
-- [ ] Brjuno number
+- [x] Brjuno number
 - [ ] Büchi's problem
 - [x] Cabtaxi number
 - [x] Change-making problem
