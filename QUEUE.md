@@ -778,7 +778,7 @@ Additive number theory:
 - [x] Löschian number
 - [x] Lucky numbers of Euler
 - [ ] Magic constant
-- [ ] Nonhypotenuse number
+- [x] Nonhypotenuse number
 - [x] Odious number
 - [x] Perrin number
 - [ ] Pi prime
