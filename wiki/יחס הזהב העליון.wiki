@@ -1,0 +1,105 @@
+ב[[מתמטיקה]], '''יחס הזהב העליון''' (באנגלית: '''supergolden ratio''') הוא היחס הגאומטרי שערכו המדויק הוא הפתרון הממשי היחיד של המשוואה
+:<math>x^3=x^2+1.</math>
+הוא מסומן בדרך כלל <math>\psi</math>, וערכו קרוב ל-<math>85/58</math>:{{הערה|name=wp|1=<span dir="ltr">Supergolden ratio, English Wikipedia.</span>|כיווון=שמאל}}
+:<math>\psi=1.46557123187676802665\ldots</math>
+(סדרה A092526 ב-OEIS; בדקנו בחישוב). השם בא מאנלוגיה ל[[יחס הזהב]] <math>\varphi</math>, הפתרון החיובי של <math>x^2=x+1</math>.
+
+== הגדרה וצורות סגורות ==
+שלושה גדלים <math>a\gt b\gt c\gt0</math> נמצאים ביחס הזהב העליון אם
+:<math>\frac{a}{b}=\frac{b}{c}=\frac{a+c}{a}=\psi.</math>
+הצבה של <math>a=\psi b</math> ו-<math>b=\psi c</math> נותנת <math>\psi^3=\psi^2+1</math>.
+
+לפי נוסחת קרדנו, יחס הזהב העליון הוא{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Supergolden Ratio, MathWorld.</span>|כיווון=שמאל}}
+:<math>\psi=\frac13\left(1+\sqrt[3]{\frac{29-3\sqrt{93}}2}+\sqrt[3]{\frac{29+3\sqrt{93}}2}\right)=\frac23\cos\left(\frac13\arccos\frac{29}2\right)+\frac13,</math>
+כאשר בצורה הטריגונומטרית ה-<math>\arccos</math> של מספר גדול מ-1 מובן כמספר מרוכב, ואפשר לכתוב באופן שקול <math>\psi=\tfrac{\sqrt3}2\operatorname{csch}\left(\tfrac13\operatorname{arsinh}\tfrac{3\sqrt3}2\right)</math>. בדקנו בחישוב את שלוש הצורות. <math>\psi</math> הוא גם השורש האי-רציונלי הממשי היחיד של <math>x^4-x^2-x-1=(x+1)(x^3-x^2-1)</math>.
+
+השבר המשולב של <math>\psi</math> הוא
+:<math>[1;2,6,1,3,5,4,22,1,1,4,1,2,84,\dots]</math>
+(לא מחזורי, כי <math>\psi</math> ממעלה 3), והמתכנסים שלו הם <math>1,\ \tfrac32,\ \tfrac{19}{13},\ \tfrac{22}{15},\ \tfrac{85}{58},\ \tfrac{447}{305},\ \tfrac{1873}{1278},\dots</math>{{הערה|name=mw}} (בדקנו בחישוב).
+
+== תכונות ==
+* <math>\psi</math> הוא מספר פיזו – מספר אלגברי ממשי גדול מ-1 שכל הצמודים שלו בערך מוחלט קטנים מ-1 – והוא מספר פיזו הרביעי בגודלו.{{הערה|name=mw}} לשני השורשים המרוכבים של <math>x^3-x^2-1</math> יש ערך מוחלט <math>1/\sqrt\psi\approx0.826</math> (כי מכפלת השורשים היא 1). לכן חזקות של <math>\psi</math> קרובות מאוד למספרים שלמים; למשל <math>\psi^{11}\approx67.0002</math> (בדקנו בחישוב).
+* כמו יחס הזהב, שמקיים <math>\varphi=\varphi^{-1}+1</math>, יחס הזהב העליון מקיים זהויות "תיאור-עצמי", למשל{{הערה|name=wp}}
+::<math>\psi=\psi^{-1}+2\psi^{-3}+\psi^{-5}.</math>
+:ההוכחה: <math>\psi^5(\psi-\psi^{-1}-2\psi^{-3}-\psi^{-5})=\psi^6-\psi^4-2\psi^2-1=(\psi^3-\psi^2-1)(\psi^3+\psi^2+1)=0</math>.
+* מלבן שאורכי צלעותיו ביחס <math>\psi^2:1</math> נקרא '''מלבן זהב עליון'''. בניגוד למלבן הזהב, שמכיל עותק מוקטן אחד של עצמו, מלבן הזהב העליון מכיל שלושה עותקים מוקטנים של עצמו – זו המשמעות הגאומטרית של הזהות שלמעלה.
+
+== סדרת נריאנה ==
+סדרת נריאנה (או "סדרת הפרות של נריאנה", על שם המתמטיקאי ההודי נריאנה פנדיטה מהמאה ה-14) מוגדרת על ידי הנסיגה{{הערה|1=<span dir="ltr">Narayana Pandita (mathematician), English Wikipedia; OEIS A000930.</span>|כיווון=שמאל}}
+:<math>N_n=N_{n-1}+N_{n-3}\quad(n\gt2),\qquad N_0=N_1=N_2=1.</math>
+האיברים הראשונים:
+:1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60, 88, …
+(סדרה A000930 ב-OEIS; בדקנו בחישוב). היחס בין איברים עוקבים שואף ל-<math>\psi</math>. הנסיגה <math>N_n=N_{n-1}+N_{n-k}</math> ממקמת את הסדרה הזו כמקרה <math>k=3</math> במשפחה שבה <math>k=1</math> נותן את [[חזקה של שתיים|חזקות 2]] (יחס 2) ו-<math>k=2</math> את [[סדרת פיבונאצ'י]] (יחס הזהב). המספר <math>N_n</math> סופר את ההרכבים של <math>n</math> לחלקים 1 ו-3 (בדקנו בחישוב).
+
+סדרת נריאנה קשורה לחזקות של המטריצה
+:<math>A=\begin{pmatrix}1&0&1\\1&0&0\\0&1&0\end{pmatrix},</math>
+שהערך העצמי הממשי שלה הוא <math>\psi</math>. העקבות <math>\operatorname{tr}(A^n)=\psi^n+\beta^n+\bar\beta^n</math> הן הסדרה האחות 1, 1, 4, 5, 6, 10, 15, 21, 31, 46, … (בדקנו בחישוב), ששימשה גם ב[[מספרי פרן|מבחן הראשוניות של פרן]] המורחב.
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+import sympy as sp
+from fractions import Fraction
+
+mp.mp.dps = 50
+psi = mp.findroot(lambda x: x ** 3 - x ** 2 - 1, 1.46)
+print("psi =", mp.nstr(psi, 21))
+print("Cardano:", mp.nstr((1 + mp.cbrt((29 - 3 * mp.sqrt(93)) / 2) + mp.cbrt((29 + 3 * mp.sqrt(93)) / 2)) / 3, 21))
+print("csch form:", mp.nstr(mp.sqrt(3) / 2 * mp.csch(mp.asinh(3 * mp.sqrt(3) / 2) / 3), 21))
+
+x, cf = psi, []
+for _ in range(14):
+    a = int(mp.floor(x))
+    cf.append(a)
+    x = 1 / (x - a)
+print("continued fraction:", cf)
+convergents = []
+for k in range(1, 8):
+    v = Fraction(cf[k - 1])
+    for a in reversed(cf[:k - 1]):
+        v = a + 1 / v
+    convergents.append(str(v))
+print("convergents:", convergents)
+
+print("psi - (1/psi + 2/psi^3 + 1/psi^5) =", mp.nstr(psi - (1 / psi + 2 / psi ** 3 + 1 / psi ** 5), 3))
+t = sp.symbols('t')
+print("x^4 - x^2 - x - 1 =", sp.factor(t ** 4 - t ** 2 - t - 1))
+print("|conjugates|:", [round(abs(complex(z)), 6) for z in sp.Poly(t ** 3 - t ** 2 - 1).nroots()])
+print("psi^11 =", mp.nstr(psi ** 11, 10))
+
+N = [1, 1, 1]
+for n in range(3, 30):
+    N.append(N[-1] + N[-3])
+print("Narayana:", N[:14], " ratio N29/N28 =", mp.nstr(mp.mpf(N[29]) / N[28], 10))
+comp = [1]
+for n in range(1, 14):
+    comp.append(comp[n - 1] + (comp[n - 3] if n >= 3 else 0))
+print("compositions into 1s and 3s:", comp)
+A = sp.Matrix([[1, 0, 1], [1, 0, 0], [0, 1, 0]])
+print("traces:", [(A ** n).trace() for n in range(1, 11)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+psi = 1.46557123187676802666
+Cardano: 1.46557123187676802666
+csch form: 1.46557123187676802666
+continued fraction: [1, 2, 6, 1, 3, 5, 4, 22, 1, 1, 4, 1, 2, 84]
+convergents: ['1', '3/2', '19/13', '22/15', '85/58', '447/305', '1873/1278']
+psi - (1/psi + 2/psi^3 + 1/psi^5) = -1.57e-51
+x^4 - x^2 - x - 1 = (t + 1)*(t**3 - t**2 - 1)
+|conjugates|: [1.465571, 0.826031, 0.826031]
+psi^11 = 67.00022277
+Narayana: [1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60, 88]  ratio N29/N28 = 1.465571119
+compositions into 1s and 3s: [1, 1, 1, 2, 3, 4, 6, 9, 13, 19, 28, 41, 60, 88]
+traces: [1, 1, 4, 5, 6, 10, 15, 21, 31, 46]
+</pre></div>
+
+== ראו גם ==
+* [[יחס הזהב]]
+* [[מספרי פרן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:סדרות של מספרים שלמים]]

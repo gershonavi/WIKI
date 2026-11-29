@@ -794,7 +794,7 @@ Additive number theory:
 - [x] Sublime number
 - [x] Super-Poulet number
 - [x] Superfactorial
-- [ ] Supergolden ratio
+- [x] Supergolden ratio
 - [ ] Supersilver ratio
 - [ ] Tribonacci ratio
 - [x] Unusual number
