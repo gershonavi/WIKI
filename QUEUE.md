@@ -713,7 +713,7 @@ Additive number theory:
 - [ ] Lonely runner conjecture
 - [ ] The monkey and the coconuts
 - [ ] Norm form
-- [ ] Optic equation
+- [x] Optic equation
 - [ ] Polynomial Diophantine equation
 - [ ] Siegel identity
 - [ ] Brahmagupta triangle

@@ -1,0 +1,121 @@
+ב[[מתמטיקה]], פעולת ה[[חזקה (מתמטיקה)|חזקה]] אינה [[פעולה קומוטטיבית|קומוטטיבית]] באופן כללי: בדרך כלל <math>x^y\ne y^x</math>. עם זאת, ל'''משוואה''' (באנגלית: '''Equation x<sup>y</sup> = y<sup>x</sup>''')
+:<math>x^y = y^x</math>
+יש אינסוף פתרונות. במספרים הממשיים החיוביים הם מורכבים מהישר <math>x=y</math> ומעקום חלק שחותך את הישר בנקודה <math>(e,e)</math>, כאשר <math>e</math> הוא [[E (קבוע מתמטי)|בסיס הלוגריתם הטבעי]]. הפתרון היחיד בשלמים חיוביים שנמצא על העקום הוא <math>2^4=4^2</math>.{{הערה|name=loczy|1=<span dir="ltr">L. Lóczi, On commutative and associative powers, KöMaL (translation of: Mikor kommutatív, illetve asszociatív a hatványozás?).</span>|כיווון=שמאל}}
+
+== היסטוריה ==
+המשוואה מוזכרת במכתב של [[דניאל ברנולי]] ל[[כריסטיאן גולדבך]] מ-29 ביוני 1728.{{הערה|name=Singmaster|1=<span dir="ltr">D. Singmaster, Sources in recreational mathematics: an annotated bibliography, 8th preliminary edition.</span>|כיווון=שמאל}} במכתב נטען שכאשר <math>x\ne y</math>, הפתרונות היחידים ב[[מספר טבעי|מספרים טבעיים]] הם <math>(2,4)</math> ו-<math>(4,2)</math>, אף שיש אינסוף פתרונות ב[[מספר רציונלי|מספרים רציונליים]], כמו <math>\left(\tfrac{27}{8}, \tfrac{9}{4}\right)</math> ו-<math>\left(\tfrac{9}{4}, \tfrac{27}{8}\right)</math>.{{הערה|name=Sved|1=<span dir="ltr">M. Sved, On the rational solutions of x<sup>y</sup> = y<sup>x</sup>, Mathematics Magazine 63 (1990), 30–33.</span>|כיווון=שמאל}}{{הערה|name=Dickson|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, Vol. II, Washington, 1920, p. 687.</span>|כיווון=שמאל}} יש גם זוגות של [[מספר אלגברי|מספרים אלגבריים]], כמו <math>\sqrt 3</math> ו-<math>3\sqrt 3</math>, או <math>\sqrt[3]4</math> ו-<math>4\sqrt[3]4</math>.
+
+התשובה של גולדבך (31 בינואר 1729) מכילה פתרון כללי של המשוואה, שהתקבל מההצבה <math>y=vx</math>.{{הערה|name=Sved}} פתרון דומה מצא [[לאונרד אוילר]].{{הערה|name=Dickson}}
+
+י. ואן הנגל הראה שאם <math>r,n</math> שלמים חיוביים ו-<math>r\ge3</math>, אז <math>r^{r+n} \gt (r+n)^r</math>.{{הערה|1=<span dir="ltr">J. van Hengel, Beweis des Satzes, dass unter allen reellen positiven ganzen Zahlen nur das Zahlenpaar 4 und 2 für a und b der Gleichung a<sup>b</sup> = b<sup>a</sup> genügt, Pr. Gymn. Emmerich, 1888.</span>|כיווון=שמאל}} לכן, כדי למצוא פתרונות בטבעיים עם <math>x\lt y</math>, מספיק לבדוק את <math>x=1</math> (אין פתרון, כי <math>1^y=1\lt y</math>) ואת <math>x=2</math> (שנותן רק <math>y=4</math>, כי <math>2^y\gt y^2</math> לכל <math>y\ge5</math>).
+
+הבעיה נדונה בפרסומים רבים. ב-1960 היא הופיעה בתחרות פטנם,{{הערה|1=<span dir="ltr">A. M. Gleason, R. E. Greenwood, L. M. Kelly, The William Lowell Putnam Mathematical Competition Problems and Solutions: 1938–1964, MAA, 1980, p. 59 (1960, afternoon session, problem 1).</span>|כיווון=שמאל}} ובעקבות זאת הרחיב אלווין האוסנר את התוצאות ל[[שדה מספרים|שדות מספרים]].{{הערה|1=<span dir="ltr">A. Hausner, Algebraic number fields and the Diophantine equation m<sup>n</sup> = n<sup>m</sup>, American Mathematical Monthly 68 (1961), 856–861.</span>|כיווון=שמאל}}
+
+== פתרונות ממשיים חיוביים ==
+=== הצגה פרמטרית ===
+הדרך הפשוטה ביותר למצוא את הפתרונות הלא-טריוויאליים היא להניח <math>x\ne y</math> ולהציב <math>y=vx</math>. אז
+:<math>(vx)^x = x^{vx} = \left(x^v\right)^x.</math>
+העלאה של שני האגפים בחזקת <math>1/x</math> וחלוקה ב-<math>x</math> נותנות <math>v = x^{v-1}</math>. לכן הפתרונות הלא-טריוויאליים במספרים ממשיים חיוביים נתונים על ידי ההצגה הפרמטרית
+:<math>x = v^{1/(v-1)}, \qquad y = v^{v/(v-1)}, \qquad v\gt0,\ v\ne1.</math>
+קבוצת הפתרונות המלאה היא אפוא
+:<math>\{(x,y) : y=x\} \cup \left\{\left(v^{1/(v-1)},v^{v/(v-1)}\right) : v \gt 0,\ v \neq 1\right\}.</math>
+החלפת <math>v</math> ב-<math>1/v</math> מחליפה בין <math>x</math> ל-<math>y</math>. הבחירה <math>v=2</math> (או <math>v=\tfrac12</math>) נותנת את הפתרון בשלמים <math>4^2=2^4</math>, <math>v=3</math> נותנת <math>\left(\sqrt3,3\sqrt3\right)</math>, ו-<math>v=4</math> נותנת <math>\left(\sqrt[3]4,4\sqrt[3]4\right)</math>.
+
+=== פתרונות רציונליים ===
+הבחירה <math>v=1+\tfrac1n</math> עבור <math>n</math> טבעי נותנת את הפתרונות הרציונליים
+:<math>x=\left(1+\frac1n\right)^n,\qquad y=\left(1+\frac1n\right)^{n+1}.</math>
+עבור <math>n=1</math> מתקבל <math>(2,4)</math>, ועבור <math>n=2</math> מתקבל <math>\left(\tfrac94,\tfrac{27}8\right)</math>. ידוע שאלה כל הפתרונות הרציונליים החיוביים עם <math>x\lt y</math>.{{הערה|name=Sved}}
+
+=== נקודת החיתוך ===
+הפתרונות הטריוויאליים והלא-טריוויאליים נפגשים כאשר <math>v=1</math>. אי אפשר להציב <math>v=1</math> בנוסחאות ישירות, אבל אפשר לקחת [[גבול של פונקציה|גבול]]. נוח להציב <math>v=1+1/n</math> ולשאוף עם <math>n\to\infty</math>:
+:<math>x = \lim_{v\to 1}v^{1/(v-1)} = \lim_{n\to\infty}\left(1+\frac 1n\right)^n = e.</math>
+לכן הישר <math>y=x</math> והעקום הלא-טריוויאלי נחתכים בנקודה <math>x=y=e</math>.
+
+=== נגזרת ותכונה גאומטרית ===
+על הישר <math>y=x</math> הנגזרת היא 1. על העקום אפשר לחשב אותה כ-<math>\tfrac{dy/dv}{dx/dv}</math>, ומתקבל
+:<math>\frac{dy}{dx} = v^2\,\frac{v-1-\ln v}{v-1-v\ln v},\qquad v\gt0,\ v\ne1.</math>
+
+מההצגה הפרמטרית נובעת תכונה גאומטרית של העקום: הוא ה'''איזוקלינה''' שבה פונקציות החזקה <math>y=t^v</math> (כפונקציה של <math>t</math>) הן בעלות שיפוע <math>v^2</math>. אכן, השיפוע של <math>t^v</math> הוא <math>v\,t^{v-1}</math>, והוא שווה ל-<math>v^2</math> בדיוק כאשר <math>t^{v-1}=v</math>, כלומר בנקודה <math>t=v^{1/(v-1)}</math>, שבה <math>t^v=v^{v/(v-1)}</math>. למשל, ל-<math>y=t^8</math> יש שיפוע <math>8^2=64</math> בנקודה <math>\left(\sqrt[7]{8},\ \sqrt[7]{8}^{\,8}\right)</math>, שנמצאת על העקום <math>x^y=y^x</math>.
+
+=== הצגה מפורשת בעזרת פונקציית W של למברט ===
+אפשר לכתוב את הפתרונות הלא-טריוויאליים במפורש בעזרת [[פונקציית W של למברט]], שמוגדרת על ידי <math>W(c)e^{W(c)}=c</math>. נכתוב את המשוואה בצורה <math>ae^a=c</math>:
+:<math>y^x = x^y = e^{y\ln x}\ \Longrightarrow\ y\,e^{-y\frac{\ln x}{x}} = 1\ \Longrightarrow\ \left(-y\frac{\ln x}{x}\right)e^{-y\frac{\ln x}{x}} = -\frac{\ln x}{x}.</math>
+(השוויון השני מתקבל מכפל ב-<math>e^{-y\ln x}</math> והעלאה בחזקת <math>1/x</math>, והשלישי מכפל ב-<math>-\tfrac{\ln x}{x}</math>.) לכן
+:<math>-y\frac{\ln x}{x}=W\left(-\frac{\ln x}{x}\right),\qquad y=\exp\left(-W\left(-\frac{\ln x}{x}\right)\right),</math>
+כאשר בשלב האחרון השתמשנו בזהות <math>W(z)/z=e^{-W(z)}</math>.
+
+לפונקציה <math>W</math> יש שני ענפים ממשיים על הקטע <math>\left[-\tfrac1e,0\right)</math>: הענף הראשי <math>W_0\ge-1</math> והענף <math>W_{-1}\le-1</math>. מתקיים <math>W_0\left(-\tfrac{\ln x}{x}\right)=-\ln x</math> עבור <math>0\lt x\le e</math>, ו-<math>W_{-1}\left(-\tfrac{\ln x}{x}\right)=-\ln x</math> עבור <math>x\ge e</math>. הענפים האלה נותנים את הפתרון הטריוויאלי <math>y=x</math>, ולכן הפתרונות הלא-טריוויאליים הם
+:<math>y = \begin{cases} \exp\left(-W_0\left(-\frac{\ln x}{x}\right)\right), & x \gt e,\\ \exp\left(-W_{-1}\left(-\frac{\ln x}{x}\right)\right), & 1 \lt x \lt e. \end{cases}</math>
+עבור <math>0\lt x\le1</math> מתקיים <math>-\tfrac{\ln x}{x}\ge0</math>, ושם יש רק הענף <math>W_0</math>, שנותן את הפתרון הטריוויאלי.
+
+=== אסימפטוטה ===
+כאשר <math>x \to \infty</math>, לפתרון הלא-טריוויאלי יש [[אסימפטוטה]] אופקית <math>y = 1</math>. פיתוח מדויק יותר הוא
+:<math>y = 1 + \frac{\ln x}{x} + \frac{3}{2} \frac{(\ln x)^2}{x^2} + \cdots.</math>
+הוא נובע מהטור <math>W_0(z)=z-z^2+\tfrac32z^3-\cdots</math>: עם <math>L=\tfrac{\ln x}{x}</math> מתקבל <math>-W_0(-L)=L+L^2+\cdots</math>, ו-<math>e^{L+L^2}=1+L+\tfrac32L^2+\cdots</math>.
+
+== פתרונות ממשיים אחרים ==
+יש גם פתרונות שבהם <math>x</math> או <math>y</math> שליליים. בשלמים, הפתרונות היחידים עם <math>x\ne y</math> ו-<math>|x|,|y|\le30</math> הם <math>(2,4)</math>, <math>(4,2)</math>, <math>(-2,-4)</math> ו-<math>(-4,-2)</math>. אכן, <math>(-2)^{-4}=\tfrac1{16}=(-4)^{-2}</math>. בדקנו זאת בחישוב. כמו כן, הפתרון הטריוויאלי <math>y=x</math> נותן פתרונות עם <math>x\lt0</math> בכל פעם ש-<math>x^x</math> ממשי, למשל <math>x=y=-1</math>.{{הערה|1=בערך האנגלי מובאת כדוגמה הנקודה <math>x=1/\sqrt[3]{-2}</math>, <math>y=-2/\sqrt[3]{-2}</math>, שמתקבלת מההצגה הפרמטרית עם <math>v=-2</math>. אבל כאן <math>x=-2^{-1/3}\lt0</math> ו-<math>y=2^{2/3}</math> אי-רציונלי, ולכן <math>x^y</math> אינו מספר ממשי. ההצגה הפרמטרית אינה תקפה עבור <math>v\lt0</math>, כי בגזירתה העלינו בחזקת <math>1/x</math>.}}
+
+== גרפים דומים ==
+=== המשוואה <math>\sqrt[x]y = \sqrt[y]x</math> ===
+העלאה בחזקת <math>xy</math> מראה שהמשוואה <math>y^{1/x}=x^{1/y}</math> שקולה ל-<math>y^y=x^x</math>. הגרף שלה מורכב מהישר <math>y=x</math> ומעקום שחותך אותו בנקודה <math>\left(\tfrac1e,\tfrac1e\right)</math>, שבה לפונקציה <math>x^x</math> יש מינימום. העקום מסתיים בנקודות <math>(0,1)</math> ו-<math>(1,0)</math>, ואינו ממשיך לאינסוף. אפשר לכתוב אותו במפורש:
+:<math>y=e^{W_0(x\ln x)}</math> עבור <math>0\lt x\lt \tfrac1e</math>,
+:<math>y=e^{W_{-1}(x\ln x)}</math> עבור <math>\tfrac1e\lt x\lt 1</math>.
+העקום הזה הוא האיזוקלינה שבה לפונקציות החזקה <math>t^v</math> יש שיפוע 1: השיפוע <math>v\,t^{v-1}</math> שווה ל-1 בנקודה <math>t=v^{-1/(v-1)}</math>, וזו הנקודה <math>\left(\tfrac1X,\tfrac1Y\right)</math> כאשר <math>(X,Y)</math> נקודה על העקום <math>X^Y=Y^X</math>. באופן דומה, המשוואה <math>\sqrt[y]{y}=\sqrt[x]{x}</math> שקולה ל-<math>x^y = y^x</math>.
+
+=== המשוואה <math>\log_x y = \log_y x</math> ===
+המשוואה שקולה ל-<math>(\ln y)^2=(\ln x)^2</math>, כלומר ל-<math>y=x</math> או <math>y=1/x</math>. הישר והעקום נחתכים ב-<math>(1,1)</math>, והעקום שואף ל-0 (ולא ל-1).
+
+== קוד ==
+התוכנית מחשבת את העקום בעזרת פונקציית W ובעזרת ההצגה הפרמטרית, בודקת את נוסחת הנגזרת ואת הפיתוח האסימפטוטי, את אי-השוויון של ואן הנגל, ומוצאת את כל הפתרונות השלמים בתחום קטן.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from mpmath import mp, mpf, lambertw, log, exp, e, diff
+
+mp.dps = 30
+print("Lambert W form:")
+for x in (mpf("1.5"), mpf(2), mpf(4), mpf(10), mpf(100)):
+    branch = 0 if x > e else -1
+    y = exp(-lambertw(-log(x) / x, branch)).real
+    L = log(x) / x
+    print(f"  x={mp.nstr(x, 4):5} y={mp.nstr(y, 12):15} x^y-y^x={mp.nstr(x ** y - y ** x, 2):9}",
+          "asymptotic:", mp.nstr(1 + L + 1.5 * L ** 2, 8) if x > 5 else "")
+
+X = lambda v: v ** (1 / (v - 1))
+Y = lambda v: v ** (v / (v - 1))
+for v in (mpf(2), mpf(3), mpf("0.3")):
+    print("v =", v, " dy/dx numeric:", mp.nstr(diff(Y, v) / diff(X, v), 10),
+          " formula:", mp.nstr(v ** 2 * (v - 1 - log(v)) / (v - 1 - v * log(v)), 10))
+print("near v=1:", mp.nstr(X(1 + mpf(10) ** -12), 8), " e =", mp.nstr(e, 8))
+
+print("rational solutions:", [(str(F(n + 1, n) ** n), str(F(n + 1, n) ** (n + 1))) for n in range(1, 5)])
+print("van Hengel r^(r+n) > (r+n)^r for 3<=r<60, 1<=n<200:",
+      all(r ** (r + n) > (r + n) ** r for r in range(3, 60) for n in range(1, 200)))
+print("integer solutions x!=y, |x|,|y|<=30:",
+      [(x, y) for x in range(-30, 31) for y in range(-30, 31) if x and y and x != y and F(x) ** y == F(y) ** x])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+Lambert W form:
+  x=1.5   y=7.40876468697   x^y-y^x=3.2e-30   asymptotic: 
+  x=2.0   y=4.0             x^y-y^x=0.0       asymptotic: 
+  x=4.0   y=2.0             x^y-y^x=0.0       asymptotic: 
+  x=10.0  y=1.37128857424   x^y-y^x=0.0       asymptotic: 1.309787
+  x=100.0 y=1.04951918981   x^y-y^x=-9.6e-28  asymptotic: 1.0492328
+v = 2.0  dy/dx numeric: -3.177398899  formula: -3.177398899
+v = 3.0  dy/dx numeric: -6.260424915  formula: -6.260424915
+v = 0.3  dy/dx numeric: -0.1338738493  formula: -0.1338738493
+near v=1: 2.7182818  e = 2.7182818
+rational solutions: [('2', '4'), ('9/4', '27/8'), ('64/27', '256/81'), ('625/256', '3125/1024')]
+van Hengel r^(r+n) > (r+n)^r for 3<=r<60, 1<=n<200: True
+integer solutions x!=y, |x|,|y|<=30: [(-4, -2), (-2, -4), (2, 4), (4, 2)]
+</pre></div>
+
+== ראו גם ==
+* [[משוואה דיופנטית]]
+* [[המשוואה האופטית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]

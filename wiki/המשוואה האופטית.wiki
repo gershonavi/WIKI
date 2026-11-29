@@ -1,0 +1,123 @@
+ב[[תורת המספרים]], '''המשוואה האופטית''' (באנגלית: '''optic equation''') היא המשוואה שדורשת שסכום ההופכיים של שני [[מספר שלם|שלמים]] חיוביים <math>a</math> ו-<math>b</math> יהיה שווה להופכי של שלם חיובי שלישי <math>c</math>:{{הערה|name=Dickson|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, Volume II: Diophantine Analysis, Chelsea, 1952, pp. 688–691.</span>|כיווון=שמאל}}
+:<math>\frac{1}{a}+\frac{1}{b}=\frac{1}{c}.</math>
+כפל שני האגפים ב-<math>abc</math> מראה שהמשוואה שקולה ל[[משוואה דיופנטית]] פולינומית, <math>bc+ac=ab</math>. השם בא מנוסחת העדשה הדקה באופטיקה (ראו בהמשך).
+
+== הפתרון ==
+כל הפתרונות בשלמים חיוביים נתונים על ידי פרמטרים שלמים חיוביים <math>m,n,k</math>:{{הערה|name=Dickson}}
+:<math>a = km(m+n),\qquad b = kn(m+n),\qquad c = kmn,</math>
+כאשר <math>m,n</math> [[מספרים זרים|זרים]].
+
+'''הוכחה.''' הצבה בודקת שאלה פתרונות: <math>\tfrac{1}{km(m+n)}+\tfrac{1}{kn(m+n)}=\tfrac{n+m}{kmn(m+n)}=\tfrac1{kmn}</math>. בכיוון ההפוך, המשוואה שקולה ל-
+:<math>(a-c)(b-c)=c^2,</math>
+ו-<math>a,b\gt c</math>. נסמן <math>k=\gcd(a,b,c)</math> ונחלק בו, כך שנניח <math>\gcd(a,b,c)=1</math>. נכתוב <math>d=\gcd(a-c,\,b-c)</math>, <math>a-c=dm^2</math>, <math>b-c=dn^2</math>. ממכפלתם שווה לריבוע <math>c^2</math> ו-<math>\gcd(m^2,n^2)=1</math> נובע ש-<math>c=dmn</math>. אז <math>d</math> מחלק את <math>a</math>, את <math>b</math> ואת <math>c</math>, ולכן <math>d=1</math>, ומתקבל <math>a=m(m+n)</math>, <math>b=n(m+n)</math>, <math>c=mn</math>.
+
+למשל, <math>m=1,n=2</math> נותנים <math>\tfrac13+\tfrac16=\tfrac12</math>, ו-<math>m=2,n=3</math> נותנים <math>\tfrac1{10}+\tfrac1{15}=\tfrac16</math>. בדקנו בחישוב שהנוסחה נותנת בדיוק את 391 הפתרונות עם <math>a,b\lt 200</math>.
+
+מספר הפתרונות הסדורים <math>(a,b)</math> עבור <math>c</math> נתון שווה למספר המחלקים של <math>c^2</math>, כי כל מחלק <math>t</math> של <math>c^2</math> נותן <math>a=c+t</math>, <math>b=c+c^2/t</math>.
+
+== הופעות בגאומטריה ==
+המשוואה האופטית, כשלא דורשים פתרונות שלמים, מופיעה בהקשרים גאומטריים רבים.
+
+* '''מרובע דו-מרכזי:''' במרובע שיש לו גם [[מעגל חוסם]] וגם [[מעגל חסום]], הרדיוס של המעגל החסום <math>r</math>, הרדיוס של המעגל החוסם <math>R</math> והמרחק <math>x</math> בין מרכזיהם מקיימים, לפי משפט פוס,
+:<math>\frac{1}{(R-x)^2}+\frac{1}{(R+x)^2}=\frac{1}{r^2}.</math>
+:המרחקים של מרכז המעגל החסום <math>I</math> מהקודקודים <math>A,B,C,D</math> מקיימים
+:<math>\frac{1}{IA^2}+\frac{1}{IC^2}=\frac{1}{IB^2}+\frac{1}{ID^2}=\frac{1}{r^2}.</math>
+* '''בעיית הסולמות המצטלבים:'''{{הערה|1=<span dir="ltr">M. Gardner, Mathematical Circus, Knopf, 1979, pp. 62–64.</span>|כיווון=שמאל}} שני סולמות נשענים כל אחד על בסיס קיר אחד ועל הקיר שממול, בגבהים <math>A</math> ו-<math>B</math>, ונחתכים בגובה <math>h</math>. אז <math>\tfrac{1}{h}=\tfrac{1}{A}+\tfrac{1}{B}</math>, בלי תלות במרחק בין הקירות. הנוסחה נשארת נכונה גם כשהקירות משופעים, אם מודדים את שלושת הגבהים במקביל לקירות.
+* '''[[משולש שווה-צלעות]]:''' תהי <math>P</math> נקודה על הקשת הקטנה <math>AB</math> של המעגל החוסם משולש שווה-צלעות <math>ABC</math>. נסמן <math>a=PA</math>, <math>b=PB</math>, ו-<math>c</math> את המרחק מ-<math>P</math> לצלע <math>AB</math> לאורך הישר <math>PC</math>. אז <math>\tfrac{1}{a}+\tfrac{1}{b}=\tfrac{1}{c}</math>.{{הערה|1=<span dir="ltr">A. S. Posamentier, C. T. Salkind, Challenging Problems in Geometry, Dover, 1996, p. 172.</span>|כיווון=שמאל}}
+* '''[[טרפז]]:''' דרך נקודת החיתוך של האלכסונים מעבירים קטע מקביל לבסיסים שקצותיו על השוקיים. אם <math>a</math> ו-<math>b</math> הם אורכי הבסיסים ו-<math>c</math> חצי מאורך הקטע, אז <math>\tfrac1a+\tfrac1b=\tfrac1c</math>. כלומר, אורך הקטע הוא ה[[ממוצע הרמוני|ממוצע ההרמוני]] של הבסיסים.
+* '''משפט פיתגורס ההפוך:''' ב[[משולש ישר-זווית]], סכום ההופכיים של ריבועי הניצבים שווה להופכי של ריבוע ה[[גובה (גאומטריה)|גובה]] ליתר: <math>\tfrac{1}{a^2}+\tfrac{1}{b^2}=\tfrac{1}{h^2}</math>. זה נכון בין שהמספרים שלמים ובין שלא, ויש נוסחה שנותנת את כל המקרים השלמים.{{הערה|1=<span dir="ltr">R. Voles, Integer solutions of a<sup>−2</sup> + b<sup>−2</sup> = d<sup>−2</sup>, The Mathematical Gazette 83 (1999), 269–271; J. Richinick, The upside-down Pythagorean theorem, The Mathematical Gazette 92 (2008), 313–316.</span>|כיווון=שמאל}} למשל, <math>\tfrac1{15^2}+\tfrac1{20^2}=\tfrac1{12^2}</math>.
+* '''ריבועים חסומים:''' במשולש ישר-זווית אפשר לחסום שני ריבועים: אחד עם קודקוד בזווית הישרה (צלעו <math>s_1=\tfrac{ab}{a+b}</math>) ואחד עם צלע על היתר (צלעו <math>s_2=\tfrac{abc}{c^2+ab}</math>, כאשר <math>c</math> היתר). מתקיים <math>\tfrac{1}{s_1^2}+\tfrac{1}{c^2}=\tfrac{1}{s_2^2}</math>.
+* '''משולש משובע:''' אורכי הצלעות <math>a\lt b\lt c</math> של המשולש שקודקודיו הם שלושה מקודקודי [[מצולע משוכלל|משובע משוכלל]] וזוויותיו <math>\tfrac\pi7,\tfrac{2\pi}7,\tfrac{4\pi}7</math> מקיימים <math>\tfrac1a=\tfrac1b+\tfrac1c</math>.
+
+בדקנו בחישוב את הטענות על המשולש שווה-הצלעות, על הריבועים החסומים ועל המשולש המשובע.
+
+== הופעות אחרות ==
+=== נוסחת העדשה הדקה ===
+עבור [[עדשה]] שעוביה זניח ומוקדה <math>f</math>, המרחק <math>S_1</math> מהעדשה לעצם והמרחק <math>S_2</math> מהעדשה לדמות מקיימים
+:<math>\frac{1}{S_1}+\frac{1}{S_2}=\frac{1}{f}.</math>
+
+=== הנדסת חשמל ===
+ההתנגדות הכוללת <math>R_t</math> של שני נגדים עם התנגדויות <math>R_1,R_2</math> המחוברים '''במקביל''' מקיימת
+:<math>\frac{1}{R_1} + \frac{1}{R_2} = \frac{1}{R_t}.</math>
+באותו אופן מתנהגת ההשראות הכוללת של שני [[סליל השראה|סלילים]] במקביל, והקיבול הכולל של שני [[קבל]]ים המחוברים '''בטור'''.
+
+=== קיפול נייר ===
+אפשר להשתמש בבעיית הסולמות המצטלבים כדי לקפל דף מלבני לשלושה חלקים שווים. מקפלים חלקית צד אחד לשניים ומסמנים את האמצע. נקודת החיתוך של הקו מהסימן לפינה הנגדית עם האלכסון נמצאת בדיוק בשליש מהשפה התחתונה: כאן <math>A=1</math> ו-<math>B=\tfrac12</math>, ולכן <math>h=\tfrac{1}{1+2}=\tfrac13</math>. אחר כך מקפלים את השפה העליונה עד לנקודה הזו.{{הערה|1=<span dir="ltr">D. Meyer, J. Meyer, A. Meyer, Teaching mathematical thinking through origami, Academic.Writing 1 (2000).</span>|כיווון=שמאל}}
+
+=== ממוצע הרמוני ===
+הממוצע ההרמוני של <math>a</math> ו-<math>b</math> הוא <math>\tfrac{2}{1/a + 1/b}=2c</math>. כלומר, <math>c</math> הוא חצי מהממוצע ההרמוני של <math>a</math> ו-<math>b</math>.
+
+== הקשר למשפט האחרון של פרמה ==
+[[המשפט האחרון של פרמה]] קובע שסכום של שני שלמים חיוביים בחזקה <math>n</math> אינו יכול להיות שווה לשלם בחזקה <math>n</math> כאשר <math>n\gt2</math>. מכאן שאין פתרון למשוואה האופטית שבו שלושת המספרים הם חזקות מסדר <math>n\gt2</math>: אם <math>\tfrac{1}{x^n}+\tfrac{1}{y^n}=\tfrac{1}{z^n}</math>, אז כפל ב-<math>(xyz)^n</math> נותן <math>(yz)^n+(xz)^n=(xy)^n</math>, בסתירה למשפט.
+
+עבור <math>n=2</math> יש פתרונות: אלה בדיוק המקרים השלמים של משפט פיתגורס ההפוך שלמעלה.
+
+== קוד ==
+התוכנית מוצאת את כל הפתרונות עם <math>a,b\lt200</math> בחיפוש ישיר, משווה אותם לנוסחה הפרמטרית, בודקת שמספר הפתרונות עבור <math>c</math> שווה למספר המחלקים של <math>c^2</math>, ובודקת את הטענות הגאומטריות.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import gcd, isqrt
+from mpmath import mp, mpf, mpc, sin, cos, pi
+
+N = 200
+direct = {(a, b, a * b // (a + b)) for a in range(1, N) for b in range(1, N) if a * b % (a + b) == 0}
+param = set()
+for m in range(1, N):
+    for n in range(1, N):
+        if gcd(m, n) == 1:
+            k = 1
+            while k * m * (m + n) < N and k * n * (m + n) < N:
+                param.add((k * m * (m + n), k * n * (m + n), k * m * n))
+                k += 1
+print(len(direct), "solutions with a,b <", N, "; formula gives the same set:", direct == param)
+print("first ones:", sorted(direct, key=lambda t: (t[2], t[0]))[:6])
+
+def ndiv(x):
+    return sum(2 if d * d != x else 1 for d in range(1, isqrt(x) + 1) if x % d == 0)
+count = lambda c: sum(1 for t in range(1, c * c + 1) if c * c % t == 0)   # each divisor t gives a = c+t
+print("#(a,b) for c = 1..10:", [count(c) for c in range(1, 11)],
+      " d(c^2):", [ndiv(c * c) for c in range(1, 11)])
+
+mp.dps = 30
+s = [sin(k * pi / 7) for k in (1, 2, 4)]
+print("heptagonal triangle 1/a-1/b-1/c:", mp.nstr(1 / s[0] - 1 / s[1] - 1 / s[2], 3))
+
+ang = lambda t: mpc(cos(t), sin(t))
+A, B, C = ang(pi / 2), ang(pi / 2 + 2 * pi / 3), ang(pi / 2 + 4 * pi / 3)
+for t in (0.2, 0.5, 0.9):
+    P = ang(pi / 2 + mpf(t) * 2 * pi / 3)                  # P on the minor arc AB
+    d1, d2, r = C - P, B - A, A - P
+    s_ = (r.real * d2.imag - r.imag * d2.real) / (d1.real * d2.imag - d1.imag * d2.real)
+    D = P + s_ * d1                                        # PC meets AB at D
+    print("equilateral, t =", t, ":", mp.nstr(1 / abs(P - A) + 1 / abs(P - B) - 1 / abs(P - D), 3))
+
+for a, b in ((3, 4), (5, 12), (15, 20)):
+    c2 = a * a + b * b
+    s1 = F(a * b, a + b)
+    inv_s2_sq = F((c2 + a * b) ** 2, a * a * b * b * c2)  # s2 = abc/(c^2+ab)
+    print("inscribed squares", (a, b), inv_s2_sq == 1 / s1 ** 2 + F(1, c2),
+          "  1/a^2+1/b^2 = 1/h^2 with h = ab/c:", F(1, a * a) + F(1, b * b) == F(c2, a * a * b * b))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+391 solutions with a,b < 200 ; formula gives the same set: True
+first ones: [(2, 2, 1), (3, 6, 2), (4, 4, 2), (6, 3, 2), (4, 12, 3), (6, 6, 3)]
+#(a,b) for c = 1..10: [1, 3, 3, 5, 3, 9, 3, 7, 5, 9]  d(c^2): [1, 3, 3, 5, 3, 9, 3, 7, 5, 9]
+heptagonal triangle 1/a-1/b-1/c: -1.97e-31
+equilateral, t = 0.2 : -7.89e-31
+equilateral, t = 0.5 : 0.0
+equilateral, t = 0.9 : -4.73e-30
+inscribed squares (3, 4) True   1/a^2+1/b^2 = 1/h^2 with h = ab/c: True
+inscribed squares (5, 12) True   1/a^2+1/b^2 = 1/h^2 with h = ab/c: True
+inscribed squares (15, 20) True   1/a^2+1/b^2 = 1/h^2 with h = ab/c: True
+</pre></div>
+
+== ראו גם ==
+* [[השערת ארדש-שטראוס]], משוואה דיופנטית אחרת שעוסקת בסכומי הופכיים של שלמים
+* [[שבר מצרי]]
+* [[המשוואה x^y=y^x]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
