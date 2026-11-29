@@ -460,7 +460,7 @@ Additive number theory:
 - [ ] Barnes G-function
 - [ ] Bernoulli polynomials
 - [ ] Bernoulli polynomials of the second kind
-- [ ] Binomial number
+- [x] Binomial number
 - [ ] Bost–Connes system
 - [ ] Brandt matrix
 - [ ] Brewer sum

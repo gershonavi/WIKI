@@ -1,0 +1,55 @@
+ב[[מתמטיקה]], '''שלשה ידידותית''' היא [[קבוצה (מתמטיקה)|קבוצה]] של שלושה מספרים שונים שהקשר ביניהם הוא כזה ש[[פונקציית מחלקים|סכום המחלקים ה"מצומצם"]] של כל אחד מהם (סכום המחלקים שלו, בלי המספר עצמו) שווה לסכום שני האחרים.{{הערה|1=<span dir="ltr">L. E. Dickson, Amicable Number Triples, American Mathematical Monthly 20 (1913), no. 3, pp. 84–92.</span>|כיווון=שמאל}} זו הכללה של [[מספרים ידידים|זוג מספרים ידידותיים]].
+
+בניסוח שקול, שלשה ידידותית היא קבוצה של שלושה מספרים שונים כך ש[[פונקציית מחלקים|סכום המחלקים]] של כל אחד מהם שווה לסכום שלושת המספרים.
+
+כלומר, שלשה <math>(a, b, c)</math> של [[מספר טבעי|מספרים טבעיים]] נקראת ידידותית אם
+:<math>s(a) = b + c,\quad s(b) = a + c,\quad s(c) = a + b,</math>
+או, באופן שקול, אם
+:<math>\sigma(a) = \sigma(b) = \sigma(c) = a + b + c.</math>
+כאן <math>\sigma(n)</math> הוא סכום כל המחלקים החיוביים של <math>n</math>, ו-<math>s(n) = \sigma(n) - n</math> הוא סכום המחלקים הממשיים. השקילות מיידית: <math>s(a) = b + c</math> אם ורק אם <math>\sigma(a) = s(a) + a = a + b + c</math>.
+
+השלשה הידידותית הקטנה ביותר היא <math>(1980, 2016, 2556)</math>.{{הערה|1=<span dir="ltr">T. E. Mason, On Amicable Numbers and Their Generalizations, American Mathematical Monthly 28 (1921), no. 5, pp. 195–200.</span>|כיווון=שמאל}}
+
+== דוגמה מלאה ==
+נפרק לגורמים:
+:<math>1980 = 2^2 \cdot 3^2 \cdot 5 \cdot 11,\qquad 2016 = 2^5 \cdot 3^2 \cdot 7,\qquad 2556 = 2^2 \cdot 3^2 \cdot 71.</math>
+מכיוון ש-<math>\sigma</math> [[פונקציה כפלית|כפלית]] ו-<math>\sigma(p^k) = 1 + p + \dots + p^k</math>:
+* <math>\sigma(1980) = 7 \cdot 13 \cdot 6 \cdot 12 = 6552</math>;
+* <math>\sigma(2016) = 63 \cdot 13 \cdot 8 = 6552</math>;
+* <math>\sigma(2556) = 7 \cdot 13 \cdot 72 = 6552</math>.
+ואכן <math>1980 + 2016 + 2556 = 6552</math>. במונחי סכום המחלקים הממשיים: <math>s(1980) = 4572 = 2016 + 2556</math>, <math>s(2016) = 4536 = 1980 + 2556</math> ו-<math>s(2556) = 3996 = 1980 + 2016</math>.
+
+בחיפוש ממוחשב (בדקנו בחישוב את כל המספרים עד 30,000) שלוש השלשות הידידותיות הקטנות ביותר הן
+:<math>(1980, 2016, 2556),\quad (9180, 9504, 11556),\quad (21168, 22200, 27312).</math>
+
+הנה קוד קצר לחיפוש כזה: מקבצים את המספרים לפי ערך <math>\sigma</math>, ובכל קבוצה מחפשים שלושה מספרים שסכומם שווה לערך המשותף.
+
+<div dir="ltr">
+<pre>
+from itertools import combinations
+from collections import defaultdict
+
+N = 30000
+sigma = [0] * (N + 1)
+for d in range(1, N + 1):
+    for m in range(d, N + 1, d):
+        sigma[m] += d
+
+groups = defaultdict(list)
+for n in range(2, N + 1):
+    groups[sigma[n]].append(n)
+
+triples = sorted(t for v, L in groups.items()
+                 for t in combinations(L, 3) if sum(t) == v)
+print(triples)   # [(1980, 2016, 2556), (9180, 9504, 11556), (21168, 22200, 27312)]
+</pre>
+</div>
+
+== ראו גם ==
+* [[מספרים ידידים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציית סכום המחלקים]]
+[[קטגוריה:סדרות של מספרים שלמים]]
