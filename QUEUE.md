@@ -495,7 +495,7 @@ Additive number theory:
 - [ ] Frobenioid
 - [ ] Fueter–Pólya theorem
 - [ ] GCD matrix
-- [ ] Generalized taxicab number
+- [x] Generalized taxicab number
 - [ ] Glaisher–Kinkelin constant
 - [x] Granville number
 - [ ] Gregory coefficients
