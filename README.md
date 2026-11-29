@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (725)
+## ערכים (727)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -298,6 +298,7 @@
 * [משפט גלישר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%92%D7%9C%D7%99%D7%A9%D7%A8.md) – Glaisher's theorem
 * [משפט גרין-טאו](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%92%D7%A8%D7%99%D7%9F-%D7%98%D7%90%D7%95.md) – Green–Tao theorem
 * [משפט דבנפורט–ארדש](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%93%D7%91%D7%A0%D7%A4%D7%95%D7%A8%D7%98%E2%80%93%D7%90%D7%A8%D7%93%D7%A9.md) – Davenport–Erdős theorem
+* [משפט דואניון](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%93%D7%95%D7%90%D7%A0%D7%99%D7%95%D7%9F.md) – Doignon's theorem
 * [משפט האידיאלים הראשוניים של לנדאו](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%90%D7%99%D7%93%D7%99%D7%90%D7%9C%D7%99%D7%9D%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%9C%D7%A0%D7%93%D7%90%D7%95.md) – Landau prime ideal theorem
 * [משפט הארדי-רמנוג'אן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%90%D7%A8%D7%93%D7%99-%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F.md) – Hardy–Ramanujan theorem
 * [משפט וולסטנהולם](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%95%D7%95%D7%9C%D7%A1%D7%98%D7%A0%D7%94%D7%95%D7%9C%D7%9D.md) – Wolstenholme's theorem
@@ -314,6 +315,7 @@
 * [משפט מידי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%93%D7%99.md) – Midy's theorem
 * [משפט מייסון–סטותרס](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%99%D7%A1%D7%95%D7%9F%E2%80%93%D7%A1%D7%98%D7%95%D7%AA%D7%A8%D7%A1.md) – Mason–Stothers theorem
 * [משפט מינקובסקי השני](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99%20%D7%94%D7%A9%D7%A0%D7%99.md) – Minkowski's second theorem
+* [משפט מינקובסקי–הלבקה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99%E2%80%93%D7%94%D7%9C%D7%91%D7%A7%D7%94.md)
 * [משפט סופי ז'רמן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%95%D7%A4%D7%99%20%D7%96%27%D7%A8%D7%9E%D7%9F.md) – Sophie Germain's theorem
 * [משפט סקולם–מאהלר–לך](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%A7%D7%95%D7%9C%D7%9D%E2%80%93%D7%9E%D7%90%D7%94%D7%9C%D7%A8%E2%80%93%D7%9C%D7%9A.md) – Skolem–Mahler–Lech theorem
 * [משפט פויטר–פוליה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%99%D7%98%D7%A8%E2%80%93%D7%A4%D7%95%D7%9C%D7%99%D7%94.md) – Fueter–Pólya theorem

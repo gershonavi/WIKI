@@ -723,7 +723,7 @@ Additive number theory:
 - [x] Singly and doubly even
 - [x] Geometry of numbers
 - [x] Minkowski's second theorem
-- [ ] Doignon's theorem
+- [x] Doignon's theorem
 - [ ] Ehrhart's volume conjecture
 - [ ] Klein polyhedron
 - [ ] Minkowski–Hlawka theorem

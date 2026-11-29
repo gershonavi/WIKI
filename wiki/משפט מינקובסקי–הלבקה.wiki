@@ -1,0 +1,94 @@
+ב[[מתמטיקה]], '''משפט מינקובסקי–הלבקה''' (באנגלית: '''Minkowski–Hlawka theorem''') הוא תוצאה על אריזה סריגית של כדורים בממד <math>n\gt1</math>. לפיו יש סריג במרחב האוקלידי ה-<math>n</math>-ממדי, שאריזת הכדורים הטובה ביותר שמרכזיהם בנקודות הסריג היא בעלת צפיפות <math>\Delta</math> שמקיימת
+:<math>\Delta \geq \frac{\zeta(n)}{2^{n-1}},</math>
+כאשר <math>\zeta</math> היא [[פונקציית זטא של רימן]]. כאשר <math>n\to\infty</math>, <math>\zeta(n)\to1</math>, ולכן החסם הוא בערך <math>2^{1-n}</math>.
+
+ההוכחה של המשפט עקיפה ואינה נותנת דוגמה מפורשת, ועדיין לא ידועה דרך פשוטה ומפורשת לבנות, לכל <math>n</math>, סריגים שצפיפות האריזה שלהם עולה על החסם. עקרונית אפשר למצוא דוגמאות מפורשות: אפילו בחירה של כמה סריגים "אקראיים" תעבוד בהסתברות גבוהה. הבעיה היא שכדי לבדוק סריג צריך למצוא את הווקטור הקצר ביותר שלו, ומספר המקרים לבדיקה גדל מהר מאוד עם הממד.
+
+[[הרמן מינקובסקי|מינקובסקי]] ניסח את התוצאה בלי הוכחה,{{הערה|1=<span dir="ltr">H. Minkowski, Gesammelte Abhandlungen, Vol. 1, Teubner, Leipzig, 1911, pp. 265–276.</span>|כיווון=שמאל}} ואדמונד הלבקה הוכיח אותה ב-1943.{{הערה|1=<span dir="ltr">E. Hlawka, Zur Geometrie der Zahlen, Mathematische Zeitschrift 49 (1943), 285–312.</span>|כיווון=שמאל}} התוצאה קשורה לחסם תחתון לינארי על [[קבוע הרמיט]].
+
+== הקשר לקבוע הרמיט ==
+הצפיפות של אריזת הכדורים של סריג <math>\Gamma</math> היא
+:<math>\Delta=\frac{V_n\,(\lambda_1/2)^n}{\operatorname{vol}(\mathbb R^n/\Gamma)},\qquad V_n=\frac{\pi^{n/2}}{\Gamma(n/2+1)},</math>
+כאשר <math>\lambda_1</math> אורך הווקטור הקצר ביותר ו-<math>V_n</math> נפח כדור היחידה. קבוע הרמיט <math>\gamma_n</math> הוא הערך המקסימלי של <math>\lambda_1^2</math> על פני סריגים עם תא יסודי בנפח 1. מכאן שמשפט מינקובסקי–הלבקה שקול לחסם
+:<math>\gamma_n\ \ge\ \left(\frac{2\zeta(n)}{V_n}\right)^{2/n}\ \approx\ \frac{n}{2\pi e}.</math>
+כלומר, <math>\gamma_n</math> גדל לפחות לינארית ב-<math>n</math>.
+
+== המשפט של זיגל ==
+[[קרל לודוויג זיגל|זיגל]] הוכיח ב-1945 הכללה של משפט מינקובסקי–הלבקה.{{הערה|1=<span dir="ltr">C. L. Siegel, A mean value theorem in geometry of numbers, Annals of Mathematics (2) 46 (1945), 340–347.</span>|כיווון=שמאל}} אם <math>S</math> קבוצה חסומה ב-<math>\mathbb R^n</math> בעלת נפח ז'ורדן <math>\operatorname{vol}(S)</math>, אז מספר הווקטורים השונים מאפס של הסריג ב-<math>S</math>, בממוצע על פני כל הסריגים שנפח התא היסודי שלהם <math>D</math>, הוא <math>\operatorname{vol}(S)/D</math>. באופן דומה, המספר הממוצע של וקטורי סריג '''פרימיטיביים''' ב-<math>S</math> הוא <math>\operatorname{vol}(S)/(D\,\zeta(n))</math>. (הממוצע הוא ביחס למידה הטבעית על מרחב הסריגים.)
+
+משפט מינקובסקי–הלבקה נובע מזה בקלות. אם <math>S</math> כדור שנפחו קטן מ-<math>2\zeta(n)D</math>, אז המספר הממוצע של וקטורים פרימיטיביים בו קטן מ-2, ולכן יש סריג שבו יש ב-<math>S</math> פחות משני וקטורים פרימיטיביים. מכיוון שהווקטורים הפרימיטיביים באים בזוגות <math>\pm v</math>, אין בו אף וקטור פרימיטיבי, ולכן (כי <math>S</math> כדור, וכל וקטור סריג שונה מאפס הוא כפולה של וקטור פרימיטיבי קצר ממנו) אין בו אף וקטור סריג שונה מאפס. כדורים ברדיוס חצי מרדיוס <math>S</math> סביב נקודות הסריג לא חופפים, וצפיפותם היא <math>\operatorname{vol}(S)/(2^nD)</math>, שקרובה כרצוננו ל-<math>\zeta(n)/2^{n-1}</math>.
+
+== השוואה לסריגים ידועים ==
+בממדים קטנים, הסריגים הטובים ביותר הידועים צפופים בהרבה מהחסם. למשל:
+{| class="wikitable" style="direction:ltr"
+! n !! ζ(n)/2<sup>n−1</sup> !! best known lattice !! its density
+|-
+| 2 || 0.8225 || hexagonal || 0.9069
+|-
+| 3 || 0.3005 || FCC || 0.7405
+|-
+| 8 || 0.00784 || E<sub>8</sub> || 0.2537
+|-
+| 24 || 1.19·10<sup>−7</sup> || Leech || 0.00193
+|}
+גם בהשוואה לקבוע הרמיט, החסם <math>\left(2\zeta(n)/V_n\right)^{2/n}</math> קטן מהערכים הידועים של <math>\gamma_n</math> (למשל <math>0.8387\le\gamma_8=2</math>, ו-<math>1.7836\le\gamma_{24}=4</math>).
+
+== קוד ==
+התוכנית מחשבת את החסם של מינקובסקי–הלבקה, את צפיפויות האריזה של הסריגים בטבלה, ואת החסם התחתון על קבוע הרמיט לעומת הערכים הידועים (<math>n=2,\dots,8</math> ו-<math>n=24</math>). היא גם מוצאת בחיפוש את הווקטור הקצר ביותר בסריג המשושה ובסריג <math>E_8</math> ומחשבת מהם את הצפיפות.
+<div dir="ltr"><pre>
+import itertools
+from mpmath import mp, mpf, zeta, pi, gamma, sqrt
+
+mp.dps = 20
+V = lambda n: pi ** (mpf(n) / 2) / gamma(mpf(n) / 2 + 1)
+hermite = {2: 2 / sqrt(3), 3: mpf(2) ** (mpf(1) / 3), 4: sqrt(2), 5: mpf(8) ** (mpf(1) / 5),
+           6: (mpf(64) / 3) ** (mpf(1) / 6), 7: mpf(64) ** (mpf(1) / 7), 8: mpf(2), 24: mpf(4)}
+print(" n   MH bound      lower bound on gamma_n   gamma_n")
+for n in sorted(hermite):
+    print(f"{n:2}  {mp.nstr(zeta(n) / 2 ** (n - 1), 6):12}  {mp.nstr((2 * zeta(n) / V(n)) ** (mpf(2) / n), 6):22}   {mp.nstr(hermite[n], 6)}")
+
+def density(n, min_sq_len, covol):
+    return V(n) * (sqrt(min_sq_len) / 2) ** n / covol
+
+# hexagonal lattice: basis (1,0), (1/2, sqrt3/2)
+hexmin = min((a + b / 2) ** 2 + 3 * b * b / 4 for a in range(-3, 4) for b in range(-3, 4) if (a, b) != (0, 0))
+print("hexagonal:", mp.nstr(density(2, hexmin, sqrt(3) / 2), 6), " FCC:", mp.nstr(density(3, 2, 2), 6))
+
+# E8 = D8 together with D8 + (1/2,...,1/2); covolume 1
+def in_e8(v):
+    twice = [int(2 * x) for x in v]
+    same = all(t % 2 == 0 for t in twice) or all(t % 2 == 1 for t in twice)
+    return same and sum(twice) % 4 == 0
+cands = [tuple(c / 2 for c in v) for v in itertools.product(range(-2, 3), repeat=8)]
+e8 = [v for v in cands if any(v) and in_e8(v)]
+m = min(sum(x * x for x in v) for v in e8)
+print("E8: minimal squared length", m, " number of minimal vectors", sum(1 for v in e8 if sum(x * x for x in v) == m),
+      " density", mp.nstr(density(8, m, 1), 6))
+print("Leech (min length^2 = 4, covolume 1):", mp.nstr(density(24, 4, 1), 6))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+ n   MH bound      lower bound on gamma_n   gamma_n
+ 2  0.822467      1.0472                   1.1547
+ 3  0.300514      0.690628                 1.25992
+ 4  0.13529       0.662306                 1.41421
+ 5  0.064808      0.688957                 1.51572
+ 6  0.031792      0.732937                 1.66537
+ 7  0.0157555     0.78408                  1.81145
+ 8  0.00784435    0.838691                 2.0
+24  1.19209e-7    1.7836                   4.0
+hexagonal: 0.9069  FCC: 0.74048
+E8: minimal squared length 2.0  number of minimal vectors 240  density 0.25367
+Leech (min length^2 = 4, covolume 1): 0.00192957
+</pre></div>
+
+== ראו גם ==
+* [[קבוע הרמיט]]
+* [[גאומטריה של מספרים]]
+* [[סריג E8]]
+* [[סריג ליץ']]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

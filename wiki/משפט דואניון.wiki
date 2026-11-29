@@ -1,0 +1,60 @@
+'''משפט דואניון''' (באנגלית: '''Doignon's theorem''') ב[[גאומטריה]] הוא המקבל של משפט הלי עבור סריג השלמים. הוא קובע שאם למשפחה של [[קבוצה קמורה|קבוצות קמורות]] במרחב האוקלידי ה-<math>d</math>-ממדי יש התכונה שהחיתוך של כל <math>2^d</math> מהן מכיל נקודה שלמה, אז החיתוך של כל הקבוצות מכיל נקודה שלמה.
+
+מכאן ש[[תכנון ליניארי|תכנון לינארי]] בשלמים ב-<math>d</math> משתנים הוא בעיה מטיפוס LP עם ממד קומבינטורי <math>2^d</math>, ולכן אפשר לפתור אותו בהכללות של אלגוריתמים לתכנון לינארי, בזמן לינארי במספר האילוצים ו"ניתן לטיפול בפרמטר קבוע" (FPT) בממד.{{הערה|name=ADS|1=<span dir="ltr">N. Amenta, J. A. De Loera, P. Soberón, Helly's theorem: new variations and applications, Contemporary Mathematics 685, AMS, 2017, 55–95.</span>|כיווון=שמאל}} אותו משפט נכון לכל סריג, לא רק לסריג השלמים.{{הערה|name=Doi|1=<span dir="ltr">J.-P. Doignon, Convexity in cristallographical lattices, Journal of Geometry 3 (1973), 71–85.</span>|כיווון=שמאל}}
+
+אפשר לשייך את המשפט לגאומטריה קמורה, לגאומטריה בדידה ול[[גאומטריה של מספרים]]. הוא נקרא על שם המתמטיקאי והפסיכולוג המתמטי הבלגי ז'אן-פול דואניון, שפרסם אותו ב-1973. דואניון מייחס לפרנסיס ביקנהוט את השאלה שהמשפט עונה עליה.{{הערה|name=Doi}} המשפט נקרא גם '''משפט דואניון–בל–סקרף''', על שם הכלכלנים המתמטיים דייוויד א. בל והרברט סקרף, שגילו אותו מחדש ב-1977 והצביעו על שימושיו בתכנון בשלמים.{{הערה|1=<span dir="ltr">D. E. Bell, A theorem concerning the integer lattice, Studies in Applied Mathematics 56 (1977), 187–188; H. E. Scarf, An observation on the structure of production sets with indivisibilities, PNAS 74 (1977), 3637–3641.</span>|כיווון=שמאל}}
+
+== ההדיקות ==
+התוצאה הדוקה: יש מערכות של [[חצי מרחב|חצאי-מרחבים]] שבהן לחיתוך של כל <math>2^d-1</math> מהם יש נקודה שלמה, אבל לחיתוך של כולם אין. אפשר לקבל מערכת כזו כשבוחרים, לכל קודקוד <math>v</math> של קוביית היחידה <math>\{0,1\}^d</math>, חצי-מרחב שמכיל את כל הקודקודים האחרים אבל לא את <math>v</math>, למשל
+:<math>\sum_{i:\,v_i=1}x_i+\sum_{i:\,v_i=0}(1-x_i)\le d-\tfrac12 .</math>
+כל <math>2^d-1</math> מהם מכילים את הקודקוד שהחצי-מרחב החסר מוציא, אבל החיתוך של כולם הוא [[פאון]] קטן סביב מרכז הקובייה, בלי נקודות שלמות. במישור, למשל, מתקבל המעוין <math>\tfrac12\le x+y\le\tfrac32</math>, <math>|x-y|\le\tfrac12</math>.
+
+בניסוח אחר: '''מספר הלי''' של הקבוצות הקמורות בשלמים הוא בדיוק <math>2^d</math>. באופן כללי, מספר הלי של כל קבוצה בדידה של נקודות במרחב האוקלידי שווה למספר המקסימלי של נקודות מהקבוצה שאפשר לבחור כקודקודים של [[פאון]] קמור שאינו מכיל נקודה אחרת מהקבוצה.{{הערה|1=<span dir="ltr">G. Ambrus, M. Balko, N. Frankl, A. Jung, M. Naszódi, On Helly numbers of exponential lattices, SoCG 2023, LIPIcs 258, 8:1–8:16.</span>|כיווון=שמאל}} עבור <math>\mathbb Z^d</math> זה <math>2^d</math>, כי לפי עקרון שובך היונים בכל <math>2^d+1</math> נקודות שלמות יש שתיים עם אותן זוגיויות של כל הקואורדינטות, ואמצע הקטע ביניהן הוא נקודה שלמה בתוך הקמור שלהן. כהכללה משותפת של משפט הלי ומשפט דואניון, מספר הלי של המכפלה <math>\mathbb{Z}^d\times\mathbb{R}^k</math> הוא <math>2^d(k+1)</math>.{{הערה|1=<span dir="ltr">G. Averkov, R. Weismantel, Transversal numbers over subsets of linear spaces, Advances in Geometry 12 (2012), 19–28.</span>|כיווון=שמאל}}
+
+== קוד ==
+התוכנית בודקת את דוגמת ההדיקות בממדים 1, 2 ו-3, ובודקת את המשפט במישור על משפחות אקראיות של חצאי-מישורים: בכל משפחה שבה כל 4 חצאי-מישורים נחתכים בנקודה שלמה, נבדק שכולם נחתכים בנקודה שלמה.
+<div dir="ltr"><pre>
+import itertools, random
+from fractions import Fraction as F
+
+def cube_example(d, box=range(-3, 5)):
+    vertices = list(itertools.product((0, 1), repeat=d))
+    inside = lambda v, x: sum(xi if vi else 1 - xi for vi, xi in zip(v, x)) <= F(2 * d - 1, 2)
+    pts = list(itertools.product(box, repeat=d))
+    whole = [x for x in pts if all(inside(v, x) for v in vertices)]
+    every_sub = all(any(all(inside(v, x) for v in S) for x in pts)
+                    for S in itertools.combinations(vertices, 2 ** d - 1))
+    return whole, every_sub
+for d in (1, 2, 3):
+    whole, sub = cube_example(d)
+    print(f"d={d}: integer points in all {2 ** d} half-spaces: {whole};  every {2 ** d - 1} share one: {sub}")
+
+random.seed(4)
+P = list(itertools.product(range(-8, 9), repeat=2))
+tested = violations = 0
+for _ in range(3000):
+    H = []
+    for _ in range(7):                                  # half-planes a.x <= b passing near the origin
+        a = (random.uniform(-1, 1), random.uniform(-1, 1))
+        H.append((a, random.uniform(-0.3, 2.0)))
+    sat = [{p for p in P if a[0] * p[0] + a[1] * p[1] <= b} for a, b in H]
+    if all(set.intersection(*S) for S in itertools.combinations(sat, 4)):
+        tested += 1
+        violations += not set.intersection(*sat)
+print("families where every 4 half-planes share an integer point:", tested, " counterexamples:", violations)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+d=1: integer points in all 2 half-spaces: [];  every 1 share one: True
+d=2: integer points in all 4 half-spaces: [];  every 3 share one: True
+d=3: integer points in all 8 half-spaces: [];  every 7 share one: True
+families where every 4 half-planes share an integer point: 2315  counterexamples: 0
+</pre></div>
+
+== ראו גם ==
+* [[גאומטריה של מספרים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
