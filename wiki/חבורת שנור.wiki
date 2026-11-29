@@ -1,0 +1,82 @@
+'''חבורת שנור''' (באנגלית: '''Schnorr group'''), שהציע [[קלאוס פ. שנור|קלאוס שנור]], היא תת-חבורה גדולה מסדר ראשוני של <math>\mathbb{Z}_p^\times</math>, [[חבורת אוילר|החבורה הכפלית של השלמים מודולו]] <math>p</math>, עבור [[מספר ראשוני|ראשוני]] <math>p</math> כלשהו.{{הערה|1=<span dir="ltr">C. P. Schnorr, Efficient signature generation by smart cards, Journal of Cryptology 4 (1991), 161–174.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+כדי לבנות חבורה כזו, בוחרים <math>p</math>, <math>q</math> ו-<math>r</math> כך ש-
+:<math>p = qr + 1,</math>
+כאשר <math>p</math> ו-<math>q</math> ראשוניים. אחר כך בוחרים <math>h</math> כלשהו בתחום <math>1 \lt h \lt p</math>, עד שמוצאים <math>h</math> כזה ש-
+:<math>h^r \not\equiv 1 \pmod p.</math>
+הערך
+:<math>g = h^r \bmod p</math>
+יוצר תת-חבורה של <math>\mathbb{Z}_p^\times</math> מ[[סדר (תורת החבורות)|סדר]] <math>q</math>.
+
+'''מדוע.''' לפי [[המשפט הקטן של פרמה]], <math>g^q=h^{rq}=h^{p-1}\equiv 1 \pmod p</math>, ולכן הסדר של <math>g</math> מחלק את <math>q</math>. מכיוון ש-<math>q</math> ראשוני ו-<math>g\not\equiv 1</math>, הסדר הוא בדיוק <math>q</math>. מכיוון ש-<math>\mathbb{Z}_p^\times</math> [[חבורה ציקלית|ציקלית]], יש בה תת-חבורה יחידה מסדר <math>q</math>, ולכן <math>g</math> יוצר אותה בלי תלות בבחירת <math>h</math>.
+
+== דוגמה ==
+נבחר <math>q=11</math> ו-<math>r=2</math>, כך ש-<math>p=23</math> ראשוני. עבור <math>h=2</math>: <math>2^2=4\not\equiv 1</math>, ולכן <math>g=4</math>. החזקות של 4 מודולו 23 הן
+:<math>4,\ 16,\ 18,\ 3,\ 12,\ 2,\ 8,\ 9,\ 13,\ 6,\ 1,</math>
+ואכן יש 11 איברים. כאשר <math>r=2</math>, חבורת שנור היא בדיוק קבוצת ה[[שארית ריבועית|שאריות הריבועיות]] מודולו <math>p</math>, ו-<math>p</math> נקרא אז ראשוני בטוח.
+
+== שימושים ==
+חבורות שנור שימושיות במערכות [[קריפטוגרפיה|קריפטוגרפיות]] שמבוססות על [[בעיית הלוגריתם הבדיד]], ובהן חתימות שנור ו[[Digital Signature Algorithm|DSA]]. בשימושים כאלה בוחרים בדרך כלל את <math>p</math> גדול מספיק כדי לעמוד בשיטת חישוב האינדקס (index calculus) ובשיטות דומות לפתרון בעיית הלוגריתם הבדיד (אולי 1024 עד 3072 ביטים), ואת <math>q</math> גדול מספיק כדי לעמוד בהתקפות מסוג [[פרדוקס יום ההולדת|יום ההולדת]] על בעיית הלוגריתם הבדיד, שעובדות בכל חבורה (אולי 160 עד 256 ביטים). התקפות כאלה, כמו [[אלגוריתם צעד תינוק–צעד ענק]], דורשות כ-<math>\sqrt q</math> פעולות.
+
+מכיוון שחבורת שנור היא מסדר ראשוני, לפי [[משפט לגראנז' (תורת החבורות)|משפט לגראנז']] אין לה תת-חבורות ממש לא טריוויאליות. כך היא מסכלת התקפות "כליאה" שמנצלות תת-חבורות קטנות. מימושים של פרוטוקולים שמשתמשים בחבורות שנור צריכים לבדוק, במקומות המתאימים, שהמספרים שהצדדים האחרים מספקים אכן שייכים לחבורה: <math>x</math> שייך לחבורה אם <math>0 \lt x \lt p</math> ו-<math>x^q \equiv 1 \pmod p</math>. כל איבר בחבורה פרט ל-1 הוא גם יוצר שלה.
+
+== בדיקה בחישוב ==
+התוכנית הבאה בונה חבורת שנור קטנה (<math>p=23</math>) וחבורה גדולה יותר עם <math>q</math> בן 40 ביטים, בודקת את סדר היוצר ואת מבחן השייכות, ופותרת לוגריתם בדיד בתת-החבורה בעזרת צעד תינוק–צעד ענק.
+<div dir="ltr"><pre>
+from math import isqrt
+from sympy import isprime, nextprime
+import random
+
+def schnorr_generator(p, q):
+    r = (p - 1) // q
+    for h in range(2, p):
+        g = pow(h, r, p)
+        if g != 1:
+            return g
+
+p, q = 23, 11
+g = schnorr_generator(p, q)
+print(g, [pow(g, k, p) for k in range(1, q + 1)])
+
+def member(x, p, q):
+    return 0 < x < p and pow(x, q, p) == 1
+print([x for x in range(1, p) if member(x, p, q)])
+
+# a larger example: 40-bit q, p = q*r + 1
+random.seed(1)
+q = nextprime(2**39 + random.randrange(2**38))
+r = 2
+while not isprime(q * r + 1):
+    r += 2
+p = q * r + 1
+g = schnorr_generator(p, q)
+print(q.bit_length(), p.bit_length(), pow(g, q, p) == 1, g != 1)
+
+def bsgs(g, y, p, q):
+    m = isqrt(q) + 1
+    table = {pow(g, j, p): j for j in range(m)}
+    step = pow(g, -m, p)
+    gamma = y
+    for i in range(m):
+        if gamma in table:
+            return i * m + table[gamma]
+        gamma = gamma * step % p
+
+x = random.randrange(q)
+y = pow(g, x, p)
+print(bsgs(g, y, p, q) == x)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+4 [4, 16, 18, 3, 12, 2, 8, 9, 13, 6, 1]
+[1, 2, 3, 4, 6, 8, 9, 12, 13, 16, 18]
+40 42 True True
+True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:חשבון מודולרי]]

@@ -551,7 +551,7 @@ Additive number theory:
 - [x] Remainder (קיים: חילוק עם שארית)
 - [ ] Residue-class-wise affine group
 - [x] Ruler function
-- [ ] Schnorr group
+- [x] Schnorr group
 - [ ] Schoof–Elkies–Atkin algorithm
 - [ ] Schwartz–Bruhat function
 - [x] Seventh power
