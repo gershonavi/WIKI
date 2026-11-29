@@ -726,7 +726,7 @@ Additive number theory:
 - [x] Doignon's theorem
 - [ ] Ehrhart's volume conjecture
 - [ ] Klein polyhedron
-- [ ] Minkowski–Hlawka theorem
+- [x] Minkowski–Hlawka theorem
 - [ ] Nosarzewska's inequality
 - [ ] Schinzel's theorem
 - [ ] Core partition
