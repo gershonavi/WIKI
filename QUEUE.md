@@ -594,7 +594,7 @@ Additive number theory:
 - [x] Midy's theorem
 - [ ] Multiplicity-one theorem
 - [x] Proizvolov's identity
-- [ ] Quintuple product identity
+- [x] Quintuple product identity
 - [ ] Roth's theorem on arithmetic progressions
 - [ ] Schauenburg–Ng theorem
 - [ ] Shimura's reciprocity law

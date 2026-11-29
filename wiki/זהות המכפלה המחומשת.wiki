@@ -1,0 +1,50 @@
+ב[[מתמטיקה]], '''זהות המכפלה המחומשת''' של ווטסון (באנגלית: '''quintuple product identity''') היא זהות של מכפלה אינסופית, שהציג ג'. נ. ווטסון ב-1929,{{הערה|1=<span dir="ltr">G. N. Watson, Theorems stated by Ramanujan. VII: Theorems on continued fractions, Journal of the London Mathematical Society 4 (1929), 39–48.</span>|כיווון=שמאל}} וגילו אותה מחדש ביילי (1951) וגורדון (1961).{{הערה|1=<span dir="ltr">W. N. Bailey, On the simplification of some identities of the Rogers-Ramanujan type, Proceedings of the London Mathematical Society (3) 1 (1951), 217–221; B. Gordon, Some identities in combinatorial analysis, The Quarterly Journal of Mathematics (2) 12 (1961), 285–290.</span>|כיווון=שמאל}} היא מקבילה ל[[זהות המכפלה המשולשת של יעקובי]], והיא זהות מקדונלד עבור מערכת שורשים אפינית מסוימת שאינה מצומצמת. היא קשורה ל[[משפט המספרים המחומשים]] של אוילר.
+
+== ניסוח ==
+:<math>\prod_{n\ge 1} (1-s^n)(1-s^nt)(1-s^{n-1}t^{-1})(1-s^{2n-1}t^2)(1-s^{2n-1}t^{-2}) = \sum_{n\in \mathbb{Z}}s^{(3n^2+n)/2}\left(t^{3n}-t^{-3n-1}\right).</math>
+הזהות נכונה עבור <math>|s|\lt 1</math> ו-<math>t\ne 0</math> (וגם כזהות של טורים פורמליים). השם "מחומשת" נובע מחמשת הגורמים במכפלה, והמעריכים <math>\tfrac{3n^2+n}{2}</math> הם [[מספר מחומש|מספרים מחומשים]] מוכללים.
+
+== קשר למשפט המספרים המחומשים ==
+אם מציבים <math>t=-1</math>, הגורמים <math>(1-s^nt)(1-s^{n-1}t^{-1})</math> הופכים ל-<math>(1+s^n)(1+s^{n-1})</math>, והגורמים <math>(1-s^{2n-1}t^{\pm2})</math> הופכים ל-<math>(1-s^{2n-1})^2</math>. באגף ימין, <math>t^{3n}-t^{-3n-1}=(-1)^{n}\cdot 2</math> (כי <math>-3n-1</math> ו-<math>3n</math> הם בעלי זוגיות שונה). כש-<math>n=1</math> הגורם <math>1+s^{n-1}</math> שווה ל-2, ולכן אחרי חלוקה ב-2 מתקבל
+:<math>\prod_{n\ge1}(1-s^n)(1+s^n)^2(1-s^{2n-1})^2=\sum_{n\in\mathbb{Z}}(-1)^ns^{(3n^2+n)/2}.</math>
+לפי הזהות של אוילר <math>\prod(1+s^n)(1-s^{2n-1})=1</math> (מספר החלוקות לחלקים שונים שווה למספר החלוקות לחלקים אי-זוגיים), אגף שמאל הוא פשוט <math>\prod(1-s^n)</math>, ומתקבל משפט המספרים המחומשים.
+
+== בדיקה בחישוב ==
+התוכנית הבאה בודקת את הזהות בכמה ערכים מספריים של <math>s</math> ו-<math>t</math>.
+<div dir="ltr"><pre>
+from mpmath import mp, mpf
+
+mp.dps = 30
+
+def product_side(s, t, terms=400):
+    r = mpf(1)
+    for n in range(1, terms):
+        r *= ((1 - s**n) * (1 - s**n * t) * (1 - s**(n - 1) / t)
+              * (1 - s**(2 * n - 1) * t**2) * (1 - s**(2 * n - 1) / t**2))
+    return r
+
+def sum_side(s, t, K=60):
+    return sum(s ** mpf((3 * n * n + n) / 2) * (t ** (3 * n) - t ** (-3 * n - 1))
+               for n in range(-K, K + 1))
+
+for s, t in ((mpf("0.3"), mpf("0.7")), (mpf("0.5"), mpf("1.3")), (mpf("0.2"), mpf("-0.9"))):
+    print(mp.nstr(product_side(s, t), 15), mp.nstr(sum_side(s, t), 15))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+-0.0272806634411617 -0.0272806634411617
+0.000328924688407066 0.000328924688407066
+1.58546101738229 1.58546101738229
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">L. Carlitz, M. V. Subbarao, A simple proof of the quintuple product identity, Proceedings of the American Mathematical Society 32 (1972), 42–44.</span>
+* <span dir="ltr">S. Cooper, The quintuple product identity, International Journal of Number Theory 2 (2006), 115–161.</span>
+* <span dir="ltr">D. Foata, G. N. Han, The triple, quintuple and septuple product identities revisited, in: The Andrews Festschrift, Springer, 2001, pp. 323–334.</span>
+* <span dir="ltr">H. Farkas, I. Kra, On the quintuple product identity, Proceedings of the American Mathematical Society 127 (1999), 771–778.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:תבניות מודולריות]]
