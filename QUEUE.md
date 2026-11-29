@@ -782,7 +782,7 @@ Additive number theory:
 - [x] Odious number
 - [x] Perrin number
 - [ ] Pi prime
-- [ ] Pillai sequence
+- [x] Pillai sequence
 - [ ] Poly-Bernoulli number
 - [ ] Power of 10
 - [x] Pronic number

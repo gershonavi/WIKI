@@ -1,0 +1,71 @@
+'''סדרת פילאי''' (באנגלית: '''Pillai sequence''') היא סדרת המספרים השלמים שיש להם מספר שיא של מחוברים בהצגה ה"חמדנית" שלהם כסכום של [[מספר ראשוני|מספרים ראשוניים]] (ואולי 1). היא נקראת על שם סובאיה סיווסנקרנרייאנה פילאי, שהגדיר אותה לראשונה ב-1930.{{הערה|1=<span dir="ltr">S. S. Pillai, An arithmetical function concerning primes, Annamalai University Journal (1930), 159–167.</span>|כיווון=שמאל}}
+
+== ההצגה החמדנית ==
+מ[[השערת גולדבך]] נובע שכל מספר שלם גדול מ-1 הוא סכום של שלושה ראשוניים לכל היותר. אבל מציאת הצגה כזו עלולה לדרוש פתרון של מקרים של בעיית סכום התת-קבוצה, שהיא בעיה קשה חישובית. במקום זאת, פילאי בחן את ה[[אלגוריתם חמדן|אלגוריתם החמדן]] הפשוט הבא: המחובר הראשון הוא הראשוני הגדול ביותר <math>p\le n</math>, ואת שאר הסכום בונים באופן רקורסיבי עבור <math>n-p</math>. אם התהליך מגיע ל-0, הוא עוצר; אם הוא מגיע ל-1, מוסיפים 1 לסכום (אף שהוא אינו ראשוני) ועוצרים. למשל, האלגוריתם מציג את 122 כ-<math>113+7+2</math>, אף שיש הצגות קצרות יותר, כמו <math>61+61</math> או <math>109+13</math>.
+
+== הסדרה ==
+האיבר ה-<math>n</math> בסדרת פילאי (החל מ-<math>n=0</math>) הוא המספר הקטן ביותר שההצגה החמדנית שלו דורשת <math>n</math> מחוברים. המספרים הם
+:0, 1, 4, 27, 1354, 401429925999155061, …
+(סדרה A066352 ב-OEIS). למשל, <math>4=3+1</math>, <math>27=23+3+1</math>, ו-<math>1354=1327+23+3+1</math>.
+
+כל איבר <math>a(n)</math> בסדרה הוא סכום של האיבר הקודם <math>a(n-1)</math> ושל ראשוני <math>p</math> – הראשוני הקטן ביותר שהפער שאחריו גדול מ-<math>a(n-1)</math>.{{הערה|1=<span dir="ltr">F. Luca, R. Thangadurai, On an arithmetic function considered by Pillai, Journal de Théorie des Nombres de Bordeaux 21 (2009), 693–699.</span>|כיווון=שמאל}} למשל, <math>27=4+23</math>, והפער הראשון שגדול מ-4 הוא זה שבין 23 ל-29. הסיבה: כדי שהצעד הראשון של האלגוריתם על <math>m</math> ישאיר שארית <math>a(n-1)</math>, צריך ש-<math>m=p+a(n-1)</math> כאשר <math>p</math> הוא הראשוני הגדול ביותר שאינו עולה על <math>m</math>, כלומר הראשוני הבא אחרי <math>p</math> גדול מ-<math>p+a(n-1)</math>.
+
+באותו אופן, <math>1354=27+1327</math>, כי הפער שאחרי 1327 (עד 1361) הוא 34, והוא הפער הראשון שגדול מ-27. האיבר הבא הוא <math>1354+401429925999153707</math>: בדקנו בחישוב ש-401429925999153707 ראשוני ושהראשוני הבא אחריו גדול ממנו ב-1356, יותר מ-1354; את העובדה שזה הפער הראשון כזה אפשר רק לצטט מחישובי פערי הראשוניים.
+
+כיוון שהראשוניים נעשים דלילים יותר ככל שהם גדלים (כפי שמכמת [[משפט המספרים הראשוניים]]), תמיד יש פער בין ראשוניים שגדול מכל איבר בסדרה, ולכן הסדרה אינסופית. אבל איבריה גדלים מהר מאוד: מ[[השערת קרמר]] נובע שהסדרה גדלה בקצב של [[טטרציה]]. לפי הערכות, כדי לכתוב את האיבר הבא יידרשו "מאות מיליוני ספרות".{{הערה|1=<span dir="ltr">OEIS A066352, Pillai sequence.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import prevprime, nextprime, isprime, primerange
+
+def greedy(n):
+    terms = []
+    while n > 1:
+        p = prevprime(n + 1)        # largest prime <= n
+        terms.append(p)
+        n -= p
+    if n == 1:
+        terms.append(1)
+    return terms
+
+print("122 =", " + ".join(map(str, greedy(122))))
+
+record = {}
+for n in range(2000):
+    record.setdefault(len(greedy(n)), n)
+print("smallest n needing k terms:", record)
+for v in record.values():
+    print(v, "=", " + ".join(map(str, greedy(v))) if v else "(empty sum)")
+
+def next_term(prev):
+    for p in primerange(2, 10 ** 6):
+        if nextprime(p) - p > prev:
+            return prev + p
+a = [0, 1]
+for _ in range(3):
+    a.append(next_term(a[-1]))
+print("via prime gaps:", a)
+
+p = 401429925999155061 - 1354
+print(p, "is prime:", isprime(p), "  gap to the next prime:", nextprime(p) - p)
+print("greedy representation of a(5) has", len(greedy(401429925999155061)), "terms")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+122 = 113 + 7 + 2
+smallest n needing k terms: {0: 0, 1: 1, 2: 4, 3: 27, 4: 1354}
+0 = (empty sum)
+1 = 1
+4 = 3 + 1
+27 = 23 + 3 + 1
+1354 = 1327 + 23 + 3 + 1
+via prime gaps: [0, 1, 4, 27, 1354]
+401429925999153707 is prime: True   gap to the next prime: 1356
+greedy representation of a(5) has 5 terms
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:סדרות של מספרים שלמים]]
