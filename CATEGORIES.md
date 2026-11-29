@@ -2,7 +2,7 @@
 
 ## קטגוריות
 
-* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (135)
+* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (137)
 * [משפטים בתורת המספרים](categories/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (115)
 * [תורת המספרים האנליטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA.md) (98)
 * [פונקציות זטא](categories/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%96%D7%98%D7%90.md) (82)
@@ -138,7 +138,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (773)
+## כל הערכים לפי סדר האלף-בית (775)
 
 
 ### א
@@ -489,6 +489,7 @@
 * [מספר ארדש–וודס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%95%D7%95%D7%93%D7%A1.md) – Erdős–Woods number · בקורס: [שיעור 2](course/02-%D7%9E%D7%97%D7%9C%D7%A7-%D7%9E%D7%A9%D7%95%D7%AA%D7%A3-%D7%9E%D7%A7%D7%A1%D7%99%D7%9E%D7%9C%D7%99.md)
 * [מספר ארדש–ניקולא](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%A0%D7%99%D7%A7%D7%95%D7%9C%D7%90.md) – Erdős–Nicolas number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר אריתמטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99.md) – Arithmetic number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
+* [מספר בזבזני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%96%D7%91%D7%96%D7%A0%D7%99.md)
 * [מספר בינומי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99.md) – Binomial number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר בלום](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%9C%D7%95%D7%9D.md) – Blum integer · בקורס: [שיעור 7](course/07-%D7%A9%D7%90%D7%A8%D7%99%D7%95%D7%AA-%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA.md)
 * [מספר בריונו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A8%D7%99%D7%95%D7%A0%D7%95.md) – Brjuno number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
@@ -510,6 +511,7 @@
 * [מספר חזק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%96%D7%A7.md) – Powerful number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר חזק במיוחד](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%96%D7%A7%20%D7%91%D7%9E%D7%99%D7%95%D7%97%D7%93.md) – Highly powerful number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר חלק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%9C%D7%A7.md) – Smooth number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md), [שיעור 9](course/09-%D7%A1%D7%93%D7%A8%D7%99%D7%9D-%D7%A9%D7%9C-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA.md), [שיעור 17](course/17-%D7%90%D7%99%D7%A9%D7%99%D7%9D.md)
+* [מספר חסכני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%A1%D7%9B%D7%A0%D7%99.md)
 * [מספר חצי-ראשוני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%A6%D7%99-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99.md) – Semiprime · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md), [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md), [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
 * [מספר טאו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%90%D7%95.md) – Refactorable number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר טוטיינט דליל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%93%D7%9C%D7%99%D7%9C.md) – Sparsely totient number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
@@ -555,7 +557,7 @@
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number · בקורס: [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
 * [מספר רייזל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%99%D7%99%D7%96%D7%9C.md) – Riesel number · בקורס: [שיעור 16](course/16-%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA-%D7%A2%D7%9C-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר שאינו יתר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%90%D7%99%D7%A0%D7%95%20%D7%99%D7%AA%D7%A8.md) – Nonhypotenuse number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
-* [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md)
+* [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md) – Equidigital number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר שופע מאוד](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%A4%D7%A2%20%D7%9E%D7%90%D7%95%D7%93.md) – Highly abundant number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר שופע עצום](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%A4%D7%A2%20%D7%A2%D7%A6%D7%95%D7%9D.md) – Colossally abundant number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר שופע פרימיטיבי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%A4%D7%A2%20%D7%A4%D7%A8%D7%99%D7%9E%D7%99%D7%98%D7%99%D7%91%D7%99.md) – Primitive abundant number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)

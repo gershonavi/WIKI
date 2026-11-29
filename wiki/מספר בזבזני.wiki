@@ -1,0 +1,57 @@
+ב[[תורת המספרים]], '''מספר בזבזני''' (באנגלית: '''extravagant number''' או '''wasteful number''') הוא [[מספר טבעי]], בבסיס ספירה נתון, שיש לו '''פחות''' ספרות ממספר הספרות ב[[המשפט היסודי של האריתמטיקה|פירוק שלו לגורמים ראשוניים]] באותו בסיס (כולל המעריכים, ובלי מעריכים ששווים ל-1).{{הערה|name=d|1=<span dir="ltr">D. J. Darling, The Universal Book of Mathematics, Wiley, 2004, p. 102.</span>|כיווון=שמאל}} למשל, בבסיס 10 המספרים <math>4=2^2</math>, <math>6=2\times3</math>, <math>8=2^3</math> ו-<math>9=3^2</math> הם בזבזניים: לכל אחד מהם ספרה אחת, ובפירוק שתיים.
+
+המספרים הבזבזניים הראשונים בבסיס 10 הם
+:4, 6, 8, 9, 12, 18, 20, 22, 24, 26, 28, 30, 33, 34, 36, …
+(סדרה A046760 ב-OEIS; בדקנו בחישוב).
+
+יש אינסוף מספרים בזבזניים בכל בסיס.{{הערה|name=d}} למשל, בבסיס 10 כל מספר מהצורה <math>2p</math>, כאשר <math>p</math> ראשוני בן <math>k</math> ספרות שקטן מ-<math>5\cdot10^{k-1}</math>, הוא בזבזני: ל-<math>2p</math> יש <math>k</math> ספרות, ובפירוק <math>k+1</math>. כך גם <math>2\cdot11=22</math>, <math>2\cdot13=26</math> ו-<math>2\cdot17=34</math>.
+
+== הגדרה מתמטית ==
+יהי <math>b\gt1</math> בסיס הספירה, ויהי <math>K_b(n)=\lfloor\log_bn\rfloor+1</math> מספר הספרות של <math>n</math> בבסיס <math>b</math>. אם <math>n=\prod_{p\mid n}p^{v_p(n)}</math>, אז <math>n</math> בזבזני בבסיס <math>b</math> אם
+:<math>K_b(n)\lt\sum_{p\mid n}K_b(p)+\sum_{p^2\mid n}K_b\big(v_p(n)\big).</math>
+
+== שכיחות ==
+בניגוד ל[[מספר חסכני|מספרים החסכניים]], הבזבזניים הם רוב המספרים: בבסיס 10, שיעורם הוא 0.719 מתחת ל-1000, 0.771 מתחת ל-<math>10^4</math>, 0.806 מתחת ל-<math>10^5</math> ו-0.831 מתחת ל-<math>10^6</math> (בדקנו בחישוב). זה הגיוני: למספר טיפוסי יש כמה גורמים ראשוניים, וכל גורם "עולה" בממוצע יותר ספרות ממה שהוא תורם לגודל המספר.{{הערה|1=<span dir="ltr">R. G. E. Pinch, Economical Numbers, arXiv:math/9802046 (1998).</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import factorint, isprime
+
+def digits(n, b=10):
+    count = 0
+    while n:
+        n //= b
+        count += 1
+    return count
+
+def factorization_digits(n, b=10):
+    return sum(digits(p, b) + (digits(e, b) if e > 1 else 0)
+               for p, e in factorint(n).items())
+
+print("extravagant numbers:",
+      [n for n in range(2, 37) if factorization_digits(n) > digits(n)])
+print("2p extravagant when p < 5*10^(k-1):",
+      all(factorization_digits(2 * p) > digits(2 * p)
+          for p in range(3, 50000) if isprime(p) and p < 5 * 10 ** (digits(p) - 1)))
+for N in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6):
+    c = sum(1 for n in range(2, N) if factorization_digits(n) > digits(n))
+    print("below %7d: %6d extravagant, share %.3f" % (N, c, c / N))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+extravagant numbers: [4, 6, 8, 9, 12, 18, 20, 22, 24, 26, 28, 30, 33, 34, 36]
+2p extravagant when p < 5*10^(k-1): True
+below    1000:    719 extravagant, share 0.719
+below   10000:   7709 extravagant, share 0.771
+below  100000:  80597 extravagant, share 0.806
+below 1000000: 831231 extravagant, share 0.831
+</pre></div>
+
+== ראו גם ==
+* [[מספר שווה-ספרות]]
+* [[מספר חסכני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

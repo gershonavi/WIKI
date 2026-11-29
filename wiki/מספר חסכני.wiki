@@ -1,0 +1,64 @@
+ב[[תורת המספרים]], '''מספר חסכני''' (באנגלית: '''frugal number''') הוא [[מספר טבעי]], בבסיס ספירה נתון, שיש לו '''יותר''' ספרות ממספר הספרות ב[[המשפט היסודי של האריתמטיקה|פירוק שלו לגורמים ראשוניים]] באותו בסיס (כולל המעריכים, ובלי מעריכים ששווים ל-1).{{הערה|name=d|1=<span dir="ltr">D. J. Darling, The Universal Book of Mathematics, Wiley, 2004, p. 102.</span>|כיווון=שמאל}} למשל, בבסיס 10 המספרים <math>125=5^3</math>, <math>128=2^7</math>, <math>243=3^5</math> ו-<math>256=2^8</math> הם חסכניים: לכל אחד מהם שלוש ספרות, ובפירוק רק שתיים.
+
+המספרים החסכניים הראשונים בבסיס 10 הם
+:125, 128, 243, 256, 343, 512, 625, 729, 1024, 1029, 1215, 1250, 1280, …
+(סדרה A046759 ב-OEIS; בדקנו בחישוב). המספר החסכני הראשון שאינו חזקת ראשוני הוא <math>1029=3\times7^3</math>: ארבע ספרות, ובפירוק שלוש ("3", "7", "3").
+
+בבסיס 2, שלושים ושתיים הוא מספר חסכני: <math>32=2^5</math> נכתב בבסיס 2 כ-<math>100000=10^{101}</math> – שש ספרות במספר, וחמש בפירוק.
+
+המונח '''מספר כלכלי''' שימש לפעמים למספר חסכני, אבל גם למספר שהוא חסכני או [[מספר שווה-ספרות|שווה-ספרות]].{{הערה|name=p|1=<span dir="ltr">R. G. E. Pinch, Economical Numbers, arXiv:math/9802046 (1998).</span>|כיווון=שמאל}}
+
+== הגדרה מתמטית ==
+יהי <math>b\gt1</math> בסיס הספירה, ויהי <math>K_b(n)=\lfloor\log_bn\rfloor+1</math> מספר הספרות של <math>n</math> בבסיס <math>b</math>. אם <math>n=\prod_{p\mid n}p^{v_p(n)}</math>, אז <math>n</math> חסכני בבסיס <math>b</math> אם
+:<math>K_b(n)\gt\sum_{p\mid n}K_b(p)+\sum_{p^2\mid n}K_b\big(v_p(n)\big).</math>
+
+== תכונות ==
+* יש אינסוף מספרים חסכניים בכל בסיס. למשל, בבסיס 10 כל חזקה <math>2^k</math> עם <math>k\ge7</math> היא חסכנית: למספר <math>2^k</math> יש בערך <math>0.301k</math> ספרות, ובפירוק רק <math>1+K_{10}(k)</math> ספרות.
+* מספרים חסכניים נדירים: בבסיס 10 יש 8 מתחת ל-1000, 54 מתחת ל-<math>10^4</math>, 401 מתחת ל-<math>10^5</math> ו-3123 מתחת ל-<math>10^6</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import factorint
+
+def digits(n, b=10):
+    count = 0
+    while n:
+        n //= b
+        count += 1
+    return count
+
+def factorization_digits(n, b=10):
+    return sum(digits(p, b) + (digits(e, b) if e > 1 else 0)
+               for p, e in factorint(n).items())
+
+frugal = [n for n in range(2, 1300) if factorization_digits(n) < digits(n)]
+print("frugal numbers:", frugal)
+print("first frugal non-prime-power:",
+      next(n for n in frugal if len(factorint(n)) > 1), factorint(1029))
+print("32 in base 2:", bin(32)[2:], " factorization digits:", factorization_digits(32, 2))
+print("2^k frugal for 7 <= k < 200:",
+      all(factorization_digits(2 ** k) < digits(2 ** k) for k in range(7, 200)))
+for N in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6):
+    print("frugal numbers below %7d: %d"
+          % (N, sum(1 for n in range(2, N) if factorization_digits(n) < digits(n))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+frugal numbers: [125, 128, 243, 256, 343, 512, 625, 729, 1024, 1029, 1215, 1250, 1280]
+first frugal non-prime-power: 1029 {3: 1, 7: 3}
+32 in base 2: 100000  factorization digits: 5
+2^k frugal for 7 <= k < 200: True
+frugal numbers below    1000: 8
+frugal numbers below   10000: 54
+frugal numbers below  100000: 401
+frugal numbers below 1000000: 3123
+</pre></div>
+
+== ראו גם ==
+* [[מספר שווה-ספרות]]
+* [[מספר בזבזני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

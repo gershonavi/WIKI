@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (773)
+## ערכים (775)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -368,6 +368,7 @@
 * [מספר אכילס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%9B%D7%99%D7%9C%D7%A1.md) – Achilles number
 * [מספר ארדש–וודס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%95%D7%95%D7%93%D7%A1.md) – Erdős–Woods number
 * [מספר ארדש–ניקולא](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%A0%D7%99%D7%A7%D7%95%D7%9C%D7%90.md) – Erdős–Nicolas number
+* [מספר בזבזני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%96%D7%91%D7%96%D7%A0%D7%99.md)
 * [מספר בלום](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%9C%D7%95%D7%9D.md) – Blum integer
 * [מספר ג'וגה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%92%27%D7%95%D7%92%D7%94.md) – Giuga number
 * [מספר דודני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%93%D7%95%D7%93%D7%A0%D7%99.md) – Dudeney number
@@ -379,6 +380,7 @@
 * [מספר זייזל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%96%D7%99%D7%99%D7%96%D7%9C.md) – Zeisel number
 * [מספר חופשי מריבועים](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%95%D7%A4%D7%A9%D7%99%20%D7%9E%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%9D.md) – Square-free integer
 * [מספר חזק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%96%D7%A7.md) – Powerful number
+* [מספר חסכני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%97%D7%A1%D7%9B%D7%A0%D7%99.md)
 * [מספר טאו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%90%D7%95.md) – Refactorable number
 * [מספר טוטיינט דליל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%93%D7%9C%D7%99%D7%9C.md) – Sparsely totient number
 * [מספר טוטיינט משוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C.md) – Perfect totient number
@@ -410,7 +412,7 @@
 * [מספר קנינגהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham number
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number
 * [מספר שאינו יתר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%90%D7%99%D7%A0%D7%95%20%D7%99%D7%AA%D7%A8.md) – Nonhypotenuse number
-* [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md)
+* [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md) – Equidigital number
 * [מספר שטרמר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%98%D7%A8%D7%9E%D7%A8.md) – Størmer number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number
 * [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal number
