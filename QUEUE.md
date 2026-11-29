@@ -494,7 +494,7 @@ Additive number theory:
 - [x] Fourth power
 - [ ] Frobenioid
 - [x] Fueter–Pólya theorem
-- [ ] GCD matrix
+- [x] GCD matrix
 - [x] Generalized taxicab number
 - [ ] Glaisher–Kinkelin constant
 - [x] Granville number
