@@ -728,7 +728,7 @@ Additive number theory:
 - [ ] Klein polyhedron
 - [x] Minkowski–Hlawka theorem
 - [ ] Nosarzewska's inequality
-- [ ] Schinzel's theorem
+- [x] Schinzel's theorem
 - [ ] Core partition
 - [ ] Plane partition
 - [ ] Solid partition

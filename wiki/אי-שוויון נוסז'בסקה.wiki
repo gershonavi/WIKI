@@ -1,0 +1,80 @@
+ב[[גאומטריה של מספרים]], '''אי-שוויון נוסז'בסקה''' (באנגלית: '''Nosarzewska's inequality''') קושר את ה[[שטח]] וה[[היקף]] של [[קבוצה קמורה]] במישור למספר נקודות השריג (נקודות עם קואורדינטות שלמות) שהיא מכילה. לפיו, לקבוצה קמורה בעלת שטח <math>A</math> והיקף <math>P</math>, שמכילה <math>N</math> נקודות שריג,{{הערה|name=Ap|1=<span dir="ltr">T. M. Apostol, Lattice points, Cubo Matemática Educacional 2 (2000), 157–173, see p. 165.</span>|כיווון=שמאל}}
+:<math>A-\frac12P\lt N\le A+\frac12P+1.</math>
+מכאן שכאשר מודדים שטח של קבוצה קמורה ב"ספירת נקודות" (פלנימטר נקודות: רשת של נקודות על שקף, וספירת הנקודות שבתוך הצורה), השגיאה חסומה ביחס ישר להיקף.
+
+המשפט נקרא על שם מריה נוסז'בסקה, תלמידה של המתמטיקאי הפולני אדוארד מרצ'בסקי, שפרסמה אותו ב-1948. במאמרה היא כותבת שענתה על שאלה של [[הוגו שטיינהאוס]].{{הערה|1=<span dir="ltr">M. Nosarzewska, Évaluation de la différence entre l'aire d'une région plane convexe et le nombre des points aux coordonnées entières couverts par elle, Colloquium Mathematicum 1 (1948), 305–311.</span>|כיווון=שמאל}}
+
+== מקרים פרטיים והכללות ==
+המקרה <math>N=0</math> (כלומר: קבוצה קמורה שאין בה נקודות שריג מקיימת <math>A\lt\tfrac12P</math>) התגלה מחדש בידי אדוארד בנדר.{{הערה|1=<span dir="ltr">E. A. Bender, Area-perimeter relations for two-dimensional lattices, American Mathematical Monthly 69 (1962), 742–744.</span>|כיווון=שמאל}} את אותו מקרה פרטי הכלילו (עם קבוע גדול מ-<math>\tfrac12</math>) לתחומים שגבולם עקום ז'ורדן.{{הערה|1=<span dir="ltr">U. Schnell, S. Segura Gomis, Two problems concerning the area-perimeter ratio of lattice-point-free regions in the plane, Beiträge zur Algebra und Geometrie 37 (1996), 1–8.</span>|כיווון=שמאל}} אי-שוויון נוסז'בסקה הוכלל גם לקבוצות קמורות בממדים גבוהים, באי-שוויונות מאותה צורה שבהם הנפח מחליף את <math>A</math> ושטח הפנים מחליף את <math>P</math>.{{הערה|1=<span dir="ltr">J. Bokowski, H. Hadwiger, J. M. Wills, Eine Ungleichung zwischen Volumen, Oberfläche und Gitterpunktanzahl konvexer Körper im n-dimensionalen euklidischen Raum, Mathematische Zeitschrift 127 (1972), 363–364; J. Bokowski, A. M. Odlyzko, Lattice points and the volume/area ratio of convex bodies, Geometriae Dedicata 2 (1973), 249–254.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+* ריבוע סגור <math>[0,m]^2</math>: <math>A=m^2</math>, <math>P=4m</math>, <math>N=(m+1)^2=A+\tfrac12P+1</math>. כלומר, החסם העליון מתקבל בשוויון.
+* ריבוע פתוח <math>(0,m)^2</math>: <math>N=(m-1)^2=A-\tfrac12P+1</math>, קרוב לחסם התחתון.
+* רצועה דקה סביב קטע: אם מזיזים ריבוע <math>[0,m]\times[0,\varepsilon]</math> קצת למעלה, הוא לא מכיל אף נקודת שריג, ואז <math>N=0</math> ו-<math>A-\tfrac12P=m\varepsilon-m-\varepsilon\lt0</math>.
+* מצולע שריג (קודקודיו נקודות שריג): לפי [[משפט פיק]] <math>N=A+\tfrac B2+1</math>, כאשר <math>B</math> מספר נקודות השריג על השפה. מכיוון ש-<math>B\le P</math> (בין שתי נקודות שריג סמוכות על השפה המרחק לפחות 1), זה מקרה פרטי של החסם העליון.
+
+== קוד ==
+התוכנית בודקת את אי-השוויון על מעגלים אקראיים (מרכז ורדיוס אקראיים) ועל מצולעים קמורים אקראיים, וסופרת לכל אחד את נקודות השריג בדיוק. היא מדפיסה את הערכים הקיצוניים של <math>N-A</math> ביחס ל-<math>\tfrac P2</math>.
+<div dir="ltr"><pre>
+import math, random
+
+def hull(pts):
+    pts = sorted(set(pts))
+    cross = lambda o, a, b: (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+def polygon_stats(H):
+    n = len(H)
+    A = abs(sum(H[i][0] * H[(i + 1) % n][1] - H[(i + 1) % n][0] * H[i][1] for i in range(n))) / 2
+    P = sum(math.dist(H[i], H[(i + 1) % n]) for i in range(n))
+    xs, ys = [p[0] for p in H], [p[1] for p in H]
+    inside = lambda x, y: all((H[(i + 1) % n][0] - H[i][0]) * (y - H[i][1]) - (H[(i + 1) % n][1] - H[i][1]) * (x - H[i][0]) >= -1e-12
+                              for i in range(n))
+    N = sum(inside(x, y) for x in range(math.floor(min(xs)), math.ceil(max(xs)) + 1)
+                           for y in range(math.floor(min(ys)), math.ceil(max(ys)) + 1))
+    return A, P, N
+
+random.seed(7)
+lo, hi, ok = 1e9, -1e9, True
+for _ in range(3000):
+    if random.random() < 0.5:                       # a disc
+        cx, cy, r = random.uniform(0, 1), random.uniform(0, 1), random.uniform(0.05, 8)
+        A, P = math.pi * r * r, 2 * math.pi * r
+        N = sum((x - cx) ** 2 + (y - cy) ** 2 <= r * r for x in range(-10, 12) for y in range(-10, 12))
+    else:                                           # a random convex polygon
+        s = random.uniform(0.3, 10)
+        H = hull([(random.uniform(0, s), random.uniform(0, s * random.uniform(0.05, 1))) for _ in range(12)])
+        A, P, N = polygon_stats(H)
+    ok &= A - P / 2 < N <= A + P / 2 + 1
+    lo, hi = min(lo, (N - A) / (P / 2)), max(hi, (N - A - 1) / (P / 2))
+print("inequality holds in all 3000 tests:", ok)
+print("min (N - A)/(P/2) =", round(lo, 4), " (must be > -1);  max (N - A - 1)/(P/2) =", round(hi, 4), " (must be <= 1)")
+for m in (1, 2, 5):
+    print(f"closed square [0,{m}]^2: N = {(m + 1) ** 2}, A + P/2 + 1 = {m * m + 2 * m + 1}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+inequality holds in all 3000 tests: True
+min (N - A)/(P/2) = -0.6065  (must be > -1);  max (N - A - 1)/(P/2) = 0.4334  (must be <= 1)
+closed square [0,1]^2: N = 4, A + P/2 + 1 = 4
+closed square [0,2]^2: N = 9, A + P/2 + 1 = 9
+closed square [0,5]^2: N = 36, A + P/2 + 1 = 36
+</pre></div>
+
+== ראו גם ==
+* [[משפט פיק]]
+* [[גאומטריה של מספרים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

@@ -1,0 +1,69 @@
+ב[[גאומטריה של מספרים]], '''משפט שינצל''' (באנגלית: '''Schinzel's theorem''') הוא הטענה הבאה:
+
+'''משפט.''' לכל [[מספר טבעי|שלם חיובי]] <math>n</math> יש [[מעגל]] במישור האוקלידי שעובר בדיוק דרך <math>n</math> נקודות שריג (נקודות עם קואורדינטות שלמות).
+
+את המשפט הוכיח המתמטיקאי הפולני אנדז'יי שינצל, והוא נקרא על שמו.{{הערה|name=S|1=<span dir="ltr">A. Schinzel, Sur l'existence d'un cercle passant par un nombre donné de points aux coordonnées entières, L'Enseignement mathématique 4 (1958), 71–72.</span>|כיווון=שמאל}}{{הערה|name=H|1=<span dir="ltr">R. Honsberger, Mathematical Gems I, MAA, 1973, pp. 118–121.</span>|כיווון=שמאל}}
+
+== הוכחה ==
+שינצל הוכיח את המשפט בבנייה מפורשת. אם <math>n=2k</math> זוגי, המעגל
+:<math>\left(x-\frac{1}{2}\right)^2 + y^2 = \frac{1}{4}\, 5^{k-1}</math>
+עובר בדיוק דרך <math>n</math> נקודות שריג.{{הערה|name=S}} רדיוסו <math>5^{(k-1)/2}/2</math> ומרכזו <math>\left(\tfrac12,0\right)</math>. למשל, עבור <math>k=2</math> הרדיוס <math>\tfrac{\sqrt5}{2}</math>, והמעגל עובר דרך ארבע הנקודות <math>(0,\pm1)</math> ו-<math>(1,\pm1)</math>.
+
+כפל של שני האגפים ב-4 נותן משוואה שקולה בשלמים:
+:<math>(2x-1)^2 + (2y)^2 = 5^{k-1}.</math>
+זו הצגה של <math>5^{k-1}</math> כ[[סכום של שני ריבועים]], שבה הריבוע הראשון אי-זוגי והשני זוגי. לפי הנוסחה למספר ההצגות כסכום של שני ריבועים, יש בדיוק <math>4k</math> הצגות של <math>5^{k-1}</math> (כולל סימנים וסדר), ובכל הצגה אחד הריבועים אי-זוגי והשני זוגי, כי <math>5^{k-1}</math> אי-זוגי. מסימטריה, בחצי מההצגות הריבוע הראשון הוא האי-זוגי, ולכן יש בדיוק <math>2k</math> נקודות. למשל, <math>5^1=(\pm 1)^2 + (\pm 2)^2</math> נותן <math>2x-1=\pm1</math>, <math>2y=\pm2</math>, ארבע הנקודות שלמעלה.
+
+אם <math>n=2k+1</math> אי-זוגי, המעגל
+:<math>\left(x-\frac{1}{3}\right)^2 + y^2 = \frac{1}{9}\, 5^{2k}</math>
+עובר בדיוק דרך <math>n</math> נקודות שריג.{{הערה|name=S}} רדיוסו <math>5^k/3</math> ומרכזו <math>\left(\tfrac13,0\right)</math>. כאן המשוואה השקולה היא <math>(3x-1)^2+(3y)^2=5^{2k}</math>. יש <math>4(2k+1)</math> הצגות <math>5^{2k}=a^2+b^2</math>, ובדיוק באחת מכל ארבע מתקיימים <math>a\equiv2\pmod3</math> ו-<math>3\mid b</math>; לכן יש <math>2k+1</math> נקודות.
+
+== תכונות ==
+המעגלים של שינצל אינם המעגלים הקטנים ביותר שעוברים דרך מספר נתון של נקודות שריג, אבל יש להם יתרון: יש להם משוואה מפורשת.{{הערה|name=H}}
+
+== קוד ==
+התוכנית סופרת בדיוק את נקודות השריג על המעגלים של שינצל, בעזרת המשוואות השקולות בשלמים.
+<div dir="ltr"><pre>
+from math import isqrt
+
+def lattice_points(R, m):
+    """integer points on (x - 1/m)^2 + y^2 = R / m^2, i.e. (m x - 1)^2 + (m y)^2 = R"""
+    pts = []
+    for a in range(-isqrt(R), isqrt(R) + 1):
+        b = isqrt(R - a * a)
+        if b * b == R - a * a:
+            for bb in sorted({b, -b}):
+                if a % m == m - 1 and bb % m == 0:      # a = m x - 1, bb = m y
+                    pts.append(((a + 1) // m, bb // m))
+    return pts
+
+for k in range(1, 7):
+    pts = lattice_points(5 ** (k - 1), 2)
+    print(f"n = {2 * k:2}: circle (x-1/2)^2 + y^2 = 5^{k - 1}/4 has {len(pts)} points", pts if k <= 2 else "")
+for k in range(0, 6):
+    pts = lattice_points(5 ** (2 * k), 3)
+    print(f"n = {2 * k + 1:2}: circle (x-1/3)^2 + y^2 = 5^{2 * k}/9 has {len(pts)} points", pts if k <= 1 else "")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+n =  2: circle (x-1/2)^2 + y^2 = 5^0/4 has 2 points [(0, 0), (1, 0)]
+n =  4: circle (x-1/2)^2 + y^2 = 5^1/4 has 4 points [(0, -1), (0, 1), (1, -1), (1, 1)]
+n =  6: circle (x-1/2)^2 + y^2 = 5^2/4 has 6 points 
+n =  8: circle (x-1/2)^2 + y^2 = 5^3/4 has 8 points 
+n = 10: circle (x-1/2)^2 + y^2 = 5^4/4 has 10 points 
+n = 12: circle (x-1/2)^2 + y^2 = 5^5/4 has 12 points 
+n =  1: circle (x-1/3)^2 + y^2 = 5^0/9 has 1 points [(0, 0)]
+n =  3: circle (x-1/3)^2 + y^2 = 5^2/9 has 3 points [(-1, -1), (-1, 1), (2, 0)]
+n =  5: circle (x-1/3)^2 + y^2 = 5^4/9 has 5 points 
+n =  7: circle (x-1/3)^2 + y^2 = 5^6/9 has 7 points 
+n =  9: circle (x-1/3)^2 + y^2 = 5^8/9 has 9 points 
+n = 11: circle (x-1/3)^2 + y^2 = 5^10/9 has 11 points 
+</pre></div>
+
+== ראו גם ==
+* [[סכום של שני ריבועים]]
+* [[גאומטריה של מספרים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
