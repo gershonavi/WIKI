@@ -664,7 +664,7 @@ Additive number theory:
 - [x] Factorion
 - [x] Juggler sequence
 - [x] Kaprekar's routine
-- [ ] Meertens number
+- [x] Meertens number
 - [x] Narcissistic number
 - [ ] Perfect digit-to-digit invariant
 - [ ] Perfect digital invariant
