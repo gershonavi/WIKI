@@ -656,14 +656,14 @@ Additive number theory:
 - [ ] Tate duality
 - [ ] Twisted polynomial ring
 - [ ] Waldspurger formula
-- [ ] 6174
+- [x] 6174 (קיים: קבוע קפרקר)
 - [ ] Arboreal Galois representation
 - [ ] Arithmetic billiards
 - [ ] Dudeney number
 - [ ] Eventually stable polynomial
 - [ ] Factorion
 - [ ] Juggler sequence
-- [ ] Kaprekar's routine
+- [x] Kaprekar's routine
 - [ ] Meertens number
 - [ ] Narcissistic number
 - [ ] Perfect digit-to-digit invariant
