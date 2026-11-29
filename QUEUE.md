@@ -559,7 +559,7 @@ Additive number theory:
 - [x] Sixth power
 - [ ] Skew binary number system
 - [ ] Sparse ruler
-- [ ] Stoneham number
+- [x] Stoneham number
 - [ ] Sums of powers
 - [ ] Taniyama's problems
 - [ ] Tate twist

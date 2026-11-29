@@ -1,0 +1,61 @@
+ב[[מתמטיקה]], '''מספרי סטונהם''' (באנגלית: '''Stoneham numbers''') הם מחלקה מסוימת של [[מספר ממשי|מספרים ממשיים]], הקרויה על שם המתמטיקאי ריצ'רד ג. סטונהם (1920–1996). עבור [[מספרים זרים]] <math>b,c\gt 1</math>, מספר סטונהם <math>\alpha_{b,c}</math> מוגדר כך:
+:<math>\alpha_{b,c} = \sum_{n=c^k\gt 1} \frac{1}{b^n\, n} = \sum_{k=1}^\infty \frac{1}{b^{c^k}c^k}.</math>
+
+סטונהם הראה ב-1973 ש-<math>\alpha_{b,c}</math> הוא [[מספר נורמלי]] בבסיס <math>b</math> כאשר <math>c</math> ראשוני אי-זוגי ו-<math>b</math> הוא [[איבר פרימיטיבי|שורש פרימיטיבי]] מודולו <math>c^2</math>.{{הערה|1=<span dir="ltr">R. G. Stoneham, On absolute (j,ε)-normality in the rational fractions with applications to normal numbers, Acta Arithmetica 22 (1973), 277–286; R. G. Stoneham, On the uniform ε-distribution of residues within the periods of rational fractions with applications to normal numbers, Acta Arithmetica 22 (1973), 371–389.</span>|כיווון=שמאל}} ב-2002 הראו דייוויד ביילי וריצ'רד קרנדל שמספיק ש-<math>b,c\gt 1</math> יהיו זרים כדי ש-<math>\alpha_{b,c}</math> יהיה נורמלי בבסיס <math>b</math>.{{הערה|1=<span dir="ltr">D. H. Bailey, R. E. Crandall, Random Generators and Normal Numbers, Experimental Mathematics 11 (2002), 527–546.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+המספר <math>\alpha_{2,3}</math> הוא
+:<math>\alpha_{2,3}=\frac{1}{3\cdot 2^3}+\frac{1}{9\cdot 2^9}+\frac{1}{27\cdot 2^{27}}+\cdots=0.0418836808315\ldots</math>
+והוא נורמלי בבסיס 2: בפיתוח הבינארי שלו כל רצף של <math>L</math> ספרות מופיע בשכיחות גבולית <math>2^{-L}</math>.
+
+המספר <math>\alpha_{10,3}</math> מראה היטב את המבנה של מספרי סטונהם בבסיס עשר:
+:<math>\alpha_{10,3}=\frac{1}{3\cdot 10^3}+\frac{1}{9\cdot 10^9}+\cdots=0.000333333444444444444\ldots</math>
+האיבר הראשון תורם רצף של ספרות 3 החל מהמקום הרביעי, והאיבר השני "מוסיף" 1 לכל ספרה החל מהמקום העשירי. כל איבר הוא שבר מחזורי <math>\tfrac{1}{c^k}</math> שמוזז מאוד ימינה, ואורך המחזור של <math>\tfrac{1}{3^k}</math> בבסיס 10 גדל כמו <math>3^{k-2}</math>. כלומר, הפיתוח של <math>\alpha_{b,c}</math> הוא סכום של פיתוחים מחזוריים מוזזים של <math>\tfrac{1}{c^k}</math> עם מחזורים שהולכים וגדלים, וההוכחות של הנורמליות מנתחות את התפלגות הספרות בתוך המחזורים האלה (כפי שעולה גם מכותרות מאמריו של סטונהם).
+
+== חשיבות ==
+קשה מאוד להוכיח שמספר נתון הוא נורמלי. למשל, לא ידוע אם <math>\pi</math>, <math>e</math> או <math>\sqrt2</math> נורמליים באיזשהו בסיס. מספרי סטונהם הם מהדוגמאות המפורשות המעטות למספרים שהוכח שהם נורמליים, יחד עם דוגמאות כמו הקבוע של צ'מפרנאון. ביילי וקרנדל השתמשו בהם גם לבניית מחוללי מספרים פסאודו-אקראיים, כי אפשר לחשב ביעילות ספרות בינאריות שלהם החל ממקום כלשהו, בלי לחשב את הספרות שלפניו.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את <math>\alpha_{2,3}</math> ואת <math>\alpha_{10,3}</math>, ואת 200,000 הספרות הבינאריות הראשונות של <math>\alpha_{2,3}</math> (באריתמטיקה שלמה), וסופרת את השכיחויות של רצפים באורך 1, 2 ו-3. בדקנו בחישוב שכל השכיחויות קרובות ל-<math>2^{-L}</math>.
+<div dir="ltr"><pre>
+from collections import Counter
+from mpmath import mp, mpf
+
+mp.dps = 40
+def alpha(b, c, K=8):
+    return sum(mpf(1) / (mpf(b) ** (c ** k) * c ** k) for k in range(1, K))
+print(mp.nstr(alpha(2, 3), 25), mp.nstr(alpha(10, 3), 25))
+
+def leading_digits(b, c, N):
+    """approximately floor(b^N * alpha_{b,c}), as an integer"""
+    total, k = 0, 1
+    while c ** k <= N:
+        total += b ** (N - c ** k) // c ** k
+        k += 1
+    return total
+
+N = 200_000
+s = bin(leading_digits(2, 3, N))[2:].zfill(N)
+print(s[:48])
+for L in (1, 2, 3):
+    cnt = Counter(s[i:i + L] for i in range(N - L + 1))
+    total = sum(cnt.values())
+    print(L, {k: round(v / total, 4) for k, v in sorted(cnt.items())})
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+0.0418836808315029850712529 0.0003333334444444444444444445
+000010101011100011100011100011110110100001001011
+1 {'0': 0.5006, '1': 0.4994}
+2 {'00': 0.2505, '01': 0.25, '10': 0.25, '11': 0.2494}
+3 {'000': 0.1253, '001': 0.1253, '010': 0.1254, '011': 0.1247, '100': 0.1253, '101': 0.1248, '110': 0.1247, '111': 0.1247}
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">Y. Bugeaud, Distribution modulo one and Diophantine approximation, Cambridge Tracts in Mathematics 193, Cambridge University Press, 2012.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:תורת המספרים]]
