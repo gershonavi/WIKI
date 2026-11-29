@@ -1,0 +1,63 @@
+'''אי-שוויון טוראן–קוביליוס''' (באנגלית: '''Turán–Kubilius inequality''') הוא משפט ב[[תורת המספרים ההסתברותית]]. הוא שימושי בהוכחת תוצאות על ה[[סדר נורמלי של פונקציה אריתמטית|סדר הנורמלי]] של פונקציות אריתמטיות.{{הערה|name=T|1=<span dir="ltr">G. Tenenbaum, Introduction to Analytic and Probabilistic Number Theory, Cambridge Studies in Advanced Mathematics 46, Cambridge University Press, 1995, pp. 302–316.</span>|כיווון=שמאל}} [[פאל טוראן]] הוכיח את המשפט במקרה פרטי ב-1934, ויונאס קוביליוס הכליל אותו ב-1956 וב-1964.
+
+== ניסוח ==
+הניסוח הבא הוא של טננבאום.{{הערה|name=T}} ניסוחים אחרים מופיעים אצל נרקייביץ' ואצל קויוקרו ומורטי.{{הערה|1=<span dir="ltr">W. Narkiewicz, Number Theory, World Scientific, 1983, p. 243; A. C. Cojocaru, M. R. Murty, An Introduction to Sieve Methods and Their Applications, Cambridge University Press, 2005, pp. 45–46.</span>|כיווון=שמאל}}
+
+תהי <math>f</math> [[פונקציה אדיטיבית (תורת המספרים)|פונקציה אריתמטית אדיטיבית]] עם ערכים מרוכבים (כלומר <math>f(mn)=f(m)+f(n)</math> כאשר <math>m,n</math> זרים), ונסמן ב-<math>p</math> ראשוני כלשהו וב-<math>\nu</math> שלם חיובי כלשהו. נגדיר
+:<math>A(x)=\sum_{p^\nu \le x} f(p^\nu)\, p^{-\nu}\left(1-p^{-1}\right),\qquad B(x)^2 = \sum_{p^\nu \le x} \left| f(p^\nu) \right| ^2 p^{-\nu}.</math>
+אז יש פונקציה <math>\varepsilon(x)</math> ששואפת לאפס כש-<math>x</math> שואף לאינסוף, כך שלכל <math>x \ge 2</math>
+:<math>\frac{1}{x} \sum_{n \le x} |f(n) - A(x)|^2 \le (2 + \varepsilon(x))\, B(x)^2.</math>
+
+== משמעות ==
+אם בוחרים מספר <math>n\le x</math> באקראי, <math>A(x)</math> הוא בקירוב התוחלת של <math>f(n)</math>: המספר <math>p^\nu</math> מחלק את <math>n</math> "בדיוק" (כלומר <math>p^\nu\| n</math>) בהסתברות בערך <math>p^{-\nu}(1-p^{-1})</math>. אי-השוויון אומר שה[[שונות]] של <math>f(n)</math> חסומה בקבוע כפול <math>B(x)^2</math>. כלומר, <math>f</math> מתנהגת כמו סכום של משתנים מקריים כמעט בלתי תלויים, אחד לכל ראשוני.
+
+== שימושים ==
+טוראן פיתח את אי-השוויון כדי לתת הוכחה פשוטה יותר של [[משפט הארדי-רמנוג'אן]] על הסדר הנורמלי של <math>\omega(n)</math>, מספר המחלקים הראשוניים השונים של מספר שלם <math>n</math>.{{הערה|name=T}} הוכחה של טוראן מופיעה בספר של הרדי ורייט, סעיף 22.11.{{הערה|1=<span dir="ltr">G. H. Hardy, E. M. Wright, An Introduction to the Theory of Numbers, 6th ed., Oxford University Press, 2008, §22.11.</span>|כיווון=שמאל}}
+
+'''הדוגמה של ω(n).''' עבור <math>f=\omega</math> מתקיים <math>f(p^\nu)=1</math> לכל <math>p^\nu</math>, ולכן
+:<math>A(x)=\sum_{p^\nu\le x}p^{-\nu}(1-p^{-1})=\log\log x+O(1),\qquad B(x)^2=\sum_{p^\nu\le x}p^{-\nu}=\log\log x+O(1).</math>
+מאי-השוויון, יחד עם [[אי-שוויון צ'בישב]], נובע שלכל <math>\delta\gt 0</math> מספר ה-<math>n\le x</math> שעבורם <math>|\omega(n)-\log\log x|\gt(\log\log x)^{1/2+\delta}</math> הוא <math>o(x)</math>. זה בדיוק המשפט של הרדי ורמנוג'אן: לכמעט כל <math>n</math>, <math>\omega(n)\approx\log\log n</math>. טננבאום מוכיח את משפט הארדי-רמנוג'אן בדרך זו, ומזכיר בלי הוכחה שימושים נוספים.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת עבור <math>f=\omega</math> את <math>A(x)</math>, את <math>B(x)^2</math> ואת השונות <math>\tfrac1x\sum_{n\le x}|\omega(n)-A(x)|^2</math>, ובודקת שהשונות אכן קטנה מ-<math>2B(x)^2</math>. בפועל היא קטנה הרבה יותר בטווח הזה.
+<div dir="ltr"><pre>
+from math import log
+
+N = 10**6
+spf = list(range(N + 1))                     # smallest prime factor
+for i in range(2, int(N ** 0.5) + 1):
+    if spf[i] == i:
+        for j in range(i * i, N + 1, i):
+            if spf[j] == j:
+                spf[j] = i
+omega = [0] * (N + 1)
+for n in range(2, N + 1):
+    p, m = spf[n], n // spf[n]
+    omega[n] = omega[m] + (0 if m % p == 0 else 1)
+primes = [p for p in range(2, N + 1) if spf[p] == p]
+
+for x in (10**4, 10**5, 10**6):
+    A = B2 = 0.0
+    for p in primes:
+        if p > x:
+            break
+        pk = p
+        while pk <= x:                       # f(p^nu) = 1 for omega
+            A += (1 / pk) * (1 - 1 / p)
+            B2 += 1 / pk
+            pk *= p
+    V = sum((omega[n] - A) ** 2 for n in range(1, x + 1)) / x
+    print(x, round(A, 4), round(log(log(x)), 4), round(V, 4), round(2 * B2, 4))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+10000 2.4806 2.2203 0.7029 6.5073
+100000 2.7047 2.4435 0.8479 6.9557
+1000000 2.8872 2.6258 0.9821 7.3207
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האנליטית]]
+[[קטגוריה:פונקציות אריתמטיות]]

@@ -603,7 +603,7 @@ Additive number theory:
 - [x] Størmer's theorem
 - [ ] Szemerédi's theorem
 - [ ] Thomae's formula
-- [ ] Turán–Kubilius inequality
+- [x] Turán–Kubilius inequality
 - [ ] Wiener–Ikehara theorem
 - [x] Zsigmondy's theorem
 - [x] Erdős–Ulam problem
