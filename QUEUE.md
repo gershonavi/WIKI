@@ -835,7 +835,7 @@ Additive number theory:
 - [ ] Residue number system
 - [ ] Root of unity modulo n
 - [ ] Table of congruences
-- [ ] Thue's lemma
+- [x] Thue's lemma
 - [ ] Totative
 - [ ] Almost holomorphic modular form
 - [ ] Automorphic factor
