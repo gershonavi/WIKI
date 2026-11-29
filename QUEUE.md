@@ -546,7 +546,7 @@ Additive number theory:
 - [ ] Prosolvable group
 - [ ] Prouhet–Thue–Morse constant
 - [ ] Q-Pochhammer symbol
-- [ ] Quadratic irrational number
+- [x] Quadratic irrational number
 - [x] Random Fibonacci sequence
 - [x] Remainder (קיים: חילוק עם שארית)
 - [ ] Residue-class-wise affine group
