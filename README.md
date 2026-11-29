@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (723)
+## ערכים (725)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -313,6 +313,7 @@
 * [משפט למבק–מוזר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9C%D7%9E%D7%91%D7%A7%E2%80%93%D7%9E%D7%95%D7%96%D7%A8.md) – Lambek–Moser theorem
 * [משפט מידי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%93%D7%99.md) – Midy's theorem
 * [משפט מייסון–סטותרס](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%99%D7%A1%D7%95%D7%9F%E2%80%93%D7%A1%D7%98%D7%95%D7%AA%D7%A8%D7%A1.md) – Mason–Stothers theorem
+* [משפט מינקובסקי השני](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99%20%D7%94%D7%A9%D7%A0%D7%99.md)
 * [משפט סופי ז'רמן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%95%D7%A4%D7%99%20%D7%96%27%D7%A8%D7%9E%D7%9F.md) – Sophie Germain's theorem
 * [משפט סקולם–מאהלר–לך](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%A7%D7%95%D7%9C%D7%9D%E2%80%93%D7%9E%D7%90%D7%94%D7%9C%D7%A8%E2%80%93%D7%9C%D7%9A.md) – Skolem–Mahler–Lech theorem
 * [משפט פויטר–פוליה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%99%D7%98%D7%A8%E2%80%93%D7%A4%D7%95%D7%9C%D7%99%D7%94.md) – Fueter–Pólya theorem
@@ -801,6 +802,7 @@
 * [אידיאל השונה](pages/%D7%90%D7%99%D7%93%D7%99%D7%90%D7%9C%20%D7%94%D7%A9%D7%95%D7%A0%D7%94.md) – Different ideal
 * [אידיאל שבור](pages/%D7%90%D7%99%D7%93%D7%99%D7%90%D7%9C%20%D7%A9%D7%91%D7%95%D7%A8.md) – Fractional ideal
 * [בעיית מספר המחלקה](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%94%D7%9E%D7%97%D7%9C%D7%A7%D7%94.md) – Class number problem
+* [גאומטריה של מספרים](pages/%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) – Geometry of numbers
 * [דיסקרימיננטה של שדה מספרים](pages/%D7%93%D7%99%D7%A1%D7%A7%D7%A8%D7%99%D7%9E%D7%99%D7%A0%D7%A0%D7%98%D7%94%20%D7%A9%D7%9C%20%D7%A9%D7%93%D7%94%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) – Discriminant of an algebraic number field
 * [הבעיה התשיעית של הילברט](pages/%D7%94%D7%91%D7%A2%D7%99%D7%94%20%D7%94%D7%AA%D7%A9%D7%99%D7%A2%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%99%D7%9C%D7%91%D7%A8%D7%98.md) – Hilbert's ninth problem
 * [הדדיות ממעלה רביעית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A8%D7%91%D7%99%D7%A2%D7%99%D7%AA.md) – Quartic reciprocity

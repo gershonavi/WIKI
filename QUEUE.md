@@ -721,7 +721,7 @@ Additive number theory:
 - [x] Half-integer
 - [ ] Table of prime factors
 - [x] Singly and doubly even
-- [ ] Geometry of numbers
+- [x] Geometry of numbers
 - [ ] Minkowski's second theorem
 - [ ] Doignon's theorem
 - [ ] Ehrhart's volume conjecture

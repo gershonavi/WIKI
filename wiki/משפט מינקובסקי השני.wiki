@@ -1,0 +1,88 @@
+ב[[מתמטיקה]], '''משפט מינקובסקי השני''' (באנגלית: '''Minkowski's second theorem''') הוא תוצאה ב[[גאומטריה של מספרים]] על הערכים שמקבלת [[נורמה (מתמטיקה)|נורמה]] על סריג, ועל הנפח של התא היסודי שלו. הוא נקרא כך כי הוא חיזוק של [[משפט מינקובסקי]].
+
+== ההגדרות ==
+יהי <math>K</math> גוף [[קבוצה סגורה|סגור]], [[קבוצה קמורה|קמור]] וסימטרי ביחס לראשית, בעל נפח חיובי וסופי במרחב האוקלידי <math>\mathbb R^n</math>. '''פונקציית המרחק''' (או פונקציונל מינקובסקי) של <math>K</math> מוגדרת על ידי{{הערה|1=<span dir="ltr">C. L. Siegel, Lectures on the Geometry of Numbers, Springer, 1989, p. 6; J. W. S. Cassels, An Introduction to Diophantine Approximation, Cambridge, 1957, p. 154.</span>|כיווון=שמאל}}
+:<math>g(x) = \inf \left\{\lambda \in \mathbb{R} : x \in \lambda K \right\} .</math>
+זו נורמה, ובכיוון ההפוך, לכל נורמה <math>g</math> על <math>\mathbb R^n</math> מתאים הגוף <math>K = \left\{ x : g(x) \le 1 \right\}</math>.
+
+יהי <math>\Gamma</math> סריג ב-<math>\mathbb R^n</math>. '''המינימומים העוקבים''' של <math>K</math> (או של <math>g</math>) על <math>\Gamma</math> מוגדרים כך: <math>\lambda_k</math> הוא החסם התחתון של המספרים <math>\lambda</math> שעבורם <math>\lambda K</math> מכיל <math>k</math> וקטורים בלתי תלויים לינארית של <math>\Gamma</math>. מתקיים <math>0 \lt \lambda_1 \le \lambda_2 \le \cdots \le \lambda_n \lt \infty</math>.
+
+== המשפט ==
+המינימומים העוקבים מקיימים{{הערה|1=<span dir="ltr">J. W. S. Cassels, An Introduction to the Geometry of Numbers, Springer, 1971, p. 203; C. L. Siegel, Lectures on the Geometry of Numbers, p. 57.</span>|כיווון=שמאל}}
+:<math>\frac{2^n}{n!} \operatorname{vol}\left(\mathbb{R}^n/\Gamma\right) \le \lambda_1\lambda_2\cdots\lambda_n \operatorname{vol}(K)\le 2^n \operatorname{vol}\left(\mathbb{R}^n/\Gamma\right).</math>
+מכיוון ש-<math>\lambda_1^n\le\lambda_1\cdots\lambda_n</math>, אי-השוויון הימני גורר את המשפט הראשון של מינקובסקי: אם <math>\operatorname{vol}(K)\gt2^n\operatorname{vol}(\mathbb R^n/\Gamma)</math> אז <math>\lambda_1\lt1</math>, כלומר <math>K</math> מכיל נקודת סריג שונה מאפס.
+
+שני החסמים הדוקים. עבור <math>\Gamma=\mathbb Z^n</math> והקובייה <math>K=[-1,1]^n</math> (נפח <math>2^n</math>) כל <math>\lambda_i=1</math>, ומתקבל שוויון בצד ימין. עבור אותו סריג והצולבון <math>K=\{x:\sum|x_i|\le1\}</math> (נפח <math>\tfrac{2^n}{n!}</math>) גם כל <math>\lambda_i=1</math>, ומתקבל שוויון בצד שמאל.
+
+== הוכחה ==
+נבחר וקטורי סריג בלתי תלויים <math>b_1,\dots,b_n</math> עם <math>g(b_j)=\lambda_j</math>. (זהירות: הם בסיס של המרחב, אבל לא בהכרח בסיס של הסריג.)
+
+'''החסם התחתון.''' נתבונן ב[[פאון]] הקמור שקודקודיו <math>\pm b_j/\lambda_j</math>. כל הקודקודים ב-<math>K</math>, ולכן הפאון מוכל ב-<math>K</math>. הנפח שלו הוא <math>\tfrac{2^n}{n!\,\lambda_1\cdots\lambda_n}|\det(b_1,\dots,b_n)|</math>, ו-<math>|\det(b_1,\dots,b_n)|</math> הוא כפולה שלמה של נפח התא היסודי (המכפיל הוא האינדקס של התת-סריג שנוצר על ידי <math>b_1,\dots,b_n</math>). לכן <math>\operatorname{vol}(K)\ge\tfrac{2^n}{n!\,\lambda_1\cdots\lambda_n}\operatorname{vol}(\mathbb R^n/\Gamma)</math>.
+
+'''החסם העליון''' (סקיצה). לכל <math>j</math> נגדיר <math>f_j(x)</math> כמרכז המסה של קבוצת הנקודות של <math>K</math> שאפשר לכתוב בצורה <math>x+\sum_{i\lt j}a_ib_i</math> עם <math>a_i</math> ממשיים. ההעתקה
+:<math>h(x) = \sum_{i=1}^{n} (\lambda_i -\lambda_{i-1})\, \frac{f_i(x)}{2}\qquad(\lambda_0=0)</math>
+מכווצת את <math>K</math> בגורם <math>\lambda_i/2</math> "בכיוון" <math>b_i</math>, וה[[יעקוביאן]] שלה הוא <math>J=\tfrac{\lambda_1\cdots\lambda_n}{2^n}</math>. אם <math>p,q</math> בפנים של <math>K</math> ו-<math>p-q=\sum_{i\le k}a_ib_i</math> עם <math>a_k\ne0</math>, אז מקמירות וסימטריה <math>h(p)-h(q)</math> נמצא בפנים של <math>\lambda_kK</math> ואינו צירוף של <math>b_1,\dots,b_{k-1}</math>. אבל לפי הגדרת <math>\lambda_k</math>, כל נקודת סריג בפנים של <math>\lambda_kK</math> היא צירוף של <math>b_1,\dots,b_{k-1}</math>. לכן אין שתי נקודות שונות של <math>K'=h(K)</math> שההפרש ביניהן הוא וקטור סריג. כשמזיזים את כל החלקים של <math>K'</math> לתא היסודי שבראשית בעזרת וקטורי סריג, הם לא נחתכים, ולכן
+:<math>J\cdot\operatorname{vol}(K) = \operatorname{vol}(K') \le \operatorname{vol}\left(\mathbb R^n/\Gamma\right),</math>
+וזה החסם העליון.
+
+== קוד ==
+התוכנית מחשבת את המינימומים העוקבים עבור סריגים אקראיים במישור ובמרחב, עם כמה נורמות (אוקלידית, מקסימום, <math>\ell_1</math>), ובודקת שהמנה <math>\lambda_1\cdots\lambda_n\operatorname{vol}(K)/\operatorname{vol}(\mathbb R^n/\Gamma)</math> נמצאת בין <math>\tfrac{2^n}{n!}</math> ל-<math>2^n</math>.
+<div dir="ltr"><pre>
+import itertools, math, random
+import numpy as np
+
+def successive_minima(B, norm, R):
+    """lambda_1..lambda_n for the lattice spanned by the columns of B (coefficients up to R)"""
+    n = B.shape[0]
+    vecs = sorted(((norm(B @ np.array(c)), np.array(c)) for c in itertools.product(range(-R, R + 1), repeat=n) if any(c)),
+                  key=lambda t: t[0])
+    chosen, lams = [], []
+    for value, c in vecs:
+        if np.linalg.matrix_rank(np.array(chosen + [c])) == len(chosen) + 1:
+            chosen.append(c)
+            lams.append(value)
+            if len(chosen) == n:
+                return lams
+
+norms = {2: {"euclid": (lambda v: math.hypot(*v), math.pi), "max": (lambda v: max(map(abs, v)), 4.0),
+             "l1": (lambda v: sum(map(abs, v)), 2.0)},
+         3: {"euclid": (lambda v: float(np.linalg.norm(v)), 4 * math.pi / 3), "max": (lambda v: max(map(abs, v)), 8.0),
+             "l1": (lambda v: sum(map(abs, v)), 8 / 6)}}
+random.seed(1)
+for n, R, trials in ((2, 8, 300), (3, 4, 60)):
+    for name, (norm, vol) in norms[n].items():
+        ratios = []
+        for _ in range(trials):
+            B = np.zeros((n, n))
+            while abs(np.linalg.det(B)) < 0.5:                       # avoid very flat lattices
+                B = np.array([[random.uniform(-1.5, 1.5) for _ in range(n)] for _ in range(n)])
+            lams = successive_minima(B, norm, R)
+            ratios.append(math.prod(lams) * vol / abs(np.linalg.det(B)))
+        print(f"n={n} {name:6}: ratio in [{min(ratios):.4f}, {max(ratios):.4f}]   bounds [{2 ** n / math.factorial(n):.4f}, {2 ** n}]")
+
+for n in (2, 3):
+    I = np.eye(n)
+    print(f"Z^{n}: cube ratio {math.prod(successive_minima(I, lambda v: max(map(abs, v)), 2)) * 2 ** n:.1f} (= 2^n),",
+          f"cross-polytope ratio {math.prod(successive_minima(I, lambda v: sum(map(abs, v)), 2)) * 2 ** n / math.factorial(n):.4f} (= 2^n/n!)")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+n=2 euclid: ratio in [3.1416, 3.5984]   bounds [2.0000, 4]
+n=2 max   : ratio in [2.1059, 3.9938]   bounds [2.0000, 4]
+n=2 l1    : ratio in [2.0217, 3.9988]   bounds [2.0000, 4]
+n=3 euclid: ratio in [4.2295, 5.2148]   bounds [1.3333, 8]
+n=3 max   : ratio in [2.7414, 6.5635]   bounds [1.3333, 8]
+n=3 l1    : ratio in [2.7634, 6.1682]   bounds [1.3333, 8]
+Z^2: cube ratio 4.0 (= 2^n), cross-polytope ratio 2.0000 (= 2^n/n!)
+Z^3: cube ratio 8.0 (= 2^n), cross-polytope ratio 1.3333 (= 2^n/n!)
+</pre></div>
+
+== ראו גם ==
+* [[משפט מינקובסקי]]
+* [[גאומטריה של מספרים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תבניות ריבועיות]]
