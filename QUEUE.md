@@ -572,7 +572,7 @@ Additive number theory:
 - [ ] Converse theorem
 - [ ] Davenport–Erdős theorem
 - [ ] Davenport–Schmidt theorem
-- [ ] Eisenstein's theorem
+- [x] Eisenstein's theorem
 - [x] Erdős–Fuchs theorem
 - [ ] Erdős–Szemerédi theorem
 - [x] Euclid–Euler theorem (קיים: מספר משוכלל)

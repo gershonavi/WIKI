@@ -1,0 +1,56 @@
+ב[[מתמטיקה]], '''משפט אייזנשטיין''' (באנגלית: '''Eisenstein's theorem'''), הקרוי על שם המתמטיקאי הגרמני [[פרדיננד אייזנשטיין|גוטהולד אייזנשטיין]], עוסק במקדמים של כל [[טור חזקות]] עם מקדמים [[מספר רציונלי|רציונליים]] שמייצג [[פונקציה אלגברית]]. בעזרת המשפט קל להראות, למשל, שה[[פונקציה מעריכית|פונקציה המעריכית]] היא [[פונקציה טרנסצנדנטית]]. (אין לבלבל עם [[קריטריון אייזנשטיין]] לאי-פריקות של פולינומים.)
+
+== המשפט ==
+נניח ש-
+:<math>\sum_{n\ge0} a_n t^n</math>
+הוא טור חזקות פורמלי עם מקדמים רציונליים <math>a_n</math>, שיש לו [[רדיוס התכנסות]] חיובי ב[[המישור המרוכב|מישור המרוכב]], ובתוך עיגול ההתכנסות הוא מייצג [[פונקציה אנליטית]] שהיא למעשה פונקציה אלגברית (כלומר מקיימת משוואה פולינומית <math>P(t,f(t))=0</math> עם מקדמים רציונליים). משפט אייזנשטיין קובע שקיים שלם <math>A\ne 0</math> כך שכל המספרים <math>A^{n+1}a_n</math> שלמים.
+
+במילים אחרות, המכנים של המקדמים גדלים לכל היותר באופן מעריכי, ובהם מופיע רק מספר סופי של ראשוניים.
+
+=== פירוש p-אדי ===
+למשפט יש פירוש במונחי [[מספר p-אדי|מספרים <math>p</math>-אדיים]]: עם הרחבה מתאימה של הרעיון, רדיוס ההתכנסות ה-<math>p</math>-אדי של הטור הוא לפחות 1 כמעט לכל <math>p</math> (כלומר לכל הראשוניים שמחוץ לקבוצה סופית <math>S</math>). למעשה הטענה הזו מעט חלשה יותר, כי היא מתעלמת מסכום חלקי התחלתי של הטור, באופן שעשוי להשתנות עם <math>p</math>. עבור שאר הראשוניים, רדיוס ההתכנסות חיובי.
+
+== דוגמאות ==
+* '''הפונקציה המעריכית.''' <math>e^t=\sum_{n\ge 0}\tfrac{t^n}{n!}</math>. אילו הייתה אלגברית, היה קיים <math>A</math> כך ש-<math>A^{n+1}/n!</math> שלם לכל <math>n</math>. אבל אם <math>p</math> ראשוני שאינו מחלק את <math>A</math>, אז <math>p</math> מחלק את <math>n!</math> עבור <math>n\ge p</math> ואינו מחלק את <math>A^{n+1}</math>, סתירה. לכן <math>e^t</math> טרנסצנדנטית. באותו אופן גם <math>\log(1+t)=\sum_{n\ge1}\tfrac{(-1)^{n+1}}{n}t^n</math> טרנסצנדנטית, כי כל ראשוני מופיע במכנה של המקדם <math>1/p</math>.
+* '''שורש ריבועי.''' <math>\sqrt{1+t}=\sum_{n\ge0}\binom{1/2}{n}t^n=1+\tfrac12t-\tfrac18t^2+\tfrac1{16}t^3-\cdots</math> אלגברית, ואכן <math>4^n\binom{1/2}{n}</math> שלם לכל <math>n</math>, כך ש-<math>A=4</math> מתאים. הקשר הזה נותן, למשל, את השלמות של [[מספר קטלן|מספרי קטלן]]: <math>\tfrac{1-\sqrt{1-4t}}{2t}=\sum C_n t^n</math>.
+* '''שורש שלישי.''' באותו אופן, עבור <math>(1+t)^{1/3}</math> אפשר לבחור <math>A=9</math>.
+
+== היסטוריה ==
+המאמר המקורי של אייזנשטיין הוא הודעה קצרה מ-1852, "על תכונה כללית של פיתוחי טורים של כל הפונקציות האלגבריות".{{הערה|1=<span dir="ltr">G. Eisenstein, Über eine allgemeine Eigenschaft der Reihen-Entwicklungen aller algebraischen Funktionen (1852), in: Mathematische Gesammelte Werke, Band II, Chelsea, New York, 1975, pp. 765–767.</span>|כיווון=שמאל}} בזמן האחרון חקרו מחברים רבים חסמים מדויקים ואפקטיביים לקבוצה הסופית של הראשוניים החריגים ולגודל של <math>A</math>.{{הערה|1=<span dir="ltr">E. Bombieri, W. Gubler, Heights in Diophantine Geometry, Cambridge University Press, 2008, Chapter 11 ("A local Eisenstein theorem"), pp. 362–376.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+התוכנית הבאה בודקת ש-<math>A^n\binom{r}{n}</math> שלם לכל <math>n\lt 60</math>, עבור כמה מעריכים רציונליים <math>r</math> והבחירות המתאימות של <math>A</math>, ומראה שעבור <math>e^t</math> אין <math>A</math> כזה עד 30.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import factorial
+
+def gbinom(r, n):
+    v = F(1)
+    for k in range(n):
+        v *= r - k
+    return v / factorial(n)
+
+for r, A in ((F(1, 2), 4), (F(-1, 2), 4), (F(1, 3), 9), (F(2, 3), 9)):
+    print(r, A, all((A ** n * gbinom(r, n)).denominator == 1 for n in range(60)))
+
+# Catalan numbers from sqrt(1 - 4t)
+print([int(-(gbinom(F(1, 2), n + 1) * (-4) ** (n + 1)) / 2) for n in range(8)])
+
+# e^t: for every A <= 30 some A^(n+1)/n! fails to be an integer
+print(all(any(A ** (n + 1) % factorial(n) for n in range(60)) for A in range(1, 31)))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+1/2 4 True
+-1/2 4 True
+1/3 9 True
+2/3 9 True
+[1, 1, 2, 5, 14, 42, 132, 429]
+True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:מספרים טרנסצנדנטיים]]
