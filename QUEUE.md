@@ -524,7 +524,7 @@ Additive number theory:
 - [x] Magic square of squares
 - [x] Minimal polynomial of 2cos(2pi/n)
 - [x] Mirimanoff's congruence
-- [ ] Multipartition
+- [x] Multipartition
 - [x] Multiplicative digital root
 - [ ] Multiplicative independence
 - [x] Multiplicative partition

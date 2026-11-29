@@ -1,0 +1,68 @@
+ב[[תורת המספרים]] וב[[קומבינטוריקה]], '''רב-חלוקה''' (באנגלית: '''multipartition''') של מספר שלם חיובי <math>n</math> היא דרך לכתוב את <math>n</math> כסכום, שכל אחד ממחובריו הוא בעצמו [[פונקציית החלוקה (תורת המספרים)|חלוקה]] של מספר שלם.{{הערה|name=Andrews|1=<span dir="ltr">G. E. Andrews, A survey of multipartitions: congruences and identities, in: K. Alladi (ed.), Surveys in Number Theory, Developments in Mathematics 17, Springer, 2008, pp. 1–19.</span>|כיווון=שמאל}} המושג מופיע גם בתורת [[אלגברת לי|אלגבראות לי]] ובתורת ההצגות.{{הערה|1=<span dir="ltr">M. Fayers, Weights of multipartitions and representations of Ariki–Koike algebras, Advances in Mathematics 206 (2006), 112–144.</span>|כיווון=שמאל}}
+
+== רב-חלוקות בעלות r רכיבים ==
+רב-חלוקה בעלת <math>r</math> רכיבים של מספר שלם <math>n</math> היא <math>r</math>-יה של חלוקות <math>\lambda^{(1)},\dots,\lambda^{(r)}</math>, כאשר כל <math>\lambda^{(i)}</math> היא חלוקה של מספר <math>a_i\ge 0</math>, ו-<math>a_1+\cdots+a_r=n</math>. את מספר הרב-חלוקות בעלות <math>r</math> רכיבים של <math>n</math> מסמנים <math>P_r(n)</math>. עבור <math>r=1</math> זו פונקציית החלוקה הרגילה, <math>P_1(n)=p(n)</math>. אפשר לחשוב על רב-חלוקה בעלת <math>r</math> רכיבים כעל חלוקה של <math>n</math> שבה כל מחובר "צבוע" באחד מ-<math>r</math> צבעים.
+
+'''דוגמה.''' הרב-חלוקות בעלות 2 רכיבים של 2 הן
+:<math>(2,\ \varnothing),\quad (1+1,\ \varnothing),\quad (1,\ 1),\quad (\varnothing,\ 2),\quad (\varnothing,\ 1+1),</math>
+ולכן <math>P_2(2)=5</math>.
+
+=== פונקציה יוצרת ===
+מכיוון שרב-חלוקה היא <math>r</math> חלוקות בלתי תלויות, הפונקציה היוצרת שלה היא החזקה ה-<math>r</math> של הפונקציה היוצרת של <math>p(n)</math>:
+:<math>\sum_{n\ge 0}P_r(n)q^n=\prod_{k=1}^\infty\frac{1}{(1-q^k)^r}.</math>
+הערכים הראשונים:
+* <math>P_1(n)</math>: 1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, ...
+* <math>P_2(n)</math>: 1, 2, 5, 10, 20, 36, 65, 110, 185, 300, 481, ...
+* <math>P_3(n)</math>: 1, 3, 9, 22, 51, 108, 221, 429, 810, 1479, 2640, ...
+
+== קונגרואנציות ==
+את הקונגרואנציות של הפונקציה <math>P_r(n)</math> חקר א. או. ל. אטקין, בהמשך ל[[קונגרואנציות רמנוג'אן|קונגרואנציות של רמנוג'אן]] לפונקציית החלוקה.{{הערה|1=<span dir="ltr">A. O. L. Atkin, Ramanujan congruences for p<sub>−k</sub>(n), Canadian Journal of Mathematics 20 (1968), 67–78.</span>|כיווון=שמאל}} שתי דוגמאות פשוטות:
+* <math>P_2(5n+2)\equiv P_2(5n+3)\equiv P_2(5n+4)\equiv 0 \pmod 5</math>. למשל <math>P_2(2)=5</math>, <math>P_2(3)=10</math>, <math>P_2(4)=20</math>.
+* <math>P_3(3n+1)\equiv P_3(3n+2)\equiv 0 \pmod 3</math>. כאן יש הסבר פשוט: מודולו 3 מתקיים <math>(1-q^k)^3\equiv 1-q^{3k}</math>, ולכן <math>\prod(1-q^k)^{-3}\equiv\prod(1-q^{3k})^{-1}\pmod 3</math>, וזה טור שבו מופיעות רק חזקות של <math>q^3</math>.
+בדקנו בחישוב את שתי הקונגרואנציות לכל <math>n\le 300</math>.
+
+== בדיקה בחישוב ==
+<div dir="ltr"><pre>
+def P(r, N):
+    """Coefficients of prod_k (1 - q^k)^(-r) up to q^N."""
+    c = [0] * (N + 1)
+    c[0] = 1
+    for _ in range(r):
+        for k in range(1, N + 1):
+            for n in range(k, N + 1):
+                c[n] += c[n - k]
+    return c
+
+for r in (1, 2, 3):
+    print(r, P(r, 10))
+
+c2, c3 = P(2, 300), P(3, 300)
+print([j for j in range(5) if all(c2[5 * n + j] % 5 == 0 for n in range(59))])
+print([j for j in range(3) if all(c3[3 * n + j] % 3 == 0 for n in range(99))])
+
+# brute force: 2-component multipartitions of 2
+def partitions(n, largest=None):
+    largest = n if largest is None else largest
+    if n == 0:
+        yield ()
+        return
+    for k in range(min(n, largest), 0, -1):
+        for rest in partitions(n - k, k):
+            yield (k,) + rest
+print([(a, b) for m in range(3) for a in partitions(m) for b in partitions(2 - m)])
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+1 [1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42]
+2 [1, 2, 5, 10, 20, 36, 65, 110, 185, 300, 481]
+3 [1, 3, 9, 22, 51, 108, 221, 429, 810, 1479, 2640]
+[2, 3, 4]
+[1, 2]
+[((), (2,)), ((), (1, 1)), ((1,), (1,)), ((2,), ()), ((1, 1), ())]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:קומבינטוריקה]]
