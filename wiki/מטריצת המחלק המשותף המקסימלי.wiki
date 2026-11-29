@@ -1,0 +1,73 @@
+ב[[מתמטיקה]], '''מטריצת המחלק המשותף המקסימלי''' ('''מטריצת GCD''') היא [[מטריצה]] שנקראת לפעמים גם '''מטריצת סמית'''. את המחקר שלה התחיל ה. ג'. ס. סמית ב-1875. השראה חדשה הגיעה מהמאמר של בורק ולי (1992), שהוביל למחקר אינטנסיבי על הסינגולריות ועל ההתחלקות של מטריצות מסוג GCD. סקירה קצרה של המאמרים על מטריצות מסוג GCD עד אז מופיעה אצל האוקנן, וואנג וסילנפא (1997).{{הערה|שם=hws|1=<span dir="ltr">P. Haukkanen, J. Wang, J. Sillanpää, On Smith's determinant, Linear Algebra and Its Applications 258 (1997), pp. 251–269.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+תהי <math>S = (x_1, x_2, \ldots, x_n)</math> רשימה של מספרים שלמים חיוביים. המטריצה <math>(S)</math> מסדר <math>n \times n</math>, שהאיבר ה-<math>ij</math> שלה הוא [[מחלק משותף מקסימלי|המחלק המשותף המקסימלי]] <math>\gcd(x_i, x_j)</math>, נקראת '''מטריצת GCD''' על <math>S</math>. '''מטריצת LCM''' <math>[S]</math>, של [[כפולה משותפת מינימלית|הכפולה המשותפת המינימלית]], מוגדרת באופן דומה.{{הערה|שם=bl|1=<span dir="ltr">K. Bourque, S. Ligh, On GCD and LCM matrices, Linear Algebra and Its Applications 174 (1992), pp. 65–74.</span>|כיווון=שמאל}}{{הערה|שם=hong|1=<span dir="ltr">S. Hong, On the Bourque–Ligh conjecture of least common multiple matrices, Journal of Algebra 218 (1999), pp. 216–228.</span>|כיווון=שמאל}}
+
+'''דוגמה.''' מטריצת GCD על <math>(1, 2, \dots, 6)</math> היא
+:<math>\begin{pmatrix}
+1 & 1 & 1 & 1 & 1 & 1 \\
+1 & 2 & 1 & 2 & 1 & 2 \\
+1 & 1 & 3 & 1 & 1 & 3 \\
+1 & 2 & 1 & 4 & 1 & 2 \\
+1 & 1 & 1 & 1 & 5 & 1 \\
+1 & 2 & 3 & 2 & 1 & 6
+\end{pmatrix}.</math>
+
+המחקר של מטריצות מסוג GCD התחיל אצל סמית (1875), שחישב את ה[[דטרמיננטה]] של כמה מטריצות GCD ו-LCM. סמית הראה, בין היתר, שהדטרמיננטה של המטריצה <math>(\gcd(i, j))</math> מסדר <math>n \times n</math> היא <math>\varphi(1)\varphi(2)\cdots\varphi(n)</math>, כאשר <math>\varphi</math> היא [[פונקציית אוילר]].{{הערה|1=<span dir="ltr">H. J. S. Smith, On the value of a certain arithmetical determinant, Proceedings of the London Mathematical Society 7 (1875), pp. 208–213.</span>|כיווון=שמאל}} למשל, עבור המטריצה שלמעלה הדטרמיננטה היא <math>1 \cdot 1 \cdot 2 \cdot 2 \cdot 4 \cdot 2 = 32</math>. (בדקנו בחישוב את הנוסחה לכל <math>n \le 10</math>.)
+
+'''למה זה נכון.''' לפי הזהות <math>\sum_{d \mid m} \varphi(d) = m</math>,
+:<math>\gcd(i, j) = \sum_{d \mid \gcd(i, j)} \varphi(d) = \sum_{d = 1}^n E_{id}\,\varphi(d)\,E_{jd},</math>
+כאשר <math>E_{id} = 1</math> אם <math>d \mid i</math> ו-0 אחרת. כלומר <math>(\gcd(i, j)) = E\,\Delta\,E^T</math>, עם <math>\Delta = \operatorname{diag}(\varphi(1), \dots, \varphi(n))</math>. המטריצה <math>E</math> משולשית תחתונה עם אחדות באלכסון (כי <math>d \mid i</math> גורר <math>d \le i</math>), ולכן הדטרמיננטה שלה היא 1, והדטרמיננטה של מטריצת ה-GCD היא <math>\det \Delta = \varphi(1)\cdots\varphi(n)</math>.
+
+== השערת בורק–לי ==
+בורק ולי (1992) שיערו שמטריצת LCM על קבוצה <math>S</math> שסגורה ל-GCD (כלומר <math>\gcd(a, b) \in S</math> לכל <math>a, b \in S</math>) היא הפיכה.{{הערה|שם=bl}} ההשערה הופרכה על ידי האוקנן, וואנג וסילנפא (1997), ואחר כך על ידי הונג (1999).{{הערה|שם=hws}}{{הערה|שם=hong}} גישה בעזרת [[סריג (מבנה סדור)|תורת הסריגים]] מופיעה אצל קורקי, מטילה והאוקנן (2019).{{הערה|שם=kmh|1=<span dir="ltr">I. Korkee, M. Mattila, P. Haukkanen, A lattice-theoretic approach to the Bourque–Ligh conjecture, Linear and Multilinear Algebra 67 (2019), no. 12, pp. 2471–2487.</span>|כיווון=שמאל}}
+
+ה[[דוגמה נגדית]] שהציגו האוקנן, וואנג וסילנפא היא <math>S = \{1, 2, 3, 4, 5, 6, 10, 45, 180\}</math>, וזו של הונג היא <math>S = \{1, 2, 3, 5, 36, 230, 825, 227700\}</math>. דוגמה נגדית שמורכבת ממספרים אי-זוגיים היא <math>S = \{1, 3, 5, 7, 195, 291, 1407, 4025, 1020180525\}</math>. (בדקנו בחישוב שכל שלוש הקבוצות סגורות ל-GCD, ושהדטרמיננטה של מטריצת ה-LCM על כל אחת מהן היא 0.) מבנה "הקובייה" של הקבוצות האלה ביחס ליחס ההתחלקות מוסבר אצל קורקי, מטילה והאוקנן.{{הערה|שם=kmh}}
+
+== התחלקות ==
+תהי <math>S = (x_1, x_2, \ldots, x_n)</math> קבוצה סגורה למחלקים (כלומר כל מחלק של איבר ב-<math>S</math> שייך גם הוא ל-<math>S</math>). אז מטריצת ה-GCD <math>(S)</math> מחלקת את מטריצת ה-LCM <math>[S]</math> בחוג המטריצות <math>n \times n</math> מעל השלמים: יש מטריצה שלמה <math>B</math> כך ש-<math>[S] = B(S)</math>.{{הערה|שם=bl}} מכיוון שהמטריצות <math>(S)</math> ו-<math>[S]</math> סימטריות, גם <math>[S] = (S)B^T</math>, כך שההתחלקות מימין זהה להתחלקות משמאל, ואפשר לדבר פשוט על התחלקות. (בדקנו בחישוב עבור קבוצת המחלקים של 360, שבה יש 24 איברים, ש-<math>[S](S)^{-1}</math> היא מטריצה שלמה.)
+
+בספרות יש מספר רב של הכללות ואנלוגים לתוצאת ההתחלקות הבסיסית הזו.
+
+== ערכים עצמיים מוכללים ==
+עבור <math>S = \{1, 2, \ldots, n\}</math>, ה[[ערך עצמי|ערכים העצמיים]] המוכללים של מטריצת ה-LCM <math>[S]</math> ביחס למטריצת ה-GCD המתאימה <math>(S)</math> הם הערכים <math>\lambda</math> שמקיימים
+:<math>\det([S] - \lambda(S)) = 0.</math>
+מריקוסקי, האוקנן, סאסאקי וטוסאוואינן (2025) השוו את הבעיה הזו לבעיית הערכים העצמיים המוכללים המקבילה למטריצות MAX ו-MIN. הם מצאו את הערכים העצמיים המוכללים של MAX–MIN לכל <math>n \ge 1</math>, והראו שהתוצאה המקבילה ל-LCM–GCD נכונה עבור <math>n \le 4</math>, אבל אינה נכונה באופן כללי עבור <math>n > 4</math>.{{הערה|1=<span dir="ltr">J. K. Merikoski, P. Haukkanen, A. Sasaki, T. Tossavainen, On Generalized Eigenvalues of MAX Matrices to MIN Matrices and LCM Matrices to GCD Matrices, Journal of Integer Sequences 28 (2025), Article 25.7.1.</span>|כיווון=שמאל}}
+
+== נורמות של מטריצות ==
+בספרות יש כמה תוצאות על נורמות של מטריצות מסוג GCD. שתי תוצאות בסיסיות עוסקות בהתנהגות האסימפטוטית של נורמת <math>\ell_p</math> של מטריצות GCD ו-LCM על <math>S = \{1, 2, \dots, n\}</math>.{{הערה|שם=ht|1=<span dir="ltr">P. Haukkanen, L. Tóth, Inertia, positive definiteness and ℓ<sub>p</sub> norm of GCD and LCM matrices and their unitary analogs, Linear Algebra and Its Applications 558 (2018), pp. 1–24.</span>|כיווון=שמאל}}
+
+בהינתן <math>p \in \mathbb N^+</math>, נורמת <math>\ell_p</math> של מטריצה <math>A</math> מסדר <math>n \times n</math> מוגדרת כך:
+:<math>\Vert A \Vert_p = \left(\sum_{i=1}^n \sum_{j=1}^n |a_{ij}|^p\right)^{1/p}.</math>
+תהי <math>S = \{1, 2, \dots, n\}</math>. אם <math>p \ge 2</math>, אז
+:<math>\Vert (S) \Vert_p = C_p^{1/p}\, n^{1 + (1/p)} + O\!\left(n^{(1/p) - p}E_p(n)\right),</math>
+כאשר
+:<math>C_p := \frac{2\zeta(p) - \zeta(p+1)}{(p+1)\zeta(p+1)},</math>
+ו-<math>E_p(x) = x^p</math> עבור <math>p > 2</math> ו-<math>E_2(x) = x^2 \log x</math>. בנוסף, אם <math>p \ge 1</math>, אז
+:<math>\Vert [S] \Vert_p = D_p^{1/p}\, n^{2 + (2/p)} + O\!\left(n^{(2/p) + 1}(\log n)^{2/3}(\log\log n)^{4/3}\right),</math>
+כאשר
+:<math>D_p := \frac{\zeta(p + 2)}{(p+1)^2\zeta(p)}.</math>
+כאן <math>\zeta</math> היא [[פונקציית זטא של רימן]].
+
+== פירוקים ==
+תהי <math>f</math> [[פונקציה אריתמטית]], ותהי <math>S = (x_1, x_2, \ldots, x_n)</math> קבוצה של מספרים שלמים חיוביים שונים. המטריצה <math>(S)_f = \left(f(\gcd(x_i, x_j))\right)</math> נקראת מטריצת ה-GCD על <math>S</math> שקשורה ל-<math>f</math>. מטריצת ה-LCM <math>[S]_f</math> על <math>S</math> שקשורה ל-<math>f</math> מוגדרת באופן דומה. משתמשים גם בסימונים <math>(S)_f = f(S)</math> ו-<math>[S]_f = f[S]</math>.
+
+תהי <math>S</math> קבוצה סגורה ל-GCD. אז
+:<math>(S)_f = E\Delta E^T,</math>
+כאשר <math>E</math> היא המטריצה מסדר <math>n \times n</math> שמוגדרת על ידי
+:<math>e_{ij} = \begin{cases} 1, & x_j \mid x_i, \\ 0, & x_j \nmid x_i, \end{cases}</math>
+ו-<math>\Delta</math> היא ה[[מטריצה אלכסונית]] מסדר <math>n \times n</math> שאיברי האלכסון שלה הם
+:<math>\delta_i = \sum_{d \mid x_i,\ d \nmid x_t\ \forall\, x_t \lt x_i} (f \star \mu)(d).</math>
+כאן <math>\star</math> היא [[קונבולוציית דיריכלה]] ו-<math>\mu</math> היא [[פונקציית מביוס]]. (בדקנו בחישוב את הפירוק עבור <math>f(n) = n</math>, שבו <math>f \star \mu = \varphi</math>, על קבוצת הדוגמה הנגדית של האוקנן, וואנג וסילנפא.)
+
+בנוסף, אם <math>f</math> [[פונקציה כפלית]] שאינה מתאפסת, אז
+:<math>[S]_f = \Lambda E \Delta' E^T \Lambda,</math>
+כאשר <math>\Lambda</math> ו-<math>\Delta'</math> הן המטריצות האלכסוניות מסדר <math>n \times n</math> שאיברי האלכסון שלהן הם <math>\lambda_i = f(x_i)</math> ו-
+:<math>\delta_i' = \sum_{d \mid x_i,\ d \nmid x_t\ \forall\, x_t \lt x_i} \left(\tfrac{1}{f} \star \mu\right)(d).</math>
+אם <math>S</math> סגורה למחלקים, אז <math>\delta_i = (f \star \mu)(x_i)</math> ו-<math>\delta_i' = \left(\tfrac{1}{f} \star \mu\right)(x_i)</math>.{{הערה|שם=ht}}
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:תורת המספרים]]

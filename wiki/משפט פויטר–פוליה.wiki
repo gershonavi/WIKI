@@ -1,0 +1,59 @@
+'''משפט פויטר–פוליה''', שהוכיחו לראשונה רודולף פויטר ו[[ג'ורג' פוליה]], קובע ש[[פונקציית זיווג|פונקציות הזיווג]] ה[[פולינום|פולינומיות]] הריבועיות היחידות הן פולינומי קנטור.
+
+== מבוא ==
+ב-1878 הראה [[גאורג קנטור]] שהפולינום שנקרא היום '''פולינום קנטור'''{{הערה|שם=cantor|1=<span dir="ltr">G. Cantor, Ein Beitrag zur Mannigfaltigkeitslehre, Journal für die reine und angewandte Mathematik 84 (1878), pp. 242–258.</span>|כיווון=שמאל}}
+:<math>P(x, y) := \frac{1}{2}\left((x + y)^2 + 3x + y\right) = \frac{x^2 + 2xy + 3x + y^2 + y}{2} = x + \frac{(x + y)(x + y + 1)}{2} = \binom{x}{1} + \binom{x + y + 1}{2}</math>
+הוא העתקה [[פונקציה חד-חד-ערכית ועל|חד-חד-ערכית ועל]] מ-<math>\mathbb N^2</math> ל-<math>\mathbb N</math> (כאן <math>\mathbb N = \{0, 1, 2, \dots\}</math>). גם הפולינום שמתקבל מהחלפת המשתנים הוא פונקציית זיווג.
+
+'''איך הוא עובד.''' מסדרים את נקודות הסריג <math>(x, y)</math> לפי ה"אלכסונים" <math>x + y = s</math>: על האלכסון ה-<math>s</math> יש <math>s + 1</math> נקודות, ולפניו יש <math>1 + 2 + \dots + s = \tfrac{s(s+1)}{2}</math> נקודות. לכן <math>P(x, y) = \tfrac{s(s+1)}{2} + x</math> הוא פשוט המיקום של <math>(x, y)</math> בספירה אלכסון אחרי אלכסון:
+{| class="wikitable" style="text-align:center; direction:ltr"
+! (x, y) !! (0,0) !! (0,1) !! (1,0) !! (0,2) !! (1,1) !! (2,0) !! (0,3) !! ...
+|-
+! P(x, y)
+| 0 || 1 || 2 || 3 || 4 || 5 || 6 || ...
+|}
+(בדקנו בחישוב שעל כל הנקודות עם <math>x + y \lt 60</math> הערכים הם בדיוק <math>0, 1, \dots, 1829</math>, כל אחד פעם אחת.)
+
+פויטר בדק אם יש פולינומים ריבועיים אחרים עם התכונה הזו, והגיע למסקנה שאין, בהנחה ש-<math>P(0, 0) = 0</math>. הוא כתב על כך לפוליה, שהראה שהמשפט נכון גם בלי ההנחה הזו.{{הערה|שם=fp|1=<span dir="ltr">R. Fueter, G. Pólya, Rationale Abzählung der Gitterpunkte, Vierteljahrsschrift der Naturforschenden Gesellschaft in Zürich 68 (1923), pp. 380–386.</span>|כיווון=שמאל}}
+
+=== ניסוח ===
+אם <math>P</math> פולינום ריבועי ממשי בשני משתנים, שהצמצום שלו ל-<math>\mathbb N^2</math> הוא התאמה חד-חד-ערכית ועל מ-<math>\mathbb N^2</math> ל-<math>\mathbb N</math>, אז
+:<math>P(x, y) = \frac{1}{2}\left((x + y)^2 + 3x + y\right)</math>
+או
+:<math>P(x, y) = \frac{1}{2}\left((y + x)^2 + 3y + x\right).</math>
+
+=== הוכחה ===
+ההוכחה המקורית קשה באופן מפתיע: היא משתמשת ב[[משפט לינדמן-ויירשטראס]] כדי להוכיח את ה[[מספר טרנסצנדנטי|טרנסצנדנטיות]] של <math>e^a</math> עבור [[מספר אלגברי]] <math>a \ne 0</math>.{{הערה|1=<span dir="ltr">C. Smoryński, Logical Number Theory I: An Introduction, Springer-Verlag, 1991, Chapters I.4–I.5.</span>|כיווון=שמאל}} ב-2002 פרסם מ. א. וסמירנוב הוכחה אלמנטרית לתוצאה.{{הערה|1=<span dir="ltr">M. A. Vsemirnov, Two elementary proofs of the Fueter–Pólya theorem on pairing polynomials, St. Petersburg Mathematical Journal 13 (2002), no. 5, pp. 705–715; correction: ibid. 14 (2003), no. 5, p. 887.</span>|כיווון=שמאל}}
+
+== השערת פויטר–פוליה ==
+המשפט קובע שפולינום קנטור הוא פולינום הזיווג ה'''ריבועי''' היחיד בין <math>\mathbb N^2</math> ל-<math>\mathbb N</math> (עד כדי החלפת המשתנים). ההשערה היא שאלה פולינומי הזיווג היחידים, מכל מעלה שהיא.
+
+== ממדים גבוהים יותר ==
+הכללה של פולינום קנטור לממדים גבוהים יותר היא:{{הערה|1=<span dir="ltr">P. Chowla, On some polynomials which represent every natural number exactly once, Det Kongelige Norske Videnskabers Selskab Forhandlinger (Trondheim) 34 (1961), pp. 8–9.</span>|כיווון=שמאל}}
+:<math>P_n(x_1, \ldots, x_n) = \sum_{k=1}^n \binom{k - 1 + \sum_{j=1}^k x_j}{k} = x_1 + \binom{x_1 + x_2 + 1}{2} + \cdots + \binom{x_1 + \cdots + x_n + n - 1}{n}.</math>
+סכום ה[[מקדם בינומי|מקדמים הבינומיים]] האלה הוא פולינום ממעלה <math>n</math> ב-<math>n</math> משתנים. זה רק אחד מלפחות <math>(n-1)!</math> פולינומי "אריזה" לא-שקולים ב-<math>n</math> ממדים.{{הערה|1=<span dir="ltr">A. Sánchez Flores, A family of (n−1)! diagonal polynomial orders of N<sup>n</sup>, Order 12 (1995), no. 2, pp. 173–187.</span>|כיווון=שמאל}} (בדקנו בחישוב, עבור <math>n = 3</math> ועבור כל השלשות עם <math>x_1 + x_2 + x_3 \lt 20</math>, שהערכים הם בדיוק <math>0, 1, 2, \dots</math> בלי חזרות.)
+
+<div dir="ltr">
+<pre>
+from math import comb
+
+def cantor(*xs):
+    s = t = 0
+    for k, x in enumerate(xs, 1):
+        t += x
+        s += comb(k - 1 + t, k)
+    return s
+
+print([cantor(x, y) for (x, y) in [(0, 0), (0, 1), (1, 0), (0, 2), (1, 1), (2, 0)]])   # [0, 1, 2, 3, 4, 5]
+</pre>
+</div>
+
+== קישורים חיצוניים ==
+<div dir="ltr">
+* M. B. Nathanson, Cantor polynomials and the Fueter–Pólya theorem, arXiv:1512.08261, 2015.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

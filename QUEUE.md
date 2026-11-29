@@ -493,7 +493,7 @@ Additive number theory:
 - [ ] Formulas for generating Pythagorean triples
 - [x] Fourth power
 - [ ] Frobenioid
-- [ ] Fueter–Pólya theorem
+- [x] Fueter–Pólya theorem
 - [ ] GCD matrix
 - [x] Generalized taxicab number
 - [ ] Glaisher–Kinkelin constant
