@@ -763,7 +763,7 @@ Additive number theory:
 - [ ] Goodstein's theorem
 - [x] Gould's sequence
 - [x] Hemiperfect number
-- [ ] Hermite number
+- [x] Hermite number
 - [x] Highly powerful number
 - [x] Hofstadter sequence
 - [x] Hyperfactorial
