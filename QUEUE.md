@@ -609,7 +609,7 @@ Additive number theory:
 - [ ] Erdős–Ulam problem
 - [ ] Field with one element
 - [ ] Hall's conjecture
-- [ ] Mason–Stothers theorem
+- [x] Mason–Stothers theorem
 - [ ] N conjecture
 - [ ] Szpiro's conjecture
 - [ ] Vojta's conjecture

@@ -1,0 +1,75 @@
+'''משפט מייסון–סטותרס''' (באנגלית: '''Mason–Stothers theorem'''), או בקיצור '''משפט סטותרס''', הוא משפט מתמטי על [[פולינום|פולינומים]], המקביל ל[[השערת abc]] עבור מספרים שלמים. הוא קרוי על שם וולטר וילסון סטותרס, שפרסם אותו ב-1981,{{הערה|1=<span dir="ltr">W. W. Stothers, Polynomial identities and hauptmoduln, Quarterly Journal of Mathematics (2) 32 (1981), 349–370.</span>|כיווון=שמאל}} ועל שם ר. ק. מייסון, שגילה אותו מחדש זמן קצר אחר כך.{{הערה|1=<span dir="ltr">R. C. Mason, Diophantine Equations over Function Fields, London Mathematical Society Lecture Note Series 96, Cambridge University Press, 1984.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+'''משפט.''' יהיו <math>a(t)</math>, <math>b(t)</math> ו-<math>c(t)</math> פולינומים זרים מעל שדה, כך ש-<math>a + b = c</math>, ולא לכולם נגזרת אפס. אז
+:<math>\max\{\deg(a),\deg(b),\deg(c)\} \le \deg(\operatorname{rad}(abc))-1.</math>
+
+כאן <math>\operatorname{rad}(f)</math> הוא מכפלת הגורמים האי-פריקים השונים של <math>f</math>. מעל [[שדה סגור אלגברית]], זה הפולינום ממעלה מינימלית שיש לו אותם שורשים כמו ל-<math>f</math>; במקרה זה <math>\deg(\operatorname{rad}(f))</math> הוא מספר השורשים השונים של <math>f</math>.{{הערה|1=<span dir="ltr">S. Lang, Algebra, Springer, 2002, p. 194.</span>|כיווון=שמאל}}
+
+ההשוואה להשערת abc: שם, עבור שלמים זרים <math>a+b=c</math>, משערים ש-<math>c</math> אינו גדול בהרבה מ"הרדיקל" <math>\operatorname{rad}(abc)</math> (מכפלת הראשוניים השונים שמחלקים את <math>abc</math>). כאן המעלה ממלאת את התפקיד של הלוגריתם של הגודל, ובניגוד למקרה של המספרים, הגרסה הפולינומית ניתנת להוכחה פשוטה.
+
+== דוגמאות ==
+* מעל שדות ממאפיין 0, התנאי שלא לכל <math>a,b,c</math> נגזרת אפס שקול לתנאי שלא כולם קבועים. מעל שדות מ[[מאפיין (אלגברה)|מאפיין]] <math>p\gt 0</math> אין די בהנחה שהם לא כולם קבועים. למשל, מעל שדה ממאפיין <math>p</math> הזהות <math>t^p + 1 = (t + 1)^p</math> נותנת דוגמה (<math>a = t^p</math>, <math>b = 1</math>, <math>c = (t + 1)^p</math>) שבה המעלה המקסימלית של שלושת הפולינומים היא <math>p</math>, אבל המעלה של הרדיקל היא רק 2.
+* הבחירה <math>a(t) = t^n</math>, <math>c(t) = (t+1)^n</math> (ולכן <math>b=(t+1)^n-t^n</math>) נותנת שוויון במשפט: ל-<math>b</math> יש <math>n-1</math> שורשים שונים, ולכן <math>\deg\operatorname{rad}(abc)=2+(n-1)=n+1</math>. כך אי-השוויון הוא במובן מסוים הטוב ביותר האפשרי.
+* דוגמה נוספת לשוויון: <math>(t^2+2)^3-(t^3+3t)^2=3t^2+8</math>. כאן <math>a=(t^2+2)^3</math> ו-<math>b=-(t^3+3t)^2</math> ממעלה 6, ו-<math>\operatorname{rad}(abc)=(t^2+2)(t^3+3t)(3t^2+8)</math> ממעלה 7. מהמשפט נובע באופן כללי שאם <math>f^3\ne g^2</math> אז <math>\deg(f^3-g^2)\ge\tfrac12\deg f+1</math> (משפט דבנפורט), והדוגמה הזו מראה שהחסם חד.
+* מסקנה ממשפט מייסון–סטותרס היא האנלוג של [[המשפט האחרון של פרמה]] לשדות פונקציות: אם <math>a(t)^n + b(t)^n = c(t)^n</math>, כאשר <math>a,b,c</math> פולינומים זרים מעל שדה שמאפיינו אינו מחלק את <math>n</math>, ו-<math>n\gt 2</math>, אז אחד מ-<math>a,b,c</math> הוא 0 או שכולם קבועים. אכן, אם <math>d</math> המעלה המקסימלית של <math>a,b,c</math>, המשפט נותן <math>nd\le\deg\operatorname{rad}(a^nb^nc^n)-1\le 3d-1</math>, וזה בלתי אפשרי עבור <math>n\ge 3</math> ו-<math>d\ge 1</math>.
+
+== הוכחה ==
+סניידר נתן ב-2000 את ההוכחה האלמנטרית הבאה.{{הערה|1=<span dir="ltr">N. Snyder, An alternate proof of Mason's theorem, Elemente der Mathematik 55 (2000), 93–94.</span>|כיווון=שמאל}} נכתוב את הקשר בצורה <math>a+b+c=0</math> (על ידי החלפת <math>c</math> ב-<math>-c</math>).
+
+'''שלב 1.''' מהתנאי <math>a + b + c = 0</math> נובע שה[[ורונסקיאן|ורונסקיאנים]] <math>W(a,b) = ab' - a'b</math>, <math>W(b,c)</math> ו-<math>W(c,a)</math> שווים זה לזה. נסמן את הערך המשותף ב-<math>W</math>. (למשל, <math>W(b,c)=b(-a'-b')-b'(-a-b)=ab'-a'b</math>.)
+
+'''שלב 2.''' מהתנאי שלפחות אחת מה[[נגזרת|נגזרות]] <math>a',b',c'</math> שונה מאפס ושהפולינומים זרים, נובע ש-<math>W\ne 0</math>. למשל, אם <math>W = 0</math> אז <math>ab' = a'b</math>, ולכן <math>a</math> מחלק את <math>a'</math> (כי <math>a</math> ו-<math>b</math> זרים), ולכן <math>a' = 0</math> (כי <math>\deg a \gt \deg a'</math> אלא אם <math>a</math> קבוע). באותו אופן <math>b'=0</math> ו-<math>c'=0</math>, סתירה.
+
+'''שלב 3.''' <math>W</math> מתחלק בכל אחד מהמחלקים המשותפים המקסימליים <math>(a, a')</math>, <math>(b, b')</math> ו-<math>(c, c')</math>. מכיוון שהם זרים זה לזה, <math>W</math> מתחלק במכפלתם, ומכיוון ש-<math>W\ne 0</math>,
+:<math>\deg (a, a') + \deg (b, b') + \deg (c, c') \le \deg W.</math>
+
+'''שלב 4.''' נסמן ב-<math>n_0(f)</math> את מספר השורשים השונים של <math>f</math> (בסגור אלגברי). אם <math>\alpha</math> שורש של <math>f</math> מריבוי <math>e</math>, אז הוא שורש של <math>f'</math> מריבוי לפחות <math>e-1</math>, ולכן
+:<math>\deg (a, a') \ge \deg a - n_0(a),\qquad \deg (b, b') \ge \deg b - n_0(b),\qquad \deg (c, c') \ge \deg c - n_0(c).</math>
+בנוסף <math>\deg W \le \deg a + \deg b - 1</math>. מהצבה בשלב 3 מתקבל
+:<math>\deg c \le n_0(a)+n_0(b)+n_0(c) - 1 = n_0(abc)-1,</math>
+(השוויון האחרון כי <math>a,b,c</math> זרים), ומסימטריה אותו דבר נכון לכל אחד משלושת הפולינומים, וזה מה שרצינו להוכיח.
+
+== הכללות ==
+יש הכללה טבעית שבה חוג הפולינומים מוחלף ב[[שדה פונקציות]] ממימד אחד. יהי <math>k</math> שדה סגור אלגברית ממאפיין 0, תהי <math>C/k</math> עקומה פרויקטיבית חלקה מגנוס <math>g</math>, יהיו <math>a,b\in k(C)</math> פונקציות רציונליות על <math>C</math> המקיימות <math>a+b=1</math>, ותהי <math>S</math> קבוצת נקודות ב-<math>C(k)</math> שמכילה את כל האפסים והקטבים של <math>a</math> ו-<math>b</math>. אז
+:<math>\max\bigl\{ \deg(a),\deg(b) \bigr\} \le \max\bigl\{|S| + 2g - 2,\ 0\bigr\}.</math>
+כאן המעלה של פונקציה ב-<math>k(C)</math> היא המעלה של ההעתקה שהיא משרה מ-<math>C</math> ל-<math>\mathbb{P}^1</math>. את זה הוכיח מייסון, ובאותה שנה פרסם ג'וזף סילברמן הוכחה קצרה אחרת.{{הערה|1=<span dir="ltr">J. H. Silverman, The S-unit equation over function fields, Mathematical Proceedings of the Cambridge Philosophical Society 95 (1984), 3–4.</span>|כיווון=שמאל}}
+
+הכללה נוספת, של חוזה פליפה וולוך,{{הערה|1=<span dir="ltr">J. F. Voloch, Diagonal equations over function fields, Boletim da Sociedade Brasileira de Matemática 16 (1985), 29–39.</span>|כיווון=שמאל}} ובאופן בלתי תלוי של בראונוול ומאסר,{{הערה|1=<span dir="ltr">W. D. Brownawell, D. W. Masser, Vanishing sums in function fields, Mathematical Proceedings of the Cambridge Philosophical Society 100 (1986), 427–434.</span>|כיווון=שמאל}} נותנת חסם עליון למשוואות S-יחידות ב-<math>n</math> משתנים, <math>a_1 + a_2 + \cdots + a_n = 1</math>, בתנאי שאין תת-קבוצה של ה-<math>a_i</math> שתלויה ליניארית מעל <math>k</math>. בהנחה זו הם הוכיחו
+:<math>\max\bigl\{ \deg(a_1),\ldots,\deg(a_n) \bigr\} \le \tfrac{1}{2}n(n-1)\max\bigl\{|S| + 2g - 2,\ 0\bigr\}.</math>
+
+== בדיקה בחישוב ==
+<div dir="ltr"><pre>
+from sympy import symbols, expand, sqf_part, degree
+
+t = symbols("t")
+
+def rad_degree(p):
+    return degree(sqf_part(p), t)
+
+for n in range(2, 8):                   # equality case a = t^n, c = (t+1)^n
+    a, c = t ** n, (t + 1) ** n
+    b = expand(c - a)
+    print(n, max(degree(a, t), degree(b, t), degree(c, t)),
+          rad_degree(expand(a * b * c)) - 1)
+
+f, g = t ** 2 + 2, t ** 3 + 3 * t        # f^3 - g^2 has degree only 2
+d = expand(f ** 3 - g ** 2)
+print(d, rad_degree(expand(f ** 3 * g ** 2 * d)) - 1)
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+2 2 2
+3 3 3
+4 4 4
+5 5 5
+6 6 6
+7 7 7
+3*t**2 + 8 6
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:משוואות דיופנטיות]]
