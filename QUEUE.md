@@ -757,7 +757,7 @@ Additive number theory:
 - [ ] Gauss congruence
 - [ ] Generalizations of Fibonacci numbers
 - [ ] Genocchi number
-- [ ] Gijswijt's sequence
+- [x] Gijswijt's sequence
 - [ ] Göbel's sequence
 - [x] Golomb sequence
 - [ ] Goodstein's theorem

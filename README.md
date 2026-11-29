@@ -405,7 +405,7 @@
 * [סדרת ביטי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%99%D7%98%D7%99.md) – Beatty sequence
 * [סדרת ברנד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%A8%D7%A0%D7%93.md) – Behrend sequence
 * [סדרת גולומב](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%95%D7%9C%D7%95%D7%9E%D7%91.md) – Golomb sequence
-* [סדרת גייסווייט](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%99%D7%99%D7%A1%D7%95%D7%95%D7%99%D7%99%D7%98.md)
+* [סדרת גייסווייט](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%99%D7%99%D7%A1%D7%95%D7%95%D7%99%D7%99%D7%98.md) – Gijswijt's sequence
 * [סדרת דוצ'י](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%93%D7%95%D7%A6%27%D7%99.md) – Ducci sequence
 * [סדרת התחלקות אליפטית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%AA.md) – Elliptic divisibility sequence
 * [סדרת להטוטן](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%9C%D7%94%D7%98%D7%95%D7%98%D7%9F.md) – Juggler sequence
