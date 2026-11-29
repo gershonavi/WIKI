@@ -497,7 +497,7 @@ Additive number theory:
 - [ ] GCD matrix
 - [ ] Generalized taxicab number
 - [ ] Glaisher–Kinkelin constant
-- [ ] Granville number
+- [x] Granville number
 - [ ] Gregory coefficients
 - [ ] Grothendieck–Teichmüller group
 - [ ] Half-period ratio
