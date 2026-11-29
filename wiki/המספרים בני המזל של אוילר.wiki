@@ -1,0 +1,62 @@
+'''המספרים "בני המזל" של אוילר''' (באנגלית: '''Euler's lucky numbers''') הם המספרים השלמים החיוביים <math>n</math> שעבורם הפולינום
+:<math>k^2-k+n</math>
+נותן [[מספר ראשוני]] לכל שלם <math>k</math> בתחום <math>1\le k\lt n</math>. יש בדיוק שישה כאלה:
+:2, 3, 5, 11, 17, 41
+(סדרה A014556 ב-OEIS).{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Lucky Number of Euler, MathWorld.</span>|כיווון=שמאל}}
+
+== תכונות ==
+עבור <math>k=n</math> הערך אינו יכול להיות ראשוני, כי <math>n^2-n+n=n^2</math> מתחלק ב-<math>n</math>. לכן התחום <math>1\le k\lt n</math> הוא הארוך ביותר האפשרי. כיוון שאפשר לכתוב את הפולינום כ-<math>k(k-1)+n</math>, והביטוי <math>k(k-1)</math> אינו משתנה בהחלפה <math>k\mapsto1-k</math>, השלמים <math>-(n-1)\lt k\le0</math> נותנים בדיוק אותה קבוצת ערכים כמו <math>1\le k\lt n</math>. הפולינומים האלה שייכים למשפחה הרחבה יותר של פולינומים המייצרים ראשוניים.
+
+[[לאונרד אוילר]] פרסם, במכתב לברנולי שהודפס ב-1774, את הפולינום <math>k^2-k+41</math>, שנותן מספרים ראשוניים לכל <math>k</math> מ-1 עד 40.{{הערה|1=<span dir="ltr">L. Euler, Extrait d'un lettre de M. Euler le père à M. Bernoulli concernant le Mémoire imprimé parmi ceux de 1771, p. 318 (1774), Euler Archive E461.</span>|כיווון=שמאל}} הערכים הם
+:41, 43, 47, 53, 61, 71, 83, 97, 113, 131, 151, 173, 197, 223, 251, 281, 313, 347, 383, 421, 461, 503, 547, 593, 641, 691, 743, 797, 853, 911, 971, …
+ועבור <math>k=41</math> מתקבל <math>41^2=1681</math>, שאינו ראשוני.
+
+== הקשר למספרי הגנר ==
+ה[[דיסקרימיננטה]] של <math>k^2-k+n</math> היא <math>1-4n</math>. לפי משפט של רבינוביץ' (1913), <math>n\ge2</math> הוא מספר בר-מזל של אוילר אם ורק אם [[חבורת מחלקות האידיאלים|מספר המחלקה]] של השדה <math>\mathbb Q(\sqrt{1-4n})</math> הוא 1. ב-1952 הוכיח קורט הגנר (ובהמשך באופן בלתי תלוי אלן בייקר והרולד סטארק) שיש רק תשעה שדות ריבועיים מדומים בעלי מספר מחלקה 1, כלומר רק תשעה [[מספר הגנר|מספרי הגנר]]: 1, 2, 3, 7, 11, 19, 43, 67, 163. מתוכם, אלה שהם מהצורה <math>4n-1</math> הם 3, 7, 11, 19, 43, 67, 163, והם נותנים <math>n=1,2,3,5,11,17,41</math>.{{הערה|1=עבור <math>n=1</math> התנאי מתקיים באופן ריק (אין <math>k</math> בתחום), ולכן לא מונים אותו.}} מכאן שהרשימה 2, 3, 5, 11, 17, 41 שלמה.{{הערה|name=mw}} כל ששת המספרים הם ראשוניים בעצמם (כי <math>k=1</math> נותן <math>n</math>).
+
+== מספרי מזל אחרים ==
+למספרים בני המזל של אוילר אין קשר ל"[[מספר מזל (מתמטיקה)|מספרי המזל]]" המוגדרים על ידי נפה. למעשה, המספר היחיד ששייך לשתי הקבוצות הוא 3: כל שאר המספרים בני המזל של אוילר שקולים ל-2 מודולו 3, ואין אף מספר מזל ששקול ל-2 מודולו 3.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime
+
+lucky_euler = [n for n in range(2, 20000)
+               if all(isprime(k * k - k + n) for k in range(1, n))]
+print("Euler-lucky numbers below 20000:", lucky_euler)
+print("k^2 - k + 41 for k = 1..40 all prime:",
+      all(isprime(k * k - k + 41) for k in range(1, 41)), "  k = 41 gives", 41 * 41)
+print("4n - 1:", [4 * n - 1 for n in lucky_euler], "(Heegner numbers)")
+
+# lucky numbers (sieve)
+L = list(range(1, 20000, 2))
+i = 1
+while i < len(L) and L[i] <= len(L):
+    step = L[i]
+    L = [x for j, x in enumerate(L) if (j + 1) % step]
+    i += 1
+print("lucky numbers:", L[:15])
+print("residues of lucky numbers mod 3:", sorted({x % 3 for x in L}))
+print("Euler-lucky numbers mod 3:", [n % 3 for n in lucky_euler])
+print("in both sets:", [n for n in lucky_euler if n in L])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Euler-lucky numbers below 20000: [2, 3, 5, 11, 17, 41]
+k^2 - k + 41 for k = 1..40 all prime: True   k = 41 gives 1681
+4n - 1: [7, 11, 19, 43, 67, 163] (Heegner numbers)
+lucky numbers: [1, 3, 7, 9, 13, 15, 21, 25, 31, 33, 37, 43, 49, 51, 63]
+residues of lucky numbers mod 3: [0, 1]
+Euler-lucky numbers mod 3: [2, 0, 2, 2, 2, 2]
+in both sets: [3]
+</pre></div>
+
+== ראו גם ==
+* [[מספר הגנר]]
+* [[ספירלת אולם]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:סדרות של מספרים שלמים]]
