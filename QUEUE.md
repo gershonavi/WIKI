@@ -517,7 +517,7 @@ Additive number theory:
 - [ ] Irrationality sequence
 - [ ] Iwasawa algebra
 - [ ] Jacobsthal sum
-- [ ] Knödel number
+- [x] Knödel number
 - [ ] Kubilius model
 - [ ] Local analysis
 - [ ] Lone divider

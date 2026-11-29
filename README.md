@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (607)
+## ערכים (609)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -218,6 +218,7 @@
 * [בעיית ארבע הקוביות](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%90%D7%A8%D7%91%D7%A2%20%D7%94%D7%A7%D7%95%D7%91%D7%99%D7%95%D7%AA.md) – Sum of four cubes problem
 * [בעיית המטבעות של פרובניוס](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%94%D7%9E%D7%98%D7%91%D7%A2%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%95%D7%91%D7%A0%D7%99%D7%95%D7%A1.md) – Coin problem
 * [בעיית כדורי התותח](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%9B%D7%93%D7%95%D7%A8%D7%99%20%D7%94%D7%AA%D7%95%D7%AA%D7%97.md) – Cannonball problem
+* [בעיית מאה העופות](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%9E%D7%90%D7%94%20%D7%94%D7%A2%D7%95%D7%A4%D7%95%D7%AA.md)
 * [בעיית פרוהה–טארי–אסקוט](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%A4%D7%A8%D7%95%D7%94%D7%94%E2%80%93%D7%98%D7%90%D7%A8%D7%99%E2%80%93%D7%90%D7%A1%D7%A7%D7%95%D7%98.md) – Prouhet–Tarry–Escott problem
 * [הבעיה של ברהמגופטה](pages/%D7%94%D7%91%D7%A2%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%A8%D7%94%D7%9E%D7%92%D7%95%D7%A4%D7%98%D7%94.md) – Brahmagupta's problem
 * [הלמה של בהסקרה](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%94%D7%A1%D7%A7%D7%A8%D7%94.md) – Bhaskara's lemma
@@ -316,6 +317,7 @@
 * [מספר פסאודו-משוכלל ראשוני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99.md) – Primary pseudoperfect number
 * [מספר פריק עליון](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A8%D7%99%D7%A7%20%D7%A2%D7%9C%D7%99%D7%95%D7%9F.md) – Superior highly composite number
 * [מספר קאלן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%90%D7%9C%D7%9F.md) – Cullen number
+* [מספר קנדל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%93%D7%9C.md) – Knödel number
 * [מספר קנינגהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham number
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number

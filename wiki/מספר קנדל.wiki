@@ -1,0 +1,49 @@
+ב[[תורת המספרים]], '''מספר קנדל''' מסדר <math>n</math> (או '''<math>n</math>-מספר קנדל'''), עבור [[מספר שלם]] חיובי נתון <math>n</math>, הוא [[מספר פריק]] <math>m</math> בעל התכונה שכל <math>i \lt m</math> [[מספרים זרים|הזר]] ל-<math>m</math> מקיים
+:<math>i^{m - n} \equiv 1 \pmod{m}.</math>{{הערה|שם=mw|1=<span dir="ltr">Eric W. Weisstein, Knödel Numbers, MathWorld.</span>|כיווון=שמאל}}
+המושג נקרא על שם וולטר קנדל.{{הערה|1=<span dir="ltr">J. H. Castillo, J. F. Caranguay Mainguez, The set of k-units modulo n, Involve 15 (2022), no. 3, pp. 367–378.</span>|כיווון=שמאל}}
+
+את קבוצת כל מספרי הקנדל מסדר <math>n</math> מסמנים <math>K_n</math>.{{הערה|שם=mw}} המקרה הפרטי <math>K_1</math> הוא [[מספר קרמייקל|מספרי קרמייקל]]: מספרים פריקים <math>m</math> כך ש-<math>i^{m-1} \equiv 1 \pmod m</math> לכל <math>i</math> זר ל-<math>m</math>, כלומר [[פסאודו-ראשוני|פסאודו-ראשוניים]] לכל בסיס. לכל <math>n</math> נתון יש אינסוף מספרי קנדל מסדר <math>n</math>. מספר קנדל מסדר 3 נקרא גם '''מספר D'''.{{הערה|1=סדרות A033553 ו-A002997 ב-[[האנציקלופדיה המקוונת לסדרות של מספרים שלמים|OEIS]]; <span dir="ltr">Eric W. Weisstein, D-Number, MathWorld.</span>|כיווון=שמאל}}
+
+בזכות [[משפט אוילר]], כל מספר פריק <math>m</math> הוא מספר קנדל מסדר <math>n = m - \varphi(m)</math>, כאשר <math>\varphi</math> היא [[פונקציית אוילר]]: אז <math>m - n = \varphi(m)</math>, ו-<math>i^{\varphi(m)} \equiv 1 \pmod m</math> לכל <math>i</math> זר ל-<math>m</math>. למשל <math>m = 10</math>, <math>\varphi(10) = 4</math>, ולכן 10 הוא מספר קנדל מסדר 6.
+
+'''קריטריון.''' התנאי <math>i^{m-n} \equiv 1</math> לכל <math>i</math> זר ל-<math>m</math> שקול לכך ש-[[פונקציית קרמייקל]] <math>\lambda(m)</math> – ה[[אקספוננט של חבורה|אקספוננט]] של החבורה הכפלית מודולו <math>m</math> – מחלקת את <math>m - n</math>. למשל <math>\lambda(9) = 6</math> מחלק את <math>9 - 3 = 6</math>, ולכן <math>9 \in K_3</math>; ו-<math>\lambda(561) = \operatorname{lcm}(2, 10, 16) = 80</math> מחלק את <math>560</math>, ולכן <math>561 \in K_1</math>.
+
+== דוגמאות ==
+{| class="wikitable"
+! <math>n</math> !! <math>K_n</math> !! OEIS
+|-
+| 1 || {561, 1105, 1729, 2465, 2821, 6601, ...} || A002997
+|-
+| 2 || {4, 6, 8, 10, 12, 14, 22, 24, 26, ...} || A050990
+|-
+| 3 || {9, 15, 21, 33, 39, 51, 57, 63, 69, ...} || A033553
+|-
+| 4 || {6, 8, 12, 16, 20, 24, 28, 40, 44, ...} || A050992
+|}
+(בדקנו בחישוב את כל הרשימות, ישירות מההגדרה.)
+
+<div dir="ltr">
+<pre>
+from math import gcd
+from sympy import isprime
+
+def knodel(n, limit):
+    return [m for m in range(n + 1, limit)
+            if not isprime(m) and m > 1
+            and all(pow(i, m - n, m) == 1 for i in range(1, m) if gcd(i, m) == 1)]
+
+print(knodel(3, 70))   # [9, 15, 21, 33, 39, 51, 57, 63, 69]
+</pre>
+</div>
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* A. Makowski, Generalization of Morrow's D-Numbers, 1963, p. 71.
+* P. Ribenboim, The New Book of Prime Number Records, Springer-Verlag, New York, 1996, p. 101.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:מספרים ראשוניים]]
