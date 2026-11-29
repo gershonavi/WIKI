@@ -694,7 +694,7 @@ Additive number theory:
 - [ ] Khinchin's constant
 - [ ] Lévy's constant
 - [ ] Markov constant
-- [ ] Periodic continued fraction
+- [x] Periodic continued fraction
 - [ ] Restricted partial quotients
 - [ ] Śleszyński–Pringsheim theorem
 - [ ] Solving quadratic equations with continued fractions

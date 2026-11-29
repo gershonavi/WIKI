@@ -1,0 +1,155 @@
+ב[[מתמטיקה]], '''שבר משולב מחזורי''' (באנגלית: '''periodic continued fraction''') הוא [[שבר משולב]] פשוט אינסופי שאפשר לכתוב בצורה
+:<math>
+x = a_0 + \cfrac{1}{a_1 + \cfrac{1}{\ddots\, a_k + \cfrac{1}{a_{k+1} + \cfrac{1}{\ddots\, a_{k+m} + \cfrac{1}{a_{k+1} + \cfrac{1}{a_{k+2}+\ddots}}}}}}
+</math>
+כלומר, אחרי בלוק התחלתי <math>[a_0; a_1, \dots, a_k]</math> של <math>k+1</math> מקדמים בא בלוק <math>a_{k+1}, a_{k+2}, \dots, a_{k+m}</math> של <math>m</math> מקדמים שחוזר על עצמו עד אינסוף. למשל, <math>\sqrt2</math> מתפתח לשבר המשולב המחזורי <math>[1; 2, 2, 2, \dots]</math>.
+
+בערך זה נעסוק רק בשברים משולבים '''פשוטים''' (רגולריים), כלומר כל המונים החלקיים שווים ל-1 וכל המקדמים <math>a_i</math> עבור <math>i\ge 1</math> הם [[מספר שלם|שלמים]] חיוביים. המקרה הכללי, שבו המקדמים הם מספרים ממשיים או מרוכבים כלשהם, שייך לבעיית ההתכנסות של שברים משולבים.
+
+== שברים מחזוריים ומחזוריים לגמרי ==
+מכיוון שכל המונים החלקיים שווים ל-1, אפשר לכתוב את השבר בקיצור:
+:<math>
+x = [a_0;a_1,\dots,a_k,a_{k+1},\dots,a_{k+m},a_{k+1},\dots,a_{k+m},\dots]= [a_0;a_1,\dots,a_k,\overline{a_{k+1},\dots,a_{k+m}}],
+</math>
+כאשר הקו העליון מסמן את הבלוק החוזר. בספרי לימוד אחדים מסמנים את הבלוק החוזר בנקודות מעל האיבר הראשון והאחרון שלו: <math>[a_0;a_1,\dots,a_k,\dot a_{k+1},a_{k+2},\dots,\dot a_{k+m}]</math>.
+
+אם אין בלוק התחלתי שאינו חוזר, כלומר
+:<math>x = [\overline{a_0;a_1,\dots,a_{m-1}}],</math>
+אומרים שהשבר המשולב '''מחזורי לגמרי''' (purely periodic). למשל, השבר המשולב <math>[1; 1, 1, 1, \dots]</math> של [[יחס הזהב]] <math>\varphi</math> מחזורי לגמרי, ואילו השבר <math>[1; 2, 2, 2, \dots]</math> של <math>\sqrt2</math> מחזורי אבל לא מחזורי לגמרי. לעומת זאת, השבר <math>[2; 2, 2, 2, \dots]</math> של [[יחס הכסף]] <math>\sigma = \sqrt2 + 1</math> מחזורי לגמרי.
+
+== ייצוג במטריצות ==
+נתבונן תחילה בחלק המחזורי לגמרי:
+:<math>x = [0;\overline{a_1,a_2,\dots,a_m}].</math>
+מתקיים <math>x=\cfrac{1}{a_1+\cfrac{1}{\ddots+\cfrac{1}{a_m+x}}}</math>, כי אחרי <math>m</math> מקדמים השבר חוזר על עצמו. ההעתקה <math>t\mapsto \tfrac{1}{a+t}</math> היא [[טרנספורמציית מביוס]] שמתאימה למטריצה <math>\left(\begin{smallmatrix}0&1\\1&a\end{smallmatrix}\right)</math>, ולכן
+:<math>\begin{pmatrix}0&1\\1&a_1\end{pmatrix}\begin{pmatrix}0&1\\1&a_2\end{pmatrix}\cdots\begin{pmatrix}0&1\\1&a_m\end{pmatrix}=\begin{pmatrix} \alpha & \beta\\ \gamma & \delta\end{pmatrix}</math>
+נותנת
+:<math>x = \frac{\alpha x+\beta}{\gamma x+\delta},</math>
+כאשר <math>\alpha,\beta,\gamma,\delta</math> שלמים ו-<math>\alpha \delta-\beta \gamma=(-1)^m</math>, כי הדטרמיננטה של כל גורם היא 1-. בפרט, <math>x</math> הוא שורש של המשוואה הריבועית <math>\gamma x^2+(\delta-\alpha)x-\beta=0</math>.{{הערה|1=בערך האנגלי מופיע כאן ייצוג בעזרת המטריצות <math>S=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)</math> ו-<math>T=\left(\begin{smallmatrix}-1&1\\0&1\end{smallmatrix}\right)</math>, עם הטענה ש-<math>S^{a_1}TS^{a_2}T\cdots TS^{a_m}</math> נותנת את <math>x</math> כנקודת שבת ושהיא שייכת ל-<math>SL(2,\mathbb{Z})</math>. אבל הדטרמיננטה של <math>T</math> היא 1-, ולכן המכפלה אינה תמיד ב-<math>SL(2,\mathbb{Z})</math>; ובדקנו בחישוב שבפעולה הרגילה <math>x\mapsto\tfrac{\alpha x+\beta}{\gamma x+\delta}</math> המספר <math>x</math> אינו נקודת שבת של המכפלה הזו (למשל עבור <math>x=[0;\overline{1}]=0.618\ldots</math> מתקבל <math>0.382\ldots</math>). כאן הבאנו את הייצוג הסטנדרטי.}}
+
+'''דוגמה.''' עבור <math>x=[0;\overline{1}]</math> יש מטריצה אחת, <math>\left(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\right)</math>, והמשוואה היא <math>x=\tfrac{1}{1+x}</math>, כלומר <math>x^2+x-1=0</math>, ולכן <math>x=\tfrac{\sqrt5-1}{2}=1/\varphi</math>. עבור <math>x=[0;\overline{1,2}]</math>:
+:<math>\begin{pmatrix}0&1\\1&1\end{pmatrix}\begin{pmatrix}0&1\\1&2\end{pmatrix}=\begin{pmatrix}1&2\\1&3\end{pmatrix},\qquad x=\frac{x+2}{x+3},</math>
+כלומר <math>x^2+2x-2=0</math>, ו-<math>x=\sqrt3-1</math>. אכן <math>\sqrt3=[1;\overline{1,2}]</math>.
+
+== הקשר לאי-רציונלים ריבועיים ==
+[[אי-רציונל ריבועי]] הוא שורש ממשי אי-רציונלי של משוואה ריבועית
+:<math>ax^2 + bx + c = 0</math>
+עם מקדמים שלמים ו[[דיסקרימיננטה]] <math>b^2 - 4ac</math> חיובית. לפי [[משוואה ממעלה שנייה|נוסחת השורשים]], אפשר לכתוב כל אי-רציונל ריבועי בצורה
+:<math>\zeta = \frac{P+\sqrt{D}}{Q},</math>
+כאשר <math>P,D,Q</math> שלמים, <math>D\gt 0</math> אינו ריבוע (אבל לא בהכרח חופשי מריבועים), ו-<math>Q</math> מחלק את <math>P^2 - D</math>. למשל <math>\tfrac{6 + \sqrt{8}}{4}</math>, שאפשר לכתוב גם כ-<math>\tfrac{3 + \sqrt{2}}{2}</math>.
+
+[[לאונרד אוילר|אוילר]] הוכיח, בעזרת המנות השלמות של שבר משולב מחזורי, שכל שבר משולב פשוט מחזורי הוא אי-רציונל ריבועי. ההוכחה פשוטה: מהשבר עצמו בונים משוואה ריבועית עם מקדמים שלמים ש-<math>x</math> מקיים, כמו בסעיף הקודם.
+
+[[ז'וזף-לואי לגראנז'|לגראנז']] הוכיח את הכיוון ההפוך: אם <math>x</math> אי-רציונל ריבועי, אז הפיתוח של <math>x</math> לשבר משולב פשוט הוא מחזורי.{{הערה|1=<span dir="ltr">H. Davenport, The Higher Arithmetic, Cambridge University Press, 1982, p. 104.</span>|כיווון=שמאל}} כל המנות השלמות בפיתוח של <math>x</math> הן שורשים של משוואות ריבועיות עם אותה דיסקרימיננטה, ומקדמי המשוואות האלה חסומים מנקודה מסוימת. יש רק מספר סופי של משוואות כאלה, ולכן המנות השלמות (וגם המקדמים) חייבות לחזור על עצמן.
+
+== אי-רציונלים מצומצמים ==
+האי-רציונל הריבועי <math>\zeta = \tfrac{P + \sqrt{D}}{Q}</math> נקרא '''מצומצם''' אם <math>\zeta \gt 1</math> והצמוד שלו <math>\eta = \tfrac{P - \sqrt{D}}{Q}</math> מקיים <math>-1 \lt \eta \lt 0</math>. למשל, יחס הזהב <math>\varphi = \tfrac{1 + \sqrt{5}}{2} = 1.618\ldots</math> מצומצם, כי הוא גדול מ-1 והצמוד שלו <math>\tfrac{1 - \sqrt{5}}{2} = -0.618\ldots</math> נמצא בין 1- ל-0. לעומת זאת, <math>\sqrt{2} = \tfrac{0 + \sqrt{8}}{2}</math> גדול מ-1 אבל אינו מצומצם, כי הצמוד שלו <math>-\sqrt{2}</math> קטן מ-1-.
+
+[[אווריסט גלואה|גלואה]] הוכיח שהשבר המשולב של אי-רציונל ריבועי <math>\zeta</math> מחזורי לגמרי אם ורק אם <math>\zeta</math> מצומצם. יתרה מזו, אם <math>\zeta</math> מצומצם ו-<math>\eta</math> הצמוד שלו, אז גם השבר המשולב של <math>-1/\eta</math> מחזורי לגמרי, והבלוק החוזר שלו הוא תמונת הראי של הבלוק החוזר של <math>\zeta</math>:
+:<math>
+\zeta = [\overline{a_0;a_1,\dots,a_{m-1}}],\qquad
+-\frac{1}{\eta} = [\overline{a_{m-1};a_{m-2},\dots,a_0}].
+</math>
+
+'''דוגמה.''' <math>\zeta=2+\sqrt7\approx 4.646</math> מצומצם, כי <math>\eta=2-\sqrt7\approx-0.646</math>. בדקנו בחישוב ש-<math>\zeta=[\overline{4;1,1,1}]</math> ו-<math>-1/\eta=\tfrac{2+\sqrt7}{3}=[\overline{1;1,1,4}]</math>.
+
+משני המשפטים של גלואה נובעת תוצאה שהייתה ידועה כבר ללגראנז': אם <math>r \gt 1</math> רציונלי שאינו ריבוע של רציונלי, אז
+:<math>\sqrt{r} = [a_0;\overline{a_1,a_2,\dots,a_2,a_1,2a_0}].</math>
+בפרט, אם <math>n</math> מספר טבעי שאינו ריבוע, בפיתוח של <math>\sqrt n</math> יש בלוק חוזר באורך <math>m</math> שבו <math>m-1</math> המקדמים הראשונים יוצרים [[פלינדרום]], והאחרון הוא <math>2a_0</math>. למשל
+:<math>\sqrt{31}=[5;\overline{1,1,3,5,3,1,1,10}],\qquad \sqrt{46}=[6;\overline{1,3,1,1,2,6,2,1,1,3,1,12}].</math>
+
+== אורך הבלוק החוזר ==
+לגראנז' ניתח את הצירופים
+:<math>\frac{P_n + \sqrt{D}}{Q_n}</math>
+שיכולים להופיע בפיתוח של <math>\zeta = \tfrac{P + \sqrt{D}}{Q}</math> לשבר משולב, והראה שבחלק המחזורי כל מקדם <math>a_i</math> קטן מ-<math>2\sqrt{D}</math>, ושאורך הבלוק החוזר קטן מ-<math>2D</math>.{{הערה|1=בערך האנגלי נכתב שהמקדם הגדול ביותר בכל הפיתוח קטן מ-<math>2\sqrt D</math>. זה נכון למקדמים שבחלק המחזורי, אבל לא בהכרח לבלוק ההתחלתי: למשל <math>1000+\sqrt2=[1001;\overline{2}]</math>, אף ש-<math>2\sqrt2\lt 3</math>.}}
+
+מאוחר יותר הראו טיעונים חדים יותר, שמבוססים על [[פונקציית מחלקים|פונקציית המחלקים]], שאורך הבלוק החוזר עבור אי-רציונל ריבועי עם דיסקרימיננטה <math>D</math> הוא <math>O(\sqrt{D}\ln{D})</math>.{{הערה|1=<span dir="ltr">D. R. Hickerson, Length of period of simple continued fraction expansion of √d, Pacific J. Math. 46 (1973), 429–432; J. H. E. Cohn, The length of the period of the simple continued fraction expansion of d<sup>1/2</sup>, Pacific J. Math. 71 (1977), 21–32; E. V. Podsypanin, Length of the period of a quadratic irrational, Journal of Soviet Mathematics 18 (1982), 919–923.</span>|כיווון=שמאל}}
+
+=== אלגוריתם לפיתוח שורש ריבועי ===
+האלגוריתם האיטרטיבי הבא נותן את הפיתוח של <math>\sqrt S</math>, כאשר <math>S</math> מספר טבעי שאינו ריבוע:
+:<math>m_0=0,\qquad d_0=1,\qquad a_0=\left\lfloor\sqrt{S}\right\rfloor,</math>
+:<math>m_{n+1}=d_na_n-m_n,\qquad d_{n+1}=\frac{S-m_{n+1}^2}{d_n},\qquad a_{n+1} =\left\lfloor\frac{\sqrt{S}+m_{n+1}}{d_{n+1}}\right\rfloor =\left\lfloor\frac{a_0+m_{n+1}}{d_{n+1}}\right\rfloor.</math>
+המספרים <math>m_n,d_n,a_n</math> תמיד שלמים. האלגוריתם עוצר כשהשלשה <math>(m_n,d_n,a_n)</math> חוזרת על שלשה שכבר הופיעה. אפשר גם לעצור כאשר <math>a_i = 2 a_0</math>, וזה קל יותר למימוש. מכאן ואילך הפיתוח חוזר על עצמו.
+
+==== דוגמה: √114 ====
+מתחילים עם <math>m_0=0</math>, <math>d_0=1</math> ו-<math>a_0=10</math> (כי <math>10^2=100</math> ו-<math>11^2=121\gt 114</math>).
+:<math>\sqrt{114} = 10+(\sqrt{114}-10) = 10+\frac{114-100}{\sqrt{114}+10} = 10+\cfrac{1}{\frac{\sqrt{114}+10}{14}}.</math>
+כלומר <math>m_1=1\cdot 10-0=10</math>, <math>d_1=\tfrac{114-10^2}{1}=14</math>, ו-<math>a_1=\left\lfloor \tfrac{10+10}{14}\right\rfloor=1</math>. ממשיכים:
+:<math>\frac{\sqrt{114}+10}{14} = 1+\frac{\sqrt{114}-4}{14} = 1+\frac{114-16}{14(\sqrt{114}+4)} = 1+\cfrac{1}{\frac{\sqrt{114}+4}{7}},</math>
+ולכן <math>m_2=4</math>, <math>d_2=7</math>, <math>a_2=2</math>. באותו אופן:
+:<math>\frac{\sqrt{114}+4}{7} = 2+\cfrac{1}{\frac{\sqrt{114}+10}{2}},\qquad \frac{\sqrt{114}+10}{2}=10+\cfrac{1}{\frac{\sqrt{114}+10}{7}},</math>
+:<math>\frac{\sqrt{114}+10}{7}=2+\cfrac{1}{\frac{\sqrt{114}+4}{14}},\qquad \frac{\sqrt{114}+4}{14}=1+\cfrac{1}{\sqrt{114}+10},\qquad \sqrt{114}+10=20+\cfrac{1}{\frac{\sqrt{114}+10}{14}}.</math>
+המנה האחרונה חוזרת למנה השלמה <math>\tfrac{\sqrt{114}+10}{14}</math> שכבר ראינו, ולכן
+:<math>\sqrt{114} = [10;\overline{1,2,10,2,1,20}]</math>
+(סדרה A010179 ב-OEIS). הבלוק <math>1,2,10,2,1</math> הוא פלינדרום, והאיבר האחרון הוא <math>20=2a_0</math>, כפי שמשפט לגראנז' צופה.
+
+<math>\sqrt{114}\approx 10.6770782520</math>. אחרי מעבר אחד על הבלוק החוזר מתקבל השבר <math>\tfrac{21194}{1985}\approx 10.6770780856</math>, ושגיאה יחסית של כ-<math>1.6\cdot 10^{-8}</math>.
+
+==== שבר משולב מוכלל ====
+דרך מהירה יותר היא להשתמש ב[[שבר משולב מוכלל]]. מתקיים
+:<math>\sqrt{x^2+y} = x+\cfrac{y} {2x+\cfrac{y} {2x+\cfrac{y} {2x+\ddots}}}.</math>
+המספר 114 נמצא בשני שלישים מהדרך בין <math>10^2=100</math> ל-<math>11^2=121</math>, ולכן כדאי לכתוב <math>\sqrt{114}=\tfrac{\sqrt{1026}}{3}=\tfrac{\sqrt{32^2+2}}{3}</math>. מקבלים
+:<math>\sqrt{114} = \frac{32}{3}+\cfrac{2/3} {64+\cfrac{2} {64+\cfrac{2} {64+\ddots}}} = \frac{32}{3}+\cfrac{2} {192+\cfrac{18} {192+\cfrac{18} {192+\ddots}}}.</math>
+בדקנו בחישוב שהקירובים העוקבים של השבר הזה הם בדיוק המנות המתקרבות של <math>[10;1,2,10,2,1,20,1,2,\dots]</math> במקומות 2, 5, 8, 11, כלומר כל מנה מתקרבת שלישית: <math>\tfrac{32}{3},\ \tfrac{1025}{96},\ \tfrac{65632}{6147},\dots</math>
+
+== בדיקה בחישוב ==
+התוכנית הבאה מממשת את האלגוריתם לפיתוח <math>\sqrt S</math>, מחשבת את המנות המתקרבות של <math>\sqrt{114}</math>, ובודקת את משפט גלואה על הדוגמה <math>2+\sqrt7</math>.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import isqrt
+
+def sqrt_cf(S):
+    """[a0; a1, ..., a_m] where the period ends with a_m = 2 a0."""
+    a0 = isqrt(S)
+    m, d, a = 0, 1, a0
+    out = [a0]
+    while a != 2 * a0:
+        m = d * a - m
+        d = (S - m * m) // d
+        a = (a0 + m) // d
+        out.append(a)
+    return out
+
+def surd_cf(P, D, Q, n):
+    """First n terms of (P + sqrt D)/Q, Q > 0 dividing D - P^2."""
+    r, out = isqrt(D), []
+    for _ in range(n):
+        a = (P + r) // Q
+        out.append(a)
+        P = a * Q - P
+        Q = (D - P * P) // Q
+    return out
+
+def convergents(cf):
+    h0, h1, k0, k1 = 1, cf[0], 0, 1
+    res = [F(h1, k1)]
+    for a in cf[1:]:
+        h0, h1 = h1, a * h1 + h0
+        k0, k1 = k1, a * k1 + k0
+        res.append(F(h1, k1))
+    return res
+
+print(sqrt_cf(114), sqrt_cf(31))
+c = convergents(sqrt_cf(114))
+print(c[-1], float(c[-1]))
+print(surd_cf(2, 7, 1, 8))      # zeta = 2 + sqrt 7
+print(surd_cf(2, 7, 3, 8))      # -1/eta = (2 + sqrt 7)/3
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[10, 1, 2, 10, 2, 1, 20] [5, 1, 1, 3, 5, 3, 1, 1, 10]
+21194/1985 10.677078085642318
+[4, 1, 1, 1, 4, 1, 1, 1]
+[1, 1, 1, 4, 1, 1, 1, 4]
+</pre></div>
+
+== ראו גם ==
+* [[שבר משולב]]
+* [[שבר משולב מוכלל]]
+* [[אי-רציונל ריבועי]]
+* [[משוואת פל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
+[[קטגוריה:תורת המספרים]]
