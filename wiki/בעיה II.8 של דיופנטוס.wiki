@@ -1,0 +1,85 @@
+'''הבעיה השמינית בספר השני של "[[אריתמטיקה (ספר)|אריתמטיקה]]"''' של [[דיופנטוס]] (באנגלית: '''Diophantus II.VIII'''; דיופנטוס חי במאה השלישית לספירה) היא לחלק ריבוע נתון לסכום של שני ריבועים, ב[[מספר רציונלי|מספרים רציונליים]]. הבעיה מפורסמת במיוחד כי בשולי העמוד שלה כתב [[פייר דה פרמה|פרמה]] את ההערה שהפכה ל[[המשפט האחרון של פרמה|משפט האחרון של פרמה]].
+
+== הפתרון של דיופנטוס ==
+דיופנטוס בוחר את הריבוע 16, ופותר את הבעיה כך (בתרגום חופשי):{{הערה|1=<span dir="ltr">I. G. Bashmakova, Diophantus and Diophantine Equations (updated by J. Silverman), MAA, 1997, p. 24.</span>|כיווון=שמאל}}
+: לחלק את 16 לסכום של שני ריבועים. יהי המחובר הראשון <math>x^2</math>, ולכן השני <math>16-x^2</math>. השני צריך להיות ריבוע. ניקח ריבוע של הפרש בין כפולה כלשהי של <math>x</math> לבין השורש של 16, כלומר 4. למשל, הריבוע של <math>2x-4</math>, שהוא <math>4x^2+16-16x</math>. נשווה אותו ל-<math>16-x^2</math>. נוסיף לשני האגפים <math>x^2+16x</math> ונחסיר 16, ונקבל <math>5x^2=16x</math>, ולכן <math>x=\tfrac{16}{5}</math>.
+: לכן מספר אחד הוא <math>\tfrac{256}{25}</math> והשני <math>\tfrac{144}{25}</math>. סכומם 16, וכל אחד מהם ריבוע.
+
+== פירוש גאומטרי ==
+בשפה גאומטרית, השיטה היא לחתוך את המעגל <math>x^2+y^2=4^2</math> עם הישר <math>y=2x-4</math>, שעובר בנקודה הרציונלית <math>(0,-4)</math> של המעגל. זוג הריבועים המבוקש הוא <math>x_0^2</math> ו-<math>y_0^2</math>, כאשר <math>(x_0,y_0)=\left(\tfrac{16}5,\tfrac{12}5\right)</math> היא נקודת החיתוך השנייה. מכיוון שאחת משתי נקודות החיתוך רציונלית ושיפוע הישר רציונלי, גם השנייה רציונלית. זו הדוגמה הבסיסית לשיטת ה"[[מיתר (גאומטריה)|מיתרים]] והמשיקים" למציאת נקודות רציונליות על עקומים.
+
+== הכללה של הפתרון ==
+אפשר להכליל את הפתרון לכל ריבוע נתון <math>a^2</math>. דיופנטוס מדבר על "כפולה כלשהי של <math>x</math>", ולכן ניקח את הכפולה להיות <math>tx</math>:
+:<math>(tx-a)^2 = a^2-x^2\ \Longrightarrow\ t^2x^2-2atx+a^2 = a^2-x^2\ \Longrightarrow\ x^2(t^2+1) = 2atx ,</math>
+ולכן <math>x=0</math> או
+:<math>x = \frac{2at}{t^2+1}.</math>
+מכאן שהמחוברים הם
+:<math>x^2=\left(\frac{2at}{t^2+1}\right)^2</math>
+ו-
+:<math>(tx-a)^2=\left(\frac{a(t^2-1)}{t^2+1}\right)^2 ,</math>
+שסכומם <math>a^2</math>. גאומטרית, חתכנו את המעגל <math>x^2+y^2=a^2</math> עם הישר <math>y=tx-a</math>.{{הערה|1=<span dir="ltr">Bashmakova, pp. 24–25.</span>|כיווון=שמאל}} כך מתקבלת השלשה הרציונלית
+:<math>\left( a,\ \frac{2at}{t^2+1},\ \frac{a(t^2-1)}{t^2+1}\right).</math>
+הפתרון של דיופנטוס מתקבל עבור <math>a=4</math>, <math>t=2</math>:
+:<math>\left(\tfrac{20}{5},\ \tfrac{16}{5},\ \tfrac{12}{5}\right)=\tfrac{4}{5}\,(5,4,3).</math>
+כלומר, הפתרון של דיופנטוס הוא [[שלשה פיתגורית|השלשה הפיתגורית]] <math>(3,4,5)</math> במסווה. מכיוון שהשלשה רציונלית לכל <math>a</math> ו-<math>t</math> רציונליים, מקבלים אינסוף שלשות רציונליות כשמשנים את <math>t</math>.
+
+כפל של השלשה ב-<math>\tfrac{t^2+1}{2a}</math> נותן את השלשה <math>\left(\tfrac{t^2+1}{2},\ t,\ \tfrac{t^2-1}{2}\right)</math>, שעבור <math>t</math> אי-זוגי היא שלשה פיתגורית בשלמים (כמו <math>(5,3,4)</math> עבור <math>t=3</math>). עבור <math>a=1</math> השלשה היא
+:<math>\left(1,\ \frac{2t}{t^2+1},\ \frac{t^2-1}{t^2+1}\right)=(1,\ \sin\theta,\ \cos\theta),\qquad t=\cot\tfrac\theta2 ,</math>
+ואחרי ניקוי מכנים היא נותנת את כל השלשות הפיתגוריות. הכפולה ה"שרירותית" של <math>x</math> אצל דיופנטוס היא אפוא הפרמטר שמייצר את כל הפתרונות.
+
+== הבעיה II.9 ==
+בבעיה הבאה (II.9 במספור של היית'; חלק מ-II.8 במספור של טנרי) דיופנטוס מגיע לאותו פתרון בדרך קצרה עוד יותר, שדומה מאוד לפתרון הכללי שלמעלה:{{הערה|1=<span dir="ltr">T. L. Heath, Diophantos of Alexandria: A Study in the History of Greek Algebra, Cambridge, 1885; P. Tannery (ed.), Diophanti Alexandrini Opera Omnia, Teubner, 1893.</span>|כיווון=שמאל}}
+: יהי המספר הראשון <math>N</math>, והשני כפולה כלשהי של <math>N</math> פחות השורש של 16, למשל <math>2N-4</math>. אז <math>N^2+(2N-4)^2=16</math>, כלומר <math>5N^2-16N=0</math>, ולכן <math>N=\tfrac{16}5</math>.
+
+== ההערה של פרמה ==
+ההערה המפורסמת של פרמה, שלפיה אי אפשר לחלק קובייה לסכום של שתי קוביות, או באופן כללי חזקה מסדר גדול מ-2 לסכום של שתי חזקות מאותו סדר, נכתבה בשולי עותק של "אריתמטיקה" ליד הבעיה הזו. במהדורה של 1670, שבה פורסמו הערותיו, היא מופיעה בין "שאלה 8" ל"שאלה 9".
+
+== קוד ==
+התוכנית חוזרת על הפתרון של דיופנטוס, בודקת את הנוסחה הכללית עבור כמה ערכי <math>t</math>, ומראה איך היא מייצרת שלשות פיתגוריות פרימיטיביות.
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import gcd
+
+def split_square(a, t):
+    """Diophantus: a^2 = x^2 + (t x - a)^2 with x = 2at/(t^2+1)"""
+    x = F(2 * a * t, 1) / (t * t + 1)
+    return x, t * x - a
+
+x, y = split_square(4, 2)
+print("Diophantus: x =", x, " second root =", y, "  squares:", x * x, y * y, " sum:", x * x + y * y)
+
+for t in (F(1, 2), F(3), F(3, 2), F(5, 7)):
+    x, y = split_square(1, t)
+    print("t =", t, ":", x, "^2 +", y, "^2 =", x * x + y * y)
+
+triples = set()
+for m in range(2, 9):
+    for n in range(1, m):
+        x, y = split_square(1, F(m, n))           # (2mn, m^2-n^2) / (m^2+n^2)
+        c = x.denominator * y.denominator // gcd(x.denominator, y.denominator)
+        a, b = abs(x * c), abs(y * c)
+        g = gcd(gcd(int(a), int(b)), c)
+        triples.add(tuple(sorted((int(a) // g, int(b) // g))) + (c // g,))
+print(sorted(triples, key=lambda s: s[2])[:10])
+print("all Pythagorean:", all(a * a + b * b == c * c for a, b, c in triples))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+Diophantus: x = 16/5  second root = 12/5   squares: 256/25 144/25  sum: 16
+t = 1/2 : 4/5 ^2 + -3/5 ^2 = 1
+t = 3 : 3/5 ^2 + 4/5 ^2 = 1
+t = 3/2 : 12/13 ^2 + 5/13 ^2 = 1
+t = 5/7 : 35/37 ^2 + -12/37 ^2 = 1
+[(3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41), (28, 45, 53), (11, 60, 61), (33, 56, 65)]
+all Pythagorean: True
+</pre></div>
+
+== ראו גם ==
+* [[שלשה פיתגורית]]
+* [[המשפט האחרון של פרמה]]
+* [[חמישייה דיופנטית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]

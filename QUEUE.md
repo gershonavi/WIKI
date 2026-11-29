@@ -703,7 +703,7 @@ Additive number theory:
 - [ ] Harmonious set
 - [ ] Van der Corput inequality
 - [x] Van der Corput sequence
-- [ ] Diophantine quintuple
+- [x] Diophantine quintuple
 - [ ] Diophantus II.VIII
 - [x] Eisenstein triple
 - [x] Equation xy = yx
