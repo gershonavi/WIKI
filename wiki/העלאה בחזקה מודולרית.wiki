@@ -206,7 +206,7 @@ function Matrix_ModExp(Matrix A, int b, int c) is
 * בספריית BC Math של [[PHP]] יש פונקציה <code>bcpowmod()</code>.
 * בספרייה GMP (GNU Multiple Precision Arithmetic Library) יש פונקציה <code>mpz_powm()</code>.
 * בחבילה <code>openssl</code> של [[Ruby|רובי]] יש מתודה <code>OpenSSL::BN#mod_exp</code>.
-* ב-[[PARI/GP]] כותבים <code>Mod(b, m)^e</code>.
+* ב-PARI/GP כותבים <code>Mod(b, m)^e</code>.
 
 == ראו גם ==
 * [[כפל מונטגומרי]], לחישוב השארית כשהמודולוס גדול מאוד.

@@ -1150,7 +1150,7 @@ Additive number theory:
 - [ ] Special number field sieve
 - [ ] Trial division
 - [ ] Williams's p + 1 algorithm
-- [ ] Primality test
+- [x] Primality test
 - [ ] Lucas–Lehmer–Riesel test
 - [ ] Pépin's test
 - [ ] Pocklington primality test

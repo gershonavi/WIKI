@@ -4,7 +4,7 @@
 
 לפונקציות הלמניסקטיות יש מחזורים שקשורים למספר <math>\varpi = 2.622057\ldots</math>, שנקרא '''הקבוע הלמניסקטי''' – היחס בין היקף הלמניסקטה לקוטר שלה. זה האנלוג ה"ממעלה רביעית" של <math>\pi = 3.141592\ldots</math>, היחס בין היקף המעגל לקוטרו.
 
-כפונקציות מרוכבות, ל-<math>\operatorname{sl}</math> ול-<math>\operatorname{cl}</math> יש '''סריג מחזורים ריבועי''' (כפולה של [[שלם גאוסי|השלמים הגאוסיים]]) עם המחזורים היסודיים <math>(1 + i)\varpi</math> ו-<math>(1 - i)\varpi</math>. הן מקרה פרטי של פונקציות אליפטיות של יעקובי: <math>\operatorname{sl} z = \operatorname{sn}(z; -1)</math> ו-<math>\operatorname{cl} z = \operatorname{cd}(z; -1)</math>.
+כפונקציות מרוכבות, ל-<math>\operatorname{sl}</math> ול-<math>\operatorname{cl}</math> יש '''סריג מחזורים ריבועי''' (כפולה של השלמים הגאוסיים) עם המחזורים היסודיים <math>(1 + i)\varpi</math> ו-<math>(1 - i)\varpi</math>. הן מקרה פרטי של פונקציות אליפטיות של יעקובי: <math>\operatorname{sl} z = \operatorname{sn}(z; -1)</math> ו-<math>\operatorname{cl} z = \operatorname{cd}(z; -1)</math>.
 
 == הגדרות ==
 אפשר להגדיר את <math>\operatorname{sl}</math> ו-<math>\operatorname{cl}</math> כפתרון של בעיית ההתחלה
@@ -20,7 +20,7 @@
 :<math>\varpi = 2\int_0^1\frac{dt}{\sqrt{1-t^4}} = \frac{\sqrt{2}\,\pi^{3/2}}{2\,\Gamma\left(\tfrac{3}{4}\right)^2} = 2.6220575542921\ldots</math>
 מתקיים <math>\operatorname{cl}z = \operatorname{sl}\bigl(\tfrac12\varpi - z\bigr)</math>, בדומה ל-<math>\cos z = \sin\bigl(\tfrac12\pi - z\bigr)</math>.
 
-הקבוע <math>\varpi</math> הוא אנלוג קרוב של <math>\pi</math>, ולזהויות רבות עם <math>\pi</math> יש אנלוגים עם <math>\varpi</math>. למשל, בדומה ל[[נוסחת מאצ'ין]] <math>\tfrac14\pi = 4\arctan\tfrac15 - \arctan\tfrac1{239}</math>, גאוס מצא
+הקבוע <math>\varpi</math> הוא אנלוג קרוב של <math>\pi</math>, ולזהויות רבות עם <math>\pi</math> יש אנלוגים עם <math>\varpi</math>. למשל, בדומה לנוסחת מאצ'ין <math>\tfrac14\pi = 4\arctan\tfrac15 - \arctan\tfrac1{239}</math>, גאוס מצא
 :<math>\tfrac12\varpi = 2 \operatorname{arcsl} \tfrac12 + \operatorname{arcsl} \tfrac7{23}.</math>
 גאוס גילה גם את הקשר ל[[הממוצע האריתמטי-גאומטרי|ממוצע האריתמטי-גאומטרי]] <math>M</math>:
 :<math>\frac\pi\varpi = M\bigl(1, \sqrt2\bigr) = 1.1981402347\ldots</math>

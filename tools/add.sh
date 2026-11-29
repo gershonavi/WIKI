@@ -14,6 +14,8 @@ q = q.replace(f'- [ ] {en}\n', f'- [x] {en}\n')
 open('QUEUE.md', 'w', encoding='utf-8').write(q)
 EOF
 python3 tools/relink.py "$he" >/dev/null
+python3 tools/missinglinks.py wiki/*.wiki | sed 's/.* -> //' | sort -u > /tmp/_miss.txt
+[ -s /tmp/_miss.txt ] && python3 tools/redlinks.py unlink /tmp/_miss.txt >/dev/null
 python3 build.py | tail -1
 git add -A
 git -c user.name=gershonavi -c user.email=gershonavi@users.noreply.github.com commit -qm "Add: $he ($en)

@@ -41,12 +41,12 @@
 
 '''משפט.''' אם ל-<math>f</math> אינסוף שורשים, אז
 :<math>\alpha = \inf\left\{\beta : \sum_k |a_k|^{-\beta} \lt \infty\right\} = \limsup_{k\to\infty} \frac{\log k}{\log |a_k|}.</math>
-(שני השוויונות האלה עוסקים רק בהתנהגות של סדרה ממשית <math>|a_1| \le |a_2| \le \cdots</math> ששואפת לאינסוף, ואין בהם אנליזה מרוכבת.) בנוסף, לפי [[נוסחת ינסן]], <math>\alpha \le \rho</math>.
+(שני השוויונות האלה עוסקים רק בהתנהגות של סדרה ממשית <math>|a_1| \le |a_2| \le \cdots</math> ששואפת לאינסוף, ואין בהם אנליזה מרוכבת.) בנוסף, לפי נוסחת ינסן, <math>\alpha \le \rho</math>.
 
 לדוגמה, עבור <math>\xi</math>: מספר האפסים עם <math>|\mathrm{Im}\,\rho| \le T</math> הוא <math>N(T) \sim \frac{T}{2\pi}\log\frac{T}{2\pi}</math> ([[נוסחת רימן-פון מנגולדט|נוסחת רימן–פון מנגולדט]]), ולכן <math>\alpha = 1 = \rho</math>; וגם <math>\sum|\rho|^{-1}</math> מתבדר בעוד ש-<math>\sum|\rho|^{-1-\varepsilon}</math> מתכנס.
 
 == שימושים ==
-בעזרת פירוק הדמר אפשר להוכיח מקרים פרטיים של [[משפט פיקאר הקטן]].{{הערה|שם=Con}}
+בעזרת פירוק הדמר אפשר להוכיח מקרים פרטיים של משפט פיקאר הקטן.{{הערה|שם=Con}}
 
 '''משפט.''' אם <math>f</math> פונקציה שלמה לא קבועה מסדר סופי, אז היא מקבלת או את כל המישור המרוכב, או את כל המישור פרט לנקודה אחת.
 
@@ -65,7 +65,7 @@
 :<math>n(r)\log 2\le \log M(2r), \qquad M(r)=\max_{|z|=r}|f(z)|.</math>
 כיוון ש-<math>f</math> מסדר <math>\rho</math>, לכל <math>\varepsilon\gt 0</math> ולכל <math>r</math> גדול מספיק <math>\log M(r)\le r^{\rho+\varepsilon}</math>. נבחר <math>\varepsilon</math> קטן מספיק כך ש-<math>\rho+\varepsilon\lt p+1</math>; אז <math>n(r)=O(r^{\rho+\varepsilon})</math>. כיוון ש-<math>k\le n(|a_k|)</math>, נקבל <math>|a_k|\ge C k^{1/(\rho+\varepsilon)}</math>, ולכן <math>|a_k|^{-p-1}\le C' k^{-(p+1)/(\rho+\varepsilon)}</math>, והמעריך מימין גדול מ-1. לכן הטור מתכנס.
 
-לכן המכפלה הקנונית <math>P(z)=\prod_{n}E_p(z/a_n)</math> מתכנסת במידה שווה על קבוצות קומפקטיות, ומגדירה פונקציה שלמה שהאפסים שלה הם בדיוק <math>a_n</math> עם אותם ריבויים. לכן <math>F = f/P</math> פונקציה שלמה בלי אפסים, וכיוון שהמישור המרוכב [[קבוצה פשוטת קשר|פשוט קשר]] יש פונקציה שלמה <math>g</math> עם <math>F=e^{g}</math>, כלומר <math>f=e^{g}P</math>.
+לכן המכפלה הקנונית <math>P(z)=\prod_{n}E_p(z/a_n)</math> מתכנסת במידה שווה על קבוצות קומפקטיות, ומגדירה פונקציה שלמה שהאפסים שלה הם בדיוק <math>a_n</math> עם אותם ריבויים. לכן <math>F = f/P</math> פונקציה שלמה בלי אפסים, וכיוון שהמישור המרוכב פשוט קשר יש פונקציה שלמה <math>g</math> עם <math>F=e^{g}</math>, כלומר <math>f=e^{g}P</math>.
 
 נשאר להראות ש-<math>g</math> פולינום ממעלה לכל היותר <math>p</math>. לשם כך משתמשים בלמה הבאה על הנגזרת הלוגריתמית.
 
