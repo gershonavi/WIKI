@@ -571,7 +571,7 @@ Additive number theory:
 - [x] Carmichael's theorem
 - [ ] Converse theorem
 - [x] Davenport–Erdős theorem
-- [ ] Davenport–Schmidt theorem
+- [x] Davenport–Schmidt theorem
 - [x] Eisenstein's theorem
 - [x] Erdős–Fuchs theorem
 - [x] Erdős–Szemerédi theorem
