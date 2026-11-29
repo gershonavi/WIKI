@@ -635,7 +635,7 @@ Additive number theory:
 - [ ] Group cohomology
 - [ ] Hasse invariant of an algebra
 - [ ] Herbrand quotient
-- [ ] Hermite's problem
+- [x] Hermite's problem
 - [ ] Higher local field
 - [ ] Infrastructure (number theory)
 - [ ] Lazard's universal ring
