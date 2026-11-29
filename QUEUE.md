@@ -792,7 +792,7 @@ Additive number theory:
 - [ ] Størmer number
 - [x] Strobogrammatic number
 - [x] Sublime number
-- [ ] Super-Poulet number
+- [x] Super-Poulet number
 - [x] Superfactorial
 - [ ] Supergolden ratio
 - [ ] Supersilver ratio
