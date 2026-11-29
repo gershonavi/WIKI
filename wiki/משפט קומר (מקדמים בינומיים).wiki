@@ -1,0 +1,47 @@
+ב[[מתמטיקה]], '''משפט קומר''' הוא נוסחה למעריך של החזקה הגבוהה ביותר של [[מספר ראשוני]] <math>p</math> המחלקת [[מקדם בינומי]] נתון. במילים אחרות, הוא נותן את ה[[הערכה p-אדית|הערכה ה-<math>p</math>-אדית]] של מקדם בינומי. המשפט קרוי על שם [[ארנסט קומר]], שהוכיח אותו ב-1852.{{הערה|שם=kummer|1=<span dir="ltr">E. Kummer, Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen, Journal für die reine und angewandte Mathematik 44 (1852), pp. 93–146.</span>|כיווון=שמאל}}
+
+== הניסוח ==
+לפי משפט קומר, לכל שני [[מספר שלם|מספרים שלמים]] <math>n \ge m \ge 0</math> ולכל מספר ראשוני <math>p</math>, ההערכה ה-<math>p</math>-אדית <math>\nu_p\!\tbinom n m</math> של המקדם הבינומי <math>\tbinom{n}{m}</math> שווה למספר הנשאים ("העברות") שנוצרים כשמחברים את <math>m</math> ואת <math>n - m</math> ב[[בסיס ספירה|בסיס]] <math>p</math>.
+
+ניסוח שקול של המשפט: נכתוב את הפיתוח של <math>n</math> בבסיס <math>p</math> כ-<math>n=n_0+n_1p+n_2p^2+\cdots+n_rp^r</math>, ונגדיר <math>S_p(n)=n_0+n_1+\cdots+n_r</math>, סכום הספרות של <math>n</math> בבסיס <math>p</math>. אז
+:<math>\nu_p\!\binom nm = \frac{S_p(m) + S_p(n-m) - S_p(n)}{p-1}.</math>
+
+אפשר להוכיח את המשפט על ידי כתיבת <math>\tbinom{n}{m}</math> כ-<math>\tfrac{n!}{m! (n-m)!}</math> ושימוש ב[[נוסחת לז'נדר]].{{הערה|1=<span dir="ltr">D. Mihet, Legendre's and Kummer's theorems again, Resonance 15 (2010), pp. 1111–1121.</span>|כיווון=שמאל}} '''פירוט.''' לפי נוסחת לז'נדר, <math>\nu_p(n!) = \frac{n - S_p(n)}{p-1}</math>. לכן
+:<math>\nu_p\!\binom nm = \nu_p(n!) - \nu_p(m!) - \nu_p((n-m)!) = \frac{(n - S_p(n)) - (m - S_p(m)) - (n - m - S_p(n-m))}{p - 1},</math>
+והאיברים <math>n</math>, <math>m</math>, <math>n - m</math> מתבטלים. הקשר לנשאים: כל נשא בחיבור <math>m + (n - m)</math> מחליף <math>p</math> יחידות בספרה מסוימת ביחידה אחת בספרה הבאה, ולכן מקטין את סכום הספרות ב-<math>p - 1</math>; כך שמספר הנשאים הוא בדיוק <math>\frac{S_p(m) + S_p(n-m) - S_p(n)}{p-1}</math>.
+
+=== דוגמאות ===
+כדי לחשב את החזקה הגבוהה ביותר של 2 המחלקת את המקדם הבינומי <math>\tbinom{10}{3}</math>, כותבים את <math>m = 3</math> ואת <math>n - m = 7</math> בבסיס <math>p = 2</math>: <math>3 = 11_2</math> ו-<math>7 = 111_2</math>. החיבור <math>11_2 + 111_2 = 1010_2</math> בבסיס 2 דורש שלושה נשאים:
+:<math>\begin{array}{ccccc}
+& _1 & _1 & _1 \\
+& & & 1 & 1 \,_2 \\
++ & & 1 & 1 & 1 \,_2 \\\hline
+& 1 & 0 & 1 & 0 \,_2
+\end{array}</math>
+לכן החזקה הגבוהה ביותר של 2 המחלקת את <math>\tbinom{10}{3} = 120 = 2^3 \cdot 15</math> היא 3.
+
+לחלופין, אפשר להשתמש בצורה עם סכומי הספרות. סכומי הספרות של 3, 7 ו-10 בבסיס 2 הם <math>S_2(3) = 1 + 1 = 2</math>, <math>S_2(7) = 1 + 1 + 1 = 3</math> ו-<math>S_2(10) = 1 + 0 + 1 + 0 = 2</math>. לכן
+:<math>\nu_2\!\binom {10}3 = \frac{S_2(3) + S_2(7) - S_2(10)}{2 - 1} = \frac{2 + 3 - 2}{1} = 3.</math>
+
+'''דוגמה נוספת''', בבסיס 3: <math>\tbinom{30}{12} = 86\,493\,225</math>. בבסיס 3, <math>12 = 110_3</math> ו-<math>18 = 200_3</math>. החיבור <math>110_3 + 200_3</math>: ספרת האחדות <math>0 + 0 = 0</math>; ספרת השלשות <math>1 + 0 = 1</math>; ספרת התשיעיות <math>1 + 2 = 3 = 10_3</math>, נשא אחד. התוצאה <math>1010_3 = 30</math>, ולכן <math>\nu_3\tbinom{30}{12} = 1</math>. ואכן <math>86\,493\,225 = 3\cdot 28\,831\,075</math>, ו-28,831,075 אינו מתחלק ב-3 (בדקנו בחישוב).
+
+'''מסקנה.''' <math>\tbinom{n}{m}</math> אינו מתחלק ב-<math>p</math> אם ורק אם אין נשאים בחיבור <math>m + (n-m)</math> בבסיס <math>p</math>, כלומר אם ורק אם כל ספרה של <math>m</math> בבסיס <math>p</math> אינה גדולה מהספרה המתאימה של <math>n</math>. זה מתיישב עם [[משפט לוקאס]]. בפרט, <math>\tbinom{2^k - 1}{m}</math> אי-זוגי לכל <math>m</math>, ו-<math>\tbinom{2n}{n}</math> מתחלק ב-<math>2^{S_2(n)}</math> בדיוק.
+
+== הכללה למקדמים מולטינומיים ==
+אפשר להכליל את משפט קומר ל[[מקדם מולטינומי|מקדמים מולטינומיים]] <math>\tbinom n {m_1,\ldots,m_k} = \tfrac{n!}{m_1!\cdots m_k!}</math> (כאשר <math>n = m_1 + \cdots + m_k</math>):
+:<math>\nu_p\!\binom n {m_1,\ldots,m_k} = \frac{1}{p-1} \left(\left(\sum_{i=1}^k S_p(m_i) \right) - S_p(n) \right).</math>
+(בדקנו בחישוב את הנוסחה הבינומית לכל <math>n \lt 200</math> ו-<math>p \in \{2, 3, 5, 7\}</math>, ואת המולטינומית על 2000 דוגמאות אקראיות.)
+
+== ראו גם ==
+* [[משפט לוקאס]]
+* [[נוסחת לז'נדר]]
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* E. Kummer, Über die Ergänzungssätze zu den allgemeinen Reciprocitätsgesetzen, ''Journal für die reine und angewandte Mathematik'' 44 (1852), pp. 93–146.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

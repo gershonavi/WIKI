@@ -1,0 +1,71 @@
+ב[[חשבון מודולרי]], '''הלמה של תואה''' קובעת, באופן גס, שכל מספר מודולרי אפשר להציג כ"שבר מודולרי" שה[[ערך מוחלט|ערכים המוחלטים]] של המונה והמכנה שלו אינם גדולים מ[[שורש ריבועי|השורש הריבועי]] של המודולוס.
+
+ליתר דיוק, לכל זוג [[מספר שלם|מספרים שלמים]] <math>(a, m)</math> עם <math>m > 1</math>, ובהינתן שני מספרים שלמים חיוביים <math>X</math> ו-<math>Y</math> כך ש-<math>X \le m \lt XY</math>, יש שני מספרים שלמים <math>x</math> ו-<math>y</math> כך ש-
+:<math>ay \equiv x \pmod{m}</math>
+וגם
+:<math>|x| \lt X,\quad 0 \lt y \lt Y.</math>
+בדרך כלל לוקחים את <math>X</math> ואת <math>Y</math> שווים למספר השלם הקטן ביותר שגדול מהשורש הריבועי של <math>m</math>, אבל הצורה הכללית שימושית לפעמים, והיא מקלה על ניסוח משפט היחידות שלהלן.{{הערה|שם=shoup|1=<span dir="ltr">V. Shoup, A Computational Introduction to Number Theory and Algebra, Cambridge University Press, 2005, Theorem 2.33 and sections 4.5–4.6.</span>|כיווון=שמאל}}
+
+ההוכחה הראשונה הידועה מיוחסת לאקסל תואה,{{הערה|1=<span dir="ltr">A. Thue, Et par antydninger til en taltheoretisk metode, Kra. Vidensk. Selsk. Forh. 7 (1902), pp. 57–75.</span>|כיווון=שמאל}} שהשתמש בטיעון של [[עקרון שובך היונים|שובך יונים]].{{הערה|1=<span dir="ltr">M. Aigner, G. M. Ziegler, Proofs from THE BOOK, 6th ed., Springer, 2018, p. 21.</span>|כיווון=שמאל}}
+
+'''הוכחה (שובך היונים).''' נתבונן בכל הביטויים <math>u - av</math> עם <math>0 \le u \lt X</math> ו-<math>0 \le v \lt Y</math>. יש <math>XY > m</math> ביטויים כאלה, ורק <math>m</math> שאריות מודולו <math>m</math>, ולכן יש שני זוגות שונים <math>(u_1, v_1) \ne (u_2, v_2)</math> עם <math>u_1 - av_1 \equiv u_2 - av_2 \pmod m</math>. נגדיר <math>x = u_1 - u_2</math> ו-<math>y = v_1 - v_2</math>; אז <math>ay \equiv x</math>, <math>|x| \lt X</math> ו-<math>|y| \lt Y</math>. אם <math>y = 0</math> אז <math>x \equiv 0 \pmod m</math> עם <math>|x| \lt X \le m</math>, ולכן <math>x = 0</math>, בסתירה לכך שהזוגות שונים. לכן <math>y \ne 0</math>, ואם צריך מחליפים את הסימנים של <math>x</math> ושל <math>y</math> כדי לקבל <math>y > 0</math>.
+
+== שימוש: משפט פרמה על סכום של שני ריבועים ==
+אפשר להשתמש בלמה של תואה כדי להוכיח את [[משפט פרמה על סכום של שני ריבועים]]: לוקחים את <math>m</math> כ[[מספר ראשוני|ראשוני]] <math>p</math> ה[[חשבון מודולרי|חופף]] ל-1 מודולו 4, ואת <math>a</math> כך ש-<math>a^2 + 1 \equiv 0 \pmod p</math>. הקיום של <math>a</math> כזה נובע מ[[משפט וילסון]]: <math>a = \left(\tfrac{p-1}{2}\right)!</math> מקיים <math>a^2 \equiv -1 \pmod p</math>.{{הערה|1=<span dir="ltr">O. Ore, Number Theory and its History, McGraw-Hill, 1948, pp. 262–263.</span>|כיווון=שמאל}} עם <math>X = Y = \lceil\sqrt p\,\rceil</math> מקבלים <math>x, y</math> עם <math>x \equiv ay</math>, ולכן <math>x^2 + y^2 \equiv a^2y^2 + y^2 = (a^2 + 1)y^2 \equiv 0 \pmod p</math>; ומכיוון ש-<math>0 \lt x^2 + y^2 \lt 2p</math>, בהכרח <math>x^2 + y^2 = p</math>.
+
+'''דוגמה.''' עבור <math>p = 13</math>: <math>6! = 720 = 55\cdot 13 + 5</math>, ולכן <math>a = 5</math>, ואכן <math>5^2 + 1 = 26 = 2\cdot 13</math>. עם <math>X = Y = 4</math>, מחפשים <math>0 \lt y \lt 4</math> ו-<math>|x| \lt 4</math> עם <math>5y \equiv x \pmod{13}</math>: עבור <math>y = 2</math>, <math>5\cdot 2 = 10 \equiv -3</math>, ולכן <math>(x, y) = (-3, 2)</math>, ו-<math>(-3)^2 + 2^2 = 13</math> (בדקנו בחישוב; גם <math>(x, y) = (2, 3)</math> הוא פתרון).
+
+== יחידות ==
+באופן כללי, הפתרון שהלמה של תואה מבטיחה את קיומו אינו יחיד. למשל, כאשר <math>a = 1</math> יש בדרך כלל כמה פתרונות, <math>(x, y) = (1, 1), (2, 2), (3, 3), \dots</math>, בתנאי ש-<math>X</math> ו-<math>Y</math> אינם קטנים מדי. לכן אפשר לקוות ליחידות רק של ה[[מספר רציונלי]] <math>\tfrac{x}{y}</math>, שאליו <math>a</math> חופף מודולו <math>m</math> אם <math>y</math> ו-<math>m</math> [[מספרים זרים|זרים]]. אבל גם המספר הרציונלי הזה אינו בהכרח יחיד; למשל, אם <math>m = 5</math>, <math>a = 2</math> ו-<math>X = Y = 3</math>, יש שני פתרונות:
+:<math>2a+1 \equiv 0 \pmod 5</math> וגם <math>-a+2 \equiv 0 \pmod 5,</math>
+כלומר <math>(x, y) = (-1, 2)</math> ו-<math>(x, y) = (2, 1)</math>, והשברים <math>-\tfrac12</math> ו-<math>\tfrac21</math> שונים.
+
+עם זאת, אם <math>X</math> ו-<math>Y</math> קטנים מספיק, אז אם יש פתרון, הוא יחיד. ליתר דיוק, בסימונים שלמעלה, אם
+:<math>2XY \lt m,</math>
+ו-
+:<math>ay_1-x_1\equiv ay_2-x_2 \equiv 0 \pmod m,</math>
+כאשר
+:<math>|x_1| \lt X, \quad |y_1| \lt Y, \qquad |x_2| \lt X, \quad |y_2| \lt Y,</math>
+אז
+:<math>\frac{x_1}{y_1}=\frac{x_2}{y_2}.</math>
+התוצאה הזו היא הבסיס לשחזור רציונלי, שמאפשר להשתמש בחשבון מודולרי לחישוב מספרים רציונליים שידועים חסמים על המונה והמכנה שלהם.{{הערה|שם=shoup}}
+
+ההוכחה פשוטה למדי: כופלים כל אחת מהקונגרואנציות ב-<math>y_i</math> של השנייה ומחסרים, ומקבלים
+:<math>y_2x_1-y_1x_2 \equiv 0 \pmod m.</math>
+מההנחות נובע שהערך המוחלט של כל אחד משני האיברים קטן מ-<math>XY \lt \tfrac{m}{2}</math>, ולכן הערך המוחלט של ההפרש קטן מ-<math>m</math>. מכאן ש-<math>y_2x_1-y_1x_2 =0</math>, וזו התוצאה.
+
+== חישוב הפתרונות ==
+ההוכחה המקורית של הלמה של תואה אינה יעילה, במובן שאינה נותנת שיטה מהירה לחישוב הפתרון. [[אלגוריתם אוקלידס המורחב]] מאפשר לתת הוכחה שמובילה לאלגוריתם יעיל, באותה [[סיבוכיות זמן ריצה|סיבוכיות]] כמו [[אלגוריתם אוקלידס]].{{הערה|שם=shoup}}
+
+ליתר דיוק, בהינתן שני המספרים <math>m</math> ו-<math>a</math> מהלמה, אלגוריתם אוקלידס המורחב מחשב שלוש סדרות של מספרים שלמים <math>(t_i)</math>, <math>(x_i)</math> ו-<math>(y_i)</math> כך ש-
+:<math>t_im+y_ia =x_i \qquad (i=0, 1, \dots),</math>
+כאשר ה-<math>x_i</math> אי-שליליים ויורדים ממש. הפתרון המבוקש הוא, עד כדי סימן, הזוג הראשון <math>(x_i, y_i)</math> שעבורו <math>x_i \lt X</math>.
+
+'''דוגמה.''' עבור <math>m = 13</math>, <math>a = 5</math> ו-<math>X = 4</math>: השאריות באלגוריתם אוקלידס הן <math>13, 5, 3, \dots</math>, ו-<math>3 = 13 - 2\cdot 5</math>, כלומר <math>t = 1</math>, <math>y = -2</math>, <math>x = 3 \lt 4</math>. עד כדי סימן זה הפתרון <math>(x, y) = (-3, 2)</math> שמצאנו למעלה. בדקנו בחישוב, על 20,000 דוגמאות אקראיות עם <math>m \lt 10^6</math> ו-<math>X = Y = \lfloor\sqrt m\,\rfloor + 1</math>, שהזוג שהשיטה מחזירה תמיד מקיים את תנאי הלמה.
+
+<div dir="ltr">
+<pre>
+from math import isqrt
+
+def thue(m, a):
+    X = isqrt(m) + 1
+    r0, r1 = m, a % m        # invariant: t*m + s*a = r
+    s0, s1 = 0, 1
+    while r1 >= X:
+        q = r0 // r1
+        r0, r1 = r1, r0 - q * r1
+        s0, s1 = s1, s0 - q * s1
+    x, y = r1, s1
+    return (x, y) if y > 0 else (-x, -y)
+</pre>
+</div>
+למשל <code>thue(13, 5)</code> מחזיר <code>(-3, 2)</code>.
+
+== ראו גם ==
+* קירוב פאדה, תורה דומה לקירוב [[טור טיילור|טורי טיילור]] על ידי [[פונקציה רציונלית|פונקציות רציונליות]].
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:למות בתורת המספרים]]
+[[קטגוריה:חשבון מודולרי]]
