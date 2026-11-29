@@ -780,7 +780,7 @@ Additive number theory:
 - [ ] Magic constant
 - [ ] Nonhypotenuse number
 - [x] Odious number
-- [ ] Perrin number
+- [x] Perrin number
 - [ ] Pi prime
 - [ ] Pillai sequence
 - [ ] Poly-Bernoulli number

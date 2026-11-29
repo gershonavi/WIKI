@@ -1,0 +1,206 @@
+ב[[מתמטיקה]], '''מספרי פרן''' (באנגלית: '''Perrin numbers''') הם סדרה של מספרים שלמים, אינסופית לשני הכיוונים, המוגדרת על ידי [[נוסחת נסיגה]] ליניארית עם [[פולינום אופייני]] <math>x^3=x+1</math>. הסדרה נקראת על שם המהנדס הצרפתי ראול פרן. היחס בינה לבין סדרת פדובן הוא כיחס בין [[מספרי לוקאס]] ל[[סדרת פיבונאצ'י]]. הסדרה ידועה בעיקר בזכות התכונה "<math>p</math> ראשוני גורר <math>p\mid P(p)</math>", שעליה מבוסס '''מבחן הראשוניות של פרן'''.
+
+== הגדרה ==
+מספרי פרן מוגדרים על ידי
+:<math>P(0)=3,\quad P(1)=0,\quad P(2)=2,\qquad P(n)=P(n-2)+P(n-3)\ \ (n\gt2),</math>
+ולאינדקסים שליליים על ידי הנוסחה ההפוכה
+:<math>P(n)=P(n+3)-P(n+1)\qquad(n\lt0).</math>
+
+האיברים הראשונים בשני הכיוונים (בדקנו בחישוב):
+{| class="wikitable" style="text-align: right;"
+| <math>n</math> ||0||1||2||3||4||5||6||7||8||9||10||11||12||13||14||15||16||17
+|-
+| <math>P(n)</math> ||3||0||2||3||2||5||5||7||10||12||17||22||29||39||51||68||90||119
+|-
+| <math>P(-n)</math> ||3||−1||1||2||−3||4||−2||−1||5||−7||6||−1||−6||12||−13||7||5||−18
+|}
+
+ארבעה עשר האינדקסים הראשונים שבהם <math>P(n)</math> [[מספר ראשוני|ראשוני]] הם 2, 3, 4, 5, 6, 7, 10, 12, 20, 21, 24, 34, 38, 75, והערכים המתאימים הם 2, 3, 2, 5, 5, 7, 17, 29, 277, 367, 853, 14197, 43721, 1442968193 (בדקנו בחישוב).
+
+=== היסטוריה ===
+ב-1876 הזכיר [[אדואר לוקאס]] את הסדרה ואת המשוואה שלה, וציין שאם <math>n</math> ראשוני אז <math>n</math> מחלק את <math>P(n)</math>. ב-1899 שאל פרן אם יש דוגמאות נגדיות לכיוון ההפוך. האיבר הראשון <math>P(n)</math> המתחלק באינדקס פריק <math>n</math> נמצא רק ב-1982, על ידי ויליאם אדמס ודניאל שנקס, שפרסמו מחקר מפורט של הסדרה, והמשך לו הופיע ארבע שנים מאוחר יותר.
+
+== תכונות ==
+הסדרה מקיימת גם את הנסיגה <math>P(n)=P(n-1)+P(n-5)</math>, ומשתי הנסיגות אפשר להפיק אינסוף נסיגות נוספות, למשל <math>P(n)=P(n-3)+P(n-4)+P(n-5)</math>. ה[[פונקציה יוצרת|פונקציה היוצרת]] היא
+:<math>\frac{3-x^2}{1-x^2-x^3}=\sum_{n=0}^\infty P(n)\,x^n.</math>
+
+נוסחאות בעזרת [[מקדם בינומי|מקדמים בינומיים]]:
+:<math>P(n)=n\sum_{k=\lfloor(n+2)/3\rfloor}^{\lfloor n/2\rfloor}\frac1k\binom{k}{n-2k},\qquad P(-n)=n\sum_{k=0}^{\lfloor n/3\rfloor}\frac{(-1)^{n-k}}{n-2k}\binom{n-2k}{k}.</math>
+
+סכומים חלקיים:
+:<math>\sum_{k=0}^nP(k)=P(n+5)-2,\qquad \sum_{k=0}^nP(2k)=P(2n+3),</math>
+:<math>\sum_{k=0}^nP(-k)=5-P(4-n),\qquad \sum_{k=0}^nP(-2k)=3-P(1-2n).</math>
+
+כמו בסדרת פיבונאצ'י, אפשר לקבל את האיברים כחזקות של [[מטריצה]]:
+:<math>\begin{pmatrix}0&1&0\\0&0&1\\1&1&0\end{pmatrix}^n\begin{pmatrix}3\\0\\2\end{pmatrix}=\begin{pmatrix}P(n)\\P(n+1)\\P(n+2)\end{pmatrix}.</math>
+המקבילה של זהות קסיני היא ה[[דטרמיננטה]]
+:<math>\begin{vmatrix}P(n+2)&P(n+1)&P(n)\\P(n+1)&P(n)&P(n-1)\\P(n)&P(n-1)&P(n-2)\end{vmatrix}=-23,</math>
+ו-<math>-23</math> הוא בדיוק ה[[דיסקרימיננטה]] של <math>x^3-x-1</math>.
+
+פירוש קומבינטורי: לכל <math>n\ge2</math>, <math>P(n)</math> הוא מספר ה[[קבוצה בלתי תלויה (תורת הגרפים)|קבוצות הבלתי תלויות]] המקסימליות בגרף [[מעגל (תורת הגרפים)|מעגל]] בן <math>n</math> קודקודים.{{הערה|1=<span dir="ltr">Z. Füredi, The number of maximal independent sets in connected graphs, Journal of Graph Theory 11 (1987), 463–470.</span>|כיווון=שמאל}} למשל, במעגל בן 5 קודקודים יש 5 קבוצות כאלה – זוגות של קודקודים לא סמוכים.
+
+=== נוסחת בינה ===
+אם <math>\alpha\approx1.324718</math> הוא השורש הממשי של <math>x^3-x-1</math> (המספר הפלסטי) ו-<math>\beta,\gamma</math> הם שני השורשים המרוכבים הצמודים, אז
+:<math>P(n)=\alpha^n+\beta^n+\gamma^n,</math>
+והנוסחה נכונה גם ל-<math>n</math> שלילי. כיוון ש-<math>\alpha\beta\gamma=1</math> ו-<math>|\beta|=|\gamma|=\alpha^{-1/2}\lt1</math>, עבור <math>n</math> חיובי גדול <math>P(n)</math> הוא השלם הקרוב ביותר ל-<math>\alpha^n</math>. בצורה קוטבית:
+:<math>P(n)=\alpha^n+2\alpha^{-n/2}\cos(n\theta),\qquad \theta=\arccos\!\left(-\tfrac12\alpha^{3/2}\right).</math>
+מפיתוח <math>P(n)^2=(\alpha^n+\beta^n+\gamma^n)^2</math> מתקבל '''כלל הכפלת האינדקס'''
+:<math>P(2n)=P(n)^2-2P(-n),</math>
+הקושר את החלק החיובי והשלילי של הסדרה. כלל זה הוא הבסיס לחישוב המהיר בהמשך.
+
+=== אם p ראשוני אז p מחלק את P(p) ===
+לפי [[נוסחאות ויאטה]], עבור <math>x^3-\sigma_1x^2+\sigma_2x-\sigma_3=x^3-x-1</math> מתקיים
+:<math>\sigma_1=\alpha+\beta+\gamma=0,\qquad \sigma_2=\alpha\beta+\alpha\gamma+\beta\gamma=-1,\qquad\sigma_3=\alpha\beta\gamma=1.</math>
+לפי [[פולינום סימטרי|המשפט היסודי על פולינומים סימטריים]], כל פולינום סימטרי בעל מקדמים שלמים בשורשים הוא פולינום בעל מקדמים שלמים ב-<math>\sigma_1,\sigma_2,\sigma_3</math>, ולכן שלם. לפי [[משפט המולטינום|הנוסחה המולטינומית]],
+:<math>(\alpha+\beta+\gamma)^p-(\alpha^p+\beta^p+\gamma^p)=\sum_{\substack{i+j+k=p\\ i,j,k\lt p}}\binom{p}{i,j,k}\alpha^i\beta^j\gamma^k.</math>
+כאשר <math>p</math> ראשוני ו-<math>i,j,k\lt p</math>, המקדם המולטינומי <math>\tfrac{p!}{i!\,j!\,k!}</math> מתחלק ב-<math>p</math>. מקבצים את האגף הימני לפי מסלולים של תמורות של המעריכים; כל מסלול הוא פולינום סימטרי בשורשים, ולכן שלם, והאגף הימני כולו הוא <math>p</math> כפול מספר שלם. באגף השמאלי, <math>(\alpha+\beta+\gamma)^p=\sigma_1^p=0</math> ו-<math>\alpha^p+\beta^p+\gamma^p=P(p)</math>. לכן <math>p\mid P(p)</math>.
+
+באופן דומה, על ידי מעבר לפולינום ההפוך, ששורשיו <math>\alpha^{-1},\beta^{-1},\gamma^{-1}</math> ומקדמיו <math>\sigma_1=-1,\ \sigma_2=0,\ \sigma_3=1</math>, מקבלים <math>(-1)^p-P(-p)\equiv0\pmod p</math>, כלומר <math>P(-p)\equiv-1\pmod p</math> (עבור <math>p=2</math> זה נכון כי <math>P(-2)=1\equiv-1\pmod 2</math>).
+
+== מבחן הראשוניות של פרן ==
+ב-1899 כתב פרן לכתב העת ''L'Intermédiaire des Mathématiciens'' שמצא סדרת נסיגה שנראית בעלת התכונה של "ההשערה הסינית": קל להראות ש-<math>v_n</math> מתחלק ב-<math>n</math> אם <math>n</math> ראשוני, והוא בדק "עד ערכים גבוהים למדי" שבמקרה ההפוך זה אינו קורה. הוא ציין שהסדרה גדלה הרבה יותר לאט מ-<math>2^n-2</math> (למשל, עבור <math>n=17</math> מתקבל <math>2^{17}-2=131070</math> לעומת <math>P(17)=119</math>).
+
+לסדרה יש אפוא "תכונת פרמה": אם <math>p</math> ראשוני אז <math>P(p)\equiv P(1)\equiv0\pmod p</math>. הכיוון ההפוך אינו נכון: יש מספרים פריקים <math>n</math> שמחלקים את <math>P(n)</math>, והם נקראים '''[[מספר פסאודו-ראשוני|פסאודו-ראשוניים]] של פרן'''. מאלו ויארדן עסקו בשאלת קיומם,{{הערה|1=<span dir="ltr">E. Malo, Réponse à 1484, L'Intermédiaire des Mathématiciens 7 (1900); D. Jarden, Recurring sequences, 2nd ed., Riveon LeMatematika, Jerusalem, 1966, pp. 86–93.</span>|כיווון=שמאל}} אבל אף אחד מהם לא היה ידוע עד שאדמס ושנקס מצאו את הקטן שבהם:
+:<math>271441=521^2,</math>
+והמספר <math>P(271441)</math> הוא בן 33,150 ספרות עשרוניות (בדקנו בחישוב, הן את הספרות והן את העובדה שאין פסאודו-ראשוני קטן ממנו).{{הערה|name=as|1=<span dir="ltr">W. Adams, D. Shanks, Strong primality tests that are not sufficient, Mathematics of Computation 39 (1982), 255–300.</span>|כיווון=שמאל}} ג'ון גרנת'ם הוכיח ב-2010 שיש אינסוף פסאודו-ראשוניים של פרן.{{הערה|1=<span dir="ltr">J. Grantham, There are infinitely many Perrin pseudoprimes, Journal of Number Theory 130 (2010), 1117–1128.</span>|כיווון=שמאל}}
+
+שבעה עשר הפסאודו-ראשוניים של פרן הקטנים מ-<math>10^9</math> הם 271441, 904631, 16532714, 24658561, 27422714, 27664033, 46672291, 102690901, 130944133, 196075949, 214038533, 517697641, 545670533, 801123451, 855073301, 903136901, 970355431. מתחת ל-<math>10^6</math> יש רק שניים, 271441 ו-904631 (בדקנו בחישוב).
+
+אדמס ושנקס שמו לב שמספרים ראשוניים מקיימים גם <math>P(-p)\equiv P(-1)\equiv-1\pmod p</math>. מספרים פריקים המקיימים את שתי התכונות נקראים '''פסאודו-ראשוניים מוגבלים של פרן''', ויש רק תשעה כאלה מתחת ל-<math>10^9</math>. שני הפסאודו-ראשוניים שמתחת ל-<math>10^6</math> אינם מוגבלים; תשעת המוגבלים הראשונים הם 27664033, 46672291, 102690901, 130944133, 517697641, 545670533, 801123451, 855073301, 970355431 (בדקנו בחישוב).
+
+הפסאודו-ראשוניים של פרן נדירים, אבל יש חפיפה בינם לבין [[מספר פסאודו-ראשוני|הפסאודו-ראשוניים של פרמה]]: ארבעה מתוך השבעה עשר הנ"ל – 27664033, 102690901, 130944133, 214038533 – הם גם פסאודו-ראשוניים של פרמה בבסיס 2 (בדקנו בחישוב). לעומת זאת, הפסאודו-ראשוניים של לוקאס נוטים שלא לחפוף להם: אף אחד מ-2,402,549 הפסאודו-ראשוניים של לוקאס–סלפרידג' מתחת ל-<math>10^{15}</math> אינו פסאודו-ראשוני של פרן. לכן סביר ששילוב מבחן פרן עם מבחן לוקאס ייתן מבחן חזק כמו מבחן BPSW, שאין לו פסאודו-ראשוניים ידועים, אם כי בעלות חישובית גבוהה יותר.
+
+=== אלגוריתם מהיר ===
+המבחן של אדמס ושנקס מ-1982 מחשב את <math>P(n)\bmod n</math> ואת <math>P(-n)\bmod n</math> ב-<math>O(\log n)</math> פעולות.{{הערה|name=as}} שומרים שתי שלשות: <math>u=(P(t-1),P(t),P(t+1))</math> ו-<math>v=(P(-t+1),P(-t),P(-t-1))</math>, כולן מודולו <math>n</math>, ומתחילים ב-<math>t=1</math>, כלומר <math>u=(3,0,2)</math> ו-<math>v=(3,-1,1)</math>. לכל ביט של <math>n</math> (מהשני בחשיבותו ועד האחרון):
+# '''הכפלה''': לפי <math>P(2s)=P(s)^2-2P(-s)</math> ו-<math>P(-2s)=P(-s)^2-2P(s)</math>, מחשבים את <math>P(\pm(2t-2)),\ P(\pm2t),\ P(\pm(2t+2))</math> בשש העלאות בריבוע.
+# '''מילוי הפערים''': בעזרת הנסיגה <math>P(m)=P(m-2)+P(m-3)</math> מחשבים את <math>P(\pm(2t-1))</math> ו-<math>P(\pm(2t+1))</math>, וכך מתקבלות שלשות עוקבות סביב <math>\pm2t</math>.
+# אם הביט הנוכחי של <math>n</math> הוא 1, מזיזים את שתי השלשות באינדקס אחד.
+בסוף בודקים אם <math>P(n)\equiv0</math> ו-<math>P(-n)\equiv-1\pmod n</math>; אם כן, <math>n</math> הוא ראשוני מסתבר – ראשוני או פסאודו-ראשוני מוגבל. האלגוריתם תוכנן במקור לרוץ על מחשבון הכיס HP-41C.
+
+שנקס ושותפיו שמו לב שבכל הפסאודו-ראשוניים המוגבלים שמצאו, המצב הסופי של ששת הרגיסטרים ("החתימה" של <math>n</math>) זהה למצב ההתחלתי, ואותו דבר קורה בכשישית מהראשוניים. לכן הם המליצו להשתמש בנוסף בסדרה האחות <math>A(n)=A(n-1)+A(n-3)</math> (סדרת נריאנה–לוקאס). קורץ, שנקס וויליאמס לא מצאו חפיפה בין הפסאודו-ראשוניים האי-זוגיים של שתי הסדרות מתחת ל-<math>5\cdot10^{10}</math>, ושיערו שהמספר הפריק הקטן ביותר שעובר את שני המבחנים הוא <math>2{,}277{,}740{,}968{,}903=1067179\cdot2134357</math>.{{הערה|1=<span dir="ltr">G. C. Kurtz, D. Shanks, H. C. Williams, Fast primality tests for numbers less than 50·10<sup>9</sup>, Mathematics of Computation 46 (1986), 691–701.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד הבא מחשב את הסדרה בשני הכיוונים, בודק את הזהויות שלמעלה, סופר קבוצות בלתי תלויות מקסימליות במעגלים, ומממש את אלגוריתם ההכפלה של אדמס ושנקס. לבסוף הוא מוצא את כל הפסאודו-ראשוניים של פרן מתחת ל-<math>10^6</math> (כעשרים שניות בפייתון רגיל) ובודק את רשימת הפסאודו-ראשוניים שמתחת ל-<math>10^9</math>.
+<div dir="ltr"><pre>
+from fractions import Fraction
+from math import comb, log10
+from sympy import isprime, Matrix
+
+P = {0: 3, 1: 0, 2: 2}
+for n in range(3, 120):
+    P[n] = P[n-2] + P[n-3]
+for n in range(-1, -120, -1):
+    P[n] = P[n+3] - P[n+1]
+print("P(0..17):  ", [P[n] for n in range(18)])
+print("P(-1..-17):", [P[-n] for n in range(1, 18)])
+
+print("P(n)=P(n-1)+P(n-5):",
+      all(P[n] == P[n-1] + P[n-5] for n in range(-100, 115)))
+print("binomial sum:", all(
+    P[n] == n * sum(Fraction(comb(k, n - 2*k), k)
+                    for k in range((n + 2)//3, n//2 + 1))
+    for n in range(1, 100)))
+print("partial sums:", all(
+    sum(P[k] for k in range(n + 1)) == P[n+5] - 2 and
+    sum(P[2*k] for k in range(n + 1)) == P[2*n+3]
+    for n in range(50)))
+print("determinant -23:", all(
+    Matrix([[P[n+2], P[n+1], P[n]],
+            [P[n+1], P[n], P[n-1]],
+            [P[n], P[n-1], P[n-2]]]).det() == -23
+    for n in range(-50, 50)))
+print("P(2n)=P(n)^2-2P(-n):",
+      all(P[2*n] == P[n]**2 - 2*P[-n] for n in range(-55, 55)))
+
+def maximal_independent_sets(n):
+    count = 0
+    for S in range(1 << n):
+        inS = [(S >> i) & 1 for i in range(n)]
+        if any(inS[i] and inS[(i+1) % n] for i in range(n)):
+            continue
+        if all(inS[i] or inS[i-1] or inS[(i+1) % n] for i in range(n)):
+            count += 1
+    return count
+print("cycle graphs:", [maximal_independent_sets(n) for n in range(3, 15)])
+
+print("p | P(p), P(-p) = -1 mod p:", all(
+    P[p] % p == 0 and (P[-p] + 1) % p == 0
+    for p in range(2, 118) if isprime(p)))
+print("prime P(n):", [(n, P[n]) for n in range(2, 80) if isprime(P[n])])
+
+def perrin_test(n):
+    # Adams-Shanks: returns (P(n) mod n, P(-n) mod n) for n >= 3
+    u = [3 % n, 0, 2 % n, 0]          # P(t-1), P(t), P(t+1) mod n, t = 1
+    v = [3 % n, n - 1, 1 % n, 0]      # P(-t+1), P(-t), P(-t-1) mod n
+    for k in range(n.bit_length() - 2, -1, -1):
+        for i in range(3):            # double the indices
+            t = (u[i] * u[i] - 2 * v[i]) % n
+            v[i] = (v[i] * v[i] - 2 * u[i]) % n
+            u[i] = t
+        u[3] = u[2]
+        v[3] = v[2]
+        t = (u[2] - u[1]) % n         # fill the gaps with the recurrence
+        u[2] = (u[0] + t) % n
+        u[0] = t
+        t = (v[0] - v[1]) % n
+        v[0] = (v[2] + t) % n
+        v[2] = t
+        if (n >> k) & 1:              # shift both triples by one
+            u[0], u[1], u[2] = u[1], u[2], u[3]
+            v[0], v[1], v[2] = v[1], v[2], v[3]
+    return u[1], v[1]
+
+print("agrees with the table:", all(
+    perrin_test(n) == (P[n] % n, P[-n] % n) for n in range(3, 110)))
+
+alpha = 1.324717957244746
+print("271441 = 521^2:", 521**2 == 271441)
+print("P(271441) has", int(271441 * log10(alpha)) + 1, "digits")
+print("P(271441) mod 271441 =", perrin_test(271441)[0])
+
+pseudo = [n for n in range(3, 10**6)
+          if perrin_test(n)[0] == 0 and not isprime(n)]
+print("Perrin pseudoprimes below 10^6:", pseudo)
+print("restricted:", [n for n in pseudo if perrin_test(n)[1] == n - 1])
+
+below_1e9 = [271441, 904631, 16532714, 24658561, 27422714, 27664033,
+             46672291, 102690901, 130944133, 196075949, 214038533,
+             517697641, 545670533, 801123451, 855073301, 903136901,
+             970355431]
+print("all pass:", all(perrin_test(n)[0] == 0 for n in below_1e9))
+print("also Fermat base 2:", [n for n in below_1e9 if pow(2, n - 1, n) == 1])
+print("restricted:", [n for n in below_1e9 if perrin_test(n)[1] == n - 1])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+P(0..17):   [3, 0, 2, 3, 2, 5, 5, 7, 10, 12, 17, 22, 29, 39, 51, 68, 90, 119]
+P(-1..-17): [-1, 1, 2, -3, 4, -2, -1, 5, -7, 6, -1, -6, 12, -13, 7, 5, -18]
+P(n)=P(n-1)+P(n-5): True
+binomial sum: True
+partial sums: True
+determinant -23: True
+P(2n)=P(n)^2-2P(-n): True
+cycle graphs: [3, 2, 5, 5, 7, 10, 12, 17, 22, 29, 39, 51]
+p | P(p), P(-p) = -1 mod p: True
+prime P(n): [(2, 2), (3, 3), (4, 2), (5, 5), (6, 5), (7, 7), (10, 17), (12, 29), (20, 277), (21, 367), (24, 853), (34, 14197), (38, 43721), (75, 1442968193)]
+agrees with the table: True
+271441 = 521^2: True
+P(271441) has 33150 digits
+P(271441) mod 271441 = 0
+Perrin pseudoprimes below 10^6: [271441, 904631]
+restricted: []
+all pass: True
+also Fermat base 2: [27664033, 102690901, 130944133, 214038533]
+restricted: [27664033, 46672291, 102690901, 130944133, 517697641, 545670533, 801123451, 855073301, 970355431]
+</pre></div>
+
+== ראו גם ==
+* [[מספרי לוקאס]]
+* [[מספר פסאודו-ראשוני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
