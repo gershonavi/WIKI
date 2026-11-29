@@ -578,7 +578,7 @@ Additive number theory:
 - [x] Euclid–Euler theorem (קיים: מספר משוכלל)
 - [ ] Faltings' product theorem
 - [ ] Freiman's theorem
-- [ ] Glaisher's theorem
+- [x] Glaisher's theorem
 - [ ] Hilbert's irreducibility theorem
 - [ ] Katz–Lang finiteness theorem
 - [ ] Kronecker's congruence

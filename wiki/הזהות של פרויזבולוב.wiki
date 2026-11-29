@@ -1,0 +1,52 @@
+ב[[מתמטיקה]], '''הזהות של פרויזבולוב''' היא זהות על סכומים של הפרשים של [[מספר שלם|מספרים שלמים]] חיוביים. את הזהות הציג ויאצ'סלב פרויזבולוב כבעיה באולימפיאדה המתמטית של כל ברית המועצות ב-1985.{{הערה|שם=sa|1=<span dir="ltr">S. Savchev, T. Andreescu, Mathematical Miniatures, Anneli Lax New Mathematical Library 43, Mathematical Association of America, 2002, p. 66.</span>|כיווון=שמאל}}
+
+כדי לנסח את הזהות, לוקחים את <math>2N</math> המספרים השלמים החיוביים הראשונים,
+:<math>1, 2, 3, \dots, 2N - 1, 2N,</math>
+ומחלקים אותם לשתי תת-קבוצות בנות <math>N</math> מספרים כל אחת. מסדרים תת-קבוצה אחת בסדר עולה:
+:<math>A_1 \lt A_2 \lt \cdots \lt A_N,</math>
+ואת השנייה בסדר יורד:
+:<math>B_1 > B_2 > \cdots > B_N.</math>
+אז הסכום
+:<math>|A_1 - B_1| + |A_2 - B_2| + \cdots + |A_N - B_N|</math>
+שווה תמיד ל-<math>N^2</math>, בלי קשר לחלוקה שנבחרה.
+
+== דוגמה ==
+נניח <math>N = 3</math>. קבוצת המספרים היא <math>\{1, 2, 3, 4, 5, 6\}</math>. נבחר שלושה מספרים מהקבוצה, למשל 2, 3 ו-5. אז הסדרות <math>A</math> ו-<math>B</math> הן:
+:<math>A_1 = 2,\ A_2 = 3,\ A_3 = 5;</math>
+:<math>B_1 = 6,\ B_2 = 4,\ B_3 = 1.</math>
+הסכום הוא
+:<math>|A_1 - B_1| + |A_2 - B_2| + |A_3 - B_3| = |2 - 6| + |3 - 4| + |5 - 1| = 4 + 1 + 4 = 9,</math>
+ששווה אכן ל-<math>3^2</math>. (בדקנו בחישוב את הזהות לכל החלוקות, עבור כל <math>N \le 6</math>.)
+
+== הוכחה ==
+לכל <math>a, b</math> מתקיים <math>|a - b| = \max\{a, b\} - \min\{a, b\}</math>. לכן מספיק להראות שקבוצת המקסימומים <math>\{\max\{A_i, B_i\} : 1 \le i \le N\}</math> שווה ל-<math>\{N + 1, N + 2, \dots, 2N\}</math>, וקבוצת המינימומים ל-<math>\{1, \dots, N\}</math>; ואז הסכום הוא
+:<math>\big((N+1) + \dots + 2N\big) - \big(1 + \dots + N\big) = N \cdot N = N^2.</math>
+מכיוון שכל המספרים <math>A_i, B_i</math> שונים זה מזה, מספיק להראות שלכל <math>1 \le k \le N</math> מתקיים <math>\max\{A_k, B_k\} > N</math>. נניח בשלילה שעבור <math>k</math> כלשהו זה אינו נכון, כלומר <math>A_k \le N</math> ו-<math>B_k \le N</math>. נתבונן ב-<math>N + 1</math> המספרים השלמים החיוביים
+:<math>A_1, A_2, \dots, A_k, B_k, B_{k+1}, \dots, B_N.</math>
+כולם שונים זה מזה (לפי הבנייה), וכולם לכל היותר <math>N</math> (כי <math>A_1 \lt \dots \lt A_k \le N</math> ו-<math>B_N \lt \dots \lt B_k \le N</math>). אבל אי אפשר לבחור <math>N + 1</math> מספרים שונים מתוך <math>\{1, \dots, N\}</math> ([[עקרון שובך היונים]]) – סתירה.
+
+<div dir="ltr">
+<pre>
+from itertools import combinations
+
+def proizvolov_holds(N):
+    S = range(1, 2 * N + 1)
+    for A in combinations(S, N):                      # A is already increasing
+        B = sorted(set(S) - set(A), reverse=True)
+        if sum(abs(a - b) for a, b in zip(A, B)) != N * N:
+            return False
+    return True
+
+print(all(proizvolov_holds(N) for N in range(1, 7)))   # True
+</pre>
+</div>
+
+== קישורים חיצוניים ==
+<div dir="ltr">
+* [http://www.cut-the-knot.org/Curriculum/Games/ProizvolovGame.shtml Proizvolov's identity], Cut-the-Knot
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
