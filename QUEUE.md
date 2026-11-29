@@ -754,7 +754,7 @@ Additive number theory:
 - [x] Fermi–Dirac prime
 - [ ] Figurate number
 - [ ] Fractal sequence
-- [ ] Gauss congruence
+- [x] Gauss congruence
 - [ ] Generalizations of Fibonacci numbers
 - [x] Genocchi number
 - [x] Gijswijt's sequence
