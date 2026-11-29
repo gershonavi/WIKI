@@ -600,7 +600,7 @@ Additive number theory:
 - [ ] Shimura's reciprocity law
 - [ ] Siegel–Weil formula
 - [ ] Sophie Germain's theorem
-- [ ] Størmer's theorem
+- [x] Størmer's theorem
 - [ ] Szemerédi's theorem
 - [ ] Thomae's formula
 - [ ] Turán–Kubilius inequality
