@@ -239,7 +239,7 @@
 * [בעיית פרוהה–טארי–אסקוט](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%A4%D7%A8%D7%95%D7%94%D7%94%E2%80%93%D7%98%D7%90%D7%A8%D7%99%E2%80%93%D7%90%D7%A1%D7%A7%D7%95%D7%98.md) – Prouhet–Tarry–Escott problem
 * [הבעיה של ברהמגופטה](pages/%D7%94%D7%91%D7%A2%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%A8%D7%94%D7%9E%D7%92%D7%95%D7%A4%D7%98%D7%94.md) – Brahmagupta's problem
 * [הלמה של בהסקרה](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%94%D7%A1%D7%A7%D7%A8%D7%94.md) – Bhaskara's lemma
-* [המשוואה x^y=y^x](pages/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20x%5Ey%3Dy%5Ex.md)
+* [המשוואה x^y=y^x](pages/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20x%5Ey%3Dy%5Ex.md) – Equation xy = yx
 * [המשוואה האופטית](pages/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20%D7%94%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%AA.md) – Optic equation
 * [השערת אוילר על סכומי חזקות](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%90%D7%95%D7%99%D7%9C%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%9B%D7%95%D7%9E%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA.md) – Euler's sum of powers conjecture
 * [השערת חורמחטיח](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%97%D7%95%D7%A8%D7%9E%D7%97%D7%98%D7%99%D7%97.md) – Goormaghtigh conjecture

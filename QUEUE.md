@@ -706,7 +706,7 @@ Additive number theory:
 - [ ] Diophantine quintuple
 - [ ] Diophantus II.VIII
 - [ ] Eisenstein triple
-- [ ] Equation xy = yx
+- [x] Equation xy = yx
 - [ ] Erdős–Diophantine graph
 - [ ] Heegner's lemma
 - [ ] Jacobi–Madden equation
