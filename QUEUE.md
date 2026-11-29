@@ -1038,7 +1038,7 @@ Additive number theory:
 - [ ] Quasi-Monte Carlo method
 - [ ] Sobol sequence
 - [x] Erdős–Anning theorem
-- [ ] Harborth's conjecture
+- [x] Harborth's conjecture
 - [ ] Heronian triangle
 - [ ] Aronson's sequence
 - [ ] Delicate prime
