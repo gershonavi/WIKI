@@ -591,7 +591,7 @@ Additive number theory:
 - [ ] Mahler's compactness theorem
 - [ ] Marsaglia's theorem
 - [ ] Meyer's theorem
-- [ ] Midy's theorem
+- [x] Midy's theorem
 - [ ] Multiplicity-one theorem
 - [ ] Proizvolov's identity
 - [ ] Quintuple product identity
