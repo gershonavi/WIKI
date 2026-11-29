@@ -1,0 +1,78 @@
+בתורת המספרים האלמנטרית, '''מספר חזק במיוחד''' (באנגלית: '''highly powerful number''') הוא מספר שלם חיובי שמקיים תכונה שהגדיר המתמטיקאי ההודי-קנדי מתוקומאלי סובאראו.{{הערה|1=<span dir="ltr">G. E. Hardy, M. V. Subbarao, Highly powerful numbers, Congressus Numerantium 37 (1983), 277–307.</span>|כיווון=שמאל}} קבוצת המספרים החזקים במיוחד היא תת-קבוצה ממשית של קבוצת ה[[מספר חזק|מספרים החזקים]].
+
+== הגדרה ==
+מגדירים <math>\operatorname{prodex}(1)=1</math>. אם
+:<math>n=\prod_{i=1}^kp_i^{e_i}</math>
+הוא הפירוק של <math>n\gt1</math> לגורמים ראשוניים שונים, מגדירים את מכפלת המעריכים
+:<math>\operatorname{prodex}(n)=\prod_{i=1}^ke_i</math>
+(סדרה A005361 ב-OEIS). המספר <math>n</math> נקרא '''חזק במיוחד''' אם לכל <math>1\le m\lt n</math> מתקיים <math>\operatorname{prodex}(m)\lt\operatorname{prodex}(n)</math>, כלומר <math>n</math> קובע שיא חדש של מכפלת המעריכים.{{הערה|name=ls|1=<span dir="ltr">C. B. Lacampagne, J. L. Selfridge, Large highly powerful numbers are cubeful, Proceedings of the AMS 91 (1984), 173–181.</span>|כיווון=שמאל}} ההגדרה מקבילה להגדרה של [[מספר פריק עליון|מספרים עתירי מחלקים]], שבהם הפונקציה היא מספר המחלקים <math>\prod(e_i+1)</math> במקום <math>\prod e_i</math>.
+
+25 המספרים החזקים במיוחד הראשונים הם:
+:1, 4, 8, 16, 32, 64, 128, 144, 216, 288, 432, 864, 1296, 1728, 2592, 3456, 5184, 7776, 10368, 15552, 20736, 31104, 41472, 62208, 86400
+(סדרה A005934 ב-OEIS; בדקנו בחישוב). למשל, <math>144=2^4\cdot3^2</math> עם <math>\operatorname{prodex}=8</math>, יותר מ-<math>\operatorname{prodex}(128)=7</math> ומכל מספר קטן מ-144. המספר הראשון ברשימה שיש לו שלושה גורמים ראשוניים שונים הוא <math>86400=2^7\cdot3^3\cdot5^2</math>, עם <math>\operatorname{prodex}=42</math>.
+
+== תכונות ==
+* כל מספר חזק במיוחד גדול מ-1 הוא [[מספר חזק]] – כלומר כל מעריך בפירוק שלו הוא לפחות 2. הסיבה: אם <math>e_i=1</math> עבור ראשוני כלשהו <math>p_i</math>, אפשר להשמיט אותו ולקבל מספר קטן יותר עם אותה מכפלת מעריכים, ואז <math>n</math> אינו שיא.
+* באותו אופן, המעריכים לא עולים כשהראשוניים עולים: אם <math>p\lt q</math> ו-<math>e_p\lt e_q</math>, החלפת המעריכים נותנת מספר קטן יותר עם אותה מכפלה.
+* לקמפן וסלפרידג' הוכיחו ש"מספרים חזקים במיוחד גדולים הם מלאי-קוביות": אם הראשוני הגדול ביותר <math>p_k</math> בפירוק גדול מ-19, אז המעריך שלו הוא 3 בדיוק, ובפרט (כיוון שהמעריכים אינם עולים) כל המעריכים הם לפחות 3. הם גם מצאו את כל המספרים החזקים במיוחד שהמעריך של הראשוני הגדול ביותר שלהם אינו 3; יש בדיוק 19 מספרים חזקים במיוחד שהמעריך הזה הוא 2, החל ב-4, 144, 288, 86400 ועד <math>522882672492838007750400000</math>.{{הערה|name=ls}}{{הערה|1=<span dir="ltr">OEIS A307703, Highly powerful numbers that are not cubeful.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import prod
+from sympy import factorint
+
+N = 10 ** 5
+best, highly_powerful = 0, []
+for n in range(1, N + 1):
+    pe = prod(factorint(n).values()) if n > 1 else 1
+    if n == 1 or pe > best:
+        highly_powerful.append(n)
+        best = pe
+print(highly_powerful)
+for n in highly_powerful[1:]:
+    f = factorint(n)
+    print(n, "=", " * ".join("%d^%d" % kv for kv in f.items()),
+          " prodex =", prod(f.values()))
+print("all powerful:", all(min(factorint(n).values()) >= 2 for n in highly_powerful[1:]))
+print("not cube-full:", [n for n in highly_powerful[1:] if min(factorint(n).values()) < 3])
+print("exponents non-increasing:",
+      all(list(factorint(n).values()) == sorted(factorint(n).values(), reverse=True)
+          for n in highly_powerful[1:]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+[1, 4, 8, 16, 32, 64, 128, 144, 216, 288, 432, 864, 1296, 1728, 2592, 3456, 5184, 7776, 10368, 15552, 20736, 31104, 41472, 62208, 86400]
+4 = 2^2  prodex = 2
+8 = 2^3  prodex = 3
+16 = 2^4  prodex = 4
+32 = 2^5  prodex = 5
+64 = 2^6  prodex = 6
+128 = 2^7  prodex = 7
+144 = 2^4 * 3^2  prodex = 8
+216 = 2^3 * 3^3  prodex = 9
+288 = 2^5 * 3^2  prodex = 10
+432 = 2^4 * 3^3  prodex = 12
+864 = 2^5 * 3^3  prodex = 15
+1296 = 2^4 * 3^4  prodex = 16
+1728 = 2^6 * 3^3  prodex = 18
+2592 = 2^5 * 3^4  prodex = 20
+3456 = 2^7 * 3^3  prodex = 21
+5184 = 2^6 * 3^4  prodex = 24
+7776 = 2^5 * 3^5  prodex = 25
+10368 = 2^7 * 3^4  prodex = 28
+15552 = 2^6 * 3^5  prodex = 30
+20736 = 2^8 * 3^4  prodex = 32
+31104 = 2^7 * 3^5  prodex = 35
+41472 = 2^9 * 3^4  prodex = 36
+62208 = 2^8 * 3^5  prodex = 40
+86400 = 2^7 * 3^3 * 5^2  prodex = 42
+all powerful: True
+not cube-full: [4, 144, 288, 86400]
+exponents non-increasing: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:סדרות של מספרים שלמים]]

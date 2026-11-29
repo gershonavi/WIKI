@@ -762,7 +762,7 @@ Additive number theory:
 - [x] Golomb sequence
 - [ ] Goodstein's theorem
 - [x] Gould's sequence
-- [ ] Hemiperfect number
+- [x] Hemiperfect number
 - [ ] Hermite number
 - [ ] Highly powerful number
 - [x] Hofstadter sequence
