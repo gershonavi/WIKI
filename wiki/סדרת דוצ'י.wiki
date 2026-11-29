@@ -1,0 +1,89 @@
+'''סדרת דוצ'י''' (Ducci sequence) היא [[סדרה (מתמטיקה)|סדרה]] של [[N-יה סדורה|<math>n</math>-יות]] של [[מספר שלם|מספרים שלמים]], שנקראת לפעמים גם "משחק ההפרשים" (Diffy game), משום שהיא מבוססת על הפרשים (חיסורים).
+
+בהינתן <math>n</math>-יה של מספרים שלמים <math>(a_1, a_2, \dots, a_n)</math>, ה-<math>n</math>-יה הבאה בסדרה מתקבלת מה[[ערך מוחלט|ערכים המוחלטים]] של ההפרשים בין מספרים שכנים:
+:<math>(a_1, a_2, \dots, a_n) \rightarrow (|a_1 - a_2|, |a_2 - a_3|, \dots, |a_n - a_1|).</math>
+
+אפשר לתאר זאת גם כך: מסדרים <math>n</math> מספרים שלמים במעגל, ובונים מעגל חדש מההפרשים בין שכנים, בלי להתחשב בסימן; ואז חוזרים על הפעולה. סדרות דוצ'י נקראות על שם אנריקו דוצ'י (1864–1940), המתמטיקאי האיטלקי שגילה בשנות ה-30 של המאה ה-20 שכל סדרה כזו נעשית בסופו של דבר מחזורית.
+
+סדרות דוצ'י ידועות גם בשם '''העתקת דוצ'י''' או '''משחק <math>n</math> המספרים'''. במחקר של ההעתקות האלה עדיין יש בעיות פתוחות.{{הערה|שם=ct|1=<span dir="ltr">M. Chamberland, D. M. Thomas, The N-Number Ducci Game, Journal of Difference Equations and Applications 10 (2004), no. 3.</span>|כיווון=שמאל}}{{הערה|שם=cl|1=<span dir="ltr">A. Clausing, Ducci matrices, American Mathematical Monthly 125 (2018), no. 10, pp. 901–921.</span>|כיווון=שמאל}}
+
+== תכונות ==
+החל מה-<math>n</math>-יה השנייה, ברור שכל מספר בכל <math>n</math>-יה בסדרת דוצ'י גדול או שווה ל-0, וקטן או שווה להפרש בין האיבר הגדול ביותר לקטן ביותר ב-<math>n</math>-יה הראשונה. מכיוון שיש רק מספר סופי של <math>n</math>-יות עם האילוצים האלה, הסדרה חייבת לחזור על עצמה במוקדם או במאוחר. לכן כל סדרת דוצ'י נעשית בסופו של דבר [[פונקציה מחזורית|מחזורית]].
+
+אם <math>n</math> הוא [[חזקה של שתיים|חזקה של 2]], כל סדרת דוצ'י מגיעה בסופו של דבר ל-<math>n</math>-יה <math>(0, 0, \dots, 0)</math> אחרי מספר סופי של צעדים.{{הערה|שם=ct}}{{הערה|1=<span dir="ltr">M. Chamberland, Unbounded Ducci sequences, Journal of Difference Equations and Applications 9 (2003), no. 10, pp. 887–895.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">O. Andriychenko, M. Chamberland, Iterated Strings and Cellular Automata, The Mathematical Intelligencer 22 (2000), no. 4, pp. 33–36.</span>|כיווון=שמאל}}
+
+'''הוכחה.''' מודולו 2 הערך המוחלט אינו משנה דבר, ו-<math>|a - b| \equiv a + b \pmod 2</math>. לכן מודולו 2 העתקת דוצ'י היא ההעתקה הלינארית <math>D = I + S</math>, כאשר <math>S</math> היא ההזזה המעגלית. מעל <math>\mathbb F_2</math>, עבור <math>n = 2^k</math>, [[הומומורפיזם פרובניוס|זהות פרובניוס]] נותנת
+:<math>D^n = (I + S)^{2^k} = I + S^{2^k} = I + I = 0,</math>
+כי <math>S^n = I</math>. כלומר, אחרי <math>n</math> צעדים כל המספרים זוגיים. מכיוון שהעתקת דוצ'י מתחלפת עם כפל בקבוע, <math>n</math>-יה שכל איבריה זוגיים מתנהגת בדיוק כמו מחציתה, כפול 2. לכן אחרי <math>n</math> צעדים נוספים כל המספרים מתחלקים ב-4, וכן הלאה. המספרים חסומים, ולכן בסופו של דבר כולם 0.
+
+אם <math>n</math> '''אינו''' חזקה של 2, סדרת דוצ'י מגיעה בסופו של דבר ל-<math>n</math>-יה של אפסים, או נכנסת ללולאה מחזורית של <math>n</math>-יות "בינאריות", כלומר <math>n</math>-יות מהצורה <math>k(b_1, b_2, \dots, b_n)</math>, כאשר <math>k</math> קבוע ו-<math>b_i \in \{0, 1\}</math>.
+
+הכללה מתבקשת של סדרות דוצ'י היא לאפשר לאיברי ה-<math>n</math>-יות להיות מספרים ממשיים '''כלשהם''' ולא רק שלמים. למשל,{{הערה|שם=cl}} ה-4-יה הבאה מגיעה ל-<math>(0, 0, 0, 0)</math> אחרי ארבעה צעדים:
+:<math>(e, \pi, \sqrt2, 1) \rightarrow (\pi - e, \pi - \sqrt2, \sqrt2 - 1, e - 1) \rightarrow (e - \sqrt2, \pi - 2\sqrt2 + 1, e - \sqrt2, 2e - \pi - 1) \rightarrow</math>
+:<math>(\pi - e - \sqrt2 + 1, \pi - e - \sqrt2 + 1, \pi - e - \sqrt2 + 1, \pi - e - \sqrt2 + 1) \rightarrow (0, 0, 0, 0).</math>
+(בדקנו בחישוב סימבולי.)
+
+התכונות שתוארו כאן אינן תמיד נכונות בהכללות האלה. למשל, סדרת דוצ'י שמתחילה ב-4-יה <math>(1, q, q^2, q^3)</math>, כאשר <math>q</math> הוא השורש החיובי (ה[[מספר אי-רציונלי|אי-רציונלי]]) של הפולינום <math>x^3 - x^2 - x - 1</math> (קבוע טריבונאצ'י, <math>q \approx 1.839</math>), אינה מגיעה ל-<math>(0, 0, 0, 0)</math> אחרי מספר סופי של צעדים, אף שבגבול היא מתכנסת ל-<math>(0, 0, 0, 0)</math>.{{הערה|שם=br|1=<span dir="ltr">G. Brockman, Asymptotic behaviour of certain Ducci sequences, Fibonacci Quarterly 45 (2007), no. 2, pp. 155–163.</span>|כיווון=שמאל}} בחישוב מספרי, המספרים קטנים בערך פי 2.4 כל 5 צעדים: אחרי 30 צעדים הגדול שבהם הוא בערך 0.032.
+
+== דוגמאות ==
+סדרות דוצ'י יכולות להיות ארוכות כרצוננו לפני שהן מגיעות ל-<math>n</math>-יה של אפסים או ללולאה מחזורית. סדרת ה-4-יות שמתחילה ב-<math>(0, 653, 1854, 4063)</math> מגיעה ל-4-יית האפסים אחרי 23 צעדים:
+:<math>(0, 653, 1854, 4063) \rightarrow (653, 1201, 2209, 4063) \rightarrow (548, 1008, 1854, 3410) \rightarrow (460, 846, 1556, 2862) \rightarrow \cdots</math>
+:<math>\cdots \rightarrow (0, 0, 128, 128) \rightarrow (0, 128, 0, 128) \rightarrow (128, 128, 128, 128) \rightarrow (0, 0, 0, 0).</math>
+
+סדרת ה-5-יות הבאה נכנסת ללולאה "בינארית" שאורכה 15 אחרי 7 צעדים (כל ה-5-יות בלולאה הן פעמיים 5-יה של אפסים ואחדות):
+:<math>\begin{matrix}
+(1,5,7,9,9) \to & (4,2,2,0,8) \to & (2,0,2,8,4) \to & (2,2,6,4,2) \to \\
+(0,4,2,2,0) \to & (4,2,0,2,0) \to & (2,2,2,2,4) \to & (0,0,0,2,2) \to \\
+(0,0,2,0,2) \to & (0,2,2,2,2) \to & (2,0,0,0,2) \to & (2,0,0,2,0) \to \\
+(2,0,2,2,2) \to & (2,2,0,0,0) \to & (0,2,0,0,2) \to & (2,2,0,2,2) \to \\
+(0,2,2,0,0) \to & (2,0,2,0,0) \to & (2,2,2,0,2) \to & (0,0,2,2,0) \to \\
+(0,2,0,2,0) \to & (2,2,2,2,0) \to & (0,0,0,2,2) \to & \cdots
+\end{matrix}</math>
+
+סדרת ה-6-יות הבאה מראה שגם סדרות של <math>n</math>-יות שאורכן אינו חזקה של 2 יכולות להגיע ל-<math>n</math>-יה של אפסים:
+:<math>(1, 2, 1, 2, 1, 0) \rightarrow (1, 1, 1, 1, 1, 1) \rightarrow (0, 0, 0, 0, 0, 0).</math>
+
+את כל הדוגמאות בדקנו בחישוב, בעזרת הקוד הבא:
+
+<div dir="ltr">
+<pre>
+def ducci(t):
+    n = len(t)
+    return tuple(abs(t[i] - t[(i + 1) % n]) for i in range(n))
+
+def orbit(t):
+    seen, i = {}, 0
+    while t not in seen:
+        seen[t] = i
+        t = ducci(t)
+        i += 1
+    return seen[t], i - seen[t]      # (steps before the loop, loop length)
+
+print(orbit((0, 653, 1854, 4063)))   # (23, 1): reaches (0,0,0,0)
+print(orbit((1, 5, 7, 9, 9)))        # (7, 15)
+</pre>
+</div>
+
+אם מטילים תנאים מסוימים על סדרת דוצ'י שאורך ה-<math>n</math>-יות בה הוא חזקה של 2, היא מגיעה ל-<math>n</math>-יית האפסים אחרי לכל היותר <math>n</math> צעדים; יש השערה שהסדרות האלה מצייתות לכלל כללי.{{הערה|1=<span dir="ltr">E. Mizutani, A. Nozaki, T. Sawatari, A Conjecture of Ducci Sequences and the Aspects, RIMS Kôkyûroku 1873 (2013), pp. 88–97.</span>|כיווון=שמאל}}
+
+== הצורה מודולו 2 ==
+כשסדרות דוצ'י נכנסות ללולאות בינאריות, אפשר לטפל בסדרה מודולו 2. כלומר:{{הערה|1=<span dir="ltr">F. Breuer, Ducci sequences in higher dimensions, INTEGERS: Electronic Journal of Combinatorial Number Theory 7 (2007), #A24.</span>|כיווון=שמאל}}
+:<math>(|a_1 - a_2|, |a_2 - a_3|, \dots, |a_n - a_1|) \equiv (a_1 + a_2, a_2 + a_3, \dots, a_n + a_1) \pmod 2.</math>
+זה הבסיס להוכחות של מתי הסדרה מתאפסת, כמו ההוכחה שלמעלה למקרה שבו <math>n</math> חזקה של 2.
+
+== אוטומטים תאיים ==
+את ההעתקה הלינארית מודולו 2 אפשר לזהות גם עם ה[[אוטומט תאי]] שמסומן '''כלל 102''' בקוד של וולפרם, שקשור לכלל 90 דרך העתקת מרטין–אודליזקו–וולפרם.{{הערה|1=<span dir="ltr">S. Lettieri, J. G. Stevens, D. M. Thomas, Characteristic and minimal polynomials of linear cellular automata, Rocky Mountain Journal of Mathematics, 2006; M. Misiurewicz, J. G. Stevens, D. M. Thomas, Iterations of linear maps over finite fields, Linear Algebra and Its Applications, 2006.</span>|כיווון=שמאל}} כלל 102 יוצר את [[משולש שרפינסקי]].
+
+== נושאים קשורים ==
+העתקת דוצ'י היא דוגמה למשוואת הפרשים, קטגוריה שכוללת גם דינמיקה לא-לינארית, [[תורת הכאוס]] ו[[אנליזה נומרית]]. הוצבע גם על דמיון ל[[פולינום ציקלוטומי|פולינומים ציקלוטומיים]].{{הערה|1=<span dir="ltr">F. Breuer, E. Lötter, B. van der Merwe, Ducci-sequences and cyclotomic polynomials, Finite Fields and Their Applications 13 (2007), pp. 293–304.</span>|כיווון=שמאל}} אין כיום שימושים מעשיים להעתקת דוצ'י, אבל הקשר שלה למשוואות הפרשים, שהן תחום שימושי מאוד, הוביל את ברוקמן לשער שצורה כלשהי של העתקת דוצ'י תמצא שימוש בעתיד.{{הערה|שם=br}}
+
+== קישורים חיצוניים ==
+<div dir="ltr">
+* [http://www.cut-the-knot.org/SimpleGames/IntIter.shtml Integer Iterations on a Circle], Cut-the-Knot
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:תורת המספרים]]

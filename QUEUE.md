@@ -478,7 +478,7 @@ Additive number theory:
 - [ ] Deformation ring
 - [x] Digit sum
 - [ ] Distribution (number theory)
-- [ ] Ducci sequence
+- [x] Ducci sequence
 - [ ] Durfee square
 - [ ] Eichler order
 - [ ] Eighth power

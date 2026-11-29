@@ -1,0 +1,85 @@
+'''משפט קובהם''' הוא משפט בקומבינטוריקה של מילים שיש לו קשרים חשובים ל[[תורת המספרים]], בייחוד ל[[מספר טרנסצנדנטי|מספרים טרנסצנדנטיים]], ול[[תורת האוטומטים]]. באופן לא פורמלי, המשפט נותן תנאי לכך שקבוצה <math>S</math> של מספרים טבעיים, כשהיא כתובה ב[[בסיס ספירה|בסיסים]] <math>b_1</math> ו-<math>b_2</math>, תזוהה על ידי [[אוטומט סופי|אוטומטים סופיים]]. ליתר דיוק, נניח ש-<math>b_1</math> ו-<math>b_2</math> אינם חזקות של אותו [[מספר שלם]]. משפט קובהם קובע ש-<math>S</math> ניתנת לזיהוי על ידי אוטומט סופי גם כשהיא כתובה בבסיס <math>b_1</math> וגם כשהיא כתובה בבסיס <math>b_2</math> אם ורק אם <math>S</math> שונה ב[[קבוצה סופית]] בלבד מאיחוד סופי של [[סדרה חשבונית|סדרות חשבוניות]]. את המשפט הוכיח אלן קובהם ב-1969,{{הערה|שם=c69|1=<span dir="ltr">A. Cobham, On the base-dependence of sets of numbers recognizable by finite automata, Mathematical Systems Theory 3 (1969), no. 2, pp. 186–192.</span>|כיווון=שמאל}} ומאז הוא הוביל להרחבות והכללות רבות.{{הערה|1=<span dir="ltr">F. Durand, M. Rigo, On Cobham's Theorem, in: J.-É. Pin (ed.), Automata: from Mathematics to Applications, European Mathematical Society.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">B. Adamczewski, J. Bell, Automata in number theory, in: J.-É. Pin (ed.), Automata: from Mathematics to Applications, European Mathematical Society.</span>|כיווון=שמאל}}
+
+'''דוגמה.''' קבוצת [[חזקה של שתיים|חזקות 2]], <math>\{1, 2, 4, 8, \dots\}</math>, ניתנת לזיהוי בבסיס 2: בכתיב בינארי אלה בדיוק המילים <math>10\cdots0</math>, ואוטומט עם שלושה מצבים מזהה אותן. לפי משפט קובהם, מכיוון שהקבוצה הזו אינה מחזורית בסופו של דבר, היא '''אינה''' ניתנת לזיהוי בבסיס 3 (או בכל בסיס אחר שאינו חזקה של 2). לעומת זאת, קבוצת המספרים האי-זוגיים היא מחזורית, ולכן היא ניתנת לזיהוי בכל בסיס.
+
+== הגדרות ==
+יהי <math>n > 0</math> מספר שלם. הייצוג של מספר טבעי <math>n</math> בבסיס <math>b</math> הוא סדרת הספרות <math>n_0 n_1 \cdots n_h</math> כך ש-
+:<math>n = n_0 + n_1 b + \cdots + n_h b^h,</math>
+כאשר <math>0 \le n_0, n_1, \ldots, n_h \lt b</math> ו-<math>n_h > 0</math>. את המילה <math>n_0 n_1 \cdots n_h</math> מסמנים לעתים קרובות <math>\langle n \rangle_b</math>, או בפשטות <math>n_b</math>.
+
+קבוצה <math>S</math> של מספרים טבעיים נקראת '''ניתנת לזיהוי בבסיס <math>b</math>''', או בקיצור '''<math>b</math>-ניתנת לזיהוי''' או '''<math>b</math>-אוטומטית''', אם קבוצת הייצוגים של איבריה בבסיס <math>b</math>, <math>\{n_b \mid n \in S\}</math>, היא שפה שאוטומט סופי [[אוטומט סופי דטרמיניסטי|דטרמיניסטי]] על האלפבית <math>\{0, 1, \ldots, b - 1\}</math> מזהה.
+
+שני מספרים שלמים חיוביים <math>k</math> ו-<math>\ell</math> נקראים '''בלתי תלויים כפלית''' אם אין מספרים שלמים חיוביים <math>p</math> ו-<math>q</math> כך ש-<math>k^p = \ell^q</math>. למשל, 2 ו-3 בלתי תלויים כפלית, אבל 8 ו-16 אינם, כי <math>8^4 = 16^3 = 2^{12}</math>. שני מספרים שלמים תלויים כפלית [[אם ורק אם]] הם חזקות של אותו מספר שלישי.{{הערה|1=<span dir="ltr">בערך האנגלי נכתב "non-negative integers p and q"; עם p = q = 0 מתקיים k<sup>0</sup> = ℓ<sup>0</sup> לכל k, ℓ, ולכן צריך לדרוש ש-p ו-q יהיו חיוביים.</span>|כיווון=שמאל}}
+
+== ניסוחי המשפט ==
+=== הניסוח המקורי ===
+ניתנו כמה ניסוחים שקולים של המשפט. הגרסה המקורית של קובהם היא זו:{{הערה|שם=c69}}
+
+'''משפט (קובהם, 1969).''' תהי <math>S</math> קבוצה של מספרים שלמים אי-שליליים, ויהיו <math>m</math> ו-<math>n</math> מספרים שלמים חיוביים בלתי תלויים כפלית. אז אוטומטים סופיים מזהים את <math>S</math> גם בכתיב בבסיס <math>m</math> וגם בכתיב בבסיס <math>n</math> אם ורק אם <math>S</math> מחזורית בסופו של דבר.
+
+כאן "מחזורית בסופו של דבר" פירושו שיש <math>N</math> ו-<math>p \ge 1</math> כך שלכל <math>x \ge N</math>, <math>x \in S</math> אם ורק אם <math>x + p \in S</math>; זה שקול לכך ש-<math>S</math> שונה בקבוצה סופית מאיחוד סופי של סדרות חשבוניות.
+
+דרך אחרת לנסח את המשפט היא בעזרת סדרות אוטומטיות. קובהם עצמו קרא להן "uniform tag sequences".{{הערה|1=<span dir="ltr">A. Cobham, Uniform tag sequences, Mathematical Systems Theory 6 (1972), no. 1–2, pp. 164–192.</span>|כיווון=שמאל}} הניסוח הבא מופיע בספר של אלוש ושליט:{{הערה|שם=as|1=<span dir="ltr">J.-P. Allouche, J. Shallit, Automatic Sequences: Theory, Applications, Generalizations, Cambridge University Press, 2003, p. 350.</span>|כיווון=שמאל}}
+
+'''משפט.''' יהיו <math>k</math> ו-<math>\ell</math> שני מספרים שלמים בלתי תלויים כפלית. סדרה היא גם <math>k</math>-אוטומטית וגם <math>\ell</math>-אוטומטית רק אם היא 1-אוטומטית, כלומר מחזורית בסופו של דבר.
+
+אפשר להראות שה[[פונקציה מציינת|סדרה המציינת]] של קבוצת מספרים טבעיים <math>S</math> שניתנת לזיהוי בבסיס <math>k</math> היא סדרה <math>k</math>-אוטומטית, ולהפך: לכל סדרה <math>k</math>-אוטומטית <math>u</math> ולכל מספר שלם <math>0 \le i \lt k</math>, הקבוצה <math>S_i</math> של המספרים הטבעיים <math>s</math> שעבורם <math>u_s = i</math> ניתנת לזיהוי בבסיס <math>k</math>.
+
+=== ניסוח בלוגיקה ===
+אפשר לנסח את משפט קובהם ב[[לוגיקה מסדר ראשון]] בעזרת משפט שהוכיח ביכי ב-1960.{{הערה|1=<span dir="ltr">J. R. Büchi, Weak Second-Order Arithmetic and Finite Automata, Zeitschrift für mathematische Logik und Grundlagen der Mathematik 6 (1960).</span>|כיווון=שמאל}} הניסוח הלוגי מאפשר הרחבות והכללות. הביטוי הלוגי משתמש בתורה{{הערה|שם=vb|1=<span dir="ltr">V. Bruyère, Around Cobham's theorem and some of its extensions, Dynamical Aspects of Automata and Semigroup Theories, 2010.</span>|כיווון=שמאל}}
+:<math>\langle \mathbb N, +, V_r \rangle</math>
+של המספרים הטבעיים עם פעולת החיבור והפונקציה <math>V_r</math>, שמוגדרת על ידי <math>V_r(0) = 1</math>, ולכל מספר שלם חיובי <math>n</math>, <math>V_r(n) = r^m</math>, כאשר <math>r^m</math> היא החזקה הגדולה ביותר של <math>r</math> שמחלקת את <math>n</math>. למשל <math>V_2(20) = 4</math> ו-<math>V_3(20) = 1</math>.
+
+קבוצה של מספרים שלמים <math>S</math> נקראת '''ניתנת להגדרה בלוגיקה מסדר ראשון''' ב-<math>\langle \mathbb N, +, V_r \rangle</math> אם אפשר לתאר אותה בנוסחה מסדר ראשון עם שוויון, חיבור ו-<math>V_r</math>. דוגמאות:
+* קבוצת המספרים האי-זוגיים ניתנת להגדרה (אפילו בלי <math>V_r</math>) על ידי הנוסחה <math>(\exists y)(x = y + y + 1)</math>.
+* קבוצת חזקות 2, <math>\{2^n \mid n \ge 0\}</math>, ניתנת להגדרה על ידי הנוסחה הפשוטה <math>V_2(x) = x</math>.
+
+'''משפט קובהם בניסוח מחדש.''' תהי <math>S</math> קבוצה של מספרים טבעיים, ויהיו <math>k</math> ו-<math>\ell</math> שני מספרים שלמים חיוביים בלתי תלויים כפלית. אז <math>S</math> ניתנת להגדרה מסדר ראשון ב-<math>\langle \mathbb N, +, V_k\rangle</math> וב-<math>\langle \mathbb N, +, V_\ell\rangle</math> אם ורק אם <math>S</math> מחזורית בסופו של דבר.
+
+אפשר להמשיך את האנלוגיה ללוגיקה ולציין ש-<math>S</math> ניתנת להגדרה מסדר ראשון בחשבון פרסבורגר אם ורק אם היא מחזורית בסופו של דבר. לכן קבוצה <math>S</math> ניתנת להגדרה בשתי הלוגיקות <math>\langle \mathbb N, +, V_k\rangle</math> ו-<math>\langle \mathbb N, +, V_\ell\rangle</math> אם ורק אם היא ניתנת להגדרה בחשבון פרסבורגר.
+
+== הכללות ==
+=== גישה בעזרת מורפיזמים ===
+סדרה אוטומטית היא מילה מורפית מסוג מסוים, שה[[מורפיזם]] שלה '''אחיד''', כלומר האורך של התמונות שהמורפיזם נותן לכל אות באלפבית הקלט זהה. לכן קבוצת מספרים שלמים היא <math>k</math>-ניתנת לזיהוי אם ורק אם הסדרה המציינת שלה נוצרת על ידי מורפיזם <math>k</math>-אחיד ואחריו '''קידוד''', כאשר קידוד הוא מורפיזם שמעתיק כל אות של אלפבית הקלט לאות של אלפבית הפלט.
+
+'''דוגמה.''' הסדרה המציינת של חזקות 2 מתקבלת מהמורפיזם ה-2-אחיד (כלומר כל אות מועתקת למילה באורך 2) על האלפבית <math>B = \{a, 0, 1\}</math> שמוגדר על ידי
+:<math>a \mapsto a1, \quad 1 \mapsto 10, \quad 0 \mapsto 00,</math>
+שיוצר את המילה האינסופית
+:<math>a110100010000000\cdots,</math>
+ואחריו הקידוד (כלומר העתקה אות-לאות) ששולח את <math>a</math> ל-0 ומשאיר את 0 ואת 1 כמו שהם, ונותן
+:<math>0110100010000000\cdots.</math>
+ה-1-ים נמצאים במקומות <math>1, 2, 4, 8, \dots</math> (כשמתחילים לספור מ-0), כלומר בדיוק בחזקות 2 (בדקנו בחישוב).
+
+את המושג הרחיבו כך:{{הערה|שם=dur|1=<span dir="ltr">F. Durand, Cobham's theorem for substitutions, Journal of the European Mathematical Society 13 (2011), no. 6, pp. 1797–1812.</span>|כיווון=שמאל}} מילה מורפית <math>s</math> נקראת '''<math>\alpha</math>-סובסטיטוטיבית''' עבור מספר <math>\alpha</math> מסוים אם כשכותבים אותה בצורה
+:<math>s = \pi(f^\omega(b)),</math>
+המורפיזם <math>f : B^* \to B^*</math>, שניתן להארכה ב-<math>b</math>, מקיים:
+* כל האותיות של <math>B</math> מופיעות ב-<math>f^\omega(b)</math>;
+* <math>\alpha > 1</math> הוא ה[[ערך עצמי|ערך העצמי]] הדומיננטי של מטריצת המורפיזם <math>f</math>, כלומר המטריצה <math>M(f) = (m_{x,y})_{x, y \in B}</math>, שבה <math>m_{x,y}</math> הוא מספר המופעים של האות <math>x</math> במילה <math>f(y)</math>.
+
+קבוצה <math>S</math> של מספרים טבעיים נקראת '''<math>\alpha</math>-ניתנת לזיהוי''' אם הסדרה המציינת שלה <math>\alpha</math>-סובסטיטוטיבית.
+
+הגדרה אחרונה: '''מספר פרון''' הוא [[מספר אלגברי]] <math>z > 1</math> שכל הצמודים שלו שייכים לעיגול <math>\{z' \in \mathbb C : |z'| \lt z\}</math>. אלה בדיוק הערכים העצמיים הדומיננטיים של מטריצות פרימיטיביות של מספרים שלמים חיוביים.
+
+'''משפט קובהם לסובסטיטוציות.'''{{הערה|שם=dur}} יהיו <math>\alpha</math> ו-<math>\beta</math> שני מספרי פרון בלתי תלויים כפלית. אז סדרה <math>x</math> שאיבריה שייכים לקבוצה סופית היא גם <math>\alpha</math>-סובסטיטוטיבית וגם <math>\beta</math>-סובסטיטוטיבית אם ורק אם <math>x</math> מחזורית בסופו של דבר.
+
+=== גישה לוגית ===
+הניסוח הלוגי מאפשר לטפל במצבים כלליים יותר: סדרות אוטומטיות על המספרים הטבעיים <math>\mathbb N</math>, או קבוצות ניתנות לזיהוי, הורחבו למספרים השלמים <math>\mathbb Z</math>, למכפלות הקרטזיות <math>\mathbb N^m</math>, למספרים הממשיים <math>\mathbb R</math> ולמכפלות הקרטזיות <math>\mathbb R^m</math>.{{הערה|שם=vb}}
+
+'''הרחבה ל-<math>\mathbb Z</math>.''' מקודדים את המספרים השלמים בבסיס <math>k</math> כך: לפני ייצוג של מספר חיובי מוסיפים את הספרה 0, ומספרים שליליים מייצגים על ידי <math>k - 1</math> ואחריה המשלים ל-<math>k</math> של המספר. למשל, בבסיס 2, המספר <math>-6 = -8 + 2</math> מיוצג כ-<math>1010</math>. חזקות 2 נכתבות <math>010^*</math>, והנגדיות שלהן <math>110^*</math> (כי <math>11000</math> הוא הייצוג של <math>-16 + 8 = -8</math>).
+
+'''הרחבה ל-<math>\mathbb N^m</math>.''' תת-קבוצה <math>X</math> של <math>\mathbb N^m</math> ניתנת לזיהוי בבסיס <math>k</math> אם איבריה, כשכותבים אותם כווקטורים בעלי <math>m</math> רכיבים, ניתנים לזיהוי מעל האלפבית שמתקבל. למשל, בבסיס 2, <math>3 = 11_2</math> ו-<math>9 = 1001_2</math>; את הווקטור <math>\begin{pmatrix}3\\9\end{pmatrix}</math> כותבים כ-<math>\begin{pmatrix}0011\\1001\end{pmatrix} = \begin{pmatrix}0\\1\end{pmatrix}\begin{pmatrix}0\\0\end{pmatrix}\begin{pmatrix}1\\0\end{pmatrix}\begin{pmatrix}1\\1\end{pmatrix}</math>.
+
+'''משפט סמיונוב (1977).'''{{הערה|1=<span dir="ltr">A. L. Semenov, Predicates regular in two number systems are Presburger, Sibirskii Matematicheskii Zhurnal 18 (1977), pp. 403–418.</span>|כיווון=שמאל}} יהיו <math>r</math> ו-<math>s</math> שני מספרים שלמים חיוביים בלתי תלויים כפלית. תת-קבוצה <math>S</math> של <math>\mathbb N^m</math> היא <math>r</math>-ניתנת לזיהוי וגם <math>s</math>-ניתנת לזיהוי אם ורק אם אפשר לתאר את <math>S</math> בחשבון פרסבורגר.
+
+הוכחה אלגנטית של המשפט, באינדוקציה על <math>m</math>, נתן מוצ'ניק ב-1991.{{הערה|1=<span dir="ltr">A. A. Muchnik, The definable criterion for definability in Presburger arithmetic and its applications, Theoretical Computer Science 290 (2003), no. 3, pp. 1433–1444.</span>|כיווון=שמאל}} ניתנו הרחבות נוספות למספרים ממשיים ולווקטורים של מספרים ממשיים.{{הערה|שם=vb}}
+
+== הוכחות ==
+סמואל איילנברג הציג את המשפט בלי הוכחה בספרו,{{הערה|1=<span dir="ltr">S. Eilenberg, Automata, Languages and Machines, Vol. A, Pure and Applied Mathematics 58, Academic Press, 1974.</span>|כיווון=שמאל}} וכתב שההוכחה נכונה, ארוכה וקשה, ושמציאת הוכחה סבירה יותר למשפט היפה הזה היא אתגר. ז'ורז' אנסל הציע הוכחה פשוטה יותר, שפורסמה בכרך הרצאות של כנס שקשה להשיג.{{הערה|1=<span dir="ltr">G. Hansel, À propos d'un théorème de Cobham, in: D. Perrin (ed.), Actes de la Fête des mots, Greco de programmation, CNRS, Rouen, 1982, pp. 55–59.</span>|כיווון=שמאל}} ההוכחה של דומיניק פרן{{הערה|1=<span dir="ltr">D. Perrin, Finite Automata, in: J. van Leeuwen (ed.), Handbook of Theoretical Computer Science, Vol. B, Elsevier, 1990, pp. 1–57.</span>|כיווון=שמאל}} וזו שבספר של אלוש ושליט{{הערה|שם=as}} מכילות אותה שגיאה באחת הלמות, שמוזכרת ברשימת התיקונים של הספר. את השגיאה גילה טומי קרקי ברשימה קצרה,{{הערה|1=<span dir="ltr">T. Kärki, A Note on the Proof of Cobham's Theorem, TUCS Technical Report 713, University of Turku, 2005.</span>|כיווון=שמאל}} ותיקנו אותה מישל ריגו ולורן וקסוויילר.{{הערה|1=<span dir="ltr">M. Rigo, L. Waxweiler, A Note on Syndeticity, Recognizable Sets and Cobham's Theorem, Bulletin of the EATCS 88 (2006), pp. 169–173.</span>|כיווון=שמאל}} החלק הזה של ההוכחה נכתב מחדש לאחרונה.{{הערה|1=<span dir="ltr">P. Fermé, W. Quach, Y. Hamoudi, Le théorème de Cobham, 2015.</span>|כיווון=שמאל}}
+
+בינואר 2018 פרסם טיימן קרבס ב-[[arXiv]] הוכחה פשוטה יותר של המשפט המקורי, שמבוססת על [[משפט הקירוב של דיריכלה]] במקום על משפט קרונקר; המאמר יצא ב-2021.{{הערה|1=<span dir="ltr">T. J. P. Krebs, A More Reasonable Proof of Cobham's Theorem, International Journal of Foundations of Computer Science 32 (2021), no. 2, pp. 203–207.</span>|כיווון=שמאל}} את השיטה שיפרו והשתמשו בה מול, רמפרסד, שליט וסטיפולנטי.{{הערה|1=<span dir="ltr">L. Mol, N. Rampersad, J. Shallit, M. Stipulanti, Cobham's Theorem and Automaticity, International Journal of Foundations of Computer Science 30 (2019), no. 8, pp. 1363–1379.</span>|כיווון=שמאל}}
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים]]
