@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (677)
+## ערכים (678)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -459,6 +459,7 @@
 * [סדר ממוצע של פונקציה אריתמטית](pages/%D7%A1%D7%93%D7%A8%20%D7%9E%D7%9E%D7%95%D7%A6%D7%A2%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%AA.md) – Average order of an arithmetic function
 * [סדר נורמלי של פונקציה אריתמטית](pages/%D7%A1%D7%93%D7%A8%20%D7%A0%D7%95%D7%A8%D7%9E%D7%9C%D7%99%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%AA.md) – Normal order of an arithmetic function
 * [סדרים קיצוניים של פונקציה אריתמטית](pages/%D7%A1%D7%93%D7%A8%D7%99%D7%9D%20%D7%A7%D7%99%D7%A6%D7%95%D7%A0%D7%99%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%AA.md) – Extremal orders of an arithmetic function
+* [סימן פוכהמר q](pages/%D7%A1%D7%99%D7%9E%D7%9F%20%D7%A4%D7%95%D7%9B%D7%94%D7%9E%D7%A8%20q.md) – Q-Pochhammer symbol
 * [סכום רמנוג'אן](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F.md) – Ramanujan's sum
 * [פונקציה אדיטיבית (תורת המספרים)](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%93%D7%99%D7%98%D7%99%D7%91%D7%99%D7%AA%20%28%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%29.md) – Additive function
 * [פונקציה כפלית לחלוטין](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%9B%D7%A4%D7%9C%D7%99%D7%AA%20%D7%9C%D7%97%D7%9C%D7%95%D7%98%D7%99%D7%9F.md) – Completely multiplicative function

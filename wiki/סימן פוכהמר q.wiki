@@ -1,0 +1,176 @@
+ב[[קומבינטוריקה]], '''סימן פוכהמר q''' (באנגלית: '''q-Pochhammer symbol'''), שנקרא גם '''העצרת המוזזת q''', הוא המכפלה
+:<math>(a;q)_n = \prod_{k=0}^{n-1} (1-aq^k)=(1-a)(1-aq)(1-aq^2)\cdots(1-aq^{n-1}),</math>
+עם <math>(a;q)_0 = 1</math>. זהו אנלוג q של סימן פוכהמר (העצרת העולה) <math>x^{(n)} = x(x+1)\cdots(x+n-1)</math>, במובן ש-
+:<math>\lim_{q\to1} \frac{(q^x;q)_n}{(1-q)^n} = x^{(n)}.</math>
+אכן, <math>\tfrac{1-q^{x+k}}{1-q}\to x+k</math> כש-<math>q\to 1</math>. סימן פוכהמר q הוא אבן בניין מרכזית בבניית אנלוגים q; למשל, בתורת ה[[פונקציה היפרגאומטרית|טורים ההיפרגאומטריים]] הבסיסיים הוא ממלא את התפקיד שסימן פוכהמר הרגיל ממלא בתורת הטורים ההיפרגאומטריים המוכללים.
+
+בניגוד לסימן פוכהמר הרגיל, אפשר להרחיב את סימן פוכהמר q למכפלה אינסופית:
+:<math>(a;q)_\infty = \prod_{k=0}^{\infty} (1-aq^k).</math>
+זו [[פונקציה אנליטית]] של <math>q</math> בתוך [[מעגל היחידה|עיגול היחידה]], ואפשר להתייחס אליה גם כאל [[טור חזקות]] פורמלי ב-<math>q</math>. המקרה הפרטי
+:<math>\phi(q) = (q;q)_\infty=\prod_{k=1}^\infty (1-q^k)</math>
+נקרא '''פונקציית אוילר''' (אין לבלבל עם [[פונקציית אוילר]] של תורת המספרים), והוא חשוב בקומבינטוריקה, בתורת המספרים ובתורת ה[[תבנית מודולרית|תבניות המודולריות]]. למשל, לפי [[משפט המספרים המחומשים]] של אוילר, <math>\phi(q)=1-q-q^2+q^5+q^7-q^{12}-q^{15}+\cdots</math>.
+
+== זהויות ==
+אפשר לבטא את המכפלה הסופית בעזרת המכפלה האינסופית:
+:<math>(a;q)_n = \frac{(a;q)_\infty} {(aq^n;q)_\infty},</math>
+וזה מרחיב את ההגדרה גם ל-<math>n</math> שלם שלילי. כך, עבור <math>n</math> אי-שלילי,
+:<math>(a;q)_{-n} = \frac{1}{(aq^{-n};q)_n}=\prod_{k=1}^n \frac{1}{1-a/q^k}=\frac{(-q/a)^n q^{n(n-1)/2}} {(q/a;q)_n}.</math>
+בנוסף,
+:<math>\prod_{k=n}^\infty (1-aq^k)=(aq^n;q)_\infty = \frac{(a;q)_\infty} {(a;q)_n},</math>
+וזה שימושי בפונקציות יוצרות של פונקציות חלוקה.
+
+סימן פוכהמר q מופיע בזהויות רבות של טורי q, במיוחד בפיתוחים לטורים אינסופיים
+:<math>(x;q)_\infty = \sum_{n=0}^\infty \frac{(-1)^n q^{n(n-1)/2}}{(q;q)_n} x^n,\qquad \frac{1}{(x;q)_\infty}=\sum_{n=0}^\infty \frac{x^n}{(q;q)_n},</math>
+ששניהם מקרים פרטיים של '''משפט הבינום q''':
+:<math>\frac{(ax;q)_\infty}{(x;q)_\infty} = \sum_{n=0}^\infty \frac{(a;q)_n}{(q;q)_n} x^n.</math>
+פרידריך קרפלביץ' מצא את הזהות הבאה:{{הערה|1=<span dir="ltr">M. A. Olshanetsky, V. B. K. Rogov, The Modified q-Bessel Functions and the q-Bessel-Macdonald Functions, arXiv:q-alg/9509013 (1995).</span>|כיווון=שמאל}}
+:<math>\frac{(q;q)_{\infty}}{(z;q)_{\infty}}=\sum_{n=0}^{\infty}\frac{(-1)^{n}q^{n(n+1)/2}}{(q;q)_n(1-zq^{n})},\qquad |z|\lt 1.</math>
+בדקנו בחישוב את כל הזהויות בסעיף הזה בערכים מספריים.
+
+== פירוש קומבינטורי ==
+סימן פוכהמר q קשור קשר הדוק לספירת [[פונקציית החלוקה (תורת המספרים)|חלוקות]]. המקדם של <math>q^m a^n</math> ב-
+:<math>(a;q)_\infty^{-1} = \prod_{k=0}^{\infty} (1-aq^k)^{-1}</math>
+הוא מספר החלוקות של <math>m</math> ללכל היותר <math>n</math> חלקים: כל גורם <math>(1-aq^k)^{-1}</math> קובע כמה פעמים מופיע חלק בגודל <math>k</math>, והחזקה של <math>a</math> סופרת את מספר החלקים (כשמותר גם חלק בגודל 0). לפי הצמדה של חלוקות, זה גם מספר החלוקות של <math>m</math> לחלקים בגודל לכל היותר <math>n</math>, ומהשוואת הפונקציות היוצרות מתקבלת הזהות
+:<math>(a;q)_\infty^{-1} = \sum_{k=0}^\infty \left(\prod_{j=1}^k \frac{1}{1-q^j} \right) a^k = \sum_{k=0}^\infty \frac{a^k}{(q;q)_k},</math>
+כמו בסעיף הקודם.
+
+בדומה, המקדם של <math>q^m a^n</math> ב-
+:<math>(-a;q)_\infty = \prod_{k=0}^{\infty} (1+aq^k)</math>
+הוא מספר החלוקות של <math>m</math> ל-<math>n</math> או ל-<math>n-1</math> חלקים שונים (כי מותר "חלק" אחד בגודל 0). אם מסירים מחלוקה כזו חלוקה משולשית <math>0,1,\dots,n-1</math>, נשארת חלוקה כלשהי ללכל היותר <math>n</math> חלקים. כך מתקבלת התאמה חד-חד-ערכית ועל ששומרת משקל, ומהשוואת הפונקציות היוצרות:
+:<math>(-a;q)_\infty = \prod_{k=0}^\infty (1+aq^k) = \sum_{k=0}^\infty \frac{q^{k(k-1)/2}}{(q;q)_k} a^k.</math>
+
+ההופכי של <math>(q)_\infty := (q; q)_\infty</math> הוא ה[[פונקציה יוצרת|פונקציה היוצרת]] של פונקציית החלוקה <math>p(n)</math>, ויש לו גם הפיתוחים:{{הערה|name=B|1=<span dir="ltr">B. C. Berndt, What is a q-series?, in: Ramanujan Rediscovered, Ramanujan Mathematical Society, Mysore, 2010, pp. 31–51.</span>|כיווון=שמאל}}
+:<math>\frac{1}{(q; q)_{\infty}} = \sum_{n \ge 0} p(n) q^n = \sum_{n \ge 0} \frac{q^n}{(q; q)_n} = \sum_{n \ge 0} \frac{q^{n^2}}{(q; q)_n^2}.</math>
+הפיתוח האחרון מתקבל מ"ריבוע דורפי": לכל חלוקה יש ריבוע <math>n\times n</math> מקסימלי בפינת דיאגרמת יאנג שלה, ושני החלקים שנשארים הם חלוקות ללכל היותר <math>n</math> חלקים ולחלקים בגודל לכל היותר <math>n</math>.
+
+בדומה,
+:<math>(q; q)_{\infty} = 1 - \sum_{n \ge 0} q^{n+1}(q; q)_n = \sum_{n \ge 0} \frac{(-1)^n q^{n(n+1)/2}}{(q; q)_n}.</math>
+השוויון הראשון טלסקופי: <math>(q;q)_n-(q;q)_{n+1}=q^{n+1}(q;q)_n</math>.
+
+== סימון עם כמה ארגומנטים ==
+מכיוון שזהויות עם סימני פוכהמר q כוללות לעיתים קרובות מכפלות של סימנים רבים, נהוג לכתוב מכפלה כסימן אחד עם כמה ארגומנטים:
+:<math>(a_1,a_2,\ldots,a_m;q)_n = (a_1;q)_n (a_2;q)_n \cdots (a_m;q)_n.</math>
+
+== טורי q ==
+'''טור q''' הוא טור שבו המקדמים הם פונקציות של <math>q</math>, בדרך כלל ביטויים ב-<math>(a; q)_{n}</math>.{{הערה|name=B}} התוצאות הראשונות הן של [[לאונרד אוילר|אוילר]], [[קרל פרידריך גאוס|גאוס]] ו[[אוגוסטן לואי קושי|קושי]]. המחקר השיטתי מתחיל ב[[אדוארד היינה]].{{הערה|1=<span dir="ltr">E. Heine, Untersuchungen über die Reihe…, J. Reine Angew. Math. 34 (1847), 285–328.</span> בערך האנגלי נכתב שהמחקר השיטתי מתחיל ב-1843, אבל המאמר של היינה שמובא שם כמקור פורסם ב-1847.}}
+
+== קשר לפונקציות q אחרות ==
+'''אנלוג q של <math>n</math>''', שנקרא גם '''סוגר q''' או '''מספר q''', מוגדר כ-
+:<math>[n]_q=\frac{1-q^n}{1-q}=1+q+\cdots+q^{n-1}.</math>
+ממנו מגדירים את האנלוג q של ה[[עצרת]], '''העצרת q''':
+:<math>[n]!_q = \prod_{k=1}^n [k]_q = 1 \cdot (1+q)\cdots (1+q+\cdots + q^{n-1}) = \frac{(q;q)_n}{(1-q)^n}.</math>
+אלה אנלוגים במובן ש-<math>\lim_{q\to 1}[n]_q = n</math>, ולכן גם <math>\lim_{q\to 1}[n]!_q = n!</math>.
+
+הערך הגבולי <math>n!</math> סופר [[תמורה|תמורות]] של קבוצה <math>S</math> בת <math>n</math> איברים. באופן שקול, הוא סופר שרשראות של קבוצות מוכלות <math>E_1 \subset E_2 \subset \cdots \subset E_n = S</math> שבהן ב-<math>E_i</math> יש בדיוק <math>i</math> איברים.{{הערה|name=EC1|1=<span dir="ltr">R. P. Stanley, Enumerative Combinatorics, Vol. 1, 2nd ed., Cambridge University Press, 2011, Section 1.10.2.</span>|כיווון=שמאל}} לעומת זאת, כאשר <math>q</math> [[חזקה של ראשוני]] ו-<math>V</math> [[מרחב וקטורי]] ממימד <math>n</math> מעל השדה בן <math>q</math> האיברים, האנלוג <math>[n]!_q</math> הוא מספר '''הדגלים השלמים''' ב-<math>V</math>, כלומר מספר השרשראות <math>V_1 \subset V_2 \subset \cdots \subset V_n = V</math> של תת-מרחבים שבהן <math>\dim V_i=i</math>.{{הערה|name=EC1}} לכן אפשר לחשוב על שרשרת של קבוצות מוכלות כעל דגל מעל "השדה בן האיבר האחד" ההשערתי. למשל, עבור <math>n=2</math>, <math>q=2</math>: <math>[2]!_2=1+2=3</math>, ואכן במישור <math>\mathbb{F}_2^2</math> יש 3 ישרים דרך הראשית.
+
+מכפלה של סוגרי q של שלמים שליליים ניתנת לביטוי בעזרת העצרת q:
+:<math>\prod_{k=1}^n [-k]_q = \frac{(-1)^n\,[n]!_q}{q^{n(n+1)/2}}.</math>
+
+מהעצרות q אפשר להגדיר את '''מקדמי הבינום q''', שנקראים גם [[מקדם בינומי גאוסי|מקדמים בינומיים גאוסיים]]:
+:<math>\begin{bmatrix}n\\k\end{bmatrix}_q=\frac{[n]!_q}{[n-k]!_q\, [k]!_q}.</math>
+קל לראות שהם סימטריים: <math>\left[\begin{smallmatrix} n \\ m \end{smallmatrix}\right]_q = \left[\begin{smallmatrix} n \\ n-m \end{smallmatrix}\right]_q</math> לכל <math>0 \le m \le n</math>. הם מקיימים שתי גרסאות של נוסחת פסקל:
+:<math>\begin{bmatrix}n+1\\k\end{bmatrix}_q=\begin{bmatrix}n\\k\end{bmatrix}_q+q^{n-k+1}\begin{bmatrix}n\\k-1\end{bmatrix}_q=\begin{bmatrix} n \\ k-1 \end{bmatrix}_q + q^k \begin{bmatrix} n \\ k \end{bmatrix}_q.</math>
+מנוסחאות הנסיגה האלה נובעות הגרסאות הבאות של משפט הבינום q:{{הערה|1=<span dir="ltr">F. W. J. Olver et al., NIST Handbook of Mathematical Functions, 2010, Section 17.2, p. 421.</span>|כיווון=שמאל}}
+:<math>\begin{align}
+(z; q)_n & = \sum_{j=0}^n \begin{bmatrix} n \\ j \end{bmatrix}_q (-z)^j q^{j(j-1)/2}, &
+(-q; q)_n & = \sum_{j=0}^n \begin{bmatrix} n \\ j \end{bmatrix}_{q^2} q^j, \\
+(q; q^2)_n & = \sum_{j=0}^{2n} \begin{bmatrix} 2n \\ j \end{bmatrix}_q (-1)^j, &
+\frac{1}{(z; q)_{m+1}} & = \sum_{n \ge 0} \begin{bmatrix} n+m \\ n \end{bmatrix}_q z^n.
+\end{align}</math>
+
+אפשר להגדיר גם את '''מקדמי המולטינום q''':
+:<math>\begin{bmatrix}n\\k_1, \ldots ,k_m\end{bmatrix}_q=\frac{[n]!_q}{[k_1]!_q \cdots [k_m]!_q},</math>
+כאשר <math>k_1,\dots,k_m\ge 0</math> שלמים ו-<math>\sum k_i = n</math>. המקדם הזה סופר את הדגלים <math>V_1 \subset \cdots \subset V_m</math> של תת-מרחבים במרחב וקטורי ממימד <math>n</math> מעל השדה בן <math>q</math> האיברים, שבהם <math>\dim V_i = \sum_{j=1}^i k_j</math>. הגבול <math>q\to 1</math> נותן את ה[[משפט המולטינום|מקדם המולטינומי]] הרגיל, שסופר מילים ב-<math>n</math> אותיות מתוך <math>\{s_1,\dots,s_m\}</math> שבהן כל <math>s_i</math> מופיע <math>k_i</math> פעמים.
+
+לבסוף, מתקבל גם אנלוג q של [[פונקציית גמא]], '''פונקציית גמא q''':
+:<math>\Gamma_q(x)=\frac{(1-q)^{1-x} (q;q)_\infty}{(q^x;q)_\infty}.</math>
+היא שואפת לפונקציית גמא הרגילה כש-<math>q</math> שואף ל-1 מתוך עיגול היחידה. מתקיים <math>\Gamma_q(x+1)=[x]_q\Gamma_q(x)</math> לכל <math>x</math>, ו-<math>\Gamma_q(n+1)=[n]!_q</math> לכל <math>n</math> שלם אי-שלילי. אפשר לראות בכך הרחבה של העצרת q למספרים הממשיים.
+
+== בדיקה בחישוב ==
+התוכנית הבאה בודקת כמה מהזהויות על טורי חזקות קטועים (במקדמים שלמים מדויקים), ומחשבת את פונקציית גמא q קרוב ל-<math>q=1</math>.
+<div dir="ltr"><pre>
+N = 40                                   # work modulo q^N
+
+def mul(a, b):
+    c = [0] * N
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b[:N - i]):
+                c[i + j] += x * y
+    return c
+
+def inv(a):                              # a[0] == 1
+    b = [0] * N
+    b[0] = 1
+    for n in range(1, N):
+        b[n] = -sum(a[k] * b[n - k] for k in range(1, n + 1))
+    return b
+
+def one_minus_qk(k):                     # 1 - q^k
+    p = [0] * N
+    p[0] = 1
+    if k < N:
+        p[k] -= 1
+    return p
+
+def qq(n):                               # (q;q)_n, n may be "infinite"
+    p = [1] + [0] * (N - 1)
+    for k in range(1, min(n, N) + 1):
+        p = mul(p, one_minus_qk(k))
+    return p
+
+phi = qq(N)
+print(phi[:16])                          # pentagonal number theorem
+
+pn = inv(phi)
+print(pn[:12])                           # partition numbers
+
+s1 = [0] * N                             # sum q^n / (q;q)_n
+s2 = [0] * N                             # sum q^(n^2) / (q;q)_n^2
+for n in range(N):
+    t = inv(qq(n))
+    s1 = [x + y for x, y in zip(s1, ([0] * n + t)[:N])]
+    if n * n < N:
+        u = mul(t, t)
+        s2 = [x + y for x, y in zip(s2, ([0] * (n * n) + u)[:N])]
+print(s1 == pn, s2 == pn)
+
+# (q;q)_inf = 1 - sum q^(n+1) (q;q)_n
+t = [1] + [0] * (N - 1)
+for n in range(N):
+    term = ([0] * (n + 1) + qq(n))[:N]
+    t = [x - y for x, y in zip(t, term)]
+print(t == phi)
+
+from mpmath import mp, mpf, gamma
+mp.dps = 20
+def gamma_q(x, q, K=200000):
+    num, den, a, b = mpf(1), mpf(1), q, q ** x
+    for _ in range(K):
+        num *= 1 - a; den *= 1 - b
+        a *= q; b *= q
+    return (1 - q) ** (1 - x) * num / den
+print(mp.nstr(gamma_q(mpf(3.5), mpf("0.999")), 6), mp.nstr(gamma(3.5), 6))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[1, -1, -1, 0, 0, 1, 0, 1, 0, 0, 0, 0, -1, 0, 0, -1]
+[1, 1, 2, 3, 5, 7, 11, 15, 22, 30, 42, 56]
+True True
+True
+3.32024 3.32335
+</pre></div>
+
+== ראו גם ==
+* [[מקדם בינומי גאוסי]]
+* [[משפט המספרים המחומשים]]
+* [[זהויות רוג'רס–רמנוג'אן]]
+* [[השבר המשולב של רוג'רס–רמנוג'אן]]
+* [[טור למברט]]
+* [[פונקציית תטא]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:קומבינטוריקה]]

@@ -545,7 +545,7 @@ Additive number theory:
 - [ ] Primon gas
 - [ ] Prosolvable group
 - [x] Prouhet–Thue–Morse constant
-- [ ] Q-Pochhammer symbol
+- [x] Q-Pochhammer symbol
 - [x] Quadratic irrational number
 - [x] Random Fibonacci sequence
 - [x] Remainder (קיים: חילוק עם שארית)
