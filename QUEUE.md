@@ -781,7 +781,7 @@ Additive number theory:
 - [x] Nonhypotenuse number
 - [x] Odious number
 - [x] Perrin number
-- [ ] Pi prime
+- [x] Pi prime
 - [x] Pillai sequence
 - [ ] Poly-Bernoulli number
 - [ ] Power of 10

@@ -1,0 +1,55 @@
+ב[[מתמטיקה]], '''ראשוני פאי''' (באנגלית: '''pi prime''') הוא [[מספר ראשוני]] שמורכב מהספרות הראשונות של ההצגה העשרונית של הקבוע [[פאי]].{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Pi-Prime, MathWorld.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>\pi_n</math> המספר השלם שמורכב מ-<math>n</math> הספרות הראשונות של <math>\pi</math>. <math>\pi_n</math> נקרא ראשוני פאי אם הוא מספר ראשוני. להלן הרשימה של ראשוני פאי הידועים ושל הראשוניים המסתברים.{{הערה|name=a|1=<span dir="ltr">OEIS A005042, Primes formed by the initial digits of the decimal expansion of Pi.</span>|כיווון=שמאל}}
+
+=== ראשוניים ידועים ===
+* <math>\pi_1=3</math>
+* <math>\pi_2=31</math>
+* <math>\pi_6=314159</math>
+* <math>\pi_{38}=31415926535897932384626433832795028841</math>
+* <math>\pi_{16208}=3141592653\ldots7943936307</math>
+בדקנו בחישוב שעבור <math>n\le2000</math> הערכים היחידים שבהם <math>\pi_n</math> ראשוני הם 1, 2, 6, 38.
+
+=== ראשוניים מסתברים ===
+* <math>\pi_{47577}</math>
+* <math>\pi_{78073}</math>
+* <math>\pi_{613373}</math>
+
+== היסטוריה ==
+ב-1979 מצאו רוברט בייי ומרווין וונדרליך ש-<math>\pi_{38}</math> הוא ראשוני.{{הערה|1=<span dir="ltr">M. Gardner, Primes formed by the initial digits of the decimal expansion of Pi, OEIS A005042 (scanned letter).</span>|כיווון=שמאל}} ב-2001 מצא אד פרות'רו ש-16208 הספרות הראשונות של פאי יוצרות ראשוני מסתבר, ושאחרי <math>\pi_{38}</math> כל המספרים האלה בני פחות מ-16208 ספרות הם [[מספר פריק|פריקים]].{{הערה|1=<span dir="ltr">OEIS A060421, Numbers k such that the first k digits of the decimal expansion of Pi form a prime.</span>|כיווון=שמאל}} לפי הערך האנגלי, ב-2026 הוכיח רוברט בייי ש-<math>\pi_{16208}</math> אכן ראשוני.{{הערה|1=<span dir="ltr">Prime Curios (16208 digits), t5k.org; factordb.com.</span>|כיווון=שמאל}}
+
+ב-2006 הראה אריק וייסשטיין ששני ראשוני הפאי האפשריים הבאים הם בני 47577 ו-78073 ספרות. ב-2016 הראה א' בונדרסקו שאחרי 78073, ראשוני הפאי האפשרי הבא הוא בן 613373 ספרות.{{הערה|name=mw}} נכון ל-2026, לא הוכח שאף אחד משלושת המספרים האלה ראשוני.
+
+טיעון היוריסטי מרמז שיש אינסוף ראשוני פאי:{{הערה|name=a}} לפי [[משפט המספרים הראשוניים]], ה"הסתברות" שמספר בן <math>n</math> ספרות ראשוני היא בערך <math>1/(n\ln10)</math>, והטור <math>\sum_n1/n</math> מתבדר. אותו טיעון גם מסביר מדוע הראשוניים האלה נדירים כל כך: מספרם הצפוי עד <math>n</math> ספרות גדל רק כמו <math>\ln n/\ln10</math>.
+
+== הרחבות ==
+הגדרה חלופית מתחשבת רק בחלק העשרוני של פאי, כלומר בספרות שאחרי ה-3 הראשונה. כאן <math>\pi_k</math> הוא המספר שמורכב מ-<math>k</math> הספרות הראשונות שאחרי הנקודה, והוא ראשוני עבור <math>k=5,12,281,547</math> (למשל <math>14159</math> ו-<math>141592653589</math>).{{הערה|1=<span dir="ltr">S. S. Gupta, Mystery of π, in: Exploring the Beauty of Fascinating Numbers, Springer, 2025, pp. 487–488.</span>|כיווון=שמאל}} בדקנו בחישוב שאלה הערכים היחידים עבור <math>k\lt600</math>.
+
+אפשר להרחיב את הרעיון לקבועים אחרים בעלי הצגה עשרונית אינסופית, כמו [[e (קבוע מתמטי)|<math>e</math>]] ו[[יחס הזהב]]. ראשוניים כאלה נקראים "ראשוני קבועים".
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+from sympy import isprime
+
+mp.mp.dps = 2100
+digits = mp.nstr(mp.pi, 2050, strip_zeros=False).replace(".", "")
+print("pi_38 =", digits[:38])
+print("n <= 2000 with pi_n prime:", [n for n in range(1, 2001) if isprime(int(digits[:n]))])
+fraction = digits[1:]
+print("k < 600 with the first k decimals prime:",
+      [k for k in range(1, 600) if isprime(int(fraction[:k]))])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+pi_38 = 31415926535897932384626433832795028841
+n <= 2000 with pi_n prime: [1, 2, 6, 38]
+k < 600 with the first k decimals prime: [5, 12, 281, 547]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]

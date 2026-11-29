@@ -1,0 +1,106 @@
+ב[[מתמטיקה]], [[סדרה (מתמטיקה)|סדרה]] של מספרים טבעיים נקראת '''סדרה שלמה''' (באנגלית: '''complete sequence''') אם כל מספר שלם חיובי ניתן להצגה כסכום של איברי הסדרה, כשכל איבר משמש לכל היותר פעם אחת. לדברי [[ניל סלואן]], השם "סדרה שלמה" מטעה מאוד ועדיף להימנע ממנו (OEIS A204009).
+
+למשל, סדרת [[חזקה של שתיים|חזקות 2]] (1, 2, 4, 8, …), שעליה מבוססת [[בסיס בינארי|השיטה הבינארית]], היא סדרה שלמה: לכל מספר טבעי בוחרים את החזקות שמתאימות לביטים 1 בהצגה הבינארית שלו ומסכמים (למשל <math>37=100101_2=1+4+32</math>). הסדרה הזו מינימלית: אי אפשר להשמיט ממנה אף איבר בלי שמספרים מסוימים ייעשו בלתי ניתנים להצגה. דוגמה פשוטה לסדרה שאינה שלמה היא סדרת ה[[זוגיות (מתמטיקה)|מספרים הזוגיים]], כי סכום של מספרים זוגיים הוא תמיד זוגי.
+
+== תנאים לשלמות ==
+בלי הגבלת הכלליות נניח שהסדרה <math>a_n</math> לא יורדת, ונגדיר את הסכומים החלקיים
+:<math>s_n=\sum_{m=0}^na_m.</math>
+אז התנאים
+:<math>a_0=1,\qquad s_{k-1}\ge a_k-1\quad\text{for all }k\ge1</math>
+הכרחיים ומספיקים לכך ש-<math>a_n</math> שלמה.{{הערה|name=h|1=<span dir="ltr">R. Honsberger, Mathematical Gems III, MAA, 1985, pp. 123–128.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">J. L. Brown, Note on Complete Sequences of Integers, American Mathematical Monthly 68 (1961), 557–560.</span>|כיווון=שמאל}}
+
+ההוכחה באינדוקציה: נניח שבעזרת <math>a_0,\dots,a_{k-1}</math> אפשר להציג כל מספר בין 1 ל-<math>s_{k-1}</math>. אם <math>a_k\le s_{k-1}+1</math>, אז הוספת <math>a_k</math> מאפשרת להציג גם כל מספר בין <math>a_k</math> ל-<math>a_k+s_{k-1}=s_k</math>, ושני הקטעים מכסים יחד את כל <math>[1,s_k]</math>. בכיוון ההפוך, אם <math>a_k\ge s_{k-1}+2</math>, אז את <math>s_{k-1}+1</math> אי אפשר להציג: האיברים הקטנים ממנו מסתכמים ל-<math>s_{k-1}</math> לכל היותר.
+
+מסקנה: התנאים
+:<math>a_0=1,\qquad 2a_k\ge a_{k+1}\quad\text{for all }k\ge0</math>
+מספיקים לשלמות הסדרה.{{הערה|name=h}} (באינדוקציה, <math>s_k\ge2a_k-1\ge a_{k+1}-1</math>.) אבל יש סדרות שלמות שאינן מקיימות את המסקנה – למשל הסדרה A203074, שמורכבת מ-1 ומהראשוני הראשון אחרי כל חזקה של 2: 1, 2, 3, 5, 11, 17, 37, 67, … – כאן <math>2\cdot5\lt11</math>.
+
+== סדרות שלמות נוספות ==
+* 1 ואחריו ה[[מספר ראשוני|מספרים הראשוניים]] (נחקרה על ידי ס"ס פילאי ואחרים); זה נובע מ[[השערת ברטראן|הנחת ברטראן]], שלפיה <math>p_{k+1}\lt2p_k</math>.{{הערה|name=h}}
+* סדרת ה[[מספר מעשי|מספרים המעשיים]], שמתחילה ב-1 ומכילה את כל החזקות של 2: 1, 2, 4, 6, 8, 12, 16, 18, 20, 24, …{{הערה|1=<span dir="ltr">A. K. Srinivasan, Practical numbers, Current Science 17 (1948), 179–180.</span>|כיווון=שמאל}}
+* [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]], וגם מספרי פיבונאצ'י אחרי השמטה של מספר כלשהו מהם.{{הערה|name=h}} זה נובע מהזהות שסכום <math>n</math> מספרי פיבונאצ'י הראשונים הוא <math>F_{n+2}-1</math>.
+בדקנו בחישוב את כל הדוגמאות, הן לפי התנאי שלמעלה והן בספירה ישירה של הסכומים.
+
+== שימושים ==
+כמו שחזקות 2 יוצרות סדרה שלמה בזכות השיטה הבינארית, כל סדרה שלמה יכולה לשמש לקידוד מספרים כמחרוזות ביטים: הביט הימני ביותר מתאים לאיבר הראשון (הקטן ביותר), הבא אחריו לאיבר הבא, וכן הלאה, וביטים שערכם 1 נכללים בסכום. ההצגות האלה אינן בהכרח יחידות.
+
+=== קידוד פיבונאצ'י ===
+למשל, ב"אריתמטיקת פיבונאצ'י", המבוססת על סדרת פיבונאצ'י <math>F_1=1,F_2=1,F_3=2,\dots</math>, את המספר 17 אפשר לקודד בשש דרכים שונות (בדקנו בחישוב):
+:110111 (<math>F_6+F_5+F_3+F_2+F_1=8+5+2+1+1</math>, הצורה המקסימלית)
+:111001 (<math>F_6+F_5+F_4+F_1=8+5+3+1</math>)
+:111010 (<math>F_6+F_5+F_4+F_2=8+5+3+1</math>)
+:1000111 (<math>F_7+F_3+F_2+F_1=13+2+1+1</math>)
+:1001001 (<math>F_7+F_4+F_1=13+3+1</math>)
+:1001010 (<math>F_7+F_4+F_2=13+3+1</math>, הצורה המינימלית, שבה משתמשים בקידוד פיבונאצ'י)
+הצורה המקסימלית תמיד משתמשת ב-<math>F_1</math> ומסתיימת ב-1. הצורה המינימלית לעולם אינה משתמשת ב-<math>F_1</math> ומסתיימת ב-0; זו הצגת זקנדורף.
+
+בשיטה זו אפשר להחליף כל תת-מחרוזת "100" ב-"011" ולהפך, בגלל ההגדרה <math>F_{n}=F_{n-1}+F_{n-2}</math>. הפעלה חוזרת של הכללים האלה עוברת מהצורה המקסימלית למינימלית ולהפך. העובדה שכל מספר (גדול מ-1) ניתן להצגה שמסתיימת ב-0 מאפשרת תמיד להוסיף 1, ומכיוון ש-1 ו-2 ניתנים להצגה, השלמות נובעת ב[[אינדוקציה מתמטית|אינדוקציה]].
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange, nextprime, divisors
+
+def complete_by_criterion(a):
+    a, s = sorted(a), 0
+    if a[0] != 1:
+        return False
+    for v in a:
+        if v > s + 1:
+            return False
+        s += v
+    return True
+
+def complete_by_brute_force(a, N):
+    reachable = {0}
+    for v in a:
+        reachable |= {r + v for r in reachable}
+    return all(n in reachable for n in range(1, N))
+
+def practical(n):
+    reachable = {0}
+    for d in divisors(n):
+        reachable |= {r + d for r in reachable}
+    return all(m in reachable for m in range(1, n + 1))
+
+fib = [1, 1]
+while len(fib) < 20:
+    fib.append(fib[-1] + fib[-2])
+examples = {
+    "powers of 2": [2 ** k for k in range(14)],
+    "1 and the primes": [1] + list(primerange(2, 3000)),
+    "Fibonacci": fib,
+    "practical numbers": [n for n in range(1, 1500) if practical(n)],
+    "A203074": [1] + [nextprime(2 ** k) for k in range(12)],
+    "even numbers": list(range(2, 100, 2)),
+}
+for name, a in examples.items():
+    print("%-18s criterion: %-5s brute force: %s"
+          % (name, complete_by_criterion(a), complete_by_brute_force(a, min(sum(a) // 2, 3000))))
+a = examples["A203074"]
+print("A203074:", a[:8], " 2a_k >= a_(k+1) always:", all(2 * x >= y for x, y in zip(a, a[1:])))
+print("Fibonacci minus any one term:",
+      all(complete_by_criterion(fib[:i] + fib[i + 1:]) for i in range(len(fib))))
+
+F = [1, 1, 2, 3, 5, 8, 13]   # F_1 .. F_7
+codes = [bin(m)[2:] for m in range(1, 1 << 7)
+         if sum(F[i] for i in range(7) if m >> i & 1) == 17]
+print("codes of 17:", sorted(codes, key=lambda c: (len(c), c)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+powers of 2        criterion: True  brute force: True
+1 and the primes   criterion: True  brute force: True
+Fibonacci          criterion: True  brute force: True
+practical numbers  criterion: True  brute force: True
+A203074            criterion: True  brute force: True
+even numbers       criterion: False brute force: False
+A203074: [1, 2, 3, 5, 11, 17, 37, 67]  2a_k >= a_(k+1) always: False
+Fibonacci minus any one term: True
+codes of 17: ['110111', '111001', '111010', '1000111', '1001001', '1001010']
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:תורת המספרים האדיטיבית]]

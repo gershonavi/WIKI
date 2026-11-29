@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (781)
+## ערכים (783)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -233,6 +233,7 @@
 * [פונקציות אומגה ראשוניות](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%90%D7%95%D7%9E%D7%92%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA.md) – Prime omega function
 * [ראשוני ויפריך](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%95%D7%99%D7%A4%D7%A8%D7%99%D7%9A.md) – Wieferich prime
 * [ראשוני על-סינגולרי (ירח מטורף)](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A2%D7%9C-%D7%A1%D7%99%D7%A0%D7%92%D7%95%D7%9C%D7%A8%D7%99%20%28%D7%99%D7%A8%D7%97%20%D7%9E%D7%98%D7%95%D7%A8%D7%A3%29.md) – Supersingular prime (moonshine theory)
+* [ראשוני פאי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%90%D7%99.md) – Pi prime
 * [ראשוני פרמי–דיראק](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%9E%D7%99%E2%80%93%D7%93%D7%99%D7%A8%D7%90%D7%A7.md) – Fermi–Dirac prime
 * [ראשוניים בסדרה חשבונית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D%20%D7%91%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA.md) – Primes in arithmetic progression
 * [שרשרת קנינגהם](pages/%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham chain
@@ -426,6 +427,7 @@
 * [מספרי פרן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A4%D7%A8%D7%9F.md) – Perrin number
 * [משולש מספרי החלוקה](pages/%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%94%D7%97%D7%9C%D7%95%D7%A7%D7%94.md) – Triangle of partition numbers
 * [סדרה חסרת ראשוניים](pages/%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A1%D7%A8%D7%AA%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) – Primefree sequence
+* [סדרה שלמה](pages/%D7%A1%D7%93%D7%A8%D7%94%20%D7%A9%D7%9C%D7%9E%D7%94.md)
 * [סדרות הופשטטר](pages/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%94%D7%95%D7%A4%D7%A9%D7%98%D7%98%D7%A8.md) – Hofstadter sequence
 * [סדרת אוקלידס–מולין](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%95%D7%A7%D7%9C%D7%99%D7%93%D7%A1%E2%80%93%D7%9E%D7%95%D7%9C%D7%99%D7%9F.md) – Euclid–Mullin sequence
 * [סדרת אי-רציונליות](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%95%D7%AA.md) – Irrationality sequence
