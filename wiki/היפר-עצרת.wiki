@@ -1,0 +1,108 @@
+ב[[מתמטיקה]], ובפרט ב[[תורת המספרים]], ה'''היפר-עצרת''' (באנגלית: '''hyperfactorial''') של מספר שלם חיובי <math>n</math> היא המכפלה של המספרים מהצורה <math>x^x</math>, מ-<math>1^1</math> עד <math>n^n</math>.
+
+== הגדרה ==
+ההיפר-עצרת של מספר שלם חיובי <math>n</math> היא{{הערה|name=oeis|1=<span dir="ltr">OEIS A002109, Hyperfactorials: Product_{k=1..n} k^k.</span>|כיווון=שמאל}}{{הערה|name=sum|1=<span dir="ltr">I. M. Alabdulmohsin, Summability Calculus: A Comprehensive Theory of Fractional Finite Sums, Springer, 2018, pp. 5–6.</span>|כיווון=שמאל}}
+:<math>H(n)=1^1\cdot2^2\cdots n^n=\prod_{i=1}^ni^i=n^n\,H(n-1).</math>
+לפי המוסכמה על [[מכפלה ריקה]], <math>H(0)=1</math>. הסדרה, החל מ-<math>H(0)</math>, היא
+:1, 1, 4, 108, 27648, 86400000, 4031078400000, 3319766398771200000, …
+(סדרה A002109 ב-OEIS; בדקנו בחישוב). למשל, <math>H(4)=1\cdot4\cdot27\cdot256=27648</math>.
+
+יש קשר פשוט בין ההיפר-עצרת ל[[סופר-עצרת]] <math>\operatorname{sf}(n)=\prod_{k=1}^nk!</math>. הגורם <math>i</math> מופיע בעצרות <math>i!,(i+1)!,\dots,n!</math>, כלומר <math>n-i+1</math> פעמים, ולכן <math>\operatorname{sf}(n)=\prod_{i=1}^ni^{\,n-i+1}</math>. כשמכפילים ב-<math>H(n)=\prod_{i=1}^ni^{\,i}</math>, כל גורם <math>i</math> מופיע בדיוק <math>n+1</math> פעמים:
+:<math>H(n)\cdot\operatorname{sf}(n)=(n!)^{n+1}.</math>
+למשל, עבור <math>n=3</math>: <math>108\cdot12=1296=6^4</math> (בדקנו בחישוב).
+
+== אינטרפולציה וקירוב ==
+את ההיפר-עצרות חקרו במאה ה-19 הרמן קינקלין וג'יימס ויטבראד לי גלייזר.{{הערה|name=k|1=<span dir="ltr">H. Kinkelin, Ueber eine mit der Gammafunction verwandte Transcendente und deren Anwendung auf die Integralrechung, Journal für die reine und angewandte Mathematik 57 (1860), 122–138.</span>|כיווון=שמאל}}{{הערה|name=w|1=<span dir="ltr">C. Aebi, G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, American Mathematical Monthly 122 (2015), 433–443.</span>|כיווון=שמאל}} קינקלין הראה שכמו שאפשר לבצע [[אינטרפולציה]] רציפה של העצרת על ידי [[פונקציית גמא]], אפשר לבצע אינטרפולציה רציפה של ההיפר-עצרת על ידי '''פונקציית K''':
+:<math>K(n+1)=H(n),\qquad K(z)=\frac{\Gamma(z)^{z-1}}{G(z)},</math>
+כאשר <math>G</math> היא פונקציית G של בארנס.{{הערה|name=k}}
+
+גלייזר נתן נוסחה אסימפטוטית להיפר-עצרת, בדומה ל[[נוסחת סטירלינג]] לעצרת:{{הערה|name=sum}}{{הערה|1=<span dir="ltr">J. W. L. Glaisher, On the product 1<sup>1</sup>.2<sup>2</sup>.3<sup>3</sup>... n<sup>n</sup>, Messenger of Mathematics 7 (1877), 43–47.</span>|כיווון=שמאל}}
+:<math>H(n)=A\,n^{(6n^2+6n+1)/12}e^{-n^2/4}\left(1+\frac1{720n^2}-\frac{1433}{7257600n^4}+\cdots\right),</math>
+כאשר <math>A\approx1.28243</math> הוא קבוע גלייזר–קינקלין. הקירוב מדויק מאוד כבר עבור <math>n</math> קטנים: עם שלושת האיברים שבסוגריים, השגיאה היחסית היא כ-<math>6\cdot10^{-9}</math> עבור <math>n=5</math> וכ-<math>10^{-10}</math> עבור <math>n=10</math> (בדקנו בחישוב).
+
+הסבר קצר לאיבר המוביל: <math>\ln H(n)=\sum_{i=1}^ni\ln i</math>, ולפי [[נוסחת אוילר-מקלורן|נוסחת אוילר–מקלורן]] הסכום קרוב לאינטגרל <math>\int_1^nx\ln x\,dx=\tfrac{n^2}2\ln n-\tfrac{n^2}4+\tfrac14</math>, ועוד תיקונים של <math>\tfrac n2\ln n+\tfrac1{12}\ln n+\text{const}</math>. סכום הכול נותן את המעריך <math>\tfrac{6n^2+6n+1}{12}</math> של <math>n</math> ואת הגורם <math>e^{-n^2/4}</math>, והקבוע הוא <math>\ln A</math>.
+
+== תכונות נוספות ==
+=== מקבילה למשפט וילסון ===
+לפי מקבילה של [[משפט וילסון]] להיפר-עצרת, לכל [[מספר ראשוני]] אי-זוגי <math>p</math>:{{הערה|name=w}}
+:<math>H(p-1)\equiv(-1)^{(p-1)/2}\,(p-1)!!\pmod p,</math>
+כאשר <math>!!</math> מסמן [[עצרת כפולה]]. למשל, עבור <math>p=5</math>: <math>H(4)=27648\equiv3\pmod5</math>, ומצד שני <math>(-1)^2\cdot4!!=8\equiv3\pmod5</math>.
+
+הנה הוכחה קצרה. נזווג את <math>i</math> עם <math>p-i</math>: מתקיים <math>(p-i)^{p-i}\equiv(-i)^{p-i}\pmod p</math>, ולכן
+:<math>i^i\,(p-i)^{p-i}\equiv(-1)^{p-i}\,i^{p}\equiv(-1)^{p-i}\,i\pmod p</math>
+לפי [[המשפט הקטן של פרמה]]. מכפילים על <math>i=1,\dots,\tfrac{p-1}2</math> ומקבלים <math>H(p-1)\equiv(-1)^{\sum(p-i)}\left(\tfrac{p-1}2\right)!</math>. מנגד, <math>(p-1)!!=2\cdot4\cdots(p-1)=2^{(p-1)/2}\left(\tfrac{p-1}2\right)!</math>, ומהשוואת הסימנים והחזקות של 2 (באמצעות [[סימן לז'נדר]] <math>\left(\tfrac2p\right)</math>) מתקבלת הנוסחה. בדקנו את הנוסחה בחישוב לכל הראשוניים <math>3\le p\lt200</math>.{{הערה|1=הפרטים: נסמן <math>m=\tfrac{p-1}2</math> ו-<math>S=\sum_{i=1}^m(p-i)</math>. צריך להראות ש-<math>(-1)^S\equiv(-1)^m2^m\pmod p</math>. לפי הקריטריון של אוילר, <math>2^m\equiv\left(\tfrac2p\right)=(-1)^{(p^2-1)/8}\pmod p</math>, ולכן מספיק להראות ש-<math>S-m-\tfrac{p^2-1}8</math> זוגי. חישוב ישיר נותן <math>S=\tfrac{(p-1)(3p-1)}8</math>, ולכן <math>S-m-\tfrac{p^2-1}8=\tfrac{(p-1)(p-3)}4=m(m-1)</math>, שהוא זוגי.}}
+
+=== דיסקרימיננטות של פולינומי הרמיט ===
+ההיפר-עצרות הן ה[[דיסקרימיננטה|דיסקרימיננטות]] של [[פולינומי הרמיט]] בגרסה ההסתברותית <math>\mathit{He}_n(x)</math>:{{הערה|name=oeis}}
+:<math>\operatorname{disc}(\mathit{He}_n)=H(n).</math>
+למשל, <math>\mathit{He}_2(x)=x^2-1</math>, שהדיסקרימיננטה שלו היא <math>4=H(2)</math>, ו-<math>\mathit{He}_3(x)=x^3-3x</math>, שהדיסקרימיננטה שלו היא <math>108=H(3)</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+import sympy as sp
+from sympy import factorial, factorial2, primerange, hermite_prob
+
+H = [1]
+for n in range(1, 200):
+    H.append(H[-1] * n ** n)
+print("H(0..7):", H[:8])
+
+def superfactorial(m):
+    out = 1
+    for k in range(1, m + 1):
+        out *= factorial(k)
+    return out
+print("H(n) * sf(n) = (n!)^(n+1):",
+      all(H[n] * superfactorial(n) == factorial(n) ** (n + 1) for n in range(1, 40)))
+
+def sign_check(p):  # S - m - (p^2-1)/8 = m(m-1)
+    m = (p - 1) // 2
+    S = sum(p - i for i in range(1, m + 1))
+    return 8 * S == (p - 1) * (3 * p - 1) and S - m - (p * p - 1) // 8 == m * (m - 1)
+print("parity identity in the proof:", all(sign_check(p) for p in primerange(3, 1000)))
+
+mp.mp.dps = 30
+print("K(n+1) = Gamma(n+1)^n / G(n+1):",
+      [int(mp.nint(mp.gamma(n + 1) ** n / mp.barnesg(n + 1))) for n in range(1, 8)])
+
+A = mp.glaisher
+print("Glaisher-Kinkelin constant A =", mp.nstr(A, 10))
+for n in (5, 10, 20, 50):
+    approx = (A * mp.mpf(n) ** (mp.mpf(6 * n * n + 6 * n + 1) / 12)
+              * mp.e ** (-mp.mpf(n * n) / 4)
+              * (1 + mp.mpf(1) / (720 * n ** 2) - mp.mpf(1433) / (7257600 * n ** 4)))
+    print("n = %2d: relative error %s" % (n, mp.nstr(approx / H[n] - 1, 3)))
+
+print("Wilson analogue for odd primes < 200:",
+      all(H[p - 1] % p == ((-1) ** ((p - 1) // 2) * factorial2(p - 1)) % p
+          for p in primerange(3, 200)))
+
+x = sp.symbols('x')
+print("disc(He_n):", [sp.discriminant(hermite_prob(n, x), x) for n in range(1, 8)])
+print("H(n):      ", H[1:8])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+H(0..7): [1, 1, 4, 108, 27648, 86400000, 4031078400000, 3319766398771200000]
+H(n) * sf(n) = (n!)^(n+1): True
+parity identity in the proof: True
+K(n+1) = Gamma(n+1)^n / G(n+1): [1, 4, 108, 27648, 86400000, 4031078400000, 3319766398771200000]
+Glaisher-Kinkelin constant A = 1.282427129
+n =  5: relative error -6.08e-9
+n = 10: relative error -9.79e-11
+n = 20: relative error -1.54e-12
+n = 50: relative error -6.33e-15
+Wilson analogue for odd primes < 200: True
+disc(He_n): [1, 4, 108, 27648, 86400000, 4031078400000, 3319766398771200000]
+H(n):       [1, 4, 108, 27648, 86400000, 4031078400000, 3319766398771200000]
+</pre></div>
+
+== ראו גם ==
+* [[עצרת]]
+* [[סופר-עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

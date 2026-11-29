@@ -1,0 +1,152 @@
+'''מספרי לאונרדו''' (באנגלית: '''Leonardo numbers''') הם סדרת מספרים המוגדרת על ידי נוסחת הנסיגה
+:<math>L(0)=1,\qquad L(1)=1,\qquad L(n)=L(n-1)+L(n-2)+1\quad(n\gt1).</math>
+[[אדסחר דייקסטרה]] השתמש בהם כחלק מרכזי באלגוריתם המיון שלו smoothsort, וגם ניתח את תכונותיהם בפירוט.{{הערה|name=ewd797|1=<span dir="ltr">E. W. Dijkstra, Fibonacci numbers and Leonardo numbers, EWD 797 (1981).</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">E. W. Dijkstra, Smoothsort, an alternative for sorting in situ, EWD 796a (1981).</span>|כיווון=שמאל}}
+
+'''ראשוני לאונרדו''' הוא מספר לאונרדו שהוא גם [[מספר ראשוני|ראשוני]].
+
+== השם ==
+את המונח "מספר לאונרדו" טבע דייקסטרה, ו-OEIS מציינת את המאמר שלו כמקור הראשון לסדרה.{{הערה|name=ewd797}} הוא לא הסביר את מקור השם, אבל בהתחשב בקשר ההדוק לסדרה המיוחסת ל[[לאונרדו פיבונאצ'י]], סביר שזה מקורו. אין קשר ידוע ל[[לאונרדו דה וינצ'י]].
+
+== ערכים ==
+מספרי לאונרדו הראשונים:
+:1, 1, 3, 5, 9, 15, 25, 41, 67, 109, 177, 287, 465, 753, 1219, 1973, 3193, 5167, 8361, …
+(סדרה A001595 ב-OEIS).
+
+ראשוני לאונרדו הראשונים:
+:3, 5, 41, 67, 109, 1973, 5167, 2692537, 11405773, 126491971, 331160281, 535828591, 279167724889, 145446920496281, 28944668049352441, 5760134388741632239, 63880869269980199809, 167242286979696845953, 597222253637954133837103, …
+(סדרה A145912 ב-OEIS; בדקנו בחישוב).
+
+== קשר למספרי פיבונאצ'י ==
+מספרי לאונרדו קשורים ל[[סדרת פיבונאצ'י|מספרי פיבונאצ'י]] בנוסחה
+:<math>L(n)=2F(n+1)-1\qquad(n\ge0).</math>
+ההוכחה באינדוקציה: <math>2F(1)-1=2F(2)-1=1</math>, ואם הנוסחה נכונה עבור <math>n-1</math> ו-<math>n-2</math>, אז
+:<math>L(n)=\big(2F(n)-1\big)+\big(2F(n-1)-1\big)+1=2F(n+1)-1.</math>
+במילים אחרות, <math>L(n)+1</math> מקיים את נסיגת פיבונאצ'י ללא האיבר החופשי. מכאן נובעת נוסחה מפורשת בסגנון [[סדרת פיבונאצ'י#נוסחת בינה|נוסחת בינה]]:
+:<math>L(n)=\frac2{\sqrt5}\left(\varphi^{n+1}-\psi^{n+1}\right)-1,</math>
+כאשר <math>\varphi=\tfrac{1+\sqrt5}2</math> ([[יחס הזהב]]) ו-<math>\psi=\tfrac{1-\sqrt5}2</math> הם שורשי <math>x^2-x-1</math>.
+
+מספרי לאונרדו מקיימים גם את הנסיגה ההומוגנית
+:<math>L(n)=2L(n-1)-L(n-3),</math>
+שמתקבלת מחיסור הנסיגה עבור <math>n-1</math> מהנסיגה עבור <math>n</math>: <math>L(n)-L(n-1)=L(n-1)-L(n-3)</math>.
+
+== מספרי לאונרדו ב-smoothsort ==
+ב-smoothsort, המערך מחולק לרצף של [[ערימה (מבנה נתונים)|ערמות]] שגודליהן מספרי לאונרדו. ערמת לאונרדו בגודל <math>L(k)</math> בנויה משורש ושתי תת-ערמות בגדלים <math>L(k-1)</math> ו-<math>L(k-2)</math> – וזו בדיוק הנסיגה <math>L(k)=L(k-1)+L(k-2)+1</math>. כל מספר טבעי אפשר לכתוב כסכום של מספרי לאונרדו בעלי אינדקסים שונים (מותר להשתמש גם ב-<math>L(0)</math> וגם ב-<math>L(1)</math>, ששניהם 1; בדקנו בחישוב שהאלגוריתם החמדני מצליח לכל מספר עד <math>10^4</math>), ולכן כל מערך מתפרק לרצף כזה של ערמות. האלגוריתם רץ בזמן <math>O(n\log n)</math> במקרה הגרוע, וקרוב לזמן ליניארי כשהקלט כמעט ממוין.{{הערה|1=<span dir="ltr">E. W. Dijkstra, Smoothsort, an alternative for sorting in situ, Science of Computer Programming 1 (1982), 223–233.</span>|כיווון=שמאל}}
+
+== מחזוריות מודולו n ==
+לכל <math>n\ge2</math>, מספרי לאונרדו מודולו <math>n</math> הם סדרה מחזורית. הנימוק: הסדרה נקבעת על ידי זוג האיברים האחרונים, ויש רק <math>n^2</math> זוגות שאריות אפשריים, ולכן זוג כלשהו חוזר והסדרה נעשית מחזורית מנקודה מסוימת. כיוון שאפשר גם לחזור אחורה – <math>L(k-2)=L(k)-L(k-1)-1</math> – המחזוריות מתחילה כבר מהאיבר הראשון.{{הערה|1=בערך האנגלי מוצג רק הטיעון שזוג כלשהו חוזר, ממנו נובע רק שהסדרה מחזורית החל ממקום מסוים. כדי להסיק שהמחזור מתחיל ב-<math>(1,1)</math> צריך גם את ההפיכות של הנסיגה.}}
+
+המחזורים עבור <math>n\le8</math> (בדקנו בחישוב):
+{| class="wikitable"
+! מודולו !! מחזור !! אורך
+|-
+| 2 || 1 || 1
+|-
+| 3 || 1, 1, 0, 2, 0, 0, 1, 2 || 8
+|-
+| 4 || 1, 1, 3 || 3
+|-
+| 5 || 1, 1, 3, 0, 4, 0, 0, 1, 2, 4, 2, 2, 0, 3, 4, 3, 3, 2, 1, 4 || 20
+|-
+| 6 || 1, 1, 3, 5, 3, 3, 1, 5 || 8
+|-
+| 7 || 1, 1, 3, 5, 2, 1, 4, 6, 4, 4, 2, 0, 3, 4, 1, 6 || 16
+|-
+| 8 || 1, 1, 3, 5, 1, 7 || 6
+|}
+האיבר האחרון במחזור הוא תמיד <math>n-1</math>: אם <math>a,1,1</math> הם שלושה איברים עוקבים, אז <math>1\equiv a+1+1\pmod n</math>, כלומר <math>a\equiv-1</math>.
+
+== פולינומי לאונרדו ==
+פולינומי לאונרדו <math>L_n(x)</math> מוגדרים על ידי{{הערה|1=<span dir="ltr">K. Prasad, M. Kumari, The Leonardo polynomials and their algebraic properties, Proc. Indian Natl. Sci. Acad. (2024).</span>|כיווון=שמאל}}
+:<math>L_{n+2}(x)=xL_{n+1}(x)+L_n(x)+x,\qquad L_0(x)=1,\quad L_1(x)=2x-1.</math>
+באופן שקול, בצורה הומוגנית:
+:<math>L_{n+3}(x)=(x+1)L_{n+2}(x)-(x-1)L_{n+1}(x)-L_n(x),</math>
+עם <math>L_0(x)=1</math>, <math>L_1(x)=2x-1</math>, <math>L_2(x)=2x^2+1</math>. הפולינומים הראשונים (בדקנו בחישוב):
+:<math>L_3(x)=2x^3+4x-1</math>
+:<math>L_4(x)=2x^4+6x^2+1</math>
+:<math>L_5(x)=2x^5+8x^3+6x-1</math>
+:<math>L_6(x)=2x^6+10x^4+12x^2+1</math>
+:<math>L_7(x)=2x^7+12x^5+20x^3+8x-1</math>
+:<math>L_8(x)=2x^8+14x^6+30x^4+20x^2+1</math>
+הצבת <math>x=1</math> נותנת את מספרי לאונרדו, והצבת <math>x=k</math> נותנת את מה שמכונה מספרי <math>k</math>-לאונרדו.
+
+== קוד ==
+<div dir="ltr"><pre>
+import sympy as sp
+from sympy import isprime, fibonacci
+
+L = [1, 1]
+for n in range(2, 150):
+    L.append(L[-1] + L[-2] + 1)
+print("first terms:", L[:19])
+print("Leonardo primes:", [v for v in L if isprime(v)][:12])
+print("L(n) = 2F(n+1) - 1:", all(L[n] == 2 * fibonacci(n + 1) - 1 for n in range(150)))
+print("L(n) = 2L(n-1) - L(n-3):", all(L[n] == 2 * L[n-1] - L[n-3] for n in range(3, 150)))
+
+# every number is a sum of distinct Leonardo numbers (greedy)
+def leonardo_sum(m):
+    parts = []
+    for v in sorted(L, reverse=True):   # L(0) = L(1) = 1 may both be used
+        if v <= m:
+            parts.append(v)
+            m -= v
+    return parts if m == 0 else None
+print("greedy decomposition works up to 10^4:",
+      all(leonardo_sum(m) is not None for m in range(1, 10**4)))
+print("100 =", " + ".join(map(str, leonardo_sum(100))))
+
+def cycle(m):
+    a, b = 1 % m, 1 % m
+    seq = [a]
+    while True:
+        a, b = b, (a + b + 1) % m
+        if (a, b) == (1 % m, 1 % m):
+            return seq
+        seq.append(a)
+for m in range(2, 9):
+    c = cycle(m)
+    print("mod %d: length %2d, last term %d:" % (m, len(c), c[-1]), c)
+
+x = sp.symbols('x')
+P = [sp.Integer(1), 2 * x - 1]
+for n in range(2, 9):
+    P.append(sp.expand(x * P[-1] + P[-2] + x))
+print("homogeneous form:", all(
+    sp.expand(P[n] - ((x + 1) * P[n-1] - (x - 1) * P[n-2] - P[n-3])) == 0
+    for n in range(3, 9)))
+for n in range(3, 9):
+    print("L_%d(x) =" % n, P[n])
+print("at x = 1:", [p.subs(x, 1) for p in P])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first terms: [1, 1, 3, 5, 9, 15, 25, 41, 67, 109, 177, 287, 465, 753, 1219, 1973, 3193, 5167, 8361]
+Leonardo primes: [3, 5, 41, 67, 109, 1973, 5167, 2692537, 11405773, 126491971, 331160281, 535828591]
+L(n) = 2F(n+1) - 1: True
+L(n) = 2L(n-1) - L(n-3): True
+greedy decomposition works up to 10^4: True
+100 = 67 + 25 + 5 + 3
+mod 2: length  1, last term 1: [1]
+mod 3: length  8, last term 2: [1, 1, 0, 2, 0, 0, 1, 2]
+mod 4: length  3, last term 3: [1, 1, 3]
+mod 5: length 20, last term 4: [1, 1, 3, 0, 4, 0, 0, 1, 2, 4, 2, 2, 0, 3, 4, 3, 3, 2, 1, 4]
+mod 6: length  8, last term 5: [1, 1, 3, 5, 3, 3, 1, 5]
+mod 7: length 16, last term 6: [1, 1, 3, 5, 2, 1, 4, 6, 4, 4, 2, 0, 3, 4, 1, 6]
+mod 8: length  6, last term 7: [1, 1, 3, 5, 1, 7]
+homogeneous form: True
+L_3(x) = 2*x**3 + 4*x - 1
+L_4(x) = 2*x**4 + 6*x**2 + 1
+L_5(x) = 2*x**5 + 8*x**3 + 6*x - 1
+L_6(x) = 2*x**6 + 10*x**4 + 12*x**2 + 1
+L_7(x) = 2*x**7 + 12*x**5 + 20*x**3 + 8*x - 1
+L_8(x) = 2*x**8 + 14*x**6 + 30*x**4 + 20*x**2 + 1
+at x = 1: [1, 1, 3, 5, 9, 15, 25, 41, 67]
+</pre></div>
+
+== ראו גם ==
+* [[סדרת פיבונאצ'י]]
+* [[מספרי פרן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

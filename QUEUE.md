@@ -793,7 +793,7 @@ Additive number theory:
 - [ ] Strobogrammatic number
 - [ ] Sublime number
 - [ ] Super-Poulet number
-- [ ] Superfactorial
+- [x] Superfactorial
 - [ ] Supergolden ratio
 - [ ] Supersilver ratio
 - [ ] Tribonacci ratio

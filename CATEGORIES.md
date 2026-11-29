@@ -3,7 +3,7 @@
 ## קטגוריות
 
 * [משפטים בתורת המספרים](categories/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (115)
-* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (112)
+* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (115)
 * [תורת המספרים האנליטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA.md) (98)
 * [פונקציות זטא](categories/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%96%D7%98%D7%90.md) (82)
 * [מספרים ראשוניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) (69)
@@ -138,7 +138,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (750)
+## כל הערכים לפי סדר האלף-בית (753)
 
 
 ### א
@@ -251,6 +251,7 @@
 * [הטיה של צ'בישב](pages/%D7%94%D7%98%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%A6%27%D7%91%D7%99%D7%A9%D7%91.md) – Chebyshev's bias · בקורס: [שיעור 13](course/13-%D7%A7%D7%A8%D7%A7%D7%98%D7%A8%D7%99%D7%9D-%D7%95%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-L.md)
 * [הטרנסצנדנט של לרך](pages/%D7%94%D7%98%D7%A8%D7%A0%D7%A1%D7%A6%D7%A0%D7%93%D7%A0%D7%98%20%D7%A9%D7%9C%20%D7%9C%D7%A8%D7%9A.md) – Lerch transcendent · בקורס: [שיעור 11](course/11-%D7%98%D7%95%D7%A8%D7%99-%D7%93%D7%99%D7%A8%D7%99%D7%9B%D7%9C%D7%94-%D7%95%D7%96%D7%98%D7%90.md)
 * [היפוך טורי דיריכלה](pages/%D7%94%D7%99%D7%A4%D7%95%D7%9A%20%D7%98%D7%95%D7%A8%D7%99%20%D7%93%D7%99%D7%A8%D7%99%D7%9B%D7%9C%D7%94.md) – Dirichlet series inversion · בקורס: [שיעור 11](course/11-%D7%98%D7%95%D7%A8%D7%99-%D7%93%D7%99%D7%A8%D7%99%D7%9B%D7%9C%D7%94-%D7%95%D7%96%D7%98%D7%90.md)
+* [היפר-עצרת](pages/%D7%94%D7%99%D7%A4%D7%A8-%D7%A2%D7%A6%D7%A8%D7%AA.md)
 * [הכפולה המשותפת הגדולה ביותר](pages/%D7%94%D7%9B%D7%A4%D7%95%D7%9C%D7%94%20%D7%94%D7%9E%D7%A9%D7%95%D7%AA%D7%A4%D7%AA%20%D7%94%D7%92%D7%93%D7%95%D7%9C%D7%94%20%D7%91%D7%99%D7%95%D7%AA%D7%A8.md) – Greatest common multiple · בקורס: [שיעור 2](course/02-%D7%9E%D7%97%D7%9C%D7%A7-%D7%9E%D7%A9%D7%95%D7%AA%D7%A3-%D7%9E%D7%A7%D7%A1%D7%99%D7%9E%D7%9C%D7%99.md)
 * [הלמה היסודית של תורת הנפה](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%94%D7%99%D7%A1%D7%95%D7%93%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A0%D7%A4%D7%94.md) – Fundamental lemma of sieve theory · בקורס: [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
 * [הלמה של בהסקרה](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%91%D7%94%D7%A1%D7%A7%D7%A8%D7%94.md) – Bhaskara's lemma · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
@@ -548,6 +549,7 @@
 * [מספר שרפינסקי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%A8%D7%A4%D7%99%D7%A0%D7%A1%D7%A7%D7%99.md) – Sierpiński number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
+* [מספרי לאונרדו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%9C%D7%90%D7%95%D7%A0%D7%A8%D7%93%D7%95.md)
 * [מספרי פרן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A4%D7%A8%D7%9F.md) – Perrin number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספרים מאורסים](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%9E%D7%90%D7%95%D7%A8%D7%A1%D7%99%D7%9D.md) – Betrothed numbers · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מערכת לא מסוימת](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9C%D7%90%20%D7%9E%D7%A1%D7%95%D7%99%D7%9E%D7%AA.md) – Indeterminate system · בקורס: [שיעור 2](course/02-%D7%9E%D7%97%D7%9C%D7%A7-%D7%9E%D7%A9%D7%95%D7%AA%D7%A3-%D7%9E%D7%A7%D7%A1%D7%99%D7%9E%D7%9C%D7%99.md)
@@ -724,6 +726,7 @@
 * [סדרת רקמאן](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A8%D7%A7%D7%9E%D7%90%D7%9F.md) – Recamán's sequence · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [סדרת שרשרת](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA.md) – Chain sequence · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [סוגרי גאוס](pages/%D7%A1%D7%95%D7%92%D7%A8%D7%99%20%D7%92%D7%90%D7%95%D7%A1.md) – Gaussian brackets · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
+* [סופר-עצרת](pages/%D7%A1%D7%95%D7%A4%D7%A8-%D7%A2%D7%A6%D7%A8%D7%AA.md) – Superfactorial · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [סיבוב של עקום אליפטי](pages/%D7%A1%D7%99%D7%91%D7%95%D7%91%20%D7%A9%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99.md) – Twists of elliptic curves · בקורס: [שיעור 20](course/20-%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D-%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md)
 * [סימן פוכהמר q](pages/%D7%A1%D7%99%D7%9E%D7%9F%20%D7%A4%D7%95%D7%9B%D7%94%D7%9E%D7%A8%20q.md) – Q-Pochhammer symbol · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [סימן שארית חזקה](pages/%D7%A1%D7%99%D7%9E%D7%9F%20%D7%A9%D7%90%D7%A8%D7%99%D7%AA%20%D7%97%D7%96%D7%A7%D7%94.md) – Power residue symbol · בקורס: [שיעור 19](course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md)

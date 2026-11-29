@@ -1,0 +1,98 @@
+ב[[מתמטיקה]], ובפרט ב[[תורת המספרים]], ה'''סופר-עצרת''' (באנגלית: '''superfactorial''') של מספר שלם חיובי <math>n</math> היא המכפלה של <math>n</math> ה[[עצרת|עצרות]] הראשונות. הסופר-עצרות הן מקרה פרטי של מספרי ז'ורדן–פויה, שהם מכפלות של אוספים כלשהם של עצרות.
+
+== הגדרה ==
+הסופר-עצרת ה-<math>n</math>, <math>\mathit{sf}(n)</math>, מוגדרת כך:{{הערה|name=oeis|1=<span dir="ltr">OEIS A000178, Superfactorials: product of first n factorials.</span>|כיווון=שמאל}}
+:<math>\mathit{sf}(n)=1!\cdot2!\cdots n!=\prod_{i=1}^ni!=n!\cdot\mathit{sf}(n-1).</math>
+כיוון שהגורם <math>i</math> מופיע בעצרות <math>i!,(i+1)!,\dots,n!</math>, כלומר <math>n+1-i</math> פעמים, מתקיים גם
+:<math>\mathit{sf}(n)=1^n\cdot2^{n-1}\cdots n^1=\prod_{i=1}^ni^{\,n+1-i}=\frac{(n!)^{n+1}}{\prod_{i=1}^ni^{\,i}}=\frac{(n!)^{n+1}}{H(n)},</math>
+כאשר <math>H</math> היא ה[[היפר-עצרת]].
+
+לפי המוסכמה על [[מכפלה ריקה]], <math>\mathit{sf}(0)=1</math>. הסדרה, החל מ-<math>\mathit{sf}(0)</math>, היא
+:1, 1, 2, 12, 288, 34560, 24883200, 125411328000, 5056584744960000, …
+(סדרה A000178 ב-OEIS; בדקנו בחישוב). למשל, <math>\mathit{sf}(4)=1\cdot2\cdot6\cdot24=288</math>, וגם <math>1^4\cdot2^3\cdot3^2\cdot4^1=288</math>.
+
+== תכונות ==
+=== אינטרפולציה ===
+כמו שאפשר לבצע [[אינטרפולציה]] רציפה של העצרת על ידי [[פונקציית גמא]], אפשר לבצע אינטרפולציה רציפה של הסופר-עצרת על ידי פונקציית G של בארנס:{{הערה|1=<span dir="ltr">E. W. Barnes, The theory of the G-function, Quarterly Journal of Pure and Applied Mathematics 31 (1900), 264–314.</span>|כיווון=שמאל}}
+:<math>\mathit{sf}(n)=G(n+2)\qquad(n\ge0).</math>
+זה נובע מהמשוואה הפונקציונלית <math>G(z+1)=\Gamma(z)\,G(z)</math> ומ-<math>G(1)=1</math>, בדומה ל-<math>\Gamma(z+1)=z\,\Gamma(z)</math>.
+
+=== מקבילה למשפט וילסון ===
+לפי מקבילה של [[משפט וילסון]], לכל [[מספר ראשוני]] אי-זוגי <math>p</math>:{{הערה|1=<span dir="ltr">C. Aebi, G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, American Mathematical Monthly 122 (2015), 433–443.</span>|כיווון=שמאל}}
+:<math>\mathit{sf}(p-1)\equiv(p-1)!!\pmod p,</math>
+כאשר <math>!!</math> מסמן [[עצרת כפולה]]. למשל, עבור <math>p=5</math>: <math>\mathit{sf}(4)=288\equiv3\pmod5</math>, וגם <math>4!!=8\equiv3\pmod5</math>.
+
+=== ריבוע בהשמטת עצרת אחת ===
+לכל שלם <math>k\ge0</math>, המספר <math>\mathit{sf}(4k)/(2k)!</math> הוא [[מספר ריבועי|ריבוע]]. במילים אחרות, אם משמיטים מהמכפלה <math>1!\cdot2!\cdots(4k)!</math> את העצרת האמצעית <math>(2k)!</math>, מתקבל ריבוע.{{הערה|1=<span dir="ltr">D. White, M. Anderson, Using a superfactorial problem to provide extended problem-solving experiences, PRIMUS 31 (2020), 1038–1051.</span>|כיווון=שמאל}} ההוכחה: מקבצים את העצרות בזוגות <math>(2j-1)!\cdot(2j)!=\big((2j-1)!\big)^2\cdot2j</math>, ולכן
+:<math>\mathit{sf}(4k)=\prod_{j=1}^{2k}\big((2j-1)!\big)^2\cdot\prod_{j=1}^{2k}2j=\left(\prod_{j=1}^{2k}(2j-1)!\right)^2\cdot2^{2k}\,(2k)!,</math>
+ומכאן
+:<math>\frac{\mathit{sf}(4k)}{(2k)!}=\left(2^k\prod_{j=1}^{2k}(2j-1)!\right)^2.</math>
+למשל, עבור <math>k=1</math>: <math>288/2=144=12^2</math>.
+
+=== מכפלת הפרשים ===
+אם נתונים <math>n+1</math> מספרים שלמים כלשהם, מכפלת ההפרשים הזוגיים שלהם
+:<math>\prod_{0\le i\lt j\le n}(x_j-x_i)</math>
+מתחלקת תמיד ב-<math>\mathit{sf}(n)</math>, ושווה לה כאשר המספרים עוקבים.{{הערה|name=oeis}} הסיבה: המכפלה היא [[מטריצת ונדרמונד|דטרמיננטת ונדרמונד]] <math>\det(x_i^{\,j})</math>, ואפשר להחליף בה את העמודות <math>x^j</math> בעמודות <math>\binom{x}{j}\cdot j!</math> (פעולות עמודה שאינן משנות את הדטרמיננטה). לכן היא שווה ל-<math>\prod_{j=0}^nj!\cdot\det\binom{x_i}{j}</math>, והדטרמיננטה האחרונה היא שלם. עבור <math>x_i=i</math>, המכפלה היא <math>\prod_{j=1}^n j!</math> בדיוק, כי כל <math>j</math> תורם <math>\prod_{i\lt j}(j-i)=j!</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import factorial, isqrt, prod
+from itertools import combinations
+import random
+import mpmath as mp
+from sympy import primerange, factorial2
+
+sf = [1]
+for n in range(1, 60):
+    sf.append(sf[-1] * factorial(n))
+print("sf(0..8):", sf[:9])
+
+H = [1]
+for n in range(1, 60):
+    H.append(H[-1] * n ** n)
+print("sf(n) = prod i^(n+1-i) = (n!)^(n+1) / H(n):", all(
+    sf[n] == prod(i ** (n + 1 - i) for i in range(1, n + 1))
+    == factorial(n) ** (n + 1) // H[n] for n in range(60)))
+
+print("Barnes G(n+2):", [int(mp.nint(mp.barnesg(n + 2))) for n in range(9)])
+
+print("sf(p-1) = (p-1)!! mod p for odd p < 60:",
+      all(sf[p - 1] % p == factorial2(p - 1) % p for p in primerange(3, 60)))
+
+def square_root_formula(k):
+    return 2 ** k * prod(factorial(2 * j - 1) for j in range(1, 2 * k + 1))
+print("sf(4k)/(2k)! = (2^k prod (2j-1)!)^2:",
+      all(sf[4 * k] == factorial(2 * k) * square_root_formula(k) ** 2
+          for k in range(15)))
+print("e.g. k = 1:", sf[4] // 2, "=", square_root_formula(1), "^2")
+
+random.seed(1)
+ok = True
+for n in range(1, 8):
+    if prod(j - i for i, j in combinations(range(n + 1), 2)) != sf[n]:
+        ok = False
+    for _ in range(500):
+        xs = random.sample(range(-100, 100), n + 1)
+        if prod(xs[j] - xs[i] for i, j in combinations(range(n + 1), 2)) % sf[n]:
+            ok = False
+print("product of differences divisible by sf(n), equal for 0..n:", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+sf(0..8): [1, 1, 2, 12, 288, 34560, 24883200, 125411328000, 5056584744960000]
+sf(n) = prod i^(n+1-i) = (n!)^(n+1) / H(n): True
+Barnes G(n+2): [1, 1, 2, 12, 288, 34560, 24883200, 125411328000, 5056584744960000]
+sf(p-1) = (p-1)!! mod p for odd p < 60: True
+sf(4k)/(2k)! = (2^k prod (2j-1)!)^2: True
+e.g. k = 1: 144 = 12 ^2
+product of differences divisible by sf(n), equal for 0..n: True
+</pre></div>
+
+== ראו גם ==
+* [[עצרת]]
+* [[היפר-עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

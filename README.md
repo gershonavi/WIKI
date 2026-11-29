@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (750)
+## ערכים (753)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -343,6 +343,7 @@
 ### [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md)
 
 * [בסיס ספירה לא שלם](pages/%D7%91%D7%A1%D7%99%D7%A1%20%D7%A1%D7%A4%D7%99%D7%A8%D7%94%20%D7%9C%D7%90%20%D7%A9%D7%9C%D7%9D.md) – Non-integer base of numeration
+* [היפר-עצרת](pages/%D7%94%D7%99%D7%A4%D7%A8-%D7%A2%D7%A6%D7%A8%D7%AA.md)
 * [הסדרה של אלקווין](pages/%D7%94%D7%A1%D7%93%D7%A8%D7%94%20%D7%A9%D7%9C%20%D7%90%D7%9C%D7%A7%D7%95%D7%95%D7%99%D7%9F.md) – Alcuin's sequence
 * [התהליך של קפרקר](pages/%D7%94%D7%AA%D7%94%D7%9C%D7%99%D7%9A%20%D7%A9%D7%9C%20%D7%A7%D7%A4%D7%A8%D7%A7%D7%A8.md) – Kaprekar's routine
 * [התמרת בוסטרופדון](pages/%D7%94%D7%AA%D7%9E%D7%A8%D7%AA%20%D7%91%D7%95%D7%A1%D7%98%D7%A8%D7%95%D7%A4%D7%93%D7%95%D7%9F.md) – Boustrophedon transform
@@ -400,6 +401,7 @@
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number
 * [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal number
+* [מספרי לאונרדו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%9C%D7%90%D7%95%D7%A0%D7%A8%D7%93%D7%95.md)
 * [מספרי פרן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%A4%D7%A8%D7%9F.md) – Perrin number
 * [משולש מספרי החלוקה](pages/%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%94%D7%97%D7%9C%D7%95%D7%A7%D7%94.md) – Triangle of partition numbers
 * [סדרה חסרת ראשוניים](pages/%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A1%D7%A8%D7%AA%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) – Primefree sequence
@@ -420,6 +422,7 @@
 * [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md) – Random Fibonacci sequence
 * [סדרת קולקוסקי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%95%D7%9C%D7%A7%D7%95%D7%A1%D7%A7%D7%99.md) – Kolakoski sequence
 * [סדרת רקמאן](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A8%D7%A7%D7%9E%D7%90%D7%9F.md) – Recamán's sequence
+* [סופר-עצרת](pages/%D7%A1%D7%95%D7%A4%D7%A8-%D7%A2%D7%A6%D7%A8%D7%AA.md) – Superfactorial
 * [עץ קלקין–וילף](pages/%D7%A2%D7%A5%20%D7%A7%D7%9C%D7%A7%D7%99%D7%9F%E2%80%93%D7%95%D7%99%D7%9C%D7%A3.md) – Calkin–Wilf tree
 * [עצרת מתחלפת](pages/%D7%A2%D7%A6%D7%A8%D7%AA%20%D7%9E%D7%AA%D7%97%D7%9C%D7%A4%D7%AA.md) – Alternating factorial
 * [עקשנות של מספר](pages/%D7%A2%D7%A7%D7%A9%D7%A0%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8.md) – Persistence of a number
