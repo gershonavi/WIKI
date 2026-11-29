@@ -1,0 +1,94 @@
+במתמטיקת פנאי, '''מספר באן''' (באנגלית: '''ban number''') הוא מספר שהשם שלו, כשהוא נכתב במילים באנגלית, אינו מכיל אות מסוימת – האות "אסורה" (banned). לפי האות האסורה מקבלים "מספרי a-באן", "מספרי e-באן" וכן הלאה.{{הערה|name=wp|1=<span dir="ltr">Ban number, English Wikipedia.</span>|כיווון=שמאל}}
+
+מספרי באן אינם מוגדרים באופן מדויק לגמרי, כי שמות של מספרים גדולים מאוד (כמו גוגול וגוגולפלקס) אינם מצייתים לכללים הרגילים, ויש הבדלים בין אנגלית אמריקאית לבריטית: למשל 101 הוא "one hundred one" באנגלית אמריקאית אבל "one hundred and one" בבריטית; ו-<math>2\cdot10^{21}</math> הוא "two sextillion" בסולם הקצר אבל "two thousand trillion" בסולם הארוך. להלן משתמשים באנגלית אמריקאית בסולם הקצר, בלי המילה "and".
+
+== סדרות ידועות ==
+(בדקנו בחישוב את כל הרשימות, בעזרת תוכנה שכותבת את שמות המספרים.)
+* '''מספרי a-באן''' אינם מכילים את האות A: המספרים 1 עד 999, אחר כך 1,000,000 עד 1,000,999, אחר כך 2,000,000 עד 2,000,999, וכן הלאה – כי "thousand" מכיל a, אבל "million" לא.
+* '''מספרי d-באן''' אינם מכילים את האות D: 1 עד 99, אחר כך 1,000,000 עד 1,000,099, 2,000,000 עד 2,000,099, וכן הלאה – כי "hundred" ו-"thousand" מכילים d.
+* '''מספרי e-באן''' אינם מכילים את האות E (סדרה A006933 ב-OEIS): 2, 4, 6, 30, 32, 34, 36, 40, 42, 44, 46, 50, 52, …, 6000, …, 6066, … את הסדרה טבע [[ניל סלואן]] ב-1990.{{הערה|1=<span dir="ltr">OEIS A006933, Eban numbers.</span>|כיווון=שמאל}} כל המספרים בה זוגיים, כי לפי "משפט" של סלואן, בשם האנגלי של כל מספר אי-זוגי יש e (כל ספרת אחדות אי-זוגית – one, three, five, seven, nine – מכילה e). למשל, 2052 = "two thousand fifty-two" הוא מספר e-באן.
+* '''מספרי i-באן''' אינם מכילים את האות I: 1, 2, 3, 4, 7, 10, 11, 12, 14, 17, 20, 21, 22, 23, 24, 27, 40, … כיוון שכל המילים "-illion" מכילות i, יש רק מספר סופי של מספרי i-באן: 30,275 מספרים חיוביים (30,276 אם סופרים גם את 0), והגדול שבהם הוא 777,777.{{הערה|1=<span dir="ltr">OEIS A089589, Iban numbers.</span>|כיווון=שמאל}}
+* '''מספרי n-באן''' אינם מכילים את האות N: 0, 2, 3, 4, 5, 6, 8, 12, 30, 32, 33, 34, 35, 36, 38, 40, 42, …, 88 – ורק הם, כי "hundred" מכיל n (סדרה A008537 ב-OEIS).
+* '''מספרי o-באן''' אינם מכילים את האות O: 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 23, 25, 26, … כיוון ש-"thousand" וכל המילים "-illion" מכילים o, יש בדיוק 454 מספרי o-באן, והגדול שבהם הוא 999.{{הערה|1=<span dir="ltr">E. W. Weisstein, Oban Number, MathWorld.</span>|כיווון=שמאל}}
+* '''מספרי s-באן''' אינם מכילים את האות S: 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24, …
+* '''מספרי t-באן''' אינם מכילים את האות T: 1, 4, 5, 6, 7, 9, 11, 100, 101, 104, 105, 106, 107, 109, 111, 400, 401, 404, 405, 406, …
+* '''מספרי u-באן''' אינם מכילים את האות U: 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, … הסדרה נבדלת לראשונה מסדרת המספרים שאין בהם הספרה 4 במספר 40 ("forty", ללא u).{{הערה|1=<span dir="ltr">E. W. Weisstein, Uban Number, MathWorld.</span>|כיווון=שמאל}}
+
+== תכונות של מספרי e-באן ==
+לפי הרננדס ואחרים:{{הערה|1=<span dir="ltr">E. W. Weisstein, Eban Number, MathWorld (citing Hernandez et al., 2002–2003).</span>|כיווון=שמאל}}
+* יש פערים גדולים כרצוננו בין מספרי e-באן עוקבים (למשל, בין 66 ל-2000 אין אף מספר e-באן, כי "hundred" מכיל e, ובין 6066 ל-30000 אין אף אחד, כי seven, eight, nine, ten, eleven… כולם מכילים e).
+* אם מספר מהצורה <math>2\cdot10^k</math> הוא מספר e-באן, אז גם <math>2\cdot10^k+2</math>.
+
+== גרסאות בשפות אחרות ==
+ב-OEIS יש גם גרסה צרפתית (A014254) וגרסה עברית (A287876) למספרי e-באן. מבחינה ספרותית, הרעיון קרוב לליפוגרמות – טקסטים שנמנעים מאות מסוימת, כמו הרומן "La disparition" של ז'ורז' פרק, שנכתב כולו בלי האות e.
+
+== קוד ==
+<div dir="ltr"><pre>
+ONES = ("zero one two three four five six seven eight nine ten eleven twelve "
+        "thirteen fourteen fifteen sixteen seventeen eighteen nineteen").split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+SCALES = [(10 ** 12, "trillion"), (10 ** 9, "billion"), (10 ** 6, "million"), (10 ** 3, "thousand")]
+
+def below_thousand(n):
+    words = []
+    if n >= 100:
+        words.append(ONES[n // 100] + " hundred")
+        n %= 100
+    if n >= 20:
+        words.append(TENS[n // 10] + ("-" + ONES[n % 10] if n % 10 else ""))
+    elif n > 0:
+        words.append(ONES[n])
+    return " ".join(words)
+
+def name(n):          # American English, short scale, no "and"
+    if n == 0:
+        return "zero"
+    words = []
+    for value, scale in SCALES:
+        if n >= value:
+            words.append(below_thousand(n // value) + " " + scale)
+            n %= value
+    if n:
+        words.append(below_thousand(n))
+    return " ".join(words)
+
+def ban(letter, start, stop):
+    return [n for n in range(start, stop) if letter not in name(n)]
+
+print(name(2052), "|", name(777777))
+eban = ban("e", 1, 100000)
+print("eban:", eban[:13], "... all even:", all(n % 2 == 0 for n in eban))
+oban = ban("o", 1, 10 ** 6)
+print("oban: count", len(oban), " largest", oban[-1])
+iban = ban("i", 1, 10 ** 7)
+print("iban: count", len(iban), " largest", iban[-1], " first", iban[:17])
+print("nban:", ban("n", 0, 1000))
+print("tban:", ban("t", 1, 410)[:20])
+print("uban:", ban("u", 1, 30))
+print("sban:", ban("s", 1, 25))
+aban = ban("a", 1, 3 * 10 ** 6)
+dban = ban("d", 1, 3 * 10 ** 6)
+print("aban around 999:", aban[997:1001], " dban around 99:", dban[97:101])
+print("2*10^k and 2*10^k + 2:", [("e" not in name(2 * 10 ** k), "e" not in name(2 * 10 ** k + 2)) for k in range(7)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+two thousand fifty-two | seven hundred seventy-seven thousand seven hundred seventy-seven
+eban: [2, 4, 6, 30, 32, 34, 36, 40, 42, 44, 46, 50, 52] ... all even: True
+oban: count 454  largest 999
+iban: count 30275  largest 777777  first [1, 2, 3, 4, 7, 10, 11, 12, 14, 17, 20, 21, 22, 23, 24, 27, 40]
+nban: [0, 2, 3, 4, 5, 6, 8, 12, 30, 32, 33, 34, 35, 36, 38, 40, 42, 43, 44, 45, 46, 48, 50, 52, 53, 54, 55, 56, 58, 60, 62, 63, 64, 65, 66, 68, 80, 82, 83, 84, 85, 86, 88]
+tban: [1, 4, 5, 6, 7, 9, 11, 100, 101, 104, 105, 106, 107, 109, 111, 400, 401, 404, 405, 406]
+uban: [1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25, 26, 27, 28, 29]
+sban: [1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23, 24]
+aban around 999: [998, 999, 1000000, 1000001]  dban around 99: [98, 99, 1000000, 1000001]
+2*10^k and 2*10^k + 2: [(True, True), (False, False), (False, False), (True, True), (False, False), (False, False), (True, True)]
+</pre></div>
+
+== ראו גם ==
+* [[ניל סלואן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

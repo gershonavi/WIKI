@@ -737,7 +737,7 @@ Additive number theory:
 - [x] Alternating factorial
 - [ ] Arithmetico-geometric sequence
 - [ ] Automatic sequence
-- [ ] Ban number
+- [x] Ban number
 - [x] Behrend sequence
 - [x] Boustrophedon transform
 - [x] Calkin–Wilf tree
