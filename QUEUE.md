@@ -741,7 +741,7 @@ Additive number theory:
 - [ ] Behrend sequence
 - [x] Boustrophedon transform
 - [x] Calkin–Wilf tree
-- [ ] Centered hexagonal number
+- [x] Centered hexagonal number
 - [ ] Complete sequence
 - [ ] Constant-recursive sequence
 - [ ] Coordination sequence
