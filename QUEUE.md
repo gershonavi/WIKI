@@ -789,7 +789,7 @@ Additive number theory:
 - [ ] Rauzy fractal
 - [x] Recamán's sequence
 - [ ] Spt function
-- [ ] Størmer number
+- [x] Størmer number
 - [x] Strobogrammatic number
 - [x] Sublime number
 - [x] Super-Poulet number

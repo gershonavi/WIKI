@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (771)
+## ערכים (773)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -410,6 +410,8 @@
 * [מספר קנינגהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham number
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number
 * [מספר שאינו יתר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%90%D7%99%D7%A0%D7%95%20%D7%99%D7%AA%D7%A8.md) – Nonhypotenuse number
+* [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md)
+* [מספר שטרמר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%98%D7%A8%D7%9E%D7%A8.md) – Størmer number
 * [מספר ת'אבת](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%AA%27%D7%90%D7%91%D7%AA.md) – Thabit number
 * [מספרי יעקובסטל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%A1%D7%98%D7%9C.md) – Jacobsthal number
 * [מספרי לאונרדו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%20%D7%9C%D7%90%D7%95%D7%A0%D7%A8%D7%93%D7%95.md) – Leonardo number

@@ -1,0 +1,80 @@
+ב[[מתמטיקה]], '''מספר שטרמר''' (באנגלית: '''Størmer number'''), או '''מספר שהקוטנגנס ההפוך שלו אי-פריק''', הוא מספר שלם חיובי <math>n</math> שעבורו [[גורם ראשוני|הגורם הראשוני]] הגדול ביותר של <math>n^2+1</math> גדול מ-<math>2n</math> או שווה לו. המספרים נקראים על שם קרל שטרמר.
+
+מספרי שטרמר הקטנים מ-100 הם:
+:1, 2, 4, 5, 6, 9, 10, 11, 12, 14, 15, 16, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 33, 34, 35, 36, 37, 39, 40, 42, 44, 45, 48, 49, 51, 52, 53, 54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 71, 74, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 92, 94, 95, 96, 97, …
+(סדרה A005528 ב-OEIS). הסדרה המשלימה – המספרים עד 100 שאינם מספרי שטרמר – היא רק
+:3, 7, 8, 13, 17, 18, 21, 30, 31, 32, 38, 41, 43, 46, 47, 50, 55, 57, 68, 70, 72, 73, 75, 76, 83, 91, 93, 98, 99, 100
+(בדקנו בחישוב את שתי הרשימות). למשל, 5 הוא מספר שטרמר, כי <math>5^2+1=26=2\cdot13</math> ו-<math>13\ge10</math>; אבל 3 אינו מספר שטרמר, כי <math>3^2+1=10=2\cdot5</math> ו-<math>5\lt6</math>.
+
+== צפיפות ==
+ג'ון טוד הוכיח שהסדרה אינה סופית ואינה קו-סופית (כלומר, גם המשלימה שלה אינסופית).{{הערה|name=todd|1=<span dir="ltr">J. Todd, A problem on arc tangent relations, American Mathematical Monthly 56 (1949), 517–528.</span>|כיווון=שמאל}}
+
+ה[[צפיפות טבעית|צפיפות הטבעית]] של מספרי שטרמר אינה ידועה. ידוע שהיא בין 0.5324 ל-0.905, ומשערים שהיא [[לוגריתם טבעי|<math>\ln2</math>]], בערך 0.693, אך הדבר לא הוכח.{{הערה|1=<span dir="ltr">G. Everest, G. Harman, On primitive divisors of n<sup>2</sup> + b, in: Number Theory and Polynomials, LMS Lecture Note Series 352, Cambridge University Press, 2008, 142–154 (theorem 1.4, conjecture 1.5).</span>|כיווון=שמאל}} בחישוב, שיעור מספרי שטרמר הוא 0.72 עד 1000, 0.710 עד <math>10^4</math>, 0.708 עד <math>10^5</math> ו-0.7045 עד <math>10^6</math> – ירידה איטית, שתואמת את ההשערה (בדקנו בחישוב). כיוון שלמספרי שטרמר יש צפיפות חיובית, הם יוצרים "קבוצה גדולה" במובן הקומבינטורי (סכום ההופכיים שלהם מתבדר).
+
+== שימושים ==
+מספרי שטרמר מופיעים בבעיה של הצגת "מספרי גרגורי" – [[פונקציות טריגונומטריות הפוכות|ארקטנגנסים]] של מספרים רציונליים, <math>G_{a/b}=\arctan(b/a)</math> – כסכומים של מספרי גרגורי של שלמים, כלומר ארקטנגנסים של [[שבר יסודי|שברים יסודיים]]. מפרקים את <math>G_{a/b}</math> על ידי הכפלה חוזרת של ה[[חוג השלמים של גאוס|שלם הגאוסי]] <math>a+bi</math> במספרים מהצורה <math>n\pm i</math>, כדי לבטל גורמים ראשוניים <math>p</math> מהחלק המדומה; כאן <math>n</math> נבחר להיות מספר שטרמר שעבורו <math>p\mid n^2+1</math>.{{הערה|1=<span dir="ltr">J. H. Conway, R. K. Guy, The Book of Numbers, Copernicus, 1996, p. 245.</span>|כיווון=שמאל}}
+
+הסיבה לשם "אי-פריק": אם <math>n</math> '''אינו''' מספר שטרמר, אפשר לכתוב את <math>\arctan(1/n)</math> כצירוף ליניארי בעל מקדמים שלמים של <math>\arctan(1/m)</math> עבור <math>m\lt n</math>. הדוגמה המפורסמת היא נוסחת מאצ'ין:
+:<math>\frac\pi4=4\arctan\frac15-\arctan\frac1{239}.</math>
+כאן <math>239^2+1=57122=2\cdot13^4</math>, והגורם הראשוני הגדול ביותר, 13, קטן בהרבה מ-<math>2\cdot239</math>; לכן 239 אינו מספר שטרמר, ו-<math>\arctan(1/239)</math> "מתפרק" לצירוף של <math>\arctan1</math> ו-<math>\arctan(1/5)</math>. לעומת זאת, <math>5^2+1=2\cdot13</math>, ו-5 הוא מספר שטרמר. בשפת השלמים הגאוסיים, הנוסחה היא הזהות <math>(5+i)^4(239-i)=114244\,(1+i)</math> (בדקנו בחישוב): הארגומנט של אגף שמאל הוא <math>4\arctan\frac15-\arctan\frac1{239}</math>, ושל אגף ימין הוא <math>\frac\pi4</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import math
+from sympy import factorint, primerange, sqrt_mod
+
+def is_stormer(n):
+    return max(factorint(n * n + 1)) >= 2 * n
+
+print("Stormer numbers below 100:", [n for n in range(1, 100) if is_stormer(n)])
+print("non-Stormer up to 100:", [n for n in range(1, 101) if not is_stormer(n)])
+print("239^2 + 1 =", factorint(239 ** 2 + 1), "  5^2 + 1 =", factorint(26))
+print("Machin: %.2e" % (4 * math.atan(1 / 5) - math.atan(1 / 239) - math.pi / 4))
+print("(5+i)^4 (239-i) =", (5 + 1j) ** 4 * (239 - 1j))
+
+# density: largest prime factor of n^2+1 for all n <= N, by sieving the roots of x^2 = -1 mod p
+N = 10 ** 6
+rest = [n * n + 1 for n in range(N + 1)]
+largest = [1] * (N + 1)
+for n in range(1, N + 1, 2):
+    while rest[n] % 2 == 0:
+        rest[n] //= 2
+    largest[n] = 2
+for p in primerange(5, 2 * N + 2):
+    if p % 4 != 1:
+        continue
+    r = sqrt_mod(-1, p)
+    for root in {r, p - r}:
+        for n in range(root, N + 1, p):
+            while rest[n] % p == 0:
+                rest[n] //= p
+            largest[n] = p
+for n in range(1, N + 1):
+    if rest[n] > 1:                  # one remaining prime factor > 2N+1
+        largest[n] = rest[n]
+count = 0
+for n in range(1, N + 1):
+    count += largest[n] >= 2 * n
+    if n in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6):
+        print("density up to %7d: %.4f" % (n, count / n))
+print("ln 2 = %.4f" % math.log(2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Stormer numbers below 100: [1, 2, 4, 5, 6, 9, 10, 11, 12, 14, 15, 16, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 33, 34, 35, 36, 37, 39, 40, 42, 44, 45, 48, 49, 51, 52, 53, 54, 56, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 69, 71, 74, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 92, 94, 95, 96, 97]
+non-Stormer up to 100: [3, 7, 8, 13, 17, 18, 21, 30, 31, 32, 38, 41, 43, 46, 47, 50, 55, 57, 68, 70, 72, 73, 75, 76, 83, 91, 93, 98, 99, 100]
+239^2 + 1 = {2: 1, 13: 4}   5^2 + 1 = {2: 1, 13: 1}
+Machin: 1.11e-16
+(5+i)^4 (239-i) = (114244+114244j)
+density up to    1000: 0.7200
+density up to   10000: 0.7102
+density up to  100000: 0.7078
+density up to 1000000: 0.7045
+ln 2 = 0.6931
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]
