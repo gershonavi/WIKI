@@ -573,7 +573,7 @@
 
 * [הקבוע של ארדש–טננבאום–פורד](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%98%D7%A0%D7%A0%D7%91%D7%90%D7%95%D7%9D%E2%80%93%D7%A4%D7%95%D7%A8%D7%93.md) – Erdős–Tenenbaum–Ford constant
 * [הקבוע של חינצ'ין](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%97%D7%99%D7%A0%D7%A6%27%D7%99%D7%9F.md) – Khinchin's constant
-* [הקבוע של לוי](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%9C%D7%95%D7%99.md)
+* [הקבוע של לוי](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%9C%D7%95%D7%99.md) – Lévy's constant
 * [הקבוע של ניבן](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%A0%D7%99%D7%91%D7%9F.md) – Niven's constant
 * [הקבוע של פרואה–תואה–מורס](pages/%D7%94%D7%A7%D7%91%D7%95%D7%A2%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%95%D7%90%D7%94%E2%80%93%D7%AA%D7%95%D7%90%D7%94%E2%80%93%D7%9E%D7%95%D7%A8%D7%A1.md) – Prouhet–Thue–Morse constant
 * [מספר סטונהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%95%D7%A0%D7%94%D7%9D.md) – Stoneham number
