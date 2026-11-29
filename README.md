@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (624)
+## ערכים (626)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -272,8 +272,10 @@
 * [משפט טאנל](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%98%D7%90%D7%A0%D7%9C.md) – Tunnell's theorem
 * [משפט טיידמן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%98%D7%99%D7%99%D7%93%D7%9E%D7%9F.md) – Tijdeman's theorem
 * [משפט יורקט-ריכרט](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%99%D7%95%D7%A8%D7%A7%D7%98-%D7%A8%D7%99%D7%9B%D7%A8%D7%98.md) – Jurkat–Richert theorem
+* [משפט לאמה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9C%D7%90%D7%9E%D7%94.md) – Lamé's theorem
 * [משפט לוקאס](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1.md) – Lucas's theorem
 * [משפט ליניק](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9C%D7%99%D7%A0%D7%99%D7%A7.md) – Linnik's theorem
+* [משפט מידי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%99%D7%93%D7%99.md)
 * [משפט סקולם–מאהלר–לך](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%A7%D7%95%D7%9C%D7%9D%E2%80%93%D7%9E%D7%90%D7%94%D7%9C%D7%A8%E2%80%93%D7%9C%D7%9A.md) – Skolem–Mahler–Lech theorem
 * [משפט פויטר–פוליה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%99%D7%98%D7%A8%E2%80%93%D7%A4%D7%95%D7%9C%D7%99%D7%94.md) – Fueter–Pólya theorem
 * [משפט פון שטאודט–קלאוזן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%9F%20%D7%A9%D7%98%D7%90%D7%95%D7%93%D7%98%E2%80%93%D7%A7%D7%9C%D7%90%D7%95%D7%96%D7%9F.md) – Von Staudt–Clausen theorem

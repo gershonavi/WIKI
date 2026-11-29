@@ -584,7 +584,7 @@ Additive number theory:
 - [ ] Kronecker's congruence
 - [x] Kummer's theorem
 - [ ] Lambek–Moser theorem
-- [ ] Lamé's theorem
+- [x] Lamé's theorem
 - [ ] Langlands–Tunnell theorem
 - [ ] Local trace formula
 - [ ] Lochs's theorem

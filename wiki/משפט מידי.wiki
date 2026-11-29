@@ -1,0 +1,108 @@
+ב[[מתמטיקה]], '''משפט מידי''', שנקרא על שם המתמטיקאי הצרפתי א. מידי,{{הערה|שם=lea|1=<span dir="ltr">W. G. Leavitt, A Theorem on Repeating Decimals, American Mathematical Monthly 74 (1967), no. 6, pp. 669–673.</span>|כיווון=שמאל}} הוא טענה על ה[[ייצוג עשרוני|ייצוג העשרוני]] של [[שבר (מתמטיקה)|שברים]] <math>a/p</math>, כאשר <math>p</math> הוא [[מספר ראשוני|ראשוני]] ול-<math>a/p</math> יש [[שבר מחזורי|ייצוג עשרוני מחזורי]] עם מחזור באורך [[זוגיות (מתמטיקה)|זוגי]] (סדרה A028416 ב-OEIS). אם אורך המחזור של הייצוג העשרוני של <math>a/p</math> הוא <math>2n</math>, כלומר
+:<math>\frac{a}{p} = 0.\overline{a_1 a_2 a_3 \dots a_n a_{n+1} \dots a_{2n}},</math>
+אז הספרות בחצי השני של המחזור הן המשלים ל-9 של הספרות המתאימות בחציו הראשון. במילים אחרות,
+:<math>a_i + a_{i+n} = 9,</math>
+:<math>a_1 \dots a_n + a_{n+1} \dots a_{2n} = 10^n - 1.</math>
+
+'''דוגמאות.'''
+:<math>\frac{1}{7} = 0.\overline{142857}</math>, ו-<math>142 + 857 = 999</math>.
+:<math>\frac{1}{13} = 0.\overline{076923}</math>, ו-<math>076 + 923 = 999</math>.
+:<math>\frac{1}{17} = 0.\overline{0588235294117647}</math>, ו-<math>05882352 + 94117647 = 99999999</math>.
+
+== משפט מידי המורחב ==
+אם <math>k</math> הוא [[מחלק]] כלשהו של <math>h</math>, כאשר <math>h</math> הוא מספר הספרות במחזור של הייצוג העשרוני של <math>a/p</math> (ו-<math>p</math> ראשוני), אפשר להכליל את משפט מידי כך. '''משפט מידי המורחב'''{{הערה|1=<span dir="ltr">B. Abdul-Baki, Extended Midy's Theorem, 2005.</span>|כיווון=שמאל}} קובע שאם מחלקים את החלק החוזר של הייצוג העשרוני של <math>a/p</math> למספרים בני <math>k</math> ספרות, הסכום שלהם הוא כפולה של <math>10^k - 1</math>.
+
+'''דוגמה.''' ל-
+:<math>\frac{1}{19} = 0.\overline{052631578947368421}</math>
+יש מחזור באורך 18. אם מחלקים את החלק החוזר למספרים בני 6 ספרות ומחברים, מקבלים
+:<math>052631 + 578947 + 368421 = 999999.</math>
+באופן דומה, אם מחלקים אותו למספרים בני 3 ספרות ומחברים, מקבלים
+:<math>052 + 631 + 578 + 947 + 368 + 421 = 2997 = 3 \times 999.</math>
+
+== משפט מידי בבסיסים אחרים ==
+משפט מידי וההרחבה שלו אינם תלויים בתכונות מיוחדות של הייצוג העשרוני; הם נכונים באותה מידה בכל [[בסיס ספירה|בסיס]] <math>b</math>, אם מחליפים את <math>10^k - 1</math> ב-<math>b^k - 1</math> ומבצעים את החיבור בבסיס <math>b</math>. למשל, ב[[בסיס אוקטלי|בסיס 8]]:
+:<math>\frac{1}{19} = 0.\overline{032745}_8,\qquad 032_8 + 745_8 = 777_8,\qquad 03_8 + 27_8 + 45_8 = 77_8.</math>
+וב[[בסיס דואודצימלי|בסיס 12]] (כאשר <math>E</math> מסמן את הספרה 11):
+:<math>\frac{1}{19} = 0.\overline{076E45}_{12},\qquad 076_{12} + E45_{12} = EEE_{12},\qquad 07_{12} + 6E_{12} + 45_{12} = EE_{12}.</math>
+(את כל הדוגמאות בדקנו בחישוב.)
+
+== הוכחת משפט מידי ==
+אפשר לתת הוכחות קצרות למשפט מידי בעזרת [[תורת החבורות]]. אבל אפשר גם להוכיח אותו בעזרת [[אלגברה|אלגברה אלמנטרית]] ו[[חשבון מודולרי]]:
+
+יהי <math>p</math> ראשוני ויהי <math>a/p</math> שבר בין 0 ל-1. נניח שלייצוג של <math>a/p</math> בבסיס <math>b</math> יש מחזור באורך <math>\ell</math>, כך ש-
+:<math>\begin{align}
+& \frac{a}{p} = [0.\overline{a_1 a_2 \dots a_\ell}]_b \\
+\Rightarrow\ & \frac{a}{p}b^\ell = [a_1 a_2 \dots a_\ell.\overline{a_1 a_2 \dots a_\ell}]_b \\
+\Rightarrow\ & \frac{a}{p}b^\ell = N + [0.\overline{a_1 a_2 \dots a_\ell}]_b = N + \frac{a}{p} \\
+\Rightarrow\ & \frac{a}{p} = \frac{N}{b^\ell - 1},
+\end{align}</math>
+כאשר <math>N</math> הוא המספר השלם שהייצוג שלו בבסיס <math>b</math> הוא המחרוזת <math>a_1 a_2 \dots a_\ell</math>.
+
+שימו לב ש-<math>b^\ell - 1</math> הוא כפולה של <math>p</math>, כי <math>(b^\ell - 1)a/p</math> שלם (ו-<math>p \nmid a</math>). בנוסף, <math>b^n - 1</math> '''אינו''' כפולה של <math>p</math> לאף <math>n</math> שקטן מ-<math>\ell</math>, כי אחרת המחזור של <math>a/p</math> בבסיס <math>b</math> היה קצר מ-<math>\ell</math>. (כלומר, <math>\ell</math> הוא ה[[סדר כפלי|סדר הכפלי]] של <math>b</math> מודולו <math>p</math>.)
+
+נניח עכשיו ש-<math>\ell = hk</math>. אז <math>b^\ell - 1</math> הוא כפולה של <math>b^k - 1</math>. (כדי לראות זאת, נציב <math>x = b^k</math>; אז <math>b^\ell = x^h</math>, ו-<math>x - 1</math> הוא גורם של <math>x^h - 1</math>.) נכתוב <math>b^\ell - 1 = m(b^k - 1)</math>, כך ש-
+:<math>\frac{a}{p} = \frac{N}{m(b^k - 1)}.</math>
+אבל <math>b^\ell - 1</math> הוא כפולה של <math>p</math>; <math>b^k - 1</math> '''אינו''' כפולה של <math>p</math> (כי <math>k \lt \ell</math>); ו-<math>p</math> ראשוני; לכן <math>m</math> חייב להיות כפולה של <math>p</math>, ו-
+:<math>\frac{am}{p} = \frac{N}{b^k - 1}</math>
+הוא מספר שלם. במילים אחרות,
+:<math>N \equiv 0 \pmod{b^k - 1}.</math>
+
+עכשיו נחלק את המחרוזת <math>a_1 a_2 \dots a_\ell</math> ל-<math>h</math> חלקים שווים באורך <math>k</math>, ונסמן ב-<math>N_0, \dots, N_{h-1}</math> את המספרים השלמים שהם מייצגים בבסיס <math>b</math>:
+:<math>\begin{align}
+N_{h-1} &= [a_1 \dots a_k]_b \\
+N_{h-2} &= [a_{k+1} \dots a_{2k}]_b \\
+&\ \ \vdots \\
+N_0 &= [a_{\ell-k+1} \dots a_\ell]_b
+\end{align}</math>
+כדי להוכיח את משפט מידי המורחב בבסיס <math>b</math> צריך להראות שסכום <math>h</math> המספרים <math>N_i</math> הוא כפולה של <math>b^k - 1</math>.
+
+מכיוון ש-<math>b^k \equiv 1 \pmod{b^k - 1}</math>, גם כל חזקה של <math>b^k</math> חופפת ל-1 מודולו <math>b^k - 1</math>. לכן
+:<math>N = \sum_{i=0}^{h-1} N_i b^{ik} = \sum_{i=0}^{h-1} N_i (b^k)^i \equiv \sum_{i=0}^{h-1} N_i \pmod{b^k - 1},</math>
+ולכן
+:<math>\sum_{i=0}^{h-1} N_i \equiv 0 \pmod{b^k - 1},</math>
+וזה מוכיח את משפט מידי המורחב בבסיס <math>b</math>.
+
+כדי להוכיח את משפט מידי המקורי, ניקח את המקרה הפרטי <math>h = 2</math>. שימו לב ש-<math>N_0</math> ו-<math>N_1</math> מיוצגים שניהם על ידי מחרוזות של <math>k</math> ספרות בבסיס <math>b</math>, ולכן שניהם מקיימים
+:<math>0 \le N_i \le b^k - 1.</math>
+<math>N_0</math> ו-<math>N_1</math> אינם יכולים להיות שניהם 0 (אחרת <math>a/p = 0</math>), ואינם יכולים להיות שניהם <math>b^k - 1</math> (אחרת <math>a/p = 1</math>), ולכן
+:<math>0 \lt N_0 + N_1 \lt 2(b^k - 1),</math>
+ומכיוון ש-<math>N_0 + N_1</math> הוא כפולה של <math>b^k - 1</math>, נובע ש-
+:<math>N_0 + N_1 = b^k - 1.</math>
+
+== מסקנה ==
+ממה שלמעלה, <math>\frac{am}{p}</math> שלם, ולכן <math>m \equiv 0 \pmod p</math>. לכן, עבור <math>k = \ell/2</math>, <math>m = b^{\ell/2} + 1</math>, ו-
+:<math>b^{\ell/2} + 1 \equiv 0 \pmod p;</math>
+עבור <math>k = \ell/3</math> (אם זה שלם), <math>m = b^{2\ell/3} + b^{\ell/3} + 1</math>, ו-
+:<math>b^{2\ell/3} + b^{\ell/3} + 1 \equiv 0 \pmod p;</math>
+וכן הלאה. למשל, ל-<math>1/7</math> בבסיס 10 יש מחזור <math>\ell = 6</math>, ואכן <math>10^3 + 1 = 1001 = 7 \cdot 143</math> ו-<math>10^4 + 10^2 + 1 = 10101 = 7 \cdot 1443</math>.
+
+<div dir="ltr">
+<pre>
+def period_digits(a, p, b=10):
+    """Digits of the repetend of a/p in base b."""
+    r, seen, digits = a % p, {}, []
+    while r not in seen:
+        seen[r] = len(digits)
+        r *= b
+        digits.append(r // p)
+        r %= p
+    return digits[seen[r]:]
+
+d = period_digits(1, 19)
+s = "".join(map(str, d))
+print(s, int(s[:9]) + int(s[9:]))   # 052631578947368421 999999999
+</pre>
+</div>
+
+== מקורות ==
+<div dir="ltr">
+* H. Rademacher, O. Toeplitz, The Enjoyment of Mathematics, Princeton University Press, 1957, pp. 158–160.
+* E. Midy, De Quelques Propriétés des Nombres et des Fractions Décimales Périodiques, Nantes, 1836.
+* K. A. Ross, Repeating decimals: a period piece, Mathematics Magazine 83 (2010), no. 1, pp. 33–45.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:חשבון מודולרי]]

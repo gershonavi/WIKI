@@ -1,0 +1,77 @@
+'''משפט לאמה''' הוא התוצאה של הניתוח של [[גבריאל לאמה]] את הסיבוכיות של [[אלגוריתם אוקלידס]]. בעזרת [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]] הוא הוכיח ב-1844{{הערה|1=<span dir="ltr">G. Lamé, Note sur la limite du nombre des divisions dans la recherche du plus grand commun diviseur entre deux nombres entiers, Comptes rendus de l'Académie des Sciences 19 (1844), pp. 867–870.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">J. Shallit, Origins of the analysis of the Euclidean algorithm, Historia Mathematica 21 (1994), no. 4, pp. 401–419.</span>|כיווון=שמאל}} שכאשר מחפשים את [[מחלק משותף מקסימלי|המחלק המשותף המקסימלי]] של שני [[מספר שלם|מספרים שלמים]] <math>a</math> ו-<math>b</math>, האלגוריתם מסתיים אחרי <math>5k</math> צעדים לכל היותר, כאשר <math>k</math> הוא מספר הספרות (העשרוניות) של <math>b</math> (בהנחה ש-<math>a \ge b</math>). זה נחשב לאחד השימושים הראשונים של מספרי פיבונאצ'י, ולאחת הדוגמאות הראשונות לניתוח של זמן ריצה של אלגוריתם.
+
+== ניסוח ==
+מספר צעדי החילוק באלגוריתם אוקלידס עם הקלטים <math>u</math> ו-<math>v</math> הוא לכל היותר 5 כפול מספר הספרות העשרוניות של <math>\min(u, v)</math>.{{הערה|1=<span dir="ltr">בערך האנגלי הניסוח הוא "less than 5 times", כלומר קטן ממש. זה אינו נכון: עבור (u, v) = (13, 8), שבו ל-v ספרה אחת, יש בדיוק 5 צעדים (13 = 1·8 + 5, ‏8 = 1·5 + 3, ‏5 = 1·3 + 2, ‏3 = 1·2 + 1, ‏2 = 2·1). ההוכחה שבערך האנגלי עצמו מראה n ≤ 5k, וזה הניסוח שכאן.</span>|כיווון=שמאל}}
+
+'''דוגמה.''' עבור <math>(u, v) = (13, 8)</math>, שני מספרי פיבונאצ'י עוקבים:
+:<math>13 = 1 \cdot 8 + 5,\quad 8 = 1 \cdot 5 + 3,\quad 5 = 1 \cdot 3 + 2,\quad 3 = 1 \cdot 2 + 1,\quad 2 = 2 \cdot 1 + 0.</math>
+יש כאן 5 צעדים, ול-8 יש ספרה אחת, כך שהחסם <math>5 \cdot 1 = 5</math> מתקבל בדיוק. עבור <math>(144, 89)</math> יש 10 צעדים, שוב בדיוק <math>5 \cdot 2</math>. (בדקנו בחישוב.)
+
+== הוכחה ==
+יהיו <math>u > v</math> שני מספרים שלמים חיוביים. הפעלת אלגוריתם אוקלידס עליהם נותנת שתי סדרות של מספרים שלמים חיוביים <math>(q_1, \ldots, q_n)</math> ו-<math>(v_2, \ldots, v_n)</math>, כך שאם מסמנים <math>v_0 = u</math>, <math>v_1 = v</math> ו-<math>v_{n+1} = 0</math>, מתקיים
+:<math>v_{i-1} = q_i v_i + v_{i+1}</math>
+עבור <math>i = 1, \ldots, n</math>, ו-
+:<math>u > v > v_2 > \cdots > v_n > 0.</math>
+המספר <math>n</math> נקרא '''מספר הצעדים''' של אלגוריתם אוקלידס, כי זה מספר ה[[חילוק עם שארית|חילוקים עם שארית]] שמבצעים.
+
+מספרי פיבונאצ'י מוגדרים על ידי <math>F_0 = 0</math>, <math>F_1 = 1</math>, ו-
+:<math>F_{n+1} = F_n + F_{n-1}</math>
+עבור <math>n > 0</math>.
+
+מהיחסים שלמעלה נובע ש-<math>v_n \ge 1 = F_2</math> ו-<math>v_{n-1} \ge 2 = F_3</math> (כי <math>v_{n-1} > v_n</math>; ובמקרה <math>n = 1</math>, <math>v_0 = u > v_1</math>). ב[[אינדוקציה מתמטית|אינדוקציה]]:
+:<math>\begin{align}
+v_{n-i-1} &= q_{n-i}v_{n-i} + v_{n-i+1} \\
+&\ge v_{n-i} + v_{n-i+1} \\
+&\ge F_{i+2} + F_{i+1} = F_{i+3}.
+\end{align}</math>
+לכן, אם אלגוריתם אוקלידס דורש <math>n</math> צעדים, אז <math>v \ge F_{n+1}</math>.
+
+לכל מספר שלם <math>k \ge 2</math> מתקיים <math>F_k \ge \varphi^{k-2}</math>, כאשר <math>\varphi = \frac{1 + \sqrt 5}{2}</math> הוא [[יחס הזהב]]. אפשר להוכיח זאת באינדוקציה, כשמתחילים מ-<math>F_2 = \varphi^0 = 1</math> ו-<math>F_3 = 2 > \varphi</math>, וממשיכים בעזרת <math>\varphi^2 = \varphi + 1</math>:
+:<math>\begin{align}
+F_{k+1} &= F_k + F_{k-1} \\
+&\ge \varphi^{k-2} + \varphi^{k-3} \\
+&= \varphi^{k-3}(1 + \varphi) \\
+&= \varphi^{k-1}.
+\end{align}</math>
+
+לכן, אם <math>n</math> הוא מספר הצעדים של אלגוריתם אוקלידס,
+:<math>v \ge \varphi^{n-1},</math>
+ולכן
+:<math>n - 1 \le \frac{\log_{10} v}{\log_{10} \varphi} \lt 5\log_{10} v,</math>
+כי <math>\frac{1}{\log_{10}\varphi} \approx 4.785 \lt 5</math>.
+
+אם <math>k</math> הוא מספר ה[[ספרה|ספרות]] העשרוניות של <math>v</math>, אז <math>v \lt 10^k</math> ו-<math>\log_{10} v \lt k</math>. לכן
+:<math>n - 1 \lt 5k,</math>
+ומכיוון ששני האגפים שלמים,
+:<math>n \le 5k,</math>
+וזה בדיוק מה שמשפט לאמה קובע.
+
+כתוצאת לוואי של ההוכחה מקבלים שזוגות המספרים השלמים <math>(u, v)</math> שנותנים את מספר הצעדים המקסימלי באלגוריתם אוקלידס (עבור גודל נתון של <math>v</math>) הם זוגות של מספרי פיבונאצ'י עוקבים: עבור <math>(F_{n+2}, F_{n+1})</math> כל המנות הן 1 (פרט לאחרונה), והאלגוריתם עובר על כל מספרי פיבונאצ'י בדרך למטה.
+
+<div dir="ltr">
+<pre>
+def euclid_steps(u, v):
+    n = 0
+    while v:
+        u, v = v, u % v
+        n += 1
+    return n
+
+F = [0, 1]
+while len(F) < 12:
+    F.append(F[-1] + F[-2])
+print([(F[i + 1], F[i], euclid_steps(F[i + 1], F[i])) for i in range(4, 11)])
+# [(5, 3, 3), (8, 5, 4), (13, 8, 5), (21, 13, 6), (34, 21, 7), (55, 34, 8), (89, 55, 9)]
+</pre>
+</div>
+
+== מקורות ==
+<div dir="ltr">
+* E. Bach, J. Shallit, Algorithmic Number Theory, MIT Press, 1996.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
