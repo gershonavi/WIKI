@@ -729,7 +729,7 @@ Additive number theory:
 - [x] Minkowski–Hlawka theorem
 - [x] Nosarzewska's inequality
 - [x] Schinzel's theorem
-- [ ] Core partition
+- [x] Core partition
 - [x] Plane partition
 - [x] Solid partition
 - [x] Triangle of partition numbers

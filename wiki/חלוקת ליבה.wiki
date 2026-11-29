@@ -1,0 +1,163 @@
+ב[[קומבינטוריקה]], '''חלוקת <math>t</math>-ליבה''' (באנגלית: '''t-core partition''') היא [[פונקציית החלוקה (תורת המספרים)|חלוקה]] שאין בה ווים באורך <math>t</math>. חלוקות כאלה שימשו בחקר [[קונגרואנציות רמנוג'אן|הקונגרואנציות של רמנוג'אן]] על פונקציית החלוקה,{{הערה|1=<span dir="ltr">F. Garvan, D. Kim, D. Stanton, Cranks and t-cores, Inventiones Mathematicae 101 (1990), 1–17.</span>|כיווון=שמאל}} ובתורת ההצגות של [[החבורה הסימטרית]], במיוחד בתורת ההצגות המודולרית.{{הערה|1=<span dir="ltr">G. James, A. Kerber, The Representation Theory of the Symmetric Group, Addison-Wesley, 1981; J. B. Olsson, D. Stanton, Block inclusions and cores of partitions, Aequationes Mathematicae 74 (2007), 90–110.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+חלוקה <math>\lambda=(\lambda_1,\dots,\lambda_k)</math> היא רשימה לא עולה של שלמים חיוביים. מתאימים לה דיאגרמת יאנג: <math>\lambda_i</math> משבצות בשורה ה-<math>i</math>. '''הגודל''' <math>|\lambda|</math> הוא סכום ה-<math>\lambda_i</math>, כלומר מספר המשבצות. '''החלוקה הצמודה''' <math>\lambda'</math> היא החלוקה שאיבריה הם אורכי העמודות של <math>\lambda</math>.
+
+המשבצות מסומנות <math>(i,j)</math> עם <math>1\le i\le k</math> ו-<math>1\le j\le\lambda_i</math>. '''אורך הוו''' של המשבצת <math>(i,j)</math> הוא
+:<math>h_\lambda(i,j)=\lambda_i+\lambda_j'-i-j+1,</math>
+מספר המשבצות ב"וו" בצורת L שקודקודו ב-<math>(i,j)</math> ושנמשך ימינה ולמטה.
+
+עבור שלם חיובי <math>t</math>, חלוקה היא '''<math>t</math>-ליבה''' אם אין בה משבצת עם אורך וו <math>t</math>.
+
+== תכונות ==
+* אם חלוקה היא <math>t</math>-ליבה, היא גם <math>(nt)</math>-ליבה לכל שלם חיובי <math>n</math>.
+* בכל שורה או עמודה של <math>t</math>-ליבה שיש בה משבצת עם אורך וו <math>h\gt t</math>, יש באותה שורה או עמודה משבצת עם אורך וו <math>h-t</math>.{{הערה|name=Ja|1=<span dir="ltr">G. James, Some combinatorial results involving Young diagrams, Mathematical Proceedings of the Cambridge Philosophical Society 83 (1978), 1–10.</span>|כיווון=שמאל}}
+* חלוקת ה-1-ליבה היחידה היא החלוקה הריקה. חלוקות ה-2-ליבה הן חלוקות ה"מדרגות" <math>(k,\dots,2,1)</math>. אם <math>\rho</math> ההיקף של דיאגרמת יאנג, החלוקה היא <math>t</math>-ליבה לכל <math>t\ge\rho/2</math> (כי אורך הוו המקסימלי, <math>\lambda_1+\lambda_1'-1</math>, קטן מ-<math>\rho/2=\lambda_1+\lambda_1'</math>).
+* לכל <math>t\ge4</math> יש חלוקת <math>t</math>-ליבה בכל גודל חיובי <math>n</math>. זו הייתה '''השערת ה-<math>t</math>-ליבה''', עד שהוכיחו אותה אנדרו גרנוויל וקן אונו ב-1996.{{הערה|1=<span dir="ltr">A. Granville, K. Ono, Defect zero p-blocks for finite simple groups, Transactions of the AMS 348 (1996), 331–347.</span>|כיווון=שמאל}}
+
+מספר חלוקות ה-<math>t</math>-ליבה בגודל <math>n</math>:
+{| class="wikitable" style="direction:ltr; text-align:center"
+! t \ n !! 1 !! 2 !! 3 !! 4 !! 5 !! 6
+|-
+! 1
+| 0 || 0 || 0 || 0 || 0 || 0
+|-
+! 2
+| 1 || 0 || 1 || 0 || 0 || 1
+|-
+! 3
+| 1 || 2 || 0 || 2 || 1 || 2
+|-
+! 4
+| 1 || 2 || 3 || 1 || 3 || 3
+|-
+! 5
+| 1 || 2 || 3 || 5 || 2 || 6
+|-
+! 6
+| 1 || 2 || 3 || 5 || 7 || 5
+|}
+
+אם <math>c_t(n)</math> הוא מספר חלוקות ה-<math>t</math>-ליבה בגודל <math>n</math>, אז [[פונקציה יוצרת|הפונקציה היוצרת]] היא
+:<math>\sum_{n=0}^\infty c_t(n)\,q^n=\frac{\phi\left(q^t\right)^t}{\phi(q)},</math>
+כאשר <math>\phi(q)=(1-q)(1-q^2)(1-q^3)\cdots</math> היא [[פונקציית אוילר (טורי q)|פונקציית אוילר]]. (<math>1/\phi(q)</math> היא הפונקציה היוצרת של כל החלוקות.)
+
+== החשבונייה ==
+מהפונקציה היוצרת נובע שיש התאמה חד-חד-ערכית בין חלוקות <math>\lambda</math> לבין זוגות <math>\left(\lambda^{(t)},\Lambda^{(t)}\right)</math>, כאשר <math>\lambda^{(t)}</math> חלוקת <math>t</math>-ליבה ו-<math>\Lambda^{(t)}=\left(\lambda_{(0)},\dots,\lambda_{(t-1)}\right)</math> סדרה של <math>t</math> חלוקות, כך ש-
+:<math>|\lambda|= \left|\lambda^{(t)}\right|+t \left(\left|\lambda_{(0)}\right|+\cdots+\left|\lambda_{(t-1)}\right|\right).</math>
+<math>\lambda^{(t)}</math> נקראת '''ה-<math>t</math>-ליבה''' של <math>\lambda</math>, ו-<math>\Lambda^{(t)}</math> נקראת '''ה-<math>t</math>-מנה''' שלה.
+
+=== הבנייה ===
+את ההתאמה בונים בעזרת חשבונייה.{{הערה|name=Ja}} לחלוקה <math>\lambda</math> מגדירים את הקבוצה האינסופית <math>\beta^\lambda=\{\lambda_i-i\mid i\geq 1\}</math>, כאשר <math>\lambda_i=0</math> לכל <math>i\gt k</math>. מהקבוצה <math>\beta</math> אפשר לשחזר את <math>\lambda</math>: מזיזים את כל האיברים כך שהמספר הקטן ביותר שאינו בקבוצה יהיה 0, ואז האיברים החיוביים הם אורכי הווים בעמודה הראשונה של <math>\lambda</math>.
+
+נתבונן בחשבונייה עם <math>t</math> מוטות אנכיים אינסופיים, ממוספרים <math>0,1,\dots,t-1</math>. המקום בגובה <math>s</math> על המוט <math>r</math> מסומן <math>st+r</math>, כך שהערכים עולים משמאל לימין ואז מלמטה למעלה. מניחים חרוז בכל מקום ב-<math>\beta^\lambda</math>. אם <math>\beta_{(r)}</math> הם הגבהים של החרוזים על המוט <math>r</math>, אז <math>\lambda_{(r)}</math> היא החלוקה היחידה עם <math>\beta^{\lambda_{(r)}}=\beta_{(r)}</math>. אם נותנים לחרוזים "ליפול" ככוח הכבידה, למקומות הנמוכים ביותר הפנויים על כל מוט, מתקבלת הקבוצה <math>\beta'</math>, ו-<math>\lambda^{(t)}</math> היא החלוקה היחידה עם <math>\beta^{\lambda^{(t)}}=\beta'</math>. (כל צעד של נפילת חרוז ברמה אחת מתאים להסרה של "וו שולי" באורך <math>t</math> מהדיאגרמה.)
+
+=== דוגמה ===
+נניח <math>\lambda=(11,6,6,3,3,2,1,1)</math> ו-<math>t=4</math>. אז
+:<math>\beta^\lambda=\{10,4,3,-1,-2,-4,-6,-7,-9,-10,-11,\dots\}.</math>
+על המוט 0 החרוזים בגבהים <math>\beta_{(0)}=\{1,-1,-3,-4,-5,\dots\}</math>, ולכן אורכי הווים בעמודה הראשונה של <math>\lambda_{(0)}</math> הם <math>\{3,1\}</math>, כלומר <math>\lambda_{(0)}=(2,1)</math>. על המוט 1, <math>\beta_{(1)}=\{-2,-3,\dots\}</math>, ולכן <math>\lambda_{(1)}</math> היא החלוקה הריקה. באופן דומה <math>\lambda_{(2)}=(2)</math> ו-<math>\lambda_{(3)}=(1,1)</math>. אלה ה-4-מנה של <math>\lambda</math>.
+
+אחרי נפילת החרוזים מתקבל <math>\beta'=\{2,-1,-2,-4,-5,-6,\dots\}</math>. הערך הקטן ביותר החסר הוא <math>-3</math>, והזזה ב-3 נותנת את אורכי הווים <math>\{5,2,1\}</math> בעמודה הראשונה, כלומר <math>\lambda^{(4)}=(3,1,1)</math>, שהיא אכן 4-ליבה. ובדיקה: <math>|\lambda|=33=5+4\,(3+0+2+2)</math>.{{הערה|1=בערך האנגלי יש שתי טעויות סימון קטנות בסעיף הזה: ה-<math>t</math>-מנה נכתבה <math>\left(\lambda_{(1)},\dots,\lambda_{(t-1)}\right)</math> במקום <math>\left(\lambda_{(0)},\dots,\lambda_{(t-1)}\right)</math>, ובדוגמה נכתב "<math>\lambda_{(1)}</math>" במקום <math>\lambda_{(0)}</math> בתיאור המוט 0.}}
+
+== זהויות נוספות ==
+בעזרת המשוואות המודולריות של רמנוג'אן אפשר להוכיח זהויות על <math>c_t(n)</math>, כמו <math>c_3(4n+1)=c_3(n)</math> ו-<math>c_5(4n+3)=c_5(2n+1)+2c_5(n)</math>.{{הערה|1=<span dir="ltr">N. D. Baruah, B. C. Berndt, Partition identities and Ramanujan's modular equations, Journal of Combinatorial Theory, Series A 114 (2007), 1024–1045.</span>|כיווון=שמאל}}
+
+חלוקות שהן <math>t</math>-ליבה עבור כמה ערכים של <math>t</math> בבת אחת נחקרו רבות. למשל, אם <math>s</math> ו-<math>t</math> [[מספרים זרים|זרים]], מספר החלוקות שהן גם <math>s</math>-ליבה וגם <math>t</math>-ליבה הוא
+:<math>\frac{1}{s+t}\binom{s+t}{s},</math>
+[[מספרי קטלן|מספר קטלן]] רציונלי.{{הערה|1=<span dir="ltr">J. Anderson, Partitions which are simultaneously t<sub>1</sub>- and t<sub>2</sub>-core, Discrete Mathematics 248 (2002), 237–243.</span>|כיווון=שמאל}} עבור <math>s=t+1</math> זה מספר קטלן הרגיל.
+
+מספר חלוקות ה-<math>t</math>-ליבה עם לכל היותר <math>k</math> שורות שווה למספר החלוקות עם לכל היותר <math>k</math> שורות ולכל היותר <math>t-1</math> עמודות, כלומר <math>\binom{k+t-1}{k}</math>. התאמה בין שתי הקבוצות נתונה על ידי <math>\lambda\mapsto\partial</math>, כאשר <math>\partial_i</math> הוא מספר המשבצות בשורה <math>i</math> של <math>\lambda</math> שאורך הוו שלהן קטן מ-<math>t</math>.{{הערה|1=<span dir="ltr">L. Lapointe, J. Morse, Tableaux on k+1-cores, reduced words for affine permutations, and k-Schur expansions, Journal of Combinatorial Theory, Series A 112 (2005), 44–81.</span>|כיווון=שמאל}}
+
+== קוד ==
+התוכנית מחשבת אורכי ווים, בונה את הטבלה שלמעלה, משווה אותה לפונקציה היוצרת, מחשבת את הליבה והמנה של הדוגמה בעזרת החשבונייה, ובודקת את הזהויות.
+<div dir="ltr"><pre>
+import math
+
+def partitions(n, m=None):
+    m = n if m is None else m
+    if n == 0:
+        yield ()
+        return
+    for f in range(min(n, m), 0, -1):
+        for r in partitions(n - f, f):
+            yield (f,) + r
+
+def hooks(l):
+    c = [sum(1 for x in l if x > j) for j in range(l[0])] if l else []
+    return [l[i] + c[j] - i - j - 1 for i in range(len(l)) for j in range(l[i])]
+
+is_core = lambda l, t: t not in hooks(l)
+for t in range(1, 7):
+    print("t =", t, [sum(is_core(l, t) for l in partitions(n)) for n in range(1, 7)])
+
+N = 40
+phi = [1] + [0] * N                               # phi(q) = prod (1 - q^k)
+for k in range(1, N + 1):
+    for i in range(N, k - 1, -1):
+        phi[i] -= phi[i - k]
+inv = [1] + [0] * N                               # 1/phi(q)
+for n in range(1, N + 1):
+    inv[n] = -sum(phi[k] * inv[n - k] for k in range(1, n + 1))
+mul = lambda a, b: [sum(a[i] * b[n - i] for i in range(n + 1)) for n in range(N + 1)]
+def core_gf(t):
+    res, pt = inv, [phi[n // t] if n % t == 0 else 0 for n in range(N + 1)]
+    for _ in range(t):
+        res = mul(res, pt)
+    return res
+for t in (2, 3, 4, 5):
+    print(f"generating function = direct count for t={t}, n<=20:",
+          core_gf(t)[:21] == [sum(is_core(l, t) for l in partitions(n)) for n in range(21)])
+c3, c5 = core_gf(3), core_gf(5)
+print("c3(4n+1) = c3(n):", all(c3[4 * n + 1] == c3[n] for n in range(10)),
+      "  c5(4n+3) = c5(2n+1) + 2 c5(n):", all(c5[4 * n + 3] == c5[2 * n + 1] + 2 * c5[n] for n in range(9)))
+
+def beads(l, L):                                  # beta-set shifted by L (L a multiple of t)
+    l = list(l) + [0] * (L - len(l))
+    return [l[i] + (L - 1 - i) for i in range(L)]
+def from_beads(B):
+    B, L = sorted(B, reverse=True), len(B)
+    return tuple(x for x in (B[i] - (L - 1 - i) for i in range(L)) if x > 0)
+def core_quotient(l, t, L=40):
+    B = beads(l, L)
+    runners = [sorted((b - r) // t for b in B if b % t == r) for r in range(t)]
+    fallen = [s * t + r for r in range(t) for s in range(len(runners[r]))]
+    return from_beads(fallen), [from_beads(R) for R in runners]
+lam = (11, 6, 6, 3, 3, 2, 1, 1)
+core, quot = core_quotient(lam, 4)
+print("4-core:", core, " 4-quotient:", quot, " |lambda| =", sum(lam), "=", sum(core), "+ 4 *", sum(map(sum, quot)))
+
+for s, t in ((2, 3), (3, 4), (3, 5), (4, 5)):
+    bound = (s * s - 1) * (t * t - 1) // 24       # largest possible size of an (s,t)-core
+    count = sum(1 for n in range(bound + 1) for l in partitions(n) if is_core(l, s) and is_core(l, t))
+    print(f"({s},{t})-cores: {count}   rational Catalan: {math.comb(s + t, s) // (s + t)}")
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+t = 1 [0, 0, 0, 0, 0, 0]
+t = 2 [1, 0, 1, 0, 0, 1]
+t = 3 [1, 2, 0, 2, 1, 2]
+t = 4 [1, 2, 3, 1, 3, 3]
+t = 5 [1, 2, 3, 5, 2, 6]
+t = 6 [1, 2, 3, 5, 7, 5]
+generating function = direct count for t=2, n<=20: True
+generating function = direct count for t=3, n<=20: True
+generating function = direct count for t=4, n<=20: True
+generating function = direct count for t=5, n<=20: True
+c3(4n+1) = c3(n): True   c5(4n+3) = c5(2n+1) + 2 c5(n): True
+4-core: (3, 1, 1)  4-quotient: [(2, 1), (), (2,), (1, 1)]  |lambda| = 33 = 5 + 4 * 7
+(2,3)-cores: 2   rational Catalan: 2
+(3,4)-cores: 5   rational Catalan: 5
+(3,5)-cores: 7   rational Catalan: 7
+(4,5)-cores: 14   rational Catalan: 14
+</pre></div>
+
+== ראו גם ==
+* [[קרנק של חלוקה]]
+* [[דרגה של חלוקה]]
+* [[פונקציית החלוקה (תורת המספרים)]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:פונקציות אריתמטיות]]
