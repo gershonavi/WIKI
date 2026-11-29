@@ -488,7 +488,7 @@ Additive number theory:
 - [ ] Erdős–Tenenbaum–Ford constant
 - [ ] Euler function
 - [ ] Proofs of Fermat's little theorem
-- [ ] Fifth power (algebra)
+- [x] Fifth power (algebra)
 - [ ] Fontaine–Mazur conjecture
 - [ ] Formulas for generating Pythagorean triples
 - [x] Fourth power
