@@ -510,7 +510,7 @@ Additive number theory:
 - [x] Hurwitz class number
 - [x] Hyperharmonic number
 - [x] Ideal number
-- [ ] Indeterminate system
+- [x] Indeterminate system
 - [x] Integer square root
 - [x] Integer-valued polynomial
 - [ ] Inter-universal Teichmüller theory

@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (684)
+## ערכים (685)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -239,6 +239,7 @@
 * [מספר מונית מוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%95%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%9B%D7%9C%D7%9C.md) – Generalized taxicab number
 * [מספר מרקוב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A7%D7%95%D7%91.md) – Markov number
 * [מספר קאבטקסי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%90%D7%91%D7%98%D7%A7%D7%A1%D7%99.md) – Cabtaxi number
+* [מערכת לא מסוימת](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9C%D7%90%20%D7%9E%D7%A1%D7%95%D7%99%D7%9E%D7%AA.md) – Indeterminate system
 * [משוואת ארדש–מוזר](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%90%D7%A8%D7%93%D7%A9%E2%80%93%D7%9E%D7%95%D7%96%D7%A8.md) – Erdős–Moser equation
 * [משוואת ליונגרן](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%9C%D7%99%D7%95%D7%A0%D7%92%D7%A8%D7%9F.md) – Ljunggren's equation
 * [משוואת רמנוג'אן–נגל](pages/%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%AA%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F%E2%80%93%D7%A0%D7%92%D7%9C.md) – Ramanujan–Nagell equation

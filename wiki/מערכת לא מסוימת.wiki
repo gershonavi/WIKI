@@ -1,0 +1,57 @@
+ב[[מתמטיקה]], ובמיוחד ב[[תורת המספרים]], '''מערכת לא מסוימת''' (באנגלית: '''indeterminate system''') היא מערכת משוואות שיש בה פחות משוואות מנעלמים, אבל עם תנאים נוספים על הנעלמים, למשל שהערכים יהיו מספרים שלמים.{{הערה|name=Hua|1=<span dir="ltr">L. K. Hua, Introduction to Number Theory, Springer, 1982, Chapter 11: Indeterminate Equations.</span>|כיווון=שמאל}} בימינו נקראות משוואות לא מסוימות בדרך כלל [[משוואה דיופנטית|משוואות דיופנטיות]].{{הערה|1=<span dir="ltr">I. G. Bashmakova, Diophantus and Diophantine Equations, Mathematical Association of America, 1997.</span>|כיווון=שמאל}}{{הערה|name=Dickson|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, Volume II: Diophantine Analysis, 1919 (Dover reprint 2013).</span>|כיווון=שמאל}} (על מערכות ליניאריות בלי תנאי שלמות, ראו [[מערכת משוואות ליניאריות]].)
+
+== דוגמאות ==
+=== משוואות לא מסוימות ליניאריות ===
+דוגמה למשוואה לא מסוימת ליניארית: שני אנשים עשירים באותה מידה; לאחד 5 אודמים, 8 ספירים, 7 פנינים ו-90 מטבעות זהב, ולשני 7 אודמים, 9 ספירים, 6 פנינים ו-62 מטבעות זהב. מהם המחירים <math>(y,c,n)</math> של כל [[אבן חן]] במטבעות זהב? מכיוון שהם עשירים באותה מידה,
+:<math>5y + 8c + 7n + 90 = 7y + 9c + 6n + 62,</math>
+כלומר <math>2y+c-n=28</math>. בהאסקרה השני נתן שיטה כללית לבעיות כאלה: קובעים ערך שלם קבוע לאחד הנעלמים (ובאופן כללי ל-<math>N-2</math> מהם), למשל <math>n=1</math>, ומקבלים סדרה של פתרונות אפשריים, כמו <math>(y,c,n)=(14,1,1)</math> ו-<math>(13,3,1)</math>.{{הערה|name=Dickson}} אכן, עבור <math>n=1</math> המשוואה היא <math>2y+c=29</math>, ופתרונותיה החיוביים הם <math>c=29-2y</math> עם <math>1\le y\le 14</math>.
+
+בהינתן שלמים <math>a,b,n</math>, המשוואה הלא מסוימת הליניארית הכללית היא
+:<math>ax + by = n,</math>
+כאשר <math>x</math> ו-<math>y</math> חייבים להיות שלמים. התנאי ההכרחי והמספיק לקיום פתרון הוא ש-<math>n</math> מתחלק ב[[מחלק משותף מקסימלי|מחלק המשותף המקסימלי]] <math>(a,b)</math>.{{הערה|1=בערך האנגלי נכתב שהתנאי הוא ש-<math>(a,b)</math> מתחלק ב-<math>n</math>. הכיוון הפוך: למשל <math>2x+4y=6</math> פתירה (<math>x=1,y=1</math>) אף ש-<math>(2,4)=2</math> אינו מתחלק ב-6, ואילו <math>2x+4y=1</math> אינה פתירה אף ש-2 מתחלק ב-1.}}{{הערה|name=Hua}} אם <math>(x_0,y_0)</math> פתרון אחד, אז כל הפתרונות הם
+:<math>x=x_0+\frac{b}{(a,b)}t,\qquad y=y_0-\frac{a}{(a,b)}t,\qquad t\in\mathbb{Z},</math>
+ואת הפתרון הראשון מוצאים בעזרת [[אלגוריתם אוקלידס]] המורחב.
+
+== היסטוריה ==
+מתמטיקאים קדומים בהודו ובסין חקרו משוואות לא מסוימות ליניאריות עם פתרונות שלמים.{{הערה|name=Chr|1=<span dir="ltr">J. Christianidis, On the History of Indeterminate problems of the first degree in Greek Mathematics, Trends in the Historiography of Science (1994), 237–247.</span>|כיווון=שמאל}} האסטרונום ההודי אריהבטה פיתח אלגוריתם רקורסיבי (ה"קוטקה") לפתרון משוואות לא מסוימות, שידוע היום שהוא קשור לאלגוריתם אוקלידס.{{הערה|1=<span dir="ltr">K. N. Shukla, The linear indeterminate equation – a brief historical account, Revista Brasileira de História da Matemática 15 (2015), 83–94.</span>|כיווון=שמאל}} השם של [[משפט השאריות הסיני]] קשור לתפיסה שמשוואות לא מסוימות התפתחו במסורות המתמטיות האסייתיות האלה, אבל סביר שגם היוונים הקדומים עסקו בהן.{{הערה|name=Chr}}
+
+העבודה הגדולה הראשונה על משוואות לא מסוימות מופיעה ב"אריתמטיקה" של [[דיופנטוס]] במאה ה-3 לספירה. דיופנטוס חיפש פתרונות רציונליים, אבל העבודה של [[פייר דה פרמה]] במאה ה-17 התמקדה בפתרונות שלמים, והציגה את הרעיון לאפיין את כל הפתרונות האפשריים ולא רק פתרון אחד.{{הערה|1=<span dir="ltr">I. Kleiner, Fermat: The Founder of Modern Number Theory, Mathematics Magazine 78 (2005), 3–14.</span>|כיווון=שמאל}} בימינו נקרא חקר הפתרונות השלמים של משוואות לא מסוימות "אנליזה דיופנטית".
+
+המאמר המקורי של הנרי ג'ון סטיבן סמית', שבו הגדיר את מה שנקרא היום "הצורה הנורמלית של סמית" של מטריצה שלמה, נכתב על מערכות לא מסוימות ליניאריות.{{הערה|1=<span dir="ltr">H. J. S. Smith, On systems of linear indeterminate equations and congruences, Philosophical Transactions of the Royal Society of London 151 (1861), 293–326; F. Lazebnik, On systems of linear diophantine equations, Mathematics Magazine 69 (1996), 261–266.</span>|כיווון=שמאל}}
+
+== בדיקה בחישוב ==
+<div dir="ltr"><pre>
+from math import gcd
+
+# the gem problem with n = 1: 2y + c - n = 28
+sols = [(y, 29 - 2 * y, 1) for y in range(1, 15)]
+print(sols[-2:], all(5*y + 8*c + 7*n + 90 == 7*y + 9*c + 6*n + 62 for y, c, n in sols))
+
+def ext_gcd(a, b):
+    if b == 0:
+        return a, 1, 0
+    g, x, y = ext_gcd(b, a % b)
+    return g, y, x - (a // b) * y
+
+def solve(a, b, n):
+    g, x, y = ext_gcd(a, b)
+    if n % g:
+        return None
+    return x * n // g, y * n // g
+
+print(solve(2, 4, 6), solve(2, 4, 1), solve(12, 18, 30))
+# solvable exactly when gcd(a, b) divides n
+print(all((solve(a, b, n) is not None) == (n % gcd(a, b) == 0)
+          for a in range(1, 15) for b in range(1, 15) for n in range(-20, 21)))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[(13, 3, 1), (14, 1, 1)] True
+(3, 0) None (-5, 5)
+True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
