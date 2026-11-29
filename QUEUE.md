@@ -511,7 +511,7 @@ Additive number theory:
 - [x] Hyperharmonic number
 - [ ] Ideal number
 - [ ] Indeterminate system
-- [ ] Integer square root
+- [x] Integer square root
 - [x] Integer-valued polynomial
 - [ ] Inter-universal Teichmüller theory
 - [x] Irrationality sequence

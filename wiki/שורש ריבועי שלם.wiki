@@ -1,0 +1,320 @@
+ב[[תורת המספרים]], '''השורש הריבועי השלם''' (isqrt) של [[מספר שלם]] אי-שלילי <math>n</math> הוא המספר השלם האי-שלילי <math>m</math> שהוא [[פונקציית הערך השלם|המספר השלם הגדול ביותר שקטן או שווה]] ל[[שורש ריבועי|שורש הריבועי]] של <math>n</math>:
+:<math>\operatorname{isqrt}(n) = \lfloor \sqrt n \rfloor.</math>
+למשל, <math>\operatorname{isqrt}(27) = \lfloor \sqrt{27} \rfloor = \lfloor 5.19615242\ldots \rfloor = 5</math>.
+
+== הערת פתיחה ==
+יהיו <math>y</math> ו-<math>k</math> מספרים שלמים אי-שליליים.
+
+אלגוריתמים שמחשבים את (ה[[השיטה העשרונית|ייצוג העשרוני]] של) <math>\sqrt y</math> '''רצים לנצח''' על כל קלט <math>y</math> שאינו [[מספר ריבועי|ריבוע מושלם]], כי השורש הריבועי של מספר שלם חיובי שאינו ריבוע מושלם הוא [[מספר אי-רציונלי|אי-רציונלי]]. אלגוריתמים שמחשבים את <math>\lfloor \sqrt y \rfloor</math> '''עוצרים''', ובכל זאת אפשר להשתמש בהם כדי לחשב את <math>\sqrt y</math> בכל דיוק רצוי <math>k</math>: בוחרים <math>k</math> ומחשבים את <math>\lfloor \sqrt{y \times 100^k} \rfloor</math>.
+
+'''דוגמה''' (עבור <math>y = 2</math>):
+:<math>\begin{align}
+k = 0&: \lfloor \sqrt{2} \rfloor = 1 \\
+k = 1&: \lfloor \sqrt{200} \rfloor = 14 \\
+k = 2&: \lfloor \sqrt{20000} \rfloor = 141 \\
+k = 3&: \lfloor \sqrt{2000000} \rfloor = 1414 \\
+&\ \vdots \\
+k = 8&: \lfloor \sqrt{20000000000000000} \rfloor = 141421356
+\end{align}</math>
+בהשוואה ל-<math>\sqrt 2 = 1.41421356237\ldots</math> רואים שכפל הקלט ב-<math>100^k</math> נותן דיוק של <math>k</math> ספרות עשרוניות (כי <math>\sqrt{100^k} = 10^k</math>).
+
+לכן, כדי לחשב את כל הייצוג העשרוני של <math>\sqrt y</math>, אפשר להפעיל את <math>\operatorname{isqrt}</math> אינסוף פעמים, ולהגדיל את <math>y</math> פי 100 בכל פעם. התוכנית הבאה מדפיסה את כל הייצוג העשרוני של <math>\sqrt y</math> (בהנחה שהמשתנים יכולים להכיל מספרים שלמים בגודל לא מוגבל):
+
+<div dir="ltr">
+<pre>
+import math
+
+def sqrt_forever(y: int):
+    """Print sqrt(y) digit by digit, without halting."""
+    result = math.isqrt(y)
+    print(str(result) + ".", end="")
+    while True:
+        y *= 100
+        result = math.isqrt(y)
+        print(str(result % 10), end="")   # the last digit is the new decimal digit
+</pre>
+</div>
+
+המסקנה היא שאלגוריתמים שמחשבים את isqrt שקולים מבחינה חישובית לאלגוריתמים שמחשבים את השורש הריבועי. דרך נוספת לקבל את <math>\sqrt y</math> מ-<math>\lfloor \sqrt y \rfloor</math> מופיעה בסעיף על [[#שבר משולב של שורש ריבועי|השבר המשולב]] בהמשך.
+
+== אלגוריתמים בסיסיים ==
+את השורש הריבועי השלם של מספר שלם אי-שלילי <math>y</math> אפשר להגדיר כך:
+:<math>\lfloor \sqrt y \rfloor = x \iff x^2 \le y \lt (x+1)^2,\ x \in \mathbb N.</math>
+למשל, <math>\operatorname{isqrt}(27) = 5</math>, כי <math>5^2 = 25 \le 27</math> ו-<math>27 \lt 36 = 6^2</math>.
+
+מכיוון ש-isqrt היא [[פונקציה רקורסיבית|פונקציה ניתנת לחישוב]], הגרף שלה הוא קבוצה דיופנטית, לפי [[הבעיה העשירית של הילברט|משפט מטיאסביץ']].{{הערה|1=<span dir="ltr">M. Davis, Hilbert's Tenth Problem is Unsolvable, American Mathematical Monthly 80 (1973), no. 3, pp. 233–269.</span>|כיווון=שמאל}} כאן קל לראות זאת במפורש: עבור מספרים שלמים אי-שליליים <math>x</math> ו-<math>y</math>, <math>x = \operatorname{isqrt}(y)</math> אם ורק אם יש מספרים שלמים אי-שליליים <math>a</math> ו-<math>b</math> כך ש-
+:<math>y = x^2 + a</math> ו-<math>a + b = 2x,</math>
+כי המשוואה הראשונה אומרת ש-<math>x^2 \le y</math>, ובהינתן הראשונה, השנייה שקולה ל-<math>y \lt (x+1)^2</math> (כלומר <math>a \le 2x</math>). את שתי המשוואות אפשר לצרף ל[[משוואה דיופנטית]] אחת:
+:<math>(y - x^2 - a)^2 + (a + b - 2x)^2 = 0.</math>
+
+=== חיפוש לינארי ===
+המימושים הישירים ביותר בודקים את המועמדים אחד אחרי השני, בסדר עולה או יורד:
+
+<div dir="ltr">
+<pre>
+def isqrt_up(y: int) -> int:
+    L = 0                          # underestimate, L <= isqrt(y)
+    while (L + 1) * (L + 1) <= y:
+        L += 1
+    return L
+
+def isqrt_down(y: int) -> int:
+    R = y                          # overestimate, isqrt(y) <= R
+    while R * R > y:
+        R -= 1
+    return R
+</pre>
+</div>
+
+אפשר להחליף את הכפל בחיבור, בעזרת הזהות <math>(L+1)^2 = L^2 + 2L + 1</math>: הריבועים העוקבים נבדלים במספרים האי-זוגיים 3, 5, 7, ...
+
+<div dir="ltr">
+<pre>
+def isqrt_add(y: int) -> int:
+    L, a, d = 0, 1, 3              # a = (L+1)^2, d = 2L + 3
+    while a <= y:
+        a += d
+        d += 2
+        L += 1
+    return L
+</pre>
+</div>
+
+=== חיפוש בינארי ===
+חיפוש לינארי בודק כל ערך עד שהוא מגיע ל-<math>x</math> הקטן ביותר שעבורו <math>x^2 > y</math>. אפשר לזרז אותו בעזרת [[חיפוש בינארי]]:
+
+<div dir="ltr">
+<pre>
+def isqrt_binary(y: int) -> int:
+    L, R = 0, y + 1                # invariant: L*L <= y < R*R
+    while L != R - 1:
+        M = (L + R) // 2
+        if M * M <= y:
+            L = M
+        else:
+            R = M
+    return L
+</pre>
+</div>
+
+'''דוגמאות מספריות.'''
+* חישוב <math>\operatorname{isqrt}(131072)</math> בחיפוש בינארי מתכנס ל-362 אחרי 17 צעדים, דרך סדרת הקטעים <math>[L, R]</math>:
+:<math>[0, 131073] \to [0, 65536] \to [0, 32768] \to \cdots \to [360, 364] \to [362, 364] \to [362, 363].</math>
+* חישוב <math>\operatorname{isqrt}(2000000)</math> מתכנס ל-1414 אחרי 21 צעדים, ואילו חיפוש לינארי עולה מ-0 צריך 1414 צעדים.
+(בדקנו בחישוב את מספרי הצעדים.)
+
+== שיטת ניוטון ==
+דרך אחת לחשב את <math>\sqrt n</math> ואת <math>\operatorname{isqrt}(n)</math> היא שיטת הרון, מקרה פרטי של [[שיטת ניוטון-רפסון|שיטת ניוטון]], לפתרון המשוואה <math>x^2 - n = 0</math>. היא נותנת את נוסחת האיטרציה
+:<math>x_{k+1} = \frac{1}{2}\left(x_k + \frac{n}{x_k}\right), \qquad k \ge 0,\ x_0 > 0.</math>
+הסדרה <math>x_k</math> מתכנסת ריבועית ל-<math>\sqrt n</math> כאשר <math>k \to \infty</math>.
+
+=== שימוש בחילוק שלם בלבד ===
+כדי לחשב את <math>\lfloor \sqrt n \rfloor</math> אפשר להשתמש ב[[חילוק עם שארית|מנת החילוק השלם]] בשתי פעולות החילוק. היתרון הוא שכל הערכים בדרך שלמים, ואין צורך ב[[נקודה צפה|ייצוג נקודה צפה]]. יהיו <math>n > 0</math> וניחוש התחלתי <math>x_0 > 0</math>; נגדיר את סדרת המספרים השלמים
+:<math>x_{k+1} = \left\lfloor \frac{x_k + \lfloor n / x_k \rfloor}{2} \right\rfloor, \qquad k = 0, 1, 2, \dots</math>
+
+=== הוכחת התכנסות ===
+לפי ההגדרה, כל איברי הסדרה <math>x_k</math> הם מספרים שלמים חיוביים. נוכיח שבסופו של דבר היא מגיעה ל-<math>r = \lfloor \sqrt n \rfloor</math>.
+
+'''אחרי צעד אחד, <math>x_k \ge r</math>.''' לכל <math>x_k > 0</math>:
+:<math>\frac{r^2}{x_k} - (2r - x_k) = \frac{(r - x_k)^2}{x_k} \ge 0.</math>
+לכן <math>\lfloor r^2 / x_k \rfloor \ge 2r - x_k</math>, כי <math>2r - x_k</math> שלם; ומכיוון ש-<math>n \ge r^2</math>,
+:<math>\lfloor n / x_k \rfloor \ge \lfloor r^2 / x_k \rfloor \ge 2r - x_k.</math>
+לכן
+:<math>x_{k+1} \ge \left\lfloor \frac{x_k + 2r - x_k}{2} \right\rfloor = r.</math>
+כלומר, לא משנה מהו <math>x_0 > 0</math>, הערך <math>x_1</math> הוא לפחות <math>r</math>.
+
+'''מעל <math>r</math> הסדרה יורדת.''' אם <math>x_k \ge r + 1 > \sqrt n</math>, אז <math>n / x_k \lt x_k</math>, ולכן (בעזרת <math>\lfloor n / x_k \rfloor \le n / x_k</math>)
+:<math>x_{k+1} = \left\lfloor \frac{x_k + \lfloor n / x_k \rfloor}{2} \right\rfloor \le \frac{x_k + n / x_k}{2} \lt x_k.</math>
+
+לכן הסדרה מגיעה בסופו של דבר ל-<math>r</math>: כל עוד <math>x_k > r</math>, היא יורדת ממש, אבל אף פעם לא יורדת מתחת ל-<math>r</math>. בנוסף, אם <math>x_k = r</math>, חישוב דומה מראה ש-<math>r \le x_{k+1} \le r + 1</math>, כך שהסדרה מתייצבת על <math>r</math> או מתנדנדת בין <math>r</math> ל-<math>r + 1</math>. הנדנוד קורה בדיוק כאשר <math>n = (r+1)^2 - 1</math>, כלומר כאשר <math>n + 1</math> הוא ריבוע מושלם; למשל עבור <math>n = 8</math>: <math>x = 2 \to 3 \to 2 \to \cdots</math>.
+
+=== מימוש לדוגמה ===
+<div dir="ltr">
+<pre>
+def isqrt_newton(n: int, x0: int = 1) -> int:
+    """isqrt via the Newton-Heron iteration, with 2-cycle detection."""
+    assert n >= 0 and x0 > 0
+    if n < 2:
+        return n
+    prev2, prev1 = -1, x0
+    while True:
+        x1 = (prev1 + n // prev1) // 2
+        if x1 == prev1:                 # converged
+            return x1
+        if x1 == prev2:                 # oscillating between r and r + 1
+            return min(prev1, x1)
+        prev2, prev1 = prev1, x1
+</pre>
+</div>
+
+=== דוגמאות מספריות ===
+הקריאה <code>isqrt_newton(2000000)</code> מתכנסת ל-1414 אחרי 14 מעברים בלולאה:
+:<math>1000000 \to 500001 \to 250002 \to 125004 \to 62509 \to 31270 \to 15666 \to 7896 \to 4074 \to 2282 \to 1579 \to 1422 \to 1414 \to 1414.</math>
+אף ששיטת הרון מתכנסת ריבועית קרוב לפתרון, בהתחלה היא מרוויחה פחות מסיבית אחת של דיוק בכל צעד (הערך פשוט קטן פי 2 בכל פעם). לכן הבחירה של הניחוש ההתחלתי קריטית לביצועים. אם יש דרך מהירה לחשב את החלק השלם של [[לוגריתם|הלוגריתם הבינארי]], או את אורך המספר בסיביות (למשל <code>n.bit_length()</code> ב-Python), עדיף להתחיל מ-
+:<math>x_0 = 2^{\lfloor (\log_2 n)/2 \rfloor + 1},</math>
+[[חזקה של שתיים|חזקת 2]] שגדולה מ-<math>\sqrt n</math>. בדוגמה של 2000000, <math>\lfloor \log_2 n \rfloor = 20</math> ו-<math>x_0 = 2^{11} = 2048</math>, והסדרה היא
+:<math>2048 \to 1512 \to 1417 \to 1414 \to 1414,</math>
+כלומר מספיקים ארבעה צעדים. (בדקנו בחישוב את שתי הסדרות, וגם שהפונקציה מחזירה את התוצאה הנכונה לכל <math>2 \le n \lt 3000</math> ולכמה ניחושים התחלתיים שונים.)
+
+=== הכללה לשורש מסדר <math>N</math> ===
+אפשר להשתמש בשיטת ניוטון כדי לחשב את <math>\lfloor \sqrt[N]{n} \rfloor</math> באופן דומה לגמרי למקרה <math>N = 2</math>. עם חילוק שלם, הסדרה היא
+:<math>x_{k+1} = \left\lfloor \frac{(N-1)x_k + \lfloor n / x_k^{N-1} \rfloor}{N} \right\rfloor.</math>
+אם מתחילים מניחוש שלם <math>x_0 \ge \lfloor \sqrt[N]{n} \rfloor</math>, הסדרה מגיעה ל-<math>\lfloor \sqrt[N]{n} \rfloor</math>, והשורש הוא <math>x_k</math> עבור ה-<math>k</math> הראשון שמקיים <math>x_{k+1} \ge x_k</math>.{{הערה|שם=bz|1=<span dir="ltr">R. P. Brent, P. Zimmermann, Modern Computer Arithmetic, Cambridge University Press, 2010, §1.5.2, Algorithm 1.14.</span>|כיווון=שמאל}} למעשה אפשר לבחור כל ניחוש התחלתי <math>x_0 > 0</math>: שימוש דומה ב[[אי-שוויון הממוצעים]] (כמו במקרה <math>N = 2</math>) מראה ש-<math>x_1 \ge \lfloor \sqrt[N]{n} \rfloor</math>.
+
+== אלגוריתם ספרה-אחר-ספרה ==
+השיטה המסורתית לחישוב <math>\sqrt n</math> בעיפרון ונייר עובדת מהספרות הגבוהות לנמוכות, ובכל שלב בוחרת את הספרה הגדולה ביותר שעדיין נותנת ריבוע שאינו גדול מ-<math>n</math>. אם עוצרים אחרי ספרת האחדות, התוצאה היא השורש הריבועי השלם.
+
+=== בעזרת פעולות על סיביות ===
+בבסיס 2, הבחירה של הספרה מצטמצמת לבחירה בין 0 ("המועמד הקטן") ל-1 ("המועמד הגדול"), ואת הפעולות על הספרות אפשר לבטא בעזרת הזזות של סיביות. הנה אלגוריתם [[רקורסיה|רקורסיבי]], שמבוסס על כך ש-<math>\operatorname{isqrt}(n)</math> הוא <math>2\operatorname{isqrt}(\lfloor n/4 \rfloor)</math> או <math>2\operatorname{isqrt}(\lfloor n/4 \rfloor) + 1</math>:
+
+<div dir="ltr">
+<pre>
+def isqrt_recursive(n: int) -> int:
+    if n < 2:
+        return n
+    small = isqrt_recursive(n >> 2) << 1     # 2 * isqrt(n // 4)
+    large = small + 1
+    return small if large * large > n else large
+</pre>
+</div>
+
+וזו תוכנית שקולה לא-רקורסיבית (האלגוריתם של "החשבונייה של מר וו"):{{הערה|שם=guy|1=<span dir="ltr">M. Guy, Fast integer square root by Mr. Woo's abacus algorithm, University of Kent at Canterbury, 1985.</span>|כיווון=שמאל}}
+
+<div dir="ltr">
+<pre>
+def isqrt_iterative(x: int) -> int:
+    op, res = x, 0
+    one = 1
+    while one <= op:                          # one = highest power of 4 that is <= x
+        one <<= 2
+    one >>= 2
+    while one != 0:
+        if op >= res + one:
+            op -= res + one
+            res += one << 1
+        res >>= 1
+        one >>= 2
+    return res
+</pre>
+</div>
+(בדקנו בחישוב ששתי הפונקציות מחזירות את הערך הנכון לכל <math>n \lt 100000</math>.)
+
+== אלגוריתם השורש הריבועי של קרצובה ==
+'''אלגוריתם השורש הריבועי של קרצובה''' משתמש באותו עיקרון של [[הפרד ומשול]] כמו אלגוריתם קרצובה לכפל, כדי לחשב שורשים ריבועיים שלמים. את השיטה ניתח באופן פורמלי פול צימרמן (1999).{{הערה|שם=z|1=<span dir="ltr">P. Zimmermann, Karatsuba Square Root, Research report RR-3805, Inria, 1999.</span>|כיווון=שמאל}} השיטה מפצלת את הקלט באופן רקורסיבי לחצי עליון וחצי תחתון, מחשבת את השורש של החצי העליון, ואז מוצאת את החצי התחתון בחישוב אלגברי.
+
+=== האלגוריתם ===
+צימרמן נותן את האלגוריתם הבא:{{הערה|שם=z}}
+* '''קלט:''' <math>n = a_3 b^3 + a_2 b^2 + a_1 b + a_0</math>, עם <math>0 \le a_i \lt b</math> ו-<math>a_3 \ge b/4</math>.
+* '''פלט:''' <math>(s, r)</math> כך ש-<math>s^2 \le n = s^2 + r \lt (s+1)^2</math>.
+# <math>(s', r') \gets \operatorname{SqrtRem}(a_3 b + a_2)</math> (קריאה רקורסיבית).
+# <math>(q, u) \gets \operatorname{DivRem}(r' b + a_1,\ 2s')</math> (מנה ושארית).
+# <math>s \gets s' b + q</math>.
+# <math>r \gets u b + a_0 - q^2</math>.
+# אם <math>r \lt 0</math>: <math>r \gets r + 2s - 1</math> ו-<math>s \gets s - 1</math>.
+# החזר <math>(s, r)</math>.
+
+הרעיון: <math>s'</math> הוא השורש של החצי העליון, כך ש-<math>s' b</math> הוא קירוב טוב לשורש של <math>n</math>, ו-<math>q</math> הוא התיקון לפי [[קירוב לינארי]]: <math>\sqrt{X + \varepsilon} \approx \sqrt X + \frac{\varepsilon}{2\sqrt X}</math>. מכיוון שבכל רמה יש רק קריאה רקורסיבית אחת, על מספר בגודל חצי, וכל השאר הוא חשבון על מספרים בגודל חצי, עלות השורש היא בסדר גודל של עלות כפל (או חילוק) של מספרים באותו גודל.{{הערה|1=<span dir="ltr">בערך האנגלי נכתב שהסיבוכיות הכוללת היא O(n) במספר הסיביות, כי כל רמה מבצעת רק חשבון בזמן לינארי. זה אינו מדויק: בכל רמה יש חילוק וריבוע של מספרים בגודל חצי, שעלותם אינה לינארית; לפי צימרמן, עלות האלגוריתם היא בסדר גודל של עלות כפל של שני מספרים בני n סיביות.</span>|כיווון=שמאל}}
+
+=== השוואה עם כפל קרצובה ===
+{| class="wikitable"
+! תכונה !! כפל קרצובה !! שורש ריבועי בסגנון קרצובה
+|-
+| קריאות רקורסיביות בכל רמה || 3 || 1
+|-
+| המשימה בכל רמה || שלוש מכפלות חלקיות ושילובן || שורש ריבועי רקורסיבי אחד ותיקון אלגברי (חילוק אחד וריבוע אחד)
+|}
+
+=== שימוש והיסטוריה ===
+שיטת קרצובה לשורש ריבועי משמשת בעיקר באריתמטיקה בדיוק שרירותי על מספרים שלמים גדולים מאוד, שבה היא משתלבת יעילות עם חילוק בורניקל–צינגלר ועם כפל קרצובה. את הניתוח הפורמלי הראשון שלה נתן צימרמן (1999).{{הערה|שם=z}} עבודה מעשית מוקדמת יותר כוללת את מרטין גיי (1985),{{הערה|שם=guy}} וגרסאות רקורסיביות מופיעות אצל [[דונלד קנות']] (1998).{{הערה|1=<span dir="ltr">D. E. Knuth, The Art of Computer Programming, Volume 2: Seminumerical Algorithms, 3rd ed., Addison–Wesley, 1998.</span>|כיווון=שמאל}} ספריות מודרניות כמו GMP משתמשות בטכניקות רקורסיביות דומות.
+
+=== מימוש ב-Python ===
+המימוש הבא שלנו של האלגוריתם של צימרמן מחשב בבת אחת את השורש הריבועי השלם <math>s = \lfloor \sqrt n \rfloor</math> ואת השארית <math>r = n - s^2</math>. כדי שהתנאי <math>a_3 \ge b/4</math> יתקיים, כופלים קודם את <math>n</math> בחזקה זוגית של 2 (<math>4^t</math>), ובסוף מחלקים את השורש ב-<math>2^t</math>; זה מותר, כי <math>\lfloor \sqrt{4^t n} \rfloor = \lfloor 2^t \sqrt n \rfloor</math>, ו-<math>\lfloor \lfloor 2^t\sqrt n \rfloor / 2^t \rfloor = \lfloor \sqrt n \rfloor</math>.
+
+<div dir="ltr">
+<pre>
+from math import isqrt
+
+def sqrt_rem(n):
+    """Karatsuba square root (Zimmermann 1999): (s, r) with s = isqrt(n), r = n - s*s."""
+    if n < 1 << 64:                          # base case: small numbers
+        s = isqrt(n)
+        return s, n - s * s
+    k = (n.bit_length() + 3) // 4            # limb size: n < b^4, where b = 2^k
+    t = (4 * k - n.bit_length()) // 2        # normalize so that a3 >= b/4
+    m = n << (2 * t)
+    b = 1 << k
+    a0, a1 = m & (b - 1), (m >> k) & (b - 1)
+    s1, r1 = sqrt_rem(m >> (2 * k))          # recursive call on a3*b + a2
+    q, u = divmod((r1 << k) + a1, 2 * s1)
+    s = (s1 << k) + q
+    r = (u << k) + a0 - q * q
+    if r < 0:                                # at most one correction is needed
+        r += 2 * s - 1
+        s -= 1
+    s >>= t                                  # undo the normalization
+    return s, n - s * s
+
+print(sqrt_rem(12345678901234567890))        # (3513641828, 5763386306)
+</pre>
+</div>
+בדקנו בחישוב את הפונקציה מול <code>math.isqrt</code> על 5000 מספרים אקראיים באורך של עד 4000 סיביות. דוגמאות נוספות: <math>\operatorname{SqrtRem}(2^{32} + 5) = (65536, 5)</math>, ועבור <math>n = 2^{1512} - 1</math> השארית היא בדיוק <math>2s</math>, כי <math>n + 1 = (2^{756})^2</math> הוא ריבוע מושלם.
+
+== בשפות תכנות ==
+בכמה [[שפת תכנות|שפות תכנות]] יש פעולה מיוחדת לחישוב השורש הריבועי השלם, נוסף על השורש הריבועי הכללי, או שאפשר להוסיף אותה בעזרת ספריות. למשל:
+
+{| class="wikitable" style="direction:ltr"
+! שפה !! דוגמת שימוש !! מגרסה
+|-
+| Common Lisp || <code>(isqrt n)</code> ||
+|-
+| Java || <code>n.sqrt()</code> (BigInteger only) || 9
+|-
+| Julia || <code>isqrt(n)</code> || 0.3
+|-
+| PARI/GP || <code>sqrtint(n)</code> ||
+|-
+| Python || <code>math.isqrt(n)</code> || 3.8
+|-
+| Ruby || <code>Integer.sqrt(n)</code> || 2.5.0
+|-
+| Rust || <code>n.isqrt()</code> || 1.84.0
+|-
+| Scheme || <code>(exact-integer-sqrt n)</code> || R<sup>6</sup>RS
+|}
+
+== שבר משולב של שורש ריבועי ==
+את חישוב ה[[שבר משולב|שבר המשולב]] הפשוט של <math>\sqrt c</math> אפשר לבצע בפעולות על מספרים שלמים בלבד, כש-<math>\operatorname{isqrt}(c)</math> משמש כאיבר הראשון. נסמן <math>a_0 = \lfloor \sqrt c \rfloor</math>. אם <math>c</math> ריבוע מושלם, השבר המשולב נגמר מיד: <math>\sqrt c = [a_0]</math>. אחרת השבר המשולב מחזורי:
+:<math>\sqrt c = [a_0; \overline{a_1, a_2, \dots, a_m}],</math>
+כאשר הקו העליון מסמן את החלק שחוזר. את השבר המשולב מקבלים מהנסיגה הבאה, שמשתמשת רק בחשבון שלמים:
+:<math>m_0 = 0, \quad d_0 = 1, \quad a_0 = \lfloor \sqrt c \rfloor,</math>
+ולכל <math>k \ge 0</math>:
+:<math>m_{k+1} = d_k a_k - m_k, \quad d_{k+1} = \frac{c - m_{k+1}^2}{d_k}, \quad a_{k+1} = \left\lfloor \frac{a_0 + m_{k+1}}{d_{k+1}} \right\rfloor.</math>
+מכיוון שיש רק מספר סופי של שלשות אפשריות <math>(m_k, d_k, a_k)</math>, בסופו של דבר אחת מהן חוזרת, ומאותה נקודה השבר המשולב מחזורי. (ידוע גם שהמחזור מסתיים תמיד באיבר <math>2a_0</math>; ראו [[משוואת פל]].)
+
+<div dir="ltr">
+<pre>
+from math import isqrt
+
+def cf_sqrt(c):
+    a0 = isqrt(c)
+    if a0 * a0 == c:
+        return a0, ()
+    m, d, a, period = 0, 1, a0, []
+    while a != 2 * a0:                 # the period ends with 2*a0
+        m = d * a - m
+        d = (c - m * m) // d
+        a = (a0 + m) // d
+        period.append(a)
+    return a0, tuple(period)
+
+for c in (2, 3, 7, 13, 114):
+    print(c, cf_sqrt(c))
+# 2 (1, (2,))   3 (1, (1, 2))   7 (2, (1, 1, 1, 4))   13 (3, (1, 1, 1, 1, 6))   114 (10, (1, 2, 10, 2, 1, 20))
+</pre>
+</div>
+כלומר <math>\sqrt 2 = [1; \overline{2}]</math>, <math>\sqrt 3 = [1; \overline{1, 2}]</math>, <math>\sqrt 7 = [2; \overline{1, 1, 1, 4}]</math>. (בדקנו בחישוב את הפונקציה מול SymPy לכל <math>c \lt 2000</math> שאינו ריבוע.)
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
