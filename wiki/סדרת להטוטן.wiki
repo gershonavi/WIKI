@@ -1,0 +1,74 @@
+ב[[תורת המספרים]], '''סדרת להטוטן''' (juggler sequence) היא [[סדרה (מתמטיקה)|סדרה של מספרים שלמים]] שמתחילה במספר שלם חיובי <math>a_0</math>, וכל איבר בה מוגדר מהקודם לפי [[נוסחת נסיגה|נוסחת הנסיגה]]
+:<math>a_{k+1} = \begin{cases}
+\left\lfloor a_k^{1/2} \right\rfloor, & a_k \equiv 0 \pmod 2, \\
+\left\lfloor a_k^{3/2} \right\rfloor, & a_k \equiv 1 \pmod 2.
+\end{cases}</math>
+כלומר: אם האיבר [[זוגיות (מתמטיקה)|זוגי]], לוקחים את [[שורש ריבועי שלם|השורש הריבועי השלם]] שלו; אם הוא אי-זוגי, לוקחים את החלק השלם של חזקת 3/2 שלו.
+
+== רקע ==
+את סדרות הלהטוטן פרסם המתמטיקאי והסופר האמריקאי קליפורד פיקובר.{{הערה|1=<span dir="ltr">C. A. Pickover, Computers and the Imagination, St. Martin's Press, 1992, Chapter 40.</span>|כיווון=שמאל}} השם בא מהאופי העולה והיורד של הסדרות, כמו כדורים בידיו של להטוטן.{{הערה|1=<span dir="ltr">C. A. Pickover, The Mathematics of Oz: Mental Gymnastics from Beyond the Edge, Cambridge University Press, 2002, Chapter 45: Juggler Numbers, pp. 102–106.</span>|כיווון=שמאל}}
+
+למשל, סדרת הלהטוטן שמתחילה ב-<math>a_0 = 3</math> היא:
+:<math>a_1 = \lfloor 3^{3/2} \rfloor = \lfloor 5.196\ldots \rfloor = 5,</math>
+:<math>a_2 = \lfloor 5^{3/2} \rfloor = \lfloor 11.180\ldots \rfloor = 11,</math>
+:<math>a_3 = \lfloor 11^{3/2} \rfloor = \lfloor 36.482\ldots \rfloor = 36,</math>
+:<math>a_4 = \lfloor 36^{1/2} \rfloor = 6,</math>
+:<math>a_5 = \lfloor 6^{1/2} \rfloor = \lfloor 2.449\ldots \rfloor = 2,</math>
+:<math>a_6 = \lfloor 2^{1/2} \rfloor = \lfloor 1.414\ldots \rfloor = 1.</math>
+
+אם סדרת להטוטן מגיעה ל-1, כל האיברים הבאים שווים ל-1. משערים שכל סדרות הלהטוטן מגיעות בסופו של דבר ל-1. ההשערה נבדקה לכל איברי ההתחלה עד 7110200, אבל לא הוכחה ולא הופרכה.{{הערה|1=<span dir="ltr">derneueschwan.ch/juggler, May 2026.</span>|כיווון=שמאל}} זו בעיה דומה ל[[בעיית 3n+1|השערת קולץ]].
+
+עבור איבר התחלה <math>n</math>, מגדירים את <math>l(n)</math> כמספר הצעדים שהסדרה שמתחילה ב-<math>n</math> צריכה כדי להגיע לראשונה ל-1, ואת <math>h(n)</math> כערך המקסימלי בסדרה. לערכים קטנים של <math>n</math>:
+
+{| class="wikitable" style="direction:ltr; text-align:center"
+! n !! juggler sequence !! l(n) !! h(n)
+|-
+| 2 || 2, 1 || 1 || 2
+|-
+| 3 || 3, 5, 11, 36, 6, 2, 1 || 6 || 36
+|-
+| 4 || 4, 2, 1 || 2 || 4
+|-
+| 5 || 5, 11, 36, 6, 2, 1 || 5 || 36
+|-
+| 6 || 6, 2, 1 || 2 || 6
+|-
+| 7 || 7, 18, 4, 2, 1 || 4 || 18
+|-
+| 8 || 8, 2, 1 || 2 || 8
+|-
+| 9 || 9, 27, 140, 11, 36, 6, 2, 1 || 7 || 140
+|-
+| 10 || 10, 3, 5, 11, 36, 6, 2, 1 || 7 || 36
+|}
+(<math>l(n)</math> ו-<math>h(n)</math> הן הסדרות A007320 ו-A094716 ב-[[האנציקלופדיה המקוונת לסדרות של מספרים שלמים|OEIS]].)
+
+סדרות להטוטן יכולות להגיע לערכים גדולים מאוד לפני שהן יורדות ל-1. למשל, הסדרה שמתחילה ב-<math>a_0 = 37</math> מגיעה לערך מקסימלי של 24906114455136. הארי ג'. סמית מצא שהסדרה שמתחילה ב-<math>a_0 = 48443</math> מגיעה לערכה המקסימלי ב-<math>a_{60}</math>, מספר בן 972,463 ספרות, ומגיעה ל-1 ב-<math>a_{157}</math>.{{הערה|1=<span dir="ltr">H. J. Smith, letter to C. A. Pickover, 27 June 1992.</span>|כיווון=שמאל}} (את כל הנתונים בסעיף בדקנו בחישוב, כולל המקרה של 48443.)
+
+החישוב צריך להיעשות במספרים שלמים בדיוק מלא, ולא בנקודה צפה: <math>\lfloor a^{3/2} \rfloor = \lfloor \sqrt{a^3} \rfloor</math>, ואת זה מחשבים בעזרת שורש ריבועי שלם.
+
+<div dir="ltr">
+<pre>
+from math import isqrt
+
+def juggler(a):
+    seq = [a]
+    while a != 1:
+        a = isqrt(a) if a % 2 == 0 else isqrt(a ** 3)   # floor(a^(1/2)) or floor(a^(3/2))
+        seq.append(a)
+    return seq
+
+print(juggler(9))          # [9, 27, 140, 11, 36, 6, 2, 1]
+print(max(juggler(37)))    # 24906114455136
+</pre>
+</div>
+
+== ראו גם ==
+* [[בעיית 3n+1]]
+* [[שורש ריבועי שלם]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]

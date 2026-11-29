@@ -668,7 +668,7 @@ Additive number theory:
 - [x] Narcissistic number
 - [ ] Perfect digit-to-digit invariant
 - [ ] Perfect digital invariant
-- [ ] Self number
+- [x] Self number
 - [ ] Sum-product number
 - [ ] Arithmetic geometry
 - [ ] Complex multiplication of abelian varieties
