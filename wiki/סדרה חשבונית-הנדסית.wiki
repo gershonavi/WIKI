@@ -1,0 +1,79 @@
+ב[[מתמטיקה]], '''סדרה חשבונית-הנדסית''' (באנגלית: '''arithmetico-geometric sequence''') היא סדרה שמתקבלת מכפל, איבר באיבר, של [[סדרה הנדסית]] באיברים המתאימים של [[סדרה חשבונית]]. '''טור חשבוני-הנדסי''' הוא סכום של איברי סדרה כזו.{{הערה|name=wp|1=<span dir="ltr">Arithmetico-geometric sequence, English Wikipedia.</span>|כיווון=שמאל}} סדרות כאלה מופיעות בשימושים שונים, למשל בחישוב [[תוחלת|תוחלות]] ב[[תורת ההסתברות]], ובעיקר בתהליכי ברנולי.
+
+למשל, הסדרה
+:<math>\frac{0}{1},\ \frac{1}{2},\ \frac{2}{4},\ \frac{3}{8},\ \frac{4}{16},\ \frac{5}{32},\ \dots</math>
+היא סדרה חשבונית-הנדסית: הרכיב החשבוני מופיע במונה, וההנדסי במכנה. סכום הטור <math>\sum_{k\ge1}k/2^k</math> נקרא '''מדרגות גבריאל''', וערכו 2.{{הערה|1=<span dir="ltr">S. G. Swain, Proof Without Words: Gabriel's Staircase, Mathematics Magazine 67 (1994), 209.</span>|כיווון=שמאל}}
+
+השם משמש לפעמים גם לאובייקטים אחרים שמשלבים תכונות של סדרות חשבוניות והנדסיות. למשל, במינוח הצרפתי, "סדרה חשבונית-הנדסית" היא סדרה המקיימת <math>u_{n+1}=au_n+b</math>, שמכלילה גם סדרות חשבוניות (<math>a=1</math>) וגם הנדסיות (<math>b=0</math>). סדרות כאלה הן מקרה פרטי של [[נוסחת נסיגה|נוסחאות נסיגה]] ליניאריות לא הומוגניות מסדר ראשון עם מקדמים קבועים, ופתרונן הוא <math>u_n=a^n\left(u_0-\tfrac b{1-a}\right)+\tfrac b{1-a}</math> כאשר <math>a\ne1</math>.
+
+== האיברים ==
+האיברים של סדרה חשבונית-הנדסית הם מכפלות של איברי סדרה חשבונית בעלת איבר התחלתי <math>a</math> והפרש <math>d</math>, באיברי סדרה הנדסית בעלת איבר התחלתי <math>b</math> ומנה <math>r</math>:
+:<math>t_n=\big(a+(n-1)d\big)\cdot b\,r^{n-1}.</math>
+ארבעת הפרמטרים מיותרים במידת מה, ואפשר לצמצם אותם לשלושה, למשל על ידי <math>b=1</math>. בדוגמה שלמעלה <math>a=0</math>, <math>d=1</math>, <math>b=1</math>, <math>r=\tfrac12</math>.
+
+== סכומים חלקיים ==
+סכום <math>n</math> האיברים הראשונים הוא (עבור <math>r\ne1</math>, ועם <math>b=1</math>)
+:<math>S_n=\sum_{k=1}^n\big(a+(k-1)d\big)r^{k-1}=\frac{a-\big(a+(n-1)d\big)r^n}{1-r}+\frac{dr\,(1-r^{n-1})}{(1-r)^2}.</math>
+'''הוכחה.''' כופלים את <math>S_n</math> ב-<math>r</math> ומחסרים:
+:<math>(1-r)S_n=a+d\,(r+r^2+\cdots+r^{n-1})-\big(a+(n-1)d\big)r^n.</math>
+הסכום שבאמצע הוא [[טור הנדסי]] סופי, <math>\tfrac{r(1-r^{n-1})}{1-r}</math>, וחלוקה ב-<math>1-r</math> נותנת את הנוסחה (בדקנו בחישוב סימבולי).
+
+== הטור האינסופי ==
+אם <math>-1\lt r\lt1</math>, אז <math>r^n\to0</math> וגם <math>nr^n\to0</math>, ולכן סכום הטור האינסופי הוא
+:<math>S=\sum_{k=1}^\infty\big(a+(k-1)d\big)r^{k-1}=\frac a{1-r}+\frac{dr}{(1-r)^2}.</math>
+אם <math>r</math> מחוץ לתחום הזה (ו-<math>a,d</math> אינם שניהם 0), הטור מתבדר. במקרה הפרטי <math>a=0,d=1</math> מתקבלת נוסחת "מדרגות גבריאל":{{הערה|1=<span dir="ltr">E. W. Weisstein, Gabriel's Staircase, MathWorld.</span>|כיווון=שמאל}}
+:<math>\sum_{k=1}^\infty kr^k=\frac r{(1-r)^2}\qquad(|r|\lt1),</math>
+שאפשר להוכיח גם בהחלפת סדר סכימה: <math>\sum_kkr^k=\sum_{k\ge1}\sum_{i\ge k}r^i</math>. עבור <math>r=\tfrac12</math> מתקבל 2.
+
+== דוגמה: תוחלות ==
+* מספר הטלות המטבע הצפוי עד שמתקבל "עץ" הוא <math>\sum_{k\ge1}k\cdot\tfrac1{2^k}=2</math>.
+* מספר הטלות הקובייה הצפוי עד שמתקבל ערך מסוים (למשל 5) הוא <math>\sum_{k\ge1}k\cdot\tfrac16\left(\tfrac56\right)^{k-1}=6</math>.
+באופן כללי, בהתפלגות גאומטרית עם הסתברות הצלחה <math>p</math>, התוחלת היא <math>\sum_kkp(1-p)^{k-1}=p\cdot\tfrac1{p^2}=\tfrac1p</math> (בדקנו בחישוב את שתי הדוגמאות).
+
+== קוד ==
+<div dir="ltr"><pre>
+import sympy as sp
+from fractions import Fraction
+
+a, d, r, k, n = sp.symbols('a d r k n')
+for N in range(1, 8):
+    S = sum((a + (j - 1) * d) * r ** (j - 1) for j in range(1, N + 1))
+    closed = (a - (a + (N - 1) * d) * r ** N) / (1 - r) + d * r * (1 - r ** (N - 1)) / (1 - r) ** 2
+    assert sp.simplify(S - closed) == 0
+print("partial-sum formula checked for n = 1..7")
+
+infinite = sp.summation((a + (k - 1) * d) * r ** (k - 1), (k, 1, sp.oo))
+print("infinite sum (|r| < 1):", sp.simplify(sp.piecewise_fold(infinite).args[0][0]))
+print("Gabriel's staircase:", sp.simplify(sp.summation(k * r ** k, (k, 1, sp.oo)).args[0][0]))
+
+print("sum k / 2^k:", sp.summation(k / 2 ** k, (k, 1, sp.oo)))
+print("dice:", sp.summation(k * sp.Rational(1, 6) * sp.Rational(5, 6) ** (k - 1), (k, 1, sp.oo)))
+print("partial sums of k/2^k:", [str(sum(Fraction(j, 2 ** j) for j in range(1, m + 1))) for m in range(1, 8)])
+
+u, b_ = sp.symbols('u b')
+A = sp.Rational(3)
+seq = [sp.Integer(5)]
+for _ in range(6):
+    seq.append(A * seq[-1] + 4)
+print("u_(n+1) = 3u_n + 4 from 5:", seq,
+      all(seq[m] == A ** m * (5 - sp.Rational(4) / (1 - A)) + sp.Rational(4) / (1 - A) for m in range(7)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+partial-sum formula checked for n = 1..7
+infinite sum (|r| < 1): (d + (-a + d)*(r - 1))/(r - 1)**2
+Gabriel's staircase: r/(r - 1)**2
+sum k / 2^k: 2
+dice: 6
+partial sums of k/2^k: ['1/2', '1', '11/8', '13/8', '57/32', '15/8', '247/128']
+u_(n+1) = 3u_n + 4 from 5: [5, 19, 61, 187, 565, 1699, 5101] True
+</pre></div>
+
+== ראו גם ==
+* [[סדרה חשבונית]]
+* [[סדרה הנדסית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
