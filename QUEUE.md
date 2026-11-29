@@ -727,7 +727,7 @@ Additive number theory:
 - [ ] Ehrhart's volume conjecture
 - [ ] Klein polyhedron
 - [x] Minkowski–Hlawka theorem
-- [ ] Nosarzewska's inequality
+- [x] Nosarzewska's inequality
 - [x] Schinzel's theorem
 - [ ] Core partition
 - [ ] Plane partition
