@@ -473,7 +473,7 @@ Additive number theory:
 - [ ] Contou-Carrère symbol
 - [x] Covering set
 - [ ] Cube (algebra)
-- [ ] Cunningham number
+- [x] Cunningham number
 - [ ] Cyclic number (group theory)
 - [ ] Deformation ring
 - [x] Digit sum
