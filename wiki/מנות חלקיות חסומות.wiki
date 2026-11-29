@@ -1,0 +1,85 @@
+ב[[מתמטיקה]], ובמיוחד בתורה האנליטית של [[שבר משולב|שברים משולבים]] פשוטים, אומרים ששבר משולב פשוט אינסופי <math>x</math> הוא '''בעל מנות חלקיות חסומות''' (באנגלית: '''restricted partial quotients''') אם סדרת המכנים החלקיים שלו חסומה. כלומר, אם
+:<math>x = [a_0;a_1,a_2,\dots] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{a_3 + \cfrac{1}{a_4 + \ddots}}}},</math>
+אז קיים מספר שלם חיובי <math>M</math> כך שכל המכנים החלקיים (השלמים) <math>a_i</math> קטנים או שווים ל-<math>M</math>.{{הערה|1=<span dir="ltr">A. M. Rockett, P. Szüsz, Continued Fractions, World Scientific, 1992.</span>|כיווון=שמאל}}
+
+למשל, <math>\sqrt3=[1;1,2,1,2,\dots]</math> בעל מנות חלקיות חסומות (עם <math>M=2</math>), ואילו <math>e=[2;1,2,1,1,4,1,1,6,\dots]</math> אינו כזה, כי המקדמים <math>2,4,6,\dots</math> גדלים ללא גבול.
+
+== שברים משולבים מחזוריים ==
+[[שבר משולב מחזורי]] פשוט מורכב מבלוק התחלתי סופי של מכנים חלקיים ואחריו בלוק שחוזר על עצמו. אם
+:<math>\zeta = [a_0;a_1,a_2,\dots,a_k,\overline{a_{k+1},a_{k+2},\dots,a_{k+m}}],</math>
+אז <math>\zeta</math> הוא [[אי-רציונל ריבועי]], וההצגה שלו כשבר משולב פשוט מחזורית. ברור שכל שבר משולב מחזורי הוא בעל מנות חלקיות חסומות, כי אף מכנה חלקי אינו גדול מהגדול שבין <math>a_0,\dots,a_{k+m}</math>. מבחינה היסטורית, מתמטיקאים חקרו שברים משולבים מחזוריים לפני שבחנו את המושג הכללי יותר של מנות חלקיות חסומות.
+
+מספר בעל מנות חלקיות חסומות הוא בדיוק מספר '''שאינו ניתן לקירוב טוב''' (badly approximable): קיים <math>c\gt 0</math> כך ש-<math>\left|x-\tfrac pq\right|\gt \tfrac{c}{q^2}</math> לכל שבר <math>\tfrac pq</math>. זה נובע מכך שהמרחק של <math>x</math> מהמנה המתקרבת <math>\tfrac{p_n}{q_n}</math> הוא בערך <math>\tfrac{1}{a_{n+1}q_n^2}</math>.
+
+== שברים משולבים חסומים וקבוצת קנטור ==
+[[קבוצת קנטור]] <math>C</math> היא [[קבוצה ממידה אפס]], ובכל זאת אפשר לבנות ממנה [[קטע ממשי]] שלם בעזרת חיבור: כל מספר ממשי בקטע <math>[0,2]</math> הוא סכום של שני איברים של <math>C</math>. ההוכחה הרגילה לתכונות של קבוצת קנטור מבוססת על "ניקוב חור" באמצע קטע, אחר כך ניקוב חורים בתת-הקטעים שנותרו, וחזרה על התהליך עד אינסוף.
+
+הוספה של מנה חלקית נוספת לשבר משולב סופי דומה במובנים רבים לתהליך הזה של ניקוב חור בקטע של מספרים ממשיים. גודל ה"חור" תלוי במכנה החלקי הבא שנבחר: הוא קטן ככל שהמכנה גדול, וכשהמכנה החלקי הבא הוא 1 המרווח בין מנות מתקרבות עוקבות הוא הגדול ביותר. כדי לנסח את המשפטים במדויק, נסמן ב-<math>\mathrm{CF}(M)</math> את קבוצת השברים המשולבים החסומים שערכם בקטע הפתוח <math>(0,1)</math> ושמכניהם החלקיים חסומים על ידי <math>M</math>:
+:<math>\mathrm{CF}(M) = \{[0;a_1,a_2,a_3,\dots]: 1 \leq a_i \leq M \}.</math>
+
+בטיעון מקביל לזה שמשמש לבניית קבוצת קנטור מקבלים שתי תוצאות מעניינות, שהוכיח מרשל הול ב-1947:{{הערה|1=<span dir="ltr">M. Hall, On the Sum and Product of Continued Fractions, Annals of Mathematics 48 (1947), 966–993.</span>|כיווון=שמאל}}
+* אם <math>M \ge 4</math>, כל מספר ממשי בקטע
+:<math>\left(2\,[0;\overline{M,1}],\ 2\,[0;\overline{1,M}]\right) = \left(\frac{\sqrt{M^2 + 4M} - M}{M},\ \sqrt{M^2 + 4M} - M \right)</math>
+: הוא סכום של שני איברים של <math>\mathrm{CF}(M)</math>.
+* חישוב פשוט מראה ש-<math>[0;\overline{1,M}]-[0;\overline{M,1}]\ge\tfrac{1}{2}</math> כאשר <math>M\ge 4</math>, ולכן אורך הקטע הנ"ל לפחות 1. מכאן שאם <math>M\ge 4</math>, כל מספר ממשי ניתן להצגה בצורה <math>n+x_1+x_2</math>, כאשר <math>n</math> שלם ו-<math>x_1,x_2\in\mathrm{CF}(M)</math>.
+
+=== חישוב קצות הקטע ===
+נסמן <math>x=[0;\overline{1,M}]</math>. מתקיים <math>x=\cfrac{1}{1+\cfrac{1}{M+x}}=\frac{M+x}{M+x+1}</math>, ולכן <math>x^2+Mx-M=0</math> ו-
+:<math>x=\frac{\sqrt{M^2+4M}-M}{2}.</math>
+עבור <math>y=[0;\overline{M,1}]</math> מתקיים <math>y=\tfrac{1}{M+x}</math>, ומהמשוואה של <math>x</math> נובע <math>M+x=\tfrac{M}{x}</math>, ולכן <math>y=\tfrac{x}{M}</math>. מכאן ש-<math>2y=\tfrac{\sqrt{M^2+4M}-M}{M}</math> ו-<math>2x=\sqrt{M^2+4M}-M</math>, כמו בנוסחה. ההפרש הוא <math>x-y=x\left(1-\tfrac1M\right)</math>.
+
+'''דוגמה.''' עבור <math>M=4</math>: <math>\sqrt{32}-4=4\sqrt2-4</math>, ולכן הקטע הוא <math>\left(\sqrt2-1,\ 4(\sqrt2-1)\right)\approx(0.4142,\ 1.6569)</math>, שאורכו כ-1.24. ההפרש <math>x-y=(2\sqrt2-2)\cdot\tfrac34\approx 0.621</math> אכן גדול מ-<math>\tfrac12</math>.
+
+== השערת זרמבה ==
+סטניסלב קריסטין זרמבה שיער שקיים קבוע מוחלט <math>A</math> כך שלכל מספר טבעי <math>q</math> יש שבר <math>\tfrac{a}{q}</math> עם <math>a</math> [[מספרים זרים|זר]] ל-<math>q</math>, שכל המנות החלקיות שלו (פרט ל-<math>a_0</math>) אינן גדולות מ-<math>A</math>. הבחירה <math>A = 5</math> מתיישבת עם הנתונים המספריים. השערות נוספות מקטינות את הערך הזה עבור כל המכנים הגדולים דיים. ז'אן בורגן ואלכס קונטורוביץ' הוכיחו שאפשר לבחור <math>A</math> כך שהמסקנה נכונה לקבוצה של מכנים בעלת [[צפיפות (תורת המספרים)|צפיפות]] 1.{{הערה|1=<span dir="ltr">J. Bourgain, A. Kontorovich, On Zaremba's conjecture, Annals of Mathematics 180 (2014), 137–196.</span>|כיווון=שמאל}}
+
+'''דוגמה.''' עבור <math>q=6</math>, המונים הזרים ל-6 בקטע הם 1 ו-5: <math>\tfrac16=[0;6]</math> ו-<math>\tfrac56=[0;1,5]</math>. לכן עבור <math>q=6</math> אי אפשר להסתפק ב-<math>A=4</math>. בדקנו בחישוב שעד 3000 יש רק שלושה מכנים שדורשים <math>A=5</math>: 6, 54 ו-150. כל שאר המכנים מסתפקים ב-<math>A\le 4</math>, ורובם הגדול ב-<math>A\le 3</math> (עד 1000: 417 מכנים עם <math>A=2</math>, 556 עם <math>A=3</math>, 23 עם <math>A=4</math> ו-3 עם <math>A=5</math>).
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת, לכל מכנה <math>q</math>, את הערך הקטן ביותר של <math>A</math> שמתאים לו בהשערת זרמבה, ובודקת את קצות הקטע של הול עבור <math>M=4</math>.
+<div dir="ltr"><pre>
+from math import gcd, sqrt
+from collections import Counter
+
+def max_quotient(a, q):
+    """Largest partial quotient of a/q (after a0 = 0), for 0 < a < q."""
+    m = 0
+    num, den = q, a          # a/q = [0; q/a ...]
+    while den:
+        t = num // den
+        m = max(m, t)
+        num, den = den, num - t * den
+    return m
+
+def zaremba(q):
+    if q == 1:
+        return 1
+    return min(max_quotient(a, q) for a in range(1, q) if gcd(a, q) == 1)
+
+need = {q: zaremba(q) for q in range(2, 1001)}
+print(sorted(Counter(need.values()).items()))
+print([q for q in need if need[q] == 5])
+
+M = 4
+s = sqrt(M * M + 4 * M)
+x = (s - M) / 2              # [0; 1, M, 1, M, ...]
+y = x / M                    # [0; M, 1, M, 1, ...]
+print(round(2 * y, 6), round(2 * x, 6), round(x - y, 6))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[(2, 417), (3, 556), (4, 23), (5, 3)]
+[6, 54, 150]
+0.414214 1.656854 0.62132
+</pre></div>
+
+== ראו גם ==
+* [[שבר משולב מחזורי]]
+* [[אי-רציונל ריבועי]]
+* [[קירוב דיופנטי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
+[[קטגוריה:תורת המספרים]]

@@ -695,7 +695,7 @@ Additive number theory:
 - [ ] Lévy's constant
 - [ ] Markov constant
 - [x] Periodic continued fraction
-- [ ] Restricted partial quotients
+- [x] Restricted partial quotients
 - [ ] Śleszyński–Pringsheim theorem
 - [ ] Solving quadratic equations with continued fractions
 - [ ] Stern–Brocot tree
