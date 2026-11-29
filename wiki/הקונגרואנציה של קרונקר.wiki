@@ -1,0 +1,75 @@
+ב[[מתמטיקה]], '''הקונגרואנציה של קרונקר''' (באנגלית: '''Kronecker's congruence'''), שהציג [[לאופולד קרונקר]], קובעת ש-
+:<math>\Phi_p(x,y)\equiv (x-y^p)(x^p-y)\pmod p,</math>
+כאשר <math>p</math> ראשוני ו-<math>\Phi_p(x,y)</math> הוא הפולינום המודולרי מסדר <math>p</math> (ראו [[משוואה מודולרית]]).{{הערה|1=<span dir="ltr">S. Lang, Elliptic Functions, 2nd ed., Graduate Texts in Mathematics 112, Springer, 1987.</span>|כיווון=שמאל}}
+
+== הפולינום המודולרי ==
+יהי <math>j</math> ה[[אינווריאנט j|פונקציה המודולרית האליפטית]] (האינווריאנט <math>j</math>). הפולינום המודולרי מסדר <math>n</math> מוגדר כ-
+:<math>\Phi_n(x,j(\tau)) = \prod_{\gamma} \bigl(x-j(\gamma\tau)\bigr),</math>
+כאשר <math>\gamma\tau=\tfrac{a\tau+b}{d}</math> עובר על כל המטריצות <math>\left(\begin{smallmatrix}a&b\\0&d\end{smallmatrix}\right)</math> עם <math>ad=n</math>, <math>0\le b\lt d</math> ו-<math>\gcd(a,b,d)=1</math>.{{הערה|1=בערך האנגלי נכתב שהמכפלה היא על "מחלקות של שלמים ריבועיים מדומים בעלי דיסקרימיננטה <math>n</math>". זה תיאור אחר (של פולינום המחלקות), ולא של הפולינום המודולרי; כאן הבאנו את ההגדרה הסטנדרטית.}} עבור <math>n=p</math> ראשוני יש <math>p+1</math> גורמים: <math>j(p\tau)</math> ו-<math>j\!\left(\tfrac{\tau+b}{p}\right)</math> עבור <math>b=0,\dots,p-1</math>. התוצאה היא פולינום סימטרי <math>\Phi_p(x,y)\in\mathbb{Z}[x,y]</math>, ממעלה <math>p+1</math> בכל משתנה, שמקיים <math>\Phi_p(j(\tau),j(p\tau))=0</math>.
+
+== הסבר ==
+אפשר להבין את הקונגרואנציה בעזרת פיתוח q. נסמן <math>q=e^{2\pi i\tau}</math>; אז <math>j(\tau)=q^{-1}+744+196884q+\cdots</math> עם מקדמים שלמים. מודולו <math>p</math>, לפי "חלום הסטודנט" (<math>(a+b)^p\equiv a^p+b^p</math>), מתקיים <math>j(p\tau)=j(q^p)\equiv j(q)^p</math>. לכן אחד הגורמים במכפלה, <math>x-j(p\tau)</math>, שקול ל-<math>x-j^p</math>. ב-<math>p</math> הגורמים האחרים מופיעים <math>q^{1/p}</math> ושורש יחידה <math>\zeta_p</math>. מודולו האידיאל <math>(1-\zeta_p)</math>, שמכיל את <math>p</math>, כל הגורמים <math>x-j\!\left(\tfrac{\tau+b}{p}\right)</math> שקולים ל-<math>x-j(\tau/p)</math>, ולכן מכפלתם שקולה ל-<math>\left(x-j(\tau/p)\right)^p\equiv x^p-j(\tau/p)^p\equiv x^p-j(\tau)</math>. מכיוון שמקדמי <math>\Phi_p</math> שלמים, הקונגרואנציה מודולו <math>1-\zeta_p</math> גוררת קונגרואנציה מודולו <math>p</math>. כך מתקבל <math>\Phi_p(x,j)\equiv(x-j^p)(x^p-j)</math>.
+
+הקונגרואנציה של קרונקר חשובה בתורת הכפל המרוכב, ובפרט בהוכחה שערכי <math>j</math> בנקודות ריבועיות מדומות הם [[מספר אלגברי|שלמים אלגבריים]] שיוצרים את שדה המחלקה של [[שדה ריבועי]] מדומה (ראו [[שדה המחלקה של הילברט]]).
+
+== דוגמה: p = 2 ==
+הפולינום המודולרי מסדר 2 הוא
+:<math>\begin{align}\Phi_2(x,y) ={}& x^3 + y^3 - x^2y^2 + 1488(x^2y + xy^2) - 162000(x^2 + y^2) \\ &+ 40773375xy + 8748000000(x + y) - 157464000000000.\end{align}</math>
+מודולו 2 נשארים רק המחוברים עם מקדם אי-זוגי:
+:<math>\Phi_2(x,y)\equiv x^3+y^3+x^2y^2+xy \pmod 2,</math>
+ואכן <math>(x-y^2)(x^2-y)=x^3-xy-x^2y^2+y^3\equiv x^3+y^3+x^2y^2+xy \pmod 2</math>.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת את פיתוח q של <math>j</math> מתוך <math>E_4^3/\Delta</math>, בודקת ש-<math>\Phi_2(j(q),j(q^2))</math> מתאפס (עד הסדר שחושב), ובודקת את הקונגרואנציה של קרונקר עבור <math>p=2</math>.
+<div dir="ltr"><pre>
+from sympy import symbols, expand, Poly, divisor_sigma, Rational
+
+X, Y, q = symbols("X Y q")
+N = 12
+
+def mul(a, b):
+    c = [0] * (N + 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b[:N + 1 - i]):
+            c[i + j] += x * y
+    return c
+
+def inv(a):
+    b = [0] * (N + 1)
+    b[0] = Rational(1, a[0])
+    for n in range(1, N + 1):
+        b[n] = -sum(a[k] * b[n - k] for k in range(1, n + 1)) / a[0]
+    return b
+
+E4 = [1] + [240 * int(divisor_sigma(n, 3)) for n in range(1, N + 1)]
+P = [1] + [0] * N                       # prod (1 - q^n)^24 = Delta / q
+for n in range(1, N + 1):
+    f = [0] * (N + 1); f[0] = 1; f[n] = -1
+    for _ in range(24):
+        P = mul(P, f)
+jq = mul(mul(mul(E4, E4), E4), inv(P))  # q * j(q)
+print(jq[:5])
+
+Phi2 = (X**3 + Y**3 - X**2 * Y**2 + 1488 * (X**2 * Y + X * Y**2)
+        - 162000 * (X**2 + Y**2) + 40773375 * X * Y
+        + 8748000000 * (X + Y) - 157464000000000)
+j1 = sum(jq[n] * q ** (n - 1) for n in range(N + 1))
+j2 = sum(jq[n] * q ** (2 * (n - 1)) for n in range(N // 2 + 1))
+low = Poly(expand(Phi2.subs({X: j1, Y: j2}) * q**6), q).all_coeffs()[::-1][:8]
+print(low)                               # coefficients of q^-6 ... q^1 vanish
+
+diff = expand(Phi2 - (X - Y**2) * (X**2 - Y))
+print(all(c % 2 == 0 for c in Poly(diff, X, Y).coeffs()))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+[1, 744, 196884, 21493760, 864299970]
+[0, 0, 0, 0, 0, 0, 0, 0]
+True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
+[[קטגוריה:חשבון מודולרי]]

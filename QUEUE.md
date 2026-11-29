@@ -581,7 +581,7 @@ Additive number theory:
 - [x] Glaisher's theorem
 - [x] Hilbert's irreducibility theorem
 - [ ] Katz–Lang finiteness theorem
-- [ ] Kronecker's congruence
+- [x] Kronecker's congruence
 - [x] Kummer's theorem
 - [x] Lambek–Moser theorem
 - [x] Lamé's theorem
