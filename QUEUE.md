@@ -790,7 +790,7 @@ Additive number theory:
 - [x] Recamán's sequence
 - [ ] Spt function
 - [ ] Størmer number
-- [ ] Strobogrammatic number
+- [x] Strobogrammatic number
 - [ ] Sublime number
 - [ ] Super-Poulet number
 - [x] Superfactorial
