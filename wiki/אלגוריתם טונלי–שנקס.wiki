@@ -1,0 +1,227 @@
+'''אלגוריתם טונלי–שנקס''' (ששנקס כינה אותו אלגוריתם RESSOL) הוא [[אלגוריתם]] ב[[חשבון מודולרי]] לפתרון קונגרואנציה מהצורה <math>r^2 \equiv n \pmod p</math>, כאשר <math>p</math> [[מספר ראשוני|ראשוני]]: כלומר, למציאת שורש ריבועי של <math>n</math> מודולו <math>p</math>.
+
+אי אפשר להשתמש באלגוריתם טונלי–שנקס למודולוס פריק: מציאת שורשים ריבועיים מודולו מספרים פריקים שקולה מבחינה חישובית ל[[פירוק לגורמים|פירוק המספר לגורמים]].{{הערה|1=<span dir="ltr">O. Goldreich, Computational Complexity: A Conceptual Perspective, Cambridge University Press, 2008, p. 588.</span>|כיווון=שמאל}}
+
+גרסה שקולה של האלגוריתם, אך מעט מסורבלת יותר, פיתח אלברטו טונלי ב-1891.{{הערה|1=<span dir="ltr">V. Diekert, M. Kufleitner, G. Rosenberger, U. Hertrampf, Discrete Algebraic Methods: Arithmetic, Cryptography, Automata and Groups, De Gruyter, 2016, pp. 163–165.</span>|כיווון=שמאל}}{{הערה|שם=dickson|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, vol. 1, Carnegie Institution of Washington, 1919, pp. 215–216.</span>|כיווון=שמאל}} הגרסה המתוארת כאן פותחה באופן בלתי תלוי על ידי [[דניאל שנקס]] ב-1973. שנקס הסביר שאיחר ללמוד על המקורות ההיסטוריים האלה כי השאיל לחבר את הכרך הראשון של ''History of the Theory of Numbers'' של [[לאונרד יוג'ין דיקסון|דיקסון]], והכרך לא הוחזר לו מעולם.{{הערה|שם=shanks|1=<span dir="ltr">D. Shanks, Five number-theoretic algorithms, Proceedings of the Second Manitoba Conference on Numerical Mathematics, 1973, pp. 51–70.</span>|כיווון=שמאל}}
+
+לפי דיקסון,{{הערה|שם=dickson}} האלגוריתם של טונלי יכול לחשב שורשים ריבועיים גם מודולו חזקות של ראשוניים <math>p^\lambda</math>, ולא רק מודולו ראשוניים.
+
+== הרעיונות המרכזיים ==
+בהינתן <math>n</math> שונה מאפס וראשוני <math>p > 2</math> (ולכן אי-זוגי), הקריטריון של אוילר אומר של-<math>n</math> יש שורש ריבועי (כלומר <math>n</math> הוא [[שארית ריבועית]]) [[אם ורק אם]]
+:<math>n^{\frac{p-1}{2}} \equiv 1 \pmod p.</math>
+לעומת זאת, אם למספר <math>z</math> אין שורש ריבועי (הוא אי-שארית), הקריטריון של אוילר אומר ש-
+:<math>z^{\frac{p-1}{2}} \equiv -1 \pmod p.</math>
+לא קשה למצוא <math>z</math> כזה, כי לחצי מהמספרים בין 1 ל-<math>p-1</math> יש התכונה הזו. לכן נניח שיש בידינו אי-שארית כזו.
+
+על ידי חלוקה חוזרת ב-2 אפשר לכתוב <math>p-1 = Q 2^S</math>, כאשר <math>Q</math> אי-זוגי. אם ננסה
+:<math>R \equiv n^{\frac{Q+1}{2}} \pmod p,</math>
+אז <math>R^2 \equiv n^{Q+1} = n \cdot n^Q \pmod p</math>. אם <math>t \equiv n^Q \equiv 1 \pmod p</math>, אז <math>R</math> הוא שורש ריבועי של <math>n</math>. אחרת, עבור <math>M = S</math>, הערכים <math>R</math> ו-<math>t</math> מקיימים:
+* <math>R^2 \equiv nt \pmod p</math>; וגם
+* <math>t</math> הוא שורש מסדר <math>2^{M-1}</math> של 1, כי <math>t^{2^{M-1}} = t^{2^{S-1}} \equiv n^{Q 2^{S-1}} = n^{\frac{p-1}{2}} \equiv 1</math>.
+
+אם, בהינתן <math>R</math> ו-<math>t</math> המקיימים את התנאים האלה עבור <math>M</math> מסוים (כש-<math>R</math> עדיין אינו שורש ריבועי של <math>n</math>), אפשר לחשב בקלות <math>R</math> ו-<math>t</math> חדשים המקיימים אותם עבור <math>M - 1</math>, אז אפשר לחזור על כך עד ש-<math>t</math> יהיה שורש מסדר <math>2^0</math> של 1, כלומר <math>t = 1</math>. בשלב הזה <math>R</math> הוא שורש ריבועי של <math>n</math>.
+
+אפשר לבדוק אם <math>t</math> הוא שורש מסדר <math>2^{M-2}</math> של 1 על ידי העלאתו בריבוע <math>M-2</math> פעמים ובדיקה אם התוצאה היא 1. אם כן, אין צורך לעשות דבר, כי אותם <math>R</math> ו-<math>t</math> מתאימים. אם לא, <math>t^{2^{M-2}}</math> חייב להיות <math>-1</math>: הריבוע שלו הוא 1, ומודולו ראשוני יש ל-1 רק שני שורשים ריבועיים, 1 ו-<math>-1</math>.
+
+כדי למצוא זוג חדש <math>R</math> ו-<math>t</math>, אפשר להכפיל את <math>R</math> בגורם <math>b</math> שייקבע בהמשך. אז צריך להכפיל את <math>t</math> ב-<math>b^2</math> כדי לשמור על <math>R^2 \equiv nt \pmod p</math>. לכן, כש-<math>t^{2^{M-2}} = -1</math>, צריך למצוא גורם <math>b^2</math> כך ש-<math>tb^2</math> יהיה שורש מסדר <math>2^{M-2}</math> של 1, או באופן שקול, ש-<math>b^2</math> יהיה שורש מסדר <math>2^{M-2}</math> של <math>-1</math>.
+
+הטריק הוא להשתמש ב-<math>z</math>, האי-שארית הידועה. הקריטריון של אוילר עבור <math>z</math> אומר ש-<math>z^Q</math> הוא שורש מסדר <math>2^{S-1}</math> של <math>-1</math>. לכן העלאה חוזרת בריבוע של <math>z^Q</math> נותנת סדרה של שורשים מסדר <math>2^i</math> של <math>-1</math>, ואפשר לבחור מתוכה את המתאים כ-<math>b</math>. עם מעט ניהול משתנים וכיווץ של מקרים טריוויאליים, מתקבל האלגוריתם הבא.
+
+== האלגוריתם ==
+הפעולות וההשוואות על איברי [[חבורת אוילר|החבורה הכפלית של השלמים מודולו <math>p</math>]] מתבצעות כולן מודולו <math>p</math>.
+
+'''קלט:'''
+* <math>p</math>, ראשוני;
+* <math>n</math>, איבר של <math>\mathbb{Z}/p\mathbb{Z}</math> שעבורו לקונגרואנציה <math>r^2 = n</math> יש פתרונות, כלומר <math>n</math> [[שארית ריבועית]] מודולו <math>p</math>.
+
+'''פלט:'''
+* <math>r</math> ב-<math>\mathbb{Z}/p\mathbb{Z}</math> שעבורו <math>r^2 = n</math>.
+
+'''האלגוריתם:'''
+# מוציאים חזקות של 2 ומוצאים <math>Q</math> ו-<math>S</math> כך ש-<math>p-1=Q 2^S</math> עם <math>Q</math> אי-זוגי.
+# מחפשים <math>z</math> ב-<math>\mathbb{Z}/p\mathbb{Z}</math> שהוא אי-שארית ריבועית.
+#* מחצית מהאיברים הם אי-שאריות ריבועיות.
+#* אפשר לבדוק מועמדים בקריטריון של אוילר או בחישוב [[סימן יעקובי]].
+# מציבים
+#:<math>\begin{align}
+M &\leftarrow S \\
+c &\leftarrow z^Q \\
+t &\leftarrow n^Q \\
+R &\leftarrow n^\frac{Q+1}{2}
+\end{align}</math>
+# לולאה:
+#* אם <math>t = 0</math>, מחזירים <math>r = 0</math>.
+#* אם <math>t = 1</math>, מחזירים <math>r = R</math>.
+#* אחרת, בעזרת העלאה חוזרת בריבוע מוצאים את ה-<math>i</math> הקטן ביותר, <math>0 \lt i \lt M</math>, כך ש-<math>t^{2^i} = 1</math>.
+#* מציבים <math>b \leftarrow c^{2^{M-i-1}}</math>, ואז
+#*:<math>\begin{align}
+M &\leftarrow i \\
+c &\leftarrow b^2 \\
+t &\leftarrow tb^2 \\
+R &\leftarrow Rb
+\end{align}</math>
+
+אחרי שמצאנו פתרון <math>r</math>, הפתרון השני הוא <math>-r \pmod p</math>. אם ה-<math>i</math> הקטן ביותר שעבורו <math>t^{2^i} = 1</math> הוא <math>M</math>, אז לקונגרואנציה אין פתרון, כלומר <math>n</math> אינו שארית ריבועית.
+
+האלגוריתם שימושי בעיקר כאשר <math>p \equiv 1 \pmod 4</math>.
+
+עבור ראשוניים שבהם <math>p \equiv 3 \pmod 4</math>, הפתרונות האפשריים הם <math>r = \pm n^{\frac{p+1}{4}}\pmod p</math>. אם הם מקיימים <math>r^2 \equiv n \pmod p</math>, אלה הפתרונות היחידים. אם לא, אז <math>r^2 \equiv -n \pmod p</math>, <math>n</math> אי-שארית ריבועית ואין פתרונות. הסיבה: <math>r^2 = n^{\frac{p+1}{2}} = n\cdot n^{\frac{p-1}{2}} \equiv \pm n</math> לפי הקריטריון של אוילר. (במקרה הזה <math>S = 1</math>, והאלגוריתם הכללי מתנוון בדיוק לנוסחה הזו.) למשל, עבור <math>p = 23</math> ו-<math>n = 6</math>: <math>6^{6} = 46\,656 \equiv 12 \pmod{23}</math>, ואכן <math>12^2 = 144 = 6\cdot 23 + 6 \equiv 6</math>; השורש השני הוא <math>-12 \equiv 11</math>.
+
+== הוכחה ==
+נראה שבתחילת כל סיבוב של הלולאה מתקיימות השמורות הבאות:
+* <math>c^{2^{M-1}} = -1</math>
+* <math>t^{2^{M-1}} = 1</math>
+* <math>R^2 = tn</math>
+
+בהתחלה:
+* <math>c^{2^{M-1}} = z^{Q2^{S-1}} = z^\frac{p-1}{2} = -1</math> (כי <math>z</math> אי-שארית ריבועית, לפי הקריטריון של אוילר);
+* <math>t^{2^{M-1}} = n^{Q2^{S-1}} = n^\frac{p-1}{2} = 1</math> (כי <math>n</math> שארית ריבועית);
+* <math>R^2 = n^{Q+1} = tn</math>.
+
+בכל סיבוב, אם <math>M'</math>, <math>c'</math>, <math>t'</math> ו-<math>R'</math> הם הערכים החדשים שמחליפים את <math>M</math>, <math>c</math>, <math>t</math> ו-<math>R</math>:
+* <math>c'^{2^{M'-1}} = (b^2)^{2^{i-1}} = c^{2^{M-i}2^{i-1}} = c^{2^{M-1}} = -1</math>;
+* <math>t'^{2^{M'-1}} = (tb^2)^{2^{i-1}} = t^{2^{i-1}}b^{2^i} = (-1) \cdot (-1) = 1</math>, כי:
+** <math>t^{2^{i-1}} = -1</math>, משום ש-<math>t^{2^i} = 1</math> אבל <math>t^{2^{i-1}} \neq 1</math> (<math>i</math> הוא הערך הקטן ביותר שעבורו <math>t^{2^i} = 1</math>);
+** <math>b^{2^i} = c^{2^{M-i-1}2^i}= c^{2^{M-1}} = -1</math>;
+* <math>R'^2 = R^2b^2 = tnb^2 = t'n</math>.
+
+מ-<math>t^{2^{M-1}} = 1</math> ומהבדיקה <math>t = 1</math> בתחילת הלולאה, אנחנו רואים שתמיד נמצא <math>i</math> בתחום <math>0 \lt i \lt M</math> שעבורו <math>t^{2^i} = 1</math>. הערך של <math>M</math> קטן ממש בכל סיבוב, ולכן האלגוריתם בהכרח עוצר. כשמגיעים לתנאי <math>t = 1</math> ועוצרים, השמורה האחרונה נותנת <math>R^2 = n</math>.
+
+=== הסדר של <math>t</math> ===
+אפשר לנסח את השמורות גם בעזרת ה[[סדר (תורת החבורות)|סדר]] של האיברים:
+* <math>\operatorname{ord}(c) = 2^M</math>
+* <math>\operatorname{ord}(t) \mid 2^{M-1}</math>
+* <math>R^2 = tn</math>, כמו קודם.
+
+כל צעד של האלגוריתם מעביר את <math>t</math> לתת-חבורה קטנה יותר: הוא מודד את הסדר המדויק של <math>t</math> ומכפיל אותו באיבר מאותו סדר. ראו גם [[סדר כפלי]].
+
+== דוגמאות ==
+=== <math>r^2 \equiv 5 \pmod{41}</math> ===
+41 ראשוני כנדרש, ו-<math>41 \equiv 1 \pmod 4</math>. לפי הקריטריון של אוילר 5 שארית ריבועית: <math>5^{\frac{41-1}{2}} = 5^{20} = 1</math> (כמו קודם, כל הפעולות ב-<math>(\mathbb{Z}/41\mathbb{Z})^\times</math> מתבצעות מודולו 41).
+# <math>p-1 = 40 = 5 \cdot 2^3</math>, ולכן <math>Q \leftarrow 5</math>, <math>S \leftarrow 3</math>.
+# מחפשים <math>z</math>:
+#* <math>2^{\frac{41-1}{2}} = 1</math>, ולכן לפי הקריטריון של אוילר 2 הוא שארית ריבועית.
+#* <math>3^{\frac{41-1}{2}} = 40 = -1</math>, ולכן 3 אי-שארית ריבועית: <math>z \leftarrow 3</math>.
+# מציבים:
+#*<math>M \leftarrow S = 3</math>
+#*<math>c \leftarrow z^Q = 3^5 = 243 \equiv 38</math>
+#*<math>t \leftarrow n^Q = 5^5 = 3125 \equiv 9</math>
+#*<math>R \leftarrow n^{\frac{Q+1}{2}} = 5^{3} = 125 \equiv 2</math>
+# הלולאה:
+#* סיבוב ראשון:
+#** <math>t \neq 1</math>, ולכן לא סיימנו.
+#** <math>t^{2^1} = 81 \equiv 40</math>, <math>t^{2^2} = 40^2 \equiv 1</math>, ולכן <math>i \leftarrow 2</math>.
+#** <math>b \leftarrow c^{2^{M-i-1}} = 38^{2^{3-2-1}} = 38</math>
+#** <math>M \leftarrow i = 2</math>
+#** <math>c \leftarrow b^2 = 38^2 = 1444 \equiv 9</math>
+#** <math>t \leftarrow tb^2 = 9 \cdot 9 = 81 \equiv 40</math>
+#** <math>R \leftarrow Rb = 2 \cdot 38 = 76 \equiv 35</math>
+#* סיבוב שני:
+#** <math>t \neq 1</math>, ולכן עדיין לא סיימנו.
+#** <math>t^{2^1} = 1</math>, ולכן <math>i \leftarrow 1</math>.
+#** <math>b \leftarrow c^{2^{M-i-1}} = 9^{2^{2-1-1}} = 9</math>
+#** <math>M \leftarrow i = 1</math>
+#** <math>c \leftarrow b^2 = 9^2 \equiv 40</math>
+#** <math>t \leftarrow tb^2 = 40 \cdot 40 = 1600 \equiv 1</math>
+#** <math>R \leftarrow Rb = 35 \cdot 9 = 315 \equiv 28</math>
+#* סיבוב שלישי:
+#** <math>t = 1</math>, וסיימנו; מחזירים <math>r = R = 28</math>.
+
+ואכן <math>28^2 = 784 = 19\cdot 41 + 5 \equiv 5 \pmod{41}</math>, וגם <math>(-28)^2 \equiv 13^2 \equiv 5 \pmod{41}</math>. כך האלגוריתם נותן את שני הפתרונות של הקונגרואנציה (בדקנו בחישוב את כל הערכים).
+
+=== <math>r^2 \equiv 26 \pmod{113}</math> ===
+כאן <math>p - 1 = 112 = 7\cdot 2^4</math>, כלומר <math>Q = 7</math> ו-<math>S = 4</math>, והלולאה רצה שלוש פעמים. מכיוון ש-<math>113 \equiv 1 \pmod 8</math>, המספר 2 הוא שארית ריבועית (<math>2^{56} \equiv 1</math>), אבל <math>3^{56} \equiv -1</math>, ולכן <math>z = 3</math>. ערכי ההתחלה: <math>M = 4</math>, <math>c = 3^7 = 2187 \equiv 40</math>, <math>t = 26^7 \equiv 18</math>, <math>R = 26^4 \equiv 4</math>.
+
+{| class="wikitable" style="text-align:center"
+! סיבוב !! <math>t, t^2, t^4, \dots</math> !! <math>i</math> !! <math>b</math> !! <math>M</math> !! <math>c = b^2</math> !! <math>t \leftarrow tb^2</math> !! <math>R \leftarrow Rb</math>
+|-
+| 1 || 18, 98, 112, 1 || 3 || <math>c^{2^0} = 40</math> || 3 || 18 || 98 || <math>4\cdot 40 = 160 \equiv 47</math>
+|-
+| 2 || 98, 112, 1 || 2 || <math>c^{2^0} = 18</math> || 2 || 98 || 112 || <math>47\cdot 18 = 846 \equiv 55</math>
+|-
+| 3 || 112, 1 || 1 || <math>c^{2^0} = 98</math> || 1 || 112 || 1 || <math>55\cdot 98 = 5390 \equiv 79</math>
+|}
+בסוף <math>t = 1</math>, והתשובה היא <math>r = 79</math>: <math>79^2 = 6241 = 55\cdot 113 + 26 \equiv 26 \pmod{113}</math>. השורש השני הוא <math>113 - 79 = 34</math> (בדקנו בחישוב). שימו לב ש-<math>112 \equiv -1</math>: בכל סיבוב <math>t^{2^{i-1}} = -1</math>, כפי שההוכחה דורשת.
+
+== מהירות האלגוריתם ==
+אלגוריתם טונלי–שנקס דורש (בממוצע על כל הקלטים האפשריים, שאריות ריבועיות ואי-שאריות)
+:<math>2m+2k+\frac{S(S-1)}{4} +\frac{1}{2^{S-1}} - 9</math>
+כפלים מודולריים, כאשר <math>m</math> הוא מספר הספרות בהצגה הבינארית של <math>p</math> ו-<math>k</math> מספר האחדות בה. אם את האי-שארית <math>z</math> מחפשים על ידי בדיקה אם מספר <math>y</math> שנבחר באקראי הוא אי-שארית, נדרשים (בממוצע) שני חישובים של [[סימן לז'נדר]].{{הערה|שם=tor|1=<span dir="ltr">G. Tornaría, Square roots modulo p, in: LATIN 2002: Theoretical Informatics, Lecture Notes in Computer Science 2286, Springer, 2002, pp. 430–434.</span>|כיווון=שמאל}} הממוצע של שני חישובים מוסבר כך: <math>y</math> הוא שארית ריבועית (כולל 0) בהסתברות <math>\tfrac{(p+1)/2}{p} = \tfrac{1 + 1/p}{2}</math>, שהיא קטנה מ-1 אבל לפחות <math>\tfrac{1}{2}</math>, ולכן בממוצע נבדוק כשני ערכים של <math>y</math>.
+
+מכאן שאלגוריתם טונלי–שנקס עובד היטב מאוד כשהמודולוס <math>p</math> אקראי, כלומר כש-<math>S</math> אינו גדול במיוחד ביחס למספר הספרות בהצגה הבינארית של <math>p</math>. [[האלגוריתם של צ'יפולה]] עדיף על טונלי–שנקס אם ורק אם <math>S(S-1) > 8m + 20</math>. עם זאת, אם משתמשים באלגוריתם של סאת'רלנד לחישוב ה[[בעיית הלוגריתם הבדיד|לוגריתם הבדיד]] בתת-חבורת 2-סילו של <math>\mathbb{F}_p^{\ast}</math>, אפשר להחליף את <math>S(S-1)</math> בביטוי החסום אסימפטוטית על ידי <math>O(S\log S/\log\log S)</math>.{{הערה|1=<span dir="ltr">A. V. Sutherland, Structure computation and discrete logarithms in finite abelian p-groups, Mathematics of Computation 80 (2011), pp. 477–500, arXiv:0809.3413.</span>|כיווון=שמאל}} במפורש, מחשבים <math>e</math> כך ש-<math>c^e\equiv n^Q</math>, ואז <math>R\equiv c^{-e/2} n^{(Q+1)/2}</math> מקיים <math>R^2\equiv n</math> (<math>e</math> זוגי, כי <math>n</math> שארית ריבועית).
+
+האלגוריתם דורש למצוא אי-שארית ריבועית <math>z</math>. לא ידוע אלגוריתם דטרמיניסטי שרץ בזמן פולינומי ומוצא <math>z</math> כזה. עם זאת, אם [[השערת רימן המוכללת]] נכונה, יש אי-שארית ריבועית <math>z \lt 2\ln^2{p}</math>,{{הערה|1=<span dir="ltr">E. Bach, Explicit bounds for primality testing and related problems, Mathematics of Computation 55 (1990), pp. 355–380.</span>|כיווון=שמאל}} ואז אפשר לבדוק כל <math>z</math> עד החסם הזה ולמצוא <math>z</math> מתאים ב[[זמן פולינומי]]. זהו כמובן התרחיש הגרוע ביותר; בדרך כלל, כאמור, <math>z</math> נמצא בממוצע אחרי שני ניסיונות.
+
+== שימושים ==
+אפשר להשתמש באלגוריתם טונלי–שנקס בכל תהליך שנדרשים בו שורשים ריבועיים מודולו ראשוני. למשל, אפשר להשתמש בו למציאת נקודות על [[עקום אליפטי|עקומים אליפטיים]]: כדי למצוא נקודה עם קואורדינטה <math>x</math> נתונה על <math>y^2 = x^3 + ax + b</math>, צריך שורש ריבועי של <math>x^3 + ax + b</math> מודולו <math>p</math>. הוא שימושי גם בחישובים של מערכת החתימה של רבין ובשלב הנפה של [[נפה ריבועית|הנפה הריבועית]].
+
+== הכללות ==
+אפשר להכליל את טונלי–שנקס לכל [[חבורה ציקלית]] (במקום <math>(\mathbb{Z}/p\mathbb{Z})^\times</math>) ולשורשים מסדר <math>k</math> לכל מספר שלם <math>k</math>, ובפרט לחישוב שורש מסדר <math>k</math> של איבר ב[[שדה סופי]].{{הערה|1=<span dir="ltr">L. M. Adleman, K. Manders, G. Miller, On taking roots in finite fields, in: 18th IEEE Symposium on Foundations of Computer Science, 1977, pp. 175–177.</span>|כיווון=שמאל}}
+
+אם צריך לחשב הרבה שורשים ריבועיים באותה חבורה ציקלית, ו-<math>S</math> אינו גדול מדי, אפשר להכין מראש טבלה של שורשים ריבועיים של האיברים שסדרם חזקה של 2, ולפשט ולהאיץ את האלגוריתם כך:
+# מוציאים חזקות של 2 מ-<math>p - 1</math> ומגדירים <math>Q</math> ו-<math>S</math> לפי <math>p-1 = Q2^S</math> עם <math>Q</math> אי-זוגי.
+# מציבים <math>R \leftarrow n^{\frac{Q+1}{2}}</math> ו-<math>t\leftarrow n^Q \equiv R^2/n</math>.
+# מוצאים בטבלה <math>b</math> כך ש-<math>b^2 \equiv t</math>, ומציבים <math>R \leftarrow R/b</math>.
+# מחזירים את <math>R</math>.
+
+=== האלגוריתם של טונלי עובד מודולו <math>p^\lambda</math> ===
+לפי ''History of the Theory of Numbers'' של דיקסון,{{הערה|שם=dickson}} טונלי נתן נוסחה מפורשת לשורשים של <math>x^{2}\equiv c \pmod{ p^{\lambda}}</math>.{{הערה|1=<span dir="ltr">A. Tonelli, Accademia nazionale dei Lincei, Rendiconti (5) 1 (1892), pp. 116–120.</span>|כיווון=שמאל}}
+
+ההפניה של דיקסון מביאה את הנוסחה הבאה לשורש הריבועי מודולו <math>p^{\lambda}</math>, עבור <math>p = 29 = 2^2\cdot 7 + 1</math> (כאן <math>s = 2</math>, והנוסחה בצורה הזו מיועדת ל-<math>s = 2</math>) ו-<math>a = 7</math>: אם <math>x^{2}\equiv c \pmod{p^{\lambda}}</math>, אז
+:<math>x \equiv \pm (c^{a}+3)^{\beta}\cdot c^{(\beta+1)/2} \pmod{p^{\lambda}},</math>
+כאשר <math>\beta = a\cdot p^{\lambda-1}</math>.
+
+למשל, <math>23^{2} = 529</math>, ועם <math>\lambda = 3</math> מקבלים <math>\beta = 7\cdot29^{2}</math> ו-
+:<math>(529^{7} + 3)^{7\cdot 29^{2}}\cdot 529^{(7\cdot29^{2} + 1)/2} \equiv 24\,366 \equiv -23 \pmod{29^3}.</math>
+דוגמה נוספת: <math>2333^{2} \equiv 4142 \pmod{29^{3}}</math>, ו-
+:<math>(4142^{7} + 3)^{7 \cdot29^{2}}\cdot 4142^{(7\cdot29^{2} + 1)/2} \equiv 2333 \pmod{29^{3}}.</math>
+
+דיקסון מייחס לטונלי גם את הנוסחה
+:<math>X \equiv x^{p^{\lambda-1}}\cdot c^{(p^{\lambda}-2p^{\lambda-1}+1)/2} \pmod{p^{\lambda}},</math>
+כאשר <math>X^{2}\equiv c \pmod{p^{\lambda}}</math> ו-<math>x^{2}\equiv c \pmod{p}</math>. כלומר, משורש מודולו <math>p</math> מקבלים ישירות שורש מודולו <math>p^\lambda</math>.
+
+עם <math>p=23</math> ומודולוס <math>p^{3}</math>: <math>1115^{2} \equiv 2191 \pmod{23^{3}}</math>. קודם מוצאים את השורש הריבועי מודולו <math>p</math>, למשל באלגוריתם טונלי–שנקס: <math>2191 \equiv 6 \pmod{23}</math>, ו-<math>11^2 = 121 \equiv 6 \pmod{23}</math>. הצבה בנוסחה של טונלי נותנת
+:<math>11^{23^{2}}\cdot 2191^{(23^{3} - 2 \cdot23^{2} + 1)/2} \equiv 1115 \pmod{23^{3}}.</math>
+(בדקנו בחישוב את שלוש הדוגמאות.) ההפניה של דיקסון מראה אפוא שהאלגוריתם של טונלי עובד גם מודולו <math>p^{\lambda}</math>.
+
+== מימוש בפייתון ==
+<div dir="ltr">
+<pre>
+def tonelli_shanks(n, p):
+    n %= p
+    if n == 0:
+        return 0
+    if pow(n, (p - 1) // 2, p) != 1:
+        return None                      # no square root
+    Q, S = p - 1, 0
+    while Q % 2 == 0:
+        Q //= 2
+        S += 1
+    z = 2
+    while pow(z, (p - 1) // 2, p) != p - 1:
+        z += 1                           # quadratic non-residue
+    M, c, t, R = S, pow(z, Q, p), pow(n, Q, p), pow(n, (Q + 1) // 2, p)
+    while t != 1:
+        i, t2 = 0, t
+        while t2 != 1:
+            t2 = t2 * t2 % p
+            i += 1
+        b = pow(c, 1 << (M - i - 1), p)
+        M, c, t, R = i, b * b % p, t * b * b % p, R * b % p
+    return R
+</pre>
+</div>
+למשל <code>tonelli_shanks(5, 41)</code> מחזיר 28 ו-<code>tonelli_shanks(26, 113)</code> מחזיר 79.
+
+== לקריאה נוספת ==
+<div dir="ltr">
+* Ivan Niven, Herbert S. Zuckerman, Hugh L. Montgomery, ''An Introduction to the Theory of Numbers'', 5th ed., Wiley, 1991, pp. 110–115.
+* Daniel Shanks, Five number theoretic algorithms, ''Proceedings of the Second Manitoba Conference on Numerical Mathematics'', 1973, pp. 51–70.
+* Alberto Tonelli, Bemerkung über die Auflösung quadratischer Congruenzen, ''Nachrichten von der Königlichen Gesellschaft der Wissenschaften und der Georg-Augusts-Universität zu Göttingen'', 1891, pp. 344–346.
+</div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
