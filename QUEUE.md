@@ -560,7 +560,7 @@ Additive number theory:
 - [x] Skew binary number system
 - [x] Sparse ruler
 - [x] Stoneham number
-- [ ] Sums of powers
+- [x] Sums of powers
 - [ ] Taniyama's problems
 - [ ] Tate twist
 - [ ] Weyl's inequality (number theory)
