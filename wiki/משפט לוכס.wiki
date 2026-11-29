@@ -1,0 +1,86 @@
+ב[[תורת המספרים]], '''משפט לוכס''' (באנגלית: '''Lochs's theorem''') עוסק בקצב ההתכנסות של הפיתוח ל[[שבר משולב]] של מספר ממשי "טיפוסי". את ההוכחה פרסם גוסטב לוכס ב-1964.{{הערה|1=<span dir="ltr">G. Lochs, Vergleich der Genauigkeit von Dezimalbruch und Kettenbruch, Abhandlungen aus dem Mathematischen Seminar der Universität Hamburg 27 (1964), 142–144.</span>|כיווון=שמאל}}
+
+המשפט קובע של[[כמעט כל (מתמטיקה)|כמעט כל]] המספרים הממשיים בקטע <math>(0,1)</math>, מספר האיברים <math>m</math> בפיתוח לשבר משולב שדרושים כדי לקבוע את <math>n</math> הספרות הראשונות בפיתוח העשרוני מתנהג אסימפטוטית כך:
+:<math>\lim_{n\to\infty}\frac{m}{n}=\frac{6\ln 2\,\ln 10}{\pi^2} \approx 0.9702701144</math>
+(סדרה A086819 ב-OEIS).{{הערה|1=בערך האנגלי הערך המקורב כתוב 0.97027014. בחישוב, <math>\tfrac{6\ln2\ln10}{\pi^2}=0.970270114392\ldots</math>, ולכן הספרות האחרונות שם שגויות.}}
+
+מכיוון שהגבול קטן רק במעט מ-1, אפשר לפרש את המשפט כך: כל איבר נוסף בפיתוח לשבר משולב של מספר "טיפוסי" משפר את הדיוק בערך בספרה עשרונית אחת. השיטה העשרונית היא שיטת הספירה המיקומית האחרונה שבה כל ספרה נושאת פחות מידע מאיבר אחד של שבר משולב: מעבר לבסיס 11 (החלפת <math>\ln 10</math> ב-<math>\ln 11</math> בנוסחה) נותן ערך <math>\approx 1.0104</math>, שגדול מ-1.
+
+ההופכי של הגבול,
+:<math>\frac{\pi^2}{6\ln 2\,\ln 10} \approx 1.0306408341</math>
+(סדרה A062542 ב-OEIS), הוא פעמיים הלוגריתם בבסיס 10 של הקבוע של לוי, <math>e^{\pi^2/(12\ln 2)}\approx 3.2758</math>.
+
+=== יחס הזהב ===
+דוגמה בולטת למספר שאינו מתנהג כך היא [[יחס הזהב]], שנקרא לעיתים "המספר האי-רציונלי ביותר", כי כל איברי השבר המשולב שלו שווים ל-1, הערך הקטן ביותר האפשרי. בממוצע הוא דורש
+:<math>\frac{1}{\log_{10}(1+\varphi)} \approx 2.392486</math>
+איברים לכל ספרה עשרונית, כי המכנים של המנות המתקרבות שלו הם מספרי פיבונאצ'י, שגדלים פי <math>\varphi</math> בכל צעד, והשגיאה קטנה פי <math>\varphi^2=1+\varphi</math> בכל צעד.
+
+== הוכחה ==
+ההוכחה משתמשת בתכונות בסיסיות של שברים משולבים. תהי <math>T : x \mapsto 1/x \bmod 1</math> העתקת גאוס, ותהי
+:<math>\rho(t) = \frac{1}{(1+t)\ln 2}</math>
+[[פונקציית צפיפות|פונקציית הצפיפות]] של התפלגות גאוס, שנשמרת תחת העתקת גאוס. מכיוון שהצפיפות חסומה מלמעלה ומלמטה, קבוצה זניחה ביחס ל[[מידת לבג]] אם ורק אם היא זניחה ביחס להתפלגות גאוס.
+
+=== למה ===
+'''למה.''' לכמעט כל <math>x</math>, <math>\tfrac 1n \ln T^n x \to 0</math>.
+
+'''הוכחה.''' מכיוון ש-<math>T^nx \le 1</math>, מתקיים <math>\tfrac 1n \ln T^n x \to 0</math> אם ורק אם <math>\liminf\tfrac 1n \ln T^n x = 0</math>. נתבונן בקבוצת כל ה-<math>x</math> שעבורם <math>\liminf\tfrac 1n \ln T^n x \lt 0</math>, כלומר
+:<math>\{x : \exists c \gt 0,\ \forall N \ge 1,\ \exists n \ge N,\ T^n x \lt e^{-cn}\}.</math>
+התנאי <math>T^nx\lt e^{-cn}</math> שקול (בקירוב) לכך שהמקדם <math>a_{n+1}</math> בשבר המשולב של <math>x</math> גדול מ-<math>e^{cn}</math>, בלי תנאים על שאר המקדמים. מכיוון שהעתקת גאוס שומרת על מידת גאוס, למאורע הזה יש אותה מידה כמו למאורע ש-<math>a_1\gt e^{cn}</math>, כלומר
+:<math>\int_0^{e^{-cn}} \rho(t)\,dt = \log_2\left(1+e^{-cn}\right)\sim \frac{e^{-cn}}{\ln 2}.</math>
+הסכום על <math>n\ge N</math> הוא בערך <math>\tfrac{e^{-cN}}{(1-e^{-c})\ln 2}</math>, ששואף לאפס כש-<math>N\to\infty</math>. לכן לקבוצה הזו מידת גאוס 0 (לכל <math>c</math> רציונלי, ולכן גם לאיחוד עליהם).
+
+=== סיום האומדן ===
+לפי תכונות בסיסיות של שברים משולבים,
+:<math>\ln\left|x - \frac{p_n}{q_n}\right| = \ln \frac{T^n x}{q_n(q_n + q_{n-1}T^n x )} = - 2\ln q_n + \ln T^n x - \ln\left(1 + \frac{q_{n-1}}{q_n}T^n x \right).</math>
+לפי הלמה האיבר השני הוא <math>o(n)</math>, והאיבר השלישי נמצא בין <math>\ln 1</math> ל-<math>\ln 2</math>. שניהם נעלמים אחרי חלוקה ב-<math>n</math>. לכן
+:<math>\lim_{n\to\infty} \frac 1n \ln\left|x - \frac{p_n}{q_n}\right| = -2 \lim_{n\to\infty} \frac 1n \ln q_n = -\frac{\pi^2}{6\ln 2},</math>
+כאשר בשוויון האחרון השתמשנו בתוצאה של לוי, <math>\tfrac1n\ln q_n\to\tfrac{\pi^2}{12\ln2}</math> לכמעט כל <math>x</math>. כלומר, אחרי <math>m</math> איברים השגיאה היא בערך <math>e^{-m\pi^2/(6\ln 2)}=10^{-m\pi^2/(6\ln2\ln10)}</math>, ומכאן ש-<math>n\approx m\cdot\tfrac{\pi^2}{6\ln2\ln10}</math>, וזה המשפט.
+
+== בדיקה בחישוב ==
+התוכנית הבאה מחשבת, עבור מספרים עם 1200 ספרות עשרוניות אקראיות, עבור <math>\pi-3</math>, <math>e-2</math> ו-<math>\varphi-1</math>, כמה איברים של השבר המשולב דרושים כדי לקבל נכון 1000 ספרות עשרוניות. המספרים האקראיים ו-<math>\pi</math> מתנהגים כמו שהמשפט צופה. <math>e</math> אינו "טיפוסי": המקדמים <math>2,4,6,\dots</math> בשבר המשולב שלו גדלים, ולכן הוא דורש פחות איברים. יחס הזהב דורש הכי הרבה.
+<div dir="ltr"><pre>
+import random
+from mpmath import mp, mpf, floor, log, pi, e, phi
+
+mp.dps = 1200
+
+def terms_for_digits(x, n):
+    """number of continued-fraction terms until p/q has the same first n decimals as x"""
+    target = floor(x * 10 ** n)
+    h0, h1, k0, k1 = 0, 1, 1, 0
+    y, m = x, 0
+    while True:
+        a = floor(y)
+        y = 1 / (y - a)
+        h0, h1 = h1, a * h1 + h0
+        k0, k1 = k1, a * k1 + k0
+        m += 1
+        if floor(mpf(h1) / k1 * 10 ** n) == target:
+            return m
+
+random.seed(7)
+for _ in range(3):
+    x = mpf("0." + "".join(random.choice("0123456789") for _ in range(1200)))
+    print("random", terms_for_digits(x, 1000) / 1000)
+for name, x in (("pi-3", pi - 3), ("e-2", e - 2), ("phi-1", phi - 1)):
+    print(name, terms_for_digits(x, 1000) / 1000)
+print(mp.nstr(6 * log(2) * log(10) / pi ** 2, 12),
+      mp.nstr(6 * log(2) * log(11) / pi ** 2, 6),
+      mp.nstr(1 / log(1 + phi, 10), 8))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+random 0.957
+random 0.969
+random 0.981
+pi-3 0.97
+e-2 0.606
+phi-1 2.394
+0.970270114392 1.01043 2.392486
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
+[[קטגוריה:משפטים בתורת המספרים]]

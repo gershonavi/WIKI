@@ -587,7 +587,7 @@ Additive number theory:
 - [x] Lamé's theorem
 - [ ] Langlands–Tunnell theorem
 - [ ] Local trace formula
-- [ ] Lochs's theorem
+- [x] Lochs's theorem
 - [ ] Mahler's compactness theorem
 - [ ] Marsaglia's theorem
 - [ ] Meyer's theorem
