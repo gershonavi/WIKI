@@ -1,0 +1,99 @@
+ב[[מתמטיקה]], '''יחס טריבונאצ'י''' או '''קבוע טריבונאצ'י''' (באנגלית: '''tribonacci ratio''' או '''tribonacci constant''') הוא הגבול של היחס <math>T_{n+1}/T_n</math> בין איברים עוקבים של '''סדרת טריבונאצ'י''', שבה כל איבר הוא סכום שלושת האיברים הקודמים. הוא השורש הממשי היחיד של המשוואה
+:<math>x^3-x^2-x-1=0,</math>
+וערכו{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Tribonacci Constant, MathWorld.</span>|כיווון=שמאל}}
+:<math>t=\frac13\left(1+\sqrt[3]{19-3\sqrt{33}}+\sqrt[3]{19+3\sqrt{33}}\right)=1.839286755214161132551852564\ldots</math>
+(סדרה A058265 ב-OEIS; בדקנו בחישוב). הקבוע קשור לסדרת טריבונאצ'י כמו ש[[יחס הזהב]] קשור ל[[סדרת פיבונאצ'י]].
+
+== סדרת טריבונאצ'י ==
+סדרת טריבונאצ'י מוגדרת על ידי <math>T_0=0</math>, <math>T_1=T_2=1</math> ו-
+:<math>T_n=T_{n-1}+T_{n-2}+T_{n-3}.</math>
+איבריה הראשונים הם
+:0, 1, 1, 2, 4, 7, 13, 24, 44, 81, 149, 274, 504, 927, 1705, …
+(סדרה A000073 ב-OEIS), והפונקציה היוצרת שלה היא <math>\tfrac z{1-z-z^2-z^3}</math>.{{הערה|name=seq|1=<span dir="ltr">E. W. Weisstein, Tribonacci Sequence, MathWorld.</span>|כיווון=שמאל}}
+
+אם <math>\alpha=t</math>, <math>\beta</math>, <math>\gamma</math> הם שלושת שורשי <math>x^3-x^2-x-1</math>, אז מתקיימת נוסחה בסגנון [[סדרת פיבונאצ'י#נוסחת בינה|נוסחת בינה]]:
+:<math>T_n=\frac{\alpha^n}{-\alpha^2+4\alpha-1}+\frac{\beta^n}{-\beta^2+4\beta-1}+\frac{\gamma^n}{-\gamma^2+4\gamma-1}.</math>
+שלושת המקדמים הם שורשי הפולינום <math>44y^3-2y-1</math>.{{הערה|name=seq}} השורשים המרוכבים הם <math>\beta,\gamma\approx-0.4196\pm0.6063i</math>, שערכם המוחלט קטן מ-1, ולכן לכל <math>n\ge1</math>, <math>T_n</math> הוא השלם הקרוב ביותר ל-<math>c\,t^n</math>, כאשר <math>c=\tfrac1{-t^2+4t-1}\approx0.336228</math> (בדקנו בחישוב). מכאן גם ש-<math>t</math> הוא מספר פיזו.
+
+== זהויות ==
+קבוע טריבונאצ'י מקיים את הזהויות (בדקנו בחישוב):{{הערה|name=mw}}
+:<math>(t+1)(t-1)^2=2,\qquad t+t^{-3}=2,\qquad \frac{(t-1)(t^2+1)}t=2,\qquad \frac{(t+1)^2}{t(t^2+1)}=1.</math>
+למשל, הזהות השנייה נובעת מחלוקת <math>t^3=t^2+t+1</math> ב-<math>t^3</math>: <math>1=t^{-1}+t^{-2}+t^{-3}</math>; ומכאן, כיוון ש-<math>t^{-1}+t^{-2}=\tfrac{t+1}{t^2}</math>, הצבה ופישוט נותנים את השאר.
+
+הזהות <math>1=t^{-1}+t^{-2}+t^{-3}</math> אומרת שקבוע טריבונאצ'י מתאר חלוקה של קטע באורך 1 לשלושה חלקים ב"פרופורציה רציפה": החלקים <math>t^{-1},t^{-2},t^{-3}</math> מקיימים <math>\tfrac1{u_1}=\tfrac{u_1}{u_2}=\tfrac{u_2}{u_3}=t</math> – הכללה של חתך הזהב לחלוקה לשלושה.{{הערה|1=<span dir="ltr">OEIS A058265, Decimal expansion of the tribonacci constant.</span>|כיווון=שמאל}}
+
+== תכונות נוספות ==
+* השבר המשולב של <math>t</math> הוא <math>[1;1,5,4,2,305,1,8,2,1,4,6,14,3,\dots]</math> (סדרה A019712 ב-OEIS; בדקנו בחישוב). האיבר הגדול 305 גורם לכך שהמתכנס <math>[1;1,5,4,2]=\tfrac{103}{56}</math> קרוב במיוחד ל-<math>t</math>.
+* כיוון ש-<math>t</math> הוא שורש של פולינום אי-פריק ממעלה 3, הוא אינו ניתן לבנייה בסרגל ובמחוגה.
+* הקבוע בולט מאוד בתכונות של הקובייה המסותתת (snub cube); למשל, הוא מופיע כשחוסמים קובייה מסותתת באוקטהדר או בקובייה, בדומה להופעת יחס הזהב כשחוסמים איקוסהדר באוקטהדר.{{הערה|name=mw}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+import sympy as sp
+from fractions import Fraction
+
+mp.mp.dps = 40
+t = mp.findroot(lambda x: x ** 3 - x ** 2 - x - 1, 1.8)
+print("t =", mp.nstr(t, 30))
+print("Cardano:", mp.nstr((1 + mp.cbrt(19 - 3 * mp.sqrt(33)) + mp.cbrt(19 + 3 * mp.sqrt(33))) / 3, 30))
+for name, e in [("(t+1)(t-1)^2 - 2", (t + 1) * (t - 1) ** 2 - 2),
+                ("t + t^-3 - 2", t + t ** -3 - 2),
+                ("(t-1)(t^2+1)/t - 2", (t - 1) * (t ** 2 + 1) / t - 2),
+                ("(t+1)^2/(t(t^2+1)) - 1", (t + 1) ** 2 / (t * (t ** 2 + 1)) - 1),
+                ("1/t + 1/t^2 + 1/t^3 - 1", 1 / t + 1 / t ** 2 + 1 / t ** 3 - 1)]:
+    print("%-25s %s" % (name, mp.nstr(e, 3)))
+
+x, cf = t, []
+for _ in range(14):
+    a = int(mp.floor(x))
+    cf.append(a)
+    x = 1 / (x - a)
+print("continued fraction:", cf)
+v = Fraction(2)
+for a in reversed(cf[:4]):
+    v = a + 1 / v
+print("[1;1,5,4,2] =", v, " error:", mp.nstr(mp.mpf(v.numerator) / v.denominator - t, 3))
+
+X = sp.symbols('x')
+roots = sp.Poly(X ** 3 - X ** 2 - X - 1).nroots()
+coef = [1 / (-r ** 2 + 4 * r - 1) for r in roots]
+print("roots:", roots)
+print("coefficients are roots of 44y^3 - 2y - 1:",
+      [abs(complex(sp.N(44 * c ** 3 - 2 * c - 1))) < 1e-12 for c in coef])
+T = [0, 1, 1]
+for n in range(3, 50):
+    T.append(T[-1] + T[-2] + T[-3])
+print("T:", T[:15])
+c = complex(coef[0]).real
+print("T_n = round(c t^n) for 1 <= n < 50:", all(T[n] == int(mp.nint(c * t ** n)) for n in range(1, 50)))
+print("ratio T_49/T_48 =", mp.nstr(mp.mpf(T[49]) / T[48], 20))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+t = 1.83928675521416113255185256465
+Cardano: 1.83928675521416113255185256465
+(t+1)(t-1)^2 - 2          0.0
+t + t^-3 - 2              0.0
+(t-1)(t^2+1)/t - 2        0.0
+(t+1)^2/(t(t^2+1)) - 1    2.3e-41
+1/t + 1/t^2 + 1/t^3 - 1   0.0
+continued fraction: [1, 1, 5, 4, 2, 305, 1, 8, 2, 1, 4, 6, 14, 3]
+[1;1,5,4,2] = 103/56  error: -1.04e-6
+roots: [1.83928675521416, -0.419643377607081 - 0.606290729207199*I, -0.419643377607081 + 0.606290729207199*I]
+coefficients are roots of 44y^3 - 2y - 1: [True, True, True]
+T: [0, 1, 1, 2, 4, 7, 13, 24, 44, 81, 149, 274, 504, 927, 1705]
+T_n = round(c t^n) for 1 <= n < 50: True
+ratio T_49/T_48 = 1.8392867552141611325
+</pre></div>
+
+== ראו גם ==
+* [[יחס הזהב]]
+* [[יחס הזהב העליון]]
+* [[יחס הכסף העליון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:סדרות של מספרים שלמים]]

@@ -796,7 +796,7 @@ Additive number theory:
 - [x] Superfactorial
 - [x] Supergolden ratio
 - [x] Supersilver ratio
-- [ ] Tribonacci ratio
+- [x] Tribonacci ratio
 - [x] Unusual number
 - [x] Zeisel number
 - [ ] Zimmert set
