@@ -611,7 +611,7 @@ Additive number theory:
 - [x] Hall's conjecture
 - [x] Mason–Stothers theorem
 - [ ] N conjecture
-- [ ] Szpiro's conjecture
+- [x] Szpiro's conjecture
 - [ ] Vojta's conjecture
 - [x] Wieferich prime
 - [ ] Abhyankar's lemma
