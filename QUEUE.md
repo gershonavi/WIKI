@@ -705,7 +705,7 @@ Additive number theory:
 - [ ] Van der Corput sequence
 - [ ] Diophantine quintuple
 - [ ] Diophantus II.VIII
-- [ ] Eisenstein triple
+- [x] Eisenstein triple
 - [x] Equation xy = yx
 - [ ] Erdős–Diophantine graph
 - [ ] Heegner's lemma

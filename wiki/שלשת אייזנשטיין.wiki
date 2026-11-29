@@ -1,0 +1,104 @@
+'''שלשת אייזנשטיין''' (באנגלית: '''Eisenstein triple''') היא שלשה של [[מספר שלם|מספרים שלמים]] שהם אורכי הצלעות של [[משולש]] שאחת מזוויותיו היא 60° או 120°. זהו המקביל של [[שלשה פיתגורית]], עבור זווית של 60° או 120° במקום 90°. השם בא מ[[פרדיננד אייזנשטיין]], דרך השלמים של אייזנשטיין <math>a+b\omega</math> (כאשר <math>\omega=e^{2\pi i/3}</math>): הקשר בין המשולשים האלה לשלמים של אייזנשטיין מקביל לקשר בין שלשות פיתגוריות לשלמים של גאוס.
+
+== משולשים עם זווית של 60° ==
+לפי [[משפט הקוסינוסים]], במשולש שבו הזווית שמול הצלע <math>c</math> היא 60°, מתקיים{{הערה|1=<span dir="ltr">J. Gilder, Integer-sided triangles with an angle of 60°, Mathematical Gazette 66 (1982), 261–266; B. Burn, Triangles with a 60° angle and sides of integer length, Mathematical Gazette 87 (2003), 148–153; E. Read, On integer-sided triangles containing angles of 120° or 60°, Mathematical Gazette 90 (2006), 299–305.</span>|כיווון=שמאל}}
+:<math>c^2 = a^2 - ab + b^2.</math>
+כאשר אורכי הצלעות שלמים, השלשה נקראת שלשת אייזנשטיין. דוגמאות (השורה האחרונה אינה פרימיטיבית: היא פי 3 מהראשונה):
+{| class="wikitable" style="direction:ltr"
+! a !! b !! c
+|-
+| 3 || 8 || 7
+|-
+| 5 || 8 || 7
+|-
+| 5 || 21 || 19
+|-
+| 7 || 15 || 13
+|-
+| 7 || 40 || 37
+|-
+| 8 || 15 || 13
+|-
+| 9 || 24 || 21
+|}
+המשולש שווה-הצלעות <math>a=b=c</math> הוא מקרה טריוויאלי.
+
+אם <math>(a,b,c)</math> שלשה כזו, אז גם <math>(b-a,\,b,\,c)</math> שלשה כזו, כי <math>(b-a)^2-(b-a)b+b^2=a^2-ab+b^2</math>. לכן השלשות מופיעות בזוגות עם אותם <math>b</math> ו-<math>c</math>, כמו <math>(3,8,7)</math> ו-<math>(5,8,7)</math>.
+
+== משולשים עם זווית של 120° ==
+באופן דומה, במשולש שבו הזווית שמול <math>c</math> היא 120°,
+:<math>c^2 = a^2 + ab + b^2.</math>
+דוגמאות:
+{| class="wikitable" style="direction:ltr"
+! a !! b !! c
+|-
+| 3 || 5 || 7
+|-
+| 7 || 8 || 13
+|-
+| 5 || 16 || 19
+|-
+| 11 || 24 || 31
+|}
+המספרים מהצורה <math>a^2+ab+b^2</math> נקראים מספרי לשי (Loeschian numbers). כאן <math>c^2</math> הוא מספר לשי שהוא גם ריבוע.
+
+== הקשר בין שני הסוגים ==
+אם <math>(a,b,c)</math> משולש עם זווית של 120°, אז <math>(a,\,a+b,\,c)</math> ו-<math>(b,\,a+b,\,c)</math> הם משולשים עם זווית של 60°, כי
+:<math>a^2-a(a+b)+(a+b)^2=a^2+ab+b^2=c^2 .</math>
+גאומטרית: אם מחברים משולש שווה-צלעות שצלעו <math>a</math> למשולש עם הזווית של 120°, לאורך הצלע <math>a</math>, מתקבל משולש עם זווית של 60°. למשל, <math>(3,5,7)</math> נותן את <math>(3,8,7)</math> ואת <math>(5,8,7)</math>. בדקנו בחישוב שכל שלשה פרימיטיבית לא טריוויאלית עם זווית של 60° ו-<math>b\lt 60</math> מתקבלת כך.
+
+== פרמטריזציה ==
+כמו לשלשות פיתגוריות, יש נוסחה לכל השלשות הפרימיטיביות. עבור זווית של 120°: לכל <math>m\gt n\ge1</math> זרים עם <math>m\not\equiv n\pmod 3</math>,
+:<math>a=m^2-n^2,\qquad b=2mn+n^2,\qquad c=m^2+mn+n^2 .</math>
+למשל, <math>m=2,n=1</math> נותנים <math>(3,5,7)</math>, ו-<math>m=3,n=1</math> נותנים <math>(8,7,13)</math>. הנוסחה מתאימה לפירוק <math>c=N(m-n\omega)</math> בשלמים של אייזנשטיין: הנורמה של <math>(m-n\omega)^2</math> היא <math>c^2</math>. בדקנו בחישוב שהנוסחה נותנת בדיוק את השלשות הפרימיטיביות עם <math>a,b\lt60</math>. משלשות של 120° מקבלים את שלשות ה-60° בעזרת הקשר שבסעיף הקודם.
+
+== קוד ==
+התוכנית מוצאת את כל השלשות הפרימיטיביות עם צלעות קטנות מ-60, ובודקת את הפרמטריזציה ואת הקשר בין שני הסוגים.
+<div dir="ltr"><pre>
+from math import gcd, isqrt
+
+N = 60
+def triples(sign):
+    out = []
+    for a in range(1, N):
+        for b in range(a + (sign < 0), N):
+            c2 = a * a + sign * a * b + b * b
+            c = isqrt(c2)
+            if c * c == c2 and gcd(gcd(a, b), c) == 1:
+                out.append((a, b, c))
+    return out
+
+t60, t120 = triples(-1), triples(+1)
+print("60 degrees: ", t60[:10])
+print("120 degrees:", t120[:8])
+
+param = set()
+for m in range(2, 40):
+    for n in range(1, m):
+        if gcd(m, n) == 1 and (m - n) % 3:
+            a, b, c = m * m - n * n, 2 * m * n + n * n, m * m + m * n + n * n
+            if max(a, b) < N:
+                param.add((min(a, b), max(a, b), c))
+print("parametrization gives all 120-degree triples:", param == set(t120))
+
+derived = {(x, a + b, c) for a, b, c in t120 for x in (a, b) if a + b < N}
+print("every 60-degree triple comes from a 120-degree one:", derived == set(t60))
+print("(a,b,c) -> (b-a,b,c) keeps the 60-degree set:", {(b - a, b, c) for a, b, c in t60} == set(t60))
+</pre></div>
+הפלט הוא
+<div dir="ltr"><pre>
+60 degrees:  [(3, 8, 7), (5, 8, 7), (5, 21, 19), (7, 15, 13), (7, 40, 37), (8, 15, 13), (11, 35, 31), (13, 48, 43), (16, 21, 19), (16, 55, 49)]
+120 degrees: [(3, 5, 7), (5, 16, 19), (7, 8, 13), (7, 33, 37), (9, 56, 61), (11, 24, 31), (13, 35, 43), (16, 39, 49)]
+parametrization gives all 120-degree triples: True
+every 60-degree triple comes from a 120-degree one: True
+(a,b,c) -> (b-a,b,c) keeps the 60-degree set: True
+</pre></div>
+
+== ראו גם ==
+* [[שלשה פיתגורית]]
+* [[משפט הקוסינוסים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
