@@ -1,0 +1,77 @@
+חקר '''נקודות שלמות בפאונים קמורים'''{{הערה|name=poly|1=בהקשרים מסוימים פאונים קמורים נקראים פשוט "פאונים".}} (באנגלית: '''Integer points in convex polyhedra''') מונע משאלות כמו "כמה פתרונות שלמים אי-שליליים יש למערכת משוואות ליניאריות עם מקדמים אי-שליליים?" או "כמה פתרונות יש לבעיית תכנון ליניארי בשלמים?". ספירת נקודות שלמות בפאונים קמורים ושאלות אחרות עליהן עולות ב[[הצגה ליניארית|תורת ההצגות]], ב[[אלגברה קומוטטיבית]], ב[[גאומטריה אלגברית]], ב[[סטטיסטיקה]] וב[[מדעי המחשב]].{{הערה|name=conf|1=<span dir="ltr">Integer points in polyhedra. Geometry, Number Theory, Representation Theory, Algebra, Optimization, Statistics, ACM–SIAM Joint Summer Research Conference (2006).</span>|כיווון=שמאל}}
+
+קבוצת הנקודות השלמות, או באופן כללי יותר קבוצת הנקודות של סריג אפיני, בפאון נקראת '''<math>\mathbb Z</math>-פאון''', על שם הסימון <math>\mathbb Z</math> לקבוצת המספרים השלמים.{{הערה|name=zpoly|1=המונח "<math>\mathbb Z</math>-פאון" משמש גם כשם נרדף לפוליטופ סריגי קמור – הקמור של קבוצה סופית של נקודות בסריג אפיני.}}{{הערה|name=cdh|1=<span dir="ltr">"Computations on Iterated Spaces", in: The Compiler Design Handbook: Optimizations and Machine Code Generation, 2nd ed., CRC Press (2007), p. 15-7.</span>|כיווון=שמאל}}
+
+למשל, מספר הפתרונות השלמים האי-שליליים של <math>x+2y+3z=n</math> הוא המספר השלם הקרוב ביותר ל-<math>(n+3)^2/12</math> (בדקנו בחישוב עד <math>n=300</math>).
+
+== תכונות ==
+עבור סריג <math>\Lambda</math>, [[משפט מינקובסקי]] קושר את המספר <math>d(\Lambda)</math> (נפח מקבילון יסודי של הסריג) ואת נפחה של קבוצה קמורה סימטרית נתונה <math>S</math> למספר נקודות הסריג ב-<math>S</math>. למשל, כל אליפסה סימטרית סביב הראשית ששטחה גדול מ-4 מכילה נקודה של <math>\mathbb Z^2</math> השונה מאפס.
+
+מספר נקודות הסריג בפוליטופ שכל קודקודיו הם איברי הסריג מתואר על ידי [[פולינום ארהרט|פולינום ארהרט]] של הפוליטופ. נוסחאות לחלק ממקדמי פולינום זה מערבות גם הן את <math>d(\Lambda)</math>. למשל, עבור הטטראדר הסטנדרטי <math>\operatorname{conv}(0,e_1,e_2,e_3)</math>, מספר הנקודות ב-<math>t</math> כפול הטטראדר הוא <math>\binom{t+3}3</math>, שהמקדם המוביל שלו <math>1/6</math> הוא נפח הטטראדר, ולפי משפט ההדדיות של ארהרט–מקדונלד <math>L(-t)</math> הוא מספר הנקודות הפנימיות ב-<math>t</math> כפול הטטראדר, בסימן <math>(-1)^3</math> (בדקנו בחישוב). במישור, [[משפט פיק]] נותן את מספר הנקודות במצולע סריגי במונחי שטחו ומספר הנקודות על שפתו.
+
+== שימושים ==
+=== אופטימיזציה של לולאות ===
+בגישות מסוימות לאופטימיזציה של לולאות בתוכניות מחשב, קבוצת ההרצות של גוף הלולאה נתפסת כקבוצת הנקודות השלמות בפאון המוגדר על ידי אילוצי הלולאה. למשל, לולאה כפולה <code>for i in 0..N: for j in i..N</code> מתאימה לנקודות השלמות במשולש <math>0\le i\le j\le N</math>, ומספר ההרצות הוא <math>(N+1)(N+2)/2</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import comb, pi, sqrt
+import random
+
+# nonnegative integer solutions of x + 2y + 3z = n
+def count(n):
+    return sum(1 for z in range(n // 3 + 1) for y in range((n - 3 * z) // 2 + 1))
+print("solutions of x + 2y + 3z = n, n = 0..15:", [count(n) for n in range(16)])
+print("equals round((n + 3)^2 / 12):", all(count(n) == round((n + 3) ** 2 / 12) for n in range(300)))
+
+# Ehrhart polynomial of the standard tetrahedron t * conv(0, e1, e2, e3): C(t + 3, 3)
+def lattice_points_tetra(t):
+    return sum(1 for x in range(t + 1) for y in range(t + 1 - x) for z in range(t + 1 - x - y))
+print("points in t * standard tetrahedron = C(t+3, 3):", all(lattice_points_tetra(t) == comb(t + 3, 3) for t in range(25)))
+L = lambda t: (t + 1) * (t + 2) * (t + 3) // 6      # the Ehrhart polynomial
+interior = lambda t: sum(1 for x in range(1, t) for y in range(1, t) for z in range(1, t) if x + y + z < t)
+print("reciprocity L(-t) = (-1)^3 * #(interior points of t * tetrahedron):", all(L(-t) == -interior(t) for t in range(1, 20)))
+
+# Minkowski: a centrally symmetric convex body of area > 4 contains a nonzero point of Z^2
+random.seed(7)
+ok = True
+for _ in range(2000):
+    a, b, c = random.uniform(0.05, 3), random.uniform(-2, 2), random.uniform(0.05, 3)
+    if a * c - b * b <= 0.01:
+        continue
+    area = pi / sqrt(a * c - b * b)                # area of {a x^2 + 2 b x y + c y^2 <= 1}
+    if area > 4:
+        R = int(sqrt(max(a, c) / (a * c - b * b))) + 2      # the ellipse lies in the box [-R, R]^2
+        found = any(a * x * x + 2 * b * x * y + c * y * y <= 1 for x in range(-R, R + 1) for y in range(-R, R + 1) if (x, y) != (0, 0))
+        ok &= found
+print("every random ellipse centred at 0 with area > 4 contains a nonzero lattice point:", ok)
+
+# a loop nest: for i in 0..N: for j in i..N: body  -> integer points of a triangle
+N = 37
+iterations = sum(1 for i in range(N + 1) for j in range(i, N + 1))
+print("loop nest executions for N = %d: %d = (N+1)(N+2)/2 = %d" % (N, iterations, (N + 1) * (N + 2) // 2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+solutions of x + 2y + 3z = n, n = 0..15: [1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16, 19, 21, 24, 27]
+equals round((n + 3)^2 / 12): True
+points in t * standard tetrahedron = C(t+3, 3): True
+reciprocity L(-t) = (-1)^3 * #(interior points of t * tetrahedron): True
+every random ellipse centred at 0 with area > 4 contains a nonzero lattice point: True
+loop nest executions for N = 37: 741 = (N+1)(N+2)/2 = 741
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">A. Barvinok, M. Beck, C. Haase, B. Reznick, V. Welker (eds.), Integer Points In Polyhedra, Contemporary Mathematics 374, AMS (2005).</span>
+* <span dir="ltr">A. Barvinok, Integer Points In Polyhedra, Zurich Lectures in Advanced Mathematics 11, EMS (2008).</span>
+* <span dir="ltr">M. Beck, C. Haase, B. Reznick, M. Vergne, V. Welker, R. Yoshida (eds.), Integer Points In Polyhedra: Geometry, Number Theory, Representation Theory, Algebra, Optimization, Statistics, Contemporary Mathematics 452, AMS (2008).</span>
+
+== ראו גם ==
+* [[משפט פיק]]
+* [[פולינום ארהרט]]
+* [[סריג השלמים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]
