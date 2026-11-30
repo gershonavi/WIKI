@@ -803,7 +803,7 @@ Additive number theory:
 - [ ] Endoscopic group
 - [ ] Fundamental lemma (Langlands program)
 - [ ] Geometric Langlands correspondence
-- [ ] Hecke eigensheaf
+- [x] Hecke eigensheaf
 - [x] Kirillov model
 - [ ] L-packet
 - [ ] Lafforgue's theorem
