@@ -630,7 +630,7 @@ Additive number theory:
 - [ ] Explicit reciprocity law
 - [ ] Finite extensions of local fields
 - [ ] Fontaine's period rings
-- [ ] Genus character
+- [x] Genus character
 - [ ] Greenberg's conjectures
 - [ ] Group cohomology
 - [ ] Hasse invariant of an algebra

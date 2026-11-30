@@ -1,0 +1,107 @@
+ב[[תורת המספרים]], '''קרקטר גנוס''' (באנגלית: '''Genus character''') של [[שדה ריבועי]] <math>K</math> הוא [[קרקטר (מתמטיקה)|קרקטר]] של חבורת הגנוסים של <math>K</math>. במילים אחרות, זהו קרקטר ממשי (שערכיו <math>\pm1</math>) של [[חבורת מחלקות האידיאלים|חבורת המחלקות]] הצרה של <math>K</math>. בפרשנות דרך העתקת ארטין, אפשר לחשוב על אוסף קרקטרי הגנוס גם כעל הקרקטרים הממשיים הלא-מסועפים של חבורת גלואה המוחלטת של <math>K</math> – כלומר הקרקטרים שעוברים דרך חבורת גלואה של [[שדה הגנוס]] של <math>K</math>.{{הערה|name=wp|1=<span dir="ltr">Genus character, English Wikipedia.</span>|כיווון=שמאל}}
+
+== תיאור מפורש ==
+יהי <math>D</math> הדיסקרימיננטה של <math>K</math>. '''דיסקרימיננטה ראשונית''' היא דיסקרימיננטה יסודית שמתחלקת בראשוני אחד בלבד: <math>p^*=(-1)^{(p-1)/2}p</math> עבור ראשוני אי-זוגי <math>p</math>, ו-<math>-4,\ 8,\ -8</math> עבור <math>p=2</math>. כל דיסקרימיננטה יסודית מתפרקת באופן יחיד למכפלה של דיסקרימיננטות ראשוניות:
+:<math>D=p_1^*\,p_2^*\cdots p_t^*.</math>
+למשל, ל-<math>\mathbb Q(\sqrt{210})</math> יש דיסקרימיננטה <math>840=8\cdot(-3)\cdot5\cdot(-7)</math>.{{הערה|1=<span dir="ltr">F. Lemmermeyer, Dirichlet's lemma in number fields, arXiv:2502.00526.</span>|כיווון=שמאל}}
+
+לכל פירוק <math>D=D_1D_2</math> לשתי דיסקרימיננטות יסודיות מתאים קרקטר גנוס <math>\chi_{D_1,D_2}</math>. בשפת [[תבנית ריבועית בינארית|התבניות הריבועיות הבינאריות]] <math>f=[a,b,c]</math> מדיסקרימיננטה <math>D</math>, הוא מוגדר כך:
+:<math>\chi_{D_1,D_2}(f)=\begin{cases}\left(\dfrac{D_1}{n}\right),&\gcd(n,D_1)=1,\\[2mm]\left(\dfrac{D_2}{n}\right),&\gcd(n,D_2)=1,\end{cases}</math>
+כאשר <math>n</math> הוא מספר כלשהו המיוצג על ידי <math>f</math> וזר ל-<math>D_1</math> (או ל-<math>D_2</math>), ו-<math>\left(\frac{\cdot}{n}\right)</math> הוא סמל קרונקר. הערך אינו תלוי בבחירת <math>n</math>, והוא קבוע על מחלקות שקילות של תבניות. בשפת האידיאלים: <math>\chi_{D_1,D_2}(\mathfrak a)=\left(\frac{D_1}{N\mathfrak a}\right)</math> לכל אידיאל <math>\mathfrak a</math> שהנורמה שלו זרה ל-<math>D_1</math>.
+
+== תכונות ==
+* קרקטרי הגנוס הם בדיוק הקרקטרים של חבורת המחלקות הצרה <math>C^+</math> שערכיהם <math>\pm1</math>, כלומר הקרקטרים של <math>C^+/(C^+)^2</math>. יש <math>2^{t-1}</math> קרקטרים כאלה (הפירוקים <math>D_1D_2</math> ו-<math>D_2D_1</math> נותנים אותו קרקטר).
+* זהו משפט הגנוס העיקרי של גאוס (ראו [[גנוס של תבנית ריבועית]]): הגרעין המשותף של כל קרקטרי הגנוס הוא <math>(C^+)^2</math> – מחלקה היא ריבוע אם ורק אם היא ב"גנוס העיקרי". לכן מספר הגנוסים הוא <math>2^{t-1}</math>, ובכל גנוס יש <math>h^+/2^{t-1}</math> מחלקות.
+* בפרט, ה-2-דרגה של <math>C^+</math> – מספר המחלקות מסדר 1 או 2 – הוא <math>2^{t-1}</math>, ו-<math>h^+</math> אי-זוגי אם ורק אם <math>D</math> הוא דיסקרימיננטה ראשונית.
+* קרקטרי הגנוס משמשים לבניית [[פונקציית L|פונקציות L]] של גנוס, המתפרקות למכפלה של שתי פונקציות L של דיריכלה: <math>L(s,\chi_{D_1,D_2})=L(s,\chi_{D_1})\,L(s,\chi_{D_2})</math> (משפט קרונקר).
+
+== דוגמה ==
+עבור <math>D=-84=(-3)\cdot(-4)\cdot(-7)</math> (השדה <math>\mathbb Q(\sqrt{-21})</math>) יש <math>t=3</math>, ולכן <math>2^2=4</math> גנוסים. יש בדיוק ארבע תבניות מצומצמות: <math>[1,0,21]</math>, <math>[3,0,7]</math>, <math>[2,2,11]</math>, <math>[5,4,5]</math>. כל אחת מהן בגנוס נפרד, ולכן חבורת המחלקות היא <math>(\mathbb Z/2)^2</math>. החישוב שלהלן מוצא את התבניות המצומצמות לכל דיסקרימיננטה יסודית שלילית <math>-1000\lt D\lt0</math>, מחשב את ערכי קרקטרי הגנוס הבסיסיים <math>\chi_{p^*}</math>, ומוודא שבכל המקרים: מכפלת כל הקרקטרים היא 1, מספר הגנוסים הוא <math>2^{t-1}</math>, כל גנוס מכיל אותו מספר מחלקות, ומספר המחלקות מסדר 1 או 2 (התבניות ה"דו-משמעיות") הוא <math>2^{t-1}</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, isqrt, prod
+from collections import Counter
+from sympy import factorint, jacobi_symbol
+
+def kronecker(d, n):
+    """Kronecker symbol (d/n) for n > 0."""
+    r = 1
+    while n % 2 == 0:
+        n //= 2
+        if d % 2 == 0:
+            return 0
+        r *= 1 if d % 8 in (1, 7) else -1
+    return r * (jacobi_symbol(d % n, n) if n > 1 else 1)
+
+def is_fundamental(D):
+    if D % 4 == 1:
+        return all(e == 1 for e in factorint(abs(D)).values())
+    if D % 4 == 0:
+        m = D // 4
+        return m % 4 in (2, 3) and all(e == 1 for e in factorint(abs(m)).values())
+    return False
+
+def prime_discriminants(D):
+    out, rest = [], D
+    for p in factorint(abs(D)):
+        if p > 2:
+            ps = p if p % 4 == 1 else -p
+            out.append(ps)
+            rest //= ps
+    if rest != 1:
+        out.append(rest)          # -4, 8 or -8
+    return out
+
+def reduced_forms(D):
+    forms = []
+    for a in range(1, isqrt(-D // 3) + 1):
+        for b in range(-a + 1, a + 1):
+            if (b * b - D) % (4 * a) == 0:
+                c = (b * b - D) // (4 * a)
+                if c >= a and gcd(gcd(a, b), c) == 1 and not (b < 0 and (a == c)):
+                    forms.append((a, b, c))
+    return forms
+
+def represented_coprime(f, m):
+    a, b, c = f
+    for x in range(0, 30):
+        for y in range(-30, 30):
+            n = a * x * x + b * x * y + c * y * y
+            if n > 0 and gcd(n, m) == 1:
+                return n
+
+def genus_vector(f, pds, D):
+    return tuple(kronecker(ps, represented_coprime(f, ps)) for ps in pds)
+
+print("D = -84:", prime_discriminants(-84), reduced_forms(-84),
+      [genus_vector(f, prime_discriminants(-84), -84) for f in reduced_forms(-84)])
+
+ok = True
+for D in range(-3, -1000, -1):
+    if not is_fundamental(D):
+        continue
+    pds = prime_discriminants(D)
+    t = len(pds)
+    forms = reduced_forms(D)
+    vecs = [genus_vector(f, pds, D) for f in forms]
+    product_one = all(prod(v) == 1 for v in vecs)
+    genera = Counter(vecs)
+    ambiguous = sum(1 for (a, b, c) in forms if b == 0 or b == a or a == c)
+    same_size = len(set(genera.values())) == 1
+    if not (product_one and len(genera) == 2 ** (t - 1) and same_size and ambiguous == 2 ** (t - 1)):
+        ok = False
+        print("failure at", D)
+print("all fundamental discriminants -1000 < D < 0 checked:", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+D = -84: [-3, -7, -4] [(1, 0, 21), (2, 2, 11), (3, 0, 7), (5, 4, 5)] [(1, 1, 1), (-1, 1, -1), (1, -1, -1), (-1, -1, 1)]
+all fundamental discriminants -1000 < D < 0 checked: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]
+[[קטגוריה:תורת המספרים האלגברית]]
