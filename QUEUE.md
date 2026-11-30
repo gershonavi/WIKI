@@ -1044,7 +1044,7 @@ Additive number theory:
 - [ ] Delicate prime
 - [ ] Digit-reassembly number
 - [ ] Dihedral prime
-- [ ] Emirp
+- [x] Emirp
 - [x] Extravagant number
 - [x] Frugal number
 - [ ] Kempner series
