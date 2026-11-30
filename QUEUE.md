@@ -520,7 +520,7 @@ Additive number theory:
 - [x] Knödel number
 - [x] Kubilius model
 - [ ] Local analysis
-- [ ] Lone divider
+- [x] Lone divider
 - [x] Magic square of squares
 - [x] Minimal polynomial of 2cos(2pi/n)
 - [x] Mirimanoff's congruence
