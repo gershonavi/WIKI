@@ -1028,7 +1028,7 @@ Additive number theory:
 - [ ] Zilber–Pink conjecture
 - [ ] Ancient Egyptian multiplication
 - [ ] Binary GCD algorithm
-- [ ] Cornacchia's algorithm
+- [x] Cornacchia's algorithm
 - [ ] Extended Euclidean algorithm
 - [x] Integer relation algorithm
 - [x] Lehmer's GCD algorithm
