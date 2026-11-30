@@ -620,7 +620,7 @@ Additive number theory:
 - [ ] Arithmetic topology
 - [x] Carlitz exponential
 - [ ] Class formation
-- [ ] Compatible system of ℓ-adic representations
+- [x] Compatible system of ℓ-adic representations
 - [ ] Conductor of an abelian variety
 - [x] Eisenstein sum
 - [x] Elementary number

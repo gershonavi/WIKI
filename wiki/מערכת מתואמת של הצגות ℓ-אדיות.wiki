@@ -1,0 +1,88 @@
+ב[[תורת המספרים]], '''מערכת מתואמת של הצגות ℓ-אדיות''' (באנגלית: '''compatible system of ℓ-adic representations''') היא הפשטה של משפחות חשובות מסוימות של [[הצגת גלואה|הצגות גלואה]] ℓ-אדיות, הממוספרות על ידי מספרים ראשוניים <math>\ell</math>, שיש להן תכונות תאימות לכמעט כל <math>\ell</math>.{{הערה|name=serre|1=<span dir="ltr">J.-P. Serre, Abelian l-adic Representations and Elliptic Curves, with the collaboration of W. Kuyk and J. Labute, Research Notes in Mathematics 7, A K Peters, Wellesley, MA (1998; original 1968), chapter I.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה מספרים. משפחה של הצגות רציפות <math>\rho_\ell:\operatorname{Gal}(\overline K/K)\to\mathrm{GL}_n(\mathbb Q_\ell)</math>, אחת לכל ראשוני <math>\ell</math>, נקראת '''מתואמת''' (במובן של סר) אם יש קבוצה סופית <math>S</math> של ראשוניים של <math>K</math> כך שלכל <math>\ell</math>:
+* <math>\rho_\ell</math> אינה מסועפת מחוץ ל-<math>S</math> ולראשוניים שמעל <math>\ell</math>;
+* לכל ראשוני <math>v\notin S</math> שאינו מעל <math>\ell</math>, הפולינום האופייני של <math>\rho_\ell(\mathrm{Frob}_v)</math> הוא בעל מקדמים רציונליים ואינו תלוי ב-<math>\ell</math>.
+אם הקבוצה החריגה <math>S</math> אינה תלויה ב-<math>\ell</math> כלל (בניגוד לגרסאות שבהן מותר לה לגדול בקבוצה סופית התלויה ב-<math>\ell</math>), המערכת נקראת '''מתואמת במובן החזק''' (strictly compatible).{{הערה|name=serre}}{{הערה|בערך באנגלית אין הגדרה של המושג, אלא רק תיאור כללי ודוגמאות; ההגדרה כאן היא של סר.}} גרסאות כלליות מתירות ערכים ב-<math>\mathrm{GL}_n(E_\lambda)</math> עבור השלמות <math>E_\lambda</math> של שדה מספרים <math>E</math>.
+
+== דוגמאות ==
+דוגמאות אב-טיפוסיות הן ה[[קרקטר ציקלוטומי|קרקטר הציקלוטומי]] ו[[מודול טייט]] של יריעה אבלית. עבור הקרקטר הציקלוטומי <math>\chi_\ell:\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\to\mathbb Z_\ell^\times</math>, מתקיים <math>\chi_\ell(\mathrm{Frob}_p)=p</math> לכל <math>p\ne\ell</math>, כך שהפולינום האופייני <math>x-p</math> אינו תלוי ב-<math>\ell</math>. עבור עקום אליפטי <math>E</math> עם רדוקציה טובה מחוץ ל-<math>S</math>, הפולינום האופייני של הפרובניוס על <math>V_\ell(E)=T_\ell(E)\otimes\mathbb Q_\ell</math> הוא <math>x^2-a_px+p</math>, כאשר <math>a_p=p+1-\#E(\mathbb F_p)</math>. באופן כללי, הקוהומולוגיה האטאלית ה-ℓ-אדית של יריעה פרויקטיבית חלקה נותנת מערכת מתואמת, בזכות הוכחת דליניי ל[[השערות וייל]].
+
+== וריאציות ==
+מושג מעט מגביל יותר הוא מערכת מתואמת במובן החזק, הנותנת שליטה טובה יותר בתכונות התאימות. לאחרונה החלו כמה מחברים לדרוש גם תאימות הקשורה לתורת הודג' ה-p-אדית, כלומר ש-<math>\rho_\ell</math> תהיה דה-ראם בראשוניים שמעל <math>\ell</math> עם משקלי הודג'–טייט שאינם תלויים ב-<math>\ell</math>.{{הערה|<span dir="ltr">R. Taylor, Galois representations, Annales de la Faculté des Sciences de Toulouse (6) 13 (2004), no. 1, 73–119.</span>|כיווון=שמאל}}
+
+== חשיבות ==
+מערכות מתואמות של הצגות ℓ-אדיות הן מושג יסודי בתורת המספרים האלגברית העכשווית: הן הצד הגלואה של ההתאמה עם הצגות אוטומורפיות בתוכנית לנגלנדס, ותכונות כמו אי-פריקות או התמונה של <math>\rho_\ell</math> נחקרות כפונקציה של <math>\ell</math> (משפט התמונה הפתוחה של סר).
+
+== בדיקה ==
+עבור העקום <math>E=11a</math>, <math>y^2+y=x^3-x^2-10x-20</math>, הקוד מחשב את מטריצת הפרובניוס <math>a\mapsto a^p</math> על נקודות הפיתול <math>E[\ell]</math>, שהן הרדוקציה מודולו <math>\ell</math> של <math>T_\ell(E)</math>, עבור <math>p=2,3,7,13,17</math> ו-<math>\ell=3,5,7</math>, ובודק שהעקבה והדטרמיננטה שוות ל-<math>a_p</math> ול-<math>p</math> מודולו <math>\ell</math>: אותו פולינום רציונלי <math>x^2-a_px+p</math> מופיע בכל <math>\ell</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# A compatible system: the l-adic Tate modules T_l(E) of the elliptic curve E = 11a (y^2 + y = x^3 - x^2 - 10x - 20).
+# For each good prime p != l, the characteristic polynomial of Frob_p on T_l(E) is x^2 - a_p x + p, the same rational
+# polynomial for every l.  We check its reduction mod l on E[l], computing the Frobenius matrix on l-torsion points.
+import cypari2
+pari = cypari2.Pari()
+pari.setrand(7)
+A = [0, -1, 1, -10, -20]
+def frobenius_on_torsion(p, l):
+    """matrix of the p-power Frobenius on E[l](F_p-bar), over F_l, plus the degree k of the field of definition of E[l]"""
+    for k in range(1, 200):
+        one = pari.ffgen(pari(p) ** k, 'w') ** 0
+        Ek = pari.ellinit(A, one)
+        N = int(pari.ellcard(Ek))
+        if N % (l * l): continue
+        _, cyc, _ = pari.ellgroup(Ek, None, 1)
+        if len(cyc) < 2 or int(cyc[1]) % l: continue
+        m = N
+        while m % l == 0: m //= l
+        def point_of_order_l():
+            while True:
+                R = pari.ellmul(Ek, pari.random(Ek), m)
+                if len(R) == 1: continue
+                while int(pari.ellorder(Ek, R)) != l: R = pari.ellmul(Ek, R, l)
+                return R
+        same = lambda R, S: len(R) == len(S) and (len(R) == 1 or (R[0] - S[0] == 0 and R[1] - S[1] == 0))
+        P = point_of_order_l(); multiples = [pari.ellmul(Ek, P, i) for i in range(l)]
+        while True:
+            Q = point_of_order_l()
+            if not any(same(Q, M_) for M_ in multiples): break
+        frob = lambda R: pari.vector(2, [(one * R[0]) ** p, (one * R[1]) ** p])
+        def coords(R):
+            for i in range(l):
+                for j in range(l):
+                    if same(pari.elladd(Ek, pari.ellmul(Ek, P, i), pari.ellmul(Ek, Q, j)), R): return i, j
+        (a, c), (b, d) = coords(frob(P)), coords(frob(Q))
+        return [[a, b], [c, d]], k
+E = pari.ellinit(A)
+print("E = 11a, conductor", int(pari.ellglobalred(E)[0]))
+for p in (2, 3, 7, 13, 17):
+    ap = int(pari.ellap(E, p))
+    row = []
+    for l in (3, 5, 7):
+        if l == p: continue
+        (M, k) = frobenius_on_torsion(p, l)
+        tr, det = (M[0][0] + M[1][1]) % l, (M[0][0] * M[1][1] - M[0][1] * M[1][0]) % l
+        row.append("l=%d (E[l] over F_{%d^%d}): tr %d, det %d -> %s" % (l, p, k, tr, det, tr == ap % l and det == p % l))
+    print("p = %2d, a_p = %2d, charpoly x^2 - (%d)x + %d;  " % (p, ap, ap, p) + ";  ".join(row))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+E = 11a, conductor 11
+p =  2, a_p = -2, charpoly x^2 - (-2)x + 2;  l=3 (E[l] over F_{2^8}): tr 1, det 2 -> True;  l=5 (E[l] over F_{2^4}): tr 3, det 2 -> True;  l=7 (E[l] over F_{2^24}): tr 5, det 2 -> True
+p =  3, a_p = -1, charpoly x^2 - (-1)x + 3;  l=5 (E[l] over F_{3^4}): tr 4, det 3 -> True;  l=7 (E[l] over F_{3^48}): tr 6, det 3 -> True
+p =  7, a_p = -2, charpoly x^2 - (-2)x + 7;  l=3 (E[l] over F_{7^6}): tr 1, det 1 -> True;  l=5 (E[l] over F_{7^4}): tr 3, det 2 -> True
+p = 13, a_p =  4, charpoly x^2 - (4)x + 13;  l=3 (E[l] over F_{13^6}): tr 1, det 1 -> True;  l=5 (E[l] over F_{13^4}): tr 4, det 3 -> True;  l=7 (E[l] over F_{13^16}): tr 4, det 6 -> True
+p = 17, a_p = -2, charpoly x^2 - (-2)x + 17;  l=3 (E[l] over F_{17^8}): tr 1, det 2 -> True;  l=5 (E[l] over F_{17^4}): tr 3, det 2 -> True;  l=7 (E[l] over F_{17^48}): tr 5, det 3 -> True
+</pre></div>
+
+== ראו גם ==
+* [[מודול טייט]]
+* [[הצגת גלואה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
