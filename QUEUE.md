@@ -786,7 +786,7 @@ Additive number theory:
 - [x] Poly-Bernoulli number
 - [x] Power of 10
 - [x] Pronic number
-- [ ] Rauzy fractal
+- [x] Rauzy fractal
 - [x] Recamán's sequence
 - [x] Spt function
 - [x] Størmer number
