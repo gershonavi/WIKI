@@ -909,7 +909,7 @@ Additive number theory:
 - [ ] Prime triplet
 - [ ] Problems involving arithmetic progressions
 - [ ] Scholz conjecture
-- [ ] Sexy primes
+- [x] Sexy primes
 - [ ] Singmaster's conjecture
 - [x] Safe and Sophie Germain primes (קיים: ראשוני ז'רמן)
 - [ ] Tate conjecture
