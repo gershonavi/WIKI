@@ -644,7 +644,7 @@ Additive number theory:
 - [x] Maillet's determinant
 - [ ] Minkowski space (number field)
 - [ ] Modulus (algebraic number theory)
-- [ ] Norm group
+- [x] Norm group
 - [ ] P-adic Hodge theory
 - [ ] Parshin chain
 - [ ] Perfectoid space

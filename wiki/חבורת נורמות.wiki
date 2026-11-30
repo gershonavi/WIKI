@@ -1,0 +1,53 @@
+ב[[תורת המספרים]], '''חבורת נורמות''' (באנגלית: '''norm group''') היא חבורה מהצורה <math>N_{L/K}(L^\times)</math>, כאשר <math>L/K</math> הרחבה אבלית סופית של [[שדה מקומי|שדות מקומיים]] לא ארכימדיים ו-<math>N_{L/K}</math> נורמת השדות. אחד המשפטים המרכזיים של [[תורת שדות המחלקה המקומית]] קובע שחבורות הנורמות ב-<math>K^\times</math> הן בדיוק תת-החבורות הפתוחות מאינדקס סופי של <math>K^\times</math>, וש-<math>[K^\times:N_{L/K}(L^\times)]=[L:K]</math>.{{הערה|<span dir="ltr">J. S. Milne, Class Field Theory, version 4.01 (2011), ch. I.</span>|כיווון=שמאל}}
+
+== דוגמה: הרחבות ריבועיות של <math>\mathbb Q_p</math> ==
+עבור <math>p</math> אי-זוגי, לחבורה <math>\mathbb Q_p^\times/\mathbb Q_p^{\times2}</math> ארבעה איברים: <math>1,n,p,np</math>, כאשר <math>n</math> אינו שארית ריבועית מודולו <math>p</math>. לכן יש שלוש הרחבות ריבועיות, <math>\mathbb Q_p(\sqrt n)</math> (בלתי מסועפת), <math>\mathbb Q_p(\sqrt p)</math> ו-<math>\mathbb Q_p(\sqrt{np})</math> (מסועפות), ושלוש תת-חבורות מאינדקס 2 של <math>\mathbb Q_p^\times</math> המכילות את הריבועים. הקוד מחשב את מחלקות הריבועים של הנורמות <math>x^2-dy^2</math> ומוצא שכל הרחבה נותנת תת-חבורה מאינדקס 2, וששלוש ההרחבות נותנות את שלוש תת-החבורות השונות: להרחבה הבלתי מסועפת מתאימות היחידות כפול חזקות זוגיות של <math>p</math>. חבורות אלה פתוחות, כי הן מכילות את הריבועים, שמכילים את <math>1+p\mathbb Z_p</math> (לפי הלמה של הנזל).
+
+== קוד ==
+<div dir="ltr"><pre>
+# Norm groups of quadratic extensions of Q_p (p odd): N(L^x) has index [L : Q_p] = 2 in Q_p^x.
+# Q_p^x / Q_p^x2 has 4 classes {1, n, p, n p} (n a non-residue); a norm group of index 2 is a union of two classes.
+import itertools
+
+def square_class(x, p):
+    """class of a nonzero integer x in Q_p^x / Q_p^x2, as (valuation mod 2, Legendre symbol of the unit part)"""
+    v = 0
+    while x % p == 0: x //= p; v += 1
+    return (v % 2, 1 if pow(x % p, (p - 1) // 2, p) == 1 else -1)
+def norm_classes(p, d, B=30):
+    """square classes of norms x^2 - d y^2 (x, y integers, not both 0) from L = Q_p(sqrt d)"""
+    S = set()
+    for x, y in itertools.product(range(-B, B + 1), repeat=2):
+        N = x * x - d * y * y
+        if N: S.add(square_class(N, p))
+    return S
+for p in (3, 5, 7, 11):
+    n = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
+    print("p = %2d:" % p, ", ".join("Q_p(sqrt %d): %s" % (d, sorted(norm_classes(p, d))) for d in (n, p, n * p)))
+print("each quadratic extension gives a subgroup of index 2 (two of the four classes), and the three extensions give the three")
+print("subgroups of index 2 of Q_p^x / Q_p^x2: unramified -> even valuation; ramified -> two different ones.")
+# a norm group contains all squares, and squares of Q_p^x contain 1 + p Z_p: the norm groups are open of finite index
+p = 5
+print("every unit = 1 (mod 5) is a square in Z_5 (Hensel): checked mod 5^4 for all u = 1 mod 5:",
+      all(any((x * x - u) % 5 ** 4 == 0 for x in range(5 ** 4)) for u in range(1, 5 ** 4, 5)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p =  3: Q_p(sqrt 2): [(0, -1), (0, 1)], Q_p(sqrt 3): [(0, 1), (1, -1)], Q_p(sqrt 6): [(0, 1), (1, 1)]
+p =  5: Q_p(sqrt 2): [(0, -1), (0, 1)], Q_p(sqrt 5): [(0, 1), (1, 1)], Q_p(sqrt 10): [(0, 1), (1, -1)]
+p =  7: Q_p(sqrt 3): [(0, -1), (0, 1)], Q_p(sqrt 7): [(0, 1), (1, -1)], Q_p(sqrt 21): [(0, 1), (1, 1)]
+p = 11: Q_p(sqrt 2): [(0, -1), (0, 1)], Q_p(sqrt 11): [(0, 1), (1, -1)], Q_p(sqrt 22): [(0, 1), (1, 1)]
+each quadratic extension gives a subgroup of index 2 (two of the four classes), and the three extensions give the three
+subgroups of index 2 of Q_p^x / Q_p^x2: unramified -> even valuation; ramified -> two different ones.
+every unit = 1 (mod 5) is a square in Z_5 (Hensel): checked mod 5^4 for all u = 1 mod 5: True
+</pre></div>
+
+== ראו גם ==
+* [[תורת שדות המחלקה המקומית]]
+* [[שדה מקומי]]
+* [[משפט הקיום של טקאגי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]

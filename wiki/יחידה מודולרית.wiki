@@ -1,0 +1,64 @@
+ב[[מתמטיקה]], '''יחידות מודולריות''' (באנגלית: '''modular units''') הן יחידות מסוימות של חוגי השלמים של שדות של פונקציות מודולריות, שהוצגו על ידי דניאל קוברט וסרז' לאנג ב-1975. אלה פונקציות שהאפסים והקטבים שלהן מוגבלים לחודים (התמונות של האינסוף).{{הערה|<span dir="ltr">D. S. Kubert, S. Lang, Units in the modular function field. I, Mathematische Annalen 218 (1975), 67–96; D. S. Kubert, S. Lang, Modular Units, Grundlehren 244, Springer (1981).</span>|כיווון=שמאל}} הן האנלוג של [[יחידה ציקלוטומית|היחידות הציקלוטומיות]], ומהערכים שלהן בנקודות עם [[כפל מרוכב]] מתקבלות [[יחידה אליפטית|היחידות האליפטיות]].
+
+== דוגמה ==
+הפונקציה
+: <math>f(\tau)=\left(\frac{\eta(\tau)}{\eta(5\tau)}\right)^6=q^{-1}\prod_{n\ge1}\frac{(1-q^n)^6}{(1-q^{5n})^6},\qquad q=e^{2\pi i\tau},</math>
+כאשר <math>\eta</math> [[פונקציית אטא של דדקינד]], היא פונקציה מודולרית על <math>\Gamma_0(5)</math>. מכיוון ש-<math>\eta</math> אינה מתאפסת בחצי המישור העליון, ל-<math>f</math> אין שם אפסים או קטבים: יש לה קוטב בחוד <math>\infty</math> ואפס בחוד <math>0</math>, ולכן גם <math>f</math> וגם <math>1/f</math> רגולריות מחוץ לחודים, ו-<math>f</math> יחידה. הקוד מוודא ש-<math>f(\gamma\tau)=f(\tau)</math> לכמה איברים <math>\gamma\in\Gamma_0(5)</math>, ש-<math>f</math> אינה שמורה תחת <math>\tau\mapsto-1/\tau</math> (שמחליף את שני החודים), ומחשב את פיתוח ה-q השלם <math>f=q^{-1}-6+9q+10q^2-30q^3+\cdots</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# A modular unit on Gamma_0(5): f = (eta(tau)/eta(5 tau))^6 = q^-1 prod (1-q^n)^6/(1-q^(5n))^6.
+# eta never vanishes on the upper half-plane, so f has no zeros or poles there: they sit at the cusps.
+import mpmath as mp
+mp.mp.dps = 30
+def eta(tau):
+    q = mp.exp(2j * mp.pi * tau)
+    return mp.exp(2j * mp.pi * tau / 24) * mp.qp(q)
+f = lambda tau: (eta(tau) / eta(5 * tau)) ** 6
+tau = mp.mpc(0.13, 0.41)
+for (a, b, c, d) in ((1, 1, 0, 1), (2, 1, 5, 3), (1, 0, 5, 1), (3, -1, 10, -3), (4, 1, 15, 4)):
+    assert a * d - b * c == 1 and c % 5 == 0
+    g = (a * tau + b) / (c * tau + d)
+    print("gamma = [[%d, %d], [%d, %d]] in Gamma_0(5): f(gamma tau) / f(tau) = %s" % (a, b, c, d, mp.nstr(f(g) / f(tau), 15)))
+# not invariant under the full modular group (the cusps 0 and infinity are swapped by S)
+print("S = [[0, -1], [1, 0]]: f(-1/tau)/f(tau) =", mp.nstr(f(-1 / tau) / f(tau), 10))
+# q-expansion with integer coefficients, leading term q^-1: a unit in the ring of functions on X_0(5) minus the cusps
+N = 12
+coeffs = [0] * (N + 1); coeffs[0] = 1
+def mul_series(c, factor):  # multiply by (1 - q^k)^e as a truncated power series
+    k, e = factor
+    for _ in range(abs(e)):
+        if e > 0:
+            c = [c[i] - (c[i - k] if i >= k else 0) for i in range(N + 1)]
+        else:
+            out = c[:]
+            for i in range(k, N + 1): out[i] += out[i - k]
+            c = out
+    return c
+for n in range(1, N + 1):
+    coeffs = mul_series(coeffs, (n, 6))
+    if 5 * n <= N: coeffs = mul_series(coeffs, (5 * n, -6))
+print("f = q^-1 (", " + ".join("%d q^%d" % (c, i) for i, c in enumerate(coeffs[:8]) if c), "+ ... )")
+q = mp.exp(2j * mp.pi * tau)
+print("check against the product formula:", mp.nstr(abs(f(tau) - sum(c * q ** (i - 1) for i, c in enumerate(coeffs))), 3))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+gamma = [[1, 1], [0, 1]] in Gamma_0(5): f(gamma tau) / f(tau) = (1.0 + 4.4464257300876e-31j)
+gamma = [[2, 1], [5, 3]] in Gamma_0(5): f(gamma tau) / f(tau) = (1.0 - 3.03968275904797e-30j)
+gamma = [[1, 0], [5, 1]] in Gamma_0(5): f(gamma tau) / f(tau) = (1.0 - 6.42977209001428e-32j)
+gamma = [[3, -1], [10, -3]] in Gamma_0(5): f(gamma tau) / f(tau) = (1.0 + 2.00695486388763e-30j)
+gamma = [[4, 1], [15, 4]] in Gamma_0(5): f(gamma tau) / f(tau) = (1.0 - 8.33079588529065e-30j)
+S = [[0, -1], [1, 0]]: f(-1/tau)/f(tau) = (90747.06727 - 71053.43362j)
+f = q^-1 ( 1 q^0 + -6 q^1 + 9 q^2 + 10 q^3 + -30 q^4 + 6 q^5 + -25 q^6 + 96 q^7 + ... )
+check against the product formula: 1.14e-11
+</pre></div>
+
+== ראו גם ==
+* [[יחידה ציקלוטומית]]
+* [[יחידה אליפטית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
