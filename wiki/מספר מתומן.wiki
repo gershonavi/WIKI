@@ -1,0 +1,55 @@
+ב[[מתמטיקה]], '''מספר מתומן''' (באנגלית: '''Octagonal number''') הוא [[מספר צורני]]. המספר המתומן ה-<math>n</math>-י <math>o_n</math> הוא מספר הנקודות בתבנית של נקודות המורכבת מקווי המתאר של מתומנים משוכללים שאורך צלעותיהם עד <math>n</math> נקודות, כשהמתומנים מונחים זה על זה כך שיש להם קודקוד משותף. המספר המתומן עבור <math>n</math> נתון על ידי הנוסחה <math>3n^2-2n</math>, עם <math>n\gt0</math>. המספרים המתומנים הראשונים הם
+:1, 8, 21, 40, 65, 96, 133, 176, 225, 280, 341, 408, 481, 560, 645, 736, 833, 936 (סדרה A000567 ב-OEIS).
+
+אפשר לחשב את המספר המתומן עבור <math>n</math> גם על ידי הוספת הריבוע של <math>n</math> לפעמיים ה[[מספר מלבני|מספר המלבני]] ה-<math>(n-1)</math>. הזוגיות של המספרים המתומנים מתחלפת תמיד. לעיתים קוראים למספרים מתומנים "מספרים כוכביים", אף שמונח זה משמש לרוב למספרים בעלי 12 צלעות ממורכזים.{{הערה|name=deza|1=<span dir="ltr">E. Deza, M. Deza, Figurate Numbers, World Scientific (2012), p. 57.</span>|כיווון=שמאל}}
+
+== שימושים בקומבינטוריקה ==
+המספר המתומן ה-<math>n</math>-י הוא מספר ה[[חלוקה (תורת המספרים)|חלוקות]] של <math>6n-5</math> לחלקים 1, 2 או 3. למשל, יש <math>o_2=8</math> חלוקות כאלה של <math>2\cdot6-5=7</math>: 1+1+1+1+1+1+1, 1+1+1+1+1+2, 1+1+1+1+3, 1+1+1+2+2, 1+1+2+3, 1+2+2+2, 1+3+3 ו-2+2+3.
+
+== סכום ההופכיים ==
+נוסחה לסכום ההופכיים של המספרים המתומנים היא{{הערה|name=bb|1=<span dir="ltr">"Beyond the Basel Problem: Sums of Reciprocals of Figurate Numbers" (2010).</span>|כיווון=שמאל}}
+:<math>\sum_{n=1}^\infty\frac1{n(3n-2)}=\frac{9\ln3+\sqrt3\,\pi}{12}.</math>
+
+== מבחן למספרים מתומנים ==
+פתרון הנוסחה למספר המתומן ה-<math>n</math>-י <math>x_n</math> עבור <math>n</math> נותן
+:<math>n=\frac{\sqrt{3x_n+1}+1}3.</math>
+אפשר לבדוק אם מספר <math>x</math> הוא מתומן על ידי הצבתו במשוואה: אם <math>n</math> שלם, <math>x</math> הוא המספר המתומן ה-<math>n</math>-י; אחרת <math>x</math> אינו מתומן.
+(כל הטענות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+from math import isqrt
+O = lambda n: 3 * n * n - 2 * n
+print("octagonal numbers:", [O(n) for n in range(1, 19)])
+pronic = lambda n: n * (n + 1)
+print("O(n) = n^2 + 2 * pronic(n-1):", all(O(n) == n * n + 2 * pronic(n - 1) for n in range(1, 5000)))
+print("parity alternates:", all((O(n) + O(n + 1)) % 2 == 1 for n in range(1, 5000)))
+def partitions_123(m):
+    return sum(1 for c3 in range(m // 3 + 1) for c2 in range((m - 3 * c3) // 2 + 1))
+print("partitions of 6n - 5 into 1, 2, 3:", all(partitions_123(6 * n - 5) == O(n) for n in range(1, 300)), " (7 has", partitions_123(7), ")")
+mp.mp.dps = 25
+print("sum of reciprocals:", mp.nstr(mp.nsum(lambda n: 1 / (n * (3 * n - 2)), [1, mp.inf]), 18),
+      " (9 ln 3 + sqrt3 pi)/12 =", mp.nstr((9 * mp.log(3) + mp.sqrt(3) * mp.pi) / 12, 18))
+test = lambda x: (isqrt(3 * x + 1) ** 2 == 3 * x + 1) and (isqrt(3 * x + 1) + 1) % 3 == 0
+octs = {O(n) for n in range(1, 400)}
+print("test n = (sqrt(3x+1)+1)/3:", all(test(x) == (x in octs) for x in range(1, 400000)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+octagonal numbers: [1, 8, 21, 40, 65, 96, 133, 176, 225, 280, 341, 408, 481, 560, 645, 736, 833, 936]
+O(n) = n^2 + 2 * pronic(n-1): True
+parity alternates: True
+partitions of 6n - 5 into 1, 2, 3: True  (7 has 8 )
+sum of reciprocals: 1.27740905755963673  (9 ln 3 + sqrt3 pi)/12 = 1.27740905755963673
+test n = (sqrt(3x+1)+1)/3: True
+</pre></div>
+
+== ראו גם ==
+* [[מספר מתומן ממורכז]]
+* [[מספר מצולע]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]

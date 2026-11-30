@@ -1101,7 +1101,7 @@ Additive number theory:
 - [x] Hexagonal number
 - [ ] Icosahedral number
 - [ ] Nonagonal number
-- [ ] Octagonal number
+- [x] Octagonal number
 - [ ] Octahedral number
 - [ ] Pentatope number
 - [ ] Pyramidal number
