@@ -1138,7 +1138,7 @@ Additive number theory:
 - [x] Ramanujan prime
 - [x] Solinas prime
 - [x] Stern prime
-- [ ] Strong prime
+- [x] Strong prime
 - [ ] Williams number
 - [ ] Algebraic-group factorization algorithm
 - [ ] Euler's factorization method
