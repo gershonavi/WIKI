@@ -1,0 +1,63 @@
+ב[[מתמטיקה]], '''התאמת לנגלנדס הגאומטרית''' (באנגלית: '''Geometric Langlands correspondence''') קושרת בין [[גאומטריה אלגברית]] לבין [[הצגה ליניארית|תורת ההצגות]]. היא ניסוח מחדש של התאמת לנגלנדס, המתקבל מהחלפת שדות המספרים המופיעים בגרסה המקורית, זו של תורת המספרים, ב[[שדה פונקציות|שדות פונקציות]], ומהפעלת שיטות מהגאומטריה האלגברית.{{הערה|name=fr|1=<span dir="ltr">E. Frenkel, Lectures on the Langlands program and conformal field theory, in: Frontiers in Number Theory, Physics, and Geometry II, Springer, 2007, 387–533.</span>|כיווון=שמאל}} ההתאמה נקראת על שם המתמטיקאי הקנדי [[רוברט לנגלנדס]], שניסח את צורתה המקורית בסוף שנות ה-60. '''השערת לנגלנדס הגאומטרית''' טוענת שההתאמה הזו קיימת.
+
+== רקע ==
+התאמת לנגלנדס הקלאסית היא אוסף של תוצאות והשערות הקושרות בין תורת המספרים לתורת ההצגות. היא נוסחה על ידי לנגלנדס בסוף שנות ה-60, וקשורה להשערות חשובות בתורת המספרים, כמו השערת טניאמה–שימורה ([[משפט המודולריות]]), שממקרה פרטי שלה נובע [[המשפט האחרון של פרמה]].{{הערה|בערך האנגלי נאמר שהשערת טניאמה–שימורה "כוללת את המשפט האחרון של פרמה כמקרה פרטי". המשפט האחרון של פרמה אינו מקרה פרטי של ההשערה אלא נובע ממנה (ליתר דיוק, מהמקרה של עקומים חצי-יציבים) דרך העקום של פריי ומשפט ריבט.}}{{הערה|name=fr}}
+
+התאמות לנגלנדס אפשר לנסח לשדות גלובליים (וגם לשדות מקומיים), שמתחלקים לשדות מספרים ולשדות פונקציות גלובליים. ביסוס התאמת לנגלנדס הקלאסית לשדות מספרים התברר כקשה ביותר, ולכן כמה מתמטיקאים הציעו את התאמת לנגלנדס הגאומטרית לשדות פונקציות גלובליים, שבמובן מסוים קל יותר לטפל בהם. השערת לנגלנדס הגאומטרית לחבורות הליניאריות הכלליות <math>\mathrm{GL}(n, K)</math> מעל שדה פונקציות <math>K</math> נוסחה על ידי ולדימיר דרינפלד וז'ראר לומון ב-1987.{{הערה|<span dir="ltr">G. Laumon, Correspondance de Langlands géométrique pour les corps de fonctions, Duke Mathematical Journal 54 (1987), 309–359.</span>|כיווון=שמאל}}
+
+== מצב ההשערה ==
+השערת לנגלנדס הגאומטרית הוכחה עבור <math>\mathrm{GL}(1)</math> על ידי פייר דליין (זו תורת שדות המחלקה הגאומטרית), ועבור <math>\mathrm{GL}(2)</math> על ידי דרינפלד ב-1983.{{הערה|name=fr}} עבור <math>\mathrm{GL}(n)</math> הוכיחו אותה פרנקל, גייטסגורי ווילונן (2002) וגייטסגורי (2004).{{הערה|<span dir="ltr">E. Frenkel, D. Gaitsgory, K. Vilonen, On the geometric Langlands conjecture, Journal of the AMS 15 (2002), 367–417.</span>|כיווון=שמאל}}
+
+ב-6 במאי 2024 הודיע צוות של תשעה מתמטיקאים, ובהם דניס גייטסגורי וסם רסקין, על הוכחה של השערת לנגלנדס הגאומטרית הקטגורית הלא-מסועפת. ההוכחה הנטענת משתרעת על יותר מאלף עמודים בחמישה מאמרים, ותוארה כמסובכת עד כדי כך שכמעט אף אחד לא יכול להסביר אותה. דרינפלד תיאר את העברת המשמעות של התוצאה אפילו למתמטיקאים אחרים כ"קשה מאוד, כמעט בלתי אפשרית". על העבודה הזו קיבל גייטסגורי ב-2025 את [[פרס פריצת הדרך במתמטיקה]], ורסקין קיבל את פרס האופקים החדשים במתמטיקה.
+
+== קשר לפיזיקה ==
+במאמר מ-2007 תיארו אנטון קפוסטין ו[[אדוארד ויטן]] קשר בין התאמת לנגלנדס הגאומטרית לבין דואליות S, תכונה של תורות שדות קוונטיות מסוימות.{{הערה|<span dir="ltr">A. Kapustin, E. Witten, Electric-magnetic duality and the geometric Langlands program, Communications in Number Theory and Physics 1 (2007), 1–236.</span>|כיווון=שמאל}}
+
+ב-2018, עם קבלת [[פרס אבל]], הציג לנגלנדס מאמר המנסח מחדש את התוכנית הגאומטרית בכלים דומים לאלה של התאמת לנגלנדס המקורית שלו. את רעיונותיו פיתחו הלאה אטינגוף, [[אדוארד פרנקל|פרנקל]] ו[[דוד קשדן|קשדן]].
+
+== קוד ==
+המקרה <math>\mathrm{GL}(1)</math> הוא תורת שדות המחלקה הגאומטרית: מערכות מקומיות מדרגה 1 לא מסועפות על עקום <math>X</math> מעל <math>\mathbb F_q</math> מתאימות לקרקטרים של <math>\mathrm{Pic}(X)(\mathbb F_q)</math>, והחלק הסופי <math>\mathrm{Pic}^0(X)(\mathbb F_q) = J(\mathbb F_q)</math> מתקבל כגרעין של איזוגניית לנג <math>1 - \mathrm{Frob}</math> על היעקוביאן. הקוד בודק עבור עקום מגנוס 2 שסדר החבורה הזו, <math>\deg(1 - \mathrm{Frob}) = P(1)</math>, שווה לסדר המחושב מספירת נקודות מעל <math>\mathbb F_q</math> ו-<math>\mathbb F_{q^2}</math>.
+<div dir="ltr"><pre>
+# The GL(1) case (geometric class field theory): for a curve X over F_q, unramified rank-one local systems correspond to
+# characters of Pic(X)(F_q).  The finite part Pic^0(X)(F_q) = J(F_q) is the Galois group of the maximal unramified abelian
+# extension of F_q(X) in which a fixed rational point splits (a "geometric Hilbert class field"), obtained by pulling back
+# the Lang isogeny 1 - Frob on the Jacobian.  Its order is deg(1 - Frob) = P(1), where P is the characteristic polynomial
+# of Frobenius; we compare with the count from points over F_q and F_{q^2}:  #J(F_q) = (N_1^2 + N_2)/2 - q  for genus 2.
+from cypari2 import Pari
+pari = Pari()
+
+def count(f, q):
+    """number of points on the smooth model of y^2 = f(x) (deg f = 5) over F_q, q a prime power"""
+    g = pari.ffprimroot(pari.ffgen(q, 't'))               # a generator of F_q^*
+    elems = [0] + [g ** i for i in range(q - 1)]
+    N = 1                                                   # one point at infinity (odd degree)
+    for x in elems:
+        v = pari.subst(f, 'x', x)
+        N += 1 if v == 0 else (2 if pari.issquare(v) else 0)
+    return N
+
+f = pari('x^5 + x + 1')
+for p in (5, 11, 13, 17, 19):                            # good primes (disc = 3 * 7 * 23 up to sign)
+    P = pari.hyperellcharpoly(pari('Mod(1,%d)' % p) * f)
+    N1, N2 = count(f, p), count(f, p * p)
+    J = (N1 * N1 + N2) // 2 - p
+    print("p = %2d: N_1 = %3d, N_2 = %4d, #J(F_p) from point counts = %4d, P(1) = deg(1 - Frob) = %4d"
+          % (p, N1, N2, J, int(pari.subst(P, 'x', 1))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p =  5: N_1 =   6, N_2 =   46, #J(F_p) from point counts =   36, P(1) = deg(1 - Frob) =   36
+p = 11: N_1 =   8, N_2 =  134, #J(F_p) from point counts =   88, P(1) = deg(1 - Frob) =   88
+p = 13: N_1 =  15, N_2 =  177, #J(F_p) from point counts =  188, P(1) = deg(1 - Frob) =  188
+p = 17: N_1 =  22, N_2 =  318, #J(F_p) from point counts =  384, P(1) = deg(1 - Frob) =  384
+p = 19: N_1 =  16, N_2 =  374, #J(F_p) from point counts =  296, P(1) = deg(1 - Frob) =  296
+</pre></div>
+
+== ראו גם ==
+* [[תוכנית לנגלנדס]]
+* [[אלומה עצמית של הקה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות אוטומורפיות]]

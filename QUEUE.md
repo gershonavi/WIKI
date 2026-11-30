@@ -802,7 +802,7 @@ Additive number theory:
 - [x] Zimmert set
 - [ ] Endoscopic group
 - [ ] Fundamental lemma (Langlands program)
-- [ ] Geometric Langlands correspondence
+- [x] Geometric Langlands correspondence
 - [x] Hecke eigensheaf
 - [x] Kirillov model
 - [ ] L-packet
