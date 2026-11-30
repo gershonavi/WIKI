@@ -1,0 +1,85 @@
+ב[[מתמטיקה]], '''הרמת איקדה''' (באנגלית: '''Ikeda lift''') היא הרמה של תבניות מודולריות ל[[תבנית מודולרית של זיגל|תבניות מודולריות של זיגל]] (אין לבלבל עם הרמת איקדה–מיאוואקי). קיומה שוער על ידי ויליאם דיוק ואוזלם אימאמוגלו, וגם על ידי טומויושי איבוקיאמה,{{הערה|<span dir="ltr">W. Duke, Ö. Imamoḡlu, A converse theorem and the Saito–Kurokawa lift, International Mathematics Research Notices 1996, no. 7, 347–355.</span>|כיווון=שמאל}} והיא נבנתה על ידי טמוצו איקדה ב-2001.{{הערה|name=ik|1=<span dir="ltr">T. Ikeda, On the lifting of elliptic cusp forms to Siegel cusp forms of degree 2n, Annals of Mathematics (2) 154 (2001), no. 3, 641–681.</span>|כיווון=שמאל}} היא מכלילה את הרמת סאיטו–קורוקאווה מתבניות מודולריות ממשקל <math>2k</math> לתבניות מודולריות של זיגל מגנוס 2 ממשקל <math>k+1</math>.
+
+== ניסוח ==
+יהיו <math>k</math> ו-<math>n</math> שלמים חיוביים מאותה זוגיות. הרמת איקדה לוקחת תבנית עצמית של הקה ממשקל <math>2k</math> עבור <math>\mathrm{SL}_2(\mathbb Z)</math> לתבנית עצמית של הקה במרחב התבניות המודולריות של זיגל ממשקל <math>k+n</math> ומעלה (גנוס) <math>2n</math>. עבור <math>n=1</math> זו הרמת סאיטו–קורוקאווה. מקדמי פורייה של ההרמה ניתנים בנוסחה מפורשת: המקדם בתבנית ריבועית <math>T</math> הוא מקדם של תבנית ממשקל חצי-שלם המתאימה לפי [[התאמת שימורה|שימורה]] לתבנית המקורית, בדיסקרימיננטה של <math>T</math>, כפול גורמים מקומיים פולינומיאליים בפרמטרי סטקה של התבנית המקורית.{{הערה|name=ik}}
+
+== דוגמה ==
+הרמת איקדה לוקחת את פונקציית דלתא (התבנית החודית ממשקל 12 עבור <math>\mathrm{SL}_2(\mathbb Z)</math>) לתבנית שוטקי, תבנית חודית של זיגל ממשקל 8 ומעלה 4; כאן <math>k=6</math> ו-<math>n=2</math>. תבנית שוטקי היא ההפרש <math>\theta_{E_8\oplus E_8}-\theta_{D_{16}^+}</math> של טורי התטא מגנוס 4 של שני הסריגים האוניימודולריים הזוגיים בממד 16, ומתאפסת בדיוק על לוקוס היעקוביאנים בגנוס 4.
+
+== בדיקה: המקרה <math>n=1</math> ==
+ההרמה עבור <math>n=1</math> עוברת דרך [[תבנית יעקובי|תבניות יעקובי]]: לתבנית <math>f=\Delta E_6</math> ממשקל 18 (<math>k=9</math>) מתאימה תבנית היעקובי <math>\phi_{10,1}=\eta^{18}\vartheta_1^2</math>, שמקדמיה <math>c(n,r)</math> תלויים רק ב-<math>N=4n-r^2</math>, ו-<math>\sum c(N)q^N</math> היא תבנית ממשקל <math>19/2</math> במרחב של קוהנן. הקוד מחשב את <math>c(N)</math> מתוך המכפלה (ומקבל <math>1,-2,-16,36,99,\dots</math>, המקדמים של <math>\chi_{10}</math> של איגוסה), ובודק את יחס הקה של קוהנן <math>c(p^2N)+\left(\frac{-N}p\right)p^{8}c(N)+p^{17}c(N/p^2)=a_p(f)\,c(N)</math> עבור <math>p=2,3,5</math>: זו ההתאמה של שימורה בין המשקל החצי-שלם למשקל 18, הצעד הראשון בבניית ההרמה.
+
+== קוד ==
+<div dir="ltr"><pre>
+# A check of the first step behind the Saito-Kurokawa and Ikeda lifts (n = 1): the Jacobi cusp form
+# phi_{10,1} = eta^18 theta_1^2 has coefficients c(n, r) depending only on N = 4n - r^2, and c(N) are the coefficients of
+# a weight 19/2 form in Kohnen's plus space corresponding (Shimura) to the weight-18 eigenform f = Delta * E_6.
+# Kohnen's Hecke relation:  c(p^2 N) + (-N / p) p^(lambda-1) c(N) + p^(2 lambda - 1) c(N / p^2) = a_p(f) c(N),  lambda = 9.
+from sympy import divisors, jacobi_symbol, kronecker_symbol
+M = 60                                       # q-adic precision
+def eta_power(e, M):
+    """prod (1 - q^n)^e up to q^M"""
+    c = [0] * (M + 1); c[0] = 1
+    for n in range(1, M + 1):
+        for _ in range(e):
+            for k in range(M, n - 1, -1): c[k] -= c[k - n]
+    return c
+P18 = eta_power(18, M)
+# theta_1^2 = sum_{a,b} (-1)^{a+b} q^{((2a+1)^2 + (2b+1)^2)/8} zeta^{a+b+1}; with eta^18 = q^{3/4} P18 the total exponent
+# of q is ((2a+1)^2 + (2b+1)^2 + 6)/8, an integer
+phi = {}
+R = 30
+for a in range(-R, R):
+    for b in range(-R, R):
+        e8 = (2 * a + 1) ** 2 + (2 * b + 1) ** 2 + 6
+        if e8 % 8 or e8 // 8 > M: continue
+        n0, r = e8 // 8, a + b + 1
+        s = (-1) ** ((a + b) % 2)
+        for k, x in enumerate(P18):
+            if n0 + k > M: break
+            if x: phi[(n0 + k, r)] = phi.get((n0 + k, r), 0) + s * x
+phi = {k: v for k, v in phi.items() if v}
+# coefficients depend only on 4n - r^2
+byN = {}
+consistent = True
+for (n, r), v in phi.items():
+    N = 4 * n - r * r
+    if N in byN and byN[N] != v: consistent = False
+    byN.setdefault(N, v)
+print("c(n, r) depends only on N = 4n - r^2:", consistent, "; c(N) for N = 3, 4, 7, 8, 11, 12:", [byN.get(N, 0) for N in (3, 4, 7, 8, 11, 12)])
+c = lambda N: byN.get(N, 0) if N > 0 else 0
+# f = Delta * E_6, the normalised eigenform spanning S_18
+def Ek(k, M):
+    from fractions import Fraction
+    from sympy import bernoulli
+    co = Fraction(-2 * k) / Fraction(str(bernoulli(k)))
+    return [Fraction(1)] + [co * sum(d ** (k - 1) for d in divisors(n)) for n in range(1, M + 1)]
+D = [0] + eta_power(24, M)[:M]
+E6 = Ek(6, M)
+f = [sum(D[i] * E6[n - i] for i in range(n + 1)) for n in range(M + 1)]
+lam = 9
+for p in (2, 3, 5):
+    ok = True
+    for N in (3, 4, 7, 8, 11):
+        if p * p * N > 4 * M - 1: continue
+        lhs = c(p * p * N) + kronecker_symbol(-N, p) * p ** (lam - 1) * c(N) + (p ** (2 * lam - 1) * c(N // (p * p)) if N % (p * p) == 0 else 0)
+        ok &= lhs == f[p] * c(N)
+    print("p = %d: a_p(Delta E_6) = %d; Kohnen's relation holds for N = 3, 4, 7, 8, 11: %s" % (p, int(f[p]), ok))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+c(n, r) depends only on N = 4n - r^2: True ; c(N) for N = 3, 4, 7, 8, 11, 12: [1, -2, -16, 36, 99, -272]
+p = 2: a_p(Delta E_6) = -528; Kohnen's relation holds for N = 3, 4, 7, 8, 11: True
+p = 3: a_p(Delta E_6) = -4284; Kohnen's relation holds for N = 3, 4, 7, 8, 11: True
+p = 5: a_p(Delta E_6) = -1025850; Kohnen's relation holds for N = 3, 4, 7, 8, 11: True
+</pre></div>
+
+== ראו גם ==
+* [[תבנית יעקובי]]
+* [[התאמת שימורה]]
+* [[חבורת יעקובי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

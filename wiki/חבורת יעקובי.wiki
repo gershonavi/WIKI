@@ -6,7 +6,7 @@
 == תבניות יעקובי ==
 תבנית יעקובי ממשקל <math>k</math> ואינדקס <math>m</math> היא פונקציה הולומורפית <math>\phi(\tau,z)</math> המקיימת
 : <math>\phi\left(\frac{a\tau+b}{c\tau+d},\frac z{c\tau+d}\right)=(c\tau+d)^ke\left(\frac{mcz^2}{c\tau+d}\right)\phi(\tau,z),\qquad\phi(\tau,z+\lambda\tau+\mu)=e\left(-m(\lambda^2\tau+2\lambda z)\right)\phi(\tau,z),</math>
-כאשר <math>e(x)=e^{2\pi ix}</math>, יחד עם תנאי על פיתוח פורייה <math>\sum c(n,r)q^n\zeta^r</math> (<math>c(n,r)=0</math> אלא אם <math>4nm\ge r^2</math>). דוגמאות הן פונקציות התטא, טורי אייזנשטיין של יעקובי <math>E_{k,m}</math>, והתבנית החודית (עם [[פונקציית אטא של דדקינד]]) <math>\phi_{10,1}=\eta(\tau)^{18}\vartheta_1(\tau,z)^2</math>. תבניות יעקובי מאינדקס 1 מתאימות לתבניות ממשקל חצי-שלם במרחב של קוהנן ולתבניות מודולריות ממשקל <math>2k-2</math> (דרך הרמת סאיטו–קורוקאווה הן מקשרות גם לתבניות סיגל מגנוס 2).{{הערה|name=ez}}
+כאשר <math>e(x)=e^{2\pi ix}</math>, יחד עם תנאי על פיתוח פורייה <math>\sum c(n,r)q^n\zeta^r</math> (<math>c(n,r)=0</math> אלא אם <math>4nm\ge r^2</math>). דוגמאות הן פונקציות התטא, טורי אייזנשטיין של יעקובי <math>E_{k,m}</math>, והתבנית החודית (עם [[פונקציית אטא של דדקינד]]) <math>\phi_{10,1}=\eta(\tau)^{18}\vartheta_1(\tau,z)^2</math>. תבניות יעקובי מאינדקס 1 מתאימות לתבניות ממשקל חצי-שלם במרחב של קוהנן ולתבניות מודולריות ממשקל <math>2k-2</math> (דרך הרמת סאיטו–קורוקאווה הן מקשרות גם לתבניות זיגל מגנוס 2).{{הערה|name=ez}}
 
 == בדיקה ==
 הקוד בודק מספרית ש-<math>\phi_{10,1}=\eta^{18}\vartheta_1^2</math> מקיימת את שני חוקי הטרנספורמציה, עבור חמש מטריצות ב-<math>\mathrm{SL}_2(\mathbb Z)</math> וארבעה וקטורים <math>(\lambda,\mu)\in\mathbb Z^2</math>, בדיוק של כ-30 ספרות. את <math>\vartheta_1</math> הוא מחשב כטור מפורש של אקספוננטים, כדי לא לבחור ענף של <math>q^{1/4}</math>.
