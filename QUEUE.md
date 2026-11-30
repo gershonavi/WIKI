@@ -580,7 +580,7 @@ Additive number theory:
 - [x] Freiman's theorem
 - [x] Glaisher's theorem
 - [x] Hilbert's irreducibility theorem
-- [ ] Katz–Lang finiteness theorem
+- [x] Katz–Lang finiteness theorem
 - [x] Kronecker's congruence
 - [x] Kummer's theorem
 - [x] Lambek–Moser theorem
