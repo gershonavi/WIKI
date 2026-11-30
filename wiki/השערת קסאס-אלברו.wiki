@@ -1,0 +1,77 @@
+ב[[מתמטיקה]], '''השערת קסאס-אלברו''' (באנגלית: '''Casas-Alvero conjecture''') היא בעיה על [[פולינום|פולינומים]] שיש להם גורמים משותפים עם ה[[נגזרת|נגזרות]] שלהם. היא הוצעה על ידי אדוארדו קסאס-אלברו ב-2001.{{הערה|name=ca|1=<span dir="ltr">E. Casas-Alvero, Higher order polar germs, J. Algebra 240 (2001), 326–337.</span>|כיווון=שמאל}}
+
+== ניסוח פורמלי ==
+יהי <math>f</math> פולינום ממעלה <math>d</math> מעל [[שדה (מבנה אלגברי)|שדה]] <math>K</math> בעל [[מאפיין (אלגברה)|מאפיין]] אפס. אם ל-<math>f</math> יש גורם משותף עם כל אחת מנגזרותיו <math>f^{(i)}</math>, <math>i=1,\ldots,d-1</math>, אז לפי ההשערה <math>f</math> חייב להיות חזקה של פולינום לינארי, כלומר <math>f=c(x-a)^d</math>.
+
+למשל, עבור <math>d=2</math> הטענה קלה: אם <math>f=(x-a)(x-b)</math>, אז השורש היחיד של <math>f'</math> הוא <math>(a+b)/2</math>, והוא שורש של <math>f</math> רק אם <math>a=b</math>. הקוד בדוגמה בודק את כל הפולינומים ממעלה 2 עד 5 שכל שורשיהם שלמים בתחום <math>[-4,4]</math>, ומוצא שרק חזקות של פולינום לינארי מקיימות את ההנחה (בדיקה זו כמובן אינה הוכחה).
+
+== המקבילה במאפיין שונה מאפס ==
+ההשערה אינה נכונה מעל שדה בעל מאפיין חיובי <math>p</math>: כל פולינום לא [[פולינום ספרבילי|ספרבילי]] <math>f(X^p)</math> ללא איבר חופשי מקיים את התנאי, כי כל נגזרותיו מתאפסות. דוגמה נגדית נוספת (שאינה מהצורה <math>f(X^p)</math>) היא <math>X^{p+1}-X^p</math>: נגזרתה הראשונה היא <math>(p+1)X^p-pX^{p-1}=X^p</math>, וכל הנגזרות הגבוהות יותר מתאפסות. הקוד מוודא זאת עבור <math>p=2,3,5,7</math>.
+
+== מקרים פרטיים ==
+ההשערה ידועה כנכונה במאפיין אפס עבור מעלות מהצורה <math>p^k</math> או <math>2p^k</math>, כאשר <math>p</math> ראשוני ו-<math>k</math> שלם חיובי. בדומה, היא ידועה עבור מעלות מהצורה <math>3p^k</math> עם <math>p\ne2</math>, עבור מעלות מהצורה <math>4p^k</math> עם <math>p\ne3,5,7</math>, ועבור מעלות מהצורה <math>5p^k</math> עם <math>p\ne2,3,7,11,131,193,599,3541,8009</math>. תוצאות דומות ידועות עבור מעלות מהצורה <math>6p^k</math> ו-<math>7p^k</math>.{{הערה|name=gv|1=<span dir="ltr">H.-C. Graf v. Bothmer, O. Labs, J. Schicho, C. van de Woestijne, The Casas-Alvero conjecture for infinitely many degrees, J. Algebra 316 (2007), 224–230; J. Draisma, J. P. de Jong, On the Casas-Alvero conjecture, Eur. Math. Soc. Newsl. 80 (2011), 29–33.</span>|כיווון=שמאל}} מאוחר יותר הוכחה ההשערה עבור <math>d=12</math>,{{הערה|name=clo|1=<span dir="ltr">W. Castryck, R. Laterveer, M. Ounaïes, Constraints on counterexamples to the Casas-Alvero conjecture, and a verification in degree 12, arXiv:1208.5404.</span>|כיווון=שמאל}} כך ש-<math>d=20</math> היא המעלה הפתוחה הקטנה ביותר. (הקוד בודק אילו מעלות עד 40 מכוסות על ידי המשפחות לעיל, בלי המשפחות <math>6p^k</math> ו-<math>7p^k</math> שחריגיהן לא פורטו, ומוצא שהקטנה שאינה מכוסה היא אכן 20: <math>20=4\cdot5=5\cdot2^2</math>, ושני הייצוגים נופלים בדיוק בחריגים.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import combinations_with_replacement
+from sympy import symbols, Poly, GF, gcd, diff, expand, prod, isprime, primerange, factorint
+x = symbols("x")
+
+# characteristic p: X^(p+1) - X^p and an inseparable f(X^p) satisfy the hypothesis
+for p in (2, 3, 5, 7):
+    for f in (Poly(x**(p + 1) - x**p, x, modulus=p), Poly(x**(2 * p) + x**p, x, modulus=p)):
+        d = f.degree(); ok = True; g = f
+        for i in range(1, d):
+            g = g.diff(x)
+            ok &= (g.is_zero or f.gcd(g).degree() > 0)
+        print("p = %d: f = %s satisfies the hypothesis: %s ; power of a linear polynomial: %s"
+              % (p, f.as_expr(), ok, len(f.factor_list()[1]) == 1))
+
+# characteristic 0: among polynomials with all roots integers in [-4, 4], degree <= 5,
+# the only ones sharing a root with every f^(i), i = 1..d-1, are (x - a)^d
+found = []
+for d in range(2, 6):
+    for roots in combinations_with_replacement(range(-4, 5), d):
+        f = prod(x - r for r in roots)
+        ok = True; g = f
+        for i in range(1, d):
+            g = diff(g, x)
+            if not any(g.subs(x, r) == 0 for r in set(roots)):
+                ok = False; break
+        if ok: found.append(roots)
+print("integer-root polynomials of degree 2..5 satisfying the hypothesis are powers of a linear polynomial:",
+      all(len(set(r)) == 1 for r in found), "(%d found)" % len(found))
+
+# degrees d <= 40 covered by the known families p^k, 2p^k, 3p^k (p != 2), 4p^k (p != 3, 5, 7),
+# 5p^k (p != 2, 3, 7, 11, 131, 193, 599, 3541, 8009), plus d = 12
+def prime_power(n):
+    f = factorint(n); return len(f) == 1
+def covered(d):
+    if d == 1 or prime_power(d) or d == 12: return True
+    for m, bad in ((2, ()), (3, (2,)), (4, (3, 5, 7)), (5, (2, 3, 7, 11, 131, 193, 599, 3541, 8009))):
+        if d % m == 0 and prime_power(d // m) and list(factorint(d // m))[0] not in bad:
+            return True
+    return False
+print("degrees d <= 40 not covered:", [d for d in range(1, 41) if not covered(d)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 2: f = x**3 + x**2 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 2: f = x**4 + x**2 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 3: f = x**4 - x**3 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 3: f = x**6 + x**3 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 5: f = x**6 - x**5 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 5: f = x**10 + x**5 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 7: f = x**8 - x**7 satisfies the hypothesis: True ; power of a linear polynomial: False
+p = 7: f = x**14 + x**7 satisfies the hypothesis: True ; power of a linear polynomial: False
+integer-root polynomials of degree 2..5 satisfying the hypothesis are powers of a linear polynomial: True (36 found)
+degrees d <= 40 not covered: [20, 24, 28, 30, 35, 36, 40]
+</pre></div>
+
+== ראו גם ==
+* [[פולינום]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]
