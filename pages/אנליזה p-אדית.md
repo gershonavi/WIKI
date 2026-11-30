@@ -141,6 +141,7 @@ f(s) \equiv 0 \pmod{p^{k+m} }
 - [למת הנזל](https://he.wikipedia.org/wiki/%D7%9C%D7%9E%D7%AA_%D7%94%D7%A0%D7%96%D7%9C)
 - [משפט אוסטרובסקי](https://he.wikipedia.org/wiki/%D7%9E%D7%A9%D7%A4%D7%98_%D7%90%D7%95%D7%A1%D7%98%D7%A8%D7%95%D7%91%D7%A1%D7%A7%D7%99)
 - [עקרון הסה](https://he.wikipedia.org/wiki/%D7%A2%D7%A7%D7%A8%D7%95%D7%9F_%D7%94%D7%A1%D7%94)
+- [תורת טייכמילר ה-p-אדית](%D7%AA%D7%95%D7%A8%D7%AA%20%D7%98%D7%99%D7%99%D7%9B%D7%9E%D7%99%D7%9C%D7%A8%20%D7%94-p-%D7%90%D7%93%D7%99%D7%AA.md)
 
 ## לקריאה נוספת
 
