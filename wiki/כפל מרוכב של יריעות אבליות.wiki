@@ -1,0 +1,87 @@
+ב[[מתמטיקה]], אומרים ש[[יריעה אבלית]] <math>A</math> המוגדרת מעל שדה <math>K</math> היא '''מטיפוס CM''' (באנגלית: '''complex multiplication of abelian varieties''') אם יש בחוג האנדומורפיזמים שלה <math>\mathrm{End}(A)</math> תת-חוג קומוטטיבי גדול מספיק. המינוח בא מתורת ה[[כפל מרוכב|כפל המרוכב]], שפותחה עבור עקומים אליפטיים במאה ה-19. אחד ההישגים הגדולים של תורת המספרים האלגברית והגאומטריה האלגברית במאה ה-20 היה מציאת הניסוחים הנכונים של התורה המקבילה ליריעות אבליות ממימד <math>d > 1</math>. הבעיה נמצאת ברמת הפשטה עמוקה יותר, משום שקשה הרבה יותר לעבוד עם פונקציות אנליטיות של כמה משתנים מרוכבים.
+
+ההגדרה הפורמלית היא שהמכפלה הטנזורית <math>\mathrm{End}_{\mathbb Q}(A) = \mathrm{End}(A) \otimes \mathbb Q</math> צריכה להכיל תת-חוג קומוטטיבי ממימד <math>2d</math> מעל <math>\mathbb Q</math>. כאשר <math>d = 1</math> זה יכול להיות רק שדה ריבועי, ומקבלים בחזרה את המקרים שבהם <math>\mathrm{End}(A)</math> הוא סדר בשדה ריבועי מדומה. עבור <math>d > 1</math> יש מקרים מקבילים עבור [[שדה CM|שדות CM]], ההרחבות הריבועיות המדומות של שדות ממשיים לחלוטין. יש גם מקרים אחרים, המשקפים את האפשרות ש-<math>A</math> אינה יריעה אבלית פשוטה (היא יכולה להיות, למשל, מכפלה קרטזית של עקומים אליפטיים). שם נוסף ליריעות אבליות מטיפוס CM הוא "יריעות אבליות עם מספיק כפלים מרוכבים".
+
+ידוע שאם <math>K</math> הוא שדה המספרים המרוכבים, לכל יריעה <math>A</math> כזו יש שדה הגדרה שהוא שדה מספרים.{{הערה|<span dir="ltr">G. Shimura, Y. Taniyama, Complex Multiplication of Abelian Varieties and its Applications to Number Theory, Mathematical Society of Japan, 1961.</span>|כיווון=שמאל}} הטיפוסים האפשריים של חוג האנדומורפיזמים סווגו, כחוגים עם אינבולוציה (אינבולוציית רוזטי), וזה מוביל לסיווג של היריעות האבליות מטיפוס CM. כדי לבנות יריעות כאלה באותו סגנון כמו לעקומים אליפטיים, החל מסריג <math>\Lambda</math> ב-<math>\mathbb C^d</math>, צריך להתחשב ביחסי רימן של תורת היריעות האבליות.
+
+'''טיפוס ה-CM''' הוא תיאור של הפעולה של תת-חוג קומוטטיבי (מקסימלי) <math>L</math> של <math>\mathrm{End}_{\mathbb Q}(A)</math> על המרחב המשיק ההולומורפי של <math>A</math> באיבר היחידה. תורה ספקטרלית פשוטה מראה ש-<math>L</math> פועל באמצעות בסיס של וקטורים עצמיים; במילים אחרות, <math>L</math> פועל באמצעות מטריצות אלכסוניות על השדות הווקטוריים ההולומורפיים על <math>A</math>. במקרה הפשוט, שבו <math>L</math> עצמו שדה מספרים ולא מכפלה של כמה שדות, טיפוס ה-CM הוא רשימה של שיכונים מרוכבים של <math>L</math>. יש <math>2d</math> שיכונים כאלה, בזוגות צמודים; טיפוס ה-CM הוא בחירה של אחד מכל זוג. ידוע שכל טיפוסי ה-CM האפשריים מתממשים.
+
+תוצאות יסוד של [[גורו שימורה]] ו[[יוטקה טניאמה]] מחשבות את פונקציית L של הסה–וייל של <math>A</math> במונחי טיפוס ה-CM ופונקציית L של הקה עם קרקטר הקה, שטיפוס האינסוף שלו נגזר מטיפוס ה-CM. הן מכלילות את התוצאות של מקס דויירינג למקרה של עקומים אליפטיים.
+
+== קוד ==
+הקוד בודק את התיאור הזה בשני מקרים. בממד 1, לעקום <math>y^2 = x^3 - x</math> יש כפל מרוכב ב-<math>\mathbb Z[i]</math>: עבור <math>p \equiv 3 \pmod 4</math> מתקיים <math>a_p = 0</math>, ועבור <math>p \equiv 1 \pmod 4</math> מתקיים <math>a_p = \pi + \bar\pi</math>, כאשר <math>\pi</math> הראשוני של <math>\mathbb Z[i]</math> מעל <math>p</math> המנורמל לפי <math>\pi \equiv 1 \pmod{2+2i}</math> (זה קרקטר הקה של <math>\mathbb Q(i)</math>). בממד 2, ליעקוביאן של <math>y^2 = x^5 - 1</math> יש כפל מרוכב בשדה ה-CM <math>\mathbb Q(\zeta_5)</math> ממעלה 4: עקבת פרובניוס מתאפסת כאשר <math>p \not\equiv 1 \pmod 5</math>, וכאשר <math>p \equiv 1 \pmod 5</math> פולינום פרובניוס מתפצל לגורמים ליניאריים מעל <math>\mathbb Q(\zeta_5)</math>.
+<div dir="ltr"><pre>
+# CM in dimensions 1 and 2.
+# (1) E: y^2 = x^3 - x has CM by Z[i] (Deuring): a_p = 0 for p = 3 mod 4, and for p = 1 mod 4 the trace a_p equals
+#     pi + conj(pi), where pi = a + bi is the prime of Z[i] above p normalized by pi = 1 mod (2 + 2i)
+#     (this normalization is the Hecke character of Q(i) attached to E).
+# (2) C: y^2 = x^5 - 1 has Jacobian with CM by Q(zeta_5), a CM field of degree 4 = 2 dim J: the Frobenius trace
+#     vanishes unless p = 1 mod 5, and for p = 1 mod 5 the Frobenius polynomial splits over Q(zeta_5).
+from cypari2 import Pari
+pari = Pari()
+E = pari.ellinit([-1, 0])
+ok = True
+for p in [int(q) for q in pari.primes(46)][2:]:          # 5 <= p <= 199
+    ap = int(pari.ellap(E, p))
+    if p % 4 == 3:
+        ok &= (ap == 0)
+        continue
+    for a in range(-p, p + 1):
+        b2 = p - a * a
+        if b2 < 0: continue
+        b = int(b2 ** 0.5 + 0.5)
+        if b * b != b2: continue
+        for bb in (b, -b):
+            # pi = a + bb*i is primary: pi = 1 mod (2+2i)  <=>  (a - 1, bb) satisfy a - 1 + bb*i in (2 + 2i)Z[i]
+            x, y = a - 1, bb
+            if (x + y) % 4 == 0 and (y - x) % 4 == 0:  # (x + yi)(2 - 2i)/8 in Z[i]
+                pi = (a, bb)
+    ok &= (ap == 2 * pi[0])
+    if p < 60:
+        print("p = %2d: a_p = %3d, primary pi = %d%+di, pi + conj(pi) = %d" % (p, ap, pi[0], pi[1], 2 * pi[0]))
+print("y^2 = x^3 - x: a_p = trace of the Hecke character for all primes 5 <= p < 200:", bool(ok))
+
+f = pari('x^5 - 1')
+print("\ny^2 = x^5 - 1 (Jacobian with CM by Q(zeta_5)):")
+for p in (3, 7, 11, 13, 17, 19, 31, 41, 61):
+    P = pari.hyperellcharpoly(pari('Mod(1,%d)' % p) * f)
+    a1 = -int(pari.polcoef(P, 3))
+    nf_split = len(pari.nffactor(pari.nfinit('y^4+y^3+y^2+y+1'), P)[0])     # distinct irreducible factors
+    print("  p = %2d (p mod 5 = %d): Frobenius polynomial %-34s trace %3d, factors over Q(zeta_5): %d"
+          % (p, p % 5, P, a1, nf_split))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p =  5: a_p =  -2, primary pi = -1-2i, pi + conj(pi) = -2
+p = 13: a_p =   6, primary pi = 3-2i, pi + conj(pi) = 6
+p = 17: a_p =   2, primary pi = 1-4i, pi + conj(pi) = 2
+p = 29: a_p = -10, primary pi = -5-2i, pi + conj(pi) = -10
+p = 37: a_p =  -2, primary pi = -1-6i, pi + conj(pi) = -2
+p = 41: a_p =  10, primary pi = 5-4i, pi + conj(pi) = 10
+p = 53: a_p =  14, primary pi = 7-2i, pi + conj(pi) = 14
+y^2 = x^3 - x: a_p = trace of the Hecke character for all primes 5 <= p < 200: True
+
+y^2 = x^5 - 1 (Jacobian with CM by Q(zeta_5)):
+  p =  3 (p mod 5 = 3): Frobenius polynomial x^4 + 9                            trace   0, factors over Q(zeta_5): 1
+  p =  7 (p mod 5 = 2): Frobenius polynomial x^4 + 49                           trace   0, factors over Q(zeta_5): 1
+  p = 11 (p mod 5 = 1): Frobenius polynomial x^4 + 4*x^3 + 6*x^2 + 44*x + 121   trace  -4, factors over Q(zeta_5): 4
+  p = 13 (p mod 5 = 3): Frobenius polynomial x^4 + 169                          trace   0, factors over Q(zeta_5): 1
+  p = 17 (p mod 5 = 2): Frobenius polynomial x^4 + 289                          trace   0, factors over Q(zeta_5): 1
+  p = 19 (p mod 5 = 4): Frobenius polynomial x^4 + 38*x^2 + 361                 trace   0, factors over Q(zeta_5): 1
+  p = 31 (p mod 5 = 1): Frobenius polynomial x^4 + 4*x^3 + 46*x^2 + 124*x + 961 trace  -4, factors over Q(zeta_5): 4
+  p = 41 (p mod 5 = 1): Frobenius polynomial x^4 + 16*x^3 + 126*x^2 + 656*x + 1681 trace -16, factors over Q(zeta_5): 4
+  p = 61 (p mod 5 = 1): Frobenius polynomial x^4 + 16*x^3 + 166*x^2 + 976*x + 3721 trace -16, factors over Q(zeta_5): 4
+</pre></div>
+
+== ראו גם ==
+* [[כפל מרוכב]]
+* [[שדה CM]]
+* [[יריעה אבלית]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Lang, Complex Multiplication, Grundlehren der mathematischen Wissenschaften 255, Springer, 1983.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

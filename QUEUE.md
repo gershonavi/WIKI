@@ -671,7 +671,7 @@ Additive number theory:
 - [x] Self number
 - [x] Sum-product number
 - [x] Arithmetic geometry
-- [ ] Complex multiplication of abelian varieties
+- [x] Complex multiplication of abelian varieties
 - [ ] Anabelian geometry
 - [x] Arithmetic variety
 - [x] P-adic cohomology
