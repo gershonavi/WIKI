@@ -1157,7 +1157,7 @@ Additive number theory:
 - [ ] Primality certificate
 - [ ] Quadratic Frobenius test
 - [x] Sieve of Sundaram
-- [ ] Wheel factorization
+- [x] Wheel factorization
 - [ ] Davenport constant
 - [ ] Dyson's transform
 - [ ] Kneser's theorem (combinatorics)

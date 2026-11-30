@@ -1,0 +1,163 @@
+ב[[מתמטיקה]] וב[[מדעי המחשב]], '''תעודת ראשוניות''' או '''הוכחת ראשוניות''' (באנגלית: '''Primality certificate''') היא הוכחה פורמלית ותמציתית לכך שמספר הוא [[מספר ראשוני|ראשוני]]. תעודות ראשוניות מאפשרות לבדוק במהירות את ראשוניותו של מספר בלי להריץ מבחן ראשוניות יקר או לא אמין. "תמציתית" פירושו בדרך כלל שההוכחה גדולה לכל היותר באופן פולינומי ממספר הספרות של המספר (למשל, אם למספר <math>b</math> סיביות, ההוכחה עשויה להכיל בערך <math>b^2</math> סיביות).
+
+תעודות ראשוניות מובילות ישירות להוכחות שבעיות כמו בדיקת ראשוניות והמשלים של פירוק לגורמים שייכות ל-[[NP (מחלקת סיבוכיות)|NP]], מחלקת הבעיות שאפשר לאמת פתרון שלהן בזמן פולינומי. בעיות אלה כבר שייכות באופן טריוויאלי ל-[[Co-NP|co-NP]]. זו הייתה העדות החזקה הראשונה שבעיות אלה אינן NP-שלמות, כי אילו היו, היה נובע ש-NP מוכלת ב-co-NP, תוצאה שרבים מאמינים שאינה נכונה; למעשה זו הייתה ההדגמה הראשונה של בעיה ב-NP∩co-NP שלא היה ידוע אז שהיא ב-[[P (מחלקת סיבוכיות)|P]].
+
+יצירת תעודות לבעיה המשלימה, כלומר להוכחה שמספר פריק, פשוטה: מספיק לתת מחלק לא-טריוויאלי. מבחני ראשוניות הסתברותיים רגילים, כמו [[מבחן הראשוניות של פרמה]], [[אלגוריתם מילר-רבין|מבחן מילר–רבין]] ומבחן באייה–PSW, מייצרים גם הם תעודות פריקות כשהקלט פריק, אך אינם מייצרים תעודות לקלט ראשוני.
+
+== תעודות פראט ==
+מושג תעודת הראשוניות הוצג היסטורית בתעודת פראט, שהגה וון פראט ב-1975; הוא תיאר את מבנה התעודה והוכיח שגודלה פולינומי ושאפשר לאמת אותה בזמן פולינומי.{{הערה|name=pratt|1=<span dir="ltr">V. Pratt, Every prime has a succinct certificate, SIAM J. Comput. 4 (1975), 214–220.</span>|כיווון=שמאל}} התעודה מבוססת על מבחן הראשוניות של לוקאס, שהוא בעיקרו ההפך של [[המשפט הקטן של פרמה]] עם תנאי נוסף שהופך אותו לנכון:
+
+'''משפט לוקאס.''' נניח שיש שלם <math>a</math> כך ש-
+* <math>a^{n-1}\equiv1\pmod n</math>, ו-
+* לכל גורם ראשוני <math>q</math> של <math>n-1</math>, לא מתקיים <math>a^{(n-1)/q}\equiv1\pmod n</math>.
+אז <math>n</math> ראשוני.
+
+בהינתן <math>a</math> כזה (הנקרא '''עד''') ופירוק <math>n-1</math> לגורמים ראשוניים, קל לבדוק את התנאים במהירות: צריך רק מספר ליניארי של העלאות בחזקה מודולריות, כי לכל מספר שלם יש פחות גורמים ראשוניים מסיביות, וכל אחת מהן נעשית ב-<math>O(\log n)</math> כפלים ב[[העלאה בחזקה על ידי ריבוע חוזר|ריבוע חוזר]]. גם עם כפל בית-ספרי זה רק <math>O((\log n)^4)</math>; עם אלגוריתם הכפל הטוב ביותר הידוע אסימפטוטית (של הארווי ו-ואן דר הוון) אפשר להוריד זאת ל-<math>O((\log n)^3\log\log n)</math>.
+
+אולם אפשר לרמות מאמת ולגרום לו לקבל מספר פריק, אם נותנים לו "פירוק לגורמים ראשוניים" של <math>n-1</math> שכולל מספרים פריקים. למשל, נניח שטוענים ש-<math>n=85</math> ראשוני, ונותנים <math>a=4</math> ו-<math>n-1=6\times14</math> כ"פירוק לראשוניים". אז 4 זר ל-85, <math>4^{84}\equiv1\pmod{85}</math>, ו-<math>4^{84/6}\equiv16</math>, <math>4^{84/14}\equiv16\pmod{85}</math> – והיינו מסיקים בטעות ש-85 ראשוני. כדי לא לחייב את המאמת לפרק בעצמו, נותנים תעודות ראשוניות גם לגורמים הראשוניים של <math>n-1</math> – מקרים קטנים יותר של אותה בעיה – וממשיכים רקורסיבית עד שמגיעים למספר שידוע שהוא ראשוני, כמו 2. מתקבל עץ של מספרים ראשוניים, שלכל אחד מהם משויך עד <math>a</math>. למשל, זו תעודת פראט מלאה למספר 229:
+* 229 (<math>a=6</math>, <math>229-1=2^2\times3\times19</math>)
+** 2 (ראשוני ידוע)
+** 3 (<math>a=2</math>, <math>3-1=2</math>)
+*** 2 (ראשוני ידוע)
+** 19 (<math>a=2</math>, <math>19-1=2\times3^2</math>)
+*** 2 (ראשוני ידוע)
+*** 3 (<math>a=2</math>, <math>3-1=2</math>)
+**** 2 (ראשוני ידוע)
+אפשר להראות באינדוקציה פשוטה (על סמך משפט 2 של פראט) שהעץ מכיל לכל היותר <math>4\log_2n-4</math> ערכים שאינם 2. הטענה נכונה עבור 3; באופן כללי, יהי <math>p>3</math> ויהיו <math>p_1,\ldots,p_k</math> ילדיו בעץ. לפי הנחת האינדוקציה, העץ שבשורשו <math>p_i</math> מכיל לכל היותר <math>4\log_2p_i-4</math> ערכים, ולכן העץ כולו מכיל לכל היותר
+:<math>1+\sum_{i=1}^k\left(4\log_2p_i-4\right)=1-4k+4\log_2(p_1\cdots p_k)\le4\log_2p-4,</math>
+כי <math>k\ge2</math> ו-<math>p_1\cdots p_k\le p-1</math>. מכיוון שלכל ערך יש לכל היותר <math>\log n</math> סיביות, גודל התעודה הוא <math>O((\log n)^2)</math> סיביות, וזמן האימות הכולל הוא <math>\tilde O((\log n)^3)</math>. (הקוד בדוגמה בונה תעודות פראט ובודק את החסם לכל הראשוניים הקטנים מ-20000.) עם זאת, יצירת תעודת פראט ל-<math>n</math> דורשת לפרק את <math>n-1</math> ומספרים נוספים שעשויים להיות גדולים; זה פשוט עבור מספרים מיוחדים כמו ראשוניי פרמה, אבל כיום קשה בהרבה מבדיקת ראשוניות פשוטה עבור ראשוניים גדולים מצורה כללית.
+
+== תעודות אטקין–גולדווסר–קיליאן–מוריין ==
+כדי לפתור את בעיית היצירה היעילה של תעודות למספרים גדולים, תיארו [[שפי גולדווסר]] וג'ו קיליאן ב-1986 סוג חדש של תעודה המבוסס על תורת ה[[עקום אליפטי|עקומים האליפטיים]].{{הערה|name=gk|1=<span dir="ltr">S. Goldwasser, J. Kilian, Almost all primes can be quickly certified, Proc. 18th STOC (1986), 316–329.</span>|כיווון=שמאל}} אטקין ומוריין השתמשו בו כבסיס לתעודות אטקין–גולדווסר–קיליאן–מוריין, שהן התעודות שמערכות [[הוכחת ראשוניות בעקומים אליפטיים]] (ECPP) מייצרות ומאמתות.{{הערה|name=am|1=<span dir="ltr">A. O. L. Atkin, F. Morain, Elliptic curves and primality proving, Math. Comp. 61 (1993), 29–68.</span>|כיווון=שמאל}} הן מבוססות על המשפט הבא של גולדווסר וקיליאן:
+
+'''משפט.''' נניח שנתונים: שלם חיובי <math>n</math> שאינו מתחלק ב-2 או ב-3; <math>M_x,M_y,A,B\in\mathbb Z_n</math> המקיימים <math>M_y^2=M_x^3+AM_x+B</math>, עם <math>4A^3+27B^2</math> זר ל-<math>n</math>; וראשוני <math>q>n^{1/2}+1+2n^{1/4}</math>. אז <math>M=(M_x,M_y)</math> נקודה שאינה האיבר הנייטרלי על העקום <math>y^2=x^3+Ax+B</math>, ואם <math>qM</math> הוא האיבר הנייטרלי, אז <math>n</math> ראשוני.
+
+מבחינה טכנית אפשר לבנות עקום אליפטי רק מעל שדה, ו-<math>\mathbb Z_n</math> הוא שדה רק אם <math>n</math> ראשוני, כך שלכאורה מניחים את מה שרוצים להוכיח. הקושי הוא באלגוריתם החיבור על העקום, הדורש הפכיים שאולי אינם קיימים ב-<math>\mathbb Z_n</math>. אבל אפשר להראות שאם פשוט מחשבים כאילו העקום מוגדר היטב ואף פעם לא מנסים להפוך איבר שאין לו הפכי, התוצאה עדיין תקפה; ואם נתקלים באיבר בלי הפכי, זה מוכיח ש-<math>n</math> פריק. כדי לבנות תעודה, מקודדים את <math>M_x,M_y,A,B,q</math>, ואחר כך מקודדים רקורסיבית את הוכחת הראשוניות של <math>q<n</math>, עד שמגיעים לראשוני ידוע. גודל התעודה <math>\tilde O((\log n)^2)</math> וזמן האימות <math>\tilde O((\log n)^4)</math>. האלגוריתם המייצר אותן הוא בעל זמן ריצה צפוי פולינומי עבור כל הראשוניים פרט לחלק קטן שקטן מעריכית עם גודל הראשוניים, ולכן הוא מתאים ליצירת ראשוניים אקראיים גדולים עם תעודה, שימוש חשוב בקריפטוגרפיה (למשל יצירת מפתחות [[RSA]] תקפים בוודאות). (בקוד בדוגמה: עבור <math>n=1000003</math>, העקום <math>y^2=x^3+x+7</math> שבו <math>999720</math> נקודות, והראשוני <math>q=2777>(n^{1/4}+1)^2\approx1064.2</math>.)
+
+== תעודות המבוססות על משפט פוקלינגטון ==
+יצירת ראשוניים מוכחים על בסיס גרסאות של משפט פוקלינגטון (ראו [[מבחן הראשוניות של פוקלינגטון]]) יכולה להיות שיטה יעילה ליצירת ראשוניים (העלות בדרך כלל נמוכה מיצירה הסתברותית), עם תעודת ראשוניות מובנית. אף שאלה עשויים להיראות כראשוניים מיוחדים, כל ראשוני אפשר ליצור באלגוריתם כזה.
+
+יהי <math>P=Rh+1</math>, כאשר <math>R=\prod q_j^{e_j}</math> עם <math>q_j</math> ראשוניים שונים, ויהי <math>g</math> עד כך ש-(1) <math>g^{Rh}\equiv1\pmod P</math> ו-(2) <math>\gcd\left(g^{Rh/q_j}-1,P\right)=1</math> לכל <math>q_j</math>. אז <math>P</math> ראשוני אם מתקיים אחד מהבאים:
+* (3a) <math>R\ge h</math>, או באופן שקול <math>R>P^{1/2}</math>;{{הערה|name=cp|1=<span dir="ltr">R. Crandall, C. Pomerance, Prime Numbers: A Computational Perspective, 2nd ed., Springer (2005).</span>|כיווון=שמאל}}
+* (3b) <math>R\ge h^{1/2}</math>, או באופן שקול <math>R>P^{1/3}</math>, ועם <math>a\equiv h\pmod R</math>, <math>0\le a<R</math>, ו-<math>b=(h-a)/R</math>: <math>a^2-4b</math> אינו ריבוע; למשל, יש ראשוני קטן <math>r>2</math> כך ש-<math>(a^2-4b)^{(r-1)/2}\not\equiv1\pmod r</math>.{{הערה|name=bls|1=<span dir="ltr">J. Brillhart, D. H. Lehmer, J. L. Selfridge, New primality criteria and factorizations of 2<sup>m</sup> ± 1, Math. Comp. 29 (1975), 620–647, Corollary 1.</span>|כיווון=שמאל}}
+תעודת ראשוניות של פוקלינגטון מורכבת מהראשוני <math>P</math>, מקבוצת ראשוניים <math>q_j</math> המחלקים את <math>P-1</math> – כל אחד עם תעודה משלו או קטן מספיק כדי להיות ראשוני ידוע – ומעד <math>g</math>.
+
+'''דוגמה קטנה.''' יהי <math>P=1056893</math>. אז <math>P-1=1621\cdot163\cdot2^2</math>, ו-<math>P^{1/2}=1028.053\ldots</math>, <math>P^{1/3}=101.86156\ldots</math>. העד <math>g=2</math> מקיים את (1), ואת (2) עם <math>q=163</math> ועם <math>q=1621</math>. בגרסה 3a התעודה צריכה רק <math>P=1056893</math>, <math>q=1621</math>, <math>g=2</math>. בגרסה 3b התעודה צריכה רק <math>P=1056893</math>, <math>q=163</math>, <math>g=2</math>, אבל יש עוד מעט עבודה: <math>h=(1056893-1)/163=6484</math>, <math>a\equiv h\equiv127\pmod{163}</math> ו-<math>b=(6484-127)/163=39</math>. השימוש ב-<math>r=3</math> נכשל: <math>(127^2-4\cdot39)^{(3-1)/2}\equiv(1^2-0)^1\equiv1\pmod3</math>. השימוש ב-<math>r=5</math> מצליח: <math>(127^2-4\cdot39)^{(5-1)/2}\equiv(2^2-1)^2\equiv4\pmod5</math>, ולכן <math>P</math> ראשוני.{{הערה|name=ex|1=בערך האנגלי התנאי כתוב "<math>(a-4b)\ne0</math>" במקום <math>a^2-4b</math>, והחישוב האחרון שם נותן <math>\equiv2\pmod5</math>; בחישוב, <math>(2^2-1)^2=9\equiv4\pmod5</math>. בשני המקרים התוצאה שונה מ-1, כך שהמסקנה נכונה.}}
+
+== תעודות מבוססות גרביץ' ==
+תעודות מבוססות גרביץ' מבקשות להוכיח את נכונות תהליך ההעלאה בחזקה המודולרית המשמש במבחנים ההסתברותיים של פרות' ופרמה ובשלבים הראשונים של מבחן פוקלינגטון; הן הותאמו גם לחישוב איברי סדרות לוקאס, המשמש במבחני לוקאס–להמר ולוקאס–להמר–ריזל הדטרמיניסטיים. התעודה המופקת תופסת <math>O(\log n)</math> מקום לשידור ודורשת <math>O(1)</math> העלאות בריבוע לאימות. משתמשים בהן במספרים גדולים מאוד שבהם ההעלאה בחזקה עצמה יקרה; למשל, הוכחת גרביץ'–פייטשאק שימשה לאימות מבחן פרמה עבור <math>2^{136279841}-1</math>, ראשוני מרסן שנמצא ב-2024.
+
+=== שיטת גרביץ'–פייטשאק ===
+[[GIMPS]] ופרויקטים קשורים משתמשים בשיטת "גרביץ'–פייטשאק" של פאבל אטנשב, המשלבת את בדיקת השגיאות של גרביץ' להעלאה בחזקה מודולרית עם פונקציית ההשהיה הניתנת לאימות של פייטשאק, כדי לייצר "הוכחה" קלה לאימות להעלאה בחזקה של <math>2^m</math>. בדיקת השגיאות של גרביץ' מוודאת את החישוב <math>u(t)=a^{k2^t}\pmod N</math> בעזרת משתנה נוסף <math>d(t)=\prod_{i=0}^tu(iL)\pmod N</math> וקבוע <math>L</math>. מתקיים <math>d(t+1)=d(t)\cdot u((t+1)L)\pmod N</math>, שבעזרתו מעדכנים את <math>d</math> כל <math>L</math> צעדים, וגם <math>d(t+1)=u(0)\cdot d(t)^{2^L}\pmod N</math>, שבעזרתו בודקים את החישוב כל <math>B=L^2</math> צעדים; אי-התאמה גורמת לחזרה ל"נקודת ביקורת" שמורה.{{הערה|name=lg|1=<span dir="ltr">D. Li, Y. Gallot, An efficient modular exponentiation proof scheme, arXiv:2209.15623 (2023).</span>|כיווון=שמאל}}
+
+=== שיטת גרביץ'–לי ===
+המגבלה העיקרית של גרביץ'–פייטשאק היא שהיא חלה רק על העלאה בחזקה של <math>2^m</math>. שיטת גרביץ'–לי פותחה עבור PrimeGrid כדי לאמת העלאה בחזקה משמאל לימין בכל מעריך <math>n</math>. אם <math>u_i=a^{\lfloor n/2^i\rfloor}</math>, אז <math>u_i=u_{i+1}^2\cdot a^{n_i}</math> (כאשר <math>n_i</math> הסיבית ה-<math>i</math>), ומכאן היחס <math>u_i=u_{i+j}^{2^j}a^{\lfloor n/2^i\rfloor\bmod2^j}</math>, שעליו מבוססת הבדיקה. (את שני היחסים בדקנו בחישוב.)
+
+== תעודת AKS ==
+המאמר "PRIMES is in P" של מנינדרה אגרוואל, ניטין סקסנה ונירג' קאיאל, שפורסם באוגוסט 2002, הוכיח שאפשר לבדוק ראשוניות באופן דטרמיניסטי בזמן פולינומי; המחברים קיבלו על כך את [[פרס גדל]] ואת [[פרס פלקרסון]] ב-2006. מכיוון שאפשר לבדוק ראשוניות באופן דטרמיניסטי בזמן פולינומי בעזרת [[מבחן AKS לראשוניות]], ראשוני יכול לשמש כתעודת הראשוניות של עצמו. המבחן רץ בזמן <math>\tilde O((\log n)^6)</math>; בפועל האימות יקר יותר מאימות תעודות פראט, אבל אינו דורש חישוב תעודה.
+
+== סף ל"ראשוניים ידועים" ==
+מבדיקות ממצות ידוע שלמבחן באייה–PSW אין פסאודו-ראשוניים מתחת ל-<math>2^{64}</math>. לכן <math>2^{64}</math> הוא סף שמעליו מצפים לתעודות ראשוניות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, log2, isqrt
+from sympy import factorint, isprime, primitive_root, legendre_symbol, nextprime
+# --- Pratt certificates ---
+def pratt(n):
+    if n == 2: return (2,)
+    f = factorint(n - 1)
+    a = next(a for a in range(2, n) if pow(a, n - 1, n) == 1 and all(pow(a, (n - 1) // q, n) != 1 for q in f))
+    return (n, a, [pratt(q) for q in f])
+def verify(cert):
+    if cert == (2,): return True
+    n, a, subs = cert
+    qs = [s[0] for s in subs]; m = n - 1
+    for q in qs:
+        while m % q == 0: m //= q
+    return m == 1 and pow(a, n - 1, n) == 1 and all(pow(a, (n - 1) // q, n) != 1 for q in qs) and all(verify(s) for s in subs)
+def count(cert): return 0 if cert == (2,) else 1 + sum(count(s) for s in cert[2])
+c229 = pratt(229)
+print("Pratt certificate for 229:", c229, "; verified:", verify(c229), "; 229 - 1 =", factorint(228))
+print("witness 6 works for 229:", pow(6, 228, 229) == 1 and all(pow(6, 228 // q, 229) != 1 for q in (2, 3, 19)))
+print("nodes other than 2 are at most 4 log2(n) - 4 (primes 3 <= n < 20000):",
+      all(count(pratt(p)) <= 4 * log2(p) - 4 for p in range(3, 20000) if isprime(p)))
+print("cheating with the composite 'factors' 6, 14 of 84 for n = 85, a = 4:", pow(4, 84, 85), pow(4, 14, 85), pow(4, 6, 85), "; gcd(4, 85) =", gcd(4, 85))
+# --- Goldwasser-Kilian on a small prime ---
+def ec_add(P, Q, A, n):
+    if P is None: return Q
+    if Q is None: return P
+    if P[0] == Q[0] and (P[1] + Q[1]) % n == 0: return None
+    l = ((3 * P[0] ** 2 + A) * pow(2 * P[1], -1, n) if P == Q else (Q[1] - P[1]) * pow(Q[0] - P[0], -1, n)) % n
+    x = (l * l - P[0] - Q[0]) % n
+    return (x, (l * (P[0] - x) - P[1]) % n)
+def ec_mul(k, P, A, n):
+    R = None
+    while k:
+        if k & 1: R = ec_add(R, P, A, n)
+        P = ec_add(P, P, A, n); k >>= 1
+    return R
+n = 1000003
+for A in range(1, 50):
+    B = 7
+    if (4 * A**3 + 27 * B * B) % n == 0: continue
+    order = n + 1 + sum(int(legendre_symbol((x**3 + A * x + B) % n, n)) for x in range(n))
+    q = max(factorint(order))
+    if q > (n ** 0.25 + 1) ** 2:
+        for x in range(1, n):
+            r = (x**3 + A * x + B) % n
+            if legendre_symbol(r, n) == 1:
+                y = next(y for y in range(n) if y * y % n == r) if n < 10 else pow(r, (n + 1) // 4, n) if n % 4 == 3 else None
+                M = ec_mul(order // q, (x, y), A, n)
+                if M is not None: break
+        print("Goldwasser-Kilian for n = %d: curve y^2 = x^3 + %dx + %d, #E = %d, q = %d > (n^(1/4)+1)^2 = %.1f, M = %s, qM = O:" %
+              (n, A, B, order, q, (n ** 0.25 + 1) ** 2, M), ec_mul(q, M, A, n) is None, "; q prime:", isprime(q))
+        break
+# --- Pocklington-based certificate ---
+P = 1056893
+print(P, "prime:", isprime(P), "; P - 1 =", factorint(P - 1), "; P^(1/2) = %.3f, P^(1/3) = %.5f" % (P ** 0.5, P ** (1 / 3)))
+g = 2
+for q in (163, 1621):
+    print("  witness 2, q = %d: 2^(P-1) = 1:" % q, pow(g, P - 1, P) == 1, " gcd(2^((P-1)/q) - 1, P) =", gcd(pow(g, (P - 1) // q, P) - 1, P))
+R = 1621; h = (P - 1) // R; print("version 3a: R = 1621, h =", h, ", R >= h:", R >= h)
+R = 163; h = (P - 1) // R; a = h % R; b = (h - a) // R
+print("version 3b: R = 163 > P^(1/3):", R > P ** (1 / 3), "; h =", h, " a =", a, " b =", b, " a^2 - 4b =", a * a - 4 * b, " (a square?)", isqrt(a * a - 4 * b) ** 2 == a * a - 4 * b)
+for r in (3, 5):
+    print("  r = %d: (a^2 - 4b)^((r-1)/2) mod r =" % r, pow((a * a - 4 * b) % r, (r - 1) // 2, r), "; (a mod r, 4b mod r) =", (a % r, 4 * b % r))
+# --- Gerbicz check and Gerbicz-Li relation ---
+N, base, k, L = 2**127 - 1, 3, 5, 16
+u = lambda t: pow(base, k * 2**t, N)
+d = lambda t: __import__("math").prod(u(i * L) for i in range(t + 1)) % N
+print("Gerbicz: d(t+1) = d(t) u((t+1)L) and d(t+1) = u(0) d(t)^(2^L):", all(d(t + 1) == d(t) * u((t + 1) * L) % N == u(0) * pow(d(t), 2**L, N) % N for t in range(6)))
+n_exp = 0xC0FFEE123; Lb = n_exp.bit_length()
+U = lambda i: pow(base, n_exp >> i, N)
+print("Gerbicz-Li: u_i = u_(i+j)^(2^j) a^(floor(n/2^i) mod 2^j):", all(U(i) == pow(U(i + j), 2**j, N) * pow(base, (n_exp >> i) % 2**j, N) % N for i in range(0, Lb, 3) for j in (1, 4, 7)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Pratt certificate for 229: (229, 6, [(2,), (3, 2, [(2,)]), (19, 2, [(2,), (3, 2, [(2,)])])]) ; verified: True ; 229 - 1 = {2: 2, 3: 1, 19: 1}
+witness 6 works for 229: True
+nodes other than 2 are at most 4 log2(n) - 4 (primes 3 <= n < 20000): True
+cheating with the composite 'factors' 6, 14 of 84 for n = 85, a = 4: 1 16 16 ; gcd(4, 85) = 1
+Goldwasser-Kilian for n = 1000003: curve y^2 = x^3 + 1x + 7, #E = 999720, q = 2777 > (n^(1/4)+1)^2 = 1064.2, M = (120739, 525666), qM = O: True ; q prime: True
+1056893 prime: True ; P - 1 = {2: 2, 163: 1, 1621: 1} ; P^(1/2) = 1028.053, P^(1/3) = 101.86156
+  witness 2, q = 163: 2^(P-1) = 1: True  gcd(2^((P-1)/q) - 1, P) = 1
+  witness 2, q = 1621: 2^(P-1) = 1: True  gcd(2^((P-1)/q) - 1, P) = 1
+version 3a: R = 1621, h = 652 , R >= h: True
+version 3b: R = 163 > P^(1/3): True ; h = 6484  a = 127  b = 39  a^2 - 4b = 15973  (a square?) False
+  r = 3: (a^2 - 4b)^((r-1)/2) mod r = 1 ; (a mod r, 4b mod r) = (1, 0)
+  r = 5: (a^2 - 4b)^((r-1)/2) mod r = 4 ; (a mod r, 4b mod r) = (2, 1)
+Gerbicz: d(t+1) = d(t) u((t+1)L) and d(t+1) = u(0) d(t)^(2^L): True
+Gerbicz-Li: u_i = u_(i+j)^(2^j) a^(floor(n/2^i) mod 2^j): True
+</pre></div>
+
+== ראו גם ==
+* [[מבחן הראשוניות של פוקלינגטון]]
+* [[הוכחת ראשוניות בעקומים אליפטיים]]
+* [[ראשוני מוכח]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:מספרים ראשוניים]]
