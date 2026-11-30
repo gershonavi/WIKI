@@ -132,6 +132,13 @@ def main(out):
         for f in os.listdir(static):
             shutil.copyfile(os.path.join(static, f), os.path.join(out, f))
     urls = []
+    def last_changed(src):
+        """date of the last commit touching src (so the sitemap's lastmod is real, not the build date)"""
+        try:
+            return subprocess.run(['git', 'log', '-1', '--format=%cs', '--', src], cwd=ROOT,
+                                  capture_output=True, text=True).stdout.strip() or None
+        except OSError:
+            return None
     for src, dst in sources():
         md = open(os.path.join(ROOT, src), encoding='utf-8').read()
         title, desc = title_and_description(md)
@@ -139,10 +146,10 @@ def main(out):
         url = BASE + urllib.parse.quote(dst if dst != 'index.html' else '')
         body = render(md)
         open(os.path.join(out, dst), 'w', encoding='utf-8').write(page(title, desc, body, url, dst.count('/')))
-        urls.append(url)
+        urls.append((url, last_changed(src)))
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f'<url><loc>{html.escape(u)}</loc><lastmod>{today}</lastmod></url>' for u in urls]
+    sm += [f'<url><loc>{html.escape(u)}</loc><lastmod>{d or today}</lastmod></url>' for u, d in urls]
     sm.append('</urlset>')
     open(os.path.join(out, 'sitemap.xml'), 'w', encoding='utf-8').write('\n'.join(sm) + '\n')
     open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
