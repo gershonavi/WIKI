@@ -1132,7 +1132,7 @@ Additive number theory:
 - [x] Full reptend prime
 - [x] Good prime
 - [x] Harmonic prime
-- [ ] Higgs prime
+- [x] Higgs prime
 - [ ] Proth prime
 - [ ] Quartan prime
 - [ ] Ramanujan prime
