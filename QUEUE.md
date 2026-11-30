@@ -677,7 +677,7 @@ Additive number theory:
 - [x] P-adic cohomology
 - [ ] Prismatic cohomology
 - [ ] Rigid cohomology
-- [ ] Section conjecture
+- [x] Section conjecture
 - [ ] Uniform boundedness conjecture for rational points
 - [x] Higher residuosity problem
 - [x] Korkine–Zolotarev lattice basis reduction algorithm
