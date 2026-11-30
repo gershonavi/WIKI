@@ -932,7 +932,7 @@ Additive number theory:
 - [ ] Heath-Brown–Moroz constant
 - [ ] Hexagonal tortoise problem
 - [ ] Ihara's lemma
-- [ ] Jacobi–Perron algorithm
+- [x] Jacobi–Perron algorithm
 - [ ] Kleinian integer
 - [ ] Koecher–Maass series
 - [ ] Manin obstruction
