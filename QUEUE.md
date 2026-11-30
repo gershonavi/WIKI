@@ -646,7 +646,7 @@ Additive number theory:
 - [ ] Modulus (algebraic number theory)
 - [x] Norm group
 - [ ] P-adic Hodge theory
-- [ ] Parshin chain
+- [x] Parshin chain
 - [ ] Perfectoid space
 - [x] Rational reciprocity law
 - [ ] Rigid analytic space

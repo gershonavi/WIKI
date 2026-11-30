@@ -1,0 +1,71 @@
+ב[[תורת המספרים]], '''שרשרת פרשין''' (באנגלית: '''Parshin chain''') היא אנלוג בממד גבוה של מקום (place) של שדה מספרים אלגבריים. שרשראות פרשין הוצגו על ידי אלכסיי פרשין ב-1978 כדי להגדיר אנלוג של חבורת מחלקות האידלים עבור סכמות דו-ממדיות.{{הערה|<span dir="ltr">A. N. Parshin, Abelian coverings of arithmetic schemes, Doklady Akademii Nauk SSSR 243 (1978), no. 4, 855–858.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+שרשרת פרשין מממד <math>s</math> על [[סכמה (מתמטיקה)|סכמה]] היא סדרה סופית של נקודות <math>p_0,p_1,\dots,p_s</math> כך ש-<math>p_i</math> מממד <math>i</math> וכל נקודה מוכלת בסגור של הבאה אחריה. על סכמה מממד <math>s</math> משתמשים בשרשראות מלאות, שבהן <math>p_s</math> הנקודה הגנרית.
+
+לכל שרשרת מלאה מתאים, על ידי השלמות ולוקליזציות חוזרות לאורך השרשרת, שדה מקומי <math>s</math>-ממדי (או מכפלה סופית של כאלה, כשהעקום סינגולרי בנקודה), עם הערכה מדרגה <math>s</math>. עבור <math>s=1</math> וסכמה <math>\operatorname{Spec}\mathcal O_K</math>, שרשרת היא זוג <math>(\mathfrak p,(0))</math>, והשדה המתאים הוא ההשלמה <math>K_{\mathfrak p}</math>: בדיוק מקום של <math>K</math>. "אידלים" בממד גבוה מוגדרים כמכפלות מוגבלות של חבורות K מילנור של השדות המקומיים האלה על פני כל השרשראות, ושימשו לניסוח תורת שדות מחלקה לסכמות אריתמטיות.{{הערה|<span dir="ltr">M. Kerz, Ideles in higher dimension, Mathematical Research Letters 18 (2011), no. 4, 699–713.</span>|כיווון=שמאל}}
+
+== דוגמה: <math>\operatorname{Spec}\mathbb Z[x]</math> ==
+על המשטח האריתמטי <math>\operatorname{Spec}\mathbb Z[x]</math>, דרך הנקודה הסגורה <math>\mathfrak m=(p,x)</math> עוברים בין השאר העקום ה"אנכי" <math>(p)</math> (הסיב מעל <math>p</math>) והעקום ה"אופקי" <math>(x)</math>. השרשרת <math>\mathfrak m\subset(p)</math> נותנת את השדה הדו-ממדי <math>\mathbb Q_p\{\{x\}\}</math>, ששדה השארית הראשון שלו <math>\mathbb F_p((x))</math>; השרשרת <math>\mathfrak m\subset(x)</math> נותנת את <math>\mathbb Q_p((x))</math>, ששדה השארית הראשון שלו <math>\mathbb Q_p</math>. בשני המקרים שדה השארית האחרון הוא <math>\mathbb F_p</math>. ההערכות מדרגה 2 המתאימות, על פולינומים <math>f\in\mathbb Z[x]</math>, הן:
+* לאורך <math>\mathfrak m\subset(p)</math>: <math>v(f)=\left(v_p(f),\ \operatorname{ord}_x\left(f/p^{v_p(f)}\bmod p\right)\right)</math>;
+* לאורך <math>\mathfrak m\subset(x)</math>: <math>v(f)=\left(\operatorname{ord}_x(f),\ v_p(\text{המקדם הנמוך ביותר})\right)</math>,
+בסדר לקסיקוגרפי. הקוד בודק עבור <math>p=3</math> שהן אדיטיביות על מכפלות (200 זוגות אקראיים), ומראה ש-<math>3</math> ו-<math>x</math> מחליפים תפקידים: בשרשרת הראשונה <math>3</math> הוא הפרמטר המקומי הראשון ו-<math>x</math> השני, ובשנייה להפך.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Parshin chains on the arithmetic surface X = Spec Z[x]: a chain (closed point m, curve C, generic point) of
+# dimension 2 gives a rank-2 valuation (and a 2-dimensional local field).  For m = (p, x):
+#   chain m < (p):  v(f) = (v_p(f), ord_x(f / p^{v_p(f)} mod p))        field Q_p{{x}}, residue fields F_p((x)), F_p
+#   chain m < (x):  v(f) = (ord_x(f), v_p(lowest nonzero coefficient))  field Q_p((x)), residue fields Q_p, F_p
+# compared lexicographically; both are additive on products.
+import random
+from sympy import symbols, Poly
+x = symbols('x'); p = 3
+def vp(n):
+    n = abs(n); v = 0
+    while n % p == 0: n //= p; v += 1
+    return v
+def v_vertical(f):
+    c = Poly(f, x).all_coeffs()[::-1]
+    k = min(vp(a) for a in c if a)
+    red = [(a // p ** k) % p for a in c]
+    return (k, next(i for i, a in enumerate(red) if a))
+def v_horizontal(f):
+    c = Poly(f, x).all_coeffs()[::-1]
+    i = next(i for i, a in enumerate(c) if a)
+    return (i, vp(c[i]))
+add = lambda u, w: (u[0] + w[0], u[1] + w[1])
+random.seed(3)
+def rnd():
+    while True:
+        f = sum(random.choice([0, 0, 1, -1, 3, 9, -6, 2]) * x ** i for i in range(5))
+        if f != 0: return f
+ok_v = ok_h = 0
+for _ in range(200):
+    f, g = rnd(), rnd()
+    ok_v += v_vertical(f * g) == add(v_vertical(f), v_vertical(g))
+    ok_h += v_horizontal(f * g) == add(v_horizontal(f), v_horizontal(g))
+print("additivity v(fg) = v(f) + v(g) on 200 random pairs: chain (p,x) < (p): %d/200, chain (p,x) < (x): %d/200" % (ok_v, ok_h))
+for f in (3 * x + x ** 2, 9 + x, 3 + 3 * x ** 2, x ** 3 - 3 * x):
+    print("  f = %-14s v along (p,x)<(p): %s   v along (p,x)<(x): %s" % (f, v_vertical(f), v_horizontal(f)))
+# the two chains through the same closed point give different 2-dimensional local fields: the roles of 3 and x
+# (first and second local parameter) are swapped
+print("v(3) =", v_vertical(3 + 0 * x), "vs", v_horizontal(3 + 0 * x), "; v(x) =", v_vertical(x), "vs", v_horizontal(x))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+additivity v(fg) = v(f) + v(g) on 200 random pairs: chain (p,x) < (p): 200/200, chain (p,x) < (x): 200/200
+  f = x**2 + 3*x     v along (p,x)<(p): (0, 2)   v along (p,x)<(x): (1, 1)
+  f = x + 9          v along (p,x)<(p): (0, 1)   v along (p,x)<(x): (0, 2)
+  f = 3*x**2 + 3     v along (p,x)<(p): (1, 0)   v along (p,x)<(x): (0, 1)
+  f = x**3 - 3*x     v along (p,x)<(p): (0, 3)   v along (p,x)<(x): (1, 1)
+v(3) = (1, 0) vs (0, 1) ; v(x) = (0, 1) vs (1, 0)
+</pre></div>
+
+== ראו גם ==
+* [[שדה מקומי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
