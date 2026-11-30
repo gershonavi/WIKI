@@ -904,7 +904,7 @@ Additive number theory:
 - [ ] Newman–Shanks–Williams prime
 - [ ] Odd greedy expansion
 - [ ] Palindromic prime
-- [ ] Pierpont prime
+- [x] Pierpont prime
 - [x] Prime quadruplet
 - [x] Prime triplet
 - [ ] Problems involving arithmetic progressions
