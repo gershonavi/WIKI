@@ -1083,7 +1083,7 @@ Additive number theory:
 - [ ] Young–Fibonacci lattice
 - [x] Centered cube number
 - [x] Centered decagonal number
-- [ ] Centered dodecahedral number
+- [x] Centered dodecahedral number
 - [x] Centered heptagonal number
 - [ ] Centered icosahedral number
 - [x] Centered nonagonal number
