@@ -1055,7 +1055,7 @@ Additive number theory:
 - [x] Permutable prime
 - [x] Pernicious number
 - [x] Repdigit
-- [ ] Reverse divisible number
+- [x] Reverse divisible number
 - [ ] Schizophrenic number
 - [ ] Self-descriptive number
 - [x] Tetradic number
