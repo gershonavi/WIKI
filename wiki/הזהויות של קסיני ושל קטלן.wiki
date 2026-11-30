@@ -1,0 +1,84 @@
+'''הזהות של קסיני''' (לעיתים '''הזהות של סימסון'''), '''הזהות של קטלן''' ו'''הזהות של וידה''' (באנגלית: '''Cassini and Catalan identities''') הן זהויות מתמטיות ל[[סדרת פיבונאצ'י|מספרי פיבונאצ'י]]. הזהות של קסיני, מקרה פרטי של שתי האחרות, קובעת שעבור מספר פיבונאצ'י ה-<math>n</math>-י,
+:<math>F_{n-1}F_{n+1}-F_n^2=(-1)^n.</math>
+כאן <math>F_0=0</math> ו-<math>F_1=1</math>.
+
+הזהות של קטלן מכלילה זאת ומתירה <math>r\ne1</math>:
+:<math>F_n^2-F_{n-r}F_{n+r}=(-1)^{n-r}F_r^2.</math>
+הזהות של וידה מכלילה עוד יותר ומתירה <math>m\ne n</math>:
+:<math>F_mF_n-F_{m-r}F_{n+r}=(-1)^{m-r}F_rF_{r+n-m},</math>
+ובכתיב אחר:
+:<math>F_{n+i}F_{n+j}-F_nF_{n+i+j}=(-1)^nF_iF_j.</math>
+(הזהויות נכונות לכל המספרים השלמים, גם השליליים, כאשר מגדירים <math>F_{-n}=(-1)^{n+1}F_n</math>; הקוד בדוגמה בודק אותן לכל <math>|m|,|n|,|r|\le15</math>.)
+
+== היסטוריה ==
+נוסחת קסיני התגלתה ב-1680 על ידי ג'ובאני דומניקו קסיני, אז מנהל מצפה הכוכבים של פריז, והוכחה באופן בלתי תלוי על ידי רוברט סימסון (1753). עם זאת, יוהאנס קפלר כנראה הכיר את הזהות כבר ב-1608.
+
+הזהות של קטלן קרויה על שם אז'ן קטלן (1814–1894). היא מופיעה באחת מרשימות המחקר הפרטיות שלו, שכותרתה "Sur la série de Lamé" ומתוארכת לאוקטובר 1879. עם זאת, הזהות לא הופיעה בדפוס עד דצמבר 1886, כחלק מכתביו המכונסים. זה מסביר מדוע יש המציינים את 1879 ויש המציינים את 1886 כתאריך של הזהות של קטלן.{{הערה|name=tuenter|1=<span dir="ltr">H. J. H. Tuenter, Fibonacci summation identities arising from Catalan's identity, Fibonacci Quarterly 60 (2022), 312–319, p. 314.</span>|כיווון=שמאל}}
+
+המתמטיקאי ההונגרי-בריטי סטיבן וידה (1901–1995) פרסם ספר על מספרי פיבונאצ'י (Fibonacci and Lucas Numbers, and the Golden Section: Theory and Applications, 1989), שבו מופיעה הזהות הקרויה על שמו. עם זאת, הזהות פורסמה קודם לכן, ב-1960, על ידי דסטן אוורמן כבעיה 1396 ב-American Mathematical Monthly, וב-1901 על ידי אלברטו טאג'ורי ב-Periodico di Matematica.
+
+== הוכחה של הזהות של קסיני ==
+=== הוכחה באמצעות תורת המטריצות ===
+הוכחה מהירה לזהות של קסיני מתקבלת (קנות' 1997, עמ' 81) כשמזהים את אגף שמאל כ[[דטרמיננטה]] של מטריצה <math>2\times2</math> של מספרי פיבונאצ'י. התוצאה כמעט מיידית כשרואים שהמטריצה היא החזקה ה-<math>n</math>-ית של מטריצה שהדטרמיננטה שלה <math>-1</math>:
+:<math>F_{n-1}F_{n+1}-F_n^2=\det\begin{bmatrix}F_{n+1}&F_n\\F_n&F_{n-1}\end{bmatrix}=\det\begin{bmatrix}1&1\\1&0\end{bmatrix}^n=\left(\det\begin{bmatrix}1&1\\1&0\end{bmatrix}\right)^n=(-1)^n.</math>
+
+=== הוכחה באינדוקציה ===
+נניח שהטענה <math>F_{n-1}F_{n+1}-F_n^2=(-1)^n</math> נכונה עבור <math>n</math> (בסיס האינדוקציה <math>n=1</math> נכון). אז
+:<math>\begin{align}F_{n-1}F_{n+1}-F_n^2+F_nF_{n+1}-F_nF_{n+1}&=(-1)^n\\F_{n+1}(F_{n-1}+F_n)-F_n(F_n+F_{n+1})&=(-1)^n\\F_{n+1}^2-F_nF_{n+2}&=(-1)^n\\F_nF_{n+2}-F_{n+1}^2&=(-1)^{n+1},\end{align}</math>
+ולכן הטענה נכונה לכל <math>n>0</math> שלם.
+
+== הוכחה של הזהות של קטלן ==
+משתמשים בנוסחת בינה, <math>F_n=\frac{\phi^n-\psi^n}{\sqrt5}</math>, כאשר <math>\phi=\frac{1+\sqrt5}2</math> ו-<math>\psi=\frac{1-\sqrt5}2</math>. לכן <math>\phi+\psi=1</math> ו-<math>\phi\psi=-1</math>. אז
+:<math>\begin{align}5\left(F_n^2-F_{n-r}F_{n+r}\right)&=(\phi^n-\psi^n)^2-(\phi^{n-r}-\psi^{n-r})(\phi^{n+r}-\psi^{n+r})\\&=-2\phi^n\psi^n+\phi^n\psi^n\left(\phi^{-r}\psi^r+\phi^r\psi^{-r}\right)\\&=-2(-1)^n+(-1)^{n-r}\left(\psi^{2r}+\phi^{2r}\right),\end{align}</math>
+כאשר בשורה האחרונה השתמשנו ב-<math>\phi\psi=-1</math>, ולכן <math>\phi^{-1}=-\psi</math>. מספר לוקאס מוגדר כ-<math>L_n=\phi^n+\psi^n</math>, ולכן הביטוי הוא <math>-2(-1)^n+(-1)^{n-r}L_{2r}</math>. מכיוון ש-<math>L_{2r}=5F_r^2+2(-1)^r</math>, מתקבל
+:<math>-2(-1)^n+(-1)^{n-r}\left(5F_r^2+2(-1)^r\right)=(-1)^{n-r}\,5F_r^2,</math>
+וצמצום ה-5 נותן את התוצאה.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import Matrix, sqrt, simplify, symbols, expand
+
+def F(n):                                  # Fibonacci numbers for all integers n (F(-n) = (-1)^(n+1) F(n))
+    if n < 0: return (-1)**(-n + 1) * F(-n)
+    a, b = 0, 1
+    for _ in range(n): a, b = b, a + b
+    return a
+def L(n): return F(n - 1) + F(n + 1)
+
+R = range(-15, 16)
+print("Cassini  F(n-1)F(n+1) - F(n)^2 = (-1)^n:", all(F(n-1)*F(n+1) - F(n)**2 == (-1)**n for n in R))
+print("Catalan  F(n)^2 - F(n-r)F(n+r) = (-1)^(n-r) F(r)^2:", all(F(n)**2 - F(n-r)*F(n+r) == (-1)**((n-r) % 2) * F(r)**2 for n in R for r in R))
+print("Vajda    F(m)F(n) - F(m-r)F(n+r) = (-1)^(m-r) F(r) F(r+n-m):",
+      all(F(m)*F(n) - F(m-r)*F(n+r) == (-1)**((m-r) % 2) * F(r) * F(r+n-m) for m in R for n in R for r in R))
+print("         F(n+i)F(n+j) - F(n)F(n+i+j) = (-1)^n F(i)F(j):",
+      all(F(n+i)*F(n+j) - F(n)*F(n+i+j) == (-1)**(n % 2) * F(i) * F(j) for n in R for i in R for j in R))
+print("L(2n) = 5F(n)^2 + 2(-1)^n:", all(L(2*n) == 5*F(n)**2 + 2*(-1)**(n % 2) for n in R))
+
+Q = Matrix([[1, 1], [1, 0]])
+print("Q^n = [[F(n+1), F(n)], [F(n), F(n-1)]] and det Q = -1:",
+      all(Q**n == Matrix([[F(n+1), F(n)], [F(n), F(n-1)]]) for n in range(1, 20)), Q.det())
+phi, psi = (1 + sqrt(5)) / 2, (1 - sqrt(5)) / 2
+print("phi + psi = %s, phi psi = %s" % (simplify(phi + psi), simplify(expand(phi * psi))))
+print("Binet: F(n) = (phi^n - psi^n)/sqrt5 for n = 0..20:", all(simplify((phi**n - psi**n) / sqrt(5) - F(n)) == 0 for n in range(21)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Cassini  F(n-1)F(n+1) - F(n)^2 = (-1)^n: True
+Catalan  F(n)^2 - F(n-r)F(n+r) = (-1)^(n-r) F(r)^2: True
+Vajda    F(m)F(n) - F(m-r)F(n+r) = (-1)^(m-r) F(r) F(r+n-m): True
+         F(n+i)F(n+j) - F(n)F(n+i+j) = (-1)^n F(i)F(j): True
+L(2n) = 5F(n)^2 + 2(-1)^n: True
+Q^n = [[F(n+1), F(n)], [F(n), F(n-1)]] and det Q = -1: True -1
+phi + psi = 1, phi psi = -1
+Binet: F(n) = (phi^n - psi^n)/sqrt5 for n = 0..20: True
+</pre></div>
+
+== ראו גם ==
+* [[סדרת פיבונאצ'י]]
+* [[מספרי לוקאס]]
+* [[הזהות של קנדידו]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:זהויות מתמטיות]]

@@ -1070,7 +1070,7 @@ Additive number theory:
 - [x] Sign sequence
 - [ ] Thue–Morse sequence
 - [x] Candido's identity
-- [ ] Cassini and Catalan identities
+- [x] Cassini and Catalan identities
 - [x] Fibonacci coding
 - [ ] Fibonacci cube
 - [ ] Fibonacci polynomials
