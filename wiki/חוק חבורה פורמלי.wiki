@@ -48,7 +48,7 @@
 
 === הדיפרנציאל האינווריאנטי ===
 כאשר <math>F</math> חד-ממדי, אפשר לכתוב את הלוגריתם שלו במונחי '''הדיפרנציאל האינווריאנטי''' <math>\omega(t)</math>. נגדיר
-:<math>\omega(t) = \frac{\partial F}{\partial x}(0, t)^{-1}\, dt \in R[[t]]\,dt.</math>
+:<math>\omega(t) = \frac{\partial F}{\partial x}(0, t)^{-1}\, dt \in R[\![t]\!]\,dt.</math>
 אז <math>\omega</math> אינווריאנטי להזזות, במובן ש-<math>F^*\omega = \omega</math>, כאשר עבור <math>\omega(t) = p(t)\,dt</math> מגדירים <math>F^*\omega := p(F(t, s))\frac{\partial F}{\partial x}(t, s)\,dt</math>. אם כותבים <math>\omega(t) = (1 + c_1t + c_2t^2 + \cdots)\,dt</math>, הנוסחה
 :<math>f(t) = \int\omega(t) = t + \frac{c_1}{2}t^2 + \frac{c_2}{3}t^3 + \cdots</math>
 מגדירה את הלוגריתם של <math>F</math>.

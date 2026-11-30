@@ -7,8 +7,8 @@
 
 דוגמאות:
 * '''הפריזמה הקריסטלית''' <math>(\mathbb Z_p,(p))</math>, ובאופן כללי <math>(W(k),(p))</math>; הקוהומולוגיה הפריזמטית מעליה היא הקוהומולוגיה הקריסטלית.
-* '''פריזמת ברויל–קיסין''' <math>(W(k)[[u]],(E(u)))</math>, כאשר <math>E</math> פולינום אייזנשטיין ו-<math>\phi(u)=u^p</math>.
-* '''פריזמת q-דה ראם''' <math>(\mathbb Z_p[[q-1]],([p]_q))</math>, עם <math>[p]_q=1+q+\cdots+q^{p-1}</math> ו-<math>\phi(q)=q^p</math>.
+* '''פריזמת ברויל–קיסין''' <math>(W(k)[\![u]\!],(E(u)))</math>, כאשר <math>E</math> פולינום אייזנשטיין ו-<math>\phi(u)=u^p</math>.
+* '''פריזמת q-דה ראם''' <math>(\mathbb Z_p[\![q-1]\!],([p]_q))</math>, עם <math>[p]_q=1+q+\cdots+q^{p-1}</math> ו-<math>\phi(q)=q^p</math>.
 * פריזמות מושלמות, המתאימות לחוגים פרפקטואידיים (<math>A_{\inf}</math> של פונטן).
 
 הקוהומולוגיה הפריזמטית של סכמה פורמלית חלקה <math>X</math> מעל <math>A/I</math> מוגדרת כקוהומולוגיה של אתר פריזמטי, ומשפט ההשוואה ההודג'–טייט מקשר אותה לקוהומולוגיה של דיפרנציאלים.
@@ -42,7 +42,7 @@ for p in (2, 3, 5):
         ok &= all(c % p == 0 for c in Poly(dfn, u).all_coeffs())
     print("p = %d: phi(u) = u^p lifts Frobenius on Z[u] (delta(f) integral): %s" % (p, ok))
 # (3) A principal ideal (d) gives a prism when d is "distinguished": delta(d) is a unit.  In the local rings
-#     Z_p[[u]] (Breuil-Kisin, d = E(u) = u + p, phi(u) = u^p) and Z_p[[q-1]] (q-de Rham, d = [p]_q, phi(q) = q^p),
+#     Z_p[ [u] ] (Breuil-Kisin, d = E(u) = u + p, phi(u) = u^p) and Z_p[ [q-1] ] (q-de Rham, d = [p]_q, phi(q) = q^p),
 #     an element is a unit iff its value at u = 0, resp. q = 1, is prime to p.
 for p in (2, 3, 5, 7):
     E = u + p

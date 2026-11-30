@@ -14,7 +14,7 @@
 def factorial_designs(n, smallest=2):
     """ways to write n as a product of factor levels >= 2 (non-decreasing): possible full factorial designs"""
     if n == 1:
-        return [[]]
+        return [ [] ]
     out = []
     for k in range(smallest, n + 1):
         if n % k == 0:
