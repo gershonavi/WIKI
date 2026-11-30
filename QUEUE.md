@@ -1057,7 +1057,7 @@ Additive number theory:
 - [x] Repdigit
 - [x] Reverse divisible number
 - [ ] Schizophrenic number
-- [ ] Self-descriptive number
+- [x] Self-descriptive number
 - [x] Tetradic number
 - [ ] Transposable integer
 - [x] Truncatable prime

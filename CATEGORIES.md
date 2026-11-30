@@ -2,7 +2,7 @@
 
 ## קטגוריות
 
-* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (178)
+* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (179)
 * [מספרים ראשוניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) (142)
 * [משפטים בתורת המספרים](categories/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (124)
 * [תורת המספרים האנליטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA.md) (97)
@@ -143,7 +143,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (1013)
+## כל הערכים לפי סדר האלף-בית (1014)
 
 
 ### א
@@ -639,6 +639,7 @@
 * [מספר משולשי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered triangular number
 * [מספר משושה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%A9%D7%94.md) – Hexagonal number
 * [מספר משושה ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%A9%D7%94%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered hexagonal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
+* [מספר מתאר-עצמו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%90%D7%A8-%D7%A2%D7%A6%D7%9E%D7%95.md) – Self-descriptive number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מתומן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F.md) – Octagonal number
 * [מספר מתומן ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octagonal number
 * [מספר מתועב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A2%D7%91.md) – Odious number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
