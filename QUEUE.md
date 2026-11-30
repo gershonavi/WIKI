@@ -1114,7 +1114,7 @@ Additive number theory:
 - [x] Euler pseudoprime
 - [x] Euler–Jacobi pseudoprime
 - [x] Fermat pseudoprime
-- [ ] Frobenius pseudoprime
+- [x] Frobenius pseudoprime
 - [x] Probable prime
 - [x] Somer–Lucas pseudoprime
 - [x] Strong pseudoprime
