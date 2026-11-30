@@ -1,0 +1,88 @@
+ב[[מתמטיקה]], '''שדה כמו-סופי''' (באנגלית: '''quasi-finite field''') הוא הכללה של [[שדה סופי]]. [[תורת שדות המחלקה המקומית]] הסטנדרטית עוסקת בדרך כלל בשדות שלמים ביחס להערכה ששדה השאריות שלהם סופי (כלומר [[שדה מקומי|שדות מקומיים]] לא ארכימדיים), אבל התורה תקפה באותה מידה כשמניחים רק ששדה השאריות כמו-סופי.{{הערה|<span dir="ltr">J.-P. Serre, Local Fields, Graduate Texts in Mathematics 67, Springer (1979), ch. XIII §2; E. Artin, J. Tate, Class Field Theory, AMS Chelsea (2009; orig. 1967).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+שדה כמו-סופי הוא [[שדה מושלם]] <math>K</math> יחד עם איזומורפיזם של חבורות טופולוגיות
+: <math>\phi:\hat{\mathbb Z}\to\operatorname{Gal}(K_s/K),</math>
+כאשר <math>K_s</math> [[סגור אלגברי]] של <math>K</math> (שהוא בהכרח [[הרחבה ספרבילית|ספרבילי]], כי <math>K</math> מושלם). ההרחבה <math>K_s/K</math> אינסופית, ו[[חבורת גלואה]] מצוידת בטופולוגיית קרול. החבורה <math>\hat{\mathbb Z}</math> (ראו [[שלם פרו-סופי]]) היא ההשלמה ה[[חבורה פרו-סופית|פרו-סופית]] של השלמים ביחס לתת-החבורות מאינדקס סופי.
+
+ההגדרה שקולה לכך שלכל שלם <math>n\ge1</math> יש ל-<math>K</math> הרחבה יחידה <math>K_n</math> ממעלה <math>n</math> (שהיא בהכרח ציקלית), ושאיחוד ההרחבות האלה הוא <math>K_s</math>. בנוסף, כחלק ממבנה השדה הכמו-סופי, לכל <math>\operatorname{Gal}(K_n/K)</math> נתון יוצר <math>F_n</math>, והיוצרים מתואמים: אם <math>n\mid m</math>, הצמצום של <math>F_m</math> ל-<math>K_n</math> שווה ל-<math>F_n</math>.
+
+== דוגמאות ==
+הדוגמה הבסיסית ביותר, שממנה נובעת ההגדרה, היא השדה הסופי <math>K=\mathbb F_q</math>. יש לו הרחבה ציקלית יחידה ממעלה <math>n</math>, <math>K_n=\mathbb F_{q^n}</math>, ואיחוד ה-<math>K_n</math> הוא הסגור האלגברי <math>K_s</math>. בוחרים את <math>F_n</math> כאיבר פרובניוס, <math>F_n(x)=x^q</math> (ראו [[הומומורפיזם פרובניוס]]). הקוד מוודא ש-<math>x^{q^n}-x</math> הוא מכפלת כל הפולינומים האי-פריקים המתוקנים שמעלתם מחלקת את <math>n</math> (ולכן יש שדה יחיד בגודל <math>q^n</math>), ושלפרובניוס על <math>\mathbb F_{q^n}</math> סדר <math>n</math> בדיוק.
+
+דוגמה נוספת היא <math>K=\mathbb C((T))</math>, חוג [[טור לורן|טורי לורן]] הפורמליים ב-<math>T</math> מעל המרוכבים (טורי חזקות פורמליים שבהם מותרים גם מספר סופי של איברים בחזקה שלילית). ל-<math>K</math> יש הרחבה ציקלית יחידה
+: <math>K_n=\mathbb C((T^{1/n}))</math>
+ממעלה <math>n</math> לכל <math>n\ge1</math>, ואיחודן הוא סגור אלגברי של <math>K</math>, שדה טורי פּוּיזֶה; יוצר של <math>\operatorname{Gal}(K_n/K)</math> נתון על ידי
+: <math>F_n(T^{1/n})=e^{2\pi i/n}T^{1/n}.</math>
+הבנייה עובדת גם כשמחליפים את <math>\mathbb C</math> בכל שדה סגור אלגברית ממאפיין אפס. הקוד מייצג טורי פויזה כמילון של מעריכים רציונליים ובודק שהיוצרים מתואמים, ש-<math>F_6</math> מסדר 6 על <math>K_6</math> ושהאיברים הנשמרים הם אלה שמעריכיהם שלמים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Two quasi-finite fields: F_q (Frobenius x -> x^q) and C((T)) (T^(1/n) -> e^(2 pi i/n) T^(1/n)).
+import cmath
+from sympy import symbols, Poly, factor_list, divisors, mobius
+
+# 1. F_q has exactly one extension of each degree n: count monic irreducible polynomials of degree n (Gauss's formula)
+#    and check that x^(q^n) - x is the product of all monic irreducibles of degree dividing n.
+x = symbols('x')
+import warnings; warnings.filterwarnings("ignore")
+for q, ns in ((2, (1, 2, 3, 4, 6)), (3, (1, 2, 3, 4)), (5, (1, 2, 3))):
+    for n in ns:
+        fl = factor_list(Poly(x ** (q ** n) - x, x, modulus=q))[1]
+        degs = sorted(f.degree() for f, e in fl)
+        count_n = sum(1 for d in degs if d == n)
+        gauss = sum(mobius(d) * q ** (n // d) for d in divisors(n)) // n
+        assert all(n % d == 0 for d in degs) and all(e == 1 for f, e in fl) and count_n == gauss
+    print("q = %d: x^(q^n) - x = product of the irreducibles of degree dividing n, counts by Gauss's formula (n = %s): ok" % (q, ", ".join(map(str, ns))))
+
+# 2. In F_{q^n} = F_q[x]/(g), Frobenius has order exactly n, and restricting Frob_{q^m} to F_{q^n} (n | m) gives Frob_{q^n}
+def frob_order(q, g):
+    xp = Poly(x, x, modulus=q)
+    y, k = xp, 0
+    while True:
+        y = Poly(y.as_expr() ** q, x, modulus=q).rem(g); k += 1
+        if y == xp: return k
+for q, gexpr in ((2, x ** 3 + x + 1), (3, x ** 4 + x + 2), (5, x ** 2 + 2)):
+    g = Poly(gexpr, x, modulus=q)
+    print("q = %d, F_{q^%d}: order of x -> x^q is %d" % (q, g.degree(), frob_order(q, g)))
+
+# 3. K = C((T)): K_n = C((T^(1/n))), generator F_n: T^(1/n) -> zeta_n T^(1/n). Represent a Puiseux series by
+#    {exponent (Fraction): coefficient}. F_m restricted to K_n equals F_n when n | m.
+from fractions import Fraction as Fr
+def F(m, series):
+    z = cmath.exp(2j * cmath.pi / m)
+    return {e: c * z ** int(e * m) for e, c in series.items()}
+s = {Fr(k, 6): complex(k + 1, -k) for k in range(-3, 10)}          # an element of K_6
+ok = all(all(abs(F(m, s)[e] - F(6, s)[e]) < 1e-12 for e in s) for m in (6, 12, 18, 30))
+print("restriction of F_m to K_6 equals F_6 for m = 12, 18, 30:", ok)
+# F_n has order n on K_n, and its fixed field is K: the fixed elements are the series with integer exponents
+def power(m, k, series):
+    for _ in range(k): series = F(m, series)
+    return series
+print("order of F_6 on K_6:", next(k for k in range(1, 20) if all(abs(power(6, k, s)[e] - s[e]) < 1e-9 for e in s)),
+      "; exponents of the F_6-fixed part of s:", sorted(e for e in s if abs(F(6, s)[e] - s[e]) < 1e-9))
+# x^n - T is irreducible over C((T)) (Eisenstein at T), so [K_n : K] = n; the n roots are zeta^k T^(1/n)
+print("roots of x^4 - T: T^(1/4) times", [complex(round(cmath.exp(2j * cmath.pi * k / 4).real, 9), round(cmath.exp(2j * cmath.pi * k / 4).imag, 9)) for k in range(4)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+q = 2: x^(q^n) - x = product of the irreducibles of degree dividing n, counts by Gauss's formula (n = 1, 2, 3, 4, 6): ok
+q = 3: x^(q^n) - x = product of the irreducibles of degree dividing n, counts by Gauss's formula (n = 1, 2, 3, 4): ok
+q = 5: x^(q^n) - x = product of the irreducibles of degree dividing n, counts by Gauss's formula (n = 1, 2, 3): ok
+q = 2, F_{q^3}: order of x -> x^q is 3
+q = 3, F_{q^4}: order of x -> x^q is 4
+q = 5, F_{q^2}: order of x -> x^q is 2
+restriction of F_m to K_6 equals F_6 for m = 12, 18, 30: True
+order of F_6 on K_6: 6 ; exponents of the F_6-fixed part of s: [Fraction(0, 1), Fraction(1, 1)]
+roots of x^4 - T: T^(1/4) times [(1+0j), 1j, (-1+0j), (-0-1j)]
+</pre></div>
+
+== ראו גם ==
+* [[שדה סופי]]
+* [[שדה מקומי]]
+* [[תורת שדות המחלקה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

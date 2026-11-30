@@ -973,7 +973,7 @@ Additive number theory:
 - [ ] Geometric class field theory
 - [ ] Non-abelian class field theory
 - [ ] Principalization (algebra)
-- [ ] Quasi-finite field
+- [x] Quasi-finite field
 - [ ] Symbol (number theory)
 - [ ] Tate cohomology group
 - [ ] Teichmüller cocycle
