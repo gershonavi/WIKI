@@ -846,7 +846,7 @@ Additive number theory:
 - [ ] Elliptic cohomology
 - [x] Equianharmonic
 - [ ] Ikeda lift
-- [ ] Jacobi group
+- [x] Jacobi group
 - [ ] Maass wave form
 - [ ] Maass–Selberg relations
 - [ ] Maass–Shimura operator

@@ -1,0 +1,63 @@
+ב[[מתמטיקה]], '''חבורת יעקובי''' (באנגלית: '''Jacobi group''') היא המכפלה החצי-ישרה של החבורה הסימפלקטית <math>\mathrm{Sp}_{2n}(\mathbb R)</math> וחבורת הייזנברג <math>\mathbb R^{1+2n}</math>.{{הערה|name=bs|1=<span dir="ltr">R. Berndt, R. Schmidt, Elements of the Representation Theory of the Jacobi Group, Progress in Mathematics 163, Birkhäuser (1998).</span>|כיווון=שמאל}} המושג נקרא על שם קרל גוסטב יעקב יעקובי, ומרטין אייכלר ודון זגייר הציבו אותו במרכז תורה שלמה ב-1985.{{הערה|name=ez|1=<span dir="ltr">M. Eichler, D. Zagier, The Theory of Jacobi Forms, Progress in Mathematics 55, Birkhäuser, Boston (1985).</span>|כיווון=שמאל}} תבניות אוטומורפיות על חבורת יעקובי נקראות '''[[תבנית יעקובי|תבניות יעקובי]]'''.
+
+== המבנה ==
+עבור <math>n=1</math>, <math>\mathrm{Sp}_2(\mathbb R)=\mathrm{SL}_2(\mathbb R)</math> פועלת על חבורת הייזנברג <math>H(\mathbb R)=\{(\lambda,\mu;\kappa)\}</math>, עם הכפל <math>(\lambda,\mu;\kappa)(\lambda',\mu';\kappa')=(\lambda+\lambda',\mu+\mu';\kappa+\kappa'+\lambda\mu'-\mu\lambda')</math>, דרך הפעולה של <math>\mathrm{SL}_2</math> על הווקטורים <math>(\lambda,\mu)</math>. חבורת יעקובי <math>G^J=\mathrm{SL}_2(\mathbb R)\ltimes H(\mathbb R)</math> פועלת על <math>\mathcal H\times\mathbb C</math> (חצי המישור העליון כפול המישור), כש-<math>\mathrm{SL}_2</math> פועלת על <math>(\tau,z)</math> לפי <math>\left(\frac{a\tau+b}{c\tau+d},\frac z{c\tau+d}\right)</math> וחבורת הייזנברג לפי <math>z\mapsto z+\lambda\tau+\mu</math>. החבורה הבדידה הרלוונטית לתורת המספרים היא <math>\mathrm{SL}_2(\mathbb Z)\ltimes\mathbb Z^2</math>.
+
+== תבניות יעקובי ==
+תבנית יעקובי ממשקל <math>k</math> ואינדקס <math>m</math> היא פונקציה הולומורפית <math>\phi(\tau,z)</math> המקיימת
+: <math>\phi\left(\frac{a\tau+b}{c\tau+d},\frac z{c\tau+d}\right)=(c\tau+d)^ke\left(\frac{mcz^2}{c\tau+d}\right)\phi(\tau,z),\qquad\phi(\tau,z+\lambda\tau+\mu)=e\left(-m(\lambda^2\tau+2\lambda z)\right)\phi(\tau,z),</math>
+כאשר <math>e(x)=e^{2\pi ix}</math>, יחד עם תנאי על פיתוח פורייה <math>\sum c(n,r)q^n\zeta^r</math> (<math>c(n,r)=0</math> אלא אם <math>4nm\ge r^2</math>). דוגמאות הן פונקציות התטא, טורי אייזנשטיין של יעקובי <math>E_{k,m}</math>, והתבנית החודית (עם [[פונקציית אטא של דדקינד]]) <math>\phi_{10,1}=\eta(\tau)^{18}\vartheta_1(\tau,z)^2</math>. תבניות יעקובי מאינדקס 1 מתאימות לתבניות ממשקל חצי-שלם במרחב של קוהנן ולתבניות מודולריות ממשקל <math>2k-2</math> (דרך הרמת סאיטו–קורוקאווה הן מקשרות גם לתבניות סיגל מגנוס 2).{{הערה|name=ez}}
+
+== בדיקה ==
+הקוד בודק מספרית ש-<math>\phi_{10,1}=\eta^{18}\vartheta_1^2</math> מקיימת את שני חוקי הטרנספורמציה, עבור חמש מטריצות ב-<math>\mathrm{SL}_2(\mathbb Z)</math> וארבעה וקטורים <math>(\lambda,\mu)\in\mathbb Z^2</math>, בדיוק של כ-30 ספרות. את <math>\vartheta_1</math> הוא מחשב כטור מפורש של אקספוננטים, כדי לא לבחור ענף של <math>q^{1/4}</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The Jacobi group SL_2(Z) x| Z^2 acting on Jacobi forms: phi_{10,1}(tau, z) = eta(tau)^18 * theta_1(tau, z)^2 is a
+# Jacobi cusp form of weight k = 10 and index m = 1 (Eichler-Zagier).  Check numerically:
+#   (1) phi((a tau + b)/(c tau + d), z/(c tau + d)) = (c tau + d)^k e(m c z^2/(c tau + d)) phi(tau, z)
+#   (2) phi(tau, z + l tau + mu) = e(-m (l^2 tau + 2 l z)) phi(tau, z)
+from mpmath import mp, mpc, exp, pi, qp, fabs
+mp.dps = 30
+I = mpc(0, 1)
+e = lambda x: exp(2 * pi * I * x)
+def eta(tau):
+    q = e(tau)
+    return e(tau / 24) * qp(q)                      # q^{1/24} prod (1 - q^n)
+def theta1(tau, z):
+    # theta_1(tau, z) = sum_n (-1)^n e((n + 1/2)^2 tau / 2 + (n + 1/2)(z + 1/2)) up to the constant -i; explicit
+    # exponentials avoid the branch of q^(1/4) that a nome-based routine would take
+    return sum((-1) ** n * e((n + mpc(0.5)) ** 2 * tau / 2 + (n + mpc(0.5)) * z) for n in range(-40, 40))
+k, m = 10, 1
+phi = lambda tau, z: eta(tau) ** 18 * theta1(tau, z) ** 2
+tau, z = mpc('0.13', '0.91'), mpc('0.21', '0.07')
+for (a, b, c, d) in ((0, -1, 1, 0), (1, 1, 0, 1), (2, 1, 1, 1), (1, 0, 3, 1), (5, 2, 2, 1)):
+    t2 = (a * tau + b) / (c * tau + d); z2 = z / (c * tau + d)
+    lhs = phi(t2, z2)
+    rhs = (c * tau + d) ** k * e(m * c * z ** 2 / (c * tau + d)) * phi(tau, z)
+    print("gamma = [[%d,%d],[%d,%d]]: relative error %.1e" % (a, b, c, d, float(fabs(lhs - rhs) / fabs(rhs))))
+for (l, mu) in ((1, 0), (0, 1), (2, -1), (-1, 3)):
+    lhs = phi(tau, z + l * tau + mu)
+    rhs = e(-m * (l * l * tau + 2 * l * z)) * phi(tau, z)
+    print("(lambda, mu) = (%d, %d): relative error %.1e" % (l, mu, float(fabs(lhs - rhs) / fabs(rhs))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+gamma = [[0,-1],[1,0]]: relative error 5.6e-31
+gamma = [[1,1],[0,1]]: relative error 8.4e-31
+gamma = [[2,1],[1,1]]: relative error 6.7e-31
+gamma = [[1,0],[3,1]]: relative error 1.3e-30
+gamma = [[5,2],[2,1]]: relative error 1.4e-30
+(lambda, mu) = (1, 0): relative error 6.2e-31
+(lambda, mu) = (0, 1): relative error 3.6e-31
+(lambda, mu) = (2, -1): relative error 7.5e-30
+(lambda, mu) = (-1, 3): relative error 4.4e-30
+</pre></div>
+
+== ראו גם ==
+* [[תבנית יעקובי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
