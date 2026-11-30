@@ -1159,7 +1159,7 @@ Additive number theory:
 - [x] Sieve of Sundaram
 - [x] Wheel factorization
 - [x] Davenport constant
-- [ ] Dyson's transform
+- [x] Dyson's transform
 - [ ] Kneser's theorem (combinatorics)
 - [ ] Sum-free set
 - [ ] Doubling-oriented Doche–Icart–Kohel curve
