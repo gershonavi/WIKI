@@ -1,0 +1,109 @@
+ב[[תורת המספרים]], '''משפט לנגלנדס–טאנל''' (באנגלית: '''Langlands–Tunnell theorem''') הוא משפט של רוברט לנגלנדס וג'רולד טאנל, שמילא תפקיד יסודי בהוכחה של ויילס ל[[המשפט האחרון של פרמה|משפט האחרון של פרמה]]. המשפט מאפשר לזהות סימטריות מסוימות של שדות מספרים אלגבריים בעזרת מקדמי פורייה של [[תבנית מודולרית|תבניות מודולריות]]. ליתר דיוק, הוא נותן את המודולריות של הצגות גלואה דו-ממדיות מסוימות: בניסוח נפוץ, כל הצגה מרוכבת רציפה, אי-פריקה ואי-זוגית
+: <math>\rho:\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\to\mathrm{GL}_2(\mathbb C)</math>
+שהתמונה הפרויקטיבית שלה פתירה, מתאימה לתבנית מודולרית ממשקל אחד.{{הערה|name=l|1=<span dir="ltr">R. P. Langlands, Base Change for GL(2), Annals of Mathematics Studies 96, Princeton University Press (1980).</span>|כיווון=שמאל}}{{הערה|name=t|1=<span dir="ltr">J. Tunnell, Artin's conjecture for representations of octahedral type, Bulletin of the American Mathematical Society (N.S.) 5 (1981), no. 2, 173–175.</span>|כיווון=שמאל}}
+
+== מוטיבציה ==
+=== דוגמה דיהדרלית ===
+בהקשר זה, מודולריות פירושה שהצגת גלואה ותבנית מודולרית נותנות את אותם נתונים אריתמטיים כמעט בכל הראשוניים. הצגה דו-ממדית <math>\rho:G_{\mathbb Q}\to\mathrm{GL}_2(\mathbb C)</math> מתאימה כמעט לכל ראשוני <math>p</math> את עקבת הפרובניוס <math>\operatorname{tr}\rho(\mathrm{Frob}_p)</math>. תבנית עצמית מנורמלת של הקה <math>f(q)=\sum a_nq^n</math> מתאימה לאותו ראשוני את מקדם הפורייה <math>a_p</math>. ההצגה <math>\rho</math> נקראת מודולרית אם יש תבנית עצמית <math>f</math> כזו שעבורה <math>a_p=\operatorname{tr}\rho(\mathrm{Frob}_p)</math> לכל הראשוניים פרט למספר סופי, יחד עם התאמת קרקטר הדטרמיננטה. במשפט לנגלנדס–טאנל התבניות הן ממשקל אחד, ולהצגות הגלואה המתאימות תמונה סופית.{{הערה|<span dir="ltr">P. Deligne, J.-P. Serre, Formes modulaires de poids 1, Annales scientifiques de l'École Normale Supérieure (4) 7 (1974), no. 4, 507–530.</span>|כיווון=שמאל}} המקרה הדיהדרלי הוא הקל ביותר, כי הצגת הגלואה מושרית מקרקטר של שדה ריבועי, והתבנית המודולרית היא טור תטא מפורש.
+
+יהי <math>K=\mathbb Q(i)</math> עם <math>\mathcal O_K=\mathbb Z[i]</math>. הראשוני 13 מתפצל: <math>13=(3+2i)(3-2i)</math>. יהי <math>\pi=3+2i</math>; הרדוקציה מודולו <math>\pi</math> מזהה <math>\mathbb Z[i]/(\pi)\cong\mathbb F_{13}</math>, עם <math>i\equiv5\pmod\pi</math>. נגדיר קרקטר ממעלה שלישית <math>\chi:\mathbb F_{13}^\times\to\{1,\zeta,\zeta^2\}</math>, <math>\zeta=e^{2\pi i/3}</math>, על ידי בחירת 2 כיוצר של <math>\mathbb F_{13}^\times</math> ו-<math>\chi(2)=\zeta</math>. כלומר <math>\chi(r)=1</math> עבור <math>r\in\{1,5,8,12\}</math>, <math>\chi(r)=\zeta</math> עבור <math>r\in\{2,3,10,11\}</math> ו-<math>\chi(r)=\zeta^2</math> עבור <math>r\in\{4,6,7,9\}</math>. קרקטר זה טריוויאלי על תמונות ארבע היחידות <math>\pm1,\pm i</math>, שהן <math>1,12,5,8</math> מודולו <math>\pi</math>. לכן הוא מגדיר קרקטר על אידיאלים זרים ל-<math>\pi</math>: <math>\psi((a+bi))=\chi(a+5b\bmod13)</math>; הטריוויאליות על היחידות היא מה שהופך נוסחה זו לבלתי תלויה בבחירת היוצר של האידיאל.
+
+הצגת הגלואה הדו-ממדית המתאימה היא <math>\rho_\psi=\operatorname{Ind}_{G_K}^{G_{\mathbb Q}}\psi</math>. היא אי-פריקה כי <math>\psi</math> אינו קבוע תחת הצמדה מרוכבת, שמחליפה את <math>3+2i</math> ב-<math>3-2i</math>, ותמונתה הפרויקטיבית דיהדרלית. התבנית המודולרית המתאימה היא טור התטא
+: <math>f_\psi(\tau)=\sum_{\mathfrak a}\psi(\mathfrak a)q^{N\mathfrak a}=\frac14\sum_{a,b\in\mathbb Z}\chi(a+5b\bmod13)\,q^{a^2+b^2},</math>
+כאשר <math>\chi(0)=0</math>, והגורם <math>1/4</math> מתקן את ארבע היחידות. לכן המקדמים הם ספירות ממושקלות של הצגות כסכום שני ריבועים. עבור ראשוני <math>p\ne2,13</math>: אם <math>p\equiv3\pmod4</math> אז <math>p</math> אינרטי ו-<math>a_p=0</math>; ואם <math>p\equiv1\pmod4</math> ו-<math>p=a^2+b^2</math>, אז <math>a_p=\chi(a+5b)+\chi(a-5b)=\operatorname{tr}\rho_\psi(\mathrm{Frob}_p)</math>. כך, בדוגמה זו, המודולריות נראית ישירות במקדמי טור התטא.
+
+=== סקירה ===
+המשפט מוכיח את המודולריות של הצגות גלואה מרוכבות דו-ממדיות אי-זוגיות ואי-פריקות שהתמונה הפרויקטיבית שלהן פתירה. התמונה הפרויקטיבית של הצגה סופית כזו היא חבורה דיהדרלית, או <math>A_4</math> (טטרהדרלית), <math>S_4</math> (אוקטהדרלית) או <math>A_5</math> (איקוסהדרלית). במקרה הדיהדרלי, התבניות הן טורי תטא של קרקטרים של שדות ריבועיים, כמו לעיל, והמודולריות ידועה מכבר (הקה). לנגלנדס טיפל במקרה הטטרהדרלי בעזרת [[הרמת החלפת בסיס]] ל-<math>\mathrm{GL}(2)</math>,{{הערה|name=l}} וטאנל הרחיב את השיטה למקרה האוקטהדרלי.{{הערה|name=t}} המקרה האיקוסהדרלי אינו מכוסה, כי <math>A_5</math> אינה פתירה; מעל <math>\mathbb Q</math> הוא הוכרע בעקבות הוכחת [[השערת המודולריות של סר]] על ידי קארה ווינטנברגר, יחד עם עבודה של קיסין. עם מקרה זה, השערת ארטין החזקה ידועה לכל ההצגות המרוכבות הדו-ממדיות האי-זוגיות והאי-פריקות של <math>G_{\mathbb Q}</math>.
+
+מקור אחד להצגות גלואה דו-ממדיות הוא עקומים אליפטיים: הפעולה של <math>G_{\mathbb Q}</math> על נקודות הפיתול <math>E[3]</math> נותנת הצגה <math>\bar\rho_{E,3}:G_{\mathbb Q}\to\mathrm{GL}_2(\mathbb F_3)</math>, שעקבתה בראשוני רדוקציה טובה <math>p\ne3</math> קונגרואנטית מודולו 3 ל-<math>a_p(E)=p+1-\#E(\mathbb F_p)</math>. החבורה <math>\mathrm{GL}_2(\mathbb F_3)</math> פתירה, ויש לה הצגה מרוכבת נאמנה דרך <math>\mathrm{GL}_2(\mathbb Z[\sqrt{-2}])</math>, שהרדוקציה שלה מודולו ראשוני מעל 3 מחזירה את <math>\mathrm{GL}_2(\mathbb F_3)</math>. לכן, תחת הנחות האי-פריקות והאי-זוגיות, משפט לנגלנדס–טאנל נותן תבנית ממשקל אחד, ובכפל בטור אייזנשטיין <math>E_1</math> המתאים, הקונגרואנטי ל-1 מודולו 3, מתקבלת תבנית ממשקל 2 המתאימה ל-<math>\bar\rho_{E,3}</math>. מודולריות שיורית זו הייתה אחת מנקודות המוצא בהוכחה של ויילס למודולריות של עקומים אליפטיים חצי-יציבים, ומכאן למשפט האחרון של פרמה.{{הערה|<span dir="ltr">A. Wiles, Modular elliptic curves and Fermat's Last Theorem, Annals of Mathematics (2) 141 (1995), no. 3, 443–551.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תהי <math>G_{\mathbb Q}=\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)</math>. הצגה מרוכבת דו-ממדית <math>\rho</math> נקראת '''אי-זוגית''' אם <math>\det\rho(c)=-1</math> עבור הצמדה מרוכבת <math>c</math>. המשפט קובע שאם <math>\rho</math> רציפה, אי-פריקה ואי-זוגית, והתמונה של ההצגה הפרויקטיבית <math>\bar\rho:G_{\mathbb Q}\to\mathrm{PGL}_2(\mathbb C)</math> פתירה, אז <math>\rho</math> מודולרית: יש תבנית עצמית חודית מנורמלת <math>f</math> ממשקל אחד כך ש-<math>a_p(f)=\operatorname{tr}\rho(\mathrm{Frob}_p)</math> לכל הראשוניים פרט למספר סופי. באופן שקול, [[פונקציית L של ארטין]] <math>L(s,\rho)</math> שווה לפונקציית L של תבנית מודולרית ממשקל אחד; בפרט המשפט מוכיח את השערת ארטין להצגות כאלה.
+
+== בדיקה מספרית ==
+הקוד מחשב את טור התטא <math>f_\psi</math> עד <math>q^{300}</math>, ובודק שהוא כפלי (תבנית עצמית), ש-<math>a_p=0</math> עבור <math>p\equiv3\pmod4</math>, ושלכל <math>p\equiv1\pmod4</math> המקדם שווה לעקבת הפרובניוס <math>\psi(a+bi)+\psi(a-bi)</math>. כבדיקה בלתי תלויה, הוא מחשב בעזרת PARI את מרחב התבניות החודיות ממשקל אחד ברמה 52 עם הקרקטר <math>\varepsilon(n)=\chi_{-4}(n)\chi(n\bmod13)</math>, הדטרמיננטה של <math>\rho_\psi</math>. המרחב חד-ממדי, והתבנית העצמית שבו שווה לטור התטא בכל 300 המקדמים. ההצגה אכן אי-זוגית: <math>\varepsilon(-1)=\chi_{-4}(-1)\chi(-1)=-1</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The dihedral example: psi((a+bi)) = chi(a + 5b mod 13) on Z[i], chi the cubic character of F_13^* with chi(2) = zeta_3.
+# Its theta series should be a weight-one Hecke eigenform of level 52 = 4 * 13 whose a_p are the Frobenius traces of
+# Ind psi; PARI's space of weight-one forms is used as an independent check.
+import cypari2
+from math import isqrt
+pari = cypari2.Pari()
+N = 300
+dlog2 = {pow(2, k, 13): k for k in range(12)}
+def chi_exp(r):            # chi(r) = zeta^chi_exp(r), None for r = 0
+    r %= 13
+    return None if r == 0 else dlog2[r] % 3
+assert all(chi_exp(u) == 0 for u in (1, 12, 5, 8)), "chi must be trivial on the images of the units"
+# coefficients as elements a + b zeta (zeta^2 = -1 - zeta), stored as pairs
+def add(x, e):
+    if e is None: return x
+    return {0: (x[0] + 1, x[1]), 1: (x[0], x[1] + 1), 2: (x[0] - 1, x[1] - 1)}[e]
+coef = [(0, 0)] * (N + 1)
+for a in range(-isqrt(N), isqrt(N) + 1):
+    for b in range(-isqrt(N), isqrt(N) + 1):
+        n = a * a + b * b
+        if 0 < n <= N:
+            coef[n] = add(coef[n], chi_exp(a + 5 * b))
+assert all(c[0] % 4 == 0 and c[1] % 4 == 0 for c in coef)
+coef = [(c[0] // 4, c[1] // 4) for c in coef]
+fmt = lambda c: "%d%+d*z" % c if c[1] else str(c[0])
+print("theta series coefficients a_1..a_20:", [fmt(c) for c in coef[1:21]])
+# eigenform check: multiplicativity a_mn = a_m a_n for coprime m, n
+def cmul(x, y):           # (a + b z)(c + d z) with z^2 = -1 - z
+    a, b = x; c, d = y
+    return (a * c - b * d, a * d + b * c - b * d)
+from math import gcd
+print("a_mn = a_m a_n for coprime m, n with mn <= %d:" % N, all(coef[m * n] == cmul(coef[m], coef[n]) for m in range(1, N + 1) for n in range(1, N // m + 1) if gcd(m, n) == 1))
+primes = [p for p in range(3, N + 1) if all(p % d for d in range(2, isqrt(p) + 1)) and p != 13]
+print("a_p = 0 for all primes p = 3 mod 4 below %d:" % N, all(coef[p] == (0, 0) for p in primes if p % 4 == 3))
+# Frobenius traces of Ind psi for p = 1 mod 4, p = a^2 + b^2: psi(a+bi) + psi(a-bi)
+def trace(p):
+    a = next(a for a in range(1, isqrt(p) + 1) if isqrt(p - a * a) ** 2 == p - a * a); b = isqrt(p - a * a)
+    return add(add((0, 0), chi_exp(a + 5 * b)), chi_exp(a - 5 * b))
+print("a_p = psi(a+bi) + psi(a-bi) for all primes p = 1 mod 4, p != 13, below %d:" % N, all(coef[p] == trace(p) for p in primes if p % 4 == 1))
+# independent check with PARI: weight-one cusp forms of level 52 and character eps(n) = chi_{-4}(n) chi(n mod 13)
+G = pari.znstar(52, 1)
+cyc = [int(c) for c in G[1][1]]
+gens = [int(pari.lift(g)) for g in G[1][2]]
+def eps_exp6(n):           # eps(n) = exp(2 pi i * eps_exp6(n) / 6)
+    c4 = 0 if n % 4 == 1 else 3
+    return (c4 + 2 * chi_exp(n)) % 6
+v = [eps_exp6(g) * c // 6 for g, c in zip(gens, cyc)]
+mf = pari.mfinit([52, 1, [G, v]], 1)
+print("PARI: dim S_1(52, eps) =", int(pari.mfdim(mf)))
+B = pari.mfeigenbasis(mf)
+for F in B:
+    co = pari.mfcoefs(F, N)
+    print("   PARI eigenform a_1..a_20 (t = generator of the field of values of eps):", [str(pari.lift(co[n])) for n in range(1, 21)])
+    # t is a primitive 6th root of unity; both roots of t^2 - t + 1 in the basis (1, z) are t = 1 + z and t = -z
+    for name, tz in (("t = 1 + zeta", (1, 1)), ("t = -zeta", (0, -1))):
+        def conv(c):
+            c = pari.lift(c)
+            a, b = int(pari.polcoef(c, 0)), int(pari.polcoef(c, 1))
+            return (a + b * tz[0], b * tz[1])
+        if all(conv(co[n]) == coef[n] for n in range(1, N + 1)):
+            print("   with %s, PARI's eigenform equals the theta series for all n <= %d" % (name, N))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+theta series coefficients a_1..a_20: ['1', '-1-1*z', '0', '0+1*z', '-1', '0', '0', '1', '0+1*z', '1+1*z', '0', '0', '-1-1*z', '0', '0', '-1-1*z', '0-1*z', '1', '0', '0-1*z']
+a_mn = a_m a_n for coprime m, n with mn <= 300: True
+a_p = 0 for all primes p = 3 mod 4 below 300: True
+a_p = psi(a+bi) + psi(a-bi) for all primes p = 1 mod 4, p != 13, below 300: True
+PARI: dim S_1(52, eps) = 1
+   PARI eigenform a_1..a_20 (t = generator of the field of values of eps): ['1', '-t', '0', 't - 1', '-1', '0', '0', '1', 't - 1', 't', '0', '0', '-t', '0', '0', '-t', '-t + 1', '1', '0', '-t + 1']
+   with t = 1 + zeta, PARI's eigenform equals the theta series for all n <= 300
+</pre></div>
+
+== ראו גם ==
+* [[משפט המודולריות]]
+* [[השערת המודולריות של סר]]
+* [[פונקציית L של ארטין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
