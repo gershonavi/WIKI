@@ -610,7 +610,7 @@ Additive number theory:
 - [ ] Field with one element
 - [x] Hall's conjecture
 - [x] Mason–Stothers theorem
-- [ ] N conjecture
+- [x] N conjecture
 - [x] Szpiro's conjecture
 - [x] Vojta's conjecture
 - [x] Wieferich prime
