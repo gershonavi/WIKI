@@ -1094,7 +1094,7 @@ Additive number theory:
 - [ ] Centered polyhedral number
 - [x] Centered square number
 - [ ] Centered tetrahedral number
-- [ ] Centered triangular number
+- [x] Centered triangular number
 - [ ] Dodecagonal number
 - [ ] Dodecahedral number
 - [ ] Heptagonal number
