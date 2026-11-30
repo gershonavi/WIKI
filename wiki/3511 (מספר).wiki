@@ -1,0 +1,49 @@
+'''3511''' (שלושת אלפים חמש מאות ואחת-עשרה) הוא ה[[מספר טבעי|מספר הטבעי]] שבא אחרי 3510 ולפני 3512.{{הערה|name=wp|1=<span dir="ltr">3511 (number), English Wikipedia.</span>|כיווון=שמאל}}
+
+== תכונות ==
+* 3511 הוא [[מספר ראשוני]], וגם '''אמירפ''' – מספר ראשוני שכאשר הופכים את סדר ספרותיו מתקבל ראשוני אחר: 1153.
+* 3511 הוא [[ראשוני ויפריך]]: <math>3511^2</math> מחלק את <math>2^{3510}-1</math>, כלומר
+:<math>2^{3510}\equiv1\pmod{3511^2}.</math>
+:זאת גילה נ. ג. ו. ה. בגר ב-1922. זהו ראשוני ויפריך הגדול ביותר הידוע; היחיד האחר הידוע הוא 1093, שהתגלה על ידי ולדמר מייסנר ב-1913.{{הערה|1=<span dir="ltr">N. G. W. H. Beeger, On a new case of the congruence 2<sup>p−1</sup> ≡ 1 (p<sup>2</sup>), Messenger of Mathematics 51 (1922), 149–150; W. Meissner, Über die Teilbarkeit von 2<sup>p</sup> − 2 durch das Quadrat der Primzahl p = 1093, Sitzungsber. Preuss. Akad. Wiss. (1913), 663–667.</span>|כיווון=שמאל}} אם קיימים ראשוני ויפריך נוספים, הם גדולים מ-<math>6.7\cdot10^{15}</math> (דוראיס וקלייב, 2011), ולפי חיפושים מאוחרים יותר – גדולים מ-<math>1.45\cdot10^{17}</math>.{{הערה|1=<span dir="ltr">F. G. Dorais, D. Klyve, A Wieferich prime search up to 6.7×10<sup>15</sup>, Journal of Integer Sequences 14 (2011); OEIS A001220.</span>|כיווון=שמאל}}
+* 3511 הוא המספר המעושר הממורכז ה-27: <math>5\cdot27\cdot26+1=3511</math>.
+* בבסיסים אחרים: <math>110110110111_2</math>, <math>11211001_3</math>, <math>6667_8</math>, <math>2047_{12}</math>, <math>\mathrm{DB7}_{16}</math>.
+
+== ראשוני ויפריך ==
+ראשוני ויפריך נקראים על שם ארתור ויפריך, שהוכיח ב-1909 שאם למשוואה <math>x^p+y^p=z^p</math> יש פתרון בשלמים כאשר <math>p</math> ראשוני אי-זוגי שאינו מחלק את <math>xyz</math>, אז <math>p</math> הוא ראשוני ויפריך. לכן הנדירות של ראשוני ויפריך הניבה בשעתו תוצאות על [[המשפט האחרון של פרמה]]. ל-3511 יש גם תכונה מעניינת הקשורה ב[[סדר כפלי|סדר הכפלי]]: הסדר של 2 מודולו 3511 הוא 1755 – בדיוק מחצית מ-3510 – ומודולו <math>3511^2</math> הסדר נשאר 1755, במקום לגדול פי 3511 כפי שקורה לכל ראשוני שאינו ראשוני ויפריך (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, n_order, primerange
+
+n = 3511
+print("3511 prime:", isprime(n), "  reversed 1153 prime:", isprime(1153))
+print("2^3510 mod 3511^2 =", pow(2, n - 1, n * n))
+print("order of 2 mod 3511:", n_order(2, n), "  mod 3511^2:", n_order(2, n * n))
+print("27th centered decagonal number 5*27*26 + 1 =", 5 * 27 * 26 + 1)
+
+def to_base(x, b):
+    digits = "0123456789ABCDEF"
+    s = ""
+    while x:
+        s = digits[x % b] + s
+        x //= b
+    return s
+print({b: to_base(n, b) for b in (2, 3, 8, 12, 16)})
+
+wieferich = [p for p in primerange(3, 10 ** 7) if pow(2, p - 1, p * p) == 1]
+print("Wieferich primes below 10^7:", wieferich)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+3511 prime: True   reversed 1153 prime: True
+2^3510 mod 3511^2 = 1
+order of 2 mod 3511: 1755   mod 3511^2: 1755
+27th centered decagonal number 5*27*26 + 1 = 3511
+{2: '110110110111', 3: '11211001', 8: '6667', 12: '2047', 16: 'DB7'}
+Wieferich primes below 10^7: [1093, 3511]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
