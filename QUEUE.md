@@ -1053,7 +1053,7 @@ Additive number theory:
 - [ ] Pandigital number
 - [ ] Parasitic number
 - [x] Permutable prime
-- [ ] Pernicious number
+- [x] Pernicious number
 - [x] Repdigit
 - [ ] Reverse divisible number
 - [ ] Schizophrenic number

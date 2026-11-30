@@ -1,0 +1,56 @@
+ב[[תורת המספרים]], '''מספר מזיק''' (באנגלית: '''pernicious number''') הוא מספר שלם חיובי שמשקל המינג של ייצוגו הבינארי (ראו [[מרחק המינג]]) הוא מספר ראשוני; כלומר, כשכותבים אותו ב[[בסיס בינארי]], יש בו מספר ראשוני של אחדות.
+
+== דוגמאות ==
+המספר המזיק הראשון הוא 3, כי <math>3=11_2</math> ו-<math>1+1=2</math>, שהוא ראשוני. המספר המזיק הבא הוא 5, כי <math>5=101_2</math>, ואחריו 6 (<math>110_2</math>), 7 (<math>111_2</math>) ו-9 (<math>1001_2</math>). סדרת המספרים המזיקים מתחילה כך:
+:3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 24, … (סדרה A052294 ב-OEIS).
+(בקירוב שליש מהמספרים מזיקים: מתחת ל-<math>2^{20}</math> החלק הוא כ-0.325.)
+
+== תכונות ==
+אף חזקה של 2 אינה מספר מזיק. זה נכון באופן טריוויאלי, כי חזקה של 2 נכתבת בבינארי כ-1 ואחריו אפסים, ולכן משקל ההמינג שלה הוא 1, ו-1 אינו ראשוני. מנגד, כל מספר מהצורה <math>2^n+1</math> עם <math>n\ge1</math>, כולל כל [[מספר פרמה]], הוא מספר מזיק, כי סכום ספרותיו בבינארי הוא 2, שהוא ראשוני.{{הערה|name=n1|1=בערך האנגלי נכתב <span dir="ltr"><math>n>1</math></span>, אך הטענה נכונה גם עבור <span dir="ltr"><math>n=1</math></span> (<span dir="ltr"><math>3=11_2</math></span>), ומספר הפרמה <span dir="ltr"><math>F_0=3</math></span>, הנזכר באותו משפט, הוא בדיוק המקרה הזה.}}
+
+[[מספר מרסן]] <math>2^n-1</math> נכתב בבינארי כ-<math>n</math> אחדות, ולכן הוא מזיק כאשר <math>n</math> ראשוני. כל ראשוני מרסן הוא מספר מרסן עם <math>n</math> ראשוני, ולכן הוא מזיק. לפי משפט אוקלידס–אוילר, [[מספר משוכלל|המספרים המשוכללים]] הזוגיים הם מהצורה <math>2^{n-1}(2^n-1)</math> עבור ראשוני מרסן <math>2^n-1</math>; הייצוג הבינארי של מספר כזה מורכב ממספר ראשוני <math>n</math> של אחדות ואחריהן <math>n-1</math> אפסים (למשל <math>496=111110000_2</math>). לכן כל מספר משוכלל זוגי הוא מזיק.
+
+== מספרים קשורים ==
+* '''מספרים מאוסים''' (odious numbers) הם מספרים שיש בייצוגם הבינארי מספר אי-זוגי של אחדות (סדרה A000069 ב-OEIS): 1, 2, 4, 7, 8, 11, 13, 14, 16, 19, …
+* '''מספרים רשעים''' (evil numbers) הם מספרים שיש בייצוגם הבינארי מספר זוגי של אחדות (סדרה A001969 ב-OEIS): 0, 3, 5, 6, 9, 10, 12, 15, 17, 18, …
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, mersenne_prime_exponent
+
+weight = lambda n: bin(n).count("1")
+pern = lambda n: isprime(weight(n))
+print("first pernicious numbers:", [n for n in range(1, 25) if pern(n)])
+print("3, 5, 6, 7, 9 in binary:", [bin(n)[2:] for n in (3, 5, 6, 7, 9)])
+print("no power of two below 2^200 is pernicious:", not any(pern(2**k) for k in range(200)))
+print("2^n + 1 pernicious for n = 1..199:", all(pern(2**n + 1) for n in range(1, 200)), "; 2^0 + 1 = 2:", pern(2))
+print("2^n - 1 pernicious exactly for prime n (n < 200):", all(pern(2**n - 1) == isprime(n) for n in range(1, 200)))
+perfect = [2**(p - 1) * (2**p - 1) for p in (mersenne_prime_exponent(i) for i in range(1, 15))]
+print("first even perfect numbers:", perfect[:5], "; all 14 checked are pernicious:", all(pern(m) for m in perfect))
+print("binary of 496:", bin(496)[2:])
+print("odious numbers:", [n for n in range(0, 30) if weight(n) % 2 == 1])
+print("evil numbers:", [n for n in range(0, 30) if weight(n) % 2 == 0])
+print("density of pernicious numbers below 2^20: %.3f" % (sum(1 for n in range(1, 2**20) if pern(n)) / 2**20))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first pernicious numbers: [3, 5, 6, 7, 9, 10, 11, 12, 13, 14, 17, 18, 19, 20, 21, 22, 24]
+3, 5, 6, 7, 9 in binary: ['11', '101', '110', '111', '1001']
+no power of two below 2^200 is pernicious: True
+2^n + 1 pernicious for n = 1..199: True ; 2^0 + 1 = 2: False
+2^n - 1 pernicious exactly for prime n (n < 200): True
+first even perfect numbers: [6, 28, 496, 8128, 33550336] ; all 14 checked are pernicious: True
+binary of 496: 111110000
+odious numbers: [1, 2, 4, 7, 8, 11, 13, 14, 16, 19, 21, 22, 25, 26, 28]
+evil numbers: [0, 3, 5, 6, 9, 10, 12, 15, 17, 18, 20, 23, 24, 27, 29]
+density of pernicious numbers below 2^20: 0.325
+</pre></div>
+
+== ראו גם ==
+* [[מספר משוכלל]]
+* [[מספר מרסן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

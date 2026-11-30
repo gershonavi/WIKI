@@ -2,7 +2,7 @@
 
 ## קטגוריות
 
-* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (170)
+* [סדרות של מספרים שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (171)
 * [מספרים ראשוניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) (142)
 * [משפטים בתורת המספרים](categories/%D7%9E%D7%A9%D7%A4%D7%98%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (124)
 * [תורת המספרים האנליטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA.md) (97)
@@ -143,7 +143,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (1003)
+## כל הערכים לפי סדר האלף-בית (1004)
 
 
 ### א
@@ -611,6 +611,7 @@
 * [מספר לוקאס–קרמייקל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1%E2%80%93%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C.md) – Lucas–Carmichael number · בקורס: [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md)
 * [מספר לשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%A9%D7%99.md) – Löschian number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר מונית מוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%95%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%9B%D7%9C%D7%9C.md) – Generalized taxicab number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
+* [מספר מזיק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%96%D7%99%D7%A7.md) – Pernicious number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מחומש ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%9E%D7%A9%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered pentagonal number
 * [מספר מחוספס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%A1%D7%A4%D7%A1.md) – Rough number · בקורס: [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
 * [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
