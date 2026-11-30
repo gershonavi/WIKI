@@ -458,7 +458,7 @@ Additive number theory:
 - [ ] Artin–Hasse exponential
 - [x] Aurifeuillean factorization
 - [x] Barnes G-function
-- [ ] Bernoulli polynomials
+- [x] Bernoulli polynomials
 - [ ] Bernoulli polynomials of the second kind
 - [x] Binomial number
 - [ ] Bost–Connes system

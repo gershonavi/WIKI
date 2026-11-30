@@ -1,0 +1,110 @@
+ב[[מתמטיקה]], '''פולינומי ברנולי''' (באנגלית: '''Bernoulli polynomials'''), הנקראים על שם [[יעקב ברנולי]], משלבים את [[מספרי ברנולי]] ואת [[מקדם בינומי|המקדמים הבינומיים]]. הם משמשים להצגת השארית ב[[נוסחת אוילר-מקלורן]], לפיתוח פונקציות לטורים, ובחקר ערכי [[פונקציית זטא של הורוויץ]].{{הערה|name=em|1=<span dir="ltr">Bernoulli polynomials, Encyclopedia of Mathematics.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+פולינומי ברנולי <math>B_n(x)</math> מוגדרים על ידי ה[[פונקציה יוצרת|פונקציה היוצרת]]{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Bernoulli Polynomial, MathWorld.</span>|כיווון=שמאל}}
+:<math>\frac{te^{xt}}{e^t-1}=\sum_{n=0}^\infty B_n(x)\frac{t^n}{n!}\qquad(|t|\lt2\pi).</math>
+מספרי ברנולי הם הערכים בנקודה 0: <math>B_n=B_n(0)</math> (במוסכמה <math>B_1=-\tfrac12</math>). באופן מפורש,
+:<math>B_n(x)=\sum_{k=0}^n\binom nkB_kx^{n-k},</math>
+או בצורה ה"סימבולית" <math>B_n(x)=(B+x)^n</math>, שבה אחרי פתיחת הסוגריים מחליפים כל <math>B^k</math> במספר הברנולי <math>B_k</math>.
+
+הפולינומים הראשונים (בדקנו בחישוב):
+:<math>B_0(x)=1</math>
+:<math>B_1(x)=x-\tfrac12</math>
+:<math>B_2(x)=x^2-x+\tfrac16</math>
+:<math>B_3(x)=x^3-\tfrac32x^2+\tfrac12x</math>
+:<math>B_4(x)=x^4-2x^3+x^2-\tfrac1{30}</math>
+:<math>B_5(x)=x^5-\tfrac52x^4+\tfrac53x^3-\tfrac16x</math>
+:<math>B_6(x)=x^6-3x^5+\tfrac52x^4-\tfrac12x^2+\tfrac1{42}</math>
+
+== תכונות ==
+כל התכונות הבאות נובעות בקלות מהפונקציה היוצרת, ובדקנו את כולן בחישוב סימבולי:
+* '''נגזרת''': <math>B_n'(x)=nB_{n-1}(x)</math> (אפל, 1882). כלומר פולינומי ברנולי הם '''סדרת אפל'''.
+* '''הפרש''': <math>B_n(x+1)-B_n(x)=nx^{n-1}</math>. זה מתקבל מ-<math>\tfrac{te^{(x+1)t}}{e^t-1}-\tfrac{te^{xt}}{e^t-1}=te^{xt}</math>.
+* '''סכומי חזקות''': מהתכונה הקודמת, בסכימה טלסקופית,
+::<math>\sum_{k=0}^{m-1}k^{n-1}=\frac1n\big(B_n(m)-B_n(0)\big).</math>
+:זו נוסחת פאולהאבר. למשל, <math>0^4+1^4+\cdots+(m-1)^4=\tfrac15\big(B_5(m)-B_5(0)\big)</math>.
+* '''שיקוף''' (משפט המשלים): <math>B_n(1-x)=(-1)^nB_n(x)</math>.
+* '''חיבור ארגומנטים''': <math>B_n(x+y)=\sum_{s=0}^n\binom nsB_s(y)\,x^{n-s}</math>.
+* '''משפט הכפל''' (ראבה): <math>B_n(mx)=m^{n-1}\sum_{s=0}^{m-1}B_n\!\left(x+\frac sm\right)</math>.
+* '''אינטגרל''': <math>\int_0^1B_n(x)\,dx=0</math> לכל <math>n\ge1</math>.
+
+== טור פורייה ==
+עבור <math>n\ge2</math> ו-<math>0\le x\le1</math> (ועבור <math>n=1</math> ו-<math>0\lt x\lt1</math>), לפולינומי ברנולי יש [[טור פורייה]]{{הערה|name=em}}
+:<math>B_n(x)=-\frac{2\,n!}{(2\pi)^n}\sum_{s=1}^\infty\frac{\cos\left(2\pi sx-\frac{n\pi}2\right)}{s^n}.</math>
+הצבת <math>x=0</math> ו-<math>n=2k</math> נותנת את נוסחת אוילר לערכי [[פונקציית זטא של רימן]] במספרים זוגיים:
+:<math>\zeta(2k)=\frac{(-1)^{k+1}(2\pi)^{2k}B_{2k}}{2\,(2k)!}.</math>
+למשל, <math>k=1</math> נותן <math>\zeta(2)=\tfrac{\pi^2}6</math>. הוורוויץ נתן את הטור הזה גם בעזרת [[פולילוגריתם|פולילוגריתמים]].{{הערה|name=mw}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import sympy as sp
+import mpmath as mp
+
+x, y, t = sp.symbols('x y t')
+B = [sp.bernoulli(n, x) for n in range(10)]
+for n in range(7):
+    print("B_%d(x) =" % n, sp.expand(B[n]))
+
+b = lambda k: sp.Rational(-1, 2) if k == 1 else sp.bernoulli(k)   # convention B_1 = -1/2
+checks = {
+    "generating function": all(sp.expand(sp.series(t * sp.exp(x * t) / (sp.exp(t) - 1), t, 0, 8)
+                                          .removeO().coeff(t, n) * sp.factorial(n) - B[n]) == 0 for n in range(8)),
+    "explicit sum": all(sp.expand(B[n] - sum(sp.binomial(n, k) * b(k) * x ** (n - k) for k in range(n + 1))) == 0
+                        for n in range(10)),
+    "derivative": all(sp.expand(sp.diff(B[n], x) - n * B[n - 1]) == 0 for n in range(1, 10)),
+    "difference": all(sp.expand(B[n].subs(x, x + 1) - B[n] - n * x ** (n - 1)) == 0 for n in range(1, 10)),
+    "reflection": all(sp.expand(B[n].subs(x, 1 - x) - (-1) ** n * B[n]) == 0 for n in range(10)),
+    "addition": all(sp.expand(B[n].subs(x, x + y)
+                              - sum(sp.binomial(n, s) * B[s].subs(x, y) * x ** (n - s) for s in range(n + 1))) == 0
+                    for n in range(10)),
+    "multiplication (m=3)": all(sp.expand(B[n].subs(x, 3 * x)
+                                          - 3 ** (n - 1) * sum(B[n].subs(x, x + sp.Rational(s, 3)) for s in range(3))) == 0
+                                for n in range(10)),
+    "integral over [0,1]": all(sp.integrate(B[n], (x, 0, 1)) == 0 for n in range(1, 10)),
+    "sum of 4th powers": all(sum(k ** 4 for k in range(m)) == (B[5].subs(x, m) - B[5].subs(x, 0)) / 5
+                             for m in range(1, 40)),
+}
+for name, ok in checks.items():
+    print("%-22s %s" % (name, ok))
+
+mp.mp.dps = 20
+for n in (2, 3, 4):
+    x0 = mp.mpf("0.3")
+    fourier = -2 * mp.factorial(n) * mp.fsum(mp.cos(2 * mp.pi * s * x0 - n * mp.pi / 2) / (2 * mp.pi * s) ** n
+                                              for s in range(1, 200001))
+    print("Fourier series, n = %d, x = 0.3: error %s" % (n, mp.nstr(fourier - mp.bernpoly(n, x0), 3)))
+print("zeta(2k) formula:", all(sp.zeta(2 * k) == (-1) ** (k + 1) * (2 * sp.pi) ** (2 * k) * sp.bernoulli(2 * k)
+                                / (2 * sp.factorial(2 * k)) for k in range(1, 8)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+B_0(x) = 1
+B_1(x) = x - 1/2
+B_2(x) = x**2 - x + 1/6
+B_3(x) = x**3 - 3*x**2/2 + x/2
+B_4(x) = x**4 - 2*x**3 + x**2 - 1/30
+B_5(x) = x**5 - 5*x**4/2 + 5*x**3/3 - x/6
+B_6(x) = x**6 - 3*x**5 + 5*x**4/2 - x**2/2 + 1/42
+generating function    True
+explicit sum           True
+derivative             True
+difference             True
+reflection             True
+addition               True
+multiplication (m=3)   True
+integral over [0,1]    True
+sum of 4th powers      True
+Fourier series, n = 2, x = 0.3: error 1.27e-12
+Fourier series, n = 3, x = 0.3: error -2.2e-18
+Fourier series, n = 4, x = 0.3: error -3.97e-23
+zeta(2k) formula: True
+</pre></div>
+
+== ראו גם ==
+* [[מספרי ברנולי]]
+* [[נוסחת אוילר-מקלורן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות זטא]]
