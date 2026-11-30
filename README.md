@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1014)
+## ערכים (1015)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -530,6 +530,7 @@
 * [לא-טוטיינט](pages/%D7%9C%D7%90-%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Nontotient
 * [מורכבות של מספר שלם](pages/%D7%9E%D7%95%D7%A8%D7%9B%D7%91%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%9C%D7%9D.md) – Integer complexity
 * [מנת וילסון](pages/%D7%9E%D7%A0%D7%AA%20%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md) – Wilson quotient
+* [מספר אוזיריס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%96%D7%99%D7%A8%D7%99%D7%A1.md) – Digit-reassembly number
 * [מספר אולם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%9C%D7%9D.md) – Ulam number
 * [מספר אוקלידס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%9C%D7%99%D7%93%D7%A1.md) – Euclid number
 * [מספר אכילס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%9B%D7%99%D7%9C%D7%A1.md) – Achilles number

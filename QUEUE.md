@@ -1042,7 +1042,7 @@ Additive number theory:
 - [ ] Heronian triangle
 - [x] Aronson's sequence
 - [x] Delicate prime
-- [ ] Digit-reassembly number
+- [x] Digit-reassembly number
 - [x] Dihedral prime
 - [x] Emirp
 - [x] Extravagant number
