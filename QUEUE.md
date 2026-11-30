@@ -1134,7 +1134,7 @@ Additive number theory:
 - [x] Harmonic prime
 - [x] Higgs prime
 - [x] Proth prime
-- [ ] Quartan prime
+- [x] Quartan prime
 - [ ] Ramanujan prime
 - [ ] Solinas prime
 - [ ] Stern prime
