@@ -1,0 +1,97 @@
+ב[[מתמטיקה]], '''משפט בראואר''' (באנגלית: '''Brauer's theorem on forms'''), הקרוי על שם [[ריכרד בראואר]], הוא תוצאה על הייצוג של 0 על ידי תבניות ([[פולינום הומוגני|פולינומים הומוגניים]]) מעל שדות מסוימים במספר גדול מספיק של משתנים.{{הערה|<span dir="ltr">R. Brauer, A note on systems of homogeneous algebraic equations, Bull. Amer. Math. Soc. 51 (1945), 749–755; H. Davenport, Analytic Methods for Diophantine Equations and Diophantine Inequalities, 2nd ed., Cambridge University Press (2005).</span>|כיווון=שמאל}} (יש גם משפט של בראואר על קרקטרים מושרים.)
+
+== ניסוח ==
+יהי <math>K</math> שדה כך שלכל שלם <math>r>0</math> יש שלם <math>\psi(r)</math> כך שעבור <math>n\ge\psi(r)</math> לכל משוואה
+: <math>(*)\qquad a_1x_1^r+\cdots+a_nx_n^r=0,\qquad a_i\in K</math>
+יש פתרון לא טריוויאלי (כלומר לא כל ה-<math>x_i</math> אפס) ב-<math>K</math>. אז, בהינתן פולינומים הומוגניים <math>f_1,\ldots,f_k</math> ממעלות <math>r_1,\ldots,r_k</math> עם מקדמים ב-<math>K</math>, לכל קבוצת שלמים חיוביים <math>r_1,\ldots,r_k</math> ולכל שלם אי-שלילי <math>l</math> יש מספר <math>\omega(r_1,\ldots,r_k,l)</math> כך שעבור <math>n\ge\omega(r_1,\ldots,r_k,l)</math> יש תת-מרחב ליניארי <math>M</math> ממימד <math>l</math> של <math>K^n</math> שעליו
+: <math>f_1(x_1,\ldots,x_n)=\cdots=f_k(x_1,\ldots,x_n)=0\quad\text{לכל }(x_1,\ldots,x_n)\in M.</math>{{הערה|name=lin|1=<span dir="ltr">The English article says "an l-dimensional affine subspace M". Brauer's theorem gives a linear subspace (one through the origin) of dimension l; with an arbitrary affine subspace the statement would not contain the existence of a nontrivial zero, which is what the case l = 1 is used for (an affine subspace of dimension 0 is a single point, which can be the origin).</span>|כיווון=שמאל}}
+
+== יישום לשדה המספרים ה-p-אדיים ==
+אם <math>K</math> שדה ה[[מספר p-אדי|מספרים ה-p-אדיים]], התנאי <math>(*)</math> מתקיים, כי <math>\mathbb Q_p^*/(\mathbb Q_p^*)^b</math> סופית לכל טבעי <math>b</math>. עבור <math>k=1</math> מתקבלת המסקנה: משוואה הומוגנית <math>f(x_1,\ldots,x_n)=0</math> ממעלה <math>r</math> מעל המספרים ה-p-אדיים יש לה פתרון לא טריוויאלי אם <math>n</math> גדול מספיק.
+
+החסם הזה חייב להיות גדול מ-<math>r^2</math>: יש תבניות ממעלה <math>r</math> ב-<math>r^2</math> משתנים בלי אפס לא טריוויאלי מעל <math>\mathbb Q_p</math> (למשל, עבור <math>r=2</math>, <math>x^2-ay^2-pz^2+apw^2</math> כאשר <math>a</math> אינו שארית ריבועית מודולו <math>p</math>).{{הערה|name=r2|1=<span dir="ltr">The English article says "if n is sufficiently large according to the above corollary, then n is greater than r²". What is meant is that the number of variables needed in the corollary must exceed r², because there are forms of degree r in r² variables without a nontrivial p-adic zero (for r = 2, the anisotropic quaternary form; in general, from the norm form of the unramified extension of degree r).</span>|כיווון=שמאל}} [[אמיל ארטין]] שיער שכל פולינום הומוגני ממעלה <math>r</math> מעל <math>\mathbb Q_p</math> ביותר מ-<math>r^2</math> משתנים מייצג 0. עבור <math>r=1</math> זה ברור, ועבור <math>r=2</math> ההשערה נכונה (ראו ז'אן-פייר סר, A Course in Arithmetic, פרק IV, משפט 6, ו[[תבנית ריבועית]]). ב-1950 הוכיח דמיאנוב את ההשערה עבור <math>r=3</math> ו-<math>p\ne3</math>, וב-1952 הוכיח ד. ג'. לואיס באופן בלתי תלוי את המקרה <math>r=3</math> לכל ראשוני <math>p</math>. אבל ב-1966 בנה גי טרז'ניאן פולינום הומוגני ממעלה 4 מעל <math>\mathbb Q_2</math> ב-18 משתנים שאין לו אפס לא טריוויאלי. מצד שני, משפט אקס–קוכן מראה שלכל מעלה קבועה השערת ארטין נכונה לכל <math>\mathbb Q_p</math> פרט למספר סופי.{{הערה|<span dir="ltr">Collected Papers of Emil Artin, Addison–Wesley (1965), p. x; V. B. Demyanov, On cubic forms over discrete normed fields, Doklady Akad. Nauk SSSR 74 (1950), 889–891; D. J. Lewis, Cubic homogeneous polynomials over p-adic number fields, Annals of Math. 56 (1952), 473–478; G. Terjanian, Un contre-exemple à une conjecture d'Artin, C. R. Acad. Sci. Paris 262 (1966), A612.</span>|כיווון=שמאל}}
+
+== דוגמאות מספריות ==
+* הקוד מחשב את האינדקס <math>[\mathbb Z_p^*:(\mathbb Z_p^*)^b]=\gcd(b,p-1)\,p^{v_p(b)}</math> (כפול 2 עבור <math>p=2</math> ו-<math>b</math> זוגי), ולכן <math>[\mathbb Q_p^*:(\mathbb Q_p^*)^b]</math> סופי.
+* לתבנית <math>x^2-ay^2-pz^2+apw^2</math> (עבור <math>p=3,5,7</math>) אין אפס פרימיטיבי אפילו מודולו <math>p^2</math>, ואילו הוספת ריבוע חמישי נותנת אפס.
+* '''הדוגמה של טרז'ניאן.''' עבור <math>f(x_1,x_2,x_3)=\sum x_i^4-\sum_{i<j}x_i^2x_j^2-x_1x_2x_3(x_1+x_2+x_3)</math> מתקיים <math>f(x)\equiv1\pmod4</math> כשלא כל ה-<math>x_i</math> זוגיים, ו-<math>f(2x)=16f(x)</math>. לכן לתבנית <math>F=f(x)+f(y)+f(z)+4\bigl(f(u)+f(v)+f(w)\bigr)</math> ב-18 משתנים, <math>F</math> שקול מודולו 4 למספר השלשות מבין <math>x,y,z</math> שאינן זוגיות לגמרי; באפס פרימיטיבי הן חייבות להיות זוגיות, ואז מהמשוואה גם <math>u,v,w</math> זוגיים, בסתירה. הקוד בודק את שתי התכונות של <math>f</math> ואת השקילות מודולו 4 על וקטורים אקראיים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Forms over Q_p: finiteness of Q_p^* / (Q_p^*)^b, Artin's bound r^2, and Terjanian's counterexample.
+import itertools
+from math import gcd
+
+def vp(n, p):
+    v = 0
+    while n % p == 0: n //= p; v += 1
+    return v
+# 1. [Q_p^* : (Q_p^*)^b] = b * [Z_p^* : (Z_p^*)^b]; the latter is the index of b-th powers in (Z/p^k)^* for large k
+def unit_index(p, b, k):
+    M = p ** k; units = [x for x in range(1, M) if x % p]
+    return len(units) // len({pow(x, b, M) for x in units})
+for p, b in ((3, 2), (5, 2), (7, 3), (3, 3), (2, 2), (5, 4)):
+    k = 4 if p > 2 else 7
+    ui = unit_index(p, b, k)
+    formula = gcd(b, p - 1) * p ** vp(b, p) * (2 if p == 2 and b % 2 == 0 else 1)
+    print("p = %d, b = %d: [Z_p^* : (Z_p^*)^b] = %d (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: %d), so [Q_p^* : (Q_p^*)^b] = %d"
+          % (p, b, ui, formula, b * ui))
+
+# 2. degree 2: there are anisotropic forms in r^2 = 4 variables, e.g. x^2 - a y^2 - p z^2 + a p w^2 with a a non-residue
+def primitive_zero_mod(form, n, p, k):
+    """a primitive vector (not all divisible by p) with form = 0 mod p^k, by search mod p^k"""
+    M = p ** k
+    for v in itertools.product(range(M), repeat=n):
+        if any(x % p for x in v) and form(v) % M == 0: return v
+    return None
+for p in (3, 5, 7):
+    a = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
+    Q4 = lambda v: v[0] ** 2 - a * v[1] ** 2 - p * v[2] ** 2 + a * p * v[3] ** 2
+    Q5 = lambda v: Q4(v) + v[4] ** 2 * (1 if p != 5 else 2)
+    print("p = %d: x^2 - %d y^2 - %d z^2 + %d w^2 has a primitive zero mod p^2: %s; adding one more square: %s"
+          % (p, a, p, a * p, primitive_zero_mod(Q4, 4, p, 2), primitive_zero_mod(Q5, 5, p, 2)))
+
+# 3. Terjanian (1966): f(x) = sum x_i^4 - sum_{i<j} x_i^2 x_j^2 - x1 x2 x3 (x1 + x2 + x3);
+#    F = f(x) + f(y) + f(z) + 4 (f(u) + f(v) + f(w)) in 18 > 16 = 4^2 variables has no nontrivial 2-adic zero.
+f = lambda a, b, c: a ** 4 + b ** 4 + c ** 4 - (a * a * b * b + b * b * c * c + c * c * a * a) - a * b * c * (a + b + c)
+odd_vals = {f(*x) % 4 for x in itertools.product(range(4), repeat=3) if any(t % 2 for t in x)}
+print("f(x) mod 4 for x not all even (x mod 4 determines f mod 4):", odd_vals, "; f(2x) = 16 f(x):",
+      all(f(2 * a, 2 * b, 2 * c) == 16 * f(a, b, c) for a, b, c in itertools.product(range(-3, 4), repeat=3)))
+print("hence F = (number of non-even triples among x, y, z) mod 4 when u, v, w are arbitrary; a primitive zero forces x, y, z even,")
+print("then 16(...) + 4(f(u) + f(v) + f(w)) = 0 forces u, v, w even: no primitive zero. Search mod 2^3 over 18 variables is not needed.")
+# sanity check of the argument on random vectors: F(v) mod 4 equals the number of non-even triples among x, y, z
+import random
+random.seed(1)
+ok = True
+for _ in range(20000):
+    v = [random.randrange(-50, 50) for _ in range(18)]
+    T = [v[i:i + 3] for i in range(0, 18, 3)]
+    F = sum(f(*t) for t in T[:3]) + 4 * sum(f(*t) for t in T[3:])
+    ok &= F % 4 == sum(1 for t in T[:3] if any(x % 2 for x in t)) % 4
+print("F(v) = #{non-even triples among x, y, z} (mod 4) on 20000 random vectors:", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 3, b = 2: [Z_p^* : (Z_p^*)^b] = 2 (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: 2), so [Q_p^* : (Q_p^*)^b] = 4
+p = 5, b = 2: [Z_p^* : (Z_p^*)^b] = 2 (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: 2), so [Q_p^* : (Q_p^*)^b] = 4
+p = 7, b = 3: [Z_p^* : (Z_p^*)^b] = 3 (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: 3), so [Q_p^* : (Q_p^*)^b] = 9
+p = 3, b = 3: [Z_p^* : (Z_p^*)^b] = 3 (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: 3), so [Q_p^* : (Q_p^*)^b] = 9
+p = 2, b = 2: [Z_p^* : (Z_p^*)^b] = 4 (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: 4), so [Q_p^* : (Q_p^*)^b] = 8
+p = 5, b = 4: [Z_p^* : (Z_p^*)^b] = 4 (formula gcd(b, p-1) p^{v_p(b)}, doubled for p = 2 and even b: 4), so [Q_p^* : (Q_p^*)^b] = 16
+p = 3: x^2 - 2 y^2 - 3 z^2 + 6 w^2 has a primitive zero mod p^2: None; adding one more square: (1, 1, 0, 0, 1)
+p = 5: x^2 - 2 y^2 - 5 z^2 + 10 w^2 has a primitive zero mod p^2: None; adding one more square: (0, 1, 0, 0, 1)
+p = 7: x^2 - 3 y^2 - 7 z^2 + 21 w^2 has a primitive zero mod p^2: None; adding one more square: (1, 1, 0, 0, 10)
+f(x) mod 4 for x not all even (x mod 4 determines f mod 4): {1} ; f(2x) = 16 f(x): True
+hence F = (number of non-even triples among x, y, z) mod 4 when u, v, w are arbitrary; a primitive zero forces x, y, z even,
+then 16(...) + 4(f(u) + f(v) + f(w)) = 0 forces u, v, w even: no primitive zero. Search mod 2^3 over 18 variables is not needed.
+F(v) = #{non-even triples among x, y, z} (mod 4) on 20000 random vectors: True
+</pre></div>
+
+== ראו גם ==
+* [[מספר p-אדי]]
+* [[תבנית ריבועית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]

@@ -567,7 +567,7 @@ Additive number theory:
 - [ ] Artin–Verdier duality
 - [ ] Ax–Kochen theorem
 - [x] Behrend's theorem
-- [ ] Brauer's theorem on forms
+- [x] Brauer's theorem on forms
 - [x] Carmichael's theorem
 - [ ] Converse theorem
 - [x] Davenport–Erdős theorem
