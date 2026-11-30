@@ -1,0 +1,56 @@
+ב[[מתמטיקה]], '''שורש יחידה ראשי''' מסדר <math>n</math> (באנגלית: '''principal root of unity'''; <math>n</math> מספר שלם חיובי) של [[חוג (מבנה אלגברי)|חוג]] הוא איבר <math>\alpha</math> המקיים את המשוואות
+:<math>\alpha^n=1,\qquad\sum_{j=0}^{n-1}\alpha^{jk}=0\quad\text{for }1\le k<n.</math>
+ב[[תחום שלמות]], כל [[שורש יחידה]] פרימיטיבי מסדר <math>n</math> הוא גם שורש יחידה ראשי מסדר <math>n</math>. בכל חוג, אם <math>n</math> הוא חזקה של 2, כל שורש מסדר <math>n/2</math> של <math>-1</math> הוא שורש יחידה ראשי מסדר <math>n</math>. (הוכחה: אם <math>k=2^st</math> עם <math>t</math> אי-זוגי ו-<math>2^s<n</math>, אז <math>\alpha^{k\cdot n/2^{s+1}}=(\alpha^{n/2})^t=-1</math>, ולכן איברי הסכום מתבטלים בזוגות.)
+
+דוגמה לאיבר שאינו ראשי היא 3 ב[[חשבון מודולרי|חוג השלמים מודולו 26]]: <math>3^3\equiv1\pmod{26}</math>, ולכן 3 הוא שורש יחידה שלישי (ואף פרימיטיבי), אבל <math>1+3+3^2\equiv13\pmod{26}</math>, ולכן הוא אינו שורש יחידה שלישי ראשי.
+
+החשיבות של היות שורש יחידה '''ראשי''' היא שזה תנאי הכרחי לכך שהתורה של [[התמרת פורייה הבדידה]] (מעל חוג כללי) תעבוד כראוי.{{הערה|name=bp|1=<span dir="ltr">D. Bini, V. Pan, Polynomial and Matrix Computations, vol. 1, Birkhäuser (1994), p. 11.</span>|כיווון=שמאל}} למשל, בחוג השלמים מודולו 26 עם <math>\alpha=3</math> ו-<math>n=3</math>, ההתמרה ההפוכה מחזירה את הווקטור <math>(1,0,0)</math> כ-<math>(1,13,13)</math>, בעוד שמודולו 17, עם השורש הראשי <math>\alpha=4</math> מסדר 4, ההתמרה ההפוכה מחזירה את הווקטור המקורי. (הקוד בודק גם את שתי הטענות הכלליות בחוגים <math>\mathbb Z/N\mathbb Z</math> קטנים.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+
+def principal(a, n, N):
+    """is a a principal n-th root of unity in Z/NZ?"""
+    if pow(a, n, N) != 1 % N: return False
+    return all(sum(pow(a, j * k, N) for j in range(n)) % N == 0 for k in range(1, n))
+
+print("in Z/26: 3^3 =", pow(3, 3, 26), "; 1 + 3 + 3^2 =", (1 + 3 + 9) % 26, "; principal:", principal(3, 3, 26))
+# in a field (an integral domain) every primitive n-th root of unity is principal
+def primitive(a, n, N): return pow(a, n, N) == 1 and all(pow(a, d, N) != 1 for d in range(1, n))
+ok = all(principal(a, n, p) for p in (5, 7, 11, 13, 17, 29, 31) for n in range(1, p) if (p - 1) % n == 0 for a in range(1, p) if primitive(a, n, p))
+print("primitive => principal in Z/p for small primes p:", ok)
+# n a power of 2: every a with a^(n/2) = -1 is principal, in every ring Z/N
+ok = all(principal(a, n, N) for N in range(2, 200) for n in (2, 4, 8, 16) for a in range(N) if pow(a, n // 2, N) == N - 1)
+print("n = 2, 4, 8, 16: a^(n/2) = -1 implies principal, for all Z/N with N < 200:", ok)
+# a primitive root that is not principal in a ring with zero divisors
+bad = [(a, n, N) for N in range(2, 60) for n in range(2, 8) for a in range(N) if primitive(a, n, N) and not principal(a, n, N)]
+print("primitive but not principal (first few):", bad[:6])
+
+# the discrete Fourier transform and its inverse need a principal root
+def dft(x, a, N): n = len(x); return [sum(x[j] * pow(a, j * k, N) for j in range(n)) % N for k in range(n)]
+def idft(X, a, N):
+    n = len(X); ninv = pow(n, -1, N); ainv = pow(a, -1, N)
+    return [ninv * sum(X[k] * pow(ainv, j * k, N) for k in range(n)) % N for j in range(n)]
+x = [5, 1, 7, 2]
+print("Z/17, n = 4, a = 4 (principal %s): inverse recovers x: %s" % (principal(4, 4, 17), idft(dft(x, 4, 17), 4, 17) == x))
+x = [1, 0, 0]
+print("Z/26, n = 3, a = 3 (principal %s): x = %s comes back as %s" % (principal(3, 3, 26), x, idft(dft(x, 3, 26), 3, 26)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+in Z/26: 3^3 = 1 ; 1 + 3 + 3^2 = 13 ; principal: False
+primitive => principal in Z/p for small primes p: True
+n = 2, 4, 8, 16: a^(n/2) = -1 implies principal, for all Z/N with N < 200: True
+primitive but not principal (first few): [(3, 2, 8), (5, 2, 8), (4, 3, 9), (7, 3, 9), (2, 6, 9), (5, 6, 9)]
+Z/17, n = 4, a = 4 (principal True): inverse recovers x: True
+Z/26, n = 3, a = 3 (principal False): x = [1, 0, 0] comes back as [1, 13, 13]
+</pre></div>
+
+== ראו גם ==
+* [[שורש יחידה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]

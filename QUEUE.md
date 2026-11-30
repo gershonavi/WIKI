@@ -967,7 +967,7 @@ Additive number theory:
 - [ ] Krasner's lemma
 - [x] Lifting-the-exponent lemma
 - [ ] Pisot–Vijayaraghavan number
-- [ ] Principal root of unity
+- [x] Principal root of unity
 - [ ] Salem number
 - [ ] Artin transfer (group theory)
 - [ ] Geometric class field theory
