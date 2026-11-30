@@ -1,0 +1,154 @@
+ב[[מתמטיקה]], '''סדרת קיפול הנייר הרגולרית''' (באנגלית: '''regular paperfolding sequence'''), הידועה גם כ'''סדרת עקומת הדרקון''', היא סדרה אינסופית של אפסים ואחדות. היא מתקבלת מהסדרה החלקית החוזרת
+:1, ?, 0, ?, 1, ?, 0, ?, 1, ?, 0, ?, …
+על ידי מילוי סימני השאלה בעותק נוסף של הסדרה כולה. האיברים הראשונים של הסדרה המתקבלת הם
+:1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1, … (סדרה A014577 ב-OEIS).
+
+אם מקפלים רצועת נייר שוב ושוב לחצי באותו כיוון, <math>i</math> פעמים, מתקבלים <math>2^i-1</math> קפלים, שכיווניהם (שמאלה או ימינה) נתונים על ידי תבנית האפסים והאחדות ב-<math>2^i-1</math> האיברים הראשונים של סדרת קיפול הנייר הרגולרית. פתיחת כל קפל לפינה ישרה (או, באופן שקול, ביצוע סדרת פניות שמאלה וימינה על פני סריג ריבועי לפי סדרת קיפול הנייר) יוצרת סדרה של קווים שבורים המתכנסת ל[[פרקטל]] עקומת הדרקון. לאחר קיפול אחד, שניים, שלושה וארבעה, הקפלים הם:
+:1
+:1 1 0
+:1 1 0 1 1 0 0
+:1 1 0 1 1 0 0 1 1 1 0 0 1 0 0
+
+== תכונות ==
+אפשר למצוא את ערכו של כל איבר <math>t_n</math> בסדרה, החל מ-<math>n=1</math>, באופן רקורסיבי: מחלקים את <math>n</math> ב-2 כמה שיותר פעמים, ומקבלים פירוק מהצורה <math>n=m\cdot2^k</math>, כאשר <math>m</math> אי-זוגי. אז
+:<math>t_n=\begin{cases}1&m\equiv1\pmod4\\0&m\equiv3\pmod4.\end{cases}</math>
+למשל, <math>t_{12}=t_3=0</math>: חלוקת 12 ב-2 פעמיים משאירה את המספר האי-זוגי 3. דוגמה נוספת: <math>t_{13}=1</math>, כי 13 שקול ל-1 מודולו 4.
+
+מילת קיפול הנייר 1101100111001001…, המתקבלת משרשור איברי הסדרה, היא נקודת שבת של המורפיזם (כללי ההחלפה)
+:<math>11\to1101,\quad01\to1001,\quad10\to1100,\quad00\to1000,</math>
+כך:
+:11 → 1101 → 11011001 → 1101100111001001 → 11011001110010011101100011001001 …
+מכללי המורפיזם רואים שמילת קיפול הנייר מכילה לכל היותר שלושה אפסים רצופים ולכל היותר שלוש אחדות רצופות.
+
+סדרת קיפול הנייר מקיימת גם את יחס הסימטריה
+:<math>t_n=\begin{cases}1&n=2^k\\1-t_{2^k-n}&2^{k-1}<n<2^k,\end{cases}</math>
+המראה שאפשר לבנות את מילת קיפול הנייר גם כגבול של תהליך איטרטיבי אחר:
+:'''1'''
+:1 '''1''' 0
+:110 '''1''' 100
+:1101100 '''1''' 1100100
+:110110011100100 '''1''' 110110001100100
+בכל צעד מוסיפים 1 בסוף המחרוזת מהצעד הקודם, ואז כותבים את המחרוזת בסדר הפוך, תוך החלפת 0 ב-1 ולהפך.
+
+== פונקציה יוצרת ==
+ה[[פונקציה יוצרת|פונקציה היוצרת]] של סדרת קיפול הנייר היא
+:<math>G(t_n;x)=\sum_{n=1}^\infty t_nx^n.</math>
+מבניית הסדרה רואים ש-<math>G</math> מקיימת את היחס הפונקציונלי
+:<math>G(t_n;x)=G(t_n;x^2)+\sum_{n=0}^\infty x^{4n+1}=G(t_n;x^2)+\frac x{1-x^4}.</math>
+
+== קבוע קיפול הנייר ==
+הצבת <math>x=0.5</math> בפונקציה היוצרת נותנת מספר ממשי בין 0 ל-1 שהפיתוח הבינארי שלו הוא מילת קיפול הנייר:
+:<math>G(t_n;\tfrac12)=\sum_{n=1}^\infty\frac{t_n}{2^n}.</math>
+מספר זה נקרא '''קבוע קיפול הנייר''', וערכו
+:<math>\sum_{k=0}^\infty\frac{8^{2^k}}{2^{2^{k+2}}-1}=0.85073618820186\ldots</math> (סדרה A143347 ב-OEIS).
+
+== סדרת קיפול נייר כללית ==
+סדרת קיפול הנייר הרגולרית מתאימה לקיפול רצועת הנייר תמיד באותו כיוון. אם מתירים לכיוון הקיפול להשתנות בכל צעד, מתקבלת מחלקה כללית יותר של סדרות. בהינתן סדרה בינארית <math>(f_i)</math>, אפשר להגדיר סדרת קיפול נייר כללית עם הוראות הקיפול <math>(f_i)</math>.
+
+עבור מילה בינארית <math>w</math>, נסמן ב-<math>w^\ddagger</math> את ההיפוך של המשלים של <math>w</math>. נגדיר אופרטור <math>F_a:w\mapsto w\,a\,w^\ddagger</math>, ונגדיר סדרת מילים התלויה ב-<math>(f_i)</math> על ידי <math>w_0=\varepsilon</math> ו-
+:<math>w_n=F_{f_n}\left(F_{f_{n-1}}\left(\cdots F_{f_1}(\varepsilon)\cdots\right)\right)=F_{f_n}(w_{n-1}).</math>{{הערה|name=order|1=בערך האנגלי סדר ההרכבה הפוך: <span dir="ltr"><math>w_n=F_{f_1}(F_{f_2}(\cdots F_{f_n}(\varepsilon)\cdots))</math></span>. בסדר זה <span dir="ltr"><math>w_{n-1}</math></span> אינו רישא של <span dir="ltr"><math>w_n</math></span> (למשל, עבור <span dir="ltr"><math>f=1,0,0,0</math></span> מתקבלות המילים 1, 011, 0011011, …), ולכן אין גבול, והנוסחה שבהמשך אינה מתקיימת. הקוד בדוגמה בודק את שני הסדרים.}}
+הגבול <math>w</math> של הסדרה <math>w_n</math> הוא סדרת קיפול נייר. סדרת קיפול הנייר הרגולרית מתאימה להוראות הקיפול <math>f_i=1</math> לכל <math>i</math>.
+
+אם <math>n=m\cdot2^k</math> עם <math>m</math> אי-זוגי, אז
+:<math>t_n=\begin{cases}f_{k+1}&m\equiv1\pmod4\\1-f_{k+1}&m\equiv3\pmod4,\end{cases}</math>
+ואפשר להשתמש בכך כהגדרה של סדרת קיפול נייר.{{הערה|name=epsw|1=<span dir="ltr">G. Everest, A. van der Poorten, I. Shparlinski, T. Ward, Recurrence Sequences, AMS (2003), p. 235.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from mpmath import mp, mpf, nsum
+import random
+
+def t(n):                         # n = m 2^k, m odd: 1 if m = 1 (mod 4), 0 if m = 3 (mod 4)
+    while n % 2 == 0: n //= 2
+    return 1 if n % 4 == 1 else 0
+T = [None] + [t(n) for n in range(1, 1 << 14)]
+print("first terms:", T[1:17], "; t(12) =", T[12], "; t(13) =", T[13])
+
+# filling the gaps of 1 ? 0 ? 1 ? 0 ? ... with the sequence itself
+def gen(N):
+    out = [None] * N
+    holes = list(range(N))
+    while holes:
+        for j, i in enumerate(holes[0::2]): out[i] = 1 if j % 2 == 0 else 0
+        holes = holes[1::2]
+    return out
+print("gap-filling construction agrees:", gen(1 << 14)[:-1] == T[1:])
+
+# folding a strip i times: the first 2^i - 1 terms; the morphism; at most three equal symbols in a row
+rules = {"11": "1101", "01": "1001", "10": "1100", "00": "1000"}
+w = "11"
+for _ in range(11): w = "".join(rules[w[i:i+2]] for i in range(0, len(w), 2))
+word = "".join(map(str, T[1:]))
+print("morphism fixed point agrees:", word.startswith(w[:len(word)]) or w.startswith(word))
+print("longest run of 0s and of 1s:", max(map(len, word.split("1"))), max(map(len, word.split("0"))))
+print("symmetry t(2^k) = 1, t(n) = 1 - t(2^k - n):", all(T[1 << k] == 1 for k in range(14)) and
+      all(T[n] == 1 - T[(1 << k) - n] for k in range(1, 14) for n in range((1 << (k - 1)) + 1, 1 << k)))
+u = "1"
+for _ in range(4): u = u + "1" + "".join("1" if c == "0" else "0" for c in reversed(u)); print(" ", u)
+
+# generating function: G(x) = G(x^2) + x/(1 - x^4), as power series
+N = 4000
+G = [0] + T[1:N]
+G2 = [0] * N
+for n in range(1, N // 2): G2[2 * n] = G[n]
+rhs = [G2[n] + (1 if n % 4 == 1 else 0) for n in range(N)]
+print("G(x) = G(x^2) + x/(1-x^4) up to x^%d:" % (N - 1), G == rhs)
+mp.dps = 30
+c1 = sum(mpf(T[n]) / mpf(2)**n for n in range(1, 120))
+c2 = nsum(lambda k: mpf(8)**(2**int(k)) / (mpf(2)**(2**(int(k) + 2)) - 1), [0, 8])
+print("paperfolding constant:", c1, c2)
+
+# general paperfolding sequences
+def F(a, w): return w + str(a) + "".join("1" if c == "0" else "0" for c in reversed(w))
+def general(f, n, english_order=False):
+    w = ""
+    order = reversed(f[:n]) if english_order else f[:n]   # English text: F_f1(F_f2(...F_fn(empty))), i.e. f_n innermost
+    for a in order: w = F(a, w)
+    return w
+def by_rule(f, n):
+    k = 0
+    while n % 2 == 0: n //= 2; k += 1
+    return f[k] if n % 4 == 1 else 1 - f[k]      # f[k] is f_(k+1) in 1-based indexing
+random.seed(3)
+ok = True
+for _ in range(20):
+    f = [random.randint(0, 1) for _ in range(12)]
+    w = general(f, 12)
+    ok &= all(int(w[n - 1]) == by_rule(f, n) for n in range(1, len(w) + 1))
+print("w_n = F_fn(F_f(n-1)(... F_f1(empty)...)) satisfies t_n = f_(k+1) or 1 - f_(k+1), n = m 2^k:", ok)
+bad = 0
+for _ in range(20):
+    f = [random.randint(0, 1) for _ in range(12)]
+    w = general(f, 12, english_order=True)
+    bad += not all(int(w[n - 1]) == by_rule(f, n) for n in range(1, len(w) + 1))
+f = [1, 0, 0, 0]
+print("with the nesting F_f1(F_f2(...F_fn(empty))) the rule fails in %d of 20 random cases; e.g. f = 1,0,0,0: w_1..w_4 =" % bad,
+      [general(f, n, True) for n in range(1, 5)], "(prefixes are not stable)")
+print("regular sequence = all f_i = 1:", general([1] * 12, 12) == word[:4095])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first terms: [1, 1, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 1] ; t(12) = 0 ; t(13) = 1
+gap-filling construction agrees: True
+morphism fixed point agrees: True
+longest run of 0s and of 1s: 3 3
+symmetry t(2^k) = 1, t(n) = 1 - t(2^k - n): True
+  110
+  1101100
+  110110011100100
+  1101100111001001110110001100100
+G(x) = G(x^2) + x/(1-x^4) up to x^3999: True
+paperfolding constant: 0.850736188201867260367797760532 0.850736188201867260367797760532
+w_n = F_fn(F_f(n-1)(... F_f1(empty)...)) satisfies t_n = f_(k+1) or 1 - f_(k+1), n = m 2^k: True
+with the nesting F_f1(F_f2(...F_fn(empty))) the rule fails in 20 of 20 random cases; e.g. f = 1,0,0,0: w_1..w_4 = ['1', '011', '0011011', '001001110011011'] (prefixes are not stable)
+regular sequence = all f_i = 1: True
+</pre></div>
+
+== ראו גם ==
+* [[סדרת באום–סוויט]]
+* [[סדרה אוטומטית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

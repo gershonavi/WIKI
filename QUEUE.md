@@ -1065,7 +1065,7 @@ Additive number theory:
 - [ ] Ehrenfeucht–Mycielski sequence
 - [ ] Fibonacci word
 - [ ] Maximum-length sequence
-- [ ] Regular paperfolding sequence
+- [x] Regular paperfolding sequence
 - [ ] Rudin–Shapiro sequence
 - [ ] Sign sequence
 - [ ] Thue–Morse sequence
