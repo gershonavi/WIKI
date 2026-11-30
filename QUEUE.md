@@ -1089,7 +1089,7 @@ Additive number theory:
 - [ ] Centered nonagonal number
 - [ ] Centered octagonal number
 - [ ] Centered octahedral number
-- [ ] Centered pentagonal number
+- [x] Centered pentagonal number
 - [x] Centered polygonal number
 - [ ] Centered polyhedral number
 - [x] Centered square number
