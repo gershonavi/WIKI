@@ -882,7 +882,7 @@ Additive number theory:
 - [ ] Brauer–Wall group
 - [ ] Ε-quadratic form
 - [x] Eutactic lattice
-- [ ] Gerbaldi's theorem
+- [x] Gerbaldi's theorem
 - [x] Linked field
 - [x] Perfect lattice
 - [x] Tensor product of quadratic forms
