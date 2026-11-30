@@ -617,7 +617,7 @@ Additive number theory:
 - [x] Abhyankar's lemma
 - [x] Additive polynomial
 - [x] Arithmetic and geometric Frobenius
-- [ ] Arithmetic topology
+- [x] Arithmetic topology
 - [x] Carlitz exponential
 - [x] Class formation
 - [x] Compatible system of ℓ-adic representations
