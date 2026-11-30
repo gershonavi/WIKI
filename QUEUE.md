@@ -489,7 +489,7 @@ Additive number theory:
 - [x] Euler function
 - [x] Proofs of Fermat's little theorem
 - [x] Fifth power (algebra)
-- [ ] Fontaine–Mazur conjecture
+- [x] Fontaine–Mazur conjecture
 - [x] Formulas for generating Pythagorean triples
 - [x] Fourth power
 - [ ] Frobenioid

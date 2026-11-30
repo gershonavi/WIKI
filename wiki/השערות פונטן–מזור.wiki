@@ -1,0 +1,79 @@
+ב[[מתמטיקה]], '''השערות פונטן–מזור''' (באנגלית: '''Fontaine–Mazur conjectures''') הן השערות שהציגו ז'אן-מרק פונטן ו[[בארי מזור]] ב-1995,{{הערה|name=fm|1=<span dir="ltr">J.-M. Fontaine, B. Mazur, Geometric Galois representations, in: J. Coates, S.-T. Yau (eds.), Elliptic curves, modular forms, & Fermat's last theorem (Hong Kong, 1993), Series in Number Theory 1, International Press, Cambridge, MA (1995), 41–78.</span>|כיווון=שמאל}} העוסקות בשאלה מתי [[הצגת גלואה|הצגות p-אדיות]] של חבורות גלואה של [[שדה מספרים|שדות מספרים]] נבנות מהצגות על חבורות קוהומולוגיה אטאלית של יריעות.{{הערה|<span dir="ltr">H. Koch, Galois theory of p-extensions, Springer (2013), "Fontaine–Mazur conjecture", p. 180; F. Calegari, Even Galois representations and the Fontaine–Mazur conjecture, Inventiones Mathematicae 185 (2011), no. 1, 1–16.</span>|כיווון=שמאל}} מקרים מסוימים של ההשערה בממד 2 הוכחו על ידי לואיס דיולפאיט.{{הערה|<span dir="ltr">L. V. Dieulefait, Existence of families of Galois representations and new cases of the Fontaine–Mazur conjecture, Journal für die reine und angewandte Mathematik 577 (2004).</span>|כיווון=שמאל}}
+
+== ההשערה הראשונה ==
+ההשערה הראשונה של פונטן ומזור מניחה ש-<math>\rho:\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\to\mathrm{GL}_2(\overline{\mathbb Q}_p)</math> הצגה אי-פריקה, שאינה מסועפת פרט למספר סופי של ראשוניים, ושאינה [[פיתול טייט]] של הצגה זוגית שעוברת דרך מנה סופית של <math>\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)</math>.{{הערה|בערך באנגלית ההצגה נכתבת עם ערכים ב-<math>\mathrm{GL}_n</math>. אולם ההשערה שם, שההצגה מתאימה ל[[תבנית שפיץ|תבנית חודית]] חדשה, היא השערה 3c במאמר של פונטן ומזור, והיא עוסקת בהצגות דו-ממדיות. להצגה מממד <math>n\ne2</math> אין "תבנית חדשה" קלאסית שתתאים לה; ההכללה לממד כללי היא השערת הגאומטריות, המובאת בהמשך (שם, השערה 1).}} לפי ההשערה, במקרה זה <math>\rho</math> מתאימה לתבנית חודית חדשה אם ורק אם <math>\rho</math> חצי-יציבה פוטנציאלית ב-<math>p</math>. "מתאימה" פירושו שלכל ראשוני <math>\ell</math> שבו <math>\rho</math> אינה מסועפת, העקבה של <math>\rho(\mathrm{Frob}_\ell)</math> שווה למקדם פורייה <math>a_\ell</math> של התבנית.
+
+== השערת הגאומטריות ==
+באופן כללי יותר, פונטן ומזור קוראים להצגה אי-פריקה <math>\rho:\operatorname{Gal}(\overline K/K)\to\mathrm{GL}_n(\overline{\mathbb Q}_p)</math> '''גאומטרית''' אם היא מסועפת רק במספר סופי של ראשוניים, והיא חצי-יציבה פוטנציאלית בכל הראשוניים מעל <math>p</math>. ההשערה היא שהצגה כזו היא תת-מנה של פיתול טייט של הצגת גלואה על קוהומולוגיה אטאלית <math>H^i_{\text{ét}}(X_{\overline K},\overline{\mathbb Q}_p)</math> של יריעה פרויקטיבית חלקה <math>X</math> מעל <math>K</math>.{{הערה|name=fm}} הכיוון ההפוך ידוע: הצגות כאלה הן גאומטריות, לפי תורת הודג' ה-p-אדית (משפט ההשוואה החצי-יציב). מקרה פרטי חשוב: הצגה אי-פריקה שמסועפת רק במספר סופי של ראשוניים ואינה מסועפת באף ראשוני מעל <math>p</math> צריכה להיות בעלת תמונה סופית. מכאן שבהרחבת p-מחלקה אינסופית שאינה מסועפת (שקיומה נובע ממשפט גולוד–שפרביץ'), לא אמורה להיות הצגה p-אדית עם תמונה אינסופית שעוברת דרכה.
+
+== דוגמה ==
+הדוגמה הבסיסית היא [[מודול טייט]] של עקום אליפטי <math>E</math> מעל <math>\mathbb Q</math>: זו הצגה גאומטרית מממד 2, והיא מתאימה לתבנית חדשה ממשקל 2 (משפט המודולריות). העקבה של פרובניוס ב-<math>\ell</math> היא <math>a_\ell=\ell+1-\#E(\mathbb F_\ell)</math>. הקוד סופר נקודות על שני עקומים ומשווה למקדמים של מכפלות אטא:
+* העקום <math>X_0(11)</math>: <math>y^2+y=x^3-x^2-10x-20</math>, עם התבנית <math>\eta(z)^2\eta(11z)^2</math>.
+* העקום <math>y^2=x^3-x</math> בעל הכפל המרוכב ב-<math>\mathbb Z[i]</math>, עם התבנית <math>\eta(4z)^2\eta(8z)^2</math>; כאן <math>a_\ell=0</math> לכל <math>\ell\equiv3\pmod4</math>.
+בשני המקרים ההתאמה מתקיימת לכל הראשוניים הטובים מתחת ל-200, וכן [[משפט האסה על עקומים אליפטיים|חסם האסה]] <math>|a_\ell|\le2\sqrt\ell</math> והכפליות של המקדמים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The basic geometric example: the p-adic Galois representation on the etale cohomology of an elliptic curve
+# (its Tate module) is attached to a cuspidal newform, i.e. trace rho(Frob_l) = l + 1 - #E(F_l) = a_l(f).
+from math import isqrt, gcd
+def eta_product(factors, N):
+    """q * prod_n prod_(m,e) (1 - q^{m n})^e as a list of coefficients up to q^N"""
+    c = [0] * (N + 1); c[1] = 1
+    for m, e in factors:
+        for n in range(1, N // m + 1):
+            for _ in range(e):                       # multiply by (1 - q^{mn})
+                for k in range(N, m * n - 1, -1):
+                    c[k] -= c[k - m * n]
+    return c
+def count(a, l):
+    """#E(F_l) for y^2 + a1 xy + a3 y = x^3 + a2 x^2 + a4 x + a6, including the point at infinity"""
+    a1, a2, a3, a4, a6 = a
+    pts = 1
+    for x in range(l):
+        for y in range(l):
+            if (y * y + a1 * x * y + a3 * y - (x ** 3 + a2 * x * x + a4 * x + a6)) % l == 0:
+                pts += 1
+    return pts
+primes = [l for l in range(2, 200) if all(l % d for d in range(2, isqrt(l) + 1))]
+cases = [("X_0(11): y^2 + y = x^3 - x^2 - 10x - 20", (0, -1, 1, -10, -20), 11, [(1, 2), (11, 2)], "eta(z)^2 eta(11z)^2"),
+         ("y^2 = x^3 - x (CM by Z[i])", (0, 0, 0, -1, 0), 32, [(4, 2), (8, 2)], "eta(4z)^2 eta(8z)^2")]
+for name, a, N, eta, fname in cases:
+    f = eta_product(eta, 200)
+    good = [l for l in primes if N % l]
+    match = all(l + 1 - count(a, l) == f[l] for l in good)
+    hasse = all(f[l] ** 2 <= 4 * l for l in good)
+    print(name, "| conductor", N, "| newform", fname)
+    print("   a_l = l + 1 - #E(F_l) equals the l-th coefficient of the newform for all %d good primes l < 200:" % len(good), match)
+    print("   first values:", [(l, f[l]) for l in good[:10]])
+    print("   Hasse/Ramanujan bound |a_l| <= 2 sqrt(l) (the representation is pure of weight 1):", hasse)
+    # multiplicativity of the newform's coefficients, as for a Hecke eigenform
+    mult = all(f[m * n] == f[m] * f[n] for m in range(2, 15) for n in range(2, 15) if m * n <= 200 and gcd(m, n) == 1)
+    print("   a_mn = a_m a_n for coprime m, n:", mult)
+# the CM curve: a_l = 0 for l = 3 mod 4 (supersingular), and the image of rho is not open in GL_2
+print("y^2 = x^3 - x: a_l = 0 for every prime l = 3 mod 4 below 200:", all(eta_product([(4, 2), (8, 2)], 200)[l] == 0 for l in primes if l % 4 == 3))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+X_0(11): y^2 + y = x^3 - x^2 - 10x - 20 | conductor 11 | newform eta(z)^2 eta(11z)^2
+   a_l = l + 1 - #E(F_l) equals the l-th coefficient of the newform for all 45 good primes l < 200: True
+   first values: [(2, -2), (3, -1), (5, 1), (7, -2), (13, 4), (17, -2), (19, 0), (23, -1), (29, 0), (31, 7)]
+   Hasse/Ramanujan bound |a_l| <= 2 sqrt(l) (the representation is pure of weight 1): True
+   a_mn = a_m a_n for coprime m, n: True
+y^2 = x^3 - x (CM by Z[i]) | conductor 32 | newform eta(4z)^2 eta(8z)^2
+   a_l = l + 1 - #E(F_l) equals the l-th coefficient of the newform for all 45 good primes l < 200: True
+   first values: [(3, 0), (5, -2), (7, 0), (11, 0), (13, 6), (17, 2), (19, 0), (23, 0), (29, -10), (31, 0)]
+   Hasse/Ramanujan bound |a_l| <= 2 sqrt(l) (the representation is pure of weight 1): True
+   a_mn = a_m a_n for coprime m, n: True
+y^2 = x^3 - x: a_l = 0 for every prime l = 3 mod 4 below 200: True
+</pre></div>
+
+== ראו גם ==
+* [[הצגת גלואה]]
+* [[מודול הודג'–טייט]]
+* [[יחס הקונגרואנציה של אייכלר–שימורה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
