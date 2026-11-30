@@ -701,7 +701,7 @@ Additive number theory:
 - [x] Stern–Brocot tree
 - [ ] Discrepancy of hypergraphs
 - [ ] Harmonious set
-- [ ] Van der Corput inequality
+- [x] Van der Corput inequality
 - [x] Van der Corput sequence
 - [x] Diophantine quintuple
 - [x] Diophantus II.VIII
