@@ -1035,7 +1035,7 @@ Additive number theory:
 - [x] Pollard's kangaroo algorithm
 - [x] Rational reconstruction (mathematics)
 - [x] Halton sequence
-- [ ] Quasi-Monte Carlo method
+- [x] Quasi-Monte Carlo method
 - [x] Sobol sequence
 - [x] Erdős–Anning theorem
 - [x] Harborth's conjecture

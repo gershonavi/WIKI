@@ -1,0 +1,100 @@
+ב[[אנליזה נומרית]], '''שיטת קוואזי-מונטה קרלו''' (באנגלית: '''quasi-Monte Carlo method''') היא שיטה לאינטגרציה נומרית ולפתרון בעיות נוספות בעזרת [[סדרה בעלת אי-התאמה נמוכה|סדרות בעלות אי-התאמה נמוכה]] (הנקראות גם סדרות קוואזי-אקראיות), כדי להשיג הקטנת שונות. זאת בניגוד ל[[שיטת מונטה קרלו]] הרגילה, המבוססת על סדרות של מספרים פסאודו-אקראיים.
+
+שיטות מונטה קרלו וקוואזי-מונטה קרלו מנוסחות באופן דומה: הבעיה היא לקרב את האינטגרל של פונקציה <math>f</math> על ידי הממוצע של ערכי הפונקציה בקבוצת נקודות <math>x_1,\ldots,x_N</math>:
+:<math>\int_{[0,1]^s}f(u)\,du\approx\frac1N\sum_{i=1}^Nf(x_i).</math>
+מכיוון שהאינטגרציה היא על קוביית היחידה ה-<math>s</math>-ממדית, כל <math>x_i</math> הוא וקטור בן <math>s</math> רכיבים. ההבדל בין שתי השיטות הוא באופן בחירת הנקודות: קוואזי-מונטה קרלו משתמשת בסדרה בעלת אי-התאמה נמוכה, כמו [[סדרת הלטון]], [[סדרת סובול]] או סדרת פור, ואילו מונטה קרלו משתמשת בסדרה פסאודו-אקראית. היתרון של סדרות בעלות אי-התאמה נמוכה הוא קצב התכנסות מהיר יותר: לקוואזי-מונטה קרלו קצב התכנסות הקרוב ל-<math>O(1/N)</math>, בעוד שקצב ההתכנסות של מונטה קרלו הוא <math>O(N^{-1/2})</math>. שיטת קוואזי-מונטה קרלו נעשתה פופולרית בשנים האחרונות במתמטיקה פיננסית, שבה מופיעים לעיתים קרובות אינטגרלים רב-ממדיים שיש לחשב בדיוק נתון.
+
+== חסמי שגיאה ==
+שגיאת הקירוב בשיטת קוואזי-מונטה קרלו חסומה על ידי איבר יחסי לאי-ההתאמה של קבוצת הנקודות. לפי אי-שוויון קוקסמה–הלבקה, השגיאה
+:<math>\varepsilon=\left|\int_{[0,1]^s}f(u)\,du-\frac1N\sum_{i=1}^Nf(x_i)\right|</math>
+מקיימת <math>|\varepsilon|\le V(f)\,D_N^*</math>, כאשר <math>V(f)</math> היא ההשתנות של <math>f</math> במובן הרדי–קראוזה, ו-<math>D_N^*</math> היא '''אי-ההתאמה הכוכבית''' של הנקודות:
+:<math>D_N^*=\sup_{Q}\left|\frac{\#\{i:x_i\in Q\}}N-\operatorname{vol}(Q)\right|,</math>
+כאשר <math>Q</math> עובר על התיבות <math>[0,u_1)\times\cdots\times[0,u_s)</math> שפינה אחת שלהן בראשית.{{הערה|name=star|1=<span dir="ltr">The English article calls D<sub>N</sub> the star discrepancy but defines it as a supremum over all rectangular boxes with sides parallel to the axes; that is the (extreme) discrepancy. The star discrepancy uses only boxes anchored at the origin, and D*<sub>N</sub> ≤ D<sub>N</sub> ≤ 2<sup>s</sup>D*<sub>N</sub>, so the Koksma–Hlawka inequality also holds with D<sub>N</sub> in place of D*<sub>N</sub>.</span>|כיווון=שמאל}} מאי-השוויון נובע שהשגיאה בשיטת קוואזי-מונטה קרלו היא <math>O\left((\log N)^s/N\right)</math> עבור סדרות טובות, בעוד שלשיטת מונטה קרלו שגיאה הסתברותית <math>O(1/\sqrt N)</math>. לכן, עבור <math>N</math> גדול מספיק ו-<math>V(f)</math> סופי, החסם של קוואזי-מונטה קרלו טוב יותר. אבל <math>(\log N)^s</math> גדל מהר מאוד עם הממד, ולכן סדרה שנבחרה בצורה גרועה עלולה להיות גרועה בהרבה ממונטה קרלו בממדים גבוהים. בפועל כמעט תמיד אפשר לבחור סדרה מתאימה, או להפעיל טרנספורמציה מתאימה על האינטגרנד, כך שקוואזי-מונטה קרלו תהיה טובה לפחות כמו מונטה קרלו (ולעיתים קרובות טובה בהרבה).
+
+== מונטה קרלו וקוואזי-מונטה קרלו לאינטגרציה רב-ממדית ==
+לאינטגרציה חד-ממדית, שיטות קוודרטורה כמו כלל הטרפז, כלל סימפסון או נוסחאות ניוטון–קוטס יעילות כשהפונקציה חלקה. אפשר להשתמש בהן גם לאינטגרלים רב-ממדיים על ידי חזרה על האינטגרציה החד-ממדית בכל ממד, אבל מספר הערכות הפונקציה גדל מעריכית עם הממד <math>s</math> ("קללת הממד"). לכן משתמשים בשיטת מונטה קרלו כשקשה או יקר להשתמש בשיטות קוודרטורה; שיטות מונטה קרלו וקוואזי-מונטה קרלו מדויקות ומהירות יחסית גם בממדים גבוהים, עד 300 ויותר.
+
+מורוקוף וקפליש השוו את הביצועים של סדרות הלטון, סובול ופור לשיטת מונטה קרלו הרגילה. הם מצאו שסדרת הלטון היא הטובה ביותר בממדים עד בערך 6, סדרת סובול הטובה ביותר בממדים גבוהים יותר, וסדרת פור, אף שהיא נחותה משתיהן, עדיין טובה מסדרה פסאודו-אקראית. הם נתנו גם דוגמאות שבהן היתרון של קוואזי-מונטה קרלו קטן מהצפוי תאורטית, והעירו שהיתרון גדול יותר כשהאינטגרנד חלק ומספר הממדים קטן.{{הערה|name=mc|1=<span dir="ltr">W. J. Morokoff, R. E. Caflisch, Quasi-Monte Carlo integration, J. Comput. Phys. 122 (1995), 218–230; R. E. Caflisch, Monte Carlo and quasi-Monte Carlo methods, Acta Numerica 7 (1998), 1–49.</span>|כיווון=שמאל}} גם בקוד, עבור <math>s=32</math> ו-<math>N=2^{12}</math>, השגיאה של סדרת סובול גדולה מזו של מונטה קרלו.
+
+== חסרונות ==
+למייה מנתה את החסרונות של קוואזי-מונטה קרלו:
+* כדי ש-<math>(\log N)^s/N</math> יהיה קטן מ-<math>1/\sqrt N</math>, <math>s</math> צריך להיות קטן ו-<math>N</math> גדול מאוד. עבור <math>s</math> גדול, בהתאם ל-<math>N</math>, אי-ההתאמה של קבוצת נקודות ממחולל בעל אי-התאמה נמוכה עשויה שלא להיות קטנה מזו של קבוצה אקראית.{{הערה|name=2s|1=<span dir="ltr">The English article gives "N > 2<sup>s</sup>" as an example of how large N must be. That is far too small: (ln N)<sup>s</sup> &lt; √N holds only from about N = 10<sup>12</sup> for s = 4, 10<sup>30</sup> for s = 8 and 10<sup>40</sup> for s = 10 (see the output of the code), while 2<sup>s</sup> is 16, 256 and 1024.</span>|כיווון=שמאל}}
+* עבור פונקציות רבות שמופיעות בפועל <math>V(f)=\infty</math> (למשל כשמשתמשים במשתנים גאוסיים).
+* ידוע רק חסם עליון לשגיאה, וקשה לחשב את <math>D_N^*</math> ואת <math>V(f)</math>.
+כדי להתגבר על חלק מהקשיים האלה אפשר להשתמש בשיטת קוואזי-מונטה קרלו אקראית.
+
+== קוואזי-מונטה קרלו אקראית ==
+מכיוון שסדרות בעלות אי-התאמה נמוכה אינן אקראיות אלא דטרמיניסטיות, שיטת קוואזי-מונטה קרלו היא אלגוריתם דטרמיניסטי, ויש לה רק חסם לשגיאה, שקשה להעריך אותו. כדי להחזיר את היכולת לנתח ולהעריך את השונות, אפשר להוסיף לשיטה אקראיות; השיטה המתקבלת נקראת קוואזי-מונטה קרלו אקראית, ואפשר לראות בה גם טכניקה להקטנת השונות של מונטה קרלו. הדרך הפשוטה ביותר היא הזזה אקראית: בהינתן הנקודות <math>x_1,\ldots,x_N</math> מסדרה בעלת אי-התאמה נמוכה, בוחרים וקטור אקראי <math>U</math> ב-<math>[0,1]^s</math> ומשתמשים בנקודות <math>y_j=x_j+U\pmod1</math>. עם <math>R</math> חזרות (וקטור <math>U</math> חדש בכל חזרה) מקבלים אומדנים בלתי מוטים ובלתי תלויים, שמהם אפשר להעריך את השונות. בהשוואה לקוואזי-מונטה קרלו טהורה, מספר הנקודות בכל חזרה קטן פי <math>R</math> לאותה עלות חישובית, מה שמקטין את קצב ההתכנסות התאורטי.
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+from scipy.stats import qmc
+rng = np.random.default_rng(1)
+
+def star_discrepancy_2d(P):
+    """exact star discrepancy in 2 dimensions: anchored boxes [0,a) x [0,b), a, b over the coordinates and 1"""
+    xs = np.append(np.sort(P[:, 0]), 1.0); ys = np.append(np.sort(P[:, 1]), 1.0); N = len(P); best = 0
+    for a in xs:
+        for b in ys:
+            open_ = np.sum((P[:, 0] < a) & (P[:, 1] < b)); closed = np.sum((P[:, 0] <= a) & (P[:, 1] <= b))
+            best = max(best, a * b - open_ / N, closed / N - a * b)
+    return best
+print(" N     D*(Sobol')  D*(Halton)  D*(random)")
+for m in (4, 6, 8):
+    N = 2 ** m
+    print("%4d   %.4f      %.4f      %.4f" % (N, star_discrepancy_2d(qmc.Sobol(2, scramble=False).random(N)),
+          star_discrepancy_2d(qmc.Halton(2, scramble=False).random(N)), star_discrepancy_2d(rng.random((N, 2)))))
+
+# integration of a smooth product function, exact integral 1
+def f(P): return np.prod(1 + 0.5 * np.sin(2 * np.pi * P) + (P - 0.5) * 0.3, axis=1)
+for s in (2, 8, 32):
+    print("s = %2d:" % s, end="")
+    for m in (8, 12, 16):
+        N = 2 ** m
+        e_q = abs(f(qmc.Sobol(s, scramble=False).random(N)).mean() - 1)
+        e_r = np.mean([abs(f(rng.random((N, s))).mean() - 1) for _ in range(5)])
+        print("  N = 2^%d: QMC %.1e, MC %.1e" % (m, e_q, e_r), end="")
+    print()
+
+# randomized QMC: random shifts modulo 1 give independent unbiased estimates, so the variance can be estimated
+s, N, R = 8, 2 ** 12, 20
+x = qmc.Sobol(s, scramble=False).random(N)
+est = [f((x + rng.random(s)) % 1).mean() for _ in range(R)]
+mc = [f(rng.random((N, s))).mean() for _ in range(R)]
+print("random shifts, s = 8, N = 4096, R = 20: mean %.6f, std %.1e   (plain MC std %.1e)" % (np.mean(est), np.std(est), np.std(mc)))
+
+# when is (log N)^s / N smaller than 1/sqrt(N)?  i.e. (ln N)^s < sqrt(N)
+for s in (1, 2, 4, 6, 8, 10, 20):
+    k = next(k for k in range(1, 4000) if s * np.log(k * np.log(10)) < 0.5 * k * np.log(10))   # N = 10^k
+    print("s = %2d: (ln N)^s < sqrt(N) only from about N = 10^%d on   (2^s = %d)" % (s, k, 2 ** s))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+ N     D*(Sobol')  D*(Halton)  D*(random)
+  16   0.1719      0.2014      0.2248
+  64   0.0537      0.0521      0.1163
+ 256   0.0146      0.0188      0.0594
+s =  2:  N = 2^8: QMC 1.2e-03, MC 9.6e-03  N = 2^12: QMC 7.3e-05, MC 4.7e-03  N = 2^16: QMC 4.6e-06, MC 1.7e-03
+s =  8:  N = 2^8: QMC 8.4e-03, MC 6.4e-02  N = 2^12: QMC 2.2e-04, MC 1.0e-02  N = 2^16: QMC 6.0e-05, MC 3.5e-03
+s = 32:  N = 2^8: QMC 2.7e-02, MC 1.8e-01  N = 2^12: QMC 1.0e-01, MC 2.6e-02  N = 2^16: QMC 4.8e-03, MC 7.6e-03
+random shifts, s = 8, N = 4096, R = 20: mean 1.000011, std 1.1e-03   (plain MC std 1.2e-02)
+s =  1: (ln N)^s < sqrt(N) only from about N = 10^1 on   (2^s = 2)
+s =  2: (ln N)^s < sqrt(N) only from about N = 10^4 on   (2^s = 4)
+s =  4: (ln N)^s < sqrt(N) only from about N = 10^12 on   (2^s = 16)
+s =  6: (ln N)^s < sqrt(N) only from about N = 10^20 on   (2^s = 64)
+s =  8: (ln N)^s < sqrt(N) only from about N = 10^30 on   (2^s = 256)
+s = 10: (ln N)^s < sqrt(N) only from about N = 10^40 on   (2^s = 1024)
+s = 20: (ln N)^s < sqrt(N) only from about N = 10^94 on   (2^s = 1048576)
+</pre></div>
+
+== ראו גם ==
+* [[סדרת סובול]]
+* [[סדרת הלטון]]
+* [[סדרה בעלת אי-התאמה נמוכה]]
+* [[שיטת מונטה קרלו]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האנליטית]]
