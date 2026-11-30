@@ -1,0 +1,72 @@
+ב[[מתמטיקה]], '''תורת טייכמילר ה-p-אדית''' (באנגלית: '''p-adic Teichmüller theory''') מתארת את ה"האחדה" (uniformization) של עקומים <math>p</math>-אדיים ושל מרחבי המודולים שלהם, ומכלילה את תורת טייכמילר הרגילה, המתארת את ההאחדה של [[משטח רימן|משטחי רימן]] ושל מרחבי המודולים שלהם. את התורה הציג ופיתח שיניצ'י מוצ'יזוקי.{{הערה|name=m96|1=<span dir="ltr">S. Mochizuki, A theory of ordinary p-adic curves, Publications of the Research Institute for Mathematical Sciences 32 (1996), 957–1152.</span>|כיווון=שמאל}}{{הערה|name=m99|1=<span dir="ltr">S. Mochizuki, Foundations of p-adic Teichmüller Theory, AMS/IP Studies in Advanced Mathematics 11, American Mathematical Society, 1999.</span>|כיווון=שמאל}}
+
+הבעיה הראשונה היא לנסח מחדש את ההאחדה הפוקסיאנית של משטח רימן מרוכב (איזומורפיזם מ[[חצי המישור העליון]] למרחב הכיסוי האוניברסלי של המשטח) בדרך שיש לה משמעות גם לעקומים <math>p</math>-אדיים. קיום של האחדה פוקסיאנית שקול לקיום של '''אגד ילידי''' (indigenous bundle) קנוני מעל משטח רימן: האגד הילידי היחיד שאינווריאנטי תחת [[צמוד מרוכב|הצמדה מרוכבת]] ושהצגת המונודרומיה שלו קוואזי-פוקסיאנית (ולכן, בשילוב שני התנאים, פוקסיאנית). אגד ילידי הוא אגד של ישרים פרויקטיביים (<math>\mathbb P^1</math>-אגד) עם קשר, המקיים תנאי טרנסוורסליות מסוים, ולא אגד קווי.{{הערה|בערך האנגלי מדובר בהמשך על "תנאי שלמות על '''האגד הקווי''' הילידי". אגדים ילידיים (במובן של גונינג ושל מוצ'יזוקי) הם <math>\mathbb P^1</math>-אגדים, או אגדים וקטוריים מדרגה 2 עד כדי טנזור באגד קווי, עם קשר; הם אינם אגדים קוויים.}}{{הערה|name=m99}}
+
+בעקומים <math>p</math>-אדיים, האנלוג של ההצמדה המרוכבת הוא [[פרובניוס אריתמטי וגאומטרי|אנדומורפיזם פרובניוס]], והאנלוג של התנאי הקוואזי-פוקסיאני הוא תנאי שלמות על האגד הילידי. לכן בתורת טייכמילר ה-<math>p</math>-אדית, האנלוג ה-<math>p</math>-אדי של ההאחדה הפוקסיאנית של תורת טייכמילר הוא חקר האגדים הילידיים השלמים והאינווריאנטיים תחת פרובניוס.
+
+המקרה הבסיסי הוא של עקומים '''רגילים''' (ordinary). בגנוס 1 הוא מתאים לתורה של סר וטייט: עקום אליפטי רגיל מעל שדה סופי (כלומר, לא [[עקום אליפטי על-סינגולרי|על-סינגולרי]]) יש הרמה קנונית ל-<math>\mathbb Z_p</math>, שאליה מורם גם הפרובניוס. מוצ'יזוקי בנה הרמות קנוניות מסוג זה לעקומים רגילים מגנוס גבוה יותר.{{הערה|name=m96}}
+
+== קוד ==
+הקוד עוסק במקרה של גנוס 1. עקום אליפטי <math>y^2 = f(x)</math> מעל <math>\mathbb F_p</math> הוא רגיל אם ורק אם אינווריאנט הסה שלו, המקדם של <math>x^{p-1}</math> ב-<math>f(x)^{(p-1)/2}</math>, שונה מאפס. הקוד סופר את אינווריאנטי j העל-סינגולריים בעזרת משפחת לז'נדר <math>y^2 = x(x-1)(x-\lambda)</math> מעל <math>\mathbb F_{p^2}</math>, ומשווה לנוסחה של דויירינג, <math>\lfloor p/12\rfloor + (0, 1, 1, 2)</math> לפי <math>p \bmod 12 = 1, 5, 7, 11</math>. אחר כך הוא בודק שהעקום <math>y^2 = x^3 - x</math>, בעל כפל מרוכב ב-<math>\mathbb Z[i]</math>, רגיל בדיוק כאשר <math>p \equiv 1 \pmod 4</math>.
+<div dir="ltr"><pre>
+# Genus-1 shadow of "ordinary p-adic curves": an elliptic curve E: y^2 = f(x) over F_p is ordinary iff its Hasse invariant
+# (the coefficient of x^{p-1} in f(x)^{(p-1)/2}) is nonzero; otherwise it is supersingular.  Ordinary curves have a
+# canonical Frobenius-compatible lift (Serre-Tate), the model that Mochizuki's theory generalizes to higher genus.
+# Deuring: the number of supersingular j-invariants in F_pbar is floor(p/12) + (0, 1, 1, 2) for p = 1, 5, 7, 11 mod 12.
+from cypari2 import Pari
+pari = Pari()
+
+def hasse(a, b, p):
+    f = pari('Mod(1,%d)*(x^3 + %d*x + %d)^%d' % (p, a, b, (p - 1) // 2))
+    return int(pari.lift(pari.polcoef(f, p - 1)))
+
+def ss_count(p):
+    """number of supersingular j-invariants, via the Legendre family over F_{p^2}"""
+    x = pari('x')
+    H = sum(pari.binomial((p - 1) // 2, i) ** 2 * x ** i for i in range((p - 1) // 2 + 1))   # Hasse poly in lambda
+    # supersingular Legendre curves y^2 = x(x-1)(x-lambda) are the roots of H (Igusa); all lie in F_{p^2}
+    F = pari.ffgen(pari.ffinit(p, 2), 't')
+    js = set()
+    for u in range(p):
+        for v in range(p):
+            lam = u + v * F
+            if lam == 0 or lam == 1:
+                continue
+            if pari.subst(H, x, lam) == 0:
+                j = 256 * (lam ** 2 - lam + 1) ** 3 / (lam ** 2 * (lam - 1) ** 2)
+                js.add(str(j))
+    return len(js)
+
+for p in (5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+    deuring = p // 12 + {1: 0, 5: 1, 7: 1, 11: 2}[p % 12]
+    print("p = %2d: supersingular j-invariants = %d, Deuring's formula %d" % (p, ss_count(p), deuring))
+
+print("\nE: y^2 = x^3 - x (CM by Z[i]): ordinary exactly when p = 1 mod 4")
+print("   ", [(p, "ordinary" if hasse(-1, 0, p) else "supersingular") for p in (5, 7, 11, 13, 17, 19, 23, 29)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p =  5: supersingular j-invariants = 1, Deuring's formula 1
+p =  7: supersingular j-invariants = 1, Deuring's formula 1
+p = 11: supersingular j-invariants = 2, Deuring's formula 2
+p = 13: supersingular j-invariants = 1, Deuring's formula 1
+p = 17: supersingular j-invariants = 2, Deuring's formula 2
+p = 19: supersingular j-invariants = 2, Deuring's formula 2
+p = 23: supersingular j-invariants = 3, Deuring's formula 3
+p = 29: supersingular j-invariants = 3, Deuring's formula 3
+p = 31: supersingular j-invariants = 3, Deuring's formula 3
+p = 37: supersingular j-invariants = 3, Deuring's formula 3
+
+E: y^2 = x^3 - x (CM by Z[i]): ordinary exactly when p = 1 mod 4
+    [(5, 'ordinary'), (7, 'supersingular'), (11, 'supersingular'), (13, 'ordinary'), (17, 'ordinary'), (19, 'supersingular'), (23, 'supersingular'), (29, 'ordinary')]
+</pre></div>
+
+== ראו גם ==
+* [[תורת טייכמילר הבין-אוניברסלית]]
+* [[חבורה פוקסיאנית]]
+* [[עקום אליפטי על-סינגולרי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]

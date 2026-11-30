@@ -535,7 +535,7 @@ Additive number theory:
 - [x] P-adic analysis
 - [x] P-adic distribution
 - [x] P-adic gamma function
-- [ ] P-adic Teichmüller theory
+- [x] P-adic Teichmüller theory
 - [x] Paley graph
 - [x] Persistence of a number
 - [x] Poussin proof
