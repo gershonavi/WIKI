@@ -648,7 +648,7 @@ Additive number theory:
 - [ ] P-adic Hodge theory
 - [ ] Parshin chain
 - [ ] Perfectoid space
-- [ ] Rational reciprocity law
+- [x] Rational reciprocity law
 - [ ] Rigid analytic space
 - [ ] Serre's conjecture II
 - [x] Stephens's constant
