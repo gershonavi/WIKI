@@ -755,7 +755,7 @@ Additive number theory:
 - [x] Figurate number
 - [x] Fractal sequence
 - [x] Gauss congruence
-- [ ] Generalizations of Fibonacci numbers
+- [x] Generalizations of Fibonacci numbers
 - [x] Genocchi number
 - [x] Gijswijt's sequence
 - [x] Göbel's sequence
