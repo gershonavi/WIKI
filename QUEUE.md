@@ -639,7 +639,7 @@ Additive number theory:
 - [ ] Higher local field
 - [x] Infrastructure (number theory)
 - [ ] Lazard's universal ring
-- [ ] Local Euler characteristic formula
+- [x] Local Euler characteristic formula
 - [x] Lubin–Tate formal group law
 - [x] Maillet's determinant
 - [x] Minkowski space (number field)

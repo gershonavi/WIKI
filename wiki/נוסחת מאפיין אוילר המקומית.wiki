@@ -1,0 +1,94 @@
+בתחום המתמטי של קוהומולוגיית גלואה, '''נוסחת מאפיין אוילר המקומית''' (באנגלית: '''local Euler characteristic formula''') היא תוצאה של ג'ון טייט, המחשבת את מאפיין אוילר של קוהומולוגיית החבורות של חבורת גלואה המוחלטת <math>G_K</math> של [[שדה מקומי]] לא ארכימדי <math>K</math>.
+
+== ניסוח ==
+יהי <math>K</math> שדה מקומי לא ארכימדי, <math>K^s</math> סגור ספרבילי של <math>K</math>, <math>G_K=\operatorname{Gal}(K^s/K)</math> חבורת גלואה המוחלטת, ו-<math>H^i(K,M)</math> קוהומולוגיית החבורות של <math>G_K</math> עם מקדמים ב-<math>M</math>. מכיוון שהממד הקוהומולוגי של <math>G_K</math> הוא 2,{{הערה|<span dir="ltr">J.-P. Serre, Galois Cohomology, Springer Monographs in Mathematics, Springer (2002), §II.4.3.</span>|כיווון=שמאל}} <math>H^i(K,M)=0</math> עבור <math>i\ge3</math>, ולכן מאפיין אוילר מערב רק את <math>i=0,1,2</math>.
+
+=== מודולים סופיים ===
+יהי <math>M</math> מודול <math>G_K</math> מסדר סופי <math>m</math>. מאפיין אוילר של <math>M</math> מוגדר כ-{{הערה|מאפיין אוילר בתורת קוהומולוגיה נכתב בדרך כלל כסכום מתחלף של ממדי חבורות הקוהומולוגיה. כאן נהוגה דווקא מכפלה מתחלפת של הסדרים.}}
+: <math>\chi(G_K,M)=\frac{\#H^0(K,M)\cdot\#H^2(K,M)}{\#H^1(K,M)}</math>
+(חבורות הקוהומולוגיה סופיות במקרה זה). יהי <math>R</math> חוג השלמים של <math>K</math>. התוצאה של טייט קובעת שאם <math>m</math> זר למאפיין של <math>K</math>, אז{{הערה|<span dir="ltr">J. S. Milne, Arithmetic Duality Theorems, 2nd ed., BookSurge, Charleston, SC (2006), Theorem I.2.8.</span>|כיווון=שמאל}}
+: <math>\chi(G_K,M)=\left(\#R/mR\right)^{-1},</math>
+כלומר ההופכי של סדר חוג המנה <math>R/mR</math>.
+
+שני מקרים מיוחדים ראויים לציון. אם סדר <math>M</math> זר למאפיין שדה השארית של <math>K</math>, מאפיין אוילר הוא 1. אם <math>K</math> הרחבה סופית של <math>\mathbb Q_p</math>, ו-<math>v_p</math> ההערכה ה-p-אדית, אז <math>\chi(G_K,M)=p^{-[K:\mathbb Q_p]v_p(m)}</math>. בעזרת דואליות טייט המקומית אפשר לכתוב מחדש <math>\chi(G_K,M)=\frac{\#H^0(K,M)\cdot\#H^0(K,M')}{\#H^1(K,M)}</math>, כאשר <math>M'=\operatorname{Hom}(M,\mu)</math> הדואלי של טייט.
+
+התנאי על המאפיין הכרחי: אם <math>K=\mathbb F_q((t))</math> ו-<math>M=\mathbb Z/p</math>, אז לפי תורת ארטין–שרייר <math>H^1(K,\mathbb Z/p)\cong K/\wp(K)</math>, <math>\wp(x)=x^p-x</math>, והיא אינסופית.
+
+== בדיקה עבור <math>\mu_n</math> ==
+עבור <math>M=\mu_n</math>, תורת קאמר ותורת שדות המחלקה המקומית נותנות <math>H^0=\mu_n(K)</math>, <math>H^1=K^\times/K^{\times n}</math> ו-<math>H^2=\operatorname{Br}(K)[n]\cong\mathbb Z/n</math>. הקוד מחשב את סדרי החבורות האלה ב-PARI, עבור תשעה שדות p-אדיים <math>K</math> (השלמות של שדות מספרים) ו-<math>n=2,3,4,5,8,9</math>: את <math>K^\times/K^{\times n}=\pi^{\mathbb Z}/\pi^{n\mathbb Z}\times\mathcal O^\times/\mathcal O^{\times n}</math> מתוך המבנה של <math>(\mathcal O/\mathfrak p^k)^\times</math> עבור <math>k</math> גדול, ואת <math>\mu_n(K)</math> מתוך הפיצול של <math>\mathfrak p</math> בשדות <math>F(\zeta_d)</math>. בכל המקרים <math>\chi=|n|_K</math>; למשל עבור <math>K=\mathbb Q_2(i)</math> ו-<math>n=4</math>: <math>\#H^0=4</math>, <math>\#H^1=256</math>, <math>\#H^2=4</math>, ו-<math>\chi=1/16=|4|_K</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Tate's local Euler characteristic formula for M = mu_n over a p-adic field K:
+#   H^0 = mu_n(K),  H^1 = K^*/K^*n  (Kummer theory),  H^2 = Br(K)[n] = Z/n,
+#   chi = #H^0 #H^2 / #H^1  should equal |n|_K = p^(-[K:Q_p] v_p(n)) = 1/#(O_K/n).
+# K = completion of a number field F at a prime P above p; everything is computed with PARI.
+import cypari2
+from math import gcd
+pari = cypari2.Pari()
+pari.allocatemem(4 * 10 ** 8, silent=True)
+def local_data(fpol, p, which=0):
+    F = pari.nfinit(fpol)
+    P = pari.idealprimedec(F, p)[which]
+    e, f = int(P[2]), int(P[3])
+    return F, P, e, f
+def units_mod_nth_powers(F, P, e, n, p):
+    """#(O_K^*/O_K^*n), from the structure of (O/P^k)^* with k large (then U^(k) consists of n-th powers)"""
+    k = 10 * e * n + 10                                   # comfortably large
+    cyc = [int(c) for c in pari.idealstar(F, pari.idealpow(F, P, k)).bid_get_cyc()]
+    r = 1
+    for c in cyc: r *= gcd(c, n)
+    return r
+def roots_of_unity(F, P, e, f, n, p):
+    """#mu_n(K): the largest d | n such that K(zeta_d) = K, i.e. P splits completely in F(zeta_d)"""
+    best = 1
+    for d in pari.divisors(n):
+        d = int(d)
+        if d == 1: continue
+        Fd = pari.polcompositum(F[0], pari.polcyclo(d))[0]
+        L = pari.nfinit(Fd)
+        # P splits completely in L = F(zeta_d) iff the primes of L above p with the same (e, f) as P are [L:F] times
+        # as many as those of F (enough for these examples, where the primes of F above p are conjugate)
+        degLF = int(pari.poldegree(Fd)) // int(pari.poldegree(F[0]))
+        same = sum(1 for Q in pari.idealprimedec(L, p) if int(Q[2]) == e and int(Q[3]) == f)
+        Fprimes = sum(1 for Q in pari.idealprimedec(F, p) if int(Q[2]) == e and int(Q[3]) == f)
+        if same >= degLF * Fprimes:
+            best = max(best, d)
+    return best
+cases = [("x", 2), ("x", 3), ("x", 5), ("x^2 + 1", 2), ("x^2 - 3", 3), ("x^2 + 3", 3), ("x^2 + 1", 3), ("polcyclo(5)", 5), ("x^3 - 2", 2)]
+for fpol, p in cases:
+    F, P, e, f = local_data(pari(fpol), p)
+    deg = e * f
+    ok, detail = True, []
+    for n in (2, 3, 4, 5, 8, 9):
+        h0 = roots_of_unity(F, P, e, f, n, p)
+        h1 = n * units_mod_nth_powers(F, P, e, n, p)          # K^* = pi^Z x O^*
+        h2 = n
+        chi = pari(h0 * h2) / h1
+        vpn = 0; m = n
+        while m % p == 0: m //= p; vpn += 1
+        expected = pari(p) ** (-deg * vpn)
+        ok &= chi == expected
+        if n in (4, 9): detail.append("n=%d: #H0,#H1,#H2 = %d,%d,%d, chi = %s" % (n, h0, h1, h2, chi))
+    print("K = Q[x]/(%s) completed above %d, [K:Q_p] = %d: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: %s;  %s" % (fpol, p, deg, ok, ";  ".join(detail)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+K = Q[x]/(x) completed above 2, [K:Q_p] = 1: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 2,32,4, chi = 1/4;  n=9: #H0,#H1,#H2 = 1,9,9, chi = 1
+K = Q[x]/(x) completed above 3, [K:Q_p] = 1: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 2,8,4, chi = 1;  n=9: #H0,#H1,#H2 = 1,81,9, chi = 1/9
+K = Q[x]/(x) completed above 5, [K:Q_p] = 1: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 4,16,4, chi = 1;  n=9: #H0,#H1,#H2 = 1,9,9, chi = 1
+K = Q[x]/(x^2 + 1) completed above 2, [K:Q_p] = 2: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 4,256,4, chi = 1/16;  n=9: #H0,#H1,#H2 = 1,9,9, chi = 1
+K = Q[x]/(x^2 - 3) completed above 3, [K:Q_p] = 2: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 2,8,4, chi = 1;  n=9: #H0,#H1,#H2 = 1,729,9, chi = 1/81
+K = Q[x]/(x^2 + 3) completed above 3, [K:Q_p] = 2: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 2,8,4, chi = 1;  n=9: #H0,#H1,#H2 = 3,2187,9, chi = 1/81
+K = Q[x]/(x^2 + 1) completed above 3, [K:Q_p] = 2: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 4,16,4, chi = 1;  n=9: #H0,#H1,#H2 = 1,729,9, chi = 1/81
+K = Q[x]/(polcyclo(5)) completed above 5, [K:Q_p] = 4: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 4,16,4, chi = 1;  n=9: #H0,#H1,#H2 = 1,9,9, chi = 1
+K = Q[x]/(x^3 - 2) completed above 2, [K:Q_p] = 3: chi(mu_n) = |n|_K for n = 2,3,4,5,8,9: True;  n=4: #H0,#H1,#H2 = 2,512,4, chi = 1/64;  n=9: #H0,#H1,#H2 = 1,9,9, chi = 1
+</pre></div>
+
+== ראו גם ==
+* [[שדה מקומי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]
