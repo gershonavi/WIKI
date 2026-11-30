@@ -1119,7 +1119,7 @@ Additive number theory:
 - [x] Somer–Lucas pseudoprime
 - [x] Strong pseudoprime
 - [ ] Linear recurrence with constant coefficients
-- [ ] Skolem problem
+- [x] Skolem problem
 - [ ] Triangular array
 - [ ] Metaplectic group
 - [ ] Oscillator representation
