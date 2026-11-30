@@ -660,7 +660,7 @@ Additive number theory:
 - [ ] Arboreal Galois representation
 - [x] Arithmetic billiards
 - [x] Dudeney number
-- [ ] Eventually stable polynomial
+- [x] Eventually stable polynomial
 - [x] Factorion
 - [x] Juggler sequence
 - [x] Kaprekar's routine

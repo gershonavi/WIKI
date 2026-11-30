@@ -1,0 +1,97 @@
+פולינום לא קבוע עם מקדמים בשדה נקרא '''יציב בסופו של דבר''' (באנגלית: '''Eventually stable polynomial''') אם מספר הגורמים האי-פריקים של האיטרציה ה-<math>n</math>-ית של הפולינום קבוע החל ממקום מסוים, כפונקציה של <math>n</math>. המינוח הוא של רייף ג'ונס ואלון לוי,{{הערה|name=jl|1=<span dir="ltr">R. Jones, A. Levy, Eventually stable rational functions, Int. J. Number Theory 13 (2017), 2299–2318, arXiv:1603.00673.</span>|כיווון=שמאל}} שהכלילו את מושג היציבות שהציג לראשונה ר. אודוני.{{הערה|name=odoni|1=<span dir="ltr">R. W. K. Odoni, The Galois theory of iterates and composites of polynomials, Proc. London Math. Soc. 51 (1985), 385–414.</span>|כיווון=שמאל}} המושג שייך ל[[דינמיקה אריתמטית]].
+
+== הגדרה ==
+יהי <math>K</math> שדה ויהי <math>f\in K[x]</math> פולינום לא קבוע. הפולינום <math>f</math> נקרא '''יציב''' או '''אי-פריק דינמית''' אם לכל מספר טבעי <math>n</math>, ה[[הרכבת פונקציות|הרכבה]] ה-<math>n</math>-ית <math>f^n=f\circ f\circ\cdots\circ f</math> [[פולינום אי פריק|אי-פריקה]] מעל <math>K</math>.
+
+פולינום לא קבוע <math>g\in K[x]</math> נקרא '''<math>f</math>-יציב''' אם לכל מספר טבעי <math>n\ge1</math>, ההרכבה <math>g\circ f^n</math> אי-פריקה מעל <math>K</math>.
+
+הפולינום <math>f</math> נקרא '''יציב בסופו של דבר''' אם יש מספר טבעי <math>N</math> כך ש-<math>f^N</math> הוא מכפלה של גורמים <math>f</math>-יציבים. באופן שקול, <math>f</math> יציב בסופו של דבר אם יש מספרים טבעיים <math>N,r\ge1</math> כך שלכל <math>n\ge N</math> הפולינום <math>f^n</math> מתפרק ב-<math>K[x]</math> למכפלה של <math>r</math> גורמים אי-פריקים.
+
+== דוגמאות ==
+* אם <math>f=(x-\gamma)^2+c\in K[x]</math> כך ש-<math>-c</math> ו-<math>f^n(\gamma)</math> אינם ריבועים ב-<math>K</math> לכל <math>n\ge2</math>, אז <math>f</math> יציב. אם <math>K</math> [[שדה סופי]], שני התנאים שקולים.{{הערה|name=j12|1=<span dir="ltr">R. Jones, An iterative construction of irreducible polynomials reducible modulo every prime, J. Algebra 369 (2012), 114–128.</span>|כיווון=שמאל}} למשל, עבור <math>f=x^2+1</math> מעל <math>\mathbb Q</math>, <math>-1</math> אינו ריבוע, והאיברים <math>f^n(0)=2,5,26,677,\dots</math> (<math>n\ge2</math>) אינם ריבועים, ולכן <math>f</math> יציב: <math>f,f^2,f^3,f^4</math> כולם אי-פריקים (בדקנו בחישוב).
+* יהי <math>f=x^d+c\in K[x]</math>, כאשר <math>K</math> שדה שמאפיינו אינו מחלק את <math>d</math>. אם יש על <math>K</math> [[ערך מוחלט]] לא-ארכימדי בדיד שבו <math>|c|\lt1</math>, אז <math>f</math> יציב בסופו של דבר. בפרט, אם <math>K=\mathbb Q</math> ו-<math>c</math> אינו ההופכי של שלם, אז <math>x^d+c\in\mathbb Q[x]</math> יציב בסופו של דבר.{{הערה|name=hjm|1=<span dir="ltr">S. Hamblen, R. Jones, K. Madhu, The density of primes in orbits of z^d + c, IMRN 2015 (7), 1924–1958.</span>|כיווון=שמאל}}
+* <math>f=x^2-4=(x-2)(x+2)</math> אינו יציב, אך הוא יציב בסופו של דבר: לאיטרציות <math>f,f^2,f^3,f^4</math> יש בדיוק 2 גורמים אי-פריקים כל אחת. לעומת זאת, עבור <math>f=x^2-1</math>, שעבורו 0 נקודה מחזורית (<math>0\mapsto-1\mapsto0</math>), מספרי הגורמים (עם ריבוי) של <math>f,\dots,f^4</math> הם 2, 3, 5, 7 (בדקנו בחישוב).
+
+== הכללה לפונקציות רציונליות ולנקודות בסיס כלליות ==
+יהי <math>K</math> שדה ותהי <math>\phi\in K(x)</math> פונקציה רציונלית ממעלה 2 לפחות. יהי <math>\alpha\in K</math>. לכל <math>n\ge1</math> נכתוב <math>\phi^n(x)=f_n(x)/g_n(x)</math> עם <math>f_n,g_n\in K[x]</math> זרים. אומרים שהזוג <math>(\phi,\alpha)</math> '''יציב בסופו של דבר''' אם יש מספרים טבעיים <math>N,r</math> כך שלכל <math>n\ge N</math> הפולינום <math>f_n(x)-\alpha g_n(x)</math> מתפרק ב-<math>K[x]</math> למכפלה של <math>r</math> גורמים אי-פריקים. אם, בפרט, <math>r=1</math>, אומרים שהזוג <math>(\phi,\alpha)</math> '''יציב'''.
+
+ג'ונס ולוי הציעו ב-2017 את ההשערה הבאה:
+:'''השערה.''' יהי <math>K</math> שדה, תהי <math>\phi\in K(x)</math> פונקציה רציונלית ממעלה 2 לפחות, ויהי <math>\alpha\in K</math> נקודה שאינה מחזורית עבור <math>\phi</math>.
+:# אם <math>K</math> [[שדה מספרים]], הזוג <math>(\phi,\alpha)</math> יציב בסופו של דבר.
+:# אם <math>K</math> [[שדה פונקציות]] ו-<math>\phi</math> אינה איזוטריוויאלית, הזוג <math>(\phi,\alpha)</math> יציב בסופו של דבר.
+
+כמה מקרים של ההשערה הוכחו על ידי ג'ונס ולוי, על ידי המבלן ושותפיו ועל ידי דמארק ושותפיו.{{הערה|name=dem|1=<span dir="ltr">D. DeMark, W. Hindes, R. Jones, M. Misplon, M. Stoll, M. Stoneman, Eventually stable quadratic polynomials over Q, New York J. Math. 26 (2020), 526–561.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד סופר את הגורמים האי-פריקים של האיטרציות של <math>x^2+c</math> מעל <math>\mathbb Q</math>, ובודק מעל שדות סופיים <math>\mathbb F_p</math> את השקילות בין יציבות (עד האיטרציה החמישית) לבין תנאי אי-הריבועיות:
+<div dir="ltr"><pre>
+from sympy import symbols, factor_list, Rational, expand, Poly
+x = symbols("x")
+
+def iterate(c, n, gamma=0):
+    f = x
+    for _ in range(n):
+        f = expand((f - gamma) ** 2 + c)
+    return f
+
+def n_factors(poly):
+    return sum(m for _, m in factor_list(poly)[1])
+
+print("number of irreducible factors (with multiplicity) of f^1..f^4 over Q:")
+for c in [1, 2, -2, 3, Rational(1, 3), Rational(-1, 2), -4, -1]:
+    print("  f = x^2 + (%s):" % c, [n_factors(iterate(c, n)) for n in range(1, 5)])
+print("orbit of 0 under x^2 + 1:", [iterate(1, n).subs(x, 0) for n in range(1, 6)])
+
+def is_square_mod(a, p):
+    return a % p == 0 or pow(a % p, (p - 1) // 2, p) == 1
+
+def condition(c, p):                            # -c and f^n(0), n >= 2, are non-squares in F_p
+    if is_square_mod(-c, p):
+        return False
+    v, seen = c % p, set()                      # v = f(0)
+    while True:
+        v = (v * v + c) % p                     # f^n(0), n >= 2
+        if is_square_mod(v, p):
+            return False
+        if v in seen:
+            return True
+        seen.add(v)
+
+def stable_up_to(c, p, N):
+    for n in range(1, N + 1):
+        P = Poly(iterate(c, n), x, modulus=p)
+        if len(P.factor_list()[1]) != 1 or P.factor_list()[1][0][1] != 1:
+            return False
+    return True
+
+agree = total = 0
+for p in [3, 5, 7, 11, 13]:
+    for c in range(p):
+        total += 1
+        agree += condition(c, p) == stable_up_to(c, p, 5)
+print("finite fields F_3..F_13: criterion agrees with irreducibility of f^1..f^5 in", agree, "of", total, "cases")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+number of irreducible factors (with multiplicity) of f^1..f^4 over Q:
+  f = x^2 + (1): [1, 1, 1, 1]
+  f = x^2 + (2): [1, 1, 1, 1]
+  f = x^2 + (-2): [1, 1, 1, 1]
+  f = x^2 + (3): [1, 1, 1, 1]
+  f = x^2 + (1/3): [1, 1, 1, 1]
+  f = x^2 + (-1/2): [1, 1, 1, 1]
+  f = x^2 + (-4): [2, 2, 2, 2]
+  f = x^2 + (-1): [2, 3, 5, 7]
+orbit of 0 under x^2 + 1: [1, 2, 5, 26, 677]
+finite fields F_3..F_13: criterion agrees with irreducibility of f^1..f^5 in 39 of 39 cases
+</pre></div>
+
+== ראו גם ==
+* [[דינמיקה אריתמטית]]
+* [[הצגת גלואה עצית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:דינמיקה אריתמטית]]
+[[קטגוריה:פולינומים]]

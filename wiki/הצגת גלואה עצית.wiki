@@ -1,0 +1,119 @@
+ב[[דינמיקה אריתמטית]], '''הצגת גלואה עצית''' (באנגלית: '''Arboreal Galois representation''') היא הומומורפיזם רציף של חבורות מחבורת גלואה המוחלטת של שדה אל חבורת האוטומורפיזמים של [[עץ (תורת הגרפים)|עץ]] מושרש, רגולרי ואינסופי. חקר הצגות הגלואה העציות חוזר לעבודותיו של אודוני בשנות ה-80.
+
+== הגדרה ==
+יהי <math>K</math> שדה ויהי <math>K^{\mathrm{sep}}</math> הסגור הפריד שלו. חבורת גלואה <math>G_K</math> של ההרחבה <math>K^{\mathrm{sep}}/K</math> נקראת '''חבורת גלואה המוחלטת''' של <math>K</math>. זוהי חבורה פרוסופית, ולכן היא מצוידת בטופולוגיית קרול הטבעית שלה.
+
+עבור שלם חיובי <math>d</math>, יהי <math>T^d</math> העץ המושרש הרגולרי האינסופי מדרגה <math>d</math>: עץ אינסופי שבו צומת אחד מסומן כשורש, ולכל צומת יש בדיוק <math>d</math> צאצאים. אוטומורפיזם של <math>T^d</math> הוא פונקציה חד-חד-ערכית ועל של קבוצת הצמתים השומרת על הקשתות. החבורה <math>\mathrm{Aut}(T^d)</math> של כל האוטומורפיזמים של <math>T^d</math> היא גם היא חבורה פרוסופית, כי אפשר לראות אותה כגבול ההפוך של חבורות האוטומורפיזמים של תת-העצים הסופיים <math>T^d_n</math>, הנוצרים מכל הצמתים שמרחקם מהשורש לכל היותר <math>n</math>. חבורת האוטומורפיזמים של <math>T^d_n</math> איזומורפית ל-<math>S_d\wr S_d\wr\cdots\wr S_d</math>, [[חבורה אוליגומורפית#מכפלת זר|מכפלת הזר]] החוזרת של <math>n</math> עותקים של החבורה הסימטרית מדרגה <math>d</math>, שסדרה <math>(d!)^{1+d+\cdots+d^{n-1}}</math>.
+
+'''הצגת גלואה עצית''' היא הומומורפיזם רציף של חבורות <math>G_K\to\mathrm{Aut}(T^d)</math>.
+
+== הצגות עציות של פונקציות רציונליות ==
+המקור הטבעי ביותר להצגות גלואה עציות הוא תורת האיטרציות של פונקציות רציונליות מהישר הפרויקטיבי לעצמו. יהי <math>K</math> שדה ותהי <math>f:\mathbb P^1_K\to\mathbb P^1_K</math> פונקציה רציונלית ממעלה <math>d</math>. לכל <math>n\ge1</math> תהי <math>f^n=f\circ\cdots\circ f</math> ההרכבה ה-<math>n</math>-ית של <math>f</math> עם עצמה. יהי <math>\alpha\in K</math>, ונניח שלכל <math>n\ge1</math> הקבוצה <math>(f^n)^{-1}(\alpha)</math> מכילה <math>d^n</math> איברים של הסגור האלגברי <math>\overline K</math>. אז אפשר לבנות עץ <math>d</math>-ארי מושרש רגולרי אינסופי <math>T(f)</math> כך: השורש הוא <math>\alpha</math>, הצמתים במרחק <math>n</math> מ-<math>\alpha</math> הם איברי <math>(f^n)^{-1}(\alpha)</math>, וצומת <math>\gamma</math> במרחק <math>n+1</math> מחובר בקשת לצומת <math>\beta</math> במרחק <math>n</math> אם ורק אם <math>f(\gamma)=\beta</math>. למשל, עבור <math>f=x^2+1</math> ו-<math>\alpha=0</math>, הרמה הראשונה היא <math>\pm i</math>, והרמה השנייה היא <math>\pm\sqrt{-1\pm i}</math>.
+
+חבורת גלואה המוחלטת <math>G_K</math> פועלת על <math>T(f)</math> באוטומורפיזמים, וההומומורפיזם המושרה <math>\rho_{f,\alpha}:G_K\to\mathrm{Aut}(T(f))</math> רציף; הוא נקרא '''הצגת גלואה העצית המצורפת ל-<math>f</math> עם נקודת הבסיס <math>\alpha</math>'''. אפשר לראות בהצגות עציות של פונקציות רציונליות הכללה רחבה של הצגות גלואה על [[מודול טייט|מודולי טייט]] של יריעות אבליות.
+
+== הצגות עציות של פולינומים ריבועיים ==
+המקרה הלא-טריוויאלי הפשוט ביותר הוא של פולינומים ריבועיים מתוקנים. יהי <math>K</math> שדה שמאפיינו אינו 2, יהי <math>f=(x-a)^2+b\in K[x]</math>, ונבחר את נקודת הבסיס <math>\alpha=0</math>. '''המסלול הפוסט-קריטי המתוקן''' של <math>f</math> הוא הסדרה <math>c_1=-f(a)</math> ו-<math>c_n=f^n(a)</math> לכל <math>n\ge2</math>. טיעון רזולטנטות מראה ש-<math>(f^n)^{-1}(0)</math> מכילה <math>2^n</math> איברים לכל <math>n</math> אם ורק אם <math>c_n\ne0</math> לכל <math>n</math>.{{הערה|name=j08|1=<span dir="ltr">R. Jones, The density of prime divisors in the arithmetic dynamics of quadratic polynomials, J. London Math. Soc. 78 (2008), 523–544.</span>|כיווון=שמאל}} ב-1992 הוכיח מיכאל שטול את המשפט הבא:{{הערה|name=stoll|1=<span dir="ltr">M. Stoll, Galois groups over Q of some iterated polynomials, Arch. Math. 59 (1992), 239–244.</span>|כיווון=שמאל}}
+
+:'''משפט.''' ההצגה העצית <math>\rho_{f,0}</math> היא על אם ורק אם המרחב הנפרש על ידי <math>\{c_1,\dots,c_n\}</math> במרחב הווקטורי <math>K^*/(K^*)^2</math> מעל <math>\mathbb F_2</math> הוא מממד <math>n</math>, לכל <math>n\ge1</math>.
+
+הפולינומים הבאים מקיימים את תנאי משפט שטול, ולכן ההצגות העציות שלהם על:
+* עבור <math>K=\mathbb Q</math>, <math>f=x^2+a</math>, כאשר <math>a\in\mathbb Z</math> מקיים <math>a\gt0</math> ו-<math>a\equiv1,2\pmod4</math>, או <math>a\lt0</math>, <math>a\equiv0\pmod4</math> ו-<math>-a</math> אינו ריבוע. למשל, עבור <math>f=x^2+1</math> חבורת גלואה של <math>f^2=x^4+2x^2+2</math> היא מסדר 8, כלומר כל חבורת האוטומורפיזמים <math>S_2\wr S_2</math> של העץ מגובה 2 (בדקנו בחישוב).
+* יהי <math>k</math> שדה שמאפיינו אינו 2 ויהי <math>K=k(t)</math> שדה הפונקציות הרציונליות מעל <math>k</math>. אז ל-<math>f=x^2+t\in K[x]</math> יש הצגה עצית שהיא על.{{הערה|name=fm|1=<span dir="ltr">A. Ferraguti, G. Micheli, An equivariant isomorphism theorem for mod p reductions of arboreal Galois representations, Trans. Amer. Math. Soc. 373 (2020), 8525–8542.</span>|כיווון=שמאל}}
+
+== מעלות גבוהות והשערת אודוני ==
+ב-1985 ניסח אודוני את ההשערה הבאה:{{הערה|name=odoni|1=<span dir="ltr">R. W. K. Odoni, The Galois theory of iterates and composites of polynomials, Proc. London Math. Soc. 51 (1985), 385–414.</span>|כיווון=שמאל}}
+:'''השערה.''' יהי <math>K</math> [[שדה הילברטי]] ממאפיין 0, ויהי <math>n</math> שלם חיובי. אז יש פולינום <math>f\in K[x]</math> ממעלה <math>n</math> כך ש-<math>\rho_{f,0}</math> היא על.
+אף שבצורה כללית זו ההשערה הופרכה על ידי דיטמן וקדץ,{{הערה|name=dk|1=<span dir="ltr">P. Dittmann, B. Kadets, Odoni's conjecture on arboreal Galois representations is false, Proc. Amer. Math. Soc. 150 (2022), 3335–3343.</span>|כיווון=שמאל}} יש כמה תוצאות כאשר <math>K</math> [[שדה מספרים]]. בנדטו ויול הוכיחו את השערת אודוני עבור <math>K</math> שדה מספרים ו-<math>n</math> זוגי, וגם כאשר <math>[K:\mathbb Q]</math> ו-<math>n</math> שניהם אי-זוגיים,{{הערה|name=bj|1=<span dir="ltr">R. Benedetto, J. Juul, Odoni's conjecture for number fields, Bull. London Math. Soc. 51 (2019), 237–250.</span>|כיווון=שמאל}} ולופר הוכיחה, באופן בלתי תלוי, את ההשערה עבור <math>n</math> ראשוני ו-<math>K=\mathbb Q</math>.{{הערה|name=loop|1=<span dir="ltr">N. Looper, Dynamical Galois groups of trinomials and Odoni's conjecture, Bull. London Math. Soc. 51 (2019), 278–292.</span>|כיווון=שמאל}}
+
+== השערת האינדקס הסופי ==
+כאשר <math>K</math> שדה גלובלי ו-<math>f\in K(x)</math> פונקציה רציונלית ממעלה 2, מצפים שהתמונה של <math>\rho_{f,0}</math> תהיה "גדולה" ברוב המקרים. ההשערה הבאה, שניסח ג'ונס ב-2013, מכמתת זאת:{{הערה|name=j13|1=<span dir="ltr">R. Jones, Galois representations from pre-image trees: an arboreal survey, Actes de la Conférence Théorie des Nombres et Applications (2013), 107–136.</span>|כיווון=שמאל}}
+:'''השערה.''' יהי <math>K</math> שדה גלובלי ותהי <math>f\in K(x)</math> פונקציה רציונלית ממעלה 2, עם [[נקודה קריטית|נקודות קריטיות]] <math>\gamma_1,\gamma_2\in\mathbb P^1_K</math>. אז <math>[\mathrm{Aut}(T(f)):\mathrm{Im}(\rho_{f,0})]=\infty</math> אם ורק אם מתקיים לפחות אחד מהתנאים:
+:# <math>f</math> סופית פוסט-קריטית, כלומר המסלולים של <math>\gamma_1</math> ושל <math>\gamma_2</math> שניהם סופיים;
+:# יש <math>n\ge1</math> כך ש-<math>f^n(\gamma_1)=f^n(\gamma_2)</math>;
+:# 0 נקודה מחזורית של <math>f</math>;
+:# יש [[העתקת מביוס]] <math>m=\frac{ax+b}{cx+d}\in PGL_2(K)</math> המקבעת את 0, כך ש-<math>m\circ f\circ m^{-1}=f</math>.
+
+השערת ג'ונס נחשבת אנלוג דינמי למשפט התמונה הפתוחה של סר. כיוון אחד שלה ידוע: אם <math>f</math> מקיימת אחד מהתנאים, האינדקס אינסופי. בפרט, כאשר <math>f</math> סופית פוסט-קריטית, <math>\mathrm{Im}(\rho_{f,\alpha})</math> היא תת-חבורה סגורה, נוצרת סופית טופולוגית, של <math>\mathrm{Aut}(T(f))</math> לכל <math>\alpha\in K</math>. בכיוון השני, יול ושותפיה הוכיחו שאם [[השערת abc]] מתקיימת לשדות מספרים, <math>K</math> שדה מספרים ו-<math>f\in K[x]</math> פולינום ריבועי, אז האינדקס אינסופי אם ורק אם <math>f</math> סופית פוסט-קריטית או אינה [[פולינום יציב בסופו של דבר|יציבה בסופו של דבר]]. כאשר <math>f\in K[x]</math> פולינום ריבועי, התנאים (2) ו-(4) בהשערת ג'ונס לעולם אינם מתקיימים. ג'ונס ולוי שיערו ש-<math>f</math> יציב בסופו של דבר אם ורק אם 0 אינו נקודה מחזורית של <math>f</math>.{{הערה|name=jl|1=<span dir="ltr">R. Jones, A. Levy, Eventually stable rational functions, Int. J. Number Theory 13 (2017), 2299–2318.</span>|כיווון=שמאל}}
+
+== הצגות עציות אבליות ==
+ב-2020 ניסחו אנדרוז ופטשה את ההשערה הבאה:{{הערה|name=ap|1=<span dir="ltr">J. Andrews, C. Petsche, Abelian extensions in dynamical Galois theory, Algebra Number Theory 14 (2020), 1981–1999.</span>|כיווון=שמאל}}
+:'''השערה.''' יהי <math>K</math> שדה מספרים, יהי <math>f\in K[x]</math> פולינום ממעלה <math>d\ge2</math> ויהי <math>\alpha\in K</math>. אז <math>\mathrm{Im}(\rho_{f,\alpha})</math> אבלית אם ורק אם יש [[שורש יחידה]] <math>\zeta</math> כך שהזוג <math>(f,\alpha)</math> צמוד, מעל ההרחבה האבלית המרבית <math>K^{ab}</math>, ל-<math>(x^d,\zeta)</math> או ל-<math>(\pm T_d,\zeta+\zeta^{-1})</math>, כאשר <math>T_d</math> [[פולינומי צ'בישב|פולינום צ'בישב]] מהסוג הראשון ממעלה <math>d</math>.
+שני זוגות <math>(f,\alpha),(g,\beta)</math>, עם <math>f,g\in K(x)</math> ו-<math>\alpha,\beta\in K</math>, צמודים מעל הרחבה <math>L/K</math> אם יש העתקת מביוס <math>m\in PGL_2(L)</math> כך ש-<math>m\circ f\circ m^{-1}=g</math> ו-<math>m(\alpha)=\beta</math>; צמידות היא יחס שקילות. פולינומי צ'בישב שבהשערה הם בגרסה מנורמלת, הצמודה בהעתקת מביוס <math>2x</math> כך שיהיו מתוקנים. הוכח שההשערה של אנדרוז ופטשה נכונה עבור <math>K=\mathbb Q</math>.{{הערה|name=foz|1=<span dir="ltr">A. Ferraguti, A. Ostafe, U. Zannier, Cyclotomic and abelian points in backward orbits of rational functions, Adv. Math. 438 (2024), 109463.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד בודק את תנאי שטול עבור <math>x^2+a</math> (עד <math>n=5</math>) בעזרת וקטורי מעריכים מודולו 2 של החלקים חסרי-הריבועים, מחשב את חבורת גלואה של <math>f^2</math>, את סדרי מכפלות הזר, ואת עץ התמונות ההפוכות של 0 תחת <math>x^2+1</math>:
+<div dir="ltr"><pre>
+from sympy import symbols, Poly, galois_group, expand, factorint, factorial, nroots
+x = symbols("x")
+
+def orbit(a, n):                         # adjusted post-critical orbit of x^2 + a (critical point 0)
+    c, v = [-a], a
+    for _ in range(n - 1):
+        v = v * v + a
+        c.append(v)
+    return c
+
+def rank_mod2(vectors):
+    rows, rank = [v[:] for v in vectors], 0
+    ncols = len(rows[0]) if rows else 0
+    for col in range(ncols):
+        piv = next((r for r in range(rank, len(rows)) if rows[r][col]), None)
+        if piv is None:
+            continue
+        rows[rank], rows[piv] = rows[piv], rows[rank]
+        for r in range(len(rows)):
+            if r != rank and rows[r][col]:
+                rows[r] = [(p + q) % 2 for p, q in zip(rows[r], rows[rank])]
+        rank += 1
+    return rank
+
+def stoll(a, n=5):
+    cs = orbit(a, n)
+    if 0 in cs:
+        return False
+    facs = [factorint(abs(c)) for c in cs]
+    primes = sorted({p for f in facs for p in f})
+    vecs = [[1 if c < 0 else 0] + [f.get(p, 0) % 2 for p in primes] for c, f in zip(cs, facs)]
+    return all(rank_mod2(vecs[:k]) == k for k in range(1, n + 1))
+
+family = [a for a in range(-40, 41) if (a > 0 and a % 4 in (1, 2)) or (a < 0 and a % 4 == 0 and int((-a) ** 0.5) ** 2 != -a)]
+print("Stoll's condition (n <= 5) holds for all a in the family, |a| <= 40:", all(stoll(a) for a in family))
+print("fails for a = -1 (0 periodic):", stoll(-1), "  a = -4 (-a square):", stoll(-4))
+
+for a in [1, 2, 5, -8, -12]:
+    f2 = expand((x ** 2 + a) ** 2 + a)
+    print("a = %3d: Galois group of f^2 = %s has order %d" % (a, f2, galois_group(Poly(f2, x))[0].order()))
+
+print("|Aut(T^2_n)| = 2^(2^n - 1):", [2 ** (2 ** n - 1) for n in range(1, 5)],
+      "  |S_3 wr S_3| =", factorial(3) ** 4)
+
+level = [0]
+for n in range(1, 4):
+    level = [r for b in level for r in nroots(x ** 2 + 1 - b, n=12)]
+    print("level %d of the preimage tree of 0 under x^2 + 1: %d distinct points" % (n, len({complex(r) for r in level})))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Stoll's condition (n <= 5) holds for all a in the family, |a| <= 40: True
+fails for a = -1 (0 periodic): False   a = -4 (-a square): False
+a =   1: Galois group of f^2 = x**4 + 2*x**2 + 2 has order 8
+a =   2: Galois group of f^2 = x**4 + 4*x**2 + 6 has order 8
+a =   5: Galois group of f^2 = x**4 + 10*x**2 + 30 has order 8
+a =  -8: Galois group of f^2 = x**4 - 16*x**2 + 56 has order 8
+a = -12: Galois group of f^2 = x**4 - 24*x**2 + 132 has order 8
+|Aut(T^2_n)| = 2^(2^n - 1): [2, 8, 128, 32768]   |S_3 wr S_3| = 1296
+level 1 of the preimage tree of 0 under x^2 + 1: 2 distinct points
+level 2 of the preimage tree of 0 under x^2 + 1: 4 distinct points
+level 3 of the preimage tree of 0 under x^2 + 1: 8 distinct points
+</pre></div>
+
+== ראו גם ==
+* [[פולינום יציב בסופו של דבר]]
+* [[הצגת גלואה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:דינמיקה אריתמטית]]
+[[קטגוריה:תורת גלואה]]
