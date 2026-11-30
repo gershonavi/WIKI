@@ -1020,7 +1020,7 @@ Additive number theory:
 - [ ] Mordellic variety
 - [ ] Nevanlinna invariant
 - [ ] Principal homogeneous space
-- [ ] Quasi-algebraically closed field
+- [x] Quasi-algebraically closed field
 - [ ] Rational point
 - [ ] Severi–Brauer variety
 - [ ] Tsen rank

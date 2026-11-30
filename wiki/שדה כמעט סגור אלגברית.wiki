@@ -1,0 +1,140 @@
+ב[[מתמטיקה]], שדה <math>F</math> נקרא '''כמעט סגור אלגברית''' (באנגלית: '''quasi-algebraically closed''', או '''<math>C_1</math>''') אם לכל פולינום הומוגני לא קבוע <math>P</math> מעל <math>F</math> יש אפס לא טריוויאלי, בתנאי שמספר המשתנים שלו גדול ממעלתו. את רעיון השדות הכמעט סגורים אלגברית חקר צ'יונג-צה צנג, תלמיד של [[אמי נתר]], במאמר מ-1936, ואחריו סרז' לאנג בעבודת הדוקטור שלו בפרינסטון ב-1951 ובמאמר מ-1952. הרעיון עצמו מיוחס למנחה של לאנג, [[אמיל ארטין]].{{הערה|<span dir="ltr">C. Tsen, Zur Stufentheorie der Quasi-algebraisch-Abgeschlossenheit kommutativer Körper, J. Chinese Math. Soc. (1936), 81–92; S. Lang, On quasi algebraic closure, Annals of Mathematics 55 (1952), 373–390; M. J. Greenberg, Lectures on Forms in Many Variables, W. A. Benjamin (1969); F. Lorenz, Algebra, Volume II, Springer (2008), 109–126.</span>|כיווון=שמאל}}
+
+באופן פורמלי: אם <math>P</math> פולינום הומוגני לא קבוע במשתנים <math>X_1,\ldots,X_N</math> ממעלה <math>d</math> המקיימת <math>d<N</math>, אז יש לו אפס לא טריוויאלי מעל <math>F</math>: יש <math>x_i\in F</math>, לא כולם 0, כך ש-<math>P(x_1,\ldots,x_N)=0</math>. בשפה גאומטרית, למשטח-העל ש-<math>P</math> מגדיר, ממימד <math>N-2</math> ב[[מרחב פרויקטיבי|מרחב הפרויקטיבי]] <math>\mathbb P^{N-1}</math>, יש נקודה מעל <math>F</math>.{{הערה|name=dim|1=<span dir="ltr">The English article speaks of "the hypersurface defined by P, in projective space of degree N − 2". A form in N variables defines a hypersurface of dimension N − 2 in the projective space P^{N−1} of dimension N − 1; "degree" there should be "dimension", and it refers to the hypersurface, not to the ambient projective space.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+* כל [[שדה סגור אלגברית]] הוא כמעט סגור אלגברית; למעשה, לכל פולינום הומוגני בשני משתנים לפחות מעל שדה סגור אלגברית יש אפס לא טריוויאלי.
+* כל [[שדה סופי]] כמעט סגור אלגברית, לפי [[משפט שבלה–וורנינג]].
+* שדות פונקציות אלגבריים ממימד 1 מעל שדות סגורים אלגברית הם כמעט סגורים אלגברית, לפי משפט צנג.
+* ההרחבה הבלתי מסועפת המקסימלית של שדה שלם עם הערכה בדידה ושדה שאריות מושלם היא כמעט סגורה אלגברית.
+* שדה שלם עם הערכה בדידה ושדה שאריות סגור אלגברית הוא כמעט סגור אלגברית, לפי תוצאה של לאנג.
+* שדה פסאודו-סגור אלגברית ממאפיין אפס הוא כמעט סגור אלגברית.
+
+== תכונות ==
+* כל הרחבה אלגברית של שדה כמעט סגור אלגברית היא כמעט סגורה אלגברית.
+* [[חבורת בראואר]] של הרחבה סופית של שדה כמעט סגור אלגברית טריוויאלית.
+* לשדה כמעט סגור אלגברית ממד קוהומולוגי 1 לכל היותר.
+
+== שדות <math>C_k</math> ==
+השדות הכמעט סגורים אלגברית נקראים גם <math>C_1</math>. באופן כללי יותר, שדה <math>C_k</math> הוא שדה שבו לכל פולינום הומוגני ממעלה <math>d</math> ב-<math>N</math> משתנים יש אפס לא טריוויאלי, בתנאי ש-<math>d^k<N</math>, עבור <math>k\ge1</math>. התנאי הוצג ונחקר לראשונה על ידי לאנג. אם שדה הוא <math>C_i</math>, כך גם כל הרחבה סופית שלו. שדות <math>C_0</math> הם בדיוק השדות הסגורים אלגברית. לאנג ונגאטה הוכיחו שאם שדה הוא <math>C_k</math>, כל הרחבה שלו מדרגת טרנסצנדנטיות <math>n</math> היא <math>C_{k+n}</math>. ה-<math>k</math> הקטן ביותר שעבורו <math>K</math> הוא <math>C_k</math> (או <math>\infty</math> אם אין כזה) נקרא '''הממד הדיופנטי''' <math>dd(K)</math> של <math>K</math>.
+
+=== שדות <math>C_1</math> ===
+כל שדה סופי הוא <math>C_1</math>.
+
+=== שדות <math>C_2</math> ===
+נניח ש-<math>k</math> שדה <math>C_2</math>. אז:
+* לכל [[חוג עם חילוק]] <math>D</math> שמרכזו <math>k</math> וממימד סופי מעליו, הנורמה המצומצמת <math>D^*\to k^*</math> על.
+* כל [[תבנית ריבועית]] ב-5 משתנים או יותר מעל <math>k</math> איזוטרופית.
+
+==== השערת ארטין ====
+ארטין שיער ששדות p-אדיים הם <math>C_2</math>, אבל גי טרז'ניאן מצא דוגמאות נגדיות p-אדיות לכל <math>p</math> (ראו [[משפט בראואר על תבניות]]). [[משפט אקס–קוכן]] השתמש בשיטות מתורת המודלים כדי להראות שהשערת ארטין נכונה עבור <math>\mathbb Q_p</math> כש-<math>p</math> גדול מספיק (בתלות ב-<math>d</math>).
+
+=== שדות <math>C_k</math> חלשים ===
+שדה <math>K</math> הוא <math>C_{k,d}</math> חלש אם לכל פולינום הומוגני ממעלה <math>d</math> ב-<math>N</math> משתנים עם <math>d^k<N</math>, הקבוצה הסגורה בטופולוגיית זריצקי <math>V(f)</math> מכילה תת-יריעה שהיא סגורה (בטופולוגיית זריצקי) מעל <math>K</math>. שדה שהוא <math>C_{k,d}</math> חלש לכל <math>d</math> הוא <math>C_k</math> חלש. תכונות:
+* שדה <math>C_k</math> הוא <math>C_k</math> חלש.
+* שדה פסאודו-סגור אלגברית מושלם שהוא <math>C_k</math> חלש הוא <math>C_k</math>.
+* שדה <math>K</math> הוא <math>C_{k,d}</math> חלש אם ורק אם לכל תבנית המקיימת את התנאים יש נקודה המוגדרת מעל שדה שהוא הרחבה ראשונית של <math>K</math>.
+* אם שדה הוא <math>C_k</math> חלש, כל הרחבה שלו מדרגת טרנסצנדנטיות <math>n</math> היא <math>C_{k+n}</math> חלשה.
+* כל הרחבה של שדה סגור אלגברית היא <math>C_1</math> חלשה.
+* כל שדה שחבורת גלואה המוחלטת שלו פרו-ציקלית הוא <math>C_1</math> חלש.
+* כל שדה ממאפיין חיובי הוא <math>C_2</math> חלש.
+* אם שדה המספרים הרציונליים <math>\mathbb Q</math> ושדות הפונקציות <math>\mathbb F_p(t)</math> הם <math>C_1</math> חלשים, אז כל שדה הוא <math>C_1</math> חלש.
+
+== בדיקה מספרית ==
+הקוד בודק, עבור תבניות אקראיות מעל <math>\mathbb F_p</math> עם <math>d<N</math>, שמספר האפסים ב-<math>\mathbb F_p^N</math> מתחלק ב-<math>p</math> (ולכן יש אפס לא טריוויאלי), ושעם <math>N=d</math> זה לא מספיק: תבנית הנורמה של <math>\mathbb F_{p^d}/\mathbb F_p</math> אנאיזוטרופית (למשל <math>x^2-2y^2</math> מעל <math>\mathbb F_3</math>, ותבנית הנורמה הקובית של <math>\mathbb F_8/\mathbb F_2</math>). מעל <math>\mathbb F_3(t)</math>, שהוא <math>C_2</math> לפי לאנג ונגאטה, הוא מוצא אפס פולינומי לתבניות ריבועיות אקראיות ב-5 משתנים, ולתבנית <math>x^2-2y^2-tz^2+2tw^2</math> ב-4 משתנים אין אפס כזה (היא אנאיזוטרופית, לפי שיקול של הערכה <math>t</math>-אדית).
+
+== קוד ==
+<div dir="ltr"><pre>
+import itertools, random
+random.seed(5)
+
+# 1. finite fields are C_1 (Chevalley-Warning): a form of degree d in N > d variables over F_p has a nontrivial zero;
+#    moreover the number of zeros in F_p^N is divisible by p.
+def random_form(p, d, N):
+    mons = list(itertools.combinations_with_replacement(range(N), d))
+    return {m: random.randrange(p) for m in mons}
+def ev(form, v, p):
+    s = 0
+    for m, c in form.items():
+        t = c
+        for i in m: t *= v[i]
+        s += t
+    return s % p
+for p, d, N in ((3, 2, 3), (5, 2, 3), (3, 3, 4), (5, 3, 4), (2, 4, 5), (3, 4, 5)):
+    counts = []
+    for _ in range(20):
+        F = random_form(p, d, N)
+        counts.append(sum(1 for v in itertools.product(range(p), repeat=N) if ev(F, v, p) == 0))
+    print("F_%d, degree %d, %d variables: number of zeros of 20 random forms divisible by p and > 1: %s" % (p, d, N, all(c % p == 0 and c > 1 for c in counts)))
+# N = d is not enough: the norm form of F_{p^d}/F_p is anisotropic in d variables
+for p in (3, 5, 7):
+    a = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
+    print("F_%d: x^2 - %d y^2 has only the trivial zero:" % (p, a), [(x, y) for x in range(p) for y in range(p) if (x * x - a * y * y) % p == 0] == [(0, 0)])
+p = 2   # norm form of F_8/F_2 in 3 variables (degree 3): N(x + y w + z w^2), w^3 = w + 1
+def mul(u, v):
+    r = [0] * 5
+    for i in range(3):
+        for j in range(3): r[i + j] ^= u[i] & v[j]
+    for k in (4, 3):                       # w^3 = w + 1
+        if r[k]: r[k] = 0; r[k - 3] ^= 1; r[k - 2] ^= 1
+    return r[:3]
+def norm(u):                               # u * u^2 * u^4
+    u2 = mul(u, u); u4 = mul(u2, u2); n = mul(mul(u, u2), u4); return n[0]
+print("F_2: the cubic norm form N_{F_8/F_2} in 3 variables vanishes only at 0:", [u for u in itertools.product((0, 1), repeat=3) if norm(list(u)) == 0] == [(0, 0, 0)])
+
+# 2. C_2: over F_3(t) every quadratic form in 5 variables is isotropic (Lang-Nagata: F_q(t) is C_2);
+#    search for polynomial zeros of small degree for random forms with coefficients of degree <= 1.
+P = 3
+def pmul(a, b):
+    out = [0] * (len(a) + len(b) - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b): out[i + j] = (out[i + j] + x * y) % P
+    return out
+def padd(a, b):
+    n = max(len(a), len(b)); return [((a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0)) % P for i in range(n)]
+def find_zero(coeffs, deg):
+    polys = [list(c) for c in itertools.product(range(P), repeat=deg + 1)]
+    sq = {tuple(q): pmul(q, q) for q in polys}
+    for v in itertools.product(polys, repeat=5):
+        if not any(any(q) for q in v): continue
+        s = [0]
+        for c, q in zip(coeffs, v): s = padd(s, pmul(c, sq[tuple(q)]))
+        if not any(s): return v
+    return None
+found = 0
+for _ in range(5):
+    coeffs = [[random.randrange(P), random.randrange(1, P)] for _ in range(5)]      # a_i = c0 + c1 t, nonzero
+    z = find_zero(coeffs, 1)
+    found += z is not None
+print("F_3(t): random diagonal quadratic forms in 5 variables with a zero of degree <= 1: %d of 5" % found)
+# 4 variables are not enough: x^2 - 2y^2 - t z^2 + 2t w^2 has no zero with polynomials of degree <= 1
+print("F_3(t): x^2 - 2y^2 - t z^2 + 2t w^2: zero of degree <= 1 in 4 variables:",
+      (lambda: next((v for v in itertools.product([list(c) for c in itertools.product(range(P), repeat=2)], repeat=4)
+                     if any(any(q) for q in v) and not any(padd(padd(pmul(v[0], v[0]), pmul([1], pmul([P - 2], pmul(v[1], v[1])))),
+                                                           padd(pmul([0, P - 1], pmul(v[2], v[2])), pmul([0, 2], pmul(v[3], v[3])))))), None))())
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F_3, degree 2, 3 variables: number of zeros of 20 random forms divisible by p and > 1: True
+F_5, degree 2, 3 variables: number of zeros of 20 random forms divisible by p and > 1: True
+F_3, degree 3, 4 variables: number of zeros of 20 random forms divisible by p and > 1: True
+F_5, degree 3, 4 variables: number of zeros of 20 random forms divisible by p and > 1: True
+F_2, degree 4, 5 variables: number of zeros of 20 random forms divisible by p and > 1: True
+F_3, degree 4, 5 variables: number of zeros of 20 random forms divisible by p and > 1: True
+F_3: x^2 - 2 y^2 has only the trivial zero: True
+F_5: x^2 - 2 y^2 has only the trivial zero: True
+F_7: x^2 - 3 y^2 has only the trivial zero: True
+F_2: the cubic norm form N_{F_8/F_2} in 3 variables vanishes only at 0: True
+F_3(t): random diagonal quadratic forms in 5 variables with a zero of degree <= 1: 5 of 5
+F_3(t): x^2 - 2y^2 - t z^2 + 2t w^2: zero of degree <= 1 in 4 variables: None
+</pre></div>
+
+== ראו גם ==
+* [[משפט בראואר על תבניות]]
+* [[משפט אקס–קוכן]]
+* [[משפט שבלה–וורנינג]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

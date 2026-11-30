@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1103)
+## ערכים (1104)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1239,6 +1239,7 @@
 * [שדה CM](pages/%D7%A9%D7%93%D7%94%20CM.md) – CM-field
 * [שדה דו-ריבועי](pages/%D7%A9%D7%93%D7%94%20%D7%93%D7%95-%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99.md) – Biquadratic field
 * [שדה כמו-סופי](pages/%D7%A9%D7%93%D7%94%20%D7%9B%D7%9E%D7%95-%D7%A1%D7%95%D7%A4%D7%99.md) – Quasi-finite field
+* [שדה כמעט סגור אלגברית](pages/%D7%A9%D7%93%D7%94%20%D7%9B%D7%9E%D7%A2%D7%98%20%D7%A1%D7%92%D7%95%D7%A8%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md) – Quasi-algebraically closed field
 * [שדה מדומה לחלוטין](pages/%D7%A9%D7%93%D7%94%20%D7%9E%D7%93%D7%95%D7%9E%D7%94%20%D7%9C%D7%97%D7%9C%D7%95%D7%98%D7%99%D7%9F.md) – Totally imaginary number field
 * [שדה מונוגני](pages/%D7%A9%D7%93%D7%94%20%D7%9E%D7%95%D7%A0%D7%95%D7%92%D7%A0%D7%99.md) – Monogenic field
 * [שדה מחלקת הטבעת](pages/%D7%A9%D7%93%D7%94%20%D7%9E%D7%97%D7%9C%D7%A7%D7%AA%20%D7%94%D7%98%D7%91%D7%A2%D7%AA.md) – Ring class field
