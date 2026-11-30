@@ -1,0 +1,144 @@
+ב[[מתמטיקה]], ובפרט בקומבינטוריקה של מילים, '''מילת פיבונאצ'י''' (באנגלית: '''Fibonacci word''') היא סדרה מסוימת של ספרות בינאריות (או של סמלים מכל אלפבית בן שתי אותיות), הנוצרת על ידי [[שרשור]] חוזר באותו אופן שבו [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]] נוצרים על ידי חיבור חוזר. זוהי דוגמה מובהקת למילה שטורמית, ובפרט למילה מורפית.
+
+השם "מילת פיבונאצ'י" שימש גם לאיברים של [[שפה פורמלית]] <math>L</math> המורכבת ממחרוזות של אפסים ואחדים שאין בהן שני אחדים סמוכים. כל רישא של מילת פיבונאצ'י המסוימת שייכת ל-<math>L</math>, אבל גם מחרוזות רבות אחרות. מספר האיברים ב-<math>L</math> בכל אורך הוא מספר פיבונאצ'י.
+
+== הגדרה ==
+יהי <math>S_0=0</math> ו-<math>S_1=01</math>, ו-<math>S_n=S_{n-1}S_{n-2}</math> (השרשור של המילה הקודמת ושל זו שלפניה). מילת פיבונאצ'י האינסופית <math>S_\infty</math> היא הגבול, כלומר הסדרה האינסופית (היחידה) המכילה כל <math>S_n</math> כרישא:
+:<math>S_0=0,\ S_1=01,\ S_2=010,\ S_3=01001,\ S_4=01001010,\ S_5=0100101001001,\ \ldots</math>
+האיברים הראשונים של מילת פיבונאצ'י האינסופית הם 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, ... ({{OEIS|A003849}}).
+
+=== נוסחה סגורה ===
+הספרה ה-<math>n</math>-ית של המילה (כשהמנייה מתחילה מ-<math>n=1</math>) היא <math>2+\lfloor n\varphi\rfloor-\lfloor(n+1)\varphi\rfloor</math>, כאשר <math>\varphi</math> הוא [[יחס הזהב]]. כתוצאה מכך, מילת פיבונאצ'י האינסופית היא סדרת החיתוך של ישר בעל שיפוע <math>1/\varphi=\varphi-1</math>.
+
+=== כללי החלפה ===
+דרך אחרת לעבור מ-<math>S_n</math> ל-<math>S_{n+1}</math> היא להחליף כל 0 בזוג 01 וכל 1 ב-0. לחלופין, אפשר לייצר ישירות את כל המילה האינסופית בתהליך הבא: מתחילים עם סמן המצביע על הספרה היחידה 0; בכל צעד, אם הסמן מצביע על 0 מוסיפים 1, 0 לסוף המילה, ואם על 1 מוסיפים 0; ומזיזים את הסמן מקום אחד ימינה.
+
+מילה אינסופית דומה, הנקראת לעיתים '''סדרת הארנבים''', נוצרת בתהליך דומה עם כלל החלפה שונה: כשהסמן מצביע על 0 מוסיפים 1, וכשהוא מצביע על 1 מוסיפים 0, 1. הסדרה המתקבלת מתחילה ב-0, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, ...; היא נבדלת ממילת פיבונאצ'י רק באופן טריוויאלי: היא 0 ואחריו המשלים של מילת פיבונאצ'י. הספרה ה-<math>n</math>-ית שלה היא <math>\lfloor n\varphi\rfloor-\lfloor(n-1)\varphi\rfloor-1</math>.
+
+== דיון ==
+המילה קשורה לסדרת פיבונאצ'י בכך שהחיבור של מספרים בהגדרה האינדוקטיבית מוחלף בשרשור מחרוזות. לכן אורכה של <math>S_n</math> הוא <math>F_{n+2}</math>, מספר האחדים בה הוא <math>F_n</math> ומספר האפסים בה הוא <math>F_{n+1}</math>.
+
+== תכונות נוספות ==
+* מילת פיבונאצ'י האינסופית אינה מחזורית, ואף אינה מחזורית בסופו של דבר.
+* שתי האותיות האחרונות של מילות פיבונאצ'י הן לסירוגין 01 ו-10.
+* השמטת שתי האותיות האחרונות של מילת פיבונאצ'י, או הוספת המשלים של שתי האותיות האחרונות בתחילתה, יוצרת [[פלינדרום]]. למשל, <math>01S_4=0101001010</math> הוא פלינדרום. צפיפות הפלינדרומים של מילת פיבונאצ'י האינסופית היא לכן <math>1/\varphi</math>, הערך הגדול ביותר האפשרי למילים לא מחזוריות.{{הערה|name=ab|1=<span dir="ltr">B. Adamczewski, Y. Bugeaud, Transcendence and diophantine approximation, in: V. Berthé, M. Rigo (eds.), Combinatorics, Automata, and Number Theory, Cambridge University Press (2010), chapter 8.</span>|כיווון=שמאל}}
+* במילה האינסופית היחס (מספר האותיות)/(מספר האפסים) הוא <math>\varphi</math>, וכך גם היחס בין מספר האפסים למספר האחדים.
+* המילה '''מאוזנת''': לכל שתי תת-מילים באותו אורך, ההפרש בין מספרי האחדים בהן אינו עולה על 1.{{הערה|name=lo|1=<span dir="ltr">M. Lothaire, Algebraic Combinatorics on Words, Cambridge University Press (2011), pp. 11, 47; J. Berstel, Fibonacci words — a survey, in: The Book of L, Springer (1986), p. 13; J.-P. Allouche, J. Shallit, Automatic Sequences, Cambridge University Press (2003), p. 37.</span>|כיווון=שמאל}}
+* תת-המילים 11 ו-000 אינן מופיעות בה.
+* פונקציית הסיבוכיות שלה היא <math>n+1</math>: יש בה <math>n+1</math> תת-מילים שונות באורך <math>n</math> (למשל, 4 תת-מילים באורך 3: 001, 010, 100, 101). מכיוון שהיא גם לא מחזורית, זוהי סיבוכיות מינימלית, ולכן זו מילה שטורמית, בעלת שיפוע <math>1/\varphi</math>; היא המילה הסטנדרטית שנוצרת על ידי סדרת ההכוונה <math>(1,1,1,\ldots)</math>.
+* המילה חוזרת: כל תת-מילה מופיעה אינסוף פעמים. אם <math>u</math> תת-מילה, גם ההיפוך שלה הוא תת-מילה, והמחזור הקטן ביותר של <math>u</math> הוא מספר פיבונאצ'י.
+* השרשור של שתי מילות פיבונאצ'י עוקבות הוא "כמעט קומוטטיבי": <math>S_{n+1}=S_nS_{n-1}</math> ו-<math>S_{n-1}S_n</math> נבדלות רק בשתי האותיות האחרונות.
+* המספר <math>0.010010100\ldots</math>, שספרותיו הן ספרות מילת פיבונאצ'י, הוא [[מספר טרנסצנדנטי|טרנסצנדנטי]].
+* האותיות 1 נמצאות במקומות <math>\lfloor n\varphi^2\rfloor</math> (סדרת ויטהוף העליונה, {{OEIS|A001950}}), והאותיות 0 במקומות <math>\lfloor n\varphi\rfloor</math> (סדרת ויטהוף התחתונה, {{OEIS|A000201}}); ראו גם [[מערך ויטהוף]].
+* ההתפלגות של <math>F_k</math> נקודות על מעגל היחידה, המוצבות ברצף עם כיוון השעון בהפרשים של זווית הזהב <math>2\pi/\varphi^2</math>, יוצרת דוגמה של שני אורכי קשתות, <math>2\pi/\varphi^{k-1}</math> ו-<math>2\pi/\varphi^k</math>, שהיא <math>S_{k-1}</math> אם מתחילים בנקודה הקרובה ביותר לנקודה הראשונה בכיוון השעון, כאשר 0 מתאים למרחק הארוך ו-1 לקצר.
+* המילה מכילה חזרות של 3 תת-מילים זהות רצופות, אבל לא של 4. המעריך הקריטי שלה הוא <math>2+\varphi\approx3.618</math>, הקטן ביותר מבין כל המילים השטורמיות.
+* מילת פיבונאצ'י האינסופית מצוטטת לעיתים קרובות כמקרה הגרוע ביותר לאלגוריתמים המחפשים חזרות במחרוזת.
+* זו מילה מורפית, הנוצרת על ידי האנדומורפיזם <math>0\to01</math>, <math>1\to0</math>.
+* האיבר ה-<math>n</math>-י (כשהמנייה מתחילה מ-<math>n=0</math>) הוא 1 אם ייצוג צקנדורף של <math>n</math> כולל את 1, ו-0 אחרת (ראו [[קידוד פיבונאצ'י]]).
+* את ספרות המילה אפשר לקבל ממספרי פיבבינרי (מספרים שבייצוגם הבינארי אין שני אחדים סמוכים) מודולו 2.
+* מילת פיבונאצ'י האינסופית היא, בעצם, המילה הבינארית האינסופית היחידה שנמנעת מ-11, מ-000, מ-10101 ומחזקות רביעיות.
+
+== שימושים ==
+בניות המבוססות על פיבונאצ'י משמשות למידול מערכות פיזיקליות בעלות סדר לא מחזורי, כמו [[קוואזי-גביש|קוואזי-גבישים]], ובהקשר זה מילת פיבונאצ'י נקראת גם '''קוואזי-גביש פיבונאצ'י'''. נעשה שימוש בטכניקות של גידול גבישים כדי לגדל גבישים בעלי שכבות לפי מילת פיבונאצ'י ולחקור את תכונות פיזור האור שלהם.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import isqrt
+from fractions import Fraction
+
+S = ["0", "01"]
+while len(S[-1]) < 300000: S.append(S[-1] + S[-2])
+w = S[-1]                                   # a long prefix of the infinite Fibonacci word
+F = [0, 1]
+while len(F) < 60: F.append(F[-1] + F[-2])
+print("S_0..S_5:", S[:6])
+print("|S_n| = F(n+2), ones = F(n), zeros = F(n+1):",
+      all(len(S[n]) == F[n + 2] and S[n].count("1") == F[n] and S[n].count("0") == F[n + 1] for n in range(len(S))))
+fl = lambda n: (n + isqrt(5 * n * n)) // 2          # floor(n phi), exact
+N = len(w)
+print("digit n (n = 1, 2, ...) = 2 + floor(n phi) - floor((n+1) phi):", all(int(w[n - 1]) == 2 + fl(n) - fl(n + 1) for n in range(1, N)))
+t = "0"
+while len(t) < N: t = "".join("01" if c == "0" else "0" for c in t)
+print("morphism 0 -> 01, 1 -> 0:", t[:N] == w)
+c, i = "0", 0
+while len(c) < N: c += "10" if c[i] == "0" else "0"; i += 1
+print("cursor process (0 -> append 10, 1 -> append 0):", c[:N] == w)
+rab, i = "0", 0
+while len(rab) < N: rab += "1" if rab[i] == "0" else "01"; i += 1
+print("rabbit sequence:", rab[:16], "= 0 followed by the complement of the Fibonacci word:",
+      rab[:N] == ("0" + w.translate(str.maketrans("01", "10")))[:N],
+      "; closed form floor(n phi) - floor((n-1) phi) - 1:", all(int(rab[n - 1]) == fl(n) - fl(n - 1) - 1 for n in range(1, N)))
+print("last two letters of S_1, S_2, ...:", [s[-2:] for s in S[1:9]])
+pal = lambda s: s == s[::-1]
+print("S_n without its last two letters is a palindrome (n >= 2):", all(pal(s[:-2]) for s in S[2:]),
+      "; complement of last two letters + S_n is a palindrome:", all(pal(s[-2:].translate(str.maketrans("01", "10")) + s) for s in S[2:]),
+      "e.g.", "01" + S[4])
+print("ratios: letters/zeros = %.6f, zeros/ones = %.6f, phi = %.6f" % (N / w.count("0"), w.count("0") / w.count("1"), (1 + 5 ** .5) / 2))
+M = 20000; v = w[:M]
+print("11 occurs: %s, 000 occurs: %s" % ("11" in v, "000" in v))
+print("number of distinct subwords of length n = n + 1 (n <= 60):", all(len({v[j:j + n] for j in range(M - n)}) == n + 1 for n in range(1, 61)))
+bal = all(max(s) - min(s) <= 1 for n in range(1, 60) for s in [[v[j:j + n].count("1") for j in range(M - n)]])
+print("balanced (ones in factors of equal length differ by at most 1):", bal)
+subs = {v[j:j + n] for n in range(1, 25) for j in range(M - n)}
+print("closed under reversal:", all(s[::-1] in subs for s in subs))
+def least_period(s): return next(p for p in range(1, len(s) + 1) if all(s[k] == s[k + p] for k in range(len(s) - p)))
+print("least periods of all subwords of length <= 24 are Fibonacci numbers:", all(least_period(s) in F for s in subs))
+print("S_n S_(n-1) and S_(n-1) S_n differ only in the last two letters:",
+      all((S[n] + S[n - 1])[:-2] == (S[n - 1] + S[n])[:-2] and (S[n] + S[n - 1])[-2:] != (S[n - 1] + S[n])[-2:] for n in range(1, 18)))
+ones = [k for k in range(1, 5000) if w[k - 1] == "1"]; zeros = [k for k in range(1, 5000) if w[k - 1] == "0"]
+print("1s at floor(n phi^2), 0s at floor(n phi) (1-indexed):", ones == [fl(n) + n for n in range(1, len(ones) + 1)] and zeros == [fl(n) for n in range(1, len(zeros) + 1)])
+# repetitions: largest exponent of a factor (length / least period), over factors of the prefix of length 3000
+best = Fraction(0)
+u = w[:3000]
+for p in range(1, 800):
+    run = 0
+    for k in range(len(u) - p):
+        run = run + 1 if u[k] == u[k + p] else 0
+        best = max(best, Fraction(run + p, p))
+print("largest repetition exponent in a prefix of length 3000: %.4f (cubes occur: %s, fourth powers: %s); 2 + phi = %.4f"
+      % (float(best), best >= 3, best >= 4, 2 + (1 + 5 ** .5) / 2))
+# Zeckendorf and fibbinary descriptions (0-indexed)
+Z = [1, 2]
+while Z[-1] < 10 ** 6: Z.append(Z[-1] + Z[-2])
+def zeck_has_one(n):
+    k = len(Z) - 1; has = False
+    while n:
+        while Z[k] > n: k -= 1
+        n -= Z[k]; has |= Z[k] == 1; k -= 2
+    return has
+print("s_n = 1 iff the Zeckendorf representation of n contains 1:", all((w[n] == "1") == zeck_has_one(n) for n in range(20000)))
+fib = [m for m in range(1 << 18) if m & (m >> 1) == 0]
+print("fibbinary numbers mod 2:", all(int(w[n]) == fib[n] % 2 for n in range(len(fib))), "(first %d)" % len(fib))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+S_0..S_5: ['0', '01', '010', '01001', '01001010', '0100101001001']
+|S_n| = F(n+2), ones = F(n), zeros = F(n+1): True
+digit n (n = 1, 2, ...) = 2 + floor(n phi) - floor((n+1) phi): True
+morphism 0 -> 01, 1 -> 0: True
+cursor process (0 -> append 10, 1 -> append 0): True
+rabbit sequence: 0101101011011010 = 0 followed by the complement of the Fibonacci word: True ; closed form floor(n phi) - floor((n-1) phi) - 1: True
+last two letters of S_1, S_2, ...: ['01', '10', '01', '10', '01', '10', '01', '10']
+S_n without its last two letters is a palindrome (n >= 2): True ; complement of last two letters + S_n is a palindrome: True e.g. 0101001010
+ratios: letters/zeros = 1.618034, zeros/ones = 1.618034, phi = 1.618034
+11 occurs: False, 000 occurs: False
+number of distinct subwords of length n = n + 1 (n <= 60): True
+balanced (ones in factors of equal length differ by at most 1): True
+closed under reversal: True
+least periods of all subwords of length <= 24 are Fibonacci numbers: True
+S_n S_(n-1) and S_(n-1) S_n differ only in the last two letters: True
+1s at floor(n phi^2), 0s at floor(n phi) (1-indexed): True
+largest repetition exponent in a prefix of length 3000: 3.6127 (cubes occur: True, fourth powers: False); 2 + phi = 3.6180
+s_n = 1 iff the Zeckendorf representation of n contains 1: True
+fibbinary numbers mod 2: True (first 6765)
+</pre></div>
+
+== ראו גם ==
+* [[קידוד פיבונאצ'י]]
+* [[מערך ויטהוף]]
+* [[סדרת רודין–שפירו]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

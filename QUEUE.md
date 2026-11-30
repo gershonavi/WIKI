@@ -1063,7 +1063,7 @@ Additive number theory:
 - [x] Truncatable prime
 - [x] Baum–Sweet sequence
 - [x] Ehrenfeucht–Mycielski sequence
-- [ ] Fibonacci word
+- [x] Fibonacci word
 - [ ] Maximum-length sequence
 - [x] Regular paperfolding sequence
 - [x] Rudin–Shapiro sequence
