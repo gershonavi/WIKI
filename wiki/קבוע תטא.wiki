@@ -1,0 +1,81 @@
+ב[[מתמטיקה]], '''קבוע תטא''' או '''Thetanullwert''' (בגרמנית: ערך האפס של תטא; ברבים Thetanullwerte; באנגלית: '''theta constant''') הוא הצמצום <math>\theta_m(\tau)=\theta_m(\tau,0)</math> של [[פונקציית תטא]] <math>\theta_m(\tau,z)</math> בעלת מאפיין רציונלי <math>m</math> ל-<math>z=0</math>. המשתנה <math>\tau</math> יכול להיות מספר מרוכב בחצי המישור העליון, ואז קבועי התטא הם [[תבנית מודולרית|תבניות מודולריות]], או באופן כללי יותר איבר של חצי המרחב העליון של זיגל, ואז הם [[תבנית מודולרית של זיגל|תבניות מודולריות של זיגל]]. [[פונקציית התטא של סריג]] היא בעיקרה מקרה פרטי של קבוע תטא.{{הערה|<span dir="ltr">J.-I. Igusa, Theta Functions, Die Grundlehren der mathematischen Wissenschaften 194, Springer (1972).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+פונקציית התטא <math>\theta_m(\tau,z)=\theta_{a,b}(\tau,z)</math> מוגדרת על ידי
+: <math>\theta_{a,b}(\tau,z)=\sum_{\xi\in\mathbb Z^n}\exp\left[\pi i(\xi+a)\tau(\xi+a)^t+2\pi i(\xi+a)(z+b)^t\right],</math>
+כאשר
+* <math>n</math> שלם חיובי, הנקרא '''הגנוס''' או '''הדרגה''';
+* <math>m=(a,b)</math> נקרא '''המאפיין''';
+* <math>a,b\in\mathbb R^n</math>;
+* <math>\tau</math> מטריצה מרוכבת [[מטריצה סימטרית|סימטרית]] <math>n\times n</math> שחלקה המדומה [[מטריצה חיובית|מוגדר חיובית]];{{הערה|name=sym|1=<span dir="ltr">The English article only asks for a complex n × n matrix with positive definite imaginary part. Elements of the Siegel upper half-space are also symmetric; since only the symmetric part of τ enters the quadratic form (ξ+a)τ(ξ+a)ᵗ, a non-symmetric τ gives the same function as (τ + τᵗ)/2 (the code checks this), and the transformation theory of theta constants is stated for symmetric τ.</span>|כיווון=שמאל}}
+* <math>z\in\mathbb C^n</math>;
+* <math>t</math> מסמן שחלוף של וקטור שורה.
+אם <math>a,b\in\mathbb Q^n</math>, הפונקציה <math>\theta_{a,b}(\tau,0)</math> נקראת קבוע תטא.
+
+== דוגמאות ==
+אם <math>n=1</math> ו-<math>a,b</math> הם 0 או <math>\tfrac12</math>, הפונקציות <math>\theta_{a,b}(\tau,z)</math> הן ארבע פונקציות התטא של יעקובי, ו-<math>\theta_{a,b}(\tau,0)</math> הם קבועי התטא הקלאסיים של יעקובי. הקבוע <math>\theta_{1/2,1/2}(\tau,0)</math> מתאפס זהותית, ושלושת האחרים אינם מתאפסים זהותית. הם מקיימים את זהות יעקובי <math>\theta_{0,0}^4=\theta_{0,1/2}^4+\theta_{1/2,0}^4</math>, ופונקציית התטא של [[סריג E8]] היא <math>\tfrac12(\theta_{0,0}^8+\theta_{0,1/2}^8+\theta_{1/2,0}^8)=E_4</math>.
+
+בגנוס 2, מבין 16 המאפיינים חצאי-השלמים, הקבועים של 6 המאפיינים האי-זוגיים (אלה שבהם <math>4a\cdot b</math> אי-זוגי) מתאפסים זהותית, ו-10 הזוגיים אינם מתאפסים; הקוד בודק את כל הטענות האלה בנקודה אקראית.
+
+== קוד ==
+<div dir="ltr"><pre>
+import itertools, cmath
+import numpy as np
+
+def theta(a, b, tau, z=None, R=12):
+    """theta_{a,b}(tau, z) = sum over xi in Z^n of exp(pi i (xi+a) tau (xi+a)^t + 2 pi i (xi+a)(z+b)^t)"""
+    tau = np.atleast_2d(np.array(tau, complex)); n = tau.shape[0]
+    a = np.array(a, float); b = np.array(b, float); z = np.zeros(n) if z is None else np.array(z, complex)
+    s = 0
+    for xi in itertools.product(range(-R, R + 1), repeat=n):
+        v = np.array(xi) + a
+        s += cmath.exp(1j * cmath.pi * (v @ tau @ v) + 2j * cmath.pi * (v @ (z + b)))
+    return s
+
+tau = 0.31 + 0.87j
+t = {(a, b): theta([a], [b], [ [tau] ]) for a in (0, 0.5) for b in (0, 0.5)}
+print("genus 1 at tau = 0.31 + 0.87i: |theta_{0,0}|, |theta_{0,1/2}|, |theta_{1/2,0}|, |theta_{1/2,1/2}| =", [round(abs(t[k]), 6) for k in ((0, 0), (0, 0.5), (0.5, 0), (0.5, 0.5))])
+print("Jacobi identity theta_00^4 = theta_{0,1/2}^4 + theta_{1/2,0}^4:", abs(t[(0, 0)] ** 4 - t[(0, 0.5)] ** 4 - t[(0.5, 0)] ** 4) < 1e-9)
+# lattice theta series: E8 = (theta_00^8 + theta_{0,1/2}^8 + theta_{1/2,0}^8)/2 = 1 + 240 q + 2160 q^2 + ..., q = e^{2 pi i tau}
+q = cmath.exp(2j * cmath.pi * tau)
+E8 = (t[(0, 0)] ** 8 + t[(0, 0.5)] ** 8 + t[(0.5, 0)] ** 8) / 2
+E4 = 1 + 240 * sum(sum(d ** 3 for d in range(1, m + 1) if m % d == 0) * q ** m for m in range(1, 60))
+print("theta series of E8 lattice = E4:", abs(E8 - E4) < 1e-9)
+# rational characteristic: theta_{1/3,0}(3 tau) etc. are modular forms of weight 1/2 for congruence subgroups; e.g. theta_{a,0}(tau) only depends on a mod 1
+print("theta_{a+1,b} = theta_{a,b}:", abs(theta([1.25], [0.1], [ [tau] ]) - theta([0.25], [0.1], [ [tau] ])) < 1e-9,
+      "; theta_{a,b+1} = e^{2 pi i a} theta_{a,b}:", abs(theta([0.25], [1.1], [ [tau] ]) - cmath.exp(2j * cmath.pi * 0.25) * theta([0.25], [0.1], [ [tau] ])) < 1e-9)
+
+# genus 2: of the 16 half-integral characteristics, the 6 odd ones (4 a.b odd) give identically zero theta constants
+T2 = np.array([[0.2 + 1.1j, 0.15 + 0.3j], [0.15 + 0.3j, -0.1 + 0.9j]])
+assert np.all(np.linalg.eigvalsh(T2.imag) > 0)
+vals = {}
+for a in itertools.product((0, 0.5), repeat=2):
+    for b in itertools.product((0, 0.5), repeat=2):
+        parity = int(round(4 * np.dot(a, b))) % 2
+        vals[(a, b)] = (parity, abs(theta(a, b, T2, R=8)))
+print("genus 2: even characteristics: %d, all nonzero: %s; odd characteristics: %d, all zero: %s" % (
+    sum(1 for v in vals.values() if v[0] == 0), all(v[1] > 1e-6 for v in vals.values() if v[0] == 0),
+    sum(1 for v in vals.values() if v[0] == 1), all(v[1] < 1e-9 for v in vals.values() if v[0] == 1)))
+# only the symmetric part of tau enters: a non-symmetric tau gives the same value as (tau + tau^t)/2
+Tn = T2 + np.array([[0, 0.4], [-0.4, 0]])
+print("non-symmetric tau gives the same theta as its symmetric part:", abs(theta((0, 0), (0, 0), Tn, R=8) - theta((0, 0), (0, 0), (Tn + Tn.T) / 2, R=8)) < 1e-9)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+genus 1 at tau = 0.31 + 0.87i: |theta_{0,0}|, |theta_{0,1/2}|, |theta_{1/2,0}|, |theta_{1/2,1/2}| = [1.078431, 0.93311, 1.008336, 0.0]
+Jacobi identity theta_00^4 = theta_{0,1/2}^4 + theta_{1/2,0}^4: True
+theta series of E8 lattice = E4: True
+theta_{a+1,b} = theta_{a,b}: True ; theta_{a,b+1} = e^{2 pi i a} theta_{a,b}: True
+genus 2: even characteristics: 10, all nonzero: True; odd characteristics: 6, all zero: True
+non-symmetric tau gives the same theta as its symmetric part: True
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית תטא]]
+* [[פונקציית התטא של סריג]]
+* [[תבנית מודולרית של זיגל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

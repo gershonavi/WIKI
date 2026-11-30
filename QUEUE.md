@@ -857,7 +857,7 @@ Additive number theory:
 - [x] Rankin–Cohen bracket
 - [ ] Schwarz triangle function
 - [ ] Shimura subgroup
-- [ ] Theta constant
+- [x] Theta constant
 - [ ] Umbral moonshine
 - [x] 1 − 2 + 4 − 8 + ⋯
 - [x] 1 + 2 + 4 + 8 + ⋯
