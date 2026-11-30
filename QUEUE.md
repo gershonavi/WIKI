@@ -1030,7 +1030,7 @@ Additive number theory:
 - [ ] Binary GCD algorithm
 - [ ] Cornacchia's algorithm
 - [ ] Extended Euclidean algorithm
-- [ ] Integer relation algorithm
+- [x] Integer relation algorithm
 - [x] Lehmer's GCD algorithm
 - [ ] Pollard's kangaroo algorithm
 - [ ] Rational reconstruction (mathematics)
