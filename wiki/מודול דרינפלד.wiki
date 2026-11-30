@@ -27,7 +27,7 @@
 
 '''דוגמה מחושבת: מודול קרליץ כמקבילה של שורשי היחידה.''' בשפת הפולינומים החיבוריים, <math>\psi_T(x) = Tx + x^p</math>. כיוון ש-<math>\psi</math> הומומורפיזם, <math>\psi_{T^2} = \psi_T\circ\psi_T</math>:
 :<math>\psi_{T^2} = (T + \tau)^2 = T^2 + T\tau + \tau T + \tau^2 = T^2 + (T + T^p)\tau + \tau^2,</math>
-כלומר <math>\psi_{T^2}(x) = T^2x + (T + T^p)x^p + x^{p^2}</math>. (בדיקה ל-<math>p = 2</math>: <math>\psi_T(\psi_T(x)) = T(Tx + x^2) + (Tx + x^2)^2 = T^2x + (T + T^2)x^2 + x^4</math>.) באופן כללי, ל-<math>a \in A</math> ממעלה <math>d</math>, <math>\psi_a(x)</math> הוא פולינום חיבורי ממעלה <math>p^d = |A/aA|</math>.
+כלומר <math>\psi_{T^2}(x) = T^2x + (T + T^p)x^p + x^{p^2}</math>. (בדיקה ל-<math>p = 2</math>: <math>\psi_T(\psi_T(x)) = T(Tx + x^2) + (Tx + x^2)^2 = T^2x + (T + T^2)x^2 + x^4</math>.) באופן כללי, ל-<math>a \in A</math> ממעלה <math>d</math>, <math>\psi_a(x)</math> הוא [[פולינום חיבורי]] ממעלה <math>p^d = |A/aA|</math>.
 :נקודות ה'''<math>a</math>-פיתול''' – שורשי <math>\psi_a(x) = 0</math> – יוצרות <math>A</math>-מודול איזומורפי ל-<math>A/aA</math>, בדיוק כמו ש-<math>n</math>-שורשי היחידה (שורשי <math>x^n - 1</math>) יוצרים חבורה איזומורפית ל-<math>\mathbb Z/n\mathbb Z</math>. למשל, נקודות ה-<math>T</math>-פיתול הן <math>x = 0</math> ושורשי <math>x^{p-1} = -T</math>; צירוף שלהן ל-<math>\mathbb F_p(T)</math> נותן הרחבה ממעלה <math>p - 1</math> עם חבורת גלואה <math>(A/TA)^* \cong \mathbb F_p^*</math> – המקבילה של השדה הציקלוטומי <math>\mathbb Q(\zeta_p)</math> עם חבורת הגלואה <math>(\mathbb Z/p)^*</math>. ההרחבות שמתקבלות מנקודות פיתול של מודול קרליץ הן בדיוק ה"הרחבות הציקלוטומיות" של <math>\mathbb F_p(T)</math>, ומתארות את ההרחבות האבליות שלו (מקבילה של [[משפט קרונקר-ובר|משפט קרונקר–ובר]]).
 
 == שטוקות ==

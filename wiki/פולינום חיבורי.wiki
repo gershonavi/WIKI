@@ -1,0 +1,100 @@
+ב[[מתמטיקה]], '''פולינומים חיבוריים''' (באנגלית: '''Additive polynomials''') הם נושא חשוב ב[[תורת המספרים האלגברית]] הקלאסית ובתורת ה[[שדה פונקציות|שדות הפונקציות]] מעל שדות סופיים.{{הערה|name=wp|1=<span dir="ltr">Additive polynomial, English Wikipedia; D. Goss, Basic Structures of Function Field Arithmetic, Springer (1996), chapter 1.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>k</math> [[שדה (מבנה אלגברי)|שדה]] בעל [[מאפיין (אלגברה)|מאפיין]] ראשוני <math>p</math>. פולינום <math>P(x)</math> עם מקדמים ב-<math>k</math> נקרא '''פולינום חיבורי''', או '''פולינום פרובניוס''', אם
+:<math>P(a+b)=P(a)+P(b)</math>
+כשוויון של פולינומים במשתנים <math>a</math> ו-<math>b</math>. שקול לדרוש שהשוויון יתקיים לכל <math>a,b</math> בשדה אינסופי כלשהו המכיל את <math>k</math>, למשל ב[[סגור אלגברי|סגור האלגברי]] שלו.
+
+לעיתים משתמשים במונח '''חיבורי לחלוטין''' לתנאי שלעיל, ובמונח '''חיבורי''' לתנאי החלש יותר ש-<math>P(a+b)=P(a)+P(b)</math> לכל <math>a,b</math> בשדה <math>k</math> עצמו. ההבדל מהותי כאשר <math>k</math> סופי: מעל שדה בן <math>q</math> איברים, כל כפולה של <math>x^q-x</math> מקיימת את התנאי החלש, אך בדרך כלל אינה חיבורית לחלוטין. למשל, מעל <math>\mathbb F_p</math> הפולינום <math>x^{p+1}-x^2</math> משרה את פונקציית האפס, ולכן הוא חיבורי במובן החלש, אבל הוא אינו חיבורי לחלוטין.{{הערה|1=<span dir="ltr">E. W. Weisstein, "Additive Polynomial", MathWorld (after F.-V. Kuhlmann, 2011).</span>|כיווון=שמאל}}
+
+ההגדרה הגיונית גם בשדה ממאפיין אפס, אבל אז הפולינומים החיבוריים היחידים הם מהצורה <math>ax</math>.
+
+== דוגמאות ==
+הפולינום <math>x^p</math> חיבורי. אכן, לפי [[הבינום של ניוטון|נוסחת הבינום]],
+:<math>(a+b)^p=\sum_{n=0}^p\binom pn a^nb^{p-n},</math>
+ומכיוון ש-<math>p</math> ראשוני, [[מקדם בינומי|המקדם הבינומי]] <math>\binom pn</math> מתחלק ב-<math>p</math> לכל <math>n=1,\dots,p-1</math>; לכן <math>(a+b)^p=a^p+b^p</math> כפולינומים. באופן דומה, כל הפולינומים <math>\tau_p^n(x)=x^{p^n}</math> חיבוריים, וכך גם כל צירוף לינארי שלהם עם מקדמים ב-<math>k</math>:
+:<math>P(x)=\sum_{i=0}^m c_i\,x^{p^i}.</math>
+אפשר להוכיח שאלה הם '''כל''' הפולינומים החיבוריים: פולינום הוא חיבורי (לחלוטין) אם ורק אם הוא צירוף לינארי של חזקות <math>x^{p^i}</math>.
+
+== חוג הפולינומים החיבוריים ==
+אם <math>P</math> ו-<math>M</math> פולינומים חיבוריים, אז גם <math>P+M</math> ו-<math>P(M(x))</math> חיבוריים. לכן הפולינומים החיבוריים יוצרים [[חוג (מבנה אלגברי)|חוג]] תחת חיבור והרכבה, המסומן <math>k\{\tau_p\}</math>. החוג אינו קומוטטיבי, אלא אם <math>k=\mathbb F_p</math>. אכן, כדי ש-<math>ax</math> ו-<math>x^p</math> יתחלפו בהרכבה צריך להתקיים <math>(ax)^p=ax^p</math>, כלומר <math>a^p=a</math>, וזה נכשל לכל <math>a\notin\mathbb F_p</math>. כללית, כלל הכפל בחוג הוא
+:<math>\tau_p\,c=c^p\,\tau_p,</math>
+ולכן <math>k\{\tau_p\}</math> הוא חוג פולינומים "מעוות" (חוג אורה). זה גם חוג האנדומורפיזמים של החבורה החיבורית <math>\mathbb G_a</math> מעל <math>k</math>.
+
+== המשפט היסודי ==
+יהי <math>P(x)</math> פולינום עם מקדמים ב-<math>k</math>, ותהי <math>\{w_1,\dots,w_m\}\subseteq\bar k</math> קבוצת שורשיו. בהנחה שהשורשים שונים זה מזה (כלומר <math>P</math> [[פולינום ספרבילי|ספרבילי]]), <math>P(x)</math> חיבורי אם ורק אם הקבוצה <math>\{w_1,\dots,w_m\}</math> היא [[תת-חבורה]] של החבורה החיבורית של <math>\bar k</math>. בפרט, מספר השורשים, שהוא מעלת <math>P</math>, הוא אז חזקה של <math>p</math>, ולכל תת-מרחב <math>W</math> (מעל <math>\mathbb F_p</math>) של שדה סופי, הפולינום <math>\prod_{w\in W}(x-w)</math> חיבורי. למשל, <math>\prod_{c\in\mathbb F_q}(x-c)=x^q-x</math>.
+
+החישוב שלהלן בודק את המשפט בשדה <math>\mathbb F_8=\mathbb F_2[t]/(t^3+t+1)</math>: לכל אחד מ-16 תתי-המרחבים של <math>\mathbb F_8</math> (מעל <math>\mathbb F_2</math>) הפולינום המתאים הוא צירוף של <math>x,x^2,x^4,x^8</math> בלבד, ואילו מבין כל 70 תת-הקבוצות בנות 4 איברים, בדיוק 7 – תתי-המרחבים ממימד 2 – נותנות פולינום חיבורי (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import combinations, product
+from sympy import symbols, Poly, expand
+
+# 1. x^p is additive over F_p; x^(p+1) - x^2 vanishes on F_p but is not additive
+a, b, x = symbols('a b x')
+for p in [2, 3, 5, 7]:
+    lhs = Poly((a + b) ** p, a, b, modulus=p)
+    print("p = %d: (a+b)^p == a^p + b^p mod p:" % p, lhs == Poly(a ** p + b ** p, a, b, modulus=p), end="  ")
+    P = lambda t: t ** (p + 1) - t ** 2
+    zero_fn = all(P(c) % p == 0 for c in range(p))
+    additive = Poly(expand(P(a + b) - P(a) - P(b)), a, b, modulus=p).is_zero
+    print("x^(p+1)-x^2: zero function on F_p:", zero_fn, " absolutely additive:", additive)
+
+# 2. F_8 = F_2[t]/(t^3 + t + 1), elements as 3-bit integers
+def mul(u, v):
+    r = 0
+    while v:
+        if v & 1:
+            r ^= u
+        v >>= 1
+        u <<= 1
+        if u & 8:
+            u ^= 0b1011
+    return r
+
+def poly_from_roots(roots):
+    c = [1]                                   # coefficients, low degree first
+    for w in roots:                           # multiply by (x - w) = (x + w)
+        new = [0] * (len(c) + 1)
+        for i, ci in enumerate(c):
+            new[i + 1] ^= ci
+            new[i] ^= mul(ci, w)
+        c = new
+    return c
+
+def is_additive(c):
+    return all(ci == 0 for i, ci in enumerate(c) if i & (i - 1) != 0 or i == 0)  # only x^(2^j)
+
+def is_subspace(S):
+    return 0 in S and all(u ^ v in S for u in S for v in S)
+
+F8 = range(8)
+subspaces = {frozenset(S) for k in range(0, 4) for S in combinations(F8, 2 ** k) if is_subspace(set(S))}
+print("F_2-subspaces of F_8:", len(subspaces),
+      " all give additive polynomials:", all(is_additive(poly_from_roots(S)) for S in subspaces))
+four = list(combinations(F8, 4))
+good = [S for S in four if is_additive(poly_from_roots(S))]
+print("4-element subsets:", len(four), " additive:", len(good), " all of them subspaces:", all(is_subspace(set(S)) for S in good))
+W = [0, 1, 2, 3]                              # {0, 1, t, t + 1}
+print("prod over {0,1,t,t+1} of (x - w): coefficients of x^0..x^4 =", poly_from_roots(W))
+
+# 3. non-commutativity: (a x)^2 versus a x^2 in F_8
+print("a with a^2 = a (commutes with x^2):", [u for u in F8 if mul(u, u) == u])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 2: (a+b)^p == a^p + b^p mod p: True  x^(p+1)-x^2: zero function on F_p: True  absolutely additive: False
+p = 3: (a+b)^p == a^p + b^p mod p: True  x^(p+1)-x^2: zero function on F_p: True  absolutely additive: False
+p = 5: (a+b)^p == a^p + b^p mod p: True  x^(p+1)-x^2: zero function on F_p: True  absolutely additive: False
+p = 7: (a+b)^p == a^p + b^p mod p: True  x^(p+1)-x^2: zero function on F_p: True  absolutely additive: False
+F_2-subspaces of F_8: 16  all give additive polynomials: True
+4-element subsets: 70  additive: 7  all of them subspaces: True
+prod over {0,1,t,t+1} of (x - w): coefficients of x^0..x^4 = [0, 6, 7, 0, 1]
+a with a^2 = a (commutes with x^2): [0, 1]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

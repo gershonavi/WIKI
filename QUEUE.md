@@ -615,7 +615,7 @@ Additive number theory:
 - [ ] Vojta's conjecture
 - [x] Wieferich prime
 - [ ] Abhyankar's lemma
-- [ ] Additive polynomial
+- [x] Additive polynomial
 - [ ] Arithmetic and geometric Frobenius
 - [ ] Arithmetic topology
 - [ ] Carlitz exponential
