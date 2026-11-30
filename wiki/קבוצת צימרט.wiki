@@ -1,0 +1,61 @@
+ב[[מתמטיקה]], '''קבוצת צימרט''' (באנגלית: '''Zimmert set''') היא קבוצה של מספרים שלמים חיוביים הקשורה במבנה של המנות של המרחב ההיפרבולי התלת-ממדי <math>\mathbb H^3</math> על ידי חבורות ביאנקי. היא נקראת על שם רולף צימרט, שהגדיר אותה ב-1973.{{הערה|name=wp|1=<span dir="ltr">Zimmert set, English Wikipedia; R. Zimmert, Zur SL<sub>2</sub> der ganzen Zahlen eines imaginär-quadratischen Zahlkörpers, Inventiones Math. 19 (1973), 73–81; C. Maclachlan, A. W. Reid, The Arithmetic of Hyperbolic 3-Manifolds, Springer GTM 219 (2003).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+נקבע מספר שלם <math>d</math>, ויהי <math>D</math> הדיסקרימיננטה של ה[[שדה ריבועי|שדה הריבועי]] המדומה <math>\mathbb Q(\sqrt{-d})</math>. קבוצת צימרט <math>Z(d)</math> היא קבוצת המספרים השלמים החיוביים <math>n</math> המקיימים:
+# <math>4n^2\lt-D-3</math> ו-<math>n\ne2</math>;
+# <math>D</math> אינו [[שארית ריבועית]] מודולו אף ראשוני אי-זוגי המחלק את <math>n</math>;{{הערה|1=בערך האנגלי התנאי מנוסח כ"אי-שארית ריבועית של כל הראשוניים האי-זוגיים ב-d"; אבל <math>D</math> מתחלק בכל ראשוני אי-זוגי המחלק את <math>d</math>, ולכן הנוסח הזה אינו הגיוני, וככל הנראה הכוונה לראשוניים המחלקים את <math>n</math>.|כיווון=שמאל}}
+# <math>n</math> אי-זוגי אם <math>D\not\equiv5\pmod8</math>.
+מספר האיברים של <math>Z(d)</math> מסומן <math>z(d)</math>.
+
+== חבורות ביאנקי ==
+יהי <math>O_d</math> חוג השלמים של <math>\mathbb Q(\sqrt{-d})</math>, ותהי <math>\Gamma_d=PSL_2(O_d)</math> '''חבורת ביאנקי''' המתאימה. החבורה <math>\Gamma_d</math> פועלת על <math>\mathbb H^3</math> בהעתקות מביוס, ויש לה תחום יסודי. אחת השאלות שחקרו היא לאילו <math>d</math> החבורה <math>\Gamma_d</math> יכולה להכיל תת-חבורה אריתמטית <math>G</math> כך ש-<math>\mathbb H^3/G</math> הוא משלים של קישור; התשובה היא שיש רק מספר סופי של <math>d</math> כאלה, וקבוצות צימרט משמשות להוכחת תוצאות מסוג זה.
+
+<math>z(d)</math> הוא חסם תחתון לדרגה של המנה החופשית הגדולה ביותר של <math>\Gamma_d</math>. מייסון, אודוני וסטות'רס הוכיחו ב-1992 ש-<math>z(d)\gt1</math> לכל <math>d</math> פרט למספר סופי – ובפרט לכל <math>d\gt10476</math> – ולכן כמעט לכל חבורות ביאנקי יש מנות חופשיות לא ציקליות.{{הערה|1=<span dir="ltr">A. W. Mason, R. W. K. Odoni, W. W. Stothers, Almost all Bianchi groups have free, non-cyclic quotients, Math. Proc. Cambridge Philos. Soc. 111 (1992), 1–6.</span>|כיווון=שמאל}}
+
+== חישוב ==
+החישוב שלהלן מחשב את <math>z(d)</math> לפי ההגדרה שלעיל לכל <math>d</math> חופשי מריבועים עד 40,000. הוא מוצא 64 ערכים עם <math>z(d)\le1</math>, הגדול שבהם <math>d=2415</math> – בהתאם לחסם <math>10476</math> של מייסון, אודוני וסטות'רס, שאינו הדוק (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import factorint, legendre_symbol
+
+def discriminant(d):
+    return -d if d % 4 == 3 else -4 * d
+
+def zimmert(d):
+    D = discriminant(d)
+    Z, n = [], 1
+    while 4 * n * n < -D - 3:
+        if n != 2 and (n % 2 == 1 or D % 8 == 5) and \
+           all(legendre_symbol(D % p, p) == -1 for p in factorint(n) if p > 2):
+            Z.append(n)
+        n += 1
+    return Z
+
+for d in (1, 2, 3, 5, 6, 7, 15, 19, 43, 163, 2415):
+    print("d = %4d  D = %6d  Z(d) = %s" % (d, discriminant(d), zimmert(d)))
+
+squarefree = [d for d in range(1, 40001) if all(e == 1 for e in factorint(d).values())]
+small = [d for d in squarefree if len(zimmert(d)) <= 1]
+print("squarefree d <= 40000 with z(d) <= 1:", len(small), " largest:", max(small))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+d =    1  D =     -4  Z(d) = []
+d =    2  D =     -8  Z(d) = [1]
+d =    3  D =     -3  Z(d) = []
+d =    5  D =    -20  Z(d) = [1]
+d =    6  D =    -24  Z(d) = [1]
+d =    7  D =     -7  Z(d) = []
+d =   15  D =    -15  Z(d) = [1]
+d =   19  D =    -19  Z(d) = [1]
+d =   43  D =    -43  Z(d) = [1, 3]
+d =  163  D =   -163  Z(d) = [1, 3, 4, 5, 6]
+d = 2415  D =  -2415  Z(d) = [1]
+squarefree d <= 40000 with z(d) <= 1: 64  largest: 2415
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

@@ -799,7 +799,7 @@ Additive number theory:
 - [x] Tribonacci ratio
 - [x] Unusual number
 - [x] Zeisel number
-- [ ] Zimmert set
+- [x] Zimmert set
 - [ ] Endoscopic group
 - [ ] Fundamental lemma (Langlands program)
 - [ ] Geometric Langlands correspondence
