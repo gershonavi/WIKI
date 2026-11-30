@@ -807,7 +807,7 @@ Additive number theory:
 - [ ] Kirillov model
 - [ ] L-packet
 - [ ] Lafforgue's theorem
-- [ ] Langlands group
+- [x] Langlands group
 - [x] Minimal K-type
 - [x] Picard modular surface
 - [x] Serre group
