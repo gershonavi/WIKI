@@ -908,7 +908,7 @@ Additive number theory:
 - [x] Prime quadruplet
 - [x] Prime triplet
 - [ ] Problems involving arithmetic progressions
-- [ ] Scholz conjecture
+- [x] Scholz conjecture
 - [x] Sexy primes
 - [ ] Singmaster's conjecture
 - [x] Safe and Sophie Germain primes (קיים: ראשוני ז'רמן)
