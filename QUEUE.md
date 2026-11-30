@@ -1049,7 +1049,7 @@ Additive number theory:
 - [x] Frugal number
 - [x] Kempner series
 - [x] Maris–McGwire–Sosa pair
-- [ ] Palindromic number
+- [x] Palindromic number
 - [x] Pandigital number
 - [x] Parasitic number
 - [x] Permutable prime

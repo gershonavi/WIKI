@@ -1,0 +1,152 @@
+'''מספר פלינדרומי''' (באנגלית: '''palindromic number''') הוא מספר (כמו 16361) שנשאר זהה כשהופכים את סדר ספרותיו; כלומר יש לו סימטריית שיקוף סביב ציר אנכי. המונח נגזר מ[[פלינדרום]], מילה או משפט שאינם משתנים כשקוראים אותם מהסוף להתחלה. 30 המספרים הפלינדרומיים הראשונים (בבסיס עשרוני) הם
+:0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33, 44, 55, 66, 77, 88, 99, 101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202, ... ({{OEIS|A002113}}).
+
+מספרים פלינדרומיים זוכים לתשומת לב בעיקר במתמטיקת פנאי. בעיה טיפוסית מחפשת מספרים בעלי תכונה מסוימת שהם '''גם''' פלינדרומיים; למשל, ה[[ראשוני פלינדרומי|ראשוניים הפלינדרומיים]] הם 2, 3, 5, 7, 11, 101, 131, 151, ... ({{OEIS|A002385}}), והמספרים הריבועיים הפלינדרומיים הם 0, 1, 4, 9, 121, 484, 676, 10201, 12321, ... ({{OEIS|A002779}}). בכל [[בסיס (אריתמטיקה)|בסיס]] יש אינסוף מספרים פלינדרומיים, כי המספרים שנכתבים בבסיס זה כ-101, 1001, 10001, ... כולם פלינדרומיים.
+
+== הגדרה פורמלית ==
+יהי <math>n>0</math> מספר הנכתב בבסיס <math>b\ge2</math> עם <math>k+1</math> ספרות: <math>n=\sum_{i=0}^ka_ib^i</math>, כאשר <math>0\le a_i<b</math> ו-<math>a_k\ne0</math>. אז <math>n</math> פלינדרומי אם ורק אם <math>a_i=a_{k-i}</math> לכל <math>i</math>. אפס נכתב 0 בכל בסיס, וגם הוא פלינדרומי לפי ההגדרה.
+
+== מספרים פלינדרומיים עשרוניים ==
+כל המספרים בני ספרה אחת פלינדרומיים, ולכן יש עשרה מספרים פלינדרומיים בני ספרה אחת. יש 9 מספרים פלינדרומיים בני שתי ספרות (11, 22, ..., 99). כל המספרים הפלינדרומיים בעלי מספר זוגי של ספרות מתחלקים ב-11. באופן דומה, אם הספרות של חצי מספר פלינדרומי בן 6 ספרות יוצרות סדרה חשבונית (למשל 345543 ו-852258), המספר הפלינדרומי מתחלק ב-<math>1221=11\times111</math>, כי <math>\overline{a\,(a+d)\,(a+2d)\,(a+2d)\,(a+d)\,a}=1221\,(91a+10d)</math>.
+
+יש 90 מספרים פלינדרומיים בני שלוש ספרות (לפי כלל הכפל: 9 אפשרויות לספרה הראשונה, שקובעת גם את השלישית, כפול 10 אפשרויות לספרה השנייה), ו-90 בני ארבע ספרות, כך שיש 199 מספרים פלינדרומיים קטנים מ-<math>10^4</math>. מתחת ל-<math>10^5</math> יש 1099, ולחזקות הבאות של 10: 1999, 10999, 19999, 109999, 199999, ... ({{OEIS|A070199}}).
+
+=== חזקות ===
+יש חזקות פלינדרומיות רבות <math>n^k</math>, עם <math>k</math> שווה ל-2, 3 או 4:
+* ריבועים פלינדרומיים: 0, 1, 4, 9, 121, 484, 676, 10201, 12321, 14641, 40804, 44944, ... ({{OEIS|A002779}})
+* קוביות פלינדרומיות: 0, 1, 8, 343, 1331, 1030301, 1367631, 1003003001, ... ({{OEIS|A002781}})
+* חזקות רביעיות פלינדרומיות: 0, 1, 14641, 104060401, 1004006004001, ... ({{OEIS|A186080}})
+תשעת האיברים הראשונים של הסדרה <math>1^2,11^2,111^2,1111^2,\ldots</math> הם הפלינדרומים 1, 121, 12321, 1234321, .... המספר הלא-פלינדרומי היחיד הידוע שהקובייה שלו פלינדרומית הוא 2201, ומשערים שהשורש הרביעי של כל חזקה רביעית פלינדרומית הוא פלינדרום מהצורה <math>10^n+1</math>. גוסטבוס סימונס שיער שאין פלינדרומים מהצורה <math>n^k</math> עם <math>k>4</math> ו-<math>n>1</math>. הקוד בודק את כל הטענות האלה עד <math>n<10^6</math> (ואת השערת סימונס עבור <math>n<10^5</math> ו-<math>5\le k\le8</math>).
+
+== בסיסים אחרים ==
+אפשר להגדיר מספרים פלינדרומיים גם בבסיסים אחרים. למשל, המספרים הפלינדרומיים הבינאריים הם אלה שייצוגם הבינארי 0, 1, 11, 101, 111, 1001, 1111, 10001, 10101, 11011, 11111, 100001, ... ({{OEIS|A057148}}), ובבסיס עשרוני: 0, 1, 3, 5, 7, 9, 15, 17, 21, 27, 31, 33, ... ({{OEIS|A006995}}). ראשוני פרמה ו[[מספר מרסן|ראשוני מרסן]] הם תת-קבוצה של הראשוניים הפלינדרומיים הבינאריים.
+
+כל מספר <math>n</math> פלינדרומי בכל בסיס <math>b>n</math> (באופן טריוויאלי, כי אז הוא ספרה אחת) וגם בבסיס <math>n-1</math> (שבו הוא <math>11_{n-1}</math>). גם בלי המקרים שבהם המספר קטן מהבסיס, רוב המספרים פלינדרומיים ביותר מבסיס אחד; למשל <math>1221_4=151_8=77_{14}=55_{20}=33_{34}=11_{104}</math>, ו-<math>1991_{10}=7C7_{16}</math>. מספר <math>n</math> אף פעם אינו פלינדרומי בבסיס <math>b</math> כאשר <math>n/2\le b\le n-2</math>, וראשוני <math>p</math> אף פעם אינו פלינדרומי בבסיס <math>b</math> כאשר <math>\sqrt p<b<p-1</math>.
+
+מספר שאינו פלינדרומי באף בסיס <math>2\le b\le n-2</math> נקרא '''מספר לא-פלינדרומי בהחלט'''. למשל, 6 נכתב 110 בבסיס 2, 20 בבסיס 3 ו-12 בבסיס 4, ואף אחד מהם אינו פלינדרום. כל המספרים הלא-פלינדרומיים בהחלט הגדולים מ-6 ראשוניים: אם <math>n>6</math> פריק, אז או ש-<math>n=ab</math> עם <math>1<a<b-1</math>, ואז <math>n</math> הוא הפלינדרום "aa" בבסיס <math>b-1</math>, או ש-<math>n=a^2</math>, ואז הוא הפלינדרום "121" בבסיס <math>a-1</math> (פרט למקרה המיוחד <math>n=9=1001_2</math>). המספרים הלא-פלינדרומיים בהחלט הראשונים ({{OEIS|A016038}}) הם 0, 1, 2, 3, 4, 6, 11, 19, 47, 53, 79, 103, 137, 139, 149, 163, 167, 179, 223, 263, 269, 283, 293, 311, ....
+
+=== מספרים אנטי-פלינדרומיים ===
+אם את ספרות המספר יש לא רק להפוך בסדרן אלא גם להחסיר מ-<math>b-1</math> כדי לקבל שוב את הסדרה המקורית, המספר נקרא '''אנטי-פלינדרומי'''; פורמלית, <math>n</math> אנטי-פלינדרומי אם ורק אם <math>a_i=b-1-a_{k-i}</math> לכל <math>i</math>.{{הערה|name=anti|1=<span dir="ltr">L. Dvořáková, S. Kruml, D. Ryzák, Antipalindromic numbers, arXiv:2008.06864 (2020).</span>|כיווון=שמאל}}
+
+== תהליך ליקרל ==
+אפשר להתאים למספרים לא-פלינדרומיים מספרים פלינדרומיים בסדרת פעולות: הופכים את סדר הספרות ומחברים את התוצאה למספר המקורי; אם התוצאה אינה פלינדרום, חוזרים על התהליך עד שמתקבל פלינדרום. מספר כזה נקרא "פלינדרום מושהה". לא ידוע אם כל המספרים הלא-פלינדרומיים מגיעים כך לפלינדרום. אף מספר לא הוכח כ"לא מותאם", אבל נראה שרבים כאלה; למשל, 196 אינו מגיע לפלינדרום גם לאחר 700 מיליון איטרציות. מספר שאף פעם אינו נעשה פלינדרומי בתהליך זה נקרא מספר ליקרל. ב-24 בינואר 2017 פורסם המספר 1,999,291,987,030,606,810 ב-OEIS (A281509) כ"הפלינדרום המושהה ביותר הגדול ביותר הידוע"; הוא מגיע לפלינדרום אחרי 261 צעדים, כפי שהקוד מוודא.
+
+== סכום ההופכיים ==
+טור ההופכיים של המספרים הפלינדרומיים מתכנס, וסכומו הוא בערך 3.37028... ({{OEIS|A118031}}). הקוד מחשב את הסכום על כל הפלינדרומים בני 12 ספרות לכל היותר ומעריך את הזנב: התרומה של הפלינדרומים בני <math>L+2</math> ספרות היא בערך עשירית מזו של בני <math>L</math> ספרות.
+
+== מספרי שחרזאד ==
+'''מספרי שחרזאד''' הם קבוצה של מספרים שזיהה [[באקמינסטר פולר]] בספרו "Synergetics". פולר אינו נותן הגדרה פורמלית, אבל מהדוגמאות שלו אפשר להבין שאלה מספרים שמכילים כגורם את ה[[פרימוריאל]] <math>n\#</math>, כאשר <math>n\ge13</math> הוא הגורם הראשוני הגדול ביותר במספר. פולר קרא להם מספרי שחרזאד כי יש להם גורם 1001 (<math>7\times11\times13=1001</math>), כמספר הלילות ב[[סיפורי אלף לילה ולילה]]. פולר קרא בשם זה גם לחזקות של 1001. הפרימוריאל הקטן ביותר המכיל מספר שחרזאד הוא <math>13\#=30030</math>.
+
+פולר הצביע על כך שחלק מהמספרים האלה פלינדרומיים בקבוצות של ספרות; למשל, <math>17\#=510{,}510</math> סימטרי בקבוצות של שלוש ספרות. הוא קרא למספרים כאלה SSRCD (Scheherazade Sublimely Rememberable Comprehensive Dividends). פולר מציין ש-1001 בחזקה לא רק נותן מספרים פלינדרומיים בקבוצות של שלוש ספרות, אלא שערכי הקבוצות הם ה[[מקדם בינומי|מקדמים הבינומיים]]; למשל <math>1001^6=1{,}006{,}015{,}020{,}015{,}006{,}001</math>. התופעה נשברת ב-<math>1001^{13}</math>, כי אז יש "נשא" לקבוצה השמאלית (<math>\tbinom{13}6=1716>999</math>); פולר הציע לכתוב את העודפים האלה בשורה נפרדת, וכך הסימטריה נשמרת לכל חזקה.
+
+== סכומים של פלינדרומים ==
+ב-2018 פורסם מאמר שהוכיח שכל מספר שלם חיובי ניתן לכתיבה כסכום של שלושה מספרים פלינדרומיים בכל בסיס 5 ומעלה. מאמר נוסף הוכיח שכל מספר שלם חיובי הוא סכום של שלושה פלינדרומים בבסיסים 3 ו-4, ושל ארבעה פלינדרומים בבסיס 2.{{הערה|name=clb|1=<span dir="ltr">J. Cilleruelo, F. Luca, L. Baxter, Every positive integer is a sum of three palindromes, Math. Comp. 87 (2018) (arXiv:1602.06208); A. Rajasekaran, J. Shallit, T. Smith, Sums of palindromes: an approach via automata.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+from math import isqrt
+from sympy import isprime, primorial
+
+def digits(n, b):
+    d = []
+    while n: d.append(n % b); n //= b
+    return d or [0]
+def is_pal(n, b=10): d = digits(n, b); return d == d[::-1]
+
+print("first 30:", [n for n in range(1000) if is_pal(n)][:30])
+counts = [sum(1 for n in range(10 ** k) if is_pal(n)) for k in range(1, 7)]
+print("palindromes below 10^1..10^6 (0 included):", counts)
+print("even-length palindromes below 10^8 divisible by 11:",
+      all(int(s + s[::-1]) % 11 == 0 for L in range(1, 5) for x in range(10 ** (L - 1), 10 ** L) for s in [str(x)]))
+ap = [int(s + s[::-1]) for a in range(1, 10) for d in range(-9, 10) if 0 <= a + 2 * d <= 9 for s in [f"{a}{a+d}{a+2*d}"]]
+print("6-digit palindromes whose first half has digits in arithmetic progression:", len(ap), "all multiples of 1221:", all(x % 1221 == 0 for x in ap))
+ap12 = [int(s + s[::-1]) for a in range(1, 10) for d in range(-9, 10) if 0 <= a + 5 * d <= 9 and 0 <= a + 5 * d for s in ["".join(str(a + i * d) for i in range(6))]]
+print("12-digit analogues (6 digits in arithmetic progression):", ap12, [x % 1221 == 0 for x in ap12])
+ap12b = [int(s + s[::-1]) for s in ["345345", "852852", "123123"]]
+print("12-digit palindromes made of the 3-digit block twice:", [(x, x % 1221 == 0) for x in ap12b])
+
+N = 10 ** 6
+print("palindromic squares:", [n * n for n in range(N) if is_pal(n * n)][:12])
+print("palindromic cubes:", [n ** 3 for n in range(30000) if is_pal(n ** 3)][:8])
+print("non-palindromic n < 10^6 with palindromic cube:", [n for n in range(N) if is_pal(n ** 3) and not is_pal(n)])
+p4 = [n for n in range(N) if is_pal(n ** 4)]
+print("n < 10^6 with palindromic fourth power:", p4[:6], "... all of the form 10^k + 1 (or 0, 1):", all(n in (0, 1) or (n - 1) in [10 ** k for k in range(7)] for n in p4))
+print("1^2, 11^2, ..., palindromic for the first nine terms only:", [is_pal(int("1" * k) ** 2) for k in range(1, 12)])
+print("n^k palindromic with k = 5..8, 1 < n < 10^5:", [(n, k) for k in range(5, 9) for n in range(2, 10 ** 5) if is_pal(n ** k)])
+
+print("binary palindromes:", [n for n in range(40) if is_pal(n, 2)])
+print("Fermat primes 3, 5, 17, 257, 65537 and Mersenne primes up to 2^127 - 1 are binary palindromes:",
+      all(is_pal(f, 2) for f in (3, 5, 17, 257, 65537)) and all(is_pal(2 ** p - 1, 2) for p in (2, 3, 5, 7, 13, 17, 19, 31, 61, 89, 107, 127)))
+print("105 in bases 4, 8, 14, 20, 34, 104:", [digits(105, b)[::-1] for b in (4, 8, 14, 20, 34, 104)], "; 1991 in base 16:", digits(1991, 16)[::-1])
+print("never palindromic for n/2 <= b <= n-2 (n < 3000):", all(not is_pal(n, b) for n in range(4, 3000) for b in range((n + 1) // 2, n - 1)))
+print("prime p never palindromic for sqrt p < b < p-1 (p < 3000):",
+      all(not is_pal(p, b) for p in range(5, 3000) if isprime(p) for b in range(isqrt(p) + 1, p - 1) if b * b > p))
+snp = [n for n in range(1000) if all(not is_pal(n, b) for b in range(2, n - 1))]
+print("strictly non-palindromic numbers:", snp[:24], "...; those > 6 are prime:", all(isprime(n) for n in snp if n > 6))
+
+def lychrel_steps(n, limit):
+    for k in range(limit + 1):
+        if is_pal(n): return k
+        n += int(str(n)[::-1])
+    return None
+print("196 after 10000 reverse-and-add steps: still no palindrome:", lychrel_steps(196, 10000) is None)
+print("steps for 89:", lychrel_steps(89, 100), "; for 1,999,291,987,030,606,810:", lychrel_steps(1999291987030606810, 1000))
+
+# sum of reciprocals of palindromes: exact partial sums by length, then a geometric tail
+def recip_sum_length(L):
+    h = (L + 1) // 2
+    vals = np.array([float(t + (t[:-1] if L % 2 else t)[::-1]) for t in map(str, range(10 ** (h - 1), 10 ** h))])
+    return (1 / vals).sum()
+S = [recip_sum_length(L) for L in range(1, 13)]
+partial = sum(S)
+tail = (S[-2] + S[-1]) / 9                # length L + 2 contributes about 1/10 of length L
+print("sum of reciprocals: palindromes with at most 12 digits %.7f, plus estimated tail %.1e: %.6f" % (partial, tail, partial + tail))
+
+# Scheherazade numbers
+print("1001^6 =", 1001 ** 6, "; groups of three digits of 1001^12 and 1001^13 are binomial coefficients:",
+      [str(1001 ** k).zfill(3 * (k + 1)) == "".join("%03d" % __import__("math").comb(k, i) for i in range(k + 1)) for k in (12, 13)])
+print("13# =", primorial(6), "; 17# =", primorial(7))
+
+# every n is a sum of three palindromes (base 10)
+P = [n for n in range(1001) if is_pal(n)]; Pset = set(P)
+ok = all(any((n - a - b) in Pset for a in P if a <= n for b in P if b <= n - a) for n in range(0, 1001))
+print("every n <= 1000 is a sum of three palindromes:", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first 30: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 22, 33, 44, 55, 66, 77, 88, 99, 101, 111, 121, 131, 141, 151, 161, 171, 181, 191, 202]
+palindromes below 10^1..10^6 (0 included): [10, 19, 109, 199, 1099, 1999]
+even-length palindromes below 10^8 divisible by 11: True
+6-digit palindromes whose first half has digits in arithmetic progression: 45 all multiples of 1221: True
+12-digit analogues (6 digits in arithmetic progression): [111111111111, 123456654321, 222222222222, 234567765432, 333333333333, 345678876543, 444444444444, 456789987654, 543210012345, 555555555555, 654321123456, 666666666666, 765432234567, 777777777777, 876543345678, 888888888888, 987654456789, 999999999999] [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True, True]
+12-digit palindromes made of the 3-digit block twice: [(345345543543, True), (852852258258, True), (123123321321, True)]
+palindromic squares: [0, 1, 4, 9, 121, 484, 676, 10201, 12321, 14641, 40804, 44944]
+palindromic cubes: [0, 1, 8, 343, 1331, 1030301, 1367631, 1003003001]
+non-palindromic n < 10^6 with palindromic cube: [2201]
+n < 10^6 with palindromic fourth power: [0, 1, 11, 101, 1001, 10001] ... all of the form 10^k + 1 (or 0, 1): True
+1^2, 11^2, ..., palindromic for the first nine terms only: [True, True, True, True, True, True, True, True, True, False, False]
+n^k palindromic with k = 5..8, 1 < n < 10^5: []
+binary palindromes: [0, 1, 3, 5, 7, 9, 15, 17, 21, 27, 31, 33]
+Fermat primes 3, 5, 17, 257, 65537 and Mersenne primes up to 2^127 - 1 are binary palindromes: True
+105 in bases 4, 8, 14, 20, 34, 104: [[1, 2, 2, 1], [1, 5, 1], [7, 7], [5, 5], [3, 3], [1, 1]] ; 1991 in base 16: [7, 12, 7]
+never palindromic for n/2 <= b <= n-2 (n < 3000): True
+prime p never palindromic for sqrt p < b < p-1 (p < 3000): True
+strictly non-palindromic numbers: [0, 1, 2, 3, 4, 6, 11, 19, 47, 53, 79, 103, 137, 139, 149, 163, 167, 179, 223, 263, 269, 283, 293, 311] ...; those > 6 are prime: True
+196 after 10000 reverse-and-add steps: still no palindrome: True
+steps for 89: 24 ; for 1,999,291,987,030,606,810: 261
+sum of reciprocals: palindromes with at most 12 digits 3.3702804, plus estimated tail 2.8e-06: 3.370283
+1001^6 = 1006015020015006001 ; groups of three digits of 1001^12 and 1001^13 are binomial coefficients: [True, False]
+13# = 30030 ; 17# = 510510
+every n <= 1000 is a sum of three palindromes: True
+</pre></div>
+
+== ראו גם ==
+* [[פלינדרום]]
+* [[ראשוני פלינדרומי]]
+* [[מספר גלי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
