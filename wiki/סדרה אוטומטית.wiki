@@ -1,0 +1,99 @@
+ב[[מתמטיקה]] ובמדעי המחשב התאורטיים, '''סדרה אוטומטית''' (באנגלית: '''automatic sequence''') או '''סדרה <math>k</math>-אוטומטית''' היא סדרה שהאיבר ה-<math>n</math> שלה מחושב על ידי [[אוטומט סופי]] שקורא את ספרות ההצגה של <math>n</math> בבסיס <math>k</math>.{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Automatic Sequence, MathWorld.</span>|כיווון=שמאל}} סדרות כאלה מקבלות מספר סופי של ערכים, והן ממוקמות "בין" סדרות מחזוריות לבין סדרות כלליות: הן מובנות מאוד, אבל אינן בהכרח מחזוריות. את המושג הציג אלן קובהם, שב-1972 קרא להן "סדרות תגים אחידות".{{הערה|name=wp|1=<span dir="ltr">Automatic sequence, English Wikipedia.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>k\ge2</math>. '''אוטומט סופי עם פלט''' (DFAO) בבסיס <math>k</math> מורכב מקבוצה סופית של מצבים, מצב התחלתי, פונקציית מעברים שקובעת לכל מצב ולכל ספרה <math>0,\dots,k-1</math> את המצב הבא, ופונקציית פלט שמתאימה ערך לכל מצב. כדי לחשב את <math>a(n)</math>, מזינים לאוטומט את ספרות <math>n</math> בבסיס <math>k</math>, ומחזירים את הפלט של המצב שבו האוטומט מסיים. סדרה היא <math>k</math>-אוטומטית אם יש אוטומט כזה שמחשב אותה.{{הערה|1=<span dir="ltr">J.-P. Allouche, J. Shallit, Automatic Sequences: Theory, Applications, Generalizations, Cambridge University Press, 2003.</span>|כיווון=שמאל}} (לא משנה אם קוראים את הספרות מהמשמעותית ביותר או מהפחות משמעותית; שתי ההגדרות נותנות אותה מחלקת סדרות.)
+
+'''קבוצה אוטומטית''' היא קבוצה <math>S</math> של מספרים טבעיים שהפונקציה המציינת שלה <math>\chi_S</math> היא סדרה אוטומטית.
+
+== אפיונים שקולים ==
+=== מורפיזמים אחידים ===
+'''מורפיזם <math>k</math>-אחיד''' הוא כלל שמחליף כל אות במילה באורך <math>k</math> בדיוק. אם <math>w</math> היא נקודת שבת של מורפיזם <math>k</math>-אחיד <math>\varphi</math> (כלומר <math>\varphi(w)=w</math>), ו-<math>\tau</math> היא פונקציה כלשהי מהאלפבית לערכים ("קידוד"), אז <math>\tau(w)</math> היא סדרה <math>k</math>-אוטומטית, וכל סדרה <math>k</math>-אוטומטית מתקבלת כך. זה '''המשפט הקטן של קובהם'''.{{הערה|name=wp}}
+
+=== הגרעין ===
+ה'''גרעין ה-<math>k</math>''' של סדרה <math>s(n)</math> הוא אוסף תת-הסדרות
+:<math>\{\,(s(k^en+r))_{n\ge0}\;:\;e\ge0,\ 0\le r\lt k^e\,\}.</math>
+ברוב המקרים הגרעין אינסופי. סדרה היא <math>k</math>-אוטומטית אם ורק אם הגרעין שלה סופי – תוצאה של אילנברג.{{הערה|name=wp}} למשל, עבור סדרת תואה–מורס מתקיים <math>t(2n)=t(n)</math> ו-<math>t(2n+1)=1-t(n)</math>, ולכן הגרעין שלה מכיל רק שתי סדרות: <math>t</math> ו-<math>1-t</math>.
+
+=== משפט כריסטול ===
+עבור ראשוני <math>p</math>, סדרה <math>a(n)</math> עם ערכים ב[[שדה סופי|שדה הסופי]] <math>\mathbb F_p</math> היא <math>p</math>-אוטומטית אם ורק אם הטור הפורמלי <math>\sum a(n)x^n</math> הוא [[מספר אלגברי|אלגברי]] מעל <math>\mathbb F_p(x)</math>. זה '''משפט כריסטול'''.{{הערה|name=wp}} למשל, הטור <math>T(x)=\sum t(n)x^n</math> של סדרת תואה–מורס מקיים מעל <math>\mathbb F_2</math> את המשוואה
+:<math>(1+x)^3T^2+(1+x)^2T+x=0</math>
+(בדקנו בחישוב על 500 המקדמים הראשונים).
+
+=== משפט קובהם ===
+'''משפט קובהם''' (1969) קובע שאם <math>k</math> ו-<math>l</math> בלתי תלויים כפלית (כלומר אין שלמים חיוביים <math>a,b</math> עם <math>k^a=l^b</math>), אז סדרה שהיא גם <math>k</math>-אוטומטית וגם <math>l</math>-אוטומטית היא מחזורית מנקודה מסוימת. לעומת זאת, סדרה <math>k</math>-אוטומטית היא תמיד גם <math>k^t</math>-אוטומטית לכל <math>t\ge1</math>.
+
+== דוגמאות ==
+* '''[[הקבוע של פרואה–תואה–מורס|סדרת תואה–מורס]]''' <math>t(n)</math> (A010060) היא נקודת השבת של המורפיזם <math>0\to01,\ 1\to10</math>. היא 2-אוטומטית: אוטומט בעל שני מצבים <math>q_0,q_1</math> עובר בין המצבים בכל פעם שהוא קורא 1, ומצב <math>q_0</math> מציין מספר זוגי של אחדות בהצגה הבינארית של <math>n</math>.
+* '''סדרת הכפלת המחזור''' (period-doubling) היא נקודת השבת של המורפיזם <math>0\to01,\ 1\to00</math>: 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, … והאיבר ה-<math>n</math> שלה הוא הזוגיות של החזקה של 2 שמחלקת את <math>n+1</math> (בדקנו בחישוב).
+* '''סדרת רודין–שפירו''' <math>r(n)=(-1)^{e(n)}</math>, כאשר <math>e(n)</math> הוא מספר המופעים (החופפים) של "11" בהצגה הבינארית של <math>n</math>: 1, 1, 1, −1, 1, 1, −1, 1, …
+* הפונקציה המציינת של [[חזקה של שתיים|חזקות 2]] היא 2-אוטומטית, אבל הפונקציה המציינת של ה[[מספר ריבועי|ריבועים]] אינה <math>k</math>-אוטומטית לאף <math>k</math>; בחישוב, גודל הגרעין ה-2 שלה גדל ללא גבול עם עומק הבדיקה.
+בדקנו בחישוב שגדלי הגרעין ה-2 של שלוש הסדרות הראשונות סופיים (2, 4 ו-4 סדרות).
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+
+N = 1 << 12
+def fixed_point(morphism, length):
+    w = [0]
+    while len(w) < length:
+        w = [c for x in w for c in morphism[x]]
+    return w[:length]
+
+thue_morse = fixed_point({0: (0, 1), 1: (1, 0)}, N)
+print("Thue-Morse = parity of binary digit sum:",
+      thue_morse == [bin(n).count("1") % 2 for n in range(N)])
+
+period_doubling = fixed_point({0: (0, 1), 1: (0, 0)}, N)
+v2 = lambda m: (m & -m).bit_length() - 1
+print("period doubling:", period_doubling[:12],
+      all(period_doubling[n] == v2(n + 1) % 2 for n in range(N)))
+
+def count_11(n):
+    s = bin(n)[2:]
+    return sum(s[i:i + 2] == "11" for i in range(len(s) - 1))
+rudin_shapiro = [(-1) ** count_11(n) for n in range(N)]
+print("Rudin-Shapiro:", rudin_shapiro[:12])
+
+def kernel_size(seq, k, length=64, depth=8):
+    kernel = set()
+    for e in range(depth):
+        for r in range(k ** e):
+            sub = [seq[k ** e * n + r] for n in range(length) if k ** e * n + r < len(seq)]
+            if len(sub) == length:
+                kernel.add(tuple(sub))
+    return len(kernel)
+print("2-kernel sizes:", kernel_size(thue_morse, 2), kernel_size(period_doubling, 2),
+      kernel_size(rudin_shapiro, 2))
+squares = [int(int(n ** 0.5) ** 2 == n) for n in range(N)]
+print("squares, kernel size by depth:", [kernel_size(squares, 2, 32, d) for d in range(2, 8)])
+
+M = 512
+T = np.array(thue_morse[:M])
+mul = lambda a, b: np.convolve(a, b)[:M] % 2
+T2 = np.zeros(M, int)
+T2[0::2] = T[:M // 2]                 # T(x)^2 = T(x^2) over F_2
+one_x = np.zeros(M, int); one_x[:2] = 1
+x = np.zeros(M, int); x[1] = 1
+p2 = mul(one_x, one_x); p3 = mul(p2, one_x)
+residual = (mul(p3, T2) + mul(p2, T) + x) % 2
+print("Christol equation for Thue-Morse holds up to x^%d:" % (M - 1), not residual.any())
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Thue-Morse = parity of binary digit sum: True
+period doubling: [0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0] True
+Rudin-Shapiro: [1, 1, 1, -1, 1, 1, -1, 1, 1, 1, 1, -1]
+2-kernel sizes: 2 4 4
+squares, kernel size by depth: [3, 5, 6, 8, 12, 20]
+Christol equation for Thue-Morse holds up to x^511: True
+</pre></div>
+
+== ראו גם ==
+* [[הקבוע של פרואה–תואה–מורס]]
+* [[סדרת גולד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

@@ -736,7 +736,7 @@ Additive number theory:
 - [x] Alcuin's sequence
 - [x] Alternating factorial
 - [x] Arithmetico-geometric sequence
-- [ ] Automatic sequence
+- [x] Automatic sequence
 - [x] Ban number
 - [x] Behrend sequence
 - [x] Boustrophedon transform
