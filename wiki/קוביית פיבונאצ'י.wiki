@@ -1,0 +1,110 @@
+ב[[תורת הגרפים]], '''קוביות פיבונאצ'י''' או '''רשתות פיבונאצ'י''' (באנגלית: '''Fibonacci cubes''') הן משפחה של גרפים לא מכוונים בעלי תכונות רקורסיביות עשירות, הנובעות ממקורם בתורת המספרים. מבחינה מתמטית הן דומות לגרפי [[היפרקובייה]], אבל מספר הקודקודים שלהן הוא מספר פיבונאצ'י. קוביות פיבונאצ'י הוגדרו לראשונה במפורש על ידי שו (Hsu) ב-1993, בהקשר של טופולוגיות לקישור מערכות מקביליות או מבוזרות.{{הערה|name=hsu|1=<span dir="ltr">W.-J. Hsu, Fibonacci cubes — a new interconnection topology, IEEE Trans. Parallel Distrib. Syst. 4 (1993), 3–12.</span>|כיווון=שמאל}} הן שימשו גם בתורת הגרפים הכימית. אפשר להגדיר את קוביית פיבונאצ'י בעזרת [[קידוד פיבונאצ'י]] ו[[מרחק המינג]], בעזרת [[קבוצה בלתי תלויה (תורת הגרפים)|קבוצות בלתי תלויות]] של קודקודים בגרפי מסלול, או בעזרת [[סריג פילוגי|סריגים פילוגיים]].
+
+== הגדרה ==
+כמו בגרף ההיפרקובייה, את קודקודי קוביית פיבונאצ'י מסדר <math>n</math> אפשר לתייג במחרוזות של <math>n</math> ביטים, כך ששני קודקודים סמוכים כאשר התוויות שלהם נבדלות בביט אחד בדיוק. אבל בקוביית פיבונאצ'י מותרות רק תוויות שאין בהן שני ביטים 1 רצופים. אם מפרשים את תוויות ההיפרקובייה כמספרים בינאריים, התוויות בקוביית פיבונאצ'י הן תת-קבוצה: המספרים הפיבבינריים. יש <math>F_{n+2}</math> תוויות אפשריות, ולכן לקוביית פיבונאצ'י מסדר <math>n</math> יש <math>F_{n+2}</math> קודקודים. אפשר למספר את הקודקודים במספרים הרצופים 0 עד <math>F_{n+2}-1</math>; מחרוזות הביטים המתאימות הן ייצוגי צקנדורף של המספרים האלה.
+
+== מבנה אלגברי ==
+קוביית פיבונאצ'י מסדר <math>n</math> היא גרף הסימפלקסים של ה[[משלים של גרף|משלים]] של גרף מסלול בן <math>n</math> קודקודים. כלומר, כל קודקוד בקוביית פיבונאצ'י מייצג קליקה בגרף המשלים של המסלול, או באופן שקול קבוצה בלתי תלויה במסלול עצמו; שני קודקודים סמוכים אם הקבוצות שהם מייצגים נבדלות בהוספה או בהסרה של איבר אחד. לכן, כמו גרפי סימפלקסים אחרים, קוביות פיבונאצ'י הן גרפי חציון, ובאופן כללי יותר קוביות חלקיות. את החציון של שלושה קודקודים אפשר למצוא על ידי חישוב פונקציית הרוב של שלוש התוויות, ביט אחר ביט; אם בכל אחת משלוש התוויות אין שני ביטים 1 רצופים, הדבר נכון גם לגבי תווית הרוב.
+
+קוביית פיבונאצ'י היא גם הגרף של סריג פילוגי, שמתקבל לפי משפט הייצוג של בירקהוף מקבוצה סדורה חלקית "זיגזג", המוגדרת על ידי סדרה מתחלפת של יחסי סדר <math>a<b>c<d>e<f>\cdots</math>. יש גם תיאור גרפי חלופי של אותו סריג: את הקבוצות הבלתי תלויות של כל [[גרף דו-צדדי]] אפשר לסדר בסדר חלקי שבו קבוצה אחת קטנה מאחרת אם הן נבדלות בהסרת איברים מצד אחד של החלוקה והוספת איברים לצד השני; בסדר זה הקבוצות הבלתי תלויות יוצרות סריג פילוגי, והפעלת הבנייה הזאת על גרף מסלול נותנת את הסריג של קוביית פיבונאצ'י.
+
+== תכונות ואלגוריתמים ==
+אפשר לחלק את קוביית פיבונאצ'י מסדר <math>n</math> לקוביית פיבונאצ'י מסדר <math>n-1</math> (הקודקודים שתוויתם מתחילה ב-0) ולקוביית פיבונאצ'י מסדר <math>n-2</math> (הקודקודים שתוויתם מתחילה ב-1, ולכן הביט השני שלהם 0).
+
+בכל קוביית פיבונאצ'י יש [[מסלול המילטוני]]. ליתר דיוק, יש מסלול שמכבד את החלוקה הנ"ל: הוא עובר על הקודקודים שהביט הראשון שלהם 0 ועל אלה שהביט הראשון שלהם 1 בשני קטעים רצופים. בתוך כל קטע אפשר לבנות את המסלול באופן רקורסיבי לפי אותו כלל, ולחבר את שני הקטעים בקצוות שבהם הביט השני הוא 0. למשל, בקוביית פיבונאצ'י מסדר 4 מתקבל המסלול (0100-0101-0001-0000-0010)-(1010-1000-1001). לקוביות פיבונאצ'י בעלות מספר זוגי של קודקודים, הגדול מ-2, יש מעגל המילטוני.
+
+מונריני וסלבי חקרו את הרדיוס ואת מספר האי-תלות של קוביות פיבונאצ'י. מכיוון שהגרפים האלה דו-צדדיים ויש בהם מסלול המילטוני, בקבוצה בלתי תלויה מקסימלית שלהם יש מספר קודקודים השווה למחצית מספר כל הקודקודים, מעוגל כלפי מעלה. הקוטר של קוביית פיבונאצ'י מסדר <math>n</math> הוא <math>n</math>, והרדיוס שלה הוא <math>\lceil n/2\rceil</math>.{{הערה|name=ms|1=<span dir="ltr">E. Munarini, N. Zagaglia Salvi, Structural and enumerative properties of the Fibonacci cubes, Discrete Math. 255 (2002), 317–324.</span>|כיווון=שמאל}} טרננקו ווסל הראו שאפשר לבדוק אם גרף הוא קוביית פיבונאצ'י בזמן כמעט לינארי בגודלו.
+
+== שימושים ==
+שו, ושו, פייג' וליו, הציעו להשתמש בקוביות פיבונאצ'י כטופולוגיית רשת ב[[עיבוד מקבילי]]. כרשת תקשורת, לקוביית פיבונאצ'י יש תכונות מועילות הדומות לאלה של ההיפרקובייה: מספר הצלעות בכל קודקוד הוא לכל היותר <math>n</math>, והקוטר של הרשת הוא <math>n</math>, ושניהם יחסיים ללוגריתם של מספר הקודקודים;{{הערה|name=deg|1=<span dir="ltr">The English article says that "the number of incident edges per vertex is at most n/2". The vertex 00…0 is adjacent to all n strings with a single 1, so the maximum degree is n (see the table produced by the code).</span>|כיווון=שמאל}} והאפשרות לחלק את הרשת לרשתות קטנות יותר מאותו סוג מאפשרת לפצל אותה בין כמה משימות חישוב מקביליות. קוביות פיבונאצ'י תומכות גם בפרוטוקולים יעילים לניתוב ולשידור בחישובים מבוזרים.
+
+קלאבז'ר וז'יגרט השתמשו בקוביות פיבונאצ'י בתורת הגרפים הכימית, כתיאור של משפחת הזיווגים המושלמים של גרפים מולקולריים מסוימים. עבור מבנה מולקולרי המתואר על ידי גרף מישורי <math>G</math>, גרף הרזוננס של <math>G</math> הוא גרף שקודקודיו הם הזיווגים המושלמים של <math>G</math>, ושצלעותיו מחברות זוגות של זיווגים מושלמים שההפרש הסימטרי שלהם הוא פאה פנימית של <math>G</math>. פחמימנים ארומטיים פוליציקליים מתוארים כתת-גרפים של ריצוף המשושים של המישור, וגרף הרזוננס מתאר את מבני הקשרים הכפולים האפשריים שלהם. קלאבז'ר וז'יגרט הראו שלפחמימנים שנוצרים משרשראות של משושים, המחוברים צלע אל צלע ללא שלושה משושים סמוכים בקו ישר, יש גרפי רזוננס שהם בדיוק קוביות פיבונאצ'י.
+
+== גרפים קשורים ==
+שו וצ'ונג הציגו קוביות פיבונאצ'י מוכללות המבוססות על מספרי פיבונאצ'י מסדר <math>k</math>, ואלה הורחבו מאוחר יותר למחלקה רחבה יותר של רשתות. גרף קשור נוסף הוא קוביית לוקאס, גרף עם מספר קודקודים השווה ל[[מספרי לוקאס|מספר לוקאס]], המוגדר מקוביית פיבונאצ'י על ידי איסור ביט 1 גם במקום הראשון וגם במקום האחרון של כל מחרוזת.
+
+== קוד ==
+<div dir="ltr"><pre>
+import networkx as nx
+from itertools import product
+
+def labels(n): return ["".join(b) for b in product("01", repeat=n) if "11" not in "".join(b)]
+def cube(n):
+    V = labels(n); G = nx.Graph(); G.add_nodes_from(V)
+    G.add_edges_from((a, b) for i, a in enumerate(V) for b in V[i + 1:] if sum(x != y for x, y in zip(a, b)) == 1)
+    return G
+F = [0, 1]
+while len(F) < 30: F.append(F[-1] + F[-2])
+L = [2, 1]
+while len(L) < 30: L.append(L[-1] + L[-2])
+
+print(" n  vertices F(n+2)  edges  max degree  diameter  radius  alpha  ceil(V/2)")
+for n in range(1, 13):
+    G = cube(n); V = G.number_of_nodes()
+    M = nx.bipartite.maximum_matching(G, top_nodes=[v for v in G if v.count("1") % 2 == 0])
+    alpha = V - len(M) // 2                              # Konig's theorem for bipartite graphs
+    print("%2d  %5d  %5s   %5d  %6d  %8d  %6d  %5d  %5d" % (n, V, V == F[n + 2], G.number_of_edges(), max(d for _, d in G.degree()),
+          nx.diameter(G), nx.radius(G), alpha, (V + 1) // 2))
+
+# Zeckendorf: 0..F(n+2)-1 written in Zeckendorf form give exactly the labels
+def zeck_bits(x, n):
+    Z = F[2:n + 2]                                     # 1, 2, 3, 5, ... (n terms)
+    bits = ["0"] * n
+    for k in range(n - 1, -1, -1):
+        if Z[k] <= x: bits[n - 1 - k] = "1"; x -= Z[k]
+    return "".join(bits)
+print("Zeckendorf representations of 0..F(n+2)-1 are the labels (n <= 12):",
+      all(sorted(zeck_bits(x, n) for x in range(F[n + 2])) == sorted(labels(n)) for n in range(1, 13)))
+# median = bitwise majority
+ok = True
+for n in range(1, 8):
+    V = labels(n); G = cube(n); dist = dict(nx.all_pairs_shortest_path_length(G))
+    for a in V[::3]:
+        for b in V[::2]:
+            for c in V:
+                m = "".join("1" if (x + y + z).count("1") >= 2 else "0" for x, y, z in zip(a, b, c))
+                ok &= m in dist and dist[a][m] + dist[m][b] == dist[a][b] and dist[a][m] + dist[m][c] == dist[a][c] and dist[b][m] + dist[m][c] == dist[b][c]
+print("bitwise majority of three labels is a label and lies on shortest paths between them (n < 8):", ok)
+path = ["0100", "0101", "0001", "0000", "0010", "1010", "1000", "1001"]
+print("order-4 Hamiltonian path valid:", sorted(path) == sorted(labels(4)) and all(sum(x != y for x, y in zip(a, b)) == 1 for a, b in zip(path, path[1:])))
+def ham_cycle(G):
+    V = list(G); start = V[0]; N = len(V)
+    def dfs(v, seen, k):
+        if k == N: return start in G[v]
+        return any(dfs(u, seen | {u}, k + 1) for u in G[v] if u not in seen)
+    return dfs(start, {start}, 1)
+print("Hamiltonian cycles when the number of vertices is even (n = 4, 7):", ham_cycle(cube(4)), ham_cycle(cube(7)))
+lucas = lambda n: [s for s in labels(n) if not (s[0] == "1" and s[-1] == "1")]
+print("Lucas cube vertex counts = Lucas numbers L(n), n = 2..12:", all(len(lucas(n)) == L[n] for n in range(2, 13)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+ n  vertices F(n+2)  edges  max degree  diameter  radius  alpha  ceil(V/2)
+ 1      2   True       1       1         1       1      1      1
+ 2      3   True       2       2         2       1      2      2
+ 3      5   True       5       3         3       2      3      3
+ 4      8   True      10       4         4       2      4      4
+ 5     13   True      20       5         5       3      7      7
+ 6     21   True      38       6         6       3     11     11
+ 7     34   True      71       7         7       4     17     17
+ 8     55   True     130       8         8       4     28     28
+ 9     89   True     235       9         9       5     45     45
+10    144   True     420      10        10       5     72     72
+11    233   True     744      11        11       6    117    117
+12    377   True    1308      12        12       6    189    189
+Zeckendorf representations of 0..F(n+2)-1 are the labels (n <= 12): True
+bitwise majority of three labels is a label and lies on shortest paths between them (n < 8): True
+order-4 Hamiltonian path valid: True
+Hamiltonian cycles when the number of vertices is even (n = 4, 7): True True
+Lucas cube vertex counts = Lucas numbers L(n), n = 2..12: True
+</pre></div>
+
+== ראו גם ==
+* [[קידוד פיבונאצ'י]]
+* [[מילת פיבונאצ'י]]
+* [[היפרקובייה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]

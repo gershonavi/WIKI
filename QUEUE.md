@@ -1072,7 +1072,7 @@ Additive number theory:
 - [x] Candido's identity
 - [x] Cassini and Catalan identities
 - [x] Fibonacci coding
-- [ ] Fibonacci cube
+- [x] Fibonacci cube
 - [x] Fibonacci polynomials
 - [x] Fibonorial
 - [x] Hosoya's triangle
