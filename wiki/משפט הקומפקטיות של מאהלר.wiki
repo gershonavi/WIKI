@@ -1,0 +1,91 @@
+ב[[מתמטיקה]], '''משפט הקומפקטיות של מאהלר''' (באנגלית: '''Mahler's compactness theorem'''), שהוכח על ידי קורט מאהלר ב-1946, הוא תוצאה יסודית על סריגים במרחב האוקלידי, המאפיינת קבוצות של סריגים ש"חסומות" במובן מוגדר. מנקודת מבט אחרת, הוא מסביר את הדרכים שבהן סריג יכול "להתנוון" (לברוח לאינסוף) בסדרה של סריגים. באופן אינטואיטיבי, הוא אומר שזה אפשרי רק בשתי דרכים: הסריג נעשה "גס" יותר, עם [[תחום יסודי]] שנפחו גדל ללא חסם; או שהוא מכיל וקטורים קצרים יותר ויותר.{{הערה|name=wp|1=<span dir="ltr">Mahler's compactness theorem, English Wikipedia; K. Mahler, On lattice points in n-dimensional star bodies I. Existence theorems, Proc. Roy. Soc. London A 187 (1946), 151–187; W. A. Coppel, Number Theory, Springer (2006), p. 418.</span>|כיווון=שמאל}}
+
+המשפט נקרא גם '''משפט הבחירה''' של מאהלר, לפי מוסכמה ישנה יותר בשמות של משפטי קומפקטיות, שנוסחו במונחי קומפקטיות סדרתית – האפשרות "לבחור" תת-סדרה מתכנסת.
+
+== ניסוח ==
+יהי <math>X</math> המרחב
+:<math>X=GL_n(\mathbb R)/GL_n(\mathbb Z)</math>
+המפרמט את הסריגים ב-<math>\mathbb R^n</math>, עם טופולוגיית המנה: הסריג המתאים למטריצה <math>g</math> הוא <math>g\mathbb Z^n</math>, ושתי מטריצות נותנות אותו סריג אם ורק אם הן נבדלות בכפל מימין במטריצה מ-<math>GL_n(\mathbb Z)</math>. יש על <math>X</math> פונקציה <math>\Delta(\Lambda)</math>, ה'''נפח המשותף''' של הסריג – נפח התחום היסודי שלו, השווה ל-<math>|\det g|</math>. הפונקציה הזו מוגדרת היטב, כי מטריצה הפיכה ב-<math>GL_n(\mathbb Z)</math> היא בעלת דטרמיננטה <math>\pm1</math>.
+
+'''משפט הקומפקטיות של מאהלר''': תת-קבוצה <math>Y\subseteq X</math> היא [[מרחב קומפקטי|קומפקטית יחסית]] אם ורק אם
+# <math>\Delta</math> חסומה על <math>Y</math>, ו-
+# יש סביבה <math>N</math> של 0 ב-<math>\mathbb R^n</math> כך שלכל <math>\Lambda\in Y</math>, נקודת הסריג היחידה של <math>\Lambda</math> בתוך <math>N</math> היא 0.
+כלומר, הנפח המשותף חסום מלמעלה, ואורך הווקטור הקצר ביותר (ה"סיסטולה") <math>\lambda_1(\Lambda)</math> חסום מלמטה.
+
+טענת המשפט שקולה לקומפקטיות של מרחב הסריגים בעלי נפח משותף 1 ב-<math>\mathbb R^n</math> שהסיסטולה שלהם גדולה או שווה ל-<math>\varepsilon</math>, לכל <math>\varepsilon\gt0</math> קבוע. המרחב <math>SL_n(\mathbb R)/SL_n(\mathbb Z)</math> של כל הסריגים בעלי נפח 1 אינו קומפקטי, אבל כל ה"אינסוף" שלו נמצא בסריגים עם וקטורים קצרים.
+
+== הוכחה ==
+כיוון אחד פשוט: <math>\Delta</math> ו-<math>\lambda_1</math> הן פונקציות רציפות על <math>X</math>, ולכן חסומות על קבוצה קומפקטית. בכיוון השני משתמשים בתורת הרדוקציה של בסיסי סריגים (מינקובסקי, הרמיט): לכל סריג יש בסיס "מצומצם" <math>b_1,\dots,b_n</math> כך ש-<math>\prod|b_i|\le C_n\,\Delta(\Lambda)</math>. אם בנוסף כל <math>|b_i|\ge\lambda_1\ge\varepsilon</math>, אז כל <math>|b_i|\le C_n\Delta/\varepsilon^{n-1}</math>, ולכן הבסיסים המצומצמים נמצאים בקבוצה חסומה של מטריצות, שהדטרמיננטה שלהן חסומה הרחק מאפס – קבוצה קומפקטית ב-<math>GL_n(\mathbb R)</math>, שתמונתה ב-<math>X</math> קומפקטית.
+
+== המקרה n = 2 ==
+במימד 2, כל סריג בעל נפח 1 שקול, עד כדי סיבוב, לסריג הנפרש על ידי <math>(\operatorname{Im}\tau)^{-1/2}\cdot(1,\tau)</math>, כאשר <math>\tau</math> בתחום היסודי הסטנדרטי של [[החבורה המודולרית]] (<math>|\operatorname{Re}\tau|\le\tfrac12</math>, <math>|\tau|\ge1</math>). אז
+:<math>\lambda_1^2=\frac1{\operatorname{Im}\tau},</math>
+ולכן התנאי <math>\lambda_1\ge\varepsilon</math> שקול ל-<math>\operatorname{Im}\tau\le1/\varepsilon^2</math>: החלק הקומפקטי של המשטח המודולרי, אחרי שחותכים את ה"קודקוד" (cusp). הסריג <math>\operatorname{diag}(t,1/t)\mathbb Z^2</math>, עם <math>t\to0</math>, הוא סדרה של סריגים בעלי נפח 1 שבורחת לאינסוף, כי <math>\lambda_1=t\to0</math>. מהצד השני, <math>\lambda_1^2\le\gamma_2\Delta</math>, כאשר <math>\gamma_2=2/\sqrt3</math> הוא [[קבוע הרמיט]], והשוויון מתקבל בסריג המשושה (<math>\tau=e^{2\pi i/3}</math>). הקוד שלהלן מצמצם סריגים אקראיים לפי אלגוריתם לגראנז'–גאוס, בודק את הנוסחה <math>\lambda_1^2\operatorname{Im}\tau=1</math>, ומראה ש-<math>\lambda_1^2/\Delta</math> אינו עולה על <math>2/\sqrt3\approx1.1547</math> (בדקנו בחישוב).
+
+== הכללות ==
+דייוויד מאמפורד הכליל את משפט הקומפקטיות של מאהלר ל[[חבורת לי|חבורות לי]] פשוטות למחצה; ראו משפט הקומפקטיות של מאמפורד. גרסאות שלו – "קריטריון הקומפקטיות של מאהלר" – משמשות בתורה הארגודית של מרחבים הומוגניים, למשל בהוכחות של [[השערת אופנהיים]] ושל משפטים על מסלולים חסומים.
+
+== קוד ==
+<div dir="ltr"><pre>
+import random, math
+
+def reduce_basis(u, v):
+    """Lagrange-Gauss reduction of a basis of a 2D lattice: returns a shortest vector u and a reduced v"""
+    def dot(a, b):
+        return a[0] * b[0] + a[1] * b[1]
+    if dot(u, u) > dot(v, v):
+        u, v = v, u
+    while True:
+        m = round(dot(u, v) / dot(u, u))
+        v = (v[0] - m * u[0], v[1] - m * u[1])
+        if dot(v, v) >= dot(u, u):
+            return u, v
+        u, v = v, u
+
+def tau_of(u, v):
+    """tau = v/u as complex numbers, moved to the upper half plane"""
+    z = complex(*v) / complex(*u)
+    return z if z.imag > 0 else z.conjugate()
+
+random.seed(3)
+worst_formula, best_ratio = 0.0, 0.0
+for _ in range(20000):
+    u = (random.uniform(-5, 5), random.uniform(-5, 5))
+    v = (random.uniform(-5, 5), random.uniform(-5, 5))
+    det = abs(u[0] * v[1] - u[1] * v[0])
+    if det < 1e-3:
+        continue
+    s = det ** -0.5                                   # scale to covolume 1
+    u, v = (u[0] * s, u[1] * s), (v[0] * s, v[1] * s)
+    a, b = reduce_basis(u, v)
+    lam2 = a[0] ** 2 + a[1] ** 2
+    t = tau_of(a, b)
+    assert abs(t.real) <= 0.5 + 1e-9 and abs(t) >= 1 - 1e-9     # tau in the fundamental domain
+    worst_formula = max(worst_formula, abs(lam2 * t.imag - 1))
+    best_ratio = max(best_ratio, lam2)
+print("max |lambda_1^2 * Im(tau) - 1| over random unimodular lattices: %.1e" % worst_formula)
+print("max lambda_1^2 / covolume found: %.4f   Hermite constant 2/sqrt(3) = %.4f" % (best_ratio, 2 / math.sqrt(3)))
+a, b = reduce_basis((1, 0), (0.5, math.sqrt(3) / 2))
+print("hexagonal lattice: lambda_1^2 / covolume =", round((a[0] ** 2 + a[1] ** 2) / abs(a[0] * b[1] - a[1] * b[0]), 4))
+
+# a sequence escaping to infinity: diag(t, 1/t) Z^2
+for t in [1, 0.5, 0.1, 0.01]:
+    a, b = reduce_basis((t, 0), (0, 1 / t))
+    print("t = %-5s covolume = %.1f  shortest vector length = %.3f  Im(tau) = %.1f"
+          % (t, abs(a[0] * b[1] - a[1] * b[0]), math.hypot(*a), tau_of(a, b).imag))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+max |lambda_1^2 * Im(tau) - 1| over random unimodular lattices: 1.2e-12
+max lambda_1^2 / covolume found: 1.1524   Hermite constant 2/sqrt(3) = 1.1547
+hexagonal lattice: lambda_1^2 / covolume = 1.1547
+t = 1     covolume = 1.0  shortest vector length = 1.000  Im(tau) = 1.0
+t = 0.5   covolume = 1.0  shortest vector length = 0.500  Im(tau) = 4.0
+t = 0.1   covolume = 1.0  shortest vector length = 0.100  Im(tau) = 100.0
+t = 0.01  covolume = 1.0  shortest vector length = 0.010  Im(tau) = 10000.0
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

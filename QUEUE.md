@@ -588,7 +588,7 @@ Additive number theory:
 - [ ] Langlands–Tunnell theorem
 - [ ] Local trace formula
 - [x] Lochs's theorem
-- [ ] Mahler's compactness theorem
+- [x] Mahler's compactness theorem
 - [x] Marsaglia's theorem
 - [x] Meyer's theorem
 - [x] Midy's theorem
