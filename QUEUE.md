@@ -944,7 +944,7 @@ Additive number theory:
 - [ ] Perron number
 - [x] Pillai prime
 - [ ] Raynaud's isogeny theorem
-- [ ] Shintani's unit theorem
+- [x] Shintani's unit theorem
 - [x] Super-prime
 - [ ] Toida's conjecture
 - [ ] Undulating number

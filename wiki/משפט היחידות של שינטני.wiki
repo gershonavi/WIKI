@@ -1,0 +1,71 @@
+ב[[תורת המספרים האלגברית]], '''משפט היחידות של שינטני''' (באנגלית: '''Shintani's unit theorem''') הוא עידון של [[משפט היחידות של דיריכלה]], שהוכח על ידי טקורו שינטני ב-1976.{{הערה|name=sh|1=<span dir="ltr">T. Shintani, On evaluation of zeta functions of totally real algebraic number fields at non-positive integers, J. Fac. Sci. Univ. Tokyo Sect. IA Math. 23 (1976), 393–417, Proposition 4.</span>|כיווון=שמאל}} המשפט קובע שלכל תת-חבורה מאינדקס סופי של חבורת היחידות החיוביות לחלוטין של [[שדה מספרים]] יש [[תחום יסודי]] שהוא חרוט פוליהדרלי רציונלי במרחב מינקובסקי של השדה.{{הערה|name=neu|1=<span dir="ltr">J. Neukirch, Algebraic Number Theory, Springer (1999), p. 507.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+יהי <math>K</math> שדה מספרים [[שדה ממשי לחלוטין|ממשי לחלוטין]] ממעלה <math>n</math>, עם השיכונים הממשיים <math>\sigma_1,\dots,\sigma_n</math>, ויהי <math>V</math> תת-חבורה מאינדקס סופי של חבורת היחידות החיוביות לחלוטין (יחידות <math>\varepsilon</math> עם <math>\sigma_i(\varepsilon)>0</math> לכל <math>i</math>). לפי משפט דיריכלה <math>V</math> היא חבורה אבלית חופשית מדרגה <math>n-1</math>, והיא פועלת על האורתנט החיובי <math>\mathbb R_{>0}^n</math> בכפל לפי רכיבים. משפט שינטני אומר שיש קבוצה סופית של חרוטים פשוטים פתוחים <math>C_1,\dots,C_r</math>, שכל אחד מהם נפרש על ידי איברים של <math>K</math> (חרוט "רציונלי"), כך שהאורתנט החיובי הוא האיחוד הזר
+:<math>\mathbb R_{>0}^n=\bigsqcup_{\varepsilon\in V}\ \bigsqcup_{j=1}^{r}\varepsilon C_j.</math>
+(לשם זרות מדויקת לוקחים גם חלק מהפאות של החרוטים, כלומר חרוטים "חצי פתוחים".)
+
+== דוגמאות ==
+* בשדה ריבועי ממשי, למשל <math>\mathbb Q(\sqrt2)</math>, היחידות החיוביות לחלוטין הן החזקות של <math>\varepsilon=3+2\sqrt2=(1+\sqrt2)^2</math>, וחרוט יחיד מספיק: החרוט הנפרש על ידי (התמונות במישור של) <math>1</math> ו-<math>\varepsilon</math>. כל נקודה ברביע החיובי נמצאת בדיוק בהעתק אחד <math>\varepsilon^kC</math>.
+* בשדה המעוקב הממשי לחלוטין <math>\mathbb Q(\theta)</math>, כאשר <math>\theta=2\cos(2\pi/9)</math> שורש של <math>x^3-3x+1</math>, היחידות <math>\varepsilon_1=\theta^2</math> ו-<math>\varepsilon_2=(\theta^2-2)^2</math> חיוביות לחלוטין ובלתי תלויות. לפי הבנייה של פייר קולמז אפשר לקחת שני חרוטים: זה הנפרש על ידי <math>1,\varepsilon_1,\varepsilon_1\varepsilon_2</math> וזה הנפרש על ידי <math>1,\varepsilon_2,\varepsilon_1\varepsilon_2</math> (בבנייה הזאת צריך לבדוק שסימן הדטרמיננטה של כל חרוט, כפול סימן התמורה המתאימה, זהה בשני החרוטים; כאן הסימנים הם <math>-1</math> ו-<math>+1</math> והתמורות הן הזהות והחילוף, ולכן התנאי מתקיים). הקוד בודק שכל נקודה אקראית באורתנט החיובי נמצאת בדיוק באחד מההעתקים <math>\varepsilon_1^a\varepsilon_2^bC_j</math>.
+
+== שימוש ==
+שינטני השתמש בפירוק הזה כדי לכתוב את [[פונקציית זטא של דדקינד]] של שדה ממשי לחלוטין (ופונקציות L חלקיות) כסכום סופי של "פונקציות זטא של חרוטים". לכל חרוט כזה יש המשכה אנליטית וערכים מפורשים במספרים השלמים הלא-חיוביים, הנתונים על ידי פולינומי ברנולי, ומכאן נובעת [[מספר רציונלי|רציונליות]] של הערכים <math>\zeta_K(-m)</math> (משפט שהוכח קודם לכן על ידי [[קרל לודוויג זיגל|זיגל]]) ונוסחאות מפורשות עבורם.
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+rng = np.random.default_rng(1)
+
+def count_cover(cones, units, samples, R):
+    """for random points of the positive orthant, count the pairs (unit, cone) with x in unit * cone"""
+    counts = []
+    dets = [np.linalg.inv(np.array(c).T) for c in cones]
+    for x in samples:
+        c = 0
+        for e in np.ndindex(*(2 * R + 1,) * len(units)):
+            u = np.prod([np.array(units[i]) ** (e[i] - R) for i in range(len(units))], axis=0)
+            y = x / u                       # x lies in u*C  <=>  x/u lies in C
+            for M in dets:
+                if np.all(M @ y > 0): c += 1
+        counts.append(c)
+    return {k: int(v) for k, v in enumerate(np.bincount(counts))}
+
+# real quadratic field Q(sqrt 2): totally positive units = powers of eps = 3 + 2 sqrt 2 = (1 + sqrt 2)^2
+s = np.sqrt(2.0)
+eps = (3 + 2 * s, 3 - 2 * s)                # its two real embeddings
+C = [ [(1.0, 1.0), eps] ]                     # the cone spanned by 1 and eps
+pts = np.exp(rng.uniform(-6, 6, (3000, 2)))
+print("Q(sqrt 2): number of translates eps^k C containing a random point:", count_cover(C, [eps], pts, 12))
+
+# totally real cubic field Q(theta), theta^3 - 3 theta + 1 = 0  (theta = 2 cos(2 pi / 9))
+th = np.array([2 * np.cos(2 * np.pi * k / 9) for k in (1, 2, 4)])     # the three embeddings of theta
+th2 = th ** 2 - 2                                                       # another root, also a unit
+e1, e2 = th ** 2, th2 ** 2                                              # totally positive units
+print("theta embeddings:", np.round(th, 6), " theta^3 - 3 theta + 1:", np.round(th ** 3 - 3 * th + 1, 12))
+L = np.log(np.array([e1, e2]))[:, :2]
+print("regulator-type determinant of log|e1|, log|e2|:", round(abs(np.linalg.det(L)), 6), "(nonzero, so e1, e2 are independent)")
+one = np.ones(3)
+# Colmez's decomposition: two simplicial cones, one for each ordering of the generators
+cones = [ [one, e1, e1 * e2], [one, e2, e1 * e2] ]
+print("orientation signs of the two cones:", [int(np.sign(np.linalg.det(np.array(c)))) for c in cones])
+pts = np.exp(rng.uniform(-3, 3, (600, 3)))
+print("cubic field: number of (unit, cone) pairs containing a random point:", count_cover(cones, [e1, e2], pts, 8))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Q(sqrt 2): number of translates eps^k C containing a random point: {0: 0, 1: 3000}
+theta embeddings: [ 1.532089  0.347296 -1.879385]  theta^3 - 3 theta + 1: [-0. -0.  0.]
+regulator-type determinant of log|e1|, log|e2|: 3.39715 (nonzero, so e1, e2 are independent)
+orientation signs of the two cones: [-1, 1]
+cubic field: number of (unit, cone) pairs containing a random point: {0: 0, 1: 600}
+</pre></div>
+
+== ראו גם ==
+* [[משפט היחידות של דיריכלה]]
+* [[פונקציית זטא של דדקינד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
