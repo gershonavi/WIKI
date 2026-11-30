@@ -1144,7 +1144,7 @@ Additive number theory:
 - [x] Euler's factorization method
 - [x] Factor base
 - [x] Fermat's factorization method
-- [ ] Lattice sieving
+- [x] Lattice sieving
 - [x] Rational sieve
 - [x] Shanks's square forms factorization
 - [ ] Special number field sieve
