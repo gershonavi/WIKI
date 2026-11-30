@@ -1,0 +1,118 @@
+'''טור קמפנר''' (באנגלית: '''Kempner series''') הוא שינוי של [[הסדרה ההרמונית|הטור ההרמוני]], המתקבל מהשמטת כל האיברים שהמכנה שלהם, בכתיב עשרוני, מכיל את הספרה 9. כלומר, זהו הסכום
+:<math>{\sum_{n=1}^\infty}'\frac1n,</math>
+כאשר התג מציין ש-<math>n</math> מקבל רק ערכים שבפיתוח העשרוני שלהם אין 9. את הטור חקר לראשונה א' ג' קמפנר ב-1914. הטור מנוגד לאינטואיציה, כי בניגוד לטור ההרמוני הוא מתכנס. קמפנר הראה שסכום הטור קטן מ-90. באייה הראה שהסכום בפועל, מעוגל ל-20 ספרות אחרי הנקודה, הוא
+:<math>22.92067661926415034816</math> (סדרה A082838 ב-OEIS).
+
+באופן היוריסטי, הטור מתכנס משום שרוב המספרים השלמים הגדולים מכילים את כל הספרות. למשל, מספר שלם אקראי בן 100 ספרות מכיל כמעט בוודאות לפחות 9 אחד, ולכן הוא מושמט מהסכום לעיל.
+
+שמלצר ובאייה מצאו אלגוריתם יעיל לבעיה הכללית יותר של השמטת מחרוזת ספרות כלשהי.{{הערה|name=sb|1=<span dir="ltr">T. Schmelzer, R. Baillie, Summing a curious, slowly convergent series, American Mathematical Monthly 115 (2008), 525–540.</span>|כיווון=שמאל}} למשל, סכום <math>1/n</math> על המספרים <math>n</math> שאין בהם את המחרוזת "42" הוא בערך 228.44630415923081325415. דוגמה נוספת: סכום <math>1/n</math> על המספרים <math>n</math> שאין בהם את מחרוזת הספרות "314159" הוא בערך 2302582.33386378260789202376. (כל הערכים מעוגלים בספרה האחרונה.)
+
+== התכנסות ==
+ההוכחה של קמפנר להתכנסות מופיעה בכמה ספרי לימוד, למשל אצל הרדי ורייט, וגם כתרגיל אצל אפוסטול. מקבצים את איברי הסכום לפי מספר הספרות במכנה. מספר המספרים החיוביים בני <math>n</math> ספרות שאין בהם הספרה 9 הוא <math>8\times9^{n-1}</math>, כי יש 8 אפשרויות (1 עד 8) לספרה הראשונה, ו-9 אפשרויות בלתי תלויות (0 עד 8) לכל אחת מ-<math>n-1</math> הספרות האחרות. כל אחד מהמספרים האלה גדול או שווה ל-<math>10^{n-1}</math>, ולכן ההופכי של כל אחד מהם קטן או שווה ל-<math>10^{1-n}</math>. לכן תרומת קבוצה זו לסכום ההופכיים קטנה מ-<math>8\times\left(\tfrac9{10}\right)^{n-1}</math>, וסכום כל ההופכיים הוא לכל היותר
+:<math>8\sum_{n=1}^\infty\left(\frac9{10}\right)^{n-1}=80.</math>
+אותו טיעון עובד לכל ספרה מושמטת שאינה אפס. מספר המספרים בני <math>n</math> ספרות שאין בהם 0 הוא <math>9^n</math>, ולכן סכום <math>1/n</math> על המספרים <math>n</math> שאין בהם הספרה 0 הוא לכל היותר
+:<math>9\sum_{n=1}^\infty\left(\frac9{10}\right)^{n-1}=90.</math>
+(לכן לגבי הספרה 9 הטיעון נותן אפילו את החסם 80, החזק מהחסם 90 של קמפנר.)
+
+הטור מתכנס גם אם משמיטים מחרוזות של <math>k</math> ספרות, למשל אם משמיטים את כל המכנים שמכילים את המחרוזת העשרונית 42. ההוכחה כמעט זהה. ראשית, עובדים עם מספרים בבסיס <math>10^k</math> ומשמיטים את כל המכנים שבהם המחרוזת הנתונה מופיעה כ"ספרה". הטיעון המקביל למקרה של בסיס 10 מראה שטור זה מתכנס. כשחוזרים לבסיס 10, רואים שטור זה מכיל את כל המכנים שמשמיטים את המחרוזת הנתונה, וגם מכנים שמכילים אותה אם היא אינה נמצאת על "גבול" של <math>k</math> ספרות. למשל, אם משמיטים את 42, הטור בבסיס 100 ישמיט את 4217 ואת 1742, אבל לא את 1427, ולכן הוא גדול מהטור שמשמיט את כל מופעי 42.
+
+פרחי חקר טורי קמפנר מוכללים, כלומר את הסכומים <math>S(d,n)</math> של ההופכיים של המספרים החיוביים שיש בהם בדיוק <math>n</math> מופעים של הספרה <math>d</math>, כאשר <math>0\le d\le9</math> (כך שטור קמפנר המקורי הוא <math>S(9,0)</math>). הוא הראה שלכל <math>d</math> הסדרה <math>S(d,n)</math>, <math>n\ge1</math>, יורדת ומתכנסת ל-<math>10\ln10</math>. הסדרה אינה יורדת בהכרח כשמתחילים ב-<math>n=0</math>; למשל, בטור קמפנר המקורי <math>S(9,0)\approx22.921<23.026\approx10\ln10<S(9,n)</math> לכל <math>n\ge1</math>.
+
+== שיטות קירוב ==
+הטור מתכנס לאט מאוד. באייה מציין שאחרי סכימת <math>10^{24}</math> איברים השארית עדיין גדולה מ-1.
+
+החסם העליון 80 גס מאוד. ב-1916 הראה ארווין שערך טור קמפנר נמצא בין 22.4 ל-23.3, ומאז הערך שוכלל לערך לעיל, 22.92067….
+
+באייה התייחס לסכומי ההופכיים של החזקות ה-<math>j</math>-יות בבת אחת, לכל <math>j</math>. הוא פיתח נוסחת נסיגה המבטאת את תרומת החזקה ה-<math>j</math>-ית מגוש המספרים בני <math>k+1</math> ספרות בעזרת כל תרומות החזקות הגבוהות יותר של גוש המספרים בני <math>k</math> ספרות: אם <math>m</math> בן <math>k</math> ספרות ו-<math>d</math> ספרה, אז
+:<math>\frac1{(10m+d)^j}=\sum_{w\ge0}\binom{j+w-1}w\frac{(-d)^w}{10^{j+w}}\cdot\frac1{m^{j+w}}.</math>
+לכן, בכמות חישוב קטנה, אפשר להעריך במדויק את הטור המקורי (שהוא הערך עבור <math>j=1</math>, מסוכם על כל <math>k</math>). הקוד בדוגמה מממש את השיטה, יחד עם אוטומט סופי המתאר אילו ספרות מותר להוסיף (כמו אצל שמלצר ובאייה), וסוכם את הזנב כטור הנדסי כאשר היחס בין גושים עוקבים מתייצב. הוא משחזר את שלושת הערכים 22.92067661926415034816, 228.4463041592308132541 ו-23.04428708074784831968 (להלן).
+
+== ההכללות של ארווין לתוצאות של קמפנר ==
+ב-1916 הכליל ארווין גם את התוצאות של קמפנר. יהי <math>k</math> מספר שלם אי-שלילי. ארווין הוכיח שסכום <math>1/n</math> על המספרים <math>n</math> שיש בהם לכל היותר <math>k</math> מופעים של ספרה כלשהי <math>d</math> הוא טור מתכנס. למשל, סכום <math>1/n</math> על המספרים שיש בהם לכל היותר 9 אחד הוא טור מתכנס. מכיוון שכבר הראינו שסכום <math>1/n</math> על המספרים שאין בהם 9 מתכנס, נובע שגם סכום <math>1/n</math> על המספרים שיש בהם בדיוק 9 אחד מתכנס. באייה הראה שסכום הטור האחרון הוא בערך 23.04428708074784831968.
+
+== קוד ==
+<div dir="ltr"><pre>
+from mpmath import mp, mpf, binomial, log
+mp.dps = 30
+J = 10
+
+def automaton(pattern):
+    """KMP automaton over decimal digits for 'pattern does not occur'; state = length of the matched prefix"""
+    def step(q, c):
+        s = pattern[:q] + c
+        while s and not pattern.startswith(s): s = s[1:]
+        return len(s)
+    return len(pattern), step
+
+# coefficients of 1/(10m + d)^j = sum_w C(j+w-1, w) (-d)^w 10^-(j+w) m^-(j+w)
+COEF = {d: [[binomial(j + w - 1, w) * (-d) ** w * mpf(10) ** (-(j + w)) for w in range(0, 2 * J + 1 - j)] for j in range(0, J + 1)] for d in range(10)}
+
+def harmonic_avoiding(accept, step, start, K0=4, tol=mpf(10) ** -24, max_blocks=3000):
+    """sum of 1/n over the n whose digit string is accepted by the automaton.
+    Numbers with at most K0 digits are summed directly; longer ones by the block recursion of
+    Baillie / Schmelzer-Baillie on the power sums s_j = sum 1/n^j of each (block, state);
+    the remaining tail is added as a geometric series once the block ratio has stabilised."""
+    total, level = mpf(0), {}
+    for d in range(1, 10):
+        q = step(start, str(d))
+        if accept(q): level.setdefault(q, []).append(d)
+    for k in range(1, K0 + 1):
+        total += sum(mpf(1) / n for ns in level.values() for n in ns)
+        if k == K0: break
+        new = {}
+        for q, ns in level.items():
+            for d in range(10):
+                q2 = step(q, str(d))
+                if accept(q2): new.setdefault(q2, []).extend(10 * n + d for n in ns)
+        level = new
+    S = {q: [None] + [sum(mpf(n) ** -j for n in ns) for j in range(1, 2 * J + 1)] for q, ns in level.items()}
+    prev, prev_ratio = None, None
+    for b in range(max_blocks):
+        new = {}
+        for q, s in S.items():
+            for d in range(10):
+                q2 = step(q, str(d))
+                if not accept(q2): continue
+                t = new.setdefault(q2, [None] + [mpf(0)] * (2 * J))
+                C = COEF[d]
+                for j in range(1, J + 1):
+                    t[j] += sum(c * s[j + w] for w, c in enumerate(C[j]))
+        S = new
+        block = sum(s[1] for s in S.values())
+        total += block
+        if prev is not None:
+            ratio = block / prev
+            if prev_ratio is not None and abs(ratio - prev_ratio) < tol:
+                return total + block * ratio / (1 - ratio), b + 1
+            prev_ratio = ratio
+        prev = block
+    return total, max_blocks
+
+m, step = automaton("9")
+k9, nb = harmonic_avoiding(lambda q: q < m, step, 0)
+print("no digit 9: %s  (%d blocks of the recursion)" % (mp.nstr(k9, 22), nb))
+m, step = automaton("42")
+k42, nb = harmonic_avoiding(lambda q: q < m, step, 0)
+print("no string 42: %s  (%d blocks)" % (mp.nstr(k42, 22), nb))
+step1 = lambda q, c: min(2, q + (c == "9"))
+at_most_one, nb = harmonic_avoiding(lambda q: q <= 1, step1, 0)
+print("exactly one 9: %s  (%d blocks)" % (mp.nstr(at_most_one - k9, 22), nb))
+print("10 ln 10 = %s" % mp.nstr(10 * log(10), 12))
+print("bounds from the proof: no 9: 8 * sum (9/10)^(n-1) = 80 ; no 0: 9 * sum (9/10)^(n-1) = 90")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+no digit 9: 22.92067661926415034816  (23 blocks of the recursion)
+no string 42: 228.4463041592308132541  (23 blocks)
+exactly one 9: 23.04428708074784831968  (3000 blocks)
+10 ln 10 = 23.0258509299
+bounds from the proof: no 9: 8 * sum (9/10)^(n-1) = 80 ; no 0: 9 * sum (9/10)^(n-1) = 90
+</pre></div>
+
+== ראו גם ==
+* [[הסדרה ההרמונית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האנליטית]]

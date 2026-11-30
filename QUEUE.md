@@ -1047,7 +1047,7 @@ Additive number theory:
 - [x] Emirp
 - [x] Extravagant number
 - [x] Frugal number
-- [ ] Kempner series
+- [x] Kempner series
 - [x] Maris–McGwire–Sosa pair
 - [ ] Palindromic number
 - [x] Pandigital number
