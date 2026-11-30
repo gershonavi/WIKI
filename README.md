@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (952)
+## ערכים (954)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -29,8 +29,10 @@
 * [בעיית נתינת העודף](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%A0%D7%AA%D7%99%D7%A0%D7%AA%20%D7%94%D7%A2%D7%95%D7%93%D7%A3.md) – Change-making problem
 * [העלאה בחזקה על ידי ריבוע חוזר](pages/%D7%94%D7%A2%D7%9C%D7%90%D7%94%20%D7%91%D7%97%D7%96%D7%A7%D7%94%20%D7%A2%D7%9C%20%D7%99%D7%93%D7%99%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%20%D7%97%D7%95%D7%96%D7%A8.md) – Exponentiation by squaring
 * [חבורת שנור](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%A9%D7%A0%D7%95%D7%A8.md) – Schnorr group
+* [מבחן פפן](pages/%D7%9E%D7%91%D7%97%D7%9F%20%D7%A4%D7%A4%D7%9F.md)
 * [משפט מרסגליה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%A8%D7%A1%D7%92%D7%9C%D7%99%D7%94.md) – Marsaglia's theorem
 * [נפה רציונלית](pages/%D7%A0%D7%A4%D7%94%20%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%AA.md) – Rational sieve
+* [פירוק בתבניות ריבועיות של שנקס](pages/%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%91%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A9%D7%A0%D7%A7%D7%A1.md) – Shanks's square forms factorization
 * [שורש ריבועי שלם](pages/%D7%A9%D7%95%D7%A8%D7%A9%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%20%D7%A9%D7%9C%D7%9D.md) – Integer square root
 * [שיטת הפירוק של אוילר](pages/%D7%A9%D7%99%D7%98%D7%AA%20%D7%94%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%A9%D7%9C%20%D7%90%D7%95%D7%99%D7%9C%D7%A8.md) – Euler's factorization method
 * [שיטת הפירוק של פרמה](pages/%D7%A9%D7%99%D7%98%D7%AA%20%D7%94%D7%A4%D7%99%D7%A8%D7%95%D7%A7%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%9E%D7%94.md) – Fermat's factorization method
