@@ -931,7 +931,7 @@ Additive number theory:
 - [x] Gregory number
 - [x] Heath-Brown–Moroz constant
 - [ ] Hexagonal tortoise problem
-- [ ] Ihara's lemma
+- [x] Ihara's lemma
 - [x] Jacobi–Perron algorithm
 - [x] Kleinian integer
 - [ ] Koecher–Maass series
