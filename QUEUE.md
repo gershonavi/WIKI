@@ -455,7 +455,7 @@ Additive number theory:
 - [ ] Arithmetic Fuchsian group
 - [ ] Arithmetic group
 - [ ] Arithmetic hyperbolic 3-manifold
-- [ ] Artin–Hasse exponential
+- [x] Artin–Hasse exponential
 - [x] Aurifeuillean factorization
 - [x] Barnes G-function
 - [x] Bernoulli polynomials

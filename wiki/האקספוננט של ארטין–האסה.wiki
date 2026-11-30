@@ -1,0 +1,101 @@
+ב[[מתמטיקה]], ובפרט באנליזה p-אדית, '''האקספוננט של ארטין–האסה''' (באנגלית: '''Artin–Hasse exponential'''), שהציגו [[אמיל ארטין]] והלמוט האסה ב-1928, הוא [[טור חזקות|טור החזקות]]{{הערה|name=wp|1=<span dir="ltr">Artin–Hasse exponential, English Wikipedia.</span>|כיווון=שמאל}}
+:<math>E_p(x)=\exp\left(x+\frac{x^p}p+\frac{x^{p^2}}{p^2}+\frac{x^{p^3}}{p^3}+\cdots\right).</math>
+התכונה החשובה שלו: אף שהמקדמים של <math>e^x=\sum x^n/n!</math> אינם p-שלמים, וגם האקספוננט ה-p-אדי <math>e^x</math> מתכנס רק בעיגול קטן, המקדמים של <math>E_p(x)</math> הם מספרים רציונליים '''p-שלמים''' (המכנים שלהם זרים ל-<math>p</math>), ורדיוס ההתכנסות הוא 1.
+
+== הצגה כמכפלה ==
+בדומה למכפלה הקלאסית
+:<math>e^x=\prod_{n\ge1}(1-x^n)^{-\mu(n)/n},</math>
+שבה <math>\mu</math> היא [[פונקציית מביוס]] (שוויון של טורי חזקות פורמליים מעל המספרים הרציונליים), מתקיים{{הערה|1=<span dir="ltr">Artin–Hasse exponential, Encyclopedia of Mathematics.</span>|כיווון=שמאל}}
+:<math>E_p(x)=\prod_{\substack{n\ge1\\p\nmid n}}(1-x^n)^{-\mu(n)/n}.</math>
+את שתי הזהויות אפשר להוכיח בהשוואת הנגזרות הלוגריתמיות: המקדם של <math>x^N</math> בלוגריתם של המכפלה הוא <math>\tfrac1N\sum_{m\mid N,\ p\nmid m}\mu(m)</math>, ששווה <math>1/N</math> אם <math>N</math> חזקה של <math>p</math> ו-0 אחרת. כלומר, המעבר ממכפלה על כל <math>n</math> למכפלה רק על <math>n</math> זרים ל-<math>p</math> – פעולה טיפוסית באנליזה p-אדית – מוביל מ-<math>e^x</math> ל-<math>E_p(x)</math>.
+
+== שלמות המקדמים ==
+'''הוכחה דרך המכפלה''': כל מעריך <math>-\mu(n)/n</math> עבור <math>n</math> זר ל-<math>p</math> הוא p-שלם, וכאשר מספר רציונלי <math>a</math> הוא p-שלם, כל המקדמים בפיתוח הבינומי של <math>(1-x^n)^a</math> הם p-שלמים – בגלל הרציפות ה-p-אדית של הפולינומים <math>\binom ta=\tfrac{t(t-1)\cdots(t-k+1)}{k!}</math> ושלמותם עבור <math>t</math> טבעי. לכן כל גורם במכפלה, ולכן גם <math>E_p(x)</math>, בעל מקדמים p-שלמים.{{הערה|name=wp}}
+
+'''הוכחה דרך הלמה של דוורק''': טור <math>f(x)=1+\cdots</math> עם מקדמים רציונליים הוא בעל מקדמים p-שלמים אם ורק אם המקדמים של <math>f(x^p)/f(x)^p</math> (פרט לאיבר החופשי 1) נמצאים ב-<math>p\mathbb Z_p</math>. עבור <math>f=E_p</math> מתקבל <math>f(x^p)/f(x)^p=e^{-px}</math>, שמקדמיו <math>(-p)^n/n!</math> מתחלקים ב-<math>p</math>.
+
+== חישוב ==
+אם <math>E_p(x)=\sum u_nx^n</math>, אז מגזירה לוגריתמית מתקבלת הנסיגה
+:<math>u_0=1,\qquad u_n=\frac1n\sum_{i\ge0}u_{n-p^i}.</math>
+המקדמים הראשונים (בדקנו בחישוב):
+* <math>p=2</math>: <math>1,\ 1,\ 1,\ \tfrac23,\ \tfrac23,\ \tfrac7{15},\ \tfrac{16}{45},\ \tfrac{67}{315},\dots</math>
+* <math>p=3</math>: <math>1,\ 1,\ \tfrac12,\ \tfrac12,\ \tfrac38,\ \tfrac7{40},\ \tfrac9{80},\ \tfrac{39}{560},\dots</math>
+והמכנים אכן זרים ל-<math>p</math>.
+
+== פירוש קומבינטורי ==
+האקספוננט של ארטין–האסה הוא הפונקציה היוצרת של ההסתברות שתמורה אקראית ב[[החבורה הסימטרית|חבורה הסימטרית]] <math>S_n</math> היא מסדר שהוא חזקה של <math>p</math>: אם <math>t_{p,n}</math> הוא מספר התמורות האלה, אז{{הערה|name=wp}}
+:<math>E_p(x)=\sum_{n\ge0}\frac{t_{p,n}}{n!}x^n.</math>
+הסיבה: תמורה היא מסדר <math>p</math>-חזקה אם ורק אם כל מחזוריה באורכים שהם חזקות של <math>p</math>, והפונקציה היוצרת המעריכית של תמורות עם מחזורים באורכים מקבוצה <math>L</math> היא <math>\exp\left(\sum_{\ell\in L}x^\ell/\ell\right)</math>. בדקנו את הטענה בספירה ישירה עבור <math>n\le7</math> ו-<math>p=2,3</math>; מהשלמות של <math>E_p</math> נובע, למשל, שמספר התמורות מסדר חזקת <math>p</math> ב-<math>S_n</math> מתחלק בחזקה הגבוהה ביותר של <math>p</math> שמחלקת את <math>n!</math> (מקרה פרטי של משפט פרובניוס על מספר הפתרונות של <math>x^m=1</math> בחבורה סופית).
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+from itertools import permutations
+from math import lcm, factorial
+import sympy as sp
+
+def artin_hasse(p, N):
+    u = [Fraction(1)] + [Fraction(0)] * N
+    for n in range(1, N + 1):
+        s, q = Fraction(0), 1
+        while q <= n:
+            s += u[n - q]
+            q *= p
+        u[n] = s / n
+    return u
+
+for p in (2, 3, 5):
+    u = artin_hasse(p, 60)
+    print("p = %d:" % p, [str(c) for c in u[:8]], " p-integral up to x^60:", all(c.denominator % p for c in u))
+
+x = sp.symbols('x')
+N = 8
+prod = 1
+for n in range(1, N + 1):
+    prod *= sp.series((1 - x ** n) ** (-sp.Rational(sp.mobius(n), n)), x, 0, N + 1).removeO()
+print("e^x = prod (1-x^n)^(-mu(n)/n) up to x^8:",
+      sp.expand(sp.series(prod, x, 0, N + 1).removeO() - sp.series(sp.exp(x), x, 0, N + 1).removeO()) == 0)
+
+p, N = 3, 20
+u = artin_hasse(p, N)
+f = sum(sp.Rational(c.numerator, c.denominator) * x ** n for n, c in enumerate(u))
+print("f(x^3)/f(x)^3 = exp(-3x) up to x^14:",
+      sp.expand(sp.series(f.subs(x, x ** p) / f ** p, x, 0, 15).removeO()
+                - sp.series(sp.exp(-p * x), x, 0, 15).removeO()) == 0)
+
+def order(perm):
+    seen, L = set(), 1
+    for i in range(len(perm)):
+        if i not in seen:
+            c, j = 0, i
+            while j not in seen:
+                seen.add(j)
+                j = perm[j]
+                c += 1
+            L = lcm(L, c)
+    return L
+def is_power_of(m, p):
+    while m % p == 0:
+        m //= p
+    return m == 1
+for p in (2, 3):
+    u = artin_hasse(p, 7)
+    counts = [sum(is_power_of(order(s), p) for s in permutations(range(n))) for n in range(1, 8)]
+    print("p = %d: permutations of p-power order" % p, counts,
+          all(Fraction(c, factorial(n)) == u[n] for n, c in enumerate(counts, start=1)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 2: ['1', '1', '1', '2/3', '2/3', '7/15', '16/45', '67/315']  p-integral up to x^60: True
+p = 3: ['1', '1', '1/2', '1/2', '3/8', '7/40', '9/80', '39/560']  p-integral up to x^60: True
+p = 5: ['1', '1', '1/2', '1/6', '1/24', '5/24', '29/144', '101/1008']  p-integral up to x^60: True
+e^x = prod (1-x^n)^(-mu(n)/n) up to x^8: True
+f(x^3)/f(x)^3 = exp(-3x) up to x^14: True
+p = 2: permutations of p-power order [1, 2, 4, 16, 56, 256, 1072] True
+p = 3: permutations of p-power order [1, 1, 3, 9, 21, 81, 351] True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
