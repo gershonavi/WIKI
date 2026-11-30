@@ -596,7 +596,7 @@ Additive number theory:
 - [x] Proizvolov's identity
 - [x] Quintuple product identity
 - [x] Roth's theorem on arithmetic progressions
-- [ ] Schauenburg–Ng theorem
+- [x] Schauenburg–Ng theorem
 - [x] Shimura's reciprocity law
 - [x] Siegel–Weil formula
 - [x] Sophie Germain's theorem
