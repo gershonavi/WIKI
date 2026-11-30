@@ -1,0 +1,94 @@
+{{אין לבלבל|מודול טייט}}
+ב[[מתמטיקה]], '''מודול הודג'–טייט''' (באנגלית: '''Hodge–Tate module''') הוא אנלוג של מבנה הודג' מעל [[שדה מקומי|שדות p-אדיים]]. ז'אן-פייר סר הציג את מבני הודג'–טייט ונתן להם את שמם ב-1967,{{הערה|name=serre|1=<span dir="ltr">J.-P. Serre, Sur les groupes de Galois attachés aux groupes p-divisibles, in: T. A. Springer (ed.), Proceedings of a Conference on Local Fields (Driebergen, 1966), Springer, Berlin–New York (1967), 118–131.</span>|כיווון=שמאל}} בעזרת תוצאות של ג'ון טייט על חבורות p-חלוקות.{{הערה|name=tate|1=<span dir="ltr">J. T. Tate, p-divisible groups, in: T. A. Springer (ed.), Proc. Conf. Local Fields (Driebergen, 1966), Springer, Berlin–New York (1967).</span>|כיווון=שמאל}} מודולי הודג'–טייט הם נקודת המוצא של תורת הודג' ה-p-אדית.{{הערה|<span dir="ltr">G. Faltings, p-adic Hodge theory, Journal of the American Mathematical Society 1 (1988), no. 1, 255–299.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+נניח ש-<math>G</math> היא חבורת גלואה המוחלטת של שדה p-אדי <math>K</math>. ל-<math>G</math> יש [[קרקטר ציקלוטומי]] קנוני <math>\chi:G\to\mathbb Z_p^\times</math>, הנתון על ידי פעולתה על שורשי היחידה מסדר חזקה של <math>p</math>: <math>g(\zeta)=\zeta^{\chi(g)}</math> לכל <math>\zeta</math> עם <math>\zeta^{p^n}=1</math>.{{הערה|בערך באנגלית נכתב שהקרקטר נתון על ידי הפעולה על שורשי היחידה מסדר <math>p</math>. הפעולה על שורשי היחידה מסדר <math>p</math> בלבד נותנת רק את <math>\chi\bmod p</math>, קרקטר עם ערכים ב-<math>(\mathbb Z/p)^\times</math>; הקרקטר הציקלוטומי ה-p-אדי, שחזקותיו השלמות מופיעות בהגדרה, נקבע על ידי הפעולה על כל שורשי היחידה מסדר <math>p^n</math>, <math>n\ge1</math>.}} יהי <math>C</math> ההשלמה של הסגור האלגברי של <math>K</math>. מרחב וקטורי <math>V</math> ממימד סופי מעל <math>C</math>, עם פעולה סמי-ליניארית של <math>G</math> (כלומר <math>g(cv)=g(c)g(v)</math>), נקרא '''מטיפוס הודג'–טייט''' אם הוא נפרש על ידי וקטורים עצמיים של חזקות שלמות של <math>\chi</math>, כלומר וקטורים <math>v</math> עם <math>g(v)=\chi(g)^nv</math> לכל <math>g\in G</math>. במקרה זה <math>V\cong\bigoplus_n C(n)^{h_n}</math>, כאשר <math>C(n)</math> הוא <math>C</math> עם הפעולה המעוותת <math>g\cdot c=\chi(g)^ng(c)</math>, והמספרים <math>n</math> עם <math>h_n>0</math> נקראים '''משקלי הודג'–טייט'''.
+
+הפירוק יחיד בזכות משפט של טייט: <math>C(n)^G=0</math> עבור <math>n\neq0</math> ו-<math>C^G=K</math>. לכן <math>h_n=\dim_K\left(V(-n)\right)^G</math>. הדוגמה המרכזית היא <math>V=C\otimes_{\mathbb Z_p}T_p(A)</math> עבור [[מודול טייט]] של יריעה אבלית <math>A</math> עם רדוקציה טובה: לפי טייט הוא מטיפוס הודג'–טייט עם משקלים 0 ו-1, כל אחד בריבוי <math>\dim A</math>, וזה האנלוג ה-p-אדי לפירוק הודג' <math>H^1=H^{1,0}\oplus H^{0,1}</math>.{{הערה|name=tate}}
+
+== האומדן של טייט ==
+לב ההוכחה ש-<math>C(n)^G=0</math> עבור <math>n\ne0</math> הוא אומדן על השדות הציקלוטומיים <math>K_m=\mathbb Q_p(\zeta_{p^m})</math>: אם <math>g</math> יוצר של <math>\operatorname{Gal}(K_m/\mathbb Q_p)</math> ו-<math>\lambda=\chi(g)^{-n}</math>, האופרטור <math>g-\lambda</math> הפיך על <math>K_m</math>, ונורמת ההופכי שלו חסומה בלי תלות ב-<math>m</math>. לכן ההופכי ממשיך לנורמה להשלמה של <math>\bigcup_mK_m</math>, ואין שם וקטור <math>x\ne0</math> עם <math>g(x)=\chi(g)^{-n}x</math>.
+
+הקוד מחשב במדויק את נורמת ההופכי ביחס לנורמה ה-p-אדית <math>\left|\sum c_i\pi^i\right|=\max|c_i|p^{-i/e}</math>, כאשר <math>\pi=\zeta_{p^m}-1</math> ו-<math>e=(p-1)p^{m-1}</math>. עבור <math>n=0</math> האופרטור סינגולרי (גרעינו <math>\mathbb Q_p</math>), ועבור <math>n\ne0</math> הלוגריתם של הנורמה הוא <math>v+1/p+\cdots+1/p^{m-1}</math>, כאשר <math>v=v_p(\lambda^{p-1}-1)</math>. סדרה זו עולה אך חסומה, ושואפת ל-<math>v+1/(p-1)</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Tate's estimate behind Hodge-Tate theory: on K_n = Q_p(zeta_{p^n}) the operator g - chi(g)^{-k}
+# (g a generator of Gal(K_n/Q_p), chi the cyclotomic character) is invertible for k != 0,
+# with an inverse whose p-adic operator norm stays bounded as n grows; for k = 0 it has a kernel (Q_p itself).
+from fractions import Fraction as F
+from sympy import Matrix, symbols, Poly, expand
+def vp(x, p):
+    x = F(x)
+    if x == 0: return 10 ** 9
+    v, a, b = 0, x.numerator, x.denominator
+    while a % p == 0: a //= p; v += 1
+    while b % p == 0: b //= p; v -= 1
+    return v
+def galois_matrix(p, n, a):
+    """matrix of zeta -> zeta^a on K_n in the basis 1, pi, ..., pi^(e-1), pi = zeta - 1 a uniformiser"""
+    X = symbols('X')
+    e = (p - 1) * p ** (n - 1)
+    Phi = Poly(sum((1 + X) ** (i * p ** (n - 1)) for i in range(p)), X)        # Eisenstein in pi
+    gpi = Poly((1 + X) ** a - 1, X)
+    cols, cur = [], Poly(1, X)
+    for j in range(e):
+        c = cur.rem(Phi).all_coeffs()[::-1]
+        cols.append([F(int(t)) for t in c] + [F(0)] * (e - len(c)))
+        cur = (cur * gpi).rem(Phi)
+    return e, [[cols[j][i] for j in range(e)] for i in range(e)]
+def inverse(A):
+    n = len(A); M = [row[:] + [F(int(i == j)) for j in range(n)] for i, row in enumerate(A)]
+    for c in range(n):
+        r = next((r for r in range(c, n) if M[r][c] != 0), None)
+        if r is None: return None
+        M[c], M[r] = M[r], M[c]
+        pv = M[c][c]; M[c] = [x / pv for x in M[c]]
+        for r in range(n):
+            if r != c and M[r][c] != 0:
+                f = M[r][c]; M[r] = [x - f * y for x, y in zip(M[r], M[c])]
+    return [row[n:] for row in M]
+def log_norm_inverse(p, n, a, k):
+    """log_p of the operator norm of (g - a^{-k})^{-1}, for |sum c_i pi^i| = max |c_i| p^{-i/e}"""
+    e, Mg = galois_matrix(p, n, a)
+    lam = F(a) ** (-k)
+    A = [[Mg[i][j] - (lam if i == j else 0) for j in range(e)] for i in range(e)]
+    B = inverse(A)
+    if B is None: return None
+    return max(-vp(B[i][j], p) - F(i - j, e) for i in range(e) for j in range(e) if B[i][j] != 0)
+for p, a, nmax in ((3, 2, 4), (5, 2, 3)):
+    print("p = %d, generator g: zeta -> zeta^%d, chi(g) = %d" % (p, a, a))
+    for k in (0, 1, 2, 3, -1):
+        row = []
+        for n in range(1, nmax + 1):
+            r = log_norm_inverse(p, n, a, k)
+            row.append("singular" if r is None else str(r))
+        lam = F(a) ** (-k)
+        v = vp(lam ** (p - 1) - 1, p)
+        print("  k = %2d: v_p(chi(g)^(-k(p-1)) - 1) = %s;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..%d:" % (k, "inf" if k == 0 else v, nmax), ", ".join(row),
+              "" if k == 0 else " (limit %s + 1/(p-1))" % v)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 3, generator g: zeta -> zeta^2, chi(g) = 2
+  k =  0: v_p(chi(g)^(-k(p-1)) - 1) = inf;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..4: singular, singular, singular, singular 
+  k =  1: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..4: 1, 4/3, 13/9, 40/27  (limit 1 + 1/(p-1))
+  k =  2: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..4: 1, 4/3, 13/9, 40/27  (limit 1 + 1/(p-1))
+  k =  3: v_p(chi(g)^(-k(p-1)) - 1) = 2;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..4: 2, 7/3, 22/9, 67/27  (limit 2 + 1/(p-1))
+  k = -1: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..4: 1, 4/3, 13/9, 40/27  (limit 1 + 1/(p-1))
+p = 5, generator g: zeta -> zeta^2, chi(g) = 2
+  k =  0: v_p(chi(g)^(-k(p-1)) - 1) = inf;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..3: singular, singular, singular 
+  k =  1: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..3: 1, 6/5, 31/25  (limit 1 + 1/(p-1))
+  k =  2: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..3: 1, 6/5, 31/25  (limit 1 + 1/(p-1))
+  k =  3: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..3: 1, 6/5, 31/25  (limit 1 + 1/(p-1))
+  k = -1: v_p(chi(g)^(-k(p-1)) - 1) = 1;  log_p ||(g - chi(g)^-k)^-1|| for n = 1..3: 1, 6/5, 31/25  (limit 1 + 1/(p-1))
+</pre></div>
+
+== ראו גם ==
+* [[מודול טייט]]
+* [[קרקטר ציקלוטומי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

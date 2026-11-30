@@ -505,7 +505,7 @@ Additive number theory:
 - [x] Haran's diamond theorem
 - [x] Harmonic number (קיים: הסדרה ההרמונית)
 - [ ] Hodge–Arakelov theory
-- [ ] Hodge–Tate module
+- [x] Hodge–Tate module
 - [x] Hundred Fowls Problem
 - [x] Hurwitz class number
 - [x] Hyperharmonic number
