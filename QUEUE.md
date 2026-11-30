@@ -725,7 +725,7 @@ Additive number theory:
 - [x] Minkowski's second theorem
 - [x] Doignon's theorem
 - [x] Ehrhart's volume conjecture
-- [ ] Klein polyhedron
+- [x] Klein polyhedron
 - [x] Minkowski–Hlawka theorem
 - [x] Nosarzewska's inequality
 - [x] Schinzel's theorem

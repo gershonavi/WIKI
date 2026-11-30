@@ -1,0 +1,89 @@
+ב[[גאומטריה של מספרים]], '''פאון קליין''' (באנגלית: '''Klein polyhedron'''), על שם פליקס קליין, משמש להכללת המושג של [[שבר משולב|שבר משולב פשוט]] לממדים גבוהים יותר.{{הערה|name=wp|1=<span dir="ltr">Klein polyhedron, English Wikipedia; Y. Bugeaud, Distribution Modulo One and Diophantine Approximation, Cambridge (2012), p. 245; O. N. German, Klein polyhedra and lattices with positive norm minima, J. Théor. Nombres Bordeaux 19 (2007), 175–190; G. Lachaud, Sails and Klein polyhedra, Contemp. Math. 210 (1998), 373–385.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>C</math> חרוט סימפלקסי סגור במרחב האוקלידי <math>\mathbb R^n</math>. פאון קליין של <math>C</math> הוא ה[[קבוצה קמורה|קמור]] של הנקודות השונות מאפס בחיתוך <math>C\cap\mathbb Z^n</math>. השפה של פאון קליין נקראת '''מפרש''' (sail).
+
+== הקשר לשברים משולבים ==
+יהי <math>\alpha\gt0</math> מספר אי-רציונלי. ב-<math>\mathbb R^2</math>, החרוט הנוצר על ידי <math>\{(1,\alpha),(1,0)\}</math> והחרוט הנוצר על ידי <math>\{(1,\alpha),(0,1)\}</math> נותנים שני פאוני קליין, שכל אחד מהם חסום על ידי שרשרת של קטעים צמודים. '''האורך השלם''' של קטע מוגדר כמספר נקודות הסריג שעליו פחות אחד. אז האורכים השלמים של צלעות שני פאוני קליין מקודדים את פיתוח השבר המשולב של <math>\alpha=[a_0;a_1,a_2,\dots]</math>: האחד את האיברים הזוגיים <math>a_0,a_2,a_4,\dots</math> והשני את האי-זוגיים <math>a_1,a_3,\dots</math>. הקודקודים של המפרשים הם הנקודות <math>(q_k,p_k)</math> המתאימות ל[[שבר משולב|מתכנסים]] <math>p_k/q_k</math> של <math>\alpha</math>.
+
+למשל, עבור <math>\pi=[3;7,15,1,292,\dots]</math>, המפרש מתחת לישר <math>y=\pi x</math> עובר דרך <math>(1,0),(1,3),(106,333),\dots</math>, עם צלעות באורכים שלמים 3 ו-15, ואילו המפרש שמעליו עובר דרך <math>(0,1),(7,22),(113,355),\dots</math>, עם צלעות באורכים שלמים 7 ו-1 (בדקנו בחישוב).
+
+== הכללת משפט לגראנז' ==
+לגראנז' הוכיח שהשבר המשולב של מספר אי-רציונלי <math>\alpha</math> הוא [[שבר משולב מחזורי|מחזורי]] אם ורק אם <math>\alpha</math> הוא אי-רציונלי ריבועי. פאוני קליין מאפשרים להכליל את התוצאה. יהי <math>K\subseteq\mathbb R</math> [[שדה ממשי לחלוטין]] ממעלה <math>n</math> עם השיכונים הממשיים <math>\alpha_1,\dots,\alpha_n</math>. חרוט סימפלקסי <math>C</math> נקרא '''מתפצל מעל <math>K</math>''' אם
+:<math>C=\{x\in\mathbb R^n:\ \alpha_i(\omega_1)x_1+\cdots+\alpha_i(\omega_n)x_n\ge0\text{ for all } i\}</math>
+עבור בסיס <math>\omega_1,\dots,\omega_n</math> של <math>K</math> מעל <math>\mathbb Q</math>. '''משפט לגראנז' המוכלל''' קובע שעבור חרוט סימפלקסי "אי-רציונלי" <math>C\subseteq\mathbb R^n</math>, <math>C</math> מתפצל מעל שדה ממשי לחלוטין ממעלה <math>n</math> אם ורק אם למפרש שלו יש מבנה מחזורי: יש מסילות מחזוריות של קודקודים (ושל פאות) המתקרבות אסימפטוטית לקרני החרוט (לעל-המישורים שלו), ומטריצות המחזור שלהן מתחלפות זו עם זו. המחזוריות נובעת מפעולה של חבורת היחידות של <math>K</math>.
+
+לדוגמה, עבור <math>n=2</math> ו-<math>K=\mathbb Q(\sqrt2)</math>, החרוט <math>\{(x,y):x\ge0,\ |y|\le x/\sqrt2\}</math> מתפצל מעל <math>K</math>. הקודקודים של המפרש הם הנקודות <math>(p_k,\pm q_k)</math> המתאימות למתכנסים הזוגיים <math>p_k/q_k</math> של <math>\sqrt2</math>: <math>(1,0),(3,2),(17,12),(99,70),\dots</math>, ו-<math>x_{k+1}=Tx_k</math> עם <math>T=\begin{pmatrix}3&4\\2&3\end{pmatrix}</math> – הכפל ביחידה <math>3+2\sqrt2</math>.
+
+== הכללת "קשיות הקירוב" ==
+מספר ממשי <math>\alpha\gt0</math> נקרא '''קשה לקירוב''' אם הקבוצה <math>\{q(p\alpha-q):p,q\in\mathbb Z,q\gt0\}</math> מרוחקת מאפס; מספר אי-רציונלי קשה לקירוב אם ורק אם המנות החלקיות של השבר המשולב שלו חסומות. יש לכך הכללה במונחי פאוני קליין: מגדירים את '''מינימום הנורמה''' של חרוט כ-<math>N(C)=\inf\{\prod_i\langle w_i,x\rangle:\ x\in\mathbb Z^n\cap C\setminus\{0\}\}</math>, ומשפט של גרמן קובע ש-<math>N(C)\gt0</math> אם ורק אם "הדטרמיננטות" של הקודקודים ושל הפאות של המפרש חסומות. בשני ממדים, הדטרמיננטות האלה הן בדיוק המנות החלקיות של השבר המשולב.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+import mpmath as mp
+mp.mp.dps = 60
+
+def cross(o, a, b):
+    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+def convex_hull(pts):
+    pts = sorted(set(pts))
+    lower, upper = [], []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+def sail(alpha, X, side):
+    """edges (facing the origin) of the Klein polyhedron of the cone, inside the box x <= X"""
+    cap = int(alpha * X) + 10
+    if side == "below":                 # cone spanned by (1,0) and (1,alpha)
+        pts = [(x, int(mp.floor(alpha * x))) for x in range(1, X + 1)] + [(x, 0) for x in range(1, X + 1)]
+    else:                               # cone spanned by (1,alpha) and (0,1)
+        pts = ([(x, int(mp.ceil(alpha * x))) for x in range(0, X + 1)] +
+               [(0, y) for y in range(1, cap + 1)] + [(x, cap) for x in range(X + 1)])
+    H = convex_hull([p for p in pts if p != (0, 0)])
+    edges = [(H[i], H[(i + 1) % len(H)]) for i in range(len(H))]
+    edges = [(a, b) for a, b in edges if cross(a, b, (0, 0)) < 0
+             and X not in (a[0], b[0]) and cap not in (a[1], b[1])]
+    edges.sort(key=lambda e: sum(e[0]) + sum(e[1]))
+    return edges[:-1]                   # the last edge may be cut by the box
+
+def continued_fraction(alpha, k):
+    out, x = [], alpha
+    for _ in range(k):
+        a = int(mp.floor(x))
+        out.append(a)
+        x = 1 / (x - a)
+    return out
+
+for name, a in [("sqrt(2)", mp.sqrt(2)), ("pi", mp.pi), ("e", mp.e)]:
+    below = sail(a, 5000, "below")
+    above = sail(a, 5000, "above")
+    print("%-8s cf = %s" % (name, continued_fraction(a, 11)))
+    print("   lower sail vertices:", sorted({p for e in below for p in e}), " integer lengths:", [gcd(b[0] - a_[0], b[1] - a_[1]) for a_, b in below])
+    print("   upper sail integer lengths:", [gcd(abs(b[0] - a_[0]), abs(b[1] - a_[1])) for a_, b in above])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+sqrt(2)  cf = [1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+   lower sail vertices: [(1, 0), (1, 1), (5, 7), (29, 41), (169, 239), (985, 1393)]  integer lengths: [1, 2, 2, 2, 2]
+   upper sail integer lengths: [2, 2, 2, 2]
+pi       cf = [3, 7, 15, 1, 292, 1, 1, 1, 2, 1, 3]
+   lower sail vertices: [(1, 0), (1, 3), (106, 333)]  integer lengths: [3, 15]
+   upper sail integer lengths: [7]
+e        cf = [2, 1, 2, 1, 1, 4, 1, 1, 6, 1, 1]
+   lower sail vertices: [(1, 0), (1, 2), (3, 8), (7, 19), (39, 106), (465, 1264)]  integer lengths: [2, 2, 1, 1, 6]
+   upper sail integer lengths: [1, 1, 4, 1, 1]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
