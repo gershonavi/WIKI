@@ -913,7 +913,7 @@ Additive number theory:
 - [ ] Singmaster's conjecture
 - [x] Safe and Sophie Germain primes (קיים: ראשוני ז'רמן)
 - [ ] Tate conjecture
-- [ ] Wagstaff prime
+- [x] Wagstaff prime
 - [x] Wall–Sun–Sun prime
 - [x] Wolstenholme prime
 - [ ] Abel's binomial theorem
