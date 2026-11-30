@@ -1,0 +1,106 @@
+ב[[מתמטיקה]], '''עקומים הסיאניים מפותלים''' (באנגלית: '''twisted Hessian curves''') הם הכללה של [[הצורה ההסיאנית של עקום אליפטי|עקומים הסיאניים]]. הם הוצגו בקריפטוגרפיה של עקומים אליפטיים כדי להאיץ את נוסחאות החיבור וההכפלה ולקבל חשבון "מאוחד" (אותה נוסחה לחיבור ולהכפלה). בחלק מהפעולות מהירותם קרובה לזו של [[עקום אדוארדס|עקומי אדוארדס]]. עקומים הסיאניים מפותלים הוצגו על ידי ברנשטיין, לנגה וקוהל.{{הערה|name=bkl|1=<span dir="ltr">D. J. Bernstein, D. Kohel, T. Lange, Twisted Hessian curves, LATINCRYPT 2015, LNCS 9230, Springer (2015), 269–294; Explicit-Formulas Database, "Twisted Hessian curves" (hyperelliptic.org/EFD).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה. הצורה ההסיאנית המפותלת בקואורדינטות אפיניות היא
+:<math>a\cdot x^3+y^3+1=d\cdot x\cdot y,</math>
+ובקואורדינטות פרויקטיביות
+:<math>a\cdot X^3+Y^3+Z^3=d\cdot X\cdot Y\cdot Z,</math>
+כאשר <math>x=X/Z</math>, <math>y=Y/Z</math> ו-<math>a,d\in K</math>. עקומים אלה שקולים בירציונלית לעקומים הסיאניים, ועקומים הסיאניים הם המקרה הפרטי <math>a=1</math>. במשוואה <math>ax^3+y^3+1=dxy</math>, אם ל-<math>a</math> יש שורש שלישי ב-<math>K</math>, יש <math>b</math> יחיד כך ש-<math>a=b^3</math>; אחרת צריך לעבור להרחבה של <math>K</math>, כמו <math>K(a^{1/3})</math>. מכיוון ש-<math>b^3x^3=ax^3</math>, ההצבה <math>t=bx</math> נותנת את המשוואה בצורה ההסיאנית
+:<math>t^3+y^3+1=\frac db\,t\cdot y.</math>
+מכאן שעקומים הסיאניים מפותלים שקולים בירציונלית לעקומים אליפטיים בצורת ויירשטראס.
+
+== חוק החבורה ==
+חוק החבורה מוגדר באופן הרגיל: אם שלוש נקודות נמצאות על ישר אחד, סכומן אפס; לכן הנוסחאות המפורשות תלויות בצורת העקום. האיבר הנייטרלי במישור האפיני הוא <math>\theta=(0,-1)</math>, ובקואורדינטות פרויקטיביות <math>\theta=(0:-1:1)</math>. ההופכי של נקודה <math>P=(x_1,y_1)</math> הוא <math>-P=(x_1/y_1,\,1/y_1)</math>, ובקואורדינטות פרויקטיביות <math>-(X:Y:Z)=(X:Z:Y)</math>. בשימושים קריפטוגרפיים ובפירוק לגורמים צריך לחשב [[כפל סקלרי על עקום אליפטי|כפולות סקלריות]] <math>[n]P</math> בשיטת "הכפל וחבר", ולכן נדרשות נוסחאות חיבור והכפלה.
+
+=== נוסחאות חיבור ===
+אם <math>P=(x_1,y_1)</math> ו-<math>Q=(x_2,y_2)</math>, אז <math>R=P+Q=(x_3,y_3)</math>, כאשר
+:<math>x_3=\frac{x_1-y_1^2x_2y_2}{ax_1y_1x_2^2-y_2},\qquad y_3=\frac{y_1y_2^2-ax_1^2x_2}{ax_1y_1x_2^2-y_2}.</math>
+
+=== נוסחאות הכפלה ===
+אם <math>P=(x,y)</math>, אז <math>[2]P=(x_1,y_1)</math>, כאשר
+:<math>x_1=\frac{x-y^3x}{ayx^3-y},\qquad y_1=\frac{y^3-ax^3}{ayx^3-y}.</math>
+
+== אלגוריתמים ודוגמאות ==
+בקואורדינטות פרויקטיביות:
+
+'''חיבור:''' <math>A=X_1Z_2</math>, <math>B=Z_1Z_2</math>, <math>C=Y_1X_2</math>, <math>D=Y_1Y_2</math>, <math>E=Z_1Y_2</math>, <math>F=aX_1X_2</math>, ואז
+:<math>X_3=AB-CD,\quad Y_3=DE-FA,\quad Z_3=FC-BE.</math>
+עלות האלגוריתם 12 כפלים, כפל אחד בקבוע ו-3 חיבורים.
+
+'''הכפלה:''' <math>D=X_1^3</math>, <math>E=Y_1^3</math>, <math>F=Z_1^3</math>, <math>G=aD</math>, ואז
+:<math>X_3=X_1(E-F),\quad Y_3=Z_1(G-E),\quad Z_3=Y_1(F-G).</math>
+עלות האלגוריתם 3 כפלים, כפל אחד בקבוע, 3 חיבורים ו-3 העלאות לחזקה שלישית; זו התוצאה הטובה ביותר לעקום זה.
+
+'''דוגמה.''' על העקום עם <math>(a,d)=(2,-2)</math>, כלומר <math>2X^3+Y^3+Z^3=-2XYZ</math>, הנקודה <math>P=(1:-1:1)</math> נמצאת על העקום. בהכפלה: <math>D=1</math>, <math>E=-1</math>, <math>F=1</math>, <math>G=2</math>, ולכן <math>X_3=1\cdot(-1-1)=-2</math>, <math>Y_3=1\cdot(2-(-1))=3</math>, <math>Z_3=-1\cdot(1-2)=1</math>, כלומר <math>[2]P=(-2:3:1)</math>; ואכן <math>2\cdot(-8)+27+1=12=-2\cdot(-2)\cdot3\cdot1</math>.{{הערה|name=ex|1=בערך האנגלי דוגמת ההכפלה נותנת <math>G=-4</math> ו-<math>[2]P=(-2:-3:5)</math>, נקודה שאינה על העקום; בחישוב <math>G=aD=2</math>. גם בדוגמת החיבור שם, הנקודה <math>P_2=(-2:1:1)</math> אינה על העקום (<math>-16+1+1=-14\ne4</math>), וכך גם התוצאה <math>(0:-3:-3)</math> (בדקנו בחישוב).}}
+
+הקוד בדוגמה בודק מעל <math>\mathbb F_{1013}</math>, על העקום <math>2x^3+y^3+1=7xy</math>, את נוסחאות החיבור וההכפלה האפיניות, את האיבר הנייטרלי ואת ההופכי, ואת התאמת האלגוריתמים הפרויקטיביים לנוסחאות האפיניות. לזמני ריצה במקרים מסוימים ראו [[טבלת עלויות של פעולות בעקומים אליפטיים]].
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from fractions import Fraction as Fr
+p = 1013
+inv = lambda v: pow(v % p, -1, p)
+a, d = 2, 7
+def on_aff(P): x, y = P; return (a * x**3 + y**3 + 1 - d * x * y) % p == 0
+pts = [(x, y) for x in range(p) for y in range(p) if (a * x**3 + y**3 + 1 - d * x * y) % p == 0]
+print("twisted Hessian 2x^3 + y^3 + 1 = 7xy over F_1013: %d affine points" % len(pts))
+def add(P, Q):
+    (x1, y1), (x2, y2) = P, Q
+    den = (a * x1 * y1 * x2 * x2 - y2) % p
+    if den == 0: return None
+    return ((x1 - y1 * y1 * x2 * y2) * inv(den) % p, (y1 * y2 * y2 - a * x1 * x1 * x2) * inv(den) % p)
+def dbl(P):
+    x, y = P
+    den = (a * y * x**3 - y) % p
+    if den == 0: return None
+    return ((x - y**3 * x) * inv(den) % p, (y**3 - a * x**3) * inv(den) % p)
+O = (0, p - 1)
+neg = lambda P: (P[0] * inv(P[1]) % p, inv(P[1])) if P[1] else None
+random.seed(4)
+pairs = [random.sample(pts, 2) for _ in range(2000)]
+print("affine sums lie on the curve (when the denominator is nonzero):", all(on_aff(R) for P, Q in pairs for R in [add(P, Q)] if R))
+print("neutral (0,-1): P + O = P:", all(add(P, O) == P for P in pts if add(P, O)), "; P + (x/y, 1/y) = O:", all(add(P, neg(P)) in (O, None) for P in pts if P[1]))
+print("doubling formula agrees with the addition formula applied to (P, P):", all(dbl(P) == add(P, P) for P in pts if dbl(P) and add(P, P)))
+def padd(P1, P2):
+    (X1, Y1, Z1), (X2, Y2, Z2) = P1, P2
+    A = X1 * Z2; B = Z1 * Z2; C = Y1 * X2; D = Y1 * Y2; E = Z1 * Y2; F = a * X1 * X2
+    return ((A * B - C * D) % p, (D * E - F * A) % p, (F * C - B * E) % p)
+def pdbl(P1):
+    X1, Y1, Z1 = P1
+    D = X1**3; E = Y1**3; F = Z1**3; G = a * D
+    return (X1 * (E - F) % p, Z1 * (G - E) % p, Y1 * (F - G) % p)
+def aff(T):
+    if T[2] % p == 0: return None
+    return (T[0] * inv(T[2]) % p, T[1] * inv(T[2]) % p)
+print("projective addition algorithm agrees with the affine formula:", all(aff(padd((P[0], P[1], 1), (Q[0], Q[1], 1))) == add(P, Q) for P, Q in pairs if add(P, Q)))
+print("projective doubling algorithm agrees:", all(aff(pdbl((P[0], P[1], 1))) == dbl(P) for P in pts if dbl(P)))
+# the examples of the English article, with (a, d) = (2, -2) over Q
+onq = lambda P, a=2, d=-2: a * P[0]**3 + P[1]**3 + P[2]**3 == d * P[0] * P[1] * P[2]
+print("(a,d) = (2,-2): P1 = (1:-1:1) on curve:", onq((1, -1, 1)), "; P2 = (-2:1:1) on curve:", onq((-2, 1, 1)), "; claimed sum (0:-3:-3) on curve:", onq((0, -3, -3)))
+X1, Y1, Z1 = 1, -1, 1
+Dd, Ee, Ff = X1**3, Y1**3, Z1**3; G = 2 * Dd
+R = (X1 * (Ee - Ff), Z1 * (G - Ee), Y1 * (Ff - G))
+print("doubling (1:-1:1): D, E, F, G =", (Dd, Ee, Ff, G), "-> [2]P =", R, "on curve:", onq(R), "; the claimed (-2:-3:5) on curve:", onq((-2, -3, 5)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+twisted Hessian 2x^3 + y^3 + 1 = 7xy over F_1013: 977 affine points
+affine sums lie on the curve (when the denominator is nonzero): True
+neutral (0,-1): P + O = P: True ; P + (x/y, 1/y) = O: True
+doubling formula agrees with the addition formula applied to (P, P): True
+projective addition algorithm agrees with the affine formula: True
+projective doubling algorithm agrees: True
+(a,d) = (2,-2): P1 = (1:-1:1) on curve: True ; P2 = (-2:1:1) on curve: False ; claimed sum (0:-3:-3) on curve: False
+doubling (1:-1:1): D, E, F, G = (1, -1, 1, 2) -> [2]P = (-2, 3, 1) on curve: True ; the claimed (-2:-3:5) on curve: False
+</pre></div>
+
+== ראו גם ==
+* [[הצורה ההסיאנית של עקום אליפטי]]
+* [[עקום אדוארדס מפותל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
+[[קטגוריה:קריפטוגרפיה]]

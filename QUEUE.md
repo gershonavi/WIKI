@@ -1174,6 +1174,6 @@ Additive number theory:
 - [ ] Period mapping
 - [ ] Tripling-oriented Doche–Icart–Kohel curve
 - [x] Twisted Edwards curve
-- [ ] Twisted Hessian curves
+- [x] Twisted Hessian curves
 - [ ] Greedy algorithm for Egyptian fractions
 - [ ] Red auxiliary number
