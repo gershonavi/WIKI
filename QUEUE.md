@@ -814,7 +814,7 @@ Additive number theory:
 - [ ] Taniyama group
 - [ ] Theta correspondence
 - [ ] Whittaker model
-- [ ] Barnes–Wall lattice
+- [x] Barnes–Wall lattice
 - [ ] Coxeter–Todd lattice
 - [ ] Double lattice
 - [x] Ehrhart polynomial

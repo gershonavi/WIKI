@@ -1,0 +1,65 @@
+ב[[מתמטיקה]], '''סריג קוקסטר–טוד''' (באנגלית: '''Coxeter–Todd lattice''') <math>K_{12}</math>, שגילו הרולד סקוט מקדונלד קוקסטר וג'ון ארתור טוד ב-1953,{{הערה|name=ct|1=<span dir="ltr">H. S. M. Coxeter, J. A. Todd, An extreme duodenary form, Canadian J. Math. 5 (1953), 384–392.</span>|כיווון=שמאל}} הוא [[סריג (גאומטריה)|סריג]] שלם וזוגי בממד 12, בעל דיסקרימיננטה <math>3^6=729</math> וללא וקטורים מנורמה 2.{{הערה|name=disc|1=בערך האנגלי הדיסקרימיננטה כתובה "36", כנראה בהשמטת הכתיב העילי של <math>3^6</math>; החישוב שלהלן נותן 729.}} זהו תת-הסריג של [[סריג ליץ']] הנשמר תחת אוטומורפיזם מסוים מסדר 3, והוא מקביל ל[[סריג בארנס–וול]]. סדר חבורת האוטומורפיזמים של סריג קוקסטר–טוד הוא <math>2^{10}\cdot3^7\cdot5\cdot7=9!\cdot4!\cdot3^2=78382080</math>, ובסריג יש 756 וקטורים מנורמה 4 (הווקטורים הקצרים ביותר השונים מאפס) (בדקנו בחישוב).
+
+== תכונות ==
+אפשר להפוך את סריג קוקסטר–טוד לסריג בממד 6 מעל השלמים של אייזנשטיין <math>\mathbb Z[\omega]</math>, שהוא דואלי לעצמו. חבורת האוטומורפיזמים של סריג מרוכב זה היא מאינדקס 2 בחבורת האוטומורפיזמים המלאה של סריג קוקסטר–טוד, והיא חבורת שיקופים מרוכבת (מספר 34 ברשימה) בעלת המבנה <math>6.PSU_4(\mathbb F_3).2</math>, הנקראת חבורת מיטשל.{{הערה|name=cs83|1=<span dir="ltr">J. H. Conway, N. J. A. Sloane, The Coxeter–Todd lattice, the Mitchell group, and related sphere packings, Math. Proc. Cambridge Philos. Soc. 93 (1983), 421–440.</span>|כיווון=שמאל}}
+
+ה[[גנוס של תבנית ריבועית|גנוס]] של סריג קוקסטר–טוד תואר על ידי שרלאו ווונקוב, ויש בו 10 מחלקות איזומטריה: לכולן פרט לסריג קוקסטר–טוד יש מערכת שורשים מדרגה מרבית 12.{{הערה|name=sv|1=<span dir="ltr">R. Scharlau, B. B. Venkov, The genus of the Coxeter-Todd lattice, preprint (1995).</span>|כיווון=שמאל}}
+
+== תיאור מעל השלמים של אייזנשטיין ==
+אחד התיאורים המקובלים של <math>K_{12}</math> (ראו קונוויי וסלואן{{הערה|name=cs99|1=<span dir="ltr">J. H. Conway, N. J. A. Sloane, Sphere Packings, Lattices and Groups, 3rd ed., Springer (1999), section 4.9.</span>|כיווון=שמאל}}) הוא כקבוצת הווקטורים <math>(x_1,\dots,x_6)\in\mathbb Z[\omega]^6</math> המקיימים <math>x_i\equiv x_j\pmod\theta</math> לכל <math>i,j</math>, כאשר <math>\theta=\omega-\bar\omega=\sqrt{-3}</math>, ו-<math>\sum x_i\equiv0\pmod3</math>, עם התבנית הריבועית <math>\tfrac23\sum|x_i|^2</math>. הקוד שלהלן מוודא שלסריג הממשי מממד 12 המתקבל כך יש בדיוק האינווריאנטים שתוארו: הוא זוגי, הדיסקרימיננטה שלו <math>3^6</math>, אין בו וקטורים מנורמה 2, ויש בו 756 וקטורים מנורמה 4.
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from fractions import Fraction
+from math import factorial
+import random
+
+# Eisenstein integers a + b*w (w = e^(2 pi i/3)), |a + b w|^2 = a^2 - ab + b^2; theta = w - w^2 = sqrt(-3)
+def nrm(z): return z[0] * z[0] - z[0] * z[1] + z[1] * z[1]
+def mod_theta(z): return (z[0] + z[1]) % 3          # w = 1 (mod theta), so E/theta E = F_3
+def in_K12(v):
+    """x_i = x_j (mod theta) for all i, j, and sum x_i = 0 (mod 3)"""
+    r = mod_theta(v[0])
+    return all(mod_theta(z) == r for z in v) and sum(z[0] for z in v) % 3 == 0 and sum(z[1] for z in v) % 3 == 0
+
+small = [(a, b) for a in range(-2, 3) for b in range(-2, 3) if nrm((a, b)) <= 3]
+count, minimal = {}, []
+for v in product(small, repeat=6):
+    n = sum(nrm(z) for z in v)
+    if 0 < n <= 6 and in_K12(v):
+        count[n] = count.get(n, 0) + 1
+        minimal.append(v)
+print("complex norms of short vectors:", count, "-> 756 minimal vectors, real norm 2*6/3 = 4")
+
+random.seed(12)
+def add(u, v): return tuple((a[0] + b[0], a[1] + b[1]) for a, b in zip(u, v))
+members = []
+for _ in range(20000):                              # random sums of minimal vectors
+    v = random.choice(minimal)
+    for _ in range(random.randint(0, 6)):
+        v = add(v, random.choice(minimal))
+    members.append(v)
+print("20000 random lattice vectors: all in K12:", all(in_K12(v) for v in members),
+      " all complex norms divisible by 3 (so the scaled lattice is even):", all(sum(nrm(z) for z in v) % 3 == 0 for v in members))
+
+residues = [(a, b) for a in range(3) for b in range(3)]
+cls = sum(1 for v in product(residues, repeat=6) if in_K12(v))
+index = Fraction(9 ** 6, cls)
+det = Fraction(3, 4) ** 6 * index ** 2 * Fraction(2, 3) ** 12     # Gram det of E^6 is (3/4)^6; scale norms by 2/3
+print("index in E^6:", index, "  discriminant of the real 12-dimensional lattice:", det, "= 3^6:", det == 3 ** 6)
+print("2^10 3^7 5 7 =", 2 ** 10 * 3 ** 7 * 5 * 7, "  9! 4! 3^2 =", factorial(9) * factorial(4) * 9)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+complex norms of short vectors: {6: 756} -> 756 minimal vectors, real norm 2*6/3 = 4
+20000 random lattice vectors: all in K12: True  all complex norms divisible by 3 (so the scaled lattice is even): True
+index in E^6: 729   discriminant of the real 12-dimensional lattice: 729 = 3^6: True
+2^10 3^7 5 7 = 78382080   9! 4! 3^2 = 78382080
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]
+[[קטגוריה:תבניות ריבועיות]]
