@@ -1,0 +1,95 @@
+ב[[מתמטיקה]], '''תחום פריקות יחידה לא קומוטטיבי''' (באנגלית: '''noncommutative unique factorization domain''') הוא [[חוג (מבנה אלגברי)|חוג]] לא קומוטטיבי בעל תכונת הפריקות היחידה.{{הערה|name=cohn|1=<span dir="ltr">P. M. Cohn, Noncommutative unique factorization domains, Transactions of the American Mathematical Society 109 (1963), no. 2, 313–331.</span>|כיווון=שמאל}} מכיוון שבחוג לא קומוטטיבי אין משמעות לשינוי סדר הגורמים, ומכיוון שגורמים יכולים "להחליף צורה" כשהם עוברים זה דרך זה, ההגדרה המדויקת (של כהן) דורשת שכל שתי פריקות לאי-פריקים יהיו באותו אורך, ושהגורמים יתאימו זה לזה עד כדי '''דמיון''' (similarity) ולא רק עד כדי כפל ביחידה. בהמשך ל[[תחום פריקות יחידה]] הקומוטטיבי, זהו המושג שמתאים לחוגי שלמים לא קומוטטיביים.{{הערה|<span dir="ltr">R. Sivaramakrishnan, Certain Number-Theoretic Episodes in Algebra, CRC Press (2006).</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+* חוג '''הקווטרניונים של הורוויץ''', הנקראים גם קווטרניונים שלמים. [[אלגברת הקווטרניונים של המילטון|קווטרניון]] <math>a=a_0+a_1i+a_2j+a_3k</math> הוא שלם אם כל המקדמים <math>a_i</math> שלמים, או שכולם חצאי שלמים (מהצורה <math>n+\tfrac12</math>).{{הערה|בערך באנגלית הקווטרניונים של הורוויץ מוצגים כתחום פריקות יחידה בלי הסבר. הפריקות אינה יחידה במובן הנאיבי: למשל <math>2=(1+i)(1-i)=(1+j)(1-j)</math>, ו-5 ניתן לכתיבה כמכפלת שני קווטרניונים מנורמה 5 בשש דרכים שונות במהותן. המשפט של הורוויץ אומר שקווטרניון ''פרימיטיבי'' (שאינו מתחלק במספר שלם גדול מ-1) מנורמה <math>p_1p_2\cdots p_k</math> ניתן לכתיבה כמכפלה <math>\pi_1\pi_2\cdots\pi_k</math> עם <math>N(\pi_i)=p_i</math>, בסדר הנתון של הראשוניים, באופן יחיד עד כדי "נדידת יחידות" <math>\pi_1\pi_2=(\pi_1u)(u^{-1}\pi_2)</math>.}} יש בו 24 יחידות, ולכל ראשוני אי-זוגי <math>p</math> יש בדיוק <math>24(p+1)</math> קווטרניונים מנורמה <math>p</math>, מה שנותן הוכחה ל[[משפט ארבעת הריבועים של לגראנז']].
+* כל האלגברות האסוציאטיביות החופשיות.{{הערה|name=cohn}} למשל ב-<math>\mathbb Q\langle x,y\rangle</math> מתקיים <math>x(yx+1)=xyx+x=(xy+1)x</math>: שתי פריקות שבהן הגורמים <math>yx+1</math> ו-<math>xy+1</math> אינם חברים (אינם נבדלים ביחידה), אבל הם דומים, ולכן הפריקות שקולות במובן של כהן.
+
+== חישוב ==
+הקוד סופר את הקווטרניונים של הורוויץ מנורמה נתונה, ומוצא את כל הפריקות של הקווטרניון הפרימיטיבי <math>q=-3+5i+4j+5k</math>, מנורמה <math>75=3\cdot5\cdot5</math>, לשלושה גורמים בכל אחד מסדרי הנורמות האפשריים. בכל סדר יש בדיוק <math>24^2=576</math> פריקות, כלומר פריקה אחת עד כדי נדידת יחידות. לעומת זאת, למספר 5 (שאינו פרימיטיבי) יש 144 פריקות לשני גורמים מנורמה 5. לבסוף הוא בודק את הזהות באלגברה החופשית.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Unique factorization in the Hurwitz quaternions (up to the order of the norms and "unit migration"),
+# and in a free algebra (up to similarity of the factors).
+from fractions import Fraction as F
+from itertools import product
+from math import isqrt, gcd
+from sympy import symbols, expand
+def mul(a, b):
+    a0, a1, a2, a3 = a; b0, b1, b2, b3 = b
+    return (a0*b0 - a1*b1 - a2*b2 - a3*b3, a0*b1 + a1*b0 + a2*b3 - a3*b2,
+            a0*b2 - a1*b3 + a2*b0 + a3*b1, a0*b3 + a1*b2 - a2*b1 + a3*b0)
+norm = lambda a: sum(t * t for t in a)
+conj = lambda a: (a[0], -a[1], -a[2], -a[3])
+def hurwitz_of_norm(n):
+    """all Hurwitz quaternions of norm n (integer coordinates, or all coordinates in Z + 1/2)"""
+    r = isqrt(n) + 1; out = []
+    for c in product(range(-r, r + 1), repeat=3):
+        s = n - sum(t * t for t in c)
+        if s >= 0 and isqrt(s) ** 2 == s:
+            for a0 in {isqrt(s), -isqrt(s)}:
+                out.append(tuple(F(t) for t in (a0,) + c))
+    for c in product(range(-r, r), repeat=3):                       # half-integers 2t+1 / 2
+        h = [F(2 * t + 1, 2) for t in c]
+        s = F(n) - sum(t * t for t in h)
+        if s > 0:
+            q = isqrt(int(4 * s))
+            if q * q == 4 * s and q % 2 == 1:
+                for a0 in {F(q, 2), F(-q, 2)}:
+                    out.append((a0, *h))
+    return out
+units = hurwitz_of_norm(1)
+print("units of the Hurwitz order:", len(units))
+for p in (2, 3, 5, 7, 11):
+    print("   quaternions of norm %d: %d  (24(p+1) = %d for odd p)" % (p, len(hurwitz_of_norm(p)), 24 * (p + 1)))
+def is_hurwitz(q):
+    return all(t.denominator == 1 for t in q) or all(t.denominator == 2 for t in q)
+def primitive(q):
+    """not divisible by any rational integer m > 1 inside the Hurwitz order"""
+    return not any(is_hurwitz(tuple(t / m for t in q)) for m in range(2, int(norm(q)) + 1) if norm(q) % (m * m) == 0)
+def factorizations(q, norms):
+    """all ways to write q = pi_1 ... pi_k with N(pi_i) = norms[i]"""
+    if len(norms) == 1:
+        return [[q]] if norm(q) == norms[0] else []
+    res = []
+    for pi in hurwitz_of_norm(norms[0]):
+        rest = tuple(t / norms[0] for t in mul(conj(pi), q))        # pi^{-1} q = conj(pi) q / N(pi)
+        if is_hurwitz(rest):
+            res += [[pi] + f for f in factorizations(rest, norms[1:])]
+    return res
+q = mul(mul((F(1), F(1), F(1), F(0)), (F(2), F(1), F(0), F(0))), (F(1), F(0), F(2), F(0)))   # norm 3 * 5 * 5
+print("q =", tuple(str(t) for t in q), "norm", norm(q), "primitive:", primitive(q))
+for order in ((3, 5, 5), (5, 3, 5), (5, 5, 3)):
+    fs = factorizations(q, list(order))
+    print("   factorizations with norms in the order %s: %d   (24^2 = %d: unique up to unit migration)" % (order, len(fs), 24 ** 2))
+p = (F(5), F(0), F(0), F(0))
+print("non-primitive q = 5: factorizations into two factors of norm 5:", len(factorizations(p, [5, 5])), "= 24 (5 + 1): six essentially different ones")
+# free algebra Q<x, y>: x y x + x = x (y x + 1) = (x y + 1) x; the factors y x + 1 and x y + 1 are similar, not associate
+x, y = symbols('x y', commutative=False)
+print("Q<x,y>:  x*(y*x + 1) =", expand(x * (y * x + 1)), " (x*y + 1)*x =", expand((x * y + 1) * x),
+      " equal:", expand(x * (y * x + 1) - (x * y + 1) * x) == 0)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+units of the Hurwitz order: 24
+   quaternions of norm 2: 24  (24(p+1) = 72 for odd p)
+   quaternions of norm 3: 96  (24(p+1) = 96 for odd p)
+   quaternions of norm 5: 144  (24(p+1) = 144 for odd p)
+   quaternions of norm 7: 192  (24(p+1) = 192 for odd p)
+   quaternions of norm 11: 288  (24(p+1) = 288 for odd p)
+q = ('-3', '5', '4', '5') norm 75 primitive: True
+   factorizations with norms in the order (3, 5, 5): 576   (24^2 = 576: unique up to unit migration)
+   factorizations with norms in the order (5, 3, 5): 576   (24^2 = 576: unique up to unit migration)
+   factorizations with norms in the order (5, 5, 3): 576   (24^2 = 576: unique up to unit migration)
+non-primitive q = 5: factorizations into two factors of norm 5: 144 = 24 (5 + 1): six essentially different ones
+Q<x,y>:  x*(y*x + 1) = x + x*y*x  (x*y + 1)*x = x + x*y*x  equal: True
+</pre></div>
+
+== ראו גם ==
+* [[תחום פריקות יחידה]]
+* [[אלגברת הקווטרניונים של המילטון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

@@ -530,7 +530,7 @@ Additive number theory:
 - [x] Multiplicative partition
 - [x] Niven's constant
 - [x] Non-integer base of numeration
-- [ ] Noncommutative unique factorization domain
+- [x] Noncommutative unique factorization domain
 - [x] Numerical semigroup
 - [ ] P-adic analysis
 - [x] P-adic distribution
