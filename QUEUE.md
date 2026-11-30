@@ -1060,7 +1060,7 @@ Additive number theory:
 - [ ] Self-descriptive number
 - [ ] Tetradic number
 - [ ] Transposable integer
-- [ ] Truncatable prime
+- [x] Truncatable prime
 - [ ] Baum–Sweet sequence
 - [ ] Ehrenfeucht–Mycielski sequence
 - [ ] Fibonacci word
