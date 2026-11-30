@@ -655,7 +655,7 @@ Additive number theory:
 - [x] Supersingular prime (algebraic number theory)
 - [x] Tate duality
 - [x] Twisted polynomial ring
-- [ ] Waldspurger formula
+- [x] Waldspurger formula
 - [x] 6174 (קיים: קבוע קפרקר)
 - [x] Arboreal Galois representation
 - [x] Arithmetic billiards

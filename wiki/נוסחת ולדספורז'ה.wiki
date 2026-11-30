@@ -1,0 +1,93 @@
+בתורת ההצגות, ענף של המתמטיקה, '''נוסחת ולדספורז'ה''' (באנגלית: '''Waldspurger formula''') מקשרת בין ערכים מיוחדים של שתי פונקציות L של שתי הצגות אדמיסביליות אי-פריקות קשורות. יהי <math>k</math> שדה הבסיס, <math>f</math> תבנית אוטומורפית מעל <math>k</math>, ו-<math>\pi</math> ההצגה המתאימה ל-<math>f</math> דרך [[התאמת ז'אקה–לנגלנדס]]. גורו שימורה הוכיח את הנוסחה ב-1976 כאשר <math>k=\mathbb Q</math> ו-<math>f</math> תבנית חודית;{{הערה|<span dir="ltr">G. Shimura, On special values of zeta functions associated with cusp forms, Communications on Pure and Applied Mathematics 29 (1976), 783–804.</span>|כיווון=שמאל}} גינטר הרדר הגיע לאותה תגלית באותו זמן במאמר שלא פורסם. מארי-פרנס ויניירס הוכיחה את הנוסחה כאשר <math>k=\mathbb Q</math> ו-<math>f</math> תבנית חדשה.{{הערה|<span dir="ltr">M.-F. Vignéras, Valeur au centre de symétrie des fonctions L associées aux formes modulaires, in: Séminaire de Théorie des Nombres, Paris 1979–1980, Progress in Mathematics, Birkhäuser (1981), 331–356.</span>|כיווון=שמאל}} ז'אן-לו ולדספורז'ה, שעל שמו נקראת הנוסחה, הוכיח מחדש והכליל ב-1985 את התוצאה של ויניירס בשיטה שונה לחלוטין, שבה השתמשו לאחר מכן מתמטיקאים רבים להוכחת נוסחאות דומות.{{הערה|name=w85|1=<span dir="ltr">J.-L. Waldspurger, Sur les valeurs de certaines fonctions L automorphes en leur centre de symétrie, Compositio Mathematica 54 (1985), no. 2, 173–242.</span>|כיווון=שמאל}}
+
+== הצורה הקלאסית ==
+בצורתה הקלאסית (ולדספורז'ה, 1981), הנוסחה קושרת את [[התאמת שימורה]] לערכים מרכזיים: אם <math>g=\sum c(n)q^n</math> תבנית חודית עצמית ממשקל <math>k+\tfrac12</math> המתאימה לפי שימורה לתבנית חדשה <math>f</math> ממשקל <math>2k</math>, אז עבור <math>n</math> חופשי מריבועים
+: <math>c(n)^2=\kappa_f\cdot L(f\otimes\chi_n,k)\,n^{k-1/2}</math>
+עבור קבוע <math>\kappa_f</math> התלוי ב-<math>f</math> ובמחלקה של <math>n</math> מודולו ריבועים מקומיים (כאשר <math>\chi_n</math> הקרקטר הריבועי המתאים ל-<math>n</math>, ובהנחות על <math>n</math> במקומות שבהם <math>f</math> מסועפת). כלומר הריבועים של מקדמי פורייה של תבנית ממשקל חצי-שלם הם, עד כדי קבוע, הערכים המרכזיים של העיוותים הריבועיים של <math>f</math>. דוגמה מפורסמת היא [[משפט טאנל]] על המספרים הקונגרואנטיים.
+
+== הניסוח האדלי ==
+יהי <math>k</math> שדה מספרים, <math>\mathbb A</math> חוג האדלים שלו, ו-<math>\chi,\chi_1,\chi_2</math> שלושה קרקטרים ריבועיים של <math>\mathbb A^\times/k^\times</math>. תהי <math>\pi</math> הצגה אוטומורפית חודית אי-פריקה של <math>\mathrm{PGL}_2(\mathbb A)</math> (כלומר עם קרקטר מרכזי טריוויאלי), ו-<math>\varepsilon(\pi\otimes\chi,1/2)</math> קבוע ה-<math>\varepsilon</math> של לנגלנדס ב-<math>s=1/2</math>.{{הערה|בערך באנגלית נכתב <math>G=\operatorname{SL}_2(k)</math> ו"הצגה מ-<math>G(\mathbb A)</math> אל מרחב התבניות החודיות", יחד עם הדרישה שהקרקטר המרכזי טריוויאלי ועם התאמת ז'אקה–לנגלנדס. התאמת ז'אקה–לנגלנדס והקרקטר המרכזי עוסקים ב-<math>\mathrm{GL}_2</math>; ההצגה <math>\pi</math> היא של <math>\mathrm{PGL}_2(\mathbb A)=\mathrm{GL}_2(\mathbb A)/\mathbb A^\times</math> (או של <math>D^\times</math> לאלגברת קווטרניונים <math>D</math>), ואילו <math>\mathrm{SL}_2</math> מופיעה בצד של תבניות המשקל החצי-שלם, דרך הכיסוי המטאפלקטי. גם הזיווג <math>b(f_0,f_1)</math> מוגדר שם כאינטגרל על <math>k^\times</math>, בעוד שהאינטגרל הנכון הוא על המרחב ההומוגני <math>Z(\mathbb A)G(k)\backslash G(\mathbb A)</math> (זיווג פטרסון).}} ולדספורז'ה מגדיר:
+# '''סמל לז'נדר''' <math>\left(\frac\chi\pi\right)=\varepsilon(\pi\otimes\chi,1/2)\,\varepsilon(\pi,1/2)\,\chi(-1)\in\{\pm1\}</math>;
+# לכל טורוס מקסימלי <math>T</math>, המתאים לקרקטר ריבועי <math>\chi_T</math> (כלומר לשדה ריבועי <math>k(\sqrt\gamma)</math>), את '''תקופת הטורוס''' <math>\beta(\varphi,T)=\int_{Z\backslash T}b(\pi(t)\varphi,\varphi)\,dt</math>, הכללה של סכום גאוס;
+# עבור <math>\chi_1,\chi_2</math> עם דיסקרימיננטות <math>D_1,D_2</math>, את המנה
+: <math>p(\pi,\chi_1,\chi_2)=\frac{D_2^{1/2}L(\chi_2,1)L(\pi\otimes\chi_1,1/2)\beta(\varphi_2,T_2)}{D_1^{1/2}L(\chi_1,1)L(\pi\otimes\chi_2,1/2)\beta(\varphi_1,T_1)}.</math>
+'''משפט''' (עבור <math>k=\mathbb Q</math>). נניח ש-<math>L(\pi\otimes\chi_2,1/2)\ne0</math>, ושלכל מקום <math>\nu</math> ממשי, או סופי שבו <math>\pi_\nu</math> מיוחדת, <math>\left(\frac{\chi_{1,\nu}}{\pi_\nu}\right)=\left(\frac{\chi_{2,\nu}}{\pi_\nu}\right)</math>. אז יש קבוע <math>q\in\mathbb Q(\pi)</math> כך ש
+: <math>\frac{L(\pi\otimes\chi_1,1/2)}{L(\pi\otimes\chi_2,1/2)}=q\,\frac{p(\chi_1)}{p(\chi_2)}\prod_{\nu\in\Sigma_f}p(\pi_\nu,\chi_{1,\nu},\chi_{2,\nu}),</math>
+כאשר <math>\Sigma_f</math> קבוצת המקומות הסופיים שבהם <math>\pi_\nu</math> אינה לא-מסועפת.{{הערה|name=w85}} זוהי נוסחה בעלת אופי גלובלי-מקומי: בצד שמאל חלק גלובלי, ובצד ימין גורמים מקומיים. כאשר אחד הקרקטרים טריוויאלי, למשל <math>\chi_1=\chi</math> ו-<math>\chi_2=1</math>, היא מתפשטת ל-<math>L(\pi\otimes\chi,1/2)L(\pi,1/2)^{-1}=q\,D_\chi^{1/2}</math> עם <math>q\in\mathbb Q(\pi)</math> (ולדספורז'ה, משפט 6, עמ' 241).
+
+== שדות פונקציות ==
+עבור <math>k=\mathbb F_p(T)</math> ותבניות חודיות מטאפלקטיות, אלטוג וצימרמן הוכיחו גרסה מפורשת: אם <math>\varphi</math> תבנית חודית עצמית מרמה <math>N</math> ו-<math>D\in\mathbb F_p[T]</math> חופשי מריבועים ממעלה זוגית וזר ל-<math>N</math>, אז סכום הריבועים <math>\left|\omega_{E_i}(D)\right|^2</math> של מקדמי פורייה–ויטאקר של התבניות המטאפלקטיות <math>E_i</math> שהתמונה שלהן בהתאמת שימורה היא <math>\varphi</math> שווה ל-<math>L(\varphi\otimes\chi_D,1/2)</math> כפול גורם מפורש (הכולל סכום גאוס, נורמת פטרסון של <math>\varphi</math> וערכים עצמיים של אטקין–לנר).{{הערה|<span dir="ltr">S. A. Altug, J. Tsimerman, Metaplectic Ramanujan conjecture over function fields with applications to quadratic forms, International Mathematics Research Notices (2014), arXiv:1008.0430, Theorem 5.1.</span>|כיווון=שמאל}}
+
+== בדיקה: משפט טאנל ==
+עבור עקום המספרים הקונגרואנטיים <math>E:y^2=x^3-x</math> ו-<math>n</math> אי-זוגי חופשי מריבועים, טאנל השתמש בנוסחת ולדספורז'ה כדי להראות ש-<math>L(E_n,1)=\frac{\Omega}{16\sqrt n}a(n)^2</math>, כאשר <math>E_n:y^2=x^3-n^2x</math>, <math>\Omega</math> התקופה הממשית של <math>E</math>, ו-<math>a(n)=\#\{2x^2+y^2+8z^2=n\}-2\#\{2x^2+y^2+32z^2=n\}</math> הוא המקדם של תבנית ממשקל <math>3/2</math>. הקוד מחשב את <math>L(E_n,1)</math> ב-PARI לכל <math>n<120</math> כזה, ומוצא ש-<math>L(E_n,1)\sqrt n/a(n)^2</math> קבוע (עד <math>10^{-39}</math>) ושווה ל-<math>\Omega/16</math>, ושבכל המקרים שבהם <math>a(n)=0</math> גם <math>L(E_n,1)=0</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Waldspurger's theorem in Tunnell's example: for the congruent-number curve E: y^2 = x^3 - x and odd squarefree n,
+# the central value L(E_n, 1) of the twist E_n: y^2 = x^3 - n^2 x is proportional to the SQUARE of the n-th
+# coefficient of a weight-3/2 modular form, a(n) = #{2x^2+y^2+8z^2 = n} - 2 #{2x^2+y^2+32z^2 = n}:
+#      L(E_n, 1) * sqrt(n) / a(n)^2  is independent of n  (when a(n) != 0), and L(E_n, 1) = 0 exactly when a(n) = 0.
+import cypari2
+from math import isqrt
+pari = cypari2.Pari()
+pari.set_real_precision(30)
+def count(a, b, c, n):
+    r = 0
+    for x in range(-isqrt(n // a), isqrt(n // a) + 1):
+        for z in range(-isqrt(n // c), isqrt(n // c) + 1):
+            t = n - a * x * x - c * z * z
+            if t >= 0:
+                y = isqrt(t // b) if b > 1 else isqrt(t)
+                if b * y * y == t: r += 1 if y == 0 else 2
+    return r
+ratios, zero_ok = [], True
+rows = []
+for n in range(1, 120, 2):
+    if not pari.issquarefree(n): continue
+    a = count(2, 1, 8, n) - 2 * count(2, 1, 32, n)
+    E = pari.ellinit([0, 0, 0, -n * n, 0])
+    L = pari.lfun(E, 1)
+    if a == 0:
+        zero_ok &= abs(float(L)) < 1e-15
+        rows.append((n, a, "L = 0"))
+    else:
+        r = L * pari.sqrt(n) / a ** 2
+        ratios.append(r); rows.append((n, a, "%.15f" % float(r)))
+print("n, a(n), L(E_n,1) sqrt(n)/a(n)^2:")
+for row in rows[:14]: print("   ", row)
+print("ratio constant over all %d odd squarefree n < 120 with a(n) != 0: spread %.2e" % (len(ratios), float(max(ratios) - min(ratios))))
+print("L(E_n, 1) = 0 whenever a(n) = 0:", zero_ok, "  (those n are the odd congruent numbers below 120, if BSD holds)")
+Omega = pari.real(pari.ellperiods(pari.ellinit([0, 0, 0, -1, 0]))[0])      # the real period of E
+print("the constant divided by the real period Omega of E:", "%.12f" % float(ratios[0] / Omega), "= 1/16 (Tunnell)")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n, a(n), L(E_n,1) sqrt(n)/a(n)^2:
+    (1, -2, '0.163878597143257')
+    (3, -4, '0.163878597143257')
+    (5, 0, 'L = 0')
+    (7, 0, 'L = 0')
+    (11, 4, '0.163878597143257')
+    (13, 0, 'L = 0')
+    (15, 0, 'L = 0')
+    (17, 8, '0.163878597143257')
+    (19, 4, '0.163878597143257')
+    (21, 0, 'L = 0')
+    (23, 0, 'L = 0')
+    (29, 0, 'L = 0')
+    (31, 0, 'L = 0')
+    (33, -8, '0.163878597143257')
+ratio constant over all 21 odd squarefree n < 120 with a(n) != 0: spread 2.20e-39
+L(E_n, 1) = 0 whenever a(n) = 0: True   (those n are the odd congruent numbers below 120, if BSD holds)
+the constant divided by the real period Omega of E: 0.062500000000 = 1/16 (Tunnell)
+</pre></div>
+
+== ראו גם ==
+* [[התאמת שימורה]]
+* [[משפט טאנל]]
+* [[התאמת ז'אקה–לנגלנדס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
