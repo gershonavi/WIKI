@@ -1151,7 +1151,7 @@ Additive number theory:
 - [x] Trial division
 - [x] Williams's p + 1 algorithm
 - [x] Primality test
-- [ ] Lucas–Lehmer–Riesel test
+- [x] Lucas–Lehmer–Riesel test
 - [x] Pépin's test
 - [x] Pocklington primality test
 - [x] Primality certificate
