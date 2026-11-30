@@ -1,0 +1,89 @@
+ב[[היסטוריה של המתמטיקה|היסטוריה של המתמטיקה]], '''אפוטומה''' (ביוונית: ἀποτομή, "חיתוך"; באנגלית: '''apotome''') היא קטע שמתקבל מקטע ארוך יותר כשמסירים ממנו חלק שהוא "בר-מדידה בריבוע בלבד" עם הקטע כולו; הקטע שנשאר הוא האפוטומה. שני קטעים נקראים בהגדרה זו "ברי-מדידה בריבוע בלבד" כשהיחס בין אורכיהם הוא [[מספר אי-רציונלי]] אבל היחס בין ריבועי אורכיהם רציונלי.{{הערה|name=k|1=<span dir="ltr">W. Knorr, "La croix des mathématiciens": the Euclidean theory of irrational lines, Bull. Amer. Math. Soc. (N.S.) 9 (1983), 41–69.</span>|כיווון=שמאל}} אצל [[אוקלידס]] נדרש בנוסף שהקטע כולו (ולכן גם החלק המוסר) יהיה "רציונלי", כלומר בר-מדידה בריבוע עם קטע היחידה הנתון.{{הערה|name=rat|1=<span dir="ltr">The English article omits this condition. Without it, for example, the whole 2<sup>3/4</sup> and the part 2<sup>1/4</sup> are commensurable only in power (ratio √2), but their difference 2<sup>1/4</sup>(√2 − 1) is not a difference of square roots of rational numbers, so it is not an apotome in Euclid's sense (Elements X.73) and does not fit the modern interpretation.</span>|כיווון=שמאל}}
+
+בשפה האלגברית המודרנית אפשר לפרש אפוטומה כ[[אי-רציונל ריבועי|מספר אי-רציונלי ריבועי]] מהצורה <math>\sqrt r-\sqrt s</math>, הפרש של [[שורש ריבועי|שורשים ריבועיים]] של שני מספרים רציונליים <math>r>s>0</math> שהמנה שלהם <math>r/s</math> אינה ריבוע של מספר רציונלי.
+
+== ששת סוגי האפוטומות ==
+המושג מופיע ב[[יסודות (ספר)|יסודות]] של אוקלידס, החל מספר העשירי (טענה X.73). אוקלידס ממיין את האפוטומות לשישה סוגים, לפי שתי שאלות: האם הקטע כולו <math>\sqrt r</math> או החלק המוסר <math>\sqrt s</math> בר-מדידה באורך עם היחידה (כלומר רציונלי במובן המודרני), והאם הקטע <math>\sqrt{r-s}</math> (שריבועו הוא ההפרש בין ריבועי שני הקטעים) בר-מדידה באורך עם הקטע כולו:
+{| class="wikitable"
+! !! <math>\sqrt{r-s}</math> בר-מדידה עם <math>\sqrt r</math> !! לא בר-מדידה
+|-
+| <math>\sqrt r</math> רציונלי || ראשונה (למשל <math>3-\sqrt5</math>) || רביעית (<math>2-\sqrt2</math>)
+|-
+| <math>\sqrt s</math> רציונלי || שנייה (<math>\sqrt{12}-3</math>) || חמישית (<math>\sqrt5-2</math>)
+|-
+| אף אחד מהם || שלישית (<math>\sqrt8-\sqrt6</math>) || שישית (<math>\sqrt3-\sqrt2</math>)
+|}
+באפוטומה מהסוג הראשון הקטע כולו רציונלי, ובאפוטומה מהסוג השני החלק המוסר רציונלי; בשני המקרים נדרש גם ש-<math>\sqrt{r-s}</math> יהיה בר-מדידה עם הקטע כולו.
+
+== חלוקה ביחס הזהב ==
+לפי טענה XIII.6 ביסודות, אם קטע רציונלי מחולק ב[[יחס הזהב]], כל אחד משני חלקיו הוא אפוטומה.{{הערה|name=e|1=<span dir="ltr">Euclid, Elements, Proposition XIII.6.</span>|כיווון=שמאל}} עבור קטע באורך 1, החלק הקטן הוא <math>\tfrac{3-\sqrt5}2=\sqrt{9/4}-\sqrt{5/4}</math>, אפוטומה ראשונה (זה מה שאוקלידס מוכיח, בעזרת טענה X.97: ריבוע של אפוטומה, כשמחלקים אותו בקטע רציונלי, נותן אפוטומה ראשונה, ואכן <math>(\sqrt r-\sqrt s)^2=(r+s)-\sqrt{4rs}</math> ו-<math>(r+s)^2-4rs=(r-s)^2</math>). החלק הגדול הוא <math>\tfrac{\sqrt5-1}2=\sqrt{5/4}-\sqrt{1/4}</math>, אפוטומה חמישית.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import isqrt
+
+def is_sq(q):
+    q = F(q)
+    return q >= 0 and isqrt(q.numerator) ** 2 == q.numerator and isqrt(q.denominator) ** 2 == q.denominator
+
+def kind(r, s):
+    """sqrt(r) - sqrt(s) with r > s > 0 rational: the whole is sqrt(r), the part removed (the annex) is sqrt(s).
+    Returns the kind of apotome (1..6) in Euclid's classification (Elements X, definitions III), or None."""
+    r, s = F(r), F(s)
+    if not (r > s > 0) or is_sq(r / s): return None          # must be commensurable in square only
+    whole_rat, annex_rat = is_sq(r), is_sq(s)                # commensurable in length with the unit line
+    comm = is_sq((r - s) / r)                                # sqrt(r - s) commensurable with the whole
+    if whole_rat: return 1 if comm else 4
+    if annex_rat: return 2 if comm else 5
+    return 3 if comm else 6
+
+def show(r, s):
+    print("sqrt(%s) - sqrt(%s) = %.6f : apotome of kind %s" % (r, s, float(F(r)) ** .5 - float(F(s)) ** .5, kind(r, s)))
+
+print("one example of each kind:")
+for r, s in [(9, 5), (12, 9), (8, 6), (4, 2), (5, 4), (3, 2)]:
+    show(r, s)
+print("\nunit segment cut in the golden ratio (Elements XIII.6):")
+print("  greater segment (sqrt 5 - 1)/2 = sqrt(5/4) - sqrt(1/4):", kind(F(5, 4), F(1, 4)))
+print("  lesser segment  (3 - sqrt 5)/2 = sqrt(9/4) - sqrt(5/4):", kind(F(9, 4), F(5, 4)))
+print("  check: lengths add up to 1:", abs((5 ** .5 - 1) / 2 + (3 - 5 ** .5) / 2 - 1) < 1e-15)
+# Elements X.97: the square of an apotome, applied to a rational line, gives a first apotome as breadth:
+# (sqrt r - sqrt s)^2 = (r + s) - sqrt(4 r s), and (r + s)^2 - 4 r s = (r - s)^2
+ok = all(kind((r + s) ** 2, 4 * r * s) == 1 for r in range(1, 60) for s in range(1, r) if kind(r, s))
+print("\nthe square of every apotome sqrt r - sqrt s (s < r < 60) is a first apotome:", ok)
+counts = [0] * 7
+for r in range(2, 80):
+    for s in range(1, r):
+        k = kind(r, s)
+        if k: counts[k] += 1
+print("integers 0 < s < r < 80, number of apotomes of each kind:", dict(enumerate(counts[1:], 1)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+one example of each kind:
+sqrt(9) - sqrt(5) = 0.763932 : apotome of kind 1
+sqrt(12) - sqrt(9) = 0.464102 : apotome of kind 2
+sqrt(8) - sqrt(6) = 0.378937 : apotome of kind 3
+sqrt(4) - sqrt(2) = 0.585786 : apotome of kind 4
+sqrt(5) - sqrt(4) = 0.236068 : apotome of kind 5
+sqrt(3) - sqrt(2) = 0.317837 : apotome of kind 6
+
+unit segment cut in the golden ratio (Elements XIII.6):
+  greater segment (sqrt 5 - 1)/2 = sqrt(5/4) - sqrt(1/4): 5
+  lesser segment  (3 - sqrt 5)/2 = sqrt(9/4) - sqrt(5/4): 1
+  check: lengths add up to 1: True
+
+the square of every apotome sqrt r - sqrt s (s < r < 60) is a first apotome: True
+integers 0 < s < r < 80, number of apotomes of each kind: {1: 26, 2: 5, 3: 32, 4: 142, 5: 395, 6: 2412}
+</pre></div>
+
+== ראו גם ==
+* [[אי-רציונל ריבועי]]
+* [[מתמטיקה ביוון העתיקה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים אי-רציונליים]]
+[[קטגוריה:מתמטיקה ביוון העתיקה]]

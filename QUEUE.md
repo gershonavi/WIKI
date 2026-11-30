@@ -919,7 +919,7 @@ Additive number theory:
 - [x] Abel's binomial theorem
 - [ ] Adleman–Pomerance–Rumely primality test
 - [ ] Ankeny–Artin–Chowla congruence
-- [ ] Apotome (mathematics)
+- [x] Apotome (mathematics)
 - [ ] Bauerian extension
 - [ ] Birch–Tate conjecture
 - [ ] Broken diagonal
