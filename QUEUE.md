@@ -1118,7 +1118,7 @@ Additive number theory:
 - [x] Probable prime
 - [x] Somer–Lucas pseudoprime
 - [x] Strong pseudoprime
-- [ ] Linear recurrence with constant coefficients
+- [x] Linear recurrence with constant coefficients
 - [x] Skolem problem
 - [x] Triangular array
 - [ ] Metaplectic group

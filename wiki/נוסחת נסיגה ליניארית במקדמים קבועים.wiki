@@ -1,0 +1,247 @@
+ב[[מתמטיקה]] (ובכלל זה ב[[קומבינטוריקה]], ב[[אלגברה ליניארית]] וב[[מערכת דינמית|מערכות דינמיות]]), '''נוסחת נסיגה ליניארית במקדמים קבועים''' (באנגלית: '''linear recurrence with constant coefficients'''; נקראת גם '''יחס נסיגה ליניארי''' או '''משוואת הפרשים ליניארית''') משווה ל-0 פולינום ליניארי בערכים העוקבים של משתנה, כלומר באיברי סדרה. הליניאריות פירושה שכל אחד מאיברי הפולינום הוא ממעלה 0 או 1. נוסחת נסיגה ליניארית מתארת את התפתחותו של משתנה בזמן: הזמן הנוכחי מסומן <math>t</math>, הזמן הקודם <math>t-1</math>, הבא <math>t+1</math>, וכן הלאה. ראו גם [[סדרה נסיגתית במקדמים קבועים]].
+
+הפתרון של משוואה כזו הוא פונקציה של <math>t</math> (ולא של ערכים קודמים) הנותנת את ערך המשתנה בכל זמן. כדי למצוא אותו צריך לדעת <math>n</math> ערכים מסוימים (תנאי ההתחלה), ובדרך כלל אלה <math>n</math> הערכים המוקדמים ביותר. המשוואה, או המשתנה, נקראים '''יציבים''' אם לכל תנאי התחלה קיים גבול כשהזמן שואף לאינסוף; הגבול נקרא '''המצב היציב'''.
+
+משוואות הפרשים משמשות למשל ב[[כלכלה]], כדי למדל את ההתפתחות בזמן של [[תוצר מקומי גולמי|התוצר המקומי הגולמי]], שיעור ה[[אינפלציה]], שער החליפין וכדומה, משום שמשתנים כאלה נמדדים רק במרווחים בדידים. ביישומים [[אקונומטריקה|אקונומטריים]] מוסיפים למשוואות איברים סטוכסטיים, כמו במודלים אוטורגרסיביים (AR), במודלי VAR ובמודלי ARMA.{{הערה|name=chiang|1=<span dir="ltr">A. C. Chiang, Fundamental Methods of Mathematical Economics, 3rd ed., McGraw-Hill (1984), ch. 17; W. J. Baumol, Economic Dynamics, 3rd ed., Macmillan (1970), ch. 10.</span>|כיווון=שמאל}}
+
+== הגדרות ==
+נוסחת נסיגה ליניארית במקדמים קבועים היא משוואה מהצורה
+: <math>y_t=a_1y_{t-1}+\cdots+a_ny_{t-n}+b,</math>
+או באופן שקול <math>y_{t+n}=a_1y_{t+n-1}+\cdots+a_ny_t+b</math>. השלם החיובי <math>n</math> הוא '''סדר''' הנוסחה. המשוואה '''הומוגנית''' אם <math>b=0</math> ו'''אי-הומוגנית''' אם <math>b\ne0</math>. למשוואה ההומוגנית מתאים ה[[פולינום אופייני|פולינום האופייני]]
+: <math>p(\lambda)=\lambda^n-a_1\lambda^{n-1}-a_2\lambda^{n-2}-\cdots-a_n,</math>
+ששורשיו קובעים את צורת הפתרונות.
+
+=== מעבר לצורה הומוגנית ===
+אם <math>b\ne0</math>, מוצאים תחילה את '''ערך המצב היציב''' <math>y^*</math>: ערך שאם <math>n</math> ערכים עוקבים שווים לו, גם כל הערכים הבאים שווים לו. מציבים <math>y^*</math> במקום כל הערכים ומקבלים
+: <math>y^*=\frac{b}{1-a_1-\cdots-a_n},</math>
+בתנאי שהמכנה אינו 0 (אחרת אין מצב יציב). אז הסטיות <math>x_t=y_t-y^*</math> מקיימות את המשוואה ההומוגנית <math>x_t=a_1x_{t-1}+\cdots+a_nx_{t-n}</math>. אם אין מצב יציב, מחסירים את המשוואה עבור <math>y_{t-1}</math> מהמשוואה עבור <math>y_t</math>; <math>b</math> מתבטל ומתקבלת משוואה הומוגנית מסדר <math>n+1</math>. בקוד, למשל, <math>y_t=0.5y_{t-1}-0.2y_{t-2}+0.1y_{t-3}+3</math> נותנת <math>y^*=5</math>, ושתי השיטות נבדקות.
+
+== פתרון בסדרים נמוכים ==
+אם לפולינום האופייני <math>d</math> שורשים שונים <math>r_1,\ldots,r_d</math>, כל פתרון הוא מהצורה <math>a_n=k_1r_1^n+\cdots+k_dr_d^n</math>, כאשר המקדמים נקבעים לפי תנאי ההתחלה. כשיש שורש מרובה, האיברים המתאימים להופעה השנייה והלאה של השורש מוכפלים בחזקות עולות של <math>n</math>; למשל, אם הפולינום האופייני הוא <math>(x-r)^3</math>, הפתרון הוא <math>a_n=k_1r^n+k_2nr^n+k_3n^2r^n</math>.{{הערה|<span dir="ltr">D. H. Greene, D. E. Knuth, Mathematics for the Analysis of Algorithms, 3rd ed., Birkhäuser (1990), p. 17.</span>|כיווון=שמאל}}
+
+=== סדר 1 ===
+לנוסחה <math>a_n=ra_{n-1}</math> יש הפתרון <math>a_n=r^n</math> עם <math>a_0=1</math>, והפתרון הכללי הוא <math>a_n=kr^n</math> עם <math>a_0=k</math>. המשוואה האופיינית היא <math>t-r=0</math>.
+
+=== סדר 2 ===
+נתבונן ב-<math>a_n=Aa_{n-1}+Ba_{n-2}</math>. הצבת <math>a_n=r^n</math> וחלוקה ב-<math>r^{n-2}</math> נותנות את המשוואה האופיינית <math>r^2-Ar-B=0</math>, ששורשיה <math>\lambda_1,\lambda_2</math> נקראים השורשים האופייניים או ה[[ערך עצמי|ערכים העצמיים]]. אם השורשים שונים, הפתרון הכללי הוא <math>a_n=C\lambda_1^n+D\lambda_2^n</math>, ואם הם שווים (כש-<math>A^2+4B=0</math>) הוא <math>a_n=C\lambda^n+Dn\lambda^n</math>. שני הקבועים נקבעים משני תנאי התחלה.
+
+כשהשורשים מרוכבים, <math>\lambda_{1,2}=\alpha\pm\beta i</math>, אפשר לכתוב את הפתרון בצורה טריגונומטרית:
+: <math>a_n=2M^n\left(E\cos(\theta n)+F\sin(\theta n)\right)=2GM^n\cos(\theta n-\delta),</math>
+כאשר <math>M=\sqrt{\alpha^2+\beta^2}</math>, <math>\cos\theta=\alpha/M</math>, <math>\sin\theta=\beta/M</math>, <math>C,D=E\mp Fi</math>, <math>G=\sqrt{E^2+F^2}</math>, <math>\cos\delta=E/G</math>, <math>\sin\delta=F/G</math>.{{הערה|name=chiang}} בעזרת <math>\lambda_1+\lambda_2=2\alpha=A</math> ו-<math>\lambda_1\lambda_2=\alpha^2+\beta^2=-B</math> אפשר לכתוב את הפתרון בלי לחשב את השורשים:
+: <math>a_n=(-B)^{n/2}\left(E\cos(\theta n)+F\sin(\theta n)\right),</math>
+כאשר <math>a_1,a_2</math> תנאי ההתחלה ו-
+: <math>E=\frac{-Aa_1+a_2}{B},\qquad F=\frac{A^2a_1-Aa_2+2a_1B}{B\sqrt{-A^2-4B}},\qquad\theta=\arccos\frac{A}{2\sqrt{-B}}.</math>
+(<math>E</math> הוא בעצם <math>a_0</math>, ו-<math>F</math> נקבע מהתנאי עבור <math>a_1</math>.){{הערה|name=F|1=<span dir="ltr">The English article writes F = −i (A²a₁ − Aa₂ + 2a₁B)/(B√(A² + 4B)). Since A² + 4B &lt; 0 here, with the principal square root √(A² + 4B) = i√(−A² − 4B), and this expression equals −(A²a₁ − Aa₂ + 2a₁B)/(B√(−A² − 4B)): the sign of F is reversed. For example, a_n = a_{n−1} − a_{n−2} with a₁ = 1, a₂ = 0 has E = 1, F = 1/√3, θ = π/3; with F = −1/√3 the formula gives a₁ = 0. The code checks both versions on random inputs.</span>|כיווון=שמאל}} למשל, עבור <math>a_n=a_{n-1}-a_{n-2}</math> עם <math>a_1=1,a_2=0</math> מתקבל <math>E=1,\ F=1/\sqrt3,\ \theta=\pi/3</math>.
+
+בכל המקרים (שורשים ממשיים שונים, שורש כפול, זוג שורשים צמודים) המשוואה יציבה (<math>a_n\to0</math>) אם ורק אם שני השורשים קטנים מ-1 בערכם המוחלט. בסדר 2 התנאי הזה שקול ל-<math>|A|<1-B<2</math>, כלומר ל-<math>|B|<1</math> ו-<math>|A|<1-B</math>; הקוד בודק את השקילות על 200,000 זוגות אקראיים.
+
+== הפתרון הכללי ==
+=== הפולינום האופייני ושורשיו ===
+פתרון המשוואה ההומוגנית מתחיל בפתרון המשוואה האופיינית <math>\lambda^n=a_1\lambda^{n-1}+\cdots+a_{n-1}\lambda+a_n</math>. כש-<math>n\le4</math> אפשר למצוא את השורשים אלגברית, אבל לא בהכרח כש-<math>n\ge5</math>; לשימוש מספרי אפשר למצוא אותם בשיטות נומריות, ולעתים בהקשר תאורטי מספיק לדעת אם יש שורשים שערכם המוחלט 1 לפחות. אם המקדמים ממשיים, השורשים המרוכבים באים בזוגות צמודים.
+
+=== שורשים שונים ===
+אם כל השורשים שונים, הפתרון הוא <math>x_t=c_1\lambda_1^t+\cdots+c_n\lambda_n^t</math>, והמקדמים נמצאים מתנאי ההתחלה: כל ערך ידוע נותן משוואה ליניארית אחת, ו-<math>n</math> המשוואות נפתרות יחד. אם כל השורשים ממשיים גם המקדמים ממשיים; אחרת חלקם בדרך כלל מרוכבים.
+
+==== צורה טריגונומטרית ====
+אם <math>\lambda_j,\lambda_{j+1}=\alpha\pm\beta i=M\left(\tfrac\alpha M\pm\tfrac\beta Mi\right)</math>, אז לפי [[משפט דה מואבר]]
+: <math>c_j\lambda_j^t+c_{j+1}\lambda_{j+1}^t=M^t\bigl(c_j(\cos\theta t+i\sin\theta t)+c_{j+1}(\cos\theta t-i\sin\theta t)\bigr).</math>
+המקדמים <math>c_j,c_{j+1}</math> הם גם הם צמודים, <math>\gamma\pm\delta i</math>, ולכן שני האיברים שווים ל-<math>2M^t(\gamma\cos\theta t-\delta\sin\theta t)=2\sqrt{\gamma^2+\delta^2}\,M^t\cos(\theta t+\psi)</math>, כאשר <math>\cos\psi=\gamma/\sqrt{\gamma^2+\delta^2}</math> ו-<math>\sin\psi=\delta/\sqrt{\gamma^2+\delta^2}</math>.
+
+==== מחזוריות ====
+גם כשכל השורשים ממשיים, הערכים יכולים לנוע זמנית מעל המצב היציב ומתחתיו, לפי תנאי ההתחלה. מחזוריות אמיתית, כלומר נטייה קבועה לתנודות, מתרחשת כשיש לפחות זוג אחד של שורשים מרוכבים צמודים, כפי שרואים מהגורמים <math>\cos\theta t</math> ו-<math>\sin\theta t</math>.
+
+=== שורשים כפולים ===
+בסדר 2, אם <math>\lambda_1=\lambda_2=\lambda</math>, הפתרון הוא <math>x_t=c_1\lambda^t+c_2t\lambda^t</math>.
+
+=== פתרון בעזרת מטריצות ===
+אפשר להפוך משוואה מסדר <math>n</math> למשוואת הפרשים מטריציונית מסדר ראשון: נסמן <math>w_{1,t}=y_t,\ w_{2,t}=y_{t-1}=w_{1,t-1}</math>, וכן הלאה. אז
+: <math>\mathbf w_t=\mathbf A\mathbf w_{t-1}+\mathbf b,</math>
+כאשר <math>\mathbf A</math> מטריצה <math>n\times n</math> ששורתה הראשונה <math>a_1,\ldots,a_n</math> ובכל שורה אחרת יש 1 יחיד (מתחת לאלכסון) ושאר האיברים 0, ו-<math>\mathbf b</math> וקטור שרכיבו הראשון <math>b</math> והשאר 0. עבור שורשים פשוטים שימושית מטריצת ונדרמונדה, ועבור שורשים מרובים מטריצת ונדרמונדה המוכללת.
+
+=== פתרון בעזרת פונקציות יוצרות ===
+נסמן <math>Y(x)=\sum_{t\ge0}y_tx^t</math>. הנוסחה שקולה ל-
+: <math>Y(x)=a_1xY(x)+\cdots+a_nx^nY(x)+\frac b{1-x}+p(x),</math>
+כאשר <math>p(x)</math> פולינום ממעלה לכל היותר <math>n-1</math> המתקן את האיברים הראשונים. לכן
+: <math>Y(x)=\left(\frac b{1-x}+p(x)\right)\frac1{1-a_1x-\cdots-a_nx^n},</math>
+[[פונקציה רציונלית]], והצורה הסגורה מתקבלת מ[[פירוק לשברים חלקיים]]: כל מכנה <math>(x-r_i)^{m_i}</math> תורם איבר מעריכי <math>r_i^{-n}</math> כפול פולינום ב-<math>n</math> ממעלה קטנה מ-<math>m_i</math>. למשל, עבור <math>y_t=y_{t-1}+y_{t-2}+1</math> עם <math>y_0=0,y_1=1</math> מתקבל <math>p(x)=-1</math>, והסדרה היא <math>0,1,2,4,7,12,20,33,\ldots</math> (פחות 1 מ[[סדרת פיבונאצ'י|מספרי פיבונאצ'י]]).
+
+=== הקשר למשוואות דיפרנציאליות ===
+השיטה דומה לפתרון [[משוואה דיפרנציאלית ליניארית|משוואות דיפרנציאליות ליניאריות]] במקדמים קבועים, שבהן הניחוש הוא <math>e^{\lambda x}</math>. זה אינו מקרה: בטור טיילור של פתרון, <math>\sum_n\frac{f^{(n)}(a)}{n!}(x-a)^n</math>, המקדמים נקבעים מהנגזרות בנקודה, והמשוואה הדיפרנציאלית נותנת נוסחת נסיגה ליניארית לנגזרות <math>f[n]=y^{(n)}(a)</math>. כלל אצבע (כשהפולינום המוכפל באיבר הראשון אינו מתאפס ב-0), הנובע מ[[כלל לייבניץ לנגזרת מכפלה|כלל לייבניץ]]:
+: <math>y^{(k)}\to f[n+k],\qquad x^my^{(k)}\to n(n-1)\cdots(n-m+1)\,f[n+k-m].</math>
+למשל, עבור <math>(x^2+3x-4)y'''-(3x+1)y''+2y=0</math> מתקבל
+: <math>n(n-1)f[n+1]+3nf[n+2]-4f[n+3]-3nf[n+1]-f[n+2]+2f[n]=0,</math>
+כלומר
+: <math>-4f[n+3]+(3n-1)f[n+2]+n(n-4)f[n+1]+2f[n]=0.</math>
+הקוד בונה מהנוסחה טור שמקיים את המשוואה הדיפרנציאלית.{{הערה|name=taylor|1=<span dir="ltr">The English article simplifies the recurrence to −4f[n+3] + 2nf[n+2] + n(n−4)f[n+1] + 2f[n] = 0. Collecting 3nf[n+2] − f[n+2] gives (3n − 1)f[n+2], not 2nf[n+2]. With 2n the series built from y(0) = 1, y′(0) = −1, y″(0) = 2 leaves the residual −2 − (7/8)x² − … in the differential equation, while with 3n − 1 the residual vanishes (the code checks both).</span>|כיווון=שמאל}}
+
+דוגמה נוספת: למשוואה <math>ay''+by'+cy=0</math> יש הפתרון <math>y=e^{\lambda x}</math> כאשר <math>\lambda</math> שורש של <math>a\lambda^2+b\lambda+c=0</math>. המעבר לנגזרות נותן <math>af[n+2]+bf[n+1]+cf[n]=0</math>, וקל לראות שהנגזרת ה-<math>n</math> של <math>e^{\lambda x}</math> ב-0 היא <math>\lambda^n</math>, שאכן מקיימת את הנוסחה.{{הערה|name=eax|1=<span dir="ltr">The English article states that ay″ + by′ + cy = 0 "has solution y = e^{ax}", and that the n-th derivative of e^{ax} at 0 is aⁿ. The letter a is used both as the leading coefficient and as the exponent; e^{ax} is a solution only when a·a² + b·a + c = 0. The solutions are e^{λx} with aλ² + bλ + c = 0 (for example y″ − 5y′ + 6y = 0 has e^{2x} and e^{3x}, not e^{x}).</span>|כיווון=שמאל}}
+
+==== התמרת Z ====
+משוואות הפרשים ליניאריות במקדמים קבועים אפשר לפתור גם בעזרת [[התמרת Z]], התמרה אינטגרלית המאפשרת מניפולציות אלגבריות נוחות.
+
+== יציבות ==
+בפתרון <math>x_t=c_1\lambda_1^t+\cdots+c_n\lambda_n^t</math>, איבר עם שורש ממשי שואף ל-0 אם ערכו המוחלט של השורש קטן מ-1; אם הוא שווה ל-1, האיבר קבוע (כשהשורש הוא 1) או מתנודד בין שני ערכים (כשהשורש הוא <math>-1</math>); ואם הוא גדול מ-1 האיבר גדל ללא חסם. זוג שורשים צמודים מרוכבים נותן תנודות דועכות אם המודולוס <math>M</math> קטן מ-1, תנודות באמפליטודה קבועה אם <math>M=1</math>, ותנודות גדלות אם <math>M>1</math>.
+
+לכן <math>x</math> שואף ל-0 אם כל השורשים קטנים מ-1 בערכם המוחלט. אם השורש הגדול ביותר בערכו המוחלט הוא בעל ערך מוחלט 1 '''ופשוט''' (וכך כל השורשים על מעגל היחידה), אין לא התכנסות ל-0 ולא התבדרות לאינסוף: אם השורש היחיד כזה הוא 1, <math>x</math> מתכנס לקבוע התלוי בתנאי ההתחלה; שורש <math>-1</math> תורם תנודה קבועה בין שני ערכים; ושורשים מרוכבים על מעגל היחידה נותנים תנודות באמפליטודה קבועה. שורש מרובה על מעגל היחידה, לעומת זאת, נותן התבדרות: <math>x_t=2x_{t-1}-x_{t-2}</math> (השורש 1 פעמיים) נותנת <math>0,1,2,3,\ldots</math>.{{הערה|name=unit|1=<span dir="ltr">The English article says that if the largest root has absolute value 1, "neither convergence to 0 nor divergence to infinity will occur", and that if all roots of magnitude 1 are real and positive, x converges. This holds only when the roots of modulus 1 are simple. With a repeated root of modulus 1 the solution grows like a polynomial in t: x_t = 2x_{t−1} − x_{t−2} gives 0, 1, 2, 3, …; x_t = −2x_{t−1} − x_{t−2} gives 0, 1, −2, 3, −4, …; x_t = −2x_{t−2} − x_{t−4} (roots ±i, each twice) gives 0, 1, 0, 0, 0, −1, 0, 2, 0, −3, ….</span>|כיווון=שמאל}} ואם יש שורש שערכו המוחלט גדול מ-1, <math>x</math> מתבדר לאינסוף או מתנודד בין ערכים חיוביים ושליליים גדלים.
+
+משפט של יסאי שור (מבחן שור–כהן) קובע שכל השורשים קטנים מ-1 בערכם המוחלט (המקרה היציב) אם ורק אם סדרה מסוימת של דטרמיננטות חיוביות כולן.{{הערה|<span dir="ltr">W. J. Baumol, Economic Dynamics, 3rd ed. (1970), p. 247.</span>|כיווון=שמאל}} עבור <math>p(z)=a_nz^n+\cdots+a_0</math> ממשי, אלה הדטרמיננטות <math>D_k=\det\begin{pmatrix}B_k^T&A_k^T\\A_k&B_k\end{pmatrix}</math>, <math>k=1,\ldots,n</math>, כאשר <math>A_k</math> מטריצת טפליץ משולשית תחתונה בגודל <math>k</math> עם <math>a_0,a_1,\ldots</math> ו-<math>B_k</math> מטריצת טפליץ משולשית עליונה עם <math>a_n,a_{n-1},\ldots</math>; הקוד משווה את המבחן לחישוב השורשים.
+
+אם משוואה אי-הומוגנית הועברה לצורה הומוגנית, תכונות היציבות והמחזוריות שלה זהות לאלה של הצורה ההומוגנית, וההתכנסות במקרה היציב היא אל <math>y^*</math> ולא אל 0.
+
+== קוד ==
+<div dir="ltr"><pre>
+import cmath, math, random
+import numpy as np
+import sympy as sp
+random.seed(1)
+
+def run(a, b, init, T):
+    """y_t = a_1 y_(t-1) + ... + a_n y_(t-n) + b, from y_0..y_(n-1)"""
+    y = list(init)
+    while len(y) < T: y.append(sum(ai * y[-1 - i] for i, ai in enumerate(a)) + b)
+    return y
+
+# 1. steady state and conversion to homogeneous form
+a, b = [0.5, -0.2, 0.1], 3.0
+ys = b / (1 - sum(a)); y = run(a, b, [1.0, -2.0, 4.0], 60)
+x = run(a, 0, [v - ys for v in y[:3]], 60)
+print("steady state y* = %.6f; y_t - y* satisfies the homogeneous recurrence: %s; y_59 = %.6f" % (ys, max(abs(u - ys - v) for u, v in zip(y, x)) < 1e-9, y[59]))
+a2 = [1 + a[0]] + [a[i] - a[i - 1] for i in range(1, 3)] + [-a[2]]          # order n+1, no constant term
+print("subtracting consecutive equations gives the order-%d homogeneous recurrence with coefficients %s: %s" % (len(a2), a2, max(abs(u - v) for u, v in zip(y, run(a2, 0, y[:4], 60))) < 1e-9))
+
+# 2. distinct roots / repeated roots
+a = [2, 5, -6]                                                               # roots 1, -2, 3
+y = run(a, 0, [1, 0, 4], 20)
+r = np.roots([1] + [-c for c in a]); V = np.vander(r, 3, increasing=True).T
+c = np.linalg.solve(V, y[:3])
+print("roots", sorted(np.round(r.real, 6)), "; closed form reproduces 20 terms:", np.allclose([sum(ci * ri ** t for ci, ri in zip(c, r)) for t in range(20)], y))
+a = [6, -12, 8]                                                              # (x - 2)^3
+y = run(a, 0, [1, 1, 5], 20)
+k = np.linalg.solve([[t ** j * 2 ** t for j in range(3)] for t in range(3)], y[:3])
+print("triple root 2: y_t = (k1 + k2 t + k3 t^2) 2^t with k =", np.round(k, 6), ":", np.allclose([(k[0] + k[1] * t + k[2] * t * t) * 2 ** t for t in range(20)], y))
+
+# 3. order 2 with complex roots: a_n = (-B)^(n/2) (E cos(theta n) + F sin(theta n))
+bad = 0
+for trial in range(1000):
+    A, B = random.uniform(-3, 3), -random.uniform(0.1, 3)
+    if A * A + 4 * B >= 0: continue
+    a1, a2_ = random.uniform(-5, 5), random.uniform(-5, 5)
+    seq = {1: a1, 2: a2_}
+    for n in range(3, 30): seq[n] = A * seq[n - 1] + B * seq[n - 2]
+    E = (-A * a1 + a2_) / B
+    F_en = (-1j * (A * A * a1 - A * a2_ + 2 * a1 * B) / (B * cmath.sqrt(A * A + 4 * B))).real   # as printed (principal square root)
+    F_ok = (A * A * a1 - A * a2_ + 2 * a1 * B) / (B * math.sqrt(-A * A - 4 * B))
+    th = math.acos(A / (2 * math.sqrt(-B)))
+    f = lambda n, F: (-B) ** (n / 2) * (E * math.cos(th * n) + F * math.sin(th * n))
+    assert all(abs(f(n, F_ok) - seq[n]) < 1e-6 * (1 + abs(seq[n])) for n in range(1, 30))
+    bad += any(abs(f(n, F_en) - seq[n]) > 1e-6 * (1 + abs(seq[n])) for n in (1, 2)) and abs(F_ok) > 1e-9
+print("complex roots: F = (A^2 a1 - A a2 + 2 a1 B) / (B sqrt(-A^2 - 4B)) is correct in all tests;",
+      "with F = -i (...)/(B sqrt(A^2 + 4B)) and the principal root the sign of F is wrong in %d cases" % bad)
+A, B, a1, a2_ = 1, -1, 1, 0          # a_n = a_(n-1) - a_(n-2): 1, 0, -1, -1, 0, 1, ...
+print("  example A = 1, B = -1, a1 = 1, a2 = 0: E =", (-A * a1 + a2_) / B, ", F =", (A * A * a1 - A * a2_ + 2 * a1 * B) / (B * math.sqrt(3)),
+      "; terms", [round(math.cos(math.pi / 3 * n) + (1 / math.sqrt(3)) * math.sin(math.pi / 3 * n), 6) for n in range(1, 7)])
+
+# 4. stability of order 2: both roots inside the unit circle <=> |A| < 1 - B < 2 <=> |B| < 1 and |A| < 1 - B
+mism = 0
+for trial in range(200000):
+    A, B = random.uniform(-3, 3), random.uniform(-2, 2)
+    inside = max(abs(z) for z in np.roots([1, -A, -B])) < 1
+    c1 = abs(A) < 1 - B < 2; c2 = abs(B) < 1 and abs(A) < 1 - B
+    mism += (inside != c1) + (c1 != c2)
+print("order-2 stability conditions agree on 200000 random (A, B):", mism == 0)
+
+# 5. unit-modulus roots: a repeated root of modulus 1 makes the sequence unbounded
+print("x_t = 2x_(t-1) - x_(t-2) (root 1 twice):", run([2, -1], 0, [0, 1], 8),
+      "; x_t = -2x_(t-1) - x_(t-2) (root -1 twice):", run([-2, -1], 0, [0, 1], 8))
+print("x_t = x_(t-2)... root i twice, x_t = -2x_(t-2) - x_(t-4):", run([0, -2, 0, -1], 0, [0, 1, 0, 0], 14))
+
+# 6. generating function Y(x) = (b/(1-x) + p(x)) / (1 - a_1 x - ... - a_n x^n)
+X = sp.symbols('x')
+a, b, init = [1, 1], 1, [0, 1]                                               # y_t = y_(t-1) + y_(t-2) + 1
+y = run(a, b, init, 15)
+g = 1 - sum(ai * X ** (i + 1) for i, ai in enumerate(a))
+p = sp.expand(sum(y[t] * X ** t for t in range(2)) * g - sp.series(b / (1 - X), X, 0, 2).removeO()).as_poly(X).trunc(10 ** 9).as_expr()
+p = sp.expand(sp.series((sum(y[t] * X ** t for t in range(2)) * g), X, 0, 2).removeO() - (b * (1 + X)))
+Y = (b / (1 - X) + p) / g
+print("p(x) =", p, "; series of Y:", sp.Poly(sp.series(Y, X, 0, 15).removeO(), X).all_coeffs()[::-1] == y, "; y =", y[:12])
+print("  partial fractions:", sp.apart(sp.factor(Y), X, full=False))
+
+# 7. Taylor coefficients of solutions of linear ODEs: f[n] = y^(n)(0)
+x = sp.symbols('x'); n = sp.symbols('n')
+f = [sp.Integer(v) for v in (1, -1, 2)]                                     # y(0), y'(0), y''(0)
+# (x^2 + 3x - 4) y''' - (3x + 1) y'' + 2y = 0: differentiate n times at 0 (Leibniz)
+# n(n-1) f[n+1] + 3n f[n+2] - 4 f[n+3] - 3n f[n+1] - f[n+2] + 2 f[n] = 0
+for m in range(25):
+    f.append((m * (m - 1) * f[m + 1] + 3 * m * f[m + 2] - 3 * m * f[m + 1] - f[m + 2] + 2 * f[m]) / 4)
+yser = sum(f[k] * x ** k / sp.factorial(k) for k in range(len(f)))
+res = sp.expand((x ** 2 + 3 * x - 4) * sp.diff(yser, x, 3) - (3 * x + 1) * sp.diff(yser, x, 2) + 2 * yser)
+print("ODE residual of the series built from the recurrence, lowest coefficients:", [res.coeff(x, k) for k in range(8)])
+g2 = [sp.Integer(v) for v in (1, -1, 2)]
+for m in range(25):
+    g2.append((2 * m * g2[m + 2] + m * (m - 4) * g2[m + 1] + 2 * g2[m]) / 4)            # -4f[n+3] + 2n f[n+2] + n(n-4) f[n+1] + 2f[n] = 0
+yser2 = sum(g2[k] * x ** k / sp.factorial(k) for k in range(len(g2)))
+res2 = sp.expand((x ** 2 + 3 * x - 4) * sp.diff(yser2, x, 3) - (3 * x + 1) * sp.diff(yser2, x, 2) + 2 * yser2)
+print("with the printed simplification 2n f[n+2] instead of (3n - 1) f[n+2]:", [res2.coeff(x, k) for k in range(8)])
+# a y'' + b y' + c y = 0: e^(lambda x) is a solution iff a lambda^2 + b lambda + c = 0, and f[n] = lambda^n
+for (aa, bb, cc) in ((1, -5, 6), (2, 1, -1)):
+    lam = sp.solve(aa * x ** 2 + bb * x + cc, x)
+    print("a, b, c = %d, %d, %d: e^(lambda x) solves it for lambda in %s; f[n] = lambda^n satisfies a f[n+2] + b f[n+1] + c f[n] = 0: %s; e^(a x) a solution: %s"
+          % (aa, bb, cc, lam, all(sp.simplify(aa * l ** (k + 2) + bb * l ** (k + 1) + cc * l ** k) == 0 for l in lam for k in range(5)),
+             sp.simplify(aa * aa ** 2 + bb * aa + cc) == 0))
+
+# 8. Schur-Cohn: all roots in the open unit disc <=> the determinants D_1, ..., D_n are all positive, where
+# D_k = det [ [B_k^T, A_k^T], [A_k, B_k] ], A_k lower triangular Toeplitz in a_0..a_(k-1), B_k upper triangular Toeplitz in a_n, a_(n-1), ...
+def schur_cohn_dets(coeffs):                     # coefficients a_n, ..., a_0 (highest first), real
+    c = coeffs[::-1]; nn = len(c) - 1            # c[j] = a_j
+    D = []
+    for k in range(1, nn + 1):
+        A1 = sp.Matrix(k, k, lambda i, j: c[i - j] if i >= j else 0)
+        B1 = sp.Matrix(k, k, lambda i, j: c[nn - (j - i)] if j >= i else 0)
+        D.append(sp.Matrix(sp.BlockMatrix([[B1.T, A1.T], [A1, B1]])).det())
+    return D
+mism = stable = 0
+for trial in range(400):
+    deg = random.choice((2, 3, 4))
+    roots = [random.uniform(-1.3, 1.3) for _ in range(deg)]
+    co = [sp.Rational(round(v * 1000), 1000) for v in np.poly(roots)]
+    mods = [abs(z) for z in np.roots([float(v) for v in co])]
+    if min(abs(m - 1) for m in mods) < 1e-6: continue          # a root on the unit circle: skip
+    inside = max(mods) < 1
+    stable += inside; mism += inside != all(d > 0 for d in schur_cohn_dets(co))
+print("Schur-Cohn determinants: criterion agrees with the roots for 400 random real polynomials of degree 2-4 with no root on the circle (%d of them stable):" % stable, mism == 0)
+print("  example z^2 - z/2 + 1/4 (roots of modulus 1/2):", schur_cohn_dets([1, sp.Rational(-1, 2), sp.Rational(1, 4)]),
+      "; z^2 - 3z + 2 (roots 1, 2):", schur_cohn_dets([1, -3, 2]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+steady state y* = 5.000000; y_t - y* satisfies the homogeneous recurrence: True; y_59 = 5.000000
+subtracting consecutive equations gives the order-4 homogeneous recurrence with coefficients [1.5, -0.7, 0.30000000000000004, -0.1]: True
+roots [np.float64(-2.0), np.float64(1.0), np.float64(3.0)] ; closed form reproduces 20 terms: True
+triple root 2: y_t = (k1 + k2 t + k3 t^2) 2^t with k = [ 1.    -1.125  0.625] : True
+complex roots: F = (A^2 a1 - A a2 + 2 a1 B) / (B sqrt(-A^2 - 4B)) is correct in all tests; with F = -i (...)/(B sqrt(A^2 + 4B)) and the principal root the sign of F is wrong in 772 cases
+  example A = 1, B = -1, a1 = 1, a2 = 0: E = 1.0 , F = 0.5773502691896258 ; terms [1.0, 0.0, -1.0, -1.0, -0.0, 1.0]
+order-2 stability conditions agree on 200000 random (A, B): True
+x_t = 2x_(t-1) - x_(t-2) (root 1 twice): [0, 1, 2, 3, 4, 5, 6, 7] ; x_t = -2x_(t-1) - x_(t-2) (root -1 twice): [0, 1, -2, 3, -4, 5, -6, 7]
+x_t = x_(t-2)... root i twice, x_t = -2x_(t-2) - x_(t-4): [0, 1, 0, 0, 0, -1, 0, 2, 0, -3, 0, 4, 0, -5]
+p(x) = -1 ; series of Y: True ; y = [0, 1, 2, 4, 7, 12, 20, 33, 54, 88, 143, 232]
+  partial fractions: -(x + 1)/(x**2 + x - 1) + 1/(x - 1)
+ODE residual of the series built from the recurrence, lowest coefficients: [0, 0, 0, 0, 0, 0, 0, 0]
+with the printed simplification 2n f[n+2] instead of (3n - 1) f[n+2]: [-2, 0, -7/8, -5/12, -5/128, -1/20, -305/9216, -1213/53760]
+a, b, c = 1, -5, 6: e^(lambda x) solves it for lambda in [2, 3]; f[n] = lambda^n satisfies a f[n+2] + b f[n+1] + c f[n] = 0: True; e^(a x) a solution: False
+a, b, c = 2, 1, -1: e^(lambda x) solves it for lambda in [-1, 1/2]; f[n] = lambda^n satisfies a f[n+2] + b f[n+1] + c f[n] = 0: True; e^(a x) a solution: False
+Schur-Cohn determinants: criterion agrees with the roots for 400 random real polynomials of degree 2-4 with no root on the circle (201 of them stable): True
+  example z^2 - z/2 + 1/4 (roots of modulus 1/2): [15/16, 189/256] ; z^2 - 3z + 2 (roots 1, 2): [-3, 0]
+</pre></div>
+
+== ראו גם ==
+* [[סדרה נסיגתית במקדמים קבועים]]
+* [[סדרת פיבונאצ'י]]
+* [[משוואה דיפרנציאלית ליניארית]]
+* [[נוסחת נסיגה]]
+* [[משפט סקולם–מאהלר–לך]]
+* [[בעיית סקולם]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
