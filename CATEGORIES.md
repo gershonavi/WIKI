@@ -548,7 +548,7 @@
 * [מספר בזבזני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%96%D7%91%D7%96%D7%A0%D7%99.md) – Extravagant number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר בינומי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99.md) – Binomial number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר בלום](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%9C%D7%95%D7%9D.md) – Blum integer · בקורס: [שיעור 7](course/07-%D7%A9%D7%90%D7%A8%D7%99%D7%95%D7%AA-%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA.md)
-* [מספר בעל 12 צלעות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A2%D7%9C%2012%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA.md)
+* [מספר בעל 12 צלעות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A2%D7%9C%2012%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA.md) – Dodecagonal number
 * [מספר בריונו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A8%D7%99%D7%95%D7%A0%D7%95.md) – Brjuno number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר ג'וגה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%92%27%D7%95%D7%92%D7%94.md) – Giuga number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר גרנוויל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%92%D7%A8%D7%A0%D7%95%D7%95%D7%99%D7%9C.md) – Granville number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
