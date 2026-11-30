@@ -1,0 +1,86 @@
+ב[[קומבינטוריקה]], '''השערת טואידה''' (באנגלית: '''Toida's conjecture'''), שהציע שוניצ'י טואידה ב-1977,{{הערה|name=t|1=<span dir="ltr">S. Toida, A note on Ádám's conjecture, J. Combin. Theory Ser. B (1977), 239–246.</span>|כיווון=שמאל}} היא עידון של השערת אדאם משנת 1967, שהופרכה.
+
+== ניסוח ==
+שתי ההשערות עוסקות בגרפים צירקולנטיים (גרפי קיילי של [[חבורה ציקלית|החבורה הציקלית]]). גרפים אלה מוגדרים על ידי מספר שלם חיובי <math>n</math> וקבוצה <math>S</math> של שאריות מודולו <math>n</math> (עם <math>S=-S</math>). את קודקודי הגרף אפשר לזהות עם המספרים 0 עד <math>n-1</math>, ושני קודקודים <math>i,j</math> מחוברים בצלע כאשר ההפרש שלהם [[חשבון מודולרי|מודולו]] <math>n</math> שייך ל-<math>S</math>. לכל <math>a</math> הזר ל-<math>n</math>, הכפל ב-<math>a</math> הוא אוטומורפיזם של החבורה הציקלית, והוא מעביר את הגרף של <math>S</math> באופן [[איזומורפיזם של גרפים|איזומורפי]] לגרף של <math>aS=\{as:s\in S\}</math>. אדאם שיער (בטעות) שאלה האיזומורפיזמים היחידים בין גרפים צירקולנטיים: ששני גרפים צירקולנטיים על <math>n</math> קודקודים, עם קבוצות <math>S</math> ו-<math>T</math>, איזומורפיים רק כאשר <math>T=aS</math> עבור <math>a</math> זר ל-<math>n</math>.
+
+אבל דוגמאות הנגד הידועות להשערת אדאם כוללות קבוצות <math>S</math> שבהן לחלק מהאיברים יש מחלקים משותפים לא טריוויאליים עם <math>n</math>. למשל, עבור <math>n=16</math> הגרפים עם <math>S=\{\pm1,\pm2,\pm7\}</math> ו-<math>T=\{\pm1,\pm6,\pm7\}</math> איזומורפיים, אף ש-<math>T</math> אינה מהצורה <math>aS</math>; לפי הקוד זו דוגמת הנגד הלא-מכוונת הקטנה ביותר. השערת טואידה אומרת שכאשר כל איבר של <math>S</math> [[מספרים זרים|זר]] ל-<math>n</math>, השערת אדאם נכונה עבור <math>S</math>: כל גרף צירקולנטי האיזומורפי לגרף של <math>S</math> הוא הגרף של <math>aS</math> עבור <math>a</math> כלשהו.{{הערה|name=aut|1=<span dir="ltr">The English article phrases both conjectures in terms of the symmetries (automorphisms) of a single circulant graph: that its only symmetries come from the cyclic group. Read that way the statement is false even under Toida's hypothesis: for n = 5 and S = {1, 2, 3, 4}, all coprime to 5, the graph is the complete graph K<sub>5</sub>, with 120 automorphisms, of which only 20 have the form x ↦ ax + b. The conjectures are about isomorphisms between two circulant graphs, as stated here.</span>|כיווון=שמאל}}
+
+== הוכחות ==
+ההשערה הוכחה במקרה הפרטי שבו <math>n</math> הוא חזקת ראשוני על ידי קלין ופשל ב-1978, ועל ידי גולפנד, ניימרק ופשל ב-1984. לאחר מכן היא הוכחה במלואה על ידי מוזיצ'וק, קלין ופשל ב-2001, בעזרת אלגברות שור, ובמקביל על ידי דובסון ומוריס ב-2002, בעזרת [[משפט המיון לחבורות פשוטות סופיות|מיון החבורות הפשוטות הסופיות]].{{הערה|name=p|1=<span dir="ltr">M. Klin, R. Pöschel, The König problem, the isomorphism problem for cyclic graphs and the method of Schur rings, in: Algebraic Methods in Graph Theory, Szeged (1978), 405–434; M. Klin, M. Muzychuk, R. Pöschel, The isomorphism problem for circulant graphs via Schur ring theory, in: Codes and Association Schemes, Amer. Math. Soc. (2001); E. Dobson, J. Morris, Toida's conjecture is true, Electron. J. Combin. 9 (2002), R35.</span>|כיווון=שמאל}}
+
+הקוד בודק את ההשערה לכל <math>n<41</math>, ומראה שבלי ההנחה על <math>S</math> אין דוגמאות נגד להשערת אדאם עבור <math>n<16</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import cmath
+import networkx as nx
+from networkx.algorithms.isomorphism import GraphMatcher
+from math import gcd
+from itertools import combinations
+
+def circulant(n, S):
+    G = nx.Graph(); G.add_nodes_from(range(n))
+    G.add_edges_from((i, (i + s) % n) for i in range(n) for s in S)
+    return G
+
+def symmetric_sets(n, allowed):
+    """all connection sets S with S = -S, built from the allowed residues"""
+    reps = sorted({min(s, n - s) for s in allowed})
+    for r in range(1, len(reps) + 1):
+        for c in combinations(reps, r):
+            yield frozenset(x for s in c for x in (s % n, (-s) % n))
+
+def multiplier_equivalent(n, S, T):
+    return any(frozenset(a * s % n for s in S) == T for a in range(1, n) if gcd(a, n) == 1)
+
+def check(n, allowed):
+    """pairs of isomorphic circulant graphs (connection sets from 'allowed') not related by a multiplier"""
+    units = [a for a in range(1, n) if gcd(a, n) == 1]
+    orbits = {min(tuple(sorted(a * s % n for s in S)) for a in units) for S in symmetric_sets(n, allowed)}
+    buckets = {}
+    for S in orbits:                       # one connection set per multiplier class, grouped by a graph invariant
+        G = circulant(n, S)
+        spec = tuple(sorted(round(sum(cmath.exp(2j * cmath.pi * j * x / n) for x in S).real, 6) for j in range(n)))
+        buckets.setdefault(spec, []).append((S, G))        # isomorphic graphs have the same spectrum
+    bad = []
+    for group in buckets.values():
+        for (S, G), (T, H) in combinations(group, 2):
+            if nx.is_isomorphic(G, H): bad.append((list(S), list(T)))
+    return bad
+
+# Adam's conjecture (all connection sets) fails: a counterexample with n = 16
+S, T = {1, 2, 7, 9, 14, 15}, {1, 6, 7, 9, 10, 15}
+print("n = 16, S = %s, T = %s: isomorphic %s, related by a multiplier %s" % (sorted(S), sorted(T),
+      nx.is_isomorphic(circulant(16, S), circulant(16, T)), multiplier_equivalent(16, frozenset(S), frozenset(T))))
+print("no counterexample with arbitrary connection sets for n < 16:", all(check(n, range(1, n)) == [] for n in range(3, 16)))
+# Toida's conjecture: connection sets of units only
+for n in range(3, 41):
+    units = [s for s in range(1, n) if gcd(s, n) == 1]
+    assert check(n, units) == [], n
+print("Toida: for every n < 41, isomorphic circulants with S, T made of units are related by a multiplier: True")
+
+# what the conjecture is NOT: the automorphism group can be much larger than the affine maps x -> a x + b
+for n, S in ((5, {1, 2, 3, 4}), (7, {1, 6}), (8, {1, 3, 5, 7})):
+    G = circulant(n, S)
+    aut = sum(1 for _ in GraphMatcher(G, G).isomorphisms_iter())
+    affine = sum(1 for a in range(1, n) if gcd(a, n) == 1 and frozenset(a * s % n for s in S) == frozenset(S)) * n
+    print("n = %d, S = %s: |Aut| = %d, affine automorphisms x -> a x + b: %d" % (n, sorted(S), aut, affine))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n = 16, S = [1, 2, 7, 9, 14, 15], T = [1, 6, 7, 9, 10, 15]: isomorphic True, related by a multiplier False
+no counterexample with arbitrary connection sets for n < 16: True
+Toida: for every n < 41, isomorphic circulants with S, T made of units are related by a multiplier: True
+n = 5, S = [1, 2, 3, 4]: |Aut| = 120, affine automorphisms x -> a x + b: 20
+n = 7, S = [1, 6]: |Aut| = 14, affine automorphisms x -> a x + b: 14
+n = 8, S = [1, 3, 5, 7]: |Aut| = 1152, affine automorphisms x -> a x + b: 32
+</pre></div>
+
+== ראו גם ==
+* [[גרף פיילי]]
+* [[איזומורפיזם של גרפים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
