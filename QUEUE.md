@@ -1099,7 +1099,7 @@ Additive number theory:
 - [x] Dodecahedral number
 - [x] Heptagonal number
 - [x] Hexagonal number
-- [ ] Icosahedral number
+- [x] Icosahedral number
 - [x] Nonagonal number
 - [x] Octagonal number
 - [ ] Octahedral number
