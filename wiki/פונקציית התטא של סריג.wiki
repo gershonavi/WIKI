@@ -3,7 +3,7 @@
 == הגדרה ==
 לכל סריג <math>\Lambda \subset \mathbb R^n</math> (מוגדר חיובית) אפשר להתאים [[פונקציית תטא]]:
 :<math>\Theta_\Lambda(\tau) = \sum_{x\in\Lambda}e^{i\pi\tau\|x\|^2}, \qquad \mathrm{Im}\,\tau \gt 0.</math>
-פונקציית התטא של סריג היא [[פונקציה הולומורפית]] על [[חצי המישור העליון]]. יתר על כן, פונקציית התטא של [[סריג אונימודולרי|סריג אונימודולרי]] זוגי מדרגה <math>n</math> היא [[תבנית מודולרית]] ממשקל <math>n/2</math> עבור <math>\mathrm{SL}_2(\mathbb Z)</math>. (בסריג זוגי <math>\|x\|^2</math> זוגי לכל <math>x</math>, ולכן <math>\Theta_\Lambda(\tau + 1) = \Theta_\Lambda(\tau)</math>; את ההתנהגות תחת <math>\tau \mapsto -1/\tau</math> נותנת נוסחת הסכימה של פואסון, שמחליפה את <math>\Lambda</math> בסריג הדואלי שלו – ששווה ל-<math>\Lambda</math> כשהסריג אונימודולרי.)
+פונקציית התטא של סריג היא [[פונקציה הולומורפית]] על [[חצי המישור העליון]]. יתר על כן, פונקציית התטא של [[סריג אונימודולרי|סריג אונימודולרי]] זוגי מדרגה <math>n</math> היא [[תבנית מודולרית]] ממשקל <math>n/2</math> עבור <math>\mathrm{SL}_2(\mathbb Z)</math>. (בסריג זוגי <math>\|x\|^2</math> זוגי לכל <math>x</math>, ולכן <math>\Theta_\Lambda(\tau + 1) = \Theta_\Lambda(\tau)</math>; את ההתנהגות תחת <math>\tau \mapsto -1/\tau</math> נותנת [[נוסחת הסכימה של פואסון]], שמחליפה את <math>\Lambda</math> בסריג הדואלי שלו – ששווה ל-<math>\Lambda</math> כשהסריג אונימודולרי.)
 
 את פונקציית התטא של סריג שלם כותבים לעתים קרובות כטור חזקות ב-<math>q = e^{2\pi i\tau}</math>:
 :<math>\Theta_\Lambda = \sum_{m \ge 0} N_\Lambda(2m)\, q^{m},</math>

@@ -824,7 +824,7 @@ Additive number theory:
 - [x] Kemnitz's conjecture
 - [ ] Meyer set
 - [x] No-three-in-line problem
-- [ ] Poisson summation formula
+- [x] Poisson summation formula
 - [x] Congruence of squares
 - [x] Fermat primality test
 - [x] Kochanski multiplication

@@ -2,7 +2,7 @@
 :<math>\frac{1}{\sqrt{p}}\sum_{n=0}^{p-1}\exp\left(\frac{2\pi in^2q}{p}\right)=
 \frac{e^{\frac14\pi i}}{\sqrt{2q}}\sum_{n=0}^{2q-1}\exp\left(-\frac{\pi in^2p}{2q}\right).</math>
 
-הדרך המקובלת להוכיח אותו{{הערה|1=H. Dym, H. P. McKean, Fourier Series and Integrals, Academic Press, 1972|כיווון=שמאל}} היא להציב <math>\tau = \frac{2iq}{p} + \varepsilon</math>, עם <math>\varepsilon > 0</math>, בזהות הבאה של [[קרל גוסטב יעקב יעקובי|יעקובי]] (שהיא בעיקרה מקרה פרטי של נוסחת הסכימה של פואסון באנליזה הרמונית קלאסית):
+הדרך המקובלת להוכיח אותו{{הערה|1=H. Dym, H. P. McKean, Fourier Series and Integrals, Academic Press, 1972|כיווון=שמאל}} היא להציב <math>\tau = \frac{2iq}{p} + \varepsilon</math>, עם <math>\varepsilon > 0</math>, בזהות הבאה של [[קרל גוסטב יעקב יעקובי|יעקובי]] (שהיא בעיקרה מקרה פרטי של [[נוסחת הסכימה של פואסון]] באנליזה הרמונית קלאסית):
 :<math>\sum_{n=-\infty}^{+\infty}e^{-\pi n^2\tau}=\frac{1}{\sqrt{\tau}}\sum_{n=-\infty}^{+\infty}e^{-\pi \frac{n^2}{\tau}},</math>
 ואז לשאוף עם <math>\varepsilon \to 0</math>. (כאשר <math>\varepsilon</math> קטן, הסכום באגף שמאל מתפרק לפי מחלקות שאריות מודולו <math>p</math>, וכל מחלקה תורמת בקירוב <math>\frac{1}{p\sqrt{\varepsilon}}</math> כפול גורם פאזה; כך מתקבל [[סכום גאוס]] מודולו <math>p</math>. באגף ימין, אחרי פיתוח <math>1/\tau</math>, מתקבל באופן דומה סכום מודולו <math>2q</math>. השוואת המקדמים של <math>\varepsilon^{-1/2}</math> נותנת את הזהות, עד כדי הצמדה מרוכבת של שני האגפים.)
 
