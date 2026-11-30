@@ -811,7 +811,7 @@ Additive number theory:
 - [x] Minimal K-type
 - [x] Picard modular surface
 - [x] Serre group
-- [ ] Taniyama group
+- [x] Taniyama group
 - [ ] Theta correspondence
 - [ ] Whittaker model
 - [x] Barnes–Wall lattice
