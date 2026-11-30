@@ -1141,7 +1141,7 @@ Additive number theory:
 - [x] Strong prime
 - [x] Williams number
 - [ ] Algebraic-group factorization algorithm
-- [ ] Euler's factorization method
+- [x] Euler's factorization method
 - [ ] Factor base
 - [x] Fermat's factorization method
 - [ ] Lattice sieving
