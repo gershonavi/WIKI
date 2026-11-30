@@ -676,7 +676,7 @@ Additive number theory:
 - [x] Arithmetic variety
 - [x] P-adic cohomology
 - [x] Prismatic cohomology
-- [ ] Rigid cohomology
+- [x] Rigid cohomology
 - [x] Section conjecture
 - [x] Uniform boundedness conjecture for rational points
 - [x] Higher residuosity problem

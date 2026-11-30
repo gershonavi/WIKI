@@ -1,0 +1,50 @@
+ב[[מתמטיקה]], ובמיוחד בגאומטריה אלגברית, '''קוהומולוגיה קשיחה''' (באנגלית: '''rigid cohomology''') היא תורת [[קוהומולוגיה p-אדית]] שהציג פייר ברתלו ב-1986.{{הערה|<span dir="ltr">P. Berthelot, Géométrie rigide et cohomologie des variétés algébriques de caractéristique p, Mémoires de la Société Mathématique de France (N.S.) 23 (1986), 7–32.</span>|כיווון=שמאל}} היא מרחיבה את הקוהומולוגיה הקריסטלית לסכמות שאינן בהכרח נאותות או חלקות, ואת קוהומולוגיית מונסקי–וושניצר ליריעות שאינן אפיניות.
+
+עבור סכמה <math>X</math> מטיפוס סופי מעל שדה מושלם <math>k</math>, יש חבורות קוהומולוגיה קשיחה <math>H^i_{\mathrm{rig}}(X/K)</math>, שהן מרחבים וקטוריים ממימד סופי מעל השדה <math>K</math> של השברים של חוג וקטורי ויט של <math>k</math>. באופן כללי יותר אפשר להגדיר קוהומולוגיה קשיחה עם תומך קומפקטי, עם תומך בתת-סכמה סגורה, או עם מקדמים באיזוקריסטל על-מתכנס (overconvergent). אם <math>X</math> חלקה ונאותה מעל <math>k</math>, חבורות הקוהומולוגיה הקשיחה זהות לחבורות הקוהומולוגיה הקריסטלית. השם "קוהומולוגיה קשיחה" נובע מהקשר שלה למרחבים אנליטיים קשיחים: היא מוגדרת דרך קוהומולוגיית דה ראם של "שכונות צינוריות" במרחב אנליטי קשיח מעל <math>K</math>. ב-2006 השתמש קירן קדלאיה בקוהומולוגיה קשיחה כדי לתת הוכחה חדשה להשערות וייל.{{הערה|<span dir="ltr">K. S. Kedlaya, Fourier transforms and p-adic "Weil II", Compositio Mathematica 142 (2006), no. 6, 1426–1450.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">B. Le Stum, Rigid Cohomology, Cambridge Tracts in Mathematics 172, Cambridge University Press (2007); K. S. Kedlaya, p-adic cohomology, in: Algebraic Geometry — Seattle 2005, Proceedings of Symposia in Pure Mathematics 80, Part 2, American Mathematical Society (2009), 667–684; N. Tsuzuki, Rigid cohomology, Sugaku 61 (2009), no. 1, 64–82.</span>|כיווון=שמאל}}
+
+== חישוב: אלגוריתם קדלאיה ==
+יתרון מעשי של הגישה הוא שהיא מאפשרת לחשב: אלגוריתם קדלאיה מחשב את הפולינום האופייני של פרובניוס על <math>H^1_{\mathrm{rig}}</math> (קוהומולוגיית מונסקי–וושניצר) של עקום היפראליפטי <math>y^2=f(x)</math>, בעזרת הרמה של פרובניוס לחוג על-מתכנס וצמצום של דיפרנציאלים, בזמן פולינומי ב-<math>\log p</math> ובגנוס. הקוד משתמש בפונקציה <code>hyperellcharpoly</code> של PARI (המבוססת על שיטה זו עבור <math>p</math> גדול) עבור עקומים מגנוס 2 ו-3 מעל <math>\mathbb F_{101}</math>, <math>\mathbb F_{1009}</math> ו-<math>\mathbb F_{10007}</math>, ומוודא ש-<math>\#C(\mathbb F_p)=p+1-\operatorname{tr}(F\mid H^1)</math> (בספירה ישירה) ושכל הערכים העצמיים בערך מוחלט <math>\sqrt p</math> (השערת רימן של וייל).
+
+== קוד ==
+<div dir="ltr"><pre>
+# Rigid (Monsky-Washnitzer) cohomology at work: Kedlaya's algorithm computes the characteristic polynomial of Frobenius
+# on H^1_rig of a hyperelliptic curve by p-adic analysis on the affine curve y^2 = f(x).  PARI's hyperellcharpoly uses
+# it for large p; we compare with the point count over F_p and check the Weil bound |alpha| = sqrt(p).
+import cypari2
+pari = cypari2.Pari()
+pari.allocatemem(4 * 10 ** 8, silent=True)
+x = pari('x')
+for p, f in ((101, x ** 5 + 3 * x ** 3 - x + 7), (1009, x ** 5 - 2 * x ** 2 + x + 5), (10007, x ** 7 + x + 1)):
+    P = pari.hyperellcharpoly(pari.Mod(1, p) * f)            # characteristic polynomial of Frobenius on H^1, degree 2g
+    g = int(pari.poldegree(P)) // 2
+    # #C(F_p) = p + 1 - sum alpha_i (one point at infinity, deg f odd)
+    roots = pari.polroots(P)
+    c1 = 1                                                  # the point at infinity
+    for t in range(p):
+        v = int(pari.lift(pari.subst(f, 'x', pari.Mod(t, p))))
+        c1 += 1 if v == 0 else (2 if pari.kronecker(v, p) == 1 else 0)
+    s1 = sum(roots)
+    ok1 = c1 == p + 1 - int(pari.round(pari.real(s1)))
+    weil = max(abs(float(pari.abs(r)) - p ** 0.5) for r in roots) < 1e-6
+    print("p = %5d, genus %d: charpoly of Frobenius on H^1_rig = %s" % (p, g, P))
+    print("            #C(F_p) = %d = p + 1 - tr(F): %s;  all |alpha| = sqrt(p): %s" % (c1, ok1, weil))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p =   101, genus 2: charpoly of Frobenius on H^1_rig = x^4 - 9*x^3 + 185*x^2 - 909*x + 10201
+            #C(F_p) = 93 = p + 1 - tr(F): True;  all |alpha| = sqrt(p): True
+p =  1009, genus 2: charpoly of Frobenius on H^1_rig = x^4 - 21*x^3 + 2064*x^2 - 21189*x + 1018081
+            #C(F_p) = 989 = p + 1 - tr(F): True;  all |alpha| = sqrt(p): True
+p = 10007, genus 3: charpoly of Frobenius on H^1_rig = x^6 + 4*x^5 + 21884*x^4 - 99088*x^3 + 218993188*x^2 + 400560196*x + 1002101470343
+            #C(F_p) = 10012 = p + 1 - tr(F): True;  all |alpha| = sqrt(p): True
+</pre></div>
+
+== ראו גם ==
+* [[קוהומולוגיה p-אדית]]
+* [[קוהומולוגיה פריזמטית]]
+* [[השערות וייל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]
