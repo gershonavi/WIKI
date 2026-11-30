@@ -1,0 +1,73 @@
+ב[[מתמטיקה]], '''דואליות טייט''' או '''דואליות פואטו–טייט''' (באנגלית: '''Tate duality''', '''Poitou–Tate duality''') היא משפט דואליות לחבורות [[קוהומולוגיית גלואה]] של מודולים מעל חבורת גלואה של שדה מספרים אלגבריים או של [[שדה מקומי]]. היא הוצגה על ידי ג'ון טייט ב-1962{{הערה|<span dir="ltr">J. Tate, Duality theorems in Galois cohomology over number fields, Proceedings of the International Congress of Mathematicians (Stockholm, 1962), 288–295.</span>|כיווון=שמאל}} ועל ידי ז'ורז' פואטו ב-1967.{{הערה|<span dir="ltr">G. Poitou, Cohomologie galoisienne des modules finis, Dunod, Paris (1967).</span>|כיווון=שמאל}}
+
+== דואליות טייט מקומית ==
+עבור שדה מקומי p-אדי <math>k</math>, דואליות טייט המקומית אומרת שיש זיווג מושלם בין החבורות הסופיות הנובעות מקוהומולוגיית גלואה:
+: <math>H^r(k,M)\times H^{2-r}(k,M')\to H^2(k,\mathbb G_m)=\mathbb Q/\mathbb Z,</math>
+כאשר <math>M</math> מודול גלואה סופי (סכמת חבורות סופית אטאלית), <math>M'=\operatorname{Hom}(M,\mathbb G_m)</math> הדואלי שלו, ו-<math>\mathbb G_m</math> החבורה הכפלית.{{הערה|בערך באנגלית <math>M</math> מתואר כ"סכמת חבורות סופית" כללית. לקוהומולוגיית גלואה צריך ש-<math>M</math> תהיה אטאלית, כלומר מודול גלואה סופי; זה תמיד המצב במאפיין 0. במאפיין <math>p</math>, סכמות חבורות סופיות מסדר המתחלק ב-<math>p</math> (כמו <math>\mu_p</math>) אינן אטאליות, ועבורן הדואליות מנוסחת בקוהומולוגיה שטוחה (מילן).}} עבור שדה מקומי ממאפיין <math>p>0</math> הטענה דומה, אלא שהזיווג מקבל ערכים ב-<math>H^2(k,\mu)=\bigcup_{p\nmid n}\tfrac1n\mathbb Z/\mathbb Z</math>.{{הערה|name=nsw1|1=<span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, Springer (2000), Theorem 7.2.6.</span>|כיווון=שמאל}} הטענה נכונה גם כאשר <math>k</math> שדה ארכימדי, אף שההגדרה של חבורות הקוהומולוגיה שונה במקצת במקרה זה (קוהומולוגיית טייט).
+
+== דואליות טייט גלובלית ==
+בהינתן מודול סופי <math>M</math> מעל שדה גלובלי <math>k</math>, דואליות טייט הגלובלית מקשרת את הקוהומולוגיה של <math>M</math> לזו של <math>M'</math> בעזרת הזיווגים המקומיים. זה נעשה דרך העתקות הלוקליזציה
+: <math>\alpha_{r,M}:H^r(k,M)\to{\prod_v}'H^r(k_v,M),</math>
+כאשר <math>v</math> עובר על כל המקומות של <math>k</math>, ו-<math>\prod'</math> מכפלה מוגבלת ביחס לחבורות הקוהומולוגיה הלא מסועפות. סכימת הזיווגים המקומיים נותנת זיווג מושלם קנוני <math>{\prod_v}'H^r(k_v,M)\times{\prod_v}'H^{2-r}(k_v,M')\to\mathbb Q/\mathbb Z</math>. חלק אחד של דואליות פואטו–טייט אומר שתחת זיווג זה, המאפס של התמונה של <math>H^r(k,M)</math> שווה לתמונה של <math>H^{2-r}(k,M')</math>, עבור <math>r=0,1,2</math>. להעתקה <math>\alpha_{r,M}</math> יש גרעין סופי לכל <math>r</math>, וטייט בונה גם זיווג מושלם קנוני <math>\ker(\alpha_{1,M})\times\ker(\alpha_{2,M'})\to\mathbb Q/\mathbb Z</math>, בין חבורות מסוג [[חבורת טייט–שפרביץ'|שפרביץ']]. הדואליות מוצגת לעתים קרובות כסדרה מדויקת בת תשעה איברים:
+: <math>0\to H^0(k,M)\to{\prod_v}'H^0(k_v,M)\to H^2(k,M')^*\to H^1(k,M)\to{\prod_v}'H^1(k_v,M)\to H^1(k,M')^*</math>
+: <math>\to H^2(k,M)\to{\prod_v}'H^2(k_v,M)\to H^0(k,M')^*\to0,</math>
+כאשר הכוכבית מסמנת את הדואלי של פונטריאגין. טייט ניסח את הטענות באופן כללי יותר, בהתאם לקבוצת מקומות <math>S</math> של <math>k</math>; הנוסח לעיל הוא המקרה שבו <math>S</math> מכילה את כל המקומות.{{הערה|<span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, Springer (2000), Theorem 8.4.4; K. Haberland, Galois Cohomology of Algebraic Number Fields, VEB Deutscher Verlag der Wissenschaften (1978).</span>|כיווון=שמאל}}
+
+== דואליות פואטו–טייט ==
+בין השאר, דואליות פואטו–טייט נותנת זיווג מושלם בין חבורות שפרביץ' מסוימות. בהינתן שדה גלובלי <math>k</math>, קבוצת ראשוניים <math>S</math>, וההרחבה המקסימלית <math>k_S</math> שאינה מסועפת מחוץ ל-<math>S</math>, חבורות שפרביץ' לוכדות, באופן כללי, את האיברים בקוהומולוגיה של <math>\operatorname{Gal}(k_S/k)</math> שמתאפסים בקוהומולוגיית גלואה של השדות המקומיים בראשוניים של <math>S</math>.{{הערה|<span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, Springer (2000), Theorem 8.6.8.</span>|כיווון=שמאל}} הכללה למקרה שבו חוג ה-<math>S</math>-שלמים <math>\mathcal O_S</math> מוחלף בסכמה רגולרית מטיפוס סופי מעל <math>\operatorname{Spec}\mathcal O_S</math> הוכחה על ידי גייסר ושמידט ב-2018.{{הערה|<span dir="ltr">T. H. Geisser, A. Schmidt, Poitou–Tate duality for arithmetic schemes, Compositio Mathematica 154 (2018), no. 9, 2020–2044.</span>|כיווון=שמאל}} הכללה נוספת היא של צ'סנביצ'יוס, שהקל את התנאי על קבוצת הלוקליזציה <math>S</math> בעזרת קוהומולוגיה שטוחה על עקומים חלקים ונאותים.
+
+== דוגמה: <math>M=\mu_2</math> מעל <math>\mathbb Q</math> ==
+עבור <math>M=\mu_2=\mathbb Z/2</math> מתקיים <math>M'=M</math>, ו-<math>H^1(K,\mu_2)=K^\times/K^{\times2}</math> לפי תורת קומר. מכפלת הכוס <math>H^1\times H^1\to H^2=\operatorname{Br}(K)[2]</math> היא [[סמל הילברט]] <math>(a,b)_v</math>. הקוד בודק:
+* דואליות מקומית: הזיווג של הילברט על <math>\mathbb Q_v^\times/\mathbb Q_v^{\times2}</math> מושלם עבור <math>v=\infty,2,3,5</math> (חבורות מסדר 2, 8, 4, 4).
+* דואליות פואטו–טייט עבור <math>S=\{\infty,2,3,5\}</math>: התמונה של 16 מחלקות ה-<math>S</math>-יחידות <math>\pm2^a3^b5^c</math> במכפלה המקומית (מסדר 256) היא תת-מרחב איזוטרופי (נוסחת המכפלה של הילברט), והמאפס שלה הוא היא עצמה: תת-מרחב איזוטרופי מקסימלי.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Tate duality for M = mu_2 = Z/2: H^1(K, mu_2) = K^*/K^*2 is self-dual, the cup product being the Hilbert symbol.
+# (1) local: the Hilbert symbol pairing on Q_v^*/Q_v^*2 is perfect;  (2) Poitou-Tate for S = {oo, 2, 3, 5}: the image of
+# the S-units Z_S^*/Z_S^*2 in the product of the local groups is its own annihilator under sum_v (a, b)_v.
+import cypari2
+from math import prod
+from itertools import product
+pari = cypari2.Pari()
+reps = {'oo': [1, -1], 2: [1, -1, 2, -2, 5, -5, 10, -10], 3: [1, 2, 3, 6], 5: [1, 2, 5, 10]}
+def hilb(a, b, v):
+    if v == 'oo': return -1 if a < 0 and b < 0 else 1
+    return int(pari.hilbert(a, b, v))
+# (1) perfectness: the matrix of (x, y)_v on representatives has trivial kernel
+for v, R in reps.items():
+    kernel = [x for x in R if all(hilb(x, y, v) == 1 for y in R)]
+    print("Q_%s^*/squares has order %d; the Hilbert pairing has kernel %s -> perfect: %s" % (v, len(R), kernel, kernel == [1]))
+# (2) global S-units modulo squares: +-2^a 3^b 5^c
+S = list(reps)
+glob = [s * 2 ** a * 3 ** b * 5 ** c for s in (1, -1) for a in (0, 1) for b in (0, 1) for c in (0, 1)]
+local_tuples = list(product(*[reps[v] for v in S]))
+pair = lambda a, t: prod(hilb(a, t[i], S[i]) for i in range(len(S)))         # sum of local invariants, as a sign
+isotropic = all(prod(hilb(a, b, v) for v in S) == 1 for a in glob for b in glob)
+annihilator = [t for t in local_tuples if all(pair(a, t) == 1 for a in glob)]
+# the image of each global a in the local product: the tuple of representatives in the same square classes
+def local_class(a, v):
+    return next(r for r in reps[v] if all(hilb(a, y, v) == hilb(r, y, v) for y in reps[v]))
+image = {tuple(local_class(a, v) for v in S) for a in glob}
+print("local product over S = {oo, 2, 3, 5}: %d elements; global S-units mod squares: %d, injective image: %d" % (len(local_tuples), len(glob), len(image)))
+print("image isotropic (product formula):", isotropic, "; annihilator has %d elements and equals the image:" % len(annihilator), set(annihilator) == image)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Q_oo^*/squares has order 2; the Hilbert pairing has kernel [1] -> perfect: True
+Q_2^*/squares has order 8; the Hilbert pairing has kernel [1] -> perfect: True
+Q_3^*/squares has order 4; the Hilbert pairing has kernel [1] -> perfect: True
+Q_5^*/squares has order 4; the Hilbert pairing has kernel [1] -> perfect: True
+local product over S = {oo, 2, 3, 5}: 256 elements; global S-units mod squares: 16, injective image: 16
+image isotropic (product formula): True ; annihilator has 16 elements and equals the image: True
+</pre></div>
+
+== ראו גם ==
+* [[צמד טייט]]
+* [[נוסחת מאפיין אוילר המקומית]]
+* [[קוהומולוגיית גלואה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]

@@ -10,7 +10,7 @@
 : <math>\chi(G_K,M)=\left(\#R/mR\right)^{-1},</math>
 כלומר ההופכי של סדר חוג המנה <math>R/mR</math>.
 
-שני מקרים מיוחדים ראויים לציון. אם סדר <math>M</math> זר למאפיין שדה השארית של <math>K</math>, מאפיין אוילר הוא 1. אם <math>K</math> הרחבה סופית של <math>\mathbb Q_p</math>, ו-<math>v_p</math> ההערכה ה-p-אדית, אז <math>\chi(G_K,M)=p^{-[K:\mathbb Q_p]v_p(m)}</math>. בעזרת דואליות טייט המקומית אפשר לכתוב מחדש <math>\chi(G_K,M)=\frac{\#H^0(K,M)\cdot\#H^0(K,M')}{\#H^1(K,M)}</math>, כאשר <math>M'=\operatorname{Hom}(M,\mu)</math> הדואלי של טייט.
+שני מקרים מיוחדים ראויים לציון. אם סדר <math>M</math> זר למאפיין שדה השארית של <math>K</math>, מאפיין אוילר הוא 1. אם <math>K</math> הרחבה סופית של <math>\mathbb Q_p</math>, ו-<math>v_p</math> ההערכה ה-p-אדית, אז <math>\chi(G_K,M)=p^{-[K:\mathbb Q_p]v_p(m)}</math>. בעזרת [[דואליות טייט]] המקומית אפשר לכתוב מחדש <math>\chi(G_K,M)=\frac{\#H^0(K,M)\cdot\#H^0(K,M')}{\#H^1(K,M)}</math>, כאשר <math>M'=\operatorname{Hom}(M,\mu)</math> הדואלי של טייט.
 
 התנאי על המאפיין הכרחי: אם <math>K=\mathbb F_q((t))</math> ו-<math>M=\mathbb Z/p</math>, אז לפי תורת ארטין–שרייר <math>H^1(K,\mathbb Z/p)\cong K/\wp(K)</math>, <math>\wp(x)=x^p-x</math>, והיא אינסופית.
 

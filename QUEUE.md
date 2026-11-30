@@ -653,7 +653,7 @@ Additive number theory:
 - [ ] Serre's conjecture II
 - [x] Stephens's constant
 - [x] Supersingular prime (algebraic number theory)
-- [ ] Tate duality
+- [x] Tate duality
 - [x] Twisted polynomial ring
 - [ ] Waldspurger formula
 - [x] 6174 (קיים: קבוע קפרקר)
