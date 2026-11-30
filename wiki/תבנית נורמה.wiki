@@ -1,0 +1,70 @@
+ב[[מתמטיקה]], '''תבנית נורמה''' (באנגלית: '''Norm form''') היא תבנית הומוגנית ב-<math>n</math> משתנים, הבנויה מן הנורמה של הרחבת שדות <math>L/K</math> ממעלה <math>n</math>. כלומר, אם <math>N</math> היא העתקת הנורמה ל-<math>K</math> ו-<math>e_1,\dots,e_n</math> בסיס של <math>L</math> כמרחב וקטורי מעל <math>K</math>, התבנית היא
+:<math>N(x_1e_1+\cdots+x_ne_n)</math>
+במשתנים <math>x_1,\dots,x_n</math>.{{הערה|name=wp|1=<span dir="ltr">Norm form, English Wikipedia; W. M. Schmidt, Diophantine Approximation, Springer LNM 785 (1980); J.-H. Evertse, K. Győry, Unit Equations in Diophantine Number Theory, Cambridge (2015).</span>|כיווון=שמאל}}
+
+== משוואות של תבניות נורמה ==
+בתורת המספרים חוקרים תבניות נורמה כ[[משוואה דיופנטית|משוואות דיופנטיות]], המכלילות, למשל, את [[משוואת פל]]. ביישום זה <math>K</math> הוא בדרך כלל שדה המספרים הרציונליים, <math>L</math> הוא [[שדה מספרים]], ומחפשים פתרונות שלמים של <math>N(x_1\omega_1+\cdots+x_m\omega_m)=b</math>, כאשר <math>\omega_1,\dots,\omega_m\in L</math> בלתי תלויים לינארית מעל <math>\mathbb Q</math> (אולי <math>m\lt n</math>). את התבנית אפשר לכתוב כמכפלה של צורות לינאריות:
+:<math>N_{L/\mathbb Q}(x_1\omega_1+\cdots+x_m\omega_m)=\prod_{i=1}^n\left(\sigma_i(\omega_1)x_1+\cdots+\sigma_i(\omega_m)x_m\right),</math>
+כאשר <math>\sigma_1,\dots,\sigma_n</math> הם השיכונים של <math>L</math> ב-<math>\mathbb C</math>.
+
+דוגמאות:
+* <math>L=\mathbb Q(\sqrt2)</math>, הבסיס <math>1,\sqrt2</math>: <math>N(x+y\sqrt2)=x^2-2y^2</math>. המשוואה <math>x^2-2y^2=1</math> היא משוואת פל, ויש לה אינסוף פתרונות.
+* <math>L=\mathbb Q(i)</math>: <math>N(x+yi)=x^2+y^2</math>, ולמשוואה <math>x^2+y^2=b</math> יש מספר סופי של פתרונות.
+* <math>L=\mathbb Q(\sqrt[3]2)</math>, הבסיס <math>1,\sqrt[3]2,\sqrt[3]4</math>: <math>N(x+y\sqrt[3]2+z\sqrt[3]4)=x^3+2y^3+4z^3-6xyz</math>.
+* עם שני משתנים בלבד באותו שדה: <math>N(x+y\sqrt[3]2)=x^3+2y^3</math> – זו [[משוואת תואה]], ולכל <math>b</math> יש לה מספר סופי של פתרונות.
+
+== משפט שמידט ==
+וולפגנג שמידט הוכיח ב-1971, בעזרת [[משפט תת-המרחב]], תנאי הכרחי ומספיק לכך שלמשוואה <math>N(x_1\omega_1+\cdots+x_m\omega_m)=b</math> יש מספר סופי של פתרונות לכל <math>b\ne0</math>: התבנית צריכה להיות '''לא מנוונת'''. תבנית מנוונת היא, באופן גס, כזו שהמרחב <math>V=\{x_1\omega_1+\cdots+x_m\omega_m\}</math> מכיל (עד כדי כפל בקבוע) מודול מלא בתת-שדה <math>J\subseteq L</math> שאינו <math>\mathbb Q</math> ואינו שדה ריבועי מדומה – ואז היחידות של <math>J</math> נותנות אינסוף פתרונות. למשל, בשדה <math>L=\mathbb Q(\sqrt2,\sqrt3)</math> ממעלה 4, התבנית <math>N_{L/\mathbb Q}(x+y\sqrt2)=(x^2-2y^2)^2</math> מנוונת, ולמשוואה <math>(x^2-2y^2)^2=1</math> יש אינסוף פתרונות, הבאים מן היחידות של <math>\mathbb Q(\sqrt2)</math>. ב-1972 הכליל שמידט את התוצאה והראה שהפתרונות של כל משוואת תבנית נורמה שייכים למספר סופי של "משפחות".
+
+החישוב שלהלן מחשב את תבניות הנורמה שלעיל כדטרמיננטה של מטריצת הכפל, וסופר פתרונות קטנים (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from sympy import symbols, Matrix, expand, sqrt
+
+x, y, z = symbols('x y z')
+
+def norm_form(basis_mult, variables):
+    """norm = det of the multiplication-by-(sum x_i e_i) matrix; basis_mult[i][j] = coordinates of e_i * e_j"""
+    n = len(variables)
+    M = Matrix.zeros(n, n)
+    for i, xi in enumerate(variables):
+        for j in range(n):                       # column j: (x_i e_i) * e_j
+            for k in range(n):
+                M[k, j] += xi * basis_mult[i][j][k]
+    return expand(M.det())
+
+# Q(sqrt 2), basis 1, s:  s*s = 2
+mult = [[[1, 0], [0, 1]], [[0, 1], [2, 0]]]
+print("N(x + y sqrt2) =", norm_form(mult, [x, y]))
+# Q(2^(1/3)), basis 1, c, c^2:  c^3 = 2
+mult3 = [[[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+         [[0, 1, 0], [0, 0, 1], [2, 0, 0]],
+         [[0, 0, 1], [2, 0, 0], [0, 2, 0]]]
+print("N(x + y c + z c^2) =", norm_form(mult3, [x, y, z]))
+
+B = 200
+pell = [(a, b) for a, b in product(range(-B, B + 1), repeat=2) if a * a - 2 * b * b == 1]
+thue = [(a, b) for a, b in product(range(-B, B + 1), repeat=2) if a ** 3 + 2 * b ** 3 == 1]
+degenerate = [(a, b) for a, b in product(range(-B, B + 1), repeat=2) if (a * a - 2 * b * b) ** 2 == 1]
+print("x^2 - 2y^2 = 1, |x|,|y| <= 200:", len(pell), "solutions, e.g.", sorted(p for p in pell if p[0] > 0 and p[1] >= 0))
+print("x^3 + 2y^3 = 1, |x|,|y| <= 200:", thue)
+print("(x^2 - 2y^2)^2 = 1 (degenerate norm form from Q(sqrt2, sqrt3)), |x|,|y| <= 200:", len(degenerate), "solutions")
+print("N_{Q(sqrt2,sqrt3)/Q}(x + y sqrt2) = ((x + y sqrt2)(x - y sqrt2))^2 =", expand(((x + y * sqrt(2)) * (x - y * sqrt(2))) ** 2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+N(x + y sqrt2) = x**2 - 2*y**2
+N(x + y c + z c^2) = x**3 - 6*x*y*z + 2*y**3 + 4*z**3
+x^2 - 2y^2 = 1, |x|,|y| <= 200: 14 solutions, e.g. [(1, 0), (3, 2), (17, 12), (99, 70)]
+x^3 + 2y^3 = 1, |x|,|y| <= 200: [(-1, 1), (1, 0)]
+(x^2 - 2y^2)^2 = 1 (degenerate norm form from Q(sqrt2, sqrt3)), |x|,|y| <= 200: 26 solutions
+N_{Q(sqrt2,sqrt3)/Q}(x + y sqrt2) = ((x + y sqrt2)(x - y sqrt2))^2 = x**4 - 4*x**2*y**2 + 4*y**4
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
+[[קטגוריה:תורת המספרים האלגברית]]
