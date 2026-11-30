@@ -1,0 +1,53 @@
+'''מספר קובייה ממורכז''' (באנגלית: '''Centered cube number''') הוא מספר צורני ממורכז הסופר את הנקודות בתבנית תלת-ממדית הנוצרת מנקודה המוקפת בשכבות קוביות קונצנטריות של נקודות, עם <math>i^2</math> נקודות על הפאות הריבועיות של השכבה ה-<math>i</math>. באופן שקול, זהו מספר הנקודות בתבנית קובית ממורכזת-גוף (bcc) בתוך קובייה שיש בה <math>n+1</math> נקודות לאורך כל צלע.
+
+מספרי הקובייה הממורכזים הראשונים הם
+:1, 9, 35, 91, 189, 341, 559, 855, 1241, 1729, 2331, 3059, 3925, 4941, 6119, 7471, 9009, ... (סדרה A005898 ב-OEIS).
+
+== נוסחאות ==
+מספר הקובייה הממורכז של תבנית בעלת <math>n</math> שכבות קונצנטריות סביב הנקודה המרכזית נתון על ידי{{הערה|name=deza|1=<span dir="ltr">E. Deza, M. Deza, Figurate Numbers, World Scientific (2012), pp. 121–123.</span>|כיווון=שמאל}}
+:<math>n^3+(n+1)^3=(2n+1)(n^2+n+1).</math>
+אפשר לבטא את אותו מספר גם כמספר טרפזי (הפרש של שני [[מספר משולשי|מספרים משולשיים]]), או כסכום של מספרים עוקבים:{{הערה|name=lanski|1=<span dir="ltr">C. Lanski, Concepts in Abstract Algebra, AMS (2005), p. 22.</span>|כיווון=שמאל}}
+:<math>\binom{(n+1)^2+1}2-\binom{n^2+1}2=(n^2+1)+(n^2+2)+\cdots+(n+1)^2.</math>
+
+== תכונות ==
+בגלל הפירוק <math>(2n+1)(n^2+n+1)</math>, מספר קובייה ממורכז אינו יכול להיות ראשוני.{{הערה|name=oeis|1=<span dir="ltr">N. J. A. Sloane (ed.), Sequence A005898, OEIS.</span>|כיווון=שמאל}} מספרי הקובייה הממורכזים היחידים שהם גם [[מספר ריבועי|ריבועים]] הם 1 ו-9.{{הערה|name=stro|1=<span dir="ltr">R. J. Stroeker, On the sum of consecutive cubes being a perfect square, Compositio Math. 97 (1995), 295–307; O. O'Shea, U. Dudley, The Magic Numbers of the Professor, MAA (2007), p. 17.</span>|כיווון=שמאל}} אפשר להראות זאת על ידי פתרון המשוואה <math>x^2=y^3+3y</math>, שפתרונותיה השלמים היחידים הם <math>(x,y)\in\{(0,0),(2,1),(6,3),(42,12)\}</math>.{{הערה|name=swap|1=בערך האנגלי הזוגות כתובים בסדר הפוך, <math>(1,2),(3,6),(12,42)</math>; הזוגות כאן מקיימים <math>x^2=y^3+3y</math>.}}
+(הנוסחאות והתכונות נבדקו בחישוב; מספרי הקובייה הממורכזים שהם ריבועים נבדקו עד <math>n=10^6</math>.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime
+from math import isqrt
+CC = lambda n: n ** 3 + (n + 1) ** 3              # n layers around the centre
+print("centered cube numbers:", [CC(n) for n in range(17)])
+print("n^3 + (n+1)^3 = (2n+1)(n^2+n+1):", all(CC(n) == (2 * n + 1) * (n * n + n + 1) for n in range(3000)))
+T = lambda m: m * (m + 1) // 2
+print("difference of triangular numbers T((n+1)^2) - T(n^2) = (n^2+1) + ... + (n+1)^2:",
+      all(CC(n) == T((n + 1) ** 2) - T(n * n) == sum(range(n * n + 1, (n + 1) ** 2 + 1)) for n in range(300)))
+def bcc(n):                                         # body-centred cubic points in a cube with n+1 points per edge
+    corners = (n + 1) ** 3
+    centres = n ** 3
+    return corners + centres
+print("body-centred cubic count:", all(bcc(n) == CC(n) for n in range(100)))
+print("no centered cube number > 1 is prime (n < 3000):", not any(isprime(CC(n)) for n in range(1, 3000)))
+print("centered cube numbers that are squares (n < 10^6):", [CC(n) for n in range(10 ** 6) if isqrt(CC(n)) ** 2 == CC(n)])
+print("integer solutions of x^2 = y^3 + 3y with 0 <= y <= 10^5:", [(isqrt(y ** 3 + 3 * y), y) for y in range(10 ** 5 + 1) if isqrt(y ** 3 + 3 * y) ** 2 == y ** 3 + 3 * y])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+centered cube numbers: [1, 9, 35, 91, 189, 341, 559, 855, 1241, 1729, 2331, 3059, 3925, 4941, 6119, 7471, 9009]
+n^3 + (n+1)^3 = (2n+1)(n^2+n+1): True
+difference of triangular numbers T((n+1)^2) - T(n^2) = (n^2+1) + ... + (n+1)^2: True
+body-centred cubic count: True
+no centered cube number > 1 is prime (n < 3000): True
+centered cube numbers that are squares (n < 10^6): [1, 9]
+integer solutions of x^2 = y^3 + 3y with 0 <= y <= 10^5: [(0, 0), (2, 1), (6, 3), (42, 12)]
+</pre></div>
+
+== ראו גם ==
+* [[חזקה שלישית]]
+* [[מספר צורני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]

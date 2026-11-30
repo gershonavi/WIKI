@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (904)
+## ערכים (907)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -243,6 +243,8 @@
 
 ### [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md)
 
+* [מספר אוקטהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%98%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
+* [מספר טטרהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%98%D7%A8%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
 * [מספר מחומש ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%9E%D7%A9%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered pentagonal number
 * [מספר מעושר ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%95%D7%A9%D7%A8%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered decagonal number
 * [מספר מצולע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered polygonal number
@@ -251,6 +253,7 @@
 * [מספר מתומן ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octagonal number
 * [מספר מתושע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A9%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered nonagonal number
 * [מספר צורני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99.md) – Figurate number
+* [מספר קובייה ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%95%D7%91%D7%99%D7%99%D7%94%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered cube number
 * [מספר ריבועי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered square number
 
 ### [מספרים ראשוניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)

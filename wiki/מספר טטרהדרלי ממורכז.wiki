@@ -1,0 +1,29 @@
+ב[[מתמטיקה]], '''מספר טטרהדרלי ממורכז''' (באנגלית: '''Centered tetrahedral number''') הוא מספר צורני ממורכז המייצג טטראדר; כלומר, הוא סופר את הנקודות בתבנית נקודות תלת-ממדית שבה נקודה יחידה מוקפת בקליפות טטרהדרליות.{{הערה|name=deza|1=<span dir="ltr">E. Deza, M. Deza, Figurate Numbers, World Scientific (2012), pp. 126–128.</span>|כיווון=שמאל}} המספר הטטרהדרלי הממורכז ה-<math>n</math>-י, החל מ-<math>n=0</math> עבור נקודה יחידה, הוא{{הערה|name=oeis|1=<span dir="ltr">N. J. A. Sloane (ed.), Sequence A005894, OEIS. דזה ודזה ממספרים את המספרים הטטרהדרליים הממורכזים החל מ-<math>n=1</math> עבור נקודה יחידה, ולכן הנוסחה אצלם שונה.</span>|כיווון=שמאל}}
+:<math>\frac{(2n+1)(n^2+n+3)}3.</math>
+המספרים הראשונים כאלה הם
+:1, 5, 15, 35, 69, 121, 195, 295, 425, 589, 791, ...
+הקליפה ה-<math>n</math>-ית מכילה <math>2n^2+2</math> נקודות: 4 קודקודים, <math>6(n-1)</math> נקודות בפנים הצלעות ו-<math>4T_{n-2}</math> נקודות בפנים הפאות (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+CT = lambda n: (2 * n + 1) * (n * n + n + 3) // 3     # n = 0 for a single dot
+print("centered tetrahedral numbers:", [CT(n) for n in range(11)])
+print("always an integer:", all((2 * n + 1) * (n * n + n + 3) % 3 == 0 for n in range(10 ** 5)))
+print("the n-th shell has 2n^2 + 2 points (4 vertices, 6(n-1) on edges, 4 T(n-2) inside faces):",
+      all(CT(n) - CT(n - 1) == 2 * n * n + 2 == 4 + 6 * (n - 1) + 4 * (n - 2) * (n - 1) // 2 for n in range(2, 3000)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+centered tetrahedral numbers: [1, 5, 15, 35, 69, 121, 195, 295, 425, 589, 791]
+always an integer: True
+the n-th shell has 2n^2 + 2 points (4 vertices, 6(n-1) on edges, 4 T(n-2) inside faces): True
+</pre></div>
+
+== ראו גם ==
+* [[מספר צורני]]
+* [[מספר מצולע ממורכז]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]

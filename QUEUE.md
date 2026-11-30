@@ -1081,7 +1081,7 @@ Additive number theory:
 - [ ] Ring lemma
 - [ ] Wythoff array
 - [ ] Young–Fibonacci lattice
-- [ ] Centered cube number
+- [x] Centered cube number
 - [x] Centered decagonal number
 - [ ] Centered dodecahedral number
 - [x] Centered heptagonal number

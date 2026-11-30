@@ -1,0 +1,62 @@
+ב[[מתמטיקה]], '''מספר אוקטהדרלי ממורכז''' או '''מספר אוקטהדרלי של האוי''' (באנגלית: '''Centered octahedral number''') הוא מספר צורני הסופר את הנקודות של [[סריג השלמים]] התלת-ממדי הנמצאות בתוך אוקטהדר שמרכזו בראשית.{{הערה|name=deza|1=<span dir="ltr">E. Deza, M. Deza, Figurate Numbers, World Scientific (2012), pp. 107–109, 132.</span>|כיווון=שמאל}} אותם מספרים הם מקרים פרטיים של מספרי דלנואה, הסופרים מסלולי סריג דו-ממדיים מסוימים.{{הערה|name=sul|1=<span dir="ltr">R. A. Sulanke, Objects counted by the central Delannoy numbers, J. Integer Seq. 6 (2003), Article 03.1.5.</span>|כיווון=שמאל}} המספרים קרויים על שם רנה ז'וסט האוי.
+
+== היסטוריה ==
+השם "מספר אוקטהדרלי של האוי" בא מעבודתו של רנה ז'וסט האוי, מינרלוג צרפתי שפעל בסוף המאה ה-18 ובתחילת המאה ה-19. "בניית האוי" שלו מקרבת אוקטהדר על ידי פוליקובייה, הנוצרת מהוספת שכבות קונצנטריות של קוביות סביב קובייה מרכזית; המספרים האוקטהדרליים הממורכזים סופרים את הקוביות בבנייה זו.{{הערה|name=fath|1=<span dir="ltr">R. W. Fathauer, Iterative arrangements of polyhedra – Relationships to classical fractals and Haüy constructions, Proceedings of Bridges 2013.</span>|כיווון=שמאל}} האוי הציע בנייה זו, וכמה בניות קשורות של פאונים אחרים, כמודל למבנה של מינרלים גבישיים.{{הערה|name=maitte|1=<span dir="ltr">B. Maitte, The Construction of Group Theory in Crystallography, in: The Dialectic Relation Between Physics and Mathematics in the XIXth Century, Springer (2013), 1–30; R.-J. Haüy, Essai d'une théorie sur la structure des crystaux (1784), pp. 13–14.</span>|כיווון=שמאל}}
+
+== נוסחה ==
+מספר נקודות הסריג התלת-ממדיות במרחק לכל היותר <math>n</math> צעדים מהראשית נתון על ידי
+:<math>\frac{(2n+1)(2n^2+2n+3)}3.</math>
+המספרים הראשונים כאלה (עבור <math>n=0,1,2,\dots</math>) הם
+:1, 7, 25, 63, 129, 231, 377, 575, 833, 1159, ... (סדרה A001845 ב-OEIS).
+ה[[פונקציה יוצרת|פונקציה היוצרת]] היא <math>\frac{(1+x)^3}{(1-x)^4}</math>, והמספרים מקיימים את נוסחת הנסיגה <math>C(n)=C(n-1)+4n^2+2</math>. אפשר לחשב אותם גם כסכומים של זוגות של מספרים אוקטהדרליים עוקבים.
+
+== פרשנויות חלופיות ==
+האוקטהדר בסריג השלמים התלת-ממדי, שמספר נקודות הסריג בו נספר על ידי המספר האוקטהדרלי הממורכז, הוא כדור מטרי של ה[[גאומטריית נהגי המוניות|גאומטריה התלת-ממדית של נהגי המוניות]], שבה המרחק נמדד כסכום המרחקים בקואורדינטות ולא כמרחק אוקלידי. לכן לותר ומרטנס קוראים למספרים האוקטהדרליים הממורכזים "הנפח של כדור הבדולח".{{הערה|name=lm|1=<span dir="ltr">S. Luther, S. Mertens, Counting lattice animals in high dimensions, J. Stat. Mech. (2011), 09026, arXiv:1106.1078.</span>|כיווון=שמאל}}
+
+אפשר לראות את אותם מספרים כמספרים צורניים בדרך אחרת, כמספרים הצורניים הממורכזים הנוצרים על ידי פירמידה מחומשת: אם יוצרים סדרה של קליפות קונצנטריות בשלושה ממדים, שבה הקליפה הראשונה היא נקודה יחידה, השנייה מורכבת משישה קודקודים של פירמידה מחומשת, וכל קליפה נוספת יוצרת פירמידה מחומשת גדולה יותר, עם מספר משולשי של נקודות על כל פאה משולשת ו[[מספר מחומש]] של נקודות על הפאה המחומשת – אז מספר הנקודות הכולל בתצורה הוא מספר אוקטהדרלי ממורכז.{{הערה|name=deza}}
+
+המספרים האוקטהדרליים הממורכזים הם גם מספרי דלנואה מהצורה <math>D(3,n)</math>. כמו מספרי דלנואה באופן כללי, הם סופרים את המסלולים מהפינה הדרום-מערבית של שריג <math>3\times n</math> לפינה הצפון-מזרחית, בצעדים של יחידה אחת מזרחה, צפונה או צפון-מזרחה; למשל, בשריג <math>3\times3</math> יש 63 מסלולים כאלה.
+(כל הטענות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import comb
+CO = lambda n: (2 * n + 1) * (2 * n * n + 2 * n + 3) // 3
+print("centered octahedral numbers:", [CO(n) for n in range(10)])
+ball = lambda n: sum(1 for x in range(-n, n + 1) for y in range(-n, n + 1) for z in range(-n, n + 1) if abs(x) + abs(y) + abs(z) <= n)
+print("lattice points with |x| + |y| + |z| <= n:", all(ball(n) == CO(n) for n in range(25)))
+def delannoy(m, n):
+    return sum(comb(m, k) * comb(n, k) * 2 ** k for k in range(min(m, n) + 1))
+print("Delannoy numbers D(3, n):", all(delannoy(3, n) == CO(n) for n in range(500)))
+def paths(m, n):                                     # E, N, NE steps on an m x n grid
+    P = [[0] * (n + 1) for _ in range(m + 1)]
+    for i in range(m + 1):
+        for j in range(n + 1):
+            P[i][j] = 1 if i == 0 or j == 0 else P[i - 1][j] + P[i][j - 1] + P[i - 1][j - 1]
+    return P[m][n]
+print("paths in a 3 x 3 grid:", paths(3, 3))
+print("recurrence C(n) = C(n-1) + 4n^2 + 2:", all(CO(n) == CO(n - 1) + 4 * n * n + 2 for n in range(1, 3000)))
+octa = lambda n: n * (2 * n * n + 1) // 3
+print("sum of consecutive octahedral numbers:", all(CO(n) == octa(n) + octa(n + 1) for n in range(3000)))
+gf = [sum(comb(3, i) * comb(m - i + 3, 3) for i in range(4) if m >= i) for m in range(10)]
+print("(1 + x)^3 / (1 - x)^4:", gf)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+centered octahedral numbers: [1, 7, 25, 63, 129, 231, 377, 575, 833, 1159]
+lattice points with |x| + |y| + |z| <= n: True
+Delannoy numbers D(3, n): True
+paths in a 3 x 3 grid: 63
+recurrence C(n) = C(n-1) + 4n^2 + 2: True
+sum of consecutive octahedral numbers: True
+(1 + x)^3 / (1 - x)^4: [1, 7, 25, 63, 129, 231, 377, 575, 833, 1159]
+</pre></div>
+
+== ראו גם ==
+* [[מספר צורני]]
+* [[מספר ריבועי ממורכז]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]
