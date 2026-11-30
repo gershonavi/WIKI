@@ -1,0 +1,136 @@
+ב[[מתמטיקה]], '''פולינום מעוות''' (באנגלית: '''Twisted polynomial''') הוא פולינום מעל שדה מ[[מאפיין (אלגברה)|מאפיין]] <math>p</math> במשתנה <math>\tau</math>, המייצג את העתקת פרובניוס <math>x\mapsto x^p</math>.{{הערה|name=salt|1=<span dir="ltr">D. J. Saltman, Lectures on Division Algebras, American Mathematical Society; J. W. Gardner, R. Wiegandt, Radical Theory of Rings, CRC Press (2003).</span>|כיווון=שמאל}} בניגוד לפולינומים רגילים, הכפל של פולינומים אלה אינו קומוטטיבי, אלא מקיים את כלל החילוף
+:<math>\tau x=x^p\tau</math>
+לכל <math>x</math> בשדה הבסיס.
+
+מעל שדה אינסופי, חוג הפולינומים המעוותים איזומורפי לחוג ה[[פולינום חיבורי|פולינומים החיבוריים]], שבו הכפל הוא הרכבה ולא כפל רגיל. עם זאת, לעיתים קרובות קל יותר לחשב בחוג הפולינומים המעוותים, ויש לכך שימוש במיוחד בתורת [[מודול דרינפלד|מודולי דרינפלד]].{{הערה|name=goss|1=<span dir="ltr">D. Goss, Basic structures of function field arithmetic, Ergebnisse der Mathematik 35, Springer (1996); M. Rosen, Number Theory in Function Fields, GTM 210, Springer (2002).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>k</math> שדה ממאפיין <math>p</math>. '''חוג הפולינומים המעוותים''' <math>k\{\tau\}</math> מוגדר כקבוצת הפולינומים במשתנה <math>\tau</math> עם מקדמים ב-<math>k</math>. מצוידים אותו במבנה של חוג עם החיבור הרגיל, אך עם כפל לא-קומוטטיבי, שאפשר לסכמו ביחס <math>\tau x=x^p\tau</math> עבור <math>x\in k</math>. הפעלה חוזרת של יחס זה נותנת נוסחה לכפל של כל שני פולינומים מעוותים:{{הערה|name=gw|1=<span dir="ltr">J. W. Gardner, R. Wiegandt, Radical Theory of Rings, CRC Press (2003).</span>|כיווון=שמאל}} <math>\left(\sum_ia_i\tau^i\right)\left(\sum_jb_j\tau^j\right)=\sum_{i,j}a_ib_j^{p^i}\tau^{i+j}</math>. למשל,
+:<math>(a+b\tau)(c+d\tau)=a(c+d\tau)+b\tau(c+d\tau)=ac+ad\tau+bc^p\tau+bd^p\tau^2.</math>
+
+== תכונות ==
+ההעתקה
+:<math>k\{\tau\}\to k[x],\qquad a_0+a_1\tau+\cdots+a_n\tau^n\mapsto a_0x+a_1x^p+\cdots+a_nx^{p^n}</math>
+היא הומומורפיזם של חוגים השולח פולינום מעוות לפולינום חיבורי, כאשר הכפל באגף ימין הוא הרכבת פולינומים.{{הערה|name=mora|1=<span dir="ltr">T. Mora, Solving Polynomial Equation Systems IV: Buchberger Theory and Beyond, Cambridge University Press (2016).</span>|כיווון=שמאל}} למשל,
+:<math>(ax+bx^p)\circ(cx+dx^p)=a(cx+dx^p)+b(cx+dx^p)^p=acx+adx^p+bc^px^p+bd^px^{p^2},</math>
+בעזרת העובדה שבמאפיין <math>p</math> מתקיים "חלום הסטודנט" <math>(x+y)^p=x^p+y^p</math>.
+
+ההומומורפיזם חד-חד-ערכי בבירור. לפי הערך האנגלי, הוא על (כשמבינים את הפולינומים החיבוריים כפונקציות על <math>k</math>) אם ורק אם <math>k</math> אינסופי; הכישלון של העל-יות כאשר <math>k</math> סופי נובע מקיומם של פולינומים שונים מאפס המשרים את פונקציית האפס על <math>k</math> (למשל <math>x^q-x</math> מעל ה[[שדה סופי|שדה הסופי]] בן <math>q</math> איברים).
+
+אף שהחוג אינו קומוטטיבי, יש בו אלגוריתמי חילוק (משמאל ומימין). בחילוק מימין, <math>f=q\cdot g+r</math> עם <math>\deg r\lt\deg g</math>: כדי לבטל את האיבר המוביל <math>f_m\tau^m</math> בעזרת <math>g_n\tau^n</math> מוסיפים למנה את <math>c\tau^{m-n}</math> עם <math>c=f_m/g_n^{p^{m-n}}</math>. בחילוק משמאל, <math>f=g\cdot q+r</math>, יש לפתור <math>g_nc^{p^n}=f_m</math>, ולכן נדרשים שורשים מסדר <math>p^n</math> – הם קיימים, למשל, כאשר <math>k</math> סופי (ובאופן כללי כאשר <math>k</math> משוכלל).
+
+== קוד ==
+הקוד מממש את השדה <math>\mathbb F_9=\mathbb F_3[i]/(i^2+1)</math>, את הכפל בחוג <math>\mathbb F_9\{\tau\}</math> ואת שני אלגוריתמי החילוק, ובודק על פולינומים אקראיים שההעתקה לפולינומים חיבוריים הופכת כפל להרכבה (כאשר ההרכבה מחושבת בכפל פולינומים רגיל, ללא שימוש ב"חלום הסטודנט"), שהכפל אינו קומוטטיבי, ושהפולינום <math>x^9-x</math> מתאפס בכל נקודה של <math>\mathbb F_9</math>:
+<div dir="ltr"><pre>
+import random
+p = 3
+
+class F9:                                   # a + b*i with i^2 = -1 over F_3
+    def __init__(self, a, b=0): self.a, self.b = a % p, b % p
+    def __add__(s, o): return F9(s.a + o.a, s.b + o.b)
+    def __sub__(s, o): return F9(s.a - o.a, s.b - o.b)
+    def __mul__(s, o): return F9(s.a * o.a - s.b * o.b, s.a * o.b + s.b * o.a)
+    def __eq__(s, o): return (s.a, s.b) == (o.a, o.b)
+    def __pow__(s, e):
+        r, x = F9(1), s
+        while e:
+            if e & 1: r = r * x
+            x, e = x * x, e >> 1
+        return r
+    def inv(s): return s ** 7
+    def is0(s): return s.a == 0 and s.b == 0
+    def __repr__(s): return "%d+%di" % (s.a, s.b)
+
+ELEMENTS = [F9(a, b) for a in range(3) for b in range(3)]
+ZERO = F9(0)
+
+def trim(f):
+    f = list(f)
+    while f and f[-1].is0(): f.pop()
+    return f
+
+def tw_add(f, g):
+    n = max(len(f), len(g))
+    return trim([(f[i] if i < len(f) else ZERO) + (g[i] if i < len(g) else ZERO) for i in range(n)])
+
+def tw_mul(f, g):                            # (a tau^i)(b tau^j) = a b^(p^i) tau^(i+j)
+    out = [ZERO] * (len(f) + len(g))
+    for i, a in enumerate(f):
+        for j, b in enumerate(g):
+            out[i + j] = out[i + j] + a * b ** (p ** i)
+    return trim(out)
+
+def right_div(f, g):                         # f = q*g + r
+    q, r = [], trim(f)
+    while len(r) >= len(g):
+        m, n = len(r) - 1, len(g) - 1
+        c = r[m] * (g[n] ** (p ** (m - n))).inv()
+        term = [ZERO] * (m - n) + [c]
+        q = tw_add(q, term)
+        r = tw_add(r, [ZERO - x for x in tw_mul(term, g)])
+    return q, r
+
+def left_div(f, g):                          # f = g*q + r, needs p^n-th roots (F_9 is perfect)
+    q, r = [], trim(f)
+    while len(r) >= len(g):
+        m, n = len(r) - 1, len(g) - 1
+        target = r[m] * g[n].inv()
+        c = next(x for x in ELEMENTS if x ** (p ** n) == target)
+        term = [ZERO] * (m - n) + [c]
+        q = tw_add(q, term)
+        r = tw_add(r, [ZERO - x for x in tw_mul(g, term)])
+    return q, r
+
+def to_additive(f):                          # dict exponent -> coefficient
+    return {p ** i: a for i, a in enumerate(f) if not a.is0()}
+
+def poly_mul(A, B):
+    out = {}
+    for e1, c1 in A.items():
+        for e2, c2 in B.items():
+            out[e1 + e2] = out.get(e1 + e2, ZERO) + c1 * c2
+    return {e: c for e, c in out.items() if not c.is0()}
+
+def compose(A, B):                           # A(B(x)) with ordinary polynomial arithmetic
+    out = {}
+    for e, c in A.items():
+        P = {0: F9(1)}
+        for _ in range(e):
+            P = poly_mul(P, B)
+        for e2, c2 in P.items():
+            out[e2] = out.get(e2, ZERO) + c * c2
+    return {e: c for e, c in out.items() if not c.is0()}
+
+def same(A, B): return A.keys() == B.keys() and all(A[e] == B[e] for e in A)
+
+random.seed(9)
+rand_tw = lambda d: trim([random.choice(ELEMENTS) for _ in range(d)] + [random.choice(ELEMENTS[1:])])
+a, b, c, d = F9(1, 1), F9(2), F9(0, 1), F9(1, 2)
+print("(a + b tau)(c + d tau) =", tw_mul([a, b], [c, d]), "  expected", [a * c, a * d + b * c ** p, b * d ** p])
+hom = all(same(to_additive(tw_mul(f, g)), compose(to_additive(f), to_additive(g)))
+          for f, g in [(rand_tw(random.randint(0, 2)), rand_tw(random.randint(0, 2))) for _ in range(40)])
+print("product of twisted polynomials <-> composition of additive polynomials:", hom)
+f, g = [F9(0, 1)], [F9(0), F9(1)]            # i and tau
+print("i*tau =", tw_mul(f, g), " tau*i =", tw_mul(g, f), " (non-commutative)")
+ok_r = ok_l = True
+for _ in range(200):
+    f, g = rand_tw(random.randint(0, 6)), rand_tw(random.randint(0, 3))
+    q, r = right_div(f, g); ok_r &= tw_add(tw_mul(q, g), r) == trim(f) and len(r) < len(g)
+    q, r = left_div(f, g);  ok_l &= tw_add(tw_mul(g, q), r) == trim(f) and len(r) < len(g)
+print("right division f = q*g + r:", ok_r, "   left division f = g*q + r:", ok_l)
+print("x^9 - x vanishes on all of F_9:", all((x ** 9 - x).is0() for x in ELEMENTS))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+(a + b tau)(c + d tau) = [2+1i, 2+1i, 2+2i]   expected [2+1i, 2+1i, 2+2i]
+product of twisted polynomials <-> composition of additive polynomials: True
+i*tau = [0+0i, 0+1i]  tau*i = [0+0i, 0+2i]  (non-commutative)
+right division f = q*g + r: True    left division f = g*q + r: True
+x^9 - x vanishes on all of F_9: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
+[[קטגוריה:שדות סופיים]]

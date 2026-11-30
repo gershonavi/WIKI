@@ -654,7 +654,7 @@ Additive number theory:
 - [x] Stephens's constant
 - [ ] Supersingular prime (algebraic number theory)
 - [ ] Tate duality
-- [ ] Twisted polynomial ring
+- [x] Twisted polynomial ring
 - [ ] Waldspurger formula
 - [x] 6174 (קיים: קבוע קפרקר)
 - [ ] Arboreal Galois representation
