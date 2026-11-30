@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (807)
+## ערכים (808)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -157,6 +157,7 @@
 * [האלגוריתם של צ'יפולה](pages/%D7%94%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9D%20%D7%A9%D7%9C%20%D7%A6%27%D7%99%D7%A4%D7%95%D7%9C%D7%94.md) – Cipolla's algorithm
 * [הוכחות של המשפט הקטן של פרמה](pages/%D7%94%D7%95%D7%9B%D7%97%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%A7%D7%98%D7%9F%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%9E%D7%94.md) – Proofs of Fermat's little theorem
 * [העלאה בחזקה מודולרית](pages/%D7%94%D7%A2%D7%9C%D7%90%D7%94%20%D7%91%D7%97%D7%96%D7%A7%D7%94%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA.md) – Modular exponentiation
+* [חבורת הקרקטרים](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%94%D7%A7%D7%A8%D7%A7%D7%98%D7%A8%D7%99%D7%9D.md) – Character group
 * [כפל מונטגומרי](pages/%D7%9B%D7%A4%D7%9C%20%D7%9E%D7%95%D7%A0%D7%98%D7%92%D7%95%D7%9E%D7%A8%D7%99.md) – Montgomery modular multiplication
 * [מחזור פיזנו](pages/%D7%9E%D7%97%D7%96%D7%95%D7%A8%20%D7%A4%D7%99%D7%96%D7%A0%D7%95.md) – Pisano period
 * [מנת פרמה](pages/%D7%9E%D7%A0%D7%AA%20%D7%A4%D7%A8%D7%9E%D7%94.md) – Fermat quotient

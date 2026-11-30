@@ -468,7 +468,7 @@ Additive number theory:
 - [x] Büchi's problem
 - [x] Cabtaxi number
 - [x] Change-making problem
-- [ ] Character group
+- [x] Character group
 - [x] Cobham's theorem
 - [ ] Contou-Carrère symbol
 - [x] Covering set

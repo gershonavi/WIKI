@@ -1,0 +1,136 @@
+ב[[מתמטיקה]], '''חבורת הקרקטרים''' (באנגלית: '''Character group''') של [[חבורה אבלית]] <math>G</math> היא החבורה של כל ההצגות של <math>G</math> על ידי פונקציות בעלות ערכים מרוכבים – כלומר של כל ה[[קרקטר (מתמטיקה)|קרקטרים]] של <math>G</math>.{{הערה|name=wp|1=<span dir="ltr">Character group, English Wikipedia.</span>|כיווון=שמאל}} החשיבות העיקרית של חבורת הקרקטרים של חבורות אבליות סופיות היא ב[[תורת המספרים]], שבה משתמשים בה כדי לבנות את [[קרקטר דיריכלה|קרקטרי דיריכלה]]. חבורת הקרקטרים של [[חבורה ציקלית|החבורה הציקלית]] מופיעה גם בתורת התמרת פורייה הבדידה, ועבור חבורות אבליות קומפקטיות מקומית חבורת הקרקטרים (בתוספת דרישת רציפות) היא מושג מרכזי ב[[אנליזת פורייה]].
+
+== הגדרה ==
+תהי <math>G</math> חבורה אבלית. פונקציה <math>f:G\to\mathbb C^\times</math> לחבורת המספרים המרוכבים השונים מאפס נקראת '''קרקטר''' של <math>G</math> אם היא הומומורפיזם של חבורות:
+:<math>f(g_1g_2)=f(g_1)f(g_2)\qquad\text{for all } g_1,g_2\in G.</math>
+אם <math>f</math> קרקטר של חבורה סופית (או של חבורת פיתול כלשהי) אז כל ערך <math>f(g)</math> הוא [[שורש יחידה]], שכן אם <math>g^m=e</math> אז <math>f(g)^m=f(g^m)=f(e)=1</math>. בפרט <math>|f(g)|=1</math>, ו-<math>f(g^{-1})=\overline{f(g)}</math>.
+
+קבוצת הקרקטרים של <math>G</math> היא חבורה אבלית תחת כפל נקודתי, <math>(f_1f_2)(g)=f_1(g)f_2(g)</math>. זו '''חבורת הקרקטרים''' של <math>G</math>, המסומנת לעיתים <math>\widehat G</math>. איבר היחידה שלה הוא הקרקטר הראשי <math>f_1\equiv1</math>, וההופכי של קרקטר <math>f</math> הוא <math>1/f=\overline f</math>.
+
+== חבורות אבליות סופיות ==
+ל[[חבורה ציקלית]] <math>\mathbb Z/n\mathbb Z</math> יש בדיוק <math>n</math> קרקטרים,
+:<math>\chi_k(m)=e^{2\pi ikm/n},\qquad k=0,1,\dots,n-1,</math>
+שכן קרקטר נקבע על ידי ערכו על היוצר 1, וערך זה חייב להיות שורש יחידה מסדר <math>n</math>. לכן <math>\widehat{\mathbb Z/n\mathbb Z}\cong\mathbb Z/n\mathbb Z</math>. כיוון שהקרקטרים של מכפלה ישרה הם מכפלות של קרקטרים של הגורמים, <math>\widehat{G\times H}\cong\widehat G\times\widehat H</math>, ומהמשפט היסודי על חבורות אבליות סופיות נובע:
+* לחבורה אבלית סופית מסדר <math>n</math> יש בדיוק <math>n</math> קרקטרים שונים, ו-<math>\widehat G\cong G</math>. האיזומורפיזם אינו קנוני – הוא תלוי בבחירת יוצרים – אבל האיזומורפיזם <math>G\to\widehat{\widehat G}</math>, <math>g\mapsto(\chi\mapsto\chi(g))</math>, הוא קנוני.
+* '''יחסי האורתוגונליות''': לכל שני קרקטרים <math>\chi,\psi</math> ולכל <math>g,h\in G</math>,
+:<math>\sum_{g\in G}\chi(g)\overline{\psi(g)}=\begin{cases}|G|,&\chi=\psi\\0,&\chi\ne\psi\end{cases}\qquad\qquad \sum_{\chi\in\widehat G}\chi(g)\overline{\chi(h)}=\begin{cases}|G|,&g=h\\0,&g\ne h.\end{cases}</math>
+* כתוצאה, הקרקטרים מהווים בסיס אורתוגונלי למרחב כל הפונקציות <math>G\to\mathbb C</math>, וכל פונקציה כזו היא צירוף לינארי שלהם – זו התמרת פורייה על <math>G</math>.
+
+== קרקטרי דיריכלה ==
+אם <math>G=(\mathbb Z/q\mathbb Z)^\times</math> היא [[חבורת אוילר|חבורת האיברים ההפיכים]] מודולו <math>q</math>, כל קרקטר <math>\chi\in\widehat G</math> מורחב לפונקציה על השלמים על ידי <math>\chi(n)=\chi(n\bmod q)</math> כאשר <math>\gcd(n,q)=1</math> ו-<math>\chi(n)=0</math> אחרת. כך מתקבלים בדיוק <math>\varphi(q)</math> קרקטרי דיריכלה מודולו <math>q</math>, ויחס האורתוגונליות השני מאפשר "לבודד" [[סדרה חשבונית]]:
+:<math>\frac1{\varphi(q)}\sum_{\chi}\overline{\chi(a)}\chi(n)=\begin{cases}1,&n\equiv a\pmod q\\0,&\text{otherwise,}\end{cases}</math>
+וזה הצעד המרכזי בהוכחת משפט דיריכלה על ראשוניים בסדרות חשבוניות.
+
+למשל, <math>(\mathbb Z/8\mathbb Z)^\times=\{1,3,5,7\}\cong\mathbb Z/2\times\mathbb Z/2</math>, ולכן כל ארבעת הקרקטרים שלה ממשיים (ערכיהם <math>\pm1</math>), בעוד ש-<math>(\mathbb Z/5\mathbb Z)^\times</math> ציקלית מסדר 4, ושניים מארבעת הקרקטרים שלה מקבלים את הערכים <math>\pm i</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import cmath
+from math import gcd
+from itertools import product
+
+def unit_group_characters(q):
+    """All characters of (Z/qZ)^x, built from a generating set by brute force."""
+    U = [a for a in range(1, q) if gcd(a, q) == 1] if q > 1 else [0]
+    def order(a):
+        k, x = 1, a % q
+        while x != 1 % q:
+            x = x * a % q
+            k += 1
+        return k
+    # greedy basis: pick generators until the generated subgroup is all of U
+    gens, sub = [], {1 % q}
+    for a in sorted(U, key=order, reverse=True):
+        if a in sub:
+            continue
+        gens.append(a)
+        new = set(sub)
+        for s in sub:
+            x = s
+            for _ in range(order(a)):
+                x = x * a % q
+                new.add(x)
+        sub = new
+        # close under products
+        changed = True
+        while changed:
+            changed = False
+            for s in list(sub):
+                for t in list(sub):
+                    if s * t % q not in sub:
+                        sub.add(s * t % q)
+                        changed = True
+    chars = []
+    for ks in product(*[range(order(g)) for g in gens]):
+        values = {g: cmath.exp(2j * cmath.pi * k / order(g)) for g, k in zip(gens, ks)}
+        # extend multiplicatively by BFS from 1
+        chi = {1 % q: 1}
+        frontier = [1 % q]
+        while frontier:
+            nxt = []
+            for x in frontier:
+                for g in gens:
+                    y = x * g % q
+                    if y not in chi:
+                        chi[y] = chi[x] * values[g]
+                        nxt.append(y)
+            frontier = nxt
+        # keep only well-defined homomorphisms
+        if all(abs(chi[a * b % q] - chi[a] * chi[b]) < 1e-9 for a in U for b in U):
+            chars.append(chi)
+    return U, chars
+
+def r(z):
+    return complex(round(z.real, 6) + 0.0, round(z.imag, 6) + 0.0)
+
+for q in [5, 8, 15]:
+    U, chars = unit_group_characters(q)
+    print("q =", q, " |G| =", len(U), " number of characters =", len(chars))
+    for chi in chars:
+        print("   ", [r(chi[a]) for a in U])
+    # first orthogonality relation
+    ok1 = all(abs(sum(c1[a] * c2[a].conjugate() for a in U) - (len(U) if i == j else 0)) < 1e-9
+              for i, c1 in enumerate(chars) for j, c2 in enumerate(chars))
+    # second orthogonality relation
+    ok2 = all(abs(sum(c[a] * c[b].conjugate() for c in chars) - (len(U) if a == b else 0)) < 1e-9
+              for a in U for b in U)
+    print("    orthogonality:", ok1, ok2)
+
+# picking out n = 7 (mod 15) among 1..60
+U, chars = unit_group_characters(15)
+picked = [n for n in range(1, 61)
+          if gcd(n, 15) == 1 and abs(sum(c[7].conjugate() * c[n % 15] for c in chars) / len(U) - 1) < 1e-9]
+print("n <= 60 with n = 7 (mod 15):", picked)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+q = 5  |G| = 4  number of characters = 4
+    [(1+0j), (1+0j), (1+0j), (1+0j)]
+    [(1+0j), 1j, -1j, (-1+0j)]
+    [(1+0j), (-1+0j), (-1+0j), (1+0j)]
+    [(1+0j), -1j, 1j, (-1+0j)]
+    orthogonality: True True
+q = 8  |G| = 4  number of characters = 4
+    [(1+0j), (1+0j), (1+0j), (1+0j)]
+    [(1+0j), (1+0j), (-1+0j), (-1+0j)]
+    [(1+0j), (-1+0j), (1+0j), (-1+0j)]
+    [(1+0j), (-1+0j), (-1+0j), (1+0j)]
+    orthogonality: True True
+q = 15  |G| = 8  number of characters = 8
+    [(1+0j), (1+0j), (1+0j), (1+0j), (1+0j), (1+0j), (1+0j), (1+0j)]
+    [(1+0j), (1+0j), (1+0j), (-1+0j), (1+0j), (-1+0j), (-1+0j), (-1+0j)]
+    [(1+0j), 1j, (-1+0j), 1j, -1j, (1+0j), -1j, (-1+0j)]
+    [(1+0j), 1j, (-1+0j), -1j, -1j, (-1+0j), 1j, (1+0j)]
+    [(1+0j), (-1+0j), (1+0j), (1+0j), (-1+0j), (-1+0j), (1+0j), (-1+0j)]
+    [(1+0j), (-1+0j), (1+0j), (-1+0j), (-1+0j), (1+0j), (-1+0j), (1+0j)]
+    [(1+0j), -1j, (-1+0j), 1j, 1j, (-1+0j), -1j, (1+0j)]
+    [(1+0j), -1j, (-1+0j), -1j, 1j, (1+0j), 1j, (-1+0j)]
+    orthogonality: True True
+n <= 60 with n = 7 (mod 15): [7, 22, 37, 52]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:פונקציות אריתמטיות]]
