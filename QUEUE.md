@@ -930,7 +930,7 @@ Additive number theory:
 - [ ] Gras conjecture
 - [x] Gregory number
 - [x] Heath-Brown–Moroz constant
-- [ ] Hexagonal tortoise problem
+- [x] Hexagonal tortoise problem
 - [x] Ihara's lemma
 - [x] Jacobi–Perron algorithm
 - [x] Kleinian integer
