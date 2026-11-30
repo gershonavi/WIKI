@@ -642,7 +642,7 @@ Additive number theory:
 - [ ] Local Euler characteristic formula
 - [x] Lubin–Tate formal group law
 - [x] Maillet's determinant
-- [ ] Minkowski space (number field)
+- [x] Minkowski space (number field)
 - [ ] Modulus (algebraic number theory)
 - [x] Norm group
 - [ ] P-adic Hodge theory
