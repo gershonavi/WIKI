@@ -1142,7 +1142,7 @@ Additive number theory:
 - [x] Williams number
 - [ ] Algebraic-group factorization algorithm
 - [x] Euler's factorization method
-- [ ] Factor base
+- [x] Factor base
 - [x] Fermat's factorization method
 - [ ] Lattice sieving
 - [ ] Rational sieve

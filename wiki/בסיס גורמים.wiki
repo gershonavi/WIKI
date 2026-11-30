@@ -1,0 +1,81 @@
+ב[[תורת המספרים החישובית]], '''בסיס גורמים''' (באנגלית: '''Factor base''') הוא קבוצה קטנה של [[מספר ראשוני|מספרים ראשוניים]] המשמשת בדרך כלל ככלי באלגוריתמים הכוללים נפה נרחבת אחר גורמים אפשריים של מספר שלם נתון.
+
+== שימוש באלגוריתמי פירוק ==
+בסיס גורמים הוא קבוצה קטנה יחסית <math>P</math> של מספרים ראשוניים שונים, לעיתים יחד עם <math>-1</math>.{{הערה|name=kob|1=<span dir="ltr">N. Koblitz, A Course in Number Theory and Cryptography, Springer (1987), p. 133.</span>|כיווון=שמאל}} נניח שרוצים לפרק מספר שלם <math>n</math>. מייצרים, בדרך כלשהי, מספר גדול של זוגות שלמים <math>(x,y)</math> שעבורם <math>x\ne\pm y</math>, <math>x^2\equiv y^2\pmod n</math>, ו-<math>x^2\bmod n</math> ו-<math>y^2\bmod n</math> מתפרקים לגמרי מעל בסיס הגורמים שנבחר – כלומר כל גורמיהם הראשוניים שייכים ל-<math>P</math> (הם [[מספר חלק|מספרים חלקים]]).
+
+בפועל מוצאים כמה מספרים שלמים <math>x</math> שעבורם כל הגורמים הראשוניים של <math>x^2\bmod n</math> שייכים לבסיס הגורמים. מייצגים כל ביטוי <math>x^2\bmod n</math> כשורה של מטריצה, שמקדמיה הם המעריכים של הגורמים מבסיס הגורמים. צירופים ליניאריים של השורות מתאימים לכפל של הביטויים. תלות ליניארית מודולו 2 בין השורות מובילה לשקילות הרצויה <math>x^2\equiv y^2\pmod n</math>.{{הערה|name=tw|1=<span dir="ltr">W. Trappe, L. C. Washington, Introduction to Cryptography with Coding Theory, 2nd ed., Prentice-Hall (2006), p. 185.</span>|כיווון=שמאל}} כך הבעיה מנוסחת מחדש כ[[מערכת משוואות ליניאריות]] מעל השדה בן שני האיברים, שאפשר לפתור בשיטות רבות, כמו [[דירוג מטריצות|שיטת החילוץ של גאוס]]; בפועל משתמשים בשיטות מתקדמות כמו אלגוריתם לנצוש בבלוקים, המנצלות תכונות מסוימות של המערכת. השקילות עשויה לתת את הפירוק הטריוויאלי <math>n=1\cdot n</math>; במקרה כזה מחפשים שקילות מתאימה אחרת. אם ניסיונות חוזרים נכשלים, אפשר לנסות שוב עם בסיס גורמים אחר.
+
+== דוגמה ==
+עבור <math>n=84923</math> ובסיס הגורמים <math>\{2,3,5,7\}</math>: <math>513^2\equiv8400=2^4\cdot3\cdot5^2\cdot7\pmod n</math> ו-<math>537^2\equiv33600=2^6\cdot3\cdot5^2\cdot7\pmod n</math>. וקטורי המעריכים מודולו 2 הם <math>(0,1,0,1)</math> בשניהם, ולכן סכומם אפס; המכפלה נותנת
+:<math>(513\cdot537)^2\equiv\left(2^5\cdot3\cdot5^2\cdot7\right)^2\pmod n,</math>
+ו-<math>\gcd(513\cdot537-2^5\cdot3\cdot5^2\cdot7,\,n)=163</math>, כלומר <math>84923=163\cdot521</math>. הקוד בדוגמה מממש את התהליך כולו (חיפוש <math>x</math> מעל <math>\lceil\sqrt n\rceil</math>, חילוץ גאוס מודולו 2 ובדיקת התלויות).
+
+== אלגוריתמים ==
+בסיסי גורמים משמשים, למשל, ב[[שיטת הפירוק של דיקסון]], ב[[נפה ריבועית|נפה הריבועית]] ובנפת שדה המספרים. ההבדל בין האלגוריתמים האלה הוא בעיקרו בשיטה שבה מייצרים את המועמדים <math>(x,y)</math>. בסיסי גורמים משמשים גם באלגוריתם חשבון האינדקס לחישוב [[לוגריתם דיסקרטי|לוגריתמים בדידים]].{{הערה|name=st|1=<span dir="ltr">D. R. Stinson, Cryptography: Theory and Practice, CRC Press (1995), p. 171.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, isqrt
+from sympy import factorint, primerange
+def smooth_vector(v, P):
+    e = []
+    for p in P:
+        k = 0
+        while v % p == 0: v //= p; k += 1
+        e.append(k)
+    return e if v == 1 else None
+def dependencies(rows):
+    # all GF(2) dependencies among the exponent vectors, by Gaussian elimination with a record of combinations
+    m = len(rows); vecs = [(sum((r[i] & 1) << i for i in range(len(r))), 1 << j) for j, r in enumerate(rows)]
+    deps, pivots = [], {}
+    for v, comb in vecs:
+        while v:
+            top = v.bit_length() - 1
+            if top not in pivots: pivots[top] = (v, comb); break
+            pv, pc = pivots[top]; v ^= pv; comb ^= pc
+        if v == 0: deps.append(comb)
+    return deps
+def factor_with_base(n, P, extra=5):
+    xs, rows = [], []
+    x = isqrt(n) + 1
+    while len(rows) < len(P) + extra:
+        e = smooth_vector(x * x % n, P)
+        if e is not None: xs.append(x); rows.append(e)
+        x += 1
+    for comb in dependencies(rows):
+        idx = [j for j in range(len(rows)) if comb >> j & 1]
+        X = 1; tot = [0] * len(P)
+        for j in idx:
+            X = X * xs[j] % n
+            tot = [a + b for a, b in zip(tot, rows[j])]
+        Y = 1
+        for p, t in zip(P, tot): Y = Y * pow(p, t // 2, n) % n
+        g = gcd(X - Y, n)
+        if 1 < g < n: return g, n // g, [(xs[j], xs[j]**2 % n, factorint(xs[j]**2 % n)) for j in idx]
+    return None
+n = 84923
+print("513^2 mod n =", 513**2 % n, factorint(513**2 % n), "; 537^2 mod n =", 537**2 % n, factorint(537**2 % n))
+X, Y = 513 * 537 % n, 2**5 * 3 * 5**2 * 7
+print("(513*537)^2 = (2^5*3*5^2*7)^2 mod n:", (X * X - Y * Y) % n == 0, "; gcd(X - Y, n) =", gcd(X - Y, n), "=> 84923 =", gcd(X - Y, n), "*", n // gcd(X - Y, n))
+P = list(primerange(2, 30))
+for N in (84923, 1022117, 10967535067):
+    print("factor base primes < 30, n =", N, "->", factor_with_base(N, P)[:2])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+513^2 mod n = 8400 {2: 4, 3: 1, 5: 2, 7: 1} ; 537^2 mod n = 33600 {2: 6, 3: 1, 5: 2, 7: 1}
+(513*537)^2 = (2^5*3*5^2*7)^2 mod n: True ; gcd(X - Y, n) = 163 => 84923 = 163 * 521
+factor base primes < 30, n = 84923 -> (163, 521)
+factor base primes < 30, n = 1022117 -> (1009, 1013)
+factor base primes < 30, n = 10967535067 -> (104723, 104729)
+</pre></div>
+
+== ראו גם ==
+* [[נפה רציונלית]]
+* [[שיטת הפירוק של דיקסון]]
+* [[מספר חלק]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

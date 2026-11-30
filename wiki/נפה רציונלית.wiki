@@ -1,0 +1,86 @@
+ב[[מתמטיקה]], '''הנפה הרציונלית''' (באנגלית: '''Rational sieve''') היא אלגוריתם כללי ל[[פירוק לגורמים]] של מספרים שלמים. היא מקרה פרטי של נפת שדה המספרים הכללית. אף שהיא פחות יעילה מהאלגוריתם הכללי, היא פשוטה יותר מבחינה מושגית, ומשמשת צעד ראשון מועיל להבנת אופן פעולתה של נפת שדה המספרים.{{הערה|name=llmp|1=<span dir="ltr">A. K. Lenstra, H. W. Lenstra Jr., M. S. Manasse, J. M. Pollard, The factorization of the ninth Fermat number, Math. Comp. 61 (1993), 319–349.</span>|כיווון=שמאל}}{{הערה|name=ll|1=<span dir="ltr">A. K. Lenstra, H. W. Lenstra Jr. (eds.), The Development of the Number Field Sieve, Lecture Notes in Math. 1554, Springer (1993).</span>|כיווון=שמאל}}
+
+== השיטה ==
+נניח שמנסים לפרק את המספר הפריק <math>n</math>. בוחרים חסם <math>B</math>, ומגדירים את [[בסיס גורמים|בסיס הגורמים]] <math>P</math>: קבוצת כל הראשוניים הקטנים או שווים ל-<math>B</math>. אחר כך מחפשים מספרים שלמים חיוביים <math>z</math> כך ש-<math>z</math> וגם <math>z+n</math> הם [[מספר חלק|<math>B</math>-חלקים]], כלומר כל גורמיהם הראשוניים שייכים ל-<math>P</math>. לכן אפשר לכתוב, עם מעריכים מתאימים <math>a_i</math> ו-<math>b_i</math>,
+:<math>z=\prod_{p_i\in P}p_i^{a_i},\qquad z+n=\prod_{p_i\in P}p_i^{b_i}.</math>
+אבל <math>z</math> ו-<math>z+n</math> שקולים מודולו <math>n</math>, ולכן כל <math>z</math> כזה נותן יחס כפלי מודולו <math>n</math> בין איברי <math>P</math>:
+:<math>\prod_{p_i\in P}p_i^{a_i}\equiv\prod_{p_i\in P}p_i^{b_i}\pmod n.</math>
+כשמצטברים מספיק יחסים כאלה (בדרך כלל מספיק שמספרם יהיה מעט יותר מגודל <math>P</math>), משתמשים בשיטות של אלגברה ליניארית כדי לכפול יחד יחסים שונים כך שכל המעריכים יהיו זוגיים. כך מתקבלת שקילות ריבועים <math>a^2\equiv b^2\pmod n</math>, שאפשר להפוך לפירוק <math>n=\gcd(a+b,n)\cdot\gcd(a-b,n)</math>. הפירוק עלול להיות טריוויאלי (<math>n=n\cdot1</math>), ואז יש לנסות שוב עם צירוף אחר של יחסים; אבל במזל מתקבל זוג גורמים לא-טריוויאלי והאלגוריתם מסתיים.
+
+== דוגמה ==
+נפרק את <math>n=187</math> בעזרת הנפה הרציונלית. נבחר באופן שרירותי <math>B=7</math>, ובסיס הגורמים הוא <math>P=\{2,3,5,7\}</math>. הצעד הראשון הוא לבדוק אם <math>n</math> מתחלק באחד מאיברי <math>P</math>; אם כן, סיימנו. אבל 187 אינו מתחלק ב-2, 3, 5 או 7. אחר כך מחפשים ערכים מתאימים של <math>z</math>; הראשונים הם 2, 5, 9 ו-56, והם נותנים ארבעה יחסים כפליים מודולו 187:
+:(1) <math>2=2^1\equiv189=3^3\cdot7</math>
+:(2) <math>5=5^1\equiv192=2^6\cdot3</math>
+:(3) <math>9=3^2\equiv196=2^2\cdot7^2</math>
+:(4) <math>56=2^3\cdot7\equiv243=3^5</math>
+יש כמה דרכים שונות בעיקרן לצרף אותם כך שכל המעריכים יהיו זוגיים. למשל, (1)·(4): אחרי הכפל ו[[הופכי כפלי מודולרי|צמצום]] הגורם המשותף 7 (מותר, כי 7 שייך ל-<math>P</math> ולכן כבר ידוע שהוא זר ל-<math>n</math>), מתקבל <math>2^4\equiv3^8\pmod n</math>. הפירוק המתקבל הוא <math>187=\gcd(3^4+2^2,187)\cdot\gcd(3^4-2^2,187)=17\cdot11</math>. לחלופין, יחס (3) כבר בצורה הנכונה: <math>3^2\equiv14^2\pmod n</math>, שנותן <math>187=\gcd(14+3,187)\cdot\gcd(14-3,187)=17\cdot11</math>.
+
+== מגבלות ==
+כמו נפת שדה המספרים הכללית, הנפה הרציונלית אינה יכולה לפרק מספרים מהצורה <math>p^m</math>, כאשר <math>p</math> ראשוני ו-<math>m</math> שלם. זו אינה בעיה גדולה: מספרים כאלה נדירים סטטיסטית, ויש תהליך פשוט ומהיר לבדוק אם מספר נתון הוא מהצורה הזו – למשל לבדוק אם <math>\lfloor n^{1/b}\rfloor^b=n</math> עבור <math>1<b\le\log_2n</math> כלשהו, בעזרת גרסה שלמה של [[שיטת ניוטון-רפסון|שיטת ניוטון]] לחילוץ השורש (ראו [[חזקה מושלמת]]).
+
+הבעיה הגדולה ביותר היא למצוא מספיק ערכי <math>z</math> שעבורם <math>z</math> וגם <math>z+n</math> הם <math>B</math>-חלקים. לכל <math>B</math> נתון, שיעור המספרים ה-<math>B</math>-חלקים יורד במהירות עם גודל המספר. לכן אם <math>n</math> גדול (נניח בן 100 ספרות), יהיה קשה או בלתי אפשרי למצוא מספיק ערכי <math>z</math>. (כבר עבור <math>n=25217=151\cdot167</math>, עם הראשוניים עד 13, החיפוש בקוד בדוגמה עד <math>z<10^6</math> לא מצא מספיק יחסים.) היתרון של נפת שדה המספרים הכללית הוא שבה צריך לחפש מספרים חלקים מסדר גודל <math>\exp\left(C(\log n)^{2/3}(\log\log n)^{1/3}\right)</math> עבור <math>C>0</math> כלשהו, ולא מסדר גודל <math>n</math> כפי שנדרש כאן.{{הערה|name=llmp}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, isqrt
+from sympy import factorint, integer_nthroot, isprime
+n, P = 187, [2, 3, 5, 7]
+smooth = lambda x: all(p in P for p in factorint(x))
+print("187 divisible by a factor-base prime:", any(n % p == 0 for p in P))
+zs = [z for z in range(1, 200) if smooth(z) and smooth(z + n)]
+print("first z with z and z + 187 both 7-smooth:", zs[:4], [(z, factorint(z), z + n, factorint(z + n)) for z in zs[:4]])
+print("(1)*(4): 2 * 56 = 2^4 * 7 and 189 * 243 = 3^8 * 7:", 2 * 56 == 2**4 * 7, 189 * 243 == 3**8 * 7, "; so 2^4 = 3^8 (mod 187):", (2**4 - 3**8) % n == 0)
+print("gcd(3^4 + 2^2, 187) =", gcd(3**4 + 2**2, n), "; gcd(3^4 - 2^2, 187) =", gcd(3**4 - 2**2, n))
+print("(3): 9 = 3^2 and 196 = 14^2; gcd(14 + 3, 187) =", gcd(17, n), "; gcd(14 - 3, 187) =", gcd(11, n))
+def exponent_vector(x, P): f = factorint(x); return [f.get(p, 0) for p in P]
+def rational_sieve(n, P, zmax=10**6):
+    rels = []
+    for z in range(1, zmax):
+        if all(q in P for q in factorint(z)) and all(q in P for q in factorint(z + n)):
+            rels.append((exponent_vector(z, P), exponent_vector(z + n, P)))
+        if len(rels) > len(P) + 3: break
+    # look for a subset whose combined exponents (z side minus z+n side) are all even: brute force over subsets
+    from itertools import combinations
+    for r in range(1, len(rels) + 1):
+        for S in combinations(rels, r):
+            e = [sum(a[i] - b[i] for a, b in S) for i in range(len(P))]
+            if all(x % 2 == 0 for x in e):
+                X = 1; Y = 1
+                for i, p in enumerate(P):
+                    if e[i] > 0: X *= p ** (e[i] // 2)
+                    else: Y *= p ** (-e[i] // 2)
+                g = gcd(X - Y, n)
+                if 1 < g < n: return g, n // g
+    return None
+for N in (187, 1517, 3599, 10403, 25217):
+    print("rational sieve on", N, "with primes <= 13:", rational_sieve(N, [2, 3, 5, 7, 11, 13]))
+def perfect_power(n):
+    for b in range(2, n.bit_length() + 1):
+        r, exact = integer_nthroot(n, b)
+        if exact: return r, b
+    return None
+print("perfect powers are detected by integer roots: 3^20 ->", perfect_power(3**20), "; 7^5 * 11 ->", perfect_power(7**5 * 11))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+187 divisible by a factor-base prime: False
+first z with z and z + 187 both 7-smooth: [2, 5, 9, 56] [(2, {2: 1}, 189, {3: 3, 7: 1}), (5, {5: 1}, 192, {2: 6, 3: 1}), (9, {3: 2}, 196, {2: 2, 7: 2}), (56, {2: 3, 7: 1}, 243, {3: 5})]
+(1)*(4): 2 * 56 = 2^4 * 7 and 189 * 243 = 3^8 * 7: True True ; so 2^4 = 3^8 (mod 187): True
+gcd(3^4 + 2^2, 187) = 17 ; gcd(3^4 - 2^2, 187) = 11
+(3): 9 = 3^2 and 196 = 14^2; gcd(14 + 3, 187) = 17 ; gcd(14 - 3, 187) = 11
+rational sieve on 187 with primes <= 13: (11, 17)
+rational sieve on 1517 with primes <= 13: (37, 41)
+rational sieve on 3599 with primes <= 13: (59, 61)
+rational sieve on 10403 with primes <= 13: (101, 103)
+rational sieve on 25217 with primes <= 13: None
+perfect powers are detected by integer roots: 3^20 -> (59049, 2) ; 7^5 * 11 -> None
+</pre></div>
+
+== ראו גם ==
+* [[בסיס גורמים]]
+* [[שיטת הפירוק של דיקסון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
