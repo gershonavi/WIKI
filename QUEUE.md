@@ -1154,7 +1154,7 @@ Additive number theory:
 - [ ] Lucas–Lehmer–Riesel test
 - [x] Pépin's test
 - [x] Pocklington primality test
-- [ ] Primality certificate
+- [x] Primality certificate
 - [ ] Quadratic Frobenius test
 - [x] Sieve of Sundaram
 - [x] Wheel factorization
