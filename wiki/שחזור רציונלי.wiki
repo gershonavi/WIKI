@@ -1,0 +1,80 @@
+ב[[מתמטיקה]], '''שחזור רציונלי''' (באנגלית: '''rational reconstruction''') היא שיטה שמאפשרת לשחזר [[מספר רציונלי]] מערכו [[חשבון מודולרי|מודולו]] מספר שלם גדול מספיק. השיטה משמשת באלגברה ממוחשבת: מחשבים תוצאה רציונלית (למשל פתרון של מערכת משוואות לינאריות) מודולו ראשוני גדול, או מודולו כמה ראשוניים שמצורפים יחד בעזרת [[משפט השאריות הסיני]], ואז משחזרים ממנה את השבר.
+
+== ניסוח הבעיה ==
+בבעיית השחזור הרציונלי נתון ערך <math>n\equiv r/s\pmod m</math>, כלומר מספר שלם <math>n</math> המקיים <math>ns\equiv r\pmod m</math>. המספר הרציונלי <math>r/s</math> אינו ידוע, והמטרה היא לשחזר אותו מהמידע הנתון.
+
+כדי שהבעיה תהיה פתירה, יש להניח שהמודולוס <math>m</math> גדול מספיק ביחס ל-<math>r</math> ול-<math>s</math>. בדרך כלל מניחים שידוע תחום לערכים האפשריים של <math>r</math> ו-<math>s</math>: <math>|r|<N</math> ו-<math>0<s<D</math> עבור שני פרמטרים <math>N,D</math>. בכל פעם ש-<math>m>2ND</math> וקיים פתרון, הפתרון יחיד (אם <math>r/s</math> ו-<math>r'/s'</math> שני פתרונות, אז <math>m</math> מחלק את <math>rs'-r's</math>, שערכו המוחלט קטן מ-<math>2ND</math>, ולכן הוא אפס), ואפשר למצוא אותו ביעילות.
+
+== פתרון ==
+בשיטה של פול וואנג אפשר לשחזר את <math>r/s</math> מ-<math>n</math> ומ-<math>m</math> בעזרת [[אלגוריתם אוקלידס המורחב]], כך:{{הערה|name=w|1=<span dir="ltr">P. S. Wang, A p-adic algorithm for univariate partial fractions, Proc. SYMSAC '81, ACM (1981), 212–217; P. S. Wang, M. J. T. Guy, J. H. Davenport, P-adic reconstruction of rational numbers, ACM SIGSAM Bulletin 16 (1982), no. 2, 2–3.</span>|כיווון=שמאל}} מציבים <math>v=(m,0)</math> ו-<math>w=(n,1)</math>, וחוזרים על הצעדים הבאים כל עוד הרכיב הראשון של <math>w</math> גדול או שווה ל-<math>N</math>:{{הערה|name=stop|1=<span dir="ltr">The English article says to repeat "until the first component of w becomes ≤ N". Since the bound is |r| < N and no further check of w<sub>1</sub> is made, this is wrong when w<sub>1</sub> = N: for n = 1, m = 5, N = 1, D = 2 it returns 1/1, although |r| < 1 forces r = 0 and there is no solution. In an exhaustive test (m < 160, all N, D with m > 2ND, all n) the stopping rule "w<sub>1</sub> ≤ N" gives a wrong answer in 180018 of 1948038 cases, while "w<sub>1</sub> < N" is always correct.</span>|כיווון=שמאל}} מחשבים <math>q=\left\lfloor v_1/w_1\right\rfloor</math> ו-<math>z=v-qw</math>, ומחליפים: <math>v\leftarrow w</math>, <math>w\leftarrow z</math>.
+
+כאשר <math>w_1<N</math>, הופכים את סימן הרכיב השני אם צריך (<math>w\leftarrow-w</math> אם <math>w_2<0</math>). אם <math>w_2<D</math> ו-<math>\gcd(w_1,w_2)=1</math>, השבר <math>r/s</math> קיים ו-<math>r=w_1</math>, <math>s=w_2</math>; אחרת אין שבר כזה. לאורך כל האלגוריתם מתקיים <math>w_1\equiv nw_2\pmod m</math>.
+
+== דוגמה ==
+<math>-22/37\equiv2704\pmod{10007}</math>. עם <math>N=D=70</math> (ואכן <math>10007>2\cdot70\cdot70=9800</math>) האלגוריתם עובר דרך הזוגות <math>(1895,-3)</math>, <math>(809,4)</math>, <math>(277,-11)</math>, <math>(255,26)</math>, <math>(22,-37)</math>, ולאחר היפוך הסימן מתקבל <math>-22/37</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from fractions import Fraction
+
+def reconstruct(n, m, N, D, strict=True):
+    """Wang's method: the extended Euclidean algorithm on (m, 0) and (n, 1)"""
+    v, w = (m, 0), (n % m, 1)
+    while (w[0] >= N) if strict else (w[0] > N):
+        q = v[0] // w[0]
+        v, w = w, (v[0] - q * w[0], v[1] - q * w[1])
+    if w[1] < 0: w = (-w[0], -w[1])
+    if 0 < w[1] < D and gcd(w[0], w[1]) == 1:
+        return Fraction(w[0], w[1])
+    return None
+
+def brute(n, m, N, D):
+    return {Fraction(r, s) for s in range(1, D) for r in range(-N + 1, N)
+            if gcd(r, s) == 1 and (r - n * s) % m == 0}
+
+# example: recover -22/37 from its residue modulo a prime p > 2 N D
+p = 10007; r, s = -22, 37
+n = r * pow(s, -1, p) % p
+print("-22/37 mod 10007 =", n, "-> reconstructed:", reconstruct(n, p, 70, 70))
+print("steps of the Euclidean algorithm:")
+v, w = (p, 0), (n, 1)
+while w[0] >= 70:
+    q = v[0] // w[0]; v, w = w, (v[0] - q * w[0], v[1] - q * w[1]); print("   ", w)
+
+# exhaustive comparison with brute force, for all moduli m and all bounds with m > 2 N D
+for strict in (True, False):
+    bad = cases = 0; example = None
+    for m in range(2, 160):
+        for N in range(1, 40):
+            for D in range(2, 40):
+                if m <= 2 * N * D: continue
+                for n in range(m):
+                    b = brute(n, m, N, D); a = reconstruct(n, m, N, D, strict)
+                    cases += 1
+                    assert len(b) <= 1                        # uniqueness when m > 2ND
+                    if (a is None and b) or (a is not None and {a} != b):
+                        bad += 1; example = example or (n, m, N, D, a, b)
+    print("stop when w1 %s N: %d cases, %d wrong; first wrong case %s" % ("<" if strict else "<=", cases, bad, example))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+-22/37 mod 10007 = 2704 -> reconstructed: -22/37
+steps of the Euclidean algorithm:
+    (1895, -3)
+    (809, 4)
+    (277, -11)
+    (255, 26)
+    (22, -37)
+stop when w1 < N: 1948038 cases, 0 wrong; first wrong case None
+stop when w1 <= N: 1948038 cases, 180018 wrong; first wrong case (1, 5, 1, 2, Fraction(1, 1), set())
+</pre></div>
+
+== ראו גם ==
+* [[אלגוריתם אוקלידס]]
+* [[משפט השאריות הסיני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

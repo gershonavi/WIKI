@@ -1033,7 +1033,7 @@ Additive number theory:
 - [x] Integer relation algorithm
 - [x] Lehmer's GCD algorithm
 - [x] Pollard's kangaroo algorithm
-- [ ] Rational reconstruction (mathematics)
+- [x] Rational reconstruction (mathematics)
 - [x] Halton sequence
 - [ ] Quasi-Monte Carlo method
 - [ ] Sobol sequence
