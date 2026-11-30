@@ -1029,7 +1029,7 @@ Additive number theory:
 - [x] Ancient Egyptian multiplication
 - [x] Binary GCD algorithm
 - [x] Cornacchia's algorithm
-- [ ] Extended Euclidean algorithm
+- [x] Extended Euclidean algorithm
 - [x] Integer relation algorithm
 - [x] Lehmer's GCD algorithm
 - [x] Pollard's kangaroo algorithm
