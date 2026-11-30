@@ -1,0 +1,90 @@
+בתורת המספרים האלגברית, בעזרת השלמה אפשר לעתים קרובות לצמצם את חקר ה[[סיעוף (מתמטיקה)|סיעוף]] של אידיאל ראשוני למקרה של [[שדה מקומי|שדות מקומיים]], שבו אפשר לבצע ניתוח מפורט יותר בעזרת כלים כמו [[חבורת סיעוף|חבורות סיעוף]]. בערך זה, שדה מקומי הוא לא ארכימדי ובעל שדה שארית סופי.{{הערה|<span dir="ltr">J. W. S. Cassels, Local Fields, London Mathematical Society Student Texts 3, Cambridge University Press (1986); E. Weiss, Algebraic Number Theory, 2nd ed., Chelsea (1976).</span>|כיווון=שמאל}}
+
+== הרחבה לא מסועפת ==
+תהי <math>L/K</math> הרחבת גלואה סופית של שדות מקומיים לא ארכימדיים, עם שדות שארית סופיים <math>\ell/k</math> וחבורת גלואה <math>G</math>. אז התנאים הבאים שקולים:
+# <math>L/K</math> לא מסועפת;
+# <math>\mathcal O_L/\mathfrak p\mathcal O_L</math> שדה, כאשר <math>\mathfrak p</math> האידיאל המקסימלי של <math>\mathcal O_K</math>;
+# <math>[L:K]=[\ell:k]</math>;
+# חבורת האינרציה של <math>G</math> טריוויאלית;
+# אם <math>\pi</math> יוניפורמייזר (אלמנט מקומי) של <math>K</math>, אז <math>\pi</math> הוא גם יוניפורמייזר של <math>L</math>.
+כאשר <math>L/K</math> לא מסועפת, לפי (4) (או (3)), אפשר לזהות את <math>G</math> עם <math>\operatorname{Gal}(\ell/k)</math>, שהיא ציקלית סופית, הנוצרת על ידי הפרובניוס. מכאן נובעת שקילות קטגוריות בין ההרחבות הסופיות הלא מסועפות של שדה מקומי <math>K</math> לבין ההרחבות הסופיות (הספרביליות) של שדה השארית שלו; בפרט לכל <math>n</math> יש ל-<math>K</math> הרחבה לא מסועפת יחידה ממעלה <math>n</math>, הנוצרת על ידי שורשי יחידה מסדר <math>q^n-1</math>.
+
+== הרחבה מסועפת לחלוטין ==
+שוב, תהי <math>L/K</math> הרחבת גלואה סופית של שדות מקומיים לא ארכימדיים עם שדות שארית סופיים <math>\ell/k</math> וחבורת גלואה <math>G</math>. התנאים הבאים שקולים:
+* <math>L/K</math> מסועפת לחלוטין;
+* <math>G</math> מתלכדת עם תת-חבורת האינרציה שלה;
+* <math>L=K[\pi]</math>, כאשר <math>\pi</math> שורש של פולינום אייזנשטיין;
+* הנורמה <math>N(L/K)</math> מכילה יוניפורמייזר של <math>K</math>.
+הקשר לנורמה: <math>v_K(N_{L/K}(x))=f\cdot v_L(x)</math>, כאשר <math>f=[\ell:k]</math>, ולכן לנורמות יש הערכה המתחלקת ב-<math>f</math>, ויוניפורמייזר הוא נורמה רק כאשר <math>f=1</math> (הכיוון ההפוך נובע מתורת שדות המחלקה המקומית). באופן כללי, כל הרחבה סופית <math>L/K</math> היא הרחבה מסועפת לחלוטין של ההרחבה הלא מסועפת המקסימלית <math>L_0</math> שבתוכה.
+
+== בדיקה ==
+הקוד בוחן ב-PARI השלמות <math>L=F_{\mathfrak P}</math> של שדות מספרים שבהם יש ראשוני יחיד <math>\mathfrak P</math> מעל <math>p</math>, כך ש-<math>[L:\mathbb Q_p]=[F:\mathbb Q]</math>. עבור 14 שדות (לא מסועפים, מסועפים לחלוטין ומעורבים, כגון <math>\mathbb Q_3(\zeta_{12})</math> עם <math>e=f=2</math>) הוא בודק שתנאים (2), (3), (5) שקולים ל-<math>e=1</math>, שהפולינום האופייני של יוניפורמייזר של <math>L</math> הוא פולינום אייזנשטיין בדיוק כשההרחבה מסועפת לחלוטין, ושההערכה של הנורמה של יוניפורמייזר היא <math>f</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Unramified and totally ramified extensions of local fields, checked on completions L = F_P of number fields F in
+# which p has a single prime P above it (so L/Q_p has degree n = [F:Q]).
+import cypari2
+pari = cypari2.Pari()
+def local_info(f, p):
+    F = pari.nfinit(f)
+    dec = pari.idealprimedec(F, p)
+    if len(dec) != 1: return None
+    P = dec[0]; n = int(pari.poldegree(f)); e, fr = int(P[2]), int(P[3])
+    # (ii) O_L / p O_L is a field  <=>  p O_L is prime  <=>  e = 1
+    is_field = (e == 1)
+    # a uniformiser of L: an element of P \ P^2
+    pi = pari.idealtwoelt(F, P)[1]
+    vpi = int(pari.idealval(F, pi, P))
+    # (v) p is a uniformiser of L  <=>  v_P(p) = 1
+    p_unif = int(pari.idealval(F, p, P)) == 1
+    # totally ramified: the characteristic polynomial of a uniformiser is Eisenstein; norms have valuation f * v_P
+    charpoly = pari.charpoly(pari.Mod(pari.lift(pari.nfbasistoalg(F, pi)), F[0]))
+    coeffs = [int(x) for x in pari.Vec(charpoly)]
+    eis = vpi == 1 and all(c % p == 0 for c in coeffs[1:]) and coeffs[-1] % (p * p) != 0
+    v_norm = int(pari.valuation(pari.nfeltnorm(F, pi), p))
+    return n, e, fr, is_field, p_unif, eis, v_norm
+fields = [("x^2 + 1", 3), ("x^2 + x + 1", 5), ("x^3 - x - 1", 2), ("polcyclo(7)", 3), ("polsubcyclo(13, 3)", 2),   # unramified
+          ("x^2 - 3", 3), ("x^2 + 2", 2), ("polcyclo(9)", 3), ("polcyclo(8)", 2), ("x^5 - 5", 5), ("x^4 - 2", 2),  # totally ramified
+          ("x^2 + 1", 2), ("polcyclo(12)", 3), ("x^4 + 3", 3)]
+print("%-20s %2s %3s %2s %2s | %-15s %-14s %-24s %-12s" % ("F", "p", "n", "e", "f", "(ii) O/pO field", "(v) p unif.", "uniformiser Eisenstein", "v_p(N(pi))"))
+for fpol, p in fields:
+    r = local_info(pari(fpol), p)
+    if r is None:
+        print("%-20s %2d  (more than one prime above p, skipped)" % (fpol, p)); continue
+    n, e, fr, is_field, p_unif, eis, vn = r
+    kind = "unramified" if e == 1 else ("totally ramified" if fr == 1 else "mixed")
+    print("%-20s %2d %3d %2d %2d | %-15s %-14s %-24s %-12d %s" % (fpol, p, n, e, fr, is_field, p_unif, eis, vn, kind))
+    assert is_field == p_unif == (fr == n) == (e == 1)            # (i)-(iii), (v) agree
+    assert eis == (e == n) and (vn == 1) == (e == n)              # Eisenstein / norm criteria for total ramification
+print("all equivalences hold in these examples")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F                     p   n  e  f | (ii) O/pO field (v) p unif.    uniformiser Eisenstein   v_p(N(pi))  
+x^2 + 1               3   2  1  2 | True            True           False                    2            unramified
+x^2 + x + 1           5   2  1  2 | True            True           False                    2            unramified
+x^3 - x - 1           2   3  1  3 | True            True           False                    3            unramified
+polcyclo(7)           3   6  1  6 | True            True           False                    6            unramified
+polsubcyclo(13, 3)    2   3  1  3 | True            True           False                    3            unramified
+x^2 - 3               3   2  2  1 | False           False          True                     1            totally ramified
+x^2 + 2               2   2  2  1 | False           False          True                     1            totally ramified
+polcyclo(9)           3   6  6  1 | False           False          True                     1            totally ramified
+polcyclo(8)           2   4  4  1 | False           False          True                     1            totally ramified
+x^5 - 5               5   5  5  1 | False           False          True                     1            totally ramified
+x^4 - 2               2   4  4  1 | False           False          True                     1            totally ramified
+x^2 + 1               2   2  2  1 | False           False          True                     1            totally ramified
+polcyclo(12)          3   4  2  2 | False           False          False                    2            mixed
+x^4 + 3               3   4  4  1 | False           False          True                     1            totally ramified
+all equivalences hold in these examples
+</pre></div>
+
+== ראו גם ==
+* [[הלמה של אבהיאנקר]]
+* [[חבורת סיעוף]]
+* [[שדה מקומי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
