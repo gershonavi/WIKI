@@ -1,0 +1,53 @@
+בגאומטריה אריתמטית, '''השערת החסימות האחידה לנקודות רציונליות''' (באנגלית: '''uniform boundedness conjecture for rational points''') טוענת שלכל שדה מספרים <math>K</math> ולכל שלם חיובי <math>g\ge2</math> יש מספר <math>N(K,g)</math>, התלוי רק ב-<math>K</math> וב-<math>g</math>, כך שלכל עקום אלגברי <math>C</math> המוגדר מעל <math>K</math> מגנוס <math>g</math> יש לכל היותר <math>N(K,g)</math> נקודות <math>K</math>-רציונליות. זהו חידוד של [[משפט פאלטינגס]], הקובע שקבוצת הנקודות הרציונליות <math>C(K)</math> סופית.
+
+== התקדמות ==
+ההתקדמות המשמעותית הראשונה לעבר ההשערה הייתה של קפורזו, האריס ומזור: הם הוכיחו שההשערה נכונה בהנחת השערת בומביירי–לאנג.{{הערה|<span dir="ltr">L. Caporaso, J. Harris, B. Mazur, Uniformity of rational points, Journal of the American Mathematical Society 10 (1997), no. 1, 1–35.</span>|כיווון=שמאל}}
+
+== השערה B של מזור ==
+השערה B של מזור היא גרסה חלשה יותר, הטוענת שיש מספר <math>N(K,g,r)</math> כך שלכל עקום <math>C</math> מעל <math>K</math> מגנוס <math>g</math>, שליעקוביאן שלו <math>J_C</math> דרגת [[משפט מורדל–וייל|מורדל–וייל]] <math>r</math> מעל <math>K</math>, מספר הנקודות ה-<math>K</math>-רציונליות של <math>C</math> הוא לכל היותר <math>N(K,g,r)</math>.
+
+מייקל שטול הוכיח את השערה B של מזור לעקומים היפראליפטיים בהנחה הנוספת <math>r\le g-3</math>,{{הערה|<span dir="ltr">M. Stoll, Uniform bounds for the number of rational points on hyperelliptic curves of small Mordell–Weil rank, Journal of the European Mathematical Society 21 (2019), no. 3, 923–956.</span>|כיווון=שמאל}} והתוצאה חודדה על ידי כץ, רבינוף וצורייק-בראון.{{הערה|<span dir="ltr">E. Katz, J. Rabinoff, D. Zureick-Brown, Uniform bounds for the number of rational points on curves of small Mordell–Weil rank, Duke Mathematical Journal 165 (2016), no. 16, 3189–3240.</span> בערך באנגלית נכתב שהחידוד נעשה "ב-2015", אחרי עבודתו של שטול; שני המאמרים הופיעו כטיוטות ב-2013–2015, ובכתבי העת – מאמר כץ–רבינוף–צורייק-בראון ב-2016 ומאמר שטול ב-2019.}} שתי העבודות מבוססות על שיטת שבוטי. השערה B של מזור הוכרעה על ידי דימיטרוב, גאו והבגר ב-2021, בעזרת עבודה קודמת של גאו והבגר על השערת בוגומולוב הגאומטרית ועבודה של גאו על העתקות בטי, במקום שיטת שבוטי.{{הערה|<span dir="ltr">V. Dimitrov, Z. Gao, P. Habegger, Uniformity in Mordell–Lang for curves, Annals of Mathematics 194 (2021), no. 1, 237–298.</span>|כיווון=שמאל}}
+
+== נתונים מספריים ==
+הקוד מחפש, בעזרת הפונקציה <code>hyperellratpoints</code> של PARI, את כל הנקודות הרציונליות מגובה עד 2000 על 1500 עקומים אקראיים מגנוס 2 מהצורה <math>y^2=f(x)</math>, <math>\deg f=6</math>, עם מקדמים בין <math>-4</math> ל-4. רוב העקומים בעלי מעט נקודות (ל-453 אין נקודה כלל בטווח החיפוש), והמספר הגדול ביותר שנמצא הוא 20. עקומים עם מאות נקודות ידועים, אבל הם נבנים במיוחד ומקדמיהם גדולים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Rational points on genus-2 curves y^2 = f(x), deg f = 6, with small coefficients: PARI's hyperellratpoints finds all
+# points of naive height up to a bound.  Faltings: each C(Q) is finite; the uniform boundedness conjecture predicts a
+# bound depending only on the genus.  We tabulate how many points small curves have.
+import cypari2, random
+from collections import Counter
+pari = cypari2.Pari()
+random.seed(11)
+x = pari('x')
+counts = Counter(); best = (0, None)
+tried = 0
+while tried < 1500:
+    co = [random.randint(-4, 4) for _ in range(7)]
+    if co[0] == 0: continue
+    f = sum(c * x ** (6 - i) for i, c in enumerate(co))
+    if pari.poldisc(f) == 0: continue                 # need a smooth curve (squarefree f)
+    tried += 1
+    pts = pari.hyperellratpoints(f, 2000)            # affine points with height <= 2000, plus points at infinity
+    n = len(pts) + (2 if pari.issquare(co[0]) else 0)
+    counts[n] += 1
+    if n > best[0]: best = (n, co)
+print("1500 random genus-2 curves y^2 = f(x), coefficients in [-4, 4], points of height <= 2000:")
+print("   distribution of #points:", sorted(counts.items()))
+print("   most points: %d on y^2 = %s" % (best[0], pari.Pol(best[1])))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+1500 random genus-2 curves y^2 = f(x), coefficients in [-4, 4], points of height <= 2000:
+   distribution of #points: [(0, 453), (1, 123), (2, 421), (3, 88), (4, 207), (5, 42), (6, 80), (7, 15), (8, 32), (9, 7), (10, 15), (11, 2), (12, 11), (16, 1), (18, 2), (20, 1)]
+   most points: 20 on y^2 = 4*x^6 - 2*x^5 - 2*x^3 - 4*x^2 - x + 4
+</pre></div>
+
+== ראו גם ==
+* [[משפט פאלטינגס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
