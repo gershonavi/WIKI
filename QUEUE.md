@@ -923,7 +923,7 @@ Additive number theory:
 - [ ] Bauerian extension
 - [ ] Birch–Tate conjecture
 - [x] Broken diagonal
-- [ ] Continued fraction factorization
+- [x] Continued fraction factorization
 - [x] Dudley triangle
 - [ ] Fundamental theorem of ideal theory in number fields
 - [x] Gaussian rational
