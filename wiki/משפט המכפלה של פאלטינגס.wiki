@@ -1,0 +1,70 @@
+בגאומטריה אריתמטית, '''משפט המכפלה של פאלטינגס''' (באנגלית: '''Faltings' product theorem''') נותן תנאים מספיקים לכך שתת-יריעה של מכפלת מרחבים פרויקטיביים תהיה מכפלה של יריעות במרחבים הפרויקטיביים. גרד פאלטינגס הציג אותו ב-1991,{{הערה|name=f|1=<span dir="ltr">G. Faltings, Diophantine approximation on abelian varieties, Annals of Mathematics (2) 133 (1991), no. 3, 549–576.</span>|כיווון=שמאל}} בהוכחתו להשערה של לאנג, שלפיה לתת-יריעה של יריעה אבלית שאינה מכילה הזזות של תת-יריעות אבליות לא טריוויאליות יש רק מספר סופי של נקודות רציונליות. יאן-הנדריק אוורטסה (1995) ורוברטו פרטי (1996) נתנו גרסאות מפורשות של המשפט.{{הערה|<span dir="ltr">J.-H. Evertse, An explicit version of Faltings' product theorem and an improvement of Roth's lemma, Acta Arithmetica 73 (1995), no. 3, 215–248; R. Ferretti, An effective version of Faltings' product theorem, Forum Mathematicum 8 (1996), no. 4, 401–427.</span>|כיווון=שמאל}}
+
+== רקע: האינדקס ==
+יהי <math>P</math> פולינום רב-הומוגני ממולטי-דרגה <math>(d_1,\dots,d_m)</math> על <math>\mathbb P^{n_1}\times\cdots\times\mathbb P^{n_m}</math>. ה'''אינדקס''' של <math>P</math> בנקודה <math>x</math> הוא המינימום של <math>i_1/d_1+\cdots+i_m/d_m</math> על כל הנגזרות החלקיות מסדרים <math>(i_1,\dots,i_m)</math> (ביחס למשתנים של הגורמים השונים) שאינן מתאפסות ב-<math>x</math>. זהו מושג ה"ריבוי המשוקלל" שמופיע כבר ב[[משפט רות]]: שם בונים פולינום בעל אינדקס גבוה בנקודה <math>(\alpha,\dots,\alpha)</math>, ו"הלמה של רות" אומרת שאינדקס של פולינום עם מקדמים קטנים בנקודה רציונלית עם מכנים גדולים חייב להיות קטן, כשהיחסים <math>d_1/d_2,\dots,d_{m-1}/d_m</math> גדולים.
+
+== המשפט ==
+יהי <math>Z_\sigma</math> אוסף הנקודות שבהן האינדקס של <math>P</math> הוא לפחות <math>\sigma</math>. משפט המכפלה אומר, בקירוב, שאם היחסים <math>d_1/d_2,\dots,d_{m-1}/d_m</math> גדולים מספיק (ביחס ל-<math>\varepsilon>0</math> ולממדים <math>n_i</math>), אז כל רכיב אי-פריק <math>Z</math> של <math>Z_\sigma</math> שאינו מוכל ב-<math>Z_{\sigma+\varepsilon}</math> הוא מכפלה <math>Z=Z_1\times\cdots\times Z_m</math> של תת-יריעות <math>Z_i\subseteq\mathbb P^{n_i}</math>, ודרגותיו חסומות במונחים של <math>d_i</math> ו-<math>\sigma</math>.{{הערה|name=f}} המשפט מחליף את הלמה של רות, שבה כל <math>n_i=1</math> והנקודה היא נקודה בודדת, ומאפשר לבצע את טיעון הקירוב הדיופנטי על יריעות כלליות. בהוכחת השערת לאנג, פאלטינגס משתמש בו כדי להראות שהקבוצה שבה פולינום עזר בעל אינדקס גבוה "נתקע" היא מכפלה, ואז לרדת באינדוקציה על הממד.
+
+== דוגמה ==
+ב-<math>\mathbb P^1\times\mathbb P^1</math> עם <math>d_1\gg d_2</math>: הפולינום <math>(x-3)^{d_1}</math> בעל אינדקס 1 לאורך הישר <math>\{3\}\times\mathbb P^1</math>, שהוא מכפלה. לעומת זאת לאורך עקום שאינו מכפלה, כמו האלכסון <math>y=x</math>, הפולינום <math>(x-y)^{d_2}</math> בעל אינדקס <math>d_2/d_1</math> בלבד, וזה המקסימום: אם האינדקס לאורך האלכסון לפחות <math>\sigma</math>, אז <math>\partial_x^iP=0</math> על האלכסון לכל <math>i<\sigma d_1</math>, ולכן <math>(x-y)^{\lceil\sigma d_1\rceil}</math> מחלק את <math>P</math>, וזה אפשרי רק אם <math>\sigma d_1\le d_2</math>. הקוד פותר את המערכת הליניארית עבור המקדמים של <math>P</math> ומוצא את האינדקס המקסימלי לאורך כמה עקומים: 1 לאורך ישרים אנכיים ואופקיים, ו-<math>d_2/d_1</math> לאורך האלכסון ולאורך הגרפים <math>y=x^2</math> ו-<math>y=2x+1</math>. כש-<math>d_1/d_2</math> גדל, רק מכפלות נשארות בעלות אינדקס גבוה.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The phenomenon behind Faltings' product theorem in P^1 x P^1: a polynomial P(x, y) of bidegree (d1, d2) with
+# d1 >> d2 can vanish to high index along a product curve ({a} x P^1 or P^1 x {b}), but along a curve that is not
+# a product (the diagonal, a graph y = x^2, ...) its index is at most about d2/d1.
+# index of P at a point = min{ i/d1 + j/d2 : d^i/dx^i d^j/dy^j P != 0 there }.
+from fractions import Fraction as F
+from sympy import symbols, diff, Matrix, Poly, expand, Rational
+x, y, t = symbols('x y t')
+def max_index_along(curve, d1, d2):
+    """largest sigma such that some nonzero P of bidegree <= (d1, d2) has index >= sigma at every point of the curve"""
+    cx, cy = curve
+    mons = [(a, b) for a in range(d1 + 1) for b in range(d2 + 1)]
+    cs = symbols('c0:%d' % len(mons))
+    P = sum(c * x ** a * y ** b for c, (a, b) in zip(cs, mons))
+    weights = sorted({F(i, d1) + F(j, d2) for i in range(d1 + 1) for j in range(d2 + 1)})
+    best = F(0)
+    for sigma in weights[1:]:
+        rows = []
+        for i in range(d1 + 1):
+            for j in range(d2 + 1):
+                if F(i, d1) + F(j, d2) < sigma:
+                    D = diff(P, x, i, y, j).subs({x: cx, y: cy}, simultaneous=True)
+                    for coeff in Poly(expand(D), t).all_coeffs():          # identically zero in t
+                        rows.append([Poly(coeff, *cs).coeff_monomial(c) for c in cs])
+        if Matrix(rows).rank() < len(cs):
+            best = sigma
+        else:
+            break
+    return best
+curves = {"vertical line {3} x P^1": (3, t), "horizontal line P^1 x {5}": (t, 5),
+          "diagonal y = x": (t, t), "graph y = x^2": (t, t ** 2), "graph y = 2x + 1": (t, 2 * t + 1)}
+for d1, d2 in ((4, 2), (8, 2), (12, 2), (9, 3)):
+    print("bidegree (%d, %d):" % (d1, d2), ";  ".join("%s: %s" % (name, max_index_along(c, d1, d2)) for name, c in curves.items()))
+# extremal polynomials: (x - 3)^d1 has index 1 along the vertical line, (x - y)^d2 has index d2/d1 along the diagonal
+d1, d2 = 12, 2
+def index_at(P, pt):
+    return min(F(i, d1) + F(j, d2) for i in range(d1 + 1) for j in range(d2 + 1)
+               if diff(P, x, i, y, j).subs({x: pt[0], y: pt[1]}) != 0)
+print("index of (x - 3)^12 at (3, 7):", index_at((x - 3) ** 12, (3, 7)), "; index of (x - y)^2 at (5, 5):", index_at((x - y) ** 2, (5, 5)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+bidegree (4, 2): vertical line {3} x P^1: 1;  horizontal line P^1 x {5}: 1;  diagonal y = x: 1/2;  graph y = x^2: 1/2;  graph y = 2x + 1: 1/2
+bidegree (8, 2): vertical line {3} x P^1: 1;  horizontal line P^1 x {5}: 1;  diagonal y = x: 1/4;  graph y = x^2: 1/4;  graph y = 2x + 1: 1/4
+bidegree (12, 2): vertical line {3} x P^1: 1;  horizontal line P^1 x {5}: 1;  diagonal y = x: 1/6;  graph y = x^2: 1/6;  graph y = 2x + 1: 1/6
+bidegree (9, 3): vertical line {3} x P^1: 1;  horizontal line P^1 x {5}: 1;  diagonal y = x: 1/3;  graph y = x^2: 1/3;  graph y = 2x + 1: 1/3
+index of (x - 3)^12 at (3, 7): 1 ; index of (x - y)^2 at (5, 5): 1/6
+</pre></div>
+
+== ראו גם ==
+* [[משפט רות]]
+* [[קירוב דיופנטי]]
+* [[משפט פאלטינגס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]

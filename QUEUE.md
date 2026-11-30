@@ -576,7 +576,7 @@ Additive number theory:
 - [x] Erdős–Fuchs theorem
 - [x] Erdős–Szemerédi theorem
 - [x] Euclid–Euler theorem (קיים: מספר משוכלל)
-- [ ] Faltings' product theorem
+- [x] Faltings' product theorem
 - [x] Freiman's theorem
 - [x] Glaisher's theorem
 - [x] Hilbert's irreducibility theorem
