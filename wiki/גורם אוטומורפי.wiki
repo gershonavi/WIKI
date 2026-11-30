@@ -1,0 +1,75 @@
+ב[[מתמטיקה]], '''גורם אוטומורפי''' (באנגלית: '''automorphic factor''') הוא סוג מסוים של פונקציה אנליטית, המוגדרת על תת-חבורות של <math>\mathrm{SL}(2,\mathbb R)</math>, המופיעה בתורת התבניות המודולריות. המקרה הכללי, לחבורות כלליות, נסקר בערך "גורם אוטומורפיות".
+
+== הגדרה ==
+גורם אוטומורפי ממשקל <math>k</math> הוא פונקציה <math>\nu:\Gamma\times\mathbb H\to\mathbb C</math> המקיימת את ארבע התכונות שלהלן. כאן <math>\mathbb H</math> חצי המישור העליון, ו-<math>\Gamma</math> תת-חבורה של <math>\mathrm{SL}(2,\mathbb R)</math>, למשל [[חבורה פוקסיאנית]]. איבר <math>\gamma\in\Gamma</math> הוא מטריצה <math>\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}</math> עם מקדמים ממשיים ו-<math>ad-bc=1</math>.
+# עבור <math>\gamma\in\Gamma</math> קבוע, <math>\nu(\gamma,z)</math> פונקציה הולומורפית של <math>z\in\mathbb H</math>.
+# לכל <math>z\in\mathbb H</math> ו-<math>\gamma\in\Gamma</math>, <math>|\nu(\gamma,z)|=|cz+d|^k</math>, עבור מספר ממשי קבוע <math>k</math>.
+# לכל <math>z\in\mathbb H</math> ו-<math>\gamma,\delta\in\Gamma</math>, <math>\nu(\gamma\delta,z)=\nu(\gamma,\delta z)\,\nu(\delta,z)</math>, כאשר <math>\delta z</math> טרנספורמציית מביוס.
+# אם <math>-I\in\Gamma</math>, אז לכל <math>z</math> ו-<math>\gamma</math>, <math>\nu(-\gamma,z)=\nu(\gamma,z)</math>.
+
+== תכונות ==
+כל גורם אוטומורפי ניתן לכתיבה בצורה <math>\nu(\gamma,z)=\upsilon(\gamma)(cz+d)^k</math> עם <math>|\upsilon(\gamma)|=1</math> (כאשר <math>(cz+d)^k</math> מחושב בענף הראשי). הפונקציה <math>\upsilon:\Gamma\to S^1</math> נקראת '''מערכת מכפילים'''. ברור ש-<math>\upsilon(I)=1</math>, ואם <math>-I\in\Gamma</math> אז <math>\upsilon(-I)=e^{-i\pi k}</math>, השווה ל-<math>(-1)^k</math> כאשר <math>k</math> שלם. כאשר <math>k</math> אינו שלם, <math>\upsilon</math> בדרך כלל אינה הומומורפיזם: תנאי הקוציקל מתורגם ל-<math>\upsilon(\gamma\delta)=\sigma_k(\gamma,\delta)\upsilon(\gamma)\upsilon(\delta)</math> עם גורם תיקון <math>\sigma_k(\gamma,\delta)=e^{2\pi ikw(\gamma,\delta)}</math>, <math>w\in\{-1,0,1\}</math>, הנובע מבחירת הענף הראשי של החזקות.{{הערה|<span dir="ltr">R. A. Rankin, Modular Forms and Functions, Cambridge University Press (1977), chapter 3.</span>|כיווון=שמאל}}
+
+== הכללה מרוכבת ==
+יש גורמים אוטומורפיים לא הולומורפיים מהצורה <math>\nu(\gamma,z)=\upsilon(\gamma)(cz+d)^\alpha(c\bar z+d)^\beta</math>, כאשר <math>\alpha,\beta\in\mathbb C</math> "משקלים" כלליים. תנאי הקוציקל מצטמצם ל-<math>\upsilon(\gamma\delta)=\upsilon(\gamma)\upsilon(\delta)</math> אם <math>\alpha-\beta\in\mathbb Z</math>. עבור החבורה המודולרית <math>\Gamma=\mathrm{SL}_2(\mathbb Z)</math> ו-<math>\operatorname{Re}\alpha,\operatorname{Re}\beta\in[0,1)</math>, יש מערכת מכפילים עם
+: <math>\upsilon\begin{pmatrix}1&1\\0&1\end{pmatrix}=e^{i\frac\pi6(\alpha-\beta)},\qquad\upsilon\begin{pmatrix}0&-1\\1&0\end{pmatrix}=e^{-i\frac\pi2(\alpha-\beta)}.</math>
+עבור [[פונקציית אטא של דדקינד]] <math>\eta(z)</math>, הפונקציה <math>f_{\alpha,\beta}(z)=\eta(z)^{2\alpha}\overline{\eta(z)^{2\bar\beta}}</math> מקיימת <math>f_{\alpha,\beta}(\gamma z)=\nu(\gamma,z)f_{\alpha,\beta}(z)</math> לכל <math>\gamma\in\mathrm{SL}_2(\mathbb Z)</math>.{{הערה|<span dir="ltr">P. C. Pasles, Multiplier systems, Acta Arithmetica 108 (2003), no. 3, 235–243.</span>|כיווון=שמאל}}
+
+== בדיקה ==
+הקוד מגדיר <math>f=\eta^{2\alpha}</math> עבור <math>\alpha=1/3</math>, בעזרת ענף הולומורפי של <math>\log\eta</math>, ומגדיר <math>\nu(\gamma,z)=f(\gamma z)/f(z)</math>. הוא מוודא שהמכפילים על <math>T</math> ועל <math>S</math> הם <math>e^{i\pi\alpha/6}</math> ו-<math>e^{-i\pi\alpha/2}</math>, ועבור 20 זוגות אקראיים ב-<math>\mathrm{SL}_2(\mathbb Z)</math>: ש-<math>|\nu(\gamma,z)|=|cz+d|^\alpha</math>, ש-<math>\nu(\gamma,z)/(cz+d)^\alpha</math> אינו תלוי ב-<math>z</math>, ושיחס הקוציקל מתקיים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Automorphic factors from powers of the Dedekind eta function: f = eta^(2 alpha) with log eta(z) = pi i z/12 +
+# sum log(1 - q^n) (a holomorphic branch on the upper half plane).  For gamma in SL_2(Z) put nu(gamma, z) = f(gamma z)/f(z).
+# Checks: |nu(gamma, z)| = |cz + d|^alpha, nu(gamma, z)/(cz + d)^alpha does not depend on z (a multiplier system),
+# the cocycle relation nu(gamma delta, z) = nu(gamma, delta z) nu(delta, z), and the multipliers on T and S.
+from mpmath import mp, mpc, mpf, exp, log, pi, fabs
+import random
+mp.dps = 30
+I = mpc(0, 1)
+def log_eta(z):
+    q = exp(2 * pi * I * z)
+    return pi * I * z / 12 + sum(log(1 - q ** n) for n in range(1, 400))
+def f(z, alpha): return exp(2 * alpha * log_eta(z))
+act = lambda g, z: (g[0] * z + g[1]) / (g[2] * z + g[3])
+mulm = lambda g, h: (g[0] * h[0] + g[1] * h[2], g[0] * h[1] + g[1] * h[3], g[2] * h[0] + g[3] * h[2], g[2] * h[1] + g[3] * h[3])
+def nu(g, z, alpha): return f(act(g, z), alpha) / f(z, alpha)
+def principal_pow(w, a): return exp(a * log(w))            # (cz+d)^alpha with the principal branch
+alpha = mpf(1) / 3
+T, S = (1, 1, 0, 1), (0, -1, 1, 0)
+z0 = mpc('0.17', '1.3')
+print("alpha = 1/3:  multiplier on T: %s   (expected e^(i pi alpha/6) = %s)" % (mp.nstr(nu(T, z0, alpha), 12), mp.nstr(exp(I * pi * alpha / 6), 12)))
+print("              multiplier on S: %s   (expected e^(-i pi alpha/2) = %s)"
+      % (mp.nstr(nu(S, z0, alpha) / principal_pow(z0, alpha), 12), mp.nstr(exp(-I * pi * alpha / 2), 12)))
+random.seed(3)
+gens = [T, S, (1, -1, 0, 1)]
+def rand_elt():
+    g = (1, 0, 0, 1)
+    for _ in range(random.randint(1, 5)): g = mulm(g, random.choice(gens))
+    return g
+ok_abs = ok_mult = ok_coc = 0
+for _ in range(20):
+    g, h = rand_elt(), rand_elt()
+    z1, z2 = mpc(random.uniform(-.5, .5), random.uniform(.8, 1.5)), mpc(random.uniform(-.5, .5), random.uniform(.8, 1.5))
+    c, d = g[2], g[3]
+    ok_abs += fabs(fabs(nu(g, z1, alpha)) - fabs(c * z1 + d) ** alpha) < mpf(10) ** -20
+    ok_mult += fabs(nu(g, z1, alpha) / principal_pow(c * z1 + d, alpha) - nu(g, z2, alpha) / principal_pow(c * z2 + d, alpha)) < mpf(10) ** -20
+    ok_coc += fabs(nu(mulm(g, h), z1, alpha) - nu(g, act(h, z1), alpha) * nu(h, z1, alpha)) < mpf(10) ** -20
+print("20 random pairs in SL_2(Z): |nu| = |cz+d|^alpha: %d/20; nu/(cz+d)^alpha independent of z: %d/20; cocycle relation: %d/20"
+      % (ok_abs, ok_mult, ok_coc))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+alpha = 1/3:  multiplier on T: (0.984807753012 + 0.173648177667j)   (expected e^(i pi alpha/6) = (0.984807753012 + 0.173648177667j))
+              multiplier on S: (0.866025403784 - 0.5j)   (expected e^(-i pi alpha/2) = (0.866025403784 - 0.5j))
+20 random pairs in SL_2(Z): |nu| = |cz+d|^alpha: 20/20; nu/(cz+d)^alpha independent of z: 20/20; cocycle relation: 20/20
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית אטא של דדקינד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

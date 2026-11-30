@@ -838,7 +838,7 @@ Additive number theory:
 - [x] Thue's lemma
 - [x] Totative
 - [x] Almost holomorphic modular form
-- [ ] Automorphic factor
+- [x] Automorphic factor
 - [x] Congruence ideal
 - [x] Doi–Naganuma lifting
 - [ ] Drinfeld reciprocity
