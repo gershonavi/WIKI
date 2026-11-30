@@ -249,7 +249,7 @@
 * [מספר משובע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%91%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered heptagonal number
 * [מספר משולשי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered triangular number
 * [מספר מתומן ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octagonal number
-* [מספר מתושע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A9%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
+* [מספר מתושע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A9%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered nonagonal number
 * [מספר צורני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99.md) – Figurate number
 * [מספר ריבועי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered square number
 
