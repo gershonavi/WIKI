@@ -621,7 +621,7 @@ Additive number theory:
 - [x] Carlitz exponential
 - [ ] Class formation
 - [x] Compatible system of ℓ-adic representations
-- [ ] Conductor of an abelian variety
+- [x] Conductor of an abelian variety
 - [x] Eisenstein sum
 - [x] Elementary number
 - [x] Elliptic Gauss sum
