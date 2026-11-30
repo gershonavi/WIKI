@@ -948,7 +948,7 @@ Additive number theory:
 - [x] Super-prime
 - [ ] Toida's conjecture
 - [ ] Undulating number
-- [ ] Yamamoto's reciprocity law
+- [x] Yamamoto's reciprocity law
 - [ ] Chebotarev theorem on roots of unity
 - [ ] Ferrero–Washington theorem
 - [ ] Gross–Koblitz formula

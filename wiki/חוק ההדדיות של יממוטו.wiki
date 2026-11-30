@@ -1,0 +1,46 @@
+ב[[מתמטיקה]], '''חוק ההדדיות של יממוטו''' (באנגלית: '''Yamamoto's reciprocity law''') הוא [[חוק הדדיות]] הקשור ל[[חבורת מחלקות האידיאלים|מספרי המחלקה]] של [[שדה ריבועי|שדות ריבועיים]], שהוצג על ידי יושיהיקו יממוטו (1986) במאמר העוסק בשקילויות מודולו <math>2^i</math> (<math>i=3,4</math>) של מספרי מחלקה של שדות ריבועיים.{{הערה|name=y|1=<span dir="ltr">Y. Yamamoto, Congruences modulo 2<sup>i</sup> (i = 3, 4) for the class numbers of quadratic fields, in: Proceedings of the International Conference on Class Numbers and Fundamental Units of Algebraic Number Fields (Katata, 1986), Nagoya Univ. (1986), 205–215; K. S. Williams, On Yamamoto's reciprocity law, Proc. Amer. Math. Soc. 111 (1991), 607–609.</span>|כיווון=שמאל}}
+
+== המחשה ==
+חוקים מסוג זה עוסקים בחזקה של 2 המחלקת מספרי מחלקה כמו <math>h(-4pq)</math>, עבור ראשוניים <math>p,q</math> בעלי שאריות מתאימות מודולו 8. הקוד בדוגמה מחשב את מספר המחלקה <math>h(D)</math> של התבניות הריבועיות הבינאריות המוגדרות חיובית בעלות דיסקרימיננטה <math>D<0</math>, על ידי ספירת התבניות המצומצמות, ובודק את השאריות של <math>h(-4pq)</math> מודולו 16 עבור ראשוניים <math>p,q<600</math> השקולים ל-1 מודולו 8 עם <math>\left(\frac pq\right)=1</math>: בכל 132 המקרים <math>h(-4pq)</math> מתחלק ב-16.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import primerange, legendre_symbol
+from collections import Counter
+
+def h(D):
+    """class number of primitive positive definite binary quadratic forms of discriminant D < 0 (reduced forms)"""
+    c, a = 0, 1
+    while 3 * a * a <= -D:
+        for b in range(-a + 1, a + 1):
+            if (b * b - D) % (4 * a) == 0:
+                cc = (b * b - D) // (4 * a)
+                if cc >= a and gcd(gcd(a, abs(b)), cc) == 1 and not (b < 0 and a == cc):
+                    c += 1
+        a += 1
+    return c
+
+print("h(-4) = %d, h(-20) = %d, h(-56) = %d, h(-84) = %d" % (h(-4), h(-20), h(-56), h(-84)))
+# class numbers h(-4pq) for primes p, q = 1 (mod 8) with (p/q) = 1: their residues modulo 16
+P = [p for p in primerange(3, 600) if p % 8 == 1]
+res = Counter()
+for i, p in enumerate(P):
+    for q in P[i + 1:]:
+        if legendre_symbol(p, q) == 1:
+            res[h(-4 * p * q) % 16] += 1
+print("p, q < 600, p = q = 1 (mod 8), (p/q) = 1: h(-4pq) mod 16 ->", dict(res))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+h(-4) = 1, h(-20) = 2, h(-56) = 4, h(-84) = 4
+p, q < 600, p = q = 1 (mod 8), (p/q) = 1: h(-4pq) mod 16 -> {0: 132}
+</pre></div>
+
+== ראו גם ==
+* [[חבורת מחלקות האידיאלים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
