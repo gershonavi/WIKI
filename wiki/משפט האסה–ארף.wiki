@@ -1,0 +1,89 @@
+ב[[מתמטיקה]], ובפרט ב[[תורת שדות המחלקה המקומית]], '''משפט האסה–ארף''' (באנגלית: '''Hasse–Arf theorem''') הוא תוצאה על הקפיצות בסינון של חבורת גלואה של הרחבת גלואה סופית לפי חבורות הסיעוף העליונות. מקרה פרטי, כששדות השאריות סופיים, הוכח במקור על ידי הלמוט האסה, והתוצאה הכללית הוכחה על ידי ג'אהיט ארף.{{הערה|<span dir="ltr">H. Hasse, Führer, Diskriminante und Verzweigungskörper relativ-Abelscher Zahlkörper, J. reine angew. Math. 162 (1930), 169–184; H. Hasse, Normenresttheorie galoisscher Zahlkörper mit Anwendungen auf Führer und Diskriminante abelscher Zahlkörper, J. Fac. Sci. Tokyo 2 (1934), 477–498; C. Arf, Untersuchungen über reinverzweigte Erweiterungen diskret bewerteter perfekter Körper, J. reine angew. Math. 181 (1939), 1–44.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+=== חבורות סיעוף גבוהות ===
+המשפט עוסק בחבורות הסיעוף הגבוהות במספור עליון של הרחבה אבלית סופית <math>L/K</math>. נניח ש-<math>L/K</math> הרחבת גלואה סופית, ש-<math>v_K</math> הערכה בדידה מנורמלת של <math>K</math>, ששדה השאריות שלה ממאפיין <math>p>0</math>, ושיש לה הרחבה יחידה ל-<math>L</math>, נאמר <math>w</math>. נסמן ב-<math>v_L</math> את ההערכה המנורמלת המתאימה <math>ew</math> של <math>L</math>, וב-<math>\mathcal O</math> את חוג ההערכה של <math>L</math>. תהי <math>G</math> חבורת גלואה של <math>L/K</math>, ונגדיר את חבורת הסיעוף ה-<math>s</math>-ית לכל ממשי <math>s\ge-1</math>:
+: <math>G_s(L/K)=\{\sigma\in G:\ v_L(\sigma a-a)\ge s+1\ \text{לכל}\ a\in\mathcal O\}.</math>
+למשל, <math>G_{-1}</math> היא חבורת גלואה <math>G</math>. כדי לעבור למספור העליון מגדירים את הפונקציה <math>\psi_{L/K}</math>, ההפוכה לפונקציית הרבראן
+: <math>\eta_{L/K}(s)=\int_0^s\frac{dx}{[G_0:G_x]},</math>
+ואז <math>G^t(L/K)=G_s(L/K)</math> כאשר <math>s=\psi_{L/K}(t)</math>. חבורות אלה מוגדרות לכל ממשי <math>t\ge-1</math>, אבל מכיוון ש-<math>v_L</math> בדידה הן משתנות בקפיצות בדידות. אומרים ש-<math>t</math> הוא '''קפיצה''' של הסינון <math>\{G^t(L/K)\}</math> אם <math>G^t(L/K)\ne G^u(L/K)</math> לכל <math>u>t</math>.
+
+=== המשפט ===
+אם <math>L/K</math> אבלית, כל הקפיצות של הסינון <math>\{G^t(L/K):t\ge-1\}</math> הן שלמים.
+
+== דוגמה ==
+נניח ש-<math>G</math> ציקלית מסדר <math>p^n</math>, כאשר <math>p</math> מאפיין השאריות, ותהי <math>G(i)</math> תת-החבורה של <math>G</math> מסדר <math>p^{n-i}</math>. המשפט אומר שיש שלמים חיוביים <math>i_0,i_1,\ldots,i_{n-1}</math> כך ש-
+: <math>G_0=\cdots=G_{i_0}=G=G^0=\cdots=G^{i_0}</math>
+: <math>G_{i_0+1}=\cdots=G_{i_0+pi_1}=G(1)=G^{i_0+1}=\cdots=G^{i_0+i_1}</math>
+: <math>G_{i_0+pi_1+1}=\cdots=G_{i_0+pi_1+p^2i_2}=G(2)=G^{i_0+i_1+1}</math>
+: <math>\vdots</math>
+: <math>G_{i_0+pi_1+\cdots+p^{n-1}i_{n-1}+1}=1=G^{i_0+\cdots+i_{n-1}+1}.</math>
+
+== הרחבות לא אבליות ==
+בהרחבות לא אבליות הקפיצות במספור העליון אינן חייבות להיות שלמות. ז'אן-פייר סר נתן דוגמה להרחבה מסועפת לחלוטין שחבורת גלואה שלה היא [[חבורת הקווטרניונים]] <math>Q_8</math>, עם <math>G_0=G_1=Q_8</math>, <math>G_2=G_3=\mathbb Z/2</math> ו-<math>G_4=1</math>. במספור העליון <math>G^n=Q_8</math> עבור <math>n\le1</math>, <math>G^n=\mathbb Z/2</math> עבור <math>1<n\le3/2</math>, ו-<math>G^n=1</math> עבור <math>n>3/2</math>, כלומר יש קפיצה בערך הלא שלם <math>3/2</math>.{{הערה|<span dir="ltr">J.-P. Serre, Local Fields, Graduate Texts in Mathematics 67, Springer (1979), ch. IV §3; J. Neukirch, Algebraic Number Theory, Springer (1999).</span>|כיווון=שמאל}}
+
+== בדיקה מספרית ==
+הקוד מחשב את פונקציית הרבראן מסדרת הגדלים <math>|G_0|,|G_1|,\ldots</math> ומוצא את הקפיצות העליונות: בדוגמה של <math>Q_8</math> הן 1 ו-<math>3/2</math>. עבור ההרחבות הציקלוטומיות <math>\mathbb Q_p(\zeta_{p^n})/\mathbb Q_p</math> (אבליות), שבהן <math>i(\sigma_a)=v_L(\zeta^a-\zeta)=p^v</math> כאשר <math>p^v\,\|\,a-1</math>, הקפיצות התחתונות הן <math>p^v-1</math> והעליונות הן השלמים <math>0,1,\ldots,n-1</math>. לבסוף הוא מאמת, עבור חבורה ציקלית מסדר 27 עם <math>(i_0,i_1,i_2)=(2,1,4)</math>, שהקפיצות התחתונות <math>2,5,41</math> עוברות לקפיצות העליונות <math>2,3,7</math>, כמו בדוגמה.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Herbrand's function phi(s) = int_0^s dx / [G_0 : G_x] converts lower to upper numbering.
+from fractions import Fraction as Fr
+
+def upper_jumps(sizes):
+    """sizes[i] = |G_i| for i = 0, 1, 2, ... (lower numbering, totally ramified so G_0 = G), ending with 1.
+    Returns the list of (lower jump, upper jump) pairs."""
+    G0 = sizes[0]
+    # s is a lower jump if G_s != G_{s+1}; phi is piecewise linear with slope |G_i|/|G_0| on (i-1, i]
+    res = []
+    acc = Fr(0)
+    for s in range(len(sizes) - 1):
+        if s > 0: acc += Fr(sizes[s], G0)            # phi(s) = sum_{1 <= i <= s} |G_i| / |G_0|
+        if sizes[s] != sizes[s + 1]: res.append((s, acc))
+    return res
+
+# Serre's quaternion example (non-abelian): G_0 = G_1 = Q_8, G_2 = G_3 = Z/2, G_4 = 1
+print("Q_8 example: (lower jump, upper jump) =", [(l, str(u)) for l, u in upper_jumps([8, 8, 2, 2, 1])], "-> the upper jump 3/2 is not an integer")
+
+# cyclotomic Q_p(zeta_{p^n})/Q_p (abelian): i(sigma_a) = v_L(zeta^a - zeta) = p^v where p^v || a - 1
+def cyclotomic_sizes(p, n):
+    N = p ** n; G = [a for a in range(1, N) if a % p]
+    def i_val(a):
+        if a == 1: return float("inf")
+        v = 0; d = a - 1
+        while d % p == 0: d //= p; v += 1
+        return p ** v
+    return [sum(1 for a in G if i_val(a) >= s + 1) for s in range(0, p ** n + 1) if s <= p ** (n - 1) + 1]
+for p, n in ((3, 3), (5, 2), (2, 4), (7, 2)):
+    sizes = cyclotomic_sizes(p, n)
+    # the totally ramified part: G_0 = G; jumps
+    J = upper_jumps(sizes + [1])
+    print("Q_%d(zeta_%d): |G_0| = %d, (lower, upper) jumps = %s, all upper jumps integers: %s" % (p, p ** n, sizes[0], [(l, str(u)) for l, u in J], all(u.denominator == 1 for _, u in J)))
+
+# cyclic of order p^n with integers i_0, ..., i_{n-1}: lower jumps i_0 + p i_1 + ... + p^k i_k, upper jumps i_0 + ... + i_k
+p, ivals = 3, [2, 1, 4]
+lower = [sum(p ** k * ivals[k] for k in range(m + 1)) for m in range(3)]
+sizes = []
+order = p ** 3
+for s in range(lower[-1] + 2):
+    level = sum(1 for l in lower if s > l)
+    sizes.append(order // p ** level)
+print("cyclic of order 27 with (i_0, i_1, i_2) = (2, 1, 4): lower jumps", lower, "-> upper jumps", [str(u) for _, u in upper_jumps(sizes)], "= partial sums", [sum(ivals[:m + 1]) for m in range(3)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Q_8 example: (lower jump, upper jump) = [(1, '1'), (3, '3/2')] -> the upper jump 3/2 is not an integer
+Q_3(zeta_27): |G_0| = 18, (lower, upper) jumps = [(0, '0'), (2, '1'), (8, '2')], all upper jumps integers: True
+Q_5(zeta_25): |G_0| = 20, (lower, upper) jumps = [(0, '0'), (4, '1')], all upper jumps integers: True
+Q_2(zeta_16): |G_0| = 8, (lower, upper) jumps = [(1, '1'), (3, '2'), (7, '3')], all upper jumps integers: True
+Q_7(zeta_49): |G_0| = 42, (lower, upper) jumps = [(0, '0'), (6, '1')], all upper jumps integers: True
+cyclic of order 27 with (i_0, i_1, i_2) = (2, 1, 4): lower jumps [2, 5, 41] -> upper jumps ['2', '3', '7'] = partial sums [2, 3, 7]
+</pre></div>
+
+== ראו גם ==
+* [[תורת שדות המחלקה המקומית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]

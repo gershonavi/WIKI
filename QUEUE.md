@@ -952,7 +952,7 @@ Additive number theory:
 - [x] Chebotarev theorem on roots of unity
 - [ ] Ferrero–Washington theorem
 - [x] Gross–Koblitz formula
-- [ ] Hasse–Arf theorem
+- [x] Hasse–Arf theorem
 - [x] Hermite–Minkowski theorem
 - [ ] Local Tate duality
 - [x] Minkowski's bound
