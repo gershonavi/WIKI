@@ -561,7 +561,7 @@ Additive number theory:
 - [x] Sparse ruler
 - [x] Stoneham number
 - [x] Sums of powers
-- [ ] Taniyama's problems
+- [x] Taniyama's problems
 - [x] Tate twist
 - [x] Weyl's inequality (number theory)
 - [ ] Artin–Verdier duality
