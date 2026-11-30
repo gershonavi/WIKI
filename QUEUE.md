@@ -960,7 +960,7 @@ Additive number theory:
 - [ ] Reflection theorem
 - [x] Scholz's reciprocity law
 - [ ] Shafarevich–Weil theorem
-- [ ] Stark–Heegner theorem
+- [x] Stark–Heegner theorem
 - [ ] Proof of Fermat's Last Theorem
 - [ ] Proof of Fermat's Last Theorem for specific exponents
 - [ ] Wiles's proof of Fermat's Last Theorem
