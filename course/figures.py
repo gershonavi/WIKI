@@ -6801,6 +6801,121 @@ def _():
     save('23-6')
 
 
+# ---------- lesson 12א: tools for reading RH papers ----------
+@fig('12א-e1')
+def _():
+    from mpmath import zeta
+    ax = plt.gca(); ts = np.linspace(1, 400, 4000)
+    v = [float(abs(zeta(0.5 + 1j * t))) for t in ts]
+    ax.plot(ts, v, color=C1, lw=0.6, label='|ζ(1/2+it)|')
+    ax.plot(ts, (ts / (2 * pi)) ** 0.25, color=C2, label='(t/2π)^{1/4}  (convexity)')
+    ax.plot(ts, (ts / (2 * pi)) ** (1 / 6), color=C4, ls='--', label='(t/2π)^{1/6}  (Weyl exponent)')
+    ax.set_xlabel('t'); ax.legend(fontsize=8); ax.set_title('|ζ| on the critical line: mostly small, rare large peaks', fontsize=9)
+    save('12א-e1')
+
+
+@fig('12א-e2')
+def _():
+    from mpmath import zeta, euler
+    ax = plt.gca(); h = 0.05; ts = np.arange(0, 300 + h, h)
+    v = np.array([float(abs(zeta(0.5 + 1j * t))) ** 2 for t in ts])
+    cum = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) * h / 2)])
+    k = ts > 20
+    ax.plot(ts[k], cum[k] / ts[k], color=C1, label='(1/T)∫₀ᵀ |ζ(1/2+it)|² dt')
+    ax.plot(ts[k], np.log(ts[k] / (2 * pi)) + 2 * float(euler) - 1, color=C2, ls='--', label='log(T/2π) + 2γ − 1')
+    ax.set_xlabel('T'); ax.legend(fontsize=8); ax.set_title('second moment (Hardy–Littlewood, Ingham)', fontsize=9)
+    save('12א-e2')
+
+
+@fig('12א-e3')
+def _():
+    from mpmath import siegelz, zetazero
+    ax = plt.gca(); ts = np.linspace(0.5, 100, 4000)
+    ax.plot(ts, [float(siegelz(t)) for t in ts], color=C1, lw=0.8)
+    ax.axhline(0, color=GR, lw=0.6)
+    g = [float(zetazero(k).imag) for k in range(1, 30)]
+    ax.scatter(g, [0] * len(g), s=10, color=C2, zorder=3, label='29 zeros, γ ≤ 100')
+    ax.set_xlabel('t'); ax.set_ylabel('Z(t)'); ax.legend(fontsize=8)
+    ax.set_title("Hardy's method: each sign change of the real function Z is a zero on the line", fontsize=9)
+    save('12א-e3')
+
+
+def _li_lambdas(nmax, K=300):
+    from mpmath import zetazero
+    rs = [complex(zetazero(k)) for k in range(1, K + 1)]
+    return [sum(2 * (1 - (1 - 1 / r) ** n).real for r in rs) for n in range(1, nmax + 1)]
+
+
+@fig('12א-e4')
+def _():
+    ax = plt.gca(); n = np.arange(1, 31); lam = _li_lambdas(30)
+    ax.bar(n, lam, color=C1, label='λₙ from the first 300 zero pairs')
+    ax.set_xlabel('n'); ax.legend(fontsize=8); ax.set_title("Li's coefficients λₙ are positive", fontsize=9)
+    save('12א-e4')
+
+
+@fig('12א-1')
+def _():
+    ax = plt.gca(); s = np.linspace(-0.5, 1.5, 200)
+    ax.plot(s, np.where(s <= 0, 0.5 - s, np.where(s >= 1, 0, 0.5 - s / 2)), color=C2, label='convexity bound')
+    ax.plot(s, np.where(s <= 0.5, 0.5 - s, 0), color=C3, ls='--', label='Lindelöf hypothesis')
+    ax.scatter([0.5], [13 / 84], color=C1, zorder=3, label='Bourgain: μ(1/2) ≤ 13/84')
+    ax.set_xlabel('σ'); ax.set_ylabel('μ(σ)'); ax.legend(fontsize=8)
+    ax.set_title('μ(σ): ζ(σ+it) ≪ t^{μ(σ)+ε}; convex (Phragmén–Lindelöf)', fontsize=9)
+    save('12א-1')
+
+
+@fig('12א-2')
+def _():
+    ax = plt.gca(); t = np.linspace(10, 10 ** 4, 500)
+    ax.plot(t, t, color=GR, label='terms needed far right of the strip: ≈ t')
+    ax.plot(t, np.sqrt(t / (2 * pi)), color=C1, label='Riemann–Siegel: √(t/2π) terms')
+    ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('t'); ax.legend(fontsize=8)
+    ax.set_title('the approximate functional equation shortens the sum', fontsize=9)
+    save('12א-2')
+
+
+@fig('12א-3')
+def _():
+    ax = plt.gca()
+    names = ['Huxley 1972\n(A=12/5)', 'Guth–Maynard 2024\n(A=30/13)', 'density hypothesis\n(A=2)']
+    th = [1 - 5 / 12, 1 - 13 / 30, 0.5]
+    ax.bar(names, th, color=[C1, C4, C3])
+    for i, v in enumerate(th): ax.text(i, v + 0.01, f'{v:.3f}', ha='center', fontsize=8)
+    ax.set_ylim(0, 0.8); ax.set_ylabel('θ: primes in [x, x+x^θ]')
+    ax.set_title('zero density N(σ,T) ≪ T^{A(1−σ)+ε}  ⇒  θ = 1 − 1/A', fontsize=9)
+    save('12א-3')
+
+
+@fig('12א-4')
+def _():
+    from mpmath import zetazero
+    ax = plt.gca()
+    a = np.linspace(-0.12, 0.12, 300); ax.plot(np.cos(a), np.sin(a), color=GR, lw=0.8, label='unit circle')
+    for k in range(1, 21):
+        r = complex(zetazero(k)); w = 1 - 1 / r
+        ax.scatter([w.real, w.real], [w.imag, -w.imag], s=12, color=C1, label='zeros on the line' if k == 1 else None)
+    for b, c, lab in ((0.8, C2, 'hypothetical ρ = 0.8 + 14i'), (0.2, C4, 'its partner 1 − ρ̄ = 0.2 + 14i')):
+        w = 1 - 1 / complex(b, 14); ax.scatter([w.real], [w.imag], s=30, marker='x', color=c, label=f'{lab}: |w| = {abs(w):.4f}')
+    ax.set_xlim(0.985, 1.003); ax.legend(fontsize=7, loc='lower left')
+    ax.set_title('w = 1 − 1/ρ: on the circle exactly when Re ρ = 1/2', fontsize=9)
+    save('12א-4')
+
+
+@fig('12א-5')
+def _():
+    from mpmath import zeta, mpf
+    ax = plt.gca(); rng = np.random.default_rng(1); T = 10 ** 5
+    ts = T + T * rng.random(1500)
+    v = np.array([float(abs(zeta(mpf(1) / 2 + 1j * mpf(t)))) for t in ts])
+    sd = sqrt(0.5 * log(log(T)))
+    ax.hist(np.log(v) / sd, bins=40, density=True, color=C1, alpha=0.7, label='log|ζ(1/2+it)| / √(½ log log T)')
+    x = np.linspace(-4, 4, 200); ax.plot(x, np.exp(-x * x / 2) / sqrt(2 * pi), color=C2, label='N(0,1)')
+    ax.set_xlabel('t uniform in [T, 2T], T = 10⁵'); ax.legend(fontsize=8)
+    ax.set_title("Selberg's central limit theorem", fontsize=9)
+    save('12א-5')
+
+
 if __name__ == '__main__':
     import sys
     keys = sys.argv[1:] or sorted(FIGS)
