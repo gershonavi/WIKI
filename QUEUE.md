@@ -809,7 +809,7 @@ Additive number theory:
 - [ ] Lafforgue's theorem
 - [ ] Langlands group
 - [x] Minimal K-type
-- [ ] Picard modular surface
+- [x] Picard modular surface
 - [ ] Serre group
 - [ ] Taniyama group
 - [ ] Theta correspondence

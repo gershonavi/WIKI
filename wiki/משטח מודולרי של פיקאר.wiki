@@ -1,0 +1,78 @@
+ב[[מתמטיקה]], '''משטח מודולרי של פיקאר''' (באנגלית: '''Picard modular surface'''), שנחקר על ידי [[אמיל פיקאר]] ב-1881,{{הערה|<span dir="ltr">É. Picard, Sur une extension aux fonctions de deux variables du problème de Riemann relatif aux fonctions hypergéométriques, Annales Scientifiques de l'École Normale Supérieure (2) 10 (1881), 305–322.</span>|כיווון=שמאל}} הוא משטח מרוכב הנבנה כמנה של כדור היחידה ב-<math>\mathbb C^2</math> בחבורה מודולרית של פיקאר.
+
+== הבנייה ==
+יהי <math>K</math> שדה ריבועי מדומה עם חוג שלמים <math>\mathcal O_K</math>, ו-<math>h</math> תבנית הרמיטית על <math>K^3</math> מסימן <math>(2,1)</math>. חבורת היחידות <math>\mathrm{SU}(h)</math> פועלת על הקווים השליליים <math>\{v:h(v,v)<0\}</math> ב-<math>\mathbb P^2(\mathbb C)</math>, שהם כדור מרוכב דו-ממדי <math>B</math>. '''החבורה המודולרית של פיקאר''' היא <math>\Gamma=\mathrm{SU}(h,\mathcal O_K)</math> (או תת-חבורה מאינדקס סופי שלה), והמשטח המודולרי של פיקאר הוא המנה <math>\Gamma\backslash B</math>. פיקאר הגיע לחבורות אלה מתוך חקר פונקציות היפרגאומטריות בשני משתנים (פונקציות אפל), שתקופותיהן הן אינטגרלים על העקומים <math>y^3=x(x-1)(x-\lambda)(x-\mu)</math>.
+
+משטחים מודולריים של פיקאר הם מהדוגמאות הפשוטות ביותר של [[יריעת שימורה|יריעות שימורה]] (עבור החבורה היוניטרית <math>\mathrm{GU}(2,1)</math>), ומשמשים לעתים כמקרה מבחן לתורה הכללית; פונקציות הזטא שלהם נחקרו בהרחבה בספר בעריכת לנגלנדס ורמקרישנן.{{הערה|<span dir="ltr">R. P. Langlands, D. Ramakrishnan (eds.), The Zeta Functions of Picard Modular Surfaces, Université de Montréal (1992).</span>|כיווון=שמאל}} הם האנלוגים היוניטריים של משטחים מודולריים של הילברט ושל יריעות מודולריות של סיגל.
+
+== בדיקה ==
+עבור <math>K=\mathbb Q(\sqrt{-3})</math>, עם <math>\mathcal O_K=\mathbb Z[\omega]</math>, הקוד עובד עם התבנית <math>J=\begin{pmatrix}0&0&1\\0&1&0\\1&0&0\end{pmatrix}</math> (מודל תחום סיגל של הכדור) ובונה איברים של <math>\mathrm{SU}(J,\mathbb Z[\omega])</math>: הזזות הייזנברג <math>\begin{pmatrix}1&-\bar u&t\\0&1&u\\0&0&1\end{pmatrix}</math> עם <math>t+\bar t+|u|^2=0</math>, האינוולוציה ההופכת את הקואורדינטות הקיצוניות, והמטריצה הסקלרית <math>\omega I</math>. הוא בודק באריתמטיקה מדויקת ב-<math>\mathbb Z[\omega]</math> שמילים אקראיות ביוצרים מקיימות <math>g^*Jg=J</math> ו-<math>\det g=1</math>, ומספרית שהן מעבירות וקטורים שליליים (נקודות הכדור) לווקטורים שליליים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The Picard modular group: unitary matrices with entries in the Eisenstein integers Z[w] (w = e^{2 pi i/3}) preserving a
+# Hermitian form of signature (2, 1).  With J = [[0,0,1],[0,1,0],[1,0,0]], the negative vectors v (v* J v < 0) form, after
+# projectivisation, the complex 2-ball (in its Siegel-domain model), and the group acts on it.
+# We generate elements as random words in explicit generators and check exactly: g* J g = J and det g = 1,
+# and numerically that negative vectors stay negative.
+import random, cmath
+class Zw:
+    """a + b w in Z[w], w^2 = -1 - w"""
+    def __init__(s, a, b=0): s.a, s.b = a, b
+    def __add__(s, o): return Zw(s.a + o.a, s.b + o.b)
+    def __sub__(s, o): return Zw(s.a - o.a, s.b - o.b)
+    def __neg__(s): return Zw(-s.a, -s.b)
+    def __mul__(s, o): return Zw(s.a * o.a - s.b * o.b, s.a * o.b + s.b * o.a - s.b * o.b)
+    def conj(s): return Zw(s.a - s.b, -s.b)                 # conj(w) = w^2 = -1 - w
+    def __eq__(s, o): return s.a == o.a and s.b == o.b
+    def c(s): return s.a + s.b * cmath.exp(2j * cmath.pi / 3)
+O, I_, W = Zw(0), Zw(1), Zw(0, 1)
+mul = lambda A, B: [[sum((A[i][k] * B[k][j] for k in range(3)), O) for j in range(3)] for i in range(3)]
+adj = lambda A: [[A[j][i].conj() for j in range(3)] for i in range(3)]
+det = lambda A: (A[0][0] * (A[1][1] * A[2][2] - A[1][2] * A[2][1]) - A[0][1] * (A[1][0] * A[2][2] - A[1][2] * A[2][0])
+                 + A[0][2] * (A[1][0] * A[2][1] - A[1][1] * A[2][0]))
+J = [[O, O, I_], [O, I_, O], [I_, O, O]]
+def heis(u, t):
+    """Heisenberg translation [[1, -conj(u), t], [0, 1, u], [0, 0, 1]]; preserves J iff t + conj(t) + u conj(u) = 0"""
+    return [[I_, -u.conj(), t], [O, I_, u], [O, O, I_]]
+gens = {
+    "T(1, w)": heis(I_, W), "T(w, w)": heis(W, W), "T(0, w - w^2)": heis(O, W - W * W),
+    "R": [[O, O, I_], [O, -I_, O], [I_, O, O]],              # the involution swapping the two cusps' coordinates
+    "D": [[W, O, O], [O, W, O], [O, O, W]],                  # w * I: det w^3 = 1, unitary
+}
+for name, g in gens.items():
+    print("%-14s g*Jg = J: %s, det g = 1: %s" % (name, mul(mul(adj(g), J), g) == [row[:] for row in J], det(g) == I_))
+random.seed(1)
+ok_form = ok_det = ok_ball = 0
+names = list(gens)
+for trial in range(200):
+    g = [[I_ if i == j else O for j in range(3)] for i in range(3)]
+    for _ in range(random.randint(1, 12)):
+        g = mul(g, gens[random.choice(names)])
+    ok_form += mul(mul(adj(g), J), g) == J
+    ok_det += det(g) == I_
+    # a random negative vector: v = (z1, z2, 1) with 2 Re(z1) + |z2|^2 < 0
+    z2 = complex(random.uniform(-1, 1), random.uniform(-1, 1)); z1 = complex(-abs(z2) ** 2 / 2 - random.uniform(0.1, 2), random.uniform(-3, 3))
+    v = [z1, z2, 1]
+    gv = [sum(g[i][k].c() * v[k] for k in range(3)) for i in range(3)]
+    q = lambda x: 2 * (x[0] * x[2].conjugate()).real + abs(x[1]) ** 2
+    ok_ball += q(v) < 0 and q(gv) < 0
+print("random words (length 1..12) in the generators: g*Jg = J in %d/200, det 1 in %d/200, ball preserved in %d/200" % (ok_form, ok_det, ok_ball))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+T(1, w)        g*Jg = J: True, det g = 1: True
+T(w, w)        g*Jg = J: True, det g = 1: True
+T(0, w - w^2)  g*Jg = J: True, det g = 1: True
+R              g*Jg = J: True, det g = 1: True
+D              g*Jg = J: True, det g = 1: True
+random words (length 1..12) in the generators: g*Jg = J in 200/200, det 1 in 200/200, ball preserved in 200/200
+</pre></div>
+
+== ראו גם ==
+* [[יריעת שימורה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
