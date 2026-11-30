@@ -1,0 +1,60 @@
+ב[[תורת המספרים]], '''קבוע סטיבנס''' (באנגלית: '''Stephens' constant''') מבטא את הצפיפות של תת-קבוצות מסוימות של [[מספר ראשוני|המספרים הראשוניים]].{{הערה|name=wp|1=<span dir="ltr">Stephens' constant, English Wikipedia; P. J. Stephens, Prime divisors of second order linear recurrences I, J. Number Theory 8 (1976), 313–332; E. W. Weisstein, "Stephens' Constant", MathWorld.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהיו <math>a</math> ו-<math>b</math> שני מספרים שלמים '''בלתי תלויים כפלית''': <math>a^mb^n\ne1</math>, פרט למקרה שבו גם <math>m</math> וגם <math>n</math> שווים לאפס. נתבונן בקבוצה <math>T(a,b)</math> של המספרים הראשוניים <math>p</math> שמחלקים את <math>a^k-b</math> עבור חזקה כלשהי <math>k\ge0</math>; במילים אחרות, הראשוניים <math>p</math> שעבורם <math>b</math> שייך לתת-החבורה הנוצרת על ידי <math>a</math> בחבורה הכפלית מודולו <math>p</math>. בהנחת [[השערת רימן המוכללת]], הוכיח סטיבנס (1976) שהצפיפות של הקבוצה <math>T(a,b)</math> ביחס לקבוצת כל הראשוניים היא כפולה רציונלית של
+:<math>C_S=\prod_p\left(1-\frac p{p^3-1}\right)=0.57595996889294543964\ldots</math>
+(סדרה A065478 ב-OEIS).
+
+== הקשר לקבוע ארטין ==
+קבוע סטיבנס קשור הדוקות לקבוע ארטין <math>C_A=\prod_p\left(1-\frac1{p(p-1)}\right)=0.3739558\ldots</math>, המופיע ב[[השערת ארטין על שורשים פרימיטיביים]]. בשני המקרים הקבוע הוא מכפלת אוילר של גורמים מקומיים, אחד לכל ראשוני <math>q</math>, המתארים את ההתנהגות של <math>a</math> ו-<math>b</math> ביחס לחזקות <math>q</math> בחבורות <math>(\mathbb Z/p\mathbb Z)^\times</math> עם <math>q\mid p-1</math>; ובשני המקרים ההנחה על השערת רימן המוכללת משמשת כדי לשלוט בשגיאות במשפט הצפיפות של צ'בוטרב, כמו בהוכחה של הולי להשערת ארטין. גם מספר המחזורים הקטנים של [[לוגריתם בדיד|הלוגריתם הבדיד]] מערב את <math>C_S</math>.{{הערה|1=<span dir="ltr">P. Moree, P. Stevenhagen, A two-variable Artin conjecture, J. Number Theory 85 (2000), 291–304; J. Holden, P. Moree, Some heuristics and results for small cycles of the discrete logarithm, arXiv:math/0401013.</span>|כיווון=שמאל}}
+
+== חישוב ==
+אפשר לחשב את הקבוע במהירות לדיוק גבוה: מפתחים את <math>\log\left(1-\frac{t^2}{1-t^3}\right)=\sum_kc_kt^k</math>, כאשר <math>t=1/p</math>, ואז
+:<math>\log C_S=\sum_{k\ge2}c_k\,P(k),</math>
+כאשר <math>P(s)=\sum_pp^{-s}</math> היא [[פונקציית זטא הראשונית]]. כך מתקבלות 20 הספרות הראשונות שלעיל (בדקנו בחישוב).
+
+בדקנו גם את הצפיפות בפועל, על פני הראשוניים <math>10\lt p\lt2\cdot10^6</math>: עבור <math>(a,b)=(2,3)</math> השיעור של הראשוניים ב-<math>T(2,3)</math> הוא 0.57599, כלומר 1.0000 כפול <math>C_S</math>; עבור <math>(3,5)</math>, <math>(2,5)</math> ו-<math>(5,7)</math> היחסים ל-<math>C_S</math> הם בערך 0.991, 0.980 ו-1.017 – הגורם הרציונלי תלוי בזוג <math>(a,b)</math> (בדקנו בחישוב; הקוד שלהלן מריץ את אותו חישוב עד <math>2\cdot10^5</math>, ולכן היחסים בפלט שלו פחות מדויקים).
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+import sympy as sp
+from sympy import primerange, n_order
+
+mp.mp.dps = 30
+t = sp.symbols('t')
+series = sp.Poly(sp.series(sp.log(1 - t ** 2 / (1 - t ** 3)), t, 0, 120).removeO(), t)
+log_C = mp.mpf(0)
+for (k,), c in series.terms():
+    c = sp.Rational(c)
+    log_C += mp.mpf(c.p) / c.q * mp.primezeta(k)
+C_S = mp.exp(log_C)
+print("Stephens' constant:", mp.nstr(C_S, 22))
+print("check by a direct product over p < 10^6:",
+      mp.nstr(mp.fprod(1 - mp.mpf(p) / (p ** 3 - 1) for p in primerange(2, 10 ** 6)), 12))
+
+# empirical density of T(a,b): primes p with b in <a> mod p  <=>  ord(b) divides ord(a)
+for a, b in [(2, 3), (3, 5), (2, 5), (5, 7)]:
+    hits = total = 0
+    for p in primerange(10, 2 * 10 ** 5):
+        if a % p == 0 or b % p == 0:
+            continue
+        total += 1
+        hits += n_order(a, p) % n_order(b, p) == 0
+    print("(a,b) = (%d,%d): density %.5f = %.4f * C_S" % (a, b, hits / total, hits / total / C_S))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Stephens' constant: 0.5759599688929454396432
+check by a direct product over p < 10^6: 0.575960007929
+(a,b) = (2,3): density 0.57447 = 0.9974 * C_S
+(a,b) = (3,5): density 0.57191 = 0.9930 * C_S
+(a,b) = (2,5): density 0.56324 = 0.9779 * C_S
+(a,b) = (5,7): density 0.58537 = 1.0163 * C_S
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:מספרים ראשוניים]]

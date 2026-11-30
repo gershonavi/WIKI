@@ -651,7 +651,7 @@ Additive number theory:
 - [ ] Rational reciprocity law
 - [ ] Rigid analytic space
 - [ ] Serre's conjecture II
-- [ ] Stephens's constant
+- [x] Stephens's constant
 - [ ] Supersingular prime (algebraic number theory)
 - [ ] Tate duality
 - [ ] Twisted polynomial ring
