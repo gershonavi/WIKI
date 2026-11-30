@@ -1,0 +1,79 @@
+ב[[מתמטיקה]], '''האינווריאנט האוניברסלי''' או '''אינווריאנט u''' (באנגלית: '''u-invariant''') של שדה מתאר את מבנה ה[[תבנית ריבועית|תבניות הריבועיות]] מעל השדה.{{הערה|<span dir="ltr">T. Y. Lam, Introduction to Quadratic Forms over Fields, Graduate Studies in Mathematics 67, AMS (2005), ch. XI; A. R. Rajwade, Squares, LMS Lecture Note Series 171, Cambridge University Press (1993); R. Elman, N. Karpenko, A. Merkurjev, The Algebraic and Geometric Theory of Quadratic Forms, AMS Colloquium Publications 56 (2008).</span>|כיווון=שמאל}}
+
+האינווריאנט האוניברסלי <math>u(F)</math> של שדה <math>F</math> הוא הממד הגדול ביותר של מרחב ריבועי אנאיזוטרופי מעל <math>F</math>, או <math>\infty</math> אם אין כזה. מכיוון שבשדות ממשיים פורמלית (ראו [[שדה סדור]]) יש תבניות אנאיזוטרופיות (סכומי ריבועים) בכל ממד, האינווריאנט מעניין רק בשדות אחרים. ניסוח שקול: <math>u</math> הוא המספר הקטן ביותר כך שכל תבנית ממימד גדול מ-<math>u</math> [[תבנית ריבועית איזוטרופית|איזוטרופית]], או כך שכל תבנית ממימד <math>u</math> לפחות אוניברסלית.
+
+== דוגמאות ==
+* עבור המספרים המרוכבים <math>u(\mathbb C)=1</math>.
+* אם <math>F</math> סגור ריבועית, <math>u(F)=1</math>.
+* לשדה הפונקציות של עקום אלגברי מעל שדה סגור אלגברית <math>u\le2</math>; זה נובע ממשפט צנג, שלפיו שדה כזה [[שדה כמעט סגור אלגברית|כמעט סגור אלגברית]].
+* אם <math>F</math> [[שדה גלובלי]] או מקומי שאינו ממשי, או באופן כללי יותר שדה מקושר, אז <math>u(F)</math> הוא 1, 2, 4 או 8.
+
+== תכונות ==
+* אם <math>F</math> אינו ממשי פורמלית ומאפיינו אינו 2, אז <math>u(F)</math> לכל היותר <math>q(F)=|F^*/F^{*2}|</math>, האינדקס של הריבועים בחבורה הכפלית של <math>F</math>.
+* <math>u(F)</math> אינו יכול לקבל את הערכים 3, 5 או 7. יש שדות עם <math>u=6</math> (מרקורייב; ראו לאם 1989) ועם <math>u=9</math> (איז'בולדין 2001).
+* [[אלכסנדר מרקורייב|מרקורייב]] הראה שכל מספר זוגי הוא ערך של <math>u(F)</math> עבור שדה <math>F</math> כלשהו.
+* אלכסנדר וישיק הוכיח שיש שדות עם אינווריאנט u השווה ל-<math>2^r+1</math> לכל <math>r>3</math>.{{הערה|<span dir="ltr">T. Y. Lam, Fields of u-invariant 6 after A. Merkurjev, in: Ring Theory 1989, Israel Math. Conf. Proc. 1 (1989), 12–30; O. T. Izhboldin, Fields of u-invariant 9, Annals of Mathematics 154 (2001), 529–587; A. Vishik, Fields of u-invariant 2^r + 1, in: Algebra, Arithmetic, and Geometry, Progress in Mathematics 270, Birkhäuser (2009), 661–685.</span>|כיווון=שמאל}}
+* האינווריאנט חסום בהרחבות ממעלה סופית: אם <math>E/F</math> הרחבה ממעלה <math>n</math>, אז <math>u(E)\le\frac{n+1}2u(F)</math>. עבור הרחבות ריבועיות <math>u(F)-2\le u(E)\le\frac32u(F)</math>, וכל הערכים בטווח מתקבלים.
+
+== האינווריאנט הכללי ==
+מכיוון שאינווריאנט u אינו מעניין במיוחד בשדות ממשיים פורמלית, מגדירים אינווריאנט u כללי כממד המקסימלי של תבנית אנאיזוטרופית בתת-חבורת הפיתול של [[חוג ויט]] של <math>F</math>, או <math>\infty</math> אם אין כזה. בשדות שאינם ממשיים פורמלית חוג ויט הוא חבורת פיתול, ולכן ההגדרה מתלכדת עם הקודמת. בשדה ממשי פורמלית האינווריאנט הכללי זוגי או <math>\infty</math>.
+* <math>u(F)\le1</math> אם ורק אם <math>F</math> [[שדה פיתגורי]].
+
+== בדיקה מספרית ==
+הקוד מחשב את <math>u(\mathbb F_p)=2</math> (יש תבנית בינארית אנאיזוטרופית, וכל תבנית בשלושה משתנים איזוטרופית) ואת <math>u(\mathbb Q_p)=4</math> עבור <math>p=3,5</math>: הוא מוצא את התבניות הקווטרנריות האנאיזוטרופיות עד כדי מחלקות ריבועים (למשל <math>\langle1,2,5,10\rangle</math> מעל <math>\mathbb Q_5</math>) ומוודא שכל תבנית ב-5 משתנים איזוטרופית, בעזרת הקריטריון: <math>f_0+pf_1</math>, עם <math>f_0,f_1</math> אלכסוניות במקדמים יחידות, איזוטרופית אם ורק אם <math>f_0</math> או <math>f_1</math> איזוטרופית מודולו <math>p</math>. בשני המקרים <math>u=q</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# u-invariants: u(F_p) = 2, u(Q_p) = 4 for odd p, and the bound u(F) <= q(F) = |F^* / F^*2|.
+import itertools
+
+def isotropic_Fp(coeffs, p):
+    return any(sum(c * x * x for c, x in zip(coeffs, v)) % p == 0 for v in itertools.product(range(p), repeat=len(coeffs)) if any(v))
+for p in (3, 5, 7, 11):
+    ns = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
+    classes = (1, ns)                                         # F_p^* / F_p^*2 has 2 elements: q(F_p) = 2
+    aniso2 = [c for c in itertools.product(classes, repeat=2) if not isotropic_Fp(c, p)]
+    iso3 = all(isotropic_Fp(c, p) for c in itertools.product(classes, repeat=3))
+    print("F_%d: q = 2, anisotropic binary forms (up to square classes): %s, all ternary forms isotropic: %s  =>  u = 2" % (p, aniso2, iso3))
+
+def isotropic_Qp(coeffs, p):
+    """diagonal form sum a_i x_i^2 over Q_p, p odd, each a_i = unit or p * unit (square classes 1, n, p, pn).
+    Write it as f0 + p f1 with f0, f1 unit diagonal forms; it is isotropic iff f0 or f1 has a nontrivial zero mod p
+    (Hensel lifts it), or ... the standard criterion: isotropic iff f0 or f1 is isotropic over F_p."""
+    f0 = [c for c in coeffs if c % p]; f1 = [c // p for c in coeffs if c % p == 0]
+    return (len(f0) > 0 and isotropic_Fp(f0, p)) or (len(f1) > 0 and isotropic_Fp(f1, p))
+def isotropic_brute(coeffs, p, k=2):
+    """search for a primitive zero mod p^k (necessary condition for isotropy)"""
+    M = p ** k
+    return any(sum(c * x * x for c, x in zip(coeffs, v)) % M == 0 for v in itertools.product(range(M), repeat=len(coeffs)) if any(x % p for x in v))
+for p in (3, 5):
+    ns = next(a for a in range(2, p) if pow(a, (p - 1) // 2, p) == p - 1)
+    classes = (1, ns, p, p * ns)                              # q(Q_p) = 4
+    forms4 = list(itertools.combinations_with_replacement(classes, 4))
+    an4 = [c for c in forms4 if not isotropic_Qp(c, p)]
+    agree = all(isotropic_Qp(c, p) == isotropic_brute(c, p) for c in itertools.combinations_with_replacement(classes, 3))
+    iso5 = all(isotropic_Qp(c, p) for c in itertools.combinations_with_replacement(classes, 5))
+    print("Q_%d: q = 4; anisotropic quaternary forms: %s; all forms in 5 variables isotropic: %s  =>  u = 4; criterion agrees with search mod p^2 on ternary forms: %s"
+          % (p, an4, iso5, agree))
+print("u(Q_p) = 4 = q(Q_p) for odd p (for Q_2, q = 8 while u = 4; not checked here)")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F_3: q = 2, anisotropic binary forms (up to square classes): [(1, 1), (2, 2)], all ternary forms isotropic: True  =>  u = 2
+F_5: q = 2, anisotropic binary forms (up to square classes): [(1, 2), (2, 1)], all ternary forms isotropic: True  =>  u = 2
+F_7: q = 2, anisotropic binary forms (up to square classes): [(1, 1), (3, 3)], all ternary forms isotropic: True  =>  u = 2
+F_11: q = 2, anisotropic binary forms (up to square classes): [(1, 1), (2, 2)], all ternary forms isotropic: True  =>  u = 2
+Q_3: q = 4; anisotropic quaternary forms: [(1, 1, 3, 3), (1, 1, 6, 6), (2, 2, 3, 3), (2, 2, 6, 6)]; all forms in 5 variables isotropic: True  =>  u = 4; criterion agrees with search mod p^2 on ternary forms: True
+Q_5: q = 4; anisotropic quaternary forms: [(1, 2, 5, 10)]; all forms in 5 variables isotropic: True  =>  u = 4; criterion agrees with search mod p^2 on ternary forms: True
+u(Q_p) = 4 = q(Q_p) for odd p (for Q_2, q = 8 while u = 4; not checked here)
+</pre></div>
+
+== ראו גם ==
+* [[תבנית ריבועית איזוטרופית]]
+* [[שדה כמעט סגור אלגברית]]
+* [[דרגת צנג]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]
