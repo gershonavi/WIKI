@@ -849,7 +849,7 @@ Additive number theory:
 - [x] Jacobi group
 - [ ] Maass wave form
 - [ ] Maass–Selberg relations
-- [ ] Maass–Shimura operator
+- [x] Maass–Shimura operator
 - [x] Modular unit
 - [ ] Overconvergent modular form
 - [ ] Paramodular group
