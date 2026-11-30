@@ -1,0 +1,94 @@
+ב[[מתמטיקה]], '''קבוע דבנפורט''' <math>D(G)</math> (באנגלית: '''Davenport constant''') הוא שמורה של חבורה הנחקרת ב[[קומבינטוריקה אדיטיבית]], המכמתת את מידת אי-היחידות של פירוקים. עבור [[חבורה אבלית]] סופית <math>G</math>, <math>D(G)</math> מוגדר כמספר הקטן ביותר כך שכל סדרה של איברים באורך זה מכילה תת-סדרה לא ריקה שסכומה 0. בסימנים:{{הערה|name=ger|1=<span dir="ltr">A. Geroldinger, Additive group theory and non-unique factorizations, in A. Geroldinger, I. Z. Ruzsa (eds.), Combinatorial Number Theory and Additive Group Theory, Birkhäuser (2009), 1–86.</span>|כיווון=שמאל}}
+:<math>D(G)=\min\left\{N:\ \forall\left(\{g_n\}_{n=1}^N\in G^N\right)\ \exists\{n_k\}_{k=1}^K:\ \sum_{k=1}^Kg_{n_k}=0\right\}.</math>
+הקבוע נקרא על שם [[הרולד דבנפורט]].
+
+== דוגמה ==
+קבוע דבנפורט של ה[[חבורה ציקלית|חבורה הציקלית]] <math>G=\mathbb Z/n\mathbb Z</math> הוא <math>n</math>. כדי לראות זאת, נשים לב שהסדרה של יוצר קבוע, החוזר <math>n-1</math> פעמים, אינה מכילה תת-סדרה שסכומה 0; לכן <math>D(G)\ge n</math>. מצד שני, אם <math>\{g_k\}_{k=1}^n</math> סדרה כלשהי, אז שניים מבין <math>n+1</math> הסכומים החלקיים <math>\sum_{k=1}^Kg_k</math>, <math>K=0,1,\ldots,n</math>, שווים (עקרון שובך היונים), וההפרש ביניהם נותן תת-סדרה שסכומה 0.{{הערה|name=ger2|1=<span dir="ltr">Geroldinger (2009), p. 24.</span>|כיווון=שמאל}}
+
+== תכונות ==
+* תהי <math>G=\bigoplus_iC_{d_i}</math> חבורה אבלית סופית, כאשר <math>d_1\mid d_2\mid\cdots\mid d_r</math> הגורמים האינווריאנטיים. אז
+:<math>D(G)\ge M(G)=1-r+\sum_id_i.</math>
+:החסם התחתון מוכח בכך שהסדרה של <math>d_1-1</math> עותקים של <math>(1,0,\ldots,0)</math>, <math>d_2-1</math> עותקים של <math>(0,1,\ldots,0)</math> וכן הלאה אינה מכילה תת-סדרה שסכומה 0.{{הערה|name=bsp|1=<span dir="ltr">G. Bhowmik, J.-C. Schlage-Puchta, Davenport's constant for groups of the form Z<sub>3</sub>⊕Z<sub>3</sub>⊕Z<sub>3d</sub>, in Additive Combinatorics, CRM Proc. Lecture Notes 43, AMS (2007), 307–326.</span>|כיווון=שמאל}}{{הערה|name=cop|1=בערך האנגלי נכתב "<math>d_1</math> עותקים של <math>(1,0,\ldots,0)</math>". סדרה כזו מכילה תת-סדרה שסכומה 0 (כל <math>d_1</math> העותקים יחד); צריך <math>d_i-1</math> עותקים, ואז האורך הוא <math>\sum(d_i-1)=M(G)-1</math>, כנדרש לחסם.}}
+* <math>D=M</math> עבור <math>p</math>-חבורות, או כאשר <math>r</math> הוא 1 או 2.
+* <math>D=M</math> עבור חבורות מסוימות נוספות, ובהן כל החבורות מהצורה <math>C_2\oplus C_{2n}\oplus C_{2nm}</math> ו-<math>C_3\oplus C_{3n}\oplus C_{3nm}</math>.
+* יש אינסוף דוגמאות עם <math>r\ge4</math> שבהן <math>D\ne M</math>; לא ידוע אם יש כאלה עם <math>r=3</math>.{{הערה|name=bsp}}
+* יהי <math>\exp(G)</math> המעריך של <math>G</math>. אז{{הערה|name=agp|1=<span dir="ltr">W. R. Alford, A. Granville, C. Pomerance, There are infinitely many Carmichael numbers, Ann. of Math. 139 (1994), 703–722.</span>|כיווון=שמאל}}
+:<math>\frac{D(G)}{\exp(G)}\le1+\log\frac{|G|}{\exp(G)}.</math>
+(הקוד בדוגמה מחשב את <math>D(G)</math> בחיפוש ממצה עבור כמה חבורות קטנות, עד סדר 32: בכולן <math>D=M</math>, והחסם העליון מתקיים.)
+
+== שימושים ==
+המוטיבציה המקורית לחקר קבוע דבנפורט הייתה בעיית אי-היחידות של פירוקים בשדות מספרים. יהי <math>\mathcal O</math> [[חוג השלמים]] בשדה מספרים, ו-<math>G</math> [[חבורת המחלקות]] שלו. אז כל איבר <math>\alpha\in\mathcal O</math> המתפרק ללפחות <math>D(G)</math> אידיאלים לא-טריוויאליים מתחלק ממש באיבר של <math>\mathcal O</math>. הבחנה זו מראה שקבוע דבנפורט קובע עד כמה אורכי פירוקים שונים של איבר ב-<math>\mathcal O</math> יכולים להיות שונים זה מזה. החסם העליון לעיל ממלא תפקיד חשוב בהוכחה של אלפורד, גרנוויל ופומרנס שיש אינסוף [[מספר קרמייקל|מספרי קרמייקל]].{{הערה|name=agp}}
+
+== גרסאות ==
+'''קבוע אולסון''' <math>O(G)</math> משתמש באותה הגדרה, אבל דורש שאיברי הסדרה יהיו שונים זה מזה.{{הערה|name=ols|1=<span dir="ltr">J. E. Olson, A combinatorial problem on finite Abelian groups, I, J. Number Theory 1 (1969), 8–10.</span>|כיווון=שמאל}} בלנדרו הוכיח ש-<math>O(C_p)</math> שווה ל-<math>k</math> הקטן ביותר כך ש-<math>\frac{k(k+1)}2\ge p</math> (בדקנו בחישוב לראשוניים עד 31). עבור <math>p>6000</math> מתקיים <math>O(C_p\oplus C_p)=p-1+O(C_p)</math>.{{הערה|name=nv|1=<span dir="ltr">H. H. Nguyen, V. H. Vu, A characterization of incomplete sequences in vector spaces, J. Combin. Theory Ser. A 119 (2012), 33–41.</span>|כיווון=שמאל}} מצד שני, אם <math>G=C_p^r</math> עם <math>r\ge p</math>, אז קבוע אולסון שווה לקבוע דבנפורט.{{הערה|name=opss|1=<span dir="ltr">O. Ordaz, A. Philipp, I. Santos, W. A. Schmid, On the Olson and the strong Davenport constants, J. Théor. Nombres Bordeaux 23 (2011), 715–750.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from math import log, lcm
+from sympy import primerange
+def group(ds):
+    els = list(product(*[range(d) for d in ds]))
+    idx = {g: i for i, g in enumerate(els)}
+    add = [[idx[tuple((a + b) % d for a, b, d in zip(g, h, ds))] for h in els] for g in els]
+    return els, idx, add
+def longest_zero_sum_free(ds, distinct=False):
+    els, idx, add = group(ds); n = len(els); zero = idx[tuple(0 for _ in ds)]
+    best = 0
+    def dfs(start, sums, length):
+        # sums: bitmask of nonempty subsequence sums; zero must never appear
+        nonlocal best
+        best = max(best, length)
+        for i in range(start, n):
+            if i == zero: continue
+            new = sums | (1 << i)
+            s = sums
+            while s:
+                j = (s & -s).bit_length() - 1; s &= s - 1
+                new |= 1 << add[j][i]
+            if new >> zero & 1: continue
+            dfs(i + 1 if distinct else i, new, length + 1)
+    dfs(0, 0, 0)
+    return best
+def D(ds): return 1 + longest_zero_sum_free(ds)
+def M(ds): return 1 - len(ds) + sum(ds)
+for n in range(2, 11):
+    assert D([n]) == n
+print("D(Z/n) = n for n = 2..10: True")
+for ds in ([2, 2], [2, 4], [3, 3], [2, 6], [4, 4], [2, 2, 2], [2, 2, 4], [3, 6], [2, 8], [2, 2, 2, 2], [3, 3, 3], [2, 4, 4]):
+    d = D(ds); order = 1
+    for x in ds: order *= x
+    e = lcm(*ds)
+    print("G = %-13s |G| = %3d  D(G) = %2d  M(G) = %2d  bound exp(G)(1 + log(|G|/exp(G))) = %.2f" % ("+".join("C%d" % x for x in ds), order, d, M(ds), e * (1 + log(order / e))))
+def olson(p): return 1 + longest_zero_sum_free([p], distinct=True)
+print("Olson O(C_p) vs smallest k with k(k+1)/2 >= p:", [(p, olson(p), next(k for k in range(1, p + 1) if k * (k + 1) // 2 >= p)) for p in primerange(2, 32)])
+g = [1] * 6
+print("C_7: the generator 1 repeated 6 times has no zero-sum subsequence:", all(sum(g[:k]) % 7 for k in range(1, 7)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+D(Z/n) = n for n = 2..10: True
+G = C2+C2         |G| =   4  D(G) =  3  M(G) =  3  bound exp(G)(1 + log(|G|/exp(G))) = 3.39
+G = C2+C4         |G| =   8  D(G) =  5  M(G) =  5  bound exp(G)(1 + log(|G|/exp(G))) = 6.77
+G = C3+C3         |G| =   9  D(G) =  5  M(G) =  5  bound exp(G)(1 + log(|G|/exp(G))) = 6.30
+G = C2+C6         |G| =  12  D(G) =  7  M(G) =  7  bound exp(G)(1 + log(|G|/exp(G))) = 10.16
+G = C4+C4         |G| =  16  D(G) =  7  M(G) =  7  bound exp(G)(1 + log(|G|/exp(G))) = 9.55
+G = C2+C2+C2      |G| =   8  D(G) =  4  M(G) =  4  bound exp(G)(1 + log(|G|/exp(G))) = 4.77
+G = C2+C2+C4      |G| =  16  D(G) =  6  M(G) =  6  bound exp(G)(1 + log(|G|/exp(G))) = 9.55
+G = C3+C6         |G| =  18  D(G) =  8  M(G) =  8  bound exp(G)(1 + log(|G|/exp(G))) = 12.59
+G = C2+C8         |G| =  16  D(G) =  9  M(G) =  9  bound exp(G)(1 + log(|G|/exp(G))) = 13.55
+G = C2+C2+C2+C2   |G| =  16  D(G) =  5  M(G) =  5  bound exp(G)(1 + log(|G|/exp(G))) = 6.16
+G = C3+C3+C3      |G| =  27  D(G) =  7  M(G) =  7  bound exp(G)(1 + log(|G|/exp(G))) = 9.59
+G = C2+C4+C4      |G| =  32  D(G) =  8  M(G) =  8  bound exp(G)(1 + log(|G|/exp(G))) = 12.32
+Olson O(C_p) vs smallest k with k(k+1)/2 >= p: [(2, 2, 2), (3, 2, 2), (5, 3, 3), (7, 4, 4), (11, 5, 5), (13, 5, 5), (17, 6, 6), (19, 6, 6), (23, 7, 7), (29, 8, 8), (31, 8, 8)]
+C_7: the generator 1 repeated 6 times has no zero-sum subsequence: True
+</pre></div>
+
+== ראו גם ==
+* [[חבורת המחלקות]]
+* [[קומבינטוריקה אדיטיבית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האדיטיבית]]

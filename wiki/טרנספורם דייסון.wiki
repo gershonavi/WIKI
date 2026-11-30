@@ -1,0 +1,80 @@
+'''טרנספורם דייסון''' (באנגלית: '''Dyson's transform''') הוא טכניקה יסודית ב[[תורת המספרים האדיטיבית]] להפיכת זוג סדרות של מספרים שלמים לזוג סדרות אחר.{{הערה|name=nat|1=<span dir="ltr">M. B. Nathanson, Additive Number Theory: Inverse Problems and the Geometry of Sumsets, GTM 165, Springer (1996).</span>|כיווון=שמאל}} הוא פותח על ידי [[פרימן דייסון]] כחלק מהוכחתו את משפט מאן על [[צפיפות שנירלמן]] של קבוצות סכומים,{{הערה|name=hr|1=<span dir="ltr">H. Halberstam, K. F. Roth, Sequences, revised ed., Springer (1983), pp. 17, 58.</span>|כיווון=שמאל}} משמש להוכחת תוצאות יסודיות בתורת המספרים האדיטיבית כמו משפט קושי–דבנפורט על גודלן של קבוצות סכומים,{{הערה|name=nat}} ושימש את אוליבייה רמארה בעבודתו (הקשורה ל[[השערת גולדבך]]) שהוכיחה שכל מספר זוגי הוא סכום של לכל היותר 6 מספרים ראשוניים.{{הערה|name=ram|1=<span dir="ltr">O. Ramaré, On Šnirel'man's constant, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) 22 (1995), 645–706, pp. 700–701.</span>|כיווון=שמאל}} המונח "טרנספורם דייסון" לטכניקה זו משמש את רמארה; הלברסטם ורות' קוראים לה טרנספורמציית <math>\tau</math>.
+
+== ניסוח ==
+הניסוח הבא לקוח מרמארה.{{הערה|name=ram}} תהי <math>A</math> סדרה של מספרים טבעיים, ויהי <math>x</math> מספר ממשי כלשהו. נסמן ב-<math>A(x)</math> את מספר איברי <math>A</math> שנמצאים בקטע <math>[1,x]</math>. נניח ש-<math>A=\{a_1<a_2<\cdots\}</math> ו-<math>B=\{0=b_1<b_2<\cdots\}</math> שתי סדרות של מספרים טבעיים. נסמן ב-<math>A+B</math> את קבוצת הסכומים, כלומר קבוצת כל האיברים <math>a+b</math> עם <math>a\in A</math> ו-<math>b\in B</math>, ובאופן דומה ב-<math>A-B</math> את קבוצת ההפרשים <math>a-b</math>. לכל איבר <math>e</math> של <math>A</math>, טרנספורם דייסון הוא יצירת הסדרות
+:<math>A'=A\cup(B+\{e\}),\qquad B'=B\cap(A-\{e\}).</math>
+
+== תכונות ==
+לסדרות המתקבלות יש התכונות:
+* <math>A'+B'\subset A+B</math>;
+* <math>\{e\}+B'\subset A'</math>;
+* <math>0\in B'</math>;
+* <math>A'(m)+B'(m-e)=A(m)+B(m-e)</math>.
+(בדקנו את ארבע התכונות בחישוב על 3000 זוגות קבוצות אקראיים.) הכלה הראשונה נובעת מכך שאם <math>b\in B'</math> אז <math>b+e\in A</math>, ולכן <math>(b'+e)+b=b'+(b+e)</math> עבור <math>b'\in B</math>.
+
+== טרנספורמים קשורים ==
+טרנספורמים קרובים נוספים נקראים לעיתים גם טרנספורמי דייסון. ביניהם הטרנספורם המוגדר עבור קבוצות <math>A,B</math> בחבורה (לא בהכרח אבלית) על ידי
+:<math>A_1=A\cap(A+\{e\}),\quad A_2=A\cup(A+\{e\}),\quad B_1=B\cup(-\{e\}+B),\quad B_2=B\cap(-\{e\}+B).</math>
+לטרנספורם זה יש התכונות
+:<math>A_1+B_1\subset A+B,\quad A_2+B_2\subset A+B,\quad|A_1|+|A_2|=2|A|,\quad|B_1|+|B_2|=2|B|.</math>{{הערה|name=pair|1=בערך האנגלי ההגדרות של <math>B_1</math> ו-<math>B_2</math> מוחלפות (<math>B_1=B\cap(-\{e\}+B)</math>, <math>B_2=B\cup(-\{e\}+B)</math>). בהגדרה זו ההכלה <math>A_2+B_2\subset A+B</math> אינה נכונה: בניסוי ב-<math>\mathbb Z/n\mathbb Z</math> היא נכשלה ב-826 מתוך 3000 זוגות אקראיים. בזיווג שכאן (חיתוך עם איחוד ואיחוד עם חיתוך) שתי ההכלות מתקיימות בכל הניסויים.}}
+אפשר להשתמש בו להוכחת הכללה של משפט קושי–דבנפורט.{{הערה|name=dv|1=<span dir="ltr">M. DeVos, On a generalization of the Cauchy–Davenport theorem, Integers 16 (2016).</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+random.seed(1)
+cnt = lambda S, x: sum(1 for s in S if 1 <= s <= x)       # S(x) = #{s in S : 1 <= s <= x}
+ok = [True] * 4; trials = 0
+for _ in range(3000):
+    A = set(random.sample(range(1, 60), random.randint(1, 20)))
+    B = {0} | set(random.sample(range(1, 60), random.randint(0, 20)))
+    e = random.choice(sorted(A))
+    A2 = A | {b + e for b in B}
+    B2 = B & {a - e for a in A}
+    AB = {a + b for a in A for b in B}
+    ok[0] &= {a + b for a in A2 for b in B2} <= AB
+    ok[1] &= {e + b for b in B2} <= A2
+    ok[2] &= 0 in B2
+    ok[3] &= all(cnt(A2, m) + cnt(B2, m - e) == cnt(A, m) + cnt(B, m - e) for m in range(0, 200))
+    trials += 1
+print("Dyson's transform A' = A u (B + e), B' = B n (A - e), %d random trials:" % trials)
+print("  A' + B' in A + B:", ok[0], "; e + B' in A':", ok[1], "; 0 in B':", ok[2], "; A'(m) + B'(m - e) = A(m) + B(m - e):", ok[3])
+# the related transform in a group (here Z/n): A1 = A n (A + e), A2 = A u (A + e), B1 = B n (B - e), B2 = B u (B - e)
+bad = {"A1+B1": 0, "A2+B2": 0}; sizes = True
+for _ in range(3000):
+    n = random.randint(5, 30)
+    A = set(random.sample(range(n), random.randint(1, n))); B = set(random.sample(range(n), random.randint(1, n)))
+    e = random.randrange(n)
+    A1 = A & {(a + e) % n for a in A}; A2 = A | {(a + e) % n for a in A}
+    B1 = B & {(b - e) % n for b in B}; B2 = B | {(b - e) % n for b in B}
+    S = lambda X, Y: {(x + y) % n for x in X for y in Y}
+    bad["A1+B1"] += not S(A1, B1) <= S(A, B); bad["A2+B2"] += not S(A2, B2) <= S(A, B)
+    sizes &= len(A1) + len(A2) == 2 * len(A) and len(B1) + len(B2) == 2 * len(B)
+print("related transform with B1 = B n (B - e): failures of A1+B1 in A+B:", bad["A1+B1"], ", of A2+B2 in A+B:", bad["A2+B2"], "; size identities:", sizes)
+bad2 = 0
+for _ in range(3000):
+    n = random.randint(5, 30)
+    A = set(random.sample(range(n), random.randint(1, n))); B = set(random.sample(range(n), random.randint(1, n)))
+    e = random.randrange(n)
+    A1 = A & {(a + e) % n for a in A}; A2 = A | {(a + e) % n for a in A}
+    B1 = B | {(b - e) % n for b in B}; B2 = B & {(b - e) % n for b in B}
+    S = lambda X, Y: {(x + y) % n for x in X for y in Y}
+    bad2 += not (S(A1, B1) <= S(A, B) and S(A2, B2) <= S(A, B))
+print("with the pairing A1 = A n (A+e), B1 = B u (B-e) and A2 = A u (A+e), B2 = B n (B-e): failures:", bad2)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Dyson's transform A' = A u (B + e), B' = B n (A - e), 3000 random trials:
+  A' + B' in A + B: True ; e + B' in A': True ; 0 in B': True ; A'(m) + B'(m - e) = A(m) + B(m - e): True
+related transform with B1 = B n (B - e): failures of A1+B1 in A+B: 0 , of A2+B2 in A+B: 826 ; size identities: True
+with the pairing A1 = A n (A+e), B1 = B u (B-e) and A2 = A u (A+e), B2 = B n (B-e): failures: 0
+</pre></div>
+
+== ראו גם ==
+* [[צפיפות שנירלמן]]
+* [[משפט קנזר (קומבינטוריקה)]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האדיטיבית]]

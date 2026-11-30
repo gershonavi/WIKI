@@ -1,0 +1,71 @@
+בענף המתמטיקה הנקרא [[קומבינטוריקה אדיטיבית]], '''משפט קנזר''' (באנגלית: '''Kneser's theorem''') יכול להתייחס לאחד מכמה משפטים קשורים על גודלן של קבוצות סכומים מסוימות ב[[חבורה אבלית|חבורות אבליות]]. הם נקראים על שם מרטין קנזר, שפרסם אותם ב-1953{{הערה|name=k53|1=<span dir="ltr">M. Kneser, Abschätzungen der asymptotischen Dichte von Summenmengen, Math. Z. 58 (1953), 459–484.</span>|כיווון=שמאל}} וב-1956.{{הערה|name=k56|1=<span dir="ltr">M. Kneser, Summenmengen in lokalkompakten abelschen Gruppen, Math. Z. 66 (1956), 88–110.</span>|כיווון=שמאל}} אפשר לראות בהם הרחבות של משפט קושי–דבנפורט, שגם הוא עוסק בקבוצות סכומים בחבורות אך מוגבל לחבורות שסדרן ראשוני.{{הערה|name=gr|1=<span dir="ltr">A. Geroldinger, I. Z. Ruzsa (eds.), Combinatorial Number Theory and Additive Group Theory, Birkhäuser (2009), p. 143.</span>|כיווון=שמאל}} שלושת הניסוחים הראשונים עוסקים בקבוצות סכומים שגודלן (במובנים שונים) קטן ממש מסכום גודלי המחוברים; האחרון עוסק במקרה של שוויון עבור [[מידת האר]] בחבורות אבליות קומפקטיות קשירות.
+
+== אי-שוויון חזק ==
+אם <math>G</math> חבורה אבלית ו-<math>C\subseteq G</math>, החבורה <math>H(C):=\{g\in G:g+C=C\}</math> נקראת ה[[מייצב]] של <math>C</math>.
+
+=== עוצמה ===
+תהי <math>G</math> חבורה אבלית. אם <math>A</math> ו-<math>B</math> תת-קבוצות סופיות לא ריקות של <math>G</math> המקיימות <math>|A+B|<|A|+|B|</math>, ו-<math>H</math> המייצב של <math>A+B</math>, אז
+:<math>|A+B|=|A+H|+|B+H|-|H|.</math>
+טענה זו היא מסקנה של הניסוח לחבורות קומפקטיות מקומית שלהלן, במקרה שהחבורה בדידה; הוכחה עצמאית מופיעה בספרו של נתנסון.{{הערה|name=nat|1=<span dir="ltr">M. B. Nathanson, Additive Number Theory: Inverse Problems and the Geometry of Sumsets, GTM 165, Springer (1996).</span>|כיווון=שמאל}} (בדקנו בחישוב ב-<math>\mathbb Z/n\mathbb Z</math> עם <math>n\le40</math>, על 20000 זוגות אקראיים: באופן כללי <math>|A+B|\ge|A+H|+|B+H|-|H|</math>, ויש שוויון בכל המקרים עם <math>|A+B|<|A|+|B|</math>. למשל, ב-<math>\mathbb Z/12</math> עם <math>A=\{0,1,6,7\}</math> ו-<math>B=\{0,6\}</math>: <math>A+B=A</math>, <math>H=\{0,6\}</math>, ו-<math>4=4+2-2</math>.)
+
+=== צפיפות אסימפטוטית תחתונה בטבעיים ===
+התוצאה העיקרית במאמר של קנזר מ-1953 היא גרסה של משפט מאן על [[צפיפות שנירלמן]]. אם <math>C\subseteq\mathbb N</math>, ה[[צפיפות (תורת המספרים)|צפיפות האסימפטוטית התחתונה]] של <math>C</math> היא <math>\underline d(C):=\liminf_{n\to\infty}\frac{|C\cap\{1,\ldots,n\}|}n</math>. משפט קנזר לצפיפות אסימפטוטית תחתונה קובע שאם <math>A</math> ו-<math>B</math> תת-קבוצות של <math>\mathbb N</math> המקיימות <math>\underline d(A+B)<\underline d(A)+\underline d(B)</math>, אז יש מספר טבעי <math>k</math> כך ש-<math>H:=k\mathbb N\cup\{0\}</math> מקיים את שני התנאים
+:<math>(A+B+H)\setminus(A+B)</math> סופית,
+:<math>\underline d(A+B)=\underline d(A+H)+\underline d(B+H)-\underline d(H).</math>
+(שימו לב ש-<math>A+B\subseteq A+B+H</math>, כי <math>0\in H</math>.) למשל, עבור <math>A=B=\{n:n\equiv0,1\pmod5\}</math>: <math>\underline d(A)=2/5</math>, <math>A+B=\{n\equiv0,1,2\pmod5\}</math> בצפיפות <math>3/5<4/5</math>, ועם <math>k=5</math>: <math>\frac25+\frac25-\frac15=\frac35</math>.
+
+=== מידת האר בחבורות אבליות קומפקטיות מקומית ===
+תהי <math>G</math> [[חבורה קומפקטית מקומית|חבורה אבלית קומפקטית מקומית]] עם מידת האר <math>m</math>, ותהי <math>m_*</math> המידה הפנימית המושרית מ-<math>m</math> (מניחים ש-<math>G</math> האוסדורף, כרגיל). יש צורך במידה הפנימית, כי קבוצת הסכומים של שתי קבוצות מדידות עלולה לא להיות מדידה. משפט 1 במאמר של קנזר מ-1956: אם <math>A</math> ו-<math>B</math> תת-קבוצות מדידות לא ריקות של <math>G</math> המקיימות <math>m_*(A+B)<m(A)+m(B)</math>, אז המייצב <math>H:=H(A+B)</math> קומפקטי ופתוח. לכן <math>A+B</math> קומפקטית ופתוחה (ולכן מדידה), כאיחוד של מספר סופי של קוסטים של <math>H</math>. יתרה מזו,
+:<math>m(A+B)=m(A+H)+m(B+H)-m(H).</math>
+
+== שוויון בחבורות אבליות קומפקטיות קשירות ==
+מכיוון שלחבורות קשירות אין תת-חבורות פתוחות אמיתיות, מהניסוח הקודם נובע מיד שאם <math>G</math> קשירה, אז <math>m_*(A+B)\ge\min\{m(A)+m(B),m(G)\}</math> לכל קבוצות מדידות <math>A</math> ו-<math>B</math>. דוגמאות שבהן
+:<math>m_*(A+B)=m(A)+m(B)<m(G)\qquad(1)</math>
+מתקבלות כאשר <math>G</math> הוא ה[[טורוס]] <math>\mathbb T:=\mathbb R/\mathbb Z</math> ו-<math>A,B</math> קטעים. משפט 2 במאמר של קנזר מ-1956 אומר שכל הדוגמאות לקבוצות המקיימות את (1) עם מחוברים בעלי מידה חיובית הן שינויים מובנים מאליהם של אלה: אם <math>G</math> חבורה אבלית קומפקטית קשירה עם מידת האר <math>m</math>, ו-<math>A,B</math> מדידות עם <math>m(A)>0</math>, <math>m(B)>0</math> המקיימות את (1), אז יש [[הומומורפיזם]] רציף ועל <math>\phi:G\to\mathbb T</math> וקטעים סגורים <math>I,J</math> ב-<math>\mathbb T</math> כך ש-<math>A\subseteq\phi^{-1}(I)</math>, <math>B\subseteq\phi^{-1}(J)</math>, <math>m(A)=m(\phi^{-1}(I))</math> ו-<math>m(B)=m(\phi^{-1}(J))</math>.{{הערה|name=tv|1=<span dir="ltr">T. Tao, V. H. Vu, Additive Combinatorics, Cambridge University Press (2010); D. Grynkiewicz, Structural Additive Theory, Springer (2013), p. 61.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from sympy import isprime
+random.seed(2)
+def stab(C, n): return {g for g in range(n) if {(c + g) % n for c in C} == C}
+S = lambda X, Y, n: {(x + y) % n for x in X for y in Y}
+ok_strict = ok_general = ok_cd = True; tested = 0
+for _ in range(20000):
+    n = random.randint(2, 40)
+    A = set(random.sample(range(n), random.randint(1, n))); B = set(random.sample(range(n), random.randint(1, n)))
+    AB = S(A, B, n); H = stab(AB, n)
+    AH, BH = S(A, H, n), S(B, H, n)
+    ok_general &= len(AB) >= len(AH) + len(BH) - len(H)
+    if len(AB) < len(A) + len(B):
+        tested += 1; ok_strict &= len(AB) == len(AH) + len(BH) - len(H)
+    if isprime(n): ok_cd &= len(AB) >= min(n, len(A) + len(B) - 1)
+print("Kneser (Z/n, n <= 40, 20000 random pairs): |A+B| >= |A+H| + |B+H| - |H| always:", ok_general,
+      "; equality whenever |A+B| < |A|+|B| (%d cases):" % tested, ok_strict, "; Cauchy-Davenport for prime n:", ok_cd)
+n = 12; A = {0, 1, 6, 7}; B = {0, 6}
+AB = S(A, B, n); H = stab(AB, n)
+print("example in Z/12: A =", sorted(A), "B =", sorted(B), "A+B =", sorted(AB), "H =", sorted(H), ":", len(AB), "=", len(S(A, H, n)), "+", len(S(B, H, n)), "-", len(H))
+N = 10**5
+A = [x for x in range(N) if x % 5 in (0, 1)]
+sumset = set()
+small = [x for x in A if x < 2000]
+sumset = {a + b for a in small for b in small}
+dens = lambda S, M: sum(1 for x in S if 1 <= x <= M) / M
+print("density example: A = B = {n = 0, 1 mod 5}: d(A) ~ %.3f, d(A+A) ~ %.3f < 2 d(A); with H = 5N u {0}: d(A+H) + d(B+H) - d(H) = %.3f" %
+      (dens(A, N), dens(sumset, 2000), 2 / 5 + 2 / 5 - 1 / 5))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Kneser (Z/n, n <= 40, 20000 random pairs): |A+B| >= |A+H| + |B+H| - |H| always: True ; equality whenever |A+B| < |A|+|B| (13468 cases): True ; Cauchy-Davenport for prime n: True
+example in Z/12: A = [0, 1, 6, 7] B = [0, 6] A+B = [0, 1, 6, 7] H = [0, 6] : 4 = 4 + 2 - 2
+density example: A = B = {n = 0, 1 mod 5}: d(A) ~ 0.400, d(A+A) ~ 0.600 < 2 d(A); with H = 5N u {0}: d(A+H) + d(B+H) - d(H) = 0.600
+</pre></div>
+
+== ראו גם ==
+* [[טרנספורם דייסון]]
+* [[קבוע דבנפורט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האדיטיבית]]

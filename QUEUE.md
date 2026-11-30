@@ -1158,7 +1158,7 @@ Additive number theory:
 - [x] Quadratic Frobenius test
 - [x] Sieve of Sundaram
 - [x] Wheel factorization
-- [ ] Davenport constant
+- [x] Davenport constant
 - [ ] Dyson's transform
 - [ ] Kneser's theorem (combinatorics)
 - [ ] Sum-free set

@@ -1,0 +1,75 @@
+ב[[קומבינטוריקה אדיטיבית]] וב[[תורת המספרים]], תת-קבוצה <math>A</math> של [[חבורה אבלית]] <math>G</math> נקראת '''חסרת סכומים''' (באנגלית: '''sum-free''') אם קבוצת הסכומים <math>A+A</math> זרה ל-<math>A</math>. במילים אחרות, <math>A</math> חסרת סכומים אם למשוואה <math>a+b=c</math> אין פתרון עם <math>a,b,c\in A</math>.
+
+למשל, קבוצת המספרים האי-זוגיים היא תת-קבוצה חסרת סכומים של השלמים, והקבוצה <math>\{N+1,\ldots,2N\}</math> היא תת-קבוצה גדולה חסרת סכומים של <math>\{1,\ldots,2N\}</math>. [[המשפט האחרון של פרמה]] הוא הטענה שלכל שלם <math>n>2</math>, קבוצת כל החזקות ה-<math>n</math>-יות השונות מאפס של השלמים היא חסרת סכומים.
+
+שאלות בסיסיות שנשאלו על קבוצות חסרות סכומים:
+* כמה תת-קבוצות חסרות סכומים יש ל-<math>\{1,\ldots,N\}</math>? [[בן גרין]] הראה{{הערה|name=green|1=<span dir="ltr">B. Green, The Cameron–Erdős conjecture, Bull. London Math. Soc. 36 (2004), 769–778.</span>|כיווון=שמאל}} שהתשובה היא <math>O(2^{N/2})</math>, כפי שחזתה השערת קמרון–ארדש.{{הערה|name=ce|1=<span dir="ltr">P. J. Cameron, P. Erdős, On the number of sets of integers with various properties, Number Theory (Banff, 1988), de Gruyter (1990), 61–79; OEIS A007865.</span>|כיווון=שמאל}} (בחישוב: 2, 3, 6, 9, 16, 24, 42, 61, 108, 151, ... תת-קבוצות, כולל הקבוצה הריקה, עבור <math>N=1,2,\ldots</math>; עבור <math>N=30</math> יש 415543, כ-12.7 פעמים <math>2^{15}</math>.)
+* כמה קבוצות חסרות סכומים מכילה חבורה אבלית <math>G</math>?
+* מה גודלה של הקבוצה חסרת הסכומים הגדולה ביותר בחבורה אבלית <math>G</math>?{{הערה|name=gr|1=<span dir="ltr">B. Green, I. Ruzsa, Sum-free sets in abelian groups, Israel J. Math. 147 (2005), 157–188.</span>|כיווון=שמאל}}
+קבוצה חסרת סכומים נקראת '''מקסימלית''' אם אינה תת-קבוצה ממש של קבוצה חסרת סכומים אחרת.
+
+== תת-קבוצות חסרות סכומים גדולות ==
+תהי <math>f:[1,\infty)\to[1,\infty)</math> מוגדרת כך ש-<math>f(n)</math> הוא המספר הגדול ביותר <math>k</math> כך שלכל קבוצה של <math>n</math> מספרים שלמים שונים מאפס יש תת-קבוצה חסרת סכומים בגודל <math>k</math>. הפונקציה תת-אדיטיבית, ולפי [[הלמה של פקטה]] הגבול <math>\lim_n\frac{f(n)}n</math> קיים.
+
+[[פאול ארדש|ארדש]] הוכיח ש-<math>\lim_n\frac{f(n)}n\ge\frac13</math>, ושיער שיש שוויון.{{הערה|name=erd|1=<span dir="ltr">P. Erdős, Extremal problems in number theory, Proc. Sympos. Pure Math. VIII (1965), 181–189.</span>|כיווון=שמאל}} ההוכחה של ארדש: בוחרים ראשוני <math>p=3k+2</math> הגדול מכל <math>|a|</math>; הקבוצה <math>\{k+1,\ldots,2k+1\}</math> חסרת סכומים מודולו <math>p</math> ומכילה יותר משליש מהשאריות השונות מאפס, ולכן עבור <math>x</math> אקראי, בממוצע יותר משליש מהאיברים <math>a</math> מקיימים <math>ax\bmod p\in\{k+1,\ldots,2k+1\}</math>, והם יוצרים תת-קבוצה חסרת סכומים. (הקוד בדוגמה מממש את הבנייה ובודק אותה על 300 קבוצות אקראיות.) ההשערה הוכחה ב-2014 על ידי אברהרד, גרין ומאנרס, שנתנו חסם עליון התואם את החסם התחתון של ארדש עד פונקציה מסדר <math>o(n)</math>: <math>f(n)\le\frac n3+o(n)</math>.{{הערה|name=egm|1=<span dir="ltr">S. Eberhard, B. Green, F. Manners, Sets of integers with no large sum-free subset, Ann. of Math. 180 (2014), 621–652.</span>|כיווון=שמאל}}
+
+ארדש שאל גם אם <math>f(n)\ge\frac n3+\omega(n)</math> עבור <math>\omega(n)\to\infty</math> כלשהי. ב-2025 הוכיח בדרט, בטיוטה, טענה זו עם החסם התחתון <math>f(n)\ge\frac n3+c\log\log n</math>.{{הערה|name=bed|1=<span dir="ltr">B. Bedert, Large sum-free subsets of sets of integers via L<sup>1</sup>-estimates for trigonometric series, arXiv:2502.08624 (2025).</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from sympy import nextprime
+def count_sum_free(N):
+    total = 0
+    def dfs(k, chosen, forbidden):
+        nonlocal total
+        if k > N: total += 1; return
+        dfs(k + 1, chosen, forbidden)                    # skip k
+        if k not in forbidden and not any(2 * c == k or (k - c) in chosen for c in chosen) and 2 * k != k:
+            new = forbidden | {k + c for c in chosen} | {2 * k} | {abs(k - c) for c in chosen}
+            if not any(c + k in chosen or c - k in chosen for c in chosen) and k + k not in chosen:
+                chosen.add(k); dfs(k + 1, chosen, new); chosen.remove(k)
+    dfs(1, set(), set())
+    return total
+def is_sum_free(S): return not any(a + b in S for a in S for b in S)
+def brute(N):
+    from itertools import combinations
+    return sum(1 for r in range(N + 1) for c in combinations(range(1, N + 1), r) if is_sum_free(set(c)))
+print("brute-force counts N = 1..12:", [brute(N) for N in range(1, 13)])
+counts = [count_sum_free(N) for N in range(1, 31)]
+print("number of sum-free subsets of {1..N} (with the empty set), N = 1..30:", counts)
+print("ratio to 2^(N/2) for N = 21..30:", [round(c / 2 ** (N / 2), 3) for N, c in zip(range(21, 31), counts[20:])])
+print("odd numbers are sum-free:", is_sum_free(set(range(1, 200, 2))), "; {N+1..2N} is sum-free in {1..2N}:", is_sum_free(set(range(51, 101))))
+print("cubes are sum-free (no x^3 + y^3 = z^3 with 0 < x, y, z < 300):", is_sum_free({x**3 for x in range(1, 300)}))
+def erdos_sum_free(A):
+    # Erdos: with a prime p = 3k + 2 larger than every |a|, some multiplier x puts at least |A|/3 elements in the middle third
+    m = max(abs(a) for a in A); p = nextprime(m)
+    while p % 3 != 2: p = nextprime(p)
+    k = (p - 2) // 3
+    best = max(([a for a in A if k + 1 <= (a * x) % p <= 2 * k + 1] for x in range(1, p)), key=len)
+    return best
+random.seed(3); ok = True
+for _ in range(300):
+    A = random.sample([x for x in range(-200, 201) if x], random.randint(1, 40))
+    S = erdos_sum_free(A)
+    ok &= is_sum_free(set(S)) and 3 * len(S) > len(A)
+print("Erdos's argument gives a sum-free subset of more than n/3 elements (300 random sets of nonzero integers):", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+brute-force counts N = 1..12: [2, 3, 6, 9, 16, 24, 42, 61, 108, 151, 253, 369]
+number of sum-free subsets of {1..N} (with the empty set), N = 1..30: [2, 3, 6, 9, 16, 24, 42, 61, 108, 151, 253, 369, 607, 847, 1400, 1954, 3139, 4398, 6976, 9583, 15456, 20982, 32816, 45417, 70109, 94499, 148234, 200768, 308213, 415543]
+ratio to 2^(N/2) for N = 21..30: [10.673, 10.245, 11.33, 11.088, 12.103, 11.536, 12.795, 12.254, 13.302, 12.681]
+odd numbers are sum-free: True ; {N+1..2N} is sum-free in {1..2N}: True
+cubes are sum-free (no x^3 + y^3 = z^3 with 0 < x, y, z < 300): True
+Erdos's argument gives a sum-free subset of more than n/3 elements (300 random sets of nonzero integers): True
+</pre></div>
+
+== ראו גם ==
+* [[משפט ארדש–סמרדי]]
+* [[המשפט האחרון של פרמה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האדיטיבית]]
