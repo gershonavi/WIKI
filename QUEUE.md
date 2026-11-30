@@ -941,7 +941,7 @@ Additive number theory:
 - [ ] Miyawaki lift
 - [ ] Multimagic cube
 - [ ] Octic reciprocity
-- [ ] Perron number
+- [x] Perron number
 - [x] Pillai prime
 - [ ] Raynaud's isogeny theorem
 - [x] Shintani's unit theorem

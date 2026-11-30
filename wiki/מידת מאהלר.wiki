@@ -19,7 +19,7 @@
 * <math>M(p) = \lim_{\tau \to 0} \|p\|_{\tau}</math>, כאשר <math>\|p\|_\tau =\left(\int_0^{1} |p(e^{2\pi i\theta})|^\tau d\theta \right)^{1/\tau}</math> היא נורמת <math>L_\tau</math> של <math>p</math> (אף שעבור <math>\tau \lt 1</math> זו אינה נורמה של ממש).
 * '''[[משפט קרונקר]]:''' אם <math>p</math> פולינום שלם, מתוקן ואי-פריק עם <math>M(p) = 1</math>, אז <math>p(z) = z</math> או ש-<math>p</math> הוא [[פולינום ציקלוטומי]].
 * (השערת להמר) יש קבוע <math>\mu>1</math> כך שאם <math>p</math> פולינום שלם אי-פריק, אז <math>M(p)=1</math> או <math>M(p)>\mu</math>.
-* מידת מאהלר של פולינום שלם מתוקן היא מספר פרון.
+* מידת מאהלר של פולינום שלם מתוקן היא [[מספר פרון]].
 
 == מידת מאהלר בממדים גבוהים ==
 מידת מאהלר <math>M(p)</math> של פולינום בכמה משתנים <math>p(x_1,\ldots,x_n) \in \mathbb{C}[x_1,\ldots,x_n]</math> מוגדרת בדומה על ידי הנוסחה{{הערה|שם=sch|1=A. Schinzel, Polynomials with special regard to reducibility, Encyclopedia of Mathematics and Its Applications 77, Cambridge University Press, 2000, עמ' 224|כיווון=שמאל}}
