@@ -681,7 +681,7 @@ Additive number theory:
 - [ ] Uniform boundedness conjecture for rational points
 - [ ] Higher residuosity problem
 - [ ] Korkine–Zolotarev lattice basis reduction algorithm
-- [ ] Lattice reduction
+- [x] Lattice reduction
 - [x] Lenstra–Lenstra–Lovász lattice basis reduction algorithm
 - [ ] Quadratic residuosity problem
 - [ ] Table of costs of operations in elliptic curves
