@@ -647,7 +647,7 @@ Additive number theory:
 - [x] Norm group
 - [ ] P-adic Hodge theory
 - [x] Parshin chain
-- [ ] Perfectoid space
+- [x] Perfectoid space
 - [x] Rational reciprocity law
 - [ ] Rigid analytic space
 - [x] Serre's conjecture II
