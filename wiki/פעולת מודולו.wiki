@@ -1,0 +1,224 @@
+במתמטיקה ובמדעי המחשב, '''מודולו''' (באנגלית: '''Modulo''') היא ה[[פעולה בינארית|פעולה הבינארית]] שערכה הוא ה[[שארית]], או השארית בעלת הסימן, של חילוק מספר אחד במספר אחר, הנקרא '''המודולוס''' של הפעולה. על הסימון <math>\pmod m</math> של שקילות ראו [[חשבון מודולרי]].
+
+בהינתן שני מספרים חיוביים <math>a</math> ו-<math>m</math>, "<math>a</math> מודולו <math>m</math>" (הנכתב לרוב <math>a\bmod m</math>) הוא השארית של [[חילוק עם שארית|החילוק האוקלידי]] של <math>a</math> ב-<math>m</math>, כאשר <math>a</math> המחולק ו-<math>m</math> המחלק.{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, "Congruence", MathWorld.</span>|כיווון=שמאל}} למשל, <math>5\bmod2=1</math>, כי בחילוק 5 ב-2 מתקבלת שארית 1 (לצד המנה 2), ואילו <math>9\bmod3=0</math>, כי 3 מחלק את 9 ולכן השארית 0.
+
+במחשוב, אף שפעולת המודולו מופעלת בדרך כלל כששני האופרנדים שלמים, מערכות רבות מתירות כיום גם סוגים מספריים אחרים. כאשר שניהם שלמים, טווח הערכים של <math>a\bmod m</math> הוא מ-0 עד <math>m-1</math> כולל, ו-<math>a\bmod1</math> הוא תמיד 0. כאשר בדיוק אחד מ-<math>a</math> ו-<math>m</math> שלילי, ההגדרה הבסיסית אינה חלה, ושפות תכנות שונות מגדירות את הערכים האלה באופן שונה.
+
+== גרסאות של ההגדרה ==
+במתמטיקה, ערכו של <math>a\bmod m</math> הוא, מבחינה טכנית, [[מחלקת שקילות]], ואפשר לבחור כל איבר שלה כנציג; הנציג המקובל הוא '''השארית החיובית הקטנה ביותר''', השלם האי-שלילי הקטן ביותר במחלקה (כלומר השארית של החילוק האוקלידי).{{הערה|name=cald|1=<span dir="ltr">C. Caldwell, "residue", The Prime Glossary.</span>|כיווון=שמאל}} למשל, במובן זה <math>11\bmod3</math> אינו 2 (השארית החיובית הקטנה ביותר) אלא כל הקבוצה <math>\{\dots,-4,-1,2,5,8,11,14,\dots\}</math> של השלמים השקולים ל-2 מודולו 3, ומחלקת שקילות זו מסומנת בדרך כלל <math>[2]</math>.
+
+אולם מוסכמות אחרות אפשריות. למחשבים ולמחשבונים יש דרכים שונות לאחסן ולייצג מספרים, ולכן הגדרת פעולת המודולו תלויה בשפת התכנות או בחומרה. כמעט בכל מערכות המחשוב, המנה <math>q</math> והשארית <math>r</math> של חילוק <math>a</math> ב-<math>n\ne0</math> מקיימות
+:<math>q\in\mathbb Z,\qquad a=nq+r,\qquad|r|\lt|n|.\qquad(1)</math>
+תנאים אלה עדיין משאירים דו-משמעות בסימן כשהשארית שונה מאפס: יש שתי בחירות אפשריות לשארית, אחת שלילית ואחת חיובית, והבחירה קובעת באיזו משתי המנות העוקבות יש להשתמש כדי לקיים את (1). בתורת המספרים בוחרים תמיד בשארית החיובית, אך במחשוב שפות התכנות בוחרות לפי השפה ולפי הסימנים של <math>a</math> או של <math>n</math>. למשל, [[פסקל (שפת תכנות)|פסקל]] התקנית ו-ALGOL 68 נותנות שארית חיובית (או 0) גם למחלקים שליליים, ושפות כמו C90 משאירות את הבחירה למימוש כאשר <math>n</math> או <math>a</math> שליליים. יש מערכות המשאירות את <math>a\bmod0</math> בלתי מוגדר, ואחרות מגדירות אותו כ-<math>a</math>.
+
+* '''חילוק קטוע''': מימושים רבים משתמשים בחילוק קטוע, שבו המנה היא <math>q=\operatorname{trunc}(a/n)</math> ([[פונקציית הערך השלם|החלק השלם]], עיגול לכיוון אפס). לפי (1), לשארית יש אז סימן המחולק <math>a</math>, והיא יכולה לקבל <math>2|n|-1</math> ערכים: <math>r=a-n\operatorname{trunc}(a/n)</math>.
+* '''חילוק מעוגל כלפי מטה''': [[דונלד קנות']] מצדד בחילוק שבו <math>q=\lfloor a/n\rfloor</math> (עיגול כלפי מטה).{{הערה|name=knuth|1=<span dir="ltr">D. E. Knuth, The Art of Computer Programming, Addison-Wesley (1972).</span>|כיווון=שמאל}} לשארית יש אז סימן המחלק <math>n</math>: <math>r=a-n\lfloor a/n\rfloor</math>.
+* '''חילוק אוקלידי''': ריימונד בוט מצדד בחילוק אוקלידי,{{הערה|name=boute|1=<span dir="ltr">R. T. Boute, The Euclidean definition of the functions div and mod, ACM Trans. Program. Lang. Syst. 14 (1992), 127–144.</span>|כיווון=שמאל}} שבו השארית האי-שלילית מוגדרת כ-<math>r=a-nq</math> כך ש-<math>0\le r\lt|n|</math>. אז
+*: <math>q=\frac{a-r}n=\operatorname{sgn}(n)\left\lfloor\frac a{|n|}\right\rfloor=\begin{cases}\lfloor a/n\rfloor&n\gt0\\\lceil a/n\rceil&n\lt0,\end{cases}</math>
+*: כאשר <math>\operatorname{sgn}</math> [[פונקציית הסימן]], ו-<math>r=a-|n|\lfloor a/|n|\rfloor</math>.
+* '''חילוק מעוגל''': Common Lisp ותקן IEEE 754 משתמשים בחילוק שבו <math>q=\operatorname{round}(a/n)</math> (עיגול לזוגי הקרוב במקרה של חצי). השארית נמצאת אז בין <math>-n/2</math> ל-<math>n/2</math>, וסימנה תלוי בצד של אפס שבו היא נופלת: <math>r=a-n\operatorname{round}(a/n)</math>.
+* '''חילוק מעוגל כלפי מעלה''': Common Lisp משתמשת גם בחילוק שבו <math>q=\lceil a/n\rceil</math>; לשארית יש אז סימן הפוך לזה של המחלק: <math>r=a-n\lceil a/n\rceil</math>.
+
+אם המחולק והמחלק שניהם חיוביים, ההגדרות הקטועה, המעוגלת כלפי מטה והאוקלידית מתלכדות. אם המחולק חיובי והמחלק שלילי, ההגדרות הקטועה והאוקלידית מתלכדות. אם המחולק שלילי והמחלק חיובי, ההגדרות המעוגלת כלפי מטה והאוקלידית מתלכדות. אם שניהם שליליים, ההגדרות הקטועה והמעוגלת כלפי מטה מתלכדות (בדקנו בחישוב). עם זאת, החילוק הקטוע מקיים את הזהות <math>(-a)/b=-(a/b)=a/(-b)</math>.
+
+== סימון ==
+במחשבונים מסוימים יש כפתור לפונקציה mod(), ובשפות תכנות רבות יש פונקציה דומה, למשל mod(a, n). יש שפות התומכות גם בביטויים המשתמשים ב-"%", ב-"mod" או ב-"Mod" כאופרטור מודולו או שארית, כמו <code>a % n</code> או <code>a mod n</code>. בסביבות שאין בהן פונקציה כזו, אפשר להשתמש בכל אחת מההגדרות שלעיל.
+
+== מלכודות נפוצות ==
+כאשר לתוצאת פעולת המודולו יש סימן המחולק (ההגדרה הקטועה), עלולות להיווצר טעויות מפתיעות. למשל, כדי לבדוק אם שלם אי-זוגי, אפשר להתפתות לבדוק אם השארית בחלוקה ב-2 שווה ל-1, כלומר <code>return n % 2 == 1;</code>. אולם בשפה שבה למודולו יש סימן המחולק זה שגוי: כאשר <math>n</math> שלילי ואי-זוגי, <math>n\bmod2</math> מחזיר <math>-1</math>, והפונקציה מחזירה "שקר". חלופה נכונה אחת היא לבדוק שהשארית שונה מאפס (השארית 0 זהה בכל מקרה, ללא תלות בסימנים): <code>return n % 2 != 0;</code>, או בחשבון בינארי: <code>return n & 1;</code>.
+
+== שיקולי ביצועים ==
+פעולות מודולו עשויות להיות ממומשות כך שבכל פעם מחושב חילוק עם שארית. במקרים מיוחדים, ובחומרה מסוימת, יש חלופות מהירות יותר. למשל, מודולו של חזקות של 2 אפשר לבטא כ[[פעולה על סיביות|פעולת AND על סיביות]] (בהנחה ש-<math>x</math> שלם חיובי, או בהגדרה שאינה קטועה):
+:<code>x % 2<sup>n</sup> == x & (2<sup>n</sup> - 1)</code>, ולמשל <code>x % 2 == x & 1</code>, <code>x % 4 == x & 3</code>, <code>x % 8 == x & 7</code>.
+במכשירים ובתוכנות המממשים פעולות על סיביות ביעילות רבה יותר ממודולו, הצורות החלופיות האלה יכולות להאיץ את החישוב.{{הערה|name=horv|1=<span dir="ltr">A. Horvath, Faster division and modulo operation – the power of two (2012).</span>|כיווון=שמאל}} [[מהדר|מהדרים]] מזהים לעיתים ביטויים מהצורה <code>expression % constant</code> שבהם הקבוע חזקה של שתיים, וממשים אותם אוטומטית כ-<code>expression & (constant-1)</code>. אופטימיזציה פשוטה זו אינה אפשרית בשפות שבהן לתוצאה יש סימן המחולק (ובהן [[C (שפת תכנות)|C]]), אלא אם המחולק מטיפוס שלם חסר סימן, כי עבור מחולק שלילי המודולו שלילי, ואילו <code>expression & (constant-1)</code> חיובי תמיד. בשפות אלה יש להשתמש במקום זאת בשקילות <code>x % 2<sup>n</sup> == x < 0 ? x | ~(2<sup>n</sup> - 1) : x & (2<sup>n</sup> - 1)</code>. (שקילות זו נכונה כאשר <math>x</math> שלילי שאינו מתחלק ב-<math>2^n</math>; עבור כפולה שלילית של <math>2^n</math> הביטוי מחזיר <math>-2^n</math> במקום 0, ולכן יש לטפל במקרה זה בנפרד – בדקנו בחישוב.) קיימות גם אופטימיזציות לפעולות מודולו עם מודולוס קבוע כללי, על ידי חישוב החילוק תחילה בעזרת אופטימיזציית המחלק הקבוע.
+
+== תכונות (זהויות) ==
+אפשר לפרק או לפתוח חלק מפעולות המודולו בדומה לפעולות מתמטיות אחרות. הדבר מועיל, למשל, בהוכחות בקריפטוגרפיה, כמו ב[[פרוטוקול דיפי-הלמן]]. התכונות של כפל, חילוק והעלאה בחזקה דורשות בדרך כלל ש-<math>a</math> ו-<math>n</math> יהיו שלמים.
+* '''זהות''': <math>(a\bmod n)\bmod n=a\bmod n</math>; <math>n^x\bmod n=0</math> לכל שלם חיובי <math>x</math>; אם <math>p</math> ראשוני שאינו מחלק את <math>b</math>, אז <math>ab^{p-1}\bmod p=a\bmod p</math>, לפי [[המשפט הקטן של פרמה]].
+* '''הופכי''': <math>[(-a\bmod n)+(a\bmod n)]\bmod n=0</math>. הסימון <math>b^{-1}\bmod n</math> מציין את [[הופכי כפלי מודולרי|ההופכי הכפלי המודולרי]], המוגדר אם ורק אם <math>b</math> ו-<math>n</math> זרים, ואז <math>[(b^{-1}\bmod n)(b\bmod n)]\bmod n=1</math>.
+* '''פילוג''': <math>(a+b)\bmod n=[(a\bmod n)+(b\bmod n)]\bmod n</math>; <math>ab\bmod n=[(a\bmod n)(b\bmod n)]\bmod n</math>.
+* '''חילוק''' (הגדרה): <math>\tfrac ab\bmod n=[(a\bmod n)(b^{-1}\bmod n)]\bmod n</math> כאשר אגף ימין מוגדר (כלומר כאשר <math>b</math> ו-<math>n</math> זרים), ובלתי מוגדר אחרת.
+* '''כפל הופכי''': <math>[(ab\bmod n)(b^{-1}\bmod n)]\bmod n=a\bmod n</math>.
+
+== הגדרה דיופנטית ==
+עבור שלמים אי-שליליים <math>a,n,r</math>, מתקיים <math>r=a\bmod n</math> אם ורק אם יש שלמים אי-שליליים <math>q</math> ו-<math>s</math> כך ש-<math>a=nq+r</math> ו-<math>r+s+1=n</math>, שכן המשוואה השנייה מבטאת את <math>r\lt n</math>. אפשר לצרף את שתי המשוואות למשוואה דיופנטית אחת
+:<math>(a-nq-r)^2+(r+s+1-n)^2=0,</math>
+ולכן הגרף של פעולת המודולו על השלמים האי-שליליים הוא קבוצה דיופנטית. אותה משוואה קובעת גם את המנה <math>q</math>, ולכן גם הגרף של divmod דיופנטי. למשוואה אין פתרון עבור <math>n=0</math>, בהתאם להשארת <math>a\bmod0</math> בלתי מוגדר. כיוון שפעולת המודולו ניתנת לחישוב, העובדה שהגרף שלה דיופנטי נובעת גם ממשפט MRDP (ראו [[הבעיה העשירית של הילברט]]).
+
+== בשפות תכנות ==
+הטבלה הבאה מציגה מבחר מהאופרטורים בשפות תכנות נפוצות (הרשימה המלאה ארוכה בהרבה):
+{| class="wikitable"
+! שפה !! אופרטור !! שלמים !! נקודה צפה !! הגדרה
+|-
+| Ada || <code>mod</code> / <code>rem</code> || כן || לא || מעוגלת כלפי מטה / קטועה
+|-
+| C, C++ (C99, C++11) || <code>%</code> || כן || לא || קטועה
+|-
+| C || <code>fmod</code> / <code>remainder</code> || לא || כן || קטועה / מעוגלת
+|-
+| C# || <code>%</code> || כן || כן || קטועה
+|-
+| Common Lisp || <code>mod</code> / <code>rem</code> || כן || כן || מעוגלת כלפי מטה / קטועה
+|-
+| Dart || <code>%</code> || כן || כן || אוקלידית
+|-
+| Fortran || <code>mod</code> / <code>modulo</code> || כן || כן || קטועה / מעוגלת כלפי מטה
+|-
+| Go || <code>%</code> || כן || לא || קטועה
+|-
+| Haskell || <code>mod</code> / <code>rem</code> || כן || לא || מעוגלת כלפי מטה / קטועה
+|-
+| Java || <code>%</code> || כן || כן || קטועה
+|-
+| Java || <code>Math.floorMod</code> || כן || לא || מעוגלת כלפי מטה
+|-
+| JavaScript, TypeScript || <code>%</code> || כן || כן || קטועה
+|-
+| Julia || <code>mod</code> / <code>rem</code> || כן || כן || מעוגלת כלפי מטה / קטועה
+|-
+| Lua 5 || <code>%</code> || כן || כן || מעוגלת כלפי מטה
+|-
+| [[Mathematica]] || <code>Mod[a, b]</code> || כן || כן || מעוגלת כלפי מטה
+|-
+| MATLAB || <code>mod</code> / <code>rem</code> || כן || כן || מעוגלת כלפי מטה / קטועה
+|-
+| Microsoft Excel || <code>MOD</code> || כן || כן || מעוגלת כלפי מטה
+|-
+| Pascal (ISO) || <code>mod</code> || כן || לא || דמוית אוקלידית
+|-
+| Perl || <code>%</code> || כן || לא || מעוגלת כלפי מטה
+|-
+| PHP || <code>%</code> || כן || לא || קטועה
+|-
+| [[פייתון|Python]] || <code>%</code> || כן || כן || מעוגלת כלפי מטה
+|-
+| Python || <code>math.fmod</code> / <code>math.remainder</code> || לא || כן || קטועה / מעוגלת
+|-
+| R || <code>%%</code> || כן || כן || מעוגלת כלפי מטה
+|-
+| Ruby || <code>%</code> / <code>remainder()</code> || כן || כן || מעוגלת כלפי מטה / קטועה
+|-
+| Rust || <code>%</code> / <code>rem_euclid()</code> || כן || כן || קטועה / אוקלידית
+|-
+| Scheme R6RS || <code>mod</code> / <code>mod0</code> || כן || לא || אוקלידית / מעוגלת
+|-
+| Swift || <code>%</code> || כן || לא || קטועה
+|-
+| x86 assembly || <code>IDIV</code> || כן || לא || קטועה
+|}
+בנוסף, מערכות מחשב רבות מספקות פעולת divmod, המחשבת את המנה ואת השארית בבת אחת; למשל הוראות DIV ו-IDIV בארכיטקטורת x86, הפונקציה <code>div()</code> בשפת C והפונקציה <code>divmod()</code> בפייתון.
+
+== הכללות ==
+=== מודולו עם היסט ===
+לעיתים מועיל שתוצאת <math>a\bmod n</math> תהיה לא בין 0 ל-<math>n-1</math> אלא בין מספר <math>d</math> ל-<math>d+n-1</math>. במקרה זה <math>d</math> נקרא '''היסט''', ו-<math>d=1</math> נפוץ במיוחד. נראה שאין סימון מקובל לפעולה זו, ולכן נסמן אותה זמנית <math>a\bmod_dn</math>: מגדירים <math>x=a\bmod_dn</math> אם <math>d\le x\le d+n-1</math> ו-<math>x\bmod n=a\bmod n</math>. ברור שפעולת המודולו הרגילה מתאימה להיסט אפס: <math>a\bmod n=a\bmod_0n</math>. המודולו עם היסט קשור לפונקציית הרצפה כך:
+:<math>a\bmod_dn=a-n\left\lfloor\frac{a-d}n\right\rfloor.</math>
+'''הוכחה.''' יהי <math>x=a-n\lfloor(a-d)/n\rfloor</math>. ראשית, <math>(a+bn)\bmod n=a\bmod n</math> לכל שלם <math>b</math>, ובפרט עבור <math>b=-\lfloor(a-d)/n\rfloor</math>, ולכן <math>x\bmod n=a\bmod n</math>. נותר להראות ש-<math>d\le x\le d+n-1</math>. יהיו <math>k,r</math> שלמים כך ש-<math>a-d=kn+r</math> עם <math>0\le r\le n-1</math>. אז <math>\lfloor(a-d)/n\rfloor=k</math>, ולכן <math>x=a-nk=d+r</math>, ומ-<math>0\le r\le n-1</math> נובע <math>d\le x\le d+n-1</math>. ∎
+
+המודולו עם היסט ממומש ב-Mathematica כ-<code>Mod[a, n, d]</code>.{{הערה|name=wolf|1=<span dir="ltr">"Mod", Wolfram Language & System Documentation Center (2020).</span>|כיווון=שמאל}}
+
+=== מימוש הגדרות אחרות בעזרת חילוק קטוע ===
+למרות האלגנטיות המתמטית של החילוק המעוגל כלפי מטה של קנות' ושל החילוק האוקלידי, בשפות תכנות נפוץ בהרבה מודולו המבוסס על חילוק קטוע. לייאן נתן אלגוריתמים לחישוב שני סוגי החילוק בהינתן חילוק שלמים קטוע: בחילוק האוקלידי, אם השארית הקטועה <math>r</math> שלילית, מתקנים <math>q\to q-1,\ r\to r+n</math> כאשר <math>n\gt0</math>, ו-<math>q\to q+1,\ r\to r-n</math> כאשר <math>n\lt0</math>; בחילוק המעוגל כלפי מטה, אם ל-<math>r</math> ול-<math>n</math> סימנים הפוכים (ו-<math>r\ne0</math>), מתקנים <math>q\to q-1,\ r\to r+n</math>. בשני המקרים אפשר לחשב את השארית ללא תלות במנה, אך לא להפך.
+
+== קוד ==
+הקוד מממש את חמש ההגדרות, בודק את טענות ההתלכדות שלעיל, את הזהויות, את ההגדרה הדיופנטית, את נוסחת המודולו עם היסט, את תעלול ה-AND ואת האלגוריתמים של לייאן:
+<div dir="ltr"><pre>
+from fractions import Fraction
+from math import floor, ceil, gcd
+import random
+
+def trunc_div(a, n):  q = int(Fraction(a, n)); return q, a - n * q
+def floor_div(a, n):  q = floor(Fraction(a, n)); return q, a - n * q
+def ceil_div(a, n):   q = ceil(Fraction(a, n)); return q, a - n * q
+def round_div(a, n):  q = round(Fraction(a, n)); return q, a - n * q      # round half to even
+def eucl_div(a, n):   q = (1 if n > 0 else -1) * floor(Fraction(a, abs(n))); return q, a - n * q
+
+defs = {"truncated": trunc_div, "floored": floor_div, "Euclidean": eucl_div, "rounded": round_div, "ceiling": ceil_div}
+print("%-10s" % "(a, n)", "  ".join("%9s" % k for k in defs))
+for a, n in [(7, 3), (7, -3), (-7, 3), (-7, -3), (6, 4), (-6, 4)]:
+    print("%-10s" % str((a, n)), "  ".join("%9s" % (defs[k](a, n)[1],) for k in defs))
+
+pairs = [(a, n) for a in range(-40, 41) for n in range(-12, 13) if n]
+print("all satisfy a = nq + r, |r| < |n|:", all(a == n * f(a, n)[0] + f(a, n)[1] and abs(f(a, n)[1]) < abs(n) for a, n in pairs for f in defs.values()))
+R = lambda f, a, n: f(a, n)[1]
+print("a>0,n>0: trunc = floor = Euclid:", all(R(trunc_div, a, n) == R(floor_div, a, n) == R(eucl_div, a, n) for a, n in pairs if a > 0 and n > 0))
+print("a>0,n<0: trunc = Euclid:        ", all(R(trunc_div, a, n) == R(eucl_div, a, n) for a, n in pairs if a > 0 and n < 0))
+print("a<0,n>0: floor = Euclid:        ", all(R(floor_div, a, n) == R(eucl_div, a, n) for a, n in pairs if a < 0 and n > 0))
+print("a<0,n<0: trunc = floor:         ", all(R(trunc_div, a, n) == R(floor_div, a, n) for a, n in pairs if a < 0 and n < 0))
+print("truncated: (-a)/b = -(a/b) = a/(-b):", all(trunc_div(-a, n)[0] == -trunc_div(a, n)[0] == trunc_div(a, -n)[0] for a, n in pairs))
+print("truncated remainder takes 2|n|-1 values (n=5):", sorted({R(trunc_div, a, 5) for a in range(-50, 51)}))
+print("C-style is_odd(-3): n % 2 == 1 gives", R(trunc_div, -3, 2) == 1, " n % 2 != 0 gives", R(trunc_div, -3, 2) != 0)
+
+random.seed(0)
+ok = True
+for _ in range(3000):
+    a, b, n = random.randint(0, 10**6), random.randint(1, 10**6), random.randint(2, 10**4)
+    ok &= (a % n) % n == a % n and ((-a % n) + (a % n)) % n == 0
+    ok &= (a + b) % n == ((a % n) + (b % n)) % n and a * b % n == ((a % n) * (b % n)) % n
+    if gcd(b, n) == 1:
+        inv = pow(b, -1, n)
+        ok &= inv * (b % n) % n == 1 and (a * b % n) * inv % n == a % n
+print("modular identities on random inputs:", ok)
+print("Fermat: a*b^(p-1) mod p = a mod p:", all(a * pow(b, p - 1, p) % p == a % p for p in (7, 101, 7919) for a in range(50) for b in range(1, 50) if b % p))
+
+def diophantine(a, n, r):
+    return any((a - n * q - r) ** 2 + (r + s + 1 - n) ** 2 == 0 for q in range(a + 1) for s in range(n + 1))
+print("Diophantine definition agrees for a<40, n<12:", all(diophantine(a, n, r) == (n > 0 and r == a % n) for a in range(40) for n in range(12) for r in range(15)))
+
+def mod_offset(a, n, d):
+    return a - n * floor(Fraction(a - d, n))
+print("offset formula:", all(d <= mod_offset(a, n, d) <= d + n - 1 and mod_offset(a, n, d) % n == a % n
+                             for a in range(-60, 60) for n in range(1, 10) for d in range(-5, 6)), " e.g. 12 mod_1 4 =", mod_offset(12, 4, 1))
+print("x % 2^k == x & (2^k - 1) for x >= 0:", all(x % 2 ** k == x & (2 ** k - 1) for x in range(5000) for k in range(1, 12)))
+c_like = lambda x, m: R(trunc_div, x, m)
+fmla = lambda x, k: (x | ~(2 ** k - 1)) if x < 0 else x & (2 ** k - 1)
+print("C-style formula correct unless x < 0 is a multiple of 2^k:",
+      all(c_like(x, 2 ** k) == fmla(x, k) for x in range(-3000, 3000) for k in range(1, 10) if not (x < 0 and x % 2 ** k == 0)))
+print("counterexample x = -4, 2^k = 4: formula gives", fmla(-4, 2), "but -4 % 4 =", c_like(-4, 4))
+
+def leijen_E(a, n):
+    q, r = trunc_div(a, n)
+    if r < 0:
+        q, r = (q - 1, r + n) if n > 0 else (q + 1, r - n)
+    return q, r
+def leijen_F(a, n):
+    q, r = trunc_div(a, n)
+    if (r > 0 and n < 0) or (r < 0 and n > 0):
+        q, r = q - 1, r + n
+    return q, r
+print("Leijen's algorithms match Euclidean and floored division:", all(leijen_E(a, n) == eucl_div(a, n) and leijen_F(a, n) == floor_div(a, n) for a, n in pairs))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+(a, n)     truncated    floored  Euclidean    rounded    ceiling
+(7, 3)             1          1          1          1         -2
+(7, -3)            1         -2          1          1          1
+(-7, 3)           -1          2          2         -1         -1
+(-7, -3)          -1         -1          2         -1          2
+(6, 4)             2          2          2         -2         -2
+(-6, 4)           -2          2          2          2         -2
+all satisfy a = nq + r, |r| < |n|: True
+a>0,n>0: trunc = floor = Euclid: True
+a>0,n<0: trunc = Euclid:         True
+a<0,n>0: floor = Euclid:         True
+a<0,n<0: trunc = floor:          True
+truncated: (-a)/b = -(a/b) = a/(-b): True
+truncated remainder takes 2|n|-1 values (n=5): [-4, -3, -2, -1, 0, 1, 2, 3, 4]
+C-style is_odd(-3): n % 2 == 1 gives False  n % 2 != 0 gives True
+modular identities on random inputs: True
+Fermat: a*b^(p-1) mod p = a mod p: True
+Diophantine definition agrees for a<40, n<12: True
+offset formula: True  e.g. 12 mod_1 4 = 4
+x % 2^k == x & (2^k - 1) for x >= 0: True
+C-style formula correct unless x < 0 is a multiple of 2^k: True
+counterexample x = -4, 2^k = 4: formula gives -4 but -4 % 4 = 0
+Leijen's algorithms match Euclidean and floored division: True
+</pre></div>
+
+== ראו גם ==
+* [[חשבון מודולרי]]
+* [[העלאה בחזקה מודולרית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]

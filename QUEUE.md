@@ -828,7 +828,7 @@ Additive number theory:
 - [x] Congruence of squares
 - [x] Fermat primality test
 - [x] Kochanski multiplication
-- [ ] Modulo
+- [x] Modulo
 - [x] Pisano period
 - [x] Pocklington's algorithm
 - [x] Polydivisible number
