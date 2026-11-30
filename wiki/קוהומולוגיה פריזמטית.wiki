@@ -1,0 +1,75 @@
+ב[[מתמטיקה]], ובמיוחד בגאומטריה אריתמטית, '''קוהומולוגיה פריזמטית''' (באנגלית: '''prismatic cohomology''') היא תורת קוהומולוגיה לסכמות פורמליות p-אדיות, שהוצגה על ידי בהרגב בהט ופטר שולצה.{{הערה|name=bs|1=<span dir="ltr">B. Bhatt, P. Scholze, Prisms and prismatic cohomology, Annals of Mathematics 196 (2022), no. 3, 1135–1275.</span>|כיווון=שמאל}} היא מכלילה ומאחדת תורות [[קוהומולוגיה p-אדית|קוהומולוגיה p-אדיות]] שונות: הקוהומולוגיה הקריסטלית, קוהומולוגיית דה ראם, הקוהומולוגיה האטאלית ה-p-אדית (בסיב הגנרי) וקוהומולוגיית <math>A_{\inf}</math> של בהט–מורו–שולצה מתקבלות ממנה כ"התמחויות".
+
+== פריזמות ==
+נקבע ראשוני <math>p</math>. '''חוג δ''' הוא חוג קומוטטיבי <math>A</math> עם העתקה <math>\delta:A\to A</math> (נגזרת p) המקיימת
+: <math>\delta(x+y)=\delta(x)+\delta(y)-\sum_{0<i<p}\tfrac1p\tbinom pi x^iy^{p-i},\qquad\delta(xy)=x^p\delta(y)+y^p\delta(x)+p\,\delta(x)\delta(y);</math>
+באופן שקול, <math>\phi_A(x)=x^p+p\,\delta(x)</math> הוא הומומורפיזם של חוגים, ולכן בהכרח מרים את אנדומורפיזם פרובניוס של <math>A/(p)</math>.{{הערה|name=bs}} '''פריזמה''' היא זוג <math>(A,I)</math>, כאשר <math>A</math> חוג δ ו-<math>I</math> אידיאל של <math>A</math> המגדיר מחלק קרטייה ב-<math>\operatorname{Spec}(A)</math>, כך ש-<math>A</math> שלם (במובן הנגזר) ביחס לטופולוגיה ה-<math>(p,I)</math>-אדית, והאידיאל <math>I+\phi_A(I)A</math> מכיל את <math>p</math>. כאשר <math>I=(d)</math> ראשי, התנאי האחרון שקול לכך ש-<math>d</math> "מובחן": <math>\delta(d)</math> הפיך.
+
+דוגמאות:
+* '''הפריזמה הקריסטלית''' <math>(\mathbb Z_p,(p))</math>, ובאופן כללי <math>(W(k),(p))</math>; הקוהומולוגיה הפריזמטית מעליה היא הקוהומולוגיה הקריסטלית.
+* '''פריזמת ברויל–קיסין''' <math>(W(k)[[u]],(E(u)))</math>, כאשר <math>E</math> פולינום אייזנשטיין ו-<math>\phi(u)=u^p</math>.
+* '''פריזמת q-דה ראם''' <math>(\mathbb Z_p[[q-1]],([p]_q))</math>, עם <math>[p]_q=1+q+\cdots+q^{p-1}</math> ו-<math>\phi(q)=q^p</math>.
+* פריזמות מושלמות, המתאימות לחוגים פרפקטואידיים (<math>A_{\inf}</math> של פונטן).
+
+הקוהומולוגיה הפריזמטית של סכמה פורמלית חלקה <math>X</math> מעל <math>A/I</math> מוגדרת כקוהומולוגיה של אתר פריזמטי, ומשפט ההשוואה ההודג'–טייט מקשר אותה לקוהומולוגיה של דיפרנציאלים.
+
+== בדיקה ==
+הקוד בודק את אקסיומות חוג δ עבור <math>\mathbb Z</math> עם <math>\delta(x)=(x-x^p)/p</math>, שבמקרה <math>\phi=\mathrm{id}</math>; ש-<math>\phi(u)=u^p</math> מרים את פרובניוס על <math>\mathbb Z[u]</math> (כלומר <math>\delta(f)=(\phi(f)-f^p)/p</math> בעל מקדמים שלמים); ושהאיברים <math>u+p</math> ו-<math>[p]_q</math> מובחנים: <math>\delta(u+p)</math> ו-<math>\delta([p]_q)</math> מקבלים ב-<math>u=0</math> וב-<math>q=1</math> את הערך <math>1-p^{p-1}</math>, הזר ל-<math>p</math>, ולכן הם יחידות בחוגים המקומיים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Prisms in examples.  A delta-ring is a ring with delta satisfying
+#   delta(x + y) = delta(x) + delta(y) - sum_{0<i<p} (binom(p,i)/p) x^i y^(p-i),
+#   delta(xy) = x^p delta(y) + y^p delta(x) + p delta(x) delta(y),
+# equivalently phi(x) = x^p + p delta(x) is a ring endomorphism lifting Frobenius.  A prism (A, I) needs p in I + phi(I)A.
+import random
+from sympy import symbols, binomial, expand, Poly, div, simplify, Rational
+u, q = symbols('u q')
+random.seed(0)
+# (1) Z with delta(x) = (x - x^p)/p (phi = identity)
+for p in (2, 3, 5):
+    d = lambda x: (x - x ** p) // p
+    ok = all(d(x + y) == d(x) + d(y) - sum(binomial(p, i) // p * x ** i * y ** (p - i) for i in range(1, p)) and
+             d(x * y) == x ** p * d(y) + y ** p * d(x) + p * d(x) * d(y)
+             for x, y in [(random.randint(-50, 50), random.randint(-50, 50)) for _ in range(200)])
+    print("p = %d: delta(x) = (x - x^p)/p is a delta-structure on Z: %s" % (p, ok))
+# (2) Z[u] with phi(u) = u^p: delta(f) = (phi(f) - f^p)/p has integer coefficients
+for p in (2, 3, 5):
+    ok = True
+    for _ in range(30):
+        f = sum(random.randint(-5, 5) * u ** i for i in range(4))
+        dfn = expand(f.subs(u, u ** p) - f ** p)
+        ok &= all(c % p == 0 for c in Poly(dfn, u).all_coeffs())
+    print("p = %d: phi(u) = u^p lifts Frobenius on Z[u] (delta(f) integral): %s" % (p, ok))
+# (3) A principal ideal (d) gives a prism when d is "distinguished": delta(d) is a unit.  In the local rings
+#     Z_p[[u]] (Breuil-Kisin, d = E(u) = u + p, phi(u) = u^p) and Z_p[[q-1]] (q-de Rham, d = [p]_q, phi(q) = q^p),
+#     an element is a unit iff its value at u = 0, resp. q = 1, is prime to p.
+for p in (2, 3, 5, 7):
+    E = u + p
+    dE = expand((E.subs(u, u ** p) - E ** p) / p)
+    pq = sum(q ** i for i in range(p))
+    dq = expand((pq.subs(q, q ** p) - pq ** p) / p)
+    vE, vq = dE.subs(u, 0), dq.subs(q, 1)
+    print("p = %d: delta(u + p)(0) = %s, delta([p]_q)(1) = %s; both prime to p: %s" % (p, vE, vq, vE % p != 0 and vq % p != 0))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 2: delta(x) = (x - x^p)/p is a delta-structure on Z: True
+p = 3: delta(x) = (x - x^p)/p is a delta-structure on Z: True
+p = 5: delta(x) = (x - x^p)/p is a delta-structure on Z: True
+p = 2: phi(u) = u^p lifts Frobenius on Z[u] (delta(f) integral): True
+p = 3: phi(u) = u^p lifts Frobenius on Z[u] (delta(f) integral): True
+p = 5: phi(u) = u^p lifts Frobenius on Z[u] (delta(f) integral): True
+p = 2: delta(u + p)(0) = -1, delta([p]_q)(1) = -1; both prime to p: True
+p = 3: delta(u + p)(0) = -8, delta([p]_q)(1) = -8; both prime to p: True
+p = 5: delta(u + p)(0) = -624, delta([p]_q)(1) = -624; both prime to p: True
+p = 7: delta(u + p)(0) = -117648, delta([p]_q)(1) = -117648; both prime to p: True
+</pre></div>
+
+== ראו גם ==
+* [[קוהומולוגיה p-אדית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]
