@@ -945,7 +945,7 @@ Additive number theory:
 - [ ] Pillai prime
 - [ ] Raynaud's isogeny theorem
 - [ ] Shintani's unit theorem
-- [ ] Super-prime
+- [x] Super-prime
 - [ ] Toida's conjecture
 - [ ] Undulating number
 - [ ] Yamamoto's reciprocity law
