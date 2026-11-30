@@ -1,0 +1,102 @@
+ב[[מתמטיקה]], '''יחידות אליפטיות''' (באנגלית: '''elliptic units''') הן יחידות מסוימות של הרחבות אבליות של [[שדה ריבועי|שדות ריבועיים]] מדומים, הנבנות מערכים סינגולריים של פונקציות מודולריות או מערכי חלוקה של פונקציות אליפטיות. הן הוצגו על ידי ז'יל רובר ב-1973, ושימשו את ג'ון קואטס ו[[אנדרו ויילס]] בעבודתם על [[השערת ברץ' וסווינרטון-דייר]]. היחידות האליפטיות הן האנלוג, עבור שדות ריבועיים מדומים, של [[יחידה ציקלוטומית|היחידות הציקלוטומיות]], והן דוגמה למערכת אוילר.{{הערה|<span dir="ltr">G. Robert, Unités elliptiques, Bull. Soc. Math. France, Mém. 36 (1973); J. Coates, A. Wiles, On the conjecture of Birch and Swinnerton-Dyer, Invent. Math. 39 (1977), 223–251; D. S. Kubert, S. Lang, Modular Units, Grundlehren 244, Springer (1981); J. H. Coates, R. Greenberg, K. A. Ribet, K. Rubin, Arithmetic Theory of Elliptic Curves, LNM 1716, Springer (1999).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+אפשר לבנות מערכת של יחידות אליפטיות עבור עקום אליפטי <math>E</math> בעל [[כפל מרוכב]] בחוג השלמים <math>R</math> של שדה ריבועי מדומה <math>F</math>. לשם פשטות נניח שמספר המחלקות של <math>F</math> הוא 1. יהי <math>\mathfrak a</math> אידיאל של <math>R</math> שיוצרו <math>\alpha</math>. עבור מודל ויירשטראס של <math>E</math> מגדירים
+: <math>\Theta_{\mathfrak a}(P)=\alpha^{-12}\Delta_E^{N\mathfrak a-1}\prod_{\mathfrak aP=0,\ P\ne0}\bigl(x-x(P)\bigr)^{-6},</math>
+כאשר <math>P</math> נקודה על <math>E</math>, <math>\Delta</math> הדיסקרימיננטה ו-<math>x</math> קואורדינטת ה-X במודל ויירשטראס. הפונקציה <math>\Theta</math> אינה תלויה בבחירת המודל (בשינוי <math>x\mapsto u^2x</math>, הדיסקרימיננטה מוכפלת ב-<math>u^{12}</math> וכל אחד מ-<math>N\mathfrak a-1</math> הגורמים ב-<math>u^{-12}</math>), והיא מוגדרת מעל שדה ההגדרה של <math>E</math>.
+
+== תכונות ==
+יהי <math>\mathfrak b</math> אידיאל של <math>R</math> זר ל-<math>\mathfrak a</math>, ו-<math>Q</math> יוצר (כ-<math>R</math>-מודול) של נקודות ה-<math>\mathfrak b</math>-פיתול. אז <math>\Theta_{\mathfrak a}(Q)</math> מוגדר מעל [[שדה מחלקת קרן|שדה מחלקת הקרן]] <math>F(\mathfrak b)</math>, ואם <math>\mathfrak b</math> אינו חזקה של ראשוני, <math>\Theta_{\mathfrak a}(Q)</math> יחידה גלובלית; אם <math>\mathfrak b</math> חזקה של ראשוני <math>\mathfrak p</math>, <math>\Theta_{\mathfrak a}(Q)</math> יחידה מחוץ ל-<math>\mathfrak p</math>.{{הערה|name=Fb|1=<span dir="ltr">The English article writes the ray class field as K(b); the field in the definition is called F, so the ray class field is F(b).</span>|כיווון=שמאל}}
+
+הפונקציה <math>\Theta_{\mathfrak a}</math> מקיימת יחס דיסטריבוציה (ראו [[דיסטריבוציה (תורת המספרים)]]) עבור <math>\mathfrak b=(\beta)</math> זר ל-<math>\mathfrak a</math>:
+: <math>\prod_{\mathfrak bS=0}\Theta_{\mathfrak a}(P+S)=\Theta_{\mathfrak a}(\beta P),</math>
+כאשר המכפלה על כל נקודות ה-<math>\mathfrak b</math>-פיתול <math>S</math>.{{הערה|name=dist|1=<span dir="ltr">The English article writes the product as running over "bQ = 0" while the factors are Θ_a(P + R); the product is over the b-torsion points R (here renamed S, since R also denotes the ring of integers). Q was used just before for a generator of the b-torsion.</span>|כיווון=שמאל}}
+
+== בדיקה מספרית ==
+הקוד מממש את ההגדרה עבור <math>E:y^2=x^3-x</math> (כפל מרוכב ב-<math>\mathbb Z[i]</math>, <math>F=\mathbb Q(i)</math>, <math>\Delta=64</math>) דרך [[הפונקציה האליפטית של ויירשטראס]] של הסריג הריבועי, עם <math>\mathfrak a=(-1+2i)</math>, <math>N\mathfrak a=5</math>. הוא מוודא את אי-התלות במודל ואת יחס הדיסטריבוציה עבור <math>\beta=1+i,\ 3,\ 1+2i</math>, ומחשב את מכפלת <math>\Theta_{\mathfrak a}(Q)</math> על כל היוצרים <math>Q</math> של ה-<math>\mathfrak b</math>-פיתול, שהיא הנורמה מ-<math>F(\mathfrak b)</math>: עבור <math>\mathfrak b=(3)(1+i)</math> ו-<math>\mathfrak b=(3)(1+2i)</math>, שאינם חזקות של ראשוני, הנורמה היא 1; עבור <math>\mathfrak b=(3)</math> היא <math>3^{48}</math>, ועבור <math>\mathfrak b=(1+i)^4</math> היא <math>2^{24}</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Elliptic units for E: y^2 = x^3 - x (complex multiplication by Z[i], F = Q(i), class number one).
+#   Theta_a(P) = alpha^(-12) Delta^(N a - 1) prod_{a P = 0, P != 0} (x - x(P))^(-6)
+# Over C, E = C/L with L = w Z[i], x = wp(z): for g2 = 4, g3 = 0 (2y = wp'), wp(z) = -1 + 2/sn(sqrt2 z, 1/2)^2.
+import mpmath as mp
+mp.mp.dps = 50
+K = mp.ellipk(mp.mpf(1) / 2); w = mp.sqrt(2) * K               # L = w Z[i]
+wp = lambda z: -1 + 2 / mp.ellipfun('sn', mp.sqrt(2) * z, m=mp.mpf(1) / 2) ** 2
+z0 = mp.mpc(0.21, 0.37)
+print("periods: wp(z + w) = wp(z):", abs(wp(z0 + w) - wp(z0)) < 1e-30, "; wp(z + i w) = wp(z):", abs(wp(z0 + 1j * w) - wp(z0)) < 1e-30,
+      "; wp(i z) = -wp(z) (the automorphism [i](x, y) = (-x, iy)):", abs(wp(1j * z0) + wp(z0)) < 1e-30)
+# the point (wp, wp'/2) lies on y^2 = x^3 - x
+d = mp.diff(wp, z0)
+print("(wp(z), wp'(z)/2) on y^2 = x^3 - x:", abs((d / 2) ** 2 - (wp(z0) ** 3 - wp(z0))) < 1e-25)
+Delta = 64                                                       # discriminant of y^2 = x^3 - x: -16(4(-1)^3) = 64
+
+def congruent(t1, t2, gamma):
+    """t1 = t2 (mod gamma) in Z[i], exactly: (t1 - t2) * conj(gamma) is divisible by N(gamma)"""
+    d = complex(t1 - t2) * complex(gamma).conjugate(); N = round(abs(gamma) ** 2)
+    return round(d.real) % N == 0 and round(d.imag) % N == 0
+def residues(gamma):
+    """representatives of Z[i]/(gamma)"""
+    N = round(abs(gamma) ** 2); reps = []
+    for x in range(N):
+        for y in range(N):
+            t = complex(x, y)
+            if not any(congruent(t, r, gamma) for r in reps): reps.append(t)
+        if len(reps) == N: break
+    assert len(reps) == N
+    return reps
+def theta(alpha, z, delta=Delta, scale=1):
+    """Theta_a at the point with parameter z; 'scale' rescales the model (x -> scale^2 x, Delta -> scale^12 Delta)"""
+    N = round(abs(alpha) ** 2)
+    prod = mp.mpc(1)
+    for t in residues(alpha):
+        if t == 0: continue
+        prod *= (scale ** 2 * wp(z) - scale ** 2 * wp(w * mp.mpc(t.real, t.imag) / alpha)) ** -6
+    return mp.mpc(alpha) ** -12 * (scale ** 12 * delta) ** (N - 1) * prod
+
+alpha = complex(-1, 2)                                            # a = (alpha), N a = 5
+print("independent of the model (x -> 3^2 x):", abs(theta(alpha, z0) - theta(alpha, z0, scale=3)) / abs(theta(alpha, z0)) < 1e-30)
+# distribution relation: prod over R with b R = 0 of Theta_a(P + R) = Theta_a(beta P), b = (beta) coprime to a
+for beta in (complex(1, 1), complex(3, 0), complex(1, 2)):
+    lhs = mp.mpc(1)
+    for r in residues(beta):
+        lhs *= theta(alpha, z0 + w * mp.mpc(r.real, r.imag) / beta)
+    rhs = theta(alpha, mp.mpc(beta.real, beta.imag) * z0)
+    print("distribution relation for beta = %s: relative error %.1e" % (beta, float(abs(lhs / rhs - 1))))
+# units: the product of Theta_a(Q) over the generators Q of the b-torsion is the norm from F(b) to F
+def norm_over_generators(alpha, beta):
+    """product of Theta_a(Q) over the generators Q = w r / beta of the b-torsion (r a unit mod beta)"""
+    R = residues(beta); out = mp.mpc(1); cnt = 0
+    for r in R:
+        if any(congruent(r * u, 1, beta) for u in R):
+            out *= theta(alpha, w * mp.mpc(r.real, r.imag) / beta); cnt += 1
+    return out, cnt
+for beta, label in ((complex(3, 0), "(3), a prime"), (complex(3, 3), "(3)(1+i), not a prime power"), (complex(1, 2) * complex(3, 0), "(3)(1+2i), not a prime power"),
+                    (complex(1, 1) ** 4, "(1+i)^4, a prime power")):
+    Nm, cnt = norm_over_generators(alpha, beta)
+    print("b = %-28s: %2d generators, norm of Theta_a(Q) = %s, log_3 |norm| = %s, log_2 |norm| = %s" % (label, cnt, mp.nstr(Nm, 12), mp.nstr(mp.log(abs(Nm), 3), 8), mp.nstr(mp.log(abs(Nm), 2), 8)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+periods: wp(z + w) = wp(z): True ; wp(z + i w) = wp(z): True ; wp(i z) = -wp(z) (the automorphism [i](x, y) = (-x, iy)): True
+(wp(z), wp'(z)/2) on y^2 = x^3 - x: True
+independent of the model (x -> 3^2 x): True
+distribution relation for beta = (1+1j): relative error 3.7e-49
+distribution relation for beta = (3+0j): relative error 2.7e-48
+distribution relation for beta = (1+2j): relative error 1.4e-48
+b = (3), a prime                :  8 generators, norm of Theta_a(Q) = (7.97664430769e+22 + 1.26214009396e-26j), log_3 |norm| = 48.0, log_2 |norm| = 76.0782
+b = (3)(1+i), not a prime power :  8 generators, norm of Theta_a(Q) = (1.0 - 3.41148998558e-49j), log_3 |norm| = 1.2821147e-48, log_2 |norm| = 2.0321038e-48
+b = (3)(1+2i), not a prime power: 32 generators, norm of Theta_a(Q) = (1.0 + 4.54206788815e-49j), log_3 |norm| = 5.3328188e-48, log_2 |norm| = 8.4523178e-48
+b = (1+i)^4, a prime power      :  8 generators, norm of Theta_a(Q) = (16777216.0 + 1.23336645456e-42j), log_3 |norm| = 15.142314, log_2 |norm| = 24.0
+</pre></div>
+
+== ראו גם ==
+* [[יחידה ציקלוטומית]]
+* [[כפל מרוכב]]
+* [[שדה מחלקת קרן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]

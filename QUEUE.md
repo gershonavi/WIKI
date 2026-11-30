@@ -625,7 +625,7 @@ Additive number theory:
 - [x] Eisenstein sum
 - [x] Elementary number
 - [x] Elliptic Gauss sum
-- [ ] Elliptic unit
+- [x] Elliptic unit
 - [ ] Euler system
 - [ ] Explicit reciprocity law
 - [ ] Finite extensions of local fields
