@@ -461,7 +461,7 @@ Additive number theory:
 - [x] Bernoulli polynomials
 - [x] Bernoulli polynomials of the second kind
 - [x] Binomial number
-- [ ] Bost–Connes system
+- [x] Bost–Connes system
 - [x] Brandt matrix
 - [x] Brewer sum
 - [x] Brjuno number

@@ -1,0 +1,97 @@
+ב[[מתמטיקה]], '''מערכת בוסט–קון''' (באנגלית: '''Bost–Connes system''') היא מערכת דינמית סטטיסטית קוונטית הקשורה ל[[שדה מספרים]] אלגברי, שפונקציית החלוקה שלה קשורה ל[[פונקציית זטא של דדקינד|פונקציית הזטא של דדקינד]] של השדה. ז'אן-בנואה בוסט ואלן קון הציגו את המערכות האלה ב-1995, כשבנו מערכת כזו עבור [[מספר רציונלי|המספרים הרציונליים]].{{הערה|name=bc|1=<span dir="ltr">J.-B. Bost, A. Connes, Hecke algebras, type III factors and phase transitions with spontaneous symmetry breaking in number theory, Selecta Mathematica (N.S.) 1 (1995), 411–457.</span>|כיווון=שמאל}} קון, מרקולי ורמצ'נדרן הרחיבו את הבנייה ב-2005 ל[[שדה ריבועי|שדות ריבועיים]] מדומים.{{הערה|<span dir="ltr">A. Connes, M. Marcolli, N. Ramachandran, KMS states and complex multiplication, Selecta Mathematica (N.S.) 11 (2005), 325–347.</span>|כיווון=שמאל}}
+
+המערכות האלה נחקרות בגלל הקשר שלהן ל[[הבעיה השתים-עשרה של הילברט|בעיה השתים-עשרה של הילברט]]. במערכת בוסט–קון מעל <math>\mathbb Q</math>, [[חבורת גלואה]] של ההרחבה האבלית המקסימלית, <math>\mathrm{Gal}(\mathbb Q^{\mathrm{ab}}/\mathbb Q) \cong \hat{\mathbb Z}^\times</math>, פועלת על מצבי היסוד של המערכת.{{הערה|בערך האנגלי נאמר ש"חבורת גלואה המוחלטת" פועלת על מצבי היסוד. חבורת הסימטריות של המערכת היא <math>\hat{\mathbb Z}^\times \cong \mathrm{Gal}(\mathbb Q^{\mathrm{ab}}/\mathbb Q)</math>, כלומר האבליזציה של חבורת גלואה המוחלטת; חבורת גלואה המוחלטת פועלת רק דרך המנה הזו.}}
+
+== המערכת מעל Q ==
+'''האלגברה.''' אלגברת בוסט–קון היא [[אלגברת הקה]] (או השלמתה לאלגברת C*) הנוצרת על ידי איברים <math>e(r)</math>, <math>r \in \mathbb Q/\mathbb Z</math>, ואיזומטריות <math>\mu_n</math>, <math>n \in \mathbb N</math>, עם היחסים
+:<math>\mu_n^*\mu_n = 1,\quad \mu_n\mu_m = \mu_{nm},\quad \mu_n^*\mu_m = \mu_m\mu_n^* \ (\gcd(n,m) = 1),</math>
+:<math>e(r)e(s) = e(r+s),\quad e(r)^* = e(-r),\quad \mu_n e(r)\mu_n^* = \frac1n\sum_{ns = r} e(s).</math>
+'''הדינמיקה''' היא <math>\sigma_t(\mu_n) = n^{it}\mu_n</math> ו-<math>\sigma_t(e(r)) = e(r)</math>.
+
+'''ההצגה.''' במרחב הילברט <math>\ell^2(\mathbb N)</math> עם בסיס <math>\epsilon_k</math>: <math>\mu_n\epsilon_k = \epsilon_{nk}</math>, <math>e(r)\epsilon_k = e^{2\pi i k r}\epsilon_k</math>, והדינמיקה ניתנת על ידי ההמילטוניאן <math>H\epsilon_k = (\log k)\,\epsilon_k</math>. לכן '''פונקציית החלוקה''' היא
+:<math>\mathrm{Tr}\left(e^{-\beta H}\right) = \sum_{k=1}^\infty k^{-\beta} = \zeta(\beta),</math>
+[[פונקציית זטא של רימן|פונקציית הזטא של רימן]].
+
+'''מעבר פאזה ושבירת סימטריה.''' המשפט העיקרי של בוסט וקון:{{הערה|name=bc}}
+* עבור <math>0 < \beta \le 1</math> יש מצב KMS<sub>β</sub> יחיד (מצב שיווי משקל בטמפרטורה <math>1/\beta</math>).
+* עבור <math>\beta > 1</math> המצבים הקיצוניים מסוג KMS<sub>β</sub> מתויגים על ידי <math>\hat{\mathbb Z}^\times</math>, והם מצבי גיבס <math>\varphi_\beta(x) = \zeta(\beta)^{-1}\mathrm{Tr}\left(\pi(x)e^{-\beta H}\right)</math> בהצגות המסובבות על ידי איבר של <math>\hat{\mathbb Z}^\times</math>. ב-<math>\beta = 1</math>, הקוטב של זטא, יש [[מעבר פאזה]] עם [[שבירת סימטריה ספונטנית]].
+* ב-<math>\beta = \infty</math> (מצבי היסוד), הערכים של המצבים הקיצוניים על תת-האלגברה האריתמטית הנוצרת על ידי <math>e(r)</math> הם [[שורש יחידה|שורשי יחידה]]. הם יוצרים את ההרחבה האבלית המקסימלית <math>\mathbb Q^{\mathrm{ab}}</math> (לפי [[משפט קרונקר-ובר|משפט קרונקר–ובר]]), ופעולת חבורת הסימטריות <math>\hat{\mathbb Z}^\times</math> על המצבים מתאימה לפעולת <math>\mathrm{Gal}(\mathbb Q^{\mathrm{ab}}/\mathbb Q)</math> על הערכים. זהו הקשר לבעיה השתים-עשרה של הילברט: התקווה היא למצוא מערכות דומות שבהן ערכי מצבי היסוד יוצרים את ההרחבה האבלית המקסימלית של שדות מספרים אחרים. עבור שדות ריבועיים מדומים זה נעשה בעבודה של קון, מרקולי ורמצ'נדרן, בעזרת תורת [[כפל מרוכב|הכפל המרוכב]].
+
+== קוד ==
+הקוד מחשב את מצב גיבס <math>\varphi_\beta(e(a/b)) = \zeta(\beta)^{-1}\sum_k k^{-\beta}e^{2\pi i ka/b}</math> (בעזרת פונקציית הזטא של הורביץ, לפי מחלקות שארית מודולו <math>b</math>). הוא בודק שהסכום על <math>a</math> זרים ל-<math>b</math> שווה ל-<math>\sum_{d\mid b}\mu(b/d)\,d^{1-\beta}</math>, כפי שנובע מ[[סכום רמנוג'אן|סכומי רמנוג'אן]], ומראה שכאשר <math>\beta \to \infty</math> הערך <math>\varphi_\beta(e(1/5))</math> שואף לשורש היחידה <math>e^{2\pi i/5}</math>.
+<div dir="ltr"><pre>
+# The Bost-Connes system over Q in its representation on l^2(N):
+#   H e_k = (log k) e_k,  pi(e(r)) e_k = exp(2 pi i k r) e_k,  mu_n e_k = e_{nk}.
+# Partition function Tr(exp(-beta H)) = zeta(beta); Gibbs (KMS_beta) state phi_beta(x) = Tr(pi(x) exp(-beta H)) / zeta(beta).
+from mpmath import mp, zeta, exp, pi, mpf
+from math import gcd
+mp.dps = 25
+
+def phi(beta, a, b):
+    """phi_beta(e(a/b)) = zeta(beta)^{-1} sum_k k^{-beta} exp(2 pi i k a / b), summed by residue classes mod b"""
+    s = sum(exp(2j * pi * c * a / b) * zeta(beta, mpf(c) / b) * mpf(b) ** (-beta) for c in range(1, b + 1))
+    return s / zeta(beta)
+
+def moebius(n):
+    m, p, r = n, 2, 1
+    while p * p <= m:
+        if m % p == 0:
+            m //= p
+            if m % p == 0:
+                return 0
+            r = -r
+        p += 1
+    return -r if m > 1 else r
+
+def divisors(n):
+    return [d for d in range(1, n + 1) if n % d == 0]
+
+print("partition function: Tr(e^{-beta H}) = zeta(beta) diverges as beta -> 1+:",
+      [("%.2f" % b, "%.4f" % zeta(b)) for b in (3, 2, 1.5, 1.1, 1.01)])
+for beta in (2, 3, 5):
+    for b in (5, 12):
+        total = sum(phi(beta, a, b) for a in range(1, b + 1) if gcd(a, b) == 1)
+        closed = sum(moebius(b // d) * mpf(d) ** (1 - beta) for d in divisors(b))
+        print("beta = %d, b = %2d: sum over primitive a of phi(e(a/b)) = %s, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = %s"
+              % (beta, b, mp.nstr(total.real, 12), mp.nstr(closed, 12)))
+print("\nas beta -> infinity the state tends to the ground state <e_1, . e_1>, whose values are roots of unity:")
+for beta in (2, 5, 10, 20, 40):
+    v = phi(beta, 1, 5)
+    print("  beta = %-2d phi(e(1/5)) = %s" % (beta, mp.nstr(v, 10)))
+print("  exp(2 pi i / 5)     =", mp.nstr(exp(2j * pi / 5), 10))
+# the symmetry group Z-hat^* acts by e(r) -> e(u r); on values at e(1/5) this is the Galois action of Gal(Q(zeta_5)/Q)
+print("\nGalois orbit of the beta = infinity value e^{2 pi i/5}: ", [mp.nstr(exp(2j * pi * u / 5), 6) for u in (1, 2, 3, 4)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+partition function: Tr(e^{-beta H}) = zeta(beta) diverges as beta -> 1+: [('3.00', '1.2021'), ('2.00', '1.6449'), ('1.50', '2.6124'), ('1.10', '10.5844'), ('1.01', '100.5779')]
+beta = 2, b =  5: sum over primitive a of phi(e(a/b)) = -0.8, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = -0.8
+beta = 2, b = 12: sum over primitive a of phi(e(a/b)) = 0.166666666667, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = 0.166666666667
+beta = 3, b =  5: sum over primitive a of phi(e(a/b)) = -0.96, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = -0.96
+beta = 3, b = 12: sum over primitive a of phi(e(a/b)) = 0.166666666667, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = 0.166666666667
+beta = 5, b =  5: sum over primitive a of phi(e(a/b)) = -0.9984, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = -0.9984
+beta = 5, b = 12: sum over primitive a of phi(e(a/b)) = 0.0578703703704, Ramanujan-sum formula sum_{d|b} mu(b/d) d^(1-beta) = 0.0578703703704
+
+as beta -> infinity the state tends to the ground state <e_1, . e_1>, whose values are roots of unity:
+  beta = 2  phi(e(1/5)) = (0.04 + 0.6063189471j)
+  beta = 5  phi(e(1/5)) = (0.2710004219 + 0.9317969807j)
+  beta = 10 phi(e(1/5)) = (0.3079073997 + 0.9506741643j)
+  beta = 20 phi(e(1/5)) = (0.3090159278 + 0.9510561694j)
+  beta = 40 phi(e(1/5)) = (0.3090169944 + 0.9510565163j)
+  exp(2 pi i / 5)     = (0.3090169944 + 0.9510565163j)
+
+Galois orbit of the beta = infinity value e^{2 pi i/5}:  ['(0.309017 + 0.951057j)', '(-0.809017 + 0.587785j)', '(-0.809017 - 0.587785j)', '(0.309017 - 0.951057j)']
+</pre></div>
+
+== ראו גם ==
+* [[אלגברת הקה]]
+* [[הבעיה השתים-עשרה של הילברט]]
+* [[משפט קרונקר-ובר]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">A. Connes, M. Marcolli, Noncommutative Geometry, Quantum Fields and Motives, AMS Colloquium Publications 55, 2008, Chapter 3.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
