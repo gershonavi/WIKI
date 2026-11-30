@@ -1,0 +1,126 @@
+'''משפט רות על סדרות חשבוניות''' (באנגלית: '''Roth's theorem on arithmetic progressions''') הוא תוצאה ב[[קומבינטוריקה אדיטיבית]] העוסקת בקיום [[סדרה חשבונית|סדרות חשבוניות]] בתת-קבוצות של המספרים הטבעיים. הוא הוכח ב-1953 על ידי קלאוס רות, והוא המקרה הראשון הלא טריוויאלי של משפט סמרדי. (אין לבלבל אותו עם [[משפט רות]] על קירובים דיופנטיים.){{הערה|name=wp|1=<span dir="ltr">Roth's theorem on arithmetic progressions, English Wikipedia.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+'''הגרסה האינסופית''': תת-קבוצה של המספרים הטבעיים בעלת [[צפיפות טבעית|צפיפות עליונה]] חיובית מכילה סדרה חשבונית בת שלושה איברים.
+
+'''הגרסה הסופית''': נסמן ב-<math>r_3(N)</math> את הגודל המקסימלי של תת-קבוצה של <math>\{1,2,\dots,N\}</math> שאינה מכילה סדרה חשבונית לא טריוויאלית בת שלושה איברים, כלומר שלשה <math>x\lt y\lt z</math> עם <math>x+z=2y</math>. אז
+:<math>r_3(N)=o(N).</math>
+רות עצמו הוכיח את החסם המפורש <math>r_3(N)=O(N/\log\log N)</math>, בעזרת גרסה של שיטת המעגל: אם לקבוצה <math>A</math> אין סדרות חשבוניות בנות שלושה איברים, ל[[התמרת פורייה|התמרת פורייה]] שלה יש מקדם גדול, ולכן יש סדרה חשבונית ארוכה שבה <math>A</math> צפופה יותר – "הגדלת צפיפות". חזרה על הטיעון מספר פעמים מובילה לסתירה. שיפור החסמים העליונים והתחתונים על <math>r_3(N)</math> הוא עדיין בעיית מחקר פתוחה.
+
+== היסטוריה ==
+ב-1936 שיערו פאל ארדש ופאל טוראן שכל קבוצה של מספרים טבעיים בעלת צפיפות חיובית מכילה סדרות חשבוניות ארוכות כרצוננו. רות הוכיח את המקרה של סדרות באורך 3, ומשפט סמרדי (1975) פתר את ההשערה המקורית במלואה. ארדש וטוראן שיערו גם ש-<math>r_3(N)\lt N^{1-c}</math> עבור <math>c\gt0</math> כלשהו; ספנסר וסאלם הפריכו זאת, ופליקס בהרנד בנה ב-1946 קבוצה ללא סדרות חשבוניות בנות שלושה איברים שגודלה
+:<math>N\exp\left(-C\sqrt{\log N}\right),</math>
+וזו עדיין, למעשה, הבנייה הטובה ביותר הידועה.{{הערה|name=peluse|1=<span dir="ltr">S. Peluse, Recent progress on bounds for sets with no three terms in arithmetic progression, Séminaire Bourbaki, arXiv:2206.10037; B. Green, Finite field models in arithmetic combinatorics – twenty years on, arXiv:2312.08100.</span>|כיווון=שמאל}}
+
+החסם העליון שופר בהדרגה:
+{| class="wikitable"
+! שנה !! מחברים !! חסם על הצפיפות <math>r_3(N)/N</math>
+|-
+| 1953 || רות || <math>1/\log\log N</math>
+|-
+| 1987, 1990 || הית'-בראון, סמרדי || <math>1/(\log N)^c</math>
+|-
+| 1999, 2008 || בורגיין || <math>1/(\log N)^{1/2}</math>, ואחר כך <math>1/(\log N)^{2/3}</math> (עד גורמים של <math>\log\log N</math>)
+|-
+| 2012 || סנדרס || <math>(\log\log N)^{O(1)}/\log N</math>
+|-
+| 2020 || בלום וסיסק || <math>1/(\log N)^{1+c}</math>
+|-
+| 2023 || קלי ומקה || <math>\exp\left(-c(\log N)^{1/12}\right)</math>
+|-
+| 2023 || בלום וסיסק || <math>\exp\left(-c(\log N)^{1/9}\right)</math>
+|}
+התוצאה של בלום וסיסק מ-2020 שברה לראשונה את "מחסום <math>\log N</math>", ומכאן שכל קבוצה <math>S</math> של מספרים טבעיים עם <math>\sum_{n\in S}1/n=\infty</math> מכילה סדרה חשבונית בת שלושה איברים – המקרה הראשון של השערת ארדש על סדרות חשבוניות. החסם של קלי ומקה קרוב בצורתו לבנייה של בהרנד: שניהם מהצורה <math>N\exp\left(-c(\log N)^\alpha\right)</math>, עם <math>\alpha=1/9</math> בחסם העליון הטוב ביותר ו-<math>\alpha=1/2</math> בבנייה.{{הערה|name=peluse}}{{הערה|1=<span dir="ltr">Z. Kelley, R. Meka, Strong bounds for 3-progressions, FOCS 2023; T. F. Bloom, O. Sisask, The Kelley–Meka bounds for sets free of three-term arithmetic progressions, Essential Number Theory (2023).</span>|כיווון=שמאל}}
+
+== ערכים קטנים ==
+הערכים הראשונים של <math>r_3(N)</math>, שחישבנו בחיפוש ממצה (בדקנו בחישוב, ובנפרד בכוח גס עבור <math>N\le20</math>), הם:
+:1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 11, 11, 11, 11, 12, …
+דוגמה פשוטה לקבוצה גדולה ללא סדרות חשבוניות היא קבוצת המספרים שבכתיב בבסיס 3 שלהם אין הספרה 2: אם <math>x+z=2y</math> וכל הספרות של <math>x,y,z</math> הן 0 או 1, אז בחיבור <math>x+z</math> אין נשא, ו-<math>2y</math> מכיל רק את הספרות 0 ו-2, ולכן <math>x=y=z</math>. בקבוצה הזו יש <math>2^k</math> מספרים קטנים מ-<math>3^k</math>, כלומר בערך <math>N^{\log_32}\approx N^{0.63}</math> איברים – הרבה פחות מהבנייה של בהרנד. בהרנד משתמש באותו רעיון בבסיס <math>d</math> גדול יותר עם ספרות קטנות מ-<math>d/2</math>, ובוחר רק מספרים שוקטור הספרות שלהם נמצא על ספירה אחת: שלוש נקודות שונות על ספירה אינן יכולות להיות על ישר אחד. היתרון של בהרנד הוא אסימפטוטי בלבד: עבור <math>N=10^6</math> הבנייה שלו (עם הבחירה הטובה ביותר של <math>d</math> ושל הרדיוס) נותנת רק 924 מספרים, לעומת 8192 בקבוצת הספרות 0 ו-1, ו-<math>N\exp(-C\sqrt{\log N})</math> עולה על <math>N^{0.63}</math> רק עבור <math>N</math> עצום (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import combinations, product
+from collections import Counter
+
+def r3_values(M):
+    """Exact r_3(N) for N <= M by branch and bound (r_3(N) > r_3(N-1) only via sets containing N)."""
+    r = [0] * (M + 1)
+    for N in range(1, M + 1):
+        target = r[N - 1] + 1
+        chosen, inset = [N], bytearray(N + 2)
+        inset[N] = 1
+        def ok(x):                      # x is smaller than every chosen element
+            for y in chosen:
+                if 2 * y - x <= N and inset[2 * y - x]:
+                    return False
+                if (x + y) % 2 == 0 and inset[(x + y) // 2]:
+                    return False
+            return True
+        def search(x):
+            if len(chosen) == target:
+                return True
+            if x < 1 or len(chosen) + r[x] < target:
+                return False
+            if ok(x):
+                chosen.append(x); inset[x] = 1
+                if search(x - 1):
+                    return True
+                chosen.pop(); inset[x] = 0
+            return search(x - 1)
+        r[N] = target if search(N - 1) else r[N - 1]
+    return r[1:]
+
+def ap_free(S):
+    s = set(S)
+    return not any((a + b) % 2 == 0 and (a + b) // 2 in s for a, b in combinations(S, 2))
+
+vals = r3_values(50)
+print("r_3(N), N = 1..50:", vals)
+brute = [max(k for k in range(1, N + 1) if any(ap_free(c) for c in combinations(range(1, N + 1), k)))
+         for N in range(1, 17)]
+print("brute force agrees for N <= 16:", brute == vals[:16])
+
+def no_digit_2(n):
+    while n:
+        if n % 3 == 2:
+            return False
+        n //= 3
+    return True
+
+N = 10 ** 6
+base3 = [n for n in range(N) if no_digit_2(n)]
+print("numbers < 10^6 without digit 2 in base 3:", len(base3), " AP-free (first 400 checked):", ap_free(base3[:400]))
+
+def behrend(N):
+    """Best Behrend set below N: k base-d digits in 0..h-1 (no carries), on one sphere."""
+    best = None
+    for d in range(3, 60):
+        k = 1
+        while d ** (k + 1) <= N:
+            k += 1
+        h = (d - 1) // 2 + 1
+        norms = Counter(sum(v * v for v in digs) for digs in product(range(h), repeat=k))
+        rad, c = norms.most_common(1)[0]
+        if best is None or c > best[0]:
+            best = (c, d, k, h, rad)
+    return best
+
+c, d, k, h, rad = behrend(N)
+S = sorted(sum(v * d ** i for i, v in enumerate(digs))
+           for digs in product(range(h), repeat=k) if sum(v * v for v in digs) == rad)
+print("Behrend below 10^6: d = %d, k = %d, radius^2 = %d, size = %d, AP-free: %s" % (d, k, rad, len(S), ap_free(S)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+r_3(N), N = 1..50: [1, 2, 2, 3, 4, 4, 4, 4, 5, 5, 6, 6, 7, 8, 8, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 11, 11, 11, 11, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16]
+brute force agrees for N <= 16: True
+numbers < 10^6 without digit 2 in base 3: 8192  AP-free (first 400 checked): True
+Behrend below 10^6: d = 3, k = 12, radius^2 = 6, size = 924, AP-free: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האדיטיבית]]
