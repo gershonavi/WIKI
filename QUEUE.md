@@ -1164,7 +1164,7 @@ Additive number theory:
 - [x] Sum-free set
 - [ ] Doubling-oriented Doche–Icart–Kohel curve
 - [ ] Hesse pencil
-- [ ] Hessian form of an elliptic curve
+- [x] Hessian form of an elliptic curve
 - [ ] Igusa variety
 - [ ] J-line
 - [ ] Jacobian curve
