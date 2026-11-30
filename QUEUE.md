@@ -804,7 +804,7 @@ Additive number theory:
 - [ ] Fundamental lemma (Langlands program)
 - [ ] Geometric Langlands correspondence
 - [ ] Hecke eigensheaf
-- [ ] Kirillov model
+- [x] Kirillov model
 - [ ] L-packet
 - [ ] Lafforgue's theorem
 - [x] Langlands group
