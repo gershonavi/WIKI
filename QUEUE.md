@@ -1088,7 +1088,7 @@ Additive number theory:
 - [ ] Centered icosahedral number
 - [x] Centered nonagonal number
 - [x] Centered octagonal number
-- [ ] Centered octahedral number
+- [x] Centered octahedral number
 - [x] Centered pentagonal number
 - [x] Centered polygonal number
 - [ ] Centered polyhedral number
