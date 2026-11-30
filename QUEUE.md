@@ -1117,7 +1117,7 @@ Additive number theory:
 - [ ] Frobenius pseudoprime
 - [ ] Probable prime
 - [ ] Somer–Lucas pseudoprime
-- [ ] Strong pseudoprime
+- [x] Strong pseudoprime
 - [ ] Linear recurrence with constant coefficients
 - [ ] Skolem problem
 - [ ] Triangular array
