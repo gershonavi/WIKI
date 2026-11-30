@@ -1145,7 +1145,7 @@ Additive number theory:
 - [x] Factor base
 - [x] Fermat's factorization method
 - [ ] Lattice sieving
-- [ ] Rational sieve
+- [x] Rational sieve
 - [ ] Shanks's square forms factorization
 - [ ] Special number field sieve
 - [x] Trial division
