@@ -813,7 +813,7 @@ Additive number theory:
 - [x] Serre group
 - [x] Taniyama group
 - [ ] Theta correspondence
-- [ ] Whittaker model
+- [x] Whittaker model
 - [x] Barnes–Wall lattice
 - [x] Coxeter–Todd lattice
 - [x] Double lattice

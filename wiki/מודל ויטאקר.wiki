@@ -1,0 +1,68 @@
+ב[[מתמטיקה]], '''מודל ויטאקר''' (באנגלית: '''Whittaker model''') הוא מימוש של הצגה של חבורה אלגברית רדוקטיבית מעל שדה סופי, מקומי או גלובלי, במרחב של פונקציות על החבורה. הוא נקרא על שם אדמונד טיילור ויטאקר, אף שזה לא עבד מעולם בתחום, משום שהרווה ז'אקה הצביע על כך שעבור החבורה <math>\mathrm{SL}_2(\mathbb R)</math>, חלק מהפונקציות המופיעות בהצגה הן פונקציות ויטאקר.{{הערה|<span dir="ltr">H. Jacquet, Une interprétation géométrique et une généralisation p-adique des fonctions de Whittaker en théorie des groupes semi-simples, Comptes rendus de l'Académie des Sciences A–B 262 (1966), A943–A945; H. Jacquet, Fonctions de Whittaker associées aux groupes de Chevalley, Bulletin de la Société Mathématique de France 95 (1967), 243–309.</span>|כיווון=שמאל}}
+
+הצגות אי-פריקות ללא מודל ויטאקר נקראות לפעמים "מנוונות", ואלה שיש להן מודל ויטאקר נקראות "גנריות". ההצגה <math>\theta_{10}</math> של החבורה הסימפלקטית <math>\mathrm{Sp}_4</math> היא הדוגמה הפשוטה ביותר להצגה מנוונת.
+
+== חבורות ליניאריות כלליות ==
+=== <math>\mathrm{GL}_2</math> ===
+יהי <math>F</math> שדה מקומי, <math>\tau</math> קרקטר לא טריוויאלי קבוע של החבורה החיבורית של <math>F</math>, ו-<math>\pi</math> הצגה אי-פריקה של <math>\mathrm{GL}_2(F)</math>. מודל ויטאקר של <math>\pi</math> הוא מימוש של <math>\pi</math> במרחב הפונקציות <math>f</math> על <math>\mathrm{GL}_2(F)</math> המקיימות
+: <math>f\left(\begin{pmatrix}1&b\\0&1\end{pmatrix}g\right)=\tau(b)f(g),</math>
+כאשר <math>\mathrm{GL}_2(F)</math> פועלת בהזזות מימין. ז'אקה ולנגלנדס השתמשו במודלי ויטאקר כדי להצמיד פונקציות L להצגות אדמיסביליות של <math>\mathrm{GL}_2</math>.{{הערה|<span dir="ltr">H. Jacquet, R. P. Langlands, Automorphic Forms on GL(2), Lecture Notes in Mathematics 114, Springer (1970).</span>|כיווון=שמאל}} ראו גם [[מודל קירילוב]], שממנו אפשר לבנות את מודל ויטאקר.
+
+=== <math>\mathrm{GL}_n</math> ===
+יהי <math>\psi</math> קרקטר חיבורי מרוכב חלק ולא טריוויאלי של <math>F</math>, ו-<math>U</math> תת-החבורה של <math>\mathrm{GL}_n(F)</math> של המטריצות המשולשיות העליונות האוניפוטנטיות. קרקטר לא מנוון על <math>U</math> הוא מהצורה <math>\chi(u)=\psi(\alpha_1x_{12}+\alpha_2x_{23}+\cdots+\alpha_{n-1}x_{n-1,n})</math>, כאשר <math>u=(x_{ij})\in U</math> ו-<math>\alpha_1,\dots,\alpha_{n-1}\in F</math> שונים מאפס. אם <math>(\pi,V)</math> הצגה חלקה של <math>\mathrm{GL}_n(F)</math>, '''פונקציונל ויטאקר''' <math>\lambda</math> הוא פונקציונל ליניארי רציף על <math>V</math> כך ש-<math>\lambda(\pi(u)v)=\chi(u)\lambda(v)</math> לכל <math>u\in U</math>, <math>v\in V</math>. ריבוי אחד פירושו שעבור <math>\pi</math> אי-פריקה, מרחב פונקציונלי ויטאקר הוא לכל היותר חד-ממדי (ראו [[משפט הריבוי אחד]]).{{הערה|בערך באנגלית תכונת הריבוי אחד מנוסחת עבור הצגות "אוניטריות אי-פריקות". היא נכונה לכל הצגה חלקה אי-פריקה (אדמיסבילית), בלי הנחת אוניטריות (ז'לפנד–קז'דן, שליקה).}}
+
+== חבורות רדוקטיביות ==
+אם <math>G</math> חבורה רדוקטיבית מפוצלת ו-<math>U</math> הרדיקל האוניפוטנטי של תת-חבורת בורל <math>B</math>, מודל ויטאקר של הצגה הוא שיכון שלה בהצגה המושרית (הצגת ז'לפנד–גראייב) <math>\operatorname{Ind}_U^G(\chi)</math>, כאשר <math>\chi</math> קרקטר לא מנוון של <math>U</math>, כלומר קרקטר שאינו טריוויאלי על אף אחת מתת-החבורות של השורשים הפשוטים.{{הערה|<span dir="ltr">H. Jacquet, J. Shalika, The Whittaker models of induced representations, Pacific Journal of Mathematics 109 (1983), no. 1, 107–120.</span>|כיווון=שמאל}}
+
+== בדיקה מעל שדה סופי ==
+מעל <math>\mathbb F_q</math>, הצגת ז'לפנד–גראייב <math>\operatorname{Ind}_U^{G}\psi</math> של <math>G=\mathrm{GL}_2(\mathbb F_q)</math> חופשית מריבויים, ומרכיביה הם ההצגות הגנריות: כל ההצגות האי-פריקות פרט לחד-ממדיות. הקוד מחשב את הקרקטר המושרה ישירות עבור <math>q=3,5</math>, ומוצא שממדו <math>(q^2-1)(q-1)</math>, שוה לסכום ממדי ההצגות הגנריות (כל אחת פעם אחת), ושהנורמה <math>\langle\operatorname{Ind},\operatorname{Ind}\rangle</math> שווה למספרן <math>q(q-1)</math>; שני הנתונים יחד מראים שכל הצגה גנרית מופיעה בדיוק פעם אחת.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Whittaker models over a finite field: for G = GL_2(F_q), U = {(1 b; 0 1)} and a nontrivial character psi of U,
+# the Gelfand-Graev representation Ind_U^G psi is multiplicity free (uniqueness of Whittaker models), and its
+# constituents are the "generic" irreducible representations: all except the 1-dimensional ones.
+# We compute the induced character directly and check <Ind, Ind> = number of constituents = q(q - 1).
+import cmath
+from itertools import product
+for q in (3, 5):
+    psi = lambda b: cmath.exp(2j * cmath.pi * (b % q) / q)
+    G = [(a, b, c, d) for a, b, c, d in product(range(q), repeat=4) if (a * d - b * c) % q]
+    mul = lambda g, h: ((g[0] * h[0] + g[1] * h[2]) % q, (g[0] * h[1] + g[1] * h[3]) % q,
+                        (g[2] * h[0] + g[3] * h[2]) % q, (g[2] * h[1] + g[3] * h[3]) % q)
+    def inv(g):
+        a, b, c, d = g; det = pow((a * d - b * c) % q, -1, q)
+        return (d * det % q, -b * det % q, -c * det % q, a * det % q)
+    in_U = lambda g: g[0] == 1 and g[2] == 0 and g[3] == 1
+    chi = {}
+    for g in G:
+        s = 0
+        for x in G:
+            h = mul(mul(x, g), inv(x))
+            if in_U(h): s += psi(h[1])
+        chi[g] = s / q                                   # |U| = q
+    dim = chi[(1, 0, 0, 1)].real
+    norm = sum(abs(v) ** 2 for v in chi.values()) / len(G)
+    print("q = %d: |G| = %d, dim Ind_U^G psi = %d (= (q^2-1)(q-1) = %d); <Ind, Ind> = %.6f, number of generic irreducibles q(q-1) = %d"
+          % (q, len(G), round(dim), (q * q - 1) * (q - 1), norm, q * (q - 1)))
+    # dimension check: generic irreducibles are cuspidal (q-1 dim, q(q-1)/2 of them), Steinberg twists (q dim, q-1 of them),
+    # principal series (q+1 dim, (q-1)(q-2)/2 of them); each once
+    total = (q - 1) * q * (q - 1) // 2 + q * (q - 1) + (q + 1) * (q - 1) * (q - 2) // 2
+    print("        sum of dimensions of the generic irreducibles, each once: %d" % total)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+q = 3: |G| = 48, dim Ind_U^G psi = 16 (= (q^2-1)(q-1) = 16); <Ind, Ind> = 6.000000, number of generic irreducibles q(q-1) = 6
+        sum of dimensions of the generic irreducibles, each once: 16
+q = 5: |G| = 480, dim Ind_U^G psi = 96 (= (q^2-1)(q-1) = 96); <Ind, Ind> = 20.000000, number of generic irreducibles q(q-1) = 20
+        sum of dimensions of the generic irreducibles, each once: 96
+</pre></div>
+
+== ראו גם ==
+* [[מודל קירילוב]]
+* [[משפט הריבוי אחד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
