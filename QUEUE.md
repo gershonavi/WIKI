@@ -1160,7 +1160,7 @@ Additive number theory:
 - [x] Wheel factorization
 - [x] Davenport constant
 - [x] Dyson's transform
-- [ ] Kneser's theorem (combinatorics)
+- [x] Kneser's theorem (combinatorics)
 - [ ] Sum-free set
 - [ ] Doubling-oriented Doche–Icart–Kohel curve
 - [ ] Hesse pencil

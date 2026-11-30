@@ -1033,7 +1033,7 @@
 * [מספר מנומס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A0%D7%95%D7%9E%D7%A1.md) – Polite number
 * [משפט המספרים המצולעים הממורכזים](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%D7%99%D7%9D%20%D7%94%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96%D7%99%D7%9D.md) – Centered polygonal number theorem
 * [משפט פולקמן](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%95%D7%9C%D7%A7%D7%9E%D7%9F.md) – Folkman's theorem
-* [משפט קנזר (קומבינטוריקה)](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%A0%D7%96%D7%A8%20%28%D7%A7%D7%95%D7%9E%D7%91%D7%99%D7%A0%D7%98%D7%95%D7%A8%D7%99%D7%A7%D7%94%29.md)
+* [משפט קנזר (קומבינטוריקה)](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A7%D7%A0%D7%96%D7%A8%20%28%D7%A7%D7%95%D7%9E%D7%91%D7%99%D7%A0%D7%98%D7%95%D7%A8%D7%99%D7%A7%D7%94%29.md) – Kneser's theorem (combinatorics)
 * [סכום קבוצות מוגבל](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%A7%D7%91%D7%95%D7%A6%D7%95%D7%AA%20%D7%9E%D7%95%D7%92%D7%91%D7%9C.md) – Restricted sumset
 * [קבוע דבנפורט](pages/%D7%A7%D7%91%D7%95%D7%A2%20%D7%93%D7%91%D7%A0%D7%A4%D7%95%D7%A8%D7%98.md) – Davenport constant
 * [קבוצה חסרת סכומים](pages/%D7%A7%D7%91%D7%95%D7%A6%D7%94%20%D7%97%D7%A1%D7%A8%D7%AA%20%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D.md)
