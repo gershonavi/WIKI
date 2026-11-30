@@ -1,0 +1,145 @@
+ב[[מתמטיקה]], '''אינווריאנט ארף''' (באנגלית: '''Arf invariant''') של [[תבנית ריבועית]] לא סינגולרית מעל שדה ממאפיין 2 הוגדר על ידי המתמטיקאי הטורקי ג'אהיט ארף (1941), כשהחל בחקר שיטתי של תבניות ריבועיות מעל שדות כלליים ממאפיין 2. אינווריאנט ארף הוא התחליף, במאפיין 2, ל[[דיסקרימיננטה]] של תבניות ריבועיות במאפיין שונה מ-2. ארף השתמש באינווריאנט, בין השאר, בניסיון לסווג תבניות ריבועיות במאפיין 2. ארף ונוסחה לאינווריאנט מופיעים על גב שטר 10 ה[[לירה טורקית|לירות הטורקיות]] משנת 2009.{{הערה|<span dir="ltr">C. Arf, Untersuchungen über quadratische Formen in Körpern der Charakteristik 2, I, J. reine angew. Math. 183 (1941), 148–167.</span>|כיווון=שמאל}}
+
+במקרה הפרטי של השדה בן שני האיברים <math>\mathbb F_2</math>, אפשר לתאר את אינווריאנט ארף כאיבר של <math>\mathbb F_2</math> המופיע הכי הרבה פעמים בין ערכי התבנית. שתי תבניות ריבועיות לא סינגולריות מעל <math>\mathbb F_2</math> איזומורפיות אם ורק אם הן מאותו ממד ובעלות אותו אינווריאנט ארף. עובדה זו הייתה ידועה למעשה לדיקסון (1901), אפילו לכל שדה סופי ממאפיין 2, וארף הוכיח אותה לכל שדה מושלם.
+
+אינווריאנט ארף משמש במיוחד בטופולוגיה גאומטרית, שם הוא מגדיר אינווריאנט של [[יריעה|יריעות]] ממימד <math>4k+2</math> (משטחים, יריעות ממימד 6, 10 וכו') עם מבנה נוסף הנקרא מסגור (framing), ומכאן אינווריאנט ארף–קרוויר ואינווריאנט ארף של קשר. אינווריאנט ארף הוא אנלוג לסיגנטורה של יריעה, המוגדרת ליריעות ממימד <math>4k</math>; המחזוריות מסדר 4 הזו מתאימה למחזוריות מסדר 4 של תורת L. אפשר להגדיר את אינווריאנט ארף גם, באופן כללי יותר, ליריעות מסוימות ממימד <math>2k</math>.
+
+== הגדרות ==
+אינווריאנט ארף מוגדר לתבנית ריבועית <math>q</math> מעל שדה <math>K</math> ממאפיין 2, כאשר <math>q</math> לא סינגולרית, במובן שהתבנית הבילינארית המתאימה <math>b(u,v)=q(u+v)-q(u)-q(v)</math> לא מנוונת. התבנית <math>b</math> מתחלפת, כי מאפיין <math>K</math> הוא 2, ולכן לתבנית ריבועית לא סינגולרית במאפיין 2 ממד זוגי. כל תבנית בינארית (דו-ממדית) לא סינגולרית מעל <math>K</math> שקולה לתבנית <math>q(x,y)=ax^2+xy+by^2</math> עם <math>a,b\in K</math>, ואינווריאנט ארף מוגדר כמכפלה <math>ab</math>. אם התבנית <math>q'(x,y)=a'x^2+xy+b'y^2</math> שקולה ל-<math>q(x,y)</math>, המכפלות <math>ab</math> ו-<math>a'b'</math> נבדלות באיבר מהצורה <math>u^2+u</math> עם <math>u\in K</math>. איברים אלה יוצרים תת-חבורה חיבורית <math>U</math> של <math>K</math>, ולכן המחלקה של <math>ab</math> מודולו <math>U</math> היא אינווריאנט של <math>q</math>.
+
+כל תבנית ריבועית לא סינגולרית <math>q</math> מעל <math>K</math> שקולה לסכום ישר <math>q=q_1+\cdots+q_r</math> של תבניות בינאריות לא סינגולריות. ארף הראה זאת, אבל דיקסון הבחין בכך קודם עבור שדות סופיים ממאפיין 2. אינווריאנט ארף <math>\operatorname{Arf}(q)</math> מוגדר כסכום אינווריאנטי ארף של ה-<math>q_i</math>; לפי ההגדרה זו מחלקה של <math>K</math> מודולו <math>U</math>. ארף הראה ש-<math>\operatorname{Arf}(q)</math> אכן אינו משתנה כשמחליפים את <math>q</math> בתבנית שקולה. אינווריאנט ארף חיבורי: האינווריאנט של סכום אורתוגונלי של שתי תבניות הוא סכום האינווריאנטים.
+
+עבור שדה <math>K</math> ממאפיין 2, תורת ארטין–שרייר מזהה את חבורת המנה של <math>K</math> לפי <math>U</math> עם חבורת קוהומולוגיית גלואה <math>H^1(K,\mathbb F_2)</math>; כלומר, האיברים השונים מאפס של <math>K/U</math> מתאימים באופן חד-חד-ערכי להרחבות הריבועיות הספרביליות של <math>K</math>. לכן אינווריאנט ארף של תבנית לא סינגולרית מעל <math>K</math> הוא אפס או שהוא מתאר הרחבה ריבועית ספרבילית של <math>K</math>. זה מקביל לדיסקרימיננטה של תבנית לא סינגולרית מעל שדה <math>F</math> שמאפיינו אינו 2, שם הדיסקרימיננטה מקבלת ערכים ב-<math>F^*/(F^*)^2</math>, שאפשר לזהות עם <math>H^1(F,\mathbb F_2)</math> לפי תורת קומר.
+
+== התוצאות העיקריות של ארף ==
+אם השדה <math>K</math> [[שדה מושלם|מושלם]], כל תבנית ריבועית לא סינגולרית מעל <math>K</math> נקבעת ביחידות (עד כדי שקילות) על ידי ממדה ואינווריאנט ארף שלה. בפרט זה נכון מעל <math>\mathbb F_2</math>; במקרה זה תת-החבורה <math>U</math> היא אפס (כי <math>u^2+u=0</math> לכל <math>u\in\mathbb F_2</math>), ולכן אינווריאנט ארף הוא איבר של שדה הבסיס <math>\mathbb F_2</math>, 0 או 1.
+
+אם השדה <math>K</math> ממאפיין 2 אינו מושלם (כלומר <math>K</math> שונה מתת-השדה <math>K^2</math> של הריבועים), גם [[אלגברת קליפורד]] היא אינווריאנט חשוב של תבנית ריבועית. גרסה מתוקנת של הטענה המקורית של ארף היא שאם המעלה <math>[K:K^2]</math> לכל היותר 2, כל תבנית ריבועית מעל <math>K</math> נקבעת לגמרי על ידי ממדה, אינווריאנט ארף שלה ואלגברת קליפורד שלה. דוגמאות לשדות כאלה הן שדות פונקציות (או שדות טורי חזקות) במשתנה אחד מעל שדות בסיס מושלמים.
+
+== תבניות ריבועיות מעל <math>\mathbb F_2</math> ==
+מעל <math>\mathbb F_2</math>, אינווריאנט ארף הוא 0 אם התבנית שקולה לסכום ישר של עותקים של התבנית הבינארית <math>xy</math>, והוא 1 אם התבנית היא סכום ישר של <math>x^2+xy+y^2</math> עם מספר עותקים של <math>xy</math>. ויליאם בראודר כינה את אינווריאנט ארף "האינווריאנט הדמוקרטי", כי זה הערך שהתבנית מקבלת הכי הרבה פעמים. אפיון נוסף: ל-<math>q</math> יש אינווריאנט ארף 0 אם ורק אם למרחב הווקטורי בן <math>2k</math> הממדים מעל <math>\mathbb F_2</math> יש תת-מרחב בן <math>k</math> ממדים שעליו <math>q</math> מתאפסת זהותית, כלומר תת-מרחב איזוטרופי לחלוטין בחצי הממד. במילים אחרות, לתבנית לא סינגולרית ממימד <math>2k</math> יש אינווריאנט ארף 0 אם ורק אם אינדקס האיזוטרופיה שלה <math>k</math>.
+
+== אינווריאנט ארף בטופולוגיה ==
+תהי <math>M</math> יריעה קומפקטית וקשירה ממימד <math>2k</math> עם שפה <math>\partial M</math>, כך שהמורפיזמים המושרים בהומולוגיה עם מקדמים ב-<math>\mathbb Z_2</math>, <math>H_k(M,\partial M;\mathbb Z_2)\to H_{k-1}(\partial M;\mathbb Z_2)</math> ו-<math>H_k(\partial M;\mathbb Z_2)\to H_k(M;\mathbb Z_2)</math>, שניהם אפס (למשל אם <math>M</math> סגורה). אז תבנית החיתוך <math>\lambda:H_k(M;\mathbb Z_2)\times H_k(M;\mathbb Z_2)\to\mathbb Z_2</math> לא סינגולרית. '''עידון ריבועי''' של <math>\lambda</math> הוא פונקציה <math>\mu:H_k(M;\mathbb Z_2)\to\mathbb Z_2</math> המקיימת <math>\mu(x+y)+\mu(x)+\mu(y)\equiv\lambda(x,y)\pmod2</math>.
+
+יהי <math>\{x,y\}</math> תת-מרחב דו-ממדי של <math>H_k(M;\mathbb Z_2)</math> עם <math>\lambda(x,y)=1</math>. יש שתי אפשרויות: או שכל שלושת הערכים <math>\mu(x+y),\mu(x),\mu(y)</math> הם 1, או שבדיוק אחד מהם 1 והשניים האחרים 0. נקרא למקרה הראשון <math>H^{1,1}</math> ולשני <math>H^{0,0}</math>. מכיוון שכל תבנית כזו שקולה לתבנית סימפלקטית, אפשר לפצל את <math>H_k(M;\mathbb Z_2)</math> לסכום ישר של תת-מרחבים האיזומורפיים ל-<math>H^{0,0}</math> או ל-<math>H^{1,1}</math>, ובהחלפת בסיס מתאימה <math>H^{0,0}\oplus H^{0,0}\cong H^{1,1}\oplus H^{1,1}</math>. לכן מגדירים
+: <math>\operatorname{Arf}(H_k(M;\mathbb Z_2);\mu)=(\text{מספר העותקים של } H^{1,1}\text{ בפירוק})\bmod2.</math>
+
+=== דוגמאות ===
+* '''משטחים ממוסגרים.''' תהי <math>M</math> יריעה דו-ממדית קומפקטית, קשירה ומכוונת (משטח) מגנוס <math>g</math>, ששפתה ריקה או קשירה, משוכנת ב-<math>S^m</math> עם <math>m\ge4</math>, ועם מסגור. לכל איבר בבסיס סימפלקטי של <math>H_1(M)=\mathbb Z^{2g}</math>, המיוצג על ידי מעגל משוכן, יש לאגד הנורמלי שני טריוויאליזציות, הנבדלות באיבר של <math>\pi_1(SO(m-1))\cong\mathbb Z_2</math>; זהו <math>\mu(x)</math>. אינווריאנט ארף של המשטח הממוסגר, <math>\Phi(M)=\operatorname{Arf}(H_1(M,\partial M;\mathbb Z_2);\mu)</math>, מזהה אם יש יריעה תלת-ממדית ששפתה המשטח ושהמסגור מתרחב אליה; <math>H^{1,1}</math> מייצג טורוס עם המסגור של חבורת לי, שאינו שפה. פונטריאגין השתמש באינווריאנט ארף של משטחים ממוסגרים כדי לחשב את חבורת הקובורדיזם הממוסגרת הדו-ממדית <math>\Omega_2^{\text{framed}}\cong\pi_m(S^{m-2})\cong\mathbb Z_2</math> (<math>m\ge4</math>), הנוצרת על ידי הטורוס עם מסגור חבורת לי.
+* '''קשרים.''' תהי <math>M\subset S^3</math> משטח זייפרט של קשר <math>K</math>, שאפשר לייצג כדיסק עם רצועות מחוברות. כל רצועה מתאימה ליוצר <math>x\in H_1(M;\mathbb Z_2)</math>, ומגדירים את <math>\mu(x)</math> כמספר הפיתולים השלמים ברצועה מודולו 2 (באופן שקול, <math>\mu(x)=x^TVx\bmod2</math>, כאשר <math>V</math> מטריצת זייפרט). אינווריאנט ארף של קשר מוגדר דרך משטח זייפרט שלו; הוא אינו תלוי בבחירת המשטח (הוספה או הסרה של צינור מוסיפה או מסירה מחובר <math>H^{0,0}</math>), ולכן הוא אינווריאנט של קשרים. הוא חיבורי ביחס לסכום קשרים ומתאפס על קשרי פרוסה (slice), ולכן הוא אינווריאנט של קונקורדנציה. לפי לוין, <math>\operatorname{Arf}(K)=0</math> אם ורק אם <math>\Delta_K(-1)\equiv\pm1\pmod8</math>, כאשר <math>\Delta_K</math> [[פולינום אלכסנדר]].
+* '''אינווריאנט קרוויר.''' לתבנית החיתוך על <math>H_{2k+1}(M;\mathbb Z_2)</math> של יריעה ממוסגרת ממימד <math>4k+2</math> יש עידון ריבועי <math>\mu</math> התלוי במסגור; עבור <math>k\ne0,1,3</math> ו-<math>x</math> המיוצג על ידי שיכון של <math>S^{2k+1}</math>, <math>\mu(x)</math> הוא 0 או 1 לפי אם המסגור של האגד הנורמלי טריוויאלי. אינווריאנט קרוויר של היריעה הוא אינווריאנט ארף של <math>\mu</math>, והוא הומומורפיזם <math>\pi_{4k+2}^S\to\mathbb Z_2</math> על חבורת ההומוטופיה היציבה של ספירות. בתורת הניתוחים, לכל העתקה נורמלית <math>(f,b):M\to X</math> ממימד <math>4k+2</math> מוגדרת תבנית ריבועית לא סינגולרית על גרעין ההומולוגיה, ואינווריאנט ארף שלה הוא אינווריאנט קרוויר של <math>(f,b)</math>; הוא מופיע בסיווג הספירות האקזוטיות של קרוויר ומילנור, ומזהה את מכשול הניתוח בחבורה <math>L_{4k+2}(\mathbb Z)=\mathbb Z_2</math>. העידון <math>\mu(x)</math> נותן יותר מידע מ-<math>\lambda(x,x)</math>: אפשר "להרוג" את <math>x</math> בניתוח אם ורק אם <math>\mu(x)=0</math>.
+
+== אינווריאנט ארף בפיזיקה ==
+תורת השדות האפקטיבית באנרגיות נמוכות של שרשרת קיטאייב בפאזה הלא טריוויאלית (שבה, על קטע סופי, יש מצבי אפס של מיורנה בקצוות) מתוארת על ידי תורת שדות קוונטית טופולוגית שהפעולה שלה היא אינווריאנט ארף; ערכים לא טריוויאליים שלו מתאימים לאינדקס עטיה–זינגר מודולו 2 של אופרטור דיראק.
+
+== בדיקה מספרית ==
+הקוד בודק מעל <math>\mathbb F_2</math> שאינווריאנט ארף (ערך הרוב) מתאפס בדיוק כשיש תת-מרחב איזוטרופי לחלוטין בחצי הממד (בממדים 2 ו-4), את החיבוריות ואת <math>H^{1,1}\oplus H^{1,1}\cong H^{0,0}\oplus H^{0,0}</math>; מעל <math>\mathbb F_4</math> הוא מחשב את <math>U=\{0,1\}</math> ומוודא ש-<math>ab</math> מודולו <math>U</math> אינו משתנה בהחלפות משתנים; ולבסוף מחשב את אינווריאנט ארף של קשרים ממטריצות זייפרט (הטרפוי ושמינייה: 1; <math>T(2,7)</math> ו-<math>T(2,9)</math>: 0) ומשווה למבחן של לוין.
+
+== קוד ==
+<div dir="ltr"><pre>
+import itertools
+import numpy as np
+from sympy import symbols, Matrix
+
+# 1. Over F_2: q(x) = sum over a basis of binary blocks a x^2 + x y + b y^2; Arf = sum of a b = majority value
+def forms_F2(k):
+    """all quadratic forms on F_2^{2k} with nondegenerate polar form, as value tables, given by upper-triangular coefficient sets"""
+    n = 2 * k; V = list(itertools.product((0, 1), repeat=n)); out = []
+    idx = [(i, j) for i in range(n) for j in range(i, n)]
+    for coeffs in itertools.product((0, 1), repeat=len(idx)):
+        C = dict(zip(idx, coeffs))
+        B = np.array([[C.get((min(i, j), max(i, j)), 0) if i != j else 0 for j in range(n)] for i in range(n)]) % 2
+        if round(abs(np.linalg.det(B))) % 2 == 0: continue                  # polar form must be nondegenerate mod 2
+        q = {x: sum(c * x[i] * x[j] for (i, j), c in C.items()) % 2 for x in V}
+        out.append(q)
+    return V, out
+def arf(q): return 1 if sum(q.values()) > len(q) / 2 else 0
+def max_isotropic(q, V, k):
+    """largest dimension of a subspace on which q vanishes"""
+    zeros = [v for v in V if q[v] == 0 and any(v)]
+    for d in range(k, 0, -1):
+        for basis in itertools.combinations(zeros, d):
+            span = {tuple(sum(c * b[i] for c, b in zip(cs, basis)) % 2 for i in range(len(V[0]))) for cs in itertools.product((0, 1), repeat=d)}
+            if len(span) == 2 ** d and all(q[v] == 0 for v in span): return d
+    return 0
+for k in (1, 2):
+    V, F = forms_F2(k)
+    counts = {0: 0, 1: 0}; ok_iso = True
+    for q in F:
+        a = arf(q); counts[a] += 1
+        ok_iso &= (max_isotropic(q, V, k) == k) == (a == 0)
+    print("F_2, dimension %d: %d nonsingular forms, Arf 0: %d, Arf 1: %d; Arf 0 <=> a totally isotropic subspace of dimension %d: %s"
+          % (2 * k, len(F), counts[0], counts[1], k, ok_iso))
+# xy has Arf 0 (values 0,0,0,1); x^2 + xy + y^2 has Arf 1 (values 0,1,1,1); additivity
+xy = {v: v[0] * v[1] for v in itertools.product((0, 1), repeat=2)}
+h11 = {v: (v[0] + v[0] * v[1] + v[1]) % 2 for v in itertools.product((0, 1), repeat=2)}
+def osum(q1, q2): return {a + b: (q1[a] + q2[b]) % 2 for a in q1 for b in q2}
+print("Arf(xy) = %d, Arf(x^2+xy+y^2) = %d, Arf of sums: H00+H00 = %d, H11+H11 = %d, H00+H11 = %d" % (
+    arf(xy), arf(h11), arf(osum(xy, xy)), arf(osum(h11, h11)), arf(osum(xy, h11))))
+print("values of H11 + H11 and of H00 + H00 have the same counts (they are isomorphic):",
+      sorted(osum(h11, h11).values()) == sorted(osum(xy, xy).values()))
+
+# 2. Over F_4 = F_2[w]/(w^2 + w + 1): the Arf invariant of a x^2 + x y + b y^2 is ab modulo U = {u^2 + u} = {0, 1}
+def m4(a, b):          # elements 0,1,2=w,3=w+1 as bit pairs (c0 + c1 w)
+    a0, a1, b0, b1 = a & 1, a >> 1, b & 1, b >> 1
+    c0 = (a0 * b0 + a1 * b1) % 2; c1 = (a0 * b1 + a1 * b0 + a1 * b1) % 2
+    return c0 | (c1 << 1)
+U = {m4(u, u) ^ u for u in range(4)}
+print("F_4: U = {u^2 + u} =", sorted(U), "; K/U has", 4 // len(U), "elements")
+F4 = range(4)
+def q_val(a, b, x, y): return m4(a, m4(x, x)) ^ m4(x, y) ^ m4(b, m4(y, y))
+GL = [(p, r, s, t) for p in F4 for r in F4 for s in F4 for t in F4 if m4(p, t) ^ m4(r, s)]
+def transform(a, b, g):
+    """coefficients (A, B, C) of q(p x + r y, s x + t y) = A x^2 + B x y + C y^2"""
+    p, r, s, t = g
+    A = m4(a, m4(p, p)) ^ m4(p, s) ^ m4(b, m4(s, s)); C = m4(a, m4(r, r)) ^ m4(r, t) ^ m4(b, m4(t, t))
+    Bc = m4(p, t) ^ m4(r, s)          # cross term: 2a p r + (p t + r s) + 2 b s t, the 2's vanish
+    return A, Bc, C
+ok = True
+for a in F4:
+    for b in F4:
+        for g in GL:
+            A, Bc, C = transform(a, b, g)
+            if Bc == 1: ok &= ((m4(a, b) ^ m4(A, C)) in U)
+print("F_4: ab mod U is unchanged under every substitution keeping the xy coefficient 1:", ok)
+
+# 3. Knots: Arf(K) from a Seifert matrix V: mu(x) = x^T V x mod 2; Levine: Arf(K) = 0 iff Delta(-1) = +-1 (mod 8)
+t = symbols('t')
+def arf_knot(V):
+    V = np.array(V); n = V.shape[0]
+    q = {x: int(np.array(x) @ V @ np.array(x)) % 2 for x in itertools.product((0, 1), repeat=n)}
+    return arf(q)
+def alexander_at_minus1(V):
+    M = Matrix(V); return abs(int((M + M.T).det()))       # Delta(-1) = det(V + V^T) up to sign
+def torus_2n(n):        # Seifert matrix of the (2, n) torus knot, n odd: (n - 1) x (n - 1)
+    g = n - 1
+    return [[-1 if i == j else (1 if j == i + 1 else 0) for j in range(g)] for i in range(g)]
+knots = {"trefoil": [[-1, 1], [0, -1]], "figure-eight": [[1, 1], [0, -1]], "T(2,5)": torus_2n(5), "T(2,7)": torus_2n(7), "T(2,9)": torus_2n(9)}
+for name, V in knots.items():
+    d = alexander_at_minus1(V)
+    print("%-12s Arf = %d, |Delta(-1)| = %d = %d mod 8 -> Levine predicts %d" % (name, arf_knot(V), d, d % 8, 0 if d % 8 in (1, 7) else 1))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F_2, dimension 2: 4 nonsingular forms, Arf 0: 3, Arf 1: 1; Arf 0 <=> a totally isotropic subspace of dimension 1: True
+F_2, dimension 4: 448 nonsingular forms, Arf 0: 280, Arf 1: 168; Arf 0 <=> a totally isotropic subspace of dimension 2: True
+Arf(xy) = 0, Arf(x^2+xy+y^2) = 1, Arf of sums: H00+H00 = 0, H11+H11 = 0, H00+H11 = 1
+values of H11 + H11 and of H00 + H00 have the same counts (they are isomorphic): True
+F_4: U = {u^2 + u} = [0, 1] ; K/U has 2 elements
+F_4: ab mod U is unchanged under every substitution keeping the xy coefficient 1: True
+trefoil      Arf = 1, |Delta(-1)| = 3 = 3 mod 8 -> Levine predicts 1
+figure-eight Arf = 1, |Delta(-1)| = 5 = 5 mod 8 -> Levine predicts 1
+T(2,5)       Arf = 1, |Delta(-1)| = 5 = 5 mod 8 -> Levine predicts 1
+T(2,7)       Arf = 0, |Delta(-1)| = 7 = 7 mod 8 -> Levine predicts 0
+T(2,9)       Arf = 0, |Delta(-1)| = 9 = 1 mod 8 -> Levine predicts 0
+</pre></div>
+
+== ראו גם ==
+* [[מאפיין תטא]]
+* [[תבנית ריבועית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]

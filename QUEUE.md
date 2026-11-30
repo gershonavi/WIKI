@@ -878,7 +878,7 @@ Additive number theory:
 - [x] Smarandache–Wellin number
 - [x] SuperPrime
 - [x] Wike's law of low odd primes
-- [ ] Arf invariant
+- [x] Arf invariant
 - [ ] Brauer–Wall group
 - [ ] Ε-quadratic form
 - [x] Eutactic lattice
