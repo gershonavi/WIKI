@@ -601,7 +601,7 @@ Additive number theory:
 - [ ] Siegel–Weil formula
 - [x] Sophie Germain's theorem
 - [x] Størmer's theorem
-- [ ] Szemerédi's theorem
+- [x] Szemerédi's theorem
 - [ ] Thomae's formula
 - [x] Turán–Kubilius inequality
 - [x] Wiener–Ikehara theorem

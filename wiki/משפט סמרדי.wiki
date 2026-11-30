@@ -1,0 +1,100 @@
+ב[[קומבינטוריקה אדיטיבית]], '''משפט סמרדי''' (באנגלית: '''Szemerédi's theorem''') הוא תוצאה על [[סדרה חשבונית|סדרות חשבוניות]] בתת-קבוצות של המספרים השלמים. ב-1936 שיערו פאל ארדש ופאל טוראן שכל קבוצת שלמים <math>A</math> בעלת [[צפיפות טבעית]] חיובית מכילה סדרה חשבונית בת <math>k</math> איברים לכל <math>k</math>. אנדרה סמרדי הוכיח את ההשערה ב-1975.{{הערה|name=wp|1=<span dir="ltr">Szemerédi's theorem, English Wikipedia; E. Szemerédi, On sets of integers containing no k elements in arithmetic progression, Acta Arithmetica 27 (1975), 199–245.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תת-קבוצה <math>A</math> של המספרים הטבעיים נקראת בעלת '''צפיפות עליונה חיובית''' אם
+:<math>\limsup_{n\to\infty}\frac{|A\cap\{1,2,\dots,n\}|}{n}\gt0.</math>
+משפט סמרדי קובע שקבוצה כזו מכילה סדרה חשבונית באורך <math>k</math> לכל מספר שלם חיובי <math>k</math>.
+
+לעיתים קרובות מנסחים את המשפט בצורה סופית. לכל <math>k</math> ולכל <math>0\lt\delta\le1</math> קיים <math>N=N(k,\delta)</math> כך שכל תת-קבוצה של <math>\{1,\dots,N\}</math> בגודל לפחות <math>\delta N</math> מכילה סדרה חשבונית באורך <math>k</math>. באופן שקול, אם <math>r_k(N)</math> הוא הגודל המקסימלי של תת-קבוצה של <math>\{1,\dots,N\}</math> ללא סדרה חשבונית באורך <math>k</math>, אז
+:<math>r_k(N)=o(N).</math>
+
+== היסטוריה ==
+משפט ואן דר וורדן, קודמו של משפט סמרדי, הוכח ב-1927: בכל צביעה של המספרים הטבעיים במספר סופי של צבעים יש סדרה חשבונית ארוכה כרצוננו בצבע אחד. משפט סמרדי מחזק אותו, שכן אחת ממחלקות הצבע חייבת להיות בעלת צפיפות עליונה חיובית.
+
+המקרים <math>k=1</math> ו-<math>k=2</math> טריוויאליים. המקרה <math>k=3</math> הוא [[משפט רות על סדרות חשבוניות|משפט רות]] (1953), שהוכח בעזרת התאמה של שיטת המעגל. סמרדי הוכיח את המקרה <math>k=4</math> ב-1969, ואת המקרה הכללי ב-1975 בטיעון קומבינטורי שבו הציג לראשונה את הלמה על רגולריות. כיום ידועות הוכחות נוספות, והחשובות שבהן הן של הלל פורסטנברג מ-1977, בעזרת [[תורה ארגודית]], ושל טימותי גאוורס מ-2001, בעזרת [[אנליזת פורייה]] (מסדר גבוה) וקומבינטוריקה. טרנס טאו כינה את ההוכחות השונות של משפט סמרדי "אבן רוזטה" המקשרת בין תחומים שונים במתמטיקה.
+
+== חסמים כמותיים ==
+ההוכחות של סמרדי ושל פורסטנברג נותנות חסמים חלשים מאוד (או שאינן נותנות חסם כלל). גאוורס הוכיח ב-2001 את החסם הכמותי הראשון לכל <math>k</math>:
+:<math>r_k(N)\le\frac N{(\log\log N)^{c_k}},\qquad c_k=2^{-2^{k+9}}.</math>
+עבור <math>k=4</math>, בן גרין וטרנס טאו הוכיחו (2017) ש-<math>r_4(N)\ll N/(\log N)^c</math> עבור <math>c\gt0</math> כלשהו. עבור <math>k\ge5</math>, ג'יימס לנג, אשווין סאה ומהטאב סוואני הוכיחו ב-2024 ש-
+:<math>r_k(N)\ll N\exp\left(-(\log\log N)^{c_k}\right)</math>
+עבור <math>c_k\gt0</math> כלשהו, בעזרת חסמים כמעט-פולינומיים במשפט ההפוך לנורמות של גאוורס.{{הערה|1=<span dir="ltr">J. Leng, A. Sah, M. Sawhney, Improved bounds for Szemerédi's theorem, arXiv:2402.17995 (2024).</span>|כיווון=שמאל}} מהצד השני, הבנייה של בהרנד וההכללה שלה על ידי רנקין נותנות קבוצות ללא סדרות חשבוניות באורך <math>k</math> בגודל <math>N\exp\left(-c_k(\log N)^{1/\ell}\right)</math>, כאשר <math>\ell=\lceil\log_2k\rceil</math>.
+
+הערכים הראשונים של <math>r_4(N)</math>, שחישבנו בחיפוש ממצה (בדקנו בחישוב), הם:
+:1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 17, 17, 18, …
+וגם מספר ואן דר וורדן <math>W(2,3)=9</math> – כל צביעה של <math>\{1,\dots,9\}</math> בשני צבעים מכילה סדרה חשבונית חד-צבעית באורך 3, ול-<math>\{1,\dots,8\}</math> יש צביעה בלי סדרה כזו – מאומת בקוד שלהלן.
+
+== הכללות ==
+* הכללה רב-ממדית של משפט סמרדי הוכחה לראשונה על ידי הלל פורסטנברג ויצחק כצנלסון בעזרת תורה ארגודית; גאוורס, ורודל, סקוקן ונאגל נתנו לה הוכחות קומבינטוריות.
+* משפט גרין–טאו קובע שהמספרים הראשוניים – שצפיפותם אפס – מכילים סדרות חשבוניות ארוכות כרצוננו. ההוכחה משתמשת ב"משפט סמרדי יחסי". דייוויד קונלון, ג'ייקוב פוקס ויופיי ז'או נתנו גרסה כללית יותר של המשפט היחסי.
+* השערת ארדש על סדרות חשבוניות – שכל קבוצה <math>A</math> עם <math>\sum_{n\in A}1/n=\infty</math> מכילה סדרות חשבוניות ארוכות כרצוננו – גוררת גם את משפט סמרדי וגם את משפט גרין–טאו.
+* הבעיה המקבילה ל-<math>k=3</math> במרחב הווקטורי <math>\mathbb F_3^n</math> ידועה בשם "בעיית קבוצת הכובע".
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import combinations, product
+
+def rk_values(M, k):
+    """Exact r_k(N), N <= M: largest subset of [1..N] with no k-term arithmetic progression."""
+    r = [0] * (M + 1)
+    for N in range(1, M + 1):
+        target = r[N - 1] + 1
+        chosen, inset = [N], bytearray(N + 2)
+        inset[N] = 1
+        def ok(x):                       # x is the smallest element so far: it must be the first term
+            for y in chosen:
+                for j in range(1, k):
+                    if (y - x) % j == 0:
+                        e = (y - x) // j
+                        if all(x + i * e <= N and inset[x + i * e] for i in range(1, k)):
+                            return False
+            return True
+        def search(x):
+            if len(chosen) == target:
+                return True
+            if x < 1 or len(chosen) + r[x] < target:
+                return False
+            if ok(x):
+                chosen.append(x); inset[x] = 1
+                if search(x - 1):
+                    return True
+                chosen.pop(); inset[x] = 0
+            return search(x - 1)
+        r[N] = target if search(N - 1) else r[N - 1]
+    return r[1:]
+
+def has_kap(S, k):
+    s = set(S)
+    return any(all(a + i * (b - a) in s for i in range(2, k)) for a, b in combinations(sorted(S), 2))
+
+r4 = rk_values(40, 4)
+print("r_4(N), N = 1..40:", r4)
+brute = [max(m for m in range(1, N + 1) if any(not has_kap(c, 4) for c in combinations(range(1, N + 1), m)))
+         for N in range(1, 15)]
+print("brute force agrees for N <= 14:", brute == r4[:14])
+print("r_3(40) =", rk_values(40, 3)[-1], "  r_4(40) =", r4[-1], "  r_5(40) =", rk_values(40, 5)[-1])
+
+def mono(col, k):
+    n = len(col)
+    return any(all(col[a + i * d] == col[a] for i in range(k))
+               for a in range(n) for d in range(1, n) if a + (k - 1) * d < n)
+
+for n in [8, 9]:
+    print("every 2-colouring of [1..%d] has a monochromatic 3-AP:" % n,
+          all(mono(c, 3) for c in product([0, 1], repeat=n)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+r_4(N), N = 1..40: [1, 2, 3, 3, 4, 5, 5, 6, 7, 8, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13, 14, 14, 15, 15, 16, 17, 17, 18, 18, 18, 19, 20, 20, 20, 21, 21, 21, 22]
+brute force agrees for N <= 14: True
+r_3(40) = 15   r_4(40) = 22   r_5(40) = 28
+every 2-colouring of [1..8] has a monochromatic 3-AP: False
+every 2-colouring of [1..9] has a monochromatic 3-AP: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:תורת המספרים האדיטיבית]]
