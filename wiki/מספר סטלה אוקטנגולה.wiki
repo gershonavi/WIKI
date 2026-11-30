@@ -1,0 +1,42 @@
+ב[[מתמטיקה]], '''מספר סטלה אוקטנגולה''' (באנגלית: '''Stella octangula number''') הוא [[מספר צורני]] המבוסס על הסטלה אוקטנגולה (כוכב בעל שמונה קצוות, הנוצר משני ארבעונים משולבים), מהצורה <math>n(2n^2-1)</math>.{{הערה|name=oeis|1=<span dir="ltr">N. J. A. Sloane (ed.), Sequence A007588 (Stella octangula numbers: n*(2*n^2 - 1)), OEIS; J. H. Conway, R. K. Guy, The Book of Numbers, Springer (1996), p. 51.</span>|כיווון=שמאל}} סדרת מספרי הסטלה אוקטנגולה היא
+:0, 1, 14, 51, 124, 245, 426, 679, 1016, 1449, 1990, ... (סדרה A007588 ב-OEIS).
+רק שניים מהמספרים האלה הם ריבועים.
+
+== משוואת ליונגרן ==
+יש רק שני מספרי סטלה אוקטנגולה ריבועיים חיוביים: 1 ו-<math>9653449=3107^2=(13\times239)^2</math>, המתאימים ל-<math>n=1</math> ול-<math>n=169</math>.{{הערה|name=siksek|1=<span dir="ltr">S. Siksek, Descents on Curves of Genus I, Ph.D. thesis, University of Exeter (1995), pp. 16–17.</span>|כיווון=שמאל}} את ה[[עקום אליפטי|עקום האליפטי]] המתאר את מספרי הסטלה אוקטנגולה הריבועיים,
+:<math>m^2=n(2n^2-1),</math>
+אפשר להביא לצורת ויירשטראס השקולה <math>x^2=y^3-2y</math> בעזרת החלפת המשתנים <math>x=2m</math>, <math>y=2n</math>. כיוון שהגורמים <math>n</math> ו-<math>2n^2-1</math> של הריבוע <math>m^2</math> זרים, כל אחד מהם חייב להיות ריבוע בעצמו, והחלפת המשתנים השנייה <math>X=m/\sqrt n</math>, <math>Y=\sqrt n</math> מובילה ל'''משוואת ליונגרן'''
+:<math>X^2=2Y^4-1.</math>
+[[משפט זיגל על נקודות שלמות|משפט של זיגל]] קובע שלכל עקום אליפטי יש רק מספר סופי של פתרונות שלמים, וּוִילהלם ליונגרן מצא ב-1942 הוכחה קשה לכך שהפתרונות השלמים היחידים של משוואתו הם <math>(1,1)</math> ו-<math>(239,13)</math>, המתאימים לשני מספרי הסטלה אוקטנגולה הריבועיים.{{הערה|name=lj|1=<span dir="ltr">W. Ljunggren, Zur Theorie der Gleichung x^2 + 1 = Dy^4, Avh. Norske Vid. Akad. Oslo I (1942), no. 5.</span>|כיווון=שמאל}} לואיס מורדל שיער שאפשר לפשט את ההוכחה, וכמה מחברים פרסמו מאוחר יותר הוכחות פשוטות יותר.{{הערה|name=st|1=<span dir="ltr">R. Steiner, N. Tzanakis, Simplifying the solution of Ljunggren's equation X^2 + 1 = 2Y^4, J. Number Theory 37 (1991), 123–132; K. A. Draziotis, The Ljunggren equation revisited, Colloq. Math. 109 (2007), 9–11.</span>|כיווון=שמאל}} (בדקנו בחישוב שאין פתרונות נוספים עם <math>Y\lt10^6</math>.){{הערה|name=sub|1=בערך האנגלי ההחלפה כתובה <math>X=m/n</math>, <math>Y=n</math>; כדי לקבל את משוואת ליונגרן יש לקחת את השורשים, כפי שכתוב כאן, כי <math>n</math> עצמו ריבוע.}}
+
+== שימושים נוספים ==
+מספרי הסטלה אוקטנגולה מופיעים במשפחה פרמטרית של מקרים של בעיית הסולמות המצטלבים, שבהם אורכי הסולמות וגובהיהם וגובה נקודת ההצטלבות שלהם כולם שלמים. במקרים אלה, היחס בין גובהי שני הסולמות הוא מספר סטלה אוקטנגולה.{{הערה|name=bhl|1=<span dir="ltr">A. Bremner, R. Høibakk, D. Lukkassen, Crossed ladders and Euler's quartic, Annales Mathematicae et Informaticae 36 (2009), 29–41.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import isqrt
+S = lambda n: n * (2 * n * n - 1)
+print("stella octangula numbers:", [S(n) for n in range(11)])
+print("square stella octangula numbers for n < 10^6:", [(n, S(n), isqrt(S(n))) for n in range(1, 10 ** 6) if isqrt(S(n)) ** 2 == S(n)])
+print("3107 = 13 * 239:", 13 * 239 == 3107, " 3107^2 =", 3107 ** 2)
+print("x = 2m, y = 2n maps m^2 = n(2n^2 - 1) to x^2 = y^3 - 2y:", all((2 * m) ** 2 == (2 * n) ** 3 - 2 * (2 * n)
+      for n, m in [(1, 1), (169, 3107)]))
+print("solutions of X^2 = 2Y^4 - 1 with 0 < Y < 10^6:", [(isqrt(2 * Y ** 4 - 1), Y) for Y in range(1, 10 ** 6) if isqrt(2 * Y ** 4 - 1) ** 2 == 2 * Y ** 4 - 1])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+stella octangula numbers: [0, 1, 14, 51, 124, 245, 426, 679, 1016, 1449, 1990]
+square stella octangula numbers for n < 10^6: [(1, 1, 1), (169, 9653449, 3107)]
+3107 = 13 * 239: True  3107^2 = 9653449
+x = 2m, y = 2n maps m^2 = n(2n^2 - 1) to x^2 = y^3 - 2y: True
+solutions of X^2 = 2Y^4 - 1 with 0 < Y < 10^6: [(1, 1), (239, 13)]
+</pre></div>
+
+== ראו גם ==
+* [[מספר צורני]]
+* [[מספר פאוני ממורכז]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]
