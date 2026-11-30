@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (826)
+## ערכים (827)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -546,6 +546,7 @@
 * [השערת קרמייקל על פונקציית אוילר](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C%20%D7%A2%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%90%D7%95%D7%99%D7%9C%D7%A8.md) – Carmichael's totient function conjecture
 * [זהות המכפלה המחומשת](pages/%D7%96%D7%94%D7%95%D7%AA%20%D7%94%D7%9E%D7%9B%D7%A4%D7%9C%D7%94%20%D7%94%D7%9E%D7%97%D7%95%D7%9E%D7%A9%D7%AA.md) – Quintuple product identity
 * [חלוקה כפלית](pages/%D7%97%D7%9C%D7%95%D7%A7%D7%94%20%D7%9B%D7%A4%D7%9C%D7%99%D7%AA.md) – Multiplicative partition
+* [טוטטיב](pages/%D7%98%D7%95%D7%98%D7%98%D7%99%D7%91.md) – Totative
 * [טור בל](pages/%D7%98%D7%95%D7%A8%20%D7%91%D7%9C.md) – Bell series
 * [מודל קוביליוס](pages/%D7%9E%D7%95%D7%93%D7%9C%20%D7%A7%D7%95%D7%91%D7%99%D7%9C%D7%99%D7%95%D7%A1.md) – Kubilius model
 * [מחלק אוניטרי](pages/%D7%9E%D7%97%D7%9C%D7%A7%20%D7%90%D7%95%D7%A0%D7%99%D7%98%D7%A8%D7%99.md) – Unitary divisor
