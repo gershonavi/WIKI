@@ -856,7 +856,7 @@ Additive number theory:
 - [x] Q-expansion principle
 - [x] Rankin–Cohen bracket
 - [x] Schwarz triangle function
-- [ ] Shimura subgroup
+- [x] Shimura subgroup
 - [x] Theta constant
 - [ ] Umbral moonshine
 - [x] 1 − 2 + 4 − 8 + ⋯
