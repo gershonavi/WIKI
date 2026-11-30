@@ -1034,7 +1034,7 @@ Additive number theory:
 - [x] Lehmer's GCD algorithm
 - [ ] Pollard's kangaroo algorithm
 - [ ] Rational reconstruction (mathematics)
-- [ ] Halton sequence
+- [x] Halton sequence
 - [ ] Quasi-Monte Carlo method
 - [ ] Sobol sequence
 - [x] Erdős–Anning theorem
