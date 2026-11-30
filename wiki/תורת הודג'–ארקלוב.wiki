@@ -1,0 +1,77 @@
+ב[[מתמטיקה]], '''תורת הודג'–ארקלוב''' של [[עקום אליפטי|עקומים אליפטיים]] (באנגלית: '''Hodge–Arakelov theory''') היא אנלוג של תורת הודג' הקלאסית ותורת הודג' ה-<math>p</math>-אדית עבור עקומים אליפטיים, במסגרת של תורת ארקלוב. שיניצ'י מוצ'יזוקי הציג אותה ב-1999.{{הערה|name=m99|1=<span dir="ltr">S. Mochizuki, The Hodge–Arakelov theory of elliptic curves: global discretization of local Hodge theories, RIMS Preprints 1255/1256, Kyoto University, 1999.</span>|כיווון=שמאל}} היא נקראת על שם שני מתמטיקאים, סורן ארקלוב ו-ויליאם הודג'.
+
+העבודה העיקרית, עם משפט ההשוואה המרכזי, הופיעה כקדם-פרסום של RIMS ב-1999, ולפי הערך האנגלי לא פורסמה בכתב עת עד 2019. מוצ'יזוקי פרסם ב-2002 שני סקרים של התורה.{{הערה|<span dir="ltr">S. Mochizuki, A survey of the Hodge–Arakelov theory of elliptic curves I, in: Arithmetic Fundamental Groups and Noncommutative Algebra, Proc. Sympos. Pure Math. 70, AMS, 2002, 533–569.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">S. Mochizuki, A survey of the Hodge–Arakelov theory of elliptic curves II, in: Algebraic Geometry 2000, Azumino, Adv. Stud. Pure Math. 36, Math. Soc. Japan, 2002, 81–114.</span>|כיווון=שמאל}}
+
+== משפט ההשוואה ==
+משפט ההשוואה העיקרי של מוצ'יזוקי בתורת הודג'–ארקלוב קובע (בקירוב) שמרחב הפונקציות הפולינומיות ממעלה קטנה מ-<math>d</math> על ההרחבה האוניברסלית של עקום אליפטי חלק במאפיין 0 (ליתר דיוק: חתכים, הפולינומיים ממעלה קטנה מ-<math>d</math> בכיוון הסיבים, של אגד קווי ממעלה <math>d</math>) איזומורפי באופן טבעי (דרך צמצום) למרחב ממימד <math>d^2</math> של הפונקציות על נקודות הפיתול מסדר <math>d</math>.{{הערה|בערך האנגלי כתוב "פונקציות פולינומיות" על ההרחבה האוניברסלית. אבל הפונקציות הרגולריות על עקום אליפטי (שהוא קומפקטי) הן קבועות בלבד; במשפט של מוצ'יזוקי מדובר בחתכים של אגד קווי מדרגה <math>d</math> (משוכים להרחבה האוניברסלית) שהם פולינומים ממעלה קטנה מ-<math>d</math> בכיוון הסיבים. רק כך ספירת הממדים מתאימה: <math>d</math> חתכים של האגד, כפול <math>d</math> מעלות של פולינום, נותנים <math>d^2 = |E[d]|</math>.}}{{הערה|name=m99}}
+
+המשפט נקרא "משפט השוואה" משום שהוא אנלוג, בתורת ארקלוב, של משפטי ההשוואה בקוהומולוגיה, הקושרים את קוהומולוגיית דה ראם לקוהומולוגיה הסינגולרית של יריעות מרוכבות, או לקוהומולוגיה האטאלית של יריעות <math>p</math>-אדיות.
+
+החלק ממעלה 0 של המשפט הוא קלאסי: <math>d</math> [[פונקציית תטא|פונקציות התטא]] מרמה <math>d</math>, שהן בסיס לחתכים של אגד קווי ממעלה <math>d</math>, נקבעות על ידי ערכיהן בנקודות הפיתול מסדר <math>d</math>.
+
+== הקשר לתורת טייכמילר הבין-אוניברסלית ==
+ב-1999 וב-2002 הצביע מוצ'יזוקי על כך שהעתקת קודאירה–ספנסר האריתמטית וקשר גאוס–מנין עשויים לתת רמזים חשובים ל[[השערת וויטה]], ל[[השערת abc]] ועוד. ב-2012 פרסם את תורת טייכמילר הבין-אוניברסלית, שבה לא השתמש בתורת הודג'–ארקלוב, אלא בתורת ה[[פרובניואיד|פרובניואידים]], באנאבליואידים ובגאומטריה מונו-אנאבלית.
+
+== קוד ==
+הקוד בודק את החלק ממעלה 0: הוא מחשב את <math>d</math> פונקציות התטא מרמה <math>d</math> על <math>E = \mathbb C/(\mathbb Z + \tau\mathbb Z)</math>, ומוודא שהצמצום שלהן ל-<math>d^2</math> נקודות הפיתול הוא חד-חד-ערכי (דרגה <math>d</math>), ושבנקודות <math>a/d</math> מטריצת הערכים היא התמרת פורייה הבדידה כפול מטריצה אלכסונית. אחר כך הוא מוצא עקומים אליפטיים מעל שדות סופיים עם כל נקודות הפיתול מסדר <math>d</math> רציונליות, ובודק שיש בדיוק <math>d^2</math> כאלה.
+<div dir="ltr"><pre>
+# The degree-0 part of Mochizuki's comparison: the d theta functions of level d,
+#   theta_k(z) = sum_n exp(pi i d tau (n + k/d)^2 + 2 pi i d (n + k/d) z),   k = 0..d-1,
+# a basis of the sections of a degree-d line bundle on E = C/(Z + tau Z), are determined by their values at the d^2
+# torsion points z = (a + b tau)/d.  The comparison theorem enlarges the d-dimensional space to a d^2-dimensional one
+# (polynomials of degree < d on the universal extension), matching the d^2 points of E[d].
+import numpy as np
+from cypari2 import Pari
+pari = Pari()
+
+def theta(k, z, d, tau, N=30):
+    n = np.arange(-N, N + 1)
+    return np.sum(np.exp(1j * np.pi * d * tau * (n + k / d) ** 2 + 2j * np.pi * d * (n + k / d) * z))
+
+tau = 0.3 + 1.1j
+for d in (2, 3, 4, 5):
+    pts = [(a + b * tau) / d for a in range(d) for b in range(d)]
+    M = np.array([[theta(k, z, d, tau) for k in range(d)] for z in pts])        # d^2 x d
+    r = np.linalg.matrix_rank(M, tol=1e-8)
+    M0 = np.array([[theta(k, a / d, d, tau) for k in range(d)] for a in range(d)])  # points a/d only
+    D = np.array([[np.exp(2j * np.pi * k * a / d) for k in range(d)] for a in range(d)])
+    c = np.array([theta(k, 0, d, tau) for k in range(d)])
+    print("d = %d: |E[d]| = %2d, rank of restriction to E[d] = %d (injective), at the points a/d the matrix = DFT * diag(theta_k(0)): %s"
+          % (d, len(pts), r, np.allclose(M0, D * c)))
+
+# over a finite field: a curve with full rational d-torsion has exactly d^2 points of order dividing d
+for d, p in ((2, 101), (3, 103), (5, 101)):
+    for a, b in ((a, b) for a in range(1, 60) for b in range(1, 60)):
+        E = pari.ellinit([a, b], p)
+        if len(E) > 0:                                  # skip singular curves
+            N, cyc, gens = pari.ellgroup(E, None, 1)
+            cyc = [int(c) for c in cyc]
+            if len(cyc) == 2 and cyc[1] % d == 0:
+                # count points of E(F_p) killed by d
+                pts = [[x, y] for x in range(p) for y in range(p) if (y * y - (x ** 3 + a * x + b)) % p == 0]
+                killed = 1 + sum(1 for P in pts if pari.ellmul(E, P, d) == [0])
+                print("p = %d, E: y^2 = x^3 + %dx + %d, E(F_p) = Z/%d x Z/%d, #E[%d](F_p) = %d = %d^2"
+                      % (p, a, b, cyc[0], cyc[1], d, killed, d))
+                break
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+d = 2: |E[d]| =  4, rank of restriction to E[d] = 2 (injective), at the points a/d the matrix = DFT * diag(theta_k(0)): True
+d = 3: |E[d]| =  9, rank of restriction to E[d] = 3 (injective), at the points a/d the matrix = DFT * diag(theta_k(0)): True
+d = 4: |E[d]| = 16, rank of restriction to E[d] = 4 (injective), at the points a/d the matrix = DFT * diag(theta_k(0)): True
+d = 5: |E[d]| = 25, rank of restriction to E[d] = 5 (injective), at the points a/d the matrix = DFT * diag(theta_k(0)): True
+p = 101, E: y^2 = x^3 + 1x + 10, E(F_p) = Z/52 x Z/2, #E[2](F_p) = 4 = 2^2
+p = 103, E: y^2 = x^3 + 1x + 33, E(F_p) = Z/30 x Z/3, #E[3](F_p) = 9 = 3^2
+p = 101, E: y^2 = x^3 + 2x + 26, E(F_p) = Z/20 x Z/5, #E[5](F_p) = 25 = 5^2
+</pre></div>
+
+== ראו גם ==
+* [[השערת abc]]
+* [[השערת וויטה]]
+* [[פרובניואיד]]
+* [[מודול הודג'–טייט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
