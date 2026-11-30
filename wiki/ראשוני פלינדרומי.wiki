@@ -1,0 +1,115 @@
+ב[[מתמטיקה]], '''ראשוני פלינדרומי''' (באנגלית: '''palindromic prime''', ולעיתים '''palprime''') הוא [[מספר ראשוני]] שהוא גם [[פלינדרום|מספר פלינדרומי]]. תכונת הפלינדרומיות תלויה ב[[בסיס (אריתמטיקה)|בסיס]] של שיטת הספירה ובמוסכמות הכתיבה שלה, בעוד שהראשוניות אינה תלויה בהן. הראשוניים הפלינדרומיים העשרוניים הראשונים (סדרה A002385 ב-OEIS) הם
+:2, 3, 5, 7, 11, 101, 131, 151, 181, 191, 313, 353, 373, 383, 727, 757, 787, 797, 919, 929, …
+לכל הראשוניים הפלינדרומיים מלבד 11 יש מספר אי-זוגי של ספרות, כי לפי [[מבחני התחלקות|מבחן ההתחלקות ב-11]] כל מספר פלינדרומי בעל מספר זוגי של ספרות מתחלק ב-11: הסכום המתחלף של ספרותיו הוא 0. לא ידוע אם יש אינסוף ראשוניים פלינדרומיים בבסיס 10. בכל בסיס, כמעט כל המספרים הפלינדרומיים פריקים, כלומר היחס בין מספר הפלינדרומים הפריקים לבין מספר כל הפלינדרומים הקטנים מ-<math>n</math> שואף ל-1. למשל, חלקם של הראשוניים בין הפלינדרומים בני 3, 5, 7 ו-9 ספרות הוא כ-0.167, 0.103, 0.074 ו-0.057, בהתאמה.
+
+עם זאת, יש כמה דוגמאות "דקורטיביות"; בבסיס 10 המספרים הבאים ראשוניים:
+:11, 122333221, 1223334444555554444333221,
+וכך גם 13331 ו-12233355555333221.
+
+דוגמה גדולה היא
+:<math>10^{1888529}-10^{944264}-1,</math>
+בעל 1,888,529 ספרות (כולן 9 מלבד 8 באמצע). הוא נמצא ב-18 באוקטובר 2021 על ידי ראיין פרופר וסרגיי בטלוב.
+
+כל הריפיוניטים העשרוניים הם מספרים פלינדרומיים, וחלקם ראשוניים. מביניהם, המועמד הגדול ביותר הידוע לראשוניות הוא הראשוני ההסתברותי <math>\tfrac{10^{8177207}-1}{9}</math>, בן 8,177,207 ספרות.
+
+== בסיסים אחרים ==
+בבסיס בינארי, הראשוניים הפלינדרומיים כוללים את [[מספר מרסן|ראשוניי מרסן]] ואת [[מספר פרמה|ראשוניי פרמה]]. לכל הראשוניים הפלינדרומיים הבינאריים מלבד 11 בבינארי (3 בעשרוני) יש מספר אי-זוגי של ספרות; הפלינדרומים בעלי מספר זוגי של ספרות מתחלקים ב-3. סדרת הראשוניים הפלינדרומיים הבינאריים מתחילה כך (בבינארי):
+:11, 101, 111, 10001, 11111, 1001001, 1101011, 1111111, 100000001, 100111001, 110111011, … (סדרה A117697 ב-OEIS).
+
+כל מספר שאפשר לכתוב כחזרה על ספרה אחת <math>d</math> בבסיס כלשהו הוא באופן טריוויאלי פלינדרומי בבסיס זה, והוא כפולה של <math>d</math> (בכל בסיס). לכן אף מספר שנכתב בבסיס כלשהו כרצף של חזרות על אותה ספרה אינו יכול להיות ראשוני, אלא אם זהו רצף של אחדות בבסיס זה. יתרה מזו, אורך הרצף חייב להיות ראשוני, אחרת, אם אורכו <math>m\times n</math>, הוא מתחלק ברצפים באורכים <math>m</math> ו-<math>n</math> באותו בסיס. למשל, 111111111111111 (15 ספרות) מתחלק ב-111 וב-11111 בכל בסיס. מספר שאפשר לכתוב כרצף אחדות באורך ראשוני בבסיס כלשהו יכול להיות ראשוני או לא, אבל בדרך כלל אינו ראשוני; למשל, בבסיס 10 יש רק שלושה מספרים כאלה שאורכם קטן מ-100 והם ראשוניים: 11 (אורך 2), 1111111111111111111 (אורך 19) ו-11111111111111111111111 (אורך 23).
+
+== תכונות ==
+בגלל המשמעות האמונית של המספרים שבו, הראשוני הפלינדרומי 1000000000000066600000000000001 ידוע בשם '''הראשוני של בעל פעור''' (Belphegor's prime), על שם [[בעל פעור|בלפגור]], אחד משבעת נסיכי הגיהנום. הוא מורכב מהמספר [[666 (מספר)|666]], שמכל צדדיו שלושה-עשר אפסים ו-1. הראשוני של בעל פעור הוא דוגמה ל"ראשוני פלינדרומי של החיה" (beastly palindromic prime), שבו 666 נמצא במרכז. דוגמה נוספת היא 700666007.
+
+ריבנבוים מגדיר '''ראשוני פלינדרומי משולש''' כראשוני <math>p</math> כך ש-<math>p</math> ראשוני פלינדרומי בן <math>q</math> ספרות, <math>q</math> ראשוני פלינדרומי בן <math>r</math> ספרות, ו-<math>r</math> גם הוא ראשוני פלינדרומי. למשל, <math>p=10^{11310}+4661664\cdot10^{5652}+1</math> הוא בן <math>q=11311</math> ספרות, ול-11311 יש <math>r=5</math> ספרות. הראשוני הפלינדרומי המשולש הראשון (בבסיס 10) הוא המספר בן 11 הספרות 10000500001: זהו הראשוני הפלינדרומי הקטן ביותר בן 11 ספרות, ו-11 הוא הערך הקטן ביותר האפשרי של <math>q</math>, כי ל-2, 3, 5 ו-7 יש ספרה אחת, ו-1 אינו ראשוני. ראשוני פלינדרומי משולש בבסיס 10 יכול להיות פלינדרומי גם בבסיס אחר, כמו בסיס 2, אבל יהיה מפתיע מאוד אם יהיה גם ראשוני פלינדרומי משולש בבסיס זה.
+
+== חסמים ==
+תהי <math>\mathcal P(x)</math> קבוצת המספרים הפלינדרומיים הקטנים מ-<math>x</math>. בנקס, הארט וסקאטה הראו (2004) שמספר הראשוניים הפלינדרומיים הקטנים מ-<math>x</math> הוא <math>O\!\left(\frac{\#\mathcal P(x)\log\log x}{\log x}\right)</math>.{{הערה|name=bhs|1=<span dir="ltr">W. D. Banks, D. N. Hart, M. Sakata, Almost all palindromes are composite, Math. Res. Lett. 11 (2004), 853–868.</span>|כיווון=שמאל}} קול (2006) שיפר חסם זה ל-<math>O\!\left(\frac{\#\mathcal P(x)}{\log x}\right)</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import gmpy2
+from gmpy2 import mpz, is_prime
+
+def pal(n, b=10):
+    s = gmpy2.digits(n, b); return s == s[::-1]
+
+pp = [n for n in range(2, 10**6) if pal(n) and is_prime(n)]
+print("first palindromic primes:", pp[:20])
+print("palindromic primes with an even number of digits below 10^6:",
+      [n for d in (2, 4, 6) for n in range(10**(d-1), 10**d) if pal(n) and is_prime(n)])
+print("every even-length palindrome below 10^6 is divisible by 11:",
+      all(n % 11 == 0 for d in (2, 4, 6) for n in range(10**(d-1), 10**d) if pal(n)))
+
+# share of primes among palindromes with d digits
+for d in (3, 5, 7, 9):
+    half = range(10**((d - 1) // 2), 10**((d + 1) // 2))
+    pals = [int(str(h) + str(h)[-2::-1]) for h in half]
+    print("%d digits: %d palindromes, %d prime (%.3f)" % (d, len(pals), sum(1 for x in pals if is_prime(x)), sum(1 for x in pals if is_prime(x)) / len(pals)))
+
+for n in (11, 122333221, 1223334444555554444333221, 13331, 12233355555333221, 700666007):
+    print(n, "palindrome:", pal(n), "prime:", is_prime(n))
+bel = 10**30 + 666 * 10**14 + 1
+print("Belphegor's prime", bel, "digits:", len(str(bel)), "palindrome:", pal(bel), "prime:", is_prime(bel))
+
+big = mpz(10)**1888529 - mpz(10)**944264 - 1
+s = gmpy2.digits(big)
+print("10^1888529 - 10^944264 - 1: digits", len(s), "; palindrome:", s == s[::-1], "; digit 8 at the centre:", s[len(s) // 2])
+print("digits of (10^8177207 - 1)/9:", 8177207)
+
+rep = [n for n in range(2, 100) if is_prime((mpz(10)**n - 1) // 9)]
+print("repunit primes of length < 100:", rep)
+R = lambda n: (mpz(10)**n - 1) // 9
+print("R15 divisible by R3 and R5:", R(15) % R(3) == 0 and R(15) % R(5) == 0)
+
+bp = [n for n in range(2, 600) if pal(n, 2) and is_prime(n)]
+print("binary palindromic primes:", [bin(n)[2:] for n in bp[:11]])
+print("even-length binary palindromes up to 2^16 divisible by 3:",
+      all(n % 3 == 0 for n in range(2, 2**16) if pal(n, 2) and len(bin(n)) % 2 == 0))
+print("Mersenne and Fermat primes below 2^20 are binary palindromes:",
+      all(pal(2**k - 1, 2) for k in (2, 3, 5, 7, 13, 17, 19)) and all(pal(f, 2) for f in (3, 5, 17, 257, 65537)))
+
+# triply palindromic primes
+t = mpz(10)**11310 + 4661664 * mpz(10)**5652 + 1
+st = gmpy2.digits(t)
+print("10^11310 + 4661664*10^5652 + 1: digits", len(st), "palindrome:", st == st[::-1], "; 11311 and 5 palindromic primes:", pal(11311) and is_prime(11311), is_prime(5))
+print("  probable prime (BPSW):", is_prime(t, 1))
+first11 = next(n for h in range(10**5, 10**6) for n in [int(str(h) + str(h)[-2::-1])] if is_prime(n))
+print("smallest 11-digit palindromic prime:", first11)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first palindromic primes: [2, 3, 5, 7, 11, 101, 131, 151, 181, 191, 313, 353, 373, 383, 727, 757, 787, 797, 919, 929]
+palindromic primes with an even number of digits below 10^6: [11]
+every even-length palindrome below 10^6 is divisible by 11: True
+3 digits: 90 palindromes, 15 prime (0.167)
+5 digits: 900 palindromes, 93 prime (0.103)
+7 digits: 9000 palindromes, 668 prime (0.074)
+9 digits: 90000 palindromes, 5172 prime (0.057)
+11 palindrome: True prime: True
+122333221 palindrome: True prime: True
+1223334444555554444333221 palindrome: True prime: True
+13331 palindrome: True prime: True
+12233355555333221 palindrome: True prime: True
+700666007 palindrome: True prime: True
+Belphegor's prime 1000000000000066600000000000001 digits: 31 palindrome: True prime: True
+10^1888529 - 10^944264 - 1: digits 1888529 ; palindrome: True ; digit 8 at the centre: 8
+digits of (10^8177207 - 1)/9: 8177207
+repunit primes of length < 100: [2, 19, 23]
+R15 divisible by R3 and R5: True
+binary palindromic primes: ['11', '101', '111', '10001', '11111', '1001001', '1101011', '1111111', '100000001', '100111001', '110111011']
+even-length binary palindromes up to 2^16 divisible by 3: True
+Mersenne and Fermat primes below 2^20 are binary palindromes: True
+10^11310 + 4661664*10^5652 + 1: digits 11311 palindrome: True ; 11311 and 5 palindromic primes: True True
+  probable prime (BPSW): True
+smallest 11-digit palindromic prime: 10000500001
+</pre></div>
+
+== ראו גם ==
+* [[666 (מספר)]]
+* [[ראשוני פירפונט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

@@ -903,7 +903,7 @@ Additive number theory:
 - [ ] Manin conjecture
 - [ ] Newman–Shanks–Williams prime
 - [ ] Odd greedy expansion
-- [ ] Palindromic prime
+- [x] Palindromic prime
 - [x] Pierpont prime
 - [x] Prime quadruplet
 - [x] Prime triplet
