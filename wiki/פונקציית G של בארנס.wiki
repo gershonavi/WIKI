@@ -1,0 +1,79 @@
+ב[[מתמטיקה]], '''פונקציית G של בארנס''' (באנגלית: '''Barnes G-function'''), המסומנת <math>G(z)</math>, היא פונקציה שמרחיבה את ה[[סופר-עצרת|סופר-עצרות]] למספרים המרוכבים. היא קשורה ל[[פונקציית גמא]], ל[[קבוע גלייזר–קינקלין]] ול[[היפר-עצרת]]. היא נקראת על שם המתמטיקאי האנגלי ארנסט ויליאם בארנס, והיא ההופכית של '''פונקציית גמא הכפולה'''.{{הערה|name=wp|1=<span dir="ltr">Barnes G-function, English Wikipedia.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+פורמלית, פונקציית G של בארנס מוגדרת על ידי [[משפט הפירוק של ויירשטראס|מכפלת ויירשטראס]]{{הערה|name=wp}}
+:<math>G(1+z)=(2\pi)^{z/2}\exp\left(-\frac{z+z^2(1+\gamma)}2\right)\prod_{k=1}^\infty\left\{\left(1+\frac zk\right)^k\exp\left(\frac{z^2}{2k}-z\right)\right\},</math>
+כאשר <math>\gamma</math> הוא [[קבוע אוילר-מסקרוני]]. זו [[פונקציה שלמה]] מסדר 2. המכפלה מתכנסת לאט: אחרי <math>K</math> גורמים השגיאה היחסית היא בערך <math>1/K</math> (בדקנו בחישוב).
+
+== משוואה פונקציונלית וערכים בשלמים ==
+פונקציית G מקיימת את המשוואה הפונקציונלית
+:<math>G(z+1)=\Gamma(z)\,G(z),\qquad G(1)=1,</math>
+בדומה למשוואה <math>\Gamma(z+1)=z\,\Gamma(z)</math> של פונקציית גמא. מכאן שבמספרים שלמים
+:<math>G(n)=\prod_{k=0}^{n-2}k!=\mathit{sf}(n-2)\qquad(n\ge2),</math>
+כלומר הערכים 1, 1, 1, 2, 12, 288, 34560, 24883200, … (בדקנו בחישוב). כמו שמשפט בוהר–מולרופ מאפיין את פונקציית גמא, <math>G</math> היא הפתרון היחיד של המשוואה הפונקציונלית עם <math>G(1)=1</math> שמקיים את תנאי הקמירות <math>\tfrac{d^3}{dz^3}\log G(z)\ge0</math> עבור <math>z\gt0</math>.
+
+הקשר להיפר-עצרת: <math>\dfrac{(n!)^n}{G(n+1)}=1^1\cdot2^2\cdots n^n=H(n)</math>.
+
+== נוסחת השיקוף ==
+מהמשוואה הפונקציונלית, יחד עם נוסחת השיקוף של פונקציית גמא, מתקבלת נוסחת השיקוף של פונקציית G (שהוכיח לראשונה הרמן קינקלין):
+:<math>\log\frac{G(1-z)}{G(1+z)}=\int_0^z\pi t\cot(\pi t)\,dt-z\log2\pi.</math>
+הסבר קצר: גוזרים את <math>\log G(1+z)-\log G(1-z)</math> ומשתמשים ב-<math>\Gamma(1+z)\Gamma(1-z)=\tfrac{\pi z}{\sin\pi z}</math>; מתקבל <math>\log2\pi-\pi z\cot\pi z</math>, ואינטגרציה נותנת את הנוסחה. בדקנו אותה בחישוב נומרי.
+
+== ערכים מיוחדים ואסימפטוטיקה ==
+* <math>G\left(\tfrac12\right)=2^{1/24}\,e^{\frac32\zeta'(-1)}\,\pi^{-1/4}=A^{-3/2}\pi^{-1/4}e^{1/8}2^{1/24}\approx0.603244</math>, כאשר <math>A</math> הוא קבוע גלייזר–קינקלין.
+* לפונקציה יש פיתוח אסימפטוטי בסגנון [[נוסחת סטירלינג]]:
+::<math>\log G(z+1)=\frac{z^2}2\log z-\frac34z^2+\frac z2\log2\pi-\frac1{12}\log z+\zeta'(-1)+O\!\left(\frac1{z^2}\right).</math>
+:בחישוב, השגיאה עבור <math>z=10,50,200</math> היא בערך <math>-1/(240z^2)</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+
+mp.mp.dps = 30
+G = mp.barnesg
+print("G(1..9):", [int(mp.nint(G(n))) for n in range(1, 10)])
+z = mp.mpf("0.37") + 0.21j
+print("G(z+1) - Gamma(z) G(z) =", mp.nstr(G(z + 1) - mp.gamma(z) * G(z), 3))
+
+def weierstrass(z, K):
+    head = (2 * mp.pi) ** (z / 2) * mp.e ** (-(z + z ** 2 * (1 + mp.euler)) / 2)
+    tail = mp.fsum(k * mp.log(1 + z / k) + z ** 2 / (2 * k) - z for k in range(1, K + 1))
+    return head * mp.e ** tail
+for K in (10 ** 3, 10 ** 4, 10 ** 5):
+    print("product with %6d factors, error at z = 0.7: %s" % (K, mp.nstr(weierstrass(mp.mpf("0.7"), K) - G(1.7), 4)))
+
+print("G(1/2) =", mp.nstr(G(0.5), 20), " formula:",
+      mp.nstr(2 ** (mp.mpf(1) / 24) * mp.e ** (1.5 * mp.zeta(-1, derivative=1)) * mp.pi ** -0.25, 20))
+for w in (mp.mpf("0.3"), mp.mpf("0.45")):
+    lhs = mp.log(G(1 - w) / G(1 + w))
+    rhs = mp.quad(lambda t: mp.pi * t * mp.cot(mp.pi * t), [0, w]) - w * mp.log(2 * mp.pi)
+    print("reflection formula at z = %s: difference %s" % (w, mp.nstr(lhs - rhs, 3)))
+for x in (10, 50, 200):
+    x = mp.mpf(x)
+    asym = x ** 2 / 2 * mp.log(x) - 0.75 * x ** 2 + x / 2 * mp.log(2 * mp.pi) - mp.log(x) / 12 + mp.zeta(-1, derivative=1)
+    print("z = %3d: error %s, -1/(240 z^2) = %s" % (x, mp.nstr(mp.log(G(x + 1)) - asym, 4), mp.nstr(-1 / (240 * x ** 2), 4)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+G(1..9): [1, 1, 1, 2, 12, 288, 34560, 24883200, 125411328000]
+G(z+1) - Gamma(z) G(z) = (-1.97e-31 + 3.01e-32j)
+product with   1000 factors, error at z = 0.7: -0.0001197
+product with  10000 factors, error at z = 0.7: -1.197e-5
+product with 100000 factors, error at z = 0.7: -1.197e-6
+G(1/2) = 0.60324428120944620619  formula: 0.60324428120944620619
+reflection formula at z = 0.3: difference -4.93e-32
+reflection formula at z = 0.45: difference 4.93e-32
+z =  10: error -4.157e-5, -1/(240 z^2) = -4.167e-5
+z =  50: error -1.667e-6, -1/(240 z^2) = -1.667e-6
+z = 200: error -1.042e-7, -1/(240 z^2) = -1.042e-7
+</pre></div>
+
+== ראו גם ==
+* [[סופר-עצרת]]
+* [[היפר-עצרת]]
+* [[קבוע גלייזר–קינקלין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות זטא]]

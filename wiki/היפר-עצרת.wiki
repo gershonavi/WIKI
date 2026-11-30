@@ -14,7 +14,7 @@
 == אינטרפולציה וקירוב ==
 את ההיפר-עצרות חקרו במאה ה-19 הרמן קינקלין וג'יימס ויטבראד לי גלייזר.{{הערה|name=k|1=<span dir="ltr">H. Kinkelin, Ueber eine mit der Gammafunction verwandte Transcendente und deren Anwendung auf die Integralrechung, Journal für die reine und angewandte Mathematik 57 (1860), 122–138.</span>|כיווון=שמאל}}{{הערה|name=w|1=<span dir="ltr">C. Aebi, G. Cairns, Generalizations of Wilson's theorem for double-, hyper-, sub- and superfactorials, American Mathematical Monthly 122 (2015), 433–443.</span>|כיווון=שמאל}} קינקלין הראה שכמו שאפשר לבצע [[אינטרפולציה]] רציפה של העצרת על ידי [[פונקציית גמא]], אפשר לבצע אינטרפולציה רציפה של ההיפר-עצרת על ידי '''פונקציית K''':
 :<math>K(n+1)=H(n),\qquad K(z)=\frac{\Gamma(z)^{z-1}}{G(z)},</math>
-כאשר <math>G</math> היא פונקציית G של בארנס.{{הערה|name=k}}
+כאשר <math>G</math> היא [[פונקציית G של בארנס]].{{הערה|name=k}}
 
 גלייזר נתן נוסחה אסימפטוטית להיפר-עצרת, בדומה ל[[נוסחת סטירלינג]] לעצרת:{{הערה|name=sum}}{{הערה|1=<span dir="ltr">J. W. L. Glaisher, On the product 1<sup>1</sup>.2<sup>2</sup>.3<sup>3</sup>... n<sup>n</sup>, Messenger of Mathematics 7 (1877), 43–47.</span>|כיווון=שמאל}}
 :<math>H(n)=A\,n^{(6n^2+6n+1)/12}e^{-n^2/4}\left(1+\frac1{720n^2}-\frac{1433}{7257600n^4}+\cdots\right),</math>

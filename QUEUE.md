@@ -457,7 +457,7 @@ Additive number theory:
 - [ ] Arithmetic hyperbolic 3-manifold
 - [ ] Artin–Hasse exponential
 - [x] Aurifeuillean factorization
-- [ ] Barnes G-function
+- [x] Barnes G-function
 - [ ] Bernoulli polynomials
 - [ ] Bernoulli polynomials of the second kind
 - [x] Binomial number

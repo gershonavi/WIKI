@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (795)
+## ערכים (796)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -580,6 +580,7 @@
 * [נוסחת רימן-זיגל](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%A8%D7%99%D7%9E%D7%9F-%D7%96%D7%99%D7%92%D7%9C.md) – Riemann–Siegel formula
 * [ערכים מיוחדים של פונקציות L](pages/%D7%A2%D7%A8%D7%9B%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20L.md) – Special values of L-functions
 * [ערכים מיוחדים של פונקציית זטא של רימן](pages/%D7%A2%D7%A8%D7%9B%D7%99%D7%9D%20%D7%9E%D7%99%D7%95%D7%97%D7%93%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%96%D7%98%D7%90%20%D7%A9%D7%9C%20%D7%A8%D7%99%D7%9E%D7%9F.md) – Particular values of the Riemann zeta function
+* [פונקציית G של בארנס](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20G%20%D7%A9%D7%9C%20%D7%91%D7%90%D7%A8%D7%A0%D7%A1.md) – Barnes G-function
 * [פונקציית L p-אדית](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20L%20p-%D7%90%D7%93%D7%99%D7%AA.md) – P-adic L-function
 * [פונקציית L מוטיבית](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20L%20%D7%9E%D7%95%D7%98%D7%99%D7%91%D7%99%D7%AA.md) – Motivic L-function
 * [פונקציית L סטנדרטית](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20L%20%D7%A1%D7%98%D7%A0%D7%93%D7%A8%D7%98%D7%99%D7%AA.md) – Standard L-function
