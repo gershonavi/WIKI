@@ -1,0 +1,139 @@
+ב[[מתמטיקה]], '''תשתית''' (באנגלית: '''Infrastructure''') היא מבנה דמוי-חבורה המופיע ב[[שדה גלובלי|שדות גלובליים]].
+
+== התפתחות היסטורית ==
+ב-1972 גילה דניאל שנקס לראשונה את התשתית של [[שדה ריבועי]] ממשי, והשתמש ב[[אלגוריתם צעד תינוק–צעד ענק|אלגוריתם צעד התינוק–צעד הענק]] שלו כדי לחשב את הרגולטור של שדה כזה ב-<math>O(D^{1/4+\varepsilon})</math> פעולות בינאריות (לכל <math>\varepsilon\gt0</math>), כאשר <math>D</math> הדיסקרימיננטה של השדה הריבועי; שיטות קודמות דרשו <math>O(D^{1/2+\varepsilon})</math> פעולות.{{הערה|name=shanks|1=<span dir="ltr">D. Shanks, The infrastructure of a real quadratic field and its applications, Proceedings of the Number Theory Conference (Boulder, 1972), 217–224.</span>|כיווון=שמאל}} עשר שנים מאוחר יותר פרסם הנדריק לנסטרה מסגרת מתמטית המתארת את התשתית של שדה ריבועי ממשי במונחי "חבורות מעגליות".{{הערה|name=len|1=<span dir="ltr">H. W. Lenstra Jr., On the calculation of regulators and class numbers of quadratic fields, in: Number theory days 1980, LMS Lecture Note Ser. 56, Cambridge University Press (1982), 123–150.</span>|כיווון=שמאל}} היא תוארה גם על ידי רנה סחוף{{הערה|name=sch82|1=<span dir="ltr">R. J. Schoof, Quadratic fields and factorization, in: Computational methods in number theory, Part II, Math. Centre Tracts 155, Amsterdam (1982), 235–286.</span>|כיווון=שמאל}} ועל ידי יו. ק. ויליאמס,{{הערה|name=wil|1=<span dir="ltr">H. C. Williams, Continued fractions and number-theoretic computations, Rocky Mountain J. Math. 15 (1985), 621–655.</span>|כיווון=שמאל}} והורחבה מאוחר יותר על ידי ויליאמס, דואק ושמיד לשדות מעוקבים מסוימים בעלי דרגת יחידות אחת,{{הערה|name=wds|1=<span dir="ltr">H. C. Williams, G. W. Dueck, B. K. Schmid, A rapid method of evaluating the regulator and class number of a pure cubic field, Math. Comp. 41 (1983); G. W. Dueck, H. C. Williams, Computation of the class number and class group of a complex cubic field, Math. Comp. 45 (1985), 223–231.</span>|כיווון=שמאל}} ועל ידי בוכמן וויליאמס לכל שדות המספרים בעלי דרגת יחידות אחת.{{הערה|name=bw|1=<span dir="ltr">J. Buchmann, H. C. Williams, On the infrastructure of the principal ideal class of an algebraic number field of unit rank one, Math. Comp. 50 (1988), 569–579.</span>|כיווון=שמאל}} בעבודת ההביליטציה שלו הציג יוהנס בוכמן אלגוריתם צעד תינוק–צעד ענק לחישוב הרגולטור של שדה מספרים בעל דרגת יחידות כלשהי. התיאור הראשון של תשתיות בשדות מספרים בעלי דרגת יחידות כלשהי ניתן על ידי סחוף, בעזרת מחלקים של ארקלוב, ב-2008.{{הערה|name=sch08|1=<span dir="ltr">R. Schoof, Computing Arakelov class groups, in: Algorithmic number theory, MSRI Publ. 44, Cambridge University Press (2008), 447–495.</span>|כיווון=שמאל}}
+
+התשתית תוארה גם עבור שדות גלובליים אחרים, כלומר עבור [[שדה פונקציות|שדות פונקציות]] אלגבריים מעל שדות סופיים. הדבר נעשה לראשונה על ידי אנדראס שטיין וה. ג. צימר במקרה של שדות פונקציות היפראליפטיים ממשיים, והורחב לשדות פונקציות מעוקבים מסוימים בעלי דרגת יחידות אחת על ידי רנטה שיידלר ושטיין. ב-1999 קשרו פאולוס ורוק את התשתית של שדה פונקציות ריבועי ממשי לחבורת מחלקות המחלקים. אפשר להכליל קשר זה לשדות פונקציות כלשהם, ובשילוב עם תוצאות סחוף – לכל השדות הגלובליים.{{הערה|name=font|1=<span dir="ltr">F. Fontein, The Infrastructure of a Global Field of Arbitrary Unit Rank, Math. Comp. 80 (2011), 2325–2357, arXiv:0809.1685.</span>|כיווון=שמאל}}
+
+== המקרה החד-ממדי ==
+=== הגדרה מופשטת ===
+'''תשתית חד-ממדית''' (מופשטת) <math>(X,d)</math> מורכבת ממספר ממשי <math>R\gt0</math>, מקבוצה סופית לא ריקה <math>X</math>, ומהעתקה חד-חד-ערכית <math>d:X\to\mathbb R/R\mathbb Z</math>, הנקראת לעיתים קרובות '''העתקת המרחק'''.{{הערה|name=font08|1=<span dir="ltr">F. Fontein, Groups from cyclic infrastructures and Pohlig–Hellman in certain infrastructures, Adv. Math. Commun. 2 (2008), 293–307.</span>|כיווון=שמאל}} אם מפרשים את <math>\mathbb R/R\mathbb Z</math> כמעגל שהיקפו <math>R</math> ומזהים את <math>X</math> עם <math>d(X)</math>, אפשר לראות תשתית חד-ממדית כמעגל שעליו קבוצה סופית של נקודות.
+
+=== צעדי תינוק ===
+'''צעד תינוק''' הוא פעולה אונרית <math>bs:X\to X</math> על תשתית חד-ממדית <math>(X,d)</math>. כשמדמיינים את התשתית כמעגל, צעד תינוק מתאים לכל נקודה של <math>d(X)</math> את הנקודה הבאה. באופן פורמלי, מתאימים ל-<math>x\in X</math> את המספר הממשי <math>f_x:=\inf\{f'\gt0\mid d(x)+f'\in d(X)\}</math>, ומגדירים <math>bs(x):=d^{-1}(d(x)+f_x)</math>.
+
+=== צעדי ענק והעתקות צמצום ===
+כיוון ש-<math>\mathbb R/R\mathbb Z</math> היא באופן טבעי חבורה אבלית, אפשר להתבונן בסכום <math>d(x)+d(y)\in\mathbb R/R\mathbb Z</math> עבור <math>x,y\in X</math>. באופן כללי זהו אינו איבר של <math>d(X)</math>, אך אפשר לקחת במקומו איבר של <math>d(X)</math> הקרוב אליו. כדי לנסח זאת, מניחים שיש העתקה <math>red:\mathbb R/R\mathbb Z\to X</math>, ומגדירים <math>gs(x,y):=red(d(x)+d(y))</math>; כך מתקבלת פעולה בינארית <math>gs:X\times X\to X</math>, הנקראת '''צעד ענק'''. פעולה זו אינה אסוציאטיבית באופן כללי.
+
+הקושי העיקרי הוא בבחירת ההעתקה <math>red</math>. בהנחה שרוצים את התנאי <math>red\circ d=\mathrm{id}_X</math>, נותרות אפשרויות רבות. בחירה אפשרית אחת היא זו: עבור <math>v\in\mathbb R/R\mathbb Z</math> מגדירים <math>f_v:=\inf\{f\ge0\mid v-f\in d(X)\}</math> ו-<math>red(v):=d^{-1}(v-f_v)</math>, כלומר הנקודה של <math>d(X)</math> שנמצאת ב-<math>v</math> או ממש לפניו. בחירה זו, שנראית שרירותית במידה מסוימת, מופיעה באופן טבעי כשמנסים לקבל תשתיות משדות גלובליים. אפשריות גם בחירות אחרות, למשל בחירת <math>x\in d(X)</math> כך ש-<math>|d(x)-v|</math> מינימלי (כאשר <math>|d(x)-v|</math> פירושו <math>\inf\{|f-v|\mid f\in d(x)\}</math>, כיוון ש-<math>d(x)</math> מהצורה <math>v+R\mathbb Z</math>); בנייה אפשרית אחת במקרה של שדות פונקציות היפראליפטיים ריבועיים ממשיים ניתנה על ידי גלבריית', הריסון ומירלס מוראלס.{{הערה|name=ghm|1=<span dir="ltr">S. D. Galbraith, M. Harrison, D. J. Mireles Morales, Efficient hyperelliptic arithmetic using balanced representation for divisors, Algorithmic number theory, LNCS 5011, Springer (2008), 342–356.</span>|כיווון=שמאל}}
+
+=== הקשר לשדות ריבועיים ממשיים ===
+שנקס הבחין בתשתית בשדות ריבועיים ממשיים כשהתבונן במחזורים של [[תבנית ריבועית בינארית|תבניות ריבועיות בינאריות]] מצומצמות. יש קשר הדוק בין צמצום תבניות ריבועיות בינאריות לבין פיתוח ל[[שבר משולב]]: צעד אחד בפיתוח לשבר משולב של אי-רציונל ריבועי מסוים נותן פעולה אונרית על קבוצת התבניות המצומצמות, העוברת במחזור על כל התבניות המצומצמות במחלקת שקילות אחת. שנקס סידר את כל התבניות המצומצמות האלה במעגל, והבחין שאפשר לקפוץ מהר לתבניות מצומצמות רחוקות מתחילת המעגל על ידי הרכבת שתי תבניות כאלה וצמצום התוצאה. הוא קרא לפעולה בינארית זו על קבוצת התבניות המצומצמות '''צעד ענק''', ולפעולת המעבר לתבנית המצומצמת הבאה במחזור '''צעד תינוק'''.
+
+במחלקה הראשית של <math>\mathbb Z[\sqrt D]</math>, הצעדים הם המנות השלמות <math>x_i=(P_i+\sqrt D)/Q_i</math> של השבר המשולב של <math>\sqrt D</math>, המרחק של צעד תינוק הוא <math>\log x_i</math>, וסכום המרחקים על פני מחזור שלם הוא היקף המעגל <math>R=\log\varepsilon</math>, כאשר <math>\varepsilon</math> היחידה היסודית של <math>\mathbb Z[\sqrt D]</math> (ראו [[יחידה יסודית (תורת המספרים)|יחידה יסודית]]). למשל, עבור <math>D=94</math> יש במחזור 16 אידיאלים ראשיים מצומצמים, ו-<math>R=\log(2143295+221064\sqrt{94})\approx15.2710</math> (בדקנו בחישוב).
+
+=== הקשר ל-<math>\mathbb R/R\mathbb Z</math> ===
+לקבוצה <math>\mathbb R/R\mathbb Z</math> יש פעולת חבורה טבעית, ופעולת צעד הענק מוגדרת בעזרתה, ולכן מתבקש להשוות את החשבון בתשתית לחשבון ב-<math>\mathbb R/R\mathbb Z</math>. מתברר שאפשר לתאר את פעולת החבורה של <math>\mathbb R/R\mathbb Z</math> בעזרת צעדי ענק וצעדי תינוק, על ידי ייצוג איברי <math>\mathbb R/R\mathbb Z</math> כאיברי <math>X</math> יחד עם מספר ממשי קטן יחסית. הדבר תואר לראשונה על ידי היונליין ופאולוס{{הערה|name=hp|1=<span dir="ltr">D. Hühnlein, S. Paulus, On the implementation of cryptosystems based on real quadratic number fields, Selected areas in cryptography 2000, LNCS 2012, Springer (2001), 288–302.</span>|כיווון=שמאל}} ועל ידי ג'ייקובסון, שיידלר וויליאמס{{הערה|name=jsw|1=<span dir="ltr">M. J. Jacobson Jr., R. Scheidler, H. C. Williams, The efficiency and security of a real quadratic field based key exchange protocol, in: Public-key cryptography and computational number theory, de Gruyter (2001), 89–112.</span>|כיווון=שמאל}} במקרה של תשתיות של שדות ריבועיים ממשיים; הם השתמשו במספרי נקודה צפה לייצוג המספרים הממשיים, וקראו לייצוגים אלה "ייצוגי CRIAD" ו"ייצוגי <math>(f,p)</math>" בהתאמה. באופן כללי יותר, אפשר להגדיר מושג דומה לכל תשתית חד-ממדית; אלה נקראים לעיתים '''ייצוגי <math>f</math>'''.
+
+קבוצה של ייצוגי <math>f</math> היא תת-קבוצה <math>fRep</math> של <math>X\times\mathbb R/R\mathbb Z</math> כך שההעתקה <math>\Psi_{fRep}:fRep\to\mathbb R/R\mathbb Z</math>, <math>(x,f)\mapsto d(x)+f</math>, היא חד-חד-ערכית ועל, ו-<math>(x,0)\in fRep</math> לכל <math>x\in X</math>. אם <math>red</math> העתקת צמצום, אז <math>fRep_{red}:=\{(x,f)\mid red(d(x)+f)=x\}</math> היא קבוצה של ייצוגי <math>f</math>; ולהפך, מקבוצה של ייצוגי <math>f</math> מתקבלת העתקת צמצום <math>red(f)=\pi_1(\Psi_{fRep}^{-1}(f))</math>, כאשר <math>\pi_1</math> ההטלה על <math>X</math>. לכן יש התאמה חד-חד-ערכית בין קבוצות של ייצוגי <math>f</math> לבין העתקות צמצום. בעזרת <math>\Psi_{fRep}</math> אפשר להעביר את פעולת החבורה של <math>\mathbb R/R\mathbb Z</math> ל-<math>fRep</math>, וכך <math>fRep</math> הופכת לחבורה אבלית. במקרים מסוימים אפשר לתאר פעולה זו במפורש, ללא שימוש ב-<math>\Psi_{fRep}</math> וב-<math>d</math>.
+
+כאשר משתמשים בהעתקת הצמצום <math>red(v)=d^{-1}(v-\inf\{f\ge0\mid v-f\in d(X)\})</math>, מתקבל <math>fRep_{red}=\{(x,f)\mid f\ge0,\ \forall f'\in[0,f):d(x)+f'\notin d(X)\}</math>. בהינתן <math>(x,f),(x',f')\in fRep_{red}</math>, מתבוננים ב-<math>(x'',f'')</math> עם <math>x''=gs(x,x')</math> ו-<math>f''=f+f'+(d(x)+d(x')-d(gs(x,x')))\ge0</math>. זהו באופן כללי אינו איבר של <math>fRep_{red}</math>, אך אפשר לצמצם אותו כך: מחשבים את <math>bs(x'')</math> ואת <math>f''-(d(bs(x''))-d(x''))</math>; אם הערך האחרון אינו שלילי, מחליפים את <math>(x'',f'')</math> ב-<math>(bs(x''),f''-(d(bs(x''))-d(x'')))</math> וממשיכים. אם הוא שלילי, אז <math>(x'',f'')\in fRep_{red}</math> ו-<math>(x,f)+(x',f')=(x'',f'')</math>.{{הערה|name=bsnote|1=בערך האנגלי מופיע כאן <math>bs^{-1}</math>; עם העתקת הצמצום שבחרנו (הנקודה שלפני <math>v</math>) הצעד הנכון הוא קדימה, <math>bs</math>, כפי שגם הקוד שלהלן מאמת.}}
+
+== קוד ==
+הקוד מחשב את מחזור האידיאלים הראשיים המצומצמים של <math>\mathbb Z[\sqrt D]</math> ובודק שסכום מרחקי צעדי התינוק הוא הלוגריתם של היחידה היסודית. אחר כך הוא בונה מהמחזור של <math>D=94</math> תשתית מופשטת, ומוודא שחיבור ייצוגי <math>f</math> בעזרת צעד ענק ואחריו צעדי תינוק מתאים בדיוק לחיבור ב-<math>\mathbb R/R\mathbb Z</math>, ושצעד הענק עצמו אינו אסוציאטיבי:
+<div dir="ltr"><pre>
+import mpmath as mp
+from math import isqrt
+import bisect
+mp.mp.dps = 50
+
+def sqrt_cycle(D):
+    """complete quotients x_i = (P_i + sqrt D)/Q_i of the continued fraction of sqrt(D) over one period"""
+    a0 = isqrt(D)
+    P, Q, out = 0, 1, []
+    while True:
+        a = (P + a0) // Q
+        P = a * Q - P
+        Q = (D - P * P) // Q
+        out.append((P, Q))
+        if Q == 1:
+            return out
+
+def fundamental_unit(D):
+    """smallest x + y sqrt(D) > 1 with x^2 - D y^2 = +-1, from the convergents of sqrt(D)"""
+    a0 = isqrt(D)
+    P, Q, a = 0, 1, a0
+    h0, h1, k0, k1 = 1, a0, 0, 1
+    while h1 * h1 - D * k1 * k1 not in (1, -1):
+        P = a * Q - P
+        Q = (D - P * P) // Q
+        a = (a0 + P) // Q
+        h0, h1 = h1, a * h1 + h0
+        k0, k1 = k1, a * k1 + k0
+    return h1, k1
+
+for D in [7, 13, 46, 94, 109, 151]:
+    cyc = sqrt_cycle(D)
+    dist, d = [], mp.mpf(0)
+    for P, Q in cyc:
+        d += mp.log((P + mp.sqrt(D)) / Q)
+        dist.append(d)
+    x, y = fundamental_unit(D)
+    R = mp.log(x + y * mp.sqrt(D))
+    per = len(cyc)
+    print("D=%3d: period %2d, sum of baby-step distances %s, log of fundamental unit %d + %d sqrt(%d): %s"
+          % (D, per, mp.nstr(dist[-1], 15), x, y, D, mp.nstr(R, 15)))
+
+# an abstract one-dimensional infrastructure built from the principal cycle of D = 94
+D = 94
+cyc = sqrt_cycle(D)
+pts, d = [], mp.mpf(0)
+for P, Q in cyc:
+    d += mp.log((P + mp.sqrt(D)) / Q)
+    pts.append(d)
+R = pts[-1]
+pts = sorted([mp.mpf(0)] + pts[:-1])             # d(X) on the circle R/RZ, 0 = the ring of integers
+n = len(pts)
+
+def red(v):                                       # the point of d(X) at or just before v
+    v = v % R
+    i = bisect.bisect_right(pts, v) - 1
+    return i
+
+def bs(i): return (i + 1) % n
+def gs(i, j): return red(pts[i] + pts[j])
+
+def frep_add(a, b):
+    (x, f), (x2, f2) = a, b
+    x3 = gs(x, x2)
+    f3 = f + f2 + ((pts[x] + pts[x2] - pts[x3]) % R)
+    while True:
+        nxt = bs(x3)
+        step = (pts[nxt] - pts[x3]) % R
+        if f3 - step >= 0 and step > 0:
+            x3, f3 = nxt, f3 - step
+        else:
+            return (x3, f3)
+
+def psi(a): return (pts[a[0]] + a[1]) % R
+def to_frep(v): i = red(v); return (i, (v - pts[i]) % R)
+
+import random
+random.seed(5)
+ok = True
+for _ in range(500):
+    u, v = mp.mpf(random.random()) * R, mp.mpf(random.random()) * R
+    s = frep_add(to_frep(u), to_frep(v))
+    ok &= abs(((psi(s) - (u + v)) % R + R / 2) % R - R / 2) < mp.mpf(10) ** -30
+print("D = 94: %d reduced principal ideals on a circle of circumference R = %s" % (n, mp.nstr(R, 12)))
+print("f-representation addition agrees with addition in R/RZ (500 random pairs):", ok)
+assoc_fail = sum(gs(gs(a, b), c) != gs(a, gs(b, c)) for a in range(n) for b in range(n) for c in range(n))
+print("giant step is not associative in general: failures", assoc_fail, "of", n ** 3)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+D=  7: period  4, sum of baby-step distances 2.76865938331357, log of fundamental unit 8 + 3 sqrt(7): 2.76865938331357
+D= 13: period  5, sum of baby-step distances 3.58428965186133, log of fundamental unit 18 + 5 sqrt(13): 3.58428965186133
+D= 46: period 12, sum of baby-step distances 10.7928181024053, log of fundamental unit 24335 + 3588 sqrt(46): 10.7928181024053
+D= 94: period 16, sum of baby-step distances 15.2710021030312, log of fundamental unit 2143295 + 221064 sqrt(94): 15.2710021030312
+D=109: period 15, sum of baby-step distances 16.6936052602814, log of fundamental unit 8890182 + 851525 sqrt(109): 16.6936052602814
+D=151: period 20, sum of baby-step distances 21.9634633555149, log of fundamental unit 1728148040 + 140634693 sqrt(151): 21.9634633555149
+D = 94: 16 reduced principal ideals on a circle of circumference R = 15.271002103
+f-representation addition agrees with addition in R/RZ (500 random pairs): True
+giant step is not associative in general: failures 1148 of 4096
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
