@@ -888,7 +888,7 @@ Additive number theory:
 - [ ] Tensor product of quadratic forms
 - [ ] U-invariant
 - [x] Brahmagupta–Fibonacci identity
-- [ ] Integer triangle
+- [x] Integer triangle
 - [x] Pythagorean prime
 - [x] Square (algebra)
 - [x] Zolotarev's lemma

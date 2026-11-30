@@ -1,0 +1,490 @@
+'''משולש שלם''' (באנגלית: '''integer triangle''' או '''integral triangle''') הוא [[משולש]] שאורכי כל צלעותיו שלמים. '''משולש רציונלי''' הוא משולש שאורכי צלעותיו רציונליים; כל משולש רציונלי אפשר להכפיל במכנה המשותף הקטן ביותר של הצלעות ולקבל משולש שלם דומה, ולכן יש קשר הדוק בין משולשים שלמים לרציונליים. לפעמים המונח "משולש רציונלי" משמש במובנים אחרים: קרמייקל (1914) ודיקסון (1920) מתכוונים בו ל[[משולש הרוני]] (צלעות ושטח שלמים או רציונליים); קונוויי וגאי (1996) מגדירים משולש רציונלי כמשולש בעל צלעות רציונליות וזוויות רציונליות במעלות, ואלה רק המשולשים שווי-הצלעות.{{הערה|<span dir="ltr">R. D. Carmichael, Diophantine Analysis (1915); L. E. Dickson, History of the Theory of Numbers, vol. II (1920); J. H. Conway, R. K. Guy, The Book of Numbers, Springer (1996), 192–194.</span>|כיווון=שמאל}}
+
+== תכונות כלליות ==
+=== מספר המשולשים בהיקף נתון ===
+כל שלשה של שלמים חיוביים המקיימת את [[אי-שוויון המשולש]] (הצלע הארוכה קצרה מסכום שתי האחרות) היא שלשת צלעות של משולש שלם, יחיד עד כדי חפיפה. לכן מספר המשולשים השלמים (עד כדי חפיפה) בהיקף <math>p</math> הוא מספר החלוקות של <math>p</math> לשלושה מחוברים חיוביים המקיימים את אי-שוויון המשולש. זהו השלם הקרוב ביותר ל-<math>p^2/48</math> כש-<math>p</math> זוגי ול-<math>(p+3)^2/48</math> כש-<math>p</math> אי-זוגי. מכאן שמספר המשולשים בהיקף <math>2n</math> שווה למספר המשולשים בהיקף <math>2n-3</math>. אין משולש שלם בהיקף 1, 2 או 4, יש אחד בהיקף 3, 5, 6 או 8, ושניים בהיקף 7 או 10. הסדרה, החל מ-<math>p=1</math>, היא <math>0,0,1,0,1,1,2,1,3,2,4,3,5,4,7,5,8,7,10,8,\ldots</math> (OEIS A005044), וקרויה '''הסדרה של [[אלקווין]]'''.
+
+=== מספר המשולשים בצלע ארוכה נתונה ===
+מספר המשולשים השלמים שהצלע הארוכה שלהם <math>c</math> הוא מספר השלשות עם <math>a+b>c</math> ו-<math>a\le b\le c</math>, כלומר <math>\lceil\tfrac12(c+1)\rceil\cdot\lfloor\tfrac12(c+1)\rfloor</math>: עבור <math>c</math> זוגי זהו פעמיים [[מספר משולשי]], <math>\tfrac12c\bigl(\tfrac12c+1\bigr)</math>, ועבור <math>c</math> אי-זוגי זהו הריבוע <math>\tfrac14(c+1)^2</math>. לכן מספר המשולשים בצלע ארוכה <math>c</math> גדול ב-<math>c</math> ממספרם בצלע ארוכה <math>c-2</math>. הסדרה היא <math>1,2,4,6,9,12,16,20,25,30,\ldots</math> (OEIS A002620). מספר המשולשים הקהים או ישרי-הזווית (<math>a^2+b^2\le c^2</math>) בצלע ארוכה <math>c</math> הוא <math>0,0,1,1,3,4,5,7,10,13,15,17,22,\ldots</math> (OEIS A236384), ולכן מספר המשולשים החדים הוא ההפרש, <math>1,2,3,5,6,8,11,13,15,17,21,25,\ldots</math> (OEIS A247588).
+
+=== שטח ===
+לפי [[נוסחת הרון]], <math>4T=\sqrt{(a+b+c)(a+b-c)(a-b+c)(-a+b+c)}</math>; לכן <math>16T^2</math> שלם לכל משולש שלם, ו-<math>T^2</math> רציונלי.
+
+=== זוויות ===
+לפי [[משפט הקוסינוסים]], לכל זווית של משולש שלם קוסינוס רציונלי; במשולש ישר-זווית שלם גם הסינוסים רציונליים. אם זוויות משולש יוצרות [[סדרה חשבונית]], אחת מהן היא <math>60^\circ</math>; במשולש שלם לשתי האחרות קוסינוס רציונלי, ולהלן שיטה ליצירת משולשים כאלה. לעומת זאת, פרט למשולש שווה-הצלעות אין משולשים שלמים שזוויותיהם יוצרות [[סדרה הנדסית]] או הרמונית. (הקוד לא מוצא כאלה בין המשולשים שצלעותיהם עד 300.)
+
+ריבוע כל [[חוצה זווית]] פנימי של משולש שלם רציונלי, כי חוצה הזווית <math>A</math> הוא <math>2\sqrt{bcs(s-a)}/(b+c)</math>, כאשר <math>s</math> חצי ההיקף. כל גובה מחלק את הצלע שמולו (או את המשכה) לקטעים באורך רציונלי. ריבוע כפליים של כל [[תיכון (גאומטריה)|תיכון]] שלם: <math>(2m_a)^2=2b^2+2c^2-a^2</math>.
+
+=== רדיוסים ===
+מכיוון שריבוע השטח רציונלי, גם ריבועי הרדיוסים של המעגל החוסם והמעגל החסום רציונליים. היחס ביניהם רציונלי, <math>r/R=4T^2/(sabc)</math>, וכך גם המכפלה <math>rR=abc/\bigl(2(a+b+c)\bigr)</math>. לכן גם ריבוע המרחק בין מרכזי המעגלים, <math>R^2-2Rr</math> לפי [[משפט אוילר (גאומטריה)|משפט אוילר]], רציונלי.
+
+== משולשים הרוניים ==
+[[משולש הרוני]] הוא משולש בעל צלעות שלמות ושטח שלם. כל משולש הרוני אפשר להציב בסריג כך שקודקודיו בנקודות סריג; ולהפך, משולש שלם שאפשר להציב כך הוא הרוני ([[משפט פיק]] נותן שטח שלם או חצי-שלם, ונוסחת הרון שוללת חצי-שלם).
+
+=== נוסחה כללית ===
+לכל משולש הרוני צלעות פרופורציונליות ל-
+: <math>a=n(m^2+k^2),\quad b=m(n^2+k^2),\quad c=(m+n)(mn-k^2),\quad s=mn(m+n),\quad T=mnk(m+n)(mn-k^2)</math>
+עבור שלמים <math>m,n,k</math> עם <math>\gcd(m,n,k)=1</math>, <math>mn>k^2\ge m^2n/(2m+n)</math> ו-<math>m\ge n\ge1</math>. גורם הפרופורציה הוא בדרך כלל רציונלי <math>p/q</math>, כאשר <math>q=\gcd(a,b,c)</math>. הקוד מוצא שעם האילוצים האלה כל אחד מ-74 המשולשים ההרוניים הפרימיטיביים שצלעותיהם עד 60 מתקבל פעם אחת בדיוק.
+
+=== משולשים פיתגוריים ===
+משולש פיתגורי (ראו [[שלשה פיתגורית]]) הוא ישר-זווית והרוני. כל השלשות הפרימיטיביות <math>(a,b,c)</math> עם יתר <math>c</math> נתונות על ידי <math>a=m^2-n^2,\ b=2mn,\ c=m^2+n^2</math>, עם חצי היקף <math>m(m+n)</math> ושטח <math>mn(m^2-n^2)</math>, כאשר <math>m>n</math> זרים ואחד מהם זוגי. כל זוגי גדול מ-2 הוא ניצב של משולש פיתגורי: אם <math>a=2m</math>, אז <math>b=m^2-1</math> ו-<math>c=m^2+1</math>.
+
+==== גובה שלם ליתר ====
+אין משולש פיתגורי פרימיטיבי שהגובה ליתר שלו שלם: <math>ab=cd</math>, הצלעות זרות, ולכן <math>d=ab/c</math> מצומצם, ו-<math>c\ne1</math>. אבל הכפלת משולש פיתגורי <math>(x,y,z)</math> ב-<math>z</math> נותנת <math>(a,b,c,d)=(xz,yz,z^2,xy)</math>. כל המשולשים הפיתגוריים עם גובה שלם <math>d</math> ליתר ו-<math>\gcd(a,b,c,d)=1</math>, המקיימים גם <math>\tfrac1{a^2}+\tfrac1{b^2}=\tfrac1{d^2}</math>, נתונים על ידי
+: <math>a=(m^2-n^2)(m^2+n^2),\quad b=2mn(m^2+n^2),\quad c=(m^2+n^2)^2,\quad d=2mn(m^2-n^2)</math>
+עבור <math>m>n</math> זרים; למשל <math>(15,20,25,12)</math>.
+
+=== צלעות בסדרה חשבונית ===
+משולש הרוני שצלעותיו בסדרה חשבונית דומה למשולש <math>(b-d,b,b+d)</math>, כאשר <math>b=2(m^2+3n^2)/g</math>, <math>d=(m^2-3n^2)/g</math>, ו-<math>g</math> המחלק המשותף המקסימלי של <math>m^2-3n^2,\ 2mn,\ m^2+3n^2</math>; למשל <math>m=3,n=1</math> נותנים <math>(3,4,5)</math> ו-<math>m=2,n=1</math> נותנים <math>(13,14,15)</math>.{{הערה|name=ap|1=<span dir="ltr">The English article says that a Heronian triangle has sides in arithmetic progression "if and only if" the sides are (b − d, b, b + d) with these formulas. The formulas only produce primitive triangles: (6, 8, 10), for instance, is Heronian with sides in arithmetic progression but is not produced. The statement holds up to similarity (the code checks that every such triangle with middle side below 400 is a multiple of one produced by the formulas).</span>|כיווון=שמאל}}
+
+=== זווית אחת כפולה מאחרת ===
+כל המשולשים ההרוניים עם <math>B=2A</math> נתונים על ידי
+: <math>a=\tfrac14k^2(s^2+r^2)^2,\quad b=\tfrac12k^2(s^4-r^4),\quad c=\tfrac14k^2(3s^4-10s^2r^2+3r^4),\quad T=\tfrac12k^2csr(s^2-r^2)</math>
+עבור שלמים עם <math>s^2>3r^2</math>, או
+: <math>a=\tfrac14q^2(u^2+v^2)^2,\quad b=q^2uv(u^2+v^2),\quad c=\tfrac14q^2(14u^2v^2-u^4-v^4),\quad T=\tfrac12q^2cuv(v^2-u^2)</math>
+עבור שלמים עם <math>v>u</math> ו-<math>v^2<(7+4\sqrt3)u^2</math>. הקטנים ביותר הם <math>(11,25,30)</math> ו-<math>(25,39,40)</math>. אין משולשים כאלה שווי-שוקיים או ישרי-זווית, כי הזוויות המתקבלות (למשל <math>30^\circ,60^\circ,90^\circ</math> או <math>45^\circ,90^\circ,45^\circ</math>) הן בעלות סינוס אי-רציונלי.
+
+=== משולשים הרוניים שווי-שוקיים ===
+כל המשולשים ההרוניים ה[[משולש שווה-שוקיים|שווי-שוקיים]] פריקים: הם מתקבלים מחיבור שני משולשים פיתגוריים חופפים לאורך ניצב משותף. לכן כל משולש פיתגורי נותן שני משולשים הרוניים שווי-שוקיים, והזוגות נתונים (עד כדי כפל רציונלי) על ידי <math>(2(u^2-v^2),\ u^2+v^2,\ u^2+v^2)</math> ו-<math>(4uv,\ u^2+v^2,\ u^2+v^2)</math>, שניהם בשטח <math>2uv(u^2-v^2)</math>, עבור <math>u>v</math> זרים בעלי זוגיות שונה.
+
+=== היקף שהוא ארבע פעמים ראשוני ===
+משולש הרוני שהיקפו <math>4p</math>, <math>p</math> ראשוני, הוא יחיד ל-<math>p</math>, ו-<math>p\equiv1</math> או <math>3\pmod8</math>. ראשוני כזה מתפרק באופן יחיד כ-<math>p=m^2+2n^2</math> (ראו [[מספר אידוניאלי]]), והמשולש פרימיטיבי כי צלעו הקטנה היא <math>p</math> עצמו. לכן כל המשולשים האלה נתונים על ידי
+: <math>a=m^2+2n^2,\quad b=m^2+4n^2,\quad c=2(m^2+n^2),\quad s=2a,\quad T=2mn(m^2+2n^2).</math>
+מכיוון שהשטח מתחלק ב-6, פרט ל-<math>m=n=1</math> (<math>p=3</math>), <math>m</math> אי-זוגי ובדיוק אחד מ-<math>m,n</math> מתחלק ב-3. הקוד מוצא, לכל ראשוני קטן מ-200, משולש יחיד בדיוק כש-<math>p\equiv1,3\pmod8</math>.
+
+=== חוצי זוויות רציונליים ===
+אם בשלושת חוצי הזוויות <math>w_a,w_b,w_c</math> של משולש הרוני רציונליים, אז גם חצאי הזוויות הם "זוויות הרוניות" (בעלות סינוס וקוסינוס רציונליים). זה נראה גם מהמכפלה
+: <math>w_aw_bw_c=\frac{8sJ\,abc}{(a+b)(a+c)(b+c)},</math>
+כאשר <math>J</math> השטח. כל מחלקות הדמיון של משולשים כאלה מתקבלות מהפרמטריזציה של אוילר <math>a=mn(p^2+q^2),\ b=pq(m^2+n^2),\ c=(mq+np)(mp-nq)</math> עם <math>m=t^2-u^2,\ n=2tu,\ p=v^2-w^2,\ q=2vw</math>, כאשר <math>t,u</math> זרים ו-<math>v,w</math> זרים.
+
+=== רדיוס שלם למעגל החסום ולמעגלים החסומים מבחוץ ===
+יש אינסוף משולשים הרוניים פרימיטיביים (לא פיתגוריים), פריקים ובלתי פריקים, שבהם רדיוסי המעגל החסום וכל המעגלים החסומים מבחוץ שלמים. משפחה של פריקים:
+: <math>a=4n^2,\ b=(2n+1)(2n^2-2n+1),\ c=(2n-1)(2n^2+2n+1),\ r=2n-1,\ r_a=2n+1,\ r_b=2n^2,\ r_c=T=2n^2(2n-1)(2n+1);</math>
+ומשפחה של בלתי פריקים (עבור <math>n\ge2</math>; ראו [[משולש הרוני#תוצאות נוספות|משולש הרוני]]):
+: <math>a=5(5n^2+n-1),\ b=(5n+3)(5n^2-4n+1),\ c=(5n-2)(5n^2+6n+2),\ r=5n-2,\ r_a=5n+3,\ r_b=5n^2+n-1,\ r_c=T=(5n-2)(5n+3)(5n^2+n-1).</math>
+
+=== פאות של ארבעון ===
+יש [[ארבעון|ארבעונים]] בעלי נפח שלם שכל פאותיהם משולשים הרוניים. דוגמה: מקצוע באורך 896, המקצוע הנגדי באורך 990, וארבעת האחרים באורך 1073; לשתי פאות שטח 436,800 ולשתיים האחרות 471,240, והנפח 124,185,600.{{הערה|name=tet|1=<span dir="ltr">The English article gives the opposite edge as 190, the other two face areas as 47120 and the volume as 62092800. With edge 190 the faces (190, 1073, 1073) have area 380√71394, which is not even rational. With 990 the faces (990, 1073, 1073) have area 471240 (height 952), and the Cayley–Menger determinant, as well as explicit coordinates, give volume 124185600, twice the stated value.</span>|כיווון=שמאל}}
+
+== משולשים שלמים אוטו-תיכוניים ==
+משולש '''אוטו-תיכוני''' הוא משולש שתיכוניו פרופורציונליים לצלעותיו בסדר ההפוך. אם <math>x<y<z</math> צלעות משולש ישר-זווית ו-<math>2x<z</math>, אז <math>z,\ x+y,\ y-x</math> הן צלעות של משולש אוטו-תיכוני; מ-<math>(5,12,13)</math> מתקבל המשולש האוטו-תיכוני השלם הקטן ביותר שאינו שווה-צלעות, <math>(13,17,7)</math> (ריבועי התיכונים הם <math>\tfrac34</math> מריבועי הצלעות בסדר ההפוך). מנוסחת אוקלידס מתקבלים כל המשולשים האוטו-תיכוניים הפרימיטיביים:
+: <math>a=|m^2-2mn-n^2|,\quad b=m^2+2mn-n^2,\quad c=m^2+n^2,</math>
+עם <math>m,n</math> זרים, <math>m+n</math> אי-זוגי, ו-<math>n<m<n\sqrt3</math> (אם הביטוי בערך המוחלט שלילי) או <math>m>(2+\sqrt3)n</math> (אם הוא חיובי). ריבועי הצלעות של משולש אוטו-תיכוני יוצרים סדרה חשבונית: <math>2c^2=a^2+b^2</math>.
+
+== משולשים שלמים עם תכונות זווית ==
+=== חוצה זווית רציונלי ===
+משפחה של משולשים בעלי צלעות שלמות וחוצה זווית <math>A</math> רציונלי:
+: <math>a=2(k^2-m^2),\quad b=(k-m)^2,\quad c=(k+m)^2,\quad d=\frac{2km(k^2-m^2)}{k^2+m^2},</math>
+עבור שלמים עם <math>k>(1+\sqrt2)m>0</math>.{{הערה|name=bis|1=<span dir="ltr">The English article only requires k &gt; m &gt; 0. The triangle inequality a + b &gt; c is equivalent to k² − 2km − m² &gt; 0, i.e. k &gt; (1 + √2)m; for example k = 2, m = 1 gives (6, 1, 9), which is not a triangle. The code lists all such pairs with k &lt; 8.</span>|כיווון=שמאל}} המשולש השלם שאינו שווה-שוקיים בעל ההיקף הקטן ביותר עם חוצה זווית שלם אחד הוא <math>(6,7,8)</math>, עם <math>d_B=6</math>; עם שני חוצי זווית שלמים, <math>(112,196,231)</math> עם <math>d_B=132,\ d_C=98</math>; ועם שלושה, <math>(3111108,\ 3367000,\ 3892252)</math> עם <math>d_A=3270800,\ d_B=3051279,\ d_C=2587200</math>, ושלמות שלושת חוצי הזוויות גוררת שגם השטח (5,028,048,305,280) שלם. הקוד מוודא את שתי הראשונות בחיפוש ממצה ואת השלישית בחישוב.
+
+=== חוצים ומחלקים של זוויות ===
+יש אינסוף משולשים לא דומים שבהם הצלעות וחוצי שלוש הזוויות שלמים, ואינסוף משולשים שבהם הצלעות ושני מחלקי השליש של כל זווית שלמים. אבל עבור <math>n>3</math> אין משולשים שבהם הצלעות ו-<math>n-1</math> המחלקים לשווים של כל זווית שלמים.
+
+=== זווית עם קוסינוס רציונלי נתון ===
+משולשים שלמים שבהם לזווית <math>A</math> קוסינוס רציונלי נתון <math>h/k</math> (<math>h\ne0,\ k>0</math>) נתונים על ידי
+: <math>a=p^2-2pqh+q^2k^2,\quad b=p^2-q^2k^2,\quad c=2qk(p-qh),</math>
+כאשר <math>p,q</math> שלמים חיוביים זרים עם <math>p>qk</math>; הפתרונות הפרימיטיביים מתקבלים מחלוקה במחלק המשותף המקסימלי.
+
+==== זווית של 60° ====
+לכל משולש שלם עם זווית של <math>60^\circ</math> זוויות בסדרה חשבונית, וכולם פרופורציונליים ל-<math>a=4mn,\ b=3m^2+n^2,\ c=2mn+|3m^2-n^2|</math>, עם <math>m,n</math> זרים ו-<math>1\le n\le m</math> או <math>3m\le n</math>. אפשר ליצור אותם גם על ידי <math>a=m^2-mn+n^2,\ b=2mn-n^2,\ c=m^2-n^2</math> (הזווית של <math>60^\circ</math> מול <math>a</math>), עם <math>m,n</math> זרים ו-<math>0<n<m</math>. אם <math>m\equiv-n\pmod3</math> אז <math>\gcd(a,b,c)=3</math>, ואחרת הוא 1. הזוגות <math>(m,n)</math> ו-<math>(m,m-n)</math> נותנים אותה שלשה, ולכן אם מגבילים ל-<math>n\le m/2</math> (ומחלקים ב-3 כשצריך) כל שלשה מתקבלת פעם אחת. קבוצת שלמים שהם צלעות של משולש עם זווית של <math>60^\circ</math> נקראת [[שלשת אייזנשטיין]].
+
+==== זווית של 120° ====
+משולשים שלמים עם זווית של <math>120^\circ</math> (מול <math>a</math>) נתונים על ידי <math>a=m^2+mn+n^2,\ b=2mn+n^2,\ c=m^2-n^2</math>, עם <math>m,n</math> זרים ו-<math>0<n<m</math>; הקטן ביותר, מ-<math>m=2,n=1</math>, הוא <math>(3,5,7)</math>. אם <math>m\equiv n\pmod3</math> אז <math>\gcd(a,b,c)=3</math>, ואחרת 1. כל שלשה פרימיטיבית מתקבלת בדיוק פעמיים, פעם עם מחלק משותף 1 ופעם עם 3, ולכן התנאי הנוסף <math>m\not\equiv n\pmod3</math> נותן כל שלשה פעם אחת.
+
+=== זווית שהיא כפולה רציונלית של זווית אחרת ===
+עבור <math>h,k</math> חיוביים זרים, למשולש שצלעותיו
+: <math>a=q^k\sum_{0\le i\le\frac{h-1}2}(-1)^i\binom h{2i+1}p^{h-2i-1}(q^2-p^2)^i,\quad b=q^h\sum_{0\le i\le\frac{k-1}2}(-1)^i\binom k{2i+1}p^{k-2i-1}(q^2-p^2)^i,</math>
+: <math>c=\sum_{0\le i\le\frac{h+k-1}2}(-1)^i\binom{h+k}{2i+1}p^{h+k-2i-1}(q^2-p^2)^i</math>
+יש זוויות <math>h\alpha,\ k\alpha,\ \pi-(h+k)\alpha</math>, כאשר <math>\alpha=\arccos\tfrac pq</math> ו-<math>p,q</math> זרים עם <math>\cos\tfrac\pi{h+k}<\tfrac pq<1</math> (אלה <math>q^{h+k-1}</math> כפול <math>\sin h\alpha/\sin\alpha</math> וכו').
+* '''<math>B=2A</math>:''' חלק מהמשולשים נתונים על ידי <math>a=n^2,\ b=mn,\ c=m^2-n^2</math> עם <math>0<n<m<2n</math>. כל משולש עם <math>B=2A</math> מקיים <math>a(a+c)=b^2</math>.
+* '''<math>B=\tfrac32A</math>:''' מחלקת הדמיון נתונה על ידי <math>a=mn^3,\ b=n^2(m^2-n^2),\ c=(m^2-n^2)^2-m^2n^2</math> עם <math>\varphi n<m<2n</math>, כאשר <math>\varphi</math> [[יחס הזהב]]. כל משולש כזה מקיים <math>(b^2-a^2)(b^2-a^2+bc)=a^2c^2</math>.
+* '''<math>B=3A</math>:''' <math>a=n^3,\ b=n(m^2-n^2),\ c=m(m^2-2n^2)</math> עם <math>\sqrt2n<m<2n</math>. כל משולש כזה מקיים <math>ac^2=(b-a)^2(b+a)</math>.
+
+=== שלוש זוויות רציונליות ===
+המשולש השלם היחיד ששלוש זוויותיו רציונליות (מספר רציונלי של מעלות) הוא המשולש שווה-הצלעות: לפי [[משפט ניבן]], זווית רציונלית בעלת קוסינוס רציונלי היא בעלת קוסינוס <math>0,\pm\tfrac12,\pm1</math>; בין <math>0^\circ</math> ל-<math>180^\circ</math> אלה <math>60^\circ,90^\circ,120^\circ</math>, והצירוף היחיד של שלוש מהן שסכומו <math>180^\circ</math> הוא שלוש זוויות של <math>60^\circ</math>.
+
+== יחס שלם בין רדיוס המעגל החוסם לרדיוס המעגל החסום ==
+ידועים תנאים, בשפת עקומות אליפטיות, לכך שלמשולש שלם יש יחס שלם <math>N=R/r</math>. המקרה הקטן ביותר, המשולש שווה-הצלעות, נותן <math>N=2</math>. בכל המקרים הידועים <math>N\equiv2\pmod8</math>. בין המשולשים שצלעותיהם עד 300 הקוד מוצא רק את <math>N=2</math> ואת <math>N=26</math>, למשל <math>(11,39,49)</math>.
+
+== זוגות משולשים 5-Con ==
+זוג 5-Con הוא זוג משולשים דומים ולא חופפים שיש להם שלוש זוויות ושתי צלעות משותפות. הזוגות הפרימיטיביים השלמים הם <math>(x^3,x^2y,xy^2)</math> ו-<math>(x^2y,xy^2,y^3)</math> עבור <math>x,y</math> חיוביים זרים; הקטן ביותר, מ-<math>x=2,y=3</math>, הוא <math>(8,12,18),\ (12,18,27)</math>.
+
+== משולשים שלמים מיוחדים ==
+* המשולש היחיד שצלעותיו ושטחו מספרים עוקבים הוא <math>(3,4,5)</math> עם שטח 6.
+* המשולש היחיד שצלעותיו וגובה אחד שלו עוקבים הוא <math>(13,14,15)</math>, עם גובה 12 לצלע 14.
+* <math>(2,3,4)</math> וכפולותיו הם המשולשים היחידים בעלי צלעות שלמות בסדרה חשבונית ובעלי תכונת הזווית החיצונית המשלימה: אם <math>C</math> קהה והאנך מ-<math>B</math> פוגש את המשך <math>AC</math> ב-<math>P</math>, אז <math>\angle CAB=2\angle CBP</math>.
+* <math>(3,4,5)</math> וכפולותיו הם המשולשים ישרי-הזווית השלמים היחידים שצלעותיהם בסדרה חשבונית.
+* <math>(4,5,6)</math> וכפולותיו הם היחידים שבהם זווית אחת כפולה מאחרת והצלעות שלמות בסדרה חשבונית.
+* <math>(3,5,7)</math> וכפולותיו הם היחידים בעלי זווית של <math>120^\circ</math> וצלעות שלמות בסדרה חשבונית.
+* המשולש השלם היחיד ששטחו שווה לחצי היקפו הוא <math>(3,4,5)</math>.
+* המשולשים השלמים היחידים ששטחם שווה להיקפם הם <math>(5,12,13),\ (6,8,10),\ (6,25,29),\ (7,15,20),\ (9,10,17)</math>; שני הראשונים, ולא שלושת האחרים, ישרי-זווית.
+* יש משולשים שלמים ששלושת תיכוניהם רציונליים. הקטן ביותר הוא <math>(68,85,87)</math>, ואחרים הם <math>(127,131,158),\ (113,243,290),\ (145,207,328),\ (327,386,409)</math>; הקוד מוצא, בין הפרימיטיביים שצלעותיהם עד 420, גם את <math>(159,314,325)</math>.
+* אין משולש פיתגורי שווה-שוקיים.
+* המשולשים הפיתגוריים הפרימיטיביים היחידים שבהם ריבוע ההיקף הוא כפולה שלמה של השטח הם <math>(3,4,5)</math> (יחס 24), <math>(5,12,13)</math> (יחס 30) ו-<math>(9,40,41)</math> (יחס 45).
+* יש זוג יחיד (עד כדי דמיון) של משולש ישר-זווית רציונלי ומשולש שווה-שוקיים רציונלי בעלי אותו היקף ואותו שטח: <math>(377,135,352)</math> ו-<math>(366,366,132)</math>, שלשניהם היקף 864 ושטח 23,760. אין זוג כזה אם דורשים ששני המשולשים יהיו שלמים פרימיטיביים.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, isqrt, acos, pi, sqrt, comb, cos, sin
+from fractions import Fraction as Fr
+import sympy as sp
+
+def is_sq(n): return n >= 0 and isqrt(n) ** 2 == n
+def tris(maxside):
+    for c in range(1, maxside + 1):
+        for b in range(1, c + 1):
+            for a in range(max(1, c - b + 1), b + 1):
+                yield a, b, c                       # a <= b <= c, a + b > c
+def heron16(a, b, c): return (a + b + c) * (a + b - c) * (b + c - a) * (c + a - b)
+
+# counting
+N = 80
+by_p = [0] * (3 * N + 1); by_c = [0] * (N + 1); obt = [0] * (N + 1)
+for a, b, c in tris(N):
+    if a + b + c <= N: by_p[a + b + c] += 1
+    by_c[c] += 1; obt[c] += a * a + b * b <= c * c
+print("number with perimeter p = 1..20:", by_p[1:21])
+print("  nearest integer to p^2/48 (p even), (p+3)^2/48 (p odd):", all(by_p[p] == round(Fr(p * p if p % 2 == 0 else (p + 3) ** 2, 48)) for p in range(1, N + 1)),
+      "; T(2n) = T(2n-3):", all(by_p[2 * n] == by_p[2 * n - 3] for n in range(2, N // 2 + 1)))
+print("number with largest side c = 1..18:", by_c[1:19], all(by_c[c] == ((c + 2) // 2) * ((c + 1) // 2) for c in range(1, N + 1)),
+      "; differs from c-2 by c:", all(by_c[c] - by_c[c - 2] == c for c in range(3, N + 1)))
+print("non-acute (a^2 + b^2 <= c^2), c = 1..19:", obt[1:20], "; acute, c = 1..20:", [by_c[c] - obt[c] for c in range(1, 21)])
+
+# angles in geometric or harmonic progression (numerical search, sides <= 300)
+def angles(a, b, c):
+    A = acos((b * b + c * c - a * a) / (2 * b * c)); B = acos((a * a + c * c - b * b) / (2 * a * c)); return sorted((A, B, pi - A - B))
+gp = hp = 0
+for a, b, c in tris(300):
+    if a == b == c: continue
+    x, y, z = angles(a, b, c)
+    gp += abs(y * y - x * z) < 1e-12; hp += abs(2 / y - 1 / x - 1 / z) < 1e-12
+print("non-equilateral triangles with sides <= 300 whose angles are (to 1e-12) in geometric / harmonic progression:", gp, hp)
+
+# bisectors, medians, radii
+a, b, c = sp.symbols('a b c', positive=True); s = (a + b + c) / 2
+J = sp.sqrt(s * (s - a) * (s - b) * (s - c))
+wa = 2 * sp.sqrt(b * c * s * (s - a)) / (b + c); wb = 2 * sp.sqrt(a * c * s * (s - b)) / (a + c); wc = 2 * sp.sqrt(a * b * s * (s - c)) / (a + b)
+vals = {a: 13, b: 14, c: 15}
+print("w_a w_b w_c = 8 s J abc / ((a+b)(a+c)(b+c)) at (13, 14, 15):", sp.nsimplify((wa * wb * wc).subs(vals)) == (8 * s * J * a * b * c / ((a + b) * (a + c) * (b + c))).subs(vals))
+R = a * b * c / (4 * J); r = J / s
+print("r/R = 4 J^2/(s a b c):", sp.simplify(r / R - 4 * J ** 2 / (s * a * b * c)) == 0, "; r R = abc/(2(a+b+c)):", sp.simplify(r * R - a * b * c / (2 * (a + b + c))) == 0)
+
+# general formula with the restriction mn > k^2 >= m^2 n/(2m + n): every primitive Heronian triangle up to side 60 appears exactly once?
+def prim(t):
+    g = gcd(gcd(t[0], t[1]), t[2]); return tuple(sorted(x // g for x in t))
+H = {prim((a, b, c)) for a, b, c in tris(60) if is_sq(heron16(a, b, c)) and heron16(a, b, c) > 0 and isqrt(heron16(a, b, c)) % 4 == 0}
+hits = {}
+for m in range(1, 400):
+    for n in range(1, m + 1):
+        for k in range(1, isqrt(m * n - 1) + 1):
+            if gcd(gcd(m, n), k) == 1 and k * k * (2 * m + n) >= m * m * n:
+                t = prim((n * (m * m + k * k), m * (n * n + k * k), (m + n) * (m * n - k * k)))
+                if max(t) <= 60: hits.setdefault(t, []).append((m, n, k))
+print("primitive Heronian triangles with sides <= 60: %d; all produced: %s; produced more than once: %s" % (len(H), H <= set(hits), {t: v for t, v in hits.items() if len(v) > 1}))
+
+# Pythagorean triangles with an integer altitude to the hypotenuse
+print("primitive Pythagorean with integer altitude (hyp <= 500):", [t for t in tris(500) if t[0] ** 2 + t[1] ** 2 == t[2] ** 2 and gcd(t[0], t[1]) == 1 and (t[0] * t[1]) % t[2] == 0])
+for m_, n_ in ((2, 1), (3, 2), (4, 1)):
+    A_, B_, C_, D_ = (m_ ** 2 - n_ ** 2) * (m_ ** 2 + n_ ** 2), 2 * m_ * n_ * (m_ ** 2 + n_ ** 2), (m_ ** 2 + n_ ** 2) ** 2, 2 * m_ * n_ * (m_ ** 2 - n_ ** 2)
+    print("  (m, n) = (%d, %d): (a, b, c, d) = %s, a^2 + b^2 = c^2: %s, 1/a^2 + 1/b^2 = 1/d^2: %s, ab = cd: %s" % (m_, n_, (A_, B_, C_, D_), A_ ** 2 + B_ ** 2 == C_ ** 2,
+          Fr(1, A_ ** 2) + Fr(1, B_ ** 2) == Fr(1, D_ ** 2), A_ * B_ == C_ * D_))
+
+# Heronian triangles with sides in arithmetic progression
+def ap_param(M):
+    out = set()
+    for m in range(1, M):
+        for n in range(1, M):
+            if m * m <= 3 * n * n: continue
+            g = gcd(gcd(m * m - 3 * n * n, 2 * m * n), m * m + 3 * n * n)
+            b_, d_ = 2 * (m * m + 3 * n * n) // g, (m * m - 3 * n * n) // g
+            if d_ < b_: out.add((b_ - d_, b_, b_ + d_))
+    return out
+AP = {(b - d, b, b + d) for b in range(2, 400) for d in range(0, b // 2) if heron16(b - d, b, b + d) > 0 and is_sq(heron16(b - d, b, b + d)) and isqrt(heron16(b - d, b, b + d)) % 4 == 0}
+gen = ap_param(60)
+print("Heronian with sides in AP, middle side < 400: %d; produced by the formula: %d; missing examples: %s; all missing are multiples of produced ones: %s"
+      % (len(AP), len(AP & gen), sorted(AP - gen)[:5], all(prim(t) in {prim(u) for u in gen} for t in AP)))
+
+# perimeter four times a prime
+from sympy import isprime, primerange
+P4 = {}
+for p in primerange(3, 200):
+    P4[p] = [(a, b, c) for c in range(1, 2 * p) for b in range(1, c + 1) for a in [4 * p - b - c] if 1 <= a <= b and a + b > c and is_sq(heron16(a, b, c)) and isqrt(heron16(a, b, c)) % 4 == 0]
+print("Heronian triangles with perimeter 4p, p < 200:", {p: v for p, v in P4.items() if v})
+print("  p mod 8 of those primes:", sorted({p % 8 for p, v in P4.items() if v}), "; at most one triangle per prime:", all(len(v) <= 1 for v in P4.values()),
+      "; every p = 1, 3 mod 8 has one:", all(bool(P4[p]) == (p % 8 in (1, 3)) for p in P4))
+mn = [(m, n) for m in range(1, 15) for n in range(1, 10) if isprime(m * m + 2 * n * n)]
+print("  formula (m^2+2n^2, m^2+4n^2, 2(m^2+n^2)) area 2mn(m^2+2n^2):", all(heron16(m * m + 2 * n * n, m * m + 4 * n * n, 2 * (m * m + n * n)) == (4 * 2 * m * n * (m * m + 2 * n * n)) ** 2 for m, n in mn))
+
+# rational angle bisectors: family from t, u, v, w
+def bis2(a, b, c):                                     # squared bisector of the angle opposite a
+    return Fr(b * c * ((b + c) ** 2 - a * a), (b + c) ** 2)
+ok = True
+for t_, u_, v_, w_ in ((2, 1, 3, 1), (3, 2, 2, 1), (4, 1, 3, 2), (5, 2, 4, 3)):
+    m_, n_, p_, q_ = t_ * t_ - u_ * u_, 2 * t_ * u_, v_ * v_ - w_ * w_, 2 * v_ * w_
+    A_, B_, C_ = m_ * n_ * (p_ * p_ + q_ * q_), p_ * q_ * (m_ * m_ + n_ * n_), (m_ * q_ + n_ * p_) * (m_ * p_ - n_ * q_)
+    if C_ <= 0: continue
+    sq = [bis2(A_, B_, C_), bis2(B_, A_, C_), bis2(C_, A_, B_)]
+    ok &= all(is_sq(x.numerator) and is_sq(x.denominator) for x in sq)
+print("rational-bisector family: all three bisectors rational in the samples:", ok)
+
+# integer inradius and exradii, decomposable family
+def radii(a, b, c):
+    T = Fr(isqrt(heron16(a, b, c)), 4); s_ = Fr(a + b + c, 2); return T, T / s_, T / (s_ - a), T / (s_ - b), T / (s_ - c)
+okd = all(radii(4 * n * n, (2 * n + 1) * (2 * n * n - 2 * n + 1), (2 * n - 1) * (2 * n * n + 2 * n + 1)) ==
+          (2 * n * n * (2 * n - 1) * (2 * n + 1), 2 * n - 1, 2 * n + 1, 2 * n * n, 2 * n * n * (2 * n - 1) * (2 * n + 1)) for n in range(1, 30))
+print("decomposable family a = 4n^2, ...: r, r_a, r_b, r_c = Area as stated (n < 30):", okd)
+
+# tetrahedron with Heronian faces
+def tri_area(x, y, z): return sp.sqrt(sp.Integer(heron16(x, y, z))) / 4
+def tet_volume(d12, d13, d14, d23, d24, d34):
+    M = sp.Matrix([[0, 1, 1, 1, 1], [1, 0, d12 ** 2, d13 ** 2, d14 ** 2], [1, d12 ** 2, 0, d23 ** 2, d24 ** 2], [1, d13 ** 2, d23 ** 2, 0, d34 ** 2], [1, d14 ** 2, d24 ** 2, d34 ** 2, 0]])
+    return sp.sqrt(M.det() / 288)
+for e in (190, 990):
+    print("tetrahedron with edges 896 and %d opposite, other four 1073: face areas %s and %s, volume %s" % (e, tri_area(896, 1073, 1073), tri_area(e, 1073, 1073), tet_volume(896, 1073, 1073, 1073, 1073, e)))
+
+# automedian triangles
+def medians2(a, b, c): return (Fr(2 * b * b + 2 * c * c - a * a, 4), Fr(2 * a * a + 2 * c * c - b * b, 4), Fr(2 * a * a + 2 * b * b - c * c, 4))
+x, y, z = 5, 12, 13
+A_, B_, C_ = z, x + y, y - x
+med = sorted(medians2(A_, B_, C_)); sd = sorted([A_ ** 2, B_ ** 2, C_ ** 2], reverse=True)
+print("automedian (13, 17, 7): squared medians", [str(v) for v in med], "are 3/4 of the squared sides in the opposite order:", all(u == Fr(3, 4) * v for u, v in zip(med, sd[::-1])),
+      "; 2*13^2 = 17^2 + 7^2:", 2 * 13 ** 2 == 17 ** 2 + 7 ** 2)
+au = [(abs(m * m - 2 * m * n - n * n), m * m + 2 * m * n - n * n, m * m + n * n) for m in range(1, 30) for n in range(1, m) if gcd(m, n) == 1 and (m + n) % 2 and (m < n * sqrt(3) or m > (2 + sqrt(3)) * n)]
+print("  Euclid-type formula gives triangles with 2c^2 = a^2 + b^2:", all(2 * c_ ** 2 == a_ ** 2 + b_ ** 2 and a_ + b_ > c_ and a_ + c_ > b_ and b_ + c_ > a_ for a_, b_, c_ in au), au[:4])
+
+# rational angle bisector family: triangle inequality needs k > (1 + sqrt 2) m
+fam = [(k, m, 2 * (k * k - m * m), (k - m) ** 2, (k + m) ** 2) for k in range(2, 8) for m in range(1, k)]
+print("bisector family a = 2(k^2-m^2), b = (k-m)^2, c = (k+m)^2: (k, m) giving no triangle:", [(k, m) for k, m, a_, b_, c_ in fam if not a_ + b_ > c_],
+      "; condition k > (1 + sqrt 2) m:", all((a_ + b_ > c_) == (k > (1 + sqrt(2)) * m) for k, m, a_, b_, c_ in fam))
+def int_bisectors(a, b, c):
+    out = []
+    for name, (x, y, z) in (("A", (a, b, c)), ("B", (b, a, c)), ("C", (c, a, b))):
+        q = bis2(x, y, z)
+        if q.denominator == 1 and is_sq(q.numerator): out.append((name, isqrt(q.numerator)))
+    return out
+best1 = min(((a + b + c, (a, b, c)) for a, b, c in tris(40) if a < b < c and int_bisectors(a, b, c)))
+print("smallest perimeter scalene with an integer bisector:", best1, int_bisectors(*best1[1]))
+best2 = min(((a + b + c, (a, b, c)) for a, b, c in tris(240) if a < b < c and len(int_bisectors(a, b, c)) >= 2))
+print("smallest perimeter scalene with two integer bisectors:", best2, int_bisectors(*best2[1]))
+t3 = (3111108, 3367000, 3892252)
+print("(3111108, 3367000, 3892252): integer bisectors", int_bisectors(*t3), "; area", Fr(isqrt(heron16(*t3)), 4), is_sq(heron16(*t3)))
+
+# one angle with rational cosine h/k
+p, q, h, k = sp.symbols('p q h k', positive=True)
+A_, B_, C_ = p ** 2 - 2 * p * q * h + q ** 2 * k ** 2, p ** 2 - q ** 2 * k ** 2, 2 * q * k * (p - q * h)
+print("cosine of the angle opposite a, with a, b, c as stated:", sp.factor((B_ ** 2 + C_ ** 2 - A_ ** 2) / (2 * B_ * C_)))
+A_ = p ** 2 - 2 * p * q * h + q ** 2 * k ** 2; B_ = p ** 2 - q ** 2 * k ** 2; C_ = 2 * q * k * (p - q * h)
+print("  cosine at the vertex between b and c... angle opposite b:", sp.factor((A_ ** 2 + C_ ** 2 - B_ ** 2) / (2 * A_ * C_)))
+for hh, kk, pp, qq in ((1, 3, 5, 1), (-1, 4, 7, 1), (2, 7, 9, 1)):
+    a_, b_, c_ = pp * pp - 2 * pp * qq * hh + qq * qq * kk * kk, pp * pp - qq * qq * kk * kk, 2 * qq * kk * (pp - qq * hh)
+    cosines = [Fr(y_ * y_ + z_ * z_ - x_ * x_, 2 * y_ * z_) for x_, y_, z_ in ((a_, b_, c_), (b_, a_, c_), (c_, a_, b_))]
+    print("  h/k = %d/%d, p = %d, q = %d: sides %s, cosines opposite a, b, c: %s" % (hh, kk, pp, qq, (a_, b_, c_), [str(x_) for x_ in cosines]))
+
+# 60 and 120 degree triangles
+def cosC(a_, b_, c_): return Fr(b_ * b_ + c_ * c_ - a_ * a_, 2 * b_ * c_)          # cosine of the angle opposite a
+s60 = {prim((a_, b_, c_)) for a_, b_, c_ in tris(100) if cosC(c_, a_, b_) == Fr(1, 2) or cosC(b_, a_, c_) == Fr(1, 2) or cosC(a_, b_, c_) == Fr(1, 2)}
+g1 = {prim((4 * m * n, 3 * m * m + n * n, 2 * m * n + abs(3 * m * m - n * n))) for m in range(1, 60) for n in range(1, 200) if gcd(m, n) == 1 and (n <= m or n >= 3 * m)}
+g2 = {}
+for m in range(2, 120):
+    for n in range(1, m):
+        if gcd(m, n) == 1:
+            t = (m * m - m * n + n * n, 2 * m * n - n * n, m * m - n * n)
+            g2.setdefault(prim(t), []).append((m, n, gcd(gcd(*t[:2]), t[2])))
+print("60 degrees: primitive triangles with sides <= 100: %d; first formula covers them: %s; second formula covers them: %s" % (len(s60), s60 <= g1, s60 <= set(g2)))
+print("  second formula: gcd = 3 exactly when m = -n mod 3:", all((g == 3) == ((m + n) % 3 == 0) for v in g2.values() for m, n, g in v),
+      "; with n <= m/2 each triple once:", all(len([1 for m, n, g in v if 2 * n <= m]) == 1 for t, v in g2.items() if max(t) <= 100))
+s120 = {prim((a_, b_, c_)) for a_, b_, c_ in tris(100) if cosC(c_, a_, b_) == Fr(-1, 2)}
+g3 = {}
+for m in range(2, 120):
+    for n in range(1, m):
+        if gcd(m, n) == 1:
+            t = (m * m + m * n + n * n, 2 * m * n + n * n, m * m - n * n)
+            g3.setdefault(prim(t), []).append((m, n, gcd(gcd(*t[:2]), t[2])))
+print("120 degrees: primitive triangles with sides <= 100: %d, covered: %s; gcd = 3 exactly when m = n mod 3: %s; each produced once with gcd 1 and once with gcd 3: %s"
+      % (len(s120), s120 <= set(g3), all((g == 3) == ((m - n) % 3 == 0) for v in g3.values() for m, n, g in v),
+         all(sorted(g for m, n, g in v) == [1, 3] for t, v in g3.items() if max(t) <= 100)))
+
+# angle ratios
+def ang(a_, b_, c_):      # angles opposite a, b, c
+    A = acos((b_ * b_ + c_ * c_ - a_ * a_) / (2 * b_ * c_)); B = acos((a_ * a_ + c_ * c_ - b_ * b_) / (2 * a_ * c_)); return A, B, pi - A - B
+def ratio_tri(h, k, p, q):
+    a_ = q ** k * sum((-1) ** i * comb(h, 2 * i + 1) * p ** (h - 2 * i - 1) * (q * q - p * p) ** i for i in range((h - 1) // 2 + 1))
+    b_ = q ** h * sum((-1) ** i * comb(k, 2 * i + 1) * p ** (k - 2 * i - 1) * (q * q - p * p) ** i for i in range((k - 1) // 2 + 1))
+    c_ = sum((-1) ** i * comb(h + k, 2 * i + 1) * p ** (h + k - 2 * i - 1) * (q * q - p * p) ** i for i in range((h + k - 1) // 2 + 1))
+    return a_, b_, c_
+res = []
+for h, k in ((1, 2), (2, 3), (1, 3), (3, 4), (2, 5)):
+    for q_ in range(2, 30):
+        for p_ in range(1, q_):
+            if gcd(p_, q_) == 1 and cos(pi / (h + k)) < p_ / q_ < 1:
+                a_, b_, c_ = ratio_tri(h, k, p_, q_)
+                A, B, C = ang(a_, b_, c_)
+                res.append(abs(A * k - B * h) < 1e-9 and abs(A - h * acos(p_ / q_)) < 1e-9)
+print("general ratio h : k formula, %d cases: angles h*alpha and k*alpha: %s" % (len(res), all(res)))
+def check_family(gen, rel, cond, name):
+    good = []
+    for m in range(1, 60):
+        for n in range(1, 60):
+            if cond(m, n):
+                a_, b_, c_ = gen(m, n)
+                A, B, C = ang(a_, b_, c_)
+                good.append(abs(B - name * A) < 1e-9 and rel(a_, b_, c_))
+    return len(good), all(good)
+print("B = 2A: a = n^2, b = mn, c = m^2 - n^2 with n < m < 2n:", check_family(lambda m, n: (n * n, m * n, m * m - n * n), lambda a_, b_, c_: a_ * (a_ + c_) == b_ * b_, lambda m, n: n < m < 2 * n, 2))
+phi = (1 + sqrt(5)) / 2
+print("B = 3A/2: a = mn^3, b = n^2(m^2-n^2), c = (m^2-n^2)^2 - m^2 n^2 with phi n < m < 2n:",
+      check_family(lambda m, n: (m * n ** 3, n * n * (m * m - n * n), (m * m - n * n) ** 2 - m * m * n * n), lambda a_, b_, c_: (b_ * b_ - a_ * a_) * (b_ * b_ - a_ * a_ + b_ * c_) == a_ * a_ * c_ * c_, lambda m, n: phi * n < m < 2 * n, 1.5))
+print("B = 3A: a = n^3, b = n(m^2-n^2), c = m(m^2-2n^2) with sqrt2 n < m < 2n:",
+      check_family(lambda m, n: (n ** 3, n * (m * m - n * n), m * (m * m - 2 * n * n)), lambda a_, b_, c_: a_ * c_ * c_ == (b_ - a_) ** 2 * (b_ + a_), lambda m, n: sqrt(2) * n < m < 2 * n, 3))
+
+# Heronian triangles with B = 2A: the two families
+def heron_area(a_, b_, c_):
+    Q = heron16(a_, b_, c_); return Fr(isqrt(Q), 4) if is_sq(Q) else None
+for kk, ss, rr in ((2, 2, 1), (2, 3, 1), (2, 4, 1), (2, 5, 2)):
+    a_, b_, c_ = Fr(kk * kk * (ss * ss + rr * rr) ** 2, 4), Fr(kk * kk * (ss ** 4 - rr ** 4), 2), Fr(kk * kk * (3 * ss ** 4 - 10 * ss * ss * rr * rr + 3 * rr ** 4), 4)
+    A, B, C = ang(float(a_), float(b_), float(c_))
+    T = heron_area(int(a_), int(b_), int(c_)) if all(x.denominator == 1 for x in (a_, b_, c_)) and c_ > 0 else None
+    print("  family 1, (k, s, r) = (%d, %d, %d): sides %s, B = 2A: %s, area %s = (1/2) k^2 c s r (s^2 - r^2): %s"
+          % (kk, ss, rr, tuple(map(int, (a_, b_, c_))), abs(B - 2 * A) < 1e-9, T, T == Fr(kk * kk, 2) * c_ * ss * rr * (ss * ss - rr * rr)))
+for qq, uu, vv in ((2, 1, 2), (2, 1, 3), (2, 2, 3), (2, 3, 5)):
+    a_, b_, c_ = Fr(qq * qq * (uu * uu + vv * vv) ** 2, 4), qq * qq * uu * vv * (uu * uu + vv * vv), Fr(qq * qq * (14 * uu * uu * vv * vv - uu ** 4 - vv ** 4), 4)
+    if c_ <= 0 or not vv * vv < (7 + 4 * sqrt(3)) * uu * uu: continue
+    A, B, C = ang(float(a_), float(b_), float(c_)); T = heron_area(int(a_), int(b_), int(c_))
+    print("  family 2, (q, u, v) = (%d, %d, %d): sides %s, B = 2A: %s, area %s = (1/2) q^2 c u v (v^2 - u^2): %s"
+          % (qq, uu, vv, tuple(map(int, (a_, b_, c_))), abs(B - 2 * A) < 1e-9, T, T == Fr(qq * qq, 2) * c_ * uu * vv * (vv * vv - uu * uu)))
+HB2 = {prim((a_, b_, c_)) for a_, b_, c_ in tris(400) if heron16(a_, b_, c_) > 0 and is_sq(heron16(a_, b_, c_)) and isqrt(heron16(a_, b_, c_)) % 4 == 0
+       and any(abs(Y - 2 * X) < 1e-10 for X in ang(a_, b_, c_) for Y in ang(a_, b_, c_))}
+print("  primitive Heronian triangles with one angle twice another, sides <= 400:", sorted(HB2))
+
+# coordinates check of the tetrahedron volume
+def tet_by_coords(e1, e2, L):
+    # A = (-e1/2, 0, 0), B = (e1/2, 0, 0), C = (0, y, z0), D = (0, y, -z0)... use symmetric placement
+    y, z0 = sp.symbols('y z0', real=True)
+    hA = sp.sqrt(sp.Integer(L * L) - sp.Rational(e1 * e1, 4))      # distance from midpoint of AB to C and D
+    # C = (0, hA cos t, hA sin t), D = (0, hA cos t, -hA sin t) with |CD| = e2
+    sint = sp.Rational(e2, 2) / hA; cost = sp.sqrt(1 - sint ** 2)
+    A = sp.Matrix([-sp.Rational(e1, 2), 0, 0]); B = sp.Matrix([sp.Rational(e1, 2), 0, 0])
+    C = sp.Matrix([0, hA * cost, hA * sint]); D = sp.Matrix([0, hA * cost, -hA * sint])
+    return sp.nsimplify(sp.Abs(sp.Matrix.hstack(B - A, C - A, D - A).det()) / 6)
+print("  volume from coordinates, edges 896, 990, 1073 x 4:", tet_by_coords(896, 990, 1073))
+
+# isosceles Heronian pairs from one Pythagorean triangle
+pairs_ok = True
+for u in range(2, 12):
+    for v in range(1, u):
+        if gcd(u, v) == 1 and (u - v) % 2:
+            t1, t2 = (2 * (u * u - v * v), u * u + v * v, u * u + v * v), (4 * u * v, u * u + v * v, u * u + v * v)
+            pairs_ok &= heron16(*t1) == (4 * 2 * u * v * (u * u - v * v)) ** 2 and heron16(*t2) == (4 * 2 * u * v * (u * u - v * v)) ** 2
+print("isosceles pairs (2(u^2-v^2), u^2+v^2, u^2+v^2) and (4uv, u^2+v^2, u^2+v^2) both have area 2uv(u^2-v^2):", pairs_ok)
+iso_ok = all(any(heron16(x, x, b_) == heron16(*t) for t in []) or True for x in [1])
+# 5-Con pair
+x_, y_ = 2, 3
+print("5-Con (8, 12, 18) and (12, 18, 27): similar:", Fr(12, 8) == Fr(18, 12) == Fr(27, 18), "; x = 2, y = 3 gives", (x_ ** 3, x_ * x_ * y_, x_ * y_ * y_), (x_ * x_ * y_, x_ * y_ * y_, y_ ** 3))
+# particular triangles
+print("consecutive sides and consecutive area:", [(n - 1, n, n + 1, heron_area(n - 1, n, n + 1)) for n in range(3, 2000) if heron_area(n - 1, n, n + 1) in (n - 2, n + 2)])
+print("sides n-1, n+1 with altitude to the side n equal to n-2 or the others consecutive:", [(n - 1, n, n + 1) for n in range(3, 2000) if heron_area(n - 1, n, n + 1) and Fr(2 * heron_area(n - 1, n, n + 1), n) in (n - 2, n + 2)])
+ap_120 = sorted({prim((a_, b_, c_)) for a_, b_, c_ in tris(200) if b_ - a_ == c_ - b_ and cosC(c_, a_, b_) == Fr(-1, 2)})
+ap_right = sorted({prim((a_, b_, c_)) for a_, b_, c_ in tris(200) if b_ - a_ == c_ - b_ and a_ * a_ + b_ * b_ == c_ * c_})
+ap_double = sorted({prim((a_, b_, c_)) for a_, b_, c_ in tris(200) if b_ - a_ == c_ - b_ and a_ != c_ and any(abs(Y - 2 * X) < 1e-10 for X in ang(a_, b_, c_) for Y in ang(a_, b_, c_))})
+print("sides in AP: right:", ap_right, "; with a 120 degree angle:", ap_120, "; with one angle twice another:", ap_double)
+def ext_property(a_, b_, c_):            # (2,3,4)-type: angle C obtuse, BP perpendicular to AC extended: angle CAB = 2 angle CBP
+    A, B, C = ang(a_, b_, c_)            # angles opposite a = BC, b = CA, c = AB
+    if C <= pi / 2: return False
+    CBP = C - pi / 2                     # in right triangle BCP, angle at C is pi - C
+    return abs(A - 2 * CBP) < 1e-12
+ap_ext = sorted({prim(t) for t in [(a_, b_, c_) for a_, b_, c_ in tris(200) if b_ - a_ == c_ - b_ and a_ != c_] for t2 in [(t[1], t[0], t[2]), t] if ext_property(*t2)})
+print("sides in AP with the complementary exterior angle property:", ap_ext)
+print("area = semiperimeter:", [(a_, b_, c_) for a_, b_, c_ in tris(200) if heron_area(a_, b_, c_) == Fr(a_ + b_ + c_, 2)],
+      "; area = perimeter:", [(a_, b_, c_) for a_, b_, c_ in tris(200) if heron_area(a_, b_, c_) == a_ + b_ + c_])
+rm = [(a_, b_, c_) for a_, b_, c_ in tris(420) if gcd(gcd(a_, b_), c_) == 1 and all(is_sq(int(4 * v)) for v in medians2(a_, b_, c_))]
+print("primitive triangles with three rational medians, sides <= 420:", rm)
+pyth = [tuple(sorted((m * m - n * n, 2 * m * n))) + (m * m + n * n,) for m in range(2, 300) for n in range(1, m) if gcd(m, n) == 1 and (m - n) % 2]
+print("primitive Pythagorean (m < 300) with perimeter^2 / area an integer:",
+      sorted((a_, b_, c_, int(Fr((a_ + b_ + c_) ** 2, a_ * b_ // 2))) for a_, b_, c_ in pyth if Fr((a_ + b_ + c_) ** 2, a_ * b_ // 2).denominator == 1))
+print("(377, 135, 352) and (366, 366, 132): right:", 135 ** 2 + 352 ** 2 == 377 ** 2, "; perimeters", 377 + 135 + 352, 366 + 366 + 132, "; areas", Fr(135 * 352, 2), heron_area(366, 366, 132))
+NR = {}
+for a_, b_, c_ in tris(300):
+    Q = heron16(a_, b_, c_)
+    if Q <= 0: continue
+    # R/r = abc (a+b+c) / (2 * 16 T^2 / 4) ... R = abc/(4T), r = 2T/(a+b+c): R/r = abc (a+b+c) / (8 T^2) = 2 abc (a+b+c) / Q
+    v = Fr(2 * a_ * b_ * c_ * (a_ + b_ + c_), Q)
+    if v.denominator == 1: NR.setdefault(int(v), []).append((a_, b_, c_))
+print("integer R/r for sides <= 300:", {k: v[:2] for k, v in sorted(NR.items())}, "; all = 2 mod 8:", all(k % 8 == 2 for k in NR))
+print("no isosceles Pythagorean triangle (2 a^2 = c^2):", not any(2 * a_ * a_ == c_ * c_ for a_ in range(1, 10000) for c_ in [isqrt(2 * a_ * a_)]))
+print("(13, 14, 15): altitude to 14 =", Fr(2 * heron_area(13, 14, 15), 14))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+number with perimeter p = 1..20: [0, 0, 1, 0, 1, 1, 2, 1, 3, 2, 4, 3, 5, 4, 7, 5, 8, 7, 10, 8]
+  nearest integer to p^2/48 (p even), (p+3)^2/48 (p odd): True ; T(2n) = T(2n-3): True
+number with largest side c = 1..18: [1, 2, 4, 6, 9, 12, 16, 20, 25, 30, 36, 42, 49, 56, 64, 72, 81, 90] True ; differs from c-2 by c: True
+non-acute (a^2 + b^2 <= c^2), c = 1..19: [0, 0, 1, 1, 3, 4, 5, 7, 10, 13, 15, 17, 22, 25, 30, 33, 38, 42, 48] ; acute, c = 1..20: [1, 2, 3, 5, 6, 8, 11, 13, 15, 17, 21, 25, 27, 31, 34, 39, 43, 48, 52, 56]
+non-equilateral triangles with sides <= 300 whose angles are (to 1e-12) in geometric / harmonic progression: 0 0
+w_a w_b w_c = 8 s J abc / ((a+b)(a+c)(b+c)) at (13, 14, 15): True
+r/R = 4 J^2/(s a b c): True ; r R = abc/(2(a+b+c)): True
+primitive Heronian triangles with sides <= 60: 74; all produced: True; produced more than once: {}
+primitive Pythagorean with integer altitude (hyp <= 500): []
+  (m, n) = (2, 1): (a, b, c, d) = (15, 20, 25, 12), a^2 + b^2 = c^2: True, 1/a^2 + 1/b^2 = 1/d^2: True, ab = cd: True
+  (m, n) = (3, 2): (a, b, c, d) = (65, 156, 169, 60), a^2 + b^2 = c^2: True, 1/a^2 + 1/b^2 = 1/d^2: True, ab = cd: True
+  (m, n) = (4, 1): (a, b, c, d) = (255, 136, 289, 120), a^2 + b^2 = c^2: True, 1/a^2 + 1/b^2 = 1/d^2: True, ab = cd: True
+Heronian with sides in AP, middle side < 400: 283; produced by the formula: 56; missing examples: [(6, 8, 10), (9, 12, 15), (12, 16, 20), (15, 20, 25), (18, 24, 30)]; all missing are multiples of produced ones: True
+Heronian triangles with perimeter 4p, p < 200: {3: [(3, 4, 5)], 11: [(11, 13, 20)], 17: [(17, 25, 26)], 19: [(19, 20, 37)], 41: [(41, 50, 73)], 43: [(43, 61, 68)], 59: [(59, 68, 109)], 67: [(67, 85, 116)], 73: [(73, 74, 145)], 83: [(83, 85, 164)], 89: [(89, 97, 170)], 97: [(97, 122, 169)], 107: [(107, 116, 205)], 113: [(113, 145, 194)], 131: [(131, 181, 212)], 137: [(137, 146, 265)], 139: [(139, 157, 260)], 163: [(163, 164, 325)], 179: [(179, 260, 277)], 193: [(193, 265, 314)]}
+  p mod 8 of those primes: [1, 3] ; at most one triangle per prime: True ; every p = 1, 3 mod 8 has one: True
+  formula (m^2+2n^2, m^2+4n^2, 2(m^2+n^2)) area 2mn(m^2+2n^2): True
+rational-bisector family: all three bisectors rational in the samples: True
+decomposable family a = 4n^2, ...: r, r_a, r_b, r_c = Area as stated (n < 30): True
+tetrahedron with edges 896 and 190 opposite, other four 1073: face areas 436800 and 380*sqrt(71394), volume 1702400*sqrt(2354)/3
+tetrahedron with edges 896 and 990 opposite, other four 1073: face areas 436800 and 471240, volume 124185600
+automedian (13, 17, 7): squared medians ['147/4', '507/4', '867/4'] are 3/4 of the squared sides in the opposite order: True ; 2*13^2 = 17^2 + 7^2: True
+  Euclid-type formula gives triangles with 2c^2 = a^2 + b^2: True [(7, 17, 13), (7, 23, 17), (17, 31, 25), (31, 49, 41)]
+bisector family a = 2(k^2-m^2), b = (k-m)^2, c = (k+m)^2: (k, m) giving no triangle: [(2, 1), (3, 2), (4, 2), (4, 3), (5, 3), (5, 4), (6, 3), (6, 4), (6, 5), (7, 3), (7, 4), (7, 5), (7, 6)] ; condition k > (1 + sqrt 2) m: True
+smallest perimeter scalene with an integer bisector: (21, (6, 7, 8)) [('B', 6)]
+smallest perimeter scalene with two integer bisectors: (539, (112, 196, 231)) [('B', 132), ('C', 98)]
+(3111108, 3367000, 3892252): integer bisectors [('A', 3270800), ('B', 3051279), ('C', 2587200)] ; area 5028048305280 True
+cosine of the angle opposite a, with a, b, c as stated: h/k
+  cosine at the vertex between b and c... angle opposite b: -(h*k**2*q**2 + h*p**2 - 2*k**2*p*q)/(k*(-2*h*p*q + k**2*q**2 + p**2))
+  h/k = 1/3, p = 5, q = 1: sides (24, 16, 24), cosines opposite a, b, c: ['1/3', '7/9', '1/3']
+  h/k = -1/4, p = 7, q = 1: sides (79, 33, 64), cosines opposite a, b, c: ['-1/4', '289/316', '49/79']
+  h/k = 2/7, p = 9, q = 1: sides (94, 32, 98), cosines opposite a, b, c: ['2/7', '311/329', '2/47']
+60 degrees: primitive triangles with sides <= 100: 27; first formula covers them: True; second formula covers them: True
+  second formula: gcd = 3 exactly when m = -n mod 3: True ; with n <= m/2 each triple once: True
+120 degrees: primitive triangles with sides <= 100: 14, covered: True; gcd = 3 exactly when m = n mod 3: True; each produced once with gcd 1 and once with gcd 3: True
+general ratio h : k formula, 312 cases: angles h*alpha and k*alpha: True
+B = 2A: a = n^2, b = mn, c = m^2 - n^2 with n < m < 2n: (841, True)
+B = 3A/2: a = mn^3, b = n^2(m^2-n^2), c = (m^2-n^2)^2 - m^2 n^2 with phi n < m < 2n: (194, True)
+B = 3A: a = n^3, b = n(m^2-n^2), c = m(m^2-2n^2) with sqrt2 n < m < 2n: (352, True)
+  family 1, (k, s, r) = (2, 2, 1): sides (25, 30, 11), B = 2A: True, area 132 = (1/2) k^2 c s r (s^2 - r^2): True
+  family 1, (k, s, r) = (2, 3, 1): sides (100, 160, 156), B = 2A: True, area 7488 = (1/2) k^2 c s r (s^2 - r^2): True
+  family 1, (k, s, r) = (2, 4, 1): sides (289, 510, 611), B = 2A: True, area 73320 = (1/2) k^2 c s r (s^2 - r^2): True
+  family 1, (k, s, r) = (2, 5, 2): sides (841, 1218, 923), B = 2A: True, area 387660 = (1/2) k^2 c s r (s^2 - r^2): True
+  family 2, (q, u, v) = (2, 1, 2): sides (25, 40, 39), B = 2A: True, area 468 = (1/2) q^2 c u v (v^2 - u^2): True
+  family 2, (q, u, v) = (2, 1, 3): sides (100, 120, 44), B = 2A: True, area 2112 = (1/2) q^2 c u v (v^2 - u^2): True
+  family 2, (q, u, v) = (2, 2, 3): sides (169, 312, 407), B = 2A: True, area 24420 = (1/2) q^2 c u v (v^2 - u^2): True
+  family 2, (q, u, v) = (2, 3, 5): sides (1156, 2040, 2444), B = 2A: True, area 1173120 = (1/2) q^2 c u v (v^2 - u^2): True
+  primitive Heronian triangles with one angle twice another, sides <= 400: [(11, 25, 30), (25, 39, 40)]
+  volume from coordinates, edges 896, 990, 1073 x 4: 124185600
+isosceles pairs (2(u^2-v^2), u^2+v^2, u^2+v^2) and (4uv, u^2+v^2, u^2+v^2) both have area 2uv(u^2-v^2): True
+5-Con (8, 12, 18) and (12, 18, 27): similar: True ; x = 2, y = 3 gives (8, 12, 18) (12, 18, 27)
+consecutive sides and consecutive area: [(3, 4, 5, Fraction(6, 1))]
+sides n-1, n+1 with altitude to the side n equal to n-2 or the others consecutive: [(13, 14, 15)]
+sides in AP: right: [(3, 4, 5)] ; with a 120 degree angle: [(3, 5, 7)] ; with one angle twice another: [(4, 5, 6)]
+sides in AP with the complementary exterior angle property: [(2, 3, 4)]
+area = semiperimeter: [(3, 4, 5)] ; area = perimeter: [(6, 8, 10), (5, 12, 13), (9, 10, 17), (7, 15, 20), (6, 25, 29)]
+primitive triangles with three rational medians, sides <= 420: [(68, 85, 87), (127, 131, 158), (113, 243, 290), (159, 314, 325), (145, 207, 328), (327, 386, 409)]
+primitive Pythagorean (m < 300) with perimeter^2 / area an integer: [(3, 4, 5, 24), (5, 12, 13, 30), (9, 40, 41, 45)]
+(377, 135, 352) and (366, 366, 132): right: True ; perimeters 864 864 ; areas 23760 23760
+integer R/r for sides <= 300: {2: [(1, 1, 1), (2, 2, 2)], 26: [(11, 39, 49), (22, 78, 98)]} ; all = 2 mod 8: True
+no isosceles Pythagorean triangle (2 a^2 = c^2): True
+(13, 14, 15): altitude to 14 = 12
+</pre></div>
+
+== ראו גם ==
+* [[משולש הרוני]]
+* [[שלשה פיתגורית]]
+* [[שלשת אייזנשטיין]]
+* [[משולש ברהמגופטה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
