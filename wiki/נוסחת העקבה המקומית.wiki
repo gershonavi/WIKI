@@ -1,0 +1,86 @@
+ב[[מתמטיקה]], '''נוסחת העקבה המקומית''' (באנגלית: '''local trace formula''') היא אנלוג מקומי של נוסחת העקבה של ארתור–סלברג, המתארת את הקרקטר של ההצגה של <math>G(F)\times G(F)</math> על החלק הבדיד של <math>L^2(G(F))</math>, כאשר <math>G</math> חבורה אלגברית רדוקטיבית מעל [[שדה מקומי]] <math>F</math>. היא הוצגה על ידי ג'יימס ארתור ב-1991.{{הערה|name=a|1=<span dir="ltr">J. Arthur, A local trace formula, Publications Mathématiques de l'IHÉS 73 (1991), 5–96.</span>|כיווון=שמאל}}
+
+== תיאור ==
+החבורה <math>G(F)\times G(F)</math> פועלת על <math>L^2(G(F))</math> בהזזות משמאל ומימין: <math>(R(x,y)\varphi)(g)=\varphi(x^{-1}gy)</math>.{{הערה|בערך באנגלית נכתב שהנוסחה מתארת את הקרקטר של ההצגה של <math>G(F)</math> על החלק הבדיד של <math>L^2(G(F))</math>. ההצגה הרלוונטית אצל ארתור היא של המכפלה <math>G(F)\times G(F)</math> (הזזות משני הצדדים); החלק הבדיד שלה הוא סכום של <math>\pi\otimes\pi^\vee</math> על הצגות הסדרה הבדידה <math>\pi</math>, ולכן הקרקטר שלה על פונקציה <math>f_1\otimes f_2</math> הוא <math>\sum_\pi\operatorname{tr}\pi(f_1)\operatorname{tr}\pi^\vee(f_2)</math>. הפעולה של <math>G(F)</math> לבדה (למשל מימין) אינה נותנת את הנוסחה הזו.}} עבור פונקציה <math>f=f_1\otimes f_2</math> על <math>G(F)\times G(F)</math>, הנוסחה משווה בין שני ביטויים לעקבה (המתוקנת) של <math>R(f)</math>:
+* '''הצד הספקטרלי''': סכום, על הצגות בספקטרום הבדיד (ובאופן כללי גם תרומות מהספקטרום הרציף), של <math>\operatorname{tr}\pi(f_1)\operatorname{tr}\pi^\vee(f_2)</math>.
+* '''הצד הגאומטרי''': אינטגרלים על מחלקות צמידות, שהם אינטגרלים מסלוליים משוקללים (weighted orbital integrals) של <math>f_1</math> ו-<math>f_2</math>.
+מכיוון ש-<math>L^2(G(F))</math> אינו נוצר רק מהספקטרום הבדיד, שני הצדדים כוללים איברים מתקנים, ובניית ההשוואה דורשת את טכניקת הקיטוע של ארתור, בדומה לנוסחת העקבה הגלובלית.{{הערה|name=a}} הנוסחה המקומית משמשת להשוואה בין חבורות שונות מעל אותו שדה מקומי, למשל בתורת האנדוסקופיה ובחקר יחסי האורתוגונליות של קרקטרים אליפטיים.
+
+== מודל סופי ==
+עבור חבורה סופית <math>G</math> אין צורך בקיטוע, והנוסחה היא עובדה אלמנטרית. העקבה של <math>R(f_1\otimes f_2)</math> על <math>L^2(G)</math> היא מספר הנקודות הקבועות הממושקל:
+: <math>\operatorname{tr}R(f)=\sum_{x\sim y}f_1(x)f_2(y)\,|C_G(x)|=\sum_\pi\operatorname{tr}\pi(f_1)\operatorname{tr}\pi^\vee(f_2),</math>
+כאשר הסכום השמאלי על זוגות צמודים ו-<math>C_G(x)</math> המרכז; זהו הצד הגאומטרי (סכום על מחלקות צמידות, עם "נפח" המרכז) מול הצד הספקטרלי (פירוק פיטר–ויל <math>L^2(G)=\bigoplus\pi\otimes\pi^\vee</math>). הקוד בודק זאת עבור <math>S_5</math>, עם קרקטרים המחושבים בכלל מורנגהאן–נקאיאמה, על פונקציות אקראיות <math>f_1,f_2</math>: העקבה הישירה של המטריצה, הצד הגאומטרי והצד הספקטרלי שווים.
+
+== קוד ==
+<div dir="ltr"><pre>
+# A finite-group model of the local trace formula.  G x G acts on L^2(G) by (R(x, y) phi)(g) = phi(x^{-1} g y).
+# For f = f1 (x) f2 the trace of R(f) has a geometric side (orbital integrals over conjugacy classes) and a
+# spectral side (sum over irreducible representations pi of tr pi(f1) tr pi^vee(f2)); Arthur's formula is the
+# analogue for G(F), F a local field, where the discrete spectrum and weighted orbital integrals appear.
+from itertools import permutations
+import random
+n = 5
+G = list(permutations(range(n)))
+idx = {g: i for i, g in enumerate(G)}
+mul = lambda a, b: tuple(a[b[i]] for i in range(n))            # (a b)(i) = a(b(i))
+inv = lambda a: tuple(sorted(range(n), key=lambda i: a[i]))
+def cycle_type(g):
+    seen, t = set(), []
+    for i in range(n):
+        if i not in seen:
+            l, j = 0, i
+            while j not in seen: seen.add(j); j = g[j]; l += 1
+            t.append(l)
+    return tuple(sorted(t, reverse=True))
+def partitions(m, mx=None):
+    mx = m if mx is None else mx
+    if m == 0: yield (); return
+    for k in range(min(m, mx), 0, -1):
+        for rest in partitions(m - k, k): yield (k,) + rest
+def character(lam, mu):
+    """Murnaghan-Nakayama rule with beta-sets: chi^lam at an element of cycle type mu"""
+    if not mu: return 1
+    r, rest = mu[0], mu[1:]
+    k = len(lam); B = {lam[i] + k - 1 - i for i in range(k)}
+    total = 0
+    for b in B:
+        if b - r >= 0 and b - r not in B:
+            sign = (-1) ** sum(1 for c in B if b - r < c < b)
+            B2 = sorted((B - {b}) | {b - r}, reverse=True)
+            lam2 = tuple(x for x in (B2[i] - (k - 1 - i) for i in range(k)) if x > 0)
+            total += sign * character(lam2, rest)
+    return total
+irreps = list(partitions(n))
+print("S_%d: %d irreducible representations, dimensions" % (n, len(irreps)), [character(l, (1,) * n) for l in irreps],
+      "; sum of squares =", sum(character(l, (1,) * n) ** 2 for l in irreps))
+random.seed(5)
+for trial in range(3):
+    f1 = [random.randint(-3, 3) for _ in G]; f2 = [random.randint(-3, 3) for _ in G]
+    # direct trace of R(f) on L^2(G): sum_g sum_{x,y: x^{-1} g y = g} f1(x) f2(y)
+    direct = sum(f1[idx[x]] * f2[idx[mul(inv(g), mul(x, g))]] for g in G for x in G)
+    # geometric side: sum over x, y conjugate of f1(x) f2(y) |centraliser of x|
+    cls = {}
+    for g in G: cls.setdefault(cycle_type(g), []).append(g)
+    geometric = 0
+    for ct, C in cls.items():
+        cent = len(G) // len(C)
+        geometric += cent * sum(f1[idx[x]] for x in C) * sum(f2[idx[y]] for y in C)
+    # spectral side: sum over pi of tr pi(f1) * tr pi^vee(f2)  (characters of S_n are real)
+    spectral = sum(sum(f1[idx[g]] * character(l, cycle_type(g)) for g in G) * sum(f2[idx[g]] * character(l, cycle_type(g)) for g in G) for l in irreps)
+    print("random f1, f2: direct trace = %d, geometric side = %d, spectral side = %d" % (direct, geometric, spectral))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+S_5: 7 irreducible representations, dimensions [1, 4, 5, 6, 5, 4, 1] ; sum of squares = 120
+random f1, f2: direct trace = 672, geometric side = 672, spectral side = 672
+random f1, f2: direct trace = -516, geometric side = -516, spectral side = -516
+random f1, f2: direct trace = -1006, geometric side = -1006, spectral side = -1006
+</pre></div>
+
+== ראו גם ==
+* [[נוסחת העקבה של סלברג]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
