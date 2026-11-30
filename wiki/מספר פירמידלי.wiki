@@ -1,0 +1,47 @@
+'''מספר פירמידלי''' (באנגלית: '''Pyramidal number''') הוא מספר הנקודות ב[[פירמידה]] שבסיסה מצולע ופאותיה משולשים.{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, "Pyramidal Number", MathWorld.</span>|כיווון=שמאל}} המונח מתייחס לרוב למספרים פירמידליים ריבועיים, שבסיסם ריבוע בעל ארבע צלעות, אך הוא יכול להתייחס גם לפירמידה בעלת מספר צלעות כלשהו.{{הערה|name=oeis|1=<span dir="ltr">N. J. A. Sloane (ed.), Sequence A002414, OEIS.</span>|כיווון=שמאל}} מספרי הנקודות בבסיס ובשכבות המקבילות לבסיס הם [[מספר מצולע|מספרים מצולעים]] בעלי מספר הצלעות הנתון, ומספר הנקודות בכל פאה משולשת הוא [[מספר משולשי]]. אפשר להרחיב את המספרים הפירמידליים לממדים גבוהים יותר.
+
+== נוסחה ==
+הנוסחה למספר הפירמידלי ה-<math>n</math>-י מסדר <math>r</math> (<math>r\in\mathbb N</math>, <math>r\ge3</math>) היא
+:<math>P_n^r=\frac{3n^2+n^3(r-2)-n(r-5)}6,</math>
+ואפשר לפרק אותה:
+:<math>P_n^r=\frac{n(n+1)\left(n(r-2)-(r-5)\right)}{2\cdot3}=T_n\cdot\frac{n(r-2)-(r-5)}3,</math>
+כאשר <math>T_n</math> המספר המשולשי ה-<math>n</math>-י. <math>P_n^r</math> הוא גם סכום <math>n</math> המספרים ה-<math>r</math>-גוניים הראשונים.
+
+== סדרות ==
+* פירמידליים משולשיים (כלומר טטרהדרליים): 1, 4, 10, 20, 35, 56, 84, 120, 165, 220, ... (A000292)
+* פירמידליים ריבועיים: 1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506, 650, 819, ... (A000330)
+* פירמידליים מחומשים: 1, 6, 18, 40, 75, 126, 196, 288, 405, 550, 726, 936, 1183, ... (A002411)
+* פירמידליים משושים: 1, 7, 22, 50, 95, 161, 252, 372, 525, 715, 946, 1222, 1547, ... (A002412)
+* פירמידליים משובעים:{{הערה|name=beiler|1=<span dir="ltr">A. H. Beiler, Recreations in the Theory of Numbers, Dover (1966), p. 194.</span>|כיווון=שמאל}} 1, 8, 26, 60, 115, 196, 308, 456, 645, 880, 1166, 1508, 1911, ... (A002413)
+(בדקנו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+Pyr = lambda r, n: (3 * n * n + n ** 3 * (r - 2) - n * (r - 5)) // 6
+T = lambda n: n * (n + 1) // 2
+def polygonal(r, n): return ((r - 2) * n * n - (r - 4) * n) // 2
+print("formula = T(n) (n(r-2) - (r-5))/3 and = sum of r-gonal numbers:",
+      all(6 * Pyr(r, n) == 3 * n * n + n ** 3 * (r - 2) - n * (r - 5) and Fraction(Pyr(r, n)) == Fraction(T(n) * (n * (r - 2) - (r - 5)), 3)
+          and Pyr(r, n) == sum(polygonal(r, k) for k in range(1, n + 1)) for r in range(3, 20) for n in range(1, 300)))
+for r, name in [(3, "triangular (tetrahedral)"), (4, "square"), (5, "pentagonal"), (6, "hexagonal"), (7, "heptagonal")]:
+    print("%-25s" % name, [Pyr(r, n) for n in range(1, 14)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+formula = T(n) (n(r-2) - (r-5))/3 and = sum of r-gonal numbers: True
+triangular (tetrahedral)  [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364, 455]
+square                    [1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506, 650, 819]
+pentagonal                [1, 6, 18, 40, 75, 126, 196, 288, 405, 550, 726, 936, 1183]
+hexagonal                 [1, 7, 22, 50, 95, 161, 252, 372, 525, 715, 946, 1222, 1547]
+heptagonal                [1, 8, 26, 60, 115, 196, 308, 456, 645, 880, 1166, 1508, 1911]
+</pre></div>
+
+== ראו גם ==
+* [[מספר צורני]]
+* [[מספר מצולע]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]
