@@ -1039,7 +1039,7 @@ Additive number theory:
 - [x] Sobol sequence
 - [x] Erdős–Anning theorem
 - [x] Harborth's conjecture
-- [ ] Heronian triangle
+- [x] Heronian triangle
 - [x] Aronson's sequence
 - [x] Delicate prime
 - [x] Digit-reassembly number
