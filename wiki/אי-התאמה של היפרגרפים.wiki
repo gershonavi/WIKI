@@ -1,0 +1,111 @@
+'''אי-התאמה של היפרגרפים''' (באנגלית: '''Discrepancy of hypergraphs''') הוא תחום ב[[תורת אי-ההתאמה]] העוסק באי-ההתאמה של מערכות קבוצות כלליות.
+
+== הגדרות ==
+במסגרת הקלאסית, המטרה היא לחלק את הקודקודים של [[היפרגרף]] <math>\mathcal H=(V,\mathcal E)</math> לשתי מחלקות, כך שבאופן אידיאלי כל צלע-על (היפר-צלע) תכיל אותו מספר קודקודים משתי המחלקות. אפשר לייצג חלוקה לשתי מחלקות על ידי צביעה <math>\chi:V\to\{-1,+1\}</math>; קוראים ל-<math>-1</math> ול-<math>+1</math> צבעים, ומחלקות הצבע <math>\chi^{-1}(-1)</math> ו-<math>\chi^{-1}(+1)</math> יוצרות את החלוקה המתאימה. עבור צלע <math>E\in\mathcal E</math> מגדירים <math>\chi(E):=\sum_{v\in E}\chi(v)</math>. אי-ההתאמה של <math>\mathcal H</math> ביחס ל-<math>\chi</math>, ואי-ההתאמה של <math>\mathcal H</math>, מוגדרות על ידי
+:<math>\operatorname{disc}(\mathcal H,\chi):=\max_{E\in\mathcal E}|\chi(E)|,\qquad\operatorname{disc}(\mathcal H):=\min_{\chi:V\to\{-1,+1\}}\operatorname{disc}(\mathcal H,\chi).</math>
+נראה שמושגים אלה, וגם המונח "אי-התאמה", הופיעו לראשונה במאמר של יוז'ף בק.{{הערה|name=beck81|1=<span dir="ltr">J. Beck, Roth's estimate of the discrepancy of integer sequences is nearly sharp, Combinatorica 1 (1981), 319–325.</span>|כיווון=שמאל}} תוצאות מוקדמות יותר בבעיה כוללות את החסם התחתון המפורסם של קלאוס רות לאי-ההתאמה של [[סדרה חשבונית|סדרות חשבוניות]]{{הערה|name=roth|1=<span dir="ltr">K. F. Roth, Remark concerning integer sequences, Acta Arithmetica 9 (1964), 257–260.</span>|כיווון=שמאל}} וחסמים עליונים לבעיה זו ותוצאות אחרות של [[פאול ארדש|ארדש]] וספנסר{{הערה|name=es|1=<span dir="ltr">J. Spencer, A remark on coloring integers, Canad. Math. Bull. 15 (1972), 43–44; P. Erdős, J. Spencer, Imbalances in k-colorations, Networks 1 (1972), 379–385; P. Erdős, J. Spencer, Probabilistic Methods in Combinatorics, Akadémiai Kiadó (1974).</span>|כיווון=שמאל}} ושל שרקזי. באותה תקופה נקראו בעיות אי-התאמה "בעיות קוואזי-רמזי" (ראו [[תורת רמזי]]).
+
+== דוגמאות ==
+* אם כל הצלעות זרות זו לזו, אי-ההתאמה היא 0 אם לכל הצלעות עוצמה זוגית, ו-1 אם יש צלע בעוצמה אי-זוגית.
+* בקצה השני נמצא ההיפרגרף השלם <math>(V,2^V)</math>, שאי-ההתאמה שלו היא <math>\lceil|V|/2\rceil</math>: בכל 2-צביעה יש מחלקת צבע בגודל זה לפחות, והיא גם צלע; ומצד שני, צביעה עם מחלקות צבע בגדלים <math>\lceil|V|/2\rceil</math> ו-<math>\lfloor|V|/2\rfloor</math> מראה שאי-ההתאמה אינה גדולה מכך. נראה כאילו אי-ההתאמה משקפת עד כמה הצלעות נחתכות זו עם זו באופן "כאוטי", אך הדבר אינו כה פשוט, כפי שמראה הדוגמה הבאה.
+* יהי <math>n=4k</math> ויהי <math>\mathcal H_n=\left([n],\{E\subseteq[n]\mid|E\cap[2k]|=|E\setminus[2k]|\}\right)</math>; כלומר, <math>\mathcal H_n</math> הוא ההיפרגרף על <math>4k</math> הקודקודים <math>\{1,\dots,4k\}</math> שצלעותיו הן כל תת-הקבוצות שיש בהן אותו מספר איברים מ-<math>\{1,\dots,2k\}</math> ומ-<math>\{2k+1,\dots,4k\}</math>. ל-<math>\mathcal H_n</math> יש צלעות רבות, הנחתכות באופן מסובך (<math>\binom{n}{n/2}-1=\Theta(2^n/\sqrt n)</math> צלעות לא ריקות); אולם אי-ההתאמה שלו היא אפס, כי אפשר לצבוע את <math>\{1,\dots,2k\}</math> בצבע אחד ואת <math>\{2k+1,\dots,4k\}</math> בצבע השני.
+הדוגמה האחרונה מראה שאי אפשר לצפות לקבוע את אי-ההתאמה מתוך פרמטר יחיד, כמו מספר הצלעות. עם זאת, גודל ההיפרגרף נותן חסמים עליונים ראשונים (כל הטענות בסעיף זה נבדקו בחישוב על דוגמאות קטנות).
+
+== היפרגרפים כלליים ==
+'''1.''' לכל היפרגרף <math>\mathcal H</math> בעל <math>n</math> קודקודים ו-<math>m</math> צלעות,
+:<math>\operatorname{disc}(\mathcal H)\le\sqrt{2n\ln(2m)}.</math>
+ההוכחה היא שימוש פשוט בשיטה ההסתברותית. תהי <math>\chi:V\to\{-1,1\}</math> צביעה אקראית, כלומר <math>\Pr(\chi(v)=-1)=\Pr(\chi(v)=1)=1/2</math> באופן בלתי תלוי לכל <math>v\in V</math>. כיוון ש-<math>\chi(E)=\sum_{v\in E}\chi(v)</math> הוא סכום של משתנים אקראיים בלתי תלויים בערכים <math>\pm1</math>, מתקיים ([[אי-שוויון צ'רנוף]]) <math>\Pr(|\chi(E)|\gt\lambda)\lt2\exp(-\lambda^2/(2n))</math> לכל <math>E\subseteq V</math> ו-<math>\lambda\ge0</math>. בבחירה <math>\lambda=\sqrt{2n\ln(2m)}</math> מתקבל
+:<math>\Pr(\operatorname{disc}(\mathcal H,\chi)\gt\lambda)\le\sum_{E\in\mathcal E}\Pr(|\chi(E)|\gt\lambda)\lt1.</math>
+כיוון שבהסתברות חיובית לצביעה אקראית יש אי-התאמה לכל היותר <math>\lambda</math>, יש בפרט צביעות שאי-ההתאמה שלהן לכל היותר <math>\lambda</math>, ולכן <math>\operatorname{disc}(\mathcal H)\le\lambda</math>. ∎
+
+'''2.''' לכל היפרגרף <math>\mathcal H</math> בעל <math>n</math> קודקודים ו-<math>m\ge n</math> צלעות, <math>\operatorname{disc}(\mathcal H)\in O\left(\sqrt{n\ln(2m/n)}\right)</math>. כדי להוכיח זאת נדרשה גישה מתוחכמת בהרבה, המשתמשת בפונקציית ה[[אנטרופיה (סטטיסטיקה)|אנטרופיה]]. כמובן, התוצאה מעניינת במיוחד כאשר <math>m=O(n)</math>. במקרה <math>m=n</math> אפשר להראות ש-<math>\operatorname{disc}(\mathcal H)\le6\sqrt n</math> עבור <math>n</math> גדול מספיק, ולכן תוצאה זו נקראת בדרך כלל "שש סטיות תקן מספיקות" (Six Standard Deviations Suffice). היא נחשבת לאחת מאבני הדרך של תורת אי-ההתאמה. לשיטת האנטרופיה היו שימושים רבים נוספים, למשל בהוכחת החסם העליון ההדוק לסדרות חשבוניות של מטושק וספנסר,{{הערה|name=ms|1=<span dir="ltr">J. Matoušek, J. Spencer, Discrepancy in arithmetic progressions, J. Amer. Math. Soc. 9 (1996), 195–204.</span>|כיווון=שמאל}} או בחסם העליון במונחי פונקציית הניפוץ הראשונית של מטושק.{{הערה|name=mat|1=<span dir="ltr">J. Matoušek, Tight upper bound for the discrepancy of half-spaces, Discrete Comput. Geom. 13 (1995), 593–601.</span>|כיווון=שמאל}}
+
+== היפרגרפים בעלי דרגה חסומה ==
+חסמים טובים יותר מתקבלים כאשר להיפרגרף יש דרגה חסומה, כלומר כל קודקוד של <math>\mathcal H</math> מוכל בלכל היותר <math>t</math> צלעות, עבור <math>t</math> קטן. בפרט:
+* בק ופיאלה הוכיחו ש-<math>\operatorname{disc}(\mathcal H)\lt2t</math>; זהו '''משפט בק–פיאלה'''. הם שיערו ש-<math>\operatorname{disc}(\mathcal H)=O(\sqrt t)</math>.{{הערה|name=bf|1=<span dir="ltr">J. Beck, T. Fiala, "Integer making" theorems, Discrete Appl. Math. 3 (1981), 1–8.</span>|כיווון=שמאל}}
+* בדנרצ'ק והלם, והלם לבדו, שיפרו את חסם בק–פיאלה בצעדים קטנטנים ל-<math>\operatorname{disc}(\mathcal H)\le2t-3</math> (במצב מוגבל מעט, <math>t\ge3</math>).{{הערה|name=bh|1=<span dir="ltr">D. Bednarchak, M. Helm, A note on the Beck-Fiala theorem, Combinatorica 17 (1997), 147–149; M. Helm, On the Beck-Fiala theorem, Discrete Math. 207 (1999), 207.</span>|כיווון=שמאל}}
+* בוך שיפר זאת ב-2016 ל-<math>2t-\log^*t</math>, כאשר <math>\log^*t</math> מציין את הלוגריתם האיטרטיבי.{{הערה|name=bukh|1=<span dir="ltr">B. Bukh, An Improvement of the Beck–Fiala Theorem, Combin. Probab. Comput. 25 (2016), 380–398.</span>|כיווון=שמאל}}
+* מסקנה ממאמרו של בק – הפעם הראשונה שבה הופיע מושג אי-ההתאמה במפורש – היא <math>\operatorname{disc}(\mathcal H)\le C\sqrt{t\log m}\,\log n</math> עבור קבוע <math>C</math>.{{הערה|name=beck81}}
+* השיפור האחרון בכיוון זה הוא של בנשצ'יק: <math>\operatorname{disc}(\mathcal H)=O(\sqrt{t\log n})</math>.{{הערה|name=ban|1=<span dir="ltr">W. Banaszczyk, Balancing vectors and Gaussian measure of n-dimensional convex bodies, Random Structures Algorithms 12 (1998), 351–360.</span>|כיווון=שמאל}}
+
+== היפרגרפים מיוחדים ==
+חסמים טובים יותר על אי-ההתאמה אפשריים עבור היפרגרפים בעלי מבנה מיוחד, כמו:
+* אי-התאמה של תמורות – כאשר הקודקודים הם השלמים <math>1,\dots,n</math> והצלעות הן כל הקטעים של <math>m</math> תמורות נתונות של השלמים.
+* אי-התאמה גאומטרית – כאשר הקודקודים הם נקודות במרחב אוקלידי והצלעות הן עצמים גאומטריים, כמו מלבנים או חצאי מרחבים.
+* סדרות חשבוניות (רות, שרקזי, בק, מטושק וספנסר; ראו גם [[משפט רות על סדרות חשבוניות]]).
+* "שש סטיות תקן מספיקות" (ספנסר).
+
+== בעיות פתוחות מרכזיות ==
+* השערת קומלוש.{{הערה|name=bdg|1=<span dir="ltr">N. Bansal, D. Dadush, S. Garg, An Algorithm for Komlós Conjecture Matching Banaszczyk's Bound, SIAM J. Comput. 48 (2019), 534–553.</span>|כיווון=שמאל}}
+
+== שימושים ==
+* אינטגרציה נומרית: [[שיטת מונטה קרלו|שיטות מונטה קרלו]] בממדים גבוהים (ראו [[שיטות נומריות לחישוב אינטגרלים מסוימים]]).
+* [[גאומטריה חישובית]]: אלגוריתמי [[הפרד ומשול]].
+* [[עיבוד תמונה]]: הדפסת חצאי גוונים (halftoning).
+
+== קוד ==
+הקוד מחשב בכוח גס את אי-ההתאמה של ההיפרגרפים בדוגמאות, ובודק על היפרגרפים אקראיים קטנים את החסם ההסתברותי ואת משפט בק–פיאלה:
+<div dir="ltr"><pre>
+from itertools import product, combinations
+from math import comb, sqrt, log, ceil
+import random
+
+def disc(V, edges):
+    best = None
+    for col in product((-1, 1), repeat=len(V)):
+        c = dict(zip(V, col))
+        d = max((abs(sum(c[v] for v in E)) for E in edges), default=0)
+        best = d if best is None else min(best, d)
+    return best
+
+for n in range(1, 11):                         # the complete hypergraph (V, 2^V)
+    V = list(range(n))
+    edges = [E for r in range(1, n + 1) for E in combinations(V, r)]
+    assert disc(V, edges) == ceil(n / 2)
+print("complete hypergraph on n <= 10 vertices: disc = ceil(n/2)")
+
+print("pairwise disjoint edges: disc =", disc(list(range(7)), [(0, 1), (2, 3, 4, 5)]), "(all even),",
+      disc(list(range(7)), [(0, 1), (2, 3, 4)]), "(an odd edge)")
+
+for k in (1, 2, 3):                            # H_n: |E cap [2k]| = |E \ [2k]|
+    n = 4 * k
+    V = list(range(n))
+    edges = [E for r in range(1, n + 1) for E in combinations(V, r) if sum(1 for v in E if v < 2 * k) * 2 == len(E)]
+    print("n = %2d: %4d edges (= C(4k,2k) - 1 = %d), disc = %d" % (n, len(edges), comb(n, 2 * k) - 1, disc(V, edges)))
+
+random.seed(3)
+worst_ratio, bf_ok = 0, True
+for _ in range(150):
+    n, m = random.randint(4, 12), random.randint(2, 12)
+    V = list(range(n))
+    edges = [tuple(v for v in V if random.random() < 0.5) for _ in range(m)]
+    edges = [E for E in edges if E]
+    if not edges:
+        continue
+    d = disc(V, edges)
+    worst_ratio = max(worst_ratio, d / sqrt(2 * n * log(2 * len(edges))))
+    t = max(sum(1 for E in edges if v in E) for v in V)
+    bf_ok &= d < 2 * t
+print("random hypergraphs: max disc / sqrt(2n ln 2m) = %.3f (<= 1);  Beck-Fiala disc < 2t: %s" % (worst_ratio, bf_ok))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+complete hypergraph on n <= 10 vertices: disc = ceil(n/2)
+pairwise disjoint edges: disc = 0 (all even), 1 (an odd edge)
+n =  4:    5 edges (= C(4k,2k) - 1 = 5), disc = 0
+n =  8:   69 edges (= C(4k,2k) - 1 = 69), disc = 0
+n = 12:  923 edges (= C(4k,2k) - 1 = 923), disc = 0
+random hypergraphs: max disc / sqrt(2n ln 2m) = 0.449 (<= 1);  Beck-Fiala disc < 2t: True
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">J. Beck, W. W. L. Chen, Irregularities of Distribution, Cambridge University Press (2009).</span>
+* <span dir="ltr">B. Chazelle, The Discrepancy Method: Randomness and Complexity, Cambridge University Press (2000).</span>
+* <span dir="ltr">B. Doerr, Integral Approximation, Habilitation thesis, Kiel University (2005).</span>
+* <span dir="ltr">J. Matoušek, Geometric Discrepancy: An Illustrated Guide, Springer (1999).</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קירובים דיופנטיים]]
+[[קטגוריה:קומבינטוריקה]]
