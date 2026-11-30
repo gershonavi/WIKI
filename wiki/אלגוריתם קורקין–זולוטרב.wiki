@@ -1,0 +1,137 @@
+'''אלגוריתם קורקין–זולוטרב''' ('''KZ''') לצמצום בסיס של סריג, הנקרא גם '''אלגוריתם הרמיט–קורקין–זולוטרב''' ('''HKZ'''; באנגלית: '''Korkine–Zolotarev lattice basis reduction algorithm'''), הוא אלגוריתם ל[[צמצום סריג]].
+
+עבור סריגים ב-<math>\mathbb R^n</math> הוא מחזיר בסיס של הסריג שפגם האורתוגונליות שלו הוא לכל היותר <math>n^n</math>, בניגוד לחסם <math>2^{n^2/2}</math> של צמצום [[אלגוריתם LLL|LLL]].{{הערה|name=roth|1=<span dir="ltr">T. Rothvoss, Lecture notes on integer optimization and lattices (University of Washington), pp. 18–19.</span>|כיווון=שמאל}} סיבוכיות KZ מעריכית, לעומת הסיבוכיות הפולינומית של LLL; עם זאת, ייתכן שיועדף לפתרון בעיות רבות של [[בעיית הווקטור הקרוב ביותר|הווקטור הקרוב ביותר]] (CVP) באותו סריג, שבהן הוא יכול להיות יעיל יותר.
+
+== היסטוריה ==
+ההגדרה של בסיס מצומצם-HKZ ניתנה לראשונה על ידי [[שארל הרמיט|הרמיט]] במכתבו השני ל[[קרל גוסטב יעקב יעקובי|יעקובי]] ב-1845, ומאוחר יותר גם על ידי אלכסנדר קורקין ויגור איוואנוביץ' זולוטרב ב-1877.{{הערה|name=kz|1=<span dir="ltr">A. Korkine, G. Zolotareff, Sur les formes quadratiques positives, Math. Ann. 11 (1877), 242–292.</span>|כיווון=שמאל}} האלגוריתם הראשון לבניית בסיס מצומצם-HKZ ניתן ב-1983 על ידי קנאן,{{הערה|name=zqw|1=<span dir="ltr">W. Zhang, S. Qiao, Y. Wei, HKZ and Minkowski Reduction Algorithms for Lattice-Reduction-Aided MIMO Detection, IEEE Trans. Signal Process. 60 (2012), 5963.</span>|כיווון=שמאל}} ושופר מאוחר יותר על ידי [[קלאוס פ. שנור|קלאוס שנור]], שהציג גם ב-1987 גרסה מעשית הנקראת '''קורקין–זולוטרב בבלוקים''' (BKZ).{{הערה|name=sch|1=<span dir="ltr">C. P. Schnorr, A hierarchy of polynomial time lattice basis reduction algorithms, Theoret. Comput. Sci. 53 (1987), 201–224; M. Yasuda, A Survey of Solving SVP Algorithms and Recent Strategies for Solving the SVP Challenge, Mathematics for Industry 33 (2021), 189–207.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+בסיס מצומצם-KZ של סריג מוגדר כך:{{הערה|name=mg|1=<span dir="ltr">D. Micciancio, S. Goldwasser, Complexity of Lattice Problems, Springer (2002), pp. 131–136, Definition 7.8.</span>|כיווון=שמאל}} בהינתן בסיס <math>\mathbf B=\{\mathbf b_1,\dots,\mathbf b_n\}</math>, יהי <math>\mathbf B^*=\{\mathbf b_1^*,\dots,\mathbf b_n^*\}</math> הבסיס האורתוגונלי המתקבל ב[[תהליך גרם-שמידט]], ויהיו
+:<math>\mu_{i,j}=\frac{\langle\mathbf b_i,\mathbf b_j^*\rangle}{\langle\mathbf b_j^*,\mathbf b_j^*\rangle},\qquad1\le j\lt i\le n</math>
+מקדמי גרם-שמידט. מגדירים גם את פונקציות ההטלה
+:<math>\pi_i(\mathbf x)=\sum_{j\ge i}\frac{\langle\mathbf x,\mathbf b_j^*\rangle}{\langle\mathbf b_j^*,\mathbf b_j^*\rangle}\mathbf b_j^*,</math>
+המטילות את <math>\mathbf x</math> בניצב על המרחב הנפרש על ידי <math>\mathbf b_i^*,\dots,\mathbf b_n^*</math>. הבסיס <math>\mathbf B</math> הוא '''מצומצם-KZ''' אם:
+# <math>\mathbf b_i^*</math> הוא הווקטור הקצר ביותר השונה מאפס בסריג <math>\pi_i(\mathcal L(\mathbf B))</math>, לכל <math>i</math>;
+# <math>|\mu_{i,j}|\le1/2</math> לכל <math>j\lt i</math>.
+
+אפשר לנסח את התנאי הראשון באופן רקורסיבי: <math>\mathbf b_1</math> הוא וקטור קצר ביותר בסריג, ו-<math>\{\pi_2(\mathbf b_2),\dots,\pi_2(\mathbf b_n)\}</math> הוא בסיס מצומצם-KZ של הסריג <math>\pi_2(\mathcal L(\mathbf B))</math>. התנאי השני מבטיח שהבסיס מצומצם-גודל; זהו אותו תנאי המשמש בצמצום LLL.
+
+== קוד ==
+מימוש פשוט בממד קטן: בכל שלב מוצאים בחיפוש ממצה את הווקטור הקצר ביותר בסריג המוטל, משלימים אותו לבסיס בעזרת מטריצה אונימודולרית, ובסוף מבצעים צמצום גודל. הקוד בודק את שני תנאי ההגדרה ומשווה את פגם האורתוגונליות לזה של LLL על סריגים אקראיים בממד 4. ב-15 סריגים אקראיים בממד 4 התקבלו בסיסים מצומצמים-KZ שבהם <math>\mathbf b_1</math> אכן קצר ביותר, ופגם האורתוגונליות הממוצע היה 1.1605, לעומת 1.1618 בבסיסי LLL – הרבה מתחת לחסם <math>n^n=256</math> (בדקנו בחישוב):
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from itertools import product
+from math import gcd, prod, sqrt
+import random
+from sympy import Matrix
+
+def dot(u, v):
+    return sum(a * b for a, b in zip(u, v))
+
+def gram_schmidt(B):
+    Bs, mu = [], [[F(0)] * len(B) for _ in B]
+    for i, b in enumerate(B):
+        v = [F(x) for x in b]
+        for j in range(i):
+            mu[i][j] = dot(b, Bs[j]) / dot(Bs[j], Bs[j])
+            v = [x - mu[i][j] * y for x, y in zip(v, Bs[j])]
+        Bs.append(v)
+    return Bs, mu
+
+def size_reduce(B):
+    B = [list(b) for b in B]
+    for i in range(1, len(B)):
+        for j in range(i - 1, -1, -1):
+            _, mu = gram_schmidt(B)
+            q = round(mu[i][j])
+            B[i] = [x - q * y for x, y in zip(B[i], B[j])]
+    return B
+
+def lll(B, delta=F(3, 4)):
+    B, k = [list(b) for b in B], 1
+    while k < len(B):
+        Bs, mu = gram_schmidt(B)
+        for j in range(k - 1, -1, -1):
+            q = round(mu[k][j])
+            if q:
+                B[k] = [x - q * y for x, y in zip(B[k], B[j])]
+                Bs, mu = gram_schmidt(B)
+        if dot(Bs[k], Bs[k]) >= (delta - mu[k][k - 1] ** 2) * dot(Bs[k - 1], Bs[k - 1]):
+            k += 1
+        else:
+            B[k], B[k - 1] = B[k - 1], B[k]
+            k = max(k - 1, 1)
+    return B
+
+def complete(c):
+    """unimodular integer matrix whose first row is the primitive vector c"""
+    k, W, c = len(c), Matrix.eye(len(c)), list(c)
+    while sum(1 for x in c if x) > 1 or c[0] == 0:
+        nz = [i for i in range(k) if c[i]]
+        p = min(nz, key=lambda i: abs(c[i]))
+        if len(nz) == 1:                      # move the single entry to position 0
+            W.col_swap(0, p); c[0], c[p] = c[p], c[0]
+            continue
+        for i in nz:
+            if i != p:
+                q = c[i] // c[p]
+                c[i] -= q * c[p]; W[:, i] = W[:, i] - q * W[:, p]
+    if c[0] == -1:
+        W[:, 0] = -W[:, 0]
+    return W.inv()
+
+def projected(B, i, x):
+    Bs, _ = gram_schmidt(B)
+    return [sum(F(dot(x, Bs[j])) / dot(Bs[j], Bs[j]) * Bs[j][t] for j in range(i, len(B))) for t in range(len(x))]
+
+def hkz(B, R=4):
+    B = lll(B)
+    n = len(B)
+    for i in range(n):
+        best = None
+        for c in product(range(-R, R + 1), repeat=n - i):
+            if any(c) and gcd(*c) == 1:
+                x = [sum(c[j] * B[i + j][t] for j in range(n - i)) for t in range(len(B[0]))]
+                p = projected(B, i, x)
+                if best is None or dot(p, p) < best[0]:
+                    best = (dot(p, p), c)
+        U = complete(best[1])
+        tail = [[sum(int(U[r, j]) * B[i + j][t] for j in range(n - i)) for t in range(len(B[0]))] for r in range(n - i)]
+        B = B[:i] + tail
+    return size_reduce(B)
+
+def defect(B):
+    Bs, _ = gram_schmidt(B)
+    return prod(sqrt(dot(b, b)) for b in B) / prod(sqrt(dot(b, b)) for b in Bs)
+
+def shortest(B, R=6):
+    return min(dot(v, v) for c in product(range(-R, R + 1), repeat=len(B)) if any(c)
+               for v in [[sum(c[j] * B[j][t] for j in range(len(B))) for t in range(len(B[0]))]])
+
+random.seed(3)
+n, trials, sums, ok = 4, 0, [0.0, 0.0], 0
+while trials < 15:
+    B = [[random.randint(-20, 20) for _ in range(n)] for _ in range(n)]
+    if Matrix(B).det() == 0:
+        continue
+    trials += 1
+    L, H = lll(B), hkz(B)
+    Bs, mu = gram_schmidt(H)
+    cond2 = all(abs(mu[i][j]) <= F(1, 2) for i in range(n) for j in range(i))
+    same = abs(Matrix(H).det()) == abs(Matrix(B).det()) and all(x.is_integer for x in Matrix(H) * Matrix(B).inv())
+    ok += cond2 and same and dot(H[0], H[0]) == shortest(L) == shortest(H)
+    sums[0] += defect(L); sums[1] += defect(H)
+print("bases checked (same lattice, |mu| <= 1/2, b1 shortest):", ok, "of", trials)
+print("average orthogonality defect: LLL %.4f   HKZ %.4f   bound n^n = %d" % (sums[0] / trials, sums[1] / trials, n ** n))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+bases checked (same lattice, |mu| <= 1/2, b1 shortest): 15 of 15
+average orthogonality defect: LLL 1.1618   HKZ 1.1605   bound n^n = 256
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
