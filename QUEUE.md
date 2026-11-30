@@ -816,7 +816,7 @@ Additive number theory:
 - [ ] Whittaker model
 - [x] Barnes–Wall lattice
 - [x] Coxeter–Todd lattice
-- [ ] Double lattice
+- [x] Double lattice
 - [x] Ehrhart polynomial
 - [x] II25,1
 - [x] Integer lattice

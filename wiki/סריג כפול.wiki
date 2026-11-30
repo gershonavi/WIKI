@@ -1,0 +1,52 @@
+ב[[מתמטיקה]], ובמיוחד ב[[גאומטריה]], '''סריג כפול''' (באנגלית: '''Double lattice''') ב-<math>\mathbb R^n</math> הוא תת-חבורה בדידה של חבורת התנועות האוקלידיות, המורכבת מהזזות ומשיקופים נקודתיים בלבד, כך שתת-החבורה של ההזזות היא [[סריג (גאומטריה)|סריג]]. המסלול של כל נקודה תחת פעולת סריג כפול הוא איחוד של שני סריגי בראווה, הקשורים זה לזה בשיקוף נקודתי. סריג כפול בשני ממדים הוא חבורת טפטים מטיפוס p2; בשלושה ממדים, סריג כפול הוא חבורת מרחב מטיפוס <math>P\bar1</math> (בסימון הבין-לאומי).
+
+== אריזת סריג כפול ==
+אריזה שאפשר לתאר כמסלול של גוף תחת פעולה של סריג כפול נקראת '''אריזת סריג כפול'''. במקרים רבים צפיפות האריזה הגבוהה ביותר הידועה של גוף מושגת על ידי סריג כפול; דוגמאות לכך הן המחומש, המשובע והמתושע המשוכללים,{{הערה|name=dg|1=<span dir="ltr">J. de Graaf, R. van Roij, M. Dijkstra, Dense regular packings of irregular nonconvex particles, Phys. Rev. Lett. 107 (2011), 155501, arXiv:1107.0603.</span>|כיווון=שמאל}} והדו-פירמידה המשולשת שוות הצלעות.{{הערה|name=hag|1=<span dir="ltr">A. Haji-Akbari, M. Engel, S. C. Glotzer, Degenerate quasicrystal of hard triangular bipyramids, Phys. Rev. Lett. 107 (2011), 215702, arXiv:1106.5561.</span>|כיווון=שמאל}} ולודז'ימייז' קופרברג וגרג קופרברג הראו שכל גוף קמור מישורי אפשר לארוז בצפיפות <math>\sqrt3/2\approx0.866</math> לפחות בעזרת סריג כפול.{{הערה|name=kk|1=<span dir="ltr">G. Kuperberg, W. Kuperberg, Double-lattice packings of convex bodies in the plane, Discrete Comput. Geom. 5 (1990), 389–397.</span>|כיווון=שמאל}}
+
+האריזה הטובה ביותר הידועה של מחומשים משוכללים שווי גודל במישור היא מבנה סריג כפול המכסה <math>(5-\sqrt5)/3\approx92.131\%</math> מהמישור. בטיוטה שפורסמה ב-2016 הודיעו תומאס הייל ו-וודן קוזנר על הוכחה שאריזת הסריג הכפול של המחומש המשוכלל היא בעלת הצפיפות המיטבית מבין כל האריזות של מחומשים משוכללים במישור.{{הערה|name=hk|1=<span dir="ltr">T. Hales, W. Kusner, Packings of regular pentagons in the plane, arXiv:1602.07220 (2016).</span>|כיווון=שמאל}} אריזה זו משמשת כדוגמה עיטורית בסין לפחות מאז 1900, ובהקשר זה היא נקראה "קרן הקרח המחומשת".{{הערה|name=dye|1=<span dir="ltr">D. S. Dye, Chinese Lattice Designs, Dover (2012), pp. 307–309.</span>|כיווון=שמאל}} נכון ל-2021, ההוכחה של מיטביותה טרם עברה שיפוט ופורסמה.
+
+שוערה ההשערה שמבין כל הצורות הקמורות, למשובע המשוכלל יש צפיפות האריזה הנמוכה ביותר באריזת הסריג הכפול המיטבית שלו, אך הדבר לא הוכח.{{הערה|name=kal|1=<span dir="ltr">Y. Kallus, Pessimal packing shapes, Geom. Topol. 19 (2015), 343–363, arXiv:1305.0289.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד מדגים שמסלול של נקודה תחת סריג כפול הוא איחוד של שני עותקים מוזזים של הסריג, ושהרכבה של שני שיקופים נקודתיים היא הזזה, ומחשב את הקבועים שבערך:
+<div dir="ltr"><pre>
+import numpy as np
+from math import sqrt
+
+# a double lattice: translations by L = Z a + Z b, and the point reflections x -> c + t - x (t in L)
+a, b, c = np.array([1.0, 0.0]), np.array([0.3, 1.1]), np.array([0.45, 0.2])
+Minv = np.linalg.inv(np.column_stack([a, b]))
+def act(g, x):
+    kind, t = g
+    return x + t if kind == "T" else c + t - x
+group = [(k, i * a + j * b) for k in "TR" for i in range(-3, 4) for j in range(-3, 4)]
+p = np.array([0.17, 0.05])
+def in_coset(x, base):                           # is x - base in L?
+    y = Minv @ (x - base)
+    return np.allclose(y, np.round(y), atol=1e-9)
+orbit = [act(g, p) for g in group]
+first = sum(in_coset(x, p) for x in orbit)
+second = sum(in_coset(x, c - p) for x in orbit)
+print("every orbit point lies in L + p or in L + (c - p):", all(in_coset(x, p) or in_coset(x, c - p) for x in orbit),
+      " counts:", first, second)
+
+g1, g2 = ("R", a), ("R", 2 * b)                   # two point reflections compose to a translation
+x = np.array([0.3, -0.7])
+print("composition of two point reflections = translation by", act(g1, act(g2, x)) - x, "(the same for every x:",
+      np.allclose(act(g1, act(g2, x)) - x, act(g1, act(g2, x + 5)) - (x + 5)), ")")
+
+print("density of the double-lattice packing of regular pentagons, (5 - sqrt5)/3 =", (5 - sqrt(5)) / 3)
+print("Kuperberg lower bound for planar convex bodies, sqrt3/2 =", sqrt(3) / 2)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+every orbit point lies in L + p or in L + (c - p): True  counts: 49 49
+composition of two point reflections = translation by [ 0.4 -2.2] (the same for every x: True )
+density of the double-lattice packing of regular pentagons, (5 - sqrt5)/3 = 0.9213106741667367
+Kuperberg lower bound for planar convex bodies, sqrt3/2 = 0.8660254037844386
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]
