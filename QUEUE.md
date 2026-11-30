@@ -1073,7 +1073,7 @@ Additive number theory:
 - [x] Cassini and Catalan identities
 - [x] Fibonacci coding
 - [ ] Fibonacci cube
-- [ ] Fibonacci polynomials
+- [x] Fibonacci polynomials
 - [ ] Fibonorial
 - [x] Hosoya's triangle
 - [ ] Lucas pseudoprime

@@ -1,0 +1,126 @@
+ב[[מתמטיקה]], '''פולינומי פיבונאצ'י''' (באנגלית: '''Fibonacci polynomials''') הם סדרת פולינומים שאפשר לראות בה הכללה של [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]]. הפולינומים הנוצרים באופן דומה מ[[מספרי לוקאס]] נקראים '''פולינומי לוקאס'''.
+
+== הגדרה ==
+פולינומי פיבונאצ'י מוגדרים על ידי [[נוסחת נסיגה]]:{{הערה|name=bq|1=<span dir="ltr">A. T. Benjamin, J. J. Quinn, Proofs that Really Count, MAA (2003), pp. 141–142 (with the index shifted by 1).</span>|כיווון=שמאל}}
+:<math>F_n(x)=\begin{cases}0&n=0\\1&n=1\\xF_{n-1}(x)+F_{n-2}(x)&n\ge2.\end{cases}</math>
+פולינומי לוקאס משתמשים באותה נוסחת נסיגה עם ערכי התחלה שונים:
+:<math>L_n(x)=\begin{cases}2&n=0\\x&n=1\\xL_{n-1}(x)+L_{n-2}(x)&n\ge2.\end{cases}</math>
+אפשר להגדיר אותם גם לאינדקסים שליליים:
+:<math>F_{-n}(x)=(-1)^{n-1}F_n(x),\qquad L_{-n}(x)=(-1)^nL_n(x).</math>
+נוסחת הנסיגה <math>F_{n+1}=xF_n+F_{n-1}</math> היא מהצורה התלת-איברית <math>p_{n+1}=(A_nx+B_n)p_n-C_np_{n-1}</math> של פולינומים אורתוגונליים, עם <math>A_n=1</math>, <math>B_n=0</math> ו-<math>C_n=-1</math>.{{הערה|name=orth|1=בערך האנגלי נכתב <span dir="ltr"><math>A_n=C_n=1</math></span>. עם הסימן הזה הנוסחה הייתה <span dir="ltr"><math>p_{n+1}=xp_n-p_{n-1}</math></span>, שאינה נוסחת הנסיגה של פולינומי פיבונאצ'י. בנוסחה הנכונה <span dir="ltr"><math>C_n=-1</math></span>, ולכן תנאי משפט פבאר (<span dir="ltr"><math>A_{n-1}A_nC_n>0</math></span>) אינו מתקיים: לפולינומים אין מידת אורתוגונליות חיובית על הישר הממשי. ואכן, האפסים של <span dir="ltr"><math>F_n</math></span> הם המספרים המדומים הטהורים <span dir="ltr"><math>2i\cos(k\pi/n)</math></span>, <span dir="ltr"><math>k=1,\ldots,n-1</math></span>, ולא מספרים ממשיים. הם אורתוגונליים רק במובן המתקבל מפולינומי צ'בישב לאחר החלפת המשתנה <span dir="ltr"><math>x\mapsto-ix/2</math></span>.}}
+
+== דוגמאות ==
+פולינומי פיבונאצ'י הראשונים הם:
+:<math>F_0(x)=0,\ F_1(x)=1,\ F_2(x)=x,\ F_3(x)=x^2+1,\ F_4(x)=x^3+2x,\ F_5(x)=x^4+3x^2+1,\ F_6(x)=x^5+4x^3+3x.</math>
+פולינומי לוקאס הראשונים הם:
+:<math>L_0(x)=2,\ L_1(x)=x,\ L_2(x)=x^2+2,\ L_3(x)=x^3+3x,\ L_4(x)=x^4+4x^2+2,\ L_5(x)=x^5+5x^3+5x,\ L_6(x)=x^6+6x^4+9x^2+2.</math>
+
+== תכונות ==
+* המעלה של <math>F_n</math> היא <math>n-1</math> והמעלה של <math>L_n</math> היא <math>n</math>.
+* מספרי פיבונאצ'י ומספרי לוקאס מתקבלים מהצבת <math>x=1</math> בפולינומים; מספרי פל (ראו [[סדרת פל]]) מתקבלים מהצבת <math>x=2</math> ב-<math>F_n</math>.
+* ה[[פונקציה יוצרת|פונקציות היוצרות]] הרגילות של הסדרות הן
+*:<math>\sum_{n=0}^\infty F_n(x)t^n=\frac t{1-xt-t^2},\qquad\sum_{n=0}^\infty L_n(x)t^n=\frac{2-xt}{1-xt-t^2}.</math>
+* אפשר לבטא את הפולינומים בעזרת [[סדרת לוקאס|סדרות לוקאס]]: <math>F_n(x)=U_n(x,-1)</math>, <math>L_n(x)=V_n(x,-1)</math>.
+* אפשר לבטא אותם גם בעזרת [[פולינומי צ'בישב]] <math>\mathcal T_n(x)</math> ו-<math>\mathcal U_n(x)</math>:
+*:<math>F_n(x)=i^{n-1}\cdot\mathcal U_{n-1}\!\left(\tfrac{-ix}2\right),\qquad L_n(x)=2\cdot i^n\cdot\mathcal T_n\!\left(\tfrac{-ix}2\right),</math>
+*: כאשר <math>i</math> היא היחידה המדומה.
+
+== זהויות ==
+כמקרים פרטיים של סדרות לוקאס, פולינומי פיבונאצ'י מקיימים זהויות רבות, כמו
+:<math>F_{m+n}(x)=F_{m+1}(x)F_n(x)+F_m(x)F_{n-1}(x)</math>
+:<math>L_{m+n}(x)=L_m(x)L_n(x)-(-1)^nL_{m-n}(x)</math>
+:<math>F_{n+1}(x)F_{n-1}(x)-F_n(x)^2=(-1)^n</math>
+:<math>F_{2n}(x)=F_n(x)L_n(x).</math>
+ביטויים סגורים, הדומים לנוסחת בינה, הם
+:<math>F_n(x)=\frac{\alpha(x)^n-\beta(x)^n}{\alpha(x)-\beta(x)},\qquad L_n(x)=\alpha(x)^n+\beta(x)^n,</math>
+כאשר <math>\alpha(x)=\frac{x+\sqrt{x^2+4}}2</math> ו-<math>\beta(x)=\frac{x-\sqrt{x^2+4}}2</math> הם הפתרונות (ב-<math>t</math>) של <math>t^2-xt-1=0</math>.
+
+עבור פולינומי לוקאס, כאשר <math>n>0</math>,
+:<math>L_n(x)=\sum_{k=0}^{\lfloor n/2\rfloor}\frac n{n-k}\binom{n-k}kx^{n-2k}.</math>
+קשר בין פולינומי פיבונאצ'י לבסיס הסטנדרטי של הפולינומים נתון על ידי
+:<math>x^n=F_{n+1}(x)+\sum_{k=1}^{\lfloor n/2\rfloor}(-1)^k\left[\binom nk-\binom n{k-1}\right]F_{n+1-2k}(x).</math>
+למשל,
+:<math>x^4=F_5(x)-3F_3(x)+2F_1(x),\qquad x^5=F_6(x)-4F_4(x)+5F_2(x),</math>
+:<math>x^6=F_7(x)-5F_5(x)+9F_3(x)-5F_1(x),\qquad x^7=F_8(x)-6F_6(x)+14F_4(x)-14F_2(x).</math>
+
+== פירוש קומבינטורי ==
+אם <math>F(n,k)</math> הוא המקדם של <math>x^k</math> ב-<math>F_n(x)</math>, כלומר <math>F_n(x)=\sum_{k=0}^nF(n,k)x^k</math>, אז <math>F(n,k)</math> הוא מספר הדרכים לרצף מלבן <math>(n-1)\times1</math> באבני דומינו <math>2\times1</math> ובריבועים <math>1\times1</math> כך שמשתמשים בדיוק ב-<math>k</math> ריבועים. באופן שקול, <math>F(n,k)</math> הוא מספר הדרכים לכתוב את <math>n-1</math> כסכום סדור של 1 ו-2 בלבד, שבו 1 מופיע בדיוק <math>k</math> פעמים. למשל, <math>F(6,3)=4</math>, ואת 5 אפשר לכתוב בארבע דרכים, <math>1+1+1+2</math>, <math>1+1+2+1</math>, <math>1+2+1+1</math>, <math>2+1+1+1</math>, כסכום של 1 ו-2 שבו 1 מופיע שלוש פעמים. מספירת המופעים של 1 ושל 2 בסכום כזה נובע ש-
+:<math>F(n,k)=\begin{cases}\binom{\frac12(n+k-1)}k&n\not\equiv k\pmod2,\\0&\text{otherwise}.\end{cases}</math>
+כך אפשר לקרוא את המקדמים מתוך [[משולש פסקל]], לאורך האלכסונים של המשולש המיושר לשמאל; סכומי המקדמים הם מספרי פיבונאצ'י.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import Integer, symbols, expand, binomial, chebyshevt, chebyshevu, I, sqrt, simplify, series, nroots, Poly, floor, cos, pi, N as numeric
+x, t = symbols("x t")
+
+Fp = [Integer(0), Integer(1)]; Lp = [Integer(2), x]
+for n in range(2, 30):
+    Fp.append(expand(x * Fp[-1] + Fp[-2])); Lp.append(expand(x * Lp[-1] + Lp[-2]))
+F = lambda n: Fp[n] if n >= 0 else expand((-1)**(-n - 1) * Fp[-n])
+L = lambda n: Lp[n] if n >= 0 else expand((-1)**(-n) * Lp[-n])
+print("F_0..F_6:", Fp[:7]); print("L_0..L_6:", Lp[:7])
+print("negative indices continue the recurrence:", all(expand(F(n) - x * F(n - 1) - F(n - 2)) == 0 and expand(L(n) - x * L(n - 1) - L(n - 2)) == 0 for n in range(-10, 12)))
+print("degrees n-1 and n:", all(Poly(Fp[n], x).degree() == n - 1 and Poly(Lp[n], x).degree() == n for n in range(1, 25)))
+print("x = 1 gives Fibonacci and Lucas numbers:", [Fp[n].subs(x, 1) for n in range(10)], [Lp[n].subs(x, 1) for n in range(10)])
+print("x = 2 gives Pell numbers:", [Fp[n].subs(x, 2) for n in range(10)])
+print("generating functions:", expand(series(t / (1 - x * t - t**2), t, 0, 12).removeO() - sum(Fp[n] * t**n for n in range(12))) == 0,
+      expand(series((2 - x * t) / (1 - x * t - t**2), t, 0, 12).removeO() - sum(Lp[n] * t**n for n in range(12))) == 0)
+print("Chebyshev: F_n = i^(n-1) U_(n-1)(-ix/2), L_n = 2 i^n T_n(-ix/2):",
+      all(expand(I**(n - 1) * chebyshevu(n - 1, -I * x / 2) - Fp[n]) == 0 and expand(2 * I**n * chebyshevt(n, -I * x / 2) - Lp[n]) == 0 for n in range(1, 15)))
+R = range(-8, 9)
+print("F_(m+n) = F_(m+1)F_n + F_m F_(n-1):", all(expand(F(m + n) - F(m + 1) * F(n) - F(m) * F(n - 1)) == 0 for m in R for n in R))
+print("L_(m+n) = L_m L_n - (-1)^n L_(m-n):", all(expand(L(m + n) - L(m) * L(n) + (-1)**(n % 2) * L(m - n)) == 0 for m in R for n in R))
+print("F_(n+1)F_(n-1) - F_n^2 = (-1)^n:", all(expand(F(n + 1) * F(n - 1) - F(n)**2 - (-1)**(n % 2)) == 0 for n in R))
+print("F_2n = F_n L_n:", all(expand(F(2 * n) - F(n) * L(n)) == 0 for n in R))
+a, b = (x + sqrt(x**2 + 4)) / 2, (x - sqrt(x**2 + 4)) / 2
+print("Binet-type formulas:", all(simplify(expand((a**n - b**n) / (a - b)) - Fp[n]) == 0 and simplify(expand(a**n + b**n) - Lp[n]) == 0 for n in range(1, 10)))
+print("L_n = sum n/(n-k) C(n-k,k) x^(n-2k):", all(expand(sum(n * binomial(n - k, k) / (n - k) * x**(n - 2 * k) for k in range(n // 2 + 1)) - Lp[n]) == 0 for n in range(1, 25)))
+print("x^n = F_(n+1) + sum (-1)^k [C(n,k) - C(n,k-1)] F_(n+1-2k):",
+      all(expand(Fp[n + 1] + sum((-1)**k * (binomial(n, k) - binomial(n, k - 1)) * Fp[n + 1 - 2 * k] for k in range(1, n // 2 + 1)) - x**n) == 0 for n in range(0, 25)))
+
+def coef(n, k): return Poly(Fp[n], x).coeff_monomial(x**k)
+def tilings(m, k):                          # tilings of a 1 x m strip by k squares and dominoes
+    if m < 0: return 0
+    if m == 0: return 1 if k == 0 else 0
+    return tilings(m - 1, k - 1) + tilings(m - 2, k)
+print("F(n,k) = number of tilings of an (n-1) x 1 strip with k squares:", all(coef(n, k) == tilings(n - 1, k) for n in range(1, 18) for k in range(n)))
+print("F(n,k) = C((n+k-1)/2, k) if n, k have different parity, else 0:",
+      all(coef(n, k) == (binomial((n + k - 1) // 2, k) if (n - k) % 2 else 0) for n in range(1, 25) for k in range(n)), "; F(6,3) =", coef(6, 3))
+
+# the recurrence F_(n+1) = x F_n + F_(n-1) is p_(n+1) = (A_n x + B_n) p_n - C_n p_(n-1) with A_n = 1, B_n = 0, C_n = -1;
+# the zeros are purely imaginary, 2i cos(k pi / n), so there is no orthogonality measure on the real line
+z = sorted(nroots(Fp[7]), key=lambda r: complex(r).imag)
+print("zeros of F_7:", [complex(r) for r in z])
+print("2i cos(k pi/7), k = 1..6:", sorted([complex(numeric(2 * I * cos(k * pi / 7))) for k in range(1, 7)], key=lambda c: c.imag))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F_0..F_6: [0, 1, x, x**2 + 1, x**3 + 2*x, x**4 + 3*x**2 + 1, x**5 + 4*x**3 + 3*x]
+L_0..L_6: [2, x, x**2 + 2, x**3 + 3*x, x**4 + 4*x**2 + 2, x**5 + 5*x**3 + 5*x, x**6 + 6*x**4 + 9*x**2 + 2]
+negative indices continue the recurrence: True
+degrees n-1 and n: True
+x = 1 gives Fibonacci and Lucas numbers: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34] [2, 1, 3, 4, 7, 11, 18, 29, 47, 76]
+x = 2 gives Pell numbers: [0, 1, 2, 5, 12, 29, 70, 169, 408, 985]
+generating functions: True True
+Chebyshev: F_n = i^(n-1) U_(n-1)(-ix/2), L_n = 2 i^n T_n(-ix/2): True
+F_(m+n) = F_(m+1)F_n + F_m F_(n-1): True
+L_(m+n) = L_m L_n - (-1)^n L_(m-n): True
+F_(n+1)F_(n-1) - F_n^2 = (-1)^n: True
+F_2n = F_n L_n: True
+Binet-type formulas: True
+L_n = sum n/(n-k) C(n-k,k) x^(n-2k): True
+x^n = F_(n+1) + sum (-1)^k [C(n,k) - C(n,k-1)] F_(n+1-2k): True
+F(n,k) = number of tilings of an (n-1) x 1 strip with k squares: True
+F(n,k) = C((n+k-1)/2, k) if n, k have different parity, else 0: True ; F(6,3) = 4
+zeros of F_7: [-1.8019377358048383j, -1.246979603717467j, -0.4450418679126288j, 0.4450418679126288j, 1.246979603717467j, 1.8019377358048383j]
+2i cos(k pi/7), k = 1..6: [-1.8019377358048383j, -1.246979603717467j, -0.4450418679126288j, 0.4450418679126288j, 1.246979603717467j, 1.8019377358048383j]
+</pre></div>
+
+== ראו גם ==
+* [[סדרת לוקאס]]
+* [[הכללות של מספרי פיבונאצ'י]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
