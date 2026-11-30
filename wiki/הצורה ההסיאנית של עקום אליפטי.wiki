@@ -1,0 +1,148 @@
+ב[[גאומטריה]], '''עקום הסיאני''' (באנגלית: '''Hessian curve''') הוא עקום מישורי ממעלה שלישית, הדומה לעלה דקארט, השייך לאלומת הסה. הוא נקרא על שם המתמטיקאי הגרמני אוטו הסה. ב[[קואורדינטות הומוגניות|קואורדינטות פרויקטיביות]], המשוואה של עקום הסיאני היא
+:<math>X^3+Y^3+Z^3-kXYZ=0.</math>
+לכל עקום מישורי ממעלה שלישית לא סינגולרי יש החלפת קואורדינטות פרויקטיביות שמביאה את משוואתו לצורה ההסיאנית (מעל שדה סגור אלגברית). עקומים אלה משמשים בקריפטוגרפיה של עקומים אליפטיים, כי החשבון בייצוג זה מהיר יותר ודורש פחות זיכרון מאשר בצורת ויירשטראס הסטנדרטית.{{הערה|name=jq|1=<span dir="ltr">M. Joye, J.-J. Quisquater, Hessian elliptic curves and side-channel attacks, CHES 2001, LNCS 2162, Springer (2001), 402–410.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה, ונתבונן ב[[עקום אליפטי]] <math>E</math> במקרה הפרטי הבא של צורת ויירשטראס מעל <math>K</math>:
+:<math>Y^2+a_1XY+a_3Y=X^3,</math>
+שהדיסקרימיננטה שלו היא <math>\Delta=a_3^3(a_1^3-27a_3)=a_3^3\delta</math>. אז לנקודה <math>P=(0,0)</math> יש סדר 3: המשיק ל-<math>E</math> ב-<math>P</math> הוא הישר <math>Y=0</math>, החותך את <math>E</math> בריבוי 3 ב-<math>P</math>. להפך, בהינתן נקודה <math>P</math> מסדר 3 על עקום אליפטי <math>E</math>, שניהם מוגדרים מעל <math>K</math>, אפשר להביא את העקום לצורת ויירשטראס עם <math>P=(0,0)</math> כך שהמשיק ב-<math>P</math> הוא <math>Y=0</math>, ואז משוואת העקום היא <math>Y^2+a_1XY+a_3Y=X^3</math> עם <math>a_1,a_3\in K</math>.
+
+כדי לקבל את העקום ההסיאני, יהי <math>\mu</math> שורש של הפולינום
+:<math>T^3-\delta T^2+\frac{\delta^2}3T+a_3\delta^2=0,</math>
+כלומר <math>\mu=\frac{\delta-a_1\delta^{2/3}}3</math>. אם <math>K</math> שדה סופי מסדר <math>q\equiv2\pmod3</math>, לכל איבר של <math>K</math> יש שורש שלישי יחיד; באופן כללי <math>\mu</math> נמצא בהרחבה של <math>K</math>. נגדיר <math>D=\frac{\mu-\delta}\mu</math>; אז העקום
+:<math>C:\ x^3+y^3+z^3=3Dxyz</math>
+(הצורה ההסיאנית הקובית, בקואורדינטות פרויקטיביות), או <math>x^3+y^3+1=3Dxy</math> במישור האפיני (<math>x=X/Z</math>, <math>y=Y/Z</math>), שקול בירציונלית ל-<math>E</math>.{{הערה|name=smart|1=<span dir="ltr">N. P. Smart, The Hessian form of an elliptic curve, CHES 2001, LNCS 2162, Springer (2001), 118–125.</span>|כיווון=שמאל}} כמו כן <math>D^3\ne1</math> (אחרת העקום היה סינגולרי). להפך, החל מהעקום ההסיאני, משוואת ויירשטראס שקולה בירציונלית היא
+:<math>v^2=u^3-27D(D^3+8)u+54(D^6-20D^3-8).</math>
+(הקוד בדוגמה מבצע את המעבר מעל <math>\mathbb F_{1013}</math> עבור <math>Y^2+5XY+7Y=X^3</math>: לשלושת העקומים אותו [[אינווריאנט j|j-אינווריאנט]] ואותו מספר נקודות, 1050. ה-j-אינווריאנט של העקום ההסיאני הוא <math>27D^3(D^3+8)^3/(D^3-1)^3</math>.)
+
+== חוק החבורה ==
+חוק החבורה על עקום אליפטי מוגדר כך: אם שלוש נקודות נמצאות על ישר אחד, סכומן אפס. בעקום ההסיאני משתמשים בנוסחאות קושי–דבואב, והאיבר הנייטרלי הוא הנקודה באינסוף <math>\theta=(1:-1:0)</math> (שהיא ההפכית של עצמה). תהי <math>P=(x_1,y_1)</math> נקודה על העקום. הישר <math>y=-x+(x_1+y_1)</math> עובר דרך <math>P</math> ודרך <math>\theta</math>, ולכן <math>-P</math> היא נקודת החיתוך השלישית של ישר זה עם העקום. החיתוך נותן את התנאי <math>x^2-(x_1+y_1)x+x_1y_1=0</math>, ולכן <math>-P=(y_1,x_1)</math>, או בקואורדינטות פרויקטיביות <math>-P=(Y_1:X_1:Z_1)</math>. בשימושים בקריפטוגרפיה של עקומים אליפטיים ובשיטת העקומים האליפטיים לפירוק ([[אלגוריתם לנסטרה לפירוק בעקומים אליפטיים|ECM]]) צריך לחשב [[כפל סקלרי על עקום אליפטי|כפולות סקלריות]] <math>[n]P</math> בשיטת "הכפל וחבר", ולכן נדרשות נוסחאות חיבור והכפלה.
+
+'''הכפלה.''' אם <math>P=(X_1:Y_1:Z_1)</math>, אז
+:<math>[2]P=\left(Y_1(X_1^3-Z_1^3):X_1(Z_1^3-Y_1^3):Z_1(Y_1^3-X_1^3)\right).</math>
+'''חיבור.''' עבור שתי נקודות שונות <math>P=(X_1:Y_1:Z_1)</math> ו-<math>Q=(X_2:Y_2:Z_2)</math>, הסכום <math>R=P+Q</math> הוא
+:<math>R=\left(Y_1^2X_2Z_2-Y_2^2X_1Z_1:\ X_1^2Y_2Z_2-X_2^2Y_1Z_1:\ Z_1^2X_2Y_2-Z_2^2X_1Y_1\right).</math>
+
+== אלגוריתמים ודוגמאות ==
+ז'ואה וקיסקאטר נתנו אלגוריתם אחד שמשמש גם לחיבור שתי נקודות שונות וגם להכפלה, בזכות הטענה: אם <math>P=(X:Y:Z)</math> נקודה על עקום הסיאני, אז
+:<math>2(X:Y:Z)=(Z:X:Y)+(Y:Z:X),\qquad(2)</math>
+ויתרה מזו <math>(Z:X:Y)\ne(Y:Z:X)</math>. בניגוד לפרמטריזציות אחרות, אין צורך בחיסור כדי לחשב את הנגדי של נקודה, ולכן אותו אלגוריתם חיבור משמש גם לחיסור: <math>(X_1:Y_1:Z_1)-(X_2:Y_2:Z_2)=(X_1:Y_1:Z_1)+(Y_2:X_2:Z_2)</math>. כך, בסידור הקלט לפי (2), אלגוריתם החיבור משמש לחיבור, להכפלה ולחיסור, עם 12 כפלים בלבד ו-7 משתני עזר (כולל 3 משתני התוצאה). לפני המצאת עקומי אדוארדס, זו הייתה השיטה המהירה הידועה לחישוב כפל סקלרי על עקום אליפטי בצורה העמידה בפני התקפות ערוץ צד.{{הערה|name=jq}}
+
+'''דוגמה.''' על העקום <math>X^3+Y^3+Z^3=-3XYZ</math> (כלומר <math>D=-1</math>), הנקודות <math>P_1=(1:0:-1)</math> ו-<math>P_2=(0:-1:1)</math> נמצאות על העקום. נוסחת החיבור נותנת <math>P_1+P_2=(1:-1:0)=\theta</math>; ואכן <math>P_2=(0:1:-1)=-P_1</math>.{{הערה|name=ex|1=בערך האנגלי הסכום מחושב בנוסחה מקוצרת שמניחה <math>Z_1=Z_2=1</math>, אף ש-<math>Z_1=-1</math>, והתוצאה המתקבלת שם, <math>(-1:-1:0)</math>, אינה נקודה על העקום. גם בדוגמת ההכפלה שם, הנקודה <math>(-1:-1:1)</math> והתוצאה <math>(-4:-2:0)</math> אינן על העקום עם <math>d=-1</math> (בדקנו בחישוב).}}
+
+הקוד בדוגמה מוודא מעל <math>\mathbb F_{1013}</math> שנוסחות החיבור וההכפלה נותנות נקודות על העקום, את זהות ז'ואה–קיסקאטר (2), שהנגדי של <math>(X:Y:Z)</math> הוא <math>(Y:X:Z)</math>, ושכפל במספר הנקודות (1050) מעביר כל נקודה ל-<math>\theta</math>.
+
+== קואורדינטות מורחבות ==
+במערכת קואורדינטות נוספת, הנקראת קואורדינטות מורחבות, <math>x</math> ו-<math>y</math> מיוצגים על ידי <math>X,Y,Z,XX,YY,ZZ,XY,YZ,XZ</math> המקיימים <math>x=X/Z</math>, <math>y=Y/Z</math>, <math>XX=X^2</math>, <math>YY=Y^2</math>, <math>ZZ=Z^2</math>, <math>XY=2XY</math>, <math>YZ=2YZ</math>, <math>XZ=2XZ</math>; הן יכולות להאיץ חיבור והכפלה. לזמני ריצה במקרים מסוימים ראו [[טבלת עלויות של פעולות בעקומים אליפטיים]].
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+p = 1013                                   # p = 2 (mod 3): every element has a unique cube root
+cbrt = lambda v: pow(v % p, (2 * p - 1) // 3, p)
+inv = lambda v: pow(v % p, -1, p)
+assert all(cbrt(x) ** 3 % p == x for x in range(p))
+# Weierstrass curve Y^2 + a1 XY + a3 Y = X^3 and the point (0,0)
+def w_add(P, Q, a1, a3):
+    if P is None: return Q
+    if Q is None: return P
+    (x1, y1), (x2, y2) = P, Q
+    if x1 == x2 and (y1 + y2 + a1 * x2 + a3) % p == 0: return None
+    if P == Q: l = (3 * x1 * x1 - a1 * y1) * inv(2 * y1 + a1 * x1 + a3)
+    else: l = (y2 - y1) * inv(x2 - x1)
+    l %= p; x3 = (l * l + a1 * l - x1 - x2) % p
+    return (x3, (-(l + a1) * x3 - (y1 - l * x1) - a3) % p)
+a1, a3 = 5, 7
+P0 = (0, 0)
+print("Y^2 + 5XY + 7Y = X^3 over F_1013: (0,0) has order 3:", w_add(P0, P0, a1, a3) is not None and w_add(w_add(P0, P0, a1, a3), P0, a1, a3) is None)
+def count_hessian(D):            # projective points of X^3 + Y^3 + Z^3 = 3 D XYZ
+    n = sum(1 for x in range(p) for y in range(p) if (x**3 + y**3 + 1 - 3 * D * x * y) % p == 0)
+    n += sum(1 for x in range(p) if (x**3 + 1) % p == 0)        # points at infinity (x : -1 : 0) etc.: X^3 + Y^3 = 0
+    return n
+def count_weier(a1, a3):
+    return 1 + sum(1 for x in range(p) for y in range(p) if (y * y + a1 * x * y + a3 * y - x**3) % p == 0)
+delta = (a1**3 - 27 * a3) % p
+mu = (delta - a1 * cbrt(delta) ** 2) * inv(3) % p
+print("mu = (delta - a1 delta^(2/3))/3 is a root of T^3 - delta T^2 + delta^2/3 T + a3 delta^2:",
+      (mu**3 - delta * mu**2 + delta**2 * inv(3) * mu + a3 * delta**2) % p == 0)
+D = (mu - delta) * inv(mu) % p
+print("D = (mu - delta)/mu =", D, "; D^3 != 1:", pow(D, 3, p) != 1)
+print("#E(F_p) Weierstrass:", count_weier(a1, a3), "; Hessian x^3 + y^3 + 1 = 3Dxy:", count_hessian(D))
+jW = lambda b2, b4, b6: None
+def j_general(a1, a2, a3, a4, a6):
+    b2 = a1 * a1 + 4 * a2; b4 = 2 * a4 + a1 * a3; b6 = a3 * a3 + 4 * a6
+    b8 = a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+    c4 = b2 * b2 - 24 * b4
+    disc = -b2 * b2 * b8 - 8 * b4**3 - 27 * b6 * b6 + 9 * b2 * b4 * b6
+    return c4**3 * inv(disc) % p, disc % p
+jE, discE = j_general(a1, 0, a3, 0, 0)
+jH = 27 * D**3 * (D**3 + 8)**3 * inv((D**3 - 1)**3) % p
+print("discriminant a3^3 (a1^3 - 27 a3) =", discE, "=", a3**3 * (a1**3 - 27 * a3) % p, "; j(E) =", jE, "; j(Hessian) = 27D^3(D^3+8)^3/(D^3-1)^3 =", jH)
+A4, A6 = -27 * D * (D**3 + 8), 54 * (D**6 - 20 * D**3 - 8)
+jV, _ = j_general(0, 0, 0, A4 % p, A6 % p)
+print("v^2 = u^3 - 27D(D^3+8)u + 54(D^6 - 20D^3 - 8): j =", jV, "; #points:", 1 + sum(1 for u in range(p) for v in range(p) if (v * v - u**3 - A4 * u - A6) % p == 0))
+# group law on X^3 + Y^3 + Z^3 = 3D XYZ, neutral (1:-1:0), -(X:Y:Z) = (Y:X:Z)
+def norm(P):
+    X, Y, Z = [c % p for c in P]
+    for c in (Z, Y, X):
+        if c: i = inv(c); return (X * i % p, Y * i % p, Z * i % p)
+    return None
+def h_dbl(P):
+    X, Y, Z = P
+    return norm((Y * (X**3 - Z**3), X * (Z**3 - Y**3), Z * (Y**3 - X**3)))
+def h_add(P, Q):
+    (X1, Y1, Z1), (X2, Y2, Z2) = P, Q
+    return norm((Y1 * Y1 * X2 * Z2 - Y2 * Y2 * X1 * Z1, X1 * X1 * Y2 * Z2 - X2 * X2 * Y1 * Z1, Z1 * Z1 * X2 * Y2 - Z2 * Z2 * X1 * Y1))
+on = lambda P: (P[0]**3 + P[1]**3 + P[2]**3 - 3 * D * P[0] * P[1] * P[2]) % p == 0
+pts = [norm((x, y, 1)) for x in range(p) for y in range(p) if (x**3 + y**3 + 1 - 3 * D * x * y) % p == 0]
+O = norm((1, -1, 0))
+random.seed(1)
+ok_on = all(on(h_add(P, Q)) for P, Q in (random.sample(pts, 2) for _ in range(500)) if h_add(P, Q))
+ok_jq = all(h_dbl(P) == h_add(norm((P[2], P[0], P[1])), norm((P[1], P[2], P[0]))) for P in pts if h_dbl(P) and h_add(norm((P[2], P[0], P[1])), norm((P[1], P[2], P[0]))))
+ok_neg = all(h_add(P, norm((P[1], P[0], P[2]))) in (None, O) for P in pts)
+print("sums lie on the curve:", ok_on, "; Joye-Quisquater 2(X:Y:Z) = (Z:X:Y) + (Y:Z:X):", ok_jq, "; P + (Y:X:Z) degenerates or gives the neutral point:", ok_neg)
+def smul(n, P):
+    R = None
+    for bit in bin(n)[2:]:
+        if R is not None: R = h_dbl(R) if R != O else O
+        if bit == "1":
+            if R is None or R == O: R = P
+            elif R == P: R = h_dbl(P)
+            else:
+                S = h_add(R, P)
+                R = S if S is not None else O
+    return R
+N = count_hessian(D)
+print("[#E] P = neutral for random points P:", all(smul(N, P) == O for P in random.sample(pts, 30)))
+# the examples in the English article, on X^3 + Y^3 + Z^3 = -3XYZ (d = -1)
+onm1 = lambda P: P[0]**3 + P[1]**3 + P[2]**3 + 3 * P[0] * P[1] * P[2] == 0
+print("d = -1: P1 = (1:0:-1) on curve:", onm1((1, 0, -1)), " P2 = (0:-1:1) on curve:", onm1((0, -1, 1)), " claimed sum (-1:-1:0) on curve:", onm1((-1, -1, 0)))
+X1, Y1, Z1, X2, Y2, Z2 = 1, 0, -1, 0, -1, 1
+R = (Y1 * Y1 * X2 * Z2 - Y2 * Y2 * X1 * Z1, X1 * X1 * Y2 * Z2 - X2 * X2 * Y1 * Z1, Z1 * Z1 * X2 * Y2 - Z2 * Z2 * X1 * Y1)
+print("general addition formula gives", R, "on curve:", onm1(R))
+print("doubling example P = (-1:-1:1) on curve:", onm1((-1, -1, 1)), " (-4:-2:0) on curve:", onm1((-4, -2, 0)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Y^2 + 5XY + 7Y = X^3 over F_1013: (0,0) has order 3: True
+mu = (delta - a1 delta^(2/3))/3 is a root of T^3 - delta T^2 + delta^2/3 T + a3 delta^2: True
+D = (mu - delta)/mu = 675 ; D^3 != 1: True
+#E(F_p) Weierstrass: 1050 ; Hessian x^3 + y^3 + 1 = 3Dxy: 1050
+discriminant a3^3 (a1^3 - 27 a3) = 334 = 334 ; j(E) = 783 ; j(Hessian) = 27D^3(D^3+8)^3/(D^3-1)^3 = 783
+v^2 = u^3 - 27D(D^3+8)u + 54(D^6 - 20D^3 - 8): j = 783 ; #points: 1050
+sums lie on the curve: True ; Joye-Quisquater 2(X:Y:Z) = (Z:X:Y) + (Y:Z:X): True ; P + (Y:X:Z) degenerates or gives the neutral point: True
+[#E] P = neutral for random points P: True
+d = -1: P1 = (1:0:-1) on curve: True  P2 = (0:-1:1) on curve: True  claimed sum (-1:-1:0) on curve: False
+general addition formula gives (1, -1, 0) on curve: True
+doubling example P = (-1:-1:1) on curve: False  (-4:-2:0) on curve: False
+</pre></div>
+
+== ראו גם ==
+* [[עקום אדוארדס מפותל]]
+* [[טבלת עלויות של פעולות בעקומים אליפטיים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
+[[קטגוריה:קריפטוגרפיה]]

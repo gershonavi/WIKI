@@ -1,0 +1,131 @@
+ב[[גאומטריה אלגברית]], '''עקומי אדוארדס מפותלים''' (באנגלית: '''twisted Edwards curves''') הם מודלים מישוריים של [[עקום אליפטי|עקומים אליפטיים]], הכללה של [[עקום אדוארדס|עקומי אדוארדס]] שהוצגה על ידי ברנשטיין, בירקנר, ז'ואה, לנגה ופטרס ב-2008.{{הערה|name=bbjlp|1=<span dir="ltr">D. J. Bernstein, P. Birkner, M. Joye, T. Lange, C. Peters, Twisted Edwards curves, AFRICACRYPT 2008, LNCS 5023, Springer (2008), 389–405.</span>|כיווון=שמאל}} הם נקראים על שם המתמטיקאי [[הרולד אדוארדס]]. עקומים אליפטיים חשובים בהצפנה במפתח ציבורי, ועקומי אדוארדס מפותלים הם לב סכמת ה[[חתימה דיגיטלית|חתימה הדיגיטלית]] EdDSA, המציעה ביצועים גבוהים ונמנעת מבעיות אבטחה שהתגלו בסכמות חתימה אחרות.
+
+== הגדרה ==
+עקום אדוארדס מפותל <math>E_{E,a,d}</math> מעל שדה <math>\mathbb K</math> שה[[מאפיין (אלגברה)|מאפיין]] שלו שונה מ-2 הוא עקום מישורי אפיני המוגדר על ידי המשוואה
+:<math>E_{E,a,d}:\ ax^2+y^2=1+dx^2y^2,</math>
+כאשר <math>a,d</math> איברים שונים זה מזה ושונים מאפס של <math>\mathbb K</math>. כל עקום אדוארדס מפותל הוא פיתול של עקום אדוארדס; המקרה הפרטי <math>a=1</math> אינו מפותל, כי העקום מצטמצם לעקום אדוארדס רגיל. כל עקום אדוארדס מפותל שקול [[העתקה רציונלית|בירציונלית]] לעקום אליפטי בצורת מונטגומרי, ולהפך:{{הערה|name=bbjlp}} ההעתקה <math>u=\frac{1+y}{1-y}</math>, <math>v=\frac ux</math> מעבירה אותו לעקום <math>Bv^2=u^3+Au^2+u</math> עם <math>A=\frac{2(a+d)}{a-d}</math>, <math>B=\frac4{a-d}</math> (ראו [[עקום מונטגומרי]]).
+
+== חוק החבורה ==
+=== חיבור ===
+יהי <math>\mathbb K</math> שדה שמאפיינו שונה מ-2, ויהיו <math>(x_1,y_1)</math> ו-<math>(x_2,y_2)</math> נקודות על העקום. סכומן הוא
+:<math>(x_1,y_1)+(x_2,y_2)=\left(\frac{x_1y_2+y_1x_2}{1+dx_1x_2y_1y_2},\ \frac{y_1y_2-ax_1x_2}{1-dx_1x_2y_1y_2}\right).</math>
+האיבר הנייטרלי הוא <math>(0,1)</math>, והנגדי של <math>(x_1,y_1)</math> הוא <math>(-x_1,y_1)</math>. נוסחאות אלה תקפות גם להכפלה. אם <math>a</math> ריבוע ב-<math>\mathbb K</math> ו-<math>d</math> אינו ריבוע, הנוסחאות '''שלמות''': אפשר להשתמש בהן לכל זוג נקודות בלי חריגים, כך שהן עובדות גם להכפלה ומקבלות גם את האיבר הנייטרלי ונגדיים כקלט.{{הערה|name=bbjlp}}
+
+=== הכפלה ===
+אפשר לבצע הכפלה באותה נוסחה בדיוק. אם משתמשים במשוואת העקום, <math>dx^2y^2=ax^2+y^2-1</math>, כדי לפשט את המכנים, מתקבל
+:<math>2(x_1,y_1)=\left(\frac{2x_1y_1}{ax_1^2+y_1^2},\ \frac{y_1^2-ax_1^2}{2-ax_1^2-y_1^2}\right),</math>
+והחזקה במכנים יורדת מ-4 ל-2, מה שמאפשר חישוב יעיל יותר.
+
+=== דוגמה ===
+נתבונן בעקום עם <math>a=3</math> ו-<math>d=2</math> מעל השדה <math>\mathbb F_{1019}</math>: שם 3 ריבוע ו-2 אינו ריבוע (כי <math>1019\equiv3\pmod8</math> ו-<math>1019\equiv11\pmod{12}</math>), ולכן הנוסחאות שלמות. לעקום <math>3x^2+y^2=1+2x^2y^2</math> מעל <math>\mathbb F_{1019}</math> יש 1008 נקודות אפיניות; הקוד בדוגמה מוודא שסכומי נקודות נשארים על העקום ואף פעם לא נתקלים במכנה אפס, שהחיבור אסוציאטיבי, שנוסחת ההכפלה תואמת את נוסחת החיבור, ושההעתקה לצורת מונטגומרי תקינה.{{הערה|name=ex|1=בערך האנגלי מובאת דוגמה מעל הרציונליים עם אותו עקום <math>3x^2+y^2=1+2x^2y^2</math> והנקודות <math>(1,2)</math> ו-<math>(1,-2)</math>. אולם נקודות אלה אינן על העקום (<math>3+4=7\ne9=1+2\cdot4</math>), וגם התוצאה <math>(2/5,1/3)</math> של ההכפלה שם אינה על העקום; נוסחת ההכפלה בנקודה <math>(1,2)</math> נותנת למעשה <math>(4/7,-1/5)</math> (בדקנו בחישוב).}}
+
+== קואורדינטות מורחבות ==
+במערכת קואורדינטות נוספת, נקודה <math>(x,y)</math> על <math>ax^2+y^2=1+dx^2y^2</math> מיוצגת על ידי <math>X,Y,Z,T</math> המקיימים <math>x=X/Z</math>, <math>y=Y/Z</math>, <math>xy=T/Z</math>. הקואורדינטות <math>(X:Y:Z:T)</math> נקראות קואורדינטות אדוארדס מפותלות מורחבות. האיבר הנייטרלי מיוצג על ידי <math>(0:1:1:0)</math>, והנגדי של נקודה הוא <math>(-X:Y:Z:-T)</math>.
+
+== קואורדינטות אדוארדס מפותלות הפוכות ==
+הקואורדינטות <math>(X_1:Y_1:Z_1)</math> נקראות קואורדינטות אדוארדס מפותלות הפוכות על העקום <math>(X^2+aY^2)Z^2=X^2Y^2+dZ^4</math> עם <math>X_1Y_1Z_1\ne0</math>; נקודה זו מתאימה לנקודה האפינית <math>(Z_1/X_1,Z_1/Y_1)</math> על <math>E_{E,a,d}</math>. ברנשטיין ולנגה הציגו קואורדינטות הפוכות אלה עבור המקרה <math>a=1</math>, והבחינו שהן חוסכות זמן בחיבור.
+
+== קואורדינטות אדוארדס מפותלות פרויקטיביות ==
+המשוואה של עקום אדוארדס מפותל פרויקטיבי היא
+:<math>(aX^2+Y^2)Z^2=Z^4+dX^2Y^2.</math>
+עבור <math>Z_1\ne0</math>, הנקודה <math>(X_1:Y_1:Z_1)</math> מייצגת את הנקודה האפינית <math>(x_1=X_1/Z_1,\ y_1=Y_1/Z_1)</math> על <math>E_{E,a,d}</math>. ייצוג עקום אליפטי בצורת אדוארדס מפותלת חוסך זמן בחישובים, גם כשאותו עקום ניתן לייצוג בצורת אדוארדס.
+
+=== חיבור בקואורדינטות פרויקטיביות ===
+החיבור <math>(X_3:Y_3:Z_3)=(X_1:Y_1:Z_1)+(X_2:Y_2:Z_2)</math> עולה 10 כפלים, העלאה אחת בריבוע, 2 כפלים בקבועים (אחד ב-<math>a</math> ואחד ב-<math>d</math>) ו-7 חיבורים:
+:<math>A=Z_1Z_2,\ B=A^2,\ C=X_1X_2,\ D=Y_1Y_2,\ E=dCD,\ F=B-E,\ G=B+E,</math>
+:<math>X_3=AF\big((X_1+Y_1)(X_2+Y_2)-C-D\big),\quad Y_3=AG(D-aC),\quad Z_3=FG.</math>
+
+=== הכפלה בקואורדינטות פרויקטיביות ===
+ההכפלה <math>(X_3:Y_3:Z_3)=2(X_1:Y_1:Z_1)</math> עולה 3 כפלים, 4 העלאות בריבוע, כפל אחד בקבוע <math>a</math> ו-7 חיבורים:
+:<math>B=(X_1+Y_1)^2,\ C=X_1^2,\ D=Y_1^2,\ E=aC,\ F=E+D,\ H=Z_1^2,\ J=F-2H,</math>
+:<math>X_3=(B-C-D)J,\quad Y_3=F(E-D),\quad Z_3=FJ.</math>
+(הקוד בודק ששני האלגוריתמים תואמים את הנוסחאות האפיניות.) לזמני ריצה במקרים מסוימים ראו [[טבלת עלויות של פעולות בעקומים אליפטיים]].
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as Fr
+p = 1019                       # 2 is a non-square (p = 3 mod 8) and 3 a square (p = 11 mod 12)
+def on(P, a, d): x, y = P; return (a * x * x + y * y - 1 - d * x * x * y * y) % p == 0
+def add(P, Q, a, d):
+    (x1, y1), (x2, y2) = P, Q
+    t = d * x1 * x2 * y1 * y2 % p
+    return ((x1 * y2 + y1 * x2) * pow(1 + t, -1, p) % p, (y1 * y2 - a * x1 * x2) * pow(1 - t, -1, p) % p)
+def points(a, d):
+    sq = {}
+    for y in range(p): sq.setdefault(y * y % p, []).append(y)
+    pts = []
+    for x in range(p):
+        # a x^2 + y^2 = 1 + d x^2 y^2  =>  y^2 (1 - d x^2) = 1 - a x^2
+        den = (1 - d * x * x) % p
+        if den == 0: continue
+        r = (1 - a * x * x) * pow(den, -1, p) % p
+        pts += [(x, y) for y in sq.get(r, [])]
+    return pts
+is_sq = lambda v: pow(v % p, (p - 1) // 2, p) == 1
+a, d = 3, 2
+print("p = %d: a = 3 is a square: %s, d = 2 is a non-square: %s" % (p, is_sq(a), not is_sq(d)))
+P = points(a, d)
+print("number of affine points:", len(P), "; all sums of pairs stay on the curve and never hit a zero denominator:",
+      all(on(add(Q, R, a, d), a, d) for Q in P[:60] for R in P[:60]))
+import random; random.seed(5)
+print("associative, (0,1) neutral, -(x,y) = (-x,y):",
+      all(add(add(Q, R, a, d), S, a, d) == add(Q, add(R, S, a, d), a, d) for Q, R, S in (random.sample(P, 3) for _ in range(500)))
+      and all(add(Q, (0, 1), a, d) == Q and add(Q, ((-Q[0]) % p, Q[1]), a, d) == (0, 1) for Q in P))
+def dbl(P, a):
+    x, y = P
+    return (2 * x * y * pow(a * x * x + y * y, -1, p) % p, (y * y - a * x * x) * pow(2 - a * x * x - y * y, -1, p) % p)
+print("doubling formula 2xy/(ax^2+y^2), (y^2-ax^2)/(2-ax^2-y^2) agrees with the addition law:", all(dbl(Q, a) == add(Q, Q, a, d) for Q in P if (a * Q[0]**2 + Q[1]**2) % p and (2 - a * Q[0]**2 - Q[1]**2) % p))
+def proj_add(P1, P2, a, d):
+    (X1, Y1, Z1), (X2, Y2, Z2) = P1, P2
+    A = Z1 * Z2; B = A * A; C = X1 * X2; D = Y1 * Y2; E = d * C * D; F = B - E; G = B + E
+    return (A * F * ((X1 + Y1) * (X2 + Y2) - C - D) % p, A * G * (D - a * C) % p, F * G % p)
+def proj_dbl(P1, a):
+    X1, Y1, Z1 = P1
+    B = (X1 + Y1) ** 2; C = X1 * X1; D = Y1 * Y1; E = a * C; F = E + D; H = Z1 * Z1; J = F - 2 * H
+    return ((B - C - D) * J % p, F * (E - D) % p, F * J % p)
+aff = lambda T: (T[0] * pow(T[2], -1, p) % p, T[1] * pow(T[2], -1, p) % p)
+pr = lambda Q, z: (Q[0] * z % p, Q[1] * z % p, z)
+print("projective addition and doubling algorithms agree with the affine formulas:",
+      all(aff(proj_add(pr(Q, 3), pr(R, 7), a, d)) == add(Q, R, a, d) for Q, R in (random.sample(P, 2) for _ in range(500)))
+      and all(aff(proj_dbl(pr(Q, 5), a)) == add(Q, Q, a, d) for Q in P))
+print("inverted coordinates: (X^2 + aY^2) Z^2 = X^2 Y^2 + d Z^4 for (X:Y:Z) = (1/x : 1/y : 1):",
+      all(((pow(x, -1, p)**2 + a * pow(y, -1, p)**2) - pow(x, -2, p) * pow(y, -2, p) - d) % p == 0 for x, y in P if x and y))
+# Montgomery form B v^2 = u^3 + A u^2 + u with A = 2(a+d)/(a-d), B = 4/(a-d); u = (1+y)/(1-y), v = u/x
+Am = 2 * (a + d) * pow(a - d, -1, p) % p; Bm = 4 * pow(a - d, -1, p) % p
+ok = True
+for x, y in P:
+    if x == 0 or y == 1: continue
+    u = (1 + y) * pow(1 - y, -1, p) % p; v = u * pow(x, -1, p) % p
+    ok &= (Bm * v * v - u**3 - Am * u * u - u) % p == 0
+print("birational map to the Montgomery curve B v^2 = u^3 + A u^2 + u:", ok)
+a, d = Fr(3), Fr(2)
+for pt in [(Fr(1), Fr(2)), (Fr(1), Fr(-2))]:
+    print("over Q: is", pt, "on 3x^2 + y^2 = 1 + 2x^2y^2?", a * pt[0]**2 + pt[1]**2 == 1 + d * pt[0]**2 * pt[1]**2, "(LHS = %s, RHS = %s)" % (a * pt[0]**2 + pt[1]**2, 1 + d * pt[0]**2 * pt[1]**2))
+x, y = Fr(2, 5), Fr(1, 3); print("is (2/5, 1/3) on it?", a * x * x + y * y == 1 + d * x * x * y * y)
+x, y = Fr(1), Fr(2); print("doubling formula at (1, 2) gives", (2 * x * y / (a * x * x + y * y), (y * y - a * x * x) / (2 - a * x * x - y * y)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 1019: a = 3 is a square: True, d = 2 is a non-square: True
+number of affine points: 1008 ; all sums of pairs stay on the curve and never hit a zero denominator: True
+associative, (0,1) neutral, -(x,y) = (-x,y): True
+doubling formula 2xy/(ax^2+y^2), (y^2-ax^2)/(2-ax^2-y^2) agrees with the addition law: True
+projective addition and doubling algorithms agree with the affine formulas: True
+inverted coordinates: (X^2 + aY^2) Z^2 = X^2 Y^2 + d Z^4 for (X:Y:Z) = (1/x : 1/y : 1): True
+birational map to the Montgomery curve B v^2 = u^3 + A u^2 + u: True
+over Q: is (Fraction(1, 1), Fraction(2, 1)) on 3x^2 + y^2 = 1 + 2x^2y^2? False (LHS = 7, RHS = 9)
+over Q: is (Fraction(1, 1), Fraction(-2, 1)) on 3x^2 + y^2 = 1 + 2x^2y^2? False (LHS = 7, RHS = 9)
+is (2/5, 1/3) on it? False
+doubling formula at (1, 2) gives (Fraction(4, 7), Fraction(-1, 5))
+</pre></div>
+
+== ראו גם ==
+* [[עקום אדוארדס]]
+* [[עקום מונטגומרי]]
+* [[טבלת עלויות של פעולות בעקומים אליפטיים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
+[[קטגוריה:קריפטוגרפיה]]
