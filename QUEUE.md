@@ -1052,7 +1052,7 @@ Additive number theory:
 - [ ] Palindromic number
 - [ ] Pandigital number
 - [ ] Parasitic number
-- [ ] Permutable prime
+- [x] Permutable prime
 - [ ] Pernicious number
 - [ ] Repdigit
 - [ ] Reverse divisible number
