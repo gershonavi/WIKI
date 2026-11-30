@@ -604,7 +604,7 @@ Additive number theory:
 - [ ] Szemerédi's theorem
 - [ ] Thomae's formula
 - [x] Turán–Kubilius inequality
-- [ ] Wiener–Ikehara theorem
+- [x] Wiener–Ikehara theorem
 - [x] Zsigmondy's theorem
 - [x] Erdős–Ulam problem
 - [ ] Field with one element

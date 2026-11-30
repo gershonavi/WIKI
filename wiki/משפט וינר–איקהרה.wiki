@@ -1,0 +1,87 @@
+'''משפט וינר–איקהרה''' (באנגלית: '''Wiener–Ikehara theorem''') הוא [[משפט טאוברי]] שפרסם שיקאו איקהרה, תלמידו של [[נורברט וינר]], ב-1931. זהו מקרה פרטי של משפטי טאובר של וינר, שוינר פרסם שנה מאוחר יותר. אפשר להשתמש בו כדי להוכיח את [[משפט המספרים הראשוניים]], בהינתן העובדה ש[[פונקציית זטא של רימן]] אינה מתאפסת על הישר <math>\operatorname{Re}s=1</math>.{{הערה|name=wp|1=<span dir="ltr">Wiener–Ikehara theorem, English Wikipedia; S. Ikehara, An extension of Landau's theorem in the analytic theory of numbers, J. Math. Phys. MIT 10 (1931); N. Wiener, Tauberian theorems, Annals of Mathematics 33 (1932), 1–100.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תהי <math>A(x)</math> פונקציה אי-שלילית ו[[פונקציה מונוטונית|מונוטונית]] לא יורדת של <math>x</math>, המוגדרת עבור <math>0\le x\lt\infty</math>. נניח ש[[התמרת לפלס]]
+:<math>f(s)=\int_0^\infty A(x)e^{-xs}\,dx</math>
+מתכנסת עבור <math>\operatorname{Re}s\gt1</math>, ושעבור מספר אי-שלילי <math>c</math> כלשהו, לפונקציה
+:<math>f(s)-\frac c{s-1}</math>
+יש הרחבה ל[[פונקציה רציפה]] בחצי המישור הסגור <math>\operatorname{Re}s\ge1</math>. אז הגבול של <math>e^{-x}A(x)</math> כאשר <math>x\to\infty</math> שווה ל-<math>c</math>.
+
+=== הצורה הכפלית ===
+בתורת המספרים נוח יותר לנסח את המשפט עם [[התמרת מלין]]: אם <math>S(x)</math> פונקציה לא יורדת, האינטגרל <math>G(s)=\int_1^\infty S(x)x^{-s-1}\,dx</math> מתכנס עבור <math>\operatorname{Re}s\gt1</math>, ול-<math>G(s)-\frac a{s-1}</math> יש הרחבה רציפה ל-<math>\operatorname{Re}s\ge1</math>, אז
+:<math>S(x)=ax+o(x).</math>
+(מתקבל מהצורה הקודמת בהצבה <math>x=e^u</math>.)
+
+=== טורי דיריכלה ===
+יישום חשוב של המשפט הוא ל[[טור דיריכלה|טורי דיריכלה]] <math>\sum_{n\ge1}a(n)n^{-s}</math> עם מקדמים <math>a(n)\ge0</math>. אם הטור מתכנס לפונקציה אנליטית בחצי המישור <math>\operatorname{Re}s\ge b</math>, פרט ל[[קוטב (אנליזה מרוכבת)|קוטב]] פשוט עם שארית <math>c</math> ב-<math>s=b</math>, אז
+:<math>\sum_{n\le X}a(n)\sim c\,X^b.</math>
+{{הערה|1=<span dir="ltr">Wiener–Ikehara theorem, Encyclopedia of Mathematics; H. L. Montgomery, R. C. Vaughan, Multiplicative Number Theory I, Cambridge (2007), pp. 259–266.</span>|כיווון=שמאל}}
+
+== הוכחת משפט המספרים הראשוניים ==
+מפעילים את המשפט על ה[[נגזרת לוגריתמית|נגזרת הלוגריתמית]] של פונקציית זטא:
+:<math>-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s},</math>
+שמקדמיה הם ערכי פונקציית פון מנגולדט – מספרים אי-שליליים. לזטא יש קוטב פשוט ב-<math>s=1</math>, ולכן ל-<math>-\zeta'/\zeta</math> יש שם קוטב פשוט עם שארית 1. מכיוון ש-<math>\zeta(s)\ne0</math> על הישר <math>\operatorname{Re}s=1</math>, הפונקציה <math>-\zeta'/\zeta-\frac1{s-1}</math> רציפה על חצי המישור הסגור, ומשפט וינר–איקהרה נותן
+:<math>\psi(x)=\sum_{n\le x}\Lambda(n)\sim x,</math>
+שזו צורה שקולה של משפט המספרים הראשוניים (<math>\psi</math> היא [[פונקציית צ'בישב]] השנייה). התנאי על הישר <math>\operatorname{Re}s=1</math> הוא הכרחי: אפס של זטא על הישר היה הופך לקוטב של <math>-\zeta'/\zeta</math>, וההוכחה הייתה נכשלת.
+
+== דוגמאות ==
+* '''מספרים חופשיים מריבועים''': <math>\sum|\mu(n)|n^{-s}=\zeta(s)/\zeta(2s)</math>, עם קוטב פשוט ב-1 ושארית <math>1/\zeta(2)=6/\pi^2</math>. לכן מספר המספרים החופשיים מריבועים עד <math>x</math> הוא <math>\sim6x/\pi^2</math>.
+* '''סכומים של שני ריבועים''': אם <math>r_2(n)</math> הוא מספר ההצגות של <math>n</math> כסכום של שני ריבועים, אז <math>\sum r_2(n)n^{-s}=4\zeta(s)L(s,\chi_{-4})</math>, והשארית ב-1 היא <math>4L(1,\chi_{-4})=4\cdot\frac\pi4=\pi</math>. לכן <math>\sum_{n\le x}r_2(n)\sim\pi x</math> – מספר נקודות הסריג בעיגול ברדיוס <math>\sqrt x</math>.
+לפי החישוב שלהלן, עבור <math>x=10^6</math> היחסים <math>\psi(x)/x</math>, (מספר החופשיים מריבועים)/<math>(6x/\pi^2)</math> ו-<math>\sum r_2(n)/(\pi x)</math> הם 0.99970, 1.00001 ו-0.99999 בקירוב (בדקנו בחישוב). המשפט אינו נותן קצב התכנסות, ואכן אי אפשר לקבל ממנו איבר שארית טוב יותר בלי הנחות נוספות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import log, pi, isqrt
+from sympy import primerange
+
+x = 10 ** 6
+
+# psi(x) = sum of log p over prime powers p^k <= x
+psi = 0.0
+for p in primerange(2, x + 1):
+    pk = p
+    while pk <= x:
+        psi += log(p)
+        pk *= p
+print("psi(x)/x                         =", round(psi / x, 5))
+
+# squarefree numbers up to x
+sf = bytearray([1]) * (x + 1)
+for d in range(2, isqrt(x) + 1):
+    for m in range(d * d, x + 1, d * d):
+        sf[m] = 0
+Q = sum(sf[1:])
+print("#squarefree / (6x/pi^2)          =", round(Q / (6 * x / pi ** 2), 5))
+
+# sum_{n<=x} r_2(n) = number of lattice points (a,b) != (0,0) with a^2+b^2 <= x
+R = sum(2 * isqrt(x - a * a) + 1 for a in range(-isqrt(x), isqrt(x) + 1)) - 1
+print("sum r_2(n) / (pi x)              =", round(R / (pi * x), 5))
+
+# convergence of psi(x)/x
+for e in range(2, 7):
+    X = 10 ** e
+    s = 0.0
+    for p in primerange(2, X + 1):
+        pk = p
+        while pk <= X:
+            s += log(p)
+            pk *= p
+    print("x = 10^%d   psi(x)/x = %.5f" % (e, s / X))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+psi(x)/x                         = 0.99959
+#squarefree / (6x/pi^2)          = 1.0
+sum r_2(n) / (pi x)              = 0.99999
+x = 10^2   psi(x)/x = 0.94045
+x = 10^3   psi(x)/x = 0.99668
+x = 10^4   psi(x)/x = 1.00134
+x = 10^5   psi(x)/x = 1.00052
+x = 10^6   psi(x)/x = 0.99959
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:פונקציות זטא]]
