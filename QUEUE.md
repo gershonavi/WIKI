@@ -670,7 +670,7 @@ Additive number theory:
 - [x] Perfect digital invariant
 - [x] Self number
 - [x] Sum-product number
-- [ ] Arithmetic geometry
+- [x] Arithmetic geometry
 - [ ] Complex multiplication of abelian varieties
 - [ ] Anabelian geometry
 - [x] Arithmetic variety
