@@ -615,7 +615,7 @@
 * [מספר נשגב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%A9%D7%92%D7%91.md) – Sublime number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר סופר-פולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%95%D7%A4%D7%A8-%D7%A4%D7%95%D7%9C%D7%94.md) – Super-Poulet number · בקורס: [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md)
 * [מספר סטונהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%95%D7%A0%D7%94%D7%9D.md) – Stoneham number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
-* [מספר סטלה אוקטנגולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%9C%D7%94%20%D7%90%D7%95%D7%A7%D7%98%D7%A0%D7%92%D7%95%D7%9C%D7%94.md)
+* [מספר סטלה אוקטנגולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%9C%D7%94%20%D7%90%D7%95%D7%A7%D7%98%D7%A0%D7%92%D7%95%D7%9C%D7%94.md) – Stella octangula number
 * [מספר סטרובוגרמטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%A8%D7%95%D7%91%D7%95%D7%92%D7%A8%D7%9E%D7%98%D7%99.md) – Strobogrammatic number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר סכום-מכפלה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9B%D7%95%D7%9D-%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.md) – Sum-product number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר סמרנדקה–ולין](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9E%D7%A8%D7%A0%D7%93%D7%A7%D7%94%E2%80%93%D7%95%D7%9C%D7%99%D7%9F.md) – Smarandache–Wellin number

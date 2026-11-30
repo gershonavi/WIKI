@@ -1107,7 +1107,7 @@ Additive number theory:
 - [ ] Pyramidal number
 - [ ] Square pyramidal number
 - [ ] Star number
-- [ ] Stella octangula number
+- [x] Stella octangula number
 - [ ] Tetrahedral number
 - [ ] Catalan pseudoprime
 - [ ] Elliptic pseudoprime
