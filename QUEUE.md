@@ -1054,7 +1054,7 @@ Additive number theory:
 - [ ] Parasitic number
 - [x] Permutable prime
 - [ ] Pernicious number
-- [ ] Repdigit
+- [x] Repdigit
 - [ ] Reverse divisible number
 - [ ] Schizophrenic number
 - [ ] Self-descriptive number
