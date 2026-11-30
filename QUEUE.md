@@ -1067,7 +1067,7 @@ Additive number theory:
 - [ ] Maximum-length sequence
 - [x] Regular paperfolding sequence
 - [ ] Rudin–Shapiro sequence
-- [ ] Sign sequence
+- [x] Sign sequence
 - [ ] Thue–Morse sequence
 - [x] Candido's identity
 - [ ] Cassini and Catalan identities

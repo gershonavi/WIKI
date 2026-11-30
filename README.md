@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1019)
+## ערכים (1020)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -630,6 +630,7 @@
 * [סדרת מיאן–צ'אולה](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%9E%D7%99%D7%90%D7%9F%E2%80%93%D7%A6%27%D7%90%D7%95%D7%9C%D7%94.md) – Mian–Chowla sequence
 * [סדרת סומוס](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%95%D7%9E%D7%95%D7%A1.md) – Somos sequence
 * [סדרת סטנלי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%98%D7%A0%D7%9C%D7%99.md) – Stanley sequence
+* [סדרת סימנים](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A1%D7%99%D7%9E%D7%A0%D7%99%D7%9D.md) – Sign sequence
 * [סדרת פיבונאצ'י אקראית](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%91%D7%95%D7%A0%D7%90%D7%A6%27%D7%99%20%D7%90%D7%A7%D7%A8%D7%90%D7%99%D7%AA.md) – Random Fibonacci sequence
 * [סדרת קואורדינציה](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%95%D7%90%D7%95%D7%A8%D7%93%D7%99%D7%A0%D7%A6%D7%99%D7%94.md) – Coordination sequence
 * [סדרת קולקוסקי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A7%D7%95%D7%9C%D7%A7%D7%95%D7%A1%D7%A7%D7%99.md) – Kolakoski sequence
