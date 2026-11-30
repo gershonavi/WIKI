@@ -533,7 +533,7 @@ Additive number theory:
 - [ ] Noncommutative unique factorization domain
 - [x] Numerical semigroup
 - [ ] P-adic analysis
-- [ ] P-adic distribution
+- [x] P-adic distribution
 - [x] P-adic gamma function
 - [ ] P-adic Teichmüller theory
 - [x] Paley graph

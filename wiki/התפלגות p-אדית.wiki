@@ -1,0 +1,94 @@
+ב[[מתמטיקה]], '''התפלגות p-אדית''' (באנגלית: '''p-adic distribution''') היא אנלוג של התפלגויות רגילות (כלומר פונקציות מוכללות) המקבל ערכים בחוג של [[מספר p-אדי|מספרים p-אדיים]].{{הערה|name=koblitz|1=<span dir="ltr">N. Koblitz, p-adic Numbers, p-adic Analysis, and Zeta-Functions, Graduate Texts in Mathematics 58, Springer, Berlin–New York (1984).</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">P. Colmez, Fontaine's rings and p-adic L-functions, lecture notes (2004).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+אם <math>X</math> [[מרחב טופולוגי]], התפלגות על <math>X</math> עם ערכים ב[[חבורה אבלית]] <math>G</math> היא פונקציה אדיטיבית סופית מהקבוצות הקומפקטיות הפתוחות של <math>X</math> ל-<math>G</math>.{{הערה|ההגדרה בערך באנגלית ניתנת לכל מרחב טופולוגי, אך היא בעלת תוכן רק כשיש מספיק קבוצות קומפקטיות פתוחות, כלומר כש-<math>X</math> אי-קשיר לחלוטין (ובדרך כלל קומפקטי מקומית), כמו <math>\mathbb Z_p</math>, <math>\mathbb Q_p</math> או <math>\mathbb Z_p^\times</math>. למשל ב-<math>\mathbb R</math> הקבוצה הקומפקטית הפתוחה היחידה היא הקבוצה הריקה, ולכן ההתפלגות היחידה היא האפס.}} באופן שקול, אם מגדירים את מרחב פונקציות המבחן כפונקציות הקבועות מקומית, בעלות תומך קומפקטי וערכים שלמים, אז התפלגות היא העתקה אדיטיבית מפונקציות המבחן ל-<math>G</math>. זה דומה מבחינה פורמלית להגדרה הרגילה של התפלגויות, שהן העתקות ליניאריות רציפות ממרחב של פונקציות מבחן על יריעה למספרים הממשיים.
+
+על <math>X=\mathbb Z_p</math> כל קבוצה קומפקטית פתוחה היא איחוד זר סופי של כדורים <math>a+p^n\mathbb Z_p</math>, ולכן התפלגות נקבעת על ידי ערכיה <math>\mu(a+p^n\mathbb Z_p)</math>, בתנאי התאימות
+: <math>\mu(a+p^n\mathbb Z_p)=\sum_{b=0}^{p-1}\mu(a+bp^n+p^{n+1}\mathbb Z_p).</math>
+
+== מידות p-אדיות ==
+מידה p-אדית היא מקרה פרטי של התפלגות p-אדית, בדומה ל[[מידה (מתמטיקה)|מידה]] על מרחב מדיד. התפלגות p-אדית המקבלת ערכים ב[[מרחב נורמי]] נקראת מידה p-אדית אם ערכיה על הקבוצות הקומפקטיות הפתוחות חסומים. מידה מאפשרת לבצע אינטגרציה של כל פונקציה רציפה <math>f:\mathbb Z_p\to\mathbb C_p</math>, כגבול של סכומי רימן <math>\sum_a f(a)\mu(a+p^N\mathbb Z_p)</math>.
+
+== דוגמאות ==
+* '''התפלגות האר''' <math>\mu(a+p^n\mathbb Z_p)=p^{-n}</math> היא התפלגות, אך אינה מידה, שהרי <math>|p^{-n}|_p=p^n</math> אינו חסום. בניגוד למקרה הממשי, אין ל-<math>\mathbb Z_p</math> [[מידת האר]] עם ערכים p-אדיים.
+* '''מידת דיראק''' <math>\delta_x(U)=1</math> אם <math>x\in U</math> ו-0 אחרת היא מידה.
+* '''התפלגויות ברנולי''' של מזור: <math>\mu_k(a+p^n\mathbb Z_p)=p^{n(k-1)}B_k(a/p^n)</math> עבור <math>0\le a<p^n</math>, כאשר <math>B_k</math> [[פולינומי ברנולי|פולינום ברנולי]]. תנאי התאימות נובע מנוסחת הכפל <math>B_k(x)=m^{k-1}\sum_{j=0}^{m-1}B_k\left(\frac{x+j}{m}\right)</math>. אלו אינן מידות, אבל הרגולריזציה <math>E_c(U)=\mu_1(U)-c\,\mu_1(c^{-1}U)</math>, עבור <math>c</math> זר ל-<math>p</math>, היא מידה עם ערכים ב-<math>\mathbb Z_p</math>.{{הערה|<span dir="ltr">B. Mazur, P. Swinnerton-Dyer, Arithmetic of Weil curves, Inventiones Mathematicae 25 (1974), 1–61.</span>|כיווון=שמאל}}
+* האינטגרלים <math>\int_{\mathbb Z_p^\times}x^{k-1}\,dE_c=(1-c^k)(1-p^{k-1})\frac{B_k}{k}</math> הם (עד גורם) ערכי [[פונקציית L p-אדית|פונקציית הזטא ה-p-אדית]] של קובוטה–לאופולדט, ומהם נובעות [[קונגרואנציות קומר]]: מכיוון ש-<math>x^{k-1}</math> ו-<math>x^{k'-1}</math> קרובות זו לזו על <math>\mathbb Z_p^\times</math> כאשר <math>k\equiv k'</math> מודולו <math>(p-1)p^m</math>, גם האינטגרלים קרובים.
+
+הקוד (עם <math>p=5</math> ו-<math>c=2</math>) בודק את תנאי התאימות לכל הדוגמאות, את החסימות, משווה סכומי רימן ברמה <math>5^6</math> לערכים <math>(1-c^k)(1-p^{k-1})B_k/k</math>, ובודק את קונגרואנציות קומר.
+
+== קוד ==
+<div dir="ltr"><pre>
+# p-adic distributions on Z_p: a distribution is determined by values on the balls a + p^n Z_p,
+# subject to the additivity  mu(a + p^n Z_p) = sum_{b = 0}^{p-1} mu(a + b p^n + p^{n+1} Z_p).
+from fractions import Fraction as F
+from sympy import bernoulli, Poly, symbols
+p = 5
+x = symbols('x')
+def vp(q):
+    q = F(q)
+    if q == 0: return 99
+    v, a, b = 0, q.numerator, q.denominator
+    while a % p == 0: a //= p; v += 1
+    while b % p == 0: b //= p; v -= 1
+    return v
+def additive(mu, levels=4):
+    return all(mu(a, n) == sum(mu(a + b * p ** n, n + 1) for b in range(p))
+               for n in range(levels) for a in range(p ** n))
+haar = lambda a, n: F(1, p ** n)
+dirac = lambda a, n, x0=17: F(int((x0 - a) % p ** n == 0))
+Bk = {k: Poly(bernoulli(k, x), x) for k in range(1, 8)}
+def bernoulli_dist(k):
+    """Mazur's Bernoulli distribution mu_k(a + p^n Z_p) = p^{n(k-1)} B_k(a / p^n), 0 <= a < p^n"""
+    return lambda a, n: F(p ** (n * (k - 1))) * F(str(Bk[k].eval(F(a % p ** n, p ** n))))
+print("Haar distribution additive:", additive(haar), "; min valuation of its values up to level 6:", min(vp(haar(0, n)) for n in range(7)), "-> unbounded, not a measure")
+print("Dirac distribution at 17 additive:", additive(dirac), "; values in {0,1}: a measure")
+for k in (1, 2, 3, 4):
+    mu = bernoulli_dist(k)
+    print("Bernoulli distribution mu_%d additive:" % k, additive(mu), "; min valuation on level-4 balls:", min(vp(mu(a, 4)) for a in range(p ** 4)))
+# regularisation: E_c(U) = mu_1(U) - c mu_1(c^{-1} U) is a measure with values in Z_p
+c = 2
+def E(a, n):
+    ci = pow(c, -1, p ** n) if n else 0
+    return bernoulli_dist(1)(a, n) - c * bernoulli_dist(1)((ci * a) % p ** n if n else 0, n)
+print("regularised measure E_%d additive:" % c, additive(E), "; all values p-integral:", all(vp(E(a, n)) >= 0 for n in range(6) for a in range(p ** n)))
+# integrating x^{k-1} over Z_p^* against E_c gives Kubota-Leopoldt values: (1 - c^k)(1 - p^{k-1}) B_k / k
+N = 6
+for k in (2, 4, 6, 8, 10):
+    riemann = sum(F(a) ** (k - 1) * E(a, N) for a in range(p ** N) if a % p)
+    target = (1 - F(c) ** k) * (1 - F(p) ** (k - 1)) * F(str(bernoulli(k))) / k
+    v = vp(riemann - target)
+    print("k = %2d: Riemann sum at level %d agrees with (1-c^k)(1-p^(k-1)) B_k/k" % (k, N), "exactly" if v == 99 else "modulo p^%d" % v)
+# Kummer congruence as a consequence: k = k' mod (p-1) gives close integrals
+for k1, k2 in ((2, 6), (2, 22), (6, 26), (2, 102)):   # k not divisible by p - 1
+    f = lambda k: (1 - F(p) ** (k - 1)) * F(str(bernoulli(k))) / k
+    print("(1 - p^(k-1)) B_k / k for k = %d, %d: difference has valuation %d, and v_p(k2 - k1) + 1 = %d" % (k1, k2, vp(f(k1) - f(k2)), vp(k2 - k1) + 1))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Haar distribution additive: True ; min valuation of its values up to level 6: -6 -> unbounded, not a measure
+Dirac distribution at 17 additive: True ; values in {0,1}: a measure
+Bernoulli distribution mu_1 additive: True ; min valuation on level-4 balls: -4
+Bernoulli distribution mu_2 additive: True ; min valuation on level-4 balls: -4
+Bernoulli distribution mu_3 additive: True ; min valuation on level-4 balls: -4
+Bernoulli distribution mu_4 additive: True ; min valuation on level-4 balls: -4
+regularised measure E_2 additive: True ; all values p-integral: True
+k =  2: Riemann sum at level 6 agrees with (1-c^k)(1-p^(k-1)) B_k/k exactly
+k =  4: Riemann sum at level 6 agrees with (1-c^k)(1-p^(k-1)) B_k/k modulo p^12
+k =  6: Riemann sum at level 6 agrees with (1-c^k)(1-p^(k-1)) B_k/k modulo p^13
+k =  8: Riemann sum at level 6 agrees with (1-c^k)(1-p^(k-1)) B_k/k modulo p^12
+k = 10: Riemann sum at level 6 agrees with (1-c^k)(1-p^(k-1)) B_k/k modulo p^12
+(1 - p^(k-1)) B_k / k for k = 2, 6: difference has valuation 1, and v_p(k2 - k1) + 1 = 1
+(1 - p^(k-1)) B_k / k for k = 2, 22: difference has valuation 2, and v_p(k2 - k1) + 1 = 2
+(1 - p^(k-1)) B_k / k for k = 6, 26: difference has valuation 2, and v_p(k2 - k1) + 1 = 2
+(1 - p^(k-1)) B_k / k for k = 2, 102: difference has valuation 3, and v_p(k2 - k1) + 1 = 3
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית L p-אדית]]
+* [[קונגרואנציות קומר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]
