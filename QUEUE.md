@@ -827,7 +827,7 @@ Additive number theory:
 - [ ] Poisson summation formula
 - [x] Congruence of squares
 - [x] Fermat primality test
-- [ ] Kochanski multiplication
+- [x] Kochanski multiplication
 - [ ] Modulo
 - [x] Pisano period
 - [x] Pocklington's algorithm
