@@ -850,7 +850,7 @@ Additive number theory:
 - [ ] Maass wave form
 - [ ] Maass–Selberg relations
 - [ ] Maass–Shimura operator
-- [ ] Modular unit
+- [x] Modular unit
 - [ ] Overconvergent modular form
 - [ ] Paramodular group
 - [ ] Q-expansion principle
