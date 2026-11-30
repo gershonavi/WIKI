@@ -1,0 +1,84 @@
+ב[[מתמטיקה]], לכל [[פאון|פוליטופ]] שלם (שכל קודקודיו נקודות סריג) מתאים '''פולינום ארהרט''' (באנגלית: '''Ehrhart polynomial'''), המקודד את הקשר בין נפחו של הפוליטופ לבין מספר נקודות הסריג שהוא מכיל. אפשר לראות בתורת פולינומי ארהרט הכללה רב-ממדית של [[משפט פיק]] במישור. הפולינומים נקראים על שם אז'ן ארהרט, שחקר אותם בשנות ה-60.{{הערה|name=wp|1=<span dir="ltr">Ehrhart polynomial, English Wikipedia; M. Beck, S. Robins, Computing the Continuous Discretely, Springer (2007).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>P</math> פוליטופ שלם ממימד <math>d</math> ב-<math>\mathbb R^n</math>. לכל מספר שלם חיובי <math>t</math>, יהי <math>tP</math> המתיחה של <math>P</math> פי <math>t</math> (הכפלת כל קואורדינטה של כל קודקוד ב-<math>t</math>), ויהי
+:<math>L(P,t)=\#\left(tP\cap\mathbb Z^n\right)</math>
+מספר נקודות הסריג בפוליטופ <math>tP</math>. ארהרט הראה ב-1962 ש-<math>L</math> הוא פולינום ממעלה <math>d</math> ב-<math>t</math> עם מקדמים רציונליים:
+:<math>L(P,t)=L_d(P)t^d+L_{d-1}(P)t^{d-1}+\cdots+L_0(P).</math>
+
+== תכונות ==
+* המקדם המוביל <math>L_d(P)</math> הוא ה'''נפח''' של <math>P</math> (יחסית לסריג של המרחב האפיני שלו).
+* המקדם השני <math>L_{d-1}(P)</math> הוא מחצית מסכום הנפחים (המנורמלים) של הפאות ממימד <math>d-1</math> של <math>P</math>.
+* המקדם החופשי <math>L_0(P)</math> הוא ה[[מאפיין אוילר]] של <math>P</math>; עבור פוליטופ קמור סגור הוא שווה ל-1.
+* '''הדדיות ארהרט–מקדונלד''': מספר נקודות הסריג ב'''פנים''' של <math>tP</math> הוא
+:<math>L(P^\circ,t)=(-1)^dL(P,-t).</math>
+* במימד 2, מן התכונות האלה נובע משפט פיק: אם <math>A</math> השטח, <math>B</math> מספר נקודות הסריג על השפה ו-<math>I</math> מספר הנקודות בפנים, אז <math>L(P,t)=At^2+\tfrac B2t+1</math>, ולכן <math>I=L(P,-1)=A-\tfrac B2+1</math>.
+* המקדמים יכולים להיות שליליים: לטטרהדרון של ריב, עם הקודקודים <math>(0,0,0),(1,0,0),(0,1,0),(1,1,r)</math>, פולינום ארהרט הוא <math>\tfrac r6t^3+t^2+\left(2-\tfrac r6\right)t+1</math>, והמקדם של <math>t</math> שלילי כאשר <math>r\ge13</math>. ריצ'רד סטנלי הוכיח לעומת זאת שהמקדמים של "פולינום <math>h^*</math>" – פולינום המונה של הפונקציה היוצרת <math>\sum_tL(P,t)z^t</math> – הם תמיד שלמים אי-שליליים.
+* עבור פוליטופ '''רציונלי''' (שקודקודיו בעלי קואורדינטות רציונליות), <math>L(P,t)</math> הוא '''קוואזי-פולינום''' – פולינום שמקדמיו פונקציות מחזוריות של <math>t</math>.
+
+== דוגמאות ==
+* קוביית היחידה <math>[0,1]^d</math>: המתיחה <math>tP</math> היא קובייה שצלעה <math>t</math>, ובה <math>(t+1)^d</math> נקודות סריג, ולכן <math>L(P,t)=(t+1)^d</math>. בהתאם להדדיות, <math>(-1)^dL(P,-t)=(t-1)^d</math> – מספר הנקודות בפנים.
+* הסימפלקס הסטנדרטי <math>\{x_i\ge0,\ \sum x_i\le1\}</math>: <math>L(P,t)=\binom{t+d}d</math>. עבור <math>d=2</math> אלה ה[[מספר משולשי|מספרים המשולשיים]] <math>1,3,6,10,\dots</math> (בהסטה), ובאופן כללי [[מספר מצולע|מספרים צורניים]] רבים הם פולינומי ארהרט.
+* המשולש עם הקודקודים <math>(0,0),(\tfrac12,0),(0,\tfrac12)</math>, שאינו שלם: <math>L(P,t)=\tfrac18t^2+\tfrac34t+1</math> עבור <math>t</math> זוגי, ו-<math>\tfrac18t^2+\tfrac12t+\tfrac38</math> עבור <math>t</math> אי-זוגי – קוואזי-פולינום עם מחזור 2.
+את כל הנוסחאות האלה בדקנו בספירה ישירה של נקודות הסריג ובאינטרפולציה (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from itertools import product
+import sympy
+from sympy import interpolate, symbols, expand, Rational, binomial
+
+t = symbols('t')
+
+def count_simplex(vertices, s, interior=False):
+    """lattice points in s * conv(vertices) for a full-dimensional simplex, via barycentric coordinates"""
+    d = len(vertices[0])
+    V = [[F(c) * s for c in v] for v in vertices]
+    lo = [min(v[i] for v in V) for i in range(d)]
+    hi = [max(v[i] for v in V) for i in range(d)]
+    # solve x = V0 + sum lam_i (Vi - V0)
+    M = sympy.Matrix([[V[j + 1][i] - V[0][i] for j in range(d)] for i in range(d)])
+    Minv = M.inv()
+    cnt = 0
+    for x in product(*[range(int(lo[i]) - 1, int(hi[i]) + 2) for i in range(d)]):
+        lam = Minv * sympy.Matrix([x[i] - V[0][i] for i in range(d)])
+        lam = list(lam) + [1 - sum(lam)]
+        if (all(l > 0 for l in lam) if interior else all(l >= 0 for l in lam)):
+            cnt += 1
+    return cnt
+
+def ehrhart(vertices, deg):
+    pts = [(s, count_simplex(vertices, s)) for s in range(1, deg + 2)]
+    return expand(interpolate(pts, t))
+
+tri = [(0, 0), (1, 0), (0, 1)]
+print("standard triangle:", ehrhart(tri, 2), "  = binomial(t+2, 2):", expand(binomial(t + 2, 2).expand(func=True)))
+for r in (1, 12, 13, 20):
+    reeve = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, r)]
+    L = ehrhart(reeve, 3)
+    print("Reeve tetrahedron r = %2d:" % r, L)
+    # Ehrhart-Macdonald reciprocity: interior points of tP = (-1)^3 L(-t)
+    assert all(count_simplex(reeve, s, interior=True) == -L.subs(t, -s) for s in range(1, 4))
+print("reciprocity checked for the Reeve tetrahedra, t = 1..3")
+
+half = [(0, 0), (Rational(1, 2), 0), (0, Rational(1, 2))]
+print("rational triangle, t = 1..8:", [count_simplex(half, s) for s in range(1, 9)])
+print("formula               :", [int(F(s * s, 8) + (F(3, 4) * s + 1 if s % 2 == 0 else F(1, 2) * s + F(3, 8))) for s in range(1, 9)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+standard triangle: t**2/2 + 3*t/2 + 1   = binomial(t+2, 2): t**2/2 + 3*t/2 + 1
+Reeve tetrahedron r =  1: t**3/6 + t**2 + 11*t/6 + 1
+Reeve tetrahedron r = 12: 2*t**3 + t**2 + 1
+Reeve tetrahedron r = 13: 13*t**3/6 + t**2 - t/6 + 1
+Reeve tetrahedron r = 20: 10*t**3/3 + t**2 - 4*t/3 + 1
+reciprocity checked for the Reeve tetrahedra, t = 1..3
+rational triangle, t = 1..8: [1, 3, 3, 6, 6, 10, 10, 15]
+formula               : [1, 3, 3, 6, 6, 10, 10, 15]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]

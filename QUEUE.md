@@ -817,7 +817,7 @@ Additive number theory:
 - [ ] Barnes–Wall lattice
 - [ ] Coxeter–Todd lattice
 - [ ] Double lattice
-- [ ] Ehrhart polynomial
+- [x] Ehrhart polynomial
 - [ ] II25,1
 - [ ] Integer lattice
 - [ ] Integer points in convex polyhedra
