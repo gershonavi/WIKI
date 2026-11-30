@@ -760,7 +760,7 @@ Additive number theory:
 - [x] Gijswijt's sequence
 - [x] Göbel's sequence
 - [x] Golomb sequence
-- [ ] Goodstein's theorem
+- [x] Goodstein's theorem
 - [x] Gould's sequence
 - [x] Hemiperfect number
 - [x] Hermite number
