@@ -1,0 +1,96 @@
+'''משפט אקס–קוכן''' (באנגלית: '''Ax–Kochen theorem'''), הקרוי על שם ג'יימס אקס וסיימון קוכן, קובע שלכל שלם חיובי <math>d</math> יש קבוצה סופית <math>Y_d</math> של ראשוניים, כך שאם <math>p</math> ראשוני שאינו ב-<math>Y_d</math>, לכל פולינום הומוגני ממעלה <math>d</math> מעל ה[[מספר p-אדי|מספרים ה-p-אדיים]] ב-<math>d^2+1</math> משתנים לפחות יש אפס לא טריוויאלי.{{הערה|<span dir="ltr">J. Ax, S. Kochen, Diophantine problems over local fields I, American Journal of Mathematics 87 (1965), 605–630.</span>|כיווון=שמאל}}
+
+== ההוכחה ==
+ההוכחה משתמשת רבות בשיטות מ[[לוגיקה מתמטית]], כמו [[תורת המודלים]]. תחילה מוכיחים את המשפט של סרז' לאנג, שלפיו הטענה המקבילה נכונה בשדה <math>\mathbb F_p((t))</math> של [[טור לורן|טורי לורן]] הפורמליים מעל השדה הסופי <math>\mathbb F_p</math>, עם <math>Y_d=\varnothing</math>: לכל פולינום הומוגני ממעלה <math>d</math> ביותר מ-<math>d^2</math> משתנים יש אפס לא טריוויאלי (כלומר <math>\mathbb F_p((t))</math> הוא שדה <math>C_2</math>).
+
+אחר כך מראים שאם לשני שדות הנזליים עם הערכה יש חבורות הערכה ושדות שאריות שקולים אלמנטרית, ושדות השאריות ממאפיין 0, אז השדות שקולים אלמנטרית (כלומר טענה מסדר ראשון נכונה באחד אם ורק אם היא נכונה בשני). מפעילים זאת על שני שדות: אולטרה-מכפלה על כל הראשוניים של השדות <math>\mathbb F_p((t))</math>, ואולטרה-מכפלה על כל הראשוניים של השדות ה-p-אדיים <math>\mathbb Q_p</math>. שדה השאריות של שתיהן הוא אולטרה-מכפלה של השדות <math>\mathbb F_p</math>, ולכן הם איזומורפיים וממאפיין 0, וחבורות ההערכה זהות, ולכן שתי האולטרה-מכפלות שקולות אלמנטרית. (המעבר לאולטרה-מכפלות נועד לכפות על שדה השאריות מאפיין 0; לשדות השאריות של <math>\mathbb F_p((t))</math> ושל <math>\mathbb Q_p</math> יש מאפיין <math>p</math>.)
+
+מהשקילות האלמנטרית של האולטרה-מכפלות נובע שלכל טענה בשפת השדות עם הערכה יש קבוצה סופית <math>Y</math> של ראשוניים חריגים, כך שלכל <math>p</math> מחוץ לה הטענה נכונה ב-<math>\mathbb F_p((t))</math> אם ורק אם היא נכונה ב-<math>\mathbb Q_p</math>. כשמפעילים זאת על הטענה "לכל פולינום הומוגני לא קבוע ממעלה <math>d</math> ב-<math>d^2+1</math> משתנים לפחות יש אפס לא טריוויאלי", יחד עם משפט לאנג, מתקבל משפט אקס–קוכן.
+
+== הוכחה חלופית ==
+יאן דנף מצא הוכחה גאומטרית טהורה להשערה של ז'אן-לואי קולו-טלן המכלילה את משפט אקס–קוכן.{{הערה|<span dir="ltr">J. Denef, Proof of a conjecture of Colliot-Thélène; J. Denef, Geometric proofs of theorems of Ax–Kochen and Ersov (2016).</span>|כיווון=שמאל}}
+
+== ראשוניים חריגים ==
+[[אמיל ארטין]] שיער את המשפט כשהקבוצה החריגה <math>Y_d</math> ריקה (כלומר שכל השדות ה-p-אדיים הם <math>C_2</math>), אבל גי טרז'ניאן מצא את הדוגמה הנגדית ה-2-אדית הבאה עבור <math>d=4</math>.{{הערה|<span dir="ltr">G. Terjanian, Un contre-exemple à une conjecture d'Artin, C. R. Acad. Sci. Paris Sér. A–B 262 (1966), A612; G. Terjanian, Formes p-adiques anisotropes, J. reine angew. Math. 313 (1980), 217–220.</span>|כיווון=שמאל}} נגדיר
+: <math>G(x)=G(x_1,x_2,x_3)=\sum x_i^4-\sum_{i<j}x_i^2x_j^2-x_1x_2x_3(x_1+x_2+x_3).</math>
+אז <math>G</math> שקול ל-1 מודולו 4 אם אחד מה-<math>x_i</math> אי-זוגי, ול-0 מודולו 16 אחרת. מכאן נובע בקלות שלתבנית
+: <math>G(x)+G(y)+G(z)+4G(u)+4G(v)+4G(w)</math>
+ממעלה <math>d=4</math> ב-<math>18>d^2</math> משתנים אין אפסים לא טריוויאליים מעל השלמים ה-2-אדיים (ראו [[משפט בראואר על תבניות]]). מאוחר יותר הראה טרז'ניאן שלכל ראשוני <math>p</math> ולכל <math>d>2</math> שהוא כפולה של <math>p(p-1)</math> יש תבנית מעל המספרים ה-p-אדיים ממעלה <math>d</math> ביותר מ-<math>d^2</math> משתנים בלי אפסים לא טריוויאליים. כלומר, לכל <math>d>2</math>, הקבוצה <math>Y_d</math> מכילה את כל הראשוניים <math>p</math> שעבורם <math>p(p-1)</math> מחלק את <math>d</math>.
+
+בראון (1978) נתן חסם מפורש, אבל גדול מאוד, לקבוצת הראשוניים החריגים. אם המעלה <math>d</math> היא 1, 2 או 3, הקבוצה החריגה ריקה. הית'-בראון (2010) הראה שעבור <math>d=5</math> הקבוצה החריגה חסומה על ידי 13, ווּלִי (2008) הראה שעבור <math>d=7</math> היא חסומה על ידי 883 ועבור <math>d=11</math> על ידי 8053.{{הערה|<span dir="ltr">S. S. Brown, Bounds on transfer principles for algebraically closed and complete discretely valued fields, Memoirs AMS 15 (204) (1978); D. R. Heath-Brown, Zeros of p-adic forms, Proc. London Math. Soc. 100 (2010), 560–584; T. D. Wooley, Artin's conjecture for septic and unidecic forms, Acta Arithmetica 133 (2008), 25–35; C. C. Chang, H. J. Keisler, Model Theory, 3rd ed., Elsevier (1989), Corollary 5.4.19.</span>|כיווון=שמאל}}
+
+== בדיקה מספרית ==
+הקוד בודק את התכונות של <math>G</math> ואת השקילות מודולו 4 שעליה בנוי הטיעון של טרז'ניאן. הוא גם מדגים ששדה השאריות <math>\mathbb F_p</math> הוא <math>C_1</math> ([[משפט שבלה–וורנינג]]: לכל אחת מ-30 תבניות אקראיות ממעלה <math>d</math> ב-<math>d+1</math> משתנים יש אפס), ושגם מעל <math>\mathbb F_3((t))</math> יש תבנית ריבועית ב-<math>d^2=4</math> משתנים, <math>x^2-2y^2-tz^2+2tw^2</math>, בלי אפס לא טריוויאלי, ולכן החסם <math>d^2+1</math> הדוק גם שם.
+
+== קוד ==
+<div dir="ltr"><pre>
+import itertools, random
+
+# 1. Terjanian's quartic: G(x) = 1 (mod 4) if some x_i is odd, and 0 (mod 16) if all are even
+G = lambda a, b, c: a ** 4 + b ** 4 + c ** 4 - (a * a * b * b + b * b * c * c + c * c * a * a) - a * b * c * (a + b + c)
+print("G mod 4 when some x_i is odd:", {G(*x) % 4 for x in itertools.product(range(4), repeat=3) if any(t % 2 for t in x)},
+      "; G mod 16 when all are even:", {G(*x) % 16 for x in itertools.product(range(0, 16, 2), repeat=3)})
+random.seed(2)
+ok = True
+for _ in range(20000):
+    v = [random.randrange(-40, 40) for _ in range(18)]; T = [v[i:i + 3] for i in range(0, 18, 3)]
+    S = sum(G(*t) for t in T[:3]) + 4 * sum(G(*t) for t in T[3:])
+    ok &= S % 4 == sum(1 for t in T[:3] if any(x % 2 for x in t)) % 4
+print("G(x) + G(y) + G(z) + 4(G(u) + G(v) + G(w)) = #(x, y, z with an odd entry) mod 4 on random vectors:", ok)
+
+# 2. Residue fields: F_p is C_1 (Chevalley-Warning): a form of degree d in n > d variables has a nontrivial zero.
+#    Lang: F_p((t)) is C_2. Over both Q_p and F_p((t)) there are anisotropic forms in exactly d^2 variables:
+#    x^2 - a y^2 - pi z^2 + a pi w^2 (pi = p or t).
+def has_zero_mod(form, n, p):
+    return any(form(v) % p == 0 for v in itertools.product(range(p), repeat=n) if any(v))
+for p, d in ((5, 2), (5, 3), (7, 3), (3, 4)):
+    trials, good = 0, 0
+    for _ in range(30):
+        coeffs = {m: random.randrange(p) for m in itertools.combinations_with_replacement(range(d + 1), d)}
+        def form(vec, coeffs=coeffs):
+            total = 0
+            for m, c in coeffs.items():
+                term = c
+                for i in m: term *= vec[i]
+                total += term
+            return total
+        trials += 1; good += has_zero_mod(form, d + 1, p)
+    print("F_%d: random forms of degree %d in %d variables with a nontrivial zero: %d of %d" % (p, d, d + 1, good, trials))
+
+def poly_mul(a, b, p, K):
+    out = [0] * K
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b[:K - i]): out[i + j] = (out[i + j] + x * y) % p
+    return out
+def anisotropic_mod_tk(p, a, K, deg):
+    """search all vectors of polynomials in t of degree < deg over F_p with some constant term nonzero (primitive),
+    for x^2 - a y^2 - t z^2 + a t w^2 = 0 mod t^K; return a solution or None"""
+    polys = list(itertools.product(range(p), repeat=deg))
+    sq = {P: poly_mul(list(P), list(P), p, K) for P in polys}
+    for x, y, z, w in itertools.product(polys, repeat=4):
+        if not any(P[0] for P in (x, y, z, w)): continue
+        val = [(sq[x][k] - a * sq[y][k] - (sq[z][k - 1] if k else 0) + a * (sq[w][k - 1] if k else 0)) % p for k in range(K)]
+        if not any(val): return (x, y, z, w)
+    return None
+print("F_3((t)): x^2 - 2y^2 - t z^2 + 2t w^2 has a primitive zero mod t^2 (search over polynomials of degree < 2):", anisotropic_mod_tk(3, 2, 2, 2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+G mod 4 when some x_i is odd: {1} ; G mod 16 when all are even: {0}
+G(x) + G(y) + G(z) + 4(G(u) + G(v) + G(w)) = #(x, y, z with an odd entry) mod 4 on random vectors: True
+F_5: random forms of degree 2 in 3 variables with a nontrivial zero: 30 of 30
+F_5: random forms of degree 3 in 4 variables with a nontrivial zero: 30 of 30
+F_7: random forms of degree 3 in 4 variables with a nontrivial zero: 30 of 30
+F_3: random forms of degree 4 in 5 variables with a nontrivial zero: 30 of 30
+F_3((t)): x^2 - 2y^2 - t z^2 + 2t w^2 has a primitive zero mod t^2 (search over polynomials of degree < 2): None
+</pre></div>
+
+== ראו גם ==
+* [[משפט בראואר על תבניות]]
+* [[משפט שבלה–וורנינג]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]

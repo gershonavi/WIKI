@@ -565,7 +565,7 @@ Additive number theory:
 - [x] Tate twist
 - [x] Weyl's inequality (number theory)
 - [ ] Artin–Verdier duality
-- [ ] Ax–Kochen theorem
+- [x] Ax–Kochen theorem
 - [x] Behrend's theorem
 - [x] Brauer's theorem on forms
 - [x] Carmichael's theorem
