@@ -1136,7 +1136,7 @@ Additive number theory:
 - [x] Proth prime
 - [x] Quartan prime
 - [ ] Ramanujan prime
-- [ ] Solinas prime
+- [x] Solinas prime
 - [ ] Stern prime
 - [ ] Strong prime
 - [ ] Williams number
