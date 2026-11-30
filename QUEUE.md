@@ -1040,7 +1040,7 @@ Additive number theory:
 - [x] Erdős–Anning theorem
 - [x] Harborth's conjecture
 - [ ] Heronian triangle
-- [ ] Aronson's sequence
+- [x] Aronson's sequence
 - [x] Delicate prime
 - [ ] Digit-reassembly number
 - [x] Dihedral prime
