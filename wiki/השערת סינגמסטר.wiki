@@ -1,0 +1,137 @@
+'''השערת סינגמסטר''' (באנגלית: '''Singmaster's conjecture''') היא השערה בתורת המספרים ה[[קומבינטוריקה|קומבינטורית]], הקרויה על שם המתמטיקאי הבריטי דייוויד סינגמסטר, שהציע אותה ב-1971. לפיה יש חסם עליון סופי לריבוי של הערכים ב[[משולש פסקל]] (מלבד המספר 1, המופיע אינסוף פעמים). ברור שהמספר היחיד המופיע אינסוף פעמים במשולש פסקל הוא 1, כי כל מספר אחר <math>x</math> יכול להופיע רק ב-<math>x+1</math> השורות הראשונות של המשולש.
+
+== ניסוח ==
+יהי <math>N(a)</math> מספר הפעמים שהמספר <math>a>1</math> מופיע במשולש פסקל. ב[[סימון אסימפטוטי|סימון O גדול]], ההשערה היא
+:<math>N(a)=O(1).</math>
+במילים אחרות, יש מספר טבעי <math>M</math> כך ש-<math>N(a)\le M</math> לכל <math>a</math>.
+
+== חסמים ידועים ==
+סינגמסטר (1971) הראה ש-
+:<math>N(a)=O(\log a).</math>{{הערה|name=s71|1=<span dir="ltr">D. Singmaster, How often does an integer occur as a binomial coefficient?, American Mathematical Monthly 78 (1971), 385–386.</span>|כיווון=שמאל}}
+אבוט, [[פאול ארדש|ארדש]] והנסון (1974) שיפרו את ההערכה ל-
+:<math>N(a)=O\!\left(\frac{\log a}{\log\log a}\right).</math>{{הערה|name=aeh|1=<span dir="ltr">H. L. Abbott, P. Erdős, D. Hanson, On the number of times an integer occurs as a binomial coefficient, American Mathematical Monthly 81 (1974), 256–261.</span>|כיווון=שמאל}}
+החסם (הבלתי מותנה) הטוב ביותר הידוע כיום הוא
+:<math>N(a)=O\!\left(\frac{(\log a)(\log\log\log a)}{(\log\log a)^3}\right),</math>
+והוא של קיין (2007).{{הערה|name=kane|1=<span dir="ltr">D. M. Kane, Improved bounds on the number of ways of expressing t as a binomial coefficient, INTEGERS 7 (2007), #A53.</span>|כיווון=שמאל}} אבוט, ארדש והנסון מציינים שבהנחת [[השערת קרמר]] על הפערים בין ראשוניים עוקבים, מתקיים
+:<math>N(a)=O\!\left((\log a)^{2/3+\varepsilon}\right)</math>
+לכל <math>\varepsilon>0</math>.
+
+סינגמסטר (1975) הראה של[[משוואה דיופנטית|משוואה הדיופנטית]]
+:<math>\binom{n+1}{k+1}=\binom n{k+2}</math>
+יש אינסוף פתרונות במשתנים <math>n,k</math>.{{הערה|name=s75|1=<span dir="ltr">D. Singmaster, Repeated binomial coefficients and Fibonacci numbers, Fibonacci Quarterly 13 (1975), 295–298.</span>|כיווון=שמאל}} מכאן שיש אינסוף ערכים במשולש בעלי ריבוי 6 לפחות: לכל <math>i</math> אי-שלילי, מספר <math>a</math> המופיע שש פעמים במשולש פסקל נתון על ידי כל אחד משני הביטויים לעיל עם
+:<math>n=F_{2i+2}F_{2i+3}-1,\qquad k=F_{2i}F_{2i+3}-1,</math>
+כאשר <math>F_j</math> הוא [[סדרת פיבונאצ'י|מספר פיבונאצ'י]] ה-<math>j</math>-י (לפי המוסכמה <math>F_0=0</math>, <math>F_1=1</math>). שני הביטויים מאתרים שתיים מההופעות; שתיים נוספות מופיעות סימטרית במשולש, ושתי ההופעות האחרות הן <math>\binom a1</math> ו-<math>\binom a{a-1}</math>. עבור <math>i=1,2</math> מתקבלים 3003 (<math>n=14,k=4</math>) ו-61218182743304701891431482520 (<math>n=103,k=38</math>).
+
+== דוגמאות אלמנטריות ==
+* 2 מופיע פעם אחת בלבד; כל המספרים השלמים החיוביים הגדולים ממנו מופיעים יותר מפעם אחת.
+* 3, 4 ו-5 מופיעים כל אחד פעמיים; אינסוף מספרים מופיעים בדיוק פעמיים.
+* כל המספרים הראשוניים האי-זוגיים מופיעים פעמיים.
+* 6 מופיע שלוש פעמים, וכך גם כל המקדמים הבינומיים המרכזיים מלבד 1 ו-2 (באופן עקרוני לא נשללת האפשרות שמקדם כזה יופיע חמש, שבע או יותר פעמים, אבל לא ידועה דוגמה כזו).
+* כל המספרים מהצורה <math>\binom p2</math> עבור ראשוני <math>p>3</math> מופיעים ארבע פעמים.
+* אינסוף מספרים מופיעים לפחות שש פעמים (משפחת סינגמסטר לעיל). מספרים המופיעים בדיוק שש פעמים הם למשל:{{הערה|name=six|1=בערך האנגלי נאמר ש"אינסוף מספרים מופיעים בדיוק שש פעמים, ובהם" שש הדוגמאות שלהלן. משפחת סינגמסטר מבטיחה רק ריבוי של 6 '''לפחות''' (האיבר 3003 שבה מופיע שמונה פעמים), ושש הדוגמאות אינן שייכות למשפחה זו; אין לנו מקור לכך שאינסוף מספרים מופיעים בדיוק שש פעמים.}}
+:<math>120=\binom{120}1=\binom{120}{119}=\binom{16}2=\binom{16}{14}=\binom{10}3=\binom{10}7</math>
+:<math>210=\binom{210}1=\binom{210}{209}=\binom{21}2=\binom{21}{19}=\binom{10}4=\binom{10}6</math>
+:<math>1540=\binom{1540}1=\binom{1540}{1539}=\binom{56}2=\binom{56}{54}=\binom{22}3=\binom{22}{19}</math>
+:<math>7140=\binom{7140}1=\binom{7140}{7139}=\binom{120}2=\binom{120}{118}=\binom{36}3=\binom{36}{33}</math>
+:<math>11628=\binom{11628}1=\binom{11628}{11627}=\binom{153}2=\binom{153}{151}=\binom{19}5=\binom{19}{14}</math>
+:<math>24310=\binom{24310}1=\binom{24310}{24309}=\binom{221}2=\binom{221}{219}=\binom{17}8=\binom{17}9</math>
+המספר הבא במשפחה האינסופית של סינגמסטר (הנתונה בעזרת מספרי פיבונאצ'י), שהוא גם המספר הבא בגודלו המופיע שש פעמים או יותר, הוא
+:<math>a=61218182743304701891431482520=\binom a1=\binom a{a-1}=\binom{104}{39}=\binom{104}{65}=\binom{103}{40}=\binom{103}{63}.</math>
+המספר הקטן ביותר המופיע שמונה פעמים – ולמעשה המספר היחיד הידוע המופיע שמונה פעמים – הוא 3003, שגם הוא חבר במשפחה האינסופית של סינגמסטר:
+:<math>3003=\binom{3003}1=\binom{78}2=\binom{15}5=\binom{14}6=\binom{14}8=\binom{15}{10}=\binom{78}{76}=\binom{3003}{3002}.</math>
+לא ידוע אם יש אינסוף מספרים המופיעים שמונה פעמים, ואפילו לא אם יש מספר נוסף על 3003 המופיע שמונה פעמים.
+
+מספר הפעמים ש-<math>n=1,2,3,\ldots</math> מופיע במשולש פסקל הוא
+:∞, 1, 2, 2, 2, 3, 2, 2, 2, 4, 2, 2, 2, 2, 4, 2, 2, 2, 2, 3, 4, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 2, 2, 2, 2, 2, 4, 2, 2, … (סדרה A003016 ב-OEIS).
+לפי אבוט, ארדש והנסון (1974), מספר השלמים שאינם גדולים מ-<math>x</math> ומופיעים יותר מפעמיים במשולש פסקל הוא <math>O(x^{1/2})</math>. (עד <math>10^{12}</math> יש כ-1,436,000 מספרים כאלה, רובם מספרים משולשים <math>\binom n2</math>, לעומת <math>\sqrt{2\cdot10^{12}}\approx1{,}414{,}000</math>.)
+
+המספר הטבעי הקטן ביותר הגדול מ-1 המופיע (לפחות) <math>n</math> פעמים במשולש פסקל הוא
+:2, 3, 6, 10, 120, 120, 3003, 3003, … (סדרה A062527 ב-OEIS).
+המספרים המופיעים לפחות חמש פעמים במשולש פסקל הם
+:1, 120, 210, 1540, 3003, 7140, 11628, 24310, 61218182743304701891431482520, … (סדרה A003015 ב-OEIS).
+מתוכם, אלה השייכים למשפחה האינסופית של סינגמסטר הם
+:1, 3003, 61218182743304701891431482520, … (סדרה A090162 ב-OEIS).
+(הקוד מוצא את כל המספרים עד <math>10^{18}</math> המופיעים לפחות חמש פעמים: הם 120, 210, 1540, 3003, 7140, 11628 ו-24310, וכולם מלבד 3003 מופיעים בדיוק שש פעמים.)
+
+== שאלות פתוחות ==
+לא ידוע אם יש מספר המופיע יותר משמונה פעמים, וגם לא אם יש מספר נוסף על 3003 המופיע שמונה פעמים. החסם העליון הסופי המשוער יכול להיות קטן כמו 8, אבל סינגמסטר חשב שהוא עשוי להיות 10 או 12. לא ידוע גם אם יש מספרים המופיעים בדיוק חמש או בדיוק שבע פעמים.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import comb, isqrt
+from collections import defaultdict
+from sympy import primerange
+
+X = 10**18
+reps = defaultdict(list)            # value -> [(n, k)] with 3 <= k <= n/2, value <= X
+k = 3
+while comb(2 * k, k) <= X:
+    n = 2 * k
+    while (c := comb(n, k)) <= X:
+        reps[c].append((n, k)); n += 1
+    k += 1
+def tri_index(a):                   # n with C(n, 2) = a, or None
+    n = (1 + isqrt(1 + 8 * a)) // 2
+    return n if n * (n - 1) // 2 == a and n >= 4 else None
+def N(a):                           # number of times a > 2 appears in Pascal's triangle (a <= X)
+    pos = [(a, 1), (a, a - 1)]
+    t = tri_index(a)
+    if t: pos += [(t, 2), (t, t - 2)] if t != 4 else [(4, 2)]
+    for n, k in reps.get(a, []):
+        pos += [(n, k)] if 2 * k == n else [(n, k), (n, n - k)]
+    return len(set(pos))
+
+seq = ["inf", 1] + [N(a) for a in range(3, 129)]
+print("multiplicities of 1..128:", seq)
+print("3, 4, 5:", N(3), N(4), N(5), "; odd primes < 10^4 all twice:", all(N(p) == 2 for p in primerange(3, 10**4)))
+print("central coefficients C(2m,m), 2 <= m <= 30, multiplicity 3:", all(N(comb(2 * m, m)) == 3 for m in range(2, 31)))
+print("C(p,2), 5 <= p < 10^5 prime, multiplicity 4:", all(N(comb(p, 2)) == 4 for p in primerange(5, 10**5)))
+
+# all a <= 10^18 with at least five appearances: they need a representation C(n,k) with k >= 3
+big = sorted(a for a in reps if N(a) >= 5)
+print("a <= 10^18 appearing at least 5 times:", [(a, N(a)) for a in big])
+print("multiplicities 5 or 7 below 10^18:", [a for a in big if N(a) in (5, 7)])
+small = {}
+for a in range(2, 10**4):
+    m = N(a) if a > 2 else 1
+    for j in range(1, m + 1):
+        small.setdefault(j, a)
+print("smallest a > 1 appearing at least j times, j = 1..8:", [small.get(j, next(b for b in big if N(b) >= j)) for j in range(1, 9)])
+
+# Singmaster's family: C(n+1, k+1) = C(n, k+2) with n = F(2i+2)F(2i+3) - 1, k = F(2i)F(2i+3) - 1
+F = [0, 1]
+while len(F) < 40: F.append(F[-1] + F[-2])
+for i in range(1, 5):
+    n, k = F[2*i+2] * F[2*i+3] - 1, F[2*i] * F[2*i+3] - 1
+    a = comb(n + 1, k + 1)
+    print("i = %d: n = %d, k = %d, C(n+1,k+1) = C(n,k+2): %s, a = %s" % (i, n, k, a == comb(n, k + 2), a if a < 10**40 else "%d digits" % len(str(a))))
+print("3003 positions:", sorted({(3003, 1), (3003, 3002)} | {(n, k) for n, k0 in reps[3003] for k in (k0, n - k0)} | {(78, 2), (78, 76)}))
+print("number of a <= 10^12 appearing more than twice: %d ; sqrt(2*10^12) = %d" %
+      (sum(1 for n in range(4, 2 * 10**6) if comb(n, 2) <= 10**12) + sum(1 for a in reps if a <= 10**12 and not tri_index(a)), isqrt(2 * 10**12)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+multiplicities of 1..128: ['inf', 1, 2, 2, 2, 3, 2, 2, 2, 4, 2, 2, 2, 2, 4, 2, 2, 2, 2, 3, 4, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 6, 2, 2, 2, 2, 2, 4, 2, 2]
+3, 4, 5: 2 2 2 ; odd primes < 10^4 all twice: True
+central coefficients C(2m,m), 2 <= m <= 30, multiplicity 3: True
+C(p,2), 5 <= p < 10^5 prime, multiplicity 4: True
+a <= 10^18 appearing at least 5 times: [(120, 6), (210, 6), (1540, 6), (3003, 8), (7140, 6), (11628, 6), (24310, 6)]
+multiplicities 5 or 7 below 10^18: []
+smallest a > 1 appearing at least j times, j = 1..8: [2, 3, 6, 10, 120, 120, 3003, 3003]
+i = 1: n = 14, k = 4, C(n+1,k+1) = C(n,k+2): True, a = 3003
+i = 2: n = 103, k = 38, C(n+1,k+1) = C(n,k+2): True, a = 61218182743304701891431482520
+i = 3: n = 713, k = 271, C(n+1,k+1) = C(n,k+2): True, a = 205 digits
+i = 4: n = 4894, k = 1868, C(n+1,k+1) = C(n,k+2): True, a = 1412 digits
+3003 positions: [(14, 6), (14, 8), (15, 5), (15, 10), (78, 2), (78, 76), (3003, 1), (3003, 3002)]
+number of a <= 10^12 appearing more than twice: 1436112 ; sqrt(2*10^12) = 1414213
+</pre></div>
+
+== ראו גם ==
+* [[משולש פסקל]]
+* [[מקדם בינומי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]
