@@ -34,6 +34,7 @@
 * [שדות סופיים](categories/%D7%A9%D7%93%D7%95%D7%AA%20%D7%A1%D7%95%D7%A4%D7%99%D7%99%D7%9D.md) (8)
 * [תוכנית לנגלנדס](categories/%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md) (8)
 * [חוקרי תורת המספרים](categories/%D7%97%D7%95%D7%A7%D7%A8%D7%99%20%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (7)
+* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (7)
 * [סריניוואסה רמנוג'אן](categories/%D7%A1%D7%A8%D7%99%D7%A0%D7%99%D7%95%D7%95%D7%90%D7%A1%D7%94%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F.md) (7)
 * [תורת החבורות](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%97%D7%91%D7%95%D7%A8%D7%95%D7%AA.md) (7)
 * [אנליזה מרוכבת](categories/%D7%90%D7%A0%D7%9C%D7%99%D7%96%D7%94%20%D7%9E%D7%A8%D7%95%D7%9B%D7%91%D7%AA.md) (6)
@@ -43,7 +44,6 @@
 * [פונקציות אליפטיות](categories/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%95%D7%AA.md) (6)
 * [השערות](categories/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA.md) (5)
 * [יריעות אבליות](categories/%D7%99%D7%A8%D7%99%D7%A2%D7%95%D7%AA%20%D7%90%D7%91%D7%9C%D7%99%D7%95%D7%AA.md) (5)
-* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (5)
 * [סדרות של שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (5)
 * [תורת גלואה](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%92%D7%9C%D7%95%D7%90%D7%94.md) (5)
 * [תורת המספרים החישובית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%97%D7%99%D7%A9%D7%95%D7%91%D7%99%D7%AA.md) (5)
@@ -143,7 +143,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (898)
+## כל הערכים לפי סדר האלף-בית (900)
 
 
 ### א
@@ -578,11 +578,13 @@
 * [מספר לוקאס–קרמייקל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%95%D7%A7%D7%90%D7%A1%E2%80%93%D7%A7%D7%A8%D7%9E%D7%99%D7%99%D7%A7%D7%9C.md) – Lucas–Carmichael number · בקורס: [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md)
 * [מספר לשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%A9%D7%99.md) – Löschian number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר מונית מוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%95%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%9B%D7%9C%D7%9C.md) – Generalized taxicab number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
+* [מספר מחומש ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%9E%D7%A9%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
 * [מספר מחוספס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%A1%D7%A4%D7%A1.md) – Rough number · בקורס: [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
 * [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מלבני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%9C%D7%91%D7%A0%D7%99.md) – Pronic number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מנומס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A0%D7%95%D7%9E%D7%A1.md) – Polite number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מעשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%A9%D7%99.md) – Practical number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
+* [מספר מצולע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered polygonal number
 * [מספר מרושע](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%95%D7%A9%D7%A2.md) – Evil number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מרטנס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%98%D7%A0%D7%A1.md) – Meertens number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר מרסן כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A1%D7%9F%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Double Mersenne number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)

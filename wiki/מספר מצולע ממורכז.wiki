@@ -1,0 +1,113 @@
+ב[[מתמטיקה]], '''המספרים המצולעים הממורכזים''' (באנגלית: '''Centered polygonal numbers''') הם משפחה של סדרות של [[מספר צורני|מספרים צורניים]], שכל אחד מהם נוצר מנקודה מרכזית המוקפת בשכבות מצולעות של נקודות, עם מספר צלעות קבוע. בכל צלע של שכבה יש נקודה אחת יותר מאשר בכל צלע של השכבה הקודמת; לכן, החל מהשכבה המצולעת השנייה, כל שכבה של מספר <math>k</math>-גוני ממורכז מכילה <math>k</math> נקודות יותר מהשכבה הקודמת.
+
+== דוגמאות ==
+כל מספר <math>k</math>-גוני ממורכז בסדרה הוא <math>k</math> כפול ה[[מספר משולשי|מספר המשולשי]] הקודם, ועוד 1. אפשר לנסח זאת בביטוי <math>\frac{kn(n+1)}2+1</math>, כאשר <math>n</math> הוא המקום בסדרה, החל מ-0 עבור ה-1 ההתחלתי. למשל, כל מספר [[מספר ריבועי ממורכז|ריבועי ממורכז]] הוא ארבע פעמים המספר המשולשי הקודם ועוד 1, <math>\frac{4n(n+1)}2+1</math>. הסדרות הן:
+* [[מספר משולשי ממורכז|משולשיים ממורכזים]]: 1, 4, 10, 19, 31, 46, 64, 85, 109, 136, 166, 199, ... (A005448);
+* [[מספר ריבועי ממורכז|ריבועיים ממורכזים]]: 1, 5, 13, 25, 41, 61, 85, 113, 145, 181, 221, 265, ... (A001844), שהם בדיוק סכומי ריבועים עוקבים, <math>n^2+(n-1)^2</math>;
+* [[מספר מחומש ממורכז|מחומשים ממורכזים]]: 1, 6, 16, 31, 51, 76, 106, 141, 181, 226, 276, 331, ... (A005891);
+* [[מספר משושה ממורכז|משושים ממורכזים]]: 1, 7, 19, 37, 61, 91, 127, 169, 217, 271, 331, 397, ... (A003215), שהם בדיוק הפרשי חזקות שלישיות עוקבות, <math>n^3-(n-1)^3</math>;
+* משובעים ממורכזים: 1, 8, 22, 43, 71, 106, 148, 197, 253, 316, 386, 463, ... (A069099);
+* מתומנים ממורכזים: 1, 9, 25, 49, 81, 121, 169, 225, 289, 361, 441, 529, ... (A016754), שהם בדיוק הריבועים האי-זוגיים;
+* מתושעים ממורכזים: 1, 10, 28, 55, 91, 136, 190, 253, 325, 406, 496, 595, ... (A060544), הכוללים את כל [[מספר משוכלל|המספרים המשוכללים]] הזוגיים פרט ל-6;
+* מעושרים ממורכזים: 1, 11, 31, 61, 101, 151, 211, 281, 361, 451, 551, 661, ... (A062786);
+* בעלי 11 צלעות ממורכזים: 1, 12, 34, 67, 111, 166, 232, 309, 397, 496, 606, 727, ... (A069125);
+* בעלי 12 צלעות ממורכזים: 1, 13, 37, 73, 121, 181, 253, 337, 433, 541, 661, 793, ... (A003154), שהם גם המספרים הכוכביים;
+וכן הלאה. כיוון שסכום <math>n</math> המספרים המשושים הממורכזים הראשונים הוא <math>n^3</math>, המספר המשושה הממורכז ה-<math>n</math>-י הוא <math>n^3-(n-1)^3</math>.
+
+== נוסחאות ==
+המספר ה-<math>k</math>-גוני הממורכז ה-<math>n</math>-י מתקבל על ידי הצבת <math>k</math> עותקים של המספר המשולשי ה-<math>(n-1)</math> סביב נקודה מרכזית, ולכן
+:<math>C_{k,n}=\frac{kn}2(n-1)+1.</math>
+ההפרש בין שני מספרים <math>k</math>-גוניים ממורכזים עוקבים, <math>C_{k,n+1}-C_{k,n}</math>, הוא <math>kn</math> (גודל השכבה ה-<math>n</math>), ולכן <math>C_{k,n+1}-C_{k,n-1}=k(2n-1)</math>.{{הערה|name=diff|1=בערך האנגלי נאמר שההפרש בין המספר ה-<math>n</math>-י וה-<math>(n+1)</math>-י הוא <math>k(2n+1)</math>; בחישוב, זהו ההפרש בין מספרים שביניהם מקום אחד, <math>C_{k,n+2}-C_{k,n}</math>.}} המספר ה-<math>k</math>-גוני הממורכז ה-<math>n</math>-י שווה ל[[מספר מצולע|מספר ה-<math>k</math>-גוני הרגיל]] ה-<math>n</math>-י ועוד <math>(n-1)^2</math>.
+
+כמו במספרים המצולעים הרגילים, המספר ה-<math>k</math>-גוני הממורכז הראשון הוא 1, ולכן לכל <math>k</math>, 1 הוא גם <math>k</math>-גוני וגם <math>k</math>-גוני ממורכז. המספר הבא שהוא גם <math>k</math>-גוני וגם <math>k</math>-גוני ממורכז הוא
+:<math>\frac{k^2}2(k-1)+1,</math>
+ולכן 10 הוא גם משולשי וגם משולשי ממורכז, 25 גם ריבועי וגם ריבועי ממורכז, וכן הלאה.
+
+בעוד שמספר ראשוני <math>p</math> אינו יכול להיות מספר מצולע (פרט למקרה הטריוויאלי שבו <math>p</math> הוא המספר ה-<math>p</math>-גוני השני), מספרים מצולעים ממורכזים רבים הם ראשוניים. למעשה, אם <math>k\ge3</math>, <math>k\ne8</math> ו-<math>k\ne9</math>, יש אינסוף מספרים <math>k</math>-גוניים ממורכזים ראשוניים (בהנחת השערת בוניאקובסקי). כיוון שכל המספרים המתומנים הממורכזים הם גם ריבועים, וכל המספרים המתושעים הממורכזים הם גם מספרים משולשיים (ואינם שווים ל-3), אף אחד מהם אינו ראשוני.
+
+== סכום ההופכיים ==
+סכום ההופכיים של המספרים ה-<math>k</math>-גוניים הממורכזים הוא{{הערה|name=oeis|1=<span dir="ltr">"Centered polygonal numbers", OEIS wiki, Table of related formulae and values; N. J. A. Sloane, S. Plouffe, The Encyclopedia of Integer Sequences, Academic Press (1995), Fig. M3826.</span>|כיווון=שמאל}}
+:<math>\sum_{n\ge1}\frac1{C_{k,n}}=\begin{cases}\dfrac{2\pi}{k\sqrt{1-8/k}}\tan\left(\dfrac\pi2\sqrt{1-\frac8k}\right)&k\ne8\\[2ex]\dfrac{\pi^2}8&k=8\end{cases}</math>
+(עבור <math>k\lt8</math> השורש מדומה, והביטוי ממשי בעזרת <math>\tan(ix)=i\tanh x</math>). כל הטענות בערך נבדקו בחישוב.
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+from sympy import isprime
+mp.mp.dps = 30
+
+C = lambda k, n: k * n * (n - 1) // 2 + 1            # n-th centered k-gonal number, C(k, 1) = 1
+P = lambda k, n: ((k - 2) * n * n - (k - 4) * n) // 2  # n-th ordinary k-gonal number
+T = lambda n: n * (n + 1) // 2
+names = {3: "triangular", 4: "square", 5: "pentagonal", 6: "hexagonal", 7: "heptagonal", 8: "octagonal",
+         9: "nonagonal", 10: "decagonal", 11: "hendecagonal", 12: "dodecagonal"}
+for k, name in names.items():
+    print("centered %-13s" % name, [C(k, n) for n in range(1, 13)])
+R = range(1, 1500)
+print("C(k,n) = k T(n-1) + 1:", all(C(k, n) == k * T(n - 1) + 1 for k in range(3, 20) for n in R))
+print("C(k,n+1) - C(k,n) = k n  (the layer sizes grow by k):", all(C(k, n + 1) - C(k, n) == k * n for k in range(3, 20) for n in R))
+print("C(k,n+1) - C(k,n-1) = k(2n-1):", all(C(k, n + 1) - C(k, n - 1) == k * (2 * n - 1) for k in range(3, 20) for n in range(2, 1500)))
+print("C(k,n) = P(k,n) + (n-1)^2:", all(C(k, n) == P(k, n) + (n - 1) ** 2 for k in range(3, 20) for n in R))
+print("centered square = n^2 + (n-1)^2, centered hexagonal = n^3 - (n-1)^3, centered octagonal = (2n-1)^2:",
+      all(C(4, n) == n * n + (n - 1) ** 2 and C(6, n) == n ** 3 - (n - 1) ** 3 and C(8, n) == (2 * n - 1) ** 2 for n in R))
+print("centered nonagonal numbers are triangular:", all(C(9, n) == T(3 * n - 2) for n in R))
+even_perfect = [6, 28, 496, 8128, 33550336]
+cn = {C(9, n) for n in range(1, 5000)}
+print("even perfect numbers among centered nonagonal numbers:", [q for q in even_perfect if q in cn])
+both = []
+for k in range(3, 13):
+    poly = {P(k, n) for n in range(1, 5000)}
+    both.append(next(C(k, n) for n in range(2, 5000) if C(k, n) in poly))
+print("second number that is both k-gonal and centered k-gonal:", both, " formula k^2 (k-1)/2 + 1:",
+      [k * k * (k - 1) // 2 + 1 for k in range(3, 13)])
+print("primes among the first 200 centered k-gonal numbers:",
+      {k: sum(isprime(C(k, n)) for n in range(1, 201)) for k in range(3, 13)})
+for k in (3, 4, 5, 6, 7, 8, 9, 10, 12):
+    s = mp.nsum(lambda n: 1 / mp.mpf(C(k, int(n))), [1, mp.inf])
+    if k == 8:
+        f = mp.pi ** 2 / 8
+    else:
+        r = mp.sqrt(1 - mp.mpf(8) / k)
+        f = mp.re(2 * mp.pi / (k * r) * mp.tan(mp.pi / 2 * r))
+    print("k=%2d: sum of reciprocals %s  formula %s" % (k, mp.nstr(s, 15), mp.nstr(f, 15)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+centered triangular    [1, 4, 10, 19, 31, 46, 64, 85, 109, 136, 166, 199]
+centered square        [1, 5, 13, 25, 41, 61, 85, 113, 145, 181, 221, 265]
+centered pentagonal    [1, 6, 16, 31, 51, 76, 106, 141, 181, 226, 276, 331]
+centered hexagonal     [1, 7, 19, 37, 61, 91, 127, 169, 217, 271, 331, 397]
+centered heptagonal    [1, 8, 22, 43, 71, 106, 148, 197, 253, 316, 386, 463]
+centered octagonal     [1, 9, 25, 49, 81, 121, 169, 225, 289, 361, 441, 529]
+centered nonagonal     [1, 10, 28, 55, 91, 136, 190, 253, 325, 406, 496, 595]
+centered decagonal     [1, 11, 31, 61, 101, 151, 211, 281, 361, 451, 551, 661]
+centered hendecagonal  [1, 12, 34, 67, 111, 166, 232, 309, 397, 496, 606, 727]
+centered dodecagonal   [1, 13, 37, 73, 121, 181, 253, 337, 433, 541, 661, 793]
+C(k,n) = k T(n-1) + 1: True
+C(k,n+1) - C(k,n) = k n  (the layer sizes grow by k): True
+C(k,n+1) - C(k,n-1) = k(2n-1): True
+C(k,n) = P(k,n) + (n-1)^2: True
+centered square = n^2 + (n-1)^2, centered hexagonal = n^3 - (n-1)^3, centered octagonal = (2n-1)^2: True
+centered nonagonal numbers are triangular: True
+even perfect numbers among centered nonagonal numbers: [28, 496, 8128, 33550336]
+second number that is both k-gonal and centered k-gonal: [10, 25, 51, 91, 148, 225, 325, 451, 606, 793]  formula k^2 (k-1)/2 + 1: [10, 25, 51, 91, 148, 225, 325, 451, 606, 793]
+primes among the first 200 centered k-gonal numbers: {3: 45, 4: 61, 5: 31, 6: 71, 7: 43, 8: 0, 9: 0, 10: 86, 11: 30, 12: 80}
+k= 3: sum of reciprocals 1.56706513126405  formula 1.56706513126405
+k= 4: sum of reciprocals 1.44065951997751  formula 1.44065951997751
+k= 5: sum of reciprocals 1.36061316986316  formula 1.36061316986316
+k= 6: sum of reciprocals 1.30528415301358  formula 1.30528415301358
+k= 7: sum of reciprocals 1.26472317168565  formula 1.26472317168565
+k= 8: sum of reciprocals 1.23370055013617  formula 1.23370055013617
+k= 9: sum of reciprocals 1.20919957615615  formula 1.20919957615615
+k=10: sum of reciprocals 1.18935624707056  formula 1.18935624707056
+k=12: sum of reciprocals 1.15917331963217  formula 1.15917331963217
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">E. W. Weisstein, "Centered polygonal number", MathWorld.</span>
+* <span dir="ltr">F. Tapson, The Oxford Mathematics Study Dictionary, 2nd ed., Oxford University Press (1999), pp. 88–89.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]
