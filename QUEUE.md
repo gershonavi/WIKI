@@ -627,7 +627,7 @@ Additive number theory:
 - [x] Elliptic Gauss sum
 - [x] Elliptic unit
 - [ ] Euler system
-- [ ] Explicit reciprocity law
+- [x] Explicit reciprocity law
 - [x] Finite extensions of local fields
 - [ ] Fontaine's period rings
 - [x] Genus character
