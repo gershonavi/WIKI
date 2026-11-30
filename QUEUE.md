@@ -841,7 +841,7 @@ Additive number theory:
 - [x] Automorphic factor
 - [x] Congruence ideal
 - [x] Doi–Naganuma lifting
-- [ ] Drinfeld reciprocity
+- [x] Drinfeld reciprocity
 - [x] Eigencurve
 - [ ] Elliptic cohomology
 - [x] Equianharmonic

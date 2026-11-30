@@ -1244,7 +1244,7 @@
 * [האקספוננט של ארטין–האסה](pages/%D7%94%D7%90%D7%A7%D7%A1%D7%A4%D7%95%D7%A0%D7%A0%D7%98%20%D7%A9%D7%9C%20%D7%90%D7%A8%D7%98%D7%99%D7%9F%E2%80%93%D7%94%D7%90%D7%A1%D7%94.md) – Artin–Hasse exponential
 * [האקספוננט של קרליץ](pages/%D7%94%D7%90%D7%A7%D7%A1%D7%A4%D7%95%D7%A0%D7%A0%D7%98%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%9C%D7%99%D7%A5.md) – Carlitz exponential
 * [הבעיה התשיעית של הילברט](pages/%D7%94%D7%91%D7%A2%D7%99%D7%94%20%D7%94%D7%AA%D7%A9%D7%99%D7%A2%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%99%D7%9C%D7%91%D7%A8%D7%98.md) – Hilbert's ninth problem
-* [הדדיות דרינפלד](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%93%D7%A8%D7%99%D7%A0%D7%A4%D7%9C%D7%93.md)
+* [הדדיות דרינפלד](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%93%D7%A8%D7%99%D7%A0%D7%A4%D7%9C%D7%93.md) – Drinfeld reciprocity
 * [הדדיות ממעלה רביעית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A8%D7%91%D7%99%D7%A2%D7%99%D7%AA.md) – Quartic reciprocity
 * [הדדיות ממעלה שלישית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A9%D7%9C%D7%99%D7%A9%D7%99%D7%AA.md) – Cubic reciprocity
 * [הדדיות ממעלה שמינית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A9%D7%9E%D7%99%D7%A0%D7%99%D7%AA.md) – Octic reciprocity
