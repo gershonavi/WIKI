@@ -1064,7 +1064,7 @@ Additive number theory:
 - [x] Baum–Sweet sequence
 - [x] Ehrenfeucht–Mycielski sequence
 - [x] Fibonacci word
-- [ ] Maximum-length sequence
+- [x] Maximum-length sequence
 - [x] Regular paperfolding sequence
 - [x] Rudin–Shapiro sequence
 - [x] Sign sequence
