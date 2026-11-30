@@ -15,7 +15,7 @@
 אם <math>G</math> חבורה רדוקטיבית מפוצלת ו-<math>U</math> הרדיקל האוניפוטנטי של תת-חבורת בורל <math>B</math>, מודל ויטאקר של הצגה הוא שיכון שלה בהצגה המושרית (הצגת ז'לפנד–גראייב) <math>\operatorname{Ind}_U^G(\chi)</math>, כאשר <math>\chi</math> קרקטר לא מנוון של <math>U</math>, כלומר קרקטר שאינו טריוויאלי על אף אחת מתת-החבורות של השורשים הפשוטים.{{הערה|<span dir="ltr">H. Jacquet, J. Shalika, The Whittaker models of induced representations, Pacific Journal of Mathematics 109 (1983), no. 1, 107–120.</span>|כיווון=שמאל}}
 
 == בדיקה מעל שדה סופי ==
-מעל <math>\mathbb F_q</math>, הצגת ז'לפנד–גראייב <math>\operatorname{Ind}_U^{G}\psi</math> של <math>G=\mathrm{GL}_2(\mathbb F_q)</math> חופשית מריבויים, ומרכיביה הם ההצגות הגנריות: כל ההצגות האי-פריקות פרט לחד-ממדיות. הקוד מחשב את הקרקטר המושרה ישירות עבור <math>q=3,5</math>, ומוצא שממדו <math>(q^2-1)(q-1)</math>, שוה לסכום ממדי ההצגות הגנריות (כל אחת פעם אחת), ושהנורמה <math>\langle\operatorname{Ind},\operatorname{Ind}\rangle</math> שווה למספרן <math>q(q-1)</math>; שני הנתונים יחד מראים שכל הצגה גנרית מופיעה בדיוק פעם אחת.
+מעל <math>\mathbb F_q</math>, הצגת ז'לפנד–גראייב <math>\operatorname{Ind}_U^{G}\psi</math> של <math>G=\mathrm{GL}_2(\mathbb F_q)</math> חופשית מריבויים, ומרכיביה הם ההצגות הגנריות: כל ההצגות האי-פריקות פרט לחד-ממדיות. הקוד מחשב את הקרקטר המושרה ישירות עבור <math>q=3,5</math>, ומוצא שממדו <math>(q^2-1)(q-1)</math>, שווה לסכום ממדי ההצגות הגנריות (כל אחת פעם אחת), ושהנורמה <math>\langle\operatorname{Ind},\operatorname{Ind}\rangle</math> שווה למספרן <math>q(q-1)</math>; שני הנתונים יחד מראים שכל הצגה גנרית מופיעה בדיוק פעם אחת.
 
 == קוד ==
 <div dir="ltr"><pre>
