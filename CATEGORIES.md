@@ -596,7 +596,7 @@
 * [מספר משולשי כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Doubly triangular number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר משולשי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered triangular number
 * [מספר משושה ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%A9%D7%94%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered hexagonal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
-* [מספר מתומן ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
+* [מספר מתומן ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octagonal number
 * [מספר מתועב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A2%D7%91.md) – Odious number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מתושע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A9%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
 * [מספר נוח](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%95%D7%97.md) – Amenable number · בקורס: [שיעור 4](course/04-%D7%97%D7%A9%D7%91%D7%95%D7%9F-%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md)
