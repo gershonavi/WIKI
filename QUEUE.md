@@ -887,7 +887,7 @@ Additive number theory:
 - [ ] Perfect lattice
 - [ ] Tensor product of quadratic forms
 - [ ] U-invariant
-- [ ] Brahmagupta–Fibonacci identity
+- [x] Brahmagupta–Fibonacci identity
 - [ ] Integer triangle
 - [ ] Pythagorean prime
 - [ ] Square (algebra)

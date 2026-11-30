@@ -1,0 +1,80 @@
+ב[[תורת המספרים]], '''הלמה של זולוטרב''' (באנגלית: '''Zolotarev's lemma''') קובעת ש[[סימן לז'נדר]] <math>\left(\frac ap\right)</math>, עבור מספר שלם <math>a</math> מודולו ראשוני אי-זוגי <math>p</math> שאינו מחלק את <math>a</math>, שווה ל[[תמורה (מתמטיקה)|סימן של תמורה]]:
+:<math>\left(\frac ap\right)=\varepsilon(\pi_a),</math>
+כאשר <math>\varepsilon</math> הוא סימן התמורה ו-<math>\pi_a</math> התמורה של מחלקות השאריות השונות מאפס מודולו <math>p</math> המושרית מכפל ב-<math>a</math>.
+
+למשל, ניקח <math>a=2</math> ו-<math>p=7</math>. הריבועים השונים מאפס מודולו 7 הם 1, 2 ו-4, ולכן <math>(2|7)=1</math> ו-<math>(6|7)=-1</math>. לכפל ב-2 על המספרים השונים מאפס מודולו 7 יש הפירוק למחזורים <math>(1,2,4)(3,6,5)</math>, ולכן סימן התמורה הוא 1, שהוא <math>(2|7)</math>. לכפל ב-6 יש הפירוק <math>(1,6)(2,5)(3,4)</math>, שסימנו <math>-1</math>, שהוא <math>(6|7)</math>.
+
+== הוכחה ==
+לכל [[חבורה]] סופית <math>G</math> מסדר <math>n</math> קל לקבוע את הסימן של התמורה <math>\pi_g</math> שמבצע כפל משמאל באיבר <math>g</math>. נתבונן בפעולה של תת-החבורה <math>\langle g\rangle</math> על <math>G</math> דרך <math>\pi_g</math>: התמורה זוגית אלא אם יש מספר אי-זוגי של מסלולים באורך זוגי. אורך כל מסלול שווה לסדר של <math>\langle g\rangle</math>. אם <math>n</math> זוגי, התנאי לכך ש-<math>\pi_g</math> אי-זוגית, כאשר הסדר של <math>g</math> הוא <math>k</math>, הוא ש-<math>n/k</math> יהיה אי-זוגי, כלומר שתת-החבורה <math>\langle g\rangle</math> תהיה בעלת אינדקס אי-זוגי.
+
+נפעיל זאת על חבורת המספרים השונים מאפס מודולו <math>p</math>, שהיא [[חבורה ציקלית]] מסדר <math>p-1</math>. לחזקה ה-<math>j</math>-ית של [[שורש פרימיטיבי]] מודולו <math>p</math> יש אינדקס <math>i=\gcd(j,p-1)</math>. התנאי לכך שמספר שונה מאפס מודולו <math>p</math> הוא אי-שארית ריבועית הוא שהוא חזקה אי-זוגית של שורש פרימיטיבי. לכן הלמה מסתכמת בטענה ש-<math>i</math> אי-זוגי כאשר <math>j</math> אי-זוגי, שהיא נכונה מקל וחומר, ושגם <math>j</math> אי-זוגי כאשר <math>i</math> אי-זוגי, שנכון כי <math>p-1</math> זוגי.
+
+== הוכחה נוספת ==
+אפשר להסיק את הלמה של זולוטרב בקלות מ[[הלמה של גאוס]] ולהפך. נמחיש בדוגמה <math>\left(\frac3{11}\right)</math>. מסדרים את הקבוצה <math>\{1,2,\ldots,p-1\}</math> כמטריצה בת שתי שורות, כך שסכום שני האיברים בכל עמודה הוא אפס מודולו <math>p</math>:
+:<math>\begin{matrix}1&2&3&4&5\\10&9&8&7&6\end{matrix}</math>
+מפעילים את התמורה <math>U:x\mapsto ax\pmod p</math>:
+:<math>\begin{matrix}3&6&9&1&4\\8&5&2&10&7\end{matrix}</math>
+לעמודות עדיין יש התכונה שסכום שני האיברים בכל עמודה הוא אפס מודולו <math>p</math>. עכשיו מפעילים תמורה <math>V</math> המחליפה כל זוג שבו האיבר העליון היה במקור איבר תחתון:
+:<math>\begin{matrix}3&5&2&1&4\\8&6&9&10&7\end{matrix}</math>
+ולבסוף מפעילים תמורה <math>W</math> שמחזירה את המטריצה המקורית. מתקיים <math>W^{-1}=VU</math>. הלמה של זולוטרב אומרת ש-<math>(a/p)=1</math> אם ורק אם התמורה <math>U</math> זוגית; הלמה של גאוס אומרת ש-<math>(a/p)=1</math> אם ורק אם <math>V</math> זוגית (מספר ההחלפות הוא מספר האיברים שעברו את <math>p/2</math>). אבל <math>W</math> זוגית (היא מזיזה עמודות שלמות, כלומר זוגות), ולכן שתי הלמות שקולות עבור <math>a</math> ו-<math>p</math> הנתונים (והשרירותיים).
+
+== סימן יעקובי ==
+אפשר להרחיב את הפירוש של סימן לז'נדר כסימן של תמורה ל[[סימן יעקובי]] <math>\left(\frac an\right)</math>, כאשר <math>a</math> ו-<math>n</math> שלמים זרים ו-<math>n>0</math> אי-זוגי: <math>a</math> הפיך מודולו <math>n</math>, ולכן כפל ב-<math>a</math> על <math>\mathbb Z/n\mathbb Z</math> הוא תמורה, וההכללה של הלמה של זולוטרב היא שסימן יעקובי שווה לסימן של תמורה זו. למשל, לכפל ב-2 על <math>\mathbb Z/21\mathbb Z</math> יש הפירוק
+:<math>(0)(1,2,4,8,16,11)(3,6,12)(5,10,20,19,17,13)(7,14)(9,18,15),</math>
+ולכן סימן התמורה הוא <math>(1)(-1)(1)(-1)(-1)(1)=-1</math>, וסימן יעקובי <math>(2|21)=-1</math>. (שימו לב שכפל ב-2 על היחידות מודולו 21 הוא מכפלה של שני מחזורים באורך 6, ולכן סימנו 1; לכן חשוב להשתמש בכל המספרים מודולו <math>n</math> ולא רק ביחידות.) כאשר <math>n=p</math> ראשוני אי-זוגי ו-<math>a</math> אינו מתחלק ב-<math>p</math>, הכפל ב-<math>a</math> משאיר את 0 במקומו, ולכן לסימן על כל המספרים מודולו <math>p</math> ועל היחידות מודולו <math>p</math> יש אותו ערך; אבל עבור <math>n</math> פריק זה אינו כך, כפי שראינו בדוגמה.
+(בדקנו בחישוב את הלמה לכל <math>p<300</math> ואת ההכללה לסימן יעקובי לכל <math>n<200</math> אי-זוגי.)
+
+== היסטוריה ==
+הלמה הוצגה על ידי יגור איבנוביץ' זולוטרב בהוכחה של חוק ההדדיות הריבועית משנת 1872.{{הערה|name=zol|1=<span dir="ltr">G. Zolotareff, Nouvelle démonstration de la loi de réciprocité de Legendre, Nouvelles Annales de Mathématiques, 2e série, 11 (1872), 354–362.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import legendre_symbol, jacobi_symbol, primerange
+from sympy.combinatorics import Permutation
+def cycles(a, n, units_only=False):
+    elems = [x for x in range(n) if not units_only or __import__("math").gcd(x, n) == 1]
+    seen, out = set(), []
+    for x in elems:
+        if x in seen: continue
+        cyc, y = [], x
+        while y not in seen: seen.add(y); cyc.append(y); y = a * y % n
+        out.append(tuple(cyc))
+    return out
+def sign(cyc): return (-1) ** sum(len(c) - 1 for c in cyc)
+print("mult. by 2 mod 7:", cycles(2, 7)[1:], "sign", sign(cycles(2, 7)), "; (2|7) =", legendre_symbol(2, 7))
+print("mult. by 6 mod 7:", cycles(6, 7)[1:], "sign", sign(cycles(6, 7)), "; (6|7) =", legendre_symbol(6, 7))
+print("Zolotarev: sign = Legendre symbol for all odd primes p < 300 and 1 <= a < p:", all(sign(cycles(a, p)) == legendre_symbol(a, p) for p in primerange(3, 300) for a in range(1, p)))
+print("Jacobi symbol = sign of x -> ax on all of Z/nZ (odd n < 200, gcd(a,n) = 1):",
+      all(sign(cycles(a, n)) == jacobi_symbol(a, n) for n in range(3, 200, 2) for a in range(1, n) if __import__("math").gcd(a, n) == 1))
+print("mult. by 2 on Z/21:", cycles(2, 21), "sign", sign(cycles(2, 21)), "; (2|21) =", jacobi_symbol(2, 21), "; on the units only:", sign(cycles(2, 21, True)))
+p, a = 11, 3
+top, bot = [1, 2, 3, 4, 5], [10, 9, 8, 7, 6]
+U_top, U_bot = [a * x % p for x in top], [a * x % p for x in bot]
+print("3/11: after U:", U_top, U_bot)
+V_top = [t if t <= 5 else b for t, b in zip(U_top, U_bot)]; V_bot = [b if t <= 5 else t for t, b in zip(U_top, U_bot)]
+print("after V:", V_top, V_bot, "; number of swaps (Gauss's lemma count):", sum(1 for t in U_top if t > 5), "; (3|11) =", legendre_symbol(3, 11))
+# signs: W restores the matrix by permuting columns (pairs move together: even), so sign(U) = sign(V)
+swaps = sum(1 for t in U_top if t > 5)
+print("sign(V) = (-1)^swaps =", (-1) ** swaps, "; sign(U) =", sign(cycles(3, 11)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+mult. by 2 mod 7: [(1, 2, 4), (3, 6, 5)] sign 1 ; (2|7) = 1
+mult. by 6 mod 7: [(1, 6), (2, 5), (3, 4)] sign -1 ; (6|7) = -1
+Zolotarev: sign = Legendre symbol for all odd primes p < 300 and 1 <= a < p: True
+Jacobi symbol = sign of x -> ax on all of Z/nZ (odd n < 200, gcd(a,n) = 1): True
+mult. by 2 on Z/21: [(0,), (1, 2, 4, 8, 16, 11), (3, 6, 12), (5, 10, 20, 19, 17, 13), (7, 14), (9, 18, 15)] sign -1 ; (2|21) = -1 ; on the units only: 1
+3/11: after U: [3, 6, 9, 1, 4] [8, 5, 2, 10, 7]
+after V: [3, 5, 2, 1, 4] [8, 6, 9, 10, 7] ; number of swaps (Gauss's lemma count): 2 ; (3|11) = 1
+sign(V) = (-1)^swaps = 1 ; sign(U) = 1
+</pre></div>
+
+== ראו גם ==
+* [[הלמה של גאוס]]
+* [[סימן לז'נדר]]
+* [[משפט ההדדיות הריבועית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]

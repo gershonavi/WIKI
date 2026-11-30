@@ -1,0 +1,67 @@
+'''ראשוני פיתגורי''' (באנגלית: '''Pythagorean prime''') הוא [[מספר ראשוני]] מהצורה <math>4n+1</math>. הראשוניים הפיתגוריים הם בדיוק הראשוניים האי-זוגיים שהם סכום של שני ריבועים; אפיון זה הוא משפט פרמה על [[סכום של שני ריבועים|סכומים של שני ריבועים]]. באופן שקול, לפי [[משפט פיתגורס]], אלה הראשוניים האי-זוגיים <math>p</math> שעבורם <math>\sqrt p</math> הוא אורך היתר של משולש ישר-זווית עם ניצבים שלמים, והם גם הראשוניים <math>p</math> שעבורם <math>p</math> עצמו הוא היתר של משולש פיתגורי פרימיטיבי. למשל, 5 הוא ראשוני פיתגורי: <math>\sqrt5</math> הוא היתר של משולש ישר-זווית עם ניצבים 1 ו-2, ו-5 עצמו הוא היתר של משולש ישר-זווית עם ניצבים 3 ו-4.
+
+== ערכים וצפיפות ==
+הראשוניים הפיתגוריים הראשונים הם
+:5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113, ... (סדרה A002144 ב-OEIS).
+לפי [[משפט דיריכלה]] על סדרות חשבוניות, הסדרה אינסופית. יותר מזה, לכל <math>n</math>, מספרי הראשוניים הפיתגוריים והלא-פיתגוריים עד <math>n</math> שווים בקירוב. אולם מספר הראשוניים הפיתגוריים עד <math>n</math> קטן לעיתים קרובות במקצת ממספר הראשוניים הלא-פיתגוריים; תופעה זו נקראת הטיית צ'בישב.{{הערה|name=rs|1=<span dir="ltr">M. Rubinstein, P. Sarnak, Chebyshev's bias, Experimental Mathematics 3 (1994), 173–197.</span>|כיווון=שמאל}} למשל, הערכים היחידים של <math>n</math> עד 600,000 שעבורם יש יותר ראשוניים אי-זוגיים פיתגוריים מלא-פיתגוריים הקטנים או שווים ל-<math>n</math> הם 26861 ו-26862.{{הערה|name=gm|1=<span dir="ltr">A. Granville, G. Martin, Prime number races, Amer. Math. Monthly 113 (2006), 1–33.</span>|כיווון=שמאל}} (בדקנו בחישוב.)
+
+== הצגה כסכום של שני ריבועים ==
+סכום של ריבוע אי-זוגי וריבוע זוגי שקול ל-1 מודולו 4, אבל יש מספרים פריקים, כמו 21, השקולים ל-1 מודולו 4 ואינם סכום של שני ריבועים. משפט פרמה על סכומים של שני ריבועים קובע שהמספרים הראשוניים שאפשר להציג כסכום של שני ריבועים הם בדיוק 2 והראשוניים האי-זוגיים השקולים ל-1 מודולו 4, וההצגה של כל מספר כזה יחידה, עד כדי סדר הריבועים.{{הערה|name=lev|1=<span dir="ltr">W. J. LeVeque, Fundamentals of Number Theory, Dover (1996), pp. 100, 103, 183.</span>|כיווון=שמאל}}
+
+בעזרת משפט פיתגורס אפשר לפרש הצגה זו גאומטרית: הראשוניים הפיתגוריים הם בדיוק הראשוניים האי-זוגיים <math>p</math> שיש משולש ישר-זווית עם ניצבים שלמים שהיתר שלו <math>\sqrt p</math>, והם גם בדיוק הראשוניים <math>p</math> שיש משולש ישר-זווית עם צלעות שלמות שהיתר שלו <math>p</math>. אכן, אם למשולש עם הניצבים <math>x</math> ו-<math>y</math> יש יתר <math>\sqrt p</math> (עם <math>x>y</math>), אז למשולש עם הניצבים <math>x^2-y^2</math> ו-<math>2xy</math> יש יתר <math>p</math>.{{הערה|name=sti|1=<span dir="ltr">J. Stillwell, Elements of Number Theory, Springer (2003), p. 112.</span>|כיווון=שמאל}}
+
+דרך נוספת להבין את ההצגה כסכום של שני ריבועים היא בעזרת [[חוג השלמים של גאוס|השלמים של גאוס]], המספרים המרוכבים שהחלק הממשי והמדומה שלהם שלמים. הנורמה של שלם גאוסי <math>x+iy</math> היא <math>x^2+y^2</math>; לכן הראשוניים הפיתגוריים (ו-2) הם נורמות של שלמים גאוסיים, ושאר הראשוניים אינם. בשלמים של גאוס, הראשוניים הפיתגוריים אינם ראשוניים, כי הם מתפרקים: <math>p=(x+iy)(x-iy)</math>. באופן דומה, לריבועים שלהם יש פירוק שונה מהפירוק בשלמים: <math>p^2=(x+iy)^2(x-iy)^2=(x^2-y^2+2ixy)(x^2-y^2-2ixy)</math>, והחלקים הממשיים והמדומים של הגורמים הם אורכי הניצבים של המשולשים הישרי-זווית עם היתרים הנתונים.
+
+== שאריות ריבועיות ==
+חוק ההדדיות הריבועית אומר שאם <math>p</math> ו-<math>q</math> ראשוניים אי-זוגיים שונים, שלפחות אחד מהם פיתגורי, אז <math>p</math> [[שארית ריבועית]] מודולו <math>q</math> אם ורק אם <math>q</math> שארית ריבועית מודולו <math>p</math>; לעומת זאת, אם אף אחד מהם אינו פיתגורי, אז <math>p</math> שארית ריבועית מודולו <math>q</math> אם ורק אם <math>q</math> '''אינו''' שארית ריבועית מודולו <math>p</math>.{{הערה|name=lev}} בשדה הסופי <math>\mathbb Z/p</math> עם <math>p</math> ראשוני פיתגורי, למשוואה <math>x^2=-1</math> יש שני פתרונות; כלומר <math>-1</math> שארית ריבועית מודולו <math>p</math>. לעומת זאת, למשוואה אין פתרון בשדות <math>\mathbb Z/p</math> כאשר <math>p</math> ראשוני אי-זוגי שאינו פיתגורי.
+
+לכל ראשוני פיתגורי <math>p</math> יש [[גרף פיילי]] עם <math>p</math> קודקודים, המייצגים את המספרים מודולו <math>p</math>, ששני מספרים בו שכנים אם ורק אם ההפרש ביניהם שארית ריבועית. ההגדרה נותנת אותו יחס שכנות בלי תלות בסדר החיסור, בזכות התכונה של ראשוניים פיתגוריים ש-<math>-1</math> שארית ריבועית.{{הערה|name=chung|1=<span dir="ltr">F. R. K. Chung, Spectral Graph Theory, CBMS 92, AMS (1997), pp. 97–98.</span>|כיווון=שמאל}}
+(כל הטענות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange, legendre_symbol, isprime
+P = list(primerange(3, 700000))
+print("Pythagorean primes:", [p for p in P if p % 4 == 1][:14])
+c1 = c3 = 0; lead = []
+idx = 0
+for n in range(1, 600001):
+    if idx < len(P) and P[idx] == n:
+        if n % 4 == 1: c1 += 1
+        else: c3 += 1
+        idx += 1
+    if c1 > c3: lead.append(n)
+print("n <= 600000 with more primes 1 mod 4 than 3 mod 4 up to n:", lead)
+def two_squares(p): return next((x, int((p - x * x) ** 0.5)) for x in range(1, int(p ** 0.5) + 1) if int((p - x * x) ** 0.5) ** 2 == p - x * x)
+print("odd primes p < 2000 that are sums of two squares are exactly p = 1 mod 4:",
+      all((p % 4 == 1) == any(int((p - x * x) ** 0.5) ** 2 == p - x * x for x in range(1, int(p ** 0.5) + 1)) for p in primerange(3, 2000)))
+print("uniqueness (up to order) of the representation, p < 5000:", all(len({tuple(sorted((x, int((p - x * x) ** 0.5)))) for x in range(1, int(p ** 0.5) + 1) if int((p - x * x) ** 0.5) ** 2 == p - x * x}) == 1 for p in primerange(5, 5000) if p % 4 == 1))
+print("triangles: p = x^2 + y^2 gives legs x^2 - y^2, 2xy with hypotenuse p:", all((lambda x, y: (x*x - y*y)**2 + (2*x*y)**2 == p * p)(*two_squares(p)) for p in primerange(5, 5000) if p % 4 == 1),
+      "; 5:", two_squares(5), (2*2 - 1, 2*2*1))
+print("-1 is a QR mod p iff p = 1 mod 4 (p < 5000):", all((legendre_symbol(p - 1, p) == 1) == (p % 4 == 1) for p in primerange(3, 5000)))
+print("reciprocity as stated (odd primes < 300):", all((legendre_symbol(p, q) == legendre_symbol(q, p)) == (p % 4 == 1 or q % 4 == 1) for p in primerange(3, 300) for q in primerange(3, 300) if p != q))
+qr = {x * x % 13 for x in range(1, 13)}
+adj = {(i, j) for i in range(13) for j in range(13) if i != j and (i - j) % 13 in qr}
+print("Paley graph on 13 vertices: symmetric:", all((j, i) in adj for i, j in adj), "; degree:", {sum(1 for j in range(13) if (i, j) in adj) for i in range(13)})
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Pythagorean primes: [5, 13, 17, 29, 37, 41, 53, 61, 73, 89, 97, 101, 109, 113]
+n <= 600000 with more primes 1 mod 4 than 3 mod 4 up to n: [26861, 26862]
+odd primes p < 2000 that are sums of two squares are exactly p = 1 mod 4: True
+uniqueness (up to order) of the representation, p < 5000: True
+triangles: p = x^2 + y^2 gives legs x^2 - y^2, 2xy with hypotenuse p: True ; 5: (1, 2) (3, 4)
+-1 is a QR mod p iff p = 1 mod 4 (p < 5000): True
+reciprocity as stated (odd primes < 300): True
+Paley graph on 13 vertices: symmetric: True ; degree: {6}
+</pre></div>
+
+== ראו גם ==
+* [[סכום של שני ריבועים]]
+* [[חוג השלמים של גאוס]]
+* [[גרף פיילי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
