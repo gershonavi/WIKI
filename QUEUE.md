@@ -1111,7 +1111,7 @@ Additive number theory:
 - [x] Tetrahedral number
 - [ ] Catalan pseudoprime
 - [ ] Elliptic pseudoprime
-- [ ] Euler pseudoprime
+- [x] Euler pseudoprime
 - [ ] Euler–Jacobi pseudoprime
 - [x] Fermat pseudoprime
 - [ ] Frobenius pseudoprime
