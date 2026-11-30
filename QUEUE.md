@@ -958,7 +958,7 @@ Additive number theory:
 - [ ] Minkowski's bound
 - [ ] Neukirch–Uchida theorem
 - [ ] Reflection theorem
-- [ ] Scholz's reciprocity law
+- [x] Scholz's reciprocity law
 - [ ] Shafarevich–Weil theorem
 - [ ] Stark–Heegner theorem
 - [ ] Proof of Fermat's Last Theorem
