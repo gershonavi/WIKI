@@ -1105,7 +1105,7 @@ Additive number theory:
 - [ ] Octahedral number
 - [x] Pentatope number
 - [x] Pyramidal number
-- [ ] Square pyramidal number
+- [x] Square pyramidal number
 - [x] Star number
 - [x] Stella octangula number
 - [ ] Tetrahedral number

@@ -1,0 +1,134 @@
+'''מספר טטרהדרלי''' (באנגלית: '''Tetrahedral number'''), או '''מספר פירמידלי משולשי''', הוא [[מספר צורני]] המייצג פירמידה שבסיסה משולש ושלוש פאות צד, כלומר [[ארבעון]]. המספר הטטרהדרלי ה-<math>n</math>-י, <math>\mathrm{Te}_n</math>, הוא סכום <math>n</math> ה[[מספר משולשי|מספרים המשולשיים]] הראשונים:
+:<math>\mathrm{Te}_n=\sum_{k=1}^nT_k=\sum_{k=1}^n\frac{k(k+1)}2=\sum_{k=1}^n\left(\sum_{i=1}^ki\right).</math>
+המספרים הטטרהדרליים הם
+:1, 4, 10, 20, 35, 56, 84, 120, 165, 220, ... (סדרה A000292 ב-OEIS).
+
+== נוסחה ==
+הנוסחה למספר הטטרהדרלי ה-<math>n</math>-י היא העצרת העולה השלישית של <math>n</math> חלקי <math>3!</math>:
+:<math>\mathrm{Te}_n=\frac{n(n+1)(n+2)}6=\frac{n^{\overline3}}{3!}=\binom{n+2}3.</math>
+לכן המספרים הטטרהדרליים מופיעים במקום הרביעי משמאל או מימין ב[[משולש פסקל]]. שישה עותקים של פירמידה משולשת בת <math>n</math> מדרגות ממלאים תיבה במידות <math>n\times(n+1)\times(n+2)</math>.
+
+=== הוכחה ===
+ההוכחה משתמשת בכך שהמספר המשולשי ה-<math>n</math>-י הוא <math>T_n=\frac{n(n+1)}2</math>, ומתקדמת ב[[אינדוקציה מתמטית|אינדוקציה]]. בסיס: <math>\mathrm{Te}_1=1=\frac{1\cdot2\cdot3}6</math>. צעד:
+:<math>\mathrm{Te}_{n+1}=\mathrm{Te}_n+T_{n+1}=\frac{n(n+1)(n+2)}6+\frac{(n+1)(n+2)}2=(n+1)(n+2)\left(\frac n6+\frac12\right)=\frac{(n+1)(n+2)(n+3)}6.</math>
+אפשר להוכיח את הנוסחה גם בעזרת האלגוריתם של גוספר.
+
+== נוסחת נסיגה ==
+המספרים הטטרהדרליים והמשולשיים קשורים בנוסחאות הנסיגה <math>\mathrm{Te}_n=\mathrm{Te}_{n-1}+T_n</math> ו-<math>T_n=T_{n-1}+n</math>. מכאן <math>\mathrm{Te}_n=\mathrm{Te}_{n-1}+T_{n-1}+n</math>, ומכיוון ש-<math>\mathrm{Te}_{n-1}=\mathrm{Te}_{n-2}+T_{n-1}</math>, המספר הטטרהדרלי ה-<math>n</math>-י מקיים
+:<math>\mathrm{Te}_n=2\mathrm{Te}_{n-1}-\mathrm{Te}_{n-2}+n.</math>
+
+== הכללה ==
+התבנית <math>\sum_{n_1=1}^{n_2}n_1=\binom{n_2+1}2</math> עבור מספרים משולשיים ו-<math>\sum_{n_2=1}^{n_3}\sum_{n_1=1}^{n_2}n_1=\binom{n_3+2}3</math> עבור מספרים טטרהדרליים מוכללת לנוסחה{{הערה|name=bau|1=<span dir="ltr">M. H. Baumann, Die k-dimensionale Champagnerpyramide, Math. Semesterber. 66 (2019), 89–100.</span>|כיווון=שמאל}}
+:<math>\sum_{n_{k-1}=1}^{n_k}\sum_{n_{k-2}=1}^{n_{k-1}}\cdots\sum_{n_2=1}^{n_3}\sum_{n_1=1}^{n_2}n_1=\binom{n_k+k-1}k=\frac{n_k^{\overline k}}{k!}.</math>
+
+== ראשוניות ==
+מספר טטרהדרלי אינו יכול להיות [[מספר ראשוני|ראשוני]]: <math>\mathrm{Te}_1=1</math>, <math>\mathrm{Te}_2=4</math>, ועבור <math>n\ge3</math>, אחרי חלוקת המכפלה <math>n(n+1)(n+2)</math> ב-6 נשארים לפחות שני גורמים גדולים מ-1.
+
+== פירוש גאומטרי ==
+אפשר לדמות מספרים טטרהדרליים בערימת כדורים. למשל, את המספר הטטרהדרלי החמישי (<math>\mathrm{Te}_5=35</math>) אפשר לבנות מ-35 כדורי [[ביליארד]] ומהמסגרת המשולשת הסטנדרטית המחזיקה 15 כדורים: מעליהם מערימים עוד 10 כדורים, אחר כך עוד 6, אחר כך עוד 3, וכדור אחד בראש משלים את הארבעון.
+
+== שורש טטרהדרלי ומבחן למספרים טטרהדרליים ==
+באנלוגיה לשורש השלישי של <math>x</math>, אפשר להגדיר את השורש הטטרהדרלי (הממשי) של <math>x</math> כמספר <math>n</math> שעבורו <math>\mathrm{Te}_n=x</math>:
+:<math>n=\sqrt[3]{3x+\sqrt{9x^2-\tfrac1{27}}}+\sqrt[3]{3x-\sqrt{9x^2-\tfrac1{27}}}-1,</math>
+כפי שנובע מנוסחת קרדנו. <math>x</math> הוא מספר טטרהדרלי אם ורק אם השורש הטטרהדרלי שלו שלם.
+
+== תכונות ==
+* <math>\mathrm{Te}_n+\mathrm{Te}_{n-1}=1^2+2^2+3^2+\cdots+n^2</math>, כלומר [[מספר פירמידלי ריבועי|המספרים הפירמידליים הריבועיים]].
+* <math>\mathrm{Te}_{2n+1}=1^2+3^2+\cdots+(2n+1)^2</math> (סכום הריבועים האי-זוגיים), ו-<math>\mathrm{Te}_{2n}=2^2+4^2+\cdots+(2n)^2</math> (סכום הריבועים הזוגיים).
+* א. י. מייל הוכיח ב-1878 שרק שלושה מספרים טטרהדרליים הם גם ריבועים: <math>\mathrm{Te}_1=1^2</math>, <math>\mathrm{Te}_2=2^2</math> ו-<math>\mathrm{Te}_{48}=140^2=19600</math>.
+* כשם שמספרים ריבועיים שקולים ל-0, 1 או 4 מודולו 8, מספרים טטרהדרליים שקולים ל-0, 1 או 4 מודולו 5.
+* [[השערות פולוק|השערת פולוק]] גורסת שכל מספר שלם חיובי הוא סכום של לכל היותר חמישה מספרים טטרהדרליים (בדקנו בחישוב עד 100000).
+* המספר הטטרהדרלי היחיד שהוא גם מספר פירמידלי ריבועי הוא 1 (בויקרס, 1988), והמספר הטטרהדרלי היחיד שהוא גם [[חזקה שלישית|מעוקב]] הוא 1.
+* הסכום האינסופי של ההופכיים של המספרים הטטרהדרליים הוא <math>\tfrac32</math>, כפי שאפשר לגזור בעזרת טור טלסקופי: <math>\sum_{n=1}^\infty\frac6{n(n+1)(n+2)}=\frac32</math>.
+* הזוגיות של המספרים הטטרהדרליים חוזרת בתבנית אי-זוגי, זוגי, זוגי, זוגי.
+* <math>\mathrm{Te}_5=\mathrm{Te}_4+\mathrm{Te}_3+\mathrm{Te}_2+\mathrm{Te}_1</math>.
+* מספרים שהם גם משולשיים וגם טטרהדרליים מקיימים את משוואת המקדמים הבינומיים <math>T_n=\binom{n+1}2=\binom{m+2}3=\mathrm{Te}_m</math>. המספרים היחידים כאלה הם (A027568): <math>\mathrm{Te}_1=T_1=1</math>, <math>\mathrm{Te}_3=T_4=10</math>, <math>\mathrm{Te}_8=T_{15}=120</math>, <math>\mathrm{Te}_{20}=T_{55}=1540</math> ו-<math>\mathrm{Te}_{34}=T_{119}=7140</math>.
+* המספר הטטרהדרלי השלישי שווה למספר המשולשי הרביעי, כי המספר ה-<math>n</math>-י מסדר סימפלקס <math>k</math> שווה למספר ה-<math>k</math>-י מסדר סימפלקס <math>n</math>, בשל הסימטריה של משולש פסקל; באופן דומה המספר הטטרהדרלי החמישי (35) שווה ל[[מספר פנטטופי|מספר הפנטטופי]] הרביעי, וכן הלאה.
+* <math>\mathrm{Te}_n</math> הוא סכום כל המכפלות <math>p\times q</math>, כאשר <math>(p,q)</math> זוגות סדורים ו-<math>p+q=n+1</math>.
+* <math>\mathrm{Te}_n</math> הוא מספר המספרים בני <math>n+2</math> סיביות שבייצוגם הבינארי יש בדיוק שני רצפים של אחדות.
+* המספר הטטרהדרלי הגדול ביותר מהצורה <math>2^a+3^b+1</math> עבור שלמים <math>a,b</math> הוא 8436.{{הערה|name=big|1=בחישוב בדקנו רק מספרים טטרהדרליים עם <math>n<30000</math>; בטווח זה המספרים מהצורה הזאת הם 4, 10, 20, 84 ו-8436.}}
+
+== בתרבות ==
+<math>\mathrm{Te}_{12}=364</math> הוא המספר הכולל של המתנות ש"אהובי שלח לי" במהלך כל 12 הבתים של מזמור חג המולד "שנים עשר ימי חג המולד". המספר המצטבר של המתנות אחרי הבית ה-<math>n</math> הוא <math>\mathrm{Te}_n</math>.
+(כל הטענות המספריות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import comb, isqrt
+from fractions import Fraction
+import mpmath as mp
+Te = lambda n: n * (n + 1) * (n + 2) // 6
+T = lambda n: n * (n + 1) // 2
+R = range(1, 3000)
+print("tetrahedral numbers:", [Te(n) for n in range(1, 11)])
+print("Te(n) = sum of T(k) = C(n+2,3):", all(Te(n) == sum(T(k) for k in range(1, n + 1)) == comb(n + 2, 3) for n in range(1, 500)))
+print("recursion Te(n) = 2 Te(n-1) - Te(n-2) + n:", all(Te(n) == 2 * Te(n - 1) - Te(n - 2) + n for n in range(2, 3000)))
+print("nested sums give C(n+k-1, k) (k = 4, n < 12):",
+      all(sum(n1 for n3 in range(1, n + 1) for n2 in range(1, n3 + 1) for n1 in range(1, n2 + 1)) == comb(n + 3, 4) for n in range(1, 12)))
+mp.mp.dps = 40
+def root(x):
+    x = mp.mpf(x); s = mp.sqrt(9 * x * x - mp.mpf(1) / 27)
+    return mp.cbrt(3 * x + s) + mp.cbrt(3 * x - s) - 1
+print("tetrahedral root (Cardano):", all(abs(root(Te(n)) - n) < mp.mpf(10) ** -20 for n in range(1, 400)))
+print("Te(n) + Te(n-1) = 1^2 + ... + n^2:", all(Te(n) + Te(n - 1) == sum(k * k for k in range(1, n + 1)) for n in range(1, 300)))
+print("Te(2n+1) = sum of odd squares, Te(2n) = sum of even squares:",
+      all(Te(2 * n + 1) == sum((2 * k + 1) ** 2 for k in range(n + 1)) and Te(2 * n) == sum((2 * k) ** 2 for k in range(1, n + 1)) for n in range(1, 300)))
+print("tetrahedral squares (n < 10^6):", [(n, Te(n)) for n in range(1, 10**6) if isqrt(Te(n)) ** 2 == Te(n)])
+print("residues mod 5:", sorted({Te(n) % 5 for n in R}), " residues of squares mod 8:", sorted({n * n % 8 for n in R}))
+cub = lambda x: round(x ** (1 / 3))
+print("tetrahedral cubes (n < 10^5):", [Te(n) for n in range(1, 10**5) if any((cub(Te(n)) + d) ** 3 == Te(n) for d in (-1, 0, 1))])
+sqp = {k * (k + 1) * (2 * k + 1) // 6 for k in range(1, 200000)}
+print("tetrahedral and square pyramidal (n < 10^5):", [Te(n) for n in range(1, 10**5) if Te(n) in sqp])
+print("sum of 1/Te(n) for n <= N is 3/2 - 3/((N+1)(N+2)):", all(sum(Fraction(1, Te(n)) for n in range(1, N + 1)) == Fraction(3, 2) - Fraction(3, (N + 1) * (N + 2)) for N in range(1, 60)))
+print("parity pattern:", ["odd" if Te(n) % 2 else "even" for n in range(1, 9)])
+print("Te(5) = Te(4) + Te(3) + Te(2) + Te(1):", Te(5) == Te(4) + Te(3) + Te(2) + Te(1))
+tri = lambda x: isqrt(8 * x + 1) ** 2 == 8 * x + 1
+print("triangular and tetrahedral (n < 10^5):", [(n, Te(n)) for n in range(1, 10**5) if tri(Te(n))])
+print("Te(n) = sum of p q over p + q = n + 1:", all(Te(n) == sum(p * (n + 1 - p) for p in range(1, n + 1)) for n in range(1, 400)))
+def two_runs(w):
+    return sum(1 for x in range(2 ** (w - 1), 2 ** w) if len([r for r in bin(x)[2:].split("0") if r]) == 2)
+print("(n+2)-bit numbers with exactly two runs of 1s:", [two_runs(n + 2) for n in range(1, 13)], "==", [Te(n) for n in range(1, 13)])
+cands = {2**a + 3**b + 1 for a in range(0, 200) for b in range(0, 130)}
+print("tetrahedral numbers of the form 2^a + 3^b + 1 (n < 3*10^4):", [Te(n) for n in range(1, 30000) if Te(n) in cands])
+print("Twelve Days of Christmas: Te(12) =", Te(12), "; running totals of gifts:", [sum(T(k) for k in range(1, d + 1)) for d in range(1, 13)])
+N = 100000
+tets = [Te(n) for n in range(1, 100) if Te(n) <= N]
+best = [0] * (N + 1)
+for v in range(1, N + 1):
+    best[v] = 1 + min(best[v - t] for t in tets if t <= v)
+print("Pollock: largest number below %d needing more than 5 tetrahedral numbers:" % N, max([v for v in range(N + 1) if best[v] > 5], default=None),
+      "; numbers needing 5:", [v for v in range(N + 1) if best[v] == 5][:8], "...")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+tetrahedral numbers: [1, 4, 10, 20, 35, 56, 84, 120, 165, 220]
+Te(n) = sum of T(k) = C(n+2,3): True
+recursion Te(n) = 2 Te(n-1) - Te(n-2) + n: True
+nested sums give C(n+k-1, k) (k = 4, n < 12): True
+tetrahedral root (Cardano): True
+Te(n) + Te(n-1) = 1^2 + ... + n^2: True
+Te(2n+1) = sum of odd squares, Te(2n) = sum of even squares: True
+tetrahedral squares (n < 10^6): [(1, 1), (2, 4), (48, 19600)]
+residues mod 5: [0, 1, 4]  residues of squares mod 8: [0, 1, 4]
+tetrahedral cubes (n < 10^5): [1]
+tetrahedral and square pyramidal (n < 10^5): [1]
+sum of 1/Te(n) for n <= N is 3/2 - 3/((N+1)(N+2)): True
+parity pattern: ['odd', 'even', 'even', 'even', 'odd', 'even', 'even', 'even']
+Te(5) = Te(4) + Te(3) + Te(2) + Te(1): True
+triangular and tetrahedral (n < 10^5): [(1, 1), (3, 10), (8, 120), (20, 1540), (34, 7140)]
+Te(n) = sum of p q over p + q = n + 1: True
+(n+2)-bit numbers with exactly two runs of 1s: [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364] == [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364]
+tetrahedral numbers of the form 2^a + 3^b + 1 (n < 3*10^4): [4, 10, 20, 84, 8436]
+Twelve Days of Christmas: Te(12) = 364 ; running totals of gifts: [1, 4, 10, 20, 35, 56, 84, 120, 165, 220, 286, 364]
+Pollock: largest number below 100000 needing more than 5 tetrahedral numbers: None ; numbers needing 5: [17, 27, 33, 52, 73, 82, 83, 103] ...
+</pre></div>
+
+== ראו גם ==
+* [[מספר פירמידלי]]
+* [[מספר משולשי ממורכז]]
+* [[מספר פנטטופי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]

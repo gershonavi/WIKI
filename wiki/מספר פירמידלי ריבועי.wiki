@@ -1,0 +1,109 @@
+ב[[מתמטיקה]], '''מספר פירמידלי ריבועי''' (באנגלית: '''Square pyramidal number''') הוא [[מספר טבעי]] הסופר את הכדורים המוערמים ב[[פירמידה]] שבסיסה ריבוע. חקר המספרים האלה חוזר עד [[ארכימדס]] ו[[פיבונאצ'י]]. הם חלק מנושא רחב יותר, [[מספר צורני|המספרים הצורניים]], המייצגים את מספרי הנקודות היוצרות תבניות סדירות בצורות שונות.
+
+מלבד ספירת הכדורים בפירמידה, אפשר לתאר את המספרים האלה באופן אלגברי כסכום <math>n</math> ה[[מספר ריבועי|מספרים הריבועיים]] החיוביים הראשונים, או כערכים של [[פולינום]] ממעלה שלישית. הם פותרים כמה בעיות ספירה נוספות, ובהן ספירת הריבועים ברשת ריבועית וספירת המשולשים חדי-הזווית שקדקודיהם הם קדקודי [[מצולע משוכלל]] בעל מספר אי-זוגי של צלעות. הם שווים לסכומים של [[מספר טטרהדרלי|מספרים טטרהדרליים]] עוקבים, והם רבע ממספר טטרהדרלי גדול יותר. סכומם של שני מספרים פירמידליים ריבועיים עוקבים הוא [[מספר אוקטהדרלי]].
+
+== היסטוריה ==
+המספרים הפירמידליים היו אחד מסוגי המספרים הצורניים התלת-ממדיים המעטים שנחקרו במתמטיקה היוונית, בכתבי ניקומאכוס, תאון מסמירנה ו[[יאמבליכוס]].{{הערה|name=fed|1=<span dir="ltr">P. J. Federico, Descartes on Polyhedra: A Study of the "De solidorum elementis", Springer (1982), pp. 89–91.</span>|כיווון=שמאל}} נוסחאות לסכום ריבועים עוקבים כפולינום ממעלה שלישית, שערכיו הם המספרים הפירמידליים הריבועיים, ניתנו על ידי [[ארכימדס]], שהשתמש בסכום זה כלמה במחקרו על נפח ה[[חרוט]],{{הערה|name=arch|1=<span dir="ltr">Archimedes, On Conoids and Spheroids, Lemma to Prop. 2; On Spirals, Prop. 10 (The Works of Archimedes, tr. T. L. Heath, 1897, pp. 107–109).</span>|כיווון=שמאל}} ועל ידי [[פיבונאצ'י]], כחלק מפתרון כללי יותר לבעיית מציאת נוסחאות לסכומים של סדרות ריבועים.{{הערה|name=fib|1=<span dir="ltr">Fibonacci, Liber Abaci (1202), ch. II.12 (tr. L. E. Sigler, Springer, 2002, pp. 260–261).</span>|כיווון=שמאל}} המספרים הפירמידליים הריבועיים היו גם אחת ממשפחות המספרים הצורניים שנחקרו על ידי מתמטיקאים יפנים בתקופת הוואסאן.{{הערה|name=yan|1=<span dir="ltr">K. Yanagihara, On the Dajutu or the arithmetic series of higher orders as studied by wasanists, Tohoku Math. J. 14 (1918), 305–324.</span>|כיווון=שמאל}}
+
+אותה בעיה, בניסוח של ספירת כדורי תותח בפירמידה ריבועית, הוצגה על ידי [[וולטר ראלי]] למתמטיקאי [[תומאס האריוט]] בסוף המאה ה-16, בעת מסע ימי משותף. [[בעיית כדורי התותח]], השואלת אם יש מספרים פירמידליים ריבועיים שהם גם ריבועים מלבד 1 ו-4900, התפתחה לפי המסופר מחילופי דברים אלה. [[אדואר לוקאס]] מצא את הפירמידה בת 4900 הכדורים שמספר כדוריה ריבועי, ובהפיצו את הבעיה שיער שזה הפתרון הלא-טריוויאלי היחיד.{{הערה|name=park|1=<span dir="ltr">M. Parker, Things to Make and Do in the Fourth Dimension, Farrar, Straus and Giroux (2015), pp. 56–59.</span>|כיווון=שמאל}} אחרי הוכחות חלקיות של לוקאס ושל קלוד-ספרן מורה-בלאן, ההוכחה המלאה הראשונה לכך שאין מספרים נוספים כאלה ניתנה על ידי ג'ורג' נוויל ואטסון ב-1918.{{הערה|name=ang|1=<span dir="ltr">W. S. Anglin, The square pyramid puzzle, Amer. Math. Monthly 97 (1990), 120–124.</span>|כיווון=שמאל}}
+
+== נוסחה ==
+אם אורזים כדורים בפירמידות ריבועיות בנות 1, 2, 3, ... שכבות, מספרי הכדורים בפירמידות הם המספרים הפירמידליים הריבועיים:
+:1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506, 650, 819, ... (סדרה A000330 ב-OEIS).
+אם מפרקים פירמידת כדורים לשכבותיה הריבועיות, מספר הכדורים הכולל <math>P_n</math> הוא סכום מספרי הכדורים בכל ריבוע:
+:<math>P_n=\sum_{k=1}^nk^2=1+4+9+\cdots+n^2,</math>
+ואת הסכום אפשר לחשב כפולינום ממעלה שלישית:
+:<math>P_n=\frac{n(n+1)(2n+1)}6=\frac{2n^3+3n^2+n}6=\frac{n^3}3+\frac{n^2}2+\frac n6.</math>
+זהו מקרה פרטי של נוסחת פאולהאבר לסכומי חזקות, ואפשר להוכיח אותה ב[[אינדוקציה מתמטית]]. שישה עותקים של פירמידה ריבועית בת <math>n</math> מדרגות ממלאים תיבה במידות <math>n\times(n+1)\times(2n+1)</math>.
+
+במתמטיקה מודרנית, בעיות דומות של ספירת נקודות סריג בפאונים שלמים מנוסחות בעזרת [[פולינום ארהרט|פולינומי ארהרט]]. הם שונים מהמספרים הצורניים בכך שהנקודות מסודרות תמיד בסריג השלמים, ולא בסידור המותאם לצורה. הפירמידה הריבועית הסימטרית עם בסיס ריבוע יחידה אינה פאון שלם, כי הקודקוד העליון שלה אינו נקודת סריג; אבל לפירמידה הלא-סימטרית <math>P</math> עם בסיס ריבוע יחידה וקודקוד בנקודה שלמה כלשהי בגובה 1 מעל הבסיס, פולינום ארהרט הוא <math>L(P,t)=\frac{(t+1)(t+2)(2t+3)}6=P_{t+1}</math>.{{הערה|name=beck|1=<span dir="ltr">M. Beck, J. A. De Loera, M. Develin, J. Pfeifle, R. P. Stanley, Coefficients and roots of Ehrhart polynomials, Contemp. Math. 374 (2005), 15–36.</span>|כיווון=שמאל}}
+
+== ספירה גאומטרית ==
+חידה מתמטית נפוצה היא ספירת הריבועים ברשת ריבועית גדולה בגודל <math>n\times n</math>. מספר הריבועים בגודל <math>k\times k</math> (<math>1\le k\le n</math>) ברשת הוא <math>(n-k+1)^2</math> – מספר המיקומים האפשריים של הפינה השמאלית העליונה. לכן מספר הריבועים הכולל הוא
+:<math>n^2+(n-1)^2+(n-2)^2+\cdots=\frac{n(n+1)(2n+1)}6,</math>
+כלומר המספר הפירמידלי הריבועי ה-<math>n</math>-י. (ברשת <math>3\times3</math> יש 14 ריבועים.) מספר ה[[מלבן|מלבנים]] ברשת ריבועית נתון על ידי ריבועי המספרים המשולשיים.
+
+<math>P_n</math> סופר גם את המשולשים חדי-הזווית שקדקודיהם הם קדקודי מצולע משוכלל בעל <math>2n+1</math> צלעות. למשל, במשולש שווה-צלעות יש משולש חד-זווית אחד (הוא עצמו), במחומש משוכלל יש חמישה משולשי זהב חדי-זווית, ובמשובע משוכלל יש 14 משולשים חדי-זווית משני סוגים. באופן מופשט יותר, כאשר מחשיבים תמורות של השורות או של העמודות של מטריצה כשקולות, מספר ה[[מטריצה|מטריצות]] בגודל <math>2\times2</math> עם מקדמים שלמים אי-שליליים שסכומם <math>n</math>, עבור <math>n</math> אי-זוגי, הוא מספר פירמידלי ריבועי (<math>P_{(n+1)/2}</math>).{{הערה|name=bab|1=<span dir="ltr">B. Babcock, A. Van Tuyl, Revisiting the spreading and covering numbers, Australas. J. Combin. 56 (2013), 77–84.</span>|כיווון=שמאל}} (בדקנו בחישוב.)
+
+== קשרים למספרים צורניים אחרים ==
+בעיית כדורי התותח שואלת על גודלי פירמידות של כדורי תותח שאפשר לפרוש גם למערך ריבועי, כלומר אילו מספרים הם גם ריבועיים וגם פירמידליים ריבועיים. מלבד 1 יש רק מספר אחד כזה: 4900, שהוא המספר הריבועי ה-70 והמספר הפירמידלי הריבועי ה-24.
+
+אפשר להציג את המספרים הפירמידליים הריבועיים כסכומים של [[מקדם בינומי|מקדמים בינומיים]]:
+:<math>P_n=\binom{n+2}3+\binom{n+1}3=\binom{n+1}2+2\binom{n+1}3.</math>
+המקדמים הבינומיים בהצגה זו הם מספרים טטרהדרליים, והנוסחה מבטאת מספר פירמידלי ריבועי כסכום שני מספרים טטרהדרליים, באותו אופן שבו מספר ריבועי מתפרק לשני [[מספר משולשי|מספרים משולשיים]] עוקבים. אם משקפים [[ארבעון]] דרך אחת מפאותיו, שני העותקים יוצרים דו-פירמידה משולשת, ולכן המספרים הפירמידליים הריבועיים הם גם המספרים הצורניים של דו-פירמידות משולשות. באופן דומה, שיקוף פירמידה ריבועית דרך בסיסה יוצר [[תמניון משוכלל|תמניון]], ולכן כל מספר אוקטהדרלי הוא סכום של שני מספרים פירמידליים ריבועיים עוקבים.
+
+המספרים הפירמידליים הריבועיים קשורים למספרים הטטרהדרליים גם בדרך אחרת: את הנקודות של ארבעה עותקים של אותה פירמידה ריבועית אפשר לסדר מחדש לארבעון אחד שאורך צלעו כפול:
+:<math>4P_n=\mathrm{Te}_{2n}=\binom{2n+2}3.</math>
+
+== תכונות נוספות ==
+הטור המתחלף של שברי היחידה שמכניהם המספרים הפירמידליים הריבועיים קשור לטור של לייבניץ עבור <math>\pi</math>, אך מתכנס מהר יותר:{{הערה|name=fear|1=<span dir="ltr">A. Fearnehough, A series for the 'bit', Math. Gazette 90 (2006), 460–461.</span>|כיווון=שמאל}}
+:<math>\sum_{i=1}^\infty\frac{(-1)^{i-1}}{P_i}=1-\frac15+\frac1{14}-\frac1{30}+\frac1{55}-\cdots=6(\pi-3)\approx0.849556.</math>
+ב[[תורת הקירובים]], הסדרות של המספרים האי-זוגיים, של סכומיהם (המספרים הריבועיים), של סכומי הריבועים (המספרים הפירמידליים הריבועיים) וכן הלאה, משמשות כמקדמים בשיטה להמרת קירובי צ'בישב לפולינומים.{{הערה|name=men|1=<span dir="ltr">G. G. Men'šikov, A. M. Zaezdnyĭ, Recurrence formulae simplifying the construction of approximating power polynomials, USSR Comput. Math. Math. Phys. 6 (1966), 234–238.</span>|כיווון=שמאל}}
+(כל הטענות המספריות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+from math import comb, isqrt
+from itertools import combinations, product
+P = lambda n: n * (n + 1) * (2 * n + 1) // 6
+Te = lambda n: n * (n + 1) * (n + 2) // 6
+O = lambda n: n * (2 * n * n + 1) // 3
+print("square pyramidal numbers:", [P(n) for n in range(1, 14)])
+R = range(1, 2000)
+print("P(n) = 1 + 4 + ... + n^2 = (2n^3 + 3n^2 + n)/6:", all(P(n) == sum(k * k for k in range(1, n + 1)) and 6 * P(n) == 2 * n**3 + 3 * n * n + n for n in range(1, 500)))
+# Ehrhart polynomial of the pyramid with base [0,1]^2 x {0} and apex (0,0,1): count lattice points of the t-th dilate
+def lattice_points(t):
+    return sum((t - z + 1) ** 2 for z in range(t + 1))   # layer at height z is a square of side t - z
+print("Ehrhart: L(t) = (t+1)(t+2)(2t+3)/6 = P(t+1):", all(lattice_points(t) == (t + 1) * (t + 2) * (2 * t + 3) // 6 == P(t + 1) for t in range(0, 300)))
+def squares_in_grid(n):
+    return sum(1 for k in range(1, n + 1) for i in range(n - k + 1) for j in range(n - k + 1))
+print("squares in an n x n grid:", all(squares_in_grid(n) == P(n) for n in range(1, 25)))
+def acute(m):
+    cnt = 0
+    for a, b, c in combinations(range(m), 3):
+        arcs = (b - a, c - b, m - c + a)
+        if all(2 * x < m for x in arcs): cnt += 1      # acute iff every arc is less than half the circle
+    return cnt
+print("acute triangles in a regular (2n+1)-gon:", [acute(2 * n + 1) for n in range(1, 12)], "==", [P(n) for n in range(1, 12)])
+def matrices(n):
+    seen = set()
+    for a, b, c in product(range(n + 1), repeat=3):
+        d = n - a - b - c
+        if d < 0: continue
+        forms = [(a, b, c, d), (b, a, d, c), (c, d, a, b), (d, c, b, a)]   # row swap, column swap, both
+        seen.add(min(forms))
+    return len(seen)
+print("2x2 matrices with entry sum n up to row/column swaps, n odd:", [matrices(n) for n in range(1, 24, 2)], "==", [P(k) for k in range(1, 13)])
+print("cannonball problem: square pyramidal squares below P(10^6):", [(n, P(n)) for n in range(1, 10**6) if isqrt(P(n)) ** 2 == P(n)])
+print("P(n) = C(n+2,3) + C(n+1,3) = C(n+1,2) + 2 C(n+1,3):", all(P(n) == comb(n + 2, 3) + comb(n + 1, 3) == comb(n + 1, 2) + 2 * comb(n + 1, 3) for n in R))
+print("octahedral O(n) = P(n-1) + P(n):", all(O(n) == P(n - 1) + P(n) for n in R))
+print("4 P(n) = Te(2n):", all(4 * P(n) == Te(2 * n) == comb(2 * n + 2, 3) for n in R))
+mp.mp.dps = 20
+s = mp.nsum(lambda i: (-1) ** (i - 1) / P(int(i)), [1, mp.inf])
+print("alternating sum:", mp.nstr(s, 12), " 6(pi - 3):", mp.nstr(6 * (mp.pi - 3), 12))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+square pyramidal numbers: [1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506, 650, 819]
+P(n) = 1 + 4 + ... + n^2 = (2n^3 + 3n^2 + n)/6: True
+Ehrhart: L(t) = (t+1)(t+2)(2t+3)/6 = P(t+1): True
+squares in an n x n grid: True
+acute triangles in a regular (2n+1)-gon: [1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506] == [1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506]
+2x2 matrices with entry sum n up to row/column swaps, n odd: [1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506, 650] == [1, 5, 14, 30, 55, 91, 140, 204, 285, 385, 506, 650]
+cannonball problem: square pyramidal squares below P(10^6): [(1, 1), (24, 4900)]
+P(n) = C(n+2,3) + C(n+1,3) = C(n+1,2) + 2 C(n+1,3): True
+octahedral O(n) = P(n-1) + P(n): True
+4 P(n) = Te(2n): True
+alternating sum: 0.849555921539  6(pi - 3): 0.849555921539
+</pre></div>
+
+== ראו גם ==
+* [[מספר פירמידלי]]
+* [[בעיית כדורי התותח]]
+* [[מספר אוקטהדרלי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]

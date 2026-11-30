@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (921)
+## ערכים (924)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -243,12 +243,14 @@
 
 ### [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md)
 
+* [מספר אוקטהדרלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%98%D7%94%D7%93%D7%A8%D7%9C%D7%99.md)
 * [מספר אוקטהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%98%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octahedral number
 * [מספר איקוסהדרלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%99%D7%A7%D7%95%D7%A1%D7%94%D7%93%D7%A8%D7%9C%D7%99.md) – Icosahedral number
 * [מספר איקוסהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%99%D7%A7%D7%95%D7%A1%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered icosahedral number
 * [מספר בעל 12 צלעות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%91%D7%A2%D7%9C%2012%20%D7%A6%D7%9C%D7%A2%D7%95%D7%AA.md) – Dodecagonal number
 * [מספר דודקהדרלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%93%D7%95%D7%93%D7%A7%D7%94%D7%93%D7%A8%D7%9C%D7%99.md) – Dodecahedral number
 * [מספר דודקהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%93%D7%95%D7%93%D7%A7%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered dodecahedral number
+* [מספר טטרהדרלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%98%D7%A8%D7%94%D7%93%D7%A8%D7%9C%D7%99.md)
 * [מספר טטרהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%98%D7%A8%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered tetrahedral number
 * [מספר כוכבי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9B%D7%95%D7%9B%D7%91%D7%99.md) – Star number
 * [מספר מחומש ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%97%D7%95%D7%9E%D7%A9%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered pentagonal number
@@ -265,6 +267,7 @@
 * [מספר סטלה אוקטנגולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%9C%D7%94%20%D7%90%D7%95%D7%A7%D7%98%D7%A0%D7%92%D7%95%D7%9C%D7%94.md) – Stella octangula number
 * [מספר פאוני ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%90%D7%95%D7%A0%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered polyhedral number
 * [מספר פירמידלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%99%D7%A8%D7%9E%D7%99%D7%93%D7%9C%D7%99.md) – Pyramidal number
+* [מספר פירמידלי ריבועי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%99%D7%A8%D7%9E%D7%99%D7%93%D7%9C%D7%99%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99.md) – Square pyramidal number
 * [מספר פנטטופי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A0%D7%98%D7%98%D7%95%D7%A4%D7%99.md) – Pentatope number
 * [מספר צורני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99.md) – Figurate number
 * [מספר קובייה ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%95%D7%91%D7%99%D7%99%D7%94%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered cube number

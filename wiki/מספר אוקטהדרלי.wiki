@@ -1,0 +1,101 @@
+ב[[תורת המספרים]], '''מספר אוקטהדרלי''' (באנגלית: '''Octahedral number''') הוא [[מספר צורני]] המייצג את מספר הכדורים ב[[תמניון משוכלל|תמניון]] העשוי מכדורים בארוזה צפופה. המספר האוקטהדרלי ה-<math>n</math>-י, <math>O_n</math>, נתון בנוסחה{{הערה|name=cg|1=<span dir="ltr">J. H. Conway, R. K. Guy, The Book of Numbers, Springer (1996), p. 50.</span>|כיווון=שמאל}}
+:<math>O_n=\frac{n(2n^2+1)}3.</math>
+המספרים האוקטהדרליים הראשונים הם
+:1, 6, 19, 44, 85, 146, 231, 344, 489, 670, 891 (סדרה A005900 ב-OEIS).
+(יש להבחין בינם לבין [[מספר אוקטהדרלי ממורכז|המספרים האוקטהדרליים הממורכזים]], הסופרים קוביות בתמניון.)
+
+== תכונות ושימושים ==
+ה[[פונקציה יוצרת|פונקציה היוצרת]] של המספרים האוקטהדרליים היא
+:<math>\frac{z(z+1)^2}{(z-1)^4}=\sum_{n=1}^\infty O_nz^n=z+6z^2+19z^3+\cdots.</math>
+פרדריק פולוק שיער ב-1850 שכל מספר שלם חיובי הוא סכום של לכל היותר 7 מספרים אוקטהדרליים.{{הערה|name=dick|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, vol. 2, Dover (2005), pp. 22–23.</span>|כיווון=שמאל}} טענה זו, [[השערות פולוק|השערת המספרים האוקטהדרליים של פולוק]], הוכחה לכל המספרים פרט למספר סופי.{{הערה|name=eb|1=<span dir="ltr">Z. Elessar Brady, Sums of seven octahedral numbers, J. London Math. Soc. 93 (2016), 244–272.</span>|כיווון=שמאל}} (בדקנו בחישוב שכל מספר עד 200000 הוא סכום של לכל היותר 7 מספרים אוקטהדרליים.)
+
+ב[[כימיה]], המספרים האוקטהדרליים מתארים את מספרי האטומים באשכולות אוקטהדרליים; בהקשר זה הם נקראים "מספרי קסם".{{הערה|name=teo|1=<span dir="ltr">B. K. Teo, N. J. A. Sloane, Magic numbers in polygonal and polyhedral clusters, Inorganic Chemistry 24 (1985), 4545–4558.</span>|כיווון=שמאל}}
+
+== קשר למספרים צורניים אחרים ==
+=== פירמידות ריבועיות ===
+אפשר לחלק אריזת כדורים אוקטהדרלית לשתי פירמידות ריבועיות, אחת הפוכה מתחת לשנייה, בחיתוך לאורך חתך ריבועי. לכן המספר האוקטהדרלי ה-<math>n</math>-י הוא סכום שני [[מספר פירמידלי ריבועי|מספרים פירמידליים ריבועיים]] עוקבים:
+:<math>O_n=P_{n-1}+P_n.</math>
+
+=== ארבעונים ===
+אם <math>T_n</math> הוא ה[[מספר טטרהדרלי]] ה-<math>n</math>-י, אז
+:<math>O_n+4T_{n-1}=T_{2n-1}.</math>
+זהו ביטוי לעובדה הגאומטרית שהדבקת ארבעון לכל אחת מארבע פאות לא-שכנות של תמניון יוצרת ארבעון כפול בגודלו. קשר נוסף, המבוסס על כך שאפשר לחלק תמניון לארבעה ארבעונים שלכל אחד מהם שתי פאות מקוריות שכנות (או על כך שכל מספר פירמידלי ריבועי הוא סכום של שני מספרים טטרהדרליים), הוא
+:<math>O_n=T_n+2T_{n-1}+T_{n-2}.</math>
+
+=== מעוקבים ===
+אם מדביקים שני ארבעונים לפאות נגדיות של תמניון, מתקבל מעויין תלת-ממדי (רומבוהדרון). מספר הכדורים הארוזים בצפיפות במעויין זה הוא [[חזקה שלישית|מעוקב]], ולכן
+:<math>O_n+2T_{n-1}=n^3.</math>
+
+=== ריבועים ממורכזים ===
+ההפרש בין שני מספרים אוקטהדרליים עוקבים הוא [[מספר ריבועי ממורכז]]:
+:<math>O_n-O_{n-1}=C_{4,n}=n^2+(n-1)^2.</math>
+לכן מספר אוקטהדרלי מייצג גם את מספר הנקודות בפירמידה ריבועית הבנויה מערימת ריבועים ממורכזים; מסיבה זו [[מאורוליקוס|פרנצ'סקו מאורוליקו]] קרא למספרים האלה בספרו Arithmeticorum libri duo (1575) בשם "pyramides quadratae secundae".
+
+מספר הקוביות בתמניון הבנוי מערימת ריבועים ממורכזים הוא מספר אוקטהדרלי ממורכז, סכום של שני מספרים אוקטהדרליים עוקבים:
+:1, 7, 25, 63, 129, 231, 377, 575, 833, 1159, 1561, 2047, 2625, ... (A001845),
+הנתונים בנוסחה <math>O_n+O_{n-1}=\frac{(2n-1)(2n^2-2n+3)}3</math> עבור <math>n=1,2,3,\ldots</math>.
+
+== היסטוריה ==
+המחקר הראשון הידוע של מספרים אוקטהדרליים הוא כנראה של [[רנה דקארט]], בסביבות 1630, בחיבורו De solidorum elementis. לפני דקארט נחקרו מספרים צורניים על ידי היוונים הקדמונים ועל ידי יוהאן פאולהאבר, אך רק מספרים מצולעים, מספרים פירמידליים ומעוקבים. דקארט הנהיג את חקר המספרים הצורניים המבוססים על ה[[פאון משוכלל|פאונים המשוכללים]] ועל חלק מהפאונים החצי-משוכללים, ועבודתו כללה את המספרים האוקטהדרליים. אולם החיבור De solidorum elementis אבד, והתגלה מחדש רק ב-1860. בינתיים נחקרו המספרים האוקטהדרליים שוב על ידי מתמטיקאים אחרים, ובהם פרידריך וילהלם מרפורג ב-1774, גאורג זימון קליגל ב-1808 ופרדריק פולוק ב-1850.{{הערה|name=fed|1=<span dir="ltr">P. J. Federico, Descartes on Polyhedra, Springer (1982), p. 118.</span>|כיווון=שמאל}}
+(כל הטענות המספריות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import comb
+O = lambda n: n * (2 * n * n + 1) // 3
+P = lambda n: n * (n + 1) * (2 * n + 1) // 6
+Te = lambda n: n * (n + 1) * (n + 2) // 6
+R = range(1, 3000)
+print("octahedral numbers:", [O(n) for n in range(1, 12)])
+# count spheres directly: the octahedron |x|+|y|+|z| <= n-1 on the fcc lattice (x+y+z even) after rotation is the
+# stack of square layers k^2 for k = 1..n and back: 1 + 4 + ... + n^2 + ... + 4 + 1
+print("O(n) = P(n) + P(n-1) (two square pyramids):", all(O(n) == P(n) + P(n - 1) for n in R))
+def fcc_count(n):
+    m = n - 1
+    return sum(1 for x in range(-m, m + 1) for y in range(-m, m + 1) for z in range(-m, m + 1)
+               if abs(x) + abs(y) + abs(z) <= m and (x + y + z + m) % 2 == 0)
+print("close-packed spheres in an octahedron (fcc lattice points):", [fcc_count(n) for n in range(1, 10)])
+coeffs = [0] * 12
+# z(z+1)^2/(1-z)^4: expand
+from sympy import symbols, series
+z = symbols("z")
+print("generating function z(z+1)^2/(z-1)^4:", series(z * (z + 1) ** 2 / (z - 1) ** 4, z, 0, 9).removeO())
+print("O(n) + 4 Te(n-1) = Te(2n-1):", all(O(n) + 4 * Te(n - 1) == Te(2 * n - 1) for n in R))
+print("O(n) = Te(n) + 2 Te(n-1) + Te(n-2):", all(O(n) == Te(n) + 2 * Te(n - 1) + Te(n - 2) for n in range(2, 3000)))
+print("O(n) + 2 Te(n-1) = n^3:", all(O(n) + 2 * Te(n - 1) == n ** 3 for n in R))
+print("O(n) - O(n-1) = n^2 + (n-1)^2:", all(O(n) - O(n - 1) == n * n + (n - 1) ** 2 for n in R))
+print("centered octahedral O(n) + O(n-1) = (2n-1)(2n^2-2n+3)/3:", all(3 * (O(n) + O(n - 1)) == (2 * n - 1) * (2 * n * n - 2 * n + 3) for n in R),
+      [O(n) + O(n - 1) for n in range(1, 14)])
+# Pollock: sums of at most 7 octahedral numbers
+N = 200000
+INF = 99
+best = [INF] * (N + 1); best[0] = 0
+octs = [O(n) for n in range(1, 100) if O(n) <= N]
+for v in range(1, N + 1):
+    best[v] = 1 + min(best[v - o] for o in octs if o <= v)
+print("largest number below %d needing more than 7 octahedral numbers:" % N, max([v for v in range(N + 1) if best[v] > 7], default=None),
+      "; numbers needing 7:", sum(1 for v in range(N + 1) if best[v] == 7))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+octahedral numbers: [1, 6, 19, 44, 85, 146, 231, 344, 489, 670, 891]
+O(n) = P(n) + P(n-1) (two square pyramids): True
+close-packed spheres in an octahedron (fcc lattice points): [1, 6, 19, 44, 85, 146, 231, 344, 489]
+generating function z(z+1)^2/(z-1)^4: 344*z**8 + 231*z**7 + 146*z**6 + 85*z**5 + 44*z**4 + 19*z**3 + 6*z**2 + z
+O(n) + 4 Te(n-1) = Te(2n-1): True
+O(n) = Te(n) + 2 Te(n-1) + Te(n-2): True
+O(n) + 2 Te(n-1) = n^3: True
+O(n) - O(n-1) = n^2 + (n-1)^2: True
+centered octahedral O(n) + O(n-1) = (2n-1)(2n^2-2n+3)/3: True [1, 7, 25, 63, 129, 231, 377, 575, 833, 1159, 1561, 2047, 2625]
+largest number below 200000 needing more than 7 octahedral numbers: None ; numbers needing 7: 12
+</pre></div>
+
+== ראו גם ==
+* [[מספר אוקטהדרלי ממורכז]]
+* [[מספר פירמידלי ריבועי]]
+* [[מספר טטרהדרלי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]

@@ -17,8 +17,8 @@
 * [קירובים דיופנטיים](categories/%D7%A7%D7%99%D7%A8%D7%95%D7%91%D7%99%D7%9D%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%99%D7%9D.md) (46)
 * [חשבון מודולרי](categories/%D7%97%D7%A9%D7%91%D7%95%D7%9F%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md) (39)
 * [תבניות ריבועיות](categories/%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA.md) (33)
+* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (31)
 * [תורת המספרים האדיטיבית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%93%D7%99%D7%98%D7%99%D7%91%D7%99%D7%AA.md) (29)
-* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (28)
 * [השערות מתמטיות](categories/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA%20%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md) (26)
 * [קומבינטוריקה](categories/%D7%A7%D7%95%D7%9E%D7%91%D7%99%D7%A0%D7%98%D7%95%D7%A8%D7%99%D7%A7%D7%94.md) (25)
 * [אלגוריתמים בתורת המספרים](categories/%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9E%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (24)
@@ -143,7 +143,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (921)
+## כל הערכים לפי סדר האלף-בית (924)
 
 
 ### א
@@ -534,6 +534,7 @@
 * [מנת וילסון](pages/%D7%9E%D7%A0%D7%AA%20%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md) – Wilson quotient · בקורס: [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md)
 * [מנת פרמה](pages/%D7%9E%D7%A0%D7%AA%20%D7%A4%D7%A8%D7%9E%D7%94.md) – Fermat quotient · בקורס: [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md)
 * [מספר אולם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%9C%D7%9D.md) – Ulam number · בקורס: [שיעור 15](course/15-%D7%A1%D7%9B%D7%95%D7%9E%D7%99%D7%9D-%D7%90%D7%A7%D7%A1%D7%A4%D7%95%D7%A0%D7%A0%D7%A6%D7%99%D7%90%D7%9C%D7%99%D7%99%D7%9D.md)
+* [מספר אוקטהדרלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%98%D7%94%D7%93%D7%A8%D7%9C%D7%99.md)
 * [מספר אוקטהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%98%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octahedral number
 * [מספר אוקלידס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%95%D7%A7%D7%9C%D7%99%D7%93%D7%A1.md) – Euclid number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר אידוניאלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%99%D7%93%D7%95%D7%A0%D7%99%D7%90%D7%9C%D7%99.md) – Idoneal number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md), [שיעור 13](course/13-%D7%A7%D7%A8%D7%A7%D7%98%D7%A8%D7%99%D7%9D-%D7%95%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-L.md)
@@ -576,6 +577,7 @@
 * [מספר טאו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%90%D7%95.md) – Refactorable number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר טוטיינט דליל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%93%D7%9C%D7%99%D7%9C.md) – Sparsely totient number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר טוטיינט משוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C.md) – Perfect totient number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
+* [מספר טטרהדרלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%98%D7%A8%D7%94%D7%93%D7%A8%D7%9C%D7%99.md)
 * [מספר טטרהדרלי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%98%D7%A8%D7%94%D7%93%D7%A8%D7%9C%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered tetrahedral number
 * [מספר טמגאווה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%9E%D7%92%D7%90%D7%95%D7%95%D7%94.md) – Tamagawa number · בקורס: [שיעור 19](course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md)
 * [מספר טריזי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%A8%D7%99%D7%96%D7%99.md) – Sphenic number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
@@ -627,6 +629,7 @@
 * [מספר פאוני ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%90%D7%95%D7%A0%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered polyhedral number
 * [מספר פורצ'ן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%95%D7%A8%D7%A6%27%D7%9F.md) – Fortunate number · בקורס: [שיעור 16](course/16-%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA-%D7%A2%D7%9C-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר פירמידלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%99%D7%A8%D7%9E%D7%99%D7%93%D7%9C%D7%99.md) – Pyramidal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
+* [מספר פירמידלי ריבועי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%99%D7%A8%D7%9E%D7%99%D7%93%D7%9C%D7%99%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99.md) – Square pyramidal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר פנטטופי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A0%D7%98%D7%98%D7%95%D7%A4%D7%99.md) – Pentatope number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר פסאודו-משוכלל ראשוני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99.md) – Primary pseudoperfect number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר פריק עליון](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A8%D7%99%D7%A7%20%D7%A2%D7%9C%D7%99%D7%95%D7%9F.md) – Superior highly composite number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
