@@ -309,7 +309,7 @@
 * [מספר סופר-פולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%95%D7%A4%D7%A8-%D7%A4%D7%95%D7%9C%D7%94.md) – Super-Poulet number
 * [מספר סמרנדקה–ולין](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9E%D7%A8%D7%A0%D7%93%D7%A7%D7%94%E2%80%93%D7%95%D7%9C%D7%99%D7%9F.md) – Smarandache–Wellin number
 * [מספר פורצ'ן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%95%D7%A8%D7%A6%27%D7%9F.md) – Fortunate number
-* [מספר פסאודו-ראשוני אליפטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99.md)
+* [מספר פסאודו-ראשוני אליפטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99.md) – Elliptic pseudoprime
 * [מספר פסאודו-ראשוני חזק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%97%D7%96%D7%A7.md) – Strong pseudoprime
 * [מספר פסאודו-ראשוני של אוילר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A9%D7%9C%20%D7%90%D7%95%D7%99%D7%9C%D7%A8.md) – Euler pseudoprime
 * [מספר פסאודו-ראשוני של אוילר–יעקובי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A1%D7%90%D7%95%D7%93%D7%95-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A9%D7%9C%20%D7%90%D7%95%D7%99%D7%9C%D7%A8%E2%80%93%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%99.md) – Euler–Jacobi pseudoprime
