@@ -1059,7 +1059,7 @@ Additive number theory:
 - [x] Schizophrenic number
 - [x] Self-descriptive number
 - [x] Tetradic number
-- [ ] Transposable integer
+- [x] Transposable integer
 - [x] Truncatable prime
 - [x] Baum–Sweet sequence
 - [x] Ehrenfeucht–Mycielski sequence

@@ -1,0 +1,210 @@
+ב[[מתמטיקה]], '''מספרים שלמים ניתנים להזזה''' (באנגלית: '''transposable integers''') הם מספרים שספרותיהם עוברות תמורה מעגלית (הזזה מעגלית) כשמכפילים אותם במספר <math>n</math>. דוגמאות:
+* <math>142857\times3=428571</math> (הזזה מעגלית של מקום אחד שמאלה);
+* <math>142857\times5=714285</math> (הזזה מעגלית של מקום אחד ימינה);
+* <math>128205\times4=512820</math> (מקום אחד ימינה);
+* <math>076923\times9=692307</math> (שני מקומות שמאלה).
+מספרים כאלה יכולים להיות, אבל לא תמיד, [[מספר מעגלי|מספרים מעגליים]]. אפשר לאפיין אותם בעזרת שברים עשרוניים מחזוריים (ולכן בעזרת השברים המתאימים), או ישירות.{{הערה|name=y|1=<span dir="ltr">P. Yiu, Recreational Mathematics (2003), chapters 18.1–18.2 (k-right- and k-left-transposable integers); C. A. Pickover, Wonders of Numbers, Oxford University Press (2000), chapter 28; M. Gardner, Mathematical Circus (1979), 111–122.</span>|כיווון=שמאל}}
+
+== כללי ==
+לכל מספר שלם הזר ל-10, ההופכי שלו הוא שבר עשרוני מחזורי טהור (ללא ספרות שאינן חוזרות). למשל, <math>1/143=0.\overline{006993}</math>, ושש ההזזות המעגליות של 006993 מתקבלות מהשבר הזה אם בוחרים שש ספרות רצופות החל ממקומות שונים. כך הזזות מעגליות קשורות לשברים עשרוניים מחזוריים ולשברים המתאימים להם.
+
+ה[[מחלק משותף מקסימלי]] של מספר בן <math>m</math> ספרות ושל <math>10^m-1</math> אינו משתנה בהזזה מעגלית: <math>\gcd(N,10^m-1)=\gcd(N_c,10^m-1)</math>, כי ההזזה שמאלה במקום אחד היא <math>N_c=10N-d(10^m-1)</math>, כאשר <math>d</math> הספרה הראשונה של <math>N</math>. התופעה נכונה בכל בסיס. למשל, לכל ההזזות של 091575 יש מחלק משותף 3663 עם 999999, והשברים <math>091575/999999,\ 915750/999999,\ldots</math> מצטמצמים ל-<math>25/273,\ 250/273,\ 43/273,\ 157/273,\ 205/273,\ 139/273</math>: כולם בעלי אותו מכנה.
+
+== שיטת השברים ==
+=== כופל שלם ===
+# מספר <math>X</math> זז מעגלית '''ימינה''' ב-<math>k</math> מקומות כשמכפילים אותו בשלם <math>n</math> אם <math>X</math> הוא הספרות החוזרות של <math>1/F</math>, כאשר <math>F=F_0=n\cdot10^k-1</math> או מחלק של <math>F_0</math> הזר ל-10, פרט לערכים של <math>F</math> שאינם גדולים מ-<math>n</math>.
+# מספר <math>X</math> זז מעגלית '''שמאלה''' ב-<math>k</math> מקומות כשמכפילים אותו ב-<math>n</math> אם <math>X</math> הוא הספרות החוזרות של <math>1/F</math>, כאשר <math>F=F_0=10^k-n</math> או מחלק של <math>F_0</math>, פרט לערכים שאינם גדולים מ-<math>n</math> ושאינם זרים ל-10.
+<math>F</math> חייב להיות זר ל-10 כדי ש-<math>1/F</math> יהיה שבר מחזורי טהור. בשני המקרים גם הכפולות <math>jX</math> הן פתרונות, בתנאי ש-<math>nj/F<1</math>; הפתרונות הם <math>X=j\,(10^p-1)/F</math>, כאשר <math>p</math> הוא אורך המחזור של <math>1/F</math>. למשל, עבור <math>F_0=1260=2^2\cdot3^2\cdot5\cdot7</math>, הגורמים שאינם 2 ו-5 נותנים <math>F=63</math>. כדי למנוע אפסים מובילים בוחרים <math>j>F/10</math>. אין פתרון כאשר <math>n>F</math>.
+
+=== ייצוג ישיר ===
+מאלגברה ישירה מתקבלות הנוסחאות <math>X=D\,\frac{10^m-1}{n10^k-1}</math> להזזה ימינה, כאשר <math>m</math> מספר הספרות של <math>X</math> ו-<math>D</math> הוא המספר בן <math>k</math> הספרות שעובר מסוף <math>X</math> לתחילת <math>nX</math>; ו-<math>X=D\,\frac{10^m-1}{10^k-n}</math> להזזה שמאלה. הקוד מוודא בחיפוש ממצה שכל הפתרונות להזזה ימינה עד 6 ספרות נתונים על ידי הנוסחה הראשונה.
+
+== תמורה מעגלית על ידי כפל ==
+בחילוק ארוך של 1 ב-7 השאריות הן <math>1,3,2,6,4,5</math> והמנות הן <math>1,4,2,8,5,7</math>; לכן <math>1/7=0.\overline{142857}</math>, <math>3/7=0.\overline{428571}</math>, <math>2/7=0.\overline{285714}</math>, וכן הלאה. מתוך השאריות אפשר לבצע הזזה מעגלית רצויה בעזרת כפל: 142857, המתאים לשארית 1, הופך ל-428571 כשמכפילים אותו ב-3, ול-857142 כשמכפילים ב-6; 857142, המתאים לשארית 6, הופך ל-571428 כשמכפילים אותו ב-<math>5/6</math>.
+
+== הזזה מעגלית של מספר ==
+=== מספרים טפיליים ===
+כשמכפילים [[מספר טפילי]] ב-<math>n</math>, הספרה האחרונה שלו הופכת לספרה הראשונה של המכפלה; למשל, <math>102564\times4=410256</math>, כאשר 102564 הוא הספרות החוזרות של <math>4/39</math> ו-410256 של <math>16/39</math>.
+
+=== הזזה ימינה בשני מקומות ===
+כאן <math>F=n\cdot10^2-1</math> או מחלק שלו, פרט לערכים שעבורם אורך המחזור של <math>1/F</math> מחלק את 2. למשל, עבור <math>n=2</math>: <math>1/199</math>, בעל מחזור באורך 99 (פתרונות נוספים: <math>2/199,\ldots,99/199</math>); עבור <math>n=3</math>: <math>1/299</math> (<math>299=13\cdot23</math>, מחזור באורך <math>\operatorname{lcm}(6,22)=66</math>), ובמקרים מיוחדים <math>1/13</math> (076923) ו-<math>1/23</math>; עבור <math>n=4</math>: <math>1/399</math> (<math>399=3\cdot7\cdot19</math>, מחזור <math>\operatorname{lcm}(1,6,18)=18</math>), ובמקרים מיוחדים 142857 ו-<math>1/19</math>; עבור <math>n=5</math>: <math>1/499</math>, ראשוני בעל מחזור מלא (498).
+
+=== הזזה שמאלה במקום אחד ===
+'''בעיה:''' מספר <math>X</math> זז מעגלית שמאלה במקום אחד כשמכפילים אותו ב-3. מצאו את <math>X</math>. כדי שזה יקרה, 3 צריך להיות השארית הבאה בחילוק הארוך של <math>1/F</math>, ולכן <math>F=7</math>: <math>X=142857</math>, ו-<math>142857\times3=428571</math>; פתרון נוסף הוא <math>285714\times3=857142</math>. אין פתרונות אחרים עם כופל שלם: <math>F=10-n</math> צריך להיות זר ל-10 וגדול מ-<math>n</math>, וזה קורה רק עבור <math>n=3</math>.
+
+אם הכופל אינו חייב להיות שלם יש פתרונות רבים נוספים. למשל, כדי ש-<math>X</math> יזוז מעגלית שמאלה במקום אחד כשמכפילים אותו ב-<math>3/2</math>, 3 צריך להיות השארית שאחרי 2 בחילוק הארוך של <math>2/F</math>, ולכן <math>F=2\cdot10-3=17</math>: <math>X</math> הוא הספרות החוזרות של <math>2/17</math>, 1176470588235294, והמכפלה היא 1764705882352941.{{הערה|name=dir|1=<span dir="ltr">The English article describes this example as a shift to the right ("if an integer X shift right cyclically by single position when it is multiplied by 3/2"). Going from 1176470588235294 to 1764705882352941 moves the first digit to the end, which is a left shift, as is the condition that 3 is the remainder after 2; all the fractional examples in its table are left shifts (the code checks both directions).</span>|כיווון=שמאל}} דוגמאות נוספות:
+{| class="wikitable"
+! כופל !! פתרון !! מיוצג על ידי !! פתרונות נוספים
+|-
+| 1/2 || 105263157894736842 || <math>2/19\times1/2=1/19</math> || <math>4/19,6/19,\ldots,18/19</math>
+|-
+| 3/2 || 1176470588235294 || <math>2/17\times3/2=3/17</math> || <math>4/17,6/17,8/17,10/17</math>
+|-
+| 7/2 || 153846 || <math>2/13\times7/2=7/13</math> || –
+|-
+| 9/2 || 18 || <math>2/11\times9/2=9/11</math> || –
+|-
+| 7/3 || 1304347826086956521739 || <math>3/23\times7/3=7/23</math> || <math>6/23,9/23</math>
+|-
+| 19/4 || 190476 || <math>4/21\times19/4=19/21</math> || –
+|}
+בשורה של <math>7/3</math>, הטבלה בוויקיפדיה האנגלית מונה גם את <math>12/23,15/23,18/23,21/23</math> כפתרונות נוספים, אבל עבורם <math>\tfrac73\cdot\tfrac a{23}>1</math>, והכפל אינו נותן הזזה (הקוד בודק זאת).{{הערה|name=723|1=<span dir="ltr">For a/23 with multiplier 7/3 one needs 3 | a and 7a/3 &lt; 23, i.e. a ∈ {3, 6, 9}. The English table also lists 12/23, 15/23, 18/23 and 21/23 as other solutions; none of them works.</span>|כיווון=שמאל}}
+
+=== הזזה שמאלה בשני מקומות ===
+כאן <math>F=10^2-n</math> או מחלק שלו הזר ל-10, פרט לערכים שעבורם אורך המחזור של <math>1/F</math> מחלק את 2. כמה תוצאות:
+{| class="wikitable"
+! <math>n</math> !! <math>F</math> !! פתרונות נוספים
+|-
+| 2 || 7 (142857) || <math>2/7,3/7</math>
+|-
+| 3 || 97 (מחזור 96) || <math>2/97,\ldots,32/97</math>
+|-
+| 4 || אין פתרון ||
+|-
+| 5 || 19 || <math>2/19,3/19</math>
+|-
+| 6 || 47 || <math>2/47,\ldots,7/47</math>
+|-
+| 7 || 31 || <math>2/31,3/31,4/31</math>; <math>1/93,2/93,4/93,5/93,7/93,8/93,10/93,11/93,13/93</math>
+|-
+| 8 || 23 || <math>2/23</math>
+|-
+| 9 || 13 (076923) || <math>1/91,\ldots,6/91,8/91,9/91,10/91</math>
+|-
+| 10 || אין פתרון ||
+|-
+| 11 || 89 || <math>2/89,\ldots,8/89</math>
+|-
+| 12 || אין פתרון ||
+|-
+| 13 || 29 || <math>2/29</math>; <math>1/87,2/87,4/87,5/87,6/87</math>
+|-
+| 14 || 43 || <math>2/43,3/43</math>
+|-
+| 15 || 17 || –
+|}
+
+== בסיסים אחרים ==
+בבסיס 12, הפתרון הקטן ביותר שבו הכפל ב-<math>n</math> מעביר את הספרה האחרונה להתחלה מתקבל מ-<math>1/F</math> עם <math>F=23,5,47,59,71,83,19,107,17,131</math> (בכתיב עשרוני) עבור <math>n=2,\ldots,11</math>, ומספר הספרות שלו הוא 11, 4, 23, 29, 35, 41, 6, 53, 16, 65 בהתאמה. לבעיית ההזזה שמאלה במקום אחד בבסיס 12 יש פתרון, מבין הכופלים הקטנים מ-12, רק עבור 2 (מ-<math>1/5</math>) ו-5 (מ-<math>1/7</math>), בעוד שבבסיס עשרוני יש פתרון רק עבור 3.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as Fr
+from math import gcd
+
+def period_digits(a, F, b=10):
+    """repeating block of a/F in base b (F coprime to b), as a digit list"""
+    p, r = 1, b % F
+    while r != 1: r = r * b % F; p += 1
+    X = a * (b ** p - 1) // F
+    return [(X // b ** i) % b for i in range(p - 1, -1, -1)]
+def value(ds, b=10):
+    v = 0
+    for d in ds: v = v * b + d
+    return v
+def shifted(ds, k):                      # cyclic shift right by k (k < 0: left)
+    k %= len(ds); return ds[-k:] + ds[:-k] if k else ds[:]
+def check(a, F, mult, k, b=10):
+    """does multiplying the block of a/F by mult shift it cyclically by k (right if k > 0)?"""
+    ds = period_digits(a, F, b); X = value(ds, b)
+    prod = Fr(X) * Fr(mult)
+    return prod.denominator == 1 and int(prod) == value(shifted(ds, k), b)
+
+print("142857 x 3 = %d, x 5 = %d; 128205 x 4 = %d; 076923 x 9 = %06d" % (142857 * 3, 142857 * 5, 128205 * 4, 76923 * 9))
+print("  checks:", check(1, 7, 3, -1), check(1, 7, 5, 1), check(5, 39, 4, 1), check(1, 13, 9, -2))
+print("gcd of cyclic permutations of 091575 with 999999:", {gcd(int(s), 999999) for s in ["091575", "915750", "157509", "575091", "750915", "509157"]},
+      "; reduced:", [str(Fr(int(s), 999999)) for s in ["091575", "915750", "157509", "575091", "750915", "509157"]])
+F0 = 1260
+F = F0
+while F % 2 == 0: F //= 2
+while F % 5 == 0: F //= 5
+print("F0 = 1260 -> F =", F)
+print("102564 x 4 =", 102564 * 4, "(4/39 and 16/39):", value(period_digits(4, 39)), value(period_digits(16, 39)))
+
+# right shift by 2 positions (n = 2..5), with the listed "other solutions"
+rows = [(2, 199, range(1, 100)), (3, 299, range(1, 100)), (3, 13, range(1, 5)), (3, 23, range(1, 8)), (4, 399, range(1, 100)), (4, 7, [1]), (4, 19, range(1, 5)), (5, 499, range(1, 100))]
+print("right shift by two positions, all listed solutions:", all(check(a, F, n, 2) for n, F, js in rows for a in js),
+      "; periods of 1/199, 1/299, 1/399, 1/499:", [len(period_digits(1, F)) for F in (199, 299, 399, 499)])
+# left shift by one position with integer multiplier: only n = 3 (F = 7) in base 10
+def left1_solutions(base):
+    sols = {}
+    for n in range(2, base):
+        F0 = base - n
+        for F in range(n + 1, F0 + 1):
+            if F0 % F == 0 and gcd(F, base) == 1: sols.setdefault(n, []).append(F)
+    return sols
+print("left shift by one, base 10, multipliers with a solution:", left1_solutions(10), "; base 12:", left1_solutions(12))
+print("  1/7 x 3 and 2/7 x 3 shift left by one:", check(1, 7, 3, -1), check(2, 7, 3, -1))
+# fractional multipliers
+fr = [(2, 19, Fr(1, 2)), (2, 17, Fr(3, 2)), (2, 13, Fr(7, 2)), (2, 11, Fr(9, 2)), (3, 23, Fr(7, 3)), (4, 21, Fr(19, 4))]
+for a, F, m in fr:
+    ds = period_digits(a, F)
+    print("  %s x %s = %s: left shift by one %s, right shift by one %s" % ("".join(map(str, ds)), m, int(value(ds) * m), check(a, F, m, -1), check(a, F, m, 1)))
+print("  other solutions 4/19..18/19 (x 1/2):", all(check(a, 19, Fr(1, 2), -1) for a in range(4, 19, 2)),
+      "; 4/17..10/17 (x 3/2):", all(check(a, 17, Fr(3, 2), -1) for a in range(4, 11, 2)),
+      "; a/23 (x 7/3):", {a: check(a, 23, Fr(7, 3), -1) for a in range(6, 22, 3)})
+# left shift by two positions
+left2 = {2: (7, [1, 2, 3]), 3: (97, range(1, 33)), 5: (19, [1, 2, 3]), 6: (47, range(1, 8)), 7: (31, range(1, 5)), 8: (23, [1, 2]), 9: (13, [1]),
+         11: (89, range(1, 9)), 13: (29, [1, 2]), 14: (43, [1, 2, 3]), 15: (17, [1])}
+print("left shift by two, listed solutions:", all(check(a, F, n, -2) for n, (F, js) in left2.items() for a in js),
+      "; 1/93.. for n = 7:", all(check(j, 93, 7, -2) for j in (1, 2, 4, 5, 7, 8, 10, 11, 13)),
+      "; 1/91.. for n = 9:", all(check(j, 91, 9, -2) for j in (1, 2, 3, 4, 5, 6, 8, 9, 10)),
+      "; 1/87.. for n = 13:", all(check(j, 87, 13, -2) for j in (1, 2, 4, 5, 6)))
+def any_left2(n, base=10):
+    F0 = base ** 2 - n
+    return [F for F in range(n + 1, F0 + 1) if F0 % F == 0 and gcd(F, base) == 1 and len(period_digits(1, F, base)) > 2]
+print("  no solution for n = 4, 10, 12:", [any_left2(n) for n in (4, 10, 12)])
+# duodecimal: last digit to the front (right shift by one), and first digit to the end (left shift by one)
+def smallest_right1(n, base):
+    F0 = n * base - 1
+    return min(F for F in range(n + 1, F0 + 1) if F0 % F == 0 and gcd(F, base) == 1)
+duo = {n: smallest_right1(n, 12) for n in range(2, 12)}
+print("duodecimal, last digit to the front: smallest F (decimal):", duo, all(check(1, F, n, 1, 12) for n, F in duo.items()))
+print("  number of digits:", {n: len(period_digits(1, F, 12)) for n, F in duo.items()})
+print("  left shift by one in base 12: 1/5 x 2:", check(1, 5, 2, -1, 12), "; 1/7 x 5:", check(1, 7, 5, -1, 12))
+
+# brute force: every m-digit X (leading zeros allowed) with n X = X shifted right by k satisfies X = D (10^m - 1)/(n 10^k - 1)
+ok = True; found = 0
+for m in range(2, 7):
+    for X in range(1, 10 ** m):
+        ds = [(X // 10 ** i) % 10 for i in range(m - 1, -1, -1)]
+        for n in range(2, 10):
+            for k in (1, 2):
+                if k < m and n * X == value(shifted(ds, k)):
+                    D = X % 10 ** k; found += 1
+                    ok &= X * (n * 10 ** k - 1) == D * (10 ** m - 1)
+print("brute force up to 6 digits: %d right-shift solutions, all given by X = D (10^m - 1)/(n 10^k - 1): %s" % (found, ok))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+142857 x 3 = 428571, x 5 = 714285; 128205 x 4 = 512820; 076923 x 9 = 692307
+  checks: True True True True
+gcd of cyclic permutations of 091575 with 999999: {3663} ; reduced: ['25/273', '250/273', '43/273', '157/273', '205/273', '139/273']
+F0 = 1260 -> F = 63
+102564 x 4 = 410256 (4/39 and 16/39): 102564 410256
+right shift by two positions, all listed solutions: True ; periods of 1/199, 1/299, 1/399, 1/499: [99, 66, 18, 498]
+left shift by one, base 10, multipliers with a solution: {3: [7]} ; base 12: {2: [5], 5: [7]}
+  1/7 x 3 and 2/7 x 3 shift left by one: True True
+  105263157894736842 x 1/2 = 52631578947368421: left shift by one True, right shift by one False
+  1176470588235294 x 3/2 = 1764705882352941: left shift by one True, right shift by one False
+  153846 x 7/2 = 538461: left shift by one True, right shift by one False
+  18 x 9/2 = 81: left shift by one True, right shift by one True
+  1304347826086956521739 x 7/3 = 3043478260869565217391: left shift by one True, right shift by one False
+  190476 x 19/4 = 904761: left shift by one True, right shift by one False
+  other solutions 4/19..18/19 (x 1/2): True ; 4/17..10/17 (x 3/2): True ; a/23 (x 7/3): {6: True, 9: True, 12: False, 15: False, 18: False, 21: False}
+left shift by two, listed solutions: True ; 1/93.. for n = 7: True ; 1/91.. for n = 9: True ; 1/87.. for n = 13: True
+  no solution for n = 4, 10, 12: [[], [], []]
+duodecimal, last digit to the front: smallest F (decimal): {2: 23, 3: 5, 4: 47, 5: 59, 6: 71, 7: 83, 8: 19, 9: 107, 10: 17, 11: 131} True
+  number of digits: {2: 11, 3: 4, 4: 23, 5: 29, 6: 35, 7: 41, 8: 6, 9: 53, 10: 16, 11: 65}
+  left shift by one in base 12: 1/5 x 2: True ; 1/7 x 5: True
+brute force up to 6 digits: 19 right-shift solutions, all given by X = D (10^m - 1)/(n 10^k - 1): True
+</pre></div>
+
+== ראו גם ==
+* [[מספר טפילי]]
+* [[מספר מעגלי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
