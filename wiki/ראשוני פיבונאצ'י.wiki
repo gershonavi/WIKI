@@ -1,0 +1,207 @@
+'''ראשוני פיבונאצ'י''' (באנגלית: '''Fibonacci prime''') הוא [[סדרת פיבונאצ'י|מספר פיבונאצ'י]] שהוא [[מספר ראשוני|ראשוני]]; זהו סוג של ראשוני בסדרת שלמים. ראשוניי פיבונאצ'י הראשונים (סדרה A005478 ב-OEIS) הם
+:2, 3, 5, 13, 89, 233, 1597, 28657, 514229, 433494437, 2971215073, …
+
+== ראשוניי פיבונאצ'י ידועים ==
+לא ידוע אם יש אינסוף ראשוניי פיבונאצ'י. כשהאינדקס מתחיל ב-<math>F_1=F_2=1</math>, 37 האינדקסים <math>n</math> הראשונים שעבורם <math>F_n</math> ראשוני (סדרה A001605 ב-OEIS) הם
+:<math>n=</math> 3, 4, 5, 7, 11, 13, 17, 23, 29, 43, 47, 83, 131, 137, 359, 431, 433, 449, 509, 569, 571, 2971, 4723, 5387, 9311, 9677, 14431, 25561, 30757, 35999, 37511, 50833, 81839, 104911, 130021, 148091, 201107.
+(הערכים <math>F_n</math> גדלים מהר מאוד, ולכן רשומים רק האינדקסים.) מלבד ראשוניי פיבונאצ'י מוכחים אלה, נמצאו כמה ראשוניים הסתברותיים:
+:<math>n=</math> 397379, 433781, 590041, 593689, 604711, 931517, 1049897, 1285607, 1636007, 1803059, 1968721, 2904353, 3244369, 3340367, 4740217, 6530879, 7789819, 10317107, 10367321, 11964299.
+
+מלבד המקרה <math>n=4</math>, לכל ראשוניי פיבונאצ'י יש אינדקס ראשוני, כי אם <math>a</math> מחלק את <math>b</math> אז <math>F_a</math> מחלק את <math>F_b</math> (אבל לא כל אינדקס ראשוני נותן ראשוני פיבונאצ'י). במילים אחרות, סדרת פיבונאצ'י היא [[סדרת התחלקות]].
+
+<math>F_p</math> ראשוני עבור 8 מתוך 10 הראשוניים הראשונים <math>p</math>; היוצאים מן הכלל הם <math>F_2=1</math> ו-<math>F_{19}=4181=37\times113</math>. עם זאת, נראה שראשוניי פיבונאצ'י נעשים נדירים יותר ככל שהאינדקס גדל: <math>F_p</math> ראשוני רק עבור 25 מתוך 1229 הראשוניים <math>p</math> הקטנים מ-10,000.{{הערה|name=26|1=בערך האנגלי נאמר 26 מתוך 1229. ברשימת האינדקסים לעיל יש 26 ערכים הקטנים מ-10,000, אבל אחד מהם הוא <span dir="ltr"><math>n=4</math></span>, שאינו ראשוני; הקוד בודק ישירות את כל 1229 הראשוניים ומוצא 25.}} מספר הגורמים הראשוניים של מספרי פיבונאצ'י בעלי אינדקס ראשוני (<math>p=2,3,5,7,\ldots</math>) הוא
+:0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 3, 2, 1, 1, 2, 2, 2, 3, 2, 2, 2, 1, 2, 4, 2, 3, 2, 2, 2, 2, 1, 1, 3, 4, 2, 4, 4, 2, 2, 3, 3, 2, 2, 4, … (סדרה A080345 ב-OEIS).
+נכון לספטמבר 2023, ראשוני הפיבונאצ'י המוכח הגדול ביותר הידוע הוא <math>F_{201107}</math>, בן 42,029 ספרות; ראשוניותו הוכחה על ידי מאיה קרפוביץ' בספטמבר 2023. ראשוני הפיבונאצ'י ההסתברותי הגדול ביותר הידוע הוא <math>F_{11964299}</math>, שנמצא על ידי ראיין פרופר ביוני 2025.
+
+ניק מקינון הוכיח שמספרי הפיבונאצ'י היחידים שהם גם [[ראשוניים תאומים]] הם 3, 5 ו-13.
+
+== התחלקות של מספרי פיבונאצ'י ==
+ראשוני <math>p</math> מחלק את <math>F_{p-1}</math> אם ורק אם <math>p\equiv\pm1\pmod5</math>, ומחלק את <math>F_{p+1}</math> אם ורק אם <math>p\equiv\pm2\pmod5</math>. (עבור <math>p=5</math>, <math>F_5=5</math>, ולכן 5 מחלק את <math>F_5</math>.)
+
+למספרי פיבונאצ'י בעלי אינדקס ראשוני <math>p</math> אין מחלק משותף גדול מ-1 עם מספרי הפיבונאצ'י הקודמים, בגלל הזהות
+:<math>\gcd(F_n,F_m)=F_{\gcd(n,m)}.</math>
+עבור <math>n\ge3</math>, <math>F_n</math> מחלק את <math>F_m</math> אם ורק אם <math>n</math> מחלק את <math>m</math>. אם <math>m=p</math> ראשוני ו-<math>n<p</math>, אז <math>\gcd(F_p,F_n)=F_{\gcd(p,n)}=F_1=1</math>, ולכן <math>F_p</math> אינו חולק מחלקים עם מספרי הפיבונאצ'י הקודמים. מכאן שלכל <math>F_p</math> יש גורמים אופייניים (חדשים) בלבד, או שהוא עצמו גורם ראשוני אופייני.
+
+<math>F_{nk}</math> הוא כפולה של <math>F_k</math> לכל <math>n,k\ge1</math>, ולכן ל-<math>F_{nk}</math> יש "לפחות" אותו מספר של גורמים ראשוניים שונים כמו ל-<math>F_k</math>. לכל <math>F_p</math> אין גורמים של <math>F_k</math>, אבל יש לו "לפחות" ראשוני אופייני חדש אחד, לפי משפט כרמייקל. משפט כרמייקל חל על כל מספרי פיבונאצ'י מלבד ארבעה מקרים מיוחדים: <math>F_1=F_2=1</math>, <math>F_6=8</math> ו-<math>F_{12}=144</math>: בכל מספר פיבונאצ'י אחר יש לפחות גורם ראשוני אחד שלא הופיע כגורם באף מספר פיבונאצ'י קודם. יהי <math>\pi_n</math> מספר הגורמים הראשוניים השונים של <math>F_n</math> (סדרה A022307 ב-OEIS). אם <math>k\mid n</math> ו-<math>k<n</math>, אז <math>\pi_n\ge\pi_k+1</math>, מלבד <math>\pi_6=\pi_3=1</math> (ו-<math>\pi_2=\pi_1=0</math>).{{הערה|name=ex|1=בערך האנגלי מוזכר רק היוצא מן הכלל <span dir="ltr"><math>\pi_6=\pi_3=1</math></span>; גם <span dir="ltr"><math>k=1,\ n=2</math></span> אינו מקיים את אי-השוויון, כי <span dir="ltr"><math>F_1=F_2=1</math></span>. בדומה, אי-השוויון עבור <span dir="ltr"><math>\pi_{pq}</math></span> להלן נכשל עבור <span dir="ltr"><math>\{p,q\}=\{2,3\}</math></span>: <span dir="ltr"><math>\pi_6=1<\pi_2+\pi_3+1=2</math></span>. הקוד מוצא שאלה היוצאים מן הכלל היחידים עבור <span dir="ltr"><math>n\le150</math></span>.}} אם <math>k=1</math> ו-<math>n=p</math> ראשוני אי-זוגי, אז <math>\pi_p\ge\pi_1+1=1</math>.
+
+הצעד הראשון במציאת המנה האופיינית של <math>F_n</math> הוא לחלק את <math>F_n</math> בגורמים הראשוניים של כל מספרי הפיבונאצ'י הקודמים <math>F_k</math> שעבורם <math>k\mid n</math>; המנות המדויקות שנותרות הן גורמים ראשוניים שעוד לא הופיעו. אם <math>p</math> ו-<math>q</math> ראשוניים, כל הגורמים של <math>F_{pq}</math> אופייניים, מלבד אלה של <math>F_p</math> ושל <math>F_q</math>, כי
+:<math>\gcd(F_{pq},F_q)=F_{\gcd(pq,q)}=F_q,\qquad\gcd(F_{pq},F_p)=F_{\gcd(pq,p)}=F_p.</math>
+לכן
+:<math>\pi_{pq}\ge\begin{cases}\pi_p+\pi_q+1&p\ne q\\ \pi_p+1&p=q.\end{cases}</math>
+מספר הגורמים הראשוניים השונים של מספרי פיבונאצ'י בעלי אינדקס ראשוני רלוונטי ישירות לפונקציית המנייה (סדרה A080345 ב-OEIS).
+
+== דרגת ההופעה ==
+עבור ראשוני <math>p</math>, האינדקס החיובי הקטן ביותר <math>u</math> שעבורו <math>F_u</math> מתחלק ב-<math>p</math> נקרא '''דרגת ההופעה''' של <math>p</math> (ולעיתים "נקודת הכניסה של פיבונאצ'י") ומסומן <math>a(p)</math>. דרגת ההופעה מוגדרת לכל ראשוני <math>p</math>. היא מחלקת את [[מחזור פיזנו]] <math>\pi(p)</math>, ומאפשרת לקבוע את כל מספרי הפיבונאצ'י המתחלקים ב-<math>p</math>: אלה <math>F_n</math> עם <math>a(p)\mid n</math>.
+
+להתחלקות של מספרי פיבונאצ'י בחזקות של ראשוני: עבור <math>p\ge3</math>, <math>n\ge2</math> ו-<math>k\ge0</math>,
+:<math>p^n\mid F_{a(p)kp^{n-1}}.</math>
+בפרט, <math>p^2\mid F_{a(p)p}</math>.
+
+== ראשוניי וול–סון–סון ==
+ראשוני <math>p\ne2,5</math> נקרא [[ראשוני וול–סון–סון]] (או ראשוני פיבונאצ'י–ויפריך) אם <math>p^2\mid F_q</math>, כאשר <math>q=p-\left(\frac p5\right)</math> ו-<math>\left(\frac p5\right)</math> הוא [[סימן לז'נדר]]:
+:<math>\left(\frac p5\right)=\begin{cases}1&p\equiv\pm1\pmod5\\-1&p\equiv\pm2\pmod5.\end{cases}</math>
+ידוע שעבור <math>p\ne2,5</math>, <math>a(p)</math> מחלק את
+:<math>p-\left(\frac p5\right)=\begin{cases}p-1&p\equiv\pm1\pmod5\\p+1&p\equiv\pm2\pmod5.\end{cases}</math>
+לכל ראשוני <math>p</math> שאינו ראשוני וול–סון–סון, <math>a(p^2)=p\,a(p)</math>, כפי שמודגם בטבלה:
+{| class="wikitable" style="text-align:right"
+! <math>p</math>
+| 2 || 3 || 5 || 7 || 11 || 13 || 17 || 19 || 23 || 29 || 31 || 37 || 41 || 43 || 47 || 53 || 59 || 61
+|-
+! <math>a(p)</math>
+| 3 || 4 || 5 || 8 || 10 || 7 || 9 || 18 || 24 || 14 || 30 || 19 || 20 || 44 || 16 || 27 || 58 || 15
+|-
+! <math>a(p^2)</math>
+| 6 || 12 || 25 || 56 || 110 || 91 || 153 || 342 || 552 || 406 || 930 || 703 || 820 || 1892 || 752 || 1431 || 3422 || 915
+|}
+קיומם של ראשוניי וול–סון–סון הוא השערה בלבד.
+
+== החלק הפרימיטיבי ==
+מכיוון ש-<math>F_a\mid F_{ab}</math>, אפשר לחלק כל מספר פיבונאצ'י <math>F_n</math> בכפולה המשותפת הקטנה ביותר של כל <math>F_d</math> עם <math>d\mid n</math>, <math>d<n</math>. התוצאה נקראת '''החלק הפרימיטיבי''' של <math>F_n</math>. החלקים הפרימיטיביים של מספרי פיבונאצ'י הם
+:1, 1, 2, 3, 5, 4, 13, 7, 17, 11, 89, 6, 233, 29, 61, 47, 1597, 19, 4181, 41, 421, 199, 28657, 46, 15005, 521, 5777, 281, 514229, 31, 1346269, 2207, 19801, 3571, 141961, 321, 24157817, 9349, 135721, 2161, 165580141, 211, 433494437, 13201, 109441, … (סדרה A061446 ב-OEIS).
+ראשוניים המחלקים את <math>F_n</math> ואינם מחלקים אף אחד מה-<math>F_d</math> נקראים '''גורמים ראשוניים פרימיטיביים''' של <math>F_n</math>. מכפלת הגורמים הראשוניים הפרימיטיביים של מספרי פיבונאצ'י היא
+:1, 1, 2, 3, 5, 1, 13, 7, 17, 11, 89, 1, 233, 29, 61, 47, 1597, 19, 4181, 41, 421, 199, 28657, 23, 3001, 521, 5777, 281, 514229, 31, 1346269, 2207, 19801, 3571, 141961, 107, 24157817, 9349, 135721, 2161, 165580141, 211, 433494437, 13201, 109441, 64079, 2971215073, 1103, 598364773, 15251, … (סדרה A178763 ב-OEIS).
+המקרה הראשון של יותר מגורם ראשוני פרימיטיבי אחד הוא <math>F_{19}=4181=37\times113</math>.
+
+לחלק הפרימיטיבי יש במקרים מסוימים גורם ראשוני שאינו פרימיטיבי. היחס בין שתי הסדרות לעיל הוא
+:1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 5, 1, …;{{הערה|name=a12|1=בערך האנגלי האיבר ה-12 בסדרת היחסים הוא 3. לפי שתי הסדרות המופיעות בערך עצמו, החלק הפרימיטיבי של <span dir="ltr"><math>F_{12}=144</math></span> הוא <span dir="ltr"><math>144/\operatorname{lcm}(1,1,2,3,8)=6</math></span>, ול-<span dir="ltr"><math>F_{12}</math></span> אין גורמים ראשוניים פרימיטיביים (מכפלתם 1), כך שהיחס הוא 6. שאר האיברים עד <span dir="ltr"><math>n=92</math></span> מתאימים לחישוב בקוד.}}
+היחס שונה מ-1 עד <math>n=92</math> רק עבור <math>n=6,12,24,25,36,48,56,91</math> (עם הערכים 4, 6, 2, 5, 3, 2, 7, 13) (סדרה A178764 ב-OEIS).
+
+המספרים הטבעיים <math>n</math> שעבורם ל-<math>F_n</math> יש בדיוק גורם ראשוני פרימיטיבי אחד הם
+:3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 32, 33, 34, 35, 36, 38, 39, 40, 42, 43, 45, 47, 48, 51, 52, 54, 56, 60, 62, 63, 65, 66, 72, 74, 75, 76, 82, 83, 93, 94, 98, 105, 106, 108, 111, 112, 119, 121, 122, 123, 124, 125, 131, 132, 135, 136, 137, 140, 142, 144, 145, … (סדרה A152012 ב-OEIS).
+עבור ראשוני <math>p</math>, <math>p</math> שייך לסדרה זו אם ורק אם <math>F_p</math> ראשוני פיבונאצ'י, ו-<math>2p</math> שייך לסדרה אם ורק אם <math>L_p</math> ראשוני לוקאס (כאשר <math>L_p</math> הוא [[מספרי לוקאס|מספר לוקאס]] ה-<math>p</math>-י). יתרה מזו, <math>2^n</math> שייך לסדרה אם ורק אם <math>L_{2^{n-1}}</math> ראשוני לוקאס.
+
+מספר הגורמים הראשוניים הפרימיטיביים של <math>F_n</math> הוא
+:0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 3, 1, 1, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 2, … (סדרה A086597 ב-OEIS).
+הגורמים הראשוניים הפרימיטיביים הקטנים ביותר של <math>F_n</math> הם
+:1, 1, 2, 3, 5, 1, 13, 7, 17, 11, 89, 1, 233, 29, 61, 47, 1597, 19, 37, 41, 421, 199, 28657, 23, 3001, 521, 53, 281, 514229, 31, 557, 2207, 19801, 3571, 141961, 107, 73, 9349, 135721, 2161, 2789, 211, 433494437, 43, 109441, 139, 2971215073, 1103, 97, 101, … (סדרה A001578 ב-OEIS).
+כאשר <math>n=p</math> ראשוני, כל הגורמים הראשוניים של <math>F_p</math> פרימיטיביים: אם <math>q\mid F_p</math>, אז <math>a(q)</math> מחלק את <math>p</math> ואינו 1, ולכן <math>a(q)=p</math>. ההשערה הפתוחה היא שעבור <math>p</math> ראשוני, <math>F_p</math> [[חופשי מריבועים]], כלומר שהחלק הפרימיטיבי שלו שווה למכפלת הגורמים הראשוניים הפרימיטיביים.{{הערה|name=conj|1=בערך האנגלי נאמר שזו השערה ש"כל הגורמים הראשוניים של <span dir="ltr"><math>F_n</math></span> פרימיטיביים כאשר <span dir="ltr"><math>n</math></span> ראשוני". כפי שמוסבר כאן, טענה זו נובעת ישירות מ-<span dir="ltr"><math>\gcd(F_p,F_d)=F_1=1</math></span> עבור <span dir="ltr"><math>d<p</math></span>; הטענה הפתוחה הקרובה היא ש-<span dir="ltr"><math>F_p</math></span> חופשי מריבועים, הקשורה לקיומם של ראשוניי וול–סון–סון. הקוד מוודא שעבור <span dir="ltr"><math>p<150</math></span> כל הגורמים פרימיטיביים ו-<span dir="ltr"><math>F_p</math></span> חופשי מריבועים.}}
+
+== מספרי פיבונאצ'י בסדרות דמויות-ראשוניים ==
+אף שלא ידוע אם יש אינסוף מספרי פיבונאצ'י ראשוניים, מלפי הוכיח שיש אינסוף מספרי פיבונאצ'י שהם [[מספר מעשי|מספרים מעשיים]], סדרה הדומה לראשוניים במובנים מסוימים.
+
+== קוד ==
+<div dir="ltr"><pre>
+import gmpy2
+from math import gcd, lcm, log10, sqrt
+from sympy import factorint, primerange, isprime, legendre_symbol
+
+F = [0, 1]
+while len(F) < 12000: F.append(F[-1] + F[-2])
+L = [2, 1]
+while len(L) < 300: L.append(L[-1] + L[-2])
+
+idx = [n for n in range(1, 10000) if gmpy2.is_prime(F[n])]
+print("n < 10000 with F_n prime:", idx)
+print("first Fibonacci primes:", [F[n] for n in idx[:11]])
+pr = list(primerange(2, 10000))
+print("primes p < 10000 with F_p prime: %d of %d" % (sum(1 for p in pr if gmpy2.is_prime(F[p])), len(pr)))
+print("F_p prime for the first ten primes:", [(p, gmpy2.is_prime(F[p])) for p in pr[:10]], "; F_19 =", factorint(F[19]))
+print("digits of F_201107:", int(201107 * log10((1 + sqrt(5)) / 2) - log10(sqrt(5))) + 1)
+print("Fibonacci numbers F_n (n < 2000) that are twin primes:",
+      [F[n] for n in range(3, 2000) if gmpy2.is_prime(F[n]) and (gmpy2.is_prime(F[n] - 2) or gmpy2.is_prime(F[n] + 2))])
+
+fac = {n: factorint(F[n]) for n in range(1, 151)}
+pi = {n: len(fac[n]) for n in fac}
+pp = [p for p in primerange(2, 400)]
+nf = [len(factorint(F[p])) for p in pp[:45]]
+print("number of prime factors of F_p, p = 2, 3, 5, ... (first 45 primes):", nf)
+
+# divisibility
+ok1 = all((F[p - 1] % p == 0) == (p % 5 in (1, 4)) and (F[p + 1] % p == 0) == (p % 5 in (2, 3)) for p in primerange(2, 5000) if p != 5)
+print("p | F_(p-1) iff p = +-1 mod 5 and p | F_(p+1) iff p = +-2 mod 5 (p < 5000, p != 5):", ok1)
+print("gcd(F_m, F_n) = F_gcd(m,n) for m, n < 300:", all(gcd(F[m], F[n]) == F[gcd(m, n)] for m in range(1, 300) for n in range(1, 300)))
+print("for n >= 3: F_n | F_m iff n | m (m, n < 300):", all((F[m] % F[n] == 0) == (m % n == 0) for n in range(3, 300) for m in range(1, 300)))
+
+# Carmichael's theorem and the pi_n inequalities
+prim = {n: [q for q in fac[n] if all(F[d] % q for d in range(1, n) if n % d == 0)] for n in fac}
+print("n <= 150 with no primitive prime factor:", [n for n in fac if not prim[n]])
+bad = [(k, n) for n in fac for k in range(1, n) if n % k == 0 and pi[n] < pi[k] + 1]
+print("pairs k | n, k < n <= 150, with pi_n < pi_k + 1:", bad)
+badpq = []
+for p in primerange(2, 13):
+    for q in primerange(2, 13):
+        if p * q <= 150:
+            need = pi[p] + pi[q] + 1 if p != q else pi[p] + 1
+            if pi[p * q] < need: badpq.append((p, q))
+print("primes p, q with p*q <= 150 violating pi_pq >= pi_p + pi_q + 1 (or pi_p + 1 if p = q):", badpq)
+print("for prime p, every prime factor of F_p is primitive (p < 150):", all(set(prim[p]) == set(fac[p]) for p in primerange(3, 150)))
+print("prime p < 150 with F_p not squarefree:", [p for p in primerange(2, 150) if any(e > 1 for e in fac[p].values())])
+
+# rank of apparition
+def rank(m):
+    a, b, u = 0, 1, 0
+    while True:
+        a, b, u = b, (a + b) % m, u + 1
+        if a == 0: return u
+def pisano(m):
+    a, b, u = 0, 1, 0
+    while True:
+        a, b, u = b, (a + b) % m, u + 1
+        if a == 0 and b == 1: return u
+P = list(primerange(2, 2000))
+print("a(p) | pisano(p) for p < 2000:", all(pisano(p) % rank(p) == 0 for p in P))
+print("a(p) | p - (p/5) for p < 2000, p != 2, 5:", all((p - legendre_symbol(p, 5)) % rank(p) == 0 for p in P if p not in (2, 5)))
+print("p^n | F_(a(p) k p^(n-1)), 3 <= p < 60, n = 2, 3, k = 1..3:",
+      all(gmpy2.fib(rank(p) * k * p**(n - 1)) % p**n == 0 for p in primerange(3, 60) for n in (2, 3) for k in (1, 2, 3)))
+tab = [(p, rank(p), rank(p * p)) for p in primerange(2, 62)]
+print("table p, a(p), a(p^2):", tab)
+print("a(p^2) = p a(p) for all p < 2000:", all(rank(p * p) == p * rank(p) for p in P))
+print("Wall-Sun-Sun primes below 2000:", [p for p in P if p not in (2, 5) and gmpy2.fib(p - int(legendre_symbol(p, 5))) % (p * p) == 0])
+
+# primitive parts
+part = [F[n] // lcm(*[F[d] for d in range(1, n) if n % d == 0]) if n > 1 else 1 for n in range(1, 51)]
+prod = [__import__("math").prod(prim[n]) for n in range(1, 51)]
+print("primitive parts:", part)
+print("products of primitive prime factors:", prod)
+print("ratios:", [a // b for a, b in zip(part, prod)][:30])
+print("n <= 145 with exactly one primitive prime factor:", [n for n in range(1, 146) if len(prim[n]) == 1])
+print("numbers of primitive prime factors:", [len(prim[n]) for n in range(1, 129)])
+print("least primitive prime factors:", [min(prim[n]) if prim[n] else 1 for n in range(1, 51)])
+one = {n for n in fac if len(prim[n]) == 1}
+print("prime p <= 150: p in the sequence iff F_p prime:", all((p in one) == isprime(F[p]) for p in primerange(2, 151)))
+print("prime p <= 75: 2p in the sequence iff L_p prime:", all((2 * p in one) == isprime(L[p]) for p in primerange(2, 76)))
+print("2^n <= 128: 2^n in the sequence iff L_(2^(n-1)) prime:", all((2**n in one) == isprime(L[2**(n - 1)]) for n in range(1, 8)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n < 10000 with F_n prime: [3, 4, 5, 7, 11, 13, 17, 23, 29, 43, 47, 83, 131, 137, 359, 431, 433, 449, 509, 569, 571, 2971, 4723, 5387, 9311, 9677]
+first Fibonacci primes: [2, 3, 5, 13, 89, 233, 1597, 28657, 514229, 433494437, 2971215073]
+primes p < 10000 with F_p prime: 25 of 1229
+F_p prime for the first ten primes: [(2, False), (3, True), (5, True), (7, True), (11, True), (13, True), (17, True), (19, False), (23, True), (29, True)] ; F_19 = {37: 1, 113: 1}
+digits of F_201107: 42029
+Fibonacci numbers F_n (n < 2000) that are twin primes: [3, 5, 13]
+number of prime factors of F_p, p = 2, 3, 5, ... (first 45 primes): [0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 2, 3, 2, 1, 1, 2, 2, 2, 3, 2, 2, 2, 1, 2, 4, 2, 3, 2, 2, 2, 2, 1, 1, 3, 4, 2, 4, 4, 2, 2, 3, 3, 2, 2, 4]
+p | F_(p-1) iff p = +-1 mod 5 and p | F_(p+1) iff p = +-2 mod 5 (p < 5000, p != 5): True
+gcd(F_m, F_n) = F_gcd(m,n) for m, n < 300: True
+for n >= 3: F_n | F_m iff n | m (m, n < 300): True
+n <= 150 with no primitive prime factor: [1, 2, 6, 12]
+pairs k | n, k < n <= 150, with pi_n < pi_k + 1: [(1, 2), (3, 6)]
+primes p, q with p*q <= 150 violating pi_pq >= pi_p + pi_q + 1 (or pi_p + 1 if p = q): [(2, 3), (3, 2)]
+for prime p, every prime factor of F_p is primitive (p < 150): True
+prime p < 150 with F_p not squarefree: []
+a(p) | pisano(p) for p < 2000: True
+a(p) | p - (p/5) for p < 2000, p != 2, 5: True
+p^n | F_(a(p) k p^(n-1)), 3 <= p < 60, n = 2, 3, k = 1..3: True
+table p, a(p), a(p^2): [(2, 3, 6), (3, 4, 12), (5, 5, 25), (7, 8, 56), (11, 10, 110), (13, 7, 91), (17, 9, 153), (19, 18, 342), (23, 24, 552), (29, 14, 406), (31, 30, 930), (37, 19, 703), (41, 20, 820), (43, 44, 1892), (47, 16, 752), (53, 27, 1431), (59, 58, 3422), (61, 15, 915)]
+a(p^2) = p a(p) for all p < 2000: True
+Wall-Sun-Sun primes below 2000: []
+primitive parts: [1, 1, 2, 3, 5, 4, 13, 7, 17, 11, 89, 6, 233, 29, 61, 47, 1597, 19, 4181, 41, 421, 199, 28657, 46, 15005, 521, 5777, 281, 514229, 31, 1346269, 2207, 19801, 3571, 141961, 321, 24157817, 9349, 135721, 2161, 165580141, 211, 433494437, 13201, 109441, 64079, 2971215073, 2206, 598364773, 15251]
+products of primitive prime factors: [1, 1, 2, 3, 5, 1, 13, 7, 17, 11, 89, 1, 233, 29, 61, 47, 1597, 19, 4181, 41, 421, 199, 28657, 23, 3001, 521, 5777, 281, 514229, 31, 1346269, 2207, 19801, 3571, 141961, 107, 24157817, 9349, 135721, 2161, 165580141, 211, 433494437, 13201, 109441, 64079, 2971215073, 1103, 598364773, 15251]
+ratios: [1, 1, 1, 1, 1, 4, 1, 1, 1, 1, 1, 6, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 5, 1, 1, 1, 1, 1]
+n <= 145 with exactly one primitive prime factor: [3, 4, 5, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26, 28, 29, 30, 32, 33, 34, 35, 36, 38, 39, 40, 42, 43, 45, 47, 48, 51, 52, 54, 56, 60, 62, 63, 65, 66, 72, 74, 75, 76, 82, 83, 93, 94, 98, 105, 106, 108, 111, 112, 119, 121, 122, 123, 124, 125, 131, 132, 135, 136, 137, 140, 142, 144, 145]
+numbers of primitive prime factors: [0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 1, 1, 2, 1, 1, 1, 1, 1, 3, 1, 1, 1, 2, 1, 1, 2, 1, 2, 1, 1, 2, 2, 1, 1, 2, 1, 2, 1, 2, 2, 2, 1, 2, 1, 1, 2, 1, 1, 3, 2, 3, 2, 2, 1, 2, 1, 1, 1, 2, 2, 2, 2, 3, 1, 1, 2, 2, 2, 2, 3, 2, 2, 2, 2, 1, 1, 3, 2, 4, 1, 2, 2, 2, 2, 3, 2, 1, 1, 2, 1, 2, 2, 1, 1, 2, 2, 2, 2, 2, 3, 1, 2, 1, 1, 1, 1, 1, 2, 2, 2]
+least primitive prime factors: [1, 1, 2, 3, 5, 1, 13, 7, 17, 11, 89, 1, 233, 29, 61, 47, 1597, 19, 37, 41, 421, 199, 28657, 23, 3001, 521, 53, 281, 514229, 31, 557, 2207, 19801, 3571, 141961, 107, 73, 9349, 135721, 2161, 2789, 211, 433494437, 43, 109441, 139, 2971215073, 1103, 97, 101]
+prime p <= 150: p in the sequence iff F_p prime: True
+prime p <= 75: 2p in the sequence iff L_p prime: True
+2^n <= 128: 2^n in the sequence iff L_(2^(n-1)) prime: True
+</pre></div>
+
+== ראו גם ==
+* [[סדרת פיבונאצ'י]]
+* [[מספרי לוקאס]]
+* [[ראשוני וול–סון–סון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

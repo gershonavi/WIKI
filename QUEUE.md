@@ -897,7 +897,7 @@ Additive number theory:
 - [x] Cousin prime
 - [x] Covering system
 - [ ] Feit–Thompson conjecture
-- [ ] Fibonacci prime
+- [x] Fibonacci prime
 - [ ] Gillies' conjecture
 - [ ] Grothendieck–Katz p-curvature conjecture
 - [ ] Manin conjecture
