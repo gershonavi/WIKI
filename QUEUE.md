@@ -1156,7 +1156,7 @@ Additive number theory:
 - [x] Pocklington primality test
 - [ ] Primality certificate
 - [ ] Quadratic Frobenius test
-- [ ] Sieve of Sundaram
+- [x] Sieve of Sundaram
 - [ ] Wheel factorization
 - [ ] Davenport constant
 - [ ] Dyson's transform
