@@ -825,7 +825,7 @@ Additive number theory:
 - [ ] Meyer set
 - [ ] No-three-in-line problem
 - [ ] Poisson summation formula
-- [ ] Congruence of squares
+- [x] Congruence of squares
 - [x] Fermat primality test
 - [ ] Kochanski multiplication
 - [ ] Modulo

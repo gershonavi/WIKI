@@ -1,0 +1,103 @@
+ב[[תורת המספרים]], '''קונגרואנציה של ריבועים''' (באנגלית: '''Congruence of squares''') היא [[חשבון מודולרי|קונגרואנציה]] שמשתמשים בה רבות באלגוריתמים ל[[פירוק לגורמים של מספר שלם|פירוק מספרים שלמים לגורמים]].{{הערה|name=wp|1=<span dir="ltr">Congruence of squares, English Wikipedia; C. Pomerance, A tale of two sieves, Notices AMS 43 (1996).</span>|כיווון=שמאל}}
+
+== גזירה ==
+בהינתן מספר שלם חיובי <math>n</math>, שיטת הפירוק של פרמה מבוססת על מציאת מספרים <math>x</math> ו-<math>y</math> המקיימים את השוויון
+:<math>x^2-y^2=n.</math>
+אז אפשר לפרק <math>n=x^2-y^2=(x+y)(x-y)</math>. האלגוריתם הזה איטי בפועל, כי צריך לבדוק מספרים רבים, ורק מעטים מהם מקיימים את השוויון. עם זאת, אפשר לפרק את <math>n</math> גם אם מקיימים את התנאי החלש יותר – קונגרואנציה של ריבועים:
+:<math>x^2\equiv y^2\pmod n,\qquad x\not\equiv\pm y\pmod n.</math>
+מכאן <math>(x+y)(x-y)\equiv0\pmod n</math>, כלומר <math>n</math> מחלק את המכפלה <math>(x+y)(x-y)</math>. תנאי אי-הטריוויאליות השני מבטיח ש-<math>n</math> אינו מחלק לא את <math>x+y</math> ולא את <math>x-y</math>. לכן כל אחד מהמספרים <math>x+y</math> ו-<math>x-y</math> מכיל חלק מהגורמים של <math>n</math>, אבל לא את כולם, ו[[מחלק משותף מקסימלי|המחלקים המשותפים המקסימליים]] <math>\gcd(x+y,n)</math> ו-<math>\gcd(x-y,n)</math> נותנים את הגורמים האלה. את המחלקים המשותפים מחשבים במהירות ב[[אלגוריתם אוקלידס]].
+
+רוב האלגוריתמים למציאת קונגרואנציה של ריבועים אינם מבטיחים אי-טריוויאליות, אלא רק הופכים אותה לסבירה: אם <math>n</math> הוא מכפלה של <math>k</math> ראשוניים אי-זוגיים שונים, לכל <math>y^2</math> יש <math>2^k</math> שורשים ריבועיים מודולו <math>n</math>, ולכן <math>x</math> "אקראי" עם <math>x^2\equiv y^2</math> נותן פירוק לא טריוויאלי בהסתברות <math>1-2^{1-k}</math> – לפחות חצי.
+
+מן הכיוון ההפוך: מכיוון שמציאת שורשים ריבועיים מודולו מספר ראשוני היא בעיה פולינומית הסתברותית, בעוד שמציאת שורש ריבועי מודולו מספר פריק שקולה לפירוקו לגורמים, יש מערכות הצפנה שביטחונן מבוסס על הקושי שבמציאת שורשים ריבועיים מודולו מספר פריק, כמו מערכת ההצפנה של רבין.
+
+== שימוש בבסיס גורמים ==
+הטכניקה שהומצאה ב[[שיטת הפירוק של דיקסון]] ושופרה בפירוק בשברים משולבים, ב[[נפה ריבועית|נפה הריבועית]] ובנפת שדה המספרים, היא לבנות קונגרואנציה של ריבועים בעזרת '''בסיס גורמים'''. במקום לחפש מלכתחילה זוג <math>x^2\equiv y^2</math>, מוצאים הרבה זוגות <math>x^2\equiv y\pmod n</math> שבהם ל-<math>y</math> יש רק גורמים ראשוניים קטנים, ומנסים לכפול כמה מהם כך שבצד ימין יתקבל ריבוע. קבוצת הראשוניים הקטנים שאליהם מתפרקים כל ה-<math>y</math>-ים נקראת בסיס הגורמים. בונים מטריצה בוליאנית שבה כל שורה מתאימה לקונגרואנציה, וכל עמודה לראשוני מבסיס הגורמים, והערך הוא זוגיות המעריך; תת-קבוצה של שורות שסכומן (מודולו 2) הוא אפס נותנת ריבוע. אם יש יותר שורות מעמודות, תת-קבוצה כזו בהכרח קיימת, ומוצאים אותה באלימינציית גאוס מעל <math>\mathbb F_2</math>.
+
+== דוגמאות ==
+'''פירוק 35''': <math>6^2=36\equiv1=1^2\pmod{35}</math>. לכן <math>\gcd(6-1,35)\cdot\gcd(6+1,35)=5\cdot7=35</math>.
+
+'''פירוק 1649''': בודקים ריבועים מעט מעל <math>\sqrt{1649}\approx40.6</math>:
+:<math>41^2\equiv32=2^5,\qquad 42^2\equiv115=5\cdot23,\qquad 43^2\equiv200=2^3\cdot5^2\pmod{1649}.</math>
+אף אחד מהם אינו ריבוע, אבל המכפלה של הראשון והשלישי היא <math>32\cdot200=2^8\cdot5^2=80^2</math>. לכן
+:<math>(41\cdot43)^2\equiv80^2\pmod{1649},</math>
+ומכיוון ש-<math>41\cdot43=1763\equiv114</math>, מקבלים <math>114^2\equiv80^2</math>. אז <math>\gcd(114-80,1649)=\gcd(34,1649)=17</math> ו-<math>\gcd(114+80,1649)=\gcd(194,1649)=97</math>, ואכן <math>1649=17\cdot97</math>.
+
+הקוד שלהלן מבצע את שתי הדוגמאות, ומממש גרסה זעירה של השיטה עם בסיס גורמים ואלימינציה מעל <math>\mathbb F_2</math>, שמפרקת מספרים בני עד 14 ספרות (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, isqrt
+from sympy import primerange, factorint, legendre_symbol, nextprime
+
+n = 35
+print("35: 6^2 mod 35 =", 6 * 6 % 35, " factors:", gcd(6 - 1, n), gcd(6 + 1, n))
+
+n = 1649
+for x in (41, 42, 43):
+    print("%d^2 mod 1649 = %d = %s" % (x, x * x % n, factorint(x * x % n)))
+x, y = 41 * 43 % n, isqrt(32 * 200)
+print("x = 41*43 mod 1649 =", x, " y =", y, " x^2 - y^2 mod n =", (x * x - y * y) % n,
+      " factors:", gcd(x - y, n), gcd(x + y, n))
+
+def factor_with_base(n, B=200):
+    """toy Dixon/quadratic-sieve style factorization: x^2 - n smooth over a factor base, then F_2 linear algebra"""
+    base = [-1] + [p for p in primerange(2, B) if p == 2 or legendre_symbol(n % p, p) == 1]
+    rels = []
+    x = isqrt(n) + 1
+    while len(rels) < len(base) + 5:
+        v = x * x - n
+        exps, m = [], v
+        for p in base[1:]:
+            e = 0
+            while m % p == 0:
+                m //= p
+                e += 1
+            exps.append(e)
+        if m == 1:
+            rels.append((x, [0] + exps))
+        x += 1
+    # Gaussian elimination over F_2, tracking combinations as bitmasks
+    rows = [(sum((e % 2) << j for j, e in enumerate(ex)), 1 << i) for i, (_, ex) in enumerate(rels)]
+    for col in range(len(base)):
+        piv = next((r for r in range(len(rows)) if rows[r][0] >> col & 1), None)
+        if piv is None:
+            continue
+        pv, pm = rows.pop(piv)
+        rows = [((v ^ pv, m ^ pm) if v >> col & 1 else (v, m)) for v, m in rows]
+    for v, mask in rows:
+        if v:
+            continue
+        chosen = [rels[i] for i in range(len(rels)) if mask >> i & 1]
+        X, total = 1, [0] * len(base)
+        for xx, ex in chosen:
+            X = X * xx % n
+            total = [a + b for a, b in zip(total, ex)]
+        Y = 1
+        for p, e in zip(base[1:], total[1:]):
+            Y = Y * pow(p, e // 2, n) % n
+        d = gcd(X - Y, n)
+        if 1 < d < n:
+            return d, n // d
+    return None
+
+for n in [1649, 10403, 999985999949, nextprime(4 * 10 ** 6) * nextprime(7 * 10 ** 6)]:
+    print(n, "=", factor_with_base(n))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+35: 6^2 mod 35 = 1  factors: 5 7
+41^2 mod 1649 = 32 = {2: 5}
+42^2 mod 1649 = 115 = {5: 1, 23: 1}
+43^2 mod 1649 = 200 = {2: 3, 5: 2}
+x = 41*43 mod 1649 = 114  y = 80  x^2 - y^2 mod n = 0  factors: 17 97
+1649 = (17, 97)
+10403 = (101, 103)
+999985999949 = (999983, 1000003)
+28000271000111 = (7000003, 4000037)
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
