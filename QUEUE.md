@@ -1129,7 +1129,7 @@ Additive number theory:
 - [x] Chen prime
 - [x] Cluster prime
 - [x] Cuban prime
-- [ ] Full reptend prime
+- [x] Full reptend prime
 - [ ] Good prime
 - [ ] Harmonic prime
 - [ ] Higgs prime

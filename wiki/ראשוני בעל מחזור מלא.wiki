@@ -1,0 +1,73 @@
+ב[[תורת המספרים]], '''ראשוני בעל מחזור מלא''' (באנגלית: '''full reptend prime''', וגם '''proper prime''' או '''long prime''') ב[[בסיס (אריתמטיקה)|בסיס]] <math>b</math> הוא [[מספר ראשוני]] אי-זוגי <math>p</math> כך ש[[מנת פרמה]]
+:<math>q_p(b)=\frac{b^{p-1}-1}p</math>
+(כאשר <math>p</math> אינו מחלק את <math>b</math>) היא [[מספר מעגלי]].{{הערה|name=dick|1=<span dir="ltr">L. E. Dickson, History of the Theory of Numbers, vol. 1, Chelsea (1952), p. 166.</span>|כיווון=שמאל}} לכן הפיתוח בבסיס <math>b</math> של <math>1/p</math> חוזר על ספרות המספר המעגלי המתאים עד אינסוף, וכך גם הפיתוח של <math>a/p</math>, עם סיבוב של הספרות, לכל <math>a</math> בין 1 ל-<math>p-1</math>. למספר המעגלי המתאים לראשוני <math>p</math> יש <math>p-1</math> ספרות אם ורק אם <math>p</math> ראשוני בעל מחזור מלא; כלומר ה[[סדר כפלי|סדר הכפלי]] <math>\operatorname{ord}_p b</math> שווה ל-<math>p-1</math>, ובמילים אחרות <math>b</math> הוא [[שורש פרימיטיבי]] מודולו <math>p</math>. המונח "ראשוני ארוך" (long prime) שימש את [[ג'ון הורטון קונוויי]] וריצ'רד גיי בספרם The Book of Numbers.{{הערה|name=cg|1=<span dir="ltr">J. H. Conway, R. K. Guy, The Book of Numbers, Springer (1996).</span>|כיווון=שמאל}}
+
+== בסיס 10 ==
+אם לא צוין בסיס מניחים בסיס 10, ואז הפיתוח נקרא [[שבר מחזורי|שבר עשרוני מחזורי]]. למשל <math>1/7=0.\overline{142857}</math>, ו-<math>2/7,\ldots,6/7</math> הם סיבובים של אותן שש ספרות. בבסיס 10, אם ראשוני בעל מחזור מלא מסתיים בספרה 1, כל אחת מהספרות 0, 1, ..., 9 מופיעה במחזור אותו מספר פעמים.{{הערה|name=dick}} (ראשוניים כאלה: 61, 131, 181, 461, 491, 541, ...; A073761.) באופן כללי, בבסיס <math>b</math>, אם ראשוני בעל מחזור מלא מסתיים בספרה 1, כל ספרה <math>0,1,\ldots,b-1</math> מופיעה במחזור אותו מספר פעמים; אבל אין ראשוני כזה עבור <math>b=12</math>, כי כל ראשוני בעל מחזור מלא בבסיס 12 מסתיים בספרה 5 או 7 באותו בסיס. באופן כללי, אין ראשוני כזה כאשר <math>b</math> שקול ל-0 או ל-1 מודולו 4. (בדקנו בחישוב לבסיסים עד 40 ולראשוניים עד 20000.)
+
+הראשוניים שעבורם הנוסחה נותנת מספרים מעגליים בבסיס עשר הם
+:7, 17, 19, 23, 29, 47, 59, 61, 97, 109, 113, 131, 149, 167, 179, 181, 193, 223, 229, 233, 257, 263, 269, 313, 337, 367, 379, 383, 389, 419, 433, 461, 487, 491, 499, 503, 509, 541, 571, 577, 593, 619, 647, 659, 701, 709, 727, 743, 811, 821, 823, 857, 863, 887, 937, 941, 953, 971, 977, 983, 1019, 1021, 1033, 1051, ... (סדרה A001913 ב-OEIS)
+זו קבוצת הראשוניים <math>p</math> שעבורם 10 הוא שורש פרימיטיבי מודולו <math>p</math>. לפי [[השערת ארטין על שורשים פרימיטיביים]], סדרה זו מכילה <math>37.395\ldots\%</math> מהראשוניים. (מבין הראשוניים הקטנים ממיליון, השיעור הוא כ-37.58%.)
+
+== ראשוניים בינאריים בעלי מחזור מלא ==
+בבסיס 2, הראשוניים בעלי מחזור מלא הקטנים מ-1000 הם
+:3, 5, 11, 13, 19, 29, 37, 53, 59, 61, 67, 83, 101, 107, 131, 139, 149, 163, 173, 179, 181, 197, 211, 227, 269, 293, 317, 347, 349, 373, 379, 389, 419, 421, 443, 461, 467, 491, 509, 523, 541, 547, 557, 563, 587, 613, 619, 653, 659, 661, 677, 701, 709, 757, 773, 787, 797, 821, 827, 829, 853, 859, 877, 883, 907, 941, 947 (A001122).
+עבור ראשוניים אלה, 2 הוא שורש פרימיטיבי מודולו <math>p</math>, ולכן <math>2^n\bmod p</math> יכול לקבל כל ערך טבעי בין 1 ל-<math>p-1</math>. הסדרה
+:<math>a(i)=\left(2^i\bmod p\right)\bmod2</math>
+היא בעלת מחזור <math>p-1</math>, ול[[מתאם עצמי|פונקציית המתאם העצמי]] שלה יש שיא שלילי של <math>-1</math> בהזזה של <math>(p-1)/2</math>: אכן <math>2^{i+(p-1)/2}\equiv-2^i\pmod p</math>, כך שהזוגיות מתהפכת בכל מקום. האקראיות של סדרות אלה נבחנה במבחני diehard.{{הערה|name=bel|1=<span dir="ltr">J. Bellamy, Randomness of D sequences via diehard testing, arXiv:1312.3618 (2013).</span>|כיווון=שמאל}} סדרות של ראשוניים בינאריים בעלי מחזור מלא (הנקראות גם "סדרות עשרוניות באורך מקסימלי") מצאו שימושים בהצפנה ובקודים לתיקון שגיאות.{{הערה|name=kak|1=<span dir="ltr">S. Kak, A. Chatterjee, On decimal sequences, IEEE Trans. Inform. Theory IT-27 (1981), 647–652; S. Kak, Encryption and error-correction using d-sequences, IEEE Trans. Computers C-34 (1985), 803–809.</span>|כיווון=שמאל}}
+(כל הרשימות והטענות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange, n_order, isprime
+from collections import Counter
+def full(p, b): return b % p != 0 and n_order(b, p) == p - 1
+P = list(primerange(3, 1100))
+print("base 10:", [p for p in P if full(p, 10)][:64])
+print("base 2 (< 1000):", [p for p in P if p < 1000 and full(p, 2)])
+def reptend(p, b=10):            # the cyclic number (b^(p-1) - 1)/p, written with p - 1 digits
+    q, digits = (b ** (p - 1) - 1) // p, []
+    for _ in range(p - 1): digits.append(q % b); q //= b
+    return digits[::-1]
+print("1/7 repeats", "".join(map(str, reptend(7))), "; 2/7, 3/7 ... are rotations:",
+      all("".join(map(str, reptend(7))) in 2 * "".join(map(str, [(a * 10**k // 7) % 10 for k in range(1, 7)])) for a in range(1, 7)))
+print("the Fermat quotient has p - 1 digits whose rotations give a/p exactly when 10 is a primitive root (p < 200):",
+      all(full(p, 10) == (len(set(tuple(reptend(p)[k:] + reptend(p)[:k]) for k in range(p - 1))) == p - 1 and
+                          all((a * (10 ** (p - 1) - 1) // p) in {int("".join(map(str, reptend(p)[k:] + reptend(p)[:k]))) for k in range(p - 1)} for a in range(1, p)))
+          for p in P if p < 200 and p != 5))
+ends1 = [p for p in P if full(p, 10) and p % 10 == 1]
+print("full reptend primes ending in 1:", ends1[:8], "; equal digit counts:", all(len(set(Counter(reptend(p)).values())) == 1 and len(Counter(reptend(p))) == 10 for p in ends1))
+print("base 12: last digits of full reptend primes:", sorted({p % 12 for p in P if full(p, 12)}))
+print("bases b <= 40 with a full reptend prime p = 1 (mod b), p < 20000:",
+      [b for b in range(2, 41) if any(full(p, b) for p in primerange(b + 1, 20000) if p % b == 1)],
+      "; none for b = 0, 1 mod 4:", not any(full(p, b) for b in range(2, 41) if b % 4 in (0, 1) for p in primerange(b + 1, 20000) if p % b == 1))
+N = 10**6
+cnt = sum(1 for p in primerange(7, N) if full(p, 10)); tot = sum(1 for p in primerange(7, N))
+print("fraction of primes below 10^6 with 10 as a primitive root: %.4f (Artin's constant 0.3739558...)" % (cnt / tot))
+p = 11
+a = [pow(2, i, p) % 2 for i in range(p - 1)]
+ac = [sum((-1) ** (a[i] + a[(i + k) % (p - 1)]) for i in range(p - 1)) / (p - 1) for k in range(p - 1)]
+print("autocorrelation of a(i) = (2^i mod 11) mod 2:", [round(x, 2) for x in ac], "; value at shift (p-1)/2:", ac[(p - 1) // 2])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+base 10: [7, 17, 19, 23, 29, 47, 59, 61, 97, 109, 113, 131, 149, 167, 179, 181, 193, 223, 229, 233, 257, 263, 269, 313, 337, 367, 379, 383, 389, 419, 433, 461, 487, 491, 499, 503, 509, 541, 571, 577, 593, 619, 647, 659, 701, 709, 727, 743, 811, 821, 823, 857, 863, 887, 937, 941, 953, 971, 977, 983, 1019, 1021, 1033, 1051]
+base 2 (< 1000): [3, 5, 11, 13, 19, 29, 37, 53, 59, 61, 67, 83, 101, 107, 131, 139, 149, 163, 173, 179, 181, 197, 211, 227, 269, 293, 317, 347, 349, 373, 379, 389, 419, 421, 443, 461, 467, 491, 509, 523, 541, 547, 557, 563, 587, 613, 619, 653, 659, 661, 677, 701, 709, 757, 773, 787, 797, 821, 827, 829, 853, 859, 877, 883, 907, 941, 947]
+1/7 repeats 142857 ; 2/7, 3/7 ... are rotations: True
+the Fermat quotient has p - 1 digits whose rotations give a/p exactly when 10 is a primitive root (p < 200): True
+full reptend primes ending in 1: [61, 131, 181, 461, 491, 541, 571, 701] ; equal digit counts: True
+base 12: last digits of full reptend primes: [5, 7]
+bases b <= 40 with a full reptend prime p = 1 (mod b), p < 20000: [2, 3, 6, 7, 10, 11, 14, 15, 18, 19, 22, 23, 26, 30, 31, 34, 35, 38, 39] ; none for b = 0, 1 mod 4: True
+fraction of primes below 10^6 with 10 as a primitive root: 0.3758 (Artin's constant 0.3739558...)
+autocorrelation of a(i) = (2^i mod 11) mod 2: [1.0, -0.2, 0.2, -0.2, 0.2, -1.0, 0.2, -0.2, 0.2, -0.2] ; value at shift (p-1)/2: -1.0
+</pre></div>
+
+== ראו גם ==
+* [[שורש פרימיטיבי]]
+* [[השערת ארטין על שורשים פרימיטיביים]]
+* [[מספר מעגלי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

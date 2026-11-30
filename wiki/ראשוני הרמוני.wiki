@@ -1,0 +1,73 @@
+'''ראשוני הרמוני''' (באנגלית: '''Harmonic prime'''; סדרה A092101 ב-OEIS) הוא [[מספר ראשוני]] המחלק את המונים של בדיוק שלושה [[מספר הרמוני|מספרים הרמוניים]] <math>H_n=1+\frac12+\cdots+\frac1n</math>.
+
+כל ראשוני <math>p\ge5</math> מחלק את המונים של הסכומים החלקיים של [[טור הרמוני|הטור ההרמוני]] במקומות <math>p-1</math>, <math>p^2-p</math> ו-<math>p^2-1</math>. (המקום <math>p-1</math> נובע מ[[משפט וולסטנהולם]].) ראשוני הרמוני הוא ראשוני שאינו מחלק את המונה של אף מספר הרמוני אחר. למשל, המונים של
+:<math>\sum_{i=1}^4\frac1i,\quad\sum_{i=1}^{20}\frac1i,\quad\sum_{i=1}^{24}\frac1i</math>
+הם 25, 55835135 ו-1347822955, וכל אחד מהם מתחלק ב-5; ואלה המקומות היחידים, ולכן 5 הוא ראשוני הרמוני. לעומת זאת, 7 מחלק את המונים של <math>H_n</math> גם עבור <math>n=295,299,337,341,\ldots</math>, ולכן אינו ראשוני הרמוני.
+
+הראשוניים ההרמוניים הקטנים מ-200 הם 5, 13, 17, 23, 41, 67, 73, 79, 107, 113, 139, 149, 157, 179, 191, 193 (בדקנו בחישוב). משערים שיש אינסוף ראשוניים הרמוניים.{{הערה|name=boyd|1=<span dir="ltr">D. W. Boyd, A p-adic study of the partial sums of the harmonic series, Experimental Mathematics 3 (1994), 287–302.</span>|כיווון=שמאל}}
+
+== חישוב ==
+הקבוצה <math>J(p)</math> של כל ה-<math>n</math> שעבורם <math>p</math> מחלק את מונה <math>H_n</math> נחקרה על ידי בויד. הכלי המרכזי הוא הפירוק
+:<math>H_n=\sum_{\substack{i\le n\\p\nmid i}}\frac1i+\frac1pH_{\lfloor n/p\rfloor},</math>
+שממנו נובע שאם <math>n\in J(p)</math>, אז <math>\lfloor n/p\rfloor\in J(p)\cup\{0\}</math>. לכן אפשר למצוא את <math>J(p)</math> בחיפוש על עץ: מתחילים מ-<math>n<p</math>, ובכל שלב בודקים רק את ה"ילדים" <math>pm,\ldots,pm+p-1</math> של איברים <math>m</math> שכבר נמצאו. הקוד בדוגמה מחשב את <math>H_n</math> כמספר <math>p</math>-אדי (הערכה ואיבר הפיך מודולו <math>p^{10}</math>) לפי הפירוק הזה.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+from sympy import primerange
+def num(n): return sum(Fraction(1, i) for i in range(1, n + 1)).numerator
+print("numerators of H_4, H_20, H_24:", num(4), num(20), num(24), "; divisible by 5:", [num(n) % 5 == 0 for n in (4, 20, 24)])
+K = 10
+def J(p, limit=4):
+    # the set of n with p | numerator(H_n), found with Boyd's tree: n in J  =>  floor(n/p) in J or 0.
+    # H_n = U(n) + H_(floor(n/p))/p, U(n) = sum of 1/i over i <= n prime to p, computed p-adically mod p^K.
+    M = p ** K
+    U = [0]
+    def u(n):
+        while len(U) <= n:
+            i = len(U); U.append((U[-1] + (pow(i, -1, M) if i % p else 0)) % M)
+        return U[n]
+    memo = {0: (K + 5, 0)}                      # value as (valuation, unit); 0 has "infinite" valuation
+    def H(n):
+        if n in memo: return memo[n]
+        v, w = H(n // p); v -= 1                 # H(floor(n/p)) / p
+        a = u(n)
+        va = 0
+        while a % p == 0 and va < K: a //= p; va += 1
+        if va >= K: res = (v, w)
+        elif v < va: res = (v, w)
+        elif va < v: res = (va, a)
+        else:
+            s = (a + w) % M; e = va
+            while s % p == 0 and e < K: s //= p; e += 1
+            res = (e, s)
+        memo[n] = res
+        return res
+    found, frontier = [], [0]
+    while frontier and len(found) <= limit:
+        new = []
+        for m in frontier:
+            for n in range(p * m, p * m + p):
+                if n >= 1 and H(n)[0] >= 1: new.append(n)
+        found += new; frontier = new
+    return sorted(found)
+print("J(3) =", J(3, 10), " J(5) =", J(5), " J(7) =", J(7))
+print("every prime p >= 5 divides the numerators at p - 1, p^2 - p, p^2 - 1:", all({p - 1, p * p - p, p * p - 1} <= set(J(p, 3)) for p in primerange(5, 60)))
+print("harmonic primes (exactly three such n) below 200:", [p for p in primerange(5, 200) if len(J(p)) == 3])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+numerators of H_4, H_20, H_24: 25 55835135 1347822955 ; divisible by 5: [True, True, True]
+J(3) = [2, 7, 22]  J(5) = [4, 20, 24]  J(7) = [6, 42, 48, 295, 299, 337, 341]
+every prime p >= 5 divides the numerators at p - 1, p^2 - p, p^2 - 1: True
+harmonic primes (exactly three such n) below 200: [5, 13, 17, 23, 41, 67, 73, 79, 107, 113, 139, 149, 157, 179, 191, 193]
+</pre></div>
+
+== ראו גם ==
+* [[מספר הרמוני]]
+* [[משפט וולסטנהולם]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
