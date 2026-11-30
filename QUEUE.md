@@ -1131,7 +1131,7 @@ Additive number theory:
 - [x] Cuban prime
 - [x] Full reptend prime
 - [x] Good prime
-- [ ] Harmonic prime
+- [x] Harmonic prime
 - [ ] Higgs prime
 - [ ] Proth prime
 - [ ] Quartan prime
