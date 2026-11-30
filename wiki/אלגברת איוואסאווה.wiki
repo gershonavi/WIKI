@@ -1,0 +1,85 @@
+ב[[מתמטיקה]], '''אלגברת איוואסאווה''' <math>\Lambda(G)</math> (באנגלית: '''Iwasawa algebra''') של [[חבורה פרו-סופית]] <math>G</math> היא וריאציה של חוג החבורה של <math>G</math> עם מקדמים p-אדיים, שמתחשבת בטופולוגיה של <math>G</math>. במדויק, <math>\Lambda(G)</math> הוא הגבול ההפוך של חוגי החבורה <math>\mathbb Z_p[G/H]</math>, כאשר <math>H</math> עובר על תת-החבורות הנורמליות הפתוחות של <math>G</math>. אלגברות איוואסאווה קומוטטיביות הוצגו על ידי קנקיצ'י איוואסאווה ב-1959 במחקרו על הרחבות <math>\mathbb Z_p</math> בתורת איוואסאווה,{{הערה|name=iw|1=<span dir="ltr">K. Iwasawa, On Γ-extensions of algebraic number fields, Bulletin of the American Mathematical Society 65 (1959), no. 4, 183–226.</span>|כיווון=שמאל}} ואלגברות איוואסאווה לא קומוטטיביות של חבורות p-אדיות אנליטיות קומפקטיות הוצגו על ידי מישל לזאר ב-1965.{{הערה|<span dir="ltr">M. Lazard, Groupes analytiques p-adiques, Publications Mathématiques de l'IHÉS 26 (1965), 5–219.</span> בערך באנגלית רשומים לעבודה זו העמודים 389–603. אולם המאמר פותח את כרך 26 בעמוד 5 (כפי שמראה גם הקישור ל-Numdam שבאותו ערך, PMIHES_1965__26__5_0), והעמודים 389–603 אינם שלו.}}
+
+== אלגברת איוואסאווה של השלמים ה-p-אדיים ==
+במקרה הפרטי שבו החבורה הפרו-סופית <math>G</math> איזומורפית לחבורה החיבורית של <math>\mathbb Z_p</math>, אלגברת איוואסאווה איזומורפית לחוג טורי החזקות הפורמליים <math>\mathbb Z_p[\![T]\!]</math> במשתנה אחד מעל <math>\mathbb Z_p</math>. האיזומורפיזם נתון על ידי זיהוי <math>1+T</math> עם יוצר טופולוגי <math>\gamma</math> של <math>G</math>. חוג זה הוא [[חוג מקומי]] רגולרי [[חוג נתרי|נתרי]] שלם [[ממד קרול|מממד]] 2, ובפרט תחום פריקות יחידה.
+
+ממשפט ההכנה של ויירשטראס לטורי חזקות מעל חוג מקומי שלם נובע שהאידיאלים הראשוניים של החוג הם:
+* גובה 0: אידיאל האפס.
+* גובה 1: האידיאל <math>(p)</math>, והאידיאלים הנוצרים על ידי פולינומים מיוחדים (distinguished) אי-פריקים, כלומר פולינומים מתוקנים שכל שאר מקדמיהם מתחלקים ב-<math>p</math>.
+* גובה 2: האידיאל המקסימלי <math>(p,T)</math>.
+משפט ההכנה אומר שכל טור חזקות שונה מאפס <math>f</math> הוא <math>f=p^\mu P(T)U(T)</math>, עם <math>P</math> פולינום מיוחד ו-<math>U</math> הפיך; ניתן לקרוא את <math>\mu</math> ואת <math>\lambda=\deg P</math> מהמקדמים.
+
+=== מודולים נוצרים סופית ===
+הדרגה של מודול נוצר סופית היא מספר הפעמים שבו המודול <math>\mathbb Z_p[\![T]\!]</math> מופיע בו. היא מוגדרת היטב ואדיטיבית בסדרות מדויקות קצרות של מודולים נוצרים סופית. הדרגה של מודול נוצר סופית היא אפס אם ורק אם המודול מודול פיתול, וזה קורה אם ורק אם ממד התומך שלו לכל היותר 1.
+
+רבים מהמודולים מעל אלגברה זו שמופיעים בתורת איוואסאווה הם מודולי פיתול נוצרים סופית, ואת מבנם אפשר לתאר כך. '''קוואזי-איזומורפיזם''' (פסאודו-איזומורפיזם) של מודולים הוא הומומורפיזם שהגרעין והקו-גרעין שלו חבורות סופיות, כלומר מודולים שתומכם ריק או האידיאל הראשוני מגובה 2. לכל מודול פיתול נוצר סופית יש קוואזי-איזומורפיזם לסכום סופי של מודולים מהצורה <math>\mathbb Z_p[\![T]\!]/(f^n)</math>, כאשר <math>f</math> יוצר של אידיאל ראשוני מגובה 1, ומספר הפעמים שבו כל מודול <math>\mathbb Z_p[\![T]\!]/(f^n)</math> מופיע מוגדר היטב. לכן למודול הפיתול יש '''טור חזקות אופייני''', מכפלת טורי החזקות <math>f^n</math>, המוגדר עד כדי כפל ביחידה. האידיאל הנוצר על ידו נקרא האידיאל האופייני של מודול איוואסאווה.
+
+אם המודול קוואזי-איזומורפי ל-<math>\bigoplus_i\mathbb Z_p[\![T]\!]/(p^{\mu_i})\oplus\bigoplus_j\mathbb Z_p[\![T]\!]/(f_j^{m_j})</math>, כאשר <math>f_j</math> פולינומים מיוחדים, אז '''אינווריאנט μ''' הוא <math>\mu=\sum_i\mu_i</math> ו'''אינווריאנט λ''' הוא <math>\lambda=\sum_jm_j\deg f_j</math>. במונחי טור החזקות האופייני, <math>\mu</math> הוא המינימום של ההערכות ה-p-אדיות של המקדמים, ו-<math>\lambda</math> היא החזקה של <math>T</math> שבה המינימום מתקבל לראשונה. אינווריאנט μ אדיטיבי בסדרות מדויקות קצרות של מודולי פיתול נוצרים סופית, והוא מתאפס אם ורק אם המודול נוצר סופית מעל תת-החוג <math>\mathbb Z_p</math>. אם הדרגה ושני האינווריאנטים מתאפסים, המודול סופי (ולהפך); אלו המודולים שממד תומכם לכל היותר 0, והם בעלי אורך סופי, אדיטיבי בסדרות מדויקות קצרות.
+
+=== משפט איוואסאווה ===
+יהי <math>\omega_n=(1+T)^{p^n}-1=\gamma^{p^n}-1</math>. איוואסאווה הראה שאם <math>X</math> מודול פיתול נוצר סופית מעל אלגברת איוואסאווה, כך ש-<math>X/\omega_nX</math> סופי מסדר <math>p^{e_n}</math> לכל <math>n</math>, אז
+: <math>e_n=\mu p^n+\lambda n+c</math>
+לכל <math>n</math> גדול מספיק, כאשר <math>\mu,\lambda,c</math> תלויים רק ב-<math>X</math> ולא ב-<math>n</math>.{{הערה|name=iw}}{{הערה|בערך באנגלית המשפט מנוסח עם האיבר <math>\nu_n=1+\gamma+\cdots+\gamma^{p^n-1}=\omega_n/T</math>, ובלי ההנחה ש-<math>X/\nu_nX</math> סופי. בלי הנחה זו הטענה אינה נכונה: עבור <math>p=3</math> ו-<math>X=\mathbb Z_3[\![T]\!]/(T^2+3T+3)</math>, מתקיים <math>T^2+3T+3=\nu_1</math>, וזה מחלק את <math>\nu_n</math> לכל <math>n\ge1</math>; לכן <math>X/\nu_nX=X\cong\mathbb Z_3^2</math> אינסופי. בשימוש בחבורות מחלקות ההנחה מתקיימת, כי שם המנות הן חבורות המחלקות הסופיות של השכבות.}} ההוכחה המקורית של איוואסאווה הייתה אד-הוק, וז'אן-פייר סר הצביע על כך שאפשר להסיק אותה מתוצאות סטנדרטיות על מבנה מודולים מעל חוגים נתריים סגורים אינטגרלית כמו אלגברת איוואסאווה.{{הערה|<span dir="ltr">J.-P. Serre, Classes des corps cyclotomiques (d'après K. Iwasawa), Séminaire Bourbaki 5, Exp. 174, Société Mathématique de France, Paris (1958), 83–93.</span>|כיווון=שמאל}}
+
+בפרט זה חל על המקרה שבו <math>p^{e_n}</math> היא החזקה הגדולה ביותר של <math>p</math> המחלקת את מספר המחלקות של השדה הציקלוטומי הנוצר על ידי שורשי היחידה מסדר <math>p^{n+1}</math>. משפט פררו–וושינגטון קובע ש-<math>\mu=0</math> במקרה זה.
+
+== אלגברות איוואסאווה מדרגה גבוהה ולא קומוטטיביות ==
+אלגברות איוואסאווה כלליות יותר הן מהצורה <math>\Lambda(G)=\varprojlim_H\mathbb Z_p[G/H]</math>, כאשר <math>G</math> חבורת לי p-אדית קומפקטית. המקרה הקודם מתאים ל-<math>G=\mathbb Z_p</math>, ועבור <math>G=\mathbb Z_p^n</math> מתקבל <math>\mathbb Z_p[\![T_1,\dots,T_n]\!]</math>, ואפשר לסווג מודולים עד כדי פסאודו-איזומורפיזם.{{הערה|name=nsw|1=<span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, Grundlehren der Mathematischen Wissenschaften 323, Springer, Berlin (2000), Chapter 5.</span>|כיווון=שמאל}} עבור <math>G</math> לא קומוטטיבית, מודולים מעל <math>\Lambda(G)</math> מסווגים עד כדי מודולים "פסאודו-אפסיים".{{הערה|<span dir="ltr">K. Ardakov, K. A. Brown, Ring-theoretic properties of Iwasawa algebras: a survey, Documenta Mathematica, Extra Volume Coates (2006), 7–33.</span>|כיווון=שמאל}}
+
+== חישוב ==
+עבור <math>X=\mathbb Z_p[\![T]\!]/(f)</math> המנה <math>X/\omega_nX</math> היא <math>\mathbb Z_p[T]/(f,\omega_n)</math>, כי <math>\omega_n</math> פולינום מיוחד, וסדרה הוא <math>p^{\mu p^n}</math> כפול הערך המוחלט ה-p-אדי ההפוך של הרזולטנטה של <math>f/p^\mu</math> ו-<math>\omega_n</math>. הקוד מחשב את <math>e_n</math> עבור <math>n=0,\dots,5</math> ו-<math>p=3</math> לכמה טורי חזקות, ומראה ש-<math>e_n-\mu p^n-\lambda n</math> מתייצב מיד או אחרי צעד אחד, גם לטור שאינו פולינום מיוחד. בדוגמה <math>(T^2+3T+3)(T^2-2T+3)</math> המנה אינסופית לכל <math>n\ge1</math>, כמו בהערה על הניסוח באנגלית.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The Iwasawa algebra Lambda = Z_p[[T]] (T = gamma - 1): Weierstrass preparation, the invariants mu and lambda,
+# and Iwasawa's growth formula  #X/omega_n X = p^(mu p^n + lambda n + c)  for n large, where omega_n = (1+T)^(p^n) - 1.
+from sympy import symbols, Poly, resultant, expand
+T = symbols('T')
+def vp(n, p):
+    n = abs(int(n)); v = 0
+    if n == 0: return 10 ** 9
+    while n % p == 0: n //= p; v += 1
+    return v
+def mu_lambda(f, p):
+    """mu = min valuation of the coefficients; lambda = first index where it is attained (Weierstrass preparation)"""
+    c = Poly(f, T).all_coeffs()[::-1]
+    mu = min(vp(a, p) for a in c)
+    return mu, next(i for i, a in enumerate(c) if vp(a, p) == mu)
+def e_n(f, p, n):
+    """log_p of #Lambda/(f, omega_n) = mu p^n + v_p(Res(f / p^mu, omega_n)) (omega_n is monic); None if infinite"""
+    mu, lam = mu_lambda(f, p)
+    omega = expand((1 + T) ** (p ** n) - 1)
+    r = resultant(Poly(expand(f / p ** mu), T).as_expr(), omega, T)
+    return None if r == 0 else mu * p ** n + vp(r, p)
+p = 3
+examples = {"T - 3": T - 3, "T^2 + 6T + 3": T ** 2 + 6 * T + 3, "3 (T - 6)": 3 * (T - 6),
+            "(T - 3)(T^2 - 3)": (T - 3) * (T ** 2 - 3), "9 + 3T + T^3 + T^4 = (T^2+3T+3)(T^2-2T+3)": 9 + 3 * T + T ** 3 + T ** 4,
+            "T^2 + 3 + 3T^5 (a power series that is not distinguished)": T ** 2 + 3 + 3 * T ** 5}
+for name, f in examples.items():
+    mu, lam = mu_lambda(f, p)
+    es = [e_n(f, p, n) for n in range(0, 6)]
+    if None in es:
+        print("f = %-58s mu = %d, lambda = %d;  Lambda/(f, omega_n) is infinite for n >= %d: f shares a factor with omega_n"
+              % (name, mu, lam, es.index(None)))
+        continue
+    cs = [es[n] - mu * p ** n - lam * n for n in range(6)]
+    print("f = %-58s mu = %d, lambda = %d;  e_0..e_5 = %s;  e_n - mu p^n - lambda n = %s" % (name, mu, lam, es, cs))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+f = T - 3                                                      mu = 0, lambda = 1;  e_0..e_5 = [1, 2, 3, 4, 5, 6];  e_n - mu p^n - lambda n = [1, 1, 1, 1, 1, 1]
+f = T^2 + 6T + 3                                               mu = 0, lambda = 2;  e_0..e_5 = [1, 4, 6, 8, 10, 12];  e_n - mu p^n - lambda n = [1, 2, 2, 2, 2, 2]
+f = 3 (T - 6)                                                  mu = 1, lambda = 1;  e_0..e_5 = [2, 5, 12, 31, 86, 249];  e_n - mu p^n - lambda n = [1, 1, 1, 1, 1, 1]
+f = (T - 3)(T^2 - 3)                                           mu = 0, lambda = 3;  e_0..e_5 = [2, 5, 8, 11, 14, 17];  e_n - mu p^n - lambda n = [2, 2, 2, 2, 2, 2]
+f = 9 + 3T + T^3 + T^4 = (T^2+3T+3)(T^2-2T+3)                  mu = 0, lambda = 3;  Lambda/(f, omega_n) is infinite for n >= 1: f shares a factor with omega_n
+f = T^2 + 3 + 3T^5 (a power series that is not distinguished)  mu = 0, lambda = 2;  e_0..e_5 = [1, 4, 6, 8, 10, 12];  e_n - mu p^n - lambda n = [1, 2, 2, 2, 2, 2]
+</pre></div>
+
+== ראו גם ==
+* [[ההשערה המרכזית של תורת איוואסאווה]]
+* [[חבורה פרו-סופית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
