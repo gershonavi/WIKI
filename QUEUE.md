@@ -815,7 +815,7 @@ Additive number theory:
 - [ ] Theta correspondence
 - [ ] Whittaker model
 - [x] Barnes–Wall lattice
-- [ ] Coxeter–Todd lattice
+- [x] Coxeter–Todd lattice
 - [ ] Double lattice
 - [x] Ehrhart polynomial
 - [ ] II25,1
