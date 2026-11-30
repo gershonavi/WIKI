@@ -619,7 +619,7 @@ Additive number theory:
 - [x] Arithmetic and geometric Frobenius
 - [ ] Arithmetic topology
 - [x] Carlitz exponential
-- [ ] Class formation
+- [x] Class formation
 - [x] Compatible system of ℓ-adic representations
 - [x] Conductor of an abelian variety
 - [x] Eisenstein sum
