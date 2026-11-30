@@ -1,0 +1,95 @@
+ב[[תורת המספרים]], '''הקונגרואנציה של אנקני–ארטין–צ'אולה''' (באנגלית: '''Ankeny–Artin–Chowla congruence''') היא תוצאה שפרסמו נסמית' אנקני, [[אמיל ארטין]] וסרבדמן צ'אולה בשנים 1951–1952.{{הערה|name=aac|1=<span dir="ltr">N. C. Ankeny, E. Artin, S. Chowla, The class-number of real quadratic number fields, Ann. of Math. (2) 56 (1952), 479–493.</span>|כיווון=שמאל}} היא עוסקת ב[[חבורת מחלקות האידיאלים|מספר המחלקות]] <math>h</math> של [[שדה ריבועי]] ממשי בעל [[דיסקרימיננטה]] <math>d>0</math>. אם היחידה היסודית של השדה היא
+:<math>\varepsilon=\frac{t+u\sqrt d}{2}</math>
+עם <math>t,u</math> שלמים, הקונגרואנציה נותנת ביטוי אחר לשארית <math>hu/t\pmod p</math>, לכל [[מספר ראשוני|ראשוני]] <math>p>2</math> המחלק את <math>d</math>.{{הערה|name=tu|1=<span dir="ltr">The English article writes ht/u (in both places) instead of hu/t. With ht/u the congruence below fails in 342 of the 392 cases tested with p > 3 (it survives for p = 3 only because there t² ≡ u² ≡ 1 (mod 3), so t/u ≡ u/t). The form hu/t is also the one in the Bernoulli-number congruence, and it is what the p-adic class number formula gives: log<sub>p</sub> ε ≡ (u/t)√d to first order.</span>|כיווון=שמאל}} כאשר <math>p>3</math> ו-<math>d\ne p</math> היא אומרת ש
+:<math>-2m\,\frac{hu}{t}\equiv\sum_{0<k<d}\frac{\chi(k)}{k}\left\lfloor\frac kp\right\rfloor\pmod p,</math>
+כאשר <math>m=d/p</math>, <math>\chi</math> הוא [[קרקטר דיריכלה]] של השדה הריבועי (סמל קרונקר <math>(d/k)</math>), ו-<math>\lfloor x\rfloor</math> היא [[פונקציית הערך השלם]]. עבור <math>p=3</math> מופיע גורם נוסף <math>(1+m)</math> באגף השמאלי.{{הערה|name=dp|1=<span dir="ltr">The condition d ≠ p (that is, m > 1) is needed and is not stated in the English article: for d = p every term of the sum has ⌊k/p⌋ = 0, so the congruence would say p | hu, which is false in all 95 cases tested (and contradicts the Ankeny–Artin–Chowla conjecture below).</span>|כיווון=שמאל}}
+
+תוצאה קשורה היא שאם <math>d=p</math> ראשוני השקול ל-1 מודולו 4, אז
+:<math>\frac ut\,h\equiv B_{(p-1)/2}\pmod p,</math>
+כאשר <math>B_n</math> הוא [[מספרי ברנולי|מספר ברנולי]] ה-<math>n</math>-י. (קונגרואנציה זו הוכחה כמה שנים קודם לכן גם על ידי א. א. קיסליוב.) מכאן ש-<math>p</math> מחלק את <math>u</math> אם ורק אם הוא מחלק את המונה של <math>B_{(p-1)/2}</math> (כי <math>h<p</math>). '''השערת אנקני–ארטין–צ'אולה''' היא ש-<math>p</math> אף פעם אינו מחלק את <math>u</math>; היא נבדקה במחשב לראשוניים גדולים מאוד, אבל אינה מוכחת.{{הערה|name=fel|1=<span dir="ltr">N. Fellini, Congruence relations of Ankeny–Artin–Chowla type for real quadratic fields, arXiv:2410.20934 (2024).</span>|כיווון=שמאל}}
+
+הקוד מחשב את מספר המחלקות של כל השדות הריבועיים הממשיים עם דיסקרימיננטה קטנה מ-1200 בעזרת נוסחת מספר המחלקות של דיריכלה, ובודק את שתי הקונגרואנציות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from mpmath import mp, log, sin, pi, mpf
+from sympy import factorint, jacobi_symbol, bernoulli, Rational, primefactors
+from sympy.solvers.diophantine.diophantine import diop_DN
+mp.dps = 50
+
+def kronecker(d, n):
+    """the Kronecker symbol (d/n) for n > 0: the Dirichlet character of Q(sqrt d)"""
+    r = 1
+    for p, e in factorint(n).items():
+        if p == 2: s = 0 if d % 2 == 0 else (1 if d % 8 in (1, 7) else -1)
+        else: s = jacobi_symbol(d % p, p)
+        r *= s ** e
+    return r
+
+def fundamental(d):
+    if d % 4 == 1: return all(e == 1 for e in factorint(d).values())
+    m = d // 4
+    return d % 4 == 0 and m % 4 in (2, 3) and all(e == 1 for e in factorint(m).values())
+
+def unit(d):
+    """fundamental unit (t + u sqrt d)/2: the least t, u > 0 with t^2 - d u^2 = -4 or 4"""
+    sols = [s for N in (-4, 4) for s in diop_DN(d, N) if s[0] > 0 and s[1] > 0]
+    return min(sols, key=lambda s: s[1])
+
+def class_number(d, t, u):
+    chi = [0] + [kronecker(d, k) for k in range(1, d)]
+    s = -sum(chi[k] * log(sin(pi * k / d)) for k in range(1, d))
+    h = s / (2 * log((t + u * mp.sqrt(d)) / 2))
+    assert abs(h - round(h)) < 1e-20
+    return int(round(h)), chi
+
+D = [d for d in range(5, 1200) if fundamental(d)]
+ok1 = {}; ok2 = bad2 = 0; shown = []
+for d in D:
+    t, u = unit(d); h, chi = class_number(d, t, u)
+    if h > 1 and len(shown) < 6: shown.append((d, h, t, u))
+    for p in primefactors(d):
+        if p == 2 or u % p == 0: continue
+        m = d // p
+        rhs = sum(chi[k] * pow(k, -1, p) * (k // p) for k in range(1, d) if k % p) % p
+        for form, (a, b) in (("h t/u", (t, u)), ("h u/t", (u, t))):
+            lhs = (-2 * m * h * a * pow(b, -1, p) * (1 + m if p == 3 else 1)) % p
+            key = (form, "p = 3" if p == 3 else "p > 3", "d = p" if m == 1 else "d != p")
+            ok1.setdefault(key, [0, 0])[lhs != rhs] += 1
+    if d % 4 == 1 and len(factorint(d)) == 1:          # d = p prime, p = 1 mod 4
+        p = d; B = bernoulli((p - 1) // 2)
+        lhs = u * h * pow(t, -1, p) % p
+        rhs = B.p * pow(B.q, -1, p) % p
+        if lhs == rhs: ok2 += 1
+        else: bad2 += 1
+print("fundamental discriminants 5 <= d < 1200:", len(D))
+print("some fields with class number > 1 (d, h, t, u):", shown)
+print("-2 m X = sum chi(k)/k [k/p] (mod p), with factor (1 + m) when p = 3:  [holds, fails]")
+for key in sorted(ok1): print("  X = %s, %s, %s:" % key, ok1[key])
+print("u h / t = B_((p-1)/2) mod p for d = p prime:", ok2, "hold,", bad2, "fail")
+print("primes p = 1 mod 4 below 1200 with p | u (Ankeny-Artin-Chowla conjecture says none):",
+      sum(1 for d in D if len(factorint(d)) == 1 and d % 4 == 1 and unit(d)[1] % d == 0))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+fundamental discriminants 5 <= d < 1200: 365
+some fields with class number > 1 (d, h, t, u): [(40, 2, 6, 1), (60, 2, 8, 1), (65, 2, 16, 2), (85, 2, 9, 1), (104, 2, 10, 1), (105, 2, 82, 8)]
+-2 m X = sum chi(k)/k [k/p] (mod p), with factor (1 + m) when p = 3:  [holds, fails]
+  X = h t/u, p = 3, d != p: [72, 0]
+  X = h t/u, p > 3, d != p: [50, 342]
+  X = h t/u, p > 3, d = p: [0, 95]
+  X = h u/t, p = 3, d != p: [72, 0]
+  X = h u/t, p > 3, d != p: [392, 0]
+  X = h u/t, p > 3, d = p: [0, 95]
+u h / t = B_((p-1)/2) mod p for d = p prime: 95 hold, 0 fail
+primes p = 1 mod 4 below 1200 with p | u (Ankeny-Artin-Chowla conjecture says none): 0
+</pre></div>
+
+== ראו גם ==
+* [[משפט הרברנד–ריבט]]
+* [[שדה ריבועי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
