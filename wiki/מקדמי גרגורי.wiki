@@ -1,0 +1,90 @@
+'''מקדמי גרגורי''' <math>G_n</math> (באנגלית: '''Gregory coefficients'''), הנקראים גם '''מספרי הלוגריתם ההופכי''', '''מספרי ברנולי מהסוג השני''' או '''מספרי קושי מהסוג הראשון''', הם המספרים הרציונליים שמופיעים בפיתוח של ההופכי של הלוגריתם לטור מקלורן:{{הערה|name=wp|1=<span dir="ltr">Gregory coefficients, English Wikipedia.</span>|כיווון=שמאל}}
+:<math>\frac{x}{\ln(1+x)}=1+\frac12x-\frac1{12}x^2+\frac1{24}x^3-\frac{19}{720}x^4+\frac3{160}x^5-\cdots=1+\sum_{n=1}^\infty G_nx^n\qquad(|x|\lt1).</math>
+הם נקראים על שם ג'יימס גרגורי, שהשתמש בהם ב-1670 בנוסחה שלו לאינטגרציה נומרית. מאז הם התגלו מחדש פעמים רבות, ומופיעים בעבודות מודרניות רבות שמחבריהן לא תמיד מזהים אותם.
+
+המקדמים הראשונים (בדקנו בחישוב):
+{| class="wikitable" style="text-align:center"
+! <math>n</math> !! 1 !! 2 !! 3 !! 4 !! 5 !! 6 !! 7 !! 8 !! 9 !! 10 !! 11
+|-
+! <math>G_n</math> || <math>+\tfrac12</math> || <math>-\tfrac1{12}</math> || <math>+\tfrac1{24}</math> || <math>-\tfrac{19}{720}</math> || <math>+\tfrac3{160}</math> || <math>-\tfrac{863}{60480}</math> || <math>+\tfrac{275}{24192}</math> || <math>-\tfrac{33953}{3628800}</math> || <math>+\tfrac{8183}{1036800}</math> || <math>-\tfrac{3250433}{479001600}</math> || <math>+\tfrac{4671}{788480}</math>
+|}
+(המונים והמכנים: סדרות A002206 ו-A002207 ב-OEIS). הסימנים מתחלפים, <math>G_n=(-1)^{n-1}|G_n|</math>, והערכים המוחלטים יורדים.
+
+== חישוב והצגות ==
+הדרך הפשוטה לחשב את המקדמים היא בעזרת נוסחת הנסיגה{{הערה|1=<span dir="ltr">I. V. Blagouchine, A note on some constants related to the zeta-function and their relationship with the Gregory coefficients, arXiv:1703.08601; OEIS A002206.</span>|כיווון=שמאל}}
+:<math>G_1=\frac12,\qquad G_n=\frac{(-1)^{n+1}}{n+1}-\sum_{k=1}^{n-1}\frac{(-1)^k}{k+1}G_{n-k}\quad(n\ge2),</math>
+שמתקבלת מהשוואת מקדמים ב-<math>\left(1+\sum G_nx^n\right)\cdot\frac{\ln(1+x)}x=1</math>. יש גם הצגה מפורשת כאינטגרל של עצרת יורדת:
+:<math>G_n=\frac1{n!}\int_0^1x(x-1)(x-2)\cdots(x-n+1)\,dx,</math>
+שבעזרת [[מספרי סטירלינג]] מהסוג הראשון נותנת ביטוי סופי. בדקנו את שתי הנוסחאות בחישוב עבור <math>n\le12</math>.
+
+== סכומים ==
+* <math>\sum_{n\ge1}|G_n|=1</math>: הצבת <math>x=-1</math> בפונקציה היוצרת (שואפת ל-0 כש-<math>x\to-1^+</math>) נותנת <math>1-\sum|G_n|=0</math>.
+* <math>\sum_{n\ge1}\frac{|G_n|}n=\gamma</math>, [[קבוע אוילר-מסקרוני]] – זה מתקבל מאינטגרציה של הפונקציה היוצרת.
+* <math>\sum_{n\ge1}\frac{|G_n|}{n+1}=1-\ln2</math> ו-<math>\sum_{n\ge2}\frac{|G_n|}{n-1}=\frac12(\ln2\pi-1-\gamma)</math>.{{הערה|1=<span dir="ltr">OEIS A002206, citing I. M. Alabdulmohsin, Summability Calculus, Section 7.3.3.</span>|כיווון=שמאל}}
+הטורים מתכנסים לאט מאוד, כי <math>|G_n|\sim\dfrac1{n\ln^2n}</math>; בחישוב עם 4000 איברים הסכומים החלקיים מתאימים לערכים שלמעלה ב-5 ספרות בערך (בדקנו בחישוב).
+
+== שימוש: נוסחת הקוודרטורה של גרגורי ==
+מקדמי גרגורי מופיעים בנוסחה של גרגורי לאינטגרציה נומרית. את האינטגרל <math>I=\int_m^nf(x)\,dx</math> מקרבים בסכום הטרפזים <math>S=\tfrac12f(m)+f(m+1)+\cdots+f(n-1)+\tfrac12f(n)</math>, והתיקון נתון על ידי
+:<math>I-S=\sum_{k\ge2}G_k\big(\Delta^{k-1}f(n)-\Delta^{k-1}f(m)\big),</math>
+כאשר <math>\Delta f(x)=f(x+1)-f(x)</math> הוא אופרטור ההפרש. בניגוד ל[[נוסחת אוילר-מקלורן]], שמשתמשת ב[[נגזרת|נגזרות]], נוסחת גרגורי משתמשת רק בהפרשים סופיים. למשל, עבור <math>f(x)=\tfrac1{x+5}</math> בקטע <math>[0,6]</math>, שגיאת שיטת הטרפזים היא בערך <math>-2.6\cdot10^{-3}</math>, ואחרי תיקון בששת האיברים הראשונים של נוסחת גרגורי היא יורדת לכ-<math>-5\cdot10^{-6}</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import sympy as sp
+import mpmath as mp
+from fractions import Fraction
+
+x = sp.symbols('x')
+s = sp.series(x / sp.log(1 + x), x, 0, 13).removeO()
+G = [s.coeff(x, n) for n in range(13)]
+print("G_1..G_12:", G[1:])
+
+g = [None, Fraction(1, 2)]
+for n in range(2, 13):
+    g.append(Fraction((-1) ** (n + 1), n + 1) - sum(Fraction((-1) ** k, k + 1) * g[n - k] for k in range(1, n)))
+print("recurrence:", all(sp.Rational(g[n].numerator, g[n].denominator) == G[n] for n in range(1, 13)))
+print("falling factorial integral:",
+      all(sp.integrate(sp.ff(x, n), (x, 0, 1)) / sp.factorial(n) == G[n] for n in range(1, 13)))
+
+mp.mp.dps = 30
+N = 4000
+h = [None, mp.mpf(1) / 2]
+for n in range(2, N):
+    h.append(mp.mpf((-1) ** (n + 1)) / (n + 1) - mp.fsum(mp.mpf((-1) ** k) / (k + 1) * h[n - k] for k in range(1, n)))
+a = [abs(v) for v in h[1:]]          # a[i] = |G_(i+1)|
+print("sum |G_n|/n      =", mp.nstr(mp.fsum(v / (i + 1) for i, v in enumerate(a)), 10), "  gamma =", mp.nstr(mp.euler, 10))
+print("sum |G_n|/(n+1)  =", mp.nstr(mp.fsum(v / (i + 2) for i, v in enumerate(a)), 10), "  1 - ln 2 =", mp.nstr(1 - mp.log(2), 10))
+print("sum |G_n|/(n-1)  =", mp.nstr(mp.fsum(v / i for i, v in enumerate(a) if i >= 1), 10),
+      "  (ln 2pi - 1 - gamma)/2 =", mp.nstr((mp.log(2 * mp.pi) - 1 - mp.euler) / 2, 10))
+print("|G_N| N ln^2 N at N = %d:" % (N - 1), mp.nstr(abs(h[N - 1]) * (N - 1) * mp.log(N - 1) ** 2, 4))
+
+f = lambda t: 1 / (t + 5)             # Gregory's quadrature on [0, 6]
+vals = [f(mp.mpf(k)) for k in range(0, 14)]
+S = vals[0] / 2 + mp.fsum(vals[1:6]) + vals[6] / 2
+def delta(seq, k, at):
+    return mp.fsum((-1) ** (k - j) * sp.binomial(k, j) * seq[at + j] for j in range(k + 1))
+corr = mp.fsum(mp.mpf(sp.Rational(G[k]).p) / sp.Rational(G[k]).q * (delta(vals, k - 1, 6) - delta(vals, k - 1, 0))
+               for k in range(2, 8))
+exact = mp.log(mp.mpf(11) / 5)
+print("trapezoid error:", mp.nstr(exact - S, 6), "  after Gregory correction:", mp.nstr(exact - S - corr, 6))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+G_1..G_12: [1/2, -1/12, 1/24, -19/720, 3/160, -863/60480, 275/24192, -33953/3628800, 8183/1036800, -3250433/479001600, 4671/788480, -13695779093/2615348736000]
+recurrence: True
+falling factorial integral: True
+sum |G_n|/n      = 0.5772131959   gamma = 0.5772156649
+sum |G_n|/(n+1)  = 0.3068503508   1 - ln 2 = 0.3068528194
+sum |G_n|/(n-1)  = 0.1303282314   (ln 2pi - 1 - gamma)/2 = 0.1303307008
+|G_N| N ln^2 N at N = 3999: 0.8104
+trapezoid error: -0.00263211   after Gregory correction: -5.34446e-6
+</pre></div>
+
+== ראו גם ==
+* [[מספרי ברנולי]]
+* [[קבוע אוילר-מסקרוני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

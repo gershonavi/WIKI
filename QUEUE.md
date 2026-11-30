@@ -498,7 +498,7 @@ Additive number theory:
 - [x] Generalized taxicab number
 - [x] Glaisher–Kinkelin constant
 - [x] Granville number
-- [ ] Gregory coefficients
+- [x] Gregory coefficients
 - [ ] Grothendieck–Teichmüller group
 - [ ] Half-period ratio
 - [ ] Hall–Higman theorem
