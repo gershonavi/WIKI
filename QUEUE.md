@@ -1102,7 +1102,7 @@ Additive number theory:
 - [x] Icosahedral number
 - [x] Nonagonal number
 - [x] Octagonal number
-- [ ] Octahedral number
+- [x] Octahedral number
 - [x] Pentatope number
 - [x] Pyramidal number
 - [x] Square pyramidal number
