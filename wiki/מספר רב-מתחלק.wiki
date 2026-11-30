@@ -1,0 +1,83 @@
+ב[[מתמטיקה]], '''מספר רב-מתחלק''' (באנגלית: '''Polydivisible number''', נקרא גם "מספר קסם") הוא מספר שבכתיבתו בבסיס נתון, עם הספרות <math>abcde\ldots</math>, מקיים:{{הערה|name=wp|1=<span dir="ltr">Polydivisible number, English Wikipedia; OEIS A144688, A143671, A109032, A109783.</span>|כיווון=שמאל}}
+# הספרה הראשונה <math>a</math> אינה 0;
+# המספר הנוצר משתי הספרות הראשונות <math>ab</math> מתחלק ב-2;
+# המספר הנוצר משלוש הספרות הראשונות <math>abc</math> מתחלק ב-3;
+# המספר הנוצר מארבע הספרות הראשונות <math>abcd</math> מתחלק ב-4;
+וכן הלאה: לכל <math>k</math>, הרישא באורך <math>k</math> מתחלקת ב-<math>k</math>.
+
+== הגדרה ==
+יהי <math>n</math> מספר שלם חיובי, ויהי <math>k=\lfloor\log_bn\rfloor+1</math> מספר הספרות שלו בבסיס <math>b</math>. המספר <math>n</math> רב-מתחלק אם לכל <math>1\le i\le k</math>,
+:<math>\left\lfloor\frac n{b^{k-i}}\right\rfloor\equiv0\pmod i.</math>
+למשל, המספר 10801, שכתיבתו בבסיס 4 היא <math>2220301_4</math>, הוא מספר רב-מתחלק בן שבע ספרות בבסיס 4: הרישות <math>2_4,22_4,222_4,2220_4,22203_4,222030_4,2220301_4</math> הן 2, 10, 42, 168, 675, 2700 ו-10801, והן מתחלקות ב-1, 2, …, 7 בהתאמה. בבסיס 10, המספר 381654729 הוא המספר הרב-מתחלק היחיד שמשתמש בכל אחת מהספרות 1–9 פעם אחת בדיוק: 3, 38, 381, 3816, 38165, 381654, 3816547, 38165472 ו-381654729 מתחלקים ב-1, 2, …, 9 בהתאמה.
+
+== סופיות ==
+לכל בסיס <math>b</math> יש רק מספר סופי של מספרים רב-מתחלקים. כל מספר רב-מתחלק בן <math>k</math> ספרות מתקבל ממספר רב-מתחלק בן <math>k-1</math> ספרות על ידי הוספת ספרה, ומבין <math>b</math> ההמשכים האפשריים בערך <math>b/k</math> מתחלקים ב-<math>k</math>; ברגע ש-<math>k\gt b</math>, לכל היותר המשך אחד מתאים, ולכן מספר המספרים הרב-מתחלקים בני <math>k</math> ספרות יורד בסופו של דבר לאפס. בבסיס 10, המספר הרב-מתחלק הגדול ביותר הוא בן 25 ספרות:
+:<math>3608528850368400786036725.</math>
+
+== אומדן ==
+נסמן ב-<math>F_b(n)</math> את מספר המספרים הרב-מתחלקים בני <math>n</math> ספרות בבסיס <math>b</math>, וב-<math>\Sigma(b)</math> את מספרם הכולל. בהנחה שכל המשך מתחלק ב-<math>k</math> "בהסתברות" <math>1/k</math>, מתקבל האומדן
+:<math>F_b(n)\approx\frac{(b-1)\,b^{n-1}}{n!},\qquad \Sigma(b)\approx\frac{b-1}b\left(e^b-1\right).</math>
+בבסיס 10 האומדן נותן 19,823, ואילו המספר האמיתי (בלי 0) הוא 20,456 – האומדן נמוך בכ-3%. מספרם לפי אורך הוא 9, 45, 150, 375, 750, 1200, 1713, 2227, 2492, 2492, 2225, 2041, 1575, 1132, 770, 571, 335, 180, 90, 44, 18, 12, 6, 3, 1 (בדקנו בחישוב).
+
+המספרים הרב-מתחלקים הגדולים ביותר בבסיסים קטנים (בכתיבה בבסיס עצמו) הם: <math>10_2</math>; <math>200220_3</math>; <math>2220301_4</math>; <math>4022042200_5</math>. השערה (OEIS A109783) היא שאורך המספר הרב-מתחלק הארוך ביותר בבסיס <math>b</math> הוא בערך <math>eb</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import factorial, e
+
+def polydivisible(b):
+    """all polydivisible numbers in base b, level by level"""
+    level, k, levels = list(range(1, b)), 1, []
+    while level:
+        levels.append(level)
+        k += 1
+        level = [n * b + d for n in level for d in range(b) if (n * b + d) % k == 0]
+    return levels
+
+def to_base(n, b):
+    digits = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    s = ""
+    while n:
+        s = digits[n % b] + s
+        n //= b
+    return s
+
+levels = polydivisible(10)
+counts = [len(L) for L in levels]
+print("base 10: counts by length", counts)
+print("total:", sum(counts), "  estimate 9(e^10 - 1)/10 = %.0f" % (9 * (e ** 10 - 1) / 10), "  largest:", levels[-1])
+pandigital = [n for n in levels[8] if sorted(str(n)) == list("123456789")]
+print("9-digit polydivisible numbers using 1..9 once:", pandigital)
+print("prefixes of 381654729:", [int(str(381654729)[:i]) % i for i in range(1, 10)])
+
+for b in range(2, 13):
+    L = polydivisible(b)
+    est = (b - 1) / b * (e ** b - 1)
+    print("base %2d: total %6d  estimate %8.1f  longest length %2d  largest %s" %
+          (b, sum(map(len, L)), est, len(L), to_base(max(L[-1]), b)))
+print("10801 =", to_base(10801, 4), "in base 4; prefixes:", [int(to_base(10801, 4)[:i], 4) for i in range(1, 8)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+base 10: counts by length [9, 45, 150, 375, 750, 1200, 1713, 2227, 2492, 2492, 2225, 2041, 1575, 1132, 770, 571, 335, 180, 90, 44, 18, 12, 6, 3, 1]
+total: 20456   estimate 9(e^10 - 1)/10 = 19823   largest: [3608528850368400786036725]
+9-digit polydivisible numbers using 1..9 once: [381654729]
+prefixes of 381654729: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+base  2: total      2  estimate      3.2  longest length  2  largest 10
+base  3: total     15  estimate     12.7  longest length  6  largest 200220
+base  4: total     37  estimate     40.2  longest length  7  largest 2220301
+base  5: total    127  estimate    117.9  longest length 10  largest 4022042200
+base  6: total    323  estimate    335.4  longest length 11  largest 52323000003
+base  7: total   1067  estimate    939.1  longest length 18  largest 222255000033402606
+base  8: total   2568  estimate   2607.5  longest length 17  largest 56147660642432202
+base  9: total   8380  estimate   7201.9  longest length 22  largest 8831805708264668401762
+base 10: total  20456  estimate  19822.9  longest length 25  largest 3608528850368400786036725
+base 11: total  58173  estimate  54430.1  longest length 26  largest 594028289306446AA604A08202
+base 12: total 148058  estimate 149191.0  longest length 28  largest 606890346850BA6800B036206464
+10801 = 2220301 in base 4; prefixes: [2, 10, 42, 168, 675, 2700, 10801]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

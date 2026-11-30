@@ -831,7 +831,7 @@ Additive number theory:
 - [ ] Modulo
 - [x] Pisano period
 - [x] Pocklington's algorithm
-- [ ] Polydivisible number
+- [x] Polydivisible number
 - [ ] Residue number system
 - [x] Root of unity modulo n
 - [ ] Table of congruences
