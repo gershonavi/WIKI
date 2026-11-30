@@ -1,0 +1,52 @@
+'''509203''' (חמש מאות ותשעה אלף מאתיים ושלוש) הוא ה[[מספר טבעי|מספר הטבעי]] שבא אחרי 509202 ולפני 509204.{{הערה|name=wp|1=<span dir="ltr">509,203, English Wikipedia; Riesel number, English Wikipedia; E. W. Weisstein, "Riesel Number", MathWorld; OEIS A101036.</span>|כיווון=שמאל}}
+
+== במתמטיקה ==
+509203 הוא [[מספר ראשוני]], והוא '''מספר ריסל''' הקטן ביותר הידוע. מספר ריסל הוא מספר טבעי אי-זוגי <math>k</math> שעבורו כל המספרים
+:<math>k\cdot2^n-1,\qquad n=1,2,3,\dots</math>
+הם פריקים. ב-1956 הראה הנס ריסל שיש אינסוף מספרים כאלה: 509203 הוא אחד מהם, וכך גם 509203 ועוד כל כפולה שלמה חיובית של 11184810.
+
+ההוכחה משתמשת ב'''קבוצה מכסה''': קבוצה סופית של ראשוניים שלכל <math>n</math>, אחד מהם מחלק את <math>509203\cdot2^n-1</math>. עבור 509203 הקבוצה היא <math>\{3,5,7,13,17,241\}</math>. הסדרים של 2 מודולו הראשוניים האלה הם 2, 4, 3, 12, 8 ו-24, וכולם מחלקים את 24; לכן מספיק לבדוק את <math>n</math> מודולו 24, ואכן לכל אחת מ-24 השאריות אחד מן הראשוניים מחלק את <math>509203\cdot2^n-1</math>. המספר <math>11184810=2\cdot3\cdot5\cdot7\cdot13\cdot17\cdot241</math>: הוספת כפולה שלו ל-<math>k</math> אינה משנה את <math>k</math> מודולו אף אחד מן הראשוניים המכסים ושומרת על הזוגיות (בדקנו בחישוב).
+
+== בעיית ריסל ==
+'''בעיית ריסל''' שואלת אם 509203 הוא אכן מספר ריסל הקטן ביותר – בעיה פתוחה. כדי להוכיח זאת צריך למצוא, לכל <math>k\lt509203</math> אי-זוגי, ערך <math>n</math> שעבורו <math>k\cdot2^n-1</math> ראשוני. פרויקט Riesel Sieve, ואחריו PrimeGrid, התחילו עם 101 מועמדים; לפי MathWorld, באוקטובר 2026 נותרו 41 ערכים קטנים יותר של <math>k</math> שעבורם לא נמצא עדיין ראשוני, ביניהם 23669, 31859, 38473, 46663, 67117. הבעיה מקבילה לבעיית סרפינסקי, העוסקת במספרים <math>k\cdot2^n+1</math>.
+
+לרוב ה-<math>k</math> הקטנים קל למצוא ראשוני: למשל, עבור <math>k=1</math> אלה [[מספר מרסן|מספרי מרסן]] <math>2^n-1</math>. החישוב שלהלן מראה שלכל <math>k</math> אי-זוגי קטן מ-300 יש <math>n\le1000</math> שעבורו <math>k\cdot2^n-1</math> ראשוני (בדקנו בחישוב, במבחן ראשוניות הסתברותי חזק).
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, n_order, factorint
+
+k = 509203
+cover = [3, 5, 7, 13, 17, 241]
+print("509203 prime:", isprime(k))
+print("orders of 2:", {p: n_order(2, p) for p in cover})
+ok = all(any((k * pow(2, n, p) - 1) % p == 0 for p in cover) for n in range(24))
+print("every n mod 24 is covered:", ok)
+print("11184810 =", factorint(11184810))
+print("k + 11184810 also covered:", all(any(((k + 11184810) * pow(2, n, p) - 1) % p == 0 for p in cover) for n in range(24)))
+print("first values of k*2^n - 1 and a prime factor from the cover:",
+      [(n, next(p for p in cover if (k * 2 ** n - 1) % p == 0)) for n in range(1, 9)])
+
+# small k: find the least n with k*2^n - 1 prime (a strong probable-prime test)
+hard = []
+for kk in range(1, 300, 2):
+    n = next((n for n in range(1, 1001) if isprime(kk * 2 ** n - 1)), None)
+    if n is None:
+        hard.append(kk)
+print("odd k < 300 with no prime k*2^n - 1 for n <= 1000:", hard)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+509203 prime: True
+orders of 2: {3: 2, 5: 4, 7: 3, 13: 12, 17: 8, 241: 24}
+every n mod 24 is covered: True
+11184810 = {2: 1, 3: 1, 5: 1, 7: 1, 13: 1, 17: 1, 241: 1}
+k + 11184810 also covered: True
+first values of k*2^n - 1 and a prime factor from the cover: [(1, 5), (2, 3), (3, 241), (4, 3), (5, 5), (6, 3), (7, 13), (8, 3)]
+odd k < 300 with no prime k*2^n - 1 for n <= 1000: []
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
