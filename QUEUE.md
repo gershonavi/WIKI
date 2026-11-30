@@ -492,7 +492,7 @@ Additive number theory:
 - [x] Fontaine–Mazur conjecture
 - [x] Formulas for generating Pythagorean triples
 - [x] Fourth power
-- [ ] Frobenioid
+- [x] Frobenioid
 - [x] Fueter–Pólya theorem
 - [x] GCD matrix
 - [x] Generalized taxicab number
