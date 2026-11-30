@@ -1,0 +1,63 @@
+ב[[מתמטיקה]], '''קבוצה הרמונית''' (באנגלית: '''Harmonious set''') היא תת-קבוצה של [[חבורה טופולוגית|חבורה אבלית קומפקטית מקומית]] שעליה כל קרקטר חלש ניתן לקירוב במידה שווה על ידי קרקטרים חזקים. באופן שקול, קבוצה דואלית המוגדרת באופן מתאים היא צפופה יחסית ב[[דואליות פונטריאגין|דואלית של פונטריאגין]] של החבורה. המושג הוצג על ידי איב מאייר ב-1970, ומאוחר יותר התברר שהוא ממלא תפקיד חשוב בתורה המתמטית של [[קוואזי-גביש|קוואזי-גבישים]]. מושגים קשורים הם קבוצות מודל, קבוצות מאייר וקבוצות "חתוך-והטל".{{הערה|name=wp|1=<span dir="ltr">Harmonious set, English Wikipedia; Y. Meyer, Algebraic Numbers and Harmonic Analysis, North-Holland Mathematical Library 2 (1972).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+תהי <math>\Lambda</math> תת-קבוצה של חבורה אבלית קומפקטית מקומית <math>G</math>, ותהי <math>\Lambda_d</math> תת-החבורה של <math>G</math> הנוצרת על ידי <math>\Lambda</math>, עם הטופולוגיה הבדידה. '''קרקטר חלש''' הוא צמצום ל-<math>\Lambda</math> של הומומורפיזם אלגברי מ-<math>\Lambda_d</math> לחבורת המעגל <math>\mathbb T</math>:
+:<math>\chi:\Lambda_d\to\mathbb T,\qquad\chi\in\operatorname{Hom}(\Lambda_d,\mathbb T).</math>
+'''קרקטר חזק''' הוא צמצום ל-<math>\Lambda</math> של הומומורפיזם '''רציף''' מ-<math>G</math> ל-<math>\mathbb T</math>, כלומר של איבר של הדואלית של פונטריאגין <math>\hat G</math>.
+
+הקבוצה <math>\Lambda</math> נקראת '''הרמונית''' אם כל קרקטר חלש ניתן לקירוב על ידי קרקטרים חזקים במידה שווה על <math>\Lambda</math>: לכל <math>\varepsilon\gt0</math> ולכל קרקטר חלש <math>\chi</math> יש קרקטר חזק <math>\xi</math> כך ש-
+:<math>\sup_{\lambda\in\Lambda}|\chi(\lambda)-\xi(\lambda)|\le\varepsilon.</math>
+
+אם החבורה <math>G</math> ספרבילית ומטריזבילית, יש לקבוצות הרמוניות תיאור קשור נוסף. בהינתן <math>\Lambda</math> ו-<math>\varepsilon\gt0</math>, תהי <math>M_\varepsilon</math> קבוצת הקרקטרים ב-<math>\hat G</math> ש"כמעט טריוויאליים" על <math>\Lambda</math>, כלומר <math>\sup_\Lambda|\chi(\lambda)-1|\le\varepsilon</math>. אז <math>\Lambda</math> הרמונית אם ורק אם הקבוצות <math>M_\varepsilon</math> צפופות יחסית במובן של בסיקוביץ': לכל <math>\varepsilon\gt0</math> יש קבוצה קומפקטית <math>K_\varepsilon\subseteq\hat G</math> כך ש-<math>M_\varepsilon+K_\varepsilon=\hat G</math>.
+
+== תכונות ==
+* תת-קבוצה של קבוצה הרמונית היא הרמונית.
+* אם <math>\Lambda</math> הרמונית ו-<math>F</math> סופית, אז גם <math>\Lambda+F</math> הרמונית.
+* קבוצה סופית היא תמיד הרמונית. אם החבורה <math>G</math> קומפקטית, אז להפך, כל קבוצה הרמונית סופית.
+* אם <math>G</math> בדידה, כל קבוצה היא הרמונית.
+שתי התכונות האחרונות מראות שהמושג אינו טריוויאלי רק כאשר החבורה אינה קומפקטית ואינה בדידה – למשל עבור <math>G=\mathbb R</math>.
+
+== דוגמאות מקירובים דיופנטיים ==
+דוגמאות מעניינות של קבוצות הרמוניות של מספרים ממשיים, הסגורות לכפל, מגיעות מתורת ה[[קירוב דיופנטי|קירובים הדיופנטיים]]:
+* יהי <math>\theta\gt1</math>, ותהי <math>\Lambda</math> קבוצת כל הסכומים הסופיים של חזקות שונות של <math>\theta</math>. אז <math>\Lambda</math> הרמונית ב-<math>\mathbb R</math> אם ורק אם <math>\theta</math> הוא '''מספר פיזו''' – מספר אלגברי שלם גדול מ-1 שכל צמודיו האחרים בערך מוחלט קטן מ-1. בפרט, סדרת החזקות של מספר פיזו היא הרמונית.
+* יהי <math>K</math> שדה מספרים ממשי ממעלה <math>n</math>, ותהי <math>\Lambda</math> קבוצת כל מספרי פיזו ומספרי סלם ממעלה <math>n</math> ב-<math>K</math>. אז <math>\Lambda</math> מוכלת בקטע <math>(1,\infty)</math>, סגורה לכפל, והרמונית. להפך, כל קבוצה של מספרים ממשיים בעלת שלוש התכונות האלה מורכבת מכל מספרי פיזו או סלם ממעלה <math>n</math> בשדה מספרים ממשי כלשהו ממעלה <math>n</math>.
+
+הסיבה למעורבות של מספרי פיזו: אם <math>\theta</math> מספר פיזו, אז <math>\theta^k+\sum_j\theta_j^k</math> (הסכום על הצמודים) הוא מספר שלם, ולכן המרחק מ-<math>\theta^k</math> לשלם הקרוב ביותר שואף ל-0 בקצב מעריכי. הקרקטר החזק <math>e^{2\pi it\lambda}</math> עם <math>t</math> שלם כמעט טריוויאלי על החזקות הגבוהות. החישוב שלהלן מראה זאת עבור [[יחס הזהב]] ועבור המספר הפלסטי (שניהם מספרי פיזו), לעומת <math>\theta=3/2</math> ומספר הסלם של להמר <math>1.17628\ldots</math>, שעבורם המרחקים אינם שואפים ל-0 (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+mp.mp.dps = 60
+
+def dist_to_Z(x):
+    return abs(x - mp.nint(x))
+
+golden = (1 + mp.sqrt(5)) / 2
+plastic = mp.findroot(lambda x: x ** 3 - x - 1, 1.3)
+lehmer = mp.findroot(lambda x: x ** 10 + x ** 9 - x ** 7 - x ** 6 - x ** 5 - x ** 4 - x ** 3 + x + 1, 1.17)
+cases = [("golden ratio (Pisot)", golden), ("plastic number (Pisot)", plastic),
+         ("3/2 (not algebraic integer)", mp.mpf(3) / 2), ("Lehmer's number (Salem)", lehmer)]
+for name, t in cases:
+    d = [dist_to_Z(t ** k) for k in (10, 20, 40, 80, 120)]
+    print("%-28s ||theta^k|| for k = 10,20,40,80,120:" % name, [mp.nstr(x, 3) for x in d])
+
+# conjugates of the plastic number have modulus < 1
+roots = mp.polyroots([1, 0, -1, -1])
+print("|conjugates of the plastic number|:", [mp.nstr(abs(r), 6) for r in roots])
+roots = mp.polyroots([1, 1, 0, -1, -1, -1, -1, -1, 0, 1, 1])
+print("moduli of the roots of Lehmer's polynomial:", sorted(set(mp.nstr(abs(r), 6) for r in roots)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+golden ratio (Pisot)         ||theta^k|| for k = 10,20,40,80,120: ['0.00813', '6.61e-5', '4.37e-9', '1.91e-17', '8.35e-26']
+plastic number (Pisot)       ||theta^k|| for k = 10,20,40,80,120: ['0.357', '0.00721', '0.00717', '2.53e-5', '8.81e-8']
+3/2 (not algebraic integer)  ||theta^k|| for k = 10,20,40,80,120: ['0.335', '0.257', '0.321', '0.364', '0.308']
+Lehmer's number (Salem)      ||theta^k|| for k = 10,20,40,80,120: ['0.0712', '0.283', '0.364', '0.438', '0.0592']
+|conjugates of the plastic number|: ['1.32472', '0.868837', '0.868837']
+moduli of the roots of Lehmer's polynomial: ['0.850137', '1.0', '1.17628']
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

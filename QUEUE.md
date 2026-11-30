@@ -700,7 +700,7 @@ Additive number theory:
 - [x] Solving quadratic equations with continued fractions
 - [x] Stern–Brocot tree
 - [ ] Discrepancy of hypergraphs
-- [ ] Harmonious set
+- [x] Harmonious set
 - [x] Van der Corput inequality
 - [x] Van der Corput sequence
 - [x] Diophantine quintuple
