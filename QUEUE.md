@@ -1023,7 +1023,7 @@ Additive number theory:
 - [x] Quasi-algebraically closed field
 - [ ] Rational point
 - [ ] Severi–Brauer variety
-- [ ] Tsen rank
+- [x] Tsen rank
 - [ ] Weil's conjecture on Tamagawa numbers
 - [ ] Zilber–Pink conjecture
 - [x] Ancient Egyptian multiplication
