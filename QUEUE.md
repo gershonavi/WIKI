@@ -631,7 +631,7 @@ Additive number theory:
 - [x] Finite extensions of local fields
 - [ ] Fontaine's period rings
 - [x] Genus character
-- [ ] Greenberg's conjectures
+- [x] Greenberg's conjectures
 - [ ] Group cohomology
 - [x] Hasse invariant of an algebra
 - [x] Herbrand quotient

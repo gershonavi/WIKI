@@ -1,0 +1,84 @@
+'''השערת גרינברג''' (באנגלית: '''Greenberg's conjecture''') היא כל אחת מכמה השערות בתורת המספרים האלגברית שהציע ראלף גרינברג.
+
+== השערת האינווריאנטים ==
+ההשערה הראשונה עוסקת באינווריאנטים של איוואסאווה. היא קשורה להשערת ונדיבר, ל[[השערת לאופולדט]] ולהשערת בירץ'–טייט. ההשערה, הנקראת גם '''השערת האינווריאנטים של גרינברג''', הופיעה לראשונה בעבודת הדוקטורט של גרינברג באוניברסיטת פרינסטון ב-1971, ובניסוחה המקורי קבעה: אם <math>F</math> שדה מספרים ממשי לחלוטין ו-<math>F_\infty/F</math> הרחבת <math>\mathbb Z_p</math> הציקלוטומית, אז <math>\lambda(F_\infty/F)=\mu(F_\infty/F)=0</math>, כלומר החזקה של <math>p</math> המחלקת את מספר המחלקות של השכבות <math>F_n</math> חסומה כאשר <math>n\to\infty</math>.{{הערה|<span dir="ltr">R. Greenberg, On some questions concerning the Iwasawa invariants, Ph.D. thesis, Princeton University (1971).</span>|כיווון=שמאל}} אם השערת לאופולדט נכונה עבור <math>F</math> ו-<math>p</math>, הרחבת <math>\mathbb Z_p</math> היחידה של <math>F</math> היא הציקלוטומית (כי <math>F</math> ממשי לחלוטין).
+
+ב-1976 הרחיב גרינברג את ההשערה, נתן לה דוגמאות נוספות וניסח אותה מחדש מעט:{{הערה|<span dir="ltr">R. Greenberg, On the Iwasawa invariants of totally real number fields, American Journal of Mathematics 98 (1976), 263–284.</span>|כיווון=שמאל}} אם <math>k</math> הרחבה סופית של <math>\mathbb Q</math> ו-<math>k_n</math> השכבות של הרחבת <math>\mathbb Z_\ell</math> הציקלוטומית, אז לפי איוואסאווה יש שלמים <math>\lambda,\mu,\nu</math>, התלויים רק ב-<math>k</math> וב-<math>\ell</math>, כך שהחזקה של <math>\ell</math> המחלקת את מספר המחלקות של <math>k_n</math> היא <math>\ell^{e_n}</math>, עם <math>e_n=\lambda n+\mu\ell^n+\nu</math> לכל <math>n</math> גדול מספיק.{{הערה|בערך באנגלית הנוסחה נכתבת <math>e_n=\lambda n+\mu^{\ell_n}+\nu</math>, וזו שגיאת הקלדה: הנוסחה של איוואסאווה היא <math>e_n=\lambda n+\mu\ell^n+\nu</math>. כמו כן הערך מציג את ההשערה כאילו הוצעה ב-1976, ובאותה פסקה כותב שהופיעה כבר בעבודת הדוקטורט מ-1971; 1976 היא שנת המאמר שבו הורחבה.}} השאלה היא אם <math>\lambda=\mu=0</math> כאשר <math>k</math> ממשי לחלוטין.
+
+ב-2001 הכליל גרינברג את ההשערה ('''השערת הפסאודו-אפס''' או '''ההשערה המוכללת של גרינברג'''):{{הערה|<span dir="ltr">R. Greenberg, Iwasawa theory — past and present, in: Class Field Theory — Its Centenary and Prospect, Advanced Studies in Pure Mathematics 30 (2001), 335–385.</span>|כיווון=שמאל}} יהי <math>F</math> שדה מספרים ו-<math>p</math> ראשוני, ויהי <math>\tilde F</math> הקומפוזיטום של כל הרחבות <math>\mathbb Z_p</math> של <math>F</math>. יהי <math>\tilde L</math> שדה המחלקה של הילברט ה-pro-<math>p</math> של <math>\tilde F</math>, ו-<math>\tilde X=\operatorname{Gal}(\tilde L/\tilde F)</math>, כמודול מעל <math>\tilde\Lambda=\mathbb Z_p[\![\operatorname{Gal}(\tilde F/F)]\!]</math>. אז <math>\tilde X</math> מודול פסאודו-אפס מעל <math>\tilde\Lambda</math>.{{הערה|בערך באנגלית ההשערה המוכללת מנוסחת רק עבור <math>F</math> ממשי לחלוטין. אולם עבור שדה כזה, בהנחת השערת לאופולדט, <math>\tilde F=F_\infty</math> ו-<math>\tilde\Lambda\cong\mathbb Z_p[\![T]\!]</math>, ומודול פסאודו-אפס מעליו הוא פשוט מודול סופי, כלומר זו ההשערה המקורית. ההכללה של גרינברג מ-2001 עוסקת בשדה מספרים כללי, למשל שדה ריבועי מדומה, שבו <math>\tilde F</math> הוא הרחבת <math>\mathbb Z_p^{r_2+1}</math>.}}
+
+השערה קשורה נוספת, הפתוחה גם היא, היא ש-<math>\mu_\ell(k)=0</math> לכל שדה מספרים <math>k</math> ולכל ראשוני <math>\ell</math> (השערת <math>\mu=0</math> של איוואסאווה). פררו ווושינגטון הוכיחו ש-<math>\mu_\ell(k)=0</math> לכל הרחבה אבלית <math>k</math> של <math>\mathbb Q</math> ולכל ראשוני <math>\ell</math>.
+
+=== מצב ההשערה ===
+ההשערה המוכללת הייתה פתוחה נכון ל-2025.{{הערה|<span dir="ltr">T. N. Q. Do, On Greenberg's generalized conjecture for families of number fields, arXiv:2505.07529 (2025).</span>|כיווון=שמאל}} השערת האינווריאנטים לשדות ממשיים לחלוטין פתוחה גם היא, אף שהוכחה במקרים פרטיים רבים.{{הערה|בערך באנגלית נכתב ש"השערת האינווריאנטים של גרינברג נראה שנפתרה נכון ל-2026", עם הפניה למאמר <span dir="ltr">"On Greenberg's conjecture for rational elliptic curves at Eisenstein primes" (arXiv:2609.40282)</span>. מאמר זה עוסק בהשערה אחרת של גרינברג: השערת <math>\mu=0</math> לחבורות סלמר של עקומים אליפטיים מעל <math>\mathbb Q</math> בראשוניים אייזנשטיין. הוא אינו עוסק בהשערה על שדות ממשיים לחלוטין, ולכן אינו תומך בטענה.}}
+
+== השערת ה-p-רציונליות ==
+השערה אחרת, שגם היא נקראת לפעמים השערת גרינברג, הוצעה ב-2016 ונקראת '''השערת ה-<math>p</math>-רציונליות של גרינברג'''. היא קובעת שלכל ראשוני אי-זוגי <math>p</math> ולכל <math>t</math> יש שדה <math>p</math>-רציונלי <math>K</math> כך ש-<math>\operatorname{Gal}(K/\mathbb Q)\cong(\mathbb Z/2\mathbb Z)^t</math>.{{הערה|<span dir="ltr">R. Greenberg, Galois representations with open image, Annales mathématiques du Québec 40 (2016), no. 1, 83–119.</span>|כיווון=שמאל}} השערה זו קשורה לבעיה ההפוכה של תורת גלואה: גרינברג משתמש בשדות כאלה כדי לבנות הצגות גלואה p-אדיות עם תמונה פתוחה ב-<math>\mathrm{GL}_n(\mathbb Z_p)</math>.
+
+== נתונים מספריים ==
+הקוד מחשב, עבור שדות ריבועיים ממשיים <math>\mathbb Q(\sqrt d)</math> עם <math>d<120</math> ו-<math>p=3</math>, את <math>e_n=v_3(h(K_n))</math> בשכבות <math>K_1=K_0\cdot\mathbb Q(\zeta_9)^+</math> (ממעלה 6) ו-<math>K_2=K_0\cdot\mathbb Q(\zeta_{27})^+</math> (ממעלה 18). כשיש ראשוני יחיד מעל 3 ו-<math>3\nmid h(K_0)</math>, לפי משפט של איוואסאווה 3 אינו מחלק אף <math>h(K_n)</math>, והנתונים מאשרים זאת בשכבה הראשונה ב-47 שדות. כש-3 מתפצל, <math>e_n</math> יכול לגדול בשכבות הראשונות: למשל עבור <math>d=43</math> מתקבל <math>(e_0,e_1,e_2)=(0,1,1)</math>, ועבור <math>d=67</math> <math>(0,1,2)</math>. השערת גרינברג חוזה שבכל המקרים הסדרה מתייצבת בסופו של דבר.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Greenberg's conjecture for real quadratic fields and p = 3, at the first two layers of the cyclotomic Z_3-extension:
+# K_0 = Q(sqrt d), K_1 = K_0 * Q(zeta_9)^+ (degree 6), K_2 = K_0 * Q(zeta_27)^+ (degree 18).
+# Class numbers from PARI's bnfinit (which assumes GRH unless certified).  Iwasawa: if exactly one prime of K_0 lies above 3 (3 inert or
+# ramified) and 3 does not divide h(K_0), then 3 divides no h(K_n).  When 3 splits, e_n can grow at first, and
+# Greenberg's conjecture (lambda = mu = 0) predicts that it stays bounded.
+import cypari2, time
+pari = cypari2.Pari()
+pari.allocatemem(10 ** 9, silent=True)
+def v3(n):
+    v = 0
+    while n % 3 == 0: n //= 3; v += 1
+    return v
+cub = pari('polsubcyclo(9, 3)')
+rows = {"one prime above 3": [], "3 splits": []}
+t0 = time.time()
+for d in range(2, 120):
+    if not pari.issquarefree(d): continue
+    K0 = pari.bnfinit(pari('x^2 - %d' % d), 1)
+    h0 = int(K0.bnf_get_no())
+    f1 = pari.polredbest(pari.polcompositum(pari('x^2 - %d' % d), cub)[0])
+    h1 = int(pari.bnfinit(f1, 1).bnf_get_no())
+    kind = "3 splits" if pari.kronecker(d if d % 4 == 1 else 4 * d, 3) == 1 else "one prime above 3"
+    rows[kind].append((d, v3(h0), v3(h1)))
+bad = [r for r in rows["one prime above 3"] if r[1] == 0 and r[2] > 0]
+print("real quadratic Q(sqrt d), d < 120 squarefree; e_n = v_3(h(K_n)) for n = 0, 1")
+print("one prime above 3, 3 does not divide h(K_0): %d fields, e_1 > 0 in %d of them (Iwasawa: none)" % (sum(1 for r in rows["one prime above 3"] if r[1] == 0), len(bad)))
+grow = [r for r in rows["3 splits"] if r[2] > r[1]]
+print("3 splits: %d fields; e_1 > e_0 for d in %s" % (len(rows["3 splits"]), [r[0] for r in grow]))
+cub2 = pari('polsubcyclo(27, 9)')
+print("3 splits, second layer (d, e_0, e_1, e_2):")
+for d, e0, e1 in rows["3 splits"]:
+    if e0 or e1:
+        f2 = pari.polredbest(pari.polcompositum(pari('x^2 - %d' % d), cub2)[0])
+        e2 = v3(int(pari.bnfinit(f2, 1).bnf_get_no()))
+        print("   ", (d, e0, e1, e2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+real quadratic Q(sqrt d), d < 120 squarefree; e_n = v_3(h(K_n)) for n = 0, 1
+one prime above 3, 3 does not divide h(K_0): 47 fields, e_1 > 0 in 0 of them (Iwasawa: none)
+3 splits: 27 fields; e_1 > e_0 for d in [43, 58, 67, 79, 82, 85, 103, 106, 109]
+3 splits, second layer (d, e_0, e_1, e_2):
+    (43, 0, 1, 1)
+    (58, 0, 1, 1)
+    (67, 0, 1, 2)
+    (79, 1, 2, 2)
+    (82, 0, 1, 1)
+    (85, 0, 1, 1)
+    (103, 0, 2, 2)
+    (106, 0, 1, 2)
+    (109, 0, 1, 1)
+</pre></div>
+
+== ראו גם ==
+* [[השערת לאופולדט]]
+* [[אלגברת איוואסאווה]]
+* [[ההשערה המרכזית של תורת איוואסאווה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
