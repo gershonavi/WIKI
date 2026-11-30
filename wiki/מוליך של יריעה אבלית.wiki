@@ -1,7 +1,7 @@
 ב[[מתמטיקה]], בגאומטריה דיופנטית, '''המוליך של יריעה אבלית''' (באנגלית: '''conductor of an abelian variety''') המוגדרת מעל שדה מקומי או גלובלי <math>F</math> הוא מדד ל"גרועות" של הרדוקציה הרעה בראשוני כלשהו. הוא קשור לסיעוף בשדה הנוצר על ידי נקודות הפיתול.{{הערה|<span dir="ltr">S. Lang, Survey of Diophantine Geometry, Springer (1997), pp. 70–71.</span>|כיווון=שמאל}}
 
 == הגדרה ==
-עבור יריעה אבלית <math>A</math> המוגדרת מעל שדה <math>F</math> כנ"ל, עם חוג שלמים <math>R</math>, נתבונן במודל נרון של <math>A</math>, שהוא המודל "הטוב ביותר האפשרי" של <math>A</math> מעל <math>R</math>. מודל זה הוא סכמה מעל <math>\operatorname{Spec}R</math>, שהסיב הגנרי שלה, הנבנה בעזרת המורפיזם <math>\operatorname{Spec}F\to\operatorname{Spec}R</math>, מחזיר את <math>A</math>. יהי <math>A^0</math> תת-סכמת החבורות הפתוחה של מודל נרון שסיביה הם רכיבי הקשירות של היחידה. עבור אידיאל מקסימלי <math>P</math> של <math>R</math> עם שדה שארית <math>k</math>, <math>A^0_k</math> יריעה חבורתית מעל <math>k</math>, ולכן הרחבה של יריעה אבלית על ידי חבורה ליניארית; החבורה הליניארית היא הרחבה של טורוס על ידי חבורה אוניפוטנטית. יהי <math>u_P</math> ממד החבורה האוניפוטנטית ו-<math>t_P</math> ממד הטורוס. הסדר של המוליך ב-<math>P</math> הוא
+עבור יריעה אבלית <math>A</math> המוגדרת מעל שדה <math>F</math> כנ"ל, עם חוג שלמים <math>R</math>, נתבונן ב[[מודל נרון]] של <math>A</math>, שהוא המודל "הטוב ביותר האפשרי" של <math>A</math> מעל <math>R</math>. מודל זה הוא סכמה מעל <math>\operatorname{Spec}R</math>, שהסיב הגנרי שלה, הנבנה בעזרת המורפיזם <math>\operatorname{Spec}F\to\operatorname{Spec}R</math>, מחזיר את <math>A</math>. יהי <math>A^0</math> תת-סכמת החבורות הפתוחה של מודל נרון שסיביה הם רכיבי הקשירות של היחידה. עבור אידיאל מקסימלי <math>P</math> של <math>R</math> עם שדה שארית <math>k</math>, <math>A^0_k</math> יריעה חבורתית מעל <math>k</math>, ולכן הרחבה של יריעה אבלית על ידי חבורה ליניארית; החבורה הליניארית היא הרחבה של טורוס על ידי חבורה אוניפוטנטית. יהי <math>u_P</math> ממד החבורה האוניפוטנטית ו-<math>t_P</math> ממד הטורוס. הסדר של המוליך ב-<math>P</math> הוא
 : <math>f_P=2u_P+t_P+\delta_P,</math>
 כאשר <math>\delta_P\in\mathbb N</math> מדד לסיעוף הפראי (מוליך הסוואן של מודול טייט). כאשר <math>F</math> שדה מספרים, אידיאל המוליך של <math>A</math> נתון על ידי <math>\mathfrak f=\prod_PP^{f_P}</math>.{{הערה|<span dir="ltr">J.-P. Serre, J. Tate, Good reduction of abelian varieties, Annals of Mathematics 88 (1968), no. 3, 492–517.</span>|כיווון=שמאל}}
 
@@ -77,6 +77,11 @@ local data checked at 30873 bad primes; Ogg's formula holds at 30873 of them
 f_p <= 2 for all p >= 5 (no wild part): True ; Brumer-Kramer bound respected: True
 largest f_2 found: 8 (curve [0, -2, 0, -12, -8]);  largest f_3 found: 5 (curve [0, 0, 0, -9, -12])
 </pre></div>
+
+== ראו גם ==
+* [[מוליך של עקום אליפטי]]
+* [[קריטריון נרון–אוג–שפרביץ']]
+* [[מודל נרון]]
 
 == הערות שוליים ==
 {{הערות שוליים}}
