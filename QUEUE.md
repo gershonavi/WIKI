@@ -823,7 +823,7 @@ Additive number theory:
 - [ ] Integer points in convex polyhedra
 - [ ] Kemnitz's conjecture
 - [ ] Meyer set
-- [ ] No-three-in-line problem
+- [x] No-three-in-line problem
 - [ ] Poisson summation formula
 - [x] Congruence of squares
 - [x] Fermat primality test

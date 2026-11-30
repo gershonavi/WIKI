@@ -1,0 +1,85 @@
+'''בעיית אין-שלוש-על-ישר''' (באנגלית: '''No-three-in-line problem''') בגאומטריה בדידה שואלת כמה נקודות אפשר להציב בסריג <math>n\times n</math> כך שאין שלוש נקודות על ישר אחד. הבעיה עוסקת בישרים בכל השיפועים, לא רק בישרים המקבילים לקווי הסריג. היא הוצגה על ידי הנרי דודני ב-1900. לדברי בראס, מוזר ופאך, זו "אחת השאלות הגאומטריות העתיקות והנחקרות ביותר על נקודות סריג".{{הערה|name=wp|1=<span dir="ltr">No-three-in-line problem, English Wikipedia; P. Brass, W. Moser, J. Pach, Research Problems in Discrete Geometry, Springer (2005).</span>|כיווון=שמאל}}
+
+== היסטוריה ==
+דודני הציג את הבעיה כחידה במתמטיקת פנאי, בניסוח של הצבת 16 רגלים על לוח שחמט כך שאין שלושה מהם על ישר אחד – בדיוק המקרה <math>n=8</math> של הבעיה.
+
+== חסם עליון ==
+אפשר להציב לכל היותר <math>2n</math> נקודות בסריג <math>n\times n</math>: אם מציבים יותר, אז לפי [[עקרון שובך היונים]] שלוש מהן נמצאות על אותה שורה של הסריג. עבור <math>n</math> קטנים החסם הטריוויאלי הזה הדוק: ידוע שאפשר להציב <math>2n</math> נקודות ללא שלוש על ישר לכל <math>n\le46</math> (מאז 1998), ולפי MathWorld, באוקטובר 2026 – לכל <math>2\le n\le78</math> פרט ל-<math>n=75</math> ו-<math>n=77</math>.
+
+מספר הפתרונות עם <math>2n</math> נקודות, עד כדי סיבובים ושיקופים של הסריג, הוא 1, 1, 4, 5, 11, 22, 57, 51, 156 עבור <math>n=2,\dots,10</math> (גיי וקלי, 1968). את הערכים עד <math>n=8</math> אימתנו בחיפוש ממצה (הקוד שלהלן מגיע עד <math>n=7</math>) (בדקנו בחישוב).{{הערה|1=<span dir="ltr">R. K. Guy, P. A. Kelly, The no-three-in-line problem, Canad. Math. Bull. 11 (1968), 527–531.</span>|כיווון=שמאל}}
+
+== חסמים תחתונים ==
+פאל ארדש הבחין (במאמר של קלאוס רות מ-1951) שאם <math>p</math> ראשוני, אז <math>p</math> הנקודות <math>(x,\ x^2\bmod p)</math>, <math>0\le x\lt p</math>, בסריג <math>p\times p</math>, הן ללא שלוש על ישר: שלוש נקודות על ישר <math>y=ax+b</math> מודולו <math>p</math> היו נותנות פולינום ממעלה 2, <math>x^2-ax-b</math>, עם שלושה שורשים שונים מודולו <math>p</math> – בלתי אפשרי. מכיוון שיש ראשוני קרוב ל-<math>n</math>, מתקבל חסם תחתון <math>n-o(n)</math>. הול, ג'קסון, סדברי ווילד שיפרו זאת ב-1975 ל-<math>\left(\tfrac32-\varepsilon\right)n</math>, בעזרת ההיפרבולה <math>xy\equiv t\pmod p</math> בתת-סריגים; זהו עדיין החסם התחתון האסימפטוטי הטוב ביותר הידוע.
+
+== השערות ==
+לא ידוע מהו הקצב האסימפטוטי האמיתי: הוצעו השערות שהוא בערך <math>1.5n</math>, בערך <math>2n</math>, או ביניהם. גיי וקלי טענו, בנימוק הסתברותי, שעבור <math>n</math> גדול אי אפשר להגיע ל-<math>2n</math>, ושיערו שהמספר המקסימלי הוא בערך <math>cn</math>; לפי תיקון מאוחר של גיי, <math>c=\frac\pi{\sqrt3}\approx1.814</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import combinations
+from sympy import primerange
+
+def collinear(p, q, r):
+    return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]) == 0
+
+def no_three(points):
+    return not any(collinear(*t) for t in combinations(points, 3))
+
+for p in primerange(3, 40):
+    pts = [(x, x * x % p) for x in range(p)]
+    assert no_three(pts)
+print("Erdos parabola (x, x^2 mod p) has no three in line for all primes p < 40")
+
+def solutions(n):
+    """all 2n-point no-three-in-line sets: two points per row, built row by row"""
+    rows, sols, pts = list(combinations(range(n), 2)), [], []
+    def ok(a, b):
+        if any(collinear(p, a, b) for p in pts):
+            return False
+        return not any(collinear(p, q, r) for r in (a, b) for p, q in combinations(pts, 2))
+    def rec(y):
+        if y == n:
+            sols.append(tuple(pts))
+            return
+        for c in rows:
+            a, b = (c[0], y), (c[1], y)
+            if ok(a, b):
+                pts.extend([a, b])
+                rec(y + 1)
+                del pts[-2:]
+    rec(0)
+    return sols
+
+def canonical(s, n):
+    forms = []
+    for t in range(8):
+        q = []
+        for x, y in s:
+            for _ in range(t % 4):
+                x, y = y, n - 1 - x
+            if t >= 4:
+                x = n - 1 - x
+            q.append((x, y))
+        forms.append(tuple(sorted(q)))
+    return min(forms)
+
+for n in range(2, 8):
+    S = solutions(n)
+    print("n = %d: %3d solutions with 2n points, %2d up to symmetry" % (n, len(S), len({canonical(s, n) for s in S})))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Erdos parabola (x, x^2 mod p) has no three in line for all primes p < 40
+n = 2:   1 solutions with 2n points,  1 up to symmetry
+n = 3:   2 solutions with 2n points,  1 up to symmetry
+n = 4:  11 solutions with 2n points,  4 up to symmetry
+n = 5:  32 solutions with 2n points,  5 up to symmetry
+n = 6:  50 solutions with 2n points, 11 up to symmetry
+n = 7: 132 solutions with 2n points, 22 up to symmetry
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:בעיות פתוחות בתורת המספרים]]
