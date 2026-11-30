@@ -926,7 +926,7 @@ Additive number theory:
 - [ ] Continued fraction factorization
 - [x] Dudley triangle
 - [ ] Fundamental theorem of ideal theory in number fields
-- [ ] Gaussian rational
+- [x] Gaussian rational
 - [ ] Gras conjecture
 - [x] Gregory number
 - [x] Heath-Brown–Moroz constant

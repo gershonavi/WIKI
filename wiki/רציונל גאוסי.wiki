@@ -1,0 +1,78 @@
+ב[[מתמטיקה]], '''רציונל גאוסי''' (באנגלית: '''Gaussian rational''') הוא [[מספר מרוכב]] מהצורה <math>p+qi</math>, כאשר <math>p</math> ו-<math>q</math> שניהם [[מספר רציונלי|מספרים רציונליים]]. קבוצת כל הרציונלים הגאוסיים היא '''שדה הרציונלים הגאוסיים''', המסומן <math>\mathbb Q(i)</math>, המתקבל מצירוף המספר המדומה <math>i</math> לשדה הרציונליים <math>\mathbb Q</math>.
+
+== תכונות השדה ==
+שדה הרציונלים הגאוסיים הוא דוגמה ל[[שדה מספרים]] שהוא גם [[שדה ריבועי]] וגם [[שדה ציקלוטומי]] (כי <math>i</math> הוא [[שורש יחידה]] מסדר 4). כמו כל שדה ריבועי, זו [[הרחבת גלואה]] של <math>\mathbb Q</math> שחבורת גלואה שלה ציקלית מסדר 2, הנוצרת על ידי ה[[צמוד מרוכב|הצמדה המרוכבת]], ולכן זו הרחבה אבלית של <math>\mathbb Q</math> עם מוליך 4: ראשוני אי-זוגי <math>p</math> מתפצל ב-<math>\mathbb Q(i)</math> אם ורק אם <math>p\equiv1\pmod4</math>.{{הערה|name=st|1=<span dir="ltr">I. Stewart, D. Tall, Algebraic Number Theory, Chapman and Hall (1979), chapter 3.</span>|כיווון=שמאל}}
+
+השדה אינו [[שדה סדור]] (כי <math>i^2=-1</math>, ובשדה סדור כל ריבוע אי-שלילי), ואינו שלם כמרחב מטרי. ה[[חוג השלמים של גאוס|שלמים הגאוסיים]] <math>\mathbb Z[i]</math> הם [[חוג השלמים האלגבריים|חוג השלמים]] של <math>\mathbb Q(i)</math>: המספר <math>a+bi</math> הוא שלם אלגברי אם ורק אם הפולינום המינימלי שלו <math>x^2-2ax+(a^2+b^2)</math> הוא בעל מקדמים שלמים, וזה קורה רק כאשר <math>a,b</math> שלמים. קבוצת כל הרציונלים הגאוסיים היא [[קבוצה בת מנייה]] אינסופית. שדה הרציונלים הגאוסיים הוא גם [[מרחב וקטורי]] דו-ממדי מעל <math>\mathbb Q</math>, עם הבסיס הטבעי <math>\{1,i\}</math>.
+
+== ספירות פורד ==
+אפשר להכליל את המושג [[עיגולי פורד]] מהמספרים הרציונליים לרציונלים הגאוסיים, ולקבל ספירות פורד. בבנייה הזאת המספרים המרוכבים משוכנים כמישור במרחב אוקלידי תלת-ממדי, ולכל נקודה רציונלית גאוסית במישור בונים ספירה המשיקה למישור בנקודה זו. עבור רציונל גאוסי שמוצג כשבר מצומצם <math>p/q</math> (כלומר <math>p,q</math> שלמים גאוסיים זרים), רדיוס הספירה הוא <math>1/(2|q|^2)</math>, כאשר <math>|q|^2=q\bar q</math>. הספירות של שני רציונלים גאוסיים <math>P/Q</math> ו-<math>p/q</math> משיקות כאשר <math>|Pq-pQ|=1</math>, ואחרת הן אינן נחתכות.{{הערה|name=pi|1=<span dir="ltr">C. A. Pickover, Wonders of Numbers, Oxford University Press (2001), chapter 103, pp. 243–246; S. Northshield, Ford circles and spheres, arXiv:1503.00813 (2015).</span>|כיווון=שמאל}} ההוכחה זהה לזו של עיגולי פורד: ריבוע המרחק בין המרכזים פחות <math>(r_1-r_2)^2</math> הוא <math>|Pq-pQ|^2/(|q|^2|Q|^2)</math>, בעוד ש-<math>(r_1+r_2)^2-(r_1-r_2)^2=4r_1r_2=1/(|q|^2|Q|^2)</math>, ו-<math>|Pq-pQ|^2</math> הוא מספר שלם חיובי. הקוד בודק זאת עבור כל הזוגות מתוך 200 רציונלים גאוסיים בריבוע היחידה.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import gcd
+from itertools import product
+from sympy import primerange
+
+# Gaussian integers as pairs (a, b) = a + b i
+def mul(x, y): return (x[0] * y[0] - x[1] * y[1], x[0] * y[1] + x[1] * y[0])
+def norm(x): return x[0] ** 2 + x[1] ** 2
+def ggcd(x, y):
+    while y != (0, 0):
+        n = norm(y); t = mul(x, (y[0], -y[1]))
+        q = (round(F(t[0], n)), round(F(t[1], n)))
+        qy = mul(q, y); x, y = y, (x[0] - qy[0], x[1] - qy[1])
+    return x
+
+# a + b i (a, b rational) is an algebraic integer iff its minimal polynomial x^2 - 2a x + (a^2 + b^2) has integer coefficients
+rats = {F(n, d) for d in range(1, 9) for n in range(-16, 17)}
+integral = [(a, b) for a in rats for b in rats if (2 * a).denominator == 1 and (a * a + b * b).denominator == 1]
+print("Gaussian rationals with denominators < 9 that are algebraic integers all lie in Z[i]:",
+      all(a.denominator == 1 and b.denominator == 1 for a, b in integral), "(%d found)" % len(integral))
+print("p splits in Z[i] (x^2 + 1 has a root mod p) iff p = 1 mod 4, for p < 2000:",
+      all((any((x * x + 1) % p == 0 for x in range(p))) == (p % 4 == 1) for p in primerange(3, 2000)))
+
+# Ford spheres: for p/q in lowest terms, the sphere of radius 1/(2|q|^2) tangent to the plane at p/q
+B = 26
+reps = []
+for q in product(range(-6, 7), repeat=2):
+    if q == (0, 0) or norm(q) > B: continue
+    nq = norm(q)
+    for p in product(range(-8, 9), repeat=2):
+        if norm(ggcd(p, q)) != 1: continue
+        z = mul(p, (q[0], -q[1])); x = (F(z[0], nq), F(z[1], nq))   # p/q = p conj(q) / |q|^2
+        if 0 <= x[0] < 1 and 0 <= x[1] < 1: reps.append((x, nq, p, q))
+pts = {}
+for x, nq, p, q in reps: pts.setdefault(x, (nq, p, q))         # one representative per Gaussian rational
+pts = list(pts.items())
+tangent = disjoint = overlap = 0; mismatch = 0
+for i in range(len(pts)):
+    (x1, (n1, p1, q1)) = pts[i]
+    for j in range(i + 1, len(pts)):
+        (x2, (n2, p2, q2)) = pts[j]
+        r1, r2 = F(1, 2 * n1), F(1, 2 * n2)
+        d2 = (x1[0] - x2[0]) ** 2 + (x1[1] - x2[1]) ** 2 + (r1 - r2) ** 2
+        det = mul(p2, q1); det2 = mul(p1, q2); dn = norm((det[0] - det2[0], det[1] - det2[1]))
+        if d2 == (r1 + r2) ** 2: tangent += 1; mismatch += dn != 1
+        elif d2 > (r1 + r2) ** 2: disjoint += 1; mismatch += dn == 1
+        else: overlap += 1
+print("Ford spheres of the %d Gaussian rationals in [0,1)^2 with |q|^2 <= %d:" % (len(pts), B))
+print("  tangent pairs: %d, disjoint pairs: %d, overlapping pairs: %d, tangent <=> |Pq - pQ| = 1 fails: %d" % (tangent, disjoint, overlap, mismatch))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Gaussian rationals with denominators < 9 that are algebraic integers all lie in Z[i]: True (1089 found)
+p splits in Z[i] (x^2 + 1 has a root mod p) iff p = 1 mod 4, for p < 2000: True
+Ford spheres of the 200 Gaussian rationals in [0,1)^2 with |q|^2 <= 26:
+  tangent pairs: 521, disjoint pairs: 19379, overlapping pairs: 0, tangent <=> |Pq - pQ| = 1 fails: 0
+</pre></div>
+
+== ראו גם ==
+* [[חוג השלמים של גאוס]]
+* [[עיגולי פורד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
