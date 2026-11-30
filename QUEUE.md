@@ -914,7 +914,7 @@ Additive number theory:
 - [x] Safe and Sophie Germain primes (קיים: ראשוני ז'רמן)
 - [ ] Tate conjecture
 - [ ] Wagstaff prime
-- [ ] Wall–Sun–Sun prime
+- [x] Wall–Sun–Sun prime
 - [ ] Wolstenholme prime
 - [ ] Abel's binomial theorem
 - [ ] Adleman–Pomerance–Rumely primality test
