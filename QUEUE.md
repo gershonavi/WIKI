@@ -717,7 +717,7 @@ Additive number theory:
 - [x] Polynomial Diophantine equation
 - [x] Siegel identity
 - [x] Brahmagupta triangle
-- [ ] Table of divisors
+- [x] Table of divisors
 - [x] Half-integer
 - [ ] Table of prime factors
 - [x] Singly and doubly even
