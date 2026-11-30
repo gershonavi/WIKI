@@ -949,7 +949,7 @@ Additive number theory:
 - [x] Toida's conjecture
 - [x] Undulating number
 - [x] Yamamoto's reciprocity law
-- [ ] Chebotarev theorem on roots of unity
+- [x] Chebotarev theorem on roots of unity
 - [ ] Ferrero–Washington theorem
 - [ ] Gross–Koblitz formula
 - [ ] Hasse–Arf theorem

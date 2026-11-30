@@ -1,0 +1,82 @@
+'''משפט צ'בוטרב על שורשי יחידה''' (באנגלית: '''Chebotarev theorem on roots of unity'''; אין לבלבל עם [[משפט הצפיפות של צ'בוטרב]]) קובע שכל תת-מטריצה ריבועית של מטריצת [[התמרת פורייה]] הבדידה מאורך ראשוני הפיכה. המשפט היה במקור השערה של [[אלכסנדר אוסטרובסקי]] בהקשר של טורים לקונריים (טורי חזקות עם פערים). צ'בוטרב היה הראשון שהוכיח אותו, בשנות ה-30. ההוכחה משתמשת בכלים מ[[תורת גלואה]], ואוסטרובסקי, שהיה מרוצה ממנה, כתב שהיא עונה על דרישות האסתטיקה המתמטית.{{הערה|<span dir="ltr">P. Stevenhagen, H. W. Lenstra, Chebotarëv and his density theorem, The Mathematical Intelligencer 18 (1996), 26–37.</span>|כיווון=שמאל}} מאז הוצעו הוכחות נוספות,{{הערה|<span dir="ltr">P. E. Frenkel, Simple proof of Chebotarev's theorem on roots of unity, arXiv:math/0312398 (2003).</span>|כיווון=שמאל}} וז'אן דיודונה גילה אותו מחדש באופן בלתי תלוי.{{הערה|<span dir="ltr">J. Dieudonné, Une propriété des racines de l'unité, in: Collection of Articles Dedicated to Alberto González Domínguez on His Sixty-fifth Birthday (1970).</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תהי <math>\Omega</math> המטריצה שאיבריה <math>a_{ij}=\omega^{ij}</math>, <math>1\le i,j\le n</math>, כאשר <math>\omega=e^{2\pi i/n}</math> [[שורש יחידה]] פרימיטיבי. אם <math>n</math> [[מספר ראשוני|ראשוני]], כל [[מינור (אלגברה ליניארית)|מינור]] של <math>\Omega</math> שונה מאפס. באופן שקול, כל תת-מטריצה ריבועית של מטריצת התמרת פורייה הבדידה מאורך ראשוני הפיכה.
+
+התנאי ש-<math>n</math> ראשוני הכרחי. אם <math>n=ab</math> עם <math>a,b>1</math>, השורות <math>i=b</math> ו-<math>i=n</math> והעמודות <math>j=a</math> ו-<math>j=n</math> נותנות תת-מטריצה שכל איבריה 1, שהמינור שלה אפס; למשל, עבור <math>n=4</math> השורות והעמודות 1 ו-3 נותנות את המינור <math>\det\begin{pmatrix}i&-i\\-i&i\end{pmatrix}=0</math>. הקוד בודק את כל המינורים עבור <math>n\le9</math>: עבור <math>n=2,3,5,7</math> אף אחד מהם אינו מתאפס, ועבור <math>n=4,6,8,9</math> יש מינור מתאפס.
+
+== יישומים ==
+ב[[עיבוד אותות]] השתמש [[טרנס טאו]] במשפט כדי להרחיב את [[עקרון האי-ודאות]]:{{הערה|<span dir="ltr">T. Tao, An uncertainty principle for cyclic groups of prime order, Mathematical Research Letters 12 (2005), 121–127; E. J. Candès, J. K. Romberg, T. Tao, Stable signal recovery from incomplete and inaccurate measurements, Communications on Pure and Applied Mathematics 59 (2006), 1207–1223.</span>|כיווון=שמאל}} לכל פונקציה שאינה אפס <math>f:\mathbb Z/p\to\mathbb C</math>, כאשר <math>p</math> ראשוני,
+: <math>|\operatorname{supp}f|+|\operatorname{supp}\hat f|\ge p+1,</math>
+וכל זוג גדלים המקיים שוויון מתקבל. (אם <math>|\operatorname{supp}f|=k</math> ו-<math>\hat f</math> היה מתאפס ב-<math>p-k+1</math> נקודות, תת-מטריצה בגודל <math>k\times k</math> של מטריצת פורייה הייתה מאפסת וקטור שאינו אפס, בסתירה למשפט.) עבור <math>n</math> פריק העיקרון נכשל: הפונקציה המציינת של תת-חבורה היא, עד כדי כפל בקבוע, התמרת פורייה של הפונקציה המציינת של תת-החבורה המשלימה, למשל עבור <math>\{0,2,4\}\subset\mathbb Z/6</math> סכום הגדלים הוא 5.
+
+== קוד ==
+<div dir="ltr"><pre>
+import itertools, cmath
+import numpy as np
+
+def omega_matrix(n):
+    w = cmath.exp(2j * cmath.pi / n)
+    return np.array([[w ** (i * j) for j in range(1, n + 1)] for i in range(1, n + 1)])
+def minors(n, smallest_only=True):
+    """all square minors of Omega_n: returns (number of minors, smallest |minor|, a vanishing one if any)"""
+    M = omega_matrix(n); cnt, small, zero = 0, float("inf"), None
+    for k in range(1, n + 1):
+        for rows in itertools.combinations(range(n), k):
+            for cols in itertools.combinations(range(n), k):
+                d = abs(np.linalg.det(M[np.ix_(rows, cols)])); cnt += 1
+                if d < small: small = d
+                if d < 1e-9 and zero is None: zero = ([r + 1 for r in rows], [c + 1 for c in cols])
+    return cnt, small, zero
+for n in (2, 3, 4, 5, 6, 7, 8, 9):
+    cnt, small, zero = minors(n)
+    print("n = %d: %5d minors, smallest |minor| = %.3e, vanishing minor: %s" % (n, cnt, small, zero))
+
+# Tao's uncertainty principle for Z/p: |supp f| + |supp f^| >= p + 1, and every pair of sizes with equality occurs
+def fourier_support_sizes(p, trials=2000, rng=np.random.default_rng(1)):
+    F = np.array([[cmath.exp(-2j * cmath.pi * x * y / p) for y in range(p)] for x in range(p)])
+    worst = {}
+    for k in range(1, p + 1):
+        for _ in range(trials // p):
+            S = rng.choice(p, k, replace=False); f = np.zeros(p, complex); f[S] = rng.normal(size=k) + 1j * rng.normal(size=k)
+            worst[k] = min(worst.get(k, p), int((abs(F @ f) > 1e-9).sum()))
+        # a function with |supp f| = k and |supp f^| = p + 1 - k: f^ must vanish on a prescribed set of k - 1 points,
+        # which is a linear system with a nonzero solution supported on k points
+        S = list(range(k)); Z = list(range(k - 1))
+        A = F[np.ix_(Z, S)]
+        v = np.linalg.svd(A)[2].conj()[-1] if k > 1 else np.ones(1)
+        f = np.zeros(p, complex); f[S] = v
+        assert int((abs(f) > 1e-9).sum()) == k and int((abs(F @ f) > 1e-9).sum()) == p + 1 - k
+    return worst
+for p in (5, 7, 11):
+    w = fourier_support_sizes(p)
+    print("p = %d: random f with |supp f| = k always have |supp f^| = p (%s); for every k a constructed f has |supp f^| = p + 1 - k exactly" % (p, all(v == p for v in w.values())))
+# for composite n the principle fails: the indicator of a subgroup is its own Fourier transform up to scaling
+n = 6; f = np.array([1, 0, 1, 0, 1, 0], complex)
+F = np.array([[cmath.exp(-2j * cmath.pi * x * y / n) for y in range(n)] for x in range(n)])
+print("n = 6, f = indicator of {0, 2, 4}: |supp f| + |supp f^| =", int((abs(f) > 1e-9).sum()) + int((abs(F @ f) > 1e-9).sum()), "< n + 1 = 7")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n = 2:     5 minors, smallest |minor| = 1.000e+00, vanishing minor: None
+n = 3:    19 minors, smallest |minor| = 1.000e+00, vanishing minor: None
+n = 4:    69 minors, smallest |minor| = 2.449e-16, vanishing minor: ([1, 3], [1, 3])
+n = 5:   251 minors, smallest |minor| = 1.000e+00, vanishing minor: None
+n = 6:   923 minors, smallest |minor| = 3.846e-16, vanishing minor: ([1, 3], [1, 4])
+n = 7:  3431 minors, smallest |minor| = 8.678e-01, vanishing minor: None
+n = 8: 12869 minors, smallest |minor| = 0.000e+00, vanishing minor: ([1, 3], [1, 5])
+n = 9: 48619 minors, smallest |minor| = 0.000e+00, vanishing minor: ([1, 4], [1, 4])
+p = 5: random f with |supp f| = k always have |supp f^| = p (True); for every k a constructed f has |supp f^| = p + 1 - k exactly
+p = 7: random f with |supp f| = k always have |supp f^| = p (True); for every k a constructed f has |supp f^| = p + 1 - k exactly
+p = 11: random f with |supp f| = k always have |supp f^| = p (True); for every k a constructed f has |supp f^| = p + 1 - k exactly
+n = 6, f = indicator of {0, 2, 4}: |supp f| + |supp f^| = 5 < n + 1 = 7
+</pre></div>
+
+== ראו גם ==
+* [[משפט הצפיפות של צ'בוטרב]]
+* [[שורש יחידה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
