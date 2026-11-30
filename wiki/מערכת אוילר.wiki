@@ -1,0 +1,120 @@
+ב[[מתמטיקה]], ובמיוחד בתורת המספרים, '''מערכת אוילר''' (באנגלית: '''Euler system''') היא אוסף של איברים מתואמים של חבורות [[קוהומולוגיית גלואה]], הממוספרים על ידי שדות. מערכות אוילר הוצגו על ידי ויקטור קוליווגין ב-1990, בעבודתו על [[נקודת הגנר|נקודות הגנר]] על עקומים אליפטיים מודולריים,{{הערה|<span dir="ltr">V. A. Kolyvagin, Euler systems, in: The Grothendieck Festschrift, Vol. II, Progress in Mathematics 87, Birkhäuser, Boston (1990), 435–483.</span>|כיווון=שמאל}} שבאה בעקבות מאמר קודם שלו מ-1988{{הערה|<span dir="ltr">V. A. Kolyvagin, The Mordell–Weil and Shafarevich–Tate groups for Weil elliptic curves, Izvestiya Akademii Nauk SSSR Ser. Mat. 52 (1988), no. 6, 1154–1180.</span>|כיווון=שמאל}} ובעקבות עבודתו של פרנסיסקו תאינה.{{הערה|<span dir="ltr">F. Thaine, On the ideal class groups of real abelian number fields, Annals of Mathematics (2) 128 (1988), no. 1, 1–18.</span>|כיווון=שמאל}} השם בא מלאונרד אוילר, כי הגורמים המקשרים בין איברים שונים של מערכת אוילר דומים לגורמי אוילר של מכפלת אוילר.
+
+בעזרת מערכות אוילר אפשר לבנות מאפסים של חבורות מחלקות אידיאלים או של [[חבורת סלמר|חבורות סלמר]], וכך לחסום את סדריהן. זה הוביל למשפטים עמוקים כמו סופיות של חבורות טייט–שפרביץ' מסוימות, ולהוכחה החדשה של קרל רובין ל[[ההשערה המרכזית של תורת איוואסאווה|השערה המרכזית של תורת איוואסאווה]], הנחשבת פשוטה מההוכחה המקורית של בארי מזור ואנדרו ויילס.{{הערה|name=rubin|1=<span dir="ltr">K. Rubin, Euler Systems, Annals of Mathematics Studies 147, Princeton University Press (2000).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יש כמה הגדרות לסוגים מיוחדים של מערכות אוילר, אך נראה שאין הגדרה שפורסמה המכסה את כל המקרים הידועים. בקירוב, מערכת אוילר היא:
+* אוסף של איברים <math>c_F</math>, הממוספרים בדרך כלל על ידי שדות מספרים <math>F</math> המכילים שדה מספרים קבוע <math>K</math>, או על ידי משהו קרוב, כמו מספרים שלמים חופשיים מריבועים. האיברים <math>c_F</math> הם בדרך כלל איברים של חבורת קוהומולוגיית גלואה כמו <math>H^1(F,T)</math>, כאשר <math>T</math> הצגה p-אדית של חבורת גלואה המוחלטת של <math>K</math>.
+* התנאי החשוב ביותר הוא ש-<math>c_F</math> ו-<math>c_G</math>, עבור שני שדות <math>F\subseteq G</math>, קשורים בנוסחה פשוטה, כמו
+: <math>\operatorname{cor}_{G/F}(c_G)=\prod_{q\in\Sigma(G/F)}P(\mathrm{Fr}_q^{-1}\mid\operatorname{Hom}_{\mathcal O}(T,\mathcal O(1));\mathrm{Fr}_q^{-1})\,c_F.</math>
+: כאן "גורם אוילר" <math>P(\tau\mid B;x)</math> מוגדר כאיבר <math>\det(1-\tau x\mid B)</math>, כאיבר של <math>\mathcal O[x]</math>, ואחר כך מציבים <math>x=\mathrm{Fr}_q^{-1}</math>, הפועל על <math>c_F</math>.
+* ייתכנו תנאים נוספים, כגון תנאי קונגרואנציה.
+קזויה קאטו מכנה את איברי מערכת אוילר "גלגולים אריתמטיים של זטא", ואת התכונה של היות מערכת אוילר "השתקפות אריתמטית של העובדה שגלגולים אלה קשורים לערכים מיוחדים של מכפלות אוילר".{{הערה|<span dir="ltr">K. Kato, Iwasawa theory and generalizations, in: Proceedings of the International Congress of Mathematicians (Madrid, 2006), Vol. I, European Mathematical Society, Zürich (2007), 335–357, §2.5.1.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+=== יחידות ציקלוטומיות ===
+לכל שלם חיובי <math>n</math> חופשי מריבועים בוחרים שורש יחידה <math>\zeta_n</math> מסדר <math>n</math>, כך ש-<math>\zeta_{mn}=\zeta_m\zeta_n</math> עבור <math>m,n</math> זרים. מערכת אוילר הציקלוטומית היא אוסף המספרים <math>\alpha_n=1-\zeta_n</math> ([[יחידה ציקלוטומית|יחידות ציקלוטומיות]]). הם מקיימים את היחסים
+: <math>N_{\mathbb Q(\zeta_{nl})/\mathbb Q(\zeta_n)}(\alpha_{nl})=\alpha_n^{F_l-1},\qquad\alpha_{nl}\equiv\alpha_n\ \text{מודולו כל הראשוניים שמעל }l,</math>
+כאשר <math>l</math> ראשוני שאינו מחלק את <math>n</math>, ו-<math>F_l</math> אוטומורפיזם פרובניוס, <math>F_l(\zeta_n)=\zeta_n^l</math>.{{הערה|בערך באנגלית הנורמה נלקחת אל <math>\mathbb Q(\zeta_l)</math> במקום אל <math>\mathbb Q(\zeta_n)</math>. בגרסה זו הנוסחה אינה נכונה, ואף אינה בעלת משמעות: <math>\alpha_n^{F_l-1}</math> שייך ל-<math>\mathbb Q(\zeta_n)</math> ואינו שייך בדרך כלל ל-<math>\mathbb Q(\zeta_l)</math>. הנימוק בגרסה הנכונה: ה-<math>\mathbb Q(\zeta_n)</math>-צמודים של <math>\zeta_{nl}=\zeta_n\zeta_l</math> הם <math>\zeta_n\omega</math> עבור <math>\omega\ne1</math> שורש יחידה מסדר <math>l</math>, ולכן הנורמה היא <math>\prod_{\omega\ne1}(1-\zeta_n\omega)=\frac{1-\zeta_n^l}{1-\zeta_n}</math>. הקוד בודק את שתי הגרסאות.}} קוליווגין השתמש במערכת אוילר זו כדי לתת הוכחה אלמנטרית להשערת גרס.
+
+=== נקודות הגנר ===
+קוליווגין בנה מערכת אוילר מנקודות הגנר של עקום אליפטי, והשתמש בה כדי להראות שבמקרים מסוימים חבורת טייט–שפרביץ' סופית (כאשר דרגת האפס האנליטית של פונקציית ה-L היא 0 או 1).
+
+=== מערכת האוילר של קאטו ===
+מערכת האוילר של קאטו מורכבת מאיברים מסוימים בתורת K האלגברית של עקומים מודולריים. איברים אלה, הנקראים איברי בילינסון על שם אלכסנדר בילינסון שהציג אותם ב-1984,{{הערה|<span dir="ltr">A. Beilinson, Higher regulators and values of L-functions, in: R. V. Gamkrelidze (ed.), Current Problems in Mathematics 24 (1984), 181–238 (Russian).</span>|כיווון=שמאל}} שימשו את קזויה קאטו ב-2004 להוכחת כיוון אחד של השערה המרכזית של מזור בתורת איוואסאווה לעקומים אליפטיים.{{הערה|<span dir="ltr">K. Kato, p-adic Hodge theory and values of zeta functions of modular forms, Astérisque 295 (2004), 117–290; A. J. Scholl, An introduction to Kato's Euler systems, in: Galois Representations in Arithmetic Algebraic Geometry (Durham, 1996), London Mathematical Society Lecture Note Series 254, Cambridge University Press (1998), 379–460.</span>|כיווון=שמאל}}
+
+=== מערכות קוליווגין ===
+מזור ורובין הפשיטו את מבנה ה"נגזרת" של קוליווגין ממערכות אוילר למושג '''מערכת קוליווגין''', הנוח יותר לעבודה עם חבורות סלמר.{{הערה|<span dir="ltr">B. Mazur, K. Rubin, Kolyvagin systems, Memoirs of the American Mathematical Society 168 (2004), no. 799.</span>|כיווון=שמאל}}
+
+== בדיקה ==
+הקוד בודק בעזרת PARI, בשדות ציקלוטומיים <math>\mathbb Q(\zeta_{nl})</math> עם <math>nl\le60</math>, את יחס הנורמה ואת הקונגרואנציה של מערכת האוילר הציקלוטומית, כשהשורשים נבחרים בהתאמה <math>\zeta_{nl}=\zeta_n\zeta_l</math>, ומראה שהגרסה עם נורמה אל <math>\mathbb Q(\zeta_l)</math> נכשלת.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The cyclotomic Euler system alpha_n = 1 - zeta_n: the norm relation and the congruence, checked exactly with PARI.
+# The roots of unity are chosen compatibly: zeta_{nl} = zeta_n * zeta_l.  Then the relation is
+#   N_{Q(zeta_nl)/Q(zeta_n)}(1 - zeta_nl) = (1 - zeta_n)^(F_l - 1) = (1 - zeta_n^l) / (1 - zeta_n),
+# where F_l is the Frobenius at l in Gal(Q(zeta_n)/Q) (zeta_n -> zeta_n^l), for primes l not dividing n.
+import cypari2
+from math import gcd
+pari = cypari2.Pari()
+def check(n, l):
+    N = n * l
+    # work in Q(zeta_N) = Q[z]/Phi_N(z); zeta_n = z^l
+    Phi = pari.polcyclo(N, 'z')
+    z = pari.Mod(pari('z'), Phi)
+    alpha_N = 1 - z
+    # the norm to Q(zeta_n): product over the automorphisms z -> z^a with a = 1 mod n (the kernel of reduction mod n)
+    norm = pari.Mod(1, Phi)
+    for a in range(1, N):
+        if gcd(a, N) == 1 and a % n == 1:
+            norm *= 1 - z ** a
+    # z = zeta_n * zeta_l with zeta_n = z^(l b), zeta_l = z^(n a), where l b + n a = 1 mod nl
+    b = pow(l, -1, n); a_ = pow(n, -1, l)
+    zn = z ** (l * b)
+    rhs = (1 - zn ** l) / (1 - zn)
+    rel = norm == rhs
+    # congruence: alpha_nl = alpha_n modulo every prime above l, i.e. (1 - z) - (1 - z^l) lies in every prime above l
+    K = pari.nfinit(Phi)
+    diff = pari.lift((1 - z) - (1 - zn))
+    cong = all(int(pari.idealval(K, diff, P)) > 0 for P in pari.idealprimedec(K, l))
+    return rel, cong
+rows = []
+for n in (3, 4, 5, 7, 8, 9, 12, 15):
+    for l in (2, 3, 5, 7, 11, 13):
+        if n % l == 0: continue
+        if n * l > 60: continue
+        rel, cong = check(n, l)
+        rows.append((n, l, rel, cong))
+print("(n, l): norm relation over Q(zeta_n), congruence mod primes above l")
+for r in rows: print("   ", r)
+print("all hold:", all(r[2] and r[3] for r in rows))
+# with the norm taken down to Q(zeta_l) instead, the relation fails (the two sides lie in different fields)
+n, l = 5, 3; N = 15
+Phi = pari.polcyclo(N, 'z'); z = pari.Mod(pari('z'), Phi)
+norm_l = pari.Mod(1, Phi)
+for a in range(1, N):
+    if gcd(a, N) == 1 and a % l == 1: norm_l *= 1 - z ** a
+zn = z ** (l * pow(l, -1, n))
+print("n = 5, l = 3: N_{Q(zeta_15)/Q(zeta_3)}(1 - zeta_15) = (1 - zeta_5)^(F_3 - 1)?", norm_l == (1 - zn ** l) / (1 - zn))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+(n, l): norm relation over Q(zeta_n), congruence mod primes above l
+    (3, 2, True, True)
+    (3, 5, True, True)
+    (3, 7, True, True)
+    (3, 11, True, True)
+    (3, 13, True, True)
+    (4, 3, True, True)
+    (4, 5, True, True)
+    (4, 7, True, True)
+    (4, 11, True, True)
+    (4, 13, True, True)
+    (5, 2, True, True)
+    (5, 3, True, True)
+    (5, 7, True, True)
+    (5, 11, True, True)
+    (7, 2, True, True)
+    (7, 3, True, True)
+    (7, 5, True, True)
+    (8, 3, True, True)
+    (8, 5, True, True)
+    (8, 7, True, True)
+    (9, 2, True, True)
+    (9, 5, True, True)
+    (12, 5, True, True)
+    (15, 2, True, True)
+all hold: True
+n = 5, l = 3: N_{Q(zeta_15)/Q(zeta_3)}(1 - zeta_15) = (1 - zeta_5)^(F_3 - 1)? False
+</pre></div>
+
+== ראו גם ==
+* [[יחידה ציקלוטומית]]
+* [[יחידה אליפטית]]
+* [[נקודת הגנר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

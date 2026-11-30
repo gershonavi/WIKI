@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1157)
+## ערכים (1158)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1255,6 +1255,7 @@
 * [מספר סאלם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%90%D7%9C%D7%9D.md) – Salem number
 * [מספר פיזו–ויג'איארגהוואן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%99%D7%96%D7%95%E2%80%93%D7%95%D7%99%D7%92%27%D7%90%D7%99%D7%90%D7%A8%D7%92%D7%94%D7%95%D7%95%D7%90%D7%9F.md) – Pisot–Vijayaraghavan number
 * [מספר פרון](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A8%D7%95%D7%9F.md) – Perron number
+* [מערכת אוילר](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%90%D7%95%D7%99%D7%9C%D7%A8.md) – Euler system
 * [מערכת מתואמת של הצגות ℓ-אדיות](pages/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%9E%D7%AA%D7%95%D7%90%D7%9E%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%A6%D7%92%D7%95%D7%AA%20%E2%84%93-%D7%90%D7%93%D7%99%D7%95%D7%AA.md) – Compatible system of ℓ-adic representations
 * [מצולע ניוטון](pages/%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%20%D7%A0%D7%99%D7%95%D7%98%D7%95%D7%9F.md) – Newton polygon
 * [משפט דדקינד–קומר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%93%D7%93%D7%A7%D7%99%D7%A0%D7%93%E2%80%93%D7%A7%D7%95%D7%9E%D7%A8.md) – Dedekind–Kummer theorem
