@@ -1,0 +1,82 @@
+ב[[תורת המספרים]], ובפרט באנליזה <math>p</math>-אדית, '''הלמה של קרסנר''' (באנגלית: '''Krasner's lemma''') היא תוצאה בסיסית הקושרת בין הטופולוגיה של שדה לא ארכימדי [[מרחב מטרי שלם|שלם]] לבין ההרחבות האלגבריות שלו. היא קרויה על שם מארק קרסנר.
+
+== ניסוח ==
+יהי <math>K</math> שדה לא ארכימדי שלם, ויהי <math>\overline K</math> סגור ספרבילי שלו. בהינתן איבר <math>\alpha\in\overline K</math>, נסמן את הצמודים שלו (מעל <math>K</math>) ב-<math>\alpha_2,\ldots,\alpha_n</math>. הלמה של קרסנר קובעת:{{הערה|name=nsw|1=<span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, 2nd ed., Springer (2008), Lemma 8.1.6; F. Lorenz, Algebra, vol. II: Fields with Structure, Algebras and Advanced Topics, Springer (2008), p. 78.</span>|כיווון=שמאל}}
+:אם איבר <math>\beta</math> של <math>\overline K</math> מקיים <math>|\alpha-\beta|<|\alpha-\alpha_i|</math> לכל <math>i=2,\ldots,n</math>, אז <math>K(\alpha)\subseteq K(\beta)</math>.
+במילים אחרות, כל איבר הקרוב ל-<math>\alpha</math> יותר מכל צמודיו האחרים "יודע" את <math>\alpha</math>. ההוכחה: אם <math>\sigma</math> אוטומורפיזם מעל <math>K(\beta)</math>, אז <math>|\sigma\alpha-\beta|=|\sigma(\alpha-\beta)|=|\alpha-\beta|</math> (כי הערך המוחלט נשמר תחת צמידות בשדה שלם), ולכן לפי אי-שוויון המשולש החזק <math>|\sigma\alpha-\alpha|<|\alpha-\alpha_i|</math> לכל <math>i</math>, כלומר <math>\sigma\alpha=\alpha</math>.
+
+== דוגמה ==
+יהי <math>K=\mathbb Q_p</math> עם <math>p</math> ראשוני אי-זוגי, <math>\alpha=\sqrt p</math>, שהצמוד שלו <math>-\sqrt p</math> נמצא במרחק שהערכה שלו <math>v(2\sqrt p)=\tfrac12</math>. עבור <math>\beta=\sqrt{pu}</math>, כאשר <math>u</math> יחידה <math>p</math>-אדית: אם <math>u=1+p^k t</math> עם <math>k\ge1</math>, אז <math>v(\beta-\alpha)=\tfrac12+k>\tfrac12</math>, ולפי הלמה <math>\mathbb Q_p(\sqrt p)\subseteq\mathbb Q_p(\beta)</math> (ואכן <math>u</math> הוא ריבוע ב-<math>\mathbb Q_p</math> לפי [[למת הנזל]]). אם <math>u</math> אינו ריבוע, <math>v(\beta-\alpha)=\tfrac12</math>, התנאי אינו מתקיים, והשדות אכן שונים. הקוד מראה גם שהלמה נותנת תנאי מספיק בלבד: עבור <math>p=5</math>, <math>u=4</math>, השדות שווים (כי <math>\beta=2\sqrt5</math>), אבל <math>v(\beta\mp\alpha)=\tfrac12</math>.
+
+== שימושים ==
+אפשר להשתמש בלמה של קרסנר כדי להראות שהשלמה <math>\mathfrak p</math>-אדית וסגור ספרבילי של [[שדה גלובלי|שדות גלובליים]] מתחלפים. כלומר, בהינתן ראשוני <math>\mathfrak p</math> של שדה גלובלי <math>L</math>, הסגור הספרבילי של ההשלמה ה-<math>\mathfrak p</math>-אדית של <math>L</math> שווה להשלמה ה-<math>\overline{\mathfrak p}</math>-אדית של הסגור הספרבילי של <math>L</math> (כאשר <math>\overline{\mathfrak p}</math> ראשוני של <math>\overline L</math> מעל <math>\mathfrak p</math>). שימוש נוסף הוא בהוכחה ש-<math>\mathbb C_p</math>, ההשלמה של ה[[סגור אלגברי|סגור האלגברי]] של <math>\mathbb Q_p</math>, [[שדה סגור אלגברית|סגור אלגברית]].{{הערה|name=app|1=<span dir="ltr">Neukirch, Schmidt, Wingberg (2008), Propositions 8.1.5 and 10.3.2; Lorenz (2008), p. 80.</span>|כיווון=שמאל}}
+
+== הכללה ==
+ללמה של קרסנר יש ההכללה הבאה.{{הערה|name=br|1=<span dir="ltr">D. Brink, New light on Hensel's lemma, Expo. Math. 24 (2006), 291–306, Theorem 6.</span>|כיווון=שמאל}} יהי <math>f^*=\prod_{k=1}^n(X-\alpha_k^*)</math> פולינום מתוקן ממעלה <math>n>1</math> עם מקדמים בשדה הנזלי <math>(K,v)</math> ושורשים ב-<math>\overline K</math>. יהיו <math>I</math> ו-<math>J</math> שתי קבוצות זרות לא ריקות שאיחודן <math>\{1,\ldots,n\}</math>, ויהי <math>g=\prod_{i\in I}(X-\alpha_i)</math> פולינום עם מקדמים ושורשים ב-<math>\overline K</math>. נניח ש
+:<math>v(\alpha_i-\alpha_i^*)>v(\alpha_i^*-\alpha_j^*)\qquad\text{for all }i\in I,\ j\in J.</math>
+אז המקדמים של הפולינומים <math>g^*=\prod_{i\in I}(X-\alpha_i^*)</math> ו-<math>h^*=\prod_{j\in J}(X-\alpha_j^*)</math> שייכים להרחבה של <math>K</math> הנוצרת על ידי המקדמים של <math>g</math>. (הלמה המקורית של קרסנר מתאימה למקרה ש-<math>g</math> ממעלה 1.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange, legendre_symbol
+
+def v(x, p):
+    """p-adic valuation of a nonzero integer"""
+    k = 0
+    while x % p == 0: x //= p; k += 1
+    return k
+
+def sqrt_mod_pk(u, p, N):
+    """a square root of u in Z_p modulo p^N (Hensel lifting), or None if u is not a square mod p"""
+    r = next((r for r in range(1, p) if (r * r - u) % p == 0), None)
+    if r is None: return None
+    m = p
+    while m < p ** N:
+        m *= p
+        r = (r - (r * r - u) * pow(2 * r, -1, m)) % m
+    return r
+
+# K = Q_p, alpha = sqrt(p) with conjugate -sqrt(p): |alpha - alpha_2| = |2 sqrt(p)|, valuation 1/2 (p odd).
+# beta = sqrt(p u), u a p-adic unit. If u = s^2 in Q_p then beta = +-s sqrt(p) and
+# v(beta - alpha) = 1/2 + v(+-s - 1); if u is not a square, beta lies in another quadratic extension and
+# v(beta - alpha) = 1/2 + v(sqrt(u) - 1) = 1/2 (computed in Q_p(sqrt u, sqrt p), where sqrt(u) - 1 is a unit).
+N = 30
+print(" p   u  u square  best v(beta-alpha)  Krasner hypothesis (> 1/2)  Q_p(beta) = Q_p(sqrt p)")
+violations = 0
+for p in primerange(3, 14):
+    for u in range(1, 2 * p):
+        if u % p == 0: continue
+        s = sqrt_mod_pk(u, p, N)
+        if s is None: best = 0.5
+        else: best = 0.5 + max(min(v((sg * s - 1) % p ** N, p), N) if (sg * s - 1) % p ** N else N for sg in (1, -1))
+        hyp = best > 0.5
+        same = s is not None                       # Q_p(sqrt(pu)) = Q_p(sqrt p) iff u is a square in Q_p
+        violations += hyp and not same
+        if p == 5: print("%2d %3d  %-8s  %-18s  %-26s  %s" % (p, u, same, best if best < N else ">= %d" % N, hyp, same))
+print("cases (p < 14, u < 2p) where the hypothesis holds but the fields differ:", violations)
+print("example: u = 1 + 5^3 * 2 = 251 is a square in Q_5:", sqrt_mod_pk(251, 5, 10) is not None,
+      "; v(beta - alpha) =", 0.5 + v((sqrt_mod_pk(251, 5, 20) - 1) % 5 ** 20, 5) if (sqrt_mod_pk(251, 5, 20) - 1) % 5 == 0 else "-")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+ p   u  u square  best v(beta-alpha)  Krasner hypothesis (> 1/2)  Q_p(beta) = Q_p(sqrt p)
+ 5   1  True      >= 30               True                        True
+ 5   2  False     0.5                 False                       False
+ 5   3  False     0.5                 False                       False
+ 5   4  True      0.5                 False                       True
+ 5   6  True      1.5                 True                        True
+ 5   7  False     0.5                 False                       False
+ 5   8  False     0.5                 False                       False
+ 5   9  True      0.5                 False                       True
+cases (p < 14, u < 2p) where the hypothesis holds but the fields differ: 0
+example: u = 1 + 5^3 * 2 = 251 is a square in Q_5: True ; v(beta - alpha) = 3.5
+</pre></div>
+
+== ראו גם ==
+* [[למת הנזל]]
+* [[מספר p-אדי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
