@@ -1091,7 +1091,7 @@ Additive number theory:
 - [x] Centered octahedral number
 - [x] Centered pentagonal number
 - [x] Centered polygonal number
-- [ ] Centered polyhedral number
+- [x] Centered polyhedral number
 - [x] Centered square number
 - [x] Centered tetrahedral number
 - [x] Centered triangular number
