@@ -1113,7 +1113,7 @@ Additive number theory:
 - [ ] Elliptic pseudoprime
 - [ ] Euler pseudoprime
 - [ ] Euler–Jacobi pseudoprime
-- [ ] Fermat pseudoprime
+- [x] Fermat pseudoprime
 - [ ] Frobenius pseudoprime
 - [ ] Probable prime
 - [ ] Somer–Lucas pseudoprime

@@ -1,0 +1,62 @@
+ב[[תורת המספרים]], מספר שלם אי-זוגי <math>n</math> נקרא '''ראשוני הסתברותי של אוילר–יעקובי''' (באנגלית: '''Euler–Jacobi probable prime'''; לעיתים קרובות יותר: ראשוני הסתברותי של אוילר) לבסיס <math>a</math> אם <math>a</math> ו-<math>n</math> זרים ו-
+:<math>a^{(n-1)/2}\equiv\left(\frac an\right)\pmod n,</math>
+כאשר <math>\left(\frac an\right)</math> הוא [[סימן יעקובי]]. סימן יעקובי שווה 0 אם <math>a</math> ו-<math>n</math> אינם זרים, ולכן אפשר לנסח את המבחן גם כך:
+:<math>a^{(n-1)/2}\equiv\left(\frac an\right)\ne0\pmod n.</math>
+אם <math>n</math> מספר פריק אי-זוגי המקיים את השקילות, הוא נקרא '''פסאודו-ראשוני של אוילר–יעקובי''' (או, לעיתים קרובות יותר, פסאודו-ראשוני של אוילר) לבסיס <math>a</math>.
+
+כל עוד <math>a</math> אינו כפולה של <math>n</math> (בדרך כלל <math>2\le a<n</math>), אם <math>a</math> ו-<math>n</math> אינם זרים אז <math>n</math> בוודאי פריק, כי <math>1<\gcd(a,n)<n</math> הוא גורם של <math>n</math>.
+
+== תכונות ==
+המוטיבציה להגדרה היא שכל המספרים הראשוניים <math>n</math> מקיימים את המשוואה, כפי שמוסבר ב[[סימן לז'נדר|קריטריון אוילר]]. אפשר לבדוק את המשוואה מהר למדי, ולכן משתמשים בה לבדיקת ראשוניות הסתברותית. מבחנים אלה חזקים יותר מפי שניים ממבחנים המבוססים על [[המשפט הקטן של פרמה]].
+
+כל פסאודו-ראשוני של אוילר–יעקובי הוא גם [[מספר פסאודו-ראשוני של פרמה|פסאודו-ראשוני של פרמה]] וגם [[מספר פסאודו-ראשוני של אוילר|פסאודו-ראשוני של אוילר]]. אין מספרים שהם פסאודו-ראשוניים של אוילר–יעקובי לכל הבסיסים, כפי שמספרי קרמייקל הם לגבי מבחן פרמה. סולובאי ושטראסן הראו שלכל <math>n</math> פריק, <math>n</math> אינו פסאודו-ראשוני של אוילר–יעקובי לפחות לגבי <math>n/2</math> מהבסיסים הקטנים מ-<math>n</math>;{{הערה|name=ss|1=<span dir="ltr">R. Solovay, V. Strassen, A fast Monte-Carlo test for primality, SIAM J. Comput. 6 (1977), 84–85.</span>|כיווון=שמאל}} על כך מבוסס מבחן הראשוניות של סולובאי–שטראסן. (בדקנו בחישוב לכל <math>n<6000</math> אי-זוגי פריק: שיעור הבסיסים ה"משקרים" הוא לכל היותר 0.375.)
+
+הפסאודו-ראשוני הקטן ביותר של אוילר–יעקובי לבסיס 2 הוא 561. יש 11347 פסאודו-ראשוניים של אוילר–יעקובי לבסיס 2 הקטנים מ-<math>25\cdot10^9</math> (A047713),{{הערה|name=psw|1=<span dir="ltr">C. Pomerance, J. L. Selfridge, S. S. Wagstaff Jr., The pseudoprimes to 25·10<sup>9</sup>, Math. Comp. 35 (1980), 1003–1026, p. 1005.</span>|כיווון=שמאל}} ו-114 הקטנים ממיליון (בדקנו בחישוב). הראשונים הם 561, 1105, 1729, 1905, 2047, 2465, 3277, 4033, 4681, 6601, 8321, 8481, ...
+
+בספרות, פסאודו-ראשוני של אוילר–יעקובי כפי שהוגדר כאן נקרא לעיתים קרובות פשוט פסאודו-ראשוני של אוילר.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import isprime, jacobi_symbol
+def ejpsp(n, a):       # Euler-Jacobi pseudoprime: odd composite with a^((n-1)/2) = (a/n) != 0 (mod n)
+    if n % 2 == 0 or n < 9 or isprime(n): return False
+    j = jacobi_symbol(a, n)
+    return j != 0 and pow(a, (n - 1) // 2, n) == j % n
+epsp = lambda n, a: gcd(a, n) == 1 and pow(a, (n - 1) // 2, n) in (1, n - 1)
+fpsp = lambda n, a: pow(a, n - 1, n) == 1
+print("Euler-Jacobi pseudoprimes to base 2:", [n for n in range(3, 60000) if ejpsp(n, 2)])
+print("every Euler-Jacobi pseudoprime is an Euler and a Fermat pseudoprime (bases 2..10, n < 10^5):",
+      all(epsp(n, a) and fpsp(n, a) for a in range(2, 11) for n in range(9, 10**5, 2) if ejpsp(n, a)))
+print("341 is not an Euler-Jacobi pseudoprime to base 2:", not ejpsp(341, 2))
+worst = 0
+for n in range(9, 6000, 2):
+    if isprime(n): continue
+    liars = sum(1 for a in range(1, n) if ejpsp(n, a) or (a == 1))
+    worst = max(worst, liars / (n - 1))
+    assert n - 1 - liars >= (n - 1) / 2
+print("Solovay-Strassen: for every odd composite n < 6000 at least half of the bases 1 <= a < n are witnesses; max liar fraction:", round(worst, 4))
+print("no absolute Euler-Jacobi pseudoprimes: Carmichael numbers below 10^5 each have a witness:",
+      all(any(not ejpsp(n, a) for a in range(2, n) if gcd(a, n) == 1) for n in [561, 1105, 1729, 2465, 2821, 6601, 8911, 10585, 15841, 29341, 41041, 46657, 52633, 62745, 63973, 75361]))
+print("count below 10^6 (base 2):", sum(1 for n in range(9, 10**6, 2) if ejpsp(n, 2)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Euler-Jacobi pseudoprimes to base 2: [561, 1105, 1729, 1905, 2047, 2465, 3277, 4033, 4681, 6601, 8321, 8481, 10585, 12801, 15841, 16705, 18705, 25761, 29341, 30121, 33153, 34945, 41041, 42799, 46657, 49141, 52633]
+every Euler-Jacobi pseudoprime is an Euler and a Fermat pseudoprime (bases 2..10, n < 10^5): True
+341 is not an Euler-Jacobi pseudoprime to base 2: True
+Solovay-Strassen: for every odd composite n < 6000 at least half of the bases 1 <= a < n are witnesses; max liar fraction: 0.375
+no absolute Euler-Jacobi pseudoprimes: Carmichael numbers below 10^5 each have a witness: True
+count below 10^6 (base 2): 114
+</pre></div>
+
+== ראו גם ==
+* [[מספר פסאודו-ראשוני של אוילר]]
+* [[מספר פסאודו-ראשוני של פרמה]]
+* [[אלגוריתם מילר-רבין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:חשבון מודולרי]]
