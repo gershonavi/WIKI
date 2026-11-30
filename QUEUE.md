@@ -889,7 +889,7 @@ Additive number theory:
 - [ ] U-invariant
 - [x] Brahmagupta–Fibonacci identity
 - [ ] Integer triangle
-- [ ] Pythagorean prime
+- [x] Pythagorean prime
 - [ ] Square (algebra)
 - [ ] Zolotarev's lemma
 - [ ] Baillie–PSW primality test
