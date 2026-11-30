@@ -714,7 +714,7 @@ Additive number theory:
 - [x] The monkey and the coconuts
 - [x] Norm form
 - [x] Optic equation
-- [ ] Polynomial Diophantine equation
+- [x] Polynomial Diophantine equation
 - [x] Siegel identity
 - [x] Brahmagupta triangle
 - [ ] Table of divisors
