@@ -1,0 +1,58 @@
+ב[[מתמטיקה]], את '''המכפלה הטנזורית של תבניות ריבועיות''' (באנגלית: '''tensor product of quadratic forms''') הכי קל להבין כשרואים את ה[[תבנית ריבועית|תבניות הריבועיות]] כמרחבים ריבועיים.{{הערה|<span dir="ltr">T. Y. Lam, Introduction to Quadratic Forms over Fields, Graduate Studies in Mathematics 67, AMS (2005).</span>|כיווון=שמאל}} אם <math>R</math> חוג קומוטטיבי שבו 2 הפיך, ו-<math>(V_1,q_1)</math>, <math>(V_2,q_2)</math> שני מרחבים ריבועיים מעל <math>R</math>, אז המכפלה הטנזורית שלהם <math>(V_1\otimes V_2,\,q_1\otimes q_2)</math> היא המרחב הריבועי שהמודול שלו הוא ה[[מכפלה טנזורית|מכפלה הטנזורית]] <math>V_1\otimes V_2</math> של <math>R</math>-מודולים, והתבנית שלו היא התבנית הריבועית המתאימה למכפלה הטנזורית של התבניות הבילינאריות המתאימות ל-<math>q_1</math> ול-<math>q_2</math>. במונחי מטריצות גרם, מטריצת התבנית היא מכפלת קרונקר של המטריצות.
+
+בפרט, התבנית <math>q_1\otimes q_2</math> מקיימת
+: <math>(q_1\otimes q_2)(v_1\otimes v_2)=q_1(v_1)\,q_2(v_2)\qquad\forall v_1\in V_1,\ v_2\in V_2,</math>
+אבל התכונה הזו לבדה אינה קובעת אותה ביחידות: למשל, על <math>V_1\otimes V_2=M_2(R)</math> הדטרמיננטה היא תבנית ריבועית שאינה אפס ומתאפסת על כל טנזור פשוט (מטריצה מדרגה 1), ולכן <math>q_1\otimes q_2+\det</math> מקבלת אותם ערכים על טנזורים פשוטים.{{הערה|name=uniq|1=<span dir="ltr">The English article says the property "does uniquely characterize it however". It does not: on V₁ ⊗ V₂ = M₂(R) the determinant is a nonzero quadratic form that vanishes on all pure tensors (rank-one matrices), so q₁ ⊗ q₂ + det takes the same values on pure tensors as q₁ ⊗ q₂ but is a different form (the code gives 2 and 3 at the identity matrix). The form is determined by the bilinear form B₁ ⊗ B₂, not by the values on pure tensors alone.</span>|כיווון=שמאל}}
+
+מכאן נובע שאם התבניות ניתנות ללכסון (וזה תמיד אפשרי כש-2 הפיך ב-<math>R</math>), כלומר <math>q_1\cong\langle a_1,\ldots,a_n\rangle</math> ו-<math>q_2\cong\langle b_1,\ldots,b_m\rangle</math>, אז
+: <math>q_1\otimes q_2\cong\langle a_1b_1,a_1b_2,\ldots,a_1b_m,a_2b_1,\ldots,a_2b_m,\ldots,a_nb_1,\ldots,a_nb_m\rangle.</math>
+
+== בדיקה מספרית ==
+הקוד מחשב את המכפלה כמכפלת קרונקר של מטריצות גרם: <math>\langle2,-3\rangle\otimes\langle1,5,-7\rangle=\langle2,10,-14,-3,-15,21\rangle</math>; הוא מוודא את התכונה על טנזורים פשוטים גם לתבניות שאינן אלכסוניות, מראה את הדוגמה הנגדית עם הדטרמיננטה, ובודק שהסיגנטורה כפלית ושהדטרמיננטה היא <math>\det(q_1)^m\det(q_2)^n</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Tensor product of quadratic forms: Gram matrices multiply by the Kronecker product.
+import numpy as np
+from fractions import Fraction as Fr
+rng = np.random.default_rng(0)
+def q(G, v): return v @ G @ v
+# diagonal forms <a1, a2> (x) <b1, b2, b3> = <a_i b_j>
+a, b = [2, -3], [1, 5, -7]
+G = np.kron(np.diag(a), np.diag(b))
+print("<2, -3> (x) <1, 5, -7> =", [int(x) for x in np.diag(G)], "; off-diagonal entries all zero:", np.count_nonzero(G - np.diag(np.diag(G))) == 0)
+# the defining property (q1 (x) q2)(v1 (x) v2) = q1(v1) q2(v2), for non-diagonal forms too
+G1 = np.array([[2, 1], [1, 3]]); G2 = np.array([[1, 0, 2], [0, -1, 1], [2, 1, 4]])
+ok = all(np.isclose(q(np.kron(G1, G2), np.kron(v1, v2)), q(G1, v1) * q(G2, v2)) for v1, v2 in
+         ((rng.normal(size=2), rng.normal(size=3)) for _ in range(100)))
+print("(q1 (x) q2)(v1 (x) v2) = q1(v1) q2(v2) for random vectors:", ok)
+# but this property does not determine the form: on V1 (x) V2 = 2x2 matrices, the determinant is a nonzero quadratic
+# form vanishing on every pure tensor v1 (x) v2 (a rank-one matrix), so q1 (x) q2 + det has the same values on pure tensors
+D = np.array([[0, 0, 0, 1], [0, 0, -1, 0], [0, -1, 0, 0], [1, 0, 0, 0]]) / 2      # x11 x22 - x12 x21 in coordinates (x11, x12, x21, x22)
+I2 = np.eye(2)
+T = np.kron(I2, I2)
+print("det vanishes on pure tensors:", all(abs(q(D, np.kron(rng.normal(size=2), rng.normal(size=2)))) < 1e-12 for _ in range(100)),
+      "; q1 (x) q2 + det agrees with q1 (x) q2 on pure tensors:", all(np.isclose(q(T + D, w), q(T, w)) for w in (np.kron(rng.normal(size=2), rng.normal(size=2)) for _ in range(100))),
+      "; but the forms differ, e.g. at (1, 0, 0, 1):", q(T, np.array([1, 0, 0, 1.])), "vs", q(T + D, np.array([1, 0, 0, 1.])))
+# multiplicativity of invariants: dim, det (up to squares) and signature
+def signature(G): e = np.linalg.eigvalsh(G); return int((e > 0).sum() - (e < 0).sum())
+print("signature(q1 (x) q2) = signature(q1) * signature(q2):", signature(np.kron(G1, G2)) == signature(G1) * signature(G2),
+      "(%d = %d * %d)" % (signature(np.kron(G1, G2)), signature(G1), signature(G2)),
+      "; det(q1 (x) q2) = det(q1)^3 det(q2)^2:", np.isclose(np.linalg.det(np.kron(G1, G2)), np.linalg.det(G1) ** 3 * np.linalg.det(G2) ** 2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+<2, -3> (x) <1, 5, -7> = [2, 10, -14, -3, -15, 21] ; off-diagonal entries all zero: True
+(q1 (x) q2)(v1 (x) v2) = q1(v1) q2(v2) for random vectors: True
+det vanishes on pure tensors: True ; q1 (x) q2 + det agrees with q1 (x) q2 on pure tensors: True ; but the forms differ, e.g. at (1, 0, 0, 1): 2.0 vs 3.0
+signature(q1 (x) q2) = signature(q1) * signature(q2): True (2 = 2 * 1) ; det(q1 (x) q2) = det(q1)^3 det(q2)^2: True
+</pre></div>
+
+== ראו גם ==
+* [[תבנית ריבועית]]
+* [[מכפלה טנזורית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]

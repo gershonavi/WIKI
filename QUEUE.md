@@ -885,7 +885,7 @@ Additive number theory:
 - [ ] Gerbaldi's theorem
 - [x] Linked field
 - [x] Perfect lattice
-- [ ] Tensor product of quadratic forms
+- [x] Tensor product of quadratic forms
 - [x] U-invariant
 - [x] Brahmagupta–Fibonacci identity
 - [x] Integer triangle
