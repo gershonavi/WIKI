@@ -1043,7 +1043,7 @@ Additive number theory:
 - [ ] Aronson's sequence
 - [x] Delicate prime
 - [ ] Digit-reassembly number
-- [ ] Dihedral prime
+- [x] Dihedral prime
 - [x] Emirp
 - [x] Extravagant number
 - [x] Frugal number
