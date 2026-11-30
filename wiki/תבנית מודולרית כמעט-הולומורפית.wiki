@@ -1,0 +1,73 @@
+ב[[מתמטיקה]], '''תבניות מודולריות כמעט-הולומורפיות''' (באנגלית: '''almost holomorphic modular forms'''; נקראות גם nearly holomorphic) הן הכללה של תבניות מודולריות: פולינומים ב-<math>1/\operatorname{Im}(\tau)</math> שמקדמיהם פונקציות הולומורפיות של <math>\tau</math>. '''תבנית קוואזי-מודולרית''' היא החלק ההולומורפי של תבנית מודולרית כמעט-הולומורפית. תבנית כמעט-הולומורפית נקבעת על ידי החלק ההולומורפי שלה, ולכן לקיחת החלק ההולומורפי היא איזומורפיזם בין מרחב התבניות הכמעט-הולומורפיות למרחב התבניות הקוואזי-מודולריות. הדוגמאות הארכיטיפיות לתבניות קוואזי-מודולריות הן [[טור אייזנשטיין]] <math>E_2(\tau)</math> (החלק ההולומורפי של התבנית הכמעט-הולומורפית <math>E_2(\tau)-\frac3{\pi\operatorname{Im}(\tau)}</math>) ונגזרות של תבניות מודולריות.
+
+במונחי תורת ההצגות, תבניות מודולריות מתאימות בקירוב לווקטורי משקל עליון של הצגות מסוימות מהסדרה הבדידה של <math>\mathrm{SL}_2(\mathbb R)</math>, ואילו תבניות כמעט-הולומורפיות או קוואזי-מודולריות מתאימות לווקטורים אחרים (לא בהכרח ממשקל עליון) של אותן הצגות; את המעבר ביניהם נותן [[אופרטור מאס–שימורה]].
+
+== הגדרות ==
+לפשטות נתייחס לרמה 1; ההכללה לרמות גבוהות פשוטה. תבנית מודולרית כמעט-הולומורפית מרמה 1 היא פונקציה <math>f</math> על חצי המישור העליון, כך ש:
+* <math>f</math> מתנהגת כמו תבנית מודולרית: <math>f\left(\frac{a\tau+b}{c\tau+d}\right)=(c\tau+d)^kf(\tau)</math> עבור שלם <math>k</math> (המשקל), לכל איבר של <math>\mathrm{SL}_2(\mathbb Z)</math>;
+* כפונקציה של <math>q=e^{2\pi i\tau}</math>, <math>f</math> פולינום ב-<math>1/\operatorname{Im}(\tau)</math> שמקדמיו פונקציות הולומורפיות של <math>q</math>.
+תבנית קוואזי-מודולרית מרמה 1 מוגדרת כאיבר החופשי של תבנית מודולרית כמעט-הולומורפית (כפולינום ב-<math>1/\operatorname{Im}(\tau)</math>).
+
+== מבנה ==
+חוג התבניות המודולריות הכמעט-הולומורפיות מרמה 1 הוא חוג פולינומים מעל המרוכבים בשלושה יוצרים <math>E_2(\tau)-3/(\pi\operatorname{Im}(\tau)),E_4(\tau),E_6(\tau)</math>, ובאופן דומה חוג התבניות הקוואזי-מודולריות מרמה 1 הוא חוג פולינומים ב-<math>E_2,E_4,E_6</math>. אפשר לפרש תבניות קוואזי-מודולריות כחתכים של אגדי סילונים (jet bundles) מסוימים.{{הערה|<span dir="ltr">H. Movasati, Quasi-modular forms attached to elliptic curves, I, Annales Mathématiques Blaise Pascal 19 (2012), no. 2, 307–377.</span>|כיווון=שמאל}}
+
+== נגזרות ==
+רמנוג'אן הבחין שהנגזרת של תבנית קוואזי-מודולרית היא שוב תבנית קוואזי-מודולרית.{{הערה|<span dir="ltr">D. Zagier, Elliptic modular forms and their applications, in: K. Ranestad (ed.), The 1-2-3 of Modular Forms, Universitext, Springer, Berlin (2008), 1–103.</span>|כיווון=שמאל}} למשל:
+: <math>\frac1{2\pi i}\frac{dE_2}{d\tau}=\frac{E_2^2-E_4}{12},\qquad\frac1{2\pi i}\frac{dE_4}{d\tau}=\frac{E_2E_4-E_6}3,\qquad\frac1{2\pi i}\frac{dE_6}{d\tau}=\frac{E_2E_6-E_4^2}2.</math>
+מכיוון שלשדה הנוצר על ידי תבניות קוואזי-מודולריות מרמה כלשהי דרגת טרנסצנדנטיות 3 מעל <math>\mathbb C</math>, כל תבנית קוואזי-מודולרית מקיימת משוואה דיפרנציאלית לא ליניארית מסדר 3 לכל היותר. למשל <math>E_2</math> מקיים את משוואת שאזי: עם <math>D=q\frac d{dq}</math>, <math>2D^3E_2-2E_2D^2E_2+3(DE_2)^2=0</math>.
+
+== בדיקה ==
+הקוד בודק את שלוש המשוואות של רמנוג'אן ואת משוואת שאזי כזהויות של טורי q (במדויק, עד <math>q^{30}</math>), ומראה מספרית ש-<math>E_2</math> אינו מתנהג כתבנית ממשקל 2 תחת <math>\tau\mapsto-1/\tau</math>, ואילו <math>E_2^*=E_2-3/(\pi\operatorname{Im}\tau)</math> כן.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Quasimodular forms: Ramanujan's differential equations, the modularity of E_2* = E_2 - 3/(pi Im tau), and the Chazy
+# equation for E_2.  D = q d/dq = (1/(2 pi i)) d/dtau.
+from fractions import Fraction as F
+from sympy import divisors
+import cmath, math
+N = 30
+sig = lambda k, n: sum(d ** k for d in divisors(n))
+def E(k, c):
+    return [F(1)] + [F(c) * sig(k - 1, n) for n in range(1, N + 1)]
+E2, E4, E6 = E(2, -24), E(4, 240), E(6, -504)
+mul = lambda a, b: [sum(a[i] * b[n - i] for i in range(n + 1)) for n in range(N + 1)]
+D = lambda a: [n * a[n] for n in range(N + 1)]
+sub = lambda a, b: [x - y for x, y in zip(a, b)]
+sc = lambda a, c: [c * x for x in a]
+print("D E2 = (E2^2 - E4)/12:", D(E2) == sc(sub(mul(E2, E2), E4), F(1, 12)))
+print("D E4 = (E2 E4 - E6)/3:", D(E4) == sc(sub(mul(E2, E4), E6), F(1, 3)))
+print("D E6 = (E2 E6 - E4^2)/2:", D(E6) == sc(sub(mul(E2, E6), mul(E4, E4)), F(1, 2)))
+# Chazy equation: with f = E2,  D^3 f - f D^2 f + (3/2) (D f)^2 = 0  (as q-series)
+f = E2
+chazy = [a - b + F(3, 2) * c for a, b, c in zip(D(D(D(f))), mul(f, D(D(f))), mul(D(f), D(f)))]
+print("Chazy equation 2 D^3 E2 - 2 E2 D^2 E2 + 3 (D E2)^2 = 0:", all(x == 0 for x in chazy))
+# E_2 is not modular, but E_2*(tau) = E_2(tau) - 3/(pi Im tau) transforms like a weight-2 form under tau -> -1/tau
+def E2_num(tau):
+    q = cmath.exp(2j * math.pi * tau)
+    return 1 - 24 * sum(sig(1, n) * q ** n for n in range(1, 200))
+E2s = lambda tau: E2_num(tau) - 3 / (math.pi * tau.imag)
+for tau in (0.1 + 0.9j, -0.3 + 1.4j, 0.45 + 0.7j):
+    t2 = -1 / tau
+    print("tau = %s: E2(-1/tau) / (tau^2 E2(tau)) = %.6f%+.6fi;  E2*(-1/tau) / (tau^2 E2*(tau)) = %.12f%+.1ei"
+          % (tau, *(lambda r: (r.real, r.imag))(E2_num(t2) / (tau ** 2 * E2_num(tau))), *(lambda r: (r.real, r.imag))(E2s(t2) / (tau ** 2 * E2s(tau)))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+D E2 = (E2^2 - E4)/12: True
+D E4 = (E2 E4 - E6)/3: True
+D E6 = (E2 E6 - E4^2)/2: True
+Chazy equation 2 D^3 E2 - 2 E2 D^2 E2 + 3 (D E2)^2 = 0: True
+tau = (0.1+0.9j): E2(-1/tau) / (tau^2 E2(tau)) = -1.229749-0.370153i;  E2*(-1/tau) / (tau^2 E2*(tau)) = 1.000000000000-2.7e-16i
+tau = (-0.3+1.4j): E2(-1/tau) / (tau^2 E2(tau)) = -0.301853+0.283667i;  E2*(-1/tau) / (tau^2 E2*(tau)) = 1.000000000000+7.7e-17i
+tau = (0.45+0.7j): E2(-1/tau) / (tau^2 E2(tau)) = -0.446083-1.072240i;  E2*(-1/tau) / (tau^2 E2*(tau)) = 1.000000000000-3.7e-16i
+</pre></div>
+
+== ראו גם ==
+* [[אופרטור מאס–שימורה]]
+* [[טור אייזנשטיין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

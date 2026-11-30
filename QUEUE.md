@@ -837,7 +837,7 @@ Additive number theory:
 - [x] Table of congruences
 - [x] Thue's lemma
 - [x] Totative
-- [ ] Almost holomorphic modular form
+- [x] Almost holomorphic modular form
 - [ ] Automorphic factor
 - [x] Congruence ideal
 - [x] Doi–Naganuma lifting
