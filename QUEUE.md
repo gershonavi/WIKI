@@ -819,7 +819,7 @@ Additive number theory:
 - [ ] Double lattice
 - [x] Ehrhart polynomial
 - [ ] II25,1
-- [ ] Integer lattice
+- [x] Integer lattice
 - [ ] Integer points in convex polyhedra
 - [x] Kemnitz's conjecture
 - [ ] Meyer set
