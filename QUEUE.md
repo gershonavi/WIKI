@@ -890,7 +890,7 @@ Additive number theory:
 - [x] Brahmagupta–Fibonacci identity
 - [ ] Integer triangle
 - [x] Pythagorean prime
-- [ ] Square (algebra)
+- [x] Square (algebra)
 - [x] Zolotarev's lemma
 - [x] Baillie–PSW primality test
 - [x] Casas-Alvero conjecture
