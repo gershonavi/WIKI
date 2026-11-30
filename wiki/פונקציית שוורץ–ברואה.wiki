@@ -1,0 +1,121 @@
+ב[[מתמטיקה]], '''פונקציית שוורץ–ברואה''' (באנגלית: '''Schwartz–Bruhat function'''), על שם [[לורן שוורץ]] ופרנסואה ברואה, היא פונקציה מרוכבת על חבורה אבלית קומפקטית מקומית, כגון [[חוג האדלים]], המכלילה את פונקציות שוורץ על מרחב וקטורי ממשי. התפלגות ממותנת מוגדרת כפונקציונל ליניארי רציף על מרחב פונקציות שוורץ–ברואה.{{הערה|name=osb|1=<span dir="ltr">M. S. Osborne, On the Schwartz–Bruhat space and the Paley–Wiener theorem for locally compact abelian groups, Journal of Functional Analysis 19 (1975), 40–49.</span>|כיווון=שמאל}}
+
+== הגדרות ==
+* על מרחב וקטורי ממשי <math>\mathbb R^n</math>, פונקציות שוורץ–ברואה הן פונקציות שוורץ הרגילות (כל הנגזרות דועכות במהירות), והן יוצרות את המרחב <math>\mathcal S(\mathbb R^n)</math>.
+* על טורוס, פונקציות שוורץ–ברואה הן הפונקציות החלקות.
+* על סכום של עותקים של השלמים, פונקציות שוורץ–ברואה הן הפונקציות הדועכות במהירות.
+* על חבורה אלמנטרית (חבורה אבלית קומפקטית מקומית שהיא מכפלה של עותקים של הממשיים, השלמים, חבורת המעגל וחבורות סופיות), פונקציות שוורץ–ברואה הן הפונקציות החלקות שכל נגזרותיהן דועכות במהירות.
+* על חבורה אבלית קומפקטית מקומית כללית <math>G</math>, תהי <math>A</math> תת-חבורה נוצרת קומפקטית, ו-<math>B</math> תת-חבורה קומפקטית של <math>A</math> כך ש-<math>A/B</math> אלמנטרית. אז המשיכה לאחור של פונקציית שוורץ–ברואה על <math>A/B</math> היא פונקציית שוורץ–ברואה על <math>G</math> (מורחבת באפס מחוץ ל-<math>A</math>), וכל פונקציות שוורץ–ברואה על <math>G</math> מתקבלות כך עבור <math>A,B</math> מתאימות. המרחב מצויד בטופולוגיית הגבול האינדוקטיבי.
+* על [[שדה מקומי]] לא ארכימדי <math>K</math>, פונקציית שוורץ–ברואה היא פונקציה קבועה מקומית בעלת תומך קומפקטי.
+* על חוג האדלים <math>\mathbb A_K</math> של שדה גלובלי <math>K</math>, פונקציות שוורץ–ברואה הן צירופים ליניאריים סופיים של מכפלות <math>\prod_vf_v</math> על כל המקומות <math>v</math> של <math>K</math>, כאשר כל <math>f_v</math> פונקציית שוורץ–ברואה על השדה המקומי <math>K_v</math>, ו-<math>f_v=\mathbf 1_{\mathcal O_v}</math>, הפונקציה המציינת של חוג השלמים, לכל <math>v</math> פרט למספר סופי. במקומות הארכימדיים אלו פונקציות שוורץ רגילות. באופן פורמלי, המרחב הוא המכפלה הטנזורית המצומצמת <math>\bigotimes_v'\mathcal S(K_v)=\varinjlim_E\bigotimes_{v\in E}\mathcal S(K_v)</math>, על קבוצות סופיות <math>E</math> של מקומות.{{הערה|name=rv|1=<span dir="ltr">D. Ramakrishnan, R. J. Valenza, Fourier Analysis on Number Fields, Springer, New York (1999); A. Deitmar, Automorphic Forms, Springer, London (2012); D. Bump, Automorphic Forms and Representations, Cambridge University Press (1998).</span>|כיווון=שמאל}} לטנזור טהור <math>f=\otimes_vf_v</math> ולנקודה <math>x=(x_v)_v\in\mathbb A_K</math>, <math>f(x)=\prod_vf_v(x_v)</math>, ומכפלה זו סופית למעשה.{{הערה|בערך באנגלית נכתב שאיברי המרחב הם מהצורה <math>f=\otimes_vf_v</math>. אלה רק הטנזורים הטהורים; איבר כללי הוא צירוף ליניארי סופי שלהם, כפי שנאמר בסעיף הקודם באותו ערך. למשל <math>\mathbf 1_{\mathbb Z_2}\otimes\mathbf 1_{\mathbb Z_3}+\mathbf 1_{2\mathbb Z_2}\otimes\mathbf 1_{3\mathbb Z_3}</math> (כפול <math>\mathbf 1_{\mathbb Z_p}</math> בשאר המקומות) אינו טנזור טהור.}}
+
+== דוגמאות ==
+כל פונקציית שוורץ–ברואה <math>f\in\mathcal S(\mathbb Q_p)</math> ניתנת לכתיבה בצורה <math>f=\sum_{i=1}^nc_i\mathbf 1_{a_i+p^{k_i}\mathbb Z_p}</math>, כאשר <math>a_i\in\mathbb Q_p</math>, <math>k_i\in\mathbb Z</math> ו-<math>c_i\in\mathbb C</math>. אכן, התומך של <math>f</math> קומפקטי ופתוח, וכל קבוצה פתוחה ב-<math>\mathbb Q_p</math> היא איחוד זר של כדורים <math>a+p^k\mathbb Z_p</math>; מהקומפקטיות מספיק מספר סופי של כדורים, ואפשר להקטינם עד ש-<math>f</math> קבועה על כל אחד מהם.{{הערה|בערך באנגלית נוסף שהאיבר <math>f(0)\mathbf 1_{\mathbb Z_p}</math> "תמיד נכלל" בסכום. זה אינו נכון: למשל עבור <math>f=\mathbf 1_{p^5\mathbb Z_p}</math> מתקיים <math>f(0)=1</math>, אבל הייצוג הטבעי הוא האיבר היחיד <math>\mathbf 1_{p^5\mathbb Z_p}</math>, בלי <math>\mathbf 1_{\mathbb Z_p}</math> (שאינו מתאפס מחוץ לתומך); ועבור <math>f=\mathbf 1_{1+p\mathbb Z_p}</math>, <math>f(0)=0</math>.}}
+
+על האדלים הרציונליים <math>\mathbb A_{\mathbb Q}</math>, כל הפונקציות ב-<math>\mathcal S(\mathbb A_{\mathbb Q})</math> הן צירופים ליניאריים סופיים של <math>\prod_{p\le\infty}f_p=f_\infty\times\prod_{p<\infty}f_p</math>, כאשר <math>f_\infty\in\mathcal S(\mathbb R)</math>, <math>f_p\in\mathcal S(\mathbb Q_p)</math>, ו-<math>f_p=\mathbf 1_{\mathbb Z_p}</math> לכל <math>p</math> פרט למספר סופי.
+
+== תכונות ==
+=== התמרת פורייה ===
+תהי <math>G</math> חבורה אבלית קומפקטית מקומית ו-<math>\widehat G</math> החבורה הדואלית של פונטריאגין. לאחר בחירת מידות האר מתואמות על <math>G</math> ועל <math>\widehat G</math>, [[התמרת פורייה]] של פונקציה אינטגרבילית <math>f</math> על <math>G</math> היא
+: <math>\widehat f(\chi)=\int_Gf(x)\overline{\chi(x)}\,dx,\qquad\chi\in\widehat G.</math>
+אחת התכונות הבסיסיות של מרחב שוורץ–ברואה היא שהתמרת פורייה מעתיקה את <math>\mathcal S(G)</math> באופן איזומורפי על <math>\mathcal S(\widehat G)</math>.{{הערה|name=osb}} לכן היא מעבירה גם התפלגויות ממותנות על <math>G</math> להתפלגויות ממותנות על <math>\widehat G</math>. ביחס למידת האר האדיטיבית על <math>\mathbb A_K</math>, המרחב <math>\mathcal S(\mathbb A_K)</math> צפוף ב-<math>L^2(\mathbb A_K,dx)</math>.
+
+עבור מרחב וקטורי ממימד סופי <math>V</math> מעל שדה מקומי <math>F</math>, נהוג לכתוב את ההתמרה בעזרת קרקטר אדיטיבי לא טריוויאלי <math>\psi</math> של <math>F</math>: <math>\widehat f(\xi)=\int_Vf(x)\psi(\langle x,\xi\rangle)\,dx</math> עבור <math>\xi\in V^*</math>. ההתמרה מעתיקה את <math>\mathcal S(V)</math> על <math>\mathcal S(V^*)</math>. במקרה הארכימדי זו העובדה הרגילה שהתמרת פורייה משמרת את מרחב שוורץ; במקרה הלא ארכימדי פירושה שההתמרה של פונקציה קבועה מקומית בעלת תומך קומפקטי היא שוב כזו. למשל <math>\widehat{\mathbf 1_{a+p^k\mathbb Z_p}}(\xi)=p^{-k}\psi_p(a\xi)\mathbf 1_{p^{-k}\mathbb Z_p}(\xi)</math>, כאשר <math>\psi_p(x)=e^{2\pi i\{x\}_p}</math>.
+
+על חוג האדלים <math>\mathbb A_K</math> של שדה גלובלי, ההתמרה היא מכפלת ההתמרות המקומיות. עם הבחירה הסטנדרטית של קרקטר אדיטיבי ומידת האר דואלית-עצמית, היא משמרת את <math>\mathcal S(\mathbb A_K)</math>.
+
+=== טופולוגיה ===
+מרחב שוורץ–ברואה הוא מרחב וקטורי טופולוגי קמור מקומית. במקרה הממשי זו טופולוגיית פרשה הרגילה, המוגדרת על ידי חצאי הנורמות של שוורץ. בשדה מקומי לא ארכימדי המרחב הוא גבול אינדוקטיבי של מרחבים ממימד סופי של פונקציות שתומכן בקבוצה קומפקטית פתוחה קבועה והן אינווריאנטיות להזזה בתת-חבורה קומפקטית פתוחה קבועה. ביחס לטופולוגיה זו מרחבי שוורץ–ברואה הם מרחבים גרעיניים; הדוגמאות הרגילות הן מרחבי פרשה הגרעיניים <math>\mathcal S(\mathbb R^n)</math>, <math>C^\infty(\mathbb T^n)</math> ומרחב הפונקציות הדועכות במהירות על <math>\mathbb Z^n</math>.
+
+=== התפלגויות ממותנות ===
+הדואלי הרציף של מרחב שוורץ–ברואה הוא מרחב ההתפלגויות הממותנות. מכיוון שהתמרת פורייה היא איזומורפיזם מ-<math>\mathcal S(G)</math> ל-<math>\mathcal S(\widehat G)</math>, היא מתרחבת בדואליות לאיזומורפיזם בין ההתפלגויות הממותנות על <math>G</math> ועל <math>\widehat G</math>. בשדה מקומי לא ארכימדי מרחב שוורץ–ברואה הוא מרחב הפונקציות הקבועות מקומית בעלות תומך קומפקטי, ולכן פונקציות המבחן הרגילות של התפלגויות ופונקציות המבחן של שוורץ–ברואה מתלכדות, וההבחנה בין התפלגויות להתפלגויות ממותנות פחות חדה מאשר מעל <math>\mathbb R</math>.
+
+== שימושים ==
+בתורת המספרים האלגברית, פונקציות שוורץ–ברואה על האדלים משמשות לגרסה אדלית של [[נוסחת הסכימה של פואסון]]: לכל <math>f\in\mathcal S(\mathbb A_K)</math> ולכל <math>a\in\mathbb A_K^\times</math>
+: <math>\sum_{x\in K}f(ax)=\frac1{|a|}\sum_{x\in K}\widehat f(a^{-1}x).</math>
+ג'ון טייט פיתח נוסחה זו ב[[עבודת הדוקטורט של טייט|עבודת הדוקטורט שלו]] כדי להוכיח גרסה כללית של המשוואה הפונקציונלית של פונקציית זטא של רימן.{{הערה|<span dir="ltr">J. T. Tate, Fourier analysis in number fields, and Hecke's zeta-functions, in: J. W. S. Cassels, A. Fröhlich (eds.), Algebraic Number Theory (Proc. Instructional Conf., Brighton, 1965), Thompson, Washington, D.C. (1967), 305–347.</span> בערך באנגלית שנת הפרסום של ספר זה רשומה 1950; זו שנת עבודת הדוקטורט של טייט, אבל הכנס בברייטון התקיים ב-1965, והספר יצא לאור ב-1967.}} לשם כך פונקציית הזטא של שדה מספרים מוצגת כאינטגרל של פונקציית שוורץ–ברואה, המשמשת כפונקציית מבחן, מעוותת בקרקטר ומשולבת על <math>\mathbb A_K^\times</math> לפי מידת האר הכפלית; כך אפשר להפעיל שיטות אנליטיות על פונקציות זטא דרך "אינטגרלי זטא".{{הערה|<span dir="ltr">I. M. Gelfand, M. I. Graev, I. I. Piatetski-Shapiro, Representation Theory and Automorphic Functions, Academic Press, Boston (1990).</span>|כיווון=שמאל}}
+
+== בדיקה מספרית ==
+הקוד בונה את פונקציית שוורץ–ברואה <math>f=e^{-\pi x_\infty^2}\cdot\mathbf 1_{1/2+4\mathbb Z_2}\cdot\mathbf 1_{1+3\mathbb Z_3}\cdot\mathbf 1_{5^{-1}\mathbb Z_5}\cdot\prod_{p>5}\mathbf 1_{\mathbb Z_p}</math> על <math>\mathbb A_{\mathbb Q}</math>, ואת התמרתה לפי הנוסחאות המקומיות, עם <math>\psi=\psi_\infty\prod_p\psi_p</math>, <math>\psi_\infty(x)=e^{-2\pi ix}</math>, שהוא טריוויאלי על <math>\mathbb Q</math>. הוא מחשב את שני האגפים של נוסחת פואסון האדלית עבור כמה אידלים <math>a</math>, גם כאלה עם רכיבים לא טריוויאליים במקומות סופיים, ומקבל התאמה בדיוק מכונה. התומך של <math>f</math> ב-<math>\mathbb Q</math> הוא קוסט של סריג, ולכן האגף השמאלי הוא טור תטא קלאסי.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Tate's adelic Poisson summation  sum_{x in Q} f(a x) = |a|^{-1} sum_{x in Q} f^(a^{-1} x)
+# for a Schwartz-Bruhat function f = f_inf (x) prod_p f_p on the adeles of Q.
+from fractions import Fraction as F
+from math import exp, pi, cos, sin
+import cmath
+def vp(y, p):
+    if y == 0: return 10 ** 9
+    v, a, b = 0, y.numerator, y.denominator
+    while a % p == 0: a //= p; v += 1
+    while b % p == 0: b //= p; v -= 1
+    return v
+def frac_p(y, p):
+    """p-adic fractional part {y}_p: the r in Z[1/p] with 0 <= r < 1 and y - r in Z_p"""
+    m = -vp(y, p)
+    if m <= 0: return F(0)
+    d = y.denominator; dp = p ** m; d1 = d // dp
+    return F(y.numerator * pow(d1, -1, dp) % dp, dp)
+psi_p = lambda y, p: cmath.exp(2j * pi * float(frac_p(y, p)))     # psi = psi_inf * prod psi_p is trivial on Q
+psi_inf = lambda y: cmath.exp(-2j * pi * float(y))
+# f_p = indicator of the ball c + p^k Z_p for p in S, indicator of Z_p elsewhere; f_inf = exp(-pi x^2)
+S = {2: (F(1, 2), 2), 3: (F(1), 1), 5: (F(0), -1)}
+def f_loc(p, y):
+    c, k = S[p]
+    return 1.0 if vp(y - c, p) >= k else 0.0
+def fhat_loc(p, xi):
+    c, k = S[p]                                   # integral of psi_p(x xi) over c + p^k Z_p, with vol(Z_p) = 1
+    return p ** (-k) * psi_p(c * xi, p) if vp(xi, p) >= -k else 0.0
+def integral_away_from_S(y):
+    d = y.denominator
+    for p in S:
+        while d % p == 0: d //= p
+    return d == 1
+def adelic_sum(local, g_inf, a_inf, a_fin, D, R):
+    """sum over x in Q (x = n / D, |x| <= R) of g_inf(a_inf x) prod_p local(p, a_p x); a_p = 1 outside a_fin"""
+    total = 0
+    for n in range(-R * D, R * D + 1):
+        x = F(n, D)
+        val = g_inf(a_inf * x)
+        if abs(val) < 1e-30: continue
+        for p in S:
+            val *= local(p, a_fin.get(p, 1) * x)
+            if val == 0: break
+        else:
+            if integral_away_from_S(x):
+                total += val
+    return total
+gauss = lambda y: exp(-pi * float(y) ** 2)        # self-dual for psi_inf
+D = 2 ** 3 * 3 ** 2 * 5 ** 2
+for a_inf, a_fin in ((F(1), {}), (F(3, 2), {}), (F(1, 2), {3: F(3)}), (F(2), {2: F(1, 2), 5: F(5)})):
+    norm = abs(float(a_inf)) * 1.0
+    for p, ap in a_fin.items():
+        norm *= float(p) ** (-vp(ap, p))
+    lhs = adelic_sum(f_loc, gauss, a_inf, a_fin, D, 8)
+    inv = {p: 1 / ap for p, ap in a_fin.items()}
+    rhs = adelic_sum(fhat_loc, gauss, 1 / a_inf, inv, D, 8) / norm
+    print("a = (%s at infinity, %s):  |a| = %.4f   LHS = %.12f   RHS = %s" % (a_inf, {p: str(v) for p, v in a_fin.items()} or "1 at all p", norm, lhs, "%.12f%+.1ei" % (rhs.real, rhs.imag)))
+# the support of f is a coset of a lattice in Q, so the left side is a classical theta series:
+x0 = [x for x in (F(n, 20) for n in range(-40, 41)) if all(f_loc(p, x) for p in S) and integral_away_from_S(x)]
+step = x0[1] - x0[0]
+print("x in Q with f(x) != 0 and |x| <= 2:", [str(x) for x in x0], "-> the support in Q is the coset %s + (%s)Z" % (x0[0] % step, step))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+a = (1 at infinity, 1 at all p):  |a| = 1.0000   LHS = 0.027286531949   RHS = 0.027286531949+2.1e-16i
+a = (3/2 at infinity, 1 at all p):  |a| = 1.5000   LHS = 0.000199453767   RHS = 0.000199453767+1.5e-16i
+a = (1/2 at infinity, {3: '3'}):  |a| = 0.1667   LHS = 2.499999996157   RHS = 2.499999996157+2.5e-24i
+a = (2 at infinity, {2: '1/2', 5: '5'}):  |a| = 0.8000   LHS = 0.980122106710   RHS = 0.980122106710-2.4e-16i
+x in Q with f(x) != 0 and |x| <= 2: ['-11/10', '13/10'] -> the support in Q is the coset 13/10 + (12/5)Z
+</pre></div>
+
+== ראו גם ==
+* [[חוג האדלים]]
+* [[עבודת הדוקטורט של טייט]]
+* [[נוסחת הסכימה של פואסון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

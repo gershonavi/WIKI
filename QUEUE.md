@@ -553,7 +553,7 @@ Additive number theory:
 - [x] Ruler function
 - [x] Schnorr group
 - [x] Schoof–Elkies–Atkin algorithm
-- [ ] Schwartz–Bruhat function
+- [x] Schwartz–Bruhat function
 - [x] Seventh power
 - [x] Signed-digit representation
 - [x] Sixth power
