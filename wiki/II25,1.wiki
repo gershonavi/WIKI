@@ -1,0 +1,103 @@
+ב[[מתמטיקה]], '''<math>\mathrm{II}_{25,1}</math>''' (באנגלית: '''II25,1''') הוא ה[[סריג (גאומטריה)|סריג]] הלורנצי ה[[סריג אונימודולרי|אונימודולרי]] הזוגי בממד 26. יש לו כמה תכונות יוצאות דופן, הנובעות מגילויו של ג'ון הורטון קונוויי שיש לו וקטור וייל מנורמה אפס. בפרט, הוא קשור קשר הדוק ל[[סריג ליץ']], וחבורת קונוויי <math>Co_1</math> נמצאת בראש חבורת האוטומורפיזמים שלו.{{הערה|name=con83|1=<span dir="ltr">J. H. Conway, The automorphism group of the 26-dimensional even unimodular Lorentzian lattice, J. Algebra 80 (1983), 159–163.</span>|כיווון=שמאל}}
+
+== בנייה ==
+נסמן ב-<math>\mathbb R^{m,n}</math> את המרחב הווקטורי <math>\mathbb R^{m+n}</math> מממד <math>m+n</math> עם המכפלה הפנימית של <math>(a_1,\dots,a_{m+n})</math> ו-<math>(b_1,\dots,b_{m+n})</math> הנתונה על ידי
+:<math>a_1b_1+\cdots+a_mb_m-a_{m+1}b_{m+1}-\cdots-a_{m+n}b_{m+n}.</math>
+הסריג <math>\mathrm{II}_{25,1}</math> מורכב מכל הווקטורים <math>(a_1,\dots,a_{26})</math> ב-<math>\mathbb R^{25,1}</math> שבהם כל ה-<math>a_i</math> שלמים או שכולם חצאי שלמים, וסכומם זוגי (בדקנו בחישוב שהסריג זוגי ושהדטרמיננטה של מטריצת הגראם של בסיס שלו היא <math>-1</math>).
+
+== חבורת השיקופים ==
+הסריג <math>\mathrm{II}_{25,1}</math> איזומורפי ל-<math>\Lambda\oplus H</math>, כאשר <math>\Lambda</math> סריג ליץ', ו-<math>H</math> הסריג הלורנצי הזוגי הדו-ממדי, הנוצר על ידי שני וקטורים <math>z,w</math> מנורמה 0 עם מכפלה פנימית <math>-1</math>, ושני המחוברים ניצבים זה לזה. לכן אפשר לכתוב את וקטורי <math>\mathrm{II}_{25,1}</math> בצורה <math>(\lambda,m,n)=\lambda+mz+nw</math>, עם <math>\lambda\in\Lambda</math> ו-<math>m,n</math> שלמים, כאשר הנורמה של <math>(\lambda,m,n)</math> היא <math>\lambda^2-2mn</math>. כדי לתת את האיזומורפיזם במפורש, נציב
+:<math>w=(0,1,2,3,\dots,22,23,24;70),\qquad z=(1,0,2,3,\dots,22,23,24;70),</math>
+כך שהמרחב <math>H</math> הנוצר על ידי <math>w</math> ו-<math>z</math> הוא הסריג הלורנצי הזוגי הדו-ממדי (הנורמה של <math>w</math> היא אפס בזכות הזהות <math>0^2+1^2+\cdots+24^2=70^2</math>). אז <math>H^\perp</math> איזומורפי ל-<math>w^\perp/w</math>, ומתקבלת אחת ההגדרות של <math>\Lambda</math>.{{הערה|name=cs82|1=<span dir="ltr">J. H. Conway, N. J. A. Sloane, Twenty-three constructions for the Leech lattice, Proc. Roy. Soc. A 381 (1982), 275–283.</span>|כיווון=שמאל}}
+
+קונוויי הראה שהשורשים (וקטורים מנורמה 2) שהמכפלה הפנימית שלהם עם <math>w=(0,0,1)</math> היא <math>-1</math> הם השורשים הפשוטים של חבורת השיקופים. אלה הם הווקטורים <math>(\lambda,1,\lambda^2/2-1)</math> עבור <math>\lambda</math> בסריג ליץ'. במילים אחרות, אפשר לזהות את השורשים הפשוטים עם נקודות סריג ליץ', ויתרה מזו, זוהי איזומטריה מקבוצת השורשים הפשוטים לסריג ליץ' (בדקנו בחישוב סמלי: <math>(r_\lambda-r_\mu)^2=|\lambda-\mu|^2</math>).
+
+חבורת השיקופים היא חבורת שיקופים היפרבולית הפועלת על המרחב ההיפרבולי מממד 25. לתחום היסודי של חבורת השיקופים יש <math>1+23+284</math> מסלולים של קודקודים:{{הערה|name=cps|1=<span dir="ltr">J. H. Conway, R. A. Parker, N. J. A. Sloane, The covering radius of the Leech lattice, Proc. Roy. Soc. A 380 (1982), 261–290.</span>|כיווון=שמאל}}
+* קודקוד אחד באינסוף, המתאים לווקטור וייל מנורמה 0.
+* 23 מסלולים של קודקודים באינסוף, שכל אחד מהם פוגש מספר סופי של פאות של התחום היסודי. קודקודים אלה מתאימים לחורים העמוקים של סריג ליץ', ו-23 המסלולים מתאימים ל-23 [[סריג נימאייר|סריגי נימאייר]] שאינם סריג ליץ'. השורשים הפשוטים הפוגשים קודקוד כזה יוצרים דיאגרמת דינקין אפינית מדרגה 24.
+* 284 מסלולים של קודקודים במרחב ההיפרבולי. הם מתאימים ל-284 המסלולים של החורים הרדודים של סריג ליץ'. השורשים הפשוטים הפוגשים כל אחד מהקודקודים האלה יוצרים דיאגרמת דינקין ספרית מדרגה 25.
+
+== חבורת האוטומורפיזמים ==
+קונוויי (1983) תיאר את חבורת האוטומורפיזמים <math>\mathrm{Aut}(\mathrm{II}_{25,1})</math> כך:
+* <math>\mathrm{Aut}(\mathrm{II}_{25,1})</math> היא המכפלה של חבורה מסדר 2 הנוצרת על ידי <math>-1</math> בתת-החבורה מאינדקס 2 <math>\mathrm{Aut}^+(\mathrm{II}_{25,1})</math> של האוטומורפיזמים השומרים על כיוון הזמן.
+* לחבורה <math>\mathrm{Aut}^+(\mathrm{II}_{25,1})</math> יש תת-חבורה נורמלית <math>\mathrm{Ref}</math>, הנוצרת על ידי השיקופים שבה, שהשורשים הפשוטים שלה מתאימים לווקטורים של סריג ליץ'.
+* החבורה <math>\mathrm{Aut}^+(\mathrm{II}_{25,1})/\mathrm{Ref}</math> איזומורפית לחבורת האוטומורפיזמים האפיניים של סריג ליץ' <math>\Lambda</math>, ולכן יש לה תת-חבורה נורמלית של הזזות האיזומורפית ל-<math>\Lambda\cong\mathbb Z^{24}</math>, והמנה איזומורפית לחבורת כל האוטומורפיזמים של סריג ליץ', שהיא כיסוי כפול של חבורת קונוויי <math>Co_1</math>, חבורה פשוטה ספורדית.
+
+== וקטורים ==
+כל וקטור שונה מאפס של <math>\mathrm{II}_{25,1}</math> אפשר לכתוב באופן יחיד ככפולה שלמה חיובית של וקטור פרימיטיבי, ולכן כדי לסווג את כל הווקטורים מספיק לסווג את הווקטורים הפרימיטיביים.
+* '''וקטורים מנורמה חיובית''': כל שני וקטורים פרימיטיביים מנורמה חיובית ושווה צמודים תחת חבורת האוטומורפיזמים.
+* '''וקטורים מנורמה אפס''': יש 24 מסלולים של וקטורים פרימיטיביים מנורמה 0, המתאימים ל-24 סריגי נימאייר. ההתאמה היא כזו: אם <math>z</math> וקטור מנורמה 0, הסריג <math>z^\perp/z</math> הוא סריג אונימודולרי זוגי בממד 24, ולכן הוא אחד מסריגי נימאייר. סריג נימאייר המתאים לווקטור וייל מנורמה 0 של חבורת השיקופים של <math>\mathrm{II}_{25,1}</math> הוא סריג ליץ'.
+* '''וקטורים מנורמה <math>-2</math>''': יש 121 מסלולים של וקטורים <math>v</math> מנורמה <math>-2</math>, המתאימים ל-121 מחלקות האיזומורפיזם של סריגים זוגיים <math>L</math> בממד 25 בעלי דטרמיננטה 2. בהתאמה זו, <math>L</math> איזומורפי למשלים הניצב של <math>v</math>.
+* '''וקטורים מנורמה <math>-4</math>''': יש 665 מסלולים של וקטורים <math>v</math> מנורמה <math>-4</math>, המתאימים ל-665 מחלקות האיזומורפיזם של סריגים אונימודולריים <math>L</math> בממד 25. בהתאמה זו, תת-הסריג מאינדקס 2 של הווקטורים הזוגיים של <math>L</math> איזומורפי למשלים הניצב של <math>v</math>.
+* '''וקטורים אחרים''': יש תיאורים דומים, אך מסובכים יותר ויותר, לווקטורים מנורמה <math>-2n</math> עבור <math>n=3,4,5,\dots</math>, ומספר המסלולים של וקטורים כאלה גדל מהר מאוד.
+
+== קוד ==
+הקוד בונה בסיס של הסריג בעזרת צורה נורמלית של הרמיט, בודק שהסריג זוגי ואונימודולרי, מוודא את תכונות <math>w</math> ו-<math>z</math>, ומחשב סמלית את הנורמות והמרחקים של השורשים הפשוטים:
+<div dir="ltr"><pre>
+from fractions import Fraction as Fr
+import sympy as sp
+import random
+
+n = 26
+def ip(a, b):                                   # inner product of signature (25, 1)
+    return sum(x * y for x, y in zip(a[:25], b[:25])) - a[25] * b[25]
+
+def in_II(v):
+    v = [Fr(x) for x in v]
+    ints = all(x.denominator == 1 for x in v)
+    halves = all(x.denominator == 2 for x in v)
+    return (ints or halves) and sum(v) % 2 == 0
+
+basis = []
+gens = []
+for i in range(25):                             # generators: e_i - e_(i+1), e_25 + e_26, and an all-halves vector
+    v = [0] * n; v[i], v[i + 1] = 1, -1
+    gens.append(v)
+gens.append([0] * 24 + [1, 1])
+gens.append([Fr(1, 2)] * 25 + [Fr(-1, 2)])      # coordinate sum 12
+from sympy.matrices.normalforms import hermite_normal_form
+H = hermite_normal_form(sp.Matrix([[2 * x for x in g] for g in gens]).T)   # columns span 2L
+basis = [[Fr(int(H[r, c]), 2) for r in range(n)] for c in range(H.shape[1])]
+gram = sp.Matrix(n, n, lambda i, j: ip(basis[i], basis[j]))
+print("basis vectors lie in II_25,1:", all(in_II(b) for b in basis))
+print("Gram determinant:", gram.det(), "  all norms even:", all(gram[i, i] % 2 == 0 for i in range(n)))
+coeffs = [[random.randint(-5, 5) for _ in range(n)] for _ in range(300)]
+vecs = [[sum(c[k] * basis[k][j] for k in range(n)) for j in range(n)] for c in coeffs]
+print("random lattice vectors: in II_25,1 and of even norm:", all(in_II(v) and ip(v, v) % 2 == 0 for v in vecs))
+
+w = list(range(25)) + [70]
+z = [1, 0] + list(range(2, 25)) + [70]
+print("w, z in the lattice:", in_II(w), in_II(z), "  w.w =", ip(w, w), " z.z =", ip(z, z), " w.z =", ip(w, z))
+print("0^2 + 1^2 + ... + 24^2 =", sum(k * k for k in range(25)), "= 70^2 =", 70 ** 2)
+
+# in coordinates (lambda, m, n) = lambda + m z + n w, the inner product is lambda.mu - m n' - n m'
+lam2, mu2, lammu = sp.symbols("lambda2 mu2 lambda_mu")
+def ip_H(a, b):                                  # a = (lambda.mu part, m, n), b = (_, m', n')
+    return a[0] - a[1] * b[2] - a[2] * b[1]
+r_lam = (lam2, 1, lam2 / 2 - 1)
+print("norm of the simple root (lambda, 1, lambda^2/2 - 1):", sp.simplify(ip_H(r_lam, r_lam)))
+print("its inner product with the Weyl vector (0, 0, 1):", ip_H((0, 1, lam2 / 2 - 1), (0, 0, 1)))
+diff = (lam2 - 2 * lammu + mu2, 0, (lam2 - mu2) / 2)     # r_lambda - r_mu = (lambda - mu, 0, (lambda^2 - mu^2)/2)
+print("(r_lambda - r_mu)^2 =", sp.expand(ip_H(diff, diff)), "= |lambda - mu|^2")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+basis vectors lie in II_25,1: True
+Gram determinant: -1   all norms even: True
+random lattice vectors: in II_25,1 and of even norm: True
+w, z in the lattice: True True   w.w = 0  z.z = 0  w.z = -1
+0^2 + 1^2 + ... + 24^2 = 4900 = 70^2 = 4900
+norm of the simple root (lambda, 1, lambda^2/2 - 1): 2
+its inner product with the Weyl vector (0, 0, 1): -1
+(r_lambda - r_mu)^2 = lambda2 - 2*lambda_mu + mu2 = |lambda - mu|^2
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">J. H. Conway, N. J. A. Sloane, Sphere packings, lattices and groups, 3rd ed., Springer (1999).</span>
+* <span dir="ltr">W. Ebeling, Lattices and codes, revised ed., Vieweg (2002).</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]
+[[קטגוריה:תבניות ריבועיות]]

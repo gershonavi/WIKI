@@ -818,7 +818,7 @@ Additive number theory:
 - [x] Coxeter–Todd lattice
 - [ ] Double lattice
 - [x] Ehrhart polynomial
-- [ ] II25,1
+- [x] II25,1
 - [x] Integer lattice
 - [ ] Integer points in convex polyhedra
 - [x] Kemnitz's conjecture
