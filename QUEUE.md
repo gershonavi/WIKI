@@ -1140,7 +1140,7 @@ Additive number theory:
 - [x] Stern prime
 - [x] Strong prime
 - [x] Williams number
-- [ ] Algebraic-group factorization algorithm
+- [x] Algebraic-group factorization algorithm
 - [x] Euler's factorization method
 - [x] Factor base
 - [x] Fermat's factorization method
