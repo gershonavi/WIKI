@@ -1,0 +1,56 @@
+ב[[מתמטיקה]], ובפרט באלגברה, '''חבורה פרו-פתירה''' (באנגלית: '''prosolvable group''') היא חבורה האיזומורפית ל[[מערכת פרויקטיבית|גבול ההפוך]] של מערכת הפוכה של [[חבורה פתירה|חבורות פתירות]]. באופן שקול, [[חבורה פרו-סופית]] היא פרו-פתירה אם כל סביבה פתוחה של האיבר הנייטרלי מכילה [[תת-חבורה נורמלית]] פתוחה ש[[חבורת מנה|חבורת המנה]] לפיה פתירה.{{הערה|name=open|1=<span dir="ltr">The English article states the equivalent condition for a group "viewed as a topological group", requiring only "a normal subgroup" in every open neighbourhood of the identity. The equivalence is for profinite groups, and the normal subgroup has to be open (otherwise the trivial subgroup, with quotient the whole group, could be taken whenever the group is solvable as an abstract group, and the condition would say nothing about non-profinite topological groups).</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+יהי <math>p</math> ראשוני, ונסמן ב-<math>\mathbb Q_p</math> את שדה ה[[מספר p-אדי|מספרים ה-p-אדיים]]. חבורת גלואה <math>\operatorname{Gal}(\overline{\mathbb Q}_p/\mathbb Q_p)</math>, כאשר <math>\overline{\mathbb Q}_p</math> הסגור האלגברי של <math>\mathbb Q_p</math>, פרו-פתירה. הסיבה היא שלכל הרחבת גלואה סופית <math>L</math> של <math>\mathbb Q_p</math> אפשר לכתוב את חבורת גלואה כ[[מכפלה חצי ישרה]]
+: <math>\operatorname{Gal}(L/\mathbb Q_p)=(R\rtimes Q)\rtimes P,</math>
+כאשר <math>P</math> ציקלית מסדר <math>f</math> (חבורת ההרחבה הבלתי מסועפת), <math>Q</math> ציקלית מסדר המחלק את <math>p^f-1</math> (הסיעוף המתון), ו-<math>R</math> [[חבורת p|חבורה מסדר חזקה של p]] (הסיעוף הפראי). לכן <math>\operatorname{Gal}(L/\mathbb Q_p)</math> פתירה.{{הערה|<span dir="ltr">N. Boston, The Proof of Fermat's Last Theorem, University of Wisconsin Press (2003).</span>|כיווון=שמאל}}
+
+הקוד בונה את חבורת גלואה של <math>\mathbb Q_p(\zeta_n,p^{1/n})/\mathbb Q_p</math> (עבור <math>p\nmid n</math>, הרחבה בסיעוף מתון), שהיא <math>\mathbb Z/n\rtimes\mathbb Z/f</math> עם <math>f</math> הסדר של <math>p</math> מודולו <math>n</math>, כשהפרובניוס <math>\sigma</math> פועל על יוצר האינרציה <math>\tau</math> לפי <math>\sigma\tau\sigma^{-1}=\tau^p</math>, ומחשב את הסדרה הנגזרת שלה: היא מגיעה לחבורה הטריוויאלית. לעומת זאת, לחבורה <math>S_5</math>, חבורת גלואה של <math>x^5-x-1</math> מעל <math>\mathbb Q</math>, הסדרה הנגזרת נעצרת ב-<math>A_5</math>, ולכן היא אינה חבורת גלואה של אף הרחבה של <math>\mathbb Q_p</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Galois groups of finite extensions of Q_p are solvable: Gal(L/Q_p) = (R x| Q) x| P.
+# Example: L = Q_p(zeta_n, p^(1/n)) with p not dividing n is tamely ramified; its Galois group is
+# Z/n x| Z/f (f = order of p mod n), the Frobenius acting on the inertia generator by tau -> tau^p.
+from sympy.combinatorics import PermutationGroup, Permutation
+from sympy.combinatorics.named_groups import SymmetricGroup
+from sympy import n_order
+
+def tame_group(n, p):
+    f = n_order(p, n)
+    elems = [(a, b) for a in range(n) for b in range(f)]
+    idx = {e: i for i, e in enumerate(elems)}
+    def mul(x, y): return ((x[0] + pow(p, x[1], n) * y[0]) % n, (x[1] + y[1]) % f)
+    tau, sigma = (1, 0), (0, 1)
+    perm = lambda g: Permutation([idx[mul(g, e)] for e in elems])
+    return PermutationGroup([perm(tau), perm(sigma)]), f, mul, tau, sigma
+for n, p in ((4, 3), (5, 2), (7, 3), (9, 2), (8, 5)):
+    G, f, mul, tau, sigma = tame_group(n, p)
+    sigma_inv = (0, (f - 1) % f)
+    rel = mul(mul(sigma, tau), sigma_inv) == tuple(x for x in ((pow(p, 1, n)) % n, 0))
+    series = [H.order() for H in G.derived_series()]
+    print("n = %d, p = %d: |Gal| = %d = n f (f = %d), sigma tau sigma^-1 = tau^p: %s, derived series orders %s, solvable: %s, abelian: %s"
+          % (n, p, G.order(), f, rel, series, G.is_solvable, G.is_abelian))
+# by contrast, S_5 (the Galois group over Q of x^5 - x - 1) is not solvable, so it is not the Galois group of any extension of Q_p
+S5 = SymmetricGroup(5)
+print("S_5: derived series orders", [H.order() for H in S5.derived_series()], "solvable:", S5.is_solvable)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n = 4, p = 3: |Gal| = 8 = n f (f = 2), sigma tau sigma^-1 = tau^p: True, derived series orders [8, 2, 1], solvable: True, abelian: False
+n = 5, p = 2: |Gal| = 20 = n f (f = 4), sigma tau sigma^-1 = tau^p: True, derived series orders [20, 5, 1], solvable: True, abelian: False
+n = 7, p = 3: |Gal| = 42 = n f (f = 6), sigma tau sigma^-1 = tau^p: True, derived series orders [42, 7, 1], solvable: True, abelian: False
+n = 9, p = 2: |Gal| = 54 = n f (f = 6), sigma tau sigma^-1 = tau^p: True, derived series orders [54, 9, 1], solvable: True, abelian: False
+n = 8, p = 5: |Gal| = 16 = n f (f = 2), sigma tau sigma^-1 = tau^p: True, derived series orders [16, 2, 1], solvable: True, abelian: False
+S_5: derived series orders [120, 60] solvable: False
+</pre></div>
+
+== ראו גם ==
+* [[חבורה פרו-סופית]]
+* [[חבורה פתירה]]
+* [[תורת גלואה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת החבורות]]

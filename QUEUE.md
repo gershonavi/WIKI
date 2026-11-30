@@ -543,7 +543,7 @@ Additive number theory:
 - [x] Prime signature
 - [x] Primefree sequence
 - [x] Primon gas
-- [ ] Prosolvable group
+- [x] Prosolvable group
 - [x] Prouhet–Thue–Morse constant
 - [x] Q-Pochhammer symbol
 - [x] Quadratic irrational number
