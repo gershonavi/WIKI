@@ -1166,7 +1166,7 @@ Additive number theory:
 - [x] Hesse pencil
 - [x] Hessian form of an elliptic curve
 - [ ] Igusa variety
-- [ ] J-line
+- [x] J-line
 - [x] Jacobian curve
 - [ ] Level structure (algebraic geometry)
 - [ ] Moduli stack of elliptic curves
