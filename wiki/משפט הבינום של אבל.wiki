@@ -1,0 +1,36 @@
+'''משפט הבינום של אבל''' (באנגלית: '''Abel's binomial theorem'''), הקרוי על שם [[נילס הנריק אבל]], הוא זהות מתמטית העוסקת בסכומים של [[מקדם בינומי|מקדמים בינומיים]]. לפיו
+:<math>\sum_{k=0}^m\binom mk(w+m-k)^{m-k-1}(z+k)^k=w^{-1}(z+w+m)^m.</math>
+
+== דוגמה ==
+=== המקרה m = 2 ===
+:<math>\begin{align}&\binom20(w+2)^1(z+0)^0+\binom21(w+1)^0(z+1)^1+\binom22(w+0)^{-1}(z+2)^2\\&=(w+2)+2(z+1)+\frac{(z+2)^2}w\\&=\frac{(z+w+2)^2}w.\end{align}</math>
+(הקוד בדוגמה מוודא את הזהות באופן סימבולי לכל <math>0\le m\le8</math>.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import symbols, binomial, simplify, together, factor
+w, z = symbols("w z")
+def lhs(m): return sum(binomial(m, k) * (w + m - k)**(m - k - 1) * (z + k)**k for k in range(m + 1))
+for m in range(0, 9):
+    print("m = %d: identity holds:" % m, simplify(lhs(m) - (z + w + m)**m / w) == 0)
+print("m = 2, left side:", lhs(2), "=", factor(together(lhs(2))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+m = 0: identity holds: True
+m = 1: identity holds: True
+m = 2: identity holds: True
+m = 3: identity holds: True
+m = 4: identity holds: True
+m = 5: identity holds: True
+m = 6: identity holds: True
+m = 7: identity holds: True
+m = 8: identity holds: True
+m = 2, left side: w + 2*z + 4 + (z + 2)**2/w = (w + z + 2)**2/w
+</pre></div>
+
+== ראו גם ==
+* [[הבינום של ניוטון]]
+* [[מקדם בינומי]]
+
+[[קטגוריה:זהויות מתמטיות]]
