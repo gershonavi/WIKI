@@ -1,0 +1,95 @@
+ב[[מתמטיקה]], '''גאודזה ראשונית''' (באנגלית: '''Prime geodesic''') על משטח היפרבולי היא גאודזה סגורה פרימיטיבית – גאודזה שהיא עקומה סגורה ושעוברת על התמונה שלה פעם אחת בדיוק. גאודזות ראשוניות ממלאות, עבור משטחים היפרבוליים, תפקיד המקביל לתפקיד ה[[מספר ראשוני|מספרים הראשוניים]] בתורת המספרים: כל גאודזה סגורה מתקבלת על ידי חזרה על גאודזה ראשונית מספר פעמים, וקצב הגידול של מספר הגאודזות הראשוניות מתואר על ידי '''משפט הגאודזות הראשוניות''', המקביל ל[[משפט המספרים הראשוניים]].{{הערה|name=wp|1=<span dir="ltr">Prime geodesic, English Wikipedia.</span>|כיווון=שמאל}}
+
+== גאודזות סגורות ומחלקות צמידות ==
+תהי <math>\Gamma</math> תת-חבורה בדידה של <math>PSL_2(\mathbb R)</math>, הפועלת על חצי המישור העליון <math>\mathbb H</math> (מודל של [[גאומטריה היפרבולית|המישור ההיפרבולי]]), ונתבונן במשטח המנה <math>M=\Gamma\backslash\mathbb H</math>. איבר <math>\gamma\in\Gamma</math> נקרא '''היפרבולי''' אם <math>|\operatorname{tr}\gamma|\gt2</math>; זה קורה אם ורק אם יש לו שתי נקודות שבת ממשיות שונות. במקרה זה <math>\gamma</math> צמוד למטריצה אלכסונית <math>\operatorname{diag}(\lambda,\lambda^{-1})</math> עם <math>\lambda\gt1</math>, והוא פועל כ"הזזה" לאורך הגאודזה (חצי המעגל) המחברת את שתי נקודות השבת שלו. המספר <math>N(\gamma)=\lambda^2</math> נקרא ה'''נורמה''' של <math>\gamma</math>, ואורך הגאודזה הסגורה המתאימה במשטח <math>M</math> הוא <math>\log N(\gamma)</math>.
+
+אפשר להראות שזה נותן התאמה חד-חד-ערכית בין הגאודזות הסגורות על <math>\Gamma\backslash\mathbb H</math> לבין מחלקות הצמידות ההיפרבוליות ב-<math>\Gamma</math>. הגאודזות הראשוניות הן אלה שעוברות על התמונה שלהן פעם אחת בלבד; מבחינה אלגברית, הן מתאימות למחלקות צמידות היפרבוליות '''פרימיטיביות''' – מחלקות <math>\{\gamma\}</math> כך ש-<math>\gamma</math> אינו חזקה לא טריוויאלית של איבר אחר של <math>\Gamma</math>.
+
+== משפט הגאודזות הראשוניות ==
+יהי <math>\pi(x)</math> מספר הגאודזות הראשוניות שהנורמה שלהן לכל היותר <math>x</math> (כלומר שאורכן לכל היותר <math>\log x</math>). עבור משטח היפרבולי בעל שטח סופי,
+:<math>\pi(x)\sim\frac x{\log x}\qquad(x\to\infty).</math>
+באופן שקול, מספר הגאודזות הראשוניות שאורכן לכל היותר <math>L</math> הוא אסימפטוטית <math>e^L/L</math>. התוצאה מיוחסת בדרך כלל ל[[אטלה סלברג]]; היינץ הובר נתן ב-1959 גרסה עם איבר שארית עבור משטחים קומפקטיים:
+:<math>\pi(x)=\operatorname{Li}(x)+\sum_{j}\operatorname{Li}(x^{s_j})+O\left(\frac{x^{3/4}}{\log x}\right),</math>
+כאשר <math>s_j\in(1/2,1)</math> קשורים לערכים העצמיים הקטנים של הלפלסיאן על המשטח.{{הערה|1=<span dir="ltr">H. Huber, Zur analytischen Theorie hyperbolischer Raumformen und Bewegungsgruppen, Math. Ann. 138 (1959); see also arXiv:2611.08165, introduction.</span>|כיווון=שמאל}} כמו שאפסי [[פונקציית זטא של רימן]] שולטים באיבר השגיאה במשפט המספרים הראשוניים, כך האפסים של [[פונקציית זטא של סלברג]],
+:<math>Z(s)=\prod_{\{\gamma_0\}}\prod_{k=0}^\infty\left(1-N(\gamma_0)^{-s-k}\right),</math>
+שולטים באיבר השגיאה במשפט הגאודזות הראשוניות. הכלי המרכזי בהוכחה הוא [[נוסחת העקבה של סלברג]], שבה הגאודזות הסגורות מופיעות בצד הגאומטרי.
+
+== המשטח המודולרי ומספרי מחלקה ==
+עבור החבורה המודולרית <math>\Gamma=PSL_2(\mathbb Z)</math> לגאודזות הסגורות יש משמעות אריתמטית: האורכים שלהן מתאימים לרגולטורים של שדות ריבועיים ממשיים, וכל אורך מופיע עם ריבוי השווה ל[[חבורת מחלקות האידיאלים|מספר המחלקה]]. במפורש, מחלקה פרימיטיבית היפרבולית עם עקבה <math>t</math> מתאימה לפתרון היסודי <math>(t,u)</math> של [[משוואת פל]] <math>t^2-du^2=4</math> עבור דיסקרימיננטה <math>d\gt0</math>, הנורמה שלה היא <math>\varepsilon_d^2</math> כאשר <math>\varepsilon_d=\frac{t+u\sqrt d}2</math>, ויש בדיוק <math>h(d)</math> מחלקות כאלה – מספר המחלקות של תבניות ריבועיות בינאריות פרימיטיביות מדיסקרימיננטה <math>d</math>. לכן משפט הגאודזות הראשוניות עבור <math>PSL_2(\mathbb Z)</math> הוא משפט על ממוצע מספרי מחלקה:
+:<math>\sum_{\varepsilon_d\le x}h(d)\sim\operatorname{Li}(x^2).</math>
+פיטר סרנק השתמש בקשר הזה (1982) כדי לחשב את הממוצע של מספרי המחלקה של שדות ריבועיים ממשיים כאשר מסדרים אותם לפי גודל הרגולטור.{{הערה|name=sy|1=<span dir="ltr">K. Soundararajan, M. P. Young, The prime geodesic theorem, J. reine angew. Math. 676 (2013), arXiv:1011.5486; P. Sarnak, Class numbers of indefinite binary quadratic forms, J. Number Theory 15 (1982).</span>|כיווון=שמאל}} איבר השגיאה עבור <math>PSL_2(\mathbb Z)</math> שופר על ידי איוואניץ (<math>x^{35/48+\varepsilon}</math>) ועל ידי סאונדרראג'אן ויאנג (<math>x^{25/36+\varepsilon}</math>).{{הערה|name=sy}}
+
+הגאודזה הראשונית הקצרה ביותר על המשטח המודולרי מתאימה ל-<math>d=5</math>, <math>t=3</math>: הנורמה שלה היא <math>\left(\frac{3+\sqrt5}2\right)^2=\varphi^4\approx6.854</math>, כאשר <math>\varphi</math> הוא [[יחס הזהב]], ואורכה <math>4\log\varphi\approx1.925</math>. חישוב ישיר של מספר המחלקות הפרימיטיביות, דרך הדיסקרימיננטות <math>d</math> ומספרי המחלקה <math>h(d)</math> (באמצעות מחזורים של תבניות מצומצמות), נותן <math>\pi(10^5)=9558</math>, לעומת <math>\operatorname{Li}(10^5)\approx9630</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import isqrt, gcd
+from sympy import divisors
+import mpmath as mp
+
+def reduced_forms(d):
+    """primitive reduced indefinite forms (a,b,c), b^2-4ac = d: 0 < b < sqrt d, sqrt d - b < 2|a| < sqrt d + b"""
+    sd, forms = mp.sqrt(d), []
+    for b in range(1, isqrt(d) + 1):
+        if (b - d) % 2 or b * b >= d:
+            continue
+        m = (d - b * b) // 4                      # m = -ac > 0
+        for a in divisors(m):
+            for A, C in ((a, -m // a), (-a, m // a)):
+                if sd - b < 2 * abs(A) < sd + b and gcd(gcd(abs(A), b), abs(C)) == 1:
+                    forms.append((A, b, C))
+    return forms
+
+def rho(f, d):
+    a, b, c = f
+    sd, C = mp.sqrt(d), abs(c)
+    bp = -b + 2 * C * int(mp.floor((sd + b) / (2 * C)))
+    while bp > sd:
+        bp -= 2 * C
+    while bp < sd - 2 * C:
+        bp += 2 * C
+    return (c, bp, (bp * bp - d) // (4 * c))
+
+def class_number(d):
+    """number of SL_2(Z)-classes of primitive forms of discriminant d = number of cycles of reduced forms"""
+    F, cycles = set(reduced_forms(d)), 0
+    while F:
+        f = F.pop()
+        cycles += 1
+        g = rho(f, d)
+        while g != f:
+            F.discard(g)
+            g = rho(g, d)
+    return cycles
+
+T = 400                                           # traces up to T, norms up to about T^2
+fundamental = {}
+for t in range(3, T + 1):
+    m = t * t - 4
+    for u in range(1, isqrt(m) + 1):
+        if m % (u * u) == 0:
+            d = m // (u * u)
+            if d % 4 in (0, 1) and isqrt(d) ** 2 != d and d not in fundamental:
+                fundamental[d] = (t, u)           # smallest t: the fundamental solution of t^2 - d u^2 = 4
+
+geodesics = sorted((float(((t + u * mp.sqrt(d)) / 2) ** 2), class_number(d), d) for d, (t, u) in fundamental.items())
+print("shortest: norm %.4f (d = %d, h = %d), length %.4f" % (geodesics[0][0], geodesics[0][2], geodesics[0][1], mp.log(geodesics[0][0])))
+print("first discriminants with h(d):", [(d, h) for N, h, d in geodesics[:8]])
+for X in [10 ** 3, 10 ** 4, 10 ** 5]:
+    pi = sum(h for N, h, d in geodesics if N <= X)
+    print("pi(%d) = %d   Li = %.1f   ratio %.4f   x/log x = %.1f" % (X, pi, mp.li(X), pi / mp.li(X), X / mp.log(X)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+shortest: norm 6.8541 (d = 5, h = 1), length 1.9248
+first discriminants with h(d): [(5, 1), (12, 2), (21, 2), (8, 1), (32, 2), (45, 2), (60, 4), (77, 2)]
+pi(1000) = 155   Li = 177.6   ratio 0.8727   x/log x = 144.8
+pi(10000) = 1214   Li = 1246.1   ratio 0.9742   x/log x = 1085.7
+pi(100000) = 9558   Li = 9629.8   ratio 0.9925   x/log x = 8685.9
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות זטא]]
+[[קטגוריה:תבניות ריבועיות]]

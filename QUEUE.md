@@ -539,7 +539,7 @@ Additive number theory:
 - [x] Paley graph
 - [x] Persistence of a number
 - [x] Poussin proof
-- [ ] Prime geodesic
+- [x] Prime geodesic
 - [x] Prime signature
 - [x] Primefree sequence
 - [x] Primon gas
