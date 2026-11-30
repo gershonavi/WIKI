@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1010)
+## ערכים (1011)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -551,6 +551,7 @@
 * [מספר טאו](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%90%D7%95.md) – Refactorable number
 * [מספר טוטיינט דליל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%93%D7%9C%D7%99%D7%9C.md) – Sparsely totient number
 * [מספר טוטיינט משוכלל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C.md) – Perfect totient number
+* [מספר טטראדי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%98%D7%A8%D7%90%D7%93%D7%99.md) – Tetradic number
 * [מספר טפילי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%A4%D7%99%D7%9C%D7%99.md) – Parasitic number
 * [מספר טריזי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%98%D7%A8%D7%99%D7%96%D7%99.md) – Sphenic number
 * [מספר לא שגרתי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9C%D7%90%20%D7%A9%D7%92%D7%A8%D7%AA%D7%99.md) – Unusual number

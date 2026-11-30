@@ -1058,7 +1058,7 @@ Additive number theory:
 - [ ] Reverse divisible number
 - [ ] Schizophrenic number
 - [ ] Self-descriptive number
-- [ ] Tetradic number
+- [x] Tetradic number
 - [ ] Transposable integer
 - [x] Truncatable prime
 - [ ] Baum–Sweet sequence
