@@ -1,0 +1,65 @@
+'''המשולש של הוסויה''' (באנגלית: '''Hosoya's triangle'''; במקור "משולש פיבונאצ'י", סדרה A058071 ב-OEIS) הוא סידור משולש של מספרים (כמו [[משולש פסקל]]) המבוסס על [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]]. כל מספר הוא סכום שני המספרים שמעליו באלכסון השמאלי או באלכסון הימני. השורות הראשונות הן:
+<div dir="ltr" style="text-align:center"><pre>
+                1
+              1   1
+            2   1   2
+          3   2   2   3
+        5   3   4   3   5
+      8   5   6   6   5   8
+   13   8  10   9  10   8  13
+</pre></div>
+
+== שם ==
+השם "משולש פיבונאצ'י" שימש גם למשולשים המורכבים ממספרי פיבונאצ'י או ממספרים קשורים, ולמשולשים שאורכי צלעותיהם מספרי פיבונאצ'י ושטחם שלם, ולכן הוא דו-משמעי.
+
+== נוסחת נסיגה ==
+המספרים במשולש מקיימים את [[נוסחת נסיגה|נוסחאות הנסיגה]]
+:<math>H(0,0)=H(1,0)=H(1,1)=H(2,1)=1</math>
+ו-
+:<math>H(n,j)=H(n-1,j)+H(n-2,j)=H(n-1,j-1)+H(n-2,j-2).</math>
+
+== הקשר למספרי פיבונאצ'י ==
+האיברים במשולש מקיימים את הזהות
+:<math>H(n,i)=F(i+1)\cdot F(n-i+1).</math>
+לכן שני האלכסונים החיצוניים הם מספרי פיבונאצ'י (<math>H(n,0)=F(n+1)</math>), והמספרים על הקו האנכי האמצעי הם ריבועי מספרי פיבונאצ'י (<math>H(2m,m)=F(m+1)^2</math>). גם שני האלכסונים הסמוכים להם הם מספרי פיבונאצ'י (<math>H(n,1)=F(2)F(n)=F(n)</math>). כל שאר המספרים במשולש הם מכפלות של שני מספרי פיבונאצ'י שונים הגדולים מ-1.{{הערה|name=diag|1=בערך האנגלי נאמר שכל המספרים שאינם על שני האלכסונים החיצוניים או על הקו האמצעי הם מכפלות של שני מספרי פיבונאצ'י שונים הגדולים מ-1. האיברים <span dir="ltr"><math>H(n,1)=H(n,n-1)=F(n)</math></span> הם מכפלות של <span dir="ltr"><math>F(2)=1</math></span> במספר פיבונאצ'י, כך שהטענה נכונה רק לאיברים עם <span dir="ltr"><math>2\le i\le n-2</math></span>.}} סכומי השורות הם מספרי פיבונאצ'י הקונבולוציוניים הראשונים: סכום השורה ה-<math>n</math> הוא <math>\sum_{k}F(k)F(n+2-k)</math>, כלומר 1, 2, 5, 10, 20, 38, 71, 130, …{{הערה|name=koshy|1=<span dir="ltr">T. Koshy, Fibonacci and Lucas Numbers with Applications, Wiley (2001), ch. "Hosoya's Triangle", 187–195.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+F = [0, 1]
+while len(F) < 60: F.append(F[-1] + F[-2])
+N = 30
+H = {}
+for n in range(N):                      # build the triangle from the recurrence alone
+    for j in range(n + 1):
+        if (n, j) in ((0, 0), (1, 0), (1, 1), (2, 1)): H[n, j] = 1
+        elif j <= n - 2: H[n, j] = H[n - 1, j] + H[n - 2, j]
+        else: H[n, j] = H[n - 1, j - 1] + H[n - 2, j - 2]
+for n in range(8):
+    print(" " * 3 * (7 - n) + "".join("%6d" % H[n, j] for j in range(n + 1)))
+print("both recurrences hold where defined:",
+      all(H[n, j] == H[n-1, j] + H[n-2, j] for n in range(2, N) for j in range(n - 1)) and
+      all(H[n, j] == H[n-1, j-1] + H[n-2, j-2] for n in range(2, N) for j in range(2, n + 1)))
+print("H(n,i) = F(i+1) F(n-i+1):", all(H[n, i] == F[i + 1] * F[n - i + 1] for n in range(N) for i in range(n + 1)))
+print("outermost diagonals H(n,0) = F(n+1):", all(H[n, 0] == F[n + 1] for n in range(N)))
+print("next diagonals H(n,1) = F(n) are also Fibonacci numbers:", all(H[n, 1] == F[n] for n in range(1, N)))
+print("middle entries H(2m,m) = F(m+1)^2:", all(H[2*m, m] == F[m + 1]**2 for m in range(N // 2)))
+fibset = set(F[3:])
+other = [(n, i) for n in range(N) for i in range(2, n - 1) if 2 * i != n]
+print("entries with 2 <= i <= n-2, off the middle, are products of two distinct Fibonacci numbers > 1:",
+      all(F[i+1] in fibset and F[n-i+1] in fibset and F[i+1] != F[n-i+1] for n, i in other))
+conv = [sum(F[k] * F[n - k] for k in range(n + 1)) for n in range(N + 2)]
+print("row sums:", [sum(H[n, j] for j in range(n + 1)) for n in range(10)], "; convolved Fibonacci numbers:", conv[:12])
+print("row n sum = sum_k F(k) F(n+2-k):", all(sum(H[n, j] for j in range(n + 1)) == conv[n + 2] for n in range(N)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+</pre></div>
+
+== ראו גם ==
+* [[משולש פסקל]]
+* [[הכללות של מספרי פיבונאצ'י]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]

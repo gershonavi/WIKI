@@ -1075,7 +1075,7 @@ Additive number theory:
 - [ ] Fibonacci cube
 - [ ] Fibonacci polynomials
 - [ ] Fibonorial
-- [ ] Hosoya's triangle
+- [x] Hosoya's triangle
 - [ ] Lucas pseudoprime
 - [ ] Negafibonacci coding
 - [ ] Ring lemma
