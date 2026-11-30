@@ -784,7 +784,7 @@ Additive number theory:
 - [x] Pi prime
 - [x] Pillai sequence
 - [x] Poly-Bernoulli number
-- [ ] Power of 10
+- [x] Power of 10
 - [x] Pronic number
 - [ ] Rauzy fractal
 - [x] Recamán's sequence
