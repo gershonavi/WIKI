@@ -1,0 +1,64 @@
+ב[[תורת המספרים]], '''ההוכחה של פוסן''' (באנגלית: '''Poussin proof''') היא ההוכחה של זהות הקשורה לחלק השברי של מנה, שבה מופיע [[קבוע אוילר-מסקרוני]] <math>\gamma</math>.{{הערה|name=wp|1=<span dir="ltr">Poussin proof, English Wikipedia; C.-J. de la Vallée Poussin, untitled communication, Annales de la Société Scientifique de Bruxelles 22 (1898), 84–90, cited in E. W. Weisstein, "Euler–Mascheroni Constant", MathWorld.</span>|כיווון=שמאל}}
+
+== הרקע: הממוצע של דיריכלה ==
+פטר גוסטב לז'ן דיריכלה הוכיח נוסחה מקורבת לממוצע של מספר המחלקים של כל המספרים מ-1 עד <math>n</math>:
+:<math>\frac1n\sum_{k=1}^n d(k)=\log n+2\gamma-1+O\left(\frac1{\sqrt n}\right)</math>
+(ראו [[בעיית המחלקים של דיריכלה]]). מכיוון ש-<math>\sum_{k\le n}d(k)=\sum_{k\le n}\lfloor n/k\rfloor</math>, ו-<math>\sum_{k\le n}n/k=n(\log n+\gamma)+O(1)</math>, נובע מכאן שהממוצע של החלקים השבריים <math>\{n/k\}=n/k-\lfloor n/k\rfloor</math> על פני כל <math>k\le n</math> שואף ל-<math>1-\gamma</math>:
+:<math>\lim_{n\to\infty}\frac1n\sum_{k=1}^n\left\{\frac nk\right\}=1-\gamma\approx0.4228.</math>
+באופן שקול, אם מחלקים מספר גדול <math>n</math> בכל המספרים עד <math>n</math>, הממוצע של הכמות שבה המנה "חסרה" עד למספר השלם הבא שואף ל-<math>\gamma</math>.
+
+== משפט דה לה ואלה פוסן ==
+[[שארל דה לה ואלה פוסן]] הוכיח ב-1898 את אותה תופעה כאשר מחלקים רק ב[[מספר ראשוני|מספרים ראשוניים]]: אם מחלקים מספר גדול <math>n</math> בכל הראשוניים עד <math>n</math>, אז הממוצע של השבר שבו המנה חסרה עד למספר השלם הבא שואף ל-<math>\gamma</math>:
+:<math>\lim_{n\to\infty}\frac1{\pi(n)}\sum_{p\le n}\left(\left\lceil\frac np\right\rceil-\frac np\right)=\gamma,</math>
+כאשר <math>\pi(n)</math> היא פונקציית ספירת הראשוניים. לכן גם הממוצע של <math>\{n/p\}</math> על פני הראשוניים <math>p\le n</math> (שאינם מחלקים את <math>n</math>) שואף ל-<math>1-\gamma</math>.
+
+תוצאה זו מפתיעה במבט ראשון: מספר הראשוניים עד <math>n</math> הוא בערך <math>n/\log n</math> בלבד, ובכל זאת הם מתנהגים, מבחינת החלקים השבריים, בדיוק כמו כל המספרים. הסבר אינטואיטיבי: רוב הראשוניים עד <math>n</math> גדולים מ-<math>\sqrt n</math>, ולכן המנה <math>n/p</math> קטנה יחסית, והתפלגות הראשוניים בקטעים <math>(n/(m+1),n/m]</math> נקבעת על ידי [[משפט המספרים הראשוניים]].
+
+== חישוב ==
+ההתכנסות עבור הראשוניים איטית הרבה יותר מאשר עבור כל המספרים. החישוב נותן (בדקנו בחישוב):
+{| class="wikitable" style="text-align:center"
+! <math>n</math> !! <math>10^4</math> !! <math>10^5</math> !! <math>10^6</math> !! <math>10^7</math> !! <math>10^8</math>
+|-
+! הממוצע על הראשוניים <math>p\le n</math>
+| 0.56664 || 0.56951 || 0.57168 || 0.57239 || 0.57298
+|}
+לעומת <math>\gamma=0.57722\ldots</math>. הממוצע המקביל על פני כל <math>k\le n</math> הוא כבר 0.57669 עבור <math>n=10^4</math> ו-0.57726 עבור <math>n=10^6</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange
+from math import log
+
+gamma = 0.5772156649015329
+
+def shortfall_primes(n):
+    ps = list(primerange(2, n + 1))
+    return sum(((-n) % p) / p for p in ps) / len(ps)       # ceil(n/p) - n/p
+
+def shortfall_all(n):
+    return sum(((-n) % k) / k for k in range(1, n + 1)) / n
+
+for n in [10 ** 4, 10 ** 5, 10 ** 6]:
+    print("n = %8d   primes: %.5f   all k: %.5f   gamma = %.5f" % (n, shortfall_primes(n), shortfall_all(n), gamma))
+
+# Dirichlet: (1/n) sum_{k<=n} d(k) = log n + 2 gamma - 1 + O(n^-1/2)
+n = 10 ** 6
+D = sum(n // k for k in range(1, n + 1))
+print("divisor average:", round(D / n, 5), "  log n + 2 gamma - 1 =", round(log(n) + 2 * gamma - 1, 5))
+frac = sum((n % k) / k for k in range(1, n + 1)) / n
+print("average of {n/k}:", round(frac, 5), "  1 - gamma =", round(1 - gamma, 5))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n =    10000   primes: 0.56664   all k: 0.57669   gamma = 0.57722
+n =   100000   primes: 0.56951   all k: 0.57699   gamma = 0.57722
+n =  1000000   primes: 0.57168   all k: 0.57726   gamma = 0.57722
+divisor average: 13.97003   log n + 2 gamma - 1 = 13.96994
+average of {n/k}: 0.42269   1 - gamma = 0.42278
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת המספרים]]
+[[קטגוריה:קבועים מתמטיים]]

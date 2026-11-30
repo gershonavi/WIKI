@@ -538,7 +538,7 @@ Additive number theory:
 - [ ] P-adic Teichmüller theory
 - [x] Paley graph
 - [x] Persistence of a number
-- [ ] Poussin proof
+- [x] Poussin proof
 - [ ] Prime geodesic
 - [x] Prime signature
 - [x] Primefree sequence
