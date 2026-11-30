@@ -937,7 +937,7 @@ Additive number theory:
 - [ ] Koecher–Maass series
 - [ ] Manin obstruction
 - [ ] Mazur's control theorem
-- [ ] Minimal prime (recreational mathematics)
+- [x] Minimal prime (recreational mathematics)
 - [ ] Miyawaki lift
 - [ ] Multimagic cube
 - [ ] Octic reciprocity
