@@ -18,7 +18,7 @@
 
 גלייזר נתן נוסחה אסימפטוטית להיפר-עצרת, בדומה ל[[נוסחת סטירלינג]] לעצרת:{{הערה|name=sum}}{{הערה|1=<span dir="ltr">J. W. L. Glaisher, On the product 1<sup>1</sup>.2<sup>2</sup>.3<sup>3</sup>... n<sup>n</sup>, Messenger of Mathematics 7 (1877), 43–47.</span>|כיווון=שמאל}}
 :<math>H(n)=A\,n^{(6n^2+6n+1)/12}e^{-n^2/4}\left(1+\frac1{720n^2}-\frac{1433}{7257600n^4}+\cdots\right),</math>
-כאשר <math>A\approx1.28243</math> הוא קבוע גלייזר–קינקלין. הקירוב מדויק מאוד כבר עבור <math>n</math> קטנים: עם שלושת האיברים שבסוגריים, השגיאה היחסית היא כ-<math>6\cdot10^{-9}</math> עבור <math>n=5</math> וכ-<math>10^{-10}</math> עבור <math>n=10</math> (בדקנו בחישוב).
+כאשר <math>A\approx1.28243</math> הוא [[קבוע גלייזר–קינקלין]]. הקירוב מדויק מאוד כבר עבור <math>n</math> קטנים: עם שלושת האיברים שבסוגריים, השגיאה היחסית היא כ-<math>6\cdot10^{-9}</math> עבור <math>n=5</math> וכ-<math>10^{-10}</math> עבור <math>n=10</math> (בדקנו בחישוב).
 
 הסבר קצר לאיבר המוביל: <math>\ln H(n)=\sum_{i=1}^ni\ln i</math>, ולפי [[נוסחת אוילר-מקלורן|נוסחת אוילר–מקלורן]] הסכום קרוב לאינטגרל <math>\int_1^nx\ln x\,dx=\tfrac{n^2}2\ln n-\tfrac{n^2}4+\tfrac14</math>, ועוד תיקונים של <math>\tfrac n2\ln n+\tfrac1{12}\ln n+\text{const}</math>. סכום הכול נותן את המעריך <math>\tfrac{6n^2+6n+1}{12}</math> של <math>n</math> ואת הגורם <math>e^{-n^2/4}</math>, והקבוע הוא <math>\ln A</math>.
 

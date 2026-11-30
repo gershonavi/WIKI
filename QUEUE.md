@@ -496,7 +496,7 @@ Additive number theory:
 - [x] Fueter–Pólya theorem
 - [x] GCD matrix
 - [x] Generalized taxicab number
-- [ ] Glaisher–Kinkelin constant
+- [x] Glaisher–Kinkelin constant
 - [x] Granville number
 - [ ] Gregory coefficients
 - [ ] Grothendieck–Teichmüller group

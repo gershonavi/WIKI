@@ -1,0 +1,72 @@
+ב[[מתמטיקה]], '''קבוע גלייזר–קינקלין''' או '''קבוע גלייזר''' (באנגלית: '''Glaisher–Kinkelin constant'''), המסומן בדרך כלל <math>A</math>, הוא [[קבוע מתמטי]] הקשור לפונקציות מיוחדות כמו פונקציית K ופונקציית G של בארנס. הוא מופיע בסכומים ובאינטגרלים רבים, במיוחד כאלה שמערבים את [[פונקציית גמא]] ואת [[פונקציית זטא של רימן]]. הוא נקרא על שם המתמטיקאים ג'יימס ויטבראד לי גלייזר והרמן קינקלין.{{הערה|name=wp|1=<span dir="ltr">Glaisher–Kinkelin constant, English Wikipedia.</span>|כיווון=שמאל}} ערכו
+:<math>A=1.2824271291006226368753425688\ldots</math>
+(סדרה A074962 ב-OEIS; בדקנו בחישוב).
+
+== הגדרה כגבול ==
+אפשר להגדיר את <math>A</math> על ידי הגבול{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Glaisher-Kinkelin Constant, MathWorld.</span>|כיווון=שמאל}}
+:<math>A=\lim_{n\to\infty}\frac{H(n)}{n^{n^2/2+n/2+1/12}\,e^{-n^2/4}},</math>
+כאשר <math>H(n)=1^1\cdot2^2\cdots n^n</math> היא ה[[היפר-עצרת]]. זהו האנלוג של [[נוסחת סטירלינג]] לעצרת, <math>\lim n!/(n^{n+1/2}e^{-n})=\sqrt{2\pi}</math>; כאן <math>A</math> משחק את התפקיד של <math>\sqrt{2\pi}</math>.
+
+גבול דומה קיים עבור פונקציית G של בארנס, שבמספרים שלמים נותנת את ה[[סופר-עצרת]], <math>G(n+1)=\mathit{sf}(n-1)=\prod_{k=1}^{n-1}k!</math>:
+:<math>\lim_{n\to\infty}\frac{G(n+1)}{n^{n^2/2-1/12}\,(2\pi)^{n/2}\,e^{-3n^2/4}}=\frac{e^{1/12}}A.</math>
+בחישוב, עבור <math>n=1000</math> שני הגבולות נכונים ל-8 ספרות לפחות (בדקנו בחישוב).
+
+== צורות סגורות ==
+ל-<math>A</math> יש ביטויים בעזרת ה[[נגזרת]] של פונקציית זטא של רימן:{{הערה|name=mw}}
+:<math>A=e^{1/12-\zeta'(-1)}=(2\pi)^{1/12}\left[e^{\gamma\pi^2/6-\zeta'(2)}\right]^{1/(2\pi^2)},</math>
+כאשר <math>\gamma</math> הוא [[קבוע אוילר-מסקרוני]]. כלומר,
+:<math>\ln A=\frac1{12}-\zeta'(-1)=\frac{\ln(2\pi)+\gamma}{12}-\frac{\zeta'(2)}{2\pi^2}.</math>
+השוויון בין שתי הצורות נובע ממשוואת הפונקציה של זטא, שמקשרת בין <math>\zeta'(-1)</math> ל-<math>\zeta'(2)</math>. בדקנו את שתי הצורות בחישוב ל-30 ספרות.{{הערה|1=בחלק מהמקורות הפופולריים מופיע הביטוי עם <math>\gamma/2</math> במקום <math>\gamma/12</math>; זו טעות – הביטוי הזה שווה ל-1.6311 בערך, ולא ל-<math>A</math>.}}
+
+== אינטגרלים וערכים מיוחדים ==
+* גלייזר הראה ש-{{הערה|name=mw}}
+::<math>\int_0^{1/2}\ln\Gamma(x+1)\,dx=-\frac12-\frac7{24}\ln2+\frac14\ln\pi+\frac32\ln A.</math>
+* ערך מיוחד של פונקציית G של בארנס:
+::<math>G\left(\tfrac12\right)=A^{-3/2}\,\pi^{-1/4}\,e^{1/8}\,2^{1/24}.</math>
+בדקנו את שניהם בחישוב נומרי.
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+
+mp.mp.dps = 40
+A = mp.glaisher
+print("A                 =", mp.nstr(A, 30))
+print("exp(1/12 - z'(-1)) =", mp.nstr(mp.e ** (mp.mpf(1) / 12 - mp.zeta(-1, derivative=1)), 30))
+print("zeta'(2) formula  =", mp.nstr(mp.e ** ((mp.log(2 * mp.pi) + mp.euler) / 12
+                                             - mp.zeta(2, derivative=1) / (2 * mp.pi ** 2)), 30))
+
+for n in (100, 1000):
+    log_H = mp.fsum(k * mp.log(k) for k in range(1, n + 1))
+    lim1 = mp.e ** (log_H - (mp.mpf(n) ** 2 / 2 + mp.mpf(n) / 2 + mp.mpf(1) / 12) * mp.log(n) + mp.mpf(n) ** 2 / 4)
+    lim2 = mp.e ** (mp.log(mp.barnesg(n + 1)) - ((mp.mpf(n) ** 2 / 2 - mp.mpf(1) / 12) * mp.log(n)
+                    + n / mp.mpf(2) * mp.log(2 * mp.pi) - 3 * mp.mpf(n) ** 2 / 4))
+    print("n = %4d: hyperfactorial limit %s, Barnes G limit %s" % (n, mp.nstr(lim1, 12), mp.nstr(lim2, 12)))
+print("e^(1/12) / A =", mp.nstr(mp.e ** (mp.mpf(1) / 12) / A, 12))
+
+print("integral:", mp.nstr(mp.quad(lambda x: mp.loggamma(x + 1), [0, 0.5]), 20),
+      " formula:", mp.nstr(-0.5 - mp.mpf(7) / 24 * mp.log(2) + mp.log(mp.pi) / 4 + 1.5 * mp.log(A), 20))
+print("G(1/2):", mp.nstr(mp.barnesg(0.5), 20),
+      " formula:", mp.nstr(A ** -1.5 * mp.pi ** -0.25 * mp.e ** (mp.mpf(1) / 8) * 2 ** (mp.mpf(1) / 24), 20))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+A                 = 1.28242712910062263687534256887
+exp(1/12 - z'(-1)) = 1.28242712910062263687534256887
+zeta'(2) formula  = 1.28242712910062263687534256887
+n =  100: hyperfactorial limit 1.28242730721, Barnes G limit 0.847536341045
+n = 1000: hyperfactorial limit 1.28242713088, Barnes G limit 0.847536690646
+e^(1/12) / A = 0.847536694177
+integral: -0.042853740650290944557  formula: -0.042853740650290944557
+G(1/2): 0.60324428120944620619  formula: 0.60324428120944620619
+</pre></div>
+
+== ראו גם ==
+* [[היפר-עצרת]]
+* [[סופר-עצרת]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
+[[קטגוריה:פונקציות זטא]]
