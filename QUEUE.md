@@ -602,7 +602,7 @@ Additive number theory:
 - [x] Sophie Germain's theorem
 - [x] Størmer's theorem
 - [x] Szemerédi's theorem
-- [ ] Thomae's formula
+- [x] Thomae's formula
 - [x] Turán–Kubilius inequality
 - [x] Wiener–Ikehara theorem
 - [x] Zsigmondy's theorem

@@ -1,0 +1,74 @@
+ב[[מתמטיקה]], '''הנוסחה של תומה''' (באנגלית: '''Thomae's formula''') היא נוסחה שהציג קרל יוהנס תומה ב-1870, הקושרת [[פונקציית תטא|קבועי תטא]] לנקודות ההסתעפות של עקום היפראליפטי.{{הערה|name=th|1=<span dir="ltr">C. J. Thomae, Beitrag zur Bestimmung von θ(0,0,...0) durch die Klassenmoduln algebraischer Funktionen, J. reine angew. Math. 71 (1870), 201–222; D. Mumford, Tata Lectures on Theta II, Progress in Mathematics 43, Birkhäuser (1984), section 8.</span>|כיווון=שמאל}}
+
+== היסטוריה ==
+ב-1824 קבע [[משפט אבל-רופיני]] שלמשוואות פולינומיות ממעלה חמש ומעלה אין בהכרח פתרון ברדיקלים. מאז היה ברור למתמטיקאים שכדי לבטא את פתרונות המשוואות ממעלה חמישית ומעלה יש לצאת מתחום הרדיקלים. ב-1858 גילו [[שארל הרמיט]], [[לאופולד קרונקר]] ופרנצ'סקו בריוסקי, באופן בלתי תלוי, שאפשר לפתור את [[משוואה ממעלה חמישית|המשוואה ממעלה חמישית]] בעזרת טרנסצנדנטים אליפטיים. זוהי הכללה של הרדיקל, שאותו אפשר לכתוב כ-
+:<math>\sqrt[n]x=\exp\left(\frac1n\ln x\right)=\exp\left(\frac1n\int_1^x\frac{dt}t\right).</math>
+כפי ש[[תורת גלואה]] מראה, כאשר מוגבלים לאקספוננט זה בלבד, אפשר לבנות רק הרכבות של הרחבות אבליות, וזה מספיק רק למשוואות ממעלה רביעית ומטה. למשוואות ממעלה גבוהה יותר דרוש משהו כללי יותר, ולכן כדי לפתור את משוואת המעלה החמישית החליפו הרמיט ואחרים את האקספוננט בפונקציה מודולרית אליפטית ואת האינטגרל (הלוגריתם) ב[[אינטגרל אליפטי]]. קרונקר האמין שזהו מקרה פרטי של שיטה כללית עוד יותר.{{הערה|name=kr|1=<span dir="ltr">L. Kronecker, Sur la résolution de l'equation du cinquème degré, Comptes rendus 46 (1858), 1150–1152.</span>|כיווון=שמאל}} קמי ז'ורדן הראה{{הערה|name=jo|1=<span dir="ltr">C. Jordan, Traité des substitutions et des équations algébriques, Gauthier-Villars, Paris (1870).</span>|כיווון=שמאל}} שאפשר לפתור כל משוואה אלגברית בעזרת פונקציות מודולריות. תומה השלים זאת ב-1870: הוא הכליל את גישתו של הרמיט על ידי החלפת הפונקציה המודולרית האליפטית ב[[תבנית מודולרית של זיגל|תבניות מודולריות של זיגל]] הכלליות יותר, ואת האינטגרל האליפטי באינטגרל היפראליפטי. הירושי אומאמורה ביטא את הפונקציות המודולריות האלה בעזרת פונקציות תטא מסוג גבוה.{{הערה|name=um|1=<span dir="ltr">H. Umemura, Resolution of algebraic equations by theta constants, in: D. Mumford, Tata Lectures on Theta II, Birkhäuser (1984), pp. 3.261–3.272.</span>|כיווון=שמאל}}
+
+== הנוסחה ==
+יהי
+:<math>f(x)=a_0x^n+a_1x^{n-1}+\cdots+a_n,\qquad a_0\ne0,</math>
+פולינום אי-פריק מעל תת-שדה כלשהו של המספרים המרוכבים. אז אפשר לבטא את שורשיו <math>x_k</math> במשוואה הבאה, המערבת פונקציות תטא בארגומנט אפס – '''קבועי תטא''' <math>\theta\begin{bmatrix}a\\b\end{bmatrix}(\tau)=\theta_{a,b}(\tau,0)</math>:
+:<math>x_k=\frac{\theta\begin{bmatrix}\tfrac12&0&\cdots&0\\0&0&\cdots&0\end{bmatrix}(\Omega)^4\,\theta\begin{bmatrix}\tfrac12&\tfrac12&0&\cdots&0\\0&0&0&\cdots&0\end{bmatrix}(\Omega)^4+\theta\begin{bmatrix}0&0&\cdots&0\\0&0&\cdots&0\end{bmatrix}(\Omega)^4\,\theta\begin{bmatrix}0&\tfrac12&0&\cdots&0\\0&0&0&\cdots&0\end{bmatrix}(\Omega)^4-\theta\begin{bmatrix}0&0&\cdots&0\\\tfrac12&0&\cdots&0\end{bmatrix}(\Omega)^4\,\theta\begin{bmatrix}0&\tfrac12&0&\cdots&0\\\tfrac12&0&0&\cdots&0\end{bmatrix}(\Omega)^4}{2\,\theta\begin{bmatrix}\tfrac12&0&\cdots&0\\0&0&\cdots&0\end{bmatrix}(\Omega)^4\,\theta\begin{bmatrix}\tfrac12&\tfrac12&0&\cdots&0\\0&0&0&\cdots&0\end{bmatrix}(\Omega)^4}</math>
+כאשר <math>\Omega</math> היא מטריצת המחזורים של העקום ההיפראליפטי <math>y^2=F(x)</math>, עם
+:<math>F(x)=\begin{cases}x(x-1)f(x)&2\nmid n\\x(x-1)(x-2)f(x)&2\mid n.\end{cases}</math>
+
+הנוסחה חלה על כל משוואה אלגברית מכל מעלה, ללא צורך בטרנספורמציית צ'ירנהאוס או בכל מניפולציה אחרת שמביאה את המשוואה לצורה נורמלית מסוימת, כמו צורת ברינג–ג'רארד למשוואה ממעלה חמישית (ראו [[רדיקל ברינג]]). עם זאת, השימוש המעשי בנוסחה קשה, כי האינטגרלים ההיפראליפטיים ופונקציות התטא מסוג גבוה הרלוונטיים מסובכים מאוד.
+
+== המקרה של סוג 1 ==
+המקרה הפשוט ביותר של נוסחאות תומה הוא המקרה האליפטי, הנובע מעבודתו של יעקובי: עבור ה[[עקום אליפטי]] <math>y^2=x(x-1)(x-\lambda)</math>, שנקודות ההסתעפות שלו הן <math>0,1,\lambda,\infty</math>, ועבור <math>\tau=\omega_2/\omega_1</math> היחס בין מחזוריו, מתקיים
+:<math>\lambda=\frac{\theta_2(\tau)^4}{\theta_3(\tau)^4},\qquad1-\lambda=\frac{\theta_4(\tau)^4}{\theta_3(\tau)^4},</math>
+כלומר נקודת ההסתעפות <math>\lambda</math> נקבעת על ידי קבועי התטא <math>\theta_2=\theta\begin{bmatrix}1/2\\0\end{bmatrix}</math>, <math>\theta_3=\theta\begin{bmatrix}0\\0\end{bmatrix}</math>, <math>\theta_4=\theta\begin{bmatrix}0\\1/2\end{bmatrix}</math>. השוויון השני נובע מהראשון ומזהות יעקובי <math>\theta_3^4=\theta_2^4+\theta_4^4</math>. הקוד שלהלן מחשב את המחזורים כאינטגרלים ומאמת את השוויונות לכמה ערכים של <math>\lambda</math>, גם ממשיים וגם מרוכבים (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+mp.mp.dps = 30
+
+def thomae_genus_one(lam):
+    f = lambda x: 1 / mp.sqrt(x * (x - 1) * (x - lam))
+    w1 = 2 * mp.quad(f, [0, lam])          # periods of y^2 = x(x-1)(x-lambda)
+    w2 = 2 * mp.quad(f, [lam, 1])
+    tau = w2 / w1
+    if mp.im(tau) < 0:
+        tau = -tau
+    q = mp.exp(1j * mp.pi * tau)
+    t2, t3, t4 = (mp.jtheta(k, 0, q) for k in (2, 3, 4))
+    return tau, t2 ** 4 / t3 ** 4, t4 ** 4 / t3 ** 4, t3 ** 4 - t2 ** 4 - t4 ** 4
+
+for lam in [mp.mpf("0.3"), mp.mpf("0.5"), mp.mpf("0.7"), mp.mpc("0.4", "0.5"), mp.mpc("0.6", "-0.2")]:
+    tau, l2, l4, jac = thomae_genus_one(lam)
+    print("lambda =", mp.nstr(lam, 4), " tau =", mp.nstr(tau, 10))
+    print("   theta2^4/theta3^4 - lambda       =", mp.nstr(abs(l2 - lam), 3))
+    print("   theta4^4/theta3^4 - (1 - lambda) =", mp.nstr(abs(l4 - (1 - lam)), 3))
+    print("   Jacobi identity defect           =", mp.nstr(abs(jac), 3))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+lambda = 0.3  tau = (0.0 + 1.210908403j)
+   theta2^4/theta3^4 - lambda       = 5.4e-19
+   theta4^4/theta3^4 - (1 - lambda) = 5.4e-19
+   Jacobi identity defect           = 0.0
+lambda = 0.5  tau = (0.0 + 1.0j)
+   theta2^4/theta3^4 - lambda       = 2.05e-21
+   theta4^4/theta3^4 - (1 - lambda) = 2.05e-21
+   Jacobi identity defect           = 9.86e-32
+lambda = 0.7  tau = (0.0 + 0.8258262947j)
+   theta2^4/theta3^4 - lambda       = 5.4e-19
+   theta4^4/theta3^4 - (1 - lambda) = 5.4e-19
+   Jacobi identity defect           = 9.86e-32
+lambda = (0.4 + 0.5j)  tau = (0.390633577 + 0.9788121088j)
+   theta2^4/theta3^4 - lambda       = 4.26e-18
+   theta4^4/theta3^4 - (1 - lambda) = 4.26e-18
+   Jacobi identity defect           = 1.1e-31
+lambda = (0.6 - 0.2j)  tau = (-0.165155636 + 0.9067998028j)
+   theta2^4/theta3^4 - lambda       = 5.63e-19
+   theta4^4/theta3^4 - (1 - lambda) = 5.63e-19
+   Jacobi identity defect           = 2.47e-32
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות תטא]]
+[[קטגוריה:משוואות]]
