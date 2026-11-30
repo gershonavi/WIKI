@@ -502,7 +502,7 @@ Additive number theory:
 - [ ] Grothendieck–Teichmüller group
 - [x] Half-period ratio
 - [x] Hall–Higman theorem
-- [ ] Haran's diamond theorem
+- [x] Haran's diamond theorem
 - [x] Harmonic number (קיים: הסדרה ההרמונית)
 - [ ] Hodge–Arakelov theory
 - [ ] Hodge–Tate module
