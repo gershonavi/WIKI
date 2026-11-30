@@ -902,7 +902,7 @@ Additive number theory:
 - [ ] Grothendieck–Katz p-curvature conjecture
 - [ ] Manin conjecture
 - [x] Newman–Shanks–Williams prime
-- [ ] Odd greedy expansion
+- [x] Odd greedy expansion
 - [x] Palindromic prime
 - [x] Pierpont prime
 - [x] Prime quadruplet
