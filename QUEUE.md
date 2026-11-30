@@ -1133,7 +1133,7 @@ Additive number theory:
 - [x] Good prime
 - [x] Harmonic prime
 - [x] Higgs prime
-- [ ] Proth prime
+- [x] Proth prime
 - [ ] Quartan prime
 - [ ] Ramanujan prime
 - [ ] Solinas prime

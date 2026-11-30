@@ -1,0 +1,87 @@
+ב[[מתמטיקה]], '''ראשוני סולינס''' (באנגלית: '''Solinas prime'''), או '''ראשוני מרסן מוכלל''', הוא [[מספר ראשוני]] מהצורה <math>f(2^m)</math>, כאשר <math>f(x)</math> [[פולינום]] ממעלה נמוכה עם מקדמים שלמים קטנים.{{הערה|name=sol|1=<span dir="ltr">J. A. Solinas, Generalized Mersenne Numbers, Technical report CORR-99-39, University of Waterloo (1999).</span>|כיווון=שמאל}}{{הערה|name=sol2|1=<span dir="ltr">J. A. Solinas, "Generalized Mersenne Prime", in Encyclopedia of Cryptography and Security, Springer (2011), 509–510.</span>|כיווון=שמאל}} ראשוניים אלה מאפשרים אלגוריתמים מהירים לרדוקציה מודולרית ונמצאים בשימוש נרחב ב[[קריפטוגרפיה]]. הם נקראים על שם ג'רום סולינס.
+
+מחלקה זו כוללת כמה סוגים אחרים של ראשוניים:
+* [[ראשוני מרסן|ראשוניי מרסן]], מהצורה <math>2^k-1</math>;
+* ראשוניי קרנדל, או ראשוניי פסאודו-מרסן, מהצורה <math>2^k-c</math> עבור <math>c</math> אי-זוגי קטן,{{הערה|name=cr|1=<span dir="ltr">R. E. Crandall, Method and apparatus for public key exchange in a cryptographic system, US patent 5159632 (1992).</span>|כיווון=שמאל}} כולל <math>c=3</math> (A050414: <math>k=3,4,5,6,9,10,12,14,20,22,24,29,94,\ldots</math>), <math>c=5</math> (A059608), <math>c=7</math> (A059609), <math>c=9</math> (A059610) וכן הלאה.
+
+== אלגוריתם הרדוקציה המודולרית ==
+יהי <math>f(t)=t^d-c_{d-1}t^{d-1}-\cdots-c_0</math> פולינום מתוקן ממעלה <math>d</math> עם מקדמים ב-<math>\mathbb Z</math>, ונניח ש-<math>p=f(2^m)</math> הוא ראשוני סולינס. בהינתן מספר <math>n<p^2</math> בן עד <math>2md</math> סיביות, רוצים למצוא מספר השקול ל-<math>n</math> מודולו <math>p</math> שיש לו רק כמה סיביות כמו ל-<math>p</math>, כלומר לכל היותר <math>md</math> סיביות (בערך).
+
+תחילה מייצגים את <math>n</math> בבסיס <math>2^m</math>:
+:<math>n=\sum_{j=0}^{2d-1}A_j2^{mj}.</math>
+אחר כך בונים מטריצה <math>X=(X_{i,j})</math> בגודל <math>d\times d</math> על ידי <math>d</math> צעדים של אוגר ההזזה הליניארי המוגדר מעל <math>\mathbb Z</math> על ידי <math>f</math>: מתחילים מהאוגר <math>[0|0|\ldots|0|1]</math>, ובכל צעד מזיזים ימינה במקום אחד, מכניסים 0 משמאל, ומוסיפים (רכיב-רכיב) את ערך הפלט כפול הווקטור <math>[c_0,\ldots,c_{d-1}]</math>. <math>X_{i,j}</math> הוא המספר באוגר ה-<math>j</math> בצעד ה-<math>i</math>, והשורה הראשונה של <math>X</math> היא <math>[c_0,\ldots,c_{d-1}]</math>. (בלשון אלגברית: השורה ה-<math>i</math> היא מקדמי <math>t^{d+i}\bmod f(t)</math>.) אם מסמנים ב-<math>B=(B_i)</math> את הווקטור השלם
+:<math>(B_0\ \ldots\ B_{d-1})=(A_0\ \ldots\ A_{d-1})+(A_d\ \ldots\ A_{2d-1})X,</math>
+קל לבדוק ש-
+:<math>\sum_{j=0}^{d-1}B_j2^{mj}\equiv\sum_{j=0}^{2d-1}A_j2^{mj}\pmod p.</math>
+לכן <math>B</math> מייצג מספר בן כ-<math>md</math> סיביות השקול ל-<math>n</math>. בבחירה מושכלת של <math>f</math>, האלגוריתם כולל רק מספר קטן יחסית של חיבורים וחיסורים (וללא חילוקים), ולכן הוא יעיל בהרבה מהרדוקציה הנאיבית <math>n-p\lfloor n/p\rfloor</math>. למשל, עבור <math>p=2^{192}-2^{64}-1</math> (<math>m=64</math>, <math>f(t)=t^3-t-1</math>) המטריצה היא <math>X=\begin{pmatrix}1&1&0\\0&1&1\\1&1&1\end{pmatrix}</math>. (הקוד בודק את האלגוריתם על אלפי מספרים אקראיים מודולו P-192 ו-P-224.)
+
+== דוגמאות ==
+ב-1999 המליץ [[המכון הלאומי לתקנים וטכנולוגיה]] (NIST) על ארבעה ראשוניי סולינס כמודולים לקריפטוגרפיה של עקומים אליפטיים:{{הערה|name=nist|1=<span dir="ltr">NIST, Recommended Elliptic Curves for Federal Government Use (1999).</span>|כיווון=שמאל}}
+* העקום P-192 משתמש במודולוס <math>2^{192}-2^{64}-1</math>;
+* העקום P-224 משתמש במודולוס <math>2^{224}-2^{96}+1</math>;
+* העקום P-256 משתמש במודולוס <math>2^{256}-2^{224}+2^{192}+2^{96}-1</math>;
+* העקום P-384 משתמש במודולוס <math>2^{384}-2^{128}-2^{96}+2^{32}-1</math>.
+העקום החדש יותר Curve448 משתמש במודולוס <math>2^{448}-2^{224}-1</math>, ו-Curve25519 משתמש ב-<math>2^{255}-19</math>, שנקרא גם פסאודו-מרסן.{{הערה|name=ns|1=<span dir="ltr">K. Nath, P. Sarkar, Efficient arithmetic in (pseudo-)Mersenne prime order fields, IACR ePrint 2018/985.</span>|כיווון=שמאל}}
+
+ראשוני סולינס שנכנס במספר שלם רגיל בן 64 סיביות הוא <math>2^{64}-2^{32}+1</math>. הוא שווה ל-<math>\Phi_{192}(2)</math>, כאשר <math>\Phi</math> הוא ה[[פולינום ציקלוטומי|פולינום הציקלוטומי]], ולכן הוא ראשוני ייחודי בבסיס 2 (עם אורך מחזור 192). גודלו קטן מדי לקריפטוגרפיה, אבל הוא משמש למימוש התמרה תורת-מספרית לכפל יעיל של מספרים גדולים.{{הערה|name=cw|1=<span dir="ltr">N. Craig-Wood, Integer DWTs mod 2^64−2^32+1.</span>|כיווון=שמאל}}
+
+רשימה מלאה של ראשוניים <math>f(2^k)=2^m-2^n\pm1</math> עם <math>m\le2000</math>, משקל רדוקציה מודולרית קטן (<math>wt<15</math>) ו-<math>k=8,16,32,64</math> (כלומר כפולות של גודל מילה במחשב) הוכנה על ידי חוסה דה חסוס אנחל אנחל וגיירמו מוראלס-לונה ב-2010.{{הערה|name=am|1=<span dir="ltr">J. de Jesús Angel Angel, G. Morales-Luna, Solinas primes of small weight for fixed sizes, IACR ePrint 2010/058.</span>|כיווון=שמאל}}
+(הראשוניות של כל המודולים שהוזכרו נבדקה בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, cyclotomic_poly, symbols, n_order
+import random
+mods = {"P-192": 2**192 - 2**64 - 1, "P-224": 2**224 - 2**96 + 1, "P-256": 2**256 - 2**224 + 2**192 + 2**96 - 1,
+        "P-384": 2**384 - 2**128 - 2**96 + 2**32 - 1, "Curve448": 2**448 - 2**224 - 1, "Curve25519": 2**255 - 19, "2^64-2^32+1": 2**64 - 2**32 + 1}
+for k, v in mods.items(): print("%-12s prime: %s" % (k, isprime(v)))
+x = symbols("x")
+print("2^64 - 2^32 + 1 = Phi_192(2):", cyclotomic_poly(192, 2) == 2**64 - 2**32 + 1, "; order of 2 modulo it:", n_order(2, 2**64 - 2**32 + 1))
+for c in (3, 5, 7, 9):
+    print("Crandall primes 2^k - %d, k < 100:" % c, [k for k in range(2, 100) if 2**k - c > 1 and isprime(2**k - c)])
+def solinas_reduce(n, m, c):
+    # f(t) = t^d - c[d-1] t^(d-1) - ... - c[0]; rows of X are t^d, ..., t^(2d-1) reduced mod f (the LFSR states)
+    d = len(c)
+    X, row = [], list(c)
+    for i in range(d):
+        X.append(row)
+        top = row[-1]                                  # multiply by t: shift, inject 0, add top * c
+        row = [0] + row[:-1]
+        row = [row[j] + top * c[j] for j in range(d)]
+    A = [(n >> (m * j)) & (2**m - 1) for j in range(2 * d)]
+    B = [A[j] + sum(A[d + i] * X[i][j] for i in range(d)) for j in range(d)]
+    return sum(B[j] << (m * j) for j in range(d)), X
+for name, m, c in [("P-192", 64, [1, 1, 0]), ("P-224", 32, [-1, 0, 0, 1, 0, 0, 0])]:
+    p = mods[name]; ok = True
+    for _ in range(2000):
+        n = random.randrange(p * p)
+        r, X = solinas_reduce(n, m, c)
+        ok &= (r - n) % p == 0 and r.bit_length() <= m * len(c) + 4
+    print(name, "matrix X =", X if len(c) == 3 else "7x7", "; reduction correct and at most a few bits above", m * len(c), ":", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+P-192        prime: True
+P-224        prime: True
+P-256        prime: True
+P-384        prime: True
+Curve448     prime: True
+Curve25519   prime: True
+2^64-2^32+1  prime: True
+2^64 - 2^32 + 1 = Phi_192(2): True ; order of 2 modulo it: 192
+Crandall primes 2^k - 3, k < 100: [3, 4, 5, 6, 9, 10, 12, 14, 20, 22, 24, 29, 94]
+Crandall primes 2^k - 5, k < 100: [3, 4, 6, 8, 10, 12, 18, 20, 26, 32, 36, 56, 66]
+Crandall primes 2^k - 7, k < 100: [39]
+Crandall primes 2^k - 9, k < 100: [4, 5, 9, 11, 17, 21, 33]
+P-192 matrix X = [[1, 1, 0], [0, 1, 1], [1, 1, 1]] ; reduction correct and at most a few bits above 192 : True
+P-224 matrix X = 7x7 ; reduction correct and at most a few bits above 224 : True
+</pre></div>
+
+== ראו גם ==
+* [[ראשוני מרסן]]
+* [[ראשוני פרות']]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
