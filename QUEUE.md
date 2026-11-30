@@ -643,7 +643,7 @@ Additive number theory:
 - [x] Lubin–Tate formal group law
 - [x] Maillet's determinant
 - [x] Minkowski space (number field)
-- [ ] Modulus (algebraic number theory)
+- [x] Modulus (algebraic number theory)
 - [x] Norm group
 - [ ] P-adic Hodge theory
 - [x] Parshin chain

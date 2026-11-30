@@ -1,0 +1,76 @@
+ב[[מתמטיקה]], בתורת המספרים האלגברית, '''מודולוס''' (באנגלית: '''modulus'''; נקרא גם '''מחזור''' או '''אידיאל מורחב''') הוא מכפלה פורמלית של מקומות של שדה גלובלי (שדה מספרים אלגבריים או שדה פונקציות גלובלי). הוא משמש לקידוד נתוני הסיעוף של הרחבות אבליות של שדה גלובלי.{{הערה|name=lang|1=<span dir="ltr">S. Lang, Algebraic Number Theory, 2nd ed., Graduate Texts in Mathematics 110, Springer, New York (1994), §VI.1; H. Cohn, Introduction to the Construction of Class Fields, Cambridge Studies in Advanced Mathematics 6, Cambridge University Press (1985), Definition 7.2.1.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה גלובלי. מודולוס הוא מכפלה פורמלית
+: <math>\mathbf m=\prod_{\mathfrak p}\mathfrak p^{\nu(\mathfrak p)},\qquad\nu(\mathfrak p)\ge0,</math>
+כאשר <math>\mathfrak p</math> עובר על כל המקומות של <math>K</math>, סופיים או אינסופיים, והמעריכים <math>\nu(\mathfrak p)</math> מתאפסים פרט למספר סופי. אם <math>K</math> שדה מספרים, <math>\nu(\mathfrak p)\in\{0,1\}</math> במקומות ממשיים ו-<math>\nu(\mathfrak p)=0</math> במקומות מרוכבים.{{הערה|name=janusz|1=<span dir="ltr">G. J. Janusz, Algebraic Number Fields, Graduate Studies in Mathematics 7, American Mathematical Society (1996), §IV.1; J.-P. Serre, Algebraic Groups and Class Fields, Graduate Texts in Mathematics 117, Springer, New York (1988), §III.1.</span>|כיווון=שמאל}} בשדה פונקציות, מודולוס הוא אותו דבר כמו מחלק אפקטיבי,{{הערה|בערך באנגלית נאמר גם שבשדה פונקציות <math>\nu(\mathfrak p)=0</math> "לכל המקומות האינסופיים". בשדה פונקציות גלובלי כל המקומות לא ארכימדיים, ואין קבוצה מובחנת של מקומות אינסופיים; אם בוחרים מקום "באינסוף" (כמו ב-<math>\mathbb F_q(t)</math>), אין סיבה לאסור אותו במודולוס, ואכן מיד אחר כך הערך מזהה מודולוסים עם מחלקים אפקטיביים כלליים. כך גם "חוג השלמים <math>R</math>" אינו מוגדר באופן קנוני בשדה פונקציות.}} ובשדה מספרים מודולוס הוא צורה מיוחדת של מחלק ארקלוב.
+
+=== קונגרואנציה מודולו מודולוס ===
+מושג הקונגרואנציה מתרחב למודולוסים. אם <math>a,b\in K^\times</math>, ההגדרה של <math>a\equiv^*b\pmod{\mathfrak p^\nu}</math> תלויה בסוג המקום <math>\mathfrak p</math>:
+* אם הוא סופי: <math>a\equiv^*b\pmod{\mathfrak p^\nu}\iff\operatorname{ord}_{\mathfrak p}\left(\frac ab-1\right)\ge\nu</math>, כאשר <math>\operatorname{ord}_{\mathfrak p}</math> ההערכה המנורמלת;
+* אם הוא מקום ממשי (של שדה מספרים) ו-<math>\nu=1</math>: <math>a\equiv^*b\pmod{\mathfrak p}\iff a/b>0</math> בשיכון הממשי המתאים;
+* בכל מקום אינסופי אחר אין תנאי.
+בהינתן מודולוס <math>\mathbf m</math>, <math>a\equiv^*b\pmod{\mathbf m}</math> אם <math>a\equiv^*b\pmod{\mathfrak p^{\nu(\mathfrak p)}}</math> לכל <math>\mathfrak p</math> עם <math>\nu(\mathfrak p)>0</math>.
+
+== חבורת מחלקות הקרן ==
+הקרן מודולו <math>\mathbf m</math> היא <math>K_{\mathbf m,1}=\{a\in K^\times:a\equiv^*1\pmod{\mathbf m}\}</math>. אפשר לפצל מודולוס <math>\mathbf m</math> לשני חלקים, <math>\mathbf m_f</math> ו-<math>\mathbf m_\infty</math>, המכפלות על המקומות הסופיים והאינסופיים. נגדיר <math>I^{\mathbf m}</math>:
+* אם <math>K</math> שדה מספרים: תת-החבורה של חבורת האידיאלים השבורים הנוצרת על ידי אידיאלים זרים ל-<math>\mathbf m_f</math>;
+* אם <math>K</math> שדה הפונקציות של עקום מעל <math>k</math>: חבורת המחלקים, הרציונליים מעל <math>k</math>, שתומכם זר ל-<math>\mathbf m</math>.
+בשני המקרים יש הומומורפיזם <math>i:K_{\mathbf m,1}\to I^{\mathbf m}</math>, השולח את <math>a</math> לאידיאל הראשי (או המחלק) <math>(a)</math>. '''חבורת מחלקות הקרן''' מודולו <math>\mathbf m</math> היא המנה <math>C_{\mathbf m}=I^{\mathbf m}/i(K_{\mathbf m,1})</math>, וקוסט של <math>i(K_{\mathbf m,1})</math> נקרא מחלקת קרן מודולו <math>\mathbf m</math>.{{הערה|name=janusz}} את ההגדרה המקורית של אריך הקה ל[[קרקטר של הקה|קרקטרים של הקה]] אפשר לפרש במונחי קרקטרים של חבורת מחלקות הקרן ביחס למודולוס כלשהו. לפי תורת שדות המחלקה, <math>C_{\mathbf m}</math> איזומורפית לחבורת גלואה של [[שדה מחלקת קרן|שדה מחלקת הקרן]] מודולו <math>\mathbf m</math>.{{הערה|<span dir="ltr">J. Neukirch, Algebraic Number Theory, Springer (1999), §VI.1; J. S. Milne, Class Field Theory, v4.0 (2008), §V.1.</span>|כיווון=שמאל}}
+
+=== תכונות ===
+כאשר <math>K</math> שדה מספרים:
+* כאשר <math>\mathbf m=1</math>, חבורת מחלקות הקרן היא חבורת מחלקות האידיאלים.
+* חבורת מחלקות הקרן סופית; סדרה נקרא מספר מחלקות הקרן.
+* מספר מחלקות הקרן מתחלק במספר המחלקות של <math>K</math>. במדויק, יש סדרה מדויקת <math>1\to U/U_{\mathbf m,1}\to(\mathcal O/\mathbf m_f)^\times\times\{\pm1\}^{\mathbf m_\infty}\to C_{\mathbf m}\to\mathrm{Cl}(K)\to1</math>, ולכן <math>h_{\mathbf m}=h\cdot\varphi(\mathbf m_f)\cdot2^{r(\mathbf m_\infty)}/[U:U_{\mathbf m,1}]</math>, כאשר <math>U</math> חבורת היחידות ו-<math>r(\mathbf m_\infty)</math> מספר המקומות הממשיים ב-<math>\mathbf m</math>.
+
+== דוגמאות ==
+עבור <math>K=\mathbb Q</math>: <math>C_{(m)\infty}\cong(\mathbb Z/m)^\times</math> ו-<math>C_{(m)}\cong(\mathbb Z/m)^\times/\{\pm1\}</math>, וזה מקור הקשר בין שדות ציקלוטומיים לבין קרקטרי דיריכלה. הקוד מחשב ב-PARI את חבורות מחלקות הקרן עבור 12 זוגות (שדה, מודולוס), כולל שדות ממשיים עם יחידות יסודיות ומודולוסים הכוללים מקומות ממשיים, ומאמת את נוסחת הסדר: את התמונה של היחידות ב-<math>(\mathcal O/\mathbf m_f)^\times\times\{\pm1\}^{\mathbf m_\infty}</math> הוא מחשב ישירות מהלוגריתמים הבדידים שלהן.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Ray class groups modulo m = m_f * m_inf, with PARI: h_m = h * #((O/m_f)^* x signs) / #image(U)
+# (exact sequence 1 -> U/U_{m,1} -> (O/m_f)^* x {+-1}^{m_inf} -> Cl_m -> Cl -> 1), checked directly.
+import cypari2
+pari = cypari2.Pari()
+pari("""raydata(f, mf, minf) =
+  my(K = bnfinit(f, 1), mod = [idealhnf(K, mf), minf], bid = idealstar(K, mod, 2), units, M, sz);
+  units = concat([K.tu[2]], K.fu);
+  \\\\ image of the units in (O/m_f)^* x signs = the subgroup generated by their discrete logs
+  M = matconcat([matconcat(vector(#units, i, ideallog(K, units[i], bid))), matdiagonal(bid.cyc)]);
+  sz = vecprod(bid.cyc) / matdet(mathnf(M));
+  [K.no, bnrinit(K, mod).cyc, bnrclassno(K, mod), vecprod(bid.cyc), sz]""")
+cases = [("x", 12, [1]), ("x", 12, [0]), ("x", 7, [1]), ("x^2 + 5", 3, []), ("x^2 + 5", 2, []), ("x^2 - 2", 7, [0, 0]),
+         ("x^2 - 2", 7, [1, 1]), ("x^2 - 5", 4, [1, 1]), ("x^2 - 5", 4, [0, 0]), ("x^2 + 23", 1, []), ("x^2 + 23", 3, []), ("x^3 - 2", 5, [1])]
+for fpol, mf, minf in cases:
+    h, cyc, hm, big, img = pari('raydata(%s, %d, %s)' % (fpol, mf, minf))
+    h, hm, big, img = int(h), int(hm), int(big), int(img)
+    inf = (" " + "".join("*oo%d" % (i + 1) for i, s in enumerate(minf) if s)) if any(minf) else ""
+    print("K = Q[x]/(%-8s m = (%d)%-6s: h = %d, Cl_m = %-8s h_m = %3d;  h * %3d / %2d = %3d: %s;  h | h_m: %s"
+          % (fpol + ")", mf, inf, h, [int(c) for c in cyc], hm, big, img, h * big // img, h * big // img == hm, hm % h == 0))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+K = Q[x]/(x)       m = (12) *oo1 : h = 1, Cl_m = [2, 2]   h_m =   4;  h *   8 /  2 =   4: True;  h | h_m: True
+K = Q[x]/(x)       m = (12)      : h = 1, Cl_m = [2]      h_m =   2;  h *   4 /  2 =   2: True;  h | h_m: True
+K = Q[x]/(x)       m = (7) *oo1 : h = 1, Cl_m = [6]      h_m =   6;  h *  12 /  2 =   6: True;  h | h_m: True
+K = Q[x]/(x^2 + 5) m = (3)      : h = 2, Cl_m = [2, 2]   h_m =   4;  h *   4 /  2 =   4: True;  h | h_m: True
+K = Q[x]/(x^2 + 5) m = (2)      : h = 2, Cl_m = [4]      h_m =   4;  h *   2 /  1 =   4: True;  h | h_m: True
+K = Q[x]/(x^2 - 2) m = (7)      : h = 1, Cl_m = [3]      h_m =   3;  h *  36 / 12 =   3: True;  h | h_m: True
+K = Q[x]/(x^2 - 2) m = (7) *oo1*oo2: h = 1, Cl_m = [6, 2]   h_m =  12;  h * 144 / 12 =  12: True;  h | h_m: True
+K = Q[x]/(x^2 - 5) m = (4) *oo1*oo2: h = 1, Cl_m = [2, 2]   h_m =   4;  h *  48 / 12 =   4: True;  h | h_m: True
+K = Q[x]/(x^2 - 5) m = (4)      : h = 1, Cl_m = []       h_m =   1;  h *  12 / 12 =   1: True;  h | h_m: True
+K = Q[x]/(x^2 + 23) m = (1)      : h = 3, Cl_m = [3]      h_m =   3;  h *   1 /  1 =   3: True;  h | h_m: True
+K = Q[x]/(x^2 + 23) m = (3)      : h = 3, Cl_m = [6]      h_m =   6;  h *   4 /  2 =   6: True;  h | h_m: True
+K = Q[x]/(x^3 - 2) m = (5) *oo1 : h = 1, Cl_m = [12]     h_m =  12;  h * 192 / 16 =  12: True;  h | h_m: True
+</pre></div>
+
+== ראו גם ==
+* [[שדה מחלקת קרן]]
+* [[מוליך (תורת שדות המחלקה)]]
+* [[קרקטר של הקה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]
