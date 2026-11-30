@@ -480,7 +480,7 @@ Additive number theory:
 - [x] Distribution (number theory)
 - [x] Ducci sequence
 - [x] Durfee square
-- [ ] Eichler order
+- [x] Eichler order
 - [x] Eighth power
 - [ ] Eisenstein–Kronecker number
 - [ ] Elkies trinomial curves

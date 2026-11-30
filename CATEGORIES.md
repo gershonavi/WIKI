@@ -777,7 +777,7 @@
 
 ### ס
 
-* [סדר אייכלר](pages/%D7%A1%D7%93%D7%A8%20%D7%90%D7%99%D7%99%D7%9B%D7%9C%D7%A8.md)
+* [סדר אייכלר](pages/%D7%A1%D7%93%D7%A8%20%D7%90%D7%99%D7%99%D7%9B%D7%9C%D7%A8.md) – Eichler order · בקורס: [שיעור 21](course/21-%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%95%D7%AA.md)
 * [סדר כפלי](pages/%D7%A1%D7%93%D7%A8%20%D7%9B%D7%A4%D7%9C%D7%99.md) – Multiplicative order · בקורס: [שיעור 5](course/05-%D7%A4%D7%A8%D7%9E%D7%94-%D7%90%D7%95%D7%99%D7%9C%D7%A8-%D7%95%D7%99%D7%9C%D7%A1%D7%95%D7%9F.md), [שיעור 7](course/07-%D7%A9%D7%90%D7%A8%D7%99%D7%95%D7%AA-%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%D7%95%D7%AA.md)
 * [סדר ממוצע של פונקציה אריתמטית](pages/%D7%A1%D7%93%D7%A8%20%D7%9E%D7%9E%D7%95%D7%A6%D7%A2%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%AA.md) – Average order of an arithmetic function · בקורס: [שיעור כלים כ6](course/T06-%D7%90%D7%A1%D7%99%D7%9E%D7%A4%D7%98%D7%95%D7%98%D7%99%D7%A7%D7%94.md), [שיעור 9](course/09-%D7%A1%D7%93%D7%A8%D7%99%D7%9D-%D7%A9%D7%9C-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA.md)
 * [סדר נורמלי של פונקציה אריתמטית](pages/%D7%A1%D7%93%D7%A8%20%D7%A0%D7%95%D7%A8%D7%9E%D7%9C%D7%99%20%D7%A9%D7%9C%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94%20%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%AA.md) – Normal order of an arithmetic function · בקורס: [שיעור 9](course/09-%D7%A1%D7%93%D7%A8%D7%99%D7%9D-%D7%A9%D7%9C-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA.md)
