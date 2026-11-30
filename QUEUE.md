@@ -966,7 +966,7 @@ Additive number theory:
 - [ ] Wiles's proof of Fermat's Last Theorem
 - [x] Krasner's lemma
 - [x] Lifting-the-exponent lemma
-- [ ] Pisot–Vijayaraghavan number
+- [x] Pisot–Vijayaraghavan number
 - [x] Principal root of unity
 - [x] Salem number
 - [ ] Artin transfer (group theory)

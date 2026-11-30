@@ -1,0 +1,166 @@
+ב[[מתמטיקה]], '''מספר פיזו–ויג'איארגהוואן''' (באנגלית: '''Pisot–Vijayaraghavan number''', נקרא גם '''מספר פיזו''' או '''מספר PV''') הוא [[שלם אלגברי]] ממשי הגדול מ-1, שכל הצמודים שלו קטנים מ-1 בערכם המוחלט. מספרים אלה התגלו על ידי אקסל תואה ב-1912, והתגלו מחדש על ידי [[גודפרי הרולד הארדי|ג'. ה. הארדי]] ב-1919 בהקשר של [[קירוב דיופנטי|קירובים דיופנטיים]]. הם נעשו מוכרים לאחר פרסום עבודת הדוקטורט של שארל פיזו ב-1938, והם מופיעים גם בבעיית היחידות של טורי פורייה. טירוקנאפורם ויג'איארגהוואן ורפאל סאלם המשיכו לחקור אותם בשנות הארבעים. [[מספר סאלם|מספרי סאלם]] הם קבוצה קרובה של מספרים.
+
+תכונה אופיינית של מספרי PV היא שהחזקות שלהם מתקרבות למספרים שלמים בקצב מעריכי. פיזו הוכיח היפוך מפתיע: אם <math>\alpha>1</math> הוא מספר ממשי כך שסדרת המרחקים <math>\|\alpha^n\|</math> של חזקותיו מהשלם הקרוב ביותר היא סכימה בריבוע (ב-<math>\ell^2</math>), אז <math>\alpha</math> הוא מספר פיזו (ובפרט אלגברי). על סמך אפיון זה הוכיח סאלם שקבוצת כל מספרי PV, <math>S</math>, [[קבוצה סגורה|סגורה]]. האיבר הקטן ביותר שלה הוא אי-רציונל ממעלה שלישית, המכונה היחס הפלסטי. ידוע הרבה על [[נקודת הצטברות|נקודות ההצטברות]] של <math>S</math>; הקטנה שבהן היא [[יחס הזהב]].
+
+== הגדרה ותכונות ==
+שלם אלגברי ממעלה <math>n</math> הוא שורש <math>\alpha</math> של פולינום מתוקן [[פולינום אי פריק|אי-פריק]] <math>P(x)</math> ממעלה <math>n</math> עם מקדמים שלמים, הפולינום המינימלי שלו; שאר שורשי <math>P</math> הם הצמודים של <math>\alpha</math>. אם <math>\alpha>1</math> וכל שאר השורשים של <math>P</math> (ממשיים או מרוכבים) בעלי ערך מוחלט קטן מ-1, כך שהם נמצאים ממש בתוך מעגל היחידה, <math>\alpha</math> נקרא מספר פיזו. למשל, יחס הזהב <math>\varphi\approx1.618</math> הוא שלם ריבועי ממשי הגדול מ-1, והצמוד שלו <math>-\varphi^{-1}\approx-0.618</math> קטן מ-1 בערכו המוחלט; לכן <math>\varphi</math> הוא מספר פיזו, והפולינום המינימלי שלו הוא <math>x^2-x-1</math>.
+
+=== תכונות בסיסיות ===
+* כל מספר שלם הגדול מ-1 הוא מספר PV. להפך, כל מספר PV רציונלי הוא שלם הגדול מ-1.
+* אם <math>\alpha</math> מספר PV אי-רציונלי שהפולינום המינימלי שלו מסתיים ב-<math>k</math>, אז <math>\alpha>|k|</math> (כי <math>|k|</math> הוא מכפלת הערכים המוחלטים של כל השורשים).
+* אם <math>\alpha</math> מספר PV, גם החזקות <math>\alpha^k</math> שלו, לכל מעריך שלם חיובי <math>k</math>, הן מספרי PV.
+* כל שדה מספרים ממשי <math>K</math> ממעלה <math>n</math> מכיל מספר PV ממעלה <math>n</math>, שהוא יוצר של השדה. קבוצת מספרי ה-PV ממעלה <math>n</math> ב-<math>K</math> סגורה תחת כפל.
+* בהינתן חסם עליון <math>M</math> ומעלה <math>n</math>, יש רק מספר סופי של מספרי PV ממעלה <math>n</math> הקטנים מ-<math>M</math>.
+* כל מספר PV הוא [[מספר פרון]].
+
+== תכונות דיופנטיות ==
+העניין העיקרי במספרי PV נובע מכך שלחזקות שלהם יש התפלגות "מוטה" מאוד מודולו 1. אם <math>\alpha</math> מספר PV ו-<math>\lambda</math> שלם אלגברי כלשהו בשדה <math>\mathbb Q(\alpha)</math>, אז הסדרה <math>\|\lambda\alpha^n\|</math>, כאשר <math>\|x\|</math> הוא המרחק מהמספר הממשי <math>x</math> לשלם הקרוב ביותר, שואפת לאפס בקצב מעריכי; בפרט היא סכימה בריבוע ואיבריה שואפים לאפס. ידועים שני משפטים הפוכים, המאפיינים את מספרי PV בין כל המספרים הממשיים ובין המספרים האלגבריים (בהנחה דיופנטית חלשה יותר):
+* נניח ש-<math>\alpha>1</math> ממשי ו-<math>\lambda\ne0</math> ממשי, כך ש-<math>\sum_{n=1}^\infty\|\lambda\alpha^n\|^2<\infty</math>. אז <math>\alpha</math> מספר פיזו ו-<math>\lambda</math> מספר אלגברי בשדה <math>\mathbb Q(\alpha)</math> ('''משפט פיזו''').
+* נניח ש-<math>\alpha>1</math> אלגברי ו-<math>\lambda\ne0</math> ממשי, כך ש-<math>\|\lambda\alpha^n\|\to0</math>. אז <math>\alpha</math> מספר פיזו ו-<math>\lambda</math> אלגברי בשדה <math>\mathbb Q(\alpha)</math>.
+'''בעיית פיזו–ויג'איארגהוואן''' הוותיקה שואלת אם אפשר לוותר על ההנחה ש-<math>\alpha</math> אלגברי בטענה האחרונה. אם התשובה חיובית, מספרי פיזו יאופיינו בין כל המספרים הממשיים על ידי ההתכנסות הפשוטה של <math>\|\lambda\alpha^n\|</math> לאפס עבור <math>\lambda</math> ממשי כלשהו. ידוע שיש רק קבוצה בת מנייה של מספרים <math>\alpha</math> בעלי תכונה זו; השאלה היא אם יש ביניהם מספר טרנסצנדנטי.
+
+== תכונות טופולוגיות ==
+קבוצת כל מספרי פיזו מסומנת <math>S</math>; מכיוון שמספרי פיזו אלגבריים, היא בת מנייה. רפאל סאלם הוכיח שהקבוצה סגורה: היא מכילה את כל נקודות הגבול שלה. ההוכחה משתמשת בגרסה קונסטרוקטיבית של התכונה הדיופנטית העיקרית: בהינתן מספר פיזו <math>\alpha</math>, אפשר לבחור מספר ממשי <math>0<\lambda\le\alpha</math> כך ש-<math>\sum_n\|\lambda\alpha^n\|^2\le9</math>; כך נורמת <math>\ell^2</math> חסומה בקבוע אחיד שאינו תלוי ב-<math>\alpha</math>, ובשלב האחרון של ההוכחה מפעילים את משפט פיזו כדי להסיק שהגבול של סדרת מספרי פיזו הוא מספר פיזו.
+
+מהסגירות של <math>S</math> נובע שיש לה איבר מינימלי. [[קרל לודוויג זיגל]] הוכיח שהוא השורש החיובי של <math>x^3-x-1=0</math> (היחס הפלסטי), ושהוא מבודד ב-<math>S</math>. זיגל בנה שתי סדרות של מספרי פיזו המתכנסות ליחס הזהב מלמטה, ושאל אם <math>\varphi</math> היא נקודת ההצטברות הקטנה ביותר של <math>S</math>; דופרנואה ופיזו הוכיחו זאת מאוחר יותר, וגם מצאו את כל איברי <math>S</math> הקטנים מ-<math>\varphi</math> (לא כולם שייכים לשתי הסדרות של זיגל). ויג'איארגהוואן הוכיח של-<math>S</math> יש אינסוף נקודות הצטברות; למעשה, סדרת הקבוצות הנגזרות <math>S,S',S'',\ldots</math> אינה מסתיימת. מצד שני, החיתוך <math>S^{(\omega)}</math> שלהן ריק, כלומר דרגת קנטור–בנדיקסון של <math>S</math> היא <math>\omega</math>. אפילו טיפוס הסדר של <math>S</math> נקבע: אם <math>a_0=1</math> ו-<math>a_{n+1}=a_n\omega+1+(a_n\omega)^*</math> (כאשר <math>a^*</math> הוא <math>a</math> בסדר הפוך), אז טיפוס הסדר של <math>S</math> הוא <math>\sum_{n=0}^\infty a_n</math>. קבוצת מספרי סאלם, <math>T</math>, קשורה קשר הדוק ל-<math>S</math>: הוכח ש-<math>S</math> מוכלת בקבוצה <math>T'</math> של נקודות הגבול של <math>T</math>, ומשערים שהאיחוד של <math>S</math> ו-<math>T</math> סגור.
+
+== אי-רציונלים ריבועיים ==
+אם <math>\alpha</math> [[אי-רציונל ריבועי]], יש לו צמוד אחד נוסף <math>\alpha'</math>, המתקבל משינוי הסימן של השורש הריבועי: <math>\alpha=a+\sqrt D\mapsto\alpha'=a-\sqrt D</math>, או <math>\alpha=\tfrac{a+\sqrt D}2\mapsto\alpha'=\tfrac{a-\sqrt D}2</math>, כאשר <math>a,D</math> שלמים, ובמקרה השני <math>a</math> אי-זוגי ו-<math>D\equiv1\pmod4</math>. התנאים הנדרשים הם <math>\alpha>1</math> ו-<math>-1<\alpha'<1</math>. במקרה הראשון הם מתקיימים בדיוק כאשר <math>a>0</math> ו-<math>(a-1)^2<D<a^2</math> או <math>a^2<D<(a+1)^2</math>; במקרה השני, בדיוק כאשר <math>a>0</math> ו-<math>(a-2)^2<D<a^2</math> או <math>a^2<D<(a+2)^2</math>. מספרי ה-PV הריבועיים הראשונים הם
+:<math>\tfrac{1+\sqrt5}2\approx1.618</math> (יחס הזהב), <math>1+\sqrt2\approx2.414</math> ([[יחס הכסף]]), <math>\tfrac{3+\sqrt5}2\approx2.618</math>, <math>1+\sqrt3\approx2.732</math>, <math>\tfrac{3+\sqrt{13}}2\approx3.303</math>, <math>2+\sqrt2\approx3.414</math>, <math>\tfrac{3+\sqrt{17}}2\approx3.562</math>, <math>2+\sqrt3\approx3.732</math>, <math>\tfrac{3+\sqrt{21}}2\approx3.791</math>, <math>2+\sqrt5\approx4.236</math>.
+
+== חזקות של מספרי PV ==
+אפשר להשתמש במספרי פיזו כדי ליצור מספרים כמעט שלמים: החזקה ה-<math>n</math>-ית של מספר פיזו מתקרבת לשלם כש-<math>n</math> גדל. למשל, <math>(3+\sqrt{10})^6=27379+8658\sqrt{10}=54757.9999817\ldots\approx54758-\tfrac1{54758}</math>. מכיוון ש-27379 ו-<math>8658\sqrt{10}</math> נבדלים רק ב-<math>0.0000182\ldots</math>, המנה <math>27379/8658=3.162277662\ldots</math> קרובה מאוד ל-<math>\sqrt{10}=3.162277660\ldots</math>; ואכן <math>(27379/8658)^2=10+1/8658^2</math>. חזקות גבוהות יותר נותנות קירובים רציונליים טובים יותר. התכונה נובעת מכך שלכל <math>n</math>, סכום החזקות ה-<math>n</math>-יות של שלם אלגברי וצמודיו הוא שלם (לפי [[זהויות ניוטון]]); כשהמספר הוא מספר פיזו, החזקות ה-<math>n</math>-יות של הצמודים האחרים שואפות לאפס, ולכן המרחק של <math>x^n</math> מהשלם הקרוב שואף לאפס בקצב מעריכי.
+
+== מספרי פיזו קטנים ==
+דופרנואה ופיזו מצאו את כל מספרי פיזו שאינם גדולים מיחס הזהב. עשרת מספרי פיזו הקטנים ביותר הם:
+{| class="wikitable"
+! !! ערך !! שורש של !! פולינום מינימלי
+|-
+| 1 || 1.3247179572447460 || <math>x(x^2-x-1)+(x^2-1)</math> || <math>x^3-x-1</math>
+|-
+| 2 || 1.3802775690976141 || <math>x^2(x^2-x-1)+(x^2-1)</math> || <math>x^4-x^3-1</math>
+|-
+| 3 || 1.4432687912703731 || <math>x^3(x^2-x-1)+(x^2-1)</math> || <math>x^5-x^4-x^3+x^2-1</math>
+|-
+| 4 || 1.4655712318767680 || <math>x^3(x^2-x-1)+1</math> || <math>x^3-x^2-1</math>
+|-
+| 5 || 1.5015948035390874 || <math>x^4(x^2-x-1)+(x^2-1)</math> || <math>x^6-x^5-x^4+x^2-1</math>
+|-
+| 6 || 1.5341577449142669 || <math>x^4(x^2-x-1)+1</math> || <math>x^5-x^3-x^2-x-1</math>
+|-
+| 7 || 1.5452156497327552 || <math>x^5(x^2-x-1)+(x^2-1)</math> || <math>x^7-x^6-x^5+x^2-1</math>
+|-
+| 8 || 1.5617520677202973 || <math>x^3(x^3-2x^2+x-1)+(x-1)(x^2+1)</math> || <math>x^6-2x^5+x^4-x^2+x-1</math>
+|-
+| 9 || 1.5701473121960544 || <math>x^5(x^2-x-1)+1</math> || <math>x^5-x^4-x^2-1</math>
+|-
+| 10 || 1.5736789683935170 || <math>x^6(x^2-x-1)+(x^2-1)</math> || <math>x^8-x^7-x^6+x^2-1</math>
+|}
+מכיוון שמספרים אלה קטנים מ-2, כולם יחידות: הפולינומים המינימליים שלהם מסתיימים ב-1 או ב-<math>-1</math>. הפולינומים בטבלה, פרט ל-<math>x^6-2x^5+x^4-x^2+x-1</math>, הם גורמים של <math>x^n(x^2-x-1)+1</math> או של <math>x^n(x^2-x-1)+(x^2-1)</math>. הפולינום הראשון מתחלק ב-<math>x^2-1</math> כאשר <math>n</math> אי-זוגי וב-<math>x-1</math> כאשר <math>n</math> זוגי, ויש לו שורש ממשי נוסף אחד, שהוא מספר PV. חלוקת כל אחד מהפולינומים ב-<math>x^n</math> נותנת ביטויים השואפים ל-<math>x^2-x-1</math> כש-<math>n</math> גדל, ושורשיהם מתכנסים ל-<math>\varphi</math>. זוג הפולינומים המשלים <math>x^n(x^2-x-1)-1</math> ו-<math>x^n(x^2-x-1)-(x^2-1)</math> נותן מספרי פיזו המתקרבים ל-<math>\varphi</math> מלמעלה. הקוד מוצא את עשרת המספרים האלה בחיפוש על פני כל הפולינומים ממעלה 8 לכל היותר עם מקדמים בין <math>-2</math> ל-2.{{הערה|name=b|1=<span dir="ltr">M. J. Bertin, A. Decomps-Guilloux, M. Grandet-Hugot, M. Pathiaux-Delefosse, J.-P. Schreiber, Pisot and Salem Numbers, Birkhäuser (1992); P. Borwein, Computational Excursions in Analysis and Number Theory, Springer (2002), chapter 3.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import itertools
+import numpy as np
+from sympy import symbols, Poly, factor_list, expand, sqrt, nsimplify
+from mpmath import mp, mpf, sqrt as msqrt, nint
+x = symbols('x')
+mp.dps = 50
+
+def pisot_root(coeffs):
+    """the Pisot number defined by an integer polynomial (leading 1), if its largest root is Pisot"""
+    r = np.roots(coeffs)
+    big = [z for z in r if abs(z) >= 1 - 1e-12]
+    if len(big) == 1 and abs(big[0].imag) < 1e-9 and big[0].real > 1: return big[0].real
+    return None
+
+# quadratic PV numbers: x^2 - p x + q irreducible
+quad = set()
+for p in range(1, 10):
+    for q in range(-20, 21):
+        if q == 0: continue
+        disc = p * p - 4 * q
+        if disc < 0 or int(round(disc ** .5)) ** 2 == disc: continue
+        v = pisot_root([1, -p, q])
+        if v: quad.add((round(v, 6), "x^2 - %dx %+d" % (p, q)))
+print("smallest quadratic PV numbers:", sorted(quad)[:10])
+# the two descriptions a + sqrt D and (a + sqrt D)/2
+ok = True
+for a in range(1, 30):
+    for D in range(1, 1000):
+        if int(D ** .5) ** 2 == D: continue
+        al, al2 = a + D ** .5, a - D ** .5
+        ok &= ((al > 1 and -1 < al2 < 1) == ((a - 1) ** 2 < D < a * a or a * a < D < (a + 1) ** 2))
+        if a % 2 and D % 4 == 1:
+            al, al2 = (a + D ** .5) / 2, (a - D ** .5) / 2
+            ok &= ((al > 1 and -1 < al2 < 1) == ((a - 2) ** 2 < D < a * a or a * a < D < (a + 2) ** 2))
+print("conditions (a-1)^2 < D < (a+1)^2 and (a-2)^2 < D < (a+2)^2 (D not a square):", ok)
+
+# small Pisot numbers: search monic integer polynomials of degree <= 8, coefficients in -2..2
+found = {}
+for deg in range(2, 9):
+    for c in itertools.product(range(-2, 3), repeat=deg):
+        if c[-1] == 0: continue
+        v = pisot_root([1] + list(c))
+        if v and v < 1.58:
+            f = Poly([1] + list(c), x)
+            fl = factor_list(f)[1]
+            mp_ = next(g for g, _ in fl if any(abs(z - v) < 1e-9 for z in np.roots([float(t) for t in g.all_coeffs()])))
+            found[round(v, 12)] = mp_.as_expr()
+small = sorted(found.items())[:10]
+for v, f in small: print("  %.14f  %s" % (v, f))
+table = [1.32471795724474, 1.38027756909761, 1.44326879127037, 1.46557123187676, 1.50159480353908,
+         1.53415774491426, 1.54521564973275, 1.56175206772029, 1.57014731219605, 1.57367896839351]
+print("the ten smallest found agree with the table:", all(abs(v - t) < 1e-11 for (v, _), t in zip(small, table)))
+for n in range(1, 8):
+    a = factor_list(expand(x ** n * (x ** 2 - x - 1) + 1))[1]; b = factor_list(expand(x ** n * (x ** 2 - x - 1) + x ** 2 - 1))[1]
+    print("  n = %d: x^n(x^2-x-1)+1 = %s ;  x^n(x^2-x-1)+(x^2-1) = %s" % (n, [g.as_expr() for g, _ in a], [g.as_expr() for g, _ in b]))
+
+# almost integers
+s10 = msqrt(10); v = (3 + s10) ** 6
+print("(3 + sqrt 10)^6 =", mp.nstr(v, 20), "; 27379^2 - 10 * 8658^2 =", 27379 ** 2 - 10 * 8658 ** 2)
+phi = (1 + msqrt(5)) / 2
+plastic = mp.findroot(lambda t: t ** 3 - t - 1, 1.3)
+for name, a in (("phi", phi), ("plastic", plastic), ("1 + sqrt 2", 1 + msqrt(2))):
+    print("  distance of %s^n to the nearest integer, n = 10, 20, 40: %s" % (name, [mp.nstr(abs(a ** n - nint(a ** n)), 3) for n in (10, 20, 40)]))
+print("  for comparison, 1.5 (not an algebraic integer), distances of 1.5^n:", [mp.nstr(abs(mpf(1.5) ** n - nint(mpf(1.5) ** n)), 3) for n in (10, 20, 40)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+smallest quadratic PV numbers: [(np.float64(1.618034), 'x^2 - 1x -1'), (np.float64(2.414214), 'x^2 - 2x -1'), (np.float64(2.618034), 'x^2 - 3x +1'), (np.float64(2.732051), 'x^2 - 2x -2'), (np.float64(3.302776), 'x^2 - 3x -1'), (np.float64(3.414214), 'x^2 - 4x +2'), (np.float64(3.561553), 'x^2 - 3x -2'), (np.float64(3.732051), 'x^2 - 4x +1'), (np.float64(3.791288), 'x^2 - 3x -3'), (np.float64(4.236068), 'x^2 - 4x -1')]
+conditions (a-1)^2 < D < (a+1)^2 and (a-2)^2 < D < (a+2)^2 (D not a square): True
+  1.32471795724500  x**3 - x - 1
+  1.38027756909800  x**4 - x**3 - 1
+  1.44326879127000  x**5 - x**4 - x**3 + x**2 - 1
+  1.46557123187700  x**3 - x**2 - 1
+  1.50159480353900  x**6 - x**5 - x**4 + x**2 - 1
+  1.53415774491400  x**5 - x**3 - x**2 - x - 1
+  1.54521564973300  x**7 - x**6 - x**5 + x**2 - 1
+  1.56175206772000  x**6 - 2*x**5 + x**4 - x**2 + x - 1
+  1.57014731219600  x**5 - x**4 - x**2 - 1
+  1.57367896839400  x**8 - x**7 - x**6 + x**2 - 1
+the ten smallest found agree with the table: True
+  n = 1: x^n(x^2-x-1)+1 = [x + 1, x - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**3 - x - 1]
+  n = 2: x^n(x^2-x-1)+1 = [x - 1, x**3 - x - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**4 - x**3 - 1]
+  n = 3: x^n(x^2-x-1)+1 = [x - 1, x + 1, x**3 - x**2 - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**5 - x**4 - x**3 + x**2 - 1]
+  n = 4: x^n(x^2-x-1)+1 = [x - 1, x**5 - x**3 - x**2 - x - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**6 - x**5 - x**4 + x**2 - 1]
+  n = 5: x^n(x^2-x-1)+1 = [x - 1, x + 1, x**5 - x**4 - x**2 - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**7 - x**6 - x**5 + x**2 - 1]
+  n = 6: x^n(x^2-x-1)+1 = [x - 1, x**7 - x**5 - x**4 - x**3 - x**2 - x - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**8 - x**7 - x**6 + x**2 - 1]
+  n = 7: x^n(x^2-x-1)+1 = [x - 1, x + 1, x**7 - x**6 - x**4 - x**2 - 1] ;  x^n(x^2-x-1)+(x^2-1) = [x**9 - x**8 - x**7 + x**2 - 1]
+(3 + sqrt 10)^6 = 54757.999981737828256 ; 27379^2 - 10 * 8658^2 = 1
+  distance of phi^n to the nearest integer, n = 10, 20, 40: ['0.00813', '6.61e-5', '4.37e-9']
+  distance of plastic^n to the nearest integer, n = 10, 20, 40: ['0.357', '0.00721', '0.00717']
+  distance of 1 + sqrt 2^n to the nearest integer, n = 10, 20, 40: ['0.000149', '2.21e-8', '4.89e-16']
+  for comparison, 1.5 (not an algebraic integer), distances of 1.5^n: ['0.335', '0.257', '0.321']
+</pre></div>
+
+== ראו גם ==
+* [[מספר סאלם]]
+* [[מספר פרון]]
+* [[מידת מאהלר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
+[[קטגוריה:קירובים דיופנטיים]]
