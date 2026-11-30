@@ -465,7 +465,7 @@ Additive number theory:
 - [ ] Brandt matrix
 - [x] Brewer sum
 - [x] Brjuno number
-- [ ] Büchi's problem
+- [x] Büchi's problem
 - [x] Cabtaxi number
 - [x] Change-making problem
 - [ ] Character group
