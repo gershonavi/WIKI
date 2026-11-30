@@ -839,7 +839,7 @@ Additive number theory:
 - [x] Totative
 - [ ] Almost holomorphic modular form
 - [ ] Automorphic factor
-- [ ] Congruence ideal
+- [x] Congruence ideal
 - [x] Doi–Naganuma lifting
 - [ ] Drinfeld reciprocity
 - [ ] Eigencurve
