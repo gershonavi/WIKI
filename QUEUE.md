@@ -939,7 +939,7 @@ Additive number theory:
 - [ ] Mazur's control theorem
 - [x] Minimal prime (recreational mathematics)
 - [ ] Miyawaki lift
-- [ ] Multimagic cube
+- [x] Multimagic cube
 - [x] Octic reciprocity
 - [x] Perron number
 - [x] Pillai prime
