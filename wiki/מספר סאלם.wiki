@@ -1,0 +1,107 @@
+ב[[מתמטיקה]], '''מספר סאלם''' (באנגלית: '''Salem number''') הוא [[שלם אלגברי]] ממשי <math>\alpha>1</math> שכל הצמודים שלו בעלי [[ערך מוחלט]] שאינו גדול מ-1, ולפחות אחד מהם בעל ערך מוחלט 1 בדיוק. מספרי סאלם מעניינים ב[[קירוב דיופנטי|קירובים דיופנטיים]] וב[[אנליזה הרמונית]]. הם קרויים על שם רפאל סאלם.
+
+== תכונות ==
+מכיוון שיש לו צמוד בעל ערך מוחלט 1, הפולינום המינימלי של מספר סאלם חייב להיות פולינום הדדי (אם <math>|z|=1</math> אז <math>1/z=\bar z</math> הוא גם שורש). מכאן ש-<math>1/\alpha</math> הוא גם שורש, ושכל שאר השורשים הם בעלי ערך מוחלט 1 בדיוק. כתוצאה מכך <math>\alpha</math> הוא [[איבר הפיך|יחידה]] בחוג השלמים האלגבריים, כי ה[[נורמה (אלגברה)|נורמה]] שלו היא 1. המעלה של מספר סאלם היא זוגית ולפחות 4.
+
+כל מספר סאלם הוא [[מספר פרון]] (שלם אלגברי ממשי הגדול מ-1, שכל צמודיו האחרים קטנים ממנו בערך מוחלט).
+
+== קשר למספרי פיזו–ויג'איארגהוואן ==
+מספר הסאלם הקטן ביותר הידוע הוא השורש הממשי הגדול ביותר של '''הפולינום של להמר''' (על שם [[דריק הנרי להמר]])
+:<math>P(x)=x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1,</math>
+שהוא בערך <math>1.17628</math>. ההשערה היא שזהו אכן מספר הסאלם הקטן ביותר, וגם [[מידת מאהלר]] הקטנה ביותר האפשרית של פולינום אי-פריק שאינו ציקלוטומי (ראו [[השערת להמר על מידת מאהלר]]).{{הערה|name=b|1=<span dir="ltr">P. Borwein, Computational Excursions in Analysis and Number Theory, Springer (2002), chapter 3; M. J. Mossinghoff, Small Salem numbers (list).</span>|כיווון=שמאל}}
+
+הפולינום של להמר הוא גורם של הפולינום הקצר יותר ממעלה 12
+:<math>Q(x)=x^{12}-x^7-x^6-x^5+1=(x^2-x+1)\,P(x),</math>
+שכל שנים-עשר שורשיו מקיימים את היחס
+:<math>x^{630}-1=\frac{(x^{315}-1)(x^{210}-1)(x^{126}-1)^2(x^{90}-1)(x^3-1)^3(x^2-1)^5(x-1)^3}{(x^{35}-1)(x^{15}-1)^2(x^{14}-1)^2(x^5-1)^6\,x^{68}}.</math>
+
+אפשר לבנות מספרי סאלם ממספרי פיזו–ויג'איארגהוואן. הקטן שבהם הוא השורש הממשי היחיד של הפולינום הממעלה השלישית <math>x^3-x-1</math>, המכונה '''היחס הפלסטי''', ושווה בקירוב ל-1.324718. בעזרתו אפשר ליצור משפחה של מספרי סאלם, הכוללת את הקטן ביותר שנמצא עד כה. הגישה הכללית היא לקחת את הפולינום המינימלי <math>P(x)</math> של מספר פיזו–ויג'איארגהוואן ואת הפולינום ההדדי שלו <math>P^*(x)</math>, ולפתור את המשוואה
+:<math>x^nP(x)=\pm P^*(x)</math>
+עבור <math>n</math> שלם מעל חסם מסוים. העברת אגפים, פירוק לגורמים והשמטת גורמים טריוויאליים נותנים את הפולינום המינימלי של מספרי סאלם מסוימים. לדוגמה, עבור
+:<math>x^n(x^3-x-1)=-(x^3+x^2-1)</math>
+ו-<math>n=8</math>, מתקבל הפירוק
+:<math>(x-1)(x^{10}+x^9-x^7-x^6-x^5-x^4-x^3+x+1)=0,</math>
+כאשר הגורם ממעלה 10 הוא הפולינום של להמר. ערכים גבוהים יותר של <math>n</math> נותנים משפחה ששורשה שואף ליחס הפלסטי. אפשר להבין זאת טוב יותר על ידי הוצאת שורש מסדר <math>n</math> משני האגפים:
+:<math>x(x^3-x-1)^{1/n}=\pm(x^3+x^2-1)^{1/n},</math>
+ולכן כש-<math>n</math> גדל, <math>x</math> שואף לפתרון של <math>x^3-x-1=0</math>. אם משתמשים בסימן השני, <math>x</math> שואף ליחס הפלסטי מהכיוון השני (מלמעלה). שימוש בפולינום המינימלי של מספר פיזו–ויג'איארגהוואן הבא בגודלו נותן
+:<math>x^n(x^4-x^3-1)=-(x^4+x-1),</math>
+ועבור <math>n=7</math> מתקבל הפירוק
+:<math>(x-1)(x^{10}-x^6-x^5-x^4+1)=0,</math>
+פולינום ממעלה 10 שלא התקבל במשפחה הקודמת, ושורשו <math>x=1.216391\ldots</math> הוא מספר הסאלם החמישי בגודלו מבין הידועים. כש-<math>n\to\infty</math>, המשפחה הזאת שואפת לשורש הממשי הגדול של <math>x^4-x^3-1=0</math>, כלומר ל-<math>1.380278\ldots</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+from sympy import symbols, Poly, factor_list, rem, expand, cancel
+x = symbols('x')
+
+def roots(f): return np.roots([float(c) for c in Poly(f, x).all_coeffs()])
+
+def salem_root(f):
+    """if f is the minimal polynomial of a Salem number return it, else None"""
+    r = roots(f); big = [z for z in r if abs(z) > 1 + 1e-9]
+    if len(big) != 1 or abs(big[0].imag) > 1e-9 or len(r) < 4: return None
+    if not any(abs(abs(z) - 1) < 1e-7 for z in r): return None
+    return big[0].real
+
+L = x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1
+r = roots(L)
+print("Lehmer's number:", round(salem_root(L), 8), "; |other roots|:", sorted(set(round(float(abs(z)), 6) for z in r)))
+print("Lehmer's polynomial is reciprocal:", Poly(L, x).all_coeffs() == Poly(L, x).all_coeffs()[::-1],
+      "; product of the roots (norm):", round(abs(np.prod(r)), 10))
+
+Q = x**12 - x**7 - x**6 - x**5 + 1
+print("factors of x^12 - x^7 - x^6 - x^5 + 1:", [f.as_expr() for f, _ in factor_list(Q)[1]])
+num = (x**315 - 1) * (x**210 - 1) * (x**126 - 1)**2 * (x**90 - 1) * (x**3 - 1)**3 * (x**2 - 1)**5 * (x - 1)**3
+den = (x**35 - 1) * (x**15 - 1)**2 * (x**14 - 1)**2 * (x**5 - 1)**6 * x**68
+print("x^630 - 1 = num/den holds at every root of Q (num - (x^630 - 1) den divisible by Q):",
+      rem(Poly(num - (x**630 - 1) * den, x), Poly(Q, x)).is_zero)
+
+P, Pstar = x**3 - x - 1, x**3 + x**2 - 1         # Pstar = -(x^3 P(1/x)), the reciprocal up to sign
+print("x^8 (x^3 - x - 1) + (x^3 + x^2 - 1) =", factor_list(expand(x**8 * P + Pstar))[1])
+P2, P2star = x**4 - x**3 - 1, x**4 + x - 1
+print("x^7 (x^4 - x^3 - 1) + (x^4 + x - 1) =", factor_list(expand(x**7 * P2 + P2star))[1])
+print("root of x^10 - x^6 - x^5 - x^4 + 1:", round(salem_root(x**10 - x**6 - x**5 - x**4 + 1), 9))
+
+plastic = max(roots(P).real); p2 = max(z.real for z in roots(P2) if abs(z.imag) < 1e-9)
+print("\nplastic ratio %.6f; the two families x^n P = -+ P* (n = 8..30):" % plastic)
+for sign, name in ((1, "x^n P + P* = 0"), (-1, "x^n P - P* = 0")):
+    vals = []
+    for n in range(8, 31):
+        for f, _ in factor_list(expand(x**n * P + sign * Pstar))[1]:
+            s = salem_root(f.as_expr())
+            if s: vals.append((n, round(float(s), 6)))
+    print("  %s:" % name, vals[:6], "...", vals[-1])
+vals = []
+for n in range(7, 40):
+    for f, _ in factor_list(expand(x**n * P2 + P2star))[1]:
+        s = salem_root(f.as_expr())
+        if s: vals.append((n, round(float(s), 6)))
+print("  x^n (x^4 - x^3 - 1) + (x^4 + x - 1) = 0:", vals[:4], "...", vals[-1], "; limit %.6f" % p2)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Lehmer's number: 1.17628082 ; |other roots|: [0.850137, 1.0, 1.176281]
+Lehmer's polynomial is reciprocal: True ; product of the roots (norm): 1.0
+factors of x^12 - x^7 - x^6 - x^5 + 1: [x**2 - x + 1, x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1]
+x^630 - 1 = num/den holds at every root of Q (num - (x^630 - 1) den divisible by Q): True
+x^8 (x^3 - x - 1) + (x^3 + x^2 - 1) = [(x - 1, 1), (x**10 + x**9 - x**7 - x**6 - x**5 - x**4 - x**3 + x + 1, 1)]
+x^7 (x^4 - x^3 - 1) + (x^4 + x - 1) = [(x - 1, 1), (x**10 - x**6 - x**5 - x**4 + 1, 1)]
+root of x^10 - x^6 - x^5 - x^4 + 1: 1.216391661
+
+plastic ratio 1.324718; the two families x^n P = -+ P* (n = 8..30):
+  x^n P + P* = 0: [(8, 1.176281), (9, 1.230391), (10, 1.261231), (11, 1.280638), (12, 1.293486), (13, 1.302269)] ... (30, 1.324561)
+  x^n P - P* = 0: [(8, 1.383637), (9, 1.370268), (10, 1.36), (11, 1.35205), (12, 1.345869), (13, 1.341058)] ... (30, 1.324874)
+  x^n (x^4 - x^3 - 1) + (x^4 + x - 1) = 0: [(7, 1.216392), (8, 1.280638), (9, 1.315914), (10, 1.337313)] ... (39, 1.380275) ; limit 1.380278
+</pre></div>
+
+== ראו גם ==
+* [[מספר פרון]]
+* [[מידת מאהלר]]
+* [[השערת להמר על מידת מאהלר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
+[[קטגוריה:קירובים דיופנטיים]]

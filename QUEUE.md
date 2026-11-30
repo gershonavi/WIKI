@@ -968,7 +968,7 @@ Additive number theory:
 - [x] Lifting-the-exponent lemma
 - [ ] Pisot–Vijayaraghavan number
 - [x] Principal root of unity
-- [ ] Salem number
+- [x] Salem number
 - [ ] Artin transfer (group theory)
 - [ ] Geometric class field theory
 - [ ] Non-abelian class field theory
