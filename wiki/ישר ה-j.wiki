@@ -1,10 +1,10 @@
 בחקר האריתמטיקה של [[עקום אליפטי|עקומים אליפטיים]], '''ישר ה-j''' (באנגלית: '''j-line''') מעל חוג <math>R</math> הוא סכמת המודולים הגסה (coarse moduli scheme) של בעיית המודולים השולחת חוג <math>R</math> לקבוצת מחלקות האיזומורפיזם של עקומים אליפטיים מעל <math>R</math>. מכיוון ששני עקומים אליפטיים מעל שדה סגור אלגברית (למשל מעל המספרים המרוכבים) איזומורפיים אם ורק אם [[אינווריאנט j|אינווריאנטי ה-j]] שלהם שווים, המרחב האפיני <math>\mathbb A^1_j</math> המפרמטר את אינווריאנטי ה-j הוא מרחב מודולים גס. אבל הוא אינו מרחב מודולים עדין, בגלל קיומם של עקומים אליפטיים בעלי אוטומורפיזמים, ולכן יש צורך לבנות את מחסנית המודולים של עקומים אליפטיים.
 
-הקשר ל[[תת-חבורת קונגרואנציה|תת-חבורת הקונגרואנציה]] <math>\Gamma(1)</math> הוא{{הערה|<span dir="ltr">N. M. Katz, B. Mazur, Arithmetic Moduli of Elliptic Curves, Annals of Mathematics Studies 108, Princeton University Press (1985), §8.2.</span>|כיווון=שמאל}}
+הקשר ל[[תת-חבורת קונגרואנציה|תת-חבורת הקונגרואנציה]] <math>\Gamma(1)</math> הוא{{הערה|<span dir="ltr">N. M. Katz, B. Mazur, Arithmetic Moduli of Elliptic Curves, Annals of Mathematics Studies 108, Princeton University Press (1985), p. 228.</span>|כיווון=שמאל}}
 : <math>M([\Gamma(1)])=\operatorname{Spec}(R[j]).</math>
 כאן אינווריאנט ה-j מנורמל כך שלעקום עם <math>j=0</math> יש [[כפל מרוכב]] ב-<math>\mathbb Z[\zeta_3]</math>, ולעקום עם <math>j=1728</math> כפל מרוכב ב-<math>\mathbb Z[i]</math>.
 
-ישר ה-j נותן מערכת קואורדינטות על ה[[העקום המודולרי הקלאסי|עקום המודולרי הקלאסי]] מרמה 1, <math>X(1)</math>, האיזומורפי לישר הפרויקטיבי המרוכב <math>\mathbb P^1_{/\mathbb C}</math>.
+ישר ה-j נותן מערכת קואורדינטות על ה[[העקום המודולרי הקלאסי|עקום המודולרי הקלאסי]] מרמה 1, <math>X(1)</math>, האיזומורפי לישר הפרויקטיבי המרוכב <math>\mathbb P^1_{/\mathbb C}</math>.{{הערה|<span dir="ltr">F. Q. Gouvêa, Deformations of Galois representations, in: Arithmetic Algebraic Geometry (Park City, UT, 1999), IAS/Park City Math. Ser. 9, AMS (2001), 233–406, p. 378.</span>|כיווון=שמאל}}
 
 == דוגמה: מעל שדה סופי ==
 מעל שדה שאינו סגור אלגברית, לכל ערך של <math>j</math> מתאימים כמה עקומים שאינם איזומורפיים מעל השדה (פיתולים), והם נעשים איזומורפיים רק מעל הסגור האלגברי. הקוד ממיין את העקומים <math>y^2=x^3+ax+b</math> מעל <math>\mathbb F_p</math> (<math>(a,b)\sim(u^4a,u^6b)</math>):

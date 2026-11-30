@@ -9,7 +9,7 @@ $`M([\Gamma(1)])=\mathrm{Spec}(R[j]).`$
 
 כאן אינווריאנט ה-j מנורמל כך שלעקום עם $`j=0`$ יש [כפל מרוכב](%D7%9B%D7%A4%D7%9C%20%D7%9E%D7%A8%D7%95%D7%9B%D7%91.md) ב-$`\mathbb Z[\zeta_3]`$, ולעקום עם $`j=1728`$ כפל מרוכב ב-$`\mathbb Z[i]`$.
 
-ישר ה-j נותן מערכת קואורדינטות על ה[עקום המודולרי הקלאסי](%D7%94%D7%A2%D7%A7%D7%95%D7%9D%20%D7%94%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%20%D7%94%D7%A7%D7%9C%D7%90%D7%A1%D7%99.md) מרמה 1, $`X(1)`$, האיזומורפי לישר הפרויקטיבי המרוכב $`\mathbb P^1_{/\mathbb C}`$.
+ישר ה-j נותן מערכת קואורדינטות על ה[עקום המודולרי הקלאסי](%D7%94%D7%A2%D7%A7%D7%95%D7%9D%20%D7%94%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%20%D7%94%D7%A7%D7%9C%D7%90%D7%A1%D7%99.md) מרמה 1, $`X(1)`$, האיזומורפי לישר הפרויקטיבי המרוכב $`\mathbb P^1_{/\mathbb C}`$.[^2]
 
 ## דוגמה: מעל שדה סופי
 
@@ -91,7 +91,9 @@ $`M([\Gamma(1)])=\mathrm{Spec}(R[j]).`$
 
 
 
-[^1]: <span dir="ltr">N. M. Katz, B. Mazur, Arithmetic Moduli of Elliptic Curves, Annals of Mathematics Studies 108, Princeton University Press (1985), §8.2.</span>
+[^1]: <span dir="ltr">N. M. Katz, B. Mazur, Arithmetic Moduli of Elliptic Curves, Annals of Mathematics Studies 108, Princeton University Press (1985), p. 228.</span>
+
+[^2]: <span dir="ltr">F. Q. Gouvêa, Deformations of Galois representations, in: Arithmetic Algebraic Geometry (Park City, UT, 1999), IAS/Park City Math. Ser. 9, AMS (2001), 233–406, p. 378.</span>
 
 
 ---
