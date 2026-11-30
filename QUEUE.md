@@ -673,7 +673,7 @@ Additive number theory:
 - [ ] Arithmetic geometry
 - [ ] Complex multiplication of abelian varieties
 - [ ] Anabelian geometry
-- [ ] Arithmetic variety
+- [x] Arithmetic variety
 - [ ] P-adic cohomology
 - [ ] Prismatic cohomology
 - [ ] Rigid cohomology
