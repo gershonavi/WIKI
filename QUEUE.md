@@ -470,7 +470,7 @@ Additive number theory:
 - [x] Change-making problem
 - [x] Character group
 - [x] Cobham's theorem
-- [ ] Contou-Carrère symbol
+- [x] Contou-Carrère symbol
 - [x] Covering set
 - [x] Cube (algebra)
 - [x] Cunningham number
