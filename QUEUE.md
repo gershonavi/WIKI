@@ -978,7 +978,7 @@ Additive number theory:
 - [ ] Tate cohomology group
 - [ ] Teichmüller cocycle
 - [ ] Kummer sum
-- [ ] Chevalley–Warning theorem
+- [x] Chevalley–Warning theorem
 - [x] Primitive element (finite field)
 - [x] Zech's logarithm
 - [ ] Alpöge's proof of the Riemann hypothesis

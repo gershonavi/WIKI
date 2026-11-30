@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1058)
+## ערכים (1059)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -434,6 +434,7 @@
 * [משולש ברהמגופטה](pages/%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%91%D7%A8%D7%94%D7%9E%D7%92%D7%95%D7%A4%D7%98%D7%94.md) – Brahmagupta triangle
 * [משפט בירץ'](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%91%D7%99%D7%A8%D7%A5%27.md) – Birch's theorem
 * [משפט זיגל על נקודות שלמות](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%96%D7%99%D7%92%D7%9C%20%D7%A2%D7%9C%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA%20%D7%A9%D7%9C%D7%9E%D7%95%D7%AA.md) – Siegel's theorem on integral points
+* [משפט שבלה–וורנינג](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A9%D7%91%D7%9C%D7%94%E2%80%93%D7%95%D7%95%D7%A8%D7%A0%D7%99%D7%A0%D7%92.md) – Chevalley–Warning theorem
 * [נוסחאות ליצירת שלשות פיתגוריות](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%90%D7%95%D7%AA%20%D7%9C%D7%99%D7%A6%D7%99%D7%A8%D7%AA%20%D7%A9%D7%9C%D7%A9%D7%95%D7%AA%20%D7%A4%D7%99%D7%AA%D7%92%D7%95%D7%A8%D7%99%D7%95%D7%AA.md) – Formulas for generating Pythagorean triples
 * [סכום של שלושה מעוקבים](pages/%D7%A1%D7%9B%D7%95%D7%9D%20%D7%A9%D7%9C%20%D7%A9%D7%9C%D7%95%D7%A9%D7%94%20%D7%9E%D7%A2%D7%95%D7%A7%D7%91%D7%99%D7%9D.md) – Sums of three cubes
 * [סכומי חזקות](pages/%D7%A1%D7%9B%D7%95%D7%9E%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA.md) – Sums of powers

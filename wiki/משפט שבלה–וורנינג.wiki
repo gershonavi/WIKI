@@ -1,0 +1,89 @@
+ב[[תורת המספרים]], '''משפט שבלה–וורנינג''' (באנגלית: '''Chevalley–Warning theorem''') גורר שלמשוואות פולינומיות מסוימות במספר גדול מספיק של משתנים מעל [[שדה סופי]] יש פתרונות. המשפט הוכח על ידי אוולד וורנינג ב-1935, וצורה מעט חלשה יותר שלו, הידועה כ'''משפט שבלה''', הוכחה על ידי קלוד שבלה באותה שנה.{{הערה|name=cw|1=<span dir="ltr">C. Chevalley, Démonstration d'une hypothèse de M. Artin, Abh. Math. Sem. Univ. Hamburg 11 (1935), 73–75; E. Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, ibid., 76–83.</span>|כיווון=שמאל}} משפט שבלה הוכיח את השערתם של [[אמיל ארטין|ארטין]] ושל [[לאונרד יוג'ין דיקסון|דיקסון]] ששדות סופיים הם שדות כמעט סגורים אלגברית.
+
+== ניסוח המשפטים ==
+יהי <math>\mathbb F</math> שדה סופי ויהיו <math>f_1,\ldots,f_r\in\mathbb F[X_1,\ldots,X_n]</math> פולינומים כך שמספר המשתנים מקיים
+:<math>n>\sum_{j=1}^rd_j,</math>
+כאשר <math>d_j</math> היא המעלה הכוללת של <math>f_j</math>. המשפטים עוסקים בפתרונות של מערכת המשוואות <math>f_j(x_1,\ldots,x_n)=0</math>, <math>j=1,\ldots,r</math>.
+* '''משפט שבלה–וורנינג''' קובע שמספר הפתרונות המשותפים <math>(a_1,\ldots,a_n)\in\mathbb F^n</math> מתחלק ב[[מאפיין (אלגברה)|מאפיין]] <math>p</math> של <math>\mathbb F</math>.
+* '''משפט שבלה''' קובע שאם למערכת יש הפתרון הטריוויאלי <math>(0,\ldots,0)</math>, כלומר לפולינומים אין איבר חופשי, אז יש לה גם פתרון לא טריוויאלי.
+משפט שבלה הוא מסקנה מיידית של משפט שבלה–וורנינג, כי <math>p\ge2</math>.
+
+שני המשפטים הם הטובים ביותר האפשריים, במובן שלכל <math>n</math>, לרשימה <math>f_j=x_j</math>, <math>j=1,\ldots,n</math>, יש מעלה כוללת <math>n</math> ורק הפתרון הטריוויאלי. לחלופין, עם פולינום יחיד: אפשר לקחת את <math>f_1</math> להיות הפולינום ממעלה <math>n</math> הנתון על ידי ה[[נורמה (אלגברה)|נורמה]] של <math>x_1a_1+\cdots+x_na_n</math>, כאשר <math>a_1,\ldots,a_n</math> בסיס של השדה בן <math>p^n</math> איברים מעל <math>\mathbb F_p</math>. הקוד מחשב את תבנית הנורמה של <math>\mathrm{GF}(8)</math> מעל <math>\mathrm{GF}(2)</math> ומראה שהאפס היחיד שלה הוא <math>(0,0,0)</math>.
+
+וורנינג הוכיח משפט נוסף, הידוע כמשפט השני של וורנינג: אם למערכת יש פתרון כלשהו, אז יש לה לפחות <math>q^{n-d}</math> פתרונות, כאשר <math>q</math> הוא גודל השדה ו-<math>d=d_1+\cdots+d_r</math>. גם משפט שבלה נובע ממנו ישירות.
+
+== הוכחת משפט וורנינג ==
+'''הערה:''' אם <math>i<q-1</math> אז <math>\sum_{x\in\mathbb F}x^i=0</math> (עם <math>0^0=1</math>), ולכן גם הסכום על פני <math>\mathbb F^n</math> של כל פולינום ב-<math>x_1,\ldots,x_n</math> ממעלה קטנה מ-<math>n(q-1)</math> מתאפס (כל מונום כזה מכיל משתנה שמעריכו קטן מ-<math>q-1</math>).
+
+מספר הפתרונות המשותפים של <math>f_1=\cdots=f_r=0</math>, מודולו <math>p</math>, שווה ל
+:<math>\sum_{x\in\mathbb F^n}\left(1-f_1^{q-1}(x)\right)\cdots\left(1-f_r^{q-1}(x)\right),</math>
+כי כל מחובר שווה ל-1 עבור פתרון ול-0 אחרת (לפי [[המשפט הקטן של פרמה]] בשדה סופי). אם סכום המעלות של <math>f_j</math> קטן מ-<math>n</math>, מעלת המכפלה קטנה מ-<math>n(q-1)</math>, והסכום מתאפס לפי ההערה.
+
+== השערת ארטין ==
+ממשפט שבלה נובע ששדות סופיים הם כמעט סגורים אלגברית. ארטין שיער זאת ב-1935. המוטיבציה להשערה הייתה ההבחנה שלשדות כמעט סגורים אלגברית יש [[חבורת בראואר]] טריוויאלית, יחד עם העובדה שלשדות סופיים יש חבורת בראואר טריוויאלית לפי משפט ודרברן הקטן.
+
+== משפט אקס–כץ ==
+'''משפט אקס–כץ''', על שם ג'יימס אקס ו[[ניקולס כץ]], קובע ביתר דיוק איזו חזקה <math>q^b</math> של גודל השדה מחלקת את מספר הפתרונות: אם <math>d</math> הוא הגדול מבין <math>d_j</math>, אפשר לקחת את <math>b</math> להיות ה[[פונקציית התקרה|ערך העליון]] של
+:<math>\frac{n-\sum_jd_j}{d}.</math>{{הערה|name=ak|1=<span dir="ltr">J. Ax, Zeros of polynomials over finite fields, Amer. J. Math. 86 (1964), 255–261; N. M. Katz, On a theorem of Ax, Amer. J. Math. 93 (1971), 485–499.</span>|כיווון=שמאל}}
+לתוצאה של אקס וכץ יש פירוש בקוהומולוגיה אטאלית כתוצאת התחלקות על (ההפכיים של) האפסים והקטבים של פונקציית הזטא המקומית: אותה חזקה של <math>q</math> מחלקת כל אחד מה[[מספר אלגברי|שלמים האלגבריים]] האלה.
+
+הקוד בודק את משפט שבלה–וורנינג, את משפט אקס–כץ ואת המשפט השני של וורנינג על 713 מערכות אקראיות מעל <math>\mathbb F_2</math>, <math>\mathbb F_3</math> ו-<math>\mathbb F_5</math>.{{הערה|name=se|1=<span dir="ltr">J.-P. Serre, A Course in Arithmetic, Springer (1973), pp. 5–6.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from itertools import product
+from math import ceil
+from sympy import symbols, resultant, Poly, expand
+
+def rand_poly(n, d, p, no_const=False):
+    """a random polynomial of total degree <= d in n variables over F_p, as {exponent tuple: coefficient}"""
+    mons = [e for e in product(range(d + 1), repeat=n) if sum(e) <= d and (sum(e) > 0 or not no_const)]
+    return {e: random.randrange(p) for e in mons}
+def ev(f, x, p):
+    s = 0
+    for e, c in f.items():
+        t = c
+        for xi, ei in zip(x, e): t = t * pow(xi, ei, p)
+        s += t
+    return s % p
+
+random.seed(2)
+stats = {"tests": 0, "CW": 0, "AK": 0, "W2": 0, "Chev": 0}
+for _ in range(1500):
+    p = random.choice((2, 3, 5)); n = random.randint(2, 5 if p < 5 else 4)
+    r = random.randint(1, 2); ds = [random.randint(1, 3) for _ in range(r)]
+    if sum(ds) >= n: continue
+    hom = random.random() < 0.5
+    fs = [rand_poly(n, d, p, no_const=hom) for d in ds]
+    N = sum(1 for x in product(range(p), repeat=n) if all(ev(f, x, p) == 0 for f in fs))
+    stats["tests"] += 1
+    stats["CW"] += N % p == 0                                     # Chevalley-Warning
+    b = ceil((n - sum(ds)) / max(ds))
+    stats["AK"] += N % p ** b == 0                                 # Ax-Katz (q = p here)
+    stats["W2"] += N == 0 or N >= p ** (n - sum(ds))               # Warning's second theorem
+    stats["Chev"] += (not hom) or N >= 2                           # Chevalley: a non-trivial zero exists
+print(stats)
+
+# sharpness: the norm form of GF(8) over GF(2) is a cubic in 3 variables with only the zero (0, 0, 0)
+x1, x2, x3, y = symbols("x1 x2 x3 y")
+norm = expand(resultant(y**3 + y + 1, x1 + x2 * y + x3 * y**2, y))      # N(x1 + x2 a + x3 a^2), a^3 + a + 1 = 0
+fn = {tuple(m): int(c) % 2 for m, c in Poly(norm, x1, x2, x3).terms()}
+print("norm form mod 2:", Poly({k: v for k, v in fn.items() if v}, x1, x2, x3, modulus=2).as_expr())
+print("its zeros in GF(2)^3:", [x for x in product(range(2), repeat=3) if ev(fn, x, 2) == 0])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+{'tests': 713, 'CW': 713, 'AK': 713, 'W2': 713, 'Chev': 713}
+norm form mod 2: x1**3 + x1*x2**2 + x1*x2*x3 + x1*x3**2 + x2**3 + x2*x3**2 + x3**3
+its zeros in GF(2)^3: [(0, 0, 0)]
+</pre></div>
+
+== ראו גם ==
+* [[שדה סופי]]
+* [[חבורת בראואר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
