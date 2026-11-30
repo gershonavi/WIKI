@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1161)
+## ערכים (1162)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1064,6 +1064,7 @@
 * [נוסחת ולדספורז'ה](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%95%D7%9C%D7%93%D7%A1%D7%A4%D7%95%D7%A8%D7%96%27%D7%94.md) – Waldspurger formula
 * [סוגר רנקין–כהן](pages/%D7%A1%D7%95%D7%92%D7%A8%20%D7%A8%D7%A0%D7%A7%D7%99%D7%9F%E2%80%93%D7%9B%D7%94%D7%9F.md) – Rankin–Cohen bracket
 * [סמל מודולרי](pages/%D7%A1%D7%9E%D7%9C%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md) – Modular symbol
+* [עקרון פיתוח q](pages/%D7%A2%D7%A7%D7%A8%D7%95%D7%9F%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20q.md) – Q-expansion principle
 * [פונקציית אטא של דדקינד](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%90%D7%98%D7%90%20%D7%A9%D7%9C%20%D7%93%D7%93%D7%A7%D7%99%D7%A0%D7%93.md) – Dedekind eta function
 * [פונקציית המשולש של שוורץ](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%94%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%A9%D7%9C%20%D7%A9%D7%95%D7%95%D7%A8%D7%A5.md) – Schwarz triangle function
 * [פונקציית התטא של סריג](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%94%D7%AA%D7%98%D7%90%20%D7%A9%D7%9C%20%D7%A1%D7%A8%D7%99%D7%92.md) – Theta function of a lattice

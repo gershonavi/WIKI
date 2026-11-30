@@ -853,7 +853,7 @@ Additive number theory:
 - [x] Modular unit
 - [ ] Overconvergent modular form
 - [ ] Paramodular group
-- [ ] Q-expansion principle
+- [x] Q-expansion principle
 - [x] Rankin–Cohen bracket
 - [x] Schwarz triangle function
 - [ ] Shimura subgroup
