@@ -1,0 +1,120 @@
+ב[[מתמטיקה]], '''חוג דפורמציות''' (באנגלית: '''Deformation ring''') הוא חוג השולט בהרמות של הצגה של [[חבורה פרו-סופית]] (בדרך כלל [[חבורת גלואה]]) מ[[שדה סופי]] ל[[חוג מקומי]]. בפרט, לבעיית הרמה כזו יש לעיתים קרובות '''חוג דפורמציות אוניברסלי''' המסווג את כל ההרמות, והספקטרום שלו הוא מרחב הדפורמציות האוניברסלי. המושג הוצג על ידי בארי מאזור ב-1989.{{הערה|<span dir="ltr">B. Mazur, Deforming Galois representations, in: Galois Groups over Q, MSRI Publications 16, Springer, 1989, 385–437.</span>|כיווון=שמאל}}
+
+צעד מרכזי בהוכחה של [[אנדרו ויילס]] ל[[משפט המודולריות]] היה חקר הקשר בין חוגי דפורמציות אוניברסליים לבין [[אלגברת הקה|אלגבראות הקה]] (משפטי "<math>R = \mathbb T</math>").
+
+== חוגי מקדמים ופונקטור הדפורמציות ==
+עבור שדה סופי קבוע <math>k</math>, '''חוג מקדמים''' עבור <math>k</math> הוא [[חוג נתרי]] קומוטטיבי מקומי <math>(R, \mathfrak m)</math>, שלם בטופולוגיה ה-<math>\mathfrak m</math>-אדית, ששדה השאריות שלו מזוהה עם <math>k</math>. נסמן ב-<math>\pi_R: R \twoheadrightarrow k</math> את העתקת המנה. מורפיזם של חוגי מקדמים <math>\varphi: R \to R'</math> הוא הומומורפיזם רציף של חוגים מקומיים כך ש-<math>\pi_R = \pi_{R'} \circ \varphi</math>. את קטגוריית חוגי המקדמים נסמן ב-<math>\mathcal C</math>.
+
+לדוגמה, אם <math>k = \mathbb F_p</math> השדה בן <math>p</math> איברים, אז חוג ה[[מספר p-אדי|שלמים ה-p-אדיים]] <math>\mathbb Z_p</math> וחוג [[טור חזקות|טורי החזקות הפורמליים]] <math>\mathbb Z_p[\![X]\!]</math> הם שניהם חוגי מקדמים עבור <math>k</math>, והשיכון <math>\mathbb Z_p \to \mathbb Z_p[\![X]\!]</math> הוא מורפיזם של חוגי מקדמים.
+
+ההעתקות <math>\pi_R</math> משרות העתקות <math>(\pi_R)_*: \mathrm{GL}_n(R) \to \mathrm{GL}_n(k)</math>, שאת הגרעין שלהן נסמן ב-<math>\Gamma_n(R)</math>. לכן כל הצגה <math>\rho: G \to \mathrm{GL}_n(R)</math> נותנת הצגה מעל <math>k</math>, <math>\overline\rho = \pi_R \circ \rho: G \to \mathrm{GL}_n(k)</math>, הנקראת '''ההצגה השיורית''' של <math>\rho</math>.
+
+שתי הצגות רציפות <math>\rho_1, \rho_2: \Pi \to \mathrm{GL}_n(R)</math> של חבורה פרו-סופית <math>\Pi</math> נקראות '''שקולות במובן החזק''' אם יש <math>M \in \Gamma_n(R)</math> כך ש-<math>M^{-1}\rho_1 M = \rho_2</math>. זו דרישה חזקה יותר מאיזומורפיזם רגיל של הצגות, משום שדורשים שהאיזומורפיזם <math>\rho_1 \xrightarrow{\sim} \rho_2</math> ישרה את העתקת הזהות על ההצגות השיוריות.
+
+'''דפורמציה''' של <math>\overline\rho: \Pi \to \mathrm{GL}_n(k)</math> לחוג מקדמים <math>R</math> היא מחלקת שקילות במובן החזק של הרמות רציפות של <math>\overline\rho</math> דרך העתקת הרדוקציה <math>(\pi_R)_*</math>. באופן לא פורמלי, כל הרמה רציפה <math>\rho: \Pi \to \mathrm{GL}_n(R)</math> יכולה להיקרא דפורמציה של <math>\overline\rho</math>, אבל במובן זה שתי דפורמציות נחשבות זהות אם ורק אם ההצגות שקולות במובן החזק. נסמן ב-<math>\mathrm{Def}_{\overline\rho}(R)</math> את קבוצת הדפורמציות של <math>\overline\rho</math> ל-<math>R</math>.
+
+כל מורפיזם של חוגי מקדמים <math>\varphi: R \to R'</math> שולח את <math>\Gamma_n(R)</math> לתוך <math>\Gamma_n(R')</math>, ולכן הרכבה עם <math>\varphi_*</math> שולחת דפורמציות של <math>\overline\rho</math> ל-<math>R</math> לדפורמציות של <math>\overline\rho</math> ל-<math>R'</math>. במילים אחרות, <math>\mathrm{Def}_{\overline\rho}</math> הוא [[פונקטור]] (קו-וריאנטי) <math>\mathcal C \to \mathbf{Set}</math>.
+
+== חוגי דפורמציות ==
+אם מקבעים הצגה שיורית <math>\overline\rho: \Pi \to \mathrm{GL}_n(k)</math>, אז בתנאים מסוימים (בעיקר, שלהצגה <math>\overline\rho</math> יש רק אוטומורפיזמים סקלריים, ושהחבורה <math>\Pi</math> מקיימת תנאי סופיות: לכל תת-חבורה פתוחה יש רק מספר סופי של הומומורפיזמים רציפים ל-<math>\mathbb Z/p</math>) אפשר להוכיח שפונקטור הדפורמציות <math>\mathrm{Def}_{\overline\rho}</math> ניתן לייצוג: יש חוג מקדמים <math>R_{\overline\rho}</math> כך ש-<math>\mathrm{Def}_{\overline\rho}(R') \cong \mathrm{Hom}_{\mathcal C}(R_{\overline\rho}, R')</math>.{{הערה|בערך האנגלי באגף שמאל של האיזומורפיזם כתוב <math>\mathrm{Def}_\rho</math> במקום <math>\mathrm{Def}_{\overline\rho}</math>.}} חוג מקדמים כזה נקרא '''חוג הדפורמציות (האוניברסלי)''' של <math>\overline\rho</math>, ויש עליו דפורמציה אוניברסלית <math>\rho_{\mathrm{univ}}: \Pi \to \mathrm{GL}_n(R_{\overline\rho})</math> (התמונה של העתקת הזהות). הזוג <math>(R_{\overline\rho}, \rho_{\mathrm{univ}})</math> נקרא '''דפורמציה אוניברסלית''' של <math>\overline\rho</math>.
+
+בניסוח מפורש, הזוג <math>(R_{\overline\rho}, \rho_{\mathrm{univ}})</math> מאופיין ביחידות על ידי התכונה האוניברסלית הבאה: אם <math>R</math> חוג מקדמים כלשהו ו-<math>\rho: \Pi \to \mathrm{GL}_n(R)</math> דפורמציה כלשהי של <math>\overline\rho</math> ל-<math>R</math>, אז יש <math>\mathcal C</math>-מורפיזם יחיד <math>\varphi: R_{\overline\rho} \to R</math> כך ש-<math>\rho = \varphi_* \circ \rho_{\mathrm{univ}}</math> (עד כדי שקילות חזקה). כתוצאה מהתכונה האוניברסלית, חוגי דפורמציות יחידים עד כדי איזומורפיזם יחיד.
+
+'''המרחב המשיק.''' הדפורמציות לחוג המספרים הדואליים <math>k[\varepsilon]</math>, <math>\varepsilon^2 = 0</math>, הן המרחב המשיק של חוג הדפורמציות, והן מזוהות עם הקוהומולוגיה <math>H^1(\Pi, \mathrm{ad}\,\overline\rho)</math>. החסמים להרמה נמצאים ב-<math>H^2(\Pi, \mathrm{ad}\,\overline\rho)</math>. בפרט, עבור <math>n = 1</math> המרחב המשיק הוא <math>\mathrm{Hom}(\Pi, k)</math>.
+
+== דוגמה במימד 1 ==
+יהי <math>p</math> ראשוני אי-זוגי ו-<math>\Pi = G_{\mathbb Q, S}</math> חבורת גלואה של ההרחבה המקסימלית של <math>\mathbb Q</math> שאינה מסתעפת מחוץ ל-<math>S = T \cup \{p\}</math>, כאשר <math>T</math> קבוצת הראשוניים המחלקים את <math>p - 1</math>. יהי <math>\varepsilon: \Pi \to \mathbb F_p^\times</math> ה[[קרקטר ציקלוטומי|קרקטר הציקלוטומי]] מודולו <math>p</math>,{{הערה|בערך האנגלי <math>\varepsilon</math> נקרא "הקרקטר הציקלוטומי ה-<math>p</math>-אדי", אבל ערכיו ב-<math>\mathbb F_p^\times</math>: זה הקרקטר הציקלוטומי מודולו <math>p</math>. הקרקטר ה-<math>p</math>-אדי, שערכיו ב-<math>\mathbb Z_p^\times</math>, הוא אחת ההרמות שלו.}} הניתן על ידי <math>\Pi \twoheadrightarrow \mathrm{Gal}(\mathbb Q(\zeta_p)/\mathbb Q) \xrightarrow{\sim} \mathbb F_p^\times</math>, עם <math>\zeta_p = e^{2\pi i/p}</math>. אפשר להראות שבמקרה הזה חוג הדפורמציות הוא בדיוק חוג החבורה המושלם <math>\mathbb Z_p[\![\Gamma^{\mathrm{ab}}]\!]</math>, כאשר <math>\Gamma</math> המנה הפרו-<math>p</math> המקסימלית של <math>\Pi</math>, ודפורמציה אוניברסלית של <math>\varepsilon</math> ניתנת על ידי
+:<math>\chi_{\mathrm{univ}}: \Pi \to \mathbb Z_p[\![\Gamma^{\mathrm{ab}}]\!]^\times, \qquad \sigma \mapsto \hat\varepsilon(\sigma)\varpi(\sigma),</math>
+כאשר <math>\hat\varepsilon: \Pi \to \mathbb Z_p^\times</math> ההרכבה של <math>\varepsilon</math> עם [[קרקטר טייכמילר|קרקטר טייכמילר]], ו-<math>\varpi: \Pi \twoheadrightarrow \Gamma^{\mathrm{ab}}</math> העתקת המנה.
+
+את <math>\Gamma^{\mathrm{ab}}</math> אפשר לחשב במפורש מ[[משפט קרונקר-ובר|משפט קרונקר–ובר]]: <math>G_{\mathbb Q,S}^{\mathrm{ab}} \cong \prod_{\ell \in S}\mathbb Z_\ell^\times</math>, ולכן המנה הפרו-<math>p</math> שלה היא <math>(1 + p\mathbb Z_p) \times \prod_{\ell \in S,\, \ell \ne p}(\mathbb Z/\ell)^\times[p^\infty]</math>. כאשר <math>S = T \cup \{p\}</math> כמו למעלה, כל <math>\ell \in T</math> קטן מ-<math>p</math>, ולכן <math>p \nmid \ell - 1</math> והגורמים האלה טריוויאליים: <math>\Gamma^{\mathrm{ab}} \cong 1 + p\mathbb Z_p \cong \mathbb Z_p</math>, וחוג הדפורמציות הוא <math>\mathbb Z_p[\![\mathbb Z_p]\!] \cong \mathbb Z_p[\![X]\!]</math> (דרך <math>1 + p \mapsto 1 + X</math>). אם מוסיפים ל-<math>S</math> ראשוני <math>\ell \equiv 1 \pmod p</math>, נוסף גורם ציקלי מסדר <math>p^{v_p(\ell - 1)}</math>, וחוג הדפורמציות כבר אינו חוג טורי חזקות.
+
+== קוד ==
+הקוד מחשב, לפי הנוסחה שלמעלה, את <math>\Gamma^{\mathrm{ab}}</math>, את חוג הדפורמציות של קרקטר עם ערכים ב-<math>\mathbb F_p^\times</math> ואת ממד המרחב המשיק <math>\dim \mathrm{Hom}(G_{\mathbb Q,S}, \mathbb F_p)</math>, לכמה בחירות של <math>p</math> ו-<math>S</math>. עבור <math>p = 3</math>, <math>S = \{3, 7\}</math> הוא בודק את ממד המרחב המשיק בספירה ישירה של ההומומורפיזמים <math>(\mathbb Z/63)^\times \to \mathbb Z/3</math>.
+<div dir="ltr"><pre>
+# One-dimensional deformation rings: for a character psi of G_{Q,S} with values in F_p^*, the universal deformation ring
+# is Z_p[ [G_{Q,S}^{ab,p}] ], the completed group ring of the maximal abelian pro-p quotient.  By Kronecker-Weber,
+#   G_{Q,S}^{ab} = prod_{l in S} Z_l^*,  so  G_{Q,S}^{ab,p} = (1 + p Z_p) x prod_{l in S, l != p} ((Z/l)^*)[p-part].
+# The tangent space Def(F_p[eps]) = Hom(G_{Q,S}, F_p) has dimension = number of cyclic factors.
+def factor(n):
+    f, p = {}, 2
+    while p * p <= n:
+        while n % p == 0:
+            f[p] = f.get(p, 0) + 1; n //= p
+        p += 1
+    if n > 1: f[n] = f.get(n, 0) + 1
+    return f
+
+def gamma_ab(p, S):
+    parts = ["Z_%d" % p]
+    for l in sorted(S):
+        if l != p and (l - 1) % p == 0:
+            parts.append("Z/%d" % p ** factor(l - 1)[p])
+    return parts
+
+def ring(p, S):
+    g = gamma_ab(p, S)
+    vars_ = ["X"] + ["Y%d" % i for i in range(1, len(g))]
+    rels = ["(1+Y%d)^%s - 1" % (i, g[i][2:]) for i in range(1, len(g))]
+    return "Z_%d[ [%s] ]" % (p, ", ".join(vars_)) + (" / (" + ", ".join(rels) + ")" if rels else ""), len(g)
+
+for p in (3, 5, 7):
+    T = set(factor(p - 1))
+    S = T | {p}
+    r, dim = ring(p, S)
+    print("p = %d, S = T u {p} = %s:  Gamma^ab = %s,  R = %s,  tangent dimension %d"
+          % (p, sorted(S), " x ".join(gamma_ab(p, S)), r, dim))
+print()
+for p, S in ((3, {3, 7}), (3, {3, 19}), (5, {5, 11, 101}), (7, {7, 29, 43})):
+    r, dim = ring(p, S)
+    print("p = %d, S = %s:  Gamma^ab = %s,  R = %s,  tangent dimension %d" % (p, sorted(S), " x ".join(gamma_ab(p, S)), r, dim))
+
+# brute-force check of the tangent dimension for p = 3, S = {3, 7}: Hom(G_{Q,S}, Z/3) = Hom(Gal(Q(zeta_63)/Q), Z/3)
+# (a character of order 3 of Z_3^* x Z_7^* is trivial on (1 + 9 Z_3) x (1 + 7 Z_7), so it factors through (Z/63)^*).
+# Count the maps f: (Z/63)^* -> Z/3 with f(xy) = f(x) + f(y), building f on powers of two generators.
+N = 63
+G = [a for a in range(1, N) if a % 3 and a % 7]
+g1 = next(a for a in G if a % 9 == 2 and a % 7 == 1)      # order 6, generates the (Z/9)^* factor
+g2 = next(a for a in G if a % 9 == 1 and a % 7 == 3)      # order 6, generates the (Z/7)^* factor
+count = 0
+for i in range(3):
+    for j in range(3):
+        f = {}
+        ok = True
+        for a in range(6):
+            for b in range(6):
+                x = pow(g1, a, N) * pow(g2, b, N) % N
+                v = (a * i + b * j) % 3
+                if f.setdefault(x, v) != v: ok = False
+        ok = ok and len(f) == len(G) and all(f[x * y % N] == (f[x] + f[y]) % 3 for x in G for y in G)
+        count += ok
+print("\np = 3, S = {3, 7}: |(Z/63)^*| = %d, number of homomorphisms (Z/63)^* -> Z/3 = %d = 3^2: tangent dimension 2"
+      % (len(G), count))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 3, S = T u {p} = [2, 3]:  Gamma^ab = Z_3,  R = Z_3[ [X] ],  tangent dimension 1
+p = 5, S = T u {p} = [2, 5]:  Gamma^ab = Z_5,  R = Z_5[ [X] ],  tangent dimension 1
+p = 7, S = T u {p} = [2, 3, 7]:  Gamma^ab = Z_7,  R = Z_7[ [X] ],  tangent dimension 1
+
+p = 3, S = [3, 7]:  Gamma^ab = Z_3 x Z/3,  R = Z_3[ [X, Y1] ] / ((1+Y1)^3 - 1),  tangent dimension 2
+p = 3, S = [3, 19]:  Gamma^ab = Z_3 x Z/9,  R = Z_3[ [X, Y1] ] / ((1+Y1)^9 - 1),  tangent dimension 2
+p = 5, S = [5, 11, 101]:  Gamma^ab = Z_5 x Z/5 x Z/25,  R = Z_5[ [X, Y1, Y2] ] / ((1+Y1)^5 - 1, (1+Y2)^25 - 1),  tangent dimension 3
+p = 7, S = [7, 29, 43]:  Gamma^ab = Z_7 x Z/7 x Z/7,  R = Z_7[ [X, Y1, Y2] ] / ((1+Y1)^7 - 1, (1+Y2)^7 - 1),  tangent dimension 3
+
+p = 3, S = {3, 7}: |(Z/63)^*| = 36, number of homomorphisms (Z/63)^* -> Z/3 = 9 = 3^2: tangent dimension 2
+</pre></div>
+
+== ראו גם ==
+* [[הצגת גלואה]]
+* [[אלגברת הקה]]
+* [[משפט המודולריות]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">G. Cornell, J. H. Silverman, G. Stevens (eds.), Modular Forms and Fermat's Last Theorem, Springer, 1997.</span>
+* <span dir="ltr">F. Q. Gouvêa, Deformations of Galois representations, in: Arithmetic Algebraic Geometry, IAS/Park City Mathematics Series 9, AMS, 2001, 233–406.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

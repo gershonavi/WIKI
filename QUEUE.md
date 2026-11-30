@@ -475,7 +475,7 @@ Additive number theory:
 - [x] Cube (algebra)
 - [x] Cunningham number
 - [x] Cyclic number (group theory)
-- [ ] Deformation ring
+- [x] Deformation ring
 - [x] Digit sum
 - [x] Distribution (number theory)
 - [x] Ducci sequence
