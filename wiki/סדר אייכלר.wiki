@@ -1,0 +1,43 @@
+ב[[מתמטיקה]], '''סדר אייכלר''' (באנגלית: '''Eichler order'''), על שם מרטין אייכלר, הוא סדר ב[[אלגברת קווטרניונים]] שהוא החיתוך של שני סדרים מקסימליים.{{הערה|name=voight|1=<span dir="ltr">J. Voight, Quaternion Algebras, GTM 288, Springer (2021); M. Alsina, P. Bayer, Quaternion orders, quadratic forms, and Shimura curves, CRM Monograph Series 22, AMS (2004).</span>|כיווון=שמאל}}
+
+== דוגמה ==
+באלגברת המטריצות <math>M_2(\mathbb Q)</math>, החוג <math>M_2(\mathbb Z)</math> הוא סדר מקסימלי, וכך גם הצמוד שלו <math>D^{-1}M_2(\mathbb Z)D</math> עבור <math>D=\begin{pmatrix}N&0\\0&1\end{pmatrix}</math>, שהוא <math>\begin{pmatrix}\mathbb Z&N^{-1}\mathbb Z\\N\mathbb Z&\mathbb Z\end{pmatrix}</math>. החיתוך שלהם הוא סדר אייכלר
+:<math>\mathcal O_0(N)=\begin{pmatrix}\mathbb Z&\mathbb Z\\N\mathbb Z&\mathbb Z\end{pmatrix}=\left\{\begin{pmatrix}a&b\\c&d\end{pmatrix}\in M_2(\mathbb Z):\ N\mid c\right\},</math>
+שהוא מאינדקס <math>N</math> ב-<math>M_2(\mathbb Z)</math>; <math>N</math> נקרא '''הרמה''' של סדר אייכלר. חבורת היחידות בעלות דטרמיננטה 1 של סדר זה היא [[תת-חבורת קונגרואנציה|תת-חבורת הקונגרואנציה]] <math>\Gamma_0(N)</math>, ולכן סדרי אייכלר הם המקבילה הקווטרניונית של רמה של [[תבנית מודולרית|תבניות מודולריות]]; הם משמשים, למשל, בהגדרת [[מטריצת ברנדט|מטריצות ברנדט]] מרמה כללית ובחקר מספרי הטיפוס שלהם.{{הערה|name=pizer|1=<span dir="ltr">A. K. Pizer, Type numbers of Eichler orders, J. reine angew. Math. 264 (1973), 76–102; M. Eichler, Zur Zahlentheorie der Quaternionen-Algebren, J. reine angew. Math. 195 (1955), 127–151.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד בודק, על מערכת שלמה של נציגים מודולו <math>2N</math>, שהחיתוך שווה ל-<math>\mathcal O_0(N)</math>, ושהוא מכיל את 1, סגור לכפל ומאינדקס <math>N</math> ב-<math>M_2(\mathbb Z)</math>:
+<div dir="ltr"><pre>
+from sympy import Matrix, Rational
+from itertools import product
+
+def in_M2Z(X):
+    return all(x.is_integer for x in X)
+
+def in_O(X, N):                       # X in M_2(Z) and X in D^-1 M_2(Z) D, i.e. D X D^-1 in M_2(Z)
+    D = Matrix([[N, 0], [0, 1]])
+    return in_M2Z(X) and in_M2Z(D * X * D.inv())
+
+for N in [2, 3, 4, 6, 12]:
+    box = [Matrix(2, 2, list(t)) for t in product(range(-N, N), repeat=4)]   # a full set of residues mod 2N
+    members = [X for X in box if in_O(X, N)]
+    description = all(in_O(X, N) == (X[1, 0] % N == 0) for X in box)
+    sample = members[:: max(1, len(members) // 150)]
+    closed = all(in_O(X * Y, N) for X in sample for Y in sample)
+    index = Rational(len(box), len(members))
+    print("N=%2d: O = {c = 0 mod N}: %s, contains 1: %s, closed under products: %s, index in M_2(Z): %s"
+          % (N, description, in_O(Matrix.eye(2), N), closed, index))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+N= 2: O = {c = 0 mod N}: True, contains 1: True, closed under products: True, index in M_2(Z): 2
+N= 3: O = {c = 0 mod N}: True, contains 1: True, closed under products: True, index in M_2(Z): 3
+N= 4: O = {c = 0 mod N}: True, contains 1: True, closed under products: True, index in M_2(Z): 4
+N= 6: O = {c = 0 mod N}: True, contains 1: True, closed under products: True, index in M_2(Z): 6
+N=12: O = {c = 0 mod N}: True, contains 1: True, closed under products: True, index in M_2(Z): 12
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

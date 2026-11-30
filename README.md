@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (878)
+## ערכים (880)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -985,6 +985,7 @@
 * [יחידה ציקלוטומית](pages/%D7%99%D7%97%D7%99%D7%93%D7%94%20%D7%A6%D7%99%D7%A7%D7%9C%D7%95%D7%98%D7%95%D7%9E%D7%99%D7%AA.md) – Cyclotomic unit
 * [יחס חצאי המחזורים](pages/%D7%99%D7%97%D7%A1%20%D7%97%D7%A6%D7%90%D7%99%20%D7%94%D7%9E%D7%97%D7%96%D7%95%D7%A8%D7%99%D7%9D.md) – Half-period ratio
 * [מודול דרינפלד](pages/%D7%9E%D7%95%D7%93%D7%95%D7%9C%20%D7%93%D7%A8%D7%99%D7%A0%D7%A4%D7%9C%D7%93.md) – Drinfeld module
+* [מטריצת ברנדט](pages/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA%20%D7%91%D7%A8%D7%A0%D7%93%D7%98.md) – Brandt matrix
 * [מנת הרברן](pages/%D7%9E%D7%A0%D7%AA%20%D7%94%D7%A8%D7%91%D7%A8%D7%9F.md) – Herbrand quotient
 * [מספר אידיאלי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%99%D7%93%D7%99%D7%90%D7%9C%D7%99.md) – Ideal number
 * [מספר אלמנטרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%90%D7%9C%D7%9E%D7%A0%D7%98%D7%A8%D7%99.md) – Elementary number
@@ -994,6 +995,7 @@
 * [נוסחת המוליך–הדיסקרימיננטה](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%9E%D7%95%D7%9C%D7%99%D7%9A%E2%80%93%D7%94%D7%93%D7%99%D7%A1%D7%A7%D7%A8%D7%99%D7%9E%D7%99%D7%A0%D7%A0%D7%98%D7%94.md) – Conductor–discriminant formula
 * [נורמה של אידיאל](pages/%D7%A0%D7%95%D7%A8%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%90%D7%99%D7%93%D7%99%D7%90%D7%9C.md) – Ideal norm
 * [נקודת הגנר](pages/%D7%A0%D7%A7%D7%95%D7%93%D7%AA%20%D7%94%D7%92%D7%A0%D7%A8.md) – Heegner point
+* [סדר אייכלר](pages/%D7%A1%D7%93%D7%A8%20%D7%90%D7%99%D7%99%D7%9B%D7%9C%D7%A8.md)
 * [סימן שארית חזקה](pages/%D7%A1%D7%99%D7%9E%D7%9F%20%D7%A9%D7%90%D7%A8%D7%99%D7%AA%20%D7%97%D7%96%D7%A7%D7%94.md) – Power residue symbol
 * [סיעוף (מתמטיקה)](pages/%D7%A1%D7%99%D7%A2%D7%95%D7%A3%20%28%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94%29.md) – Ramification (mathematics)
 * [עבודת הדוקטורט של טייט](pages/%D7%A2%D7%91%D7%95%D7%93%D7%AA%20%D7%94%D7%93%D7%95%D7%A7%D7%98%D7%95%D7%A8%D7%98%20%D7%A9%D7%9C%20%D7%98%D7%99%D7%99%D7%98.md) – Tate's thesis
