@@ -30,7 +30,7 @@
 === דיסטריבוציית שטיקלברגר ===
 אם <math>h</math> היא דיסטריבוציה רגילה על <math>\mathbb Q/\mathbb Z</math> שערכיה בשדה, אפשר להגדיר את '''דיסטריבוציית שטיקלברגר''' שערכיה באלגברות החבורה <math>\mathbb Q[(\mathbb Z/N\mathbb Z)^\times]</math>:
 :<math>g_N(x)=\sum_{a\in(\mathbb Z/N\mathbb Z)^\times}h\left(\frac aN\,x\right)\sigma_a^{-1}.</math>
-אלגברות החבורה יוצרות מערכת הפוכה, והפונקציות <math>g_N</math> הן דיסטריבוציה על <math>\mathbb Q/\mathbb Z</math> עם ערכים בגבול. עבור <math>h(t)=\langle t\rangle-\tfrac12</math> מתקבל (עד כדי תיקון) האיבר המופיע ב[[משפט שטיקלברגר]].
+[[חוג חבורה|אלגברות החבורה]] יוצרות מערכת הפוכה, והפונקציות <math>g_N</math> הן דיסטריבוציה על <math>\mathbb Q/\mathbb Z</math> עם ערכים בגבול. עבור <math>h(t)=\langle t\rangle-\tfrac12</math> מתקבל (עד כדי תיקון) האיבר המופיע ב[[משפט שטיקלברגר]].
 
 == הדיסטריבוציה האוניברסלית ==
 מתבוננים בדיסטריבוציות על <math>\tfrac1N\mathbb Z/\mathbb Z</math> עם ערכים בחבורה אבלית כלשהי <math>V</math>, ומחפשים את הדיסטריבוציה ה"כללית ביותר". זו '''הדיסטריבוציה האוניברסלית''' <math>U(N)</math>: החבורה האבלית החופשית על הסמלים <math>[x]</math>, <math>x\in\tfrac1N\mathbb Z/\mathbb Z</math>, מודולו כל יחסי הדיסטריבוציה <math>[x]=\sum_{ny=x}[y]</math> עבור <math>n\mid N</math>. כל דיסטריבוציה עם ערכים ב-<math>V</math> מתאימה בדיוק להומומורפיזם <math>U(N)\to V</math>. משפט של קוברט קובע ש-<math>U(N)</math> היא חבורה אבלית חופשית מדרגה <math>\varphi(N)</math>, כאשר <math>\varphi</math> היא [[פונקציית אוילר]]. חישבנו את הדרגה ואת חלק הפיתול (בעזרת צורה נורמלית של סמית) עבור <math>N\le20</math>, וקיבלנו בכל המקרים חבורה חופשית מדרגה <math>\varphi(N)</math> (בדקנו בחישוב).

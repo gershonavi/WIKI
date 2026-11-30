@@ -1,7 +1,7 @@
 ב[[מתמטיקה]], '''מנת הרברן''' (באנגלית: '''Herbrand quotient''') היא מנה של סדרים של חבורות קוהומולוגיה של [[חבורה ציקלית]]. היא הומצאה על ידי ז'אק הרברן, ויש לה יישום חשוב ב[[תורת שדות המחלקה]].{{הערה|name=wp|1=<span dir="ltr">Herbrand quotient, English Wikipedia.</span>|כיווון=שמאל}}
 
 == הגדרה ==
-אם <math>G</math> חבורה ציקלית סופית מסדר <math>n</math>, עם יוצר <math>\sigma</math>, הפועלת על G-מודול <math>A</math>, אז חבורות הקוהומולוגיה <math>H^m(G,A)</math> מחזוריות עם מחזור 2 עבור <math>m\ge1</math>:
+אם <math>G</math> חבורה ציקלית סופית מסדר <math>n</math>, עם יוצר <math>\sigma</math>, הפועלת על [[G-מודול]] <math>A</math>, אז חבורות הקוהומולוגיה <math>H^m(G,A)</math> מחזוריות עם מחזור 2 עבור <math>m\ge1</math>:
 :<math>H^m(G,A)\cong H^{m+2}(G,A).</math>
 בקוהומולוגיה של טייט המחזוריות חלה לכל <math>m\in\mathbb Z</math>, ושתי החבורות היחידות הן
 :<math>\hat H^0(G,A)=\frac{\ker(\sigma-1)}{\operatorname{im}N}=\frac{A^G}{NA},\qquad H^1(G,A)\cong\frac{\ker N}{\operatorname{im}(\sigma-1)},</math>

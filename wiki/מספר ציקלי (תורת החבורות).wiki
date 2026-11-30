@@ -11,7 +11,7 @@
 כיוון אחד פשוט ומפורש: אם <math>\gcd(n,\varphi(n))\gt1</math>, אז קיים ראשוני <math>p</math> המחלק את <math>n</math> ואת <math>\varphi(n)</math>, ויש שתי אפשרויות:
 * <math>p^2\mid n</math>: אז <math>\mathbb Z/p\times\mathbb Z/p\times\mathbb Z/(n/p^2)</math> היא חבורה אבלית לא ציקלית מסדר <math>n</math>.
 * <math>p\mid q-1</math> עבור ראשוני <math>q\mid n</math>: אז המכפלה חצי-ישרה <math>\mathbb Z/q\rtimes\mathbb Z/p</math> היא חבורה לא אבלית מסדר <math>pq</math>, ומכפלתה הישרה ב-<math>\mathbb Z/(n/pq)</math> היא חבורה לא ציקלית מסדר <math>n</math>.
-הכיוון השני – שאם <math>\gcd(n,\varphi(n))=1</math> כל חבורה מסדר <math>n</math> ציקלית – דורש יותר: משתמשים במשפטי סילו ובמשפט ההעברה של ברנסייד כדי להראות שחבורה כזו פתירה, ואז באינדוקציה על <math>n</math>.
+הכיוון השני – שאם <math>\gcd(n,\varphi(n))=1</math> כל חבורה מסדר <math>n</math> ציקלית – דורש יותר: משתמשים ב[[משפטי סילו]] ובמשפט ההעברה של ברנסייד כדי להראות שחבורה כזו פתירה, ואז באינדוקציה על <math>n</math>.
 
 מן האפיון נובע מיד ש-2 הוא המספר הציקלי הזוגי היחיד (אם <math>n\gt2</math> זוגי, אז <math>2\mid\varphi(n)</math>), ו-1 הוא הריבוע היחיד ביניהם.
 
@@ -19,7 +19,7 @@
 הכללות קרובות הן '''המספרים האבליים''' – <math>n</math> שכל חבורה מסדרו [[חבורה אבלית|אבלית]] – ו'''המספרים הנילפוטנטיים''' – <math>n</math> שכל חבורה מסדרו [[חבורה נילפוטנטית|נילפוטנטית]]. יש להם אפיונים דומים במונחי הפירוק לגורמים: <math>n=p_1^{a_1}\cdots p_k^{a_k}</math> נילפוטנטי אם ורק אם <math>p_i^j\not\equiv1\pmod{p_l}</math> לכל <math>i,l</math> ולכל <math>1\le j\le a_i</math>; הוא אבלי אם בנוסף כל <math>a_i\le2</math>; והוא ציקלי אם בנוסף כל <math>a_i=1</math>.
 
 == התפלגות ==
-יהי <math>C(x)</math> מספר המספרים הציקליים שאינם עולים על <math>x</math>. פאל ארדש הוכיח ב-1948 ש-
+יהי <math>C(x)</math> מספר המספרים הציקליים שאינם עולים על <math>x</math>. [[פאול ארדש|פאל ארדש]] הוכיח ב-1948 ש-
 :<math>C(x)\sim\frac{e^{-\gamma}\,x}{\log\log\log x},</math>
 כאשר <math>\gamma</math> הוא [[קבוע אוילר-מסקרוני]]. בפרט, צפיפותם של המספרים הציקליים היא אפס, אבל הם "כמעט" צפופים – הרבה יותר מהראשוניים. פול פולאק הראה ב-2022 של-<math>C(x)</math> יש פיתוח אסימפטוטי בחזקות של <math>1/\log\log\log x</math>:
 :<math>C(x)=\frac{e^{-\gamma}x}{\log\log\log x}\left(1-\frac{\gamma}{\log\log\log x}+\frac{\gamma^2+\frac1{12}\pi^2}{(\log\log\log x)^2}-\cdots\right).</math>

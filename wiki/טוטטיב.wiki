@@ -10,7 +10,7 @@
 == התפלגות ==
 ההתפלגות של הטוטטיבים בקטע <math>[1,n]</math> נחקרה רבות. ד"ה לימר שאל מתי הטוטטיבים מתפלגים באופן שווה בין <math>k</math> קטעים שווים, כלומר מתי מספר הטוטטיבים עד <math>ln/k</math> הוא בדיוק <math>\frac lk\varphi(n)</math> לכל <math>0\le l\le k-1</math>; ז'אם ז'רמן נתן לכך אפיון מלא ב-2005.{{הערה|1=<span dir="ltr">D. H. Lehmer, The distribution of totatives, Canad. J. Math. 7 (1955), 347–357; J. Germain, The distribution of totatives, Canad. Math. Bull. 48 (2005), 211–220.</span>|כיווון=שמאל}}
 
-פאל ארדש שיער שאם כותבים את הטוטטיבים של <math>n</math> בסדר עולה,
+[[פאול ארדש|פאל ארדש]] שיער שאם כותבים את הטוטטיבים של <math>n</math> בסדר עולה,
 :<math>0\lt a_1\lt a_2\lt\cdots\lt a_{\varphi(n)}\lt n,</math>
 אז סכום ריבועי המרווחים מקיים
 :<math>\sum_{i=1}^{\varphi(n)-1}(a_{i+1}-a_i)^2\lt C\frac{n^2}{\varphi(n)}</math>
