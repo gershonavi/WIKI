@@ -881,7 +881,7 @@ Additive number theory:
 - [ ] Arf invariant
 - [ ] Brauer–Wall group
 - [ ] Ε-quadratic form
-- [ ] Eutactic lattice
+- [x] Eutactic lattice
 - [ ] Gerbaldi's theorem
 - [ ] Linked field
 - [x] Perfect lattice

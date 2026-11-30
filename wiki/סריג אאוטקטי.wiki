@@ -1,0 +1,76 @@
+ב[[מתמטיקה]], '''סריג אאוטקטי''' (או '''תבנית אאוטקטית'''; באנגלית: '''eutactic lattice''') הוא סריג ב[[מרחב אוקלידי]] שוקטוריו המינימליים יוצרים "כוכב אאוטקטי": יש מקדמים אאוטקטיים חיוביים <math>c_i</math> כך ש-
+: <math>(v,v)=\sum_ic_i(v,m_i)^2</math>
+לכל <math>v</math>, כאשר הסכום על הווקטורים המינימליים <math>m_i</math> (אחד מכל זוג <math>\pm m_i</math>). באופן שקול, <math>\sum_ic_im_im_i^t=I</math>. המילה "אאוטקטי" באה מיוונית ופירושה "ממוקם היטב" או "מסודר היטב".
+
+וורונוי (1908) הוכיח שסריג הוא קיצוני אם ורק אם הוא [[סריג מושלם|מושלם]] ואאוטקטי.{{הערה|<span dir="ltr">G. Voronoi, Nouvelles applications des paramètres continus à la théorie des formes quadratiques. Premier mémoire, J. reine angew. Math. (1908), 97–178.</span>|כיווון=שמאל}} [[ג'ון הורטון קונוויי|קונוויי]] ו[[ניל סלואן|סלואן]] (1988) סיכמו את תכונות הסריגים האאוטקטיים עד ממד 7.{{הערה|<span dir="ltr">J. H. Conway, N. J. A. Sloane, Low-dimensional lattices. III. Perfect forms, Proc. R. Soc. Lond. A 418 (1988), 43–80.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+מהעקבה של <math>\sum c_im_im_i^t=I</math> נובע ש-<math>\sum c_i(m_i,m_i)=n</math>. הקוד מוצא את המקדמים בעזרת תכנון ליניארי:
+* <math>\mathbb Z^n</math> אאוטקטי, עם כל המקדמים 1 (אבל אינו מושלם, ולכן אינו קיצוני).
+* הסריג המשושה <math>A_2</math> אאוטקטי, עם שלושה מקדמים שווים <math>2/3</math>; גם <math>D_4</math> אאוטקטי, עם 12 מקדמים שווים <math>1/6</math> (נורמה מינימלית 2).
+* בממד 2, סריג שיש לו רק שני זוגות של וקטורים מינימליים הוא אאוטקטי אם ורק אם הם ניצבים: עבור וקטורים מינימליים בזווית <math>70^\circ</math> או <math>80^\circ</math>, אין מקדמים כלל.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Eutactic lattices: positive coefficients c_i with (v, v) = sum_i c_i (v, m_i)^2 for all v,
+# the sum running over the minimal vectors m_i (one from each pair +-m).
+import itertools, math
+import numpy as np
+from scipy.optimize import linprog
+
+def min_vectors(B, R=3):
+    vecs = []
+    for c in itertools.product(range(-R, R + 1), repeat=B.shape[0]):
+        if any(c): v = np.array(c, float) @ B; vecs.append((round(float(v @ v), 9), v))
+    m = min(l for l, _ in vecs); half = []
+    for l, v in vecs:
+        if l == m and not any(np.allclose(v, -w) for w in half): half.append(v)
+    return m, half
+def sym(M): n = M.shape[0]; return np.array([M[i, j] for i in range(n) for j in range(i, n)])
+def eutactic_coefficients(S):
+    """maximise the smallest coefficient t subject to sum c_i m_i m_i^t = I, c_i >= t; returns (t, c)"""
+    k, n = len(S), len(S[0])
+    A_eq = np.hstack([np.array([sym(np.outer(s, s)) for s in S]).T, np.zeros((n * (n + 1) // 2, 1))])
+    res = linprog(np.r_[np.zeros(k), -1], A_ub=np.hstack([-np.eye(k), np.ones((k, 1))]), b_ub=np.zeros(k),
+                  A_eq=A_eq, b_eq=sym(np.eye(n)), bounds=[(None, None)] * (k + 1))
+    return (None, None) if res.status != 0 else (-res.fun, res.x[:k])
+def hexagonal(): return np.array([[1, 0], [0.5, math.sqrt(3) / 2]])
+def rhombic(deg): return np.array([[1, 0], [math.cos(math.radians(deg)), math.sin(math.radians(deg))]])
+D4 = np.array([[1, 1, 0, 0], [1, -1, 0, 0], [0, 1, -1, 0], [0, 0, 1, -1]], float)
+for name, B in (("Z^2", np.eye(2)), ("A2 (hexagonal)", hexagonal()), ("rhombic, 70 degrees", rhombic(70)), ("rhombic, 80 degrees", rhombic(80)),
+                ("Z^3", np.eye(3)), ("D4", D4)):
+    m, S = min_vectors(B)
+    t, c = eutactic_coefficients(S)
+    if t is None:
+        print("%-20s %2d pairs of minimal vectors: no coefficients at all (the m m^t do not reach the identity)" % (name, len(S)))
+    else:
+        print("%-20s %2d pairs: eutactic: %s, coefficients %s, sum c_i (m_i, m_i) = %.4f = n" % (name, len(S), t > 1e-9, np.round(c, 4), sum(ci * (s @ s) for ci, s in zip(c, S))))
+# check the identity for A2 on random vectors
+m, S = min_vectors(hexagonal()); t, c = eutactic_coefficients(S)
+v = np.random.default_rng(0).normal(size=(5, 2))
+print("A2: (v, v) = sum c_i (v, m_i)^2 for random v:", all(abs(x @ x - sum(ci * (x @ s) ** 2 for ci, s in zip(c, S))) < 1e-9 for x in v))
+# in dimension 2 a lattice with exactly two pairs of minimal vectors is eutactic iff they are orthogonal
+print("two pairs of minimal vectors at angle theta: eutactic for theta =", [deg for deg in range(61, 90) if (lambda r: r[0] is not None and r[0] > 1e-9)(eutactic_coefficients(min_vectors(rhombic(deg))[1]))] or "none",
+      "; at 90 degrees:", eutactic_coefficients(min_vectors(rhombic(90))[1])[0] > 0)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Z^2                   2 pairs: eutactic: True, coefficients [1. 1.], sum c_i (m_i, m_i) = 2.0000 = n
+A2 (hexagonal)        3 pairs: eutactic: True, coefficients [0.6667 0.6667 0.6667], sum c_i (m_i, m_i) = 2.0000 = n
+rhombic, 70 degrees   2 pairs of minimal vectors: no coefficients at all (the m m^t do not reach the identity)
+rhombic, 80 degrees   2 pairs of minimal vectors: no coefficients at all (the m m^t do not reach the identity)
+Z^3                   3 pairs: eutactic: True, coefficients [1. 1. 1.], sum c_i (m_i, m_i) = 3.0000 = n
+D4                   12 pairs: eutactic: True, coefficients [0.1667 0.1667 0.1667 0.1667 0.1667 0.1667 0.1667 0.1667 0.1667 0.1667
+ 0.1667 0.1667], sum c_i (m_i, m_i) = 4.0000 = n
+A2: (v, v) = sum c_i (v, m_i)^2 for random v: True
+two pairs of minimal vectors at angle theta: eutactic for theta = none ; at 90 degrees: True
+</pre></div>
+
+== ראו גם ==
+* [[סריג מושלם]]
+* [[קבוע הרמיט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]
