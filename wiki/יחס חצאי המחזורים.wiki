@@ -1,0 +1,67 @@
+ב[[מתמטיקה]], '''יחס חצאי המחזורים''' (באנגלית: '''Half-period ratio''') של [[פונקציה אליפטית]] הוא היחס
+:<math>\tau=\frac{\omega_2}{\omega_1}</math>
+בין שני חצאי המחזורים <math>\omega_1</math> ו-<math>\omega_2</math> של הפונקציה, כאשר הפונקציה מוגדרת כך ש-<math>\tau</math> נמצא ב[[חצי המישור העליון]], <math>\operatorname{Im}\tau\gt0</math>.{{הערה|name=wp|1=<span dir="ltr">Half-period ratio, English Wikipedia; E. W. Weisstein, "Half-Period Ratio", MathWorld.</span>|כיווון=שמאל}}
+
+לעיתים קרובות בספרות מגדירים את <math>\omega_1</math> ו-<math>\omega_2</math> כמחזורים השלמים של הפונקציה ולא כחצאי מחזורים. ללא תלות בבחירת הסימון, היחס <math>\omega_2/\omega_1</math> בין המחזורים שווה ליחס <math>(\omega_2/2)/(\omega_1/2)</math> בין חצאי המחזורים, ולכן "יחס המחזורים" זהה ל"יחס חצאי המחזורים".
+
+== פרשנויות ==
+אפשר לחשוב על יחס חצאי המחזורים כעל מספר פשוט – אחד הפרמטרים של הפונקציות האליפטיות – או כעל פונקציה בפני עצמה, משום שאפשר לבטא את חצאי המחזורים באמצעות המודולוס האליפטי <math>k</math> או באמצעות ה-nome <math>q</math>. בסימון של יעקובי, עם [[אינטגרל אליפטי|האינטגרל האליפטי השלם]] <math>K=K(k)</math> ו-<math>K'=K(\sqrt{1-k^2})</math>,
+:<math>\tau=\frac{iK'}{K},\qquad q=e^{i\pi\tau}=e^{-\pi K'/K}.</math>
+בכיוון ההפוך, הפונקציה הלמבדא המודולרית מחזירה את המודולוס:
+:<math>\lambda(\tau)=k^2=\frac{\vartheta_2(q)^4}{\vartheta_3(q)^4},</math>
+כאשר <math>\vartheta_2,\vartheta_3</math> הן [[פונקציית תטא|פונקציות תטא]] של יעקובי.{{הערה|1=<span dir="ltr">E. W. Weisstein, "Elliptic Lambda Function", MathWorld.</span>|כיווון=שמאל}}
+
+== הקשר לתבניות מודולריות ==
+יחס חצאי המחזורים משמש כקואורדינטה על חצי המישור העליון, שבדרך כלל מצויד במטריקת פואנקרה, וכך מתקבל [[מודל חצי המישור של פואנקרה]]. הסריג <math>\mathbb Z\omega_1+\mathbb Z\omega_2</math> אינו משתנה כאשר מחליפים את בסיס המחזורים בבסיס אחר, ולכן ערכים של <math>\tau</math> הקשורים זה לזה בהעתקת מביוס
+:<math>\tau\mapsto\frac{a\tau+b}{c\tau+d},\qquad \begin{pmatrix}a&b\\c&d\end{pmatrix}\in SL_2(\mathbb Z)</math>
+מתארים את אותו [[עקום אליפטי]]. זו הסיבה ש[[תבנית מודולרית|תבניות מודולריות]] הן פונקציות של <math>\tau</math>, וש-<math>q</math> משמש כקואורדינטה על דיסק היחידה המנוקב.
+
+יש לשים לב לבלבול סימונים: בתורת הפונקציות האליפטיות מגדירים <math>q=e^{i\pi\tau}</math>, ואילו בתורת התבניות המודולריות נהוג להגדיר <math>q=e^{2\pi i\tau}</math>. כדי להימנע מעמימות, ג'ונתן ופיטר בורוויין ממליצים לכתוב במפורש את הביטוי ולא את הסימן <math>q</math> בלבד.{{הערה|name=wp}}
+
+== דוגמה ==
+עבור <math>k=1/\sqrt2</math> מתקיים <math>K=K'</math>, ולכן <math>\tau=i</math> ו-<math>q=e^{-\pi}\approx0.0432</math>; זה המקרה הלמניסקטי, שבו הסריג ריבועי. עבור <math>k=\sin15^\circ</math> מתקיים <math>K'/K=\sqrt3</math> ו-<math>\tau=i\sqrt3</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+mp.mp.dps = 25
+
+def tau_from_k(k):
+    m = k * k
+    return 1j * mp.ellipk(1 - m) / mp.ellipk(m)
+
+def modular_lambda(tau):
+    q = mp.exp(1j * mp.pi * tau)
+    return (mp.jtheta(2, 0, q) / mp.jtheta(3, 0, q)) ** 4
+
+for k in [1 / mp.sqrt(2), mp.sin(mp.pi / 12), mp.mpf("0.3")]:
+    t = tau_from_k(k)
+    q = mp.exp(1j * mp.pi * t)
+    print("k =", mp.nstr(k, 10), " tau =", mp.nstr(t, 12), " q =", mp.nstr(q.real, 10),
+          " lambda(tau) =", mp.nstr(modular_lambda(t).real, 12), " k^2 =", mp.nstr(k * k, 12))
+
+print("tau^2 for k = sin 15 deg:", mp.nstr(tau_from_k(mp.sin(mp.pi / 12)) ** 2, 15))
+
+# lambda is invariant under tau -> tau + 2 and under the group Gamma(2)
+t = mp.mpc(0.3, 0.8)
+print("lambda(t)       =", mp.nstr(modular_lambda(t), 12))
+print("lambda(t + 2)   =", mp.nstr(modular_lambda(t + 2), 12))
+print("lambda(t/(2t+1)) =", mp.nstr(modular_lambda(t / (2 * t + 1)), 12))
+print("lambda(-1/t)    =", mp.nstr(modular_lambda(-1 / t), 12), " = 1 - lambda(t):", mp.nstr(1 - modular_lambda(t), 12))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+k = 0.7071067812  tau = (0.0 + 1.0j)  q = 0.04321391826  lambda(tau) = 0.5  k^2 = 0.5
+k = 0.2588190451  tau = (0.0 + 1.73205080757j)  q = 0.00433342051  lambda(tau) = 0.0669872981078  k^2 = 0.0669872981078
+k = 0.3  tau = (0.0 + 1.63413798533j)  q = 0.005894144434  lambda(tau) = 0.09  k^2 = 0.09
+tau^2 for k = sin 15 deg: (-3.0 + 0.0j)
+lambda(t)       = (0.766002875045 + 0.40978632528j)
+lambda(t + 2)   = (0.766002875045 + 0.40978632528j)
+lambda(t/(2t+1)) = (0.766002875045 + 0.40978632528j)
+lambda(-1/t)    = (0.233997124955 - 0.40978632528j)  = 1 - lambda(t): (0.233997124955 - 0.40978632528j)
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

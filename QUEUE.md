@@ -500,7 +500,7 @@ Additive number theory:
 - [x] Granville number
 - [x] Gregory coefficients
 - [ ] Grothendieck–Teichmüller group
-- [ ] Half-period ratio
+- [x] Half-period ratio
 - [ ] Hall–Higman theorem
 - [ ] Haran's diamond theorem
 - [x] Harmonic number (קיים: הסדרה ההרמונית)
