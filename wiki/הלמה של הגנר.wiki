@@ -1,0 +1,70 @@
+ב[[מתמטיקה]], '''הלמה של הגנר''' (באנגלית: '''Heegner's lemma''') היא למה ששימשה את קורט הגנר במאמרו מ-1952 על [[בעיית מספר המחלקה]]. היא נותנת קריטריון לקיום פתרון למשוואה מסוימת על סמך קיום פתרון בהרחבה מדרגה אי-זוגית.{{הערה|name=wp|1=<span dir="ltr">Heegner's lemma, English Wikipedia; B. Birch, Heegner points: the beginnings, in: H. Darmon, S.-W. Zhang (eds.), Heegner Points and Rankin L-Series, MSRI Publications 49, Cambridge (2004), 1–10.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+תהי
+:<math>y^2=a_4x^4+a_3x^3+a_2x^2+a_1x+a_0</math>
+עקומה המוגדרת מעל [[שדה (מבנה אלגברי)|שדה]] <math>K</math>, כאשר <math>a_4</math> אינו ריבוע ב-<math>K</math>. אם למשוואה יש פתרון <math>(x,y)</math> ב[[הרחבת שדות|הרחבה]] סופית של <math>K</math> מדרגה אי-זוגית, אז יש לה פתרון ב-<math>K</math> עצמו.
+
+ההנחה ש-<math>a_4</math> אינו ריבוע חשובה: היא מבטיחה שלעקומה אין נקודות "באינסוף" המוגדרות מעל <math>K</math> (בנקודות האלה <math>y/x^2=\pm\sqrt{a_4}</math>), ולכן הטענה עוסקת בנקודות אפיניות.
+
+== הקשר להוכחת הגנר ==
+הגנר צמצם את בעיית מספר המחלקה 1 – מציאת כל השדות הריבועיים המדומים שחוג השלמים שלהם הוא [[תחום ראשי]] – למציאת הנקודות השלמות על עקומות מסוימות, בעזרת פונקציות מודולריות ו[[כפל מרוכב]]. בקווים כלליים, בדרך הוא קיבל פתרון של משוואה כזו בשדה מדרגה 3 מעל השדה הרציונלי (הקשור לערך של פונקציה מודולרית בנקודת כפל מרוכב), והלמה אפשרה לו להסיק שיש פתרון רציונלי, ולסיים בפתרון של משוואה דיופנטית. ההוכחה של הגנר לא התקבלה בזמנו, בין השאר משום שהסתמכה על ספר של היינריך ובר שהכיל טענות לא שלמות; רק אחרי עבודותיהם של הרולד סטארק ובראיין בירץ ב-1967–1969 הוכרה כנכונה במהותה. הנקודות שהגנר בנה הן ה"[[נקודת הגנר|נקודות הגנר]]" על עקומים אליפטיים.
+
+== דוגמה מעל שדות סופיים ==
+מעל שדה סופי <math>\mathbb F_p</math> אפשר לבדוק את הלמה עבור כל הפולינומים: לכל <math>a_4</math> שאינו ריבוע ולכל <math>a_0,\dots,a_3</math>, אם יש פתרון בשדה <math>\mathbb F_{p^3}</math> (הרחבה מדרגה 3), יש פתרון גם ב-<math>\mathbb F_p</math>. החישוב שלהלן עובר על כל המשוואות עבור <math>p=3,5,7</math> ומוצא שהלמה מתקיימת בכולן (בדקנו בחישוב). (מעל שדות סופיים רוב המשוואות האלה פתירות כבר ב-<math>\mathbb F_p</math>, ולכן זו בדיקה חלקית בלבד; הקוד מדווח גם כמה משוואות אינן פתירות ב-<math>\mathbb F_p</math>.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+
+def cubic_extension(p):
+    """F_{p^3} = F_p[t]/(t^3 - c1 t - c0) with an irreducible cubic"""
+    for c1, c0 in product(range(p), repeat=2):
+        if all((x ** 3 - c1 * x - c0) % p for x in range(p)):
+            break
+    def mul(u, v):
+        r = [0] * 5
+        for i in range(3):
+            for j in range(3):
+                r[i + j] = (r[i + j] + u[i] * v[j]) % p
+        for k in (4, 3):                          # t^3 = c1 t + c0
+            c, r[k] = r[k], 0
+            r[k - 2] = (r[k - 2] + c * c1) % p
+            r[k - 3] = (r[k - 3] + c * c0) % p
+        return tuple(r[:3])
+    return list(product(range(p), repeat=3)), mul
+
+def check(p):
+    squares = {x * x % p for x in range(p)}
+    elements, mul = cubic_extension(p)
+    squares3 = {mul(e, e) for e in elements}
+    unsolvable_base = counterexamples = 0
+    for a4 in [a for a in range(1, p) if a not in squares]:
+        for a3, a2, a1, a0 in product(range(p), repeat=4):
+            f = lambda x: (a4 * x ** 4 + a3 * x ** 3 + a2 * x ** 2 + a1 * x + a0) % p
+            if any(f(x) in squares for x in range(p)):
+                continue
+            unsolvable_base += 1
+            def f3(x):
+                x2 = mul(x, x); x3 = mul(x2, x); x4 = mul(x3, x)
+                return tuple((a4 * x4[i] + a3 * x3[i] + a2 * x2[i] + a1 * x[i] + (a0 if i == 0 else 0)) % p
+                             for i in range(3))
+            if any(f3(x) in squares3 for x in elements):
+                counterexamples += 1
+    return unsolvable_base, counterexamples
+
+for p in (3, 5, 7):
+    u, c = check(p)
+    print("p = %d: equations with a4 non-square and no solution over F_p: %d; of these solvable over F_{p^3}: %d" % (p, u, c))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 3: equations with a4 non-square and no solution over F_p: 3; of these solvable over F_{p^3}: 0
+p = 5: equations with a4 non-square and no solution over F_p: 20; of these solvable over F_{p^3}: 0
+p = 7: equations with a4 non-square and no solution over F_p: 63; of these solvable over F_{p^3}: 0
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משוואות דיופנטיות]]
