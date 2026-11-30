@@ -616,7 +616,7 @@ Additive number theory:
 - [x] Wieferich prime
 - [x] Abhyankar's lemma
 - [x] Additive polynomial
-- [ ] Arithmetic and geometric Frobenius
+- [x] Arithmetic and geometric Frobenius
 - [ ] Arithmetic topology
 - [x] Carlitz exponential
 - [ ] Class formation

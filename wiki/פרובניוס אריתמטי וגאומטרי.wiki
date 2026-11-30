@@ -1,0 +1,108 @@
+ב[[מתמטיקה]], '''פרובניוס אריתמטי''' ו'''פרובניוס גאומטרי''' (באנגלית: '''arithmetic and geometric Frobenius''') הם שני מושגים הפוכים זה לזה של "העתקת פרובניוס", והבחנה ביניהם נחוצה כדי להימנע מבלבול בסימנים.{{הערה|name=fk|1=<span dir="ltr">E. Freitag, R. Kiehl, Étale Cohomology and the Weil Conjecture, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 13, Springer, Berlin–Heidelberg (1988).</span>|כיווון=שמאל}}
+
+== אנדומורפיזם פרובניוס ==
+אנדומורפיזם פרובניוס מוגדר בכל חוג קומוטטיבי <math>R</math> ממאפיין <math>p</math>, כאשר <math>p</math> ראשוני: ההעתקה <math>\phi:r\mapsto r^p</math> היא אנדומורפיזם של חוגים של <math>R</math>. התמונה של <math>\phi</math> היא <math>R^p</math>, תת-החוג של חזקות <math>p</math>. במקרים חשובים, למשל שדות סופיים, <math>\phi</math> על. אולם <math>\phi</math> אינה בהכרח אוטומורפיזם: היא חד-חד-ערכית בדיוק כשב-<math>R</math> אין נילפוטנטים, והיא אוטומורפיזם בדיוק כש-<math>R</math> חוג מושלם (מצומצם ו-<math>\phi</math> על).{{הערה|בערך באנגלית נכתב ש"במקרים חשובים, למשל שדות סופיים, <math>\phi</math> על; אחרת היא אנדומורפיזם אך לא אוטומורפיזם". הניסוח מטעה: היותה על אינה מספיקה. למשל בחוג <math>\mathbb F_p[x^{1/p^\infty}]/(x)</math> כל איבר הוא חזקת <math>p</math>, אבל <math>\phi(x^{1/p})=x=0</math>. וב-<math>\mathbb F_p[x]/(x^2)</math> מתקיים <math>(a+bx)^p=a^p</math>, כך ש-<math>\phi</math> אינה חד-חד-ערכית ואינה על.}}
+
+== פרובניוס גאומטרי ==
+המונח "פרובניוס גאומטרי" נובע מהפעלת בניית ה[[ספקטרום של חוג|ספקטרום]] על <math>\phi</math>. מתקבלת העתקה של סכמות אפיניות
+: <math>\phi^*:\operatorname{Spec}(R^p)\to\operatorname{Spec}(R).</math>
+כהעתקה של מרחבים טופולוגיים היא תמיד הזהות על האידיאלים הראשוניים (<math>r^p\in P\iff r\in P</math>), אבל כמורפיזם של סכמות היא אינה הזהות, גם במקרה <math>R^p=R</math>, אלא אם <math>r^p=r</math> לכל <math>r\in R</math>.{{הערה|בערך באנגלית נכתב שההעתקה אינה הזהות "אלא אם <math>R</math> הוא השדה הראשוני". זה אינו מדויק: <math>\phi</math> היא הזהות בכל חוג שבו <math>r^p=r</math> לכל <math>r</math>, למשל <math>\mathbb F_p\times\mathbb F_p</math> או כל מכפלה של עותקים של <math>\mathbb F_p</math>; הקוד בודק זאת עבור <math>\mathbb F_7\times\mathbb F_7</math>.}} העתקות הנוצרות מ-<math>\phi^*</math> על ידי מכפלה פיברית, כלומר שינויי בסיס, נקראות בדרך כלל בתורת הסכמות פרובניוס גאומטרי. עבור יריעה <math>X</math> מעל <math>\mathbb F_q</math> זו ההעתקה <math>F:X\to X</math> שמעלה את הקואורדינטות בחזקת <math>q</math>, והיא מורפיזם של יריעות מעל <math>\mathbb F_q</math>.
+
+== פרובניוס אריתמטי והקשר בין השניים ==
+אוטומורפיזם פרובניוס בחבורות גלואה, <math>\sigma:a\mapsto a^q</math> ב-<math>\operatorname{Gal}(\overline{\mathbb F}_q/\mathbb F_q)</math> (או המוגדר על ידי העברת מבנה), נקרא פרובניוס אריתמטי, והוא לעתים קרובות ההופכי של הפרובניוס הגאומטרי. על הנקודות <math>X(\overline{\mathbb F}_q)</math> שניהם פועלים באותו אופן, אבל על אובייקטים "ליניאריים" כמו קוהומולוגיה אטאלית או שורשי יחידה הם הפוכים זה לזה: הפרובניוס האריתמטי פועל על <math>\mu_\ell</math> בכפל ב-<math>q</math>, והגאומטרי בכפל ב-<math>q^{-1}</math>. כמו בחבורה ציקלית, שבה ההופכי של יוצר הוא גם יוצר, יש במצבים רבים שתי הגדרות אפשריות של פרובניוס, ובלי מוסכמה עקבית עלולה להופיע בעיית סימן. למשל, בנוסחת העקבה של לפשץ ב[[השערות וייל]] משתמשים בפרובניוס הגאומטרי: <math>\#X(\mathbb F_{q^n})=\sum_i(-1)^i\operatorname{Tr}(F^n\mid H^i)</math>, וערכיו העצמיים על <math>H^1</math> של עקום אליפטי הם השורשים <math>\alpha,\beta</math> של <math>x^2-a_qx+q</math>; לפרובניוס האריתמטי על אותו מרחב יש ערכים עצמיים <math>\alpha^{-1},\beta^{-1}</math>.{{הערה|name=fk}}
+
+== חישוב ==
+הקוד בודק מעל <math>\mathbb F_7</math>: את שתי הדוגמאות של חוגים מההערות; שהפרובניוס האריתמטי פועל על <math>\mu_\ell</math> בכפל ב-<math>7\bmod\ell</math> והגאומטרי בכפל ב-<math>7^{-1}\bmod\ell</math>; עבור העקום <math>E:y^2=x^3+x+3</math>, שהפעולה של <math>a\mapsto a^7</math> על נקודות הפיתול <math>E[\ell]</math> (<math>\ell=3,5</math>) נותנת מטריצה עם עקבה <math>a_7=2</math> ודטרמיננטה 7 מודולו <math>\ell</math>; ואת נוסחת לפשץ <math>\#E(\mathbb F_{7^n})=7^n+1-\alpha^n-\beta^n</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Arithmetic versus geometric Frobenius.
+import cypari2
+pari = cypari2.Pari()
+pari.setrand(1)
+p = 7
+# 1. the Frobenius r -> r^p of a ring of characteristic p
+# F_p x F_p: r^p = r, so Frobenius is the identity although the ring is not the prime field
+FpxFp = [(a, b) for a in range(p) for b in range(p)]
+print("F_7 x F_7: Frobenius is the identity:", all(((a ** p) % p, (b ** p) % p) == (a, b) for a, b in FpxFp))
+# F_p[x]/(x^2): (a + b x)^p = a^p, so Frobenius is neither injective nor surjective
+print("F_7[x]/(x^2): (a + b x)^7 = a^7, so x -> 0; image =", sorted({(pow(a, p, p), 0) for a in range(p)}) == [(a, 0) for a in range(p)])
+# F_p(t) is not perfect: t is not a p-th power; Frobenius is injective but not surjective.
+# 2. Galois action on roots of unity: the arithmetic Frobenius (a -> a^p) acts on mu_l as zeta -> zeta^p,
+#    i.e. by multiplication by p on Z/l(1); the geometric Frobenius (its inverse) acts by p^{-1}.
+for l in (3, 5, 11, 13):
+    k = int(pari.znorder(pari.Mod(p, l)))
+    g = pari.ffgen(pari(p) ** k, 'w')
+    zeta = pari.ffprimroot(g) ** ((p ** k - 1) // l)                     # a primitive l-th root of unity in F_{p^k}
+    arith = next(e for e in range(l) if zeta ** p == zeta ** e)
+    geom = next(e for e in range(l) if (zeta ** e) ** p == zeta)            # geometric Frobenius = inverse permutation
+    print("mu_%d over F_7 (in F_{7^%d}): arithmetic Frobenius = multiplication by %d = 7 mod %d; geometric = by %d = 7^-1 mod %d"
+          % (l, k, arith, l, geom, l))
+# 3. an elliptic curve E: y^2 = x^3 + x + 3 over F_7.  The arithmetic Frobenius on E[l] (coordinatewise a -> a^7)
+#    has trace a_7 and determinant 7 mod l; point counts over F_{7^n} come from the eigenvalues of Frobenius.
+E = pari.ellinit([1, 3], p)
+a7 = int(pari.ellap(E))
+print("E: y^2 = x^3 + x + 3 over F_7: #E(F_7) =", int(pari.ellcard(E)), ", a_7 =", a7)
+for l in (3, 5):
+    # find the field containing E[l]: the l-division polynomial splits and y-coordinates exist
+    for k in range(1, 50):                     # smallest field over which all of E[l] is rational
+        one = pari.ffgen(pari(p) ** k, 'w') ** 0              # 1 in F_{7^k}, so that coordinates are field elements
+        Ek = pari.ellinit([1, 3], one)
+        _, cyc, gen = pari.ellgroup(Ek, None, 1)       # [order, cyclic structure, generators]
+        if len(cyc) == 2 and int(cyc[1]) % l == 0:
+            def order_l_point():                  # a random point pushed into E[l] minus {O}
+                m = int(pari.ellcard(Ek))
+                while m % l == 0: m //= l
+                while True:
+                    R = pari.ellmul(Ek, pari.random(Ek), m)        # order a power of l
+                    if len(R) == 1: continue
+                    while int(pari.ellorder(Ek, R)) != l:
+                        R = pari.ellmul(Ek, R, l)
+                    return R
+            P = order_l_point()
+            multiples = [pari.ellmul(Ek, P, i) for i in range(l)]
+            while True:
+                Q = order_l_point()
+                if all(len(M) == 1 or M[0] - Q[0] != 0 or M[1] - Q[1] != 0 for M in multiples):
+                    break
+            break
+    def frob(P):
+        return pari.vector(2, [(one * P[0]) ** p, (one * P[1]) ** p]) if len(P) == 2 else P
+    def coords(R):
+        for i in range(l):
+            for j in range(l):
+                S = pari.elladd(Ek, pari.ellmul(Ek, P, i), pari.ellmul(Ek, Q, j))
+                if len(S) == len(R) and (len(S) == 1 or (S[0] - R[0] == 0 and S[1] - R[1] == 0)):
+                    return i, j
+    (a, c), (b, d) = coords(frob(P)), coords(frob(Q))
+    print("  E[%d] lives over F_{7^%d}; arithmetic Frobenius matrix [[%d,%d],[%d,%d]] mod %d: trace %d = a_7 mod %d: %s, det %d = 7 mod %d: %s"
+          % (l, k, a, b, c, d, l, (a + d) % l, l, (a + d - a7) % l == 0, (a * d - b * c) % l, l, (a * d - b * c - p) % l == 0))
+# Lefschetz: #E(F_{7^n}) = 7^n + 1 - (alpha^n + beta^n), alpha, beta the roots of x^2 - a_7 x + 7
+s = [2, a7]
+for n in range(2, 7):
+    s.append(a7 * s[-1] - p * s[-2])
+ok = all(int(pari.ellcard(pari.ellinit([1, 3], pari.ffgen(pari(p) ** n, 'w')))) == p ** n + 1 - s[n] for n in range(1, 7))
+print("#E(F_{7^n}) = 7^n + 1 - (alpha^n + beta^n) for n = 1..6:", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F_7 x F_7: Frobenius is the identity: True
+F_7[x]/(x^2): (a + b x)^7 = a^7, so x -> 0; image = True
+mu_3 over F_7 (in F_{7^1}): arithmetic Frobenius = multiplication by 1 = 7 mod 3; geometric = by 1 = 7^-1 mod 3
+mu_5 over F_7 (in F_{7^4}): arithmetic Frobenius = multiplication by 2 = 7 mod 5; geometric = by 3 = 7^-1 mod 5
+mu_11 over F_7 (in F_{7^10}): arithmetic Frobenius = multiplication by 7 = 7 mod 11; geometric = by 8 = 7^-1 mod 11
+mu_13 over F_7 (in F_{7^12}): arithmetic Frobenius = multiplication by 7 = 7 mod 13; geometric = by 2 = 7^-1 mod 13
+E: y^2 = x^3 + x + 3 over F_7: #E(F_7) = 6 , a_7 = 2
+  E[3] lives over F_{7^3}; arithmetic Frobenius matrix [[1,1],[0,1]] mod 3: trace 2 = a_7 mod 3: True, det 1 = 7 mod 3: True
+  E[5] lives over F_{7^4}; arithmetic Frobenius matrix [[3,0],[0,4]] mod 5: trace 2 = a_7 mod 5: True, det 2 = 7 mod 5: True
+#E(F_{7^n}) = 7^n + 1 - (alpha^n + beta^n) for n = 1..6: True
+</pre></div>
+
+== ראו גם ==
+* [[איבר פרובניוס]]
+* [[ספקטרום של חוג]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
