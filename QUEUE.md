@@ -1175,5 +1175,5 @@ Additive number theory:
 - [x] Tripling-oriented Doche–Icart–Kohel curve
 - [x] Twisted Edwards curve
 - [x] Twisted Hessian curves
-- [ ] Greedy algorithm for Egyptian fractions
+- [x] Greedy algorithm for Egyptian fractions
 - [ ] Red auxiliary number
