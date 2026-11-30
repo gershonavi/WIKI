@@ -1,0 +1,113 @@
+'''ראשוני עדין''' (באנגלית: '''delicate prime'''), '''ראשוני עדין ספרתית''' או '''ראשוני חלש''' (weakly prime), הוא [[מספר ראשוני]] שב[[בסיס (אריתמטיקה)|בסיס]] נתון (בדרך כלל עשרוני), החלפה של כל אחת מספרותיו בכל ספרה אחרת נותנת תמיד מספר שאינו ראשוני.
+
+== הגדרה ==
+מספר ראשוני נקרא ראשוני עדין ספרתית אם בבסיס נתון, בדרך כלל עשרוני, החלפת כל אחת מספרותיו בכל ספרה אחרת נותנת תמיד מספר פריק.{{הערה|name=comp|1=בבסיס 3, הראשוני העדין הקטן ביותר הוא 2, שהחלפת ספרתו נותנת 0 ו-1, שאינם ראשוניים אבל גם אינם פריקים; לכן יש לקרוא את התנאי כ"אינו ראשוני". בבסיס 10 ההבדל אינו משנה דבר, כי לראשוני בן יותר מספרה אחת כל שינוי ספרה נותן מספר גדול מ-1.}} ראשוני חלש בבסיס <math>b</math> בן <math>n</math> ספרות חייב לתת <math>(b-1)\times n</math> מספרים פריקים, כאשר משנים כל ספרה בנפרד לכל ספרה אחרת. יש אינסוף ראשוניים חלשים בכל בסיס, ויתרה מזו, בכל בסיס קבוע הם מהווים חלק חיובי מהראשוניים.
+
+== היסטוריה ==
+ב-1978 שאל מארי קלמקין אם מספרים כאלה קיימים. [[פאול ארדש]] הוכיח שיש אינסוף "ראשוניים עדינים" בכל בסיס. ב-2007 מצא ג'נס קרוזה אנדרסן את הראשוני החלש בן 1000 הספרות <math>\tfrac{17\times10^{1000}-17}{99}+21686652</math>. ב-2011 הוכיח [[טרנס טאו]] שבכל בסיס הראשוניים העדינים מהווים חלק חיובי מהראשוניים, כלומר שיש קבוע <math>c>0</math> כך שלכל <math>x</math> גדול מספיק לפחות <math>c\,\pi(x)</math> מהראשוניים הקטנים מ-<math>x</math> עדינים.{{הערה|name=tao|1=<span dir="ltr">T. Tao, A remark on primality testing and decimal expansions, J. Aust. Math. Soc. 91 (2011), 405–413.</span>|כיווון=שמאל}} (חלק זה עשוי להיות קטן מאוד בתחומים שאפשר לחשב: מתחת ל-<math>10^7</math> רק 35 מתוך 664,579 הראשוניים עדינים.)
+
+=== ראשוניים עדינים ספרתית באופן רחב ===
+ב-2021 ניסה מייקל פילסטה מאוניברסיטת דרום קרוליינה למצוא מספר ראשוני עדין כזה שאם מוסיפים לו אינסוף אפסים מובילים ומשנים כל אחת מספרותיו, כולל האפסים המובילים, הוא נעשה פריק. הוא קרא למספרים אלה '''עדינים ספרתית באופן רחב'''. הוא ותלמיד שלו הראו במאמרם שיש אינסוף מספרים כאלה, אף שלא הצליחו למצוא אף דוגמה בחיפוש בין 1 למיליארד. הם הוכיחו גם שחלק חיובי מהראשוניים עדינים ספרתית באופן רחב. ג'ון גרנת'ם נתן דוגמה מפורשת לראשוני עדין ספרתית באופן רחב בן 4032 ספרות. (הקוד מראה שלכל אחד מ-35 הראשוניים העדינים מתחת ל-<math>10^7</math> יש אפס מוביל שהחלפתו נותנת ראשוני.)
+
+== דוגמאות ==
+הראשוניים החלשים הקטנים ביותר בבסיסים 2 עד 10 הם:{{הערה|name=reid|1=<span dir="ltr">L. Reid, Solution to Problem #12, Missouri State University Problem Corner.</span>|כיווון=שמאל}}
+{| class="wikitable"
+! בסיס !! בבסיס !! עשרוני
+|-
+| 2 || <math>1111111_2</math> || 127
+|-
+| 3 || <math>2_3</math> || 2
+|-
+| 4 || <math>11311_4</math> || 373
+|-
+| 5 || <math>313_5</math> || 83
+|-
+| 6 || <math>334155_6</math> || 28151
+|-
+| 7 || <math>436_7</math> || 223
+|-
+| 8 || <math>14103_8</math> || 6211
+|-
+| 9 || <math>3738_9</math> || 2789
+|-
+| 10 || <math>294001_{10}</math> || 294001
+|}
+בשיטה העשרונית, הראשוניים החלשים הראשונים הם
+:294001, 505447, 584141, 604171, 971767, 1062599, 1282529, 1524181, 2017963, 2474431, 2690201, 3085553, 3326489, 4393139 (סדרה A050249 ב-OEIS).
+עבור הראשון שבהם, כל 54 המספרים '''0'''94001, '''1'''94001, '''3'''94001, …, 29400'''9''' פריקים.
+
+== קוד ==
+<div dir="ltr"><pre>
+from gmpy2 import is_prime, mpz
+from sympy import primerange
+
+def digits(n, b):
+    d = []
+    while n: d.append(n % b); n //= b
+    return d                                   # least significant first
+def weakly_prime(p, b=10):
+    if not is_prime(p): return False
+    d = digits(p, b)
+    for i, di in enumerate(d):
+        for e in range(b):
+            if e != di and is_prime(p + (e - di) * b**i):
+                return False
+    return True
+
+def show(n, b):
+    s = ""
+    while n: s = "0123456789"[n % b] + s; n //= b
+    return s
+for b in range(2, 11):
+    p = next(q for q in primerange(2, 10**6) if weakly_prime(q, b))
+    print("base %2d: smallest weakly prime %s_%d = %d" % (b, show(p, b), b, p))
+W = [p for p in primerange(2, 4400000) if weakly_prime(p)]
+print("decimal weakly primes below 4.4*10^6:", W)
+p = 294001
+alts = [p + (e - d) * 10**i for i, d in enumerate(digits(p, 10)) for e in range(10) if e != d]
+print("294001: %d alterations, all composite: %s" % (len(alts), all(not is_prime(a) and a > 1 for a in alts)))
+print("base 3: the alterations of 2 are 0 and 1, which are not prime (and not composite either)")
+cnt = sum(1 for q in primerange(2, 10**7) if weakly_prime(q))
+print("proportion of primes below 10^7 that are weakly prime: %d / 664579 = %.4f" % (cnt, cnt / 664579))
+
+# widely digitally delicate: also changing one of the leading zeros must give a composite number
+def leading_zero_prime(p, extra=12):
+    L = len(str(p))
+    for i in range(L, L + extra):
+        for e in range(1, 10):
+            if is_prime(p + e * 10**i): return (i, e)
+    return None
+print("each weakly prime below 10^7 becomes prime after changing some leading zero:",
+      all(leading_zero_prime(q) for q in primerange(2, 10**7) if weakly_prime(q)))
+
+# Andersen's 1000-digit example
+A = (17 * mpz(10)**1000 - 17) // 99 + 21686652
+print("Andersen (2007): %d digits, weakly prime: %s" % (len(A.digits()), weakly_prime(A)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+base  2: smallest weakly prime 1111111_2 = 127
+base  3: smallest weakly prime 2_3 = 2
+base  4: smallest weakly prime 11311_4 = 373
+base  5: smallest weakly prime 313_5 = 83
+base  6: smallest weakly prime 334155_6 = 28151
+base  7: smallest weakly prime 436_7 = 223
+base  8: smallest weakly prime 14103_8 = 6211
+base  9: smallest weakly prime 3738_9 = 2789
+base 10: smallest weakly prime 294001_10 = 294001
+decimal weakly primes below 4.4*10^6: [294001, 505447, 584141, 604171, 971767, 1062599, 1282529, 1524181, 2017963, 2474431, 2690201, 3085553, 3326489, 4393139]
+294001: 54 alterations, all composite: True
+base 3: the alterations of 2 are 0 and 1, which are not prime (and not composite either)
+proportion of primes below 10^7 that are weakly prime: 35 / 664579 = 0.0001
+each weakly prime below 10^7 becomes prime after changing some leading zero: True
+Andersen (2007): 1000 digits, weakly prime: True
+</pre></div>
+
+== ראו גם ==
+* [[ראשוני קטיע]]
+* [[ראשוני תמורתי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

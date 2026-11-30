@@ -1041,7 +1041,7 @@ Additive number theory:
 - [x] Harborth's conjecture
 - [ ] Heronian triangle
 - [ ] Aronson's sequence
-- [ ] Delicate prime
+- [x] Delicate prime
 - [ ] Digit-reassembly number
 - [ ] Dihedral prime
 - [x] Emirp
