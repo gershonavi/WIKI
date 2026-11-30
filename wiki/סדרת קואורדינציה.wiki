@@ -1,0 +1,79 @@
+בקריסטלוגרפיה ובתורת ה[[גרף (תורת הגרפים)|גרפים]] האינסופיים הטרנזיטיביים-בקודקודים, '''סדרת הקואורדינציה''' (באנגלית: '''coordination sequence''') של קודקוד <math>v</math> היא סדרה של מספרים שלמים שסופרת כמה קודקודים נמצאים בכל מרחק אפשרי מ-<math>v</math>. כלומר, זו הסדרה
+:<math>n_0,\ n_1,\ n_2,\ \dots</math>
+שבה <math>n_i</math> הוא מספר הקודקודים שנמצאים <math>i</math> צעדים מ-<math>v</math>.{{הערה|name=wp|1=<span dir="ltr">Coordination sequence, English Wikipedia.</span>|כיווון=שמאל}} אם הגרף טרנזיטיבי-בקודקודים, הסדרה היא אינווריאנט של הגרף, שאינו תלוי בבחירת <math>v</math>.
+
+== דוגמאות ==
+* בסריג הריבועי, לכל <math>i\gt0</math> יש בדיוק <math>4i</math> נקודות במרחק <math>i</math> מהראשית (הנקודות <math>(x,y)</math> עם <math>|x|+|y|=i</math>). לכן סדרת הקואורדינציה של הסריג הריבועי היא
+::1, 4, 8, 12, 16, 20, 24, …
+:שבה כל מספר, פרט ל-1 שבהתחלה, הוא כפולה של 4 (סדרה A008574 ב-OEIS).{{הערה|1=<span dir="ltr">OEIS A008574.</span>|כיווון=שמאל}}
+* בריצוף המשולשי (שבו לכל קודקוד 6 שכנים): 1, 6, 12, 18, 24, …, כלומר <math>6i</math>.
+* בריצוף המשושי ("חלת דבש", שבו לכל קודקוד 3 שכנים): 1, 3, 6, 9, 12, …, כלומר <math>3i</math>.
+* בסריג הקובי הפשוט <math>\mathbb Z^3</math>: 1, 6, 18, 38, 66, 102, …, כלומר <math>4i^2+2</math> עבור <math>i\ge1</math>.
+* בסריג הקובי ממורכז-הפאות (FCC), שבו לכל נקודה 12 שכנים: 1, 12, 42, 92, 162, …, כלומר <math>10i^2+2</math>.
+בדקנו את כל הדוגמאות בחיפוש לרוחב (BFS) על הגרפים.
+
+באופן כללי, עבור הסריג <math>\mathbb Z^d</math> עם השכנים הסטנדרטיים, ה[[פונקציה יוצרת|פונקציה היוצרת]] של סדרת הקואורדינציה היא
+:<math>\sum_{i\ge0}n_ix^i=\left(\frac{1+x}{1-x}\right)^d,</math>
+כי כל קואורדינטה תורמת מרחק <math>|a|</math> והפונקציה היוצרת של <math>|a|</math>, <math>a\in\mathbb Z</math>, היא <math>1+2x+2x^2+\cdots=\tfrac{1+x}{1-x}</math>. עבור <math>d=4</math> מתקבל 1, 8, 32, 88, 192, 360, … (בדקנו בחישוב).
+
+== תכונות ==
+סדרות הקואורדינציה של סריגים רבים בממד נמוך{{הערה|1=<span dir="ltr">J. H. Conway, N. J. A. Sloane, Low-dimensional lattices. VII. Coordination sequences, Proceedings of the Royal Society A 453 (1997), 2369–2389; M. O'Keeffe, Coordination sequences for lattices, Zeitschrift für Kristallographie 210 (1995), 905–908.</span>|כיווון=שמאל}} ושל ריצופים אחידים ידועות. ידוע שסדרות הקואורדינציה של מבנים מחזוריים הן '''קוואזי-פולינומים''' – כלומר, החל ממקום מסוים הן נתונות על ידי פולינומים שתלויים בשארית של <math>i</math> מודולו קבוע מסוים.{{הערה|name=wp}} סדרות קואורדינציה מוגדרות גם לאריזות כדורים, בעזרת גרף המגע של הכדורים או בעזרת שילוש דלוני של מרכזיהם, ושתי הבחירות עשויות לתת סדרות שונות.
+
+סדרות קואורדינציה שימשו בקריסטלוגרפיה כדי לאפיין מבנים של זאוליטים ולהעריך את הצפיפות הנמוכה ביותר האפשרית שלהם.{{הערה|1=<span dir="ltr">G. O. Brunner, The properties of coordination sequences and conclusions regarding the lowest possible density of zeolites, Journal of Solid State Chemistry 29 (1979), 41–45.</span>|כיווון=שמאל}} גודמן-שטראוס וסלואן פיתחו שיטת "ספר צביעה" להוכחת נוסחאות לסדרות קואורדינציה של ריצופים, על ידי צביעת הגרף ב"גזעים וענפים" ומציאת נוסחת נסיגה למספר הקודקודים בכל מרחק.{{הערה|1=<span dir="ltr">C. Goodman-Strauss, N. J. A. Sloane, A Coloring Book Approach to Finding Coordination Sequences, arXiv:1803.08530.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from collections import deque
+import sympy as sp
+
+def coordination_sequence(neighbours, origin, N):
+    dist, queue, count = {origin: 0}, deque([origin]), [0] * (N + 1)
+    while queue:
+        v = queue.popleft()
+        d = dist[v]
+        count[d] += 1
+        if d < N:
+            for w in neighbours(v):
+                if w not in dist:
+                    dist[w] = d + 1
+                    queue.append(w)
+    return count
+
+square = lambda v: [(v[0] + 1, v[1]), (v[0] - 1, v[1]), (v[0], v[1] + 1), (v[0], v[1] - 1)]
+triangular = lambda v: [(v[0] + a, v[1] + b) for a, b in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)]]
+def honeycomb(v):           # "brick wall" model of the hexagonal tiling
+    x, y = v
+    return [(x + 1, y), (x - 1, y), (x, y + 1) if (x + y) % 2 == 0 else (x, y - 1)]
+cubic = lambda v: [tuple(v[i] + (s if i == j else 0) for i in range(3)) for j in range(3) for s in (1, -1)]
+fcc = lambda v: [(v[0] + a, v[1] + b, v[2] + c) for a in (-1, 0, 1) for b in (-1, 0, 1) for c in (-1, 0, 1)
+                 if abs(a) + abs(b) + abs(c) == 2]
+
+print("square:    ", coordination_sequence(square, (0, 0), 8))
+print("triangular:", coordination_sequence(triangular, (0, 0), 8))
+print("honeycomb: ", coordination_sequence(honeycomb, (0, 0), 8))
+c3 = coordination_sequence(cubic, (0, 0, 0), 8)
+print("Z^3:       ", c3, all(c3[i] == 4 * i * i + 2 for i in range(1, 9)))
+f = coordination_sequence(fcc, (0, 0, 0), 8)
+print("fcc:       ", f, all(f[i] == 10 * i * i + 2 for i in range(1, 9)))
+x = sp.symbols('x')
+for d in (2, 3, 4):
+    s = sp.series(((1 + x) / (1 - x)) ** d, x, 0, 8).removeO()
+    print("((1+x)/(1-x))^%d:" % d, [s.coeff(x, n) for n in range(8)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+square:     [1, 4, 8, 12, 16, 20, 24, 28, 32]
+triangular: [1, 6, 12, 18, 24, 30, 36, 42, 48]
+honeycomb:  [1, 3, 6, 9, 12, 15, 18, 21, 24]
+Z^3:        [1, 6, 18, 38, 66, 102, 146, 198, 258] True
+fcc:        [1, 12, 42, 92, 162, 252, 362, 492, 642] True
+((1+x)/(1-x))^2: [1, 4, 8, 12, 16, 20, 24, 28]
+((1+x)/(1-x))^3: [1, 6, 18, 38, 66, 102, 146, 198]
+((1+x)/(1-x))^4: [1, 8, 32, 88, 192, 360, 608, 952]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קומבינטוריקה]]

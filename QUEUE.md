@@ -744,7 +744,7 @@ Additive number theory:
 - [x] Centered hexagonal number
 - [x] Complete sequence
 - [ ] Constant-recursive sequence
-- [ ] Coordination sequence
+- [x] Coordination sequence
 - [x] Doubly triangular number
 - [x] Equidigital number
 - [ ] Ergodic sequence
