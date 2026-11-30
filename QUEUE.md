@@ -1130,7 +1130,7 @@ Additive number theory:
 - [x] Cluster prime
 - [x] Cuban prime
 - [x] Full reptend prime
-- [ ] Good prime
+- [x] Good prime
 - [ ] Harmonic prime
 - [ ] Higgs prime
 - [ ] Proth prime
