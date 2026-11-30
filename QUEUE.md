@@ -1103,7 +1103,7 @@ Additive number theory:
 - [x] Nonagonal number
 - [x] Octagonal number
 - [ ] Octahedral number
-- [ ] Pentatope number
+- [x] Pentatope number
 - [ ] Pyramidal number
 - [ ] Square pyramidal number
 - [x] Star number
