@@ -1161,7 +1161,7 @@ Additive number theory:
 - [x] Davenport constant
 - [x] Dyson's transform
 - [x] Kneser's theorem (combinatorics)
-- [ ] Sum-free set
+- [x] Sum-free set
 - [ ] Doubling-oriented Doche–Icart–Kohel curve
 - [ ] Hesse pencil
 - [ ] Hessian form of an elliptic curve
