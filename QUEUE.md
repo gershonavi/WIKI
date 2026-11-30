@@ -1126,7 +1126,7 @@ Additive number theory:
 - [ ] Q-theta function
 - [ ] Theta characteristic
 - [ ] Theta divisor
-- [ ] Chen prime
+- [x] Chen prime
 - [ ] Cluster prime
 - [ ] Cuban prime
 - [ ] Full reptend prime

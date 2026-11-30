@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (933)
+## ערכים (936)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -322,12 +322,15 @@
 * [נוסחה לראשוניים](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%94%20%D7%9C%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) – Formula for primes
 * [סדרת פילאי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%A4%D7%99%D7%9C%D7%90%D7%99.md) – Pillai sequence
 * [פונקציות אומגה ראשוניות](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%90%D7%95%D7%9E%D7%92%D7%94%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA.md) – Prime omega function
+* [ראשוני אשכול](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%90%D7%A9%D7%9B%D7%95%D7%9C.md)
 * [ראשוני בדרגה תעשייתית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%91%D7%93%D7%A8%D7%92%D7%94%20%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%AA%D7%99%D7%AA.md) – Industrial-grade prime
 * [ראשוני הסתברותי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA%D7%99.md) – Probable prime
 * [ראשוני ויפריך](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%95%D7%99%D7%A4%D7%A8%D7%99%D7%9A.md) – Wieferich prime
 * [ראשוני על-סינגולרי (ירח מטורף)](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A2%D7%9C-%D7%A1%D7%99%D7%A0%D7%92%D7%95%D7%9C%D7%A8%D7%99%20%28%D7%99%D7%A8%D7%97%20%D7%9E%D7%98%D7%95%D7%A8%D7%A3%29.md) – Supersingular prime (moonshine theory)
 * [ראשוני פאי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%90%D7%99.md) – Pi prime
 * [ראשוני פרמי–דיראק](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A4%D7%A8%D7%9E%D7%99%E2%80%93%D7%93%D7%99%D7%A8%D7%90%D7%A7.md) – Fermi–Dirac prime
+* [ראשוני צ'ן](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A6%27%D7%9F.md) – Chen prime
+* [ראשוני קובני](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A7%D7%95%D7%91%D7%A0%D7%99.md)
 * [ראשוני-על](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99-%D7%A2%D7%9C.md) – Super-prime
 * [ראשוניים בסדרה חשבונית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D%20%D7%91%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA.md) – Primes in arithmetic progression
 * [שרשרת קנינגהם](pages/%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham chain

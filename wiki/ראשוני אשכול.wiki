@@ -1,0 +1,61 @@
+ב[[תורת המספרים]], '''ראשוני אשכול''' (באנגלית: '''Cluster prime''') הוא [[מספר ראשוני]] <math>p</math> כך שכל מספר זוגי חיובי <math>k\le p-3</math> אפשר לכתוב כהפרש של שני מספרים ראשוניים שאינם עולים על <math>p</math>.{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, "Cluster Prime", MathWorld.</span>|כיווון=שמאל}}{{הערה|name=oeis|1=<span dir="ltr">N. J. A. Sloane (ed.), Sequence A038134 (Cluster primes), OEIS.</span>|כיווון=שמאל}} למשל, 23 הוא ראשוני אשכול, כי <math>23-3=20</math>, וכל מספר זוגי מ-2 עד 20 הוא הפרש של לפחות זוג אחד של ראשוניים שאינם עולים על 23:
+:<math>5-3=2,\ 7-3=4,\ 11-5=6,\ 11-3=8,\ 13-3=10,\ 17-5=12,\ 17-3=14,\ 19-3=16,\ 23-5=18,\ 23-3=20.</math>
+לעומת זאת, 149 אינו ראשוני אשכול: <math>149-3=146</math>, אבל את 140 (שקטן מ-146) אי אפשר לכתוב כהפרש של שני ראשוניים הקטנים או שווים ל-149.
+
+לפי מוסכמה, 2 אינו נחשב ראשוני אשכול. 23 הראשוניים האי-זוגיים הראשונים (עד 89) הם כולם ראשוניי אשכול.{{הערה|name=bes|1=<span dir="ltr">R. Blecksmith, P. Erdős, J. L. Selfridge, Cluster primes, Amer. Math. Monthly 106 (1999), 43–48.</span>|כיווון=שמאל}} הראשוניים האי-זוגיים הראשונים שאינם ראשוניי אשכול הם
+:97, 127, 149, 191, 211, 223, 227, 229, ... (A038133).
+
+[[פאול ארדש]] שאל אם יש אינסוף ראשוניי אשכול,{{הערה|name=guy|1=<span dir="ltr">R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer (2004).</span>|כיווון=שמאל}} ושאלה זו פתוחה.
+
+== תכונות ==
+* הפער שלפני ראשוני אשכול הוא תמיד 6 לכל היותר. אכן, אם <math>p_n</math> הוא הראשוני ה-<math>n</math>-י ו-<math>p_n-p_{n-1}\ge8</math>, אז אי אפשר לכתוב את <math>p_n-9</math> כהפרש של שני ראשוניים שאינם עולים על <math>p_n</math>, ולכן <math>p_n</math> אינו ראשוני אשכול.
+* ההפך אינו נכון: הראשוני הקטן ביותר שאינו ראשוני אשכול והפער שלפניו 6 לכל היותר הוא 227, עם פער של 4 בלבד בין 223 ל-227. 229 הוא הראשוני הראשון שאינו ראשוני אשכול והוא האיבר הגדול בזוג [[ראשוניים תאומים]].
+* קבוצת ראשוניי האשכול קטנה. ב-1999 הוכיח ריצ'רד בלקסמית' שסכום ההופכיים של ראשוניי האשכול סופי.{{הערה|name=bes}}
+* בלקסמית' הוכיח גם חסם עליון מפורש על <math>C(x)</math>, מספר ראשוניי האשכול שאינם עולים על <math>x</math>: לכל מספר שלם חיובי <math>m</math>,
+:<math>C(x)<\frac x{(\ln x)^m}</math>
+:לכל <math>x</math> גדול מספיק. מכאן שכמעט כל המספרים הראשוניים אינם ראשוניי אשכול. (בתחום הקטן עדיין רוב הראשוניים הם ראשוניי אשכול: 113 מתוך 195 הראשוניים האי-זוגיים הקטנים מ-1200.)
+(כל הטענות המספריות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange, prevprime, isprime
+P = list(primerange(2, 20000))
+def cluster(p):
+    Q = [q for q in P if q <= p]
+    diffs = {a - b for a in Q for b in Q if a > b}
+    return all(k in diffs for k in range(2, p - 2, 2))
+odd = [p for p in P if p > 2 and p < 1200]
+cl = {p for p in odd if cluster(p)}
+print("first odd primes that are cluster primes:", [p for p in odd[:24] if p in cl], " count of the first 23 odd primes:", sum(1 for p in odd[:23] if p in cl), odd[22])
+print("non-cluster primes:", [p for p in odd if p not in cl][:12])
+Q = [q for q in P if q <= 149]; d = {a - b for a in Q for b in Q}
+print("149: 149 - 3 = 146 and 140 is a difference of primes <= 149:", 140 in d, "; 23: differences 2..20 covered:", cluster(23))
+print("gap before every cluster prime < 1200 is at most 6:", all(p - prevprime(p) <= 6 for p in cl if p > 3))
+ok = True
+for p in odd:
+    if p - prevprime(p) >= 8:
+        Q = [q for q in P if q <= p]; d = {a - b for a in Q for b in Q}
+        ok &= (p - 9) not in d
+print("if p_n - p_(n-1) >= 8 then p_n - 9 is not a difference of primes <= p_n:", ok)
+print("smallest non-cluster prime whose preceding gap is <= 6:", min(p for p in odd if p not in cl and p - prevprime(p) <= 6),
+      "; smallest non-cluster upper twin:", min(p for p in odd if p not in cl and isprime(p - 2)))
+print("number of cluster primes below 1200:", len(cl), "of", len(odd), "odd primes")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first odd primes that are cluster primes: [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89]  count of the first 23 odd primes: 23 89
+non-cluster primes: [97, 127, 149, 191, 211, 223, 227, 229, 251, 257, 263, 269]
+149: 149 - 3 = 146 and 140 is a difference of primes <= 149: False ; 23: differences 2..20 covered: True
+gap before every cluster prime < 1200 is at most 6: True
+if p_n - p_(n-1) >= 8 then p_n - 9 is not a difference of primes <= p_n: True
+smallest non-cluster prime whose preceding gap is <= 6: 227 ; smallest non-cluster upper twin: 229
+number of cluster primes below 1200: 113 of 195 odd primes
+</pre></div>
+
+== ראו גם ==
+* [[ראשוני צ'ן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

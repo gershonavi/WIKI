@@ -1,0 +1,74 @@
+ב[[מתמטיקה]], [[מספר ראשוני]] <math>p</math> נקרא '''ראשוני צ'ן''' (באנגלית: '''Chen prime''') אם <math>p+2</math> הוא ראשוני או מכפלה של שני ראשוניים (כלומר [[מספר חצי-ראשוני]]). המספר הזוגי <math>2p+2</math> מקיים לכן את [[משפט צ'ן]].
+
+ראשוניי צ'ן נקראים על שם [[צ'ן ג'ינגרון]], שהוכיח ב-1966 שיש אינסוף ראשוניים כאלה.{{הערה|name=chen|1=<span dir="ltr">J. R. Chen, On the representation of a large even integer as the sum of a prime and the product of at most two primes, Kexue Tongbao 17 (1966), 385–386 (full version in Sci. Sinica 16 (1973), 157–176).</span>|כיווון=שמאל}} תוצאה זו הייתה נובעת גם מנכונות [[השערת המספרים הראשוניים התאומים]], כי האיבר הקטן בזוג [[ראשוניים תאומים]] הוא לפי ההגדרה ראשוני צ'ן.
+
+ראשוניי צ'ן הראשונים הם
+:2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 47, 53, 59, 67, 71, 83, 89, 101, ... (סדרה A109611 ב-OEIS).
+ראשוניי צ'ן הראשונים שאינם האיבר הקטן בזוג ראשוניים תאומים הם
+:2, 7, 13, 19, 23, 31, 37, 47, 53, 67, 83, 89, 109, 113, 127, ... (A063637),
+והראשוניים הראשונים שאינם ראשוניי צ'ן הם
+:43, 61, 73, 79, 97, 103, 151, 163, 173, 193, 223, 229, 241, ... (A102540).
+
+כל [[ראשוני על-סינגולרי (ירח מטורף)|הראשוניים העל-סינגולריים]] הם ראשוניי צ'ן.
+
+רודולף אונדרייקה גילה את [[ריבוע קסם|ריבוע הקסם]] הבא בגודל <math>3\times3</math>, העשוי מתשעה ראשוניי צ'ן (סכום כל שורה, עמודה ואלכסון הוא 177):{{הערה|name=pc|1=<span dir="ltr">"Prime Curios! 59", t5k.org.</span>|כיווון=שמאל}}
+{| class="wikitable" style="text-align:center"
+| 17 || 89 || 71
+|-
+| 113 || 59 || 5
+|-
+| 47 || 29 || 101
+|}
+נכון למרץ 2018, ראשוני צ'ן הגדול ביותר הידוע הוא <math>2996863034895\times2^{1290000}-1</math>, בעל 388342 ספרות עשרוניות.
+
+לפי הערך האנגלי (ללא מקור), סכום ההופכיים של ראשוניי צ'ן מתכנס. (הסכומים החלקיים עד <math>10^3</math>, <math>10^4</math> ו-<math>10^5</math> הם בערך 1.999, 2.144 ו-2.243.)
+
+== תוצאות נוספות ==
+צ'ן הוכיח גם את ההכללה הבאה: לכל מספר זוגי <math>h</math> יש אינסוף ראשוניים <math>p</math> כך ש-<math>p+h</math> הוא ראשוני או חצי-ראשוני.
+
+[[בן גרין]] ו[[טרנס טאו]] הראו שבראשוניי צ'ן יש אינסוף [[סדרה חשבונית|סדרות חשבוניות]] באורך 3.{{הערה|name=gt|1=<span dir="ltr">B. Green, T. Tao, Restriction theory of the Selberg sieve, with applications, J. Théor. Nombres Bordeaux 18 (2006), 147–182.</span>|כיווון=שמאל}} בינבין ג'ואו הכליל תוצאה זו והראה שבראשוניי צ'ן יש סדרות חשבוניות ארוכות כרצוננו.{{הערה|name=zhou|1=<span dir="ltr">B. Zhou, The Chen primes contain arbitrarily long arithmetic progressions, Acta Arith. 138 (2009), 301–315.</span>|כיווון=שמאל}} (ראו גם [[משפט גרין-טאו]].)
+(הרשימות והדוגמאות נבדקו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, primerange, factorint
+from fractions import Fraction
+semi = lambda n: sum(factorint(n).values()) == 2
+chen = lambda p: isprime(p) and (isprime(p + 2) or semi(p + 2))
+P = list(primerange(2, 300))
+print("Chen primes:", [p for p in P if chen(p)][:21])
+print("Chen primes that are not the lower twin:", [p for p in P if chen(p) and not isprime(p + 2)][:15])
+print("non-Chen primes:", [p for p in P if not chen(p)][:13])
+ss = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]
+print("the 15 supersingular primes are Chen primes:", all(chen(p) for p in ss))
+M = [[17, 89, 71], [113, 59, 5], [47, 29, 101]]
+lines = [sum(r) for r in M] + [sum(M[i][j] for i in range(3)) for j in range(3)] + [sum(M[i][i] for i in range(3)), sum(M[i][2 - i] for i in range(3))]
+print("Ondrejka's magic square: line sums", set(lines), "; all entries Chen primes:", all(chen(x) for r in M for x in r))
+for h in (2, 4, 6, 8, 10):
+    print("h = %2d: primes p < 10^5 with p + h prime or semiprime:" % h, sum(1 for p in primerange(2, 10**5) if isprime(p + h) or semi(p + h)))
+print("partial sums of reciprocals of Chen primes:", [round(float(sum(Fraction(1, p) for p in primerange(2, N) if chen(p))), 4) for N in (10**3, 10**4, 10**5)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Chen primes: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 47, 53, 59, 67, 71, 83, 89, 101]
+Chen primes that are not the lower twin: [2, 7, 13, 19, 23, 31, 37, 47, 53, 67, 83, 89, 109, 113, 127]
+non-Chen primes: [43, 61, 73, 79, 97, 103, 151, 163, 173, 193, 223, 229, 241]
+the 15 supersingular primes are Chen primes: True
+Ondrejka's magic square: line sums {177} ; all entries Chen primes: True
+h =  2: primes p < 10^5 with p + h prime or semiprime: 4234
+h =  4: primes p < 10^5 with p + h prime or semiprime: 4213
+h =  6: primes p < 10^5 with p + h prime or semiprime: 6606
+h =  8: primes p < 10^5 with p + h prime or semiprime: 4210
+h = 10: primes p < 10^5 with p + h prime or semiprime: 5143
+partial sums of reciprocals of Chen primes: [1.9986, 2.144, 2.243]
+</pre></div>
+
+== ראו גם ==
+* [[משפט צ'ן]]
+* [[ראשוניים תאומים]]
+* [[מספר חצי-ראשוני]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
