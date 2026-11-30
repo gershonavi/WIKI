@@ -1176,4 +1176,4 @@ Additive number theory:
 - [x] Twisted Edwards curve
 - [x] Twisted Hessian curves
 - [x] Greedy algorithm for Egyptian fractions
-- [ ] Red auxiliary number
+- [x] Red auxiliary number
