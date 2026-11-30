@@ -894,7 +894,7 @@ Additive number theory:
 - [x] Zolotarev's lemma
 - [x] Baillie–PSW primality test
 - [ ] Casas-Alvero conjecture
-- [ ] Cousin prime
+- [x] Cousin prime
 - [x] Covering system
 - [ ] Feit–Thompson conjecture
 - [ ] Fibonacci prime
