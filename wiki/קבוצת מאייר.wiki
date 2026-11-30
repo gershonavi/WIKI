@@ -1,0 +1,71 @@
+ב[[מתמטיקה]], '''קבוצת מאייר''' (באנגלית: '''Meyer set''') או '''כמעט-סריג''' היא קבוצה צפופה יחסית <math>X</math> של נקודות במישור האוקלידי או ב[[מרחב אוקלידי]] מממד גבוה יותר, כך שהפרש מינקובסקי שלה עם עצמה בדיד במידה שווה. לקבוצות מאייר יש כמה אפיונים שקולים; הן נקראות על שם איב מאייר, שהציג וחקר אותן בהקשר של [[קירוב דיופנטי]]. כיום קבוצות מאייר מוכרות בעיקר כמודל מתמטי ל[[קוואזי-גביש|קוואזי-גבישים]]. אולם עבודתו של מאייר קדמה לגילוי הקוואזי-גבישים ביותר מעשור, והיא נבעה כולה משאלות בתורת המספרים.{{הערה|name=moody|1=<span dir="ltr">R. V. Moody, Meyer sets and their duals, in: The Mathematics of Long-Range Aperiodic Order, NATO ASI Series C 489, Kluwer (1997), 403–441.</span>|כיווון=שמאל}}{{הערה|name=lag|1=<span dir="ltr">J. C. Lagarias, Meyer's concept of quasicrystal and quasiregular sets, Comm. Math. Phys. 179 (1996), 365–376.</span>|כיווון=שמאל}}
+
+== הגדרה ואפיונים ==
+תת-קבוצה <math>X</math> של [[מרחב מטרי]] היא '''צפופה יחסית''' אם יש מספר <math>r</math> כך שכל נקודות המרחב נמצאות במרחק לכל היותר <math>r</math> מ-<math>X</math>, והיא '''בדידה במידה שווה''' אם יש מספר <math>\varepsilon</math> כך שאין שתי נקודות של <math>X</math> במרחק קטן מ-<math>\varepsilon</math> זו מזו. קבוצה שהיא גם צפופה יחסית וגם בדידה במידה שווה נקראת '''קבוצת דלונה'''. כאשר <math>X</math> תת-קבוצה של מרחב וקטורי, '''הפרש מינקובסקי''' שלה <math>X-X</math> הוא קבוצת ההפרשים <math>\{x-y\mid x,y\in X\}</math>.{{הערה|name=moodydef|1=מודי נותן הגדרות שונות לצפיפות יחסית ולבדידות במידה שווה, המותאמות לחבורות קומפקטיות מקומית, אך מעיר שהן מתלכדות עם ההגדרות הרגילות במרחבים וקטוריים ממשיים.}}
+
+עם הגדרות אלה, '''קבוצת מאייר''' היא קבוצה צפופה יחסית <math>X</math> שעבורה <math>X-X</math> בדידה במידה שווה. באופן שקול, זוהי קבוצת דלונה שעבורה <math>X-X</math> היא קבוצת דלונה, או קבוצת דלונה <math>X</math> שעבורה יש קבוצה סופית <math>F</math> כך ש-<math>X-X\subset X+F</math>.{{הערה|name=m7|1=<span dir="ltr">R. V. Moody (1997), Section 7.</span>|כיווון=שמאל}}
+
+אפיונים שקולים נוספים משתמשים בקבוצה
+:<math>X^\varepsilon=\{y\mid|x\cdot y-1|\le\varepsilon\text{ for all }x\in X\}</math>
+המוגדרת עבור <math>X</math> ו-<math>\varepsilon</math> נתונים, והמקרבת (כאשר <math>\varepsilon\to0</math>) את ההגדרה של ה[[סריג הופכי|סריג ההופכי]] של סריג. קבוצה צפופה יחסית <math>X</math> היא קבוצת מאייר אם ורק אם <math>X^\varepsilon</math> צפופה יחסית לכל <math>\varepsilon\gt0</math>, או באופן שקול, אם יש <math>\varepsilon</math> עם <math>0\lt\varepsilon\lt1/2</math> שעבורו <math>X^\varepsilon</math> צפופה יחסית.{{הערה|name=moody}}
+
+'''קרקטר''' של תת-קבוצה סגורה לחיבור של מרחב וקטורי הוא פונקציה מהקבוצה ל[[מעגל היחידה]] במישור המרוכב, כך שסכום של כל שני איברים עובר למכפלת התמונות שלהם. קבוצה <math>X</math> נקראת '''הרמונית''' אם לכל קרקטר <math>\chi</math> על הסגור החיבורי של <math>X</math> ולכל <math>\varepsilon\gt0</math> יש קרקטר רציף על כל המרחב המקרב את <math>\chi</math> עד כדי <math>\varepsilon</math>. קבוצה צפופה יחסית <math>X</math> היא קבוצת מאייר אם ורק אם היא הרמונית.{{הערה|name=moody}}
+
+== דוגמאות ==
+קבוצות מאייר כוללות את:
+* הנקודות של כל [[סריג (גאומטריה)|סריג]];
+* קודקודי כל [[ריצוף פנרוז]] מעוינים;{{הערה|name=m32|1=<span dir="ltr">R. V. Moody (1997), Section 3.2.</span>|כיווון=שמאל}}
+* סכום מינקובסקי של קבוצת מאייר אחרת עם קבוצה סופית לא ריקה כלשהי;{{הערה|name=m7}}
+* כל תת-קבוצה צפופה יחסית של קבוצת מאייר אחרת.{{הערה|name=m67|1=<span dir="ltr">R. V. Moody (1997), Corollary 6.7.</span>|כיווון=שמאל}}
+
+דוגמה חד-ממדית היא '''קבוצת החתך וההטלה''' של פיבונאצ'י: הנקודות <math>x=m+n\varphi</math> (עם <math>m,n</math> שלמים ו-<math>\varphi</math> [[יחס הזהב]]) שהצמוד שלהן <math>x^*=m+n\bar\varphi</math> נמצא בחלון <math>[-1,\varphi-1)</math>. המרווחים בין נקודות עוקבות הם 1 ו-<math>\varphi</math> בלבד, בסדר של מילת פיבונאצ'י, והקבוצה אינה מחזורית. בקטע שנבדק, הפרשי הנקודות רחוקים זה מזה לפחות <math>2-\varphi\approx0.382</math>, ו-<math>X-X\subset X+F</math> עם <math>F=\{-1/\varphi,0,1/\varphi\}</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+from math import sqrt, floor
+
+phi = (1 + sqrt(5)) / 2
+# a cut-and-project (model) set: x = m + n*phi with "internal coordinate" x* = m + n*phi' in the window [-1, phi - 1)
+phic = (1 - sqrt(5)) / 2
+pts = []
+for n in range(-400, 401):
+    for m in range(-1000, 1001):
+        star = m + n * phic
+        if -1 <= star < phi - 1:
+            x = m + n * phi
+            if -300 <= x <= 300:
+                pts.append((x, m, n))
+pts.sort()
+X = np.array([p[0] for p in pts])
+gaps = np.diff(X)
+print("points in [-300, 300]:", len(X), "  gaps take the values:", sorted(set(np.round(gaps, 9))))
+print("relatively dense (max gap) and uniformly discrete (min gap):", round(gaps.max(), 6), round(gaps.min(), 6))
+
+core = [p for p in pts if -60 <= p[0] <= 60]
+diffs = sorted({(a[1] - b[1], a[2] - b[2]) for a in core for b in core})
+D = np.array(sorted({d[0] + d[1] * phi for d in diffs if abs(d[0] + d[1] * phi) <= 30}))
+print("X - X is uniformly discrete: min distance between distinct differences in [-30, 30]:", round(np.diff(D).min(), 6))
+
+F = sorted({round((d[0] + d[1] * phi) - x, 9) for d in diffs if abs(d[0] + d[1] * phi) <= 30
+            for x in [min(X, key=lambda y: abs(y - (d[0] + d[1] * phi)))]})
+print("X - X is contained in X + F with |F| =", len(F), ":", F)
+
+# the Fibonacci word read off from the gaps
+long_, short = phi, 1.0
+word = "".join("L" if abs(g - long_) < 1e-9 else "S" for g in gaps[:30])
+print("sequence of gaps (L = phi, S = 1):", word)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+points in [-300, 300]: 435   gaps take the values: [np.float64(1.0), np.float64(1.618033989)]
+relatively dense (max gap) and uniformly discrete (min gap): 1.618034 1.0
+X - X is uniformly discrete: min distance between distinct differences in [-30, 30]: 0.381966
+X - X is contained in X + F with |F| = 3 : [np.float64(-0.618033989), np.float64(0.0), np.float64(0.618033989)]
+sequence of gaps (L = phi, S = 1): LSLSLLSLLSLSLLSLLSLSLLSLSLLSLL
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]

@@ -822,7 +822,7 @@ Additive number theory:
 - [x] Integer lattice
 - [ ] Integer points in convex polyhedra
 - [x] Kemnitz's conjecture
-- [ ] Meyer set
+- [x] Meyer set
 - [x] No-three-in-line problem
 - [x] Poisson summation formula
 - [x] Congruence of squares
