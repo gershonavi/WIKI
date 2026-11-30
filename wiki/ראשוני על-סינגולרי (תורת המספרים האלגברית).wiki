@@ -1,0 +1,99 @@
+ב[[תורת המספרים האלגברית]], '''ראשוני על-סינגולרי''' (באנגלית: '''Supersingular prime''') עבור [[עקום אליפטי]] נתון הוא מספר ראשוני הקשור לעקום ביחס מסוים. אם העקום <math>E</math> מוגדר מעל המספרים הרציונליים, ראשוני <math>p</math> הוא על-סינגולרי עבור <math>E</math> אם הרדוקציה של <math>E</math> מודולו <math>p</math> היא [[עקום אליפטי על-סינגולרי]] מעל שדה השאריות <math>\mathbb F_p</math>.{{הערה|name=sil|1=<span dir="ltr">J. H. Silverman, The Arithmetic of Elliptic Curves, GTM 106, Springer (1986), pp. 137–144.</span>|כיווון=שמאל}}
+
+באופן שקול, עבור ראשוני <math>p\gt3</math> שבו ל-<math>E</math> יש רדוקציה טובה, <math>p</math> על-סינגולרי עבור <math>E</math> אם ורק אם העקבה של אנדומורפיזם פרובניוס <math>a_p=p+1-\#E(\mathbb F_p)</math> היא אפס, כלומר <math>\#E(\mathbb F_p)=p+1</math>. תנאי זה פירושו שלרדוקציה של <math>E</math> מודולו <math>p</math> יש חוג אנדומורפיזמים מרבי ככל האפשר – סדר ב[[אלגברת קווטרניונים]] – ולא סדר בשדה ריבועי מדומה.{{הערה|name=deu|1=<span dir="ltr">M. Deuring, Die Typen der Multiplikatorenringe elliptischer Funktionenkörper, Abh. Math. Sem. Hansischen Univ. 14 (1941), 197–272.</span>|כיווון=שמאל}}
+
+== התפלגות ==
+=== המקרה של כפל מרוכב ===
+כאשר ל-<math>E</math> יש [[כפל מרוכב]] (CM) על ידי סדר ב[[שדה ריבועי]] מדומה <math>K</math>, ההתפלגות של הראשוניים העל-סינגולריים מובנת היטב. מתוצאה קלאסית של דוירינג (1941) נובע שראשוני <math>p</math> של רדוקציה טובה הוא על-סינגולרי עבור <math>E</math> אם ורק אם <math>p</math> אינרטי או מסועף ב-<math>K</math>. לפי [[משפט הצפיפות של צ'בוטרב]], ראשוניים אלה הם בדיוק מחצית מכל הראשוניים, ולכן לקבוצת הראשוניים העל-סינגולריים של עקום CM יש [[צפיפות (תורת המספרים)|צפיפות טבעית]] <math>1/2</math>.{{הערה|name=serre98|1=<span dir="ltr">J.-P. Serre, Abelian ℓ-adic Representations and Elliptic Curves, A K Peters (1998, revised reprint of the 1968 original), p. I-25.</span>|כיווון=שמאל}} למשל, עבור <math>y^2=x^3-x</math>, שיש לו כפל מרוכב ב-<math>\mathbb Z[i]</math>, הראשוניים העל-סינגולריים הם בדיוק <math>p\equiv3\pmod4</math> (בדקנו בחישוב).
+
+=== המקרה ללא כפל מרוכב ===
+כאשר ל-<math>E</math> אין כפל מרוכב, המצב עדין יותר. ב-1968 הוכיח [[ז'אן-פייר סר|סר]] שלקבוצת הראשוניים העל-סינגולריים יש צפיפות אסימפטוטית אפס, בהפעלת משפט הצפיפות של צ'בוטרב על שדות המספרים הנוצרים על ידי הקואורדינטות של נקודות הפיתול של <math>E</math>. מאוחר יותר השיג סר את החסם העליון הבלתי מותנה
+:<math>\pi_{E,0}(x)\ll\frac x{(\log x)^{3/2-\varepsilon}}</math>
+לכל <math>\varepsilon\gt0</math>, כאשר <math>\pi_{E,0}(x)</math> מספר הראשוניים העל-סינגולריים עד <math>x</math>, והראה שבהנחת [[השערת רימן#השערת רימן המוכללת|השערת רימן המוכללת]] אפשר להשיג <math>\pi_{E,0}(x)\ll x^{3/4}</math>.{{הערה|name=serre81|1=<span dir="ltr">J.-P. Serre, Quelques applications du théorème de densité de Chebotarev, Publ. Math. IHÉS 54 (1981), 323–401, p. 357; N. D. Elkies, Distribution of supersingular primes, Astérisque 198–200 (1991), 127–132.</span>|כיווון=שמאל}} וואן (1990) שיפר את המעריך הבלתי מותנה ל-<math>\pi_{E,0}(x)\ll x/(\log x)^{2-\varepsilon}</math>, בעזרת טכניקות מ[[תורת הנפה]].{{הערה|name=wan|1=<span dir="ltr">D. Wan, On the Lang–Trotter conjecture, J. Number Theory 35 (1990), 247–268.</span>|כיווון=שמאל}}
+
+למרות נדירות זו, [[נועם אלקיס]] הוכיח ב-1987 שלכל עקום אליפטי מעל <math>\mathbb Q</math> יש אינסוף ראשוניים על-סינגולריים.{{הערה|name=elk87|1=<span dir="ltr">N. D. Elkies, The existence of infinitely many supersingular primes for every elliptic curve over Q, Invent. Math. 89 (1987), 561–567.</span>|כיווון=שמאל}} הוכחתו משתמשת בתורת הכפל המרוכב ובלמת ההרמה של דוירינג: בהינתן קבוצה סופית <math>S</math> של ראשוניים, אפשר למצוא דיסקרימיננטה יסודית שלילית <math>-D</math> כך שלפולינום המחלקות של הילברט <math>P_D(X)</math>, מוערך ב[[אינווריאנט j|אינווריאנט]] <math>j(E)</math>, יש גורם ראשוני מחוץ ל-<math>S</math>, וראשוני זה בהכרח על-סינגולרי עבור <math>E</math>. מאוחר יותר הרחיב אלקיס את התוצאה לעקומים אליפטיים מעל כל [[שדה מספרים]] בעל שיכון ממשי אחד לפחות.{{הערה|name=elk89|1=<span dir="ltr">N. D. Elkies, Supersingular primes for elliptic curves over real number fields, Compositio Math. 72 (1989), 165–172.</span>|כיווון=שמאל}}
+
+=== השערת לנג–טרוטר ===
+לנג וטרוטר (1976) שיערו שמספר הראשוניים העל-סינגולריים הקטנים מחסם <math>X</math> מקיים
+:<math>\pi_{E,0}(X)\sim C_E\frac{\sqrt X}{\log X}</math>
+כאשר <math>X\to\infty</math>, ו-<math>C_E\gt0</math> קבוע מפורש התלוי ב-<math>E</math>.{{הערה|name=lt|1=<span dir="ltr">S. Lang, H. F. Trotter, Frobenius distributions in GL2-extensions, Lecture Notes in Mathematics 504, Springer (1976).</span>|כיווון=שמאל}} התחזית נובעת מהיוריסטיקה הסתברותית: לפי [[משפט האסה על עקומים אליפטיים|חסם האסה]] <math>|a_p|\le2\sqrt p</math>, ולכן ה"הסתברות" ש-<math>a_p=0</math> עבור ראשוני אקראי <math>p</math> היא בערך <math>1/\sqrt p</math>, וסכימה על הראשוניים עד <math>X</math> נותנת ציפייה מסדר גודל <math>\sqrt X/\log X</math>. נכון ל-2026 ההשערה עדיין פתוחה.{{הערה|name=cfm|1=<span dir="ltr">A. C. Cojocaru, É. Fouvry, M. R. Murty, The square sieve and the Lang–Trotter conjecture, Canad. J. Math. 57 (2005), 1155–1177.</span>|כיווון=שמאל}}
+
+== דוגמה ==
+נתבונן בעקום האליפטי
+:<math>E:\ y^2+y=x^3-x^2-10x-20,</math>
+שהוא ה[[עקום מודולרי]] <math>X_0(11)</math>, עם האינווריאנט <math>j=-2^{12}\cdot31^3/11^5=-122023936/161051</math> (בדקנו בחישוב מהמקדמים של המשוואה).{{הערה|name=jinv|1=בערך האנגלי מופיע הערך <math>-2^{12}/11</math>, שאינו נכון לעקום זה.}} הראשוניים העל-סינגולריים של עקום זה מתחילים ב-
+:2, 19, 29, 199, 569, 809, 1289, 1439, 2539, 3319, ... (סדרה A006962 ב-OEIS).
+אלה בדיוק הראשוניים <math>p</math> שעבורם המקדם של <math>q^p</math> ב-<math>\eta(\tau)^2\eta(11\tau)^2</math> מתאפס מודולו <math>p</math>, כאשר <math>\eta</math> [[פונקציית אטא של דדקינד]] (בדקנו בחישוב עד 50,000; בטווח זה יש 35 ראשוניים כאלה).
+
+== הכללה ==
+באופן כללי יותר, אם <math>K</math> [[שדה גלובלי]] כלשהו – הרחבה סופית של <math>\mathbb Q</math> או של <math>\mathbb F_p(t)</math> – ו-<math>A</math> [[יריעה אבלית]] המוגדרת מעל <math>K</math>, אז ראשוני על-סינגולרי <math>\mathfrak p</math> של <math>A</math> הוא מקום סופי של <math>K</math> שבו הרדוקציה של <math>A</math> מודולו <math>\mathfrak p</math> היא יריעה אבלית על-סינגולרית. משערים שלכל יריעה אבלית מעל שדה מספרים יש אינסוף ראשוניים על-סינגולריים, אך הדבר ידוע רק במקרים מיוחדים.
+
+== קוד ==
+הקוד מחשב את <math>a_p</math> של <math>X_0(11)</math> מהמכפלה <math>q\prod(1-q^n)^2(1-q^{11n})^2</math>, משווה לספירת נקודות ישירה עבור ראשוניים קטנים, ומוצא את הראשוניים העל-סינגולריים; הוא בודק גם את מקרה הכפל המרוכב <math>y^2=x^3-x</math>:
+<div dir="ltr"><pre>
+import numpy as np
+from sympy import primerange, legendre_symbol
+from fractions import Fraction
+
+N = 50000
+def eta_series(N, step=1):                    # prod (1 - q^(step*n)) up to q^N, by the pentagonal theorem
+    c = np.zeros(N + 1, dtype=np.int64)
+    k = 0
+    while True:
+        for kk in ([k, -k] if k else [0]):
+            e = step * kk * (3 * kk - 1) // 2
+            if e <= N:
+                c[e] += -1 if kk % 2 else 1
+        if step * k * (3 * k - 1) // 2 > N and k > 0:
+            break
+        k += 1
+    return c
+
+e1, e11 = eta_series(N), eta_series(N, 11)
+f = np.convolve(np.convolve(e1, e1)[:N + 1], np.convolve(e11, e11)[:N + 1])[:N]
+a = {n + 1: int(f[n]) for n in range(N)}      # coefficient of q^(n+1)
+
+def count_points(p):                           # projective points on y^2 + y = x^3 - x^2 - 10x - 20 over F_p
+    cnt = 1
+    for x in range(p):
+        rhs = (x ** 3 - x ** 2 - 10 * x - 20) % p
+        cnt += sum(1 for y in range(p) if (y * y + y - rhs) % p == 0)
+    return cnt
+print("a_p = p + 1 - #E(F_p) for p < 200 (p != 11):",
+      all(a[p] == p + 1 - count_points(p) for p in primerange(2, 200) if p != 11))
+
+ss = [p for p in primerange(2, N) if p != 11 and a[p] % p == 0]
+print("supersingular primes of X_0(11):", ss[:10])
+print("number below", N, ":", len(ss), "   among them a_p = 0 exactly:", all(a[p] == 0 for p in ss if p > 3))
+a1, a2, a3, a4, a6 = 0, -1, 1, -10, -20
+b2, b4, b6 = a1 * a1 + 4 * a2, 2 * a4 + a1 * a3, a3 * a3 + 4 * a6
+b8 = a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+c4, disc = b2 * b2 - 24 * b4, -b2 * b2 * b8 - 8 * b4 ** 3 - 27 * b6 * b6 + 9 * b2 * b4 * b6
+print("discriminant:", disc, " j-invariant:", Fraction(c4 ** 3, disc), "=", Fraction(-2 ** 12 * 31 ** 3, 11 ** 5) == Fraction(c4 ** 3, disc))
+
+def ap_cm(p):                                  # y^2 = x^3 - x
+    return -sum(legendre_symbol((x ** 3 - x) % p, p) for x in range(p) if (x ** 3 - x) % p)
+odd = list(primerange(3, 3000))
+print("CM curve y^2 = x^3 - x: a_p = 0 iff p = 3 mod 4:", all((ap_cm(p) == 0) == (p % 4 == 3) for p in odd))
+print("fraction of supersingular primes below 3000:", round(sum(ap_cm(p) == 0 for p in odd) / len(odd), 3))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+a_p = p + 1 - #E(F_p) for p < 200 (p != 11): True
+supersingular primes of X_0(11): [2, 19, 29, 199, 569, 809, 1289, 1439, 2539, 3319]
+number below 50000 : 35    among them a_p = 0 exactly: True
+discriminant: -161051  j-invariant: -122023936/161051 = True
+CM curve y^2 = x^3 - x: a_p = 0 iff p = 3 mod 4: True
+fraction of supersingular primes below 3000: 0.508
+</pre></div>
+
+== ראו גם ==
+* [[ראשוני על-סינגולרי (ירח מטורף)]]
+* [[עקום אליפטי על-סינגולרי]]
+* [[השערת סאטו–טייט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מחלקות של מספרים ראשוניים]]
+[[קטגוריה:עקומים אליפטיים]]

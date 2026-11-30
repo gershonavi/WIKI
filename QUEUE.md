@@ -652,7 +652,7 @@ Additive number theory:
 - [ ] Rigid analytic space
 - [ ] Serre's conjecture II
 - [x] Stephens's constant
-- [ ] Supersingular prime (algebraic number theory)
+- [x] Supersingular prime (algebraic number theory)
 - [ ] Tate duality
 - [x] Twisted polynomial ring
 - [ ] Waldspurger formula
