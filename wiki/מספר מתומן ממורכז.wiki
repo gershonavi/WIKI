@@ -1,0 +1,45 @@
+'''מספר מתומן ממורכז''' (באנגלית: '''Centered octagonal number''') הוא [[מספר מצולע ממורכז|מספר צורני ממורכז]] המייצג מתומן שבמרכזו נקודה, וכל שאר הנקודות מקיפות את נקודת המרכז בשכבות מתומנות עוקבות.{{הערה|name=ts|1=<span dir="ltr">B. K. Teo, N. J. A. Sloane, Magic numbers in polygonal and polyhedral clusters, Inorganic Chemistry 24 (1985), 4545–4558.</span>|כיווון=שמאל}} המספרים המתומנים הממורכזים הם בדיוק [[מספר ריבועי|הריבועים]] האי-זוגיים, ולכן המספר המתומן הממורכז ה-<math>n</math>-י (הריבוע האי-זוגי ה-<math>n</math>-י) הוא
+:<math>O_n=(2n-1)^2=4n^2-4n+1.</math>
+המספרים המתומנים הממורכזים הראשונים הם
+:1, 9, 25, 49, 81, 121, 169, 225, 289, 361, 441, 529, 625, 729, 841, 961, 1089, 1225 (סדרה A016754 ב-OEIS).
+
+== תכונות ==
+* פונקציית טאו של רמנוג'אן מקבלת ערך אי-זוגי על מספר מתומן ממורכז, וערך זוגי על כל מספר אחר (בדקנו בחישוב עד 1200).
+* <math>O_n</math> הוא מספר המטריצות מסדר <math>2\times2</math> עם איברים מ-0 עד <math>n-1</math> שהדטרמיננטה והפרמננטה שלהן שתיהן אפס, כלומר שיש בהן שורה או עמודה שכולה אפסים (בדקנו בחישוב).{{הערה|name=idx|1=בערך האנגלי נאמר "עם איברים מ-0 עד <math>n</math>"; בספירה, עבור איברים מ-0 עד <math>n</math> מתקבל <math>O_{n+1}=(2n+1)^2</math>.}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+O = lambda n: (2 * n - 1) ** 2
+print("centered octagonal numbers:", [O(n) for n in range(1, 19)])
+print("O(n) = 8 T(n-1) + 1 = (2n-1)^2 = 4n^2 - 4n + 1:", all(O(n) == 8 * (n - 1) * n // 2 + 1 == 4 * n * n - 4 * n + 1 for n in range(1, 5000)))
+N = 1200                                              # Ramanujan tau via Delta = q prod (1 - q^n)^24
+c = [0] * (N + 1); c[0] = 1
+for n in range(1, N + 1):
+    for _ in range(24):
+        for m in range(N, n - 1, -1):
+            c[m] -= c[m - n]
+tau = {n: c[n - 1] for n in range(1, N + 1)}
+odd_sq = {(2 * k - 1) ** 2 for k in range(1, 40)}
+print("tau(n) is odd exactly for the odd squares n <= %d:" % N, all((tau[n] % 2 == 1) == (n in odd_sq) for n in range(1, N + 1)))
+def count(n):
+    return sum(1 for a, b, c_, d in product(range(n + 1), repeat=4) if a * d - b * c_ == 0 and a * d + b * c_ == 0)
+print("2x2 matrices with entries 0..n and determinant = permanent = 0:", [count(n) for n in range(1, 8)],
+      " = O(n+1):", [O(n + 1) for n in range(1, 8)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+centered octagonal numbers: [1, 9, 25, 49, 81, 121, 169, 225, 289, 361, 441, 529, 625, 729, 841, 961, 1089, 1225]
+O(n) = 8 T(n-1) + 1 = (2n-1)^2 = 4n^2 - 4n + 1: True
+tau(n) is odd exactly for the odd squares n <= 1200: True
+2x2 matrices with entries 0..n and determinant = permanent = 0: [9, 25, 49, 81, 121, 169, 225]  = O(n+1): [9, 25, 49, 81, 121, 169, 225]
+</pre></div>
+
+== ראו גם ==
+* [[מספר מצולע ממורכז]]
+* מספר מתומן
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים צורניים]]
