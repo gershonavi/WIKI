@@ -1,0 +1,194 @@
+קריפטוגרפיה של עקומים אליפטיים היא צורה נפוצה של [[הצפנת מפתח ציבורי]], המבוססת על התורה המתמטית של [[עקום אליפטי|עקומים אליפטיים]]. אפשר לחבר נקודות על עקום אליפטי, והן יוצרות חבורה תחת פעולת חיבור זו. ערך זה ('''טבלת עלויות של פעולות בעקומים אליפטיים''', באנגלית: '''Table of costs of operations in elliptic curves''') מתאר את העלויות החישוביות של חיבור זה בחבורה ושל פעולות קשורות המשמשות באלגוריתמים של קריפטוגרפיה בעקומים אליפטיים.
+
+== קיצורים לפעולות ==
+עמודות הטבלה שלהלן מסומנות בפעולות חישוביות שונות, ושורותיה מתאימות למודלים שונים של עקומים אליפטיים. הפעולות הן:
+* DBL – הכפלה (חיבור נקודה לעצמה);
+* ADD – חיבור;
+* mADD – חיבור מעורב: חיבור עם קלט שעבר נרמול כך שקואורדינטת ה-Z שלו היא 1;
+* mDBL – הכפלה מעורבת: הכפלה של קלט שעבר נרמול כך שקואורדינטת ה-Z שלו היא 1;
+* TPL – שילוש;
+* DBL+ADD – צעד משולב של הכפלה וחיבור.
+על הגדרת החיבור וההכפלה של נקודות על עקומים אליפטיים ראו [[עקום אליפטי]]. החשיבות של ההכפלה להאצת [[כפל סקלרי על עקום אליפטי|כפל סקלרי]] מוסברת אחרי הטבלה. מידע על פעולות אפשריות אחרות מופיע במאגר הנוסחאות המפורשות (EFD) של ברנשטיין ולנגה.{{הערה|name=efd|1=<span dir="ltr">D. J. Bernstein, T. Lange, Explicit-Formulas Database, hyperelliptic.org/EFD/g1p/index.html.</span>|כיווון=שמאל}}
+
+== הטבלה ==
+העלות של פעולות אלה משתנה תחת הנחות שונות על עלות הכפל, החיבור וההיפוך של איברים בשדה קבוע. בטבלה זו מניחים:
+:<math>I=100M,\quad S=1M,\quad\times\text{param}=0M,\quad\text{add}=0M,\quad\times\text{const}=0M,</math>
+כלומר היפוך (I) של איבר דורש 100 כפלים (M); חישוב ריבוע (S) של איבר דורש כפל אחד; וכפל של איבר בפרמטר (×param) או בקבוע (×const), וחיבור של שני איברים, אינם דורשים כפלים.
+
+{| class="wikitable"
+! צורת העקום וההצגה !! DBL !! ADD !! mADD !! mDBL !! TPL !! DBL+ADD
+|-
+| ויירשטראס מקוצר, הצגה פרויקטיבית || 11 || 14 || 11 || 8 ||  || 
+|-
+| ויירשטראס מקוצר, פרויקטיבית, <math>a_4=-1</math> || 11 || 14 || 11 || 8 ||  || 
+|-
+| ויירשטראס מקוצר, פרויקטיבית, <math>a_4=-3</math> || 10 || 14 || 11 || 8 ||  || 
+|-
+| ויירשטראס מקוצר, יעקוביאנית יחסית || 10 || 11 || (7) || (7) ||  || 18
+|-
+| עקום דוש–איקר–קוהל מכוון-שילוש || 9 || 17 || 11 || 6 || 12 || 
+|-
+| עקום הסה, הצגה מורחבת || 9 || 12 || 11 || 9 ||  || 
+|-
+| עקום הסה, הצגה פרויקטיבית || 8 || 12 || 10 || 6 || 14 || 
+|-
+| רביעייה של יעקובי, XYZ || 8 || 13 || 11 || 5 ||  || 
+|-
+| רביעייה של יעקובי מכוונת-הכפלה, XYZ || 8 || 13 || 11 || 5 ||  || 
+|-
+| עקום הסה מעוות, פרויקטיבי || 8 || 12 || 12 || 8 || 14 || 
+|-
+| עקום דוש–איקר–קוהל מכוון-הכפלה || 7 || 17 || 12 || 6 ||  || 
+|-
+| חיתוך יעקובי, פרויקטיבי || 7 || 14 || 12 || 6 || 14 || 
+|-
+| חיתוך יעקובי, מורחב || 7 || 12 || 11 || 7 || 16 || 
+|-
+| אדוארדס מעוות, פרויקטיבי || 7 || 11 || 10 || 6 ||  || 
+|-
+| אדוארדס מעוות, הפוך || 7 || 10 || 9 || 6 ||  || 
+|-
+| אדוארדס מעוות, מורחב || 8 || 9 || 8 || 7 ||  || 
+|-
+| [[עקום אדוארדס|אדוארדס]], פרויקטיבי || 7 || 11 || 9 || 6 || 13 || 
+|-
+| רביעייה של יעקובי מכוונת-הכפלה, XXYZZ || 7 || 11 || 9 || 6 || 14 || 
+|-
+| רביעייה של יעקובי, XXYZZ || 7 || 11 || 9 || 6 || 14 || 
+|-
+| רביעייה של יעקובי, XXYZZR || 7 || 10 || 9 || 7 || 15 || 
+|-
+| עקום אדוארדס, הפוך || 7 || 10 || 9 || 6 ||  || 
+|-
+| [[עקום מונטגומרי]] || 4 ||  ||  || 3 ||  || 
+|}
+
+העלויות של שורות אדוארדס הפרויקטיבית (DBL ו-ADD) ושל עקום מונטגומרי (DBL ו-mDBL) נבדקו בחישוב בקוד שלהלן, על ידי מימוש הנוסחאות המפורשות עם מונה כפלים, והשוואת התוצאה לחוק החבורה האפיני.{{הערה|name=fay|1=את השורה של הקואורדינטות היעקוביאניות היחסיות ראו אצל <span dir="ltr">B. Fay, Double-and-Add with Relative Jacobian Coordinates, Cryptology ePrint Archive (2014)</span>.}}
+
+== חשיבות ההכפלה ==
+בשימושים מסוימים של קריפטוגרפיה בעקומים אליפטיים, וב[[אלגוריתם לנסטרה לפירוק בעקומים אליפטיים|שיטת העקומים האליפטיים לפירוק]] (ECM), יש לחשב את הכפל הסקלרי <math>[n]P</math>. דרך אחת לעשות זאת היא לחשב ברצף
+:<math>P,\quad[2]P=P+P,\quad[3]P=[2]P+P,\quad\dots,\quad[n]P=[n-1]P+P.</math>
+אולם מהר יותר להשתמש בשיטת '''הכפל-וחבר''' (double-and-add); למשל, <math>[5]P=[2]([2]P)+P</math>. באופן כללי, כדי לחשב <math>[k]P</math> כותבים <math>k=\sum_{i\le\ell}k_i2^i</math> עם <math>k_i\in\{0,1\}</math>, <math>\ell=\lfloor\log_2k\rfloor</math> ו-<math>k_\ell=1</math>, ואז
+:<math>[2](\cdots[2]([2]([2]P+[k_{\ell-1}]P)+[k_{\ell-2}]P)+\cdots+[k_1]P)+[k_0]P=[2^\ell]P+[k_{\ell-1}2^{\ell-1}]P+\cdots+[k_12]P+[k_0]P.</math>
+אלגוריתם פשוט זה דורש לכל היותר <math>2\ell</math> צעדים, וכל צעד מורכב מהכפלה ו(אם <math>k_i\ne0</math>) מחיבור של שתי נקודות. זו אחת הסיבות לכך שמגדירים נוסחאות נפרדות לחיבור ולהכפלה. יתרה מזו, שיטה זו חלה על כל חבורה; כשכותבים את פעולת החבורה בכתיב כפלי, אלגוריתם הכפל-וחבר נקרא [[העלאה בחזקה על ידי ריבוע חוזר|העלאה בריבוע וכפל]].
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+p = 2 ** 61 - 1                                  # a prime field F_p
+cost = {"M": 0, "S": 0}
+
+class F:
+    def __init__(s, v): s.v = v % p
+    def __add__(s, o): return F(s.v + (o.v if isinstance(o, F) else o))
+    def __sub__(s, o): return F(s.v - (o.v if isinstance(o, F) else o))
+    def __mul__(s, o):
+        if isinstance(o, F): cost["M"] += 1; return F(s.v * o.v)
+        return F(s.v * o)                        # multiplication by a constant: free
+    def sq(s): cost["S"] += 1; return F(s.v * s.v)
+    def __eq__(s, o): return s.v == o.v
+def param(c, x): return F(c.v * x.v)             # multiplication by a curve parameter: free
+def inv(x): return pow(x, p - 2, p)
+def reset(): cost["M"] = cost["S"] = 0
+def total(): return cost["M"] + cost["S"]        # S = 1M, x param = 0M, add = 0M
+
+# Edwards curve x^2 + y^2 = 1 + d x^2 y^2 (c = 1)
+random.seed(1)
+while True:
+    d = random.randrange(2, p)
+    if pow(d, (p - 1) // 2, p) == p - 1:         # d a non-square: the addition law is complete
+        break
+dF = F(d)
+def edwards_point():
+    while True:
+        x = random.randrange(p)
+        num, den = (1 - x * x) % p, (1 - d * x * x) % p
+        y2 = num * inv(den) % p
+        if pow(y2, (p - 1) // 2, p) == 1:
+            return x, pow(y2, (p + 1) // 4, p)  # square root, valid since p = 3 (mod 4)
+def affine_add(P, Q):
+    (x1, y1), (x2, y2) = P, Q
+    t = d * x1 * x2 * y1 * y2 % p
+    return ((x1 * y2 + y1 * x2) * inv(1 + t) % p, (y1 * y2 - x1 * x2) * inv(1 - t) % p)
+
+def add_2007_bl(P, Q):                           # projective (X : Y : Z)
+    X1, Y1, Z1 = P; X2, Y2, Z2 = Q
+    A = Z1 * Z2; B = A.sq(); C = X1 * X2; D = Y1 * Y2
+    E = param(dF, C) * D; Fv = B - E; G = B + E
+    X3 = A * Fv * ((X1 + Y1) * (X2 + Y2) - C - D)
+    Y3 = A * G * (D - C)
+    Z3 = Fv * G
+    return X3, Y3, Z3
+def dbl_2007_bl(P):
+    X1, Y1, Z1 = P
+    B = (X1 + Y1).sq(); C = X1.sq(); D = Y1.sq(); E = C + D
+    H = Z1.sq(); J = E - H * 2
+    return (B - E) * J, E * (C - D), E * J
+def to_affine(P):
+    X, Y, Z = P
+    return (X.v * inv(Z.v) % p, Y.v * inv(Z.v) % p)
+
+ok_add = ok_dbl = True
+for _ in range(50):
+    P, Q = edwards_point(), edwards_point()
+    lam, mu = random.randrange(1, p), random.randrange(1, p)
+    Pp = (F(P[0] * lam), F(P[1] * lam), F(lam)); Qp = (F(Q[0] * mu), F(Q[1] * mu), F(mu))
+    reset(); R = add_2007_bl(Pp, Qp); add_cost = total()
+    ok_add &= to_affine(R) == affine_add(P, Q)
+    reset(); R = dbl_2007_bl(Pp); dbl_cost = total()
+    ok_dbl &= to_affine(R) == affine_add(P, P)
+print("Edwards projective ADD correct:", ok_add, " cost:", add_cost, "M   DBL correct:", ok_dbl, " cost:", dbl_cost, "M")
+
+# Montgomery curve B y^2 = x^3 + A x^2 + x, x-only doubling
+A_ = random.randrange(3, p); a24 = (A_ + 2) * inv(4) % p
+def mont_dbl(X1, Z1):
+    a = (X1 + Z1).sq(); b = (X1 - Z1).sq(); c = a - b
+    return a * b, c * (b + param(F(a24), c))
+def mont_mdbl(x1):                               # input with Z = 1
+    xx = x1.sq()
+    return (xx - 1).sq(), x1 * (xx + param(F(A_), x1) + 1) * 4
+ok_m = True
+for _ in range(50):
+    x = random.randrange(1, p)
+    y2B = (x ** 3 + A_ * x * x + x) % p          # choose B so that (x, 1) lies on B y^2 = ...
+    lam_x = (3 * x * x + 2 * A_ * x + 1) * inv(2 * y2B) % p   # slope with y = 1, B = y2B
+    x3_aff = (y2B * lam_x * lam_x - A_ - 2 * x) % p
+    zz = random.randrange(1, p)
+    reset(); X3, Z3 = mont_dbl(F(x * zz), F(zz)); c_dbl = total()
+    ok_m &= X3.v * inv(Z3.v) % p == x3_aff
+    reset(); X3, Z3 = mont_mdbl(F(x)); c_mdbl = total()
+    ok_m &= X3.v * inv(Z3.v) % p == x3_aff
+print("Montgomery x-only doubling correct:", ok_m, " DBL cost:", c_dbl, "M  mDBL cost:", c_mdbl, "M")
+
+# double-and-add: [k]P with at most 2*floor(log2 k) group operations
+def double_and_add(k, P, add, dbl):
+    R, ops = P, 0
+    for bit in bin(k)[3:]:
+        R = dbl(R); ops += 1
+        if bit == "1":
+            R = add(R, P); ops += 1
+    return R, ops
+P = edwards_point()
+Pp = (F(P[0]), F(P[1]), F(1))
+worst = 0
+for k in range(2, 400):
+    R, ops = double_and_add(k, Pp, add_2007_bl, dbl_2007_bl)
+    naive = P
+    for _ in range(k - 1):
+        naive = affine_add(naive, P)
+    assert to_affine(R) == naive
+    worst = max(worst, ops / (2 * (k.bit_length() - 1)))
+print("double-and-add agrees with repeated addition for k < 400; max steps / (2 floor(log2 k)) =", worst)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Edwards projective ADD correct: True  cost: 11 M   DBL correct: True  cost: 7 M
+Montgomery x-only doubling correct: True  DBL cost: 4 M  mDBL cost: 3 M
+double-and-add agrees with repeated addition for k < 400; max steps / (2 floor(log2 k)) = 1.0
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
+[[קטגוריה:קריפטוגרפיה]]
