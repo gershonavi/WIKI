@@ -1,0 +1,53 @@
+ב[[מתמטיקה]], '''1 + 2 + 4 + 8 + ⋯''' הוא הטור האינסופי שאיבריו הם החזקות העוקבות של 2. כ[[טור הנדסי]] הוא מתאפיין באיבר הראשון שלו, 1, ובמנה המשותפת, 2:
+:<math>\sum_{k=0}^\infty2^k.</math>
+כטור של מספרים ממשיים הוא מתבדר לאינסוף, ולכן במובן הרגיל אין לו סכום. במובן רחב יותר אפשר לייחס לטור "סכום" אחר מאינסוף – והערך המתקבל בשיטות שונות הוא <math>-1</math>.{{הערה|name=wp|1=<span dir="ltr">1 + 2 + 4 + 8 + ⋯, English Wikipedia; G. H. Hardy, Divergent Series, Oxford (1949).</span>|כיווון=שמאל}}
+
+== סכימה ==
+הסכומים החלקיים של הטור הם <math>1,3,7,15,\dots</math>, כלומר <math>s_n=2^{n+1}-1</math>; מכיוון שהם מתבדרים לאינסוף, כל שיטת סכימה '''רגולרית''' (שנותנת לטור מתכנס את סכומו הרגיל) ו'''חיובית''' נותנת לטור את הערך <math>+\infty</math>. בפרט, הטור אינו סכים בסכימת צזארו או בסכימת אבל.
+
+לעומת זאת, שיטות "חזקות" יותר נותנות <math>-1</math>:
+* '''המשכה אנליטית''': הטור ההנדסי <math>\sum x^k</math> מתכנס ל-<math>1/(1-x)</math> כאשר <math>|x|\lt1</math>, ופונקציה זו נמשכת [[המשכה אנליטית|אנליטית]] לכל <math>x\ne1</math>. בנקודה <math>x=2</math> מתקבל <math>1/(1-2)=-1</math>. באותו אופן, הטור הוא הערך של <math>\sum2^{-ks}</math> ב-<math>s=-1</math>.
+* '''יציבות וליניאריות''': אם לטור יש "סכום" <math>s</math> בשיטה ליניארית ויציבה, אז <math>s=1+2+4+\cdots=1+2(1+2+4+\cdots)=1+2s</math>, ולכן <math>s=-1</math> (או <math>s=\infty</math>).
+* '''המספרים ה-2-אדיים''': ב[[מספר p-אדי|מספרים ה-2-אדיים]] הטור '''מתכנס''', כי <math>|2^k|_2=2^{-k}\to0</math>, וסכומו <math>-1</math>: הסכומים החלקיים <math>2^{n+1}-1</math> שואפים ל-<math>-1</math>, כי <math>|2^{n+1}-1-(-1)|_2=2^{-n-1}</math>.
+
+== הקשר למחשבים ==
+ייצוג ה'''משלים לשתיים''' של מספרים שלמים במחשב משקף את החישוב ה-2-אדי: מספר בן <math>n</math> סיביות שכל סיביותיו 1, כלומר <math>1+2+4+\cdots+2^{n-1}=2^n-1</math>, מייצג את <math>-1</math>, כי מודולו <math>2^n</math> מתקיים <math>2^n-1\equiv-1</math>. הוספת 1 לכל מספר כזה גורמת לגלישה ומחזירה 0, בדיוק כמו <math>-1+1=0</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+
+partial = [2 ** (n + 1) - 1 for n in range(10)]
+print("partial sums:", partial)
+
+def v2(x):                                  # 2-adic valuation
+    x, v = Fraction(x), 0
+    while x.numerator % 2 == 0:
+        x /= 2
+        v += 1
+    while x.denominator % 2 == 0:
+        x *= 2
+        v -= 1
+    return v
+
+print("2-adic distance from the partial sums to -1:", [2.0 ** -v2(s + 1) for s in partial])
+print("analytic continuation 1/(1-x) at x = 2:", Fraction(1, 1 - 2))
+for bits in (8, 16, 32):
+    allones = sum(2 ** k for k in range(bits))
+    signed = allones - 2 ** bits if allones >= 2 ** (bits - 1) else allones
+    print("%2d-bit word 0b%s read as two's complement: %d" % (bits, "1" * bits, signed))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+partial sums: [1, 3, 7, 15, 31, 63, 127, 255, 511, 1023]
+2-adic distance from the partial sums to -1: [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625, 0.0078125, 0.00390625, 0.001953125, 0.0009765625]
+analytic continuation 1/(1-x) at x = 2: -1
+ 8-bit word 0b11111111 read as two's complement: -1
+16-bit word 0b1111111111111111 read as two's complement: -1
+32-bit word 0b11111111111111111111111111111111 read as two's complement: -1
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]

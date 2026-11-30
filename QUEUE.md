@@ -860,7 +860,7 @@ Additive number theory:
 - [ ] Theta constant
 - [ ] Umbral moonshine
 - [ ] 1 − 2 + 4 − 8 + ⋯
-- [ ] 1 + 2 + 4 + 8 + ⋯
+- [x] 1 + 2 + 4 + 8 + ⋯
 - [ ] ℓ-adic sheaf
 - [ ] Moy–Prasad filtration
 - [ ] P-adic exponential function
