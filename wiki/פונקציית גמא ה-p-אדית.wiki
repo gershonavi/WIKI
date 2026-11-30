@@ -1,0 +1,87 @@
+ב[[מתמטיקה]], '''פונקציית גמא ה-p-אדית''' <math>\Gamma_p</math> (באנגלית: '''p-adic gamma function''') היא פונקציה של משתנה [[מספר p-אדי|p-אדי]], שהיא האנלוג של [[פונקציית גמא]]. היא הוגדרה במפורש לראשונה על ידי יאסואו מוריטה ב-1975, אף שבוירסקי (שם עט של ברנרד דווורק) הצביע ב-1980 על כך שדוורק השתמש באותה פונקציה באופן מובלע כבר ב-1964.{{הערה|name=wp|1=<span dir="ltr">p-adic gamma function, English Wikipedia.</span>|כיווון=שמאל}}{{הערה|1=<span dir="ltr">Y. Morita, A p-adic analogue of the Γ-function, Journal of the Faculty of Science, University of Tokyo 22 (1975), 255–266.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+פונקציית גמא ה-p-אדית (של מוריטה) היא הפונקציה הרציפה היחידה של שלם p-אדי <math>x</math> (עם ערכים ב-<math>\mathbb Z_p</math>) שמקיימת
+:<math>\Gamma_p(n)=(-1)^n\prod_{\substack{0\lt j\lt n\\p\nmid j}}j</math>
+לכל שלם חיובי <math>n</math>, כאשר המכפלה מוגבלת לשלמים שאינם מתחלקים ב-<math>p</math>.{{הערה|name=wp}} כלומר, לוקחים את העצרת <math>(n-1)!</math>, משמיטים ממנה את הכפולות של <math>p</math>, ומוסיפים סימן. את <math>\Gamma_p(x)</math> לשלם p-אדי כלשהו מגדירים כגבול <math>\lim\Gamma_p(n)</math> כאשר <math>n</math> שואף ל-<math>x</math> במובן ה-p-אדי.
+
+ההשמטה של הכפולות של <math>p</math> הכרחית: בלעדיה <math>(n-1)!</math> שואף ל-0 p-אדית כש-<math>n\to\infty</math>, ולא היה גבול מעניין. ההשמטה הופכת את הפונקציה ל[[פונקציה רציפה|רציפה]]: אם <math>x\equiv y\pmod{p^k}</math>, אז <math>\Gamma_p(x)\equiv\Gamma_p(y)\pmod{p^k}</math> (עבור <math>p</math> אי-זוגי). זו בעצם הכללה של [[משפט וילסון]]: מכפלת המספרים הזרים ל-<math>p</math> בקטע באורך <math>p^k</math> שקולה ל-<math>-1</math> מודולו <math>p^k</math>.
+
+== תכונות ==
+* '''משוואה פונקציונלית''': בדומה ל-<math>\Gamma(x+1)=x\,\Gamma(x)</math>,
+::<math>\Gamma_p(x+1)=\begin{cases}-x\,\Gamma_p(x),&x\in\mathbb Z_p^\times,\\-\Gamma_p(x),&x\in p\mathbb Z_p,\end{cases}</math>
+:כאשר <math>\mathbb Z_p^\times</math> היא קבוצת השלמים ה-p-אדיים ההפיכים.
+* '''נוסחת שיקוף''': <math>\Gamma_p(x)\,\Gamma_p(1-x)=(-1)^{x_0}</math>, כאשר <math>x_0\in\{1,2,\dots,p\}</math> ו-<math>x_0\equiv x\pmod p</math>.
+* '''ערך ב-<math>\tfrac12</math>''': מנוסחת השיקוף נובע שעבור <math>p</math> אי-זוגי, <math>\Gamma_p\left(\tfrac12\right)^2=-\left(\tfrac{-1}p\right)</math>, כאשר <math>\left(\tfrac{-1}p\right)</math> הוא [[סימן לז'נדר]]. כלומר <math>\Gamma_p(\tfrac12)^2=-1</math> אם <math>p\equiv1\pmod4</math> ו-<math>+1</math> אם <math>p\equiv3\pmod4</math> – אנלוג p-אדי לשוויון <math>\Gamma(\tfrac12)^2=\pi</math>.
+* <math>\Gamma_p(0)=1</math>, <math>\Gamma_p(1)=-1</math>, <math>\Gamma_p(2)=1</math>.
+בדקנו את כל התכונות בחישוב מודולו חזקות גבוהות של <math>p</math>.
+
+== נוסחת גרוס–קובליץ ==
+ערכים מיוחדים מעניינים נוספים נובעים מ'''נוסחת גרוס–קובליץ''' (1979), שמבטאת [[סכום גאוס]] בעזרת מכפלה של ערכים של <math>\Gamma_p</math> בנקודות רציונליות.{{הערה|1=<span dir="ltr">B. H. Gross, N. Koblitz, Gauss sums and the p-adic Γ-function, Annals of Mathematics 109 (1979), 569–581.</span>|כיווון=שמאל}} הנוסחה הוכחה לראשונה בכלים קוהומולוגיים, ומאוחר יותר בשיטות אלמנטריות יותר. לפי אנרי כהן, היא נותנת את הדרך הטובה ביותר לחישוב סכומי גאוס וסכומי יעקובי. דוגמה מוחשית (מתרגיל של אנרי כהן): <math>\Gamma_5\left(-\tfrac14\right)^2/16</math> הוא שורש 5-אדי של הפולינום <math>5X^2+4X+1</math>.{{הערה|1=<span dir="ltr">H. Cohen, Computational Number Theory in Relation with L-Functions, arXiv:1809.10904, Exercise 5.6.</span>|כיווון=שמאל}} בדקנו בחישוב שזה נכון מודולו <math>5^8</math>.
+
+== קוד ==
+הקוד מחשב את <math>\Gamma_p(x)</math> מודולו <math>p^k</math> לכל מספר רציונלי <math>x</math> שהמכנה שלו זר ל-<math>p</math>: מוצאים שלם חיובי <math>n\equiv x\pmod{p^k}</math>, ומחשבים את המכפלה הסופית.
+<div dir="ltr"><pre>
+from fractions import Fraction
+from sympy import legendre_symbol, primerange
+
+def gamma_p_integer(n, p, mod):
+    r = 1
+    for j in range(1, n):
+        if j % p:
+            r = r * j % mod
+    return (-1) ** n * r % mod
+
+def residue(x, p, k):
+    x = Fraction(x)
+    return x.numerator * pow(x.denominator, -1, p ** k) % p ** k
+
+def gamma_p(x, p, k):        # Gamma_p(x) modulo p^k
+    n = residue(x, p, k) or p ** k
+    return gamma_p_integer(n, p, p ** k)
+
+p, k = 5, 6
+m = p ** k
+points = [Fraction(1, 3), Fraction(2, 7), Fraction(-1, 4), Fraction(5, 3), Fraction(10), Fraction(7)]
+ok = True
+for x in points:
+    u = residue(x, p, k)
+    rhs = (-u * gamma_p(x, p, k)) % m if u % p else (-gamma_p(x, p, k)) % m
+    ok &= gamma_p(x + 1, p, k) == rhs
+print("functional equation (p = 5, mod 5^6):", ok)
+
+def x0(x, p):
+    return residue(x, p, 1) or p
+print("reflection formula:",
+      all(gamma_p(x, p, k) * gamma_p(1 - x, p, k) % m == (-1) ** x0(x, p) % m for x in points + [Fraction(1, 2)]))
+print("Gamma_p(1/2)^2 = -(-1/p):",
+      all(gamma_p(Fraction(1, 2), q, 4) ** 2 % q ** 4 == -legendre_symbol(q - 1, q) % q ** 4
+          for q in primerange(3, 60)))
+print("continuity mod 7^3:",
+      all((gamma_p_integer(a, 7, 7 ** 4) - gamma_p_integer(a + 7 ** 3 * t, 7, 7 ** 4)) % 7 ** 3 == 0
+          for a in range(1, 60) for t in range(1, 4)))
+print("Gamma_p(0), Gamma_p(1), Gamma_p(2) mod 7^4:",
+      [gamma_p(v, 7, 4) for v in (0, 1, 2)], " (7^4 - 1 =", 7 ** 4 - 1, ")")
+k8 = 8
+g = gamma_p(Fraction(-1, 4), 5, k8)
+X = g * g * pow(16, -1, 5 ** k8) % 5 ** k8
+print("5X^2 + 4X + 1 with X = Gamma_5(-1/4)^2/16, mod 5^8:", (5 * X * X + 4 * X + 1) % 5 ** k8)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+functional equation (p = 5, mod 5^6): True
+reflection formula: True
+Gamma_p(1/2)^2 = -(-1/p): True
+continuity mod 7^3: True
+Gamma_p(0), Gamma_p(1), Gamma_p(2) mod 7^4: [1, 2400, 1]  (7^4 - 1 = 2400 )
+5X^2 + 4X + 1 with X = Gamma_5(-1/4)^2/16, mod 5^8: 0
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית גמא]]
+* [[משפט וילסון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

@@ -534,7 +534,7 @@ Additive number theory:
 - [x] Numerical semigroup
 - [ ] P-adic analysis
 - [ ] P-adic distribution
-- [ ] P-adic gamma function
+- [x] P-adic gamma function
 - [ ] P-adic Teichmüller theory
 - [x] Paley graph
 - [x] Persistence of a number
