@@ -715,7 +715,7 @@ Additive number theory:
 - [ ] Norm form
 - [x] Optic equation
 - [ ] Polynomial Diophantine equation
-- [ ] Siegel identity
+- [x] Siegel identity
 - [x] Brahmagupta triangle
 - [ ] Table of divisors
 - [x] Half-integer
