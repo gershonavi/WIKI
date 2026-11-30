@@ -891,7 +891,7 @@ Additive number theory:
 - [ ] Integer triangle
 - [x] Pythagorean prime
 - [ ] Square (algebra)
-- [ ] Zolotarev's lemma
+- [x] Zolotarev's lemma
 - [ ] Baillie–PSW primality test
 - [ ] Casas-Alvero conjecture
 - [ ] Cousin prime
