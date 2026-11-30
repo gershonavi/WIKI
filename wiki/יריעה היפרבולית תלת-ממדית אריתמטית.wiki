@@ -1,0 +1,132 @@
+ב[[מתמטיקה]], ובפרט ב[[תורת החבורות]] וב[[גאומטריה היפרבולית]], '''חבורות קלייניאניות אריתמטיות''' הן מחלקה מיוחדת של חבורות קלייניאניות, הנבנות בעזרת סדרים ב[[אלגברת קווטרניונים|אלגברות קווטרניונים]]. הן מקרים פרטיים של [[חבורה אריתמטית|חבורות אריתמטיות]]. '''יריעה היפרבולית תלת-ממדית אריתמטית''' (באנגלית: '''Arithmetic hyperbolic 3-manifold''') היא המנה של ה[[מרחב היפרבולי|מרחב ההיפרבולי]] <math>\mathbb H^3</math> לפי חבורה קלייניאנית אריתמטית.
+
+== הגדרה ודוגמאות ==
+=== אלגברות קווטרניונים ===
+אלגברת קווטרניונים מעל שדה <math>F</math> היא <math>F</math>-אלגברה פשוטה מרכזית ממימד 4. יש לה בסיס <math>1, i, j, ij</math> עם <math>i^2, j^2 \in F^\times</math> ו-<math>ij = -ji</math>. אלגברת קווטרניונים נקראת '''מפוצלת''' מעל <math>F</math> אם היא איזומורפית כ-<math>F</math>-אלגברה לאלגברת המטריצות <math>M_2(F)</math>; אלגברת קווטרניונים מעל שדה סגור אלגברית תמיד מפוצלת. אם <math>\sigma</math> שיכון של <math>F</math> בשדה <math>E</math>, מסמנים ב-<math>A \otimes_\sigma E</math> את האלגברה המתקבלת מהרחבת הסקלרים מ-<math>F</math> ל-<math>E</math>, כאשר <math>F</math> נחשב לתת-שדה של <math>E</math> דרך <math>\sigma</math>.
+
+=== חבורות קלייניאניות אריתמטיות ===
+אומרים שתת-חבורה של <math>\mathrm{PGL}_2(\mathbb C)</math> '''נגזרת מאלגברת קווטרניונים''' אם אפשר לקבל אותה בבנייה הבאה. יהי <math>F</math> [[שדה מספרים]] שיש לו בדיוק שני שיכונים ב-<math>\mathbb C</math> שתמונתם אינה מוכלת ב-<math>\mathbb R</math> (אחד צמוד לשני), ויהי <math>\sigma</math> אחד מהם. תהי <math>A</math> אלגברת קווטרניונים מעל <math>F</math> כך שלכל שיכון <math>\tau: F \to \mathbb R</math> האלגברה <math>A \otimes_\tau \mathbb R</math> איזומורפית ל[[אלגברת הקווטרניונים של המילטון|קווטרניונים של המילטון]]. האלגברה <math>A \otimes_\sigma \mathbb C</math> מפוצלת (כי <math>\mathbb C</math> סגור אלגברית); נקבע איזומורפיזם <math>\phi: A \otimes_\sigma \mathbb C \to M_2(\mathbb C)</math>.{{הערה|בערך האנגלי ההעתקה <math>\phi</math> משמשת בבנייה בלי שהוגדרה. כאן היא מוגדרת במפורש, כמו בבנייה המקבילה של חבורות פוקסיאניות אריתמטיות.}} בוחרים סדר <math>\mathcal O</math> ב-<math>A</math>, מסמנים ב-<math>\mathcal O^1</math> את חבורת האיברים של <math>\mathcal O</math> בעלי נורמה מצומצמת 1, ומסתכלים על החבורה הקלייניאנית שהיא התמונה של <math>\phi(\mathcal O^1)</math> ב-<math>\mathrm{PGL}_2(\mathbb C)</math>.
+
+העובדה המרכזית היא שהחבורות האלה דיסקרטיות ובעלות נפח-משלים סופי ביחס ל[[מידת האר]] של <math>\mathrm{PGL}_2(\mathbb C)</math>. יתרה מזו, הבנייה נותנת תת-חבורה קו-קומפקטית אם ורק אם <math>A</math> אינה מפוצלת מעל <math>F</math>. הדיסקרטיות נובעת די מיד מכך ש-<math>A</math> מפוצלת רק בשיכונים המרוכבים שלה; סופיות הנפח קשה יותר להוכחה.{{הערה|name=mr|1=<span dir="ltr">C. Maclachlan, A. W. Reid, The Arithmetic of Hyperbolic 3-Manifolds, Graduate Texts in Mathematics 219, Springer, 2003, Theorem 8.1.2.</span>|כיווון=שמאל}}
+
+'''חבורה קלייניאנית אריתמטית''' היא כל תת-חבורה של <math>\mathrm{PGL}_2(\mathbb C)</math> הקומנסורבילית לחבורה הנגזרת מאלגברת קווטרניונים. מן ההגדרה נובע מיד שחבורות קלייניאניות אריתמטיות הן דיסקרטיות ובעלות נפח-משלים סופי, כלומר הן סריגים ב-<math>\mathrm{PGL}_2(\mathbb C)</math>.
+
+=== דוגמאות ===
+דוגמאות מתקבלות כאשר לוקחים את <math>F</math> להיות [[שדה ריבועי]] מדומה, <math>A = M_2(F)</math> ו-<math>\mathcal O = M_2(O_F)</math>, כאשר <math>O_F</math> חוג השלמים של <math>F</math> (למשל <math>F = \mathbb Q(i)</math> ו-<math>O_F = \mathbb Z[i]</math>). החבורות המתקבלות כך הן '''חבורות ביאנקי'''. הן אינן קו-קומפקטיות, וכל חבורה קלייניאנית אריתמטית שאינה קומנסורבילית לצמודה של חבורת ביאנקי היא קו-קומפקטית.
+
+אם <math>A</math> אלגברת קווטרניונים כלשהי מעל שדה ריבועי מדומה <math>F</math> שאינה איזומורפית לאלגברת מטריצות, אז חבורות היחידות של סדרים ב-<math>A</math> הן קו-קומפקטיות.
+
+== שדה העקבה של יריעות אריתמטיות ==
+'''שדה העקבה האינווריאנטי''' של חבורה קלייניאנית (או של יריעה היפרבולית, דרך תמונת המונודרומיה של החבורה היסודית) הוא השדה הנוצר על ידי העקבות של ריבועי איבריה. עבור יריעה אריתמטית שחבורתה היסודית קומנסורבילית לחבורה היסודית של יריעה הנגזרת מאלגברת קווטרניונים מעל שדה מספרים <math>F</math>, שדה העקבה האינווריאנטי הוא <math>F</math>.
+
+למעשה אפשר לאפיין יריעות אריתמטיות דרך העקבות של איברי החבורה היסודית שלהן. חבורה קלייניאנית '''בעלת נפח-משלים סופי''' היא חבורה אריתמטית אם ורק אם שלושת התנאים הבאים מתקיימים:{{הערה|בערך האנגלי חסרה ההנחה שהחבורה בעלת נפח-משלים סופי, ובלעדיה הטענה שגויה. למשל החבורה הנוצרת על ידי <math>A = \begin{pmatrix}1&2\\0&1\end{pmatrix}</math> ו-<math>B = \begin{pmatrix}1&0\\2i&1\end{pmatrix}</math> היא תת-חבורה של <math>\mathrm{PSL}_2(\mathbb Z[i])</math>, ולכן דיסקרטית ועם עקבות שלמים; שדה העקבה האינווריאנטי שלה הוא <math>\mathbb Q(i)</math> (למשל <math>\mathrm{tr}((AB)^2) = -14 + 16i</math>), ול-<math>\mathbb Q(i)</math> אין שיכונים ממשיים, כך ששלושת התנאים מתקיימים. אבל לפי למת הפינג-פונג (עם הקבוצות <math>|\mathrm{Re}\,z| > 1</math> ו-<math>|z \mp i/2| < 1/2</math>) זו חבורה חופשית שתחום אי-הרציפות שלה על ספירת רימן אינו ריק, ולכן אין לה נפח-משלים סופי והיא אינה אריתמטית; ראו בקוד שלמטה. ב-Maclachlan–Reid (משפט 8.3.2) ההנחה מופיעה במפורש.}}{{הערה|name=mr}}
+* שדה העקבה האינווריאנטי שלה <math>F</math> הוא שדה מספרים בעל מקום מרוכב אחד בדיוק;
+* העקבות של איבריה הם [[מספר אלגברי|שלמים אלגבריים]];
+* לכל <math>\gamma</math> בחבורה, עבור <math>t = \mathrm{tr}(\gamma^2)</math> ולכל שיכון <math>\sigma: F \to \mathbb R</math>, מתקיים <math>|\sigma(t)| \le 2</math>.
+
+== גאומטריה וספקטרום ==
+=== נוסחת הנפח ===
+עבור הנפח של יריעה תלת-ממדית אריתמטית <math>M = \Gamma_{\mathcal O} \backslash \mathbb H^3</math> הנגזרת מסדר מקסימלי באלגברת קווטרניונים <math>A</math> מעל שדה מספרים <math>F</math> מתקיימת הנוסחה{{הערה|<span dir="ltr">C. Maclachlan, A. W. Reid, The Arithmetic of Hyperbolic 3-Manifolds, Springer, 2003, Theorem 11.1.3.</span>|כיווון=שמאל}}
+:<math>\mathrm{vol}(M) = \frac{|D_F|^{3/2}\, \zeta_F(2)}{(4\pi^2)^{r-1}} \prod_{\mathfrak p \mid D_A} (N(\mathfrak p) - 1),</math>{{הערה|בערך האנגלי הנוסחה כתובה כ-<math>\frac{2|D_F|^{3/2}\zeta_F(2)}{2^{2r+1}\pi^{2r}}\prod(N\mathfrak p - 1)</math>, כלומר עם <math>(4\pi^2)^r</math> במכנה במקום <math>(4\pi^2)^{r-1}</math>. הנוסחה שם קטנה פי <math>4\pi^2 \approx 39.5</math> מהנכונה. למשל עבור חבורת ביאנקי <math>\mathrm{PSL}_2(\mathbb Z[i])</math> היא נותנת 0.0077, בעוד שהנפח הוא 0.3053 (שתים-עשרה פעמים זה הוא נפח המשלים של חוליית וייטהד, <math>4G = 3.6639</math>, כאשר <math>G</math> הוא [[קבוע קטלן]]); ראו בקוד שלמטה.}}
+כאשר <math>D_A, D_F</math> הן הדיסקרימיננטות של <math>A</math> ושל <math>F</math>, <math>\zeta_F</math> [[פונקציית זטא של דדקינד|פונקציית הזטא של דדקינד]] של <math>F</math>, ו-<math>r = [F:\mathbb Q]</math>. עבור <math>F</math> ריבועי מדומה ו-<math>A = M_2(F)</math> זו הנוסחה של הומבר לנפח של אורביפולד ביאנקי: <math>\mathrm{vol} = |D_F|^{3/2}\zeta_F(2)/4\pi^2</math>.
+
+=== תוצאות סופיות ===
+מנוסחת הנפח נובע:
+:לכל <math>v > 0</math> יש רק מספר סופי של יריעות היפרבוליות תלת-ממדיות אריתמטיות שנפחן קטן מ-<math>v</math>.
+זאת בניגוד לכך שאפשר להשתמש בניתוח דן היפרבולי כדי לייצר אינסוף יריעות היפרבוליות תלת-ממדיות לא איזומטריות בעלות נפח חסום. בפרט, מכל יריעה היפרבולית עם חודים אפשר לקבל יריעה אריתמטית רק במספר סופי של ניתוחי דן.
+
+=== יריעות אריתמטיות בולטות ===
+יריעת וויקס היא היריעה ההיפרבולית התלת-ממדית ה'''סגורה''' (והאוריינטבילית) בעלת הנפח הקטן ביותר, ויריעת מאיירהוף היא זו שנפחה הבא בגודלו. שתיהן אריתמטיות.{{הערה|בערך האנגלי נכתב שיריעת וויקס היא "היריעה ההיפרבולית התלת-ממדית בעלת הנפח הקטן ביותר", בלי הגבלה. המשפט של גבאי, מאיירהוף ומילי הוא על יריעות סגורות '''ואוריינטביליות'''. ליריעות עם חודים יש ממילא נפח גדול יותר, אבל על יריעות סגורות לא-אוריינטביליות המשפט אינו אומר דבר: הכיסוי הכפול האוריינטבילי של יריעה כזו בנפח <math>v</math> הוא בנפח <math>2v</math>, ולכן נובע ממנו רק <math>v \ge 0.4713</math>.}}{{הערה|<span dir="ltr">D. Gabai, R. Meyerhoff, P. Milley, Mom technology and volumes of hyperbolic 3-manifolds, Commentarii Mathematici Helvetici 86 (2011), 145–188.</span>|כיווון=שמאל}} יריעת וויקס שייכת למחלקת הקומנסורביליות של האלגברה מעל השדה הממשי-מרוכב <math>\mathbb Q(t)</math>, <math>t^3 - t + 1 = 0</math> (דיסקרימיננטה <math>-23</math>), המסתעפת במקום הממשי ובראשוני מנורמה 5; נפחה פי 3 בדיוק מהנפח שנוסחת הנפח נותנת לסדר מקסימלי שם (ראו בקוד).
+
+המשלים בספירה התלת-ממדית של [[קשר (מתמטיקה)|קשר השמינייה]] הוא יריעה היפרבולית תלת-ממדית אריתמטית (חבורתו היסודית מאינדקס 12 בחבורת ביאנקי <math>\mathrm{PSL}_2(\mathbb Z[\omega])</math>, <math>\omega = e^{2\pi i/3}</math>),{{הערה|<span dir="ltr">A. W. Reid, Arithmeticity of knot complements, Journal of the London Mathematical Society 43 (1991), 171–184.</span>|כיווון=שמאל}} והוא בעל הנפח הקטן ביותר בין כל היריעות ההיפרבוליות התלת-ממדיות האוריינטביליות עם חודים.{{הערה|<span dir="ltr">C. Cao, G. R. Meyerhoff, The orientable cusped hyperbolic 3-manifolds of minimum volume, Inventiones Mathematicae 146 (2001), 451–478.</span>|כיווון=שמאל}}
+
+=== ספקטרום והשערות רמנוג'ן ===
+השערת רמנוג'ן לתבניות אוטומורפיות על <math>\mathrm{GL}(2)</math> מעל שדה מספרים גוררת שלכל כיסוי קונגרואנציה של יריעה תלת-ממדית אריתמטית (הנגזרת מאלגברת קווטרניונים), הספקטרום של אופרטור לפלס מוכל ב-<math>[1, +\infty)</math>.
+
+== יריעות אריתמטיות בטופולוגיה תלת-ממדית ==
+רבות מההשערות של ויליאם ת'רסטון (למשל השערת הייקן הווירטואלית), שכולן ידועות היום כנכונות בעקבות עבודתו של איאן אגול,{{הערה|<span dir="ltr">I. Agol, The virtual Haken conjecture, Documenta Mathematica 18 (2013), 1045–1087.</span>|כיווון=שמאל}} נבדקו תחילה עבור יריעות אריתמטיות בשיטות ייחודיות להן. בחלק מהמקרים האריתמטיים השערת הייקן הווירטואלית ידועה בדרכים כלליות, אבל לא ידוע אם אפשר להגיע לפתרונה בדרכים אריתמטיות טהורות (למשל, על ידי מציאת תת-חבורת קונגרואנציה בעלת מספר בטי ראשון חיובי).
+
+אפשר להשתמש ביריעות אריתמטיות כדי לתת דוגמאות של יריעות בעלות רדיוס הזרקה גדול שמספר בטי הראשון שלהן מתאפס.
+
+הערה של ת'רסטון היא שליריעות אריתמטיות "נראה שיש לעיתים קרובות יופי מיוחד". אפשר לבסס זאת בתוצאות המראות שהקשר בין הטופולוגיה לגאומטריה של היריעות האלה צפוי הרבה יותר מאשר במקרה הכללי. למשל:
+* לגנוס נתון <math>g</math> יש רק מספר סופי של יריעות היפרבוליות תלת-ממדיות אריתמטיות (קונגרואנציה) המתפצלות (fibering) מעל המעגל עם סיב מגנוס <math>g</math>.
+* יש רק מספר סופי של יריעות היפרבוליות תלת-ממדיות אריתמטיות (קונגרואנציה) בעלות גנוס הגארד נתון.
+
+== קוד ==
+הקוד מחשב את נוסחת הנפח עבור אורביפולדי ביאנקי <math>\mathbb H^3/\mathrm{PSL}_2(O_d)</math> (בעזרת <math>\zeta_F(2)</math> מ-PARI), ומשווה לנוסחה שבערך האנגלי. אחר כך הוא בודק את הזהויות <math>\mathrm{vol}(\text{קשר השמינייה}) = 6\Lambda(\pi/3) = 12\cdot\mathrm{vol}(\mathrm{PSL}_2(O_3))</math> ו-<math>\mathrm{vol}(\text{חוליית וייטהד}) = 4G = 12\cdot\mathrm{vol}(\mathrm{PSL}_2(O_1))</math>, כאשר <math>\Lambda</math> היא פונקציית לובצ'בסקי, ולבסוף מחשב את הנפח עבור השדה הקובי בעל הדיסקרימיננטה <math>-23</math> ומשווה אותו לנפח של יריעת וויקס.
+<div dir="ltr"><pre>
+# Volumes of arithmetic hyperbolic 3-orbifolds from maximal orders (Borel; Maclachlan-Reid Thm 11.1.3):
+#   vol(H^3 / P(O^1)) = |D_F|^{3/2} zeta_F(2) prod_{p | D_A} (N p - 1) / (4 pi^2)^{r - 1},   r = [F : Q]
+from cypari2 import Pari
+from mpmath import mp, quad, log, sin, pi as mpi, catalan, mpf
+import math
+pari = Pari(); mp.dps = 20
+
+def vol(pol, normsD=()):
+    nf = pari.nfinit(pol); r = int(pari.poldegree(pol)); DF = abs(int(pari.nfdisc(pol)))
+    z = float(pari.lfun(nf, 2))
+    return DF ** 1.5 * z * math.prod(n - 1 for n in normsD) / (4 * math.pi ** 2) ** (r - 1), r, DF, z
+
+def wiki(pol, normsD=()):
+    r = int(pari.poldegree(pol)); DF = abs(int(pari.nfdisc(pol))); z = float(pari.lfun(pari.nfinit(pol), 2))
+    return 2 * DF ** 1.5 * z / (2 ** (2 * r + 1) * math.pi ** (2 * r)) * math.prod(n - 1 for n in normsD)
+
+lob = lambda t: -quad(lambda x: log(abs(2 * sin(x))), [0, t])       # Lobachevsky function
+fig8 = float(6 * lob(mpi / 3)); whitehead = float(4 * catalan)
+print("Bianchi orbifolds H^3 / PSL_2(O_d):")
+for d in (1, 2, 3, 7, 11, 19):
+    v, r, DF, z = vol('x^2+%d' % d if d in (1, 2) else 'x^2-x+%d' % ((d + 1) // 4))
+    print("  d = %-2d |D| = %-3d zeta_F(2) = %.6f  vol = %.6f   (formula with 2^(2r+1) pi^(2r): %.6f)"
+          % (d, DF, z, v, wiki('x^2+%d' % d if d in (1, 2) else 'x^2-x+%d' % ((d + 1) // 4))))
+v3 = vol('x^2-x+1')[0]; v1 = vol('x^2+1')[0]
+print("figure-eight knot complement: 6*Lambda(pi/3) = %.10f = 12 * vol(PSL_2(O_3)) = %.10f" % (fig8, 12 * v3))
+print("Whitehead link complement:    4*Catalan     = %.10f = 12 * vol(PSL_2(O_1)) = %.10f" % (whitehead, 12 * v1))
+print("the minimal cusped orbifold H^3/PGL_2(O_3) has volume vol(PSL_2(O_3))/2 = %.10f" % (v3 / 2))
+
+# a cocompact example: F = Q(t), t^3 - t + 1 = 0 (one real and one complex place, D_F = -23),
+# A ramified at the real place and at the prime of norm 5 (the Weeks manifold's commensurability class)
+pol = 'x^3-x+1'; nf = pari.nfinit(pol)
+P5 = [P for P in pari.idealprimedec(nf, 5) if int(pari.idealnorm(nf, P)) == 5]
+print("\nF: x^3 - x + 1, disc %d, signature %s; primes above 5 with norm 5: %d" % (int(pari.nfdisc(pol)), nf[1], len(P5)))
+v, r, DF, z = vol(pol, (5,))
+weeks = 0.9427073627769277
+print("vol(H^3 / P(O^1)) = %.10f; Weeks manifold volume 0.9427073628 = %.6f times that" % (v, weeks / v))
+
+# the trace conditions alone do not force finite covolume: <A, B> below is a free subgroup of PSL_2(Z[i])
+# (ping-pong), with invariant trace field Q(i) and integral traces, but it is not a lattice
+A = pari.matrix(2, 2, [1, 2, 0, 1]); B = pari.matrix(2, 2, [1, 0, 2 * pari('I'), 1])
+words = [A, B, A * B, A * B ** -1, A ** 2 * B, A * B * A ** -1 * B]
+print("\n<[[1,2],[0,1]], [[1,0],[2i,1]]>: traces of squares of some words:", [str(pari.trace(w * w)) for w in words])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Bianchi orbifolds H^3 / PSL_2(O_d):
+  d = 1  |D| = 4   zeta_F(2) = 1.506703  vol = 0.305322   (formula with 2^(2r+1) pi^(2r): 0.007734)
+  d = 2  |D| = 8   zeta_F(2) = 1.751418  vol = 1.003841   (formula with 2^(2r+1) pi^(2r): 0.025428)
+  d = 3  |D| = 3   zeta_F(2) = 1.285191  vol = 0.169157   (formula with 2^(2r+1) pi^(2r): 0.004285)
+  d = 7  |D| = 7   zeta_F(2) = 1.894841  vol = 0.888915   (formula with 2^(2r+1) pi^(2r): 0.022516)
+  d = 11 |D| = 11  zeta_F(2) = 1.496132  vol = 1.382608   (formula with 2^(2r+1) pi^(2r): 0.035022)
+  d = 19 |D| = 19  zeta_F(2) = 1.264710  vol = 2.653148   (formula with 2^(2r+1) pi^(2r): 0.067205)
+figure-eight knot complement: 6*Lambda(pi/3) = 2.0298832128 = 12 * vol(PSL_2(O_3)) = 2.0298832128
+Whitehead link complement:    4*Catalan     = 3.6638623767 = 12 * vol(PSL_2(O_1)) = 3.6638623767
+the minimal cusped orbifold H^3/PGL_2(O_3) has volume vol(PSL_2(O_3))/2 = 0.0845784672
+
+F: x^3 - x + 1, disc -23, signature [1, 1]; primes above 5 with norm 5: 1
+vol(H^3 / P(O^1)) = 0.3142357876; Weeks manifold volume 0.9427073628 = 3.000000 times that
+
+<[[1,2],[0,1]], [[1,0],[2i,1]]>: traces of squares of some words: ['2', '2', '-14 + 16*I', '-14 - 16*I', '-62 + 32*I', '322']
+</pre></div>
+
+== ראו גם ==
+* [[חבורה פוקסיאנית אריתמטית]]
+* [[חבורה אריתמטית]]
+* [[אלגברת קווטרניונים]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">C. Maclachlan, A. W. Reid, The Arithmetic of Hyperbolic 3-Manifolds, Graduate Texts in Mathematics 219, Springer, 2003.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חבורות אלגבריות]]
+[[קטגוריה:תורת החבורות]]
