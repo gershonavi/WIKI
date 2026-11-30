@@ -1,0 +1,61 @@
+ב[[מתמטיקה]], '''1 − 2 + 4 − 8 + ⋯''' הוא הטור האינסופי שאיבריו הם החזקות העוקבות של 2 בסימנים מתחלפים. כ[[טור הנדסי]] הוא מתאפיין באיבר הראשון שלו, 1, ובמנה המשותפת, <math>-2</math>:
+:<math>\sum_{k=0}^\infty(-2)^k.</math>
+כטור של מספרים ממשיים הוא מתבדר, ולכן במובן הרגיל אין לו סכום. במובן רחב הרבה יותר, הטור קשור לערך אחר מאינסוף, <math>1/3</math>.{{הערה|name=wp|1=<span dir="ltr">1 − 2 + 4 − 8 + ⋯, English Wikipedia; G. H. Hardy, Divergent Series, Oxford (1949).</span>|כיווון=שמאל}}
+
+== היסטוריה ==
+[[גוטפריד וילהלם לייבניץ]] התייחס לטור המתבדר המתחלף <math>1-2+4-8+16-\cdots</math> כבר ב-1673. הוא טען שאם מחסירים משמאל או מימין, אפשר לקבל אינסוף חיובי או שלילי, ולכן שתי התשובות שגויות, והכול צריך להיות סופי. לאונרד אוילר דן בטור במסגרת עבודתו על טורים מתבדרים, ושיטות הסכימה שפיתח מייחסות לו את הערך <math>1/3</math>.
+
+== סכימה ==
+הסכומים החלקיים הם <math>1,-1,3,-5,11,-21,\dots</math>, כלומר <math>s_n=\frac{1-(-2)^{n+1}}3</math>; הם אינם מתכנסים, ומאותה סיבה הטור אינו סכים בסכימת צזארו ואף לא בסכימת אבל (הפונקציה <math>\sum(-2)^kx^k</math> מתכנסת רק עבור <math>|x|\lt1/2</math>). שיטות אחרות נותנות <math>1/3</math>:
+* '''המשכה אנליטית''': <math>\sum x^k=1/(1-x)</math>, ובנקודה <math>x=-2</math> מתקבל <math>1/(1-(-2))=1/3</math>.
+* '''סכימת אוילר''': התמרת אוילר הופכת את הטור לטור מתכנס. כתוצאה מתקבל הסכום <math>1/3</math>.
+* '''סכימת בורל''': הטור בורל-סכים, עם <math>\int_0^\infty e^{-t}e^{-2t}\,dt=1/3</math>.
+* '''המספרים ה-2-אדיים''': ב[[מספר p-אדי|מספרים ה-2-אדיים]] הטור מתכנס, כי <math>|(-2)^k|_2=2^{-k}</math>, וסכומו <math>1/3</math>: <math>s_n-\frac13=-\frac{(-2)^{n+1}}3</math>, שערכו המוחלט ה-2-אדי הוא <math>2^{-n-1}</math>.
+* '''יציבות וליניאריות''': אם <math>s=1-2+4-\cdots</math> אז <math>s=1-2s</math>, ולכן <math>s=1/3</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction
+import mpmath as mp
+
+partial = [sum((-2) ** k for k in range(n + 1)) for n in range(10)]
+print("partial sums:", partial)
+print("formula (1 - (-2)^(n+1))/3:", [Fraction(1 - (-2) ** (n + 1), 3) for n in range(10)] == [Fraction(p) for p in partial])
+
+def v2(x):
+    x, v = Fraction(x), 0
+    while x.numerator % 2 == 0:
+        x /= 2
+        v += 1
+    while x.denominator % 2 == 0:
+        x *= 2
+        v -= 1
+    return v
+print("2-adic distance of s_n from 1/3:", [2.0 ** -v2(Fraction(s) - Fraction(1, 3)) for s in partial])
+
+# Borel summation: sum a_k t^k / k! = e^{-2t};  integral_0^oo e^{-t} e^{-2t} dt
+print("Borel sum:", mp.quad(lambda t: mp.exp(-t) * mp.exp(-2 * t), [0, mp.inf]))
+
+# Euler transform: sum (-1)^k a_k = sum (-1)^n (Delta^n a)_0 / 2^(n+1), with a_k = 2^k
+def euler_sum(N):
+    a = [2 ** k for k in range(N + 1)]
+    total = Fraction(0)
+    for n in range(N + 1):
+        delta = sum((-1) ** (n - j) * Fraction(a[j]) * mp.binomial(n, j) for j in range(n + 1))
+        total += Fraction((-1) ** n) * Fraction(int(delta)) / 2 ** (n + 1)
+    return total
+print("Euler transform, partial sums:", [float(euler_sum(N)) for N in (1, 2, 5, 10, 20)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+partial sums: [1, -1, 3, -5, 11, -21, 43, -85, 171, -341]
+formula (1 - (-2)^(n+1))/3: True
+2-adic distance of s_n from 1/3: [0.5, 0.25, 0.125, 0.0625, 0.03125, 0.015625, 0.0078125, 0.00390625, 0.001953125, 0.0009765625]
+Borel sum: 0.333333333333333
+Euler transform, partial sums: [0.25, 0.375, 0.328125, 0.33349609375, 0.33333349227905273]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]
