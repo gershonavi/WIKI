@@ -622,7 +622,7 @@ Additive number theory:
 - [ ] Class formation
 - [ ] Compatible system of ℓ-adic representations
 - [ ] Conductor of an abelian variety
-- [ ] Eisenstein sum
+- [x] Eisenstein sum
 - [ ] Elementary number
 - [ ] Elliptic Gauss sum
 - [ ] Elliptic unit

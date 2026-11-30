@@ -1,0 +1,109 @@
+ב[[מתמטיקה]], '''סכום אייזנשטיין''' (באנגלית: '''Eisenstein sum''') הוא סכום סופי התלוי ב[[שדה סופי]], הקשור ל[[סכום גאוס]]. סכומי אייזנשטיין הוצגו על ידי [[גוטהולד אייזנשטיין]] ב-1848, קיבלו את השם "סכומי אייזנשטיין" מלודוויג שטיקלברגר ב-1890, והתגלו מחדש על ידי קויצ'י ימאמוטו ב-1985, שקרא להם "סכומי גאוס יחסיים".{{הערה|name=wp|1=<span dir="ltr">Eisenstein sum, English Wikipedia; F. Lemmermeyer, Reciprocity Laws: From Euler to Eisenstein, Springer (2000), p. 133; B. C. Berndt, R. J. Evans, Sums of Gauss, Eisenstein, Jacobi, Jacobsthal, and Brewer, Illinois J. Math. 23 (1979), 374–437.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>F</math> הרחבה סופית ממעלה <math>n</math> של השדה הסופי <math>K</math>, שבו <math>q</math> איברים, יהי <math>\chi</math> [[קרקטר (מתמטיקה)|קרקטר]] של החבורה הכפלית <math>F^\times</math>, ויהי <math>\alpha</math> איבר של <math>K</math>. סכום אייזנשטיין הוא
+:<math>E_\alpha(\chi)=\sum_{\operatorname{Tr}_{F/K}(t)=\alpha}\chi(t),</math>
+כאשר הסכום רץ על האיברים של <math>F</math> (השונים מאפס) שה[[עקבה (אלגברה)|עקבה]] שלהם ל-<math>K</math> היא <math>\alpha</math>. בדרך כלל עוסקים במקרה <math>\alpha=1</math>, וכותבים <math>E(\chi)=E_1(\chi)</math>. סכומי אייזנשטיין הם אפוא סכומי קרקטרים על "סיב" של העקבה – על-מישור אפיני ממימד <math>n-1</math> במרחב הווקטורי <math>F</math> מעל <math>K</math>.
+
+== תכונות ==
+* עבור הקרקטר הטריוויאלי <math>\chi_0</math>: <math>E(\chi_0)=q^{n-1}</math>, שכן העקבה היא העתקה לינארית על, ובכל סיב שלה יש <math>q^{n-1}</math> איברים.
+* עבור <math>\alpha\ne0</math>, החלפת המשתנה <math>t\mapsto\alpha t</math> נותנת <math>E_\alpha(\chi)=\chi(\alpha)E_1(\chi)</math>.
+* '''הקשר לסכומי גאוס''': יהי <math>\psi</math> קרקטר חיבורי לא טריוויאלי של <math>K</math>, ו-<math>G_F(\chi)=\sum_{t\in F^\times}\chi(t)\,\psi(\operatorname{Tr}t)</math>, <math>G_K(\rho)=\sum_{c\in K^\times}\rho(c)\,\psi(c)</math> סכומי גאוס המתאימים. יהי <math>\rho=\chi|_{K^\times}</math> הצמצום של <math>\chi</math> ל-<math>K</math>, ונניח ש-<math>\chi</math> אינו טריוויאלי. אז
+:<math>E(\chi)=\begin{cases}\dfrac{G_F(\chi)}{G_K(\rho)},&\rho\ne\text{trivial},\\[2mm]-\dfrac{G_F(\chi)}{q},&\rho=\text{trivial}.\end{cases}</math>
+:מכאן, כיוון ש-<math>|G_F(\chi)|=q^{n/2}</math> ו-<math>|G_K(\rho)|=q^{1/2}</math>, מקבלים <math>|E(\chi)|=q^{(n-1)/2}</math> במקרה הראשון ו-<math>|E(\chi)|=q^{n/2-1}</math> במקרה השני. לכן סכומי אייזנשטיין הם במובן מסוים "המנה" של סכום גאוס מעל <math>F</math> בסכום גאוס מעל <math>K</math> – ומכאן השם "סכום גאוס יחסי".
+* '''הסכום הסינגולרי''' <math>E_0(\chi)=\sum_{\operatorname{Tr}t=0,\ t\ne0}\chi(t)</math> מתאפס כאשר <math>\rho</math> לא טריוויאלי, ושווה ל-<math>-(q-1)E(\chi)</math> כאשר <math>\rho</math> טריוויאלי.{{הערה|1=<span dir="ltr">B. Nica, Unimodular graphs and Eisenstein sums, J. Algebraic Combin. (2017), arXiv:1505.05034.</span>|כיווון=שמאל}}
+את כל הנוסחאות האלה בדקנו לכל הקרקטרים של <math>F^\times</math> בהרחבות <math>\mathbb F_9/\mathbb F_3</math>, <math>\mathbb F_{27}/\mathbb F_3</math>, <math>\mathbb F_{25}/\mathbb F_5</math> ו-<math>\mathbb F_{49}/\mathbb F_7</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import cmath
+from itertools import product
+
+def field(p, n, modpoly):
+    """F_{p^n} = F_p[x]/(modpoly); modpoly = list of n+1 coefficients, low degree first, monic."""
+    elems = list(product(range(p), repeat=n))
+    def mul(u, v):
+        r = [0] * (2 * n - 1)
+        for i, a in enumerate(u):
+            for j, b in enumerate(v):
+                r[i + j] = (r[i + j] + a * b) % p
+        for k in range(2 * n - 2, n - 1, -1):         # reduce
+            c = r[k]
+            if c:
+                for i in range(n + 1):
+                    r[k - n + i] = (r[k - n + i] - c * modpoly[i]) % p
+        return tuple(r[:n])
+    one = tuple([1] + [0] * (n - 1))
+    def power(u, e):
+        r = one
+        for _ in range(e):
+            r = mul(r, u)
+        return r
+    Q = p ** n
+    # find a generator of the multiplicative group
+    for g in elems:
+        if g == tuple([0] * n):
+            continue
+        seen, x = set(), one
+        for _ in range(Q - 1):
+            x = mul(x, g)
+            seen.add(x)
+        if len(seen) == Q - 1:
+            break
+    log, x = {}, one
+    for k in range(Q - 1):
+        log[x] = k
+        x = mul(x, g)
+    def trace(u):                                     # Tr(u) = u + u^p + ... + u^(p^(n-1)), lands in F_p
+        s, x = [0] * n, u
+        for _ in range(n):
+            s = [(a + b) % p for a, b in zip(s, x)]
+            x = power(x, p)
+        assert all(c == 0 for c in s[1:])
+        return s[0]
+    return Q, log, trace, one
+
+def check(p, n, modpoly):
+    Q, log, trace, one = field(p, n, modpoly)
+    tr = {u: trace(u) for u in log}
+    psi = lambda c: cmath.exp(2j * cmath.pi * c / p)
+    step = (Q - 1) // (p - 1)                         # F_p^x = <h>, h = g^step
+    h_pow = {}                                        # k -> (g^step)^k as an integer 0..p-1
+    for u, e in log.items():
+        if e % step == 0:
+            assert all(c == 0 for c in u[1:])
+            h_pow[e // step] = u[0]
+    worst = 0.0
+    for j in range(1, Q - 1):                          # nontrivial characters chi_j(g^k) = e(jk/(Q-1))
+        chi = lambda u: cmath.exp(2j * cmath.pi * j * log[u] / (Q - 1))
+        E = sum(chi(u) for u in log if tr[u] == 1)
+        E0 = sum(chi(u) for u in log if tr[u] == 0)
+        GF = sum(chi(u) * psi(tr[u]) for u in log)
+        if (j * step) % (Q - 1) == 0:                  # chi restricted to F_p is trivial
+            pred, pred0, size = -GF / p, -(p - 1) * E, p ** (n / 2 - 1)
+        else:
+            GK = sum(cmath.exp(2j * cmath.pi * j * step * k / (Q - 1)) * psi(h_pow[k]) for k in range(p - 1))
+            pred, pred0, size = GF / GK, 0, p ** ((n - 1) / 2)
+        worst = max(worst, abs(E - pred), abs(E0 - pred0), abs(abs(E) - size))
+    E_triv = sum(1 for u in log if tr[u] == 1)
+    print("F_%d / F_%d: E(trivial) = %d = q^(n-1): %s;  max error over %d nontrivial characters: %.1e"
+          % (Q, p, E_triv, E_triv == p ** (n - 1), Q - 2, worst))
+
+check(3, 2, [1, 0, 1])        # x^2 + 1
+check(3, 3, [1, 2, 0, 1])     # x^3 + 2x + 1
+check(5, 2, [2, 0, 1])        # x^2 + 2
+check(7, 2, [1, 0, 1])        # x^2 + 1
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F_9 / F_3: E(trivial) = 3 = q^(n-1): True;  max error over 7 nontrivial characters: 6.2e-15
+F_27 / F_3: E(trivial) = 9 = q^(n-1): True;  max error over 25 nontrivial characters: 4.5e-14
+F_25 / F_5: E(trivial) = 5 = q^(n-1): True;  max error over 23 nontrivial characters: 5.0e-14
+F_49 / F_7: E(trivial) = 7 = q^(n-1): True;  max error over 47 nontrivial characters: 9.1e-14
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:תורת המספרים האלגברית]]
