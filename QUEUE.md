@@ -1048,7 +1048,7 @@ Additive number theory:
 - [x] Extravagant number
 - [x] Frugal number
 - [ ] Kempner series
-- [ ] Maris–McGwire–Sosa pair
+- [x] Maris–McGwire–Sosa pair
 - [ ] Palindromic number
 - [x] Pandigital number
 - [x] Parasitic number
