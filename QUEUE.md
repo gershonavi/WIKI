@@ -855,7 +855,7 @@ Additive number theory:
 - [ ] Paramodular group
 - [ ] Q-expansion principle
 - [x] Rankin–Cohen bracket
-- [ ] Schwarz triangle function
+- [x] Schwarz triangle function
 - [ ] Shimura subgroup
 - [x] Theta constant
 - [ ] Umbral moonshine
