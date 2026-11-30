@@ -25,7 +25,7 @@
 :<math>\operatorname{covol}(\mathcal O_K)=2^{-r_2}\sqrt{|\Delta_K|},\qquad \operatorname{covol}(\mathfrak a)=2^{-r_2}N(\mathfrak a)\sqrt{|\Delta_K|}</math>
 לאידיאל שברי <math>\mathfrak a</math>. הפעלה של משפט מינקובסקי על הסריג הזה נותנת איבר <math>\alpha\in\mathfrak a</math> שונה מאפס עם
 :<math>|N_{K/\mathbb Q}(\alpha)|\leq \left(\frac{4}{\pi}\right)^{r_2}\frac{n!}{n^n}\sqrt{|\Delta_K|}\,N(\mathfrak a),</math>
-וזו ההערכה שמאחורי '''חסם מינקובסקי''': בכל מחלקת אידיאלים יש אידיאל שלם שהנורמה שלו לכל היותר <math>\left(\tfrac{4}{\pi}\right)^{r_2}\tfrac{n!}{n^n}\sqrt{|\Delta_K|}</math>. למשל, עבור <math>\mathbb Q(\sqrt{-5})</math> (<math>\Delta=-20</math>, <math>r_2=1</math>) החסם הוא <math>\tfrac4\pi\cdot\tfrac12\sqrt{20}\approx2.85</math>, ולכן חבורת המחלקות נוצרת על ידי האידיאלים הראשוניים שמעל 2.
+וזו ההערכה שמאחורי '''[[חסם מינקובסקי]]''': בכל מחלקת אידיאלים יש אידיאל שלם שהנורמה שלו לכל היותר <math>\left(\tfrac{4}{\pi}\right)^{r_2}\tfrac{n!}{n^n}\sqrt{|\Delta_K|}</math>. למשל, עבור <math>\mathbb Q(\sqrt{-5})</math> (<math>\Delta=-20</math>, <math>r_2=1</math>) החסם הוא <math>\tfrac4\pi\cdot\tfrac12\sqrt{20}\approx2.85</math>, ולכן חבורת המחלקות נוצרת על ידי האידיאלים הראשוניים שמעל 2.
 
 == תבניות ריבועיות ==
 שימוש נוסף של תורת מינקובסקי הוא ב[[תבנית ריבועית|תבניות ריבועיות]]. תבנית ריבועית מוגדרת חיובית ב-<math>n</math> משתנים מגדירה אליפסואיד ב-<math>\mathbb R^n</math>. השאלה אם התבנית מקבלת ערכים קטנים על שלמים שקולה לשאלה אם הגדלות של האליפסואיד מכילות נקודות שריג שונות מאפס. משפט מינקובסקי נותן אז חסמים על המינימום של התבנית על השלמים, במונחים של הדטרמיננטה שלה.

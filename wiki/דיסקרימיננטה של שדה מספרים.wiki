@@ -59,7 +59,7 @@
 * '''[[משפט שטיקלברגר]]''':{{הערה|1=J. Neukirch, ''Algebraic Number Theory'', Exercise I.2.7|כיווון=שמאל}}
 :<math>\Delta_K\equiv 0</math> או <math>1 \pmod 4</math>.
 :(בדוגמאות שלמעלה: <math>-20 \equiv 0</math>, <math>-503 \equiv 1</math>, <math>125 \equiv 1</math> ו-<math>3969 \equiv 1 \pmod 4</math>.)
-* '''חסם מינקובסקי''':{{הערה|1=J. Neukirch, ''Algebraic Number Theory'', Proposition III.2.14|כיווון=שמאל}} אם <math>n</math> היא המעלה של ההרחבה <math>K/\mathbb Q</math> ו-<math>r_2</math> מספר המקומות המרוכבים של <math>K</math>, אז
+* '''[[חסם מינקובסקי]]''':{{הערה|1=J. Neukirch, ''Algebraic Number Theory'', Proposition III.2.14|כיווון=שמאל}} אם <math>n</math> היא המעלה של ההרחבה <math>K/\mathbb Q</math> ו-<math>r_2</math> מספר המקומות המרוכבים של <math>K</math>, אז
 :<math>|\Delta_K|^{1/2}\geq \frac{n^n}{n!}\left(\frac{\pi}{4}\right)^{r_2} \geq \frac{n^n}{n!}\left(\frac{\pi}{4}\right)^{n/2}.</math>
 :למשל, עבור שדה ריבועי מדומה (<math>n = 2</math>, <math>r_2 = 1</math>) מקבלים <math>|\Delta_K|^{1/2} \ge 2\cdot\tfrac{\pi}{4} = \tfrac{\pi}{2}</math>, כלומר <math>|\Delta_K| \ge 2.47</math>; ואכן הדיסקרימיננטה הקטנה ביותר בערכה המוחלט היא <math>-3</math>.
 * '''[[משפט מינקובסקי]]''':{{הערה|1=J. Neukirch, ''Algebraic Number Theory'', Theorem III.2.17|כיווון=שמאל}} אם <math>K \ne \mathbb Q</math>, אז <math>|\Delta_K|>1</math> (זה נובע ישירות מחסם מינקובסקי, כי <math>\tfrac{n^n}{n!}\left(\tfrac{\pi}{4}\right)^{n/2} \gt 1</math> לכל <math>n \ge 2</math>). מכאן שלכל שדה מספרים שונה מ-<math>\mathbb Q</math> יש לפחות ראשוני מסועף אחד.
