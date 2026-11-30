@@ -1,0 +1,101 @@
+'''האלגוריתם של פוקלינגטון''' (באנגלית: '''Pocklington's algorithm''') הוא שיטה לפתרון [[חשבון מודולרי|קונגרואנציה]] מהצורה
+:<math>x^2\equiv a\pmod p,</math>
+כאשר <math>x</math> ו-<math>a</math> שלמים ו-<math>a</math> הוא [[שארית ריבועית]] מודולו <math>p</math>. זו אחת השיטות היעילות הראשונות לפתרון קונגרואנציה כזו. היא תוארה על ידי הנרי קבורן פוקלינגטון ב-1917. שיטות מאוחרות יותר לאותה בעיה הן [[אלגוריתם טונלי–שנקס]] ו[[האלגוריתם של צ'יפולה]].{{הערה|name=wp|1=<span dir="ltr">Pocklington's algorithm, English Wikipedia; H. C. Pocklington, Proceedings of the Cambridge Philosophical Society 19 (1917), 57–58; L. E. Dickson, History of the Theory of Numbers, vol. 1, p. 222.</span>|כיווון=שמאל}}
+
+== האלגוריתם ==
+(כל הקונגרואנציות הן מודולו <math>p</math>, אלא אם נאמר אחרת.)
+
+'''קלט''': ראשוני אי-זוגי <math>p</math>, ומספר שלם <math>a</math> שהוא שארית ריבועית מודולו <math>p</math>.
+
+'''פלט''': מספר שלם <math>x</math> המקיים <math>x^2\equiv a</math>. אם <math>x</math> פתרון, גם <math>-x</math> פתרון, ומכיוון ש-<math>p</math> אי-זוגי, <math>x\not\equiv-x</math>; לכן כשנמצא פתרון אחד, יש תמיד גם פתרון שני.
+
+פוקלינגטון מבחין בין שלושה מקרים לפי <math>p</math>:
+
+=== המקרה p = 4m + 3 ===
+הפתרון הוא <math>x\equiv\pm a^{m+1}</math>. אכן, <math>x^2\equiv a^{2m+2}=a\cdot a^{2m+1}=a\cdot a^{(p-1)/2}\equiv a</math>, לפי הקריטריון של אוילר.
+
+=== המקרה p = 8m + 5 ===
+לפי הקריטריון של אוילר <math>a^{4m+2}\equiv1</math>, ולכן <math>a^{2m+1}\equiv\pm1</math>:
+# אם <math>a^{2m+1}\equiv1</math>, הפתרון הוא <math>x\equiv\pm a^{m+1}</math>.
+# אם <math>a^{2m+1}\equiv-1</math>: המספר 2 אינו שארית ריבועית מודולו <math>p</math> (כי <math>p\equiv5\pmod8</math>), ולכן <math>2^{4m+2}\equiv-1</math>. מכאן ש-<math>y\equiv\pm(4a)^{m+1}</math> הוא פתרון של <math>y^2\equiv4a</math>. לכן <math>x\equiv\pm y/2</math>, או, אם <math>y</math> אי-זוגי, <math>x\equiv\pm(p+y)/2</math>.
+
+=== המקרה p = 8m + 1 ===
+מציבים <math>D\equiv-a</math>, כך שהמשוואה הופכת ל-<math>x^2+D\equiv0</math>. מוצאים, בניסוי וטעייה, <math>t_1</math> ו-<math>u_1</math> כך ש-<math>N=t_1^2-Du_1^2</math> הוא '''אי'''-שארית ריבועית. מגדירים
+:<math>t_n=\frac{(t_1+u_1\sqrt D)^n+(t_1-u_1\sqrt D)^n}2,\qquad u_n=\frac{(t_1+u_1\sqrt D)^n-(t_1-u_1\sqrt D)^n}{2\sqrt D}.</math>
+מתקיימים השוויונות
+:<math>t_{m+n}=t_mt_n+Du_mu_n,\qquad u_{m+n}=t_mu_n+t_nu_m,\qquad t_n^2-Du_n^2=N^n.</math>
+יהי <math>l</math> האינדקס הקטן ביותר שעבורו <math>t_l\equiv0</math>. מכיוון ש-<math>N</math> אינו שארית ריבועית, <math>l</math> זוגי; נסמן <math>l=2k</math>. אז
+:<math>0\equiv t_l=t_k^2+Du_k^2,</math>
+ולכן הפתרון של <math>x^2+D\equiv0</math> מתקבל מהקונגרואנציה הלינארית <math>u_kx\equiv\pm t_k</math>.
+
+(הקיום של <math>l</math> כזה: מעל <math>\mathbb F_p</math>, כאשר <math>\alpha=t_1+u_1\sqrt D</math> ו-<math>\beta=t_1-u_1\sqrt D</math>, מתקיים <math>t_n\equiv0</math> אם ורק אם <math>(\alpha/\beta)^n\equiv-1</math>, ו-<math>(\alpha/\beta)^{(p-1)/2}\equiv-1</math> משום ש-<math>\alpha\beta=N</math> אינו ריבוע.)
+
+== דוגמאות ==
+* '''דוגמה 0''': <math>p=47=4\cdot11+3</math> ו-<math>a=43</math>. לפי המקרה הראשון היינו מקבלים <math>x\equiv43^{12}\equiv2</math>, אבל <math>2^2=4\not\equiv43</math>. הסיבה שהאלגוריתם אינו ישים היא ש-43 אינו שארית ריבועית מודולו 47.
+* '''דוגמה 1''' (המקרה הראשון): <math>x^2\equiv18\pmod{23}</math>. כאן <math>p=23=4\cdot5+3</math>, ולכן <math>x\equiv\pm18^6\equiv\pm8</math>; ואכן <math>64=2\cdot23+18</math>.
+* '''דוגמה 2''' (המקרה השני): <math>x^2\equiv10\pmod{13}</math>, <math>p=13=8\cdot1+5</math>, <math>m=1</math>. מכיוון ש-<math>10^3\equiv-1</math>, מחשבים <math>y\equiv40^2\equiv1</math>, שהוא אי-זוגי, ולכן <math>x\equiv\pm(13+1)/2=\pm7</math>; ואכן <math>49=3\cdot13+10</math>.
+* '''דוגמה 3''' (המקרה השלישי): <math>x^2\equiv-2\pmod{17}</math>, <math>p=17=8\cdot2+1</math>, <math>D=2</math>. הבחירה <math>t_1=0,u_1=1</math> נותנת <math>N=-2\equiv15</math>, שהוא שארית ריבועית, ולכן היא אינה מתאימה; האלגוריתם ממשיך לחפש עד שהוא מוצא <math>N</math> שאינו שארית, ומגיע לפתרון <math>x\equiv\pm7</math>: <math>49=3\cdot17-2</math>.
+הקוד שלהלן מממש את שלושת המקרים, מחשב את הדוגמאות, ומוודא שהאלגוריתם מחזיר שורש נכון לכל שארית ריבועית מודולו כל ראשוני אי-זוגי קטן מ-2000 (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange
+from sympy import legendre_symbol
+
+def pocklington(a, p):
+    a %= p
+    if p % 4 == 3:                                   # p = 4m + 3
+        m = (p - 3) // 4
+        return pow(a, m + 1, p)
+    if p % 8 == 5:                                   # p = 8m + 5
+        m = (p - 5) // 8
+        if pow(a, 2 * m + 1, p) == 1:
+            return pow(a, m + 1, p)
+        y = pow(4 * a, m + 1, p)
+        return y // 2 if y % 2 == 0 else (p + y) // 2
+    # p = 8m + 1
+    D = (-a) % p
+    t1 = u1 = None
+    for t in range(p):
+        for u in range(1, p):
+            if legendre_symbol((t * t - D * u * u) % p, p) == -1:
+                t1, u1 = t, u
+                break
+        if t1 is not None:
+            break
+    t, u, n = t1, u1, 1                               # (t_n, u_n)
+    seq = [(t, u)]
+    while t % p != 0:
+        t, u = (t * t1 + D * u * u1) % p, (t * u1 + t1 * u) % p
+        n += 1
+        seq.append((t, u))
+    k = n // 2
+    tk, uk = seq[k - 1]
+    return tk * pow(uk, -1, p) % p                   # u_k x = t_k
+
+print("example 0: p = 47, a = 43: Legendre symbol", legendre_symbol(43, 47), "; 43^12 mod 47 =", pow(43, 12, 47))
+for a, p in [(18, 23), (10, 13), (-2, 17)]:
+    x = pocklington(a, p)
+    print("x^2 = %d (mod %d):  x = +-%d   check: %d^2 mod %d = %d" % (a, p, x, x, p, x * x % p))
+
+bad = 0
+for p in primerange(3, 2000):
+    for a in range(1, p):
+        if legendre_symbol(a, p) == 1:
+            x = pocklington(a, p)
+            bad += (x * x - a) % p != 0
+print("wrong answers over all quadratic residues mod odd primes < 2000:", bad)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+example 0: p = 47, a = 43: Legendre symbol -1 ; 43^12 mod 47 = 2
+x^2 = 18 (mod 23):  x = +-8   check: 8^2 mod 23 = 18
+x^2 = 10 (mod 13):  x = +-7   check: 7^2 mod 13 = 10
+x^2 = -2 (mod 17):  x = +-7   check: 7^2 mod 17 = 15
+wrong answers over all quadratic residues mod odd primes < 2000: 0
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]

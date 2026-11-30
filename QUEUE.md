@@ -830,7 +830,7 @@ Additive number theory:
 - [ ] Kochanski multiplication
 - [ ] Modulo
 - [x] Pisano period
-- [ ] Pocklington's algorithm
+- [x] Pocklington's algorithm
 - [ ] Polydivisible number
 - [ ] Residue number system
 - [ ] Root of unity modulo n
