@@ -1051,7 +1051,7 @@ Additive number theory:
 - [ ] Maris–McGwire–Sosa pair
 - [ ] Palindromic number
 - [x] Pandigital number
-- [ ] Parasitic number
+- [x] Parasitic number
 - [x] Permutable prime
 - [x] Pernicious number
 - [x] Repdigit
