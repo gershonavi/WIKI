@@ -1139,7 +1139,7 @@ Additive number theory:
 - [x] Solinas prime
 - [x] Stern prime
 - [x] Strong prime
-- [ ] Williams number
+- [x] Williams number
 - [ ] Algebraic-group factorization algorithm
 - [ ] Euler's factorization method
 - [ ] Factor base
