@@ -1,0 +1,96 @@
+ב[[תורת המספרים]], '''שורש יחידה מסדר k מודולו n''' (באנגלית: '''Root of unity modulo n'''), עבור שלמים חיוביים <math>k,n\ge2</math>, הוא [[שורש יחידה]] בחוג השלמים מודולו <math>n</math>; כלומר, פתרון <math>x</math> של הקונגרואנציה
+:<math>x^k\equiv1\pmod n.</math>
+אם <math>k</math> הוא המעריך הקטן ביותר כזה עבור <math>x</math>, אז <math>x</math> נקרא '''שורש יחידה פרימיטיבי מסדר k''' מודולו <math>n</math>.{{הערה|name=wp|1=<span dir="ltr">Root of unity modulo n, English Wikipedia.</span>|כיווון=שמאל}}
+
+== שורשי יחידה ==
+שורשי היחידה מודולו <math>n</math> הם בדיוק המספרים הזרים ל-<math>n</math>. אכן, לפי [[משפט אוילר]] כל מספר כזה הוא שורש יחידה מסדר <math>\varphi(n)</math>, ומספרים אחרים אינם יכולים להיות שורשי יחידה, כי הם מחלקי אפס מודולו <math>n</math>. [[שורש פרימיטיבי]] מודולו <math>n</math> הוא יוצר של חבורת האיברים ההפיכים; יש שורשים פרימיטיביים מודולו <math>n</math> אם ורק אם <math>\lambda(n)=\varphi(n)</math>, כאשר <math>\lambda</math> היא פונקציית כרמייקל ו-<math>\varphi</math> היא [[פונקציית אוילר]].
+
+תכונות:
+* אם <math>x</math> הפיך, אז הוא שורש יחידה פרימיטיבי מסדר <math>k</math>, כאשר <math>k</math> הוא ה[[סדר כפלי|סדר הכפלי]] של <math>x</math> מודולו <math>n</math>.
+* אם <math>x</math> הוא שורש יחידה מסדר <math>k</math> ו-<math>x-1</math> אינו מחלק אפס, אז <math>\sum_{j=0}^{k-1}x^j\equiv0\pmod n</math>, כי <math>(x-1)\sum_{j=0}^{k-1}x^j=x^k-1\equiv0</math>.
+* המעריך המקסימלי האפשרי לשורש יחידה פרימיטיבי מודולו <math>n</math> הוא <math>\lambda(n)</math>, וכל סדר של שורש יחידה פרימיטיבי מחלק את <math>\lambda(n)</math>. מצד שני, כל מחלק <math>k</math> של <math>\lambda(n)</math> הוא סדר של שורש יחידה פרימיטיבי: אם <math>y</math> מסדר <math>\lambda(n)</math>, אז <math>y^{\lambda(n)/k}</math> מסדר <math>k</math>.
+* אם <math>x</math> הוא שורש יחידה פרימיטיבי מסדר <math>k</math> וגם שורש יחידה (לא בהכרח פרימיטיבי) מסדר <math>l</math>, אז <math>k\mid l</math>.
+
+== מספר שורשי היחידה ==
+נסמן ב-<math>f(n,k)</math> את מספר שורשי היחידה מסדר <math>k</math> מודולו <math>n</math> (אין לכך סימון מקובל). מתקיים:
+* <math>f(n,1)=1</math> עבור <math>n\ge2</math>.
+* <math>f(n,\lambda(n))=\varphi(n)</math>.
+* <math>f(n,ab)=f(n,a)f(n,b)</math> כאשר <math>\gcd(a,b)=1</math> (כפליות ב-<math>k</math>), ו-<math>f(mn,k)=f(m,k)f(n,k)</math> כאשר <math>\gcd(m,n)=1</math>, לפי [[משפט השאריות הסיני]].
+* במפורש: עבור ראשוני אי-זוגי <math>p</math>, <math>f(p^e,k)=\gcd(k,\varphi(p^e))</math>, כי החבורה ציקלית; ועבור חזקות של 2: <math>f(2,k)=1</math>, <math>f(4,k)=\gcd(k,2)</math>, ו-<math>f(2^e,k)=\gcd(k,2)\gcd(k,2^{e-2})</math> עבור <math>e\ge3</math>, כי <math>(\mathbb Z/2^e)^\times\cong\mathbb Z/2\times\mathbb Z/2^{e-2}</math>.
+
+== מספר שורשי היחידה הפרימיטיביים ==
+נסמן ב-<math>g(n,k)</math> את מספר שורשי היחידה הפרימיטיביים מסדר <math>k</math> מודולו <math>n</math>. כל שורש יחידה מסדר <math>k</math> הוא שורש פרימיטיבי מסדר <math>d</math> עבור מחלק יחיד <math>d\mid k</math>, ולכן
+:<math>f(n,k)=\sum_{d\mid k}g(n,d),\qquad g(n,k)=\sum_{d\mid k}\mu\left(\frac kd\right)f(n,d),</math>
+כאשר השוויון השני שקול ל[[נוסחת ההיפוך של מביוס]]. בנוסף, <math>g(n,k)\gt0</math> אם ורק אם <math>k\mid\lambda(n)</math>, ו-<math>\sum_{d\mid\lambda(n)}g(n,d)=\varphi(n)</math>.
+
+== מציאת שורש יחידה פרימיטיבי ==
+'''בדיקה''': בעזרת [[העלאה בחזקה על ידי ריבוע חוזר|העלאה מהירה בחזקה]] בודקים ש-<math>x^k\equiv1</math>; אז <math>x</math> הוא שורש יחידה מסדר <math>k</math>, אבל לא בהכרח פרימיטיבי. כדי לוודא שהוא פרימיטיבי, בודקים בנוסף ש-<math>x^{k/q}\not\equiv1</math> לכל מחלק ראשוני <math>q</math> של <math>k</math>.
+
+'''מציאה''': מבין שורשי היחידה הפרימיטיביים, אלה מסדר <math>\lambda(n)</math> הם השכיחים ביותר. לכן אפשר לבחור <math>x</math> הפיך אקראי ולבדוק אם הוא מסדר <math>\lambda(n)</math>; אחרי שמוצאים <math>y</math> כזה, <math>y^{\lambda(n)/k}</math> הוא שורש יחידה פרימיטיבי מסדר <math>k</math>. שורשי יחידה מסדר גבוה מודולו ראשוניים משמשים בהתמרת פורייה התורת-מספרית, גרסה מודולרית של [[התמרת פורייה מהירה|התמרת פורייה המהירה]].
+
+== דוגמה ==
+מודולו <math>n=15</math>: <math>\varphi(15)=8</math> ו-<math>\lambda(15)=4</math>, ולכן אין שורש פרימיטיבי. שורשי היחידה מסדר 2 הם <math>1,4,11,14</math> (ארבעה – יותר מאשר בכל שדה), ושורשי היחידה הפרימיטיביים מסדר 4 הם <math>2,7,8,13</math>. החישוב שלהלן מוודא את הנוסחה המפורשת ל-<math>f(n,k)</math> ואת נוסחת ההיפוך ל-<math>g(n,k)</math> לכל <math>n,k\le120</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+import random
+from sympy import factorint, totient, divisors, mobius, primefactors, reduced_totient
+
+def f_brute(n, k):
+    return sum(1 for x in range(1, n) if pow(x, k, n) == 1) if n > 1 else 1
+
+def f_formula(n, k):
+    total = 1
+    for p, e in factorint(n).items():
+        if p > 2:
+            total *= gcd(k, (p - 1) * p ** (e - 1))
+        elif e == 2:
+            total *= gcd(k, 2)
+        elif e >= 3:
+            total *= gcd(k, 2) * gcd(k, 2 ** (e - 2))
+    return total
+
+def g_brute(n, k):
+    return sum(1 for x in range(1, n) if gcd(x, n) == 1 and
+               pow(x, k, n) == 1 and all(pow(x, k // q, n) != 1 for q in primefactors(k)))
+
+ok = True
+for n in range(2, 121):
+    lam = int(reduced_totient(n))
+    for k in range(1, 121):
+        fk = f_formula(n, k)
+        ok &= fk == f_brute(n, k)
+        g = sum(mobius(k // d) * f_formula(n, d) for d in divisors(k))
+        ok &= g == g_brute(n, k)
+        ok &= (g > 0) == (lam % k == 0)
+    ok &= f_formula(n, lam) == totient(n)
+print("formulas for f(n,k), g(n,k) and the criterion g > 0 <=> k | lambda(n) hold for n, k <= 120:", ok)
+
+n = 15
+print("n = 15: phi =", totient(n), " lambda =", reduced_totient(n),
+      " square roots of 1:", [x for x in range(1, n) if x * x % n == 1],
+      " primitive 4th roots:", [x for x in range(1, n) if gcd(x, n) == 1 and pow(x, 4, n) == 1 and pow(x, 2, n) != 1])
+
+# find a primitive k-th root of unity modulo a prime used for number-theoretic transforms
+p, k = 998244353, 2 ** 23
+lam = p - 1
+random.seed(0)
+while True:
+    y = random.randrange(2, p)
+    if all(pow(y, lam // q, p) != 1 for q in primefactors(lam)):
+        break
+w = pow(y, lam // k, p)
+print("p = 998244353 = 119 * 2^23 + 1: w =", w, " w^(2^23) =", pow(w, k, p), " w^(2^22) =", pow(w, k // 2, p))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+formulas for f(n,k), g(n,k) and the criterion g > 0 <=> k | lambda(n) hold for n, k <= 120: True
+n = 15: phi = 8  lambda = 4  square roots of 1: [1, 4, 11, 14]  primitive 4th roots: [2, 7, 8, 13]
+p = 998244353 = 119 * 2^23 + 1: w = 479563318  w^(2^23) = 1  w^(2^22) = 998244352
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]

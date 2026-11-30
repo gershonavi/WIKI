@@ -833,7 +833,7 @@ Additive number theory:
 - [x] Pocklington's algorithm
 - [ ] Polydivisible number
 - [ ] Residue number system
-- [ ] Root of unity modulo n
+- [x] Root of unity modulo n
 - [ ] Table of congruences
 - [x] Thue's lemma
 - [x] Totative
