@@ -1167,7 +1167,7 @@ Additive number theory:
 - [x] Hessian form of an elliptic curve
 - [ ] Igusa variety
 - [ ] J-line
-- [ ] Jacobian curve
+- [x] Jacobian curve
 - [ ] Level structure (algebraic geometry)
 - [ ] Moduli stack of elliptic curves
 - [ ] Néron differential
