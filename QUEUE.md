@@ -907,7 +907,7 @@ Additive number theory:
 - [x] Pierpont prime
 - [x] Prime quadruplet
 - [x] Prime triplet
-- [ ] Problems involving arithmetic progressions
+- [x] Problems involving arithmetic progressions
 - [x] Scholz conjecture
 - [x] Sexy primes
 - [x] Singmaster's conjecture
