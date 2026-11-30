@@ -650,7 +650,7 @@
 * [עקום אדוארדס מפותל](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%90%D7%93%D7%95%D7%90%D7%A8%D7%93%D7%A1%20%D7%9E%D7%A4%D7%95%D7%AA%D7%9C.md) – Twisted Edwards curve
 * [עקום אליפטי מודולרי](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md) – Modular elliptic curve
 * [עקום דוש–איקר–קוהל מוכוון הכפלה](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%93%D7%95%D7%A9%E2%80%93%D7%90%D7%99%D7%A7%D7%A8%E2%80%93%D7%A7%D7%95%D7%94%D7%9C%20%D7%9E%D7%95%D7%9B%D7%95%D7%95%D7%9F%20%D7%94%D7%9B%D7%A4%D7%9C%D7%94.md) – Doubling-oriented Doche–Icart–Kohel curve
-* [עקום דוש–איקר–קוהל מוכוון שילוש](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%93%D7%95%D7%A9%E2%80%93%D7%90%D7%99%D7%A7%D7%A8%E2%80%93%D7%A7%D7%95%D7%94%D7%9C%20%D7%9E%D7%95%D7%9B%D7%95%D7%95%D7%9F%20%D7%A9%D7%99%D7%9C%D7%95%D7%A9.md)
+* [עקום דוש–איקר–קוהל מוכוון שילוש](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%93%D7%95%D7%A9%E2%80%93%D7%90%D7%99%D7%A7%D7%A8%E2%80%93%D7%A7%D7%95%D7%94%D7%9C%20%D7%9E%D7%95%D7%9B%D7%95%D7%95%D7%9F%20%D7%A9%D7%99%D7%9C%D7%95%D7%A9.md) – Tripling-oriented Doche–Icart–Kohel curve
 * [עקום הסיאני מפותל](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%94%D7%A1%D7%99%D7%90%D7%A0%D7%99%20%D7%9E%D7%A4%D7%95%D7%AA%D7%9C.md) – Twisted Hessian curves
 * [עקום טייט](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%98%D7%99%D7%99%D7%98.md) – Tate curve
 * [עקום יעקובי](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%99%D7%A2%D7%A7%D7%95%D7%91%D7%99.md) – Jacobian curve

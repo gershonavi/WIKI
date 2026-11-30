@@ -1172,7 +1172,7 @@ Additive number theory:
 - [ ] Moduli stack of elliptic curves
 - [ ] Néron differential
 - [ ] Period mapping
-- [ ] Tripling-oriented Doche–Icart–Kohel curve
+- [x] Tripling-oriented Doche–Icart–Kohel curve
 - [x] Twisted Edwards curve
 - [x] Twisted Hessian curves
 - [ ] Greedy algorithm for Egyptian fractions
