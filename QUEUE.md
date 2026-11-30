@@ -747,7 +747,7 @@ Additive number theory:
 - [x] Coordination sequence
 - [x] Doubly triangular number
 - [x] Equidigital number
-- [ ] Ergodic sequence
+- [x] Ergodic sequence
 - [x] Evil number
 - [x] Factorial prime
 - [x] Factoriangular number

@@ -1,0 +1,63 @@
+ב[[מתמטיקה]], '''סדרה ארגודית''' (באנגלית: '''ergodic sequence''') היא סוג מסוים של סדרת מספרים שלמים בעלת תכונות של פיזור אחיד.{{הערה|name=wp|1=<span dir="ltr">Ergodic sequence, English Wikipedia.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+תהי <math>A=(a_j)</math> סדרה אינסופית, עולה ממש, של מספרים שלמים חיוביים. בהינתן שלם <math>q</math>, הסדרה נקראת '''ארגודית מודולו <math>q</math>''' אם לכל שלם <math>1\le k\le q</math> מתקיים
+:<math>\lim_{t\to\infty}\frac{N(A,t,k,q)}{N(A,t)}=\frac1q,</math>
+כאשר
+:<math>N(A,t)=\operatorname{card}\{a_j\in A:a_j\le t\}</math>
+הוא מספר איברי הסדרה שאינם עולים על <math>t</math>, ו-
+:<math>N(A,t,k,q)=\operatorname{card}\{a_j\in A:a_j\le t,\ a_j\equiv k\pmod q\}</math>
+הוא מספר איברי הסדרה שאינם עולים על <math>t</math> ושקולים ל-<math>k</math> מודולו <math>q</math>. כלומר, הסדרה ארגודית מודולו <math>q</math> אם היא מתפלגת באופן אחיד בין מחלקות השארית מודולו <math>q</math> כשלוקחים יותר ויותר מאיבריה.{{הערה|name=wp}}
+
+הגדרה שקולה היא שהסכום
+:<math>\frac1{N(A,t)}\sum_{a_j\le t}e^{2\pi ika_j/q}</math>
+שואף ל-0 לכל שלם <math>k</math> עם <math>1\le k\lt q</math>. השקילות נובעת מכך שהקרקטרים <math>x\mapsto e^{2\pi ikx/q}</math> של החבורה <math>\mathbb Z/q\mathbb Z</math> מבחינים בין התפלגויות: התפלגות על מחלקות השארית היא אחידה אם ורק אם הממוצע של כל קרקטר לא טריוויאלי הוא 0.
+
+סדרה שארגודית מודולו כל <math>q</math> נקראת לפעמים "ארגודית למערכות מחזוריות". השם בא מכך שעבור סדרות כאלה, ממוצעים ארגודיים לאורך הסדרה מתכנסים כמו הממוצעים הרגילים, בכל [[מערכת דינמית]] שבה ההעתקה היא סיבוב סופי (מחזורי).
+
+== דוגמאות ==
+* סדרת המספרים השלמים החיוביים היא ארגודית מודולו כל <math>q</math>.
+* כמעט כל סדרות ברנולי – סדרות המקושרות לתהליך ברנולי – הן ארגודיות לכל <math>q</math>. כלומר: יהי <math>(X_n)</math> תהליך ברנולי, שבו כל <math>X_n</math> שווה 1 בהסתברות <math>p</math> ו-0 בהסתברות <math>1-p</math>, באופן בלתי תלוי. לכל מימוש מתאימים את הסדרה של האינדקסים <math>n</math> שבהם <math>X_n=1</math>. אז בהסתברות 1 הסדרה הזו ארגודית.{{הערה|name=wp}}
+* דוגמאות נגדיות: סדרת ה[[מספר ראשוני|ראשוניים]] אינה ארגודית מודולו 2 (כל הראשוניים פרט ל-2 אי-זוגיים), וגם לא מודולו 3; אבל לפי [[משפט דיריכלה]], היא מתפלגת באופן אחיד בין מחלקות השארית '''הזרות''' ל-<math>q</math>. סדרת ה[[מספר ריבועי|ריבועים]] אינה ארגודית מודולו 4, כי ריבוע שקול תמיד ל-0 או ל-1 מודולו 4.
+בדקנו את כל הדוגמאות בחישוב (סדרת ברנולי – בסימולציה).
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from collections import Counter
+from sympy import primerange
+
+def residue_shares(seq, q):
+    c = Counter(a % q for a in seq)
+    return [round(c[k] / len(seq), 4) for k in range(q)]
+
+def exponential_sums(seq, q):
+    import cmath
+    return [round(abs(sum(cmath.exp(2j * cmath.pi * k * a / q) for a in seq)) / len(seq), 4)
+            for k in range(1, q)]
+
+N = 10 ** 6
+print("integers mod 5:", residue_shares(range(1, N + 1), 5))
+random.seed(7)
+bernoulli = [n for n in range(1, N + 1) if random.random() < 0.3]
+print("Bernoulli(0.3) indices mod 5:", residue_shares(bernoulli, 5))
+print("  exponential sums:", exponential_sums(bernoulli, 5))
+primes = list(primerange(2, N))
+print("primes mod 3:", residue_shares(primes, 3), "  mod 4:", residue_shares(primes, 4))
+squares = [n * n for n in range(1, 10 ** 5)]
+print("squares mod 4:", residue_shares(squares, 4))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+integers mod 5: [0.2, 0.2, 0.2, 0.2, 0.2]
+Bernoulli(0.3) indices mod 5: [0.1997, 0.2, 0.2012, 0.1991, 0.2001]
+  exponential sums: [0.0012, 0.0021, 0.0021, 0.0012]
+primes mod 3: [0.0, 0.4998, 0.5002]   mod 4: [0.0, 0.4991, 0.0, 0.5009]
+squares mod 4: [0.5, 0.5, 0.0, 0.0]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:חשבון מודולרי]]
