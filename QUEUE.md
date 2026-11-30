@@ -518,7 +518,7 @@ Additive number theory:
 - [ ] Iwasawa algebra
 - [x] Jacobsthal sum
 - [x] Knödel number
-- [ ] Kubilius model
+- [x] Kubilius model
 - [ ] Local analysis
 - [ ] Lone divider
 - [x] Magic square of squares

@@ -1,0 +1,91 @@
+ב[[מתמטיקה]], '''מודל קוביליוס''' (באנגלית: '''Kubilius model''') הוא מודל הסתברותי שבו ההתנהגות של [[פונקציה אריתמטית#פונקציות חיבוריות|פונקציות אריתמטיות חיבוריות]] מתוארת באמצעות סכום של [[משתנה מקרי|משתנים מקריים]] [[אי-תלות (הסתברות)|בלתי תלויים]]. המודל מבוסס על הבהרה והרחבה של מרחב הסתברות סופי – המספרים השלמים עד <math>x</math> עם התפלגות אחידה.{{הערה|name=wp|1=<span dir="ltr">Kubilius model, English Wikipedia.</span>|כיווון=שמאל}} השיטה הוצגה במונוגרפיה של יונאס קוביליוס "שיטות הסתברותיות בתורת המספרים" (בליטאית, 1959; בתרגום לאנגלית, 1964), אף ששורשיה במאמר סקירה שלו מ-1956. לפי מנסטביצ'יוס ושוויגר, עבודתו של קוביליוס על התורה הסטטיסטית של פונקציות אריתמטיות כמעט יצרה תחום מחקר חדש, [[תורת המספרים ההסתברותית]], והמונוגרפיה המתורגמת הייתה בעלת השפעה רבה.
+
+== המודל ==
+יהי <math>N_x</math> מספר שלם הנבחר באקראי, בהתפלגות אחידה, מתוך <math>\{1,2,\dots,x\}</math>, ולכל ראשוני <math>p</math> יהי <math>\nu_p(N_x)</math> המעריך של <math>p</math> בפירוק של <math>N_x</math>. המשתנים <math>\nu_p(N_x)</math> אינם בלתי תלויים: למשל, אם <math>pq\gt x</math> אז אי אפשר ש-<math>N_x</math> יתחלק גם ב-<math>p</math> וגם ב-<math>q</math>. עם זאת, עבור ראשוניים קטנים הם "כמעט" בלתי תלויים: ההסתברות ש-<math>N_x</math> מתחלק ב-<math>p^k</math> היא <math>\lfloor x/p^k\rfloor/x\approx p^{-k}</math>.
+
+מודל קוביליוס מחליף את הווקטור <math>(\nu_p(N_x))_{p\le y}</math> בווקטור של משתנים מקריים בלתי תלויים <math>(X_p)_{p\le y}</math>, שלכל אחד מהם [[התפלגות גאומטרית]]:
+:<math>\Pr(X_p=k)=\frac1{p^k}\left(1-\frac1p\right),\qquad k=0,1,2,\dots</math>
+זו ההתפלגות המתקבלת כשמשמיטים את שגיאות העיגול: <math>\Pr(X_p\ge k)=p^{-k}</math> בדיוק. לכן, לפונקציה חיבורית <math>f</math>, החלק ה"קטום" שלה
+:<math>f_y(n)=\sum_{p\le y,\ p^\nu\,\|\,n}f(p^\nu)</math>
+מקורב בהתפלגות על ידי הסכום <math>Z_y=\sum_{p\le y}f(p^{X_p})</math> של משתנים בלתי תלויים, ולכן אפשר להפעיל עליו את כל הכלים של [[תורת ההסתברות]] – [[משפט הגבול המרכזי]], [[אי-שוויון צ'בישב]] וכדומה.{{הערה|1=<span dir="ltr">G. Tenenbaum, Crible d'Ératosthène et modèle de Kubilius, in: Number Theory in Progress (1999).</span>|כיווון=שמאל}}
+
+== איכות הקירוב ==
+התוצאה העיקרית, שהוכיח קוביליוס ושוכללה מאוחר יותר, היא שמרחק השונות הכוללת בין שני הווקטורים קטן כאשר <math>y</math> קטן ביחס ל-<math>x</math>. אם מסמנים <math>u=\log x/\log y</math>, המרחק
+:<math>d_{TV}\Big((\nu_p(N_x))_{p\le y},\ (X_p)_{p\le y}\Big)</math>
+שואף ל-0 כאשר <math>u\to\infty</math>.{{הערה|1=<span dir="ltr">K. Ford, Joint Poisson distribution of prime factors in sets, arXiv:2006.12650; A Kubilius model for sieve-theoretic sequences, arXiv:2608.14190.</span>|כיווון=שמאל}} רוזה ואחרים הבחינו שהמרחק קשור הדוקות לפונקציית הספירה של המספרים שנותרים ב[[הנפה של ארטוסתנס|נפה של ארטוסתנס]], וז'ראר טננבאום נתן לו אומדנים חדים בעזרת הקשר הזה.
+
+הטבלה מראה את המרחק המדויק עבור <math>x=10^6</math> (בדקנו בחישוב; הקוד שבהמשך מריץ את אותו חישוב עבור <math>x=10^5</math>). המרחק גדל כאשר <math>y</math> גדל, כלומר כאשר <math>u</math> קטן:
+{| class="wikitable" style="text-align:center"
+! <math>y</math> !! 2 !! 3 !! 5 !! 7 !! 13 !! 29 !! 59
+|-
+! <math>u</math>
+| 19.93 || 12.58 || 8.58 || 7.10 || 5.39 || 4.10 || 3.39
+|-
+! <math>d_{TV}</math>
+| <math>2.1\cdot10^{-6}</math> || <math>2.5\cdot10^{-5}</math> || <math>1.2\cdot10^{-4}</math> || <math>3.6\cdot10^{-4}</math> || <math>1.7\cdot10^{-3}</math> || <math>1.0\cdot10^{-2}</math> || <math>3.5\cdot10^{-2}</math>
+|}
+
+== יישומים ==
+המודל, יחד עם אומדנים לתרומת הראשוניים הגדולים (למשל [[אי-שוויון טוראן–קוביליוס]]), מאפשר להעביר תוצאות הסתברותיות לתורת המספרים. כך, למשל, מספר הגורמים הראשוניים השונים <math>\omega(n)=\sum_{p\mid n}1</math> מתואר במודל על ידי סכום של משתני ברנולי בלתי תלויים <math>[X_p\ge1]</math> בהסתברויות <math>1/p</math>, שתוחלתו ושונותו הן בערך <math>\log\log x</math>; משפט הגבול המרכזי עבור הסכום הזה הוא הגרסה ההסתברותית של משפט ארדש–קאץ. המודל משמש גם להוכחת [[משפט ארדש–וינטנר]] על התפלגויות גבוליות של פונקציות חיבוריות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange
+from collections import Counter
+from math import log, prod
+
+def tv_distance(x, y):
+    P = list(primerange(2, y + 1))
+    cnt = Counter()                        # law of the y-smooth part of N_x
+    for n in range(1, x + 1):
+        m = 1
+        for p in P:
+            while n % p == 0:
+                n //= p
+                m *= p
+        cnt[m] += 1
+    c = prod(1 - 1 / p for p in P)         # model: P(vector) = c / m
+    smooth = [1]
+    for p in P:
+        new = []
+        for a in smooth:
+            while a <= x:
+                new.append(a)
+                a *= p
+        smooth = new
+    tv, mass = 0.0, 0.0
+    for m in smooth:
+        mass += c / m
+        tv += abs(cnt[m] / x - c / m)
+    tv += 1 - mass                         # model mass on m > x
+    return tv / 2
+
+x = 10 ** 5
+for y in [2, 3, 5, 7, 13, 29]:
+    print("x = 10^5  y = %2d  u = %5.2f  d_TV = %.2e" % (y, log(x) / log(y), tv_distance(x, y)))
+
+# omega(n): mean over n <= x versus the model mean sum 1/p
+x = 10 ** 5
+omega = [0] * (x + 1)
+for p in primerange(2, x + 1):
+    for k in range(p, x + 1, p):
+        omega[k] += 1
+print("mean omega(n), n <= 10^5:", round(sum(omega) / x, 4),
+      "  model sum_{p<=x} 1/p:", round(sum(1 / p for p in primerange(2, x + 1)), 4))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+x = 10^5  y =  2  u = 16.61  d_TV = 2.10e-05
+x = 10^5  y =  3  u = 10.48  d_TV = 1.86e-04
+x = 10^5  y =  5  u =  7.15  d_TV = 7.51e-04
+x = 10^5  y =  7  u =  5.92  d_TV = 2.01e-03
+x = 10^5  y = 13  u =  4.49  d_TV = 7.58e-03
+x = 10^5  y = 29  u =  3.42  d_TV = 3.23e-02
+mean omega(n), n <= 10^5: 2.664   model sum_{p<=x} 1/p: 2.7053
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות אריתמטיות]]
+[[קטגוריה:תורת המספרים]]
