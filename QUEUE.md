@@ -532,7 +532,7 @@ Additive number theory:
 - [x] Non-integer base of numeration
 - [x] Noncommutative unique factorization domain
 - [x] Numerical semigroup
-- [ ] P-adic analysis
+- [x] P-adic analysis
 - [x] P-adic distribution
 - [x] P-adic gamma function
 - [ ] P-adic Teichmüller theory
