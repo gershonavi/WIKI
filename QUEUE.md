@@ -940,7 +940,7 @@ Additive number theory:
 - [x] Minimal prime (recreational mathematics)
 - [ ] Miyawaki lift
 - [ ] Multimagic cube
-- [ ] Octic reciprocity
+- [x] Octic reciprocity
 - [x] Perron number
 - [x] Pillai prime
 - [ ] Raynaud's isogeny theorem
