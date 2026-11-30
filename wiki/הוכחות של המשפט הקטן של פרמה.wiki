@@ -1,0 +1,107 @@
+ערך זה מרכז כמה '''הוכחות של [[המשפט הקטן של פרמה]]''' (באנגלית: '''Proofs of Fermat's little theorem'''), שלפיו
+:<math>a^p\equiv a\pmod p</math>
+לכל [[מספר ראשוני]] <math>p</math> ולכל שלם <math>a</math> (ראו [[חשבון מודולרי]]).{{הערה|name=wp|1=<span dir="ltr">Proofs of Fermat's little theorem, English Wikipedia.</span>|כיווון=שמאל}} בדקנו בחישוב את כל הדוגמאות הסופיות שבערך.
+
+== פישוטים ==
+חלק מההוכחות נשענות על שני פישוטים.
+* אפשר להניח ש-<math>0\le a\le p-1</math>: אם <math>a\equiv b\pmod p</math> אז <math>a^p\equiv b^p\pmod p</math>, ולכן מספיק לבדוק נציג אחד מכל מחלקת שארית.
+* מספיק להוכיח את הצורה <math>a^{p-1}\equiv1\pmod p</math> עבור <math>1\le a\le p-1</math>: אם היא נכונה, כפל של שני האגפים ב-<math>a</math> נותן את הצורה המקורית. ועבור <math>a=0</math> או <math>a=1</math> המשפט טריוויאלי.
+
+== הוכחות קומבינטוריות ==
+=== ספירת שרשראות ===
+זו אולי ההוכחה הפשוטה ביותר, שדורשת הכי מעט רקע; זו דוגמה יפה להוכחה קומבינטורית. ההוכחה המובאת כאן היא עיבוד של ההוכחה של [[סולומון גולומב]].{{הערה|1=<span dir="ltr">S. W. Golomb, Combinatorial proof of Fermat's "little" theorem, American Mathematical Monthly 63 (1956), 718.</span>|כיווון=שמאל}}
+
+נניח ש-<math>a</math> חיובי, ונתבונן בכל המחרוזות באורך <math>p</math> מעל אלפבית בן <math>a</math> סמלים; יש <math>a^p</math> כאלה. נחשוב על כל מחרוזת כעל '''שרשרת''' – נחבר את שני קצותיה, כך שמחרוזות שמתקבלות זו מזו בסיבוב מעגלי מייצגות אותה שרשרת. למשל, השרשרת שמייצגת את ABCBAAC מייצגת גם את BCBAACA, CBAACAB וכן הלאה – שבע מחרוזות.
+
+* השרשראות שבנויות מסמל אחד בלבד (כמו AAAAA) מייצגות מחרוזת אחת בלבד, ויש <math>a</math> כאלה.
+* כל שרשרת אחרת מייצגת בדיוק <math>p</math> מחרוזות שונות. הסיבה: אם מחרוזת חוזרת לעצמה אחרי סיבוב ב-<math>k</math> מקומות, <math>0\lt k\lt p</math>, אז היא מחזורית עם מחזור <math>\gcd(k,p)=1</math> (כי <math>p</math> ראשוני), כלומר בנויה מסמל אחד.
+לכן המחרוזות הנותרות, <math>a^p-a</math> במספר, מתחלקות לקבוצות של <math>p</math> מחרוזות כל אחת, ו-<math>p\mid a^p-a</math>. בדוגמה עם <math>a=2</math> ו-<math>p=5</math>: יש <math>2^5=32</math> מחרוזות; שתיים מהן (AAAAA ו-BBBBB) מסמל יחיד, והשאר נחלקות ל-6 שרשראות של 5 מחרוזות.
+
+=== הוכחה באינדוקציה ===
+'''למה''' (חלום הסטודנט): לכל שלמים <math>x,y</math> ולכל ראשוני <math>p</math>, <math>(x+y)^p\equiv x^p+y^p\pmod p</math>. ההוכחה: לפי [[הבינום של ניוטון]], <math>(x+y)^p=\sum_k\binom pkx^ky^{p-k}</math>, ולכל <math>0\lt k\lt p</math> המקדם <math>\binom pk=\tfrac{p!}{k!(p-k)!}</math> מתחלק ב-<math>p</math>, כי <math>p</math> מחלק את המונה ואינו מחלק את המכנה.
+
+כעת, באינדוקציה על <math>a\ge0</math>: עבור <math>a=0</math> הטענה ברורה, ואם <math>a^p\equiv a</math>, אז לפי הלמה <math>(a+1)^p\equiv a^p+1\equiv a+1\pmod p</math>.
+
+=== הוכחה בעזרת מקדמים מולטינומיים ===
+לפי [[משפט המולטינום]],
+:<math>a^p=(1+1+\cdots+1)^p=\sum_{k_1+\cdots+k_a=p}\binom p{k_1,\dots,k_a}.</math>
+המקדם המולטינומי מתחלק ב-<math>p</math> בכל המקרים, פרט למקרים שבהם אחד ה-<math>k_i</math> שווה ל-<math>p</math> וכל השאר 0; יש <math>a</math> מקרים כאלה, וכל אחד תורם 1. לכן <math>a^p\equiv a\pmod p</math>.
+
+== הוכחה בעזרת מכפלת השאריות ==
+נניח <math>1\le a\le p-1</math>. המספרים <math>a,2a,\dots,(p-1)a</math> מודולו <math>p</math> הם תמורה של <math>1,2,\dots,p-1</math>: הם שונים מאפס, ואם <math>ia\equiv ja</math>, אז <math>p\mid(i-j)a</math>, ולכן <math>i=j</math>. מכפלה של שתי הרשימות נותנת
+:<math>a^{p-1}(p-1)!\equiv(p-1)!\pmod p,</math>
+ומכיוון ש-<math>(p-1)!</math> זר ל-<math>p</math> אפשר לצמצם, ומקבלים <math>a^{p-1}\equiv1\pmod p</math>. ההוכחה הזו עובדת, בשינויים קלים, גם עבור [[משפט אוילר]].
+
+== הוכחה בעזרת תורת החבורות ==
+המספרים <math>1,2,\dots,p-1</math> יוצרים [[חבורה (מבנה אלגברי)|חבורה]] תחת כפל מודולו <math>p</math>, מסדר <math>p-1</math>. לפי [[משפט לגרנז' (תורת החבורות)|משפט לגרנז']], הסדר של כל איבר <math>a</math> מחלק את סדר החבורה, <math>p-1</math>, ולכן <math>a^{p-1}=1</math> בחבורה.
+
+== הוכחה בעזרת מערכות דינמיות ==
+נתבונן בהעתקה <math>T(x)=ax\bmod1</math> על קטע היחידה (עבור <math>a\ge2</math> שלם). לנקודות <math>x</math> שמקיימות <math>T^p(x)=x</math> יש מספר מדויק: <math>T^p(x)=a^px\bmod1</math>, והמשוואה <math>a^px\equiv x</math> מודולו 1 מתקיימת עבור <math>a^p-1</math> נקודות בקטע <math>[0,1)</math>. מתוכן, <math>a-1</math> הן נקודות שבת של <math>T</math> עצמה; כל השאר נמצאות על מסלולים מחזוריים בעלי מחזור <math>p</math> בדיוק (כי <math>p</math> ראשוני), וכל מסלול כזה מכיל <math>p</math> נקודות. לכן <math>p\mid(a^p-1)-(a-1)=a^p-a</math>. זו בעצם אותה הוכחה כמו ספירת השרשראות, בשפה של [[קונגרואנציית גאוס]].
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from math import comb, factorial
+from sympy import primerange
+
+def necklace_classes(a, p):
+    seen, classes = set(), []
+    for s in product(range(a), repeat=p):
+        if s in seen:
+            continue
+        orbit = {s[i:] + s[:i] for i in range(p)}
+        seen |= orbit
+        classes.append(len(orbit))
+    return classes
+c = necklace_classes(2, 5)
+print("a = 2, p = 5: orbit sizes", sorted(c), " total", sum(c))
+print("all orbit sizes 1 or p:", all(set(necklace_classes(a, p)) <= {1, p} for a in (2, 3) for p in (3, 5, 7)))
+
+print("p | C(p,k) for 0 < k < p:", all(comb(p, k) % p == 0 for p in primerange(2, 200) for k in range(1, p)))
+
+def multinomial_terms(a, p):
+    def compositions(n, parts):
+        if parts == 1:
+            yield (n,)
+            return
+        for first in range(n + 1):
+            for rest in compositions(n - first, parts - 1):
+                yield (first,) + rest
+    not_divisible = 0
+    for ks in compositions(p, a):
+        m = factorial(p)
+        for k in ks:
+            m //= factorial(k)
+        not_divisible += (m % p != 0)
+    return not_divisible
+print("multinomial coefficients not divisible by p (a = 4, p = 5):", multinomial_terms(4, 5))
+
+print("residue permutation:", all(sorted(a * i % p for i in range(1, p)) == list(range(1, p))
+                                 for p in primerange(3, 100) for a in range(1, p)))
+print("a^p = a mod p:", all(pow(a, p, p) == a % p for p in primerange(2, 300) for a in range(-50, 50)))
+
+from fractions import Fraction
+def periodic_points(a, p):          # x in [0,1) with a^p x = x mod 1
+    return [Fraction(k, a ** p - 1) for k in range(a ** p - 1)]
+a, p = 3, 5
+pts = periodic_points(a, p)
+fixed = [x for x in pts if (a * x) % 1 == x]
+print("T(x) = 3x mod 1, p = 5:", len(pts), "points of period dividing 5,", len(fixed),
+      "fixed points, rest in orbits of size 5:", (len(pts) - len(fixed)) % p == 0)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+a = 2, p = 5: orbit sizes [1, 1, 5, 5, 5, 5, 5, 5]  total 32
+all orbit sizes 1 or p: True
+p | C(p,k) for 0 < k < p: True
+multinomial coefficients not divisible by p (a = 4, p = 5): 4
+residue permutation: True
+a^p = a mod p: True
+T(x) = 3x mod 1, p = 5: 242 points of period dividing 5, 2 fixed points, rest in orbits of size 5: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:משפטים בתורת המספרים]]
