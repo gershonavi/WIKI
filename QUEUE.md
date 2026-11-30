@@ -719,7 +719,7 @@ Additive number theory:
 - [x] Brahmagupta triangle
 - [x] Table of divisors
 - [x] Half-integer
-- [ ] Table of prime factors
+- [x] Table of prime factors
 - [x] Singly and doubly even
 - [x] Geometry of numbers
 - [x] Minkowski's second theorem
