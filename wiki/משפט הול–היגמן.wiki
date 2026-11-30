@@ -1,0 +1,88 @@
+ב[[תורת החבורות]], '''משפט הול–היגמן''' (באנגלית: '''Hall–Higman theorem'''), של [[פיליפ הול]] וגרהם היגמן (1956, משפט B), מתאר את האפשרויות ל[[פולינום מינימלי|פולינום המינימלי]] של איבר מסדר חזקת ראשוני בהצגה של חבורה p-פתירה.{{הערה|<span dir="ltr">P. Hall, G. Higman, On the p-length of p-soluble groups and reduction theorems for Burnside's problem, Proc. London Math. Soc. (3) 6 (1956), 1–42; D. Gorenstein, Finite Groups, 2nd ed., Chelsea (1980).</span>|כיווון=שמאל}} המשפט היה כלי מרכזי בעבודתם על [[בעיית ברנסייד]].
+
+== ניסוח ==
+תהי <math>G</math> חבורה p-פתירה בלי תת-חבורות נורמליות שהן p-חבורות (כלומר <math>O_p(G)=1</math>), הפועלת באופן נאמן על מרחב וקטורי מעל שדה ממאפיין <math>p</math>. אם <math>x</math> איבר מסדר <math>p^n</math> של <math>G</math>, הפולינום המינימלי שלו הוא מהצורה <math>(X-1)^r</math> עבור <math>r\le p^n</math> כלשהו. משפט הול–היגמן קובע שמתקיימת אחת משלוש האפשרויות:
+* <math>r=p^n</math>;
+* <math>p</math> [[מספר פרמה|ראשוני פרמה]], חבורות ה[[משפטי סילו|סילו]] ה-2 של <math>G</math> אינן אבליות, ו-<math>r\ge p^n-p^{n-1}</math>;
+* <math>p=2</math>, חבורות הסילו ה-<math>q</math> של <math>G</math> אינן אבליות עבור [[מספר מרסן|ראשוני מרסן]] <math>q=2^m-1</math> הקטן מ-<math>2^n</math>, ו-<math>r\ge2^n-2^{n-m}</math>.
+
+== דוגמאות ==
+החבורה <math>SL_2(\mathbb F_3)</math> היא 3-פתירה (למעשה פתירה), ויש לה הצגה דו-ממדית מובנת מאליה מעל שדה ממאפיין <math>p=3</math>, שבה לאיברים מסדר 3 יש פולינום מינימלי <math>(X-1)^2</math>, כלומר <math>r=3-1</math>. זהו המקרה החריג השני: 3 ראשוני פרמה, וחבורת הסילו ה-2 היא [[חבורת הקווטרניונים]], שאינה אבלית.
+
+הקוד בונה את <math>SL_2(\mathbb F_3)</math> (24 איברים) ובודק שלכל 8 האיברים מסדר 3 <math>r=2</math>, שחבורת הסילו ה-2 מסדר 8 אינה אבלית ושאין תת-חבורה נורמלית מסדר חזקה של 3. לעומת זאת, ב-<math>GL_2(\mathbb F_2)\cong S_3</math> לאיברים מסדר 2 <math>r=2=p^n</math>, המקרה הרגיל. ההנחה <math>O_p(G)=1</math> הכרחית: בחבורה האוניפוטנטית מסדר 5 מעל <math>\mathbb F_5</math> מתקיים <math>r=2<5</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Hall-Higman: for x of order p^n in a p-solvable group with O_p(G) = 1 acting faithfully in characteristic p,
+# the minimal polynomial of x is (X - 1)^r with r = p^n, or the exceptional cases.
+import itertools
+import numpy as np
+
+def closure(gens, p):
+    key = lambda M: tuple(M.flatten() % p)
+    seen = {key(g): g % p for g in gens}; frontier = list(seen.values())
+    while frontier:
+        new = []
+        for A in frontier:
+            for g in gens:
+                B = (A @ g) % p
+                if key(B) not in seen: seen[key(B)] = B; new.append(B)
+        frontier = new
+    return list(seen.values())
+def order(M, p):
+    I = np.eye(M.shape[0], dtype=int); A = M.copy(); k = 1
+    while not np.array_equal(A % p, I): A = (A @ M) % p; k += 1
+    return k
+def r_exponent(M, p):
+    """smallest r with (M - I)^r = 0 mod p"""
+    n = M.shape[0]; N = (M - np.eye(n, dtype=int)) % p; P = np.eye(n, dtype=int); r = 0
+    while P.any(): P = (P @ N) % p; r += 1
+    return r
+def is_abelian(G, p): return all(np.array_equal((A @ B) % p, (B @ A) % p) for A in G for B in G)
+def normal_p_subgroup_trivial(G, p):
+    """O_p(G) = 1, i.e. G has no nontrivial normal p-subgroup: every nontrivial normal p-subgroup would contain the normal
+    closure of one of its p-elements, so it suffices that no p-element has a normal closure of p-power order."""
+    key = lambda M: tuple(M.flatten() % p)
+    I = np.eye(G[0].shape[0], dtype=int)
+    for x in G:
+        o = order(x, p)
+        if o == 1 or o % p or (o & (o - 1) and p == 2): continue
+        conj = [(g @ x @ np.round(np.linalg.inv(g) * round(np.linalg.det(g))).astype(int) * pow(round(np.linalg.det(g)) % p, -1, p)) % p for g in G]
+        N = closure(conj + [I], p)
+        size = len(N)
+        while size % p == 0: size //= p
+        if size == 1 and len(N) > 1: return False
+    return True
+
+p = 3
+SL2F3 = closure([np.array([[1, 1], [0, 1]]), np.array([[0, -1], [1, 0]])], p)
+syl2 = [A for A in SL2F3 if order(A, p) in (1, 2, 4)]
+print("SL_2(F_3): order %d; elements of order 3: %d, all with minimal polynomial (X - 1)^%s; r = 3 - 1 = p^n - p^(n-1)" % (
+    len(SL2F3), sum(1 for A in SL2F3 if order(A, p) == 3), {r_exponent(A, p) for A in SL2F3 if order(A, p) == 3}))
+print("   Sylow 2-subgroup: order %d, abelian: %s (quaternion group); O_3 = 1: %s; 3 is a Fermat prime (2^1 + 1)" % (
+    len(syl2), is_abelian(syl2, p), normal_p_subgroup_trivial(SL2F3, p)))
+# the generic case r = p^n: S_3 = GL_2(F_2) acting on F_2^2
+p = 2
+GL2F2 = closure([np.array([[1, 1], [0, 1]]), np.array([[0, 1], [1, 1]])], p)
+print("GL_2(F_2) = S_3: order %d; elements of order 2 have r = %s = 2^1; O_2 = 1: %s" % (
+    len(GL2F2), {r_exponent(A, p) for A in GL2F2 if order(A, p) == 2}, normal_p_subgroup_trivial(GL2F2, p)))
+# a p-group alone has O_p(G) = G, so the hypothesis O_p(G) = 1 matters: the unipotent group {[1, a; 0, 1]} over F_5 has r = 2 < 5
+U = closure([np.array([[1, 1], [0, 1]])], 5)
+print("unipotent group of order 5 over F_5: r = %s < 5 = p^n, but here O_5(G) = G, so the theorem does not apply" % {r_exponent(A, 5) for A in U if order(A, 5) == 5})
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+SL_2(F_3): order 24; elements of order 3: 8, all with minimal polynomial (X - 1)^{2}; r = 3 - 1 = p^n - p^(n-1)
+   Sylow 2-subgroup: order 8, abelian: False (quaternion group); O_3 = 1: True; 3 is a Fermat prime (2^1 + 1)
+GL_2(F_2) = S_3: order 6; elements of order 2 have r = {2} = 2^1; O_2 = 1: True
+unipotent group of order 5 over F_5: r = {2} < 5 = p^n, but here O_5(G) = G, so the theorem does not apply
+</pre></div>
+
+== ראו גם ==
+* [[בעיית ברנסייד]]
+* [[משפטי סילו]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:משפטים בתורת החבורות]]

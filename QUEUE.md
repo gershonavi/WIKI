@@ -501,7 +501,7 @@ Additive number theory:
 - [x] Gregory coefficients
 - [ ] Grothendieck–Teichmüller group
 - [x] Half-period ratio
-- [ ] Hall–Higman theorem
+- [x] Hall–Higman theorem
 - [ ] Haran's diamond theorem
 - [x] Harmonic number (קיים: הסדרה ההרמונית)
 - [ ] Hodge–Arakelov theory
