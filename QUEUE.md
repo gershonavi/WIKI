@@ -682,7 +682,7 @@ Additive number theory:
 - [ ] Higher residuosity problem
 - [ ] Korkine–Zolotarev lattice basis reduction algorithm
 - [ ] Lattice reduction
-- [ ] Lenstra–Lenstra–Lovász lattice basis reduction algorithm
+- [x] Lenstra–Lenstra–Lovász lattice basis reduction algorithm
 - [ ] Quadratic residuosity problem
 - [ ] Table of costs of operations in elliptic curves
 - [x] Chain sequence

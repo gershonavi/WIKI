@@ -1,0 +1,139 @@
+'''אלגוריתם LLL''' (על שם '''לנסטרה–לנסטרה–לובאס''', באנגלית: '''Lenstra–Lenstra–Lovász lattice basis reduction algorithm''') הוא אלגוריתם לצמצום בסיס של סריג הרץ בזמן פולינומי. האלגוריתם הומצא ב-1982 על ידי ארייה לנסטרה, הנדריק לנסטרה ו[[לסלו לובאס]].{{הערה|name=lll|1=<span dir="ltr">A. K. Lenstra, H. W. Lenstra Jr., L. Lovász, Factoring polynomials with rational coefficients, Mathematische Annalen 261 (1982), 515–534.</span>|כיווון=שמאל}} בהינתן בסיס <math>\mathbf B=\{\mathbf b_1,\dots,\mathbf b_d\}</math> בעל קואורדינטות שלמות ב-<math>\mathbb Z^n</math> של [[סריג (גאומטריה)|סריג]] <math>L</math>, כאשר <math>d\le n</math>, האלגוריתם מחשב בסיס '''מצומצם-LLL''' – בסיס של וקטורים קצרים ו"כמעט אורתוגונליים" – בזמן <math>O(d^5n\log^3B)</math>, כאשר <math>B</math> הוא האורך האוקלידי הגדול ביותר של וקטור בבסיס.{{הערה|name=gal|1=<span dir="ltr">S. Galbraith, Mathematics of Public Key Cryptography, Cambridge (2012), chapter 17; P. Q. Nguyen, D. Stehlé, An LLL algorithm with quadratic complexity, SIAM J. Comput. 39 (2009), 874–903.</span>|כיווון=שמאל}}
+
+השימושים המקוריים של האלגוריתם היו אלגוריתמים בזמן פולינומי לפירוק פולינומים עם מקדמים רציונליים, למציאת קירובים רציונליים סימולטניים למספרים ממשיים ולפתרון בעיית התכנון הלינארי בשלמים בממד קבוע.
+
+== בסיס מצומצם-LLL ==
+יהי <math>\mathbf B=\{\mathbf b_1,\dots,\mathbf b_n\}</math> בסיס, ויהי <math>\mathbf B^*=\{\mathbf b_1^*,\dots,\mathbf b_n^*\}</math> הבסיס האורתוגונלי המתקבל ממנו ב[[תהליך גרם-שמידט]] (ללא נרמול), עם המקדמים
+:<math>\mu_{i,j}=\frac{\langle\mathbf b_i,\mathbf b_j^*\rangle}{\langle\mathbf b_j^*,\mathbf b_j^*\rangle},\qquad 1\le j\lt i\le n,</math>
+כך ש-<math>\mathbf b_i=\mathbf b_i^*+\sum_{j\lt i}\mu_{i,j}\mathbf b_j^*</math>. הבסיס נקרא '''מצומצם-LLL''' עם פרמטר <math>\delta\in(1/4,1]</math> אם מתקיימים שני תנאים:
+* '''צמצום גודל''': <math>|\mu_{i,j}|\le1/2</math> לכל <math>1\le j\lt i\le n</math>.
+* '''תנאי לובאס''': <math>\delta\|\mathbf b_{k-1}^*\|^2\le\|\mathbf b_k^*\|^2+\mu_{k,k-1}^2\|\mathbf b_{k-1}^*\|^2</math> לכל <math>2\le k\le n</math>.
+
+ערך גדול יותר של <math>\delta</math> נותן צמצום חזק יותר. במאמר המקורי נבחר <math>\delta=3/4</math>. הצמצום מוגדר היטב גם עבור <math>\delta=1</math>, אך זמן הריצה הפולינומי מובטח רק עבור <math>\delta\in(1/4,1)</math>.
+
+לא ידוע אלגוריתם יעיל לחישוב בסיס שבו וקטורי הבסיס קצרים ככל האפשר בסריגים מממד גדול מ-4. אולם בסיס מצומצם-LLL הוא "כמעט" קצר ככל האפשר: יש חסמים מוחלטים <math>c_i\gt1</math> כך שהווקטור הראשון בבסיס ארוך לכל היותר פי <math>c_1</math> מהווקטור הקצר ביותר בסריג, הווקטור השני ארוך לכל היותר פי <math>c_2</math> מהמינימום העוקב השני, וכן הלאה.
+
+== תכונות ==
+יהי <math>\mathbf B</math> בסיס מצומצם-LLL עם פרמטר <math>\delta</math> של סריג <math>\mathcal L</math>, ויהי <math>\lambda_1(\mathcal L)</math> אורך הווקטור הקצר ביותר השונה מאפס בסריג. אז:
+* <math>\|\mathbf b_1\|\le\left(2/\sqrt{4\delta-1}\right)^{n-1}\lambda_1(\mathcal L)</math>; בפרט, עבור <math>\delta=3/4</math> מתקבל <math>\|\mathbf b_1\|\le2^{(n-1)/2}\lambda_1(\mathcal L)</math>.
+* <math>\|\mathbf b_1\|\le\left(2/\sqrt{4\delta-1}\right)^{(n-1)/2}\det(\mathcal L)^{1/n}</math>; עבור <math>\delta=3/4</math>: <math>\|\mathbf b_1\|\le2^{(n-1)/4}\det(\mathcal L)^{1/n}</math>.
+* עבור <math>\delta=3/4</math>: <math>\prod_{i=1}^n\|\mathbf b_i\|\le2^{n(n-1)/4}\det(\mathcal L)</math>.
+
+== האלגוריתם ==
+התיאור הבא מבוסס על הספר של הופשטיין, פייפר וסילברמן (עם התיקונים מרשימת הטעויות שלו).{{הערה|name=hps|1=<span dir="ltr">J. Hoffstein, J. Pipher, J. H. Silverman, An Introduction to Mathematical Cryptography, Springer (2008), Theorem 6.68, with errata.</span>|כיווון=שמאל}} הקלט הוא בסיס <math>\mathbf b_1,\dots,\mathbf b_n\in\mathbb Z^m</math> ופרמטר <math>1/4\lt\delta\lt1</math> (לרוב <math>\delta=3/4</math>).
+# מחשבים את <math>\mathbf B^*</math> ואת המקדמים <math>\mu_{i,j}</math>, ומציבים <math>k=2</math>.
+# כל עוד <math>k\le n</math>:
+## עבור <math>j=k-1,k-2,\dots,1</math>: אם <math>|\mu_{k,j}|\gt1/2</math>, מחליפים את <math>\mathbf b_k</math> ב-<math>\mathbf b_k-\lfloor\mu_{k,j}\rceil\mathbf b_j</math> (עיגול לשלם הקרוב) ומעדכנים את המקדמים.
+## אם <math>\|\mathbf b_k^*\|^2\ge(\delta-\mu_{k,k-1}^2)\|\mathbf b_{k-1}^*\|^2</math> (תנאי לובאס), מגדילים את <math>k</math> ב-1.
+## אחרת, מחליפים את <math>\mathbf b_k</math> ו-<math>\mathbf b_{k-1}</math>, מעדכנים את <math>\mathbf B^*</math>, ומציבים <math>k=\max(k-1,2)</math>.
+# מחזירים את הבסיס המצומצם.
+
+== דוגמאות ==
+=== דוגמה ב-<math>\mathbb Z^3</math> ===
+נניח שבסיס הסריג נתון על ידי עמודות המטריצה
+:<math>\begin{pmatrix}1&-1&3\\1&0&5\\1&2&6\end{pmatrix};</math>
+אז הבסיס המצומצם הוא העמודות של
+:<math>\begin{pmatrix}0&1&-1\\1&0&0\\0&1&2\end{pmatrix},</math>
+שהוא מצומצם-גודל ומקיים את תנאי לובאס, ולכן מצומצם-LLL (בדקנו בחישוב עם <math>\delta=3/4</math>).{{הערה|name=bosma|1=<span dir="ltr">W. Bosma, 4. LLL, lecture notes (Radboud University Nijmegen).</span>|כיווון=שמאל}}
+
+=== מציאת יחס שלם ===
+האלגוריתם הוא הבסיס לאחד מאלגוריתמי היחס השלם. נניח שמשערים ש-<math>r=1.618034</math> הוא קירוב (מעוגל מעט) לשורש של משוואה ריבועית לא ידועה עם מקדמים שלמים. מפעילים את LLL על הסריג ב-<math>\mathbb R^4</math> הנפרש על ידי <math>[1,0,0,10000r^2]</math>, <math>[0,1,0,10000r]</math> ו-<math>[0,0,1,10000]</math>. הווקטור הראשון בבסיס המצומצם הוא צירוף לינארי שלם של שלושת אלה, ולכן הוא מהצורה <math>[a,b,c,10000(ar^2+br+c)]</math>; וקטור כזה "קצר" רק אם <math>a,b,c</math> קטנים ו-<math>ar^2+br+c</math> קטן עוד יותר. לכן שלושת הרכיבים הראשונים הם כנראה המקדמים של הפולינום. במקרה זה LLL מוצא את הווקטור <math>[1,-1,-1,0.00025]</math> (עד כדי סימן; הרכיב האחרון הוא <math>-0.00025156</math>), ואכן לפולינום <math>x^2-x-1</math> יש שורש השווה ל[[יחס הזהב]] <math>1.6180339887\ldots</math> (בדקנו בחישוב). באותה דרך, מתוך 30 ספרות של <math>\sqrt2+\sqrt3</math>, האלגוריתם משחזר את הפולינום המינימלי <math>x^4-10x^2+1</math> (בדקנו בחישוב).
+
+== שימושים ==
+שימוש מוצלח מוקדם של האלגוריתם היה בהפרכת [[השערת מרטנס]] על ידי [[אנדרו אודליצקו]] והרמן טה רילה ב-1985.{{הערה|name=or|1=<span dir="ltr">A. M. Odlyzko, H. J. J. te Riele, Disproof of the Mertens conjecture, J. reine angew. Math. 357 (1985), 138–160.</span>|כיווון=שמאל}} לאלגוריתם שימושים רבים נוספים, בהם אלגוריתמי גילוי באותות MIMO ו[[קריפטואנליזה]] של שיטות [[הצפנת מפתח ציבורי]]: הצפנות מבוססות [[בעיית תרמיל הגב]], [[RSA]] בהגדרות מסוימות, [[NTRU]] ועוד. האלגוריתם מאפשר למצוא פתרונות בשלמים לבעיות רבות.
+
+האלגוריתם הוכלל גם לחוגים אוקלידיים ולסדרים;{{הערה|name=nap|1=<span dir="ltr">H. Napias, A generalization of the LLL algorithm over euclidean rings or orders, J. Théor. Nombres Bordeaux 8 (1996), 387–396.</span>|כיווון=שמאל}} למשל, יש דוגמאות לצמצום-LLL של בסיס מעל השלמים הגאוסיים <math>\mathbb Z[i]</math>.
+
+== מימושים ==
+האלגוריתם ממומש בין השאר ב-fpLLL, ב-FLINT (fmpz_lll), ב-GAP (LLLReducedBasis), ב-Magma, ב-Maple, ב-Mathematica (LatticeReduce), ב-NTL, ב-PARI/GP (qflll) וב-SageMath. קיימת גם הוכחת נכונות פורמלית ב-Isabelle/HOL.
+
+== קוד ==
+מימוש מדויק ב[[מספר רציונלי|מספרים רציונליים]], הבודק את שתי הדוגמאות ואת תנאי ההגדרה:
+<div dir="ltr"><pre>
+from fractions import Fraction as F
+from math import floor, isqrt
+import random
+
+def dot(u, v):
+    return sum(a * b for a, b in zip(u, v))
+
+def gram_schmidt(B):
+    Bs, mu = [], [[F(0)] * len(B) for _ in B]
+    for i, b in enumerate(B):
+        v = [F(x) for x in b]
+        for j in range(i):
+            mu[i][j] = dot(b, Bs[j]) / dot(Bs[j], Bs[j])
+            v = [x - mu[i][j] * y for x, y in zip(v, Bs[j])]
+        Bs.append(v)
+    return Bs, mu
+
+def lll(B, delta=F(3, 4)):
+    B = [list(b) for b in B]
+    n, k = len(B), 1
+    Bs, mu = gram_schmidt(B)
+    while k < n:
+        for j in range(k - 1, -1, -1):
+            if abs(mu[k][j]) > F(1, 2):
+                q = floor(mu[k][j] + F(1, 2))
+                B[k] = [x - q * y for x, y in zip(B[k], B[j])]
+                Bs, mu = gram_schmidt(B)
+        if dot(Bs[k], Bs[k]) >= (delta - mu[k][k - 1] ** 2) * dot(Bs[k - 1], Bs[k - 1]):
+            k += 1
+        else:
+            B[k], B[k - 1] = B[k - 1], B[k]
+            Bs, mu = gram_schmidt(B)
+            k = max(k - 1, 1)
+    return B
+
+def is_lll_reduced(B, delta=F(3, 4)):
+    Bs, mu = gram_schmidt(B)
+    size = all(abs(mu[i][j]) <= F(1, 2) for i in range(len(B)) for j in range(i))
+    lovasz = all(delta * dot(Bs[k-1], Bs[k-1]) <= dot(Bs[k], Bs[k]) + mu[k][k-1] ** 2 * dot(Bs[k-1], Bs[k-1])
+                 for k in range(1, len(B)))
+    return size and lovasz
+
+# example in Z^3: basis vectors are the columns
+R = lll([(1, 1, 1), (-1, 0, 2), (3, 5, 6)])
+print("reduced basis (columns):", R, " LLL-reduced:", is_lll_reduced(R))
+
+# integer relation for r = 1.618034
+r = F("1.618034")
+R = lll([(1, 0, 0, 10000 * r * r), (0, 1, 0, 10000 * r), (0, 0, 1, 10000)])
+print("first vector:", [str(x) for x in R[0]], "=", [float(x) for x in R[0]])
+
+# minimal polynomial of sqrt(2) + sqrt(3) from 30 digits
+from mpmath import mp, sqrt
+mp.dps = 40
+x = F(str(mp.nstr(sqrt(2) + sqrt(3), 30)))
+C = 10 ** 20
+rows = [[1 if j == i else 0 for j in range(5)] + [round(C * x ** (4 - i))] for i in range(5)]
+v = lll(rows)[0]
+print("coefficients of x^4..x^0:", v[:5])
+
+# random check of the bound |b1|^2 <= 2^(n-1) * lambda_1^2 in dimension 3
+random.seed(1)
+worst = 0
+for _ in range(200):
+    B = [[random.randint(-30, 30) for _ in range(3)] for _ in range(3)]
+    Bs, _ = gram_schmidt(B)
+    if any(dot(b, b) == 0 for b in Bs):
+        continue
+    b1 = lll(B)[0]
+    lam = min(dot(v, v) for c in [(a, b, c) for a in range(-6, 7) for b in range(-6, 7) for c in range(-6, 7)] if any(c)
+              for v in [[c[0]*B[0][t] + c[1]*B[1][t] + c[2]*B[2][t] for t in range(3)]])
+    worst = max(worst, F(dot(b1, b1), lam))
+print("max |b1|^2 / lambda_1^2 over 200 random lattices:", worst, "(bound 2^(n-1) = 4)")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+reduced basis (columns): [[0, 1, 0], [1, 0, 1], [-1, 0, 2]]  LLL-reduced: True
+first vector: ['-1', '1', '1', '-6289/25000000'] = [-1.0, 1.0, 1.0, -0.00025156]
+coefficients of x^4..x^0: [1, 0, -10, 0, 1]
+max |b1|^2 / lambda_1^2 over 200 random lattices: 593/419 (bound 2^(n-1) = 4)
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:גאומטריה של מספרים]]
