@@ -924,7 +924,7 @@ Additive number theory:
 - [ ] Birch–Tate conjecture
 - [ ] Broken diagonal
 - [ ] Continued fraction factorization
-- [ ] Dudley triangle
+- [x] Dudley triangle
 - [ ] Fundamental theorem of ideal theory in number fields
 - [ ] Gaussian rational
 - [ ] Gras conjecture

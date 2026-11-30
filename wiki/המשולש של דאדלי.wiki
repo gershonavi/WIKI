@@ -1,0 +1,65 @@
+ב[[מתמטיקה]], '''המשולש של דאדלי''' (באנגלית: '''Dudley triangle''') הוא מערך משולש של מספרים שלמים שהגדיר אנדרווד דאדלי ב-1987.{{הערה|name=d|1=<span dir="ltr">U. Dudley, Problem 1277, Mathematics Magazine 60 (1987), no. 5, p. 328.</span>|כיווון=שמאל}} שורותיו הראשונות הן
+<pre style="display:inline-block">
+        2
+      2   2
+    2   1   2
+  2   0   0   2
+2   6   5   6   2
+</pre>
+({{OEIS|A036238}}). דאדלי הציג כמה שורות של המשולש ואתגר את הקוראים למצוא את השורה הבאה. את האתגר פתר J. G. Mauldon, שהציע שני פתרונות שונים.{{הערה|name=m|1=<span dir="ltr">J. G. Mauldon, Solution to problem 1277, Mathematics Magazine 61 (1988), no. 5, p. 316.</span>|כיווון=שמאל}} באחד מהם, המספר בצומת של האלכסון ה-<math>m</math> והאלכסון ה-<math>n</math> (כאשר בראש המשולש <math>m=n=1</math>) נתון על ידי הנוסחה{{הערה|name=p|1=<span dir="ltr">C. A. Pickover, Wonders of Numbers, Oxford University Press (2003), chapter 59, pp. 144–145.</span>|כיווון=שמאל}}
+:<math>a(n,m)=\left(m^2+mn+n^2-1\right)\bmod(n+m+1).</math>
+
+== תכונות ==
+מכיוון ש-<math>m+n\equiv-1\pmod{m+n+1}</math>, מתקיים <math>m^2+mn+n^2-1=(m+n)^2-mn-1\equiv-mn</math>, ולכן הנוסחה שקולה לנוסחה הפשוטה יותר
+:<math>a(n,m)=(-mn)\bmod(m+n+1).</math>
+מכאן נובע שהמשולש סימטרי, שבשתי השפות שלו מופיע תמיד 2 (כי <math>-m\equiv2\pmod{m+2}</math>), ושהאלכסון ה-<math>k</math> קבוע החל ממקום מסוים, ושווה ל-<math>k(k+1)</math>: מתקיים <math>-km=k(k+1)-k(m+k+1)</math>, ולכן <math>a(k,m)=k(k+1)</math> לכל <math>m>k^2</math>. כך האלכסונים מתייצבים על 2, 6, 12, 20, ..., כפי שאפשר לראות בשורות הבאות של המשולש.
+
+== קוד ==
+<div dir="ltr"><pre>
+def a(n, m):
+    return (m * m + m * n + n * n - 1) % (n + m + 1)
+
+rows = [[a(n, r + 1 - n) for n in range(1, r + 1)] for r in range(1, 15)]
+w = len(" ".join("%2d" % v for v in rows[-1]))
+for row in rows:
+    print(" ".join("%2d" % v for v in row).center(w))
+print("as a sequence (read by rows):", [v for row in rows[:7] for v in row])
+# since m + n = -1 (mod m + n + 1), we get m^2 + mn + n^2 - 1 = (m + n)^2 - mn - 1 = -mn (mod m + n + 1)
+print("a(n, m) = (-m n) mod (m + n + 1) for all m, n < 300:",
+      all(a(n, m) == (-m * n) % (m + n + 1) for n in range(1, 300) for m in range(1, 300)))
+print("both edges are always 2:", all(a(1, m) == 2 and a(m, 1) == 2 for m in range(1, 1000)))
+print("the triangle is symmetric:", all(a(n, m) == a(m, n) for n in range(1, 300) for m in range(1, 300)))
+# the k-th diagonal is eventually constant, equal to k(k+1): -k m = k(k+1) - k(m+k+1)
+print("diagonal k equals k(k+1) once m > k^2:", all(a(k, m) == k * (k + 1) for k in range(1, 40) for m in range(k * k + 1, 400)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+                     2                   
+                   2  2                  
+                  2  1  2                
+                2  0  0  2               
+               2  6  5  6  2             
+             2  6  4  4  6  2            
+            2  6  3  2  3  6  2          
+          2  6  2  0  0  2  6  2         
+         2  6  1  9  8  9  1  6  2       
+       2  6  0  8  6  6  8  0  6  2      
+      2  6 12  7  4  3  4  7 12  6  2    
+    2  6 12  6  2  0  0  2  6 12  6  2   
+   2  6 12  5  0 12 11 12  0  5 12  6  2 
+ 2  6 12  4 14 10  8  8 10 14  4 12  6  2
+as a sequence (read by rows): [2, 2, 2, 2, 1, 2, 2, 0, 0, 2, 2, 6, 5, 6, 2, 2, 6, 4, 4, 6, 2, 2, 6, 3, 2, 3, 6, 2]
+a(n, m) = (-m n) mod (m + n + 1) for all m, n < 300: True
+both edges are always 2: True
+the triangle is symmetric: True
+diagonal k equals k(k+1) once m > k^2: True
+</pre></div>
+
+== ראו גם ==
+* [[משולש פסקל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:חשבון מודולרי]]
