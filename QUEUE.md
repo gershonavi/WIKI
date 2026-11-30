@@ -658,7 +658,7 @@ Additive number theory:
 - [ ] Waldspurger formula
 - [x] 6174 (קיים: קבוע קפרקר)
 - [ ] Arboreal Galois representation
-- [ ] Arithmetic billiards
+- [x] Arithmetic billiards
 - [x] Dudeney number
 - [ ] Eventually stable polynomial
 - [x] Factorion
