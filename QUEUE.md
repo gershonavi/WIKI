@@ -1036,7 +1036,7 @@ Additive number theory:
 - [x] Rational reconstruction (mathematics)
 - [x] Halton sequence
 - [ ] Quasi-Monte Carlo method
-- [ ] Sobol sequence
+- [x] Sobol sequence
 - [x] Erdős–Anning theorem
 - [x] Harborth's conjecture
 - [ ] Heronian triangle

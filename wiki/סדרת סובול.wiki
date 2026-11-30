@@ -1,0 +1,146 @@
+'''סדרות סובול''' (באנגלית: '''Sobol' sequences''', נקראות גם סדרות <math>LP_\tau</math> או סדרות <math>(t,s)</math> בבסיס 2) הן סוג של [[סדרה בעלת אי-התאמה נמוכה]] (סדרה קוואזי-אקראית). הן הוצגו לראשונה על ידי המתמטיקאי הרוסי איליה סובול ב-1967.{{הערה|name=s67|1=<span dir="ltr">I. M. Sobol', Distribution of points in a cube and approximate evaluation of integrals, Zh. Vych. Mat. Mat. Fiz. 7 (1967), 784–802.</span>|כיווון=שמאל}} הסדרות משתמשות בבסיס 2 כדי ליצור חלוקות אחידות הולכות ומתעדנות של קטע היחידה, ואחר כך מסדרות מחדש את הקואורדינטות בכל ממד.
+
+== התפלגויות טובות בקוביית היחידה ==
+תהי <math>I^s=[0,1]^s</math> קוביית היחידה ה-<math>s</math>-ממדית, ותהי <math>f</math> פונקציה ממשית אינטגרבילית על <math>I^s</math>. המוטיבציה המקורית של סובול הייתה לבנות סדרה <math>x_n</math> ב-<math>I^s</math> כך ש-
+:<math>\lim_{n\to\infty}\frac1n\sum_{i=1}^nf(x_i)=\int_{I^s}f,</math>
+וההתכנסות תהיה מהירה ככל האפשר. כדי שהסכום יתכנס לאינטגרל, הנקודות צריכות למלא את <math>I^s</math> עם כמה שפחות "חורים"; תכונה טובה נוספת היא שגם ההטלות של הנקודות על פאות נמוכות-ממד של <math>I^s</math> ישאירו מעט חורים. לכן מילוי הומוגני של <math>I^s</math> בסריג אינו מתאים, כי בממדים נמוכים נקודות רבות יתלכדו ויהיו חסרות תועלת להערכת האינטגרל.
+
+התפלגויות טובות כאלה נקראות רשתות <math>(t,m,s)</math> וסדרות <math>(t,s)</math> בבסיס <math>b</math>. כדי להגדיר אותן, מגדירים תחילה '''קטע אלמנטרי''' <math>s</math>-ממדי בבסיס <math>b</math>: תת-קבוצה של <math>I^s</math> מהצורה <math>\prod_{j=1}^s\left[\tfrac{a_j}{b^{d_j}},\tfrac{a_j+1}{b^{d_j}}\right]</math>, כאשר <math>a_j,d_j</math> שלמים אי-שליליים ו-<math>a_j<b^{d_j}</math>. בהינתן שלמים <math>0\le t\le m</math>, רשת <math>(t,m,s)</math> בבסיס <math>b</math> היא סדרה של <math>b^m</math> נקודות ב-<math>I^s</math> שבכל קטע אלמנטרי בעל נפח <math>b^{t-m}</math> יש בדיוק <math>b^t</math> מהן. בהינתן שלם אי-שלילי <math>t</math>, סדרה <math>(t,s)</math> בבסיס <math>b</math> היא סדרה אינסופית של נקודות כך שלכל <math>k\ge0</math> ו-<math>m\ge t</math>, הנקודות <math>x_{kb^m},\ldots,x_{(k+1)b^m-1}</math> יוצרות רשת <math>(t,m,s)</math> בבסיס <math>b</math>.
+
+במאמרו תיאר סובול "רשתות <math>\Pi_\tau</math>" ו"סדרות <math>LP_\tau</math>", שהן רשתות <math>(t,m,s)</math> וסדרות <math>(t,s)</math> בבסיס 2. המונחים רשתות <math>(t,m,s)</math> וסדרות <math>(t,s)</math> בבסיס <math>b</math> (שנקראות גם סדרות נידררייטר) נטבעו ב-1988 על ידי הראלד נידררייטר. השם "סדרות סובול" הופיע במאמרים מאוחרים באנגלית, בהשוואה ל[[סדרת הלטון|סדרות הלטון]], פור וסדרות אחרות בעלות אי-התאמה נמוכה.
+
+== בנייה ==
+לכל ממד בוחרים פולינום פרימיטיבי <math>x^s+a_1x^{s-1}+\cdots+a_{s-1}x+1</math> מעל <math>\mathrm{GF}(2)</math> ומספרים התחלתיים אי-זוגיים <math>m_1,\ldots,m_s</math> עם <math>m_j<2^j</math>. שאר המספרים נקבעים מנוסחת הנסיגה
+:<math>m_j=2a_1m_{j-1}\oplus2^2a_2m_{j-2}\oplus\cdots\oplus2^{s-1}a_{s-1}m_{j-s+1}\oplus2^sm_{j-s}\oplus m_{j-s},</math>
+ו"מספרי הכיוון" הם <math>v_j=m_j/2^j</math>. הקואורדינטה של הנקודה ה-<math>n</math> בממד זה היא ה-XOR של המספרים <math>v_j</math> עבור הביטים <math>j</math> של <math>n</math> (או של קוד גריי שלו). בממד הראשון <math>v_j=2^{-j}</math>, ומתקבלת [[סדרת ואן דר קורפוט]].
+
+=== אלגוריתם מהיר ===
+אנטונוב וסליב הציעו מימוש יעיל יותר בעזרת [[קוד גריי]] <math>G(n)=n\oplus\lfloor n/2\rfloor</math> במקום <math>n</math>. מכיוון ש-<math>G(n)</math> נבדל מ-<math>G(n-1)</math> בביט אחד בלבד, נאמר הביט ה-<math>k</math> (מקום האפס הימני ביותר של <math>n-1</math>), מספיקה פעולת XOR אחת בכל ממד כדי לעבור מ-<math>x_{n-1}</math> ל-<math>x_n</math>: <math>x_{n,i}=x_{n-1,i}\oplus v_{k,i}</math>.
+
+== תכונות אחידות נוספות ==
+סובול הגדיר תנאי אחידות נוספים, הידועים כתכונה A ותכונה A'. לסדרה בעלת אי-התאמה נמוכה יש '''תכונה A''' אם בכל קטע בינארי (ולא בכל תת-קבוצה) באורך <math>2^d</math> של הסדרה ה-<math>d</math>-ממדית יש נקודה אחת בדיוק בכל אחת מ-<math>2^d</math> תת-הקוביות שמתקבלות מחציית קוביית היחידה בכל ממד. לסדרה יש '''תכונה A<nowiki>'</nowiki>''' אם בכל קטע בינארי באורך <math>4^d</math> יש נקודה אחת בדיוק בכל אחת מ-<math>4^d</math> תת-הקוביות שמתקבלות מחלוקת כל ממד לארבעה חלקים שווים.
+
+לסדרת סובול ה-<math>d</math>-ממדית יש תכונה A אם ורק אם <math>\det(\mathbf V_d)\equiv1\pmod2</math>, כאשר <math>\mathbf V_d</math> היא המטריצה הבינארית <math>d\times d</math> שהאיבר שלה בשורה <math>j</math> ובעמודה <math>k</math> הוא הספרה הבינארית הראשונה אחרי הנקודה של מספר הכיוון <math>v_{k,j}</math>. באופן דומה, יש לה תכונה A' אם ורק אם <math>\det(\mathbf U_d)\equiv1\pmod2</math>, כאשר <math>\mathbf U_d</math> היא המטריצה הבינארית <math>2d\times2d</math> של שתי הספרות הראשונות של <math>v_{k,j}</math>, <math>j=1,\ldots,2d</math>. שתי הבדיקות בלתי תלויות, ולכן אפשר לבנות סדרות סובול שמקיימות את שתי התכונות או רק אחת מהן.
+
+== אתחול ==
+כדי לבנות סדרת סובול יש לבחור מספרי כיוון, ויש חופש מסוים בבחירת המספרים ההתחלתיים; לכן אפשר לקבל מימושים שונים של סדרת סובול בממדים נתונים. בחירה גרועה של המספרים ההתחלתיים עלולה להקטין מאוד את יעילות הסדרה בחישוב. הבחירה הפשוטה ביותר היא "האתחול היחידתי" <math>m_{k,j}=1</math> לכל <math>k,j</math>, אבל סדרה כזו אינה מקיימת את תכונות A ו-A' כבר בממדים נמוכים. בקוד, עם הפולינומים של ג'ו וקואו, האתחול היחידתי מפר את תכונה A לראשונה בממד 6, ואילו המספרים ההתחלתיים של ג'ו וקואו מקיימים את תכונה A בכל הממדים שנבדקו (אבל לא תמיד את תכונה A').
+
+מספרי אתחול טובים לממדים שונים פורסמו על ידי כמה מחברים: סובול נתן מספרים לממדים עד 51, וברטלי ופוקס השתמשו באותה קבוצה. ג'ו וקואו פרסמו מספרי אתחול לממדים גבוהים מאוד (עד 21,201), ופיטר יקל נותן מספרים עד ממד 32 בספרו "Monte Carlo Methods in Finance". מימושים זמינים בספריות תוכנה רבות, חופשיות ומסחריות (למשל ב-SciPy, שאיתה הקוד משווה את המימוש שלו).
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np
+from itertools import product
+
+B = 30                                       # bits of precision
+# (degree s, coefficients a, initial m_1..m_s) for dimensions 2..8 (Joe-Kuo); dimension 1 is the van der Corput sequence
+JK = [(1, 0, [1]), (2, 1, [1, 3]), (3, 1, [1, 3, 1]), (3, 2, [1, 1, 1]), (4, 1, [1, 1, 3, 3]), (4, 4, [1, 3, 5, 13]), (5, 2, [1, 1, 5, 5, 17])]
+
+def directions(s, a, m):
+    """direction numbers v_1..v_B as integers scaled by 2^B (v_j = m_j / 2^j), from the primitive polynomial recurrence"""
+    m = list(m)
+    for j in range(s, B):
+        new = m[j - s] ^ (m[j - s] << s)
+        for k in range(1, s):
+            if a >> (s - 1 - k) & 1: new ^= m[j - k] << k
+        m.append(new)
+    return [m[j] << (B - j - 1) for j in range(B)]
+
+def sobol(d, N, params=JK, gray=True):
+    V = [ [1 << (B - j - 1) for j in range(B)] ] + [directions(*p) for p in params[:d - 1]]
+    X = np.zeros((N, d)); x = [0] * d
+    for n in range(N):
+        if gray:                             # Antonov-Saleev: G(n) differs from G(n-1) in the bit of the lowest zero of n-1
+            if n:
+                c = ((~(n - 1)) & n).bit_length() - 1      # position of the lowest zero bit of n - 1
+                x = [x[i] ^ V[i][c] for i in range(d)]
+            X[n] = [xi / 2 ** B for xi in x]
+        else:                                # direct: x_n = XOR of v_j over the bits j of the Gray code of n
+            g = n ^ (n >> 1)
+            row = []
+            for i in range(d):
+                acc = 0
+                for j in range(B):
+                    if g >> j & 1: acc ^= V[i][j]
+                row.append(acc / 2 ** B)
+            X[n] = row
+    return X
+
+from scipy.stats import qmc
+X = sobol(8, 1 << 12)
+print("agrees with scipy's (Joe-Kuo) unscrambled Sobol' sequence, 8 dims, 4096 points:",
+      np.array_equal(X, qmc.Sobol(d=8, scramble=False).random(1 << 12)))
+print("Gray-code update equals the direct formula:", np.array_equal(X[:1024], sobol(8, 1024, gray=False)))
+
+def is_net(P, m, t, b=2):
+    """(t, m, s)-net: every elementary box of volume b^(t-m) contains exactly b^t points"""
+    s = P.shape[1]
+    for ds in product(range(m - t + 1), repeat=s):
+        if sum(ds) != m - t: continue
+        cells = np.zeros([b ** d for d in ds], int)
+        idx = tuple((P[:, k] * b ** ds[k]).astype(int) for k in range(s))
+        np.add.at(cells, idx, 1)
+        if not (cells == b ** t).all(): return False
+    return True
+print("first 2^m points of the 2-dim sequence form a (0, m, 2)-net, m = 1..10:", all(is_net(X[:1 << m, :2], m, 0) for m in range(1, 11)))
+print("every block of 2^8 consecutive points (k 2^8 .. (k+1) 2^8 - 1) of dims 1-2 is a (0, 8, 2)-net:",
+      all(is_net(X[k << 8:(k + 1) << 8, :2], 8, 0) for k in range(16)))
+
+def property_A(params, d):
+    V = [ [1 << (B - j - 1) for j in range(B)] ] + [directions(*p) for p in params[:d - 1]]
+    M = np.array([[V[k][j] >> (B - 1) & 1 for k in range(d)] for j in range(d)]) % 2   # first binary digit of v_(k,j)
+    r = 0; M = M.copy()
+    for c in range(d):
+        piv = next((i for i in range(r, d) if M[i, c]), None)
+        if piv is None: continue
+        M[ [r, piv] ] = M[ [piv, r] ]
+        for i in range(d):
+            if i != r and M[i, c]: M[i] ^= M[r]
+        r += 1
+    return r == d
+def property_A_direct(P, d):
+    cells = set(tuple((p[:d] * 2).astype(int)) for p in P[:1 << d])
+    return len(cells) == 2 ** d
+def property_A2_direct(P, d):
+    return len(set(tuple((p[:d] * 4).astype(int)) for p in P[:4 ** d])) == 4 ** d
+unit = [(s, a, [1] * s) for s, a, _ in JK]
+print(" d  property A: Joe-Kuo (det test)  unit init. (det test)   property A': Joe-Kuo  unit init.")
+for d in range(2, 9):
+    Xu = sobol(d, 4 ** min(d, 7), params=unit); Xj = sobol(d, 4 ** min(d, 7))
+    print("%2d  %16s (%s)  %12s (%s)  %16s  %10s" % (d, property_A_direct(Xj, d), property_A(JK, d), property_A_direct(Xu, d), property_A(unit, d),
+          property_A2_direct(Xj, d) if d <= 7 else "-", property_A2_direct(Xu, d) if d <= 7 else "-"))
+
+# integration of f(x) = prod (1 + (x_i - 1/2)) over [0,1]^5 (exact value 1)
+f = lambda P: np.prod(1 + (P - 0.5), axis=1)
+rng = np.random.default_rng(0)
+for N in (2 ** 8, 2 ** 12):
+    print("N = %5d: error with Sobol' %.2e, with random points %.2e" % (N, abs(f(sobol(5, N)).mean() - 1), abs(f(rng.random((N, 5))).mean() - 1)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+agrees with scipy's (Joe-Kuo) unscrambled Sobol' sequence, 8 dims, 4096 points: True
+Gray-code update equals the direct formula: True
+first 2^m points of the 2-dim sequence form a (0, m, 2)-net, m = 1..10: True
+every block of 2^8 consecutive points (k 2^8 .. (k+1) 2^8 - 1) of dims 1-2 is a (0, 8, 2)-net: True
+ d  property A: Joe-Kuo (det test)  unit init. (det test)   property A': Joe-Kuo  unit init.
+ 2              True (True)          True (True)              True        True
+ 3              True (True)          True (True)              True        True
+ 4              True (True)          True (True)             False       False
+ 5              True (True)          True (True)              True        True
+ 6              True (True)         False (False)             False        True
+ 7              True (True)          True (True)             False        True
+ 8              True (True)          True (True)                 -           -
+N =   256: error with Sobol' 1.30e-02, with random points 3.12e-02
+N =  4096: error with Sobol' 6.16e-04, with random points 4.03e-03
+</pre></div>
+
+== ראו גם ==
+* [[סדרה בעלת אי-התאמה נמוכה]]
+* [[סדרת הלטון]]
+* [[סדרת ואן דר קורפוט]]
+* [[שיטת מונטה קרלו]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האנליטית]]
