@@ -869,7 +869,7 @@ Additive number theory:
 - [ ] 509,203
 - [x] 3511
 - [x] 65,537
-- [ ] 294,001
+- [x] 294,001
 - [ ] Bi-twin chain
 - [ ] Division lattice
 - [ ] Industrial-grade prime

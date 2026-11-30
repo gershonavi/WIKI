@@ -1,0 +1,63 @@
+'''294001''' (מאתיים תשעים וארבעה אלף ואחת) הוא ה[[מספר טבעי|מספר הטבעי]] שבא אחרי 294000 ולפני 294002.{{הערה|name=wp|1=<span dir="ltr">294,001, English Wikipedia; Delicate prime, English Wikipedia; E. W. Weisstein, "Weakly Prime", MathWorld; OEIS A050249.</span>|כיווון=שמאל}}
+
+== במתמטיקה ==
+294001 הוא [[מספר ראשוני]], והוא הקטן ביותר מבין ה'''ראשוניים העדינים''' (נקראים גם "ראשוניים חלשים") בבסיס 10: ראשוניים שאם מחליפים ספרה אחת כלשהי שלהם בכל ספרה אחרת, תמיד מתקבל מספר פריק. כלומר, כל 54 המספרים
+:<math>094001,\ 194001,\ 394001,\ \dots,\ 294008,\ 294009,</math>
+המתקבלים משינוי ספרה אחת (6 מקומות, ובכל מקום 9 ספרות חלופיות), הם פריקים. ההגדרה המקובלת מתירה להחליף גם את הספרה הראשונה ב-0, ואז מתייחסים למחרוזת כמספר לאחר השמטת האפס המוביל.
+
+הראשוניים העדינים הבאים הם 505447, 584141, 604171, 971767, 1062599, … (סדרה A050249 ב-OEIS). מספרם עד <math>10^6, 10^7, 10^8</math> הוא 5, 35 ו-334 (בדקנו בחישוב עבור <math>10^6</math> ו-<math>10^7</math>).
+
+== ראשוניים עדינים ==
+ב-1978 שאל מורי קלמקין אם קיימים ראשוניים כאלה, ופאל ארדש הוכיח שיש אינסוף ראשוניים עדינים בכל בסיס. [[טרנס טאו]] הראה ב-2011 שלמעשה, בכל בסיס קבוע, שיעור חיובי מן הראשוניים הם עדינים. בבסיסים אחרים, הראשוניים העדינים הקטנים ביותר הם: <math>1111111_2=127</math>, <math>2_3=2</math>, <math>11311_4=373</math>, <math>313_5=83</math>, <math>334155_6=28151</math>, <math>436_7=223</math>, <math>14103_8=6211</math>, <math>3738_9=2789</math>.{{הערה|1=<span dir="ltr">T. Tao, A remark on primality testing and decimal expansions, J. Aust. Math. Soc. 91 (2011); M. Filaseta, J. Southwick, Primes that become composite after changing an arbitrary digit, Math. Comp. 90 (2021), 979–993.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, primerange
+
+def digits(n, b):
+    d = []
+    while n:
+        d.append(n % b)
+        n //= b
+    return d                                   # least significant first
+
+def is_delicate(p, b=10):
+    d = digits(p, b)
+    for i, di in enumerate(d):
+        w = b ** i
+        for e in range(b):
+            if e != di and isprime(p + (e - di) * w):
+                return False
+    return True
+
+p = 294001
+changed = [p + (e - di) * 10 ** i for i, di in enumerate(digits(p, 10)) for e in range(10) if e != di]
+print("294001 prime:", isprime(p), "; changed numbers:", len(changed), "; any prime among them:", any(map(isprime, changed)))
+delicate = [q for q in primerange(2, 10 ** 7) if is_delicate(q)]
+print("delicate primes below 10^6:", [q for q in delicate if q < 10 ** 6], "; count below 10^7:", len(delicate))
+
+def to_base(n, b):
+    return "".join(str(x) for x in reversed(digits(n, b)))
+for b in range(2, 11):
+    q = next(q for q in primerange(2, 10 ** 6) if is_delicate(q, b))
+    print("smallest delicate prime in base %2d: %s_%d = %d" % (b, to_base(q, b), b, q))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+294001 prime: True ; changed numbers: 54 ; any prime among them: False
+delicate primes below 10^6: [294001, 505447, 584141, 604171, 971767] ; count below 10^7: 35
+smallest delicate prime in base  2: 1111111_2 = 127
+smallest delicate prime in base  3: 2_3 = 2
+smallest delicate prime in base  4: 11311_4 = 373
+smallest delicate prime in base  5: 313_5 = 83
+smallest delicate prime in base  6: 334155_6 = 28151
+smallest delicate prime in base  7: 436_7 = 223
+smallest delicate prime in base  8: 14103_8 = 6211
+smallest delicate prime in base  9: 3738_9 = 2789
+smallest delicate prime in base 10: 294001_10 = 294001
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
