@@ -629,7 +629,7 @@ Additive number theory:
 - [x] Euler system
 - [x] Explicit reciprocity law
 - [x] Finite extensions of local fields
-- [ ] Fontaine's period rings
+- [x] Fontaine's period rings
 - [x] Genus character
 - [x] Greenberg's conjectures
 - [ ] Group cohomology

@@ -1,0 +1,66 @@
+ב[[מתמטיקה]], '''חוגי התקופות של פונטן''' (באנגלית: '''Fontaine's period rings''') הם אוסף של חוגים קומוטטיביים, שהגדיר לראשונה ז'אן-מארק פונטן,{{הערה|<span dir="ltr">J.-M. Fontaine, Sur certains types de représentations p-adiques du groupe de Galois d'un corps local; construction d'un anneau de Barsotti–Tate, Annals of Mathematics 115 (1982), 529–577.</span>|כיווון=שמאל}} ומשמשים לסיווג של [[הצגת גלואה|הצגות גלואה]] <math>p</math>-אדיות. הם הכלי המרכזי של תורת הודג' ה-<math>p</math>-אדית.
+
+== החוג B<sub>dR</sub> ==
+החוג <math>\mathbf B_{dR}</math> מוגדר כך. יהי <math>\mathbb C_p</math> ההשלמה של <math>\overline{\mathbb Q_p}</math>, ויהי
+:<math>\tilde{\mathbf E}^+ = \varprojlim_{x \mapsto x^p} \mathcal O_{\mathbb C_p}/(p).</math>
+איבר של <math>\tilde{\mathbf E}^+</math> הוא סדרה <math>(x_1, x_2, \ldots)</math> של איברים <math>x_i \in \mathcal O_{\mathbb C_p}/(p)</math> כך ש-<math>x_{i+1}^p \equiv x_i \pmod p</math>. יש העתקת היטל טבעית <math>f: \tilde{\mathbf E}^+ \to \mathcal O_{\mathbb C_p}/(p)</math> הנתונה על ידי <math>f(x_1, x_2, \ldots) = x_1</math>. יש גם העתקה כפלית (אך לא חיבורית) <math>t: \tilde{\mathbf E}^+ \to \mathcal O_{\mathbb C_p}</math> המוגדרת על ידי
+:<math>t(x_1, x_2, \ldots) = \lim_{i\to\infty} \tilde x_i^{\,p^{i-1}},</math>
+כאשר <math>\tilde x_i</math> הרמות שרירותיות של <math>x_i</math> ל-<math>\mathcal O_{\mathbb C_p}</math>.{{הערה|בערך האנגלי המעריך בנוסחה הוא <math>p^i</math>. עם מספור שמתחיל ב-<math>x_1</math> (כמו בערך), הגבול של <math>\tilde x_i^{p^i}</math> הוא הרמה של <math>x_1^p</math> ולא של <math>x_1</math>, ואז ההרכבה של <math>t</math> עם ההיטל ל-<math>\mathcal O_{\mathbb C_p}/(p)</math> אינה <math>f</math> כפי שנטען שם אלא <math>f^p</math>. הנוסחה הסטנדרטית <math>\lim \tilde x_n^{p^n}</math> מתאימה למספור שמתחיל ב-<math>x_0</math>. ראו בקוד שלמטה.}} ההרכבה של <math>t</math> עם ההיטל <math>\mathcal O_{\mathbb C_p} \to \mathcal O_{\mathbb C_p}/(p)</math> היא בדיוק <math>f</math>.
+
+התורה הכללית של וקטורי ויט נותנת הומומורפיזם חוגים יחיד <math>\theta: W(\tilde{\mathbf E}^+) \to \mathcal O_{\mathbb C_p}</math> כך ש-<math>\theta([x]) = t(x)</math> לכל <math>x \in \tilde{\mathbf E}^+</math>, כאשר <math>[x]</math> הוא נציג טייכמילר של <math>x</math>. החוג <math>\mathbf B_{dR}^+</math> מוגדר כהשלמה של <math>\tilde{\mathbf B}^+ = W(\tilde{\mathbf E}^+)[1/p]</math> ביחס לאידיאל <math>\ker(\theta: \tilde{\mathbf B}^+ \to \mathbb C_p)</math>. לבסוף, השדה <math>\mathbf B_{dR}</math> הוא פשוט שדה השברים של <math>\mathbf B_{dR}^+</math>.
+
+החוג <math>\mathbf B_{dR}^+</math> הוא חוג הערכה בדידה שלם עם שדה שאריות <math>\mathbb C_p</math>, וחבורת גלואה <math>G_K</math> של שדה <math>p</math>-אדי <math>K</math> פועלת עליו. הצגה <math>p</math>-אדית <math>V</math> של <math>G_K</math> נקראת '''דה ראם''' אם <math>\dim_K (V \otimes \mathbf B_{dR})^{G_K} = \dim V</math>. באופן דומה מוגדרים חוגים נוספים, <math>\mathbf B_{\mathrm{cris}}</math> ו-<math>\mathbf B_{\mathrm{st}}</math>, ואיתם ההצגות הקריסטליות וחצי-היציבות.
+
+== קוד ==
+הקוד בודק את ההעתקה <math>t</math> על סדרה של שורשי <math>p</math>-חזקה בשדה השאריות <math>\mathbb F_9 \subset \mathcal O_{\mathbb C_3}/(3)</math>, בתוך <math>W(\mathbb F_9) = \mathbb Z_3[i]</math> מודולו <math>3^{30}</math>. כשהמספור מתחיל ב-<math>x_1 = 1 + i</math>, הגבול של <math>\tilde x_i^{p^{i-1}}</math> הוא נציג טייכמילר של <math>x_1</math>, ואילו הגבול של <math>\tilde x_i^{p^i}</math> הוא נציג טייכמילר של <math>x_1^p \ne x_1</math>.
+<div dir="ltr"><pre>
+# The multiplicative map t on the tilt:  for a compatible system (x_1, x_2, ...) of p-power roots modulo p
+# (x_{i+1}^p = x_i), with arbitrary lifts x~_i, the limit of x~_i^(p^k) exists.  With the indexing starting at x_1,
+# the exponent p^(i-1) recovers a lift of x_1 (the Teichmueller representative for a perfect residue field);
+# the exponent p^i gives the lift of x_1^p instead.  The difference is visible as soon as Frobenius is not the
+# identity on the residue field, e.g. for the unramified extension Z_9 = W(F_9) of Z_3.
+from cypari2 import Pari
+pari = Pari()
+p, N = 3, 30
+mod = pari('Mod(1, %d)' % p ** N) * pari('x^2 + 1')            # Z_9 / 3^N = (Z/3^N)[x]/(x^2+1)
+R = lambda poly: pari.Mod(pari(poly) * pari('Mod(1, %d)' % p ** N), mod)
+red = lambda z: pari.Mod(pari.lift(pari.lift(z)) * pari('Mod(1, %d)' % p), pari('x^2+1'))    # reduction to F_9
+
+a = R('1 + x')                                                   # x_1 = 1 + i in F_9
+xs = [a]                                                          # x_{i+1} = x_i^(p^{-1}) = x_i^3 in F_9 (Frobenius has order 2)
+for i in range(1, N):
+    xs.append(R(str(pari.lift(pari.lift(red(xs[-1] ** p))))))    # reduce mod p, lift back with digits 0..p-1
+i = N - 1
+t_correct = xs[i] ** (p ** i)                                     # x~_{i+1}^(p^i) with x~_1 = 1 + i: exponent p^(index - 1)
+t_shifted = xs[i] ** (p ** (i + 1))                               # exponent p^(index)
+teich = lambda z: z ** (p ** (2 * N))                             # Teichmueller lift of the residue of z (F_9^* has order 8)
+print("check x_{i+1}^p == x_i mod p for all i:", all(red(xs[k + 1] ** p) == red(xs[k]) for k in range(N - 1)))
+print("lim x~_i^(p^(i-1)) == Teichmueller([x_1]):", t_correct == teich(a), " reduces to x_1:", red(t_correct) == red(a))
+print("lim x~_i^(p^i)     == Teichmueller([x_1^p]):", t_shifted == teich(a ** p), " reduces to x_1:", red(t_shifted) == red(a),
+      " reduces to x_1^p:", red(t_shifted) == red(a ** p))
+print("x_1 = 1 + i, x_1^p = %s (mod 3): different, since Frobenius on F_9 is not the identity" % pari.lift(pari.lift(red(a ** p))))
+w = teich(a)
+print("the Teichmueller lift is a root of unity of order dividing 8:", w ** 8 == R('1'))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+check x_{i+1}^p == x_i mod p for all i: True
+lim x~_i^(p^(i-1)) == Teichmueller([x_1]): True  reduces to x_1: True
+lim x~_i^(p^i)     == Teichmueller([x_1^p]): True  reduces to x_1: False  reduces to x_1^p: True
+x_1 = 1 + i, x_1^p = 2*x + 1 (mod 3): different, since Frobenius on F_9 is not the identity
+the Teichmueller lift is a root of unity of order dividing 8: True
+</pre></div>
+
+== ראו גם ==
+* [[הצגת גלואה]]
+* [[מודול הודג'–טייט]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">L. Berger, An introduction to the theory of p-adic representations, in: Geometric Aspects of Dwork Theory, Vol. I, de Gruyter, 2004, 255–292.</span>
+* <span dir="ltr">O. Brinon, B. Conrad, CMI Summer School notes on p-adic Hodge theory, 2009.</span>
+* <span dir="ltr">J.-M. Fontaine (ed.), Périodes p-adiques, Astérisque 223, Société Mathématique de France, 1994.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]
