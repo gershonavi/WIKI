@@ -1,0 +1,102 @@
+ב[[מתמטיקה]], '''מנת הרברן''' (באנגלית: '''Herbrand quotient''') היא מנה של סדרים של חבורות קוהומולוגיה של [[חבורה ציקלית]]. היא הומצאה על ידי ז'אק הרברן, ויש לה יישום חשוב ב[[תורת שדות המחלקה]].{{הערה|name=wp|1=<span dir="ltr">Herbrand quotient, English Wikipedia.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+אם <math>G</math> חבורה ציקלית סופית מסדר <math>n</math>, עם יוצר <math>\sigma</math>, הפועלת על G-מודול <math>A</math>, אז חבורות הקוהומולוגיה <math>H^m(G,A)</math> מחזוריות עם מחזור 2 עבור <math>m\ge1</math>:
+:<math>H^m(G,A)\cong H^{m+2}(G,A).</math>
+בקוהומולוגיה של טייט המחזוריות חלה לכל <math>m\in\mathbb Z</math>, ושתי החבורות היחידות הן
+:<math>\hat H^0(G,A)=\frac{\ker(\sigma-1)}{\operatorname{im}N}=\frac{A^G}{NA},\qquad H^1(G,A)\cong\frac{\ker N}{\operatorname{im}(\sigma-1)},</math>
+כאשר <math>N=1+\sigma+\dots+\sigma^{n-1}</math> הוא אופרטור הנורמה. מודול <math>A</math> נקרא '''מודול הרברן''' אם חבורות הקוהומולוגיה שלו סופיות, ואז מנת הרברן שלו היא
+:<math>h(G,A)=\frac{|H^2(G,A)|}{|H^1(G,A)|}=\frac{|\hat H^0(G,A)|}{|H^1(G,A)|},</math>
+המנה של סדרי חבורות הקוהומולוגיה הזוגיות והאי-זוגיות.
+
+=== הגדרה חלופית ===
+אפשר להגדיר את המנה לכל זוג אנדומורפיזמים <math>f,g</math> של [[חבורה אבלית]] <math>A</math> המקיימים <math>fg=gf=0</math>:
+:<math>q(f,g)=\frac{[\ker f:\operatorname{im}g]}{[\ker g:\operatorname{im}f]},</math>
+אם שני ה[[אינדקס (תורת החבורות)|אינדקסים]] סופיים. אם <math>G</math> ציקלית עם יוצר <math>\sigma</math>, אז <math>h(G,A)=q(\sigma-1,N)</math>.
+
+== תכונות ==
+* מנת הרברן [[פונקציה כפלית|כפלית]] על [[סדרה מדויקת|סדרות מדויקות]] קצרות: אם <math>0\to A\to B\to C\to0</math> מדויקת ושתיים מהמנות מוגדרות, אז גם השלישית מוגדרת ו-<math>h(G,B)=h(G,A)\,h(G,C)</math>. ההוכחה נובעת מכך שהסדרה המדויקת הארוכה בקוהומולוגיה הופכת למשושה מדויק בגלל המחזוריות.
+* אם <math>A</math> סופי אז <math>h(G,A)=1</math>.
+* כתוצאה, אם <math>A</math> תת-מודול מאינדקס סופי של <math>B</math>, אז אם אחת המנות מוגדרת גם השנייה מוגדרת, והן שוות.
+
+== דוגמאות ==
+* עבור <math>\mathbb Z</math> עם פעולה טריוויאלית: <math>\hat H^0=\mathbb Z/n\mathbb Z</math> ו-<math>H^1=\operatorname{Hom}(G,\mathbb Z)=0</math>, ולכן <math>h(G,\mathbb Z)=n</math>.
+* עבור חוג החבורה <math>\mathbb Z[G]</math> (מודול מושרה) כל הקוהומולוגיה מתאפסת, ו-<math>h=1</math>.
+* מהסדרה המדויקת <math>0\to\mathbb Z\xrightarrow{N}\mathbb Z[G]\to\mathbb Z[G]/(N)\to0</math> נובע <math>h(G,\mathbb Z[G]/(N))=1/n</math>. עבור <math>n=p</math> ראשוני, <math>\mathbb Z[G]/(N)\cong\mathbb Z[\zeta_p]</math> – [[חוג השלמים]] של [[שדה ציקלוטומי|השדה הציקלוטומי]] – עם <math>\sigma</math> הפועל ככפל ב-<math>\zeta_p</math>; לכן <math>h=1/p</math>.
+* עבור <math>n=2</math> ו-<math>\mathbb Z</math> עם הפעולה <math>\sigma=-1</math>: <math>\hat H^0=0</math> ו-<math>H^1=\mathbb Z/2</math>, כלומר <math>h=1/2</math>.
+את כל הדוגמאות האלה חישבנו ישירות מן ההגדרה, בעזרת צורה נורמלית של סמית של המטריצות של <math>\sigma-1</math> ו-<math>N</math> (בדקנו בחישוב). למשל, עבור <math>G=C_4</math> הפועלת על <math>\mathbb Z[i]\cong\mathbb Z^2</math> בכפל ב-<math>i</math>, מתקבל <math>\hat H^0=0</math>, <math>H^1\cong\mathbb Z/2</math> ו-<math>h=1/2</math>.
+
+== יישום בתורת שדות המחלקה ==
+אם <math>L/K</math> הרחבה ציקלית של [[שדה מקומי|שדות מקומיים]] ממעלה <math>n</math>, אז <math>h(G,U_L)=1</math> עבור חבורת היחידות, ו-<math>h(G,L^\times)=n</math>. עבור הרחבה ציקלית של [[שדה מספרים|שדות מספרים]], מנת הרברן של חבורת מחלקות האידלים היא <math>h(G,C_L)=n</math>; זו "אי-השוויון הראשון" של תורת שדות המחלקה הגלובלית, <math>[C_K:N_{L/K}C_L]\ge n</math>.{{הערה|1=<span dir="ltr">J. Neukirch, Algebraic Number Theory, Springer (1999), chapters IV and VI; J. S. Milne, Class Field Theory, course notes.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import Matrix, eye, zeros, Rational, ZZ
+from sympy.matrices.normalforms import smith_normal_form
+
+def torsion_of_cokernel(M):
+    """|torsion of Z^k / M Z^k| = product of the nonzero Smith invariants."""
+    S = smith_normal_form(M, domain=ZZ)
+    t = 1
+    for i in range(min(S.shape)):
+        if S[i, i] != 0:
+            t *= abs(S[i, i])
+    return t
+
+def herbrand(sigma, n):
+    """sigma: integer matrix of the generator acting on Z^k, with sigma^n = 1."""
+    k = sigma.shape[0]
+    assert sigma ** n == eye(k)
+    f = sigma - eye(k)
+    N = sum((sigma ** j for j in range(n)), zeros(k))
+    assert f * N == zeros(k) and f.rank() + N.rank() == k
+    # ker f / im N is the torsion of coker N, since Z^k / ker f is torsion-free
+    H0 = torsion_of_cokernel(N)
+    H1 = torsion_of_cokernel(f)
+    return H0, H1, Rational(H0, H1)
+
+def regular(n):
+    M = zeros(n)
+    for i in range(n):
+        M[(i + 1) % n, i] = 1
+    return M
+
+def cyclotomic(p):
+    """multiplication by zeta_p on Z[zeta_p] in the basis 1, zeta, ..., zeta^(p-2)"""
+    M = zeros(p - 1)
+    for i in range(p - 2):
+        M[i + 1, i] = 1
+    for i in range(p - 1):
+        M[i, p - 2] = -1
+    return M
+
+print("trivial Z, n = 5:           |H^0|, |H^1|, h =", herbrand(Matrix([ [1] ]), 5))
+print("Z with sigma = -1, n = 2:   |H^0|, |H^1|, h =", herbrand(Matrix([ [-1] ]), 2))
+for n in [2, 3, 4, 6]:
+    print("Z[C_%d]:                    |H^0|, |H^1|, h =" % n, herbrand(regular(n), n))
+for p in [3, 5, 7]:
+    print("Z[zeta_%d], n = %d:          |H^0|, |H^1|, h =" % (p, p), herbrand(cyclotomic(p), p))
+print("Z[i], sigma = i, n = 4:     |H^0|, |H^1|, h =", herbrand(Matrix([ [0, -1], [1, 0] ]), 4))
+# multiplicativity: 0 -> Z -> Z[C_4] -> Z[C_4]/(N) -> 0, quotient has h = 1/4
+q4 = Matrix([ [0, 0, -1], [1, 0, -1], [0, 1, -1] ])   # x acting on Z[x]/(1+x+x^2+x^3)
+print("Z[C_4]/(N):                 |H^0|, |H^1|, h =", herbrand(q4, 4))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+trivial Z, n = 5:           |H^0|, |H^1|, h = (5, 1, 5)
+Z with sigma = -1, n = 2:   |H^0|, |H^1|, h = (1, 2, 1/2)
+Z[C_2]:                    |H^0|, |H^1|, h = (1, 1, 1)
+Z[C_3]:                    |H^0|, |H^1|, h = (1, 1, 1)
+Z[C_4]:                    |H^0|, |H^1|, h = (1, 1, 1)
+Z[C_6]:                    |H^0|, |H^1|, h = (1, 1, 1)
+Z[zeta_3], n = 3:          |H^0|, |H^1|, h = (1, 3, 1/3)
+Z[zeta_5], n = 5:          |H^0|, |H^1|, h = (1, 5, 1/5)
+Z[zeta_7], n = 7:          |H^0|, |H^1|, h = (1, 7, 1/7)
+Z[i], sigma = i, n = 4:     |H^0|, |H^1|, h = (1, 2, 1/2)
+Z[C_4]/(N):                 |H^0|, |H^1|, h = (1, 4, 1/4)
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

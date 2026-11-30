@@ -634,7 +634,7 @@ Additive number theory:
 - [ ] Greenberg's conjectures
 - [ ] Group cohomology
 - [ ] Hasse invariant of an algebra
-- [ ] Herbrand quotient
+- [x] Herbrand quotient
 - [x] Hermite's problem
 - [ ] Higher local field
 - [ ] Infrastructure (number theory)
