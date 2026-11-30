@@ -840,7 +840,7 @@ Additive number theory:
 - [ ] Almost holomorphic modular form
 - [ ] Automorphic factor
 - [ ] Congruence ideal
-- [ ] Doi–Naganuma lifting
+- [x] Doi–Naganuma lifting
 - [ ] Drinfeld reciprocity
 - [ ] Eigencurve
 - [ ] Elliptic cohomology
