@@ -569,7 +569,7 @@ Additive number theory:
 - [x] Behrend's theorem
 - [x] Brauer's theorem on forms
 - [x] Carmichael's theorem
-- [ ] Converse theorem
+- [x] Converse theorem
 - [x] Davenport–Erdős theorem
 - [x] Davenport–Schmidt theorem
 - [x] Eisenstein's theorem
