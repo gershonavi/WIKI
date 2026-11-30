@@ -1,0 +1,62 @@
+ב[[מתמטיקה]], '''מספרי אייזנשטיין–קרונקר''' (באנגלית: '''Eisenstein–Kronecker numbers''') הם אנלוג, עבור [[שדה ריבועי|שדות ריבועיים]] מדומים, ל[[מספרי ברנולי]] המוכללים.{{הערה|<span dir="ltr">K. Bannai, S. Kobayashi, Algebraic theta functions and Eisenstein–Kronecker numbers, RIMS Kôkyûroku Bessatsu B4 (2007), 63–77; K. Bannai, S. Kobayashi, T. Tsuji, Realizations of the elliptic polylogarithm for CM elliptic curves, RIMS Kôkyûroku Bessatsu B12 (2009), 33–50; P. Charollois, R. Sczech, Elliptic functions according to Eisenstein and Kronecker: an update, EMS Newsletter 101 (2016), 8–14.</span>|כיווון=שמאל}} הם מוגדרים בעזרת טורי אייזנשטיין–קרונקר הקלאסיים, שנחקרו על ידי קניצ'י בנאי ושיניצ'י קובאיאשי בעזרת אגד פואנקרה.{{הערה|<span dir="ltr">J. Sprang, Eisenstein–Kronecker series via the Poincaré bundle, Forum of Mathematics, Sigma 7 (2019), e34.</span>|כיווון=שמאל}} מספרי אייזנשטיין–קרונקר אלגבריים, ומקיימים קונגרואנציות שמשמשות לבניית פונקציות L p-אדיות בשני משתנים.{{הערה|name=bk2|1=<span dir="ltr">K. Bannai, S. Kobayashi, Algebraic theta functions and the p-adic interpolation of Eisenstein–Kronecker numbers, Duke Mathematical Journal 153 (2010), 229–295.</span>|כיווון=שמאל}} הם קשורים לערכים קריטיים של פונקציות L של קרקטרי הקה.
+
+== הגדרה ==
+יהי <math>\Gamma</math> סריג ב-<math>\mathbb C</math>, ויהי <math>A</math> שטח התחום היסודי של <math>\Gamma</math> חלקי <math>\pi</math>. עבור <math>a,b\in\mathbb N_0=\mathbb N\cup\{0\}</math> עם <math>b>a+2</math> ו-<math>z_0,w_0\in\mathbb C</math>,{{הערה|name=bk2}}
+: <math>e^*_{a,b}(z_0,w_0)=\sum_{\gamma\in\Gamma\setminus\{-z_0\}}\frac{(\bar z_0+\bar\gamma)^a}{(z_0+\gamma)^b}\langle\gamma,w_0\rangle_\Gamma,</math>
+כאשר <math>\langle z,w\rangle_\Gamma=e^{(z\bar w-w\bar z)/A}</math> ו-<math>\bar z</math> ה[[צמוד מרוכב|צמוד המרוכב]] של <math>z</math>. התנאי <math>b>a+2</math> מבטיח התכנסות מוחלטת, כי האיברים בגודל <math>|\gamma|^{a-b}</math> והסכום על סריג דו-ממדי. מספרי אייזנשטיין–קרונקר הם הערכים של טורים אלה בנקודות פיתול <math>z_0,w_0</math> של סריג עם כפל מרוכב.
+
+== דוגמאות ==
+* כש-<math>a=0</math> ו-<math>z_0=w_0=0</math> מתקבל טור אייזנשטיין <math>G_b(\Gamma)=\sum_{\gamma\ne0}\gamma^{-b}</math>. עבור <math>\Gamma=\mathbb Z[i]</math>, <math>e^*_{0,4}(0,0)=\varpi^4/15</math>, כאשר <math>\varpi=2.622\ldots</math> קבוע הלמניסקטה: מספר אלגברי (רציונלי) כפול חזקה של מחזור.
+* הסימטריה <math>\gamma\mapsto i\gamma</math> של <math>\mathbb Z[i]</math> מאפסת את <math>e^*_{a,b}(0,0)</math> אלא אם <math>b-a\equiv0\pmod4</math>; למשל <math>e^*_{1,4}(0,0)=0</math> ו-<math>e^*_{2,6}(0,0)\ne0</math>.
+* בנקודת הפיתול <math>z_0=(1+i)/2</math>: <math>e^*_{0,4}((1+i)/2,0)=-\varpi^4/3</math>.
+הקוד מחשב את הסכומים בקיטוע לריבוע בגודל <math>2R+1</math> ומשווה לערכים האלה, ובודק שהזיווג <math>\langle\gamma,w_0\rangle_\Gamma</math> הוא קרקטר אוניטרי ב-<math>\gamma</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Eisenstein-Kronecker series e*_{a,b}(z0, w0) = sum over gamma in Gamma \ {-z0} of conj(z0 + gamma)^a / (z0 + gamma)^b * <gamma, w0>,
+# <z, w> = exp((z conj(w) - w conj(z)) / A), A = (covolume of Gamma) / pi. Here Gamma = Z[i] (A = 1/pi).
+import mpmath as mp
+mp.mp.dps = 25
+A = 1 / mp.pi
+def pairing(z, w): return mp.exp((z * mp.conj(w) - w * mp.conj(z)) / A)
+def e_star(a, b, z0, w0, R):
+    s = mp.mpc(0)
+    for m in range(-R, R + 1):
+        for n in range(-R, R + 1):
+            g = mp.mpc(m, n)
+            if z0 + g == 0: continue
+            s += mp.conj(z0 + g) ** a / (z0 + g) ** b * pairing(g, w0)
+    return s
+# the pairing is a unitary character in gamma
+z1, z2, w = mp.mpc(0.3, 0.7), mp.mpc(-1.1, 0.4), mp.mpc(0.25, 0.5)
+print("|<z, w>| = 1:", abs(abs(pairing(z1, w)) - 1) < 1e-20, "; <z1 + z2, w> = <z1, w><z2, w>:", abs(pairing(z1 + z2, w) - pairing(z1, w) * pairing(z2, w)) < 1e-20)
+# a = 0, z0 = w0 = 0: the Eisenstein series G_b(Z[i]); G_4 = varpi^4 / 15 (varpi = lemniscate constant), algebraic after dividing by a period
+varpi = 2 * mp.quad(lambda t: 1 / mp.sqrt(1 - t ** 4), [0, 1])
+for R in (40, 80, 160):
+    print("R = %d: e*_{0,4}(0, 0) = %s" % (R, mp.nstr(e_star(0, 4, 0, 0, R), 12)))
+print("varpi^4 / 15 =", mp.nstr(varpi ** 4 / 15, 12), "; via E_4(i): (pi^4/45) * 3 Gamma(1/4)^8 / (2 pi)^6 =", mp.nstr(mp.pi ** 4 / 45 * 3 * mp.gamma(0.25) ** 8 / (2 * mp.pi) ** 6, 12))
+# symmetry under gamma -> i gamma kills e*_{a,b}(0, 0) unless b - a = 0 mod 4
+print("e*_{1,4}(0, 0) =", mp.nstr(e_star(1, 4, 0, 0, 60), 6), "; e*_{2,6}(0, 0) =", mp.nstr(e_star(2, 6, 0, 0, 60), 10), "(b - a = 4: nonzero)")
+# a torsion translate: z0 = (1 + i)/2, w0 = 0, b = 4
+print("e*_{0,4}((1+i)/2, 0) =", mp.nstr(e_star(0, 4, mp.mpc(0.5, 0.5), 0, 120), 10), "; divided by varpi^4:", mp.nstr(e_star(0, 4, mp.mpc(0.5, 0.5), 0, 120) / varpi ** 4, 10))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+|<z, w>| = 1: True ; <z1 + z2, w> = <z1, w><z2, w>: True
+R = 40: e*_{0,4}(0, 0) = (3.1510087811 + 3.79566510486e-28j)
+R = 80: e*_{0,4}(0, 0) = (3.15116056381 - 1.56345792188e-28j)
+R = 160: e*_{0,4}(0, 0) = (3.15119906232 + 2.05342630922e-28j)
+varpi^4 / 15 = 3.15121200215 ; via E_4(i): (pi^4/45) * 3 Gamma(1/4)^8 / (2 pi)^6 = 3.15121200215
+e*_{1,4}(0, 0) = (4.32754e-27 + 6.06242e-27j) ; e*_{2,6}(0, 0) = (5.030684433 + 2.792570975e-28j) (b - a = 4: nonzero)
+e*_{0,4}((1+i)/2, 0) = (-15.75608297 + 1.269718209e-28j) ; divided by varpi^4: (-0.333333819 + 2.686200755e-30j)
+</pre></div>
+
+== ראו גם ==
+* [[מספרי ברנולי]]
+* [[טור אייזנשטיין]]
+* [[כפל מרוכב]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

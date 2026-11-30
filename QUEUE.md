@@ -482,7 +482,7 @@ Additive number theory:
 - [x] Durfee square
 - [x] Eichler order
 - [x] Eighth power
-- [ ] Eisenstein–Kronecker number
+- [x] Eisenstein–Kronecker number
 - [x] Elkies trinomial curves
 - [x] Erdős arcsine law
 - [x] Erdős–Tenenbaum–Ford constant
