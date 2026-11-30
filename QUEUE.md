@@ -1116,7 +1116,7 @@ Additive number theory:
 - [x] Fermat pseudoprime
 - [ ] Frobenius pseudoprime
 - [x] Probable prime
-- [ ] Somer–Lucas pseudoprime
+- [x] Somer–Lucas pseudoprime
 - [x] Strong pseudoprime
 - [ ] Linear recurrence with constant coefficients
 - [ ] Skolem problem
