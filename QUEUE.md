@@ -875,7 +875,7 @@ Additive number theory:
 - [ ] Industrial-grade prime
 - [ ] Megaprime
 - [x] Primeval number
-- [ ] Smarandache–Wellin number
+- [x] Smarandache–Wellin number
 - [ ] SuperPrime
 - [ ] Wike's law of low odd primes
 - [ ] Arf invariant
