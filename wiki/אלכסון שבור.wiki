@@ -1,0 +1,84 @@
+ב[[מתמטיקה]] של חידות ופנאי ובתורת [[ריבוע קסם|ריבועי הקסם]], '''אלכסון שבור''' (באנגלית: '''broken diagonal''') הוא קבוצה של <math>n</math> משבצות בריבוע <math>n\times n</math> שיוצרות שני קווים אלכסוניים מקבילים. לחלופין, אפשר לחשוב על שני הקווים האלה כעוטפים את גבולות הריבוע (כאילו הריבוע מודבק לטורוס) ויוצרים סדרה אחת: המשבצות <math>(i,\,i+k \bmod n)</math> או <math>(i,\,k-i \bmod n)</math>, עבור <math>k</math> קבוע. בכל כיוון יש <math>n</math> אלכסונים כאלה, ואחד מהם הוא האלכסון הראשי, כך שבריבוע <math>n\times n</math> יש <math>2(n-1)</math> אלכסונים שבורים.
+
+== בריבועי קסם פאנדיאגונליים ==
+ריבוע קסם שבו גם לאלכסונים השבורים יש אותו סכום כמו לשורות, לעמודות ולאלכסונים נקרא '''ריבוע קסם פאנדיאגונלי'''. ששת האלכסונים השבורים של הריבוע
+<pre style="display:inline-block">
+ 3 10 15  6
+13  8  1 12
+ 2 11 14  7
+16  5  4  9
+</pre>
+הם 3, 12, 14, 5; 10, 1, 7, 16; 10, 13, 7, 4; 15, 8, 2, 9; 15, 12, 2, 5; ו-6, 13, 11, 4. העובדה שזהו ריבוע קסם פאנדיאגונלי נבדקת על ידי כך שכל האלכסונים השבורים שלו מסתכמים באותו קבוע, 34: למשל <math>3+12+14+5=34</math>, <math>10+1+7+16=34</math>, <math>10+13+7+4=34</math>. דרך אחת לראות אלכסון שבור היא לדמיין "תמונת רפאים" של הריבוע ממש לידו: את המספרים 3, 12, 14, 5 אפשר לקרוא כאלכסון אחד, שמתחיל במשבצת הראשונה של תמונת הרפאים ויורד שמאלה.
+
+== באלגברה לינארית ==
+באלכסונים שבורים משתמשים בנוסחה ל[[דטרמיננטה]] של מטריצות <math>3\times3</math> (כלל סרוס):
+:<math>\begin{vmatrix}a&b&c\\d&e&f\\g&h&i\end{vmatrix}=aei+bfg+cdh-ceg-bdi-afh.</math>
+כאן <math>bfg</math>, <math>cdh</math>, <math>bdi</math> ו-<math>afh</math> הן המכפלות של איברי האלכסונים השבורים של המטריצה. הכלל הזה אינו מוכלל למטריצות גדולות יותר: בדטרמיננטה של מטריצה <math>n\times n</math> יש <math>n!</math> מחוברים, ואילו אלכסונים (ראשיים ושבורים) יש רק <math>2n</math>; עבור <math>n=3</math> שני המספרים שווים ל-6, ולכן רק שם הכלל עובד. לדטרמיננטות גדולות יותר משתמשים ב[[מינור (אלגברה ליניארית)|מינורים]].{{הערה|name=det|1=<span dir="ltr">The English article ends by saying that broken diagonals "are used in the calculation of the determinants of all matrices of size 3 × 3 or larger", which can be shown by using minors. This is misleading: the expansion by minors does not reduce a larger determinant to products along broken diagonals. Already for 4 × 4 matrices the signed sum over the 8 diagonals is not the determinant (in the code: −588 versus 408).</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import permutations
+import random
+
+M = [[3, 10, 15, 6],
+     [13, 8, 1, 12],
+     [2, 11, 14, 7],
+     [16, 5, 4, 9]]
+n = 4
+print("rows:", [sum(r) for r in M], " columns:", [sum(c) for c in zip(*M)])
+for name, cells in (("down-right", lambda k: [(i, (i + k) % n) for i in range(n)]),
+                    ("down-left", lambda k: [(i, (k - i) % n) for i in range(n)])):
+    for k in range(n):
+        c = cells(k); v = [M[i][j] for i, j in c]
+        main = (name == "down-right" and k == 0) or (name == "down-left" and k == n - 1)
+        print("  %-10s k=%d %-15s sum %d %s" % (name, k, v, sum(v), "(main diagonal)" if main else "(broken)"))
+listed = [(3, 12, 14, 5), (10, 1, 7, 16), (10, 13, 7, 4), (15, 8, 2, 9), (15, 12, 2, 5), (6, 13, 11, 4)]
+print("is (15, 12, 2, 5) a diagonal?", any(set(listed[4]) == {M[i][(i + k) % n] for i in range(n)} or
+      set(listed[4]) == {M[i][(k - i) % n] for i in range(n)} for k in range(n)))
+
+# the rule of Sarrus: for 3x3 the determinant is the signed sum over the 6 (broken) diagonals
+def det(A):
+    m = len(A)
+    if m == 1: return A[0][0]
+    return sum((-1) ** j * A[0][j] * det([r[:j] + r[j + 1:] for r in A[1:]]) for j in range(m))
+def sarrus(A):
+    m = len(A); s = 0
+    for k in range(m):
+        p = q = 1
+        for i in range(m): p *= A[i][(i + k) % m]; q *= A[i][(k - i) % m]
+        s += p - q
+    return s
+random.seed(1)
+A3 = [[random.randint(-9, 9) for _ in range(3)] for _ in range(3)]
+print("3x3 random matrix: det = %d, signed sum over the diagonals = %d" % (det(A3), sarrus(A3)))
+print("3x3: equal for 1000 random matrices:", all(det(A) == sarrus(A) for A in ([[random.randint(-9, 9) for _ in range(3)] for _ in range(3)] for _ in range(1000))))
+A4 = [[random.randint(-9, 9) for _ in range(4)] for _ in range(4)]
+print("4x4 random matrix: det = %d, the same rule gives %d" % (det(A4), sarrus(A4)))
+print("4x4 determinant has 4! = 24 terms; there are only 2 * 4 = 8 diagonals")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+rows: [34, 34, 34, 34]  columns: [34, 34, 34, 34]
+  down-right k=0 [3, 8, 14, 9]   sum 34 (main diagonal)
+  down-right k=1 [10, 1, 7, 16]  sum 34 (broken)
+  down-right k=2 [15, 12, 2, 5]  sum 34 (broken)
+  down-right k=3 [6, 13, 11, 4]  sum 34 (broken)
+  down-left  k=0 [3, 12, 14, 5]  sum 34 (broken)
+  down-left  k=1 [10, 13, 7, 4]  sum 34 (broken)
+  down-left  k=2 [15, 8, 2, 9]   sum 34 (broken)
+  down-left  k=3 [6, 1, 11, 16]  sum 34 (main diagonal)
+is (15, 12, 2, 5) a diagonal? True
+3x3 random matrix: det = 399, signed sum over the diagonals = 399
+3x3: equal for 1000 random matrices: True
+4x4 random matrix: det = -588, the same rule gives 408
+4x4 determinant has 4! = 24 terms; there are only 2 * 4 = 8 diagonals
+</pre></div>
+
+== ראו גם ==
+* [[ריבוע קסם]]
+* [[דטרמיננטה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]

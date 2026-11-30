@@ -922,7 +922,7 @@ Additive number theory:
 - [x] Apotome (mathematics)
 - [ ] Bauerian extension
 - [ ] Birch–Tate conjecture
-- [ ] Broken diagonal
+- [x] Broken diagonal
 - [ ] Continued fraction factorization
 - [x] Dudley triangle
 - [ ] Fundamental theorem of ideal theory in number fields
