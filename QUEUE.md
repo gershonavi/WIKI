@@ -883,7 +883,7 @@ Additive number theory:
 - [ ] Ε-quadratic form
 - [x] Eutactic lattice
 - [ ] Gerbaldi's theorem
-- [ ] Linked field
+- [x] Linked field
 - [x] Perfect lattice
 - [ ] Tensor product of quadratic forms
 - [x] U-invariant
