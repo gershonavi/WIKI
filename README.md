@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1200)
+## ערכים (1203)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1033,6 +1033,7 @@
 
 ### [תבניות אוטומורפיות](categories/%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%95%D7%A8%D7%A4%D7%99%D7%95%D7%AA.md)
 
+* [אלומה עצמית של הקה](pages/%D7%90%D7%9C%D7%95%D7%9E%D7%94%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%A7%D7%94.md)
 * [הצגה קוספידלית](pages/%D7%94%D7%A6%D7%92%D7%94%20%D7%A7%D7%95%D7%A1%D7%A4%D7%99%D7%93%D7%9C%D7%99%D7%AA.md) – Cuspidal representation
 * [הרמת החלפת בסיס](pages/%D7%94%D7%A8%D7%9E%D7%AA%20%D7%94%D7%97%D7%9C%D7%A4%D7%AA%20%D7%91%D7%A1%D7%99%D7%A1.md) – Base change lifting
 * [השערת גאן–גרוס–פרסאד](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%92%D7%90%D7%9F%E2%80%93%D7%92%D7%A8%D7%95%D7%A1%E2%80%93%D7%A4%D7%A8%D7%A1%D7%90%D7%93.md) – Gan–Gross–Prasad conjecture
@@ -1089,6 +1090,7 @@
 * [נוסחת ולדספורז'ה](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%95%D7%9C%D7%93%D7%A1%D7%A4%D7%95%D7%A8%D7%96%27%D7%94.md) – Waldspurger formula
 * [סוגר רנקין–כהן](pages/%D7%A1%D7%95%D7%92%D7%A8%20%D7%A8%D7%A0%D7%A7%D7%99%D7%9F%E2%80%93%D7%9B%D7%94%D7%9F.md) – Rankin–Cohen bracket
 * [סמל מודולרי](pages/%D7%A1%D7%9E%D7%9C%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md) – Modular symbol
+* [עקום עצמי](pages/%D7%A2%D7%A7%D7%95%D7%9D%20%D7%A2%D7%A6%D7%9E%D7%99.md) – Eigencurve
 * [עקרון פיתוח q](pages/%D7%A2%D7%A7%D7%A8%D7%95%D7%9F%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20q.md) – Q-expansion principle
 * [פונקציית אטא של דדקינד](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%90%D7%98%D7%90%20%D7%A9%D7%9C%20%D7%93%D7%93%D7%A7%D7%99%D7%A0%D7%93.md) – Dedekind eta function
 * [פונקציית המשולש של שוורץ](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%94%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%20%D7%A9%D7%9C%20%D7%A9%D7%95%D7%95%D7%A8%D7%A5.md) – Schwarz triangle function
@@ -1242,6 +1244,7 @@
 * [האקספוננט של ארטין–האסה](pages/%D7%94%D7%90%D7%A7%D7%A1%D7%A4%D7%95%D7%A0%D7%A0%D7%98%20%D7%A9%D7%9C%20%D7%90%D7%A8%D7%98%D7%99%D7%9F%E2%80%93%D7%94%D7%90%D7%A1%D7%94.md) – Artin–Hasse exponential
 * [האקספוננט של קרליץ](pages/%D7%94%D7%90%D7%A7%D7%A1%D7%A4%D7%95%D7%A0%D7%A0%D7%98%20%D7%A9%D7%9C%20%D7%A7%D7%A8%D7%9C%D7%99%D7%A5.md) – Carlitz exponential
 * [הבעיה התשיעית של הילברט](pages/%D7%94%D7%91%D7%A2%D7%99%D7%94%20%D7%94%D7%AA%D7%A9%D7%99%D7%A2%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%99%D7%9C%D7%91%D7%A8%D7%98.md) – Hilbert's ninth problem
+* [הדדיות דרינפלד](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%93%D7%A8%D7%99%D7%A0%D7%A4%D7%9C%D7%93.md)
 * [הדדיות ממעלה רביעית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A8%D7%91%D7%99%D7%A2%D7%99%D7%AA.md) – Quartic reciprocity
 * [הדדיות ממעלה שלישית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A9%D7%9C%D7%99%D7%A9%D7%99%D7%AA.md) – Cubic reciprocity
 * [הדדיות ממעלה שמינית](pages/%D7%94%D7%93%D7%93%D7%99%D7%95%D7%AA%20%D7%9E%D7%9E%D7%A2%D7%9C%D7%94%20%D7%A9%D7%9E%D7%99%D7%A0%D7%99%D7%AA.md) – Octic reciprocity

@@ -1,0 +1,54 @@
+ב[[מתמטיקה]], '''אלומה עצמית של הקה''' (באנגלית: '''Hecke eigensheaf''') היא אלומה (או D-מודול) על מרחב המודולים <math>\mathrm{Bun}_G</math> של <math>G</math>-אגדים על עקום, שהיא כפולה טנזורית של עצמה תחת ההתמרה האינטגרלית של התאמת הקה: לכל הצגה <math>V</math> של החבורה הדואלית, הפעלת פונקטור הקה <math>H_V</math> על האלומה <math>\mathcal F</math> נותנת את <math>\mathcal F \boxtimes E_V</math>, כאשר <math>E</math> מערכת מקומית על העקום.{{הערה|בערך האנגלי ההגדרה הראשונה היא "כל אלומה שערכה מבוסס על פונקציה עצמית". הניסוח המדויק הוא ההפוך: אלומות עצמיות של הקה הן האנלוג הגאומטרי של פונקציות עצמיות של הקה (תבניות אוטומורפיות לא מסועפות), ולפי מילון הפונקציות-אלומות של גרותנדיק, פונקציית העקבה של פרובניוס של אלומה עצמית של הקה מעל שדה סופי היא פונקציה עצמית של אופרטורי הקה.}} אלומות עצמיות של הקה הן חלק מהתאמת לנגלנדס הגאומטרית: ההשערה אומרת שלכל מערכת מקומית <math>E</math> (המקיימת תנאי אי-פריקות) יש אלומה עצמית של הקה עם "ערך עצמי" <math>E</math>.{{הערה|<span dir="ltr">E. Frenkel, Lectures on the Langlands program and conformal field theory, in: Frontiers in Number Theory, Physics, and Geometry II, Springer, 2007, 387–533.</span>|כיווון=שמאל}}
+
+במקרה הפשוט ביותר, <math>G = \mathrm{GL}_1</math>, המרחב <math>\mathrm{Bun}_{\mathrm{GL}_1}</math> הוא יריעת פיקאר, אופרטור הקה בנקודה <math>x</math> שולח אגד קווי <math>L</math> ל-<math>L(x)</math>, והאלומות העצמיות הן אלומות קרקטר. מעל שדה סופי, פונקציות העקבה שלהן הן קרקטרים של חבורת פיקאר, שהן פונקציות עצמיות של אופרטורי הקה.
+
+== קוד ==
+הקוד בודק את המקרה <math>G = \mathrm{GL}_1</math> של מילון הפונקציות-אלומות לעקום אליפטי <math>E</math> מעל <math>\mathbb F_{13}</math>: כל מחלקת מחלקים ממעלה <math>d</math> היא <math>P + (d-1)O</math> עם <math>P \in E(\mathbb F_{13})</math>, והפונקציה <math>f(D) = \chi(P)s^d</math>, כאשר <math>\chi</math> קרקטר של <math>E(\mathbb F_{13})</math>, מקיימת <math>T_x f = \chi(x)s\,f</math> לכל נקודה רציונלית <math>x</math>.
+<div dir="ltr"><pre>
+# The function-sheaf dictionary in the simplest case G = GL_1: Bun_{GL_1}(X) = Pic(X).  For an elliptic curve
+# X = E over F_q, Pic^0(X)(F_q) = E(F_q), and the Hecke operator at a rational point x sends a function f on Pic to
+#   (T_x f)(L) = f(L(x)).
+# Hecke eigenfunctions are f(L) = chi(L - deg(L) O) s^deg(L) with chi a character of E(F_q): T_x f = (chi(x) s) f.
+# Their geometric counterparts (character sheaves) are the Hecke eigensheaves for GL_1, with eigenvalues given by a
+# rank-one local system on E.
+import cmath
+from cypari2 import Pari
+pari = Pari()
+p = 13
+E = pari.ellinit([1, 1], p)
+N, cyc, gens = pari.ellgroup(E, None, 1)
+cyc = [int(c) for c in cyc]
+print("E: y^2 = x^3 + x + 1 over F_13, E(F_13) =", " x ".join("Z/%d" % c for c in cyc))
+assert len(cyc) == 1
+n, g = cyc[0], gens[0]
+log = lambda P: int(pari.elllog(E, P, g, n)) if P != [0] else 0
+pts = [[x, y] for x in range(p) for y in range(p) if pari.ellisoncurve(E, [x, y])] + [ [0] ]
+s = 0.7 + 0.2j                                          # any complex number: the "degree" part of the eigenvalue
+for j in (1, 5):                                       # characters chi_j(P) = exp(2 pi i j log(P) / n)
+    chi = lambda P: cmath.exp(2j * cmath.pi * j * log(P) / n)
+    # a degree-d divisor class is D = P + (d-1) O with P in E(F_q) (Abel-Jacobi); f(D) = chi(P) s^d
+    f = lambda P, d: chi(P) * s ** d
+    ok = True
+    for x in pts[:-1]:                                 # Hecke operators at the rational points x
+        for P in pts:
+            for d in (0, 1, 2):
+                lhs = f(pari.elladd(E, P, x), d + 1)   # D + x = (P + x) + d O, of degree d + 1
+                rhs = chi(x) * s * f(P, d)
+                ok &= abs(lhs - rhs) < 1e-9
+    print("chi_%d: T_x f = chi(x) s f for all %d rational points x: %s" % (j, len(pts) - 1, ok))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+E: y^2 = x^3 + x + 1 over F_13, E(F_13) = Z/18
+chi_1: T_x f = chi(x) s f for all 17 rational points x: True
+chi_5: T_x f = chi(x) s f for all 17 rational points x: True
+</pre></div>
+
+== ראו גם ==
+* [[אופרטור הקה]]
+* [[תוכנית לנגלנדס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות אוטומורפיות]]

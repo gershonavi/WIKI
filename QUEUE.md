@@ -842,7 +842,7 @@ Additive number theory:
 - [x] Congruence ideal
 - [x] Doi–Naganuma lifting
 - [ ] Drinfeld reciprocity
-- [ ] Eigencurve
+- [x] Eigencurve
 - [ ] Elliptic cohomology
 - [x] Equianharmonic
 - [x] Ikeda lift
