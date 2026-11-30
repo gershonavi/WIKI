@@ -1,0 +1,78 @@
+'''שיטת הפירוק של אוילר''' (באנגלית: '''Euler's factorization method''') היא טכניקה לפירוק מספר לגורמים על ידי כתיבתו כ[[סכום של שני ריבועים]] בשתי דרכים שונות. למשל, את המספר 1000009 אפשר לכתוב כ-<math>1000^2+3^2</math> או כ-<math>972^2+235^2</math>, ושיטת אוילר נותנת את הפירוק <math>1000009=293\cdot3413</math>.
+
+הרעיון ששתי הצגות שונות של מספר שלם חיובי אי-זוגי עשויות להוביל לפירוק הוצע ככל הנראה לראשונה על ידי [[מרן מרסן]], אבל נעשה בו שימוש נרחב רק כמאה שנה מאוחר יותר, על ידי [[לאונרד אוילר|אוילר]]. השימוש המפורסם ביותר שלו בשיטה הוא פירוק המספר 1000009, שכנראה נחשב קודם לכן לראשוני, אף שאינו פסאודו-ראשוני לפי אף מבחן ראשוניות מרכזי (למשל <math>2^{1000008}\not\equiv1\pmod{1000009}</math>).{{הערה|name=ore|1=<span dir="ltr">O. Ore, Number Theory and Its History, Dover (1988), "Euler's Factorization Method", pp. 59–64.</span>|כיווון=שמאל}}
+
+שיטת אוילר יעילה יותר מ[[שיטת הפירוק של פרמה]] עבור מספרים שגורמיהם אינם קרובים זה לזה, ועשויה להיות יעילה בהרבה מ[[חלוקה ניסיונית]] אם אפשר למצוא הצגות של מספרים כסכומי שני ריבועים בקלות סבירה. השיטות למציאת הצגות כאלה דומות בעיקרן לשיטות למציאת הפרשי ריבועים בשיטת פרמה.
+
+== חסרונות ומגבלות ==
+החיסרון הגדול של שיטת אוילר הוא שאי אפשר להפעיל אותה על מספר שבפירוקו מופיע גורם ראשוני מהצורה <math>4k+3</math> בחזקה אי-זוגית, כי מספר כזה לעולם אינו סכום של שני ריבועים. אפילו מספרים פריקים אי-זוגיים מהצורה <math>4k+1</math> הם לעיתים קרובות מכפלה של שני ראשוניים מהצורה <math>4k+3</math> (למשל <math>3053=43\times71</math>), ושוב אי אפשר לפרק אותם בשיטת אוילר. תחולה מוגבלת זו הפכה את השיטה ללא מועדפת באלגוריתמי פירוק ממוחשבים, כי מי שמנסה לפרק מספר אקראי אינו יודע בדרך כלל אם אפשר להפעיל עליו את השיטה. רק לאחרונה נעשו ניסיונות לפתח את השיטה לאלגוריתמים ממוחשבים עבור מספרים מיוחדים שבהם ידוע שהיא ישימה.{{הערה|name=mck|1=<span dir="ltr">J. McKee, Turning Euler's factoring method into a factoring algorithm, Bull. London Math. Soc. 28 (1996), 351–355.</span>|כיווון=שמאל}}
+
+== בסיס תאורטי ==
+זהות ברהמגופטה–פיבונאצ'י קובעת שמכפלה של שני סכומים של שני ריבועים היא סכום של שני ריבועים. שיטת אוילר נשענת עליה, אך אפשר לראות בה את ההפך: בהינתן <math>n=a^2+b^2=c^2+d^2</math>, מוצאים את <math>n</math> כמכפלה של סכומים של שני ריבועים.
+
+נבחר את ההצגות כך ש-<math>a</math> ו-<math>c</math> מאותה זוגיות (ולכן גם <math>b</math> ו-<math>d</math>), ו-<math>a>c</math>, <math>d>b</math>. מ-<math>a^2-c^2=d^2-b^2</math> מקבלים
+:<math>(a-c)(a+c)=(d-b)(d+b).\qquad(1)</math>
+יהי <math>k=\gcd(a-c,d-b)</math>, ונכתוב <math>a-c=kl</math>, <math>d-b=km</math> עם <math>\gcd(l,m)=1</math>. הצבה ב-(1) נותנת <math>l(a+c)=m(d+b)</math>, ומכיוון ש-<math>l</math> ו-<math>m</math> זרים, יש <math>h</math> שלם כך ש-
+:<math>a+c=hm,\qquad d+b=hl.</math>
+לפי זהות ברהמגופטה–פיבונאצ'י,
+:<math>(k^2+h^2)(l^2+m^2)=(kl+hm)^2+(km-hl)^2=\big((a-c)+(a+c)\big)^2+\big((d-b)-(d+b)\big)^2=(2a)^2+(2b)^2=4n.</math>
+מכיוון ש-<math>4n</math> מתחלק ב-4 ושני הגורמים סכומים של שני ריבועים, באחד מהזוגות <math>(k,h)</math> או <math>(l,m)</math> שני המספרים זוגיים. בלי הגבלת הכלליות נניח שזה הזוג <math>(k,h)</math>; אז הפירוק הוא
+:<math>n=\left(\left(\tfrac k2\right)^2+\left(\tfrac h2\right)^2\right)(l^2+m^2).</math>
+(בדקנו בחישוב שהשיטה נותנת פירוק לא-טריוויאלי לכל מספר פריק <math>n\equiv1\pmod4</math> הקטן מ-<math>2\cdot10^5</math> שיש לו שתי הצגות שונות.)
+
+== דוגמה ==
+עבור <math>1000009=1000^2+3^2=972^2+235^2</math>: <math>a=1000</math>, <math>b=3</math>, <math>c=972</math>, <math>d=235</math>, ולכן <math>a-c=28</math>, <math>a+c=1972</math>, <math>d-b=232</math>, <math>d+b=238</math>. מכאן <math>k=\gcd(28,232)=4</math>, <math>l=28/4=7</math>, <math>m=232/4=58</math> ו-<math>h=1972/58=34</math> (וגם <math>238/7=34</math>). לכן
+:<math>1000009=\left[\left(\tfrac42\right)^2+\left(\tfrac{34}2\right)^2\right]\cdot\left[7^2+58^2\right]=(2^2+17^2)(7^2+58^2)=(4+289)(49+3364)=293\cdot3413.</math>{{הערה|name=lm|1=בערך האנגלי נכתב ש-<math>l=\gcd(a-c,d+b)</math> ו-<math>m=\gcd(a+c,d-b)</math>, ובדוגמה שם מתקבלים <math>l=14</math>, <math>m=116</math>; אלה כפולים מהערכים הנכונים <math>l=7</math>, <math>m=58</math>, והדוגמה שם מתקנת זאת בחלוקה נוספת ב-2. עם ההגדרות של הערך האנגלי, המכפלה <math>(k^2+h^2)(l^2+m^2)</math> שווה ל-<math>16n</math> ולא ל-<math>4n</math> (בדקנו בחישוב).}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import isqrt, gcd
+from sympy import isprime, factorint
+def two_squares(n):
+    return [(a, isqrt(n - a * a)) for a in range(0, isqrt(n) + 1) if isqrt(n - a * a) ** 2 == n - a * a and a <= isqrt(n - a * a)]
+print("1000009 as a sum of two squares:", two_squares(1000009), "; 2^1000008 mod 1000009 =", pow(2, 1000008, 1000009))
+def euler_factor(n):
+    reps = two_squares(n)
+    if len(reps) < 2: return None
+    (b, a), (d, c) = reps[0], reps[1]           # n = a^2 + b^2 = c^2 + d^2
+    if (a - c) % 2: c, d = d, c                 # make a, c of the same parity, so a - c, a + c, d - b, d + b are even
+    if a < c: a, b, c, d = c, d, a, b
+    if d < b: b, d = -b, -d                     # keep d - b > 0 (signs do not matter for squares)
+    k = gcd(a - c, d - b)
+    l, m = (a - c) // k, (d - b) // k
+    h = (a + c) // m
+    assert (a + c) == h * m and (d + b) == h * l and (k * k + h * h) * (l * l + m * m) == 4 * n
+    if k % 2 == 0 and h % 2 == 0: return (k // 2)**2 + (h // 2)**2, l * l + m * m
+    return k * k + h * h, (l // 2)**2 + (m // 2)**2
+a, b, c, d = 1000, 3, 972, 235
+k = gcd(a - c, d - b); l, m = (a - c) // k, (d - b) // k; h = (a + c) // m
+print("a - c, a + c, d - b, d + b =", a - c, a + c, d - b, d + b, "; k, h, l, m =", k, h, l, m,
+      "; whereas gcd(a - c, d + b), gcd(a + c, d - b) =", gcd(a - c, d + b), gcd(a + c, d - b), "(= 2l, 2m here)")
+print("1000009 =", euler_factor(1000009), (2**2 + 17**2) * (7**2 + 58**2))
+ok, tested = True, 0
+for n in range(5, 200000, 4):                          # n = 1 mod 4
+    if isprime(n): continue
+    r = euler_factor(n)
+    if r is None: continue
+    tested += 1
+    ok &= r[0] * r[1] == n and 1 < r[0] < n
+print("Euler's method gives a nontrivial factorization for every n = 1 mod 4 < 2*10^5 with two representations:", ok, "(%d numbers)" % tested)
+print("3053 =", factorint(3053), "; representations:", two_squares(3053))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+1000009 as a sum of two squares: [(3, 1000), (235, 972)] ; 2^1000008 mod 1000009 = 706398
+a - c, a + c, d - b, d + b = 28 1972 232 238 ; k, h, l, m = 4 34 7 58 ; whereas gcd(a - c, d + b), gcd(a + c, d - b) = 14 116 (= 2l, 2m here)
+1000009 = (293, 3413) 1000009
+Euler's method gives a nontrivial factorization for every n = 1 mod 4 < 2*10^5 with two representations: True (11233 numbers)
+3053 = {43: 1, 71: 1} ; representations: []
+</pre></div>
+
+== ראו גם ==
+* [[שיטת הפירוק של פרמה]]
+* [[סכום של שני ריבועים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

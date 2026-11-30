@@ -1143,7 +1143,7 @@ Additive number theory:
 - [ ] Algebraic-group factorization algorithm
 - [ ] Euler's factorization method
 - [ ] Factor base
-- [ ] Fermat's factorization method
+- [x] Fermat's factorization method
 - [ ] Lattice sieving
 - [ ] Rational sieve
 - [ ] Shanks's square forms factorization
