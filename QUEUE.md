@@ -905,7 +905,7 @@ Additive number theory:
 - [ ] Odd greedy expansion
 - [ ] Palindromic prime
 - [ ] Pierpont prime
-- [ ] Prime quadruplet
+- [x] Prime quadruplet
 - [x] Prime triplet
 - [ ] Problems involving arithmetic progressions
 - [ ] Scholz conjecture
