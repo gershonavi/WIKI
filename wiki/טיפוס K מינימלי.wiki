@@ -1,0 +1,66 @@
+ב[[מתמטיקה]], '''טיפוס K מינימלי''' (באנגלית: '''minimal K-type''') הוא הצגה של תת-חבורה קומפקטית מקסימלית <math>K</math> של חבורת לי חצי-פשוטה <math>G</math>, שהיא במובן מסוים ההצגה ה"קטנה ביותר" של <math>K</math> המופיעה במודול הריש-צ'נדרה של <math>G</math>. טיפוסי K מינימליים הוצגו על ידי דייוויד ווגן כחלק מתיאור אלגברי של סיווג לנגלנדס.{{הערה|<span dir="ltr">D. A. Vogan, The algebraic structure of the representations of semisimple Lie groups I, Annals of Mathematics 109 (1979), no. 1, 1–60.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>\mathfrak t</math> תת-אלגברת קרטן של <math>\mathfrak k</math>, ו-<math>\rho_c</math> חצי סכום השורשים החיוביים של <math>K</math>. לכל הצגה אי-פריקה של <math>K</math> עם משקל עליון <math>\mu</math> מתאימים את הנורמה של ווגן <math>\|\mu\|=\langle\mu+2\rho_c,\mu+2\rho_c\rangle</math>. טיפוס K של מודול <math>(\mathfrak g,K)</math> אי-פריק <math>X</math> נקרא מינימלי אם הנורמה שלו מינימלית מבין טיפוסי K המופיעים ב-<math>X</math>. ווגן הוכיח שלכל מודול כזה יש מספר סופי של טיפוסי K מינימליים, שכולם מופיעים בריבוי 1, ושהם קובעים במידה רבה את המודול: בניית ההצגות האי-פריקות מתוך טיפוס K מינימלי נותנת סיווג אלגברי המקביל לסיווג לנגלנדס. עבור הצגות הסדרה הבדידה, טיפוס K המינימלי הוא "פרמטר בלטנר" <math>\lambda+\rho_n-\rho_c</math>, כאשר <math>\lambda</math> פרמטר הריש-צ'נדרה ו-<math>\rho_n</math> חצי סכום השורשים הלא קומפקטיים החיוביים.
+
+== דוגמה: <math>\mathrm{SL}_2(\mathbb R)</math> ==
+עבור <math>G=\mathrm{SL}_2(\mathbb R)</math> ו-<math>K=\mathrm{SO}(2)</math>, טיפוסי K הם הקרקטרים <math>e^{in\theta}</math>, והנורמה היא <math>n^2</math>. הקוד בונה מודולי <math>(\mathfrak g,K)</math> מתוך פעולת <math>\mathfrak{sl}_2</math> על וקטורי משקל, ומוצא:
+* לסדרה הבדידה ההולומורפית <math>D_k^+</math>: טיפוסי K הם <math>k,k+2,\dots</math>, והמינימלי הוא <math>k=(k-1)+1-0</math>, פרמטר בלטנר.
+* להצגה הסופית ממימד <math>d</math>: טיפוסי K הם <math>-(d-1),\dots,d-1</math>, והמינימלי 0 או 1.
+* לסדרה העיקרית הספרית: כל המשקלים הזוגיים, והמינימלי 0.
+בכל מקרה הוא מוודא שאופרטור קזימיר פועל כסקלר (<math>k(k-2)</math> ל-<math>D_k^+</math>, <math>d^2-1</math> להצגה ממימד <math>d</math>), ורואים ש-<math>D_k^+</math> וההצגה ממימד <math>k-1</math> חולקות את אותו קרקטר אינפיניטסימלי, אבל נבדלות בטיפוס K המינימלי.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Minimal K-types for G = SL_2(R), K = SO(2): K-types are characters e^{i n theta}, and Vogan's norm is |n + 2 rho_c|^2 = n^2
+# (rho_c = 0 since K is abelian).  We build the (g, K)-modules from the sl_2 action on weight vectors v_n
+# (H v_n = n v_n, E v_n = a_n v_{n+2}, F v_n = b_n v_{n-2}) and read off the K-types and the minimal one.
+from fractions import Fraction as F
+def casimir_on(weights, a, b):
+    """Casimir H^2/4 + (E F + F E)/2 ... computed as H^2 + 2EF + 2FE on each weight vector (proportional to the usual one)"""
+    vals = {}
+    for n in weights:
+        ef = a(n - 2) * b(n) if (n - 2) in weights else 0      # E F v_n = b_n a_{n-2} v_n
+        fe = b(n + 2) * a(n) if (n + 2) in weights else 0      # F E v_n = a_n b_{n+2} v_n
+        vals[n] = n * n + 2 * ef + 2 * fe
+    return vals
+reps = {}
+# holomorphic discrete series D_k^+ (k >= 2): weights k, k+2, ...; E v_n = v_{n+2}, F v_n = -(n-k)(n+k-2)/4 v_{n-2}
+for k in (2, 3, 4, 6):
+    W = list(range(k, k + 40, 2))
+    reps["D_%d^+" % k] = (W, lambda n: 1, lambda n, k=k: F(-(n - k) * (n + k - 2), 4))
+# finite-dimensional representation of dimension d: weights -(d-1), ..., d-1
+for d in (1, 2, 3, 4):
+    W = list(range(-(d - 1), d, 2))
+    reps["F_%d" % d] = (W, lambda n, d=d: 1, lambda n, d=d: F((d - 1 - n + 2) * (d - 1 + n), 4))
+# spherical principal series with parameter s: all even weights, E v_n = (s + 1 + n) v_{n+2}/2, F v_n = (s + 1 - n) v_{n-2}/2
+for s in (F(1, 3), F(5, 2)):
+    W = list(range(-40, 41, 2))
+    reps["PS(s=%s)" % s] = (W, lambda n, s=s: (s + 1 + n) / 2, lambda n, s=s: (s + 1 - n) / 2)
+for name, (W, a, b) in reps.items():
+    cas = casimir_on(W, a, b)
+    inner = W[1:-1] if len(W) > 2 else W                    # ignore the truncation at the ends of long lists
+    const = len({cas[n] for n in inner}) == 1
+    minimal = min(W, key=lambda n: (n * n, -n))
+    print("%-10s K-types %s...  Casimir constant: %s (= %s)  minimal K-type: %d" % (name, W[:4], const, cas[inner[0]], minimal))
+print("discrete series D_k^+: minimal K-type k = (Harish-Chandra parameter k-1) + rho_n - rho_c = (k-1) + 1 - 0  (Blattner)")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+D_2^+      K-types [2, 4, 6, 8]...  Casimir constant: True (= 0)  minimal K-type: 2
+D_3^+      K-types [3, 5, 7, 9]...  Casimir constant: True (= 3)  minimal K-type: 3
+D_4^+      K-types [4, 6, 8, 10]...  Casimir constant: True (= 8)  minimal K-type: 4
+D_6^+      K-types [6, 8, 10, 12]...  Casimir constant: True (= 24)  minimal K-type: 6
+F_1        K-types [0]...  Casimir constant: True (= 0)  minimal K-type: 0
+F_2        K-types [-1, 1]...  Casimir constant: True (= 3)  minimal K-type: 1
+F_3        K-types [-2, 0, 2]...  Casimir constant: True (= 8)  minimal K-type: 0
+F_4        K-types [-3, -1, 1, 3]...  Casimir constant: True (= 15)  minimal K-type: 1
+PS(s=1/3)  K-types [-40, -38, -36, -34]...  Casimir constant: True (= -8/9)  minimal K-type: 0
+PS(s=5/2)  K-types [-40, -38, -36, -34]...  Casimir constant: True (= 21/4)  minimal K-type: 0
+discrete series D_k^+: minimal K-type k = (Harish-Chandra parameter k-1) + rho_n - rho_c = (k-1) + 1 - 0  (Blattner)
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

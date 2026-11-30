@@ -808,7 +808,7 @@ Additive number theory:
 - [ ] L-packet
 - [ ] Lafforgue's theorem
 - [ ] Langlands group
-- [ ] Minimal K-type
+- [x] Minimal K-type
 - [ ] Picard modular surface
 - [ ] Serre group
 - [ ] Taniyama group
