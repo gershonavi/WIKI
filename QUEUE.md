@@ -1162,7 +1162,7 @@ Additive number theory:
 - [x] Dyson's transform
 - [x] Kneser's theorem (combinatorics)
 - [x] Sum-free set
-- [ ] Doubling-oriented Doche–Icart–Kohel curve
+- [x] Doubling-oriented Doche–Icart–Kohel curve
 - [ ] Hesse pencil
 - [x] Hessian form of an elliptic curve
 - [ ] Igusa variety

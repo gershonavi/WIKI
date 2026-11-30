@@ -1,0 +1,196 @@
+'''עקום דוש–איקר–קוהל מוכוון השילוש''' (באנגלית: '''tripling-oriented Doche–Icart–Kohel curve''', בקיצור 3DIK) הוא צורה של [[עקום אליפטי]] שנמצאת בשימוש בקריפטוגרפיה; זהו סוג מיוחד של עקום ויירשטראס. בתנאים מסוימים חלק מהפעולות, כמו חיבור, הכפלה או שילוש נקודות, מהירות יותר בצורה זו. הוא הוצג על ידי כריסטוף דוש, תומא איקר ודייוויד ר. קוהל.{{הערה|name=dik|1=<span dir="ltr">C. Doche, T. Icart, D. R. Kohel, Efficient scalar multiplication by isogeny decompositions, PKC 2006, LNCS 3958, Springer (2006), 191–206.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה שמאפיינו שונה מ-2 ומ-3. עקום אליפטי בצורת דוש–איקר–קוהל מוכוונת שילוש מוגדר על ידי המשוואה
+:<math>T_a:\ y^2=x^3+3a(x+1)^2,\qquad a\in K,\ a\ne0,\tfrac94.</math>
+לנקודה כללית <math>P</math> על <math>T_a</math> יש קואורדינטות אפיניות <math>(x,y)</math>. "הנקודה באינסוף" היא האיבר הנייטרלי של חוק החבורה, ונכתבת בקואורדינטות פרויקטיביות <math>O=(0:1:0)</math>; הנגדית של <math>P=(x,y)</math> היא <math>-P=(x,-y)</math>.
+
+== חוק החבורה ==
+=== חיבור ===
+בהינתן <math>P_1=(x_1,y_1)</math> ו-<math>P_2=(x_2,y_2)</math> על <math>T_a</math>, לנקודה <math>P_3=(x_3,y_3)=P_1+P_2</math> יש הקואורדינטות
+:<math>x_3=\frac{-x_1^3+(x_2-3a)x_1^2+(x_2^2+6ax_2)x_1+y_1^2-2y_2y_1-x_2^3-3ax_2^2+y_2^2}{(x_2-x_1)^2},</math>
+:<math>y_3=\frac{(-y_1+2y_2)x_1^3+(-3ay_1-3y_2x_2+3ay_2)x_1^2+(3x_2^2y_1+6ax_2y_1-6ay_2x_2)x_1+y_1^3-3y_2y_1^2+(-2x_2^3-3ax_2^2+3y_2^2)y_1+y_2x_2^3+3ay_2x_2^2-y_2^3}{(x_2-x_1)^3}.</math>
+
+=== הכפלה ===
+בהינתן <math>P_1=(x_1,y_1)</math>, לנקודה <math>2P_1=(x_3,y_3)</math> יש הקואורדינטות
+:<math>x_3=\frac9{4y_1^2}x_1^4+\frac{9a}{y_1^2}x_1^3+\frac{9a^2+9a}{y_1^2}x_1^2+\left(\frac{18a^2}{y_1^2}-2\right)x_1+\frac{9a^2}{y_1^2}-3a,</math>
+:<math>\begin{align}y_3={}&-\frac{27}{8y_1^3}x_1^6-\frac{81a}{4y_1^3}x_1^5-\left(\frac{81a^2}{2y_1^3}+\frac{81a}{4y_1^3}\right)x_1^4+\left(-\frac{27a^3}{y_1^3}-\frac{81a^2}{y_1^3}+\frac9{2y_1}\right)x_1^3\\&+\left(-\frac{81a^3}{y_1^3}-\frac{81a^2}{2y_1^3}+\frac{27a}{2y_1}\right)x_1^2+\left(-\frac{81a^3}{y_1^3}+\frac{9a^2}{y_1}+\frac{9a}{y_1}\right)x_1-\frac{27a^3}{y_1^3}+\frac{9a^2}{y_1}-y_1.\end{align}</math>
+(הקוד בדוגמה מוודא את הנוסחאות מעל <math>\mathbb F_{1009}</math> עם <math>a=5</math>.) נוסחאות נוספות לשילוש מהיר ולחיבור מעורב מופיעות אצל דוש, איקר וקוהל.
+
+== קואורדינטות יעקוביות חדשות ==
+לחישובים על עקומים אלה מייצגים בדרך כלל נקודות בקואורדינטות יעקוביות חדשות: נקודה היא מהצורה <math>P=(X:Y:Z:Z^2)</math>, ו-<math>(X:Y:Z:Z^2)=(\lambda^2X:\lambda^3Y:\lambda Z:\lambda^2Z^2)</math> לכל <math>\lambda\in K</math> (למשל, עבור <math>\lambda=2</math>, הנקודות <math>(X:Y:Z:Z^2)</math> ו-<math>(4X:8Y:2Z:4Z^2)</math> זהות). נקודה אפינית <math>(x,y)</math> נכתבת כ-<math>(X:Y:Z:Z^2)</math> עם <math>x=X/Z^2</math> ו-<math>y=Y/Z^3</math>, ומשוואת העקום נעשית
+:<math>Y^2=X^3+3aZ^2(X+Z^2)^2.</math>
+האיבר <math>Z^2</math> הופך את החיבור המעורב (חיבור בין נקודות במערכות קואורדינטות שונות) ליעיל יותר. האיבר הנייטרלי בקואורדינטות אלה הוא <math>(1:1:0:0)</math>.
+
+== אלגוריתמים ודוגמאות ==
+'''חיבור.''' האלגוריתם הבא מחשב <math>P_3=P_1+P_2=(X_3,Y_3,Z_3,ZZ_3)</math>, בהנחה <math>Z_2=1</math> ו-<math>a_3=3a</math>; עלותו 7 כפלים, 4 העלאות בריבוע, כפל אחד ב-<math>a_3</math> ו-10 חיבורים:
+:<math>A=X_2ZZ_1,\ B=Y_2ZZ_1Z_1,\ C=X_1-A,\ D=2(Y_1-B),\ F=C^2,\ F_4=4F,\ Z_3=(Z_1+C)^2-ZZ_1-F,</math>
+:<math>E=Z_3^2,\ G=CF_4,\ H=AF_4,\ X_3=D^2-G-2H-a_3E,\ Y_3=D(H-X_3)-2BG,\ ZZ_3=E.</math>
+'''דוגמה.''' יהיו <math>P_1=(1,\sqrt{13})</math> ו-<math>P_2=(0,\sqrt3)</math> נקודות על העקום <math>y^2=x^3+3(x+1)^2</math> (<math>a=1</math>) מעל <math>\mathbb R</math>. אז <math>A=0</math>, <math>B=\sqrt3</math>, <math>C=1</math>, <math>D=2(\sqrt{13}-\sqrt3)</math>, <math>F=1</math>, <math>F_4=4</math>, <math>Z_3=2</math>, <math>E=4</math>, <math>G=4</math>, <math>H=0</math>, ולכן
+:<math>X_3=48-8\sqrt{39},\qquad Y_3=296\sqrt3-144\sqrt{13},\qquad ZZ_3=4,</math>
+ובקואורדינטות אפיניות <math>P_3=\left(12-2\sqrt{39},\ 37\sqrt3-18\sqrt{13}\right)</math>.
+
+'''הכפלה.''' בהנחה <math>a_3=3a</math>, <math>a_2=2a</math>; עלות: 2 כפלים, 7 העלאות בריבוע, כפל ב-<math>a_2</math> וכפל ב-<math>a_3</math>, ו-12 חיבורים:
+:<math>A=X_1^2,\ B=a_2ZZ_1(X_1+ZZ_1),\ C=3(A+B),\ D=Y_1^2,\ E=D^2,\ Z_3=(Y_1+Z_1)^2-D-ZZ_1,\ ZZ_3=Z_3^2,</math>
+:<math>F=2\big((X_1+D)^2-A-E\big),\ X_3=C^2-a_3ZZ_3-2F,\ Y_3=C(F-X_3)-8E.</math>
+'''דוגמה.''' עבור <math>P_1=(0,\sqrt3)</math> על אותו עקום: <math>A=0</math>, <math>B=2</math>, <math>C=6</math>, <math>D=3</math>, <math>E=9</math>, <math>Z_3=2\sqrt3</math>, <math>ZZ_3=12</math>, <math>F=0</math>, <math>X_3=0</math>, <math>Y_3=-72</math>. כלומר <math>2P_1=(0,-72,2\sqrt3,12)</math>, ובקואורדינטות אפיניות <math>(0,-\sqrt3)=-P_1</math>; בפרט <math>P_1</math> נקודה מסדר 3.
+(שתי הדוגמאות וכל האלגוריתמים נבדקו בחישוב.)
+
+== שקילות לצורת ויירשטראס ==
+כל עקום אליפטי שקול בירציונלית לעקום בצורת ויירשטראס. העקום המפותל
+:<math>T_{a,\lambda}:\ y^2=x^3+3\lambda a(x+\lambda)^2</math>
+עובר לצורת ויירשטראס בהעתקה <math>(x,y)\mapsto(x+\lambda a,\ y)</math>, ומתקבל
+:<math>y^2=x^3-3\lambda^2a(a-2)x+\lambda^3a(2a^2-6a+3).</math>
+להפך, בהינתן עקום אליפטי בצורת ויירשטראס <math>E_{c,d}:\ y^2=x^3+cx+d</math>, אפשר למצוא את עקום דוש–איקר–קוהל ה"מתאים" בעזרת
+:<math>\lambda=\frac{-3d(a-2)}{c(2a^2-6a+3)},</math>
+כאשר <math>a</math> שורש של הפולינום <math>6912a(a-2)^3-j(4a-9)</math>, ו-<math>j=\frac{6912c^3}{4c^3+27d^2}</math> הוא [[אינווריאנט j|ה-j-אינווריאנט]] של <math>E_{c,d}</math>.{{הערה|name=w|1=בערך האנגלי ההעתקה כתובה <math>(x,y)\mapsto(x-\lambda a,y)</math>, העקום כתוב <math>y^2=x^3+cx^2+d</math>, ובמכנה של <math>\lambda</math> מופיע <math>a</math> במקום <math>c</math>. בחישוב סימבולי: רק ההעתקה <math>x\mapsto x+\lambda a</math> מעלימה את האיבר הריבועי ונותנת את המשוואה שלעיל; ה-j-אינווריאנט של <math>T_{a,\lambda}</math> הוא <math>6912a(a-2)^3/(4a-9)</math>; ו-<math>\lambda</math> מתקבל רק עם <math>c</math> במכנה.}} במקרה זה ההעתקה אינה רק שקילות בירציונלית אלא איזומורפיזם בין העקומים. לזמני ריצה במקרים מסוימים ראו [[טבלת עלויות של פעולות בעקומים אליפטיים]].
+
+== קוד ==
+הקוד הבא בודק את הנוסחאות של שתי הצורות (מוכוונת ההכפלה ומוכוונת השילוש) מעל <math>\mathbb F_{1009}</math> מול כלל המיתר והמשיק, ואת הדוגמאות המספריות.
+<div dir="ltr"><pre>
+import random
+from sympy import symbols, simplify, expand, sqrt, nsimplify, Rational, factor
+p = 1009
+inv = lambda v: pow(v % p, -1, p)
+random.seed(8)
+def w_add(P, Q, a2, a4, a6):          # y^2 = x^3 + a2 x^2 + a4 x + a6, chord-and-tangent
+    if P is None: return Q
+    if Q is None: return P
+    (x1, y1), (x2, y2) = P, Q
+    if x1 == x2 and (y1 + y2) % p == 0: return None
+    l = ((3 * x1 * x1 + 2 * a2 * x1 + a4) * inv(2 * y1) if P == Q else (y2 - y1) * inv(x2 - x1)) % p
+    x3 = (l * l - a2 - x1 - x2) % p
+    return (x3, (l * (x1 - x3) - y1) % p)
+# ---------------- doubling-oriented DIK: y^2 = x^3 + a x^2 + 16 a x ----------------
+a = 7
+pts = [(x, y) for x in range(p) for y in range(p) if (y * y - x**3 - a * x * x - 16 * a * x) % p == 0]
+def add2(P, Q):
+    (x1, y1), (x2, y2) = P, Q
+    den = (x1 - x2) ** 2
+    x3 = (-x1**3 + (x2 - a) * x1**2 + (x2**2 + 2 * a * x2) * x1 + y1**2 - 2 * y2 * y1 - x2**3 - a * x2**2 + y2**2) * inv(den) % p
+    y3 = ((-y1 + 2 * y2) * x1**3 + (-a * y1 + (-3 * y2 * x2 + a * y2)) * x1**2 + ((3 * x2**2 + 2 * a * x2) * y1 - 2 * a * y2 * x2) * x1
+          + (y1**3 - 3 * y2 * y1**2 + (-2 * x2**3 - a * x2**2 + 3 * y2**2) * y1 + (y2 * x2**3 + a * y2 * x2**2 - y2**3))) * inv(-x1**3 + 3 * x2 * x1**2 - 3 * x2**2 * x1 + x2**3) % p
+    return (x3, y3)
+def dbl2(P):
+    x1, y1 = P
+    x3 = (x1**4 - 8 * a * x1**2 * 4 + 64 * a * a * 4) * inv(4 * y1 * y1) % p
+    y3 = (x1**6 * inv(8 * y1**3) + (-a * a + 40 * a) * inv(4 * y1**3) * x1**4 + (a * y1**2 + 16 * a**3 - 640 * a * a) * inv(4 * y1**3) * x1**2
+          + (-4 * a * a * y1**2 - 512 * a**3) * inv(y1**3)) % p
+    return (x3, y3)
+pairs = [random.sample(pts, 2) for _ in range(1500)]
+print("2DIK, a = 7 over F_1009: affine addition formula = chord rule:", all(add2(P, Q) == w_add(P, Q, a, 16 * a, 0) for P, Q in pairs if P[0] != Q[0]))
+print("doubling x3 = (x^2 - 16a)^2/(4y^2) and the y3 formula = tangent rule:", all(dbl2(P) == w_add(P, P, a, 16 * a, 0) for P in pts if P[1]))
+def mmadd2(P, Q):                     # Z1 = Z2 = 1, output (X3 : Y3 : Z3 : ZZ3) with x = X/Z, y = Y/ZZ
+    (X1, Y1), (X2, Y2) = P, Q
+    A = Y2 - Y1; AA = A * A; B = X2 - X1; CC = B * B; F = X1 * CC; Z3 = 2 * CC; D = X2 * Z3; ZZ3 = Z3 * Z3
+    X3 = 2 * (AA - F) - a * Z3 - D
+    Y3 = ((A + B) ** 2 - AA - CC) * (D - X3) - Y2 * ZZ3
+    return X3, Y3, Z3, ZZ3
+def dbl2_alg(P):                      # input with Z1 = 1
+    X1, Y1 = P
+    A = X1 * X1; B = A - 16 * a; C = 2 * a * A; YY = Y1 * Y1; YY2 = 2 * YY; Z3 = 2 * YY2; X3 = B * B
+    V = (Y1 + B) ** 2 - YY - X3
+    Y3 = V * (X3 + 64 * C + a * (YY2 - C)); ZZ3 = Z3 * Z3
+    return X3, Y3, Z3, ZZ3
+ext = lambda T: (T[0] * inv(T[2]) % p, T[1] * inv(T[3]) % p) if T[2] % p else None
+print("addition algorithm (4M + 4S) gives P + Q:", all(ext(mmadd2(P, Q)) == w_add(P, Q, a, 16 * a, 0) for P, Q in pairs if P[0] != Q[0]))
+print("doubling algorithm (1M + 5S) gives 2P:", all(ext(dbl2_alg(P)) == w_add(P, P, a, 16 * a, 0) for P in pts if P[1] and dbl2_alg(P)[2] % p))
+print("extended coordinates satisfy Y^2 = Z X^3 + a Z^2 X^2 + 16a Z^3 X with ZZ = Z^2:",
+      all((T[1]**2 - T[2] * T[0]**3 - a * T[2]**2 * T[0]**2 - 16 * a * T[2]**3 * T[0]) % p == 0 and (T[3] - T[2]**2) % p == 0
+          for P in pts if P[1] for T in [dbl2_alg(P)]))
+print("examples of the English article (a = 1): (2,1) on y^2 = x^3 + x^2 + 16x:", 1 == 8 + 4 + 32, "; (1,-1):", 1 == 1 + 1 + 16, "; (-1,2):", 4 == -1 + 1 - 16)
+# ---------------- tripling-oriented DIK: y^2 = x^3 + 3a(x+1)^2 ----------------
+a = 5
+pts = [(x, y) for x in range(p) for y in range(p) if (y * y - x**3 - 3 * a * (x + 1) ** 2) % p == 0]
+A2, A4, A6 = 3 * a, 6 * a, 3 * a
+def add3(P, Q):
+    (x1, y1), (x2, y2) = P, Q
+    x3 = (-x1**3 + (x2 - 3 * a) * x1**2 + (x2**2 + 6 * a * x2) * x1 + (y1**2 - 2 * y2 * y1 + (-x2**3 - 3 * a * x2**2 + y2**2))) * inv((x2 - x1) ** 2) % p
+    y3 = ((-y1 + 2 * y2) * x1**3 + (-3 * a * y1 - 3 * y2 * x2 + 3 * a * y2) * x1**2 + (3 * x2**2 * y1 + 6 * a * x2 * y1 - 6 * a * y2 * x2) * x1
+          + (y1**3 - 3 * y2 * y1**2 + (-2 * x2**3 - 3 * a * x2**2 + 3 * y2**2) * y1 + (y2 * x2**3 + 3 * a * y2 * x2**2 - y2**3))) * inv((x2 - x1) ** 3) % p
+    return (x3, y3)
+def dbl3(P):
+    x1, y1 = P; i2 = inv(y1 * y1); i3 = inv(y1**3)
+    x3 = (9 * inv(4) * i2 * x1**4 + 9 * i2 * a * x1**3 + (9 * i2 * a * a + 9 * i2 * a) * x1**2 + (18 * i2 * a * a - 2) * x1 + 9 * i2 * a * a - 3 * a) % p
+    y3 = (-27 * inv(8) * i3 * x1**6 - 81 * inv(4) * i3 * a * x1**5 + (-81 * inv(2) * i3 * a * a - 81 * inv(4) * i3 * a) * x1**4
+          + (-27 * i3 * a**3 - 81 * i3 * a * a + 9 * inv(2) * inv(y1)) * x1**3 + (-81 * i3 * a**3 - 81 * inv(2) * i3 * a * a + 27 * inv(2) * inv(y1) * a) * x1**2
+          + (-81 * i3 * a**3 + 9 * inv(y1) * a * a + 9 * inv(y1) * a) * x1 + (-27 * i3 * a**3 + 9 * inv(y1) * a * a - y1)) % p
+    return (x3, y3)
+pairs = [random.sample(pts, 2) for _ in range(1500)]
+print("3DIK, a = 5 over F_1009: addition formula = chord rule:", all(add3(P, Q) == w_add(P, Q, A2, A4, A6) for P, Q in pairs if P[0] != Q[0]),
+      "; doubling formula = tangent rule:", all(dbl3(P) == w_add(P, P, A2, A4, A6) for P in pts if P[1]))
+# new Jacobian coordinates (X : Y : Z : Z^2), x = X/Z^2, y = Y/Z^3, curve Y^2 = X^3 + 3a Z^2 (X + Z^2)^2
+a3, a2c = 3 * a, 2 * a
+def jadd(P1, P2):                     # P2 with Z2 = 1
+    X1, Y1, Z1, ZZ1 = P1; X2, Y2 = P2
+    A = X2 * ZZ1; B = Y2 * ZZ1 * Z1; C = X1 - A; D = 2 * (Y1 - B); F = C * C; F4 = 4 * F
+    Z3 = (Z1 + C) ** 2 - ZZ1 - F; E = Z3 * Z3; G = C * F4; H = A * F4
+    X3 = D * D - G - 2 * H - a3 * E; Y3 = D * (H - X3) - 2 * B * G
+    return X3 % p, Y3 % p, Z3 % p, E % p
+def jdbl(P1):
+    X1, Y1, Z1, ZZ1 = P1
+    A = X1 * X1; B = a2c * ZZ1 * (X1 + ZZ1); C = 3 * (A + B); D = Y1 * Y1; E = D * D
+    Z3 = (Y1 + Z1) ** 2 - D - ZZ1; ZZ3 = Z3 * Z3; F = 2 * ((X1 + D) ** 2 - A - E)
+    X3 = C * C - a3 * ZZ3 - 2 * F; Y3 = C * (F - X3) - 8 * E
+    return X3 % p, Y3 % p, Z3 % p, ZZ3 % p
+jaff = lambda T: (T[0] * inv(T[3]) % p, T[1] * inv(T[2] * T[3]) % p) if T[2] % p else None
+lift = lambda P, z: (P[0] * z * z % p, P[1] * z**3 % p, z % p, z * z % p)
+print("3DIK algorithms in new Jacobian coordinates: addition (Z2 = 1):",
+      all(jaff(jadd(lift(P, 3), Q)) == w_add(P, Q, A2, A4, A6) for P, Q in pairs if P[0] != Q[0]),
+      "; doubling:", all(jaff(jdbl(lift(P, 5))) == w_add(P, P, A2, A4, A6) for P in pts if P[1] and jdbl(lift(P, 5))[2]))
+print("points satisfy Y^2 = X^3 + 3a Z^2 (X + Z^2)^2:", all((T[1]**2 - T[0]**3 - 3 * a * T[3] * (T[0] + T[3]) ** 2) % p == 0 for P in pts for T in [lift(P, 7)]))
+# the examples of the English article over R, a = 1, read with square roots: P1 = (1, sqrt13), P2 = (0, sqrt3)
+s3, s13 = sqrt(3), sqrt(13)
+X1, Y1, Z1, ZZ1 = 1, s13, 1, 1; X2, Y2 = 0, s3
+A = X2 * ZZ1; B = Y2 * ZZ1 * Z1; C = X1 - A; D = 2 * (Y1 - B); F = C * C; F4 = 4 * F
+Z3 = (Z1 + C) ** 2 - ZZ1 - F; E = Z3 * Z3; G = C * F4; H = A * F4
+X3 = expand(D * D - G - 2 * H - 3 * E); Y3 = expand(D * (H - X3) - 2 * B * G)
+print("example (1, sqrt13) + (0, sqrt3) on y^2 = x^3 + 3(x+1)^2: X3 =", X3, " Y3 =", Y3, " Z3 =", Z3, " ZZ3 =", E)
+x3, y3 = simplify(X3 / E), simplify(Y3 / (Z3 * E))
+print("  affine:", (x3, y3), "; on the curve:", simplify(y3**2 - x3**3 - 3 * (x3 + 1) ** 2) == 0)
+X1, Y1, Z1, ZZ1 = 0, s3, 1, 1
+A_ = X1 * X1; B_ = 2 * ZZ1 * (X1 + ZZ1); C_ = 3 * (A_ + B_); D_ = Y1 * Y1; E_ = D_ * D_
+Z3 = expand((Y1 + Z1) ** 2 - D_ - ZZ1); ZZ3 = expand(Z3 * Z3); F_ = 2 * ((X1 + D_) ** 2 - A_ - E_)
+X3 = C_ * C_ - 3 * ZZ3 - 2 * F_; Y3 = C_ * (F_ - X3) - 8 * E_
+print("example 2(0, sqrt3):", (X3, Y3, Z3, ZZ3), "-> affine", (simplify(X3 / ZZ3), simplify(Y3 / (Z3 * ZZ3))))
+# Weierstrass equivalence
+x, y, lam, aa = symbols("x y lambda a")
+T = x**3 + 3 * lam * aa * (x + lam) ** 2
+for sgn in (+1, -1):
+    sub = expand(T.subs(x, x - sgn * lam * aa))         # (x, y) -> (x + sgn*lam*a, y) means old x = new x - sgn*lam*a
+    print("map (x, y) -> (x %s lambda a, y): resulting cubic" % ("+" if sgn > 0 else "-"), factor(sub.coeff(x, 2)) == 0 and expand(sub - (x**3 - 3 * lam**2 * aa * (aa - 2) * x + lam**3 * aa * (2 * aa**2 - 6 * aa + 3))) == 0)
+c, d = -3 * lam**2 * aa * (aa - 2), lam**3 * aa * (2 * aa**2 - 6 * aa + 3)
+j = 6912 * c**3 / (4 * c**3 + 27 * d**2)
+print("j(T_{a,lambda}) = 6912 a (a-2)^3/(4a - 9):", simplify(j - 6912 * aa * (aa - 2) ** 3 / (4 * aa - 9)) == 0)
+print("lambda = -3d(a-2)/(c(2a^2-6a+3)):", simplify(-3 * d * (aa - 2) / (c * (2 * aa**2 - 6 * aa + 3)) - lam) == 0,
+      "; with a in the denominator instead of c:", simplify(-3 * d * (aa - 2) / (aa * (2 * aa**2 - 6 * aa + 3)) - lam) == 0)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+2DIK, a = 7 over F_1009: affine addition formula = chord rule: True
+doubling x3 = (x^2 - 16a)^2/(4y^2) and the y3 formula = tangent rule: True
+addition algorithm (4M + 4S) gives P + Q: True
+doubling algorithm (1M + 5S) gives 2P: True
+extended coordinates satisfy Y^2 = Z X^3 + a Z^2 X^2 + 16a Z^3 X with ZZ = Z^2: True
+examples of the English article (a = 1): (2,1) on y^2 = x^3 + x^2 + 16x: False ; (1,-1): False ; (-1,2): False
+3DIK, a = 5 over F_1009: addition formula = chord rule: True ; doubling formula = tangent rule: True
+3DIK algorithms in new Jacobian coordinates: addition (Z2 = 1): True ; doubling: True
+points satisfy Y^2 = X^3 + 3a Z^2 (X + Z^2)^2: True
+example (1, sqrt13) + (0, sqrt3) on y^2 = x^3 + 3(x+1)^2: X3 = 48 - 8*sqrt(39)  Y3 = -144*sqrt(13) + 296*sqrt(3)  Z3 = 2  ZZ3 = 4
+  affine: (12 - 2*sqrt(39), -18*sqrt(13) + 37*sqrt(3)) ; on the curve: True
+example 2(0, sqrt3): (0, -72, 2*sqrt(3), 12) -> affine (0, -sqrt(3))
+map (x, y) -> (x + lambda a, y): resulting cubic True
+map (x, y) -> (x - lambda a, y): resulting cubic False
+j(T_{a,lambda}) = 6912 a (a-2)^3/(4a - 9): True
+lambda = -3d(a-2)/(c(2a^2-6a+3)): True ; with a in the denominator instead of c: False
+</pre></div>
+
+== ראו גם ==
+* [[עקום דוש–איקר–קוהל מוכוון הכפלה]]
+* [[טבלת עלויות של פעולות בעקומים אליפטיים]]
+
+== הערות שוליים ==
+{{{{הערות שוליים}}}}
+
+[[קטגוריה:עקומים אליפטיים]]
+[[קטגוריה:קריפטוגרפיה]]
