@@ -1,0 +1,69 @@
+ב[[מתמטיקה]], '''ראשוני רמנוג'אן''' (באנגלית: '''Ramanujan prime''') הוא [[מספר ראשוני]] המקיים תוצאה שהוכיח [[סריניוואסה רמנוג'אן]] על פונקציית ספירת הראשוניים. אין לבלבל עם מספר הארדי–רמנוג'אן.
+
+== מקור והגדרה ==
+ב-1919 פרסם רמנוג'אן הוכחה חדשה ל[[משפט ברטראן|אקסיומת ברטראן]], שכפי שציין הוכחה לראשונה על ידי [[פפנוטי צ'בישב|צ'בישב]].{{הערה|name=ram|1=<span dir="ltr">S. Ramanujan, A proof of Bertrand's postulate, J. Indian Math. Soc. 11 (1919), 181–182.</span>|כיווון=שמאל}} בסוף המאמר בן שני העמודים גזר רמנוג'אן תוצאה מוכללת:
+:<math>\pi(x)-\pi\left(\tfrac x2\right)\ge1,2,3,4,5,\ldots</math> לכל <math>x\ge2,11,17,29,41,\ldots</math> בהתאמה (A104272),
+כאשר <math>\pi(x)</math> היא פונקציית ספירת הראשוניים, מספר הראשוניים הקטנים או שווים ל-<math>x</math>.
+
+ההפך של תוצאה זו הוא הגדרת ראשוניי רמנוג'אן: '''ראשוני רמנוג'אן ה-<math>n</math>-י''' הוא המספר השלם הקטן ביותר <math>R_n</math> שעבורו
+:<math>\pi(x)-\pi(x/2)\ge n</math> לכל <math>x\ge R_n</math>.{{הערה|name=mw|1=<span dir="ltr">J. Sondow, "Ramanujan Prime", MathWorld.</span>|כיווון=שמאל}}
+במילים אחרות, ראשוניי רמנוג'אן הם המספרים השלמים הקטנים ביותר <math>R_n</math> שעבורם יש לפחות <math>n</math> ראשוניים בין <math>x/2</math> ל-<math>x</math> לכל <math>x\ge R_n</math>. חמשת ראשוניי רמנוג'אן הראשונים הם לכן 2, 11, 17, 29 ו-41, והבאים אחריהם הם 47, 59, 67, 71, 97, 101, 107, 127, 149, 151, 167, 179, 181, 227, 229, ...
+
+המספר <math>R_n</math> הוא בהכרח ראשוני: הפונקציה <math>\pi(x)-\pi(x/2)</math>, ולכן גם <math>\pi(x)</math>, חייבת לגדול בנקודה <math>x=R_n</math> על ידי קבלת ראשוני נוסף. מכיוון ש-<math>\pi(x)-\pi(x/2)</math> יכולה לגדול לכל היותר ב-1,
+:<math>\pi(R_n)-\pi\left(\tfrac{R_n}2\right)=n.</math>
+
+== חסמים ונוסחה אסימפטוטית ==
+לכל <math>n\ge1</math> מתקיימים החסמים
+:<math>2n\ln2n<R_n<4n\ln4n.</math>
+אם <math>n>1</math>, אז גם
+:<math>p_{2n}<R_n<p_{3n},</math>
+כאשר <math>p_n</math> הוא הראשוני ה-<math>n</math>-י. כאשר <math>n</math> שואף לאינסוף, <math>R_n</math> אסימפטוטי לראשוני ה-<math>2n</math>-י, כלומר <math>R_n\sim p_{2n}</math>. (ההתכנסות איטית: היחס <math>R_n/p_{2n}</math> הוא 1.366 עבור <math>n=10</math>, 1.177 עבור <math>n=100</math> ו-1.095 עבור <math>n=2000</math>.)
+
+כל התוצאות האלה הוכחו על ידי סונדאו (2009),{{הערה|name=s09|1=<span dir="ltr">J. Sondow, Ramanujan primes and Bertrand's postulate, Amer. Math. Monthly 116 (2009), 630–635.</span>|כיווון=שמאל}} פרט לחסם העליון <math>R_n<p_{3n}</math>, שסונדאו שיער והוכח על ידי לאישראם (2010).{{הערה|name=lai|1=<span dir="ltr">S. Laishram, On a conjecture on Ramanujan primes, Int. J. Number Theory 6 (2010), 1869–1873.</span>|כיווון=שמאל}} סונדאו, ניקולסון ונואה שיפרו את החסם (2011) ל-{{הערה|name=snn|1=<span dir="ltr">J. Sondow, J. Nicholson, T. D. Noe, Ramanujan primes: bounds, runs, twins, and gaps, J. Integer Seq. 14 (2011), Article 11.6.2.</span>|כיווון=שמאל}}
+:<math>R_n\le\frac{41}{47}\,p_{3n},</math>
+שהיא הצורה האופטימלית של <math>R_n\le c\cdot p_{3n}</math>, כי יש בה שוויון עבור <math>n=5</math> (<math>R_5=41</math>, <math>p_{15}=47</math>).
+(כל החסמים נבדקו בחישוב עבור <math>n\le2000</math>.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primepi, prime, sieve
+from math import log
+N = 400000
+pi = [0] * (N + 1)
+for p in sieve.primerange(2, N + 1): pi[p] = 1
+for x in range(1, N + 1): pi[x] += pi[x - 1]
+f = [pi[x] - pi[x // 2] for x in range(N + 1)]          # pi(x) - pi(x/2); pi(x/2) = pi(floor(x/2))
+M = 2000
+last_below = [0] * (M + 2)                               # largest x <= N with f(x) < n
+for x in range(N + 1):
+    v = f[x]
+    if v <= M: last_below[v + 1] = x                     # f(x) = v < n for every n > v
+for n in range(2, M + 2): last_below[n] = max(last_below[n], last_below[n - 1])
+R = [None] + [last_below[n] + 1 for n in range(1, M + 1)]
+print("Ramanujan primes:", R[1:21])
+print("Ramanujan's list: pi(x) - pi(x/2) >= 1, 2, 3, 4, 5 for x >= 2, 11, 17, 29, 41:", R[1:6] == [2, 11, 17, 29, 41])
+from sympy import isprime
+print("R_n is prime and pi(R_n) - pi(R_n/2) = n (n <= %d):" % M, all(isprime(R[n]) and f[R[n]] == n for n in range(1, M + 1)))
+print("2n ln 2n < R_n < 4n ln 4n:", all(2 * n * log(2 * n) < R[n] < 4 * n * log(4 * n) for n in range(1, M + 1)))
+print("p_2n < R_n < p_3n for 1 < n <= %d:" % M, all(prime(2 * n) < R[n] < prime(3 * n) for n in range(2, M + 1)))
+print("R_n <= (41/47) p_3n, with equality at n = 5:", all(47 * R[n] <= 41 * prime(3 * n) for n in range(1, M + 1)), R[5], prime(15))
+print("R_n / p_2n for n = 10, 100, 1000, 2000:", [round(R[n] / prime(2 * n), 4) for n in (10, 100, 1000, 2000)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Ramanujan primes: [2, 11, 17, 29, 41, 47, 59, 67, 71, 97, 101, 107, 127, 149, 151, 167, 179, 181, 227, 229]
+Ramanujan's list: pi(x) - pi(x/2) >= 1, 2, 3, 4, 5 for x >= 2, 11, 17, 29, 41: True
+R_n is prime and pi(R_n) - pi(R_n/2) = n (n <= 2000): True
+2n ln 2n < R_n < 4n ln 4n: True
+p_2n < R_n < p_3n for 1 < n <= 2000: True
+R_n <= (41/47) p_3n, with equality at n = 5: True 41 47
+R_n / p_2n for n = 10, 100, 1000, 2000: [1.3662, 1.1766, 1.1158, 1.0945]
+</pre></div>
+
+== ראו גם ==
+* [[משפט ברטראן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

@@ -1,0 +1,45 @@
+'''ראשוני שטרן''' (באנגלית: '''Stern prime'''), על שם מוריץ אברהם שטרן, הוא [[מספר ראשוני]] שאינו סכום של ראשוני קטן ממנו ופעמיים ריבוע של מספר שלם שונה מאפס. כלומר, אם עבור ראשוני <math>q</math> אין ראשוני קטן ממנו <math>p</math> ומספר שלם <math>b\ne0</math> כך ש-<math>q=p+2b^2</math>, אז <math>q</math> הוא ראשוני שטרן. ראשוניי שטרן הידועים הם
+:2, 3, 17, 137, 227, 977, 1187, 1493 (סדרה A042978 ב-OEIS).
+למשל, אם מחסירים מ-137 את הריבועים הראשונים כפול 2, לפי הסדר, מקבלים <math>\{135,129,119,105,87,65,39,9\}</math>, ואף אחד מהם אינו ראשוני; לכן 137 הוא ראשוני שטרן. לעומת זאת, 139 אינו ראשוני שטרן, כי <math>139=137+2\cdot1^2=131+2\cdot2^2</math>.
+
+למעשה, לראשוניים רבים יש יותר מייצוג אחד כזה. אם נתון זוג [[ראשוניים תאומים]], לראשוני הגדול בזוג יש ייצוג <math>p+2\cdot1^2</math>. אם הראשוני הוא האיבר הגדול ברביעיית ראשוניים <math>(p,p+2,p+6,p+8)</math>, אז גם <math>p+2\cdot2^2</math> הוא ייצוג תקין. [[לאונרד אוילר]] הבחין שככל שהמספרים גדלים, יש להם יותר ייצוגים מהצורה <math>p+2b^2</math>, מה שמרמז שייתכן שיש מספר גדול ביותר ללא ייצוג כזה; כלומר ייתכן שרשימת ראשוניי שטרן לעיל לא רק סופית אלא שלמה. לפי ג'אד מקריני, אלה ראשוניי שטרן היחידים מבין 100000 הראשוניים הראשונים (בדקנו בחישוב).
+
+יש גם מספרי שטרן פריקים אי-זוגיים, כלומר מספרים פריקים אי-זוגיים שאינם מהצורה <math>p+2b^2</math>: הידועים היחידים הם 5777 ו-5993 (בדקנו בחישוב שאין אחרים מתחת ל-1299710). [[כריסטיאן גולדבך]] שיער בטעות שכל מספרי שטרן הם ראשוניים ("השערת גולדבך–שטרן"; ראו A060003 למספרי שטרן האי-זוגיים).{{הערה|name=hod|1=<span dir="ltr">L. Hodges, A lesser-known Goldbach conjecture, Mathematics Magazine 66 (1993), 45–47.</span>|כיווון=שמאל}}
+
+גולדבך שיער במכתב לאוילר שכל מספר אי-זוגי הוא מהצורה <math>p+2b^2</math> עבור <math>b</math> שלם ו-<math>p</math> ראשוני. לורנס הודג'ס סבור ששטרן התעניין בבעיה אחרי שקרא ספר של התכתבות גולדבך. באותה תקופה נחשב 1 לראשוני, ולכן 3 לא נחשב לראשוני שטרן בשל הייצוג <math>1+2\cdot1^2</math>. שאר הרשימה זהה לפי שתי ההגדרות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime, sieve
+N = 1299710                                  # the first 100000 primes are below this bound
+isp = bytearray(N + 1)
+for p in sieve.primerange(2, N + 1): isp[p] = 1
+def representable(q):                        # q = p + 2 b^2 with p prime, p < q, b != 0
+    b = 1
+    while 2 * b * b < q:
+        if isp[q - 2 * b * b]: return True
+        b += 1
+    return False
+print("Stern primes among the first 100000 primes:", [q for q in range(2, N) if isp[q] and not representable(q)])
+print("137 minus doubled squares:", [137 - 2 * b * b for b in range(1, 9)], "; any prime:", any(isprime(137 - 2 * b * b) for b in range(1, 9)))
+print("139 = 137 + 2*1^2 = 131 + 2*2^2:", 137 + 2 == 139 == 131 + 8)
+print("odd composite numbers not of the form p + 2b^2 (below %d):" % N, [n for n in range(9, N, 2) if not isp[n] and not representable(n)])
+print("with 1 counted as a prime, 3 = 1 + 2*1^2 drops out; the others stay:", [q for q in (2, 3, 17, 137, 227, 977, 1187, 1493)
+      if not any(q - 2 * b * b == 1 for b in range(1, q))])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Stern primes among the first 100000 primes: [2, 3, 17, 137, 227, 977, 1187, 1493]
+137 minus doubled squares: [135, 129, 119, 105, 87, 65, 39, 9] ; any prime: False
+139 = 137 + 2*1^2 = 131 + 2*2^2: True
+odd composite numbers not of the form p + 2b^2 (below 1299710): [5777, 5993]
+with 1 counted as a prime, 3 = 1 + 2*1^2 drops out; the others stay: [2, 17, 137, 227, 977, 1187, 1493]
+</pre></div>
+
+== ראו גם ==
+* [[השערת גולדבך]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]

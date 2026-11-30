@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (943)
+## ערכים (947)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -306,6 +306,7 @@
 * [מבחן הראשוניות של פרמה](pages/%D7%9E%D7%91%D7%97%D7%9F%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A4%D7%A8%D7%9E%D7%94.md) – Fermat primality test
 * [מבחן ראשוניות](pages/%D7%9E%D7%91%D7%97%D7%9F%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA.md) – Primality test
 * [מגה-ראשוני](pages/%D7%9E%D7%92%D7%94-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99.md) – Megaprime
+* [מספר ויליאמס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%95%D7%99%D7%9C%D7%99%D7%90%D7%9E%D7%A1.md)
 * [מספר סופר-פולה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%95%D7%A4%D7%A8-%D7%A4%D7%95%D7%9C%D7%94.md) – Super-Poulet number
 * [מספר סמרנדקה–ולין](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9E%D7%A8%D7%A0%D7%93%D7%A7%D7%94%E2%80%93%D7%95%D7%9C%D7%99%D7%9F.md) – Smarandache–Wellin number
 * [מספר פורצ'ן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%95%D7%A8%D7%A6%27%D7%9F.md) – Fortunate number
@@ -329,6 +330,7 @@
 * [ראשוני הסתברותי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%94%D7%A1%D7%AA%D7%91%D7%A8%D7%95%D7%AA%D7%99.md) – Probable prime
 * [ראשוני הרמוני](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%94%D7%A8%D7%9E%D7%95%D7%A0%D7%99.md) – Harmonic prime
 * [ראשוני ויפריך](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%95%D7%99%D7%A4%D7%A8%D7%99%D7%9A.md) – Wieferich prime
+* [ראשוני חזק](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%97%D7%96%D7%A7.md)
 * [ראשוני טוב](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%98%D7%95%D7%91.md) – Good prime
 * [ראשוני סולינס](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A1%D7%95%D7%9C%D7%99%D7%A0%D7%A1.md) – Solinas prime
 * [ראשוני על-סינגולרי (ירח מטורף)](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A2%D7%9C-%D7%A1%D7%99%D7%A0%D7%92%D7%95%D7%9C%D7%A8%D7%99%20%28%D7%99%D7%A8%D7%97%20%D7%9E%D7%98%D7%95%D7%A8%D7%A3%29.md) – Supersingular prime (moonshine theory)
@@ -338,6 +340,8 @@
 * [ראשוני צ'ן](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A6%27%D7%9F.md) – Chen prime
 * [ראשוני קובני](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A7%D7%95%D7%91%D7%A0%D7%99.md) – Cuban prime
 * [ראשוני רביעי](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A8%D7%91%D7%99%D7%A2%D7%99.md) – Quartan prime
+* [ראשוני רמנוג'אן](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A8%D7%9E%D7%A0%D7%95%D7%92%27%D7%90%D7%9F.md) – Ramanujan prime
+* [ראשוני שטרן](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%20%D7%A9%D7%98%D7%A8%D7%9F.md)
 * [ראשוני-על](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99-%D7%A2%D7%9C.md) – Super-prime
 * [ראשוניים בסדרה חשבונית](pages/%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D%20%D7%91%D7%A1%D7%93%D7%A8%D7%94%20%D7%97%D7%A9%D7%91%D7%95%D7%A0%D7%99%D7%AA.md) – Primes in arithmetic progression
 * [שרשרת קנינגהם](pages/%D7%A9%D7%A8%D7%A9%D7%A8%D7%AA%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham chain
