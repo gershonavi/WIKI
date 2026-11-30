@@ -490,7 +490,7 @@ Additive number theory:
 - [ ] Proofs of Fermat's little theorem
 - [x] Fifth power (algebra)
 - [ ] Fontaine–Mazur conjecture
-- [ ] Formulas for generating Pythagorean triples
+- [x] Formulas for generating Pythagorean triples
 - [x] Fourth power
 - [ ] Frobenioid
 - [x] Fueter–Pólya theorem
