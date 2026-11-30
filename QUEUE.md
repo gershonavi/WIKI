@@ -636,7 +636,7 @@ Additive number theory:
 - [x] Hasse invariant of an algebra
 - [x] Herbrand quotient
 - [x] Hermite's problem
-- [ ] Higher local field
+- [x] Higher local field
 - [x] Infrastructure (number theory)
 - [x] Lazard's universal ring
 - [x] Local Euler characteristic formula

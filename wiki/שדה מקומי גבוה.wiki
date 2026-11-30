@@ -1,0 +1,102 @@
+ב[[מתמטיקה]], '''שדה מקומי גבוה''' (או '''שדה מקומי רב-ממדי'''; באנגלית: '''higher local field''') הוא דוגמה חשובה לשדה הערכה בדידה שלם.
+
+ב[[שדה מקומי|שדות מקומיים]] הרגילים (בדרך כלל השלמות של שדות מספרים, או שדות המנה של חוגים מקומיים של עקומים אלגבריים) יש הערכה בדידה על יחידה (מדרגה 1), הקשורה לבחירת פרמטר מקומי, פרט לשדות מקומיים ארכימדיים כמו הממשיים והמרוכבים. באופן דומה, כמעט בכל שדה מקומי <math>n</math>-ממדי יש הערכה בדידה מדרגה <math>n</math>, הקשורה לבחירת <math>n</math> פרמטרים מקומיים.{{הערה|name=fv|1=<span dir="ltr">I. B. Fesenko, S. V. Vostokov, Local Fields and Their Extensions, 2nd ed., Translations of Mathematical Monographs 121, American Mathematical Society, Providence (2002), chapter 1 and appendix.</span>|כיווון=שמאל}} בניגוד לשדות מקומיים חד-ממדיים, לשדות מקומיים גבוהים יש סדרה של שדות שארית, ויש עליהם מבנים שלמים שונים, בהתאם לכמות המידע על שדות השארית שרוצים להביא בחשבון. מבחינה גאומטרית, שדות מקומיים גבוהים מופיעים בתהליך של לוקליזציה והשלמה של חוגים מקומיים של סכמות ממימד גבוה, והם חלק חשוב מתורת המספרים הרב-ממדית.{{הערה|name=fk|1=<span dir="ltr">I. B. Fesenko, M. Kurihara (eds.), Invitation to Higher Local Fields, Geometry and Topology Monographs 3, Mathematical Sciences Publishers, Berkeley (2000).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+לשדות סופיים ממד 0, ולשדות הערכה בדידה שלמים עם שדה שארית סופי ממד 1 (טבעי גם להגדיר ממד 1 לשדות מקומיים ארכימדיים כמו <math>\mathbb R</math> ו-<math>\mathbb C</math>). שדה הערכה בדידה שלם הוא מממד <math>n</math> אם שדה השארית שלו מממד <math>n-1</math>. שדות מקומיים גבוהים הם אלה שממדם גדול מ-1, ושדות מקומיים חד-ממדיים הם השדות המקומיים המסורתיים. שדה השארית של שדה מקומי גבוה נקרא שדה השארית ה"ראשון", שדה השארית שלו הוא השני, וכן הלאה עד שמגיעים לשדה סופי.
+
+== דוגמאות ==
+שדות מקומיים דו-ממדיים מתחלקים למחלקות הבאות:
+* שדות ממאפיין חיובי: טורי חזקות פורמליים במשתנה <math>t</math> מעל שדה מקומי חד-ממדי, כלומר <math>\mathbb F_q((u))((t))</math>.
+* שדות שווי-מאפיין ממאפיין אפס: טורי חזקות פורמליים <math>F((t))</math> מעל שדה מקומי חד-ממדי <math>F</math> ממאפיין אפס.
+* שדות ממאפיין מעורב: הרחבות סופיות של שדות מהטיפוס <math>F\{\{t\}\}</math>, כאשר <math>F</math> שדה מקומי חד-ממדי ממאפיין אפס. שדה זה מוגדר כקבוצת טורי החזקות הפורמליים <math>\sum_{i\in\mathbb Z}a_it^i</math>, אינסופיים בשני הכיוונים, עם מקדמים מ-<math>F</math>, כך שהמינימום של הערכות המקדמים הוא מספר שלם (בפרט, ההערכות חסומות מלמטה), וכך שהערכות המקדמים שואפות לאינסוף כאשר האינדקס שואף למינוס אינסוף.{{הערה|בערך באנגלית נכתב שהערכות המקדמים "שואפות לאפס" כאשר האינדקס שואף למינוס אינסוף. הנכון הוא שהן שואפות לאינסוף, כלומר המקדמים עצמם שואפים ל-0 בטופולוגיה ה-p-אדית. עם הערכות השואפות ל-0 (למשל כל <math>a_i=1</math>), מכפלת שני איברים אינה מוגדרת: המקדם החופשי של <math>\left(\sum_{i\ge1}t^{-i}\right)\left(\sum_{j\ge0}t^j\right)</math> הוא הסכום המתבדר <math>1+1+1+\cdots</math>; הקוד מדגים זאת.}}
+* שדות דו-ממדיים ארכימדיים: טורי חזקות פורמליים מעל הממשיים או המרוכבים.
+
+== בניות ==
+שדות מקומיים גבוהים מופיעים בהקשרים רבים. דוגמה גאומטרית: בהינתן משטח מעל שדה סופי ממאפיין <math>p</math>, עקום על המשטח ונקודה על העקום, לוקחים את החוג המקומי בנקודה, משלימים אותו, ממקמים בעקום ומשלימים שוב. שדה המנה המתקבל הוא שדה מקומי דו-ממדי מעל שדה סופי (ראו [[שרשרת פרשין]]). יש גם בנייה בכלים של אלגברה קומוטטיבית, שנעשית טכנית עבור חוגים לא רגולריים: נקודת המוצא היא חוג נתרי רגולרי <math>n</math>-ממדי ודגל מלא של אידיאלים ראשוניים שחוגי המנה המתאימים להם רגולריים, ואחריה סדרה של השלמות ולוקליזציות עד שמגיעים לשדה מקומי <math>n</math>-ממדי.
+
+== טופולוגיות ==
+שדות מקומיים חד-ממדיים נחקרים בדרך כלל בטופולוגיית ההערכה. זה אינו מספיק לשדות מקומיים גבוהים, כי יש להביא בחשבון גם את הטופולוגיה ברמת שדה השארית. אפשר לצייד שדות מקומיים גבוהים בטופולוגיות מתאימות (שאינן מוגדרות באופן יחיד), שאינן הטופולוגיות של ההערכות הבדידות מדרגה <math>n</math> כאשר <math>n>1</math>. בממד 2 ומעלה החבורה החיבורית של השדה היא חבורה טופולוגית שאינה קומפקטית מקומית, ולבסיס הטופולוגיה אין עוצמה בת-מנייה. המפתיע ביותר הוא שהכפל אינו רציף; אולם הוא רציף סדרתית, וזה מספיק לכל צורך אריתמטי סביר. יש גם גישות של Ind–Pro איטרטיביות, המחליפות שיקולים טופולוגיים בשיקולים פורמליים.{{הערה|name=fk}}
+
+== מידה, אינטגרציה ואנליזה הרמונית ==
+על שדות מקומיים דו-ממדיים אין מידה אינווריאנטית להזזות (במובן הרגיל). במקומה יש מידה אדיטיבית סופית, אינווריאנטית להזזות, המוגדרת על חוג הקבוצות הנוצר על ידי כדורים סגורים ביחס להערכות הבדידות הדו-ממדיות, ומקבלת ערכים בטורי החזקות הפורמליים <math>\mathbb R((X))</math>. מידה זו גם אדיטיבית בת-מנייה במובן מעודן מסוים, ואפשר לראות בה מידת האר גבוהה. החבורה החיבורית של כל שדה מקומי גבוה דואלית לעצמה (באופן לא קנוני), ואפשר להגדיר התמרת פורייה גבוהה על מרחבי פונקציות מתאימים; כך מתקבלת אנליזה הרמונית גבוהה.
+
+== תורת שדות המחלקה המקומית הגבוהה ==
+ל[[תורת שדות המחלקה המקומית]] בממד אחד יש אנלוגים בממדים גבוהים. התחליף המתאים לחבורה הכפלית הוא חבורת ה-K של מילנור ה-<math>n</math>-ית, כאשר <math>n</math> ממד השדה, והיא תחום ההגדרה של העתקת הדדיות לחבורת גלואה של ההרחבה האבלית המקסימלית של השדה. עדיף לעבוד עם המנה של חבורת ה-K של מילנור ה-<math>n</math>-ית בתת-החבורה של האיברים המתחלקים בכל מספר שלם חיובי; לפי משפט של פסנקו, אפשר לראות במנה זו את המנה הטופולוגית המופרדת המקסימלית של חבורת ה-K, עם טופולוגיה מתאימה. להומומורפיזם ההדדיות המקומי הגבוה ממנה זו לחבורת גלואה של ההרחבה האבלית המקסימלית יש תכונות רבות הדומות לאלה של תורת שדות המחלקה המקומית החד-ממדית. הוא תואם את תורת שדות המחלקה ברמת שדה השארית, דרך העתקת השפה של תורת K של מילנור, בדיאגרמה קומוטטיבית. תורת שדות המחלקה המקומית הגבוהה הכללית פותחה על ידי קזויה קאטו ואיוואן פסנקו, ובמאפיין חיובי הוצעה על ידי אלכסיי פרשין.{{הערה|name=fk}}
+
+== חישוב ==
+הקוד עובד בשדה <math>\mathbb Q_3\{\{t\}\}</math>: הוא מראה שהמקדם החופשי של מכפלה מתכנס כאשר הערכות המקדמים שואפות לאינסוף ומתבדר אחרת; שההערכה מדרגה 2 (ההערכה ה-3-אדית המינימלית, ואחריה האינדקס הראשון שבו היא מתקבלת) אדיטיבית על מכפלות; ושהרדוקציה לשדה השארית הראשון <math>\mathbb F_3((t))</math> כפלית.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The two-dimensional local field K = Q_p{{t}}: series sum_{i in Z} a_i t^i with a_i in Q_p, inf v_p(a_i) > -oo and
+# v_p(a_i) -> +oo as i -> -oo.  Its residue field (for the discrete valuation v(x) = min v_p(a_i)) is F_p((t)).
+from fractions import Fraction as F
+import random
+p = 3
+def vp(a):
+    a = F(a)
+    if a == 0: return 10 ** 9
+    v, n, d = 0, a.numerator, a.denominator
+    while n % p == 0: n //= p; v += 1
+    while d % p == 0: d //= p; v -= 1
+    return v
+# 1. why the condition is v_p(a_i) -> +oo: multiply x = sum_{i>=1} c_i t^{-i} by y = sum_{j>=0} t^j; the t^0-coefficient
+#    of xy is sum_i c_i, which converges p-adically iff v_p(c_i) -> oo
+def partial_sums(c, N):
+    s, out = F(0), []
+    for i in range(1, N + 1):
+        s += c(i); out.append(s)
+    return out
+good = partial_sums(lambda i: F(p) ** i, 30)        # c_i = p^i: allowed
+bad = partial_sums(lambda i: F(1), 30)               # c_i = 1: valuations do not tend to infinity
+print("c_i = p^i: successive partial sums of the t^0-coefficient differ by valuations", [vp(good[k + 1] - good[k]) for k in range(8)], "-> Cauchy, converges")
+print("c_i = 1:   successive partial sums differ by valuations", [vp(bad[k + 1] - bad[k]) for k in range(8)], "-> not Cauchy, the product is undefined")
+# 2. the rank-2 valuation (v_p-min, first index where it is attained) is additive on products (Laurent polynomials)
+def mul(x, y):
+    z = {}
+    for i, a in x.items():
+        for j, b in y.items():
+            z[i + j] = z.get(i + j, 0) + a * b
+    return {k: v for k, v in z.items() if v}
+def val2(x):
+    m = min(vp(a) for a in x.values())
+    return (m, min(i for i, a in x.items() if vp(a) == m))
+random.seed(4)
+def rnd():
+    while True:
+        x = {i: F(random.choice([0, 1, -1, 2, 3, 6, 9, -18]), random.choice([1, 1, 3, 9])) for i in range(-3, 4)}
+        x = {k: v for k, v in x.items() if v}
+        if x: return x
+ok = sum(val2(mul(x, y)) == tuple(map(sum, zip(val2(x), val2(y)))) for x, y in [(rnd(), rnd()) for _ in range(500)])
+print("rank-2 valuation (v_p, index): additive on %d of 500 random products" % ok)
+# 3. the residue field: elements with min v_p >= 0, modulo those with min v_p >= 1, reduce coefficientwise to F_p((t)),
+#    and reduction is multiplicative
+def red(x):
+    return {i: (a.numerator * pow(a.denominator, -1, p)) % p for i, a in x.items() if vp(a) == 0}
+def mulp(x, y):
+    return {k: v % p for k, v in mul(x, y).items() if v % p}
+ok3 = 0
+for _ in range(300):
+    x, y = rnd(), rnd()
+    x = {k: v / F(p) ** val2(x)[0] for k, v in x.items()}; y = {k: v / F(p) ** val2(y)[0] for k, v in y.items()}
+    ok3 += red(mul(x, y)) == mulp(red(x), red(y))
+print("reduction to the first residue field F_p((t)) is multiplicative on %d of 300 random pairs" % ok3)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+c_i = p^i: successive partial sums of the t^0-coefficient differ by valuations [2, 3, 4, 5, 6, 7, 8, 9] -> Cauchy, converges
+c_i = 1:   successive partial sums differ by valuations [0, 0, 0, 0, 0, 0, 0, 0] -> not Cauchy, the product is undefined
+rank-2 valuation (v_p, index): additive on 500 of 500 random products
+reduction to the first residue field F_p((t)) is multiplicative on 300 of 300 random pairs
+</pre></div>
+
+== ראו גם ==
+* [[שרשרת פרשין]]
+* [[שדה מקומי]]
+* [[תורת שדות המחלקה המקומית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]
