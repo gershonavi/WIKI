@@ -549,7 +549,7 @@ Additive number theory:
 - [x] Quadratic irrational number
 - [x] Random Fibonacci sequence
 - [x] Remainder (קיים: חילוק עם שארית)
-- [ ] Residue-class-wise affine group
+- [x] Residue-class-wise affine group
 - [x] Ruler function
 - [x] Schnorr group
 - [ ] Schoof–Elkies–Atkin algorithm
