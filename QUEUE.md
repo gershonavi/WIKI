@@ -906,7 +906,7 @@ Additive number theory:
 - [ ] Palindromic prime
 - [ ] Pierpont prime
 - [ ] Prime quadruplet
-- [ ] Prime triplet
+- [x] Prime triplet
 - [ ] Problems involving arithmetic progressions
 - [ ] Scholz conjecture
 - [x] Sexy primes

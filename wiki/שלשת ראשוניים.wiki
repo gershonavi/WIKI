@@ -1,0 +1,109 @@
+ב[[תורת המספרים]], '''שלשת ראשוניים''' (באנגלית: '''prime triplet''') היא קבוצה של שלושה [[מספר ראשוני|מספרים ראשוניים]] שההפרש בין הקטן לגדול שבהם הוא 6. בפרט, השלשה חייבת להיות מהצורה <math>(p,p+2,p+6)</math> או <math>(p,p+4,p+6)</math>. מלבד (2, 3, 5) ו-(3, 5, 7), זו הקבוצה הצפופה ביותר האפשרית של שלושה ראשוניים, כי אחד מכל שלושה מספרים אי-זוגיים עוקבים <math>n,n+2,n+4</math> מתחלק ב-3, ולכן אינו ראשוני (אלא אם הוא 3 עצמו).
+
+== דוגמאות ==
+שלשות הראשוניים הראשונות (סדרה A098420 ב-OEIS) הן
+:(5, 7, 11), (7, 11, 13), (11, 13, 17), (13, 17, 19), (17, 19, 23), (37, 41, 43), (41, 43, 47), (67, 71, 73), (97, 101, 103), (101, 103, 107), (103, 107, 109), (107, 109, 113), (191, 193, 197), (193, 197, 199), (223, 227, 229), (227, 229, 233), (277, 281, 283), (307, 311, 313), (311, 313, 317), (347, 349, 353), (457, 461, 463), (461, 463, 467), (613, 617, 619), (641, 643, 647), (821, 823, 827), (823, 827, 829), (853, 857, 859), (857, 859, 863), (877, 881, 883), (881, 883, 887).
+
+== תת-זוגות של ראשוניים ==
+שלשת ראשוניים מכילה זוג יחיד מכל אחד מהסוגים:
+* [[ראשוניים תאומים]]: <math>(p,p+2)</math> או <math>(p+4,p+6)</math>;
+* [[ראשוניים בני דודים]]: <math>(p,p+4)</math> או <math>(p+2,p+6)</math>;
+* [[ראשוניים סקסיים]]: <math>(p,p+6)</math>.
+
+== גרסאות מסדר גבוה ==
+ראשוני יכול להשתייך לשלוש שלשות ראשוניים לכל היותר; למשל, 103 שייך ל-(97, 101, 103), ל-(101, 103, 107) ול-(103, 107, 109). במקרה כזה חמשת הראשוניים המעורבים יוצרים חמישיית ראשוניים, מהצורה <math>(p,p+2,p+6,p+8,p+12)</math> או <math>(p,p+4,p+6,p+10,p+12)</math>. הראשוניים הראשונים השייכים לשלוש שלשות הם 11, 13, 17, 103, 107, 1487, 1873, 3463, 5653, 15733.
+
+רביעיית ראשוניים <math>(p,p+2,p+6,p+8)</math> מכילה שתי שלשות ראשוניים חופפות: <math>(p,p+2,p+6)</math> ו-<math>(p+2,p+6,p+8)</math>.
+
+== השערה על שלשות ראשוניים ==
+בדומה ל[[השערת המספרים הראשוניים התאומים|השערת הראשוניים התאומים]], משערים שיש אינסוף שלשות ראשוניים. לפי [[השערת הארדי-ליטלווד הראשונה|השערת הארדי–ליטלווד הראשונה]], מספר השלשות מכל אחת משתי הצורות עד <math>x</math> הוא בקירוב <math>C_3\int_2^x\frac{dt}{\ln^3t}</math>, כאשר
+:<math>C_3=\frac92\prod_{p\ge5}\frac{p^2(p-3)}{(p-1)^3}\approx2.8582486.</math>
+ואכן, עד <math>10^8</math> יש 55,600 שלשות מהצורה <math>(p,p+2,p+6)</math> ו-55,556 מהצורה <math>(p,p+4,p+6)</math>.
+
+שלשת הראשוניים הענקית הראשונה הידועה נמצאה ב-2008 על ידי נורמן לון ופרנסואה מורן: <math>(p,p+2,p+6)</math> עם <math>p=2072644824759\cdot2^{33333}-1</math>, בת 10,047 ספרות. נכון לאוקטובר 2020, שלשת הראשוניים הגדולה ביותר שראשוניותה הוכחה מורכבת מראשוניים בני 20,008 ספרות: <math>(p,p+2,p+6)</math> עם <math>p=4111286921397\cdot2^{66420}-1</math>. (הקוד מריץ על המספרים האלה מבחן פרמה לבסיס 3 בלבד; זהו מבחן הסתברותי, וההוכחות עצמן נעשו בשיטות אחרות.)
+
+[[מספר סקיוז]] של השלשה <math>(p,p+2,p+6)</math> הוא 87613571, ושל השלשה <math>(p,p+4,p+6)</math> הוא 337867:{{הערה|name=toth|1=<span dir="ltr">L. Tóth, On the asymptotic density of prime k-tuples and a conjecture of Hardy and Littlewood, Computational Methods in Science and Technology 25 (2019), 143–148.</span>|כיווון=שמאל}} אלה הערכים הראשונים של <math>p</math> שבהם מספר השלשות מהצורה המתאימה עד <math>p+6</math> עולה על <math>C_3\int_2^{p+6}\frac{dt}{\ln^3t}</math> (49,767 לעומת כ-49,766.6, ו-652 לעומת כ-651.7, בהתאמה).
+
+== קוד ==
+<div dir="ltr"><pre>
+import numpy as np, gmpy2
+from scipy.integrate import quad
+from math import log
+
+N = 10**8
+s = np.ones(N + 7, dtype=bool); s[:2] = False
+for i in range(2, int((N + 7) ** 0.5) + 1):
+    if s[i]: s[i*i::i] = False
+isp = lambda n: bool(s[n])
+
+A = [p for p in np.flatnonzero(s[:N]) if s[p + 2] and s[p + 6]]          # (p, p+2, p+6)
+B = [p for p in np.flatnonzero(s[:N]) if s[p + 4] and s[p + 6]]          # (p, p+4, p+6)
+T = sorted([(int(p), int(p) + 2, int(p) + 6) for p in A] + [(int(p), int(p) + 4, int(p) + 6) for p in B])
+print("first 30 prime triplets:", T[:30])
+print("triplets with p+6 < 10^8: (p,p+2,p+6):", len(A), " (p,p+4,p+6):", len(B))
+print("(2,3,5) and (3,5,7): any three odd n, n+2, n+4 > 3 all prime?",
+      [n for n in range(5, 10**6, 2) if isp(n) and isp(n + 2) and isp(n + 4)])
+
+# a prime in three triplets
+from collections import Counter
+c = Counter(q for t in T for q in t)
+three = sorted(q for q in c if c[q] == 3)
+print("primes in three triplets (first ten):", three[:10])
+def union(q):
+    u = sorted(set(x for t in T if q in t for x in t))
+    return tuple(x - u[0] for x in u)
+print("shapes of the five primes in the three triplets:", sorted(set(union(q) for q in three)))
+print("max number of triplets containing a prime:", max(c.values()))
+
+# Hardy-Littlewood constant for triplets and Skewes numbers
+pr = np.flatnonzero(s[5:10**7]) + 5
+C3 = 4.5 * float(np.prod(pr.astype(float)**2 * (pr - 3) / (pr - 1.0)**3))
+print("C3 = %.7f" % C3)
+f = lambda t: 1 / log(t) ** 3
+def skewes(L, last):
+    I, x0 = 0.0, 2.0
+    for k, p in enumerate(L, 1):
+        I += quad(f, x0, p + last)[0]; x0 = p + last
+        if k > C3 * I:
+            return int(p), k, C3 * I
+def crossings(L):
+    I, x0, out = 0.0, 2.0, []
+    for k, p in enumerate(L, 1):
+        I += quad(f, x0, p + 6)[0]; x0 = p + 6
+        if k > C3 * I: out.append(int(p))
+        if p > 1000: return out
+print("small p with count above the estimate:", crossings(A), crossings(B))
+print("Skewes (p,p+2,p+6):", skewes(A, 6))
+print("Skewes (p,p+4,p+6):", skewes(B, 6))
+
+# the large triplets
+for name, p in (("Luhn-Morain 2008", 2072644824759 * 2**33333 - 1), ("2020 record", 4111286921397 * 2**66420 - 1)):
+    p = gmpy2.mpz(p)
+    print(name, ": digits", len(p.digits()), "; base-3 Fermat on p, p+2, p+6:", [gmpy2.powmod(3, q - 1, q) == 1 for q in (p, p + 2, p + 6)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+first 30 prime triplets: [(5, 7, 11), (7, 11, 13), (11, 13, 17), (13, 17, 19), (17, 19, 23), (37, 41, 43), (41, 43, 47), (67, 71, 73), (97, 101, 103), (101, 103, 107), (103, 107, 109), (107, 109, 113), (191, 193, 197), (193, 197, 199), (223, 227, 229), (227, 229, 233), (277, 281, 283), (307, 311, 313), (311, 313, 317), (347, 349, 353), (457, 461, 463), (461, 463, 467), (613, 617, 619), (641, 643, 647), (821, 823, 827), (823, 827, 829), (853, 857, 859), (857, 859, 863), (877, 881, 883), (881, 883, 887)]
+triplets with p+6 < 10^8: (p,p+2,p+6): 55600  (p,p+4,p+6): 55556
+(2,3,5) and (3,5,7): any three odd n, n+2, n+4 > 3 all prime? []
+primes in three triplets (first ten): [11, 13, 17, 103, 107, 1487, 1873, 3463, 5653, 15733]
+shapes of the five primes in the three triplets: [(0, 2, 6, 8, 12), (0, 4, 6, 10, 12)]
+max number of triplets containing a prime: 3
+C3 = 2.8582486
+small p with count above the estimate: [] []
+Skewes (p,p+2,p+6): (87613571, 49767, 49766.57591051786)
+Skewes (p,p+4,p+6): (337867, 652, 651.6652180432046)
+Luhn-Morain 2008 : digits 10047 ; base-3 Fermat on p, p+2, p+6: [True, True, True]
+2020 record : digits 20008 ; base-3 Fermat on p, p+2, p+6: [True, True, True]
+</pre></div>
+
+== ראו גם ==
+* [[ראשוניים תאומים]]
+* רביעיית ראשוניים
+* [[ראשוניים בני דודים]]
+* [[ראשוניים סקסיים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
