@@ -871,7 +871,7 @@ Additive number theory:
 - [x] 65,537
 - [x] 294,001
 - [x] Bi-twin chain
-- [ ] Division lattice
+- [x] Division lattice
 - [x] Industrial-grade prime
 - [x] Megaprime
 - [x] Primeval number

@@ -1,0 +1,52 @@
+'''סריג החלוקה''' (באנגלית: '''division lattice''') הוא [[סריג (מבנה סדור)|סריג]] [[סריג שלם|שלם]], חסום ו[[סריג פילוגי|פילוגי]] אינסופי, שאיבריו הם המספרים הטבעיים (כולל 0) מסודרים לפי יחס החלוקה. האיבר הקטן ביותר שלו הוא 1, המחלק את כל המספרים הטבעיים, והאיבר הגדול ביותר הוא 0, שמתחלק בכל המספרים הטבעיים. פעולת המפגש (meet) היא [[מחלק משותף מקסימלי|המחלק המשותף המקסימלי]], ופעולת הצירוף (join) היא [[כפולה משותפת מינימלית|הכפולה המשותפת המינימלית]].{{הערה|<span dir="ltr">B. A. Davey, H. A. Priestley, Introduction to Lattices and Order, 2nd ed., Cambridge University Press (2002), p. 37.</span>|כיווון=שמאל}}
+
+המספרים הראשוניים הם בדיוק האטומים של סריג החלוקה, כלומר המספרים הטבעיים שמתחלקים רק בעצמם וב-1.{{הערה|<span dir="ltr">M. R. Adhikari, A. Adhikari, Groups, Rings and Modules with Applications, Universities Press (2003), p. 13.</span>|כיווון=שמאל}}
+
+לכל [[מספר חופשי מריבועים]] <math>n</math>, המחלקים שלו יוצרים [[אלגברה בוליאנית]] שהיא תת-סריג של סריג החלוקה; את איברי תת-הסריג אפשר לייצג כתת-הקבוצות של קבוצת הגורמים הראשוניים של <math>n</math>, והמשלים של <math>d</math> הוא <math>n/d</math>.{{הערה|<span dir="ltr">P. R. Halmos, Lectures on Boolean Algebras, Dover (2018), p. 7.</span>|כיווון=שמאל}} כש-<math>n</math> אינו חופשי מריבועים, סריג המחלקים שלו אינו בוליאני: למשל עבור <math>n=12</math> לאיבר 2 אין משלים.
+
+== בדיקה מספרית ==
+הקוד בודק עבור המספרים עד 60 ש-1 ו-0 הם האיבר הקטן והגדול, שהמחלק המשותף המקסימלי והכפולה המשותפת המינימלית הם המפגש והצירוף (עם המוסכמות <math>\gcd(a,0)=a</math>, <math>\operatorname{lcm}(a,0)=0</math>), את חוק הפילוג <math>\gcd(a,\operatorname{lcm}(b,c))=\operatorname{lcm}(\gcd(a,b),\gcd(a,c))</math>, שהאטומים הם הראשוניים, ושסריג המחלקים של <math>n\le60</math> בוליאני בדיוק כש-<math>n</math> חופשי מריבועים.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from itertools import product
+def lcm(a, b): return 0 if a == 0 or b == 0 else a * b // gcd(a, b)
+divides = lambda a, b: b % a == 0 if a else b == 0
+N = range(0, 61)
+print("1 is the least element, 0 the greatest:", all(divides(1, n) and divides(n, 0) for n in N))
+print("gcd is the meet and lcm the join:", all(
+    divides(gcd(a, b), a) and divides(gcd(a, b), b) and all(divides(c, gcd(a, b)) for c in N if divides(c, a) and divides(c, b)) and
+    divides(a, lcm(a, b)) and divides(b, lcm(a, b)) and all(divides(lcm(a, b), c) for c in N if divides(a, c) and divides(b, c))
+    for a, b in product(range(0, 25), repeat=2)))
+print("distributive: gcd(a, lcm(b, c)) = lcm(gcd(a, b), gcd(a, c)):", all(gcd(a, lcm(b, c)) == lcm(gcd(a, b), gcd(a, c)) for a, b, c in product(range(0, 31), repeat=3)))
+atoms = [n for n in range(2, 60) if all(d in (1, n) for d in range(1, n + 1) if n % d == 0)]
+print("atoms (elements covering 1):", atoms)
+def divisors(n): return [d for d in range(1, n + 1) if n % d == 0]
+def boolean(n):
+    D = divisors(n)
+    return all(any(gcd(d, e) == 1 and lcm(d, e) == n for e in D) for d in D)
+sqf = [n for n in range(1, 61) if all(n % (p * p) for p in range(2, 8))]
+print("divisor lattice of n is complemented (Boolean) exactly for square-free n (n <= 60):", [n for n in range(1, 61) if boolean(n)] == sqf)
+print("n = 30: divisors <-> subsets of {2, 3, 5}:", {d: [p for p in (2, 3, 5) if d % p == 0] for d in divisors(30)})
+print("n = 12: 2 has no complement (gcd(2, e) = 1 and lcm(2, e) = 12 impossible):", not any(gcd(2, e) == 1 and lcm(2, e) == 12 for e in divisors(12)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+1 is the least element, 0 the greatest: True
+gcd is the meet and lcm the join: True
+distributive: gcd(a, lcm(b, c)) = lcm(gcd(a, b), gcd(a, c)): True
+atoms (elements covering 1): [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59]
+divisor lattice of n is complemented (Boolean) exactly for square-free n (n <= 60): True
+n = 30: divisors <-> subsets of {2, 3, 5}: {1: [], 2: [2], 3: [3], 5: [5], 6: [2, 3], 10: [2, 5], 15: [3, 5], 30: [2, 3, 5]}
+n = 12: 2 has no complement (gcd(2, e) = 1 and lcm(2, e) = 12 impossible): True
+</pre></div>
+
+== ראו גם ==
+* [[מחלק משותף מקסימלי]]
+* [[כפולה משותפת מינימלית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים]]
