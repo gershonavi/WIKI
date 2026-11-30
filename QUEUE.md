@@ -1069,7 +1069,7 @@ Additive number theory:
 - [ ] Rudin–Shapiro sequence
 - [ ] Sign sequence
 - [ ] Thue–Morse sequence
-- [ ] Candido's identity
+- [x] Candido's identity
 - [ ] Cassini and Catalan identities
 - [ ] Fibonacci coding
 - [ ] Fibonacci cube
