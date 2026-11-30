@@ -1155,7 +1155,7 @@ Additive number theory:
 - [x] Pépin's test
 - [x] Pocklington primality test
 - [x] Primality certificate
-- [ ] Quadratic Frobenius test
+- [x] Quadratic Frobenius test
 - [x] Sieve of Sundaram
 - [x] Wheel factorization
 - [ ] Davenport constant
