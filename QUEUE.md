@@ -1163,7 +1163,7 @@ Additive number theory:
 - [x] Kneser's theorem (combinatorics)
 - [x] Sum-free set
 - [x] Doubling-oriented Doche–Icart–Kohel curve
-- [ ] Hesse pencil
+- [x] Hesse pencil
 - [x] Hessian form of an elliptic curve
 - [ ] Igusa variety
 - [ ] J-line

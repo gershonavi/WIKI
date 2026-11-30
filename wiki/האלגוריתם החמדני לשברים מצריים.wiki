@@ -1,0 +1,124 @@
+ב[[מתמטיקה]], '''האלגוריתם החמדני לשברים מצריים''' (באנגלית: '''greedy algorithm for Egyptian fractions''') הוא [[אלגוריתם חמדן]], שתואר לראשונה על ידי [[פיבונאצ'י]], להפיכת מספרים רציונליים ל[[שבר מצרי|שברים מצריים]]. שבר מצרי הוא הצגה של שבר מצומצם כסכום של [[שבר יסודי|שברי יחידה]] שונים, כמו <math>\frac56=\frac12+\frac13</math>. כפי שהשם מרמז, הצגות כאלה שימשו כבר ב[[מצרים העתיקה]], אבל השיטה השיטתית הראשונה שפורסמה לבניית פיתוחים כאלה תוארה ב-1202 בספר Liber Abaci של לאונרדו מפיזה (פיבונאצ'י).{{הערה|name=sig|1=<span dir="ltr">L. E. Sigler (trans.), Fibonacci's Liber Abaci, Springer (2002), chapter II.7.</span>|כיווון=שמאל}} הוא נקרא חמדני כי בכל צעד הוא בוחר "בחמדנות" את שבר היחידה הגדול ביותר שאפשר להשתמש בו בהצגה כלשהי של השבר הנותר.
+
+פיבונאצ'י מונה למעשה כמה שיטות שונות לבניית הצגות של שברים מצריים, ומביא את השיטה החמדנית כמוצא אחרון במצבים שבהם שיטות פשוטות יותר נכשלות. השיטה החמדנית, והרחבותיה לקירוב מספרים אי-רציונליים, התגלו מחדש כמה פעמים על ידי מתמטיקאים מודרניים,{{הערה|name=sal48|1=<span dir="ltr">H. E. Salzer, Further remarks on the approximation of numbers as sums of reciprocals, Amer. Math. Monthly 55 (1948), 350–356.</span>|כיווון=שמאל}} המוקדם והבולט שבהם [[ג'יימס ג'וזף סילבסטר]] (1880).{{הערה|name=syl|1=<span dir="ltr">J. J. Sylvester, On a point in the theory of vulgar fractions, Amer. J. Math. 3 (1880), 332–335.</span>|כיווון=שמאל}} שיטת פיתוח קרובה, שנותנת קירובים טובים יותר בכל צעד כי היא מתירה לחלק משברי היחידה להיות שליליים, חוזרת ל[[יוהאן היינריך למברט|למברט]] (1770). הפיתוח שהשיטה מייצרת למספר <math>x</math> נקרא הפיתוח המצרי החמדני, פיתוח סילבסטר, או פיתוח פיבונאצ'י–סילבסטר של <math>x</math>.
+
+== האלגוריתם ודוגמאות ==
+האלגוריתם של פיבונאצ'י מפתח את השבר <math>x/y<1</math> על ידי ביצוע חוזר של ההחלפה
+:<math>\frac xy=\frac1{\lceil y/x\rceil}+\frac{(-y)\bmod x}{y\lceil y/x\rceil}</math>
+(עם צמצום האיבר השני לפי הצורך). למשל,
+:<math>\frac7{15}=\frac13+\frac2{15}=\frac13+\frac18+\frac1{120}.</math>
+בפיתוח זה, המכנה 3 של שבר היחידה הראשון הוא <math>15/7</math> מעוגל כלפי מעלה, והשבר הנותר <math>2/15</math> הוא הצמצום של <math>\frac{-15\bmod7}{15\times3}=\frac6{45}</math>. המכנה של שבר היחידה השני, 8, הוא <math>15/2</math> מעוגל כלפי מעלה, והשבר הנותר <math>1/120</math> הוא מה שנשאר מ-<math>7/15</math> אחרי החסרת <math>1/3</math> ו-<math>1/8</math>.
+
+מכיוון שכל צעד מקטין את המונה של השבר הנותר, השיטה תמיד מסתיימת בפיתוח סופי; אבל בהשוואה לפיתוחים המצריים העתיקים או לשיטות מודרניות, היא עלולה לתת פיתוחים ארוכים מאוד עם מכנים גדולים. למשל,
+:<math>\frac5{121}=\frac1{25}+\frac1{757}+\frac1{763309}+\frac1{873960180913}+\frac1{1527612795642093418846225},</math>
+בעוד ששיטות אחרות נותנות את הפיתוח הטוב בהרבה <math>\frac5{121}=\frac1{33}+\frac1{121}+\frac1{363}</math>. וגון (1991) מציע דוגמה גרועה עוד יותר, <math>31/311</math>: השיטה החמדנית נותנת פיתוח בן עשרה איברים, שבאחרון שבהם יש למכנה 537 ספרות; ואילו ל-<math>31/311</math> יש הצגה קצרה בהרבה, <math>\frac1{12}+\frac1{63}+\frac1{2799}+\frac1{8708}</math>.{{הערה|name=wag|1=<span dir="ltr">S. Wagon, Mathematica in Action, W. H. Freeman (1991), pp. 271–277.</span>|כיווון=שמאל}}
+
+== סדרת סילבסטר והקירוב הקרוב ביותר ==
+[[סדרת סילבסטר]] 2, 3, 7, 43, 1807, ... (A000058) אפשר לראות כנוצרת מפיתוח חמדני אינסופי מסוג זה עבור המספר 1, שבו בכל צעד בוחרים את המכנה <math>\lfloor y/x\rfloor+1</math> במקום <math>\lceil y/x\rceil</math>. קיטוע הסדרה ל-<math>k</math> איברים ויצירת השבר המצרי המתאים, למשל (עבור <math>k=4</math>)
+:<math>\frac12+\frac13+\frac17+\frac1{43}=\frac{1805}{1806},</math>
+נותן את הקירוב הקרוב ביותר מלמטה ל-1 בשבר מצרי בן <math>k</math> איברים.{{הערה|name=cur|1=<span dir="ltr">D. R. Curtiss, On Kellogg's diophantine problem, Amer. Math. Monthly 29 (1922), 380–387; K. Soundararajan, Approximating 1 from below using n Egyptian fractions, arXiv:math/0502247 (2005).</span>|כיווון=שמאל}} (בדקנו בחיפוש ממצה עבור <math>k\le4</math>: <math>\frac12,\frac56,\frac{41}{42},\frac{1805}{1806}</math>.) כלומר, כל שבר מצרי למספר בקטע הפתוח <math>\left(\frac{1805}{1806},1\right)</math> דורש לפחות חמישה איברים. קרטיס (1922) מתאר שימוש בתוצאות אלה לחסם תחתון של מספר המחלקים של [[מספר משוכלל]], וסטונג (1983) מתאר שימושים בתורת החבורות.
+
+== פיתוחים באורך מקסימלי ותנאי שקילות ==
+כל שבר <math>x/y</math> דורש לכל היותר <math>x</math> איברים בפיתוח החמדני שלו. מייס (1987) ופרייטג ופיליפס (1999) בוחנים את התנאים שבהם השיטה החמדנית נותנת לשבר <math>x/y</math> פיתוח בן בדיוק <math>x</math> איברים; אפשר לתאר אותם בתנאי שקילות על <math>y</math>.
+* כל שבר <math>1/y</math> דורש איבר אחד; השבר הפשוט ביותר כזה הוא <math>1/1</math>.
+* שבר <math>2/y</math> דורש שני איברים אם ורק אם <math>y\equiv1\pmod2</math>; הפשוט ביותר הוא <math>2/3</math>.
+* שבר <math>3/y</math> דורש שלושה איברים אם ורק אם <math>y\equiv1\pmod6</math>: אז <math>-y\bmod x=2</math> ו-<math>\frac{y(y+2)}3</math> אי-זוגי, כך שהשבר שנותר אחרי צעד אחד, <math>\frac{(-y)\bmod x}{y\lceil y/x\rceil}=\frac2{y(y+2)/3}</math>, מצומצם. הפשוט ביותר הוא <math>3/7</math>.
+* שבר <math>4/y</math> דורש ארבעה איברים אם ורק אם <math>y\equiv1</math> או <math>17\pmod{24}</math>: אז המונה <math>-y\bmod x</math> של השבר הנותר הוא 3 והמכנה שקול ל-1 מודולו 6. הפשוט ביותר הוא <math>4/17</math>. [[השערת ארדש-שטראוס]] קובעת שלכל שבר <math>4/y</math> יש פיתוח בן שלושה איברים לכל היותר; אבל כאשר <math>y\equiv1</math> או <math>17\pmod{24}</math>, יש למצוא פיתוחים כאלה בשיטות אחרות מהאלגוריתם החמדני.
+באופן כללי, סדרת השברים <math>x/y</math> שיש להם פיתוח חמדני בן <math>x</math> איברים, עם המכנה <math>y</math> הקטן ביותר האפשרי לכל <math>x</math>, היא
+:<math>1,\ \frac23,\ \frac37,\ \frac4{17},\ \frac5{31},\ \frac6{109},\ \frac7{253},\ \frac8{97},\ \frac9{271},\ \ldots</math> (A048860).
+(כל הטענות בסעיף נבדקו בחישוב.)
+
+== קירוב שורשים של פולינומים ==
+שטרטמאייר (1930) וזלצר (1947) מתארים שיטה למציאת קירוב מדויק לשורשים של פולינום המבוססת על השיטה החמדנית: מחשבים את הפיתוח החמדני של שורש, ובכל צעד שומרים פולינום עזר שהשבר הנותר הוא שורש שלו.{{הערה|name=sal47|1=<span dir="ltr">G. Stratemeyer, Stammbruchentwickelungen für die Quadratwurzel aus einer rationalen Zahl, Math. Z. 31 (1930), 767–768; H. E. Salzer, The approximation of numbers as sums of reciprocals, Amer. Math. Monthly 54 (1947), 135–142.</span>|כיווון=שמאל}} כדוגמה, נמצא את הפיתוח החמדני של [[יחס הזהב]], אחד משני הפתרונות של <math>P_0(x)=x^2-x-1=0</math>:
+* מכיוון ש-<math>P_0(1)<0</math> ו-<math>P_0(x)>0</math> לכל <math>x\ge2</math>, יש שורש בין 1 ל-2, ולכן האיבר הראשון הוא <math>1/1</math>. השבר הנותר <math>x_1</math> מקיים <math>P_0(x_1+1)=0</math>, כלומר <math>P_1(x_1)=x_1^2+x_1-1=0</math>.
+* מכיוון ש-<math>P_1(1/2)<0</math> ו-<math>P_1(x)>0</math> לכל <math>x>1</math>, השורש של <math>P_1</math> בין <math>1/2</math> ל-1, והאיבר הבא הוא <math>1/2</math>. השבר הנותר <math>x_2</math> מקיים <math>P_1(x_2+\tfrac12)=0</math>, כלומר <math>P_2(x_2)=4x_2^2+8x_2-1=0</math>.
+* מכיוון ש-<math>P_2(1/9)<0</math> ו-<math>P_2(x)>0</math> לכל <math>x\ge1/8</math>, האיבר הבא הוא <math>1/9</math>, והשבר הנותר <math>x_3</math> מקיים <math>P_3(x_3)=324x_3^2+720x_3-5=0</math>.
+המשך התהליך נותן את הפיתוח החמדני של יחס הזהב:
+:<math>\varphi=\frac11+\frac12+\frac19+\frac1{145}+\frac1{37986}+\cdots</math> (A117116).
+
+== סדרות נוספות ==
+האורך, המכנה המינימלי והמכנה המקסימלי של הפיתוח החמדני עבור כל השברים עם מונים ומכנים קטנים נמצאים ב-OEIS כסדרות A050205, A050206 ו-A050210. בנוסף, הפיתוח החמדני של כל מספר אי-רציונלי נותן סדרה אינסופית עולה של מספרים שלמים, וב-OEIS מופיעים פיתוחים של כמה קבועים מוכרים.
+
+== פיתוחים קשורים ==
+אם רוצים פיתוח לשבר מצרי שבו המכנים מוגבלים בדרך כלשהי, אפשר להגדיר אלגוריתם חמדני שבכל צעד בוחר בפיתוח
+:<math>\frac xy=\frac1d+\frac{xd-y}{yd},</math>
+כאשר <math>d</math> נבחר, מבין כל הערכים המקיימים את ההגבלות, הקטן ביותר כך ש-<math>xd>y</math> ו-<math>d</math> שונה מכל המכנים שנבחרו קודם. דוגמאות לשיטות כאלה הן [[פיתוח אנגל]], שבו כל מכנה הוא כפולה של הקודם, והפיתוח החמדני האי-זוגי, שבו כל המכנים אי-זוגיים. אולם קשה לפעמים לקבוע אם אלגוריתם כזה תמיד מוצא פיתוח סופי; בפרט, לא ידוע אם הפיתוח החמדני האי-זוגי מסתיים לכל שבר <math>x/y</math> עם <math>y</math> אי-זוגי, אף שאפשר למצוא לשברים אלה פיתוחים אי-זוגיים סופיים בשיטות לא חמדניות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as Fr
+from math import ceil
+import mpmath as mp
+def greedy(f):
+    out = []
+    while f > 0:
+        d = -(-f.denominator // f.numerator)          # ceil(y/x)
+        out.append(d); f -= Fr(1, d)
+    return out
+print("7/15:", greedy(Fr(7, 15)), "; one step: (-15 mod 7)/(15*3) =", Fr((-15) % 7, 15 * 3))
+g = greedy(Fr(5, 121)); print("5/121 greedy:", g)
+print("1/33 + 1/121 + 1/363 =", Fr(1, 33) + Fr(1, 121) + Fr(1, 363))
+g = greedy(Fr(31, 311)); print("31/311 greedy: %d terms, last denominator has %d digits" % (len(g), len(str(g[-1]))), "; 1/12 + 1/63 + 1/2799 + 1/8708 =", Fr(1, 12) + Fr(1, 63) + Fr(1, 2799) + Fr(1, 8708))
+s = [2]
+for _ in range(5): s.append(s[-1] * (s[-1] - 1) + 1)
+print("Sylvester's sequence:", s, "; 1/2 + 1/3 + 1/7 + 1/43 =", sum(Fr(1, d) for d in s[:4]))
+def best_under(k, bound, total=Fr(1), start=2):
+    # largest sum of k distinct unit fractions < total, denominators increasing, by exhaustive search with pruning
+    if k == 0: return Fr(0)
+    best = None
+    d = max(start, total.denominator // total.numerator + 1)
+    while d <= bound:
+        if k * Fr(1, d) <= (best or Fr(0)): break
+        rest = best_under(k - 1, bound, total - Fr(1, d), d + 1)
+        if rest is not None:
+            v = Fr(1, d) + rest
+            if v < total and (best is None or v > best): best = v
+        d += 1
+    return best
+print("closest k-term underestimates of 1 (k = 1..4):", [best_under(k, 2000) for k in range(1, 5)])
+def terms(x, y): return len(greedy(Fr(x, y)))
+print("2/y has a 2-term greedy expansion iff y odd (y < 400):", all((terms(2, y) == 2) == (y % 2 == 1) for y in range(3, 400) if Fr(2, y).numerator == 2))
+print("3/y has 3 terms iff y = 1 (mod 6):", all((terms(3, y) == 3) == (y % 6 == 1) for y in range(4, 2000) if Fr(3, y).numerator == 3))
+print("4/y has 4 terms iff y = 1, 17 (mod 24):", all((terms(4, y) == 4) == (y % 24 in (1, 17)) for y in range(5, 5000) if Fr(4, y).numerator == 4))
+print("x/y never needs more than x terms (x < 30, y < 300):", all(terms(x, y) <= x for y in range(2, 300) for x in range(1, min(y, 30)) if Fr(x, y).numerator == x))
+print("smallest y with an x-term expansion:", [next(y for y in range(x, 10**5) if Fr(x, y).numerator == x and terms(x, y) == x) for x in range(1, 10)])
+mp.mp.dps = 60
+phi = (1 + mp.sqrt(5)) / 2
+r, den = phi, []
+for _ in range(6):
+    d = int(mp.ceil(1 / r)) if r < 1 else 1
+    if r >= 1: d = 1
+    den.append(d); r -= mp.mpf(1) / d
+print("greedy expansion of the golden ratio: 1/1 + ...:", den)
+from sympy import symbols, expand
+x = symbols("x")
+P0 = x**2 - x - 1; P1 = expand(P0.subs(x, x + 1)); P2 = expand(4 * P1.subs(x, x + Fr(1, 2))); P3 = expand(81 * P2.subs(x, x + Fr(1, 9)))
+print("P1 =", P1, "; P2 =", P2, "; P3 =", P3)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+7/15: [3, 8, 120] ; one step: (-15 mod 7)/(15*3) = 2/15
+5/121 greedy: [25, 757, 763309, 873960180913, 1527612795642093418846225]
+1/33 + 1/121 + 1/363 = 5/121
+31/311 greedy: 10 terms, last denominator has 537 digits ; 1/12 + 1/63 + 1/2799 + 1/8708 = 31/311
+Sylvester's sequence: [2, 3, 7, 43, 1807, 3263443] ; 1/2 + 1/3 + 1/7 + 1/43 = 1805/1806
+closest k-term underestimates of 1 (k = 1..4): [Fraction(1, 2), Fraction(5, 6), Fraction(41, 42), Fraction(1805, 1806)]
+2/y has a 2-term greedy expansion iff y odd (y < 400): True
+3/y has 3 terms iff y = 1 (mod 6): True
+4/y has 4 terms iff y = 1, 17 (mod 24): True
+x/y never needs more than x terms (x < 30, y < 300): True
+smallest y with an x-term expansion: [1, 3, 7, 17, 31, 109, 253, 97, 271]
+greedy expansion of the golden ratio: 1/1 + ...: [1, 2, 9, 145, 37986, 2345721887]
+P1 = x**2 + x - 1 ; P2 = 4*x**2 + 8*x - 1 ; P3 = 324*x**2 + 720*x - 5
+</pre></div>
+
+== ראו גם ==
+* [[שבר מצרי]]
+* [[סדרת סילבסטר]]
+* [[השערת ארדש-שטראוס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:שברים מצריים]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

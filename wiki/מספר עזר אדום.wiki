@@ -1,0 +1,40 @@
+בחקר ה[[מצרים העתיקה|מתמטיקה המצרית העתיקה]], '''מספרי עזר אדומים''' (באנגלית: '''red auxiliary numbers''') הם מספרים שנכתבו בדיו אדומה ב[[פפירוס רינד|פפירוס רינד המתמטי]], וככל הנראה שימשו כעזר בחישובים אריתמטיים הכוללים שברים.{{הערה|name=gil|1=<span dir="ltr">R. J. Gillings, Mathematics in the Time of the Pharaohs, Dover (1982).</span>|כיווון=שמאל}}{{הערה|name=cla|1=<span dir="ltr">M. Clagett, Ancient Egyptian Science, vol. 3: Ancient Egyptian Mathematics, American Philosophical Society (1999).</span>|כיווון=שמאל}} לפי הערך האנגלי (ללא מקור), הם נחשבים לדוגמאות הראשונות לשיטה המשתמשת ב[[כפולה משותפת מינימלית|כפולות משותפות מינימליות]].{{הערה|name=bjb|1=<span dir="ltr">L. N. H. Bunt, P. S. Jones, J. D. Bedient, The Historical Roots of Elementary Mathematics, Dover (2012).</span>|כיווון=שמאל}}
+
+== הרעיון ==
+המצרים כתבו שברים כסכומים של [[שבר יסודי|שברי יחידה]] (ראו [[שבר מצרי]]). כדי לחבר או להשוות סכומים כאלה, בוחרים מספר ייחוס <math>N</math>, ומבטאים כל שבר <math>1/d</math> כ"חלק" <math>N/d</math> של <math>N</math>; המספרים <math>N/d</math> הם מספרי העזר. סכום מספרי העזר, חלקי <math>N</math>, הוא סכום השברים. כשבוחרים את <math>N</math> ככפולה משותפת של המכנים, כל מספרי העזר שלמים.
+
+'''המחשה''' (זו אינה העתקה של בעיה מהפפירוס, אלא הדגמה של העיקרון): כדי לחבר <math>\frac14+\frac1{28}</math> בוחרים <math>N=28</math>; מספרי העזר הם 7 ו-1, סכומם 8, ולכן הסכום הוא <math>\frac8{28}=\frac27</math>. באופן דומה, <math>\frac13+\frac15+\frac1{15}</math> עם <math>N=15</math> נותן את מספרי העזר 5, 3, 1, כלומר <math>\frac9{15}=\frac35</math>. אם מספר הייחוס אינו כפולה משותפת, מספרי העזר עצמם עשויים להיות שברים; בפפירוס רינד מופיעים גם מספרי עזר כאלה.
+
+== קוד ==
+<div dir="ltr"><pre>
+from fractions import Fraction as Fr
+from math import lcm
+# an illustration of the idea (not a transcription of a papyrus problem): to add unit fractions,
+# choose a reference number N (a common multiple of the denominators) and write each 1/d as the "auxiliary" N/d parts of N
+def red_aux(dens, N=None):
+    N = N or lcm(*dens)
+    parts = [Fr(N, d) for d in dens]
+    return N, parts, sum(parts) / N
+for dens in ([4, 28], [3, 5, 15], [2, 4, 8, 16]):
+    N, parts, total = red_aux(dens)
+    print("sum of", ["1/%d" % d for d in dens], ": reference", N, ", auxiliary numbers", [str(x) for x in parts], ", total", total, "=", sum(Fr(1, d) for d in dens))
+# with a reference that is not a common multiple the auxiliary numbers can themselves be fractions
+N, parts, total = red_aux([3, 7, 9], N=8)
+print("reference 8 for 1/3 + 1/7 + 1/9: auxiliary numbers", [str(x) for x in parts], "; total", total)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+sum of ['1/4', '1/28'] : reference 28 , auxiliary numbers ['7', '1'] , total 2/7 = 2/7
+sum of ['1/3', '1/5', '1/15'] : reference 15 , auxiliary numbers ['5', '3', '1'] , total 3/5 = 3/5
+sum of ['1/2', '1/4', '1/8', '1/16'] : reference 16 , auxiliary numbers ['8', '4', '2', '1'] , total 15/16 = 15/16
+reference 8 for 1/3 + 1/7 + 1/9: auxiliary numbers ['8/3', '8/7', '8/9'] ; total 37/63
+</pre></div>
+
+== ראו גם ==
+* [[שבר מצרי]]
+* [[האלגוריתם החמדני לשברים מצריים]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:שברים מצריים]]
