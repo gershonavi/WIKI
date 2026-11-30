@@ -612,7 +612,7 @@ Additive number theory:
 - [x] Mason–Stothers theorem
 - [ ] N conjecture
 - [x] Szpiro's conjecture
-- [ ] Vojta's conjecture
+- [x] Vojta's conjecture
 - [x] Wieferich prime
 - [x] Abhyankar's lemma
 - [x] Additive polynomial

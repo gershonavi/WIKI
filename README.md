@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1142)
+## ערכים (1143)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -440,6 +440,7 @@
 * [המשוואה האופטית](pages/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20%D7%94%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%AA.md) – Optic equation
 * [הקוף והקוקוסים](pages/%D7%94%D7%A7%D7%95%D7%A3%20%D7%95%D7%94%D7%A7%D7%95%D7%A7%D7%95%D7%A1%D7%99%D7%9D.md) – The monkey and the coconuts
 * [השערת אוילר על סכומי חזקות](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%90%D7%95%D7%99%D7%9C%D7%A8%20%D7%A2%D7%9C%20%D7%A1%D7%9B%D7%95%D7%9E%D7%99%20%D7%97%D7%96%D7%A7%D7%95%D7%AA.md) – Euler's sum of powers conjecture
+* [השערת וויטה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%95%D7%95%D7%99%D7%98%D7%94.md) – Vojta's conjecture
 * [השערת חורמחטיח](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%97%D7%95%D7%A8%D7%9E%D7%97%D7%98%D7%99%D7%97.md) – Goormaghtigh conjecture
 * [השערת לנדר, פרקין וסלפרידג'](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%9C%D7%A0%D7%93%D7%A8%2C%20%D7%A4%D7%A8%D7%A7%D7%99%D7%9F%20%D7%95%D7%A1%D7%9C%D7%A4%D7%A8%D7%99%D7%93%D7%92%27.md) – Lander, Parkin, and Selfridge conjecture
 * [חמישייה דיופנטית](pages/%D7%97%D7%9E%D7%99%D7%A9%D7%99%D7%99%D7%94%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%AA.md) – Diophantine quintuple
