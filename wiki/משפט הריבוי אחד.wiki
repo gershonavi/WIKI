@@ -1,0 +1,99 @@
+בתורה המתמטית של הצגות אוטומורפיות, '''משפט הריבוי אחד''' (באנגלית: '''multiplicity-one theorem''') הוא תוצאה על תורת ההצגות של חבורה אלגברית רדוקטיבית אדלית. הריבוי המדובר הוא מספר הפעמים שהצגה מופשטת נתונה של החבורה ממומשת במרחב מסוים של פונקציות אינטגרביליות בריבוע, הנתון באופן קונקרטי.
+
+משפט ריבוי אחד יכול להתייחס גם לתוצאה על הצמצום של הצגה של חבורה <math>G</math> לתת-חבורה <math>H</math>. בהקשר זה הזוג <math>(G,H)</math> נקרא זוג גלפנד חזק.
+
+== הגדרה ==
+תהי <math>G</math> חבורה אלגברית רדוקטיבית מעל שדה מספרים <math>K</math>, ויהי <math>\mathbb A</math> חוג האדלים של <math>K</math>. יהי <math>Z</math> מרכז <math>G</math>, ויהי <math>\omega</math> קרקטר אוניטרי רציף מ-<math>Z(K)\backslash Z(\mathbb A)</math> ל-<math>\mathbb C^\times</math>. נסמן ב-<math>L^2_0(G(K)\backslash G(\mathbb A),\omega)</math> את מרחב [[תבנית שפיץ|התבניות החודיות]] עם קרקטר מרכזי <math>\omega</math> על <math>G(\mathbb A)</math>.{{הערה|בערך באנגלית המרחב נכתב בטקסט כ-<math>L^2_0(G(K)/G(\mathbb A),\omega)</math>, כלומר עם מנה מימין, ובנוסחה שמיד אחריו כ-<math>G(K)\backslash G(\mathbb A)</math>. הצורה הנכונה היא המנה משמאל <math>G(K)\backslash G(\mathbb A)</math>: תבניות אוטומורפיות אינווריאנטיות להזזות משמאל ב-<math>G(K)</math>, והחבורה <math>G(\mathbb A)</math> פועלת עליהן בהזזות מימין.}} מרחב זה מתפרק לסכום ישר של מרחבי הילברט
+: <math>L^2_0(G(K)\backslash G(\mathbb A),\omega)=\widehat{\bigoplus_{(\pi,V_\pi)}}m_\pi V_\pi,</math>
+כאשר הסכום על התת-הצגות האי-פריקות ו-<math>m_\pi</math> מספרים שלמים אי-שליליים.
+
+אומרים שלחבורת הנקודות האדליות <math>G(\mathbb A)</math> יש '''תכונת הריבוי אחד''' אם כל הצגה אדמיסבילית חלקה אי-פריקה של <math>G(\mathbb A)</math> מופיעה בריבוי לכל היותר 1 במרחב התבניות החודיות עם קרקטר מרכזי <math>\omega</math>, כלומר <math>m_\pi\in\{0,1\}</math> לכל <math>\pi</math>.
+
+== תוצאות ==
+העובדה שלחבורה הליניארית הכללית <math>\mathrm{GL}(n)</math> יש תכונת הריבוי אחד הוכחה על ידי ז'אקה ולנגלנדס עבור <math>n=2</math>,{{הערה|<span dir="ltr">H. Jacquet, R. Langlands, Automorphic Forms on GL(2), Lecture Notes in Mathematics 114, Springer (1970).</span>|כיווון=שמאל}} ובאופן בלתי תלוי על ידי פיאטצקי-שפירו ושליקה עבור <math>n>2</math>, בעזרת יחידות מודל ויטאקר.{{הערה|name=ps|1=<span dir="ltr">I. I. Piatetski-Shapiro, Multiplicity one theorems, in: A. Borel, W. Casselman (eds.), Automorphic Forms, Representations and L-functions (Proc. Sympos. Pure Math. XXXIII, Corvallis, 1977), Part 1, American Mathematical Society, Providence (1979), 209–212.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">J. A. Shalika, The multiplicity one theorem for GL<sub>n</sub>, Annals of Mathematics (2) 100 (1974), no. 2, 171–193.</span>|כיווון=שמאל}} תכונת הריבוי אחד מתקיימת גם עבור <math>\mathrm{SL}(2)</math>, אבל לא עבור <math>\mathrm{SL}(n)</math> כאשר <math>n>2</math>.{{הערה|<span dir="ltr">D. Blasius, On multiplicities for SL(n), Israel Journal of Mathematics 88 (1994), no. 1, 237–251.</span>|כיווון=שמאל}}
+
+== משפט הריבוי אחד החזק ==
+משפט הריבוי אחד החזק של פיאטצקי-שפירו{{הערה|name=ps}} ושל ז'אקה ושליקה{{הערה|<span dir="ltr">H. Jacquet, J. A. Shalika, On Euler products and the classification of automorphic representations I, American Journal of Mathematics 103 (1981), no. 3, 499–558; On Euler products and the classification of automorphic forms II, ibid. no. 4, 777–815.</span>|כיווון=שמאל}} קובע ששתי הצגות אוטומורפיות חודיות של החבורה הליניארית הכללית איזומורפיות אם הרכיבים המקומיים שלהן איזומורפיים בכל המקומות פרט למספר סופי. בשפה הקלאסית: [[תבנית מודולרית|תבנית חדשה]] נקבעת על ידי ערכיה העצמיים של הקה <math>a_p</math> לכמעט כל הראשוניים. עבור <math>\mathrm{SL}(2)</math> הגרסה החזקה נכשלת, בגלל תופעת ה-L-חבילות.{{הערה|name=cog|1=<span dir="ltr">J. W. Cogdell, Lectures on L-functions, converse theorems, and functoriality for GL<sub>n</sub>, in: J. W. Cogdell, H. H. Kim, M. R. Murty, Lectures on Automorphic L-functions, Fields Institute Monographs 20, American Mathematical Society, Providence (2004), 1–96.</span>|כיווון=שמאל}}
+
+== ריבוי אחד לצמצום ==
+במובן השני, <math>(G,H)</math> זוג גלפנד חזק אם כל הצגה אי-פריקה של <math>G</math>, כשמצמצמים אותה ל-<math>H</math>, מתפרקת בלי ריבויים. בעזרת קרקטרים של החבורות הסימטריות (כלל מורנגהאן–נקאיאמה), הקוד מחשב את הריבויים בצמצומים:
+* <math>(S_n,S_{n-1})</math> עבור <math>n=4,5,6</math>: כל הריבויים 0 או 1 (כלל ההסתעפות), ולכן זה זוג גלפנד חזק. זהו האנלוג הסופי של משפטי ריבוי אחד כמו <math>(\mathrm{GL}_{n+1},\mathrm{GL}_n)</math>, הנחקרים ב[[השערת גאן–גרוס–פרסאד]].
+* <math>(S_6,S_3\times S_3)</math>: ההצגה <math>\chi^{(3,2,1)}</math> מכילה הצגה אי-פריקה של <math>S_3\times S_3</math> פעמיים (מקדם ליטלווד–ריצ'רדסון 2), כך שאין ריבוי אחד; ובכל זאת ההצגה הטריוויאלית של <math>H</math> מופיעה בכל <math>\chi^\lambda</math> לכל היותר פעם אחת, כלומר זהו זוג גלפנד (לא חזק).
+
+== קוד ==
+<div dir="ltr"><pre>
+# Multiplicity one for restrictions: (S_n, S_{n-1}) is a strong Gelfand pair (every irreducible representation of S_n
+# restricts to S_{n-1} without multiplicities: the branching rule), while (S_n, S_k x S_{n-k}) is not.
+from itertools import permutations
+from fractions import Fraction
+def partitions(m, mx=None):
+    mx = m if mx is None else mx
+    if m == 0: yield (); return
+    for k in range(min(m, mx), 0, -1):
+        for rest in partitions(m - k, k): yield (k,) + rest
+def character(lam, mu):
+    """Murnaghan-Nakayama rule (beta-sets): chi^lam on cycle type mu"""
+    if not mu: return 1
+    r, rest = mu[0], mu[1:]
+    k = len(lam); B = {lam[i] + k - 1 - i for i in range(k)}
+    total = 0
+    for b in B:
+        if b - r >= 0 and b - r not in B:
+            sign = (-1) ** sum(1 for c in B if b - r < c < b)
+            B2 = sorted((B - {b}) | {b - r}, reverse=True)
+            lam2 = tuple(x for x in (B2[i] - (k - 1 - i) for i in range(k)) if x > 0)
+            total += sign * character(lam2, rest)
+    return total
+def cycle_type(g):
+    seen, t = set(), []
+    for i in range(len(g)):
+        if i not in seen:
+            l, j = 0, i
+            while j not in seen: seen.add(j); j = g[j]; l += 1
+            t.append(l)
+    return tuple(sorted(t, reverse=True))
+def restriction_multiplicities(n, k):
+    """multiplicities of the irreducibles of S_k x S_{n-k} (block permutations) in Res chi^lam, for all lam"""
+    H = [a + tuple(k + x for x in b) for a in permutations(range(k)) for b in permutations(range(n - k))]
+    table = {}
+    for lam in partitions(n):
+        row = []
+        for nu1 in partitions(k):
+            for nu2 in partitions(n - k):
+                s = sum(character(lam, cycle_type(h)) * character(nu1, cycle_type(h[:k])) *
+                        character(nu2, cycle_type(tuple(x - k for x in h[k:]))) for h in H)
+                row.append(Fraction(s, len(H)))
+        table[lam] = row
+    return table
+for n in (4, 5, 6):
+    t = restriction_multiplicities(n, n - 1)                       # S_{n-1} x S_1 = S_{n-1}
+    print("S_%d restricted to S_%d: largest multiplicity %d" % (n, n - 1, max(max(r) for r in t.values())),
+          "; e.g. chi^(%s) -> %s" % (",".join(map(str, (n - 2, 2))), [int(m) for m in t[(n - 2, 2)]]))
+for n, k in ((5, 3), (6, 3), (6, 4)):
+    t = restriction_multiplicities(n, k)
+    worst = max(t, key=lambda l: max(t[l]))
+    print("S_%d restricted to S_%d x S_%d: largest multiplicity %d, attained by chi^%s" % (n, k, n - k, max(t[worst]), worst))
+# multiplicity of the trivial representation of S_k x S_{n-k} is still <= 1 (a Gelfand pair, but not a strong one)
+t = restriction_multiplicities(6, 3)
+print("(S_6, S_3 x S_3): multiplicity of the trivial representation of H in each chi^lam:", sorted({int(r[0]) for r in t.values()}))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+S_4 restricted to S_3: largest multiplicity 1 ; e.g. chi^(2,2) -> [0, 1, 0]
+S_5 restricted to S_4: largest multiplicity 1 ; e.g. chi^(3,2) -> [0, 1, 1, 0, 0]
+S_6 restricted to S_5: largest multiplicity 1 ; e.g. chi^(4,2) -> [0, 1, 1, 0, 0, 0, 0]
+S_5 restricted to S_3 x S_2: largest multiplicity 1, attained by chi^(5,)
+S_6 restricted to S_3 x S_3: largest multiplicity 2, attained by chi^(3, 2, 1)
+S_6 restricted to S_4 x S_2: largest multiplicity 1, attained by chi^(6,)
+(S_6, S_3 x S_3): multiplicity of the trivial representation of H in each chi^lam: [0, 1]
+</pre></div>
+
+== ראו גם ==
+* [[תבנית אוטומורפית]]
+* [[השערת גאן–גרוס–פרסאד]]
+* [[התאמת ז'אקה–לנגלנדס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

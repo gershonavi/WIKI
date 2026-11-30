@@ -592,7 +592,7 @@ Additive number theory:
 - [x] Marsaglia's theorem
 - [x] Meyer's theorem
 - [x] Midy's theorem
-- [ ] Multiplicity-one theorem
+- [x] Multiplicity-one theorem
 - [x] Proizvolov's identity
 - [x] Quintuple product identity
 - [x] Roth's theorem on arithmetic progressions
