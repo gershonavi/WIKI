@@ -624,7 +624,7 @@ Additive number theory:
 - [ ] Conductor of an abelian variety
 - [x] Eisenstein sum
 - [x] Elementary number
-- [ ] Elliptic Gauss sum
+- [x] Elliptic Gauss sum
 - [ ] Elliptic unit
 - [ ] Euler system
 - [ ] Explicit reciprocity law

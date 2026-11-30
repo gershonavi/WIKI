@@ -1,0 +1,103 @@
+ב[[מתמטיקה]], '''סכום גאוס אליפטי''' (באנגלית: '''elliptic Gauss sum''') הוא אנלוג של [[סכום גאוס]] התלוי בעקום אליפטי בעל [[כפל מרוכב]]. סמל השארית הריבועית שבסכום גאוס מוחלף ב[[סימן שארית חזקה|סמל שארית חזקה]] גבוהה יותר, כמו סמל שארית ממעלה שלישית או רביעית, והפונקציה המעריכית מוחלפת ב[[פונקציה אליפטית]].
+
+סכומים אלה הוצגו על ידי [[פרדיננד אייזנשטיין|אייזנשטיין]] ב-1850, לפחות במקרה הלמניסקטי, שבו לעקום יש כפל מרוכב ב-<math>i</math>, אבל נראה שנשכחו או לא זכו לתשומת לב עד המאמר של פינץ' (1988).{{הערה|<span dir="ltr">G. Eisenstein, Über einige allgemeine Eigenschaften der Gleichung, von welcher die Teilung der ganzen Lemniskate abhängt, nebst Anwendungen derselben auf die Zahlentheorie, J. reine angew. Math. 39 (1850), 224–287; R. Pinch, Galois module structure of elliptic functions, in: Computers in Mathematical Research (Cardiff, 1986), Oxford University Press (1988), 69–91.</span>|כיווון=שמאל}}
+
+== דוגמה ==
+למרמאייר נותן את הדוגמה הבאה לסכום גאוס אליפטי, עבור עקום אליפטי עם כפל מרוכב ב-<math>i</math>:{{הערה|<span dir="ltr">F. Lemmermeyer, Reciprocity Laws, Springer Monographs in Mathematics, Springer (2000), §9.3; see also T. Asai, Elliptic Gauss sums and Hecke L-values at s = 1, RIMS Kôkyûroku Bessatsu B4 (2007), 79–121; Ph. Cassou-Noguès, M. J. Taylor, Un élément de Stickelberger quadratique, J. Number Theory 37 (1991), 307–342.</span>|כיווון=שמאל}}
+: <math>-\sum_t\chi(t)\,\varphi\!\left(\frac t\pi\right)^{\frac{p-1}m},</math>
+כאשר
+* הסכום על השאריות מודולו <math>P</math>, שנציגיהן שלמים גאוסיים;
+* <math>n</math> שלם חיובי, ו-<math>m</math> שלם חיובי המחלק את <math>4n</math>;
+* <math>p=4n+1</math> ראשוני רציונלי, השקול ל-1 מודולו 4;
+* <math>\varphi(z)=\operatorname{sl}\bigl((1-i)\varpi z\bigr)</math>, כאשר <math>\operatorname{sl}</math> הסינוס הלמניסקטי (ראו [[פונקציות אליפטיות למניסקטיות]]) ו-<math>\varpi=2.622\ldots</math> קבוע ה[[למניסקטה]];
+* <math>\chi</math> סמל שארית החזקה ה-<math>m</math>-ית ב-<math>K</math> ביחס לראשוני <math>P</math> של <math>K</math>;
+* <math>K=k(\zeta)</math>, כאשר <math>k=\mathbb Q(i)</math> ו-<math>\zeta</math> שורש יחידה פרימיטיבי מסדר <math>4n</math>;
+* <math>\pi</math> ראשוני ראשוני (primary, כלומר <math>\pi\equiv1\pmod{2+2i}</math>) בשלמים הגאוסיים <math>\mathbb Z[i]</math> בעל נורמה <math>p</math>;
+* <math>P</math> ראשוני בחוג השלמים של <math>K</math> מעל <math>\pi</math>, בעל דרגת התמדה 1.
+
+== חישוב ==
+מכיוון ש-<math>\operatorname{sl}</math> בעלת המחזורים <math>2\varpi</math> ו-<math>(1+i)\varpi</math>, הפונקציה <math>\varphi</math> מחזורית ביחס ל-<math>\mathbb Z[i]</math>, ולכן <math>\varphi(t/\pi)</math> תלוי רק ב-<math>t</math> מודולו <math>\pi</math>; בנוסף <math>\varphi(iz)=i\varphi(z)</math>. מכיוון ש-<math>P</math> מדרגה 1, <math>\chi</math> הוא קרקטר מסדר <math>m</math> על <math>(\mathbb Z/p)^\times</math>, ו-<math>P</math> קובע אותו דרך התנאי <math>\chi(i)=i^{(p-1)/m}</math> (כאשר <math>i</math> מזוהה עם השלם השקול לו מודולו <math>\pi</math>). הקוד מחשב את הסכום בדיוק של 80 ספרות עבור <math>p\le41</math> ו-<math>m=2,4</math>, ומוצא:
+* <math>\prod_{t=1}^{p-1}\bigl(x-\varphi(t/\pi)\bigr)</math> הוא פולינום ב-<math>x^4</math> עם מקדמים בשלמים הגאוסיים ואיבר חופשי <math>\pi</math> (פולינום החלוקה ב-<math>\pi</math>, מחולק ב-<math>x</math>); למשל, עבור <math>p=5,\ \pi=-1+2i</math> זהו <math>x^4-1+2i</math>.
+* כשהסכום אינו אפס, <math>G^m</math> שלם גאוסי (למשל <math>G^2=16-32i</math> עבור <math>p=5</math>).
+* כש-<math>(p-1)/m</math> אי-זוגי (למשל <math>m=4</math> ו-<math>p\equiv5\pmod8</math>), הסכום מתאפס: האיברים של <math>t</math> ושל <math>it</math> מבטלים זה את זה, כי <math>\chi(i)\,i^{(p-1)/m}=i^{2(p-1)/m}=-1</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Elliptic Gauss sums for the lemniscatic curve (complex multiplication by i), computed numerically:
+#   G = - sum_t chi(t) phi(t/pi)^((p-1)/m),   phi(z) = sl((1 - i) varpi z),
+# with sl the lemniscate sine and varpi = 2.622... the lemniscate constant.
+import math
+import mpmath as mp
+from sympy import primitive_root
+mp.mp.dps = 80
+varpi = 2 * mp.quad(lambda t: 1 / mp.sqrt(1 - t ** 4), [0, 1])
+sl = lambda z: mp.ellipfun('sn', z, m=-1)          # sl(z) = sn(z; k = i)
+phi = lambda z: sl((1 - 1j) * varpi * z)
+z = mp.mpc(0.13, 0.27)
+print("varpi = %s, sl(varpi/2) = %s, phi(z+1) - phi(z) = %s, phi(z+i) - phi(z) = %s, phi(iz) = i phi(z): %s" % (
+    mp.nstr(varpi, 15), mp.nstr(sl(varpi / 2), 10), mp.nstr(abs(phi(z + 1) - phi(z)), 3), mp.nstr(abs(phi(z + 1j) - phi(z)), 3), abs(phi(1j * z) - 1j * phi(z)) < 1e-30))
+
+def primary(pi):          # pi = 1 (mod 2 + 2i)
+    q = (pi - 1) / mp.mpc(2, 2); return abs(q.real - round(q.real)) < 1e-20 and abs(q.imag - round(q.imag)) < 1e-20
+def gauss_int(w):
+    a, b = int(mp.nint(w.real)), int(mp.nint(w.imag))
+    return "%d%+di" % (a, b), float(max(abs(w.real - a), abs(w.imag - b)))
+
+for p, pi in ((5, mp.mpc(-1, 2)), (13, mp.mpc(3, 2)), (17, mp.mpc(1, 4)), (29, mp.mpc(-5, -2)), (37, mp.mpc(-1, -6)), (41, mp.mpc(5, 4))):
+    assert primary(pi) and int((pi * pi.conjugate()).real) == p
+    vals = [phi(mp.mpf(t) / pi) for t in range(1, p)]               # Z[i]/pi = Z/p, representatives 1..p-1
+    c = [mp.mpc(1)]
+    for v in vals: c = [c[0]] + [c[k] - v * c[k - 1] for k in range(1, len(c))] + [-v * c[-1]]
+    coeffs = [gauss_int(x) for x in c]
+    nonzero = [(len(c) - 1 - k, coeffs[k][0]) for k in range(len(c)) if coeffs[k][0] != "0+0i"]
+    print("p = %d, pi = %s: prod (x - phi(t/pi)) has Gaussian integer coefficients (max error %.1e): %s" % (
+        p, complex(pi), max(e for _, e in coeffs), " + ".join("(%s) x^%d" % (v, d) for d, v in nonzero)))
+    g = primitive_root(p); a, b = int(pi.real), int(pi.imag)
+    I = (-a * pow(b, -1, p)) % p                                       # the integer congruent to i mod pi
+    logs, x = {}, 1
+    for k in range(p - 1): logs[x] = k; x = x * g % p
+    for m in (2, 4):
+        e = (p - 1) // m
+        for s in range(1, m):
+            if math.gcd(s, m) != 1: continue
+            chi = {t: mp.expjpi(2 * s * logs[t] / mp.mpf(m)) for t in range(1, p)}
+            if abs(chi[I] - mp.mpc(0, 1) ** e) > 1e-20: continue          # chi must be the residue symbol: chi(i) = i^((p-1)/m)
+            G = -sum(chi[t] * vals[t - 1] ** e for t in range(1, p))
+            Gm, err = gauss_int(G ** m)
+            print("   m = %d: G = %s, G^m = %s (distance to Z[i]: %.1e)%s" % (m, mp.nstr(G, 10), Gm if abs(G) > 1e-30 else 0, err,
+                  "  [(p-1)/m odd: the terms for t and i t cancel]" if e % 2 else ""))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+varpi = 2.62205755429212, sl(varpi/2) = (1.0 + 0.0j), phi(z+1) - phi(z) = 1.81e-42, phi(z+i) - phi(z) = 1.81e-42, phi(iz) = i phi(z): True
+p = 5, pi = (-1+2j): prod (x - phi(t/pi)) has Gaussian integer coefficients (max error 1.1e-41): (1+0i) x^4 + (-1+2i) x^0
+   m = 2: G = (-5.088078598 + 3.144605511j), G^m = 16-32i (distance to Z[i]: 9.2e-41)
+   m = 4: G = (-2.696874491e-42 - 2.696874491e-42j), G^m = 0 (distance to Z[i]: 2.1e-166)  [(p-1)/m odd: the terms for t and i t cancel]
+p = 13, pi = (3+2j): prod (x - phi(t/pi)) has Gaussian integer coefficients (max error 2.1e-40): (1+0i) x^12 + (-11+10i) x^8 + (7-4i) x^4 + (3+2i) x^0
+   m = 2: G = (92.90672497 - 202.0090581j), G^m = -32176-37536i (distance to Z[i]: 6.5e-37)
+   m = 4: G = (-7.727151477e-41 + 6.029106703e-41j), G^m = 0 (distance to Z[i]: 8.1e-161)  [(p-1)/m odd: the terms for t and i t cancel]
+p = 17, pi = (1+4j): prod (x - phi(t/pi)) has Gaussian integer coefficients (max error 4.6e-40): (1+0i) x^16 + (12-20i) x^12 + (-10+28i) x^8 + (-20-12i) x^4 + (1+4i) x^0
+   m = 2: G = (959.1029639 + 2150.275911j), G^m = -3703808+4124672i (distance to Z[i]: 2.3e-34)
+   m = 4: G = (-51.23614346 + 78.81485611j), G^m = -52363264+57933824i (distance to Z[i]: 3.4e-33)
+   m = 4: G = (-52.39660478 + 89.28012189j), G^m = -60227584+97779712i (distance to Z[i]: 4.9e-33)
+p = 29, pi = (-5-2j): prod (x - phi(t/pi)) has Gaussian integer coefficients (max error 1.7e-38): (1+0i) x^28 + (1+70i) x^24 + (65-148i) x^20 + (-183-398i) x^16 + (459+520i) x^12 + (-325-246i) x^8 + (-13+76i) x^4 + (-5-2i) x^0
+   m = 2: G = (9787737.596 + 7201813.631j), G^m = 43933687684432+140978924070176i (distance to Z[i]: 1.7e-26)
+   m = 4: G = (-1.995593845e-37 - 7.622147573e-38j), G^m = 0 (distance to Z[i]: 2.1e-147)  [(p-1)/m odd: the terms for t and i t cancel]
+p = 37, pi = (-1-6j): prod (x - phi(t/pi)) has Gaussian integer coefficients (max error 1.6e-37): (1+0i) x^36 + (87-70i) x^32 + (-284+368i) x^28 + (-532-2600i) x^24 + (-546+3088i) x^20 + (3682-996i) x^16 + (-3372+784i) x^12 + (860-168i) x^8 + (105+112i) x^4 + (-1-6i) x^0
+   m = 2: G = (1215762882.0 - 7563405507.0j), G^m = -55727023473937542256-18390615354881219616i (distance to Z[i]: 1.6e-20)
+   m = 4: G = (-9.856523483e-36 + 7.837839599e-36j), G^m = 0 (distance to Z[i]: 2.3e-140)  [(p-1)/m odd: the terms for t and i t cancel]
+p = 41, pi = (5+4j): prod (x - phi(t/pi)) has Gaussian integer coefficients (max error 4.2e-37): (1+0i) x^40 + (-130+60i) x^36 + (209+36i) x^32 + (-952+3568i) x^28 + (930-13360i) x^24 + (-2412+11912i) x^20 + (586-3336i) x^16 + (2824+816i) x^12 + (-2243+272i) x^8 + (158+28i) x^4 + (5+4i) x^0
+   m = 2: G = (1.402289258e+11 + 1.897927442e+11j), G^m = -16357134113143639040000+53228865290857281280000i (distance to Z[i]: 4.7e-18)
+   m = 4: G = (437682.4314 - 867342.1574j), G^m = -262043664648706000000000+851437753622046400000000i (distance to Z[i]: 7.6e-17)
+   m = 4: G = (437517.5472 - 867495.1031j), G^m = -261353036866081082102784+851888993458354652786688i (distance to Z[i]: 7.6e-17)
+</pre></div>
+
+== ראו גם ==
+* [[סכום גאוס]]
+* [[הדדיות ממעלה רביעית]]
+* [[פונקציות אליפטיות למניסקטיות]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
