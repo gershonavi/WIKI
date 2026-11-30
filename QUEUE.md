@@ -650,7 +650,7 @@ Additive number theory:
 - [ ] Perfectoid space
 - [x] Rational reciprocity law
 - [ ] Rigid analytic space
-- [ ] Serre's conjecture II
+- [x] Serre's conjecture II
 - [x] Stephens's constant
 - [x] Supersingular prime (algebraic number theory)
 - [x] Tate duality
