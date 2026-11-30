@@ -977,7 +977,7 @@ Additive number theory:
 - [ ] Symbol (number theory)
 - [ ] Tate cohomology group
 - [ ] Teichmüller cocycle
-- [ ] Kummer sum
+- [x] Kummer sum
 - [x] Chevalley–Warning theorem
 - [x] Primitive element (finite field)
 - [x] Zech's logarithm
