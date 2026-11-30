@@ -1066,7 +1066,7 @@ Additive number theory:
 - [ ] Fibonacci word
 - [ ] Maximum-length sequence
 - [x] Regular paperfolding sequence
-- [ ] Rudin–Shapiro sequence
+- [x] Rudin–Shapiro sequence
 - [x] Sign sequence
 - [ ] Thue–Morse sequence
 - [x] Candido's identity
