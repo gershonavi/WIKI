@@ -597,7 +597,7 @@ Additive number theory:
 - [x] Quintuple product identity
 - [x] Roth's theorem on arithmetic progressions
 - [ ] Schauenburg–Ng theorem
-- [ ] Shimura's reciprocity law
+- [x] Shimura's reciprocity law
 - [ ] Siegel–Weil formula
 - [x] Sophie Germain's theorem
 - [x] Størmer's theorem
