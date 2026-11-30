@@ -810,7 +810,7 @@ Additive number theory:
 - [ ] Langlands group
 - [x] Minimal K-type
 - [x] Picard modular surface
-- [ ] Serre group
+- [x] Serre group
 - [ ] Taniyama group
 - [ ] Theta correspondence
 - [ ] Whittaker model

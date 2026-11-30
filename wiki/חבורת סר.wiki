@@ -1,0 +1,70 @@
+ב[[מתמטיקה]], '''חבורת סר''' <math>S</math> (באנגלית: '''Serre group''') היא החבורה הפרו-אלגברית שהצגותיה מתאימות למוטיבים מטיפוס CM מעל הסגור האלגברי של הרציונליים, או למבני הודג' רציונליים מקוטבים עם חבורות ממפורד–טייט אבליות. היא גבול הפוך של טורוסים ממימד סופי, ובפרט אבלית. היא הוצגה על ידי ז'אן-פייר סר ב-1968,{{הערה|<span dir="ltr">J.-P. Serre, Abelian l-adic Representations and Elliptic Curves, McGill University lecture notes, W. A. Benjamin, New York–Amsterdam (1968).</span>|כיווון=שמאל}} והיא תת-חבורה של חבורת טניאמה.
+
+יש שתי חבורות שונות אך קשורות הנקראות חבורת סר, אחת רכיב הקשירות של היחידה בשנייה. ערך זה עוסק בעיקר בחבורה הקשירה, הנקראת בדרך כלל חבורת סר. בנוסף אפשר להגדיר חבורות סר של שדות מספרים, וחבורת סר היא הגבול ההפוך שלהן.{{הערה|name=dmos|1=<span dir="ltr">P. Deligne, J. S. Milne, A. Ogus, K.-y. Shih, Hodge Cycles, Motives, and Shimura Varieties, Lecture Notes in Mathematics 900, Springer, Berlin–New York (1982).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+חבורת סר היא הגבול ההפוך של חבורות סר <math>S_L</math> של הרחבות גלואה סופיות <math>L</math> של הרציונליים. כל אחת מהחבורות <math>S_L</math> היא טורוס, ולכן נקבעת על ידי מודול הקרקטרים שלה: <math>\mathbb Z</math>-מודול חופשי נוצר סופית עם פעולה של חבורת גלואה הסופית <math>\operatorname{Gal}(L/\mathbb Q)</math>. אם <math>L^*</math> החבורה האלגברית עם <math>L^*(A)=(A\otimes L)^\times</math>, אז <math>L^*</math> טורוס מאותו ממד כמו <math>L</math>, ואפשר לזהות את הקרקטרים שלו עם הפונקציות השלמות על <math>\operatorname{Gal}(L/\mathbb Q)</math>.
+
+חבורת סר <math>S_L</math> היא מנה של הטורוס <math>L^*</math>, ולכן אפשר לתאר אותה במפורש דרך המודול <math>X^*(S_L)</math> של הקרקטרים הרציונליים: הפונקציות השלמות <math>\lambda</math> על <math>\operatorname{Gal}(L/\mathbb Q)</math> המקיימות
+: <math>(\sigma-1)(\iota+1)\lambda=(\iota+1)(\sigma-1)\lambda=0</math>
+לכל <math>\sigma\in\operatorname{Gal}(L/\mathbb Q)</math>, כאשר <math>\iota</math> ההצמדה המרוכבת. חבורת גלואה פועלת על מודול זה. במילים: <math>\lambda(g)+\lambda(\iota g)</math> קבוע — זהו "טיפוס אינסוף" של קרקטר של הקה מטיפוס <math>A_0</math>, ומכאן הקשר לכפל מרוכב. חבורת סר המלאה <math>S</math> מתוארת באופן דומה: <math>X^*(S)</math> הוא מודול הפונקציות השלמות הקבועות מקומית <math>\lambda</math> על <math>\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)</math> המקיימות את אותם תנאים.
+
+== ממד ==
+אם <math>K</math> תת-השדה CM הגדול ביותר של <math>L</math>, אז <math>\dim S_L=[K:\mathbb Q]/2+1</math> (ו-<math>\dim S_L=1</math> אם ל-<math>L</math> אין תת-שדה CM; אז נשאר רק קרקטר הנורמה). הקוד מחשב את דרגת מודול הקרקטרים כגרעין של מערכת ליניארית, עבור השדות הציקלוטומיים <math>\mathbb Q(\zeta_m)</math> (שבהם הדרגה <math>\varphi(m)/2+1</math>), עבור שדה הפיצול של <math>x^3-2</math> עם חבורה <math>S_3</math> (שבו תת-השדה CM הגדול ביותר <math>\mathbb Q(\sqrt{-3})</math> ולכן הדרגה 2), ועבור שדה ממשי.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Characters of the Serre group S_L of a finite Galois extension L/Q: integer functions lambda on G = Gal(L/Q) with
+#   (sigma - 1)(iota + 1) lambda = (iota + 1)(sigma - 1) lambda = 0   for all sigma in G,
+# iota = complex conjugation, G acting on functions by left translation.  The rank of this module is dim S_L, which
+# should be [K:Q]/2 + 1 for the largest CM subfield K of L (and 1 if L has no CM subfield).
+from sympy import Matrix
+from itertools import permutations
+def serre_rank(G, mul, inv, iota):
+    idx = {g: i for i, g in enumerate(G)}
+    n = len(G)
+    def op(h):            # matrix of left translation (h.lambda)(g) = lambda(h^{-1} g)
+        M = [[0] * n for _ in range(n)]
+        for g in G: M[idx[g]][idx[mul(inv(h), g)]] = 1
+        return Matrix(M)
+    I = Matrix.eye(n); Iota = op(iota)
+    rows = []
+    for s in G:
+        S = op(s)
+        rows.append((S - I) * (Iota + I)); rows.append((Iota + I) * (S - I))
+    A = Matrix.vstack(*rows)
+    return n - A.rank()
+from math import gcd
+# L = Q(zeta_m): G = (Z/m)^*, iota = -1; L is CM of degree phi(m), so expect phi(m)/2 + 1
+for m in (5, 7, 8, 12, 13, 15, 21):
+    G = [a for a in range(1, m) if gcd(a, m) == 1]
+    r = serre_rank(G, lambda a, b: a * b % m, lambda a: pow(a, -1, m), m - 1)
+    print("L = Q(zeta_%d): rank %d, expected phi(m)/2 + 1 = %d" % (m, r, len(G) // 2 + 1))
+# L = splitting field of x^3 - 2, G = S_3, iota a transposition; largest CM subfield Q(sqrt -3) -> expect 2
+S3 = list(permutations(range(3)))
+mul = lambda a, b: tuple(a[b[i]] for i in range(3)); inv = lambda a: tuple(sorted(range(3), key=lambda i: a[i]))
+print("L = Q(2^(1/3), zeta_3), G = S_3: rank %d, expected [Q(sqrt -3):Q]/2 + 1 = 2" % serre_rank(S3, mul, inv, (1, 0, 2)))
+# L real (iota = identity), e.g. Q(sqrt 2): only the norm character survives -> rank 1
+print("L = Q(sqrt 2), iota trivial: rank %d, expected 1" % serre_rank([1, 2], lambda a, b: 1 if a == b else 2, lambda a: a, 1))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+L = Q(zeta_5): rank 3, expected phi(m)/2 + 1 = 3
+L = Q(zeta_7): rank 4, expected phi(m)/2 + 1 = 4
+L = Q(zeta_8): rank 3, expected phi(m)/2 + 1 = 3
+L = Q(zeta_12): rank 3, expected phi(m)/2 + 1 = 3
+L = Q(zeta_13): rank 7, expected phi(m)/2 + 1 = 7
+L = Q(zeta_15): rank 5, expected phi(m)/2 + 1 = 5
+L = Q(zeta_21): rank 7, expected phi(m)/2 + 1 = 7
+L = Q(2^(1/3), zeta_3), G = S_3: rank 2, expected [Q(sqrt -3):Q]/2 + 1 = 2
+L = Q(sqrt 2), iota trivial: rank 1, expected 1
+</pre></div>
+
+== ראו גם ==
+* [[כפל מרוכב]]
+* [[קרקטר של הקה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
