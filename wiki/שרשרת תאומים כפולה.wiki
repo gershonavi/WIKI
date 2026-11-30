@@ -1,0 +1,65 @@
+ב[[תורת המספרים]], '''שרשרת תאומים כפולה''' (באנגלית: '''Bi-twin chain''') באורך <math>k+1</math> היא סדרה של מספרים טבעיים
+:<math>n-1,\ n+1,\ 2n-1,\ 2n+1,\ \dots,\ 2^kn-1,\ 2^kn+1</math>
+שכולם [[מספר ראשוני|ראשוניים]].{{הערה|name=wp|1=<span dir="ltr">Bi-twin chain, English Wikipedia; E. W. Weisstein, "Bitwin Chain", MathWorld; OEIS A066388.</span>|כיווון=שמאל}}
+
+המספרים <math>n-1,2n-1,\dots,2^kn-1</math> יוצרים [[שרשרת קנינגהם]] מהסוג הראשון באורך <math>k+1</math> (כל איבר הוא פעמיים קודמו ועוד 1), ואילו <math>n+1,2n+1,\dots,2^kn+1</math> יוצרים שרשרת קנינגהם מהסוג השני (כל איבר הוא פעמיים קודמו פחות 1). כל אחד מהזוגות <math>2^in\pm1</math> הוא זוג של [[ראשוניים תאומים]]. כל אחד מן הראשוניים <math>2^in-1</math> עם <math>i\lt k</math> הוא [[ראשוני ז'רמן|ראשוני סופי ז'רמן]], וכל אחד מן הראשוניים <math>2^in-1</math> עם <math>i\gt0</math> הוא ראשוני בטוח.
+
+== ראשוניים תאומים כפולים ==
+המקרה הפרטי של אורך 2 – ארבעה מספרים <math>n-1,n+1,2n-1,2n+1</math> שכולם ראשוניים – נקרא '''ראשוניים תאומים כפולים'''. ערכי <math>n</math> כאלה הם (סדרה A066388 ב-OEIS):
+:6, 30, 660, 810, 2130, 2550, 3330, 3390, 5850, 6270, …
+פרט ל-6, כל המספרים האלה מתחלקים ב-30. הסיבה: אם <math>n\pm1</math> ו-<math>2n\pm1</math> ראשוניים וגדולים מ-5, אז <math>n</math> זוגי, <math>n</math> מתחלק ב-3 (אחרת אחד מ-<math>n\pm1</math> מתחלק ב-3), ו-<math>n</math> מתחלק ב-5, כי אחרת <math>n\equiv\pm1</math> או <math>\pm2\pmod5</math>, ואז אחד מהמספרים <math>n\mp1</math> או <math>2n\mp1</math> מתחלק ב-5.
+
+== שרשראות קטנות ==
+השרשראות הקטנות ביותר מכל אורך (בדקנו בחישוב):
+{| class="wikitable"
+! אורך !! <math>n</math> הקטן ביותר !! השרשרת
+|-
+| 1 || 6 || 5, 7
+|-
+| 2 || 6 || 5, 7, 11, 13
+|-
+| 3 || 211050 || 211049, 211051, 422099, 422101, 844199, 844201
+|-
+| 4 || 253680 || 253679, 253681, …, 2029439, 2029441
+|}
+שרשראות ארוכות יותר נדירות מאוד. לפי הערך האנגלי, השרשרת הארוכה ביותר הידועה (נכון ל-2014) היא באורך 8, עם <math>n=1873321386459914635\cdot13\#\cdot2</math> (כאשר <math>13\#</math> הוא ה[[פרימוריאל]]), שנמצאה על ידי ירוסלב ורובלבסקי ב-2008. לפי [[השערת דיקסון]] והשערה H של שינצל, לכל <math>k</math> יש אינסוף שרשראות תאומים כפולות באורך <math>k</math>, אבל אפילו קיומם של אינסוף זוגות של ראשוניים תאומים לא הוכח.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import isprime
+
+def chain_length(n):
+    k = 0
+    while isprime(n - 1) and isprime(n + 1):
+        k += 1
+        n *= 2
+    return k
+
+bitwin = [n for n in range(2, 7000) if chain_length(n) >= 2]
+print("bi-twin primes, n:", bitwin)
+print("all except 6 divisible by 30:", all(n % 30 == 0 for n in bitwin if n != 6))
+
+first = {}
+for n in range(6, 300001, 6):
+    L = chain_length(n)
+    for length in range(1, L + 1):
+        first.setdefault(length, n)
+for length in sorted(first):
+    n = first[length]
+    print("length %d: n = %d, chain:" % (length, n), [m for i in range(length) for m in (2 ** i * n - 1, 2 ** i * n + 1)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+bi-twin primes, n: [6, 30, 660, 810, 2130, 2550, 3330, 3390, 5850, 6270]
+all except 6 divisible by 30: True
+length 1: n = 6, chain: [5, 7]
+length 2: n = 6, chain: [5, 7, 11, 13]
+length 3: n = 211050, chain: [211049, 211051, 422099, 422101, 844199, 844201]
+length 4: n = 253680, chain: [253679, 253681, 507359, 507361, 1014719, 1014721, 2029439, 2029441]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:סדרות של מספרים שלמים]]
