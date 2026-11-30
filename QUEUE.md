@@ -657,7 +657,7 @@ Additive number theory:
 - [x] Twisted polynomial ring
 - [ ] Waldspurger formula
 - [x] 6174 (קיים: קבוע קפרקר)
-- [ ] Arboreal Galois representation
+- [x] Arboreal Galois representation
 - [x] Arithmetic billiards
 - [x] Dudeney number
 - [x] Eventually stable polynomial
