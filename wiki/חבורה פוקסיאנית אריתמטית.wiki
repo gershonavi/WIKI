@@ -1,0 +1,219 @@
+ב[[מתמטיקה]], '''חבורות פוקסיאניות אריתמטיות''' (באנגלית: '''Arithmetic Fuchsian groups''') הן מחלקה מיוחדת של [[חבורה פוקסיאנית|חבורות פוקסיאניות]], הנבנות בעזרת סדרים ב[[אלגברת קווטרניונים|אלגברות קווטרניונים]]. הן מקרים פרטיים של חבורות אריתמטיות. הדוגמה האבטיפוסית היא [[החבורה המודולרית]] <math>\mathrm{PSL}_2(\mathbb Z)</math>. החבורות האלה, והמשטחים ההיפרבוליים המתאימים לפעולתן על המישור ההיפרבולי, מתנהגים לעיתים קרובות בצורה סדירה במיוחד בהשוואה לחבורות פוקסיאניות ולמשטחים היפרבוליים כלליים.
+
+== הגדרה ודוגמאות ==
+=== אלגברות קווטרניונים ===
+אלגברת קווטרניונים מעל שדה <math>F</math> היא <math>F</math>-אלגברה פשוטה מרכזית ממימד 4. יש לה בסיס <math>1, i, j, ij</math> עם <math>i^2, j^2 \in F^\times</math> ו-<math>ij = -ji</math>. האלגברה נקראת '''מפוצלת''' מעל <math>F</math> אם היא איזומורפית כ-<math>F</math>-אלגברה לאלגברת המטריצות <math>M_2(F)</math>. אם <math>\sigma</math> שיכון של <math>F</math> בשדה <math>E</math>, מסמנים ב-<math>A \otimes_\sigma E</math> את האלגברה המתקבלת מהרחבת הסקלרים מ-<math>F</math> ל-<math>E</math>, כאשר <math>F</math> נחשב לתת-שדה של <math>E</math> דרך <math>\sigma</math>.
+
+=== חבורות פוקסיאניות אריתמטיות ===
+אומרים שתת-חבורה של <math>\mathrm{PSL}_2(\mathbb R)</math> '''נגזרת מאלגברת קווטרניונים''' אם אפשר לקבל אותה בבנייה הבאה. יהי <math>F</math> [[שדה מספרים]] ממשי לחלוטין ו-<math>A</math> אלגברת קווטרניונים מעל <math>F</math> המקיימת: יש שיכון יחיד <math>\sigma: F \hookrightarrow \mathbb R</math> שעבורו <math>A \otimes_\sigma \mathbb R</math> מפוצלת מעל <math>\mathbb R</math> (נסמן ב-<math>\phi: A \otimes_\sigma \mathbb R \to M_2(\mathbb R)</math> איזומורפיזם של <math>\mathbb R</math>-אלגברות), ולכל שיכון אחר <math>\tau</math> האלגברה <math>A \otimes_\tau \mathbb R</math> אינה מפוצלת (כלומר איזומורפית ל[[אלגברת הקווטרניונים של המילטון|קווטרניונים של המילטון]]). בוחרים סדר <math>\mathcal O</math> ב-<math>A</math>, מסמנים ב-<math>\mathcal O^1</math> את חבורת האיברים של <math>\mathcal O</math> בעלי נורמה מצומצמת 1, ומסמנים ב-<math>\Gamma</math> את תמונתה ב-<math>M_2(\mathbb R)</math> דרך <math>\phi</math>. זו תת-חבורה של <math>\mathrm{SL}_2(\mathbb R)</math> (הנורמה המצומצמת של אלגברת מטריצות היא הדטרמיננטה), ותמונתה ב-<math>\mathrm{PSL}_2(\mathbb R)</math> היא חבורה פוקסיאנית.
+
+העובדה המרכזית היא שהחבורות האלה דיסקרטיות ובעלות נפח-משלים סופי ביחס ל[[מידת האר]] של <math>\mathrm{PSL}_2(\mathbb R)</math>. יתרה מזו, הבנייה נותנת תת-חבורה קו-קומפקטית אם ורק אם <math>A</math> אינה מפוצלת מעל <math>F</math>. הדיסקרטיות נובעת די מיד מכך ש-<math>A</math> מפוצלת רק בשיכון ממשי אחד; סופיות הנפח קשה יותר להוכחה.{{הערה|name=katok|1=<span dir="ltr">S. Katok, Fuchsian Groups, University of Chicago Press, 1992.</span>|כיווון=שמאל}}
+
+'''חבורה פוקסיאנית אריתמטית''' היא כל תת-חבורה של <math>\mathrm{PSL}_2(\mathbb R)</math> שקומנסורבילית לחבורה הנגזרת מאלגברת קווטרניונים (כלומר, החיתוך שלהן מאינדקס סופי בשתיהן). מן ההגדרה נובע מיד שחבורות פוקסיאניות אריתמטיות הן דיסקרטיות ובעלות נפח-משלים סופי, כלומר הן סריגים ב-<math>\mathrm{PSL}_2(\mathbb R)</math>.
+
+=== דוגמאות ===
+הדוגמה הפשוטה ביותר היא החבורה המודולרית <math>\mathrm{PSL}_2(\mathbb Z)</math>, המתקבלת מהבנייה עם <math>A = M_2(\mathbb Q)</math> ו-<math>\mathcal O = M_2(\mathbb Z)</math>. מ[[סדר אייכלר|סדרי אייכלר]] ב-<math>A</math> מתקבלות תת-החבורות <math>\Gamma_0(N)</math>, <math>N \ge 2</math>, שהן מאינדקס סופי ב-<math>\mathrm{PSL}_2(\mathbb Z)</math>:
+:<math>\Gamma_0(N) = \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{PSL}_2(\mathbb Z) : c \equiv 0 \pmod N \right\}.</math>
+האריתמטיות שלהן נובעת מכך שהן מאינדקס סופי בחבורה האריתמטית <math>\mathrm{PSL}_2(\mathbb Z)</math>; הן שייכות למחלקה כללית יותר של תת-חבורות מאינדקס סופי, [[תת-חבורת קונגרואנציה|תת-חבורות הקונגרואנציה]].
+
+כל סדר באלגברת קווטרניונים מעל <math>\mathbb Q</math> שאינה מפוצלת מעל <math>\mathbb Q</math> אך מתפצלת מעל <math>\mathbb R</math> נותן חבורה פוקסיאנית אריתמטית קו-קומפקטית, ויש אלגברות כאלה בשפע.{{הערה|name=katok}} באופן כללי יותר, כל הסדרים באלגברות קווטרניונים (המקיימות את התנאים שלמעלה) שאינן <math>M_2(\mathbb Q)</math> נותנים תת-חבורות קו-קומפקטיות. דוגמה מעניינת במיוחד מתקבלת מ'''סדר הקווטרניונים של הורביץ''' מעל <math>\mathbb Q(\cos 2\pi/7)</math>.{{הערה|בערך האנגלי כתוב שהדוגמה מתקבלת כאשר <math>A</math> היא "קווטרניוני הורביץ". אבל קווטרניוני הורביץ הם סדר באלגברת הקווטרניונים של המילטון מעל <math>\mathbb Q</math>, שאינה מפוצלת מעל <math>\mathbb R</math>, ולכן הבנייה שלמעלה אינה חלה עליה (החבורה <math>\mathcal O^1</math> שם סופית, מסדר 24). הדוגמה המתכוונת היא סדר הקווטרניונים של הורביץ מעל השדה הממשי לחלוטין <math>\mathbb Q(\cos 2\pi/7)</math>, שממנו מתקבלת חבורת המשולש (2,3,7); ראו את הסעיף על נפח מינימלי.}}
+
+=== תת-חבורות מקסימליות ===
+שאלה טבעית היא לזהות את החבורות הפוקסיאניות האריתמטיות שאינן מוכלות ממש בתת-חבורה דיסקרטית גדולה יותר. אפשר לתת סיווג מלא שלהן בכל מחלקת קומנסורביליות אריתמטית. ממשפט של [[גריגורי מרגוליס|מרגוליס]] נובע שסריג ב-<math>\mathrm{PSL}_2(\mathbb R)</math> (וכך גם ב-<math>\mathrm{PSL}_2(\mathbb C)</math>) הוא אריתמטי אם ורק אם הוא קומנסורבילי לאינסוף סריגים מקסימליים.{{הערה|בערך האנגלי, בתוך ערך על חבורות פוקסיאניות, הסעיף מדבר על "חבורות קלייניאניות מקסימליות" ומנסח את משפט מרגוליס רק ל-<math>\mathrm{PSL}_2(\mathbb C)</math>. הקריטריון של מרגוליס (סריג אינו אריתמטי אם ורק אם הוא מאינדקס סופי במקומנסר שלו) תקף לסריגים ב-<math>\mathrm{PSL}_2(\mathbb R)</math> באותה מידה, ולכן כאן מנוסח המשפט לשני המקרים.}}
+
+=== תת-חבורות קונגרואנציה ===
+תת-חבורת קונגרואנציה ראשית של <math>\Gamma = \mathrm{SL}_2(\mathbb Z)</math> היא תת-חבורה מהצורה
+:<math>\Gamma(N) = \left\{ \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \mathrm{SL}_2(\mathbb Z) : a \equiv d \equiv 1,\ b \equiv c \equiv 0 \pmod N \right\}</math>
+עבור <math>N \ge 1</math>.{{הערה|בערך האנגלי ההגדרה נכתבת בתוך <math>\mathrm{PSL}_2(\mathbb Z)</math>, שבה התנאי <math>a \equiv d \equiv 1</math> אינו מוגדר היטב (מטריצה והנגדית שלה הן אותו איבר), בעוד שהמנה מחושבת בתוך <math>\mathrm{SL}_2(\mathbb Z)</math>. ההגדרה כאן היא ב-<math>\mathrm{SL}_2(\mathbb Z)</math>, ובה <math>\Gamma/\Gamma(N) \cong \mathrm{SL}_2(\mathbb Z/N\mathbb Z)</math>.}} אלה תת-חבורות נורמליות מאינדקס סופי, והמנה <math>\Gamma/\Gamma(N)</math> איזומורפית לחבורה הסופית <math>\mathrm{SL}_2(\mathbb Z/N\mathbb Z)</math>. תת-חבורת קונגרואנציה של <math>\Gamma</math> היא, לפי ההגדרה, תת-חבורה המכילה תת-חבורת קונגרואנציה ראשית (אלה החבורות המוגדרות על ידי לקיחת המטריצות ב-<math>\Gamma</math> המקיימות קונגרואנציות מסוימות מודולו מספר שלם, ומכאן השם).
+
+לא כל תת-חבורה מאינדקס סופי של <math>\mathrm{SL}_2(\mathbb Z)</math> היא תת-חבורת קונגרואנציה. דרך נאה לראות זאת: ל-<math>\mathrm{SL}_2(\mathbb Z)</math> יש תת-חבורות שמתועלות על החבורה המתחלפת <math>A_n</math> לכל <math>n</math>, ועבור <math>n</math> גדול <math>A_n</math> אינה מופיעה כמנה של תת-חבורה של <math>\mathrm{SL}_2(\mathbb Z/N\mathbb Z)</math> לאף <math>N</math>, ולכן תת-החבורות האלה אינן תת-חבורות קונגרואנציה. למעשה יש ב-<math>\mathrm{SL}_2(\mathbb Z)</math> הרבה יותר תת-חבורות שאינן קונגרואנציה מאשר תת-חבורות קונגרואנציה.{{הערה|<span dir="ltr">A. Lubotzky, D. Segal, Subgroup Growth, Birkhäuser, 2003, Chapter 7.</span>|כיווון=שמאל}} מושג תת-חבורת הקונגרואנציה מוכלל לחבורות פוקסיאניות אריתמטיות קו-קומפקטיות, והתוצאות שלמעלה נכונות גם שם.
+
+=== בנייה בעזרת תבניות ריבועיות ===
+יש איזומורפיזם בין <math>\mathrm{PSL}_2(\mathbb R)</math> לרכיב הקשירות של החבורה האורתוגונלית <math>\mathrm{SO}(2,1)</math>, הניתן על ידי פעולת ההצמדה של הראשונה על מרחב המטריצות בעלות עקבה אפס, שעליו הדטרמיננטה משרה מבנה של מרחב ריבועי ממשי מסיגנטורה (2,1). אפשר לבנות חבורות פוקסיאניות אריתמטיות ישירות בחבורה השנייה, על ידי לקיחת הנקודות השלמות בחבורה האורתוגונלית של [[תבנית ריבועית|תבניות ריבועיות]] המוגדרות מעל שדות מספרים (ומקיימות תנאים מסוימים). בהתאמה הזו, החבורה המודולרית מתאימה, עד כדי קומנסורביליות, לחבורה <math>\mathrm{SO}(2,1)(\mathbb Z)</math>.{{הערה|<span dir="ltr">D. Calegari, A tale of two arithmetic lattices, blog post, 2014.</span>|כיווון=שמאל}}
+
+=== חבורות קלייניאניות אריתמטיות ===
+אפשר להתאים את הבנייה כדי לקבל תת-חבורות של <math>\mathrm{PSL}_2(\mathbb C)</math>: במקום לדרוש ש-<math>F</math> יהיה ממשי לחלוטין ו-<math>A</math> מפוצלת בשיכון ממשי אחד בדיוק, דורשים של-<math>F</math> יהיה שיכון מרוכב אחד בדיוק עד כדי הצמדה מרוכבת, שבו <math>A</math> מתפצלת אוטומטית, ושהאלגברה <math>A</math> לא תתפצל באף שיכון <math>F \hookrightarrow \mathbb R</math>. תת-החבורות של <math>\mathrm{PSL}_2(\mathbb C)</math> הקומנסורביליות לחבורות המתקבלות כך נקראות '''חבורות קלייניאניות אריתמטיות'''. כמו במקרה הפוקסיאני, הן דיסקרטיות ובעלות נפח-משלים סופי.
+
+== שדות עקבה ==
+'''שדה העקבה האינווריאנטי''' של חבורה פוקסיאנית (או של משטח היפרבולי, דרך תמונת המונודרומיה של החבורה היסודית) הוא השדה הנוצר על ידי העקבות של ריבועי איבריה. עבור משטח אריתמטי שחבורתו היסודית קומנסורבילית לחבורה פוקסיאנית הנגזרת מאלגברת קווטרניונים מעל שדה מספרים <math>F</math>, שדה העקבה האינווריאנטי הוא <math>F</math>.
+
+אפשר לאפיין את המשטחים האריתמטיים בעזרת העקבות של איברי החבורה היסודית שלהם; זהו '''הקריטריון של טקאוצ'י'''.{{הערה|name=katok}} חבורה פוקסיאנית '''בעלת נפח-משלים סופי''' היא אריתמטית אם ורק אם שלושת התנאים הבאים מתקיימים:{{הערה|בערך האנגלי חסרה ההנחה שהחבורה היא סריג (בעלת נפח-משלים סופי), ובלעדיה הקריטריון שגוי: החבורה הציקלית הנוצרת על ידי <math>\begin{pmatrix}2&1\\1&1\end{pmatrix}</math> מקיימת את שלושת התנאים (שדה העקבה הוא <math>\mathbb Q</math> והעקבות שלמים), אבל היא אינה סריג ולכן אינה אריתמטית; ראו בקוד שלמטה. אצל טקאוצ'י (1975) ההנחה מופיעה במפורש.}}
+* שדה העקבה האינווריאנטי שלה <math>F</math> הוא שדה מספרים ממשי לחלוטין;
+* העקבות של איבריה הם [[שלם אלגברי|שלמים אלגבריים]];
+* יש שיכון <math>\sigma: F \to \mathbb R</math> כך שלכל <math>\gamma</math> בחבורה, עבור <math>t = \mathrm{tr}(\gamma^2)</math> ולכל שיכון אחר <math>\sigma' \ne \sigma</math>, מתקיים <math>|\sigma'(t)| \le 2</math>.
+
+== הגאומטריה של משטחים היפרבוליים אריתמטיים ==
+חבורת לי <math>\mathrm{PSL}_2(\mathbb R)</math> היא חבורת האיזומטריות שומרות-האוריינטציה של המישור ההיפרבולי <math>\mathbb H^2</math>. לכן אם <math>\Gamma</math> תת-חבורה דיסקרטית של <math>\mathrm{PSL}_2(\mathbb R)</math>, היא פועלת על <math>\mathbb H^2</math> באופן לא-רציף כראוי. אם בנוסף <math>\Gamma</math> חסרת פיתול, הפעולה חופשית ומרחב המנה <math>\Gamma \backslash \mathbb H^2</math> הוא משטח (יריעה דו-ממדית) עם מטריקה היפרבולית (מטריקה רימנית בעלת עקמומיות חתך קבועה <math>-1</math>). אם <math>\Gamma</math> חבורה פוקסיאנית אריתמטית, משטח כזה <math>S</math> נקרא '''משטח היפרבולי אריתמטי''' (לא להתבלבל עם המשטחים האריתמטיים של גאומטריה אריתמטית; כשההקשר ברור אפשר להשמיט את המילה "היפרבולי"). מכיוון שלחבורות פוקסיאניות אריתמטיות יש נפח-משלים סופי, למשטחים היפרבוליים אריתמטיים יש תמיד נפח רימני סופי.
+
+=== נוסחת הנפח וסופיות ===
+אפשר לתת נוסחה לנפח של משטחים אריתמטיים מסוימים מתוך הנתונים האריתמטיים שמהם נבנו. יהי <math>\mathcal O</math> סדר מקסימלי באלגברת הקווטרניונים <math>A</math> בעלת דיסקרימיננטה <math>D_A</math> מעל השדה <math>F</math>, יהי <math>r = [F:\mathbb Q]</math>, <math>D_F</math> הדיסקרימיננטה של <math>F</math> ו-<math>\zeta_F</math> [[פונקציית זטא של דדקינד|פונקציית הזטא של דדקינד]] שלו. תהי <math>\Gamma_{\mathcal O}</math> החבורה האריתמטית המתקבלת מ-<math>\mathcal O</math> בבנייה שלמעלה ו-<math>S</math> האורביפולד <math>\Gamma_{\mathcal O} \backslash \mathbb H^2</math>. הנפח שלו נתון בנוסחה של ארמן בורל:{{הערה|<span dir="ltr">A. Borel, Commensurability classes and volumes of hyperbolic 3-manifolds, Ann. Scuola Norm. Sup. Pisa Cl. Sci. 8 (1981), 1–33.</span>|כיווון=שמאל}}
+:<math>\operatorname{vol}(S) = \frac{8\pi\, |D_F|^{3/2}\, \zeta_F(2)}{(4\pi^2)^{r}} \prod_{\mathfrak p \mid D_A} (N(\mathfrak p) - 1).</math>{{הערה|בערך האנגלי הנוסחה כתובה כ-<math>\frac{2|D_F|^{3/2}\zeta_F(2)}{(2\pi)^{2r-2}}\prod(N\mathfrak p - 1)</math>, שגדולה פי <math>\pi</math> מהנוסחה הנכונה. הערך טוען שעבור <math>\mathcal O = M_2(\mathbb Z)</math> מתקבל <math>\pi/3</math>, אבל הנוסחה שם נותנת <math>2\zeta(2) = \pi^2/3</math>. הנוסחה כאן נותנת <math>\pi/3</math> עבור החבורה המודולרית ו-<math>\pi/21</math> עבור חבורת המשולש (2,3,7); ראו בקוד שלמטה.}}
+המכפלה היא על האידיאלים הראשוניים של <math>O_F</math> המחלקים את <math>D_A</math>, ו-<math>N(\mathfrak p)</math> היא הנורמה, כלומר מספר האיברים בחוג הסופי <math>O_F/\mathfrak p</math>. עבור <math>\mathcal O = M_2(\mathbb Z)</math> הנוסחה נותנת את העובדה הידועה שהנפח ההיפרבולי של המשטח המודולרי הוא <math>\pi/3</math>.
+
+יחד עם תיאור תת-החבורות המקסימליות ועם תוצאות סופיות לשדות מספרים, הנוסחה מאפשרת להוכיח:
+:לכל <math>V > 0</math> יש רק מספר סופי של משטחים אריתמטיים שנפחם קטן מ-<math>V</math>.
+בממדים 4 ומעלה, משפט הסופיות של ונג (תוצאה של קשיחות מקומית) קובע שהטענה נשארת נכונה גם כשמחליפים "אריתמטי" ב"בעל נפח סופי". אסימפטוטיקה למספר המשטחים האריתמטיים בעלי נפח חסום נתנו בלוליפצקי, גלנדר, לובוצקי ושלב.{{הערה|בערך האנגלי השם האחרון מופיע כ"מוזס", אבל המאמר, שמצוטט שם עצמו, הוא של בלוליפצקי, גלנדר, לובוצקי ו'''שלב'''.}}{{הערה|<span dir="ltr">M. Belolipetsky, T. Gelander, A. Lubotzky, A. Shalev, Counting arithmetic lattices and surfaces, Annals of Mathematics 172 (2010), 2197–2221.</span>|כיווון=שמאל}}
+
+=== נפח מינימלי ===
+האורביפולד ההיפרבולי בעל הנפח המינימלי מתקבל כמשטח המתאים לסדר מסוים, סדר הקווטרניונים של הורביץ, והוא קומפקטי ונפחו <math>\pi/21</math>. זהו האורביפולד של חבורת המשולש (2,3,7), שממנו נבנים משטחי הורביץ.
+
+=== גאודזיות סגורות ורדיוס ההזרקה ===
+[[מסילה גאודזית|גאודזיה]] סגורה ביריעה רימנית היא עקומה סגורה שהיא גם גאודזיה. אפשר לתת תיאור אפקטיבי של קבוצת העקומות האלה במשטח אריתמטי או ביריעה תלת-ממדית אריתמטית: הן מתאימות ליחידות מסוימות בהרחבות ריבועיות מסוימות של שדה הבסיס. לדוגמה, אורכי הגאודזיות הסגורות הפרימיטיביות במשטח המודולרי מתאימים לערך המוחלט של יחידות מנורמה 1 בשדות ריבועיים ממשיים. [[פיטר סרנק|סרנק]] השתמש בתיאור הזה כדי להוכיח השערה של [[קרל פרידריך גאוס|גאוס]] על הסדר הממוצע של חבורות המחלקות של שדות ריבועיים ממשיים.{{הערה|<span dir="ltr">P. Sarnak, Class numbers of indefinite binary quadratic forms, Journal of Number Theory 15 (1982), 229–247.</span>|כיווון=שמאל}}
+
+אפשר להשתמש במשטחים אריתמטיים כדי לבנות, לכל <math>g</math>, משפחות של משטחים מגנוס <math>g</math> המקיימים את האי-שוויון הסיסטולי (האופטימלי עד כדי קבוע)
+:<math>\operatorname{sys}(S) \ge \tfrac43 \log g - c</math>
+עם קבוע <math>c</math> שאינו תלוי ב-<math>g</math>.{{הערה|בערך האנגלי האי-שוויון כתוב בלי הקבוע החיבורי, <math>\operatorname{sys}(S) \ge \tfrac43\log g</math>. התוצאות (בוזר וסרנק, 1994; כץ, שפס וישנה, 2007) הן עם קבוע חיבורי: <math>\tfrac43\log g - c</math>.}}
+
+== הספקטרום של משטחים היפרבוליים אריתמטיים ==
+=== ערכים עצמיים ופונקציות עצמיות של הלפלסיאן ===
+אם <math>S</math> משטח היפרבולי, יש עליו אופרטור מיוחד <math>\Delta</math> (ה[[לפלסיאן]]) על פונקציות חלקות. כאשר <math>S</math> קומפקטי, הוא מתרחב לאופרטור לא-חסום וצמוד לעצמו במהותו על מרחב הילברט <math>L^2(S)</math> של הפונקציות האינטגרביליות בריבוע. לפי משפט הספקטרום בגאומטריה רימנית יש בסיס אורתונורמלי <math>\phi_0, \phi_1, \ldots</math> של פונקציות עצמיות של <math>\Delta</math>. הערכים העצמיים <math>\lambda_0 = 0 < \lambda_1 \le \lambda_2 \le \cdots</math> אינם חסומים, וההתנהגות האסימפטוטית שלהם נתונה בחוק של ויל.
+
+כאשר <math>S = \Gamma \backslash \mathbb H^2</math> אריתמטי, הפונקציות העצמיות הן סוג מיוחד של [[תבנית אוטומורפית|תבניות אוטומורפיות]] עבור <math>\Gamma</math>, הנקראות [[תבנית מאס|תבניות מאס]]. הערכים העצמיים של <math>\Delta</math> מעניינים את תורת המספרים, וכך גם ההתפלגות של <math>\phi_n</math> וקבוצות האפסים שלהן. המקרה של נפח סופי לא קומפקטי מסובך יותר, אבל אפשר לפתח תורה דומה בעזרת המושג של תבנית חודית.
+
+=== השערת סלברג ===
+הפער הספקטרלי של המשטח <math>S</math> הוא ההפרש בין הערך העצמי הקטן ביותר <math>\lambda_0 = 0</math> לבין הערך העצמי השני <math>\lambda_1 > 0</math>; לכן ערכו הוא <math>\lambda_1</math>, ונסמן אותו <math>\lambda_1(S)</math>. באופן כללי הוא יכול להיות קטן כרצוננו, גם בין משטחים בעלי נפח קבוע.{{הערה|בערך האנגלי נאמר שלפער הספקטרלי יש חסם תחתון חיובי עבור משטח בעל נפח קבוע. זה לא נכון: בין משטחים מגנוס קבוע (ולכן בעלי נפח קבוע <math>4\pi(g-1)</math>) אפשר לכווץ גאודזיה סגורה מפרידה, ואז <math>\lambda_1</math> שואף ל-0 (לפי אי-שוויון של בוזר, <math>\lambda_1</math> חסום מלמעלה בערך באורך המפריד הקצר ביותר).}} השערת סלברג מציעה חסם תחתון אחיד במקרה האריתמטי:
+:אם <math>\Gamma \subset \mathrm{PSL}_2(\mathbb R)</math> סריג הנגזר מאלגברת קווטרניונים ו-<math>\Gamma'</math> תת-חבורת קונגרואנציה של <math>\Gamma</math>, אז עבור <math>S = \Gamma' \backslash \mathbb H^2</math> מתקיים <math>\lambda_1(S) \ge \tfrac14</math>.
+הטענה נכונה רק למחלקה חלקית של משטחים אריתמטיים, ואפשר לראות שהיא שגויה עבור תת-חבורות כלליות מאינדקס סופי בסריגים הנגזרים מאלגברות קווטרניונים. הניסוח המקורי של [[אטלה סלברג|סלברג]] היה רק לכיסויי קונגרואנציה של המשטח המודולרי, והוא אומת לכמה חבורות קטנות. סלברג עצמו הוכיח את החסם <math>\lambda_1 \ge \tfrac{3}{16}</math> ("משפט ה-3/16 של סלברג").{{הערה|בערך האנגלי כתוב "<math>\lambda_1 \ge 1/16</math>, משפט ה-1/16 של סלברג". החסם שסלברג הוכיח ב-1965 הוא <math>3/16</math>.}} שיפורים מאוחרים יותר הם של לואו, רודניק וסרנק (<math>21/100</math>), קים ושהידי (<math>171/784</math>), וקים וסרנק (2003): <math>975/4096 \approx 0.238</math>, החסם הטוב ביותר הידוע.{{הערה|בערך האנגלי נאמר שהתוצאה הטובה ביותר הידועה היא של לואו, רודניק וסרנק. החסם שלהם (1995) הוא <math>21/100</math>; החסם הטוב ביותר הידוע הוא <math>975/4096</math> של קים וסרנק (2003), ובלומר וברמלי הרחיבו אותו לשדות מספרים כלליים (2011).}}
+
+לאחידות הפער הספקטרלי יש השלכות על בנייה של [[גרף מרחיב|גרפים מרחיבים]] כגרפי שרייר של <math>\mathrm{SL}_2(\mathbb Z)</math>.
+
+=== קשרים לגאומטריה ===
+[[נוסחת העקבה של סלברג]] מראה שעבור משטח היפרבולי בעל נפח סופי, ידיעת ספקטרום האורכים (אוסף האורכים של כל הגאודזיות הסגורות על <math>S</math>, עם ריבוי) שקולה לידיעת הספקטרום של <math>\Delta</math>, אף שהקשר המדויק אינו מפורש. קשר אחר בין ספקטרום לגאומטריה ניתן באי-שוויון של צ'יגר, שבמקרה של משטח <math>S</math> אומר בערך שחסם תחתון חיובי על הפער הספקטרלי של <math>S</math> מתורגם לחסם תחתון חיובי על האורך הכולל של אוסף עקומות סגורות חלקות המחלק את <math>S</math> לשני רכיבי קשירות.
+
+=== ארגודיות קוונטית ===
+משפט הארגודיות הקוונטית של אלכסנדר שנירלמן, איב קולן דה ורדייר וסטיבן זלדיץ' אומר שבממוצע הפונקציות העצמיות מתפלגות באופן שווה על <math>S</math>. '''השערת הארגודיות הקוונטית היחידה''' של [[זאב רודניק]] ופיטר סרנק שואלת האם נכונה הטענה החזקה יותר, שכל פונקציה עצמית בנפרד מתפלגת באופן שווה. בניסוח פורמלי:
+:יהי <math>S</math> משטח אריתמטי ו-<math>\phi_j</math> סדרת פונקציות על <math>S</math> כך ש-
+::<math>\Delta\phi_j = \lambda_j\phi_j, \qquad \int_S \phi_j(x)^2\,dx = 1.</math>
+:אז לכל פונקציה חלקה בעלת תומך קומפקטי <math>\psi</math> על <math>S</math>
+::<math>\lim_{j\to\infty} \int_S \psi(x)\phi_j(x)^2\,dx = \int_S \psi(x)\,dx.</math>
+(כאן הנפח של <math>S</math> מנורמל להיות 1.) [[אילון לינדנשטראוס]] הוכיח את ההשערה במקרה ש-<math>S</math> קומפקטי וה-<math>\phi_j</math> הן בנוסף פונקציות עצמיות של [[אופרטור הקה|אופרטורי הקה]].{{הערה|<span dir="ltr">E. Lindenstrauss, Invariant measures and arithmetic quantum unique ergodicity, Annals of Mathematics 163 (2006), 165–219.</span>|כיווון=שמאל}} בכיסויי קונגרואנציה של המשטח המודולרי מופיעים קשיים נוספים (בריחת מסה אל החוד), ואותם פתר קנן סאונדררג'אן.{{הערה|<span dir="ltr">K. Soundararajan, Quantum unique ergodicity for SL<sub>2</sub>(Z)\H, Annals of Mathematics 172 (2010), 1529–1538.</span>|כיווון=שמאל}}
+
+=== משטחים איזוספקטרליים ===
+העובדה שבמשטחים אריתמטיים הנתונים האריתמטיים קובעים את הספקטרום של <math>\Delta</math> הודגשה על ידי מארי-פרנס ויניירס, שהשתמשה בה כדי לבנות דוגמאות של משטחים היפרבוליים קומפקטיים איזוספקטרליים.{{הערה|<span dir="ltr">M.-F. Vignéras, Variétés riemanniennes isospectrales et non isométriques, Annals of Mathematics 112 (1980), 21–32.</span>|כיווון=שמאל}} הניסוח המדויק:
+:אם <math>A</math> אלגברת קווטרניונים, <math>\mathcal O_1, \mathcal O_2</math> סדרים מקסימליים ב-<math>A</math>, והחבורות הפוקסיאניות המתאימות <math>\Gamma_1, \Gamma_2</math> חסרות פיתול, אז למשטחים ההיפרבוליים <math>S_i = \Gamma_i \backslash \mathbb H^2</math> יש אותו ספקטרום של הלפלסיאן.
+ויניירס בנתה דוגמאות מפורשות של <math>A, \mathcal O_1, \mathcal O_2</math> המקיימות את התנאים, וכך שבנוסף <math>\mathcal O_2</math> אינו צמוד ל-<math>\mathcal O_1</math> על ידי איבר של <math>A</math>. המשטחים ההיפרבוליים האיזוספקטרליים המתקבלים אינם איזומטריים.
+
+== קוד ==
+הקוד מחשב את נוסחת הנפח של בורל עבור החבורה המודולרית ועבור חבורת המשולש (2,3,7), ומשווה אותה לנוסחה שבערך האנגלי. עבור אלגברות קווטרניונים לא מפוצלות מעל <math>\mathbb Q</math> בעלות דיסקרימיננטה <math>D</math>, הוא מחשב את מספר הנקודות האליפטיות מסדר 2 ו-3 (<math>e_2 = \prod_{p\mid D}\bigl(1 - (\tfrac{-4}{p})\bigr)</math>, <math>e_3 = \prod_{p\mid D}\bigl(1 - (\tfrac{-3}{p})\bigr)</math>) ואת הגנוס מנוסחת גאוס–בונה, ובודק שיוצא מספר שלם. בהמשך: האינדקס של <math>\Gamma_0(N)</math>, תנאי טקאוצ'י עבור חבורת המשולש (2,3,7), דוגמה נגדית לקריטריון בלי הנחת הנפח הסופי, והחסמים הידועים לפער הספקטרלי.
+<div dir="ltr"><pre>
+# Arithmetic Fuchsian groups from maximal orders: Borel's volume formula, elliptic points and genus,
+# and Takeuchi's trace criterion for the (2,3,7) triangle group.
+from cypari2 import Pari
+from fractions import Fraction
+import math
+pari = Pari()
+
+def zetaF2(pol):
+    return float(pari.lfun(pari.nfinit(pol), 2))
+
+def borel(pol, normsD):
+    """vol(Gamma_O^1 \\ H^2) = 8 pi |D_F|^{3/2} zeta_F(2) / (4 pi^2)^r * prod_{p | D_A} (N p - 1)"""
+    r = int(pari.poldegree(pol)); DF = abs(int(pari.nfdisc(pol)))
+    prod = math.prod(n - 1 for n in normsD)
+    return 8 * math.pi * DF ** 1.5 * zetaF2(pol) / (4 * math.pi ** 2) ** r * prod, r, DF, prod
+
+def wiki_formula(pol, normsD):
+    r = int(pari.poldegree(pol)); DF = abs(int(pari.nfdisc(pol)))
+    return 2 * DF ** 1.5 * zetaF2(pol) / (2 * math.pi) ** (2 * r - 2) * math.prod(n - 1 for n in normsD)
+
+v, *_ = borel('x', [])
+print("F = Q, O = M_2(Z): Borel gives %.10f, pi/3 = %.10f; the formula with 2/(2 pi)^(2r-2) gives %.10f = pi^2/3"
+      % (v, math.pi / 3, wiki_formula('x', [])))
+v, r, DF, _ = borel('x^3+x^2-2*x-1', [])
+print("F = Q(cos 2pi/7), r = %d, D_F = %d, A ramified only at the two other real places:" % (r, DF))
+print("   Borel gives %.10f, pi/21 = %.10f (area of the (2,3,7) triangle orbifold)" % (v, math.pi / 21))
+
+# Indefinite quaternion algebras over Q of discriminant D: elliptic points and genus of Gamma_O^1 \ H^2
+def kron(a, p):
+    return int(pari.kronecker(a, p))
+print("\nD   vol/pi   e2  e3  genus   (vol/2pi = 2g - 2 + e2/2 + 2 e3/3)")
+for D in (6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39):
+    ps = [int(p) for p in pari.factor(D)[0]]
+    vol_over_pi = Fraction(1, 3) * math.prod(p - 1 for p in ps)
+    e2 = math.prod(1 - kron(-4, p) for p in ps); e3 = math.prod(1 - kron(-3, p) for p in ps)
+    two_g = vol_over_pi / 2 + 2 - Fraction(e2, 2) - Fraction(2 * e3, 3)
+    print("%-3d %-8s %-3d %-3d %s" % (D, vol_over_pi, e2, e3, two_g / 2))
+    assert (two_g / 2).denominator == 1
+    assert abs(borel('x', [p for p in ps])[0] - float(vol_over_pi) * math.pi) < 1e-9
+
+# Gamma_0(N): index in PSL_2(Z) is N prod (1 + 1/p), so the area is (pi/3) * index
+print("\nN  [PSL2(Z):Gamma_0(N)]  area/pi")
+for N in (2, 3, 4, 5, 6, 11, 12):
+    idx = N * math.prod(Fraction(p + 1, p) for p in map(int, pari.factor(N)[0]))
+    print("%-3d %-21s %s" % (N, idx, idx / 3))
+
+# Takeuchi for the (2,3,7) triangle group: generators of orders 2, 3, 7 have traces 2cos(pi/m)
+print("\n(2,3,7): traces of squares of the elliptic generators t = 2cos(2pi/m) and their Galois conjugates")
+for m in (2, 3, 7):
+    conj = [2 * math.cos(2 * math.pi * k / m) for k in range(1, m // 2 + 1)] if m > 2 else [2 * math.cos(math.pi)]
+    print("   m = %d: t = %.6f, conjugates %s, all |.| <= 2: %s"
+          % (m, conj[0], ["%.6f" % c for c in conj[1:]], all(abs(c) <= 2 for c in conj)))
+# a non-lattice satisfying the three trace conditions: the cyclic group generated by [[2,1],[1,1]]
+g = pari.matrix(2, 2, [2, 1, 1, 1]); M = g
+print("\n<[[2,1],[1,1]]>: traces of squares of powers:", [int(pari.trace((g ** k) ** 2)) for k in range(1, 6)],
+      "- field Q, algebraic integers, no other embeddings; yet the group has infinite covolume")
+
+# spectral gap bounds for congruence subgroups of SL_2(Z)
+for name, b in (("Selberg 3/16", Fraction(3, 16)), ("Luo-Rudnick-Sarnak 21/100", Fraction(21, 100)),
+                 ("Kim-Shahidi 171/784", Fraction(171, 784)),
+                ("Kim-Sarnak 975/4096", Fraction(975, 4096)), ("conjecture 1/4", Fraction(1, 4))):
+    print("%-28s lambda_1 >= %.5f" % (name, float(b)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F = Q, O = M_2(Z): Borel gives 1.0471975512, pi/3 = 1.0471975512; the formula with 2/(2 pi)^(2r-2) gives 3.2898681337 = pi^2/3
+F = Q(cos 2pi/7), r = 3, D_F = 49, A ramified only at the two other real places:
+   Borel gives 0.1495996502, pi/21 = 0.1495996502 (area of the (2,3,7) triangle orbifold)
+
+D   vol/pi   e2  e3  genus   (vol/2pi = 2g - 2 + e2/2 + 2 e3/3)
+6   2/3      2   2   0
+10  4/3      0   4   0
+14  2        2   0   1
+15  8/3      0   2   1
+21  4        4   0   1
+22  10/3     2   4   0
+26  4        0   0   2
+33  20/3     4   2   1
+34  16/3     0   4   1
+35  8        0   0   3
+38  6        2   0   2
+39  8        0   0   3
+
+N  [PSL2(Z):Gamma_0(N)]  area/pi
+2   3                     1
+3   4                     4/3
+4   6                     2
+5   6                     2
+6   12                    4
+11  12                    4
+12  24                    8
+
+(2,3,7): traces of squares of the elliptic generators t = 2cos(2pi/m) and their Galois conjugates
+   m = 2: t = -2.000000, conjugates [], all |.| <= 2: True
+   m = 3: t = -1.000000, conjugates [], all |.| <= 2: True
+   m = 7: t = 1.246980, conjugates ['-0.445042', '-1.801938'], all |.| <= 2: True
+
+<[[2,1],[1,1]]>: traces of squares of powers: [7, 47, 322, 2207, 15127] - field Q, algebraic integers, no other embeddings; yet the group has infinite covolume
+Selberg 3/16                 lambda_1 >= 0.18750
+Luo-Rudnick-Sarnak 21/100    lambda_1 >= 0.21000
+Kim-Shahidi 171/784          lambda_1 >= 0.21811
+Kim-Sarnak 975/4096          lambda_1 >= 0.23804
+conjecture 1/4               lambda_1 >= 0.25000
+</pre></div>
+
+== ראו גם ==
+* [[חבורה פוקסיאנית]]
+* [[תת-חבורת קונגרואנציה]]
+* [[סדר אייכלר]]
+* [[תבנית מאס]]
+* [[נוסחת העקבה של סלברג]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Katok, Fuchsian Groups, University of Chicago Press, 1992.</span>
+* <span dir="ltr">C. Maclachlan, A. W. Reid, The Arithmetic of Hyperbolic 3-Manifolds, Graduate Texts in Mathematics 219, Springer, 2003.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת החבורות]]
+[[קטגוריה:תבניות אוטומורפיות]]
