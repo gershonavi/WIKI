@@ -1050,7 +1050,7 @@ Additive number theory:
 - [ ] Kempner series
 - [ ] Maris–McGwire–Sosa pair
 - [ ] Palindromic number
-- [ ] Pandigital number
+- [x] Pandigital number
 - [ ] Parasitic number
 - [x] Permutable prime
 - [x] Pernicious number
