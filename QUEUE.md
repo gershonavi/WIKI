@@ -1093,7 +1093,7 @@ Additive number theory:
 - [x] Centered polygonal number
 - [ ] Centered polyhedral number
 - [x] Centered square number
-- [ ] Centered tetrahedral number
+- [x] Centered tetrahedral number
 - [x] Centered triangular number
 - [ ] Dodecagonal number
 - [ ] Dodecahedral number
