@@ -929,7 +929,7 @@ Additive number theory:
 - [ ] Gaussian rational
 - [ ] Gras conjecture
 - [x] Gregory number
-- [ ] Heath-Brown–Moroz constant
+- [x] Heath-Brown–Moroz constant
 - [ ] Hexagonal tortoise problem
 - [ ] Ihara's lemma
 - [x] Jacobi–Perron algorithm
