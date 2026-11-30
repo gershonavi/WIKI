@@ -623,7 +623,7 @@ Additive number theory:
 - [ ] Compatible system of ℓ-adic representations
 - [ ] Conductor of an abelian variety
 - [x] Eisenstein sum
-- [ ] Elementary number
+- [x] Elementary number
 - [ ] Elliptic Gauss sum
 - [ ] Elliptic unit
 - [ ] Euler system
