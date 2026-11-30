@@ -834,7 +834,7 @@ Additive number theory:
 - [x] Polydivisible number
 - [x] Residue number system
 - [x] Root of unity modulo n
-- [ ] Table of congruences
+- [x] Table of congruences
 - [x] Thue's lemma
 - [x] Totative
 - [ ] Almost holomorphic modular form

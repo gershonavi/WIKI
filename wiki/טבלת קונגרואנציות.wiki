@@ -1,0 +1,143 @@
+ב[[תורת המספרים]], [[קונגרואנציה]] היא [[יחס שקילות]] על השלמים. ערך זה ('''טבלת קונגרואנציות''', באנגלית: '''Table of congruences''') מונה קונגרואנציות חשובות או מעניינות הקשורות למספרים ראשוניים.
+
+== טבלת קונגרואנציות המאפיינות ראשוניים מיוחדים ==
+{| class="wikitable"
+! קונגרואנציה !! הסבר !! דוגמאות ידועות
+|-
+| <math>2^{p-1}\equiv1\pmod p</math> || מקרה פרטי של [[המשפט הקטן של פרמה]]; מתקיימת לכל המספרים הראשוניים האי-זוגיים ||
+|-
+| <math>2^{p-1}\equiv1\pmod{p^2}</math> || הפתרונות נקראים [[ראשוני ויפריך]] || 1093, 3511 (A001220)
+|-
+| <math>F_{n-\left(\frac n5\right)}\equiv0\pmod n</math> || מתקיימת לכל המספרים הראשוניים (<math>F</math> – [[מספרי פיבונאצ'י]]) ||
+|-
+| <math>F_{p-\left(\frac p5\right)}\equiv0\pmod{p^2}</math> || הפתרונות נקראים ראשוני וול–סאן–סאן || לא ידועות דוגמאות
+|-
+| <math>\binom{2n-1}{n-1}\equiv1\pmod{n^3}</math> || לפי [[משפט וולסטנהולם]] מתקיימת לכל המספרים הראשוניים הגדולים מ-3 ||
+|-
+| <math>\binom{2p-1}{p-1}\equiv1\pmod{p^4}</math> || הפתרונות נקראים ראשוני וולסטנהולם || 16843, 2124679 (A088164)
+|-
+| <math>(n-1)!\equiv-1\pmod n</math> || לפי [[משפט וילסון]], מספר טבעי <math>n</math> ראשוני אם ורק אם הוא מקיים קונגרואנציה זו ||
+|-
+| <math>(p-1)!\equiv-1\pmod{p^2}</math> || הפתרונות נקראים ראשוני וילסון || 5, 13, 563 (A007540)
+|-
+| <math>4[(p-1)!+1]\equiv-p\pmod{p(p+2)}</math> || הפתרונות הם [[ראשוניים תאומים|הראשוניים התאומים]] ||
+|}
+
+== קונגרואנציות נוספות הקשורות לראשוניים ==
+יש קונגרואנציות נוספות הקשורות לראשוניים, הנותנות תנאים הכרחיים ומספיקים לראשוניות של תת-סדרות מסוימות של המספרים הטבעיים. רבים מהניסוחים החלופיים האלה לראשוניות קשורים למשפט וילסון, או שהם ניסוחים מחדש של תוצאה קלאסית זו במונחי גרסאות מיוחדות של פונקציות [[עצרת]] מוכללות. למשל, גרסאות חדשות של משפט וילסון במונחי [[היפר-עצרת|היפר-עצרות]], תת-עצרות ו[[סופר-עצרת|סופר-עצרות]] ניתנו על ידי אבי וקיירנס.{{הערה|name=ac|1=<span dir="ltr">C. Aebi, G. Cairns, Generalizations of Wilson's Theorem for Double-, Hyper-, Sub- and Superfactorials, Amer. Math. Monthly 122 (2015), 433–443, arXiv:1302.3676.</span>|כיווון=שמאל}}
+
+=== גרסאות של משפט וילסון ===
+לכל שלם <math>k\ge1</math> מתקיימת הצורה הבאה של משפט וילסון:
+:<math>(k-1)!\,(p-k)!\equiv(-1)^k\pmod p\iff p\text{ prime}.</math>
+אם <math>p</math> אי-זוגי, מתקיים
+:<math>\left(\frac{p-1}2\right)!^2\equiv(-1)^{(p+1)/2}\pmod p\iff p\text{ an odd prime}.</math>
+
+=== משפט קלמנט על ראשוניים תאומים ===
+המשפט של קלמנט, המבוסס על קונגרואנציות, מאפיין את זוגות הראשוניים התאומים <math>(p,p+2)</math> בתנאי
+:<math>4[(p-1)!+1]\equiv-p\pmod{p(p+2)}\iff p,\ p+2\text{ are both prime}.</math>
+המאמר המקורי של פ. א. קלמנט מ-1949{{הערה|name=cl|1=<span dir="ltr">P. A. Clement, Congruences for sets of primes, Amer. Math. Monthly 56 (1949), 23–25.</span>|כיווון=שמאל}} נותן הוכחה לקריטריון אלמנטרי זה, המבוססת על משפט וילסון. אפיון נוסף, במאמר של לין וז'יפנג,{{הערה|name=lz|1=<span dir="ltr">C. Lin, L. Zhipeng, On Wilson's theorem and Polignac conjecture, Math. Medley 6 (2005), arXiv:math/0408018.</span>|כיווון=שמאל}} קובע ש-
+:<math>2\left(\frac{p-1}2\right)!^2+(-1)^{\frac{p-1}2}(5p+2)\equiv0\pmod{p(p+2)}\iff p,\ p+2\text{ are both prime}</math>
+(בערך האנגלי המודולוס אינו מצוין; בדקנו בחישוב שהאפיון נכון עם המודולוס <math>p(p+2)</math> עבור <math>p</math> אי-זוגי).
+
+=== אפיון של זוגות ורשומות של ראשוניים ===
+זוגות הראשוניים מהצורה <math>(p,p+2k)</math>, עבור <math>k\ge1</math>, כוללים כמקרים פרטיים את הראשוניים "בני הדודים" (<math>k=2</math>) ואת הראשוניים ה"סקסיים" (<math>k=3</math>). יש אפיונים אלמנטריים, מבוססי קונגרואנציות, של הראשוניות של זוגות כאלה.{{הערה|name=lz}} דוגמאות לקונגרואנציות כאלה הן
+:<math>2k\,(2k)!\,[(p-1)!+1]\equiv[1-(2k)!]\,p\pmod{p(p+2k)}\iff p,\ p+2k\text{ are both prime},</math>
+והאפיון החלופי, כאשר <math>p</math> אי-זוגי ו-<math>p\nmid(2k-1)!!^2</math>:
+:<math>2k\,(2k-1)!!^2\left(\frac{p-1}2\right)!^2+(-1)^{\frac{p-1}2}\left[(2k-1)!!^2(p+2k)-(-4)^k p\right]\equiv0\pmod{p(p+2k)}\iff p,\ p+2k\text{ are both prime}.</math>
+האפיון הראשון דורש הנחה נוספת: בחישוב שלנו הוא נכון ללא הגבלה עבור <math>k\le3</math>, אך עבור <math>k=4</math> מקיימים אותו גם מספרים פריקים כמו <math>p=9</math> ו-<math>p=15</math>; כאשר דורשים ש-<math>p(p+2k)</math> זר ל-<math>(2k)!</math>, האפיון נכון בכל הטווח שנבדק (<math>k\le6</math>, <math>p\lt1500</math>). האפיון השני נכון בכל הטווח שנבדק.
+
+אפיונים נוספים, מבוססי קונגרואנציות, לראשוניות של שלשות ושל אשכולות (או רשומות) כלליים יותר של ראשוניים קיימים, ובדרך כלל מוכחים החל ממשפט וילסון.{{הערה|name=schm|1=<span dir="ltr">M. D. Schmidt, New congruences and finite difference equations for generalized factorial functions, Integers 18 (2018), A78, arXiv:1701.04741, Section 3.3.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד בודק את כל הקונגרואנציות שבטבלה ובסעיפים שלאחריה, ומחפש את הראשוניים המיוחדים בטווחים קטנים:
+<div dir="ltr"><pre>
+from math import comb, factorial, gcd
+from sympy import isprime, fibonacci, jacobi_symbol, primerange
+
+N = 3000
+print("2^(p-1) = 1 mod p for all odd primes p < N:", all(pow(2, p - 1, p) == 1 for p in primerange(3, N)))
+print("Wieferich primes below 10^5:", [p for p in primerange(3, 10 ** 5) if pow(2, p - 1, p * p) == 1])
+
+def fib_mod(n, m):                       # (F_n, F_(n+1)) mod m by fast doubling
+    if n == 0:
+        return (0, 1)
+    a, b = fib_mod(n // 2, m)
+    c = a * ((2 * b - a) % m) % m
+    d = (a * a + b * b) % m
+    return (c, d) if n % 2 == 0 else (d, (c + d) % m)
+
+leg5 = lambda n: jacobi_symbol(n, 5) if n % 5 else 0
+print("F_(p - (p/5)) = 0 mod p for primes p < N:", all(fib_mod(p - leg5(p), p)[0] == 0 for p in primerange(2, N) if p != 5) and fib_mod(5, 5)[0] == 0)
+print("Wall-Sun-Sun primes below 10^5:", [p for p in primerange(2, 10 ** 5) if p != 5 and fib_mod(p - leg5(p), p * p)[0] == 0])
+print("C(2p-1, p-1) = 1 mod p^3 for primes 5 <= p < 600:", all(comb(2 * p - 1, p - 1) % p ** 3 == 1 for p in primerange(5, 600)))
+
+def binom_mod(p, m):                      # C(2p-1, p-1) mod m without huge integers
+    num = den = 1
+    for i in range(1, p):
+        num = num * (p + i) % m
+        den = den * i % m
+    return num * pow(den, -1, m) % m
+print("Wolstenholme primes below 20000:", [p for p in primerange(5, 20000) if binom_mod(p, p ** 4) == 1])
+print("Wilson: (n-1)! = -1 mod n  iff  n prime, 2 <= n < 1000:", all(((factorial(n - 1) + 1) % n == 0) == isprime(n) for n in range(2, 1000)))
+
+def fact_mod(n, m):
+    r = 1
+    for i in range(2, n + 1):
+        r = r * i % m
+    return r
+print("Wilson primes below 10^4:", [p for p in primerange(2, 10 ** 4) if (fact_mod(p - 1, p * p) + 1) % (p * p) == 0])
+
+clement = [p for p in range(2, 2000) if (4 * (fact_mod(p - 1, p * (p + 2)) + 1) + p) % (p * (p + 2)) == 0]
+print("Clement's criterion gives exactly the twin primes below 2000:", clement == [p for p in range(2, 2000) if isprime(p) and isprime(p + 2)], clement[:8])
+print("(k-1)!(p-k)! = (-1)^k mod p  iff  p prime, k <= p, p < 400:",
+      all(((factorial(k - 1) * factorial(p - k) - (-1) ** k) % p == 0) == isprime(p) for p in range(2, 400) for k in range(1, p + 1)))
+print("((p-1)/2)!^2 = (-1)^((p+1)/2) mod p  iff  p odd prime, p < 2000:",
+      all(((fact_mod((p - 1) // 2, p) ** 2 - (-1) ** ((p + 1) // 2)) % p == 0) == isprime(p) for p in range(3, 2000, 2)))
+lz = [p for p in range(3, 2000, 2) if (2 * fact_mod((p - 1) // 2, p * (p + 2)) ** 2 + (-1) ** ((p - 1) // 2) * (5 * p + 2)) % (p * (p + 2)) == 0]
+print("Lin-Zhipeng criterion (mod p(p+2)) gives exactly the odd twin primes below 2000:", lz == [p for p in range(3, 2000, 2) if isprime(p) and isprime(p + 2)])
+
+def dfact(n):
+    r = 1
+    while n > 1:
+        r *= n; n -= 2
+    return r
+for k in (1, 2, 3, 4, 5, 6):
+    pairs = [p for p in range(2, 1500) if isprime(p) and isprime(p + 2 * k)]
+    crit1 = lambda p: (2 * k * factorial(2 * k) * (fact_mod(p - 1, p * (p + 2 * k)) + 1) - (1 - factorial(2 * k)) * p) % (p * (p + 2 * k)) == 0
+    first = [p for p in range(2, 1500) if crit1(p)]
+    coprime = lambda p: gcd(p * (p + 2 * k), factorial(2 * k)) == 1
+    first_c = [p for p in range(2, 1500) if coprime(p) and crit1(p)]
+    D2 = dfact(2 * k - 1) ** 2
+    second = [p for p in range(3, 1500, 2) if D2 % p and
+              (2 * k * D2 * fact_mod((p - 1) // 2, p * (p + 2 * k)) ** 2 + (-1) ** ((p - 1) // 2) * (D2 * (p + 2 * k) - (-4) ** k * p)) % (p * (p + 2 * k)) == 0]
+    print("k=%d: first criterion = pairs (p, p+%d): %s (extra solutions: %s); with gcd(p(p+2k), (2k)!) = 1: %s;  second criterion: %s"
+          % (k, 2 * k, first == pairs, sorted(set(first) - set(pairs))[:4], first_c == [p for p in pairs if coprime(p)],
+             second == [p for p in pairs if p % 2 and D2 % p]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+2^(p-1) = 1 mod p for all odd primes p < N: True
+Wieferich primes below 10^5: [1093, 3511]
+F_(p - (p/5)) = 0 mod p for primes p < N: True
+Wall-Sun-Sun primes below 10^5: []
+C(2p-1, p-1) = 1 mod p^3 for primes 5 <= p < 600: True
+Wolstenholme primes below 20000: [16843]
+Wilson: (n-1)! = -1 mod n  iff  n prime, 2 <= n < 1000: True
+Wilson primes below 10^4: [5, 13, 563]
+Clement's criterion gives exactly the twin primes below 2000: True [3, 5, 11, 17, 29, 41, 59, 71]
+(k-1)!(p-k)! = (-1)^k mod p  iff  p prime, k <= p, p < 400: True
+((p-1)/2)!^2 = (-1)^((p+1)/2) mod p  iff  p odd prime, p < 2000: True
+Lin-Zhipeng criterion (mod p(p+2)) gives exactly the odd twin primes below 2000: True
+k=1: first criterion = pairs (p, p+2): True (extra solutions: []); with gcd(p(p+2k), (2k)!) = 1: True;  second criterion: True
+k=2: first criterion = pairs (p, p+4): True (extra solutions: []); with gcd(p(p+2k), (2k)!) = 1: True;  second criterion: True
+k=3: first criterion = pairs (p, p+6): True (extra solutions: []); with gcd(p(p+2k), (2k)!) = 1: True;  second criterion: True
+k=4: first criterion = pairs (p, p+8): False (extra solutions: [9, 15, 21, 35]); with gcd(p(p+2k), (2k)!) = 1: True;  second criterion: True
+k=5: first criterion = pairs (p, p+10): False (extra solutions: [9, 21, 27, 63]); with gcd(p(p+2k), (2k)!) = 1: True;  second criterion: True
+k=6: first criterion = pairs (p, p+12): False (extra solutions: [25, 35, 55, 77]); with gcd(p(p+2k), (2k)!) = 1: True;  second criterion: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
+[[קטגוריה:מספרים ראשוניים]]
