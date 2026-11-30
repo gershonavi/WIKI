@@ -1100,7 +1100,7 @@ Additive number theory:
 - [x] Heptagonal number
 - [x] Hexagonal number
 - [ ] Icosahedral number
-- [ ] Nonagonal number
+- [x] Nonagonal number
 - [x] Octagonal number
 - [ ] Octahedral number
 - [ ] Pentatope number
