@@ -459,7 +459,7 @@ Additive number theory:
 - [x] Aurifeuillean factorization
 - [x] Barnes G-function
 - [x] Bernoulli polynomials
-- [ ] Bernoulli polynomials of the second kind
+- [x] Bernoulli polynomials of the second kind
 - [x] Binomial number
 - [ ] Bost–Connes system
 - [ ] Brandt matrix

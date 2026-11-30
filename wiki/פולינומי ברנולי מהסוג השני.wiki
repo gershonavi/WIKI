@@ -1,0 +1,75 @@
+'''פולינומי ברנולי מהסוג השני''' <math>\psi_n(x)</math> (באנגלית: '''Bernoulli polynomials of the second kind'''), הנקראים גם '''פולינומי פונטנה–בסל''', הם הפולינומים המוגדרים על ידי הפונקציה היוצרת{{הערה|name=wp|1=<span dir="ltr">Bernoulli polynomials of the second kind, English Wikipedia.</span>|כיווון=שמאל}}
+:<math>\frac{z(1+z)^x}{\ln(1+z)}=\sum_{n=0}^\infty z^n\psi_n(x),\qquad|z|\lt1.</math>
+את הפולינומים האלה חקר בהרחבה המתמטיקאי ההונגרי שארל ז'ורדן, אבל ניתן לעקוב אחר ההיסטוריה שלהם עד לעבודות מוקדמות הרבה יותר.{{הערה|1=<span dir="ltr">Ch. Jordan, Calculus of Finite Differences, Chelsea, 1947.</span>|כיווון=שמאל}} חלק מהמחברים מגדירים אותם באופן מעט שונה.
+
+חמשת הפולינומים הראשונים הם (בדקנו בחישוב):
+:<math>\psi_0(x)=1</math>
+:<math>\psi_1(x)=x+\tfrac12</math>
+:<math>\psi_2(x)=\tfrac12x^2-\tfrac1{12}</math>
+:<math>\psi_3(x)=\tfrac16x^3-\tfrac14x^2+\tfrac1{24}</math>
+:<math>\psi_4(x)=\tfrac1{24}x^4-\tfrac16x^3+\tfrac16x^2-\tfrac{19}{720}</math>
+האיברים החופשיים הם [[מקדמי גרגורי]]: <math>\psi_n(0)=G_n</math>, כי עבור <math>x=0</math> הפונקציה היוצרת היא <math>z/\ln(1+z)</math>.
+
+== הצגה כאינטגרל ==
+פולינומי ברנולי מהסוג השני ניתנים להצגה על ידי האינטגרלים{{הערה|name=wp}}
+:<math>\psi_n(x)=\int_x^{x+1}\binom un\,du=\int_0^1\binom{x+u}n\,du.</math>
+זה נובע מכך ש-<math>\int_x^{x+1}(1+z)^u\,du=\frac{z(1+z)^x}{\ln(1+z)}</math>, ומפיתוח <math>(1+z)^u=\sum_n\binom unz^n</math> לפי [[הבינום של ניוטון]]. בעזרת [[מספרי סטירלינג]] מהסוג הראשון, ההצגה הזו נותנת נוסחה מפורשת לכל <math>n</math>.
+
+== נוסחת נסיגה וסימטריה ==
+* פולינומי ברנולי מהסוג השני מקיימים את נוסחת ההפרש
+::<math>\psi_n(x+1)-\psi_n(x)=\psi_{n-1}(x),</math>
+:בדומה ל-<math>\binom{x+1}n-\binom xn=\binom x{n-1}</math> – כלומר, הם מתנהגים כלפי אופרטור ההפרש כמו שפולינומי ברנולי הרגילים מתנהגים כלפי הנגזרת.
+* תכונת הסימטריה העיקרית היא
+::<math>\psi_n(-1-x)=(-1)^n\psi_n(x+n-1).</math>
+* בנקודה <math>x=-1</math>: <math>\psi_n(-1)=(-1)^n\frac{C_n}{n!}</math>, כאשר <math>C_n=\int_0^1u(u+1)\cdots(u+n-1)\,du</math> הם '''מספרי קושי מהסוג השני'''. הערכים הראשונים הם <math>1,-\tfrac12,\tfrac5{12},-\tfrac38,\tfrac{251}{720},-\tfrac{95}{288},\dots</math>
+בדקנו את כל התכונות בחישוב סימבולי עבור <math>n\le6</math>.
+
+== שימושים ==
+פולינומי ברנולי מהסוג השני מופיעים בפיתוחים של [[פונקציית דיגמא]], של <math>\ln\Gamma</math>, ושל [[פונקציית זטא של הורוויץ]] ו[[פונקציית זטא של רימן]] לטורים, שחלקם מתכנסים בכל המישור המרוכב. בפרט, הם מופיעים בייצוגים של סר ושל האסה לפונקציית זטא.{{הערה|1=<span dir="ltr">I. V. Blagouchine, Three notes on Ser's and Hasse's representations for the zeta-functions, arXiv:1606.02044.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import sympy as sp
+
+x, z, u = sp.symbols('x z u')
+N = 7
+s = sp.series(z * (1 + z) ** x / sp.log(1 + z), z, 0, N).removeO()
+psi = [sp.expand(sp.simplify(s.coeff(z, n))) for n in range(N)]
+for n in range(5):
+    print("psi_%d(x) =" % n, psi[n])
+
+G = sp.series(z / sp.log(1 + z), z, 0, N).removeO()
+print("psi_n(0) = Gregory coefficients:", all(psi[n].subs(x, 0) == G.coeff(z, n) for n in range(N)))
+print("integral of binomial(u, n) over [x, x+1]:",
+      all(sp.expand(psi[n] - sp.integrate(sp.expand_func(sp.binomial(u, n)), (u, x, x + 1))) == 0 for n in range(N)))
+print("psi_n(x+1) - psi_n(x) = psi_(n-1)(x):",
+      all(sp.expand(psi[n].subs(x, x + 1) - psi[n] - psi[n - 1]) == 0 for n in range(1, N)))
+print("psi_n(-1-x) = (-1)^n psi_n(x+n-1):",
+      all(sp.expand(psi[n].subs(x, -x - 1) - (-1) ** n * psi[n].subs(x, x + n - 1)) == 0 for n in range(N)))
+cauchy2 = [sp.integrate(sp.rf(x, n), (x, 0, 1)) for n in range(N)]
+print("psi_n(-1) = (-1)^n C_n / n!:",
+      all(psi[n].subs(x, -1) == (-1) ** n * cauchy2[n] / sp.factorial(n) for n in range(N)),
+      [psi[n].subs(x, -1) for n in range(N)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+psi_0(x) = 1
+psi_1(x) = x + 1/2
+psi_2(x) = x**2/2 - 1/12
+psi_3(x) = x**3/6 - x**2/4 + 1/24
+psi_4(x) = x**4/24 - x**3/6 + x**2/6 - 19/720
+psi_n(0) = Gregory coefficients: True
+integral of binomial(u, n) over [x, x+1]: True
+psi_n(x+1) - psi_n(x) = psi_(n-1)(x): True
+psi_n(-1-x) = (-1)^n psi_n(x+n-1): True
+psi_n(-1) = (-1)^n C_n / n!: True [1, -1/2, 5/12, -3/8, 251/720, -95/288, 19087/60480]
+</pre></div>
+
+== ראו גם ==
+* [[פולינומי ברנולי]]
+* [[מקדמי גרגורי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:פונקציות זטא]]
