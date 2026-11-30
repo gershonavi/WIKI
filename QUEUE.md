@@ -873,7 +873,7 @@ Additive number theory:
 - [x] Bi-twin chain
 - [ ] Division lattice
 - [ ] Industrial-grade prime
-- [ ] Megaprime
+- [x] Megaprime
 - [x] Primeval number
 - [x] Smarandache–Wellin number
 - [x] SuperPrime
