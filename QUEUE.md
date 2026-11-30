@@ -483,7 +483,7 @@ Additive number theory:
 - [x] Eichler order
 - [x] Eighth power
 - [ ] Eisenstein–Kronecker number
-- [ ] Elkies trinomial curves
+- [x] Elkies trinomial curves
 - [x] Erdős arcsine law
 - [x] Erdős–Tenenbaum–Ford constant
 - [x] Euler function
