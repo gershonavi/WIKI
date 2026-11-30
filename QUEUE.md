@@ -638,7 +638,7 @@ Additive number theory:
 - [x] Hermite's problem
 - [ ] Higher local field
 - [x] Infrastructure (number theory)
-- [ ] Lazard's universal ring
+- [x] Lazard's universal ring
 - [x] Local Euler characteristic formula
 - [x] Lubin–Tate formal group law
 - [x] Maillet's determinant

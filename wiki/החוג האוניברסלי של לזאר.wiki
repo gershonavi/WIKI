@@ -1,0 +1,96 @@
+ב[[מתמטיקה]], '''החוג האוניברסלי של לזאר''' (באנגלית: '''Lazard's universal ring''') הוא חוג שהציג מישל לזאר ב-1955,{{הערה|name=l|1=<span dir="ltr">M. Lazard, Sur les groupes de Lie formels à un paramètre, Bulletin de la Société Mathématique de France 83 (1955), 251–274.</span>|כיווון=שמאל}} שמעליו מוגדר [[חוק חבורה פורמלי|חוק החבורה הפורמלית]] הקומוטטיבי החד-ממדי האוניברסלי.
+
+== הגדרה ==
+יש חוק חבורה פורמלית קומוטטיבי חד-ממדי אוניברסלי מעל חוג קומוטטיבי אוניברסלי, המוגדר כך. נגדיר
+: <math>F(x,y)=x+y+\sum_{i,j\ge1}c_{i,j}x^iy^j</math>
+עבור משתנים <math>c_{i,j}</math>,{{הערה|בערך באנגלית תחום הסכימה אינו מצוין. הוא חייב להיות <math>i,j\ge1</math>: האיברים <math>x^i</math> ו-<math>y^j</math> לבדם (עם <math>j=0</math> או <math>i=0</math>) נקבעים כבר על ידי התנאים <math>F(x,0)=x</math> ו-<math>F(0,y)=y</math>.}} ונגדיר את החוג האוניברסלי <math>L</math> כחוג הקומוטטיבי הנוצר על ידי האיברים <math>c_{i,j}</math>, עם היחסים הנכפים על ידי חוקי האסוציאטיביות <math>F(F(x,y),z)=F(x,F(y,z))</math> והקומוטטיביות <math>c_{i,j}=c_{j,i}</math>. כמעט מעצם ההגדרה, לחוג <math>L</math> יש התכונה האוניברסלית: לכל חוג קומוטטיבי <math>S</math>, חוקי חבורה פורמלית חד-ממדיים מעל <math>S</math> מתאימים להומומורפיזמים של חוגים מ-<math>L</math> ל-<math>S</math>.
+
+== משפט לזאר ==
+החוג <math>L</math> נקרא החוג האוניברסלי של לזאר. במבט ראשון הוא נראה מסובך מאוד: היחסים בין היוצרים מבולגנים מאוד. אולם לזאר הוכיח שיש לו מבנה פשוט מאוד: זהו פשוט חוג פולינומים מעל השלמים ביוצרים ממעלות <math>1,2,3,\dots</math>, כאשר ל-<math>c_{i,j}</math> מעלה <math>i+j-1</math>.{{הערה|name=l}}{{הערה|<span dir="ltr">M. Lazard, Commutative Formal Groups, Lecture Notes in Mathematics 443, Springer, Berlin–New York (1975).</span>|כיווון=שמאל}} לב ההוכחה הוא "הלמה של לזאר" על קוציקלים סימטריים: כל פולינום הומוגני סימטרי <math>C(x,y)</math> ממעלה <math>m</math> המקיים את תנאי הקוציקל <math>C(x,y)+C(x+y,z)=C(y,z)+C(x,y+z)</math> הוא כפולה של <math>\frac{(x+y)^m-x^m-y^m}{d_m}</math>, כאשר <math>d_m=p</math> אם <math>m</math> חזקה של ראשוני <math>p</math>, ו-<math>d_m=1</math> אחרת. מכאן שהמודול של האיברים האי-פריקים <math>L_n/(\text{מכפלות})</math> חופשי מדרגה 1 בכל מעלה <math>n</math>.
+
+דניאל קוילן הוכיח ב-1969 שחוג המקדמים של קובורדיזם מרוכב איזומורפי באופן טבעי לחוג של לזאר, אחרי הכפלת המעלות פי 2.{{הערה|<span dir="ltr">D. Quillen, On the formal group laws of unoriented and complex cobordism theory, Bulletin of the American Mathematical Society 75 (1969), no. 6, 1293–1298.</span>|כיווון=שמאל}}{{הערה|בערך באנגלית נאמר שהאיזומורפיזם הוא "כחוגים מדורגים", ומיד אחר כך שטופולוגים מדרגים מחדש את חוג לזאר כך ש-<math>c_{i,j}</math> במעלה <math>2(i+j-1)</math>. האיזומורפיזם של קוילן <math>L\cong MU_*</math> משמר דירוג רק אחרי ההכפלה הזו, כי <math>MU_*</math> מרוכז במעלות זוגיות.}} לכן טופולוגים נוהגים לדרג מחדש את חוג לזאר כך ש-<math>c_{i,j}</math> במעלה <math>2(i+j-1)</math>.{{הערה|<span dir="ltr">J. F. Adams, Stable Homotopy and Generalised Homology, University of Chicago Press (1974).</span>|כיווון=שמאל}}
+
+== חישוב ==
+הקוד כותב את <math>F</math> עם כל המשתנים <math>c_{i,j}</math> ממעלה עד 4, מחשב את יחסי האסוציאטיביות עד מעלה כוללת 5, ומקבל שלושה יחסים, למשל <math>2c_{11}c_{12}+3c_{13}-2c_{22}=0</math>. בכל מעלה <math>n\le4</math> הוא מחשב בצורת סמית את מנת המשתנים מאותה מעלה בחלקים הליניאריים של היחסים, ומקבל <math>\mathbb Z</math>: מודול האי-פריקים חופשי מדרגה 1, כטענת לזאר. למשל במעלה 3 היחס הליניארי <math>3c_{13}=2c_{22}</math> תואם את הקוציקל <math>\frac{(x+y)^4-x^4-y^4}{2}=2x^3y+3x^2y^2+2xy^3</math>. לבסוף הוא בודק ש-<math>\gcd_{0<i<m}\binom mi=d_m</math> עבור <math>m<40</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Lazard's ring in low degrees: the universal commutative formal group law F(x,y) = x + y + sum_{i,j>=1} c_ij x^i y^j,
+# with c_ij = c_ji and the relations forced by associativity, computed up to degree 5 in x, y, z.
+from sympy import symbols, expand, Poly, groebner, binomial, gcd as sgcd, factorint
+from math import gcd
+from functools import reduce
+x, y, z = symbols('x y z')
+D = 5
+c = {}
+for i in range(1, D):
+    for j in range(i, D):
+        if i + j <= D:
+            c[(i, j)] = c[(j, i)] = symbols('c%d%d' % (i, j))
+gens = sorted({v for v in c.values()}, key=lambda s: (int(str(s)[1]) + int(str(s)[2]), str(s)))
+def F(a, b):
+    return a + b + sum(c[(i, j)] * a ** i * b ** j for (i, j) in c)
+def trunc(e, d):
+    P = Poly(expand(e), x, y, z)
+    return sum(coef * x ** m[0] * y ** m[1] * z ** m[2] for m, coef in P.terms() if sum(m) <= d)
+lhs = trunc(F(trunc(F(x, y), D), z), D)
+rhs = trunc(F(x, trunc(F(y, z), D)), D)
+diff = Poly(expand(lhs - rhs), x, y, z)
+rels = sorted({expand(coef) for m, coef in diff.terms()} - {0}, key=str)
+print("generators c_ij (degree i+j-1):", gens)
+print("associativity relations up to total degree %d (%d of them, up to sign):" % (D, len(rels)))
+for r in sorted({r if str(r)[0] != '-' else -r for r in rels}, key=lambda r: (Poly(r, *gens).total_degree(), str(r))):
+    print("   ", r, "= 0")
+# indecomposables: drop the products (decomposable terms) and compute Z^{vars of degree n} / (linear parts)
+from sympy import Matrix
+from sympy.matrices.normalforms import smith_normal_form
+from sympy.polys.domains import ZZ
+deg = lambda s: int(str(s)[1]) + int(str(s)[2]) - 1
+for n in range(1, D):
+    V = [g for g in gens if deg(g) == n]
+    rows = []
+    for r in rels:
+        lin = [Poly(r, *gens).coeff_monomial(v) for v in V]
+        if any(lin) and Poly(r, *gens).total_degree() >= 1:
+            rows.append(lin)
+    if rows:
+        snf = smith_normal_form(Matrix(rows), domain=ZZ)
+        diag = [snf[i, i] for i in range(min(snf.shape)) if snf[i, i] != 0]
+    else:
+        diag = []
+    print("degree %d: generators %s, linear parts of relations %s -> Q(L)_%d = Z^%d / (%s): rank %d, torsion-free: %s"
+          % (n, V, rows, n, len(V), diag, len(V) - len(diag), all(abs(t) == 1 for t in diag)))
+# the indecomposables Q(L)_n are free of rank 1: the linear parts of the relations in degree n are multiples of the
+# symmetric 2-cocycle ((x+y)^(n+1) - x^(n+1) - y^(n+1)) / d_(n+1), d_m = p if m = p^k, else 1 (Lazard's lemma)
+def d(m):
+    f = factorint(m)
+    return list(f)[0] if len(f) == 1 else 1
+for m in range(2, 40):
+    g = reduce(gcd, [int(binomial(m, i)) for i in range(1, m)])
+    assert g == d(m), m
+print("gcd of binomial(m, i), 0 < i < m, equals p if m = p^k and 1 otherwise, for m = 2..39: True")
+print("so the degree-n generator x_n of L = Z[x_1, x_2, ...] corresponds to the cocycle C_(n+1) / d_(n+1): d =", [d(m) for m in range(2, 17)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+generators c_ij (degree i+j-1): [c11, c12, c13, c22, c14, c23]
+associativity relations up to total degree 5 (6 of them, up to sign):
+    2*c11*c12 + 3*c13 - 2*c22 = 0
+    3*c11*c13 + 2*c12**2 + 4*c14 - 2*c23 = 0
+    c11**2*c12 + 6*c11*c13 - c11*c22 + 3*c12**2 + 6*c14 - 3*c23 = 0
+degree 1: generators [c11], linear parts of relations [] -> Q(L)_1 = Z^1 / ([]): rank 1, torsion-free: True
+degree 2: generators [c12], linear parts of relations [] -> Q(L)_2 = Z^1 / ([]): rank 1, torsion-free: True
+degree 3: generators [c13, c22], linear parts of relations [[-3, 2], [3, -2]] -> Q(L)_3 = Z^2 / ([1]): rank 1, torsion-free: True
+degree 4: generators [c14, c23], linear parts of relations [[-4, 2], [-6, 3], [4, -2], [6, -3]] -> Q(L)_4 = Z^2 / ([1]): rank 1, torsion-free: True
+gcd of binomial(m, i), 0 < i < m, equals p if m = p^k and 1 otherwise, for m = 2..39: True
+so the degree-n generator x_n of L = Z[x_1, x_2, ...] corresponds to the cocycle C_(n+1) / d_(n+1): d = [2, 3, 2, 5, 1, 7, 2, 3, 1, 11, 1, 13, 1, 1, 2]
+</pre></div>
+
+== ראו גם ==
+* [[חוק חבורה פורמלי]]
+* [[חוק החבורה הפורמלית של לובין–טייט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
