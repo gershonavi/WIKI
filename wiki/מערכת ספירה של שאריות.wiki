@@ -1,0 +1,89 @@
+'''מערכת ספירה של שאריות''' (באנגלית: '''Residue number system''', בקיצור RNS) היא [[שיטת ספירה]] המייצגת מספרים שלמים באמצעות שאריותיהם מודולו כמה מספרים [[מספרים זרים|זרים בזוגות]], הנקראים ה'''מודולים'''. הייצוג מתאפשר בזכות [[משפט השאריות הסיני]], הקובע שאם <math>M</math> היא מכפלת המודולים, אז בכל קטע באורך <math>M</math> יש מספר שלם יחיד בעל קבוצת שאריות נתונה. שימוש במערכת כזו לפעולות אריתמטיות נקרא גם '''אריתמטיקה רב-מודולרית'''.{{הערה|name=wp|1=<span dir="ltr">Residue number system, English Wikipedia; B. Parhami, Computer Arithmetic: Algorithms and Hardware Designs, 2nd ed., Oxford (2010); N. Szabo, R. Tanaka, Residue Arithmetic and its Applications to Computer Technology, McGraw-Hill (1967).</span>|כיווון=שמאל}}
+
+אריתמטיקה רב-מודולרית משמשת רבות לחישוב עם מספרים שלמים גדולים, בעיקר ב[[אלגברה ליניארית]], כי היא מאפשרת חישובים מהירים יותר מאשר במערכות הספירה הרגילות, גם כשלוקחים בחשבון את הזמן הנדרש להמרה בין מערכות הספירה. יישומים נוספים של אריתמטיקה רב-מודולרית הם חישוב [[מחלק משותף מקסימלי]] של פולינומים, חישוב בסיסי גרבנר, וקריפטוגרפיה.
+
+== הגדרה ==
+מערכת ספירה של שאריות מוגדרת על ידי קבוצה של <math>k</math> מספרים שלמים <math>\{m_1,m_2,\dots,m_k\}</math>, המודולים, שבדרך כלל מניחים שהם זרים בזוגות. הוגדרו גם מערכות עם מודולים שאינם זרים, אך הן אינן בשימוש נפוץ, כי תכונותיהן גרועות יותר. מספר שלם <math>x</math> מיוצג על ידי קבוצת השאריות שלו
+:<math>\{x_1,\dots,x_k\},\qquad x_i=x\bmod m_i,\ 0\le x_i\lt m_i.</math>
+תהי <math>M</math> מכפלת כל ה-<math>m_i</math>. לשני מספרים שהפרשם כפולה של <math>M</math> יש אותו ייצוג. לכן הקבוצה <math>\{0,\dots,M-1\}</math> – '''הטווח הדינמי''' של המערכת – מיוצגת באופן חד-ערכי; עבור מספרים עם סימן מקובל לייצג את <math>\{-\lfloor M/2\rfloor,\dots,\lceil M/2\rceil-1\}</math>.
+
+== פעולות אריתמטיות ==
+חיבור, חיסור וכפל מתבצעים '''ספרה-ספרה''', באופן בלתי תלוי בכל מודולוס:
+:<math>(x\circ y)_i=(x_i\circ y_i)\bmod m_i,\qquad \circ\in\{+,-,\times\}.</math>
+אין נשאים בין "הספרות", ולכן החישוב מקבילי לחלוטין: בחומרה כל מודולוס מקבל ערוץ משלו, ואין התפשטות נשאים. התוצאה נכונה כל עוד היא נשארת בטווח הדינמי. לעומת זאת, פעולות כמו '''השוואה''' (מי מבין שני מספרים גדול יותר), זיהוי סימן, זיהוי גלישה ו'''חילוק''' קשות במערכת זו, כי הן תלויות בגודל המספר, שאינו נראה מן השאריות בנפרד.
+
+== שחזור ==
+'''בעזרת המשפט הסיני''': אם <math>M_i=M/m_i</math> ו-<math>N_i\equiv M_i^{-1}\pmod{m_i}</math>, אז
+:<math>x\equiv\sum_{i=1}^kx_iM_iN_i\pmod M.</math>
+החישוב דורש פעולות על מספרים בגודל <math>M</math>.
+
+'''המרה למערכת מעורבת''' (mixed radix): כותבים
+:<math>x=a_1+a_2m_1+a_3m_1m_2+\cdots+a_km_1\cdots m_{k-1},\qquad 0\le a_i\lt m_i,</math>
+ומחשבים את הספרות <math>a_i</math> בזו אחר זו בפעולות על מספרים קטנים בלבד: <math>a_1=x_1</math>, ואז <math>a_2\equiv(x_2-a_1)m_1^{-1}\pmod{m_2}</math>, וכן הלאה. הייצוג המעורב מאפשר גם להשוות מספרים: משווים את הספרות מן המשמעותית ביותר.
+
+== דוגמה ==
+עם המודולים <math>\{7,9\}</math> (טווח דינמי <math>M=63</math>), המספר 48 מיוצג כ-<math>\{6,3\}</math>, וההמרה למערכת מעורבת נותנת <math>a_1=6</math>, <math>a_2\equiv(3-6)\cdot7^{-1}\equiv6\pmod9</math>, ולכן <math>x=6+7\cdot6=48</math>.{{הערה|1=<span dir="ltr">Efficient residue number system based Winograd convolution, arXiv:2007.12216, section 3.</span>|כיווון=שמאל}} עם המודולים <math>\{3,5,7,11\}</math> (<math>M=1155</math>): <math>23=\{2,3,2,1\}</math> ו-<math>45=\{0,0,3,1\}</math>, ולכן <math>23\cdot45=\{0,0,6,1\}</math>, שמשוחזר ל-1035 (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import prod
+import random
+
+def to_rns(x, mods):
+    return [x % m for m in mods]
+
+def crt(res, mods):
+    M = prod(mods)
+    return sum(r * (M // m) * pow(M // m, -1, m) for r, m in zip(res, mods)) % M
+
+def mixed_radix(res, mods):
+    """digits a_i with x = a_1 + a_2 m_1 + a_3 m_1 m_2 + ..., using only small-number arithmetic"""
+    a, res = [], list(res)
+    for i, m in enumerate(mods):
+        ai = res[i] % m
+        a.append(ai)
+        for j in range(i + 1, len(mods)):           # subtract a_i, divide by m_i in the remaining channels
+            res[j] = (res[j] - ai) * pow(m, -1, mods[j]) % mods[j]
+    return a
+
+def from_mixed(a, mods):
+    x, w = 0, 1
+    for ai, m in zip(a, mods):
+        x += ai * w
+        w *= m
+    return x
+
+mods = [7, 9]
+print("48 in RNS(7,9):", to_rns(48, mods), " mixed radix digits:", mixed_radix(to_rns(48, mods), mods))
+
+mods = [3, 5, 7, 11]
+x, y = 23, 45
+z = [(a * b) % m for a, b, m in zip(to_rns(x, mods), to_rns(y, mods), mods)]
+print("23 =", to_rns(x, mods), " 45 =", to_rns(y, mods), " product digitwise =", z, " -> CRT:", crt(z, mods))
+
+# random tests: +, -, * digit-wise agree with ordinary arithmetic mod M; comparison via mixed radix
+mods = [251, 253, 255, 256]                         # pairwise coprime, M about 4.1e9
+M = prod(mods)
+random.seed(2)
+ok = True
+for _ in range(2000):
+    a, b = random.randrange(M), random.randrange(M)
+    A, B = to_rns(a, mods), to_rns(b, mods)
+    for op in (lambda u, v: u + v, lambda u, v: u - v, lambda u, v: u * v):
+        C = [op(u, v) % m for u, v, m in zip(A, B, mods)]
+        ok &= crt(C, mods) == op(a, b) % M
+        ok &= from_mixed(mixed_radix(C, mods), mods) == op(a, b) % M
+    ok &= (mixed_radix(A, mods)[::-1] < mixed_radix(B, mods)[::-1]) == (a < b)
+print("moduli", mods, " M =", M, " all random checks passed:", ok)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+48 in RNS(7,9): [6, 3]  mixed radix digits: [6, 6]
+23 = [2, 3, 2, 1]  45 = [0, 0, 3, 1]  product digitwise = [0, 0, 6, 1]  -> CRT: 1035
+moduli [251, 253, 255, 256]  M = 4145475840  all random checks passed: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]
