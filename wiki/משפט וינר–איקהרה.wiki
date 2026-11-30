@@ -1,4 +1,4 @@
-'''משפט וינר–איקהרה''' (באנגלית: '''Wiener–Ikehara theorem''') הוא [[משפט טאוברי]] שפרסם שיקאו איקהרה, תלמידו של [[נורברט וינר]], ב-1931. זהו מקרה פרטי של משפטי טאובר של וינר, שוינר פרסם שנה מאוחר יותר. אפשר להשתמש בו כדי להוכיח את [[משפט המספרים הראשוניים]], בהינתן העובדה ש[[פונקציית זטא של רימן]] אינה מתאפסת על הישר <math>\operatorname{Re}s=1</math>.{{הערה|name=wp|1=<span dir="ltr">Wiener–Ikehara theorem, English Wikipedia; S. Ikehara, An extension of Landau's theorem in the analytic theory of numbers, J. Math. Phys. MIT 10 (1931); N. Wiener, Tauberian theorems, Annals of Mathematics 33 (1932), 1–100.</span>|כיווון=שמאל}}
+'''משפט וינר–איקהרה''' (באנגלית: '''Wiener–Ikehara theorem''') הוא משפט טאוברי שפרסם שיקאו איקהרה, תלמידו של נורברט וינר, ב-1931. זהו מקרה פרטי של משפטי טאובר של וינר, שוינר פרסם שנה מאוחר יותר. אפשר להשתמש בו כדי להוכיח את [[משפט המספרים הראשוניים]], בהינתן העובדה ש[[פונקציית זטא של רימן]] אינה מתאפסת על הישר <math>\operatorname{Re}s=1</math>.{{הערה|name=wp|1=<span dir="ltr">Wiener–Ikehara theorem, English Wikipedia; S. Ikehara, An extension of Landau's theorem in the analytic theory of numbers, J. Math. Phys. MIT 10 (1931); N. Wiener, Tauberian theorems, Annals of Mathematics 33 (1932), 1–100.</span>|כיווון=שמאל}}
 
 == ניסוח ==
 תהי <math>A(x)</math> פונקציה אי-שלילית ו[[פונקציה מונוטונית|מונוטונית]] לא יורדת של <math>x</math>, המוגדרת עבור <math>0\le x\lt\infty</math>. נניח ש[[התמרת לפלס]]
@@ -18,7 +18,7 @@
 {{הערה|1=<span dir="ltr">Wiener–Ikehara theorem, Encyclopedia of Mathematics; H. L. Montgomery, R. C. Vaughan, Multiplicative Number Theory I, Cambridge (2007), pp. 259–266.</span>|כיווון=שמאל}}
 
 == הוכחת משפט המספרים הראשוניים ==
-מפעילים את המשפט על ה[[נגזרת לוגריתמית|נגזרת הלוגריתמית]] של פונקציית זטא:
+מפעילים את המשפט על הנגזרת הלוגריתמית של פונקציית זטא:
 :<math>-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s},</math>
 שמקדמיה הם ערכי פונקציית פון מנגולדט – מספרים אי-שליליים. לזטא יש קוטב פשוט ב-<math>s=1</math>, ולכן ל-<math>-\zeta'/\zeta</math> יש שם קוטב פשוט עם שארית 1. מכיוון ש-<math>\zeta(s)\ne0</math> על הישר <math>\operatorname{Re}s=1</math>, הפונקציה <math>-\zeta'/\zeta-\frac1{s-1}</math> רציפה על חצי המישור הסגור, ומשפט וינר–איקהרה נותן
 :<math>\psi(x)=\sum_{n\le x}\Lambda(n)\sim x,</math>
@@ -27,7 +27,7 @@
 == דוגמאות ==
 * '''מספרים חופשיים מריבועים''': <math>\sum|\mu(n)|n^{-s}=\zeta(s)/\zeta(2s)</math>, עם קוטב פשוט ב-1 ושארית <math>1/\zeta(2)=6/\pi^2</math>. לכן מספר המספרים החופשיים מריבועים עד <math>x</math> הוא <math>\sim6x/\pi^2</math>.
 * '''סכומים של שני ריבועים''': אם <math>r_2(n)</math> הוא מספר ההצגות של <math>n</math> כסכום של שני ריבועים, אז <math>\sum r_2(n)n^{-s}=4\zeta(s)L(s,\chi_{-4})</math>, והשארית ב-1 היא <math>4L(1,\chi_{-4})=4\cdot\frac\pi4=\pi</math>. לכן <math>\sum_{n\le x}r_2(n)\sim\pi x</math> – מספר נקודות הסריג בעיגול ברדיוס <math>\sqrt x</math>.
-לפי החישוב שלהלן, עבור <math>x=10^6</math> היחסים <math>\psi(x)/x</math>, (מספר החופשיים מריבועים)/<math>(6x/\pi^2)</math> ו-<math>\sum r_2(n)/(\pi x)</math> הם 0.99970, 1.00001 ו-0.99999 בקירוב (בדקנו בחישוב). המשפט אינו נותן קצב התכנסות, ואכן אי אפשר לקבל ממנו איבר שארית טוב יותר בלי הנחות נוספות.
+לפי החישוב שלהלן, עבור <math>x=10^6</math> היחסים <math>\psi(x)/x</math>, (מספר החופשיים מריבועים)/<math>(6x/\pi^2)</math> ו-<math>\sum r_2(n)/(\pi x)</math> הם 0.99959, 1.00000 ו-0.99999 בקירוב (בדקנו בחישוב). המשפט אינו נותן קצב התכנסות, ואכן הוכח שאי אפשר לקבל ממנו איבר שארית טוב מ-<math>o(x)</math> גם בהנחה של המשכה אנליטית של <math>G(s)-a/(s-1)</math> לחצי מישור רחב יותר.{{הערה|1=<span dir="ltr">G. Debruyne, J. Vindas, Note on the absence of remainders in the Wiener–Ikehara theorem, arXiv:1801.03491.</span>|כיווון=שמאל}}
 
 == קוד ==
 <div dir="ltr"><pre>
