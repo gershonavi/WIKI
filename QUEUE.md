@@ -953,7 +953,7 @@ Additive number theory:
 - [ ] Ferrero–Washington theorem
 - [ ] Gross–Koblitz formula
 - [ ] Hasse–Arf theorem
-- [ ] Hermite–Minkowski theorem
+- [x] Hermite–Minkowski theorem
 - [ ] Local Tate duality
 - [x] Minkowski's bound
 - [ ] Neukirch–Uchida theorem
