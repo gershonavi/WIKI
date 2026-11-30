@@ -1,0 +1,81 @@
+ב[[מתמטיקה]], '''אינווריאנט האסה של אלגברה''' (באנגלית: '''Hasse invariant of an algebra''') הוא אינווריאנט המוצמד למחלקה ב[[חבורת בראואר]] של אלגברות מעל שדה. המושג נקרא על שם הלמוט האסה, והוא ממלא תפקיד ב[[תורת שדות המחלקה המקומית]].
+
+== שדות מקומיים ==
+יהי <math>K</math> שדה מקומי עם הערכה <math>v</math>, ו-<math>D</math> אלגברה מעל <math>K</math>. אפשר להניח ש-<math>D</math> [[אלגברת חילוק]] שמרכזה <math>K</math>, ממעלה <math>n</math> (כלומר <math>\dim_KD=n^2</math>). אפשר להרחיב את ההערכה <math>v</math> ל-<math>D</math>, למשל בהרחבה תואמת לכל תת-שדה קומוטטיבי של <math>D</math>; חבורת הערכים של ההערכה המורחבת היא <math>\tfrac1n\mathbb Z</math>.{{הערה|name=s67|1=<span dir="ltr">J.-P. Serre, Local class field theory, in: J. W. S. Cassels, A. Fröhlich (eds.), Algebraic Number Theory, Academic Press, London (1967), 128–161, pp. 130, 137–138.</span>|כיווון=שמאל}}
+
+יש תת-שדה קומוטטיבי <math>L</math> של <math>D</math> שאינו מסועף מעל <math>K</math>, ו-<math>D</math> מתפצלת מעל <math>L</math>. השדה <math>L</math> אינו יחיד, אבל כל ההרחבות האלה צמודות לפי משפט סקולם–נתר, שמראה גם שכל אוטומורפיזם של <math>L</math> מושרה על ידי הצמדה ב-<math>D</math>. ניקח <math>\gamma\in D</math> כך שההצמדה ב-<math>\gamma</math> משרה את אוטומורפיזם פרובניוס של <math>L/K</math>, ונכתוב <math>v(\gamma)=k/n</math>. אז <math>k/n\bmod1</math> הוא '''אינווריאנט האסה''' של <math>D</math>; הוא תלוי רק במחלקת בראואר של <math>D</math>.{{הערה|name=s67}}
+
+לכן אינווריאנט האסה הוא העתקה מחבורת בראואר של שדה מקומי <math>K</math> לחבורה החליקה <math>\mathbb Q/\mathbb Z</math>. כל מחלקה בחבורת בראואר מיוצגת על ידי מחלקה בחבורת בראואר של הרחבה לא מסועפת <math>L/K</math> ממעלה <math>n</math>, ואפשר לקחת אותה כאלגברה ציקלית <math>(L,\varphi,\pi^k)</math> עבור <math>k</math> כלשהו מודולו <math>n</math>, כאשר <math>\varphi</math> העתקת פרובניוס ו-<math>\pi</math> יוניפורמייזר.{{הערה|name=lor|1=<span dir="ltr">F. Lorenz, Algebra, Volume II: Fields with Structure, Algebras and Advanced Topics, Universitext, Springer, New York (2008), pp. 225–226, 232–233.</span>|כיווון=שמאל}}{{הערה|בערך באנגלית נכתב שאפשר לקחת את הנציג כאלגברה ציקלית "לפי משפט גרונוולד–ואנג ומשפט אלברט–בראואר–האסה–נתר". אלה משפטים גלובליים, ואין בהם צורך כאן: מעל שדה מקומי, <math>D</math> מכילה תת-שדה לא מסועף <math>L</math> ממעלה <math>n</math> שהוא הרחבה ציקלית, ולפי משפט סקולם–נתר <math>D</math> היא האלגברה הציקלית <math>(L,\varphi,\gamma^n)</math>, עם <math>\gamma^n=u\pi^k</math> ו-<math>u</math> יחידה, שהיא נורמה מ-<math>L</math> בהרחבה לא מסועפת.}} כך מתקבל האינווריאנט כהומומורפיזם <math>\operatorname{inv}_{L/K}:\operatorname{Br}(L/K)\to\mathbb Q/\mathbb Z</math>, המתרחב ל-<math>\operatorname{Br}(K)</math>. עבור שדה מקומי לא ארכימדי, ההעתקה היא איזומורפיזם של חבורות.
+
+במקרה של שדה הממשיים <math>\mathbb R</math> יש שתי מחלקות בראואר, המיוצגות על ידי <math>\mathbb R</math> עצמו ועל ידי אלגברת הקווטרניונים <math>\mathbb H</math>; נוח להצמיד את האינווריאנט 0 למחלקה של <math>\mathbb R</math> ו-<math>1/2\bmod1</math> למחלקת הקווטרניונים.{{הערה|name=s79|1=<span dir="ltr">J.-P. Serre, Local Fields, Graduate Texts in Mathematics 67, Springer (1979), p. 163.</span>|כיווון=שמאל}} במקרה של המרוכבים <math>\mathbb C</math>, מחלקת בראואר היחידה היא הטריוויאלית, עם אינווריאנט 0.{{הערה|name=gs|1=<span dir="ltr">P. Gille, T. Szamuely, Central Simple Algebras and Galois Cohomology, Cambridge Studies in Advanced Mathematics 101, Cambridge University Press (2006), p. 159.</span>|כיווון=שמאל}}
+
+== שדות גלובליים ==
+עבור שדה גלובלי <math>K</math> ו[[אלגברה פשוטה מרכזית]] <math>D</math> מעליו, לכל הערכה <math>v</math> של <math>K</math> אפשר להתבונן בהרחבת הסקלרים <math>D_v=D\otimes K_v</math>. האלגברה <math>D_v</math> מתפצלת לכל <math>v</math> פרט למספר סופי, כך שהאינווריאנט המקומי של <math>D_v</math> הוא כמעט תמיד אפס. חבורת בראואר משתלבת בסדרה מדויקת{{הערה|name=s79}}{{הערה|name=gs}}
+: <math>0\to\operatorname{Br}(K)\to\bigoplus_{v\in S}\operatorname{Br}(K_v)\to\mathbb Q/\mathbb Z\to0,</math>
+כאשר <math>S</math> קבוצת כל ההערכות של <math>K</math>, והחץ הימני הוא סכום האינווריאנטים המקומיים. החד-חד-ערכיות של החץ השמאלי היא התוכן של [[משפט אלברט–בראואר–האסה–נתר]]. הדיוק באיבר האמצעי הוא עובדה עמוקה מתורת שדות המחלקה הגלובלית.
+
+== אלגברות קווטרניונים ==
+עבור [[אלגברת קווטרניונים|אלגברת הקווטרניונים]] <math>(a,b)_{\mathbb Q}</math>, האינווריאנט ב-<math>v</math> הוא 0 אם [[סמל הילברט]] <math>(a,b)_v=1</math>, ו-<math>1/2</math> אם הוא <math>-1</math>. הקוד בודק עבור 465 האלגברות עם <math>|a|,|b|\le15</math> שסכום האינווריאנטים אפס (מספר זוגי של מקומות מסועפים), ושהאלגברה מתפצלת, כלומר ל-<math>z^2=ax^2+by^2</math> יש פתרון רציונלי לא טריוויאלי, בדיוק כשכל האינווריאנטים אפס. למשל הקווטרניונים של המילטון <math>(-1,-1)</math> מסועפים ב-2 וב-<math>\infty</math>. לבסוף, מעל <math>\mathbb Q_p</math>, האלגברה הציקלית <math>(\mathbb Q_p(\sqrt u),\varphi,p^k)=(u,p^k)_p</math>, כש-<math>u</math> יחידה שאינה ריבוע, בעלת אינווריאנט <math>k/2\bmod1</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Hasse invariants of quaternion algebras (a, b)_Q: inv_v = 0 if the Hilbert symbol (a, b)_v = 1, and 1/2 if it is -1.
+# Checks: (1) the sum of the local invariants is 0 in Q/Z (even number of ramified places);
+# (2) Albert-Brauer-Hasse-Noether: (a, b) is split (z^2 = a x^2 + b y^2 has a nonzero rational solution) iff all
+#     local invariants vanish; (3) over Q_p, the cyclic algebra (L, Frob, p^k), L unramified quadratic, has invariant k/2.
+import cypari2
+from fractions import Fraction as F
+from itertools import product
+from math import gcd
+pari = cypari2.Pari()
+def invariants(a, b):
+    places = sorted({int(q) for q in pari.factor(2 * abs(a * b))[0]})
+    inv = {p: F(1, 2) if int(pari.hilbert(a, b, p)) == -1 else F(0) for p in places}
+    inv['oo'] = F(1, 2) if (a < 0 and b < 0) else F(0)
+    return {v: i for v, i in inv.items() if i}
+def split_globally(a, b, H=40):
+    return any(a * x * x + b * y * y == z * z for x in range(H) for y in range(H) for z in range(H) if (x, y) != (0, 0))
+total, sums_ok, abhn_ok = 0, 0, 0
+examples = []
+for a, b in product(range(-15, 16), repeat=2):
+    if a == 0 or b == 0 or a > b: continue
+    total += 1
+    inv = invariants(a, b)
+    sums_ok += sum(inv.values()) % 1 == 0
+    abhn_ok += (len(inv) == 0) == split_globally(a, b)
+    if (a, b) in ((-1, -1), (-1, 3), (2, 5), (-5, -2), (3, 7)):
+        examples.append("(%d,%d): ramified at %s" % (a, b, sorted(inv, key=str) or "nowhere (split)"))
+print("quaternion algebras (a, b) with |a|, |b| <= 15:", total)
+print("   sum of local invariants = 0 in Q/Z:", sums_ok, "of", total)
+print("   split <=> all local invariants 0 (search for global solutions up to 40):", abhn_ok, "of", total)
+for e in examples: print("  ", e)
+# local: (u, p^k)_p with u a non-square unit is the cyclic algebra (Q_p(sqrt u), Frob, p^k); its invariant is k/2 mod 1
+for p in (3, 5, 7, 11):
+    u = next(u for u in range(2, p) if pari.kronecker(u, p) == -1)
+    invs = [F(1, 2) if int(pari.hilbert(u, p ** k, p)) == -1 else F(0) for k in range(5)]
+    print("p = %2d, u = %d: invariants of (Q_p(sqrt u), Frob, p^k) for k = 0..4:" % (p, u), [str(i) for i in invs], "= k/2 mod 1:", all(invs[k] == F(k, 2) % 1 for k in range(5)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+quaternion algebras (a, b) with |a|, |b| <= 15: 465
+   sum of local invariants = 0 in Q/Z: 465 of 465
+   split <=> all local invariants 0 (search for global solutions up to 40): 465 of 465
+   (-5,-2): ramified at [5, 'oo']
+   (-1,-1): ramified at [2, 'oo']
+   (-1,3): ramified at [2, 3]
+   (2,5): ramified at [2, 5]
+   (3,7): ramified at [2, 7]
+p =  3, u = 2: invariants of (Q_p(sqrt u), Frob, p^k) for k = 0..4: ['0', '1/2', '0', '1/2', '0'] = k/2 mod 1: True
+p =  5, u = 2: invariants of (Q_p(sqrt u), Frob, p^k) for k = 0..4: ['0', '1/2', '0', '1/2', '0'] = k/2 mod 1: True
+p =  7, u = 3: invariants of (Q_p(sqrt u), Frob, p^k) for k = 0..4: ['0', '1/2', '0', '1/2', '0'] = k/2 mod 1: True
+p = 11, u = 2: invariants of (Q_p(sqrt u), Frob, p^k) for k = 0..4: ['0', '1/2', '0', '1/2', '0'] = k/2 mod 1: True
+</pre></div>
+
+== ראו גם ==
+* [[משפט אלברט–בראואר–האסה–נתר]]
+* [[סמל הילברט]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת שדות המחלקה]]

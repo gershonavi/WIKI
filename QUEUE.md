@@ -633,7 +633,7 @@ Additive number theory:
 - [x] Genus character
 - [ ] Greenberg's conjectures
 - [ ] Group cohomology
-- [ ] Hasse invariant of an algebra
+- [x] Hasse invariant of an algebra
 - [x] Herbrand quotient
 - [x] Hermite's problem
 - [ ] Higher local field
