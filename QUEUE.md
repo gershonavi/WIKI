@@ -1062,7 +1062,7 @@ Additive number theory:
 - [ ] Transposable integer
 - [x] Truncatable prime
 - [x] Baum–Sweet sequence
-- [ ] Ehrenfeucht–Mycielski sequence
+- [x] Ehrenfeucht–Mycielski sequence
 - [ ] Fibonacci word
 - [ ] Maximum-length sequence
 - [x] Regular paperfolding sequence
