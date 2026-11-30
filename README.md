@@ -793,6 +793,7 @@
 * [חוק ההרכבה של גאוס](pages/%D7%97%D7%95%D7%A7%20%D7%94%D7%94%D7%A8%D7%9B%D7%91%D7%94%20%D7%A9%D7%9C%20%D7%92%D7%90%D7%95%D7%A1.md) – Gauss composition law
 * [מספר המחלקות של הורוויץ](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%94%D7%9E%D7%97%D7%9C%D7%A7%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%94%D7%95%D7%A8%D7%95%D7%95%D7%99%D7%A5.md) – Hurwitz class number
 * [משפט ויט](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%95%D7%99%D7%98.md) – Witt's theorem
+* [משפט מאייר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%90%D7%99%D7%99%D7%A8.md) – Maier's theorem
 * [נוסחת המסה של סמית'–מינקובסקי–זיגל](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%94%D7%9E%D7%A1%D7%94%20%D7%A9%D7%9C%20%D7%A1%D7%9E%D7%99%D7%AA%27%E2%80%93%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99%E2%80%93%D7%96%D7%99%D7%92%D7%9C.md) – Smith–Minkowski–Siegel mass formula
 * [סריג E8](pages/%D7%A1%D7%A8%D7%99%D7%92%20E8.md) – E8 lattice
 * [סריג אונימודולרי](pages/%D7%A1%D7%A8%D7%99%D7%92%20%D7%90%D7%95%D7%A0%D7%99%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md) – Unimodular lattice
@@ -974,7 +975,6 @@
 * [משפט גרוסוולד–שניצר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%92%D7%A8%D7%95%D7%A1%D7%95%D7%95%D7%9C%D7%93%E2%80%93%D7%A9%D7%A0%D7%99%D7%A6%D7%A8.md) – Grosswald–Schnitzer theorem
 * [משפט דזוייה-דרס-טננבאום](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%93%D7%96%D7%95%D7%99%D7%99%D7%94-%D7%93%D7%A8%D7%A1-%D7%98%D7%A0%D7%A0%D7%91%D7%90%D7%95%D7%9D.md) – Deshouillers–Dress–Tenenbaum theorem
 * [משפט הערך הממוצע של וינוגרדוב](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%A2%D7%A8%D7%9A%20%D7%94%D7%9E%D7%9E%D7%95%D7%A6%D7%A2%20%D7%A9%D7%9C%20%D7%95%D7%99%D7%A0%D7%95%D7%92%D7%A8%D7%93%D7%95%D7%91.md) – Vinogradov's mean-value theorem
-* [משפט מאייר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%90%D7%99%D7%99%D7%A8.md) – Maier's theorem
 * [משפט פרידלנדר-איוואניץ](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%A8%D7%99%D7%93%D7%9C%D7%A0%D7%93%D7%A8-%D7%90%D7%99%D7%95%D7%95%D7%90%D7%A0%D7%99%D7%A5.md) – Friedlander–Iwaniec theorem
 * [נוסחת פרון](pages/%D7%A0%D7%95%D7%A1%D7%97%D7%AA%20%D7%A4%D7%A8%D7%95%D7%9F.md) – Perron's formula
 * [נורמת בומביירי](pages/%D7%A0%D7%95%D7%A8%D7%9E%D7%AA%20%D7%91%D7%95%D7%9E%D7%91%D7%99%D7%99%D7%A8%D7%99.md) – Bombieri norm

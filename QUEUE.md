@@ -590,7 +590,7 @@ Additive number theory:
 - [x] Lochs's theorem
 - [ ] Mahler's compactness theorem
 - [x] Marsaglia's theorem
-- [ ] Meyer's theorem
+- [x] Meyer's theorem
 - [x] Midy's theorem
 - [ ] Multiplicity-one theorem
 - [x] Proizvolov's identity

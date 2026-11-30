@@ -1,27 +1,66 @@
-ב[[תורת המספרים]], '''משפט מאייר''' (ב[[אנגלית]]: Maier's theorem) הוא משפט של הלמוט מאייר על מספר ה[[מספר ראשוני|מספרים הראשוניים]] בקטעים קצרים, שעבורו המודל ההסתברותי של קרמר למספרים הראשוניים נותן תשובה שגויה.
+ב[[תורת המספרים]], '''משפט מאייר''' (באנגלית: '''Meyer's theorem''') על [[תבנית ריבועית|תבניות ריבועיות]] קובע שתבנית ריבועית לא מוגדרת <math>Q</math> בחמישה משתנים או יותר מעל [[שדה (מבנה אלגברי)|שדה]] [[מספר רציונלי|המספרים הרציונליים]] מייצגת את האפס באופן לא טריוויאלי.{{הערה|name=wp|1=<span dir="ltr">Meyer's theorem, English Wikipedia; A. Meyer, Mathematische Mittheilungen, Vierteljahrschrift der Naturforschenden Gesellschaft in Zürich 29 (1884), 209–222.</span>|כיווון=שמאל}} במילים אחרות, אם למשוואה
+:<math>Q(x)=0</math>
+יש פתרון ממשי שונה מאפס, אז יש לה גם פתרון רציונלי שונה מאפס (הכיוון ההפוך ברור). על ידי הכפלה במכנה משותף מתקבל גם פתרון בשלמים.
 
-המשפט קובע{{הערה|שם=maier|1=H. Maier, [http://projecteuclid.org/euclid.mmj/1029003189 Primes in short intervals], Michigan Mathematical Journal 32 (2), 1985, עמ' 221–225, {{DOI|10.1307/mmj/1029003189}}|כיווון=שמאל}} שאם <math>\pi</math> היא [[פונקציית המספרים הראשוניים]] ו-<math>\lambda > 1</math>, אז לביטוי
-:<math>\frac{\pi(x+(\log x)^\lambda)-\pi(x)}{(\log x)^{\lambda-1}}</math>
-אין גבול כאשר <math>x</math> שואף לאינסוף; ליתר דיוק, ה[[גבול עליון וגבול תחתון|גבול העליון]] שלו גדול מ-1, והגבול התחתון קטן מ-1. המודל של קרמר מנבא, בטעות, שהגבול הוא 1 כאשר <math>\lambda \geq 2</math> (בעזרת [[הלמה של בורל-קנטלי]]).
+== הוכחה ==
+בדרך כלל מסיקים את משפט מאייר ממשפט הסה–מינקובסקי (שהוכח מאוחר יותר) ומהטענה הבאה:
+* תבנית ריבועית רציונלית בחמישה משתנים או יותר מייצגת את האפס מעל השדה <math>\mathbb Q_p</math> של [[מספר p-אדי|המספרים ה-p-אדיים]], לכל ראשוני <math>p</math>.
+התבנית מייצגת אפס גם מעל <math>\mathbb R</math>, משום שהיא לא מוגדרת, ולכן לפי משפט הסה–מינקובסקי היא מייצגת אפס מעל <math>\mathbb Q</math>.
 
-המשמעות: לפי [[משפט המספרים הראשוניים]], "הצפיפות" של הראשוניים ליד <math>x</math> היא <math>1/\log x</math>, ולכן בקטע באורך <math>(\log x)^\lambda</math> מצפים לבערך <math>(\log x)^{\lambda - 1}</math> ראשוניים. במודל של קרמר כל מספר <math>n</math> הוא "ראשוני" בהסתברות <math>1/\log n</math> באופן בלתי תלוי, ולכן כשהקטע ארוך מספיק המספר צפוי להתרכז סביב התוחלת. משפט מאייר מראה שהראשוניים האמיתיים אינם מתנהגים כך: יש קטעים קצרים שבהם יש באופן עקבי יותר ראשוניים מהצפוי, ואחרים שבהם פחות. הסיבה היא שהמודל של קרמר מתעלם מהתחלקות במספרים קטנים (למשל, הוא מתעלם מכך שמספרים זוגיים כמעט אף פעם אינם ראשוניים).
+== חמישה משתנים הם הכרחיים ==
+משפט מאייר הוא הטוב ביותר האפשרי מבחינת מספר המשתנים: יש תבניות ריבועיות רציונליות לא מוגדרות בארבעה משתנים שאינן מייצגות אפס. משפחה אחת של דוגמאות היא
+:<math>Q(x_1,x_2,x_3,x_4)=x_1^2+x_2^2-p\,(x_3^2+x_4^2),</math>
+כאשר <math>p</math> ראשוני ו-<math>p\equiv3\pmod4</math>. ההוכחה היא בירידה אינסופית: נניח ש-<math>(x_1,x_2,x_3,x_4)</math> פתרון שלם לא טריוויאלי עם <math>|x|</math> מינימלי. אז <math>x_1^2+x_2^2\equiv0\pmod p</math>, ומכיוון ש-<math>-1</math> אינו [[שארית ריבועית]] מודולו <math>p</math>, נובע ש-<math>p\mid x_1</math> ו-<math>p\mid x_2</math>. לכן <math>p^2\mid p(x_3^2+x_4^2)</math>, כלומר <math>p\mid x_3^2+x_4^2</math>, ומאותו נימוק <math>p\mid x_3,x_4</math>. אבל אז <math>x/p</math> הוא פתרון קטן יותר – סתירה. ההוכחה מראה שהתבנית אינה מייצגת אפס אפילו מעל <math>\mathbb Q_p</math>: אין לה פתרון פרימיטיבי מודולו <math>p^2</math>.
 
-== הוכחות ==
-מאייר הוכיח את המשפט בעזרת השקילות האסימפטוטית של בוכשטאב לפונקציה הסופרת "כמעט-ראשוניים" (קבוצת המספרים שאין להם גורמים ראשוניים קטנים מהחסם <math>z = x^{1/u}</math>, עבור <math>u</math> קבוע). הוא השתמש גם בשקילות אסימפטוטית, של גלגר, למספר הראשוניים בסדרות חשבוניות באורך מספיק.
+== דוגמה ==
+עבור <math>p=3</math>, התבנית <math>x_1^2+x_2^2-3x_3^2-3x_4^2</math> אינה מייצגת אפס, ואכן לא נמצא לה שום פתרון לא טריוויאלי עם <math>|x_i|\le30</math>, ואין לה פתרון פרימיטיבי מודולו 9. לעומת זאת, לפי משפט מאייר, הוספת משתנה חמישי בכל סימן הופכת אותה לתבנית שמייצגת אפס: למשל <math>1^2+1^2-3\cdot1^2-3\cdot0^2+1^2=0</math> עבור <math>x_1^2+x_2^2-3x_3^2-3x_4^2+x_5^2</math>, ו-<math>3^2+0^2-3\cdot1^2-3\cdot1^2-3\cdot1^2=0</math> עבור <math>x_1^2+x_2^2-3x_3^2-3x_4^2-3x_5^2</math> (בדקנו בחישוב).
 
-יאנוש פינץ נתן הוכחה אחרת,{{הערה|שם=pintz|1=J. Pintz, [http://projecteuclid.org/euclid.facm/1229619660 Cramér vs. Cramér. On Cramér's probabilistic model for primes], Functiones et Approximatio, Commentarii Mathematici 37 (2), 2007, עמ' 361–376, {{DOI|10.7169/facm/1229619660}}|כיווון=שמאל}} והראה גם שרוב המודלים ההסתברותיים למספרים הראשוניים מנבאים בטעות את [[טעות ריבועית ממוצעת|השגיאה הריבועית הממוצעת]]
-:<math>\int_2^Y\left(\sum_{2<p\le x} \log p -\sum_{2<n\le x}1\right)^2dx</math>
-של אחת הגרסאות של [[משפט המספרים הראשוניים]].
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
 
-== ראו גם ==
-* [[השערת קרמר]]
-* [[שיטת המטריצה של מאייר]]
+def zeros(coeffs, B):
+    """Nonzero integer vectors with |x_i| <= B and sum c_i x_i^2 = 0, sorted by size."""
+    sols = []
+    for x in product(range(-B, B + 1), repeat=len(coeffs)):
+        if any(x) and sum(c * v * v for c, v in zip(coeffs, x)) == 0:
+            sols.append(x)
+    return sorted(sols, key=lambda v: (max(map(abs, v)), [-a for a in v]))
 
-== לקריאה נוספת ==
-* K. Soundararajan, The distribution of prime numbers, בתוך: A. Granville, Z. Rudnick (עורכים), Equidistribution in Number Theory, An Introduction, NATO Science Series II 237, Springer, 2007, עמ' 59–83
+# four variables: x1^2 + x2^2 - p (x3^2 + x4^2), p = 3, 7, 11
+for p in [3, 7, 11]:
+    print("p = %2d, 4 variables, |x_i| <= 30:" % p, len(zeros([1, 1, -p, -p], 30)), "solutions")
+
+# no primitive solution modulo p^2 (p-adic obstruction)
+for p in [3, 7]:
+    m = p * p
+    prim = [x for x in product(range(m), repeat=4)
+            if any(v % p for v in x) and (x[0]**2 + x[1]**2 - p * x[2]**2 - p * x[3]**2) % m == 0]
+    print("p = %d: primitive solutions mod p^2:" % p, len(prim))
+
+# five variables: Meyer's theorem guarantees solutions
+for c in ([1, 1, -3, -3, 1], [1, 1, -3, -3, -3], [1, 1, -7, -7, 1], [1, 1, 1, 1, -7]):
+    print(c, "smallest solution:", zeros(c, 6)[0])
+
+# for comparison: a 4-variable form that does represent 0
+print([1, 1, -2, -2], "smallest solution:", zeros([1, 1, -2, -2], 3)[0])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p =  3, 4 variables, |x_i| <= 30: 0 solutions
+p =  7, 4 variables, |x_i| <= 30: 0 solutions
+p = 11, 4 variables, |x_i| <= 30: 0 solutions
+p = 3: primitive solutions mod p^2: 0
+p = 7: primitive solutions mod p^2: 0
+[1, 1, -3, -3, 1] smallest solution: (1, 1, 1, 0, 1)
+[1, 1, -3, -3, -3] smallest solution: (3, 3, 2, 1, 1)
+[1, 1, -7, -7, 1] smallest solution: (3, 2, 1, 1, 1)
+[1, 1, 1, 1, -7] smallest solution: (2, 1, 1, 1, 1)
+[1, 1, -2, -2] smallest solution: (1, 1, 1, 0)
+</pre></div>
 
 == הערות שוליים ==
 {{הערות שוליים}}
 
-[[קטגוריה:תורת המספרים האנליטית]]
-[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:תבניות ריבועיות]]
+[[קטגוריה:משפטים בתורת המספרים]]
