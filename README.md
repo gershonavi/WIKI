@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1017)
+## ערכים (1018)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -615,6 +615,7 @@
 * [סדרת אוקלידס–מולין](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%95%D7%A7%D7%9C%D7%99%D7%93%D7%A1%E2%80%93%D7%9E%D7%95%D7%9C%D7%99%D7%9F.md) – Euclid–Mullin sequence
 * [סדרת אי-רציונליות](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%95%D7%AA.md) – Irrationality sequence
 * [סדרת ארונסון](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%90%D7%A8%D7%95%D7%A0%D7%A1%D7%95%D7%9F.md) – Aronson's sequence
+* [סדרת באום–סוויט](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%90%D7%95%D7%9D%E2%80%93%D7%A1%D7%95%D7%95%D7%99%D7%98.md) – Baum–Sweet sequence
 * [סדרת ביטי](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%99%D7%98%D7%99.md) – Beatty sequence
 * [סדרת ברנד](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%91%D7%A8%D7%A0%D7%93.md) – Behrend sequence
 * [סדרת גבל](pages/%D7%A1%D7%93%D7%A8%D7%AA%20%D7%92%D7%91%D7%9C.md) – Göbel's sequence

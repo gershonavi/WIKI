@@ -1061,7 +1061,7 @@ Additive number theory:
 - [x] Tetradic number
 - [ ] Transposable integer
 - [x] Truncatable prime
-- [ ] Baum–Sweet sequence
+- [x] Baum–Sweet sequence
 - [ ] Ehrenfeucht–Mycielski sequence
 - [ ] Fibonacci word
 - [ ] Maximum-length sequence
