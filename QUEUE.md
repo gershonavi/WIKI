@@ -771,7 +771,7 @@ Additive number theory:
 - [x] Interprime
 - [x] Jacobsthal number
 - [x] Jordan–Pólya number
-- [ ] K-regular sequence
+- [x] K-regular sequence
 - [x] Katydid sequence
 - [x] Kolakoski sequence
 - [x] Leonardo number

@@ -1,0 +1,92 @@
+ב[[מתמטיקה]] ובמדעי המחשב התאורטיים, '''סדרה k-רגולרית''' (באנגלית: '''k-regular sequence''') היא סדרה המקיימת משוואות נסיגה לינאריות המשקפות את הייצוג של האינדקסים בבסיס <math>k</math>. ההגדרה כוללת את משפחת ה[[סדרה אוטומטית|סדרות ה-k-אוטומטיות]] ומרחיבה אותה לסדרות שאינן חסומות. המושג נחקר לראשונה בשני מאמרים של ז'אן-פול אלוש וג'פרי שליט (1992); לפני כן חקרו ברסטל ורויטנאואר את תורת הטורים הרציונליים, הקשורה אליו הדוקות.{{הערה|name=as|1=<span dir="ltr">J.-P. Allouche, J. Shallit, The ring of k-regular sequences, Theoretical Computer Science 98 (1992), 163–197; J.-P. Allouche, J. Shallit, Automatic Sequences, Cambridge (2003), chapter 16; K-regular sequence, English Wikipedia.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>k\ge2</math>. ה-'''k-גרעין''' של סדרה <math>s(n)</math> הוא קבוצת תת-הסדרות
+:<math>K_k(s)=\left\{\big(s(k^en+r)\big)_{n\ge0}:\ e\ge0,\ 0\le r\lt k^e\right\}.</math>
+הסדרה נקראת <math>k</math>-רגולרית אם ה[[מודול (מבנה אלגברי)|מודול]] (מעל <math>\mathbb Z</math>, או מרחב וקטורי מעל <math>\mathbb Q</math>) הנוצר על ידי <math>K_k(s)</math> נוצר סופית. סדרה היא <math>k</math>-אוטומטית אם ורק אם ה-<math>k</math>-גרעין שלה '''סופי'''; לכן כל סדרה <math>k</math>-אוטומטית היא <math>k</math>-רגולרית. להפך, סדרה <math>k</math>-רגולרית המקבלת מספר סופי של ערכים בלבד היא <math>k</math>-אוטומטית.
+
+אפיון שקול (אלוש ושליט): סדרה שלמה <math>s</math> היא <math>k</math>-רגולרית אם ורק אם יש <math>d\ge1</math>, וקטורים <math>u,v\in\mathbb Z^d</math> ומטריצות <math>A_0,\dots,A_{k-1}\in\mathbb Z^{d\times d}</math> כך ש-
+:<math>s(n)=u^TA_{i_0}A_{i_1}\cdots A_{i_m}v,</math>
+כאשר <math>i_m\cdots i_1i_0</math> הוא הייצוג של <math>n</math> בבסיס <math>k</math>.
+
+== דוגמאות ==
+* '''סכום הספרות הבינאריות''' <math>s_2(n)</math>: אם <math>0\le b\lt2^i</math> אז <math>s_2(2^in+b)=s_2(n)+s_2(b)</math>, ולכן כל איבר בגרעין הוא צירוף לינארי של <math>s_2</math> ושל הסדרה הקבועה 1. זו דוגמה אב-טיפוסית של סדרה 2-רגולרית.
+* '''סדרת הסרגל''' <math>\nu_2(n+1)</math> – המעריך של 2 ב-<math>n+1</math> – היא 2-רגולרית.
+* '''הסדרה הדיאטומית של שטרן''', <math>s(0)=0</math>, <math>s(1)=1</math>, <math>s(2n)=s(n)</math>, <math>s(2n+1)=s(n)+s(n+1)</math>: הגרעין שלה אינסופי, אבל הוא פורש מרחב בן שני ממדים, הנפרש על ידי <math>s(n)</math> ו-<math>s(n+1)</math>. היחסים <math>s(n)/s(n+1)</math> מונים את כל הרציונליים האי-שליליים, כל אחד פעם אחת (ראו [[עץ שטרן–ברוקו]]).
+* [[הקבוע של פרואה–תואה–מורס|סדרת תואה–מורס]] היא 2-אוטומטית, ולכן 2-רגולרית; הגרעין שלה מורכב משתי סדרות בלבד, הסדרה עצמה והמשלימה שלה.
+* כל פולינום בעל ערכים שלמים <math>p(n)</math> הוא <math>k</math>-רגולרי לכל <math>k</math>.
+* סדרה <math>k</math>-רגולרית גדלה לכל היותר באופן פולינומי, <math>s(n)=O(n^c)</math>; לכן, למשל, <math>n!</math> אינה <math>k</math>-רגולרית.
+
+== תכונות ==
+הסדרות ה-<math>k</math>-רגולריות סגורות לחיבור, לכפל איבר-איבר ולמכפלת קושי, והן יוצרות חוג. סדרה היא <math>k</math>-רגולרית אם ורק אם היא <math>k^m</math>-רגולרית, לכל <math>m\ge1</math>.
+
+== חישוב ==
+בפועל אפשר לבדוק רגולריות באופן ניסויי: מחשבים את הדרגה של המרחב הנפרש על ידי איברי הגרעין (כווקטורים קטועים ארוכים). עבור סדרה רגולרית הדרגה מתייצבת, ואילו עבור סדרה שאינה רגולרית היא ממשיכה לגדול. החישוב שלהלן נותן את הדרגות הסופיות: 2 עבור <math>s_2(n)</math>, 2 עבור סדרת הסרגל, 2 עבור שטרן, 2 עבור תואה–מורס, 3 עבור <math>n^2</math>; ואילו עבור <math>n!</math> הדרגה גדלה עם רמת הגרעין – 3, 7, 15, 31, 63 – כלומר כל איברי הגרעין בלתי תלויים, כצפוי (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import factorial
+from sympy import Matrix
+
+P = 2 ** 61 - 1                               # ranks are computed modulo a large prime
+N = 64                                        # truncation length of each kernel sequence
+
+def rank_mod_p(rows):
+    rows = [[x % P for x in r] for r in rows]
+    rank, col = 0, 0
+    while rank < len(rows) and col < N:
+        piv = next((i for i in range(rank, len(rows)) if rows[i][col]), None)
+        if piv is not None:
+            rows[rank], rows[piv] = rows[piv], rows[rank]
+            inv = pow(rows[rank][col], -1, P)
+            for i in range(len(rows)):
+                if i != rank and rows[i][col]:
+                    c = rows[i][col] * inv % P
+                    rows[i] = [(a - c * b) % P for a, b in zip(rows[i], rows[rank])]
+            rank += 1
+        col += 1
+    return rank
+
+def kernel_rank(f, k=2, levels=5):
+    """rank of the span of { (f(k^e n + r))_{n < N} : e <= levels, 0 <= r < k^e }"""
+    return rank_mod_p([[f(k ** e * n + r) for n in range(N)] for e in range(levels + 1) for r in range(k ** e)])
+
+s2 = lambda n: bin(n).count("1")
+ruler = lambda n: ((n + 1) & -(n + 1)).bit_length() - 1
+stern_cache = {0: 0, 1: 1}
+def stern(n):
+    if n not in stern_cache:
+        stern_cache[n] = stern(n // 2) if n % 2 == 0 else stern(n // 2) + stern(n // 2 + 1)
+    return stern_cache[n]
+thue_morse = lambda n: bin(n).count("1") % 2
+square = lambda n: n * n
+
+for name, f in [("s_2(n)", s2), ("ruler", ruler), ("Stern", stern), ("Thue-Morse", thue_morse), ("n^2", square)]:
+    print("%-11s kernel ranks for levels 1..5:" % name, [kernel_rank(f, levels=e) for e in range(1, 6)])
+print("n!          kernel ranks for levels 1..5:", [kernel_rank(factorial, levels=e) for e in range(1, 6)])
+
+# matrix representation of s_2: s_2(n) = u^T A_{i0} ... A_{im} v  over the binary digits of n
+A = {0: Matrix([[1, 0], [0, 1]]), 1: Matrix([[1, 0], [1, 1]])}
+u, v = Matrix([0, 1]), Matrix([1, 0])
+def s2_matrix(n):
+    M = Matrix.eye(2)
+    for bit in bin(n)[2:]:
+        M = A[int(bit)] * M
+    return (u.T * M * v)[0]
+print("matrix form agrees with s_2 for n < 200:", all(s2_matrix(n) == s2(n) for n in range(200)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+s_2(n)      kernel ranks for levels 1..5: [2, 2, 2, 2, 2]
+ruler       kernel ranks for levels 1..5: [2, 2, 2, 2, 2]
+Stern       kernel ranks for levels 1..5: [2, 2, 2, 2, 2]
+Thue-Morse  kernel ranks for levels 1..5: [2, 2, 2, 2, 2]
+n^2         kernel ranks for levels 1..5: [2, 3, 3, 3, 3]
+n!          kernel ranks for levels 1..5: [3, 7, 15, 31, 63]
+matrix form agrees with s_2 for n < 200: True
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
