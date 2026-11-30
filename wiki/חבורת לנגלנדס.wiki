@@ -1,4 +1,4 @@
-ב[[מתמטיקה]], '''חבורת לנגלנדס''' (באנגלית: '''Langlands group''') היא חבורה משוערת <math>L_F</math>, המוצמדת לכל שדה מקומי או גלובלי <math>F</math>, ובעלת תכונות דומות לאלה של חבורת וייל. אין לבלבל אותה עם החבורה הדואלית של לנגלנדס. רוברט קוטוויץ קרא לה על שם רוברט לנגלנדס.{{הערה|<span dir="ltr">R. Kottwitz, Stable trace formula: cuspidal tempered terms, Duke Mathematical Journal 51 (1984), no. 3, 611–650.</span>|כיווון=שמאל}} בניסוח של קוטוויץ, חבורת לנגלנדס צריכה להיות הרחבה של חבורת וייל על ידי חבורה קומפקטית.
+ב[[מתמטיקה]], '''חבורת לנגלנדס''' (באנגלית: '''Langlands group''') היא חבורה משוערת <math>L_F</math>, המוצמדת לכל שדה מקומי או גלובלי <math>F</math>, ובעלת תכונות דומות לאלה של [[חבורת וייל]]. אין לבלבל אותה עם [[החבורה הדואלית של לנגלנדס]]. רוברט קוטוויץ קרא לה על שם רוברט לנגלנדס.{{הערה|<span dir="ltr">R. Kottwitz, Stable trace formula: cuspidal tempered terms, Duke Mathematical Journal 51 (1984), no. 3, 611–650.</span>|כיווון=שמאל}} בניסוח של קוטוויץ, חבורת לנגלנדס צריכה להיות הרחבה של חבורת וייל על ידי חבורה קומפקטית.
 
 כאשר <math>F</math> שדה מקומי ארכימדי, <math>L_F</math> היא חבורת וייל של <math>F</math>; כאשר <math>F</math> מקומי לא ארכימדי, <math>L_F</math> היא המכפלה של חבורת וייל <math>W_F</math> ב-<math>\mathrm{SU}(2)</math>. כאשר <math>F</math> גלובלי, קיומה של <math>L_F</math> עדיין משוער, אם כי ג'יימס ארתור נתן לה תיאור משוער.{{הערה|<span dir="ltr">J. Arthur, A note on the automorphic Langlands group, Canadian Mathematical Bulletin 45 (2002), no. 4, 466–482.</span>|כיווון=שמאל}} התאמת לנגלנדס עבור <math>F</math> היא התאמה "טבעית" בין ההצגות המרוכבות האי-פריקות ה-<math>n</math>-ממדיות של <math>L_F</math> לבין (במקרה הגלובלי) ההצגות האוטומורפיות החודיות של <math>\mathrm{GL}_n(\mathbb A_F)</math>, כאשר <math>\mathbb A_F</math> חוג האדלים של <math>F</math>.{{הערה|<span dir="ltr">R. P. Langlands, Automorphic representations, Shimura varieties, and motives. Ein Märchen, in: A. Borel, W. Casselman (eds.), Automorphic Forms, Representations and L-functions, Proceedings of Symposia in Pure Mathematics 33, American Mathematical Society (1979), 205–246.</span>|כיווון=שמאל}}
 
@@ -40,6 +40,10 @@ q = 5, sp(3): eigenvalues of r(Frob) [1/5, 1, 5];  r N r^-1 = |Frob| N: True
 q = 5, sp(4): eigenvalues of r(Frob) [sqrt(5)/25, sqrt(5)/5, sqrt(5), 5*sqrt(5)];  r N r^-1 = |Frob| N: True
 q = 5, sp(5): eigenvalues of r(Frob) [1/25, 1/5, 1, 5, 25];  r N r^-1 = |Frob| N: True
 </pre></div>
+
+== ראו גם ==
+* [[השערות לנגלנדס המקומיות]]
+* [[חבורת וייל]]
 
 == הערות שוליים ==
 {{הערות שוליים}}
