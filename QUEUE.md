@@ -901,7 +901,7 @@ Additive number theory:
 - [ ] Gillies' conjecture
 - [ ] Grothendieck–Katz p-curvature conjecture
 - [ ] Manin conjecture
-- [ ] Newman–Shanks–Williams prime
+- [x] Newman–Shanks–Williams prime
 - [ ] Odd greedy expansion
 - [x] Palindromic prime
 - [x] Pierpont prime
