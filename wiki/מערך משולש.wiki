@@ -1,0 +1,126 @@
+ב[[מתמטיקה]] ובמדעי המחשב, '''מערך משולש''' (באנגלית: '''triangular array''') של מספרים, פולינומים וכדומה הוא סדרה בעלת שני אינדקסים, שבה כל שורה ארוכה בדיוק כמו האינדקס שלה: השורה ה-<math>i</math> מכילה <math>i</math> איברים בלבד. אין לבלבל עם מטריצה משולשית.
+
+== דוגמאות ==
+דוגמאות בולטות:
+* משולש בל, שהאלכסון הימני שלו הוא [[מספרי בל]], ומספריו סופרים את ה[[חלוקה (תורת הקבוצות)|חלוקות של קבוצה]] שבהן איבר נתון הוא היחידון הגדול ביותר: האיבר ה-<math>k</math> בשורה ה-<math>m</math> הוא מספר החלוקות של <math>\{1,\ldots,m+1\}</math> שבהן <math>k+1</math> הוא היחידון (בלוק בן איבר אחד) הגדול ביותר.
+* משולש קטלן, הסופר מחרוזות של סוגריים מאוזנים: <math>C(n,k)</math> הוא מספר המחרוזות עם <math>n</math> סימני X ו-<math>k</math> סימני Y שבכל רישא שלהן יש לפחות כמה X כמו Y.
+* משולש אוילר (מספרי אוילר מהסוג הראשון), הסופר תמורות בעלות מספר נתון של עליות.
+* משולש פלויד, שבו מופיעים כל המספרים השלמים לפי הסדר.
+* [[המשולש של הוסויה]], המבוסס על מספרי פיבונאצ'י.
+* המשולש של לוזניץ', המשמש בכימיה מתמטית.
+* משולש נראיאנה, הסופר מחרוזות של סוגריים מאוזנים לפי מספר הזוגות "()" הסמוכים (ה"פסגות").
+* [[משולש פסקל]], שאיבריו הם ה[[מקדם בינומי|מקדמים הבינומיים]].
+* המשולש של קלארק.
+* ראו גם [[המשולש של דאדלי]] ו[[משולש מספרי החלוקה]].
+מערכים משולשים של שלמים שבהם כל שורה סימטרית ומתחילה ומסתיימת ב-1 נקראים לעיתים '''משולשי פסקל מוכללים'''; דוגמאות הן משולש פסקל, מספרי נראיאנה ומשולש מספרי אוילר.
+
+== הכללות ==
+מערכים משולשים יכולים להכיל גם ערכים מתמטיים שאינם מספרים; למשל, פולינומי בל יוצרים מערך משולש שבו כל איבר הוא פולינום. נחקרו גם מערכים שבהם אורך כל שורה הוא פונקציה לינארית של מספר השורה (ולא שווה לו).
+
+== שימושים ==
+שיטת רומברג משמשת להערכת ערכו של אינטגרל מסוים על ידי מילוי הערכים במשולש של מספרים: בעמודה הראשונה הערכות של כלל הטרפז עם צעדים שהולכים וקטנים, וכל איבר נוסף מתקבל מאקסטרפולציה של שני שכניו. [[התמרת בוסטרופדון]] משתמשת במערך משולש כדי להפוך סדרת שלמים אחת לאחרת; למשל, ההתמרה של <math>1,0,0,\ldots</math> נותנת את מספרי זיגזג 1, 1, 1, 2, 5, 16, 61, 272, .... באופן כללי, מערך משולש משמש לאחסון כל טבלה הממופתחת על ידי שני מספרים טבעיים <math>j\le i</math>.
+
+== מיפתוח ==
+אחסון מערך משולש במחשב דורש מיפוי מהקואורדינטות הדו-ממדיות <math>(i,j)</math> לכתובת זיכרון לינארית. אם יש לאחסן שני מערכים משולשים בגודל שווה (כמו ב[[פירוק LU]]), אפשר לשלב אותם למערך מלבני רגיל. אם יש מערך אחד בלבד, או שצריך להוסיף לו שורות בקלות, אפשר לאחסן אותו כך שהשורה ה-<math>i</math> (החל מ-0) מתחילה ב[[מספר משולשי|מספר המשולשי]] <math>T_i=i(i+1)/2</math>. בדומה למערך מלבני, נדרש כפל אחד כדי למצוא את תחילת השורה, אבל זה כפל של שני משתנים, <code>i*(i+1)/2</code>, ולכן אופטימיזציות מסוימות, כמו שימוש בסדרת הזזות וחיבורים, אינן זמינות.{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Number Triangle, MathWorld.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import permutations, product
+from math import comb
+
+def set_partitions(s):
+    if not s: yield []; return
+    first, rest = s[0], s[1:]
+    for p in set_partitions(rest):
+        for i in range(len(p)): yield p[:i] + [[first] + p[i]] + p[i + 1:]
+        yield [ [first] ] + p
+
+# Bell triangle: start with 1; each row starts with the last entry of the previous row, then add the entry above-left
+bell = [ [1] ]
+for _ in range(7):
+    r = [bell[-1][-1]]
+    for x in bell[-1]: r.append(r[-1] + x)
+    bell.append(r)
+print("Bell triangle:", bell[:5], "; Bell numbers on the diagonal:", [r[-1] for r in bell])
+# interpretation: entry k (k = 1..m) of row m counts partitions of {1..m+1} whose largest singleton is k+1
+ok = True
+for m in range(1, 7):
+    parts = list(set_partitions(list(range(1, m + 2))))
+    for k in range(1, m + 1):
+        cnt = sum(1 for p in parts if max([b[0] for b in p if len(b) == 1], default=None) == k + 1)
+        ok &= cnt == bell[m - 1][k - 1]
+print("entry k of row m = partitions of {1..m+1} whose largest singleton is k+1 (m <= 6):", ok)
+
+# Catalan's triangle: C(n, k) = number of strings of n X's and k Y's with every prefix having #X >= #Y
+cat = lambda n, k: comb(n + k, k) * (n - k + 1) // (n + 1)
+ok = all(cat(n, k) == sum(1 for w in set(permutations("X" * n + "Y" * k))
+                         if all(w[:i].count("X") >= w[:i].count("Y") for i in range(len(w) + 1)))
+         for n in range(6) for k in range(n + 1))
+print("Catalan's triangle counts balanced prefixes (n < 6):", ok, [cat(5, k) for k in range(6)])
+
+# Euler's triangle: permutations of n elements with k ascents; Narayana: Dyck words of length 2n with k peaks
+def eulerian(n): return [sum(1 for p in permutations(range(n)) if sum(p[i] < p[i + 1] for i in range(n - 1)) == k) for k in range(n)]
+def narayana(n):
+    words = [w for w in product("()", repeat=2 * n)
+             if all(w[:i].count("(") >= w[:i].count(")") for i in range(2 * n + 1)) and w.count("(") == n]
+    return [sum(1 for w in words if "".join(w).count("()") == k) for k in range(1, n + 1)]
+print("Eulerian rows:", [eulerian(n) for n in range(1, 6)])
+print("Narayana rows (by number of peaks):", [narayana(n) for n in range(1, 6)], "; formula:",
+      [[comb(n, k) * comb(n, k - 1) // n for k in range(1, n + 1)] for n in range(1, 6)])
+print("rows symmetric, starting and ending with 1:", all(r == r[::-1] and r[0] == 1 for r in [eulerian(n) for n in range(1, 7)] + [narayana(n) for n in range(1, 6)]))
+# Floyd's triangle
+f, k = [], 1
+for i in range(1, 6): f.append(list(range(k, k + i))); k += i
+print("Floyd's triangle:", f)
+
+# Romberg's method: a triangle of extrapolated trapezoid estimates
+import math
+def romberg(fn, a, b, n):
+    R = [ [(b - a) * (fn(a) + fn(b)) / 2] ]
+    for i in range(1, n):
+        h = (b - a) / 2 ** i
+        r = [R[-1][0] / 2 + h * sum(fn(a + (2 * j - 1) * h) for j in range(1, 2 ** (i - 1) + 1))]
+        for j in range(1, i + 1): r.append(r[j - 1] + (r[j - 1] - R[-1][j - 1]) / (4 ** j - 1))
+        R.append(r)
+    return R
+R = romberg(math.exp, 0, 1, 6)
+print("Romberg triangle for the integral of e^x on [0,1]: corner %.15f, e - 1 = %.15f" % (R[-1][-1], math.e - 1))
+
+# boustrophedon transform (Seidel-Entringer-Arnold triangle) of 1, 0, 0, ...: the zigzag (Euler up/down) numbers
+def boustrophedon(a):
+    T = [ [a[0]] ]; out = [a[0]]
+    for n in range(1, len(a)):
+        r = [a[n]]
+        for k in range(1, n + 1): r.append(r[-1] + T[-1][n - k])
+        T.append(r); out.append(r[-1])
+    return out
+print("boustrophedon transform of 1, 0, 0, ...:", boustrophedon([1] + [0] * 11))
+
+# storage: row i (from 0) starts at the triangular number i(i+1)/2
+idx = lambda i, j: i * (i + 1) // 2 + j
+print("linear index of (i, j), j <= i, is a bijection onto 0..T_n - 1:",
+      sorted(idx(i, j) for i in range(50) for j in range(i + 1)) == list(range(50 * 51 // 2)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Bell triangle: [[1], [1, 2], [2, 3, 5], [5, 7, 10, 15], [15, 20, 27, 37, 52]] ; Bell numbers on the diagonal: [1, 2, 5, 15, 52, 203, 877, 4140]
+entry k of row m = partitions of {1..m+1} whose largest singleton is k+1 (m <= 6): True
+Catalan's triangle counts balanced prefixes (n < 6): True [1, 5, 14, 28, 42, 42]
+Eulerian rows: [[1], [1, 1], [1, 4, 1], [1, 11, 11, 1], [1, 26, 66, 26, 1]]
+Narayana rows (by number of peaks): [[1], [1, 1], [1, 3, 1], [1, 6, 6, 1], [1, 10, 20, 10, 1]] ; formula: [[1], [1, 1], [1, 3, 1], [1, 6, 6, 1], [1, 10, 20, 10, 1]]
+rows symmetric, starting and ending with 1: True
+Floyd's triangle: [[1], [2, 3], [4, 5, 6], [7, 8, 9, 10], [11, 12, 13, 14, 15]]
+Romberg triangle for the integral of e^x on [0,1]: corner 1.718281828459045, e - 1 = 1.718281828459045
+boustrophedon transform of 1, 0, 0, ...: [1, 1, 1, 2, 5, 16, 61, 272, 1385, 7936, 50521, 353792]
+linear index of (i, j), j <= i, is a bijection onto 0..T_n - 1: True
+</pre></div>
+
+== ראו גם ==
+* [[מספר משולשי]]
+* [[משולש פסקל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קומבינטוריקה]]
+[[קטגוריה:סדרות של מספרים שלמים]]

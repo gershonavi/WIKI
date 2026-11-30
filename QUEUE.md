@@ -1120,7 +1120,7 @@ Additive number theory:
 - [x] Strong pseudoprime
 - [ ] Linear recurrence with constant coefficients
 - [x] Skolem problem
-- [ ] Triangular array
+- [x] Triangular array
 - [ ] Metaplectic group
 - [ ] Oscillator representation
 - [ ] Q-theta function
