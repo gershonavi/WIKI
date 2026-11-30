@@ -1152,7 +1152,7 @@ Additive number theory:
 - [x] Williams's p + 1 algorithm
 - [x] Primality test
 - [ ] Lucas–Lehmer–Riesel test
-- [ ] Pépin's test
+- [x] Pépin's test
 - [ ] Pocklington primality test
 - [ ] Primality certificate
 - [ ] Quadratic Frobenius test
