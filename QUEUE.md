@@ -783,7 +783,7 @@ Additive number theory:
 - [x] Perrin number
 - [x] Pi prime
 - [x] Pillai sequence
-- [ ] Poly-Bernoulli number
+- [x] Poly-Bernoulli number
 - [ ] Power of 10
 - [x] Pronic number
 - [ ] Rauzy fractal

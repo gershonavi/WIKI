@@ -1,0 +1,115 @@
+ב[[מתמטיקה]], '''מספרי פולי-ברנולי''' (באנגלית: '''Poly-Bernoulli numbers'''), המסומנים <math>B_n^{(k)}</math>, הוגדרו על ידי מסנובו קנקו ב-1997, במהלך מחקרו על ערכי זטא מרובים, באמצעות הפונקציה היוצרת המעריכית
+:<math>\frac{\operatorname{Li}_k(1-e^{-x})}{1-e^{-x}}=\sum_{n=0}^\infty B_n^{(k)}\frac{x^n}{n!},</math>
+כאשר <math>\operatorname{Li}_k(z)=\sum_{m\ge1}z^m/m^k</math> הוא ה[[פולילוגריתם]] (עבור <math>k\le0</math> זו פונקציה רציונלית). המספרים <math>B_n^{(1)}</math> הם [[מספרי ברנולי]] הרגילים, במוסכמה <math>B_1=+\tfrac12</math>.{{הערה|name=k|1=<span dir="ltr">M. Kaneko, Poly-Bernoulli numbers, Journal de Théorie des Nombres de Bordeaux 9 (1997), 221–228; Poly-Bernoulli number, English Wikipedia.</span>|כיווון=שמאל}}
+
+== נוסחאות ==
+קנקו נתן נוסחה מפורשת לכל <math>k\in\mathbb Z</math>,
+:<math>B_n^{(k)}=(-1)^n\sum_{m=0}^n(-1)^m\frac{m!\,S(n,m)}{(m+1)^k},</math>
+כאשר <math>S(n,m)</math> הם מספרי סטירלינג מהסוג השני, ושתי נוסחאות קומבינטוריות לאינדקס שלילי:
+:<math>B_n^{(-k)}=\sum_{m=0}^{\min(n,k)}(m!)^2\,S(n+1,m+1)\,S(k+1,m+1).</math>
+מכאן נובע שעבור אינדקס שלילי, מספרי פולי-ברנולי הם שלמים חיוביים, ושהם מקיימים את '''הדואליות''' <math>B_n^{(-k)}=B_k^{(-n)}</math>. הפונקציה היוצרת הכפולה שלהם היא
+:<math>\sum_{n,k\ge0}B_n^{(-k)}\frac{x^n}{n!}\frac{y^k}{k!}=\frac{e^{x+y}}{e^x+e^y-e^{x+y}}.</math>
+
+הערכים <math>B_n^{(-k)}</math> עבור <math>0\le n,k\le4</math> (סדרה A099594 ב-OEIS):
+{| class="wikitable" style="text-align:center"
+! <math>n\backslash k</math> !! 0 !! 1 !! 2 !! 3 !! 4
+|-
+! 0
+| 1 || 1 || 1 || 1 || 1
+|-
+! 1
+| 1 || 2 || 4 || 8 || 16
+|-
+! 2
+| 1 || 4 || 14 || 46 || 146
+|-
+! 3
+| 1 || 8 || 46 || 230 || 1066
+|-
+! 4
+| 1 || 16 || 146 || 1066 || 6902
+|}
+
+== פרשנות קומבינטורית ==
+מספרי פולי-ברנולי בעלי אינדקס שלילי סופרים את קבוצת '''מטריצות ה-lonesum''' בגודל <math>n\times k</math>: מטריצות 0-1 שאפשר לשחזר באופן יחיד מסכומי השורות ומסכומי העמודות שלהן. את הפרשנות הזו מצא צ'אד ברואבייקר. מאז נמצאו פרשנויות קומבינטוריות רבות נוספות – למשל, <math>B_n^{(-k)}</math> סופר גם את האוריינטציות האציקליות של הגרף הדו-צדדי השלם <math>K_{n,k}</math>.{{הערה|1=<span dir="ltr">C. Brewbaker, A combinatorial interpretation of the poly-Bernoulli numbers and two Fermat analogues, Integers 8 (2008); B. Bényi, P. Hajnal, Combinatorics of poly-Bernoulli numbers, arXiv:1510.05765; P. J. Cameron, C. A. Glass, R. U. Schumacher, Acyclic orientations and poly-Bernoulli numbers, arXiv:1412.3685.</span>|כיווון=שמאל}}
+
+החישוב שלהלן מוודא את הטבלה בשלוש דרכים – מן הפונקציה היוצרת, מן הנוסחה של קנקו ומספירה ישירה של מטריצות lonesum (עבור <math>n,k\le4</math>) ושל אוריינטציות אציקליות של <math>K_{n,k}</math> (עבור <math>n,k\le3</math>) – וגם ש-<math>B_n^{(1)}</math> הם מספרי ברנולי (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from collections import Counter
+from math import factorial
+from sympy import symbols, exp, series, Rational, bernoulli, polylog, expand_func, simplify
+from sympy.functions.combinatorial.numbers import stirling
+
+x = symbols('x')
+
+def pb_formula(n, k):
+    return (-1) ** n * sum((-1) ** m * factorial(m) * stirling(n, m) * Rational(m + 1) ** (-k) for m in range(n + 1))
+
+def pb_negative(n, k):
+    return sum(factorial(m) ** 2 * stirling(n + 1, m + 1) * stirling(k + 1, m + 1) for m in range(min(n, k) + 1))
+
+def pb_generating(n, k):
+    z = 1 - exp(-x)
+    Li = expand_func(polylog(k, z)) if k <= 0 else polylog(k, z)
+    f = simplify(Li / z)
+    return series(f, x, 0, n + 1).removeO().coeff(x, n) * factorial(n)
+
+def lonesum(n, k):
+    groups = Counter()
+    for bits in product((0, 1), repeat=n * k):
+        rows = tuple(sum(bits[i * k:(i + 1) * k]) for i in range(n))
+        cols = tuple(sum(bits[i * k + j] for i in range(n)) for j in range(k))
+        groups[(rows, cols)] += 1
+    return sum(1 for c in groups.values() if c == 1)
+
+def acyclic_orientations(n, k):
+    edges = [(i, n + j) for i in range(n) for j in range(k)]
+    count = 0
+    for orient in product((0, 1), repeat=len(edges)):
+        adj = {v: [] for v in range(n + k)}
+        for (a, b), o in zip(edges, orient):
+            (adj[a] if o else adj[b]).append(b if o else a)
+        state = [0] * (n + k)
+        def has_cycle(v):
+            state[v] = 1
+            for w in adj[v]:
+                if state[w] == 1 or (state[w] == 0 and has_cycle(w)):
+                    return True
+            state[v] = 2
+            return False
+        count += not any(state[v] == 0 and has_cycle(v) for v in range(n + k))
+    return count
+
+table = [[pb_negative(n, k) for k in range(5)] for n in range(5)]
+for n in range(5):
+    print("B_%d^(-k), k = 0..4:" % n, table[n])
+print("explicit formula agrees:", all(pb_formula(n, -k) == table[n][k] for n in range(5) for k in range(5)))
+print("generating function agrees:", all(pb_generating(n, -k) == table[n][k] for n in range(4) for k in range(4)))
+print("duality:", all(table[n][k] == table[k][n] for n in range(5) for k in range(5)))
+print("lonesum matrices agree (n,k <= 4):", all(lonesum(n, k) == table[n][k] for n in range(1, 5) for k in range(1, 5)))
+print("acyclic orientations of K_{n,k} agree (n,k <= 3):", all(acyclic_orientations(n, k) == table[n][k] for n in range(1, 4) for k in range(1, 4)))
+print("B_n^(1):", [pb_formula(n, 1) for n in range(7)], " Bernoulli (B_1 = +1/2):", [bernoulli(n) if n != 1 else Rational(1, 2) for n in range(7)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+B_0^(-k), k = 0..4: [1, 1, 1, 1, 1]
+B_1^(-k), k = 0..4: [1, 2, 4, 8, 16]
+B_2^(-k), k = 0..4: [1, 4, 14, 46, 146]
+B_3^(-k), k = 0..4: [1, 8, 46, 230, 1066]
+B_4^(-k), k = 0..4: [1, 16, 146, 1066, 6902]
+explicit formula agrees: True
+generating function agrees: True
+duality: True
+lonesum matrices agree (n,k <= 4): True
+acyclic orientations of K_{n,k} agree (n,k <= 3): True
+B_n^(1): [1, 1/2, 1/6, 0, -1/30, 0, 1/42]  Bernoulli (B_1 = +1/2): [1, 1/2, 1/6, 0, -1/30, 0, 1/42]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:קומבינטוריקה]]
