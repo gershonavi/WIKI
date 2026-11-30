@@ -1026,7 +1026,7 @@ Additive number theory:
 - [ ] Tsen rank
 - [ ] Weil's conjecture on Tamagawa numbers
 - [ ] Zilber–Pink conjecture
-- [ ] Ancient Egyptian multiplication
+- [x] Ancient Egyptian multiplication
 - [ ] Binary GCD algorithm
 - [x] Cornacchia's algorithm
 - [ ] Extended Euclidean algorithm
