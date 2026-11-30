@@ -1,0 +1,82 @@
+ב[[תורת החבורות]] וב[[תורת המספרים]], '''מספר ציקלי''' (באנגלית: '''Cyclic number''') הוא מספר טבעי <math>n</math> כך שכל [[חבורה (מבנה אלגברי)|חבורה]] מסדר <math>n</math> היא [[חבורה ציקלית|ציקלית]]; כלומר, החבורה הציקלית <math>\mathbb Z/n\mathbb Z</math> היא החבורה היחידה מסדר <math>n</math>, עד כדי איזומורפיזם. כל [[מספר ראשוני]] הוא מספר ציקלי, ולכן המספרים הציקליים הם הכללה, מנקודת המבט של תורת החבורות, של המספרים הראשוניים.{{הערה|name=wp|1=<span dir="ltr">Cyclic number (group theory), English Wikipedia; P. Pollack, Numbers which are orders only of cyclic groups, Proc. Amer. Math. Soc. 150 (2022), 515–524, arXiv:2007.09734.</span>|כיווון=שמאל}}
+
+המספרים הציקליים הראשונים הם (סדרה A003277 ב-OEIS):
+:1, 2, 3, 5, 7, 11, 13, 15, 17, 19, 23, 29, 31, 33, 35, 37, 41, 43, 47, 51, 53, 59, 61, 65, 67, 69, 71, 73, 77, 79, 83, 85, 87, 89, 91, 95, 97, …
+
+== אפיון ==
+<math>n</math> הוא מספר ציקלי אם ורק אם
+:<math>\gcd\big(n,\varphi(n)\big)=1,</math>
+כאשר <math>\varphi</math> היא [[פונקציית אוילר]]. האפיון משתמע מעבודה של [[לאונרד יוג'ין דיקסון|דיקסון]] (1905) ונוסח במפורש על ידי טיבור סלה ב-1947; כבר ג'ורג' אברם מילר תיאר אותו ב-1899 כ"ברור". באופן שקול: <math>n</math> [[מספר חופשי מריבועים|חופשי מריבועים]], ואין לו שני גורמים ראשוניים <math>p,q</math> עם <math>q\equiv1\pmod p</math>.
+
+כיוון אחד פשוט ומפורש: אם <math>\gcd(n,\varphi(n))\gt1</math>, אז קיים ראשוני <math>p</math> המחלק את <math>n</math> ואת <math>\varphi(n)</math>, ויש שתי אפשרויות:
+* <math>p^2\mid n</math>: אז <math>\mathbb Z/p\times\mathbb Z/p\times\mathbb Z/(n/p^2)</math> היא חבורה אבלית לא ציקלית מסדר <math>n</math>.
+* <math>p\mid q-1</math> עבור ראשוני <math>q\mid n</math>: אז המכפלה חצי-ישרה <math>\mathbb Z/q\rtimes\mathbb Z/p</math> היא חבורה לא אבלית מסדר <math>pq</math>, ומכפלתה הישרה ב-<math>\mathbb Z/(n/pq)</math> היא חבורה לא ציקלית מסדר <math>n</math>.
+הכיוון השני – שאם <math>\gcd(n,\varphi(n))=1</math> כל חבורה מסדר <math>n</math> ציקלית – דורש יותר: משתמשים במשפטי סילו ובמשפט ההעברה של ברנסייד כדי להראות שחבורה כזו פתירה, ואז באינדוקציה על <math>n</math>.
+
+מן האפיון נובע מיד ש-2 הוא המספר הציקלי הזוגי היחיד (אם <math>n\gt2</math> זוגי, אז <math>2\mid\varphi(n)</math>), ו-1 הוא הריבוע היחיד ביניהם.
+
+== מספרים אבליים ונילפוטנטיים ==
+הכללות קרובות הן '''המספרים האבליים''' – <math>n</math> שכל חבורה מסדרו [[חבורה אבלית|אבלית]] – ו'''המספרים הנילפוטנטיים''' – <math>n</math> שכל חבורה מסדרו [[חבורה נילפוטנטית|נילפוטנטית]]. יש להם אפיונים דומים במונחי הפירוק לגורמים: <math>n=p_1^{a_1}\cdots p_k^{a_k}</math> נילפוטנטי אם ורק אם <math>p_i^j\not\equiv1\pmod{p_l}</math> לכל <math>i,l</math> ולכל <math>1\le j\le a_i</math>; הוא אבלי אם בנוסף כל <math>a_i\le2</math>; והוא ציקלי אם בנוסף כל <math>a_i=1</math>.
+
+== התפלגות ==
+יהי <math>C(x)</math> מספר המספרים הציקליים שאינם עולים על <math>x</math>. פאל ארדש הוכיח ב-1948 ש-
+:<math>C(x)\sim\frac{e^{-\gamma}\,x}{\log\log\log x},</math>
+כאשר <math>\gamma</math> הוא [[קבוע אוילר-מסקרוני]]. בפרט, צפיפותם של המספרים הציקליים היא אפס, אבל הם "כמעט" צפופים – הרבה יותר מהראשוניים. פול פולאק הראה ב-2022 של-<math>C(x)</math> יש פיתוח אסימפטוטי בחזקות של <math>1/\log\log\log x</math>:
+:<math>C(x)=\frac{e^{-\gamma}x}{\log\log\log x}\left(1-\frac{\gamma}{\log\log\log x}+\frac{\gamma^2+\frac1{12}\pi^2}{(\log\log\log x)^2}-\cdots\right).</math>
+ההתכנסות איטית מאוד, כי <math>\log\log\log x</math> גדל לאט עד מאוד: עבור <math>x=10^8</math> הוא רק 1.06, ויש 28,488,167 מספרים ציקליים עד <math>10^8</math> – רק 0.54 מן הקירוב של ארדש (בדקנו בחישוב). היחס עולה בהדרגה: 0.38, 0.44, 0.48, 0.51, 0.53 ו-0.54 עבור <math>x=10^3,\dots,10^8</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, log, exp
+from sympy import totient, factorint, isprime
+
+cyclic = [n for n in range(1, 100) if gcd(n, int(totient(n))) == 1]
+print("cyclic numbers < 100:", cyclic)
+
+# every non-cyclic n <= 2000 has an explicit non-cyclic group of order n
+def witness(n):
+    f = factorint(n)
+    for p, e in f.items():
+        if e >= 2:
+            return "Z/%d x Z/%d x Z/%d" % (p, p, n // (p * p))
+    for p in f:
+        for q in f:
+            if (q - 1) % p == 0:
+                return "(Z/%d x| Z/%d) x Z/%d" % (q, p, n // (p * q))
+    return None
+
+bad = [n for n in range(1, 2001) if (gcd(n, int(totient(n))) == 1) == (witness(n) is not None)]
+print("n <= 2000 where the criterion and the witness disagree:", bad)
+print("witnesses: 9 ->", witness(9), "; 21 ->", witness(21), "; 39 ->", witness(39))
+
+# counting function versus Erdos's asymptotic
+X = 10 ** 6
+phi = list(range(X + 1))
+for p in range(2, X + 1):
+    if phi[p] == p:
+        for m in range(p, X + 1, p):
+            phi[m] -= phi[m] // p
+gamma = 0.5772156649015329
+count = 0
+for n in range(1, X + 1):
+    count += gcd(n, phi[n]) == 1
+    if n in (10 ** 3, 10 ** 4, 10 ** 5, 10 ** 6):
+        L = log(log(log(n)))
+        print("C(%d) = %d   ratio to e^-gamma x / logloglog x = %.4f" % (n, count, count / (exp(-gamma) * n / L)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+cyclic numbers < 100: [1, 2, 3, 5, 7, 11, 13, 15, 17, 19, 23, 29, 31, 33, 35, 37, 41, 43, 47, 51, 53, 59, 61, 65, 67, 69, 71, 73, 77, 79, 83, 85, 87, 89, 91, 95, 97]
+n <= 2000 where the criterion and the witness disagree: []
+witnesses: 9 -> Z/3 x Z/3 x Z/1 ; 21 -> (Z/7 x| Z/3) x Z/1 ; 39 -> (Z/13 x| Z/3) x Z/1
+C(1000) = 325   ratio to e^-gamma x / logloglog x = 0.3814
+C(10000) = 3114   ratio to e^-gamma x / logloglog x = 0.4424
+C(100000) = 30129   ratio to e^-gamma x / logloglog x = 0.4794
+C(1000000) = 294609   ratio to e^-gamma x / logloglog x = 0.5066
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:פונקציות אריתמטיות]]

@@ -474,7 +474,7 @@ Additive number theory:
 - [x] Covering set
 - [x] Cube (algebra)
 - [x] Cunningham number
-- [ ] Cyclic number (group theory)
+- [x] Cyclic number (group theory)
 - [ ] Deformation ring
 - [x] Digit sum
 - [x] Distribution (number theory)
