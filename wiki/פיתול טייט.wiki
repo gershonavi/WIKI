@@ -1,0 +1,96 @@
+ב[[תורת המספרים]] וב[[גאומטריה אלגברית]], '''פיתול טייט''' (באנגלית: '''Tate twist'''), הקרוי על שם ג'ון טייט, הוא פעולה על מודולי גלואה.{{הערה|<span dir="ltr">J. S. Milne, Étale Cohomology, Princeton University Press (1980), 163; P. Deligne, La conjecture de Weil I, Publ. Math. IHÉS 43 (1974), 273–307.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה, <math>G_K</math> חבורת גלואה המוחלטת שלו, ו-<math>\rho:G_K\to\operatorname{Aut}_{\mathbb Q_p}(V)</math> [[הצגה ליניארית|הצגה]] של <math>G_K</math> על [[מרחב וקטורי]] ממימד סופי <math>V</math> מעל שדה ה[[מספר p-אדי|מספרים ה-p-אדיים]] <math>\mathbb Q_p</math>, כאשר <math>p</math> שונה מהמאפיין של <math>K</math>. פיתול טייט של <math>V</math>, המסומן <math>V(1)</math>, הוא ההצגה על ה[[מכפלה טנזורית|מכפלה הטנזורית]] <math>V\otimes\mathbb Q_p(1)</math>, כאשר <math>\mathbb Q_p(1)</math> הוא ה[[קרקטר ציקלוטומי|קרקטר הציקלוטומי]] ה-p-אדי: <math>\mathbb Q_p(1)=\mathbb Z_p(1)\otimes_{\mathbb Z_p}\mathbb Q_p</math>, כאשר <math>\mathbb Z_p(1)=\varprojlim_n\mu_{p^n}</math> הוא [[מודול טייט]] של חבורת [[שורש יחידה|שורשי היחידה]] בסגור הפריד <math>K^s</math> של <math>K</math>.{{הערה|name=zp|1=<span dir="ltr">The English article identifies Q_p(1) with "the Tate module of the group of roots of unity". The Tate module lim μ_{p^n} is a free Z_p-module of rank one, Z_p(1); Q_p(1) is obtained from it by tensoring with Q_p. The construction also needs p to differ from the characteristic of K, since otherwise there are no nontrivial p-power roots of unity in K^s.</span>|כיווון=שמאל}} באופן כללי יותר, עבור שלם חיובי <math>m</math>, פיתול טייט ה-<math>m</math>-י של <math>V</math>, <math>V(m)</math>, הוא המכפלה הטנזורית של <math>V</math> עם <math>m</math> עותקים של <math>\mathbb Q_p(1)</math>. אם <math>\mathbb Q_p(-1)</math> היא ההצגה ה[[מרחב דואלי|דואלית]] ל-<math>\mathbb Q_p(1)</math>, פיתול טייט ה-<math>(-m)</math>-י מוגדר כ-
+: <math>V\otimes\mathbb Q_p(-1)^{\otimes m}.</math>
+
+== דוגמאות ==
+* '''איברי פרובניוס.''' עבור <math>K=\mathbb Q</math> וראשוני <math>\ell\ne p</math>, איבר פרובניוס האריתמטי ב-<math>\ell</math> פועל על <math>\mu_{p^n}</math> על ידי <math>\zeta\mapsto\zeta^\ell</math>. לכן הוא פועל על <math>\mathbb Q_p(1)</math> ככפל ב-<math>\ell</math>, ועל <math>\mathbb Q_p(m)</math> ככפל ב-<math>\ell^m</math> (גם עבור <math>m</math> שלילי, עם <math>\ell^{-1}\in\mathbb Z_p^\times</math>). הקוד מראה, למשל, ש-<math>[\mathbb F_2(\mu_{3^n}):\mathbb F_2]=2,6,18,54</math>, הסדר של 2 מודולו <math>3^n</math>.
+* '''קוהומולוגיה של המרחב הפרויקטיבי.''' <math>H^{2k}(\mathbb P^n)\cong\mathbb Q_p(-k)</math>, ולכן איבר פרובניוס הגאומטרי (ההופכי לאריתמטי) מעל <math>\mathbb F_q</math> פועל עליו ככפל ב-<math>q^k</math>. נוסחת העקבה של לפשץ נותנת <math>\#\mathbb P^n(\mathbb F_q)=1+q+\cdots+q^n</math>.
+* '''עקומים אליפטיים.''' [[צמד וייל]] מזהה את החזקה החיצונית העליונה של מודול טייט <math>T_p(E)</math> עם <math>\mathbb Z_p(1)</math>. לכן לפרובניוס ב-<math>\ell</math> פולינום אופייני <math>x^2-a_\ell x+\ell</math>, שהאיבר החופשי שלו הוא ערך הקרקטר הציקלוטומי, ו-<math>\#E(\mathbb F_{\ell^2})=\ell^2+1-(a_\ell^2-2\ell)</math>; הקוד בודק זאת עבור <math>y^2=x^3+x+1</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The cyclotomic character and Tate twists, seen through Frobenius elements.
+# For a prime l != p, the arithmetic Frobenius at l acts on the p-power roots of unity by zeta -> zeta^l,
+# so it acts on Z_p(1) = lim mu_{p^n} as multiplication by l, and on Q_p(m) as multiplication by l^m.
+from sympy import factorint, n_order, primerange
+
+def frob_on_mu(l, p, n):
+    """the action of Frobenius at l on mu_{p^n} = Z/p^n: the exponent it raises roots of unity to, and the
+    degree of the field F_l(mu_{p^n}) (= multiplicative order of l mod p^n)"""
+    return l % p ** n, n_order(l, p ** n)
+p = 3
+for l in (2, 5, 7):
+    print("l = %d: Frobenius acts on mu_{3^n} as zeta -> zeta^(%s) for n = 1..4; [F_l(mu_{3^n}) : F_l] =" % (l, [frob_on_mu(l, p, n)[0] for n in range(1, 5)]),
+          [frob_on_mu(l, p, n)[1] for n in range(1, 5)])
+# compatible system: the exponents form an element of Z_3 (here just the integer l), and Q_3(m) gets l^m
+print("on Q_3(2), Q_3(-1): Frobenius at 2 acts by", 2 ** 2, "and 1/2 = %s in Z_3 (mod 3^6)" % pow(2, -1, 3 ** 6))
+
+# Tate twists in cohomology: H^{2k}(P^n) = Q_p(-k), so the geometric Frobenius (inverse of the arithmetic one) acts by q^k,
+# and the Lefschetz trace formula gives #P^n(F_q) = 1 + q + ... + q^n.
+def count_projective(n, q):        # count lines through 0 in F_q^{n+1} (q prime)
+    from itertools import product
+    return sum(1 for v in product(range(q), repeat=n + 1) if any(v)) // (q - 1)
+for n, q in ((1, 5), (2, 3), (3, 2)):
+    print("#P^%d(F_%d) = %d = sum of q^k for k = 0..%d: %s" % (n, q, count_projective(n, q), n, count_projective(n, q) == sum(q ** k for k in range(n + 1))))
+
+# Elliptic curves: the Weil pairing identifies the determinant of T_p(E) with Z_p(1). Hence Frobenius at l on H^1
+# has characteristic polynomial x^2 - a_l x + l, with constant term l = the cyclotomic character, and
+# #E(F_{l^k}) = l^k + 1 - (alpha^k + beta^k) where alpha beta = l.
+def count_E(A, B, q, k=1):
+    """number of points of y^2 = x^3 + A x + B over F_{q^k} (k = 1 or 2, q prime)"""
+    if k == 1:
+        return 1 + sum(1 + (0 if (x ** 3 + A * x + B) % q == 0 else (1 if pow((x ** 3 + A * x + B) % q, (q - 1) // 2, q) == 1 else -1)) for x in range(q))
+    # F_{q^2} = F_q[i]/(i^2 - d) with d a non-residue
+    d = next(d for d in range(2, q) if pow(d, (q - 1) // 2, q) == q - 1)
+    mul = lambda u, v: ((u[0] * v[0] + d * u[1] * v[1]) % q, (u[0] * v[1] + u[1] * v[0]) % q)
+    def pw(u, e):
+        r = (1, 0)
+        while e:
+            if e & 1: r = mul(r, u)
+            u = mul(u, u); e >>= 1
+        return r
+    tot = 1
+    for x0 in range(q):
+        for x1 in range(q):
+            x = (x0, x1); f = mul(mul(x, x), x); f = ((f[0] + A * x0 + B) % q, (f[1] + A * x1) % q)
+            if f == (0, 0): tot += 1
+            else: tot += 2 if pw(f, (q * q - 1) // 2) == (1, 0) else 0
+    return tot
+A, B = 1, 1
+for l in primerange(5, 40):
+    if (4 * A ** 3 + 27 * B ** 2) % l == 0: continue
+    a = l + 1 - count_E(A, B, l)
+    N2 = count_E(A, B, l, 2)
+    print("l = %2d: a_l = %3d, #E(F_l^2) = %4d = l^2 + 1 - (a_l^2 - 2l): %s" % (l, a, N2, N2 == l * l + 1 - (a * a - 2 * l)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+l = 2: Frobenius acts on mu_{3^n} as zeta -> zeta^([2, 2, 2, 2]) for n = 1..4; [F_l(mu_{3^n}) : F_l] = [2, 6, 18, 54]
+l = 5: Frobenius acts on mu_{3^n} as zeta -> zeta^([2, 5, 5, 5]) for n = 1..4; [F_l(mu_{3^n}) : F_l] = [2, 6, 18, 54]
+l = 7: Frobenius acts on mu_{3^n} as zeta -> zeta^([1, 7, 7, 7]) for n = 1..4; [F_l(mu_{3^n}) : F_l] = [1, 3, 9, 27]
+on Q_3(2), Q_3(-1): Frobenius at 2 acts by 4 and 1/2 = 365 in Z_3 (mod 3^6)
+#P^1(F_5) = 6 = sum of q^k for k = 0..1: True
+#P^2(F_3) = 13 = sum of q^k for k = 0..2: True
+#P^3(F_2) = 15 = sum of q^k for k = 0..3: True
+l =  5: a_l =  -3, #E(F_l^2) =   27 = l^2 + 1 - (a_l^2 - 2l): True
+l =  7: a_l =   3, #E(F_l^2) =   55 = l^2 + 1 - (a_l^2 - 2l): True
+l = 11: a_l =  -2, #E(F_l^2) =  140 = l^2 + 1 - (a_l^2 - 2l): True
+l = 13: a_l =  -4, #E(F_l^2) =  180 = l^2 + 1 - (a_l^2 - 2l): True
+l = 17: a_l =   0, #E(F_l^2) =  324 = l^2 + 1 - (a_l^2 - 2l): True
+l = 19: a_l =  -1, #E(F_l^2) =  399 = l^2 + 1 - (a_l^2 - 2l): True
+l = 23: a_l =  -4, #E(F_l^2) =  560 = l^2 + 1 - (a_l^2 - 2l): True
+l = 29: a_l =  -6, #E(F_l^2) =  864 = l^2 + 1 - (a_l^2 - 2l): True
+l = 37: a_l = -10, #E(F_l^2) = 1344 = l^2 + 1 - (a_l^2 - 2l): True
+</pre></div>
+
+== ראו גם ==
+* [[קרקטר ציקלוטומי]]
+* [[מודול טייט]]
+* [[צמד וייל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

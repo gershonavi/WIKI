@@ -562,7 +562,7 @@ Additive number theory:
 - [x] Stoneham number
 - [x] Sums of powers
 - [ ] Taniyama's problems
-- [ ] Tate twist
+- [x] Tate twist
 - [x] Weyl's inequality (number theory)
 - [ ] Artin–Verdier duality
 - [ ] Ax–Kochen theorem
