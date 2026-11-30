@@ -1,0 +1,64 @@
+ב[[תורת המספרים]], [[מספר פסאודו-ראשוני|פסאודו-ראשוני]] <math>n</math> נקרא '''פסאודו-ראשוני אליפטי''' (באנגלית: '''Elliptic pseudoprime''') עבור <math>(E,P)</math>, כאשר <math>E</math> הוא [[עקום אליפטי]] המוגדר מעל שדה המספרים הרציונליים עם [[כפל מרוכב]] על ידי סדר בשדה <math>\mathbb Q(\sqrt{-d})</math>, שמשוואתו <math>y^2=x^3+ax+b</math> עם <math>a,b</math> שלמים, ו-<math>P</math> נקודה על <math>E</math>, אם [[סימן יעקובי]] מקיים <math>\left(\frac{-d}n\right)=-1</math> ו-
+:<math>(n+1)P\equiv0\pmod n.</math>
+ההגדרה נובעת מכך שאם <math>p>3</math> ראשוני עם <math>\left(\frac{-d}p\right)=-1</math> (ו-<math>E</math> בעל רדוקציה טובה ב-<math>p</math>), אז <math>p</math> אינו מתפצל בשדה הכפל המרוכב, הרדוקציה של <math>E</math> מודולו <math>p</math> היא [[עקום אליפטי על-סינגולרי|על-סינגולרית]], ומספר הנקודות של <math>E</math> מעל <math>\mathbb F_p</math> הוא בדיוק <math>p+1</math>; לכן <math>(p+1)P=0</math> לכל נקודה <math>P</math>. מספר פריק המקיים את אותו תנאי הוא פסאודו-ראשוני אליפטי.
+
+גורדון ופומרנס הראו שמספר הפסאודו-ראשוניים האליפטיים הקטנים מ-<math>X</math> חסום מלמעלה, עבור <math>X</math> גדול, על ידי{{הערה|name=gp|1=<span dir="ltr">D. M. Gordon, C. Pomerance, The distribution of Lucas and elliptic pseudoprimes, Math. Comp. 57 (1991), 825–838.</span>|כיווון=שמאל}}
+:<math>X\Big/\exp\left(\tfrac13\log X\,\log\log\log X/\log\log X\right).</math>
+
+== דוגמאות ==
+הקוד בדוגמה בודק שתי דוגמאות (על מספרים חופשיי-ריבועים <math>n</math>, באמצעות בדיקת התנאי מודולו כל גורם ראשוני של <math>n</math>):
+* העקום <math>y^2=x^3-25x</math> (עקום המספר החופף 5) עם הנקודה <math>P=(-4,6)</math> הוא בעל כפל מרוכב על ידי <math>\mathbb Z[i]</math>, כלומר <math>d=1</math>. כל ראשוני <math>p\equiv3\pmod4</math> מקיים <math>(p+1)P=0</math> מודולו <math>p</math>, ויש 164 פסאודו-ראשוניים אליפטיים עבור <math>(E,P)</math> מתחת ל-<math>10^5</math>; הראשונים הם <math>119=7\cdot17</math>, <math>287=7\cdot41</math>, <math>299=13\cdot23</math>, <math>407=11\cdot37</math>.
+* העקום <math>y^2=x^3-2</math> עם <math>P=(3,5)</math> הוא בעל כפל מרוכב על ידי <math>\mathbb Z[\tfrac{1+\sqrt{-3}}2]</math>, כלומר <math>d=3</math>. יש 132 פסאודו-ראשוניים אליפטיים מתחת ל-<math>10^5</math>; הראשונים הם <math>95=5\cdot19</math>, <math>215=5\cdot43</math>, <math>323=17\cdot19</math>, <math>335=5\cdot67</math>.
+(בדקנו בחישוב.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import isprime, factorint, jacobi_symbol
+def mul(k, P, a, p):          # k*P on y^2 = x^3 + a x + b over F_p (affine, None = point at infinity)
+    def add(P, Q):
+        if P is None: return Q
+        if Q is None: return P
+        if P[0] == Q[0] and (P[1] + Q[1]) % p == 0: return None
+        if P == Q: l = (3 * P[0] * P[0] + a) * pow(2 * P[1], -1, p) % p
+        else: l = (Q[1] - P[1]) * pow(Q[0] - P[0], -1, p) % p
+        x = (l * l - P[0] - Q[0]) % p
+        return (x, (l * (P[0] - x) - P[1]) % p)
+    R = None
+    while k:
+        if k & 1: R = add(R, P)
+        P = add(P, P); k >>= 1
+    return R
+def epsp(n, a, b, P, d):
+    # elliptic pseudoprime (squarefree n, good reduction): (-d|n) = -1 and (n+1)P = O modulo every prime factor of n
+    f = factorint(n)
+    if isprime(n) or any(e > 1 for e in f.values()) or jacobi_symbol(-d, n) != -1: return False
+    if gcd(n, 2 * 3 * (4 * a**3 + 27 * b * b)) != 1: return False
+    return all(mul(n + 1, (P[0] % p, P[1] % p), a, p) is None for p in f)
+for name, a, b, P, d in [("y^2 = x^3 - 25x, P = (-4, 6), CM by Z[i]", -25, 0, (-4, 6), 1),
+                         ("y^2 = x^3 - 2,   P = (3, 5),  CM by Z[(1+sqrt-3)/2]", 0, -2, (3, 5), 3)]:
+    assert P[1]**2 == P[0]**3 + a * P[0] + b
+    primes_ok = all(mul(p + 1, (P[0] % p, P[1] % p), a, p) is None for p in range(5, 20000)
+                    if isprime(p) and jacobi_symbol(-d, p) == -1 and (4 * a**3 + 27 * b * b) % p)
+    print(name, "| every prime p with (-d|p) = -1 satisfies (p+1)P = O:", primes_ok)
+    L = [n for n in range(9, 100000, 2) if epsp(n, a, b, P, d)]
+    print("   elliptic pseudoprimes below 10^5:", len(L), "; the first ones:", [(n, factorint(n)) for n in L[:8]])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+y^2 = x^3 - 25x, P = (-4, 6), CM by Z[i] | every prime p with (-d|p) = -1 satisfies (p+1)P = O: True
+   elliptic pseudoprimes below 10^5: 164 ; the first ones: [(119, {7: 1, 17: 1}), (287, {7: 1, 41: 1}), (299, {13: 1, 23: 1}), (407, {11: 1, 37: 1}), (671, {11: 1, 61: 1}), (779, {19: 1, 41: 1}), (851, {23: 1, 37: 1}), (899, {29: 1, 31: 1})]
+y^2 = x^3 - 2,   P = (3, 5),  CM by Z[(1+sqrt-3)/2] | every prime p with (-d|p) = -1 satisfies (p+1)P = O: True
+   elliptic pseudoprimes below 10^5: 132 ; the first ones: [(95, {5: 1, 19: 1}), (215, {5: 1, 43: 1}), (323, {17: 1, 19: 1}), (335, {5: 1, 67: 1}), (935, {5: 1, 11: 1, 17: 1}), (1007, {19: 1, 53: 1}), (1241, {17: 1, 73: 1}), (1349, {19: 1, 71: 1})]
+</pre></div>
+
+== ראו גם ==
+* [[כפל מרוכב]]
+* [[הוכחת ראשוניות בעקומים אליפטיים]]
+* [[מספר פסאודו-ראשוני של פרובניוס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:עקומים אליפטיים]]

@@ -1109,7 +1109,7 @@ Additive number theory:
 - [x] Star number
 - [x] Stella octangula number
 - [x] Tetrahedral number
-- [ ] Catalan pseudoprime
+- [x] Catalan pseudoprime
 - [ ] Elliptic pseudoprime
 - [x] Euler pseudoprime
 - [x] Euler–Jacobi pseudoprime

@@ -1,0 +1,59 @@
+ב[[מתמטיקה]], ובפרט ב[[תורת המספרים]], מספר פריק אי-זוגי <math>N</math> הוא '''פסאודו-ראשוני <math>d</math> של סומר–לוקאס''' (באנגלית: '''Somer–Lucas d-pseudoprime'''; עבור <math>d\ge1</math> נתון) אם קיימת [[סדרת לוקאס]] לא-מנוונת <math>U(P,Q)</math> עם דיסקרימיננטה <math>D=P^2-4Q</math>, כך ש-<math>\gcd(N,D)=1</math> ו'''דרגת ההופעה''' של <math>N</math> בסדרה <math>U(P,Q)</math> (האינדקס החיובי הקטן ביותר <math>k</math> שעבורו <math>N\mid U_k</math>) היא
+:<math>\frac1d\left(N-\left(\frac DN\right)\right),</math>
+כאשר <math>\left(\frac DN\right)</math> הוא [[סימן יעקובי]].{{הערה|name=som|1=<span dir="ltr">L. Somer, On Lucas d-pseudoprimes, in G. E. Bergum, A. N. Philippou, A. F. Horadam (eds.), Applications of Fibonacci Numbers, vol. 7, Springer (1998), 369–375.</span>|כיווון=שמאל}}{{הערה|name=cs|1=<span dir="ltr">W. Carlip, L. Somer, Square-free Lucas d-pseudoprimes and Carmichael-Lucas numbers, Czechoslovak Math. J. 57 (2007), 447–463.</span>|כיווון=שמאל}}
+
+המוטיבציה: עבור ראשוני <math>p</math> שאינו מחלק את <math>QD</math>, דרגת ההופעה של <math>p</math> מחלקת תמיד את <math>p-\left(\frac Dp\right)</math> (בדקנו בחישוב לראשוניים עד 400 ולפרמטרים קטנים), כך שבראשוני המנה היא מספר שלם <math>d</math>. פסאודו-ראשוני של סומר–לוקאס הוא מספר פריק שמתנהג באותו אופן.
+
+== דוגמאות ==
+בחיפוש על פני <math>1\le P\le8</math>, <math>|Q|\le8</math> ו-<math>N<1200</math> מצאנו מעט דוגמאות: <math>N=9</math> הוא פסאודו-ראשוני 2 של סומר–לוקאס עם <math>(P,Q)=(1,-4)</math> (דרגת ההופעה היא <math>4=(9-1)/2</math>), ו-<math>N=15</math> (עם <math>(1,-7)</math>) ו-<math>N=25</math> (עם <math>(1,-8)</math>) הם פסאודו-ראשוניים 4 של סומר–לוקאס. בטווח זה לא נמצאו פסאודו-ראשוניים 1 או 3.
+
+== שימושים ==
+בניגוד לפסאודו-ראשוניים הרגילים של לוקאס, אין מבחן ראשוניות יעיל ידוע המשתמש בפסאודו-ראשוניים <math>d</math> של לוקאס, ולכן לא משתמשים בהם בדרך כלל בחישובים.
+
+לורנס סומר הגדיר בעבודת הדוקטור שלו (1985) גם את '''הפסאודו-ראשוניים <math>d</math> של סומר'''; תיאור קצר שלהם מופיע אצל ריבנבוים.{{הערה|name=rib|1=<span dir="ltr">P. Ribenboim, The New Book of Prime Number Records, 3rd ed., Springer (1996), p. 117 and §2.X.D, pp. 131–132.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import isprime, jacobi_symbol
+def rank(N, P, Q):            # least k >= 1 with N | U_k(P, Q)
+    u0, u1, k = 0, 1, 1
+    while u1 % N:
+        u0, u1 = u1, (P * u1 - Q * u0) % N; k += 1
+        if k > 2 * N + 2: return None
+    return k
+def nondegenerate(P, Q):
+    return P != 0 and Q != 0 and P * P - 4 * Q != 0 and P * P not in (Q, 2 * Q, 3 * Q)   # roots' ratio not a root of unity
+def somer(N, d, R=8):
+    for P in range(1, R + 1):
+        for Q in range(-R, R + 1):
+            if not nondegenerate(P, Q): continue
+            D = P * P - 4 * Q
+            if gcd(N, D) != 1 or gcd(N, Q) != 1: continue
+            if d * rank(N, P, Q) == N - jacobi_symbol(D, N): return (P, Q)
+    return None
+for d in (1, 2, 3, 4):
+    found = [(N, somer(N, d)) for N in range(9, 1200, 2) if not isprime(N) and somer(N, d)]
+    print("Somer-Lucas %d-pseudoprimes below 1200 with 1 <= P <= 8, |Q| <= 8 (N, (P, Q)):" % d, found[:10])
+print("for a prime p and such (P, Q), the rank always divides p - (D|p):",
+      all((p - jacobi_symbol(P * P - 4 * Q, p)) % rank(p, P, Q) == 0 for p in range(3, 400) if isprime(p)
+          for P in range(1, 6) for Q in range(-5, 6) if nondegenerate(P, Q) and (P * P - 4 * Q) % p and Q % p))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Somer-Lucas 1-pseudoprimes below 1200 with 1 <= P <= 8, |Q| <= 8 (N, (P, Q)): []
+Somer-Lucas 2-pseudoprimes below 1200 with 1 <= P <= 8, |Q| <= 8 (N, (P, Q)): [(9, (1, -4))]
+Somer-Lucas 3-pseudoprimes below 1200 with 1 <= P <= 8, |Q| <= 8 (N, (P, Q)): []
+Somer-Lucas 4-pseudoprimes below 1200 with 1 <= P <= 8, |Q| <= 8 (N, (P, Q)): [(15, (1, -7)), (25, (1, -8))]
+for a prime p and such (P, Q), the rank always divides p - (D|p): True
+</pre></div>
+
+== ראו גם ==
+* [[סדרת לוקאס]]
+* [[מספר פסאודו-ראשוני של פרובניוס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:חשבון מודולרי]]

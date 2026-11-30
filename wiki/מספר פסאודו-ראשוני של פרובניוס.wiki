@@ -1,0 +1,150 @@
+ב[[תורת המספרים]], '''מספר פסאודו-ראשוני של פרובניוס''' (באנגלית: '''Frobenius pseudoprime''') הוא [[מספר פסאודו-ראשוני|פסאודו-ראשוני]] שהגדרתו נוצרה בהשראת מבחן פרובניוס הריבועי שתיאר ג'ון גרנתם בטיוטה מ-1998, שפורסמה ב-2000.{{הערה|name=g1|1=<span dir="ltr">J. Grantham, Frobenius pseudoprimes, Math. Comp. 70 (2001), 873–891; arXiv:1903.06820.</span>|כיווון=שמאל}} אפשר להגדיר פסאודו-ראשוניים של פרובניוס ביחס ל[[פולינום|פולינומים]] ממעלה 2 לפחות, אך הם נחקרו בעיקר במקרה של פולינומים ריבועיים.{{הערה|name=cp|1=<span dir="ltr">R. Crandall, C. Pomerance, Prime Numbers: A Computational Perspective, 2nd ed., Springer (2005).</span>|כיווון=שמאל}}{{הערה|name=loe|1=<span dir="ltr">D. Loebenberger, A simple derivation for the Frobenius pseudoprime test, IACR ePrint 2008/124.</span>|כיווון=שמאל}}
+
+== פסאודו-ראשוניים של פרובניוס ביחס לפולינומים ריבועיים ==
+את ההגדרה ביחס לפולינום ריבועי מתוקן <math>x^2-Px+Q</math>, שהדיסקרימיננטה שלו <math>D=P^2-4Q</math> אינה ריבוע, אפשר לנסח בעזרת [[סדרת לוקאס|סדרות לוקאס]] <math>U_n(P,Q)</math> ו-<math>V_n(P,Q)</math>. מספר פריק <math>n</math> הוא פסאודו-ראשוני של פרובניוס <math>(P,Q)</math> אם ורק אם
+# <math>\gcd(n,2QD)=1</math>,
+# <math>U_{n-\delta}(P,Q)\equiv0\pmod n</math>, ו-
+# <math>V_{n-\delta}(P,Q)\equiv2Q^{(1-\delta)/2}\pmod n</math>,
+כאשר <math>\delta=\left(\frac Dn\right)</math> הוא [[סימן יעקובי]]. כאשר תנאי (2) מתקיים, תנאי (3) שקול ל-
+:(3′) <math>V_n(P,Q)\equiv P\pmod n</math>.
+לכן אפשר להגדיר פסאודו-ראשוני של פרובניוס <math>(P,Q)</math> באופן שקול על ידי התנאים (1)–(3), או על ידי (1)–(2) ו-(3′). מכיוון שתנאים (2) ו-(3) מתקיימים בכל ראשוני המקיים את התנאי הפשוט (1), אפשר להשתמש בהם כמבחן ראשוניות הסתברותי. (אם תנאי (1) נכשל, אז או שהמחלק המשותף הגדול ביותר קטן מ-<math>n</math>, ואז הוא גורם לא-טריוויאלי ו-<math>n</math> פריק, או שהוא שווה ל-<math>n</math>, ואז יש לנסות פרמטרים <math>P,Q</math> אחרים שאינם כפולות של <math>n</math>.)
+
+== קשר לפסאודו-ראשוניים אחרים ==
+כל פסאודו-ראשוני של פרובניוס <math>(P,Q)</math> הוא גם
+* פסאודו-ראשוני של לוקאס עם הפרמטרים <math>(P,Q)</math>, כי זה מוגדר על ידי התנאים (1) ו-(2);{{הערה|name=rot|1=<span dir="ltr">A. Rotkiewicz, Lucas and Frobenius pseudoprimes, Ann. Math. Silesianae 17 (2003), 17–39.</span>|כיווון=שמאל}}
+* פסאודו-ראשוני של דיקסון עם הפרמטרים <math>(P,Q)</math>, כי זה מוגדר על ידי התנאים (1) ו-(3′);
+* [[מספר פסאודו-ראשוני של פרמה|פסאודו-ראשוני של פרמה]] לבסיס <math>|Q|</math> כאשר <math>|Q|>1</math>.
+אף אחת מהטענות ההפוכות אינה נכונה, ולכן הפסאודו-ראשוניים של פרובניוס <math>(P,Q)</math> הם תת-קבוצה ממש של כל אחת מהקבוצות האלה. יתרה מזו, עבור אותם פרמטרים, מספר פריק הוא פסאודו-ראשוני של פרובניוס אם ורק אם הוא גם פסאודו-ראשוני של לוקאס וגם פסאודו-ראשוני של דיקסון; כלומר קבוצת הפסאודו-ראשוניים של פרובניוס היא החיתוך של שתי הקבוצות.
+
+אף שכל פסאודו-ראשוני של פרובניוס <math>(P,Q)</math> הוא פסאודו-ראשוני של לוקאס, הוא אינו בהכרח פסאודו-ראשוני חזק של לוקאס. למשל, 6721 הוא הפסאודו-ראשוני הראשון של פרובניוס עבור <math>(P,Q)=(1,-1)</math> שאינו פסאודו-ראשוני חזק של לוקאס. כל פסאודו-ראשוני של פרובניוס ביחס ל-<math>x^3-x-1</math> הוא גם פסאודו-ראשוני מוגבל של פרין, וטענות דומות נכונות לפולינומים ממעלה שלישית אחרים מהצורה <math>x^3-rx^2+sx-1</math>.{{הערה|name=g1}}
+
+== דוגמאות ==
+הפסאודו-ראשוניים של פרובניוס ביחס לפולינום פיבונאצ'י <math>x^2-x-1</math> נקבעים בעזרת [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]] <math>F_n=U_n(1,-1)</math> ו[[מספרי לוקאס]] <math>L_n=V_n(1,-1)</math>. הם יוצרים את הסדרה
+:4181, 5777, 6721, 10877, 13201, 15251, 34561, 51841, 64079, 64681, 67861, 68251, 75077, 90061, 96049, 97921, 100127, ... (A212424).
+אף ש-323 הוא הפסאודו-ראשוני הראשון של לוקאס ביחס ל-<math>x^2-x-1</math>, הפסאודו-ראשוני הראשון של פרובניוס ביחס לאותו פולינום הוא 4181. (גרנתם ציין שזהו 5777, אך כמה מחברים העירו שזו טעות, ו-5777 הוא הפסאודו-ראשוני הראשון עם <math>\left(\frac5n\right)=-1</math> עבור פולינום זה.{{הערה|name=cp}})
+
+הפסאודו-ראשוניים של פרובניוס ביחס ל-<math>x^2-3x-1</math> נקבעים בעזרת סדרת לוקאס <math>(3,-1)</math>:
+:119, 649, 1189, 4187, 12871, 14041, 16109, 23479, 24769, 28421, 31631, 34997, 38503, 41441, 48577, ... (A327655).
+כאן הפסאודו-ראשוני הראשון של פרובניוס, 119, הוא גם הפסאודו-ראשוני הראשון של לוקאס ביחס לאותו פולינום, ו-<math>\left(\frac{13}{119}\right)=-1</math>.
+
+לפולינום <math>x^2-3x-5</math>, כלומר <math>(P,Q)=(3,-5)</math>, יש פסאודו-ראשוניים דלילים בהרבה: 13333, 44801, 486157, 1615681, 3125281, 4219129, 9006401, 12589081, ...; רק שלושה מהם קטנים מ-500000. כל איבר בסדרה זו הוא פסאודו-ראשוני של פרמה לבסיס 5 וגם פסאודו-ראשוני של לוקאס <math>(3,-5)</math>, אך ההפך אינו נכון: 642001 הוא גם psp-5 וגם פסאודו-ראשוני של לוקאס <math>(3,-5)</math>, אבל אינו פסאודו-ראשוני של פרובניוס <math>(3,-5)</math>.{{הערה|name=14209|1=בערך האנגלי מובאת גם הדוגמה 14209 כפסאודו-ראשוני של לוקאס <math>(1,-3)</math> שאינו פסאודו-ראשוני של פרמה לבסיס 3. אולם <math>14209=13\cdot1093</math> והדיסקרימיננטה היא <math>D=13</math>, כך שתנאי <math>\gcd(n,2QD)=1</math> אינו מתקיים; 14209 מקיים <math>U_{n-\delta}\equiv0</math> (עם <math>\delta=0</math>) רק אם מוותרים על תנאי זה (בדקנו בחישוב).}}
+
+== פסאודו-ראשוניים חזקים של פרובניוס ==
+מוגדרים גם פסאודו-ראשוניים חזקים של פרובניוס;{{הערה|name=g1}} פרטים על המימוש לפולינומים ריבועיים מופיעים אצל קרנדל ופומרנס.{{הערה|name=cp}} בהגבלה <math>\delta=-1</math> ו-<math>Q\ne\pm1</math>, באייה, פיורי ווגסטף הראו כיצד לבחור <math>P</math> ו-<math>Q</math> כך שיש רק חמישה מספרים פריקים אי-זוגיים הקטנים מ-<math>10^{15}</math> שעבורם (3) מתקיים, כלומר <math>V_{n+1}\equiv2Q\pmod n</math>.{{הערה|name=bfw|1=<span dir="ltr">R. Baillie, A. Fiori, S. S. Wagstaff Jr., Strengthening the Baillie-PSW primality test, Math. Comp. 90 (2021), 1931–1955.</span>|כיווון=שמאל}}
+
+== מבחני פסאודו-ראשוניות ==
+אפשר להשתמש בתנאים המגדירים פסאודו-ראשוני של פרובניוס לבדיקת ראשוניות הסתברותית של מספר נתון <math>n</math>. לעיתים קרובות מבחנים כאלה אינם משתמשים בפרמטרים קבועים, אלא בוחרים אותם בדרך מסוימת התלויה ב-<math>n</math>, כדי להקטין את שיעור התוצאות החיוביות השגויות. בעקבות רעיונות בחירת הפרמטרים של באייה ווגסטף (1980), שהם חלק ממבחן באייה–PSW,{{הערה|name=bw|1=<span dir="ltr">R. Baillie, S. S. Wagstaff Jr., Lucas pseudoprimes, Math. Comp. 35 (1980), 1391–1417.</span>|כיווון=שמאל}} ושימשו את גרנתם במבחן פרובניוס הריבועי,{{הערה|name=g2|1=<span dir="ltr">J. Grantham, A probable prime test with high confidence, J. Number Theory 72 (1998), 32–47.</span>|כיווון=שמאל}} אפשר לבנות מבחנים ריבועיים טובים עוד יותר. בפרט, הוכח שבחירת פרמטרים מבין אי-השאריות הריבועיות מודולו <math>n</math> (לפי סימן יעקובי) נותנת מבחנים חזקים בהרבה, וזו אחת הסיבות להצלחת מבחן באייה–PSW. למשל, עבור הפרמטרים <math>(P,2)</math>, כאשר <math>P</math> הוא המספר האי-זוגי הראשון המקיים <math>\left(\frac Dn\right)=-1</math>, אין פסאודו-ראשוניים מתחת ל-<math>2^{64}</math>.
+
+מבחן נוסף הוצע על ידי חשין.{{הערה|name=kh|1=<span dir="ltr">S. Khashin, Counterexamples for Frobenius primality test, arXiv:1307.7920 (2013).</span>|כיווון=שמאל}} עבור מספר <math>n</math> שאינו ריבוע, מחשבים תחילה פרמטר <math>c</math>, הראשוני האי-זוגי הקטן ביותר שעבורו <math>\left(\frac cn\right)=-1</math>, ואז בודקים את השקילות
+:<math>(1+\sqrt c)^n\equiv1-\sqrt c\pmod n</math>
+בחוג <math>\mathbb Z[\sqrt c]/n</math>.{{הערה|name=khs|1=בערך האנגלי השקילות כתובה <math>(1+c)^n\equiv(1-c)\pmod n</math>, בלי שורש ריבועי. בצורה זו היא אינה נכונה גם לראשוניים (למשל <math>n=7</math>, <math>c=3</math>: <math>4^7\equiv4\not\equiv-2</math>); הנוסח הנכון, כמו במאמרו של חשין, הוא עם <math>\sqrt c</math>.}} כל הראשוניים עוברים מבחן זה, ומספר פריק עובר אותו אם ורק אם הוא פסאודו-ראשוני של פרובניוס עבור <math>(P,Q)=(2,1-c)</math>. (בדקנו בחישוב את השקילות של שני התנאים עבור כ-20000 זוגות <math>(n,c)</math>, וש<math>n</math> פריק אי-זוגי שאינו ריבוע וקטן מ-<math>10^5</math> אינו עובר את המבחן.) חשין מציין שלא נמצא פסאודו-ראשוני למבחן שלו, ומראה שכל פסאודו-ראשוני כזה הקטן מ-<math>2^{60}</math> חייב להיות בעל גורם הקטן מ-19 או לקיים <math>c>128</math>.
+
+== תכונות ==
+העלות החישובית של מבחן הפסאודו-ראשוניות של פרובניוס ביחס לפולינומים ריבועיים היא בערך פי שלושה מעלות של מבחן פסאודו-ראשוניות חזק (סבב אחד של [[אלגוריתם מילר-רבין|מבחן מילר–רבין]]), פי 1.5 מעלות של מבחן לוקאס, ומעט יותר ממבחן באייה–PSW.
+
+מבחן פרובניוס הריבועי חזק יותר ממבחן לוקאס. למשל, 1763 הוא פסאודו-ראשוני של לוקאס עבור <math>(P,Q)=(3,-1)</math>, כי <math>U_{1764}(3,-1)\equiv0\pmod{1763}</math>, והוא עובר גם את שלב יעקובי, כי <math>\left(\frac{13}{1763}\right)=-1</math>, אבל הוא נכשל במבחן פרובניוס ביחס ל-<math>x^2-3x-1</math>.
+
+אף שלמבחן פרובניוס הריבועי עצמו אין חסמי שגיאה פורמליים מעבר לאלה של מבחן לוקאס, אפשר לבסס עליו שיטות עם חסמי שגיאה קטנים בהרבה (אלה דורשים צעדים, דרישות וחישוב נוספים). מבחן פרובניוס הריבועי של גרנתם, בתוספת תנאים אחרים, הוא בעל חסם <math>\tfrac1{7710}</math>.{{הערה|name=g2}} מילר הציע ב-2001 את מבחן MQFT עם חסם של בעיקרו <math>\tfrac1{131040^t}</math>; דמגרד ופרנדסן הציעו ב-2003 את EQFT עם חסם של בעיקרו <math>\tfrac{256}{331776^t}</math>; וזייזן הציע ב-2005 את SQFT עם חסם <math>\tfrac1{4096^t}</math> ואת SQFT3 עם חסם <math>\tfrac{16}{336442^t}</math>. בהינתן אותו מאמץ חישובי, הם נותנים חסמים טובים יותר במקרה הגרוע מאשר מבחן מילר–רבין הנפוץ.
+(כל הסדרות והדוגמאות המספריות נבדקו בחישוב, פרט לאיברי סדרת <math>(3,-5)</math> שמעל <math>5\cdot10^6</math>.)
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import isprime, jacobi_symbol
+def xpow(k, P, Q, n):
+    # x^k mod (x^2 - P x + Q) over Z/n, returned as (a, b) meaning a x + b; then U_k = a and V_k = a P + 2 b
+    ra, rb, ba, bb = 0, 1 % n, 1, 0
+    while k:
+        if k & 1:   # (ra x + rb)(ba x + bb), x^2 = P x - Q
+            t = ra * ba
+            ra, rb = (t * P + ra * bb + rb * ba) % n, (rb * bb - t * Q) % n
+        t = ba * ba
+        ba, bb = (t * P + 2 * ba * bb) % n, (bb * bb - t * Q) % n
+        k >>= 1
+    return ra, rb
+U = lambda k, P, Q, n: xpow(k, P, Q, n)[0]
+V = lambda k, P, Q, n: (lambda a, b: (a * P + 2 * b) % n)(*xpow(k, P, Q, n))
+def lucas(n, P, Q):
+    D = P * P - 4 * Q
+    return gcd(n, 2 * Q * D) == 1 and U(n - jacobi_symbol(D, n), P, Q, n) == 0
+def dickson(n, P, Q):
+    D = P * P - 4 * Q
+    return gcd(n, 2 * Q * D) == 1 and V(n, P, Q, n) == P % n
+def frobenius(n, P, Q):
+    D = P * P - 4 * Q
+    if gcd(n, 2 * Q * D) != 1: return False
+    d = int(jacobi_symbol(D, n))
+    return U(n - d, P, Q, n) == 0 and V(n - d, P, Q, n) == 2 * pow(Q, (1 - d) // 2, n) % n
+def strong_lucas(n, P, Q):
+    D = P * P - 4 * Q
+    m, s = n - jacobi_symbol(D, n), 0
+    while m % 2 == 0: m //= 2; s += 1
+    return U(m, P, Q, n) == 0 or any(V(m << r, P, Q, n) == 0 for r in range(s))
+comp = lambda n: n > 1 and not isprime(n)
+print("all primes p > 5 pass (conditions 2, 3) and (2, 3'):", all(frobenius(p, P, Q) and dickson(p, P, Q) for p in range(7, 3000) if isprime(p)
+      for P, Q in [(1, -1), (3, -1), (3, -5), (2, 3), (5, 7)] if gcd(p, 2 * Q * (P * P - 4 * Q)) == 1))
+F11 = [n for n in range(3, 500000, 2) if comp(n) and frobenius(n, 1, -1)]
+print("Frobenius (1,-1) pseudoprimes below 500000:", F11)
+print("conditions (1-3) <=> (1-2) and (3'), and Frobenius = Lucas and Dickson (odd composites < 2*10^5, several (P, Q)):",
+      all(frobenius(n, P, Q) == (lucas(n, P, Q) and dickson(n, P, Q)) for n in range(9, 200000, 2) if comp(n)
+          for P, Q in [(1, -1), (3, -1), (3, -5), (1, -3)]))
+print("first Lucas (1,-1) pseudoprime:", next(n for n in range(9, 10**5, 2) if comp(n) and lucas(n, 1, -1)),
+      "; first Frobenius (1,-1) pseudoprime with (5|n) = -1:", next(n for n in F11 if jacobi_symbol(5, n) == -1))
+print("6721: Frobenius (1,-1):", frobenius(6721, 1, -1), "; strong Lucas:", strong_lucas(6721, 1, -1))
+F31 = [n for n in range(3, 500000, 2) if comp(n) and frobenius(n, 3, -1)]
+print("Frobenius (3,-1) pseudoprimes below 500000:", F31[:30], "...")
+print("first Lucas (3,-1) pseudoprime:", next(n for n in range(9, 10**5, 2) if comp(n) and lucas(n, 3, -1)), "; (13|119) =", jacobi_symbol(13, 119))
+F35 = [n for n in range(3, 5 * 10**6, 2) if comp(n) and frobenius(n, 3, -5)]
+print("Frobenius (3,-5) pseudoprimes below 5*10^6:", F35, "; all Fermat psp-5 and Lucas (3,-5):", all(pow(5, n - 1, n) == 1 and lucas(n, 3, -5) for n in F35))
+print("642001: psp-5:", pow(5, 642000, 642001) == 1, "; Lucas (3,-5):", lucas(642001, 3, -5), "; Frobenius (3,-5):", frobenius(642001, 3, -5))
+print("14209: Lucas (1,-3):", lucas(14209, 1, -3), "; Fermat psp-3:", pow(3, 14208, 14209) == 1)
+print("Frobenius (P, Q) pseudoprimes are Fermat pseudoprimes to base |Q| (|Q| > 1):", all(pow(3, n - 1, n) == 1 for n in [m for m in range(9, 200000, 2) if comp(m) and frobenius(m, 1, -3)]))
+print("1763: Lucas (3,-1):", lucas(1763, 3, -1), " U_1764 = 0:", U(1764, 3, -1, 1763) == 0, " (13|1763) =", jacobi_symbol(13, 1763), " Frobenius:", frobenius(1763, 3, -1))
+# Khashin: (1 + sqrt c)^n = 1 - sqrt c in Z[sqrt c]/n  <=>  Frobenius (2, 1 - c)
+def khashin(n, c):
+    a, b, ra, rb, k = 1, 1, 1, 0, n          # (a + b sqrt c)^k
+    while k:
+        if k & 1: ra, rb = (ra * a + rb * b * c) % n, (ra * b + rb * a) % n
+        a, b = (a * a + b * b * c) % n, 2 * a * b % n
+        k >>= 1
+    return ra == 1 % n and rb == (-1) % n
+pairs = [(n, c) for n in range(9, 20000, 2) if comp(n) for c in (3, 5, 7, 11, 13, 17, 19, 23) if jacobi_symbol(c, n) == -1 and gcd(n, 2 * c * (c - 1)) == 1]
+both = [(n, c) for n, c in pairs if khashin(n, c)]
+print("Khashin's congruence <=> Frobenius (2, 1-c), for", len(pairs), "pairs (n, c):", all(khashin(n, c) == frobenius(n, 2, 1 - c) for n, c in pairs), "; composites passing:", both[:6])
+least_c = lambda n: next(c for c in range(3, 10**6, 2) if isprime(c) and jacobi_symbol(c, n) == -1)
+print("the version without square root fails already for the prime 7 (c = 3):", pow(1 + 3, 7, 7), "vs", (1 - 3) % 7, "; with sqrt(3):", khashin(7, 3))
+print("with c the least odd prime with (c|n) = -1, no odd composite non-square n < 10^5 passes:",
+      not any(khashin(n, least_c(n)) for n in range(9, 10**5, 2) if comp(n) and int(n**0.5)**2 != n and gcd(n, 2 * least_c(n) * (least_c(n) - 1)) == 1))
+print("14209 = 13 * 1093 shares the factor 13 with D = 13: (13|14209) = 0 and U_14209(1,-3) = 0 mod 14209:", U(14209, 1, -3, 14209) == 0,
+      "; so it is a Lucas (1,-3) pseudoprime only if the condition gcd(n, D) = 1 is dropped")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+all primes p > 5 pass (conditions 2, 3) and (2, 3'): True
+Frobenius (1,-1) pseudoprimes below 500000: [4181, 5777, 6721, 10877, 13201, 15251, 34561, 51841, 64079, 64681, 67861, 68251, 75077, 90061, 96049, 97921, 100127, 113573, 118441, 146611, 161027, 162133, 163081, 186961, 197209, 219781, 231703, 252601, 254321, 257761, 268801, 272611, 283361, 302101, 303101, 330929, 399001, 430127, 433621, 438751, 489601]
+conditions (1-3) <=> (1-2) and (3'), and Frobenius = Lucas and Dickson (odd composites < 2*10^5, several (P, Q)): True
+first Lucas (1,-1) pseudoprime: 323 ; first Frobenius (1,-1) pseudoprime with (5|n) = -1: 5777
+6721: Frobenius (1,-1): True ; strong Lucas: False
+Frobenius (3,-1) pseudoprimes below 500000: [119, 649, 1189, 4187, 12871, 14041, 16109, 23479, 24769, 28421, 31631, 34997, 38503, 41441, 48577, 50545, 56279, 58081, 59081, 61447, 75077, 91187, 95761, 96139, 116821, 127937, 146329, 148943, 150281, 157693] ...
+first Lucas (3,-1) pseudoprime: 119 ; (13|119) = -1
+Frobenius (3,-5) pseudoprimes below 5*10^6: [13333, 44801, 486157, 1615681, 3125281, 4219129] ; all Fermat psp-5 and Lucas (3,-5): True
+642001: psp-5: True ; Lucas (3,-5): True ; Frobenius (3,-5): False
+14209: Lucas (1,-3): False ; Fermat psp-3: False
+Frobenius (P, Q) pseudoprimes are Fermat pseudoprimes to base |Q| (|Q| > 1): True
+1763: Lucas (3,-1): True  U_1764 = 0: True  (13|1763) = -1  Frobenius: False
+Khashin's congruence <=> Frobenius (2, 1-c), for 19991 pairs (n, c): True ; composites passing: []
+the version without square root fails already for the prime 7 (c = 3): 4 vs 5 ; with sqrt(3): True
+with c the least odd prime with (c|n) = -1, no odd composite non-square n < 10^5 passes: True
+14209 = 13 * 1093 shares the factor 13 with D = 13: (13|14209) = 0 and U_14209(1,-3) = 0 mod 14209: True ; so it is a Lucas (1,-3) pseudoprime only if the condition gcd(n, D) = 1 is dropped
+</pre></div>
+
+== ראו גם ==
+* [[מספר פסאודו-ראשוני של סומר–לוקאס]]
+* [[מספר פסאודו-ראשוני חזק]]
+* [[איבר פרובניוס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
+[[קטגוריה:חשבון מודולרי]]
