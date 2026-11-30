@@ -1,0 +1,198 @@
+ב[[מתמטיקה]], '''חבורה אריתמטית''' (באנגלית: '''Arithmetic group''') היא חבורה המתקבלת כאוסף הנקודות השלמות של [[חבורה אלגברית]], למשל <math>\mathrm{SL}_2(\mathbb Z)</math>. חבורות כאלה מופיעות באופן טבעי בחקר התכונות האריתמטיות של [[תבנית ריבועית|תבניות ריבועיות]] ובנושאים קלאסיים אחרים של [[תורת המספרים]]. הן נותנות גם דוגמאות מעניינות מאוד של יריעות רימניות, ולכן מעניינות את ה[[גאומטריה דיפרנציאלית|גאומטריה הדיפרנציאלית]] וה[[טופולוגיה]]. שני הנושאים נפגשים בתורת ה[[תבנית אוטומורפית|תבניות האוטומורפיות]], שהיא יסודית בתורת המספרים המודרנית.
+
+== היסטוריה ==
+אחד המקורות של התורה המתמטית של חבורות אריתמטיות הוא [[תורת המספרים האלגברית]]. תורת הרדוקציה הקלאסית של תבניות ריבועיות והרמיטיות, של [[שארל הרמיט]], [[הרמן מינקובסקי]] ואחרים, היא למעשה חישוב של תחומים יסודיים לפעולה של חבורות אריתמטיות מסוימות על המרחבים הסימטריים המתאימים.{{הערה|name=borel69|1=<span dir="ltr">A. Borel, Introduction aux groupes arithmétiques, Hermann, Paris, 1969.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">C. L. Siegel, Lectures on the Geometry of Numbers, Springer, 1989.</span>|כיווון=שמאל}} הנושא היה קשור ל[[גאומטריה של מספרים|גאומטריה של המספרים]] של מינקובסקי ולהתפתחות המוקדמת של חקר האינווריאנטים האריתמטיים של שדות מספרים, כמו הדיסקרימיננטה. אפשר לחשוב על חבורות אריתמטיות כעל הכללה רחבה של חבורות היחידות של שדות מספרים להקשר לא-קומוטטיבי.
+
+אותן חבורות הופיעו גם ב[[תורת המספרים האנליטית]], עם התפתחות התורה של [[תבנית מודולרית|תבניות מודולריות]] קלאסיות והכללותיהן. שני הנושאים קשורים כמובן, כפי שרואים למשל בחישוב של [[רוברט לנגלנדס|לנגלנדס]] את הנפח של תחומים יסודיים מסוימים בשיטות אנליטיות.{{הערה|<span dir="ltr">R. P. Langlands, The volume of the fundamental domain for some arithmetical subgroups of Chevalley groups, in: Algebraic Groups and Discontinuous Subgroups, Proc. Sympos. Pure Math. 9, AMS, 1966, 143–148.</span>|כיווון=שמאל}} התורה הקלאסית הגיעה לשיאה בעבודתו של [[קרל לודוויג זיגל|זיגל]], שהוכיח שנפח התחום היסודי סופי במקרים רבים.
+
+התורה המודרנית נזקקה לעבודת יסוד על חבורות אלגבריות, שנעשתה על ידי ארמן בורל, [[אנדרה וייל]], ז'אק טיטס ואחרים.{{הערה|<span dir="ltr">A. Borel, J. Tits, Groupes réductifs, Publications Mathématiques de l'IHÉS 27 (1965), 55–150.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">A. Weil, Adeles and Algebraic Groups, Birkhäuser, 1982.</span>|כיווון=שמאל}} זמן קצר אחר כך הוכיחו בורל והריש-צ'נדרה את סופיות הנפח-המשלים בכלליות מלאה.{{הערה|name=bhc|1=<span dir="ltr">A. Borel, Harish-Chandra, Arithmetic subgroups of algebraic groups, Annals of Mathematics 75 (1962), 485–535.</span>|כיווון=שמאל}} במקביל הייתה התקדמות בתורה הכללית של סריגים ב[[חבורת לי|חבורות לי]], בעבודות של [[אטלה סלברג]], [[גריגורי מרגוליס]], [[דוד קשדן]], מ"ס רגהונתן ואחרים. מצב הידע אחרי התקופה הזו מסוכם למעשה בספרו של רגהונתן מ-1972.{{הערה|<span dir="ltr">M. S. Raghunathan, Discrete Subgroups of Lie Groups, Springer, 1972.</span>|כיווון=שמאל}}
+
+בשנות השבעים חולל מרגוליס מהפכה בתחום, כשהוכיח שב"רוב" המקרים הבניות האריתמטיות מסבירות את כל הסריגים בחבורת לי נתונה.{{הערה|name=marg|1=<span dir="ltr">G. A. Margulis, Discrete Subgroups of Semisimple Lie Groups, Springer, 1991.</span>|כיווון=שמאל}} תוצאות מוגבלות בכיוון הזה השיג קודם לכן סלברג, אבל השיטות של מרגוליס (שימוש בכלים מתורת הארגודיות לפעולות על מרחבים הומוגניים) היו חדשות לגמרי בהקשר הזה, והשפיעו מאוד על ההתפתחויות שבאו אחריהן. הן חידשו למעשה את התחום הוותיק של הגאומטריה של המספרים, ואפשרו למרגוליס עצמו להוכיח את [[השערת אופנהיים]]; תוצאות חזקות יותר (משפטי ראטנר) השיגה מאוחר יותר [[מרינה ראטנר]].
+
+בכיוון אחר, הנושא הקלאסי של תבניות מודולריות צמח לתורה המודרנית של תבניות אוטומורפיות. הכוח המניע מאחורי המאמץ הזה הוא בעיקר [[תוכנית לנגלנדס]], שיזם רוברט לנגלנדס. אחד הכלים העיקריים שם הוא נוסחת העקבה, שמקורה בעבודתו של סלברג ושפותחה בהקשר הכללי ביותר על ידי [[ג'יימס ארתור]].
+
+לבסוף, חבורות אריתמטיות משמשות לעיתים קרובות לבניית דוגמאות מעניינות של יריעות רימניות סימטריות מקומית. נושא מחקר פעיל במיוחד הוא יריעות היפרבוליות תלת-ממדיות אריתמטיות, שלדברי ויליאם תרסטון "נראה שיש להן לעיתים קרובות יופי מיוחד".
+
+== הגדרה ובנייה ==
+=== חבורות אריתמטיות ===
+אם <math>\mathrm G</math> תת-חבורה אלגברית של <math>\mathrm{GL}_n(\mathbb Q)</math> עבור <math>n</math> כלשהו, אפשר להגדיר תת-חבורה אריתמטית של <math>\mathrm G(\mathbb Q)</math> כחבורת הנקודות השלמות <math>\Gamma = \mathrm{GL}_n(\mathbb Z) \cap \mathrm G(\mathbb Q)</math>. באופן כללי לא ברור כל כך איך לתת משמעות מדויקת למושג "נקודות שלמות" של <math>\mathbb Q</math>-חבורה, ותת-החבורה שהוגדרה כאן עלולה להשתנות כשבוחרים שיכונים שונים <math>\mathrm G \to \mathrm{GL}_n(\mathbb Q)</math>.
+
+לכן הגדרה טובה יותר היא זו: תת-חבורה אריתמטית של <math>\mathrm G(\mathbb Q)</math> היא כל חבורה <math>\Lambda</math> ה'''קומנסורבילית''' (כלומר <math>\Gamma/(\Gamma \cap \Lambda)</math> ו-<math>\Lambda/(\Gamma \cap \Lambda)</math> הן קבוצות סופיות) לחבורה <math>\Gamma</math> כמו שלמעלה (ביחס לשיכון כלשהו ב-<math>\mathrm{GL}_n</math>). בהגדרה הזו, לחבורה האלגברית <math>\mathrm G</math> מותאם אוסף של תת-חבורות "דיסקרטיות", שכולן קומנסורביליות זו לזו.
+
+=== שימוש בשדות מספרים ===
+הכללה טבעית של הבנייה היא זו: יהי <math>F</math> [[שדה מספרים]] עם חוג שלמים <math>O</math> ו-<math>\mathrm G</math> חבורה אלגברית מעל <math>F</math>. אם נתון שיכון <math>\rho: \mathrm G \to \mathrm{GL}_n</math> המוגדר מעל <math>F</math>, אז תת-החבורה <math>\rho^{-1}(\mathrm{GL}_n(O)) \subset \mathrm G(F)</math> ראויה בהחלט להיקרא חבורה אריתמטית.
+
+מצד שני, מחלקת החבורות המתקבלות כך אינה גדולה יותר ממחלקת החבורות האריתמטיות שהוגדרה למעלה. אכן, אם מסתכלים על החבורה האלגברית <math>\mathrm G'</math> מעל <math>\mathbb Q</math> המתקבלת מצמצום סקלרים מ-<math>F</math> ל-<math>\mathbb Q</math>, ועל ה-<math>\mathbb Q</math>-שיכון <math>\rho': \mathrm G' \to \mathrm{GL}_{dn}</math> המושרה מ-<math>\rho</math> (כאשר <math>d = [F:\mathbb Q]</math>), אז החבורה שנבנתה שווה ל-<math>(\rho')^{-1}(\mathrm{GL}_{nd}(\mathbb Z))</math>.
+
+== דוגמאות ==
+הדוגמה הקלאסית לחבורה אריתמטית היא <math>\mathrm{SL}_n(\mathbb Z)</math>, או החבורות הקרובות לה <math>\mathrm{PSL}_n(\mathbb Z)</math>, <math>\mathrm{GL}_n(\mathbb Z)</math> ו-<math>\mathrm{PGL}_n(\mathbb Z)</math>. עבור <math>n = 2</math> החבורה <math>\mathrm{PSL}_2(\mathbb Z)</math>, ולפעמים <math>\mathrm{SL}_2(\mathbb Z)</math>, נקראת [[החבורה המודולרית]], משום שהיא קשורה ל[[עקום מודולרי|עקום המודולרי]]. דוגמאות דומות הן החבורות המודולריות של זיגל <math>\mathrm{Sp}_{2g}(\mathbb Z)</math> (ראו [[תבנית מודולרית של זיגל]]).
+
+דוגמאות ידועות ונחקרות אחרות הן חבורות ביאנקי <math>\mathrm{SL}_2(O_{-m})</math>, כאשר <math>m > 0</math> שלם חופשי מריבועים ו-<math>O_{-m}</math> חוג השלמים בשדה <math>\mathbb Q(\sqrt{-m})</math>, והחבורות המודולריות של הילברט–בלומנטל <math>\mathrm{SL}_2(O_m)</math>.
+
+דוגמה קלאסית נוספת היא האיברים השלמים בחבורה האורתוגונלית של תבנית ריבועית המוגדרת מעל שדה מספרים, למשל <math>\mathrm{SO}(n,1)(\mathbb Z)</math>. בנייה קרובה היא לקיחת חבורות היחידות של סדרים באלגברות קווטרניונים מעל שדות מספרים (למשל סדר הקווטרניונים של הורביץ). בניות דומות אפשר לבצע עם חבורות אוניטריות של תבניות הרמיטיות; דוגמה ידועה היא החבורה המודולרית של פיקאר (ראו [[משטח מודולרי של פיקאר]]).
+
+== סריגים אריתמטיים בחבורות לי פשוטות למחצה ==
+כאשר <math>G</math> חבורת לי, מגדירים סריג אריתמטי ב-<math>G</math> כך: לכל חבורה אלגברית <math>\mathrm G</math> המוגדרת מעל <math>\mathbb Q</math> שעבורה יש מורפיזם <math>\mathrm G(\mathbb R) \to G</math> בעל גרעין קומפקטי, התמונה של תת-חבורה אריתמטית של <math>\mathrm G(\mathbb Q)</math> היא סריג אריתמטי ב-<math>G</math>. כך למשל, אם <math>G = \mathrm G(\mathbb R)</math> ו-<math>G</math> תת-חבורה של <math>\mathrm{GL}_n</math>, אז <math>G \cap \mathrm{GL}_n(\mathbb Z)</math> הוא סריג אריתמטי ב-<math>G</math> (אבל יש רבים נוספים, המתאימים לשיכונים אחרים); למשל <math>\mathrm{SL}_n(\mathbb Z)</math> הוא סריג אריתמטי ב-<math>\mathrm{SL}_n(\mathbb R)</math>.
+
+=== משפט בורל–הריש-צ'נדרה ===
+סריג בחבורת לי מוגדר בדרך כלל כתת-חבורה דיסקרטית בעלת נפח-משלים סופי. המינוח שלמעלה עקבי עם זה, משום שמשפט של בורל והריש-צ'נדרה קובע שלתת-חבורה אריתמטית בחבורת לי פשוטה למחצה יש נפח-משלים סופי (הדיסקרטיות ברורה).{{הערה|name=bhc}}
+
+המשפט מדויק יותר: הוא אומר שהסריג האריתמטי קו-קומפקטי אם ורק אם ה"צורה" של <math>G</math> ששימשה להגדרתו (כלומר ה-<math>\mathbb Q</math>-חבורה <math>\mathrm G</math>) היא '''אנאיזוטרופית'''. למשל, הסריג האריתמטי המתאים לתבנית ריבועית ב-<math>n</math> משתנים מעל <math>\mathbb Q</math> הוא קו-קומפקטי בחבורה האורתוגונלית המתאימה אם ורק אם התבנית אינה מתאפסת באף נקודה של <math>\mathbb Q^n \setminus \{0\}</math>.
+
+=== משפט האריתמטיות של מרגוליס ===
+התוצאה המרשימה שהשיג מרגוליס היא היפוך חלקי של משפט בורל–הריש-צ'נדרה: בחבורות לי מסוימות כל סריג הוא אריתמטי. התוצאה נכונה לכל הסריגים האי-פריקים בחבורות לי פשוטות למחצה מדרגה ממשית '''2 לפחות'''.{{הערה|בערך האנגלי כתוב "מדרגה ממשית גדולה מ-2". המשפט של מרגוליס חל כבר בדרגה ממשית 2, וכך גם הדוגמה שמובאת שם מיד אחר כך: <math>\mathrm{SL}_3(\mathbb R)</math> היא מדרגה ממשית 2.}}{{הערה|name=marg}} למשל, כל הסריגים ב-<math>\mathrm{SL}_n(\mathbb R)</math> אריתמטיים כאשר <math>n \ge 3</math>. המרכיב החדש העיקרי שמרגוליס השתמש בו בהוכחה הוא '''העל-קשיחות''' (superrigidity) של סריגים בחבורות מדרגה גבוהה, שאותה הוכיח לשם כך.
+
+אי-הפריקות משחקת תפקיד רק כאשר ל-<math>G</math> יש גורם מדרגה ממשית 1 (אחרת המשפט נכון תמיד) ו-<math>G</math> אינה פשוטה: פירושה שלכל פירוק למכפלה <math>G = G_1 \times G_2</math> הסריג אינו קומנסורבילי למכפלה של סריגים בכל אחד מהגורמים <math>G_i</math>. למשל, הסריג <math>\mathrm{SL}_2(\mathbb Z[\sqrt 2])</math> ב-<math>\mathrm{SL}_2(\mathbb R) \times \mathrm{SL}_2(\mathbb R)</math> הוא אי-פריק, ואילו <math>\mathrm{SL}_2(\mathbb Z) \times \mathrm{SL}_2(\mathbb Z)</math> אינו כזה.
+
+משפט האריתמטיות (והעל-קשיחות) של מרגוליס נכון גם בכמה חבורות לי מדרגה 1, והן <math>\mathrm{Sp}(n,1)</math> עבור <math>n \ge 2</math> והחבורה החריגה <math>F_4^{-20}</math> (תוצאות של קורלט ושל גרומוב ושואן).{{הערה|בערך האנגלי כתוב <math>\mathrm{Sp}(n,1)</math> עבור <math>n \geqslant 1</math>. אבל <math>\mathrm{Sp}(1,1)</math> איזוגנית ל-<math>\mathrm{SO}(4,1)</math>, ובה יש סריגים לא אריתמטיים (גרומוב ופיאטצקי-שפירו), כפי שהערך עצמו אומר בהמשך על <math>\mathrm{SO}(n,1)</math>. התוצאה של קורלט ושל גרומוב–שואן היא עבור <math>n \ge 2</math>.}} ידוע שהוא אינו נכון בכל החבורות <math>\mathrm{SO}(n,1)</math> עבור <math>n \ge 2</math> (גרומוב ופיאטצקי-שפירו), וב-<math>\mathrm{SU}(n,1)</math> עבור <math>n = 1, 2, 3</math>. לא ידועים סריגים לא אריתמטיים בחבורות <math>\mathrm{SU}(n,1)</math> עבור <math>n \ge 4</math>.
+
+=== חבורות פוקסיאניות וקלייניאניות אריתמטיות ===
+[[חבורה פוקסיאנית אריתמטית]] נבנית מהנתונים הבאים: שדה מספרים ממשי לחלוטין <math>F</math>, [[אלגברת קווטרניונים]] <math>A</math> מעל <math>F</math> וסדר <math>\mathcal O</math> ב-<math>A</math>. דורשים שעבור שיכון אחד <math>\sigma: F \to \mathbb R</math> האלגברה <math>A^\sigma \otimes_F \mathbb R</math> תהיה איזומורפית לאלגברת המטריצות <math>M_2(\mathbb R)</math>, ועבור כל השאר לקווטרניונים של המילטון. אז חבורת היחידות <math>\mathcal O^1</math> היא סריג ב-<math>(A^\sigma \otimes_F \mathbb R)^1 \cong \mathrm{SL}_2(\mathbb R)</math>, והוא קו-קומפקטי בכל המקרים פרט למקרה ש-<math>A</math> היא אלגברת המטריצות מעל <math>\mathbb Q</math>. כל הסריגים האריתמטיים ב-<math>\mathrm{SL}_2(\mathbb R)</math> מתקבלים כך (עד כדי קומנסורביליות).
+
+חבורות קלייניאניות אריתמטיות נבנות באופן דומה, אלא שדורשים של-<math>F</math> יהיה מקום מרוכב אחד בדיוק ושהאלגברה <math>A</math> תהיה הקווטרניונים של המילטון בכל המקומות הממשיים. הן ממצות את כל מחלקות הקומנסורביליות האריתמטיות ב-<math>\mathrm{SL}_2(\mathbb C)</math>.
+
+=== סיווג ===
+לכל חבורת לי פשוטה למחצה <math>G</math> אפשר באופן עקרוני לסווג (עד כדי קומנסורביליות) את כל הסריגים האריתמטיים ב-<math>G</math>, באופן דומה למקרים <math>G = \mathrm{SL}_2(\mathbb R), \mathrm{SL}_2(\mathbb C)</math> שתוארו למעלה. הדבר שקול לסיווג החבורות האלגבריות שנקודותיהן הממשיות איזומורפיות ל-<math>G</math> עד כדי גורם קומפקטי.{{הערה|<span dir="ltr">D. Witte Morris, Introduction to Arithmetic Groups, Deductive Press, 2015.</span>|כיווון=שמאל}}
+
+=== בעיית תת-חבורות הקונגרואנציה ===
+[[תת-חבורת קונגרואנציה]] היא (בקירוב) תת-חבורה של חבורה אריתמטית המוגדרת על ידי לקיחת כל המטריצות המקיימות משוואות מסוימות מודולו מספר שלם; למשל חבורת המטריצות השלמות מסדר 2 על 2 שמקדמיהן על האלכסון (ומחוצה לו) שקולים ל-1 (ול-0) מודולו מספר שלם חיובי. אלה תמיד תת-חבורות מאינדקס סופי, ו'''בעיית תת-חבורות הקונגרואנציה''' שואלת, בקירוב, האם כל תת-החבורות מאינדקס סופי מתקבלות כך. ההשערה (המיוחסת בדרך כלל ל[[ז'אן-פייר סר]]) היא שזה נכון לסריגים אריתמטיים (אי-פריקים) בחבורות מדרגה גבוהה ולא נכון בחבורות מדרגה 1. ההשערה עדיין פתוחה בכלליות הזו, אבל יש תוצאות רבות שמבססות אותה לסריגים מסוימים (גם במקרים החיוביים וגם בשליליים).
+
+== חבורות S-אריתמטיות ==
+במקום לקחת נקודות שלמות בהגדרה של סריג אריתמטי, אפשר לקחת נקודות שהן שלמות רק מחוץ לקבוצה סופית של ראשוניים. כך מתקבל המושג של '''סריג S-אריתמטי''' (כאשר <math>S</math> היא קבוצת הראשוניים שהופכים). הדוגמה האבטיפוסית היא <math>\mathrm{SL}_2\left(\mathbb Z\left[\tfrac1p\right]\right)</math>. גם הן סריגים באופן טבעי בחבורות טופולוגיות מסוימות; למשל <math>\mathrm{SL}_2\left(\mathbb Z\left[\tfrac1p\right]\right)</math> הוא סריג ב-<math>\mathrm{SL}_2(\mathbb R) \times \mathrm{SL}_2(\mathbb Q_p)</math>.
+
+=== הגדרה ===
+ההגדרה הפורמלית של חבורה S-אריתמטית, עבור <math>S</math> קבוצה סופית של מספרים ראשוניים, זהה להגדרה של חבורות אריתמטיות, כאשר <math>\mathrm{GL}_n(\mathbb Z)</math> מוחלפת ב-<math>\mathrm{GL}_n\left(\mathbb Z\left[\tfrac1N\right]\right)</math>, ו-<math>N</math> הוא מכפלת הראשוניים ב-<math>S</math>.
+
+=== סריגים בחבורות לי מעל שדות מקומיים ===
+משפט בורל–הריש-צ'נדרה מוכלל לחבורות S-אריתמטיות כך: אם <math>\Gamma</math> חבורה S-אריתמטית ב-<math>\mathbb Q</math>-חבורה אלגברית <math>\mathrm G</math>, אז <math>\Gamma</math> הוא סריג בחבורה הקומפקטית מקומית
+:<math>G = \mathrm G(\mathbb R) \times \prod_{p \in S} \mathrm G(\mathbb Q_p).</math>
+
+== שימושים ==
+=== גרפים מרחיבים מפורשים ===
+חבורות אריתמטיות בעלות תכונה (T) של קשדן, או התכונה החלשה יותר (<math>\tau</math>) של [[אלכסנדר לובוצקי|לובוצקי]] וצימר, משמשות לבניית [[גרף מרחיב|גרפים מרחיבים]] (מרגוליס), ואפילו גרפי רמנוג'ן (לובוצקי, פיליפס ו[[פיטר סרנק|סרנק]]).{{הערה|name=lps|1=<span dir="ltr">A. Lubotzky, R. Phillips, P. Sarnak, Ramanujan graphs, Combinatorica 8 (1988), 261–277.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">A. Lubotzky, Discrete Groups, Expanding Graphs and Invariant Measures, Birkhäuser, 1994.</span>|כיווון=שמאל}} ידוע מטיעונים הסתברותיים שגרפים כאלה קיימים בשפע, אבל האופי המפורש של הבניות האלה הוא שעושה אותן מעניינות.
+
+=== משטחים וגרפים קיצוניים ===
+ידוע שכיסויי קונגרואנציה של משטחים אריתמטיים נותנים משטחים בעלי רדיוס הזרקה גדול.{{הערה|<span dir="ltr">M. Katz, M. Schaps, U. Vishne, Logarithmic growth of systole of arithmetic Riemann surfaces along congruence subgroups, Journal of Differential Geometry 76 (2007), 399–422.</span>|כיווון=שמאל}} באופן דומה, לגרפי רמנוג'ן שבנו לובוצקי, פיליפס וסרנק יש מותן (girth) גדול. למעשה ידוע שתכונת רמנוג'ן עצמה גוררת שהמותניים המקומיים של הגרף גדולים כמעט תמיד.
+
+=== יריעות איזוספקטרליות ===
+אפשר להשתמש בחבורות אריתמטיות לבניית יריעות איזוספקטרליות. את זה הבינה לראשונה מארי-פרנס ויניירס,{{הערה|<span dir="ltr">M.-F. Vignéras, Variétés riemanniennes isospectrales et non isométriques, Annals of Mathematics 112 (1980), 21–32.</span>|כיווון=שמאל}} ומאז הופיעו וריאציות רבות על הבנייה שלה. בעיית האיזוספקטרליות נוחה במיוחד לחקירה דווקא בהקשר המוגבל של יריעות אריתמטיות.
+
+=== מישורים פרויקטיביים מזויפים ===
+'''מישור פרויקטיבי מזויף''' הוא משטח מרוכב שיש לו אותם מספרי בטי כמו ל[[מישור פרויקטיבי|מישור הפרויקטיבי]] <math>\mathbb P^2(\mathbb C)</math>, אבל אינו ביהולומורפי לו; הדוגמה הראשונה נמצאה על ידי דייוויד מאמפורד. לפי עבודה של קלינגלר (שהוכחה באופן בלתי תלוי גם על ידי יאונג), כל המישורים האלה הם מנות של הכדור הדו-ממדי המרוכב לפי סריגים אריתמטיים ב-<math>\mathrm{PU}(2,1)</math>. הסריגים האפשריים סווגו על ידי פרסאד ויאונג, והסיווג הושלם על ידי קרטרייט ושטגר, שמצאו בעזרת חישובי מחשב את כל המישורים הפרויקטיביים המזויפים בכל מחלקה של פרסאד–יאונג.
+
+== קוד ==
+הקוד מדגים כמה מן המושגים בערך: צמצום סקלרים (שיכון <math>\mathrm{SL}_2(\mathbb Z[i])</math> ב-<math>\mathrm{GL}_4(\mathbb Z)</math>); הקריטריון של בורל–הריש-צ'נדרה לקו-קומפקטיות עבור החבורות האורתוגונליות של כמה תבניות ריבועיות (עם <code>qfsolve</code> של PARI, שמוצא אפס רציונלי או מוכיח שאין כזה); את גודל המנות <math>\mathrm{SL}_2(\mathbb Z)/\Gamma(N) \cong \mathrm{SL}_2(\mathbb Z/N\mathbb Z)</math>; את הדיסקרטיות של <math>\mathbb Z[1/3]</math> ב-<math>\mathbb R \times \mathbb Q_3</math> לעומת הצפיפות שלו ב-<math>\mathbb R</math>; ולבסוף בונה את גרף רמנוג'ן של לובוצקי–פיליפס–סרנק <math>X^{5,13}</math> (גרף קיילי של <math>\mathrm{PGL}_2(\mathbb F_{13})</math> עם 6 יוצרים מהפתרונות של <math>a^2+b^2+c^2+d^2 = 5</math>), ובודק את חסם רמנוג'ן <math>|\lambda| \le 2\sqrt5</math> ואת המותן.{{הערה|name=lps}}
+<div dir="ltr"><pre>
+# Arithmetic groups: restriction of scalars, the Borel-Harish-Chandra cocompactness criterion for quadratic forms,
+# congruence quotients, S-arithmetic discreteness, and a Lubotzky-Phillips-Sarnak Ramanujan graph.
+import itertools, math
+from collections import deque
+import numpy as np
+from cypari2 import Pari
+pari = Pari()
+
+# 1. Restriction of scalars: SL_2(Z[i]) inside GL_4(Z) via a + bi -> [[a, -b], [b, a]]
+def blk(z):
+    a, b = int(z.real), int(z.imag)
+    return np.array([[a, -b], [b, a]])
+def res(M):
+    return np.block([[blk(M[0][0]), blk(M[0][1])], [blk(M[1][0]), blk(M[1][1])]])
+A = [[1j, 0], [0, -1j]]; B = [[1, 1 + 1j], [0, 1]]
+AB = np.array(A) @ np.array(B)
+print("restriction of scalars is multiplicative:", np.array_equal(res(AB.tolist()), res(A) @ res(B)),
+      "| integer 4x4 image of [[1, 1+i], [0, 1]]:", res(B).tolist(), "det", round(np.linalg.det(res(B))))
+
+# 2. Borel-Harish-Chandra: the lattice O(q)(Z) is cocompact iff q is anisotropic over Q
+for coeffs in ([1, 1, -2], [1, 1, -3], [1, 1, 1, -7], [1, 1, 1, -3], [1, 1, 1, 1, -7]):   # 5 variables: always isotropic (Meyer)
+    q = pari.matdiagonal(coeffs)
+    sol = pari.qfsolve(q)
+    iso = str(pari.type(sol)) == 't_COL'
+    print("form %-16s %s" % (coeffs, ("isotropic, zero %s -> lattice not cocompact" % [int(x) for x in sol]) if iso
+                                    else "anisotropic over Q -> lattice cocompact"))
+
+# 3. Congruence quotients: [SL_2(Z) : Gamma(N)] = |SL_2(Z/N)| = N^3 prod (1 - 1/p^2), checked by brute force
+for N in (2, 3, 4, 5, 6):
+    brute = sum(1 for a, b, c, d in itertools.product(range(N), repeat=4) if (a * d - b * c) % N == 1 % N)
+    formula = round(N ** 3 * math.prod(1 - 1 / p ** 2 for p in map(int, pari.factor(N)[0])))
+    print("N = %d: |SL_2(Z/%dZ)| = %d (formula %d)" % (N, N, brute, formula))
+
+# 4. S-arithmetic: Z[1/p] is dense in R, but discrete in R x Q_p
+p = 3
+pts = [k / p ** e for e in range(0, 8) for k in range(-p ** e, p ** e + 1)]
+print("\nelements of Z[1/3] (denominators up to 3^7) in [-1, 1]:", len(set(pts)),
+      "| those also with |x|_3 <= 1:", sorted(set(x for x in pts if x == int(x))))
+
+# 5. LPS Ramanujan graph X^{5,13}: Cayley graph of PGL_2(F_13) with p + 1 = 6 generators from a^2+b^2+c^2+d^2 = 5
+p, q = 5, 13
+i = next(x for x in range(q) if (x * x + 1) % q == 0)
+sols = [(a, b, c, d) for a, b, c, d in itertools.product(range(-3, 4), repeat=4)
+        if a * a + b * b + c * c + d * d == p and a > 0 and a % 2 == 1 and b % 2 == c % 2 == d % 2 == 0]
+gens = [((a + b * i) % q, (c + d * i) % q, (-c + d * i) % q, (a - b * i) % q) for a, b, c, d in sols]
+def norm(m):
+    lead = next(x for x in m if x % q)
+    inv = pow(lead, -1, q)
+    return tuple(x * inv % q for x in m)
+verts = sorted({norm(m) for m in itertools.product(range(q), repeat=4) if (m[0] * m[3] - m[1] * m[2]) % q})
+index = {v: k for k, v in enumerate(verts)}
+def mul(g, h):
+    return norm(((g[0] * h[0] + g[1] * h[2]) % q, (g[0] * h[1] + g[1] * h[3]) % q,
+                 (g[2] * h[0] + g[3] * h[2]) % q, (g[2] * h[1] + g[3] * h[3]) % q))
+n = len(verts); Adj = np.zeros((n, n))
+for v in verts:
+    for g in gens:
+        Adj[index[v], index[mul(v, g)]] += 1
+ev = np.sort(np.linalg.eigvalsh(Adj))
+legendre = pow(p, (q - 1) // 2, q)
+nontriv = [e for e in ev if abs(abs(e) - (p + 1)) > 1e-8]
+print("\nLPS X^{5,13}: %d generators %s, %d vertices = |PGL_2(F_13)|, (5/13) = %s -> bipartite"
+      % (len(sols), sols, n, "-1" if legendre == q - 1 else "1"))
+print("   symmetric adjacency:", np.allclose(Adj, Adj.T), "| eigenvalues +-6:", [round(float(e), 6) for e in ev if abs(abs(e) - 6) < 1e-8])
+print("   largest nontrivial |eigenvalue| = %.6f <= 2 sqrt(5) = %.6f: %s"
+      % (max(abs(e) for e in nontriv), 2 * math.sqrt(p), max(abs(e) for e in nontriv) <= 2 * math.sqrt(p) + 1e-9))
+# girth of the Cayley graph (vertex transitive): shortest cycle through the identity
+ident = norm((1, 0, 0, 1)); best = 10 ** 9
+dist, parent = {ident: 0}, {ident: None}; dq = deque([ident])
+while dq:
+    v = dq.popleft()
+    for g in gens:
+        w = mul(v, g)
+        if w not in dist:
+            dist[w] = dist[v] + 1; parent[w] = v; dq.append(w)
+        elif parent[v] != w:
+            best = min(best, dist[v] + dist[w] + 1)
+print("   girth = %d, LPS lower bound 4 log_5 13 - log_5 4 = %.3f" % (best, 4 * math.log(q, p) - math.log(4, p)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+restriction of scalars is multiplicative: True | integer 4x4 image of [[1, 1+i], [0, 1]]: [[1, 0, 1, -1], [0, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 1]] det 1
+form [1, 1, -2]       isotropic, zero [1, 1, -1] -> lattice not cocompact
+form [1, 1, -3]       anisotropic over Q -> lattice cocompact
+form [1, 1, 1, -7]    anisotropic over Q -> lattice cocompact
+form [1, 1, 1, -3]    isotropic, zero [1, 1, 1, -1] -> lattice not cocompact
+form [1, 1, 1, 1, -7] isotropic, zero [-1, -2, 1, 1, -1] -> lattice not cocompact
+N = 2: |SL_2(Z/2Z)| = 6 (formula 6)
+N = 3: |SL_2(Z/3Z)| = 24 (formula 24)
+N = 4: |SL_2(Z/4Z)| = 48 (formula 48)
+N = 5: |SL_2(Z/5Z)| = 120 (formula 120)
+N = 6: |SL_2(Z/6Z)| = 144 (formula 144)
+
+elements of Z[1/3] (denominators up to 3^7) in [-1, 1]: 4375 | those also with |x|_3 <= 1: [-1.0, 0.0, 1.0]
+
+LPS X^{5,13}: 6 generators [(1, -2, 0, 0), (1, 0, -2, 0), (1, 0, 0, -2), (1, 0, 0, 2), (1, 0, 2, 0), (1, 2, 0, 0)], 2184 vertices = |PGL_2(F_13)|, (5/13) = -1 -> bipartite
+   symmetric adjacency: True | eigenvalues +-6: [-6.0, 6.0]
+   largest nontrivial |eigenvalue| = 4.249721 <= 2 sqrt(5) = 4.472136: True
+   girth = 8, LPS lower bound 4 log_5 13 - log_5 4 = 5.513
+</pre></div>
+
+== ראו גם ==
+* [[חבורה פוקסיאנית אריתמטית]]
+* [[תת-חבורת קונגרואנציה]]
+* [[גאומטריה של מספרים]]
+* [[השערת אופנהיים]]
+* [[תבנית מודולרית של זיגל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חבורות אלגבריות]]
+[[קטגוריה:תורת החבורות]]

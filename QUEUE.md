@@ -453,7 +453,7 @@ Additive number theory:
 - [x] Amenable number
 - [x] Amicable triple
 - [x] Arithmetic Fuchsian group
-- [ ] Arithmetic group
+- [x] Arithmetic group
 - [ ] Arithmetic hyperbolic 3-manifold
 - [x] Artin–Hasse exponential
 - [x] Aurifeuillean factorization
