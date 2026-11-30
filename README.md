@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (992)
+## ערכים (993)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -75,6 +75,7 @@
 * [השערות מרסן](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA%20%D7%9E%D7%A8%D7%A1%D7%9F.md) – Mersenne conjectures
 * [השערת אנדריקה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%90%D7%A0%D7%93%D7%A8%D7%99%D7%A7%D7%94.md) – Andrica's conjecture
 * [השערת בוניאקובסקי](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%91%D7%95%D7%A0%D7%99%D7%90%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99.md) – Bunyakovsky conjecture
+* [השערת גיליס](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%D7%A1.md) – Gillies' conjecture
 * [השערת דיקסון](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%93%D7%99%D7%A7%D7%A1%D7%95%D7%9F.md) – Dickson's conjecture
 * [השערת הארדי-ליטלווד הראשונה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%90%D7%A8%D7%93%D7%99-%D7%9C%D7%99%D7%98%D7%9C%D7%95%D7%95%D7%93%20%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%94.md) – First Hardy–Littlewood conjecture
 * [השערת הול](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%95%D7%9C.md) – Hall's conjecture
