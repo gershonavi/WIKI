@@ -1,0 +1,51 @@
+ב[[תורת המספרים]], '''ראשוני פילאי''' (באנגלית: '''Pillai prime''') הוא מספר ראשוני <math>p</math> שעבורו יש מספר שלם <math>n>0</math> כך שה[[עצרת]] של <math>n</math> קטנה באחד מכפולה של הראשוני, אבל הראשוני אינו גדול באחד מכפולה של <math>n</math>. בכתיב אלגברי:
+:<math>n!\equiv-1\pmod p</math> אבל <math>p\not\equiv1\pmod n.</math>
+ראשוניי פילאי הראשונים הם
+:23, 29, 59, 61, 67, 71, 79, 83, 109, 137, 139, 149, 193, … (סדרה A063980 ב-OEIS).
+למשל, <math>14!\equiv18!\equiv-1\pmod{23}</math>, ו-22 אינו מתחלק ב-14 או ב-18.
+
+התנאי השני הוא העיקר: לפי [[משפט וילסון]], <math>(p-1)!\equiv-1\pmod p</math> לכל ראשוני <math>p</math>, אבל <math>n=p-1</math> אינו מתאים, כי <math>p\equiv1\pmod{p-1}</math>. כמו כן אפשר להגביל את החיפוש ל-<math>n<p</math>, כי עבור <math>n\ge p</math> הראשוני <math>p</math> מחלק את <math>n!</math>. (שימו לב שעבור <math>n=1</math> כל מספר שקול ל-1 מודולו 1, ולכן <math>p=2</math>, שעבורו <math>1!\equiv-1\pmod2</math>, אינו ראשוני פילאי.)
+
+ראשוניי פילאי נקראים על שם המתמטיקאי ס' ס' פילאי, שחקר מספרים אלה. הוכח כמה פעמים שיש אינסוף מהם: על ידי סובראו, על ידי [[פאול ארדש|ארדש]], ועל ידי הרדי וסובראו.{{הערה|name=hs|1=<span dir="ltr">G. E. Hardy, M. V. Subbarao, A modified problem of Pillai and some related questions, American Mathematical Monthly 109 (2002), 554–559; R. K. Guy, Unsolved Problems in Number Theory, 3rd ed., Springer (2004), A2.</span>|כיווון=שמאל}} באופן אמפירי הם נפוצים למדי: 613 מתוך 1229 הראשוניים הקטנים מ-10,000 הם ראשוניי פילאי.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import primerange
+
+def pillai_witnesses(p):
+    """all n in 1..p-1 with n! = -1 (mod p) and p != 1 (mod n)"""
+    out, f = [], 1
+    for n in range(1, p):
+        f = f * n % p
+        if f == p - 1 and (p - 1) % n != 0:      # p != 1 (mod n)
+            out.append(n)
+    return out
+
+P = [p for p in primerange(2, 200) if pillai_witnesses(p)]
+print("Pillai primes below 200:", P)
+for p in P[:6]:
+    print("  p = %d: n = %s" % (p, pillai_witnesses(p)))
+# n! = -1 mod p forces n < p (for n >= p, p | n!); Wilson's theorem gives n = p - 1, but p = 1 mod (p - 1)
+print("n = p - 1 (Wilson) is never a witness, since p = 1 mod p - 1")
+print("number of Pillai primes below 10^4: %d of %d primes" % (sum(1 for p in primerange(2, 10**4) if pillai_witnesses(p)), len(list(primerange(2, 10**4)))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Pillai primes below 200: [23, 29, 59, 61, 67, 71, 79, 83, 109, 137, 139, 149, 193]
+  p = 23: n = [14, 18]
+  p = 29: n = [18]
+  p = 59: n = [15, 40, 43]
+  p = 61: n = [8, 16, 18]
+  p = 67: n = [18]
+  p = 71: n = [9, 19, 51, 61, 63]
+n = p - 1 (Wilson) is never a witness, since p = 1 mod p - 1
+number of Pillai primes below 10^4: 613 of 1229 primes
+</pre></div>
+
+== ראו גם ==
+* [[משפט וילסון]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים ראשוניים]]
