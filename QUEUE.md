@@ -552,7 +552,7 @@ Additive number theory:
 - [x] Residue-class-wise affine group
 - [x] Ruler function
 - [x] Schnorr group
-- [ ] Schoof–Elkies–Atkin algorithm
+- [x] Schoof–Elkies–Atkin algorithm
 - [ ] Schwartz–Bruhat function
 - [x] Seventh power
 - [x] Signed-digit representation

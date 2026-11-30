@@ -1,0 +1,70 @@
+'''אלגוריתם סחוף–אלקיס–אטקין''' (באנגלית: '''Schoof–Elkies–Atkin algorithm''', ובקיצור SEA) הוא אלגוריתם למציאת הסדר, כלומר לחישוב מספר הנקודות, של [[עקום אליפטי]] מעל [[שדה סופי]]. שימושו העיקרי הוא בקריפטוגרפיה של עקומים אליפטיים. האלגוריתם הוא הרחבה של [[האלגוריתם של סחוף]] על ידי [[נועם אלקיס]] וא. או. ל. אטקין, המשפרת מאוד את יעילותו (תחת הנחות היוריסטיות).{{הערה|name=wp|1=<span dir="ltr">Schoof–Elkies–Atkin algorithm, English Wikipedia; R. Schoof, Counting points on elliptic curves over finite fields, J. Théor. Nombres Bordeaux 7 (1995), 219–254.</span>|כיווון=שמאל}} ראו גם [[ספירת נקודות על עקומים אליפטיים]].
+
+== פרטים ==
+ההרחבה של אלקיס ואטקין לאלגוריתם של סחוף מגבילה את קבוצת הראשוניים <math>S=\{l_1,\dots,l_s\}</math> שבהם מתחשבים לראשוניים מסוג מסוים, שנקראו '''ראשוני אלקיס''' ו'''ראשוני אטקין'''. ראשוני <math>l</math> נקרא ראשוני אלקיס אם המשוואה האופיינית של אנדומורפיזם פרובניוס
+:<math>\phi^2-t\phi+q=0</math>
+מתפצלת מעל <math>\mathbb F_l</math>, כאשר <math>q</math> גודל השדה ו-<math>t</math> העקבה של פרובניוס; ראשוני אטקין הוא ראשוני שאינו ראשוני אלקיס. אטקין הראה כיצד לשלב את המידע המתקבל מראשוני אטקין עם המידע המתקבל מראשוני אלקיס, וכך התקבל אלגוריתם יעיל, שנודע בשם אלגוריתם סחוף–אלקיס–אטקין.
+
+הבעיה הראשונה היא להכריע אם ראשוני נתון הוא ראשוני אלקיס או ראשוני אטקין. לשם כך משתמשים ב[[משוואה מודולרית|פולינומים המודולריים]] <math>\Phi_l(X,Y)</math>, הממפרמטרים זוגות של עקומים אליפטיים [[איזוגניה|איזוגניים]] מדרגה <math>l</math> במונחי [[אינווריאנט j|אינווריאנטי ה-<math>j</math>]] שלהם (בפועל אפשר להשתמש גם בפולינומים מודולריים חלופיים לאותה מטרה). אם לפולינום <math>\Phi_l(X,j(E))</math> יש שורש <math>j(E')</math> ב-<math>\mathbb F_q</math>, אז <math>l</math> ראשוני אלקיס, ואפשר לחשב פולינום <math>f_l(X)</math> ששורשיו מתאימים לנקודות בגרעין האיזוגניה מדרגה <math>l</math> מ-<math>E</math> ל-<math>E'</math>. הפולינום <math>f_l</math> מחלק את [[פולינומי חלוקה|פולינום החלוקה]] המתאים שבו משתמש האלגוריתם של סחוף, ומעלתו נמוכה בהרבה: <math>O(l)</math> לעומת <math>O(l^2)</math>. עבור ראשוני אלקיס, הדבר מאפשר לחשב את מספר הנקודות על <math>E</math> מודולו <math>l</math> ביעילות רבה יותר מאשר באלגוריתם של סחוף.
+
+עבור ראשוני אטקין, אפשר להפיק מידע מסוים מתבנית הפירוק של <math>\Phi_l(X,j(E))</math> ב-<math>\mathbb F_l[X]</math>, המגבילה את האפשרויות למספר הנקודות מודולו <math>l</math>, אך הסיבוכיות האסימפטוטית של האלגוריתם תלויה כולה בראשוני אלקיס. בתנאי שיש מספיק ראשוני אלקיס קטנים (בממוצע מצפים שמחצית מהראשוניים <math>l</math> יהיו ראשוני אלקיס), מתקבל קיצור של זמן הריצה. האלגוריתם המתקבל הסתברותי (מסוג [[אלגוריתם לאס וגאס|לאס וגאס]]), וזמן הריצה הצפוי שלו הוא, באופן היוריסטי, <math>\tilde O(\log^4q)</math>, ולכן הוא יעיל יותר בפועל מהאלגוריתם של סחוף. כאן הסימון <math>\tilde O</math> הוא גרסה של סימון O גדול המדלגת על גורמים לוגריתמיים באיבר הראשי.
+
+== מימושים ==
+האלגוריתם ממומש במערכת האלגברה הממוחשבת PARI/GP, בפונקציה <code>ellap</code>.
+
+== קוד ==
+הקוד מוודא בחישוב נומרי את הפולינום המודולרי <math>\Phi_2</math> (<math>\Phi_2(j(\tau),j(2\tau))=0</math>), ובודק עבור עקומים מעל <math>\mathbb F_p</math> ש-2 הוא ראשוני אלקיס (כלומר <math>x^2-tx+p</math> מתפצל מודולו 2, כלומר <math>t</math> זוגי) אם ורק אם ל-<math>\Phi_2(X,j(E))</math> יש שורש ב-<math>\mathbb F_p</math>. לבסוף הוא מודד את שיעור ראשוני אלקיס בין <math>l=3,5,7,11,13</math>, באמצעות הקריטריון השקול "<math>t^2-4p</math> הוא ריבוע מודולו <math>l</math>":
+<div dir="ltr"><pre>
+import mpmath as mp
+import random
+from sympy import primerange
+
+def Phi2(X, Y):
+    return (X ** 3 + Y ** 3 - X ** 2 * Y ** 2 + 1488 * (X ** 2 * Y + X * Y ** 2) - 162000 * (X ** 2 + Y ** 2)
+            + 40773375 * X * Y + 8748000000 * (X + Y) - 157464000000000)
+
+mp.mp.dps = 60
+for tau in [mp.mpc(0.1, 1.3), mp.mpc(-0.3, 0.9)]:
+    j1, j2 = 1728 * mp.kleinj(tau), 1728 * mp.kleinj(2 * tau)
+    print("|Phi_2(j(tau), j(2 tau))| / |j|^4 at tau = %s: %s" % (mp.nstr(tau, 3), mp.nstr(abs(Phi2(j1, j2)) / abs(j1) ** 4, 3)))
+
+def trace(a, b, p):                                # y^2 = x^3 + ax + b over F_p
+    sq = [0] * p
+    for y in range(p):
+        sq[y * y % p] += 1
+    n = 1 + sum(sq[(x ** 3 + a * x + b) % p] for x in range(p))
+    return p + 1 - n
+
+random.seed(1)
+ok, cnt = True, 0
+elkies_counts = {l: 0 for l in (3, 5, 7, 11, 13)}
+for p in primerange(1000, 1400):
+    for _ in range(3):
+        a, b = random.randrange(p), random.randrange(p)
+        disc = (4 * a ** 3 + 27 * b * b) % p
+        if disc == 0:
+            continue
+        j = 1728 * 4 * a ** 3 * pow(disc, -1, p) % p
+        t = trace(a, b, p)
+        has_root = any(Phi2(X, j) % p == 0 for X in range(p))
+        ok &= (t % 2 == 0) == has_root
+        cnt += 1
+        for l in elkies_counts:
+            d = (t * t - 4 * p) % l
+            elkies_counts[l] += d == 0 or pow(d, (l - 1) // 2, l) == 1
+print("2 is Elkies  <=>  Phi_2(X, j(E)) has a root in F_p:", ok, "(", cnt, "curves )")
+print("fraction of Elkies primes:", {l: round(v / cnt, 3) for l, v in elkies_counts.items()})
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+|Phi_2(j(tau), j(2 tau))| / |j|^4 at tau = (0.1 + 1.3j): 1.69e-54
+|Phi_2(j(tau), j(2 tau))| / |j|^4 at tau = (-0.3 + 0.9j): 2.21e-56
+2 is Elkies  <=>  Phi_2(X, j(E)) has a root in F_p: True ( 162 curves )
+fraction of Elkies primes: {3: 0.574, 5: 0.593, 7: 0.488, 11: 0.463, 13: 0.5}
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
