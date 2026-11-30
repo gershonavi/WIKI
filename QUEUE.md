@@ -519,7 +519,7 @@ Additive number theory:
 - [x] Jacobsthal sum
 - [x] Knödel number
 - [x] Kubilius model
-- [ ] Local analysis
+- [x] Local analysis
 - [x] Lone divider
 - [x] Magic square of squares
 - [x] Minimal polynomial of 2cos(2pi/n)
