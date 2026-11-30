@@ -1,0 +1,125 @@
+ב[[מתמטיקה]], ובפרט באנליזה p-אדית, '''הפונקציה המעריכית ה-p-אדית''' (באנגלית: '''p-adic exponential function''') היא אנלוג p-אדי של ה[[פונקציה מעריכית|פונקציה המעריכית]] הרגילה על המספרים המרוכבים. כמו במקרה המרוכב, יש לה פונקציה הפוכה, '''הלוגריתם ה-p-אדי'''.{{הערה|<span dir="ltr">J. W. S. Cassels, Local Fields, LMS Student Texts 3, Cambridge University Press (1986), ch. 12; H. Cohen, Number Theory, Volume I, GTM 239, Springer (2007); A. M. Robert, A Course in p-adic Analysis, Springer (2000).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+הפונקציה המעריכית הרגילה על <math>\mathbb C</math> מוגדרת על ידי הטור <math>\exp(z)=\sum_{n=0}^\infty\frac{z^n}{n!}</math>. באופן אנלוגי לגמרי מגדירים את הפונקציה המעריכית על <math>\mathbb C_p</math>, ההשלמה של הסגור האלגברי של <math>\mathbb Q_p</math> (ראו [[מספר p-אדי]]):
+: <math>\exp_p(z)=\sum_{n=0}^\infty\frac{z^n}{n!}.</math>
+אבל בעוד ש-<math>\exp</math> מתכנסת בכל <math>\mathbb C</math>, הטור <math>\exp_p</math> מתכנס רק בעיגול
+: <math>|z|_p<p^{-1/(p-1)}.</math>
+הסיבה היא שטור p-אדי מתכנס אם ורק אם איבריו שואפים לאפס, וה-<math>n!</math> במכנה נוטה להגדיל אותם p-אדית, ולכן צריך <math>z</math> קטן במונה. מ[[נוסחת לז'נדר]], <math>v_p(n!)=\frac{n-s_p(n)}{p-1}</math>, נובע שאם <math>|z|_p<p^{-1/(p-1)}</math> אז <math>z^n/n!\to0</math> p-אדית, ועל השפה <math>v_p(z)=\tfrac1{p-1}</math> הערך <math>v_p(z^n/n!)=s_p(n)/(p-1)</math> אינו שואף לאינסוף (למשל הוא קבוע עבור <math>n=p^k</math>). עבור <math>p=2</math> פירוש הדבר שהטור מתכנס על <math>4\mathbb Z_2</math> ולא ב-2.
+
+אף שהפונקציה המעריכית ה-p-אדית מסומנת לפעמים <math>e^x</math>, למספר <math>e</math> עצמו (ראו [[E (קבוע מתמטי)|e]]) אין אנלוג p-אדי, כי הטור <math>\exp_p(x)</math> אינו מתכנס ב-<math>x=1</math>. אפשר לבחור את <math>e</math> כשורש מסדר <math>p</math> של <math>\exp_p(p)</math> כש-<math>p\ne2</math> (או כשורש רביעי של <math>\exp_2(4)</math> כש-<math>p=2</math>), אבל יש כמה שורשים כאלה ואין בחירה קנונית ביניהם.
+
+== הלוגריתם ה-p-אדי ==
+טור החזקות
+: <math>\log_p(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n}</math>
+מתכנס עבור <math>x\in\mathbb C_p</math> עם <math>|x|_p<1</math>, ולכן מגדיר את הלוגריתם ה-p-אדי <math>\log_p(z)</math> עבור <math>|z-1|_p<1</math>, המקיים את התכונה הרגילה <math>\log_p(zw)=\log_p(z)+\log_p(w)</math>. אפשר להרחיב את <math>\log_p</math> לכל <math>\mathbb C_p^\times</math> (האיברים השונים מאפס של <math>\mathbb C_p</math>) על ידי הדרישה שהתכונה הזו תמשיך להתקיים, יחד עם <math>\log_p(p)=0</math>. כלומר, כל איבר <math>w\in\mathbb C_p^\times</math> אפשר לכתוב כ-<math>w=p^r\cdot\zeta\cdot z</math>, עם <math>r</math> רציונלי, <math>\zeta</math> [[שורש יחידה]] ו-<math>|z-1|_p<1</math>, ואז <math>\log_p(w)=\log_p(z)</math>. (בפירוק הזה יש בחירה של שורש בכתיבת <math>p^r</math>, אבל בחירות שונות נבדלות רק בשורש יחידה, שנבלע בגורם <math>\zeta</math>.) לפונקציה הזו קוראים לפעמים '''הלוגריתם של איוואסאווה''', כדי להדגיש את הבחירה <math>\log_p(p)=0</math>. למעשה, לכל בחירה של <math>\log_p(p)\in\mathbb C_p</math> יש הרחבה של הלוגריתם מ-<math>|z-1|_p<1</math> לכל <math>\mathbb C_p^\times</math>.
+
+== תכונות ==
+אם <math>z</math> ו-<math>w</math> בתחום ההתכנסות של <math>\exp_p</math>, גם סכומם שם, ומתקיימת נוסחת החיבור <math>\exp_p(z+w)=\exp_p(z)\exp_p(w)</math>. באופן דומה, אם <math>z,w\in\mathbb C_p^\times</math>, אז <math>\log_p(zw)=\log_p(z)+\log_p(w)</math>. עבור <math>z</math> בתחום של <math>\exp_p</math> מתקיים <math>\exp_p(\log_p(1+z))=1+z</math> ו-<math>\log_p(\exp_p(z))=z</math>.
+
+האפסים של הלוגריתם של איוואסאווה הם בדיוק האיברים מהצורה <math>p^r\cdot\zeta</math>, עם <math>r</math> רציונלי ו-<math>\zeta</math> שורש יחידה. אין ב-<math>\mathbb C_p</math> אנלוג ל[[זהות אוילר]] <math>e^{2\pi i}=1</math>; זו מסקנה של משפט שטרסמן.
+
+הבדל מהותי נוסף מהמקרה המרוכב הוא שתחום ההתכנסות של <math>\exp_p</math> קטן בהרבה משל <math>\log_p</math>. במקומה אפשר להשתמש ב[[האקספוננט של ארטין–האסה|אקספוננט של ארטין–האסה]], המתכנס ב-<math>|z|_p<1</math>, כי מקדמיו p-שלמים (הקוד בודק זאת עד <math>x^{40}</math> עבור <math>p=2,3,5</math>).
+
+== בדיקה מספרית ==
+הקוד מחשב את <math>\exp_5</math> ו-<math>\log_5</math> מודולו <math>5^8</math> ובודק את נוסחת החיבור, את היות הפונקציות הפוכות זו לזו, את <math>\log(uv)=\log u+\log v</math>, ואת הלוגריתם של איוואסאווה על יחידות: <math>\log_5(2)=\log_5\bigl(2/\omega(2)\bigr)=\tfrac14\log_5(2^4)</math>, כאשר <math>\omega(2)</math> שורש היחידה מסדר 4 השקול ל-2 מודולו 5.
+
+== קוד ==
+<div dir="ltr"><pre>
+# p-adic exponential and logarithm, computed in Z/p^N (Z_p to N digits)
+from fractions import Fraction as Fr
+from math import factorial
+
+def vp(n, p):
+    if n == 0: return float("inf")
+    v = 0
+    while n % p == 0: n //= p; v += 1
+    return v
+def to_zp(q, p, N):
+    """the rational q (p-integral) as an integer mod p^N"""
+    q = Fr(q); assert vp(q.denominator, p) == 0
+    return q.numerator * pow(q.denominator, -1, p ** N) % p ** N
+
+def exp_p(z, p, N):
+    """exp_p(z) mod p^N for z in p Z_p (4 Z_2 when p = 2); terms z^n/n! have valuation >= n v(z) - v(n!)"""
+    M = p ** (N + 40); s, term, n = 0, Fr(1), 0
+    while True:
+        if n > 0: term = term * z / n
+        if n > 5 and vp(term.numerator, p) - vp(term.denominator, p) >= N + 2: break
+        s += term; n += 1
+    return to_zp(s, p, N)
+def log_p(u, p, N):
+    """log_p(u) mod p^N for u = 1 (mod p)"""
+    x = Fr(u - 1); s, n = Fr(0), 1
+    while True:
+        t = (-1) ** (n + 1) * x ** n / n
+        if n > 3 and vp(t.numerator, p) - vp(t.denominator, p) >= N + 2: break
+        s += t; n += 1
+    return to_zp(s, p, N)
+
+p, N = 5, 8
+a, b = 5 * 7, 25 * 3
+print("p = 5, mod 5^8: exp(35) exp(75) = exp(110):", exp_p(a, p, N) * exp_p(b, p, N) % p ** N == exp_p(a + b, p, N))
+print("log(exp(35)) = 35:", log_p(exp_p(a, p, N), p, N) == a % p ** N, "; exp(log(1 + 10)) = 11:", exp_p(Fr(log_p(11, p, N + 2)), p, N) == 11)
+print("log(u v) = log u + log v for u = 6, v = 21:", (log_p(6, p, N) + log_p(21, p, N)) % p ** N == log_p(6 * 21, p, N))
+# Iwasawa logarithm on units: write w = omega(w) * <w> with omega(w) a root of unity and <w> = 1 (mod p);
+# log w = log <w>. Equivalently log w = log(w^(p-1)) / (p-1), since roots of unity have logarithm 0.
+M = p ** N
+omega = pow(2, p ** N, M)                          # the 4th root of unity congruent to 2 mod 5
+unit_part = 2 * pow(omega, -1, M) % M              # <2> = 2 / omega(2) = 1 mod 5
+print("omega(2) = %d, omega^4 = 1 mod 5^8: %s; log<2> = log(2^4)/4: %s" % (omega, pow(omega, 4, M) == 1,
+      log_p(unit_part, p, N) == log_p(16, p, N + 1) * pow(4, -1, M) % M))
+# the number e: a p-th root of exp_p(p)
+E = exp_p(p, p, N)
+print("exp_5(5) mod 5^8 =", E, "; first terms of the expansion of exp_5(1) have valuations v(1/n!) =", [-vp(factorial(n), p) for n in range(1, 30, 4)], "-> diverges")
+# convergence radius: v(z^n/n!) = n v(z) - (n - s_p(n))/(p - 1) (Legendre)
+def s_p(n, p):
+    t = 0
+    while n: t += n % p; n //= p
+    return t
+print("Legendre: v(n!) = (n - s_p(n))/(p - 1) for n < 200, p = 2, 3, 5, 7:", all(vp(factorial(n), q) == (n - s_p(n, q)) // (q - 1) for q in (2, 3, 5, 7) for n in range(1, 200)))
+print("on the boundary v(z) = 1/(p-1), v(z^n/n!) = s_p(n)/(p-1) does not tend to infinity; for p = 3, n = 3^k: s = 1:", [s_p(3 ** k, 3) for k in range(6)])
+# p = 2: exp_2 converges on 4 Z_2 but not at 2
+print("p = 2: valuations of 2^n/n! for n = 2^k:", [n - vp(factorial(n), 2) for n in (1, 2, 4, 8, 16, 32, 64)], "(stays at 1)")
+
+# Artin-Hasse exponential exp(x + x^p/p + x^(p^2)/p^2 + ...) has p-integral coefficients
+def artin_hasse(p, D):
+    # power series exponential of g = sum x^(p^k)/p^k, via E' = g' E
+    g = [Fr(0)] * (D + 1); k = 0
+    while p ** k <= D: g[p ** k] = Fr(1, p ** k); k += 1
+    E = [Fr(1)] + [Fr(0)] * D
+    for n in range(1, D + 1):
+        E[n] = sum(j * g[j] * E[n - j] for j in range(1, n + 1)) / n
+    return E
+for q in (2, 3, 5):
+    AH = artin_hasse(q, 40)
+    print("Artin-Hasse, p = %d: all coefficients up to x^40 are p-integral: %s; first: %s" % (q, all(vp(c.denominator, q) == 0 for c in AH), [str(c) for c in AH[:6]]))
+    ex = [Fr(1, factorial(n)) for n in range(41)]
+    print("   while 1/n! has p in the denominator from n = p on:", [n for n in range(1, 12) if vp(ex[n].denominator, q) > 0][:4])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 5, mod 5^8: exp(35) exp(75) = exp(110): True
+log(exp(35)) = 35: True ; exp(log(1 + 10)) = 11: True
+log(u v) = log u + log v for u = 6, v = 21: True
+omega(2) = 280182, omega^4 = 1 mod 5^8: True; log<2> = log(2^4)/4: True
+exp_5(5) mod 5^8 = 349831 ; first terms of the expansion of exp_5(1) have valuations v(1/n!) = [0, -1, -1, -2, -3, -4, -6, -6] -> diverges
+Legendre: v(n!) = (n - s_p(n))/(p - 1) for n < 200, p = 2, 3, 5, 7: True
+on the boundary v(z) = 1/(p-1), v(z^n/n!) = s_p(n)/(p-1) does not tend to infinity; for p = 3, n = 3^k: s = 1: [1, 1, 1, 1, 1, 1]
+p = 2: valuations of 2^n/n! for n = 2^k: [1, 1, 1, 1, 1, 1, 1] (stays at 1)
+Artin-Hasse, p = 2: all coefficients up to x^40 are p-integral: True; first: ['1', '1', '1', '2/3', '2/3', '7/15']
+   while 1/n! has p in the denominator from n = p on: [2, 3, 4, 5]
+Artin-Hasse, p = 3: all coefficients up to x^40 are p-integral: True; first: ['1', '1', '1/2', '1/2', '3/8', '7/40']
+   while 1/n! has p in the denominator from n = p on: [3, 4, 5, 6]
+Artin-Hasse, p = 5: all coefficients up to x^40 are p-integral: True; first: ['1', '1', '1/2', '1/6', '1/24', '5/24']
+   while 1/n! has p in the denominator from n = p on: [5, 6, 7, 8]
+</pre></div>
+
+== ראו גם ==
+* [[האקספוננט של ארטין–האסה]]
+* [[מספר p-אדי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]
