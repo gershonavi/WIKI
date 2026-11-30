@@ -1,0 +1,75 @@
+בתורת המספרים החישובית ובאלגברה חישובית, '''אלגוריתם הקנגורו של פולארד''' (באנגלית: '''Pollard's kangaroo algorithm'''; נקרא גם '''אלגוריתם הלמדא של פולארד''', ראו להלן) הוא אלגוריתם לפתרון [[בעיית הלוגריתם הבדיד]]. האלגוריתם הוצג ב-1978 על ידי חוקר תורת המספרים ג'ון פולארד, באותו מאמר שבו הוצג אלגוריתם הרו המוכר יותר שלו לפתרון אותה בעיה. אף שפולארד תיאר את יישום האלגוריתם לבעיית הלוגריתם הבדיד בחבורה הכפלית של ההפיכים מודולו ראשוני <math>p</math>, למעשה זהו אלגוריתם לוגריתם בדיד גנרי – הוא עובד בכל [[חבורה ציקלית]] סופית.
+
+== האלגוריתם ==
+נניח ש-<math>G</math> היא חבורה ציקלית סופית מסדר <math>n</math>, הנוצרת על ידי האיבר <math>\alpha</math>, ואנו מחפשים את הלוגריתם הבדיד <math>x</math> של האיבר <math>\beta</math> לפי הבסיס <math>\alpha</math>. כלומר, מחפשים <math>x\in\mathbb Z_n</math> כך ש-<math>\alpha^x=\beta</math>. אלגוריתם הלמדא מאפשר לחפש את <math>x</math> בקטע <math>[a,\ldots,b]\subset\mathbb Z_n</math>. אפשר לחפש בכל טווח הלוגריתמים האפשריים על ידי <math>a=0</math> ו-<math>b=n-1</math>.
+# בוחרים קבוצה <math>S</math> של מספרים שלמים חיוביים שממוצעם בערך <math>\sqrt{b-a}</math>, ומגדירים העתקה פסאודו-אקראית <math>f:G\to S</math>.
+# בוחרים מספר שלם <math>N</math> ומחשבים סדרה של איברי חבורה <math>\{x_0,x_1,\ldots,x_N\}</math> לפי <math>x_0=\alpha^b</math>, <math>x_{i+1}=x_i\alpha^{f(x_i)}</math> עבור <math>i=0,1,\ldots,N-1</math>.
+# מחשבים <math>d=\sum_{i=0}^{N-1}f(x_i)</math>. מתקיים <math>x_N=x_0\alpha^d=\alpha^{b+d}</math>.
+# מתחילים לחשב סדרה שנייה של איברי חבורה <math>\{y_0,y_1,\ldots\}</math> לפי <math>y_0=\beta</math>, <math>y_{i+1}=y_i\alpha^{f(y_i)}</math>, וסדרת מספרים שלמים מתאימה <math>\{d_0,d_1,\ldots\}</math> לפי <math>d_n=\sum_{i=0}^{n-1}f(y_i)</math>. מתקיים <math>y_i=y_0\alpha^{d_i}=\beta\alpha^{d_i}</math>.
+# מפסיקים לחשב את <math>y_i</math> ו-<math>d_i</math> כאשר מתקיים אחד התנאים:
+## <math>y_j=x_N</math> עבור <math>j</math> כלשהו. אם הסדרות <math>\{x_i\}</math> ו-<math>\{y_j\}</math> "מתנגשות" באופן זה, אז <math>x_N=y_j\Rightarrow\alpha^{b+d}=\beta\alpha^{d_j}\Rightarrow\beta=\alpha^{b+d-d_j}\Rightarrow x\equiv b+d-d_j\pmod n</math>, וסיימנו.
+## <math>d_i>b-a+d</math>. אם זה קורה, האלגוריתם נכשל במציאת <math>x</math>. אפשר לנסות שוב עם בחירה אחרת של <math>S</math> או של <math>f</math>.
+
+== סיבוכיות ==
+פולארד נותן את סיבוכיות הזמן של האלגוריתם כ-<math>O(\sqrt{b-a})</math>, בעזרת טיעון הסתברותי המבוסס על ההנחה ש-<math>f</math> מתנהגת באופן פסאודו-אקראי. מכיוון שאפשר לייצג את <math>a,b</math> ב-<math>O(\log b)</math> סיביות, זו סיבוכיות מעריכית בגודל הבעיה (אף שזה עדיין שיפור משמעותי לעומת אלגוריתם הכוח הגס הטריוויאלי, שזמנו <math>O(b-a)</math>). לדוגמה של אלגוריתם לוגריתם בדיד בזמן תת-מעריכי, ראו אלגוריתם חישוב האינדקס. (בקוד בדוגמה, בחבורה הכפלית מודולו ראשוני בן 16 ספרות, הגדלת רוחב הקטע פי 100 מגדילה את מספר הפעולות בחבורה בערך פי 10–13, בהתאם לסיבוכיות <math>O(\sqrt{b-a})</math>.)
+
+== שם ==
+לאלגוריתם שני שמות מוכרים.
+
+הראשון הוא "אלגוריתם הקנגורו של פולארד". השם הוא רמז לאנלוגיה שבה השתמש המאמר שהציג את האלגוריתם, שבה האלגוריתם מוסבר כשימוש ב[[קנגורו]] מאולף כדי ללכוד קנגורו פראי. פולארד הסביר שהאנלוגיה נוצרה בהשראת מאמר "מרתק" שפורסם באותו גיליון של [[סיינטיפיק אמריקן]] שבו הוצגה מערכת ההצפנה במפתח ציבורי [[RSA]]. המאמר תיאר ניסוי שבו נמדדה "העלות האנרגטית של התנועה" של קנגורו, במונחי צריכת חמצן במהירויות שונות, על ידי הצבת קנגורו על הליכון.
+
+השני הוא "אלגוריתם הלמדא של פולארד". בדומה לשם של אלגוריתם לוגריתם בדיד אחר של פולארד, אלגוריתם הרו, השם מתייחס לדמיון בין המחשה של האלגוריתם לבין האות היוונית [[למדא]] (λ). הקו הקצר של האות למדא מתאים לסדרה <math>\{x_i\}</math>, שמתחילה במקום <math>b</math> מימין ל-<math>x</math>. בהתאם, הקו הארוך מתאים לסדרה <math>\{y_i\}</math>, ש"מתנגשת" בסדרה הראשונה (כמו שקווי האות למדא נחתכים) וממשיכה אחריה מאותה נקודה. פולארד הביע העדפה לשם "אלגוריתם הקנגורו", משום שהוא מונע בלבול עם גרסאות מקביליות של אלגוריתם הרו שלו, שנקראו גם הן "אלגוריתמי למדא".{{הערה|name=mt|1=<span dir="ltr">R. Montenegro, P. Tetali, How long does it take to catch a wild kangaroo?, Proc. 41st ACM Symposium on Theory of Computing (STOC 2009), 553–560.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from math import isqrt, log2
+from sympy import randprime, primitive_root
+
+def kangaroo(alpha, beta, a, b, p, k=None, N=None):
+    """Pollard's lambda method for x in [a, b] with alpha^x = beta (mod p); returns (x or None, group operations)"""
+    W = b - a
+    if k is None: k = max(1, round(log2(isqrt(W)) + 1))
+    S = [2**i for i in range(k)]                    # mean (2^k - 1)/k, about sqrt(W)
+    f = lambda g: S[g % k]                          # pseudorandom map G -> S
+    if N is None: N = 2 * isqrt(W)
+    ops = 0
+    x = pow(alpha, b, p); d = 0                     # tame kangaroo starts at b
+    for _ in range(N):
+        s = f(x); x = x * pow(alpha, s, p) % p; d += s; ops += 1
+    trap = x                                        # x_N = alpha^(b + d)
+    y, dy = beta, 0                                 # wild kangaroo starts at the unknown x
+    while dy <= W + d:
+        if y == trap: return (b + d - dy) % (p - 1), ops
+        s = f(y); y = y * pow(alpha, s, p) % p; dy += s; ops += 1
+    return None, ops
+
+random.seed(7)
+p = randprime(10**15, 2 * 10**15); alpha = primitive_root(p)
+print("p =", p, "; generator", alpha)
+for W in (10**4, 10**6, 10**8):
+    succ, tot, trials = 0, 0, 40
+    for _ in range(trials):
+        a = random.randrange(0, p - 1 - W); b = a + W
+        x = random.randrange(a, b + 1)
+        r, ops = kangaroo(alpha, pow(alpha, x, p), a, b, p)
+        succ += (r is not None and pow(alpha, r, p) == pow(alpha, x, p)); tot += ops
+    print("interval width %9d: %2d/%d found, average %8.0f group operations, sqrt(width) = %d" % (W, succ, trials, tot / trials, isqrt(W)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 1790862809735047 ; generator 3
+interval width     10000: 40/40 found, average      579 group operations, sqrt(width) = 100
+interval width   1000000: 40/40 found, average     7343 group operations, sqrt(width) = 1000
+interval width 100000000: 40/40 found, average    92116 group operations, sqrt(width) = 10000
+</pre></div>
+
+== ראו גם ==
+* [[בעיית הלוגריתם הבדיד]]
+* [[אלגוריתם p-1 של פולארד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:קריפטוגרפיה]]

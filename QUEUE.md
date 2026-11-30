@@ -1032,7 +1032,7 @@ Additive number theory:
 - [ ] Extended Euclidean algorithm
 - [x] Integer relation algorithm
 - [x] Lehmer's GCD algorithm
-- [ ] Pollard's kangaroo algorithm
+- [x] Pollard's kangaroo algorithm
 - [ ] Rational reconstruction (mathematics)
 - [x] Halton sequence
 - [ ] Quasi-Monte Carlo method
