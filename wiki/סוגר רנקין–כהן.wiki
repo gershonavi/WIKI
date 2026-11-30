@@ -1,0 +1,103 @@
+ב[[מתמטיקה]], '''סוגר רנקין–כהן''' (באנגלית: '''Rankin–Cohen bracket''') של שתי [[תבנית מודולרית|תבניות מודולריות]] הוא תבנית מודולרית נוספת, המכלילה את המכפלה של שתי תבניות. רנקין (1956, 1957) נתן תנאים כלליים לכך שפולינום בנגזרות של תבניות מודולריות יהיה תבנית מודולרית, ואנרי כהן (1975) מצא את הדוגמאות המפורשות של פולינומים כאלה הנותנות את הסוגריים. השם ניתן על ידי [[דון זאגייר]] (1994), שהגדיר את אלגבראות רנקין–כהן כמסגרת מופשטת לסוגריים אלה.{{הערה|<span dir="ltr">R. A. Rankin, The construction of automorphic forms from the derivatives of a given form, J. Indian Math. Soc. 20 (1956), 103–116; Michigan Math. J. 4 (1957), 181–186; H. Cohen, Sums involving the values at negative integers of L-functions of quadratic characters, Math. Ann. 217 (1975), 271–285; D. Zagier, Modular forms and differential operators, Proc. Indian Acad. Sci. Math. Sci. 104 (1994), 57–75.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+אם <math>f(\tau)</math> ו-<math>g(\tau)</math> תבניות מודולריות ממשקל <math>k</math> ו-<math>h</math> בהתאמה, הסוגר ה-<math>n</math>-י שלהן הוא
+: <math>[f,g]_n=\frac1{(2\pi i)^n}\sum_{r+s=n}(-1)^r\binom{k+n-1}{s}\binom{h+n-1}{r}\frac{d^rf}{d\tau^r}\frac{d^sg}{d\tau^s}.</math>
+זוהי תבנית מודולרית ממשקל <math>k+h+2n</math>. הגורם <math>(2\pi i)^n</math> נועד לכך שמקדמי פיתוח ה-q של <math>[f,g]_n</math> יהיו רציונליים אם אלה של <math>f</math> ו-<math>g</math> רציונליים: <math>\tfrac1{2\pi i}\tfrac d{d\tau}=q\tfrac d{dq}</math>. הנגזרות הן הנגזרות הרגילות לפי <math>\tau</math>, ולא לפי ריבוע הנום, שמשתמשים בה לפעמים.
+
+עבור <math>n=0</math> זוהי המכפלה <math>fg</math>, ועבור <math>n=1</math>, <math>[f,g]_1=kf\,Dg-hg\,Df</math> עם <math>D=q\,d/dq</math>. הקוד מחשב את הסוגריים על פיתוחי q של [[טור אייזנשטיין|טורי אייזנשטיין]] ובודק שהם במרחב התבניות מהמשקל הנכון; למשל <math>[E_4,E_6]_1=-3456\Delta</math> ו-<math>[E_4,E_4]_2=4800\Delta</math>, כאשר <math>\Delta</math> תבנית הדיסקרימיננטה (שמקדמיה הם [[פונקציית הטאו של רמנוג'אן]]). בלי המקדמים הבינומיים זה לא עובד: <math>E_4\,DE_6-E_6\,DE_4</math> אינה תבנית מודולרית.
+
+== תורת ההצגות ==
+את הנוסחה, שנראית מסתורית, אפשר להסביר בעזרת [[הצגה ליניארית|תורת ההצגות]]. תבניות מודולריות אפשר לראות כווקטורים ממשקל מינימלי בהצגות מהסדרה הבדידה של <math>SL_2(\mathbb R)</math> במרחב פונקציות על <math>SL_2(\mathbb R)/SL_2(\mathbb Z)</math>. ה[[מכפלה טנזורית|מכפלה הטנזורית]] של שתי הצגות ממשקל מינימלי המתאימות ל-<math>f</math> ול-<math>g</math> מתפרקת לסכום ישר של הצגות ממשקל מינימלי הממוספרות בשלמים אי-שליליים <math>n</math>, וחישוב קצר מראה שהווקטורים ממשקל מינימלי המתאימים הם הסוגריים <math>[f,g]_n</math>.
+
+== חוגים של תבניות מודולריות ==
+הסוגר הראשון הוא סוגר לי, כשרואים את חוג התבניות המודולריות כ[[אלגברת לי]]: הוא אנטי-סימטרי ומקיים את זהות יעקובי (הקוד בודק את שתי התכונות על <math>E_4,E_6,\Delta</math>).
+
+== קוד ==
+<div dir="ltr"><pre>
+# Rankin-Cohen brackets on q-expansions, with D = q d/dq = (1/2 pi i) d/d tau
+from fractions import Fraction as Fr
+from math import comb
+import sympy as sp
+
+PREC = 40
+def sigma(n, k): return sum(d ** k for d in range(1, n + 1) if n % d == 0)
+def eisenstein(k, c): return [Fr(1)] + [Fr(c * sigma(n, k - 1)) for n in range(1, PREC)]
+E4, E6 = eisenstein(4, 240), eisenstein(6, -504)
+def mul(a, b): return [sum(a[i] * b[n - i] for i in range(n + 1)) for n in range(PREC)]
+def D(a, r=1):
+    for _ in range(r): a = [n * a[n] for n in range(PREC)]
+    return a
+def add(*xs): return [sum(v) for v in zip(*xs)]
+def scal(c, a): return [c * v for v in a]
+def bracket(f, k, g, h, n):
+    out = [Fr(0)] * PREC
+    for r in range(n + 1):
+        s = n - r
+        out = add(out, scal((-1) ** r * comb(k + n - 1, s) * comb(h + n - 1, r), mul(D(f, r), D(g, s))))
+    return out
+# Delta = (E4^3 - E6^2)/1728
+Delta = [v / 1728 for v in add(mul(mul(E4, E4), E4), scal(-1, mul(E6, E6)))]
+print("Delta:", [int(v) for v in Delta[:8]])
+
+def basis(w):
+    """E4^a E6^b with 4a + 6b = w: a basis of M_w(SL2(Z))"""
+    return [mul(pw(E4, a), pw(E6, (w - 4 * a) // 6)) for a in range(w // 4 + 1) if (w - 4 * a) % 6 == 0]
+def pw(f, e):
+    r = [Fr(1)] + [Fr(0)] * (PREC - 1)
+    for _ in range(e): r = mul(r, f)
+    return r
+def in_Mw(F, w):
+    """is the q-expansion F (40 coefficients) in M_w? solve on the coefficients and check all of them"""
+    B = basis(w)
+    if not B: return all(v == 0 for v in F), None
+    M = sp.Matrix([[b[i] for b in B] for i in range(PREC)])
+    sol, params = M.gauss_jordan_solve(sp.Matrix(F))
+    return True, list(sol)
+for (f, k, fn), (g, h, gn), n in (((E4, 4, "E4"), (E6, 6, "E6"), 1), ((E4, 4, "E4"), (E4, 4, "E4"), 2), ((E4, 4, "E4"), (E6, 6, "E6"), 2),
+                                  ((E6, 6, "E6"), (E6, 6, "E6"), 2), ((E4, 4, "E4"), (Delta, 12, "Delta"), 1), ((E4, 4, "E4"), (E4, 4, "E4"), 3)):
+    F = bracket(f, k, g, h, n)
+    try:
+        ok, coeffs = in_Mw(F, k + h + 2 * n)
+    except ValueError:
+        ok, coeffs = False, None
+    cusp = F[0] == 0
+    extra = ("; equals %s * Delta" % F[1]) if k + h + 2 * n == 12 and all(F[i] == F[1] * Delta[i] for i in range(PREC)) else ""
+    print("[%s, %s]_%d: weight %d, coefficients %s, in M_%d: %s, cusp form: %s%s" % (
+        fn, gn, n, k + h + 2 * n, [str(v) for v in F[:5]], k + h + 2 * n, ok, cusp, extra))
+
+# without the binomial weights the derivative product is not modular
+F = add(mul(E4, D(E6)), scal(-1, mul(E6, D(E4))))
+try:
+    print("E4 D E6 - E6 D E4 in M_12:", in_Mw(F, 12)[0])
+except ValueError:
+    print("E4 D E6 - E6 D E4 in M_12: False")
+# the first bracket is a Lie bracket: antisymmetric, and the Jacobi identity holds
+def b1(x, y): return bracket(x[0], x[1], y[0], y[1], 1), x[1] + y[1] + 2
+f, g, hh = (E4, 4), (E6, 6), (Delta, 12)
+print("[f,g]_1 = -[g,f]_1:", b1(f, g)[0] == scal(-1, b1(g, f)[0]))
+jac = add(b1(b1(f, g), hh)[0], b1(b1(g, hh), f)[0], b1(b1(hh, f), g)[0])
+print("Jacobi identity for E4, E6, Delta:", all(v == 0 for v in jac))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Delta: [0, 1, -24, 252, -1472, 4830, -6048, -16744]
+[E4, E6]_1: weight 12, coefficients ['0', '-3456', '82944', '-870912', '5087232'], in M_12: True, cusp form: True; equals -3456 * Delta
+[E4, E4]_2: weight 12, coefficients ['0', '4800', '-115200', '1209600', '-7065600'], in M_12: True, cusp form: True; equals 4800 * Delta
+[E4, E6]_2: weight 14, coefficients ['0', '0', '0', '0', '0'], in M_14: True, cusp form: True
+[E6, E6]_2: weight 16, coefficients ['0', '-21168', '-4572288', '70870464', '-293981184'], in M_16: True, cusp form: True
+[E4, Delta]_1: weight 18, coefficients ['0', '4', '-2112', '-17136', '590848'], in M_18: True, cusp form: True
+[E4, E4]_3: weight 14, coefficients ['0', '0', '0', '0', '0'], in M_14: True, cusp form: True
+E4 D E6 - E6 D E4 in M_12: False
+[f,g]_1 = -[g,f]_1: True
+Jacobi identity for E4, E6, Delta: True
+</pre></div>
+
+== ראו גם ==
+* [[תבנית מודולרית]]
+* [[טור אייזנשטיין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]

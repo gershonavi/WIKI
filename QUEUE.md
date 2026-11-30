@@ -854,7 +854,7 @@ Additive number theory:
 - [ ] Overconvergent modular form
 - [ ] Paramodular group
 - [ ] Q-expansion principle
-- [ ] Rankin–Cohen bracket
+- [x] Rankin–Cohen bracket
 - [ ] Schwarz triangle function
 - [ ] Shimura subgroup
 - [ ] Theta constant
