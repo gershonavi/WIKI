@@ -43,6 +43,7 @@
 * [פונקציות אליפטיות](categories/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%95%D7%AA.md) (6)
 * [השערות](categories/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA.md) (5)
 * [יריעות אבליות](categories/%D7%99%D7%A8%D7%99%D7%A2%D7%95%D7%AA%20%D7%90%D7%91%D7%9C%D7%99%D7%95%D7%AA.md) (5)
+* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (5)
 * [סדרות של שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (5)
 * [תורת גלואה](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%92%D7%9C%D7%95%D7%90%D7%94.md) (5)
 * [תורת המספרים החישובית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%97%D7%99%D7%A9%D7%95%D7%91%D7%99%D7%AA.md) (5)
@@ -59,7 +60,6 @@
 * [מבחני ראשוניות](categories/%D7%9E%D7%91%D7%97%D7%A0%D7%99%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%95%D7%AA.md) (3)
 * [מספרים p-אדיים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20p-%D7%90%D7%93%D7%99%D7%99%D7%9D.md) (3)
 * [מספרים אי-רציונליים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%90%D7%99-%D7%A8%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%99%D7%9D.md) (3)
-* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (3)
 * [מתמטיקה הודית](categories/%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94%20%D7%94%D7%95%D7%93%D7%99%D7%AA.md) (3)
 * [נקודות סריג](categories/%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA%20%D7%A1%D7%A8%D7%99%D7%92.md) (3)
 * [פולינומים](categories/%D7%A4%D7%95%D7%9C%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%9D.md) (3)
@@ -143,7 +143,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (896)
+## כל הערכים לפי סדר האלף-בית (898)
 
 
 ### א
@@ -590,6 +590,7 @@
 * [מספר משוכלל אוניטרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%90%D7%95%D7%A0%D7%99%D7%98%D7%A8%D7%99.md) – Unitary perfect number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר משוכלל-על](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C-%D7%A2%D7%9C.md) – Superperfect number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר משולשי כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Doubly triangular number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
+* [מספר משולשי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
 * [מספר משושה ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%A9%D7%94%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered hexagonal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מתועב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A2%D7%91.md) – Odious number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר נוח](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%95%D7%97.md) – Amenable number · בקורס: [שיעור 4](course/04-%D7%97%D7%A9%D7%91%D7%95%D7%9F-%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99.md)
@@ -616,6 +617,7 @@
 * [מספר קנינגהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר רב-מתחלק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%91-%D7%9E%D7%AA%D7%97%D7%9C%D7%A7.md) – Polydivisible number
 * [מספר רגולרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%92%D7%95%D7%9C%D7%A8%D7%99.md) – Regular number · בקורס: [שיעור 14](course/14-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%A0%D7%A4%D7%94.md)
+* [מספר ריבועי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%99%D7%91%D7%95%D7%A2%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered square number
 * [מספר רייזל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%99%D7%99%D7%96%D7%9C.md) – Riesel number · בקורס: [שיעור 16](course/16-%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA-%D7%A2%D7%9C-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר שאינו יתר](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%90%D7%99%D7%A0%D7%95%20%D7%99%D7%AA%D7%A8.md) – Nonhypotenuse number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר שווה-ספרות](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A9%D7%95%D7%95%D7%94-%D7%A1%D7%A4%D7%A8%D7%95%D7%AA.md) – Equidigital number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
