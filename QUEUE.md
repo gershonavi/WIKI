@@ -1079,7 +1079,7 @@ Additive number theory:
 - [ ] Lucas pseudoprime
 - [x] Negafibonacci coding
 - [ ] Ring lemma
-- [ ] Wythoff array
+- [x] Wythoff array
 - [x] Young–Fibonacci lattice
 - [x] Centered cube number
 - [x] Centered decagonal number
