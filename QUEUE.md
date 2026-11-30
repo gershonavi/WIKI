@@ -947,7 +947,7 @@ Additive number theory:
 - [x] Shintani's unit theorem
 - [x] Super-prime
 - [ ] Toida's conjecture
-- [ ] Undulating number
+- [x] Undulating number
 - [x] Yamamoto's reciprocity law
 - [ ] Chebotarev theorem on roots of unity
 - [ ] Ferrero–Washington theorem
