@@ -1,0 +1,87 @@
+'''האלגוריתם של למר לחישוב מחלק משותף מקסימלי''' (באנגלית: '''Lehmer's GCD algorithm'''), הקרוי על שם ד' ה' למר, הוא אלגוריתם מהיר לחישוב [[מחלק משותף מקסימלי]] של מספרים בדיוק מרובה, המשפר את [[אלגוריתם אוקלידס]] הפשוט בכך שרוב הפעולות נעשות רק על הספרות המובילות של הערכים. "ספרה" כאן אינה בהכרח ספרה עשרונית; האלגוריתם משמש לרוב עם מספרים שלמים המיוצגים בבסיס <math>\beta</math> כמו <math>\beta=1000</math> או <math>\beta=2^{32}</math>.
+
+== האלגוריתם ==
+למר הבחין שרוב המנות בכל צעד של שלב החילוק באלגוריתם הרגיל קטנות. (למשל, [[דונלד קנות']] מצא שהמנות 1, 2 ו-3 מהוות 67.7% מכל המנות; לפי [[התפלגות גאוס-קוזמין]] החלק הצפוי הוא <math>\log_2(1.6)\approx67.8\%</math>.) את המנות הקטנות האלה אפשר לזהות מכמה ספרות מובילות בלבד. לכן האלגוריתם מתחיל בהפרדת הספרות המובילות ובחישוב סדרת המנות כל עוד היא נכונה.
+
+נניח שרוצים לחשב את המחלק המשותף המקסימלי של שני מספרים שלמים <math>a</math> ו-<math>b</math>, עם <math>a\ge b</math>.
+* אם ל-<math>b</math> יש ספרה אחת בלבד (בבסיס שנבחר), משתמשים בשיטה אחרת, כמו אלגוריתם אוקלידס, כדי לקבל את התוצאה.
+* אם ל-<math>a</math> ול-<math>b</math> מספר שונה של ספרות, מצמצמים את <math>a</math> מודולו <math>b</math> ומחליפים ביניהם כמו באלגוריתם אוקלידס הרגיל. חוזרים על כך עד ששניהם באותו אורך <math>m</math>.
+* לולאה חיצונית: חוזרים עד שאחד מ-<math>a</math> או <math>b</math> מתאפס:
+** מקטינים את <math>m</math> באחד. יהי <math>x</math> הספרה המובילה (המשמעותית ביותר) של <math>a</math>, <math>x=a\operatorname{div}\beta^m</math>, ו-<math>y</math> הספרה המובילה של <math>b</math>, <math>y=b\operatorname{div}\beta^m</math>.
+** מאתחלים מטריצה <math>2\times3</math> <math>\left[\begin{smallmatrix}A&B&x\\C&D&y\end{smallmatrix}\right]</math> למטריצת היחידה המורחבת <math>\left[\begin{smallmatrix}1&0&x\\0&1&y\end{smallmatrix}\right]</math>, ומריצים את אלגוריתם אוקלידס בו-זמנית על הזוגות <math>(x+A,\,y+C)</math> ו-<math>(x+B,\,y+D)</math>, עד שהמנות נבדלות. כלומר, בלולאה פנימית:
+*** מחשבים את המנות <math>w_1</math> של חילוק <math>x+A</math> ב-<math>y+C</math>, ו-<math>w_2</math> של <math>x+B</math> ב-<math>y+D</math>. אם הן שוות, הן שוות גם למנה <math>w</math> (שאינה מחושבת) בצעד המתאים של אלגוריתם אוקלידס הרגיל.
+*** אם <math>w_1\ne w_2</math>, יוצאים מהלולאה הפנימית. אחרת קובעים <math>w=w_1</math>.
+*** מחליפים את המטריצה הנוכחית במכפלה
+:::<math>\begin{bmatrix}0&1\\1&-w\end{bmatrix}\cdot\begin{bmatrix}A&B&x\\C&D&y\end{bmatrix}=\begin{bmatrix}C&D&y\\A-wC&B-wD&x-wy\end{bmatrix},</math>
+::: בהתאם לניסוח המטריצי של [[אלגוריתם אוקלידס|אלגוריתם אוקלידס המורחב]].
+*** אם <math>B\ne0</math>, חוזרים לתחילת הלולאה הפנימית.
+** אם <math>B=0</math>, הגענו למבוי סתום; מבצעים צעד רגיל של אלגוריתם אוקלידס על <math>a</math> ו-<math>b</math>, ומתחילים מחדש את הלולאה החיצונית.
+** קובעים <math>a\leftarrow aA+bB</math> ו-<math>b\leftarrow Ca+Db</math> (שוב, בו-זמנית). כך מופעלים על המספרים הארוכים, בצורה דחוסה, צעדי אלגוריתם אוקלידס שבוצעו על הספרות המובילות. אם <math>b\ne0</math>, חוזרים לתחילת הלולאה החיצונית.
+
+היתרון הוא שכל צעדי הלולאה הפנימית נעשים על מספרים בני ספרה אחת (או שתיים), ורק פעם אחת בכל סבב מבצעים פעולה על המספרים הארוכים. הקוד בדוגמה מממש את האלגוריתם כפי שתואר, ומשווה את התוצאה לפונקציה המובנית לחישוב מחלק משותף מקסימלי.
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from math import gcd, log2
+
+def lehmer_gcd(a, b, beta=2**32):
+    if a < b: a, b = b, a
+    stats = {"lehmer_rounds": 0, "plain_steps": 0}
+    while b >= beta:
+        m = 0
+        while beta**(m + 1) <= a: m += 1           # a has m+1 digits in base beta
+        if b < beta**m:                            # different lengths: one ordinary step
+            a, b = b, a % b; stats["plain_steps"] += 1; continue
+        x, y = a // beta**m, b // beta**m          # leading digits
+        A, B, C, D = 1, 0, 0, 1
+        while True:
+            if y + C == 0 or y + D == 0: break
+            w1, w2 = (x + A) // (y + C), (x + B) // (y + D)
+            if w1 != w2: break
+            w = w1
+            A, B, C, D, x, y = C, D, A - w * C, B - w * D, y, x - w * y
+        if B == 0:                                 # deadlock: one ordinary Euclidean step
+            a, b = b, a % b; stats["plain_steps"] += 1
+        else:
+            a, b = A * a + B * b, C * a + D * b; stats["lehmer_rounds"] += 1
+    while b: a, b = b, a % b                       # finish with single-digit numbers
+    return a, stats
+
+random.seed(1)
+ok = True
+tot = {"lehmer_rounds": 0, "plain_steps": 0}
+for _ in range(300):
+    a, b = random.getrandbits(2000), random.getrandbits(1990)
+    g = random.getrandbits(100)
+    g_l, st = lehmer_gcd(a * g, b * g)
+    ok &= g_l == gcd(a * g, b * g)
+    for key in tot: tot[key] += st[key]
+print("Lehmer's algorithm agrees with math.gcd on 300 random pairs of ~2100-bit numbers:", ok)
+print("work: %d Lehmer rounds (each replacing several Euclidean steps), %d ordinary long divisions" % (tot["lehmer_rounds"], tot["plain_steps"]))
+g, st = lehmer_gcd(123456789012345678901234567890, 987654321098765432109876543210, beta=1000)
+print("with beta = 1000: gcd(123456789012345678901234567890, 987654321098765432109876543210) =", g, gcd(123456789012345678901234567890, 987654321098765432109876543210))
+
+# distribution of Euclidean quotients
+cnt = {}
+for _ in range(2000):
+    a, b = random.getrandbits(256), random.getrandbits(256)
+    while b:
+        q = a // b; cnt[q] = cnt.get(q, 0) + 1; a, b = b, a - q * b
+N = sum(cnt.values())
+emp = sum(cnt.get(q, 0) for q in (1, 2, 3)) / N
+print("share of quotients 1, 2, 3: empirical %.4f ; Gauss-Kuzmin log2(1.6) = %.4f" % (emp, log2(1.6)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Lehmer's algorithm agrees with math.gcd on 300 random pairs of ~2100-bit numbers: True
+work: 77646 Lehmer rounds (each replacing several Euclidean steps), 58362 ordinary long divisions
+with beta = 1000: gcd(123456789012345678901234567890, 987654321098765432109876543210) = 9000000000900000000090 9000000000900000000090
+share of quotients 1, 2, 3: empirical 0.6772 ; Gauss-Kuzmin log2(1.6) = 0.6781
+</pre></div>
+
+== ראו גם ==
+* [[אלגוריתם אוקלידס]]
+* [[התפלגות גאוס-קוזמין]]
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

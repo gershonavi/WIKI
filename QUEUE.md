@@ -1031,7 +1031,7 @@ Additive number theory:
 - [ ] Cornacchia's algorithm
 - [ ] Extended Euclidean algorithm
 - [ ] Integer relation algorithm
-- [ ] Lehmer's GCD algorithm
+- [x] Lehmer's GCD algorithm
 - [ ] Pollard's kangaroo algorithm
 - [ ] Rational reconstruction (mathematics)
 - [ ] Halton sequence
