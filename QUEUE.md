@@ -542,7 +542,7 @@ Additive number theory:
 - [ ] Prime geodesic
 - [x] Prime signature
 - [x] Primefree sequence
-- [ ] Primon gas
+- [x] Primon gas
 - [ ] Prosolvable group
 - [x] Prouhet–Thue–Morse constant
 - [x] Q-Pochhammer symbol
