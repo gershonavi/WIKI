@@ -1071,7 +1071,7 @@ Additive number theory:
 - [ ] Thue–Morse sequence
 - [x] Candido's identity
 - [ ] Cassini and Catalan identities
-- [ ] Fibonacci coding
+- [x] Fibonacci coding
 - [ ] Fibonacci cube
 - [ ] Fibonacci polynomials
 - [ ] Fibonorial
