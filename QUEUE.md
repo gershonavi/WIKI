@@ -821,7 +821,7 @@ Additive number theory:
 - [ ] II25,1
 - [ ] Integer lattice
 - [ ] Integer points in convex polyhedra
-- [ ] Kemnitz's conjecture
+- [x] Kemnitz's conjecture
 - [ ] Meyer set
 - [x] No-three-in-line problem
 - [ ] Poisson summation formula

@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (851)
+## ערכים (852)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -905,6 +905,7 @@
 * [בעיית וורינג–גולדבך](pages/%D7%91%D7%A2%D7%99%D7%99%D7%AA%20%D7%95%D7%95%D7%A8%D7%99%D7%A0%D7%92%E2%80%93%D7%92%D7%95%D7%9C%D7%93%D7%91%D7%9A.md) – Waring–Goldbach problem
 * [השערת ארדש-טוראן על בסיסים אדיטיביים](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%90%D7%A8%D7%93%D7%A9-%D7%98%D7%95%D7%A8%D7%90%D7%9F%20%D7%A2%D7%9C%20%D7%91%D7%A1%D7%99%D7%A1%D7%99%D7%9D%20%D7%90%D7%93%D7%99%D7%98%D7%99%D7%91%D7%99%D7%99%D7%9D.md) – Erdős–Turán conjecture on additive bases
 * [השערת וורינג על מספרים ראשוניים](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%95%D7%95%D7%A8%D7%99%D7%A0%D7%92%20%D7%A2%D7%9C%20%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md) – Waring's prime number conjecture
+* [השערת קמניץ](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A7%D7%9E%D7%A0%D7%99%D7%A5.md) – Kemnitz's conjecture
 * [השערת קמרון–ארדש](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A7%D7%9E%D7%A8%D7%95%D7%9F%E2%80%93%D7%90%D7%A8%D7%93%D7%A9.md) – Cameron–Erdős conjecture
 * [מספר מנומס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A0%D7%95%D7%9E%D7%A1.md) – Polite number
 * [משפט המספרים המצולעים הממורכזים](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%D7%99%D7%9D%20%D7%94%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96%D7%99%D7%9D.md) – Centered polygonal number theorem
