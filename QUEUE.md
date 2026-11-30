@@ -1149,7 +1149,7 @@ Additive number theory:
 - [ ] Shanks's square forms factorization
 - [ ] Special number field sieve
 - [x] Trial division
-- [ ] Williams's p + 1 algorithm
+- [x] Williams's p + 1 algorithm
 - [x] Primality test
 - [ ] Lucas–Lehmer–Riesel test
 - [ ] Pépin's test
