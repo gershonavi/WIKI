@@ -1,0 +1,84 @@
+ב[[תורת המספרים החישובית]], '''מבחן הראשוניות של אדלמן–פומרנס–רומלי''' (באנגלית: '''Adleman–Pomerance–Rumely primality test''', ובקיצור APR) הוא [[אלגוריתם]] לקביעה אם מספר הוא [[מספר ראשוני|ראשוני]]. בניגוד למבחנים הסתברותיים, הוא אינו משתמש במספרים אקראיים, ולכן זהו [[מבחן ראשוניות]] [[אלגוריתם דטרמיניסטי|דטרמיניסטי]].{{הערה|name=det|1=<span dir="ltr">The English article says "Unlike other, more efficient algorithms for this purpose, it avoids the use of random numbers". Since 2002 there is also a deterministic test with polynomial running time, the AKS test, which is asymptotically faster than APR's (log n)<sup>O(log log log n)</sup>; in practice, however, APR-CL is much faster than AKS, and the faster practical methods such as ECPP use random choices.</span>|כיווון=שמאל}} הוא קרוי על שם מגליו, [[לאונרד אדלמן]], קרל פומרנס ורוברט רומלי.{{הערה|name=apr|1=<span dir="ltr">L. M. Adleman, C. Pomerance, R. S. Rumely, On distinguishing prime numbers from composite numbers, Ann. of Math. 117 (1983), 173–206.</span>|כיווון=שמאל}} המבחן משתמש בחשבון ב[[שדה ציקלוטומי|שדות ציקלוטומיים]].
+
+מאוחר יותר שיפרו אותו אנרי כהן והנדריק לנסטרה, והגרסה המשופרת מכונה '''APR-CL'''.{{הערה|name=cl|1=<span dir="ltr">H. Cohen, H. W. Lenstra, Jr., Primality testing and Jacobi sums, Math. Comp. 42 (1984), 297–330; H. Riesel, Prime Numbers and Computer Methods for Factorization, Birkhäuser (1994), 131–136.</span>|כיווון=שמאל}} היא בודקת את הראשוניות של מספר שלם <math>n</math> בזמן
+:<math>(\log n)^{O(\log\log\log n)}.</math>
+
+== מבנה המבחן ==
+בוחרים מספר שלם זוגי <math>t</math>, ומגדירים <math>s=e(t)=2\prod q^{v_q(t)+1}</math>, כאשר המכפלה היא על הראשוניים <math>q</math> שעבורם <math>q-1</math> מחלק את <math>t</math>. יש לבחור את <math>t</math> כך ש-<math>s^2>n</math>. המבחן מורכב משני שלבים:
+# לכל ראשוני <math>q</math> המחלק את <math>s</math> ולכל ראשוני <math>p</math> המחלק את <math>q-1</math>, בודקים תנאי על [[סכום גאוס|סכומי גאוס]] (ובגרסת כהן–לנסטרה על [[סכום יעקובי|סכומי יעקובי]]) של קרקטרים מסדר חזקה של <math>p</math> מודולו <math>q</math>, בחוג <math>\mathbb Z[\zeta_{p^k}]/n</math>. התנאים מתקיימים כאשר <math>n</math> ראשוני (בזכות המקבילה של [[המשפט הקטן של פרמה]] בחוגים אלה); אם אחד מהם נכשל, <math>n</math> פריק.
+# אם כל התנאים מתקיימים, כל מחלק <math>r</math> של <math>n</math> מקיים <math>r\equiv n^i\pmod s</math> עבור <math>0\le i<t</math> כלשהו. מכיוון ש-<math>s>\sqrt n</math>, די לבדוק לכל <math>i</math> אם השארית הקטנה ביותר של <math>n^i</math> מודולו <math>s</math> מחלקת את <math>n</math>.
+העבודה גדלה עם <math>t</math>, אבל <math>e(t)</math> גדל מהר מאוד: הקוד מראה, למשל, ש-<math>t=5040</math> מספיק למספרים בני כ-100 ספרות, ו-<math>t=42840</math> למספרים בני 200 ספרות. הגידול האיטי של <math>t</math> הוא המקור לזמן הריצה הכמעט פולינומי.
+
+== מימושים ==
+* UBASIC מספקת מימוש בשם APRT-CLE (APR Test CL extended).
+* יישומון הפירוק לגורמים של דריו אלפרן משתמש ב-APR-CL בתנאים מסוימים.
+* PARI/GP משתמשת ב-APR-CL בתנאים מסוימים במימוש של <code>isprime()</code>.
+* mpz_aprcl הוא מימוש בקוד פתוח ב-C וב-GMP.
+* LLR של ז'אן פנה משתמשת ב-APR-CL בבדיקות ראשוניות מסוגים מסוימים כאפשרות גיבוי.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import divisors, isprime, factorint
+from math import log10
+
+def e(t):
+    """e(t) = 2 * prod over primes q with (q - 1) | t of q^(v_q(t) + 1)"""
+    r = 2
+    for d in divisors(t):
+        q = d + 1
+        if isprime(q): r *= q ** (factorint(t).get(q, 0) + 1)
+    return r
+
+# Cohen-Lenstra: to test n one needs a t with e(t)^2 > n; the work grows with t
+# (Jacobi sums in Z[zeta_p] for the primes p | t, and about t trial divisions at the end)
+for t in (2, 4, 6, 12, 24, 36, 48, 60, 120, 180, 240, 360, 720, 1260, 2520, 5040, 10080, 27720, 55440, 110880, 720720):
+    E = e(t)
+    print("t = %6d: e(t) has %4d digits, so n up to about 10^%d can be tested" % (t, len(str(E)), 2 * (len(str(E)) - 1)))
+
+# the smallest suitable t for n of d digits grows extremely slowly, like (log n)^(c log log log n)
+def smallest_t(digits):
+    for t in range(2, 750000, 2):
+        if 2 * log10(e(t)) > digits: return t
+for d in (10, 20, 50, 100, 200):
+    t = smallest_t(d)
+    print("n with %4d digits: smallest t = %6d" % (d, t))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+t =      2: e(t) has    2 digits, so n up to about 10^2 can be tested
+t =      4: e(t) has    3 digits, so n up to about 10^4 can be tested
+t =      6: e(t) has    3 digits, so n up to about 10^4 can be tested
+t =     12: e(t) has    5 digits, so n up to about 10^8 can be tested
+t =     24: e(t) has    6 digits, so n up to about 10^10 can be tested
+t =     36: e(t) has    9 digits, so n up to about 10^16 can be tested
+t =     48: e(t) has    7 digits, so n up to about 10^12 can be tested
+t =     60: e(t) has   10 digits, so n up to about 10^18 can be tested
+t =    120: e(t) has   12 digits, so n up to about 10^22 can be tested
+t =    180: e(t) has   16 digits, so n up to about 10^30 can be tested
+t =    240: e(t) has   16 digits, so n up to about 10^30 can be tested
+t =    360: e(t) has   20 digits, so n up to about 10^38 can be tested
+t =    720: e(t) has   24 digits, so n up to about 10^46 can be tested
+t =   1260: e(t) has   32 digits, so n up to about 10^62 can be tested
+t =   2520: e(t) has   41 digits, so n up to about 10^80 can be tested
+t =   5040: e(t) has   53 digits, so n up to about 10^104 can be tested
+t =  10080: e(t) has   65 digits, so n up to about 10^128 can be tested
+t =  27720: e(t) has   80 digits, so n up to about 10^158 can be tested
+t =  55440: e(t) has  107 digits, so n up to about 10^212 can be tested
+t = 110880: e(t) has  138 digits, so n up to about 10^274 can be tested
+t = 720720: e(t) has  238 digits, so n up to about 10^474 can be tested
+n with   10 digits: smallest t =     24
+n with   20 digits: smallest t =     72
+n with   50 digits: smallest t =   1008
+n with  100 digits: smallest t =   5040
+n with  200 digits: smallest t =  42840
+</pre></div>
+
+== ראו גם ==
+* [[מבחן ראשוניות]]
+* [[סכום יעקובי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:מספרים ראשוניים]]

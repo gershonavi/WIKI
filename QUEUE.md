@@ -917,7 +917,7 @@ Additive number theory:
 - [x] Wall–Sun–Sun prime
 - [x] Wolstenholme prime
 - [x] Abel's binomial theorem
-- [ ] Adleman–Pomerance–Rumely primality test
+- [x] Adleman–Pomerance–Rumely primality test
 - [x] Ankeny–Artin–Chowla congruence
 - [x] Apotome (mathematics)
 - [ ] Bauerian extension
