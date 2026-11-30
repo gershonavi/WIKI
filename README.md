@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1021)
+## ערכים (1022)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -577,6 +577,7 @@
 * [מספר נרקיסיסטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A0%D7%A8%D7%A7%D7%99%D7%A1%D7%99%D7%A1%D7%98%D7%99.md) – Narcissistic number
 * [מספר סטרובוגרמטי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%98%D7%A8%D7%95%D7%91%D7%95%D7%92%D7%A8%D7%9E%D7%98%D7%99.md) – Strobogrammatic number
 * [מספר סכום-מכפלה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9B%D7%95%D7%9D-%D7%9E%D7%9B%D7%A4%D7%9C%D7%94.md) – Sum-product number
+* [מספר סכיזופרני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A1%D7%9B%D7%99%D7%96%D7%95%D7%A4%D7%A8%D7%A0%D7%99.md) – Schizophrenic number
 * [מספר עצמי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%A6%D7%9E%D7%99.md) – Self number
 * [מספר עצרתי-משולשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%A6%D7%A8%D7%AA%D7%99-%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99.md) – Factoriangular number
 * [מספר עתיר טוטיינט](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A2%D7%AA%D7%99%D7%A8%20%D7%98%D7%95%D7%98%D7%99%D7%99%D7%A0%D7%98.md) – Highly totient number

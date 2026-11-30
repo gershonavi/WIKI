@@ -1056,7 +1056,7 @@ Additive number theory:
 - [x] Pernicious number
 - [x] Repdigit
 - [x] Reverse divisible number
-- [ ] Schizophrenic number
+- [x] Schizophrenic number
 - [x] Self-descriptive number
 - [x] Tetradic number
 - [ ] Transposable integer
