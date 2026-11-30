@@ -583,7 +583,7 @@
 * [מספר מינכהאוזן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%99%D7%A0%D7%9B%D7%94%D7%90%D7%95%D7%96%D7%9F.md) – Perfect digit-to-digit invariant · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מלבני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%9C%D7%91%D7%A0%D7%99.md) – Pronic number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מנומס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A0%D7%95%D7%9E%D7%A1.md) – Polite number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
-* [מספר מעושר ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%95%D7%A9%D7%A8%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md)
+* [מספר מעושר ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%95%D7%A9%D7%A8%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered decagonal number
 * [מספר מעשי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A2%D7%A9%D7%99.md) – Practical number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר מצולע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A6%D7%95%D7%9C%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered polygonal number
 * [מספר מרושע](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%95%D7%A9%D7%A2.md) – Evil number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)

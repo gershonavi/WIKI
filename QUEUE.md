@@ -1082,7 +1082,7 @@ Additive number theory:
 - [ ] Wythoff array
 - [ ] Young–Fibonacci lattice
 - [ ] Centered cube number
-- [ ] Centered decagonal number
+- [x] Centered decagonal number
 - [ ] Centered dodecahedral number
 - [x] Centered heptagonal number
 - [ ] Centered icosahedral number
