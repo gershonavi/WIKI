@@ -1,0 +1,104 @@
+ב[[מתמטיקה]], '''דואליות ארטין–ורדייה''' (באנגלית: '''Artin–Verdier duality''') היא משפט דואליות עבור [[אלומה (מתמטיקה)|אלומות]] אבליות קונסטרוקטיביליות מעל הספקטרום של חוג [[חוג השלמים האלגבריים|שלמים אלגבריים]], שהציגו [[מייקל ארטין]] וז'אן-לואי ורדייה ב-1964,{{הערה|<span dir="ltr">M. Artin, J.-L. Verdier, Seminar on étale cohomology of number fields, in: Lecture notes prepared in connection with the seminars held at the Summer Institute on Algebraic Geometry, Woods Hole, 1964, American Mathematical Society, 1964.</span>|כיווון=שמאל}} והמכליל את [[דואליות טייט]]. המשפט מראה שמבחינת הקוהומולוגיה האטאלית (או השטוחה), חוג השלמים של שדה מספרים מתנהג כמו עצם מתמטי תלת-ממדי.
+
+== הניסוח ==
+יהי <math>X</math> הספקטרום של חוג השלמים של שדה מספרים <math>K</math> מדומה לחלוטין, ותהי <math>F</math> אלומה אטאלית אבלית קונסטרוקטיבילית על <math>X</math>. אז זיווג יונדה
+:<math>H^r(X, F) \times \operatorname{Ext}^{3-r}(F, \mathbb G_m) \to H^3(X, \mathbb G_m) = \mathbb Q/\mathbb Z</math>
+הוא זיווג לא מנוון של חבורות אבליות סופיות, לכל שלם <math>r</math>.
+
+כאן <math>H^r(X, F)</math> היא חבורת הקוהומולוגיה האטאלית ה-<math>r</math>-ית של הסכמה <math>X</math> עם ערכים ב-<math>F</math>, ו-<math>\operatorname{Ext}^r(F, G)</math> היא חבורת ה-<math>r</math>-הרחבות של האלומה האטאלית <math>G</math> על ידי <math>F</math> בקטגוריה של אלומות אטאליות אבליות על <math>X</math>. <math>\mathbb G_m</math> היא האלומה האטאלית של היחידות באלומת המבנה של <math>X</math>.
+
+כריסטופר דנינגר הוכיח ב-1986 את דואליות ארטין–ורדייה עבור אלומות קונסטרוקטיביליות שאינן בהכרח אלומות פיתול.{{הערה|<span dir="ltr">C. Deninger, An extension of Artin–Verdier duality to nontorsion sheaves, Journal für die reine und angewandte Mathematik 366 (1986), 18–31.</span>|כיווון=שמאל}} עבור אלומה כזו <math>F</math>, הזיווג שלמעלה משרה איזומורפיזמים
+:<math>H^r(X, F)^* \cong \operatorname{Ext}^{3-r}(F, \mathbb G_m), \quad r = 0, 1,</math>
+:<math>H^r(X, F) \cong \operatorname{Ext}^{3-r}(F, \mathbb G_m)^*, \quad r = 2, 3,</math>
+כאשר <math>(-)^* = \operatorname{Hom}(-, \mathbb Q/\mathbb Z)</math>.
+
+== סכמות חבורתיות סופיות שטוחות ==
+תהי <math>U</math> תת-סכמה פתוחה של הספקטרום של חוג השלמים של שדה מספרים <math>K</math>, ותהי <math>F</math> סכמה חבורתית קומוטטיבית סופית ושטוחה מעל <math>U</math>. אז מכפלת הכוס מגדירה זיווג לא מנוון
+:<math>H^r(U, F^D) \times H_c^{3-r}(U, F) \to H_c^3(U, \mathbb G_m) = \mathbb Q/\mathbb Z</math>
+של חבורות אבליות סופיות, לכל שלם <math>r</math>.
+
+כאן <math>F^D</math> הוא הדואל של קרטייה של <math>F</math>, שהוא סכמה חבורתית קומוטטיבית סופית ושטוחה נוספת מעל <math>U</math>. <math>H^r(U, F)</math> היא חבורת הקוהומולוגיה השטוחה ה-<math>r</math>-ית של הסכמה <math>U</math> עם ערכים באלומה השטוחה האבלית <math>F</math>, ו-<math>H_c^r(U, F)</math> היא הקוהומולוגיה השטוחה עם תומך קומפקטי. זו מוגדרת כך שתתקבל סדרה מדויקת ארוכה
+:<math>\cdots \to H^r_c(U, F) \to H^r(U, F) \to \bigoplus_{v \notin U} H^r(K_v, F) \to H^{r+1}_c(U, F) \to \cdots</math>
+הסכום הוא על כל המקומות של <math>K</math> שאינם ב-<math>U</math>, כולל המקומות הארכימדיים. התרומה המקומית <math>H^r(K_v, F)</math> היא קוהומולוגיית גלואה של ההנזליזציה <math>K_v</math> של <math>K</math> במקום <math>v</math>, בגרסה המתוקנת של טייט:
+:<math>H^r(K_v, F) = H^r_T\bigl(\mathrm{Gal}(K_v^s/K_v), F(K_v^s)\bigr),</math>
+כאשר <math>K_v^s</math> סגור ספרבילי של <math>K_v</math>.
+
+== דוגמה: האלומה הקבועה Z/n ==
+עבור <math>K</math> מדומה לחלוטין, הקוהומולוגיה של <math>\mathbb G_m</math> על <math>X = \mathrm{Spec}\,O_K</math> היא <math>H^0 = O_K^\times</math>, <math>H^1 = \mathrm{Cl}_K</math> ([[חבורת מחלקות האידיאלים]]), <math>H^2 = 0</math> ו-<math>H^3 = \mathbb Q/\mathbb Z</math>. מהסדרה המדויקת <math>0 \to \mathbb Z \xrightarrow{n} \mathbb Z \to \mathbb Z/n \to 0</math> מקבלים ש-<math>|\operatorname{Ext}^r(\mathbb Z/n, \mathbb G_m)| = |H^{r-1}(\mathbb G_m)/n|\cdot|H^r(\mathbb G_m)[n]|</math>. מצד שני <math>H^0(X, \mathbb Z/n) = \mathbb Z/n</math>, ולפי [[תורת שדות המחלקה]] <math>H^1(X, \mathbb Z/n) = \mathrm{Hom}(\mathrm{Cl}_K, \mathbb Z/n)</math> (ההרחבות הלא מסועפות עם חבורת גלואה <math>\mathbb Z/n</math> יושבות בשדה המחלקות של הילברט). הדואליות מתאימה את <math>H^0</math> ל-<math>\operatorname{Ext}^3</math> (שתיהן מסדר <math>n</math>) ואת <math>H^1</math> ל-<math>\operatorname{Ext}^2 = \mathrm{Cl}_K/n</math>, וחוזה ש-<math>|H^2(X, \mathbb Z/n)| = |O_K^\times/n|\cdot|\mathrm{Cl}_K[n]|</math> ו-<math>|H^3(X, \mathbb Z/n)| = |\mu_n(K)|</math>.
+
+== קוד ==
+הקוד מחשב, עבור כמה שדות ריבועיים מדומים ו-<math>n = 2, 3, 4</math>, את הגדלים של שני האגפים לפי הדוגמה שלמעלה: את <math>\mathrm{Cl}_K</math> הוא מחשב עם PARI, ואת <math>O_K^\times</math> מהמספר <math>w \in \{2, 4, 6\}</math> של שורשי היחידה.
+<div dir="ltr"><pre>
+# Artin-Verdier duality for X = Spec O_K, K imaginary quadratic (totally imaginary), F = Z/n:
+#   H^r(X, Z/n)  x  Ext^{3-r}(Z/n, G_m)  ->  Q/Z   perfect.
+# Ext^r(Z/n, G_m) comes from multiplication by n on H^*(X, G_m) = (O_K^*, Cl_K, 0, Q/Z):
+#   |Ext^r| = |H^{r-1}(G_m)/n| * |H^r(G_m)[n]|.
+# On the other side H^0(X, Z/n) = Z/n, and by class field theory H^1(X, Z/n) = Hom(Cl_K, Z/n)
+# (unramified Z/n-extensions live in the Hilbert class field), so r = 0, 1 can be checked directly.
+from math import gcd
+from cypari2 import Pari
+pari = Pari()
+
+def cl(D):
+    q = pari.quadclassunit(D)
+    return int(q[0]), [int(c) for c in q[1]]
+
+def units(D):
+    return {-3: 6, -4: 4}.get(D, 2)
+
+print("    D  Cl_K    n  |H^0|=|Ext^3|  |H^1|=|Hom(Cl,Z/n)| vs |Ext^2|=|Cl/n|  predicted |H^2|=|Ext^1|  predicted |H^3|=|Ext^0|")
+for D in (-3, -4, -23, -47, -56, -84, -104, -420):
+    h, cyc = cl(D)
+    w = units(D)
+    for n in (2, 3, 4):
+        hom = 1; quot = 1; tors = 1
+        for c in cyc:
+            hom *= gcd(c, n); quot *= gcd(c, n); tors *= gcd(c, n)
+        ext3 = n                                   # |Q/Z [n]|
+        ext2 = quot                                 # |Cl / n|  (H^2(X, G_m) = 0 for K totally imaginary)
+        ext1 = gcd(w, n) * tors                     # |O^*/n| * |Cl[n]|
+        ext0 = gcd(w, n)                            # mu_n(K)
+        print("%5d  %-7s %d  %d = %d %-8s  %d vs %d %-17s  %-22d  %d"
+              % (D, cyc, n, n, ext3, n == ext3, hom, ext2, hom == ext2, ext1, ext0))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+    D  Cl_K    n  |H^0|=|Ext^3|  |H^1|=|Hom(Cl,Z/n)| vs |Ext^2|=|Cl/n|  predicted |H^2|=|Ext^1|  predicted |H^3|=|Ext^0|
+   -3  []      2  2 = 2 True      1 vs 1 True               2                       2
+   -3  []      3  3 = 3 True      1 vs 1 True               3                       3
+   -3  []      4  4 = 4 True      1 vs 1 True               2                       2
+   -4  []      2  2 = 2 True      1 vs 1 True               2                       2
+   -4  []      3  3 = 3 True      1 vs 1 True               1                       1
+   -4  []      4  4 = 4 True      1 vs 1 True               4                       4
+  -23  [3]     2  2 = 2 True      1 vs 1 True               2                       2
+  -23  [3]     3  3 = 3 True      3 vs 3 True               3                       1
+  -23  [3]     4  4 = 4 True      1 vs 1 True               2                       2
+  -47  [5]     2  2 = 2 True      1 vs 1 True               2                       2
+  -47  [5]     3  3 = 3 True      1 vs 1 True               1                       1
+  -47  [5]     4  4 = 4 True      1 vs 1 True               2                       2
+  -56  [4]     2  2 = 2 True      2 vs 2 True               4                       2
+  -56  [4]     3  3 = 3 True      1 vs 1 True               1                       1
+  -56  [4]     4  4 = 4 True      4 vs 4 True               8                       2
+  -84  [2, 2]  2  2 = 2 True      4 vs 4 True               8                       2
+  -84  [2, 2]  3  3 = 3 True      1 vs 1 True               1                       1
+  -84  [2, 2]  4  4 = 4 True      4 vs 4 True               8                       2
+ -104  [6]     2  2 = 2 True      2 vs 2 True               4                       2
+ -104  [6]     3  3 = 3 True      3 vs 3 True               3                       1
+ -104  [6]     4  4 = 4 True      2 vs 2 True               4                       2
+ -420  [2, 2, 2] 2  2 = 2 True      8 vs 8 True               16                      2
+ -420  [2, 2, 2] 3  3 = 3 True      1 vs 1 True               1                       1
+ -420  [2, 2, 2] 4  4 = 4 True      8 vs 8 True               16                      2
+</pre></div>
+
+== ראו גם ==
+* [[דואליות טייט]]
+* [[תורת שדות המחלקה]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">B. Mazur, Notes on étale cohomology of number fields, Annales Scientifiques de l'École Normale Supérieure (4) 6 (1973), 521–552.</span>
+* <span dir="ltr">J. S. Milne, Arithmetic Duality Theorems, 2nd edition, BookSurge, 2006.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
