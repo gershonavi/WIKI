@@ -1147,7 +1147,7 @@ Additive number theory:
 - [x] Lattice sieving
 - [x] Rational sieve
 - [x] Shanks's square forms factorization
-- [ ] Special number field sieve
+- [x] Special number field sieve
 - [x] Trial division
 - [x] Williams's p + 1 algorithm
 - [x] Primality test
