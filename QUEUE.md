@@ -1124,7 +1124,7 @@ Additive number theory:
 - [ ] Metaplectic group
 - [ ] Oscillator representation
 - [ ] Q-theta function
-- [ ] Theta characteristic
+- [x] Theta characteristic
 - [ ] Theta divisor
 - [x] Chen prime
 - [x] Cluster prime

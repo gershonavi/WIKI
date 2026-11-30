@@ -1,0 +1,84 @@
+ב[[מתמטיקה]], '''מאפיין תטא''' (באנגלית: '''theta characteristic''') של [[עקום אלגברי]] לא סינגולרי <math>C</math> הוא מחלקת מחלקים <math>\Theta</math> כך ש-<math>2\Theta</math> היא המחלקה הקנונית. במונחים של [[אגד וקטורי|אגדים קוויים]] הולומורפיים <math>L</math> על [[משטח רימן]] קומפקטי וקשיר, זהו <math>L</math> כך ש-<math>L^2</math> הוא האגד הקנוני, כאן באופן שקול האגד הקו-משיק ההולומורפי. בגאומטריה אלגברית ההגדרה השקולה היא אלומה הפיכה שריבועה הוא אלומת הדיפרנציאלים מהסוג הראשון. מאפייני תטא הוצגו על ידי רוזנהיין (1851).{{הערה|<span dir="ltr">J. G. Rosenhain, Mémoire sur les fonctions de deux variables, qui sont les inverses des intégrales ultra-elliptiques de la première classe, Paris (1851); D. Mumford, Theta characteristics of an algebraic curve, Ann. Sci. ÉNS 4 (1971), 181–192; G. Farkas, Theta characteristics and their moduli, arXiv:1201.2557 (2012); I. Dolgachev, Lectures on Classical Topics, ch. 5.</span>|כיווון=שמאל}}
+
+== היסטוריה וגנוס 1 ==
+חשיבות המושג התבררה תחילה בתורה האנליטית של [[פונקציית תטא|פונקציות תטא]], ומבחינה גאומטרית בתורת הישרים המשיקים הכפולים (bitangents). בתורה האנליטית יש ארבע פונקציות תטא יסודיות בתורת הפונקציות האליפטיות של יעקובי, והתוויות שלהן הן למעשה מאפייני התטא של עקום אליפטי. במקרה הזה המחלקה הקנונית טריוויאלית (אפס בחבורת מחלקות המחלקים), ולכן מאפייני התטא של עקום אליפטי <math>E</math> מעל המרוכבים מתאימים באופן חד-חד-ערכי לארבע הנקודות <math>P</math> על <math>E</math> עם <math>2P\sim0</math>; ספירת הפתרונות ברורה ממבנה החבורה, מכפלה של שני מעגלים, כשרואים את <math>E</math> כ[[טורוס]] מרוכב.
+
+== גנוס גבוה ==
+לעקום מגנוס 0 יש מחלקה אחת כזו, המחלקה של <math>-P</math>, כאשר <math>P</math> נקודה כלשהי על העקום. בגנוס <math>g</math> כללי, בהנחה שמאפיין השדה שמעליו מוגדר <math>C</math> אינו 2, יש <math>2^{2g}</math> מאפייני תטא אם השדה סגור אלגברית. הסיבה היא שהפתרונות של המשוואה ברמת מחלקות המחלקים יוצרים קוסט יחיד של הפתרונות של <math>2D\sim0</math>: אם <math>K</math> המחלקה הקנונית ו-<math>\Theta</math> פתרון כלשהו של <math>2\Theta\sim K</math>, כל פתרון אחר הוא מהצורה <math>\Theta+D</math>. כך הבעיה מצטמצמת למציאת הדרגה ה-2 של יריעת יעקובי <math>J(C)</math>. במקרה המרוכב התוצאה נובעת מכך ש-<math>J(C)</math> טורוס מרוכב ממימד <math>g</math> (ממימד ממשי <math>2g</math>). מעל שדה כללי, ראו [[מטריצת האסה–ויט]] לספירת הדרגה ה-p של [[יריעה אבלית]]; התשובה זהה כל עוד מאפיין השדה אינו 2.
+
+מאפיין תטא <math>\Theta</math> נקרא '''זוגי''' או '''אי-זוגי''' לפי הזוגיות של מימד מרחב החתכים הגלובליים <math>H^0(C,\Theta)</math>. מתברר שעל <math>C</math> יש <math>2^{g-1}(2^g+1)</math> מאפייני תטא זוגיים ו-<math>2^{g-1}(2^g-1)</math> אי-זוגיים.
+
+== התורה הקלאסית ==
+קלאסית חולקו מאפייני התטא לשני הסוגים, זוגיים ואי-זוגיים, לפי ערכו של אינווריאנט ארף של תבנית ריבועית מסוימת <math>Q</math> עם ערכים מודולו 2. כך, במקרה <math>g=3</math> ועקום מישורי ממעלה רביעית, יש 28 מסוג אחד (האי-זוגיים) ו-36 מהסוג השני; זה בסיסי בשאלת ספירת הישרים המשיקים הכפולים, כי הם מתאימים ל-28 הישרים המשיקים הכפולים של עקום ממעלה רביעית. את הבנייה הגאומטרית של <math>Q</math> כתבנית חיתוך אפשר לבצע בכלים מודרניים גם אלגברית; למעשה [[צמד וייל]] חל כאן, בגרסתו ליריעות אבליות.
+
+שלשות <math>(\theta_1,\theta_2,\theta_3)</math> של מאפייני תטא נקראות '''סיזיגטיות''' או '''אזיגטיות''' לפי אם <math>\operatorname{Arf}(\theta_1)+\operatorname{Arf}(\theta_2)+\operatorname{Arf}(\theta_3)+\operatorname{Arf}(\theta_1+\theta_2+\theta_3)</math> הוא 0 או 1.
+
+== מבני ספין ==
+[[מייקל עטיה|עטיה]] (1971) הראה שעבור יריעה מרוכבת קומפקטית, בחירות של מאפייני תטא מתאימות באופן חד-חד-ערכי ועל למבני ספין.{{הערה|<span dir="ltr">M. F. Atiyah, Riemann surfaces and spin structures, Ann. Sci. ÉNS 4 (1971), 47–62.</span>|כיווון=שמאל}}
+
+== בדיקה מספרית ==
+הקוד מייצג מאפייני תטא כתבניות ריבועיות על <math>H_1(C,\mathbb F_2)=\mathbb F_2^{2g}</math> המעדנות את תבנית החיתוך, <math>q(x+y)=q(x)+q(y)+b(x,y)</math>, וסופר אותן לפי אינווריאנט ארף עבור <math>g\le4</math>: <math>(3,1),\ (10,6),\ (36,28),\ (136,120)</math> זוגיות ואי-זוגיות. בגנוס 3 הוא מוצא בין 28 האי-זוגיים 315 רביעיות סיזיגטיות (אלה שנקודות ההשקה שלהן, 8 במספר, נמצאות על חתך חרוט), 1260 שלשות סיזיגטיות ו-2016 שלשות אזיגטיות.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Theta characteristics as quadratic forms on H_1(C, F_2) = F_2^{2g} refining the intersection form;
+# parity = Arf invariant. Counts: 2^{2g} in all, 2^{g-1}(2^g + 1) even, 2^{g-1}(2^g - 1) odd.
+import itertools
+
+def forms(g):
+    """all quadratic refinements q(x) = sum x_i x_{g+i} + l . x of the standard symplectic form, as value tables"""
+    V = list(itertools.product((0, 1), repeat=2 * g))
+    out = []
+    for l in V:
+        out.append((l, {x: (sum(x[i] * x[g + i] for i in range(g)) + sum(a * b for a, b in zip(l, x))) % 2 for x in V}))
+    return V, out
+def arf(q):
+    ones = sum(q.values()); return 0 if ones < len(q) / 2 else 1       # majority value
+for g in range(1, 5):
+    V, F = forms(g)
+    even = sum(1 for _, q in F if arf(q) == 0); odd = len(F) - even
+    print("g = %d: %d theta characteristics, %d even (formula %d), %d odd (formula %d)" % (
+        g, len(F), even, 2 ** (g - 1) * (2 ** g + 1), odd, 2 ** (g - 1) * (2 ** g - 1)))
+# refinement property: q(x + y) = q(x) + q(y) + b(x, y)
+g = 3; V, F = forms(g)
+b = lambda x, y: sum(x[i] * y[g + i] + x[g + i] * y[i] for i in range(g)) % 2
+add = lambda x, y: tuple((u + v) % 2 for u, v in zip(x, y))
+print("all forms refine the intersection form:", all(q[add(x, y)] == (q[x] + q[y] + b(x, y)) % 2 for _, q in F for x in V for y in V))
+# genus 3: the 28 odd ones are the bitangents of a plane quartic; a tetrad of bitangents is syzygetic when
+# theta_1 + theta_2 + theta_3 + theta_4 = 0 (the sum of the linear parts l vanishes) - then the 8 contact points lie on a conic
+odd = [l for l, q in F if arf(q) == 1]
+tetrads = sum(1 for T in itertools.combinations(odd, 4) if all(sum(c) % 2 == 0 for c in zip(*T)))
+print("genus 3: %d odd characteristics (bitangents), %d syzygetic tetrads among them" % (len(odd), tetrads))
+# triples: Arf(q1) + Arf(q2) + Arf(q3) + Arf(q1 + q2 + q3); q1 + q2 + q3 is again a refinement
+def plus3(q1, q2, q3): return {x: (q1[x] + q2[x] + q3[x]) % 2 for x in q1}
+Fd = dict((l, q) for l, q in F)
+syz = asyz = 0
+for t in itertools.combinations(odd, 3):
+    s = (sum(arf(Fd[l]) for l in t) + arf(plus3(*(Fd[l] for l in t)))) % 2
+    syz += s == 0; asyz += s == 1
+print("triples of bitangents: %d syzygetic, %d azygetic (total C(28,3) = %d)" % (syz, asyz, 28 * 27 * 26 // 6))
+# genus 1: the four 2-torsion points; the odd one corresponds to the trivial class (h^0(O) = 1)
+V, F = forms(1)
+print("genus 1: parities", [(l, arf(q)) for l, q in F])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+g = 1: 4 theta characteristics, 3 even (formula 3), 1 odd (formula 1)
+g = 2: 16 theta characteristics, 10 even (formula 10), 6 odd (formula 6)
+g = 3: 64 theta characteristics, 36 even (formula 36), 28 odd (formula 28)
+g = 4: 256 theta characteristics, 136 even (formula 136), 120 odd (formula 120)
+all forms refine the intersection form: True
+genus 3: 28 odd characteristics (bitangents), 315 syzygetic tetrads among them
+triples of bitangents: 1260 syzygetic, 2016 azygetic (total C(28,3) = 3276)
+genus 1: parities [((0, 0), 0), ((0, 1), 0), ((1, 0), 0), ((1, 1), 1)]
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית תטא]]
+* [[קבוע תטא]]
+* [[צמד וייל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
