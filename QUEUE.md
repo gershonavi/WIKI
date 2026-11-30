@@ -753,7 +753,7 @@ Additive number theory:
 - [x] Factoriangular number
 - [x] Fermi–Dirac prime
 - [ ] Figurate number
-- [ ] Fractal sequence
+- [x] Fractal sequence
 - [x] Gauss congruence
 - [ ] Generalizations of Fibonacci numbers
 - [x] Genocchi number

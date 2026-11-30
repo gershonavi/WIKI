@@ -1,0 +1,82 @@
+ב[[מתמטיקה]], '''סדרה פרקטלית''' (באנגלית: '''fractal sequence''') היא סדרה שמכילה את עצמה כתת-סדרה ממשית. דוגמה:{{הערה|name=wp|1=<span dir="ltr">Fractal sequence, English Wikipedia.</span>|כיווון=שמאל}}
+:1, 1, 2, 1, 2, 3, 1, 2, 3, 4, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 6, …
+אם מוחקים מהסדרה הזו את המופע הראשון של כל מספר, נשארת שוב אותה סדרה. סדרה שמכילה את עצמה כתת-סדרה ממשית מכילה את עצמה, באופן אוטומטי, אינסוף פעמים – בדומה לצורות פרקטליות בגאומטריה, שמכילות עותקים מוקטנים של עצמן.
+
+== הגדרה ==
+ההגדרה המדויקת, של קלארק קימברלינג, נשענת על הגדרה מקדימה: סדרה <math>x=(x_n)</math> של מספרים שלמים חיוביים נקראת '''אינפיניטיבית''' אם
+* (F1) לכל <math>i</math>, <math>x_n=i</math> עבור אינסוף ערכים של <math>n</math>.
+סדרה אינפיניטיבית נקראת '''פרקטלית''' אם בנוסף
+* (F2) אם <math>x_n=i+1</math>, אז קיים <math>m\lt n</math> כך ש-<math>x_m=i</math> (כלומר, כל מספר מופיע לראשונה לפני העוקב שלו);
+* (F3) '''תת-הסדרה הגזומה מלמעלה''' – מה שנשאר אחרי שמוחקים את המופע הראשון של כל מספר – שווה ל-<math>x</math> עצמה.{{הערה|1=<span dir="ltr">C. Kimberling, Numeration systems and fractal sequences, Acta Arithmetica 73 (1995), 103–117.</span>|כיווון=שמאל}}
+פעולה נוספת היא '''גיזום מלמטה''': מחסרים 1 מכל איבר ומשמיטים את האפסים. אם <math>x</math> פרקטלית, גם הסדרה הגזומה מלמטה פרקטלית.{{הערה|name=mw|1=<span dir="ltr">E. W. Weisstein, Fractal Sequence, MathWorld.</span>|כיווון=שמאל}}
+
+לכל סדרה אינפיניטיבית מתאים מערך דו-ממדי: השורה ה-<math>i</math> מכילה את המקומות <math>n</math> שבהם <math>x_n=i</math>, בסדר עולה. אם <math>x</math> פרקטלית, המערך הזה הוא '''אינטרספרסיה''' – מערך שמכיל כל מספר טבעי פעם אחת בדיוק, ששורותיו ועמודותיו עולות, ושבו בין כל שני איברים עוקבים בשורה אחת "משתלבים" איברי השורות האחרות באופן מסודר.{{הערה|name=mw}}
+
+== סדרת החתימה ==
+דוגמה חשובה היא '''החתימה''' של מספר [[מספר אי-רציונלי|אי-רציונלי]] חיובי <math>\theta</math>: מסדרים בסדר עולה את כל המספרים <math>c+d\theta</math>, כאשר <math>c,d</math> שלמים חיוביים, ורושמים את ערכי <math>c</math> לפי הסדר. הסדרה <math>c_n(\theta)</math> המתקבלת היא החתימה של <math>\theta</math>, והיא סדרה פרקטלית.{{הערה|name=wp}} למשל, החתימה של [[יחס הזהב]] <math>\varphi=\tfrac{1+\sqrt5}2</math> מתחילה ב-
+:1, 2, 1, 3, 2, 4, 1, 3, 5, 2, 4, 1, 6, 3, 5, 2, 7, 4, 1, 6, 3, 8, 5, …
+והחתימה של <math>1/\varphi=\varphi-1</math> מתחילה ב-
+:1, 1, 2, 1, 2, 1, 3, 2, 1, 3, 2, 4, 1, 3, 2, 4, 1, 3, 5, 2, 4, 1, 3, …
+(סדרות A084531 ו-A084532 ב-OEIS; בדקנו בחישוב).
+
+סדרות חתימה הן '''פרקטליות כפולות''': גם הגיזום מלמעלה וגם הגיזום מלמטה מחזירים את הסדרה עצמה. קימברלינג שיער שגם ההפך נכון – שכל סדרה פרקטלית כפולה היא סדרת חתימה – והשערה זו הוכחה ב-2016 על ידי אמיני וג'האנגירי.{{הערה|1=<span dir="ltr">M. Amini, M. Jahangiri, A Novel Proof for Kimberling's Conjecture on Doubly Fractal Sequences, arXiv:1612.09481.</span>|כיווון=שמאל}} בדקנו בחישוב, על אלפי האיברים הראשונים של החתימה של <math>\varphi</math>, ששני הגיזומים מחזירים אותה.
+
+== דוגמאות נוספות ==
+ב-OEIS רשומות סדרות פרקטליות רבות, ביניהן הסדרה הפרקטלית המתקבלת ממספרי פיבונאצ'י (או ממערך וויתהוף, A003603), סדרה פרקטלית "מתארת את עצמה" (A112382), והסדרות הפרקטליות של הפיזור של המספרים הפריקים ושל הראשוניים (A022446 ו-A022447).{{הערה|name=wp}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import sqrt
+
+def signature(theta, bound):
+    points = sorted((c + d * theta, c) for c in range(1, bound) for d in range(1, bound)
+                    if c + d * theta < bound / 2)
+    return [c for _, c in points]
+
+def upper_trim(x):
+    seen, out = set(), []
+    for v in x:
+        if v in seen:
+            out.append(v)
+        else:
+            seen.add(v)
+    return out
+
+def lower_trim(x):
+    return [v - 1 for v in x if v > 1]
+
+def first_occurrences_in_order(x):     # property (F2)
+    seen = set()
+    for v in x:
+        if v > 1 and v - 1 not in seen:
+            return False
+        seen.add(v)
+    return True
+
+phi = (1 + sqrt(5)) / 2
+s = signature(phi, 400)
+print("signature of phi:  ", s[:23])
+print("signature of 1/phi:", signature(phi - 1, 400)[:23])
+L = len(s) // 3
+print("upper trim = itself:", upper_trim(s)[:L] == s[:L],
+      "  lower trim = itself:", lower_trim(s)[:L] == s[:L], "  (F2):", first_occurrences_in_order(s))
+
+t = [j for n in range(1, 80) for j in range(1, n + 1)]
+print("1,1,2,1,2,3,...:", t[:21], " upper trim = itself:", upper_trim(t)[:1000] == t[:1000])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+signature of phi:   [1, 2, 1, 3, 2, 4, 1, 3, 5, 2, 4, 1, 6, 3, 5, 2, 7, 4, 1, 6, 3, 8, 5]
+signature of 1/phi: [1, 1, 2, 1, 2, 1, 3, 2, 1, 3, 2, 4, 1, 3, 2, 4, 1, 3, 5, 2, 4, 1, 3]
+upper trim = itself: True   lower trim = itself: True   (F2): True
+1,1,2,1,2,3,...: [1, 1, 2, 1, 2, 3, 1, 2, 3, 4, 1, 2, 3, 4, 5, 1, 2, 3, 4, 5, 6]  upper trim = itself: True
+</pre></div>
+
+== ראו גם ==
+* [[סדרת גולד]] – סדרה דומה-לעצמה
+
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
