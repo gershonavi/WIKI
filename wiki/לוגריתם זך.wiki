@@ -1,0 +1,150 @@
+'''לוגריתמי זך''' (באנגלית: '''Zech logarithms''') משמשים לביצוע חיבור ב[[שדה סופי|שדות סופיים]] כאשר האיברים מיוצגים כחזקות של יוצר <math>\alpha</math>. הם קרויים על שם יוליוס זך, ונקראים גם '''לוגריתמי יעקובי''', על שם [[קרל גוסטב יעקב יעקובי]], שהשתמש בהם במחקרים בתורת המספרים.{{הערה|name=con|1=<span dir="ltr">J. H. Conway, A tabulation of some information concerning finite fields, in: Computers in Mathematical Research, North-Holland (1968), 37–50; A. Fletcher, J. C. P. Miller, L. Rosenhead, An Index of Mathematical Tables (1946).</span>|כיווון=שמאל}}
+
+== הגדרה ==
+בהינתן [[איבר פרימיטיבי (שדה סופי)|איבר פרימיטיבי]] <math>\alpha</math> של שדה סופי, לוגריתם זך ביחס לבסיס <math>\alpha</math> מוגדר על ידי המשוואה
+:<math>\alpha^{Z_\alpha(n)}=1+\alpha^n,</math>
+שנכתבת לעיתים קרובות כ-<math>Z_\alpha(n)=\log_\alpha(1+\alpha^n)</math>. כשהבסיס ברור מההקשר משמיטים אותו מהסימון.
+
+ליתר דיוק, <math>Z_\alpha</math> היא פונקציה על השלמים מודולו הסדר הכפלי של <math>\alpha</math>, המקבלת ערכים באותה קבוצה. כדי לתאר את כל האיברים, נוח להוסיף באופן פורמלי סימן חדש <math>-\infty</math>, עם ההגדרות
+:<math>\alpha^{-\infty}=0,\quad n+(-\infty)=-\infty,\quad Z_\alpha(-\infty)=0,\quad Z_\alpha(e)=-\infty,</math>
+כאשר <math>e</math> הוא שלם המקיים <math>\alpha^e=-1</math>, כלומר <math>e=0</math> בשדה בעל [[מאפיין (אלגברה)|מאפיין]] 2, ו-<math>e=\tfrac{q-1}2</math> בשדה בעל מאפיין אי-זוגי עם <math>q</math> איברים.
+
+בעזרת לוגריתם זך אפשר לבצע את החשבון בשדה הסופי בייצוג המעריכי:
+:<math>\alpha^m+\alpha^n=\alpha^m(1+\alpha^{n-m})=\alpha^{m+Z(n-m)},</math>
+:<math>-\alpha^n=\alpha^{e+n},\qquad\alpha^m-\alpha^n=\alpha^{m+Z(e+n-m)},</math>
+:<math>\alpha^m\cdot\alpha^n=\alpha^{m+n},\qquad(\alpha^m)^{-1}=\alpha^{-m},\qquad\alpha^m/\alpha^n=\alpha^{m-n}.</math>
+הנוסחאות האלה נשארות נכונות עם המוסכמות לגבי הסימן <math>-\infty</math>, בהסתייגות שחיסור של <math>-\infty</math> אינו מוגדר; בפרט, בנוסחאות החיבור והחיסור יש לטפל במקרה <math>m=-\infty</math> בנפרד. אפשר להרחיב זאת לחשבון על הישר הפרויקטיבי, על ידי הוספת סימן נוסף <math>+\infty</math> המקיים <math>\alpha^{+\infty}=\infty</math>, וכללים מתאימים נוספים.
+
+בשדות בעלי מאפיין 2, <math>Z_\alpha(n)=m</math> אם ורק אם <math>Z_\alpha(m)=n</math> (כי שם <math>1+\alpha^n=\alpha^m</math> שקול ל-<math>1+\alpha^m=\alpha^n</math>).
+
+== שימושים ==
+בשדות סופיים קטנים מספיק, טבלה של לוגריתמי זך מאפשרת מימוש יעיל במיוחד של כל החשבון בשדה, בעזרת מספר קטן של חיבורים וחיסורים של מספרים שלמים ושל פניות לטבלה. התועלת בשיטה פוחתת בשדות גדולים, שבהם אי אפשר לאחסן את הטבלה ביעילות. השיטה גם אינה יעילה כאשר מבצעים מעט מאוד פעולות בשדה, כי זמן חישוב הטבלה גדול מזמן החישוב עצמו.
+
+== דוגמה ==
+יהי <math>\alpha\in\mathrm{GF}(2^3)</math> שורש של הפולינום הפרימיטיבי <math>x^3+x^2+1</math>. הייצוג המקובל של איברי השדה הוא כפולינומים ב-<math>\alpha</math> ממעלה 2 לכל היותר. טבלת לוגריתמי זך בשדה זה:
+:<math>Z(-\infty)=0,\ Z(0)=-\infty,\ Z(1)=5,\ Z(2)=3,\ Z(3)=2,\ Z(4)=6,\ Z(5)=1,\ Z(6)=4.</math>
+הסדר הכפלי של <math>\alpha</math> הוא 7, ולכן הייצוג המעריכי עובד עם שלמים מודולו 7. מכיוון ש-<math>\alpha^3+\alpha^2+1=0</math>, ובמאפיין 2 חיסור זהה לחיבור, <math>\alpha^3=\alpha^2+1</math>. המעבר מהייצוג המעריכי לייצוג הפולינומי:
+:<math>\alpha^3=\alpha^2+1,\quad\alpha^4=\alpha^3+\alpha=\alpha^2+\alpha+1,\quad\alpha^5=\alpha^3+\alpha^2+\alpha=\alpha+1,\quad\alpha^6=\alpha^2+\alpha.</math>
+חישוב <math>\alpha^6+\alpha^3</math> בעזרת לוגריתמי זך:
+:<math>\alpha^6+\alpha^3=\alpha^{6+Z(-3)}=\alpha^{6+Z(4)}=\alpha^{12}=\alpha^5,</math>
+או, ביעילות רבה יותר, <math>\alpha^6+\alpha^3=\alpha^{3+Z(3)}=\alpha^{3+2}=\alpha^5</math>; ובייצוג הפולינומי: <math>(\alpha^2+\alpha)+(\alpha^2+1)=\alpha+1=\alpha^5</math>.
+
+== המחשה גרפית ==
+בהינתן חזקת ראשוני <math>q=p^n</math> ואיבר פרימיטיבי <math>\alpha</math> של <math>\mathrm{GF}(q)</math>, אפשר להמחיש את לוגריתם זך <math>Z_\alpha</math> בגרף מכוון <math>G_\alpha(q)</math> שקודקודיו הם איברי השדה: מציבים את 0 במרכז, את האיברים <math>\alpha,\alpha^2,\ldots,\alpha^{q-1}=1</math> במרווחים שווים על מעגל (עם 1 למעלה), ומותחים קשת <math>x\to x+1</math> לכל <math>x</math>. הקשתות מתאימות ללוגריתם זך: הקשת מ-<math>\alpha^n</math> ל-<math>\alpha^n+1</math> מחברת את המעריך <math>n</math> למעריך <math>Z(n)</math>.
+
+אם במקום <math>x\to x+1</math> מותחים קשתות <math>x\to x+c</math> עבור איבר קבוע <math>c</math>, מתקבל גרף <math>G_\alpha(q;c)</math>. הגרף <math>G_\alpha(q;0)</math> מורכב מ-<math>q</math> לולאות. לכל <math>c\ne0</math>, הגרף <math>G_\alpha(q;c)</math> זהה ל-<math>G_\alpha(q)</math> מסובב סביב המרכז בזווית <math>\tfrac{\log_\alpha c}{q-1}\cdot360^\circ</math>, כי <math>\alpha^n+c=c\,(\alpha^{n-\log c}+1)=\alpha^{\log c+Z(n-\log c)}</math>. הגרפים מייצגים את התמורות <math>\sigma_c(x)=x+c</math>, שיוצרות חבורה אבלית אלמנטרית מסדר <math>q</math> (איזומורפית לחבורה החיבורית של השדה).
+
+אם <math>\alpha</math> ו-<math>\beta</math> שניהם איברים פרימיטיביים של <math>\mathrm{GF}(q)</math>, הגרפים <math>G_\alpha(q)</math> ו-<math>G_\beta(q)</math> זהים אם ורק אם <math>\alpha</math> ו-<math>\beta</math> שורשים של אותו פולינום פרימיטיבי ב-<math>\mathrm{GF}(p)[X]</math>. לכן מספר הגרפים השונים, ובאופן שקול מספר טבלאות לוגריתם זך השונות לשדה בגודל נתון, הוא <math>\varphi(q-1)/n</math>, כאשר <math>\varphi</math> היא [[פונקציית אוילר]]. אם <math>\alpha</math> ו-<math>\beta</math> הפכיים זה לזה, הגרפים <math>G_\alpha(q)</math> ו-<math>G_\beta(q)</math> הם שיקופים זה של זה (כי <math>Z_{\alpha^{-1}}(n)=-Z_\alpha(-n)</math>). כאשר <math>q</math> אי-זוגי, יש ב-<math>G_\alpha(q)</math> קשת "אלכסונית" המחברת את הקודקוד <math>-1/2</math> לקודקוד <math>1/2</math>, שהם נקודות נגדיות על המעגל. הגרף אינו תלוי בבחירת האיבר הפרימיטיבי (עד כדי שיקוף) בדיוק עבור <math>q=2,3,4,5,7,8,9,16</math>; הקוד בודק את כל הטענות האלה לכל חזקות הראשוניים <math>q<82</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from sympy import factorint, totient
+
+# GF(p^k) = GF(p)[x]/(f); elements as coefficient tuples (c0, ..., c_{k-1})
+def mul(a, b, f, p):
+    k = len(f) - 1; r = [0] * (2 * k - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b): r[i + j] = (r[i + j] + x * y) % p
+    for i in range(len(r) - 1, k - 1, -1):
+        c = r[i]
+        for j in range(k + 1): r[i - k + j] = (r[i - k + j] - c * f[j]) % p
+    return tuple(r[:k])
+def add(a, b, p): return tuple((x + y) % p for x, y in zip(a, b))
+def irreducible(p, k):
+    for c in product(range(p), repeat=k):
+        f = list(c) + [1]
+        if k == 1 or all(find_root_free(f, g, p) for d in range(1, k // 2 + 1) for g in (list(h) + [1] for h in product(range(p), repeat=d))):
+            if c[0] != 0 or k == 1: return f
+def find_root_free(f, g, p):          # True if g does not divide f
+    f = f[:]
+    for i in range(len(f) - len(g), -1, -1):
+        q = f[i + len(g) - 1]
+        for j in range(len(g)): f[i + j] = (f[i + j] - q * g[j]) % p
+    return any(f)
+
+def zech_table(alpha, f, p, q):
+    """Z(n) for n = 0..q-2, with None standing for -infinity; None if alpha is not primitive"""
+    one = tuple([1] + [0] * (len(f) - 2)); powers = [one]
+    for _ in range(q - 2): powers.append(mul(powers[-1], alpha, f, p))
+    if len(set(powers)) != q - 1: return None
+    log = {x: n for n, x in enumerate(powers)}
+    return tuple(log.get(add(x, one, p)) for x in powers)
+
+# GF(8) with alpha a root of x^3 + x^2 + 1
+f = [1, 0, 1, 1]; alpha = (0, 1, 0)
+Z = zech_table(alpha, f, 2, 8)
+print("GF(8), x^3 + x^2 + 1: Z(0..6) =", ["-inf" if z is None else z for z in Z])
+print("alpha^6 + alpha^3 = alpha^(6 + Z(-3)) = alpha^%d = alpha^(3 + Z(3)) = alpha^%d" % ((6 + Z[(-3) % 7]) % 7, (3 + Z[3]) % 7))
+print("characteristic 2: Z(n) = m  <=>  Z(m) = n:", all(Z[m] == n for n, m in enumerate(Z) if m is not None))
+
+def tables(q):
+    (p, k), = factorint(q).items()
+    f = irreducible(p, k)
+    T = {}
+    for a in product(range(p), repeat=k):
+        if any(a):
+            z = zech_table(a, f, p, q)
+            if z: T[a] = z
+    return p, k, f, T
+def reflect(z):                      # the table of alpha^(-1): Z'(n) = -Z(-n)
+    m = len(z)
+    return tuple(None if z[(-n) % m] is None else (-z[(-n) % m]) % m for n in range(m))
+
+print("\n q  phi(q-1)/k  distinct tables  up to reflection  inverse gives reflected table")
+for q in [q for q in range(2, 82) if len(factorint(q)) == 1]:
+    p, k, f, T = tables(q)
+    distinct = set(T.values())
+    classes = {min(z, reflect(z), key=lambda t: [(-1 if v is None else v) for v in t]) for z in distinct}
+    inv_ok = all(reflect(z) == T[next(b for b in T if mul(a, b, f, p) == tuple([1] + [0] * (k - 1)))] for a, z in T.items())
+    print("%3d  %6d  %12d  %14d   %s" % (q, totient(q - 1) // k, len(distinct), len(classes), inv_ok))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+GF(8), x^3 + x^2 + 1: Z(0..6) = ['-inf', 5, 3, 2, 6, 1, 4]
+alpha^6 + alpha^3 = alpha^(6 + Z(-3)) = alpha^5 = alpha^(3 + Z(3)) = alpha^5
+characteristic 2: Z(n) = m  <=>  Z(m) = n: True
+
+ q  phi(q-1)/k  distinct tables  up to reflection  inverse gives reflected table
+  2       1             1               1   True
+  3       1             1               1   True
+  4       1             1               1   True
+  5       2             2               1   True
+  7       2             2               1   True
+  8       2             2               1   True
+  9       2             2               1   True
+ 11       4             4               2   True
+ 13       4             4               2   True
+ 16       2             2               1   True
+ 17       8             8               4   True
+ 19       6             6               3   True
+ 23      10            10               5   True
+ 25       4             4               2   True
+ 27       4             4               2   True
+ 29      12            12               6   True
+ 31       8             8               4   True
+ 32       6             6               3   True
+ 37      12            12               6   True
+ 41      16            16               8   True
+ 43      12            12               6   True
+ 47      22            22              11   True
+ 49       8             8               4   True
+ 53      24            24              12   True
+ 59      28            28              14   True
+ 61      16            16               8   True
+ 64       6             6               3   True
+ 67      20            20              10   True
+ 71      24            24              12   True
+ 73      24            24              12   True
+ 79      24            24              12   True
+ 81       8             8               4   True
+</pre></div>
+
+== ראו גם ==
+* [[איבר פרימיטיבי (שדה סופי)]]
+* [[שדה סופי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

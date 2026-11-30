@@ -980,7 +980,7 @@ Additive number theory:
 - [ ] Kummer sum
 - [ ] Chevalley–Warning theorem
 - [x] Primitive element (finite field)
-- [ ] Zech's logarithm
+- [x] Zech's logarithm
 - [ ] Alpöge's proof of the Riemann hypothesis
 - [ ] Abelian integral
 - [ ] Albanese variety
