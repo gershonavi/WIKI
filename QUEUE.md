@@ -743,7 +743,7 @@ Additive number theory:
 - [x] Calkin–Wilf tree
 - [x] Centered hexagonal number
 - [x] Complete sequence
-- [ ] Constant-recursive sequence
+- [x] Constant-recursive sequence
 - [x] Coordination sequence
 - [x] Doubly triangular number
 - [x] Equidigital number

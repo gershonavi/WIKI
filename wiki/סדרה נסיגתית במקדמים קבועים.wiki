@@ -1,0 +1,72 @@
+ב[[מתמטיקה]] ובמדעי המחשב התאורטיים, '''סדרה נסיגתית במקדמים קבועים''' (באנגלית: '''Constant-recursive sequence''') היא סדרה אינסופית של מספרים שבה כל איבר שווה לצירוף לינארי קבוע של אחד או יותר מקודמיו המיידיים. כלומר, הסדרה <math>s_0,s_1,s_2,\dots</math> מקיימת
+:<math>s_n=c_1s_{n-1}+c_2s_{n-2}+\cdots+c_ds_{n-d}</math>
+לכל <math>n\ge d</math>, כאשר <math>c_1,\dots,c_d</math> קבועים. המשוואה נקראת [[נוסחת נסיגה|נוסחת נסיגה לינארית]]. המושג ידוע גם כסדרה רקורסיבית לינארית או כסדרה C-סופית (C-finite).{{הערה|name=wp|1=<span dir="ltr">Constant-recursive sequence, English Wikipedia; M. Kauers, P. Paule, The Concrete Tetrahedron, Springer (2011); G. Everest, A. van der Poorten, I. Shparlinski, T. Ward, Recurrence Sequences, AMS (2003).</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+* [[סדרת פיבונאצ'י]] <math>0,1,1,2,3,5,8,\dots</math> היא סדרה נסיגתית במקדמים קבועים מסדר 2, כי היא מקיימת <math>F_n=F_{n-1}+F_{n-2}</math>: כל איבר הוא סכום שני קודמיו. גם מספרי לוקאס <math>2,1,3,4,7,11,\dots</math> מקיימים את אותה נוסחה, עם תנאי התחלה אחרים.
+* סדרת חזקות 2, <math>1,2,4,8,\dots</math>, מקיימת <math>s_n=2s_{n-1}</math>; כל [[סדרה הנדסית]] היא מסדר 1.
+* כל [[סדרה חשבונית]], ובאופן כללי כל סדרה פולינומית <math>s_n=p(n)</math> עם <math>\deg p=k</math>, מקיימת נוסחת נסיגה מסדר <math>k+1</math>: <math>\sum_{i=0}^{k+1}(-1)^i\binom{k+1}is_{n-i}=0</math>. למשל, [[מספר ריבועי|המספרים הריבועיים]] מקיימים <math>s_n=3s_{n-1}-3s_{n-2}+s_{n-3}</math>.
+* לעומת זאת, לא כל סדרה היא כזו: סדרת ה[[עצרת|עצרות]] <math>n!</math> אינה נסיגתית במקדמים קבועים, כי היא גדלה מהר מכל סדרה כזו.
+
+== אפיונים ==
+התנאים הבאים שקולים לכך שסדרה <math>(s_n)</math> היא נסיגתית במקדמים קבועים:
+* '''פונקציה יוצרת רציונלית''': <math>\sum s_nx^n=P(x)/Q(x)</math>, כאשר <math>Q(x)=1-c_1x-\cdots-c_dx^d</math> ו-<math>\deg P\lt d</math>.
+* '''נוסחה סגורה''': אם <math>r_1,\dots,r_m</math> הם השורשים השונים של הפולינום האופייני <math>x^d-c_1x^{d-1}-\cdots-c_d</math>, עם ריבויים <math>e_1,\dots,e_m</math>, אז <math>s_n=\sum_ip_i(n)r_i^n</math>, כאשר <math>p_i</math> פולינום ממעלה קטנה מ-<math>e_i</math>. עבור פיבונאצ'י זו [[סדרת פיבונאצ'י#נוסחת בינה|נוסחת בינה]].
+* '''מטריצות''': <math>s_n=u^TA^nv</math> עבור מטריצה ריבועית <math>A</math> ווקטורים <math>u,v</math>.
+
+== תכונות סגירות ==
+סדרות נסיגתיות במקדמים קבועים סגורות לפעולות מתמטיות חשובות, כמו חיבור איבר-איבר, כפל איבר-איבר (מכפלת הדמר), ומכפלת קושי; ובעיקר, אם <math>(s_n)</math> מסדר <math>d</math> ו-<math>(t_n)</math> מסדר <math>e</math>, אז <math>(s_n+t_n)</math> מסדר לכל היותר <math>d+e</math> ו-<math>(s_nt_n)</math> מסדר לכל היותר <math>de</math>. למשל, <math>F_n^2</math> מקיימת נוסחת נסיגה מסדר 3: <math>F_n^2=2F_{n-1}^2+2F_{n-2}^2-F_{n-3}^2</math>.
+
+== אפסים ==
+'''[[משפט סקולם–מאהלר–לך]]''' קובע שקבוצת האפסים של סדרה נסיגתית במקדמים קבועים (במאפיין 0) היא איחוד של קבוצה סופית ושל מספר סופי של סדרות חשבוניות. למשל, הסדרה המשלבת אפסים עם מספרי פיבונאצ'י, <math>0,0,1,0,1,0,2,0,3,\dots</math>, מקיימת <math>s_n=s_{n-2}+s_{n-4}</math>, ואפסיה הם כל המקומות האי-זוגיים ועוד המקום 0 – סדרה חשבונית אחת ועוד קבוצה סופית. '''בעיית סקולם''' – האם יש אלגוריתם שמכריע אם לסדרה נסיגתית נתונה יש אפס כלשהו – פתוחה; היא ידועה ככריעה עבור סדרות מסדר 4 לכל היותר.
+
+== קוד ==
+<div dir="ltr"><pre>
+from sympy import Matrix
+
+def recurrence(coeffs, initial, N):
+    s = list(initial)
+    while len(s) < N:
+        s.append(sum(c * s[-1 - i] for i, c in enumerate(coeffs)))
+    return s
+
+def find_recurrence(seq, d):
+    """solve for c_1..c_d from the first 2d terms, then check on the whole sequence"""
+    A = Matrix([[seq[n - 1 - i] for i in range(d)] for n in range(d, 2 * d)])
+    b = Matrix([seq[n] for n in range(d, 2 * d)])
+    if A.det() == 0:
+        return None
+    c = list(A.LUsolve(b))
+    ok = all(seq[n] == sum(c[i] * seq[n - 1 - i] for i in range(d)) for n in range(d, len(seq)))
+    return c if ok else None
+
+fib = recurrence([1, 1], [0, 1], 30)
+print("Fibonacci:", fib[:12])
+print("squares satisfy:", find_recurrence([n * n for n in range(30)], 3))
+print("F_n^2 satisfies:", find_recurrence([f * f for f in fib], 3))
+print("F_n + 2^n satisfies (order <= 3):", find_recurrence([f + 2 ** n for n, f in enumerate(fib)], 3))
+print("n! has no recurrence of order <= 6:", all(find_recurrence([1, 1, 2, 6, 24, 120, 720, 5040, 40320, 362880, 3628800, 39916800, 479001600, 6227020800], d) is None for d in range(1, 7)))
+
+# zeros: Fibonacci numbers interleaved with zeros, s_n = s_{n-2} + s_{n-4}
+s = recurrence([0, 1, 0, 1], [0, 0, 1, 0], 30)
+print("interleaved sequence:", s[:14], " zeros at:", [n for n, v in enumerate(s) if v == 0][:10])
+
+# closed form via the characteristic roots: Binet
+phi, psi = (1 + 5 ** 0.5) / 2, (1 - 5 ** 0.5) / 2
+print("Binet:", [round((phi ** n - psi ** n) / 5 ** 0.5) for n in range(12)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Fibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+squares satisfy: [3, -3, 1]
+F_n^2 satisfies: [2, 2, -1]
+F_n + 2^n satisfies (order <= 3): [3, -1, -2]
+n! has no recurrence of order <= 6: True
+interleaved sequence: [0, 0, 1, 0, 1, 0, 2, 0, 3, 0, 5, 0, 8, 0]  zeros at: [0, 1, 3, 5, 7, 9, 11, 13, 15, 17]
+Binet: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
