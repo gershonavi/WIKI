@@ -1,0 +1,129 @@
+ב[[מתמטיקה]], '''שדה סגור p-אדית''' (באנגלית: '''p-adically closed field''') הוא שדה בעל תכונת סגירות שהיא אנלוג קרוב, עבור שדות p-אדיים, למה שסגירות ממשית היא לשדה הממשי (ראו [[שדה סגור ממשית]]). השדות הוצגו על ידי ג'יימס אקס וסיימון קוכן ב-1965.{{הערה|<span dir="ltr">J. Ax, S. Kochen, Diophantine problems over local fields II. A complete set of axioms for p-adic number theory, American Journal of Mathematics 87 (1965), 631–648.</span>|כיווון=שמאל}}
+
+== הגדרה ==
+יהי <math>K</math> שדה המספרים הרציונליים <math>\mathbb Q</math> ו-<math>v</math> ההערכה ה-<math>p</math>-אדית הרגילה שלו (עם <math>v(p)=1</math>). אם <math>F</math> שדה הרחבה (לא בהכרח אלגברית) של <math>K</math>, המצויד ב[[הערכה (אלגברה)|הערכה]] <math>w</math>, אומרים ש-<math>(F,w)</math> '''p-אדי פורמלית''' אם:
+* <math>w</math> מרחיבה את <math>v</math> (כלומר <math>w(x)=v(x)</math> לכל <math>x\in K</math>);
+* שדה השאריות של <math>w</math> מתלכד עם שדה השאריות של <math>v</math> (שדה השאריות הוא המנה של [[תחום הערכה (תורת החוגים)|חוג ההערכה]] <math>\{x\in F:w(x)\ge0\}</math> באידיאל המקסימלי <math>\{x\in F:w(x)>0\}</math>);
+* הערך החיובי הקטן ביותר של <math>w</math> מתלכד עם הערך החיובי הקטן ביותר של <math>v</math> (כלומר 1, כי <math>v</math> מנורמלת): במילים אחרות, מפריד מקומי (uniformizer) של <math>K</math> נשאר מפריד מקומי של <math>F</math>.
+שימו לב שחבורת הערכים של <math>F</math> עשויה להיות גדולה מזו של <math>K</math>, כי היא עשויה להכיל איברים גדולים לאין שיעור ביחס לה.{{הערה|name=vg|1=<span dir="ltr">The English article says that "the value group of K may be larger than that of F since it may contain infinitely large elements over the latter". It is the other way round: K = Q has value group Z, and the value group of the extension F contains that of K and may be larger, containing elements infinitely large compared to Z (as in the description of the value group of a p-adically closed field below).</span>|כיווון=שמאל}}
+
+כך אפשר לראות בשדות ה-p-אדיים פורמלית אנלוג לשדות הממשיים פורמלית. למשל, שדה הרציונליים הגאוסיים <math>\mathbb Q(i)</math>, עם ההערכה <math>w</math> הנתונה על ידי <math>w(2+i)=1</math> (ו-<math>w(2-i)=0</math>), הוא 5-אדי פורמלית (המקום <math>v=5</math> של הרציונליים מתפצל לשני מקומות של הרציונליים הגאוסיים כי <math>x^2+1</math> מתפרק מעל שדה השאריות בן 5 האיברים, ו-<math>w</math> הוא אחד מהם). גם שדה המספרים ה-5-אדיים (המכיל את הרציונליים ואת הרציונליים הגאוסיים, המשוכנים לפי המקום <math>w</math>) הוא 5-אדי פורמלית. לעומת זאת, שדה הרציונליים הגאוסיים אינו 3-אדי פורמלית לאף הערכה, כי ההערכה היחידה עליו המרחיבה את ההערכה ה-3-אדית נתונה על ידי <math>w(3)=1</math> ושדה השאריות שלה בן 9 איברים.
+
+אם <math>F</math> p-אדי פורמלית ואין לו הרחבה אלגברית אמיתית p-אדית פורמלית, אומרים ש-<math>F</math> '''סגור p-אדית'''. למשל, שדה המספרים ה-p-אדיים סגור p-אדית, וכך גם הסגור האלגברי של הרציונליים בתוכו (שדה המספרים האלגבריים ה-p-אדיים).
+
+אם <math>F</math> סגור p-אדית, אז:{{הערה|<span dir="ltr">M. Jarden, P. Roquette, The Nullstellensatz over p-adically closed fields, Journal of the Mathematical Society of Japan 32 (1980), 425–460, lemma 4.1.</span>|כיווון=שמאל}}
+* יש על <math>F</math> הערכה יחידה <math>w</math> ההופכת אותו לסגור p-אדית (ולכן מותר לומר ש-<math>F</math>, ולא הזוג <math>(F,w)</math>, סגור p-אדית);
+* <math>F</math> הנזלי ביחס להערכה זו (כלומר חוג ההערכה שלו הנזלי);
+* חוג ההערכה של <math>F</math> הוא בדיוק התמונה של אופרטור קוכן (ראו להלן);
+* חבורת הערכים של <math>F</math> היא הרחבה על ידי <math>\mathbb Z</math> (חבורת הערכים של <math>K</math>) של חבורה חליקה, עם [[יחס סדר מילוני|הסדר המילוני]].
+הטענה הראשונה היא אנלוג לכך שהסדר של שדה סגור ממשית נקבע ביחידות על ידי המבנה האלגברי.
+
+את ההגדרות אפשר להעתיק להקשר כללי יותר: אם <math>K</math> שדה עם הערכה <math>v</math> כך ש-
+* שדה השאריות של <math>K</math> סופי (נסמן ב-<math>q</math> את גודלו וב-<math>p</math> את המאפיין שלו),
+* לחבורת הערכים של <math>v</math> יש איבר חיובי קטן ביותר (נקרא לו 1, ויהי <math>\pi</math> מפריד מקומי, <math>v(\pi)=1</math>),
+* ל-<math>K</math> סיעוף מוחלט סופי, כלומר <math>v(p)</math> סופי (כפולה סופית של <math>v(\pi)=1</math>),
+אפשר לדבר על שדות <math>v</math>-אדיים פורמלית (או <math>\mathfrak p</math>-אדיים, כאשר <math>\mathfrak p</math> האידיאל המתאים ל-<math>v</math>) ועל שדות סגורים <math>v</math>-אדית. ההנחות האלה מתקיימות למשל בשדה הרציונליים, עם <math>q=\pi=p</math> בעל ערך 1.
+
+== אופרטור קוכן ==
+אם <math>K</math> שדה עם הערכה <math>v</math> המקיימת את ההנחות, מגדירים את '''אופרטור קוכן'''
+: <math>\gamma(z)=\frac1\pi\,\frac{z^q-z}{(z^q-z)^2-1}</math>
+(כש-<math>z^q-z\ne\pm1</math>). קל לבדוק שתמיד <math>\gamma(z)</math> בעל ערך אי-שלילי: אם <math>v(z)\ge0</math> אז <math>v(z^q-z)\ge1</math>, ואם <math>v(z)<0</math> אז <math>v(\gamma(z))=-1-qv(z)\ge q-1</math>. את אופרטור קוכן אפשר לראות כאנלוג p-אדי (או <math>v</math>-אדי) של פונקציית הריבוע במקרה הממשי. שדה הרחבה <math>F</math> של <math>K</math> הוא <math>v</math>-אדי פורמלית אם ורק אם <math>1/\pi</math> אינו שייך לתת-החוג הנוצר מעל חוג ההערכה של <math>K</math> על ידי התמונה של אופרטור קוכן על <math>F</math>. זהו אנלוג לטענה ששדה ממשי פורמלית אם ורק אם <math>-1</math> אינו סכום של ריבועים.{{הערה|<span dir="ltr">S. Kochen, Integer valued rational functions over the p-adic numbers: A p-adic analogue of the theory of real fields, in: Number Theory, Proc. Sympos. Pure Math. 12, AMS (1969), 57–73; F.-V. Kuhlmann, p-adically closed field, Encyclopedia of Mathematics.</span>|כיווון=שמאל}}
+
+== התורה מסדר ראשון ==
+התורה מסדר ראשון של השדות הסגורים p-אדית (כאן במקרה ה-p-אדי, כלומר <math>K</math> שדה הרציונליים ו-<math>v</math> ההערכה ה-p-אדית) שלמה ושלמה-מודלית, ואם מעשירים מעט את השפה יש לה [[חילוץ כמתים]]. לכן אפשר להגדיר שדות סגורים p-אדית כשדות שהתורה מסדר ראשון שלהם שקולה אלמנטרית לזו של <math>\mathbb Q_p</math> (ראו גם [[משפט אקס–קוכן]]).
+
+== בדיקה מספרית ==
+הקוד בודק שלאופרטור קוכן על <math>\mathbb Q</math> עם ההערכה ה-<math>p</math>-אדית (<math>p=2,3,5,7</math>) תמיד ערך אי-שלילי, ושאותו דבר נכון ב-<math>\mathbb Q(i)</math> עם המקום <math>w(2+i)=1</math> מעל 5. לעומת זאת, ב-<math>\mathbb Q(i)</math> מעל 3, <math>\gamma(i)=\tfrac{2}{15}i</math> בעל ערך 3-אדי <math>-1</math>, כך ש-<math>1/3</math> שייך לחוג שיוצרים ערכי האופרטור, ו-<math>\mathbb Q(i)</math> אינו 3-אדי פורמלית.
+
+== קוד ==
+<div dir="ltr"><pre>
+# The Kochen operator gamma(z) = (1/pi) (z^q - z) / ((z^q - z)^2 - 1), a p-adic analogue of squaring.
+from fractions import Fraction as Fr
+import random
+random.seed(4)
+
+def vp(x, p):
+    x = Fr(x)
+    if x == 0: return float("inf")
+    v = 0; a, b = x.numerator, x.denominator
+    while a % p == 0: a //= p; v += 1
+    while b % p == 0: b //= p; v -= 1
+    return v
+def kochen(z, q, pi):
+    t = z ** q - z
+    return Fr(1, 1) / pi * t / (t * t - 1)
+for p in (2, 3, 5, 7):
+    vals = []
+    for _ in range(2000):
+        z = Fr(random.randrange(-10 ** 6, 10 ** 6), random.choice([1, p, p * p, random.randrange(1, 10 ** 4)]))
+        t = z ** p - z
+        if t * t == 1: continue
+        vals.append(vp(kochen(z, p, p), p))
+    print("Q with the %d-adic valuation: min valuation of gamma(z) over 2000 random rationals = %d (never negative)" % (p, min(vals)))
+
+# Gaussian rationals: formally 5-adic for the place w(2 + i) = 1, but not formally 3-adic (residue field F_9).
+class G:
+    """Gaussian rational a + b i with Fraction coefficients"""
+    def __init__(s, a, b=0): s.a, s.b = Fr(a), Fr(b)
+    def __add__(s, o): o = o if isinstance(o, G) else G(o); return G(s.a + o.a, s.b + o.b)
+    def __sub__(s, o): o = o if isinstance(o, G) else G(o); return G(s.a - o.a, s.b - o.b)
+    def __mul__(s, o): o = o if isinstance(o, G) else G(o); return G(s.a * o.a - s.b * o.b, s.a * o.b + s.b * o.a)
+    def __truediv__(s, o):
+        o = o if isinstance(o, G) else G(o); n = o.a * o.a + o.b * o.b
+        return s * G(o.a / n, -o.b / n)
+    def __pow__(s, k):
+        r = G(1)
+        for _ in range(k): r = r * s
+        return r
+    def __eq__(s, o): o = o if isinstance(o, G) else G(o); return s.a == o.a and s.b == o.b
+def w_2plus_i(z):
+    """valuation at the prime 2 + i of Z[i] (5 = (2+i)(2-i))"""
+    if z == 0: return float("inf")
+    v = 0; pi = G(2, 1)
+    # clear denominators
+    den = z.a.denominator * z.b.denominator // __import__("math").gcd(z.a.denominator, z.b.denominator)
+    x = z * den; d = den
+    def div_ok(x):
+        y = x / pi; return y.a.denominator == 1 and y.b.denominator == 1, y
+    while True:
+        ok, y = div_ok(x)
+        if not ok: break
+        x = y; v += 1
+    # denominator: d is a rational integer; v_{2+i}(d) = v_5(d)
+    return v - vp(d, 5)
+def v3(z):
+    if z == 0: return float("inf")
+    return min(vp(z.a, 3), vp(z.b, 3))           # 3 is inert in Z[i]
+vals5, vals3 = [], []
+for _ in range(500):
+    z = G(Fr(random.randrange(-300, 300), random.randrange(1, 60)), Fr(random.randrange(-300, 300), random.randrange(1, 60)))
+    t5 = z ** 5 - z; t3 = z ** 3 - z
+    if not (t5 * t5 - 1 == 0): vals5.append(w_2plus_i((t5 / (t5 * t5 - 1)) / G(2, 1)))
+    if not (t3 * t3 - 1 == 0): vals3.append(v3((t3 / (t3 * t3 - 1)) / G(3)))
+print("Q(i), place w(2 + i) = 1 above 5, uniformizer 2 + i: min w(gamma(z)) over 500 random z = %d" % min(vals5))
+i = G(0, 1); t = i ** 3 - i
+g = (t / (t * t - 1)) / G(3)
+print("Q(i) at 3 (residue field F_9): gamma(i) = %s + %s i, with 3-adic valuation %d < 0, so 1/3 lies in the ring generated by the Kochen values"
+      % (g.a, g.b, v3(g)))
+print("   min v_3(gamma(z)) over 500 random z:", min(vals3))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Q with the 2-adic valuation: min valuation of gamma(z) over 2000 random rationals = 0 (never negative)
+Q with the 3-adic valuation: min valuation of gamma(z) over 2000 random rationals = 0 (never negative)
+Q with the 5-adic valuation: min valuation of gamma(z) over 2000 random rationals = 0 (never negative)
+Q with the 7-adic valuation: min valuation of gamma(z) over 2000 random rationals = 0 (never negative)
+Q(i), place w(2 + i) = 1 above 5, uniformizer 2 + i: min w(gamma(z)) over 500 random z = 0
+Q(i) at 3 (residue field F_9): gamma(i) = 0 + 2/15 i, with 3-adic valuation -1 < 0, so 1/3 lies in the ring generated by the Kochen values
+   min v_3(gamma(z)) over 500 random z: -1
+</pre></div>
+
+== ראו גם ==
+* [[משפט אקס–קוכן]]
+* [[שדה סגור ממשית]]
+* [[מספר p-אדי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:מספרים p-אדיים]]
