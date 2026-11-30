@@ -1,0 +1,103 @@
+ב[[שדה (מבנה אלגברי)|תורת השדות]], '''איבר פרימיטיבי''' של [[שדה סופי]] <math>\mathrm{GF}(q)</math> (באנגלית: '''primitive element''') הוא יוצר של החבורה הכפלית של השדה. במילים אחרות, <math>\alpha\in\mathrm{GF}(q)</math> נקרא איבר פרימיטיבי אם הוא [[שורש יחידה]] פרימיטיבי מסדר <math>q-1</math> ב-<math>\mathrm{GF}(q)</math>; כלומר, כל איבר שונה מאפס של <math>\mathrm{GF}(q)</math> ניתן לכתיבה כ-<math>\alpha^i</math> עבור [[מספר טבעי]] <math>i</math> כלשהו. אין לבלבל מושג זה עם האיבר הפרימיטיבי של [[הרחבה פשוטה]] (ראו [[משפט האיבר הפרימיטיבי]]).
+
+אם <math>q</math> הוא [[מספר ראשוני]], אפשר לזהות את איברי <math>\mathrm{GF}(q)</math> עם השלמים מודולו <math>q</math>. במקרה זה איבר פרימיטיבי נקרא גם [[איבר פרימיטיבי|שורש פרימיטיבי מודולו q]].
+
+לדוגמה, 2 הוא איבר פרימיטיבי של השדות <math>\mathrm{GF}(3)</math> ו-<math>\mathrm{GF}(5)</math>, אבל לא של <math>\mathrm{GF}(7)</math>, כי הוא יוצר את תת-החבורה הציקלית <math>\{2,4,1\}</math> מסדר 3; לעומת זאת 3 הוא איבר פרימיטיבי של <math>\mathrm{GF}(7)</math>. ה[[פולינום מינימלי|פולינום המינימלי]] של איבר פרימיטיבי נקרא פולינום פרימיטיבי (במובן של תורת השדות הסופיים).{{הערה|name=ln|1=<span dir="ltr">R. Lidl, H. Niederreiter, Finite Fields, 2nd ed., Cambridge University Press (1997).</span>|כיווון=שמאל}}
+
+== תכונות ==
+=== מספר האיברים הפרימיטיביים ===
+מספר האיברים הפרימיטיביים בשדה סופי <math>\mathrm{GF}(q)</math> הוא <math>\varphi(q-1)</math>, כאשר <math>\varphi</math> היא [[פונקציית אוילר]], הסופרת את המספרים הטבעיים שאינם גדולים מ-<math>m</math> וזרים ל-<math>m</math>. אפשר להוכיח זאת בעזרת המשפט שהחבורה הכפלית של שדה סופי <math>\mathrm{GF}(q)</math> היא [[חבורה ציקלית]] מסדר <math>q-1</math>, והעובדה שבחבורה ציקלית סופית מסדר <math>m</math> יש <math>\varphi(m)</math> יוצרים. מכיוון שכל פולינום פרימיטיבי ממעלה <math>k</math> מעל <math>\mathrm{GF}(p)</math> הוא הפולינום המינימלי של <math>k</math> איברים פרימיטיביים צמודים <math>\alpha,\alpha^p,\ldots,\alpha^{p^{k-1}}</math> של <math>\mathrm{GF}(p^k)</math>, מספר הפולינומים הפרימיטיביים ממעלה <math>k</math> הוא <math>\varphi(p^k-1)/k</math>.
+
+הקוד בונה את השדות <math>\mathrm{GF}(p^k)</math> כחוגי מנה של חוג הפולינומים מודולו פולינום אי-פריק, ובודק את הנוסחה <math>\varphi(q-1)</math> לכל חזקת ראשוני <math>q<260</math>. ב-<math>\mathrm{GF}(8)</math>, למשל, כל ששת האיברים השונים מ-0 ומ-1 פרימיטיביים, כי 7 ראשוני.
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import product
+from sympy import totient, primerange, factorint
+
+# GF(p^k) = GF(p)[x] / (f), elements are coefficient tuples (c0, ..., c_{k-1})
+def irreducible(p, k):
+    """the first monic irreducible polynomial of degree k over GF(p) (coefficients c0..c_{k-1}, leading 1)"""
+    for c in product(range(p), repeat=k):
+        f = list(c) + [1]
+        if all(not divides(g, f, p) for d in range(1, k // 2 + 1) for g in monics(p, d)): return f
+def monics(p, d): return [list(c) + [1] for c in product(range(p), repeat=d)]
+def divides(g, f, p):
+    f = f[:]
+    for i in range(len(f) - len(g), -1, -1):
+        q = f[i + len(g) - 1]
+        for j in range(len(g)): f[i + j] = (f[i + j] - q * g[j]) % p
+    return not any(f)
+def mul(a, b, f, p):
+    k = len(f) - 1; r = [0] * (2 * k - 1)
+    for i, x in enumerate(a):
+        for j, y in enumerate(b): r[i + j] = (r[i + j] + x * y) % p
+    for i in range(len(r) - 1, k - 1, -1):          # reduce modulo f
+        c = r[i]
+        for j in range(k + 1): r[i - k + j] = (r[i - k + j] - c * f[j]) % p
+    return tuple(r[:k])
+
+def order(a, f, p):
+    one = tuple([1] + [0] * (len(f) - 2)); x, n = a, 1
+    while x != one: x, n = mul(x, a, f, p), n + 1
+    return n
+
+def primitive_elements(p, k):
+    f = irreducible(p, k); q = p ** k
+    elems = [e for e in product(range(p), repeat=k) if any(e)]
+    return f, [e for e in elems if order(e, f, p) == q - 1]
+
+for p in (3, 5, 7):
+    print("GF(%d): powers of 2:" % p, [pow(2, i, p) for i in range(1, p)], "; primitive elements:", [e[0] for e in primitive_elements(p, 1)[1]])
+ok = True
+for q in range(2, 260):
+    f = factorint(q)
+    if len(f) != 1: continue
+    (p, k), = f.items()
+    _, prim = primitive_elements(p, k)
+    ok &= len(prim) == totient(q - 1)
+print("number of primitive elements of GF(q) = phi(q - 1) for every prime power q < 260:", ok)
+f, prim = primitive_elements(2, 3)
+print("GF(8) = GF(2)[x]/(x^3 + x + 1): all", len(prim), "non-zero elements except 1 are primitive (7 is prime)")
+f, prim = primitive_elements(3, 2)
+print("GF(9) = GF(3)[x]/(x^2 + 1): f =", f, "; primitive elements a + b x as (a, b):", prim)
+
+# minimal polynomials of primitive elements are the primitive polynomials: count = phi(p^k - 1)/k
+def power(a, e, f, p):
+    r = tuple([1] + [0] * (len(f) - 2))
+    for _ in range(e): r = mul(r, a, f, p)
+    return r
+
+def primitive_polynomial_count(p, k):
+    """each primitive polynomial is the minimal polynomial of k conjugate primitive elements a, a^p, a^(p^2), ..."""
+    f, prim = primitive_elements(p, k)
+    return len({frozenset(power(a, p ** i, f, p) for i in range(k)) for a in prim})
+
+for p, k in ((2, 3), (2, 4), (2, 5), (3, 2), (3, 3), (5, 2), (7, 2)):
+    print("GF(%d^%d): primitive polynomials of degree %d: %d = phi(%d)/%d = %d" % (p, k, k, primitive_polynomial_count(p, k), p ** k - 1, k, totient(p ** k - 1) // k))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+GF(3): powers of 2: [2, 1] ; primitive elements: [2]
+GF(5): powers of 2: [2, 4, 3, 1] ; primitive elements: [2, 3]
+GF(7): powers of 2: [2, 4, 1, 2, 4, 1] ; primitive elements: [3, 5]
+number of primitive elements of GF(q) = phi(q - 1) for every prime power q < 260: True
+GF(8) = GF(2)[x]/(x^3 + x + 1): all 6 non-zero elements except 1 are primitive (7 is prime)
+GF(9) = GF(3)[x]/(x^2 + 1): f = [1, 0, 1] ; primitive elements a + b x as (a, b): [(1, 1), (1, 2), (2, 1), (2, 2)]
+GF(2^3): primitive polynomials of degree 3: 2 = phi(7)/3 = 2
+GF(2^4): primitive polynomials of degree 4: 2 = phi(15)/4 = 2
+GF(2^5): primitive polynomials of degree 5: 6 = phi(31)/5 = 6
+GF(3^2): primitive polynomials of degree 2: 2 = phi(8)/2 = 2
+GF(3^3): primitive polynomials of degree 3: 4 = phi(26)/3 = 4
+GF(5^2): primitive polynomials of degree 2: 4 = phi(24)/2 = 4
+GF(7^2): primitive polynomials of degree 2: 8 = phi(48)/2 = 8
+</pre></div>
+
+== ראו גם ==
+* [[איבר פרימיטיבי]]
+* [[משפט האיבר הפרימיטיבי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חשבון מודולרי]]

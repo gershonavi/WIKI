@@ -979,7 +979,7 @@ Additive number theory:
 - [ ] Teichmüller cocycle
 - [ ] Kummer sum
 - [ ] Chevalley–Warning theorem
-- [ ] Primitive element (finite field)
+- [x] Primitive element (finite field)
 - [ ] Zech's logarithm
 - [ ] Alpöge's proof of the Riemann hypothesis
 - [ ] Abelian integral
