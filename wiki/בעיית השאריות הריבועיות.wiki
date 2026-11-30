@@ -1,0 +1,93 @@
+'''בעיית השאריות הריבועיות''' (באנגלית: '''Quadratic residuosity problem''', ובקיצור QRP{{הערה|name=kal|1=<span dir="ltr">B. Kaliski, Quadratic Residuosity Problem, in: Encyclopedia of Cryptography and Security (2011), p. 1003.</span>|כיווון=שמאל}}) ב[[תורת המספרים החישובית]] היא הבעיה להכריע, בהינתן שלמים <math>a</math> ו-<math>N</math>, אם <math>a</math> הוא [[שארית ריבועית]] מודולו <math>N</math> או לא. כאן <math>N=p_1p_2</math> עבור שני ראשוניים לא ידועים <math>p_1,p_2</math>, ו-<math>a</math> הוא אחד המספרים שאינם "בבירור" אי-שאריות ריבועיות (ראו להלן).
+
+הבעיה תוארה לראשונה על ידי [[קרל פרידריך גאוס|גאוס]] ב-Disquisitiones Arithmeticae ב-1801. מאמינים שהבעיה קשה חישובית, וכמה שיטות קריפטוגרפיות מסתמכות על קושיה (ראו [[#שימושים|שימושים]]).
+
+אלגוריתם יעיל לבעיית השאריות הריבועיות היה נותן מיד אלגוריתמים יעילים לבעיות אחרות בתורת המספרים, כמו ההכרעה אם מספר פריק <math>N</math> שפירוקו אינו ידוע הוא מכפלה של 2 ראשוניים או של 3.{{הערה|name=adl|1=<span dir="ltr">L. Adleman, On Distinguishing Prime Numbers from Composite Numbers, Proc. 21st IEEE FOCS (1980), 387–408.</span>|כיווון=שמאל}}
+
+== ניסוח מדויק ==
+בהינתן שלמים <math>a</math> ו-<math>T</math>, אומרים ש-<math>a</math> שארית ריבועית מודולו <math>T</math> אם יש שלם <math>b</math> כך ש-<math>a\equiv b^2\pmod T</math>; אחרת <math>a</math> אי-שארית ריבועית. כאשר <math>T=p</math> ראשוני, מקובל להשתמש ב[[סימן לז'נדר]]:
+:<math>\left(\frac ap\right)=\begin{cases}1&a\text{ is a quadratic residue mod }p,\ a\not\equiv0\\-1&a\text{ is a non-residue mod }p\\0&a\equiv0\pmod p.\end{cases}</math>
+זהו קרקטר כפלי, ולכן <math>\left(\frac ap\right)=1</math> בדיוק עבור <math>(p-1)/2</math> מהערכים <math>1,\dots,p-1</math>, והוא <math>-1</math> עבור השאר. קל לחשב אותו בעזרת [[משפט ההדדיות הריבועית]], בדרך הדומה ל[[אלגוריתם אוקלידס]].
+
+נניח עכשיו ש-<math>N=p_1p_2</math>, כאשר <math>p_1,p_2</math> ראשוניים שונים לא ידועים. מספר <math>a</math> הוא שארית ריבועית מודולו <math>N</math> אם ורק אם הוא שארית ריבועית גם מודולו <math>p_1</math> וגם מודולו <math>p_2</math>, ו-<math>\gcd(a,N)=1</math>. כיוון ש-<math>p_1,p_2</math> אינם ידועים, אי אפשר לחשב את <math>\left(\frac a{p_1}\right)</math> ואת <math>\left(\frac a{p_2}\right)</math>, אבל קל לחשב את מכפלתם – זהו [[סימן יעקובי]]
+:<math>\left(\frac aN\right)=\left(\frac a{p_1}\right)\left(\frac a{p_2}\right),</math>
+שגם אותו אפשר לחשב ביעילות בעזרת חוק ההדדיות לסימני יעקובי.
+
+אולם <math>\left(\frac aN\right)</math> אינו מכריע תמיד אם <math>a</math> שארית ריבועית מודולו <math>N</math>. אם <math>\left(\frac aN\right)=-1</math>, אז <math>a</math> בהכרח אי-שארית מודולו <math>p_1</math> או מודולו <math>p_2</math>, והעניין הוכרע. אבל אם <math>\left(\frac aN\right)=1</math>, ייתכן ש-<math>a</math> שארית ריבועית מודולו שניהם, וייתכן שהוא אי-שארית מודולו שניהם, ואין דרך להבחין בין המקרים רק מכך ש-<math>\left(\frac aN\right)=1</math>. למשל, עבור <math>N=7\cdot11=77</math>, <math>\left(\frac{6}{77}\right)=1</math> אף ש-6 אינו שארית ריבועית מודולו 77: הוא אי-שארית גם מודולו 7 וגם מודולו 11 (בדקנו בחישוב).
+
+מכאן הניסוח המדויק של הבעיה:
+:'''בעיה:''' בהינתן שלמים <math>a</math> ו-<math>N=p_1p_2</math>, כאשר <math>p_1,p_2</math> ראשוניים שונים לא ידועים ו-<math>\left(\frac aN\right)=1</math>, הכריעו אם <math>a</math> שארית ריבועית מודולו <math>N</math>.
+
+== התפלגות השאריות ==
+אם בוחרים את <math>a</math> באקראי ובאופן אחיד מבין השלמים <math>0,\dots,N-1</math> המקיימים <math>\left(\frac aN\right)=1</math>, האם <math>a</math> שארית ריבועית מודולו <math>N</math> לעיתים קרובות יותר מאשר אי-שארית?
+
+כאמור, עבור בדיוק מחצית הבחירות <math>a\in\{1,\dots,p_1-1\}</math> מתקיים <math>\left(\frac a{p_1}\right)=1</math>, ולשאר <math>-1</math>. בהרחבה, הדבר נכון גם למחצית מהבחירות <math>a\in\{1,\dots,N-1\}\setminus p_1\mathbb Z</math>, ובאופן דומה עבור <math>p_2</math>. מכאן ([[משפט השאריות הסיני]]) שהחבורה <math>(\mathbb Z/N\mathbb Z)^\times</math> מתחלקת ל-4 חלקים שווי גודל לפי הסימנים של <math>\left(\frac a{p_1}\right)</math> ושל <math>\left(\frac a{p_2}\right)</math>. ערכי <math>a</math> המותרים בבעיה הם בדיוק שני החלקים שבהם <math>\left(\frac a{p_1}\right)=\left(\frac a{p_2}\right)=1</math> או <math>\left(\frac a{p_1}\right)=\left(\frac a{p_2}\right)=-1</math>, ולכן בדיוק מחצית מהם שאריות ריבועיות והשאר לא. כך, ניחוש אקראי מצליח בהסתברות 1/2 בדיוק.
+
+== שימושים ==
+הקושי של בעיית השאריות הריבועיות הוא הבסיס לבטיחות של [[מחולל מספרים פסאודו-אקראיים|מחולל המספרים הפסאודו-אקראיים]] Blum Blum Shub. הוא גם מוביל למערכת ההצפנה במפתח ציבורי של גולדווסר–מיקאלי,{{הערה|name=gm|1=<span dir="ltr">S. Goldwasser, S. Micali, Probabilistic encryption & how to play mental poker keeping secret all partial information, STOC '82, 365–377; S. Goldwasser, S. Micali, Probabilistic encryption, J. Comput. System Sci. 28 (1984), 270–299.</span>|כיווון=שמאל}} – הדוגמה הראשונה ל[[הצפנה הסתברותית]] – ולשיטת ההצפנה מבוססת הזהות של קוקס.
+
+במערכת של [[שפי גולדווסר|גולדווסר]] ו[[סילביו מיקאלי|מיקאלי]], המפתח הציבורי הוא <math>N=pq</math> יחד עם מספר <math>x</math> שהוא אי-שארית ריבועית בעל <math>\left(\frac xN\right)=1</math>. ביט <math>m</math> מוצפן כ-<math>c=y^2x^m\bmod N</math> עבור <math>y</math> אקראי; מי שיודע את <math>p</math> מפענח על ידי בדיקה אם <math>c</math> שארית ריבועית מודולו <math>p</math>, ואילו מי שאינו יודע את הפירוק צריך לפתור את בעיית השאריות הריבועיות.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd
+from sympy import jacobi_symbol, legendre_symbol, randprime
+import random
+
+def is_qr(a, N):
+    return gcd(a, N) == 1 and any(b * b % N == a % N for b in range(N))
+
+N = 7 * 11
+print("Jacobi(6/77) =", jacobi_symbol(6, N), " Legendre mod 7, 11:", legendre_symbol(6, 7), legendre_symbol(6, 11),
+      " 6 is a QR mod 77:", is_qr(6, N))
+
+# distribution: among a with Jacobi symbol 1, exactly half are quadratic residues
+for p, q in [(7, 11), (13, 17), (31, 43), (101, 103)]:
+    N = p * q
+    squares = {b * b % N for b in range(N) if gcd(b, N) == 1}
+    J1 = [a for a in range(N) if gcd(a, N) == 1 and jacobi_symbol(a, N) == 1]
+    print("N = %5d: units %5d, Jacobi = 1: %4d, residues among them: %4d" %
+          (N, (p - 1) * (q - 1), len(J1), sum(a in squares for a in J1)))
+
+# a toy Goldwasser-Micali cryptosystem
+random.seed(2026)
+p, q = randprime(10**9, 2 * 10**9), randprime(10**9, 2 * 10**9)
+N = p * q
+x = next(a for a in range(2, N) if legendre_symbol(a, p) == -1 and legendre_symbol(a, q) == -1)
+
+def encrypt(bits):
+    out = []
+    for m in bits:
+        y = random.randrange(2, N)
+        while gcd(y, N) != 1:
+            y = random.randrange(2, N)
+        out.append(y * y * pow(x, m, N) % N)
+    return out
+
+def decrypt(cs):
+    return [0 if legendre_symbol(c % p, p) == 1 else 1 for c in cs]
+
+msg = [int(b) for b in format(ord("Q"), "08b") + format(ord("R"), "08b")]
+ct = encrypt(msg)
+print("all ciphertexts have Jacobi symbol 1:", all(jacobi_symbol(c, N) == 1 for c in ct))
+print("decrypted correctly:", decrypt(ct) == msg)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Jacobi(6/77) = 1  Legendre mod 7, 11: -1 -1  6 is a QR mod 77: False
+N =    77: units    60, Jacobi = 1:   30, residues among them:   15
+N =   221: units   192, Jacobi = 1:   96, residues among them:   48
+N =  1333: units  1260, Jacobi = 1:  630, residues among them:  315
+N = 10403: units 10200, Jacobi = 1: 5100, residues among them: 2550
+all ciphertexts have Jacobi symbol 1: True
+decrypted correctly: True
+</pre></div>
+
+== ראו גם ==
+* [[בעיית השאריות מסדר גבוה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים החישובית]]
+[[קטגוריה:קריפטוגרפיה]]
