@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (838)
+## ערכים (839)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -436,6 +436,7 @@
 * [מספר פריק עליון](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A4%D7%A8%D7%99%D7%A7%20%D7%A2%D7%9C%D7%99%D7%95%D7%9F.md) – Superior highly composite number
 * [מספר ציקלי (תורת החבורות)](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A6%D7%99%D7%A7%D7%9C%D7%99%20%28%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%97%D7%91%D7%95%D7%A8%D7%95%D7%AA%29.md) – Cyclic number (group theory)
 * [מספר קאלן](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%90%D7%9C%D7%9F.md) – Cullen number
+* [מספר קדמוני](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%93%D7%9E%D7%95%D7%A0%D7%99.md) – Primeval number
 * [מספר קנדל](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%93%D7%9C.md) – Knödel number
 * [מספר קנינגהם](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D.md) – Cunningham number
 * [מספר רב-מתחלק](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%A8%D7%91-%D7%9E%D7%AA%D7%97%D7%9C%D7%A7.md) – Polydivisible number

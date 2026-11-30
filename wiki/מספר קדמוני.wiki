@@ -1,0 +1,87 @@
+ב[[תורת המספרים]] הבידורית, '''מספר קדמוני''' (באנגלית: '''Primeval number''') הוא מספר טבעי <math>n</math> שמספר ה[[מספר ראשוני|ראשוניים]] שאפשר לקבל ממנו על ידי תמורה של חלק מספרותיו או של כולן (בבסיס 10) גדול ממספר הראשוניים שאפשר לקבל באותו אופן מכל מספר טבעי קטן ממנו. המספרים הקדמוניים תוארו לראשונה על ידי מייק קית' ב-1998. מותר להשתמש בכל ספרה לכל היותר כמספר הפעמים שהיא מופיעה במספר המקורי, וסופרים כל ראשוני פעם אחת בלבד.{{הערה|name=wp|1=<span dir="ltr">Primeval number, English Wikipedia; M. Keith, Integers containing many embedded primes (1998); OEIS A072857, A076497, A134596.</span>|כיווון=שמאל}}
+
+המספרים הקדמוניים הראשונים הם (סדרה A072857 ב-OEIS):
+:1, 2, 13, 37, 107, 113, 137, 1013, 1037, 1079, 1237, 1367, 1379, 10079, 10123, 10136, 10139, 10237, 10279, 10367, 10379, 12379, 13679, …
+ומספרי הראשוניים שאפשר לקבל מהם הם:
+:0, 1, 3, 4, 5, 7, 11, 14, 19, 21, 26, 29, 31, 33, 35, 41, 53, 55, 60, 64, 89, 96, 106, …
+
+== דוגמאות ==
+{| class="wikitable"
+! מספר קדמוני !! הראשוניים המתקבלים !! מספרם
+|-
+| 1 || – || 0
+|-
+| 2 || 2 || 1
+|-
+| 13 || 3, 13, 31 || 3
+|-
+| 37 || 3, 7, 37, 73 || 4
+|-
+| 107 || 7, 17, 71, 107, 701 || 5
+|-
+| 113 || 3, 11, 13, 31, 113, 131, 311 || 7
+|-
+| 137 || 3, 7, 13, 17, 31, 37, 71, 73, 137, 173, 317 || 11
+|}
+מהמספר 1379 אפשר לקבל 31 ראשוניים: 3, 7, 13, 17, 19, 31, 37, 71, 73, 79, 97, 137, 139, 173, 179, 193, 197, 317, 379, 397, 719, 739, 937, 971, 1973, 3719, 3917, 7193, 9137, 9173, 9371. ז'אן-פול דלהיי כתב על כך מאמר בשם "1379 הוא קדמוני מאוד".
+
+== תכונות ==
+* כל המספרים הקדמוניים הגדולים מ-37 מתחילים בספרה 1, ושאר ספרותיהם מסודרות בסדר לא יורד – זהו הנציג הקטן ביותר של קבוצת כל המספרים בעלי אותן ספרות, ולכולם אותו מספר ראשוניים (פרט לאפסים מובילים).
+* המספר המקסימלי של ראשוניים שאפשר לקבל ממספר בן <math>n</math> ספרות הוא 1, 4, 11, 31, 106, 402, 1953, … (סדרה A076730 ב-OEIS), והמספר הקטן ביותר בן <math>n</math> ספרות שמשיג אותו הוא 2, 37, 137, 1379, 13679, 123479, 1234679, … (A134596).
+* לפי מייק קית', 73 הוא המספר השלם הגדול ביותר שכל התמורות של כל תת-המחרוזות שלו ראשוניות.
+את כל הערכים שלעיל עד <math>10^5</math> ואת המקסימום עבור <math>n\le6</math> ספרות בדקנו בחישוב.
+
+== קוד ==
+<div dir="ltr"><pre>
+from itertools import permutations, combinations_with_replacement
+from sympy import isprime
+
+def contained_primes(n):
+    s = str(n)
+    found = set()
+    for r in range(1, len(s) + 1):
+        for perm in set(permutations(s, r)):
+            if perm[0] != "0":
+                v = int("".join(perm))
+                if isprime(v):
+                    found.add(v)
+    return found
+
+cache, record, primeval = {}, -1, []
+for n in range(1, 100000):
+    key = "".join(sorted(str(n)))             # same multiset of digits -> same count
+    if key not in cache:
+        cache[key] = len(contained_primes(n))
+    c = cache[key]
+    if c > record:
+        record = c
+        primeval.append((n, c))
+print("primeval numbers below 10^5:", [p for p, c in primeval])
+print("their prime counts:         ", [c for p, c in primeval])
+print("primes in 1379:", sorted(contained_primes(1379)))
+
+# maximum over n-digit numbers: it suffices to try digit multisets
+for nd in range(1, 7):
+    best = max(((len(contained_primes(int("".join(ms)))), "".join(ms))
+                for ms in combinations_with_replacement("0123456789", nd) if ms[-1] != "0"),
+               key=lambda t: t[0])
+    print("%d digits: max %d primes" % (nd, best[0]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+primeval numbers below 10^5: [1, 2, 13, 37, 107, 113, 137, 1013, 1037, 1079, 1237, 1367, 1379, 10079, 10123, 10136, 10139, 10237, 10279, 10367, 10379, 12379, 13679]
+their prime counts:          [0, 1, 3, 4, 5, 7, 11, 14, 19, 21, 26, 29, 31, 33, 35, 41, 53, 55, 60, 64, 89, 96, 106]
+primes in 1379: [3, 7, 13, 17, 19, 31, 37, 71, 73, 79, 97, 137, 139, 173, 179, 193, 197, 317, 379, 397, 719, 739, 937, 971, 1973, 3719, 3917, 7193, 9137, 9173, 9371]
+1 digits: max 1 primes
+2 digits: max 4 primes
+3 digits: max 11 primes
+4 digits: max 31 primes
+5 digits: max 106 primes
+6 digits: max 402 primes
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
+[[קטגוריה:מספרים ראשוניים]]

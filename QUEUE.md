@@ -874,7 +874,7 @@ Additive number theory:
 - [ ] Division lattice
 - [ ] Industrial-grade prime
 - [ ] Megaprime
-- [ ] Primeval number
+- [x] Primeval number
 - [ ] Smarandache–Wellin number
 - [ ] SuperPrime
 - [ ] Wike's law of low odd primes
