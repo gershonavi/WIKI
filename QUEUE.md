@@ -598,7 +598,7 @@ Additive number theory:
 - [x] Roth's theorem on arithmetic progressions
 - [ ] Schauenburg–Ng theorem
 - [x] Shimura's reciprocity law
-- [ ] Siegel–Weil formula
+- [x] Siegel–Weil formula
 - [x] Sophie Germain's theorem
 - [x] Størmer's theorem
 - [x] Szemerédi's theorem

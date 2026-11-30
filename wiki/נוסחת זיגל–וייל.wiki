@@ -1,0 +1,92 @@
+ב[[מתמטיקה]], '''נוסחת זיגל–וייל''' (באנגלית: '''Siegel–Weil formula'''), שהוצגה על ידי אנדרה וייל ב-1964–1965{{הערה|<span dir="ltr">A. Weil, Sur certains groupes d'opérateurs unitaires, Acta Mathematica 111 (1964), 143–211; A. Weil, Sur la formule de Siegel dans la théorie des groupes classiques, Acta Mathematica 113 (1965), 1–87.</span>|כיווון=שמאל}} כהרחבה של תוצאות של קרל לודוויג זיגל,{{הערה|<span dir="ltr">C. L. Siegel, Indefinite quadratische Formen und Funktionentheorie I, Mathematische Annalen 124 (1951), 17–54; II, Mathematische Annalen 124 (1952), 364–387.</span> בערך באנגלית אלה העבודות היחידות של זיגל המצוטטות. הן עוסקות בתבניות לא מוגדרות; הנוסחה של זיגל עבור תבניות חיוביות, שהיא המקרה הקלאסי של "ממוצע על הגנוס", קודמת להן בהרבה: <span dir="ltr">C. L. Siegel, Über die analytische Theorie der quadratischen Formen, Annals of Mathematics 36 (1935), 527–606.</span>}} מבטאת [[טור אייזנשטיין]] כממוצע ממושקל של [[פונקציית התטא של סריג|טורי תטא]] של הסריגים ב[[גנוס של תבנית ריבועית|גנוס]], כאשר המשקלות פרופורציוניים להופכי של סדר חבורת האוטומורפיזמים של הסריג:
+: <math>\frac{\sum_{L\in\mathrm{gen}}\theta_L/|\operatorname{Aut}L|}{\sum_{L\in\mathrm{gen}}1/|\operatorname{Aut}L|}=E_{\mathrm{gen}},</math>
+כאשר הסכום על מחלקות האיזומטריה בגנוס. עבור האיברים הקבועים זוהי בעיקרה [[נוסחת המסה של סמית'–מינקובסקי–זיגל]]. במקדמים, הנוסחה אומרת שהממוצע הממושקל של מספרי ההצגות <math>r_L(n)</math> שווה למכפלת הצפיפויות המקומיות של <math>n</math>, כלומר שהאינפורמציה המקומית קובעת את הממוצע על הגנוס (אך לא את הסריגים הבודדים).
+
+וייל ניסח את הנוסחה באופן אדלי, כשוויון בין אינטגרל של פונקציית תטא על <math>O(V)(\mathbb Q)\backslash O(V)(\mathbb A)</math> לבין טור אייזנשטיין על החבורה הסימפלקטית, בעזרת ההצגה של וייל, וההכללות שלו (קודלה, ראליס ואחרים) הן כלי מרכזי בחקר התאמות תטא ופונקציות L.
+
+== דוגמאות ==
+הקוד בודק שלוש דוגמאות:
+* '''תבניות בינאריות מדיסקרימיננטה <math>-56</math>.''' הגנוס הראשי מכיל שתי מחלקות, <math>x^2+14y^2</math> ו-<math>2x^2+7y^2</math>, שלשתיהן חבורת אוטומורפיזמים מסדר 4, כך שהמשקלות שווים. הממוצע <math>\tfrac12(r_{x^2+14y^2}(n)+r_{2x^2+7y^2}(n))</math> שווה לכל <math>n\le400</math> למקדם של טור האייזנשטיין <math>\tfrac12\sum_{d\mid n}\left(\chi_{-56}(d)+\chi_{-7}(d)\chi_8(n/d)\right)</math>, אף ששתי התבניות נבדלות זו מזו (ההפרש תבנית חודית ממשקל 1).
+* '''סריגים אוניימודולריים זוגיים.''' בממד 8 יש מחלקה אחת, [[סריג E8]], ו-<math>\theta_{E_8}=E_4</math>. בממד 16 יש שתי מחלקות, <math>E_8\oplus E_8</math> ו-<math>D_{16}^+</math>; טורי התטא שלהן שווים זה לזה ול-<math>E_8</math> (כי מרחב התבניות המודולריות ממשקל 8 חד-ממדי), ולכן גם הממוצע. בממד 24 (סריגי נימאייר) טורי התטא כבר שונים, והנוסחה היא שוויון לא טריוויאלי.
+* '''נוסחת המסה.''' האיבר הקבוע: <math>\sum1/|\operatorname{Aut}L|=\frac{|B_{n/2}|}{n}\prod_{j=1}^{n/2-1}\frac{|B_{2j}|}{4j}</math>. עבור <math>n=8</math> מתקבל <math>1/|W(E_8)|</math>, ועבור <math>n=16</math> מתקבל <math>\frac1{2|W(E_8)|^2}+\frac1{2^{15}\cdot16!}</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Siegel-Weil in small examples: the weighted average over a genus of theta series is an Eisenstein series,
+# and its constant term is the Smith-Minkowski-Siegel mass formula.
+from fractions import Fraction as F
+from math import factorial, isqrt
+from sympy import bernoulli, divisors, jacobi_symbol, kronecker_symbol
+N = 400
+# 1. binary forms of discriminant -56: genus {x^2 + 14y^2, 2x^2 + 7y^2} (the other genus is {3x^2 +- 2xy + 5y^2})
+def r(a, b, c, n):
+    """number of (x, y) with a x^2 + b x y + c y^2 = n"""
+    B = isqrt(4 * c * n) + 2
+    return sum(1 for x in range(-B, B + 1) for y in range(-B, B + 1) if a * x * x + b * x * y + c * y * y == n)
+chi = lambda D: (lambda d: kronecker_symbol(D, d))
+def eis(n):          # Eisenstein series attached to the genus: (1/2) sum_{d|n} [chi_{-56}(d) + chi_{-7}(d) chi_8(n/d)]
+    return F(sum(chi(-56)(d) + chi(-7)(d) * chi(8)(n // d) for d in divisors(n)), 2)
+ok_avg = all(F(r(1, 0, 14, n) + r(2, 0, 7, n), 2) == eis(n) for n in range(1, N + 1))
+differs = [n for n in range(1, 60) if r(1, 0, 14, n) != r(2, 0, 7, n)]
+print("disc -56: (r_{x^2+14y^2}(n) + r_{2x^2+7y^2}(n)) / 2 = Eisenstein coefficient for all n <= %d:" % N, ok_avg)
+print("   but the two forms differ individually, e.g. at n =", differs[:8], "(their difference is a cusp form of weight 1)")
+# 2. even unimodular lattices: theta series from Jacobi theta functions
+def series(kind, M):
+    """theta_kind(tau) = sum q^{x^2/2} over Z (kind 3), with signs (kind 4), over Z + 1/2 (kind 2); exponents in units of 1/8"""
+    s = {}
+    for n in range(-isqrt(16 * M) - 2, isqrt(16 * M) + 3):
+        if kind == 3: e = 4 * n * n; c = 1
+        elif kind == 4: e = 4 * n * n; c = 1 if n % 2 == 0 else -1
+        else: e = (2 * n + 1) ** 2; c = 1                # (n + 1/2)^2 / 2 = (2n+1)^2 / 8
+        if e <= 8 * M: s[e] = s.get(e, 0) + c
+    return s
+def smul(a, b, M):
+    c = {}
+    for i, x in a.items():
+        for j, y in b.items():
+            if i + j <= 8 * M: c[i + j] = c.get(i + j, 0) + x * y
+    return c
+def spow(a, k, M):
+    r_ = {0: 1}
+    for _ in range(k): r_ = smul(r_, a, M)
+    return r_
+M = 12
+def theta_even_unimodular(n):        # theta of D_n^+ (n = 0 mod 8) = (theta_2^n + theta_3^n + theta_4^n) / 2
+    t = [spow(series(k, M), n, M) for k in (2, 3, 4)]
+    return [F(sum(x.get(8 * m, 0) for x in t), 2) for m in range(M + 1)]
+sigma = lambda k, n: sum(d ** k for d in divisors(n))
+E = lambda k: [1] + [F(-2 * k, 1) / F(str(bernoulli(k))) * sigma(k - 1, n) for n in range(1, M + 1)]
+thE8 = theta_even_unimodular(8)
+print("theta_{E8} = E_4:", thE8 == E(4), " first coefficients", [int(c) for c in thE8[:5]])
+thE8E8 = [sum(thE8[i] * thE8[m - i] for i in range(m + 1)) for m in range(M + 1)]
+thD16 = theta_even_unimodular(16)
+print("rank 16: theta_{E8+E8} = theta_{D16+} = E_8:", thE8E8 == thD16 == E(8), " (two classes in the genus, same theta series)")
+# 3. constant terms: the mass formula  sum 1/|Aut L| = |B_{n/2}|/n * prod_{j=1}^{n/2-1} |B_{2j}|/(4j)
+def mass(n):
+    m = abs(F(str(bernoulli(n // 2)))) / n
+    for j in range(1, n // 2):
+        m *= abs(F(str(bernoulli(2 * j)))) / (4 * j)
+    return m
+W_E8 = 696729600
+print("mass(8)  =", mass(8), "= 1/|W(E8)|:", mass(8) == F(1, W_E8))
+print("mass(16) =", mass(16), "= 1/(2|W(E8)|^2) + 1/(2^15 16!):", mass(16) == F(1, 2 * W_E8 ** 2) + F(1, 2 ** 15 * factorial(16)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+disc -56: (r_{x^2+14y^2}(n) + r_{2x^2+7y^2}(n)) / 2 = Eisenstein coefficient for all n <= 400: True
+   but the two forms differ individually, e.g. at n = [1, 2, 4, 7, 8, 9, 14, 16] (their difference is a cusp form of weight 1)
+theta_{E8} = E_4: True  first coefficients [1, 240, 2160, 6720, 17520]
+rank 16: theta_{E8+E8} = theta_{D16+} = E_8: True  (two classes in the genus, same theta series)
+mass(8)  = 1/696729600 = 1/|W(E8)|: True
+mass(16) = 691/277667181515243520000 = 1/(2|W(E8)|^2) + 1/(2^15 16!): True
+</pre></div>
+
+== ראו גם ==
+* [[נוסחת המסה של סמית'–מינקובסקי–זיגל]]
+* [[פונקציית התטא של סריג]]
+* [[סריג נימאייר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]
