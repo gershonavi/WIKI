@@ -667,7 +667,7 @@ Additive number theory:
 - [x] Meertens number
 - [x] Narcissistic number
 - [x] Perfect digit-to-digit invariant
-- [ ] Perfect digital invariant
+- [x] Perfect digital invariant
 - [x] Self number
 - [x] Sum-product number
 - [ ] Arithmetic geometry

@@ -1,0 +1,103 @@
+ב[[תורת המספרים]], '''אינווריאנט ספרתי מושלם''' (באנגלית: '''Perfect digital invariant''', בקיצור PDI) הוא מספר שבכתיבתו ב[[בסיס ספירה]] נתון <math>b</math> הוא שווה לסכום הספרות שלו, כשכל אחת מועלית בחזקה נתונה <math>p</math>.{{הערה|name=wp|1=<span dir="ltr">Perfect digital invariant, English Wikipedia; M. F. Hasler, Perfect Digital Invariants, OEIS Wiki.</span>|כיווון=שמאל}} למשל, המספר 4150 בבסיס 10 הוא אינווריאנט ספרתי מושלם עם <math>p=5</math>, כי
+:<math>4^5+1^5+5^5+0^5=1024+1+3125+0=4150.</math>
+
+== הגדרה ==
+יהי <math>n</math> מספר טבעי. '''פונקציית האינווריאנט הספרתי המושלם''' (המכונה גם "הפונקציה השמחה", על שם ה[[מספר שמח|מספרים השמחים]]) עבור בסיס <math>b\gt1</math> וחזקה <math>p\gt0</math> היא
+:<math>F_{p,b}(n)=\sum_{i=0}^{k-1}d_i^p,</math>
+כאשר <math>k=\lfloor\log_bn\rfloor+1</math> הוא מספר הספרות של <math>n</math> בבסיס <math>b</math>, ו-<math>d_i</math> היא הספרה ה-<math>i</math>. מספר טבעי <math>n</math> הוא אינווריאנט ספרתי מושלם אם הוא [[נקודת שבת]] של <math>F_{p,b}</math>, כלומר <math>F_{p,b}(n)=n</math>. המספרים 0 ו-1 הם אינווריאנטים ספרתיים מושלמים טריוויאליים לכל <math>p</math> ו-<math>b</math>; כל האחרים נקראים לא טריוויאליים.
+
+מספר טבעי <math>n</math> נקרא '''אינווריאנט ספרתי חברותי''' אם הוא נקודה מחזורית של <math>F_{p,b}</math>, כלומר <math>F_{p,b}^k(n)=n</math> עבור <math>k</math> חיובי כלשהו, ואז הוא יוצר מחזור באורך <math>k</math>.
+
+[[מספר נרקיסיסטי|המספרים הנרקיסיסטיים]] הם המקרה שבו החזקה <math>p</math> שווה למספר הספרות של <math>n</math>; באינווריאנט ספרתי מושלם, לעומת זאת, <math>p</math> קבוע ואינו תלוי ב-<math>n</math>.
+
+== סופיות ==
+לכל <math>p</math> ו-<math>b</math> יש רק מספר סופי של אינווריאנטים ספרתיים מושלמים ושל מחזורים, וכל מספר מגיע בסופו של דבר לנקודת שבת או למחזור. הסיבה: אם ל-<math>n</math> יש <math>k</math> ספרות, אז <math>F_{p,b}(n)\le k(b-1)^p</math>, ואילו <math>n\ge b^{k-1}</math>. מכיוון ש-<math>b^{k-1}</math> גדל מהר יותר מ-<math>k(b-1)^p</math>, יש <math>k</math> שממנו והלאה <math>F_{p,b}(n)\lt n</math>. לכן כל מסלול נכנס בסופו של דבר לקבוצה הסופית <math>\{1,\dots,k(b-1)^p\}</math>, ושם הוא חייב להגיע לנקודה מחזורית.
+
+== בבסיס 10 ==
+חישוב ממצה של כל המסלולים נותן את כל האינווריאנטים הלא טריוויאליים והמחזורים בבסיס 10 (בדקנו בחישוב):
+{| class="wikitable"
+! <math>p</math> !! אינווריאנטים ספרתיים מושלמים !! מחזורים
+|-
+| 2 || – || 4 → 16 → 37 → 58 → 89 → 145 → 42 → 20 → 4
+|-
+| 3 || 153, 370, 371, 407 || 55 → 250 → 133; 136 → 244; 160 → 217 → 352; 919 → 1459
+|-
+| 4 || 1634, 8208, 9474 || 2178 → 6514; מחזור באורך 7 המתחיל ב-1138
+|-
+| 5 || 4150, 4151, 54748, 92727, 93084, 194979 || תשעה מחזורים, באורכים 2, 2, 4, 6, 10, 10, 12, 22 ו-28
+|}
+עבור <math>p=2</math> כל מספר מגיע או ל-1 (ואז הוא [[מספר שמח]]) או למחזור באורך 8. המספרים 153, 370, 371, 407 ו-1634, 8208, 9474, 54748, 92727, 93084 הם גם נרקיסיסטיים, כי מספר הספרות שלהם שווה ל-<math>p</math>.
+
+== בסיסים אחרים, p = 2 ==
+גם עבור <math>p=2</math> יש אינווריאנטים לא טריוויאליים בבסיסים מסוימים – מספרים דו-ספרתיים <math>n=d_1b+d_0</math> עם <math>d_1b+d_0=d_1^2+d_0^2</math> או מספרים ארוכים יותר. למשל, בבסיס 3: <math>5=12_3</math> ו-<math>8=22_3</math>; בבסיס 7: 10, 25, 32, 45; בבסיס 13: 17, 45, 85, 98, 136, 160. בבסיסים 2, 4, 6, 10, 14 ו-16 אין אינווריאנטים לא טריוויאליים עבור <math>p=2</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+def F(n, p, b):
+    s = 0
+    while n:
+        s += (n % b) ** p
+        n //= b
+    return s
+
+def analyze(p, b):
+    k = 1
+    while b ** (k - 1) <= k * (b - 1) ** p:        # numbers with >= k digits shrink under F
+        k += 1
+    B = max(k * (b - 1) ** p, b)
+    fixed = [n for n in range(2, B + 1) if F(n, p, b) == n]
+    cycles = set()
+    for n in range(1, B + 1):
+        seen, x = set(), n
+        while x not in seen:
+            seen.add(x)
+            x = F(x, p, b)
+        cyc, y = [x], F(x, p, b)
+        while y != x:
+            cyc.append(y)
+            y = F(y, p, b)
+        if len(cyc) > 1:
+            m = cyc.index(min(cyc))
+            cycles.add(tuple(cyc[m:] + cyc[:m]))
+    return fixed, sorted(cycles)
+
+for p in [2, 3, 4, 5]:
+    fixed, cycles = analyze(p, 10)
+    print("base 10, p = %d: PDIs %s; cycle lengths %s" % (p, fixed, sorted(len(c) for c in cycles)))
+    if p <= 3:
+        print("   cycles:", cycles)
+print("4^5 + 1^5 + 5^5 + 0^5 =", F(4150, 5, 10))
+for b in range(2, 17):
+    fixed, cycles = analyze(2, b)
+    print("base %2d, p = 2: PDIs %s" % (b, fixed))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+base 10, p = 2: PDIs []; cycle lengths [8]
+   cycles: [(4, 16, 37, 58, 89, 145, 42, 20)]
+base 10, p = 3: PDIs [153, 370, 371, 407]; cycle lengths [2, 2, 3, 3]
+   cycles: [(55, 250, 133), (136, 244), (160, 217, 352), (919, 1459)]
+base 10, p = 4: PDIs [1634, 8208, 9474]; cycle lengths [2, 7]
+base 10, p = 5: PDIs [4150, 4151, 54748, 92727, 93084, 194979]; cycle lengths [2, 2, 4, 6, 10, 10, 12, 22, 28]
+4^5 + 1^5 + 5^5 + 0^5 = 4150
+base  2, p = 2: PDIs []
+base  3, p = 2: PDIs [5, 8]
+base  4, p = 2: PDIs []
+base  5, p = 2: PDIs [13, 18]
+base  6, p = 2: PDIs []
+base  7, p = 2: PDIs [10, 25, 32, 45]
+base  8, p = 2: PDIs [20, 52]
+base  9, p = 2: PDIs [41, 50]
+base 10, p = 2: PDIs []
+base 11, p = 2: PDIs [61, 72]
+base 12, p = 2: PDIs [29, 125]
+base 13, p = 2: PDIs [17, 45, 85, 98, 136, 160]
+base 14, p = 2: PDIs []
+base 15, p = 2: PDIs [113, 128]
+base 16, p = 2: PDIs []
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:סדרות של מספרים שלמים]]
