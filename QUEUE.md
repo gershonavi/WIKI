@@ -844,7 +844,7 @@ Additive number theory:
 - [ ] Drinfeld reciprocity
 - [ ] Eigencurve
 - [ ] Elliptic cohomology
-- [ ] Equianharmonic
+- [x] Equianharmonic
 - [ ] Ikeda lift
 - [ ] Jacobi group
 - [ ] Maass wave form
