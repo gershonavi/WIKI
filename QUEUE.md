@@ -1098,7 +1098,7 @@ Additive number theory:
 - [ ] Dodecagonal number
 - [ ] Dodecahedral number
 - [ ] Heptagonal number
-- [ ] Hexagonal number
+- [x] Hexagonal number
 - [ ] Icosahedral number
 - [ ] Nonagonal number
 - [ ] Octagonal number

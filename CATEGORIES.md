@@ -23,7 +23,7 @@
 * [אלגוריתמים בתורת המספרים](categories/%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9E%D7%99%D7%9D%20%D7%91%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D.md) (24)
 * [קבועים מתמטיים](categories/%D7%A7%D7%91%D7%95%D7%A2%D7%99%D7%9D%20%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%99%D7%9D.md) (24)
 * [תורת שדות המחלקה](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%9E%D7%97%D7%9C%D7%A7%D7%94.md) (23)
-* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (17)
+* [מספרים צורניים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%A6%D7%95%D7%A8%D7%A0%D7%99%D7%99%D7%9D.md) (19)
 * [שדות ציקלוטומיים](categories/%D7%A9%D7%93%D7%95%D7%AA%20%D7%A6%D7%99%D7%A7%D7%9C%D7%95%D7%98%D7%95%D7%9E%D7%99%D7%99%D7%9D.md) (17)
 * [תבניות אוטומורפיות](categories/%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%95%D7%A8%D7%A4%D7%99%D7%95%D7%AA.md) (17)
 * [מספרים טרנסצנדנטיים](categories/%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%98%D7%A8%D7%A0%D7%A1%D7%A6%D7%A0%D7%93%D7%A0%D7%98%D7%99%D7%99%D7%9D.md) (15)
@@ -143,7 +143,7 @@
 * [תורת השדות הקוונטית](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (1)
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (910)
+## כל הערכים לפי סדר האלף-בית (912)
 
 
 ### א
@@ -594,11 +594,13 @@
 * [מספר מרטנס](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%98%D7%A0%D7%A1.md) – Meertens number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר מרסן כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A1%D7%9F%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Double Mersenne number · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [מספר מרקוב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A8%D7%A7%D7%95%D7%91.md) – Markov number · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
+* [מספר משובע](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%91%D7%A2.md)
 * [מספר משובע ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%91%D7%A2%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered heptagonal number
 * [מספר משוכלל אוניטרי](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C%20%D7%90%D7%95%D7%A0%D7%99%D7%98%D7%A8%D7%99.md) – Unitary perfect number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר משוכלל-על](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9B%D7%9C%D7%9C-%D7%A2%D7%9C.md) – Superperfect number · בקורס: [שיעור 6](course/06-%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA-%D7%90%D7%A8%D7%99%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md)
 * [מספר משולשי כפול](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9B%D7%A4%D7%95%D7%9C.md) – Doubly triangular number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר משולשי ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%9C%D7%A9%D7%99%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered triangular number
+* [מספר משושה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%A9%D7%94.md) – Hexagonal number
 * [מספר משושה ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%95%D7%A9%D7%94%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered hexagonal number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
 * [מספר מתומן ממורכז](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%9E%D7%9F%20%D7%9E%D7%9E%D7%95%D7%A8%D7%9B%D7%96.md) – Centered octagonal number
 * [מספר מתועב](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%AA%D7%95%D7%A2%D7%91.md) – Odious number · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)
