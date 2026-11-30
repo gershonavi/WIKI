@@ -892,7 +892,7 @@ Additive number theory:
 - [x] Pythagorean prime
 - [ ] Square (algebra)
 - [x] Zolotarev's lemma
-- [ ] Baillie–PSW primality test
+- [x] Baillie–PSW primality test
 - [ ] Casas-Alvero conjecture
 - [ ] Cousin prime
 - [x] Covering system

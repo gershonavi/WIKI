@@ -1,0 +1,135 @@
+'''מבחן הראשוניות של באייה–PSW''' (באנגלית: '''Baillie–PSW primality test''') הוא אלגוריתם הסתברותי, ואולי דטרמיניסטי, לבדיקת ראשוניות, הקובע אם מספר פריק או [[ראשוני הסתברותי]]. הוא נקרא על שם רוברט באייה, קרל פומרנס, ג'ון סלפרידג' וסמואל וגסטף.
+
+המבחן משלב מבחן ראשוני הסתברותי חזק של פרמה לבסיס 2 עם מבחן ראשוני הסתברותי רגיל או חזק של לוקאס. לכל אחד מהמבחנים יש רשימת פסאודו-ראשוניים משלו, כלומר מספרים פריקים שעוברים אותו. למשל, עשרת [[מספר פסאודו-ראשוני חזק|הפסאודו-ראשוניים החזקים]] הראשונים לבסיס 2 הם
+:2047, 3277, 4033, 4681, 8321, 15841, 29341, 42799, 49141, 52633 (A001262),
+ועשרת הפסאודו-ראשוניים החזקים הראשונים של לוקאס (עם פרמטרי לוקאס <math>(P,Q)</math> לפי שיטה A של סלפרידג') הם
+:5459, 5777, 10877, 16109, 18971, 22499, 24569, 25199, 40309, 58519 (A217255).
+אין חפיפה ידועה בין הרשימות, ויש אף עדות לכך שהמספרים נוטים להיות מסוגים שונים; גם עם מבחן לוקאס רגיל (לא חזק) אין חפיפה ידועה. למשל, פסאודו-ראשוניים של פרמה לבסיס 2 נוטים ליפול במחלקת השארית 1 מודולו <math>m</math> עבור <math>m</math> קטנים רבים, ואילו פסאודו-ראשוניים של לוקאס נוטים ליפול במחלקה <math>-1</math> מודולו <math>m</math>.{{הערה|name=psw|1=<span dir="ltr">C. Pomerance, J. L. Selfridge, S. S. Wagstaff Jr., The pseudoprimes to 25·10<sup>9</sup>, Math. Comp. 35 (1980), 1003–1026, §6.</span>|כיווון=שמאל}}{{הערה|name=bw|1=<span dir="ltr">R. Baillie, S. S. Wagstaff Jr., Lucas pseudoprimes, Math. Comp. 35 (1980), 1391–1417.</span>|כיווון=שמאל}} כתוצאה מכך, מספר שעובר גם מבחן פרמה חזק לבסיס 2 וגם מבחן לוקאס חזק כמעט בוודאות ראשוני. אם בוחרים בסיס אקראי, ייתכן שמספר פריק יעבור את שני המבחנים: למשל, 5777 הוא פסאודו-ראשוני חזק לבסיס 76 וגם פסאודו-ראשוני חזק של לוקאס.
+
+אף מספר פריק הקטן מ-<math>2^{64}</math> (כ-<math>1.845\cdot10^{19}</math>) אינו עובר את מבחן באייה–PSW החזק או הרגיל;{{הערה|name=nic|1=<span dir="ltr">T. R. Nicely, The Baillie–PSW primality test (2005–2012).</span>|כיווון=שמאל}} תוצאה זו אומתה גם בנפרד על ידי צ'רלס גרייטהאוס ביוני 2011. לכן המבחן הוא מבחן ראשוניות דטרמיניסטי למספרים הקטנים מ-<math>2^{64}</math>. אין גם מספרים פריקים ידועים מעל חסם זה שעוברים את המבחן; כלומר אין פסאודו-ראשוניים ידועים של באייה–PSW. (הקוד בדוגמה מוודא שהמבחן מסכים עם בדיקת ראשוניות ישירה לכל <math>n<2\cdot10^6</math>.) ב-1980 הציעו פומרנס, סלפרידג' ווגסטף 30 דולר למי שימצא דוגמה נגדית או יוכיח את נכונות המבחן;{{הערה|name=psw}} טיעון היוריסטי של פומרנס מרמז שיש אינסוף דוגמאות נגדיות.{{הערה|name=pom84|1=<span dir="ltr">C. Pomerance, Are there counterexamples to the Baillie–PSW primality test? (1984).</span>|כיווון=שמאל}} יש גם פרס של 2000 דולר על גרסה מחוזקת של המבחן.{{הערה|name=bfw|1=<span dir="ltr">R. Baillie, A. Fiori, S. S. Wagstaff Jr., Strengthening the Baillie-PSW primality test, Math. Comp. 90 (2021), 1931–1955.</span>|כיווון=שמאל}}
+
+== המבחן ==
+יהי <math>n</math> המספר האי-זוגי החיובי שרוצים לבדוק.
+# (רשות) מבצעים [[חלוקה ניסיונית]] כדי לבדוק אם <math>n</math> מתחלק בראשוני קטן מחסם נוח.
+# מבצעים מבחן ראשוני הסתברותי חזק לבסיס 2. אם <math>n</math> אינו ראשוני הסתברותי חזק לבסיס 2, <math>n</math> פריק; עוצרים.
+# מוצאים את <math>D</math> הראשון בסדרה <math>5,-7,9,-11,13,-15,\ldots</math> שעבורו [[סימן יעקובי]] <math>(D/n)</math> הוא <math>-1</math>, וקובעים <math>P=1</math>, <math>Q=(1-D)/4</math> (שיטה A). אם <math>D=5</math>, מומלץ לשנות ל-<math>P=Q=5</math> במקום <math>P=1</math>, <math>Q=-1</math>, לחוזק רב יותר (שיטה A*).{{הערה|name=bfw}}
+# מבצעים מבחן ראשוני הסתברותי חזק של לוקאס על <math>n</math> עם הפרמטרים <math>D,P,Q</math>. אם <math>n</math> אינו ראשוני הסתברותי חזק של לוקאס, הוא פריק; אחרת, <math>n</math> כמעט בוודאות ראשוני.
+
+'''הערות.''' הצעד הראשון נועד ליעילות בלבד. הצעד השני הוא למעשה הפעלה אחת של [[אלגוריתם מילר-רבין|מבחן מילר–רבין]] עם הבסיס הקבוע 2; אין דבר מיוחד בבסיס 2, אבל עבודה רבה נעשתה כדי לוודא שהשילוב שלו עם מבחן לוקאס חזק מבחין היטב בין ראשוניים לפריקים. באייה ווגסטף הוכיחו (משפט 9 במאמרם) שהמספר הממוצע של ערכי <math>D</math> שיש לנסות הוא בערך 3.147755149.{{הערה|name=avg|1=בחישוב שלנו, המספר הממוצע של ערכי <math>D</math> בסדרה של שיטה A עד שמתקבל <math>(D/n)=-1</math> (כולל ה-<math>D</math> המוצלח) הוא כ-2.77 עבור המספרים האי-זוגיים שאינם ריבועים מתחת ל-<math>10^6</math>, וכ-2.26 עבור הראשוניים בתחום זה; את הקבוע 3.1477 לא שחזרנו, וייתכן שהממוצע במשפט מוגדר אחרת.}} אם <math>n</math> ריבוע מושלם, הצעד השלישי לעולם לא ימצא <math>D</math> עם <math>(D/n)=-1</math>; זו אינה בעיה, כי קל לזהות ריבועים בעזרת [[שיטת ניוטון-רפסון|שיטת ניוטון]]. מה שחשוב בבחירת <math>D,P,Q</math> הוא שסימן יעקובי <math>(D/n)</math> יהיה <math>-1</math>; ברסו ווגון מסבירים מדוע, ומדוע מתקבלים מבחנים חזקים יותר כאשר <math>Q\ne\pm1</math>.
+
+== שינויים נוספים ==
+באייה ווגסטף (1980), ובאייה, פיורי ווגסטף (2021), ממליצים שמבחן מחוזק יבדוק גם שני תנאי שקילות נוספים: <math>V_{n+1}\equiv2Q\pmod n</math> (מבחן לוקאס-V) ו-<math>Q^{(n+1)/2}\equiv Q\cdot\left(\frac Qn\right)\pmod n</math> (מבחן אוילר–יעקובי לבסיס <math>Q</math>). שתי השקילויות כמעט אינן מוסיפות עלות חישובית, ורק לעיתים נדירות מתקיימות כאשר <math>n</math> פריק. בשיטה A* לבחירת <math>D,P,Q</math> יש רק חמישה מספרים פריקים אי-זוגיים הקטנים מ-<math>10^{15}</math> שעבורם <math>V_{n+1}\equiv2Q\pmod n</math>.{{הערה|name=bfw}}
+
+== מבחנים קשורים ==
+ההצעה המקורית כללה שיטה שנייה לאתחול מבחן לוקאס: מוצאים את <math>D</math> הראשון בסדרה <math>5,9,13,17,21,\ldots</math> שעבורו <math>(D/n)=-1</math>, <math>P</math> הוא המספר האי-זוגי הקטן ביותר הגדול מ-<math>\sqrt D</math>, ו-<math>Q=(P^2-D)/4</math>. שיטה זו אינה בשימוש, כי היא מסובכת יותר ונראה שהיא מייצרת יותר פסאודו-ראשוניים של לוקאס. יש גם מבחן חלש יותר של סלפרידג', שבו מבחן פיבונאצ'י מחליף את מבחן לוקאס, עם פרס של 620 דולר; נעשו בדיקות ממצות לכל הפריקים הקטנים מ-<math>2^{64}</math> ולפריקים עם שניים או שלושה גורמים ראשוניים מתחת ל-<math>2^{80}</math>. צ'ן וגרין בנו קבוצה <math>S</math> של 1248 ראשוניים כך שבין כמעט <math>2^{1248}</math> המכפלות של ראשוניים שונים מ-<math>S</math> ייתכנו כ-740 דוגמאות נגדיות.{{הערה|name=cg|1=<span dir="ltr">Z. Chen, J. Greene, Some comments on Baillie–PSW pseudoprimes, Fibonacci Quarterly 41 (2003), 334–344.</span>|כיווון=שמאל}}
+
+== הסכנה שבהסתמכות על מבחני פרמה בלבד ==
+יש חפיפה משמעותית בין רשימות הפסאודו-ראשוניים לבסיסים שונים. אם <math>n</math> [[מספר פסאודו-ראשוני של פרמה|פסאודו-ראשוני]] לבסיס <math>a</math>, סביר ש-<math>n</math> הוא אחד מאותם מספרים מעטים שהם פסאודו-ראשוניים לבסיסים רבים.{{הערה|name=wag82|1=<span dir="ltr">S. S. Wagstaff Jr., Pseudoprimes and a generalization of Artin's conjecture, Acta Arith. 41 (1982), 141–150.</span>|כיווון=שמאל}} למשל, 341 הוא פסאודו-ראשוני לבסיס 2, ויש 100 ערכים של <math>a</math> מודולו 341 שעבורם 341 פסאודו-ראשוני לבסיס <math>a</math> (עשרת הראשונים: 1, 2, 4, 8, 15, 16, 23, 27, 29, 30). יש 21853 פסאודו-ראשוניים לבסיס 2 עד <math>25\cdot10^9</math>, רק כשניים מכל מיליון מספרים אי-זוגיים בתחום; אבל 4709 מהם (יותר מ-21%) הם גם פסאודו-ראשוניים לבסיס 3, 2522 מאלה (יותר מ-53%) לבסיסים 2, 3 ו-5, ו-1770 מאלה (יותר מ-70%) לבסיסים 2, 3, 5 ו-7.{{הערה|name=psw}} המספר 29341 הוא הפסאודו-ראשוני הקטן ביותר לכל הבסיסים 2 עד 12. כל זה מרמז שמבחני ראשוניות הסתברותיים לבסיסים שונים אינם בלתי תלויים, ולכן הוספת בסיסים נותנת תשואה פוחתת; מנגד, החישובים מרמזים שמבחני פרמה ולוקאס בלתי תלויים, כך ששילובם נותן מבחן חזק. מספר שהוא פסאודו-ראשוני לכל הבסיסים הראשוניים <math>2,\ldots,p</math> הוא גם פסאודו-ראשוני לכל הבסיסים ה-<math>p</math>-חלקים.
+
+יש חפיפה גם בין פסאודו-ראשוניים חזקים לבסיסים שונים: 1373653 הוא הפסאודו-ראשוני החזק הקטן ביותר לבסיסים 2 עד 4, 3215031751 – לבסיסים 2 עד 10, 3825123056546413051 – לבסיסים 2 עד 36, ו-3317044064679887385961981 – לבסיסים 2 עד 21 ולכל הבסיסים הראשוניים הקטנים מ-43. ארנו נותן מספר קרמייקל <math>N</math> בן 397 ספרות שהוא פסאודו-ראשוני חזק לכל הבסיסים הראשוניים הקטנים מ-307; אבל <math>N</math> אינו ראשוני הסתברותי של לוקאס כאשר <math>D,P,Q</math> נבחרים בשיטה לעיל, כך שמבחן באייה–PSW קובע נכון שהוא פריק. (בקוד בדוגמה בדקנו שהמספרים האלה פריקים ושהם אכן פסאודו-ראשוניים חזקים לבסיסים הנזכרים.)
+
+== שימושים ==
+מערכות אלגברה ממוחשבות וספריות רבות משתמשות בגרסה כלשהי של מבחן באייה–PSW, ובהן הפונקציה isprime של Maple, PrimeQ של Mathematica, isprime ו-ispseudoprime של PARI/GP, is_pseudoprime של SageMath, ספריית FLINT, מודולים ב-Perl וספריית SymPy ב-Python. המחלקה BigInteger ב-Java מבצעת כמה מבחני מילר–רבין עם בסיסים אקראיים, ולמספרים בני 100 סיביות או יותר גם מבחן לוקאס לא חזק; לבסיסים אקראיים יש היתרון של חסם על ההסתברות לטעות, אבל החיסרון הוא שאי אפשר לומר בוודאות שמספר הקטן מחסם קבוע כמו <math>2^{64}</math> ראשוני. החל מגרסה 6.2.0, הפונקציה mpz_probab_prime_p של GMP משתמשת במבחן באייה–PSW ובמבחן מילר–רבין. ספריות קריפטוגרפיות רבות כוללות פונקציות לבדיקת ראשוניות; חלקן משתמשות בשילוב של מבחני פרמה ולוקאס, ורבות אינן, ועבור חלק מהאחרונות הצליחו אלברכט ועמיתיו לבנות מספרים פריקים שהספריות הכריזו עליהם כראשוניים.{{הערה|name=alb|1=<span dir="ltr">M. R. Albrecht, J. Massimo, K. G. Paterson, J. Somorovsky, Prime and prejudice: primality testing under adversarial conditions, ACM CCS 2018, 281–298.</span>|כיווון=שמאל}}
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import isqrt, gcd
+from sympy import isprime, jacobi_symbol
+def sprp(n, a):
+    d, s = n - 1, 0
+    while d % 2 == 0: d //= 2; s += 1
+    x = pow(a, d, n)
+    if x in (1, n - 1): return True
+    for _ in range(s - 1):
+        x = x * x % n
+        if x == n - 1: return True
+    return False
+def selfridge(n):
+    D = 5
+    while True:
+        j = jacobi_symbol(D % n, n)
+        if j == -1: return D, 1, (1 - D) // 4
+        if j == 0 and abs(D) != n: return None
+        D = -D - 2 if D > 0 else -D + 2
+def lucas_UV(k, P, Q, n):
+    # U_k, V_k, Q^k mod n by binary method
+    U, V, Qk = 0, 2, 1
+    for bit in bin(k)[2:]:
+        U, V, Qk = U * V % n, (V * V - 2 * Qk) % n, Qk * Qk % n
+        if bit == "1":
+            U, V = (P * U + V), (P * V + (P * P - 4 * Q) * U)
+            U = (U * pow(2, -1, n)) % n if U % 2 == 0 else ((U + n) * pow(2, -1, n)) % n
+            V = (V * pow(2, -1, n)) % n if V % 2 == 0 else ((V + n) * pow(2, -1, n)) % n
+            Qk = Qk * Q % n
+    return U % n, V % n, Qk % n
+def strong_lucas(n, D, P, Q):
+    d, s = n + 1, 0
+    while d % 2 == 0: d //= 2; s += 1
+    U, V, Qk = lucas_UV(d, P, Q, n)
+    if U == 0 or V == 0: return True
+    for _ in range(s - 1):
+        V = (V * V - 2 * Qk) % n; Qk = Qk * Qk % n
+        if V == 0: return True
+    return False
+def bpsw(n):
+    if n < 2 or n % 2 == 0: return n == 2
+    for p in (3, 5, 7, 11, 13):
+        if n % p == 0: return n == p
+    if not sprp(n, 2): return False
+    if isqrt(n) ** 2 == n: return False
+    sel = selfridge(n)
+    if sel is None: return False
+    return strong_lucas(n, *sel)
+slpsp = [n for n in range(5, 60000, 2) if not isprime(n) and isqrt(n) ** 2 != n and selfridge(n) and strong_lucas(n, *selfridge(n))]
+print("strong Lucas pseudoprimes (Selfridge method A) below 60000:", slpsp)
+print("5777: strong psp base 76:", not isprime(5777) and sprp(5777, 76), "; strong Lucas psp:", 5777 in slpsp, "; base 2:", sprp(5777, 2))
+N = 2 * 10**6
+print("BPSW agrees with isprime for all n < %d:" % N, all(bpsw(n) == isprime(n) for n in range(1, N)))
+tries = []
+for n in range(5, 10**6, 2):
+    if isqrt(n) ** 2 == n: continue
+    D, k = 5, 1
+    while jacobi_symbol(D % n, n) != -1:
+        D = -D - 2 if D > 0 else -D + 2; k += 1
+    tries.append(k)
+print("average number of D values tried (odd non-squares below 10^6): %.4f" % (sum(tries) / len(tries)))
+from sympy import primerange
+tp = []
+for n in primerange(7, 10**6):
+    D, k = 5, 1
+    while jacobi_symbol(D % n, n) != -1:
+        D = -D - 2 if D > 0 else -D + 2; k += 1
+    tp.append(k)
+print("average over the primes 7 <= p < 10^6: %.4f" % (sum(tp) / len(tp)))
+bases = [a for a in range(1, 341) if pow(a, 340, 341) == 1]
+print("341: number of bases a mod 341 with a^340 = 1:", len(bases), "; first ten:", bases[:10])
+print("29341 is the smallest Fermat pseudoprime to all bases 2..12:", next(n for n in range(4, 10**5) if not isprime(n) and all(pow(a, n - 1, n) == 1 for a in range(2, 13))))
+print("1373653: smallest strong pseudoprime to bases 2, 3 (and 4):", next(n for n in range(9, 2 * 10**6, 2) if sprp(n, 2) and sprp(n, 3) and not isprime(n)), all(sprp(1373653, a) for a in (2, 3, 4)))
+for N_, B in ((3215031751, range(2, 11)), (3825123056546413051, range(2, 37)), (3317044064679887385961981, list(range(2, 22)) + [23, 29, 31, 37, 41])):
+    print(N_, "composite:", not isprime(N_), "; strong pseudoprime to all listed bases:", all(sprp(N_, a) for a in B))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+strong Lucas pseudoprimes (Selfridge method A) below 60000: [5459, 5777, 10877, 16109, 18971, 22499, 24569, 25199, 40309, 58519]
+5777: strong psp base 76: True ; strong Lucas psp: True ; base 2: False
+BPSW agrees with isprime for all n < 2000000: True
+average number of D values tried (odd non-squares below 10^6): 2.7684
+average over the primes 7 <= p < 10^6: 2.2564
+341: number of bases a mod 341 with a^340 = 1: 100 ; first ten: [1, 2, 4, 8, 15, 16, 23, 27, 29, 30]
+29341 is the smallest Fermat pseudoprime to all bases 2..12: 29341
+1373653: smallest strong pseudoprime to bases 2, 3 (and 4): 1373653 True
+3215031751 composite: True ; strong pseudoprime to all listed bases: True
+3825123056546413051 composite: True ; strong pseudoprime to all listed bases: True
+3317044064679887385961981 composite: True ; strong pseudoprime to all listed bases: True
+</pre></div>
+
+== ראו גם ==
+* [[מספר פסאודו-ראשוני חזק]]
+* [[מספר פסאודו-ראשוני של פרובניוס]]
+* [[אלגוריתם מילר-רבין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:מספרים ראשוניים]]
