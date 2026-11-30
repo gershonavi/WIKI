@@ -1,5 +1,5 @@
 '''המשולש של הוסויה''' (באנגלית: '''Hosoya's triangle'''; במקור "משולש פיבונאצ'י", סדרה A058071 ב-OEIS) הוא סידור משולש של מספרים (כמו [[משולש פסקל]]) המבוסס על [[סדרת פיבונאצ'י|מספרי פיבונאצ'י]]. כל מספר הוא סכום שני המספרים שמעליו באלכסון השמאלי או באלכסון הימני. השורות הראשונות הן:
-<div dir="ltr" style="text-align:center"><pre>
+<div dir="ltr" style="text-align:center"><pre style="display:inline-block">
                 1
               1   1
             2   1   2
@@ -53,6 +53,22 @@ print("row n sum = sum_k F(k) F(n+2-k):", all(sum(H[n, j] for j in range(n + 1))
 </pre></div>
 פלט:
 <div dir="ltr"><pre>
+                          1
+                       1     1
+                    2     1     2
+                 3     2     2     3
+              5     3     4     3     5
+           8     5     6     6     5     8
+       13     8    10     9    10     8    13
+    21    13    16    15    15    16    13    21
+both recurrences hold where defined: True
+H(n,i) = F(i+1) F(n-i+1): True
+outermost diagonals H(n,0) = F(n+1): True
+next diagonals H(n,1) = F(n) are also Fibonacci numbers: True
+middle entries H(2m,m) = F(m+1)^2: True
+entries with 2 <= i <= n-2, off the middle, are products of two distinct Fibonacci numbers > 1: True
+row sums: [1, 2, 5, 10, 20, 38, 71, 130, 235, 420] ; convolved Fibonacci numbers: [0, 0, 1, 2, 5, 10, 20, 38, 71, 130, 235, 420]
+row n sum = sum_k F(k) F(n+2-k): True
 </pre></div>
 
 == ראו גם ==
