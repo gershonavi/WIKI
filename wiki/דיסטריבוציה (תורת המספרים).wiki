@@ -1,0 +1,118 @@
+ב[[אלגברה]] וב[[תורת המספרים]], '''דיסטריבוציה''' (באנגלית: '''Distribution''') היא פונקציה על מערכת של קבוצות סופיות, שערכיה ב[[חבורה אבלית]], ושמתנהגת כמו [[אינטגרל]]. זהו אפוא האנלוג האלגברי של דיסטריבוציה במובן של פונקציה מוכללת.{{הערה|name=wp|1=<span dir="ltr">Distribution (number theory), English Wikipedia.</span>|כיווון=שמאל}}
+
+הדוגמאות המקוריות של דיסטריבוציות מופיעות, ללא שם, כפונקציות <math>\varphi</math> על <math>\mathbb Q/\mathbb Z</math> המקיימות את '''יחס הדיסטריבוציה'''
+:<math>\sum_{r=0}^{N-1}\varphi\left(x+\frac rN\right)=\varphi(Nx).</math>
+דיסטריבוציות כאלה נקראות '''דיסטריבוציות רגילות''' (ordinary distributions); כך נקראות הן בספרם של דניאל קוברט וסרג' לאנג.{{הערה|1=<span dir="ltr">D. S. Kubert, S. Lang, Modular Units, Springer (1981), p. 1; S. Lang, Cyclotomic Fields I and II, Springer GTM 121 (1990).</span>|כיווון=שמאל}} הן מופיעות גם בתורת האינטגרציה ה-<math>p</math>-אדית בתורת איוואסאווה.
+
+== הגדרה ==
+תהי <math>\cdots\to X_{n+1}\to X_n\to\cdots</math> מערכת הפוכה של קבוצות סופיות עם העתקות על, הממוספרת במספרים הטבעיים, ויהי <math>X</math> ה[[גבול הפוך|גבול ההפוך]] שלה. נותנים לכל <math>X_n</math> את הטופולוגיה הבדידה, ולכן <math>X</math> [[מרחב קומפקטי|קומפקטי]]. תהי <math>\varphi=(\varphi_n)</math> משפחה של פונקציות <math>\varphi_n:X_n\to V</math> לחבורה אבלית <math>V</math>, התואמת את המערכת ההפוכה:
+:<math>w(m,n)\,\varphi_n(x)=\sum_{\pi(y)=x}\varphi_m(y)\qquad(m\ge n,\ x\in X_n)</math>
+עבור "פונקציית משקל" <math>w</math> כלשהי. אז המשפחה <math>\varphi</math> היא '''דיסטריבוציה''' על המערכת ההפוכה <math>X</math>.
+
+פונקציה <math>f</math> על <math>X</math> נקראת "קבועה מקומית", או "פונקציית מדרגות", אם היא עוברת דרך <math>X_n</math> כלשהו, כלומר <math>f=g\circ\pi_n</math>. האינטגרל של פונקציית מדרגות ביחס ל-<math>\varphi</math> מוגדר כ-<math>\int f\,d\varphi=\sum_{x\in X_n}g(x)\varphi_n(x)</math>, ויחס הדיסטריבוציה מבטיח שההגדרה אינה תלויה בבחירת <math>n</math>.
+
+== דוגמאות ==
+=== פונקציית זטא של הורוויץ ===
+משפט הכפל של [[פונקציית זטא של הורוויץ]],
+:<math>\sum_{r=0}^{N-1}\zeta\left(s,\frac{x+r}N\right)=N^s\,\zeta(s,x),</math>
+נותן יחס דיסטריבוציה. לכן, עבור <math>s</math> קבוע, ההעתקה <math>t\mapsto N^{-s}\zeta(s,\{t\})</math> (על <math>\tfrac1N\mathbb Z/\mathbb Z</math>, כאשר <math>\{t\}</math> הוא החלק השברי המנורמל ל-<math>0\lt\{t\}\le1</math>) היא דיסטריבוציה על <math>\mathbb Q/\mathbb Z</math>.
+
+=== דיסטריבוציית ברנולי ===
+[[פולינומי ברנולי]] <math>B_k</math> מקיימים את יחס הדיסטריבוציה (משפט הכפל של רבה)
+:<math>B_k(Nx)=N^{k-1}\sum_{r=0}^{N-1}B_k\left(x+\frac rN\right).</math>
+לכן ההעתקה <math>\varphi_N(t)=N^{k-1}B_k(\langle t\rangle)</math> על <math>\tfrac1N\mathbb Z/\mathbb Z</math>, כאשר <math>\langle t\rangle</math> הוא החלק השברי המנורמל ל-<math>0\le\langle t\rangle\lt1</math>, היא דיסטריבוציה. עבור <math>k=1</math> זו הדיסטריבוציה <math>\langle t\rangle-\tfrac12</math>, שממנה נבנה האיבר של שטיקלברגר.
+
+=== יחידות ציקלוטומיות ===
+הפונקציה <math>g(x)=1-e^{2\pi ix}</math> על <math>\mathbb Q/\mathbb Z\setminus\{0\}</math> מקיימת את הגרסה הכפלית של יחס הדיסטריבוציה,
+:<math>\prod_{r=0}^{N-1}\left(1-e^{2\pi i(x+r)/N}\right)=1-e^{2\pi ix},</math>
+ולכן ה[[יחידה ציקלוטומית|יחידות הציקלוטומיות]] נותנות דיסטריבוציה ערכית בחבורה הכפלית (דיסטריבוציה "מנוקבת", שאינה מוגדרת ב-0).
+
+=== דיסטריבוציית שטיקלברגר ===
+אם <math>h</math> היא דיסטריבוציה רגילה על <math>\mathbb Q/\mathbb Z</math> שערכיה בשדה, אפשר להגדיר את '''דיסטריבוציית שטיקלברגר''' שערכיה באלגברות החבורה <math>\mathbb Q[(\mathbb Z/N\mathbb Z)^\times]</math>:
+:<math>g_N(x)=\sum_{a\in(\mathbb Z/N\mathbb Z)^\times}h\left(\frac aN\,x\right)\sigma_a^{-1}.</math>
+אלגברות החבורה יוצרות מערכת הפוכה, והפונקציות <math>g_N</math> הן דיסטריבוציה על <math>\mathbb Q/\mathbb Z</math> עם ערכים בגבול. עבור <math>h(t)=\langle t\rangle-\tfrac12</math> מתקבל (עד כדי תיקון) האיבר המופיע ב[[משפט שטיקלברגר]].
+
+== הדיסטריבוציה האוניברסלית ==
+מתבוננים בדיסטריבוציות על <math>\tfrac1N\mathbb Z/\mathbb Z</math> עם ערכים בחבורה אבלית כלשהי <math>V</math>, ומחפשים את הדיסטריבוציה ה"כללית ביותר". זו '''הדיסטריבוציה האוניברסלית''' <math>U(N)</math>: החבורה האבלית החופשית על הסמלים <math>[x]</math>, <math>x\in\tfrac1N\mathbb Z/\mathbb Z</math>, מודולו כל יחסי הדיסטריבוציה <math>[x]=\sum_{ny=x}[y]</math> עבור <math>n\mid N</math>. כל דיסטריבוציה עם ערכים ב-<math>V</math> מתאימה בדיוק להומומורפיזם <math>U(N)\to V</math>. משפט של קוברט קובע ש-<math>U(N)</math> היא חבורה אבלית חופשית מדרגה <math>\varphi(N)</math>, כאשר <math>\varphi</math> היא [[פונקציית אוילר]]. חישבנו את הדרגה ואת חלק הפיתול (בעזרת צורה נורמלית של סמית) עבור <math>N\le20</math>, וקיבלנו בכל המקרים חבורה חופשית מדרגה <math>\varphi(N)</math> (בדקנו בחישוב).
+
+== קוד ==
+<div dir="ltr"><pre>
+import mpmath as mp
+from sympy import Matrix, totient, divisors, bernoulli, Rational, symbols, expand, ZZ
+from sympy.matrices.normalforms import smith_normal_form
+
+mp.mp.dps = 20
+x = symbols('x')
+
+# Hurwitz zeta: sum_{r<N} zeta(s, (x+r)/N) = N^s zeta(s, x)
+s, x0, N = mp.mpf(3), mp.mpf("0.3"), 5
+print("Hurwitz:", mp.nstr(mp.fsum(mp.zeta(s, (x0 + r) / N) for r in range(N)), 15), mp.nstr(N ** s * mp.zeta(s, x0), 15))
+
+# Bernoulli: B_k(N x) = N^(k-1) sum_r B_k(x + r/N)
+for k in range(1, 7):
+    for N in range(2, 6):
+        lhs = bernoulli(k, N * x)
+        rhs = N ** (k - 1) * sum(bernoulli(k, x + Rational(r, N)) for r in range(N))
+        assert expand(lhs - rhs) == 0
+print("Bernoulli multiplication theorem: verified for k <= 6, N <= 5")
+
+# cyclotomic units: prod_r (1 - e^{2 pi i (x+r)/N}) = 1 - e^{2 pi i x}
+t = mp.mpf("0.137")
+prod = mp.fprod(1 - mp.expjpi(2 * (t + r) / 7) for r in range(7))
+print("cyclotomic:", mp.nstr(prod, 12), mp.nstr(1 - mp.expjpi(2 * t), 12))
+
+# the universal ordinary distribution U(N)
+def universal(N):
+    rows = []
+    for n in divisors(N):
+        if n == 1:
+            continue
+        for a in range(0, N, n):              # x = a/N lies in (1/(N/n))Z/Z
+            row = [0] * N
+            row[a] -= 1
+            for b in range(N):                # y = b/N with n y = x
+                if (n * b - a) % N == 0:
+                    row[b] += 1
+            rows.append(row)
+    if not rows:
+        return N, []
+    A = Matrix(rows)
+    S = smith_normal_form(A, domain=ZZ)
+    d = [abs(S[i, i]) for i in range(min(S.shape)) if S[i, i] != 0]
+    return N - len(d), [e for e in d if e > 1]
+
+for N in range(1, 21):
+    rank, torsion = universal(N)
+    print("N = %2d  rank U(N) = %2d  phi(N) = %2d  torsion: %s" % (N, rank, totient(N), torsion or "none"))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Hurwitz: 4704.53353679538 4704.53353679538
+Bernoulli multiplication theorem: verified for k <= 6, N <= 5
+cyclotomic: (0.348166274699 - 0.758361915289j) (0.348166274699 - 0.758361915289j)
+N =  1  rank U(N) =  1  phi(N) =  1  torsion: none
+N =  2  rank U(N) =  1  phi(N) =  1  torsion: none
+N =  3  rank U(N) =  2  phi(N) =  2  torsion: none
+N =  4  rank U(N) =  2  phi(N) =  2  torsion: none
+N =  5  rank U(N) =  4  phi(N) =  4  torsion: none
+N =  6  rank U(N) =  2  phi(N) =  2  torsion: none
+N =  7  rank U(N) =  6  phi(N) =  6  torsion: none
+N =  8  rank U(N) =  4  phi(N) =  4  torsion: none
+N =  9  rank U(N) =  6  phi(N) =  6  torsion: none
+N = 10  rank U(N) =  4  phi(N) =  4  torsion: none
+N = 11  rank U(N) = 10  phi(N) = 10  torsion: none
+N = 12  rank U(N) =  4  phi(N) =  4  torsion: none
+N = 13  rank U(N) = 12  phi(N) = 12  torsion: none
+N = 14  rank U(N) =  6  phi(N) =  6  torsion: none
+N = 15  rank U(N) =  8  phi(N) =  8  torsion: none
+N = 16  rank U(N) =  8  phi(N) =  8  torsion: none
+N = 17  rank U(N) = 16  phi(N) = 16  torsion: none
+N = 18  rank U(N) =  6  phi(N) =  6  torsion: none
+N = 19  rank U(N) = 18  phi(N) = 18  torsion: none
+N = 20  rank U(N) =  8  phi(N) =  8  torsion: none
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

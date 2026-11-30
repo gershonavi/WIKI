@@ -477,7 +477,7 @@ Additive number theory:
 - [ ] Cyclic number (group theory)
 - [ ] Deformation ring
 - [x] Digit sum
-- [ ] Distribution (number theory)
+- [x] Distribution (number theory)
 - [x] Ducci sequence
 - [x] Durfee square
 - [ ] Eichler order
