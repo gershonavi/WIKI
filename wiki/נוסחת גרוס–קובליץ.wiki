@@ -1,0 +1,167 @@
+ב[[מתמטיקה]], '''נוסחת גרוס–קובליץ''' (באנגלית: '''Gross–Koblitz formula'''), שהוצגה על ידי בנדיקט גרוס וניל קובליץ ב-1979, מבטאת [[סכום גאוס]] כמכפלה של ערכים של [[פונקציית גמא ה-p-אדית]]. זהו אנלוג של [[נוסחת צ'אולה–סלברג]] עבור פונקציית גמא הרגילה. הנוסחה גוררת את [[יחס האסה–דבנפורט]] ומכלילה את [[משפט שטיקלברגר]].{{הערה|<span dir="ltr">B. H. Gross, N. Koblitz, Gauss sums and the p-adic Γ-function, Annals of Mathematics 109 (1979), 569–581.</span>|כיווון=שמאל}} בויארסקי (1980) נתן הוכחה אחרת ("בויארסקי" הוא שם עט של ברנרד דוורק),{{הערה|<span dir="ltr">M. Boyarsky, p-adic gamma functions and Dwork cohomology, Transactions of the AMS 257 (1980), 359–369.</span>|כיווון=שמאל}} ורובר (2001) נתן הוכחה אלמנטרית.{{הערה|<span dir="ltr">A. M. Robert, The Gross–Koblitz formula revisited, Rend. Sem. Mat. Univ. Padova 105 (2001), 157–170; H. Cohen, Number Theory, Volume II, GTM 240, Springer (2007), 383–395.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+נוסחת גרוס–קובליץ קובעת שסכום גאוס <math>\tau</math> נתון בעזרת פונקציית גמא ה-p-אדית <math>\Gamma_p</math> על ידי
+: <math>\tau_q(r)=-\pi^{s_p(r)}\prod_{0\le i<f}\Gamma_p\!\left(\frac{r^{(i)}}{q-1}\right),</math>
+כאשר
+* <math>q=p^f</math> חזקה של ראשוני <math>p</math>;
+* <math>r</math> שלם עם <math>0\le r<q-1</math>;
+* <math>r^{(i)}</math> השלם שהפיתוח שלו בבסיס <math>p</math> הוא הזזה מעגלית ב-<math>i</math> מקומות של <math>f</math> הספרות של <math>r</math>;
+* <math>s_p(r)</math> סכום הספרות של <math>r</math> בבסיס <math>p</math>;
+* <math>\tau_q(r)=\sum_{a^{q-1}=1}a^{-r}\zeta_\pi^{\operatorname{Tr}(a)}</math>, כאשר הסכום על שורשי היחידה מסדר <math>q-1</math> בהרחבה <math>\mathbb Q_q(\pi)</math>, <math>\mathbb Q_q</math> ההרחבה הבלתי מסועפת של <math>\mathbb Q_p</math> ממעלה <math>f</math>, ו-<math>\operatorname{Tr}(a)</math> העקבה (שמספיק לדעת אותה מודולו <math>p</math>, כלומר את העקבה של <math>a</math> מ-<math>\mathbb F_q</math> ל-<math>\mathbb F_p</math>);{{הערה|name=ext|1=<span dir="ltr">The English article says the sum is "over roots of unity in the extension Q_p(π)". For f &gt; 1 the field Q_p(π) contains only the (p−1)-th roots of unity; the (q−1)-th roots of unity lie in the unramified extension Q_q, so the sum is taken in Q_q(π) (as in Gross–Koblitz and in Cohen's book).</span>|כיווון=שמאל}}
+* <math>\pi</math> מקיים <math>\pi^{p-1}=-p</math>;
+* <math>\zeta_\pi</math> שורש היחידה מסדר <math>p</math> השקול ל-<math>1+\pi</math> מודולו <math>\pi^2</math>.
+
+מכיוון שערכי <math>\Gamma_p</math> הם יחידות ב-<math>\mathbb Z_p</math>, הנוסחה נותנת מיד את הערך ה-<math>\pi</math>-אדי של סכום גאוס, <math>v_\pi(\tau_q(r))=s_p(r)</math>, וזהו משפט שטיקלברגר.
+
+== בדיקה מספרית ==
+הקוד מחשב את שני האגפים בחוג <math>\mathbb Z_q[\pi]/(\pi^{p-1}+p)</math> מודולו חזקה של <math>p</math>: את <math>\zeta_\pi</math> לפי האקספוננט של דוורק, <math>\zeta_\pi=\sum_n c_n</math> כאשר <math>\exp(\pi(X-X^p))=\sum c_nX^n</math>; את נציגי טייכמילר כגבול של <math>a^{q^N}</math>; ואת <math>\Gamma_p</math> לפי ההגדרה של מוריטה, <math>\Gamma_p(n)=(-1)^n\prod_{0<j<n,\ p\nmid j}j</math>, והרציפות שלה. הנוסחה מתקיימת לכל <math>r</math> עבור <math>q=3,5,7,9,25,27</math>; אם משמיטים את סימן המינוס או מחליפים את ההזזות המעגליות ב-<math>r</math> עצמו, הבדיקה נכשלת.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Numerical check of the Gross-Koblitz formula
+#   tau_q(r) = - pi^{s_p(r)} * prod_{0 <= i < f} Gamma_p( r^{(i)} / (q - 1) )
+# in the ring Z_q[pi], pi^{p-1} = -p, computed modulo p^N.
+from math import factorial
+from itertools import product
+
+def vp(n, p):
+    v = 0
+    while n % p == 0: n //= p; v += 1
+    return v
+
+class Ring:
+    """(Z/p^N)[t]/(g(t))[pi]/(pi^{p-1} + p); g monic of degree f, irreducible mod p"""
+    def __init__(self, p, f, g, N):
+        self.p, self.f, self.g, self.N, self.M = p, f, g, N, p ** N
+        self.e = p - 1
+    def zero(self): return [[0] * self.e for _ in range(self.f)]
+    def const(self, c):
+        z = self.zero(); z[0][0] = c % self.M; return z
+    def add(self, x, y): return [[(a + b) % self.M for a, b in zip(r, s)] for r, s in zip(x, y)]
+    def neg(self, x): return [[(-a) % self.M for a in r] for r in x]
+    def mul(self, x, y):
+        f, e, M, p = self.f, self.e, self.M, self.p
+        T = [[0] * (2 * e - 1) for _ in range(2 * f - 1)]
+        for a in range(f):
+            for b in range(e):
+                if x[a][b] == 0: continue
+                for c in range(f):
+                    for d in range(e):
+                        T[a + c][b + d] += x[a][b] * y[c][d]
+        # reduce pi^{e + k} = -p pi^k
+        for row in T:
+            for k in range(2 * e - 2, e - 1, -1):
+                row[k - e] -= p * row[k]; row[k] = 0
+        # reduce t^{f + k} using t^f = -(g_0 + g_1 t + ... + g_{f-1} t^{f-1})
+        for k in range(2 * f - 2, f - 1, -1):
+            for j in range(f):
+                for b in range(e):
+                    T[k - f + j][b] -= self.g[j] * T[k][b]
+            T[k] = [0] * len(T[k])
+        return [[T[a][b] % M for b in range(e)] for a in range(f)]
+    def pw(self, x, n):
+        r = self.const(1)
+        while n:
+            if n & 1: r = self.mul(r, x)
+            x = self.mul(x, x); n >>= 1
+        return r
+    def pi_power(self, m):
+        """pi^m = (-p)^{m // e} pi^{m % e}"""
+        z = self.zero(); z[0][m % self.e] = (-self.p) ** (m // self.e) % self.M; return z
+
+def zeta_pi(R, terms=None):
+    """Dwork: zeta_pi = sum_n c_n, where exp(pi (X - X^p)) = sum c_n X^n; every term pi^{i+j} (-1)^j / (i! j!) is integral"""
+    p, e, M = R.p, R.e, R.M
+    terms = terms or (R.N + 2) * p * p
+    z = R.zero()
+    for n in range(terms):
+        for j in range(n // p + 1):
+            i = n - p * j; m = i + j
+            num_v = m // e; den = factorial(i) * factorial(j); dv = vp(den, p)
+            assert num_v >= dv
+            w = den // p ** dv
+            coef = (-1) ** (num_v + j) * p ** (num_v - dv) * pow(w, -1, M)
+            z[0][m % e] = (z[0][m % e] + coef) % M
+    return z
+
+def gamma_p(x_num, x_den, p, N):
+    """Morita's p-adic gamma function at x = x_num/x_den in Z_p, modulo p^N"""
+    M = p ** N
+    n = x_num * pow(x_den, -1, M) % M
+    if n == 0: n = M
+    prod_ = 1
+    for j in range(1, n):
+        if j % p: prod_ = prod_ * j % M
+    return (-1) ** n * prod_ % M
+
+def digits(r, p, f): return [(r // p ** i) % p for i in range(f)]
+def rotations(r, p, f):
+    d = digits(r, p, f)
+    return [sum(d[(k - i) % f] * p ** k for k in range(f)) for i in range(f)]
+
+def check(p, f, g, N):
+    R = Ring(p, f, g, N); q = p ** f
+    z = zeta_pi(R)
+    assert R.pw(z, p) == R.const(1) and z != R.const(1)
+    # Teichmueller representatives: lift every element of F_q^* (coefficient vectors mod p) and raise to q^N
+    teich = []
+    for coeffs in product(range(p), repeat=f):
+        if not any(coeffs): continue
+        a = R.zero()
+        for k in range(f): a[k][0] = coeffs[k]
+        w = R.pw(a, q ** N)
+        # trace of the residue: sum of the Frobenius conjugates a^{p^i}, reduced mod p
+        tr = R.zero()
+        for i in range(f): tr = R.add(tr, R.pw(a, p ** i))
+        trv = tr[0][0] % p
+        assert all(tr[k][0] % p == 0 for k in range(1, f))
+        teich.append((w, trv))
+    zp = [R.pw(z, k) for k in range(p)]
+    ok = []
+    for r in range(q - 1):
+        tau = R.zero()
+        for w, trv in teich:
+            tau = R.add(tau, R.mul(R.pw(w, (q - 1 - r) % (q - 1)), zp[trv]))
+        s = sum(digits(r, p, f))
+        rhs = R.pi_power(s)
+        for rr in rotations(r, p, f):
+            rhs = R.mul(rhs, R.const(gamma_p(rr, q - 1, p, N)))
+        rhs = R.neg(rhs)
+        # compare modulo p^{N-1} (the Dwork series and Gamma_p are exact mod p^N; allow one digit of loss)
+        ok.append(all((a - b) % p ** (N - 1) == 0 for ra, rb in zip(tau, rhs) for a, b in zip(ra, rb)))
+    return ok
+
+for p, f, g, N in ((3, 1, [0], 6), (5, 1, [0], 5), (7, 1, [0], 4), (3, 2, [1, 0], 5), (5, 2, [2, 0], 4), (3, 3, [1, 2, 0], 4)):
+    res = check(p, f, g, N)
+    print("p = %d, q = %d: Gross-Koblitz holds modulo p^%d for all %d values of r: %s" % (p, p ** f, N - 1, len(res), all(res)))
+
+# Stickelberger: the pi-adic valuation of tau_q(r) is s_p(r) (Gamma_p values are units)
+p, N = 5, 4
+print("Gamma_5 values at r/4, r = 0..3 (mod 5^4), all units:", [gamma_p(r, 4, p, N) for r in range(4)], all(gamma_p(r, 4, p, N) % p for r in range(4)))
+print("Gamma_p(1/2)^2 for p = 5, 7, 11, mod p^3:", [(gamma_p(1, 2, pp, 3) ** 2) % pp ** 3 for pp in (5, 7, 11)],
+      "(-1)^((p+1)/2):", [(-1) ** ((pp + 1) // 2) % pp ** 3 for pp in (5, 7, 11)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 3, q = 3: Gross-Koblitz holds modulo p^5 for all 2 values of r: True
+p = 5, q = 5: Gross-Koblitz holds modulo p^4 for all 4 values of r: True
+p = 7, q = 7: Gross-Koblitz holds modulo p^3 for all 6 values of r: True
+p = 3, q = 9: Gross-Koblitz holds modulo p^4 for all 8 values of r: True
+p = 5, q = 25: Gross-Koblitz holds modulo p^3 for all 24 values of r: True
+p = 3, q = 27: Gross-Koblitz holds modulo p^3 for all 26 values of r: True
+Gamma_5 values at r/4, r = 0..3 (mod 5^4), all units: [1, 21, 443, 506] True
+Gamma_p(1/2)^2 for p = 5, 7, 11, mod p^3: [124, 1, 1] (-1)^((p+1)/2): [124, 1, 1]
+</pre></div>
+
+== ראו גם ==
+* [[סכום גאוס]]
+* [[פונקציית גמא ה-p-אדית]]
+* [[יחס האסה–דבנפורט]]
+* [[משפט שטיקלברגר]]
+* [[קרקטר טייכמילר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

@@ -951,7 +951,7 @@ Additive number theory:
 - [x] Yamamoto's reciprocity law
 - [x] Chebotarev theorem on roots of unity
 - [ ] Ferrero–Washington theorem
-- [ ] Gross–Koblitz formula
+- [x] Gross–Koblitz formula
 - [ ] Hasse–Arf theorem
 - [x] Hermite–Minkowski theorem
 - [ ] Local Tate duality
