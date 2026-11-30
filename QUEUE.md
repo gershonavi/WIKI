@@ -933,7 +933,7 @@ Additive number theory:
 - [ ] Hexagonal tortoise problem
 - [ ] Ihara's lemma
 - [x] Jacobi–Perron algorithm
-- [ ] Kleinian integer
+- [x] Kleinian integer
 - [ ] Koecher–Maass series
 - [ ] Manin obstruction
 - [ ] Mazur's control theorem

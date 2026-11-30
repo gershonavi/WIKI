@@ -1,0 +1,90 @@
+ב[[קריפטוגרפיה]] מתמטית, '''שלם קלייני''' (באנגלית: '''Kleinian integer''') הוא מספר מרוכב מהצורה <math>m+n\frac{1+\sqrt{-7}}2</math>, כאשר <math>m,n</math> מספרים שלמים רגילים. הם קרויים על שם [[פליקס קליין]].{{הערה|name=cs|1=<span dir="ltr">J. H. Conway, D. A. Smith, On Quaternions and Octonions, A. K. Peters (2003).</span>|כיווון=שמאל}}
+
+השלמים הקליינים יוצרים חוג, הנקרא '''החוג הקלייני''', שהוא [[חוג השלמים האלגבריים|חוג השלמים]] בשדה הריבועי המדומה <math>\mathbb Q(\sqrt{-7})</math>. חוג זה הוא [[תחום פריקות יחידה]].
+
+== חשבון ==
+נסמן <math>\omega=\frac{1+\sqrt{-7}}2</math>. אז <math>\omega^2=\omega-2</math>, והנורמה של <math>m+n\omega</math> היא
+:<math>N(m+n\omega)=(m+n\omega)(m+n\bar\omega)=m^2+mn+2n^2.</math>
+בפרט <math>N(\omega)=2</math>, ו-<math>2=\omega(1-\omega)=\omega\bar\omega</math>. היחידות היחידות בחוג הן <math>\pm1</math>.
+
+החוג הוא [[חוג אוקלידי]] ביחס לנורמה: לכל <math>a,b</math> עם <math>b\ne0</math> יש <math>q</math> כך ש-<math>N(a-qb)<N(b)</math> (לוקחים את <math>q</math> כנקודת הסריג הקרובה ביותר ל-<math>a/b</math>). מכאן שיש בו אלגוריתם אוקלידס, ולכן הוא תחום פריקות יחידה. (בקוד בדוגמה, על פני 20,000 זוגות אקראיים, היחס הגדול ביותר <math>N(a-qb)/N(b)</math> הוא כ-0.569, מתחת ל-1.)
+
+מספר ראשוני רגיל <math>p</math> מתפצל בחוג (כלומר <math>p=N(\pi)</math> עבור שלם קלייני <math>\pi</math>) כאשר <math>-7</math> הוא שארית ריבועית מודולו <math>p</math> (למשל 2, 11, 23, 29) או כאשר <math>p=7</math> (מסתעף); אחרת (למשל 3, 5, 13) הוא נשאר ראשוני בחוג.
+
+== ראו גם ==
+* שלמי אייזנשטיין
+* שלמי גאוס
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from fractions import Fraction as Fr
+from math import floor
+
+# m + n w with w = (1 + sqrt(-7))/2, w^2 = w - 2
+class K:
+    def __init__(s, m, n): s.m, s.n = m, n
+    def __add__(s, o): return K(s.m + o.m, s.n + o.n)
+    def __sub__(s, o): return K(s.m - o.m, s.n - o.n)
+    def __mul__(s, o): return K(s.m * o.m - 2 * s.n * o.n, s.m * o.n + s.n * o.m + s.n * o.n)
+    def conj(s): return K(s.m + s.n, -s.n)            # conj(w) = 1 - w
+    def norm(s): return s.m * s.m + s.m * s.n + 2 * s.n * s.n
+    def __eq__(s, o): return (s.m, s.n) == (o.m, o.n)
+    def __repr__(s): return "%d%+dw" % (s.m, s.n)
+w = K(0, 1)
+print("w^2 = w - 2:", w * w == w - K(2, 0), "; N(w) = %d, w * conj(w) = %s" % (w.norm(), w * w.conj()))
+print("2 = w (1 - w):", w * (K(1, 0) - w) == K(2, 0))
+
+def divmod_k(a, b):
+    """q nearest to a/b in the lattice, r = a - q b"""
+    num = a * b.conj(); N = b.norm()             # a/b = (x + y w)/N
+    x, y = Fr(num.m, N), Fr(num.n, N)
+    best = None
+    for qn in (floor(y), floor(y) + 1):
+        for qm in (floor(x + (y - qn) / 2) - 1, floor(x + (y - qn) / 2), floor(x + (y - qn) / 2) + 1):
+            r = a - K(qm, qn) * b
+            if best is None or r.norm() < best[1].norm(): best = (K(qm, qn), r)
+    return best
+random.seed(1)
+worst = 0
+for _ in range(20000):
+    a = K(random.randint(-10**6, 10**6), random.randint(-10**6, 10**6))
+    b = K(random.randint(-10**3, 10**3), random.randint(-10**3, 10**3))
+    if b.norm() == 0: continue
+    q, r = divmod_k(a, b)
+    worst = max(worst, Fr(r.norm(), b.norm()))
+print("Euclidean division: max N(r)/N(b) over 20000 random pairs = %.4f (< 1)" % float(worst))
+
+def gcd_k(a, b):
+    while b.norm():
+        a, b = b, divmod_k(a, b)[1]
+    return a
+a, b = K(15, 4), K(7, 3)
+print("gcd(%s, %s) = %s (norm %d)" % (a, b, gcd_k(a, b), gcd_k(a, b).norm()))
+# rational primes: inert, split or ramified according to (-7/p)
+def splits(p):
+    return [(m, n) for m in range(-p, p + 1) for n in range(-p, p + 1) if m * m + m * n + 2 * n * n == p]
+for p in (2, 3, 5, 7, 11, 13, 23, 29):
+    s = splits(p)
+    print("p = %2d: %s" % (p, "p = N(%s) splits/ramifies" % K(*s[0]) if s else "inert"))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+w^2 = w - 2: True ; N(w) = 2, w * conj(w) = 2+0w
+2 = w (1 - w): True
+Euclidean division: max N(r)/N(b) over 20000 random pairs = 0.5690 (< 1)
+gcd(15+4w, 7+3w) = 1+0w (norm 1)
+p =  2: p = N(-1+1w) splits/ramifies
+p =  3: inert
+p =  5: inert
+p =  7: p = N(-1+2w) splits/ramifies
+p = 11: p = N(-3+2w) splits/ramifies
+p = 13: inert
+p = 23: p = N(-5+2w) splits/ramifies
+p = 29: p = N(-3+4w) splits/ramifies
+</pre></div>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
