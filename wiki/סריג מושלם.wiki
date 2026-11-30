@@ -1,0 +1,127 @@
+ב[[מתמטיקה]], '''סריג מושלם''' (או '''תבנית מושלמת'''; באנגלית: '''perfect lattice''') הוא סריג ב[[מרחב אוקלידי]] שנקבע לגמרי על ידי הקבוצה <math>S</math> של וקטוריו המינימליים, במובן שיש רק [[תבנית ריבועית]] מוגדרת חיובית אחת שערכה 1 בכל נקודות <math>S</math> (כשהנורמה המינימלית מנורמלת ל-1). באופן שקול, המטריצות מדרגה אחת <math>ss^t</math>, <math>s\in S</math>, פורשות את המרחב בן <math>n(n+1)/2</math> המימדים של המטריצות הסימטריות. סריגים מושלמים הוצגו על ידי קורקין וזולוטרב (1877). '''סריג מושלם חזק''' הוא סריג שוקטוריו המינימליים יוצרים מערך כדורי מסדר 4 (spherical 4-design); המושג הוצג על ידי ונקוב (2001).
+
+וורונוי (1908) הוכיח שסריג הוא '''קיצוני''' (מקסימום מקומי של צפיפות האריזה, כלומר של [[קבוע הרמיט|קבוע הרמיט]]) אם ורק אם הוא מושלם ואאוטקטי.{{הערה|<span dir="ltr">G. Voronoi, Nouvelles applications des paramètres continus à la théorie des formes quadratiques. Premier mémoire, J. reine angew. Math. 133 (1908), 97–178; A. Korkine, G. Zolotareff, Sur les formes quadratiques positives, Math. Ann. 11 (1877), 242–292; B. B. Venkov, Réseaux et designs sphériques, in: Réseaux euclidiens, designs sphériques et formes modulaires, Monogr. Enseign. Math. 37 (2001), 10–86.</span>|כיווון=שמאל}}
+
+מספר הסריגים המושלמים (עד כדי דמיון) בממדים 1 עד 8 הוא <math>1,1,1,2,3,7,33,10916</math> (OEIS A004026). [[ג'ון הורטון קונוויי|קונוויי]] ו[[ניל סלואן|סלואן]] (1988) סיכמו את תכונות הסריגים המושלמים עד ממד 7.{{הערה|<span dir="ltr">J. H. Conway, N. J. A. Sloane, Low-dimensional lattices. III. Perfect forms, Proc. R. Soc. Lond. A 418 (1988), 43–80.</span>|כיווון=שמאל}} סיקיריץ', שורמן ווַלֶנטין (2007) וידאו שהרשימה של 10916 הסריגים המושלמים בממד 8, שנמצאה על ידי מרטינה ואחרים, שלמה,{{הערה|<span dir="ltr">M. Dutour Sikirić, A. Schürmann, F. Vallentin, Classification of eight-dimensional perfect forms, Electron. Res. Announc. Amer. Math. Soc. 13 (2007), 21–32.</span>|כיווון=שמאל}} וריינר (2006) הוכיח שרק 2408 מהם קיצוניים.{{הערה|<span dir="ltr">C. Riener, On extreme forms in dimension 8, Journal de Théorie des Nombres de Bordeaux 18 (2006), 677–682.</span>|כיווון=שמאל}}
+
+== דוגמאות ==
+הקוד מחשב, לכל סריג, את הווקטורים המינימליים, את הדרגה של <math>\{ss^t\}</math>, את האאוטקטיות (בעזרת תכנון ליניארי: האם מטריצת היחידה היא צירוף חיובי ממש של <math>ss^t</math>) ואת תכונת המערך מסדר 4:
+* <math>\mathbb Z^n</math> (<math>n\ge2</math>) אינו מושלם: יש לו רק <math>n</math> זוגות של וקטורים מינימליים, והם קובעים רק את האלכסון של התבנית. הוא אאוטקטי, ולכן לפי וורונוי אינו קיצוני משום שאינו מושלם.
+* <math>A_2</math> (הסריג המשושה), <math>A_3=D_3</math>, <math>A_4</math>, <math>D_4</math>, <math>A_5</math>, <math>D_5</math> ו-[[סריג E8|<math>E_8</math>]] מושלמים ואאוטקטיים, ולכן קיצוניים.
+* <math>A_2</math>, <math>D_4</math> ו-<math>E_8</math> מושלמים חזק; <math>A_3,A_4,A_5,D_5</math> אינם.
+ערכי <math>\min/\det^{1/n}</math> של <math>A_2</math>, <math>D_4</math> ו-<math>E_8</math> הם <math>2/\sqrt3,\ \sqrt2,\ 2</math>, ערכי קבוע הרמיט בממדים האלה.
+
+== קוד ==
+<div dir="ltr"><pre>
+# Perfect and eutactic lattices: a lattice is perfect when the rank-one forms s s^t (s a minimal vector)
+# span the n(n+1)/2-dimensional space of symmetric matrices; eutactic when the identity (in the lattice's
+# own inner product) is a positive combination of them. Voronoi: extreme <=> perfect and eutactic.
+import itertools
+import numpy as np
+from scipy.optimize import linprog
+
+def min_vectors(B, R=3):
+    """minimal nonzero vectors (up to sign) of the lattice spanned by the rows of B"""
+    n = B.shape[0]; vecs = []
+    for c in itertools.product(range(-R, R + 1), repeat=n):
+        if any(c): v = np.array(c) @ B; vecs.append((round(float(v @ v), 9), tuple(np.round(v, 9))))
+    m = min(l for l, _ in vecs)
+    S = [np.array(v) for l, v in vecs if l == m]
+    half = []
+    for v in S:
+        if not any(np.allclose(v, -w) for w in half): half.append(v)
+    return m, half
+def sym_vec(M):
+    n = M.shape[0]; return np.array([M[i, j] for i in range(n) for j in range(i, n)])
+def perfection_rank(S):
+    return np.linalg.matrix_rank(np.array([sym_vec(np.outer(s, s)) for s in S]))
+def eutactic(S, dim):
+    """is the identity on span(S) = sum lambda_s s s^t with all lambda_s > 0 (strict eutaxy)?"""
+    A = np.array([sym_vec(np.outer(s, s)) for s in S]).T
+    # maximise t subject to sum lambda_s s s^t = Id, lambda_s >= t
+    k = len(S); I = sym_vec(np.eye(len(S[0])))
+    c = np.zeros(k + 1); c[-1] = -1
+    A_eq = np.hstack([A, np.zeros((A.shape[0], 1))])
+    A_ub = np.hstack([-np.eye(k), np.ones((k, 1))])
+    res = linprog(c, A_ub=A_ub, b_ub=np.zeros(k), A_eq=A_eq, b_eq=I, bounds=[(None, None)] * (k + 1))
+    return res.status == 0 and -res.fun > 1e-9
+def design4(S):
+    """minimal vectors form a spherical 4-design: sum (s.x)^4 is a multiple of |x|^4 (test random x)"""
+    rng = np.random.default_rng(0); vals = []
+    for _ in range(20):
+        x = rng.normal(size=len(S[0])); x /= np.linalg.norm(x)
+        vals.append(sum((s @ x) ** 4 for s in S))
+    return max(vals) - min(vals) < 1e-8
+
+def A(n):   # A_n inside R^{n+1}, then projected to an orthonormal basis of the hyperplane
+    B = np.zeros((n, n + 1))
+    for i in range(n): B[i, i], B[i, i + 1] = 1, -1
+    Q, _ = np.linalg.qr(B.T); return B @ Q
+def D(n):
+    B = np.zeros((n, n)); B[0, 0], B[0, 1] = 1, 1
+    for i in range(1, n): B[i, i - 1], B[i, i] = 1, -1
+    return B
+E8 = np.array([[2, 0, 0, 0, 0, 0, 0, 0], [-1, 1, 0, 0, 0, 0, 0, 0], [0, -1, 1, 0, 0, 0, 0, 0], [0, 0, -1, 1, 0, 0, 0, 0],
+               [0, 0, 0, -1, 1, 0, 0, 0], [0, 0, 0, 0, -1, 1, 0, 0], [0, 0, 0, 0, 0, -1, 1, 0], [0.5] * 8], float)
+lattices = [("Z^2", np.eye(2)), ("A2", A(2)), ("Z^3", np.eye(3)), ("A3", A(3)), ("A4", A(4)), ("D4", D(4)), ("Z^4", np.eye(4)),
+            ("A5", A(5)), ("D5", D(5)), ("E8", E8)]
+print("%-4s %3s %4s %5s %8s %8s %9s %14s" % ("", "n", "|S|", "rank", "n(n+1)/2", "perfect", "eutactic", "strongly perf."))
+def e8_roots():
+    """the 240 roots of E8: permutations of (+-1, +-1, 0^6) and (+-1/2)^8 with an even number of minus signs"""
+    R = []
+    for i, j in itertools.combinations(range(8), 2):
+        for si in (1, -1):
+            for sj in (1, -1):
+                v = np.zeros(8); v[i], v[j] = si, sj; R.append(v)
+    for signs in itertools.product((1, -1), repeat=8):
+        if signs.count(-1) % 2 == 0: R.append(np.array(signs) / 2)
+    return R
+def minimal(name, B):
+    n = B.shape[0]
+    if name == "E8":
+        R = e8_roots(); half = [v for v in R if next(x for x in v if x != 0) > 0]
+        return 2.0, half
+    return min_vectors(B, R=2 if n >= 5 else 3)
+for name, B in lattices:
+    n = B.shape[0]
+    m, S = minimal(name, B)
+    r = perfection_rank(S); perf = r == n * (n + 1) // 2
+    print("%-4s %3d %4d %5d %8d %8s %9s %14s" % (name, n, 2 * len(S), r, n * (n + 1) // 2, perf, eutactic(S, n), perf and design4(S)))
+print("E8 roots lie in the lattice spanned by the basis:", all(np.allclose(np.linalg.solve(E8.T, v), np.round(np.linalg.solve(E8.T, v))) for v in e8_roots()))
+# Hermite's constant: gamma_n = min / det^(1/n), maximal at the densest (extreme) lattices
+for name, B in (("A2", A(2)), ("Z^2", np.eye(2)), ("D4", D(4)), ("A4", A(4)), ("E8", E8)):
+    n = B.shape[0]; m, _ = minimal(name, B)
+    print("%s: min / det(Gram)^(1/n) = %.6f" % (name, m / np.linalg.det(B @ B.T) ** (1 / n)))
+print("2/sqrt(3) = %.6f, sqrt(2) = %.6f, 2 = gamma_8" % (2 / 3 ** 0.5, 2 ** 0.5))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+       n  |S|  rank n(n+1)/2  perfect  eutactic strongly perf.
+Z^2    2    4     2        3    False      True          False
+A2     2    6     3        3     True      True           True
+Z^3    3    6     3        6    False      True          False
+A3     3   12     6        6     True      True          False
+A4     4   20    10       10     True      True          False
+D4     4   24    10       10     True      True           True
+Z^4    4    8     4       10    False      True          False
+A5     5   30    15       15     True      True          False
+D5     5   40    15       15     True      True          False
+E8     8  240    36       36     True      True           True
+E8 roots lie in the lattice spanned by the basis: True
+A2: min / det(Gram)^(1/n) = 1.154701
+Z^2: min / det(Gram)^(1/n) = 1.000000
+D4: min / det(Gram)^(1/n) = 1.414214
+A4: min / det(Gram)^(1/n) = 1.337481
+E8: min / det(Gram)^(1/n) = 2.000000
+2/sqrt(3) = 1.154701, sqrt(2) = 1.414214, 2 = gamma_8
+</pre></div>
+
+== ראו גם ==
+* [[סריג E8]]
+* [[קבוע הרמיט]]
+* [[אלגוריתם קורקין–זולוטרב]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה של מספרים]]

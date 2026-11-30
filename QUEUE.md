@@ -884,7 +884,7 @@ Additive number theory:
 - [ ] Eutactic lattice
 - [ ] Gerbaldi's theorem
 - [ ] Linked field
-- [ ] Perfect lattice
+- [x] Perfect lattice
 - [ ] Tensor product of quadratic forms
 - [ ] U-invariant
 - [x] Brahmagupta–Fibonacci identity
