@@ -1153,7 +1153,7 @@ Additive number theory:
 - [x] Primality test
 - [ ] Lucas–Lehmer–Riesel test
 - [x] Pépin's test
-- [ ] Pocklington primality test
+- [x] Pocklington primality test
 - [ ] Primality certificate
 - [ ] Quadratic Frobenius test
 - [ ] Sieve of Sundaram

@@ -1,0 +1,121 @@
+ב[[מתמטיקה]], '''מבחן הראשוניות <math>n-1</math> של פוקלינגטון''' (באנגלית: '''Pocklington primality test'''; נקרא גם מבחן פוקלינגטון–להמר) הוא מבחן ראשוניות שפיתחו הנרי קבורן פוקלינגטון{{הערה|name=poc|1=<span dir="ltr">H. C. Pocklington, The determination of the prime or composite nature of large numbers by Fermat's theorem, Proc. Cambridge Philos. Soc. 18 (1914–1916), 29–30.</span>|כיווון=שמאל}} ו[[דריק הנרי להמר]].{{הערה|name=leh|1=<span dir="ltr">D. H. Lehmer, Tests for primality by the converse of Fermat's theorem, Bull. Amer. Math. Soc. 33 (1927), 327–340.</span>|כיווון=שמאל}} המבחן משתמש בפירוק חלקי של <math>N-1</math> כדי להוכיח שמספר שלם <math>N</math> הוא ראשוני. הוא מייצר תעודת ראשוניות שאפשר למצוא במאמץ קטן יותר מאשר במבחן הראשוניות של לוקאס, הדורש את הפירוק המלא של <math>N-1</math>.
+
+== קריטריון פוקלינגטון ==
+הגרסה הבסיסית של המבחן מבוססת על משפט פוקלינגטון (או קריטריון פוקלינגטון):
+
+'''משפט.''' יהי <math>N>1</math> שלם, ונניח שקיימים מספרים טבעיים <math>a</math> ו-<math>p</math> כך ש-
+# <math>a^{N-1}\equiv1\pmod N</math>;
+# <math>p</math> ראשוני, <math>p\mid N-1</math> ו-<math>p>\sqrt N-1</math>;
+# <math>\gcd\left(a^{(N-1)/p}-1,N\right)=1</math>.
+אז <math>N</math> ראשוני.{{הערה|name=kob|1=<span dir="ltr">N. Koblitz, A Course in Number Theory and Cryptography, 2nd ed., Springer (1994).</span>|כיווון=שמאל}}
+
+שקילות (1) היא פשוט [[מבחן הראשוניות של פרמה]]. אם מוצאים ערך כלשהו של <math>a</math>, שאינו מתחלק ב-<math>N</math>, שעבורו (1) אינה מתקיימת, אפשר להסיק מיד ש-<math>N</math> אינו ראשוני. למשל, עבור <math>N=35</math> ו-<math>a=2</math> מתקבל <math>a^{N-1}\equiv9\pmod N</math>, וזה מספיק כדי להוכיח ש-<math>N</math> אינו ראשוני.
+
+'''הוכחה.''' נניח ש-<math>N</math> אינו ראשוני. אז יש ראשוני <math>q\le\sqrt N</math> המחלק את <math>N</math>. מכיוון ש-<math>p>\sqrt N-1\ge q-1</math> ו-<math>p</math> ראשוני, <math>\gcd(p,q-1)=1</math>. לכן קיים שלם <math>u</math>, הופכי כפלי של <math>p</math> מודולו <math>q-1</math>, כלומר <math>up\equiv1\pmod{q-1}</math>, ולכן לפי [[המשפט הקטן של פרמה]] <math>a^{up}\equiv a\pmod q</math>. מכאן
+:<math>1\equiv a^{N-1}\equiv\left(a^{N-1}\right)^u\equiv a^{up\cdot(N-1)/p}\equiv\left(a^{up}\right)^{(N-1)/p}\equiv a^{(N-1)/p}\pmod q,</math>
+כלומר <math>q</math> מחלק את המחלק המשותף ב-(3), בסתירה.
+
+בהינתן <math>N</math>, אם מוצאים <math>p</math> ו-<math>a</math> המקיימים את תנאי המשפט, <math>N</math> ראשוני; והזוג <math>(p,a)</math> הוא תעודת ראשוניות שאפשר לבדוק מהר. הקושי העיקרי הוא למצוא <math>p</math> המקיים את (2): ראשית, בדרך כלל קשה למצוא גורם ראשוני גדול של מספר גדול; ושנית, עבור ראשוניים <math>N</math> רבים אין <math>p</math> כזה. למשל, עבור <math>N=17</math> אין <math>p</math> מתאים, כי <math>N-1=2^4</math> ו-<math>p=2<\sqrt{17}-1</math>; דוגמאות נוספות הן <math>N=19,37,41,61,71,73,97</math> (בדקנו בחישוב שאלה כל הראשוניים הקטנים מ-100 בלי <math>p</math> מתאים).
+
+בהינתן <math>p</math>, מציאת <math>a</math> קשה הרבה פחות. אם <math>N</math> ראשוני, אז לפי המשפט הקטן של פרמה כל <math>a</math> בתחום <math>1\le a\le N-1</math> מקיים את (1) (אבל <math>a=1</math> ו-<math>a=N-1</math> טריוויאליים ואינם מקיימים את (3)). <math>a</math> כזה מקיים את (3) כל עוד הסדר שלו אינו מחלק את <math>(N-1)/p</math>, כך ש-<math>a</math> אקראי בתחום <math>2\le a\le N-2</math> הוא בעל סיכוי טוב לעבוד. אם <math>a</math> [[שורש פרימיטיבי]] מודולו <math>N</math>, הסדר שלו הוא <math>N-1</math>, והשיטה מובטחת לעבוד.
+
+== מבחן פוקלינגטון המוכלל ==
+הגרסה המוכללת הבאה ישימה הרבה יותר:{{הערה|name=bls|1=<span dir="ltr">J. Brillhart, D. H. Lehmer, J. L. Selfridge, New primality criteria and factorizations of 2<sup>m</sup> ± 1, Math. Comp. 29 (1975), 620–647, Corollary 1 and Theorems 3–5.</span>|כיווון=שמאל}}
+
+'''משפט.''' נפרק <math>N-1=AB</math>, כאשר <math>A</math> ו-<math>B</math> זרים, <math>A>\sqrt N</math>, הפירוק לראשוניים של <math>A</math> ידוע, ואילו הפירוק של <math>B</math> אינו ידוע בהכרח. אם לכל גורם ראשוני <math>p</math> של <math>A</math> יש שלם <math>a_p</math> כך ש-
+:(6) <math>a_p^{N-1}\equiv1\pmod N</math>, ו-(7) <math>\gcd\left(a_p^{(N-1)/p}-1,N\right)=1</math>,
+אז <math>N</math> ראשוני.
+
+'''הוכחה.''' יהי <math>p</math> ראשוני המחלק את <math>A</math>, ותהי <math>p^e</math> החזקה הגבוהה ביותר של <math>p</math> המחלקת את <math>A</math>. יהי <math>q</math> גורם ראשוני של <math>N</math>, ונגדיר <math>b\equiv a_p^{(N-1)/p^e}\pmod q</math>. אז <math>b^{p^e}\equiv a_p^{N-1}\equiv1\pmod q</math>, ובגלל (7) גם <math>b^{p^{e-1}}\equiv a_p^{(N-1)/p}\not\equiv1\pmod q</math>. לכן הסדר של <math>b</math> מודולו <math>q</math> הוא <math>p^e</math>, ולכן <math>p^e\mid q-1</math>. אותו טיעון תקף לכל חזקת ראשוני <math>p^e</math> המחלקת את <math>A</math>, ולכן <math>A\mid q-1</math>, ובפרט <math>q>A\ge\sqrt N</math>. אילו <math>N</math> היה פריק, היה לו גורם ראשוני הקטן או שווה ל-<math>\sqrt N</math>; הוכח שאין גורם כזה, ולכן <math>N</math> ראשוני.
+
+=== הערות ===
+כדי להשתמש במשפט, מוצאים תחילה מספיק גורמים של <math>N-1</math> כך שמכפלתם <math>A</math> גדולה מ-<math>\sqrt N</math>, ומסמנים <math>B=(N-1)/A</math> – החלק שלא פורק. לא משנה אם <math>B</math> ראשוני; צריך רק לוודא שאין ראשוני המחלק גם את <math>A</math> וגם את <math>B</math>. אחר כך מוצאים לכל גורם ראשוני <math>p</math> של <math>A</math> מספר <math>a_p</math> המקיים את (6) ו-(7). לפי קובליץ, <math>a_p=2</math> עובד לעיתים קרובות.
+
+== דוגמה ==
+האם <math>N=27457</math> ראשוני? תחילה מחפשים גורמים ראשוניים קטנים של <math>N-1</math>, ומוצאים מהר <math>N-1=2^6\cdot3\cdot B=192\cdot B</math>. עבור <math>A=192</math> ו-<math>B=(N-1)/A=143</math>: <math>A^2=36864>N</math>, כלומר <math>A>\sqrt N</math>, וגם <math>\gcd(A,B)=1</math>. לא משנה אם <math>B</math> ראשוני (למעשה <math>143=11\cdot13</math>).
+* עבור <math>p=2</math> ננסה <math>a_2=2</math>: <math>2^{27456}\equiv1\pmod{27457}</math>, אבל <math>\gcd\left(2^{13728}-1,27457\right)=27457</math>. כלומר <math>a_2=2</math> מקיים את (6) אבל לא את (7). ננסה <math>a_2=5</math>: <math>5^{27456}\equiv1</math> ו-<math>\gcd\left(5^{13728}-1,27457\right)=1</math>, כך ש-<math>a_2=5</math> מקיים את שניהם.
+* עבור <math>p=3</math> ננסה <math>a_3=2</math>: <math>2^{27456}\equiv1</math> ו-<math>\gcd\left(2^{9152}-1,27457\right)=1</math>.
+זה משלים את ההוכחה ש-27457 ראשוני; תעודת הראשוניות היא זוגות <math>(p,a_p)</math>: <math>(2,5)</math> ו-<math>(3,2)</math>.
+
+בדוגמה בחרנו מספרים קטנים, אבל בפועל כשמתחילים לפרק את <math>A</math> עשויים להתקבל גורמים גדולים כל כך שראשוניותם אינה ברורה. אי אפשר להוכיח ש-<math>N</math> ראשוני בלי להוכיח שגם גורמי <math>A</math> ראשוניים; במקרה כזה מפעילים את אותו מבחן רקורסיבית על הגורמים הגדולים, עד שכל הראשוניים קטנים מסף סביר. התעודה מכילה אז בכל רמה את הראשוני הנבדק ואת ה-<math>a_p</math> המתאימים, ואפשר לבדוק אותה בקלות.
+
+== מבחן <math>n+1</math> של מוריסון ==
+מבחן הראשוניות <math>n+1</math> של מוריסון משתמש בפירוק חלקי של <math>N+1</math> במקום <math>N-1</math>. ראשוניים גדולים מהצורה <math>k\cdot b^n+1</math> מוכחים בדרך כלל במבחן <math>n-1</math> של פוקלינגטון, וראשוניים גדולים מהצורה <math>k\cdot b^n-1</math> במבחן <math>n+1</math> של מוריסון.
+
+== מבחן בריהארט–להמר–סלפרידג' ==
+המאמר מ-1975 של בריהארט, להמר וסלפרידג'{{הערה|name=bls}} מוכיח את מה שמוצג כאן כ"משפט פוקלינגטון המוכלל" כמשפט 4, הנקרא מבחן הראשוניות של בריהארט–להמר–סלפרידג' (BLS). מוצגים בו משפטים נוספים שדורשים פחות פירוק, ובהם משפט 3 (חיזוק של משפט של פרות' מ-1878): יהי <math>N-1=mp</math>, כאשר <math>p</math> ראשוני אי-זוגי ו-<math>2p+1>\sqrt N</math>. אם קיים <math>a</math> שעבורו <math>a^{(N-1)/2}\equiv-1\pmod N</math> אבל <math>a^{m/2}\not\equiv-1\pmod N</math>, אז <math>N</math> ראשוני. (בדקנו בחישוב שהמשפט אינו מאשר אף מספר פריק אי-זוגי הקטן מ-30000.)
+
+אם <math>N</math> גדול, לעיתים קרובות קשה לפרק מספיק מ-<math>N-1</math>. משפט 5 במאמר מאפשר הוכחת ראשוניות כשהחלק המפורק הגיע רק ל-<math>(N/2)^{1/3}</math>. במאמר מוצגים משפטים רבים נוספים המאפשרים להוכיח את ראשוניות <math>N</math> על סמך פירוק חלקי של <math>N-1</math>, <math>N+1</math>, <math>N^2+1</math> ו-<math>N^2\pm N+1</math>; מכיוון שאלה [[פולינום ציקלוטומי|פולינומים ציקלוטומיים]] המוערכים ב-<math>N</math>, מבחן זה נקרא מבחן הראשוניות הציקלוטומי. אם החלק המפורק לא הגיע ל-<math>(N/2)^{1/3}</math> אבל הגיע ל-<math>(N/2)^{1/4}</math>, אפשר להשתמש במבחנים של קוניאגין–פומרנס או של קופרסמית'–האוגרייב-גרהם.
+
+== קוד ==
+<div dir="ltr"><pre>
+from math import gcd, isqrt
+from sympy import isprime, factorint, primerange
+print("N = 35, a = 2: 2^34 mod 35 =", pow(2, 34, 35))
+def pocklington(N, a, p):
+    return pow(a, N - 1, N) == 1 and isprime(p) and (N - 1) % p == 0 and (p + 1) ** 2 > N and gcd(pow(a, (N - 1) // p, N) - 1, N) == 1
+# p > sqrt(N) - 1  <=>  (p + 1)^2 > N
+print("the criterion never certifies a composite (N < 20000, all a, p):",
+      not any(pocklington(N, a, p) for N in range(4, 20000) if not isprime(N) for p in factorint(N - 1) for a in range(2, min(N, 40))))
+no_p = [N for N in primerange(3, 100) if not any((p + 1) ** 2 > N for p in factorint(N - 1))]
+print("primes below 100 with no prime p | N-1, p > sqrt(N) - 1:", no_p)
+def generalized(N, A, cert):
+    B = (N - 1) // A
+    return (N - 1) % A == 0 and gcd(A, B) == 1 and A * A > N and all(
+        pow(a, N - 1, N) == 1 and gcd(pow(a, (N - 1) // p, N) - 1, N) == 1 for p, a in cert.items()) and set(cert) == set(factorint(A))
+N = 27457
+print("27457 - 1 = 2^6 * 3 * 143:", N - 1 == 2**6 * 3 * 143, "; A^2 =", 192**2, "; gcd(192, 143) =", gcd(192, 143), "; 143 =", factorint(143))
+print("a = 2 for p = 2: 2^27456 mod N =", pow(2, 27456, N), ", gcd(2^13728 - 1, N) =", gcd(pow(2, 13728, N) - 1, N))
+print("a = 5 for p = 2: 5^27456 mod N =", pow(5, 27456, N), ", gcd(5^13728 - 1, N) =", gcd(pow(5, 13728, N) - 1, N))
+print("a = 2 for p = 3: gcd(2^9152 - 1, N) =", gcd(pow(2, 9152, N) - 1, N))
+print("certificate {(2, 5), (3, 2)} with A = 192 proves 27457 prime:", generalized(N, 192, {2: 5, 3: 2}), isprime(N))
+ok = True
+for N in range(5, 30000, 2):
+    f = factorint(N - 1); A = 1
+    for p in sorted(f, reverse=True):
+        A *= p ** f[p]
+        if A * A > N: break
+    if A * A <= N or gcd(A, (N - 1) // A) != 1: continue
+    cert = {}
+    for p in factorint(A):
+        a = next((a for a in range(2, 60) if pow(a, N - 1, N) == 1 and gcd(pow(a, (N - 1) // p, N) - 1, N) == 1), None)
+        if a is None: break
+        cert[p] = a
+    else:
+        ok &= isprime(N)
+print("generalized test never proves a composite prime (odd N < 30000):", ok)
+def bls3(N, a):
+    m = None
+    for p in factorint(N - 1):
+        if p > 2 and (2 * p + 1) ** 2 > N:          # 2p + 1 > sqrt(N)
+            m = (N - 1) // p
+            return pow(a, (N - 1) // 2, N) == N - 1 and pow(a, m // 2, N) != N - 1 if m % 2 == 0 else None
+    return None
+print("BLS theorem 3 certifies only primes (odd N < 30000, a < 30):",
+      all(isprime(N) for N in range(5, 30000, 2) for a in range(2, 30) if bls3(N, a)),
+      "; it certifies", sum(1 for N in range(5, 30000, 2) if any(bls3(N, a) for a in range(2, 30))), "numbers")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+N = 35, a = 2: 2^34 mod 35 = 9
+the criterion never certifies a composite (N < 20000, all a, p): True
+primes below 100 with no prime p | N-1, p > sqrt(N) - 1: [17, 19, 37, 41, 61, 71, 73, 97]
+27457 - 1 = 2^6 * 3 * 143: True ; A^2 = 36864 ; gcd(192, 143) = 1 ; 143 = {11: 1, 13: 1}
+a = 2 for p = 2: 2^27456 mod N = 1 , gcd(2^13728 - 1, N) = 27457
+a = 5 for p = 2: 5^27456 mod N = 1 , gcd(5^13728 - 1, N) = 1
+a = 2 for p = 3: gcd(2^9152 - 1, N) = 1
+certificate {(2, 5), (3, 2)} with A = 192 proves 27457 prime: True True
+generalized test never proves a composite prime (odd N < 30000): True
+BLS theorem 3 certifies only primes (odd N < 30000, a < 30): True ; it certifies 2418 numbers
+</pre></div>
+
+== ראו גם ==
+* [[מבחן הראשוניות של פרמה]]
+* [[ראשוני פרות']]
+* [[מבחן פפן]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]
+[[קטגוריה:מספרים ראשוניים]]
