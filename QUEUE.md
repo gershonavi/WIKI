@@ -928,7 +928,7 @@ Additive number theory:
 - [ ] Fundamental theorem of ideal theory in number fields
 - [ ] Gaussian rational
 - [ ] Gras conjecture
-- [ ] Gregory number
+- [x] Gregory number
 - [ ] Heath-Brown–Moroz constant
 - [ ] Hexagonal tortoise problem
 - [ ] Ihara's lemma

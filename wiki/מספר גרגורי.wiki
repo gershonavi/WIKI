@@ -1,0 +1,54 @@
+ב[[מתמטיקה]], '''מספר גרגורי''' (באנגלית: '''Gregory number'''), הקרוי על שם ג'יימס גרגורי, הוא מספר ממשי מהצורה
+:<math>G_x=\sum_{i=0}^\infty(-1)^i\frac1{(2i+1)x^{2i+1}},</math>
+כאשר <math>x</math> הוא מספר רציונלי הגדול מ-1 או שווה לו.{{הערה|name=cg|1=<span dir="ltr">J. H. Conway, R. K. Guy, The Book of Numbers, Copernicus (1996).</span>|כיווון=שמאל}} מ[[טור חזקות|טור החזקות]] של פונקציית הארקטנגנס (ראו [[פונקציות טריגונומטריות הפוכות]]) מתקבל
+:<math>G_x=\arctan\frac1x.</math>
+הצבת <math>x=1</math> נותנת את נוסחת לייבניץ הידועה ל-<math>\pi</math>. לכן, בפרט, <math>\frac\pi4=\arctan1</math> הוא מספר גרגורי.
+
+== תכונות ==
+* <math>G_{-x}=-(G_x)</math>.{{הערה|name=neg|1=הטור מוגדר גם עבור <span dir="ltr"><math>x\le-1</math></span>, ותכונה זו מתייחסת לערכים כאלה; בערך האנגלי מוגדר <span dir="ltr"><math>G_x</math></span> רק עבור <span dir="ltr"><math>x\ge1</math></span>, כך שהתכונה חורגת מההגדרה שם. באופן כללי הטור מתכנס לכל <span dir="ltr"><math>|x|\ge1</math></span>, ובאופן מוחלט כאשר <span dir="ltr"><math>|x|>1</math></span>.}}
+* <math>\tan(G_x)=\frac1x</math>.
+* נוסחאות כמו נוסחת מאצ'ין, <math>\frac\pi4=4G_5-G_{239}</math>, או נוסחת אוילר <math>\frac\pi4=G_2+G_3</math>, מבטאות את <math>\pi</math> כצירוף של מספרי גרגורי שהטורים שלהם מתכנסים מהר הרבה יותר מטור לייבניץ (שאחרי 1000 איברים השגיאה שלו עדיין כ-<math>2.5\cdot10^{-4}</math>). ראו גם [[מספר שטרמר]].
+
+== קוד ==
+<div dir="ltr"><pre>
+from mpmath import mp, mpf, atan, pi, tan, nsum, inf
+from fractions import Fraction
+mp.dps = 40
+
+def G(x, terms=None):
+    """Gregory number G_x = sum (-1)^i / ((2i+1) x^(2i+1))"""
+    x = mpf(x)
+    return nsum(lambda i: (-1)**int(i) / ((2 * i + 1) * x**(2 * i + 1)), [0, inf])
+for x in (1, 2, 3, mpf(5) / 2, 5, 239):
+    print("x = %-5s G_x = %s ; arctan(1/x) = %s" % (mp.nstr(x, 4), mp.nstr(G(x), 25), mp.nstr(atan(1 / mpf(x)), 25)))
+print("G_1 = pi/4:", abs(G(1) - pi / 4) < mpf(10)**-30)
+print("Machin: 4 G_5 - G_239 = pi/4:", abs(4 * G(5) - G(239) - pi / 4) < mpf(10)**-35)
+print("G_2 + G_3 = pi/4 (Euler):", abs(G(2) + G(3) - pi / 4) < mpf(10)**-35)
+print("G_(-x) = -G_x and tan(G_x) = 1/x for x = 7/3:", abs(G(-mpf(7) / 3) + G(mpf(7) / 3)) < mpf(10)**-35, abs(tan(G(mpf(7) / 3)) - mpf(3) / 7) < mpf(10)**-35)
+# the partial sums of the Leibniz series (x = 1) converge slowly
+s = mpf(0)
+for i in range(1000): s += (-1)**i / mpf(2 * i + 1)
+print("1000 terms of the Leibniz series: error %s" % mp.nstr(abs(s - pi / 4), 5))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+x = 1     G_x = 0.7853981633974483096156608 ; arctan(1/x) = 0.7853981633974483096156608
+x = 2     G_x = 0.4636476090008061162142562 ; arctan(1/x) = 0.4636476090008061162142562
+x = 3     G_x = 0.3217505543966421934014046 ; arctan(1/x) = 0.3217505543966421934014046
+x = 2.5   G_x = 0.3805063771123648863035879 ; arctan(1/x) = 0.3805063771123648863035879
+x = 5     G_x = 0.1973955598498807583700498 ; arctan(1/x) = 0.1973955598498807583700498
+x = 239   G_x = 0.004184076002074723864538215 ; arctan(1/x) = 0.004184076002074723864538215
+G_1 = pi/4: True
+Machin: 4 G_5 - G_239 = pi/4: True
+G_2 + G_3 = pi/4 (Euler): True
+G_(-x) = -G_x and tan(G_x) = 1/x for x = 7/3: True True
+1000 terms of the Leibniz series: error 0.00025
+</pre></div>
+
+== ראו גם ==
+* [[מספר שטרמר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קבועים מתמטיים]]
