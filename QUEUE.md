@@ -513,7 +513,7 @@ Additive number theory:
 - [x] Indeterminate system
 - [x] Integer square root
 - [x] Integer-valued polynomial
-- [ ] Inter-universal Teichmüller theory
+- [x] Inter-universal Teichmüller theory
 - [x] Irrationality sequence
 - [x] Iwasawa algebra
 - [x] Jacobsthal sum
