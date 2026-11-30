@@ -1,0 +1,124 @@
+'''אלגוריתם המחלק המשותף המקסימלי הבינארי''' (באנגלית: '''binary GCD algorithm'''), הידוע גם כ'''אלגוריתם שטיין''' או '''אלגוריתם אוקלידס הבינארי''', הוא אלגוריתם לחישוב ה[[מחלק משותף מקסימלי|מחלק המשותף המקסימלי]] של שני מספרים שלמים אי-שליליים. האלגוריתם משתמש בפעולות חשבון פשוטות יותר מאלה של [[אלגוריתם אוקלידס]] הרגיל: הוא מחליף את החילוק בהזזות של ביטים, השוואות וחיסורים.
+
+אף שהאלגוריתם בצורתו המודרנית פורסם לראשונה על ידי הפיזיקאי והמתכנת יוסף שטיין ב-1967,{{הערה|name=st|1=<span dir="ltr">J. Stein, Computational problems associated with Racah algebra, J. Comput. Phys. 1 (1967), 397–405.</span>|כיווון=שמאל}} הוא היה ידוע כבר במאה השנייה לפני הספירה בסין העתיקה.{{הערה|name=kn|1=<span dir="ltr">D. E. Knuth, The Art of Computer Programming, vol. 2: Seminumerical Algorithms, 3rd ed., Addison-Wesley (1998), §4.5.2.</span>|כיווון=שמאל}}
+
+== האלגוריתם ==
+האלגוריתם מוצא את המחלק המשותף המקסימלי של שני מספרים אי-שליליים <math>u</math> ו-<math>v</math> על ידי הפעלה חוזרת של הזהויות הבאות:
+# <math>\gcd(u,0)=u</math>: כל מספר מחלק את אפס, ו-<math>u</math> הוא המספר הגדול ביותר שמחלק את <math>u</math>.
+# <math>\gcd(2u,2v)=2\gcd(u,v)</math>: 2 הוא מחלק משותף.
+# <math>\gcd(u,2v)=\gcd(u,v)</math> אם <math>u</math> אי-זוגי: אז 2 אינו מחלק משותף.
+# <math>\gcd(u,v)=\gcd(u,v-u)</math> אם <math>u,v</math> אי-זוגיים ו-<math>u\le v</math>.
+מכיוון שהמחלק המשותף המקסימלי סימטרי, הזהויות תקפות גם כשמחליפים בין האופרנדים.
+
+== מימוש ==
+אף שהתיאור לעיל נכון מתמטית, האלגוריתם הבינארי מבצע יותר איטרציות מאלגוריתם אוקלידס (בקוד: בממוצע כ-45 לעומת כ-37.5 עבור מספרים בני 64 ביט), ולכן הוא משתלם רק אם האיטרציות שלו מהירות בהרבה. מימושים יעילים נבדלים ממנו בכמה דרכים:
+* במקום חילוק חוזר ב-2, משתמשים בפעולת ספירת האפסים בסוף הייצוג הבינארי ובהזזה אחת, השקולות להפעלה חוזרת של זהות 3;
+* כותבים את האלגוריתם באופן איטרטיבי ולא רקורסיבי: מפעילים את זהות 2 פעם אחת בהתחלה, ושומרים על השמורה ששני המספרים אי-זוגיים בכניסה ללולאה, כך שהלולאה צריכה לממש רק את זהויות 3 ו-4;
+* כותבים את גוף הלולאה ללא הסתעפויות (פרט לתנאי היציאה <math>v=0</math>), כי הסתעפויות שאינן ניתנות לחיזוי פוגעות מאוד בביצועים.
+מכיוון ש-<math>\gcd(u,v)=\gcd(\pm u,\pm v)</math>, את המקרה של מספרים עם סימן מטפלים בעזרת ערכים מוחלטים.
+
+== סיבוכיות ==
+באופן אסימפטוטי, האלגוריתם דורש <math>O(n)</math> צעדים, כאשר <math>n</math> הוא מספר הביטים של הגדול מבין שני המספרים, כי כל שני צעדים מקטינים לפחות אחד מהאופרנדים פי 2 לפחות. כל צעד כולל מספר קטן של פעולות חשבון; כשעובדים עם מספרים בגודל מילת מכונה, כל פעולה היא פקודת מכונה אחת, ולכן מספר פקודות המכונה הוא מסדר <math>n=\log_2\max(u,v)</math>. עבור מספרים גדולים כרצוננו, הסיבוכיות האסימפטוטית היא <math>O(n^2)</math>, כי כל פעולה (חיסור והזזה) דורשת מספר לינארי של פקודות מכונה (אחת לכל מילה בייצוג הבינארי). אם הגודל של כל מספר ניתן לייצוג במילת מכונה אחת, החסם יורד ל-<math>O(n^2/\log_2n)</math>. זה זהה לחסם של אלגוריתם אוקלידס, אף שניתוח מדויק יותר של אחווי ואלה הראה שהאלגוריתם הבינארי משתמש בכ-60% פחות פעולות ביטים.
+
+== הרחבות ==
+אפשר להרחיב את האלגוריתם הבינארי בכמה דרכים: לקבל מידע נוסף, לטפל ביעילות רבה יותר במספרים גדולים מאוד, או לחשב מחלק משותף מקסימלי בתחומים אחרים. '''אלגוריתם המחלק המשותף המקסימלי הבינארי המורחב''', בדומה ל[[אלגוריתם אוקלידס המורחב]], מחזיר גם את מקדמי בזו: שלמים <math>a,b</math> כך ש-<math>au+bv=\gcd(u,v)</math> (הקוד מממש גם אותו). במספרים גדולים מאוד, הסיבוכיות האסימפטוטית הטובה ביותר היא <math>O(M(n)\log n)</math>, כאשר <math>M(n)</math> היא עלות הכפל של מספרים בני <math>n</math> ביטים; זה כמעט לינארי, וקטן בהרבה מ-<math>O(n^2)</math>, אף שמימושים מעשיים עדיפים על אלגוריתמים ישנים רק למספרים בני יותר מכ-64 קילוביט (כלומר גדולים מכ-<math>8\times10^{19265}</math>). האלגוריתם הבינארי הורחב גם לתחומים אחרים, כמו [[חוג השלמים של גאוס|השלמים של גאוס]], שלמי אייזנשטיין, חוגים ריבועיים וחוגי שלמים של שדות מספרים.
+
+== תיאור היסטורי ==
+אלגוריתם לחישוב המחלק המשותף המקסימלי של שני מספרים היה ידוע בסין העתיקה, בתקופת [[שושלת האן]], כשיטה לצמצום שברים. בספר "תשעת הפרקים על אמנות המתמטיקה" נאמר, בתרגום חופשי: אם אפשר, חצה; אחרת, קח את המכנה ואת המונה, החסר את הקטן מהגדול, ועשה זאת לסירוגין עד שיהיו שווים; צמצם במספר שהתקבל. למשל, הצמצום של <math>49/91</math> עובר דרך <math>(49,42)</math>, <math>(7,42)</math>, ..., <math>(7,7)</math>, ונותן <math>7/13</math>.
+
+== קוד ==
+<div dir="ltr"><pre>
+import random
+from math import gcd
+
+def gcd_rec(u, v):
+    """the four identities, applied recursively"""
+    if u == 0: return v
+    if v == 0: return u                                  # 1. gcd(u, 0) = u
+    if u % 2 == 0 and v % 2 == 0: return 2 * gcd_rec(u // 2, v // 2)   # 2.
+    if u % 2 == 0: return gcd_rec(u // 2, v)             # 3. (with the operands swapped)
+    if v % 2 == 0: return gcd_rec(u, v // 2)             # 3.
+    if u > v: u, v = v, u
+    return gcd_rec(u, v - u)                             # 4. u, v odd, u <= v
+
+def ctz(x): return (x & -x).bit_length() - 1             # count trailing zeros
+
+def gcd_binary(u, v):
+    """iterative form: shift out the common power of two once, then keep both operands odd"""
+    if u == 0: return v
+    if v == 0: return u
+    k = ctz(u | v)
+    u >>= ctz(u)
+    steps = 0
+    while v:
+        v >>= ctz(v)
+        if u > v: u, v = v, u
+        v -= u; steps += 1
+    return u << k, steps
+
+def euclid_steps(u, v):
+    s = 0
+    while v: u, v = v, u % v; s += 1
+    return s
+
+def ext_binary(u, v):
+    """extended binary GCD: returns (g, a, b) with a u + b v = g (u, v > 0)"""
+    k = 0
+    while u % 2 == 0 and v % 2 == 0: u //= 2; v //= 2; k += 1
+    x, y = u, v
+    A, B, C, D = 1, 0, 0, 1                              # x = A u + B v, y = C u + D v
+    while x:
+        while x % 2 == 0:
+            x //= 2
+            if A % 2 == 0 and B % 2 == 0: A, B = A // 2, B // 2
+            else: A, B = (A + v) // 2, (B - u) // 2
+        while y % 2 == 0:
+            y //= 2
+            if C % 2 == 0 and D % 2 == 0: C, D = C // 2, D // 2
+            else: C, D = (C + v) // 2, (D - u) // 2
+        if x >= y: x, A, B = x - y, A - C, B - D
+        else: y, C, D = y - x, C - A, D - B
+    return y << k, C, D
+
+print("gcd(36, 24) =", gcd_rec(36, 24), "=", gcd_binary(36, 24)[0])
+random.seed(5)
+pairs = [(random.getrandbits(64), random.getrandbits(64)) for _ in range(20000)]
+print("recursive and iterative forms agree with math.gcd on 20000 random 64-bit pairs:",
+      all(gcd_rec(u, v) == gcd_binary(u, v)[0] == gcd(u, v) for u, v in pairs[:2000]) and all(gcd_binary(u, v)[0] == gcd(u, v) for u, v in pairs))
+bs = sum(gcd_binary(u, v)[1] for u, v in pairs) / len(pairs); es = sum(euclid_steps(u, v) for u, v in pairs) / len(pairs)
+print("average loop iterations for 64-bit numbers: binary %.1f, Euclid %.1f" % (bs, es))
+print("never more than 2 x 64 iterations:", max(gcd_binary(u, v)[1] for u, v in pairs) <= 128)
+ok = True
+for u, v in pairs[:5000]:
+    if u and v:
+        g, a, b = ext_binary(u, v); ok &= g == gcd(u, v) and a * u + b * v == g
+print("extended binary GCD gives Bezout coefficients (5000 pairs):", ok, "; e.g.", ext_binary(240, 46))
+# Nine Chapters: "if possible halve it; otherwise subtract the lesser from the greater alternately"
+u, v = 49, 91; seq = [(u, v)]
+while u != v:
+    if u > v: u -= v
+    else: v -= u
+    seq.append((u, v))
+print("reducing 49/91 by alternate subtraction:", seq, "-> 49/91 = %d/%d" % (49 // u, 91 // u))
+print("64 kilobits = 64000 bits: 2^64000 = %.1f x 10^%d" % (10 ** (64000 * 0.30102999566398 % 1), int(64000 * 0.30102999566398)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+gcd(36, 24) = 12 = 12
+recursive and iterative forms agree with math.gcd on 20000 random 64-bit pairs: True
+average loop iterations for 64-bit numbers: binary 44.6, Euclid 37.5
+never more than 2 x 64 iterations: True
+extended binary GCD gives Bezout coefficients (5000 pairs): True ; e.g. (2, 14, -73)
+reducing 49/91 by alternate subtraction: [(49, 91), (49, 42), (7, 42), (7, 35), (7, 28), (7, 21), (7, 14), (7, 7)] -> 49/91 = 7/13
+64 kilobits = 64000 bits: 2^64000 = 8.3 x 10^19265
+</pre></div>
+
+== ראו גם ==
+* [[אלגוריתם אוקלידס]]
+* [[האלגוריתם של למר למחלק משותף מקסימלי]]
+* [[כפולה משותפת מינימלית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:אלגוריתמים בתורת המספרים]]

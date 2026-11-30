@@ -1027,7 +1027,7 @@ Additive number theory:
 - [ ] Weil's conjecture on Tamagawa numbers
 - [ ] Zilber–Pink conjecture
 - [x] Ancient Egyptian multiplication
-- [ ] Binary GCD algorithm
+- [x] Binary GCD algorithm
 - [x] Cornacchia's algorithm
 - [ ] Extended Euclidean algorithm
 - [x] Integer relation algorithm
