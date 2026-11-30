@@ -499,7 +499,7 @@ Additive number theory:
 - [x] Glaisher–Kinkelin constant
 - [x] Granville number
 - [x] Gregory coefficients
-- [ ] Grothendieck–Teichmüller group
+- [x] Grothendieck–Teichmüller group
 - [x] Half-period ratio
 - [x] Hall–Higman theorem
 - [x] Haran's diamond theorem

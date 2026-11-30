@@ -1,0 +1,85 @@
+ב[[מתמטיקה]], '''חבורת גרותנדיק–טייכמילר''' (באנגלית: '''Grothendieck–Teichmüller group'''), המסומנת <math>\widehat{GT}</math> או GT, היא חבורה הקשורה קשר הדוק (ואולי אף שווה) ל[[חבורת גלואה]] המוחלטת של המספרים הרציונליים, <math>G_{\mathbb Q} = \mathrm{Gal}(\overline{\mathbb Q}/\mathbb Q)</math>. ולדימיר דרינפלד הציג אותה ב-1990,{{הערה|name=dr|1=<span dir="ltr">V. G. Drinfeld, On quasitriangular quasi-Hopf algebras and on a group that is closely connected with Gal(Q̄/Q), Algebra i Analiz 2:4 (1990), 149–181; English translation: Leningrad Mathematical Journal 2 (1991), 829–860.</span>|כיווון=שמאל}} והיא נקראת על שם [[אלכסנדר גרותנדיק]] ואוסוולד טייכמילר, בעקבות ההצעה של גרותנדיק במסה "Esquisse d'un Programme" (1984) לחקור את חבורת גלואה המוחלטת של הרציונליים דרך פעולתה על '''מגדל טייכמילר''', מגדל חבורוני טייכמילר <math>T_{g,n}</math>, שהם החבורונים היסודיים של מחסני המודולים של עקומים מגנוס <math>g</math> עם <math>n</math> נקודות מסומנות.
+
+== ההגדרה של דרינפלד ==
+תהי <math>\hat F_2</math> ההשלמה הפרו-סופית של ה[[חבורה חופשית|חבורה החופשית]] על שני יוצרים <math>x, y</math>, ויהי <math>z</math> האיבר המקיים <math>xyz = 1</math>. החבורה <math>\widehat{GT}</math> מורכבת מהזוגות <math>(\lambda, f) \in \hat{\mathbb Z}^\times \times \hat F_2'</math>, כאשר <math>\hat F_2'</math> תת-חבורת הקומוטטורים (הסגורה), המקיימים:{{הערה|name=dr}}{{הערה|name=sch|1=<span dir="ltr">L. Schneps, The Grothendieck–Teichmüller group GT: a survey, in: L. Schneps, P. Lochak (eds.), Geometric Galois Actions 1, London Math. Soc. Lecture Note Series 242, Cambridge University Press, 1997, 183–203.</span>|כיווון=שמאל}}
+* (I) <math>f(x, y)\, f(y, x) = 1</math>;
+* (II) <math>f(x, y)\, x^m\, f(z, x)\, z^m\, f(y, z)\, y^m = 1</math>, כאשר <math>m = (\lambda - 1)/2</math>;
+* (III) יחס "מחומש" ב[[חבורת הצמות]] הטהורה על ארבעה חוטים.
+הזוג <math>(\lambda, f)</math> מגדיר אנדומורפיזם של <math>\hat F_2</math> על ידי <math>x \mapsto x^\lambda</math>, <math>y \mapsto f^{-1}y^\lambda f</math>, ו-<math>\widehat{GT}</math> היא קבוצת הזוגות שעבורם האנדומורפיזם הזה הפיך, עם פעולת ההרכבה.
+
+חבורת גלואה <math>G_{\mathbb Q}</math> פועלת על החבורה היסודית האטאלית <math>\hat F_2</math> של הישר הפרויקטיבי בלי שלוש נקודות, <math>\mathbb P^1 \setminus \{0, 1, \infty\}</math>, ופעולה זו נותנת העתקה <math>G_{\mathbb Q} \to \widehat{GT}</math>, שבה <math>\lambda</math> הוא הקרקטר הציקלוטומי. לפי משפט בלי ההעתקה הזו חד-חד-ערכית. השאלה האם היא על (כלומר האם <math>G_{\mathbb Q} \cong \widehat{GT}</math>) פתוחה. למשל, ההצמדה המרוכבת עוברת לזוג <math>(\lambda, f) = (-1, 1)</math>.
+
+== גרסאות ==
+יש כמה גרסאות של החבורה:
+* גרסה פרו-<math>\ell</math>, שהיא מוטיבית;{{הערה|<span dir="ltr">Y. André, Une introduction aux motifs, Panoramas et Synthèses 17, Société Mathématique de France, 2004.</span>|כיווון=שמאל}}
+* גרסה פרו-אוניפוטנטית מעל שדה <math>k</math>;
+* גרסה פרו-סופית, שהיא אנאבלית.{{הערה|<span dir="ltr">Y. Hoshi, A. Minamide, S. Mochizuki, Group-theoreticity of numerical invariants and distinguished subgroups of configuration space groups, Kodai Mathematical Journal 45 (2022), 295–348.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">B. Collas, Anabelian perspectives in Galois-Teichmüller theory, arXiv:2603.02848 (2026).</span>|כיווון=שמאל}}
+את הגרסאות הפרו-סופית והפרו-אוניפוטנטית הגדיר דרינפלד, ואת הגרסה הפרו-<math>\ell</math> חקר יאסוטקה איהרה באותה תקופה.{{הערה|בערך האנגלי נאמר שהגרסאות "הוגדרו במשותף" על ידי דרינפלד ואיהרה. הם עבדו במקביל ובאופן בלתי תלוי, ולא בעבודה משותפת: דרינפלד הגדיר את <math>\widehat{GT}</math> ואת הגרסה הפרו-אוניפוטנטית במאמרו מ-1990, ואיהרה חקר את הגרסה הפרו-<math>\ell</math> ואת פעולת גלואה על חבורת הצמות בהרצאתו בקונגרס הבינלאומי של המתמטיקאים (קיוטו, 1990).}}{{הערה|<span dir="ltr">Y. Ihara, Braids, Galois groups, and some arithmetic functions, Proceedings of the International Congress of Mathematicians (Kyoto, 1990), Vol. I, Mathematical Society of Japan, 1991, 99–120.</span>|כיווון=שמאל}}
+
+== קוד ==
+הקוד בודק את היחסים (I) ו-(II) בחבורה החופשית (הבדידה) <math>F_2</math> עבור כמה זוגות <math>(\lambda, f)</math> פשוטים. ההצמדה המרוכבת, <math>(-1, 1)</math>, מקיימת אותם (כי <math>x^{-1}z^{-1}y^{-1} = (yzx)^{-1} = 1</math>), ואילו למשל <math>(3, 1)</math> או <math>(\pm1, [x,y])</math> אינם מקיימים את (II).
+<div dir="ltr"><pre>
+# Drinfeld's defining relations of GT, checked on elements (lambda, f) with f in the discrete free group F_2 = <x, y>
+# (GT itself lives in the profinite completion; here we only test the relations on simple candidates).
+#   (I)   f(x, y) f(y, x) = 1
+#   (II)  f(x, y) x^m f(z, x) z^m f(y, z) y^m = 1,   where x y z = 1 and m = (lambda - 1) / 2
+# Complex conjugation maps to (lambda, f) = (-1, 1).
+def red(w):
+    out = []
+    for g in w:
+        if out and out[-1] == -g:
+            out.pop()
+        else:
+            out.append(g)
+    return out
+
+X, Y = 1, 2
+inv = lambda w: [-g for g in reversed(w)]
+def pw(w, n):
+    return (w * n) if n >= 0 else (inv(w) * (-n))
+x, y = [X], [Y]
+z = inv(red(x + y))                                   # z = (xy)^{-1}, so x y z = 1
+
+def subst(f, a, b):
+    """f is a word in x, y; substitute x -> a, y -> b"""
+    out = []
+    for g in f:
+        out += {X: a, -X: inv(a), Y: b, -Y: inv(b)}[g]
+    return red(out)
+
+def check(lam, f):
+    m = (lam - 1) // 2
+    I = red(subst(f, x, y) + subst(f, y, x))
+    II = red(subst(f, x, y) + pw(x, m) + subst(f, z, x) + pw(z, m) + subst(f, y, z) + pw(y, m))
+    return I == [], II == [], II
+
+show = lambda w: "".join({1: "x", -1: "X", 2: "y", -2: "Y"}[g] for g in w) or "1"
+comm = red(x + y + inv(x) + inv(y))                   # [x, y]
+for lam, f, name in ((1, [], "identity"), (-1, [], "complex conjugation"), (3, [], "lambda = 3, f = 1"),
+                     (-1, comm, "lambda = -1, f = [x,y]"), (1, comm, "lambda = 1, f = [x,y]")):
+    a, b, w = check(lam, f)
+    print("%-24s (I): %-5s (II): %-5s  left side of (II) = %s" % (name, a, b, show(w)))
+print("(capital letters denote inverses)")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+identity                 (I): True  (II): True   left side of (II) = 1
+complex conjugation      (I): True  (II): True   left side of (II) = 1
+lambda = 3, f = 1        (I): True  (II): False  left side of (II) = xYXy
+lambda = -1, f = [x,y]   (I): True  (II): False  left side of (II) = xyXYXYxyyXYx
+lambda = 1, f = [x,y]    (I): True  (II): False  left side of (II) = xyXYYxyXXYxy
+(capital letters denote inverses)
+</pre></div>
+
+== ראו גם ==
+* [[חבורת גלואה]]
+* [[חבורת הצמות]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">B. Fresse, Homotopy of Operads and Grothendieck–Teichmüller Groups, Part 2, Mathematical Surveys and Monographs 217, AMS, 2017.</span>
+* <span dir="ltr">Y. Hoshi, S. Mochizuki, S. Tsujimura, Combinatorial construction of the absolute Galois group of the field of rational numbers, Journal of Mathematical Sciences, the University of Tokyo 32 (2025), 1–125.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת גלואה]]
