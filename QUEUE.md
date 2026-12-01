@@ -998,7 +998,7 @@ Additive number theory:
 - [x] Kummer variety
 - [x] Moduli of abelian varieties
 - [ ] Picard group
-- [ ] Potential good reduction
+- [x] Potential good reduction
 - [ ] Prym variety
 - [ ] Riemann form
 - [ ] Schottky problem
