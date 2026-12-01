@@ -1,0 +1,51 @@
+ב[[מתמטיקה]], '''הדיפרנציאל של נרון''' (באנגלית: '''Néron differential'''), הקרוי על שם אנדרה נרון, הוא בחירה קנונית כמעט של 1-תבנית על [[עקום אליפטי]] או על [[יריעה אבלית]] המוגדרים מעל שדה מקומי או גלובלי. הדיפרנציאל של נרון מתנהג היטב על המודלים המינימליים של נרון.{{הערה|<span dir="ltr">A. Néron, Modèles minimaux des variétés abéliennes sur les corps locaux et globaux, Publications Mathématiques de l'IHÉS 21 (1964), 5–128.</span>|כיווון=שמאל}}
+
+עבור עקום אליפטי מהצורה
+:<math>y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6</math>
+הדיפרנציאל האינווריאנטי הוא
+:<math>\frac{dx}{2y + a_1x + a_3},</math>
+והוא הדיפרנציאל של נרון כאשר המשוואה [[מודל נרון|מינימלית]].{{הערה|בערך באנגלית נכתב שהדיפרנציאל של נרון של כל עקום מהצורה הזו הוא <math>dx/(2y + a_1x + a_3)</math>. הביטוי הזה תלוי במשוואה: תחת החלפת המשתנים <math>x = u^2x' + r</math>, <math>y = u^3y' + su^2x' + t</math> הוא מוכפל ב-<math>u^{-1}</math>. הדיפרנציאל של נרון הוא הדיפרנציאל האינווריאנטי של משוואה מינימלית (מעל <math>\mathbb Z</math> הוא נקבע עד כדי סימן), כלומר זה שמשתרע לחתך שאינו מתאפס של אלומת הדיפרנציאלים על מודל נרון.}}
+
+== קוד ==
+הקוד בודק באופן סימבולי ש-<math>dx/(2y + a_1x + a_3) = dy/(3x^2 + 2a_2x + a_4 - a_1y)</math> לאורך העקום, כלומר שהתבנית הולומורפית גם היכן שהמכנה הראשון מתאפס. אחר כך הוא לוקח את המודל המינימלי של העקום 11a1 ומודלים לא מינימליים שלו <math>a_i \mapsto u^ia_i</math>, ומראה שהמחזור הממשי, המחושב עם הדיפרנציאל האינווריאנטי של כל משוואה, משתנה בגורם <math>u</math>. לכן רק הבחירה במודל מינימלי נותנת נורמליזציה קנונית, כמו זו שבנוסחת בירץ' וסווינרטון-דייר.
+<div dir="ltr"><pre>
+# The invariant differential omega = dx/(2y + a1 x + a3) of a Weierstrass equation.  Under the change of variables
+# x = u^2 x' + r, y = u^3 y' + s u^2 x' + t it becomes omega = u^(-1) omega', so it is canonical only up to the
+# choice of equation; the Neron differential is the one of a *minimal* equation (unique up to a unit, +-1 over Z).
+# Checks: (1) symbolically, dx/(2y + a1x + a3) = dy/(3x^2 + 2a2x + a4 - a1y) on the curve;
+#         (2) the real period of a scaled (non-minimal) model of 11a1 is the minimal one divided by u.
+import sympy as sp
+from cypari2 import Pari
+pari = Pari()
+x, y, a1, a2, a3, a4, a6 = sp.symbols('x y a1 a2 a3 a4 a6')
+F = y ** 2 + a1 * x * y + a3 * y - x ** 3 - a2 * x ** 2 - a4 * x - a6
+# along the curve F = 0:  F_x dx + F_y dy = 0, so dx/F_y = -dy/F_x;  F_y = 2y + a1x + a3, -F_x = 3x^2 + 2a2x + a4 - a1y
+print("dx/(2y+a1x+a3) = dy/(3x^2+2a2x+a4-a1y):",
+      sp.simplify(sp.diff(F, y) - (2 * y + a1 * x + a3)) == 0 and sp.simplify(-sp.diff(F, x) - (3 * x ** 2 + 2 * a2 * x + a4 - a1 * y)) == 0)
+E = pari.ellinit([0, -1, 1, -10, -20])                                # 11a1, a minimal model
+for u in (1, 2, 3, 5):
+    Eu = pari.ellinit([c * u ** i for c, i in zip([0, -1, 1, -10, -20], (1, 2, 3, 4, 6))])   # a_i -> u^i a_i
+    ratio = E.omega()[0] / Eu.omega()[0]
+    print("u=%d: discriminant %s, |minimal discriminant| %s, real period ratio Omega_min / Omega_u = %s"
+          % (u, Eu.disc(), pari.ellminimaldisc(Eu), pari.round(ratio * 10 ** 12) / 10 ** 12))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+dx/(2y+a1x+a3) = dy/(3x^2+2a2x+a4-a1y): True
+u=1: discriminant -161051, |minimal discriminant| 161051, real period ratio Omega_min / Omega_u = 1
+u=2: discriminant -659664896, |minimal discriminant| 161051, real period ratio Omega_min / Omega_u = 2
+u=3: discriminant -85589104491, |minimal discriminant| 161051, real period ratio Omega_min / Omega_u = 3
+u=5: discriminant -39319091796875, |minimal discriminant| 161051, real period ratio Omega_min / Omega_u = 5
+</pre></div>
+
+== ראו גם ==
+* [[מודל נרון]]
+* [[השערת בירץ' וסווינרטון-דייר]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Bosch, W. Lütkebohmert, M. Raynaud, Néron Models, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 21, Springer, 1990.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]

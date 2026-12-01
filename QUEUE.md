@@ -1170,7 +1170,7 @@ Additive number theory:
 - [x] Jacobian curve
 - [ ] Level structure (algebraic geometry)
 - [ ] Moduli stack of elliptic curves
-- [ ] Néron differential
+- [x] Néron differential
 - [ ] Period mapping
 - [x] Tripling-oriented Doche–Icart–Kohel curve
 - [x] Twisted Edwards curve
