@@ -1,0 +1,72 @@
+ב[[תורת המספרים האלגברית]], '''משפט שיקוף''' (באנגלית: '''reflection theorem'''; בגרמנית: '''Spiegelungssatz''') הוא אחד מאוסף משפטים הקושרים בין הגדלים של [[חבורת מחלקות האידיאלים|חבורות מחלקות אידיאלים]] שונות (או חבורות מחלקות קרן), או בין הגדלים של רכיבים איזוטיפיים שונים של חבורת מחלקות.
+
+הדוגמה המקורית היא של ארנסט אדוארד קומר, שהראה שמספר המחלקות של ה[[שדה ציקלוטומי|שדה הציקלוטומי]] <math>\mathbb Q(\zeta_p)</math>, עבור <math>p</math> ראשוני, מתחלק ב-<math>p</math> אם מספר המחלקות של תת-השדה הממשי המקסימלי <math>\mathbb Q(\zeta_p)^+</math> מתחלק ב-<math>p</math>. דוגמה נוספת היא של ארנולד שולץ.{{הערה|<span dir="ltr">A. Scholz, Über die Beziehung der Klassenzahlen quadratischer Körper zueinander, Journal für die reine und angewandte Mathematik 166 (1932), 201–203.</span>|כיווון=שמאל}} גרסה פשוטה של המשפט שלו קובעת שאם 3 מחלק את מספר המחלקות של ה[[שדה ריבועי|שדה הריבועי]] הממשי <math>\mathbb Q(\sqrt d)</math>, אז 3 מחלק גם את מספר המחלקות של השדה הריבועי המדומה <math>\mathbb Q(\sqrt{-3d})</math>. בצורה המדויקת: אם <math>r</math> ו-<math>s</math> הם ה-3-דרגות של חבורות המחלקות של <math>\mathbb Q(\sqrt d)</math> ושל <math>\mathbb Q(\sqrt{-3d})</math>, אז <math>r \le s \le r + 1</math>.
+
+== משפט השיקוף של לאופולדט ==
+שתי התוצאות האלה מוכללות על ידי משפט השיקוף של היינריך-וולפגנג לאופולדט, הקושר בין ה-<math>p</math>-דרגות של רכיבים איזוטיפיים שונים של חבורת המחלקות של שדה מספרים, כמודול מעל חבורת גלואה של הרחבת גלואה.{{הערה|<span dir="ltr">H.-W. Leopoldt, Zur Struktur der l-Klassengruppe galoisscher Zahlkörper, Journal für die reine und angewandte Mathematik 199 (1958), 165–174.</span>|כיווון=שמאל}}
+
+תהי <math>L/K</math> הרחבת גלואה סופית של שדות מספרים, עם חבורה <math>G</math>, שהמעלה שלה זרה ל-<math>p</math>, ונניח ש-<math>L</math> מכיל את שורשי היחידה מסדר <math>p</math>. תהי <math>A</math> תת-חבורת ה-<math>p</math>-סילו של חבורת המחלקות של <math>L</math>. יהי <math>\varphi</math> תו אי-פריק של חוג החבורה <math>\mathbb Q_p[G]</math>, ונסמן ב-<math>A_\varphi</math> את המחובר הישר המתאים של <math>A</math>. לכל <math>\varphi</math> נסמן <math>q = p^{\varphi(1)}</math>, ונגדיר את ה-<math>G</math>-דרגה <math>e_\varphi</math> כמעריך באינדקס
+:<math>[A_\varphi : A_\varphi^p] = q^{e_\varphi}.</math>
+יהי <math>\omega</math> התו של <math>G</math> המוגדר על ידי
+:<math>\zeta^g = \zeta^{\omega(g)} \quad (\zeta \in \mu_p).</math>
+השיקוף <math>\varphi^*</math> מוגדר על ידי
+:<math>\varphi^*(g) = \omega(g)\,\varphi(g^{-1}).</math>
+תהי <math>E</math> חבורת היחידות של <math>L</math>.{{הערה|בערך באנגלית נכתב "חבורת היחידות של K", והתנאי על יחידה ראשונית נוסח עם <math>K(\sqrt[p]\varepsilon)/K</math>. אבל ההרחבה <math>K(\sqrt[p]\varepsilon)</math> היא הרחבת קומר רק אם השדה מכיל את שורשי היחידה מסדר <math>p</math>, וההנחה היא ש-<math>L</math> מכיל אותם; היחידות הן של <math>L</math>, שעליהן <math>G</math> פועלת.}} נאמר ש-<math>\varepsilon</math> '''ראשונית''' אם <math>L(\sqrt[p]\varepsilon)/L</math> אינה מסועפת, ונסמן ב-<math>E_0</math> את חבורת היחידות הראשוניות מודולו <math>E^p</math>. נסמן ב-<math>\delta_\varphi</math> את ה-<math>G</math>-דרגה של רכיב <math>\varphi</math> של <math>E_0</math>.
+
+משפט השיקוף קובע ש-
+:<math>|e_{\varphi^*} - e_\varphi| \le \delta_\varphi.</math>
+
+== הרחבות ==
+הרחבות של משפט השיקוף ניתנו על ידי אוריאט ואוריאט–סאטז', שבהן חבורות המחלקות אינן מותאמות עוד לתווים של חבורת גלואה, אלא לאידיאלים בחוג החבורה. קורודה הכליל את המשפט בכיוון אחר, לטענה על חבורות מחלקות קרן, וזה פותח בהמשך ל"משפט השיקוף T-S" הכללי מאוד של ז'ורז' גרס. קנקיצ'י איוואסאווה נתן גם משפט שיקוף בשפת תורת איוואסאווה.
+
+== קוד ==
+הקוד בודק את משפט השיקוף של שולץ: לכל <math>d < 20000</math> חופשי מריבועים שאינו מתחלק ב-3, הוא מחשב עם PARI את ה-3-דרגה <math>r</math> של חבורת המחלקות של <math>\mathbb Q(\sqrt d)</math> ואת ה-3-דרגה <math>s</math> של <math>\mathbb Q(\sqrt{-3d})</math>, ומוודא ש-<math>r \le s \le r + 1</math>. מופיעים רק שלושת הזוגות <math>(r, s)</math> המותרים.
+<div dir="ltr"><pre>
+# Scholz's reflection theorem: for a squarefree d > 1 with 3 !| d, let r be the 3-rank of the class group of Q(sqrt(d))
+# and s the 3-rank of the class group of Q(sqrt(-3d)).  Then r <= s <= r + 1.
+from collections import Counter
+from cypari2 import Pari
+pari = Pari()
+
+def three_rank(D):
+    cyc = pari.quadclassunit(D)[1]                    # elementary divisors of the class group
+    return sum(1 for c in cyc if int(c) % 3 == 0)
+
+def fund_disc(m):                                     # discriminant of Q(sqrt(m)), m squarefree
+    return m if m % 4 == 1 else 4 * m
+
+pairs = Counter()
+examples = {}
+for d in range(2, 20001):
+    if d % 3 == 0 or not pari.issquarefree(d):
+        continue
+    r, s = three_rank(fund_disc(d)), three_rank(fund_disc(-3 * d))
+    assert r <= s <= r + 1, (d, r, s)
+    pairs[(r, s)] += 1
+    examples.setdefault((r, s), d)
+for (r, s), c in sorted(pairs.items()):
+    d = examples[(r, s)]
+    print("r=%d, s=%d: %5d fields, first d=%d  (Cl(Q(sqrt %d)) = %s, Cl(Q(sqrt -%d)) = %s)"
+          % (r, s, c, d, d, list(pari.quadclassunit(fund_disc(d))[1]), 3 * d, list(pari.quadclassunit(fund_disc(-3 * d))[1])))
+print("r <= s <= r+1 holds for every squarefree d < 20000 with 3 !| d")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+r=0, s=0:  5748 fields, first d=2  (Cl(Q(sqrt 2)) = [], Cl(Q(sqrt -6)) = [2])
+r=0, s=1:  2445 fields, first d=29  (Cl(Q(sqrt 29)) = [], Cl(Q(sqrt -87)) = [6])
+r=1, s=1:   841 fields, first d=79  (Cl(Q(sqrt 79)) = [3], Cl(Q(sqrt -237)) = [6, 2])
+r=1, s=2:    85 fields, first d=1714  (Cl(Q(sqrt 1714)) = [12], Cl(Q(sqrt -5142)) = [6, 6])
+r <= s <= r+1 holds for every squarefree d < 20000 with 3 !| d
+</pre></div>
+
+== ראו גם ==
+* [[חבורת מחלקות האידיאלים]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">G. Gras, Class Field Theory: From Theory to Practice, Springer, 2003.</span>
+* <span dir="ltr">H. Koch, Algebraic Number Theory, Springer, 1997.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

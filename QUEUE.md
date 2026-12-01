@@ -957,7 +957,7 @@ Additive number theory:
 - [x] Local Tate duality
 - [x] Minkowski's bound
 - [x] Neukirch–Uchida theorem
-- [ ] Reflection theorem
+- [x] Reflection theorem
 - [x] Scholz's reciprocity law
 - [ ] Shafarevich–Weil theorem
 - [x] Stark–Heegner theorem
