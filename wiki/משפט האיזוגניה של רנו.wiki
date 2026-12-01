@@ -1,0 +1,44 @@
+ב[[מתמטיקה]], '''משפט האיזוגניה של רנו''' (באנגלית: '''Raynaud's isogeny theorem'''), שהוכיח מישל רנו ב-1985,{{הערה|<span dir="ltr">M. Raynaud, Hauteurs et isogénies, in: L. Szpiro (ed.), Séminaire sur les pinceaux arithmétiques: la conjecture de Mordell, Astérisque 127, Société Mathématique de France, 1985, 199–234.</span>|כיווון=שמאל}} קושר בין גובהי פאלטינגס של שני עקומים אליפטיים [[איזוגניה|איזוגניים]]: אם <math>\varphi: E \to E'</math> איזוגניה ממעלה <math>d</math>, אז
+:<math>|h_F(E) - h_F(E')| \le \tfrac12 \log d.</math>
+(באופן כללי יותר, המשפט חל על יריעות אבליות.) תוצאות מהסוג הזה, שגובה פאלטינגס משתנה רק מעט תחת איזוגניה, הן מרכיב מרכזי בהוכחה של פאלטינגס להשערת מורדל.
+
+== קוד ==
+עבור עקום אליפטי מעל <math>\mathbb Q</math> עם הדיפרנציאל של נרון, <math>h_F(E) = -\tfrac12\log(\text{שטח סריג המחזורים}) + c</math>, עם קבוע <math>c</math> שאינו תלוי ב-<math>E</math>. הקוד מחשב עם PARI את שטחי סריגי המחזורים של שלושת העקומים ממוליך 11 (11a1, 11a2, 11a3), המחוברים בשרשרת של איזוגניות ממעלה 5, ובודק את החסם של רנו. בדוגמה הזו החסם מתקבל בשוויון.
+<div dir="ltr"><pre>
+# Raynaud's isogeny theorem: if phi: E -> E' is an isogeny of degree d, then |h_F(E) - h_F(E')| <= (1/2) log d.
+# For curves over Q with Neron differential omega, h_F(E) = -(1/2) log(area of the period lattice) (+ a constant
+# independent of E), so the difference of Faltings heights is (1/2) log(area(E')/area(E)).
+from math import log
+from cypari2 import Pari
+pari = Pari()
+curves = {"11a1": [0, -1, 1, -10, -20], "11a2": [0, -1, 1, -7820, -263580], "11a3": [0, -1, 1, 0, 0]}
+area = {}
+for name, c in curves.items():
+    E = pari.ellinit(c)
+    w1, w2 = (complex(x) for x in pari.ellperiods(E))
+    area[name] = abs((w1.conjugate() * w2).imag)
+    print("%s: conductor %d, area of period lattice = %.10f" % (name, int(pari.ellglobalred(E)[0]), area[name]))
+for a, b in (("11a1", "11a2"), ("11a3", "11a1"), ("11a3", "11a2")):
+    diff = -0.5 * log(area[b] / area[a])                # h_F(b) - h_F(a)
+    deg = 5 if {a, b} != {"11a3", "11a2"} else 25          # the chain 11a3 -> 11a1 -> 11a2 of 5-isogenies
+    print("h(%s) - h(%s) = %+.6f,  Raynaud bound (1/2) log %d = %.6f,  |difference| / bound = %.4f"
+          % (b, a, diff, deg, 0.5 * log(deg), abs(diff) / (0.5 * log(deg))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+11a1: conductor 11, area of period lattice = 1.8515436235
+11a2: conductor 11, area of period lattice = 0.3703087247
+11a3: conductor 11, area of period lattice = 9.2577181173
+h(11a2) - h(11a1) = +0.804719,  Raynaud bound (1/2) log 5 = 0.804719,  |difference| / bound = 1.0000
+h(11a1) - h(11a3) = +0.804719,  Raynaud bound (1/2) log 5 = 0.804719,  |difference| / bound = 1.0000
+h(11a2) - h(11a3) = +1.609438,  Raynaud bound (1/2) log 25 = 1.609438,  |difference| / bound = 1.0000
+</pre></div>
+
+== ראו גם ==
+* [[איזוגניה]]
+* [[משפט פאלטינגס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]

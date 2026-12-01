@@ -938,7 +938,7 @@ Additive number theory:
 - [ ] Manin obstruction
 - [x] Mazur's control theorem
 - [x] Minimal prime (recreational mathematics)
-- [ ] Miyawaki lift
+- [x] Miyawaki lift
 - [x] Multimagic cube
 - [x] Octic reciprocity
 - [x] Perron number

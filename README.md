@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1226)
+## ערכים (1229)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -131,6 +131,7 @@
 
 * [השערת מנין](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%9E%D7%A0%D7%99%D7%9F.md) – Manin conjecture
 * [חבורת מורדל–וייל](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%9E%D7%95%D7%A8%D7%93%D7%9C%E2%80%93%D7%95%D7%99%D7%99%D7%9C.md) – Mordell–Weil group
+* [חסם מנין](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%A0%D7%99%D7%9F.md)
 * [משפט מורדל–וייל](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%95%D7%A8%D7%93%D7%9C%E2%80%93%D7%95%D7%99%D7%99%D7%9C.md) – Mordell–Weil theorem
 * [פונקציית גובה](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%92%D7%95%D7%91%D7%94.md) – Height function
 
@@ -768,6 +769,7 @@
 * [מוליך של יריעה אבלית](pages/%D7%9E%D7%95%D7%9C%D7%99%D7%9A%20%D7%A9%D7%9C%20%D7%99%D7%A8%D7%99%D7%A2%D7%94%20%D7%90%D7%91%D7%9C%D7%99%D7%AA.md) – Conductor of an abelian variety
 * [מוליך של עקום אליפטי](pages/%D7%9E%D7%95%D7%9C%D7%99%D7%9A%20%D7%A9%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99.md) – Conductor of an elliptic curve
 * [מטריצת האסה–ויט](pages/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA%20%D7%94%D7%90%D7%A1%D7%94%E2%80%93%D7%95%D7%99%D7%98.md) – Hasse–Witt matrix
+* [משפט האיזוגניה של רנו](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%90%D7%99%D7%96%D7%95%D7%92%D7%A0%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%A8%D7%A0%D7%95.md)
 * [משפט האסה על עקומים אליפטיים](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%90%D7%A1%D7%94%20%D7%A2%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md) – Hasse's theorem on elliptic curves
 * [משפט הבקרה של מאזור](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%91%D7%A7%D7%A8%D7%94%20%D7%A9%D7%9C%20%D7%9E%D7%90%D7%96%D7%95%D7%A8.md) – Mazur's control theorem
 * [משפט נגל–לוץ](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A0%D7%92%D7%9C%E2%80%93%D7%9C%D7%95%D7%A5.md) – Nagell–Lutz theorem
@@ -1044,6 +1046,7 @@
 * [הלמה היסודית (תוכנית לנגלנדס)](pages/%D7%94%D7%9C%D7%9E%D7%94%20%D7%94%D7%99%D7%A1%D7%95%D7%93%D7%99%D7%AA%20%28%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA%20%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1%29.md) – Fundamental lemma (Langlands program)
 * [הצגה קוספידלית](pages/%D7%94%D7%A6%D7%92%D7%94%20%D7%A7%D7%95%D7%A1%D7%A4%D7%99%D7%93%D7%9C%D7%99%D7%AA.md) – Cuspidal representation
 * [הרמת החלפת בסיס](pages/%D7%94%D7%A8%D7%9E%D7%AA%20%D7%94%D7%97%D7%9C%D7%A4%D7%AA%20%D7%91%D7%A1%D7%99%D7%A1.md) – Base change lifting
+* [הרמת מיוואקי](pages/%D7%94%D7%A8%D7%9E%D7%AA%20%D7%9E%D7%99%D7%95%D7%95%D7%90%D7%A7%D7%99.md) – Miyawaki lift
 * [השערת גאן–גרוס–פרסאד](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%92%D7%90%D7%9F%E2%80%93%D7%92%D7%A8%D7%95%D7%A1%E2%80%93%D7%A4%D7%A8%D7%A1%D7%90%D7%93.md) – Gan–Gross–Prasad conjecture
 * [התאמת ז'אקה–לנגלנדס](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%96%27%D7%90%D7%A7%D7%94%E2%80%93%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md) – Jacquet–Langlands correspondence
 * [התאמת לנגלנדס הגאומטרית](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1%20%D7%94%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%AA.md) – Geometric Langlands correspondence
