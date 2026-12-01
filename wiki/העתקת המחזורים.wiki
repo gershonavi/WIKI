@@ -1,0 +1,116 @@
+ב[[מתמטיקה]], בתחום הגאומטריה האלגברית, '''העתקת המחזורים''' (באנגלית: '''period mapping''') קושרת משפחות של יריעות קהלר למשפחות של מבני הודג'.
+
+== משפט אהרסמן ==
+יהי <math>f: X \to B</math> מורפיזם הולומורפי שהוא שיקוע (submersion). עבור נקודה <math>b</math> של <math>B</math>, נסמן ב-<math>X_b</math> את הסיב של <math>f</math> מעל <math>b</math>. נקבע נקודה <math>0</math> ב-<math>B</math>. משפט אהרסמן מבטיח שיש סביבה פתוחה קטנה <math>U</math> של <math>0</math> שבה <math>f</math> הופכת לאגד סיבים. כלומר, <math>f^{-1}(U)</math> דיפאומורפית ל-<math>X_0 \times U</math>. בפרט, ההעתקה המורכבת
+:<math>X_b \hookrightarrow f^{-1}(U) \cong X_0 \times U \twoheadrightarrow X_0</math>
+היא דיפאומורפיזם. הדיפאומורפיזם הזה אינו יחיד, משום שהוא תלוי בבחירת הטריוויאליזציה. הטריוויאליזציה נבנית ממסילות חלקות ב-<math>U</math>, ואפשר להראות שמחלקת ההומוטופיה של הדיפאומורפיזם תלויה רק בבחירת מחלקת הומוטופיה של מסילות מ-<math>b</math> ל-<math>0</math>. בפרט, אם <math>U</math> כוויצה, יש דיפאומורפיזם מוגדר היטב עד כדי הומוטופיה.
+
+הדיפאומורפיזם מ-<math>X_b</math> ל-<math>X_0</math> משרה איזומורפיזם של חבורות קוהומולוגיה
+:<math>H^k(X_b, \mathbb Z) \cong H^k(X_b \times U, \mathbb Z) \cong H^k(X_0 \times U, \mathbb Z) \cong H^k(X_0, \mathbb Z),</math>
+ומכיוון שהעתקות הומוטופיות משרות אותה העתקה בקוהומולוגיה, האיזומורפיזם הזה תלוי רק במחלקת ההומוטופיה של המסילה מ-<math>b</math> ל-<math>0</math>.
+
+== העתקות מחזורים מקומיות לא מקוטבות ==
+נניח ש-<math>f</math> פרופרית ושהסיבים <math>X_b</math> הן יריעות קהלר, ונניח ש-<math>U</math> כוויצה. אז יש איזומורפיזם מוגדר היטב בין חבורות הקוהומולוגיה של <math>X_0</math> ושל <math>X_b</math>. האיזומורפיזמים האלה לא ישמרו בדרך כלל על מבני הודג' של <math>X_0</math> ושל <math>X_b</math>, כי הם מושרים מדיפאומורפיזמים ולא מביהולומורפיזמים. נסמן ב-<math>F^pH^k(X_b, \mathbb C)</math> את הצעד ה-<math>p</math>-י בסינון הודג'. מספרי הודג' של <math>X_b</math> שווים לאלה של <math>X_0</math>, ולכן המספר <math>b_{p,k} = \dim F^pH^k(X_b, \mathbb C)</math> אינו תלוי ב-<math>b</math>. העתקת המחזורים היא ההעתקה
+:<math>\mathcal P: U \to F = F_{b_{1,k}, \ldots, b_{k,k}}(H^k(X_0, \mathbb C)),</math>
+כאשר <math>F</math> יריעת הדגלים של שרשראות תתי-מרחבים מממדים <math>b_{p,k}</math> לכל <math>p</math>, השולחת
+:<math>b \mapsto (F^pH^k(X_b, \mathbb C))_p.</math>
+מכיוון ש-<math>X_b</math> יריעת קהלר, סינון הודג' מקיים את יחסי הבילינאריות של הודג'–רימן. הם גוררים ש-
+:<math>H^k(X_b, \mathbb C) = F^pH^k(X_b, \mathbb C) \oplus \overline{F^{k-p+1}H^k(X_b, \mathbb C)}.</math>
+לא כל הדגלים של תתי-מרחבים מקיימים את התנאי הזה. תת-הקבוצה של יריעת הדגלים המקיימת את התנאי נקראת '''תחום המחזורים המקומי הלא מקוטב''' ומסומנת <math>\mathcal D</math>. <math>\mathcal D</math> היא תת-קבוצה פתוחה של יריעת הדגלים <math>F</math>.
+
+== העתקות מחזורים מקומיות מקוטבות ==
+נניח עכשיו לא רק שכל <math>X_b</math> יריעת קהלר, אלא שיש מחלקת קהלר המשתנה באופן הולומורפי ב-<math>b</math>. כלומר, נניח שיש מחלקה <math>\omega</math> ב-<math>H^2(X, \mathbb Z)</math> כך שלכל <math>b</math>, הצמצום <math>\omega_b</math> של <math>\omega</math> ל-<math>X_b</math> הוא מחלקת קהלר. <math>\omega_b</math> קובעת תבנית בילינארית <math>Q</math> על <math>H^k(X_b, \mathbb C)</math> לפי הכלל
+:<math>Q(\xi, \eta) = \int \omega_b^{n-k} \wedge \xi \wedge \eta.</math>
+התבנית הזו משתנה באופן הולומורפי ב-<math>b</math>, ולכן התמונה של העתקת המחזורים מקיימת אילוצים נוספים, שגם הם באים מיחסי הבילינאריות של הודג'–רימן:
+# אורתוגונליות: <math>F^pH^k(X_b, \mathbb C)</math> אורתוגונלי ל-<math>F^{k-p+1}H^k(X_b, \mathbb C)</math> ביחס ל-<math>Q</math>.
+# חיוביות: לכל <math>p + q = k</math>, הצמצום של <math>(-1)^{k(k-1)/2}i^{p-q}Q</math> למחלקות הפרימיטיביות מטיפוס <math>(p, q)</math> חיובי בהחלט.
+'''תחום המחזורים המקומי המקוטב''' הוא תת-הקבוצה של תחום המחזורים המקומי הלא מקוטב שהדגלים שלה מקיימים את התנאים הנוספים האלה. התנאי הראשון סגור, והשני פתוח, ולכן תחום המחזורים המקומי המקוטב הוא תת-קבוצה סגורה מקומית של תחום המחזורים הלא מקוטב ושל יריעת הדגלים <math>F</math>. העתקת המחזורים מוגדרת כמו קודם. גם תחום המחזורים המקומי המקוטב והעתקת המחזורים המקוטבת מסומנים <math>\mathcal D</math> ו-<math>\mathcal P</math>.
+
+== העתקות מחזורים גלובליות ==
+כשמתמקדים רק בהעתקות מחזורים מקומיות, מתעלמים מהמידע שבטופולוגיה של מרחב הבסיס <math>B</math>. העתקות המחזורים הגלובליות נבנות כך שהמידע הזה עדיין זמין. הקושי בבניית העתקות מחזורים גלובליות בא מהמונודרומיה של <math>B</math>: אין עוד מחלקת הומוטופיה יחידה של דיפאומורפיזמים המקשרת את הסיבים <math>X_b</math> ו-<math>X_0</math>. במקום זאת, מחלקות הומוטופיה שונות של מסילות ב-<math>B</math> משרות מחלקות הומוטופיה שונות, אולי, של דיפאומורפיזמים, ולכן איזומורפיזמים שונים, אולי, של חבורות קוהומולוגיה. לכן אין עוד דגל מוגדר היטב לכל סיב; הדגל מוגדר רק עד כדי הפעולה של החבורה היסודית.
+
+במקרה הלא מקוטב, מגדירים את '''חבורת המונודרומיה''' <math>\Gamma</math> כתת-החבורה של <math>\mathrm{GL}(H^k(X_0, \mathbb Z))</math> המורכבת מכל האוטומורפיזמים המושרים על ידי מחלקת הומוטופיה של עקומים ב-<math>B</math> כמו לעיל. יריעת הדגלים היא מנה של חבורת לי בתת-חבורה פרבולית, וחבורת המונודרומיה מוכלת בתת-חבורה אריתמטית של חבורת הלי.{{הערה|בערך באנגלית נכתב שחבורת המונודרומיה ''היא'' תת-חבורה אריתמטית. היא מוכלת בחבורה האריתמטית <math>\mathrm{GL}(H^k(X_0, \mathbb Z))</math> (או בחבורת האוטומורפיזמים של התבנית <math>Q</math> במקרה המקוטב), אבל בדרך כלל היא לא בעלת אינדקס סופי שם, כלומר אינה בעצמה חבורה אריתמטית; למשל, במשפחה שאין לה מונודרומיה היא טריוויאלית.}} '''תחום המחזורים הגלובלי הלא מקוטב''' הוא המנה של תחום המחזורים המקומי הלא מקוטב בפעולה של <math>\Gamma</math> (ולכן זהו אוסף של מחלקות צדדיות כפולות). במקרה המקוטב, דורשים שאיברי חבורת המונודרומיה ישמרו גם על התבנית הבילינארית <math>Q</math>, ותחום המחזורים הגלובלי המקוטב נבנה כמנה ב-<math>\Gamma</math> באותו אופן. בשני המקרים, העתקת המחזורים שולחת נקודה של <math>B</math> למחלקה של סינון הודג' על <math>X_b</math>.
+
+== תכונות ==
+גריפיתס הוכיח שהעתקת המחזורים הולומורפית. משפט הטרנסוורסליות שלו מגביל את הטווח של העתקת המחזורים.
+
+התמונות של העתקות מחזורים הן יריעות קוואזי-פרויקטיביות, משום שהן ניתנות להגדרה o-מינימלית.{{הערה|<span dir="ltr">B. Bakker, Y. Brunebarbe, J. Tsimerman, o-minimal GAGA and a conjecture of Griffiths, Inventiones Mathematicae 232 (2023), 163–228.</span>|כיווון=שמאל}}{{הערה|בערך באנגלית נכתב ש"העתקות מחזורים הן יריעות קוואזי-פרויקטיביות". העתקה אינה יריעה; התוצאה של בקר, ברונבארב וצימרמן (השערה של גריפיתס) היא שהתמונה של העתקת המחזורים היא יריעה קוואזי-פרויקטיבית.}}
+
+== מטריצות מחזורים ==
+אפשר לבטא את סינון הודג' בקואורדינטות בעזרת מטריצות מחזורים. נבחר בסיס <math>\delta_1, \ldots, \delta_r</math> לחלק חסר הפיתול של חבורת ההומולוגיה השלמה ה-<math>k</math>-ית <math>H_k(X, \mathbb Z)</math>. נקבע <math>p</math> ו-<math>q</math> עם <math>p + q = k</math>, ונבחר בסיס <math>\omega_1, \ldots, \omega_s</math> לתבניות ההרמוניות מטיפוס <math>(p, q)</math>. מטריצת המחזורים של <math>X_0</math> ביחס לבסיסים האלה היא המטריצה
+:<math>\Omega = \Big(\int_{\delta_i}\omega_j\Big)_{1 \le i \le r, 1 \le j \le s}.</math>
+האיברים של מטריצת המחזורים תלויים בבחירת הבסיס ובמבנה המרוכב. אפשר לשנות את ה-<math>\delta</math>-ות על ידי בחירת מטריצה <math>\Lambda</math> ב-<math>\mathrm{GL}(r, \mathbb Z)</math>, ואת ה-<math>\omega</math>-ות על ידי בחירת מטריצה <math>A</math> ב-<math>\mathrm{GL}(s, \mathbb C)</math>.{{הערה|בערך באנגלית נכתב <math>\mathrm{SL}(r, \mathbb Z)</math>. בסיסים של <math>H_k(X, \mathbb Z)</math>/פיתול נבדלים זה מזה במטריצות ב-<math>\mathrm{GL}(r, \mathbb Z)</math>, כולל מטריצות עם דטרמיננטה <math>-1</math>; הגבלה ל-<math>\mathrm{SL}</math> מתאימה רק לבסיסים בעלי אוריינטציה קבועה.}} מטריצת מחזורים שקולה ל-<math>\Omega</math> אם אפשר לכתוב אותה כ-<math>A\Omega\Lambda</math> עבור בחירה כלשהי של <math>A</math> ו-<math>\Lambda</math>.
+
+== המקרה של עקומים אליפטיים ==
+נתבונן במשפחת העקומים האליפטיים
+:<math>y^2 = x(x - 1)(x - \lambda),</math>
+כאשר <math>\lambda</math> מספר מרוכב כלשהו שונה מ-0 ומ-1. לסינון הודג' על חבורת הקוהומולוגיה הראשונה של עקום יש שני צעדים, <math>F^0</math> ו-<math>F^1</math>. אבל <math>F^0</math> הוא כל חבורת הקוהומולוגיה, ולכן האיבר המעניין היחיד בסינון הוא <math>F^1</math>, שהוא <math>H^{1,0}</math>, מרחב ה-1-תבניות ההרמוניות ההולומורפיות.
+
+<math>H^{1,0}</math> חד-ממדי, כי העקום אליפטי, ולכל <math>\lambda</math> הוא נפרש על ידי התבנית הדיפרנציאלית <math>\omega = dx/y</math>. כדי למצוא נציגים מפורשים לחבורת ההומולוגיה של העקום, נשים לב שאפשר לייצג את העקום כגרף של הפונקציה הרב-ערכית
+:<math>y = \sqrt{x(x-1)(x-\lambda)}</math>
+על [[ספירת רימן]]. נקודות ההסתעפות של הפונקציה הזו הן 0, 1, <math>\lambda</math> ואינסוף. נעשה שני חתכים, אחד מ-0 ל-1 והשני מ-<math>\lambda</math> לאינסוף. הם ממצים את נקודות ההסתעפות של הפונקציה, ולכן הם חותכים את הפונקציה הרב-ערכית לשני גיליונות חד-ערכיים. נקבע <math>\varepsilon > 0</math> קטן. על אחד הגיליונות, נשרטט את העקום <math>\gamma(t) = 1/2 + (1/2 + \varepsilon)\exp(2\pi it)</math>. עבור <math>\varepsilon</math> קטן מספיק, העקום הזה מקיף את החתך <math>[0, 1]</math> ואינו פוגש את החתך <math>[\lambda, \infty]</math>. עכשיו נשרטט עקום נוסף <math>\delta(t)</math> שמתחיל בגיליון אחד כ-<math>\delta(t) = 1 + 2(\lambda - 1)t</math> עבור <math>0 \le t \le 1/2</math>, וממשיך בגיליון השני כ-<math>\delta(t) = \lambda + 2(1 - \lambda)(t - 1/2)</math> עבור <math>1/2 \le t \le 1</math>. כל אחד מחצאי העקום הזה מחבר את הנקודות 1 ו-<math>\lambda</math> בשני הגיליונות של משטח רימן. ממשפט זייפרט–ואן קמפן, חבורת ההומולוגיה של העקום חופשית מדרגה 2. מכיוון שהעקומים נפגשים בנקודה אחת, <math>1 + \varepsilon</math>, אף אחת ממחלקות ההומולוגיה שלהם אינה כפולה ממש של מחלקת הומולוגיה אחרת, ולכן הן יוצרות בסיס של <math>H_1</math>. מטריצת המחזורים של המשפחה הזו היא לכן
+:<math>\begin{pmatrix}\int_\gamma \omega \\ \int_\delta \omega\end{pmatrix}.</math>
+נסמן את האיבר הראשון של המטריצה ב-<math>A</math>, ואת השני ב-<math>B</math>.
+
+התבנית הבילינארית <math>\sqrt{-1}Q</math> חיובית בהחלט, כי מקומית תמיד אפשר לכתוב את <math>\omega</math> כ-<math>f\,dz</math>, ולכן
+:<math>\sqrt{-1}\int_{X_0}\omega \wedge \bar\omega = \sqrt{-1}\int_{X_0}|f|^2\,dz \wedge d\bar z > 0.</math>
+לפי דואליות פואנקרה, <math>\gamma</math> ו-<math>\delta</math> מתאימים למחלקות קוהומולוגיה <math>\gamma^*</math> ו-<math>\delta^*</math>, שיחד הן בסיס של <math>H^1(X_0, \mathbb Z)</math>. מכאן ש-<math>\omega</math> הוא צירוף לינארי של <math>\gamma^*</math> ו-<math>\delta^*</math>. המקדמים נתונים על ידי הערכת <math>\omega</math> על איברי הבסיס הדואלי <math>\gamma</math> ו-<math>\delta</math>:
+:<math>\omega = A\gamma^* + B\delta^*.</math>
+כשכותבים מחדש את החיוביות של <math>Q</math> במונחים האלה, מתקבל
+:<math>\sqrt{-1}\int_{X_0} A\bar B\gamma^* \wedge \bar\delta^* + \bar AB\bar\gamma^* \wedge \delta^* = \int_{X_0}\operatorname{Im}(2\bar AB\,\bar\gamma^* \wedge \delta^*) > 0.</math>
+מכיוון ש-<math>\gamma^*</math> ו-<math>\delta^*</math> שלמות, הן אינן משתנות בהצמדה. יתרה מזו, מכיוון ש-<math>\gamma</math> ו-<math>\delta</math> נחתכים בנקודה אחת, ונקודה אחת היא יוצר של <math>H_0</math>, מכפלת הכוס של <math>\gamma^*</math> ו-<math>\delta^*</math> היא המחלקה היסודית של <math>X_0</math>. לכן האינטגרל שווה ל-<math>\operatorname{Im}2\bar AB</math>. האינטגרל חיובי ממש, ולכן גם <math>A</math> וגם <math>B</math> שונים מאפס.
+
+אחרי שינוי קנה מידה של <math>\omega</math>, אפשר להניח שמטריצת המחזורים היא <math>(1\ \tau)</math> עבור מספר מרוכב <math>\tau</math> בעל חלק מדומה חיובי ממש. זה מסלק את חוסר היחידות הבא מהפעולה של <math>\mathrm{GL}(1, \mathbb C)</math>. הפעולה של <math>\mathrm{SL}(2, \mathbb Z)</math> היא אז הפעולה הרגילה של [[החבורה המודולרית]] על חצי המישור העליון. לכן תחום המחזורים הוא חצי המישור העליון, והמנה שלו ב-<math>\mathrm{SL}(2, \mathbb Z)</math> היא הישר של <math>j</math>.{{הערה|בערך באנגלית נכתב ש"תחום המחזורים הוא ספירת רימן". תחום המחזורים, מרחב הנקודות <math>\tau</math>, הוא חצי המישור העליון; המנה שלו בחבורה המודולרית איזומורפית לישר המרוכב (דרך <math>j</math>), ורק אחרי הוספת חוד באינסוף מתקבלת ספירת רימן.}} זוהי הפרמטריזציה הרגילה של עקום אליפטי כסריג. ראו גם [[מחסנית המודולים של עקומים אליפטיים]].
+
+== קוד ==
+עבור משפחת לז'נדר <math>y^2 = x(x-1)(x-\lambda)</math>, המחזורים הם (עד כדי גורם משותף) <math>F(\lambda)</math> ו-<math>iF(1 - \lambda)</math>, כאשר <math>F = {}_2F_1(1/2, 1/2; 1; \cdot)</math> [[פונקציה היפרגאומטרית|הפונקציה ההיפרגאומטרית]], ולכן נקודת המחזורים היא <math>\tau(\lambda) = iF(1 - \lambda)/F(\lambda)</math>. הקוד בודק ש-<math>j(\tau(\lambda)) = 256(\lambda^2 - \lambda + 1)^3/(\lambda^2(\lambda - 1)^2)</math>, כלומר שהעתקת המחזורים תואמת את אינווריאנט <math>j</math>. אחר כך הוא ממשיך את המחזורים לאורך לולאה סביב <math>\lambda = 0</math>, בפתרון נומרי של משוואת פיקאר–פוקס <math>\lambda(1 - \lambda)F'' + (1 - 2\lambda)F' - F/4 = 0</math>, ומוצא ש-<math>\tau</math> הופך ל-<math>\tau + 2</math>: המונודרומיה היא המטריצה <math>\begin{pmatrix}1&2\\0&1\end{pmatrix} \in \Gamma(2)</math>.
+<div dir="ltr"><pre>
+# The period map of the Legendre family E_lambda: y^2 = x(x-1)(x-lambda).
+# Its periods are (up to a common factor) F(lambda) and i F(1 - lambda), F = 2F1(1/2, 1/2; 1; .), so the period
+# point is tau(lambda) = i F(1 - lambda) / F(lambda) in the upper half-plane.
+# 1) The period map is compatible with the j-invariant: j(tau(lambda)) = 256 (lambda^2 - lambda + 1)^3 / (lambda^2 (lambda-1)^2).
+# 2) Monodromy: continuing the periods along a loop around lambda = 0 (by solving the Picard-Fuchs equation
+#    lambda(1 - lambda) F'' + (1 - 2 lambda) F' - F/4 = 0) changes tau into tau + 2: the element [1 2; 0 1] of Gamma(2).
+from mpmath import mp, mpc, hyp2f1, kleinj, odefun, exp, pi, diff
+mp.dps = 20
+F = lambda l: hyp2f1(0.5, 0.5, 1, l)
+tau = lambda l: 1j * F(1 - l) / F(l)
+for l in (mpc(0.3, 0.2), mpc(0.7, -0.4), mpc(-0.5, 0.9)):
+    t = tau(l)
+    j_formula = 256 * (l ** 2 - l + 1) ** 3 / (l ** 2 * (l - 1) ** 2)
+    print("lambda = %s: tau = %s, j(tau) / formula = %s" % (mp.nstr(l, 3), mp.nstr(t, 8), mp.nstr(mp.chop(1728 * kleinj(t) / j_formula, 1e-15), 12)))
+
+lam = lambda s: 0.5 * exp(2j * pi * s)                    # a loop around 0, starting and ending at 1/2
+dlam = lambda s: 2j * pi * lam(s)
+def rhs(s, Y):
+    l = lam(s); f, fp = Y[0], Y[1]
+    fpp = (-(1 - 2 * l) * fp + f / 4) / (l * (1 - l))
+    return [fp * dlam(s), fpp * dlam(s)]
+start = []
+for G in (F, lambda l: F(1 - l)):
+    start.append([G(mpc(0.5)), diff(G, mpc(0.5))])
+sol1, sol2 = odefun(rhs, 0, start[0]), odefun(rhs, 0, start[1])
+f1, f2 = sol1(1)[0], sol2(1)[0]
+t0, t1 = 1j * start[1][0] / start[0][0], 1j * f2 / f1
+print("tau before the loop: %s, after: %s, difference: %s" % (mp.nstr(mp.chop(t0, 1e-15), 10), mp.nstr(mp.chop(t1, 1e-15), 10), mp.nstr(mp.chop(t1 - t0, 1e-15), 10)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+lambda = (0.3 + 0.2j): tau = (0.22882456 + 1.1570834j), j(tau) / formula = 1.0
+lambda = (0.7 - 0.4j): tau = (-0.29353227 + 0.83531861j), j(tau) / formula = 1.0
+lambda = (-0.5 + 0.9j): tau = (0.75643963 + 0.96262354j), j(tau) / formula = 1.0
+tau before the loop: (0.0 + 1.0j), after: (2.0 + 1.0j), difference: 2.0
+</pre></div>
+
+== ראו גם ==
+* [[יריעת יעקובי]]
+* [[החבורה המודולרית]]
+* [[מחסנית המודולים של עקומים אליפטיים]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">C. Voisin, Hodge Theory and Complex Algebraic Geometry I, II, Cambridge University Press, 2002–2003.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה אלגברית]]

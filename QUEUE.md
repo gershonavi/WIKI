@@ -1171,7 +1171,7 @@ Additive number theory:
 - [x] Level structure (algebraic geometry)
 - [x] Moduli stack of elliptic curves
 - [x] Néron differential
-- [ ] Period mapping
+- [x] Period mapping
 - [x] Tripling-oriented Doche–Icart–Kohel curve
 - [x] Twisted Edwards curve
 - [x] Twisted Hessian curves
