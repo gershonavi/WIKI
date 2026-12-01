@@ -862,7 +862,7 @@ Additive number theory:
 - [x] 1 − 2 + 4 − 8 + ⋯
 - [x] 1 + 2 + 4 + 8 + ⋯
 - [x] ℓ-adic sheaf
-- [ ] Moy–Prasad filtration
+- [x] Moy–Prasad filtration
 - [x] P-adic exponential function
 - [x] P-adic quantum mechanics
 - [x] P-adically closed field

@@ -1,0 +1,224 @@
+ב[[מתמטיקה]], '''סינון מוי–פרסד''' (באנגלית: '''Moy–Prasad filtration''') הוא משפחה של סינונים של חבורות רדוקטיביות p-אדיות ושל [[אלגברת לי|אלגבראות הלי]] שלהן, שקרויה על שם אלן מוי וגופאל פרסד. המשפחה מתוארת לפי נקודות של [[בניין (מתמטיקה)|בניין ברואה–טיטס]]: כל נקודה של הבניין נותנת סינון אחר. לחלופין, מכיוון שהאיבר הראשון בכל סינון בנקודה של הבניין הוא '''תת-החבורה הפרהורית''' של הנקודה, אפשר לראות בסינון מוי–פרסד סינון של תת-חבורה פרהורית של חבורה רדוקטיבית.
+
+השימוש העיקרי של סינון מוי–פרסד הוא ב[[הצגה (תורת החבורות)|תורת ההצגות]] של חבורות p-אדיות, שבה הוא מגדיר מספר רציונלי שנקרא '''העומק''' של ההצגה. כדי להבין הצגות מעומק <math>r</math> כדאי לחקור את תת-החבורות ה-<math>r</math>-יות של מוי–פרסד. המידע הזה מוביל להבנה טובה יותר של המבנה הכללי של ההצגות, ולהבנה הזאת יש שימושים בתחומים אחרים במתמטיקה, כמו תורת המספרים דרך [[תוכנית לנגלנדס]].
+
+הצגה מפורטת של סינוני מוי–פרסד ושל הנקודות החצי-יציבות הקשורות אליהם נמצאת בפרק 13 של הספר "Bruhat–Tits theory: a new approach" של טאשו קלטה וגופאל פרסד.
+
+== היסטוריה ==
+בעבודתם היסודית על תורת הבניינים הגדירו ברואה וטיטס תת-חבורות שמתאימות לפונקציות קעורות על מערכת השורשים. תת-החבורות האלה הן מקרה פרטי של תת-חבורות מוי–פרסד, שמוגדר כשהחבורה מפוצלת. החידושים העיקריים של מוי ופרסד (1994) היו להכליל את הבנייה של ברואה–טיטס לחבורות כמעט-מפוצלות, ובפרט לטורוסים, ולהשתמש בתת-החבורות כדי לחקור את תורת ההצגות של החבורה הסובבת.
+
+== דוגמאות ==
+הדוגמאות הבאות משתמשות ב[[מספר p-אדי|מספרים הרציונליים ה-p-אדיים]] <math>\mathbb Q_p</math> ובשלמים ה-p-אדיים <math>\mathbb Z_p</math>. קורא שאינו מכיר את החוגים האלה יכול להחליף את <math>\mathbb Q_p</math> במספרים הרציונליים <math>\mathbb Q</math> ואת <math>\mathbb Z_p</math> בשלמים <math>\mathbb Z</math> בלי לאבד את הרעיון העיקרי.
+
+=== החבורה הכפלית ===
+הדוגמה הפשוטה ביותר לחבורה רדוקטיבית p-אדית היא <math>\mathbb Q_p^\times</math>, החבורה הכפלית של המספרים ה-p-אדיים השונים מאפס. מכיוון ש-<math>\mathbb Q_p^\times</math> אבלית, יש לה תת-חבורה פרהורית יחידה, <math>\mathbb Z_p^\times</math>. תת-החבורות של מוי–פרסד של <math>\mathbb Z_p^\times</math> הן '''חבורות היחידות הגבוהות''' <math>U^{(r)}</math>, כאשר לשם פשטות <math>r</math> שלם חיובי:
+:<math>(\mathbb Z_p^\times)_r = 1 + p^r\mathbb Z_p = \{u \in \mathbb Z_p^\times : u \equiv 1 \pmod{p^r}\}.</math>
+אלגברת הלי של <math>\mathbb Q_p^\times</math> היא <math>\mathbb Q_p</math>, ותת-האלגבראות של מוי–פרסד שלה הן ה[[אידיאל (אלגברה)|אידיאלים]] השונים מאפס של <math>\mathbb Z_p</math>:
+:<math>(\mathbb Z_p)_r = p^r\mathbb Z_p = \{p^ra : a \in \mathbb Z_p\}.</math>
+באופן כללי יותר, אם <math>r</math> ממשי חיובי, מגדירים <math>(\mathbb Z_p^\times)_r = \{u : v_p(u - 1) \ge r\}</math> ו-<math>(\mathbb Z_p)_r = \{a : v_p(a) \ge r\}</math>, כלומר בעזרת [[פונקציית הערך השלם|עיגול כלפי מעלה]]:{{הערה|בערך האנגלי ההגדרה ל-<math>r</math> ממשי ניתנת בעזרת הערך השלם התחתון, <math>(\mathbb Z_p)_r = (\mathbb Z_p)_{\lfloor r\rfloor}</math>. זה אינו מתיישב עם ההגדרה הכללית שבהמשך אותו ערך (<math>\{a : \mathrm{val}(a - 1) \ge r\}</math> עבור טורוסים): לפיה <math>(\mathbb Z_p^\times)_{1/2} = 1 + p\mathbb Z_p</math> ולא <math>\mathbb Z_p^\times</math>. העיגול הנכון הוא כלפי מעלה, <math>\lceil r\rceil</math>. גם הטענה שבהמשך אותה פסקה, שתת-החבורה ה-<math>r</math>-ית וה-<math>s</math>-ית שוות כש-<math>s</math> מעט גדול מ-<math>r</math>, נכונה רק כש-<math>r</math> אינו נקודת קפיצה; בנקודות הקפיצה <math>G_{x,r} \ne G_{x,r+}</math>, וזו בדיוק ההגדרה של קפיצה.}}
+:<math>(\mathbb Z_p^\times)_r = (\mathbb Z_p^\times)_{\lceil r\rceil},\qquad (\mathbb Z_p)_r = (\mathbb Z_p)_{\lceil r\rceil}.</math>
+הדוגמה הזאת ממחישה תופעה כללית: אף על פי שסינון מוי–פרסד ממוספר על ידי המספרים הממשיים האי-שליליים, הוא קופץ רק על תת-קבוצה בדידה ומחזורית, כאן המספרים הטבעיים.
+
+=== החבורה הליניארית הכללית ===
+דוגמה חשובה נוספת לחבורה רדוקטיבית p-אדית היא [[החבורה הליניארית הכללית]] <math>\mathrm{GL}_n(\mathbb Q_p)</math>; הדוגמה הזאת מכלילה את הקודמת, כי <math>\mathrm{GL}_1(\mathbb Q_p) = \mathbb Q_p^\times</math>. מכיוון ש-<math>\mathrm{GL}_n(\mathbb Q_p)</math> אינה אבלית (כש-<math>n \ge 2</math>), יש לה אינסוף תת-חבורות פרהוריות. אחת מהן היא <math>\mathrm{GL}_n(\mathbb Z_p)</math>. תת-החבורות של מוי–פרסד של <math>\mathrm{GL}_n(\mathbb Z_p)</math> הן תת-החבורות של האיברים ששווים למטריצת היחידה מודולו חזקות גבוהות של <math>p</math>. במפורש, כש-<math>r</math> שלם חיובי מגדירים
+:<math>\mathrm{GL}_n(\mathbb Z_p)_r = 1 + p^r\mathrm{M}_n(\mathbb Z_p) = \{u \in \mathrm{M}_n(\mathbb Z_p) : u \equiv 1 \pmod{p^r}\},</math>
+כאשר <math>\mathrm{M}_n(\mathbb Z_p)</math> אלגברת המטריצות <math>n \times n</math> עם מקדמים ב-<math>\mathbb Z_p</math>. אלגברת הלי של <math>\mathrm{GL}_n(\mathbb Q_p)</math> היא <math>\mathrm{M}_n(\mathbb Q_p)</math>, ותת-האלגבראות של מוי–פרסד שלה הן המרחבים של המטריצות ששוות למטריצת האפס מודולו חזקות גבוהות של <math>p</math>; כש-<math>r</math> שלם חיובי, <math>\mathrm{M}_n(\mathbb Z_p)_r = p^r\mathrm{M}_n(\mathbb Z_p)</math>. גם כאן, עבור <math>r</math> ממשי חיובי מעגלים כלפי מעלה. בדוגמה הזאת מקובל יותר לסמן את חבורות מוי–פרסד ב-<math>\mathrm{GL}_n(\mathbb Q_p)_{x,r}</math> במקום <math>\mathrm{GL}_n(\mathbb Z_p)_r</math>, כאשר <math>x</math> נקודה (קודקוד) של הבניין של <math>\mathrm{GL}_n(\mathbb Q_p)</math> שתת-החבורה הפרהורית המתאימה לה היא <math>\mathrm{GL}_n(\mathbb Z_p)</math>.
+
+בנקודות אחרות של הבניין הסינון שונה. עבור <math>\mathrm{GL}_2</math>, באמצע הצלע שבין הקודקודים של <math>\mathrm{GL}_2(\mathbb Z_p)</math> ושל <math>\begin{pmatrix}1&0\\0&p\end{pmatrix}\mathrm{GL}_2(\mathbb Z_p)\begin{pmatrix}1&0\\0&p\end{pmatrix}^{-1}</math>, אלגברת הלי מסוננת לפי
+:<math>\mathfrak g_{x,r} = \left\{\begin{pmatrix}a&b\\c&d\end{pmatrix} : v(a), v(d) \ge r,\ v(b) \ge r - \tfrac12,\ v(c) \ge r + \tfrac12\right\}.</math>
+תת-החבורה הפרהורית <math>G_{x,0}</math> היא '''תת-חבורת איווהורי''' (מטריצות הפיכות ב-<math>\mathrm{M}_2(\mathbb Z_p)</math> שמשולשיות עליונות מודולו <math>p</math>), והסינון קופץ בכל חצי-שלם.
+
+== תכונות ==
+אף על פי שסינון מוי–פרסד משמש בדרך כלל לחקר תורת ההצגות של חבורות p-אדיות, אפשר לבנות תת-חבורות מוי–פרסד מעל כל שדה <math>k</math> שהוא הנזלי ובעל הערכה בדידה, לא רק מעל שדה [[שדה מקומי|מקומי]] לא ארכימדי. בפרק הזה ובפרקים הבאים נניח אפוא שהשדה הבסיסי <math>k</math> הנזלי ובעל הערכה בדידה, עם חוג שלמים <math>\mathcal O_k</math>. עם זאת, הקורא מוזמן להניח לשם פשטות ש-<math>k = \mathbb Q_p</math>, ואז <math>\mathcal O_k = \mathbb Z_p</math>.
+
+תהי <math>G</math> חבורה רדוקטיבית מעל <math>k</math>, יהי <math>r \ge 0</math>, ותהי <math>x</math> נקודה של בניין ברואה–טיטס המורחב של <math>G</math>. תת-החבורה ה-<math>r</math>-ית של מוי–פרסד של <math>G(k)</math> ב-<math>x</math> מסומנת <math>G(k)_{x,r}</math>. באופן דומה, תת-אלגברת הלי ה-<math>r</math>-ית של מוי–פרסד של <math>\mathfrak g</math> ב-<math>x</math> מסומנת <math>\mathfrak g_{x,r}</math>; זהו <math>\mathcal O_k</math>-מודול חופשי שפורש את <math>\mathfrak g</math>, כלומר סריג. (למעשה, אפשר להגדיר את אלגברת הלי <math>\mathfrak g_{x,r}</math> גם כש-<math>r \lt 0</math>, אבל לא את החבורה <math>G(k)_{x,r}</math>.)
+
+אולי התכונה הבסיסית ביותר של סינון מוי–פרסד היא שהוא יורד: אם <math>r \le s</math> אז <math>\mathfrak g_{x,r} \supseteq \mathfrak g_{x,s}</math> ו-<math>G(k)_{x,r} \supseteq G(k)_{x,s}</math>. מקובל להגדיר גם את תת-החבורה ואת תת-האלגברה
+:<math>G(k)_{x,r+} := \bigcup_{s \gt r}G(k)_{x,s},\qquad \mathfrak g_{x,r+} := \bigcup_{s \gt r}\mathfrak g_{x,s}.</math>
+המוסכמה הזאת היא רק קיצור סימון, כי לכל <math>r</math> יש <math>\varepsilon \gt 0</math> כך ש-<math>\mathfrak g_{x,r+} = \mathfrak g_{x,r+\varepsilon}</math> ו-<math>G(k)_{x,r+} = G(k)_{x,r+\varepsilon}</math>.
+
+לסינון מוי–פרסד יש התכונות הנוספות הבאות:
+* '''קפיצה''' בסינון היא אינדקס (מספר ממשי אי-שלילי) <math>r</math> כך ש-<math>G(k)_{x,r+} \ne G(k)_{x,r}</math>. קבוצת הקפיצות בדידה ובת מנייה אינסופית.
+* אם <math>r \le s</math>, אז <math>G(k)_{x,s}</math> [[תת-חבורה נורמלית]] של <math>G(k)_{x,r}</math>, ו-<math>\mathfrak g_{x,s}</math> אידיאל של <math>\mathfrak g_{x,r}</math>. מקובל לסמן <math>G(k)_{x,r:s} := G(k)_{x,r}/G(k)_{x,s}</math> ו-<math>\mathfrak g_{x,r:s} := \mathfrak g_{x,r}/\mathfrak g_{x,s}</math> את המנות.
+* המנה <math>G(k)_{x,0:0+}</math> היא חבורה רדוקטיבית מעל שדה השאריות של <math>\mathcal O_k</math>: המנה הרדוקטיבית המקסימלית של הסיב המיוחד של סכמת החבורות מעל <math>\mathcal O_k</math> שמתאימה לתת-החבורה הפרהורית <math>G(k)_{x,0}</math>. בפרט, אם <math>k</math> שדה מקומי לא ארכימדי (כמו <math>\mathbb Q_p</math>), המנה הזאת היא חבורה סופית מטיפוס לי. בדוגמאות שלמעלה: בקודקוד של <math>\mathrm{GL}_2</math> זו <math>\mathrm{GL}_2(\mathbb F_p)</math>, ובאמצע הצלע זו <math>(\mathbb F_p^\times)^2</math>.
+* <math>[G(k)_{x,r}, G(k)_{x,s}] \subseteq G(k)_{x,r+s}</math> ו-<math>[\mathfrak g_{x,r}, \mathfrak g_{x,s}] \subseteq \mathfrak g_{x,r+s}</math>; כאן הסוגריים הראשונים הם ה[[קומוטטור]] והשניים סוגרי לי.
+* לכל אוטומורפיזם <math>\theta</math> של <math>G</math>: <math>\theta(G(k)_{x,r}) = G(k)_{\theta(x),r}</math> ו-<math>d\theta(\mathfrak g_{x,r}) = \mathfrak g_{\theta(x),r}</math>, כאשר <math>d\theta</math> הנגזרת של <math>\theta</math>.
+* לכל יוניפורמייזר <math>\varpi</math> של <math>k</math>: <math>\varpi\mathfrak g_{x,r} = \mathfrak g_{x,r+1}</math> (כשההערכה מנורמלת כך ש-<math>v(\varpi) = 1</math>).
+
+תחת הנחות טכניות מסוימות על <math>G</math> מתקיימת תכונה חשובה נוספת. לפי תכונת הקומוטטור, המנה <math>G(k)_{x,r:s}</math> אבלית אם <math>0 \lt r \le s \le 2r</math>. במקרה הזה יש איזומורפיזם קנוני <math>\mathfrak g_{x,r:s} \cong G(k)_{x,r:s}</math>, שנקרא '''איזומורפיזם מוי–פרסד''' (עבור <math>\mathrm{GL}_n</math> הוא נתון על ידי <math>X \mapsto 1 + X</math>). ההנחה הטכנית הדרושה לקיום האיזומורפיזם היא ש-<math>G</math> '''מתונה''' (tame), כלומר מתפצלת מעל הרחבה מסועפת במתינות של השדה הבסיסי <math>k</math>. אם ההנחה לא מתקיימת, <math>\mathfrak g_{x,r:s}</math> ו-<math>G(k)_{x,r:s}</math> לא בהכרח איזומורפיות.
+
+== עומק של הצגה ==
+אפשר להשתמש בסינון מוי–פרסד כדי להגדיר אינווריאנט מספרי חשוב של הצגה חלקה <math>(\pi, V)</math> של <math>G(k)</math>, '''העומק''' של ההצגה: זהו המספר הקטן ביותר <math>r</math> כך שלנקודה <math>x</math> כלשהי בבניין של <math>G</math> יש וקטור שונה מאפס ב-<math>V</math> שנשמר על ידי <math>G(k)_{x,r+}</math>. למשל, קרקטר של <math>\mathbb Q_p^\times</math> שהמוליך שלו <math>p^n</math>, <math>n \ge 1</math>, הוא מעומק <math>n - 1</math>, וקרקטרים לא מסועפים ומסועפים במתינות הם מעומק 0.
+
+בהמשך למאמר שבו הגדירו את הסינון, מוי ופרסד הוכיחו משפט מבנה ל[[הצגה קוספידלית|הצגות סופר-קוספידליות]] מעומק אפס. תהי <math>x</math> נקודה בפאה מינימלית של הבניין של <math>G</math> (קודקוד), כלומר תת-החבורה הפרהורית <math>G(k)_{x,0}</math> היא תת-חבורה פרהורית מקסימלית. המנה <math>G(k)_{x,0:0+}</math> היא חבורה סופית מטיפוס לי. תהי <math>\tau</math> ההרמה ל-<math>G(k)_{x,0}</math> של הצגה של המנה הזאת שהיא קוספידלית במובן של הריש-צ'נדרה (ראו גם תורת דליין–לוסטיג). המייצב <math>G(k)_x</math> של <math>x</math> ב-<math>G(k)</math> מכיל את <math>G(k)_{x,0}</math> כתת-חבורה נורמלית מאינדקס סופי. תהי <math>\rho</math> הצגה אי-פריקה של <math>G(k)_x</math> שהצמצום שלה ל-<math>G(k)_{x,0}</math> מכיל את <math>\tau</math> כתת-הצגה. אז ההשראה הקומפקטית של <math>\rho</math> ל-<math>G(k)</math> היא הצגה סופר-קוספידלית מעומק אפס. יתרה מזו, כל הצגה סופר-קוספידלית מעומק אפס איזומורפית להצגה מהצורה הזאת.
+
+במקרה המתון, התאמת לנגלנדס המקומית צפויה לשמור על העומק, כאשר העומק של פרמטר לנגלנדס מוגדר בעזרת סינון המספור העליון על חבורת וייל.
+
+== בנייה ==
+אף על פי שהגדרנו את <math>x</math> כנקודה בבניין המורחב של <math>G</math>, מתברר שתת-החבורה <math>G(k)_{x,r}</math> תלויה רק בתמונה של <math>x</math> בבניין המצומצם, ולכן לא מאבדים דבר אם חושבים על <math>x</math> כעל נקודה בבניין המצומצם. התיאור שלהלן של הבנייה הולך בעקבות המאמר של יו על מודלים חלקים.
+
+=== טורוסים ===
+מכיוון ש[[טורוס אלגברי|טורוסים אלגבריים]] הם סוג מסוים של חבורות רדוקטיביות, תורת סינון מוי–פרסד חלה גם עליהם. מתברר שהבנייה של תת-חבורות מוי–פרסד לחבורה רדוקטיבית כללית נשענת על הבנייה לטורוסים, ולכן מתחילים במקרה ש-<math>G = T</math> טורוס. מכיוון שהבניין המצומצם של טורוס הוא נקודה, יש רק בחירה אחת של <math>x</math>, ונשמיט אותו מהסימון: <math>T(k)_r := T(k)_{x,r}</math>.
+
+ראשית, נניח ש-<math>T</math> הוא צמצום וייל של <math>\mathbb G_m</math> לאורך הרחבה ספרבילית סופית <math>\ell</math> של <math>k</math>, כך ש-<math>T(k) = \ell^\times</math>. במקרה הזה מגדירים את <math>T(k)_r</math> כקבוצת האיברים <math>a \in \ell^\times</math> שעבורם <math>\mathrm{val}_k(a - 1) \ge r</math>, כאשר <math>\mathrm{val}_k: \ell \to \mathbb R</math> ההרחבה היחידה של ההערכה של <math>k</math> ל-<math>\ell</math>.
+
+טורוס נקרא '''מושרה''' אם הוא מכפלה ישרה של מספר סופי של טורוסים מהסוג שבפסקה הקודמת. תת-החבורה ה-<math>r</math>-ית של מוי–פרסד של טורוס מושרה מוגדרת כמכפלה של תת-החבורות ה-<math>r</math>-יות של הגורמים.
+
+שנית, נניח ש-<math>r = 0</math> ו-<math>T</math> טורוס כלשהו. אז <math>T(k)_0</math> מוגדרת כקבוצת הנקודות השלמות של [[מודל נרון]] (מטיפוס lft) של <math>T</math>. ההגדרה הזאת מתלכדת עם הקודמת כש-<math>T</math> טורוס מושרה.
+
+מתברר שכל טורוס אפשר לשכן בטורוס מושרה. כדי להגדיר את תת-החבורות של מוי–פרסד של טורוס כללי <math>T</math>, בוחרים שיכון של <math>T</math> בטורוס מושרה <math>S</math> ומגדירים <math>T(k)_r := T(k)_0 \cap S(k)_r</math>. הבנייה אינה תלויה בבחירת הטורוס המושרה ובבחירת השיכון.
+
+=== חבורות רדוקטיביות ===
+לשם פשטות, נתאר תחילה את הבנייה של <math>G(k)_{x,r}</math> במקרה ש-<math>G</math> מפוצלת, ואחר כך נעיר על ההגדרה הכללית.
+
+יהי <math>T</math> טורוס מפוצל מקסימלי של <math>G</math> שהדירה שלו מכילה את <math>x</math>, ותהי <math>\Phi</math> מערכת השורשים של <math>G</math> ביחס ל-<math>T</math>. לכל <math>\alpha \in \Phi</math>, תהי <math>U_\alpha</math> תת-חבורת השורש של <math>G</math> המתאימה ל-<math>\alpha</math>. כחבורה מופשטת <math>U_\alpha</math> איזומורפית ל-<math>\mathbb G_a</math>, אף על פי שאין איזומורפיזם קנוני. הנקודה <math>x</math> קובעת, לכל שורש <math>\alpha</math>, הערכה חיבורית <math>v_{\alpha,x}: U_\alpha(k) \to \mathbb R</math>. מגדירים <math>U_\alpha(k)_{x,r} := \{u \in U_\alpha(k) : v_{\alpha,x}(u) \ge r\}</math>. לבסוף, תת-החבורה <math>G(k)_{x,r}</math> מוגדרת כתת-החבורה של <math>G(k)</math> שנוצרת על ידי תת-החבורות <math>U_\alpha(k)_{x,r}</math> עבור <math>\alpha \in \Phi</math> ועל ידי <math>T(k)_r</math>. (בדוגמת אמצע הצלע של <math>\mathrm{GL}_2</math>: <math>v_{\alpha,x}</math> של השורש העליון היא <math>v(b) + \tfrac12</math>, ושל השורש התחתון <math>v(c) - \tfrac12</math>.)
+
+אם <math>G</math> אינה מפוצלת, תת-החבורה <math>G(k)_{x,r}</math> מוגדרת בעזרת ירידה לא מסועפת מהמקרה הכמעט-מפוצל, תעלול סטנדרטי בתורת ברואה–טיטס. במפורש, קודם מכלילים את ההגדרה שלמעלה מהמקרה המפוצל למקרה הכמעט-מפוצל, בעזרת מערכת השורשים היחסית. משם אפשר להגדיר את תת-החבורה לכל <math>G</math> על ידי מעבר להרחבה הלא מסועפת המקסימלית <math>k^{\mathrm{nr}}</math> של <math>k</math>, שדה שמעליו כל חבורה רדוקטיבית, ובפרט <math>G</math>, כמעט-מפוצלת (משפט של שטיינברג), ולקיחת נקודות השבת של חבורת מוי–פרסד הזאת תחת חבורת גלואה של <math>k^{\mathrm{nr}}</math> מעל <math>k</math>.
+
+=== סכמות חבורות ===
+לחבורה <math>G</math> מעל <math>k</math> יש הרבה יותר מבנה מאשר לחבורה <math>G(k)</math> של הנקודות הרציונליות שלה: הראשונה היא [[יריעה אלגברית]], והשנייה רק חבורה מופשטת. לכן יש יתרונות טכניים רבים לעבודה לא רק עם החבורה המופשטת <math>G(k)</math> אלא גם עם היריעה <math>G</math>. באופן דומה, אף על פי שתיארנו את <math>G(k)_{x,r}</math> כחבורה מופשטת, תת-חבורה מסוימת של <math>G(k)</math>, רצוי ש-<math>G(k)_{x,r}</math> תהיה חבורת הנקודות השלמות של סכמת חבורות <math>G_{x,r}</math> מעל חוג השלמים, כך ש-<math>G(k)_{x,r} = G_{x,r}(\mathcal O_k)</math>. ואכן, אפשר לבנות סכמת חבורות <math>G_{x,r}</math> כזו.
+
+=== אלגבראות לי ===
+תהי <math>\mathfrak g</math> אלגברת הלי של <math>G</math>. בתהליך דומה לזה של חבורות רדוקטיביות, כלומר על ידי הגדרת סינוני מוי–פרסד על אלגברת הלי של טורוס ועל אלגברת הלי של חבורת שורש, מגדירים את אלגבראות הלי של מוי–פרסד <math>\mathfrak g_{x,r}</math> של <math>\mathfrak g</math>. אלה <math>\mathcal O_k</math>-מודולים חופשיים, כלומר <math>\mathcal O_k</math>-סריגים במרחב הווקטורי <math>\mathfrak g</math> מעל <math>k</math>. כש-<math>r \ge 0</math>, מתברר ש-<math>\mathfrak g_{x,r}</math> היא פשוט אלגברת הלי של סכמת החבורות <math>G_{x,r}</math> מעל <math>\mathcal O_k</math>.
+
+=== קבוצת האינדקסים ===
+הגדרנו את סינון מוי–פרסד בנקודה <math>x</math> כממוספר על ידי קבוצת המספרים הממשיים <math>\mathbb R</math>. מקובל להרחיב מעט את קבוצת האינדקסים, לקבוצה <math>\widetilde{\mathbb R}</math> שמורכבת מ-<math>\mathbb R</math> ומסמלים פורמליים <math>r+</math> עם <math>r \in \mathbb R</math>. חושבים על <math>r+</math> כעל גדול באופן אינפיניטסימלי מ-<math>r</math>, ומרחיבים את הסינון למקרה הזה על ידי <math>G(k)_{x,r+} := \bigcup_{s \gt r}G(k)_{x,s}</math>. מכיוון שההערכה על <math>k</math> בדידה, יש <math>\varepsilon \gt 0</math> כך ש-<math>G(k)_{x,r+} = G(k)_{x,r+\varepsilon}</math>.
+
+== דוגמה חישובית ==
+הקוד בודק, עבור <math>\mathrm{GL}_2(\mathbb Q_3)</math> (בספירה מודולו <math>3^3</math>), את הסינון בקודקוד ובאמצע צלע:
+# את הגדלים של <math>G_{x,r}</math> עבור <math>r = 0, \tfrac12, 1, \tfrac32, 2</math> ואת האינדקסים: בקודקוד הסינון קופץ רק בשלמים, <math>G_{x,0:0+} = \mathrm{GL}_2(\mathbb F_3)</math> מסדר 48 ואחר כך האינדקס <math>3^4</math>; באמצע הצלע הסינון קופץ בכל חצי-שלם, <math>G_{x,0:0+} = (\mathbb F_3^\times)^2</math> מסדר 4 ואחר כך האינדקס <math>3^2</math>;
+# את תכונת הקומוטטור <math>[G_{x,r}, G_{x,s}] \subseteq G_{x,r+s}</math> על מטריצות אקראיות, ואת <math>p\,\mathfrak g_{x,r} \subseteq \mathfrak g_{x,r+1}</math>;
+# שההגדרה <math>\{u : v(u - 1) \ge r\}</math> נותנת עיגול כלפי מעלה (ראו את הערת השוליים);
+# שקרקטר של <math>\mathbb Z_p^\times</math> בעל מוליך <math>p^n</math> הוא מעומק <math>n - 1</math>.
+
+<div dir="ltr"><pre>
+# סינון מוי–פרסד עבור GL_2(Q_p): בנקודה הקודקודית ובאמצע צלע של הבניין
+from fractions import Fraction as Fr
+from itertools import product
+from math import ceil
+import random
+
+def v(a, p, N):
+    """הערכה p-אדית של שלם מודולו p^N (N עבור 0)"""
+    a %= p**N
+    if a == 0: return N
+    k = 0
+    while a % p == 0: a //= p; k += 1
+    return k
+
+# g_{x,r}: חסמים תחתונים להערכות של a, b, c, d (מקדמי המטריצה)
+def lower(x, r):
+    if x == "vertex":   # GL_2(Z_p): כל המקדמים בהערכה >= r
+        return [r, r, r, r]
+    else:               # אמצע צלע (נקודת איווהורי): b ב-r - 1/2, c ב-r + 1/2
+        h = Fr(1, 2)
+        return [r, r - h, r + h, r]
+
+def in_lattice(m, x, r, p, N):
+    return all(v(e, p, N) >= ceil(lb) for e, lb in zip(m, lower(x, r)))
+
+def in_group(m, x, r, p, N):
+    a, b, c, d = m
+    if r == 0:
+        if (a*d - b*c) % p == 0: return False
+        return in_lattice(m, x, 0, p, N)
+    return in_lattice((a - 1, b, c, d - 1), x, r, p, N)
+
+p, N = 3, 3
+mats = list(product(range(p**N), repeat=4))
+for x in ["vertex", "edge"]:
+    steps = [Fr(k, 2) for k in range(0, 5)]
+    sizes = [sum(1 for m in mats if in_group(m, x, r, p, N)) for r in steps]
+    idx = [sizes[i] // sizes[i+1] for i in range(len(steps) - 1)]
+    print(f"{x}: |G_r mod p^{N}| for r = 0, 1/2, ..., 2:", sizes)
+    print(f"{x}: indices [G_r : G_(r+1/2)]:", idx)
+print("vertex: G_(0:0+) = GL_2(F_3) of order", (p*p - 1)*(p*p - p), "; then index p^4 =", p**4, "at each integer jump")
+print("edge:   G_(0:0+) = (F_3^*)^2 of order", (p - 1)**2, "; then index p^2 =", p**2, "at each half-integer jump")
+
+# תכונת הקומוטטור [G_r, G_s] ⊆ G_(r+s), נבדקת על מטריצות אקראיות מודולו p^N
+def mul(A, B, M):
+    a, b, c, d = A; e, f, g, h = B
+    return ((a*e + b*g) % M, (a*f + b*h) % M, (c*e + d*g) % M, (c*f + d*h) % M)
+def inv(A, M):
+    a, b, c, d = A
+    det = pow((a*d - b*c) % M, -1, M)
+    return ((d*det) % M, (-b*det) % M, (-c*det) % M, (a*det) % M)
+random.seed(2)
+M = p**N
+for x in ["vertex", "edge"]:
+    for (r, s) in [(Fr(1, 2), Fr(1, 2)), (Fr(1, 2), Fr(1)), (Fr(1), Fr(1))]:
+        G_r = [m for m in random.sample(mats, 60000) if in_group(m, x, r, p, N)][:200]
+        G_s = [m for m in random.sample(mats, 60000) if in_group(m, x, s, p, N)][:200]
+        ok = all(in_group(mul(mul(A, B, M), mul(inv(A, M), inv(B, M), M), M), x, r + s, p, N)
+                 for A in G_r[:40] for B in G_s[:40])
+        print(f"{x}: [G_{r}, G_{s}] in G_{r+s}:", ok)
+
+# כפל ביוניפורמייזר מזיז את הסינון ב-1: p g_(x,r) = g_(x,r+1)
+for x in ["vertex", "edge"]:
+    ok = all(in_lattice(tuple(p*e for e in m), x, r + 1, p, N)
+             for r in [Fr(0), Fr(1, 2)] for m in mats[:20000] if in_lattice(m, x, r, p, N))
+    print(f"{x}: p * g_(x,r) inside g_(x,r+1):", ok)
+
+# הגדרה עם עיגול כלפי מעלה: {u : v(u - 1) >= r} = 1 + p^ceil(r) Z_p
+for r in [Fr(1, 2), Fr(1), Fr(3, 2)]:
+    print(f"r = {r}: {{u in Z_p^*: v(u-1) >= r}} = 1 + p^{ceil(r)} Z_p   (floor would give 1 + p^{int(r)} Z_p)")
+
+# העומק של קרקטר של Z_p^* בעל מוליך p^n הוא n - 1 (עבור n >= 1)
+def char_conductor(order_div, p, n):
+    """קרקטר מסדר נתון על (Z/p^n)^*, דרך יוצר; מחזיר את המוליך"""
+    import cmath
+    g = next(a for a in range(2, p**n) if all(pow(a, (p-1)*p**(n-1)//q, p**n) != 1 for q in [2, 3, 5, 7] if ((p-1)*p**(n-1)) % q == 0))
+    phi = (p - 1) * p**(n - 1)
+    dlog = {pow(g, k, p**n): k for k in range(phi)}
+    chi = lambda a: dlog[a % p**n] * order_div % phi
+    for m in range(0, n + 1):
+        if all(chi(u) == 0 for u in range(1, p**n) if u % p and (u - 1) % p**m == 0):
+            return m
+for (p, n, d) in [(3, 1, 1), (3, 2, 1), (3, 3, 1), (3, 3, 3), (5, 2, 1)]:
+    c = char_conductor(d, p, n)
+    print(f"character of (Z/{p}^{n})^* (power {d} of a faithful one): conductor {p}^{c}, depth {max(c - 1, 0)}")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+vertex: |G_r mod p^3| for r = 0, 1/2, ..., 2: [314928, 6561, 6561, 81, 81]
+vertex: indices [G_r : G_(r+1/2)]: [48, 1, 81, 1]
+edge: |G_r mod p^3| for r = 0, 1/2, ..., 2: [78732, 19683, 2187, 243, 27]
+edge: indices [G_r : G_(r+1/2)]: [4, 9, 9, 9]
+vertex: G_(0:0+) = GL_2(F_3) of order 48 ; then index p^4 = 81 at each integer jump
+edge:   G_(0:0+) = (F_3^*)^2 of order 4 ; then index p^2 = 9 at each half-integer jump
+vertex: [G_1/2, G_1/2] in G_1: True
+vertex: [G_1/2, G_1] in G_3/2: True
+vertex: [G_1, G_1] in G_2: True
+edge: [G_1/2, G_1/2] in G_1: True
+edge: [G_1/2, G_1] in G_3/2: True
+edge: [G_1, G_1] in G_2: True
+vertex: p * g_(x,r) inside g_(x,r+1): True
+edge: p * g_(x,r) inside g_(x,r+1): True
+r = 1/2: {u in Z_p^*: v(u-1) >= r} = 1 + p^1 Z_p   (floor would give 1 + p^0 Z_p)
+r = 1: {u in Z_p^*: v(u-1) >= r} = 1 + p^1 Z_p   (floor would give 1 + p^1 Z_p)
+r = 3/2: {u in Z_p^*: v(u-1) >= r} = 1 + p^2 Z_p   (floor would give 1 + p^1 Z_p)
+character of (Z/3^1)^* (power 1 of a faithful one): conductor 3^1, depth 0
+character of (Z/3^2)^* (power 1 of a faithful one): conductor 3^2, depth 1
+character of (Z/3^3)^* (power 1 of a faithful one): conductor 3^3, depth 2
+character of (Z/3^3)^* (power 3 of a faithful one): conductor 3^2, depth 1
+character of (Z/5^2)^* (power 1 of a faithful one): conductor 5^2, depth 1
+</pre></div>
+
+== ראו גם ==
+* [[תת-חבורת קונגרואנציה]]
+* [[הצגה קוספידלית]]
+* [[מודל נרון]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">F. Bruhat, J. Tits, Groupes réductifs sur un corps local, Publications Mathématiques de l'IHÉS 41 (1972), 5–251.</span>
+* <span dir="ltr">A. Moy, G. Prasad, Unrefined minimal K-types for p-adic groups, Inventiones Mathematicae 116 (1994), 393–408.</span>
+* <span dir="ltr">A. Moy, G. Prasad, Jacquet functors and unrefined minimal K-types, Commentarii Mathematici Helvetici 71 (1996), 98–121.</span>
+* <span dir="ltr">J.-K. Yu, Smooth models associated to concave functions in Bruhat–Tits theory, in: Autour des schémas en groupes III, Panoramas et Synthèses 47, SMF, 2015, 227–258.</span>
+* <span dir="ltr">J. Hakim, F. Murnaghan, Distinguished tame supercuspidal representations, International Mathematics Research Papers 2008.</span>
+* <span dir="ltr">T. Kaletha, G. Prasad, Bruhat–Tits Theory: A New Approach, New Mathematical Monographs 44, Cambridge University Press, 2023.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת ההצגות]]
+[[קטגוריה:תורת המספרים]]
