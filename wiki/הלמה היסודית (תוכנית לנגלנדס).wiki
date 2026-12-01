@@ -1,0 +1,92 @@
+בתורה המתמטית של [[תבנית אוטומורפית|תבניות אוטומורפיות]], '''הלמה היסודית''' (באנגלית: '''Fundamental lemma''') קושרת בין אינטגרלי מסלול על חבורה רדוקטיבית מעל שדה מקומי לבין אינטגרלי מסלול יציבים על ה[[חבורה אנדוסקופית|חבורות האנדוסקופיות]] שלה. [[רוברט לנגלנדס]] שיער אותה ב-1983, במהלך פיתוח [[תוכנית לנגלנדס]]. ז'ראר לומון ונגו באו צ'או הוכיחו את הלמה היסודית במקרה של החבורות האוניטריות, ואחר כך הוכיח אותה נגו (2010) לחבורות רדוקטיביות כלליות,{{הערה|<span dir="ltr">B. C. Ngô, Le lemme fondamental pour les algèbres de Lie, Publications Mathématiques de l'IHÉS 111 (2010), 1–169.</span>|כיווון=שמאל}} בהתבסס על סדרה של רדוקציות חשובות שעשה ז'אן-לו ולדשפורגר למקרה של אלגבראות לי. המגזין Time הכליל את ההוכחה של נגו ברשימת עשר התגליות המדעיות החשובות של 2009, וב-2010 קיבל נגו על ההוכחה את [[מדליית פילדס]].
+
+== מוטיבציה והיסטוריה ==
+לנגלנדס התווה אסטרטגיה להוכחת השערות הפונקטוריאליות המקומיות והגלובליות בעזרת נוסחת העקבה של ארתור–סלברג, אבל כדי שהגישה תעבוד, הצדדים הגאומטריים של נוסחאות העקבה של חבורות שונות צריכים להיות קשורים באופן מסוים. הקשר הזה הוא בצורת זהויות בין אינטגרלי מסלול על חבורות רדוקטיביות <math>G</math> ו-<math>H</math> מעל שדה מקומי לא-ארכימדי <math>F</math>, כאשר החבורה <math>H</math>, הנקראת חבורה אנדוסקופית של <math>G</math>, נבנית מ-<math>G</math> ומנתונים נוספים.
+
+המקרה הראשון שנחקר היה <math>G = \mathrm{SL}_2</math> (לבס ולנגלנדס, 1979). לנגלנדס ודיאנה שלסטד פיתחו אחר כך (1987) את המסגרת הכללית לתורת ההעברה האנדוסקופית, וניסחו השערות מפורשות. אבל במשך שני העשורים הבאים הושגה רק התקדמות חלקית בהוכחת הלמה היסודית. מייקל האריס כינה אותה "צוואר בקבוק המגביל את ההתקדמות בשורה של שאלות אריתמטיות". לנגלנדס עצמו כתב על מקורות האנדוסקופיה שלא הלמה היסודית כשלעצמה היא הקריטית לתורה האנליטית של תבניות אוטומורפיות ולאריתמטיקה של [[יריעת שימורה|יריעות שימורה]], אלא נוסחת העקבה היציבה, הרדוקציה של נוסחת העקבה עצמה לנוסחאות העקבה היציבות של החבורה ושל חבורותיה האנדוסקופיות, וייצוב נוסחת גרותנדיק–לפשץ; ושאף אחד מאלה אינו אפשרי בלי הלמה היסודית, והיעדרה הפך התקדמות לכמעט בלתי אפשרית במשך יותר מעשרים שנה.
+
+== הניסוח ==
+הלמה היסודית קובעת שאינטגרל מסלול <math>O</math> בחבורה <math>G</math> שווה לאינטגרל מסלול יציב <math>SO</math> בחבורה אנדוסקופית <math>H</math>, עד כדי גורם העברה <math>\Delta</math>:
+:<math>SO_{\gamma_H}(1_{K_H}) = \Delta(\gamma_H, \gamma_G)\, O^\kappa_{\gamma_G}(1_{K_G}),</math>
+כאשר:
+* <math>F</math> שדה מקומי;
+* <math>G</math> חבורה לא-מסועפת מעל <math>F</math>, כלומר חבורה רדוקטיבית קוואזי-מפוצלת מעל <math>F</math> המתפצלת מעל הרחבה לא-מסועפת של <math>F</math>;
+* <math>H</math> חבורה אנדוסקופית לא-מסועפת של <math>G</math> המתאימה ל-<math>\kappa</math>;
+* <math>K_G</math> ו-<math>K_H</math> תת-חבורות קומפקטיות מקסימליות היפר-מיוחדות של <math>G</math> ושל <math>H</math>, כלומר, בקירוב, תת-החבורות של הנקודות עם מקדמים בחוג השלמים של <math>F</math>;
+* <math>1_{K_G}</math> ו-<math>1_{K_H}</math> הפונקציות המציינות שלהן;
+* <math>\Delta(\gamma_H, \gamma_G)</math> גורם העברה, ביטוי אלמנטרי מסוים התלוי ב-<math>\gamma_H</math> וב-<math>\gamma_G</math>;
+* <math>\gamma_H</math> ו-<math>\gamma_G</math> איברים של <math>H</math> ושל <math>G</math> בהתאמה, המייצגים מחלקות צמידות יציבות, כך שהמחלקה היציבה ב-<math>G</math> היא ההעברה של המחלקה היציבה ב-<math>H</math>;{{הערה|בערך האנגלי כתוב "<math>\gamma_H</math> ו-<math>\gamma_G</math> הם איברים של <math>G</math> ושל <math>H</math>", בסדר הפוך; <math>\gamma_H</math> הוא איבר של <math>H</math> ו-<math>\gamma_G</math> איבר של <math>G</math>.}}
+* <math>\kappa</math> קרקטר של חבורת מחלקות הצמידות בתוך המחלקה היציבה של <math>\gamma_G</math>;
+* <math>SO</math> ו-<math>O</math> אינטגרלי מסלול יציבים ואינטגרלי מסלול, התלויים בפרמטרים שלהם.
+
+== גישות ==
+שלסטד (1982) הוכיחה את הלמה היסודית לשדות ארכימדיים. ולדשפורגר (1991) אימת את הלמה היסודית לחבורות הליניאריות הכלליות. קוטוויץ (1992) ובלסיוס ורוגבסקי (1992) אימתו כמה מקרים שלה לחבורות אוניטריות תלת-ממדיות. הייל (1997) ווייסאואר (2009) אימתו אותה לחבורות הסימפלקטיות והסימפלקטיות הכלליות <math>\mathrm{Sp}_4</math>, <math>\mathrm{GSp}_4</math>.
+
+מאמר של מארק גורסקי, רוברט קוטוויץ ורוברט מקפרסון הצביע על כך שאפשר לפרש אינטגרלי מסלול כספירת נקודות על סיבי ספרינגר אפיניים מעל שדות סופיים. יתרה מזו, אפשר לחשב את האינטגרלים האלה באופן שתלוי רק בשדה השאריות של <math>F</math>, ואפשר לצמצם את הבעיה לגרסת אלגברת הלי של אינטגרלי המסלול. הבעיה נוסחה מחדש במונחי סיבי ספרינגר של חבורות אלגבריות. מעגל הרעיונות הזה קשור להשערת הטוהר: גורסקי, קוטוויץ ומקפרסון נתנו הוכחה מותנית לטורוסים לא-מסועפים בהתבסס על ההשערה, ולומון נתן הוכחה מותנית לחבורות אוניטריות. לומון ונגו (2008) הוכיחו אז את הלמה היסודית לחבורות אוניטריות, בעזרת פיברציית היצ'ין שהציג נגו (2006), שהיא אנלוג גאומטרי מופשט של מערכת היצ'ין מהגאומטריה האלגברית המרוכבת.
+
+ולדשפורגר (2006) הראה עבור אלגבראות לי שהמקרה של שדות פונקציות גורר את הלמה היסודית מעל כל השדות המקומיים, וולדשפורגר (2008) הראה שהלמה היסודית לאלגבראות לי גוררת את הלמה היסודית לחבורות.
+
+== קוד ==
+הקוד בודק את הלמה היסודית במקרה הראשון, <math>G = \mathrm{SL}_2</math> מעל <math>\mathbb Q_3</math> וטורוס אליפטי לא-מסועף, בספירת סריגים על עץ ברוהה–טיטס. עבור <math>\gamma = 1 + 3^n\sqrt{-1}</math>, אינטגרל המסלול של <math>1_{\mathrm{GL}_2(\mathbb Z_3)}</math> סופר את קודקודי העץ שנשמרים על ידי <math>\gamma</math>, ואינטגרל המסלול המסובב <math>O^\kappa</math> שוקל קודקוד במרחק <math>k</math> מהקודקוד הסטנדרטי ב-<math>(-1)^k</math>. הקוד מוצא שהקודקודים הנשמרים הם בדיוק כדור ברדיוס <math>n</math>, ושמתקיים <math>O^\kappa = (-1)^n 3^n</math>; עם גורם ההעברה <math>\Delta = (-1)^n 3^{-n}</math> מתקבל <math>\Delta O^\kappa = 1</math>, שהוא אינטגרל המסלול היציב על הטורוס.
+<div dir="ltr"><pre>
+# The fundamental lemma for SL_2 and an unramified elliptic torus, by counting lattices on the Bruhat-Tits tree.
+# F = Q_p, E = F(sqrt(-1)) unramified (p = 3 mod 4), gamma = a + b p^n sqrt(-1) with a, b units, so v(gamma - conj gamma) = n.
+# The orbital integral of 1_{GL_2(Z_p)} counts the gamma-stable lattice classes (vertices of the tree fixed by gamma);
+# the kappa-orbital integral weights a vertex at distance k from the standard one by (-1)^k.  Prediction:
+#   fixed vertices = ball of radius n:  O = 1 + sum_{k=1}^{n} (p+1) p^(k-1),     O^kappa = (-1)^n p^n,
+# so that with the transfer factor Delta = (-1)^n p^(-n) one gets Delta * O^kappa = 1 = SO on the torus (the lemma).
+def lattices_at_distance(k, p):
+    """sublattices L of Z_p^2 with Z_p^2 / L cyclic of order p^k (the vertices at distance k), in Hermite form:
+    L = span{(p^a, 0), (x, p^c)} with a + c = k, 0 <= x < p^a, and L not inside p Z_p^2."""
+    out = []
+    for a in range(k + 1):
+        c = k - a
+        for x in range(p ** a):
+            if a > 0 and c > 0 and x % p == 0:
+                continue                       # contained in p Z_p^2 (not cyclic quotient)
+            out.append((a, x, c))
+    return out
+
+def stable(L, g, p, N):
+    a, x, c = L
+    # basis columns v1 = (p^a, 0), v2 = (x, p^c); gamma v must lie in L: solve v = s v1 + t v2 with s, t p-integral
+    for v in ((p ** a, 0), (x, p ** c)):
+        w = (g[0][0] * v[0] + g[0][1] * v[1], g[1][0] * v[0] + g[1][1] * v[1])
+        if w[1] % (p ** c):                    # t = w1 / p^c must be integral
+            return False
+        t = w[1] // p ** c
+        if (w[0] - t * x) % (p ** a):          # s = (w0 - t x) / p^a must be integral
+            return False
+    return True
+
+p = 3
+for n in (1, 2, 3):
+    a, b = 1, 1
+    g = ((a, -b * p ** n), (b * p ** n, a))   # multiplication by gamma on E = Q_p + Q_p sqrt(-1)
+    counts = [sum(stable(L, g, p, 0) for L in lattices_at_distance(k, p)) for k in range(n + 3)]
+    O = sum(counts)
+    Ok = sum((-1) ** k * c for k, c in enumerate(counts))
+    print("n = %d: fixed vertices at distance k = 0..%d: %s;  O = %d (predicted %d), O^kappa = %d = (-1)^n p^n: %s"
+          % (n, n + 2, counts, O, 1 + sum((p + 1) * p ** (k - 1) for k in range(1, n + 1)), Ok, Ok == (-1) ** n * p ** n))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n = 1: fixed vertices at distance k = 0..3: [1, 4, 0, 0];  O = 5 (predicted 5), O^kappa = -3 = (-1)^n p^n: True
+n = 2: fixed vertices at distance k = 0..4: [1, 4, 12, 0, 0];  O = 17 (predicted 17), O^kappa = 9 = (-1)^n p^n: True
+n = 3: fixed vertices at distance k = 0..5: [1, 4, 12, 36, 0, 0];  O = 53 (predicted 53), O^kappa = -27 = (-1)^n p^n: True
+</pre></div>
+
+== ראו גם ==
+* [[חבורה אנדוסקופית]]
+* [[תוכנית לנגלנדס]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">W. Casselman, Langlands' fundamental lemma for SL(2), 2009.</span>
+* <span dir="ltr">J.-F. Dat, Lemme fondamental et endoscopie, une approche géométrique, d'après Gérard Laumon et Ngô Bao Châu, Séminaire Bourbaki 940, 2004.</span>
+* <span dir="ltr">M. Goresky, R. Kottwitz, R. MacPherson, Homology of affine Springer fibers in the unramified case, Duke Mathematical Journal 121 (2004), 509–561.</span>
+* <span dir="ltr">T. C. Hales, The fundamental lemma for Sp(4), Proceedings of the AMS 125 (1997), 301–308.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות אוטומורפיות]]

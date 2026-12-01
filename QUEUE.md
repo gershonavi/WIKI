@@ -801,7 +801,7 @@ Additive number theory:
 - [x] Zeisel number
 - [x] Zimmert set
 - [x] Endoscopic group
-- [ ] Fundamental lemma (Langlands program)
+- [x] Fundamental lemma (Langlands program)
 - [x] Geometric Langlands correspondence
 - [x] Hecke eigensheaf
 - [x] Kirillov model
