@@ -1,0 +1,69 @@
+ב[[מתמטיקה]], '''נוסחת גרותנדיק–אוג–שפרביץ'''' (באנגלית: '''Grothendieck–Ogg–Shafarevich formula''') מתארת את [[מאפיין אוילר|מאפיין אוילר]] של עקום שלם עם מקדמים ביריעה אבלית או באלומה ניתנת לבנייה, במונחים של נתונים מקומיים הכוללים את מוליך סוואן. אין לבלבל אותה עם קריטריון נרון–אוג–שפרביץ'. אנדרו אוג (1962) ואיגור שפרביץ' (1961) הוכיחו את הנוסחה עבור יריעות אבליות עם הסתעפות מתונה מעל עקומים, ואלכסנדר גרותנדיק הרחיב את הנוסחה לאלומות ניתנות לבנייה מעל עקום.{{הערה|<span dir="ltr">A. Grothendieck, Formule d'Euler–Poincaré en cohomologie étale, SGA 5, Exposé X, Lecture Notes in Mathematics 589, Springer, 1977, formula 7.2.</span>|כיווון=שמאל}}{{הערה|<span dir="ltr">M. Raynaud, Caractéristique d'Euler–Poincaré d'un faisceau et cohomologie des variétés abéliennes, Séminaire Bourbaki, exposé 286, 1965.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+נניח ש-<math>F</math> אלומה ניתנת לבנייה מעל עקום פרויקטיבי חלק <math>C</math> מגנוס <math>g</math>, מדרגה <math>n</math> מחוץ לקבוצה סופית <math>X</math> של נקודות שבהן הגבעול שלה הוא 0. אז
+:<math>\chi(C, F) = n(2 - 2g) - \sum_{x \in X} \left(n + \mathrm{Sw}_x(F)\right),</math>
+כאשר <math>\mathrm{Sw}_x</math> מוליך סוואן בנקודה <math>x</math>. כאשר ההסתעפות מתונה בכל הנקודות, מוליכי סוואן מתאפסים, והנוסחה נעשית טופולוגית לגמרי, כמו הנוסחה של רימן–הורוביץ. האיבר <math>n + \mathrm{Sw}_x(F)</math> הוא [[מוליך ארטין]] המקומי (עבור אלומה שהגבעול שלה ב-<math>x</math> הוא 0).
+
+== קוד ==
+הקוד בודק את הנוסחה על <math>C = \mathbb P^1</math> מעל <math>\mathbb F_5</math> עבור שתי אלומות מדרגה 1 שהגבעולים שלהן מתאפסים על קבוצה סופית <math>X</math>:
+* אלומת ארטין–שרייר <math>\mathcal L_\psi(f)</math>, עבור פולינום <math>f</math> ממעלה <math>d</math> זרה ל-<math>p</math>: <math>X = \{\infty\}</math> ו-<math>\mathrm{Sw}_\infty = d</math>, ולכן <math>\chi = 2 - (1 + d) = 1 - d</math>;
+* אלומת קומר <math>\mathcal L_\chi(f)</math> עם תו ריבועי, עבור <math>f</math> חופשי מריבועים ממעלה אי-זוגית <math>d</math>: <math>X</math> הוא שורשי <math>f</math> ו-<math>\infty</math>, ההסתעפות מתונה, ולכן <math>\chi = 2 - (d + 1) = 1 - d</math>.
+בשני המקרים <math>H^0_c = H^2_c = 0</math>, ולכן פונקציית ה-L <math>L(T) = \exp\left(\sum_n S_n T^n/n\right)</math>, כאשר <math>S_n</math> הוא [[סכום אקספוננציאלי|סכום התו]] מעל <math>\mathbb F_{5^n}</math>, היא פולינום ממעלה <math>-\chi = d - 1</math>. הקוד מחשב את <math>S_1, \dots, S_{d+2}</math> ואת מקדמי <math>L(T)</math>: המקדמים מעבר למעלה <math>d - 1</math> מתאפסים, והמקדם העליון בערכו המוחלט <math>5^{(d-1)/2}</math>, כפי שצופות השערות וייל.
+<div dir="ltr"><pre>
+# Grothendieck-Ogg-Shafarevich on C = P^1 over F_p for two rank-1 sheaves, with zero stalks on a finite set X:
+#  * Artin-Schreier sheaf L_psi(f), f a polynomial of degree d prime to p: X = {oo}, Sw_oo = d, so
+#      chi = 1*(2 - 0) - (1 + d) = 1 - d,  i.e.  dim H^1_c = d - 1;
+#  * Kummer sheaf L_chi(f), chi quadratic, f squarefree of odd degree d: X = roots of f and oo, tame (Sw = 0), so
+#      chi = 2 - (d + 1) = 1 - d.
+# In both cases the L-function  L(T) = exp(sum_n S_n T^n / n),  S_n = sum over F_(p^n) of the character sum,
+# is a polynomial of degree -chi = d - 1.  The code computes S_1, ..., S_(d+2) and the coefficients of L(T).
+import cmath
+from cypari2 import Pari
+pari = Pari()
+p = 5
+
+def sums(f, kind, nmax):
+    out = []
+    for n in range(1, nmax + 1):
+        g = pari.ffgen(p ** n, 'a'); r = pari.ffprimroot(g)
+        S, x = 0, 0 * g
+        for i in range(p ** n):
+            v = pari.subst(f, 'x', x)
+            if kind == "AS":
+                S += cmath.exp(2j * cmath.pi * int(pari.trace(v)) / p)
+            elif v != 0:
+                S += 1 if pari.issquare(v) else -1
+            x = r ** i
+        out.append(S)
+    return out
+
+def L_coeffs(S):
+    # power series exp(sum S_n T^n / n), via c_0 = 1, k c_k = sum_{j=1..k} S_j c_(k-j)
+    c = [1]
+    for k in range(1, len(S) + 1):
+        c.append(sum(S[j - 1] * c[k - j] for j in range(1, k + 1)) / k)
+    return c
+
+for kind, f in (("AS", "x^3 + x"), ("AS", "x^4 + 2*x"), ("Kummer", "x^3 + x + 1"), ("Kummer", "x^5 + 3*x + 1")):
+    F = pari(f); d = int(pari.poldegree(F))
+    c = L_coeffs(sums(F, kind, d + 2))
+    mags = ["%.4f" % abs(z) for z in c]
+    print("%-7s f = %-11s predicted deg L = %d;  |coefficients of L(T)|: %s" % (kind, f, d - 1, ", ".join(mags)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+AS      f = x^3 + x     predicted deg L = 2;  |coefficients of L(T)|: 1.0000, 1.3820, 5.0000, 0.0000, 0.0000, 0.0000
+AS      f = x^4 + 2*x   predicted deg L = 3;  |coefficients of L(T)|: 1.0000, 1.1756, 2.6287, 11.1803, 0.0000, 0.0000, 0.0000
+Kummer  f = x^3 + x + 1 predicted deg L = 2;  |coefficients of L(T)|: 1.0000, 3.0000, 5.0000, 0.0000, 0.0000, 0.0000
+Kummer  f = x^5 + 3*x + 1 predicted deg L = 4;  |coefficients of L(T)|: 1.0000, 0.0000, 0.0000, 0.0000, 25.0000, 0.0000, 0.0000, 0.0000
+</pre></div>
+
+== ראו גם ==
+* [[מוליך ארטין]]
+* [[נוסחת מאפיין אוילר המקומית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה אלגברית]]
