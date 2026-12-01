@@ -1013,7 +1013,7 @@ Additive number theory:
 - [x] André–Oort conjecture
 - [x] Approximation in algebraic groups
 - [ ] Arakelov theory
-- [ ] Arithmetic surface
+- [x] Arithmetic surface
 - [x] Bombieri–Lang conjecture
 - [ ] Field of definition
 - [x] Height zeta function
