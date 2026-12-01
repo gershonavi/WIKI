@@ -954,7 +954,7 @@ Additive number theory:
 - [x] Gross–Koblitz formula
 - [x] Hasse–Arf theorem
 - [x] Hermite–Minkowski theorem
-- [ ] Local Tate duality
+- [x] Local Tate duality
 - [x] Minkowski's bound
 - [ ] Neukirch–Uchida theorem
 - [ ] Reflection theorem
