@@ -851,7 +851,7 @@ Additive number theory:
 - [ ] Maass–Selberg relations
 - [x] Maass–Shimura operator
 - [x] Modular unit
-- [ ] Overconvergent modular form
+- [x] Overconvergent modular form
 - [ ] Paramodular group
 - [x] Q-expansion principle
 - [x] Rankin–Cohen bracket

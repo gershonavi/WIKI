@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1211)
+## ערכים (1212)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1111,6 +1111,7 @@
 * [תבנית מודולרית הולומורפית חלשה](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20%D7%94%D7%95%D7%9C%D7%95%D7%9E%D7%95%D7%A8%D7%A4%D7%99%D7%AA%20%D7%97%D7%9C%D7%A9%D7%94.md) – Weakly holomorphic modular form
 * [תבנית מודולרית כמעט-הולומורפית](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20%D7%9B%D7%9E%D7%A2%D7%98-%D7%94%D7%95%D7%9C%D7%95%D7%9E%D7%95%D7%A8%D7%A4%D7%99%D7%AA.md) – Almost holomorphic modular form
 * [תבנית מודולרית מדומה](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20%D7%9E%D7%93%D7%95%D7%9E%D7%94.md) – Mock modular form
+* [תבנית מודולרית מתכנסת-על](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20%D7%9E%D7%AA%D7%9B%D7%A0%D7%A1%D7%AA-%D7%A2%D7%9C.md) – Overconvergent modular form
 * [תבנית מודולרית של זיגל](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%96%D7%99%D7%92%D7%9C.md) – Siegel modular form
 * [תבנית עצמית](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%A2%D7%A6%D7%9E%D7%99%D7%AA.md) – Eigenform
 * [תבנית שפיץ](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%A9%D7%A4%D7%99%D7%A5.md) – Cusp form
