@@ -995,7 +995,7 @@ Additive number theory:
 - [ ] Grothendieck–Ogg–Shafarevich formula
 - [ ] Jacobian variety
 - [x] Kuga fiber variety
-- [ ] Kummer variety
+- [x] Kummer variety
 - [ ] Moduli of abelian varieties
 - [ ] Picard group
 - [ ] Potential good reduction
