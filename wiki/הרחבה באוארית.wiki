@@ -1,0 +1,71 @@
+ב[[מתמטיקה]], בתחום [[תורת המספרים האלגברית]], '''הרחבה באוארית''' (באנגלית: '''Bauerian extension''') היא הרחבת שדות של [[שדה מספרים]] אלגברי, המאופיינת על ידי האידיאלים הראשוניים בעלי דרגת אינרציה 1 בהרחבה.
+
+עבור הרחבה ממעלה סופית <math>L/K</math> של שדה מספרים <math>K</math>, מגדירים את <math>P(L/K)</math> כקבוצת הראשוניים <math>\mathfrak p</math> של <math>K</math> שיש להם גורם <math>\mathfrak P</math> בעל דרגת אינרציה 1 (כלומר, לשדה השאריות של <math>\mathfrak P</math> יש אותו סדר כמו לשדה השאריות של <math>\mathfrak p</math>).
+
+'''משפט באואר''' קובע שאם <math>M/K</math> הרחבת גלואה ממעלה סופית, אז <math>P(M/K) \supseteq P(L/K)</math> אם ורק אם <math>M \subseteq L</math>. בפרט, הרחבות גלואה ממעלה סופית <math>N</math> של <math>K</math> מאופיינות על ידי קבוצת האידיאלים הראשוניים המתפצלים לחלוטין ב-<math>N</math>.
+
+הרחבה <math>F/K</math> נקראת '''באוארית''' אם היא מקיימת את משפט באואר: לכל הרחבה סופית <math>L</math> של <math>K</math>, מתקיים <math>P(F/K) \supseteq P(L/K)</math> אם ורק אם <math>L</math> מכיל תת-שדה איזומורפי ל-<math>F</math> מעל <math>K</math>. כל הרחבות השדות ממעלה לכל היותר 4 מעל <math>\mathbb Q</math> הן באואריות.{{הערה|name=nark|1=<span dir="ltr">W. Narkiewicz, Elementary and Analytic Theory of Algebraic Numbers, 2nd ed., Springer, 1990.</span>|כיווון=שמאל}}
+
+דוגמה להרחבה שאינה באוארית היא השדה <math>F = \mathbb Q(\alpha)</math> הנוצר על ידי שורש <math>\alpha</math> של <math>2x^5 - 32x + 1</math>, שחבורת גלואה של סגור גלואה שלו היא <math>S_5</math>.{{הערה|בערך האנגלי הדוגמה מתוארת כ"הרחבת הגלואה של <math>\mathbb Q</math> על ידי השורשים של <math>2x^5 - 32x + 1</math>". אבל לפי משפט באואר עצמו, כל הרחבת גלואה היא באוארית. ההרחבה שאינה באוארית היא השדה ממעלה 5 הנוצר על ידי '''שורש אחד''' של הפולינום (שאינו הרחבת גלואה); ראו את ההסבר והקוד שלמטה.}}{{הערה|name=nark}} הסיבה: לתת-החבורה <math>H = \langle (1\,2\,3), (1\,2)(4\,5)\rangle \cong S_3</math> של <math>S_5</math> כל איבר משמר נקודה, אבל אין לה נקודת שבת משותפת. לכן לשדה השבת <math>L</math> שלה (ממעלה 20) מתקיים <math>P(L/\mathbb Q) \subseteq P(F/\mathbb Q)</math> (לפי משפט הצפיפות של צ'בוטרב), אבל <math>L</math> אינו מכיל אף צמוד של <math>F</math>.
+
+== קוד ==
+הקוד בודק עם PARI שחבורת גלואה של <math>2x^5 - 32x + 1</math> היא <math>S_5</math>, ובודק בחישוב על התמורות את הטענות על תת-החבורה <math>H</math>: כל איבר שלה (וכל צמוד של איבר שלה) משמר נקודה, ואין לה נקודת שבת משותפת. לבסוף הוא משווה את שיעור הראשוניים שמודולו להם יש לפולינום שורש לצפיפות שמשפט צ'בוטרב נותן, <math>1 - 44/120</math> (44 האיברים של <math>S_5</math> ללא נקודת שבת הם 24 מחזורי-5 ו-20 איברים מסוג <math>(2,3)</math>).
+<div dir="ltr"><pre>
+# Bauerian extensions.  P(L/Q) = primes with a degree-one factor in L.  By Chebotarev, for a field L with Galois closure
+# group G, the set P(L/Q) is determined (up to density 0) by the conjugacy classes of G meeting H_L = Gal(Lbar/L).
+# For F = Q(alpha), alpha a root of 2x^5 - 32x + 1 with Galois group S_5, H_F is a point stabilizer S_4.
+# The subgroup H = <(1 2 3), (1 2)(4 5)> (isomorphic to S_3) has every element fixing a point, but no common fixed
+# point: its fixed field L (degree 20) satisfies P(L) inside P(F), yet contains no conjugate of F.  So F is not Bauerian.
+from itertools import permutations
+from cypari2 import Pari
+pari = Pari()
+
+f = pari('2*x^5 - 32*x + 1')
+print("Galois group of 2x^5 - 32x + 1:", pari.polgalois(f), "(order 120, i.e. S_5)")
+
+def compose(a, b):                       # (a o b)(i) = a(b(i)), permutations of 0..4 as tuples
+    return tuple(a[b[i]] for i in range(5))
+def generate(gens):
+    G = {tuple(range(5))}
+    frontier = list(G)
+    while frontier:
+        x = frontier.pop()
+        for g in gens:
+            y = compose(g, x)
+            if y not in G:
+                G.add(y); frontier.append(y)
+    return G
+c3 = (1, 2, 0, 3, 4)                     # (1 2 3) on 0-based points
+dbl = (1, 0, 2, 4, 3)                    # (1 2)(4 5)
+H = generate([c3, dbl])
+has_fixed = lambda g: any(g[i] == i for i in range(5))
+print("|H| =", len(H), "| every element of H fixes a point:", all(has_fixed(g) for g in H),
+      "| common fixed point:", [i for i in range(5) if all(g[i] == i for g in H)])
+# P(L) inside P(F) <=> every element of S_5 conjugate into H fixes a point (i.e. lies in a conjugate of S_4)
+S5 = list(permutations(range(5)))
+inv = lambda g: tuple(sorted(range(5), key=lambda i: g[i]))
+conj_H = {compose(compose(s, h), inv(s)) for s in S5 for h in H}
+print("all conjugates of elements of H have a fixed point (so P(L) is contained in P(F)):", all(has_fixed(g) for g in conj_H))
+# numerical illustration: primes where f has a root mod p have density = 1 - (24 five-cycles + 20 elements of type (2,3))/120
+ps = [int(p) for p in pari.primes(3000) if int(p) > 2]
+frac = sum(1 for p in ps if len(pari.polrootsmod(f, p)) > 0) / len(ps)
+print("fraction of primes p < %d with a root of f mod p: %.3f (Chebotarev: 1 - 44/120 = %.3f)" % (ps[-1], frac, 1 - 44 / 120))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Galois group of 2x^5 - 32x + 1: [120, -1, 5, "S5"] (order 120, i.e. S_5)
+|H| = 6 | every element of H fixes a point: True | common fixed point: []
+all conjugates of elements of H have a fixed point (so P(L) is contained in P(F)): True
+fraction of primes p < 27449 with a root of f mod p: 0.639 (Chebotarev: 1 - 44/120 = 0.633)
+</pre></div>
+
+== ראו גם ==
+* [[משפט הצפיפות של צ'בוטרב]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">H. Koch, Algebraic Number Theory, Encyclopaedia of Mathematical Sciences 62, Springer, 1997, p. 86.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

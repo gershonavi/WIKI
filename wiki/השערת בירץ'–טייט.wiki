@@ -1,0 +1,62 @@
+ב[[מתמטיקה]], ובפרט בתורת K האלגברית, '''השערת בירץ'–טייט''' (באנגלית: '''Birch–Tate conjecture''') היא השערה שהציעו בריאן ג'ון בירץ' וג'ון טייט, הקושרת את החבורה <math>K_2</math> של שדה מספרים ל[[פונקציית זטא של דדקינד|פונקציית הזטא של דדקינד]] שלו.{{הערה|<span dir="ltr">J. T. Tate, Symbols in arithmetic, in: Actes du Congrès International des Mathématiciens (Nice, 1970), Tome 1, Gauthier-Villars, Paris, 1971, 201–211.</span>|כיווון=שמאל}}
+
+== הניסוח ==
+החבורה <math>K_2</math> של חוג השלמים <math>\mathcal O_F</math> של שדה מספרים <math>F</math> היא המרכז של חבורת שטיינברג של <math>\mathcal O_F</math>; היא סופית, וידועה גם בשם '''הגרעין המתון''' (tame kernel) של <math>F</math>.{{הערה|בערך האנגלי נאמר ש"החבורה <math>K_2</math> של שדה מספרים <math>F</math> מוגדרת כמרכז של חבורת שטיינברג של חוג השלמים של <math>F</math>". החבורה שמוגדרת כך היא <math>K_2(\mathcal O_F)</math>, שהיא הגרעין המתון והיא סופית; החבורה <math>K_2(F)</math> של השדה עצמו אינסופית. ההשערה עוסקת ב-<math>K_2(\mathcal O_F)</math>.}} השערת בירץ'–טייט קושרת את הסדר של החבורה הזו (מספר איבריה) לערך של פונקציית הזטא של דדקינד <math>\zeta_F</math>.
+
+ליתר דיוק, יהי <math>F</math> שדה מספרים ממשי לחלוטין, ויהי <math>N = w_2(F)</math> השלם החיובי הגדול ביותר שעבורו חבורת גלואה של ההרחבה של <math>F</math> על ידי שורש היחידה מסדר <math>N</math> היא 2-חבורה אבלית אלמנטרית. אז ההשערה קובעת ש-
+:<math>\#K_2(\mathcal O_F) = |N \cdot \zeta_F(-1)|.</math>
+
+== מצב ההשערה ==
+התקדמות בהשערה הושגה כתוצאה מעבודה בתורת איוואסאווה, ובפרט מההוכחות שניתנו ל"השערה המרכזית של תורת איוואסאווה" (מאזור וויילס; ויילס לשדות ממשיים לחלוטין), שנותנות את ההשערה פרט לחלק ה-2. את החלק ה-2 השלימו רוגנס ווייבל לשדות אבליים, בעזרת תוצאות של ווֹבוֹדסקי.
+
+== קוד ==
+הקוד מחשב את אגף ימין של ההשערה עבור <math>\mathbb Q</math> ועבור כמה שדות ריבועיים ממשיים: הוא מחשב את <math>w_2(F)</math> מההגדרה (חבורת גלואה של <math>F(\zeta_N)/F</math> היא הגרעין של הקרקטר הריבועי של <math>F</math> על <math>(\mathbb Z/N)^\times</math>, כאשר המוליך של <math>F</math> מחלק את <math>N</math>, ובודקים אם המעריך שלה מחלק 2), ואת <math>\zeta_F(-1)</math> עם PARI. עבור <math>\mathbb Q</math> מתקבל <math>24 \cdot \tfrac1{12} = 2 = \#K_2(\mathbb Z)</math> (מילנור), ובכל המקרים התוצאה שלמה.
+<div dir="ltr"><pre>
+# Birch-Tate for Q and real quadratic fields:  #K_2(O_F) = w_2(F) |zeta_F(-1)|, where w_2(F) is the largest N such that
+# Gal(F(zeta_N)/F) is an elementary abelian 2-group.  For F = Q(sqrt d) this Galois group is the kernel of the quadratic
+# character chi_D on (Z/N)^* when the conductor D of F divides N, and all of (Z/N)^* otherwise.
+from math import gcd
+from cypari2 import Pari
+pari = Pari()
+
+def w2(D):
+    best = 1
+    for N in range(1, 2000):
+        units = [a for a in range(1, N + 1) if gcd(a, N) == 1]
+        if D != 1 and N % abs(D) == 0:
+            units = [a for a in units if int(pari.kronecker(D, a)) == 1]
+        if all(pow(a, 2, N) == 1 % N for a in units):
+            best = N                                   # exponent <= 2
+    return best
+
+for d in (1, 2, 3, 5, 6, 7, 13, 17):
+    if d == 1:
+        D, z, name = 1, pari.bestappr(pari.zeta(-1)), "Q"
+    else:
+        D = int(pari.quaddisc(d))
+        z = pari.lfun(pari.lfuncreate(pari.nfinit('x^2 - %d' % d)), -1)
+        z = pari.bestappr(z, 10 ** 6)
+        name = "Q(sqrt %d)" % d
+    w = w2(D)
+    k2 = w * abs(z)
+    print("%-11s w_2 = %4d, zeta_F(-1) = %-8s  ->  #K_2(O_F) = w_2 |zeta_F(-1)| = %s" % (name, w, z, k2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Q           w_2 =   24, zeta_F(-1) = -1/12     ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 2
+Q(sqrt 2)   w_2 =   48, zeta_F(-1) = 1/12      ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 4
+Q(sqrt 3)   w_2 =   24, zeta_F(-1) = 1/6       ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 4
+Q(sqrt 5)   w_2 =  120, zeta_F(-1) = 1/30      ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 4
+Q(sqrt 6)   w_2 =   24, zeta_F(-1) = 1/2       ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 12
+Q(sqrt 7)   w_2 =   24, zeta_F(-1) = 2/3       ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 16
+Q(sqrt 13)  w_2 =   24, zeta_F(-1) = 1/6       ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 4
+Q(sqrt 17)  w_2 =   24, zeta_F(-1) = 1/3       ->  #K_2(O_F) = w_2 |zeta_F(-1)| = 8
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית זטא של דדקינד]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

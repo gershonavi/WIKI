@@ -920,7 +920,7 @@ Additive number theory:
 - [x] Adleman–Pomerance–Rumely primality test
 - [x] Ankeny–Artin–Chowla congruence
 - [x] Apotome (mathematics)
-- [ ] Bauerian extension
+- [x] Bauerian extension
 - [ ] Birch–Tate conjecture
 - [x] Broken diagonal
 - [x] Continued fraction factorization
