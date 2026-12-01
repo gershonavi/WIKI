@@ -1001,7 +1001,7 @@ Additive number theory:
 - [x] Potential good reduction
 - [x] Prym variety
 - [x] Riemann form
-- [ ] Schottky problem
+- [x] Schottky problem
 - [x] Seesaw theorem
 - [x] Semistable abelian variety
 - [x] Semistable reduction theorem
