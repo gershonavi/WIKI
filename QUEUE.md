@@ -996,7 +996,7 @@ Additive number theory:
 - [ ] Jacobian variety
 - [x] Kuga fiber variety
 - [x] Kummer variety
-- [ ] Moduli of abelian varieties
+- [x] Moduli of abelian varieties
 - [ ] Picard group
 - [ ] Potential good reduction
 - [ ] Prym variety

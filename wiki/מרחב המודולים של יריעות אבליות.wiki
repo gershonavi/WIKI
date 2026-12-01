@@ -1,0 +1,90 @@
+[[יריעה אבלית|יריעות אבליות]] הן הכללה טבעית של [[עקום אליפטי|עקומים אליפטיים]] לממדים גבוהים יותר. אבל, בשונה מהמקרה של עקומים אליפטיים, אין מחסנית מתנהגת היטב שממלאת את תפקיד '''מחסנית המודולים''' של יריעות אבליות ממימד גבוה. אפשר לפתור את הבעיה הזו בבניית מחסנית מודולים של יריעות אבליות עם מבנה נוסף, כמו קיטוב עיקרי. כמו שמחסנית המודולים של עקומים אליפטיים מעל <math>\mathbb C</math> נבנית כמנה מחסנית של חצי המישור העליון בפעולה של <math>SL_2(\mathbb Z)</math>, יש '''מרחב מודולים של יריעות אבליות עם קיטוב עיקרי''' הנתון כמנה מחסנית של חצי המרחב העליון של זיגל בפעולה של החבורה הסימפלקטית <math>\operatorname{Sp}_{2g}(\mathbb Z)</math>. בהוספת עוד מבנה, כמו מבנה מרמה <math>n</math>, אפשר להגיע למרחב מודולים עדין (fine).
+
+== בנייה מעל המספרים המרוכבים ==
+=== יריעות אבליות עם קיטוב עיקרי ===
+חצי המרחב העליון של זיגל <math>H_g</math> הוא קבוצת המטריצות המרוכבות הסימטריות מגודל <math>g \times g</math> שהחלק המדומה שלהן חיובי בהחלט. זוהי תת-קבוצה פתוחה במרחב המטריצות הסימטריות. כאשר <math>g = 1</math>, <math>H_g</math> הוא קבוצת המספרים המרוכבים עם חלק מדומה חיובי, כלומר חצי המישור העליון, המופיע באופן בולט בחקר עקומים אליפטיים. באופן כללי, כל נקודה <math>\Omega \in H_g</math> נותנת טורוס מרוכב
+:<math>X_\Omega = \mathbb C^g/(\Omega\mathbb Z^g + \mathbb Z^g)</math>
+עם קיטוב עיקרי <math>H_\Omega</math> הנתון על ידי המטריצה <math>(\operatorname{Im}\Omega)^{-1}</math>.{{הערה|בערך באנגלית נכתב שהקיטוב נתון על ידי המטריצה <math>\Omega^{-1}</math>. התבנית ההרמיטית של הקיטוב העיקרי היא <math>H(z, w) = z^T(\operatorname{Im}\Omega)^{-1}\bar w</math>, וכך גם, למשל, בספרם של בירקנהאקה ולאנגה. ראו [[משפט אפל–הומבר]].}} מתברר שכל יריעה אבלית עם קיטוב עיקרי מתקבלת כך, ולכן <math>H_g</math> הוא מרחב פרמטרים לכל היריעות האבליות עם קיטוב עיקרי. אבל יש שקילות:
+:<math>X_\Omega \cong X_{\Omega'} \iff \Omega = M \cdot \Omega'</math> עבור <math>M = \begin{pmatrix} A & B \\ C & D\end{pmatrix} \in \operatorname{Sp}_{2g}(\mathbb Z)</math>,
+כאשר <math>M \cdot \Omega' = (A\Omega' + B)(C\Omega' + D)^{-1}</math>. לכן מרחב המודולים של יריעות אבליות עם קיטוב עיקרי נבנה מהמנה המחסנית
+:<math>\mathcal A_g = [\operatorname{Sp}_{2g}(\mathbb Z) \backslash H_g],</math>
+שהיא מחסנית דליין–מאמפורד מעל <math>\operatorname{Spec}(\mathbb C)</math>. המנה כמרחב (ולא כמחסנית) היא מרחב המודולים הגס <math>A_g</math>.
+
+=== יריעות אבליות עם קיטוב עיקרי ומבנה מרמה n ===
+במקרים רבים נוח יותר לעבוד עם יריעות אבליות עם קיטוב עיקרי ועם מבנה מרמה <math>n</math>, משום שהוא שובר את הסימטריות ונותן סכמת מודולים במקום מחסנית מודולים. כלומר, הפונקטור המתאים לכל סכמת מבחן <math>T</math> את קבוצת המשפחות <math>X \to T</math> שכל הסיבים הגאומטריים שלהן הם יריעות אבליות עם קיטוב עיקרי ומבנה מרמה <math>n</math> ניתן להצגה על ידי סכמה. מבנה מרמה <math>n</math> הוא בחירה של בסיס קבוע (סימפלקטי) של
+:<math>H_1(X_\Omega, \mathbb Z/n) \cong \tfrac1n L/L \cong X_\Omega[n]</math>
+כאשר <math>L</math> הסריג <math>\Omega\mathbb Z^g + \mathbb Z^g \subset \mathbb C^g</math>.{{הערה|בערך באנגלית נכתב <math>L \subset \mathbb C^{2g}</math>. הסריג <math>\Omega\mathbb Z^g + \mathbb Z^g</math> יושב ב-<math>\mathbb C^g</math>, שבו הוא סריג מדרגה <math>2g</math>.}} אוטומורפיזם של יריעה אבלית עם מבנה מרמה הוא אוטומורפיזם של היריעה המקבע את הבסיס הזה, ועבור <math>n \ge 3</math> אין אוטומורפיזמים כאלה מלבד הזהות (הלמה של סר).{{הערה|בערך באנגלית חסר התנאי <math>n \ge 3</math>. עבור <math>n = 2</math> (ועבור <math>n = 1</math>), האוטומורפיזם <math>-1</math> של כל יריעה אבלית פועל כזהות על <math>X[2]</math>, ולכן הוא מקבע כל מבנה מרמה 2; לכן <math>A_{g,2}</math> אינו מרחב מודולים עדין.}} מכיוון שלאף נקודה אין מייצב, מרחב המודולים של יריעות אבליות עם קיטוב עיקרי ומבנה מרמה <math>n \ge 3</math>, שהוא מראש מחסנית, הוא למעשה סכמה. במצב כזה, שבו משפחה מעל <math>T</math> כלשהו היא אותו דבר כמו מורפיזם מ-<math>T</math> לסכמה <math>M</math> (או ליתר דיוק, מתקבלת ממשפחה אוניברסלית במשיכה לאחור), אומרים ש-<math>M</math> הוא מרחב מודולים עדין. נסמן
+:<math>\Gamma(n) = \ker\left[\operatorname{Sp}_{2g}(\mathbb Z) \to \operatorname{Sp}_{2g}(\mathbb Z/n)\right]</math>
+ונגדיר
+:<math>A_{g,n} = \Gamma(n)\backslash H_g</math>
+כיריעת מנה.
+
+== קוד ==
+הקוד בודק שתי עובדות על המרחבים האלה. ראשית, מעלת הכיסוי <math>A_{g,n} \to A_g</math> קשורה ל-<math>|\operatorname{Sp}_{2g}(\mathbb Z/n)|</math>, והנוסחה <math>|\operatorname{Sp}_{2g}(\mathbb F_p)| = p^{g^2}\prod_{i=1}^g (p^{2i} - 1)</math> נבדקת בספירה ישירה עבור <math>\operatorname{Sp}_2(\mathbb F_p)</math> ועבור <math>\operatorname{Sp}_4(\mathbb F_2)</math> (שהיא מסדר 720, ואיזומורפית ל-<math>S_6</math>). שנית, הלמה של סר: אם אוטומורפיזם מסדר סופי הוא הזהות מודולו <math>n</math>, כל ערך עצמי שלו <math>\zeta \ne 1</math>, שורש יחידה מסדר <math>m</math>, מקיים ש-<math>(\zeta - 1)/n</math> שלם אלגברי, ולכן <math>n^{\varphi(m)}</math> מחלק את <math>N(1 - \zeta_m)</math>. הטבלה מראה שזה אפשרי רק עבור <math>n = 2</math> ו-<math>\zeta = -1</math>, כלומר מבנה מרמה <math>n \ge 3</math> הורג את כל האוטומורפיזמים (עבור <math>g \le 2</math>, שבו <math>\varphi(m) \le 4</math>).
+<div dir="ltr"><pre>
+# Two facts behind the moduli spaces A_g = Sp_2g(Z)\H_g and A_(g,n) = Gamma(n)\H_g.
+# 1) The covering A_(g,n) -> A_g has degree |Sp_2g(Z/n)| (mod +-1), with
+#    |Sp_2g(F_p)| = p^(g^2) * prod_{i=1..g} (p^(2i) - 1).  Brute-force check for Sp_2(F_p) and Sp_4(F_2) (which is S_6).
+# 2) Level-n structure kills all automorphisms only for n >= 3 (Serre's lemma): an automorphism of finite order that is
+#    the identity mod n has eigenvalues roots of unity zeta = 1 mod n, so n^phi(m) divides N(1 - zeta_m).
+from itertools import product
+from math import gcd
+import numpy as np
+
+def sp_order(g, p):
+    r = p ** (g * g)
+    for i in range(1, g + 1):
+        r *= p ** (2 * i) - 1
+    return r
+
+def brute(g, p):
+    n = 2 * g
+    J = np.zeros((n, n), dtype=int); J[:g, g:] = np.eye(g, dtype=int); J[g:, :g] = -np.eye(g, dtype=int)
+    cnt = 0
+    for ent in product(range(p), repeat=n * n):
+        M = np.array(ent).reshape(n, n)
+        cnt += np.array_equal((M.T @ J @ M) % p, J % p)
+    return cnt
+
+for g, p in ((1, 2), (1, 3), (1, 5), (2, 2)):
+    print("|Sp_%d(F_%d)|: brute force %d, formula %d" % (2 * g, p, brute(g, p), sp_order(g, p)))
+
+def phi(m):
+    return sum(1 for k in range(1, m + 1) if gcd(k, m) == 1)
+def norm_one_minus_zeta(m):                    # N(1 - zeta_m) = Phi_m(1): p if m is a power of p, else 1
+    for p in range(2, m + 1):
+        if all(p % d for d in range(2, p)) and m % p == 0:
+            q = m
+            while q % p == 0: q //= p
+            return p if q == 1 else 1
+print("m  phi(m)  N(1-zeta_m)  levels n>=2 with n^phi(m) | N(1-zeta_m)")
+for m in range(2, 13):
+    if phi(m) <= 4:
+        N = norm_one_minus_zeta(m)
+        print("%-2d %-7d %-12d %s" % (m, phi(m), N, [n for n in range(2, 10) if N % n ** phi(m) == 0]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+|Sp_2(F_2)|: brute force 6, formula 6
+|Sp_2(F_3)|: brute force 24, formula 24
+|Sp_2(F_5)|: brute force 120, formula 120
+|Sp_4(F_2)|: brute force 720, formula 720
+m  phi(m)  N(1-zeta_m)  levels n>=2 with n^phi(m) | N(1-zeta_m)
+2  1       2            [2]
+3  2       3            []
+4  2       2            []
+5  4       5            []
+6  2       1            []
+8  4       2            []
+10 4       1            []
+12 4       1            []
+</pre></div>
+
+== ראו גם ==
+* [[תבנית מודולרית של זיגל]]
+* [[משפט אפל–הומבר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
