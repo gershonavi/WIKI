@@ -879,7 +879,7 @@ Additive number theory:
 - [x] SuperPrime
 - [x] Wike's law of low odd primes
 - [x] Arf invariant
-- [ ] Brauer–Wall group
+- [x] Brauer–Wall group
 - [ ] Ε-quadratic form
 - [x] Eutactic lattice
 - [x] Gerbaldi's theorem

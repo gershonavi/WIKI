@@ -1,0 +1,67 @@
+ב[[מתמטיקה]], '''חבורת בראואר–וול''' (באנגלית: '''Brauer–Wall group'''), או '''חבורת בראואר-העל''' או '''חבורת בראואר המדורגת''' של שדה <math>F</math>, היא חבורה <math>BW(F)</math> המסווגת את אלגבראות החילוק המרכזיות המדורגות ממימד סופי מעל השדה. טרי וול הגדיר אותה לראשונה ב-1964, כהכללה של [[חבורת בראואר]].{{הערה|<span dir="ltr">C. T. C. Wall, Graded Brauer groups, Journal für die reine und angewandte Mathematik 213 (1964), 187–199.</span>|כיווון=שמאל}}
+
+חבורת בראואר של שדה <math>F</math> היא קבוצת מחלקות הדמיון של אלגבראות פשוטות מרכזיות ממימד סופי מעל <math>F</math> תחת פעולת המכפלה הטנזורית, כאשר שתי אלגבראות נקראות דומות אם הקומוטנטים של המודולים הפשוטים שלהן איזומורפיים. כל מחלקת דמיון מכילה אלגברת חילוק יחידה, ולכן אפשר לזהות את איברי חבורת בראואר גם עם מחלקות האיזומורפיזם של אלגבראות החילוק המרכזיות ממימד סופי. הבנייה המקבילה לאלגבראות מדורגות לפי <math>\mathbb Z/2\mathbb Z</math> מגדירה את חבורת בראואר–וול <math>BW(F)</math>.{{הערה|name=lam|1=<span dir="ltr">T.-Y. Lam, Introduction to Quadratic Forms over Fields, Graduate Studies in Mathematics 67, AMS, 2005.</span>|כיווון=שמאל}}
+
+== תכונות ==
+* חבורת בראואר <math>B(F)</math> משוכנת ב-<math>BW(F)</math>, על ידי שליחת אלגברה פשוטה מרכזית <math>A</math> לאלגברה המדורגת שהיא <math>A</math> בדרגה אפס.
+* וול הראה שיש סדרה מדויקת
+::<math>0 \to B(F) \to BW(F) \to Q(F) \to 0,</math>
+:כאשר <math>Q(F)</math> חבורת ההרחבות הריבועיות המדורגות של <math>F</math>, המוגדרת כהרחבה של <math>\mathbb Z/2</math> על ידי <math>F^*/F^{*2}</math> עם הכפל <math>(e, x)(f, y) = (e + f, (-1)^{ef}xy)</math>. ההעתקה מ-<math>BW(F)</math> ל-<math>Q(F)</math> היא '''אינווריאנט קליפורד''', השולח אלגברה לזוג המורכב מהדרגה שלה ומהדטרמיננטה שלה.
+* יש העתקה מהחבורה החיבורית של חוג ויט–גרותנדיק לחבורת בראואר–וול, השולחת מרחב ריבועי לאלגברת קליפורד שלו. ההעתקה עוברת דרך חבורת ויט,{{הערה|<span dir="ltr">P. Deligne, Notes on spinors, in: Quantum Fields and Strings: A Course for Mathematicians, Vol. 1, AMS, 1999, 99–135.</span>|כיווון=שמאל}} והגרעין שלה הוא <math>I^3</math>, כאשר <math>I</math> האידיאל היסודי של <math>W(F)</math>.{{הערה|name=lam}}
+
+== דוגמאות ==
+* <math>BW(\mathbb C)</math> איזומורפית ל-<math>\mathbb Z/2\mathbb Z</math>. זה היבט אלגברי של מחזוריות בוט עם מחזור 2 עבור החבורה האוניטרית. שתי אלגבראות החילוק-העל הן <math>\mathbb C</math> ו-<math>\mathbb C[\gamma]</math>, כאשר <math>\gamma</math> איבר אי-זוגי שריבועו 1 המתחלף עם <math>\mathbb C</math>.
+* <math>BW(\mathbb R)</math> איזומורפית ל-<math>\mathbb Z/8\mathbb Z</math>. זה היבט אלגברי של מחזוריות בוט עם מחזור 8 עבור החבורה האורתוגונלית. שמונה אלגבראות החילוק-העל הן <math>\mathbb R, \mathbb R[\varepsilon], \mathbb C[\varepsilon], \mathbb H[\delta], \mathbb H, \mathbb H[\varepsilon], \mathbb C[\delta], \mathbb R[\delta]</math>, כאשר <math>\delta</math> ו-<math>\varepsilon</math> איברים אי-זוגיים שריבועיהם <math>-1</math> ו-<math>1</math>, כך שההצמדה על ידם על המספרים המרוכבים היא הצמדה מרוכבת.
+
+== קוד ==
+הקוד מחשב את המבנה של החבורה <math>Q(F)</math> לפי חוק הכפל שלמעלה. עבור <math>F = \mathbb R</math> מתקבל <math>Q(\mathbb R) \cong \mathbb Z/4</math>, ויחד עם <math>B(\mathbb R) = \mathbb Z/2</math> זה מתאים לכך ש-<math>|BW(\mathbb R)| = 8</math>. עבור שדות סופיים <math>\mathbb F_q</math>, שבהם <math>B(\mathbb F_q) = 0</math> (משפט ודרברן), מתקבל <math>BW(\mathbb F_q) = Q(\mathbb F_q)</math>, שהיא <math>\mathbb Z/4</math> כאשר <math>-1</math> אינו ריבוע (<math>q \equiv 3 \pmod 4</math>) ו-<math>\mathbb Z/2 \times \mathbb Z/2</math> כאשר <math>q \equiv 1 \pmod 4</math>.
+<div dir="ltr"><pre>
+# The group Q(F) of graded quadratic extensions: pairs (e, x) with e in Z/2 and x in F^*/F^*2, multiplied by
+#   (e, x)(f, y) = (e + f, (-1)^(ef) x y).
+# 0 -> B(F) -> BW(F) -> Q(F) -> 0.  We compute the structure of Q(F) for F = R and for finite fields F_q (q odd),
+# where B(F_q) = 0, so BW(F_q) = Q(F_q):  Z/4 when -1 is not a square (q = 3 mod 4), Z/2 x Z/2 when q = 1 mod 4.
+# For F = R, Q(R) = Z/4 and B(R) = Z/2, consistent with BW(R) = Z/8.
+from itertools import product
+
+def structure(square_classes, minus_one_class, mul):
+    """orders of the elements of Q(F); square classes are given as labels with a multiplication table mul"""
+    elems = [(e, x) for e in (0, 1) for x in square_classes]
+    one = (0, square_classes[0])
+    def qmul(a, b):
+        sign = minus_one_class if a[0] * b[0] == 1 else square_classes[0]
+        return ((a[0] + b[0]) % 2, mul(mul(a[1], b[1]), sign))
+    def order(a):
+        k, c = 1, a
+        while c != one:
+            c, k = qmul(c, a), k + 1
+        return k
+    orders = sorted(order(a) for a in elems)
+    return "Z/4" if 4 in orders else ("Z/2 x Z/2" if orders == [1, 2, 2, 2] else str(orders)), orders
+
+# R: R^*/R^*2 = {+1, -1}, and -1 is the nontrivial class
+print("F = R:     Q(R) =", structure([1, -1], -1, lambda a, b: a * b)[0], " (so |BW(R)| = |B(R)| * |Q(R)| = 2 * 4 = 8)")
+for q in (3, 5, 7, 11, 13, 17):
+    # F_q^*/F_q^*2 = {square, non-square}, labelled 1 and -1 by the Legendre symbol; -1 has class (-1/q)
+    leg = pow(q - 1, (q - 1) // 2, q)
+    minus_one = 1 if leg == 1 else -1
+    s, orders = structure([1, -1], minus_one, lambda a, b: a * b)
+    print("F = F_%-2d:  -1 is %-11s Q(F) = %-10s element orders %s" % (q, "a square," if minus_one == 1 else "not a square,", s, orders))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+F = R:     Q(R) = Z/4  (so |BW(R)| = |B(R)| * |Q(R)| = 2 * 4 = 8)
+F = F_3 :  -1 is not a square, Q(F) = Z/4        element orders [1, 2, 4, 4]
+F = F_5 :  -1 is a square,   Q(F) = Z/2 x Z/2  element orders [1, 2, 2, 2]
+F = F_7 :  -1 is not a square, Q(F) = Z/4        element orders [1, 2, 4, 4]
+F = F_11:  -1 is not a square, Q(F) = Z/4        element orders [1, 2, 4, 4]
+F = F_13:  -1 is a square,   Q(F) = Z/2 x Z/2  element orders [1, 2, 2, 2]
+F = F_17:  -1 is a square,   Q(F) = Z/2 x Z/2  element orders [1, 2, 2, 2]
+</pre></div>
+
+== ראו גם ==
+* [[חבורת בראואר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]
