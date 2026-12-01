@@ -1125,7 +1125,7 @@ Additive number theory:
 - [ ] Oscillator representation
 - [x] Q-theta function
 - [x] Theta characteristic
-- [ ] Theta divisor
+- [x] Theta divisor
 - [x] Chen prime
 - [x] Cluster prime
 - [x] Cuban prime

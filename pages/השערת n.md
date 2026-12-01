@@ -47,7 +47,7 @@ $`q(a_1,\dots,a_n)=\frac{\log\max(|a_1|,\dots,|a_n|)}{\log\mathrm{rad}(|a_1\cdot
     best = {"setwise": (0, None), "pairwise": (0, None)}
     def consider(t):
         if gcd(gcd(t[0], t[1]), gcd(t[2], t[3])) != 1: return
-        R = rad[t[0]] * rad[t[1]] * rad[t[2]] * rad[t[3]]
+        R = rad[t[0] ] * rad[t[1] ] * rad[t[2] ] * rad[t[3] ]
         if R == 1: return
         r = 1
         # radical of the product (primes shared between entries counted once)

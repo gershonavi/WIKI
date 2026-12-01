@@ -50,7 +50,7 @@ s(n)=u^TA_{i_0}A_{i_1}\cdots A_{i_m}v,
     N = 64                                        # truncation length of each kernel sequence
 
     def rank_mod_p(rows):
-        rows = [[x % P for x in r] for r in rows]
+        rows = [ [x % P for x in r] for r in rows]
         rank, col = 0, 0
         while rank < len(rows) and col < N:
             piv = next((i for i in range(rank, len(rows)) if rows[i][col]), None)
@@ -67,7 +67,7 @@ s(n)=u^TA_{i_0}A_{i_1}\cdots A_{i_m}v,
 
     def kernel_rank(f, k=2, levels=5):
         """rank of the span of { (f(k^e n + r))_{n < N} : e <= levels, 0 <= r < k^e }"""
-        return rank_mod_p([[f(k ** e * n + r) for n in range(N)] for e in range(levels + 1) for r in range(k ** e)])
+        return rank_mod_p([ [f(k ** e * n + r) for n in range(N)] for e in range(levels + 1) for r in range(k ** e)])
 
     s2 = lambda n: bin(n).count("1")
     ruler = lambda n: ((n + 1) & -(n + 1)).bit_length() - 1
@@ -84,7 +84,7 @@ s(n)=u^TA_{i_0}A_{i_1}\cdots A_{i_m}v,
     print("n!          kernel ranks for levels 1..5:", [kernel_rank(factorial, levels=e) for e in range(1, 6)])
 
     # matrix representation of s_2: s_2(n) = u^T A_{i0} ... A_{im} v  over the binary digits of n
-    A = {0: Matrix([[1, 0], [0, 1]]), 1: Matrix([[1, 0], [1, 1]])}
+    A = {0: Matrix([ [1, 0], [0, 1] ]), 1: Matrix([ [1, 0], [1, 1] ])}
     u, v = Matrix([0, 1]), Matrix([1, 0])
     def s2_matrix(n):
         M = Matrix.eye(2)

@@ -108,7 +108,7 @@ $`\log_p(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n+1}x^n}{n}`$
         return E
     for q in (2, 3, 5):
         AH = artin_hasse(q, 40)
-        print("Artin-Hasse, p = %d: all coefficients up to x^40 are p-integral: %s; first: %s" % (q, all(vp(c.denominator, q) == 0 for c in AH), [str(c) for c in AH[:6]]))
+        print("Artin-Hasse, p = %d: all coefficients up to x^40 are p-integral: %s; first: %s" % (q, all(vp(c.denominator, q) == 0 for c in AH), [str(c) for c in AH[:6] ]))
         ex = [Fr(1, factorial(n)) for n in range(41)]
         print("   while 1/n! has p in the denominator from n = p on:", [n for n in range(1, 12) if vp(ex[n].denominator, q) > 0][:4])
 

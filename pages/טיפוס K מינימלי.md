@@ -48,7 +48,7 @@
         inner = W[1:-1] if len(W) > 2 else W                    # ignore the truncation at the ends of long lists
         const = len({cas[n] for n in inner}) == 1
         minimal = min(W, key=lambda n: (n * n, -n))
-        print("%-10s K-types %s...  Casimir constant: %s (= %s)  minimal K-type: %d" % (name, W[:4], const, cas[inner[0]], minimal))
+        print("%-10s K-types %s...  Casimir constant: %s (= %s)  minimal K-type: %d" % (name, W[:4], const, cas[inner[0] ], minimal))
     print("discrete series D_k^+: minimal K-type k = (Harish-Chandra parameter k-1) + rho_n - rho_c = (k-1) + 1 - 0  (Blattner)")
 
 פלט:

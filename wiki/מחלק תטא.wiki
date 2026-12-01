@@ -1,0 +1,69 @@
+ב[[מתמטיקה]], '''מחלק התטא''' (באנגלית: '''theta divisor''') <math>\Theta</math> הוא המחלק, במובן של גאומטריה אלגברית, המוגדר על [[יריעה אבלית]] <math>A</math> מעל המספרים המרוכבים (עם קיטוב עיקרי) כמקום האפסים של [[פונקציית תטא|פונקציית התטא של רימן]] המתאימה. לכן זוהי תת-יריעה אלגברית של <math>A</math> מממד <math>\dim A - 1</math>.
+
+== התורה הקלאסית ==
+תוצאות קלאסיות של ברנהרד רימן מתארות את <math>\Theta</math> בדרך אחרת, במקרה ש-<math>A</math> היא [[יריעת יעקובי|יריעת היעקובי]] <math>J</math> של עקום אלגברי (משטח רימן קומפקטי) <math>C</math>. בבחירת נקודת בסיס <math>P</math> על <math>C</math> יש העתקה סטנדרטית של <math>C</math> ל-<math>J</math>, דרך הפירוש של <math>J</math> כמחלקות השקילות הלינארית של מחלקים ממעלה 0 על <math>C</math>: הנקודה <math>Q</math> על <math>C</math> נשלחת למחלקה של <math>Q - P</math>. מכיוון ש-<math>J</math> חבורה אלגברית, אפשר לחבר את <math>C</math> לעצמו <math>k</math> פעמים על <math>J</math>, ולקבל תת-יריעות <math>W_k</math>.
+
+אם <math>g</math> הגנוס של <math>C</math>, רימן הוכיח ש-<math>\Theta</math> היא הזזה ב-<math>J</math> של <math>W_{g-1}</math>. הוא גם תיאר אילו נקודות של <math>W_{g-1}</math> אינן סינגולריות: הן מתאימות למחלקים האפקטיביים <math>D</math> ממעלה <math>g - 1</math> שאין להם פונקציות מרומורפיות מותאמות מלבד הקבועים. בשפה קלאסית יותר, המחלקים האלה אינם זזים במערכת לינארית של מחלקים על <math>C</math>, במובן שהם אינם שולטים במחלק הקטבים של פונקציה לא קבועה.
+
+רימן הוכיח גם את '''משפט הסינגולריות של רימן''', המזהה את הריבוי של נקודה <math>p = \mathrm{class}(D)</math> על <math>W_{g-1}</math> כמספר הפונקציות המרומורפיות הבלתי תלויות לינארית שמחלק הקטבים שלהן נשלט על ידי <math>D</math>, או באופן שקול כ-<math>h^0(\mathcal O(D))</math>, מספר החתכים הגלובליים הבלתי תלויים לינארית של [[אגד קווי|האגד הקווי]] ההולומורפי המותאם ל-<math>D</math> כמחלק קרטייה על <math>C</math>.
+
+== עבודות מאוחרות יותר ==
+ג'ורג' קמפף הרחיב ב-1973 את משפט הסינגולריות של רימן,{{הערה|<span dir="ltr">G. Kempf, On the geometry of a theorem of Riemann, Annals of Mathematics 98 (1973), 178–185.</span>|כיווון=שמאל}} על בסיס עבודות של דייוויד מאמפורד ושל אנדראוטי ומאייר, לתיאור הסינגולריות של נקודות <math>p = \mathrm{class}(D)</math> על <math>W_k</math> עבור <math>1 \le k \le g - 1</math>. בפרט הוא חישב את הריבויים שלהן, גם כן במונחי מספר הפונקציות המרומורפיות הבלתי תלויות המותאמות ל-<math>D</math> (משפט הסינגולריות של רימן–קמפף).
+
+ליתר דיוק, קמפף העתיק את <math>J</math> מקומית ליד <math>p</math> למשפחה של מטריצות הבאה מסדרה מדויקת המחשבת את <math>h^0(\mathcal O(D))</math>, כך ש-<math>W_k</math> מתאים למקום המטריצות שדרגתן קטנה מהמקסימלית. הריבוי מתלכד אז עם זה של הנקודה במקום הדרגה המתאים. במפורש, אם
+:<math>h^0(\mathcal O(D)) = r + 1,</math>
+הריבוי של <math>W_k</math> ב-<math>\mathrm{class}(D)</math> הוא המקדם הבינומי
+:<math>\binom{g-k+r}{r}.</math>
+כאשר <math>k = g - 1</math>, זה <math>r + 1</math>, הנוסחה של רימן.
+
+== קוד ==
+בגנוס 1, מחלק התטא של <math>\mathbb C/(\mathbb Z + \tau\mathbb Z)</math> הוא נקודה אחת: <math>W_0 = \{0\}</math>, ו-<math>\Theta</math> היא ההזזה שלה בקבוע של רימן <math>(1 + \tau)/2</math>. הקוד מחשב, לפי עקרון הארגומנט, את מספר האפסים של פונקציית התטא במקבילית מחזורים (<math>\tfrac{1}{2\pi i}\oint \theta'/\theta</math>), מקבל 1, ובודק ש-<math>\theta</math> מתאפסת ב-<math>(1 + \tau)/2</math> ושהנגזרת שם שונה מאפס, כלומר האפס פשוט, בהתאם לריבוי <math>h^0(\mathcal O) = 1</math> שצופה משפט רימן. בסוף הוא מדפיס את ערכי נוסחת הריבוי של קמפף <math>\binom{g-k+r}{r}</math> עבור <math>g = 4</math>, ומוודא שעבור <math>k = g - 1</math> הם <math>r + 1</math>.
+<div dir="ltr"><pre>
+# 1) Genus 1: the theta divisor of C/(Z + tau Z) is a single point.  theta(z) = sum exp(pi i n^2 tau + 2 pi i n z) has
+#    exactly one zero in a period parallelogram (argument principle: (1/2 pi i) * contour integral of theta'/theta = 1),
+#    at z = (1 + tau)/2 = the Riemann constant, and the zero is simple (multiplicity 1 = h^0(O) for W_0 = {0}).
+# 2) Riemann-Kempf: if h^0(O(D)) = r + 1, the multiplicity of W_k at class(D) is binomial(g - k + r, r);
+#    for k = g - 1 this is r + 1 (Riemann's singularity theorem).
+from math import comb
+from mpmath import mp, mpc, jtheta, exp, pi, quad
+mp.dps = 25
+for tau in (mpc(0.2, 1.1), mpc(-0.4, 0.8)):
+    q = exp(pi * 1j * tau)
+    th = lambda z: jtheta(3, pi * z, q)
+    dth = lambda z: jtheta(3, pi * z, q, 1) * pi
+    z0 = mpc(-0.31, -0.27)                                  # corner of a period parallelogram containing (1+tau)/2
+    corners = [z0, z0 + 1, z0 + 1 + tau, z0 + tau, z0]
+    integral = sum(quad(lambda t: dth(a + t * (b - a)) / th(a + t * (b - a)) * (b - a), [0, 1])
+                   for a, b in zip(corners, corners[1:]))
+    zr = (1 + tau) / 2
+    print("tau = %s: zeros in parallelogram = %s; |theta((1+tau)/2)| = %.1e; |theta'((1+tau)/2)| = %.4f"
+          % (mp.nstr(tau, 3), mp.nstr(integral / (2j * pi), 8), abs(th(zr)), abs(dth(zr))))
+print("formula binomial(g-k+r, r) for the multiplicity of W_k at class(D), h^0(D) = r + 1, g = 4, r = 0..3:")
+g = 4
+for k in range(1, g):
+    print("  k=%d: %s" % (k, [comb(g - k + r, r) for r in range(0, 4)]))
+print("Riemann (k = g - 1): r + 1 =", [comb(1 + r, r) for r in range(0, 4)])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+tau = (0.2 + 1.1j): zeros in parallelogram = (1.0 + 0.0j); |theta((1+tau)/2)| = 3.4e-26; |theta'((1+tau)/2)| = 6.2774
+tau = (-0.4 + 0.8j): zeros in parallelogram = (1.0 + 0.0j); |theta((1+tau)/2)| = 1.9e-26; |theta'((1+tau)/2)| = 6.3837
+formula binomial(g-k+r, r) for the multiplicity of W_k at class(D), h^0(D) = r + 1, g = 4, r = 0..3:
+  k=1: [1, 4, 10, 20]
+  k=2: [1, 3, 6, 10]
+  k=3: [1, 2, 3, 4]
+Riemann (k = g - 1): r + 1 = [1, 2, 3, 4]
+</pre></div>
+
+== ראו גם ==
+* [[יריעת יעקובי]]
+* [[זהות הטריסקנט של פיי]]
+* [[משפט טורלי]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">P. Griffiths, J. Harris, Principles of Algebraic Geometry, Wiley Classics Library, 1994.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
