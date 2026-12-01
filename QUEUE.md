@@ -1018,7 +1018,7 @@ Additive number theory:
 - [ ] Field of definition
 - [x] Height zeta function
 - [ ] Mordellic variety
-- [ ] Nevanlinna invariant
+- [x] Nevanlinna invariant
 - [ ] Principal homogeneous space
 - [x] Quasi-algebraically closed field
 - [ ] Rational point
