@@ -1,0 +1,75 @@
+ב[[תורת המספרים]], '''סמל''' (באנגלית: '''symbol''') הוא כל אחת מההכללות הרבות של סמל לז'נדר. ערך זה מתאר את הקשרים בין ההכללות השונות.
+
+הסמלים שלהלן מסודרים בערך לפי סדר הופעתם, שהוא בדרך כלל (אך לא תמיד) גם סדר של כלליות עולה.
+* '''סמל לז'נדר''' <math>\left(\frac{a}{p}\right)</math> מוגדר עבור <math>p</math> ראשוני ו-<math>a</math> שלם, ומקבל את הערכים 0, 1 או <math>-1</math>.
+* '''סמל יעקובי''' <math>\left(\frac{a}{b}\right)</math> מוגדר עבור <math>b</math> שלם חיובי אי-זוגי ו-<math>a</math> שלם, ומקבל את הערכים 0, 1 או <math>-1</math>. זוהי הרחבה של סמל לז'נדר לערכים כלליים יותר של <math>b</math>.
+* '''סמל קרונקר''' <math>\left(\frac{a}{b}\right)</math> מוגדר עבור כל שלם <math>b</math> ו-<math>a</math> שלם, ומקבל את הערכים 0, 1 או <math>-1</math>. זוהי הרחבה של סמלי יעקובי ולז'נדר לערכים כלליים יותר של <math>b</math>.
+* '''סמל שארית החזקה''' <math>\left(\frac{a}{\mathfrak b}\right) = \left(\frac{a}{\mathfrak b}\right)_m</math> מוגדר עבור <math>a</math> בשדה גלובלי <math>K</math> המכיל את שורשי היחידה מסדר <math>m</math> (עבור <math>m</math> כלשהו), ו-<math>\mathfrak b</math> אידיאל שבור של <math>K</math> הבנוי מאידיאלים ראשוניים זרים ל-<math>m</math>. הסמל מקבל ערכים בשורשי היחידה מסדר <math>m</math>. כאשר <math>m = 2</math> והשדה הגלובלי הוא שדה הרציונליים, זהו פחות או יותר סמל יעקובי.
+* '''[[סמל הילברט]]''' המקומי <math>(a, b)</math> מוגדר עבור <math>a, b</math> בשדה מקומי המכיל את שורשי היחידה מסדר <math>m</math> (עבור <math>m</math> כלשהו), ומקבל ערכים בשורשי היחידה מסדר <math>m</math>. אפשר לכתוב את סמל שארית החזקה בעזרת סמל הילברט. סמל הילברט הגלובלי <math>(a, b)_\mathfrak p = \left(\frac{a, b}{\mathfrak p}\right) = \left(\frac{a, b}{\mathfrak p}\right)_m</math> מוגדר עבור <math>a, b</math> בשדה גלובלי <math>K</math> ו-<math>\mathfrak p</math> מקום סופי או אינסופי של <math>K</math>, והוא שווה לסמל הילברט המקומי בהשלמה של <math>K</math> במקום <math>\mathfrak p</math>.
+* '''סמל ארטין''' המקומי, או '''סמל שארית הנורמה''', <math>\theta_{L/K}(\alpha) = (\alpha, L/K) = \left(\frac{L/K}{\alpha}\right)</math>, מוגדר עבור <math>L</math> הרחבה סופית של השדה המקומי <math>K</math> ו-<math>\alpha</math> איבר של <math>K^\times</math>, ומקבל ערכים באבליזציה של חבורת גלואה <math>\operatorname{Gal}(L/K)</math>. סמל ארטין הגלובלי <math>\psi_{L/K}(\alpha) = (\alpha, L/K) = \left(\frac{L/K}{\alpha}\right)</math> מוגדר עבור <math>\alpha</math> בחבורת מחלקות קרן או בחבורת האידלים (או מחלקות האידלים) של שדה גלובלי <math>K</math>, ומקבל ערכים ב-<math>\operatorname{Gal}(L/K)</math> עבור <math>L</math> הרחבה אבלית של <math>K</math>. כאשר <math>\alpha</math> בחבורת האידלים, הסמל נקרא לפעמים '''סמל שבאלה''' או '''סמל ארטין–שבאלה'''. את סמל הילברט המקומי של <math>K</math> אפשר לכתוב בעזרת סמל ארטין של הרחבות קומר <math>L/K</math>, שבהן אפשר לזהות את שורשי היחידה עם איברים של חבורת גלואה.
+* '''סמל פרובניוס''' <math>\left[\frac{L/K}{\mathfrak P}\right]</math> הוא [[איבר פרובניוס]] של הראשוני <math>\mathfrak P</math> בהרחבת גלואה <math>L</math> של <math>K</math>.
+* ל'''סמל שבאלה''' יש כמה משמעויות שונות מעט. לפעמים משתמשים בו לסמל ארטין של אידלים. וריאציה של זה היא סמל שבאלה <math>\left(\frac{a, \chi}{\mathfrak p}\right)</math>, עבור <math>\mathfrak p</math> אידיאל ראשוני של <math>K</math>, <math>a</math> איבר של <math>K</math>, ו-<math>\chi</math> הומומורפיזם מחבורת גלואה של <math>K</math> ל-<math>\mathbb R/\mathbb Z</math>. ערך הסמל הוא אז הערך של התו <math>\chi</math> על סמל ארטין הרגיל.
+* '''סמל שארית הנורמה''' הוא שם לכמה סמלים קרובים, כמו סמל ארטין, סמל הילברט או סמל שארית הנורמה של הסה. סמל שארית הנורמה של הסה <math>\left(\frac{\alpha, L/K}{\mathfrak p}\right)</math> מוגדר כאשר <math>\mathfrak p</math> מקום של <math>K</math> ו-<math>\alpha \in K^\times</math>. הוא בעצם זהה לסמל ארטין המקומי של ההשלמה של <math>K</math> ב-<math>\mathfrak p</math>. סמל הילברט הוא מקרה פרטי שלו עבור הרחבות קומר.
+* '''סמל שטיינברג''' <math>(a, b)</math> הוא הכללה של סמל הילברט המקומי לשדות <math>F</math> כלשהם. המספרים <math>a</math> ו-<math>b</math> הם איברים של <math>F^\times</math>,{{הערה|בערך באנגלית נכתב ש-<math>a</math> ו-<math>b</math> הם איברים של <math>F</math>. אבל סמל שטיינברג מוגדר רק על איברים שונים מאפס, כמו גם סמל הילברט: <math>K_2(F)</math> נוצרת על ידי הסמלים <math>\{a, b\}</math> עם <math>a, b \in F^\times</math>.}} והסמל <math>(a, b)</math> מקבל ערכים בחבורת K השנייה של <math>F</math>.
+* '''סמל גלואה''' הוא מעין הכללה של סמל שטיינברג לתורת K אלגברית גבוהה יותר. הוא שולח חבורת K של מילנור לחבורת קוהומולוגיה אטאלית.
+
+== קוד ==
+הקוד בודק כמה מהקשרים בין הסמלים מעל <math>\mathbb Q</math> עבור <math>m = 2</math>: סמל לז'נדר מתלכד עם קריטריון אוילר <math>a^{(p-1)/2} \bmod p</math>; סמל יעקובי הוא מכפלת סמלי לז'נדר לפי הפירוק של המכנה; <math>(a, p)_p = \left(\frac{a}{p}\right)</math> כאשר <math>a</math> יחידה ב-<math>\mathbb Z_p</math>; ונוסחת המכפלה של הילברט <math>\prod_v (a, b)_v = 1</math> על כל המקומות, כולל המקום הממשי. נוסחת המכפלה שקולה ל[[חוק ההדדיות הריבועית]], שגם הוא נבדק.
+<div dir="ltr"><pre>
+# Relations between symbols over Q (m = 2):
+#  1) Legendre symbol = Euler's criterion a^((p-1)/2) mod p
+#  2) Jacobi symbol (a/n) = product of Legendre symbols over the prime factors of n
+#  3) Hilbert symbol: (a, p)_p = (a/p) for a unit a at an odd prime p
+#  4) Hilbert reciprocity (product formula): prod over all places v of (a, b)_v = 1, including v = infinity;
+#     for odd primes p != q it is equivalent to quadratic reciprocity.
+import random
+from math import prod
+from cypari2 import Pari
+pari = Pari()
+random.seed(1)
+primes = [int(p) for p in pari.primes(200)][1:]                     # odd primes up to 1223
+leg = lambda a, p: int(pari.kronecker(a, p))
+
+assert all(leg(a, p) == (1 if pow(a, (p - 1) // 2, p) == 1 else -1) for p in primes[:40] for a in range(1, p))
+print("1) Legendre = Euler's criterion for all a and all odd p <= %d" % primes[39])
+
+ok = 0
+for _ in range(2000):
+    n = random.randrange(3, 10 ** 6, 2); a = random.randrange(-10 ** 6, 10 ** 6)
+    F = pari.factor(n)
+    ok += prod(leg(a, int(p)) ** int(e) for p, e in zip(F[0], F[1])) == leg(a, n)
+print("2) Jacobi = product of Legendre symbols: %d of 2000 random (a, n)" % ok)
+
+ok = sum(int(pari.hilbert(a, p, p)) == leg(a, p) for p in primes[:40] for a in range(1, p))
+print("3) (a, p)_p = (a/p): %d of %d cases" % (ok, sum(p - 1 for p in primes[:40])))
+
+ok = 0
+for _ in range(2000):
+    a, b = random.choice([-1, 1]) * random.randrange(1, 10 ** 5), random.choice([-1, 1]) * random.randrange(1, 10 ** 5)
+    places = {0, 2} | {int(p) for p in pari.factor(2 * a * b)[0] if p > 0}
+    ok += prod(int(pari.hilbert(a, b, v)) for v in places) == 1      # v = 0 is the real place
+print("4) product formula prod_v (a, b)_v = 1: %d of 2000 random (a, b)" % ok)
+
+ok = sum(leg(p, q) * leg(q, p) == (-1) ** ((p - 1) // 2 * (q - 1) // 2) for p in primes[:60] for q in primes[:60] if p != q)
+print("   quadratic reciprocity for all pairs of odd primes <= %d: %d of %d" % (primes[59], ok, 60 * 59))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+1) Legendre = Euler's criterion for all a and all odd p <= 179
+2) Jacobi = product of Legendre symbols: 2000 of 2000 random (a, n)
+3) (a, p)_p = (a/p): 3224 of 3224 cases
+4) product formula prod_v (a, b)_v = 1: 2000 of 2000 random (a, b)
+   quadratic reciprocity for all pairs of odd primes <= 283: 3540 of 3540
+</pre></div>
+
+== ראו גם ==
+* [[סמל קונטו-קארר]]
+* [[סמל הילברט]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">J. Neukirch, Algebraic Number Theory, Springer, 1999.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

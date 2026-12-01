@@ -974,7 +974,7 @@ Additive number theory:
 - [x] Non-abelian class field theory
 - [ ] Principalization (algebra)
 - [x] Quasi-finite field
-- [ ] Symbol (number theory)
+- [x] Symbol (number theory)
 - [ ] Tate cohomology group
 - [ ] Teichmüller cocycle
 - [x] Kummer sum
