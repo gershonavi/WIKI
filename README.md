@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1224)
+## ערכים (1226)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -769,6 +769,7 @@
 * [מוליך של עקום אליפטי](pages/%D7%9E%D7%95%D7%9C%D7%99%D7%9A%20%D7%A9%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99.md) – Conductor of an elliptic curve
 * [מטריצת האסה–ויט](pages/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA%20%D7%94%D7%90%D7%A1%D7%94%E2%80%93%D7%95%D7%99%D7%98.md) – Hasse–Witt matrix
 * [משפט האסה על עקומים אליפטיים](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%90%D7%A1%D7%94%20%D7%A2%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md) – Hasse's theorem on elliptic curves
+* [משפט הבקרה של מאזור](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%91%D7%A7%D7%A8%D7%94%20%D7%A9%D7%9C%20%D7%9E%D7%90%D7%96%D7%95%D7%A8.md)
 * [משפט נגל–לוץ](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A0%D7%92%D7%9C%E2%80%93%D7%9C%D7%95%D7%A5.md) – Nagell–Lutz theorem
 * [סיבוב של עקום אליפטי](pages/%D7%A1%D7%99%D7%91%D7%95%D7%91%20%D7%A9%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99.md) – Twists of elliptic curves
 * [ספירת נקודות על עקומים אליפטיים](pages/%D7%A1%D7%A4%D7%99%D7%A8%D7%AA%20%D7%A0%D7%A7%D7%95%D7%93%D7%95%D7%AA%20%D7%A2%D7%9C%20%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md) – Counting points on elliptic curves
@@ -1084,6 +1085,7 @@
 * [חבורת לנגלנדס](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md) – Langlands group
 * [חוג התבניות המודולריות](pages/%D7%97%D7%95%D7%92%20%D7%94%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%94%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%95%D7%AA.md) – Ring of modular forms
 * [טור אייזנשטיין ממשי-אנליטי](pages/%D7%98%D7%95%D7%A8%20%D7%90%D7%99%D7%99%D7%96%D7%A0%D7%A9%D7%98%D7%99%D7%99%D7%9F%20%D7%9E%D7%9E%D7%A9%D7%99-%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99.md) – Real analytic Eisenstein series
+* [טור קכר–מאס](pages/%D7%98%D7%95%D7%A8%20%D7%A7%D7%9B%D7%A8%E2%80%93%D7%9E%D7%90%D7%A1.md) – Koecher–Maass series
 * [טיפוס K מינימלי](pages/%D7%98%D7%99%D7%A4%D7%95%D7%A1%20K%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%9C%D7%99.md) – Minimal K-type
 * [יחידה מודולרית](pages/%D7%99%D7%97%D7%99%D7%93%D7%94%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA.md) – Modular unit
 * [יחס הקונגרואנציה של אייכלר–שימורה](pages/%D7%99%D7%97%D7%A1%20%D7%94%D7%A7%D7%95%D7%A0%D7%92%D7%A8%D7%95%D7%90%D7%A0%D7%A6%D7%99%D7%94%20%D7%A9%D7%9C%20%D7%90%D7%99%D7%99%D7%9B%D7%9C%D7%A8%E2%80%93%D7%A9%D7%99%D7%9E%D7%95%D7%A8%D7%94.md) – Eichler–Shimura congruence relation

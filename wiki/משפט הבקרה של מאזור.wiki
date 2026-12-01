@@ -1,0 +1,51 @@
+ב[[תורת המספרים]], '''משפט הבקרה של מאזור''' (באנגלית: '''Mazur's control theorem'''), שהוכיח בארי מאזור,{{הערה|<span dir="ltr">B. Mazur, Rational points of abelian varieties with values in towers of number fields, Inventiones Mathematicae 18 (1972), 183–266.</span>|כיווון=שמאל}} מתאר את ההתנהגות של חבורת סלמר של יריעה אבלית מעל שדה מספרים בהרחבות <math>\mathbb Z_p</math>.
+
+ליתר דיוק, אם <math>E</math> עקום אליפטי (או יריעה אבלית) מעל שדה מספרים <math>K</math> בעל רדוקציה טובה ורגילה (ordinary) בכל המקומות מעל <math>p</math>, ו-<math>K_\infty/K</math> הרחבת <math>\mathbb Z_p</math> עם חבורת גלואה <math>\Gamma</math>, אז ההעתקות הטבעיות
+:<math>\mathrm{Sel}_{p^\infty}(E/K_n) \to \mathrm{Sel}_{p^\infty}(E/K_\infty)^{\Gamma_n}</math>
+הן בעלות גרעין וקו-גרעין סופיים, החסומים באופן אחיד ב-<math>n</math>. מכאן שחבורת סלמר מעל המגדל כולו "שולטת" בחבורות הסלמר בכל שלב סופי, ואפשר להפעיל עליה את תורת איוואסאווה. במאמר הזה הגדיר מאזור גם את הראשוניים ה"אנומליים", שבהם <math>p</math> מחלק את <math>\#\tilde E(\mathbb F_p)</math> (כלומר <math>a_p \equiv 1 \pmod p</math>); בהם איבר השגיאה בהשוואה גדול יותר.
+
+== קוד ==
+הקוד מסווג, עבור העקומים 11a1 ו-37a1, את הראשוניים הקטנים לפי סוג הרדוקציה: על-סינגולריים (<math>p \mid a_p</math>), שבהם המשפט בצורתו המקורית אינו חל, ואנומליים (<math>a_p \equiv 1 \pmod p</math>).
+<div dir="ltr"><pre>
+# Mazur's control theorem concerns an elliptic curve E with good ordinary reduction at p (a_p not divisible by p) in the
+# cyclotomic Z_p-extension.  Mazur called p "anomalous" when a_p = 1 mod p, i.e. p divides #E(F_p); then the comparison
+# map Sel(E/Q) -> Sel(E/Q_oo)^Gamma has a larger (but still finite) error term.  List these primes for 11a1 and 37a1.
+from cypari2 import Pari
+pari = Pari()
+for label, coeffs in (("11a1", [0, -1, 1, -10, -20]), ("37a1", [0, 0, 1, -1, 0])):
+    E = pari.ellinit(coeffs)
+    N = int(pari.ellglobalred(E)[0])
+    ordinary, supersingular, anomalous = [], [], []
+    for p in [int(q) for q in pari.primes(60)]:
+        if N % p == 0:
+            continue
+        ap = int(pari.ellap(E, p))
+        (supersingular if ap % p == 0 else ordinary).append(p)
+        if (ap - 1) % p == 0:
+            anomalous.append(p)
+    print("%s (conductor %d), primes < %d:" % (label, N, int(pari.prime(60))))
+    print("   supersingular (p | a_p):", supersingular)
+    print("   anomalous (p | #E(F_p), a_p = 1 mod p):", anomalous)
+    print("   rank of E(Q):", pari.ellrank(E)[0], "| #E(F_p) at anomalous p:",
+          [p + 1 - int(pari.ellap(E, p)) for p in anomalous])
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+11a1 (conductor 11), primes < 281:
+   supersingular (p | a_p): [2, 19, 29, 199]
+   anomalous (p | #E(F_p), a_p = 1 mod p): [5]
+   rank of E(Q): 0 | #E(F_p) at anomalous p: [5]
+37a1 (conductor 37), primes < 281:
+   supersingular (p | a_p): [2, 3, 17, 19, 257]
+   anomalous (p | #E(F_p), a_p = 1 mod p): [53, 127]
+   rank of E(Q): 1 | #E(F_p) at anomalous p: [53, 127]
+</pre></div>
+
+== ראו גם ==
+* [[חבורת סלמר]]
+* [[עקום אליפטי על-סינגולרי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]

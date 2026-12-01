@@ -934,7 +934,7 @@ Additive number theory:
 - [x] Ihara's lemma
 - [x] Jacobi–Perron algorithm
 - [x] Kleinian integer
-- [ ] Koecher–Maass series
+- [x] Koecher–Maass series
 - [ ] Manin obstruction
 - [ ] Mazur's control theorem
 - [x] Minimal prime (recreational mathematics)

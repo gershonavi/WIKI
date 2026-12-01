@@ -1,0 +1,46 @@
+ב[[מתמטיקה]], '''טור קכר–מאס''' (באנגלית: '''Koecher–Maass series''') הוא סוג של טור דיריכלה שאפשר לבטא כ[[התמרת מלין]] של [[תבנית מודולרית של זיגל]], והוא מכליל את השיטה של הקה להתאים טור דיריכלה לתבנית מודולרית בעזרת התמרת מלין. הם הוצגו על ידי מקס קכר{{הערה|<span dir="ltr">M. Koecher, Über Dirichlet-Reihen mit Funktionalgleichung, Journal für die reine und angewandte Mathematik 192 (1953), 1–23.</span>|כיווון=שמאל}} והנס מאס.{{הערה|<span dir="ltr">H. Maass, Modulformen zweiten Grades und Dirichletreihen, Mathematische Annalen 122 (1950), 90–108.</span>|כיווון=שמאל}}
+
+לתבנית מודולרית של זיגל <math>F(Z) = \sum_T a(T)e^{2\pi i\,\mathrm{tr}(TZ)}</math> ממעלה <math>n</math>, טור קכר–מאס הוא
+:<math>D_F(s) = \sum_{T > 0 / \mathrm{GL}_n(\mathbb Z)} \frac{a(T)}{\varepsilon(T)\,(\det T)^s},</math>
+כאשר הסכום על המטריצות הסימטריות החיוביות <math>T</math> עד כדי שקילות תחת <math>\mathrm{GL}_n(\mathbb Z)</math>, ו-<math>\varepsilon(T)</math> מספר האיברים בחבורת האוטומורפיזמים של <math>T</math>. הוא מתקבל כהתמרת מלין של <math>F(iY)</math> על הקונוס של המטריצות החיוביות, ומקיים משוואה פונקציונלית. עבור <math>n = 1</math> זו בדיוק ההתאמה של הקה בין תבנית מודולרית <math>f</math> לפונקציית ה-L שלה.
+
+== קוד ==
+הקוד בודק את המקרה <math>n = 1</math> עבור <math>\Delta</math> (משקל 12): את הזהות של הקה <math>\int_0^\infty \Delta(iy)y^{s-1}dy = (2\pi)^{-s}\Gamma(s)L(\Delta, s)</math> בכמה ערכים של <math>s</math> (את האינטגרל על <math>0 < y < 1</math> הוא מחליף, בעזרת <math>\Delta(i/y) = y^{12}\Delta(iy)</math>, באינטגרל על <math>y > 1</math>, שבו פיתוח <math>q</math> מתכנס מהר), ואת המשוואה הפונקציונלית <math>\Lambda(s) = \Lambda(12 - s)</math>.
+<div dir="ltr"><pre>
+# The Koecher-Maass series generalizes Hecke's correspondence f <-> L(f, s) via the Mellin transform.  In degree 1 it is
+# exactly Hecke's identity, checked here for Delta (weight 12):
+#   int_0^oo Delta(iy) y^(s-1) dy = (2 pi)^(-s) Gamma(s) L(Delta, s),
+# and the functional equation Lambda(s) = Lambda(12 - s) of Lambda(s) = (2 pi)^(-s) Gamma(s) L(Delta, s).
+from mpmath import mp, quad, exp, pi, gamma, inf, mpf
+from cypari2 import Pari
+pari = Pari()
+mp.dps = 20
+NT = 60
+tau = [0] + [int(pari.ramanujantau(n)) for n in range(1, NT + 1)]
+Delta = lambda y: sum(tau[n] * exp(-2 * pi * n * y) for n in range(1, NT + 1))
+# Delta(i/y) = y^12 Delta(iy) lets us use the q-expansion only where it converges fast (y >= 1)
+def mellin(s):
+    return quad(lambda y: Delta(y) * y ** (s - 1), [1, inf]) + quad(lambda y: Delta(y) * y ** (11 - s), [1, inf])
+L = pari.lfuncreate(pari.lfunetaquo(pari('[1,24]')))           # eta(z)^24 = Delta
+for s in (mpf(6), mpf(7.5), mpf(10)):
+    lhs = mellin(s)
+    rhs = (2 * pi) ** (-s) * gamma(s) * mpf(str(pari.lfun(L, float(s))))
+    print("s = %-4s  Mellin transform = %.15f   (2pi)^-s Gamma(s) L(Delta, s) = %.15f" % (s, float(lhs), float(rhs)))
+print("functional equation: Lambda(4) = %.15f, Lambda(8) = %.15f" % (float(mellin(mpf(4))), float(mellin(mpf(8)))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+s = 6.0   Mellin transform = 0.001544879360395   (2pi)^-s Gamma(s) L(Delta, s) = 0.001544879360395
+s = 7.5   Mellin transform = 0.001752148626930   (2pi)^-s Gamma(s) L(Delta, s) = 0.001752148626930
+s = 10.0  Mellin transform = 0.003707710464948   (2pi)^-s Gamma(s) L(Delta, s) = 0.003707710464948
+functional equation: Lambda(4) = 0.001931099200494, Lambda(8) = 0.001931099200494
+</pre></div>
+
+== ראו גם ==
+* [[תבנית מודולרית של זיגל]]
+* [[התמרת מלין]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות מודולריות]]
