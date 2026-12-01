@@ -1,0 +1,63 @@
+ב[[גאומטריה אלגברית]], '''יריעת סיבים של קוגה''' (באנגלית: '''Kuga fiber variety'''), שהוצגה על ידי מיצ'יו קוגה ב-1966,{{הערה|<span dir="ltr">M. Kuga, Fiber varieties over a symmetric space whose fibers are abelian varieties, in: Algebraic Groups and Discontinuous Subgroups, Proceedings of Symposia in Pure Mathematics 9, American Mathematical Society, 1966, 338–346.</span>|כיווון=שמאל}} היא מרחב סיבים שהסיבים שלו הם [[יריעה אבלית|יריעות אבליות]] ומרחב הבסיס שלו הוא מנה אריתמטית של מרחב סימטרי הרמיטי.
+
+הדוגמה הבסיסית היא העקום האליפטי האוניברסלי מעל [[עקום מודולרי]], והמכפלות הסיביות שלו עם עצמו (יריעות קוגה–סאטו). מרחב הבסיס הוא מנה של חצי המישור העליון, והסיב מעל נקודה <math>\tau</math> הוא העקום האליפטי <math>\mathbb C/(\mathbb Z + \mathbb Z\tau)</math> או חזקה שלו. דליין השתמש בקוהומולוגיה של יריעות קוגה–סאטו כדי לבנות את ההצגות של גלואה המותאמות לתבניות מודולריות ממשקל <math>k \ge 2</math>, ומכאן הוכיח את השערת רמנוג'ן–פטרסון מהשערות וייל. בממד גבוה יותר, יריעות סיבים של קוגה מעל [[יריעת שימורה|יריעות שימורה]] הן מקור חשוב לדוגמאות ביריעות אבליות ובמוטיבים.
+
+== קוד ==
+משפחת לז'נדר <math>E_\lambda: y^2 = x(x-1)(x-\lambda)</math> היא סיבוב אליפטי מעל העקום המודולרי <math>Y(2) = \mathbb P^1 \setminus \{0, 1, \infty\}</math>, והחזקות הסיביות שלה הן יריעות סיבים של קוגה. ספירת נקודות עליהן מעל <math>\mathbb F_p</math> מתורגמת למומנטים
+:<math>S_k(p) = \sum_{\lambda \in \mathbb F_p \setminus \{0,1\}} a_p(E_\lambda)^k.</math>
+הקוד מחשב אותם ובודק, לכל ראשוני אי-זוגי <math>p < 200</math>, את הנוסחאות
+:<math>S_2(p) = p^2 - 2p - 3, \qquad S_4(p) = 2p^3 - 4p^2 - 9p - 3 - b(p),</math>
+כאשר <math>b(p)</math> המקדמים של התבנית החודית <math>\eta(2z)^{12} \in S_6(\Gamma_0(4))</math>. המומנט הרביעי אינו פולינום ב-<math>p</math>: הקוהומולוגיה של החזקה הסיבית הרביעית מכילה את המוטיב של התבנית ממשקל 6, וזה בדיוק המנגנון שדליין השתמש בו.
+<div dir="ltr"><pre>
+# The Legendre family E_l: y^2 = x(x-1)(x-l) is an elliptic fibration over the modular curve Y(2) = P^1 - {0, 1, oo};
+# its fibre powers are Kuga(-Sato) fiber varieties.  Counting points on them amounts to the moments
+#   S_k(p) = sum_{l in F_p, l != 0, 1} a_p(E_l)^k ,
+# and the cohomology of the 4-fold fibre power contains the motive of the weight-6 cusp form
+#   f = eta(2z)^12 = sum b(n) q^n  in S_6(Gamma_0(4)).
+# Numerically (all odd primes p < 200):
+#   S_2(p) = p^2 - 2p - 3,          S_4(p) = 2p^3 - 4p^2 - 9p - 3 - b(p).
+from cypari2 import Pari
+pari = Pari()
+N = 200
+b = [0] * N; b[1] = 1                                  # q * prod (1 - q^(2n))^12
+for n in range(1, N // 2):
+    for _ in range(12):
+        for i in range(N - 1, 2 * n - 1, -1):
+            b[i] -= b[i - 2 * n]
+ok2 = ok4 = 0
+primes = [int(p) for p in pari.primes([3, N])]
+print("p    S_2(p)   S_4(p)     b(p)    2p^3-4p^2-9p-3-b(p)")
+for p in primes:
+    a = [int(pari.ellap(pari.ellinit([0, -(1 + l), 0, l, 0], p))) for l in range(2, p)]
+    S2, S4 = sum(x ** 2 for x in a), sum(x ** 4 for x in a)
+    ok2 += S2 == p * p - 2 * p - 3
+    ok4 += S4 == 2 * p ** 3 - 4 * p ** 2 - 9 * p - 3 - b[p]
+    if p < 30:
+        print("%-4d %-8d %-10d %-7d %d" % (p, S2, S4, b[p], 2 * p ** 3 - 4 * p ** 2 - 9 * p - 3 - b[p]))
+print("formula for S_2 holds for %d of %d primes, formula for S_4 for %d of %d" % (ok2, len(primes), ok4, len(primes)))
+print("Ramanujan-Petersson check |b(p)| <= 2 p^(5/2):", all(abs(b[p]) <= 2 * p ** 2.5 for p in primes))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p    S_2(p)   S_4(p)     b(p)    2p^3-4p^2-9p-3-b(p)
+3    0        0          -12     0
+5    12       48         54      48
+7    32       512        -88     512
+11   96       1536       540     1536
+13   140      4016       -418    4016
+17   252      7920       594     7920
+19   320      11264      836     11264
+23   480      26112      -4104   26112
+29   780      45744      -594    45744
+formula for S_2 holds for 45 of 45 primes, formula for S_4 for 45 of 45
+Ramanujan-Petersson check |b(p)| <= 2 p^(5/2): True
+</pre></div>
+
+== ראו גם ==
+* [[עקום מודולרי]]
+* [[יריעת שימורה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

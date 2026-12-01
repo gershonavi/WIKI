@@ -994,7 +994,7 @@ Additive number theory:
 - [ ] Fay's trisecant identity
 - [ ] Grothendieck–Ogg–Shafarevich formula
 - [ ] Jacobian variety
-- [ ] Kuga fiber variety
+- [x] Kuga fiber variety
 - [ ] Kummer variety
 - [ ] Moduli of abelian varieties
 - [ ] Picard group
