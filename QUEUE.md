@@ -1123,7 +1123,7 @@ Additive number theory:
 - [x] Triangular array
 - [ ] Metaplectic group
 - [ ] Oscillator representation
-- [ ] Q-theta function
+- [x] Q-theta function
 - [x] Theta characteristic
 - [ ] Theta divisor
 - [x] Chen prime
