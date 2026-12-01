@@ -1004,7 +1004,7 @@ Additive number theory:
 - [ ] Schottky problem
 - [x] Seesaw theorem
 - [x] Semistable abelian variety
-- [ ] Semistable reduction theorem
+- [x] Semistable reduction theorem
 - [x] Serre–Tate theorem
 - [x] Theorem of the cube
 - [x] Torelli theorem
