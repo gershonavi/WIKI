@@ -861,7 +861,7 @@ Additive number theory:
 - [x] Umbral moonshine
 - [x] 1 − 2 + 4 − 8 + ⋯
 - [x] 1 + 2 + 4 + 8 + ⋯
-- [ ] ℓ-adic sheaf
+- [x] ℓ-adic sheaf
 - [ ] Moy–Prasad filtration
 - [x] P-adic exponential function
 - [x] P-adic quantum mechanics
