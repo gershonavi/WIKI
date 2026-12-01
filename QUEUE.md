@@ -925,7 +925,7 @@ Additive number theory:
 - [x] Broken diagonal
 - [x] Continued fraction factorization
 - [x] Dudley triangle
-- [ ] Fundamental theorem of ideal theory in number fields
+- [x] Fundamental theorem of ideal theory in number fields
 - [x] Gaussian rational
 - [ ] Gras conjecture
 - [x] Gregory number
