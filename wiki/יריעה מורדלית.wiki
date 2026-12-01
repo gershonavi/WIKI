@@ -1,0 +1,51 @@
+ב[[מתמטיקה]], '''יריעה מורדלית''' (באנגלית: '''Mordellic variety''') היא יריעה אלגברית שיש לה רק מספר סופי של נקודות בכל שדה נוצר סופית. המונח הוצג על ידי סרג' לאנג כדי לנסח סדרה של השערות הקושרות את הגאומטריה של יריעות לתכונות הדיופנטיות שלהן.{{הערה|<span dir="ltr">S. Lang, Hyperbolic and Diophantine analysis, Bulletin of the American Mathematical Society 14 (1986), 159–205.</span>|כיווון=שמאל}}
+
+== הגדרה פורמלית ==
+באופן פורמלי, תהי <math>X</math> יריעה המוגדרת מעל שדה סגור אלגברית ממאפיין 0; אז <math>X</math> מוגדרת מעל שדה נוצר סופית <math>E</math>. אם קבוצת הנקודות <math>X(F)</math> סופית לכל הרחבה נוצרת סופית <math>F</math> של <math>E</math>, אז <math>X</math> מורדלית.
+
+== השערות לאנג ==
+'''הקבוצה המיוחדת''' של יריעה פרויקטיבית <math>V</math> היא הסגור בטופולוגיית זריצקי של איחוד התמונות של כל ההעתקות הלא טריוויאליות מחבורות אלגבריות ל-<math>V</math>. לאנג שיער שהמשלים של הקבוצה המיוחדת מורדלי.
+
+יריעה '''היפרבולית אלגברית''' אם הקבוצה המיוחדת שלה ריקה. לאנג שיער שיריעה <math>X</math> מורדלית אם ורק אם היא היפרבולית אלגברית, ושזה שקול לכך ש-<math>X</math> וכל תתי-היריעות שלה פסאודו-קנוניות (מטיפוס כללי).{{הערה|בערך באנגלית נכתב שהתנאי שקול לכך ש-<math>X</math> עצמה פסאודו-קנונית. זה אינו מספיק: למשל, משטח מטיפוס כללי יכול להכיל עקום רציונלי או אליפטי, ואז יש לו אינסוף נקודות מעל שדה מתאים והוא אינו מורדלי. בניסוח של לאנג, התנאי הוא שכל תת-יריעה של <math>X</math>, כולל <math>X</math> עצמה, תהיה מטיפוס כללי.}}
+
+עבור יריעה אלגברית מרוכבת <math>X</math> מגדירים באופן דומה את הקבוצה המיוחדת (או החריגה) האנליטית, כסגור בטופולוגיית זריצקי של איחוד התמונות של העתקות הולומורפיות לא טריוויאליות מ-<math>\mathbb C</math> ל-<math>X</math>. לפי ההגדרה של ברודי, יריעה היא היפרבולית אם אין העתקות כאלה. גם כאן, לאנג שיער שיריעה היפרבולית היא מורדלית, ובאופן כללי יותר שהמשלים של הקבוצה המיוחדת האנליטית מורדלי. ראו גם [[השערת בומביירי–לאנג]].
+
+== קוד ==
+עקום מגנוס 2 הוא דוגמה פשוטה ליריעה מורדלית (לפי [[משפט פאלטינגס]]), בעוד שעקום אליפטי מדרגה חיובית אינו מורדלי. הקוד משתמש בפונקציה <code>hyperellratpoints</code> של PARI כדי למנות את הנקודות הרציונליות האפיניות בגובה חסום על <math>C: y^2 = x^6 + x^2 + 1</math> (גנוס 2) ועל <math>E: y^2 = x^3 - x + 1</math> (דרגה 1). על <math>C</math> מספר הנקודות מתייצב, ועל <math>E</math> הוא ממשיך לגדול (בערך כמו <math>\log B</math>).
+<div dir="ltr"><pre>
+# Mordellic vs. non-Mordellic: rational points of height <= B on
+#   C: y^2 = x^6 + x^2 + 1   (genus 2: finitely many rational points by Faltings -- Mordellic, as Lang predicts
+#                             for curves whose special set is empty)
+#   E: y^2 = x^3 - x + 1     (genus 1, rank 1: infinitely many points, growing like log B; not Mordellic)
+# PARI's hyperellratpoints(f, B) lists the points x = a/b with |a|, |b| <= B.
+from cypari2 import Pari
+pari = Pari()
+for B in (10, 100, 1000, 10000):
+    nC = len(pari.hyperellratpoints(pari('x^6 + x^2 + 1'), B))
+    nE = len(pari.hyperellratpoints(pari('x^3 - x + 1'), B))
+    print("B = %-6d #C(Q) affine points found: %-3d   #E(Q) affine points found: %d" % (B, nC, nE))
+print("points on C:", pari.hyperellratpoints(pari('x^6 + x^2 + 1'), 10000))
+E = pari.ellinit([-1, 1])
+print("E: rank %d, generator %s" % (int(pari.ellrank(E)[0]), pari.ellrank(E)[3]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+B = 10     #C(Q) affine points found: 6     #E(Q) affine points found: 12
+B = 100    #C(Q) affine points found: 6     #E(Q) affine points found: 18
+B = 1000   #C(Q) affine points found: 6     #E(Q) affine points found: 24
+B = 10000  #C(Q) affine points found: 6     #E(Q) affine points found: 26
+points on C: [[0, 1], [0, -1], [-1/2, 9/8], [-1/2, -9/8], [1/2, 9/8], [1/2, -9/8]]
+E: rank 1, generator [[0, 1]]
+</pre></div>
+
+== ראו גם ==
+* [[השערת בומביירי–לאנג]]
+* [[משפט פאלטינגס]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Lang, Survey of Diophantine Geometry, Springer, 1997.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה דיופנטית]]

@@ -1,0 +1,53 @@
+ב[[גאומטריה אריתמטית]], '''השערת בומביירי–לאנג''' (באנגלית: '''Bombieri–Lang conjecture''') היא בעיה פתוחה, שהשערו אנריקו בומביירי וסרג' לאנג, על הצפיפות בטופולוגיית זריצקי של קבוצת הנקודות הרציונליות של יריעה אלגברית מטיפוס כללי.
+
+== ניסוח ==
+'''השערת בומביירי–לאנג החלשה למשטחים''' קובעת שאם <math>X</math> משטח חלק מטיפוס כללי המוגדר מעל שדה מספרים <math>k</math>, אז הנקודות ה-<math>k</math>-רציונליות של <math>X</math> אינן קבוצה צפופה בטופולוגיית זריצקי על <math>X</math>.
+
+'''הצורה הכללית''' של השערת בומביירי–לאנג קובעת שאם <math>X</math> יריעה אלגברית מממד חיובי מטיפוס כללי המוגדרת מעל שדה מספרים <math>k</math>, אז הנקודות ה-<math>k</math>-רציונליות של <math>X</math> אינן צפופות בטופולוגיית זריצקי.
+
+'''הצורה המעודנת''' של ההשערה קובעת שאם <math>X</math> יריעה אלגברית מטיפוס כללי המוגדרת מעל שדה מספרים <math>k</math>, אז יש תת-קבוצה פתוחה וצפופה <math>U</math> של <math>X</math> כך שלכל הרחבה של שדות מספרים <math>k'</math> של <math>k</math>, קבוצת הנקודות ה-<math>k'</math>-רציונליות ב-<math>U</math> סופית.
+
+== היסטוריה ==
+בומביירי ולאנג הציעו את ההשערה באופן בלתי תלוי. בהרצאה באוניברסיטת שיקגו ב-1980 הציג בומביירי בעיה על הניוון של נקודות רציונליות על משטחים מטיפוס כללי. באופן בלתי תלוי, בסדרת מאמרים החל מ-1971, שיער לאנג קשר כללי יותר בין התפלגות הנקודות הרציונליות להיפרבוליות אלגברית,{{הערה|<span dir="ltr">S. Lang, Hyperbolic and Diophantine analysis, Bulletin of the American Mathematical Society 14 (1986), 159–205.</span>|כיווון=שמאל}} שנוסח ב"צורה המעודנת" של ההשערה. ראו [[יריעה מורדלית]].
+
+== הכללות ומסקנות ==
+השערת בומביירי–לאנג היא אנלוג למשטחים של [[משפט פאלטינגס]], הקובע שלעקומים אלגבריים מגנוס גדול מ-1 יש רק מספר סופי של נקודות רציונליות.
+
+אם השערת בומביירי–לאנג נכונה, היא פותרת את בעיית ארדש–אולם: היא גוררת שאין תת-קבוצות צפופות של המישור האוקלידי שכל המרחקים בין זוגות הנקודות בהן רציונליים.
+
+== קוד ==
+המשטח <math>X: x^5 + y^5 = z^5 + w^5</math> ב-<math>\mathbb P^3</math> הוא משטח חלק ממעלה 5, ולכן מטיפוס כללי. הוא מכיל את הישרים <math>x = z, y = w</math>; <math>x = w, y = z</math>; ו-<math>x = -y, z = -w</math>, שעליהם אינסוף נקודות רציונליות. השערת בומביירי–לאנג צופה שהנקודות הרציונליות שומרות על מספר סופי של עקומים. הקוד מחפש נקודות מחוץ לישרים האלה בין כל הרביעיות השלמות עם ערכים מוחלטים עד 400, על ידי חיפוש ערכים של <math>a^5 + b^5</math> שיש להם שתי הצגות שונות, ואינו מוצא אף אחת.
+<div dir="ltr"><pre>
+# The surface X: x^5 + y^5 = z^5 + w^5 in P^3 is of general type (a smooth quintic surface).  Bombieri-Lang predicts
+# that its rational points are not Zariski dense: they should lie on finitely many curves.  X contains the lines
+#   x = z, y = w;   x = w, y = z;   x = -y, z = -w,
+# which carry infinitely many rational points.  A search over integers with |x|, |y|, |z|, |w| <= N finds no
+# rational point off these lines (meet in the middle on the values of a^5 + b^5).
+from collections import defaultdict
+N = 400
+sums = defaultdict(list)
+for a in range(-N, N + 1):
+    for b in range(a, N + 1):
+        sums[a ** 5 + b ** 5].append((a, b))
+nontrivial = []
+for v, pairs in sums.items():
+    if v == 0 or len(pairs) < 2:
+        continue                                   # v = 0 is the line x = -y, z = -w
+    nontrivial.append((v, pairs))
+print("searched all unordered pairs with |a|, |b| <= %d: %d distinct values of a^5 + b^5" % (N, len(sums)))
+print("values with two different representations (points off the obvious lines):", nontrivial or "none")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+searched all unordered pairs with |a|, |b| <= 400: 320801 distinct values of a^5 + b^5
+values with two different representations (points off the obvious lines): none
+</pre></div>
+
+== ראו גם ==
+* [[יריעה מורדלית]]
+* [[משפט פאלטינגס]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה דיופנטית]]

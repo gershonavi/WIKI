@@ -1014,7 +1014,7 @@ Additive number theory:
 - [ ] Approximation in algebraic groups
 - [ ] Arakelov theory
 - [ ] Arithmetic surface
-- [ ] Bombieri–Lang conjecture
+- [x] Bombieri–Lang conjecture
 - [ ] Field of definition
 - [x] Height zeta function
 - [ ] Mordellic variety
