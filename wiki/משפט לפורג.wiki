@@ -1,0 +1,80 @@
+ב[[מתמטיקה]], '''משפט לפורג''' (באנגלית: '''Lafforgue's theorem'''), של לורן לפורג, משלים את [[תוכנית לנגלנדס]] עבור החבורות הליניאריות הכלליות מעל שדות פונקציות אלגבריים, בכך שהוא נותן התאמה בין [[תבנית אוטומורפית|תבניות אוטומורפיות]] על החבורות האלה לבין [[הצגת גלואה|הצגות של חבורות גלואה]].{{הערה|name=laf|1=<span dir="ltr">L. Lafforgue, Chtoucas de Drinfeld et correspondance de Langlands, Inventiones Mathematicae 147 (2002), 1–241.</span>|כיווון=שמאל}} על עבודה זו קיבל לפורג את [[מדליית פילדס]] ב-2002.
+
+השערות לנגלנדס הוצגו על ידי [[רוברט לנגלנדס]] ב-1967 וב-1970, ומתארות התאמה בין הצגות של חבורת ויל של שדה פונקציות אלגברי לבין הצגות של חבורות אלגבריות מעל שדה הפונקציות, ומכלילות את [[תורת שדות המחלקה]] של שדות פונקציות מחבורות גלואה אבליות לחבורות גלואה לא אבליות.
+
+== השערות לנגלנדס ל-GL<sub>1</sub> ==
+השערות לנגלנדס עבור <math>\mathrm{GL}_1(K)</math> נובעות מתורת שדות המחלקה (ולמעשה שקולות לה). ליתר דיוק, העתקת ארטין נותנת העתקה מחבורת מחלקות האידלים לאבליזציה של חבורת ויל.
+
+== הצגות אוטומורפיות של GL<sub>n</sub>(F) ==
+ההצגות של <math>\mathrm{GL}_n(F)</math> המופיעות בהתאמת לנגלנדס הן הצגות אוטומורפיות.
+
+== משפט לפורג ל-GL<sub>n</sub>(F) ==
+כאן <math>F</math> שדה גלובלי ממאפיין חיובי <math>p</math>, ו-<math>\ell</math> ראשוני כלשהו השונה מ-<math>p</math>. משפט לפורג קובע שיש התאמה חד-חד-ערכית ועל <math>\sigma</math> בין:
+* מחלקות שקילות של הצגות חודיות <math>\pi</math> של <math>\mathrm{GL}_n(F)</math> שהקרקטר המרכזי שלהן מסדר סופי, לבין
+* מחלקות שקילות של הצגות <math>\ell</math>-אדיות אי-פריקות <math>\sigma(\pi)</math> ממימד <math>n</math> של חבורת גלואה המוחלטת של <math>F</math>, לא מסועפות כמעט בכל מקום, שהדטרמיננטה שלהן מסדר סופי,
+השומרת על פונקציית L בכל מקום של <math>F</math>.{{הערה|בערך האנגלי ההתאמה מנוסחת בין כל ההצגות החודיות לבין כל ההצגות ה-<math>\ell</math>-אדיות האי-פריקות ממימד <math>n</math>, בלי התנאים. במשפט של לפורג מופיעים התנאים שהקרקטר המרכזי מסדר סופי ושהדטרמיננטה מסדר סופי (וההצגות לא מסועפות כמעט בכל מקום); המקרה הכללי מתקבל מזה רק עד כדי סיבוב בקרקטרים.}}{{הערה|name=laf}}
+
+ההוכחה של משפט לפורג כוללת בנייה של הצגה <math>\sigma(\pi)</math> של חבורת גלואה המוחלטת לכל הצגה חודית <math>\pi</math>. הרעיון הוא לחפש בקוהומולוגיה ה-<math>\ell</math>-אדית של מחסן המודולים של '''שטוקות''' (shtukas) מדרגה <math>n</math> בעלות מבני רמה <math>N</math> תואמים לכל <math>N</math>. הקוהומולוגיה מכילה תת-מנות מהצורה
+:<math>\pi \otimes \sigma(\pi) \otimes \sigma(\pi)^\vee,</math>
+שמהן אפשר לבנות את <math>\sigma(\pi)</math> מתוך <math>\pi</math>. קושי מרכזי הוא שמחסן המודולים אינו מטיפוס סופי, ולכן יש קשיים טכניים כבדים בחקר הקוהומולוגיה שלו. המקרה <math>n = 2</math> הוכח קודם לכן על ידי ולדימיר דרינפלד, שהציג את השטוקות.
+
+== שימושים ==
+ממשפט לפורג נובעת השערת רמנוג'ן–פטרסון: אם לתבנית אוטומורפית עבור <math>\mathrm{GL}_n(F)</math> יש קרקטר מרכזי מסדר סופי, אז לפרמטרי סטקה המתאימים (הערכים העצמיים של הקה המנורמלים) בכל מקום לא מסועף יש ערך מוחלט 1.
+
+ממשפט לפורג נובעת גם השערה של פייר דליין (1980), שלפיה הצגה <math>\ell</math>-אדית אי-פריקה ממימד סופי של חבורת גלואה המוחלטת, שהדטרמיננטה שלה מסדר סופי, טהורה ממשקל 0.
+
+== קוד ==
+הקוד בודק את השערת רמנוג'ן–פטרסון במקרה <math>n = 2</math> (שהוכח על ידי דרינפלד) עבור התבנית החודית המתאימה לעקום אליפטי לא איזוטריוויאלי <math>E: y^2 = x^3 + x^2 + T</math> מעל <math>\mathbb F_3(T)</math>: בכל מקום טוב <math>v</math>, פולינום אי-פריק <math>P(T)</math> ממעלה <math>d</math>, הערך העצמי של הקה הוא <math>a_v = 3^d + 1 - \#E(\mathbb F_{3^d})</math>, והקוד בודק ש-<math>|a_v| \le 2\cdot 3^{d/2}</math>. (בכתיבה שבה <math>a_4, a_6</math> בלבד, כל עקום במאפיין 3 הוא בעל <math>j = 0</math> ולכן איזוטריוויאלי, ולכן נבחר עקום עם איבר <math>x^2</math>.)
+<div dir="ltr"><pre>
+# Ramanujan-Petersson over a function field, in the GL_2 case proved by Drinfeld (Lafforgue did GL_n):
+# the cusp form attached to a non-isotrivial elliptic curve E over F = F_q(T) has Hecke eigenvalue a_v at each good
+# place v (a monic irreducible P(T) of degree d, residue field F_{q^d}) given by  a_v = q^d + 1 - #E(F_{q^d}),
+# and the normalized eigenvalue a_v / (2 q^(d/2)) lies in [-1, 1].
+from cypari2 import Pari
+pari = Pari()
+q = 3
+one = pari('Mod(1,%d)' % q)
+# in characteristic 3 a curve y^2 = x^3 + a4 x + a6 has j = 0 (isotrivial), so use y^2 = x^3 + x^2 + T, with j = -1/T
+E0 = pari.ellinit([0, one, 0, 0, one * pari('T')])
+disc = E0[11]                                          # discriminant
+print("E: y^2 = x^3 + x^2 + T over F_3(T): discriminant", disc, ", j-invariant", E0[12])
+worst = 0
+for d in (1, 2, 3, 4, 5):
+    cnt, mx = 0, 0.0
+    for n in range(q ** d):                             # monic polynomials of degree d over F_3
+        P = one * pari('T') ** d + sum(one * ((n // q ** i) % q) * pari('T') ** i for i in range(d))
+        if not pari.polisirreducible(P) or pari.Mod(disc, P) == 0:
+            continue                                    # not a place, or a bad place (P divides the discriminant)
+        g = pari.ffgen(pari.subst(P, 'T', 'a'), 'a')    # residue field F_3[T]/(P) = F_{3^d}, T -> g
+        E = pari.ellinit([0, 1, 0, 0, g])
+        av = int(pari.ellap(E))
+        cnt += 1
+        mx = max(mx, abs(av) / (2 * q ** (d / 2)))
+    worst = max(worst, mx)
+    print("degree %d: %3d good places, max |a_v| / (2 q^(d/2)) = %.4f" % (d, cnt, mx))
+print("all normalized Hecke eigenvalues lie in [-1, 1]:", worst <= 1)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+E: y^2 = x^3 + x^2 + T over F_3(T): discriminant Mod(2, 3)*T , j-invariant Mod(2, 3)/(Mod(1, 3)*T)
+degree 1:   2 good places, max |a_v| / (2 q^(d/2)) = 0.5774
+degree 2:   3 good places, max |a_v| / (2 q^(d/2)) = 0.6667
+degree 3:   8 good places, max |a_v| / (2 q^(d/2)) = 0.7698
+degree 4:  18 good places, max |a_v| / (2 q^(d/2)) = 0.8889
+degree 5:  48 good places, max |a_v| / (2 q^(d/2)) = 0.9302
+all normalized Hecke eigenvalues lie in [-1, 1]: True
+</pre></div>
+
+== ראו גם ==
+* [[תוכנית לנגלנדס]]
+* [[התאמת לנגלנדס הגאומטרית]]
+* [[מודול דרינפלד]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">L. Lafforgue, Chtoucas de Drinfeld, formule des traces d'Arthur–Selberg et correspondance de Langlands, Proceedings of the ICM, Beijing 2002, Vol. I, 383–400.</span>
+* <span dir="ltr">P. Deligne, La conjecture de Weil. II, Publications Mathématiques de l'IHÉS 52 (1980), 137–252.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות אוטומורפיות]]

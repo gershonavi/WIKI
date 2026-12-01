@@ -806,7 +806,7 @@ Additive number theory:
 - [x] Hecke eigensheaf
 - [x] Kirillov model
 - [x] L-packet
-- [ ] Lafforgue's theorem
+- [x] Lafforgue's theorem
 - [x] Langlands group
 - [x] Minimal K-type
 - [x] Picard modular surface
