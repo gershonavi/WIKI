@@ -1,0 +1,90 @@
+ב[[מתמטיקה]], '''תורת ארקלוב''' (באנגלית: '''Arakelov theory''') או '''גאומטריית ארקלוב''' היא גישה ל[[גאומטריה דיופנטית]], הקרויה על שם סורן ארקלוב. משתמשים בה לחקר משוואות דיופנטיות בממדים גבוהים.
+
+== רקע ==
+המוטיבציה העיקרית לגאומטריית ארקלוב היא שיש התאמה בין אידיאלים ראשוניים <math>\mathfrak p \in \operatorname{Spec}(\mathbb Z)</math> לבין מקומות סופיים <math>v_p: \mathbb Q^* \to \mathbb R</math>, אבל יש גם מקום באינסוף <math>v_\infty</math>, הנתון על ידי ההערכה הארכימדית, שאין לו אידיאל ראשוני מתאים. גאומטריית ארקלוב נותנת שיטה לקמפקט את <math>\operatorname{Spec}(\mathbb Z)</math> למרחב שלם <math>\overline{\operatorname{Spec}(\mathbb Z)}</math> שיש בו ראשוני באינסוף. הבנייה המקורית של ארקלוב חוקרת תורה אחת כזו, שבה מוגדרים מחלקים עבור סכמה <math>\mathfrak X</math> מממד יחסי 1 מעל <math>\operatorname{Spec}(\mathcal O_K)</math>, כך שהיא מתרחבת למשטח רימן <math>X_\infty = \mathfrak X(\mathbb C)</math> לכל הערכה באינסוף. בנוסף, הוא מצייד את משטחי רימן האלה במטריקות הרמיטיות על אגדים וקטוריים הולומורפיים מעל <math>X(\mathbb C)</math>, הנקודות המרוכבות של <math>X</math>. המבנה ההרמיטי הנוסף הזה משמש תחליף לכך שהסכמה <math>\operatorname{Spec}(\mathbb Z)</math> אינה יריעה שלמה.
+
+יש גם שיטות אחרות לבניית מרחב שלם המרחיב את <math>\operatorname{Spec}(\mathbb Z)</math>, והן הבסיס לגאומטריה מעל השדה עם איבר אחד.
+
+=== ההגדרה המקורית של מחלקים ===
+יהי <math>K</math> שדה מספרים,{{הערה|בערך באנגלית נכתב "יהי <math>K</math> שדה", אבל הבנייה דורשת חוג שלמים <math>\mathcal O_K</math> ושיכונים ארכימדיים <math>K \to \mathbb C</math>, כלומר <math>K</math> צריך להיות שדה מספרים.}} <math>\mathcal O_K</math> חוג השלמים שלו, ו-<math>X</math> עקום מגנוס <math>g</math> מעל <math>K</math> עם מודל לא סינגולרי <math>\mathfrak X \to \operatorname{Spec}(\mathcal O_K)</math>, הנקרא [[משטח אריתמטי]]. יהי גם <math>\infty: K \to \mathbb C</math> שיכון של שדות (המייצג מקום באינסוף), ויהי <math>X_\infty</math> משטח רימן המתאים משינוי הבסיס ל-<math>\mathbb C</math>. בעזרת הנתונים האלה מגדירים '''c-מחלק''' כצירוף לינארי פורמלי <math>D = \sum_i k_iC_i + \sum_\infty \lambda_\infty X_\infty</math>, כאשר <math>C_i</math> תת-קבוצה סגורה אי-פריקה של <math>\mathfrak X</math> מקו-ממד 1, <math>k_i \in \mathbb Z</math>, <math>\lambda_\infty \in \mathbb R</math>, והסכום <math>\sum_\infty \lambda_\infty X_\infty</math> הוא על כל שיכון ממשי <math>K \to \mathbb R</math> ועל שיכון אחד מכל זוג של שיכונים מרוכבים <math>K \to \mathbb C</math>. קבוצת ה-c-מחלקים יוצרת חבורה <math>\operatorname{Div}_c(\mathfrak X)</math>.
+
+== תוצאות ==
+ארקלוב הגדיר ב-1974–1975 תורת חיתוך על המשטחים האריתמטיים המותאמים לעקומים פרויקטיביים חלקים מעל שדות מספרים, במטרה להוכיח במקרה של שדות מספרים תוצאות מסוימות הידועות במקרה של שדות פונקציות.{{הערה|<span dir="ltr">S. J. Arakelov, Intersection theory of divisors on an arithmetic surface, Mathematics of the USSR-Izvestiya 8 (1974), 1167–1180.</span>|כיווון=שמאל}} גרד פאלטינגס הרחיב ב-1984 את העבודה של ארקלוב, כשהוכיח במסגרת הזו תוצאות כמו משפט רימן–רוך, נוסחת נתר, משפט האינדקס של הודג' ואי-השליליות של החיתוך העצמי של האלומה הדואלית.{{הערה|<span dir="ltr">G. Faltings, Calculus on arithmetic surfaces, Annals of Mathematics 119 (1984), 387–424.</span>|כיווון=שמאל}}
+
+פול וויטה השתמש בתורת ארקלוב ב-1991 כדי לתת הוכחה חדשה של השערת מורדל, ופאלטינגס השתמש בה ב-1991 בהוכחה שלו להכללה של סרג' לאנג של השערת מורדל.
+
+פייר דליין פיתח ב-1987 מסגרת כללית יותר להגדרת זיווג החיתוך שהגדיר ארקלוב על משטח אריתמטי מעל הספקטרום של חוג שלמים. שו-וו ג'אנג פיתח ב-1992 תורה של אגדים קוויים חיוביים, והוכיח משפט מטיפוס נקאי–מויישזון למשטחים אריתמטיים. התפתחויות נוספות בתורת האגדים הקוויים החיוביים, של ג'אנג (1993, 1995) ושל לוסיין שפירו, עמנואל אולמו וג'אנג (1997), הגיעו לשיאן בהוכחה של [[השערת בוגומולוב]] על ידי אולמו (1998) ועל ידי ג'אנג (1998).
+
+אנרי ז'ילה וכריסטוף סולה הכלילו את התורה של ארקלוב לממדים גבוהים. כלומר, ז'ילה וסולה הגדירו זיווג חיתוך על יריעה אריתמטית. אחת התוצאות העיקריות שלהם היא משפט רימן–רוך האריתמטי (1992), הרחבה של משפט גרותנדיק–רימן–רוך ליריעות אריתמטיות. לשם כך מגדירים חבורות צ'או אריתמטיות <math>\widehat{\mathrm{CH}}^p(X)</math> של יריעה אריתמטית <math>X</math>, ומגדירים מחלקות צ'רן לאגדים וקטוריים הרמיטיים מעל <math>X</math> עם ערכים בחבורות צ'או האריתמטיות. משפט רימן–רוך האריתמטי מתאר אז איך מחלקת צ'רן מתנהגת תחת דחיפה קדימה של אגדים וקטוריים לאורך העתקה פרופרית של יריעות אריתמטיות. הוכחה מלאה של המשפט פורסמה רק לאחרונה על ידי ז'ילה, רסלר וסולה.
+
+תורת החיתוך של ארקלוב למשטחים אריתמטיים פותחה עוד על ידי ז'אן-בנואה בוסט ב-1999. התורה של בוסט מבוססת על שימוש בפונקציות גרין השייכות, עד כדי סינגולריות לוגריתמיות, למרחב סובולב <math>L^2_1</math> (של פונקציות ב-<math>L^2</math> שהנגזרת שלהן ב-<math>L^2</math>). במסגרת הזו בוסט מקבל משפט אינדקס של הודג' אריתמטי, ומשתמש בו כדי לקבל משפטי לפשץ למשטחים אריתמטיים.
+
+== חבורות צ'או אריתמטיות ==
+מחזור אריתמטי מקו-ממד <math>p</math> הוא זוג <math>(Z, g)</math>, כאשר <math>Z \in Z^p(X)</math> מחזור מקו-ממד <math>p</math> על <math>X</math>, ו-<math>g</math> זרם גרין עבור <math>Z</math>, הכללה ממימד גבוה של פונקציית גרין. חבורת צ'או האריתמטית <math>\widehat{\mathrm{CH}}^p(X)</math> מקו-ממד <math>p</math> היא המנה של החבורה הזו בתת-החבורה הנוצרת על ידי מחזורים "טריוויאליים" מסוימים.{{הערה|בערך באנגלית החבורה מסומנת <math>\widehat{\mathrm{CH}}_p(X)</math>, עם אינדקס תחתון. האינדקס התחתון משמש בדרך כלל לממד, והעליון לקו-ממד; מכיוון שמדובר כאן בקו-ממד <math>p</math>, הסימון המקובל (למשל אצל ז'ילה וסולה) הוא <math>\widehat{\mathrm{CH}}^p(X)</math>.}}
+
+== משפט רימן–רוך האריתמטי ==
+משפט גרותנדיק–רימן–רוך הרגיל מתאר איך האופי של צ'רן <math>\mathrm{ch}</math> מתנהג תחת דחיפה קדימה של אלומות, וקובע ש-<math>\mathrm{ch}(f_*(E)) = f_*(\mathrm{ch}(E)\,\mathrm{Td}_{X/Y})</math>, כאשר <math>f</math> מורפיזם פרופרי מ-<math>X</math> ל-<math>Y</math> ו-<math>E</math> אגד וקטורי. משפט רימן–רוך האריתמטי דומה, אלא שמחלקת טוד מוכפלת בטור חזקות מסוים. משפט רימן–רוך האריתמטי קובע
+:<math>\widehat{\mathrm{ch}}(f_*([E])) = f_*(\widehat{\mathrm{ch}}(E)\,\widehat{\mathrm{Td}}^R(T_{X/Y})),</math>
+כאשר
+* <math>X</math> ו-<math>Y</math> סכמות אריתמטיות פרויקטיביות רגולריות,
+* <math>f</math> העתקה חלקה ופרופרית מ-<math>X</math> ל-<math>Y</math>,
+* <math>E</math> אגד וקטורי אריתמטי מעל <math>X</math>,
+* <math>\widehat{\mathrm{ch}}</math> האופי של צ'רן האריתמטי,
+* <math>T_{X/Y}</math> אגד המשיק היחסי,
+* <math>\widehat{\mathrm{Td}}</math> מחלקת טוד האריתמטית,
+* <math>\widehat{\mathrm{Td}}^R(E)</math> הוא <math>\widehat{\mathrm{Td}}(E)(1 - \epsilon(R(E)))</math>,
+* <math>R(X)</math> המחלקה האופיינית החיבורית המותאמת לטור החזקות הפורמלי
+::<math>\sum_{m > 0,\ m \text{ odd}} \frac{X^m}{m!}\left[2\zeta'(-m) + \zeta(-m)\left(\frac11 + \frac12 + \cdots + \frac1m\right)\right].</math>
+
+== קוד ==
+הקוד מבצע שני חישובים קטנים. ראשית, בקומפקטיפיקציה של <math>\operatorname{Spec}\mathbb Z</math>, מחלק ארקלוב הוא <math>D = \sum n_p[p] + \lambda[\infty]</math>, עם מעלה <math>\deg D = \sum n_p\log p + \lambda</math>, והמחלק הראשי של <math>f \in \mathbb Q^*</math> הוא <math>\sum v_p(f)[p] - \log|f|\,[\infty]</math>. נוסחת המכפלה אומרת שמעלתו 0, האנלוג האריתמטי של "לפונקציה רציונלית יש אותו מספר של אפסים וקטבים"; הקוד בודק זאת על 200 מספרים רציונליים אקראיים. שנית, הוא מחשב את המקדמים הראשונים של הגנוס <math>R</math> של ז'ילה וסולה מנוסחת רימן–רוך האריתמטית.
+<div dir="ltr"><pre>
+# Two small Arakelov-theoretic computations.
+# 1) The compactification of Spec Z: an Arakelov divisor is D = sum n_p [p] + lambda [oo], with
+#    deg D = sum n_p log p + lambda.  The principal divisor of f in Q^* is sum v_p(f)[p] - log|f| [oo], and the product
+#    formula says its degree is 0 -- the arithmetic analogue of "a rational function has as many zeros as poles".
+# 2) The Gillet-Soule R-genus in the arithmetic Riemann-Roch theorem:
+#    R(X) = sum over odd m > 0 of X^m/m! [2 zeta'(-m) + zeta(-m)(1 + 1/2 + ... + 1/m)].
+import random
+from fractions import Fraction
+from math import log
+from mpmath import mp, zeta, diff, factorial, harmonic
+from sympy import factorint
+random.seed(4)
+worst = 0
+for _ in range(200):
+    f = Fraction(random.randint(1, 10 ** 8), random.randint(1, 10 ** 8)) * random.choice([1, -1])
+    deg = sum(e * log(p) for p, e in factorint(abs(f.numerator)).items()) - sum(e * log(p) for p, e in factorint(f.denominator).items())
+    deg -= log(abs(f.numerator)) - log(f.denominator)
+    worst = max(worst, abs(deg))
+print("product formula: |deg div(f)| <= %.1e for 200 random f in Q^*" % worst)
+mp.dps = 20
+print("R-genus coefficients (coefficient of X^m):")
+for m in (1, 3, 5, 7):
+    c = (2 * diff(zeta, -m) + zeta(-m) * harmonic(m)) / factorial(m)
+    print("  m = %d: %s" % (m, mp.nstr(c, 15)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+product formula: |deg div(f)| <= 7.1e-15 for 200 random f in Q^*
+R-genus coefficients (coefficient of X^m):
+  m = 1: -0.414175620734235
+  m = 3: 0.00433915508222106
+  m = 5: -8.50568210103653e-5
+  m = 7: 1.85442183893908e-6
+</pre></div>
+
+== ראו גם ==
+* [[משטח אריתמטי]]
+* [[תורת הודג'–ארקלוב]]
+* [[השערת בוגומולוב]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Lang, Introduction to Arakelov Theory, Springer, 1988.</span>
+* <span dir="ltr">C. Soulé, D. Abramovich, J.-F. Burnol, J. Kramer, Lectures on Arakelov Geometry, Cambridge Studies in Advanced Mathematics 33, Cambridge University Press, 1992.</span>
+* <span dir="ltr">J.-B. Bost, Potential theory and Lefschetz theorems for arithmetic surfaces, Annales Scientifiques de l'École Normale Supérieure 32 (1999), 241–312.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה אריתמטית]]

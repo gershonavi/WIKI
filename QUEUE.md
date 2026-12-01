@@ -1012,7 +1012,7 @@ Additive number theory:
 - [x] Diophantine geometry
 - [x] André–Oort conjecture
 - [x] Approximation in algebraic groups
-- [ ] Arakelov theory
+- [x] Arakelov theory
 - [x] Arithmetic surface
 - [x] Bombieri–Lang conjecture
 - [x] Field of definition
