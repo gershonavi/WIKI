@@ -1,0 +1,62 @@
+ב[[גאומטריה אלגברית]], '''זהות הטריסקנט של פיי''' (באנגלית: '''Fay's trisecant identity''') היא זהות בין [[פונקציית תטא|פונקציות תטא]] של [[משטח רימן|משטחי רימן]], שהציג ג'ון פיי.{{הערה|<span dir="ltr">J. D. Fay, Theta Functions on Riemann Surfaces, Lecture Notes in Mathematics 352, Springer, 1973, p. 34, chapter 3, formula 45.</span>|כיווון=שמאל}} הזהות של פיי מתקיימת עבור פונקציות תטא של יריעות יעקובי של עקומים, אבל לא עבור פונקציות תטא של יריעות אבליות כלליות.
+
+השם "זהות הטריסקנט" מתייחס לפירוש הגאומטרי שנתן לה דייוויד מאמפורד,{{הערה|<span dir="ltr">D. Mumford, Tata Lectures on Theta II, Progress in Mathematics 43, Birkhäuser, 1984, p. 3.219.</span>|כיווון=שמאל}} שהשתמש בה כדי להראות של[[יריעת קומר]] של משטח רימן מגנוס <math>g</math>, כלומר התמונה של היעקוביאן במרחב פרויקטיבי מממד <math>2^g - 1</math> תחת ההעתקה הנתונה על ידי פונקציות תטא מסדר 2, יש משפחה 4-ממדית של ישרים החותכים אותה בשלוש נקודות (טריסקנטים). ההשערה ההפוכה, שקיום טריסקנט אחד מאפיין יריעות יעקובי (השערת וולטרס), הוכחה על ידי איגור קריצ'בר.
+
+== ניסוח ==
+נניח ש-
+* <math>C</math> משטח רימן קומפקטי,
+* <math>g</math> הגנוס של <math>C</math>,
+* <math>\theta: \mathbb C^g \to \mathbb C</math> פונקציית תטא של רימן של <math>C</math>,
+* <math>E</math> צורה ראשונית (prime form) על <math>C \times C</math>,
+* <math>u, v, x, y</math> נקודות של <math>C</math>,
+* <math>z</math> איבר של <math>\mathbb C^g</math>, ו-
+* <math>\omega</math> הווקטור של הדיפרנציאלים ההולומורפיים המנורמלים על <math>C</math>, עם ערכים ב-<math>\mathbb C^g</math>.{{הערה|בערך באנגלית נכתב רק ש-<math>\omega</math> היא "1-תבנית על <math>C</math> עם ערכים ב-<math>\mathbb C^g</math>". הזהות דורשת את הבסיס המנורמל של הדיפרנציאלים ההולומורפיים (שהאינטגרלים שלהם על מחזורי A הם וקטורי הבסיס), אותו בסיס שבעזרתו מוגדרות מטריצת המחזורים ופונקציית התטא של <math>C</math>; עבור 1-תבנית כלשהי הזהות אינה נכונה.}}
+אז הזהות של פיי קובעת ש-
+:<math>\begin{align}
+&E(x,v)E(u,y)\,\theta\left(z + \int_u^x \omega\right)\theta\left(z + \int_v^y \omega\right) - E(x,u)E(v,y)\,\theta\left(z + \int_v^x \omega\right)\theta\left(z + \int_u^y \omega\right) \\
+&\quad = E(x,y)E(u,v)\,\theta(z)\,\theta\left(z + \int_{u+v}^{x+y} \omega\right)
+\end{align}</math>
+כאשר
+:<math>\int_{u+v}^{x+y}\omega = \int_u^x \omega + \int_v^y \omega = \int_u^y \omega + \int_v^x \omega.</math>
+
+== קוד ==
+הקוד בודק את הזהות בגנוס 1, כאשר העקום הוא <math>\mathbb C/(\mathbb Z + \tau\mathbb Z)</math>: פונקציית התטא היא <math>\theta_3</math>, הצורה הראשונית היא <math>E(x, y) = \theta_1(x - y)/\theta_1'(0)</math> בקואורדינטה המאחדת, ו-<math>\int_u^x \omega = x - u</math>. עבור שלושה ערכים של <math>\tau</math> וחמש בחירות אקראיות של <math>x, y, u, v, z</math> בכל אחד, שני האגפים מתלכדים בדיוק של 30 ספרות.
+<div dir="ltr"><pre>
+# Fay's trisecant identity for genus 1, where the curve is C/(Z + tau Z):
+#   theta(z) = sum_n exp(pi i n^2 tau + 2 pi i n z)          (Riemann theta function, = theta_3)
+#   E(x, y) = theta_1(x - y) / theta_1'(0)                   (prime form in the uniformizing coordinate)
+#   int_u^x omega = x - u                                     (normalized differential dz)
+# Identity:  E(x,v)E(u,y) th(z+x-u) th(z+y-v) - E(x,u)E(v,y) th(z+x-v) th(z+y-u) = E(x,y)E(u,v) th(z) th(z+x+y-u-v)
+from mpmath import mp, mpc, jtheta, exp, pi
+import random
+mp.dps = 30
+random.seed(3)
+for tau in (mpc('0.1', '1.0'), mpc('-0.37', '0.62'), mpc('0.5', '2.3')):
+    q = exp(pi * 1j * tau)
+    th = lambda z: jtheta(3, pi * z, q)
+    t1 = lambda z: jtheta(1, pi * z, q)
+    d1 = jtheta(1, 0, q, 1) * pi                                    # theta_1'(0) in the variable z
+    E = lambda a, b: t1(a - b) / d1
+    worst = 0
+    for _ in range(5):
+        x, y, u, v, z = (mpc(random.uniform(-1, 1), random.uniform(-1, 1)) for _ in range(5))
+        lhs = E(x, v) * E(u, y) * th(z + x - u) * th(z + y - v) - E(x, u) * E(v, y) * th(z + x - v) * th(z + y - u)
+        rhs = E(x, y) * E(u, v) * th(z) * th(z + x + y - u - v)
+        worst = max(worst, abs(lhs - rhs) / abs(rhs))
+    print("tau = %s: largest relative difference over 5 random (x, y, u, v, z) = %.2e" % (mp.nstr(tau, 3), worst))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+tau = (0.1 + 1.0j): largest relative difference over 5 random (x, y, u, v, z) = 8.03e-30
+tau = (-0.37 + 0.62j): largest relative difference over 5 random (x, y, u, v, z) = 5.03e-30
+tau = (0.5 + 2.3j): largest relative difference over 5 random (x, y, u, v, z) = 6.03e-30
+</pre></div>
+
+== ראו גם ==
+* [[יריעת קומר]]
+* [[פונקציית תטא]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

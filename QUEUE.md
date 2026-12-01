@@ -991,7 +991,7 @@ Additive number theory:
 - [ ] Complex torus
 - [ ] Dual abelian variety
 - [ ] Equations defining abelian varieties
-- [ ] Fay's trisecant identity
+- [x] Fay's trisecant identity
 - [x] Grothendieck–Ogg–Shafarevich formula
 - [ ] Jacobian variety
 - [x] Kuga fiber variety
