@@ -843,7 +843,7 @@ Additive number theory:
 - [x] Doi–Naganuma lifting
 - [x] Drinfeld reciprocity
 - [x] Eigencurve
-- [ ] Elliptic cohomology
+- [x] Elliptic cohomology
 - [x] Equianharmonic
 - [x] Ikeda lift
 - [x] Jacobi group

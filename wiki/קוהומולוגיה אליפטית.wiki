@@ -1,0 +1,71 @@
+ב[[מתמטיקה]], '''קוהומולוגיה אליפטית''' (באנגלית: '''Elliptic cohomology''') היא תורת קוהומולוגיה הקשורה ל[[עקום אליפטי|עקומים אליפטיים]] ול[[תבנית מודולרית|תבניות מודולריות]].
+
+== הגדרה ==
+תורת קוהומולוגיה <math>A^*</math> נקראת '''מחזורית זוגית''' אם <math>A^i = 0</math> לכל <math>i</math> אי-זוגי, ויש איבר הפיך <math>u \in A^2</math>. לתורות כאלה יש אוריינטציה מרוכבת, שנותנת חוק חבורה פורמלית. מקור עשיר במיוחד לחוקי חבורה פורמליים הוא עקומים אליפטיים. תורת קוהומולוגיה <math>A</math> עם <math>A^0 = R</math> נקראת '''אליפטית''' אם היא מחזורית זוגית וחוק החבורה הפורמלית שלה איזומורפי לחוק החבורה הפורמלית של עקום אליפטי <math>E</math> מעל <math>R</math>. הבנייה הרגילה של תורות קוהומולוגיה אליפטיות כאלה משתמשת במשפט הפונקטור המדויק של לנדוובר. אם חוק החבורה הפורמלית של <math>E</math> מדויק לפי לנדוובר, אפשר להגדיר תורת קוהומולוגיה אליפטית (על קומפלקסים סופיים) על ידי
+:<math>A^*(X) = MU^*(X) \otimes_{MU^*} R[u, u^{-1}].</math>
+פרנקה זיהה את התנאי הנדרש לדיוק לפי לנדוובר:
+# <math>R</math> צריך להיות שטוח מעל <math>\mathbb Z</math>, ו-
+# אין רכיב אי-פריק <math>X</math> של <math>\mathrm{Spec}\,R/pR</math> שבו הסיב <math>E_x</math> על-סינגולרי לכל <math>x \in X</math>.
+את התנאים האלה אפשר לבדוק במקרים רבים הקשורים לגנוסים אליפטיים. יתרה מזו, התנאים מתקיימים במקרה האוניברסלי, במובן שההעתקה ממחסן המודולים של עקומים אליפטיים למחסן המודולים של חבורות פורמליות
+:<math>\mathcal M_{1,1} \to \mathcal M_{fg}</math>
+שטוחה. זה נותן קדם-אלומה של תורות קוהומולוגיה
+:<math>\mathcal O^{\mathrm{pre}}_{e\ell\ell}: \mathrm{Aff}/(\mathcal M_{1,1})_{\mathrm{flat}} \to \mathbf{Spectra}</math>
+מעל האתר של הסכמות האפיניות השטוחות מעל מחסן המודולים של עקומים אליפטיים. הרצון לקבל תורת קוהומולוגיה אליפטית אוניברסלית על ידי לקיחת חתכים גלובליים הוביל לבניית '''התבניות המודולריות הטופולוגיות'''{{הערה|<span dir="ltr">P. G. Goerss, Realizing families of Landweber exact homology theories, arXiv:0905.1319, 2009, p. 20.</span>|כיווון=שמאל}}
+:<math>\mathbf{Tmf} = \underset{X \to \mathcal M_{1,1}}{\mathbf{Holim}}\ \mathcal O^{\mathrm{pre}}_{e\ell\ell}(X)</math>
+כגבול ההומוטופי של קדם-האלומה הזו על האתר הנ"ל.
+
+== היסטוריה ומוטיבציה ==
+הקוהומולוגיה האליפטית צמחה מחקר הגנוסים האליפטיים. אטייה והירצברוך ידעו שאם מעגל היחידה <math>S^1</math> פועל באופן חלק ולא טריוויאלי על יריעת ספין, אז האינדקס של אופרטור דיראק מתאפס. ב-1983 שיער [[אדוארד ויטן]] שבמצב הזה האינדקס האקוויוריאנטי של אופרטור דיראק מסובב מסוים הוא קבוע ("קשיח"). זה הוביל לבעיות נוספות על פעולות <math>S^1</math> על יריעות, שבעקבותיהן הציג אושנין את הגנוסים האליפטיים; את השערת הקשיחות של ויטן הוכיחו טאובס ובוט וטאובס (1989).{{הערה|בערך האנגלי נאמר שאושנין "פתר" את הבעיות האלה בהצגת הגנוסים האליפטיים. אושנין הציג את הגנוס האליפטי (1987) והוכיח את תכונותיו הבסיסיות, אבל השערת הקשיחות של ויטן הוכחה על ידי טאובס ועל ידי בוט וטאובס.}}{{הערה|<span dir="ltr">R. Bott, C. Taubes, On the rigidity theorems of Witten, Journal of the AMS 2 (1989), 137–186.</span>|כיווון=שמאל}} ויטן קשר בתורו את הגנוסים האליפטיים לתורת אינדקס (משוערת) על מרחבי לולאות חופשיים. הקוהומולוגיה האליפטית, שהומצאה בצורתה המקורית על ידי לנדוובר, סטונג ורייבנל בסוף שנות ה-80, הוצגה כדי להבהיר כמה שאלות על גנוסים אליפטיים ולתת הקשר לתורת אינדקס (משוערת) של משפחות של אופרטורים דיפרנציאליים על מרחבי לולאות חופשיים. במובן מסוים אפשר לראות בה קירוב לתורת K של מרחב הלולאות החופשי.
+
+== קוד ==
+הקוד מחשב את הגנוס האליפטי של אושנין, שהלוגריתם שלו הוא <math>g(x) = \int_0^x dt/\sqrt{1 - 2\delta t^2 + \varepsilon t^4}</math>, על המרחבים הפרויקטיביים המרוכבים <math>\mathbb{CP}^{2k}</math> (לפי <math>g'(x) = \sum_n \varphi(\mathbb{CP}^n)x^n</math>), ובודק את שתי ההתמחויות המנוונות: <math>\delta = \varepsilon = 1</math> נותן את הסיגנטורה, ו-<math>\delta = -1/8, \varepsilon = 0</math> נותן את גנוס <math>\hat A</math>; שתיהן מושוות לנוסחה של הירצברוך עם הטורים <math>x/\tanh x</math> ו-<math>(x/2)/\sinh(x/2)</math>. המקדמים <math>\delta, \varepsilon</math> הם תבניות מודולריות על <math>\Gamma_0(2)</math> ממשקלים 2 ו-4, ומכאן הקשר לתבניות מודולריות.
+<div dir="ltr"><pre>
+# Ochanine's elliptic genus phi: the genus whose logarithm is g(x) = int_0^x dt / sqrt(1 - 2 delta t^2 + eps t^4),
+# so that g'(x) = sum_n phi(CP^n) x^n (Mishchenko).  Degenerate specializations: delta = eps = 1 gives the
+# signature, delta = -1/8, eps = 0 gives the A-hat genus.  We check both against Hirzebruch's formula
+#   genus(CP^n) = coefficient of x^n in Q(x)^(n+1),  Q(x) = x / tanh(x)  (signature),  (x/2) / sinh(x/2)  (A-hat).
+from cypari2 import Pari
+pari = Pari()
+gp = pari('(1 - 2*d*x^2 + e*x^4 + O(x^14))^(-1/2)')
+phis = {n: pari.polcoef(gp, n, 'x') for n in range(0, 11, 2)}
+for n, v in phis.items():
+    print("phi(CP^%-2d) = %s" % (n, v))
+spec = lambda v, dd, ee: pari.subst(pari.subst(v, 'd', dd), 'e', ee)
+L = pari('x/tanh(x + O(x^14))')
+A = pari('(x/2)/sinh(x/2 + O(x^14))')
+hirz = lambda Q, n: pari.polcoef(Q ** (n + 1), n, 'x')
+print("\nn    phi(delta=eps=1)  signature (Hirzebruch)   phi(delta=-1/8, eps=0)  A-hat (Hirzebruch)")
+for n, v in phis.items():
+    print("%-4d %-17s %-24s %-23s %s" % (n, spec(v, 1, 1), hirz(L, n), spec(v, pari('-1/8'), 0), hirz(A, n)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+phi(CP^0 ) = 1
+phi(CP^2 ) = d
+phi(CP^4 ) = 3/2*d^2 - 1/2*e
+phi(CP^6 ) = 5/2*d^3 - 3/2*e*d
+phi(CP^8 ) = 35/8*d^4 - 15/4*e*d^2 + 3/8*e^2
+phi(CP^10) = 63/8*d^5 - 35/4*e*d^3 + 15/8*e^2*d
+
+n    phi(delta=eps=1)  signature (Hirzebruch)   phi(delta=-1/8, eps=0)  A-hat (Hirzebruch)
+0    1                 1                        1                       1
+2    1                 1                        -1/8                    -1/8
+4    1                 1                        3/128                   3/128
+6    1                 1                        -5/1024                 -5/1024
+8    1                 1                        35/32768                35/32768
+10   1                 1                        -63/262144              -63/262144
+</pre></div>
+
+== ראו גם ==
+* [[עקום אליפטי]]
+* [[תבנית מודולרית]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">P. S. Landweber (ed.), Elliptic Curves and Modular Forms in Algebraic Topology (Princeton, 1986), Lecture Notes in Mathematics 1326, Springer, 1988.</span>
+* <span dir="ltr">J. Lurie, A survey of elliptic cohomology, in: Algebraic Topology, The Abel Symposium 2007, Springer, 2009, 219–277.</span>
+* <span dir="ltr">G. Segal, Elliptic cohomology (after Landweber–Stong, Ochanine, Witten, and others), Séminaire Bourbaki 695, Astérisque 161–162 (1988), 187–201.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
