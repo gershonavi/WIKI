@@ -560,7 +560,7 @@
 * [חמישייה דיופנטית](pages/%D7%97%D7%9E%D7%99%D7%A9%D7%99%D7%99%D7%94%20%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%AA.md) – Diophantine quintuple · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [חסם ברומר](pages/%D7%97%D7%A1%D7%9D%20%D7%91%D7%A8%D7%95%D7%9E%D7%A8.md) – Brumer bound · בקורס: [שיעור 20](course/20-%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D-%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md)
 * [חסם מינקובסקי](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99.md) – Minkowski's bound · בקורס: [שיעור 19](course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md)
-* [חסם מנין](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%A0%D7%99%D7%9F.md)
+* [חסם מנין](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%A0%D7%99%D7%9F.md) – Manin obstruction · בקורס: [שיעור 20](course/20-%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D-%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md)
 * [חסם מסטר](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%A1%D7%98%D7%A8.md) – Mestre bound · בקורס: [שיעור 20](course/20-%D7%A2%D7%A7%D7%95%D7%9E%D7%99%D7%9D-%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%99%D7%9D.md)
 * [חצי המישור העליון](pages/%D7%97%D7%A6%D7%99%20%D7%94%D7%9E%D7%99%D7%A9%D7%95%D7%A8%20%D7%94%D7%A2%D7%9C%D7%99%D7%95%D7%9F.md) – Upper half-plane · בקורס: [שיעור 21](course/21-%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%95%D7%AA.md)
 * [חצי שלם](pages/%D7%97%D7%A6%D7%99%20%D7%A9%D7%9C%D7%9D.md) – Half-integer · בקורס: [שיעור 1](course/01-%D7%94%D7%AA%D7%97%D7%9C%D7%A7%D7%95%D7%AA.md)

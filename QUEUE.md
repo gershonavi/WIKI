@@ -935,7 +935,7 @@ Additive number theory:
 - [x] Jacobi–Perron algorithm
 - [x] Kleinian integer
 - [x] Koecher–Maass series
-- [ ] Manin obstruction
+- [x] Manin obstruction
 - [x] Mazur's control theorem
 - [x] Minimal prime (recreational mathematics)
 - [x] Miyawaki lift

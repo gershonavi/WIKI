@@ -131,7 +131,7 @@
 
 * [השערת מנין](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%9E%D7%A0%D7%99%D7%9F.md) – Manin conjecture
 * [חבורת מורדל–וייל](pages/%D7%97%D7%91%D7%95%D7%A8%D7%AA%20%D7%9E%D7%95%D7%A8%D7%93%D7%9C%E2%80%93%D7%95%D7%99%D7%99%D7%9C.md) – Mordell–Weil group
-* [חסם מנין](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%A0%D7%99%D7%9F.md)
+* [חסם מנין](pages/%D7%97%D7%A1%D7%9D%20%D7%9E%D7%A0%D7%99%D7%9F.md) – Manin obstruction
 * [משפט מורדל–וייל](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%9E%D7%95%D7%A8%D7%93%D7%9C%E2%80%93%D7%95%D7%99%D7%99%D7%9C.md) – Mordell–Weil theorem
 * [פונקציית גובה](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%92%D7%95%D7%91%D7%94.md) – Height function
 
