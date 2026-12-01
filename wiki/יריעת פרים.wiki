@@ -1,0 +1,53 @@
+ב[[מתמטיקה]], '''בניית יריעת פרים''' (באנגלית: '''Prym variety'''), הקרויה על שם פרידריך פרים, היא שיטה בגאומטריה אלגברית לבניית [[יריעה אבלית]] ממורפיזם של עקומים אלגבריים. בצורתה המקורית היא הופעלה על כיסוי כפול לא מסועף של משטח רימן, ושימשה את פרידריך שוטקי ואת היינריך יונג בקשר לבעיה שנקראת היום בעיית שוטקי, אפיון יריעות יעקובי בין היריעות האבליות. נאמר שהיא הופיעה לראשונה בעבודות המאוחרות של רימן, וּוירטינגר חקר אותה בהרחבה ב-1895, כולל מקרים מנוונים.
+
+בהינתן מורפיזם לא קבוע
+:<math>\varphi: C_1 \to C_2</math>
+של עקומים אלגבריים, נסמן ב-<math>J_i</math> את [[יריעת יעקובי|יריעת היעקובי]] של <math>C_i</math>. מ-<math>\varphi</math> בונים את המורפיזם המתאים
+:<math>\psi: J_1 \to J_2,</math>
+המוגדר על מחלקת מחלקים <math>D</math> ממעלה 0 על ידי הפעלת <math>\varphi</math> על כל נקודה של המחלק. זהו מורפיזם מוגדר היטב, הנקרא לעיתים קרובות הומומורפיזם הנורמה. יריעת פרים של <math>\varphi</math> היא אז הגרעין של <math>\psi</math>. כדי לקבל יריעה אבלית, הכוונה עשויה להיות לרכיב הקשיר של איבר היחידה בסכמה המצומצמת שמתחת לגרעין. במילים אחרות, לוקחים את תת-היריעה האבלית הגדולה ביותר של <math>J_1</math> שעליה <math>\psi</math> טריוויאלי.
+
+התורה של יריעות פרים הייתה רדומה זמן רב, עד שדייוויד מאמפורד החיה אותה בסביבות 1970.{{הערה|<span dir="ltr">D. Mumford, Prym varieties I, in: Contributions to Analysis, Academic Press, 1974, 325–350.</span>|כיווון=שמאל}} כיום יש לה תפקיד משמעותי בכמה תורות עכשוויות, למשל בתורת משוואת קדומצב–פטוויאשווילי. יתרון אחד של השיטה הוא שהיא מאפשרת להפעיל את תורת העקומים על מחלקה רחבה יותר של יריעות אבליות מיעקוביאנים. למשל, יריעות אבליות עם קיטוב עיקרי מממד גדול מ-3 אינן בדרך כלל יעקוביאנים, אבל כל היריעות האבליות עם קיטוב עיקרי מממד 5 לכל היותר הן יריעות פרים.{{הערה|לשם כך צריך להרשות, לפי בוביל, גם כיסויים כפולים "קבילים" (admissible) של עקומים יציבים, ולא רק כיסויים כפולים לא מסועפים של עקומים חלקים. העתקת פרים מכיסויים כפולים לא מסועפים של עקומים חלקים מגנוס 6 ל-<math>A_5</math> היא דומיננטית אבל אינה על. ראו <span dir="ltr">A. Beauville, Prym varieties and the Schottky problem, Inventiones Mathematicae 41 (1977), 149–196.</span>}} מסיבה זו יריעות אבליות עם קיטוב עיקרי מובנות היטב למדי עד ממד 5.
+
+== קוד ==
+הקוד בונה כיסוי כפול לא מסועף <math>C_1 \to C_2</math> מעל <math>\mathbb F_p</math>: <math>C_1: y^2 = f(x^2)</math>, עם <math>\deg f = 4</math> ו-<math>f(0) \ne 0</math>, הוא עקום מגנוס 3 עם האינוולוציה בלי נקודות שבת <math>(x, y) \mapsto (-x, -y)</math>, והמנה היא <math>C_2: w^2 = uf(u)</math> (עם <math>u = x^2</math> ו-<math>w = xy</math>), עקום מגנוס 2. ליריעת פרים יש ממד <math>3 - 2 = 1</math>, והיא העקום האליפטי <math>E: y^2 = f(u)</math>, המנה של <math>C_1</math> באינוולוציה <math>(x, y) \mapsto (-x, y)</math>. עד כדי איזוגניה <math>J(C_1) \sim J(C_2) \times E</math>, ולכן הפולינומים האופייניים של פרובניוס מקיימים <math>P_{C_1} = P_{C_2} \cdot P_E</math>.
+<div dir="ltr"><pre>
+# An unramified double cover and its Prym variety, checked through Frobenius polynomials over F_p.
+#   C1: y^2 = f(x^2), deg f = 4, f(0) != 0       genus 3, with the fixed-point-free involution s(x, y) = (-x, -y)
+#   C2 = C1/s: w^2 = u f(u)  (u = x^2, w = xy)  genus 2  -> C1 -> C2 is an unramified double cover
+#   The Prym variety (the part of J(C1) on which s acts by -1) has dimension g(C1) - g(C2) = 1; it is the
+#   elliptic curve E = C1/(x, y) -> (-x, y):  y^2 = f(u).
+# Up to isogeny J(C1) = J(C2) x Prym, so  P_C1(T) = P_C2(T) * P_E(T).
+import random
+from cypari2 import Pari
+pari = Pari()
+pari.allocatemem(10 ** 8, 2 * 10 ** 9, silent=True)
+random.seed(2)
+u = pari('x')
+for p in (11, 13, 101, 1009):
+    while True:
+        f = pari.Pol([1] + [random.randrange(p) for _ in range(4)]) * pari.Mod(1, p)
+        if pari.subst(f, 'x', 0) != 0 and pari.poldegree(pari.gcd(u * f, pari.deriv(u * f))) == 0:
+            break
+    C1 = pari.subst(f, 'x', u ** 2)
+    P1, P2, PE = pari.hyperellcharpoly(C1), pari.hyperellcharpoly(u * f), pari.hyperellcharpoly(f)
+    print("p=%-5d f = %s:  P_C1 = P_C2 * P_E: %s   (P_E = %s)" % (p, pari.lift(f), P1 == P2 * PE, PE))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p=11    f = x^4 + x^2 + x + 5:  P_C1 = P_C2 * P_E: True   (P_E = x^2 + 3*x + 11)
+p=13    f = x^4 + 2*x^3 + 11*x^2 + 12*x + 10:  P_C1 = P_C2 * P_E: True   (P_E = x^2 - 2*x + 13)
+p=101   f = x^4 + 39*x^3 + 32*x^2 + 77*x + 27:  P_C1 = P_C2 * P_E: True   (P_E = x^2 - 8*x + 101)
+p=1009  f = x^4 + 621*x^3 + 36*x^2 + 595*x + 697:  P_C1 = P_C2 * P_E: True   (P_E = x^2 - 46*x + 1009)
+</pre></div>
+
+== ראו גם ==
+* [[יריעת יעקובי]]
+* [[משפט טורלי]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">C. Birkenhake, H. Lange, Complex Abelian Varieties, 2nd ed., Springer, 2004, chapter 12.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

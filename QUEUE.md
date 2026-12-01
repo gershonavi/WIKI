@@ -999,7 +999,7 @@ Additive number theory:
 - [x] Moduli of abelian varieties
 - [ ] Picard group
 - [x] Potential good reduction
-- [ ] Prym variety
+- [x] Prym variety
 - [x] Riemann form
 - [ ] Schottky problem
 - [x] Seesaw theorem
