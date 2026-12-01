@@ -1,0 +1,113 @@
+ב[[מתמטיקה]], '''מחסנית המודולים של עקומים אליפטיים''' (באנגלית: '''moduli stack of elliptic curves'''), המסומנת <math>\mathcal M_{1,1}</math> או <math>\mathcal M_{\mathrm{ell}}</math>, היא מחסנית אלגברית מעל <math>\operatorname{Spec}(\mathbb Z)</math> המסווגת [[עקום אליפטי|עקומים אליפטיים]]. זהו מקרה פרטי של מחסנית המודולים של עקומים אלגבריים <math>\mathcal M_{g,n}</math>. בפרט, הנקודות שלה עם ערכים בשדה מתאימות לעקומים אליפטיים מעל השדה, ובאופן כללי יותר מורפיזמים מסכמה <math>S</math> אליה מתאימים לעקומים אליפטיים מעל <math>S</math>. הבנייה של המרחב הזה נמשכה יותר ממאה שנה, בגלל ההכללות השונות של עקומים אליפטיים שהופיעו עם התפתחות התחום. כל ההכללות האלה כלולות ב-<math>\mathcal M_{1,1}</math>.
+
+== תכונות ==
+=== מחסנית דליין–מאמפורד חלקה ===
+מחסנית המודולים של עקומים אליפטיים היא מחסנית דליין–מאמפורד חלקה ומופרדת מטיפוס סופי מעל <math>\operatorname{Spec}(\mathbb Z)</math>, אבל היא אינה סכמה, משום שלעקומים אליפטיים יש אוטומורפיזמים לא טריוויאליים.
+
+=== אינווריאנט j ===
+יש מורפיזם פרופרי מ-<math>\mathcal M_{1,1}</math> לישר האפיני, מרחב המודולים הגס של עקומים אליפטיים, הנתון על ידי אינווריאנט <math>j</math> של עקום אליפטי.
+
+== בנייה מעל המספרים המרוכבים ==
+זוהי הבחנה קלאסית שכל עקום אליפטי מעל <math>\mathbb C</math> מסווג על ידי המחזורים שלו. בהינתן בסיס <math>\alpha, \beta \in H_1(E, \mathbb Z)</math> להומולוגיה השלמה שלו ותבנית דיפרנציאלית הולומורפית גלובלית <math>\omega \in \Gamma(E, \Omega^1_E)</math> (שקיימת כי העקום חלק וממד מרחב הדיפרנציאלים האלה שווה לגנוס, 1), האינטגרלים
+:<math>\begin{bmatrix}\int_\alpha \omega & \int_\beta \omega\end{bmatrix} = \begin{bmatrix}\omega_1 & \omega_2\end{bmatrix}</math>
+נותנים יוצרים של סריג מדרגה 2 ב-<math>\mathbb C</math>. להפך, בהינתן סריג <math>\Lambda</math> מדרגה 2 ב-<math>\mathbb C</math>, יש שיכון של הטורוס המרוכב <math>E_\Lambda = \mathbb C/\Lambda</math> ל-<math>\mathbb P^2</math> בעזרת פונקציית ℘ של ויירשטרס. ההתאמה האיזומורפית <math>\phi: \mathbb C/\Lambda \to E(\mathbb C)</math> נתונה על ידי
+:<math>z \mapsto [\wp(z, \Lambda), \wp'(z, \Lambda), 1] \in \mathbb P^2(\mathbb C)</math>
+והיא תקפה עד כדי הומותטיה של הסריג <math>\Lambda</math>, כלומר יחס השקילות <math>z\Lambda \sim \Lambda</math> עבור <math>z \in \mathbb C \setminus \{0\}</math>. נהוג אז לכתוב את הסריג בצורה <math>\mathbb Z \oplus \mathbb Z\tau</math> עבור <math>\tau \in \mathfrak h</math>, איבר של [[חצי המישור העליון]], כי אפשר לכפול את <math>\Lambda</math> ב-<math>\omega_1^{-1}</math>, ו-<math>\tau</math> ו-<math>-\tau</math> יוצרים אותו סריג. לכן חצי המישור העליון נותן מרחב פרמטרים לכל העקומים האליפטיים מעל <math>\mathbb C</math>. יש שקילות נוספת של עקומים, הנתונה על ידי הפעולה של
+:<math>\mathrm{SL}_2(\mathbb Z) = \left\{\begin{pmatrix} a & b \\ c & d\end{pmatrix} \in \mathrm{Mat}_{2,2}(\mathbb Z) : ad - bc = 1\right\},</math>
+שבה העקום האליפטי המוגדר על ידי הסריג <math>\mathbb Z \oplus \mathbb Z\tau</math> איזומורפי לעקום המוגדר על ידי הסריג <math>\mathbb Z \oplus \mathbb Z\tau'</math>, כאשר <math>\tau'</math> נתון על ידי הפעולה המודולרית
+:<math>\begin{pmatrix} a & b \\ c & d\end{pmatrix} \cdot \tau = \frac{a\tau + b}{c\tau + d} = \tau'.</math>
+אז מחסנית המודולים של עקומים אליפטיים מעל <math>\mathbb C</math> נתונה על ידי המנה המחסנית
+:<math>\mathcal M_{1,1} \cong [\mathrm{SL}_2(\mathbb Z)\backslash\mathfrak h].</math>
+יש מחברים הבונים את המרחב הזה בעזרת הפעולה של [[החבורה המודולרית]] <math>\mathrm{PSL}_2(\mathbb Z) = \mathrm{SL}_2(\mathbb Z)/\{\pm I\}</math>. במקרה הזה, לנקודות של <math>\mathcal M_{1,1}</math> יש רק מייצבים טריוויאליים, מלבד הנקודות המיוחדות.
+
+=== נקודות מחסניתיות (אורביפולד) ===
+באופן גנרי, הנקודות ב-<math>\mathcal M_{1,1}</math> איזומורפיות למחסנית המסווגת <math>B(\mathbb Z/2)</math>, משום שכל עקום אליפטי הוא כיסוי כפול של <math>\mathbb P^1</math>, והפעולה של <math>\mathbb Z/2</math> בנקודה מתאימה לאינוולוציה המחליפה את שני הענפים של הכיסוי. יש כמה נקודות מיוחדות, המתאימות לעקומים אליפטיים עם אינווריאנט <math>j</math> השווה ל-1728 ול-0, שבהן חבורות האוטומורפיזמים מסדר 4 ו-6, בהתאמה. נקודה אחת בתחום היסודי עם מייצב מסדר 4 מתאימה ל-<math>\tau = i</math>, והנקודות עם מייצב מסדר 6 מתאימות ל-<math>\tau = e^{2\pi i/3}, e^{\pi i/3}</math>.
+
+==== אוטומורפיזמים של עקומים מישוריים ====
+בהינתן עקום מישורי במשוואת ויירשטרס
+:<math>y^2 = x^3 + ax + b</math>
+ופתרון <math>(t, s)</math>, באופן גנרי, עבור <math>j \ne 0, 1728</math>, יש את האינוולוציה מסדר 2, <math>(t, s) \mapsto (t, -s)</math>. במקרה המיוחד של עקום עם [[כפל מרוכב]] <math>y^2 = x^3 + ax</math>, יש את האוטומורפיזם מסדר 4 <math>(t, s) \mapsto (-t, \sqrt{-1}\cdot s)</math>.{{הערה|בערך באנגלית האוטומורפיזמים מסדר 4 ו-6 נקראים "אינוולוציות". אינוולוציה היא העתקה מסדר 2; האוטומורפיזמים האלה מסדר 4 ו-6, והריבוע (או החזקה השלישית) שלהם הוא האינוולוציה <math>(t, s) \mapsto (t, -s)</math>.}} המקרה המיוחד השני הוא כאשר <math>a = 0</math>, כלומר עקום מהצורה <math>y^2 = x^3 + b</math>, שבו יש את האוטומורפיזם מסדר 6 <math>(t, s) \mapsto (\zeta_3 t, -s)</math>, כאשר <math>\zeta_3 = e^{2\pi i/3}</math> שורש יחידה שלישי.
+
+=== תחום יסודי והמחשה ===
+יש תת-קבוצה של חצי המישור העליון הנקראת [[תחום יסודי|התחום היסודי]], המכילה כל מחלקת איזומורפיזם של עקומים אליפטיים. זוהי הקבוצה
+:<math>D = \{z \in \mathfrak h : |z| \ge 1 \text{ and } |\operatorname{Re}(z)| \le 1/2\}.</math>{{הערה|בערך באנגלית נכתב <math>\operatorname{Re}(z) \le 1/2</math>, בלי ערך מוחלט. הקבוצה הזו אינסופית ברוחב (היא כוללת את כל ה-<math>z</math> עם חלק ממשי שלילי גדול), ואינה התחום היסודי; התנאי הנכון הוא <math>-1/2 \le \operatorname{Re}(z) \le 1/2</math>.}}
+כדאי להתבונן במרחב הזה כי הוא עוזר להמחיש את המחסנית <math>\mathcal M_{1,1}</math>. ההעתקה של <math>D</math> דרך העתקת המנה <math>\mathfrak h \to \mathrm{SL}_2(\mathbb Z)\backslash\mathfrak h</math> היא על, וחד-חד-ערכית על הפנים של <math>D</math>. כמו כן, אפשר לזהות את נקודות השפה עם תמונת המראה שלהן תחת השיקוף <math>\operatorname{Re}(z) \mapsto -\operatorname{Re}(z)</math>, ולכן אפשר לדמיין את <math>\mathcal M_{1,1}</math> כעקום הפרויקטיבי <math>\mathbb P^1</math> שהוסרה ממנו נקודה באינסוף.
+
+=== אגדים קוויים ופונקציות מודולריות ===
+על מחסנית המודולים <math>\mathcal M_{1,1}</math> יש אגדים קוויים <math>\mathcal L^{\otimes k}</math> שהחתכים שלהם מתאימים לפונקציות מודולריות <math>f</math> על חצי המישור העליון <math>\mathfrak h</math>. על <math>\mathbb C \times \mathfrak h</math> יש פעולות של <math>\mathrm{SL}_2(\mathbb Z)</math> התואמות את הפעולה על <math>\mathfrak h</math>. הפעולה ממעלה <math>k</math> נתונה על ידי
+:<math>\begin{pmatrix} a & b \\ c & d\end{pmatrix}: (z, \tau) \mapsto \left((c\tau + d)^k z, \frac{a\tau + b}{c\tau + d}\right),</math>
+ולכן האגד הקווי הטריוויאלי <math>\mathbb C \times \mathfrak h \to \mathfrak h</math> עם הפעולה ממעלה <math>k</math> יורד לאגד קווי יחיד, המסומן <math>\mathcal L^{\otimes k}</math>. הפעולה על הגורם <math>\mathbb C</math> נתונה על ידי גורם אוטומורפיות (1-קוציקל של <math>\mathrm{SL}_2(\mathbb Z)</math> עם ערכים בפונקציות ההפיכות על <math>\mathfrak h</math>), ולכן אפשר לכפול פעולות כאלה, ומכאן <math>\mathcal L^{\otimes k} \otimes \mathcal L^{\otimes l} \cong \mathcal L^{\otimes(k+l)}</math>.{{הערה|בערך באנגלית נכתב שהפעולה על הגורם <math>\mathbb C</math> היא "הצגה של <math>\mathrm{SL}_2(\mathbb Z)</math> על <math>\mathbb Z</math>". הגורם <math>(c\tau + d)^k</math> תלוי ב-<math>\tau</math>, ולכן זו אינה הצגה אלא גורם אוטומורפיות, כלומר 1-קוציקל המקיים <math>j(gh, \tau) = j(g, h\tau)\,j(h, \tau)</math>, והוא פועל על <math>\mathbb C</math>, לא על <math>\mathbb Z</math>.}} החתכים של <math>\mathcal L^{\otimes k}</math> הם אז פונקציות על <math>\mathbb C \times \mathfrak h</math> התואמות את הפעולה של <math>\mathrm{SL}_2(\mathbb Z)</math>, או באופן שקול פונקציות <math>f: \mathfrak h \to \mathbb C</math> כך ש-
+:<math>f\left(\begin{pmatrix} a & b \\ c & d\end{pmatrix} \cdot \tau\right) = (c\tau + d)^k f(\tau).</math>
+זה בדיוק התנאי לכך שפונקציה הולומורפית תהיה מודולרית.
+
+==== תבניות מודולריות ====
+ה[[תבנית מודולרית|תבניות המודולריות]] הן הפונקציות המודולריות שאפשר להרחיב לקומפקטיפיקציה <math>\overline{\mathcal L^{\otimes k}} \to \overline{\mathcal M}_{1,1}</math>; כדי לקמפקט את המחסנית <math>\mathcal M_{1,1}</math> צריך להוסיף נקודה באינסוף, וזה נעשה בתהליך הדבקה, בהדבקת דיסק ה-<math>q</math> (שבו לפונקציה מודולרית יש פיתוח <math>q</math>).
+
+=== עקומים אוניברסליים ===
+הבנייה של העקום האוניברסלי <math>\mathcal E \to \mathcal M_{1,1}</math> היא תהליך בשני שלבים: (1) בונים עקום ורסלי <math>\mathcal E_\mathfrak h \to \mathfrak h</math>, ואחר כך (2) מראים שהוא מתנהג היטב ביחס לפעולה של <math>\mathrm{SL}_2(\mathbb Z)</math> על <math>\mathfrak h</math>. שילוב שתי הפעולות נותן את המחסנית
+:<math>[(\mathrm{SL}_2(\mathbb Z) \ltimes \mathbb Z^2)\backslash \mathbb C \times \mathfrak h].</math>
+
+==== עקום ורסלי ====
+כל סריג מדרגה 2 ב-<math>\mathbb C</math> משרה פעולה קנונית של <math>\mathbb Z^2</math> על <math>\mathbb C</math>. כמו קודם, מכיוון שכל סריג הומותטי לסריג מהצורה <math>(1, \tau)</math>, הפעולה של <math>(m, n)</math> שולחת נקודה <math>z \in \mathbb C</math> ל-
+:<math>(m, n) \cdot z \mapsto z + m \cdot 1 + n \cdot \tau.</math>
+מכיוון ש-<math>\tau</math> ב-<math>\mathfrak h</math> יכול להשתנות בפעולה הזו, מתקבלת פעולה של <math>\mathbb Z^2</math> על <math>\mathbb C \times \mathfrak h</math>:
+:<math>(m, n) \cdot (z, \tau) \mapsto (z + m \cdot 1 + n \cdot \tau, \tau),</math>
+והיא נותנת את מרחב המנה <math>\mathcal E_\mathfrak h \to \mathfrak h</math> על ידי הטלה על <math>\mathfrak h</math>.
+
+==== הפעולה של SL<sub>2</sub> על Z<sup>2</sup> ====
+יש פעולה של <math>\mathrm{SL}_2(\mathbb Z)</math> על <math>\mathbb Z^2</math> התואמת את הפעולה על <math>\mathfrak h</math>: בהינתן נקודה <math>z \in \mathfrak h</math> ואיבר <math>g \in \mathrm{SL}_2(\mathbb Z)</math>, הסריג החדש <math>g \cdot z</math> ופעולה מושרית מ-<math>\mathbb Z^2 \cdot g</math> מתנהגים כצפוי. הפעולה נתונה על ידי
+:<math>\begin{pmatrix} a & b \\ c & d\end{pmatrix}: (m, n) \mapsto (m, n) \cdot \begin{pmatrix} a & b \\ c & d\end{pmatrix} = (am + cn, bm + dn),</math>
+כלומר כפל מטריצות מימין.
+
+== קוד ==
+מעל <math>\mathbb F_p</math> אפשר "לספור" את נקודות המחסנית: הקרדינליות הגרופואידית
+:<math>\#\mathcal M_{1,1}(\mathbb F_p) = \sum_{E/\mathbb F_p} \frac{1}{|\operatorname{Aut}_{\mathbb F_p}(E)|},</math>
+על פני מחלקות האיזומורפיזם של עקומים אליפטיים מעל <math>\mathbb F_p</math>, שווה ל-<math>p</math>, כמו מספר הנקודות של הישר האפיני של <math>j</math>. הקוד מונה את מחלקות האיזומורפיזם של העקומים <math>y^2 = x^3 + ax + b</math> מעל <math>\mathbb F_p</math> (בעזרת הפעולה <math>(a, b) \mapsto (u^4a, u^6b)</math> של <math>u \in \mathbb F_p^*</math>, שהמייצב שלה הוא <math>\operatorname{Aut}(E)</math>), מחשב את סדרי חבורות האוטומורפיזמים (2, 4 או 6), ומוודא שהסכום הוא <math>p</math>. בסוף הוא בודק מעל <math>\mathbb C</math> שהמייצבים ב-<math>\mathrm{SL}_2(\mathbb Z)</math> של <math>\tau = i</math> ושל <math>\tau = e^{2\pi i/3}</math> הם מסדר 4 ו-6.
+<div dir="ltr"><pre>
+# The moduli stack M_{1,1} counted over F_p (p > 3): its groupoid cardinality
+#   #M_{1,1}(F_p) = sum over F_p-isomorphism classes of elliptic curves E of 1/|Aut_{F_p}(E)|
+# equals p (the stack has "p points", like the affine j-line).  Curves are y^2 = x^3 + ax + b; u in F_p^* acts by
+# (a, b) -> (u^4 a, u^6 b), and the stabilizer of (a, b) is Aut(E) (order 2 generically, 4 for j = 1728, 6 for j = 0
+# when the extra automorphisms are defined over F_p).
+# Over C: the stabilizers in SL_2(Z) of tau = i and tau = e^(2 pi i/3) have orders 4 and 6.
+from fractions import Fraction
+from collections import Counter
+for p in (5, 7, 11, 13, 101):
+    seen, total, auts = set(), Fraction(0), Counter()
+    for a in range(p):
+        for b in range(p):
+            if (4 * a ** 3 + 27 * b * b) % p == 0 or (a, b) in seen:
+                continue
+            orbit = {(pow(u, 4, p) * a % p, pow(u, 6, p) * b % p) for u in range(1, p)}
+            seen |= orbit
+            aut = sum(1 for u in range(1, p) if (pow(u, 4, p) * a % p, pow(u, 6, p) * b % p) == (a, b))
+            auts[aut] += 1
+            total += Fraction(1, aut)
+    print("p=%-3d: %d isomorphism classes, automorphism group orders %s, sum of 1/|Aut| = %s"
+          % (p, sum(auts.values()), dict(sorted(auts.items())), total))
+stab = lambda tau: [(a, b, c, d) for a in range(-3, 4) for b in range(-3, 4) for c in range(-3, 4) for d in range(-3, 4)
+                    if a * d - b * c == 1 and abs((a * tau + b) / (c * tau + d) - tau) < 1e-12]
+import cmath
+print("|Stab(i)| =", len(stab(1j)), "  |Stab(e^(2 pi i/3))| =", len(stab(cmath.exp(2j * cmath.pi / 3))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p=5  : 12 isomorphism classes, automorphism group orders {2: 8, 4: 4}, sum of 1/|Aut| = 5
+p=7  : 18 isomorphism classes, automorphism group orders {2: 12, 6: 6}, sum of 1/|Aut| = 7
+p=11 : 22 isomorphism classes, automorphism group orders {2: 22}, sum of 1/|Aut| = 11
+p=13 : 32 isomorphism classes, automorphism group orders {2: 22, 4: 4, 6: 6}, sum of 1/|Aut| = 13
+p=101: 204 isomorphism classes, automorphism group orders {2: 200, 4: 4}, sum of 1/|Aut| = 101
+|Stab(i)| = 4   |Stab(e^(2 pi i/3))| = 6
+</pre></div>
+
+== ראו גם ==
+* [[מבנה רמה (גאומטריה אלגברית)]]
+* [[מרחב המודולים של יריעות אבליות]]
+* [[יריעת שימורה]]
+* [[עקום מודולרי]]
+* [[קוהומולוגיה אליפטית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]

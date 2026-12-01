@@ -1169,7 +1169,7 @@ Additive number theory:
 - [x] J-line
 - [x] Jacobian curve
 - [x] Level structure (algebraic geometry)
-- [ ] Moduli stack of elliptic curves
+- [x] Moduli stack of elliptic curves
 - [x] Néron differential
 - [ ] Period mapping
 - [x] Tripling-oriented Doche–Icart–Kohel curve
