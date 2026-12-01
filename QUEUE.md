@@ -899,7 +899,7 @@ Additive number theory:
 - [x] Feit–Thompson conjecture
 - [x] Fibonacci prime
 - [x] Gillies' conjecture
-- [ ] Grothendieck–Katz p-curvature conjecture
+- [x] Grothendieck–Katz p-curvature conjecture
 - [ ] Manin conjecture
 - [x] Newman–Shanks–Williams prime
 - [x] Odd greedy expansion
