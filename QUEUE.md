@@ -1025,7 +1025,7 @@ Additive number theory:
 - [ ] Severi–Brauer variety
 - [x] Tsen rank
 - [ ] Weil's conjecture on Tamagawa numbers
-- [ ] Zilber–Pink conjecture
+- [x] Zilber–Pink conjecture
 - [x] Ancient Egyptian multiplication
 - [x] Binary GCD algorithm
 - [x] Cornacchia's algorithm
