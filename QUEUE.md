@@ -1011,7 +1011,7 @@ Additive number theory:
 - [x] Zarhin trick
 - [ ] Diophantine geometry
 - [x] André–Oort conjecture
-- [ ] Approximation in algebraic groups
+- [x] Approximation in algebraic groups
 - [ ] Arakelov theory
 - [ ] Arithmetic surface
 - [x] Bombieri–Lang conjecture
