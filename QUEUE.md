@@ -1010,7 +1010,7 @@ Additive number theory:
 - [x] Torelli theorem
 - [x] Zarhin trick
 - [ ] Diophantine geometry
-- [ ] André–Oort conjecture
+- [x] André–Oort conjecture
 - [ ] Approximation in algebraic groups
 - [ ] Arakelov theory
 - [ ] Arithmetic surface
