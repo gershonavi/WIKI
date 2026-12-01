@@ -1017,7 +1017,7 @@ Additive number theory:
 - [x] Bombieri–Lang conjecture
 - [ ] Field of definition
 - [x] Height zeta function
-- [ ] Mordellic variety
+- [x] Mordellic variety
 - [x] Nevanlinna invariant
 - [ ] Principal homogeneous space
 - [x] Quasi-algebraically closed field
