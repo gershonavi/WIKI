@@ -1165,7 +1165,7 @@ Additive number theory:
 - [x] Doubling-oriented Doche–Icart–Kohel curve
 - [x] Hesse pencil
 - [x] Hessian form of an elliptic curve
-- [ ] Igusa variety
+- [x] Igusa variety
 - [x] J-line
 - [x] Jacobian curve
 - [ ] Level structure (algebraic geometry)

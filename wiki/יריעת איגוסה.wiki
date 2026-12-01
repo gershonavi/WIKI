@@ -1,0 +1,57 @@
+ב[[מתמטיקה]], '''עקום איגוסה''' הוא (בקירוב) מרחב מודולים גס של [[עקום אליפטי|עקומים אליפטיים]] במאפיין <math>p</math> עם מבנה איגוסה מרמה <math>p</math>, כאשר '''מבנה איגוסה''' על עקום אליפטי <math>E</math> הוא, בקירוב, נקודה מסדר <math>p</math> של <math>E^{(p)}</math> היוצרת את הגרעין של ורשיבונג <math>V: E^{(p)} \to E</math>. '''יריעת איגוסה''' (באנגלית: '''Igusa variety''') היא אנלוג ממימד גבוה יותר של עקום איגוסה. עקומי איגוסה נחקרו על ידי ג'וניצ'י איגוסה,{{הערה|<span dir="ltr">J.-I. Igusa, On the algebraic theory of elliptic modular functions, Journal of the Mathematical Society of Japan 20 (1968), 96–106.</span>|כיווון=שמאל}} ויריעות איגוסה הוצגו על ידי מייקל האריס וריצ'רד טיילור{{הערה|<span dir="ltr">M. Harris, R. Taylor, The Geometry and Cohomology of Some Simple Shimura Varieties, Annals of Mathematics Studies 151, Princeton University Press, 2001.</span>|כיווון=שמאל}} לחקר הרדוקציה הרעה של כמה [[יריעת שימורה|יריעות שימורה]]: הקוהומולוגיה ה-<math>\ell</math>-אדית של יריעות איגוסה שופכת אור על זו של יריעות שימורה.
+
+לעקום אליפטי רגיל (ordinary) יש לחבורה <math>E[p]</math> חלק אטאלי מסדר <math>p</math>, ולכן יש לו נקודות מסדר <math>p</math> מעל הרחבה סופית של שדה הבסיס, ומבני איגוסה. לעקום על-סינגולרי <math>E[p]</math> קשירה, ואין לו אף נקודה מסדר <math>p</math>, מעל שום שדה. לכן הכיסוי של עקום איגוסה מעל הישר של <math>j</math> מסתעף לגמרי מעל אינווריאנטי <math>j</math> העל-סינגולריים, שמספרם במאפיין <math>p</math> הוא <math>\lfloor p/12 \rfloor + \varepsilon</math>, עם <math>\varepsilon = 0, 1, 1, 2</math> עבור <math>p \equiv 1, 5, 7, 11 \pmod{12}</math>.
+
+== קוד ==
+הקוד סופר, לכמה ראשוניים <math>p</math>, את אינווריאנטי <math>j</math> העל-סינגולריים: הוא עובר על כל <math>j \in \mathbb F_{p^2}</math> (כל העקומים העל-סינגולריים מוגדרים מעל <math>\mathbb F_{p^2}</math>), בונה עקום עם אותו <math>j</math> ובודק אם העקבה של פרובניוס מתחלקת ב-<math>p</math>, ומשווה לנוסחה. אחר כך הוא בודק, עבור שני עקומים רגילים ועקום על-סינגולרי אחד מעל <math>\mathbb F_{13}</math>, מעל אילו הרחבות <math>\mathbb F_{13^k}</math> יש להם נקודה מסדר 13: לעקומים הרגילים יש, ולעקום העל-סינגולרי אין.
+<div dir="ltr"><pre>
+# The Igusa curve Ig(p) parametrizes elliptic curves in characteristic p with a point of order p generating the kernel of
+# Verschiebung.  Such points exist exactly on ordinary curves (E[p] has an etale part of order p); on supersingular
+# curves E[p] is connected and has no points over any field, and the cover Ig(p) -> X(1) is totally ramified there.
+# 1) The number of supersingular j-invariants in characteristic p (all in F_(p^2)), versus the formula
+#    floor(p/12) + (0, 1, 1, 2) for p = 1, 5, 7, 11 mod 12.
+# 2) For a few curves over F_p: does E(F_(p^k)) contain a point of order p for some small k?
+from cypari2 import Pari
+pari = Pari()
+for p in (13, 17, 19, 23, 29, 31, 37, 101):
+    g = pari.ffgen(p ** 2, 'a'); r = pari.ffprimroot(g)
+    ss, z = 0, 0 * g
+    for i in range(p * p):
+        j = z
+        E = pari.ellinit(pari.ellfromj(j))
+        if int(pari.ellap(E)) % p == 0:            # trace divisible by p: supersingular
+            ss += 1
+        z = r ** i
+    formula = p // 12 + {1: 0, 5: 1, 7: 1, 11: 2}[p % 12]
+    print("p=%-3d supersingular j-invariants: %d, formula floor(p/12)+eps: %d" % (p, ss, formula))
+p = 13
+ss13 = [int(c) for c in pari.lift(pari.ellfromj(pari.Mod(5, 13)))]          # j = 5 is the supersingular j for p = 13
+for ainv in ([0, 0, 0, 1, 1], [0, 0, 0, 2, 3], ss13):
+    E = pari.ellinit(ainv, p)
+    kind = "supersingular" if int(pari.ellap(E)) % p == 0 else "ordinary"
+    ks = [k for k in range(1, 13) if int(pari.ellcard(pari.ellinit([c * pari.ffgen(p ** k, 'a') ** 0 for c in ainv]))) % p == 0]
+    print("%s over F_13 (%s): E(F_13^k) has a point of order 13 for k in 1..12: %s" % (ainv, kind, ks or "none"))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p=13  supersingular j-invariants: 1, formula floor(p/12)+eps: 1
+p=17  supersingular j-invariants: 2, formula floor(p/12)+eps: 2
+p=19  supersingular j-invariants: 2, formula floor(p/12)+eps: 2
+p=23  supersingular j-invariants: 3, formula floor(p/12)+eps: 3
+p=29  supersingular j-invariants: 3, formula floor(p/12)+eps: 3
+p=31  supersingular j-invariants: 3, formula floor(p/12)+eps: 3
+p=37  supersingular j-invariants: 3, formula floor(p/12)+eps: 3
+p=101 supersingular j-invariants: 9, formula floor(p/12)+eps: 9
+[0, 0, 0, 1, 1] over F_13 (ordinary): E(F_13^k) has a point of order 13 for k in 1..12: [3, 6, 9, 12]
+[0, 0, 0, 2, 3] over F_13 (ordinary): E(F_13^k) has a point of order 13 for k in 1..12: [3, 6, 9, 12]
+[0, 0, 0, 1, 9] over F_13 (supersingular): E(F_13^k) has a point of order 13 for k in 1..12: none
+</pre></div>
+
+== ראו גם ==
+* [[יריעת שימורה]]
+* [[עקום מודולרי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
