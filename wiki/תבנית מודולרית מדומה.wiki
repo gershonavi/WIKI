@@ -16,7 +16,7 @@
 == הגדרה ==
 תבנית מודולרית מדומה מוגדרת כ"חלק ההולומורפי" של [[תבנית מאס הרמונית|תבנית מאס חלשה הרמונית]].
 
-נקבע משקל <math>k</math>, בדרך כלל עם <math>2k</math> שלם. נקבע תת-חבורה <math>\Gamma</math> של <math>\mathrm{SL}_2(\mathbb Z)</math> (או של החבורה המטפלקטית, אם <math>k</math> חצי-שלם) וקרקטר <math>\rho</math> של <math>\Gamma</math>. תבנית מודולרית <math>f</math> ביחס לקרקטר ולחבורה האלה מתנהגת תחת איברי <math>\Gamma</math> כך:
+נקבע משקל <math>k</math>, בדרך כלל עם <math>2k</math> שלם. נקבע תת-חבורה <math>\Gamma</math> של <math>\mathrm{SL}_2(\mathbb Z)</math> (או של [[החבורה המטפלקטית]], אם <math>k</math> חצי-שלם) וקרקטר <math>\rho</math> של <math>\Gamma</math>. תבנית מודולרית <math>f</math> ביחס לקרקטר ולחבורה האלה מתנהגת תחת איברי <math>\Gamma</math> כך:
 :<math>f\left(\frac{a\tau + b}{c\tau + d}\right) = \rho\begin{pmatrix} a & b \\ c & d\end{pmatrix}(c\tau + d)^kf(\tau).</math>
 '''תבנית מאס חלשה''' ממשקל <math>k</math> היא [[פונקציה רציפה]] על חצי המישור העליון שמתנהגת כמו תבנית מודולרית ממשקל <math>k</math> והיא פונקציה עצמית של אופרטור לפלס ממשקל <math>k</math>. היא נקראת '''הרמונית''' אם הערך העצמי שלה הוא <math>\left(\frac{1 - k}2\right)\frac k2</math>.{{הערה|1=<span dir="ltr">J. H. Bruinier, J. Funke, On two geometric theta lifts, Duke Mathematical Journal 125 (2004), pp. 45–90.</span>|כיווון=שמאל}} זה הערך העצמי של תבניות מודולריות הולומורפיות ממשקל <math>k</math>, ולכן כולן דוגמאות לתבניות מאס חלשות הרמוניות. (תבנית מאס היא תבנית מאס חלשה שדועכת מהר בחודים.) לכן תבנית מאס חלשה הרמונית מתאפסת תחת האופרטור הדיפרנציאלי
 :<math>\frac\partial{\partial\tau}y^k\frac\partial{\partial\bar\tau}.</math>

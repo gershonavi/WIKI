@@ -1121,7 +1121,7 @@ Additive number theory:
 - [x] Linear recurrence with constant coefficients
 - [x] Skolem problem
 - [x] Triangular array
-- [ ] Metaplectic group
+- [x] Metaplectic group
 - [ ] Oscillator representation
 - [x] Q-theta function
 - [x] Theta characteristic
