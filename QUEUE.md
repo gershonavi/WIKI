@@ -1022,7 +1022,7 @@ Additive number theory:
 - [ ] Principal homogeneous space
 - [x] Quasi-algebraically closed field
 - [ ] Rational point
-- [ ] Severi–Brauer variety
+- [x] Severi–Brauer variety
 - [x] Tsen rank
 - [ ] Weil's conjecture on Tamagawa numbers
 - [x] Zilber–Pink conjecture

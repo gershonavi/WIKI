@@ -1,0 +1,63 @@
+ב[[מתמטיקה]], '''יריעת סוורי–בראואר''' (באנגלית: '''Severi–Brauer variety''') מעל שדה <math>K</math> היא יריעה אלגברית <math>V</math> שנעשית איזומורפית למרחב פרויקטיבי מעל סגור אלגברי של <math>K</math>. היריעות האלה מותאמות ל[[אלגברה פשוטה מרכזית|אלגבראות פשוטות מרכזיות]], כך שהאלגברה מתפצלת מעל <math>K</math> אם ורק אם ליריעה יש נקודה רציונלית מעל <math>K</math>.{{הערה|<span dir="ltr">N. Jacobson, Finite-Dimensional Division Algebras over Fields, Springer, 1996, p. 113.</span>|כיווון=שמאל}} פרנצ'סקו סוורי חקר את היריעות האלה ב-1932, והן קרויות גם על שם ריכרד בראואר בגלל הקשר ההדוק שלהן ל[[חבורת בראואר]].
+
+בממד אחד, יריעות סוורי–בראואר הן [[חתך חרוט|חתכי חרוט]] (קוניקות). האלגבראות הפשוטות המרכזיות המתאימות הן [[אלגברת קווטרניונים|אלגבראות הקווטרניונים]]. אלגברת הקווטרניונים <math>(a, b)_K</math>, עם יוצרים <math>i, j</math> ויחסים <math>i^2 = a</math>, <math>j^2 = b</math> ו-<math>ij = -ji</math>, מתאימה לקוניקה <math>C(a, b)</math> שמשוואתה
+:<math>z^2 = ax^2 + by^2,</math>
+והאלגברה <math>(a, b)_K</math> מתפצלת, כלומר איזומורפית לאלגברת מטריצות מעל <math>K</math>, אם ורק אם ל-<math>C(a, b)</math> יש נקודה המוגדרת מעל <math>K</math>; וזה שקול לכך ש-<math>C(a, b)</math> איזומורפית לישר הפרויקטיבי מעל <math>K</math>.{{הערה|<span dir="ltr">P. Gille, T. Szamuely, Central Simple Algebras and Galois Cohomology, Cambridge Studies in Advanced Mathematics 101, Cambridge University Press, 2006, p. 129.</span>|כיווון=שמאל}}
+
+יריעות כאלה מעניינות לא רק בגאומטריה דיופנטית, אלא גם ב[[קוהומולוגיית גלואה]]. הן מייצגות (לפחות כאשר <math>K</math> שדה משוכלל) מחלקות קוהומולוגיית גלואה ב-
+:<math>H^1(G(K^s/K), \mathrm{PGL}_n),</math>
+כאשר <math>\mathrm{PGL}_n</math> החבורה הפרויקטיבית הלינארית, ו-<math>n</math> גדול באחד מהממד של היריעה <math>V</math>. כרגיל בקוהומולוגיית גלואה, נשמיט לעיתים קרובות את <math>G(K^s/K)</math>. יש סדרה מדויקת קצרה
+:<math>1 \to \mathrm{GL}_1 \to \mathrm{GL}_n \to \mathrm{PGL}_n \to 1</math>
+של חבורות אלגבריות. היא נותנת הומומורפיזם מחבר
+:<math>H^1(\mathrm{PGL}_n) \to H^2(\mathrm{GL}_1)</math>
+ברמת הקוהומולוגיה. כאן <math>H^2(\mathrm{GL}_1)</math> מזוהה עם חבורת בראואר של <math>K</math>, והגרעין טריוויאלי משום ש-<math>H^1(\mathrm{GL}_n) = \{1\}</math>, לפי הרחבה של משפט 90 של הילברט. לכן אפשר לייצג בנאמנות את יריעות סוורי–בראואר מממד נתון על ידי איברים של חבורת בראואר, כלומר מחלקות של אלגבראות פשוטות מרכזיות.{{הערה|בערך באנגלית לא מצוין שהייצוג נאמן רק לממד קבוע. ההעתקה <math>H^1(\mathrm{PGL}_n) \to \operatorname{Br}(K)</math> חד-חד-ערכית לכל <math>n</math>, אבל יריעות סוורי–בראואר מממדים שונים יכולות לתת את אותה מחלקה, למשל <math>\mathbb P^1</math> ו-<math>\mathbb P^2</math> נותנות שתיהן את המחלקה הטריוויאלית.}}
+
+ליכטנבאום הראה שאם <math>X</math> יריעת סוורי–בראואר מעל <math>K</math>, יש סדרה מדויקת
+:<math>0 \to \operatorname{Pic}(X) \to \mathbb Z \xrightarrow{\delta} \operatorname{Br}(K) \to \operatorname{Br}(X),</math>
+כאשר <math>\delta</math> שולחת את 1 למחלקת בראואר המתאימה ל-<math>X</math>.{{הערה|בערך באנגלית האיבר האחרון בסדרה הוא <math>\operatorname{Br}(K)/(X)</math>, וההעתקה אליו על. בניסוח של ליכטנבאום (וכך גם אצל ז'יל וסאמואלי, עמ' 129) הסדרה מסתיימת ב-<math>\operatorname{Br}(K) \to \operatorname{Br}(X)</math>, שהגרעין שלה נוצר על ידי המחלקה של <math>X</math>.}} כתוצאה מכך, אם למחלקה של <math>X</math> יש סדר <math>d</math> בחבורת בראואר, אז יש על <math>X</math> מחלקת מחלקים ממעלה <math>d</math>.
+
+== קוד ==
+הקוד בודק את המקרה החד-ממדי מעל <math>\mathbb Q</math>. לכל 3600 הקוניקות <math>z^2 = ax^2 + by^2</math> עם <math>0 < |a|, |b| \le 30</math> הוא מחפש נקודה רציונלית עם <code>qfsolve</code> של PARI, ובודק בנפרד אם סמלי הילברט <math>(a, b)_v</math> שווים ל-1 בכל המקומות, כלומר אם אלגברת הקווטרניונים <math>(a, b)_\mathbb Q</math> מתפצלת (משפט אלברט–בראואר–הסה–נתר). שני התנאים מתלכדים בכל המקרים.
+<div dir="ltr"><pre>
+# One-dimensional Severi-Brauer varieties over Q: the conic C(a, b): z^2 = a x^2 + b y^2 corresponds to the quaternion
+# algebra (a, b)_Q.  C(a, b) has a rational point  <=>  (a, b)_Q splits (is M_2(Q))  <=>  the Hilbert symbols
+# (a, b)_v are 1 at every place v (Hasse-Minkowski / Albert-Brauer-Hasse-Noether).  If there is no point, the Brauer
+# class has order 2 and Pic(C) = 2Z (the hyperplane class has degree 2) -- Lichtenbaum's sequence.
+from cypari2 import Pari
+pari = Pari()
+agree = total = split = 0
+for a in range(-30, 31):
+    for b in range(-30, 31):
+        if a == 0 or b == 0:
+            continue
+        total += 1
+        sol = pari.qfsolve(pari.matdiagonal([a, b, -1]))
+        has_point = str(pari.type(sol)) == 't_COL'
+        places = [0] + [int(p) for p in pari.factor(abs(2 * a * b))[0]]
+        splits = all(int(pari.hilbert(a, b, v)) == 1 for v in places)
+        agree += has_point == splits
+        split += splits
+print("%d conics z^2 = a x^2 + b y^2 with 0 < |a|, |b| <= 30: %d have a rational point, and in %d of %d cases"
+      " this agrees with 'all Hilbert symbols (a,b)_v = 1'" % (total, split, agree, total))
+sol = pari.qfsolve(pari.matdiagonal([2, 7, -1]))
+print("example: z^2 = 2x^2 + 7y^2 has the point (x : y : z) =", list(sol), "; z^2 = -x^2 - y^2 has none:",
+      str(pari.type(pari.qfsolve(pari.matdiagonal([-1, -1, -1])))) != 't_COL')
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+3600 conics z^2 = a x^2 + b y^2 with 0 < |a|, |b| <= 30: 1193 have a rational point, and in 3600 of 3600 cases this agrees with 'all Hilbert symbols (a,b)_v = 1'
+example: z^2 = 2x^2 + 7y^2 has the point (x : y : z) = [1, -1, -3] ; z^2 = -x^2 - y^2 has none: True
+</pre></div>
+
+== ראו גם ==
+* [[חבורת בראואר]]
+* [[סמל הילברט]]
+* [[חסם מנין]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">M. Artin, Brauer–Severi varieties, in: Brauer Groups in Ring Theory and Algebraic Geometry, Lecture Notes in Mathematics 917, Springer, 1982, 194–210.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה דיופנטית]]
