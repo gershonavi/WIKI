@@ -975,7 +975,7 @@ Additive number theory:
 - [ ] Principalization (algebra)
 - [x] Quasi-finite field
 - [x] Symbol (number theory)
-- [ ] Tate cohomology group
+- [x] Tate cohomology group
 - [ ] Teichmüller cocycle
 - [x] Kummer sum
 - [x] Chevalley–Warning theorem
