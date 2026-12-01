@@ -3,7 +3,7 @@
 במקרה הפשוט ביותר, <math>G = \mathrm{GL}_1</math>, המרחב <math>\mathrm{Bun}_{\mathrm{GL}_1}</math> הוא יריעת פיקאר, אופרטור הקה בנקודה <math>x</math> שולח אגד קווי <math>L</math> ל-<math>L(x)</math>, והאלומות העצמיות הן אלומות קרקטר. מעל שדה סופי, פונקציות העקבה שלהן הן קרקטרים של [[חבורת פיקאר]], שהן פונקציות עצמיות של אופרטורי הקה.
 
 == קוד ==
-הקוד בודק את המקרה <math>G = \mathrm{GL}_1</math> של מילון הפונקציות-אלומות לעקום אליפטי <math>E</math> מעל <math>\mathbb F_{13}</math>: כל מחלקת מחלקים ממעלה <math>d</math> היא <math>P + (d-1)O</math> עם <math>P \in E(\mathbb F_{13})</math>, והפונקציה <math>f(D) = \chi(P)s^d</math>, כאשר <math>\chi</math> קרקטר של <math>E(\mathbb F_{13})</math>, מקיימת <math>T_x f = \chi(x)s\,f</math> לכל נקודה רציונלית <math>x</math>.
+הקוד בודק את המקרה <math>G = \mathrm{GL}_1</math> של מילון הפונקציות-אלומות לעקום אליפטי <math>E</math> מעל <math>\mathbb F_{13}</math>: כל מחלקת מחלקים ממעלה <math>d</math> היא <math>P + (d-1)O</math> עם <math>P \in E(\mathbb F_{13})</math>, והפונקציה <math>f(D) = \chi(P)s^d</math>, כאשר <math>\chi</math> קרקטר של <math>E(\mathbb F_{13})</math>, מקיימת <math>T_x f = \chi(x)s\,f</math> לכל [[נקודה רציונלית]] <math>x</math>.
 <div dir="ltr"><pre>
 # The function-sheaf dictionary in the simplest case G = GL_1: Bun_{GL_1}(X) = Pic(X).  For an elliptic curve
 # X = E over F_q, Pic^0(X)(F_q) = E(F_q), and the Hecke operator at a rational point x sends a function f on Pic to

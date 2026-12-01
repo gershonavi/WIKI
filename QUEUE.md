@@ -1021,7 +1021,7 @@ Additive number theory:
 - [x] Nevanlinna invariant
 - [x] Principal homogeneous space
 - [x] Quasi-algebraically closed field
-- [ ] Rational point
+- [x] Rational point
 - [x] Severi–Brauer variety
 - [x] Tsen rank
 - [x] Weil's conjecture on Tamagawa numbers

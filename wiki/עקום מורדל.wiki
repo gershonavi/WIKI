@@ -4,7 +4,7 @@
 
 == תכונות ==
 * אם <math>(x, y)</math> נקודה שלמה על עקום מורדל, אז גם <math>(x, -y)</math>.
-* אם <math>(x, y)</math> נקודה רציונלית על עקום מורדל עם <math>y \ne 0</math>, אז גם
+* אם <math>(x, y)</math> [[נקודה רציונלית]] על עקום מורדל עם <math>y \ne 0</math>, אז גם
 ::<math>\left(\frac{x^4 - 8nx}{4y^2},\ \frac{-x^6 - 20nx^3 + 8n^2}{8y^3}\right)</math>
 :היא נקודה רציונלית עליו. יתרה מזו, אם <math>xy \ne 0</math> ו-<math>n</math> אינו 1 או <math>-432</math>, אפשר לייצר כך אינסוף פתרונות רציונליים. הנוסחה הזו ידועה כ'''נוסחת ההכפלה של באשה''' (Bachet),{{הערה|1=J. H. Silverman, J. Tate, ''Rational Points on Elliptic Curves'', 2nd ed., Springer, 1992, Introduction, p. xvi|כיווון=שמאל}} והיא בדיוק הנוסחה לנקודה <math>-2P</math> בחוק החבורה (בדקנו סימבולית שהנקודה החדשה אכן על העקום). למשל, מ-<math>(3, 5)</math> על <math>y^2 = x^3 - 2</math> מתקבלת <math>\bigl(\tfrac{129}{100}, \tfrac{383}{1000}\bigr)</math>.
 * כש-<math>n \ne 0</math>, לעקום מורדל יש רק מספר סופי של פתרונות שלמים (ראו [[משפט זיגל על נקודות שלמות]]).

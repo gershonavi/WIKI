@@ -109,7 +109,7 @@
 בכיוון ההפוך, עקום אליפטי מעל שדה <math>\mathbb F</math> בצורת ויירשטראס
 :<math>E_{a,b}: v^2 = t^3 + at + b</math>
 אפשר להעביר לצורת מונטגומרי אם ורק אם מתקיימים שני התנאים:{{הערה|1=<span dir="ltr">K. Okeya, H. Kurumatani, K. Sakurai, Elliptic Curves with the Montgomery-Form and Their Cryptographic Applications, PKC 2000, LNCS 1751, pp. 238–257.</span>|כיווון=שמאל}}
-# למשוואה <math>z^3 + az + b = 0</math> יש לפחות שורש אחד <math>\alpha \in \mathbb F</math> (כלומר יש נקודה רציונלית מסדר 2);
+# למשוואה <math>z^3 + az + b = 0</math> יש לפחות שורש אחד <math>\alpha \in \mathbb F</math> (כלומר יש [[נקודה רציונלית]] מסדר 2);
 # <math>3\alpha^2 + a</math> הוא [[שארית ריבועית]] ב-<math>\mathbb F</math>.
 כאשר התנאים מתקיימים, עבור <math>s = \left(\sqrt{3\alpha^2 + a}\right)^{-1}</math> ההעתקה היא
 :<math>\psi^{-1}: E_{a,b} \to M_{A,B}, \qquad (t, v) \mapsto (x, y) = \bigl(s(t - \alpha), sv\bigr), \qquad A = 3\alpha s,\ B = s.</math>
