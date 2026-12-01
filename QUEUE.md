@@ -852,7 +852,7 @@ Additive number theory:
 - [x] Maass–Shimura operator
 - [x] Modular unit
 - [x] Overconvergent modular form
-- [ ] Paramodular group
+- [x] Paramodular group
 - [x] Q-expansion principle
 - [x] Rankin–Cohen bracket
 - [x] Schwarz triangle function
