@@ -990,7 +990,7 @@ Additive number theory:
 - [x] Coble hypersurface
 - [ ] Complex torus
 - [ ] Dual abelian variety
-- [ ] Equations defining abelian varieties
+- [x] Equations defining abelian varieties
 - [x] Fay's trisecant identity
 - [x] Grothendieck–Ogg–Shafarevich formula
 - [ ] Jacobian variety
