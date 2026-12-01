@@ -1,0 +1,60 @@
+ב[[מתמטיקה]], '''אינווריאנט נבנלינה''' (באנגלית: '''Nevanlinna invariant''') של מחלק רחב <math>D</math> על יריעה פרויקטיבית נורמלית <math>X</math> הוא מספר ממשי הקשור לקצב הגידול של מספר הנקודות הרציונליות על היריעה, ביחס לשיכון שמגדיר המחלק. המושג קרוי על שם רולף נבנלינה.
+
+== הגדרה פורמלית ==
+באופן פורמלי, <math>\alpha(D)</math> הוא האינפימום של המספרים הרציונליים <math>r</math> שעבורם <math>K_X + rD</math> נמצא בקונוס הממשי הסגור של המחלקים האפקטיביים בחבורת נרון–סברי של <math>X</math> (ראו [[חבורת פיקאר]]). אם <math>\alpha</math> שלילי, אז <math>X</math> פסאודו-קנונית. משערים ש-<math>\alpha(D)</math> הוא תמיד מספר רציונלי.
+
+== הקשר לפונקציית זטא של גובה ==
+לאינווריאנט נבנלינה יש תכונות פורמליות דומות לאלה של אבסיסת ההתכנסות של [[פונקציית זטא של גובה|פונקציית הזטא של הגובה]], ומשערים שהם בעצם אותו דבר. ליתר דיוק, באטירב ומנין שיערו את הדבר הבא.{{הערה|<span dir="ltr">V. V. Batyrev, Yu. I. Manin, Sur le nombre des points rationnels de hauteur bornée des variétés algébriques, Mathematische Annalen 286 (1990), 27–43.</span>|כיווון=שמאל}} תהי <math>X</math> יריעה פרויקטיבית מעל שדה מספרים <math>K</math>, עם מחלק רחב <math>D</math> הנותן שיכון ופונקציית גובה <math>H</math>, ותהי <math>U</math> תת-קבוצה פתוחה בטופולוגיית זריצקי של <math>X</math>. יהי <math>\alpha = \alpha(D)</math> אינווריאנט נבנלינה של <math>D</math>, ו-<math>\beta</math> אבסיסת ההתכנסות של <math>Z(U, H; s)</math>. אז לכל <math>\varepsilon > 0</math> יש <math>U</math> כך ש-<math>\beta < \alpha + \varepsilon</math>; ובכיוון ההפוך, אם <math>\alpha > 0</math>, אז <math>\alpha = \beta</math> עבור כל השדות <math>K</math> הגדולים מספיק וכל ה-<math>U</math> הקטנות מספיק.
+
+== קוד ==
+עבור <math>X = \mathbb P^n</math> ו-<math>D</math> היפר-מישור, <math>K_X = -(n+1)D</math>, ולכן <math>\alpha(D) = n + 1</math>. הקוד סופר את הנקודות הרציונליות של <math>\mathbb P^1</math> ושל <math>\mathbb P^2</math> לפי הגובה הנאיבי, ומראה שמספרן עד גובה <math>B</math> גדל כמו <math>B^{n+1}</math> (בהתאם למשפט של שנואל), כלומר שאבסיסת ההתכנסות של פונקציית הזטא של הגובה היא <math>n + 1 = \alpha(D)</math>, כפי שצופה ההשערה.
+<div dir="ltr"><pre>
+# Height zeta function of P^n(Q) with the naive height H(x_0:...:x_n) = max|x_i| (x_i coprime integers).
+# Schanuel's theorem: N(B) = #{P : H(P) <= B} ~ (2^n / zeta(n+1)) B^(n+1), so Z(s) = sum H(P)^(-s) converges for
+# Re s > n+1 and has a simple pole at beta = n+1.  This matches the Nevanlinna invariant of D = hyperplane:
+# K = -(n+1) D, so alpha(D) = inf{r : K + rD effective} = n + 1  (Batyrev-Manin).
+from math import gcd
+from mpmath import zeta, log
+def count(n, B):
+    # number of primitive integer vectors (x_0..x_n) with max|x_i| <= B, divided by 2 (the sign)
+    if n == 1:
+        c = sum(1 for x in range(-B, B + 1) for y in range(-B, B + 1) if (x or y) and gcd(x, y) == 1)
+    else:
+        c = sum(1 for x in range(-B, B + 1) for y in range(-B, B + 1) for z in range(-B, B + 1)
+                if (x or y or z) and gcd(gcd(x, y), z) == 1)
+    return c // 2
+for n, Bs in ((1, (100, 200, 400, 800)), (2, (20, 40, 80))):
+    prev = None
+    for B in Bs:
+        N = count(n, B)
+        pred = 2 ** n / zeta(n + 1) * B ** (n + 1)
+        slope = "" if prev is None else "  local exponent log(N2/N1)/log 2 = %.3f" % (log(N / prev[1]) / log(B / prev[0]))
+        print("P^%d, B=%-4d N(B) = %-9d Schanuel's main term = %-12.1f ratio %.4f%s" % (n, B, N, pred, N / pred, slope))
+        prev = (B, N)
+    print("   => abscissa of convergence beta = %d = Nevanlinna invariant alpha(hyperplane) = n + 1" % (n + 1))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+P^1, B=100  N(B) = 12176     Schanuel's main term = 12158.5      ratio 1.0014
+P^1, B=200  N(B) = 48928     Schanuel's main term = 48634.2      ratio 1.0060  local exponent log(N2/N1)/log 2 = 2.007
+P^1, B=400  N(B) = 194712    Schanuel's main term = 194536.7     ratio 1.0009  local exponent log(N2/N1)/log 2 = 1.993
+P^1, B=800  N(B) = 779000    Schanuel's main term = 778146.7     ratio 1.0011  local exponent log(N2/N1)/log 2 = 2.000
+   => abscissa of convergence beta = 2 = Nevanlinna invariant alpha(hyperplane) = n + 1
+P^2, B=20   N(B) = 28513     Schanuel's main term = 26621.0      ratio 1.0711
+P^2, B=40   N(B) = 219457    Schanuel's main term = 212968.3     ratio 1.0305  local exponent log(N2/N1)/log 2 = 2.944
+P^2, B=80   N(B) = 1732897   Schanuel's main term = 1703746.3    ratio 1.0171  local exponent log(N2/N1)/log 2 = 2.981
+   => abscissa of convergence beta = 3 = Nevanlinna invariant alpha(hyperplane) = n + 1
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית זטא של גובה]]
+* [[השערת מנין]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">M. Hindry, J. H. Silverman, Diophantine Geometry: An Introduction, Graduate Texts in Mathematics 201, Springer, 2000.</span>
+* <span dir="ltr">S. Lang, Survey of Diophantine Geometry, Springer, 1997.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה דיופנטית]]

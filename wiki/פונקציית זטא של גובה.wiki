@@ -1,0 +1,63 @@
+ב[[מתמטיקה]], '''פונקציית זטא של גובה''' (באנגלית: '''height zeta function''') של יריעה אלגברית, או באופן כללי יותר של תת-קבוצה של יריעה, מקודדת את ההתפלגות של נקודות לפי [[פונקציית גובה|גובהן]].
+
+== הגדרה ==
+אם <math>S</math> קבוצה עם פונקציית גובה <math>H</math>, כך שיש רק מספר סופי של איברים בעלי גובה חסום, מגדירים פונקציית ספירה
+:<math>N(S, H, B) = \#\{x \in S : H(x) \le B\},</math>
+ופונקציית זטא
+:<math>Z(S, H; s) = \sum_{x \in S} H(x)^{-s}.</math>
+
+== תכונות ==
+אם ל-<math>Z</math> יש אבסיסת התכנסות <math>\beta</math>, ויש קבוע <math>c</math> כך ש-<math>N</math> גדלה בקצב
+:<math>N \sim c B^a (\log B)^{t-1},</math>
+אז מתקיימת גרסה של [[משפט וינר–איקהרה]]: <math>a = \beta</math>, ול-<math>Z</math> יש קוטב מסדר <math>t</math> ב-<math>s = \beta</math>, עם מקדם מוביל <math>c\,a\,\Gamma(t)</math>.{{הערה|בערך באנגלית נכתב "שארית <math>c \cdot a \cdot \Gamma(t)</math>". עבור קוטב מסדר <math>t > 1</math> זה אינו השארית (המקדם של <math>(s - \beta)^{-1}</math>), אלא המקדם של <math>(s - \beta)^{-t}</math>; וגם לא נאמר שם ש-<math>a</math> שווה לאבסיסת ההתכנסות <math>\beta</math>.}}
+
+לאבסיסת ההתכנסות יש תכונות פורמליות דומות לאלה של [[אינווריאנט נבנלינה]], ומשערים שהם בעצם אותו דבר. ליתר דיוק, באטירב ומנין שיערו את הדבר הבא.{{הערה|<span dir="ltr">V. V. Batyrev, Yu. I. Manin, Sur le nombre des points rationnels de hauteur bornée des variétés algébriques, Mathematische Annalen 286 (1990), 27–43.</span>|כיווון=שמאל}} תהי <math>X</math> יריעה פרויקטיבית מעל שדה מספרים <math>K</math>, עם מחלק רחב <math>D</math> הנותן שיכון ופונקציית גובה <math>H</math>, ותהי <math>U</math> תת-קבוצה פתוחה בטופולוגיית זריצקי של <math>X</math>. יהי <math>\alpha = \alpha(D)</math> אינווריאנט נבנלינה של <math>D</math>, ו-<math>\beta</math> אבסיסת ההתכנסות של <math>Z(U, H; s)</math>. אז לכל <math>\varepsilon > 0</math> יש <math>U</math> כך ש-<math>\beta < \alpha + \varepsilon</math>; ובכיוון ההפוך, אם <math>\alpha > 0</math>, אז <math>\alpha = \beta</math> עבור כל השדות <math>K</math> הגדולים מספיק וכל ה-<math>U</math> הקטנות מספיק. ראו גם [[השערת מנין]].
+
+== קוד ==
+הקוד סופר את הנקודות של <math>\mathbb P^1(\mathbb Q)</math> ושל <math>\mathbb P^2(\mathbb Q)</math> לפי הגובה הנאיבי <math>H(x_0 : \dots : x_n) = \max|x_i|</math> (עם <math>x_i</math> שלמים זרים), ומשווה למשפט של שנואל: <math>N(B) \sim \frac{2^n}{\zeta(n+1)}B^{n+1}</math>. לכן אבסיסת ההתכנסות של פונקציית הזטא של הגובה היא <math>\beta = n + 1</math>, עם קוטב פשוט. זה תואם את אינווריאנט נבנלינה של מחלק ההיפר-מישור: <math>K = -(n+1)D</math>, ולכן <math>\alpha(D) = n + 1</math>.
+<div dir="ltr"><pre>
+# Height zeta function of P^n(Q) with the naive height H(x_0:...:x_n) = max|x_i| (x_i coprime integers).
+# Schanuel's theorem: N(B) = #{P : H(P) <= B} ~ (2^n / zeta(n+1)) B^(n+1), so Z(s) = sum H(P)^(-s) converges for
+# Re s > n+1 and has a simple pole at beta = n+1.  This matches the Nevanlinna invariant of D = hyperplane:
+# K = -(n+1) D, so alpha(D) = inf{r : K + rD effective} = n + 1  (Batyrev-Manin).
+from math import gcd
+from mpmath import zeta, log
+def count(n, B):
+    # number of primitive integer vectors (x_0..x_n) with max|x_i| <= B, divided by 2 (the sign)
+    if n == 1:
+        c = sum(1 for x in range(-B, B + 1) for y in range(-B, B + 1) if (x or y) and gcd(x, y) == 1)
+    else:
+        c = sum(1 for x in range(-B, B + 1) for y in range(-B, B + 1) for z in range(-B, B + 1)
+                if (x or y or z) and gcd(gcd(x, y), z) == 1)
+    return c // 2
+for n, Bs in ((1, (100, 200, 400, 800)), (2, (20, 40, 80))):
+    prev = None
+    for B in Bs:
+        N = count(n, B)
+        pred = 2 ** n / zeta(n + 1) * B ** (n + 1)
+        slope = "" if prev is None else "  local exponent log(N2/N1)/log 2 = %.3f" % (log(N / prev[1]) / log(B / prev[0]))
+        print("P^%d, B=%-4d N(B) = %-9d Schanuel's main term = %-12.1f ratio %.4f%s" % (n, B, N, pred, N / pred, slope))
+        prev = (B, N)
+    print("   => abscissa of convergence beta = %d = Nevanlinna invariant alpha(hyperplane) = n + 1" % (n + 1))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+P^1, B=100  N(B) = 12176     Schanuel's main term = 12158.5      ratio 1.0014
+P^1, B=200  N(B) = 48928     Schanuel's main term = 48634.2      ratio 1.0060  local exponent log(N2/N1)/log 2 = 2.007
+P^1, B=400  N(B) = 194712    Schanuel's main term = 194536.7     ratio 1.0009  local exponent log(N2/N1)/log 2 = 1.993
+P^1, B=800  N(B) = 779000    Schanuel's main term = 778146.7     ratio 1.0011  local exponent log(N2/N1)/log 2 = 2.000
+   => abscissa of convergence beta = 2 = Nevanlinna invariant alpha(hyperplane) = n + 1
+P^2, B=20   N(B) = 28513     Schanuel's main term = 26621.0      ratio 1.0711
+P^2, B=40   N(B) = 219457    Schanuel's main term = 212968.3     ratio 1.0305  local exponent log(N2/N1)/log 2 = 2.944
+P^2, B=80   N(B) = 1732897   Schanuel's main term = 1703746.3    ratio 1.0171  local exponent log(N2/N1)/log 2 = 2.981
+   => abscissa of convergence beta = 3 = Nevanlinna invariant alpha(hyperplane) = n + 1
+</pre></div>
+
+== ראו גם ==
+* [[אינווריאנט נבנלינה]]
+* [[פונקציית גובה]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה דיופנטית]]

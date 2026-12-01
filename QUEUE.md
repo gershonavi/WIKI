@@ -1016,7 +1016,7 @@ Additive number theory:
 - [ ] Arithmetic surface
 - [ ] Bombieri–Lang conjecture
 - [ ] Field of definition
-- [ ] Height zeta function
+- [x] Height zeta function
 - [ ] Mordellic variety
 - [ ] Nevanlinna invariant
 - [ ] Principal homogeneous space
