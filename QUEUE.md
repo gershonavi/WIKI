@@ -981,7 +981,7 @@ Additive number theory:
 - [x] Chevalley–Warning theorem
 - [x] Primitive element (finite field)
 - [x] Zech's logarithm
-- [ ] Alpöge's proof of the Riemann hypothesis
+- [x] Alpöge's proof of the Riemann hypothesis
 - [x] Abelian integral
 - [x] Albanese variety
 - [x] Appell–Humbert theorem
