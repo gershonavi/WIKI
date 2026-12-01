@@ -1,0 +1,77 @@
+ב[[גאומטריה אלגברית]], '''משפט הקובייה''' (באנגלית: '''theorem of the cube''') הוא תנאי לכך שאגד קווי מעל מכפלה של שלוש יריעות שלמות יהיה טריוויאלי. הוא התגלה לראשונה בהקשר של שקילות לינארית על ידי האסכולה האיטלקית של הגאומטריה האלגברית. הגרסה המודרנית של המשפט פורסמה לראשונה על ידי סרג' לאנג, שייחס אותה לאנדרה וייל.{{הערה|בערך באנגלית ההפניה ללאנג היא למהדורה משנת 1983. זוהי הדפסה מחודשת של הספר <span dir="ltr">S. Lang, Abelian Varieties, Interscience, 1959</span>, שבו פורסם המשפט לראשונה.}} טיפול בעזרת קוהומולוגיה של אלומות, ותיאור במונחי פונקטור פיקאר, נתן דייוויד מאמפורד.{{הערה|<span dir="ltr">D. Mumford, Abelian Varieties, Oxford University Press, 1970, p. 55.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+המשפט קובע שלכל יריעות שלמות <math>U</math>, <math>V</math> ו-<math>W</math> מעל שדה סגור אלגברית, ולכל נקודות <math>u</math>, <math>v</math> ו-<math>w</math> עליהן, כל אלומה הפיכה <math>L</math> שהצמצום שלה לכל אחת מהיריעות <math>U \times V \times \{w\}</math>, <math>U \times \{v\} \times W</math> ו-<math>\{u\} \times V \times W</math> טריוויאלי, היא עצמה טריוויאלית. (התוצאה של מאמפורד מעט חזקה יותר: אחת היריעות לא חייבת להיות שלמה, ואפשר להחליף אותה בסכמה קשירה.)
+
+כאן אלומה הפיכה "טריוויאלית" אם היא איזומורפית ל-<math>\mathcal O_X</math> כ-<math>\mathcal O_X</math>-מודול. אם הבסיס <math>X</math> יריעה מרוכבת, אז אלומה הפיכה היא (אלומת החתכים של) [[אגד קווי]] הולומורפי, ו"טריוויאלי" פירושו שקול הולומורפית לאגד טריוויאלי, ולא רק שקול טופולוגית.
+
+ההוכחה משתמשת ב[[משפט הנדנדה]].
+
+=== ניסוח מחדש בעזרת הרחבות כפולות ===
+התוצאה של וייל נוסחה מחדש במונחים של הרחבות כפולות (biextensions), מושג שמשמש היום באופן כללי בתורת הדואליות של יריעות אבליות.
+
+== משפט הריבוע ==
+משפט הריבוע הוא מסקנה (גם היא של וייל) החלה על [[יריעה אבלית]] <math>A</math>. אחת הגרסאות שלו קובעת שהפונקציה <math>\varphi_L</math> השולחת <math>x \in A</math> ל-<math>T_x^*L \otimes L^{-1}</math> היא הומומורפיזם של חבורות מ-<math>A</math> ל-<math>\operatorname{Pic}(A)</math> (כאשר <math>T_x^*</math> היא ההזזה ב-<math>x</math> על אגדים קוויים).
+
+מסקנה נוספת היא הנוסחה לכפל ב-<math>n</math>: לכל אגד קווי <math>L</math> על <math>A</math>,
+:<math>[n]^*L \cong L^{(n^2+n)/2} \otimes [-1]^*L^{(n^2-n)/2}.</math>
+
+== קוד ==
+הקוד בודק את נוסחת הכפל ב-<math>n</math> על עקום אליפטי <math>E</math> מעל <math>\mathbb F_{7^k}</math>. עבור <math>L = \mathcal O((P))</math>, למחלק של האגף השמאלי <math>\sum_{nQ = P}(Q)</math> יש <math>n^2</math> נקודות, ולאגף הימני המחלק <math>\tfrac{n^2+n}{2}(P) + \tfrac{n^2-n}{2}(-P)</math>. שני מחלקים מאותה מעלה על עקום אליפטי שקולים לינארית אם ורק אם הסכומים שלהם בחוק החבורה שווים, ולכן הנוסחה אומרת ש-<math>\sum_{nQ = P} Q = nP</math>. הקוד מוודא זאת לכל <math>P \in nE(\mathbb F_q)</math>, עבור <math>n = 2, 3, 4, 5</math>, בשדות שבהם כל נקודות ה-<math>n</math>-פיתול רציונליות.
+<div dir="ltr"><pre>
+# A consequence of the theorem of the cube on an elliptic curve E (a 1-dimensional abelian variety):
+#   [n]^* L  =  L^((n^2+n)/2)  (x)  [-1]^* L^((n^2-n)/2)      for every line bundle L.
+# For L = O((P)) the left side has divisor sum_{nQ = P} (Q) (n^2 points) and the right side
+# ((n^2+n)/2)(P) + ((n^2-n)/2)(-P); two divisors of the same degree are linearly equivalent iff their sums in the
+# group law agree, so the formula says  sum_{nQ = P} Q = nP.  Checked over F_(7^k) where E[n] is rational.
+from cypari2 import Pari
+pari = Pari()
+p, ainv = 7, [0, 0, 0, 1, 3]
+for n, k in ((2, 2), (3, 3), (4, 4), (5, 4)):
+    g = pari.ffgen(p ** k, 'a')
+    E = pari.ellinit([c * g ** 0 for c in ainv])
+    _, cyc, gens = pari.ellgroup(E, 0, 1)                # [order, cyclic structure, generators]
+    pts = [pari([0])]
+    for gen, d in zip(gens, cyc):                       # enumerate E(F_q) from its generators
+        new = []
+        for R in pts:
+            S = R
+            for _ in range(int(d)):
+                new.append(S); S = pari.elladd(E, S, gen)
+        pts = new
+    fibres = {}
+    for Q in pts:                                       # group the points Q by nQ
+        fibres.setdefault(str(pari.ellmul(E, Q, n)), []).append(Q)
+    checks = 0
+    for P in pts:
+        pre = fibres.get(str(P))
+        if not pre:
+            continue
+        s = pari([0])
+        for Q in pre:
+            s = pari.elladd(E, s, Q)
+        assert len(pre) == n * n and s == pari.ellmul(E, P, n)
+        checks += 1
+    print("n=%d over F_7^%d (#E = %d): all %d points P in nE(F_q) checked; each has n^2 = %d preimages and sum_{nQ=P} Q = nP"
+          % (n, k, len(pts), checks, n * n))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n=2 over F_7^2 (#E = 60): all 15 points P in nE(F_q) checked; each has n^2 = 4 preimages and sum_{nQ=P} Q = nP
+n=3 over F_7^3 (#E = 378): all 42 points P in nE(F_q) checked; each has n^2 = 9 preimages and sum_{nQ=P} Q = nP
+n=4 over F_7^4 (#E = 2400): all 150 points P in nE(F_q) checked; each has n^2 = 16 preimages and sum_{nQ=P} Q = nP
+n=5 over F_7^4 (#E = 2400): all 96 points P in nE(F_q) checked; each has n^2 = 25 preimages and sum_{nQ=P} Q = nP
+</pre></div>
+
+== ראו גם ==
+* [[משפט הנדנדה]]
+* [[יריעה אבלית דואלית]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. L. Kleiman, The Picard scheme, in: Fundamental Algebraic Geometry, Mathematical Surveys and Monographs 123, American Mathematical Society, 2005.</span>
+* <span dir="ltr">A. Polishchuk, Abelian Varieties, Theta Functions and the Fourier Transform, Cambridge University Press, 2003, p. 122.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
