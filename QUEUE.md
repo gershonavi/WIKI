@@ -645,7 +645,7 @@ Additive number theory:
 - [x] Minkowski space (number field)
 - [x] Modulus (algebraic number theory)
 - [x] Norm group
-- [ ] P-adic Hodge theory
+- [x] P-adic Hodge theory
 - [x] Parshin chain
 - [x] Perfectoid space
 - [x] Rational reciprocity law
