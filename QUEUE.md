@@ -1003,7 +1003,7 @@ Additive number theory:
 - [x] Riemann form
 - [ ] Schottky problem
 - [x] Seesaw theorem
-- [ ] Semistable abelian variety
+- [x] Semistable abelian variety
 - [ ] Semistable reduction theorem
 - [x] Serre–Tate theorem
 - [x] Theorem of the cube

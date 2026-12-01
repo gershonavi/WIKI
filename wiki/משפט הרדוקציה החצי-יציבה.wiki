@@ -1,0 +1,59 @@
+ב[[גאומטריה אלגברית]], '''משפטי הרדוקציה החצי-יציבה''' (באנגלית: '''semistable reduction theorems''') קובעים שבהינתן מורפיזם שטוח ופרופרי של סכמות <math>X \to S</math>, יש מורפיזם <math>S' \to S</math> (הנקרא שינוי בסיס) כך ש-<math>X \times_S S' \to S'</math> חצי-יציב (כלומר, הסינגולריות מתונות במובן מסוים). הניסוחים המדויקים תלויים בגרסה הספציפית של המשפט.
+
+למשל, אם <math>S</math> דיסק היחידה ב-<math>\mathbb C</math>, אז "חצי-יציב" פירושו שהסיב המיוחד הוא מחלק עם חציות נורמליות שהוא מצומצם.{{הערה|בערך באנגלית חסרה הדרישה שהסיב המיוחד יהיה מצומצם, כלומר שכל רכיביו יופיעו בריבוי 1. כל משפחה מעל דיסק אפשר להביא, אחרי ניפוחים, למצב שבו הסיב המיוחד הוא מחלק עם חציות נורמליות, אבל עם ריבויים; עיקר משפט הרדוקציה החצי-יציבה של קמפף, קנודסן, מאמפורד וסן-דונה הוא שאחרי שינוי בסיס <math>t \mapsto t^n</math> אפשר להגיע לריבויים 1.}}
+
+משפט הרדוקציה החצי-יציבה היסודי של גרותנדיק עבור [[יריעה אבלית|יריעות אבליות]] מראה שאם <math>A</math> יריעה אבלית מעל שדה השברים <math>K</math> של חוג הערכה בדיד <math>\mathcal O</math>, אז יש הרחבת שדות סופית <math>L/K</math> כך של-<math>A_{(L)} = A \otimes_K L</math> יש רדוקציה חצי-יציבה מעל הסגור השלם <math>\mathcal O_L</math> של <math>\mathcal O</math> ב-<math>L</math>. חצי-יציבות כאן פירושה, ליתר דיוק, שאם <math>\mathcal A_L</math> [[מודל נרון]] של <math>A_{(L)}</math> מעל <math>\mathcal O_L</math>, אז הרכיבים הקשירים של איבר היחידה בסיבים <math>\mathcal A_{L,s}</math> של <math>\mathcal A_L</math> מעל הנקודות הסגורות <math>s \in S = \mathrm{Spec}(\mathcal O_L)</math> (שהם תמיד חבורות אלגבריות חלקות) הם הרחבות של יריעות אבליות על ידי טורוסים.{{הערה|בערך באנגלית נכתב שהסיבים עצמם הם הרחבות של יריעות אבליות על ידי טורוסים. הסיב של מודל נרון יכול להיות לא קשיר (חבורת הרכיבים שלו סופית אבל לא טריוויאלית, למשל מסדר <math>n</math> לרדוקציה מטיפוס <math>I_n</math>), והתנאי הוא על הרכיב הקשיר של היחידה בלבד.}}{{הערה|<span dir="ltr">A. Grothendieck, Groupes de monodromie en géométrie algébrique (SGA 7), vol. 1, Lecture Notes in Mathematics 288, Springer, 1972, exposé IX.</span>|כיווון=שמאל}}
+
+כאן <math>S</math> הוא האנלוג האלגברי-גאומטרי של דיסק "קטן" סביב <math>s \in S</math>, ותנאי המשפט אומר בעצם שאפשר לחשוב על <math>A</math> כמשפחה חלקה של יריעות אבליות מחוץ ל-<math>s</math>; המסקנה מראה שאחרי שינוי בסיס ה"משפחה" הזו מתרחבת ל-<math>s</math> כך שגם הסיבים מעל <math>s</math> קרובים להיות יריעות אבליות.
+
+משפט הרדוקציה החצי-יציבה החשוב לעקומים אלגבריים הוכח לראשונה על ידי דליין ומאמפורד.{{הערה|<span dir="ltr">P. Deligne, D. Mumford, The irreducibility of the space of curves of given genus, Publications Mathématiques de l'IHÉS 36 (1969), 75–109.</span>|כיווון=שמאל}} ההוכחה מראה שלעקום יש רדוקציה חצי-יציבה אם ורק אם ל[[יריעת יעקובי|יריעת היעקובי]] שלו (שהיא יריעה אבלית) יש רדוקציה חצי-יציבה, ואחר כך מפעילים את המשפט על יריעות אבליות שלעיל.
+
+== קוד ==
+עבור עקום אליפטי עם רדוקציה חיבורית בראשוני <math>p \ge 5</math>, המשפט מפורש: אם <math>v_p(j) \ge 0</math> (רדוקציה טובה פוטנציאלית), הרדוקציה נעשית טובה מעל הרחבה מסועפת לגמרי ממעלה <math>e = 12/\gcd(12, v_p(\Delta))</math>; אם <math>v_p(j) < 0</math>, מספיקה הרחבה ריבועית מסועפת. הקוד מחשב, בעזרת [[האלגוריתם של טייט]], את טיפוס הרדוקציה מעל <math>\mathbb Q</math> ומעל <math>\mathbb Q(\sqrt[e]p)</math>, ומוודא שמעל ההרחבה הטיפוס הוא <math>I_0</math> (טוב) או <math>I_n</math> (כפלי).
+<div dir="ltr"><pre>
+# Semistable reduction (Grothendieck) for elliptic curves at a prime p >= 5: a curve with additive reduction at p
+# acquires semistable reduction over a ramified extension of Q_p of degree e, where
+#   v_p(j) >= 0 (potentially good):          e = 12 / gcd(12, v_p(Delta)),
+#   v_p(j) <  0 (potentially multiplicative): e = 2 (a quadratic twist of a Tate curve).
+# Check with Tate's algorithm (PARI elllocalred) over Q and over Q(p^(1/e)).
+from math import gcd
+from cypari2 import Pari
+pari = Pari()
+kod = lambda k: ("I0" if k == 1 else {2: "II", 3: "III", 4: "IV", -1: "I0*", -2: "II*", -3: "III*", -4: "IV*"}.get(k)
+                 or ("I%d" % (k - 4) if k > 4 else "I%d*" % (-k - 4)))
+semistable = lambda k: k == 1 or k > 4                       # I0 (good) or I_n (multiplicative)
+for p, ainv in ((5, [0, 0, 0, 0, 5]), (5, [0, 0, 0, 5, 0]), (5, [0, 0, 0, 0, 25]), (7, [0, 0, 0, 7, 7]),
+                (7, [0, 0, 0, 0, 7 ** 2]), (7, [0, 0, 0, 49, 686]),
+                (5, [0, 1, 0, 0, 5]), (5, [0, 5, 0, 0, 625])):        # last two: a Tate curve and its twist by 5
+    E = pari.ellinit(ainv)
+    vD = int(pari.valuation(E.disc(), p))
+    j = E.j()
+    potgood = j == 0 or pari.valuation(j, p) >= 0
+    e = 12 // gcd(12, vD) if potgood else 2
+    t_Q = int(pari.elllocalred(E, p)[1])
+    K = pari.nfinit(pari('y^%d - %d' % (e, p)))
+    t_K = int(pari.elllocalred(pari.ellinit(ainv, K), pari.idealprimedec(K, p)[0])[1])
+    print("p=%d, %-28s v_p(Delta)=%-2d %-20s type over Q: %-4s  e=%-2d type over Q(p^(1/e)): %-4s semistable: %s"
+          % (p, "y^2 = x^3 %+d x^2 %+d x %+d" % (ainv[1], ainv[3], ainv[4]), vD,
+             "potentially good" if potgood else "potentially mult.", kod(t_Q), e, kod(t_K), semistable(t_K)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p=5, y^2 = x^3 +0 x^2 +0 x +5     v_p(Delta)=2  potentially good     type over Q: II    e=6  type over Q(p^(1/e)): I0   semistable: True
+p=5, y^2 = x^3 +0 x^2 +5 x +0     v_p(Delta)=3  potentially good     type over Q: III   e=4  type over Q(p^(1/e)): I0   semistable: True
+p=5, y^2 = x^3 +0 x^2 +0 x +25    v_p(Delta)=4  potentially good     type over Q: IV    e=3  type over Q(p^(1/e)): I0   semistable: True
+p=7, y^2 = x^3 +0 x^2 +7 x +7     v_p(Delta)=2  potentially good     type over Q: II    e=6  type over Q(p^(1/e)): I0   semistable: True
+p=7, y^2 = x^3 +0 x^2 +0 x +49    v_p(Delta)=4  potentially good     type over Q: IV    e=3  type over Q(p^(1/e)): I0   semistable: True
+p=7, y^2 = x^3 +0 x^2 +49 x +686  v_p(Delta)=7  potentially mult.    type over Q: I1*   e=2  type over Q(p^(1/e)): I2   semistable: True
+p=5, y^2 = x^3 +1 x^2 +0 x +5     v_p(Delta)=1  potentially mult.    type over Q: I1    e=2  type over Q(p^(1/e)): I2   semistable: True
+p=5, y^2 = x^3 +5 x^2 +0 x +625   v_p(Delta)=7  potentially mult.    type over Q: I1*   e=2  type over Q(p^(1/e)): I2   semistable: True
+</pre></div>
+
+== ראו גם ==
+* [[יריעה אבלית חצי-יציבה]]
+* [[רדוקציה טובה פוטנציאלית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

@@ -1,0 +1,58 @@
+ב[[גאומטריה אלגברית]], '''יריעה אבלית חצי-יציבה''' (באנגלית: '''semistable abelian variety''') היא [[יריעה אבלית]] המוגדרת מעל שדה גלובלי או מקומי, ומאופיינת על ידי אופן הרדוקציה שלה בראשוניים של השדה.
+
+עבור יריעה אבלית <math>A</math> המוגדרת מעל שדה <math>F</math> עם חוג שלמים <math>R</math>, נתבונן ב[[מודל נרון]] של <math>A</math>, שהוא מודל "טוב ככל האפשר" של <math>A</math> המוגדר מעל <math>R</math>. אפשר לייצג את המודל הזה כסכמה מעל <math>\mathrm{Spec}(R)</math> (ראו [[ספקטרום של חוג]]), שהסיב הגנרי שלה, הנבנה בעזרת המורפיזם <math>\mathrm{Spec}(F) \to \mathrm{Spec}(R)</math>, מחזיר את <math>A</math>. מודל נרון הוא סכמת חבורה חלקה, ולכן אפשר להתבונן ב-<math>A^0</math>, הרכיב הקשיר של מודל נרון המכיל את איבר היחידה של חוק החבורה. זוהי תת-סכמת חבורה פתוחה של מודל נרון. עבור שדה שארית <math>k</math>, <math>A^0_k</math> היא [[חבורה אלגברית|יריעת חבורה]] מעל <math>k</math>, ולכן הרחבה של יריעה אבלית על ידי חבורה לינארית. אם החבורה הלינארית הזו היא [[טורוס אלגברי]], כך ש-<math>A^0_k</math> יריעה חצי-אבלית, אז ל-<math>A</math> יש רדוקציה חצי-יציבה בראשוני המתאים ל-<math>k</math>. אם <math>F</math> שדה גלובלי, אז <math>A</math> חצי-יציבה אם יש לה רדוקציה טובה או חצי-יציבה בכל הראשוניים.
+
+משפט הרדוקציה החצי-יציבה היסודי של אלכסנדר גרותנדיק קובע שיריעה אבלית מקבלת רדוקציה חצי-יציבה מעל הרחבה סופית של <math>F</math>.{{הערה|<span dir="ltr">A. Grothendieck, Groupes de monodromie en géométrie algébrique (SGA 7), vol. 1, Lecture Notes in Mathematics 288, Springer, 1972.</span>|כיווון=שמאל}} ראו [[משפט הרדוקציה החצי-יציבה]].
+
+== עקום אליפטי חצי-יציב ==
+אפשר לתאר [[עקום אליפטי]] חצי-יציב באופן מוחשי יותר כעקום אליפטי שיש לו רדוקציה רעה רק מטיפוס כפלי. נניח ש-<math>E</math> עקום אליפטי המוגדר מעל שדה המספרים הרציונליים <math>\mathbb Q</math>. ידוע שיש קבוצה סופית ולא ריקה <math>S</math> של ראשוניים <math>p</math> שבהם ל-<math>E</math> יש רדוקציה רעה מודולו <math>p</math>. פירוש הדבר שלעקום <math>E_p</math>, המתקבל מרדוקציה של <math>E</math> לשדה הראשוני עם <math>p</math> איברים, יש נקודה סינגולרית. באופן גס, תנאי הרדוקציה הכפלית אומר שהנקודה הסינגולרית היא נקודה כפולה (צומת), ולא חוד. אפשר להכריע ביעילות אם התנאי הזה מתקיים בעזרת [[האלגוריתם של טייט]]. לכן, בכל מקרה נתון, אפשר להכריע אם הרדוקציה חצי-יציבה, כלומר כפלית לכל היותר. באופן שקול, <math>E</math> חצי-יציב אם ורק אם ה[[מוליך של עקום אליפטי|מוליך]] שלו חופשי מריבועים.
+
+גם את משפט הרדוקציה החצי-יציבה עבור <math>E</math> אפשר לעשות מפורש: ל-<math>E</math> יש רדוקציה חצי-יציבה מעל ההרחבה של <math>F</math> הנוצרת על ידי הקואורדינטות של הנקודות מסדר 12.
+
+== קוד ==
+הקוד עובר על כל 2010 העקומים הלא סינגולריים <math>y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6</math> עם <math>a_1, a_3 \in \{0, 1\}</math>, <math>a_2 \in \{-1, 0, 1\}</math> ו-<math>|a_4|, |a_6| \le 6</math>. לכל אחד הוא עובר למודל מינימלי, מפעיל את האלגוריתם של טייט בכל ראשוני רע, ובודק אם כל טיפוסי הרדוקציה הם <math>I_n</math> (כפליים). הקוד מוודא שזה קורה בדיוק כשהמוליך חופשי מריבועים.
+<div dir="ltr"><pre>
+# An elliptic curve over Q is semistable iff at every bad prime its reduction is multiplicative (Kodaira type I_n),
+# iff its conductor N is squarefree (exponent 1 exactly at multiplicative primes).  Check over all curves
+# y^2 + a1 xy + a3 y = x^3 + a2 x^2 + a4 x + a6 with small coefficients, using Tate's algorithm (elllocalred).
+from itertools import product
+from cypari2 import Pari
+pari = Pari()
+total = semistable = agree = 0
+examples = []
+for a1, a2, a3, a4, a6 in product((0, 1), (-1, 0, 1), (0, 1), range(-6, 7), range(-6, 7)):
+    ainv = [a1, a2, a3, a4, a6]
+    E = pari.ellinit(ainv)
+    if len(E) == 0:                                     # singular curve
+        continue
+    total += 1
+    E = pari.ellinit(pari.ellminimalmodel(E))
+    N = int(pari.ellglobalred(E)[0])
+    mult = all(int(pari.elllocalred(E, p)[1]) > 4 for p in pari.factor(N)[0])   # all bad types are I_n
+    sqfree = bool(pari.issquarefree(N))
+    agree += mult == sqfree
+    semistable += mult
+    if mult and len(examples) < 5 and N not in [x[1] for x in examples]:
+        examples.append((ainv, N))
+print("%d curves; semistable (only I_n at bad primes): %d; agrees with 'conductor squarefree' for %d of %d"
+      % (total, semistable, agree, total))
+print("some semistable curves [a1,a2,a3,a4,a6] with their conductors:", examples)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+2010 curves; semistable (only I_n at bad primes): 1229; agrees with 'conductor squarefree' for 2010 of 2010
+some semistable curves [a1,a2,a3,a4,a6] with their conductors: [([0, -1, 1, -6, -6], 10187), ([0, -1, 1, -6, -5], 3859), ([0, -1, 1, -6, -4], 1605), ([0, -1, 1, -6, -3], 6205), ([0, -1, 1, -6, -2], 9941)]
+</pre></div>
+
+== ראו גם ==
+* [[מודל נרון]]
+* [[משפט הרדוקציה החצי-יציבה]]
+* [[רדוקציה טובה פוטנציאלית]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">D. Husemöller, Elliptic Curves, Graduate Texts in Mathematics 111, Springer, 1987.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
