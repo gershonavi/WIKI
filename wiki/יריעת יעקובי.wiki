@@ -1,0 +1,81 @@
+ב[[מתמטיקה]], '''יריעת היעקובי''' (באנגלית: '''Jacobian variety''') <math>J(C)</math> של עקום אלגברי לא סינגולרי <math>C</math> מגנוס <math>g</math> היא מרחב המודולים של אגדים קוויים ממעלה 0. זהו הרכיב הקשיר של איבר היחידה בחבורת פיקאר של <math>C</math>, ולכן [[יריעה אבלית]].
+
+== מבוא ==
+יריעת היעקובי קרויה על שם [[קרל גוסטב יעקב יעקובי]], שהוכיח את הגרסה המלאה של משפט אבל–יעקובי, והפך את טענת החד-חד-ערכיות של נילס הנריק אבל לאיזומורפיזם. זוהי יריעה אבלית עם קיטוב עיקרי, מממד <math>g</math>, ולכן, מעל המספרים המרוכבים, טורוס מרוכב. אם <math>p</math> נקודה של <math>C</math>, אפשר להעתיק את העקום <math>C</math> לתת-יריעה של <math>J</math> כך ש-<math>p</math> נשלחת לאיבר היחידה של <math>J</math>, ו-<math>C</math> יוצר את <math>J</math> כחבורה.
+
+== בנייה עבור עקומים מרוכבים ==
+מעל המספרים המרוכבים, אפשר לממש את יריעת היעקובי כמרחב המנה <math>V/L</math>, כאשר <math>V</math> הדואלי של המרחב הווקטורי של כל הדיפרנציאלים ההולומורפיים הגלובליים על <math>C</math>, ו-<math>L</math> הסריג של כל האיברים של <math>V</math> מהצורה
+:<math>[\gamma]: \omega \mapsto \int_\gamma \omega</math>
+כאשר <math>\gamma</math> מסילה סגורה ב-<math>C</math>. במילים אחרות,
+:<math>J(C) = H^0(\Omega_C^1)^*/H_1(C),</math>
+כאשר <math>H_1(C)</math> משוכן ב-<math>H^0(\Omega_C^1)^*</math> דרך ההעתקה שלעיל. אפשר לעשות זאת במפורש בעזרת [[פונקציית תטא|פונקציות תטא]]. ראו גם [[אינטגרל אבלי]].
+
+את היעקוביאן של עקום מעל שדה כלשהו בנה [[אנדרה וייל]] ב-1948, כחלק מההוכחה שלו להשערת רימן לעקומים מעל שדה סופי.{{הערה|<span dir="ltr">A. Weil, Variétés abéliennes et courbes algébriques, Hermann, Paris, 1948.</span>|כיווון=שמאל}}
+
+משפט אבל–יעקובי קובע שהטורוס שנבנה כך הוא יריעה, היעקוביאן הקלאסי של העקום, שאכן מפרמטרת את האגדים הקוויים ממעלה 0, כלומר אפשר לזהות אותו עם יריעת פיקאר של המחלקים ממעלה 0 מודולו שקילות לינארית.
+
+== מבנה אלגברי ==
+כחבורה, יריעת היעקובי של עקום איזומורפית למנה של חבורת המחלקים ממעלה 0 בתת-החבורה של המחלקים הראשיים, כלומר מחלקים של פונקציות רציונליות. זה נכון גם מעל שדות שאינם סגורים אלגברית, בתנאי שמתייחסים למחלקים ולפונקציות המוגדרים מעל אותו שדה ושלעקום יש נקודה רציונלית (או לפחות מחלק רציונלי ממעלה 1).{{הערה|בערך באנגלית התנאי על נקודה רציונלית חסר. באופן כללי יש רק שיכון <math>\operatorname{Pic}^0(C) \hookrightarrow J(k)</math>, והקו-גרעין שלו קשור לחבורת בראואר של <math>k</math>; למשל, עבור עקום מגנוס 1 בלי נקודות רציונליות, נקודות רציונליות של היעקוביאן אינן חייבות לבוא ממחלקים רציונליים ממעלה 0. כאשר ל-<math>C</math> יש נקודה מעל <math>k</math>, ובפרט מעל שדה סופי, יש שוויון.}}
+
+== מושגים נוספים ==
+משפט טורלי קובע שעקום מרוכב נקבע על ידי היעקוביאן שלו (עם הקיטוב שלו).
+
+בעיית שוטקי שואלת אילו יריעות אבליות עם קיטוב עיקרי הן יעקוביאנים של עקומים. ראו [[מרחב המודולים של יריעות אבליות]].
+
+יריעת פיקאר, [[יריעת אלבנזה]], היעקוביאן המוכלל, והיעקוביאנים הביניים הם הכללות של היעקוביאן ליריעות ממימד גבוה יותר. עבור יריעות ממימד גבוה יותר, הבנייה של יריעת היעקובי כמנה של מרחב ה-1-תבניות ההולומורפיות מוכללת ונותנת את יריעת אלבנזה, אבל באופן כללי זו אינה חייבת להיות איזומורפית ליריעת פיקאר.
+
+== קוד ==
+הקוד בודק שתי עובדות. ראשית, השערת רימן לעקומים, שבשבילה בנה וייל את היעקוביאן: עבור 20 עקומים היפראליפטיים אקראיים מגנוס 2 ו-3 מעל <math>\mathbb F_{101}</math> ו-<math>\mathbb F_{1009}</math>, כל השורשים של הפולינום האופייני של פרובניוס (ממעלה <math>2g</math>) הם בערך מוחלט <math>\sqrt q</math>, ולכן <math>(\sqrt q - 1)^{2g} \le \#J(\mathbb F_q) \le (\sqrt q + 1)^{2g}</math>. שנית, ספירת הממדים שמאחורי בעיית שוטקי: <math>\dim M_g = 3g - 3</math> ו-<math>\dim A_g = g(g+1)/2</math>, ולכן היעקוביאנים ממלאים את <math>A_g</math> עבור <math>g \le 3</math>, ומהווים תת-יריעה מקו-ממד חיובי עבור <math>g \ge 4</math>.
+<div dir="ltr"><pre>
+# 1) Weil built the Jacobian over any field to prove the Riemann hypothesis for curves over F_q: the characteristic
+#    polynomial P(T) of Frobenius on J (degree 2g) has all roots of absolute value sqrt(q), and #J(F_q) = P(1), so
+#    (sqrt(q) - 1)^(2g) <= #J(F_q) <= (sqrt(q) + 1)^(2g).  Checked for random hyperelliptic curves of genus 2 and 3.
+# 2) Schottky problem by dimension count: dim M_g = 3g - 3 (g >= 2), dim A_g = g(g+1)/2.
+import random
+from cypari2 import Pari
+pari = Pari()
+pari.allocatemem(10 ** 8, 2 * 10 ** 9, silent=True)
+random.seed(5)
+for g in (2, 3):
+    for q in (101, 1009):
+        worst, ok = 0.0, 0
+        for _ in range(20):
+            while True:
+                f = pari.Pol([1] + [random.randrange(q) for _ in range(2 * g + 1)]) * pari.Mod(1, q)
+                if pari.poldegree(pari.gcd(f, pari.deriv(f))) == 0:
+                    break                                         # squarefree: smooth curve y^2 = f(x)
+            P = pari.hyperellcharpoly(f)
+            roots = pari.polroots(pari.Pol([int(c) for c in pari.Vec(P)]))
+            worst = max(worst, max(abs(abs(complex(r)) / q ** 0.5 - 1) for r in roots))
+            nJ = int(pari.subst(P, 'x', 1))
+            ok += (q ** 0.5 - 1) ** (2 * g) <= nJ <= (q ** 0.5 + 1) ** (2 * g)
+        print("genus %d over F_%d: 20 curves, max | |alpha|/sqrt(q) - 1 | = %.1e, Weil bounds on #J hold for %d"
+              % (g, q, worst, ok))
+print("g   dim M_g   dim A_g   codimension of the Jacobian locus")
+for g in range(2, 8):
+    print("%-3d %-9d %-9d %d" % (g, 3 * g - 3, g * (g + 1) // 2, g * (g + 1) // 2 - (3 * g - 3)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+genus 2 over F_101: 20 curves, max | |alpha|/sqrt(q) - 1 | = 2.2e-16, Weil bounds on #J hold for 20
+genus 2 over F_1009: 20 curves, max | |alpha|/sqrt(q) - 1 | = 2.2e-16, Weil bounds on #J hold for 20
+genus 3 over F_101: 20 curves, max | |alpha|/sqrt(q) - 1 | = 2.2e-16, Weil bounds on #J hold for 20
+genus 3 over F_1009: 20 curves, max | |alpha|/sqrt(q) - 1 | = 2.2e-16, Weil bounds on #J hold for 20
+g   dim M_g   dim A_g   codimension of the Jacobian locus
+2   3         3         0
+3   6         6         0
+4   9         10        1
+5   12        15        3
+6   15        21        6
+7   18        28        10
+</pre></div>
+
+== ראו גם ==
+* [[יריעת אלבנזה]]
+* [[אינטגרל אבלי]]
+* [[מרחב המודולים של יריעות אבליות]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

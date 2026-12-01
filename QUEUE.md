@@ -993,7 +993,7 @@ Additive number theory:
 - [x] Equations defining abelian varieties
 - [x] Fay's trisecant identity
 - [x] Grothendieck–Ogg–Shafarevich formula
-- [ ] Jacobian variety
+- [x] Jacobian variety
 - [x] Kuga fiber variety
 - [x] Kummer variety
 - [x] Moduli of abelian varieties
