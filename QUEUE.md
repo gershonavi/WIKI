@@ -936,7 +936,7 @@ Additive number theory:
 - [x] Kleinian integer
 - [x] Koecher–Maass series
 - [ ] Manin obstruction
-- [ ] Mazur's control theorem
+- [x] Mazur's control theorem
 - [x] Minimal prime (recreational mathematics)
 - [ ] Miyawaki lift
 - [x] Multimagic cube
