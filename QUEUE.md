@@ -812,7 +812,7 @@ Additive number theory:
 - [x] Picard modular surface
 - [x] Serre group
 - [x] Taniyama group
-- [ ] Theta correspondence
+- [x] Theta correspondence
 - [x] Whittaker model
 - [x] Barnes–Wall lattice
 - [x] Coxeter–Todd lattice
