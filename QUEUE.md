@@ -1007,7 +1007,7 @@ Additive number theory:
 - [ ] Semistable reduction theorem
 - [x] Serre–Tate theorem
 - [x] Theorem of the cube
-- [ ] Torelli theorem
+- [x] Torelli theorem
 - [x] Zarhin trick
 - [ ] Diophantine geometry
 - [ ] André–Oort conjecture

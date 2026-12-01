@@ -1,0 +1,68 @@
+ב[[מתמטיקה]], '''משפט טורלי''' (באנגלית: '''Torelli theorem'''), הקרוי על שם רוג'רו טורלי,{{הערה|<span dir="ltr">R. Torelli, Sulle varietà di Jacobi, Rendiconti della Reale Accademia Nazionale dei Lincei 22 (1913), 98–103.</span>|כיווון=שמאל}} הוא תוצאה קלאסית של הגאומטריה האלגברית מעל שדה המספרים המרוכבים, הקובעת שעקום אלגברי פרויקטיבי לא סינגולרי ([[משטח רימן]] קומפקטי) <math>C</math> נקבע על ידי [[יריעת יעקובי|יריעת היעקובי]] שלו <math>J(C)</math>, כאשר היא נתונה כיריעה אבלית עם קיטוב עיקרי. במילים אחרות, הטורוס המרוכב <math>J(C)</math>, עם "סימונים" מסוימים, מספיק כדי לשחזר את <math>C</math>. אותה טענה נכונה מעל כל שדה סגור אלגברית.{{הערה|<span dir="ltr">A. Weil, Zum Beweis des Torellischen Satzes, Nachrichten der Akademie der Wissenschaften in Göttingen, Math.-Phys. Klasse IIa (1957), 33–53.</span>|כיווון=שמאל}} ממידע מדויק יותר על האיזומורפיזם הנבנה בין העקומים נובע שאם יריעות היעקובי עם הקיטוב העיקרי הקנוני של שני עקומים מגנוס <math>\ge 2</math> איזומורפיות מעל שדה משוכלל <math>k</math>, אז גם העקומים איזומורפיים מעל <math>k</math>.
+
+לתוצאה הזו יש הרחבות חשובות רבות. אפשר לנסח אותה מחדש כך שמורפיזם טבעי מסוים, העתקת המחזורים, ממרחב המודולים של עקומים מגנוס קבוע ל[[מרחב המודולים של יריעות אבליות]], הוא חד-חד-ערכי (על נקודות גאומטריות). ההכללות הן בשני כיוונים. ראשית, לשאלות גאומטריות על המורפיזם הזה, למשל משפט טורלי המקומי. שנית, להעתקות מחזורים אחרות. מקרה שנחקר לעומק הוא של משטחי K3 (על ידי ויקטור קוליקוב, איליה פיאטצקי-שפירו, איגור שפרביץ' ופדור בוגומולוב), ושל יריעות היפר-קהלר (על ידי מישה ורביצקי, אייל מרקמן ודניאל הויברכטס).
+
+== קוד ==
+משפט טורלי דורש איזומורפיזם של יעקוביאנים עם הקיטוב, ולא רק איזוגניה. הקוד עובר על כל העקומים מגנוס 2 מהצורה <math>y^2 = x^5 + ax^3 + bx^2 + cx + d</math> מעל <math>\mathbb F_7</math>. לכל עקום הוא מחשב את הפולינום האופייני של פרובניוס, שקובע את היעקוביאן עד כדי איזוגניה (לפי משפט טייט), ואת אינווריאנטי איגוסה, שקובעים את העקום, ולפי משפט טורלי גם את היעקוביאן עם הקיטוב, עד כדי איזומורפיזם מעל הסגור האלגברי. מחלקת איזוגניה אחת מכילה עד 9 עקומים שאינם איזומורפיים.
+<div dir="ltr"><pre>
+# Torelli for genus 2 over F_7: a curve is determined (over the algebraic closure) by its Igusa invariants, i.e. by
+# its principally polarized Jacobian.  Isogeny is much weaker: the Frobenius characteristic polynomial determines
+# the Jacobian only up to isogeny (Tate), and one isogeny class contains many non-isomorphic curves.
+from collections import defaultdict
+from itertools import product
+from cypari2 import Pari
+pari = Pari()
+p = 7
+x = pari('x')
+by_poly = defaultdict(set)
+curves = 0
+for a, b, c, d in product(range(p), repeat=4):
+    f = x ** 5 + a * x ** 3 + b * x ** 2 + c * x + d
+    if pari.poldegree(pari.gcd(f * pari.Mod(1, p), pari.deriv(f) * pari.Mod(1, p))) > 0:
+        continue                                                   # singular
+    curves += 1
+    P = pari.hyperellcharpoly(f * pari.Mod(1, p))
+    I = tuple(int(pari.lift(v)) for v in pari.genus2igusa(f * pari.Mod(1, p)))   # J2, J4, J6, J8, J10
+    by_poly[str(P)].add(I)
+
+def same_class(t, s):
+    # (J2,...,J10) are weighted-projective (weights 1..5 in mu = lambda^2): equivalent over the algebraic closure iff
+    # the zero patterns agree and t_i^j s_j^i = s_i^j t_j^i (mod p) for all i, j
+    if any((a == 0) != (b == 0) for a, b in zip(t, s)):
+        return False
+    return all(pow(t[i], j + 1, p) * pow(s[j], i + 1, p) % p == pow(s[i], j + 1, p) * pow(t[j], i + 1, p) % p
+               for i in range(5) for j in range(5))
+
+def classes(vectors):
+    reps = []
+    for v in vectors:
+        if not any(same_class(v, r) for r in reps):
+            reps.append(v)
+    return reps
+
+for k in by_poly:
+    by_poly[k] = classes(by_poly[k])
+nclasses = len(classes(set().union(*map(set, by_poly.values()))))
+print("%d smooth curves y^2 = x^5 + a x^3 + b x^2 + c x + d over F_%d" % (curves, p))
+print("%d distinct Frobenius polynomials (isogeny classes of Jacobians), %d geometric isomorphism classes (Igusa invariants up to weighted scaling)" % (len(by_poly), nclasses))
+sizes = sorted((len(v) for v in by_poly.values()), reverse=True)
+print("number of geometrically distinct curves per isogeny class, largest first:", sizes[:12])
+P, I = max(by_poly.items(), key=lambda kv: len(kv[1]))
+print("e.g. P(T) = %s is shared by %d non-isomorphic curves" % (P, len(I)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+2058 smooth curves y^2 = x^5 + a x^3 + b x^2 + c x + d over F_7
+138 distinct Frobenius polynomials (isogeny classes of Jacobians), 238 geometric isomorphism classes (Igusa invariants up to weighted scaling)
+number of geometrically distinct curves per isogeny class, largest first: [9, 9, 8, 8, 8, 8, 8, 8, 7, 7, 6, 6]
+e.g. P(T) = x^4 + 2*x^3 + 6*x^2 + 14*x + 49 is shared by 9 non-isomorphic curves
+</pre></div>
+
+== ראו גם ==
+* [[יריעת יעקובי]]
+* [[מרחב המודולים של יריעות אבליות]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
