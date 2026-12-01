@@ -1006,7 +1006,7 @@ Additive number theory:
 - [ ] Semistable abelian variety
 - [ ] Semistable reduction theorem
 - [x] Serre–Tate theorem
-- [ ] Theorem of the cube
+- [x] Theorem of the cube
 - [ ] Torelli theorem
 - [x] Zarhin trick
 - [ ] Diophantine geometry
