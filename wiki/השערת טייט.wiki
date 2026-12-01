@@ -1,0 +1,120 @@
+ב[[מתמטיקה]], ובפרט ב[[גאומטריה אריתמטית]], '''השערת טייט''' היא השערה של ג'ון טייט מ-1963, שמתארת את המחזורים האלגבריים על יריעה בעזרת אינווריאנט שקל יותר לחשב: הייצוג של [[חבורת גלואה]] על הקוהומולוגיה האטאלית. ההשערה היא בעיה מרכזית בתורת המחזורים האלגבריים, ואפשר לראות בה אנלוג אריתמטי של [[השערת הודג']].
+
+== ניסוח ההשערה ==
+תהי <math>V</math> [[יריעה אלגברית פרויקטיבית|יריעה פרויקטיבית]] חלקה מעל שדה <math>k</math> שנוצר סופית מעל השדה הראשוני שלו. יהי <math>k_s</math> סגור ספרבילי של <math>k</math>, ותהי <math>G = \operatorname{Gal}(k_s/k)</math> חבורת גלואה המוחלטת של <math>k</math>. נקבע ראשוני <math>\ell</math> שהפיך ב-<math>k</math>. נתבונן בחבורות הקוהומולוגיה ה-<math>\ell</math>-אדיות (עם מקדמים ב[[מספר p-אדי|שלמים ה-<math>\ell</math>-אדיים]] <math>\mathbb Z_\ell</math>, ואחר כך הרחבת סקלרים למספרים ה-<math>\ell</math>-אדיים <math>\mathbb Q_\ell</math>) של <math>V</math> אחרי הרחבת הבסיס ל-<math>k_s</math>; החבורות האלה הן ייצוגים של <math>G</math>. לכל <math>i \ge 0</math>, תת-יריעה מקו-ממד <math>i</math> של <math>V</math> (שמוגדרת מעל <math>k</math>) קובעת איבר של חבורת הקוהומולוגיה
+:<math>W = H^{2i}(V_{k_s}, \mathbb Q_\ell(i))</math>
+שנשמר תחת <math>G</math>. כאן <math>\mathbb Q_\ell(i)</math> מסמן את '''הטוויסט ה-<math>i</math>-י של טייט''': הייצוג הזה של <math>G</math> מוכפל טנזורית בחזקה ה-<math>i</math> של ה[[קרקטר ציקלוטומי|קרקטר הציקלוטומי]].
+
+'''השערת טייט''' אומרת שתת-המרחב <math>W^G</math> של <math>W</math>, שמורכב מהאיברים שקבועים תחת <math>G</math>, נפרש (כמרחב וקטורי מעל <math>\mathbb Q_\ell</math>) על ידי המחלקות של תת-יריעות מקו-ממד <math>i</math> של <math>V</math>. '''מחזור אלגברי''' הוא צירוף ליניארי סופי של תת-יריעות; לכן ניסוח שקול הוא שכל איבר של <math>W^G</math> הוא מחלקה של מחזור אלגברי על <math>V</math> עם מקדמים ב-<math>\mathbb Q_\ell</math>.
+
+הכיוון ההפוך, שמחלקה של מחזור אלגברי קבועה תחת <math>G</math>, הוא קל: המחזור מוגדר מעל <math>k</math>, ולכן <math>G</math> מעביר אותו לעצמו. הטוויסט <math>(i)</math> דרוש כדי שהמחלקות האלה יהיו ממש קבועות. למשל, מעל שדה סופי <math>\mathbb F_q</math> הפרובניוס פועל על <math>H^{2i}(V_{k_s}, \mathbb Q_\ell)</math> בערכים עצמיים בעלי ערך מוחלט <math>q^i</math> (לפי [[השערות וייל]]), ומחלקות של מחזורים מתאימות לערך העצמי <math>q^i</math> בדיוק; אחרי הטוויסט הערך העצמי הזה הופך ל-1.
+
+== מקרים ידועים ==
+השערת טייט עבור '''מחלקים''' (מחזורים אלגבריים מקו-ממד 1) היא בעיה פתוחה גדולה. למשל, יהי <math>f: X \to C</math> מורפיזם ממשטח פרויקטיבי חלק על עקום פרויקטיבי חלק מעל שדה סופי. נניח שהסיב הגנרי <math>F</math> של <math>f</math>, שהוא עקום מעל שדה הפונקציות <math>k(C)</math>, חלק מעל <math>k(C)</math>. אז השערת טייט למחלקים על <math>X</math> שקולה ל[[השערת ברץ' וסווינרטון-דייר]] עבור [[יריעת יעקובי|יריעת היעקובי]] של <math>F</math>. לעומת זאת, השערת הודג' למחלקים על כל יריעה פרויקטיבית מרוכבת חלקה ידועה: זה משפט לפשץ על מחלקות <math>(1,1)</math>.
+
+כנראה המקרה הידוע החשוב ביותר הוא שהשערת טייט נכונה למחלקים על [[יריעה אבלית|יריעות אבליות]]. זהו משפט של טייט (1966) עבור יריעות אבליות מעל שדות סופיים, ושל פלטינגס (1983) עבור יריעות אבליות מעל שדות מספרים, כחלק מההוכחה של פלטינגס ל[[משפט פאלטינגס|השערת מורדל]]. זרחין הרחיב את התוצאות האלה לכל שדה בסיס שנוצר סופית. השערת טייט למחלקים על יריעות אבליות גוררת את השערת טייט למחלקים על כל מכפלה של עקומים <math>C_1 \times \cdots \times C_n</math>.
+
+השערת טייט (הידועה) למחלקים על יריעות אבליות שקולה לטענה חזקה על הומומורפיזמים בין יריעות אבליות: לכל שתי יריעות אבליות <math>A</math> ו-<math>B</math> מעל שדה <math>k</math> שנוצר סופית, ההעתקה הטבעית
+:<math>\operatorname{Hom}(A, B) \otimes_{\mathbb Z} \mathbb Q_\ell \to \operatorname{Hom}_G\left(H_1(A_{k_s}, \mathbb Q_\ell), H_1(B_{k_s}, \mathbb Q_\ell)\right)</math>
+היא איזומורפיזם. בפרט, יריעה אבלית <math>A</math> נקבעת עד [[איזוגניה]] על ידי ייצוג גלואה על [[מודול טייט|מודול טייט]] שלה <math>H_1(A_{k_s}, \mathbb Z_\ell)</math>. עבור [[עקום אליפטי|עקומים אליפטיים]] מעל שדה סופי <math>\mathbb F_q</math> פירוש הדבר: שני עקומים איזוגניים מעל <math>\mathbb F_q</math> אם ורק אם יש להם אותו מספר נקודות מעל <math>\mathbb F_q</math>.
+
+השערת טייט נכונה גם עבור משטחי K3 מעל שדות שנוצרים סופית ממאפיין שונה מ-2. (על משטח, החלק הלא טריוויאלי של ההשערה הוא על מחלקים.) במאפיין 0 הוכיחו אותה למשטחי K3 אנדרה וטנקייב. עבור משטחי K3 מעל שדות סופיים ממאפיין שונה מ-2, השערת טייט הוכחה על ידי ניגורד, אוגוס, שארל, מדאפוסי פרה ומאוליק.
+
+באוקטובר 2026 פרסמה OpenAI קטלוג של כתבי יד שהופקו על ידי מודל פנימי שלה. אחד מהם טוען שהוא מוכיח את השערת טייט עבור יריעות אבליות מעל שדות סופיים, בכל ממד, קו-ממד ומאפיין.{{הערה|לפי מילן (1999–2022), השערת הודג' עבור '''כל''' היריעות האבליות עם כפל מרוכב מעל <math>\mathbb C</math> גוררת את השערת טייט ואת ההשערות הסטנדרטיות עבור יריעות אבליות מעל שדות סופיים. באותו קטלוג של OpenAI (6 באוקטובר 2026) יש גם כתב יד שטוען שהשערת הודג' הרציונלית נכונה לכל יריעה אבלית מרוכבת עם כפל מרוכב. נכון לדצמבר 2026 אלה טענות שטרם עברו שיפוט, ולא לכולן יש אימות פורמלי.}} טוטארו סקר את המקרים הידועים של השערת טייט (2017).
+
+== השערות קשורות ==
+תהי <math>X</math> יריעה פרויקטיבית חלקה מעל שדה <math>k</math> שנוצר סופית. '''השערת הפשטות למחצה''' צופה שהייצוג של חבורת גלואה <math>G = \operatorname{Gal}(k_s/k)</math> על הקוהומולוגיה ה-<math>\ell</math>-אדית של <math>X</math> פשוט למחצה (כלומר, סכום ישר של ייצוגים אי-פריקים). עבור <math>k</math> ממאפיין 0, מונן (2017) הראה שהשערת טייט (כפי שנוסחה למעלה) גוררת את הפשטות למחצה של
+:<math>H^i\big(X \times_k \overline k, \mathbb Q_\ell(n)\big).</math>
+עבור <math>k</math> סופי מסדר <math>q</math>, טייט הראה שהשערת טייט יחד עם השערת הפשטות למחצה גוררות את '''השערת טייט החזקה''': סדר הקוטב של פונקציית הזטא <math>Z(X, t)</math> בנקודה <math>t = q^{-j}</math> שווה לדרגה של חבורת המחזורים האלגבריים מקו-ממד <math>j</math> מודולו שקילות נומרית.
+
+כמו השערת הודג', השערת טייט גוררת את רוב ההשערות הסטנדרטיות של גרותנדיק על מחזורים אלגבריים: את השערת לפשץ הסטנדרטית (שההפכי של איזומורפיזם לפשץ מוגדר על ידי התאמה אלגברית); שרכיבי קינת של האלכסון אלגבריים; ושהשקילות הנומרית והשקילות ההומולוגית של מחזורים אלגבריים זהות.
+
+== דוגמה חישובית ==
+הקוד בודק בעזרת PARI/GP (דרך cypari2) שני מקרים של המשפט של טייט מעל שדות סופיים:
+# '''משפט האיזוגניה''' עבור עקומים אליפטיים מעל <math>\mathbb F_{103}</math>. ערך <math>j</math> קובע את העקום עד טוויסט, וטוויסט ריבועי משנה את <math>a_p</math> לסימן ההפוך, ולכן הקוד ממיין את ערכי <math>j \ne 0, 1728</math> לפי <math>|a_p|</math> (ל-<math>j = 0, 1728</math> יש טוויסטים נוספים). הקשתות של גרף האיזוגניות מדרגה <math>\ell \le 13</math> מחושבות מהפולינומים המודולריים <math>\Phi_\ell(x, y)</math>. אין קשת בין מחלקות שונות (עקומים איזוגניים בעלי אותו מספר נקודות), וכל מחלקה היא רכיב קשירות אחד (עקומים בעלי אותה עקבה איזוגניים, כפי שמשפט טייט אומר). עם דרגות עד 7 בלבד המחלקה <math>|a_p| = 3</math> מתפצלת לשני רכיבים: <math>a^2 - 4\cdot103 = -403</math>, למספר המחלקה של <math>\mathbb Q(\sqrt{-403})</math> יש ערך 2, והראשוניים 2, 3, 5, 7 אינם מתפצלים בשדה הזה, ולכן צריך איזוגניה מדרגה 11.
+# '''הניסוח החזק''' עבור <math>X = E \times E</math>: הערכים העצמיים של פרובניוס על <math>H^2(X)</math> הם <math>q, q, \alpha_1\alpha_2, \alpha_2\alpha_1, \alpha_1^2, \alpha_2^2</math>, וסדר הקוטב של הזטא ב-<math>t = q^{-1}</math> הוא מספר הערכים ששווים ל-<math>q</math>. מצד שני, דרגת חבורת נרון–סברי של <math>E \times E</math> היא <math>2 + \operatorname{rank}\operatorname{End}_{\mathbb F_q}(E)</math>. עבור עקום רגיל ועבור עקום על-סינגולרי עם <math>a = 0</math> מעל <math>\mathbb F_{103}</math> שני המספרים הם 4; מעל <math>\mathbb F_{103^2}</math> הפרובניוס של העקום העל-סינגולרי הוא <math>-103 \in \mathbb Z</math>, כל האנדומורפיזמים מוגדרים, ושני המספרים הם 6.
+
+<div dir="ltr"><pre>
+# השערת טייט: שתי בדיקות מעל שדות סופיים
+from cypari2 import Pari
+pari = Pari()
+pari.allocatemem(10**8, 2*10**9, silent=True)
+
+# 1. משפט טייט (מחלקים על יריעות אבליות, ממד 1): עקומים אליפטיים מעל F_p
+#    איזוגניים אם ורק אם יש להם אותה עקבה a_p. בודקים: בכל מחלקת עקבה, גרף
+#    האיזוגניות מדרגות 2 עד 13 על ערכי j קשיר, ואין קשתות בין עקבות שונות.
+p = 103
+trace_of_j = {}
+J = [j for j in range(p) if j not in (0, 1728 % p)]   # ל-j = 0, 1728 יש טוויסטים נוספים
+for j in J:
+    E = pari.ellinit(pari.ellfromj(pari.Mod(j, p)))
+    a = int(pari.ellap(E))
+    trace_of_j[j] = abs(a)          # j קובע את העקום עד טוויסט, וטוויסט הופך את הסימן
+edges = []
+for l in [2, 3, 5, 7, 11, 13]:
+    Phi = pari.polmodular(l)        # הפולינום המודולרי Phi_l(x, y)
+    for j in J:
+        f = pari.subst(Phi, 'x', pari.Mod(j, p))
+        for r in pari.polrootsmod(f, p):
+            if int(pari.lift(r)) in trace_of_j:
+                edges.append((j, int(pari.lift(r))))
+bad = [(u, w) for u, w in edges if trace_of_j[u] != trace_of_j[w] ]
+print("p =", p, "; isogeny edges of degree 2,3,5,7,11,13:", len(edges), "; edges between different |a_p|:", len(bad))
+# רכיבי קשירות בכל מחלקת עקבה
+parent = list(range(p))
+def find(x):
+    while parent[x] != x:
+        parent[x] = parent[parent[x] ]; x = parent[x]
+    return x
+for u, w in edges: parent[find(u)] = find(w)
+classes = {}
+for j in J: classes.setdefault(trace_of_j[j], set()).add(find(j))
+print("number of |a_p| classes:", len(classes), "; classes split into >1 component:",
+      [t for t, c in classes.items() if len(c) > 1])
+
+# 2. הניסוח החזק מעל F_q: סדר הקוטב של זטא שווה לדרגת NS. עבור X = E x E,
+#    ערכי פרובניוס על H^2 הם q, q ו-alpha_i alpha_j. סופרים כמה מהם שווים ל-q
+#    (ריבוי השורש של P_2 ב-T = 1/q) ומשווים ל-2 + rank End_{F_q}(E).
+def P2(a, q):
+    T = pari('T')
+    # alpha1^2, alpha2^2 הם שורשי x^2 - (a^2 - 2q)x + q^2, ו-alpha1 alpha2 = q (פעמיים)
+    return (1 - q*T)**4 * (1 - (a*a - 2*q)*T + q*q*T**2)
+def mult_at(P, q):
+    T = pari('T'); m = 0
+    while pari.subst(P, 'T', pari('1/%d' % q)) == 0:
+        P = pari.divrem(P, 1 - q*T)[0]; m += 1
+    return m
+for (a, q, endrank, label) in [(5, 103, 2, "ordinary over F_103"),
+                              (0, 103, 2, "supersingular over F_103 (a=0)"),
+                              (-2*103, 103**2, 4, "same curve over F_103^2 (a=-2*103)")]:
+    print(label, ": pole order =", mult_at(P2(a, q), q), "; 2 + rank End =", 2 + endrank)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p = 103 ; isogeny edges of degree 2,3,5,7,11,13: 594 ; edges between different |a_p|: 0
+number of |a_p| classes: 21 ; classes split into >1 component: []
+ordinary over F_103 : pole order = 4 ; 2 + rank End = 4
+supersingular over F_103 (a=0) : pole order = 4 ; 2 + rank End = 4
+same curve over F_103^2 (a=-2*103) : pole order = 6 ; 2 + rank End = 6
+</pre></div>
+
+== ראו גם ==
+* [[השערת הודג']]
+* [[השערות וייל]]
+* [[מודול טייט]]
+* [[איזוגניה]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">J. Tate, Algebraic cycles and poles of zeta functions, in: Arithmetical Algebraic Geometry (Purdue, 1963), Harper & Row, 1965, 93–110.</span>
+* <span dir="ltr">J. Tate, Endomorphisms of abelian varieties over finite fields, Inventiones Mathematicae 2 (1966), 134–144.</span>
+* <span dir="ltr">J. Tate, Conjectures on algebraic cycles in ℓ-adic cohomology, in: Motives, Proceedings of Symposia in Pure Mathematics 55, AMS, 1994, 71–83.</span>
+* <span dir="ltr">G. Faltings, Endlichkeitssätze für abelsche Varietäten über Zahlkörpern, Inventiones Mathematicae 73 (1983), 349–366.</span>
+* <span dir="ltr">K. Madapusi Pera, The Tate conjecture for K3 surfaces in odd characteristic, Inventiones Mathematicae 201 (2015), 625–668.</span>
+* <span dir="ltr">B. Totaro, Recent progress on the Tate conjecture, Bulletin of the AMS 54 (2017), 575–590.</span>
+* <span dir="ltr">J. S. Milne, The Tate and standard conjectures for certain abelian varieties, arXiv:2112.12815.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה אריתמטית]]
+[[קטגוריה:השערות]]

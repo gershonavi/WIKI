@@ -912,7 +912,7 @@ Additive number theory:
 - [x] Sexy primes
 - [x] Singmaster's conjecture
 - [x] Safe and Sophie Germain primes (קיים: ראשוני ז'רמן)
-- [ ] Tate conjecture
+- [x] Tate conjecture
 - [x] Wagstaff prime
 - [x] Wall–Sun–Sun prime
 - [x] Wolstenholme prime
