@@ -1,0 +1,84 @@
+ב[[מתמטיקה]], '''יריעת אלבנזה''' (באנגלית: '''Albanese variety''') <math>A(V)</math>, הקרויה על שם ג'אקומו אלבנזה, היא הכללה של יריעת היעקובי של עקום.
+
+== ניסוח מדויק ==
+יריעת אלבנזה של יריעה אלגברית פרויקטיבית חלקה <math>V</math> היא [[יריעה אבלית]] <math>\operatorname{Alb}(V)</math>, יחד עם מורפיזם <math>V \to \operatorname{Alb}(V)</math>, כך שכל מורפיזם מ-<math>V</math> ליריעה אבלית מתפרק באופן יחיד דרך המורפיזם הזה.{{הערה|ביחידות הזו צריך לקבע נקודת בסיס <math>v_0 \in V</math>: התכונה האוניברסלית היא לגבי מורפיזמים השולחים את <math>v_0</math> לאיבר היחידה, והפירוק הוא דרך הומומורפיזם של יריעות אבליות. בלי זה הפירוק יחיד רק עד כדי הזזה. הערך באנגלית אינו מציין זאת.}} עבור יריעות מרוכבות, אנדרה בלנשר הגדיר ב-1956 את יריעת אלבנזה באופן דומה, כמורפיזם מ-<math>V</math> לטורוס מרוכב <math>\operatorname{Alb}(V)</math>, כך שכל מורפיזם לטורוס מרוכב מתפרק באופן יחיד דרך ההעתקה הזו. (הטורוס המרוכב <math>\operatorname{Alb}(V)</math> אינו חייב להיות אלגברי במקרה הזה.)
+
+== תכונות ==
+עבור יריעות קהלר קומפקטיות, הממד של יריעת אלבנזה הוא מספר הודג' <math>h^{1,0}</math>, הממד של מרחב הדיפרנציאלים מהסוג הראשון על <math>V</math>, שעבור משטחים נקרא האי-רגולריות של המשטח. במונחים של תבניות דיפרנציאליות, כל 1-תבנית הולומורפית על <math>V</math> היא משיכה של 1-תבנית אינווריאנטית להזזות על יריעת אלבנזה, הבאה מהמרחב הקו-משיק ההולומורפי של <math>\operatorname{Alb}(V)</math> באיבר היחידה שלה. בדיוק כמו במקרה של עקומים, בחירה של נקודת בסיס על <math>V</math> (שממנה "מבצעים אינטגרציה", ראו [[אינטגרל אבלי]]) מגדירה מורפיזם אלבנזה
+:<math>V \to \operatorname{Alb}(V)</math>
+שדרכו נמשכות ה-1-תבניות. המורפיזם הזה יחיד עד כדי הזזה על יריעת אלבנזה. עבור יריעות מעל שדות ממאפיין חיובי, הממד של יריעת אלבנזה יכול להיות קטן ממספרי הודג' <math>h^{1,0}</math> ו-<math>h^{0,1}</math> (שאינם חייבים להיות שווים). כדי לראות את אי-השוויון לגבי <math>h^{0,1}</math>, נשים לב שיריעת אלבנזה דואלית ליריעת פיקאר, שהמרחב המשיק שלה באיבר היחידה הוא <math>H^1(X, \mathcal O_X)</math>.{{הערה|בערך באנגלית נכתב "כדי לראות את הראשון", כלומר את אי-השוויון לגבי <math>h^{1,0}</math>. אבל הטיעון דרך <math>H^1(X, \mathcal O_X)</math> נותן את החסם <math>\dim \operatorname{Alb}(X) \le h^{0,1}</math>, והחסם לגבי <math>h^{1,0}</math> הוא התוצאה של איגוסה שמוזכרת מיד אחר כך.}} העובדה ש-<math>\dim \operatorname{Alb}(X) \le h^{1,0}</math> היא תוצאה של ג'וניצ'י איגוסה.{{הערה|<span dir="ltr">J.-I. Igusa, A fundamental inequality in the theory of Picard varieties, Proceedings of the National Academy of Sciences 41 (1955), 317–320.</span>|כיווון=שמאל}}
+
+== משפט רויטמן ==
+אם שדה הבסיס <math>k</math> סגור אלגברית, אפשר להראות שהעתקת אלבנזה <math>V \to \operatorname{Alb}(V)</math> מתפרקת דרך הומומורפיזם של חבורות (הנקרא גם הוא העתקת אלבנזה)
+:<math>CH_0(V) \to \operatorname{Alb}(V)(k)</math>
+מחבורת צ'או של מחזורים 0-ממדיים על <math>V</math> לחבורת הנקודות הרציונליות של <math>\operatorname{Alb}(V)</math>, שהיא חבורה אבלית משום ש-<math>\operatorname{Alb}(V)</math> יריעה אבלית.
+
+משפט רויטמן, שהוצג על ידי א. א. רויטמן ב-1980,{{הערה|<span dir="ltr">A. A. Rojtman, The torsion of the group of 0-cycles modulo rational equivalence, Annals of Mathematics 111 (1980), 553–569.</span>|כיווון=שמאל}} קובע שעבור <math>l</math> זר למאפיין של <math>k</math>, העתקת אלבנזה משרה איזומורפיזם על תתי-החבורות של איברים מסדר <math>l</math>. ההגבלה על כך שסדר הפיתול זר למאפיין הוסרה זמן קצר אחר כך על ידי מילן: תת-חבורת הפיתול של <math>CH_0(X)</math> ותת-חבורת הפיתול של הנקודות של יריעת אלבנזה של <math>X</math> מעל <math>k</math> מתלכדות.
+
+אחרי הופעת הקוהומולוגיה המוטיבית, כשמחליפים את חבורת צ'או בהומולוגיה הסינגולרית האלגברית של סוסלין–ווֹבוֹדסקי, התקבל משפט רויטמן וגם נוסח מחדש במסגרת המוטיבית. למשל, תוצאה דומה מתקיימת ליריעות קוואזי-פרויקטיביות לא סינגולריות. גרסאות נוספות של משפט רויטמן ידועות לסכמות נורמליות. הניסוחים הכלליים ביותר של משפט רויטמן (ההומולוגי, הקוהומולוגי, ושל בורל–מור) כוללים את קומפלקס אלבנזה המוטיבי <math>\operatorname{LAlb}(V)</math>, והוכחו על ידי לוקה ברביירי-ויאלה וברונו קאן.
+
+== הקשר ליריעת פיקאר ==
+יריעת אלבנזה דואלית ליריעת פיקאר (הרכיב הקשיר של האפס בסכמת פיקאר המסווגת אלומות הפיכות על <math>V</math>, עם המבנה המצומצם):
+:<math>\operatorname{Alb} V = (\operatorname{Pic}^0 V)^\vee.</math>
+עבור עקומים אלגבריים, משפט אבל–יעקובי גורר שיריעת אלבנזה ויריעת פיקאר איזומורפיות.
+
+== קוד ==
+עבור עקום <math>C</math>, יריעת אלבנזה היא היעקוביאן, והעתקת אלבנזה מזהה את החלק ממעלה 0 של <math>CH_0(C)</math> עם <math>\operatorname{Alb}(C)(k)</math>. מעל <math>k = \mathbb F_q</math> אפשר לבדוק זאת בספירה, עבור שלושה עקומים מגנוס 2. בצד של חבורת צ'או: מהמספרים של נקודות סגורות מכל מעלה סופרים את המחזורים האפקטיביים ממעלה <math>n</math>; לפי משפט רימן–רוך, עבור <math>n \ge 2g - 1</math> מספרם <math>A_n = h\,(q^{n-g+1} - 1)/(q - 1)</math>, כאשר <math>h = \#CH_0(C)^0</math>. בצד של אלבנזה: <math>\#J(\mathbb F_q) = P(1)</math>, כאשר <math>P</math> הפולינום האופייני של פרובניוס, ש-PARI מחשב. שני המספרים מתלכדים.
+<div dir="ltr"><pre>
+# For a curve C the Albanese variety is the Jacobian, and the Albanese map identifies the degree-0 part of CH_0(C)
+# (divisor classes of degree 0) with Alb(C)(k).  Over k = F_q this can be checked by counting:
+#  * Chow side: from the numbers of closed points, count effective 0-cycles of degree n; by Riemann-Roch, for
+#    n >= 2g - 1 their number is  A_n = h (q^(n-g+1) - 1)/(q - 1),  h = #CH_0(C)^0;
+#  * Albanese side: #Alb(C)(F_q) = #J(F_q) = P(1), P the characteristic polynomial of Frobenius on H^1 (degree 2g).
+from cypari2 import Pari
+pari = Pari()
+
+def closed_point_counts(f, q, nmax):
+    """numbers of closed points of each degree <= nmax on the smooth projective model of y^2 = f(x), deg f = 5"""
+    N = []
+    for n in range(1, nmax + 1):
+        g = pari.ffgen(q ** n, 'a'); r = pari.ffprimroot(g)
+        cnt, x = 1, 0 * g                                    # one point at infinity (deg f odd)
+        for i in range(q ** n):
+            v = pari.subst(f, 'x', x)
+            cnt += 1 if v == 0 else (2 if pari.issquare(v) else 0)
+            x = r ** i
+        N.append(cnt)
+    # Moebius inversion: #closed points of degree d
+    mob = lambda m: int(pari.moebius(m))
+    return [sum(mob(d // e) * N[e - 1] for e in range(1, d + 1) if d % e == 0) // d for d in range(1, nmax + 1)]
+
+def effective_cycles(P, n):
+    """number of effective 0-cycles of degree n, given P[d-1] closed points of degree d"""
+    ser = [1] + [0] * n
+    for d, cnt in enumerate(P, start=1):
+        for _ in range(cnt):                               # multiply by 1/(1 - t^d)
+            for k in range(d, n + 1):
+                ser[k] += ser[k - d]
+    return ser[n]
+
+for q, f in ((7, "x^5 + 3*x + 1"), (11, "x^5 + x^3 + 2*x + 5"), (13, "x^5 - x + 4")):
+    F = pari(f) * pari.Mod(1, q)
+    g = 2
+    P = closed_point_counts(pari(f), q, 2 * g - 1)
+    A = effective_cycles(P, 2 * g - 1)
+    h_chow = A * (q - 1) // (q ** g - 1)
+    charpoly = pari.hyperellcharpoly(F)
+    print("q=%d, y^2 = %s: closed points of degree 1..3: %s; A_3 = %d -> #CH_0^0 = %d;  P(T) = %s, #J(F_q) = P(1) = %d"
+          % (q, f, P, A, h_chow, charpoly, int(pari.subst(charpoly, 'x', 1))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+q=7, y^2 = x^5 + 3*x + 1: closed points of degree 1..3: [11, 22, 120]; A_3 = 648 -> #CH_0^0 = 81;  P(T) = x^4 + 3*x^3 + 7*x^2 + 21*x + 49, #J(F_q) = P(1) = 81
+q=11, y^2 = x^5 + x^3 + 2*x + 5: closed points of degree 1..3: [21, 51, 410]; A_3 = 3252 -> #CH_0^0 = 271;  P(T) = x^4 + 9*x^3 + 41*x^2 + 99*x + 121, #J(F_q) = P(1) = 271
+q=13, y^2 = x^5 - x + 4: closed points of degree 1..3: [17, 88, 727]; A_3 = 3192 -> #CH_0^0 = 228;  P(T) = x^4 + 3*x^3 + 16*x^2 + 39*x + 169, #J(F_q) = P(1) = 228
+</pre></div>
+
+== ראו גם ==
+* [[יריעה אבלית]]
+* [[אינטגרל אבלי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

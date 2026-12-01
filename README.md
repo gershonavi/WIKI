@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1248)
+## ערכים (1249)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -266,6 +266,7 @@
 * [היפר-משטח של קובל](pages/%D7%94%D7%99%D7%A4%D7%A8-%D7%9E%D7%A9%D7%98%D7%97%20%D7%A9%D7%9C%20%D7%A7%D7%95%D7%91%D7%9C.md) – Coble hypersurface
 * [השערת הפיתול](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%A4%D7%99%D7%AA%D7%95%D7%9C.md) – Torsion conjecture
 * [זהות הטריסקנט של פיי](pages/%D7%96%D7%94%D7%95%D7%AA%20%D7%94%D7%98%D7%A8%D7%99%D7%A1%D7%A7%D7%A0%D7%98%20%D7%A9%D7%9C%20%D7%A4%D7%99%D7%99.md) – Fay's trisecant identity
+* [יריעת אלבנזה](pages/%D7%99%D7%A8%D7%99%D7%A2%D7%AA%20%D7%90%D7%9C%D7%91%D7%A0%D7%96%D7%94.md) – Albanese variety
 * [יריעת סיבים של קוגה](pages/%D7%99%D7%A8%D7%99%D7%A2%D7%AA%20%D7%A1%D7%99%D7%91%D7%99%D7%9D%20%D7%A9%D7%9C%20%D7%A7%D7%95%D7%92%D7%94.md) – Kuga fiber variety
 * [יריעת קומר](pages/%D7%99%D7%A8%D7%99%D7%A2%D7%AA%20%D7%A7%D7%95%D7%9E%D7%A8.md) – Kummer variety
 * [כפל מרוכב של יריעות אבליות](pages/%D7%9B%D7%A4%D7%9C%20%D7%9E%D7%A8%D7%95%D7%9B%D7%91%20%D7%A9%D7%9C%20%D7%99%D7%A8%D7%99%D7%A2%D7%95%D7%AA%20%D7%90%D7%91%D7%9C%D7%99%D7%95%D7%AA.md) – Complex multiplication of abelian varieties

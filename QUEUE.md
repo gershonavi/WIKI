@@ -983,7 +983,7 @@ Additive number theory:
 - [x] Zech's logarithm
 - [ ] Alpöge's proof of the Riemann hypothesis
 - [x] Abelian integral
-- [ ] Albanese variety
+- [x] Albanese variety
 - [x] Appell–Humbert theorem
 - [ ] Arithmetic of abelian varieties
 - [ ] Bogomolov conjecture
