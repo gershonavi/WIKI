@@ -1335,7 +1335,7 @@
 * [משפט דדקינד–קומר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%93%D7%93%D7%A7%D7%99%D7%A0%D7%93%E2%80%93%D7%A7%D7%95%D7%9E%D7%A8.md) – Dedekind–Kummer theorem
 * [משפט היחידות של שינטני](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A9%D7%99%D7%A0%D7%98%D7%A0%D7%99.md) – Shintani's unit theorem
 * [משפט הרמיט–מינקובסקי](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%94%D7%A8%D7%9E%D7%99%D7%98%E2%80%93%D7%9E%D7%99%D7%A0%D7%A7%D7%95%D7%91%D7%A1%D7%A7%D7%99.md) – Hermite–Minkowski theorem
-* [משפט נויקירך–אוצ'ידה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A0%D7%95%D7%99%D7%A7%D7%99%D7%A8%D7%9A%E2%80%93%D7%90%D7%95%D7%A6%27%D7%99%D7%93%D7%94.md)
+* [משפט נויקירך–אוצ'ידה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A0%D7%95%D7%99%D7%A7%D7%99%D7%A8%D7%9A%E2%80%93%D7%90%D7%95%D7%A6%27%D7%99%D7%93%D7%94.md) – Neukirch–Uchida theorem
 * [משפט סטארק–הגנר](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A1%D7%98%D7%90%D7%A8%D7%A7%E2%80%93%D7%94%D7%92%D7%A0%D7%A8.md) – Stark–Heegner theorem
 * [משפט פרו–וושינגטון](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A4%D7%A8%D7%95%E2%80%93%D7%95%D7%95%D7%A9%D7%99%D7%A0%D7%92%D7%98%D7%95%D7%9F.md) – Ferrero–Washington theorem
 * [משפט צ'בוטרב על שורשי יחידה](pages/%D7%9E%D7%A9%D7%A4%D7%98%20%D7%A6%27%D7%91%D7%95%D7%98%D7%A8%D7%91%20%D7%A2%D7%9C%20%D7%A9%D7%95%D7%A8%D7%A9%D7%99%20%D7%99%D7%97%D7%99%D7%93%D7%94.md) – Chebotarev theorem on roots of unity
