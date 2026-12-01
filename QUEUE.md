@@ -950,7 +950,7 @@ Additive number theory:
 - [x] Undulating number
 - [x] Yamamoto's reciprocity law
 - [x] Chebotarev theorem on roots of unity
-- [ ] Ferrero–Washington theorem
+- [x] Ferrero–Washington theorem
 - [x] Gross–Koblitz formula
 - [x] Hasse–Arf theorem
 - [x] Hermite–Minkowski theorem

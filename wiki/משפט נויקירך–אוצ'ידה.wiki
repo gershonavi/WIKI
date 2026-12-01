@@ -1,0 +1,67 @@
+ב[[מתמטיקה]], '''משפט נויקירך–אוצ'ידה''' (באנגלית: '''Neukirch–Uchida theorem''') מראה ש[[שדה מספרים]] נקבע, עד כדי איזומורפיזם, על ידי חבורת גלואה המוחלטת שלו.{{הערה|בערך באנגלית נכתב שהמשפט מראה ש"כל הבעיות" על שדות מספרים אלגבריים ניתנות לרדוקציה לבעיות על חבורות גלואה המוחלטות שלהם. זו הגזמה: המשפט מראה שהשדה, ואיזומורפיזמים בין שדות, נקבעים על ידי החבורה, אבל אינו נותן דרך לתרגם כל שאלה על השדה לשאלה על החבורה.}} יורגן נויקירך הראה ששני שדות מספרים בעלי אותה חבורת גלואה מוחלטת הם איזומורפיים,{{הערה|נויקירך הוכיח זאת ב-1969 עבור שדות שהם הרחבות גלואה של <math>\mathbb Q</math>. את המקרה הכללי השלימו אוצ'ידה ואיוואסאווה בשנות ה-70.}}{{הערה|<span dir="ltr">J. Neukirch, Kennzeichnung der p-adischen und der endlichen algebraischen Zahlkörper, Inventiones Mathematicae 6 (1969), 296–314.</span>|כיווון=שמאל}} וקוג'י אוצ'ידה חיזק זאת כשהוכיח את השערת נויקירך, שאוטומורפיזמים של שדה המספרים מתאימים לאוטומורפיזמים החיצוניים של חבורת גלואה המוחלטת שלו.{{הערה|<span dir="ltr">K. Uchida, Isomorphisms of Galois groups, Journal of the Mathematical Society of Japan 28 (1976), 617–620.</span>|כיווון=שמאל}} פלוריאן פופ הרחיב את התוצאה לשדות אינסופיים הנוצרים סופית מעל שדות ראשוניים.
+
+משפט נויקירך–אוצ'ידה הוא אחת התוצאות היסודיות של הגאומטריה האנבלית, שעיקר עניינה הוא רדוקציה של תכונות של עצמים גאומטריים לתכונות של החבורות היסודיות שלהם, בתנאי שהחבורות היסודיות האלה רחוקות מספיק מלהיות אבליות.
+
+== ניסוח ==
+יהיו <math>K_1, K_2</math> שני שדות מספרים, עם סגורים אלגבריים <math>\bar K_1, \bar K_2</math>. לכל איזומורפיזם
+:<math>\phi: \operatorname{Gal}(\bar K_1/K_1) \to \operatorname{Gal}(\bar K_2/K_2)</math>
+של חבורות גלואה מוחלטות, כחבורות טופולוגיות ביחס לטופולוגיית קרול, יש איזומורפיזם שדות יחיד <math>\sigma: \bar K_1 \to \bar K_2</math> כך ש-
+:<math>\sigma(K_1) = K_2</math>
+ו-
+:<math>\phi(g) = \sigma \circ g \circ \sigma^{-1}</math>
+לכל <math>g \in \operatorname{Gal}(\bar K_1/K_1)</math>.
+
+בפרט, עבור שדות מספרים <math>K_1, K_2</math>, שני התנאים הבאים שקולים:
+* <math>\operatorname{Gal}(\bar K_1/K_1) \cong \operatorname{Gal}(\bar K_2/K_2)</math>
+* <math>K_1 \cong K_2</math>
+
+== קוד ==
+המשפט דורש את כל חבורת גלואה המוחלטת, ולא רק את אופן הפירוק של הראשוניים. הקוד מראה את זה בדוגמה של פרליס: השדות <math>\mathbb Q(\sqrt[8]{3})</math> ו-<math>\mathbb Q(\sqrt[8]{48})</math> אינם איזומורפיים, אבל הם "שקולים אריתמטית": כל ראשוני מתפרק בהם באותו אופן, ולכן יש להם אותה [[פונקציית זטא של דדקינד]]. לפי משפט נויקירך–אוצ'ידה, חבורות גלואה המוחלטות שלהם אינן איזומורפיות. עבור שדות שהם הרחבות גלואה של <math>\mathbb Q</math>, אופן הפירוק של הראשוניים כבר קובע את השדה (משפט באואר), וזו נקודת המוצא של ההוכחה של נויקירך.
+<div dir="ltr"><pre>
+# Why Neukirch-Uchida needs the whole absolute Galois group: K1 = Q(3^(1/8)) and K2 = Q(48^(1/8)) (Perlis's example)
+# are arithmetically equivalent -- every prime splits in them in the same way, so they have the same Dedekind zeta
+# function -- and yet they are not isomorphic.  By Neukirch-Uchida their absolute Galois groups are therefore not
+# isomorphic either.  (For fields that are Galois over Q, the splitting data already determine the field: Bauer's theorem.)
+from cypari2 import Pari
+pari = Pari()
+f1, f2 = pari("x^8 - 3"), pari("x^8 - 48")
+K1, K2 = pari.nfinit(f1), pari.nfinit(f2)
+print("discriminants:", pari.nfdisc(f1), pari.nfdisc(f2))
+print("isomorphic?", "yes" if pari.nfisisom(K1, K2) else "no")
+
+def splitting(K, p):
+    return sorted((int(P[3]), int(P[2])) for P in pari.idealprimedec(K, p))   # (residue degree f, ramification e)
+
+same, total = 0, 0
+for p in pari.primes(400):
+    p = int(p)
+    total += 1
+    same += splitting(K1, p) == splitting(K2, p)
+print("primes p <= %d with the same decomposition (f, e) in K1 and K2: %d of %d" % (p, same, total))
+for p in (2, 3, 7, 17, 41, 73):
+    print("  p = %-3d  K1: %s   K2: %s" % (p, splitting(K1, p), splitting(K2, p)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+discriminants: -36691771392 -36691771392
+isomorphic? no
+primes p <= 2741 with the same decomposition (f, e) in K1 and K2: 400 of 400
+  p = 2    K1: [(1, 8)]   K2: [(1, 8)]
+  p = 3    K1: [(1, 8)]   K2: [(1, 8)]
+  p = 7    K1: [(2, 1), (2, 1), (2, 1), (2, 1)]   K2: [(2, 1), (2, 1), (2, 1), (2, 1)]
+  p = 17   K1: [(8, 1)]   K2: [(8, 1)]
+  p = 41   K1: [(8, 1)]   K2: [(8, 1)]
+  p = 73   K1: [(4, 1), (4, 1)]   K2: [(4, 1), (4, 1)]
+</pre></div>
+
+== ראו גם ==
+* [[חבורת גלואה]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, 2nd ed., Springer, 2008, chapter XII.</span>
+* <span dir="ltr">F. Pop, On Grothendieck's conjecture of birational anabelian geometry, Annals of Mathematics 139 (1994), 145–182.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]

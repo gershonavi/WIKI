@@ -1,0 +1,109 @@
+ב[[קוהומולוגיית גלואה]], '''דואליות טייט מקומית''' (באנגלית: '''local Tate duality'''), או בקיצור '''דואליות מקומית''', היא דואליות של מודולי גלואה עבור חבורת גלואה המוחלטת של [[שדה מקומי]] לא ארכימדי. היא קרויה על שם ג'ון טייט, שהוכיח אותה לראשונה. הדואליות מראה שהדואלי של מודול גלואה כזה הוא תאום טייט של הדואלי הלינארי הרגיל. הדואלי החדש הזה נקרא '''הדואלי (המקומי) של טייט'''.
+
+דואליות מקומית, יחד עם נוסחת אוילר המקומית של טייט, נותנות כלים גמישים לחישוב קוהומולוגיית גלואה של שדות מקומיים.
+
+== ניסוח ==
+יהי <math>K</math> שדה מקומי לא ארכימדי, <math>K^s</math> סגור ספרבילי של <math>K</math>, ו-<math>G_K = \operatorname{Gal}(K^s/K)</math> חבורת גלואה המוחלטת של <math>K</math>.
+
+=== מודולים סופיים ===
+נסמן ב-<math>\mu</math> את מודול גלואה של כל שורשי היחידה ב-<math>K^s</math>. עבור <math>G_K</math>-מודול סופי <math>A</math> שסדרו זר למאפיין של <math>K</math>, הדואלי של טייט של <math>A</math> מוגדר כ-
+:<math>A' = \operatorname{Hom}(A, \mu)</math>
+(כלומר, תאום טייט של הדואלי הרגיל <math>A^*</math>). נסמן ב-<math>H^i(K, A)</math> את הקוהומולוגיה של החבורה <math>G_K</math> עם מקדמים ב-<math>A</math>. המשפט קובע שהזיווג
+:<math>H^i(K, A) \times H^{2-i}(K, A') \to H^2(K, \mu) = \mathbb Q/\mathbb Z</math>
+הנתון על ידי מכפלת הכוס מגדיר דואליות בין <math>H^i(K, A)</math> ל-<math>H^{2-i}(K, A')</math> עבור <math>i = 0, 1, 2</math>. מאחר שלחבורה <math>G_K</math> יש ממד קוהומולוגי 2, חבורות הקוהומולוגיה הגבוהות יותר מתאפסות.
+
+=== הצגות p-אדיות ===
+יהי <math>p</math> ראשוני, ונסמן ב-<math>\mathbb Q_p(1)</math> את התו הציקלוטומי ה-<math>p</math>-אדי של <math>G_K</math>, כלומר <math>T_p(\mu) \otimes_{\mathbb Z_p} \mathbb Q_p</math>, כאשר <math>T_p(\mu)</math> הוא מודול טייט של <math>\mu</math>.{{הערה|בערך באנגלית נכתב ש-<math>\mathbb Q_p(1)</math> הוא מודול טייט של <math>\mu</math>. מודול טייט הוא <math>\mathbb Z_p(1) = \varprojlim \mu_{p^n}</math>, ו-<math>\mathbb Q_p(1)</math> מתקבל ממנו בטנזור עם <math>\mathbb Q_p</math>.}} הצגה <math>p</math>-אדית של <math>G_K</math> היא הצגה רציפה
+:<math>\rho: G_K \to \mathrm{GL}(V)</math>
+כאשר <math>V</math> מרחב וקטורי ממד סופי מעל <math>\mathbb Q_p</math>. הדואלי של טייט של <math>V</math> מוגדר כ-
+:<math>V' = \operatorname{Hom}(V, \mathbb Q_p(1))</math>
+(כלומר, תאום טייט של הדואלי הרגיל <math>V^* = \operatorname{Hom}(V, \mathbb Q_p)</math>). כאן <math>H^i(K, V)</math> היא הקוהומולוגיה הרציפה של <math>G_K</math> עם מקדמים ב-<math>V</math>. דואליות טייט המקומית עבור <math>V</math> אומרת שמכפלת הכוס משרה זיווג
+:<math>H^i(K, V) \times H^{2-i}(K, V') \to H^2(K, \mathbb Q_p(1)) = \mathbb Q_p</math>
+שהוא דואליות בין <math>H^i(K, V)</math> ל-<math>H^{2-i}(K, V')</math> עבור <math>i = 0, 1, 2</math>. גם כאן, חבורות הקוהומולוגיה הגבוהות מתאפסות.
+
+== קוד ==
+הקוד בודק את הדואליות עבור <math>K = \mathbb Q_p</math> ו-<math>A = \mathbb Z/n</math>, שהדואלי של טייט שלו הוא <math>\mu_n</math>. לפי הדואליות, <math>|H^2(K, \mathbb Z/n)| = |\mu_n(\mathbb Q_p)|</math>, ולפי תורת שדות המחלקות המקומית, <math>H^1(K, \mathbb Z/n) = \operatorname{Hom}(\mathbb Q_p^\times/\mathbb Q_p^{\times n}, \mathbb Z/n)</math>. הקוד מוודא את נוסחת אוילר של טייט <math>|H^0||H^2|/|H^1| = |n|_p</math>, ובודק שעבור <math>n = 2</math> זיווג מכפלת הכוס על <math>H^1</math>, שהוא [[סמל הילברט]], אינו מנוון על <math>\mathbb Q_p^\times/\mathbb Q_p^{\times 2}</math>.
+<div dir="ltr"><pre>
+# Local Tate duality over K = Q_p for A = Z/n, whose Tate dual is A' = mu_n.
+#  * H^0(K, Z/n) = Z/n;   H^2(K, Z/n) is dual to H^0(K, mu_n) = mu_n(Q_p);
+#  * H^1(K, Z/n) = Hom(G_K, Z/n) = Hom(Q_p^* / Q_p^*n, Z/n) by local class field theory.
+# Tate's Euler characteristic formula: |H^0| |H^2| / |H^1| = |n|_p.
+# For n = 2 the cup-product pairing H^1(K, mu_2) x H^1(K, mu_2) -> H^2(K, mu_2) = Z/2 is the Hilbert symbol,
+# and duality says that it is a perfect pairing on Q_p^*/Q_p^*2.
+from math import gcd
+from cypari2 import Pari
+pari = Pari()
+
+def units_mod_nth_powers(p, n, k):
+    """|(Z/p^k)^* / ((Z/p^k)^*)^n|, which equals |Z_p^* / Z_p^*n| when k is large enough"""
+    m = p ** k
+    units = [u for u in range(1, m) if u % p]
+    return len(units) // len({pow(u, n, m) for u in units})
+
+def vp(x, p):
+    c = 0
+    while x % p == 0: x //= p; c += 1
+    return c
+
+print("p   n   |H^0|  |H^2|=|mu_n(Q_p)|  |H^1|=|Q_p^*/n|  |H^0||H^2|/|H^1|  |n|_p")
+for p in (2, 3, 5, 7):
+    for n in (2, 3, 4, 6, 8, 9):
+        h0 = n
+        h2 = gcd(n, 2) if p == 2 else gcd(n, p - 1)
+        h1 = n * units_mod_nth_powers(p, n, 3 * vp(n, p) + 3)        # Q_p^* = p^Z x Z_p^*
+        print("%-3d %-3d %-6d %-19d %-16d %-17s 1/%d" % (p, n, h0, h2, h1, "1/%d" % (h1 // (h0 * h2)), p ** vp(n, p)))
+
+print()
+for p in (2, 3, 5):
+    u = 5 if p == 2 else next(a for a in range(2, p) if pari.kronecker(a, p) == -1)
+    reps = [1, u, p, u * p] if p != 2 else [s * a for s in (1, 2) for a in (1, -1, 5, -5)]
+    M = [[0 if int(pari.hilbert(a, b, p)) == 1 else 1 for b in reps] for a in reps]
+    rank = int(pari.matrank(pari.Mod(1, 2) * pari.matrix(len(reps), len(reps), [x for row in M for x in row])))
+    dim = len(reps).bit_length() - 1                      # Q_p^*/Q_p^*2 is an F_2-vector space of this dimension
+    print("p=%d: Q_p^*/Q_p^*2 = %s (dimension %d over F_2), rank of the Hilbert-symbol pairing = %d -> %s"
+          % (p, reps, dim, rank, "perfect" if rank == dim else "degenerate"))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p   n   |H^0|  |H^2|=|mu_n(Q_p)|  |H^1|=|Q_p^*/n|  |H^0||H^2|/|H^1|  |n|_p
+2   2   2      2                   8                1/2               1/2
+2   3   3      1                   3                1/1               1/1
+2   4   4      2                   32               1/4               1/4
+2   6   6      2                   24               1/2               1/2
+2   8   8      2                   128              1/8               1/8
+2   9   9      1                   9                1/1               1/1
+3   2   2      2                   4                1/1               1/1
+3   3   3      1                   9                1/3               1/3
+3   4   4      2                   8                1/1               1/1
+3   6   6      2                   36               1/3               1/3
+3   8   8      2                   16               1/1               1/1
+3   9   9      1                   81               1/9               1/9
+5   2   2      2                   4                1/1               1/1
+5   3   3      1                   3                1/1               1/1
+5   4   4      4                   16               1/1               1/1
+5   6   6      2                   12               1/1               1/1
+5   8   8      4                   32               1/1               1/1
+5   9   9      1                   9                1/1               1/1
+7   2   2      2                   4                1/1               1/1
+7   3   3      3                   9                1/1               1/1
+7   4   4      2                   8                1/1               1/1
+7   6   6      6                   36               1/1               1/1
+7   8   8      2                   16               1/1               1/1
+7   9   9      3                   27               1/1               1/1
+
+p=2: Q_p^*/Q_p^*2 = [1, -1, 5, -5, 2, -2, 10, -10] (dimension 3 over F_2), rank of the Hilbert-symbol pairing = 3 -> perfect
+p=3: Q_p^*/Q_p^*2 = [1, 2, 3, 6] (dimension 2 over F_2), rank of the Hilbert-symbol pairing = 2 -> perfect
+p=5: Q_p^*/Q_p^*2 = [1, 2, 5, 10] (dimension 2 over F_2), rank of the Hilbert-symbol pairing = 2 -> perfect
+</pre></div>
+
+== ראו גם ==
+* [[דואליות טייט]], גרסה גלובלית (עבור שדות גלובליים)
+
+== לקריאה נוספת ==
+* <span dir="ltr">K. Rubin, Euler Systems, Annals of Mathematics Studies 147, Princeton University Press, 2000.</span>
+* <span dir="ltr">J.-P. Serre, Galois Cohomology, Springer, 2002.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:קוהומולוגיית גלואה]]
