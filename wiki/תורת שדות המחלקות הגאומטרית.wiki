@@ -1,0 +1,87 @@
+ב[[מתמטיקה]], '''תורת שדות המחלקות הגאומטרית''' (באנגלית: '''geometric class field theory''') היא הרחבה של תורת שדות המחלקות לעצמים גאומטריים ממימד גבוה יותר. באותו אופן שבו תורת שדות המחלקות מתארת את האבליזציה של חבורת גלואה של שדה מקומי או גלובלי, תורת שדות המחלקות הגאומטרית מתארת את ה[[חבורה יסודית|חבורה היסודית]] (האטאלית) המאובלת של סכמות ממימד גבוה יותר, במונחים של נתונים הקשורים למחזורים אלגבריים.{{הערה|<span dir="ltr">A. Schmidt, A survey on class field theory for varieties, in: S. Ballet, M. Perret, A. Zaytsev (eds.), Algorithmic Arithmetic, Geometry, and Coding Theory, Contemporary Mathematics 637, American Mathematical Society, 2015, 301–306.</span>|כיווון=שמאל}}
+
+המקרה הפשוט ביותר הוא של עקום חלק ופרויקטיבי <math>X</math> מעל שדה סופי <math>\mathbb F_q</math>. כאן ההרחבות האבליות הלא מסועפות של שדה הפונקציות מתוארות על ידי חבורת פיקאר: ההומומורפיזם ששולח נקודה סגורה לאיבר פרובניוס שלה משרה איזומורפיזם בין ההשלמה הפרו-סופית של <math>\operatorname{Pic}(X)</math> לבין <math>\pi_1^{\mathrm{ab}}(X)</math>. כאשר <math>X = E</math> [[עקום אליפטי]], האיזוגניה של לנג <math>R \mapsto \mathrm{Frob}(R) - R</math> היא כיסוי אבלי לא מסועף <math>E \to E</math> עם חבורת גלואה <math>E(\mathbb F_q)</math>, הפועלת בהזזות. לפי חוק ההדדיות, איבר פרובניוס של נקודה סגורה <math>P</math> ממעלה <math>k</math> פועל על הסיב מעליה כהזזה במחלקה של <math>P</math> בחבורת פיקאר, כלומר ב-<math>\operatorname{Tr}(P) = P + \mathrm{Frob}(P) + \dots + \mathrm{Frob}^{k-1}(P) \in E(\mathbb F_q)</math>.
+
+== קוד ==
+הקוד בודק את חוק ההדדיות עבור העקום <math>y^2 = x^3 + x + 3</math> מעל <math>\mathbb F_7</math>, שעבורו <math>E(\mathbb F_7) \cong \mathbb Z/6</math>. ראשית, לכל נקודה רציונלית <math>P</math> הוא מוצא את ה-<math>n</math> הקטן ביותר כך שלסיב של האיזוגניה של לנג מעל <math>P</math> יש נקודה מעל <math>\mathbb F_{7^n}</math>. לפי ההדדיות, זהו הסדר של <math>P</math> ב-<math>E(\mathbb F_7)</math>. שנית, הוא ממיין את הנקודות הסגורות ממעלה <math>k \le 6</math> לפי מחלקת פרובניוס שלהן <math>\operatorname{Tr}(P)</math>, ומראה שהן מתחלקות כמעט שווה בשווה בין ששת איברי החבורה, כפי שצופה [[משפט הצפיפות של צ'בוטרב]].
+<div dir="ltr"><pre>
+# Geometric class field theory for an elliptic curve E over F_p.  The Lang isogeny  L(R) = Frob(R) - R  is an unramified
+# abelian covering E -> E with Galois group E(F_p) (acting by translation).  Reciprocity says: the Frobenius of a
+# closed point P of degree k acts on the fibre L^-1(P) as translation by the class of P in Pic^0, which here is
+# Tr(P) = P + Frob(P) + ... + Frob^(k-1)(P) in E(F_p).  So the points over P have residue degree k * ord(Tr P).
+# 1) For the rational points P, compute directly over which F_(p^n), n | 6, the fibre L^-1(P) has points.
+# 2) For closed points of degree k, count them by Frobenius class Tr(P) (Chebotarev: roughly equal counts).
+from collections import Counter
+from cypari2 import Pari
+pari = Pari()
+p, a4, a6 = 7, 1, 3
+print("E: y^2 = x^3 + %d*x + %d over F_%d,  E(F_p) = Z/%s" % (a4, a6, p, int(pari.ellcard(pari.ellinit([a4, a6], p)))))
+
+def curve_points(n):
+    g = pari.ffgen(p ** n, 'a')
+    E = pari.ellinit([a4 * g ** 0, a6 * g ** 0])
+    r, pts, x = pari.ffprimroot(g), [], 0 * g
+    for i in range(p ** n):
+        rhs = x ** 3 + a4 * x + a6
+        if rhs == 0:
+            pts.append(pari([x, 0 * g]))
+        elif pari.issquare(rhs):
+            y = pari.sqrt(rhs)
+            pts += [pari([x, y]), pari([x, -y])]
+        x = r ** i
+    return g, E, pts
+
+O = pari([0])
+frob = lambda P, j=1: P if P == O else pari([P[0] ** (p ** j), P[1] ** (p ** j)])
+g6, E6, pts6 = curve_points(6)
+pts6.append(O)
+Ep = [P for P in pts6 if frob(P) == P]
+order = lambda P: next(m for m in range(1, 13) if pari.ellmul(E6, P, m) == O)
+first_n = {}
+for n in (1, 2, 3, 6):
+    for R in pts6:
+        if frob(R, n) == R:                                # R is defined over F_(p^n)
+            P = pari.ellsub(E6, frob(R), R)
+            first_n.setdefault(str(P), n)
+print("rational point P   order   smallest n with a point of L^-1(P) over F_(p^n)")
+for P in sorted(Ep, key=order):
+    print("  %-16s %-7d %d" % (str(P).replace(' ', ''), order(P), first_n[str(P)]))
+
+for k in range(1, 7):
+    g, E, pts = curve_points(k)
+    closed = [P for P in pts if all(frob(P, j) != P for j in range(1, k))] + ([O] if k == 1 else [])
+    def tr(P):
+        T, Q = O, P
+        for _ in range(k):
+            T, Q = pari.elladd(E, T, Q), frob(Q)
+        return str(T)
+    cnt = Counter(tr(P) for P in closed)
+    print("k=%d: %5d closed points of degree k, by Frobenius class in E(F_p): %s"
+          % (k, len(closed) // k, sorted(c // k for c in cnt.values())))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+E: y^2 = x^3 + 1*x + 3 over F_7,  E(F_p) = Z/6
+rational point P   order   smallest n with a point of L^-1(P) over F_(p^n)
+  [0]              1       1
+  [5,0]            2       2
+  [6,1]            3       3
+  [6,6]            3       3
+  [4,1]            6       6
+  [4,6]            6       6
+k=1:     6 closed points of degree k, by Frobenius class in E(F_p): [1, 1, 1, 1, 1, 1]
+k=2:    27 closed points of degree k, by Frobenius class in E(F_p): [4, 4, 4, 5, 5, 5]
+k=3:   124 closed points of degree k, by Frobenius class in E(F_p): [20, 20, 21, 21, 21, 21]
+k=4:   585 closed points of degree k, by Frobenius class in E(F_p): [95, 95, 95, 100, 100, 100]
+k=5:  3312 closed points of degree k, by Frobenius class in E(F_p): [552, 552, 552, 552, 552, 552]
+k=6: 19458 closed points of degree k, by Frobenius class in E(F_p): [3230, 3234, 3234, 3250, 3255, 3255]
+</pre></div>
+
+== ראו גם ==
+* [[חבורה יסודית]]
+* [[עקום אליפטי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה אלגברית]]

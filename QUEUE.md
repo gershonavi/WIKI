@@ -970,7 +970,7 @@ Additive number theory:
 - [x] Principal root of unity
 - [x] Salem number
 - [ ] Artin transfer (group theory)
-- [ ] Geometric class field theory
+- [x] Geometric class field theory
 - [ ] Non-abelian class field theory
 - [ ] Principalization (algebra)
 - [x] Quasi-finite field
