@@ -1,0 +1,81 @@
+ב[[מתמטיקה]], '''השערת מנין''' (באנגלית: '''Manin conjecture''') מתארת את ההתפלגות המשוערת של נקודות רציונליות על יריעה אלגברית ביחס ל[[פונקציית גובה]] מתאימה. היא הוצעה ב-1989 על ידי יורי מנין ושותפיו,{{הערה|<span dir="ltr">J. Franke, Y. I. Manin, Y. Tschinkel, Rational points of bounded height on Fano varieties, Inventiones Mathematicae 95 (1989), 421–435.</span>|כיווון=שמאל}} כשיזמו תוכנית שמטרתה לתאר את התפלגות הנקודות הרציונליות על יריעות אלגבריות מתאימות.
+
+== ההשערה ==
+ההשערה המרכזית שלהם היא זו. תהי <math>V</math> יריעת פאנו המוגדרת מעל שדה מספרים <math>K</math>, תהי <math>H</math> פונקציית גובה ביחס למחלק האנטי-קנוני, ונניח ש-<math>V(K)</math> צפופה ב-<math>V</math> בטופולוגיית זריצקי. אז יש תת-קבוצה פתוחה לא ריקה <math>U \subset V</math> (בטופולוגיית זריצקי) כך שפונקציית המנייה של הנקודות ה-<math>K</math>-רציונליות בגובה חסום,
+:<math>N_{U,H}(B) = \#\{x \in U(K) : H(x) \le B\}, \qquad B \ge 1,</math>
+מקיימת
+:<math>N_{U,H}(B) \sim c\,B(\log B)^{\rho - 1}, \qquad B \to \infty.</math>
+כאן <math>\rho</math> היא הדרגה של חבורת פיקאר של <math>V</math>, ו-<math>c</math> קבוע חיובי, שקיבל מאוחר יותר פירוש משוער על ידי פייר.{{הערה|<span dir="ltr">E. Peyre, Hauteurs et mesures de Tamagawa sur les variétés de Fano, Duke Mathematical Journal 79 (1995), 101–218.</span>|כיווון=שמאל}} את הצורך בקבוצה הפתוחה <math>U</math> רואים כבר במשטחים קוביים: 27 הישרים על משטח קובי חלק (כמו המשטח הקובי האלכסוני של קלבש) מכילים "יותר מדי" נקודות רציונליות, ולכן מוציאים אותם.
+
+השערת מנין הוכחה למשפחות מיוחדות של יריעות, אבל עדיין פתוחה באופן כללי.
+
+== קוד ==
+הקוד בודק את ההשערה בשתי הדוגמאות הפשוטות ביותר, עם הגובה האנטי-קנוני. עבור הישר הפרויקטיבי <math>\mathbb P^1</math> (דרגת פיקאר 1), עם <math>H(a:b) = \max(|a|,|b|)^2</math>, מתקבל <math>N(B) \sim \tfrac{12}{\pi^2}B</math>, בלי גורם לוגריתמי. עבור <math>\mathbb P^1 \times \mathbb P^1</math> (דרגת פיקאר 2), עם מכפלת הגבהים, מתקבל <math>N(B) = \tfrac{144}{\pi^4}B\log B + c'B + \cdots</math>; ההתכנסות של <math>N(B)/(B\log B)</math> איטית, ולכן הקוד מראה גם שההפרש <math>(N - cB\log B)/B</math> מתייצב.
+<div dir="ltr"><pre>
+# Manin's conjecture for the simplest Fano varieties, with anticanonical height H.
+#  * P^1 (Picard rank 1): H(a:b) = max(|a|,|b|)^2, prediction N(B) ~ c B with c = 12/pi^2 (no log factor).
+#  * P^1 x P^1 (Picard rank 2): H = H_1 * H_2 (each squared max), prediction N(B) ~ c B log B with c = 144/pi^4.
+from math import gcd, pi, log, isqrt
+
+def phi_table(n):
+    ph = list(range(n + 1))
+    for p in range(2, n + 1):
+        if ph[p] == p:
+            for m in range(p, n + 1, p):
+                ph[m] -= ph[m] // p
+    return ph
+
+T_MAX = 10 ** 6
+ph = phi_table(T_MAX)
+# number of points of P^1(Q) with max(|a|,|b|) = k:  k = 1 gives 4 points (0:1),(1:0),(1:1),(1:-1); k >= 2 gives 4 phi(k)
+exact = [0] * (T_MAX + 1)
+exact[1] = 4
+for k in range(2, T_MAX + 1):
+    exact[k] = 4 * ph[k]
+cum = [0] * (T_MAX + 1)
+for k in range(1, T_MAX + 1):
+    cum[k] = cum[k - 1] + exact[k]
+# sanity check of the count against brute force for small k
+brute = sum(1 for a in range(-30, 31) for b in range(0, 31) if gcd(a, b) == 1 and (b > 0 or a == 1))
+print("points of P^1(Q) with max(|a|,|b|) <= 30: formula %d, brute force %d" % (cum[30], brute))
+
+print("\nP^1:  N(B) / B  ->  12/pi^2 = %.5f" % (12 / pi ** 2))
+for e in (4, 6, 8, 10, 12):
+    B = 10 ** e
+    print("  B = 10^%-2d  N(B) = %-14d N/B = %.5f" % (e, cum[isqrt(B)], cum[isqrt(B)] / B))
+
+print("\nP^1 x P^1:  N(B) / (B log B)  ->  144/pi^4 = %.5f  (slowly: lower-order term c' B)" % (144 / pi ** 4))
+for e in (4, 6, 8, 10, 12):
+    B = 10 ** e
+    r = isqrt(B)                                        # need H_1 H_2 <= B with H_i = h_i^2, i.e. h_1 h_2 <= sqrt(B)
+    N = sum(exact[h1] * cum[r // h1] for h1 in range(1, r + 1))
+    print("  B = 10^%-2d  N(B) = %-16d N/(B log B) = %.5f   (N - c B log B)/B = %.4f"
+          % (e, N, N / (B * log(B)), (N - 144 / pi ** 4 * B * log(B)) / B))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+points of P^1(Q) with max(|a|,|b|) <= 30: formula 1112, brute force 1112
+
+P^1:  N(B) / B  ->  12/pi^2 = 1.21585
+  B = 10^4   N(B) = 12176          N/B = 1.21760
+  B = 10^6   N(B) = 1216768        N/B = 1.21677
+  B = 10^8   N(B) = 121589944      N/B = 1.21590
+  B = 10^10  N(B) = 12158603016    N/B = 1.21586
+  B = 10^12  N(B) = 1215854209568  N/B = 1.21585
+
+P^1 x P^1:  N(B) / (B log B)  ->  144/pi^4 = 1.47830  (slowly: lower-order term c' B)
+  B = 10^4   N(B) = 192448           N/(B log B) = 2.08948   (N - c B log B)/B = 5.6291
+  B = 10^6   N(B) = 25746816         N/(B log B) = 1.86362   (N - c B log B)/B = 5.3233
+  B = 10^8   N(B) = 3254025856       N/(B log B) = 1.76651   (N - c B log B)/B = 5.3089
+  B = 10^10  N(B) = 393444859968     N/(B log B) = 1.70871   (N - c B log B)/B = 5.3053
+  B = 10^12  N(B) = 46152562778368   N/(B log B) = 1.67032   (N - c B log B)/B = 5.3056
+</pre></div>
+
+== ראו גם ==
+* [[פונקציית גובה]]
+* [[גאומטריה אריתמטית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה דיופנטית]]

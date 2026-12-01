@@ -900,7 +900,7 @@ Additive number theory:
 - [x] Fibonacci prime
 - [x] Gillies' conjecture
 - [x] Grothendieck–Katz p-curvature conjecture
-- [ ] Manin conjecture
+- [x] Manin conjecture
 - [x] Newman–Shanks–Williams prime
 - [x] Odd greedy expansion
 - [x] Palindromic prime
