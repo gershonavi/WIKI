@@ -1,0 +1,71 @@
+ב[[מתמטיקה]], '''אינטגרל אבלי''' (באנגלית: '''abelian integral'''), הקרוי על שם המתמטיקאי הנורווגי [[נילס הנריק אבל]], הוא אינטגרל במישור המרוכב מהצורה
+:<math>\int_{z_0}^z R(x, w)\,dx,</math>
+כאשר <math>R(x, w)</math> פונקציה רציונלית כלשהי של שני המשתנים <math>x</math> ו-<math>w</math>, הקשורים במשוואה
+:<math>F(x, w) = 0,</math>
+כאשר <math>F(x, w)</math> פולינום אי-פריק ב-<math>w</math>,
+:<math>F(x, w) \equiv \varphi_n(x)w^n + \cdots + \varphi_1(x)w + \varphi_0(x),</math>
+שהמקדמים שלו <math>\varphi_j(x)</math>, <math>j = 0, 1, \ldots, n</math>, הם פונקציות רציונליות של <math>x</math>. ערכו של אינטגרל אבלי תלוי לא רק בגבולות האינטגרציה, אלא גם במסלול שלאורכו מחשבים את האינטגרל; לכן הוא פונקציה רב-ערכית של <math>z</math>.
+
+אינטגרלים אבליים הם הכללה טבעית של [[אינטגרל אליפטי|אינטגרלים אליפטיים]], המתקבלים כאשר
+:<math>F(x, w) = w^2 - P(x),</math>
+ו-<math>P(x)</math> פולינום ממעלה 3 או 4. מקרה פרטי נוסף של אינטגרל אבלי הוא אינטגרל היפראליפטי, שבו <math>P(x)</math> בנוסחה שלעיל הוא פולינום ממעלה גדולה מ-4.
+
+== היסטוריה ==
+התורה של אינטגרלים אבליים החלה במאמר של אבל שפורסם ב-1841.{{הערה|<span dir="ltr">N. H. Abel, Mémoire sur une propriété générale d'une classe très étendue de fonctions transcendantes, Mémoires présentés par divers savants à l'Académie Royale des Sciences de l'Institut de France, Paris, 1841, 176–264.</span>|כיווון=שמאל}} המאמר נכתב במהלך שהותו בפריז ב-1826, והוגש לאקדמיה, שקושי היה אחד הממונים לשפוט אותו, באוקטובר של אותה שנה. התורה הזו, שפותחה מאוחר יותר במלואה על ידי אחרים,{{הערה|<span dir="ltr">P. Appell, É. Goursat, Théorie des fonctions algébriques et de leurs intégrales, Gauthier-Villars, Paris, 1895.</span>|כיווון=שמאל}} הייתה אחד מההישגים הגדולים של המתמטיקה של המאה ה-19, והשפיעה רבות על התפתחות המתמטיקה המודרנית. בשפה מופשטת וגאומטרית יותר, היא כלולה במושג [[יריעה אבלית]], או ליתר דיוק באופן שבו אפשר להעתיק עקום אלגברי ליריעות אבליות. מאוחר יותר נקשרו אינטגרלים אבליים לגרסה האינפיניטסימלית של הבעיה ה-16 מ[[הבעיות של הילברט|הבעיות של הילברט]], שעדיין פתוחה.
+
+== נקודת מבט מודרנית ==
+בתורה של [[משטח רימן|משטחי רימן]], אינטגרל אבלי הוא פונקציה הקשורה לאינטגרל הלא מסוים של דיפרנציאל מהסוג הראשון. נניח שנתון משטח רימן <math>S</math>, ועליו 1-תבנית דיפרנציאלית <math>\omega</math> שהיא הולומורפית בכל מקום על <math>S</math>, ונקבע נקודה <math>P_0</math> על <math>S</math> שממנה נבצע אינטגרציה. אפשר לראות את
+:<math>\int_{P_0}^P \omega</math>
+כפונקציה רב-ערכית <math>f(P)</math>, או (טוב יותר) כפונקציה של ממש של המסלול <math>C</math> הנבחר על <math>S</math> מ-<math>P_0</math> ל-<math>P</math>. מכיוון ש-<math>S</math> בדרך כלל אינו פשוט קשר, צריך לציין את <math>C</math>, אבל הערך תלוי למעשה רק במחלקת ההומולוגיה של <math>C</math>.
+
+במקרה ש-<math>S</math> משטח רימן קומפקטי מגנוס 1, כלומר עקום אליפטי, הפונקציות האלה הן האינטגרלים האליפטיים מהסוג הראשון.
+
+פונקציות כאלה הוצגו לראשונה כדי לחקור אינטגרלים היפראליפטיים, כלומר את המקרה ש-<math>S</math> עקום היפראליפטי. זהו שלב טבעי בתורת האינטגרציה, למקרה של אינטגרלים הכוללים פונקציות אלגבריות <math>\sqrt A</math>, כאשר <math>A</math> פולינום ממעלה גדולה מ-4. התובנות העיקריות הראשונות של התורה ניתנו על ידי אבל; מאוחר יותר היא נוסחה במונחים של יריעת היעקובי <math>J(S)</math>. בחירה של <math>P_0</math> נותנת פונקציה הולומורפית סטנדרטית
+:<math>S \to J(S)</math>
+של יריעות מרוכבות. יש לה התכונה המגדירה שה-1-תבניות ההולומורפיות על <math>J(S)</math>, שיש <math>g</math> בלתי תלויות מהן כאשר <math>g</math> הגנוס של <math>S</math>, נמשכות לבסיס של הדיפרנציאלים מהסוג הראשון על <math>S</math>.
+
+== קוד ==
+הקוד עובד עם העקום האליפטי <math>y^2 = x^3 - 2x + 3</math> והדיפרנציאל מהסוג הראשון <math>dx/(2y)</math>. הוא מחשב את האינטגרל האבלי <math>\int_{e_1}^\infty dx/(2y)</math>, כאשר <math>e_1</math> השורש הממשי, ומשווה אותו לחצי המחזור הממשי שמחשב PARI. אחר כך הוא בודק את משפט אבל עבור שלושה ישרים: עבור שלוש נקודות החיתוך <math>P_1, P_2, P_3</math> של ישר עם העקום, סכום האינטגרלים <math>u(P_i) = \int_\infty^{P_i} dx/(2y)</math> הוא צירוף שלם של המחזורים <math>\omega_1, \omega_2</math>, כלומר אפס מודולו סריג המחזורים.
+<div dir="ltr"><pre>
+# Abelian integrals on the elliptic curve E: y^2 = x^3 - 2x + 3 (genus 1, differential of the first kind dx/(2y)).
+# 1) Half the real period as an abelian integral: int_(e1)^oo dx / (2 sqrt(x^3 - 2x + 3)) = w1 / 2, e1 the real root.
+# 2) Abel's theorem: for the three intersection points P1, P2, P3 of E with a line, the sum of the abelian integrals
+#    u(P) = int_oo^P dx/(2y) is 0 modulo the period lattice (it does not depend on the path, up to periods).
+from mpmath import mp, quad, sqrt, polyroots, inf, mpf
+from cypari2 import Pari
+pari = Pari()
+mp.dps = 25
+a4, a6 = -2, 3
+E = pari.ellinit([a4, a6])
+w1, w2 = E.omega()                                  # w1 is the real period
+e1 = max(r.real for r in polyroots([1, 0, a4, a6]) if abs(r.imag) < 1e-20)
+half = quad(lambda x: 1 / (2 * sqrt(x ** 3 + a4 * x + a6)), [e1, e1 + 1, inf])
+print("int_e1^oo dx/(2y) = %s,   w1/2 from PARI = %s" % (mp.nstr(half, 12), mp.nstr(mpf(str(pari.real(w1))) / 2, 12)))
+
+L = pari.matrix(2, 2, [pari.real(w1), pari.real(w2), pari.imag(w1), pari.imag(w2)])
+for m, c in ((1, 1), (-2, 5), (mpf(1) / 3, mpf(7) / 4)):
+    # points of E on y = m x + c: roots of x^3 + a4 x + a6 - (m x + c)^2
+    xs = polyroots([1, -m * m, a4 - 2 * m * c, a6 - c * c])
+    zs = [pari.ellpointtoz(E, [pari(str(x.real)) + pari(str(x.imag)) * pari('I'),
+                               pari(str((m * x + c).real)) + pari(str((m * x + c).imag)) * pari('I')]) for x in xs]
+    s = sum(zs)
+    coords = pari.matsolve(L, pari.matrix(2, 1, [pari.real(s), pari.imag(s)]))   # s in terms of w1, w2
+    print("line y = %s x + %s:  u(P1)+u(P2)+u(P3) = %s * w1 + %s * w2" % (mp.nstr(m, 4), mp.nstr(c, 4),
+          pari.round(coords[0, 0] * 10 ** 12) / 10 ** 12, pari.round(coords[1, 0] * 10 ** 12) / 10 ** 12))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+int_e1^oo dx/(2y) = 1.94909925027,   w1/2 from PARI = 1.94909925027
+line y = 1 x + 1:  u(P1)+u(P2)+u(P3) = -1 * w1 + 2 * w2
+line y = -2 x + 5:  u(P1)+u(P2)+u(P3) = -1 * w1 + 2 * w2
+line y = 0.3333 x + 1.75:  u(P1)+u(P2)+u(P3) = -1 * w1 + 2 * w2
+</pre></div>
+
+== ראו גם ==
+* [[אינטגרל אליפטי]]
+* [[יריעה אבלית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

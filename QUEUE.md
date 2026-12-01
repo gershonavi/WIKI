@@ -982,7 +982,7 @@ Additive number theory:
 - [x] Primitive element (finite field)
 - [x] Zech's logarithm
 - [ ] Alpöge's proof of the Riemann hypothesis
-- [ ] Abelian integral
+- [x] Abelian integral
 - [ ] Albanese variety
 - [x] Appell–Humbert theorem
 - [ ] Arithmetic of abelian varieties
