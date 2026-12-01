@@ -927,7 +927,7 @@ Additive number theory:
 - [x] Dudley triangle
 - [x] Fundamental theorem of ideal theory in number fields
 - [x] Gaussian rational
-- [ ] Gras conjecture
+- [x] Gras conjecture
 - [x] Gregory number
 - [x] Heath-Brown–Moroz constant
 - [x] Hexagonal tortoise problem

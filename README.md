@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1223)
+## ערכים (1224)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1284,6 +1284,7 @@
 * [השערות גרינברג](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA%20%D7%92%D7%A8%D7%99%D7%A0%D7%91%D7%A8%D7%92.md) – Greenberg's conjectures
 * [השערות פונטן–מזור](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA%20%D7%A4%D7%95%D7%A0%D7%98%D7%9F%E2%80%93%D7%9E%D7%96%D7%95%D7%A8.md) – Fontaine–Mazur conjecture
 * [השערת בירץ'–טייט](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%91%D7%99%D7%A8%D7%A5%27%E2%80%93%D7%98%D7%99%D7%99%D7%98.md) – Birch–Tate conjecture
+* [השערת גרה](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%92%D7%A8%D7%94.md) – Gras conjecture
 * [השערת החתך](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%94%D7%97%D7%AA%D7%9A.md) – Section conjecture
 * [השערת לאופולדט](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%9C%D7%90%D7%95%D7%A4%D7%95%D7%9C%D7%93%D7%98.md) – Leopoldt's conjecture
 * [חבורה אלגברית אדלית](pages/%D7%97%D7%91%D7%95%D7%A8%D7%94%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA%20%D7%90%D7%93%D7%9C%D7%99%D7%AA.md) – Adelic algebraic group
