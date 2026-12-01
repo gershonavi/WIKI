@@ -1009,7 +1009,7 @@ Additive number theory:
 - [x] Theorem of the cube
 - [x] Torelli theorem
 - [x] Zarhin trick
-- [ ] Diophantine geometry
+- [x] Diophantine geometry
 - [x] André–Oort conjecture
 - [x] Approximation in algebraic groups
 - [ ] Arakelov theory
