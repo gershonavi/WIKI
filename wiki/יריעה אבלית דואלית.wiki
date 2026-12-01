@@ -1,0 +1,90 @@
+ב[[מתמטיקה]], '''יריעה אבלית דואלית''' (באנגלית: '''dual abelian variety''') אפשר להגדיר מתוך [[יריעה אבלית]] <math>A</math> המוגדרת מעל שדה <math>k</math>. יריעה אבלית חד-ממדית היא [[עקום אליפטי]], וכל עקום אליפטי איזומורפי לדואלי שלו, אבל זה לא נכון ליריעות אבליות ממימד גבוה יותר, ולכן מושג הדואליות נעשה מעניין יותר בממדים גבוהים.
+
+== הגדרה ==
+תהי <math>A</math> יריעה אבלית מעל שדה <math>k</math>. נגדיר את <math>\operatorname{Pic}^0(A) \subset \operatorname{Pic}(A)</math> כתת-החבורה של חבורת פיקאר המורכבת מהאגדים הקוויים <math>L</math> שעבורם <math>m^*L \cong p^*L \otimes q^*L</math>, כאשר <math>m, p, q</math> הן העתקות הכפל וההטלות <math>A \times_k A \to A</math>. איבר של <math>\operatorname{Pic}^0(A)</math> נקרא אגד קווי ממעלה 0 על <math>A</math>.
+
+ל-<math>A</math> מתאימים יריעה אבלית דואלית <math>A^\vee</math> (מעל אותו שדה), שהיא הפתרון לבעיית המודולים הבאה. משפחה של אגדים קוויים ממעלה 0, הממופרטת על ידי יריעה <math>T</math> מעל <math>k</math>, היא אגד קווי <math>L</math> על <math>A \times T</math> כך ש-
+# לכל <math>t \in T</math>, הצמצום של <math>L</math> ל-<math>A \times \{t\}</math> הוא אגד קווי ממעלה 0, וגם
+# הצמצום של <math>L</math> ל-<math>\{0\} \times T</math> הוא אגד קווי טריוויאלי (כאן 0 איבר היחידה של <math>A</math>).
+אז יש יריעה <math>A^\vee</math> ואגד קווי <math>P \to A \times A^\vee</math>, הנקרא '''אגד פואנקרה''', שהוא משפחה של אגדים קוויים ממעלה 0 הממופרטת על ידי <math>A^\vee</math> במובן של ההגדרה שלעיל. יתרה מזו, המשפחה הזו אוניברסלית: לכל משפחה <math>L</math> הממופרטת על ידי <math>T</math> מותאם מורפיזם יחיד <math>f: T \to A^\vee</math> כך ש-<math>L</math> איזומורפי למשיכה של <math>P</math> לאורך המורפיזם <math>1_A \times f: A \times T \to A \times A^\vee</math>. כשמפעילים זאת על המקרה ש-<math>T</math> נקודה, רואים שהנקודות של <math>A^\vee</math> מתאימות לאגדים קוויים ממעלה 0 על <math>A</math>, ולכן יש על <math>A^\vee</math> פעולת חבורה טבעית הנתונה על ידי מכפלה טנזורית של אגדים קוויים, ההופכת אותה ליריעה אבלית.
+
+בשפה של פונקטורים ניתנים להצגה, אפשר לנסח את התוצאה כך: הפונקטור הקונטרווריאנטי המתאים לכל יריעה <math>T</math> מעל <math>k</math> את קבוצת המשפחות של אגדים קוויים ממעלה 0 הממופרטות על ידי <math>T</math>, ולכל מורפיזם <math>f: T' \to T</math> את ההעתקה המושרית על ידי משיכה לאורך <math>f</math>, ניתן להצגה. האיבר האוניברסלי המציג את הפונקטור הוא הזוג <math>(A^\vee, P)</math>.
+
+ההתאמה הזו היא דואליות, במובן שיש איזומורפיזם טבעי בין הדואלי הכפול <math>A^{\vee\vee}</math> לבין <math>A</math> (המוגדר בעזרת אגד פואנקרה), ושהיא פונקטוריאלית קונטרווריאנטית, כלומר מתאימה לכל מורפיזם <math>f: A \to B</math> מורפיזם דואלי <math>f^\vee: B^\vee \to A^\vee</math> באופן תואם. נקודות הפיתול מסדר <math>n</math> של יריעה אבלית ושל הדואלית שלה דואליות זו לזו כאשר <math>n</math> זר למאפיין של הבסיס. באופן כללי, לכל <math>n</math>, סכמות החבורה של נקודות הפיתול מסדר <math>n</math> של יריעות אבליות דואליות הן דואליות קרטייה זו של זו. זו הכללה של זיווג וייל של עקומים אליפטיים.
+
+== היסטוריה ==
+התורה קיבלה צורה טובה לראשונה כאשר <math>k</math> שדה המספרים המרוכבים. במקרה הזה יש צורה כללית של דואליות בין [[יריעת אלבנזה]] של יריעה שלמה <math>V</math> לבין יריעת פיקאר שלה; זה מומש, עבור הגדרות במונחי טורוסים מרוכבים, מיד כשאנדרה וייל נתן הגדרה כללית של יריעת אלבנזה. עבור יריעה אבלית <math>A</math>, יריעת אלבנזה היא <math>A</math> עצמה, ולכן הדואלית צריכה להיות <math>\operatorname{Pic}^0(A)</math>, הרכיב הקשיר של איבר היחידה במה שנקרא היום סכמת פיקאר.
+
+במקרה של [[יריעת יעקובי]] <math>J</math> של משטח רימן קומפקטי <math>C</math>, בחירת קיטוב עיקרי של <math>J</math> נותנת זיהוי של <math>J</math> עם יריעת פיקאר שלה. זו, במובן מסוים, רק תוצאה של משפט אבל. עבור יריעות אבליות כלליות, עדיין מעל המספרים המרוכבים, <math>A</math> באותה מחלקת [[איזוגניה|איזוגניות]] כמו הדואלית שלה. אפשר לבנות איזוגניה מפורשת בעזרת אלומה הפיכה <math>L</math> על <math>A</math> (כלומר, במקרה הזה, אגד קווי הולומורפי), כאשר תת-החבורה <math>K(L)</math> של ההזזות השולחות את <math>L</math> לעותק איזומורפי שלו סופית. במקרה הזה, המנה <math>A/K(L)</math> איזומורפית ליריעה האבלית הדואלית <math>A^\vee</math>.
+
+הבנייה הזו של <math>A^\vee</math> מתרחבת לכל שדה <math>k</math> ממאפיין 0. במונחי ההגדרה הזו, אפשר להגדיר את אגד פואנקרה, אגד קווי אוניברסלי, על <math>A \times A^\vee</math>. הבנייה כאשר ל-<math>k</math> יש מאפיין <math>p</math> משתמשת בתורת הסכמות: את <math>K(L)</math> צריך להגדיר במונחי סכמת חבורה שהיא מייצב סכמתי, והמנה היא כעת מנה בתת-סכמת חבורה.
+
+== האיזוגניה הדואלית ==
+תהי <math>f: A \to B</math> [[איזוגניה]] של יריעות אבליות (כלומר, <math>f</math> סופית ועל). נבנה איזוגניה <math>f^\vee: B^\vee \to A^\vee</math> בעזרת התיאור הפונקטוריאלי של <math>A^\vee</math>, שלפיו לתת העתקה <math>f^\vee: B^\vee \to A^\vee</math> זה אותו דבר כמו לתת משפחה של אגדים קוויים ממעלה 0 על <math>A</math> הממופרטת על ידי <math>B^\vee</math>. לשם כך ניקח את ההעתקה <math>f \times 1_{B^\vee}: A \times B^\vee \to B \times B^\vee</math> ואת <math>(f \times 1_{B^\vee})^*P_B</math>, כאשר <math>P_B</math> אגד פואנקרה של <math>B</math>. זוהי המשפחה הדרושה של אגדים קוויים ממעלה 0 על <math>A</math>.
+
+לפי התיאור הפונקטוריאלי, יש מורפיזם <math>f^\vee: B^\vee \to A^\vee</math> כך ש-<math>(1_A \times f^\vee)^*P_A \cong (f \times 1_{B^\vee})^*P_B</math>.{{הערה|בערך באנגלית נכתב <math>(f^\vee \times 1_A)^*P_A</math>. אבל <math>P_A</math> הוא אגד על <math>A \times A^\vee</math>, ושני האגפים צריכים להיות אגדים על <math>A \times B^\vee</math>, ולכן המשיכה היא לאורך <math>1_A \times f^\vee</math>.}} אפשר להראות בעזרת התיאור הזה שההעתקה הזו היא איזוגניה מאותה מעלה כמו <math>f</math>, ושמתקיים <math>f^{\vee\vee} = f</math>.
+
+מכאן מתקבל פונקטור קונטרווריאנטי מקטגוריית היריעות האבליות לעצמה, שריבועו הוא הזהות. פונקטור מהסוג הזה נקרא לעיתים קרובות פונקטור דואליזציה.
+
+== משפט מוקאי ==
+משפט מפורסם של שיגרו מוקאי קובע שיש איזומורפיזם של קטגוריות נגזרות <math>D^b(A) \cong D^b(A^\vee)</math>, כאשר <math>D^b(X)</math> מסמנת את הקטגוריה הנגזרת החסומה של אלומות קוהרנטיות על <math>X</math>.{{הערה|<span dir="ltr">S. Mukai, Duality between D(X) and D(X^) with its application to Picard sheaves, Nagoya Mathematical Journal 81 (1981), 153–175.</span>|כיווון=שמאל}} מבחינה היסטורית, זה היה השימוש הראשון בהתמרת פורייה–מוקאי, והוא מראה שהקטגוריה הנגזרת החסומה אינה קובעת בהכרח את היריעה.
+
+== קוד ==
+הקוד בודק שתי תכונות. ראשית, האיזוגניה הדואלית של עקומים אליפטיים: עבור העקום <math>y^2 = x(x-1)(x+6)</math>, מדרגה 1 ועם כל נקודות הפיתול מסדר 2 רציונליות, ו-<math>f</math> האיזוגניה ממעלה 2 שהגרעין שלה <math>\langle(0,0)\rangle</math>, הגרעין של <math>f^\vee</math> הוא <math>f(E[2])</math>, ונוצר על ידי <math>f(1, 0)</math>. הקוד בונה את <math>f^\vee</math>, מזהה את התמונה שלה עם <math>E</math> דרך המודל המינימלי, ומוודא ש-<math>f^\vee(f(P)) = 2P</math> עבור כפולות של נקודה מסדר אינסופי. שנית, עבור קיטוב מטיפוס <math>(d_1, \dots, d_g)</math> על טורוס מרוכב, הגרעין <math>K(L)</math> של האיזוגניה <math>A \to A^\vee</math> הוא מסדר <math>\det E = (d_1 \cdots d_g)^2</math>, ודטרמיננטה זו אינה תלויה בבחירת בסיס לסריג.
+<div dir="ltr"><pre>
+# 1) Dual isogeny of elliptic curves: for f: E -> E' of degree 2 (kernel <(0,0)>), the dual f^v: E' -> E has kernel
+#    f(E[2]), and f^v(f(P)) = 2P.  Checked on random multiples of a point of infinite order.
+# 2) Over C, a polarization of type (d_1, ..., d_g) on A = C^g / Lambda gives an isogeny A -> A^v whose kernel K(L)
+#    has order det(E) = (d_1 ... d_g)^2, E = Im H the alternating form on Lambda.
+import numpy as np
+from cypari2 import Pari
+pari = Pari()
+E = pari.ellinit([0, 5, 0, -6, 0])                      # y^2 = x(x - 1)(x + 6), full rational 2-torsion, rank 1
+f = pari.ellisogeny(E, [0, 0])                          # [E', [x-map, y-map, ...]]
+E1 = pari.ellinit(f[0])
+Q = pari.ellisogenyapply(f[1], [1, 0])                 # image of another 2-torsion point: generates ker f^v
+fv = pari.ellisogeny(E1, Q)
+E2 = pari.ellinit(fv[0])
+v2 = pari('my(v); ellminimalmodel(ellinit(%s), &v); v' % (list(E2[:5]),))
+v1 = pari('my(v); ellminimalmodel(ellinit(%s), &v); v' % (list(E[:5]),))
+to_E = lambda R: pari.ellchangepointinv(pari.ellchangepoint(R, v2), v1)     # the isomorphism E2 -> E
+print("E: j = %s,  E' = f(E): j = %s,  E'/<f(1,0)>: j = %s" % (E.j(), E1.j(), E2.j()))
+P = pari.ellrank(E)[3][0]                                # a point of infinite order
+assert pari.ellisoncurve(E, P) and pari.ellorder(E, P) == 0
+for n in (1, 2, 3, 5):
+    nP = pari.ellmul(E, P, n)
+    back = to_E(pari.ellisogenyapply(fv[1], pari.ellisogenyapply(f[1], nP)))
+    print("n=%d: f^v(f(nP)) == 2(nP): %s" % (n, back == pari.ellmul(E, nP, 2)))
+
+rng = np.random.default_rng(1)
+for d in ((1, 1), (1, 2), (2, 3), (1, 1, 5)):
+    g = len(d)
+    D = np.diag(d)
+    J = np.block([[np.zeros((g, g), int), D], [-D, np.zeros((g, g), int)]])     # E in a symplectic basis
+    U = np.eye(2 * g, dtype=int)
+    for _ in range(10):                                  # random change of lattice basis in GL_2g(Z)
+        i, j = rng.choice(2 * g, 2, replace=False); U[i] += rng.integers(-2, 3) * U[j]
+    Eform = U.T @ J @ U
+    print("type %s: det E = %d = (d_1...d_g)^2 = %d" % (d, round(np.linalg.det(Eform)), int(np.prod(d)) ** 2))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+E: j = 5088448/441,  E' = f(E): j = 830584/7203,  E'/<f(1,0)>: j = 5088448/441
+n=1: f^v(f(nP)) == 2(nP): True
+n=2: f^v(f(nP)) == 2(nP): True
+n=3: f^v(f(nP)) == 2(nP): True
+n=5: f^v(f(nP)) == 2(nP): True
+type (1, 1): det E = 1 = (d_1...d_g)^2 = 1
+type (1, 2): det E = 4 = (d_1...d_g)^2 = 4
+type (2, 3): det E = 36 = (d_1...d_g)^2 = 36
+type (1, 1, 5): det E = 25 = (d_1...d_g)^2 = 25
+</pre></div>
+
+== ראו גם ==
+* [[יריעת אלבנזה]]
+* [[משפט אפל–הומבר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

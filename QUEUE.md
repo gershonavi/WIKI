@@ -989,7 +989,7 @@ Additive number theory:
 - [ ] Bogomolov conjecture
 - [x] Coble hypersurface
 - [ ] Complex torus
-- [ ] Dual abelian variety
+- [x] Dual abelian variety
 - [x] Equations defining abelian varieties
 - [x] Fay's trisecant identity
 - [x] Grothendieck–Ogg–Shafarevich formula
