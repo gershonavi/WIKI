@@ -1,0 +1,193 @@
+ב[[מתמטיקה]], ובפרט בתורת ה[[תבנית ריבועית|תבניות הריבועיות]], '''תבנית ε-ריבועית''' (באנגלית: '''ε-quadratic form''') היא הכללה של תבניות ריבועיות למצב אנטי-סימטרי ולחוגים עם [[אינוולוציה (מתמטיקה)|אינוולוציה]] (*-חוגים); <math>\varepsilon = \pm1</math>, בהתאם למקרה הסימטרי או האנטי-סימטרי. תבניות כאלה נקראות גם תבניות <math>(-)^n</math>-ריבועיות, בעיקר בהקשר של תורת הניתוחים (surgery theory) בטופולוגיה.
+
+מושג קרוב הוא '''תבנית ε-סימטרית''', שמכליל תבניות סימטריות, תבניות אנטי-סימטריות (= תבניות סימפלקטיות), תבניות הרמיטיות ותבניות אנטי-הרמיטיות. בקיצור, אפשר לדבר על תבניות ריבועיות, אנטי-ריבועיות, סימטריות ואנטי-סימטריות, כאשר "אנטי" פירושו סימן מינוס, והאינוולוציה * מובנת מאליה.
+
+התורה '''מקומית ב-2''': הרחק מ-2, תבניות ε-ריבועיות שקולות לתבניות ε-סימטריות. חצי מהעתקת הסימטריזציה (ראו להלן) נותן איזומורפיזם מפורש. מעל השלמים, ההבדל בין שני המושגים הוא בדיוק מידע מודולו 2.
+
+== הגדרה ==
+התבניות ה-ε-סימטריות וה-ε-ריבועיות מוגדרות כך. בהינתן [[מודול (מבנה אלגברי)|מודול]] <math>M</math> מעל *-חוג <math>R</math>, יהי <math>B(M)</math> המרחב של [[תבנית ביליניארית|התבניות הביליניאריות]] על <math>M</math>, ויהי <math>T: B(M) \to B(M)</math> השחלוף, <math>B(x, y) \mapsto B(y, x)^*</math>. מכיוון שכפל ב-<math>-1</math> הוא גם אינוולוציה ומתחלף עם העתקות ליניאריות, גם <math>-T</math> אינוולוציה. לכן אפשר לכתוב <math>\varepsilon = \pm1</math>, ו-<math>\varepsilon T</math> היא אינוולוציה, <math>T</math> או <math>-T</math> (ε יכול להיות כללי יותר מ-<math>\pm1</math>; ראו להלן). '''התבניות ה-ε-סימטריות''' הן האינווריאנטים של <math>\varepsilon T</math>, ו'''התבניות ה-ε-ריבועיות''' הן הקו-אינווריאנטים.
+
+כ[[סדרה מדויקת]]:
+:<math>0 \to Q^\varepsilon(M) \to B(M) \xrightarrow{1 - \varepsilon T} B(M) \to Q_\varepsilon(M) \to 0.</math>
+כגרעין וכקו-גרעין:
+:<math>Q^\varepsilon(M) := \ker(1 - \varepsilon T),\qquad Q_\varepsilon(M) := \operatorname{coker}(1 - \varepsilon T).</math>
+הסימון <math>Q^\varepsilon(M), Q_\varepsilon(M)</math> בא מהסימון הסטנדרטי <math>M^G, M_G</math> לאינווריאנטים ולקו-אינווריאנטים של פעולת חבורה, כאן של החבורה מסדר 2 (אינוולוציה).
+
+ההרכבה של השיכון ושל העתקת המנה (אבל לא של <math>1 - \varepsilon T</math>), <math>Q^\varepsilon(M) \to B(M) \to Q_\varepsilon(M)</math>, נותנת העתקה <math>Q^\varepsilon(M) \to Q_\varepsilon(M)</math>: כל תבנית ε-סימטרית קובעת תבנית ε-ריבועית.
+
+=== סימטריזציה ===
+בכיוון ההפוך, אפשר להגדיר הומומורפיזם <math>1 + \varepsilon T: Q_\varepsilon(M) \to Q^\varepsilon(M)</math>, שנקרא '''העתקת הסימטריזציה''' (כי היא נותנת תבנית סימטרית): לוקחים הרמה כלשהי של תבנית ריבועית ומכפילים אותה ב-<math>1 + \varepsilon T</math>. התוצאה סימטרית כי <math>(1 - \varepsilon T)(1 + \varepsilon T) = 1 - T^2 = 0</math>, ולכן היא בגרעין. ליתר דיוק, <math>(1 + \varepsilon T)B(M) \subseteq Q^\varepsilon(M)</math>. ההעתקה מוגדרת היטב מאותה סיבה: הרמה אחרת נבדלת בכפולה של <math>1 - \varepsilon T</math>, וזו מתאפסת אחרי כפל ב-<math>1 + \varepsilon T</math>. לכן כל תבנית ε-ריבועית קובעת תבנית ε-סימטרית.
+
+ההרכבה של שתי ההעתקות, בכל אחד מהסדרים <math>Q^\varepsilon(M) \to Q_\varepsilon(M) \to Q^\varepsilon(M)</math> או <math>Q_\varepsilon(M) \to Q^\varepsilon(M) \to Q_\varepsilon(M)</math>, היא כפל ב-2. לכן ההעתקות האלה הפיכות אם 2 הפיך ב-<math>R</math>, וההפכי הוא כפל ב-<math>1/2</math>.
+
+תבנית ε-ריבועית <math>\psi \in Q_\varepsilon(M)</math> נקראת '''לא מנוונת''' אם התבנית ה-ε-סימטרית המתאימה <math>(1 + \varepsilon T)(\psi)</math> לא מנוונת.
+
+=== הכללה מ-* ===
+אם * טריוויאלית, אז <math>\varepsilon = \pm1</math>, ו"הרחק מ-2" פירושו ש-2 הפיך: <math>1/2 \in R</math>.
+
+באופן כללי יותר, אפשר לקחת בתור <math>\varepsilon \in R</math> כל איבר שמקיים <math>\varepsilon^*\varepsilon = 1</math>. הערכים <math>\varepsilon = \pm1</math> תמיד מקיימים זאת, אבל גם כל איבר מנורמה 1, למשל מספרים מרוכבים בעלי ערך מוחלט 1.
+
+באופן דומה, כש-* לא טריוויאלית, תבניות ε-סימטריות שקולות לתבניות ε-ריבועיות אם יש איבר <math>\lambda \in R</math> כך ש-<math>\lambda^* + \lambda = 1</math>. אם * טריוויאלית זה שקול ל-<math>2\lambda = 1</math>, כלומר <math>\lambda = 1/2</math>; אם * לא טריוויאלית יכולים להיות כמה <math>\lambda</math> כאלה. למשל, מעל המספרים המרוכבים כל מספר שחלקו הממשי <math>1/2</math> הוא <math>\lambda</math> כזה.
+
+למשל, בחוג <math>R = \mathbb Z\left[\tfrac{1 + i}{2}\right]</math>, עם הצמדה מרוכבת, <math>\lambda = \tfrac{1 \pm i}{2}</math> הם שני איברים כאלה.{{הערה|בערך האנגלי נכתב שהחוג הזה הוא "הסריג השלם של התבנית הריבועית <math>2x^2 - 2x + 1</math>", ושבדוגמה הזאת <math>1/2 \notin R</math>. שתי הטענות שגויות. המספר <math>\tfrac{1 + i}{2}</math> הוא שורש של <math>2x^2 - 2x + 1</math>, שאינו פולינום מתוקן, ולכן הוא אינו שלם אלגברי, והחוג שנוצר ממנו אינו סריג ב-<math>\mathbb C</math>. בפרט, <math>\overline\lambda = 1 - \lambda \in R</math>, ולכן <math>\tfrac12 = \lambda\overline\lambda \in R</math>; גם <math>i = 2\lambda - 1 \in R</math>, ולכן <math>R = \mathbb Z[\tfrac12, i]</math>. הקוד שבהמשך בודק זאת.}}
+
+== אינטואיציה ==
+במונחים של מטריצות (נניח ש-<math>V</math> דו-ממדי), אם * טריוויאלית:
+* מטריצות <math>\begin{pmatrix}a & b\\ c & d\end{pmatrix}</math> מתאימות לתבניות ביליניאריות;
+* תת-המרחב של ה[[מטריצה סימטרית|מטריצות הסימטריות]] <math>\begin{pmatrix}a & b\\ b & c\end{pmatrix}</math> מתאים לתבניות סימטריות;
+* תת-המרחב של המטריצות ה-(<math>-1</math>)-סימטריות <math>\begin{pmatrix}0 & b\\ -b & 0\end{pmatrix}</math> מתאים לתבניות סימפלקטיות;
+* התבנית הביליניארית <math>\begin{pmatrix}a & b\\ c & d\end{pmatrix}</math> נותנת את התבנית הריבועית
+::<math>ax^2 + bxy + cyx + dy^2 = ax^2 + (b + c)xy + dy^2;</math>
+* ההעתקה <math>1 + T</math> מתבניות ריבועיות לתבניות סימטריות שולחת את <math>ex^2 + fxy + gy^2</math> ל-<math>\begin{pmatrix}2e & f\\ f & 2g\end{pmatrix}</math>, למשל על ידי הרמה ל-<math>\begin{pmatrix}e & f\\ 0 & g\end{pmatrix}</math> והוספת השחלוף. מעבר חזרה לתבניות ריבועיות נותן פי שניים מהמקור: <math>2ex^2 + 2fxy + 2gy^2 = 2(ex^2 + fxy + gy^2)</math>.
+
+אם * היא הצמדה מרוכבת, אז
+* תת-המרחב של המטריצות הסימטריות הוא [[אופרטור הרמיטי|המטריצות ההרמיטיות]] <math>\begin{pmatrix}a & z\\ \bar z & c\end{pmatrix}</math>;
+* תת-המרחב של המטריצות האנטי-סימטריות הוא המטריצות האנטי-הרמיטיות <math>\begin{pmatrix}bi & z\\ -\bar z & di\end{pmatrix}</math>.
+
+=== עידונים ===
+דרך אינטואיטיבית להבין תבנית ε-ריבועית היא לחשוב עליה כעל '''עידון ריבועי''' של התבנית ה-ε-סימטרית המתאימה.
+
+למשל, כשמגדירים [[אלגברת קליפורד]] מעל שדה או חוג כללי, מחלקים את האלגברה הטנזורית ביחסים שבאים מהתבנית הסימטרית ומהתבנית הריבועית: <math>vw + wv = 2B(v, w)</math> ו-<math>v^2 = Q(v)</math>. אם 2 הפיך, היחס השני נובע מהראשון (כי אפשר לשחזר את התבנית הריבועית מהתבנית הביליניארית), אבל ב-2 העידון הנוסף הכרחי.
+
+מעל השלמים אפשר לראות את ההבדל במדויק. עבור <math>M = \mathbb Z^n</math>, <math>Q_{+1}(M)</math> הוא חבורה חופשית מדרגה <math>n(n + 1)/2</math> (התבניות הריבועיות <math>\sum_{i \le j} a_{ij}x_ix_j</math>), והתמונה של הסימטריזציה היא המטריצות הסימטריות שהאלכסון שלהן זוגי. לעומת זאת, <math>Q_{-1}(M) \cong \mathbb Z^{n(n - 1)/2} \oplus (\mathbb Z/2)^n</math>: תבנית אנטי-ריבועית זוכרת, מעבר לתבנית האנטי-סימטרית, גם את הערכים <math>Q(e_i) \bmod 2</math>.
+
+== דוגמאות ==
+דוגמה פשוטה לתבנית ε-ריבועית היא '''התבנית ה-ε-ריבועית ההיפרבולית הסטנדרטית''' <math>H_\varepsilon(R) \in Q_\varepsilon(R \oplus R^*)</math>. (כאן <math>R^* := \operatorname{Hom}_R(R, R)</math> הוא הדואלי של המודול <math>R</math>.) היא נתונה על ידי התבנית הביליניארית <math>((v_1, f_1), (v_2, f_2)) \mapsto f_2(v_1)</math>. התבנית ההיפרבולית הסטנדרטית דרושה להגדרה של L-תורה.
+
+מעל השדה בן שני האיברים <math>R = \mathbb F_2</math> אין הבדל בין תבניות (<math>+1</math>)-ריבועיות לתבניות (<math>-1</math>)-ריבועיות, והן נקראות פשוט תבניות ריבועיות. [[אינווריאנט ארף]] של תבנית ריבועית לא סינגולרית מעל <math>\mathbb F_2</math> הוא אינווריאנט עם ערכים ב-<math>\mathbb F_2</math>, שיש לו שימושים חשובים באלגברה ובטופולוגיה, והוא ממלא תפקיד דומה לזה של הדיסקרימיננטה של תבנית ריבועית במאפיין שונה מ-2. אינווריאנט ארף הוא הערך ש-<math>Q</math> מקבל ברוב הנקודות: לתבנית מגנוס <math>g</math> (על <math>\mathbb F_2^{2g}</math>) עם אינווריאנט ארף 0 יש <math>2^{2g-1} + 2^{g-1}</math> אפסים, ועם אינווריאנט ארף 1 יש <math>2^{2g-1} - 2^{g-1}</math>.
+
+=== יריעות ===
+לחלק החופשי של חבורת ה[[הומולוגיה (מתמטיקה)|הומולוגיה]] האמצעית (עם מקדמים שלמים) של יריעה מכוונת מממד זוגי יש תבנית ε-סימטרית, דרך דואליות פואנקרה: '''תבנית החיתוך'''. בממד זוגי-אי-זוגי <math>4k + 2</math> היא אנטי-סימטרית, ובממד כפול-זוגי <math>4k</math> היא סימטרית. גאומטרית זה מתאים לחיתוך: שתי תת-יריעות מממד <math>n/2</math> ביריעה מממד <math>n</math> נחתכות באופן גנרי בתת-יריעה מממד 0 (קבוצת נקודות), כי הקו-ממדים מתחברים. בממד זוגי-אי-זוגי החלפת הסדר משנה את הסימן, ובממד כפול-זוגי היא לא משנה אותו; מכאן ה-ε-סימטריה (הסימן הוא <math>(-1)^{(n/2)^2}</math>). המקרים הפשוטים ביותר הם מכפלות של ספירות: <math>S^{2k} \times S^{2k}</math> ו-<math>S^{2k+1} \times S^{2k+1}</math> נותנות בהתאמה את התבנית הסימטרית <math>\left(\begin{smallmatrix}0 & 1\\ 1 & 0\end{smallmatrix}\right)</math> ואת התבנית האנטי-סימטרית <math>\left(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\right)</math>. בממד 2 זה [[טורוס]], והסכום הקשיר של <math>g</math> טורוסים הוא המשטח מגנוס <math>g</math>, שלהומולוגיה האמצעית שלו יש התבנית ההיפרבולית הסטנדרטית.
+
+עם מבנה נוסף, אפשר לעדן את התבנית ה-ε-סימטרית הזאת לתבנית ε-ריבועית. בממד כפול-זוגי העידון הוא בעל ערכים שלמים, ובממד זוגי-אי-זוגי הוא מוגדר רק עד זוגיות ומקבל ערכים ב-<math>\mathbb Z/2</math>. למשל, יריעה ממוסגרת (framed) נותנת עידון כזה. בממד זוגי-אי-זוגי, אינווריאנט ארף של התבנית האנטי-ריבועית הזאת הוא '''אינווריאנט קרוויר'''.
+
+בהינתן משטח מכוון <math>\Sigma</math> שמשוכן ב-<math>\mathbb R^3</math>, על חבורת ההומולוגיה האמצעית <math>H_1(\Sigma)</math> יש לא רק תבנית אנטי-סימטרית (דרך חיתוך), אלא גם תבנית אנטי-ריבועית, שאפשר לראות בה עידון ריבועי, דרך '''קישור עצמי'''. התבנית האנטי-סימטרית היא אינווריאנט של המשטח <math>\Sigma</math>, ואילו התבנית האנטי-ריבועית היא אינווריאנט של השיכון <math>\Sigma \subset \mathbb R^3</math>, למשל עבור משטח זייפרט של קשר. אינווריאנט ארף של התבנית האנטי-ריבועית הוא אינווריאנט של קובורדיזם ממוסגר, שיוצר את חבורת ההומוטופיה היציבה הראשונה <math>\pi_1^s</math>.
+
+עבור הטורוס המשוכן הסטנדרטי, התבנית האנטי-סימטרית היא <math>\left(\begin{smallmatrix}0 & 1\\ -1 & 0\end{smallmatrix}\right)</math> (ביחס לבסיס הסימפלקטי הסטנדרטי), והעידון האנטי-ריבועי הוא <math>xy</math> ביחס לבסיס הזה: <math>Q(1, 0) = Q(0, 1) = 0</math>, כלומר עקומי הבסיס אינם מקושרים עם עצמם; ו-<math>Q(1, 1) = 1</math>: העקום <math>(1, 1)</math> מקושר עם עצמו, כמו בסיבוב של הופף. (לתבנית הזאת אינווריאנט ארף 0, ולכן לטורוס המשוכן הזה אינווריאנט קרוויר 0.)
+
+== שימושים ==
+שימוש מרכזי הוא ב'''תורת הניתוחים האלגברית''', שבה חבורות ה-L הזוגיות מוגדרות כחבורות ויט של תבניות ε-ריבועיות, על ידי C. T. C. וול.
+
+== דוגמה חישובית ==
+הקוד בודק:
+# את המבנה של <math>Q^\varepsilon(\mathbb Z^n)</math> ושל <math>Q_\varepsilon(\mathbb Z^n)</math> עבור <math>n = 2, 3, 4</math>, בעזרת צורה נורמלית של סמית של <math>1 - \varepsilon T</math> ב-PARI/GP (דרך cypari2): ל-<math>\varepsilon = +1</math> אין פיתול, ול-<math>\varepsilon = -1</math> הפיתול הוא <math>(\mathbb Z/2)^n</math>;
+# שהרכבת הסימטריזציה עם המעבר חזרה היא כפל ב-2, על הדוגמה <math>3x^2 + 5xy + 7y^2</math>;
+# את אינווריאנט ארף לכל העידונים הריבועיים של התבנית הסימפלקטית הסטנדרטית על <math>\mathbb F_2^2</math> ועל <math>\mathbb F_2^4</math>: הנוסחה <math>\sum Q(a_i)Q(b_i)</math> שווה לערך שמתקבל ברוב הנקודות, ומספרי האפסים מתאימים לנוסחה; ואת הטורוס הסטנדרטי <math>Q = xy</math>;
+# שבחוג <math>\mathbb Z[\tfrac{1+i}{2}]</math> נמצאים <math>1/2</math> ו-<math>i</math>;
+# את סימן הסימטריה של תבנית החיתוך לפי הממד.
+
+<div dir="ltr"><pre>
+# תבניות ε-ריבועיות: בדיקות מעל Z ומעל F_2
+from itertools import product
+from fractions import Fraction as Fr
+from cypari2 import Pari
+pari = Pari()
+
+# 1. התבניות ה-ε-סימטריות הן הגרעין של 1 - εT, והתבניות ה-ε-ריבועיות הן הקו-גרעין,
+#    כאשר T היא השחלוף על מטריצות n x n מעל Z. מחשבים את הקו-גרעין בצורה נורמלית של סמית.
+def one_minus_epsT(n, eps):
+    N = n * n
+    rows = []
+    for i in range(n):
+        for j in range(n):
+            # (1 - eps T)(E_ij) = E_ij - eps E_ji
+            col = [0] * N
+            col[i*n + j] += 1
+            col[j*n + i] -= eps
+            rows.append(col)
+    return pari.matrix(N, N, [x for r in zip(*rows) for x in r])
+for n in [2, 3, 4]:
+    for eps in [1, -1]:
+        A = one_minus_epsT(n, eps)
+        snf = [int(d) for d in pari.matsnf(A)]
+        free = snf.count(0)
+        tors = [d for d in snf if d not in (0, 1)]
+        ker = n*n - int(pari.matrank(A))
+        print(f"n={n}, eps={eps:+d}: rank of eps-symmetric forms = {ker}; "
+              f"eps-quadratic forms = Z^{free} + {'(Z/2)^%d' % len(tors) if tors else '0'}")
+print("for eps=+1 the torsion is 0; for eps=-1 it is (Z/2)^n: the values Q(e_i) mod 2")
+
+# 2. הרכבה של סימטריזציה ושל המעבר החוזר נותנת כפל ב-2: תבנית ריבועית ex^2+fxy+gy^2
+e, f, g = 3, 5, 7
+lift = [ [e, f], [0, g] ]
+sym = [ [lift[i][j] + lift[j][i] for j in range(2)] for i in range(2)]
+back = (sym[0][0], sym[0][1] + sym[1][0], sym[1][1])
+print("(1+T) of", (e, f, g), "=", sym, "; back to a quadratic form:", back, "= 2 *", (e, f, g))
+
+# 3. אינווריאנט ארף מעל F_2: Q(x+y) = Q(x) + Q(y) + B(x,y) עם B הסימפלקטית הסטנדרטית
+def B(x, y, g):
+    return sum(x[2*i]*y[2*i+1] + x[2*i+1]*y[2*i] for i in range(g)) % 2
+for g in [1, 2]:
+    vecs = list(product([0, 1], repeat=2*g))
+    stats = {0: 0, 1: 0}
+    count = 0
+    for vals in product([0, 1], repeat=2*g):             # Q על הבסיס קובע את Q
+        def Q(x):
+            s = sum(vals[k] * x[k] for k in range(2*g))
+            s += sum(x[a] * x[b] * B([int(t == a) for t in range(2*g)], [int(t == b) for t in range(2*g)], g)
+                     for a in range(2*g) for b in range(a + 1, 2*g))
+            return s % 2
+        arf = sum(Q([int(t == 2*i) for t in range(2*g)]) * Q([int(t == 2*i+1) for t in range(2*g)]) for i in range(g)) % 2
+        zeros = sum(1 for x in vecs if Q(x) == 0)
+        majority = 0 if zeros > len(vecs) // 2 else 1
+        assert arf == majority
+        assert zeros == (2**(2*g-1) + 2**(g-1) if arf == 0 else 2**(2*g-1) - 2**(g-1))
+        stats[arf] += 1
+    print(f"genus {g}: {2**(2*g)} quadratic refinements, Arf 0: {stats[0]}, Arf 1: {stats[1]}; "
+          "Arf = majority value, checked")
+# הטורוס המשוכן הסטנדרטי: Q = xy
+Q = lambda x: (x[0] * x[1]) % 2
+print("standard torus Q = xy: Q(1,0), Q(0,1), Q(1,1) =", Q((1, 0)), Q((0, 1)), Q((1, 1)),
+      "; Arf =", Q((1, 0)) * Q((0, 1)))
+
+# 4. החוג Z[(1+i)/2] עם הצמדה מרוכבת: lambda = (1+i)/2 מקיים lambda + conj(lambda) = 1
+#    אבל conj(lambda) = 1 - lambda כבר בחוג, ולכן גם 1/2 = lambda * conj(lambda) בחוג.
+class G:
+    def __init__(s, a, b): s.a, s.b = Fr(a), Fr(b)
+    def __add__(s, o): return G(s.a + o.a, s.b + o.b)
+    def __sub__(s, o): return G(s.a - o.a, s.b - o.b)
+    def __mul__(s, o): return G(s.a*o.a - s.b*o.b, s.a*o.b + s.b*o.a)
+    def conj(s): return G(s.a, -s.b)
+    def __repr__(s): return f"{s.a} + {s.b}i"
+lam = G(Fr(1, 2), Fr(1, 2)); one = G(1, 0)
+print("lambda + conj(lambda) =", lam + lam.conj())
+print("conj(lambda) == 1 - lambda:", repr(lam.conj()) == repr(one - lam))
+print("lambda * (1 - lambda) =", lam * (one - lam), " -> 1/2 lies in Z[(1+i)/2]")
+print("i = 2*lambda - 1 =", G(2, 0) * lam - one, " -> the ring is Z[1/2, i], not a lattice in C")
+
+# 5. סימטריה של תבנית החיתוך על H_{n/2} של יריעה מממד n זוגי: (-1)^{(n/2)^2}
+print("intersection form sign by dimension n:", {n: (-1)**((n//2)**2) for n in [2, 4, 6, 8, 10]})
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n=2, eps=+1: rank of eps-symmetric forms = 3; eps-quadratic forms = Z^3 + 0
+n=2, eps=-1: rank of eps-symmetric forms = 1; eps-quadratic forms = Z^1 + (Z/2)^2
+n=3, eps=+1: rank of eps-symmetric forms = 6; eps-quadratic forms = Z^6 + 0
+n=3, eps=-1: rank of eps-symmetric forms = 3; eps-quadratic forms = Z^3 + (Z/2)^3
+n=4, eps=+1: rank of eps-symmetric forms = 10; eps-quadratic forms = Z^10 + 0
+n=4, eps=-1: rank of eps-symmetric forms = 6; eps-quadratic forms = Z^6 + (Z/2)^4
+for eps=+1 the torsion is 0; for eps=-1 it is (Z/2)^n: the values Q(e_i) mod 2
+(1+T) of (3, 5, 7) = [ [6, 5], [5, 14] ] ; back to a quadratic form: (6, 10, 14) = 2 * (3, 5, 7)
+genus 1: 4 quadratic refinements, Arf 0: 3, Arf 1: 1; Arf = majority value, checked
+genus 2: 16 quadratic refinements, Arf 0: 10, Arf 1: 6; Arf = majority value, checked
+standard torus Q = xy: Q(1,0), Q(0,1), Q(1,1) = 0 0 1 ; Arf = 0
+lambda + conj(lambda) = 1 + 0i
+conj(lambda) == 1 - lambda: True
+lambda * (1 - lambda) = 1/2 + 0i  -> 1/2 lies in Z[(1+i)/2]
+i = 2*lambda - 1 = 0 + 1i  -> the ring is Z[1/2, i], not a lattice in C
+intersection form sign by dimension n: {2: -1, 4: 1, 6: -1, 8: 1, 10: -1}
+</pre></div>
+
+== ראו גם ==
+* [[תבנית ריבועית]]
+* [[אינווריאנט ארף]]
+* [[משפט ויט]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">A. Ranicki, Algebraic L-theory and Topological Manifolds, Cambridge Tracts in Mathematics 102, Cambridge University Press, 1992.</span>
+* <span dir="ltr">C. T. C. Wall, Surgery on Compact Manifolds, 2nd ed., Mathematical Surveys and Monographs 69, AMS, 1999.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תבניות ריבועיות]]
