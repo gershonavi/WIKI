@@ -858,7 +858,7 @@ Additive number theory:
 - [x] Schwarz triangle function
 - [x] Shimura subgroup
 - [x] Theta constant
-- [ ] Umbral moonshine
+- [x] Umbral moonshine
 - [x] 1 − 2 + 4 − 8 + ⋯
 - [x] 1 + 2 + 4 + 8 + ⋯
 - [ ] ℓ-adic sheaf
