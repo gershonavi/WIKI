@@ -58,7 +58,7 @@ def barker(N):
             out.append("".join("+" if a > 0 else "-" for a in x))
     return out
 found = {N: barker(N) for N in range(2, 19)}
-print("lengths N <= 18 with a Barker code:", [N for N in found if found[N]])
+print("lengths N <= 18 with a Barker code:", [N for N in found if found[N] ])
 print("N = 11:", found[11][:2], "; N = 13:", found[13][:2])
 </pre></div>
 פלט:

@@ -91,16 +91,16 @@ import numpy as np
 from cypari2 import Pari
 pari = Pari()
 
-# 1. Restriction of scalars: SL_2(Z[i]) inside GL_4(Z) via a + bi -> [[a, -b], [b, a]]
+# 1. Restriction of scalars: SL_2(Z[i]) inside GL_4(Z) via a + bi -> [ [a, -b], [b, a] ]
 def blk(z):
     a, b = int(z.real), int(z.imag)
-    return np.array([[a, -b], [b, a]])
+    return np.array([ [a, -b], [b, a] ])
 def res(M):
-    return np.block([[blk(M[0][0]), blk(M[0][1])], [blk(M[1][0]), blk(M[1][1])]])
-A = [[1j, 0], [0, -1j]]; B = [[1, 1 + 1j], [0, 1]]
+    return np.block([ [blk(M[0][0]), blk(M[0][1])], [blk(M[1][0]), blk(M[1][1])] ])
+A = [ [1j, 0], [0, -1j] ]; B = [ [1, 1 + 1j], [0, 1] ]
 AB = np.array(A) @ np.array(B)
 print("restriction of scalars is multiplicative:", np.array_equal(res(AB.tolist()), res(A) @ res(B)),
-      "| integer 4x4 image of [[1, 1+i], [0, 1]]:", res(B).tolist(), "det", round(np.linalg.det(res(B))))
+      "| integer 4x4 image of [ [1, 1+i], [0, 1] ]:", res(B).tolist(), "det", round(np.linalg.det(res(B))))
 
 # 2. Borel-Harish-Chandra: the lattice O(q)(Z) is cocompact iff q is anisotropic over Q
 for coeffs in ([1, 1, -2], [1, 1, -3], [1, 1, 1, -7], [1, 1, 1, -3], [1, 1, 1, 1, -7]):   # 5 variables: always isotropic (Meyer)
@@ -140,7 +140,7 @@ def mul(g, h):
 n = len(verts); Adj = np.zeros((n, n))
 for v in verts:
     for g in gens:
-        Adj[index[v], index[mul(v, g)]] += 1
+        Adj[index[v], index[mul(v, g)] ] += 1
 ev = np.sort(np.linalg.eigvalsh(Adj))
 legendre = pow(p, (q - 1) // 2, q)
 nontriv = [e for e in ev if abs(abs(e) - (p + 1)) > 1e-8]
@@ -164,7 +164,7 @@ print("   girth = %d, LPS lower bound 4 log_5 13 - log_5 4 = %.3f" % (best, 4 * 
 </pre></div>
 פלט:
 <div dir="ltr"><pre>
-restriction of scalars is multiplicative: True | integer 4x4 image of [[1, 1+i], [0, 1]]: [[1, 0, 1, -1], [0, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 1]] det 1
+restriction of scalars is multiplicative: True | integer 4x4 image of [ [1, 1+i], [0, 1] ]: [ [1, 0, 1, -1], [0, 1, 1, 1], [0, 0, 1, 0], [0, 0, 0, 1] ] det 1
 form [1, 1, -2]       isotropic, zero [1, 1, -1] -> lattice not cocompact
 form [1, 1, -3]       anisotropic over Q -> lattice cocompact
 form [1, 1, 1, -7]    anisotropic over Q -> lattice cocompact

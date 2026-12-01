@@ -50,7 +50,7 @@ for a in range(-isqrt(N), isqrt(N) + 1):
 assert all(c[0] % 4 == 0 and c[1] % 4 == 0 for c in coef)
 coef = [(c[0] // 4, c[1] // 4) for c in coef]
 fmt = lambda c: "%d%+d*z" % c if c[1] else str(c[0])
-print("theta series coefficients a_1..a_20:", [fmt(c) for c in coef[1:21]])
+print("theta series coefficients a_1..a_20:", [fmt(c) for c in coef[1:21] ])
 # eigenform check: multiplicativity a_mn = a_m a_n for coprime m, n
 def cmul(x, y):           # (a + b z)(c + d z) with z^2 = -1 - z
     a, b = x; c, d = y
@@ -66,13 +66,13 @@ def trace(p):
 print("a_p = psi(a+bi) + psi(a-bi) for all primes p = 1 mod 4, p != 13, below %d:" % N, all(coef[p] == trace(p) for p in primes if p % 4 == 1))
 # independent check with PARI: weight-one cusp forms of level 52 and character eps(n) = chi_{-4}(n) chi(n mod 13)
 G = pari.znstar(52, 1)
-cyc = [int(c) for c in G[1][1]]
-gens = [int(pari.lift(g)) for g in G[1][2]]
+cyc = [int(c) for c in G[1][1] ]
+gens = [int(pari.lift(g)) for g in G[1][2] ]
 def eps_exp6(n):           # eps(n) = exp(2 pi i * eps_exp6(n) / 6)
     c4 = 0 if n % 4 == 1 else 3
     return (c4 + 2 * chi_exp(n)) % 6
 v = [eps_exp6(g) * c // 6 for g, c in zip(gens, cyc)]
-mf = pari.mfinit([52, 1, [G, v]], 1)
+mf = pari.mfinit([52, 1, [G, v] ], 1)
 print("PARI: dim S_1(52, eps) =", int(pari.mfdim(mf)))
 B = pari.mfeigenbasis(mf)
 for F in B:

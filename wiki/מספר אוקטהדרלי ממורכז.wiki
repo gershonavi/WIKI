@@ -29,7 +29,7 @@ def delannoy(m, n):
     return sum(comb(m, k) * comb(n, k) * 2 ** k for k in range(min(m, n) + 1))
 print("Delannoy numbers D(3, n):", all(delannoy(3, n) == CO(n) for n in range(500)))
 def paths(m, n):                                     # E, N, NE steps on an m x n grid
-    P = [[0] * (n + 1) for _ in range(m + 1)]
+    P = [ [0] * (n + 1) for _ in range(m + 1)]
     for i in range(m + 1):
         for j in range(n + 1):
             P[i][j] = 1 if i == 0 or j == 0 else P[i - 1][j] + P[i][j - 1] + P[i - 1][j - 1]

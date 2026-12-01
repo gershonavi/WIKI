@@ -18,7 +18,7 @@ pari = cypari2.Pari()
 curves = {"11a1": [0, -1, 1, -10, -20], "37a1": [0, 0, 1, -1, 0], "389a1": [0, 1, 1, -2, 0], "571a1": [0, -1, 1, -929, -10595]}
 for name, a in curves.items():
     E = pari.ellinit(a)
-    r, R, s = [int(x) for x in pari.ellrank(E)[:3]]
+    r, R, s = [int(x) for x in pari.ellrank(E)[:3] ]
     t2 = len([1 for T in pari.elltors(E)[1] if int(T) % 2 == 0])          # number of cyclic factors of even order
     sel = R + s + t2                                                         # dim_F2 of the 2-Selmer group
     pts = r + t2                                                             # dim_F2 of E(Q)/2E(Q) (when r = R)

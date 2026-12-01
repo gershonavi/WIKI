@@ -41,7 +41,7 @@ print("Chen primes that are not the lower twin:", [p for p in P if chen(p) and n
 print("non-Chen primes:", [p for p in P if not chen(p)][:13])
 ss = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71]
 print("the 15 supersingular primes are Chen primes:", all(chen(p) for p in ss))
-M = [[17, 89, 71], [113, 59, 5], [47, 29, 101]]
+M = [ [17, 89, 71], [113, 59, 5], [47, 29, 101] ]
 lines = [sum(r) for r in M] + [sum(M[i][j] for i in range(3)) for j in range(3)] + [sum(M[i][i] for i in range(3)), sum(M[i][2 - i] for i in range(3))]
 print("Ondrejka's magic square: line sums", set(lines), "; all entries Chen primes:", all(chen(x) for r in M for x in r))
 for h in (2, 4, 6, 8, 10):

@@ -18,7 +18,7 @@ def factorial_designs(n, smallest=2):
     out = []
     for k in range(smallest, n + 1):
         if n % k == 0:
-            out += [[k] + rest for rest in factorial_designs(n // k, k)]
+            out += [ [k] + rest for rest in factorial_designs(n // k, k)]
     return out
 
 for groups in range(2, 13):

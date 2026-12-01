@@ -42,7 +42,7 @@ for name, a, b, P, d in [("y^2 = x^3 - 25x, P = (-4, 6), CM by Z[i]", -25, 0, (-
                     if isprime(p) and jacobi_symbol(-d, p) == -1 and (4 * a**3 + 27 * b * b) % p)
     print(name, "| every prime p with (-d|p) = -1 satisfies (p+1)P = O:", primes_ok)
     L = [n for n in range(9, 100000, 2) if epsp(n, a, b, P, d)]
-    print("   elliptic pseudoprimes below 10^5:", len(L), "; the first ones:", [(n, factorint(n)) for n in L[:8]])
+    print("   elliptic pseudoprimes below 10^5:", len(L), "; the first ones:", [(n, factorint(n)) for n in L[:8] ])
 </pre></div>
 פלט:
 <div dir="ltr"><pre>

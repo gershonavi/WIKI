@@ -20,7 +20,7 @@ pari = Pari()
 
 def run(name, pol):
     nf, gal = pari.nfinit(pol), pari.galoisinit(pol)
-    perms = [tuple(int(x) for x in g) for g in gal[5]]
+    perms = [tuple(int(x) for x in g) for g in gal[5] ]
     mul = lambda g, h: tuple(g[h[i] - 1] for i in range(len(h)))
     inv = lambda g: tuple(sorted(range(1, len(g) + 1), key=lambda i: g[i - 1]))
     e = tuple(range(1, len(perms[0]) + 1))

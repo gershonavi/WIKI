@@ -17,7 +17,7 @@ import numpy as np
 
 def omega_matrix(n):
     w = cmath.exp(2j * cmath.pi / n)
-    return np.array([[w ** (i * j) for j in range(1, n + 1)] for i in range(1, n + 1)])
+    return np.array([ [w ** (i * j) for j in range(1, n + 1)] for i in range(1, n + 1)])
 def minors(n, smallest_only=True):
     """all square minors of Omega_n: returns (number of minors, smallest |minor|, a vanishing one if any)"""
     M = omega_matrix(n); cnt, small, zero = 0, float("inf"), None
@@ -34,7 +34,7 @@ for n in (2, 3, 4, 5, 6, 7, 8, 9):
 
 # Tao's uncertainty principle for Z/p: |supp f| + |supp f^| >= p + 1, and every pair of sizes with equality occurs
 def fourier_support_sizes(p, trials=2000, rng=np.random.default_rng(1)):
-    F = np.array([[cmath.exp(-2j * cmath.pi * x * y / p) for y in range(p)] for x in range(p)])
+    F = np.array([ [cmath.exp(-2j * cmath.pi * x * y / p) for y in range(p)] for x in range(p)])
     worst = {}
     for k in range(1, p + 1):
         for _ in range(trials // p):
@@ -53,7 +53,7 @@ for p in (5, 7, 11):
     print("p = %d: random f with |supp f| = k always have |supp f^| = p (%s); for every k a constructed f has |supp f^| = p + 1 - k exactly" % (p, all(v == p for v in w.values())))
 # for composite n the principle fails: the indicator of a subgroup is its own Fourier transform up to scaling
 n = 6; f = np.array([1, 0, 1, 0, 1, 0], complex)
-F = np.array([[cmath.exp(-2j * cmath.pi * x * y / n) for y in range(n)] for x in range(n)])
+F = np.array([ [cmath.exp(-2j * cmath.pi * x * y / n) for y in range(n)] for x in range(n)])
 print("n = 6, f = indicator of {0, 2, 4}: |supp f| + |supp f^| =", int((abs(f) > 1e-9).sum()) + int((abs(F @ f) > 1e-9).sum()), "< n + 1 = 7")
 </pre></div>
 פלט:

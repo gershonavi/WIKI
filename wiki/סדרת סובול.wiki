@@ -47,7 +47,7 @@ def directions(s, a, m):
     return [m[j] << (B - j - 1) for j in range(B)]
 
 def sobol(d, N, params=JK, gray=True):
-    V = [ [1 << (B - j - 1) for j in range(B)] ] + [directions(*p) for p in params[:d - 1]]
+    V = [ [1 << (B - j - 1) for j in range(B)] ] + [directions(*p) for p in params[:d - 1] ]
     X = np.zeros((N, d)); x = [0] * d
     for n in range(N):
         if gray:                             # Antonov-Saleev: G(n) differs from G(n-1) in the bit of the lowest zero of n-1
@@ -87,8 +87,8 @@ print("every block of 2^8 consecutive points (k 2^8 .. (k+1) 2^8 - 1) of dims 1-
       all(is_net(X[k << 8:(k + 1) << 8, :2], 8, 0) for k in range(16)))
 
 def property_A(params, d):
-    V = [ [1 << (B - j - 1) for j in range(B)] ] + [directions(*p) for p in params[:d - 1]]
-    M = np.array([[V[k][j] >> (B - 1) & 1 for k in range(d)] for j in range(d)]) % 2   # first binary digit of v_(k,j)
+    V = [ [1 << (B - j - 1) for j in range(B)] ] + [directions(*p) for p in params[:d - 1] ]
+    M = np.array([ [V[k][j] >> (B - 1) & 1 for k in range(d)] for j in range(d)]) % 2   # first binary digit of v_(k,j)
     r = 0; M = M.copy()
     for c in range(d):
         piv = next((i for i in range(r, d) if M[i, c]), None)

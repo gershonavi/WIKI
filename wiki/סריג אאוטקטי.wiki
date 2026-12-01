@@ -34,9 +34,9 @@ def eutactic_coefficients(S):
     res = linprog(np.r_[np.zeros(k), -1], A_ub=np.hstack([-np.eye(k), np.ones((k, 1))]), b_ub=np.zeros(k),
                   A_eq=A_eq, b_eq=sym(np.eye(n)), bounds=[(None, None)] * (k + 1))
     return (None, None) if res.status != 0 else (-res.fun, res.x[:k])
-def hexagonal(): return np.array([[1, 0], [0.5, math.sqrt(3) / 2]])
-def rhombic(deg): return np.array([[1, 0], [math.cos(math.radians(deg)), math.sin(math.radians(deg))]])
-D4 = np.array([[1, 1, 0, 0], [1, -1, 0, 0], [0, 1, -1, 0], [0, 0, 1, -1]], float)
+def hexagonal(): return np.array([ [1, 0], [0.5, math.sqrt(3) / 2] ])
+def rhombic(deg): return np.array([ [1, 0], [math.cos(math.radians(deg)), math.sin(math.radians(deg))] ])
+D4 = np.array([ [1, 1, 0, 0], [1, -1, 0, 0], [0, 1, -1, 0], [0, 0, 1, -1] ], float)
 for name, B in (("Z^2", np.eye(2)), ("A2 (hexagonal)", hexagonal()), ("rhombic, 70 degrees", rhombic(70)), ("rhombic, 80 degrees", rhombic(80)),
                 ("Z^3", np.eye(3)), ("D4", D4)):
     m, S = min_vectors(B)

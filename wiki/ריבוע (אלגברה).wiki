@@ -54,10 +54,10 @@ print("integers with XOR and AND form a Boolean ring (x * x = x, distributivity)
 # Cayley-Dickson doubling: (a, b)(c, d) = (ac - d* b, da + b c*), conjugate (a, b)* = (a*, -b)
 def mul(x, y):
     n = len(x)
-    if n == 1: return [x[0] * y[0]]
+    if n == 1: return [x[0] * y[0] ]
     h = n // 2; a, b, c, d = x[:h], x[h:], y[:h], y[h:]
     return [p - q for p, q in zip(mul(a, c), mul(conj(d), b))] + [p + q for p, q in zip(mul(d, a), mul(b, conj(c)))]
-def conj(x): return [x[0]] + [-t for t in x[1:]]
+def conj(x): return [x[0] ] + [-t for t in x[1:] ]
 def norm(x): return sum(t * t for t in x)
 for n, name in ((1, "R"), (2, "C"), (4, "quaternions"), (8, "octonions"), (16, "sedenions")):
     ok = all(norm(mul(x, y)) == norm(x) * norm(y) for x, y in
@@ -81,7 +81,7 @@ odd = {(0,): 3, (1,): -2, (2,): 5, (0, 1, 2): 7}
 even = {(): 2, (0, 1): 1}
 print("in an exterior algebra: (odd element)^2 =", wedge(odd, odd), "; (even element)^2 =", wedge(even, even))
 # (xy)^2 = x^2 y^2 in a commutative semigroup, but not for matrices
-A = np.array([[1, 1], [0, 1]]); B = np.array([[1, 0], [1, 1]])
+A = np.array([ [1, 1], [0, 1] ]); B = np.array([ [1, 0], [1, 1] ])
 print("(AB)^2 = A^2 B^2 for these non-commuting matrices:", np.array_equal((A @ B) @ (A @ B), (A @ A) @ (B @ B)))
 </pre></div>
 פלט:

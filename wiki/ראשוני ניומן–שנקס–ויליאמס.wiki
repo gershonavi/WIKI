@@ -37,7 +37,7 @@ print("convergents of sqrt(2):", [str(c) for c in conv], "; numerators = S_1..S_
 
 idx = [n for n in range(3, 2000, 2) if is_prime(S[n])]
 print("odd indices n < 2000 with S_n prime:", idx)
-print("first NSW primes:", [S[n] for n in idx[:5]])
+print("first NSW primes:", [S[n] for n in idx[:5] ])
 print("all these indices are prime:", all(is_prime(n) for n in idx))
 print("even indices n < 2000 with S_n prime (not NSW primes):", [(n, S[n]) for n in range(2, 2000, 2) if is_prime(S[n])])
 print("S_(ab) divisible by S_a for odd b (a, b < 40):", all(S[a * b] % S[a] == 0 for a in range(1, 40) for b in range(1, 40, 2)))

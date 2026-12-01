@@ -224,7 +224,7 @@ print("coin tossing: #sequences without k tails = F_(m+2)^(k):",
 
 w = ["b", "a"]
 for _ in range(6): w.append(w[-1] + w[-2])
-print("Fibonacci words:", w[:7], " lengths:", [len(s) for s in w[:9]])
+print("Fibonacci words:", w[:7], " lengths:", [len(s) for s in w[:9] ])
 
 Fn = [F(n) for n in range(40)]
 conv = [Fn]

@@ -77,7 +77,7 @@ for q in (211, 223, 227):
         x, y, found, truth = lattice_sieve(q, rq)
         assert all(F(a, b) % q == 0 for a, b in found)
         print("special q = %d, r = %3d: reduced basis %s, %s; relations found by sieving: %3d, by brute force in the same region: %3d; e.g. %s"
-              % (q, rq, x, y, len(found), len(truth), [(a, b, factorint(F(a, b))) for a, b in found[:1]]))
+              % (q, rq, x, y, len(found), len(truth), [(a, b, factorint(F(a, b))) for a, b in found[:1] ]))
 </pre></div>
 פלט:
 <div dir="ltr"><pre>

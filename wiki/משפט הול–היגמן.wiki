@@ -55,7 +55,7 @@ def normal_p_subgroup_trivial(G, p):
     return True
 
 p = 3
-SL2F3 = closure([np.array([[1, 1], [0, 1]]), np.array([[0, -1], [1, 0]])], p)
+SL2F3 = closure([np.array([ [1, 1], [0, 1] ]), np.array([ [0, -1], [1, 0] ])], p)
 syl2 = [A for A in SL2F3 if order(A, p) in (1, 2, 4)]
 print("SL_2(F_3): order %d; elements of order 3: %d, all with minimal polynomial (X - 1)^%s; r = 3 - 1 = p^n - p^(n-1)" % (
     len(SL2F3), sum(1 for A in SL2F3 if order(A, p) == 3), {r_exponent(A, p) for A in SL2F3 if order(A, p) == 3}))
@@ -63,11 +63,11 @@ print("   Sylow 2-subgroup: order %d, abelian: %s (quaternion group); O_3 = 1: %
     len(syl2), is_abelian(syl2, p), normal_p_subgroup_trivial(SL2F3, p)))
 # the generic case r = p^n: S_3 = GL_2(F_2) acting on F_2^2
 p = 2
-GL2F2 = closure([np.array([[1, 1], [0, 1]]), np.array([[0, 1], [1, 1]])], p)
+GL2F2 = closure([np.array([ [1, 1], [0, 1] ]), np.array([ [0, 1], [1, 1] ])], p)
 print("GL_2(F_2) = S_3: order %d; elements of order 2 have r = %s = 2^1; O_2 = 1: %s" % (
     len(GL2F2), {r_exponent(A, p) for A in GL2F2 if order(A, p) == 2}, normal_p_subgroup_trivial(GL2F2, p)))
 # a p-group alone has O_p(G) = G, so the hypothesis O_p(G) = 1 matters: the unipotent group {[1, a; 0, 1]} over F_5 has r = 2 < 5
-U = closure([np.array([[1, 1], [0, 1]])], 5)
+U = closure([np.array([ [1, 1], [0, 1] ])], 5)
 print("unipotent group of order 5 over F_5: r = %s < 5 = p^n, but here O_5(G) = G, so the theorem does not apply" % {r_exponent(A, 5) for A in U if order(A, 5) == 5})
 </pre></div>
 פלט:

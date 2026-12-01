@@ -24,8 +24,8 @@ def serre_rank(G, mul, inv, iota):
     idx = {g: i for i, g in enumerate(G)}
     n = len(G)
     def op(h):            # matrix of left translation (h.lambda)(g) = lambda(h^{-1} g)
-        M = [[0] * n for _ in range(n)]
-        for g in G: M[idx[g]][idx[mul(inv(h), g)]] = 1
+        M = [ [0] * n for _ in range(n)]
+        for g in G: M[idx[g] ][idx[mul(inv(h), g)] ] = 1
         return Matrix(M)
     I = Matrix.eye(n); Iota = op(iota)
     rows = []
@@ -42,7 +42,7 @@ for m in (5, 7, 8, 12, 13, 15, 21):
     print("L = Q(zeta_%d): rank %d, expected phi(m)/2 + 1 = %d" % (m, r, len(G) // 2 + 1))
 # L = splitting field of x^3 - 2, G = S_3, iota a transposition; largest CM subfield Q(sqrt -3) -> expect 2
 S3 = list(permutations(range(3)))
-mul = lambda a, b: tuple(a[b[i]] for i in range(3)); inv = lambda a: tuple(sorted(range(3), key=lambda i: a[i]))
+mul = lambda a, b: tuple(a[b[i] ] for i in range(3)); inv = lambda a: tuple(sorted(range(3), key=lambda i: a[i]))
 print("L = Q(2^(1/3), zeta_3), G = S_3: rank %d, expected [Q(sqrt -3):Q]/2 + 1 = 2" % serre_rank(S3, mul, inv, (1, 0, 2)))
 # L real (iota = identity), e.g. Q(sqrt 2): only the norm character survives -> rank 1
 print("L = Q(sqrt 2), iota trivial: rank %d, expected 1" % serre_rank([1, 2], lambda a, b: 1 if a == b else 2, lambda a: a, 1))

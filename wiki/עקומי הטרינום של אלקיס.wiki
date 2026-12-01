@@ -35,9 +35,9 @@ nz = [v for v in vecs if any(v)]
 def mat_perm(M, pts, affine=None):
     img = lambda v: tuple((sum(M[i][j] * v[j] for j in range(3)) + (affine[i] if affine else 0)) % 2 for i in range(3))
     return Permutation([pts.index(img(v)) for v in pts])
-A = [[1, 1, 0], [0, 1, 0], [0, 0, 1]]; B = [[0, 0, 1], [1, 0, 0], [0, 1, 0]]; C = [[1, 0, 0], [0, 1, 1], [0, 0, 1]]
+A = [ [1, 1, 0], [0, 1, 0], [0, 0, 1] ]; B = [ [0, 0, 1], [1, 0, 0], [0, 1, 0] ]; C = [ [1, 0, 0], [0, 1, 1], [0, 0, 1] ]
 GL32 = PermutationGroup([mat_perm(A, nz), mat_perm(B, nz), mat_perm(C, nz)])
-AGL32 = PermutationGroup([mat_perm(A, vecs), mat_perm(B, vecs), mat_perm(C, vecs), mat_perm([[1, 0, 0], [0, 1, 0], [0, 0, 1]], vecs, (1, 0, 0))])
+AGL32 = PermutationGroup([mat_perm(A, vecs), mat_perm(B, vecs), mat_perm(C, vecs), mat_perm([ [1, 0, 0], [0, 1, 0], [0, 0, 1] ], vecs, (1, 0, 0))])
 P1 = list(range(7)) + ["inf"]
 def mob(a, b, c, d):
     def f(z):

@@ -18,7 +18,7 @@ import numpy as np
 p, n = 5, 25                      # cube of order n = p^2 holding the numbers 1..n^3 = 1..5^6
 def M(a):                         # multiplication by a = a0 + a1 w in GF(25) = GF(5)[w]/(w^2 - 2), as a 2x2 matrix
     a0, a1 = a
-    return np.array([[a0, 2 * a1], [a1, a0]]) % p
+    return np.array([ [a0, 2 * a1], [a1, a0] ]) % p
 
 def rank_mod_p(A):
     A = A.copy() % p; r = 0
@@ -49,13 +49,13 @@ def good(A):
 random.seed(7); tries = 0
 while True:
     tries += 1
-    coef = [[(random.randrange(p), random.randrange(p)) for _ in range(3)] for _ in range(3)]   # a_r, b_r, c_r
-    A = np.block([[M(c) for c in row] for row in coef])
+    coef = [ [(random.randrange(p), random.randrange(p)) for _ in range(3)] for _ in range(3)]   # a_r, b_r, c_r
+    A = np.block([ [M(c) for c in row] for row in coef])
     if rank_mod_p(A) == 6 and good(A): break
 print("found after %d random tries" % tries)
 
 # build the cube: coordinate x in 0..24 <-> digits (x % 5, x // 5) <-> element of GF(25)
-coords = np.array([[x % p, x // p] for x in range(n)])
+coords = np.array([ [x % p, x // p] for x in range(n)])
 cube = np.zeros((n, n, n), dtype=np.int64)
 for i in range(n):
     for j in range(n):

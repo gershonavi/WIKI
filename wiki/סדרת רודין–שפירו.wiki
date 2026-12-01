@@ -57,11 +57,11 @@ print("odd-part recursion for u_n:", all(u_rec(n) == u(n) for n in range(N)), ";
 phi = {"a": "ab", "b": "ac", "c": "db", "d": "dc"}; tau = {"a": 1, "b": 1, "c": -1, "d": -1}
 w = "a"
 while len(w) < N: w = "".join(phi[ch] for ch in w)
-print("tau(fixed point of phi) = Rudin-Shapiro:", all(tau[w[n]] == r(n) for n in range(N)))
+print("tau(fixed point of phi) = Rudin-Shapiro:", all(tau[w[n] ] == r(n) for n in range(N)))
 # substitution on pairs
 sub = {(1, 1): (1, 1, 1, -1), (1, -1): (1, 1, -1, 1), (-1, 1): (-1, -1, 1, -1), (-1, -1): (-1, -1, -1, 1)}
 s = [1, 1]
-while len(s) < N: s = [x for i in range(0, len(s), 2) for x in sub[(s[i], s[i + 1])]]
+while len(s) < N: s = [x for i in range(0, len(s), 2) for x in sub[(s[i], s[i + 1])] ]
 print("fixed point of the pair substitution = Rudin-Shapiro:", s[:N] == [r(n) for n in range(N)])
 runs = max(len(list(g)) for _, g in itertools.groupby(r(n) for n in range(N)))
 print("longest run of equal terms among the first 2^16:", runs)
@@ -113,7 +113,7 @@ def S_sum(Nn, xx):
 def Z(Nn, J, H, beta):
     tot = 0
     for sg in itertools.product((-1, 1), repeat=Nn):
-        s2 = list(sg) + [sg[0]]
+        s2 = list(sg) + [sg[0] ]
         Ham = -J * sum(s2[k] * s2[k + 1] for k in range(Nn)) - H * sum(sg)
         tot += cmath.exp(-beta * Ham)
     return tot

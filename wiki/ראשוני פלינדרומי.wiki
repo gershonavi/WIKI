@@ -63,7 +63,7 @@ R = lambda n: (mpz(10)**n - 1) // 9
 print("R15 divisible by R3 and R5:", R(15) % R(3) == 0 and R(15) % R(5) == 0)
 
 bp = [n for n in range(2, 600) if pal(n, 2) and is_prime(n)]
-print("binary palindromic primes:", [bin(n)[2:] for n in bp[:11]])
+print("binary palindromic primes:", [bin(n)[2:] for n in bp[:11] ])
 print("even-length binary palindromes up to 2^16 divisible by 3:",
       all(n % 3 == 0 for n in range(2, 2**16) if pal(n, 2) and len(bin(n)) % 2 == 0))
 print("Mersenne and Fermat primes below 2^20 are binary palindromes:",

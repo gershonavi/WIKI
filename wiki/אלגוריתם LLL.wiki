@@ -58,7 +58,7 @@ def dot(u, v):
     return sum(a * b for a, b in zip(u, v))
 
 def gram_schmidt(B):
-    Bs, mu = [], [[F(0)] * len(B) for _ in B]
+    Bs, mu = [], [ [F(0)] * len(B) for _ in B]
     for i, b in enumerate(B):
         v = [F(x) for x in b]
         for j in range(i):
@@ -99,14 +99,14 @@ print("reduced basis (columns):", R, " LLL-reduced:", is_lll_reduced(R))
 # integer relation for r = 1.618034
 r = F("1.618034")
 R = lll([(1, 0, 0, 10000 * r * r), (0, 1, 0, 10000 * r), (0, 0, 1, 10000)])
-print("first vector:", [str(x) for x in R[0]], "=", [float(x) for x in R[0]])
+print("first vector:", [str(x) for x in R[0] ], "=", [float(x) for x in R[0] ])
 
 # minimal polynomial of sqrt(2) + sqrt(3) from 30 digits
 from mpmath import mp, sqrt
 mp.dps = 40
 x = F(str(mp.nstr(sqrt(2) + sqrt(3), 30)))
 C = 10 ** 20
-rows = [[1 if j == i else 0 for j in range(5)] + [round(C * x ** (4 - i))] for i in range(5)]
+rows = [ [1 if j == i else 0 for j in range(5)] + [round(C * x ** (4 - i))] for i in range(5)]
 v = lll(rows)[0]
 print("coefficients of x^4..x^0:", v[:5])
 
@@ -114,19 +114,19 @@ print("coefficients of x^4..x^0:", v[:5])
 random.seed(1)
 worst = 0
 for _ in range(200):
-    B = [[random.randint(-30, 30) for _ in range(3)] for _ in range(3)]
+    B = [ [random.randint(-30, 30) for _ in range(3)] for _ in range(3)]
     Bs, _ = gram_schmidt(B)
     if any(dot(b, b) == 0 for b in Bs):
         continue
     b1 = lll(B)[0]
     lam = min(dot(v, v) for c in [(a, b, c) for a in range(-6, 7) for b in range(-6, 7) for c in range(-6, 7)] if any(c)
-              for v in [[c[0]*B[0][t] + c[1]*B[1][t] + c[2]*B[2][t] for t in range(3)]])
+              for v in [ [c[0]*B[0][t] + c[1]*B[1][t] + c[2]*B[2][t] for t in range(3)] ])
     worst = max(worst, F(dot(b1, b1), lam))
 print("max |b1|^2 / lambda_1^2 over 200 random lattices:", worst, "(bound 2^(n-1) = 4)")
 </pre></div>
 פלט:
 <div dir="ltr"><pre>
-reduced basis (columns): [[0, 1, 0], [1, 0, 1], [-1, 0, 2]]  LLL-reduced: True
+reduced basis (columns): [ [0, 1, 0], [1, 0, 1], [-1, 0, 2] ]  LLL-reduced: True
 first vector: ['-1', '1', '1', '-6289/25000000'] = [-1.0, 1.0, 1.0, -0.00025156]
 coefficients of x^4..x^0: [1, 0, -10, 0, 1]
 max |b1|^2 / lambda_1^2 over 200 random lattices: 593/419 (bound 2^(n-1) = 4)

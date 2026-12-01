@@ -37,7 +37,7 @@ def culls(limit, eratosthenes=False):
         if eratosthenes and not maybe[i]: continue
         v = 2 * i + 1
         for c in range((v * v - 1) // 2, size, v): maybe[c] = False; count += 1
-    return count, [2] + [2 * i + 1 for i in range(1, size) if maybe[i]]
+    return count, [2] + [2 * i + 1 for i in range(1, size) if maybe[i] ]
 for L in (10**4, 10**5, 10**6, 10**7):
     cs, ps = culls(L); ce, pe = culls(L, True)
     print("limit %8d: Sundaram culls %9d (n log n / 8 = %9d), odds-only Eratosthenes culls %8d, same primes: %s" % (L, cs, L * log(L) / 8, ce, ps == pe))

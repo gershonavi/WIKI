@@ -40,7 +40,7 @@ def coordination_sequence(neighbours, origin, N):
     return count
 
 square = lambda v: [(v[0] + 1, v[1]), (v[0] - 1, v[1]), (v[0], v[1] + 1), (v[0], v[1] - 1)]
-triangular = lambda v: [(v[0] + a, v[1] + b) for a, b in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)]]
+triangular = lambda v: [(v[0] + a, v[1] + b) for a, b in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)] ]
 def honeycomb(v):           # "brick wall" model of the hexagonal tiling
     x, y = v
     return [(x + 1, y), (x - 1, y), (x, y + 1) if (x + y) % 2 == 0 else (x, y - 1)]

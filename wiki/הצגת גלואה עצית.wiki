@@ -74,7 +74,7 @@ def stoll(a, n=5):
         return False
     facs = [factorint(abs(c)) for c in cs]
     primes = sorted({p for f in facs for p in f})
-    vecs = [[1 if c < 0 else 0] + [f.get(p, 0) % 2 for p in primes] for c, f in zip(cs, facs)]
+    vecs = [ [1 if c < 0 else 0] + [f.get(p, 0) % 2 for p in primes] for c, f in zip(cs, facs)]
     return all(rank_mod2(vecs[:k]) == k for k in range(1, n + 1))
 
 family = [a for a in range(-40, 41) if (a > 0 and a % 4 in (1, 2)) or (a < 0 and a % 4 == 0 and int((-a) ** 0.5) ** 2 != -a)]

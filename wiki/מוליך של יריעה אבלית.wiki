@@ -57,7 +57,7 @@ for a1 in (0, 1):
                     if len(E) == 0: continue                          # singular curve
                     Em = pari.ellminimalmodel(E)
                     D = Em[11]                                         # E.disc
-                    for p in [int(q) for q in pari.factor(abs(D))[0]]:
+                    for p in [int(q) for q in pari.factor(abs(D))[0] ]:
                         loc = pari.elllocalred(Em, p)
                         f, kod = int(loc[0]), int(loc[1])
                         count += 1

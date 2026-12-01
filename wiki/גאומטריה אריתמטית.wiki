@@ -47,7 +47,7 @@ print("rational points on y^2 = x(x+1)(x-3)(x+2)(x-2) with height <= 1000:", [st
 # 2. Mordell-Weil: E(Q) is finitely generated.  y^2 = x^3 - 2 has rank 1, generator (3, 5), trivial torsion.
 E = pari.ellinit([0, -2])
 r = pari.ellrank(E)
-print("\ny^2 = x^3 - 2: rank bounds %s, generators %s, torsion %s" % (r[:2], [str(g) for g in r[3]], pari.elltors(E)[1]))
+print("\ny^2 = x^3 - 2: rank bounds %s, generators %s, torsion %s" % (r[:2], [str(g) for g in r[3] ], pari.elltors(E)[1]))
 P = pari('[3, 5]')
 print("multiples of (3,5): 2P =", pari.ellmul(E, P, 2), " 3P has height", float(pari.ellheight(E, pari.ellmul(E, P, 3))),
       "= 9 h(P) =", 9 * float(pari.ellheight(E, P)))

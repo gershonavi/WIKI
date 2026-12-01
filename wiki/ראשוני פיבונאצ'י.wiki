@@ -92,10 +92,10 @@ while len(L) < 300: L.append(L[-1] + L[-2])
 
 idx = [n for n in range(1, 10000) if gmpy2.is_prime(F[n])]
 print("n < 10000 with F_n prime:", idx)
-print("first Fibonacci primes:", [F[n] for n in idx[:11]])
+print("first Fibonacci primes:", [F[n] for n in idx[:11] ])
 pr = list(primerange(2, 10000))
 print("primes p < 10000 with F_p prime: %d of %d" % (sum(1 for p in pr if gmpy2.is_prime(F[p])), len(pr)))
-print("F_p prime for the first ten primes:", [(p, gmpy2.is_prime(F[p])) for p in pr[:10]], "; F_19 =", factorint(F[19]))
+print("F_p prime for the first ten primes:", [(p, gmpy2.is_prime(F[p])) for p in pr[:10] ], "; F_19 =", factorint(F[19]))
 print("digits of F_201107:", int(201107 * log10((1 + sqrt(5)) / 2) - log10(sqrt(5))) + 1)
 print("Fibonacci numbers F_n (n < 2000) that are twin primes:",
       [F[n] for n in range(3, 2000) if gmpy2.is_prime(F[n]) and (gmpy2.is_prime(F[n] - 2) or gmpy2.is_prime(F[n] + 2))])
@@ -103,7 +103,7 @@ print("Fibonacci numbers F_n (n < 2000) that are twin primes:",
 fac = {n: factorint(F[n]) for n in range(1, 151)}
 pi = {n: len(fac[n]) for n in fac}
 pp = [p for p in primerange(2, 400)]
-nf = [len(factorint(F[p])) for p in pp[:45]]
+nf = [len(factorint(F[p])) for p in pp[:45] ]
 print("number of prime factors of F_p, p = 2, 3, 5, ... (first 45 primes):", nf)
 
 # divisibility
@@ -114,7 +114,7 @@ print("for n >= 3: F_n | F_m iff n | m (m, n < 300):", all((F[m] % F[n] == 0) ==
 
 # Carmichael's theorem and the pi_n inequalities
 prim = {n: [q for q in fac[n] if all(F[d] % q for d in range(1, n) if n % d == 0)] for n in fac}
-print("n <= 150 with no primitive prime factor:", [n for n in fac if not prim[n]])
+print("n <= 150 with no primitive prime factor:", [n for n in fac if not prim[n] ])
 bad = [(k, n) for n in fac for k in range(1, n) if n % k == 0 and pi[n] < pi[k] + 1]
 print("pairs k | n, k < n <= 150, with pi_n < pi_k + 1:", bad)
 badpq = []

@@ -41,7 +41,7 @@ pari = Pari()
 
 def cl(D):
     q = pari.quadclassunit(D)
-    return int(q[0]), [int(c) for c in q[1]]
+    return int(q[0]), [int(c) for c in q[1] ]
 
 def units(D):
     return {-3: 6, -4: 4}.get(D, 2)

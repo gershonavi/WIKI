@@ -52,7 +52,7 @@ for n in range(1, 7):
 # l = 2: E[2] is rational over F_{p^n} iff all three roots of x^3 + x + 3 lie in F_{p^n}
 roots = pari.polrootsmod(pari('x^3 + x + 3'), p)
 print("\nroots of x^3 + x + 3 mod 7:", [str(r) for r in roots], "; degrees of its irreducible factors:",
-      [int(pari.poldegree(f)) for f in pari.factormod(pari('x^3 + x + 3'), p)[0]])
+      [int(pari.poldegree(f)) for f in pari.factormod(pari('x^3 + x + 3'), p)[0] ])
 </pre></div>
 פלט:
 <div dir="ltr"><pre>

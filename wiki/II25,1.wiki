@@ -56,13 +56,13 @@ for i in range(25):                             # generators: e_i - e_(i+1), e_2
 gens.append([0] * 24 + [1, 1])
 gens.append([Fr(1, 2)] * 25 + [Fr(-1, 2)])      # coordinate sum 12
 from sympy.matrices.normalforms import hermite_normal_form
-H = hermite_normal_form(sp.Matrix([[2 * x for x in g] for g in gens]).T)   # columns span 2L
-basis = [[Fr(int(H[r, c]), 2) for r in range(n)] for c in range(H.shape[1])]
+H = hermite_normal_form(sp.Matrix([ [2 * x for x in g] for g in gens]).T)   # columns span 2L
+basis = [ [Fr(int(H[r, c]), 2) for r in range(n)] for c in range(H.shape[1])]
 gram = sp.Matrix(n, n, lambda i, j: ip(basis[i], basis[j]))
 print("basis vectors lie in II_25,1:", all(in_II(b) for b in basis))
 print("Gram determinant:", gram.det(), "  all norms even:", all(gram[i, i] % 2 == 0 for i in range(n)))
-coeffs = [[random.randint(-5, 5) for _ in range(n)] for _ in range(300)]
-vecs = [[sum(c[k] * basis[k][j] for k in range(n)) for j in range(n)] for c in coeffs]
+coeffs = [ [random.randint(-5, 5) for _ in range(n)] for _ in range(300)]
+vecs = [ [sum(c[k] * basis[k][j] for k in range(n)) for j in range(n)] for c in coeffs]
 print("random lattice vectors: in II_25,1 and of even norm:", all(in_II(v) and ip(v, v) % 2 == 0 for v in vecs))
 
 w = list(range(25)) + [70]

@@ -22,13 +22,13 @@ a, b = [2, -3], [1, 5, -7]
 G = np.kron(np.diag(a), np.diag(b))
 print("<2, -3> (x) <1, 5, -7> =", [int(x) for x in np.diag(G)], "; off-diagonal entries all zero:", np.count_nonzero(G - np.diag(np.diag(G))) == 0)
 # the defining property (q1 (x) q2)(v1 (x) v2) = q1(v1) q2(v2), for non-diagonal forms too
-G1 = np.array([[2, 1], [1, 3]]); G2 = np.array([[1, 0, 2], [0, -1, 1], [2, 1, 4]])
+G1 = np.array([ [2, 1], [1, 3] ]); G2 = np.array([ [1, 0, 2], [0, -1, 1], [2, 1, 4] ])
 ok = all(np.isclose(q(np.kron(G1, G2), np.kron(v1, v2)), q(G1, v1) * q(G2, v2)) for v1, v2 in
          ((rng.normal(size=2), rng.normal(size=3)) for _ in range(100)))
 print("(q1 (x) q2)(v1 (x) v2) = q1(v1) q2(v2) for random vectors:", ok)
 # but this property does not determine the form: on V1 (x) V2 = 2x2 matrices, the determinant is a nonzero quadratic
 # form vanishing on every pure tensor v1 (x) v2 (a rank-one matrix), so q1 (x) q2 + det has the same values on pure tensors
-D = np.array([[0, 0, 0, 1], [0, 0, -1, 0], [0, -1, 0, 0], [1, 0, 0, 0]]) / 2      # x11 x22 - x12 x21 in coordinates (x11, x12, x21, x22)
+D = np.array([ [0, 0, 0, 1], [0, 0, -1, 0], [0, -1, 0, 0], [1, 0, 0, 0] ]) / 2      # x11 x22 - x12 x21 in coordinates (x11, x12, x21, x22)
 I2 = np.eye(2)
 T = np.kron(I2, I2)
 print("det vanishes on pure tensors:", all(abs(q(D, np.kron(rng.normal(size=2), rng.normal(size=2)))) < 1e-12 for _ in range(100)),

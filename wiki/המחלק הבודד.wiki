@@ -89,7 +89,7 @@ def lone_divider(cake, agents, dens):
     ok = lambda a, p: a == divider or value(dens[a], pieces[p]) >= fair[a]
     M = envy_free_matching(agents, pieces, ok)
     alloc = {a: pieces[p] for a, p in M.items()}
-    left = [iv for p in range(k) if p not in M.values() for iv in pieces[p]]
+    left = [iv for p in range(k) if p not in M.values() for iv in pieces[p] ]
     left.sort()
     alloc.update(lone_divider(left, [a for a in agents if a not in M], dens))
     return alloc
@@ -98,7 +98,7 @@ random.seed(1)
 worst = Fr(10)
 for trial in range(2000):
     n = random.randint(2, 5)
-    dens = [[Fr(random.randint(0, 9)) for _ in range(STEPS)] for _ in range(n)]
+    dens = [ [Fr(random.randint(0, 9)) for _ in range(STEPS)] for _ in range(n)]
     for d in dens:
         if sum(d) == 0:
             d[0] = Fr(1)

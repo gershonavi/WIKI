@@ -55,7 +55,7 @@ def frobenius_on_torsion(p, l):
                 for j in range(l):
                     if same(pari.elladd(Ek, pari.ellmul(Ek, P, i), pari.ellmul(Ek, Q, j)), R): return i, j
         (a, c), (b, d) = coords(frob(P)), coords(frob(Q))
-        return [[a, b], [c, d]], k
+        return [ [a, b], [c, d] ], k
 E = pari.ellinit(A)
 print("E = 11a, conductor", int(pari.ellglobalred(E)[0]))
 for p in (2, 3, 7, 13, 17):

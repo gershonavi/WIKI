@@ -48,7 +48,7 @@ def primitive_elements(p, k):
     return f, [e for e in elems if order(e, f, p) == q - 1]
 
 for p in (3, 5, 7):
-    print("GF(%d): powers of 2:" % p, [pow(2, i, p) for i in range(1, p)], "; primitive elements:", [e[0] for e in primitive_elements(p, 1)[1]])
+    print("GF(%d): powers of 2:" % p, [pow(2, i, p) for i in range(1, p)], "; primitive elements:", [e[0] for e in primitive_elements(p, 1)[1] ])
 ok = True
 for q in range(2, 260):
     f = factorint(q)

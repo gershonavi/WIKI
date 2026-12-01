@@ -66,7 +66,7 @@ print("Poulet numbers below 1000:", [n for n in poulet if n < 1000], "; count be
 carm = lambda n: n > 2 and not isprime(n) and all(pow(a, n - 1, n) == 1 for a in range(2, n) if gcd(a, n) == 1)
 first60 = poulet[:60]
 print("60th Poulet number:", first60[-1], "; Carmichael among the first 60:", [n for n in first60 if carm(n)])
-print("first factorizations:", [(n, factorint(n)) for n in first60[:6]])
+print("first factorizations:", [(n, factorint(n)) for n in first60[:6] ])
 # Cipolla: n = A B with A = (a^p - 1)/(a - 1), B = (a^p + 1)/(a + 1), p prime not dividing a(a^2 - 1)
 ok = True
 for a in range(2, 12):

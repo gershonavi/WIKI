@@ -46,7 +46,7 @@ def artin_hasse(p, N):
 
 for p in (2, 3, 5):
     u = artin_hasse(p, 60)
-    print("p = %d:" % p, [str(c) for c in u[:8]], " p-integral up to x^60:", all(c.denominator % p for c in u))
+    print("p = %d:" % p, [str(c) for c in u[:8] ], " p-integral up to x^60:", all(c.denominator % p for c in u))
 
 x = sp.symbols('x')
 N = 8

@@ -102,9 +102,9 @@ for i in range(2, int(N**0.5) + 1):
     if s[i]: s[i*i::i] = False
 rev = lambda n: int(str(n)[::-1])
 
-emirps = [p for p in range(2, 200) if s[p] and rev(p) != p and s[rev(p)]]
+emirps = [p for p in range(2, 200) if s[p] and rev(p) != p and s[rev(p)] ]
 print("first emirps:", emirps)
-print("first reversible primes:", [p for p in range(2, 110) if s[p] and s[rev(p)]])
+print("first reversible primes:", [p for p in range(2, 110) if s[p] and s[rev(p)] ])
 P = np.flatnonzero(s)
 cnt_e, cnt_r = {}, {}
 for p in P.tolist():
@@ -136,7 +136,7 @@ for a, b in rec:
     print(line)
 
 # binary
-bemirps = [p for p in range(2, 110) if s[p] and int(bin(p)[:1:-1], 2) != p and s[int(bin(p)[:1:-1], 2)]]
+bemirps = [p for p in range(2, 110) if s[p] and int(bin(p)[:1:-1], 2) != p and s[int(bin(p)[:1:-1], 2)] ]
 print("binary emirps:", bemirps, "; 23 = %s, reverse %s = %d" % (bin(23)[2:], bin(23)[:1:-1], int(bin(23)[:1:-1], 2)))
 for n in (16, 20, 24, 26):
     c = sum(1 for p in P[(P >= 2**(n - 1)) & (P < 2**n)].tolist() if s[int(bin(p)[:1:-1], 2)])

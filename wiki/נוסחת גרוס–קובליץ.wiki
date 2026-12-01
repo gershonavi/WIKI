@@ -35,14 +35,14 @@ class Ring:
     def __init__(self, p, f, g, N):
         self.p, self.f, self.g, self.N, self.M = p, f, g, N, p ** N
         self.e = p - 1
-    def zero(self): return [[0] * self.e for _ in range(self.f)]
+    def zero(self): return [ [0] * self.e for _ in range(self.f)]
     def const(self, c):
         z = self.zero(); z[0][0] = c % self.M; return z
-    def add(self, x, y): return [[(a + b) % self.M for a, b in zip(r, s)] for r, s in zip(x, y)]
-    def neg(self, x): return [[(-a) % self.M for a in r] for r in x]
+    def add(self, x, y): return [ [(a + b) % self.M for a, b in zip(r, s)] for r, s in zip(x, y)]
+    def neg(self, x): return [ [(-a) % self.M for a in r] for r in x]
     def mul(self, x, y):
         f, e, M, p = self.f, self.e, self.M, self.p
-        T = [[0] * (2 * e - 1) for _ in range(2 * f - 1)]
+        T = [ [0] * (2 * e - 1) for _ in range(2 * f - 1)]
         for a in range(f):
             for b in range(e):
                 if x[a][b] == 0: continue
@@ -59,7 +59,7 @@ class Ring:
                 for b in range(e):
                     T[k - f + j][b] -= self.g[j] * T[k][b]
             T[k] = [0] * len(T[k])
-        return [[T[a][b] % M for b in range(e)] for a in range(f)]
+        return [ [T[a][b] % M for b in range(e)] for a in range(f)]
     def pw(self, x, n):
         r = self.const(1)
         while n:

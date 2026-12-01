@@ -55,7 +55,7 @@ def factorizations(q, norms):
     for pi in hurwitz_of_norm(norms[0]):
         rest = tuple(t / norms[0] for t in mul(conj(pi), q))        # pi^{-1} q = conj(pi) q / N(pi)
         if is_hurwitz(rest):
-            res += [[pi] + f for f in factorizations(rest, norms[1:])]
+            res += [ [pi] + f for f in factorizations(rest, norms[1:])]
     return res
 q = mul(mul((F(1), F(1), F(1), F(0)), (F(2), F(1), F(0), F(0))), (F(1), F(0), F(2), F(0)))   # norm 3 * 5 * 5
 print("q =", tuple(str(t) for t in q), "norm", norm(q), "primitive:", primitive(q))

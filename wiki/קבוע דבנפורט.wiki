@@ -30,7 +30,7 @@ from sympy import primerange
 def group(ds):
     els = list(product(*[range(d) for d in ds]))
     idx = {g: i for i, g in enumerate(els)}
-    add = [[idx[tuple((a + b) % d for a, b, d in zip(g, h, ds))] for h in els] for g in els]
+    add = [ [idx[tuple((a + b) % d for a, b, d in zip(g, h, ds))] for h in els] for g in els]
     return els, idx, add
 def longest_zero_sum_free(ds, distinct=False):
     els, idx, add = group(ds); n = len(els); zero = idx[tuple(0 for _ in ds)]

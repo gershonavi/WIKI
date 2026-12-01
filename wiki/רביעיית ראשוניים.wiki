@@ -108,7 +108,7 @@ for lo in range(0, L, SEG):
 quads = [5] + quads
 P = primes_upto(3 * 10**7)
 isp = lambda n: bool(P[n])
-print("first eight quadruplets:", [(p, p + 2, p + 6, p + 8) for p in quads[:8]])
+print("first eight quadruplets:", [(p, p + 2, p + 6, p + 8) for p in quads[:8] ])
 print("all except the first have p = 11 mod 30:", all(p % 30 == 11 for p in quads[1:]))
 print("centres mod 210:", sorted({(p + 4) % 210 for p in quads[2:]}))
 print("number of quadruplets with p of 2..10 digits:", [sum(1 for p in quads if 10**(d-1) <= p < 10**d) for d in range(2, 11)])
@@ -144,13 +144,13 @@ print("first p with next quadruplet at p+30:", [p for p, q in zip(quads[1:], qua
 Q = [p for p in quads if p + 12 < 3 * 10**7]
 hiq = [p for p in Q if isp(p + 12)]
 loq = [p - 4 for p in Q if p > 4 and isp(p - 4)]
-print("first quintuplets (p,...,p+12):", [(p, p+2, p+6, p+8, p+12) for p in hiq[:10]])
-print("first quintuplets (p-4,...,p+8):", [(p, p+4, p+6, p+10, p+12) for p in loq[:11]])
+print("first quintuplets (p,...,p+12):", [(p, p+2, p+6, p+8, p+12) for p in hiq[:10] ])
+print("first quintuplets (p-4,...,p+8):", [(p, p+4, p+6, p+10, p+12) for p in loq[:11] ])
 print("last digits: first", sorted({p % 10 for p in hiq + loq if p > 5}), "; last", sorted({(p + 12) % 10 for p in hiq + loq if p > 5}))
 C5 = HL((0, 2, 6, 8, 12))
 print("C5 = %.6f ; Skewes number for (p,p+2,p+6,p+8,p+12):" % C5, skewes(hiq, (0, 2, 6, 8, 12), C5))
 sext = [p - 4 for p in Q if p > 4 and isp(p - 4) and isp(p + 12)]
-print("first sextuplets:", [(p, p+4, p+6, p+10, p+12, p+16) for p in sext[:6]])
+print("first sextuplets:", [(p, p+4, p+6, p+10, p+12, p+16) for p in sext[:6] ])
 print("all except the first are 97 mod 210:", all(p % 210 == 97 for p in sext[1:]))
 
 def contents(H):

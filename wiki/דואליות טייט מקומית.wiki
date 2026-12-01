@@ -57,7 +57,7 @@ print()
 for p in (2, 3, 5):
     u = 5 if p == 2 else next(a for a in range(2, p) if pari.kronecker(a, p) == -1)
     reps = [1, u, p, u * p] if p != 2 else [s * a for s in (1, 2) for a in (1, -1, 5, -5)]
-    M = [[0 if int(pari.hilbert(a, b, p)) == 1 else 1 for b in reps] for a in reps]
+    M = [ [0 if int(pari.hilbert(a, b, p)) == 1 else 1 for b in reps] for a in reps]
     rank = int(pari.matrank(pari.Mod(1, 2) * pari.matrix(len(reps), len(reps), [x for row in M for x in row])))
     dim = len(reps).bit_length() - 1                      # Q_p^*/Q_p^*2 is an F_2-vector space of this dimension
     print("p=%d: Q_p^*/Q_p^*2 = %s (dimension %d over F_2), rank of the Hilbert-symbol pairing = %d -> %s"

@@ -105,7 +105,7 @@ def frep_add(a, b):
         else:
             return (x3, f3)
 
-def psi(a): return (pts[a[0]] + a[1]) % R
+def psi(a): return (pts[a[0] ] + a[1]) % R
 def to_frep(v): i = red(v); return (i, (v - pts[i]) % R)
 
 import random

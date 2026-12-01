@@ -36,7 +36,7 @@ def hensel_point(f, grad, p, box):
 # 1. Hasse-Minkowski: a x^2 + b y^2 = c z^2 has a rational solution iff it has one over R and every Q_p.
 #    Local test: z^2 = (ac) x^2 + (bc) y^2 up to squares, so the condition is the Hilbert symbol (ac, bc)_v = 1.
 def locally_solvable(a, b, c):
-    primes = [int(q) for q in pari.factor(2 * a * b * c)[0]]
+    primes = [int(q) for q in pari.factor(2 * a * b * c)[0] ]
     return all(int(pari.hilbert(a * c, b * c, q)) == 1 for q in primes)      # all positive, so R is fine
 def globally_solvable(a, b, c, H=60):
     return any(a * x * x + b * y * y == c * z * z for x in range(H) for y in range(H) for z in range(1, H) if gcd(gcd(x, y), z) == 1 and (x or y))

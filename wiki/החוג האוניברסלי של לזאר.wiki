@@ -80,8 +80,8 @@ associativity relations up to total degree 5 (6 of them, up to sign):
     c11**2*c12 + 6*c11*c13 - c11*c22 + 3*c12**2 + 6*c14 - 3*c23 = 0
 degree 1: generators [c11], linear parts of relations [] -> Q(L)_1 = Z^1 / ([]): rank 1, torsion-free: True
 degree 2: generators [c12], linear parts of relations [] -> Q(L)_2 = Z^1 / ([]): rank 1, torsion-free: True
-degree 3: generators [c13, c22], linear parts of relations [[-3, 2], [3, -2]] -> Q(L)_3 = Z^2 / ([1]): rank 1, torsion-free: True
-degree 4: generators [c14, c23], linear parts of relations [[-4, 2], [-6, 3], [4, -2], [6, -3]] -> Q(L)_4 = Z^2 / ([1]): rank 1, torsion-free: True
+degree 3: generators [c13, c22], linear parts of relations [ [-3, 2], [3, -2] ] -> Q(L)_3 = Z^2 / ([1]): rank 1, torsion-free: True
+degree 4: generators [c14, c23], linear parts of relations [ [-4, 2], [-6, 3], [4, -2], [6, -3] ] -> Q(L)_4 = Z^2 / ([1]): rank 1, torsion-free: True
 gcd of binomial(m, i), 0 < i < m, equals p if m = p^k and 1 otherwise, for m = 2..39: True
 so the degree-n generator x_n of L = Z[x_1, x_2, ...] corresponds to the cocycle C_(n+1) / d_(n+1): d = [2, 3, 2, 5, 1, 7, 2, 3, 1, 11, 1, 13, 1, 1, 2]
 </pre></div>

@@ -104,9 +104,9 @@ def run(a, b, init, T):
 # 1. steady state and conversion to homogeneous form
 a, b = [0.5, -0.2, 0.1], 3.0
 ys = b / (1 - sum(a)); y = run(a, b, [1.0, -2.0, 4.0], 60)
-x = run(a, 0, [v - ys for v in y[:3]], 60)
+x = run(a, 0, [v - ys for v in y[:3] ], 60)
 print("steady state y* = %.6f; y_t - y* satisfies the homogeneous recurrence: %s; y_59 = %.6f" % (ys, max(abs(u - ys - v) for u, v in zip(y, x)) < 1e-9, y[59]))
-a2 = [1 + a[0]] + [a[i] - a[i - 1] for i in range(1, 3)] + [-a[2]]          # order n+1, no constant term
+a2 = [1 + a[0] ] + [a[i] - a[i - 1] for i in range(1, 3)] + [-a[2] ]          # order n+1, no constant term
 print("subtracting consecutive equations gives the order-%d homogeneous recurrence with coefficients %s: %s" % (len(a2), a2, max(abs(u - v) for u, v in zip(y, run(a2, 0, y[:4], 60))) < 1e-9))
 
 # 2. distinct roots / repeated roots
@@ -117,7 +117,7 @@ c = np.linalg.solve(V, y[:3])
 print("roots", sorted(np.round(r.real, 6)), "; closed form reproduces 20 terms:", np.allclose([sum(ci * ri ** t for ci, ri in zip(c, r)) for t in range(20)], y))
 a = [6, -12, 8]                                                              # (x - 2)^3
 y = run(a, 0, [1, 1, 5], 20)
-k = np.linalg.solve([[t ** j * 2 ** t for j in range(3)] for t in range(3)], y[:3])
+k = np.linalg.solve([ [t ** j * 2 ** t for j in range(3)] for t in range(3)], y[:3])
 print("triple root 2: y_t = (k1 + k2 t + k3 t^2) 2^t with k =", np.round(k, 6), ":", np.allclose([(k[0] + k[1] * t + k[2] * t * t) * 2 ** t for t in range(20)], y))
 
 # 3. order 2 with complex roots: a_n = (-B)^(n/2) (E cos(theta n) + F sin(theta n))
@@ -197,7 +197,7 @@ def schur_cohn_dets(coeffs):                     # coefficients a_n, ..., a_0 (h
     for k in range(1, nn + 1):
         A1 = sp.Matrix(k, k, lambda i, j: c[i - j] if i >= j else 0)
         B1 = sp.Matrix(k, k, lambda i, j: c[nn - (j - i)] if j >= i else 0)
-        D.append(sp.Matrix(sp.BlockMatrix([[B1.T, A1.T], [A1, B1]])).det())
+        D.append(sp.Matrix(sp.BlockMatrix([ [B1.T, A1.T], [A1, B1] ])).det())
     return D
 mism = stable = 0
 for trial in range(400):

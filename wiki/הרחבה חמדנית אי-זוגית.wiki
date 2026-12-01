@@ -104,7 +104,7 @@ def distinct_divisor_sum(n, divs):
         for j in range(i, len(divs)):
             if divs[j] <= n:
                 r = rec(n - divs[j], j + 1)
-                if r is not None: return [divs[j]] + r
+                if r is not None: return [divs[j] ] + r
         return None
     return rec(n, 0)
 worst = 0

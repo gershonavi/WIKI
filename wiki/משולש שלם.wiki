@@ -237,7 +237,7 @@ print("decomposable family a = 4n^2, ...: r, r_a, r_b, r_c = Area as stated (n <
 # tetrahedron with Heronian faces
 def tri_area(x, y, z): return sp.sqrt(sp.Integer(heron16(x, y, z))) / 4
 def tet_volume(d12, d13, d14, d23, d24, d34):
-    M = sp.Matrix([[0, 1, 1, 1, 1], [1, 0, d12 ** 2, d13 ** 2, d14 ** 2], [1, d12 ** 2, 0, d23 ** 2, d24 ** 2], [1, d13 ** 2, d23 ** 2, 0, d34 ** 2], [1, d14 ** 2, d24 ** 2, d34 ** 2, 0]])
+    M = sp.Matrix([ [0, 1, 1, 1, 1], [1, 0, d12 ** 2, d13 ** 2, d14 ** 2], [1, d12 ** 2, 0, d23 ** 2, d24 ** 2], [1, d13 ** 2, d23 ** 2, 0, d34 ** 2], [1, d14 ** 2, d24 ** 2, d34 ** 2, 0] ])
     return sp.sqrt(M.det() / 288)
 for e in (190, 990):
     print("tetrahedron with edges 896 and %d opposite, other four 1073: face areas %s and %s, volume %s" % (e, tri_area(896, 1073, 1073), tri_area(e, 1073, 1073), tet_volume(896, 1073, 1073, 1073, 1073, e)))

@@ -32,12 +32,12 @@
 <div dir="ltr"><pre>
 from sympy import isprime, prevprime, nextprime, prime, factorint, primerange
 P = [prime(k) for k in range(1, 200)]
-strong = [P[n] for n in range(1, 198) if 2 * P[n] > P[n - 1] + P[n + 1]]
+strong = [P[n] for n in range(1, 198) if 2 * P[n] > P[n - 1] + P[n + 1] ]
 print("strong primes:", strong[:41])
 print("17: (13 + 19)/2 =", (13 + 19) / 2)
 print("lower twin p > 5 is strong:", all(2 * p > prevprime(p) + nextprime(p) for p in primerange(7, 10**6) if isprime(p + 2)))
-balanced = [P[n] for n in range(1, 198) if 2 * P[n] == P[n - 1] + P[n + 1]]
-weak = [P[n] for n in range(1, 198) if 2 * P[n] < P[n - 1] + P[n + 1]]
+balanced = [P[n] for n in range(1, 198) if 2 * P[n] == P[n - 1] + P[n + 1] ]
+weak = [P[n] for n in range(1, 198) if 2 * P[n] < P[n - 1] + P[n + 1] ]
 print("balanced primes:", balanced[:10], "; weak primes:", weak[:12])
 p = 439351292910452432574786963588089477522344331
 lo, hi = prevprime(p), nextprime(p)

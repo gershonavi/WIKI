@@ -52,7 +52,7 @@ for A, steps in ((5, 7), (9, 9)):
         V = lucas_V(M, V, N)                    # V_{M!} of seq(A) = V_M of seq(V_{(M-1)!})
         out.append(V)
     print("A = %d: V_M! =" % A, out, "; gcd(V - 2, N) =", gcd(out[-1] - 2, N),
-          "; earlier gcds:", [gcd(v - 2, N) for v in out[:-1]])
+          "; earlier gcds:", [gcd(v - 2, N) for v in out[:-1] ])
 print("(21|139) =", jacobi_symbol(21, 139), " (21|811) =", jacobi_symbol(21, 811), " (77|139) =", jacobi_symbol(77, 139), " (77|811) =", jacobi_symbol(77, 811))
 print("140 =", factorint(140), " 810 =", factorint(810), " 138 =", factorint(138))
 import math

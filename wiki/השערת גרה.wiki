@@ -23,7 +23,7 @@ for p in (7, 11, 13, 17, 19, 23):
     r = (p - 3) // 2                                      # rank of the unit group
     # cyclotomic units xi_a = sin(pi a / p) / sin(pi / p), a = 2..(p-1)/2, evaluated at the real embeddings
     # theta_j = 2 cos(2 pi j / p), j = 1..r; the embeddings permute the xi_a, so use log|xi_{a j}| for embedding j
-    M = [[log(abs(sin(pi * a * j / p) / sin(pi * j / p))) for a in range(2, (p - 1) // 2 + 1)] for j in range(1, r + 1)]
+    M = [ [log(abs(sin(pi * a * j / p) / sin(pi * j / p))) for a in range(2, (p - 1) // 2 + 1)] for j in range(1, r + 1)]
     RC = abs(float(pari.matdet(pari.matrix(r, r, [x for row in M for x in row]))))
     print("p = %2d: h^+ = %d, Reg(E) = %.6f, Reg(C) = %.6f, [E : C] = %.6f" % (p, h, RE, RC, RC / RE))
 

@@ -19,7 +19,7 @@
 def a(n, m):
     return (m * m + m * n + n * n - 1) % (n + m + 1)
 
-rows = [[a(n, r + 1 - n) for n in range(1, r + 1)] for r in range(1, 15)]
+rows = [ [a(n, r + 1 - n) for n in range(1, r + 1)] for r in range(1, 15)]
 w = len(" ".join("%2d" % v for v in rows[-1]))
 for row in rows:
     print(" ".join("%2d" % v for v in row).center(w))

@@ -25,7 +25,7 @@ def mats(x):
         A = np.zeros((3, 3), complex); A[iu] = z[6 * k:6 * k + 6]; out.append(A + A.T - np.diag(np.diag(A)))
     return out
 def adjugate(A):
-    return np.array([[(-1) ** (i + j) * np.linalg.det(np.delete(np.delete(A, i, 0), j, 1)) for i in range(3)] for j in range(3)])
+    return np.array([ [(-1) ** (i + j) * np.linalg.det(np.delete(np.delete(A, i, 0), j, 1)) for i in range(3)] for j in range(3)])
 def residual(x):
     M = mats(x); r = []
     for i, j in itertools.permutations(range(6), 2):
@@ -39,7 +39,7 @@ def solve():
         if np.linalg.norm(s.fun) < 1e-10: return s.x
 def mixed_discriminant(A, B, C):
     """the coefficient of xyz in det(xA + yB + zC), divided by 6; invariant under A -> g A g^t with det g = 1"""
-    return sum(np.linalg.det(np.column_stack([P[0][:, 0], P[1][:, 1], P[2][:, 2]])) for P in itertools.permutations((A, B, C))) / 6
+    return sum(np.linalg.det(np.column_stack([P[0][:, 0], P[1][:, 1], P[2][:, 2] ])) for P in itertools.permutations((A, B, C))) / 6
 for run in range(3):
     M = mats(solve())
     worst = max(abs(np.trace(M[i] @ adjugate(M[j]))) for i, j in itertools.permutations(range(6), 2))
