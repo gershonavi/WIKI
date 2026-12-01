@@ -1,0 +1,126 @@
+ב[[מתמטיקה]], '''מרחב הומוגני ראשי''' (באנגלית: '''principal homogeneous space'''), או '''טורסור''', של חבורה <math>G</math> הוא מרחב הומוגני <math>X</math> של <math>G</math> שבו תת-חבורת המייצב של כל נקודה טריוויאלית. באופן שקול, מרחב הומוגני ראשי של חבורה <math>G</math> הוא קבוצה לא ריקה <math>X</math> ש-<math>G</math> פועלת עליה פעולה חופשית וטרנזיטיבית (כלומר, לכל <math>x, y</math> ב-<math>X</math> יש <math>g</math> יחיד ב-<math>G</math> כך ש-<math>x \cdot g = y</math>, כאשר <math>\cdot</math> מסמן את הפעולה (הימנית) של <math>G</math> על <math>X</math>).
+
+הגדרה מקבילה תקפה בקטגוריות אחרות, שבהן, למשל,
+* <math>G</math> חבורה טופולוגית, <math>X</math> מרחב טופולוגי והפעולה רציפה,
+* <math>G</math> [[חבורת לי]], <math>X</math> יריעה חלקה והפעולה חלקה,
+* <math>G</math> [[חבורה אלגברית]], <math>X</math> יריעה אלגברית והפעולה רגולרית.
+
+== הגדרה ==
+אם <math>G</math> אינה אבלית, צריך להבחין בין טורסורים שמאליים וימניים, לפי אם הפעולה משמאל או מימין. בערך זה נשתמש בפעולות ימניות.
+
+כדי לנסח את ההגדרה במפורש יותר: <math>X</math> הוא <math>G</math>-טורסור, או מרחב הומוגני ראשי של <math>G</math>, אם <math>X</math> אינו ריק ומצויד בהעתקה (בקטגוריה המתאימה) <math>X \times G \to X</math> כך ש-
+:<math>x \cdot 1 = x</math>
+:<math>x \cdot (gh) = (x \cdot g) \cdot h</math>
+לכל <math>x \in X</math> ולכל <math>g, h \in G</math>, וכך שההעתקה <math>X \times G \to X \times X</math> הנתונה על ידי
+:<math>(x, g) \mapsto (x, x \cdot g)</math>
+היא איזומורפיזם (של קבוצות, או של מרחבים טופולוגיים וכו', לפי הקטגוריה).
+
+פירוש הדבר ש-<math>X</math> ו-<math>G</math> איזומורפיים (בקטגוריה הנדונה; לא כחבורות, ראו להלן). אבל, וזו הנקודה המהותית, אין ב-<math>X</math> נקודת "יחידה" מועדפת. כלומר, <math>X</math> נראה בדיוק כמו <math>G</math>, אלא ששכחנו איזו נקודה היא היחידה. (מושג זה משמש לעיתים קרובות במתמטיקה כדרך לעבור לנקודת מבט פנימית יותר, תחת הכותרת "לזרוק את הראשית".)
+
+מכיוון ש-<math>X</math> אינו חבורה, אי אפשר לכפול איברים; אבל אפשר לקחת את ה"מנה" שלהם. כלומר, יש העתקה <math>X \times X \to G</math> השולחת את <math>(x, y)</math> לאיבר היחיד <math>g = x \backslash y \in G</math> שעבורו <math>y = x \cdot g</math>.
+
+ההרכבה של הפעולה האחרונה עם הפעולה הימנית של החבורה נותנת פעולה טרנרית <math>X \times (X \times X) \to X</math>, המשמשת הכללה אפינית של הכפל בחבורה, ומספיקה גם לאפיין מרחב הומוגני ראשי באופן אלגברי וגם לאפיין באופן פנימי את החבורה המותאמת לו. אם מסמנים <math>x/y \cdot z := x \cdot (y \backslash z)</math> את התוצאה של הפעולה הטרנרית, אז הזהויות
+:<math>x/y \cdot y = x = y/y \cdot x</math>
+:<math>v/w \cdot (x/y \cdot z) = (v/w \cdot x)/y \cdot z</math>
+מספיקות כדי להגדיר מרחב הומוגני ראשי, והתכונה הנוספת
+:<math>x/y \cdot z = z/y \cdot x</math>
+מאפיינת את המרחבים המותאמים לחבורות אבליות. אפשר להגדיר את החבורה כמנות פורמליות <math>x \backslash y</math> עם יחס השקילות
+:<math>x \backslash y = u \backslash v \iff v = u/x \cdot y,</math>
+כאשר הכפל, היחידה וההופכי מוגדרים, בהתאמה, על ידי
+:<math>(x \backslash y) \cdot (u \backslash v) = x \backslash (y/u \cdot v) = (u/y \cdot x) \backslash v,</math>
+:<math>e = x \backslash x,</math>
+:<math>(x \backslash y)^{-1} = y \backslash x,</math>
+והפעולה של החבורה על ידי
+:<math>x \cdot (y \backslash z) = x/y \cdot z.</math>
+
+== דוגמאות ==
+כל חבורה <math>G</math> היא עצמה <math>G</math>-טורסור שמאלי או ימני, עם הפעולה הטבעית של כפל משמאל או מימין.
+
+דוגמה נוספת היא מושג ה[[מרחב אפיני]]: אפשר לנסח בקצרה את רעיון המרחב האפיני <math>A</math> שמתחת למרחב וקטורי <math>V</math> כך: <math>A</math> הוא מרחב הומוגני ראשי של <math>V</math>, הפועל כחבורה החיבורית של ההזזות.
+
+הדגלים של כל פאון משוכלל הם טורסור של חבורת הסימטריות שלו.
+
+בהינתן מרחב וקטורי <math>V</math>, אפשר לקחת את <math>G</math> להיות החבורה הלינארית הכללית <math>\mathrm{GL}(V)</math>, ואת <math>X</math> להיות קבוצת כל הבסיסים (הסדורים) של <math>V</math>. אז <math>G</math> פועלת על <math>X</math> כפי שהיא פועלת על וקטורים של <math>V</math>; והיא פועלת טרנזיטיבית, משום שאפשר להעביר כל בסיס לכל בסיס אחר בעזרת איבר של <math>G</math>. יתרה מזו, העתקה לינארית המקבעת כל וקטור של בסיס מקבעת את כל <math>v</math> ב-<math>V</math>, ולכן היא איבר היחידה של <math>\mathrm{GL}(V)</math>; לכן <math>X</math> אכן מרחב הומוגני ראשי. דרך אחת לעקוב אחר התלות בבסיס בטיעון של אלגברה לינארית היא לעקוב אחר משתנים <math>x</math> ב-<math>X</math>. באופן דומה, מרחב הבסיסים האורתונורמליים (יריעת שטיפל <math>V_n(\mathbb R^n)</math> של <math>n</math>-ממסגרות) הוא מרחב הומוגני ראשי של החבורה האורתוגונלית.
+
+בתורת הקטגוריות, אם שני עצמים <math>X</math> ו-<math>Y</math> איזומורפיים, אז האיזומורפיזמים ביניהם, <math>\operatorname{Iso}(X, Y)</math>, יוצרים טורסור של חבורת האוטומורפיזמים של <math>X</math>, <math>\operatorname{Aut}(X)</math>, וכך גם של <math>\operatorname{Aut}(Y)</math>; בחירה של איזומורפיזם בין העצמים נותנת איזומורפיזם בין החבורות האלה ומזהה את הטורסור עם שתי החבורות, ונותנת לטורסור מבנה של חבורה (כי עכשיו יש לו נקודת בסיס).
+
+== שימושים ==
+מושג המרחב ההומוגני הראשי הוא מקרה פרטי של מושג האגד הראשי: זהו אגד ראשי שהבסיס שלו נקודה אחת. במילים אחרות, התורה המקומית של אגדים ראשיים היא תורה של משפחה של מרחבים הומוגניים ראשיים התלויים בפרמטרים בבסיס. את ה"ראשית" אפשר לספק על ידי חתך של האגד; בדרך כלל מניחים שחתכים כאלה קיימים מקומית על הבסיס, כי האגד טריוויאלי מקומית, ולכן המבנה המקומי הוא של מכפלה קרטזית. אבל לעיתים קרובות אין חתכים גלובליים. למשל, ליריעה דיפרנציאבילית <math>M</math> יש אגד ראשי של ממסגרות המותאם ל[[אגד וקטורי|אגד המשיק]] שלה. חתך גלובלי קיים (לפי ההגדרה) רק כאשר <math>M</math> ניתנת להקבלה, וזה גורר הגבלות טופולוגיות חזקות.
+
+בתורת המספרים יש סיבה (שונה למראית עין) להתבונן במרחבים הומוגניים ראשיים, עבור [[עקום אליפטי|עקומים אליפטיים]] <math>E</math> המוגדרים מעל שדה <math>K</math> (ויריעות אבליות כלליות יותר). אחרי שזה הובן, נאספו תחת הכותרת הזו דוגמאות נוספות, עבור חבורות אלגבריות אחרות: תבניות ריבועיות עבור חבורות אורתוגונליות, ו[[יריעת סוורי–בראואר|יריעות סוורי–בראואר]] עבור החבורות הפרויקטיביות הלינאריות, הן שתיים מהן.
+
+הסיבה לעניין במשוואות דיופנטיות, במקרה של עקומים אליפטיים, היא ש-<math>K</math> אינו חייב להיות סגור אלגברית. יכולים להיות עקומים <math>C</math> שאין להם נקודה המוגדרת מעל <math>K</math>, ושנעשים איזומורפיים מעל שדה גדול יותר ל-<math>E</math>, שלפי ההגדרה יש לו נקודה מעל <math>K</math> המשמשת כאיבר היחידה בחוק החיבור שלו. כלומר, במקרה הזה צריך להבחין בין עקומים <math>C</math> מגנוס 1 לבין עקומים אליפטיים <math>E</math> שיש להם נקודה מעל <math>K</math> (או, במילים אחרות, נותנים משוואה דיופנטית שיש לה פתרון ב-<math>K</math>). מתברר שהעקומים <math>C</math> הם טורסורים מעל <math>E</math>, והם יוצרים קבוצה בעלת מבנה עשיר כאשר <math>K</math> שדה מספרים (התורה של [[חבורת סלמר]]). למעשה, לעקום קובי מישורי טיפוסי <math>C</math> מעל <math>\mathbb Q</math> אין שום סיבה מיוחדת שתהיה לו נקודה רציונלית; למודל ויירשטרס הסטנדרטי יש תמיד נקודה, הנקודה באינסוף, אבל צריך נקודה מעל <math>K</math> כדי להביא את <math>C</math> לצורה הזו מעל <math>K</math>.
+
+התורה הזו פותחה תוך תשומת לב רבה לאנליזה מקומית, והובילה להגדרת [[חבורת טייט–שפרביץ']]. באופן כללי, הגישה של לקחת את תורת הטורסורים, הקלה מעל שדה סגור אלגברית, ולנסות לחזור "למטה" לשדה קטן יותר, היא היבט של ירידה. היא מובילה מיד לשאלות של [[קוהומולוגיית גלואה]], משום שהטורסורים מייצגים מחלקות בקוהומולוגיה של חבורות <math>H^1</math>. ראו גם [[חסם מנין]].
+
+== שימוש נוסף ==
+אפשר גם לגלובליזציה של מושג המרחב ההומוגני הראשי כך. יהי <math>X</math> "מרחב" (סכמה, יריעה, מרחב טופולוגי וכו'), ותהי <math>G</math> חבורה מעל <math>X</math>, כלומר עצם חבורה בקטגוריה של מרחבים מעל <math>X</math>. במקרה הזה, <math>G</math>-טורסור (ימני, נניח) <math>E</math> על <math>X</math> הוא מרחב <math>E</math> (מאותו טיפוס) מעל <math>X</math>, עם פעולה (ימנית) של <math>G</math>, כך שהמורפיזם
+:<math>E \times_X G \to E \times_X E</math>
+הנתון על ידי <math>(x, g) \mapsto (x, xg)</math> הוא איזומורפיזם בקטגוריה המתאימה, וכך ש-<math>E</math> טריוויאלי מקומית על <math>X</math>, במובן ש-<math>E \to X</math> מקבל חתך מקומית על <math>X</math>. מחלקות האיזומורפיזם של טורסורים במובן זה מתאימות למחלקות בחבורת הקוהומולוגיה <math>H^1(X, G)</math>.
+
+בקטגוריה של יריעות חלקות, <math>G</math>-טורסור (עבור חבורת לי <math>G</math>) הוא בדיוק אגד <math>G</math>-ראשי כפי שהוגדר לעיל.
+
+דוגמה: אם <math>G</math> חבורת לי קומפקטית (נניח), אז <math>EG</math> הוא <math>G</math>-טורסור מעל המרחב המסווג <math>BG</math>.
+
+== קוד ==
+הקוד בודק שתי עובדות על טורסורים מעל <math>\mathbb Q</math> וקוהומולוגיית גלואה. ראשית, טורסורים של <math>\mathbb G_m</math> טריוויאליים (משפט 90 של הילברט: <math>H^1(\operatorname{Gal}(L/K), L^*) = 0</math>). עבור <math>L = \mathbb Q(i)</math>, 1-קוציקל נקבע על ידי איבר <math>u</math> מנורמה 1, וטריוויאליות פירושה <math>u = v/\bar v</math> עבור <math>v \in L^*</math> כלשהו. הקוד מוצא את כל האיברים מנורמה 1 מהצורה <math>(x + iy)/z</math> עם <math>z \le 100</math>, מתוך הפתרונות של <math>x^2 + y^2 = z^2</math>, ובודק לכל אחד מהם שהבחירה <math>v = 1 + u</math> (מההוכחה של משפט 90 במקרה הציקלי) עובדת. שנית, הטורסורים של <math>\mu_2</math>, <math>x^2 = d</math>, ממוינים על ידי <math>H^1(\mathbb Q, \mu_2) = \mathbb Q^*/\mathbb Q^{*2}</math>: לטורסור יש נקודה רציונלית אם ורק אם <math>d</math> ריבוע.
+<div dir="ltr"><pre>
+# Torsors and Galois cohomology over Q.
+# 1) G_m-torsors are trivial (Hilbert 90: H^1(Gal(L/K), L^*) = 0).  For L = Q(i), a 1-cocycle is determined by an
+#    element u of norm 1, and triviality means u = v / sigma(v) for some v in L^*.
+# 2) mu_2-torsors x^2 = d are classified by H^1(Q, mu_2) = Q^*/Q^*2: the torsor has a rational point iff d is a square,
+#    and the torsors for d and d' are isomorphic iff d/d' is a square.
+from fractions import Fraction as F
+from math import isqrt
+
+def conj(z): return (z[0], -z[1])
+def mul(z, w): return (z[0] * w[0] - z[1] * w[1], z[0] * w[1] + z[1] * w[0])
+def div(z, w):
+    n = w[0] ** 2 + w[1] ** 2
+    t = mul(z, conj(w))
+    return (F(t[0], n), F(t[1], n))
+
+# norm-1 elements of Q(i): rational points (x/z, y/z) on the circle, from all integer solutions of x^2 + y^2 = z^2
+units = {(F(x, z), F(y, z)) for z in range(1, 101) for x in range(-z, z + 1)
+         for y in (isqrt(z * z - x * x), -isqrt(z * z - x * x)) if x * x + y * y == z * z}
+checked = 0
+for u in units:
+    if u == (-1, 0):
+        v = (0, 1)                                       # i / conj(i) = -1
+    else:
+        v = (1 + u[0], u[1])                             # Hilbert 90 in the cyclic case: v = 1 + u
+    assert div(v, conj(v)) == u
+    checked += 1
+print("Hilbert 90 for Q(i)/Q: all %d norm-1 elements u = (x + iy)/z with z <= 100 are v/conj(v), v = 1 + u" % checked)
+
+def squarefree_part(n):
+    s = 1 if n > 0 else -1
+    n = abs(n)
+    d = 2
+    while d * d <= n:
+        while n % (d * d) == 0: n //= d * d
+        d += 1
+    return s * n
+classes = {}
+for d in range(-30, 31):
+    if d:
+        classes.setdefault(squarefree_part(d), []).append(d)
+print("mu_2-torsors x^2 = d, -30 <= d <= 30: %d isomorphism classes (squarefree parts); trivial (rational point): %s"
+      % (len(classes), classes[1]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Hilbert 90 for Q(i)/Q: all 132 norm-1 elements u = (x + iy)/z with z <= 100 are v/conj(v), v = 1 + u
+mu_2-torsors x^2 = d, -30 <= d <= 30: 38 isomorphism classes (squarefree parts); trivial (rational point): [1, 4, 9, 16, 25]
+</pre></div>
+
+== ראו גם ==
+* [[חבורת טייט–שפרביץ']]
+* [[יריעת סוורי–בראואר]]
+* [[חסם מנין]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">S. Garibaldi, A. Merkurjev, J.-P. Serre, Cohomological Invariants in Galois Cohomology, University Lecture Series 28, American Mathematical Society, 2003.</span>
+* <span dir="ltr">A. Skorobogatov, Torsors and Rational Points, Cambridge Tracts in Mathematics 144, Cambridge University Press, 2001.</span>
+
+[[קטגוריה:גאומטריה דיופנטית]]

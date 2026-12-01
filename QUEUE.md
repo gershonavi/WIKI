@@ -1019,7 +1019,7 @@ Additive number theory:
 - [x] Height zeta function
 - [x] Mordellic variety
 - [x] Nevanlinna invariant
-- [ ] Principal homogeneous space
+- [x] Principal homogeneous space
 - [x] Quasi-algebraically closed field
 - [ ] Rational point
 - [x] Severi–Brauer variety
