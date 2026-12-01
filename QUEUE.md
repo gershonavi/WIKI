@@ -672,7 +672,7 @@ Additive number theory:
 - [x] Sum-product number
 - [x] Arithmetic geometry
 - [x] Complex multiplication of abelian varieties
-- [ ] Anabelian geometry
+- [x] Anabelian geometry
 - [x] Arithmetic variety
 - [x] P-adic cohomology
 - [x] Prismatic cohomology
