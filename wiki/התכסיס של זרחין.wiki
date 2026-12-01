@@ -1,0 +1,56 @@
+ב[[מתמטיקה]], '''התכסיס של זרחין''' (באנגלית: '''Zarhin trick''') הוא שיטה לרדוקציה מקיטוב כללי של [[יריעה אבלית]] <math>A</math> לקיטוב עיקרי, המבוססת על ההבחנה שהיריעה האבלית <math>A^4 \times \hat A^4</math>, כאשר <math>\hat A</math> [[יריעה אבלית דואלית|היריעה הדואלית]], היא בעלת קיטוב עיקרי. השיטה הוצגה על ידי יורי זרחין ב-1974,{{הערה|<span dir="ltr">Ju. G. Zarhin, A remark on endomorphisms of abelian varieties over function fields of finite characteristic, Mathematics of the USSR-Izvestiya 8 (1974), 477–480.</span>|כיווון=שמאל}} בעבודתו על השערת טייט ליריעות אבליות מעל שדות גלובליים ממאפיין חיובי.
+
+התכסיס מאפשר להעביר טענות שקל להוכיח עבור יריעות אבליות עם קיטוב עיקרי (למשל, סופיות של מרחבי מודולים) לכל היריעות האבליות. פאלטינגס השתמש בו בהוכחת השערת טייט מעל שדות מספרים ובהוכחת השערת מורדל.
+
+הלב האלגברי של התכסיס הוא משפט ארבעת הריבועים של לגראנז': אם <math>\lambda: A \to \hat A</math> קיטוב שהגרעין שלו מתאפס בכפל ב-<math>n</math>, בוחרים שלמים <math>a, b, c, d</math> עם <math>a^2 + b^2 + c^2 + d^2 \equiv -1 \pmod n</math>, ובונים מהם את המטריצה <math>M</math> של כפל משמאל בקווטרניון <math>a + bi + cj + dk</math>, שמקיימת <math>M^T M = (a^2 + b^2 + c^2 + d^2) I</math>. בעזרת <math>M</math> בונים אנדומורפיזם של <math>A^4 \times \hat A^4</math>, שדרכו הקיטוב <math>\lambda^4 \times \hat\lambda^4</math> יורד לקיטוב עיקרי.
+
+== קוד ==
+הקוד מוצא, עבור כמה ערכים של <math>n</math>, ארבעה ריבועים שסכומם <math>n - 1 \equiv -1 \pmod n</math>, ובודק את הזהות <math>M^T M = (a^2 + b^2 + c^2 + d^2) I</math> עבור מטריצת הקווטרניון.
+<div dir="ltr"><pre>
+# The algebra behind Zarhin's trick.  If lambda: A -> A^ is a polarization whose kernel is killed by n, pick integers
+# a, b, c, d with a^2 + b^2 + c^2 + d^2 = -1 (mod n) (Lagrange's four-square theorem applied to kn - 1), and let M be
+# the 4x4 integer matrix of left multiplication by the quaternion a + bi + cj + dk.  Then M^T M = (a^2+b^2+c^2+d^2) I,
+# and M is used to build an endomorphism of A^4 x A^4^ under which the polarization lambda^4 x lambda^4^ descends to a
+# principal polarization:  A^4 x A^4^ is principally polarized for every abelian variety A.
+import numpy as np
+from math import isqrt
+
+def four_squares(m):
+    for a in range(isqrt(m) + 1):
+        for b in range(a, isqrt(m - a * a) + 1):
+            for c in range(b, isqrt(m - a * a - b * b) + 1):
+                r = m - a * a - b * b - c * c
+                d = isqrt(r)
+                if d * d == r and d >= c:
+                    return a, b, c, d
+
+def quat(a, b, c, d):                      # left multiplication by a + bi + cj + dk on (1, i, j, k)
+    return np.array([[a, -b, -c, -d], [b, a, -d, c], [c, d, a, -b], [d, -c, b, a]])
+
+for n in (2, 3, 5, 7, 12, 30, 101, 1000):
+    a, b, c, d = four_squares(n - 1)        # k = 1: a^2+b^2+c^2+d^2 = n - 1 = -1 mod n
+    M = quat(a, b, c, d)
+    s = a * a + b * b + c * c + d * d
+    print("n=%-5d (a,b,c,d) = %-16s sum = %-4d = -1 mod n: %s;  M^T M = sum * I: %s"
+          % (n, (a, b, c, d), s, s % n == n - 1, np.array_equal(M.T @ M, s * np.eye(4, dtype=int))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n=2     (a,b,c,d) = (0, 0, 0, 1)     sum = 1    = -1 mod n: True;  M^T M = sum * I: True
+n=3     (a,b,c,d) = (0, 0, 1, 1)     sum = 2    = -1 mod n: True;  M^T M = sum * I: True
+n=5     (a,b,c,d) = (0, 0, 0, 2)     sum = 4    = -1 mod n: True;  M^T M = sum * I: True
+n=7     (a,b,c,d) = (0, 1, 1, 2)     sum = 6    = -1 mod n: True;  M^T M = sum * I: True
+n=12    (a,b,c,d) = (0, 1, 1, 3)     sum = 11   = -1 mod n: True;  M^T M = sum * I: True
+n=30    (a,b,c,d) = (0, 0, 2, 5)     sum = 29   = -1 mod n: True;  M^T M = sum * I: True
+n=101   (a,b,c,d) = (0, 0, 0, 10)    sum = 100  = -1 mod n: True;  M^T M = sum * I: True
+n=1000  (a,b,c,d) = (1, 1, 6, 31)    sum = 999  = -1 mod n: True;  M^T M = sum * I: True
+</pre></div>
+
+== ראו גם ==
+* [[יריעה אבלית דואלית]]
+* [[משפט ארבעת הריבועים של לגראנז']]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

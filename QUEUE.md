@@ -1008,7 +1008,7 @@ Additive number theory:
 - [ ] Serre–Tate theorem
 - [ ] Theorem of the cube
 - [ ] Torelli theorem
-- [ ] Zarhin trick
+- [x] Zarhin trick
 - [ ] Diophantine geometry
 - [ ] André–Oort conjecture
 - [ ] Approximation in algebraic groups
