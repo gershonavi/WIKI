@@ -943,7 +943,7 @@ Additive number theory:
 - [x] Octic reciprocity
 - [x] Perron number
 - [x] Pillai prime
-- [ ] Raynaud's isogeny theorem
+- [x] Raynaud's isogeny theorem
 - [x] Shintani's unit theorem
 - [x] Super-prime
 - [x] Toida's conjecture
