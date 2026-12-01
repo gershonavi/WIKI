@@ -1,0 +1,49 @@
+ב[[גאומטריה אלגברית]], '''משפט סר–טייט''' (באנגלית: '''Serre–Tate theorem''') קובע שלסכמה אבלית ולחבורה ה-<math>p</math>-חלוקה (p-divisible group) שלה יש אותה תורת דפורמציות אינפיניטסימליות. המשפט הוכח לראשונה על ידי ז'אן-פייר סר במקרה שהרדוקציה של היריעה האבלית רגילה (ordinary), בעזרת הפונקטור של גרינברג; אחר כך ג'ון טייט נתן הוכחה למקרה הכללי בשיטה אחרת. ההוכחות שלהם לא פורסמו, אבל סוכמו ברשימות הסמינר של לובין–סר–טייט (וודס הול, 1964).{{הערה|<span dir="ltr">P. Colmez, J.-P. Serre (eds.), Correspondance Serre–Tate, Société Mathématique de France, 2015, vol. 2, p. 854 (comments on Tate's letter of 10 January 1964).</span>|כיווון=שמאל}} הוכחות אחרות פורסמו על ידי מסינג (1972) ודרינפלד (1976).{{הערה|בערך באנגלית ההוכחה של מסינג מתוארכת ל-1962, כלומר לפני הסמינר של 1964 שבו הוצג המשפט. ההוכחה של ויליאם מסינג הופיעה בעבודת הדוקטורט שלו: <span dir="ltr">W. Messing, The Crystals Associated to Barsotti–Tate Groups, Lecture Notes in Mathematics 264, Springer, 1972.</span>}}
+
+למשפט יש מסקנה חשובה עבור עקום אליפטי רגיל <math>E_0</math> מעל שדה סופי <math>\mathbb F_p</math>. החבורה ה-<math>p</math>-חלוקה שלו היא הרחבה של חבורה אטאלית על ידי חבורה מטיפוס מולטיפליקטיבי, ולכן הדפורמציות של <math>E_0</math> מפורמטרות על ידי "קואורדינטות סר–טייט" בחבורה המולטיפליקטיבית הפורמלית. לקואורדינטה <math>q = 1</math> מתאימה ההרמה הקנונית של <math>E_0</math>, ההרמה היחידה שאליה כל האנדומורפיזמים של <math>E_0</math> מתרוממים. יש לה [[כפל מרוכב]] על ידי <math>\operatorname{End}(E_0)</math>, ולכן אינווריאנט <math>j</math> שלה הוא שורש של פולינום המחלקה של הילברט <math>H_D</math>, כאשר <math>D</math> הדיסקרימיננטה של <math>\operatorname{End}(E_0)</math>.
+
+== קוד ==
+הקוד לוקח שלושה עקומים רגילים <math>E_0</math> מעל <math>\mathbb F_p</math>, מוצא את הדיסקרימיננטה <math>D</math> של <math>\operatorname{End}(E_0)</math> (מבין הגורמים של <math>a_p^2 - 4p</math>, זו שעבורה <math>H_D(j(E_0)) \equiv 0 \pmod p</math>), ומחשב את השורש ה-<math>p</math>-אדי היחיד של <math>H_D</math> שמצטמצם ל-<math>j(E_0)</math>: זהו אינווריאנט <math>j</math> של ההרמה הקנונית.
+<div dir="ltr"><pre>
+# Serre-Tate theory for an ordinary elliptic curve E0 over F_p: its deformations to Z_p are parametrized by the
+# deformations of its p-divisible group, and among them there is a distinguished "canonical lift" (Serre-Tate
+# coordinate q = 1), the unique lift to which all endomorphisms lift.  It has complex multiplication by End(E0), so its
+# j-invariant is the root of the Hilbert class polynomial H_D (D = disc End(E0)) in Z_p that reduces to j(E0).
+from cypari2 import Pari
+pari = Pari()
+pari.allocatemem(10 ** 8, 2 * 10 ** 9, silent=True)
+for p, ainv in ((101, [0, 0, 0, 3, 7]), (103, [0, 0, 0, 1, 1]), (107, [0, 0, 0, 2, 5])):
+    E0 = pari.ellinit(ainv, p)
+    t = int(pari.ellap(E0)); j0 = E0.j()
+    assert t % p != 0                                            # ordinary
+    D0 = t * t - 4 * p
+    for f in range(1, int(abs(D0) ** 0.5) + 1):                  # find D = disc End(E0): H_D(j0) = 0 mod p
+        if D0 % (f * f) == 0 and (D0 // (f * f)) % 4 in (0, 1):
+            D = D0 // (f * f)
+            H = pari.polclass(D)
+            if pari.subst(H, 'x', j0) == 0:
+                break
+    roots = pari.polrootspadic(H, p, 8)
+    lift = [r for r in roots if pari.Mod(pari.truncate(r), p) == j0]
+    assert len(lift) == 1                                         # a unique root of H_D in Z_p above j(E0)
+    print("p=%d, a_p=%d, j(E0)=%s: End(E0) has discriminant %d (class number %d); canonical lift j = %s"
+          % (p, t, j0.lift(), D, int(pari.poldegree(H)), lift[0]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p=101, a_p=11, j(E0)=58: End(E0) has discriminant -283 (class number 3); canonical lift j = 58 + 95*101 + 75*101^2 + 92*101^3 + 54*101^4 + 32*101^5 + 101^6 + 93*101^7 + O(101^8)
+p=103, a_p=17, j(E0)=7: End(E0) has discriminant -123 (class number 2); canonical lift j = 7 + 46*103 + 32*103^2 + 100*103^3 + 76*103^4 + 8*103^5 + 66*103^6 + 99*103^7 + O(103^8)
+p=107, a_p=15, j(E0)=105: End(E0) has discriminant -203 (class number 4); canonical lift j = 105 + 22*107 + 34*107^2 + 88*107^3 + 104*107^4 + 35*107^5 + 72*107^6 + 69*107^7 + O(107^8)
+</pre></div>
+
+== לקריאה נוספת ==
+* <span dir="ltr">N. Katz, Serre–Tate local moduli, in: Surfaces Algébriques, Lecture Notes in Mathematics 868, Springer, 1981, 138–202.</span>
+
+== ראו גם ==
+* [[כפל מרוכב]]
+* [[יריעה אבלית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
