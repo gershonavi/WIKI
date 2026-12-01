@@ -959,7 +959,7 @@ Additive number theory:
 - [x] Neukirch–Uchida theorem
 - [x] Reflection theorem
 - [x] Scholz's reciprocity law
-- [ ] Shafarevich–Weil theorem
+- [x] Shafarevich–Weil theorem
 - [x] Stark–Heegner theorem
 - [ ] Proof of Fermat's Last Theorem
 - [ ] Proof of Fermat's Last Theorem for specific exponents

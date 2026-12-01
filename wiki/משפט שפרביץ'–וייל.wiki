@@ -1,0 +1,70 @@
+ב[[תורת המספרים האלגברית]], '''משפט שפרביץ'–וייל''' (באנגלית: '''Shafarevich–Weil theorem''') קושר את המחלקה היסודית של הרחבת גלואה של שדות מקומיים או גלובליים להרחבה של חבורות גלואה. המשפט הוצג על ידי איגור שפרביץ' ב-1946 עבור שדות מקומיים, ועל ידי אנדרה וייל ב-1951 עבור שדות גלובליים.{{הערה|<span dir="ltr">A. Weil, Sur la théorie du corps de classes, Journal of the Mathematical Society of Japan 3 (1951), 1–35.</span>|כיווון=שמאל}}
+
+== ניסוח ==
+נניח ש-<math>F</math> [[שדה גלובלי]], <math>K</math> הרחבה נורמלית של <math>F</math>, ו-<math>L</math> הרחבה אבלית של <math>K</math> שהיא נורמלית מעל <math>F</math>.{{הערה|בערך באנגלית חסרה ההנחה ש-<math>L/F</math> היא הרחבת גלואה. בלעדיה <math>\operatorname{Gal}(L/F)</math> אינה מוגדרת כחבורה, ואין הרחבה של חבורות.}} אז חבורת גלואה <math>\operatorname{Gal}(L/F)</math> היא הרחבה של החבורה <math>\operatorname{Gal}(K/F)</math> על ידי החבורה האבלית <math>\operatorname{Gal}(L/K)</math>, וההרחבה הזו מתאימה לאיבר של חבורת הקוהומולוגיה <math>H^2(\operatorname{Gal}(K/F), \operatorname{Gal}(L/K))</math>. מצד שני, תורת שדות המחלקות נותנת מחלקה יסודית ב-<math>H^2(\operatorname{Gal}(K/F), C_K)</math>, כאשר <math>C_K</math> חבורת מחלקות האידלים של <math>K</math>, והעתקת הדדיות מ-<math>C_K</math> ל-<math>\operatorname{Gal}(L/K)</math>.{{הערה|בערך באנגלית המחלקה היסודית מופיעה ב-<math>H^2(\operatorname{Gal}(K/F), I_K)</math>, עם חבורת האידלים <math>I_K</math>, וגם העתקת הדדיות מוגדרת שם על <math>I_K</math>. במקרה הגלובלי המחלקה היסודית נמצאת בקוהומולוגיה של חבורת מחלקות האידלים <math>C_K = I_K/K^\times</math>, שעליה העתקת הדדיות מוגדרת היטב.}} משפט שפרביץ'–וייל קובע שהמחלקה של ההרחבה <math>\operatorname{Gal}(L/F)</math> היא התמונה של המחלקה היסודית תחת ההומומורפיזם של חבורות הקוהומולוגיה המושרה על ידי העתקת הדדיות.{{הערה|<span dir="ltr">E. Artin, J. Tate, Class Field Theory, AMS Chelsea, 2009, p. 246.</span>|כיווון=שמאל}}
+
+שפרביץ' ניסח את המשפט שלו עבור שדות מקומיים במונחים של [[אלגברת חילוק|אלגבראות חילוק]] ולא במונחים של המחלקה היסודית. במקרה הזה, כאשר <math>L</math> ההרחבה האבלית המקסימלית של <math>K</math>, ההרחבה <math>\operatorname{Gal}(L/F)</math> מתאימה, דרך העתקת הדדיות, למנרמל של <math>K</math> באלגברת חילוק ממעלה <math>[K:F]</math> מעל <math>F</math>, והמשפט של שפרביץ' קובע שאינווריאנט הסה של אלגברת החילוק הזו הוא <math>1/[K:F]</math>. הקשר לגרסה הקודמת של המשפט הוא שאלגבראות חילוק מתאימות לאיברים של חבורת קוהומולוגיה שנייה ([[חבורת בראואר]]), ותחת ההתאמה הזו אלגברת החילוק עם אינווריאנט הסה <math>1/[K:F]</math> מתאימה למחלקה היסודית.
+
+== קוד ==
+כאשר <math>G = \operatorname{Gal}(K/F) = \langle \sigma \rangle</math> ציקלית, <math>H^2(G, A) = A^G/N_G(A)</math>, והמחלקה של ההרחבה היא <math>\tau^{|G|} \bmod N_G(A)</math> לכל הרמה <math>\tau</math> של <math>\sigma</math>. המחלקה היסודית מיוצגת על ידי כל מחלקת אידלים של <math>F</math> שסמל ארטין שלה ב-<math>K/F</math> הוא <math>\sigma</math>, למשל ראשוני <math>p</math> אינרטי ב-<math>K</math>, ותמונתה תחת הדדיות היא סמל ארטין של <math>p\mathcal O_K</math> ב-<math>L/K</math>. לכן המשפט אומר ש-<math>\mathrm{Frob}_{p\mathcal O_K}(L/K) \equiv \tau^2 \pmod{N_G(A)}</math> לכל ראשוני <math>p</math> אינרטי ב-<math>K</math>.
+
+הקוד בודק זאת עבור <math>F = \mathbb Q</math> ושני שדות ממעלה 8: שדה עם [[חבורת הקווטרניונים|חבורת גלואה קווטרניונית]] ו-<math>K = \mathbb Q(\sqrt 3)</math>, שבו ההרחבה אינה מתפצלת (<math>\tau^2 \ne 1</math>, ולכן אף ראשוני אינרטי ב-<math>K</math> אינו מתפצל לגמרי ב-<math>L</math>), והשדה הדיהדרלי <math>\mathbb Q(i, \sqrt[4]2)</math> עם <math>K = \mathbb Q(i)</math>, שבו ההרחבה מתפצלת. ההרמה <math>\tau</math> נבחרת שרירותית מתוך החבורה, ואינה איבר פרובניוס.
+<div dir="ltr"><pre>
+# Shafarevich-Weil for F = Q, K quadratic, L/Q Galois with A = Gal(L/K) abelian and G = Gal(K/Q) = <sigma> of order 2.
+# The class of 1 -> A -> Gal(L/Q) -> G -> 1 in H^2(G, A) = A^G / N_G(A) is tau^2 mod N_G(A), tau any lift of sigma.
+# The theorem says it is the image of the fundamental class under reciprocity; for cyclic G the fundamental class is
+# represented by any idele class of Q whose Artin symbol in K/Q is sigma -- e.g. a prime p inert in K -- and its image
+# is the Artin symbol of p*O_K in L/K.  So: Frob_{pO_K}(L/K) == tau^2  (mod N_G(A)) for every inert p.
+from cypari2 import Pari
+pari = Pari()
+
+def run(name, pol):
+    nf, gal = pari.nfinit(pol), pari.galoisinit(pol)
+    perms = [tuple(int(x) for x in g) for g in gal[5]]
+    mul = lambda g, h: tuple(g[h[i] - 1] for i in range(len(h)))
+    inv = lambda g: tuple(sorted(range(1, len(g) + 1), key=lambda i: g[i - 1]))
+    e = tuple(range(1, len(perms[0]) + 1))
+    order = lambda g: next(k for k in range(1, 9) if pow_(g, k) == e)
+    def pow_(g, k):
+        r = e
+        for _ in range(k): r = mul(r, g)
+        return r
+    c4 = next(g for g in perms if order(g) == 4)                      # A = <c4>, cyclic of order 4
+    A = {pow_(c4, k) for k in range(4)}
+    tau = next(g for g in perms if g not in A)                         # an arbitrary lift of sigma
+    norms = {mul(a, mul(tau, mul(a, inv(tau)))) for a in A}
+    cls = lambda a: frozenset(mul(a, n) for n in norms)                # coset of N_G(A)
+    K = pari.polredabs(pari.galoisfixedfield(gal, pari.Vecsmall(list(c4)), 1))
+    print("%s: Gal(L/Q) of order 8, %s; K = Q[y]/(%s); tau^2 has order %d, |N_G(A)| = %d"
+          % (name, pari.galoisidentify(gal), K, order(pow_(tau, 2)), len(norms)))
+    agree = total = 0
+    for p in pari.primes(60):                                          # the primes up to 281
+        if int(pari.nfdisc(pol)) % int(p) == 0:
+            continue
+        P = pari.idealprimedec(nf, p)[0]
+        frob = tuple(int(x) for x in pari.idealfrobenius(nf, gal, P))
+        if frob in A:                                                  # p splits in K: skip
+            continue
+        total += 1
+        agree += cls(pow_(frob, 2)) == cls(pow_(tau, 2))               # Frob_{pO_K}(L/K) = Frob_p(L/Q)^2
+    print("   inert primes p <= 281 in K: %d, Frob_{pO_K}(L/K) = tau^2 mod N_G(A) for %d of them" % (total, agree))
+
+run("quaternion field", pari("x^8 - 12*x^6 + 36*x^4 - 36*x^2 + 9"))
+run("dihedral field Q(i, 2^(1/4))", pari.polredabs(pari.polcompositum(pari("x^2 + 1"), pari("x^4 - 2"))[0]))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+quaternion field: Gal(L/Q) of order 8, [8, 4]; K = Q[y]/(x^2 - 3); tau^2 has order 2, |N_G(A)| = 1
+   inert primes p <= 281 in K: 31, Frob_{pO_K}(L/K) = tau^2 mod N_G(A) for 31 of them
+dihedral field Q(i, 2^(1/4)): Gal(L/Q) of order 8, [8, 3]; K = Q[y]/(x^2 + 1); tau^2 has order 1, |N_G(A)| = 1
+   inert primes p <= 281 in K: 31, Frob_{pO_K}(L/K) = tau^2 mod N_G(A) for 31 of them
+</pre></div>
+
+== ראו גם ==
+* [[קוהומולוגיית גלואה]]
+* [[חבורת בראואר]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
