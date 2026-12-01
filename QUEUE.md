@@ -800,7 +800,7 @@ Additive number theory:
 - [x] Unusual number
 - [x] Zeisel number
 - [x] Zimmert set
-- [ ] Endoscopic group
+- [x] Endoscopic group
 - [ ] Fundamental lemma (Langlands program)
 - [x] Geometric Langlands correspondence
 - [x] Hecke eigensheaf
