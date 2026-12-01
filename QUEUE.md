@@ -649,7 +649,7 @@ Additive number theory:
 - [x] Parshin chain
 - [x] Perfectoid space
 - [x] Rational reciprocity law
-- [ ] Rigid analytic space
+- [x] Rigid analytic space
 - [x] Serre's conjecture II
 - [x] Stephens's constant
 - [x] Supersingular prime (algebraic number theory)
