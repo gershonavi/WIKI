@@ -1,0 +1,55 @@
+ב[[גאומטריה אלגברית]], '''היפר-משטח של קובל''' (באנגלית: '''Coble hypersurface''') הוא אחד מההיפר-משטחים שארתור קובל התאים ליריעת יעקובי של עקום מגנוס 2 או 3.
+
+יש שני סוגים דומים אך שונים של היפר-משטחי קובל:
+* אפשר לשכן את [[יריעת קומר]] של היעקוביאן של עקום מגנוס 3 במרחב פרויקטיבי 7-ממדי באמצעות העתקת 2-תטא, ואז היא הקבוצה הסינגולרית של היפר-משטח ממעלה 4 וממימד 6, הנקרא היפר-משטח של קובל.{{הערה|הערך באנגלית מפנה לקובל 1982. זוהי ההדפסה המחודשת של ספרו של קובל משנת 1929, שבו הופיע ההיפר-משטח: <span dir="ltr">A. B. Coble, Algebraic Geometry and Theta Functions, AMS Colloquium Publications 10, 1929 (reprinted 1982).</span>}}
+* באופן דומה, אפשר לשכן את היעקוביאן של עקום מגנוס 2 במרחב פרויקטיבי 8-ממדי באמצעות העתקת 3-תטא, ואז הוא הקבוצה הסינגולרית של היפר-משטח ממעלה 3 וממימד 7, הנקרא גם הוא היפר-משטח של קובל.{{הערה|<span dir="ltr">A. B. Coble, Point sets and allied Cremona groups. III, Transactions of the American Mathematical Society 18 (1917), 331–372.</span>|כיווון=שמאל}}
+
+שני ההיפר-משטחים אינווריאנטיים תחת חבורת הייזנברג הפועלת על פונקציות התטא, ואפיון מודרני שלהם ניתן על ידי ארנו בוביל.{{הערה|<span dir="ltr">A. Beauville, The Coble hypersurfaces, Comptes Rendus Mathématique 337 (2003), 189–194.</span>|כיווון=שמאל}}
+
+== קוד ==
+על יריעה אבלית עם קיטוב עיקרי מממד <math>g</math> יש <math>n^g</math> פונקציות תטא מרמה <math>n</math>, ולכן העתקת <math>n</math>-תטא הולכת ל-<math>\mathbb P^{n^g - 1}</math>: <math>\mathbb P^7</math> עבור <math>g = 3, n = 2</math> ו-<math>\mathbb P^8</math> עבור <math>g = 2, n = 3</math>. חבורת הייזנברג פועלת על הקואורדינטות <math>x_a</math>, <math>a \in (\mathbb Z/n)^g</math>, בהזזות ובכפל בתווים. הקוד סופר את התבניות האינווריאנטיות: מונומים <math>\prod x_a^{e_a}</math> עם <math>\sum e_a a = 0</math>, עד כדי הזזה. מתקבל מרחב ממימד 15 של תבניות ממעלה 4 ב-8 משתנים (מתוך 330), ומרחב ממימד 5 של תבניות ממעלה 3 ב-9 משתנים (מתוך 165). ההיפר-משטח של קובל הוא איבר מיוחד במרחב הזה.
+<div dir="ltr"><pre>
+# Coble hypersurfaces live in spaces of theta functions of level n on a g-dimensional principally polarized abelian
+# variety: there are n^g of them, so the n-theta map goes to P^(n^g - 1).
+#   genus 3, level 2: Kummer variety (dim 3) in P^7, singular locus of a quartic hypersurface (dim 6);
+#   genus 2, level 3: Jacobian (dim 2) in P^8, singular locus of a cubic hypersurface (dim 7).
+# The Coble hypersurface is invariant under the Heisenberg group H_n acting on coordinates x_a, a in (Z/n)^g,
+# by translations x_a -> x_(a+b) and characters x_a -> zeta^<c,a> x_a.  An invariant form is a combination of
+# translation-orbit sums of monomials prod x_a^(e_a) with sum e_a * a = 0 in (Z/n)^g.
+from itertools import product, combinations_with_replacement
+
+def invariant_forms(n, g, d):
+    pts = list(product(range(n), repeat=g))
+    add = lambda a, b: tuple((x + y) % n for x, y in zip(a, b))
+    orbits = set()
+    for mono in combinations_with_replacement(pts, d):              # a monomial = multiset of d points
+        s = (0,) * g
+        for a in mono:
+            s = add(s, a)
+        if any(s):
+            continue
+        orbits.add(min(tuple(sorted(add(a, b) for a in mono)) for b in pts))
+    return len(orbits)
+
+for g, n, d, name in ((3, 2, 4, "genus 3, quartic"), (2, 3, 3, "genus 2, cubic")):
+    N = n ** g
+    total = 1
+    for i in range(d):
+        total = total * (N + i) // (i + 1)
+    print("%s: %d theta functions of level %d -> P^%d; forms of degree %d: %d; Heisenberg-invariant: %d"
+          % (name, N, n, N - 1, d, total, invariant_forms(n, g, d)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+genus 3, quartic: 8 theta functions of level 2 -> P^7; forms of degree 4: 330; Heisenberg-invariant: 15
+genus 2, cubic: 9 theta functions of level 3 -> P^8; forms of degree 3: 165; Heisenberg-invariant: 5
+</pre></div>
+
+== ראו גם ==
+* [[יריעת קומר]]
+* [[יריעה אבלית]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]

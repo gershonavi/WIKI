@@ -987,7 +987,7 @@ Additive number theory:
 - [ ] Appell–Humbert theorem
 - [ ] Arithmetic of abelian varieties
 - [ ] Bogomolov conjecture
-- [ ] Coble hypersurface
+- [x] Coble hypersurface
 - [ ] Complex torus
 - [ ] Dual abelian variety
 - [ ] Equations defining abelian varieties
