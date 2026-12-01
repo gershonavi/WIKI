@@ -1000,7 +1000,7 @@ Additive number theory:
 - [ ] Picard group
 - [x] Potential good reduction
 - [ ] Prym variety
-- [ ] Riemann form
+- [x] Riemann form
 - [ ] Schottky problem
 - [x] Seesaw theorem
 - [ ] Semistable abelian variety

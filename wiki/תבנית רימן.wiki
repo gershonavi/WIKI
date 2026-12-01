@@ -1,0 +1,70 @@
+ב[[מתמטיקה]], '''תבנית רימן''' (באנגלית: '''Riemann form''') בתורת ה[[יריעה אבלית|יריעות האבליות]] וה[[תבנית מודולרית|תבניות המודולריות]] היא הנתונים הבאים:
+* סריג <math>\Lambda</math> במרחב וקטורי מרוכב <math>\mathbb C^g</math>.
+* תבנית בילינארית מתחלפת <math>\alpha</math> מ-<math>\Lambda</math> לשלמים, המקיימת את יחסי הבילינאריות של רימן:
+# ההרחבה הממשית-לינארית <math>\alpha_\mathbb R: \mathbb C^g \times \mathbb C^g \to \mathbb R</math> של <math>\alpha</math> מקיימת <math>\alpha_\mathbb R(iv, iw) = \alpha_\mathbb R(v, w)</math> לכל <math>(v, w)</math> ב-<math>\mathbb C^g \times \mathbb C^g</math>;
+# התבנית ההרמיטית המותאמת <math>H(v, w) = \alpha_\mathbb R(iv, w) + i\alpha_\mathbb R(v, w)</math> חיובית בהחלט.
+(התבנית ההרמיטית שנכתבה כאן לינארית במשתנה הראשון.)
+
+תבניות רימן חשובות בגלל העובדות הבאות:
+* ההחלפה (alternatization) של מחלקת צ'רן של כל גורם אוטומורפיות היא תבנית רימן.
+* להפך, בהינתן תבנית רימן, אפשר לבנות גורם אוטומורפיות שההחלפה של מחלקת צ'רן שלו היא תבנית רימן הנתונה.
+יתר על כן, לטורוס המרוכב <math>\mathbb C^g/\Lambda</math> יש מבנה של יריעה אבלית אם ורק אם יש תבנית בילינארית מתחלפת <math>\alpha</math> כך ש-<math>(\Lambda, \alpha)</math> תבנית רימן. ראו [[משפט אפל–הומבר]].
+
+== קוד ==
+הקוד מחפש תבניות רימן על טורוסים <math>\mathbb C^2/\Lambda</math>, כאשר <math>\Lambda</math> נפרש על ידי העמודות של מטריצת המחזורים <math>(I \mid \Omega)</math>. הוא עובר על כל <math>7^6 - 1 = 117648</math> התבניות המתחלפות על <math>\Lambda = \mathbb Z^4</math> עם מקדמים בין <math>-3</math> ל-3, ובודק את שני התנאים. עבור <math>\Omega</math> סימטרית עם חלק מדומה חיובי בהחלט (נקודה בחצי המרחב העליון של זיגל) נמצאות התבנית הסימפלקטית הסטנדרטית וכפולותיה, ושלוש מהן חיוביות, כלומר תבניות רימן. עבור <math>\Omega</math> אקראית לא סימטרית, אף תבנית שלמה אינה מקיימת אפילו את התנאי הראשון, כפי שקורה לטורוס מרוכב גנרי, שאינו אלגברי.
+<div dir="ltr"><pre>
+# Riemann forms on T = C^2 / Lambda, Lambda spanned by the columns of the period matrix (I | Omega).
+# An integer alternating form alpha on Lambda = Z^4 is a Riemann form if
+#   (1) alpha_R(iv, iw) = alpha_R(v, w)  and  (2) H(v, w) = alpha_R(iv, w) + i alpha_R(v, w) is positive definite;
+# T is an abelian variety iff such an alpha exists.  For a symmetric Omega with Im(Omega) > 0 the standard
+# symplectic form works; for a generic non-symmetric Omega no integer form is even compatible with i.
+# We search all alternating forms with coefficients in {-3, ..., 3} (7^6 - 1 = 117648 of them).
+import numpy as np
+from itertools import combinations, product
+rng = np.random.default_rng(11)
+
+def i_in_lattice_coords(Omega):
+    P = np.hstack([np.eye(2), Omega])
+    R = np.vstack([P.real, P.imag])                                  # lattice basis -> R^4 = C^2
+    Jc = np.array([[0, 0, -1, 0], [0, 0, 0, -1], [1, 0, 0, 0], [0, 1, 0, 0]])
+    return np.linalg.inv(R) @ Jc @ R                                 # multiplication by i, lattice coordinates
+
+def search(Omega):
+    M = i_in_lattice_coords(Omega)
+    pairs = list(combinations(range(4), 2))
+    found = compatible = 0
+    for coef in product(range(-3, 4), repeat=6):
+        if not any(coef):
+            continue
+        A = np.zeros((4, 4))
+        for c, (r, s) in zip(coef, pairs):
+            A[r, s], A[s, r] = c, -c
+        if np.abs(M.T @ A @ M - A).max() > 1e-9:                     # condition (1)
+            continue
+        compatible += 1
+        S = M.T @ A                                                  # alpha_R(i v, w): symmetric if (1) holds
+        found += np.all(np.linalg.eigvalsh((S + S.T) / 2) > 1e-9)    # condition (2)
+    return compatible, found
+
+X = rng.normal(size=(2, 2)); X = (X + X.T) / 2
+Y = rng.normal(size=(2, 2)); Y = Y @ Y.T + np.eye(2)
+for name, Om in (("symmetric, Im > 0", X + 1j * Y), ("random, not symmetric", rng.normal(size=(2, 2)) + 1j * (np.eye(2) * 2 + rng.normal(size=(2, 2))))):
+    compatible, found = search(Om)
+    print("%-22s forms compatible with i: %d;  of these positive (Riemann forms): %d" % (name, compatible, found))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+symmetric, Im > 0      forms compatible with i: 6;  of these positive (Riemann forms): 3
+random, not symmetric  forms compatible with i: 0;  of these positive (Riemann forms): 0
+</pre></div>
+
+== ראו גם ==
+* [[משפט אפל–הומבר]]
+* [[מרחב המודולים של יריעות אבליות]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">J. S. Milne, Abelian Varieties, course notes, 1998.</span>
+* <span dir="ltr">M. Hindry, J. H. Silverman, Diophantine Geometry: An Introduction, Graduate Texts in Mathematics 201, Springer, 2000.</span>
+* <span dir="ltr">D. Mumford, Abelian Varieties, Oxford University Press, 1970.</span>
+
+[[קטגוריה:יריעות אבליות]]
