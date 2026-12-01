@@ -805,7 +805,7 @@ Additive number theory:
 - [x] Geometric Langlands correspondence
 - [x] Hecke eigensheaf
 - [x] Kirillov model
-- [ ] L-packet
+- [x] L-packet
 - [ ] Lafforgue's theorem
 - [x] Langlands group
 - [x] Minimal K-type
