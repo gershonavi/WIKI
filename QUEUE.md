@@ -921,7 +921,7 @@ Additive number theory:
 - [x] Ankeny–Artin–Chowla congruence
 - [x] Apotome (mathematics)
 - [x] Bauerian extension
-- [ ] Birch–Tate conjecture
+- [x] Birch–Tate conjecture
 - [x] Broken diagonal
 - [x] Continued fraction factorization
 - [x] Dudley triangle
