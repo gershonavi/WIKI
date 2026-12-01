@@ -1015,7 +1015,7 @@ Additive number theory:
 - [ ] Arakelov theory
 - [x] Arithmetic surface
 - [x] Bombieri–Lang conjecture
-- [ ] Field of definition
+- [x] Field of definition
 - [x] Height zeta function
 - [x] Mordellic variety
 - [x] Nevanlinna invariant

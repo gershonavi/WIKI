@@ -1,0 +1,80 @@
+ב[[מתמטיקה]], '''שדה ההגדרה''' (באנגלית: '''field of definition''') של [[יריעה אלגברית]] <math>V</math> הוא, בעיקרו, השדה הקטן ביותר שהמקדמים של הפולינומים המגדירים את <math>V</math> יכולים להשתייך אליו. בהינתן פולינומים עם מקדמים בשדה <math>K</math>, לא תמיד ברור אם יש שדה קטן יותר <math>k</math>, ופולינומים אחרים המוגדרים מעל <math>k</math>, שעדיין מגדירים את <math>V</math>.
+
+שאלת שדה ההגדרה חשובה ב[[גאומטריה דיופנטית]].
+
+== סימונים ==
+בערך זה <math>k</math> מסמן שדה. ה[[סגור אלגברי|סגור האלגברי]] של שדה מסומן בתוספת "alg"; למשל, הסגור האלגברי של <math>k</math> הוא <math>k^{\mathrm{alg}}</math>. הסמלים <math>\mathbb Q, \mathbb R, \mathbb C, \mathbb F_p</math> מסמנים, בהתאמה, את שדה הרציונליים, שדה הממשיים, שדה המרוכבים, וה[[שדה סופי|שדה הסופי]] עם <math>p</math> איברים. המרחב האפיני ה-<math>n</math>-ממדי מעל שדה <math>F</math> מסומן <math>\mathbb A^n(F)</math>.
+
+== הגדרות ליריעות אפיניות ופרויקטיביות ==
+אפשר לתרגם את התוצאות וההגדרות שלהלן, הנאמרות ליריעות אפיניות, ליריעות פרויקטיביות, אם מחליפים את <math>\mathbb A^n(k^{\mathrm{alg}})</math> במרחב פרויקטיבי מממד <math>n - 1</math> מעל <math>k^{\mathrm{alg}}</math>, ודורשים שכל הפולינומים יהיו הומוגניים.
+
+'''קבוצה <math>k</math>-אלגברית''' היא קבוצת האפסים ב-<math>\mathbb A^n(k^{\mathrm{alg}})</math> של תת-קבוצה של חוג הפולינומים <math>k[x_1, \dots, x_n]</math>. '''<math>k</math>-יריעה''' היא קבוצה <math>k</math>-אלגברית אי-פריקה, כלומר שאינה איחוד של שתי קבוצות <math>k</math>-אלגבריות קטנות ממש. '''<math>k</math>-מורפיזם''' הוא פונקציה רגולרית בין קבוצות <math>k</math>-אלגבריות שמקדמי הפולינומים המגדירים שלה שייכים ל-<math>k</math>.
+
+סיבה אחת להתבונן בקבוצת האפסים ב-<math>\mathbb A^n(k^{\mathrm{alg}})</math> ולא ב-<math>\mathbb A^n(k)</math> היא שעבור שתי קבוצות <math>k</math>-אלגבריות שונות <math>X_1, X_2</math>, החיתוכים <math>X_1 \cap \mathbb A^n(k)</math> ו-<math>X_2 \cap \mathbb A^n(k)</math> יכולים להיות זהים; למעשה, אם <math>k</math> אינו סגור אלגברית, קבוצת האפסים ב-<math>\mathbb A^n(k)</math> של כל תת-קבוצה של <math>k[x_1, \dots, x_n]</math> היא קבוצת האפסים של איבר יחיד של <math>k[x_1, \dots, x_n]</math>.
+
+<math>k</math>-יריעה נקראת '''יריעה''' אם היא '''אי-פריקה לחלוטין''', כלומר אינה איחוד של שתי קבוצות <math>k^{\mathrm{alg}}</math>-אלגבריות קטנות ממש. יריעה <math>V</math> '''מוגדרת מעל <math>k</math>''' אם כל פולינום ב-<math>k^{\mathrm{alg}}[x_1, \dots, x_n]</math> המתאפס על <math>V</math> הוא צירוף לינארי (מעל <math>k^{\mathrm{alg}}</math>) של פולינומים ב-<math>k[x_1, \dots, x_n]</math> המתאפסים על <math>V</math>. קבוצה <math>k</math>-אלגברית היא גם קבוצה <math>L</math>-אלגברית עבור אינסוף תת-שדות <math>L</math> של <math>k^{\mathrm{alg}}</math>. '''שדה הגדרה''' של יריעה <math>V</math> הוא תת-שדה <math>L</math> של <math>k^{\mathrm{alg}}</math> כך ש-<math>V</math> היא <math>L</math>-יריעה המוגדרת מעל <math>L</math>.
+
+באופן שקול, <math>k</math>-יריעה <math>V</math> מוגדרת מעל <math>k</math> אם ורק אם שדה הפונקציות <math>k(V)</math> של <math>V</math> הוא הרחבה רגולרית של <math>k</math>, במובן של וייל. כלומר, כל תת-קבוצה של <math>k(V)</math> שהיא בלתי תלויה לינארית מעל <math>k</math> היא גם בלתי תלויה לינארית מעל <math>k^{\mathrm{alg}}</math>; במילים אחרות, ההרחבות האלה של <math>k</math> זרות לינארית.
+
+אנדרה וייל הוכיח שהחיתוך של כל שדות ההגדרה של יריעה <math>V</math> הוא בעצמו שדה הגדרה. זה מצדיק את האמירה שלכל יריעה יש שדה הגדרה מינימלי יחיד. אבל זה אינו נכון ליריעות מופשטות, ויש דוגמאות נגדיות.
+
+== דוגמאות ==
+# קבוצת האפסים של <math>x_1^2 + x_2^2</math> היא גם <math>\mathbb Q</math>-יריעה וגם קבוצה <math>\mathbb Q^{\mathrm{alg}}</math>-אלגברית, אבל לא יריעה ולא <math>\mathbb Q^{\mathrm{alg}}</math>-יריעה, משום שהיא איחוד של ה-<math>\mathbb Q^{\mathrm{alg}}</math>-יריעות המוגדרות על ידי הפולינומים <math>x_1 + ix_2</math> ו-<math>x_1 - ix_2</math>.
+# יהי <math>\mathbb F_p(t)</math> הרחבה טרנסצנדנטית של <math>\mathbb F_p</math>. הפולינום <math>x_1^p - t</math> שווה ל-<math>(x_1 - t^{1/p})^p</math> בחוג הפולינומים <math>(\mathbb F_p(t))^{\mathrm{alg}}[x_1]</math>. הקבוצה ה-<math>\mathbb F_p(t)</math>-אלגברית <math>V</math> המוגדרת על ידי <math>x_1^p - t</math> היא יריעה; היא אי-פריקה לחלוטין כי היא מורכבת מנקודה אחת. אבל <math>V</math> אינה מוגדרת מעל <math>\mathbb F_p(t)</math>, משום ש-<math>V</math> היא גם קבוצת האפסים של <math>x_1 - t^{1/p}</math>.
+# הישר הפרויקטיבי המרוכב הוא <math>\mathbb R</math>-יריעה פרויקטיבית. (למעשה, זו יריעה ששדה ההגדרה המינימלי שלה הוא <math>\mathbb Q</math>.) אם רואים את הישר הפרויקטיבי הממשי כקו המשווה על [[ספירת רימן]], הפעולה של הצמדה מרוכבת קואורדינטה-קואורדינטה על הישר הפרויקטיבי המרוכב מחליפה נקודות בעלות אותו קו אורך וקווי רוחב נגדיים.
+# ה-<math>\mathbb R</math>-יריעה הפרויקטיבית <math>W</math> המוגדרת על ידי הפולינום ההומוגני <math>x_1^2 + x_2^2 + x_3^2</math> היא גם יריעה ששדה ההגדרה המינימלי שלה הוא <math>\mathbb Q</math>. ההעתקה <math>(a, b) \mapsto (2ab, a^2 - b^2, -i(a^2 + b^2))</math> מגדירה <math>\mathbb C</math>-איזומורפיזם מהישר הפרויקטיבי המרוכב ל-<math>W</math>. אם מזהים את <math>W</math> עם ספירת רימן דרך ההעתקה הזו, הפעולה של הצמדה מרוכבת קואורדינטה-קואורדינטה על <math>W</math> מחליפה נקודות נגדיות על הספירה. הישר הפרויקטיבי המרוכב אינו יכול להיות <math>\mathbb R</math>-איזומורפי ל-<math>W</math>, כי לראשון יש נקודות ממשיות, כלומר נקודות שהצמדה מרוכבת מקבעת, ולאחרון אין.
+
+== הגדרות בשפת הסכמות ==
+יתרון אחד של הגדרת יריעות מעל שדות כלליים בעזרת תורת ה[[סכמה (מתמטיקה)|סכמות]] הוא שההגדרות פנימיות ואינן תלויות בשיכון במרחב אפיני <math>n</math>-ממדי.
+
+'''קבוצה <math>k</math>-אלגברית''' היא סכמה מופרדת ומצומצמת מטיפוס סופי מעל <math>\operatorname{Spec}(k)</math>. '''<math>k</math>-יריעה''' היא קבוצה <math>k</math>-אלגברית אי-פריקה. '''<math>k</math>-מורפיזם''' הוא מורפיזם בין קבוצות <math>k</math>-אלגבריות, כסכמות מעל <math>\operatorname{Spec}(k)</math>.
+
+לכל הרחבה אלגברית <math>L</math> של <math>k</math>, הקבוצה ה-<math>L</math>-אלגברית המותאמת לקבוצה <math>k</math>-אלגברית <math>V</math> היא מכפלת הסיבים של סכמות <math>V \times_{\operatorname{Spec}(k)} \operatorname{Spec}(L)</math>. <math>k</math>-יריעה היא אי-פריקה לחלוטין אם הקבוצה ה-<math>k^{\mathrm{alg}}</math>-אלגברית המותאמת לה היא סכמה אי-פריקה; במקרה הזה ה-<math>k</math>-יריעה נקראת יריעה. <math>k</math>-יריעה אי-פריקה לחלוטין מוגדרת מעל <math>k</math> אם הקבוצה ה-<math>k^{\mathrm{alg}}</math>-אלגברית המותאמת לה היא סכמה מצומצמת. '''שדה הגדרה''' של יריעה <math>V</math> הוא תת-שדה <math>L</math> של <math>k^{\mathrm{alg}}</math> כך שיש <math>L</math>-יריעה <math>W</math> שעבורה <math>W \times_{\operatorname{Spec}(L)} \operatorname{Spec}(k^{\mathrm{alg}})</math> איזומורפית ל-<math>V \times_{\operatorname{Spec}(k)} \operatorname{Spec}(k^{\mathrm{alg}})</math>, והעצם הסופי בקטגוריית ה-<math>L</math>-יריעות המוגדרות מעל <math>L</math> עם <math>L</math>-מורפיזמים ל-<math>V</math>. כמו בהגדרות ליריעות אפיניות ופרויקטיביות, <math>k</math>-יריעה מוגדרת מעל <math>k</math> אם הגבעול של אלומת המבנה בנקודה הגנרית הוא הרחבה רגולרית של <math>k</math>; יתרה מזו, לכל יריעה יש שדה הגדרה מינימלי.
+
+חיסרון אחד של ההגדרה בשפת הסכמות הוא שלסכמה מעל <math>k</math> לא יכולה להיות נקודה עם ערכים ב-<math>L</math> אם <math>L</math> אינו הרחבה של <math>k</math>. למשל, הנקודה הרציונלית <math>(1, 1, 1)</math> היא פתרון של המשוואה <math>x_1 + ix_2 - (1 + i)x_3 = 0</math>, אבל ל-<math>\mathbb Q[i]</math>-יריעה <math>V</math> המתאימה אין נקודה עם ערכים ב-<math>\operatorname{Spec}(\mathbb Q)</math>. גם שתי ההגדרות של שדה ההגדרה אינן מתיישבות: למשל, שדה ההגדרה המינימלי (בשפת הסכמות) של <math>V</math> הוא <math>\mathbb Q</math>, ובהגדרה הראשונה הוא היה <math>\mathbb Q[i]</math>. הסיבה לאי-ההתאמה היא שההגדרות בשפת הסכמות שומרות את קבוצת הפולינומים רק עד כדי החלפת בסיס. בדוגמה הזו, אחת הדרכים להימנע מהבעיות היא להשתמש ב-<math>\mathbb Q</math>-יריעה
+:<math>\operatorname{Spec}\left(\mathbb Q[x_1, x_2, x_3]/(x_1^2 + x_2^2 + 2x_3^2 - 2x_1x_3 - 2x_2x_3)\right),</math>
+שהקבוצה ה-<math>\mathbb Q[i]</math>-אלגברית המותאמת לה היא איחוד של ה-<math>\mathbb Q[i]</math>-יריעה <math>\operatorname{Spec}\left(\mathbb Q[i][x_1, x_2, x_3]/(x_1 + ix_2 - (1 + i)x_3)\right)</math> והצמודה המרוכבת שלה.
+
+== הפעולה של חבורת גלואה המוחלטת ==
+חבורת גלואה המוחלטת <math>\operatorname{Gal}(k^{\mathrm{alg}}/k)</math> של <math>k</math> פועלת באופן טבעי על קבוצת האפסים ב-<math>\mathbb A^n(k^{\mathrm{alg}})</math> של תת-קבוצה של חוג הפולינומים <math>k[x_1, \dots, x_n]</math>. באופן כללי, אם <math>V</math> סכמה מעל <math>k</math> (למשל, קבוצה <math>k</math>-אלגברית), חבורת גלואה פועלת באופן טבעי על <math>V \times_{\operatorname{Spec}(k)} \operatorname{Spec}(k^{\mathrm{alg}})</math> דרך הפעולה שלה על <math>\operatorname{Spec}(k^{\mathrm{alg}})</math>.
+
+כאשר <math>V</math> יריעה המוגדרת מעל שדה משוכלל <math>k</math>, אפשר לשחזר את הסכמה <math>V</math> מהסכמה <math>V \times_{\operatorname{Spec}(k)} \operatorname{Spec}(k^{\mathrm{alg}})</math> יחד עם הפעולה של <math>\operatorname{Gal}(k^{\mathrm{alg}}/k)</math> עליה: החתכים של אלומת המבנה של <math>V</math> על קבוצה פתוחה <math>U</math> הם בדיוק החתכים של אלומת המבנה של <math>V \times_{\operatorname{Spec}(k)} \operatorname{Spec}(k^{\mathrm{alg}})</math> על <math>U \times_{\operatorname{Spec}(k)} \operatorname{Spec}(k^{\mathrm{alg}})</math> שהשאריות שלהם קבועות על כל מסלול של <math>\operatorname{Gal}(k^{\mathrm{alg}}/k)</math>. במקרה האפיני, פירוש הדבר שהפעולה של חבורת גלואה המוחלטת על קבוצת האפסים מספיקה כדי לשחזר את תת-הקבוצה של <math>k[x_1, \dots, x_n]</math> המורכבת מהפולינומים המתאפסים.
+
+באופן כללי, המידע הזה אינו מספיק כדי לשחזר את <math>V</math>. בדוגמה של קבוצת האפסים של <math>x_1^p - t</math> ב-<math>(\mathbb F_p(t))^{\mathrm{alg}}</math>, היריעה מורכבת מנקודה אחת, ולכן הפעולה של חבורת גלואה המוחלטת אינה יכולה להבחין בין האידיאל שנוצר על ידי <math>x_1^p - t</math> לבין האידיאל שנוצר על ידי <math>x_1 - t^{1/p}</math>, או, למעשה, האידיאל שנוצר על ידי <math>x_1 - t^{1/p}</math> בחזקה כלשהי.
+
+== קוד ==
+הקוד בודק בעזרת sympy כמה מהדוגמאות: <math>x_1^2 + x_2^2</math> אי-פריק מעל <math>\mathbb Q</math> ומתפרק מעל <math>\mathbb Q(i)</math>; הקוואדריקה <math>(x_1 - x_3)^2 + (x_2 - x_3)^2</math> מתפרקת מעל <math>\mathbb Q(i)</math> למישור <math>x_1 + ix_2 - (1 + i)x_3 = 0</math> ולצמוד שלו; הפרמטריזציה של הקוניקה <math>W</math> אכן נמצאת עליה (ואין לה נקודות ממשיות); ובמאפיין 5, <math>(x - s)^5 = x^5 - s^5</math>, כלומר <math>x^5 - t = (x - t^{1/5})^5</math>.
+<div dir="ltr"><pre>
+# Examples from the theory of fields of definition, checked symbolically.
+import sympy as sp
+x1, x2, x3, a, b, t = sp.symbols('x1 x2 x3 a b t')
+# 1) x1^2 + x2^2: irreducible over Q, but over Q(i) the union of two lines (so not absolutely irreducible)
+print("x1^2 + x2^2 over Q:", sp.factor(x1 ** 2 + x2 ** 2), "  over Q(i):", sp.factor(x1 ** 2 + x2 ** 2, extension=sp.I))
+# 2) the Q-variety (x1 - x3)^2 + (x2 - x3)^2 = 0 splits over Q(i) into the plane x1 + i x2 - (1+i) x3 = 0 and its conjugate
+q = x1 ** 2 + x2 ** 2 + 2 * x3 ** 2 - 2 * x1 * x3 - 2 * x2 * x3
+print("x1^2 + x2^2 + 2x3^2 - 2x1x3 - 2x2x3 over Q(i):", sp.factor(q, extension=sp.I))
+# 3) the conic W: x1^2 + x2^2 + x3^2 = 0 has no real points, but (a : b) -> (2ab, a^2 - b^2, -i(a^2 + b^2)) parametrizes it
+param = (2 * a * b, a ** 2 - b ** 2, -sp.I * (a ** 2 + b ** 2))
+print("parametrization lies on W:", sp.expand(sum(c ** 2 for c in param)) == 0,
+      "; real points: x1^2 + x2^2 + x3^2 = 0 forces x = 0, so W(R) is empty")
+# 4) in characteristic p, x^p - t over F_p(t): its only root t^(1/p) is not in F_p(t), yet (x - t^(1/p))^p = x^p - t
+p = 5
+s = sp.symbols('s')                                       # s = t^(1/5)
+print("(x - s)^5 mod 5 =", sp.Poly((sp.Symbol('x') - s) ** p, sp.Symbol('x'), s, modulus=p).as_expr(), "  (with s^5 = t)")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+x1^2 + x2^2 over Q: x1**2 + x2**2   over Q(i): (x1 - I*x2)*(x1 + I*x2)
+x1^2 + x2^2 + 2x3^2 - 2x1x3 - 2x2x3 over Q(i): (x1 - I*x2 + x3*(-1 + I))*(x1 + I*x2 + x3*(-1 - I))
+parametrization lies on W: True ; real points: x1^2 + x2^2 + x3^2 = 0 forces x = 0, so W(R) is empty
+(x - s)^5 mod 5 = -s**5 + x**5   (with s^5 = t)
+</pre></div>
+
+== ראו גם ==
+* [[גאומטריה דיופנטית]]
+* [[קוהומולוגיית גלואה]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">A. Weil, Foundations of Algebraic Geometry, American Mathematical Society, 1946.</span>
+
+[[קטגוריה:גאומטריה דיופנטית]]
