@@ -1,0 +1,52 @@
+ב[[מתמטיקה]], '''השערת וייל על מספרי טמגאווה''' (באנגלית: '''Weil's conjecture on Tamagawa numbers''') היא הטענה ש[[מספר טמגאווה]] <math>\tau(G)</math> של חבורה אלגברית פשוטה ופשוטת קשר המוגדרת מעל שדה מספרים הוא 1. כאן "פשוטת קשר" פירושו "שאין לה כיסוי אלגברי ממש" במובן של תורת החבורות האלגבריות, שאינו תמיד המובן של הטופולוגים.
+
+== היסטוריה ==
+[[אנדרה וייל]] חישב ב-1959 את מספר טמגאווה במקרים רבים של חבורות קלאסיות, והבחין שהוא שלם בכל המקרים שבדק, ושהוא שווה ל-1 כשהחבורה פשוטת קשר. ההבחנה הראשונה אינה נכונה לכל החבורות: טקאשי אונו מצא ב-1963 דוגמאות שבהן מספרי טמגאווה אינם שלמים. ההבחנה השנייה, שמספרי טמגאווה של חבורות פשוטות למחצה ופשוטות קשר הם כנראה 1, נודעה כהשערת וייל.
+
+[[רוברט לנגלנדס]] הכניס ב-1966 שיטות של אנליזה הרמונית כדי להוכיח אותה לחבורות שבאלה. ק. פ. לאי הרחיב ב-1980 את מחלקת המקרים הידועים לחבורות רדוקטיביות מפוצלות כמעט (quasi-split). רוברט קוטוויץ הוכיח אותה ב-1988 לכל החבורות המקיימות את עקרון הסה,{{הערה|<span dir="ltr">R. E. Kottwitz, Tamagawa numbers, Annals of Mathematics 127 (1988), 629–646.</span>|כיווון=שמאל}} שהיה ידוע אז לכל החבורות בלי גורמים מטיפוס <math>E_8</math>. ו. א. צ'רנוסוב הסיר ב-1989 את ההגבלה הזו כשהוכיח את עקרון הסה למקרה העיקש <math>E_8</math> (ראו [[קירוב בחבורות אלגבריות]]), ובכך השלים את הוכחת השערת וייל. ב-2011 הודיעו ג'ייקוב לוריא ודניס גייטסגורי על הוכחה של ההשערה לחבורות אלגבריות מעל שדות פונקציות מעל שדות סופיים; חלק מהטיעון פורסם ב-2019,{{הערה|<span dir="ltr">D. Gaitsgory, J. Lurie, Weil's Conjecture for Function Fields, vol. I, Annals of Mathematics Studies 199, Princeton University Press, 2019.</span>|כיווון=שמאל}} והשלמתו תוכננה בכרך שני, בעזרת נוסחת העקבה של גרותנדיק–לפשץ ומרחב ראן.
+
+== שימושים ==
+אונו השתמש ב-1965 בהשערת וייל כדי לחשב את מספרי טמגאווה של כל החבורות האלגבריות הפשוטות למחצה.
+
+עבור חבורות ספין, ההשערה גוררת את [[נוסחת המסה של סמית'–מינקובסקי–זיגל]] הידועה.
+
+== קוד ==
+הקוד בודק את נוסחת המסה, הנובעת מ-<math>\tau(\mathrm{Spin}_n) = 1</math>, עבור סריגים זוגיים אוניומודולריים חיוביים מדרגה <math>n</math>:
+:<math>\sum_L \frac{1}{|\operatorname{Aut}(L)|} = \frac{|B_{n/2}|}{n}\prod_{j=1}^{n/2-1}\frac{|B_{2j}|}{4j}.</math>
+עבור <math>n = 8</math> יש סריג אחד, <math>E_8</math>, עם <math>|\operatorname{Aut}| = |W(E_8)| = 696729600</math>, ועבור <math>n = 16</math> יש שניים: <math>E_8 \oplus E_8</math> עם <math>|\operatorname{Aut}| = 2|W(E_8)|^2</math>, ו-<math>D_{16}^+</math> עם <math>|\operatorname{Aut}| = 2^{15}\cdot 16!</math>. בשני המקרים שני האגפים שווים בדיוק (כשברים).
+<div dir="ltr"><pre>
+# Weil's conjecture tau(Spin_n) = 1 implies the Smith-Minkowski-Siegel mass formula.  For even unimodular positive
+# definite lattices of rank n (n divisible by 8):
+#   sum over isometry classes L of 1/|Aut(L)|  =  |B_(n/2)|/n * prod_(j=1)^(n/2 - 1) |B_(2j)| / (4j).
+# Check for n = 8 (only E8, |Aut| = |W(E8)| = 696729600) and n = 16 (E8+E8 with |Aut| = 2 |W(E8)|^2, and D16+ with
+# |Aut| = 2^15 * 16!).
+from fractions import Fraction
+from math import factorial
+from sympy import bernoulli
+
+def mass(n):
+    m = abs(Fraction(bernoulli(n // 2))) / n
+    for j in range(1, n // 2):
+        m *= abs(Fraction(bernoulli(2 * j))) / (4 * j)
+    return m
+
+W8 = 696729600
+for n, lattices in ((8, {"E8": W8}), (16, {"E8+E8": 2 * W8 ** 2, "D16+": 2 ** 15 * factorial(16)})):
+    lhs = sum(Fraction(1, a) for a in lattices.values())
+    print("n=%d: mass formula = %s,  sum of 1/|Aut L| over %s = %s,  equal: %s"
+          % (n, mass(n), list(lattices), lhs, mass(n) == lhs))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n=8: mass formula = 1/696729600,  sum of 1/|Aut L| over ['E8'] = 1/696729600,  equal: True
+n=16: mass formula = 691/277667181515243520000,  sum of 1/|Aut L| over ['E8+E8', 'D16+'] = 691/277667181515243520000,  equal: True
+</pre></div>
+
+== ראו גם ==
+* [[מספר טמגאווה]]
+* [[נוסחת המסה של סמית'–מינקובסקי–זיגל]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:חבורות אלגבריות]]

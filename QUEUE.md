@@ -1024,7 +1024,7 @@ Additive number theory:
 - [ ] Rational point
 - [x] Severi–Brauer variety
 - [x] Tsen rank
-- [ ] Weil's conjecture on Tamagawa numbers
+- [x] Weil's conjecture on Tamagawa numbers
 - [x] Zilber–Pink conjecture
 - [x] Ancient Egyptian multiplication
 - [x] Binary GCD algorithm
