@@ -984,7 +984,7 @@ Additive number theory:
 - [ ] Alpöge's proof of the Riemann hypothesis
 - [ ] Abelian integral
 - [ ] Albanese variety
-- [ ] Appell–Humbert theorem
+- [x] Appell–Humbert theorem
 - [ ] Arithmetic of abelian varieties
 - [ ] Bogomolov conjecture
 - [x] Coble hypersurface

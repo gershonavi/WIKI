@@ -1,0 +1,66 @@
+ב[[מתמטיקה]], '''משפט אפל–הומבר''' (באנגלית: '''Appell–Humbert theorem''') מתאר את [[אגד קווי|האגדים הקוויים]] על טורוס מרוכב או על [[יריעה אבלית]] מרוכבת. הוא הוכח עבור טורוסים דו-ממדיים על ידי פול אפל ב-1891{{הערה|<span dir="ltr">P. Appell, Sur les fonctions périodiques de deux variables, Journal de Mathématiques Pures et Appliquées, Série IV, 7 (1891), 157–219.</span>|כיווון=שמאל}} ועל ידי ז'ורז' הומבר ב-1893,{{הערה|<span dir="ltr">G. Humbert, Théorie générale des surfaces hyperelliptiques, Journal de Mathématiques Pures et Appliquées, Série IV, 9 (1893), 29–170.</span>|כיווון=שמאל}} ובאופן כללי על ידי סולומון לפשץ ב-1921.
+
+== ניסוח ==
+נניח ש-<math>T</math> טורוס מרוכב הנתון כ-<math>V/\Lambda</math>, כאשר <math>\Lambda</math> סריג במרחב וקטורי מרוכב <math>V</math>. אם <math>H</math> תבנית הרמיטית על <math>V</math> שהחלק המדומה שלה <math>E = \operatorname{Im}(H)</math> מקבל ערכים שלמים על <math>\Lambda \times \Lambda</math>, ו-<math>\alpha</math> העתקה מ-<math>\Lambda</math> ל[[מעגל היחידה]] <math>U(1) = \{z \in \mathbb C : |z| = 1\}</math>, הנקראת '''חצי-תו''', כך ש-
+:<math>\alpha(u + v) = e^{i\pi E(u, v)}\alpha(u)\alpha(v),</math>
+אז
+:<math>\alpha(u)\,e^{\pi H(z, u) + \pi H(u, u)/2}</math>
+הוא 1-קוציקל של <math>\Lambda</math> המגדיר אגד קווי על <math>T</math>. עבור התבנית ההרמיטית הטריוויאלית, זה מצטמצם לתו. מרחב התווים איזומורפי לטורוס ממשי
+:<math>\operatorname{Hom}(\Lambda, U(1)) \cong \mathbb R^{2n}/\mathbb Z^{2n}</math>
+אם <math>\Lambda \cong \mathbb Z^{2n}</math>, משום שכל תו כזה עובר דרך <math>\mathbb R</math> ואחר כך דרך האקספוננט. כלומר, תו הוא העתקה מהצורה <math>\exp(2\pi i\,l(\cdot))</math> עבור פונקציונל לינארי ממשי <math>l: V \to \mathbb R</math>.{{הערה|בערך באנגלית נכתב ש-<math>l^*</math> הוא קו-וקטור ב-<math>V^*</math>, הדואלי המרוכב. אבל <math>\exp(2\pi i\,l(u))</math> הוא בעל ערך מוחלט 1 לכל <math>u \in \Lambda</math> רק כש-<math>l</math> מקבל ערכים ממשיים, ולכן <math>l</math> צריך להיות פונקציונל ממשי-לינארי, כלומר איבר של <math>\operatorname{Hom}_{\mathbb R}(V, \mathbb R)</math>, שהוא מרחב ממשי מממד <math>2n</math>.}} המחזוריות של <math>\exp(2\pi i f(x))</math> עבור <math>f</math> לינארית נותנת את האיזומורפיזם של חבורת התווים עם הטורוס הממשי שלעיל. לטורוס הזה אפשר לתת מבנה מרוכב, ומתקבל הטורוס המרוכב הדואלי.
+
+באופן מפורש, אגד קווי על <math>T = V/\Lambda</math> אפשר לבנות בירידה מאגד קווי על <math>V</math> (שהוא בהכרח טריוויאלי) ומנתוני ירידה, כלומר אוסף תואם של איזומורפיזמים <math>u^*\mathcal O_V \to \mathcal O_V</math>, אחד לכל <math>u \in \Lambda</math>. איזומורפיזמים כאלה ניתנים כפונקציות הולומורפיות הפיכות על <math>V</math>, ותנאי התאימות הוא תנאי הקוציקל. משפט אפל–הומבר קובע שכל אגד קווי על <math>T</math> מתקבל בדרך הזו עבור בחירה יחידה של <math>H</math> ו-<math>\alpha</math> המקיימים את התנאים שלעיל.
+
+== אגדים קוויים רחבים ==
+לפשץ הוכיח שהאגד הקווי <math>L</math> המותאם לתבנית ההרמיטית <math>H</math> רחב (ample) אם ורק אם <math>H</math> חיובית בהחלט, ובמקרה זה <math>L^{\otimes 3}</math> רחב מאוד. מכאן שטורוס מרוכב הוא אלגברי אם ורק אם יש עליו תבנית הרמיטית חיובית בהחלט שהחלק המדומה שלה שלם על <math>\Lambda \times \Lambda</math>.
+
+== קוד ==
+הקוד בונה את נתוני אפל–הומבר של הקיטוב העיקרי על <math>T = \mathbb C^g/(\mathbb Z^g + \Omega\mathbb Z^g)</math>, עבור מטריצת רימן אקראית <math>\Omega</math> ו-<math>g = 1, 2, 3</math>: <math>H(z, w) = z^T (\operatorname{Im}\Omega)^{-1}\bar w</math> וחצי-התו <math>\alpha(m + \Omega n) = (-1)^{m \cdot n}</math>. הוא בודק על 200 זוגות אקראיים של וקטורי סריג ש-<math>E = \operatorname{Im} H</math> שלם על הסריג, ש-<math>\alpha</math> מקיים את כלל חצי-התו, ושהגורם <math>e_u(z) = \alpha(u)e^{\pi H(z,u) + \pi H(u,u)/2}</math> מקיים את תנאי הקוציקל <math>e_{u+v}(z) = e_u(z + v)\,e_v(z)</math>. <math>H</math> חיובית בהחלט, ולכן האגד רחב.
+<div dir="ltr"><pre>
+# Appell-Humbert data for the principal polarization of T = C^g / (Z^g + Omega Z^g), Omega a Riemann matrix:
+#   H(z, w) = z^T (Im Omega)^(-1) conj(w),   E = Im H integral on the lattice,
+#   alpha(m + Omega n) = (-1)^(m.n)           a semi-character: alpha(u + v) = exp(i pi E(u, v)) alpha(u) alpha(v),
+#   e_u(z) = alpha(u) exp(pi H(z, u) + pi H(u, u) / 2),   which must satisfy the cocycle rule e_(u+v)(z) = e_u(z+v) e_v(z).
+# H is positive definite, so by Lefschetz the line bundle is ample (T is an abelian variety).
+import numpy as np
+rng = np.random.default_rng(7)
+for g in (1, 2, 3):
+    X = rng.normal(size=(g, g)); X = X + X.T
+    Y = rng.normal(size=(g, g)); Y = Y @ Y.T + g * np.eye(g)                 # positive definite imaginary part
+    Om = X + 1j * Y
+    Yi = np.linalg.inv(Y)
+    H = lambda z, w: z @ Yi @ np.conj(w)
+    E = lambda z, w: H(z, w).imag
+    vec = lambda m, n: m + Om @ n
+    alpha = lambda m, n: (-1) ** int(m @ n)
+    expo = lambda m, n, z: np.pi * H(z, vec(m, n)) + np.pi * H(vec(m, n), vec(m, n)) / 2      # e_u = alpha(u) exp(expo)
+    err_int = err_semi = err_coc = 0
+    for _ in range(200):
+        m1, n1, m2, n2 = (rng.integers(-3, 4, size=g) for _ in range(4))
+        z = rng.normal(size=g) + 1j * rng.normal(size=g)
+        u, v = vec(m1, n1), vec(m2, n2)
+        Euv = E(u, v)
+        err_int = max(err_int, abs(Euv - round(Euv)))
+        err_semi = max(err_semi, abs(alpha(m1 + m2, n1 + n2) - np.exp(1j * np.pi * Euv) * alpha(m1, n1) * alpha(m2, n2)))
+        # e_(u+v)(z) / (e_u(z+v) e_v(z)), computed through the exponents to avoid overflow
+        d = expo(m1 + m2, n1 + n2, z) - expo(m1, n1, z + v) - expo(m2, n2, z)
+        ratio = alpha(m1 + m2, n1 + n2) * alpha(m1, n1) * alpha(m2, n2) * np.exp(d)
+        err_coc = max(err_coc, abs(ratio - 1))
+    print("g=%d: max |E - nearest integer| = %.1e, semi-character error = %.1e, cocycle error = %.1e, "
+          "H positive definite: %s" % (g, err_int, err_semi, err_coc, bool(np.all(np.linalg.eigvalsh(Yi) > 0))))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+g=1: max |E - nearest integer| = 1.8e-15, semi-character error = 8.0e-15, cocycle error = 2.3e-14, H positive definite: True
+g=2: max |E - nearest integer| = 1.1e-14, semi-character error = 3.3e-14, cocycle error = 2.6e-13, H positive definite: True
+g=3: max |E - nearest integer| = 2.8e-14, semi-character error = 8.9e-14, cocycle error = 2.4e-13, H positive definite: True
+</pre></div>
+
+== ראו גם ==
+* [[יריעה אבלית]]
+* [[אגד קווי]]
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
