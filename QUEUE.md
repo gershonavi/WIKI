@@ -988,7 +988,7 @@ Additive number theory:
 - [x] Arithmetic of abelian varieties
 - [x] Bogomolov conjecture
 - [x] Coble hypersurface
-- [ ] Complex torus
+- [x] Complex torus
 - [x] Dual abelian variety
 - [x] Equations defining abelian varieties
 - [x] Fay's trisecant identity

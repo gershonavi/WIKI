@@ -1,0 +1,279 @@
+ב[[מתמטיקה]], '''טורוס מרוכב''' (באנגלית: '''complex torus''') הוא סוג מסוים של יריעה מרוכבת <math>M</math> שהיריעה החלקה שמתחתיה היא [[טורוס]] במובן הרגיל (כלומר, מכפלה קרטזית של <math>N</math> מעגלים). כאן <math>N</math> חייב להיות המספר הזוגי <math>2n</math>, כאשר <math>n</math> הממד המרוכב של <math>M</math>.
+
+את כל המבנים המרוכבים האלה מקבלים כך: לוקחים סריג <math>\Lambda</math> במרחב וקטורי <math>V</math> שאיזומורפי ל-<math>\mathbb C^n</math>, כשרואים בו מרחב וקטורי ממשי; אז חבורת המנה
+:<math>V/\Lambda</math>
+היא יריעה מרוכבת קומפקטית. כל הטורוסים המרוכבים, עד איזומורפיזם, מתקבלים כך. עבור <math>n = 1</math> זו הבנייה הקלאסית של [[עקום אליפטי|עקומים אליפטיים]] מסריג המחזורים. עבור <math>n \gt 1</math> מצא ברנהרד רימן תנאים הכרחיים ומספיקים לכך שטורוס מרוכב יהיה [[יריעה אלגברית]]; הטורוסים שהם יריעות אפשר לשכן ב[[מרחב פרויקטיבי]] מרוכב, והם [[יריעה אבלית|היריעות האבליות]].
+
+השיכונים הפרויקטיביים בפועל מסובכים (ראו [[משוואות המגדירות יריעות אבליות]]) כש-<math>n \gt 1</math>, והם למעשה חופפים לתורת [[פונקציית תטא|פונקציות התטא]] בכמה משתנים מרוכבים (עם מודולוס קבוע). אין שום דבר פשוט כמו התיאור בעזרת עקום ממעלה שלישית של המקרה <math>n = 1</math>. אלגברה ממוחשבת מטפלת היטב יחסית במקרים של <math>n</math> קטן. לפי משפט צ'או, שום טורוס מרוכב מלבד היריעות האבליות אינו "נכנס" למרחב פרויקטיבי.
+
+== הגדרה ==
+דרך אחת להגדיר טורוסים מרוכבים היא כ[[חבורת לי]] מרוכבת קומפקטית וקשירה <math>G</math>: חבורת לי שבה העתקות המבנה הן העתקות הולומורפיות של יריעות מרוכבות. מתברר שכל חבורות הלי המרוכבות הקומפקטיות והקשירות קומוטטיביות, ואיזומורפיות למנה של אלגברת הלי שלהן <math>\mathfrak g = T_0G</math>, כאשר העתקת ה[[מרחב כיסוי|כיסוי]] היא ההעתקה המעריכית מאלגברת הלי לחבורת הלי. הגרעין של ההעתקה הזאת הוא סריג <math>\Lambda \subset \mathfrak g</math>, ו-<math>\mathfrak g/\Lambda \cong G</math>.
+
+להפך, בהינתן מרחב וקטורי מרוכב <math>V</math> וסריג <math>\Lambda \subseteq V</math> מדרגה מקסימלית, ליריעת המנה המרוכבת <math>V/\Lambda</math> יש מבנה של חבורת לי מרוכבת, והיא גם קומפקטית וקשירה. לכן שתי ההגדרות של טורוסים מרוכבים שקולות.
+
+== מטריצת המחזורים של טורוס מרוכב ==
+דרך אחת לתאר טורוס מרוכב מממד <math>g</math> היא בעזרת מטריצה <math>\Pi</math> מגודל <math>g \times 2g</math>, שהעמודות שלה מתאימות לבסיס <math>\lambda_1, \dots, \lambda_{2g}</math> של הסריג <math>\Lambda</math>, כתוב בבסיס <math>e_1, \dots, e_g</math> של <math>V</math>:
+:<math>\Pi = \begin{pmatrix}\lambda_{1,1} & \cdots & \lambda_{1,2g}\\ \vdots & & \vdots\\ \lambda_{g,1} & \cdots & \lambda_{g,2g}\end{pmatrix},\qquad \lambda_i = \sum_j\lambda_{ji}e_j.</math>
+אז אפשר לכתוב את הטורוס <math>X = V/\Lambda</math> כ-
+:<math>X = \mathbb C^g/\Pi\mathbb Z^{2g}.</math>
+בכיוון ההפוך, מטריצה <math>\Pi \in \mathrm{Mat}_{\mathbb C}(g, 2g)</math> היא מטריצת מחזורים אם ורק אם המטריצה <math>P \in \mathrm{Mat}_{\mathbb C}(2g, 2g)</math> שמתקבלת מצירוף המטריצה הצמודה <math>\overline\Pi</math> ל-<math>\Pi</math>,
+:<math>P = \begin{pmatrix}\Pi\\ \overline\Pi\end{pmatrix},</math>
+[[מטריצה הפיכה|הפיכה]]. זה מבטיח שהעמודות של <math>\Pi</math> פורשות סריג ב-<math>\mathbb C^g</math>, ולכן חייבות להיות בלתי תלויות ליניארית מעל <math>\mathbb R</math>.
+
+=== דוגמה ===
+לטורוס מרוכב דו-ממדי יש מטריצת מחזורים מהצורה <math>\Pi = \begin{pmatrix}\lambda_{1,1} & \lambda_{1,2} & \lambda_{1,3} & \lambda_{1,4}\\ \lambda_{2,1} & \lambda_{2,2} & \lambda_{2,3} & \lambda_{2,4}\end{pmatrix}</math>. למשל, המטריצה
+:<math>\Pi = \begin{pmatrix}1 & 0 & i & 2i\\ 1 & -i & 1 & 1\end{pmatrix}</math>
+היא מטריצת מחזורים, כי ה[[דטרמיננטה]] של המטריצה <math>P</math> המתאימה היא 4.
+
+=== מטריצת מחזורים מנורמלת ===
+לכל טורוס מרוכב <math>X = V/\Lambda</math> מממד <math>g</math> יש מטריצת מחזורים מהצורה <math>(Z, 1_g)</math>, כאשר <math>1_g</math> מטריצת היחידה ו-<math>Z \in \mathrm{Mat}_{\mathbb C}(g)</math> עם <math>\det\mathrm{Im}(Z) \ne 0</math>. מקבלים אותה על ידי החלפת בסיס של <math>V</math>: אם <math>\Pi = (A, B)</math> עם <math>B</math> הפיכה, מחליפים את <math>\Pi</math> ב-<math>B^{-1}\Pi = (B^{-1}A, 1_g)</math>. התנאי <math>\det\mathrm{Im}(Z) \ne 0</math> נובע מהמטריצה <math>P</math> המתאימה,
+:<math>\begin{pmatrix}Z & 1_g\\ \overline Z & 1_g\end{pmatrix},</math>
+שחייבת להיות הפיכה. הדטרמיננטה של מטריצת הבלוקים הזאת היא
+:<math>\det P = \det(1_g)\det(Z - 1_g1_g\overline Z) = \det(Z - \overline Z) = (2i)^g\det\mathrm{Im}(Z),</math>
+ומכאן הגרירה.
+
+'''דוגמה.''' מטריצת מחזורים מנורמלת לטורוס מרוכב דו-ממדי היא מהצורה <math>\begin{pmatrix}z_{1,1} & z_{1,2} & 1 & 0\\ z_{2,1} & z_{2,2} & 0 & 1\end{pmatrix}</math>; למשל,
+:<math>\begin{pmatrix}1 + i & 1 - i & 1 & 0\\ 1 + 2i & 1 + \sqrt2\,i & 0 & 1\end{pmatrix},</math>
+כי הדטרמיננטה של <math>\mathrm{Im}(Z)</math> שונה מאפס: היא <math>2 + \sqrt2</math>.
+
+=== מטריצות מחזורים של יריעות אבליות ===
+כדי לקבל מטריצת מחזורים שנותנת יריעה מרוכבת פרויקטיבית, ולכן יריעה אלגברית, המטריצה צריכה לקיים בנוסף את '''יחסי רימן הביליניאריים'''. עבור מטריצה מנורמלת <math>(Z, 1_g)</math>, מספיק למשל ש-<math>Z</math> סימטרית ו-<math>\mathrm{Im}(Z)</math> מוגדרת חיובית; אז הטורוס הוא יריעה אבלית עם [[תבנית רימן|קיטוב]] ראשי.
+
+== הומומורפיזמים של טורוסים מרוכבים ==
+אם <math>X = V/\Lambda</math> ו-<math>X' = V'/\Lambda'</math> טורוסים מרוכבים מממדים <math>g, g'</math>, '''הומומורפיזם''' של טורוסים מרוכבים הוא פונקציה <math>f: X \to X'</math> שמשמרת את מבנה החבורה. לכך יש כמה השלכות: כל הומומורפיזם משרה העתקה בין מרחבי הכיסוי, <math>F: V \to V'</math>, שמתיישבת עם העתקות הכיסוי. יתרה מזו, מכיוון ש-<math>F</math> משרה הומומורפיזם של חבורות, היא מצטמצמת למורפיזם של הסריגים <math>F_\Lambda: \Lambda \to \Lambda'</math>. בפרט יש שיכונים
+:<math>\rho_a: \mathrm{Hom}(X, X') \to \mathrm{Hom}_{\mathbb C}(V, V'),\qquad \rho_r: \mathrm{Hom}(X, X') \to \mathrm{Hom}_{\mathbb Z}(\Lambda, \Lambda'),</math>
+שנקראים ההצגה האנליטית וההצגה הרציונלית של מרחב ההומומורפיזמים. הם עוזרים לקבוע מידע על חוג האנדומורפיזמים: מההצגה הרציונלית נובע ש-<math>\mathrm{Hom}(X, X') \otimes \mathbb Q</math> הוא מממד רציונלי <math>\le 4gg'</math>, ובפרט <math>\dim_{\mathbb Q}\mathrm{End}(X) \otimes \mathbb Q \le 4g^2</math>.
+
+=== העתקות הולומורפיות של טורוסים מרוכבים ===
+למחלקת ההעתקות ההולומורפיות בין טורוסים מרוכבים יש מבנה פשוט מאוד. כמובן, כל הומומורפיזם הוא העתקה הולומורפית, אבל כל העתקה הולומורפית היא הרכבה של סוג מיוחד של העתקה הולומורפית עם הומומורפיזם. לאיבר <math>x_0 \in X</math> מגדירים את העתקת ההזזה <math>t_{x_0}: X \to X</math>, <math>x \mapsto x + x_0</math>. אז, אם <math>h</math> העתקה הולומורפית בין טורוסים מרוכבים <math>X, X'</math>, יש הומומורפיזם יחיד <math>f: X \to X'</math> כך ש-
+:<math>h = t_{h(0)} \circ f,</math>
+כלומר ההעתקות ההולומורפיות אינן רבות בהרבה מההומומורפיזמים של טורוסים מרוכבים.
+
+=== איזוגניות ===
+סוג מיוחד של הומומורפיזמים של טורוסים מרוכבים הוא ה[[איזוגניה|איזוגניות]]: הומומורפיזמים על עם גרעין סופי.{{הערה|בערך האנגלי איזוגניות מוגדרות כ"אנדומורפיזמים של טורוסים מרוכבים עם גרעין שונה מאפס". ההגדרה הנכונה (למשל אצל בירקנהאקה ולנגה) היא הומומורפיזם '''על''' עם גרעין '''סופי''', ובדרך כלל בין שני טורוסים שונים מאותו ממד. למשל, האנדומורפיזם <math>(x, y) \mapsto (x, 0)</math> של <math>E \times E</math> הוא בעל גרעין שונה מאפס, אבל אינו איזוגניה, כי הגרעין שלו אינסופי (והוא אינו על).}} למשל, לכל שלם <math>n \ne 0</math> יש העתקה <math>n_X: X \to X</math>, <math>x \mapsto nx</math>, שהגרעין שלה הוא
+:<math>X_n \cong (\mathbb Z/n\mathbb Z)^{2g},</math>
+שאיזומורפי ל-<math>\Lambda/n\Lambda</math>.
+
+=== טורוסים מרוכבים איזומורפיים ===
+יש התאמה בין המבנים המרוכבים על המרחב הווקטורי הממשי <math>\mathbb R^{2g}</math> לבין הקבוצה <math>\mathrm{GL}_{\mathbb R}(2g)/\mathrm{GL}_{\mathbb C}(g)</math>, וטורוסים איזומורפיים נבדלים בהחלפת בסיס של הסריגים, כלומר במטריצה ב-<math>\mathrm{GL}_{\mathbb Z}(2g)</math>. לכן קבוצת מחלקות האיזומורפיזם של טורוסים מרוכבים מממד <math>g</math>, <math>\mathcal T_g</math>, היא מרחב המחלקות הכפולות
+:<math>\mathcal T_g \cong \mathrm{GL}_{\mathbb Z}(2g)\backslash\mathrm{GL}_{\mathbb R}(2g)/\mathrm{GL}_{\mathbb C}(g).</math>
+כיריעה ממשית הממד שלו הוא
+:<math>4g^2 - 2g^2 = 2g^2.</math>
+זה חשוב כשמשווים לממד של [[מרחב המודולים של יריעות אבליות]] (הממד הממשי של מרחב המודולים של יריעות אבליות עם קיטוב ראשי הוא <math>g(g + 1)</math>), ומראה שיש הרבה יותר טורוסים מרוכבים מיריעות אבליות.
+
+== אגדים קוויים ופונקציות אוטומורפיות ==
+עבור יריעות מרוכבות <math>X</math>, ובפרט טורוסים מרוכבים, יש בנייה שמקשרת בין [[אגד וקטורי|אגדים קוויים]] הולומורפיים <math>L \to X</math> שההרמה שלהם <math>\pi^*L \to \tilde X</math> טריוויאלית, לבין קוהומולוגיית החבורות של <math>\pi_1(X)</math>. למרבה המזל, עבור טורוסים מרוכבים כל אגד קווי <math>\pi^*L</math> נעשה טריוויאלי, כי <math>\tilde X \cong \mathbb C^n</math>.
+
+=== גורמי אוטומורפיות ===
+נתחיל מחבורת הקוהומולוגיה הראשונה
+:<math>H^1(\pi_1(X), H^0(\mathcal O_{\tilde X}^*))</math>
+ונזכיר איך מייצגים את איבריה. מכיוון ש-<math>\pi_1(X)</math> פועלת על <math>\tilde X</math>, יש פעולה מושרית על כל האלומות שלו, ובפרט על
+:<math>H^0(\mathcal O^*_{\tilde X}) = \{f: \tilde X \to \mathbb C^*\}.</math>
+אפשר לייצג את פעולת <math>\pi_1(X)</math> כהעתקה הולומורפית <math>f: \pi_1(X) \times \tilde X \to \mathbb C^*</math>. ההעתקה מקיימת את תנאי הקוציקל אם
+:<math>f(a \cdot b, x) = f(a, b \cdot x)f(b, x)</math>
+לכל <math>a, b \in \pi_1(X)</math> ו-<math>x \in \tilde X</math>. החבורה האבלית של הקוציקלים <math>Z^1(\pi_1(X), H^0(\mathcal O_{\tilde X}^*))</math> נקראת '''חבורת גורמי האוטומורפיות''' (factors of automorphy), ופונקציות <math>f</math> כאלה נקראות גם פשוט '''גורמים'''.
+
+עבור טורוסים מרוכבים, הפונקציות <math>f</math> הן פונקציות <math>f: \mathbb C^n \times \mathbb Z^{2n} \to \mathbb C^*</math> שמקיימות את תנאי הקוציקל. אלה פונקציות אוטומורפיות, ליתר דיוק הפונקציות האוטומורפיות שמופיעות בחוקי הטרנספורמציה של פונקציות תטא. כל העתקה כזו אפשר לכתוב כ-<math>f = \exp(2\pi i \cdot g)</math> עבור <math>g: V \times \Lambda \to \mathbb C</math>, וזה שימושי לחישוב אינווריאנטים של האגד הקווי המתאים.
+
+=== אגדים קוויים מגורמי אוטומורפיות ===
+בהינתן גורם אוטומורפיות <math>f</math>, מגדירים אגד קווי על <math>X</math> כך: לאגד הקווי הטריוויאלי <math>\tilde X \times \mathbb C \to \tilde X</math> יש פעולה של <math>\pi_1(X)</math>, הנתונה על ידי
+:<math>a \cdot (x, t) = (a \cdot x, f(a, x) \cdot t).</math>
+מכיוון שהפעולה הזאת חופשית ובלתי רציפה כראוי, אגד המנה <math>L = \tilde X \times \mathbb C/\pi_1(X)</math> הוא יריעה מרוכבת, עם הטלה <math>p: L \to X</math> שמושרית מהטלת הכיסוי <math>\pi: \tilde X \to X</math>. כך מתקבלת העתקה
+:<math>Z^1(\pi_1(X), H^0(\mathcal O_{\tilde X}^*)) \to H^1(X, \mathcal O_X^*),</math>
+שמשרה איזומורפיזם
+:<math>H^1(\pi_1(X), H^0(\mathcal O_{\tilde X}^*)) \to \ker\left(H^1(X, \mathcal O_X^*) \to H^1(\tilde X, \mathcal O_{\tilde X}^*)\right).</math>
+במקרה של טורוסים מרוכבים <math>H^1(\tilde X, \mathcal O_{\tilde X}^*) \cong 0</math>, ולכן יש איזומורפיזם
+:<math>H^1(\pi_1(X), H^0(\mathcal O_{\tilde X}^*)) \cong H^1(X, \mathcal O_X^*),</math>
+שמייצג אגדים קוויים על טורוסים מרוכבים כקוציקלים בקוהומולוגיית החבורות המתאימה. מקובל לכתוב את החבורה <math>\pi_1(X)</math> כסריג <math>\Lambda</math> שמגדיר את <math>X</math>, ולכן <math>H^1(\Lambda, H^0(\mathcal O_V^*))</math> מכילה את מחלקות האיזומורפיזם של האגדים הקוויים על <math>X</math>.
+
+=== מחלקת צ'רן הראשונה של אגדים קוויים על טורוסים מרוכבים ===
+מה[[סדרה מדויקת|סדרה המדויקת]] המעריכית <math>0 \to \mathbb Z \to \mathcal O_X \to \mathcal O_X^* \to 0</math>, מורפיזם הקישור
+:<math>c_1: H^1(\mathcal O_X^*) \to H^2(X, \mathbb Z)</math>
+הוא העתקת מחלקת צ'רן הראשונה, ששולחת מחלקת איזומורפיזם של אגד קווי למחלקת צ'רן הראשונה שלו. מתברר שיש איזומורפיזם בין <math>H^2(X, \mathbb Z)</math> לבין המודול של התבניות המתחלפות על הסריג <math>\Lambda</math>, <math>\mathrm{Alt}^2(\Lambda, \mathbb Z)</math>. לכן אפשר לחשוב על <math>c_1(L)</math> כעל תבנית מתחלפת <math>E_L</math> על <math>\Lambda</math> עם ערכים שלמים. אם ל-<math>L</math> יש גורם אוטומורפיות <math>f = \exp(2\pi i g)</math>, התבנית המתחלפת היא
+:<math>E_L(\lambda, \mu) = g(\mu, v + \lambda) + g(\lambda, v) - g(\lambda, v + \mu) - g(\mu, v)</math>
+עבור <math>\mu, \lambda \in \Lambda</math> ו-<math>v \in V</math>.
+
+'''דוגמה.''' עבור מטריצת מחזורים מנורמלת <math>\begin{pmatrix}z_{1,1} & z_{1,2} & 1 & 0\\ z_{2,1} & z_{2,2} & 0 & 1\end{pmatrix}</math>, שהעמודות שלה (בבסיס הסטנדרטי של <math>\mathbb C^2</math>) מגדירות את הסריג <math>\Lambda \subset \mathbb C^2</math>, כל תבנית מתחלפת <math>E_L</math> על <math>\Lambda</math> היא מהצורה
+:<math>E_L = \begin{pmatrix}0 & e_{2,1} & e_{3,1} & e_{4,1}\\ -e_{2,1} & 0 & e_{3,2} & e_{4,2}\\ -e_{3,1} & -e_{3,2} & 0 & e_{4,3}\\ -e_{4,1} & -e_{4,2} & -e_{4,3} & 0\end{pmatrix},</math>
+כאשר המקדמים צריכים לקיים כמה תנאי התאמה (ראו להלן: <math>E(iv, iw) = E(v, w)</math>).
+
+=== חתכים של אגדים קוויים ופונקציות תטא ===
+לאגד קווי <math>L</math> שנתון על ידי גורם אוטומורפיות <math>f: \Lambda \times V \to \mathbb C^*</math>, כלומר <math>[f] \in H^1(\Lambda, H^0(V, \mathcal O_V^*))</math> ו-<math>\phi_1[f] = [L] \in \mathrm{Pic}(X)</math>, יש אלומת חתכים <math>\mathcal L</math>, כאשר
+:<math>\mathcal L(U) = \left\{\theta: \pi^{-1}(U) \to \mathbb C\ \text{הולומורפית} : \theta(v + \lambda) = f(\lambda, v)\theta(v)\ \text{לכל}\ (\lambda, v) \in \Lambda \times \pi^{-1}(U)\right\}</math>
+עבור <math>U \subset X</math> פתוחה. החתכים הגלובליים הם אפוא הפונקציות ההולומורפיות <math>\theta: V \to \mathbb C</math> שמקיימות <math>\theta(v + \lambda) = f(\lambda, v)\theta(v)</math>, ואלה בדיוק פונקציות התטא. להפך, אפשר להפוך את התהליך: הגורם האוטומורפי בפונקציית תטא הוא גורם אוטומורפיות שמגדיר אגד קווי על טורוס מרוכב.
+
+== תבניות הרמיטיות ומשפט אפל–הומבר ==
+{{ראו גם|משפט אפל–הומבר}}
+את התבנית המתחלפת <math>E_L</math> עם הערכים השלמים, שמתאימה לאגד הקווי <math>L \to X</math>, אפשר להרחיב לתבנית עם ערכים ממשיים. מתברר שכל תבנית מתחלפת ממשית <math>E: V \times V \to \mathbb R</math> שמקיימת
+# <math>E(\Lambda, \Lambda) \subseteq \mathbb Z</math>,
+# <math>E(iv, iw) = E(v, w)</math> לכל <math>v, w \in V</math>,
+היא ההרחבה של מחלקת צ'רן הראשונה <math>c_1(L)</math> של אגד קווי כלשהו <math>L \to X</math>. יתרה מזו, יש תבנית הרמיטית מתאימה <math>H: V \times V \to \mathbb C</math> שמקיימת
+# <math>\mathrm{Im}H(v, w) = E(v, w)</math>,
+# <math>H(v, w) = E(iv, w) + iE(v, w)</math>
+לכל <math>v, w \in V</math>.
+
+=== חבורת נרון–סברי ===
+לטורוס מרוכב <math>X = V/\Lambda</math> מגדירים את '''חבורת נרון–סברי''' <math>NS(X)</math> כחבורת התבניות ההרמיטיות <math>H</math> על <math>V</math> עם <math>\mathrm{Im}H(\Lambda, \Lambda) \subseteq \mathbb Z</math>. באופן שקול, זו התמונה של ההומומורפיזם <math>c_1: H^1(\mathcal O_X^*) \to H^2(X, \mathbb Z)</math> של מחלקת צ'רן הראשונה. אפשר לזהות אותה גם עם חבורת התבניות המתחלפות הממשיות <math>E</math> על <math>V</math> שמקיימות <math>E(\Lambda, \Lambda) \subseteq \mathbb Z</math> ו-<math>E(iv, iw) = E(v, w)</math>. טורוס מרוכב הוא יריעה אבלית אם ורק אם יש ב-<math>NS(X)</math> תבנית <math>H</math> מוגדרת חיובית (משפט רימן); לטורוס מרוכב "גנרי" מממד <math>g \ge 2</math> מתקיים <math>NS(X) = 0</math>.
+
+=== דוגמה: תבנית הרמיטית על עקום אליפטי ===
+לעקום אליפטי <math>\mathcal E</math> שנתון על ידי הסריג <math>(1\ \ \tau)</math>, <math>\tau \in \mathbb H</math>, אפשר למצוא את התבנית השלמה <math>E \in \mathrm{Alt}^2(\Lambda, \mathbb Z)</math> על ידי התבוננות במטריצה מתחלפת כללית ומציאת תנאי ההתאמה. בבסיס הסטנדרטי <math>x_1, y_1</math> של <math>\mathbb C</math> כמרחב וקטורי ממשי (כך ש-<math>z = z_1 + iz_2 = z_1x_1 + z_2y_1</math>), נכתוב מטריצה מתחלפת
+:<math>E = \begin{pmatrix}0 & e\\ -e & 0\end{pmatrix}</math>
+ונחשב את הערכים על הווקטורים <math>1 = (1, 0)</math> ו-<math>\tau = (\tau_1, \tau_2)</math>: <math>E(1, 1) = E(\tau, \tau) = 0</math>, <math>E(1, \tau) = e\tau_2</math> ו-<math>E(\tau, 1) = -e\tau_2</math>. לכן אם <math>E(\Lambda, \Lambda) \subseteq \mathbb Z</math>, אז
+:<math>e = \frac{a}{\mathrm{Im}(\tau)},\qquad a \in \mathbb Z.</math>
+אפשר לבדוק ישירות ש-<math>E(iv, iw) = E(v, w)</math> עבור המטריצה הזאת. עבור <math>a</math> קבוע נכתוב את התבנית השלמה <math>E_a</math>. התבנית ההרמיטית המתאימה <math>H_a: \mathbb C \times \mathbb C \to \mathbb C</math> נתונה (עד סימן) על ידי
+:<math>H_a(z, w) = a \cdot \frac{z\overline w}{\mathrm{Im}(\tau)}.</math>{{הערה|בערך האנגלי <math>H_a(z, w) = a z\overline w/\mathrm{Im}(\tau)</math> מוצגת כתבנית ההרמיטית של <math>E_a</math>. אבל <math>\mathrm{Im}H_a(1, \tau) = \mathrm{Im}(a\overline\tau)/\mathrm{Im}(\tau) = -a</math>, בעוד ש-<math>E_a(1, \tau) = e\tau_2 = a</math>. כלומר <math>\mathrm{Im}H_a = -E_a</math>, והתבנית ההרמיטית של <math>E_a</math> לפי הנוסחה <math>H(v, w) = E(iv, w) + iE(v, w)</math> היא <math>-H_a</math>. ההבדל הוא רק בסימן של <math>a</math>, והקוד שבהמשך בודק אותו.}}
+
+=== זוגות חצי-קרקטר לתבניות הרמיטיות ===
+לתבנית הרמיטית <math>H</math>, '''חצי-קרקטר''' הוא העתקה <math>\chi: \Lambda \to U(1)</math> כך ש-
+:<math>\chi(\lambda + \mu) = \chi(\lambda)\chi(\mu)\exp(i\pi\,\mathrm{Im}H(\lambda, \mu)),</math>
+כלומר <math>\chi</math> מתנהגת כמו קרקטר "מעוות" על ידי התבנית ההרמיטית. אם <math>H</math> איבר האפס של <math>NS(X)</math>, כלומר מתאים לאגד הקווי הטריוויאלי <math>\mathbb C \times X \to X</math>, אז חצאי-הקרקטרים המתאימים הם חבורת הקרקטרים של <math>\Lambda</math>. מתברר שזו החבורה <math>\mathrm{Pic}^0(X)</math> של האגדים הקוויים ממעלה 0 על <math>X</math>, או באופן שקול הטורוס הדואלי. רואים זאת מחישוב חבורת הקרקטרים <math>\mathrm{Hom}(\Lambda, U(1))</math>: כל איבר מתפרק דרך <math>\Lambda \to \mathbb R \to \mathbb R/\mathbb Z \cong U(1)</math>, ולכן הוא מהצורה <math>\chi(\cdot) = \exp(2\pi i v^*(\cdot))</math> עבור וקטור דואלי קבוע <math>v^* \in \Lambda^*</math>. כך מתקבל האיזומורפיזם <math>\mathrm{Hom}(\Lambda, U(1)) \cong \mathbb R^{2g}/\mathbb Z^{2g}</math> של קבוצת הקרקטרים עם טורוס ממשי.
+
+קבוצת כל הזוגות של חצאי-קרקטרים ושל התבנית ההרמיטית שלהם, <math>(H, \chi)</math>, או '''זוגות חצי-קרקטר''', יוצרת חבורה <math>\mathcal P(\Lambda)</math> עם הפעולה
+:<math>(H_1, \chi_1) * (H_2, \chi_2) = (H_1 + H_2, \chi_1\chi_2).</math>
+מבנה החבורה נובע מהפעלת חוק החילוף של חצאי-קרקטרים על <math>\chi_1\chi_2</math>:
+:<math>\chi_1\chi_2(\lambda + \mu) = \chi_1\chi_2(\lambda)\,\chi_1\chi_2(\mu)\exp\left(i\pi\,\mathrm{Im}H_1(\lambda, \mu) + i\pi\,\mathrm{Im}H_2(\lambda, \mu)\right).</math>
+מתברר שהחבורה הזאת מועתקת על <math>NS(X)</math> עם גרעין <math>\mathrm{Hom}(\Lambda, U(1))</math>, ומתקבלת סדרה מדויקת קצרה
+:<math>1 \to \mathrm{Hom}(\Lambda, U(1)) \to \mathcal P(\Lambda) \to NS(X) \to 1.</math>
+את ההעתקה על אפשר לבנות על ידי התאמת אגד קווי <math>L(H, \chi)</math> לכל זוג חצי-קרקטר.
+
+=== זוגות חצי-קרקטר ואגדים קוויים ===
+לזוג חצי-קרקטר <math>(H, \chi)</math> בונים 1-קוציקל <math>a_{(H,\chi)}: \Lambda \times V \to \mathbb C^*</math> על <math>\Lambda</math>:
+:<math>a(\lambda, v) = \chi(\lambda)\exp\left(\pi H(v, \lambda) + \tfrac{\pi}{2}H(\lambda, \lambda)\right).</math>
+את יחס הקוציקל <math>a(\lambda + \mu, v) = a(\lambda, v + \mu)a(\mu, v)</math> קל לבדוק בחישוב ישיר. לכן הקוציקל קובע אגד קווי <math>L(H, \chi) \cong V \times \mathbb C/\Lambda</math>, כאשר הפעולה של <math>\Lambda</math> על <math>V \times \mathbb C</math> נתונה על ידי
+:<math>\lambda \circ (v, t) = (v + \lambda, a_{(H,\chi)}(\lambda, v)t).</math>{{הערה|בערך האנגלי נכתב <math>(v + t, \dots)</math>, טעות דפוס: הסריג פועל על <math>V</math> בהזזה ב-<math>\lambda</math>.}}
+בעזרת הפעולה הזאת רואים שהחתכים של האגד הקווי <math>L(H, \chi)</math> הם פונקציות התטא עם גורם האוטומורפיות <math>a_{(H,\chi)}</math>, שנקרא לפעמים '''גורם האוטומורפיות הקנוני''' של <math>L</math>. מכיוון שלכל אגד קווי <math>L \to X</math> יש תבנית הרמיטית מתאימה <math>H</math>, ואפשר לבנות חצי-קרקטר מגורם האוטומורפיות של <math>L</math>, מתקבלת העתקה על <math>\mathcal P(\Lambda) \to \mathrm{Pic}(X)</math>. זה הומומורפיזם של חבורות עם גרעין טריוויאלי, כלומר איזומורפיזם. את כל העובדות האלה מסכמת הדיאגרמה הקומוטטיבית
+:<math>\begin{matrix}1 & \to & \mathrm{Hom}(\Lambda, U(1)) & \to & \mathcal P(\Lambda) & \to & NS(X) & \to & 0\\ & & \downarrow & & \downarrow & & \| & & \\ 1 & \to & \mathrm{Pic}^0(X) & \to & \mathrm{Pic}(X) & \to & NS(X) & \to & 0\end{matrix}</math>
+שבה החצים האנכיים הם איזומורפיזמים או שוויון. הדיאגרמה הזאת נקראת בדרך כלל [[משפט אפל–הומבר]].
+
+== הטורוס המרוכב הדואלי ==
+{{ראו גם|יריעה אבלית דואלית}}
+כאמור, קרקטר על הסריג אפשר לכתוב כפונקציה <math>\chi(\cdot) = \exp(2\pi i v^*(\cdot))</math> עבור וקטור דואלי קבוע <math>v^* \in \Lambda^*</math>. כדי לשים מבנה מרוכב על הטורוס הממשי של כל הקרקטרים, צריך להתחיל ממרחב וקטורי מרוכב ש-<math>\Lambda^*</math> משוכן בו. מתברר שהמרחב הווקטורי המרוכב
+:<math>\overline\Omega = \mathrm{Hom}_{\overline{\mathbb C}}(V, \mathbb C)</math>
+של ההעתקות האנטי-ליניאריות איזומורפי למרחב הדואלי הממשי <math>\mathrm{Hom}_{\mathbb R}(V, \mathbb R)</math> (דרך <math>l \mapsto \mathrm{Im}\,l</math>), שמופיע בפירוק של קרקטרים. יש גם סריג מתאים
+:<math>\hat\Lambda = \{l \in \overline\Omega : \langle l, \Lambda\rangle \subseteq \mathbb Z\},\qquad \langle l, v\rangle = \mathrm{Im}\,l(v),</math>
+שנקרא '''הסריג הדואלי''' של <math>\Lambda</math>. אז אפשר לבנות את '''הטורוס המרוכב הדואלי'''
+:<math>\hat X \cong \overline\Omega/\hat\Lambda,</math>
+שיש לו התכונה המיוחדת שהדואלי של הדואלי הוא הטורוס המקורי. יתרה מזו, לפי הדיון שלמעלה אפשר לזהות את הטורוס הדואלי עם [[חבורת פיקאר]] <math>\hat X \cong \mathrm{Pic}^0(X)</math>, על ידי שליחת וקטור דואלי אנטי-ליניארי <math>l</math> ל-<math>\exp(2\pi i\langle l, \cdot\rangle)</math>; ההעתקה <math>\overline\Omega \to \mathrm{Hom}(\Lambda, U(1))</math> מתפרקת דרך הטורוס הדואלי.
+
+יש בניות אחרות של הטורוס הדואלי, בעזרת הטכניקות של תורת היריעות האבליות. בעיקרון, לוקחים אגד קווי <math>L</math> על טורוס מרוכב (או יריעה אבלית) <math>X</math>; יש תת-קבוצה סגורה <math>K(L) \subseteq X</math> של הנקודות <math>x \in X</math> שההזזות שלהן משמרות את <math>L</math>, כלומר <math>T_x^*(L) \cong L</math>. אז, כש-<math>L</math> לא מנוון, אפשר לבנות את הטורוס הדואלי כ-
+:<math>\hat X := X/K(L),</math>
+כלומר כתמונה של איזוגניה.{{הערה|בערך האנגלי הבנייה <math>\hat X = X/K(L)</math> מוצגת לכל אגד קווי <math>L</math>. היא נכונה רק כש-<math>K(L)</math> סופית, כלומר כשהתבנית ההרמיטית של <math>L</math> לא מנוונת (למשל <math>L</math> רחב); אז <math>\phi_L: X \to \hat X</math>, <math>x \mapsto T_x^*L \otimes L^{-1}</math>, היא איזוגניה עם גרעין <math>K(L)</math>. עבור <math>L</math> טריוויאלי, למשל, <math>K(L) = X</math> והמנה היא נקודה.}} אפשר להראות שהגדרת <math>\hat X</math> כך מקיימת את התכונות האוניברסליות של <math>\mathrm{Pic}^0(X)</math>, ולכן זהו אכן הטורוס המרוכב הדואלי (או היריעה האבלית הדואלית).
+
+=== אגד פואנקרה ===
+מבניית הטורוס הדואלי עולה שצריך להיות אגד קווי <math>\mathcal P</math> מעל המכפלה של הטורוס <math>X</math> והדואלי שלו, שמציג את כל מחלקות האיזומורפיזם של אגדים קוויים ממעלה 0 על <math>X</math>. את ההתנהגות הזאת מקודדים בשתי תכונות:
+# <math>\mathcal P|_{X \times \{[L]\}} \cong L</math> לכל נקודה <math>[L] \in \hat X</math> שנותנת את האגד הקווי <math>L</math>;
+# <math>\mathcal P|_{\{0\} \times \hat X}</math> אגד קווי טריוויאלי.
+הראשונה היא התכונה שנדונה למעלה, והשנייה היא תנאי נרמול. אפשר לבנות את <math>\mathcal P</math> בעזרת התבנית ההרמיטית
+:<math>H: (V \times \overline\Omega) \times (V \times \overline\Omega) \to \mathbb C,\qquad H((v_1, l_1), (v_2, l_2)) = \overline{l_2(v_1)} + l_1(v_2),</math>
+וחצי-הקרקטר
+:<math>\chi: \Lambda \times \hat\Lambda \to U(1),\qquad \chi(\lambda, l_0) = \exp(i\pi\,\mathrm{Im}\,l_0(\lambda))</math>
+של <math>H</math>. כדי להראות שהנתונים האלה בונים אגד קווי עם התכונות הרצויות, מתבוננים בגורם האוטומורפיות הקנוני של <math>(H, \chi)</math> ובהתנהגות שלו בצמצומים שונים.
+
+== דוגמה חישובית ==
+הקוד בודק בעזרת PARI/GP (דרך cypari2):
+# שהדטרמיננטה של <math>P</math> עבור הדוגמה <math>\Pi = \begin{pmatrix}1 & 0 & i & 2i\\ 1 & -i & 1 & 1\end{pmatrix}</math> היא 4, ושעבור המטריצה המנורמלת שבדוגמה <math>\det\mathrm{Im}(Z) = 2 + \sqrt2</math>; ומנרמל את <math>\Pi</math> ל-<math>(B^{-1}A, 1)</math>;
+# את הדרגה של <math>NS(X)</math> לכמה טורוסים מממד 2 עם מטריצה מנורמלת <math>(Z, 1)</math>: מחשבים את המבנה המרוכב <math>J</math> בבסיס הסריג, ומוצאים בעזרת LLL את התבניות המתחלפות השלמות <math>A</math> שמקיימות <math>J^{T}AJ = A</math>. עבור <math>E_i \times E_i</math> (כפל מרוכב, שני גורמים איזוגניים) הדרגה 4; עבור <math>E_i \times E_{\sqrt2 i}</math> (גורמים לא איזוגניים) הדרגה 2; עבור <math>Z</math> סימטרית גנרית עם <math>\mathrm{Im}Z \gt 0</math> הדרגה 1 (רק הקיטוב); ועבור <math>Z</math> גנרית לא סימטרית הדרגה 0, כלומר הטורוס אינו יריעה אבלית;
+# את סימן התבנית <math>\mathrm{Im}H_a</math> על עקום אליפטי (ראו הערת השוליים).
+
+<div dir="ltr"><pre>
+# טורוסים מרוכבים: מטריצות מחזורים, וחבורת נרון–סברי
+from cypari2 import Pari
+pari = Pari()
+pari.set_real_precision(80)
+I = pari('I')
+
+# 1. מטריצת מחזורים: Pi מגדירה סריג אם ורק אם P = (Pi ; conj(Pi)) הפיכה
+Pi = pari('[1, 0, I, 2*I; 1, -I, 1, 1]')
+P = pari.matconcat(pari('[%s; conj(%s)]' % (Pi, Pi)))
+print("det P for Pi = [1,0,i,2i; 1,-i,1,1]:", pari.matdet(P))
+# מטריצה מנורמלת (Z, 1): det(P) = det(Z - conj Z) = (2i)^g det Im Z
+Z = pari('[1+I, 1-I; 1+2*I, 1+sqrt(2)*I]')
+print("det Im Z =", pari.matdet(pari.imag(Z)), "; 2 + sqrt(2) =", 2 + pari.sqrt(2))
+# נרמול: (Pi_1, Pi_2) -> Pi_2^{-1} Pi = (Z, 1)
+A = pari('[1, 0; 1, -I]'); B = pari('[I, 2*I; 1, 1]')
+Zn = pari.matsolve(B, A)
+print("normalized Z = B^{-1} A:", Zn, "; det Im Z =", pari.matdet(pari.imag(Zn)))
+
+# 2. NS(X): תבניות מתחלפות שלמות E על הסריג עם E(iv, iw) = E(v, w).
+#    מוצאים את הדרגה על ידי LLL על התנאים הליניאריים (מספרים ממשיים).
+def ns_rank(Z):
+    g = 2
+    Pi = pari.matconcat([Z, pari.matid(g)])                 # g x 2g
+    # המטריצה הממשית M: עמודה j = (Re lambda_j, Im lambda_j)
+    M = pari.matrix(2*g, 2*g, [0]*(4*g*g))
+    for j in range(2*g):
+        for i in range(g):
+            M[i, j] = pari.real(Pi[i, j]); M[g + i, j] = pari.imag(Pi[i, j])
+    Jstd = pari.matrix(2*g, 2*g, [0]*(4*g*g))
+    for i in range(g):
+        Jstd[g + i, i] = 1; Jstd[i, g + i] = -1             # כפל ב-i
+    J = pari.matsolve(M, Jstd * M)                          # J במונחי בסיס הסריג
+    # משתנים: a_kl עבור k < l (6 משתנים); תנאי: J^T A J - A = 0
+    pairs = [(k, l) for k in range(2*g) for l in range(k + 1, 2*g)]
+    conds = []
+    for (r, s) in pairs:
+        row = []
+        for (k, l) in pairs:
+            Akl = pari.matrix(2*g, 2*g, [0]*(4*g*g)); Akl[k, l] = 1; Akl[l, k] = -1
+            D = pari.mattranspose(J) * Akl * J - Akl
+            row.append(D[r, s])
+        conds.append(row)
+    n = len(pairs)
+    big = pari('10^30')
+    L = pari.matrix(n + len(conds), n, [0]*((n + len(conds))*n))
+    for k in range(n):
+        L[k, k] = 1
+        for r in range(len(conds)):
+            L[n + r, k] = pari.round(big * conds[r][k])
+    red = L * pari.qflll(L)
+    rank = 0
+    for c in range(n):
+        res = max(abs(red[n + r, c]) for r in range(len(conds)))
+        size = max(abs(red[k, c]) for k in range(n))
+        if res < 10**5 and size < 10**4: rank += 1      # יחס שלם אמיתי: מקדמים קטנים ושארית זניחה
+    return rank
+tests = [("E_i x E_i (CM, isogenous)",          pari('[I, 0; 0, I]')),
+         ("E_i x E_{sqrt2 i}",                  pari('[I, 0; 0, sqrt(2)*I]')),
+         ("generic symmetric, Im Z > 0",        pari('[Pi/10 + exp(1)/2*I, log(2)/3 + I/Pi; log(2)/3 + I/Pi, -sqrt(3)/4 + exp(Pi/3)*I]')),
+         ("generic non-symmetric",              pari('[Pi/10 + exp(1)/2*I, log(2)/3 + I/Pi; log(5)/7 - I*sqrt(5)/9, -sqrt(3)/4 + exp(Pi/3)*I]'))]
+for name, Z in tests:
+    print(f"{name:32s}: rank NS(X) = {ns_rank(Z)}")
+
+# 3. עקום אליפטי C/(Z + tau Z): H_a(z, w) = a z conj(w) / Im tau; E = Im H שלם על הסריג
+tau = pari('0.37 + 1.3*I'); a = 3
+H = lambda z, w: a * z * pari.conj(w) / pari.imag(tau)
+E = lambda z, w: pari.imag(H(z, w))
+print("E(1,tau) =", pari.round(E(1, tau)), "; E(tau,1) =", pari.round(E(tau, 1)),
+      "; E(i*1, i*tau) - E(1,tau) =", abs(E(I, I*tau) - E(1, tau)) < 1e-50)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+det P for Pi = [1,0,i,2i; 1,-i,1,1]: 4
+det Im Z = 3.4142135623730950488016887242096980785696718753769480731766797379907324784621070 ; 2 + sqrt(2) = 3.41421356237309504880168872420969807856
+normalized Z = B^{-1} A: [2 + I, -2*I; -1 - I, I] ; det Im Z = -1
+E_i x E_i (CM, isogenous)       : rank NS(X) = 4
+E_i x E_{sqrt2 i}               : rank NS(X) = 2
+generic symmetric, Im Z > 0     : rank NS(X) = 1
+generic non-symmetric           : rank NS(X) = 0
+E(1,tau) = -3 ; E(tau,1) = 3 ; E(i*1, i*tau) - E(1,tau) = True
+</pre></div>
+
+== ראו גם ==
+* [[יריעה אבלית]]
+* [[יריעה אבלית דואלית]]
+* [[משפט אפל–הומבר]]
+* [[תבנית רימן]]
+* [[כפל מרוכב של יריעות אבליות]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">C. Birkenhake, H. Lange, Complex Tori, Progress in Mathematics 177, Birkhäuser, 1999.</span>
+* <span dir="ltr">C. Birkenhake, H. Lange, Complex Abelian Varieties, 2nd ed., Grundlehren der mathematischen Wissenschaften 302, Springer, 2004.</span>
+* <span dir="ltr">D. Mumford, Abelian Varieties, Tata Institute of Fundamental Research Studies in Mathematics 5, Oxford University Press, 1970.</span>
+* <span dir="ltr">W. M. Ruppert, When is an abelian surface isomorphic or isogeneous to a product of elliptic curves?, Mathematische Zeitschrift 203 (1990), 293–299.</span>
+* <span dir="ltr">O. Ben-Bassat, Gerbes and the holomorphic Brauer group of complex tori, Journal of Noncommutative Geometry 6 (2012), 407–455.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:יריעות אבליות]]
+[[קטגוריה:גאומטריה אלגברית]]
