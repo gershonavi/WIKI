@@ -1168,7 +1168,7 @@ Additive number theory:
 - [x] Igusa variety
 - [x] J-line
 - [x] Jacobian curve
-- [ ] Level structure (algebraic geometry)
+- [x] Level structure (algebraic geometry)
 - [ ] Moduli stack of elliptic curves
 - [x] Néron differential
 - [ ] Period mapping

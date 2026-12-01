@@ -1,0 +1,82 @@
+ב[[גאומטריה אלגברית]], '''מבנה רמה''' (באנגלית: '''level structure''') על מרחב <math>X</math> הוא מבנה נוסף המוצמד ל-<math>X</math> שמקטין או מבטל את חבורת האוטומורפיזמים של <math>X</math>, על ידי דרישה שהאוטומורפיזמים ישמרו על מבנה הרמה; הצמדת מבנה רמה מתוארת לעיתים קרובות כ"הקשחה" של הגאומטריה של <math>X</math>.
+
+בשימושים, משתמשים במבנה רמה בבניית מרחבי מודולים; מרחב מודולים נבנה לעיתים קרובות כמנה, ונוכחות של אוטומורפיזמים מקשה על יצירת המנה. לכן הוספת מבני רמה עוזרת להתגבר על הקושי. ראו [[מרחב המודולים של יריעות אבליות]].
+
+אין הגדרה יחידה של מבנה רמה; לפי המרחב <math>X</math>, מגדירים מושג מתאים של מבנה רמה. הדוגמה הקלאסית היא מבנה רמה על [[עקום אליפטי]] (ראו להלן הדוגמה של סכמה אבלית). יש גם מבנה רמה המוצמד לחבורה פורמלית, הנקרא מבנה רמה של דרינפלד, שהוצג על ידי ולדימיר דרינפלד ב-1974.{{הערה|<span dir="ltr">V. Drinfeld, Elliptic modules, Mathematics of the USSR-Sbornik 23 (1974), 561–592.</span>|כיווון=שמאל}}
+
+== מבני רמה על עקומים אליפטיים ==
+באופן קלאסי, מבני רמה על עקומים אליפטיים <math>E = \mathbb C/\Lambda</math> ניתנים על ידי סריג המכיל את הסריג המגדיר של העקום. מתורת המודולים של עקומים אליפטיים, אפשר לתאר את כל הסריגים האלה כסריג <math>\mathbb Z \oplus \mathbb Z\tau</math> עבור <math>\tau \in \mathfrak h</math> בחצי המישור העליון. הסריג הנוצר על ידי <math>1/n, \tau/n</math> מכיל את כל נקודות הפיתול מסדר <math>n</math> על העקום, המסומנות <math>E[n]</math>, והבסיס <math>(1/n, \tau/n)</math> שלהן אינווריאנטי תחת הפעולה של
+:<math>\Gamma(n) = \ker\left(\mathrm{SL}_2(\mathbb Z) \to \mathrm{SL}_2(\mathbb Z/n)\right) = \left\{M \in \mathrm{SL}_2(\mathbb Z) : M \equiv \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \pmod n\right\}</math>
+על <math>\mathfrak h</math>. לכן מתקבלת נקודה ב-<math>\Gamma(n)\backslash\mathfrak h</math>, הנקרא מרחב המודולים של עקומים אליפטיים עם מבנה מרמה <math>n</math>, <math>Y(n)</math>, שהוא [[עקום מודולרי]]. למעשה, מרחב המודולים הזה מכיל מעט יותר מידע: זיווג וייל
+:<math>e_n\left(\tfrac1n, \tfrac\tau n\right) = e^{2\pi i/n}</math>
+נותן נקודה בשורשי היחידה מסדר <math>n</math>.
+
+== דוגמה: סכמה אבלית ==
+תהי <math>X \to S</math> סכמה אבלית שהסיבים הגאומטריים שלה מממד <math>g</math>, ויהי <math>n</math> שלם חיובי הזר למאפיין של שדה השארית של כל נקודה <math>s \in S</math>. עבור <math>n \ge 2</math>, מבנה מרמה <math>n</math> הוא קבוצה של חתכים <math>\sigma_1, \dots, \sigma_{2g}</math> של <math>X \to S</math> כך ש-
+# לכל נקודה גאומטרית <math>s: \operatorname{Spec}(\bar k) \to S</math>, הנקודות <math>\sigma_i(s)</math> הן בסיס לחבורת הנקודות מסדר <math>n</math> בסיב <math>X_s</math>;{{הערה|בערך באנגלית נכתב "לכל נקודה גאומטרית <math>s: S \to X</math>". נקודה גאומטרית של <math>S</math> היא מורפיזם <math>\operatorname{Spec}(\bar k) \to S</math> משדה סגור אלגברית; מורפיזם <math>S \to X</math> הוא חתך, כמו <math>\sigma_i</math> עצמם.}}
+# <math>m_n \circ \sigma_i</math> הוא חתך היחידה, כאשר <math>m_n</math> הכפל ב-<math>n</math>.
+
+== קוד ==
+מבנה מרמה <math>n</math> על עקום אליפטי <math>E</math> שכל נקודות ה-<math>n</math>-פיתול שלו רציונליות הוא בסיס סדור <math>(P, Q)</math> של <math>E[n] \cong (\mathbb Z/n)^2</math>. הקוד מונה את הבסיסים האלה על העקום <math>y^2 = x^3 + x + 3</math> מעל <math>\mathbb F_{7^k}</math>, עבור <math>n = 2, 3, 4, 5</math>, ומשתמש בכך ש-<math>(P, Q)</math> בסיס אם ורק אם זיווג וייל <math>e_n(P, Q)</math> הוא שורש יחידה פרימיטיבי. מספר הבסיסים הוא <math>|\mathrm{GL}_2(\mathbb Z/n)|</math>, ולכל ערך קבוע של זיווג וייל יש <math>|\mathrm{SL}_2(\mathbb Z/n)| = n^3\prod_{p \mid n}(1 - p^{-2})</math> בסיסים, שזו מעלת הכיסוי <math>Y(n) \to Y(1)</math> (כפול 2, בגלל <math>-1</math>).
+<div dir="ltr"><pre>
+# Level-n structures on an elliptic curve E with E[n] defined over F_q: ordered bases (P, Q) of E[n] = (Z/n)^2.
+# Their number is |GL_2(Z/n)|; fixing the Weil pairing e_n(P, Q) = zeta leaves |SL_2(Z/n)| of them, and
+# |SL_2(Z/n)| = n^3 prod_{p | n} (1 - 1/p^2) is the degree of the cover Y(n) -> Y(1) (times 2, for -1).
+from math import gcd
+from collections import Counter
+from cypari2 import Pari
+pari = Pari()
+
+def sl2_order(n):
+    r = n ** 3
+    for p in range(2, n + 1):
+        if n % p == 0 and all(p % d for d in range(2, p)):
+            r = r * (p * p - 1) // (p * p)
+    return r
+
+p, ainv = 7, [0, 0, 0, 1, 3]
+for n, k in ((2, 2), (3, 3), (4, 4), (5, 4)):
+    g = pari.ffgen(p ** k, 'a')
+    E = pari.ellinit([c * g ** 0 for c in ainv])
+    _, cyc, gens = pari.ellgroup(E, 0, 1)
+    pts = [pari([0])]
+    for gen, d in zip(gens, cyc):
+        new = []
+        for R in pts:
+            S = R
+            for _ in range(int(d)):
+                new.append(S); S = pari.elladd(E, S, gen)
+        pts = new
+    tors = [P for P in pts if pari.ellmul(E, P, n) == pari([0])]
+    assert len(tors) == n * n
+    pairing = Counter()
+    for P in tors:
+        for Q in tors:
+            w = pari.ellweilpairing(E, P, Q, n)
+            if pari.fforder(w) == n:                           # (P, Q) is a basis iff e_n(P, Q) is primitive
+                pairing[str(w)] += 1
+    bases = sum(pairing.values())
+    print("n=%d over F_7^%d: %d bases of E[n] (|GL_2(Z/n)| = %d); for each of the %d primitive values of the Weil "
+          "pairing: %s (|SL_2(Z/n)| = %d)" % (n, k, bases, sl2_order(n) * sum(1 for a in range(1, n + 1) if gcd(a, n) == 1),
+                                             len(pairing), sorted(set(pairing.values())), sl2_order(n)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+n=2 over F_7^2: 6 bases of E[n] (|GL_2(Z/n)| = 6); for each of the 1 primitive values of the Weil pairing: [6] (|SL_2(Z/n)| = 6)
+n=3 over F_7^3: 48 bases of E[n] (|GL_2(Z/n)| = 48); for each of the 2 primitive values of the Weil pairing: [24] (|SL_2(Z/n)| = 24)
+n=4 over F_7^4: 96 bases of E[n] (|GL_2(Z/n)| = 96); for each of the 2 primitive values of the Weil pairing: [48] (|SL_2(Z/n)| = 48)
+n=5 over F_7^4: 480 bases of E[n] (|GL_2(Z/n)| = 480); for each of the 4 primitive values of the Weil pairing: [120] (|SL_2(Z/n)| = 120)
+</pre></div>
+
+== ראו גם ==
+* [[עקום מודולרי]]
+* [[מרחב המודולים של יריעות אבליות]]
+* [[יריעת איגוסה]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">N. M. Katz, B. Mazur, Arithmetic Moduli of Elliptic Curves, Princeton University Press, 1985.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:עקומים אליפטיים]]
