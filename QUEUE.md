@@ -997,7 +997,7 @@ Additive number theory:
 - [x] Kuga fiber variety
 - [x] Kummer variety
 - [x] Moduli of abelian varieties
-- [ ] Picard group
+- [x] Picard group
 - [x] Potential good reduction
 - [x] Prym variety
 - [x] Riemann form

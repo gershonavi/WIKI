@@ -1,0 +1,93 @@
+ב[[מתמטיקה]], '''חבורת פיקאר''' (באנגלית: '''Picard group''') של מרחב חוגי <math>X</math>, המסומנת <math>\operatorname{Pic}(X)</math>, היא חבורת מחלקות האיזומורפיזם של [[אלומה הפיכה|אלומות הפיכות]] (או [[אגד קווי|אגדים קוויים]]) על <math>X</math>, כאשר פעולת החבורה היא מכפלה טנזורית. הבנייה הזו היא גרסה גלובלית של בניית חבורת מחלקות המחלקים, או [[חבורת מחלקות האידיאלים]], ומשתמשים בה רבות בגאומטריה אלגברית ובתורת היריעות המרוכבות. אין לבלבל אותה עם החבורה המודולרית של פיקאר.
+
+אפשר גם להגדיר את חבורת פיקאר כחבורת הקוהומולוגיה של אלומות
+:<math>H^1(X, \mathcal O_X^*).</math>
+עבור סכמות שלמות (integral), חבורת פיקאר איזומורפית לחבורת המחלקות של מחלקי קרטייה. עבור יריעות מרוכבות, הסדרה המדויקת האקספוננציאלית נותנת מידע בסיסי על חבורת פיקאר.
+
+השם ניתן לכבוד התורות של [[אמיל פיקאר]], ובפרט תורת המחלקים על משטחים אלגבריים.
+
+== דוגמאות ==
+* חבורת פיקאר של הספקטרום של [[תחום דדקינד]] היא חבורת מחלקות האידיאלים שלו.
+* האלומות ההפיכות על [[מרחב פרויקטיבי|המרחב הפרויקטיבי]] <math>\mathbb P^n(k)</math>, עבור שדה <math>k</math>, הן אלומות הפיתול <math>\mathcal O(m)</math>, ולכן חבורת פיקאר של <math>\mathbb P^n(k)</math> איזומורפית ל-<math>\mathbb Z</math>.
+* חבורת פיקאר של הישר האפיני עם שתי ראשית מעל <math>k</math> איזומורפית ל-<math>\mathbb Z</math>.
+* חבורת פיקאר של המרחב האפיני המרוכב <math>\mathbb C^n</math> טריוויאלית. כדי לראות זאת, נתבונן בסדרה המדויקת הארוכה של קוהומולוגיה המותאמת לסדרה האקספוננציאלית:
+::<math>\cdots \to H^1(\mathbb C^n, \underline{\mathbb Z}) \to H^1(\mathbb C^n, \mathcal O_{\mathbb C^n}) \to H^1(\mathbb C^n, \mathcal O^*_{\mathbb C^n}) \to H^2(\mathbb C^n, \underline{\mathbb Z}) \to \cdots</math>
+:מכיוון ש-<math>H^k(\mathbb C^n, \underline{\mathbb Z}) \simeq H^k_{\mathrm{sing}}(\mathbb C^n; \mathbb Z)</math>, מתקבל <math>H^1(\mathbb C^n, \underline{\mathbb Z}) \simeq H^2(\mathbb C^n, \underline{\mathbb Z}) \simeq 0</math>, כי <math>\mathbb C^n</math> כוויץ. לכן חבורת פיקאר <math>H^1(\mathbb C^n, \mathcal O^*_{\mathbb C^n})</math> איזומורפית ל-<math>H^1(\mathbb C^n, \mathcal O_{\mathbb C^n})</math>, ואפשר להפעיל את איזומורפיזם דולבו כדי לחשב <math>H^1(\mathbb C^n, \mathcal O_{\mathbb C^n}) \simeq H^{0,1}_{\bar\partial}(\mathbb C^n)</math>, שהיא טריוויאלית לפי הלמה של דולבו–גרותנדיק.
+
+== סכמת פיקאר ==
+בניית מבנה של סכמה על (הגרסה הפונקטוריאלית הניתנת להצגה של) חבורת פיקאר, '''סכמת פיקאר''', היא צעד חשוב בגאומטריה האלגברית, ובפרט בתורת הדואליות של יריעות אבליות. היא נבנתה על ידי גרותנדיק ב-1962,{{הערה|<span dir="ltr">A. Grothendieck, Les schémas de Picard: théorèmes d'existence; Les schémas de Picard: propriétés générales, Séminaire Bourbaki 14 (1961/62), exposés 232 and 236.</span>|כיווון=שמאל}} ותוארה גם על ידי מאמפורד (1966) ועל ידי קליימן (2005).
+
+במקרים החשובים ביותר לגאומטריה האלגברית הקלאסית, עבור יריעה שלמה לא סינגולרית <math>V</math> מעל שדה ממאפיין 0, הרכיב הקשיר של איבר היחידה בסכמת פיקאר הוא [[יריעה אבלית]] הנקראת '''יריעת פיקאר''' ומסומנת <math>\operatorname{Pic}^0(V)</math>. הדואלית של יריעת פיקאר היא [[יריעת אלבנזה]], ובמקרה הפרטי ש-<math>V</math> עקום, יריעת פיקאר איזומורפית באופן טבעי ל[[יריעת יעקובי|יריעת היעקובי]] של <math>V</math>. אבל עבור שדות ממאפיין חיובי, איגוסה בנה דוגמה למשטח פרויקטיבי חלק <math>S</math> שעבורו <math>\operatorname{Pic}^0(S)</math> אינה מצומצמת, ולכן אינה יריעה אבלית.
+
+המנה <math>\operatorname{Pic}(V)/\operatorname{Pic}^0(V)</math> היא חבורה אבלית נוצרת סופית המסומנת <math>\mathrm{NS}(V)</math>, '''חבורת נרון–סברי''' של <math>V</math>. במילים אחרות, חבורת פיקאר משתלבת ב[[סדרה מדויקת]]
+:<math>1 \to \operatorname{Pic}^0(V) \to \operatorname{Pic}(V) \to \mathrm{NS}(V) \to 1.</math>
+העובדה שהדרגה של <math>\mathrm{NS}(V)</math> סופית היא משפט הבסיס של פרנצ'סקו סברי; הדרגה היא '''מספר פיקאר''' של <math>V</math>, המסומן לעיתים קרובות <math>\rho(V)</math>. מבחינה גאומטרית, <math>\mathrm{NS}(V)</math> מתארת את מחלקות השקילות האלגברית של מחלקים על <math>V</math>; כלומר, בשימוש בשקילות לא לינארית, חזקה יותר, של מחלקים, הסיווג נעשה נגיש לאינווריאנטים בדידים. שקילות אלגברית קשורה קשר הדוק לשקילות נומרית, סיווג טופולוגי בעיקרו בעזרת מספרי חיתוך.
+
+== סכמת פיקאר יחסית ==
+יהי <math>f: X \to S</math> מורפיזם של סכמות. פונקטור פיקאר היחסי (או סכמת פיקאר היחסית, אם הוא סכמה) מוגדר כך: לכל <math>S</math>-סכמה <math>T</math>,
+:<math>\operatorname{Pic}_{X/S}(T) = \operatorname{Pic}(X_T)/f_T^*(\operatorname{Pic}(T))</math>
+כאשר <math>f_T: X_T \to T</math> שינוי הבסיס של <math>f</math> ו-<math>f_T^*</math> המשיכה.
+
+נאמר ש-<math>L</math> ב-<math>\operatorname{Pic}_{X/S}(T)</math> הוא ממעלה <math>r</math> אם לכל נקודה גאומטרית <math>s \to T</math> המשיכה <math>s^*L</math> של <math>L</math> לאורך <math>s</math> היא ממעלה <math>r</math> כאלומה הפיכה על הסיב <math>X_s</math> (כאשר המעלה מוגדרת עבור חבורת פיקאר של <math>X_s</math>).
+
+== קוד ==
+הקוד מחשב שלוש דוגמאות. חבורת פיקאר של <math>\operatorname{Spec}\mathcal O_K</math> עבור שדות ריבועיים היא חבורת המחלקות שלהם. עבור עקום אליפטי <math>E</math> מעל <math>\mathbb F_q</math>, <math>\operatorname{Pic}(E) = \mathbb Z \oplus \operatorname{Pic}^0(E)</math>, ו-<math>\operatorname{Pic}^0(E) = E(\mathbb F_q)</math>. ולבסוף, מספר פיקאר של המשטח האבלי <math>E \times E</math> מעל <math>\mathbb F_q</math>, לפי משפט טייט: <math>\rho = 2 + \#\{(i, j): \alpha_i\alpha_j = q\}</math>, כאשר <math>\alpha_1, \alpha_2</math> הערכים העצמיים של פרובניוס על <math>E</math>. מתקבל <math>\rho = 4</math> לעקום רגיל ו-<math>\rho = 6</math> לעקום על-סינגולרי שכל האנדומורפיזמים שלו מוגדרים מעל <math>\mathbb F_q</math>.
+<div dir="ltr"><pre>
+# Three Picard groups.
+# 1) Pic(Spec O_K) for a Dedekind domain O_K is the ideal class group (PARI's bnfinit).
+# 2) For an elliptic curve E over F_q, Pic(E) = Z (degree) + Pic^0(E), and Pic^0(E) = E(F_q) (PARI's ellgroup).
+# 3) Neron-Severi rank (Picard number) of the abelian surface E x E over F_q, from Tate's theorem:
+#    rho = 2 + #{(i, j) : alpha_i * alpha_j = q},  alpha_1, alpha_2 the Frobenius eigenvalues of E.
+#    rho = 4 for ordinary E (End(E) of rank 2), rho = 6 for supersingular E with all endomorphisms defined (rank 4).
+import cmath
+from cypari2 import Pari
+pari = Pari()
+for d in (-5, -23, -47, -71, 10, 79):
+    K = pari.bnfinit(pari('x^2 - (%d)' % d))
+    print("Pic(Spec O_K), K = Q(sqrt %d): %s" % (d, list(K.bnf_get_cyc())))
+traces = []
+for p, ainv in ((101, [0, 0, 0, 1, 1]), (103, [0, 0, 0, 2, 7])):
+    E = pari.ellinit(ainv, p)
+    traces.append((p, int(pari.ellap(E))))
+    print("E: y^2 = x^3 + %d*x + %d over F_%d:  Pic(E) = Z + %s" % (ainv[3], ainv[4], p, list(pari.ellgroup(E))))
+
+def picard_number(a, q):
+    r = cmath.sqrt(a * a - 4 * q)
+    al = [(a + r) / 2, (a - r) / 2]
+    return 2 + sum(1 for x in al for y in al if abs(x * y - q) < 1e-6)
+
+for name, a, q in (("the first curve, a_p = %d" % traces[0][1], traces[0][1], traces[0][0]),
+                   ("the second curve, a_p = %d" % traces[1][1], traces[1][1], traces[1][0]),
+                   ("supersingular over F_p^2, a=-2p (p=103)", -2 * 103, 103 ** 2),
+                   ("supersingular over F_p, a=0 (p=103)", 0, 103)):
+    print("E x E, %-42s Picard number rho = %d" % (name + ":", picard_number(a, q)))
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+Pic(Spec O_K), K = Q(sqrt -5): [2]
+Pic(Spec O_K), K = Q(sqrt -23): [3]
+Pic(Spec O_K), K = Q(sqrt -47): [5]
+Pic(Spec O_K), K = Q(sqrt -71): [7]
+Pic(Spec O_K), K = Q(sqrt 10): [2]
+Pic(Spec O_K), K = Q(sqrt 79): [3]
+E: y^2 = x^3 + 1*x + 1 over F_101:  Pic(E) = Z + [105]
+E: y^2 = x^3 + 2*x + 7 over F_103:  Pic(E) = Z + [118]
+E x E, the first curve, a_p = -3:                 Picard number rho = 4
+E x E, the second curve, a_p = -14:               Picard number rho = 4
+E x E, supersingular over F_p^2, a=-2p (p=103):   Picard number rho = 6
+E x E, supersingular over F_p, a=0 (p=103):       Picard number rho = 4
+</pre></div>
+
+== ראו גם ==
+* [[חבורת מחלקות האידיאלים]]
+* [[יריעה אבלית דואלית]]
+* [[יריעת אלבנזה]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">R. Hartshorne, Algebraic Geometry, Springer, 1977.</span>
+* <span dir="ltr">S. L. Kleiman, The Picard scheme, in: Fundamental Algebraic Geometry, Mathematical Surveys and Monographs 123, American Mathematical Society, 2005.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:גאומטריה אלגברית]]

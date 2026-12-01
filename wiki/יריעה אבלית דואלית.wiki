@@ -1,7 +1,7 @@
 ב[[מתמטיקה]], '''יריעה אבלית דואלית''' (באנגלית: '''dual abelian variety''') אפשר להגדיר מתוך [[יריעה אבלית]] <math>A</math> המוגדרת מעל שדה <math>k</math>. יריעה אבלית חד-ממדית היא [[עקום אליפטי]], וכל עקום אליפטי איזומורפי לדואלי שלו, אבל זה לא נכון ליריעות אבליות ממימד גבוה יותר, ולכן מושג הדואליות נעשה מעניין יותר בממדים גבוהים.
 
 == הגדרה ==
-תהי <math>A</math> יריעה אבלית מעל שדה <math>k</math>. נגדיר את <math>\operatorname{Pic}^0(A) \subset \operatorname{Pic}(A)</math> כתת-החבורה של חבורת פיקאר המורכבת מהאגדים הקוויים <math>L</math> שעבורם <math>m^*L \cong p^*L \otimes q^*L</math>, כאשר <math>m, p, q</math> הן העתקות הכפל וההטלות <math>A \times_k A \to A</math>. איבר של <math>\operatorname{Pic}^0(A)</math> נקרא אגד קווי ממעלה 0 על <math>A</math>.
+תהי <math>A</math> יריעה אבלית מעל שדה <math>k</math>. נגדיר את <math>\operatorname{Pic}^0(A) \subset \operatorname{Pic}(A)</math> כתת-החבורה של [[חבורת פיקאר]] המורכבת מהאגדים הקוויים <math>L</math> שעבורם <math>m^*L \cong p^*L \otimes q^*L</math>, כאשר <math>m, p, q</math> הן העתקות הכפל וההטלות <math>A \times_k A \to A</math>. איבר של <math>\operatorname{Pic}^0(A)</math> נקרא אגד קווי ממעלה 0 על <math>A</math>.
 
 ל-<math>A</math> מתאימים יריעה אבלית דואלית <math>A^\vee</math> (מעל אותו שדה), שהיא הפתרון לבעיית המודולים הבאה. משפחה של אגדים קוויים ממעלה 0, הממופרטת על ידי יריעה <math>T</math> מעל <math>k</math>, היא אגד קווי <math>L</math> על <math>A \times T</math> כך ש-
 # לכל <math>t \in T</math>, הצמצום של <math>L</math> ל-<math>A \times \{t\}</math> הוא אגד קווי ממעלה 0, וגם
