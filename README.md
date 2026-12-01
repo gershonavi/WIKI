@@ -16,7 +16,7 @@
 
 **[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**
 
-## ערכים (1235)
+## ערכים (1236)
 
 כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.
 
@@ -1382,6 +1382,7 @@
 * [תבנית מודולרית p-אדית](pages/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20p-%D7%90%D7%93%D7%99%D7%AA.md) – P-adic modular form
 * [תורת המספרים האנליטית המופשטת](pages/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%20%D7%94%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA%20%D7%94%D7%9E%D7%95%D7%A4%D7%A9%D7%98%D7%AA.md) – Abstract analytic number theory
 * [תורת קומר](pages/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%A7%D7%95%D7%9E%D7%A8.md) – Kummer theory
+* [תורת שדות המחלקות הלא אבלית](pages/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%A9%D7%93%D7%95%D7%AA%20%D7%94%D7%9E%D7%97%D7%9C%D7%A7%D7%95%D7%AA%20%D7%94%D7%9C%D7%90%20%D7%90%D7%91%D7%9C%D7%99%D7%AA.md) – Non-abelian class field theory
 * [תחום פריקות יחידה לא קומוטטיבי](pages/%D7%AA%D7%97%D7%95%D7%9D%20%D7%A4%D7%A8%D7%99%D7%A7%D7%95%D7%AA%20%D7%99%D7%97%D7%99%D7%93%D7%94%20%D7%9C%D7%90%20%D7%A7%D7%95%D7%9E%D7%95%D7%98%D7%98%D7%99%D7%91%D7%99.md) – Noncommutative unique factorization domain
 * [תשתית (תורת המספרים)](pages/%D7%AA%D7%A9%D7%AA%D7%99%D7%AA%20%28%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D%29.md) – Infrastructure (number theory)
 

@@ -971,7 +971,7 @@ Additive number theory:
 - [x] Salem number
 - [ ] Artin transfer (group theory)
 - [x] Geometric class field theory
-- [ ] Non-abelian class field theory
+- [x] Non-abelian class field theory
 - [ ] Principalization (algebra)
 - [x] Quasi-finite field
 - [ ] Symbol (number theory)
