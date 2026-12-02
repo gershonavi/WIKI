@@ -961,7 +961,7 @@ Additive number theory:
 - [x] Scholz's reciprocity law
 - [x] Shafarevich–Weil theorem
 - [x] Stark–Heegner theorem
-- [ ] Proof of Fermat's Last Theorem
+- [x] Proof of Fermat's Last Theorem
 - [x] Proof of Fermat's Last Theorem for specific exponents
 - [x] Wiles's proof of Fermat's Last Theorem
 - [x] Krasner's lemma
