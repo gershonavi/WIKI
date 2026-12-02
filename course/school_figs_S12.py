@@ -11,8 +11,8 @@ def _():  # vector addition parallelogram
     O = P(0, 0); u = P(2.6, 0.4); v = P(0.8, 1.6)
     seg(ax, u, u + v, c=GR, ls='--', lw=1.2); seg(ax, v, u + v, c=GR, ls='--', lw=1.2)
     vec(ax, O, u, c=GIVEN); vec(ax, O, v, c=AUX); vec(ax, O, u + v, c=GOAL, lw=2.4)
-    lab(ax, u / 2, r'$\vec u$', (0, -12), c=GIVEN); lab(ax, v / 2, r'$\vec v$', (-12, 4), c=AUX)
-    lab(ax, (u + v) / 2, r'$\vec u+\vec v$', (-4, 16), c=GOAL)
+    lab(ax, u / 2, r'$\mathbf{u}$', (0, -12), c=GIVEN); lab(ax, v / 2, r'$\mathbf{v}$', (-12, 4), c=AUX)
+    lab(ax, (u + v) / 2, r'$\mathbf{u}+\mathbf{v}$', (-4, 16), c=GOAL)
     vec(ax, v, v + u, c=GIVEN, lw=1.2, ls='--')
 
 
@@ -24,8 +24,8 @@ def _():  # dot product projection
     seg(ax, v, H, c=AUX, ls='--', lw=1.2); right(ax, H, u, v, s=0.13, c=AUX)
     seg(ax, O, H, c=KEY, lw=5); vec(ax, O, u, c=GIVEN); vec(ax, O, v, c=GOAL)
     arc(ax, O, u, v, r=0.5, c=INK, text=r'$\theta$', tr=0.75)
-    lab(ax, u, r'$\vec u$', (8, -4), c=GIVEN); lab(ax, v, r'$\vec v$', (6, 6), c=GOAL)
-    lab(ax, H / 2, r'$|\vec v|\cos\theta$', (0, -14), c=KEY, size=10)
+    lab(ax, u, r'$\mathbf{u}$', (8, -4), c=GIVEN); lab(ax, v, r'$\mathbf{v}$', (6, 6), c=GOAL)
+    lab(ax, H / 2, r'$|\mathbf{v}|\cos\theta$', (0, -14), c=KEY, size=10)
 
 
 @fig('S12-02-a')
@@ -39,7 +39,7 @@ def _():  # line meets plane in 3D (sketch)
     vec(ax, Q, P(2.0, 1.6), c=AUX)
     H = P(1.2, 0.45); seg(ax, A, H, c=GR, ls=':', lw=1.2); seg(ax, H, Q, c=KEY, lw=1.6)
     arc(ax, Q, H, A, r=0.35, c=GOAL, text=r'$\theta$', tr=0.6)
-    lab(ax, P(2.0, 1.6), r'$\vec n$', (10, 0), c=AUX); lab(ax, P(3.2, 0.25), r'$\pi$', c=GIVEN)
+    lab(ax, P(2.0, 1.6), r'$\mathbf{n}$', (10, 0), c=AUX); lab(ax, P(3.2, 0.25), r'$\pi$', c=GIVEN)
     lab(ax, A, r'$\ell$', (-8, 6), c=GOAL)
 
 

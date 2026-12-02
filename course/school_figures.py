@@ -19,7 +19,7 @@ import numpy as np
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img')
 os.makedirs(OUT, exist_ok=True)
 plt.rcParams.update({'svg.fonttype': 'none', 'font.size': 11, 'axes.spines.top': False,
-                     'axes.spines.right': False, 'mathtext.fontset': 'cm'})
+                     'axes.spines.right': False, 'mathtext.fontset': 'stix'})
 GIVEN, GOAL, AUX, KEY, INK, GR = '#1f6feb', '#d1242f', '#1a7f37', '#e16f24', '#24292f', '#9a9a9a'
 FIGS = {}
 
