@@ -963,7 +963,7 @@ Additive number theory:
 - [x] Stark–Heegner theorem
 - [ ] Proof of Fermat's Last Theorem
 - [x] Proof of Fermat's Last Theorem for specific exponents
-- [ ] Wiles's proof of Fermat's Last Theorem
+- [x] Wiles's proof of Fermat's Last Theorem
 - [x] Krasner's lemma
 - [x] Lifting-the-exponent lemma
 - [x] Pisot–Vijayaraghavan number
