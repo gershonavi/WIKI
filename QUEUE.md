@@ -847,7 +847,7 @@ Additive number theory:
 - [x] Equianharmonic
 - [x] Ikeda lift
 - [x] Jacobi group
-- [ ] Maass wave form
+- [x] Maass wave form
 - [x] Maass–Selberg relations
 - [x] Maass–Shimura operator
 - [x] Modular unit
