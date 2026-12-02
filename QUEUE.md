@@ -962,7 +962,7 @@ Additive number theory:
 - [x] Shafarevich–Weil theorem
 - [x] Stark–Heegner theorem
 - [ ] Proof of Fermat's Last Theorem
-- [ ] Proof of Fermat's Last Theorem for specific exponents
+- [x] Proof of Fermat's Last Theorem for specific exponents
 - [ ] Wiles's proof of Fermat's Last Theorem
 - [x] Krasner's lemma
 - [x] Lifting-the-exponent lemma
