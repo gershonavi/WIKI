@@ -29,6 +29,11 @@ blockquote{border-right:.25em solid #d0d7de;margin:0;padding:0 1em;color:#59636e
 details{background:#f6f8fa;border:1px solid #d0d7de;border-radius:6px;padding:.4em .9em;margin:.8em 0}
 summary{cursor:pointer;font-weight:600}
 mjx-container[display="true"]{direction:ltr;overflow-x:auto;overflow-y:hidden}
+header{display:flex;flex-wrap:wrap;gap:.2em}
+.thm{border:1px solid #0969da;border-right:.35em solid #0969da;background:#f0f6ff;border-radius:6px;padding:.5em 1em;margin:1em 0}
+.pf1{border-right:.35em solid #1a7f37;background:#f4fbf6;padding:.4em 1em;margin:.8em 0;border-radius:4px}
+.pf2{border-right:.35em solid #bc4c00;background:#fff8f2;padding:.4em 1em;margin:.8em 0;border-radius:4px}
+.key{background:#fff3b0;padding:0 .2em;border-radius:3px}
 footer{border-top:1px solid #d0d7de;color:#59636e;font-size:.9em;padding:1em 1.2em;text-align:center}
 """
 
@@ -38,7 +43,7 @@ MATHJAX = """<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],display
 
 def sources():
     out = [('README.md', 'index.html')]
-    for f in ['COURSE.md', 'PROOFS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
+    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
         if os.path.exists(os.path.join(ROOT, f)):
             out.append((f, f[:-3] + '.html'))
     for d in ['pages', 'course', 'categories']:
@@ -110,7 +115,7 @@ def page(title, desc, body, url, depth):
 {MATHJAX}
 </head>
 <body>
-<header><a href="{up}index.html">דף הבית</a><a href="{up}COURSE.html">הקורס</a><a href="{up}PROOFS.html">שיטות הוכחה</a><a href="{up}CATEGORIES.html">קטגוריות</a><a href="{REPO}">GitHub</a></header>
+<header><a href="{up}index.html">דף הבית</a><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}PROOFS.html">שיטות הוכחה</a><a href="{up}SCHOOL.html">תיכון</a><a href="{up}GEOMETRY.html">גאומטריה</a><a href="{up}CATEGORIES.html">קטגוריות</a><a href="{REPO}">GitHub</a></header>
 <main>
 {body}
 </main>

@@ -293,6 +293,76 @@ class _M:
 
 
 
+SCHOOL = [  # key, index file, title, one-line description
+    ('9', 'GRADE9.md', 'מתמטיקה לכיתה ט', 'אלגברה, פונקציה קווית, משוואות ריבועיות, שורשים, סטטיסטיקה והסתברות'),
+    ('10', 'GRADE10.md', 'מתמטיקה לכיתה י (5 יח"ל)', 'פרבולה, אי-שוויונים, גאומטריה אנליטית, טריגונומטריה, סדרות, מבוא לנגזרות, הסתברות'),
+    ('11', 'GRADE11.md', 'מתמטיקה לכיתה יא (5 יח"ל)', 'אינדוקציה, טריגונומטריה במישור ובמרחב, חקירת פונקציות, הסתברות, מבוא לאינטגרלים'),
+    ('12', 'GRADE12.md', 'מתמטיקה לכיתה יב (5 יח"ל)', 'וקטורים, מספרים מרוכבים, פונקציות מעריכיות ולוגריתמיות, טריגונומטריה, אינטגרלים, גדילה ודעיכה'),
+    ('G', 'GEOMETRY.md', 'גאומטריה של המישור', 'כל משפט עם ציור והדגשות, הוכחה בעזרת משפטים קודמים והוכחה שנייה מהיסודות'),
+]
+
+
+def school_rows():
+    path = os.path.join(ROOT, 'course', 'school.tsv')
+    rows = []
+    if os.path.exists(path):
+        for row in open(path, encoding='utf-8').read().splitlines():
+            if row.strip() and not row.startswith('#'):
+                rows.append(row.split('\t'))
+    return rows
+
+
+def courses_section():
+    rows = school_rows()
+    def count(k):
+        return sum(1 for r in rows if r[0] == k and os.path.exists(os.path.join(ROOT, 'course', r[3])))
+    cf = os.listdir(os.path.join(ROOT, 'course'))
+    nt = sum(1 for f in cf if f.endswith('.md') and re.match(r'(\d|T\d)', f))
+    pf = sum(1 for f in cf if f.endswith('.md') and re.match(r'P\d', f))
+    out = ['## הקורסים', '',
+           '| הקורס | מה לומדים | שיעורים |', '|---|---|---|',
+           f'| **[תורת המספרים בעברית](COURSE.md)** | מהתחלקות ועד השערת רימן ותוכנית לנגלנדס; הקורס הראשי של האתר | {nt} |',
+           f'| **[שיטות הוכחה](PROOFS.md)** | אינדוקציה, שלילה, שובך היונים, ירידה אינסופית ועוד | {pf} |']
+    for k, f, t, d in SCHOOL:
+        out.append(f'| **[{t}]({f})** | {d} | {count(k)} |')
+    out += ['', 'כל הקורסים לתיכון מרוכזים גם ב**[דף קורסי התיכון](SCHOOL.md)**.', '']
+    return out
+
+
+def write_school():
+    rows = school_rows()
+    hub = ['# קורסי מתמטיקה לתיכון', '',
+           'קורסים לפי שכבת גיל, מכיתה ט ועד כיתה יב, לפי תוכנית הלימודים של 5 יחידות לימוד, וקורס נפרד בגאומטריה של המישור.',
+           'בכל שיעור יש הסבר, דוגמאות פתורות שלב אחר שלב, תרגילים עם פתרונות מלאים, גרפים ואיורים, והפניות להעמקה.', '']
+    for k, f, t, d in SCHOOL:
+        lessons = [r for r in rows if r[0] == k]
+        hub += [f'## [{t}]({f})', '', d, '']
+        lines = [f'# {t}', '']
+        if k == 'G':
+            lines += ['קורס בגאומטריה של המישור, שבנוי כשרשרת: כל משפט מוכח רק בעזרת האקסיומות והמשפטים שלפניו.',
+                      'לכל משפט יש **ציור** שבו מודגש מה נתון (בכחול) ומה צריך להוכיח (באדום), ושתי הוכחות:',
+                      '* **הוכחה א** – בעזרת משפטים מתקדמים יותר מהשיעורים הקודמים, הדרך הקצרה והמקובלת בבית הספר;',
+                      '* **הוכחה ב** – בעזרת מינימום משפטים קודמים, קרוב ככל האפשר לאקסיומות, כדי לראות על מה המשפט באמת נשען.',
+                      'בסוף כל שיעור יש תרגילים עם פתרונות.', '']
+        else:
+            lines += ['הקורס עוקב אחרי תוכנית הלימודים במתמטיקה לשכבה (רמת 5 יחידות לימוד). בכל שיעור: הסבר, דוגמאות פתורות שלב אחר שלב, '
+                      'תרגילים עם פתרונות מלאים (מוסתרים, לחצו על "פתרון"), גרפים, והפניות להעמקה.',
+                      'נושאי הגאומטריה של השכבה נמצאים בקורס הנפרד [גאומטריה של המישור](GEOMETRY.md).', '']
+        lines += ['| שיעור | נושא | בקצרה |', '|---|---|---|']
+        for _, num, title, lesson, idea in lessons:
+            ok = os.path.exists(os.path.join(ROOT, 'course', lesson))
+            link = f'[{title}](course/{urllib.parse.quote(lesson)})' if ok else f'{title} (בהכנה)'
+            lines.append(f'| {num} | {link} | {idea} |')
+            if ok:
+                hub.append(f'* [{num}. {title}](course/{urllib.parse.quote(lesson)})')
+        hub.append('')
+        lines += ['', '---', '[כל קורסי התיכון](SCHOOL.md) · [דף הבית](README.md)', '',
+                  '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+        open(os.path.join(ROOT, f), 'w', encoding='utf-8').write('\n'.join(lines))
+    hub += ['---', '[דף הבית](README.md)', '', '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+    open(os.path.join(ROOT, 'SCHOOL.md'), 'w', encoding='utf-8').write('\n'.join(hub))
+
+
 def write_index(files, sources):
     bycat = {}
     for f in files:
@@ -302,8 +372,7 @@ def write_index(files, sources):
         bycat.setdefault(cats[0], []).append(title)
     lines = ['# ויקי תורת המספרים בעברית', '',
              'אוסף ערכים בתורת המספרים, מתורגמים לעברית מוויקיפדיה האנגלית, וקורס מסודר המבוסס עליהם.', '',
-             '**[לקורס: תורת המספרים בעברית, לפי סדר הלימוד](COURSE.md)**', '',
-             '**[קורס משלים: שיטות הוכחה בתורת המספרים](PROOFS.md)** – אינדוקציה, שלילה, שובך היונים, ירידה אינסופית ועוד, עם דוגמאות פשוטות ואיור לכל דוגמה.', '',
+             *courses_section(), 
              'כל התוכן זמין גם כאתר: **[gershonavi.github.io/WIKI](https://gershonavi.github.io/WIKI/)**.', '',
              'כל ערך מופיע פעמיים: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/` שאפשר להעתיק ישירות לוויקיפדיה.', '',
              '**רישיון:** התוכן ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md), כמו ויקיפדיה, כך שכל אחד רשאי להעתיק אותו בחזרה לוויקיפדיה עם ציון המקור. '
@@ -432,6 +501,7 @@ def main():
     write_categories(files, sources, back)
     write_course(local)
     write_proofs()
+    write_school()
     print(f'built {len(files) - len(failed)} / {len(files)}')
     for t, e in failed:
         print('FAILED', t, e)
