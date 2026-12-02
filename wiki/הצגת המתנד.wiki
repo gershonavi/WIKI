@@ -1,0 +1,1189 @@
+ב[[מתמטיקה]], '''הצגת המתנד''' (באנגלית: '''oscillator representation''') היא הצגה אוניטרית פרויקטיבית של החבורה הסימפלקטית, שנחקרה לראשונה על ידי ארווינג סגל, דייוויד שייל ו[[אנדרה וייל]]. הרחבה טבעית של ההצגה מובילה ל[[חבורה למחצה|חצי-חבורה]] של אופרטורי כיווץ, שהוצגה בשם '''חצי-חבורת המתנד''' על ידי רוג'ר האו ב-1988. חצי-החבורה נחקרה קודם לכן על ידי מתמטיקאים ופיזיקאים אחרים, ובעיקר על ידי פליקס ברזין בשנות ה-60. הדוגמה הפשוטה ביותר, בממד אחד, היא החבורה SU(1,1). היא פועלת ב[[העתקת מביוס|העתקות מביוס]] על המישור המרוכב המורחב, ומשאירה את [[מעגל היחידה]] אינווריאנטי. במקרה הזה הצגת המתנד היא הצגה אוניטרית של כיסוי כפול של SU(1,1), וחצי-חבורת המתנד מתאימה להצגה על ידי אופרטורי כיווץ של חצי-החבורה ב-SL(2,'''C''') שמורכבת מהעתקות מביוס ששולחות את [[דיסק היחידה|עיגול היחידה]] לתוך עצמו.
+
+לאופרטורי הכיווץ, שנקבעים רק עד כדי סימן, יש [[גרעין (אלגברה)|גרעינים]] שהם [[פונקציית גאוס|פונקציות גאוסיאניות]]. ברמה האינפיניטסימלית, חצי-החבורה מתוארת על ידי קונוס ב[[אלגברת לי]] של SU(1,1), שאפשר לזהות עם [[קונוס האור]]. אותה מסגרת מוכללת לחבורה הסימפלקטית בממדים גבוהים יותר, כולל המקבילה שלה בממד אינסופי. הערך מסביר את התורה עבור SU(1,1) בפירוט, ומסכם איך אפשר להרחיב אותה.
+
+== סקירה היסטורית ==
+הניסוח המתמטי של [[מכניקת הקוונטים]] על ידי [[ורנר הייזנברג]] ו[[ארווין שרדינגר]] היה במקור במונחים של אופרטורים צמודים לעצמם לא חסומים על [[מרחב הילברט]]. האופרטורים היסודיים שמתאימים למקום ולתנע מקיימים את יחסי החילוף של הייזנברג. פולינומים ריבועיים באופרטורים האלה, ובהם [[מתנד הרמוני קוונטי|המתנד ההרמוני]], סגורים גם הם לחישוב קומוטטורים.
+
+בשנות ה-20 וה-30 של המאה ה-20 פותחה כמות גדולה של תורת האופרטורים כדי לתת בסיס קפדני למכניקת הקוונטים. חלק מהתורה נוסח במונחים של חבורות אוניטריות של אופרטורים, בעיקר בזכות תרומותיהם של [[הרמן וייל|הרמן ויל]], מרשל סטון ו[[ג'ון פון נוימן]]. בתורם, התוצאות האלה ב[[פיזיקה מתמטית]] נבלעו באנליזה המתמטית, החל מרשימות ההרצאות של [[נורברט וינר]] מ-1933, שהשתמש בגרעין החום של המתנד ההרמוני כדי לגזור את תכונות [[התמרת פורייה]].
+
+היחידות של יחסי החילוף של הייזנברג, כפי שנוסחה במשפט סטון–פון נוימן, פורשה מאוחר יותר במסגרת [[תורת ההצגות]] של חבורות, ובפרט בתורת ההצגות המושרות שיזם ג'ורג' מאקי. האופרטורים הריבועיים הובנו במונחים של הצגה אוניטרית פרויקטיבית של החבורה SU(1,1) ושל אלגברת לי שלה. ארווינג סגל ודייוויד שייל הכלילו את הבנייה הזאת לחבורה הסימפלקטית בממד סופי ובממד אינסופי. בפיזיקה זה נקרא לעתים קרובות קוונטיזציה בוזונית: היא נבנית כאלגברה הסימטרית של מרחב אינסוף-ממדי. סגל ושייל טיפלו גם במקרה של קוונטיזציה פרמיונית, שנבנית כאלגברה החיצונית של מרחב הילברט אינסוף-ממדי. במקרה המיוחד של תורת שדות קונפורמית בממדים 1+1, שתי הגרסאות נעשות שקולות דרך מה שנקרא "התאמת בוזון–פרמיון". זה נכון לא רק באנליזה, שבה יש אופרטורים אוניטריים בין מרחבי הילברט הבוזוניים והפרמיוניים, אלא גם בתורה המתמטית של אלגברות אופרטורי קודקוד. אופרטורי הקודקוד עצמם הופיעו במקור בסוף שנות ה-60 ב[[פיזיקה תאורטית]], ובפרט ב[[תורת המיתרים]].
+
+אנדרה וייל הרחיב מאוחר יותר את הבנייה ל[[חבורת לי]] <math>p</math>-אדיות, והראה איך אפשר להפעיל את הרעיונות ב[[תורת המספרים]], ובפרט כדי לתת הסבר בתורת החבורות ל[[פונקציית תטא|פונקציות תטא]] ול[[משפט ההדדיות הריבועית|חוק ההדדיות הריבועית]]. כמה פיזיקאים ומתמטיקאים הבחינו שאופרטורי החום שמתאימים למתנד ההרמוני קשורים לקומפלקסיפיקציה של SU(1,1): לא לכל SL(2,'''C'''), אלא לחצי-חבורה מרוכבת שמוגדרת על ידי תנאי גאומטרי טבעי. לתורת ההצגות של חצי-החבורה הזאת ולהכללותיה בממד סופי ואינסופי יש שימושים גם במתמטיקה וגם בפיזיקה התאורטית.
+
+== חצי-חבורות ב-SL(2,C) ==
+החבורה
+:<math>G = \operatorname{SU}(1,1) = \left \{ \left. \begin{pmatrix}\alpha & \beta \\ \overline{\beta} & \overline{\alpha} \end{pmatrix} \right | |\alpha|^2 -|\beta|^2=1 \right \}</math>
+היא תת-חבורה של
+:<math>G_c = \operatorname{SL}(2,\mathbb C),</math>
+חבורת המטריצות המרוכבות מסדר 2×2 עם דטרמיננטה 1. תת-החבורה הממשית של <math>G_c</math>
+:<math>G_1 = \operatorname{SL}(2,\mathbb R)</math>
+צמודה ל-<math>G</math>:
+:<math>G=CG_1C^{-1}, \quad C=\begin{pmatrix}1 & i \\ i & 1\end{pmatrix},</math>
+כפי שמראה כפל מטריצות.
+
+<math>G_1</math> נוצרת על ידי
+:<math>J=\begin{pmatrix} 0 & 1 \\ -1 & 0\end{pmatrix}</math>
+ותת-החבורה <math>P</math> של המטריצות המשולשיות התחתונות
+:<math>P = \left \{ \left. \begin{pmatrix} a & 0 \\ b & a^{-1}\end{pmatrix} \right | a,b \in \mathbf{R}, a >0\right\}.</math>
+קל לראות שה[[פעולת חבורה|מסלול]] של הווקטור
+:<math>v=\begin{pmatrix} 0 \\ 1\end{pmatrix}</math>
+תחת תת-החבורה שנוצרת על ידי המטריצות האלה הוא <math>\mathbb R^2 - 0</math>, וה[[פעולת חבורה|מייצב]] של <math>v</math> ב-<math>G_1</math> מוכל בתת-החבורה הזאת.
+
+אלגברת לי <math>\mathfrak{g}</math> של SU(1,1) מורכבת מהמטריצות
+:<math>\begin{pmatrix} ix & w \\ \overline{w} & -ix \end{pmatrix}, \quad x \in \mathbf{R}.</math>
+ל[[אוטומורפיזם]] σ מסדר 2 של <math>G_c</math>
+:<math>\sigma(g)= M \overline{g} M^{-1},\qquad M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix},</math>
+יש תת-חבורת נקודות שבת <math>G</math>, כי
+:<math>\sigma\begin{pmatrix} a & b \\ c & d\end{pmatrix} = \begin{pmatrix} \overline{d} & \overline{c} \\ \overline{b} & \overline{a}\end{pmatrix}.</math>
+באופן דומה, אותה נוסחה מגדירה אוטומורפיזם σ מסדר 2 של אלגברת לי <math>\mathfrak{g}_c</math> של <math>G_c</math>, המטריצות המרוכבות עם עקבה 0. בסיס סטנדרטי של <math>\mathfrak{g}_c</math> מעל '''C''' נתון על ידי
+:<math>L_0 =\begin{pmatrix} {1\over 2} & 0 \\ 0 & -{1\over 2}\end{pmatrix},\quad L_{-1}=\begin{pmatrix}0 & 1 \\ 0 & 0 \end{pmatrix},\quad L_{1}=\begin{pmatrix} 0 & 0 \\ -1 & 0\end{pmatrix}.</math>
+הם מקיימים את יחסי אלגברת ויט
+:<math>[L_m,L_n]=(m-n) L_{m+n},\quad m,n \in \{1,0,-1\}.</math>
+
+אלגברת לי של <math>G_c</math> היא [[סכום ישר]]
+:<math>\mathfrak{g}_c =\mathfrak{g} \oplus i\mathfrak{g},</math>
+כאשר <math>\mathfrak{g}</math> המרחב העצמי של σ עם ערך עצמי 1. המרחב העצמי עם ערך עצמי −1, <math>i\mathfrak{g}</math>, הוא אלגברת לי של <math>\operatorname{SU}(2)</math>, תת-חבורה קומפקטית מקסימלית של <math>G_c</math>.
+
+המטריצות <math>X</math> ב-<math>i\mathfrak{g}</math> הן מהצורה
+:<math> X=\begin{pmatrix} x & w \\ -\overline{w} & -x \end{pmatrix},\qquad -\det X = x^2 -|w|^2.</math>
+הקונוס <math>C</math> ב-<math>i\mathfrak{g}</math> מוגדר על ידי שני תנאים. הראשון הוא <math>\det X < 0</math>. לפי ההגדרה התנאי הזה נשמר תחת [[מחלקת צמידות|הצמדה]] על ידי <math>G</math>. מכיוון ש-<math>G</math> קשירה, היא משאירה אינווריאנטיים את שני הרכיבים עם <math>x > 0</math> ועם <math>x < 0</math>. התנאי השני הוא <math>x<0</math>.
+
+החבורה <math>G_c</math> פועלת בהעתקות מביוס על המישור המרוכב המורחב. תת-החבורה <math>G</math> פועלת כאוטומורפיזמים של עיגול היחידה <math>D</math>. אפשר להגדיר חצי-חבורה <math>H</math> של <math>G_c</math>, שנחקרה לראשונה על ידי אולשנסקי (1981), על ידי התנאי הגאומטרי
+:<math> g(\overline{D}) \subset D.</math>
+אפשר לתאר את חצי-החבורה במפורש בעזרת הקונוס <math>C</math>:
+:<math> H =G\cdot \exp(C) =\exp(C)\cdot G.</math>
+ואכן, אפשר להצמיד את המטריצה <math>X</math> על ידי איבר של <math>G</math> למטריצה
+:<math>Y=\begin{pmatrix} -y & 0 \\ 0 & y \end{pmatrix},\qquad y=\sqrt{x^2 - |w|^2} > 0.</math>
+מכיוון שהעתקת מביוס שמתאימה ל-<math>\exp Y</math> שולחת את <math>z</math> ל-<math>e^{-2y}z</math>, האגף הימני מוכל בחצי-החבורה. להפך, אם <math>g</math> ב-<math>H</math>, היא שולחת את עיגול היחידה הסגור על עיגול סגור קטן יותר בפנים שלו. בעזרת הצמדה על ידי איבר של <math>G</math> אפשר להניח שמרכז העיגול הקטן הוא 0. אבל אז, עבור <math>y</math> מתאים, האיבר <math>e^{-Y}g</math> שולח את <math>D</math> על עצמו, ולכן הוא ב-<math>G</math>.
+
+טיעון דומה מראה שהסגור של <math>H</math>, שהוא גם חצי-חבורה, הוא
+:<math>\overline{H}= \{ g\in \operatorname{SL}(2,\mathbf{C})\mid gD\subseteq D \}=G\cdot \exp{\overline{C}} = \exp{\overline{C}}\cdot G.</math>
+מהטענה על הצמדה שלמעלה נובע ש-
+:<math>H=G A_+ G,\qquad A_+ = \left \{ \left. \begin{pmatrix} e^{-y} & 0 \\ 0 & e^y \end{pmatrix} \right | y > 0 \right \}.</math>
+אם
+:<math>\begin{pmatrix}a & b \\ c & d\end{pmatrix} \in H,</math>
+אז
+:<math>\begin{pmatrix}\overline{a} & \overline{b} \\ \overline{c} & \overline{d}\end{pmatrix},\quad \begin{pmatrix}a & -c \\ -b & d\end{pmatrix} \in H,</math>
+כי השנייה מתקבלת על ידי שחלוף והצמדה במטריצה האלכסונית עם הכניסות ±1. לכן <math>H</math> מכילה גם את
+:<math>\begin{pmatrix}\overline{a} & -\overline{c} \\ -\overline{b} & \overline{d}\end{pmatrix},</math>
+שהיא המטריצה ההפכית אם המטריצה המקורית ב-SU(1,1).
+
+תוצאה נוספת על הצמדה נובעת מכך שכל איבר של <math>H</math> חייב לקבע נקודה ב-<math>D</math>, ואחרי הצמדה על ידי איבר של <math>G</math> אפשר להניח שהיא 0. אז לאיבר של <math>H</math> יש הצורה
+:<math>M= \begin{pmatrix} a& 0 \\ b & a^{-1} \end{pmatrix}, \qquad |a| < 1 \quad \text{ו-} \quad |b| < |a|^{-1} - |a|.</math>
+קבוצת המטריצות המשולשיות התחתונות האלה היא תת-חצי-חבורה <math>H_0</math> של <math>H</math>. מכיוון ש-
+:<math>M\begin{pmatrix} x & 0 \\ 0 & x^{-1}\end{pmatrix} = \begin{pmatrix} x & 0\\ ba^{-1}(x-x^{-1}) & x^{-1}\end{pmatrix}M,</math>
+כל מטריצה ב-<math>H_0</math> צמודה למטריצה אלכסונית על ידי מטריצה <math>M</math> ב-<math>H_0</math>.
+
+באופן דומה, כל חצי-חבורה חד-פרמטרית <math>S(t)</math> ב-<math>H</math> מקבעת את אותה נקודה ב-<math>D</math>, ולכן צמודה על ידי איבר של <math>G</math> לחצי-חבורה חד-פרמטרית ב-<math>H_0</math>. מכאן שיש מטריצה <math>M</math> ב-<math>H_0</math> כך ש-
+:<math>MS(t)=S_0(t)M,</math>
+עם <math>S_0(t)</math> אלכסונית. באופן דומה יש מטריצה <math>N</math> ב-<math>H_0</math> כך ש-<math>S(t)N=NS_0(t)</math>.
+
+חצי-החבורה <math>H_0</math> יוצרת את תת-החבורה <math>L</math> של המטריצות המרוכבות המשולשיות התחתונות עם דטרמיננטה 1 (שנתונות בנוסחה שלמעלה עם <math>a \ne 0</math>). אלגברת לי שלה מורכבת מהמטריצות מהצורה
+:<math> Z=\begin{pmatrix} z & 0 \\ w & -z\end{pmatrix}.</math>
+בפרט, חצי-החבורה החד-פרמטרית <math>\exp tZ</math> מוכלת ב-<math>H_0</math> לכל <math>t > 0</math> אם ורק אם <math>\Re z < 0</math> ו-<math>|\Re z| > \tfrac{1}{2} |w|</math>. זה נובע מהקריטריון ל-<math>H</math>, או ישירות מהנוסחה
+:<math>\exp Z= \begin{pmatrix} e^z & 0\\ f(z) w & e^{-z} \end{pmatrix}, \qquad f(z)={\sinh z\over z}.</math>
+
+ידוע שההעתקה המעריכית אינה [[פונקציה על|על]] במקרה הזה, אף שהיא על בכל החבורה <math>L</math>. זה נובע מכך שפעולת ההעלאה בריבוע אינה על ב-<math>H</math>. ואכן, מכיוון שהריבוע של איבר מקבע את 0 רק אם האיבר המקורי מקבע את 0, מספיק להוכיח זאת ב-<math>H_0</math>. ניקח α עם <math>|\alpha| < 1</math> ו-
+:<math>\left |\alpha +\alpha^{-1} \right |<|\alpha| +|\alpha^{-1}|.</math>
+אם <math>a = \alpha^2</math> ו-
+:<math>b = (1-\delta) (|a|^{-1}-|a|),\qquad (1-\delta)^2={|\alpha +\alpha^{-1}|\over |\alpha| +|\alpha^{-1}|},</math>
+אז למטריצה
+:<math> \begin{pmatrix} a & 0 \\ b & a^{-1}\end{pmatrix}</math>
+אין [[שורש ריבועי]] ב-<math>H_0</math>. שורש כזה היה צריך להיות מהצורה
+:<math> \begin{pmatrix} \alpha & 0 \\ \beta & \alpha^{-1}\end{pmatrix}.</math>
+מצד שני,
+:<math>|\beta|={b\over |\alpha+\alpha^{-1}|}={|\alpha|^{-1} -|\alpha|\over 1-\delta} > |\alpha|^{-1} -|\alpha|.</math>
+
+חצי-החבורה הסגורה <math>\overline{H}</math> היא '''מקסימלית''' ב-SL(2,'''C'''): כל חצי-חבורה גדולה יותר חייבת להיות כל SL(2,'''C''').
+
+בעזרת חישובים שמקורם בפיזיקה התאורטית, פרארה, מטיולי, רוסי וטולר (1973) הגדירו את חצי-החבורה <math>H</math> על ידי מערכת של אי-שוויונות. בלי לזהות את <math>H</math> כחצי-חבורת דחיסה, הם הוכיחו את המקסימליות של <math>\overline{H}</math>. בעזרת ההגדרה כחצי-חבורת דחיסה, המקסימליות מצטמצמת לבדיקה מה קורה כשמוסיפים ל-<math>\overline{H}</math> העתקה שברית חדשה <math>g</math>. רעיון ההוכחה תלוי במיקום של שני העיגולים <math>g(D)</math> ו-<math>D</math>. במקרים העיקריים, אחד העיגולים מכיל את השני או שהם זרים. במקרים הפשוטים ביותר, <math>g</math> היא ההפכית של העתקת מתיחה, או <math>g(z)=-1/z</math>. בכל אחד מהמקרים, <math>g</math> ו-<math>H</math> יוצרות סביבה פתוחה של 1, ולכן את כל SL(2,'''C''').
+
+מאוחר יותר נתן לוסון (1998) דרך ישירה יותר להוכיח את המקסימליות, על ידי כך שהראה קודם שיש <math>g</math> בחצי-החבורה <math>S</math> ששולח את <math>D</math> על העיגול <math>D^c</math>, <math>|z| > 1</math>. ואכן, אם <math>x\in S\setminus\overline{H}</math>, יש עיגול קטן <math>D_1</math> בתוך <math>D</math> כך ש-<math>xD_1</math> מוכל ב-<math>D^c</math>. אז <math>D_1 = hD</math> עבור <math>h</math> כלשהו ב-<math>H</math>. באופן דומה <math>yxD_1 = D^c</math> עבור <math>y</math> כלשהו ב-<math>H</math>. לכן <math>g = yxh</math> ב-<math>S</math> ושולח את <math>D</math> על <math>D^c</math>. מכאן ש-<math>g^2</math> מקבע את עיגול היחידה <math>D</math>, ולכן הוא ב-SU(1,1). לכן <math>g^{-1}</math> ב-<math>S</math>. אם <math>t</math> ב-<math>H</math>, אז <math>tgD</math> מכיל את <math>gD</math>. לכן <math>g^{-1}t^{-1}g \in \overline{H}</math>. לכן <math>t^{-1}</math> ב-<math>S</math>, ולכן <math>S</math> מכילה סביבה פתוחה של 1. לכן <math>S = \operatorname{SL}(2,\mathbf C)</math>.
+
+בדיוק אותו טיעון עובד עבור העתקות מביוס על <math>\mathbf R^n</math> וחצי-החבורה הפתוחה ששולחת את כדור היחידה הסגור <math>\|x\| \le 1</math> לתוך כדור היחידה הפתוח <math>\|x\| < 1</math>. הסגור שלה הוא חצי-חבורה אמיתית מקסימלית בחבורת כל העתקות מביוס. כש-<math>n = 1</math>, הסגור מתאים להעתקות מביוס של הישר הממשי ששולחות את הקטע הסגור <math>[-1,1]</math> לתוך עצמו.
+
+לחצי-החבורה <math>H</math> ולסגור שלה יש עוד מבנה שעובר בירושה מ-<math>G</math>: ההיפוך ב-<math>G</math> מתרחב לאנטי-אוטומורפיזם של <math>H</math> ושל הסגור שלה, שמקבע את האיברים של <math>\exp C</math> ושל הסגור שלו. עבור
+:<math>g=\begin{pmatrix} a & b \\ c & d\end{pmatrix}</math>
+האנטי-אוטומורפיזם נתון על ידי
+:<math>g^+=\begin{pmatrix} \overline{a} & -\overline{c} \\ -\overline{b} & \overline{d}\end{pmatrix}</math>
+ומתרחב לאנטי-אוטומורפיזם של SL(2,'''C'''). באופן דומה, האנטי-אוטומורפיזם
+:<math>g^\dagger=\begin{pmatrix} \overline{d} & -\overline{b} \\ -\overline{c} & \overline{a}\end{pmatrix}</math>
+משאיר את <math>G_1</math> אינווריאנטית ומקבע את האיברים של <math>\exp C_1</math> ושל הסגור שלו, ולכן יש לו תכונות מקבילות עבור חצי-החבורה ב-<math>G_1</math>.
+
+== יחסי החילוף של הייזנברג ושל ויל ==
+יהי <math>\mathcal S</math> מרחב פונקציות שוורץ על '''R'''. הוא צפוף במרחב הילברט <math>L^2(\mathbf R)</math> של הפונקציות הריבועיות-אינטגרביליות על '''R'''. בהתאם למינוח של מכניקת הקוונטים, אופרטור ה"תנע" <math>P</math> ואופרטור ה"מקום" <math>Q</math> מוגדרים על <math>\mathcal S</math> על ידי
+:<math>Pf(x)=if'(x),\qquad Qf(x)=xf(x).</math>
+האופרטורים האלה מקיימים את יחס החילוף של הייזנברג
+:<math>PQ-QP=iI.</math>
+גם <math>P</math> וגם <math>Q</math> צמודים לעצמם ביחס למכפלה הפנימית על <math>\mathcal S</math> שמושרית מ-<math>L^2(\mathbf R)</math>.
+
+אפשר להגדיר שתי חבורות אוניטריות חד-פרמטריות <math>U(s)</math> ו-<math>V(t)</math> על <math>\mathcal S</math> ועל <math>L^2(\mathbf R)</math> על ידי
+:<math>U(s)f(x)= f(x-s),\qquad V(t)f(x)=e^{ixt} f(x).</math>
+לפי ההגדרה
+:<math>{d\over ds} U(s)f= iP U(s)f,\qquad {d\over dt} V(t)f=iQV(t)f</math>
+עבור <math>f\in\mathcal S</math>, כך שבאופן פורמלי
+:<math>U(s)=e^{iPs},\qquad V(t)=e^{iQt}.</math>
+מההגדרה נובע מיד שהחבורות החד-פרמטריות <math>U</math> ו-<math>V</math> מקיימות את יחס החילוף של ויל
+:<math>U(s)V(t)=e^{-ist}V(t)U(s).</math>
+המימוש של <math>U</math> ו-<math>V</math> על <math>L^2(\mathbf R)</math> נקרא '''הצגת שרדינגר'''.
+
+== התמרת פורייה ==
+[[התמרת פורייה]] מוגדרת על <math>\mathcal S</math> על ידי
+:<math>\widehat{f}(\xi)= {1\over \sqrt{2\pi}} \int_{-\infty}^\infty f(x) e^{-ix\xi} \, dx.</math>
+היא מגדירה העתקה רציפה של <math>\mathcal S</math> לתוך עצמו ביחס לטופולוגיה הטבעית שלו.
+
+[[אינטגרל קווי|אינטגרציה קווית]] מראה שהפונקציה
+:<math>H_0(x) ={e^{-x^2/2}\over \sqrt{2\pi}}</math>
+היא התמרת פורייה של עצמה.
+
+מצד שני, באינטגרציה בחלקים או בגזירה תחת סימן האינטגרל,
+:<math>\widehat{Pf}=-Q\widehat{f},\qquad \widehat{Qf} =P\widehat{f}.</math>
+מכאן שהאופרטור על <math>\mathcal S</math> שמוגדר על ידי
+:<math>Tf(x)=\widehat{\widehat f}(-x)</math>
+מתחלף עם <math>Q</math> (ועם <math>P</math>). מצד שני, <math>TH_0=H_0</math>, ומכיוון ש-
+:<math>g(x)={f(x)-f(a)H_0(x)/H_0(a)\over x-a}</math>
+ב-<math>\mathcal S</math>, נובע ש-
+:<math>T(x-a)g|_{x=a}=(x-a)Tg|_{x=a}=0,</math>
+ולכן <math>Tf(a)= f(a)</math>. זו נוסחת ההיפוך של פורייה:
+:<math>f(x) ={1\over \sqrt{2\pi}}\int_{-\infty}^\infty \widehat{f}(\xi)e^{ix\xi}\, d\xi,</math>
+והיא מראה שהתמרת פורייה היא איזומורפיזם של <math>\mathcal S</math> על עצמו.
+
+לפי [[משפט פוביני]],
+:<math>\int_{-\infty}^\infty f(x)\widehat{g}(x)\, dx= {1\over \sqrt{2\pi}}\iint f(x)g(\xi)e^{-ix\xi} \,dxd\xi=\int_{-\infty}^\infty \widehat{f}(\xi) g(\xi)\, d\xi.</math>
+יחד עם נוסחת ההיפוך, זה גורר שהתמרת פורייה משמרת את המכפלה הפנימית, <math>\left (\widehat{f},\widehat{g} \right ) = (f,g)</math>, ולכן מגדירה איזומטריה של <math>\mathcal S</math> על עצמו. מכיוון ש-<math>\mathcal S</math> צפוף, היא מתרחבת לאופרטור אוניטרי על <math>L^2(\mathbf R)</math>, כפי שקובע משפט פלנשרל.
+
+== משפט סטון–פון נוימן ==
+נניח ש-<math>U(s)</math> ו-<math>V(t)</math> חבורות אוניטריות חד-פרמטריות על מרחב הילברט <math>\mathcal H</math> שמקיימות את יחסי החילוף של ויל
+:<math>U(s)V(t) =e^{-ist} V(t)U(s).</math>
+עבור <math>F(s,t)\in\mathcal{S}(\mathbf{R}\times \mathbf{R})</math> נגדיר
+:<math>F^\vee(x,y)={1\over \sqrt{2\pi}} \int_{-\infty}^\infty F(t,y) e^{-itx}\, dt</math>
+ואופרטור חסום על <math>\mathcal H</math>
+:<math>T(F)=\iint F^\vee(x,x+y)U(x)V(y)\,dxdy.</math>
+אז
+:<math>T(F)T(G)=T(F\star G),\qquad T(F)^* = T(F^*),</math>
+כאשר
+:<math>(F\star G)(x,y)=\int F(x,z)G(z,y) \, dz,\qquad F^*(x,y)=\overline{F(y,x)}.</math>
+
+לאופרטורים <math>T(F)</math> יש ''תכונת אי-ניוון'' חשובה: הפרישה הליניארית של כל הווקטורים <math>T(F)\xi</math> צפופה ב-<math>\mathcal H</math>. ואכן, אם <math>f\,ds</math> ו-<math>g\,dt</math> מגדירות מידות הסתברות עם תומך קומפקטי, האופרטורים המרוחים
+:<math>U(f)=\int U(s) f(s) \, ds,\qquad V(g)=\int V(t) g(t)\, dt</math>
+מקיימים <math>\|U(f)\|, \|V(g)\| \le 1</math>, ומתכנסים בטופולוגיית האופרטורים החזקה לאופרטור הזהות כשהתומכים של המידות מצטמצמים ל-0. מכיוון של-<math>U(f)V(g)</math> יש הצורה <math>T(F)</math>, אי-הניוון נובע.
+
+כש-<math>\mathcal H</math> היא הצגת שרדינגר על <math>L^2(\mathbf R)</math>, האופרטור <math>T(F)</math> נתון על ידי
+:<math> T(F)f(x)=\int F(x,y)f(y) \, dy.</math>
+מהנוסחה הזאת נובע ש-<math>U</math> ו-<math>V</math> פועלים יחד באופן אי-פריק על הצגת שרדינגר, כי זה נכון עבור האופרטורים שנתונים על ידי גרעינים שהם פונקציות שוורץ.
+
+להפך, הצגה של יחסי החילוף של ויל על <math>\mathcal H</math> נותנת הצגה לא מנוונת של ה-*-אלגברה של אופרטורי הגרעין. אבל כל ההצגות האלה הן על סכום ישר אורתוגונלי של עותקים של <math>L^2(\mathbf R)</math>, עם הפעולה שלמעלה על כל עותק. זו הכללה ישירה של העובדה היסודית שההצגות של המטריצות מסדר <math>N\times N</math> הן על סכומים ישרים של ההצגה הסטנדרטית על <math>\mathbf C^N</math>. ההוכחה בעזרת יחידות מטריציות עובדת באותה מידה בממד אינסופי. החבורות האוניטריות החד-פרמטריות <math>U</math> ו-<math>V</math> משאירות כל רכיב אינווריאנטי, ומשרות עליו את הפעולה הסטנדרטית של הצגת שרדינגר.
+
+בפרט, זה גורר את '''משפט סטון–פון נוימן''': הצגת שרדינגר היא ההצגה האי-פריקה היחידה של יחסי החילוף של ויל על מרחב הילברט.
+
+== הצגת המתנד של SL(2,R) ==
+בהינתן <math>U</math> ו-<math>V</math> שמקיימים את יחסי החילוף של ויל, נגדיר
+:<math>W(x,y)=e^{\frac{ixy}{2}}U(x)V(y).</math>
+אז
+:<math>W(x_1,y_1)W(x_2,y_2)=e^{i(x_1y_2-y_1x_2)} W(x_1+x_2,y_1+y_2),</math>{{הערה|הנוסחה מועתקת כפי שהיא מופיעה בערך האנגלי, אבל המקדם אינו נכון. מיחס ויל <math>V(y)U(x)=e^{ixy}U(x)V(y)</math> מקבלים <math>W(z_1)W(z_2)=e^{-\frac{i}{2}(x_1y_2-y_1x_2)}W(z_1+z_2)</math>, כלומר המעריך הוא <math>-\tfrac12 B(z_1,z_2)</math> ולא <math>B(z_1,z_2)</math>; הקוד שבסוף הערך בודק זאת על פונקציית מבחן. יתרה מזו, <math>\Im z_1\overline{z_2} = y_1x_2-x_1y_2 = -B(z_1,z_2)</math>, כך שגם השוויון האחרון בנוסחה ל-<math>B</math> שבהמשך הוא עד כדי סימן. אותה נוסחה חוזרת בערך האנגלי בפרק על וקטורים אנליטיים (שם גם הגורם הוא <math>e^{-izw/2}</math>, בסימן הפוך מכאן) ובפרק על ממדים גבוהים. אף אחד מאלה אינו משנה את המסקנות: מה שחשוב הוא שהקוציקל הוא אופי של התבנית הסימפלקטית.}}
+כך ש-<math>W</math> מגדירה הצגה אוניטרית פרויקטיבית של <math>\mathbf R^2</math> עם קוציקל
+:<math>\omega(z_1,z_2) = e^{iB(z_1,z_2)},</math>
+כאשר <math>z=x+iy=(x,y)</math> ו-<math>B</math> היא התבנית הסימפלקטית על <math>\mathbf R^2</math>:
+:<math>B(z_1,z_2)=x_1y_2-y_1x_2=\Im z_1\overline {z_2}.</math>
+לפי משפט סטון–פון נוימן יש הצגה אי-פריקה יחידה שמתאימה לקוציקל הזה.
+
+מכאן שאם <math>g</math> אוטומורפיזם של <math>\mathbf R^2</math> שמשמר את התבנית <math>B</math>, כלומר איבר של SL(2,'''R'''), יש אופרטור אוניטרי <math>\pi(g)</math> על <math>L^2(\mathbf R)</math> שמקיים את יחס הקו-וריאנטיות
+:<math>\pi(g) W(z) \pi(g)^* = W(g(z)).</math>
+לפי [[הלמה של שור]], האופרטור <math>\pi(g)</math> יחיד עד כדי כפל בסקלר ζ עם <math>|\zeta| = 1</math>, כך ש-π מגדירה הצגה אוניטרית פרויקטיבית של SL(2,'''R''').
+
+אפשר להוכיח זאת ישירות, בעזרת האי-פריקות של הצגת שרדינגר בלבד. האי-פריקות הייתה תוצאה ישירה של כך שהאופרטורים
+:<math>\iint K(x,y) U(x)V(y) \, dxdy,</math>
+עם <math>K</math> פונקציית שוורץ, מתאימים בדיוק לאופרטורים שנתונים על ידי גרעינים שהם פונקציות שוורץ. אלה צפופים במרחב אופרטורי הילברט–שמידט, שפועל באופן אי-פריק כי הוא מכיל את האופרטורים מדרגה סופית.
+
+את הקיום של π אפשר להוכיח בעזרת האי-פריקות של הצגת שרדינגר בלבד. האופרטורים יחידים עד כדי סימן, עם
+:<math>\pi(gh)=\pm \pi(g)\pi(h),</math>
+כך שה-2-קוציקל של ההצגה הפרויקטיבית של SL(2,'''R''') מקבל את הערכים ±1. ואכן, החבורה SL(2,'''R''') נוצרת על ידי מטריצות מהצורה
+:<math>g_1=\begin{pmatrix} a & 0 \\ 0 & a^{-1} \end{pmatrix},\,\, g_2=\begin{pmatrix} 1 & 0\\ b & 1\end{pmatrix},\,\, g_3=\begin{pmatrix} 0 & 1\\ -1 & 0\end{pmatrix},</math>
+ואפשר לבדוק ישירות שהאופרטורים הבאים מקיימים את יחסי הקו-וריאנטיות שלמעלה:
+:<math>\pi(g_1)f(x)=\pm a^{-\frac{1}{2}} f(a^{-1}x),\,\, \pi(g_2)f(x) =\pm e^{-ibx^2} f(x),\,\, \pi(g_3)f(x)=\pm e^{\frac{i\pi}{8}} \widehat{f}(x).</math>
+היוצרים <math>g_i</math> מקיימים את יחסי ברואה הבאים, שקובעים את החבורה SL(2,'''R''') באופן יחיד:
+:<math>g_3^2=g_1(-1) ,\,\, g_3 g_1(a)g_3^{-1}=g_1(a^{-1}),\,\, g_1(a) g_2(b) g_1(a)^{-1}=g_2(a^{-2}b),\,\, g_1(a)=g_3 g_2(a^{-1}) g_3 g_2(a) g_3 g_2(a^{-1}).</math>
+אפשר לוודא בחישוב ישיר שהיחסים האלה מתקיימים עד כדי סימן עבור האופרטורים המתאימים, וזה מוכיח שהקוציקל מקבל את הערכים ±1.
+
+יש הסבר מושגי יותר, בעזרת בנייה מפורשת של החבורה המטאפלקטית ככיסוי כפול של SL(2,'''R'''). SL(2,'''R''') פועלת בהעתקות מביוס על חצי המישור העליון '''H'''. יתרה מזו, אם
+:<math>g=\begin{pmatrix} a & b \\ c & d\end{pmatrix},</math>
+אז
+:<math>{dg(z)\over dz} = {1\over (cz+d)^2}.</math>
+הפונקציה
+:<math>m(g,z)=cz+d</math>
+מקיימת את יחס ה-1-קוציקל
+:<math>m(gh,z)=m(g,hz)m(h,z).</math>
+לכל <math>g</math>, הפונקציה <math>m(g,z)</math> אינה מתאפסת על '''H''', ולכן יש לה שני שורשים ריבועיים הולומורפיים אפשריים. '''החבורה המטאפלקטית''' מוגדרת כחבורה
+:<math>\operatorname{Mp}(2,\mathbf R)=\{(g,G)\mid G(z)^2=m(g,z)\}.</math>
+לפי ההגדרה היא כיסוי כפול של SL(2,'''R''') והיא קשירה. הכפל נתון על ידי
+:<math>(g,G)\cdot (h,H)=(gh,K),\qquad K(z)=G(hz)H(z).</math>
+כך, לאיבר <math>g</math> של החבורה המטאפלקטית יש פונקציה <math>m(g,z)^{1/2}</math> שנקבעת ביחידות ומקיימת את יחס ה-1-קוציקל.
+
+אם <math>\Im z > 0</math>, אז
+:<math>f_z(x) = e^{izx^2/2}</math>
+ב-<math>L^2</math>, והיא נקראת '''מצב קוהרנטי'''. הפונקציות האלה מהוות מסלול יחיד של SL(2,'''R'''), שנוצר על ידי
+:<math>f_i(x) = e^{-\frac{x^2}{2}},</math>
+כי עבור <math>g</math> ב-SL(2,'''R''')
+:<math>\pi((g^t)^{-1})f_z(x)= \pm m(g,z)^{-1/2}f_{gz}(x).</math>
+ליתר דיוק, אם <math>g</math> ב-Mp(2,'''R'''), אז
+:<math>\pi((g^t)^{-1})f_z(x)= m(g,z)^{-1/2}f_{gz}(x).</math>
+ואכן, אם זה נכון עבור <math>g</math> ועבור <math>h</math>, זה נכון גם עבור המכפלה שלהם. מצד שני, קל לבדוק את הנוסחה כש-<math>g^t</math> מהצורה <math>g_i</math>, ואלה יוצרים. זה מגדיר הצגה אוניטרית רגילה של החבורה המטאפלקטית. האיבר <math>(1,-1)</math> פועל ככפל ב-−1 על <math>L^2(\mathbf R)</math>, ומכאן שהקוציקל על SL(2,'''R''') מקבל רק את הערכים ±1.
+
+== אינדקס מסלוב ==
+כפי שמוסבר אצל ליון וורן (1980), ה-2-קוציקל על SL(2,'''R''') שקשור להצגה המטאפלקטית, ומקבל את הערכים ±1, נקבע על ידי אינדקס מסלוב.
+
+בהינתן שלושה וקטורים שונים מאפס <math>u, v, w</math> במישור, '''אינדקס מסלוב''' שלהם <math>\tau(u,v,w)</math> מוגדר כסיגנטורה של ה[[תבנית ריבועית|תבנית הריבועית]] על <math>\mathbf R^3</math>
+:<math>Q(a,b,c)=abB(u,v)+bcB(v,w) + caB(w,u).</math>
+'''תכונות של אינדקס מסלוב''':
+* הוא תלוי רק בתת-המרחבים החד-ממדיים שנפרשים על ידי הווקטורים;
+* הוא אינווריאנטי תחת SL(2,'''R''');
+* הוא מתחלף בארגומנטים, כלומר הסימן שלו מתהפך כשמחליפים שניים מהם;
+* הוא מתאפס אם שניים מתת-המרחבים מתלכדים;
+* הוא מקבל את הערכים −1, 0 ו-+1: אם <math>u</math> ו-<math>v</math> מקיימים <math>B(u,v) = 1</math> ו-<math>w = au + bv</math>, אז אינדקס מסלוב הוא 0 אם <math>ab = 0</math>, ואחרת הוא שווה למינוס הסימן של <math>ab</math>;
+* <math>\tau(v,w,z) - \tau(u,w,z) + \tau(u,v,z) - \tau(u,v,w)=0.</math>
+
+כשבוחרים וקטור שונה מאפס <math>u_0</math>, נובע שהפונקציה
+:<math>\Omega(g,h)=\exp \left(-{\pi i\over 4}\tau(u_0,gu_0,ghu_0)\right)</math>
+מגדירה 2-קוציקל על SL(2,'''R''') עם ערכים בשורשי היחידה מסדר 8.
+
+אפשר להשתמש בשינוי של ה-2-קוציקל כדי להגדיר 2-קוציקל עם ערכים ב-±1, שקשור לקוציקל המטאפלקטי. ואכן, בהינתן וקטורים שונים מאפס <math>u, v</math> במישור, נגדיר את <math>f(u,v)</math> להיות
+* <math>i</math> כפול הסימן של <math>B(u,v)</math> אם <math>u</math> ו-<math>v</math> אינם פרופורציוניים;
+* הסימן של λ אם <math>u = \lambda v</math>.
+אם <math>b(g)=f(u_0, gu_0)</math>, אז
+:<math>\Omega(g,h)^2 =b(gh)b(g)^{-1}b(h)^{-1}.</math>
+אפשר לבחור את הנציגים <math>\pi(g)</math> בהצגה המטאפלקטית כך ש-
+:<math>\pi(gh) =\omega(g,h) \pi(g)\pi(h),</math>
+כאשר ה-2-קוציקל ω נתון על ידי
+:<math>\omega(g,h) =\Omega(g,h) \beta(gh)^{-1}\beta(g)\beta(h),\qquad \beta(g)^{2}=b(g).</math>
+
+== מרחב פוק ההולומורפי ==
+'''מרחב פוק ההולומורפי''' (שנקרא גם '''מרחב סגל–ברגמן''') מוגדר כמרחב הווקטורי <math>\mathcal F</math> של הפונקציות ההולומורפיות <math>f(z)</math> על '''C''' שעבורן
+:<math>{1\over \pi} \iint_{\mathbf C} |f(z)|^2 e^{-|z|^2} \, dxdy</math>
+סופי. המכפלה הפנימית בו היא
+:<math>(f_1,f_2)= {1\over \pi} \iint_{\mathbf C} f_1(z)\overline{f_2(z)} e^{-|z|^2} \, dxdy.</math>
+<math>\mathcal F</math> הוא מרחב הילברט עם בסיס אורתונורמלי
+:<math>e_n(z)={z^n\over \sqrt{n!}}, \quad n \ge 0.</math>
+יתרה מזו, פיתוח [[טור חזקות|טור החזקות]] של פונקציה הולומורפית ב-<math>\mathcal F</math> הוא הפיתוח שלה לפי הבסיס הזה. לכן, עבור <math>z</math> ב-'''C''',
+:<math>|f(z)| =\left|\sum_{n\ge 0} a_n z^n\right|\le \|f\| e^{|z|^2/2},</math>
+כך שהצבה ב-<math>z</math> היא פונקציונל ליניארי רציף על <math>\mathcal F</math>. ואכן, <math>f(a) =(f,E_a)</math>, כאשר
+:<math>E_a(z)=\sum_{n\ge 0} {(E_a,e_n)z^n\over \sqrt{n!}}=\sum_{n\ge 0} {z^n\overline{a}^n\over n!} = e^{z\overline{a}}.</math>
+בפרט, <math>\mathcal F</math> הוא מרחב הילברט עם גרעין משחזר.
+
+עבור <math>f</math> ב-<math>\mathcal F</math> ו-<math>z</math> ב-'''C''' נגדיר
+:<math>W_{\mathcal F}(z)f(w)=e^{-|z|^2/2} e^{w\overline{z}} f(w-z).</math>
+אז
+:<math>W_{\mathcal F}(z_1)W_{\mathcal F}(z_2)= e^{-i\Im z_1\overline{z_2}} W_{\mathcal F}(z_1+z_2),</math>
+כך שזו הצגה אוניטרית של יחסי החילוף של ויל. כעת
+:<math>W_{\mathcal F}(a)E_0=e^{-|a|^2/2} E_a.</math>
+מכאן שההצגה <math>W_{\mathcal F}</math> אי-פריקה. ואכן, כל פונקציה שניצבת לכל ה-<math>E_a</math> חייבת להתאפס, כך שהפרישה הליניארית שלהם צפופה ב-<math>\mathcal F</math>. אם <math>P</math> הטלה אורתוגונלית שמתחלפת עם <math>W(z)</math>, נסמן <math>f = PE_0</math>. אז
+:<math>f(z)=(PE_0,E_z)=e^{|z|^2}(PE_0,W_{\mathcal F}(z)E_0)=(PE_{-z},E_0)=\overline{f(-z)}.</math>{{הערה|הגורם האמצעי צריך להיות <math>e^{|z|^2/2}</math> ולא <math>e^{|z|^2}</math>, כי <math>E_z = e^{|z|^2/2}W_{\mathcal F}(z)E_0</math> לפי הנוסחה שלפני כן. השוויון הסופי <math>f(z)=\overline{f(-z)}</math> נכון.}}
+הפונקציה ההולומורפית היחידה שמקיימת את התנאי הזה היא פונקציה קבועה. לכן <math>PE_0=\lambda E_0</math>, עם <math>\lambda = 0</math> או 1. מכיוון ש-<math>E_0</math> ציקלי, נובע ש-<math>P = 0</math> או <math>P = I</math>.
+
+לפי משפט סטון–פון נוימן יש אופרטור אוניטרי <math>\mathcal U</math> מ-<math>L^2(\mathbf R)</math> על <math>\mathcal F</math>, יחיד עד כדי כפל בסקלר, שמשלב את שתי ההצגות של יחסי החילוף של ויל. לפי הלמה של שור ובניית גלפנד–נאימרק, מקדם המטריצה של כל וקטור קובע את הווקטור עד כדי כפל בסקלר. מכיוון שמקדמי המטריצה של <math>F = E_0</math> ושל <math>f = H_0</math> שווים, האופרטור האוניטרי <math>\mathcal U</math> נקבע ביחידות על ידי התכונות
+:<math>W_{\mathcal F}(a) \mathcal{U} = \mathcal{U} W(a)\qquad\text{ו-}\qquad \mathcal{U}H_0 = E_0.</math>
+לכן, עבור <math>f</math> ב-<math>L^2(\mathbf R)</math>,
+:<math>\mathcal{U}f(z)= (\mathcal{U}f,E_z) = (f,\mathcal{U}^* E_z) = e^{-|z|^2}(f,\mathcal{U}^* W_{\mathcal F}(z)E_0) =e^{-|z|^2}(W(-z)f,H_0),</math>
+כך ש-
+:<math>\mathcal{U}f(z) ={1\over \sqrt{2\pi}}\int_{-\infty}^\infty e^{-(x^2 +y^2)} e^{-2ixy}f(t+x) e^{-t^2/2} \, dt ={1\over \sqrt{2\pi}}\int_{-\infty}^\infty B(z,t) f(t)\, dt,</math>
+כאשר
+:<math>B(z,t)= \exp [-z^2 -t^2/2 +zt].</math>{{הערה|הגרעין והנרמול כפי שהם בערך האנגלי אינם נכונים. ראשית, <math>H_0=e^{-x^2/2}/\sqrt{2\pi}</math> אינו וקטור יחידה (<math>\|H_0\|^2=1/(2\sqrt\pi)</math>), ולכן אופרטור אוניטרי אינו יכול לשלוח אותו ל-<math>E_0=1</math>, שהוא וקטור יחידה. שנית, עם הגרעין <math>\exp(-z^2-t^2/2+zt)</math> התמונה של <math>H_0</math> אינה קבועה (הקוד שבסוף הערך מחשב אותה ב-<math>z=0,\,0.5,\,1</math> ומקבל שלושה ערכים שונים). התמרת ברגמן הנכונה, בנרמולים של הערך (המידה <math>e^{-|z|^2}dxdy/\pi</math> על <math>\mathcal F</math>), היא <math>\mathcal Uf(z)=\pi^{-1/4}\int\exp\left(-\tfrac{z^2}{2}-\tfrac{t^2}{2}+\sqrt2\,zt\right)f(t)\,dt</math>; היא שולחת את פונקציית הרמיט המנורמלת <math>H_n</math> ל-<math>z^n/\sqrt{n!}</math>, וגם זה נבדק בקוד. ההתאמה הזאת היא מה שהפרק על פונקציות הרמיט משתמש בו בהמשך.}}
+האופרטור <math>\mathcal U</math> נקרא התמרת סגל–ברגמן, ו-<math>B</math> נקרא '''גרעין ברגמן'''. הצמוד של <math>\mathcal U</math> נתון על ידי הנוסחה
+:<math>\mathcal{U}^*F(t)={1\over \pi} \iint_{\mathbf C} B(\overline{z},t) F(z)\, dx dy.</math>
+
+== מודל פוק ==
+את הפעולה של SU(1,1) על מרחב פוק ההולומורפי תיארו ברגמן (1970) ואיציקסון (1967).
+
+אפשר לבנות במפורש את הכיסוי הכפול המטאפלקטי של SU(1,1) כזוגות <math>(g,\gamma)</math> עם
+:<math>g=\begin{pmatrix} \alpha & \beta \\ \overline{\beta} & \overline{\alpha} \end{pmatrix}\qquad\text{ו-}\qquad \gamma^2=\alpha.</math>
+אם <math>g = g_1g_2</math>, אז
+:<math>\gamma = \gamma_1\gamma_2\left(1 +{\beta_1\overline{\beta_2}\over \alpha_1\alpha_2}\right)^{1/2},</math>
+בעזרת פיתוח טור החזקות של <math>(1 + z)^{1/2}</math> עבור <math>|z| < 1</math>.
+
+ההצגה המטאפלקטית היא הצגה אוניטרית <math>\pi(g,\gamma)</math> של החבורה הזאת, שמקיימת את יחסי הקו-וריאנטיות
+:<math>\pi(g,\gamma) W_{\mathcal F}(z) \pi(g,\gamma)^*= W_{\mathcal F}(g\cdot z),\qquad g\cdot z=\alpha z + \beta \overline{z}.</math>
+מכיוון ש-<math>\mathcal F</math> מרחב הילברט עם גרעין משחזר, לכל אופרטור חסום <math>T</math> עליו מתאים גרעין שנתון על ידי טור חזקות בשני הארגומנטים שלו. ואכן, אם
+:<math>K_T(a,b)=(TE_{\overline{b}},E_a)</math>
+ו-<math>F</math> ב-<math>\mathcal F</math>, אז
+:<math>TF(a)=(TF,E_a)=(F,T^*E_a)=\frac{1}{\pi} \iint_{\mathbf C} F(z)\overline{(T^*E_a,E_z)} e^{-|z|^2}\, dx dy=\frac{1}{\pi} \iint_{\mathbf C} K_T(a,\overline{z}) F(z)e^{-|z|^2}\, dxdy.</math>
+יחסי הקו-וריאנטיות והאנליטיות של הגרעין גוררים שעבור <math>S = \pi(g,\gamma)</math>
+:<math>K_S(a,z)=C \cdot \exp\,{1\over 2\alpha}(\overline{\beta} z^2 + 2az - \beta a^2)</math>
+עבור קבוע <math>C</math> כלשהו. חישוב ישיר מראה שהבחירה <math>C=\gamma^{-1}</math> מובילה להצגה רגילה של הכיסוי הכפול.
+
+גם כאן אפשר להגדיר מצבים קוהרנטיים כמסלול של <math>E_0</math> תחת החבורה המטאפלקטית. עבור <math>w</math> מרוכב נגדיר
+:<math>F_w(z)=e^{wz^2/2}.</math>
+אז <math>F_w \in \mathcal F</math> אם ורק אם <math>|w| < 1</math>. בפרט <math>F_0 = 1 = E_0</math>. יתרה מזו,
+:<math>\pi(g,\gamma)F_w= (\overline{\alpha} +\overline{\beta}w)^{-\frac{1}{2}} F_{gw}=\frac{1}{\overline{\gamma}} \left(1+{\overline{\beta}\over \overline{\alpha}}w\right)^{-1/2}F_{gw},\qquad gw={\alpha w + \beta\over \overline{\beta}w + \overline{\alpha}}.</math>
+באופן דומה, הפונקציות <math>zF_w</math> נמצאות ב-<math>\mathcal F</math> ומהוות מסלול של החבורה המטאפלקטית:
+:<math>\pi(g,\gamma)[zF_w](z)= (\overline{\alpha} +\overline{\beta}w)^{-3/2} zF_{gw}(z).</math>
+מכיוון ש-<math>(F_w, E_0) = 1</math>, מקדם המטריצה של הפונקציה <math>E_0 = 1</math> הוא
+:<math>(\pi(g,\gamma)1,1)=\gamma^{-1}.</math>
+
+== מודל הדיסק ==
+ההצגה הפרויקטיבית של SL(2,'''R''') על <math>L^2(\mathbf R)</math> או על <math>\mathcal F</math> מתפרקת לסכום ישר של שתי הצגות אי-פריקות, שמתאימות לפונקציות הזוגיות והאי-זוגיות של <math>x</math> או של <math>z</math>. אפשר לממש את שתי ההצגות על מרחבי הילברט של פונקציות הולומורפיות על עיגול היחידה, או, בעזרת העתקת קיילי, על חצי המישור העליון.
+
+הפונקציות הזוגיות מתאימות לפונקציות הולומורפיות <math>F_+</math> שעבורן
+:<math>{1\over 2\pi}\iint |F_+(z)|^2 (1-|z|^2)^{-1/2} \,dx dy+ {2\over \pi} \iint |F'_+(z)|^2(1-|z|^2)^{\frac{1}{2}} \, dxdy</math>
+סופי, והפונקציות האי-זוגיות לפונקציות הולומורפיות <math>F_-</math> שעבורן
+:<math>{1\over 2\pi}\iint |F_-(z)|^2 (1-|z|^2)^{-1/2} \,dx dy</math>
+סופי. הצורות המקוטבות של הביטויים האלה מגדירות את המכפלות הפנימיות.
+
+הפעולה של החבורה המטאפלקטית נתונה על ידי
+:<math>\begin{align}
+\pi_\pm(g^{-1})F_\pm(z) &= \left (\overline{\beta} z + \overline{\alpha} \right )^{-1\pm \frac{1}{2}} F_\pm(gz) \\
+& = \left (-\overline{\beta} z + \alpha \right)^{-1\pm \frac{1}{2}} F_\pm\left({\overline{\alpha} z -\beta\over -\overline{\beta} z + \alpha}\right), \qquad g= \begin{pmatrix} \alpha & \beta \\ \overline{\beta} & \overline{\alpha}\end{pmatrix}.
+\end{align}</math>
+
+את האי-פריקות של ההצגות האלה מוכיחים בדרך הסטנדרטית. כל הצגה מתפרקת לסכום ישר של מרחבים עצמיים חד-ממדיים של חבורת הסיבובים, וכל אחד מהם נוצר על ידי וקטור <math>C^\infty</math> עבור החבורה כולה. מכאן שכל תת-מרחב סגור אינווריאנטי נוצר על ידי הסכום הישר האלגברי של המרחבים העצמיים שהוא מכיל, ושהסכום הזה אינווריאנטי תחת הפעולה האינפיניטסימלית של אלגברת לי <math>\mathfrak g</math>. מצד שני, הפעולה הזאת אי-פריקה.
+
+אפשר להוכיח את האיזומורפיזם עם הפונקציות הזוגיות והאי-זוגיות ב-<math>\mathcal F</math> בעזרת בניית גלפנד–נאימרק, כי מקדמי המטריצה שמתאימים ל-1 ול-<math>z</math> בהצגות המתאימות פרופורציוניים. איציקסון (1967) נתן שיטה אחרת, שמתחילה מההעתקות
+:<math>U_+(F)(w)=\frac{1}{\pi} \iint_{\mathbf C} F(z) e^{\frac{1}{2} w\overline{z}^2} e^{-|z|^2} \, dx dy,\qquad U_-(F)(w)=\frac{1}{\pi} \iint_{\mathbf C} F(z) \overline{z}e^{\frac{1}{2} w \overline{z}^2} e^{-|z|^2} \, dx dy</math>
+מהחלק הזוגי ומהחלק האי-זוגי לפונקציות על עיגול היחידה. ההעתקות האלה משלבות את הפעולות של החבורה המטאפלקטית שלמעלה ושולחות את <math>z^n</math> לכפולה של <math>w^n</math>. הדרישה ש-<math>U_\pm</math> יהיו אוניטריים קובעת את המכפלות הפנימיות על פונקציות על הדיסק, ואפשר לבטא אותן בצורה שלמעלה.
+
+אף שבהצגות האלה לאופרטור <math>L_0</math> יש ספקטרום חיובי, התכונה שמבדילה את הצגות הסדרה הבדידה ההולומורפיות של SU(1,1), ההצגות אינן שייכות לסדרה הבדידה של החבורה המטאפלקטית. ואכן, קשיווארה וורן (1978) הבחינו שמקדמי המטריצה אינם ריבועיים-אינטגרביליים, אף שהחזקה השלישית שלהם אינטגרבילית.
+
+== המתנד ההרמוני ופונקציות הרמיט ==
+נתבונן בתת-המרחב הבא של <math>L^2(\mathbf R)</math>:
+:<math>\mathcal{H} = \left \{ f \in L^2(\mathbf{R}) \left | f(x)=p(x)e^{-\frac{x^2}{2}}, p(x) \in \mathbf{R}[x] \right. \right\}.</math>
+האופרטורים
+:<math>X =Q-iP={d\over dx} + x,\qquad Y =Q+iP =-{d\over dx} +x</math>
+פועלים על <math>\mathcal{H}</math>. <math>X</math> נקרא '''אופרטור ההשמדה''' ו-<math>Y</math> '''אופרטור היצירה'''. הם מקיימים
+:<math>\begin{align}
+X &= Y^* \\
+XY &= D +I, \qquad D=-{d^2\over dx^2} + x^2\\
+XY-YX &=2I \\
+XY^n-Y^nX &=2n Y^{n-1} \qquad (\text{באינדוקציה}).
+\end{align}</math>
+נגדיר את הפונקציות
+:<math>F_n(x) = Y^n e^{-\frac{x^2}{2}}.</math>
+נטען שהן הפונקציות העצמיות של המתנד ההרמוני <math>D</math>. כדי להוכיח זאת נשתמש ביחסי החילוף שלמעלה:
+:<math>\begin{align}
+DF_n &= D Y^nF_0 = (XY-I)Y^n F_0 =\left ( XY^{n+1} -Y^n \right) F_0 \\
+&=\left ( \left ((2n+2)Y^n + Y^{n+1}X \right )-Y^n \right) F_0 =\left ( (2n+1)Y^n + Y^{n+1}X \right) F_0 \\
+&= (2n+1)Y^nF_0 + Y^{n+1}X F_0 =(2n+1)F_n, \qquad (XF_0 =0).
+\end{align}</math>
+בהמשך,
+:<math>\|F_n\|^2_2=2^n n!\sqrt{\pi}.</math>
+זה ידוע עבור <math>n = 0</math>, ויחס החילוף שלמעלה נותן
+:<math>(F_n,F_n)= \left (XY^n F_0,Y^{n-1}F_0 \right )=2n (F_{n-1},F_{n-1}).</math>
+'''[[פולינומי הרמיט|פונקציית הרמיט]]''' ה-<math>n</math>-ית מוגדרת על ידי
+:<math>H_n(x)=\|F_n\|^{-1}F_n(x) =p_n(x) e^{-\frac{x^2}{2}},</math>
+ו-<math>p_n</math> נקרא [[פולינומי הרמיט|פולינום הרמיט]] ה-<math>n</math>-י.
+
+נגדיר
+:<math>A ={1\over\sqrt{2}}Y={1\over\sqrt{2}}\left(-{d\over dx} +x\right),\qquad A^* ={1\over\sqrt{2}}X={1\over\sqrt{2}}\left({d\over dx} +x\right).</math>
+לכן
+:<math>AA^*-A^*A=I.</math>{{הערה|עם ההגדרות כפי שהן כתובות (<math>A=Y/\sqrt2</math>, אופרטור היצירה) מתקבל <math>AA^*-A^*A=\tfrac12(YX-XY)=-I</math>, ולא <math>I</math>. כל ההמשך, כלומר <math>A=\partial/\partial z</math>, <math>A^*=z</math>, <math>D=2A^*A+I</math> ו-"<math>A</math> מוריד אנרגיה", מתאים להגדרה ההפוכה <math>A=X/\sqrt2</math> (השמדה) ו-<math>A^*=Y/\sqrt2</math> (יצירה). עם <math>A=Y/\sqrt2</math> מקבלים <math>2A^*A+I=D+2I</math>. הקוד שבסוף הערך מחשב את שתי האפשרויות.}}
+האופרטורים <math>P</math> ו-<math>Q</math>, או באופן שקול <math>A</math> ו-<math>A^*</math>, פועלים באופן אי-פריק על <math>\mathcal H</math>, בטיעון סטנדרטי. ואכן, תחת האיזומורפיזם האוניטרי עם מרחב פוק ההולומורפי, אפשר לזהות את <math>\mathcal H</math> עם <math>\mathbf C[z]</math>, מרחב הפולינומים ב-<math>z</math>, כאשר
+:<math>A= \frac{\partial}{\partial z},\qquad A^*=z.</math>
+אם תת-מרחב אינווריאנטי תחת <math>A</math> ו-<math>A^*</math> מכיל פולינום <math>p(z)</math> שונה מאפס, אז, כשמפעילים חזקה מתאימה של <math>A</math>, הוא מכיל קבוע שונה מאפס, וכשמפעילים אחר כך חזקות של <math>A^*</math>, הוא מכיל את כל ה-<math>z^n</math>.{{הערה|בערך האנגלי סדר הפעולות הפוך ("מפעילים חזקה של <math>A^*</math> ומקבלים קבוע"). עם <math>A=\partial/\partial z</math> ו-<math>A^*=z</math>, הגזירה <math>A</math> היא שמורידה פולינום לקבוע, והכפל ב-<math>z</math> הוא שבונה את כל המונומים. כאן התיקון נעשה בגוף הטקסט.}}
+
+תחת האיזומורפיזם, <math>F_n</math> נשלח לכפולה של <math>z^n</math>, והאופרטור <math>D</math> נתון על ידי
+:<math>D=2A^*A+I.</math>
+נגדיר
+:<math>L_0={1\over 2}\left( A^*A + {1\over 2}\right) ={1\over 2} \left( z{\partial\over\partial z} + {1\over 2}\right),</math>
+כך ש-
+:<math>L_0z^n={1\over 2}\left(n + {1\over 2}\right)z^n.</math>
+במינוח של הפיזיקה, <math>A</math> ו-<math>A^*</math> נותנים בוזון יחיד, ו-<math>L_0</math> הוא אופרטור האנרגיה. הוא לכסין עם ערכים עצמיים 1/2, 1, 3/2, ..., כל אחד מריבוי 1.{{הערה|מהנוסחה <math>L_0z^n=\tfrac12(n+\tfrac12)z^n</math> שבשורה הקודמת, הערכים העצמיים הם <math>\tfrac14,\tfrac34,\tfrac54,\dots</math> (<math>L_0=D/4</math>), ולא <math>\tfrac12,1,\tfrac32,\dots</math>. גם הנוסחה "<math>L_0=A^*A+1/2</math>" בהמשך הפסקה אינה מתיישבת עם ההגדרה. הטיעון עצמו (ספקטרום חיובי, כל ערך עצמי מריבוי 1) אינו תלוי בנרמול.}} הצגה כזאת נקראת '''הצגה עם אנרגיה חיובית'''.
+
+יתרה מזו,
+:<math>[L_0,A]=-{1\over 2}A,\qquad [L_0,A^*]={1\over 2} A^*,</math>
+כך שסוגר לי עם <math>L_0</math> מגדיר [[גזירה (אלגברה)|גזירה]] של אלגברת לי שנפרשת על ידי <math>A</math>, <math>A^*</math> ו-<math>I</math>. צירוף <math>L_0</math> נותן את ה[[מכפלה חצי ישרה|מכפלה החצי-ישרה]]. הגרסה האינפיניטסימלית של משפט סטון–פון נוימן קובעת שההצגה שלמעלה על <math>\mathbf C[z]</math> היא ההצגה האי-פריקה היחידה עם אנרגיה חיובית של אלגברת לי הזאת, עם <math>L_0 = A^*A + 1/2</math>. כי <math>A</math> מוריד אנרגיה ו-<math>A^*</math> מעלה אנרגיה. לכן כל וקטור <math>v</math> עם אנרגיה מינימלית מושמד על ידי <math>A</math>, והמודול ממוצה על ידי החזקות של <math>A^*</math> שמופעלות על <math>v</math>. לכן הוא מנה שונה מאפס של <math>\mathbf C[z]</math>, ולכן אפשר לזהות אותו עם <math>\mathbf C[z]</math> בזכות האי-פריקות.
+
+נגדיר
+:<math>L_{-1}={1\over 2}A^2,\qquad L_{1}={1\over 2} A^{*2},</math>
+כך ש-
+:<math>[L_{-1},A]=0,\quad [L_{-1},A^*]=A,\quad [L_1,A]=-A^*, \quad [L_1,A^*]=0.</math>
+האופרטורים האלה מקיימים
+:<math>[L_m,L_n]=(m-n)L_{m+n}</math>{{הערה|עם ההגדרות <math>L_{-1}=\tfrac12A^2=\tfrac12\partial_z^2</math>, <math>L_1=\tfrac12A^{*2}=\tfrac12z^2</math> ו-<math>L_0=\tfrac12(z\partial_z+\tfrac12)</math> מתקבל <math>[L_{-1},L_1]=+2L_0</math> ו-<math>[L_0,L_{-1}]=-L_{-1}</math>, כלומר <math>[L_m,L_n]=(n-m)L_{m+n}</math>, עם סימן הפוך. היחס כפי שהוא כתוב מתקיים אם מחליפים בין <math>L_1</math> ל-<math>L_{-1}</math> (או מחליפים את הסימן של כולם). הקוד שבסוף הערך בודק זאת על פולינום.}}
+ופועלים כגזירות על אלגברת לי שנפרשת על ידי <math>A</math>, <math>A^*</math> ו-<math>I</math>. אלה האופרטורים האינפיניטסימליים שמתאימים להצגה המטאפלקטית של SU(1,1).
+
+הפונקציות <math>F_n</math> מוגדרות על ידי
+:<math>F_n(x)= \left(x-{d\over dx}\right)^n e^{-\frac{x^2}{2}} = (-1)^ne^{\frac{x^2}{2}} {d^n\over dx^n} \left (e^{-x^2} \right) = \left (2^nx^n + \cdots \right )e^{-\frac{x^2}{2}}.</math>
+מכאן שפונקציות הרמיט הן הבסיס האורתונורמלי שמתקבל מהפעלת [[תהליך גרם-שמידט]] על הבסיס <math>x^n e^{-x^2/2}</math> של <math>\mathcal H</math>.
+
+השלמות של פונקציות הרמיט נובעת מכך שהתמרת ברגמן אוניטרית ושולחת את הבסיס האורתונורמלי <math>e_n(z)</math> של מרחב פוק ההולומורפי על <math>H_n(x)</math>.
+
+אופרטור החום של המתנד ההרמוני הוא האופרטור על <math>L^2(\mathbf R)</math> שמוגדר כאופרטור האלכסוני
+:<math>e^{-Dt}H_n=e^{-(2n+1)t}H_n.</math>
+הוא מתאים לגרעין החום שנתון על ידי '''נוסחת מהלר''':
+:<math>K_t(x,y)\equiv\sum_{n\ge 0} e^{-(2n+1)t}H_n(x)H_n(y)=(4\pi t)^{-{1\over 2}} \left({2t\over \sinh 2t}\right)^{1\over 2} \exp \left(-{1\over 4t} \left[{2t\over \tanh 2t}(x^2+y^2) - {2t\over \sinh 2t}(2xy)\right]\right).</math>
+זה נובע מהנוסחה
+:<math>\sum_{n\ge 0} s^n H_n(x)H_n(y)= {1\over \sqrt{\pi(1-s^2)}} \exp {4xys - (1+s^2)(x^2+y^2)\over 2(1-s^2)}.</math>
+כדי להוכיח את הנוסחה הזאת נשים לב שאם <math>s = \sigma^2</math>, אז לפי [[שארית של טור טיילור|נוסחת טיילור]]
+:<math>F_{\sigma,x}(z)\equiv \sum_{n\ge 0} \sigma^n e_n(z) H_n(x)= \pi^{-{1\over 4}} e^{\frac{x^2}{2}}\sum_{n\ge 0} {(-z\sigma)^n \over 2^{n/2} n!}{d^n e^{-x^2}\over dx^n} = \pi^{-\frac{1}{4}} \exp \left (-{x^2\over 2} +\sqrt{2} xz\sigma -{z^2\sigma^2\over 2} \right ).</math>{{הערה|בביטוי האמצעי בערך האנגלי כתוב <math>e^{-x^2/2}\sum (-z)^n\sigma^n(2^nn!)^{-1}\,d^ne^{x^2}/dx^n</math>; הביטוי הזה אינו שווה לאגף הימני. מההגדרה <math>H_n=(-1)^ne^{x^2/2}\frac{d^n}{dx^n}e^{-x^2}/(2^nn!\sqrt\pi)^{1/2}</math> מקבלים את הביטוי שכתוב כאן, וטיילור, <math>\sum_n\frac{(-w)^n}{n!}\frac{d^n}{dx^n}e^{-x^2}=e^{-(x-w)^2}</math> עם <math>w=z\sigma/\sqrt2</math>, נותן בדיוק את האגף הימני.}}
+לכן <math>F_{\sigma,x}</math> שייכת למרחב פוק ההולומורפי, ו-
+:<math>\sum_{n\ge 0} s^n H_n(x)H_n(y) = (F_{\sigma,x},F_{\sigma,y})_{\mathcal F},</math>
+מכפלה פנימית שאפשר לחשב ישירות.
+
+וינר (1933, עמ' 51–67) מוכיח את נוסחת מהלר ישירות, ומשתמש בטיעון קלאסי כדי להוכיח ש-
+:<math>\int K_t(x,y)f(y)\, dy</math>
+שואף ל-<math>f</math> ב-<math>L^2(\mathbf R)</math> כש-<math>t</math> יורד ל-0. זה מראה את השלמות של פונקציות הרמיט, וגם, מכיוון ש-
+:<math>\widehat{H_n}=(-i)^n H_n,</math>
+אפשר להשתמש בזה כדי לגזור את תכונות התמרת פורייה. יש שיטות יסודיות אחרות להוכחת השלמות של פונקציות הרמיט, למשל בעזרת [[טור פורייה|טורי פורייה]].
+
+== מרחבי סובולב ==
+'''מרחבי סובולב''' <math>H_s</math>, שנקראים לפעמים '''מרחבי הרמיט–סובולב''', מוגדרים כהשלמות של <math>\mathcal S</math> ביחס לנורמות
+:<math>\|f\|_{(s)}^2 = \sum_{n\ge 0} |a_n|^2 (1+2n)^s,</math>
+כאשר <math>f=\sum a_n H_n</math> הוא הפיתוח של <math>f</math> לפי פונקציות הרמיט. לכן
+:<math>\|f\|_{(s)}^2 = (D^s f,f), \qquad (f_1,f_2)_{(s)}=(D^s f_1,f_2).</math>
+מרחבי סובולב הם מרחבי הילברט. יתרה מזו, <math>H_s</math> ו-<math>H_{-s}</math> נמצאים בדואליות תחת הזיווג
+:<math>\langle f_1, f_2\rangle = \int f_1f_2 \, dx.</math>
+עבור <math>s \ge 0</math>,
+:<math>\|(aP +b Q)f\|_{(s)}\le (|a| + |b|) C_s \|f\|_{\left (s+{1\over 2} \right )}</math>
+עבור קבוע חיובי <math>C_s</math> כלשהו. ואכן, אפשר לבדוק אי-שוויון כזה עבור אופרטורי היצירה וההשמדה שפועלים על פונקציות הרמיט <math>H_n</math>, וזה גורר את האי-שוויון הכללי. עבור <math>s</math> כלשהו זה נובע מדואליות. כתוצאה, עבור פולינום ריבועי <math>R</math> ב-<math>P</math> וב-<math>Q</math>,
+:<math>\|Rf\|_{(s)}\le C'_s \|f\|_{(s+1)}.</math>
+
+אי-שוויון סובולב מתקיים עבור <math>f</math> ב-<math>H_s</math> עם <math>s > 1/2</math>:
+:<math>|f(x)|\le C_{s,k} \|f\|_{(s+k)} (1+x^2)^{-k}</math>
+לכל <math>k \ge 0</math>. ואכן, התוצאה עבור <math>k</math> כללי נובעת מהמקרה <math>k = 0</math>, כשמפעילים אותו על <math>Q^kf</math>. עבור <math>k = 0</math>, נוסחת ההיפוך של פורייה
+:<math>f(x) = {1\over \sqrt{2\pi}}\int_{-\infty}^\infty \widehat{f}(t) e^{itx}\, dt</math>
+גוררת
+:<math>|f(x)|\le C \left(\int \left |\widehat{f}(t) \right |^2 (1+t^2)^s\, dt\right)^{1\over 2}= C \left ( \left (I+Q^2 \right )^s \widehat{f}, \widehat{f} \right )^{1\over 2}\le C' \left \|\widehat{f} \right \|_{(s)} =C' \|f\|_{(s)}.</math>
+אם <math>s < t</math>, הצורה האלכסונית של <math>D</math> מראה שההכלה של <math>H_t</math> ב-<math>H_s</math> קומפקטית (הלמה של רליך).
+
+מאי-שוויון סובולב נובע שהחיתוך של המרחבים <math>H_s</math> הוא <math>\mathcal S</math>. הפונקציות ב-<math>\mathcal S</math> מאופיינות על ידי הדעיכה המהירה של מקדמי הרמיט שלהן <math>a_n</math>.
+
+טיעונים סטנדרטיים מראים שכל מרחב סובולב אינווריאנטי תחת האופרטורים <math>W(z)</math> ותחת החבורה המטאפלקטית. ואכן, מספיק לבדוק אינווריאנטיות כש-<math>g</math> קרוב מספיק לזהות. במקרה הזה
+:<math>gDg^{-1}=D + A,</math>
+כאשר <math>D + A</math> איזומורפיזם מ-<math>H_{t+2}</math> ל-<math>H_t</math>. מכאן ש-
+:<math>\|\pi(g)f\|^2_{(s)} = \left |((D+A)^sf,f) \right | \le \left \|(D+A)^sf \right \|_{(-s)}\cdot\|f\|_{(s)} \le C\|f\|_{(s)}^2.</math>
+אם <math>f\in H_s</math>, אז
+:<math>{d\over ds} U(s)f=iPU(s)f, \qquad {d\over dt}V(t) f=iQV(t)f,</math>
+כשהנגזרות נמצאות ב-<math>H_{s-1/2}</math>. באופן דומה, הנגזרות החלקיות מסדר כולל <math>k</math> של <math>U(s)V(t)f</math> נמצאות במרחבי סובולב מסדר <math>s - k/2</math>. כתוצאה, מונום ב-<math>P</math> וב-<math>Q</math> מסדר <math>2k</math>, כשמופעל על <math>f</math>, נמצא ב-<math>H_{s-k}</math>, ואפשר לבטא אותו כצירוף ליניארי של נגזרות חלקיות של <math>U(s)V(t)f</math> מסדר <math>\le 2k</math> שמוערכות ב-0.
+
+== וקטורים חלקים ==
+'''הווקטורים החלקים''' של יחסי החילוף של ויל הם הווקטורים <math>u</math> ב-<math>L^2(\mathbf R)</math> שעבורם ההעתקה
+:<math>\Phi(z)=W(z)u</math>
+חלקה. לפי [[משפט בנך-שטיינהאוס|עקרון החסימות במידה שווה]], זה שקול לדרישה שכל מקדם מטריצה <math>(W(z)u,v)</math> יהיה חלק.
+
+וקטור חלק אם ורק אם הוא ב-<math>\mathcal S</math>. התנאי מספיק באופן ברור. להכרחיות: החלקות גוררת שהנגזרות החלקיות של <math>W(z)u</math> נמצאות ב-<math>L^2(\mathbf R)</math>, ולכן גם <math>D^ku</math> לכל <math>k</math> חיובי. לכן <math>u</math> בחיתוך של ה-<math>H_k</math>, כלומר ב-<math>\mathcal S</math>. מכאן שווקטורים חלקים הם חלקים גם עבור החבורה המטאפלקטית. יתרה מזו, וקטור הוא ב-<math>\mathcal S</math> אם ורק אם הוא וקטור חלק עבור תת-חבורת הסיבובים של SU(1,1).
+
+== וקטורים אנליטיים ==
+אם <math>\Pi(t)</math> חבורה אוניטרית חד-פרמטרית, ועבור <math>f</math> ב-<math>\mathcal S</math>
+:<math> \Pi(f)=\int_{-\infty}^\infty f(t)\Pi(t)\, dt,</math>
+אז הווקטורים <math>\Pi(f)\xi</math> הם קבוצה צפופה של וקטורים חלקים עבור Π. ואכן, כשלוקחים
+:<math> f_\varepsilon(x)= {1\over \sqrt{2\pi \varepsilon}} e^{-x^2/2\varepsilon},</math>
+הווקטורים <math>v = \Pi(f_\varepsilon)\xi</math> מתכנסים ל-ξ כש-ε יורד ל-0, ו-
+:<math> \Phi(t)=\Pi(t)v</math>
+היא פונקציה אנליטית של <math>t</math> שמתרחבת ל[[פונקציה שלמה]] על '''C'''. הווקטור נקרא '''וקטור שלם''' עבור Π.
+
+אופרטור הגל שמתאים למתנד ההרמוני מוגדר על ידי
+:<math> \Pi(t) = e^{it\sqrt{D}}.</math>
+האופרטור אלכסוני, עם פונקציות הרמיט <math>H_n</math> כפונקציות עצמיות:
+:<math>\Pi(t) H_n = e^{i(2n+1)^{1\over 2} t} H_n.</math>
+מכיוון שהוא מתחלף עם <math>D</math>, הוא משמר את מרחבי סובולב. אפשר לכתוב את הווקטורים האנליטיים שנבנו למעלה במונחים של חצי-חבורת הרמיט:
+:<math>v=e^{-\varepsilon D}\xi.</math>
+העובדה ש-<math>v</math> הוא וקטור שלם עבור Π שקולה לתנאי הסכימות
+:<math> \sum_{n\ge 0} {r^n \|D^{n \over 2}v\|\over n!} < \infty</math>
+לכל <math>r > 0</math>. כל וקטור כזה הוא גם וקטור שלם עבור <math>U(s)V(t)</math>, כלומר ההעתקה
+:<math>F(s,t)=U(s)V(t)v</math>
+שמוגדרת על <math>\mathbf R^2</math> מתרחבת להעתקה אנליטית על <math>\mathbf C^2</math>. זה מצטמצם להערכת טור החזקות
+:<math>\left\|\sum_{m,n\ge 0} {1\over m! n!}z^m w^n P^m Q^n v\right\| \le C \sum_{k\ge 0} {(|z|+|w|)^k \over k!} \|D^{k\over 2} v\| <\infty.</math>
+לכן אלה קבוצה צפופה של וקטורים שלמים עבור <math>U(s)V(t)</math>; אפשר לבדוק זאת גם ישירות בעזרת נוסחת מהלר.
+
+מרחבי הווקטורים החלקים והשלמים עבור <math>U(s)V(t)</math> אינווריאנטיים, לפי ההגדרה, תחת הפעולה של החבורה המטאפלקטית ותחת חצי-חבורת הרמיט. נגדיר
+:<math> W(z,w)=e^{-izw/2} U(z)V(w)</math>
+כהמשכה האנליטית של האופרטורים <math>W(x,y)</math> מ-<math>\mathbf R^2</math> ל-<math>\mathbf C^2</math>, כך ש-
+:<math>e^{-izw/2}F(z,w)=W(z,w)v.</math>
+אז <math>W</math> משאיר את מרחב הווקטורים השלמים אינווריאנטי ומקיים
+:<math>W(z_1,w_1)W(z_2,w_2)= e^{i(z_1w_2-w_1z_2)} W(z_1+z_2,w_1+w_2).</math>
+יתרה מזו, עבור <math>g</math> ב-SL(2,'''R''')
+:<math>\pi(g) W(u)\pi(g)^*=W(gu),</math>
+בעזרת הפעולה הטבעית של SL(2,'''R''') על <math>\mathbf C^2</math>. באופן פורמלי,
+:<math>W(z,w)^*=W(-\overline{z},-\overline{w}).</math>
+
+== חצי-חבורת המתנד ==
+יש כיסוי כפול טבעי של חצי-החבורה <math>H</math> של אולשנסקי ושל הסגור שלה <math>\overline{H}</math>, שמרחיב את הכיסוי הכפול של SU(1,1) שמתאים לחבורה המטאפלקטית. הוא נתון על ידי זוגות <math>(g,\gamma)</math>, כאשר <math>g</math> איבר של <math>H</math> או של הסגור שלה,
+:<math>g=\begin{pmatrix} a & b \\ c & d\end{pmatrix},</math>
+ו-γ שורש ריבועי של <math>a</math>. בחירה כזאת קובעת ענף יחיד של
+:<math>\left(-\overline{b} z + \overline{d}\right)^{1\over 2}</math>
+עבור <math>|z| < 1</math>.
+
+האופרטורים האוניטריים <math>\pi(g)</math> עבור <math>g</math> ב-SL(2,'''R''') מקיימים
+:<math> \pi(g) W(u) =W(g\cdot u) \pi(g), \qquad \pi(g)^*W(u) =W(g^{-1}\cdot u)\pi(g)^*</math>
+עבור <math>u</math> ב-<math>\mathbf C^2</math>.
+
+איבר <math>g</math> של הקומפלקסיפיקציה SL(2,'''C''') נקרא ''ניתן למימוש'' אם יש אופרטור חסום <math>T</math> כך שהוא והצמוד שלו משאירים את מרחב הווקטורים השלמים של <math>W</math> אינווריאנטי, לשניהם יש תמונה צפופה, והם מקיימים את יחסי הקו-וריאנטיות
+:<math> T W(u) =W(g\cdot u) T, \qquad T^* W(u) =W(g^{\dagger}\cdot u)T^*</math>
+עבור <math>u</math> ב-<math>\mathbf C^2</math>. האופרטור המממש <math>T</math> נקבע ביחידות עד כדי כפל בסקלר שונה מאפס.
+
+האיברים הניתנים למימוש מהווים חצי-חבורה שמכילה את SL(2,'''R'''). מכיוון שלהצגה יש אנרגיה חיובית, האופרטורים החסומים, הקומפקטיים והצמודים לעצמם
+:<math>S_0(t)=e^{-tL_0}</math>
+עבור <math>t > 0</math> מממשים את איברי החבורה ב-<math>\exp C_1</math>. מכאן שכל האיברים של חצי-החבורה של אולשנסקי ושל הסגור שלה ניתנים למימוש. המקסימליות של חצי-החבורה של אולשנסקי גוררת שאין איברים אחרים של SL(2,'''C''') שניתנים למימוש. אחרת, כל איבר של SL(2,'''C''') היה ניתן למימוש על ידי אופרטור חסום, בסתירה לכך שהאופרטורים <math>S_0(t)</math> אינם הפיכים עבור <math>t > 0</math>.
+
+בהצגת שרדינגר, האופרטורים <math>S_0(t)</math> עבור <math>t > 0</math> נתונים על ידי נוסחת מהלר. הם אופרטורי כיווץ, חיוביים, ושייכים לכל מחלקת שאטן. יתרה מזו, הם משאירים כל אחד ממרחבי סובולב אינווריאנטי. אותה נוסחה נכונה עבור <math>\Re\, t > 0</math> בהמשכה אנליטית.
+
+אפשר לראות ישירות במודל פוק שאפשר לבחור את האופרטורים המממשים כך שיגדירו הצגה רגילה של הכיסוי הכפול של <math>H</math> שנבנה למעלה. חצי-החבורה המתאימה של אופרטורי כיווץ נקראת '''חצי-חבורת המתנד'''. '''חצי-חבורת המתנד המורחבת''' מתקבלת כשלוקחים את המכפלה החצי-ישרה עם האופרטורים <math>W(u)</math>. האופרטורים האלה שייכים לכל מחלקת שאטן ומשאירים אינווריאנטיים את מרחבי סובולב ואת מרחב הווקטורים השלמים של <math>W</math>.
+
+הפירוק
+:<math>\overline{H} = G\cdot \exp \overline{C}</math>
+מתאים ברמת האופרטורים ל[[פירוק פולרי|פירוק הפולרי]] של אופרטורים חסומים. יתרה מזו, מכיוון שכל מטריצה ב-<math>H</math> צמודה למטריצה אלכסונית על ידי איברים של <math>H</math> או של <math>H^{-1}</math>, כל אופרטור בחצי-חבורת המתנד דומה-כמעט (quasi-similar) לאופרטור <math>S_0(t)</math> עם <math>\Re t > 0</math>. בפרט, יש לו אותו ספקטרום, שמורכב מערכים עצמיים פשוטים.
+
+במודל פוק, אם האיבר <math>g</math> של חצי-החבורה <math>H</math> של אולשנסקי מתאים למטריצה
+:<math>\begin{pmatrix} a & b \\ c & d\end{pmatrix},</math>
+האופרטור המתאים נתון על ידי
+:<math>\pi(g,\gamma)f(w) = {1\over \pi}\iint_{\mathbf C} K(w,\overline{z}) f(z) e^{-|z|^2}\,dxdy,\qquad K(w,z)=\gamma^{-1} \cdot \exp\,{1\over 2a}(c z^2 + 2wz - b w^2),</math>
+ו-γ שורש ריבועי של <math>a</math>. האופרטורים <math>\pi(g,\gamma)</math> עבור <math>g</math> בחצי-החבורה <math>H</math> הם בדיוק אלה שהם אופרטורי הילברט–שמידט ומתאימים לגרעינים מהצורה
+:<math>K(w,z)=C\cdot \exp\,{1\over 2}(p z^2 + 2qwz + r w^2),</math>
+שעבורם ל[[מטריצה סימטרית|מטריצה הסימטרית]] המרוכבת
+:<math>\begin{pmatrix} p& q \\ q & r\end{pmatrix}</math>
+יש [[נורמה של אופרטור|נורמת אופרטור]] קטנה ממש מ-1. האופרטורים בחצי-חבורת המתנד המורחבת נתונים על ידי ביטויים דומים, עם איברים ליניאריים נוספים ב-<math>z</math> וב-<math>w</math> במעריך.
+
+במודל הדיסק של שני הרכיבים האי-פריקים של ההצגה המטאפלקטית, האופרטורים המתאימים נתונים על ידי
+:<math>\pi_\pm(g)F_\pm(z)= (-\overline{b} z + \overline{d})^{-1\pm 1/2} F_\pm\left({\overline{a} z -\overline{c}\over -\overline{b} z + \overline{d}}\right).</math>
+
+אפשר גם לתת נוסחה מפורשת לאופרטורי הכיווץ שמתאימים ל-<math>g</math> ב-<math>H</math> בהצגת שרדינגר. בעזרת הנוסחה הזאת הגדיר האו (1988) את חצי-חבורת המתנד, כמשפחה מפורשת של אופרטורים על <math>L^2(\mathbf R)</math>. ואכן, נתבונן בחצי המישור העליון של זיגל, שמורכב מהמטריצות הסימטריות המרוכבות מסדר 2×2 עם חלק ממשי חיובי מוגדר,
+:<math>Z=\begin{pmatrix}A & B \\ B & D\end{pmatrix},</math>
+ונגדיר את הגרעין
+:<math>K_Z(x,y)=e^{-(Ax^2 +2B xy +Dy^2)}</math>
+עם האופרטור המתאים
+:<math>T_Zf(x)=\int_{-\infty}^\infty K_Z(x,y)f(y)\, dy</math>
+עבור <math>f</math> ב-<math>L^2(\mathbf R)</math>. אז חישוב ישיר נותן
+:<math>T_{Z_1}T_{Z_2}=(D_1+A_2)^{-1/2}T_{Z_3},</math>{{הערה|האינטגרל הגאוסי <math>\int e^{-(D_1+A_2)y^2+\dots}dy</math> נותן גם גורם <math>\sqrt\pi</math>: הנוסחה הנכונה היא <math>T_{Z_1}T_{Z_2}=\sqrt\pi\,(D_1+A_2)^{-1/2}T_{Z_3}</math>, עם אותה <math>Z_3</math>. הקוד שבסוף הערך מחשב את היחס בין הגרעינים ומקבל בדיוק <math>\sqrt\pi(D_1+A_2)^{-1/2}</math>. בבחירת הנרמול <math>S_Z=B^{1/2}T_Z</math> שבהמשך, הגורם הזה משנה רק את הקבוע.}}
+כאשר
+:<math>Z_3=\begin{pmatrix} A_1 -B_1^2(D_1+A_2)^{-1} &-B_1B_2(D_1+A_2)^{-1} \\-B_1B_2(D_1+A_2)^{-1} & D_2 -B_2^2(D_1+A_2)^{-1}\end{pmatrix}.</math>
+יתרה מזו,
+:<math>T_Z^*= T_{Z^+},\qquad Z^+=\begin{pmatrix} \overline{D} & \overline{B} \\ \overline{B} & \overline{A}\end{pmatrix}.</math>
+לפי נוסחת מהלר, עבור <math>\Re\, t > 0</math>
+:<math>e^{-t(P^2+Q^2)} = (\mathrm{cosech}\, 2t)^{1\over 2}\cdot T_{Z(t)},\qquad Z(t)=\begin{pmatrix} \coth 2t & -\mathrm{ cosech}\, 2t \\ -\mathrm{ cosech}\, 2t & \coth 2t\end{pmatrix}.</math>{{הערה|השוואה עם נוסחת מהלר שבפרק על פונקציות הרמיט (שם <math>K_t=(2\pi\sinh2t)^{-1/2}\exp\left(-\tfrac12\coth2t\,(x^2+y^2)+\mathrm{cosech}\,2t\,xy\right)</math>) מראה שהכניסות של <math>Z(t)</math> צריכות להיות <math>\tfrac12\coth2t</math> ו-<math>-\tfrac12\mathrm{cosech}\,2t</math>, והקבוע צריך להיות <math>(2\pi)^{-1/2}(\mathrm{cosech}\,2t)^{1/2}</math>. כלומר <math>e^{-t(P^2+Q^2)}=(2\pi)^{-1/2}(\mathrm{cosech}\,2t)^{1/2}\,T_{Z(t)/2}</math>; הקוד בודק את השוויון הזה מול הסכום הספקטרלי.}}
+חצי-חבורת המתנד מתקבלת כשלוקחים רק מטריצות עם <math>B \ne 0</math>. מהנאמר למעלה, התנאי הזה סגור להרכבה. אפשר להגדיר אופרטור מנורמל על ידי
+:<math>S_Z=B^{1\over 2}\cdot T_Z.</math>
+בחירת השורש הריבועי קובעת כיסוי כפול. במקרה הזה <math>S_Z</math> מתאים לאיבר
+:<math>g=\begin{pmatrix} -DB^{-1} & DAB^{-1}-B \\ B^{-1} & -AB^{-1}\end{pmatrix}</math>
+של חצי-החבורה <math>H</math> של אולשנסקי. יתרה מזו, <math>S_Z</math> הוא כיווץ ממש: <math> \|S_Z\|<1</math>. נובע גם ש-
+:<math>S_{Z_1} S_{Z_2} =\pm S_{Z_3}.</math>
+
+== חשבון ויל ==
+עבור פונקציה <math>a(x,y)</math> על <math>\mathbf R^2 = \mathbf C</math> נגדיר
+:<math>\psi(a)={1\over 2\pi}\int\widehat{a}(x,y) W(x,y)\, dx dy.</math>
+אז
+:<math>\psi(a)f(x) =\int K(x,y)f(y)\, dy,\qquad K(x,y)=\int a \left(t, {x+y\over 2}\right)e^{i(x-y)t}\, dt.</math>
+כשמגדירים באופן כללי
+:<math> W(F)={1\over 2\pi} \int F(z)W(z)\,dxdy,</math>
+המכפלה של שני אופרטורים כאלה נתונה על ידי הנוסחה
+:<math>W(F)W(G)=W(F\star G),</math>
+כאשר ה[[קונבולוציה]] המעוותת, או מכפלת מויאל, נתונה על ידי
+:<math>F\star G(z)={1\over 2\pi} \int F(z_1)G(z_2-z_1) e^{i(x_1y_2-y_1x_2)}\, dx_1dy_1.</math>
+אופרטורי ההחלקה מתאימים ל-<math>W(F)</math> או ל-<math>\psi(a)</math> עם <math>F</math> או <math>a</math> פונקציות שוורץ על <math>\mathbf R^2</math>. לאופרטורים <math>T</math> המתאימים יש גרעינים שהם פונקציות שוורץ. הם שולחים כל מרחב סובולב לתוך פונקציות שוורץ. יתרה מזו, כל אופרטור חסום על <math>L^2(\mathbf R)</math> עם התכונה הזאת הוא מהצורה הזאת.
+
+עבור האופרטורים <math>\psi(a)</math>, מכפלת מויאל מתורגמת ל'''חשבון הסמלים של ויל'''. ואכן, אם להתמרות פורייה של <math>a</math> ושל <math>b</math> יש תומך קומפקטי, אז
+:<math>\psi(a)\psi(b) =\psi(a\circ b),</math>
+כאשר
+:<math>a\circ b= \sum_{n\ge 0} {i^n\over n!} \left({\partial^2\over \partial x_1\partial y_2} -{\partial^2\over \partial y_1\partial x_2}\right)^n a\otimes b\,\Big|_{\text{אלכסון}}.</math>
+זה נובע מכך שבמקרה הזה <math>b</math> חייבת להתרחב לפונקציה שלמה על <math>\mathbf C^2</math>, לפי משפט פיילי–וינר.
+
+אפשר להרחיב את החשבון הזה למחלקה רחבה של סמלים, אבל המקרה הפשוט ביותר מתאים לקונבולוציה עם מחלקה של פונקציות או התפלגויות שכולן מהצורה <math>T + S</math>, כאשר <math>T</math> התפלגות עם תומך קומפקטי ש[[תומך (מתמטיקה)|התומך הסינגולרי]] שלה מרוכז ב-0, ו-<math>S</math> פונקציית שוורץ. המחלקה הזאת מכילה את האופרטורים <math>P</math> ו-<math>Q</math>, וגם את <math>D^{1/2}</math> ואת <math>D^{-1/2}</math>, כאשר <math>D</math> המתנד ההרמוני.
+
+הסמלים מסדר <math>m</math>, <math>S^m</math>, הם הפונקציות החלקות <math>a</math> שמקיימות
+:<math>|\partial^\alpha a(z)| \le C_\alpha (1+|z|)^{m-|\alpha|}</math>
+לכל α, ו-<math>\Psi^m</math> מורכבת מכל האופרטורים <math>\psi(a)</math> עבור <math>a</math> כאלה. אם <math>a</math> ב-<math>S^m</math> ו-χ פונקציה חלקה עם תומך קומפקטי ששווה ל-1 ליד 0, אז
+:<math>\widehat{a} =\chi \widehat{a} + (1-\chi)\widehat{a}=T+S,</math>
+עם <math>T</math> ו-<math>S</math> כמו למעלה. האופרטורים האלה משמרים את פונקציות שוורץ ומקיימים
+:<math>\Psi^m\cdot \Psi^n \subseteq \Psi^{m+n},\qquad [\Psi^m,\Psi^n]\subseteq \Psi^{m+n-2}.</math>{{הערה|בערך האנגלי כתוב <math>\Psi^m\cdot\Psi^m\subseteq\Psi^{m+n}</math>, טעות דפוס.}}
+האופרטורים <math>P</math> ו-<math>Q</math> ב-<math>\Psi^1</math>, ו-<math>D</math> ב-<math>\Psi^2</math>.
+
+'''תכונות:'''
+* סמל מסדר אפס מגדיר אופרטור חסום על <math>L^2(\mathbf R)</math>.
+* <math>D^{-1}</math> ב-<math>\Psi^{-2}</math>.
+* אם <math>R = R^*</math> אופרטור החלקה, אז ל-<math>D + R</math> יש מערכת שלמה של וקטורים עצמיים <math>f_n</math> ב-<math>\mathcal{S}</math> עם <math>(D + R)f_n = \lambda_nf_n</math>, ו-<math>\lambda_n</math> שואף לאינסוף כש-<math>n</math> שואף לאינסוף.
+* <math>D^{1/2}</math> ב-<math>\Psi^1</math>, ולכן <math>D^{-1/2}</math> ב-<math>\Psi^{-1}</math>, כי <math>D^{-1/2} = D^{1/2}\cdot D^{-1}</math>.
+* <math>\Psi^{-1}</math> מורכבת מאופרטורים קומפקטיים, <math>\Psi^{-s}</math> מורכבת מאופרטורים ממחלקת העקבה עבור <math>s > 1</math>, ו-<math>\Psi^k</math> שולחת את <math>H_m</math> לתוך <math>H_{m-k}</math>.
+* <math>\mathrm{Tr}\, \psi(a) = \int a.</math>
+
+ההוכחה של החסימות אצל האו (1980) פשוטה במיוחד: אם
+:<math>T_{a,b} v=(v,b)a,</math>
+אז
+:<math>T_{W(z)a,b}=e^{|z|^2/2} [W(z) T_{a,E_0}W(z)^{-1}T_{E_0,b}],</math>
+כאשר לאופרטור שבסוגריים יש נורמה קטנה מ-<math>\|a\|\cdot \|b\|</math>. לכן, אם התומך של <math>F</math> מוכל ב-<math>|z| \le R</math>, אז
+:<math>\|W(F)\| \le e^{R^2/2}\|\widehat{F}\|_\infty.</math>
+את התכונה של <math>D^{-1}</math> מוכיחים כשלוקחים
+:<math>S=\psi(a),\qquad a(z)={1\over |z|^2 +1}.</math>
+אז <math>R = I - DS</math> ב-<math>\Psi^{-1}</math>, כך ש-
+:<math>A\sim S + SR +SR^2 + \cdots</math>
+ב-<math>\Psi^{-2}</math>, ו-<math>T = DA - I</math> אופרטור החלקה. לכן
+:<math> D^{-1}= A - D^{-1}T</math>
+ב-<math>\Psi^{-2}</math>, כי <math>D^{-1}T</math> אופרטור החלקה. את התכונה של <math>D^{1/2}</math> מוכיחים באופן דומה, על ידי בניית <math>B</math> ב-<math>\Psi^{1/2}</math> עם סמל ממשי כך ש-<math>D - B^4</math> אופרטור החלקה. בעזרת החשבון הפונקציונלי ההולומורפי אפשר לבדוק ש-<math>D^{1/2} - B^2</math> אופרטור החלקה.
+
+האו (1980) השתמש בתוצאת החסימות שלמעלה כדי להוכיח את האי-שוויון הכללי יותר של אלברטו קלדרון ורמי ויינקור עבור אופרטורים פסאודו-דיפרנציאליים. הוכחה אחרת, שתקפה באופן כללי יותר עבור אופרטורים אינטגרליים של פורייה, נתן האו (1988). הוא הראה שאפשר לבטא אופרטורים כאלה כאינטגרלים על חצי-חבורת המתנד, ואז להעריך אותם בעזרת הלמה של קוטלר–שטיין.
+
+== יישומים והכללות ==
+=== התורה לחבורות אבליות סופיות ===
+וייל (1964) הבחין שהפורמליזם של משפט סטון–פון נוימן ושל הצגת המתנד של החבורה הסימפלקטית מתרחב מהממשיים '''R''' לכל חבורה אבלית קומפקטית מקומית. דוגמה פשוטה במיוחד נותנות [[חבורה אבלית|חבורות אבליות סופיות]], שבהן ההוכחות הן יסודיות, או פישוטים של ההוכחות עבור '''R'''.
+
+תהי <math>A</math> חבורה אבלית סופית, שנכתבת בכתיב חיבורי, ותהי <math>Q</math> [[תבנית ריבועית]] לא מנוונת על <math>A</math> עם ערכים ב-'''T''' (מעגל היחידה). לכן
+:<math>(a,b)=Q(a)Q(b)Q(a+b)^{-1}</math>
+היא תבנית ביליניארית סימטרית לא מנוונת על <math>A</math>, ולכן מאפשרת זיהוי בין <math>A</math> לבין [[דואליות פונטריאגין|החבורה הדואלית]] שלה <math>A^* = \operatorname{Hom}(A, \mathbf T)</math>.
+
+יהי <math>V=\ell^2(A)</math> מרחב הפונקציות המרוכבות על <math>A</math>, עם המכפלה הפנימית
+:<math>(f,g)=\sum_{x\in A} f(x)\overline{g(x)}.</math>
+נגדיר אופרטורים על <math>V</math> על ידי
+:<math>U(x) f(t)= f(t-x),\qquad V(y)f(t)=(y,t) f(t)</math>
+עבור <math>x, y</math> ב-<math>A</math>. אז <math>U(x)</math> ו-<math>V(y)</math> הצגות אוניטריות של <math>A</math> על <math>V</math> שמקיימות את יחסי החילוף
+:<math>U(x)V(y)=(x,y) V(y) U(x).</math>
+הפעולה הזאת אי-פריקה, והיא ההצגה האי-פריקה היחידה של היחסים האלה.
+
+תהי <math>G = A \times A</math>, ועבור <math>z = (x, y)</math> ב-<math>G</math> נגדיר
+:<math>W(z)=U(x)V(y).</math>
+אז
+:<math>W(z_1)W(z_2)= B(z_1,z_2) W(z_2)W(z_1),\qquad B(z_1,z_2)=(x_1,y_2)(x_2,y_1)^{-1},</math>
+תבנית ביליניארית מתחלפת לא מנוונת על <math>G</math>. תוצאת היחידות שלמעלה גוררת שאם <math>W'(z)</math> משפחה אחרת של אופרטורים אוניטריים שנותנת הצגה פרויקטיבית של <math>G</math> כך ש-
+:<math>W'(z_1)W'(z_2)= B(z_1,z_2) W'(z_2)W'(z_1),</math>
+אז יש אופרטור אוניטרי <math>U</math>, יחיד עד כדי פאזה, כך ש-
+:<math>W'(z)=\lambda(z) UW(z)U^*</math>
+עבור <math>\lambda(z)</math> כלשהו ב-'''T'''. בפרט, אם <math>g</math> אוטומורפיזם של <math>G</math> שמשמר את <math>B</math>, יש אופרטור אוניטרי <math>\pi(g)</math>, יחיד במהותו, כך ש-
+:<math>W(gz)=\lambda_g(z)\pi(g) W(z)\pi(g)^*.</math>
+חבורת כל האוטומורפיזמים האלה נקראת החבורה הסימפלקטית של <math>B</math>, ו-π נותנת הצגה פרויקטיבית שלה על <math>V</math>.
+
+החבורה <math>\operatorname{SL}(2,\mathbf Z)</math> פועלת באופן טבעי על <math>G = A \times A</math> באוטומורפיזמים סימפלקטיים. היא נוצרת על ידי המטריצות
+:<math>S=\begin{pmatrix} 0 & 1 \\ -1 & 0\end{pmatrix},\qquad R=\begin{pmatrix} 1 & 0 \\ 1 & 1\end{pmatrix}.</math>
+אם <math>Z = -I</math>, אז <math>Z</math> מרכזי, ו-
+:<math>S^2=Z,\qquad (SR)^3 =Z,\qquad Z^2 =I.</math>
+האוטומורפיזמים האלה של <math>G</math> ממומשים על <math>V</math> על ידי האופרטורים הבאים:
+:<math>\begin{align}
+\pi(S)f(t) &= |A|^{-\frac{1}{2}} \sum_{x\in A} (-x,t)f(x) \qquad (\text{התמרת פורייה של } A), \\
+\pi(Z)f(t) &= f(-t), \\
+\pi(R)f(t) &= Q(t)^{-1} f(t).
+\end{align}</math>
+מכאן ש-
+:<math>(\pi(S)\pi(R))^3 =\mu \pi(Z),</math>
+כאשר μ ב-'''T'''. חישוב ישיר מראה ש-μ נתון על ידי [[סכום גאוס]]
+:<math>\mu=|A|^{-\frac{1}{2}} \sum_{x\in A} Q(x).</math>{{הערה|עם האופרטורים בדיוק כפי שהם מוגדרים כאן (בפרט <math>\pi(R)f=Q^{-1}f</math>), הקבוע שמתקבל הוא הצמוד המרוכב <math>\overline\mu=|A|^{-1/2}\sum_x\overline{Q(x)}</math>. ההבדל נראה רק כשסכום גאוס אינו ממשי. הקוד שבסוף הערך מחשב את <math>(\pi(S)\pi(R))^3</math> עבור <math>A=\mathbf Z/N</math> ו-<math>Q(x)=e^{2\pi icx^2/N}</math>: עבור <math>N=5</math> (<math>\mu=1</math>) אין הבדל, אבל עבור <math>N=7,\,c=3</math> מתקבל <math>i=\overline\mu</math>, כש-<math>\mu=-i</math>. עם <math>\pi(R)f=Qf</math> הקבוע הוא <math>\mu</math> עצמו.}}
+
+=== חוקי הטרנספורמציה של פונקציות תטא ===
+החבורה המטאפלקטית הוגדרה כחבורה
+:<math>\operatorname{Mp}(2,\mathbf R)= \left \{ \left ( \left. \begin{pmatrix} a & b \\ c & d\end{pmatrix},G \right ) \right | G(\tau)^2=c\tau +d, \tau \in \mathbf{H} \right \}.</math>
+המצב הקוהרנטי
+:<math>f_\tau(x) = e^{\frac{1}{2}i\tau x^2}</math>
+מגדיר העתקה הולומורפית של '''H''' לתוך <math>L^2(\mathbf R)</math>, שמקיימת
+:<math>\pi((g^t)^{-1})f_\tau= (c\tau+d)^{-\frac{1}{2}}f_{g\tau}.</math>
+למעשה זו העתקה הולומורפית לתוך כל מרחב סובולב <math>H_k</math>, ולכן גם לתוך <math>H_{\infty} =\mathcal{S}</math>.
+
+מצד שני, ב-<math>H_{-\infty} = \mathcal{S}'</math> (ולמעשה ב-<math>H_{-1}</math>) יש מרחב סופי-ממדי של התפלגויות שאינווריאנטי תחת <math>\operatorname{SL}(2,\mathbf Z)</math> ואיזומורפי להצגת המתנד ה-<math>N</math>-ממדית על <math>\ell^2(A)</math>, כאשר <math>A = \mathbf Z/N\mathbf Z</math>.
+
+ואכן, יהי <math>m > 0</math>, ונסמן <math>N = 2m</math>. יהי
+:<math>M=\sqrt{2\pi m}\cdot\mathbf{Z}.</math>
+האופרטורים <math>U(x)</math>, <math>V(y)</math> עם <math>x</math> ו-<math>y</math> ב-<math>M</math> כולם מתחלפים, ויש להם תת-מרחב סופי-ממדי של וקטורים קבועים, שמורכב מההתפלגויות
+:<math>\Psi_{b}=\sum_{x\in M} \delta_{x+b}</math>
+עם <math>b</math> ב-<math>M_1</math>, כאשר
+:<math>M_1 ={1\over 2m}M \supset M.</math>
+הסכום שמגדיר את <math>\Psi_b</math> מתכנס ב-<math>H_{-1} \subset \mathcal{S}'</math>, ותלוי רק במחלקה של <math>b</math> ב-<math>M_1/M</math>. מצד שני, האופרטורים <math>U(x)</math> ו-<math>V(y)</math> עם <math>x, y</math> ב-<math>M_1</math> מתחלפים עם כל האופרטורים המתאימים עבור <math>M</math>. לכן <math>M_1</math> משאירה אינווריאנטי את תת-המרחב <math>V_0</math> שנפרש על ידי ה-<math>\Psi_b</math>. לכן החבורה <math>A = M_1</math> פועלת על <math>V_0</math>. אפשר לזהות מיד את הפעולה הזאת עם הפעולה על <math>V</math> בהצגת המתנד ה-<math>N</math>-ממדית שמתאימה ל-<math>A</math>, כי
+:<math>U(b)\Psi_{b'} =\Psi_{b+b'},\qquad V(b)\Psi_{b'}=e^{-imbb'} \Psi_{b'}.</math>
+מכיוון שהאופרטורים <math>\pi(R)</math> ו-<math>\pi(S)</math> מנרמלים את שתי קבוצות האופרטורים <math>U</math> ו-<math>V</math> שמתאימות ל-<math>M</math> ול-<math>M_1</math>, נובע שהם משאירים את <math>V_0</math> אינווריאנטי, ועל <math>V_0</math> הם חייבים להיות כפולות בקבוע של האופרטורים שמתאימים להצגת המתנד של <math>A</math>. למעשה הם מתלכדים. עבור <math>R</math> זה נובע מיד מההגדרות, שמראות ש-
+:<math>R(\Psi_b) = e^{\pi imb^2} \Psi_b.</math>
+עבור <math>S</math> זה נובע מנוסחת הסכימה של פואסון ומתכונות החילוף עם האופרטורים <math>U(x)</math> ו-<math>V(y)</math>. נוסחת הסכימה של פואסון מוכחת באופן קלאסי כך.
+
+עבור <math>a > 0</math> ו-<math>f</math> ב-<math>\mathcal{S}</math> נגדיר
+:<math>F(t)=\sum_{n\in \mathbf Z} f(t+na).</math>
+<math>F</math> פונקציה חלקה על '''R''' עם מחזור <math>a</math>: <math>F(t+a)=F(t)</math>. תורת [[טור פורייה|טורי פורייה]] מראה ש-
+:<math>F(0)= \sum_{n\in \mathbf{Z}} c_n,</math>
+כשהסכום מתכנס בהחלט ומקדמי פורייה הם
+:<math>c_n = a^{-1} \int_0^a F(t) e^{-\frac{2\pi int}{a}}\, dt= a^{-1} \int_{-\infty}^\infty f(t) e^{-\frac{2\pi int}{a}}\, dt={\sqrt{2\pi}\over a} \widehat{f} \left (\tfrac{2\pi n}{a} \right).</math>
+לכן
+:<math>\sum_{n\in \mathbf{Z}} f(na)= \frac{\sqrt{2\pi}}{a} \sum_{n\in \mathbf{Z}} \widehat{f} \left (\tfrac{2\pi n}{a} \right ),</math>
+נוסחת הסכימה הרגילה של פואסון. הנוסחה הזאת מראה ש-<math>S</math> פועל כך:
+:<math>S(\Psi_b)=(2m)^{-\frac{1}{2}} \sum_{b'\in M_1/M} e^{- i m bb'} \Psi_{b'},</math>
+ולכן מתלכד בדיוק עם הנוסחה של הצגת המתנד על <math>A</math>.
+
+כשמזהים את <math>A</math> עם <math>\mathbf Z/2m\mathbf Z</math>, כך שלמספר שלם <math>n</math> מודולו <math>2m</math> מתאים
+:<math>b(n)=\frac{\sqrt{2\pi}\, n}{2m},</math>
+אפשר להגדיר את פונקציות התטא ישירות כמקדמי מטריצה:
+:<math>\Theta_{n,m}(\tau,z)=(W(z)f_\tau,\Psi_{b(n)}).</math>
+עבור τ ב-'''H''' ו-<math>z</math> ב-'''C''' נסמן
+:<math>q=e^{2\pi i \tau},\qquad u=e^{\pi iz},</math>
+כך ש-<math>|q| < 1</math>. פונקציות התטא מתלכדות עם הנוסחאות הקלאסיות הסטנדרטיות לפונקציות התטא של יעקובי–רימן:
+:<math>\Theta_{n,m} (\tau,z) = \sum_{k\in \frac{n}{2m} + \mathbf{Z}} q^{mk^2} u^{2mk}.</math>
+לפי ההגדרה הן פונקציות הולומורפיות על <math>\mathbf H \times \mathbf C</math>. תכונות הקו-וריאנטיות של הפונקציה <math>f_\tau</math> ושל ההתפלגות <math>\Psi_b</math> מובילות מיד לחוקי הטרנספורמציה הבאים:
+:<math>\begin{align}
+\Theta_{n,m}(\tau, z + a) &= \Theta_{n,m}(\tau,z), && a \in \mathbf{Z} \\
+\Theta_{n,m}(\tau, z+b\tau) &= q^{-b^2} u^{-b}\Theta_{n,m}(\tau,z), && b \in \mathbf{Z} \\
+\Theta_{n,m}(\tau + 1, z) &= e^{\frac{\pi i n^2}{m}} \Theta_{n,m}(\tau,z) \\
+\Theta_{n,m}\left(-\tfrac{1}{\tau},\tfrac{z}{\tau}\right) &= \tau^{\frac{1}{2}}e^{-\frac{i\pi}{8}} (2m)^{-\frac{1}{2}} \sum_{n'\in \mathbf{Z}/2m\mathbf{Z}} e^{-\frac{\pi inn'}{m}} \Theta_{n',m}(\tau,z).
+\end{align}</math>{{הערה|ארבעת החוקים כפי שהם מופיעים בערך האנגלי אינם נכונים עבור הנוסחה <math>\Theta_{n,m}=\sum_{k\in n/2m+\mathbf Z}q^{mk^2}u^{2mk}</math> שבשורה הקודמת. החוקים הנכונים, שהקוד שבסוף הערך בודק מספרית (עבור <math>m=3</math>, <math>n=1,2</math>), הם:
+:<math>\Theta_{n,m}(\tau,z+a)=e^{\pi ina}\,\Theta_{n,m}(\tau,z)</math> (לכן השוויון בלי גורם נכון רק כש-<math>na</math> זוגי);
+:<math>\Theta_{n,m}(\tau,z+2b\tau)=q^{-mb^2}u^{-2mb}\,\Theta_{n,m}(\tau,z)</math> (הזזה ב-<math>\tau</math> בלבד מעבירה את <math>n</math> ל-<math>n+m</math>: <math>\Theta_{n,m}(\tau,z+\tau)=q^{-m/4}u^{-m}\Theta_{n+m,m}(\tau,z)</math>);
+:<math>\Theta_{n,m}(\tau+1,z)=e^{\pi in^2/2m}\,\Theta_{n,m}(\tau,z)</math>;
+:<math>\Theta_{n,m}\left(-\tfrac1\tau,\tfrac z\tau\right)=\left(\tfrac{-i\tau}{2m}\right)^{1/2}e^{\pi imz^2/2\tau}\sum_{n'\in\mathbf Z/2m\mathbf Z}e^{-\pi inn'/m}\,\Theta_{n',m}(\tau,z)</math>.
+בחוק האחרון חסר בערך האנגלי הגורם <math>e^{\pi imz^2/2\tau}</math>, והפאזה <math>e^{-i\pi/8}</math> צריכה להיות <math>(-i)^{1/2}=e^{-i\pi/4}</math>.}}
+
+=== גזירת חוק ההדדיות הריבועית ===
+מכיוון שהאופרטורים <math>\pi(S)</math>, <math>\pi(R)</math> ו-<math>\pi(J)</math> על <math>L^2(\mathbf R)</math> מצטמצמים לאופרטורים המתאימים על <math>V_0</math> לכל בחירה של <math>m</math>, אפשר לקבוע את הסימנים של הקוציקלים כשלוקחים <math>m = 1</math>. במקרה הזה ההצגה דו-ממדית, ואפשר לבדוק את היחס
+:<math>(\pi(S)\pi(R))^3 =\pi(J)</math>
+על <math>L^2(\mathbf R)</math> ישירות על <math>V_0</math>. אבל במקרה הזה
+:<math>\mu= \frac{1}{\sqrt{2}} \left (e^{\frac{i\pi}{4}} +e^{-\frac{i\pi}{4}} \right )=1.</math>
+אפשר לבדוק את היחס גם ישירות, כשמפעילים את שני האגפים על מצב היסוד <math>e^{-x^2/2}</math>.
+
+כתוצאה, לכל <math>m \ge 1</math> אפשר לחשב את סכום גאוס:
+:<math>\sum_{x\in \mathbf{Z}/2m\mathbf{Z}} e^{\pi i x^2/2m} = \sqrt{m}(1+i).</math>
+עבור <math>m</math> אי-זוגי נגדיר
+:<math>G(c,m)=\sum_{x\in \mathbf{Z}/m\mathbf{Z}} e^{2\pi i c x^2/m}.</math>
+אם <math>m</math> אי-זוגי, אז, כשמפצלים את הסכום הקודם לשני חלקים, נובע ש-<math>G(1,m)</math> שווה ל-<math>m^{1/2}</math> אם <math>m\equiv 1 \pmod 4</math>, ול-<math>i\,m^{1/2}</math> אחרת. אם <math>p</math> ראשוני אי-זוגי ו-<math>c</math> אינו מתחלק ב-<math>p</math>, זה גורר
+:<math>G(c,p)= \left({c\over p}\right)G(1,p),</math>
+כאשר <math>\left({c\over p}\right)</math> הוא [[סימן לז'נדר|סמל לז'נדר]], ששווה ל-1 אם <math>c</math> ריבוע מודולו <math>p</math> ול-−1 אחרת. יתרה מזו, אם <math>p</math> ו-<math>q</math> ראשוניים אי-זוגיים שונים, אז
+:<math>{G(1,pq)\over G(1,p)G(1,q)} = \left({p\over q}\right)\left({q\over p}\right).</math>
+מהנוסחה ל-<math>G(1,p)</math> ומהיחס הזה נובע [[משפט ההדדיות הריבועית|חוק ההדדיות הריבועית]]:
+:<math>\left({p\over q}\right)\left({q\over p}\right) = (-1)^{\frac{(p-1)(q-1)}{4}}.</math>
+
+=== התורה בממדים גבוהים ===
+אפשר להרחיב את תורת הצגת המתנד מ-'''R''' ל-<math>\mathbf R^n</math>, כשהחבורה SL(2,'''R''') מוחלפת בחבורה הסימפלקטית <math>\operatorname{Sp}(2n,\mathbf R)</math>. אפשר להוכיח את התוצאות או בהכללות ישירות מהמקרה החד-ממדי, כמו אצל פולנד (1989), או בעזרת העובדה שהמקרה ה-<math>n</math>-ממדי הוא מכפלה טנזורית של <math>n</math> מקרים חד-ממדיים, שמשקפת את הפירוק
+:<math>L^2({\mathbf R}^n)=L^2({\mathbf R})^{\otimes n}.</math>
+
+יהי <math>\mathcal S</math> מרחב פונקציות שוורץ על <math>\mathbf R^n</math>, תת-מרחב צפוף של <math>L^2(\mathbf R^n)</math>. עבור <math>s, t</math> ב-<math>\mathbf R^n</math> נגדיר את <math>U(s)</math> ו-<math>V(t)</math> על <math>\mathcal S</math> ועל <math>L^2(\mathbf R^n)</math> על ידי
+:<math>U(s)f(x)= f(x-s),\qquad V(t)f(x)=e^{ix\cdot t} f(x).</math>
+לפי ההגדרה, <math>U</math> ו-<math>V</math> מקיימים את יחס החילוף של ויל
+:<math>U(s)V(t)=e^{-is\cdot t}V(t)U(s).</math>
+כמו קודם, זו נקראת הצגת שרדינגר. התמרת פורייה מוגדרת על <math>\mathcal S</math> על ידי
+:<math>\widehat{f}(t)= {1\over (2\pi)^{n/2}} \int_{{\mathbf R}^n} f(x) e^{-ix\cdot t} \, dx.</math>
+נוסחת ההיפוך של פורייה
+:<math> f(x) ={1\over (2\pi)^{n/2}}\int_{{\mathbf R}^n} \widehat{f}(t)e^{ix\cdot t}\, dt</math>
+מראה שהתמרת פורייה היא איזומורפיזם של <math>\mathcal S</math> על עצמו, שמתרחב להעתקה אוניטרית של <math>L^2(\mathbf R^n)</math> על עצמו (משפט פלנשרל).
+
+משפט סטון–פון נוימן קובע שהצגת שרדינגר אי-פריקה, ושהיא ההצגה האי-פריקה היחידה של יחסי החילוף: כל הצגה אחרת היא סכום ישר של עותקים של ההצגה הזאת.
+
+אם <math>U</math> ו-<math>V</math> מקיימים את יחסי החילוף של ויל, נגדיר
+:<math>W(x,y)=e^{ix\cdot y/2}U(x)V(y).</math>
+אז
+:<math>W(x_1,y_1)W(x_2,y_2)=e^{i(x_1\cdot y_2-y_1\cdot x_2)} W(x_1+x_2,y_1+y_2),</math>
+כך ש-<math>W</math> מגדירה הצגה אוניטרית פרויקטיבית של <math>\mathbf R^{2n}</math> עם קוציקל
+:<math>\omega(z_1,z_2) = e^{iB(z_1,z_2)},</math>
+כאשר <math>z=x+iy=(x,y)</math> ו-<math>B</math> התבנית הסימפלקטית על <math>\mathbf R^{2n}</math>:
+:<math>B(z_1,z_2)=x_1\cdot y_2-y_1\cdot x_2=\Im\, z_1\cdot\overline {z_2}.</math>
+(לגבי המקדם והסימן ראו את הערת השוליים בפרק על SL(2,'''R''').)
+
+החבורה הסימפלקטית <math>\operatorname{Sp}(2n,\mathbf R)</math> מוגדרת כחבורת האוטומורפיזמים <math>g</math> של <math>\mathbf R^{2n}</math> שמשמרים את התבנית <math>B</math>. ממשפט סטון–פון נוימן נובע שלכל <math>g</math> כזה יש אופרטור אוניטרי <math>\pi(g)</math> על <math>L^2(\mathbf R^n)</math> שמקיים את יחס הקו-וריאנטיות
+:<math>\pi(g) W(z) \pi(g)^* = W(g(z)).</math>
+לפי הלמה של שור, האופרטור <math>\pi(g)</math> יחיד עד כדי כפל בסקלר ζ עם <math>|\zeta| = 1</math>, כך ש-π מגדירה הצגה אוניטרית פרויקטיבית של <math>\operatorname{Sp}(2n,\mathbf R)</math>. אפשר לבחור נציגים ל-<math>\pi(g)</math>, יחידים עד כדי סימן, שמראים שה-2-קוציקל של ההצגה הפרויקטיבית של <math>\operatorname{Sp}(2n,\mathbf R)</math> מקבל את הערכים ±1. ואכן, איברי החבורה <math>\operatorname{Sp}(2n,\mathbf R)</math> נתונים על ידי מטריצות ממשיות <math>g</math> מסדר <math>2n\times 2n</math> שמקיימות
+:<math>gJg^t=J,\qquad J=\begin{pmatrix} 0 & -I \\ I & 0 \end{pmatrix}.</math>
+<math>\operatorname{Sp}(2n,\mathbf R)</math> נוצרת על ידי מטריצות מהצורה
+:<math>g_1=\begin{pmatrix} A & 0 \\ 0 & (A^t)^{-1} \end{pmatrix},\,\, g_2=\begin{pmatrix} I & 0\\ B& I\end{pmatrix},\,\, g_3=\begin{pmatrix} 0 & I\\ -I & 0\end{pmatrix},</math>
+והאופרטורים
+:<math>\pi(g_1)f(x)=\pm \det (A)^{-\frac{1}{2}} f(A^{-1}x),\,\, \pi(g_2)f(x) =\pm e^{-ix^tBx} f(x),\,\, \pi(g_3)f(x)=\pm e^{in\pi/8} \widehat{f}(x)</math>
+מקיימים את יחסי הקו-וריאנטיות שלמעלה. זה נותן הצגה אוניטרית רגילה של החבורה המטאפלקטית, כיסוי כפול של <math>\operatorname{Sp}(2n,\mathbf R)</math>. ואכן, <math>\operatorname{Sp}(2n,\mathbf R)</math> פועלת בהעתקות מביוס על חצי המישור העליון המוכלל של זיגל <math>\mathbf H_n</math>, שמורכב מהמטריצות המרוכבות הסימטריות <math>Z</math> מסדר <math>n\times n</math> עם חלק מדומה חיובי מוגדר, על ידי
+:<math>gZ=(AZ+B)(CZ+D)^{-1},\qquad g=\begin{pmatrix} A & B \\ C & D\end{pmatrix}.</math>
+הפונקציה
+:<math>m(g,Z)=\det (CZ+D)</math>
+מקיימת את יחס ה-1-קוציקל
+:<math>m(gh,Z)=m(g,hZ)m(h,Z).</math>
+'''החבורה המטאפלקטית''' <math>\operatorname{Mp}(2n,\mathbf R)</math> מוגדרת כחבורה
+:<math>\operatorname{Mp}(2n,\mathbf R)=\{(g,G): \,G(Z)^2=m(g,Z)\},</math>
+והיא כיסוי כפול קשיר של <math>\operatorname{Sp}(2n,\mathbf R)</math>.
+
+אם <math>\Im Z > 0</math>, היא מגדירה מצב קוהרנטי
+:<math>f_Z(x) = e^{ix^tZx/2}</math>
+ב-<math>L^2</math>, שנמצא במסלול יחיד של <math>\operatorname{Sp}(2n)</math> שנוצר על ידי
+:<math>f_{iI}(x) = e^{-x\cdot x/2}.</math>
+אם <math>g</math> ב-<math>\operatorname{Mp}(2n,\mathbf R)</math>, אז
+:<math>\pi((g^t)^{-1})f_Z(x)= m(g,Z)^{-1/2}f_{gZ}(x)</math>
+מגדירה הצגה אוניטרית רגילה של החבורה המטאפלקטית, ומכאן שהקוציקל על <math>\operatorname{Sp}(2n,\mathbf R)</math> מקבל רק את הערכים ±1.
+
+מרחב פוק ההולומורפי הוא מרחב הילברט <math>\mathcal{F}_n</math> של הפונקציות ההולומורפיות <math>f(z)</math> על <math>\mathbf C^n</math> עם נורמה סופית
+:<math>{1\over \pi^n} \int_{{\mathbf C}^n} |f(z)|^2 e^{-|z|^2} \, dx\, dy,</math>
+מכפלה פנימית
+:<math>(f_1,f_2)= {1\over \pi^n} \int_{{\mathbf C}^n} f_1(z)\overline{f_2(z)} e^{-|z|^2} \, dx\, dy</math>
+ובסיס אורתונורמלי
+:<math>e_\alpha(z)={z^\alpha\over \sqrt{\alpha!}}</math>
+עבור α מולטי-אינדקס. עבור <math>f</math> ב-<math>\mathcal F_n</math> ו-<math>z</math> ב-<math>\mathbf C^n</math>, האופרטורים
+:<math>W_{{\mathcal F}_n}(z)f(w)=e^{-|z|^2} e^{w\overline{z}} f(w-z)</math>
+מגדירים הצגה אוניטרית אי-פריקה של יחסי החילוף של ויל.{{הערה|כדי שהאופרטורים יהיו אוניטריים, הגורם צריך להיות <math>e^{-|z|^2/2}</math>, כמו במקרה החד-ממדי. כך גם התמרת ברגמן בממד <math>n</math> היא <math>\mathcal Uf(z)=\pi^{-n/4}\int\exp\left(-\tfrac{z\cdot z}{2}-\tfrac{t\cdot t}{2}+\sqrt2\,z\cdot t\right)f(t)\,dt</math>, המכפלה הטנזורית של המקרה החד-ממדי (ראו את הערת השוליים בפרק על מרחב פוק).}} לפי משפט סטון–פון נוימן יש אופרטור אוניטרי <math>\mathcal U</math> מ-<math>L^2(\mathbf R^n)</math> על <math>\mathcal F_n</math> שמשלב את שתי ההצגות. הוא נתון על ידי התמרת ברגמן
+:<math>\mathcal{U}f(z) ={1\over (2\pi)^{n/2}}\int B(z,t) f(t)\, dt,\qquad B(z,t)= \exp [-z\cdot z -t\cdot t/2 +z\cdot t].</math>
+הצמוד <math>\mathcal U^*</math> נתון על ידי הנוסחה
+:<math>\mathcal{U}^*F(t)={1\over \pi^n} \int_{{\mathbf C}^n} B(\overline{z},t) F(z)\, dx\, dy.</math>
+אפשר להגדיר מרחבי סובולב, וקטורים חלקים ווקטורים אנליטיים כמו במקרה החד-ממדי, בעזרת הסכום של <math>n</math> עותקים של המתנד ההרמוני
+:<math>\Delta_n=\sum_{i=1}^n \left(-{\partial^2\over \partial x_i^2} + x_i^2\right).</math>
+גם חשבון ויל מתרחב באופן דומה למקרה ה-<math>n</math>-ממדי.
+
+הקומפלקסיפיקציה <math>\operatorname{Sp}(2n,\mathbf C)</math> של החבורה הסימפלקטית מוגדרת על ידי אותו יחס, אבל כשהמטריצות <math>A, B, C, D</math> רשאיות להיות מרוכבות. לתת-חצי-החבורה של איברי החבורה ששולחים את חצי המישור העליון של זיגל לתוך עצמו יש כיסוי כפול טבעי. ההצגות של <math>\operatorname{Mp}(2n,\mathbf R)</math> על <math>L^2(\mathbf R^n)</math> ועל <math>\mathcal{F}_n</math> מתרחבות באופן טבעי להצגה של חצי-החבורה הזאת על ידי אופרטורי כיווץ שמוגדרים על ידי גרעינים, שמכלילים את המקרה החד-ממדי (עם דטרמיננטות היכן שצריך). הפעולה של <math>\operatorname{Mp}(2n,\mathbf R)</math> על מצבים קוהרנטיים חלה באותה מידה על אופרטורים בחצי-החבורה הגדולה הזאת.
+
+כמו במקרה החד-ממדי, שבו לחבורה SL(2,'''R''') יש מקבילה SU(1,1) דרך העתקת קיילי, כשחצי המישור העליון מוחלף בעיגול היחידה, לחבורה הסימפלקטית יש מקבילה מרוכבת. ואכן, אם <math>C</math> המטריצה האוניטרית
+:<math>C={1\over \sqrt{2}} \begin{pmatrix} I & i I \\ I & -iI \end{pmatrix},</math>
+אז <math>C\operatorname{Sp}(2n)C^{-1}</math> היא חבורת כל המטריצות
+:<math>g=\begin{pmatrix} A & B \\ \overline{B} & \overline{A}\end{pmatrix}</math>
+כך ש-
+:<math>AA^* - BB^*=I,\qquad AB^t=BA^t,</math>
+או באופן שקול
+:<math>gKg^*=K,\qquad K=\begin{pmatrix} I & 0 \\ 0 & -I \end{pmatrix}.</math>
+הדיסק המוכלל של זיגל <math>D_n</math> מוגדר כקבוצת המטריצות המרוכבות הסימטריות <math>W</math> מסדר <math>n\times n</math> עם נורמת אופרטור קטנה מ-1. הוא מורכב בדיוק מהתמרות קיילי של נקודות <math>Z</math> בחצי המישור העליון המוכלל של זיגל:
+:<math>W=(Z-iI)(Z+iI)^{-1}.</math>
+האיברים <math>g</math> פועלים על <math>D_n</math> על ידי
+:<math>gW=(AW+B)(\overline{B}W +\overline{A})^{-1},</math>
+וכמו במקרה החד-ממדי הפעולה הזאת טרנזיטיבית. תת-חבורת המייצב של 0 מורכבת מהמטריצות עם <math>A</math> אוניטרית ו-<math>B = 0</math>.
+
+עבור <math>W</math> ב-<math>D_n</math>, המצבים הקוהרנטיים המטאפלקטיים במרחב פוק ההולומורפי מוגדרים על ידי
+:<math>f_W(z)=e^{z^tWz/2}.</math>
+המכפלה הפנימית של שני מצבים כאלה היא
+:<math>(f_{W_1},f_{W_2})=\det (1-W_1\overline{W_2})^{-1/2}.</math>
+יתרה מזו, ההצגה המטאפלקטית π מקיימת
+:<math>\pi(g)f_W= \det (\overline{A} +\overline{B}W)^{-1/2} f_{gW}.</math>
+הפרישה הליניארית הסגורה של המצבים האלה היא החלק הזוגי של מרחב פוק ההולומורפי, <math>\mathcal{F}_n^+</math>. השיכון של <math>\operatorname{Sp}(2n)</math> ב-<math>\operatorname{Sp}(2(n+1))</math>, יחד עם הזיהוי המתאים
+:<math>\mathcal{F}_{n+1}^+ = \mathcal{F}_n^+ \oplus \mathcal{F}_n^-,</math>
+מובילים לפעולה על כל <math>\mathcal{F}_n</math>. אפשר לבדוק ישירות שהיא מתיישבת עם הפעולה של האופרטורים <math>W(z)</math>.
+
+מכיוון של[[חבורה למחצה|חצי-חבורה]] המרוכבת יש את החבורה הסימפלקטית כשפת שילוב שלה, העובדה שלהצגה הזאת יש הרחבה מכווצת מוגדרת היטב לחצי-החבורה נובעת מ[[עקרון המקסימום]] ומכך שאופרטורי חצי-החבורה סגורים לצמידה. ואכן, מספיק לבדוק, עבור שני אופרטורים כאלה <math>S, T</math> ווקטורים <math>v_i</math> שפרופורציוניים למצבים קוהרנטיים מטאפלקטיים, ש-
+:<math> \left|\sum_{i,j}(STv_i,v_j)\right| \le \left\|\sum_i v_i\right\|^2,</math>
+וזה נובע מכך שהסכום תלוי באופן הולומורפי ב-<math>S</math> וב-<math>T</math>, שהם אוניטריים על השפה.
+
+=== משפטי אינדקס לאופרטורי טפליץ ===
+תהי <math>S</math> ספירת היחידה ב-<math>\mathbf C^n</math>, ונגדיר את מרחב הארדי <math>H^2(S)</math> כסגור ב-<math>L^2(S)</math> של הצמצומים של פולינומים בקואורדינטות <math>z_1, \ldots, z_n</math>. תהי <math>P</math> ההטלה על מרחב הארדי. ידוע שאם <math>m(f)</math> מסמן כפל בפונקציה רציפה <math>f</math> על <math>S</math>, אז הקומוטטור <math>[P,m(f)]</math> קומפקטי. כתוצאה, כשמגדירים את אופרטור טפליץ
+:<math>T(f)=Pm(f)P</math>
+על מרחב הארדי, נובע ש-<math>T(fg) - T(f)T(g)</math> קומפקטי עבור <math>f</math> ו-<math>g</math> רציפות. אותו דבר נכון אם <math>f</math> ו-<math>g</math> פונקציות עם ערכים מטריציים (כך שאופרטורי טפליץ המתאימים הם מטריצות של אופרטורים על <math>H^2(S)</math>). בפרט, אם <math>f</math> פונקציה על <math>S</math> עם ערכים במטריצות הפיכות, אז
+:<math> T(f)T(f^{-1}) -I,\qquad T(f^{-1})T(f) -I</math>
+קומפקטיים, ולכן <math>T(f)</math> אופרטור פרדהולם, עם אינדקס שמוגדר על ידי
+:<math>\operatorname{ind} T(f)= \dim \ker T(f) - \dim \ker T(f)^*.</math>
+את האינדקס חישב קובורן (1973) בשיטות של K-תורה, והוא מתלכד, עד כדי סימן, עם הדרגה של <math>f</math> כהעתקה רציפה מ-<math>S</math> לחבורה הליניארית הכללית.
+
+הלטון והאו (1975) נתנו דרך אנליטית להוכיח את משפט האינדקס הזה, שהאו פישט מאוחר יותר. ההוכחה שלהם מסתמכת על כך שאם <math>f</math> חלקה, האינדקס נתון על ידי הנוסחה של מקין וזינגר:
+:<math>\operatorname{ind} T(f) = \operatorname{Tr} (I-T(f^{-1})T(f))^n - \operatorname{Tr} (I-T(f)T(f^{-1}))^n.</math>
+האו (1980) הבחין שיש איזומורפיזם אוניטרי טבעי בין <math>H^2(S)</math> לבין <math>L^2(\mathbf R^n)</math>, ששולח את אופרטורי טפליץ
+:<math>T_j=T(z_j)</math>
+על האופרטורים
+:<math>(P_j+iQ_j)\Delta^{-1/2}.</math>
+אלה דוגמאות לאופרטורים מסדר אפס שנבנים בחשבון ויל. אפשר לחשב את העקבות בנוסחה של מקין–זינגר ישירות בעזרת חשבון ויל, וזה נותן הוכחה נוספת של משפט האינדקס. את השיטה הזאת להוכחת משפטי אינדקס הכליל [[אלאן קון|אלן קון]] במסגרת הקוהומולוגיה הציקלית.
+
+=== התורה בממד אינסופי ===
+תורת הצגת המתנד בממד אינסופי היא של ארווינג סגל ודייוויד שייל. גרים סגל השתמש בה כדי לתת בנייה קפדנית מתמטית של הצגות פרויקטיביות של חבורות לולאות ושל חבורת ה[[דיפאומורפיזם|דיפאומורפיזמים]] של המעגל. ברמה האינפיניטסימלית, הבנייה של ההצגות של אלגברות לי, במקרה הזה אלגברת קאץ'–מודי האפינית ואלגברת וירסורו, הייתה ידועה כבר לפיזיקאים, דרך תורת התהודה הדואלית ומאוחר יותר תורת המיתרים. כאן נתבונן רק במקרה הפשוט ביותר, של חבורת הלולאות <math>L\mathrm U(1)</math> של ההעתקות החלקות מהמעגל ל-<math>\mathrm U(1) = \mathbf T</math>. חצי-חבורת המתנד, שפיתחו באופן בלתי תלוי נרטין וסגל, מאפשרת להגדיר אופרטורי כיווץ עבור חצי-החבורה של ההעתקות ההולומורפיות החד-חד-ערכיות של עיגול היחידה לתוך עצמו, ומרחיבה את האופרטורים האוניטריים שמתאימים לדיפאומורפיזמים של המעגל. כשמפעילים אותה על תת-החבורה SU(1,1) של חבורת הדיפאומורפיזמים, מתקבלת הכללה של הצגת המתנד על <math>L^2(\mathbf R)</math> ושל ההרחבה שלה לחצי-החבורה של אולשנסקי.
+
+הצגת יחסי החילוף על מרחב פוק מוכללת לממד אינסופי כשמחליפים את <math>\mathbf C^n</math> (או את המרחב הדואלי שלו) במרחב הילברט מרוכב כלשהו <math>H</math>. ה[[החבורה הסימטרית|חבורה הסימטרית]] <math>S_k</math> פועלת על <math>H^{\otimes k}</math>. <math>S^k(H)</math> מוגדר כתת-המרחב של נקודות השבת של <math>S_k</math>, והאלגברה הסימטרית היא הסכום הישר האלגברי
+:<math>\bigoplus_{k\ge 0} S^k(H).</math>
+יש לה מכפלה פנימית טבעית שמושרית מ-<math>H^{\otimes k}</math>:
+:<math>(x_1\otimes \cdots \otimes x_k,y_1\otimes \cdots \otimes y_k) =k!\cdot \prod_{i=1}^k (x_i,y_i).</math>
+כשהרכיבים <math>S^k(H)</math> ניצבים זה לזה, '''מרחב פוק הסימטרי''' <math>S(H)</math> מוגדר כהשלמה כמרחב הילברט של הסכום הישר הזה.
+
+עבור ξ ב-<math>H</math> נגדיר את המצב הקוהרנטי <math>e^\xi</math> על ידי
+:<math>e^\xi=\sum_{k\ge 0} (k!)^{-1} \xi^{\otimes k}.</math>
+נובע שהפרישה הליניארית שלהם צפופה ב-<math>S(H)</math>, שהמצבים הקוהרנטיים שמתאימים ל-<math>n</math> וקטורים שונים בלתי תלויים ליניארית, וש-
+:<math> (e^\xi,e^\eta)=e^{(\xi,\eta)}.</math>
+כש-<math>H</math> סופי-ממדי, אפשר לזהות באופן טבעי את <math>S(H)</math> עם מרחב פוק ההולומורפי של <math>H^*</math>, כי בדרך הסטנדרטית <math>S^k(H)</math> הם פשוט הפולינומים ההומוגניים ממעלה <math>k</math> על <math>H^*</math>, והמכפלות הפנימיות מתאימות. יתרה מזו, ל-<math>S(H)</math> יש תכונות פונקטוריאליות. החשובה שבהן:
+:<math>S(H_1\oplus H_2)=S(H_1)\otimes S(H_2),\qquad e^{x_1\oplus x_2}=e^{x_1}\otimes e^{x_2}.</math>
+תוצאה דומה נכונה עבור סכומים ישרים אורתוגונליים סופיים, ומתרחבת לסכומים ישרים אורתוגונליים אינסופיים, בעזרת ההגדרה של פון נוימן למכפלה טנזורית אינסופית, עם 1 כווקטור היחידה הייחוסי ב-<math>S^0(H_i)</math>. כל אופרטור כיווץ בין מרחבי הילברט משרה אופרטור כיווץ בין מרחבי פוק הסימטריים המתאימים, באופן פונקטוריאלי.
+
+אופרטור אוניטרי על <math>S(H)</math> נקבע ביחידות על ידי הערכים שלו על מצבים קוהרנטיים. יתרה מזו, לכל התאמה <math>v_\xi</math> כך ש-
+:<math>(v_\xi,v_\eta) = e^{(\xi,\eta)}</math>
+יש אופרטור אוניטרי יחיד <math>U</math> על <math>S(H)</math> כך ש-
+:<math>v_\xi= U(e^\xi).</math>
+כמו במקרה הסופי-ממדי, זה מאפשר להגדיר את האופרטורים האוניטריים <math>W(x)</math> עבור <math>x</math> ב-<math>H</math>:
+:<math>W(x)e^{y} = e^{-\|x\|^2/2} e^{-(x,y)} e^{x+y}.</math>
+נובע מיד מהמקרה הסופי-ממדי שהאופרטורים האלה אוניטריים ומקיימים
+:<math>W(x)W(y)=e^{-{i\over 2} \Im (x,y)} W(x+y).</math>
+בפרט, יחסי החילוף של ויל מתקיימים:
+:<math>W(x)W(y)=e^{-i \Im (x,y)}W(y)W(x).</math>
+כשלוקחים בסיס אורתונורמלי <math>e_n</math> של <math>H</math>, אפשר לכתוב את <math>S(H)</math> כמכפלה טנזורית אינסופית של המרחבים <math>S(\mathbf C e_n)</math>. האי-פריקות של <math>W</math> על כל אחד מהמרחבים האלה גוררת את האי-פריקות של <math>W</math> על כל <math>S(H)</math>. <math>W</math> נקראת '''הצגת הגל המרוכבת'''.
+
+כדי להגדיר את החבורה הסימפלקטית בממד אינסופי, יהי <math>H_{\mathbf R}</math> המרחב הווקטורי הממשי שבבסיס <math>H</math>, עם התבנית הסימפלקטית
+:<math>B(x,y) =-\Im (x,y)</math>
+והמכפלה הפנימית הממשית
+:<math>(x,y)_{\mathbf{R}} =\Re (x,y).</math>
+המבנה המרוכב מוגדר אז על ידי האופרטור האורתוגונלי
+:<math>J(x)=ix,</math>
+כך ש-
+:<math>B(x,y)=-(Jx,y)_{\mathbf{R}}.</math>
+אופרטור ליניארי ממשי חסום והפיך <math>T</math> על <math>H_{\mathbf R}</math> שייך לחבורה הסימפלקטית אם הוא וההפכי שלו משמרים את <math>B</math>. זה שקול לתנאים
+:<math>TJT^t=J=T^t JT.</math>
+האופרטור <math>T</math> נקרא ניתן למימוש על <math>S(H)</math> אם יש אופרטור אוניטרי <math>\pi(T)</math> כך ש-
+:<math>\pi(T) W(x) \pi(T)^*= W(Tx).</math>
+האופרטורים הניתנים למימוש מהווים תת-חבורה של החבורה הסימפלקטית, '''החבורה הסימפלקטית המצומצמת'''. לפי הלמה של שור, <math>\pi(T)</math> נקבע ביחידות עד כדי סקלר ב-'''T''', כך ש-π נותנת הצגה אוניטרית פרויקטיבית של תת-החבורה הזאת.
+
+'''קריטריון הקוונטיזציה של סגל–שייל''' קובע ש-<math>T</math> ניתן למימוש, כלומר שייך לחבורה הסימפלקטית המצומצמת, אם ורק אם הקומוטטור <math>TJ - JT</math> הוא אופרטור הילברט–שמידט.
+
+בניגוד למקרה הסופי-ממדי, שבו אפשר היה לבחור הרמה π כך שתהיה כפלית עד כדי סימן, בממד אינסופי זה אינו אפשרי. (אפשר לראות זאת ישירות בדוגמה של ההצגה הפרויקטיבית של חבורת הדיפאומורפיזמים של המעגל שנבנית בהמשך.)
+
+אפשר לבנות את ההצגה הפרויקטיבית של החבורה הסימפלקטית המצומצמת ישירות על מצבים קוהרנטיים, כמו במקרה הסופי-ממדי. ואכן, כשבוחרים תת-מרחב הילברט ממשי של <math>H</math> ש-<math>H</math> היא הקומפלקסיפיקציה שלו, מוגדר לכל אופרטור <math>T</math> על <math>H</math> גם הצמוד המרוכב שלו. אז המקבילה האינסוף-ממדית של SU(1,1) מורכבת מהאופרטורים החסומים ההפיכים
+:<math>g=\begin{pmatrix} A & B\\ \overline{B} &\overline{A}\end{pmatrix}</math>
+שמקיימים <math>gKg^* = K</math> (או, באופן שקול, את אותם יחסים כמו במקרה הסופי-ממדי). הם שייכים לחבורה הסימפלקטית המצומצמת אם ורק אם <math>B</math> אופרטור הילברט–שמידט. החבורה הזאת פועלת באופן טרנזיטיבי על המקבילה האינסוף-ממדית <math>D_\infty</math> של הדיסק המוכלל של זיגל, שמורכבת מאופרטורי הילברט–שמידט <math>W</math> סימטריים עם נורמת אופרטור קטנה מ-1, על ידי הנוסחה
+:<math>gW=(AW+B)(\overline{B}W+\overline{A})^{-1}.</math>
+שוב, תת-חבורת המייצב של 0 מורכבת מה-<math>g</math> עם <math>A</math> אוניטרי ו-<math>B = 0</math>. אפשר להגדיר את המצבים הקוהרנטיים המטאפלקטיים <math>f_W</math> כמו קודם, והמכפלה הפנימית שלהם נתונה באותה נוסחה, בעזרת דטרמיננטת פרדהולם:
+:<math>(f_{W_1},f_{W_2})=\det (I-W_2^*W_1)^{-\frac{1}{2}}.</math>
+נגדיר וקטורי יחידה על ידי
+:<math>e_W=\det (I-W^*W)^{1/4} f_W</math>
+ונגדיר
+:<math>\pi(g)e_W= \mu\left(\det(I+\overline{A}^{-1} \overline{B}W)^{-\frac{1}{2}}\right) e_{gW},</math>
+כאשר <math>\mu(\zeta) = \zeta/|\zeta|</math>. כמו קודם זה מגדיר הצגה פרויקטיבית, ואם <math>g_3 = g_1g_2</math>, הקוציקל נתון על ידי
+:<math>\omega(g_1,g_2)=\mu\left[\det (A_3(A_1A_2)^{-1})^{-\frac{1}{2}}\right].</math>
+ההצגה הזאת מתרחבת בהמשכה אנליטית ומגדירה אופרטורי כיווץ עבור חצי-החבורה המרוכבת, באותו טיעון של המשכה אנליטית כמו במקרה הסופי-ממדי. אפשר גם להראות שהם כיווצים ממש.
+
+'''דוגמה.''' יהי <math>H_{\mathbf R}</math> מרחב הילברט הממשי של הפונקציות הממשיות על המעגל עם ממוצע 0,
+:<math>f(\theta)=\sum_{n\ne 0} a_n e^{in\theta},</math>
+שעבורן
+:<math>\sum_{n\ne 0} |n||a_n|^2 < \infty.</math>
+המכפלה הפנימית נתונה על ידי
+:<math>\left (\sum a_n e^{in\theta}, \sum b_m e^{im\theta} \right )=\sum_{n\ne 0} |n| a_n\overline{b_n}.</math>
+בסיס אורתוגונלי נתון על ידי הפונקציות <math>\sin(n\theta)</math> ו-<math>\cos(n\theta)</math> עבור <math>n > 0</math>. [[התמרת הילברט]] על המעגל, שמוגדרת על ידי
+:<math>J\sin (n\theta) = \cos(n\theta),\qquad J \cos (n\theta) =-\sin(n\theta),</math>
+מגדירה מבנה מרוכב על <math>H_{\mathbf R}</math>. אפשר לכתוב את <math>J</math> גם כ-
+:<math>J\sum_{n\ne 0} a_ne^{in\theta} =\sum_{n\ne 0} i \operatorname{sign}(n) a_n e^{in\theta},</math>
+כאשר <math>\operatorname{sign} n = \pm1</math> הסימן של <math>n</math>. התבנית הסימפלקטית המתאימה פרופורציונית ל-
+:<math>B(f,g)=\int_{S^1} f\, dg.</math>
+בפרט, אם φ דיפאומורפיזם של המעגל ששומר אוריינטציה, ו-
+:<math>T_\varphi f(\theta)= f(\varphi^{-1}(\theta)) -{1\over 2\pi}\int_0^{2\pi} f(\varphi^{-1}(\theta))\, d\theta ,</math>
+אז <math>T_\varphi</math> ניתן למימוש.
+
+האופרטורים <math>W(f)</math> עם <math>f</math> חלקה מתאימים לתת-חבורה של חבורת הלולאות <math>L\mathbf T</math> שאינווריאנטית תחת חבורת הדיפאומורפיזמים של המעגל. אפשר לחשב במפורש את האופרטורים האינפיניטסימליים שמתאימים לשדות הווקטורים
+:<math>L_n=-\pi\left(i e^{in\theta}{d\over d\theta}\right).</math>
+הם מקיימים את יחסי וירסורו
+:<math>[L_m,L_n]=(m-n)L_{m+n} + {m^3-m\over 12} \delta_{m+n,0}.</math>
+בפרט, אי אפשר לתקן אותם על ידי הוספת אופרטורים סקלריים כך שהאיבר השני באגף הימני ייעלם. זה מראה שהקוציקל על החבורה הסימפלקטית המצומצמת אינו שקול לקוציקל שמקבל רק את הערכים ±1.
+
+== דוגמה חישובית ==
+הקוד בודק מספרית את הטענות המרכזיות בערך, ובפרט את אלה שבהן נמצאו טעויות בגרסה האנגלית:
+# הצגת ויל של <math>\operatorname{SL}(2,\mathbb F_p)</math> על <math>\mathbb C^p</math>, הגרסה הסופית של הצגת המתנד: היא הצגה אוניטרית אמיתית (לא רק פרויקטיבית) עבור <math>p</math> אי-זוגי, <math>\langle\chi,\chi\rangle=2</math>, והיא מתפרקת לשני רכיבים אי-פריקים על הפונקציות הזוגיות והאי-זוגיות, ממימדים <math>(p+1)/2</math> ו-<math>(p-1)/2</math>, המקבילה הסופית של הפירוק בפרק "מודל הדיסק";
+# <math>\widehat{H_n}=(-i)^nH_n</math>, ונוסחת מהלר מול הסכום הספקטרלי;
+# הקוציקל של <math>W(x,y)</math>, התמרת ברגמן, השמות של <math>A</math> ו-<math>A^*</math>, יחסי <math>L_{-1},L_0,L_1</math> והערכים העצמיים של <math>L_0</math>;
+# ההרכבה של גרעינים גאוסיים <math>T_{Z_1}T_{Z_2}</math> ונוסחת מהלר בצורה <math>T_{Z(t)}</math>;
+# היחס <math>(\pi(S)\pi(R))^3=\lambda\pi(Z)</math> עבור <math>A=\mathbb Z/N</math>, וחישוב <math>\lambda</math>;
+# סכומי גאוס וחוק ההדדיות הריבועית;
+# חוקי הטרנספורמציה של <math>\Theta_{n,m}</math>.
+
+<div dir="ltr"><pre>
+# Oscillator (Weil) representation: numerical checks
+import numpy as np
+from math import factorial, pi, sqrt
+
+# 1) Finite-field Weil representation of SL(2,F_p), p odd, on C^p (functions on F_p).
+#    Generators: T_b f(x) = psi(b x^2/2) f(x),  D_a f(x) = (a|p) f(a x)  (Legendre symbol),
+#    S f(x) = gamma^-1/sqrt(p) * sum_y psi(-x y) f(y), with psi(t)=exp(2 pi i t/p),
+#    gamma chosen so that S^2 = D_{-1} (i.e. S^2 f(x) = (-1|p) f(-x)).
+def legendre(a,p):
+    a%=p
+    if a==0: return 0
+    return 1 if pow(a,(p-1)//2,p)==1 else -1
+
+def weil(p):
+    w=np.exp(2j*pi/p); inv2=pow(2,-1,p)
+    def T(b): return np.diag([w**((b*x*x*inv2)%p) for x in range(p)])
+    def D(a):
+        M=np.zeros((p,p),complex); ai=pow(a,-1,p)
+        for x in range(p): M[x,(a*x)%p]=legendre(a,p)
+        return M
+    F=np.array([ [w**((-x*y)%p) for y in range(p)] for x in range(p)])/sqrt(p)
+    g=np.sum([w**((x*x*inv2)%p) for x in range(p)])/sqrt(p)   # normalized Gauss sum
+    S=F/g        # fixes the projective ambiguity
+    return T,D,S
+
+def mat_rho(p):
+    T,D,S=weil(p)
+    def rho(M):
+        a,b,c,d=[int(v)%p for v in (M[0][0],M[0][1],M[1][0],M[1][1])]
+        if c==0:   # [ [a,b],[0,a^-1] ] = diag(a,a^-1) * [ [1,a^-1 b],[0,1] ]
+            return D(a)@T((pow(a,-1,p)*b)%p)
+        # Bruhat: [ [a,b],[c,d] ] = [ [1,a/c],[0,1] ] w [ [c,d],[0,1/c] ]  with w=[ [0,-1],[1,0] ]
+        ci=pow(c,-1,p)
+        return T((a*ci)%p)@S@D(c)@T((d*ci)%p)
+    return rho
+
+import itertools, random
+def mul(A,B,p): return [ [(A[0][0]*B[0][0]+A[0][1]*B[1][0])%p,(A[0][0]*B[0][1]+A[0][1]*B[1][1])%p],
+                        [(A[1][0]*B[0][0]+A[1][1]*B[1][0])%p,(A[1][0]*B[0][1]+A[1][1]*B[1][1])%p] ]
+random.seed(1)
+for p in (3,5,7,11,13):
+    rho=mat_rho(p)
+    G=[ [ [a,b],[c,d] ] for a,b,c,d in itertools.product(range(p),repeat=4) if (a*d-b*c)%p==1]
+    err=0
+    for A,B in [(random.choice(G),random.choice(G)) for _ in range(300)]:
+        err=max(err,np.abs(rho(mul(A,B,p))-rho(A)@rho(B)).max())
+    U=max(np.abs(rho(g)@rho(g).conj().T-np.eye(p)).max() for g in G[:50])
+    # decomposition into even/odd functions: characters
+    # projectors onto even / odd functions (f(-x)=f(x) / f(-x)=-f(x))
+    R=np.zeros((p,p)); 
+    for x in range(p): R[x,(-x)%p]=1
+    Pe,Po=(np.eye(p)+R)/2,(np.eye(p)-R)/2
+    mats=[rho(g) for g in G]
+    chi=[np.trace(m) for m in mats]; ce=[np.trace(Pe@m) for m in mats]; co=[np.trace(Po@m) for m in mats]
+    n=lambda c: sum(abs(z)**2 for z in c)/len(G)
+    print(f"p={p:2d} |SL2|={len(G):5d}  hom error {err:.1e}  unitary error {U:.1e}  "
+          f"<chi,chi>={n(chi):.3f}  even part dim {round(np.trace(Pe))} <,>={n(ce):.3f}  "
+          f"odd part dim {round(np.trace(Po))} <,>={n(co):.3f}")
+
+# 2) Hermite functions are eigenfunctions of the Fourier transform with eigenvalue (-i)^n
+#    (the element S of the oscillator rep. acting on L^2(R); the harmonic oscillator generates the rotation subgroup)
+x=np.linspace(-12,12,4097); dx=x[1]-x[0]
+def hermite_fn(n,x):
+    H=[np.ones_like(x),2*x]
+    for k in range(1,n): H.append(2*x*H[k]-2*k*H[k-1])
+    return H[n]*np.exp(-x**2/2)/sqrt(2**n*factorial(n)*sqrt(pi))
+xi=np.linspace(-6,6,61)
+for n in range(6):
+    h=hermite_fn(n,x)
+    Fh=np.array([np.sum(h*np.exp(-1j*k*x))*dx/sqrt(2*pi) for k in xi])
+    lam=(-1j)**n
+    print(f"n={n}: max|F h_n - (-i)^n h_n| = {np.abs(Fh-lam*hermite_fn(n,xi)).max():.1e}")
+
+# 3) Mehler kernel: e^{-tH} with H = (-d^2/dx^2 + x^2)/2, eigenvalues n+1/2; compare kernel with spectral sum
+t=0.7; xs=np.array([-1.0,0.3,1.5]); ys=np.array([0.2,-0.8,1.1])
+def mehler(x,y,t):
+    s=np.sinh(t); c=np.cosh(t)
+    return np.exp(-((x*x+y*y)*c-2*x*y)/(2*s))/np.sqrt(2*pi*s)
+spec=sum(np.exp(-t*(n+0.5))*hermite_fn(n,xs)*hermite_fn(n,ys) for n in range(60))
+print("Mehler kernel vs spectral sum:", np.abs(mehler(xs,ys,t)-spec).max())
+
+# 4) Weyl operators W(x,y) = e^{ixy/2} U(x) V(y), with U(s)f(t)=f(t-s), V(y)f(t)=e^{iyt}f(t):
+#    compute the cocycle W(z1)W(z2) = c * W(z1+z2) on a test function
+import cmath
+def U(s,f): return lambda t: f(t-s)
+def V(y,f): return lambda t: cmath.exp(1j*y*t)*f(t)
+def W(x,y,f): g=U(x,V(y,f)); return lambda t: cmath.exp(1j*x*y/2)*g(t)
+f0=lambda t: cmath.exp(-t*t/2+0.3*t)
+x1,y1,x2,y2=0.7,-0.4,0.25,1.1
+lhs=W(x1,y1,W(x2,y2,f0))(0.37); rhs=W(x1+x2,y1+y2,f0)(0.37)
+Bz=x1*y2-y1*x2
+print("Weyl cocycle c =",np.round(lhs/rhs,12)," e^{-iB/2} =",np.round(cmath.exp(-1j*Bz/2),12),
+      " e^{iB} =",np.round(cmath.exp(1j*Bz),12))
+z1,z2=complex(x1,y1),complex(x2,y2)
+print("Im(z1*conj z2) =",round((z1*z2.conjugate()).imag,12)," B(z1,z2) = x1y2-y1x2 =",round(Bz,12))
+
+# 5) Bargmann transform: standard kernel pi^{-1/4} exp(-z^2/2 - t^2/2 + sqrt2 z t) sends h_n to z^n/sqrt(n!);
+#    the kernel exp(-z^2 - t^2/2 + z t)/sqrt(2pi) does not even send the ground state to a constant
+t=np.linspace(-15,15,6001); dt=t[1]-t[0]
+for n in range(4):
+    for zz in (0.3+0.2j,-0.5+0.7j):
+        Bf=np.sum(np.exp(-zz**2/2-t**2/2+np.sqrt(2)*zz*t)*hermite_fn(n,t))*dt*pi**-0.25
+        assert abs(Bf-zz**n/sqrt(factorial(n)))<1e-10
+print("standard Bargmann kernel: B h_n = z^n/sqrt(n!) for n=0..3: True")
+H0=np.exp(-t**2/2)/sqrt(2*pi)
+vals=[np.sum(np.exp(-zz**2-t**2/2+zz*t)*H0)*dt/sqrt(2*pi) for zz in (0,0.5,1.0)]
+print("kernel exp(-z^2-t^2/2+zt): image of H_0 at z=0,0.5,1:",np.round(vals,6),"(not constant)")
+
+# 6) Fock model: A = Y/sqrt2 = (x - d/dx)/sqrt2 is the CREATION operator; [A,A*] = -1 with the article's naming.
+import sympy as sp
+xs,zs=sp.symbols('x z')
+g=sp.exp(-xs**2/2)*(xs**3+2*xs)
+Yop=lambda h: xs*h-sp.diff(h,xs); Xop=lambda h: xs*h+sp.diff(h,xs)
+A=lambda h: Yop(h)/sp.sqrt(2); As=lambda h: Xop(h)/sp.sqrt(2)
+print("[A,A*] g / g with A=Y/sqrt2:",sp.simplify((A(As(g))-As(A(g)))/g))
+D=lambda h: -sp.diff(h,xs,2)+xs**2*h
+print("2A*A+I - D with A=Y/sqrt2:",sp.simplify((2*As(A(g))+g-D(g))/g),
+      "; with A=X/sqrt2:",sp.simplify((2*A(As(g))+g-D(g))/g))
+# on polynomials in z: A=d/dz, A*=z, L0=(z d/dz+1/2)/2, L_{-1}=A^2/2, L_1=A*^2/2
+p=sum(sp.Rational(k+1,3)*zs**k for k in range(6))
+L0=lambda h:(zs*sp.diff(h,zs)+h/2)/2; Lm=lambda h: sp.diff(h,zs,2)/2; Lp=lambda h: zs**2*h/2
+br=lambda P,Q,h: sp.expand(P(Q(h))-Q(P(h)))
+print("[L_{-1},L_1] = -2L_0 ?",sp.expand(br(Lm,Lp,p)+2*L0(p))==0,"  = +2L_0 ?",sp.expand(br(Lm,Lp,p)-2*L0(p))==0)
+print("[L_0,L_{-1}] = L_{-1} ?",sp.expand(br(L0,Lm,p)-Lm(p))==0,"  = -L_{-1} ?",sp.expand(br(L0,Lm,p)+Lm(p))==0)
+print("eigenvalues of L_0 on z^n:",[sp.simplify(L0(zs**n)/zs**n) for n in range(4)])
+
+# 7) Gaussian kernels: T_{Z1}T_{Z2} = sqrt(pi)(D1+A2)^{-1/2} T_{Z3}; Mehler's heat kernel in this form
+def KZ(Z,x,y): A_,B_,D_=Z; return np.exp(-(A_*x*x+2*B_*x*y+D_*y*y))
+Z1=(1.0+0.2j,-0.3,0.8); Z2=(0.6,0.5-0.1j,1.2+0.3j)
+s=D1A2=Z1[2]+Z2[0]
+Z3=(Z1[0]-Z1[1]**2/s,-Z1[1]*Z2[1]/s,Z2[2]-Z2[1]**2/s)
+yy=np.linspace(-12,12,8001); dy=yy[1]-yy[0]
+for (x,zz) in ((0.3,-0.7),(1.1,0.4)):
+    comp=np.sum(KZ(Z1,x,yy)*KZ(Z2,yy,zz))*dy
+    print(f"T_Z1 T_Z2 kernel / T_Z3 kernel at ({x},{zz}) = {comp/KZ(Z3,x,zz):.6f};  (D1+A2)^-1/2 = {s**-0.5:.6f};  sqrt(pi)(D1+A2)^-1/2 = {sqrt(pi)*s**-0.5:.6f}")
+tt=0.4
+Zhalf=(1/np.tanh(2*tt)/2,-1/np.sinh(2*tt)/2,1/np.tanh(2*tt)/2)
+xs_,ys_=np.array([-0.6,0.2,1.3]),np.array([0.9,-0.4,0.5])
+spec=sum(np.exp(-(2*n+1)*tt)*hermite_fn(n,xs_)*hermite_fn(n,ys_) for n in range(80))
+print("e^{-tD} kernel / [(2pi)^-1/2 cosech(2t)^1/2 T_{Z(t)/2}]:",np.round(spec/((2*pi)**-0.5*np.sinh(2*tt)**-0.5*KZ(Zhalf,xs_,ys_)),10))
+
+# 8) Finite abelian group A=Z/N (N odd), Q(x)=exp(2 pi i c x^2/N); check (pi(S)pi(R))^3 = mu pi(Z), mu = Gauss sum / sqrt|A|
+for N,c in ((5,1),(7,3),(11,1),(15,2)):
+    Q=lambda x: cmath.exp(2j*pi*c*x*x/N)
+    pair=lambda a,b: Q(a)*Q(b)/Q(a+b)
+    S=np.array([ [pair(-x,tt_) for x in range(N)] for tt_ in range(N)])/sqrt(N)
+    R=np.diag([1/Q(tt_) for tt_ in range(N)])
+    Zm=np.zeros((N,N)); 
+    for tt_ in range(N): Zm[tt_,(-tt_)%N]=1
+    M3=np.linalg.matrix_power(S@R,3)
+    mu=sum(Q(x) for x in range(N))/sqrt(N)
+    lam=M3[0,0]
+    print(f"N={N:2d} c={c}: (SR)^3 = lam*Z exactly: {np.abs(M3-lam*Zm).max()<1e-9};  lam = {lam:.4f},",
+          f"mu = |A|^-1/2 sum Q = {mu:.4f}, conj(mu) = {mu.conjugate():.4f}")
+
+# 9) Gauss sums and quadratic reciprocity
+for m in range(1,8):
+    s_=sum(cmath.exp(1j*pi*x*x/(2*m)) for x in range(2*m))
+    assert abs(s_-sqrt(m)*(1+1j))<1e-9
+Gs=lambda c,m: sum(cmath.exp(2j*pi*c*x*x/m) for x in range(m))
+for m in (3,5,7,9,11,13,15,21):
+    assert abs(Gs(1,m)-(sqrt(m) if m%4==1 else 1j*sqrt(m)))<1e-9
+leg2=lambda a,p: legendre(a,p)
+primes=[3,5,7,11,13,17,19,23]
+ok=all(abs(Gs(1,p*q)/(Gs(1,p)*Gs(1,q))-leg2(p,q)*leg2(q,p))<1e-9 and leg2(p,q)*leg2(q,p)==(-1)**((p-1)*(q-1)//4)
+       for p in primes for q in primes if p<q)
+print("sum_{x mod 2m} e^{pi i x^2/2m} = sqrt(m)(1+i) for m<=7; G(1,m) values; G(1,pq)/G(1,p)G(1,q) = (p/q)(q/p) = (-1)^((p-1)(q-1)/4):",ok)
+
+# 10) Theta functions Theta_{n,m}(tau,z) = sum_{k in n/2m+Z} q^{m k^2} u^{2mk}, q=e^{2 pi i tau}, u=e^{pi i z}
+def Th(n,m,tau,z,K=40):
+    ks=np.arange(-K,K+1)+n/(2*m)
+    return np.sum(np.exp(2j*pi*tau*m*ks**2+2j*pi*m*ks*z))
+tau=0.13+0.9j; z=0.21-0.17j; m=3
+for n in (1,2):
+    q=cmath.exp(2j*pi*tau); u=cmath.exp(1j*pi*z)
+    print(f"n={n} m={m}: Th(z+1)/Th = {Th(n,m,tau,z+1)/Th(n,m,tau,z):.6f} (e^(pi i n) = {cmath.exp(1j*pi*n).real:+.0f})",
+          f"| Th(tau+1)/Th = {Th(n,m,tau+1,z)/Th(n,m,tau,z):.6f}, e^(pi i n^2/m) = {cmath.exp(1j*pi*n*n/m):.6f}, e^(pi i n^2/2m) = {cmath.exp(1j*pi*n*n/(2*m)):.6f}")
+    print(f"      Th(z+tau)/Th = {Th(n,m,tau,z+tau)/Th(n,m,tau,z):.6f}, article q^-1 u^-1 = {1/(q*u):.6f};",
+          f" Th(z+2tau)/Th = {Th(n,m,tau,z+2*tau)/Th(n,m,tau,z):.6f}, q^-m u^-2m = {q**(-m)*u**(-2*m):.6f}")
+    for zz in (0,z):
+        lhs=Th(n,m,-1/tau,zz/tau)
+        rhs=sum(cmath.exp(-1j*pi*n*n2/m)*Th(n2,m,tau,zz) for n2 in range(2*m))*(-1j*tau/(2*m))**0.5
+        art=sum(cmath.exp(-1j*pi*n*n2/m)*Th(n2,m,tau,zz) for n2 in range(2*m))*tau**0.5*cmath.exp(-1j*pi/8)*(2*m)**-0.5
+        print(f"      z={zz}: LHS/[(-i tau/2m)^1/2 sum] = {lhs/rhs:.6f}  e^(pi i m z^2/2tau) = {cmath.exp(1j*pi*m*zz*zz/(2*tau)):.6f}   LHS/article RHS = {lhs/art:.6f}")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+p= 3 |SL2|=   24  hom error 1.0e-15  unitary error 6.7e-16  <chi,chi>=2.000  even part dim 2 <,>=1.000  odd part dim 1 <,>=1.000
+p= 5 |SL2|=  120  hom error 4.8e-16  unitary error 4.4e-16  <chi,chi>=2.000  even part dim 3 <,>=1.000  odd part dim 2 <,>=1.000
+p= 7 |SL2|=  336  hom error 2.1e-15  unitary error 1.3e-15  <chi,chi>=2.000  even part dim 4 <,>=1.000  odd part dim 3 <,>=1.000
+p=11 |SL2|= 1320  hom error 7.7e-16  unitary error 5.6e-16  <chi,chi>=2.000  even part dim 6 <,>=1.000  odd part dim 5 <,>=1.000
+p=13 |SL2|= 2184  hom error 1.5e-15  unitary error 1.0e-15  <chi,chi>=2.000  even part dim 7 <,>=1.000  odd part dim 6 <,>=1.000
+n=0: max|F h_n - (-i)^n h_n| = 1.2e-16
+n=1: max|F h_n - (-i)^n h_n| = 2.3e-16
+n=2: max|F h_n - (-i)^n h_n| = 1.4e-16
+n=3: max|F h_n - (-i)^n h_n| = 1.7e-16
+n=4: max|F h_n - (-i)^n h_n| = 2.2e-16
+n=5: max|F h_n - (-i)^n h_n| = 2.2e-16
+Mehler kernel vs spectral sum: 2.7755575615628914e-17
+Weyl cocycle c = (0.906870042299-0.421410401367j)  e^{-iB/2} = (0.906870042299-0.421410401367j)  e^{iB} = (0.64482654724+0.764328937026j)
+Im(z1*conj z2) = -0.87  B(z1,z2) = x1y2-y1x2 = 0.87
+standard Bargmann kernel: B h_n = z^n/sqrt(n!) for n=0..3: True
+kernel exp(-z^2-t^2/2+zt): image of H_0 at z=0,0.5,1: [0.282095 0.233865 0.133252] (not constant)
+[A,A*] g / g with A=Y/sqrt2: -1
+2A*A+I - D with A=Y/sqrt2: 2 ; with A=X/sqrt2: 0
+[L_{-1},L_1] = -2L_0 ? False   = +2L_0 ? True
+[L_0,L_{-1}] = L_{-1} ? False   = -L_{-1} ? True
+eigenvalues of L_0 on z^n: [1/4, 3/4, 5/4, 7/4]
+T_Z1 T_Z2 kernel / T_Z3 kernel at (0.3,-0.7) = 1.497997+0.000000j;  (D1+A2)^-1/2 = 0.845154;  sqrt(pi)(D1+A2)^-1/2 = 1.497997
+T_Z1 T_Z2 kernel / T_Z3 kernel at (1.1,0.4) = 1.497997+0.000000j;  (D1+A2)^-1/2 = 0.845154;  sqrt(pi)(D1+A2)^-1/2 = 1.497997
+e^{-tD} kernel / [(2pi)^-1/2 cosech(2t)^1/2 T_{Z(t)/2}]: [1. 1. 1.]
+N= 5 c=1: (SR)^3 = lam*Z exactly: True;  lam = 1.0000+0.0000j, mu = |A|^-1/2 sum Q = 1.0000-0.0000j, conj(mu) = 1.0000+0.0000j
+N= 7 c=3: (SR)^3 = lam*Z exactly: True;  lam = -0.0000+1.0000j, mu = |A|^-1/2 sum Q = -0.0000-1.0000j, conj(mu) = -0.0000+1.0000j
+N=11 c=1: (SR)^3 = lam*Z exactly: True;  lam = 0.0000-1.0000j, mu = |A|^-1/2 sum Q = 0.0000+1.0000j, conj(mu) = 0.0000-1.0000j
+N=15 c=2: (SR)^3 = lam*Z exactly: True;  lam = 0.0000-1.0000j, mu = |A|^-1/2 sum Q = 0.0000+1.0000j, conj(mu) = 0.0000-1.0000j
+sum_{x mod 2m} e^{pi i x^2/2m} = sqrt(m)(1+i) for m<=7; G(1,m) values; G(1,pq)/G(1,p)G(1,q) = (p/q)(q/p) = (-1)^((p-1)(q-1)/4): True
+n=1 m=3: Th(z+1)/Th = -1.000000+0.000000j (e^(pi i n) = -1) | Th(tau+1)/Th = 0.866025+0.500000j, e^(pi i n^2/m) = 0.500000+0.866025j, e^(pi i n^2/2m) = 0.866025+0.500000j
+      Th(z+tau)/Th = -0.178050+0.668868j, article q^-1 u^-1 = 15.760190-166.725394j;  Th(z+2tau)/Th = 938707.558764-118586.342441j, q^-m u^-2m = 938707.558764-118586.342441j
+      z=0: LHS/[(-i tau/2m)^1/2 sum] = 1.000000+0.000000j  e^(pi i m z^2/2tau) = 1.000000+0.000000j   LHS/article RHS = 0.923880-0.382683j
+      z=(0.21-0.17j): LHS/[(-i tau/2m)^1/2 sum] = 1.068755-0.396130j  e^(pi i m z^2/2tau) = 1.068755-0.396130j   LHS/article RHS = 0.835809-0.774971j
+n=2 m=3: Th(z+1)/Th = 1.000000-0.000000j (e^(pi i n) = +1) | Th(tau+1)/Th = -0.500000+0.866025j, e^(pi i n^2/m) = -0.500000-0.866025j, e^(pi i n^2/2m) = -0.500000+0.866025j
+      Th(z+tau)/Th = 0.730460+11.574792j, article q^-1 u^-1 = 15.760190-166.725394j;  Th(z+2tau)/Th = 938707.558764-118586.342441j, q^-m u^-2m = 938707.558764-118586.342441j
+      z=0: LHS/[(-i tau/2m)^1/2 sum] = 1.000000-0.000000j  e^(pi i m z^2/2tau) = 1.000000+0.000000j   LHS/article RHS = 0.923880-0.382683j
+      z=(0.21-0.17j): LHS/[(-i tau/2m)^1/2 sum] = 1.068755-0.396130j  e^(pi i m z^2/2tau) = 1.068755-0.396130j   LHS/article RHS = 0.835809-0.774971j
+</pre></div>
+
+== ראו גם ==
+* [[התמרת פורייה]]
+* [[פולינומי הרמיט]]
+* [[פונקציית תטא]]
+* [[משפט ההדדיות הריבועית|חוק ההדדיות הריבועית]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">V. Bargmann, Group representations on Hilbert spaces of analytic functions, in: Analytic methods in mathematical physics, Gordon and Breach, 1970, 27–63.</span>
+* <span dir="ltr">G. B. Folland, Harmonic analysis in phase space, Annals of Mathematics Studies 122, Princeton University Press, 1989.</span>
+* <span dir="ltr">R. Howe, Quantum mechanics and partial differential equations, J. Funct. Anal. 38 (1980), 188–254.</span>
+* <span dir="ltr">R. Howe, The oscillator semigroup, Proc. Sympos. Pure Math. 48, AMS, 1988, 61–132.</span>
+* <span dir="ltr">R. Howe, E.-C. Tan, Non-abelian harmonic analysis: applications of SL(2,R), Springer, 1992.</span>
+* <span dir="ltr">C. Itzykson, Remarks on boson commutation rules, Comm. Math. Phys. 4 (1967), 92–122.</span>
+* <span dir="ltr">M. Kashiwara, M. Vergne, On the Segal–Shale–Weil representations and harmonic polynomials, Invent. Math. 44 (1978), 1–47.</span>
+* <span dir="ltr">J. D. Lawson, Semigroups in Möbius and Lorentzian geometry, Geom. Dedicata 70 (1998), 139–180.</span>
+* <span dir="ltr">G. Lion, M. Vergne, The Weil representation, Maslov index and theta series, Progress in Mathematics 6, Birkhäuser, 1980.</span>
+* <span dir="ltr">D. Mumford, M. Nori, P. Norman, Tata Lectures on Theta III, Birkhäuser, 2006.</span>
+* <span dir="ltr">G. I. Olshanskii, Invariant cones in Lie algebras, Lie semigroups and the holomorphic discrete series, Funct. Anal. Appl. 15 (1981), 275–285.</span>
+* <span dir="ltr">A. Pressley, G. B. Segal, Loop groups, Oxford University Press, 1986.</span>
+* <span dir="ltr">G. B. Segal, Unitary representations of some infinite-dimensional groups, Comm. Math. Phys. 80 (1981), 301–342.</span>
+* <span dir="ltr">A. Weil, Sur certains groupes d'opérateurs unitaires, Acta Math. 111 (1964), 143–211.</span>
+* <span dir="ltr">N. Wiener, The Fourier integral and certain of its applications, Cambridge University Press, 1933.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת ההצגות]]
+[[קטגוריה:פונקציות תטא]]

@@ -1122,7 +1122,7 @@ Additive number theory:
 - [x] Skolem problem
 - [x] Triangular array
 - [x] Metaplectic group
-- [ ] Oscillator representation
+- [x] Oscillator representation
 - [x] Q-theta function
 - [x] Theta characteristic
 - [x] Theta divisor
