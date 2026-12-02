@@ -632,7 +632,7 @@ Additive number theory:
 - [x] Fontaine's period rings
 - [x] Genus character
 - [x] Greenberg's conjectures
-- [ ] Group cohomology
+- [x] Group cohomology
 - [x] Hasse invariant of an algebra
 - [x] Herbrand quotient
 - [x] Hermite's problem

@@ -1,0 +1,369 @@
+ב[[מתמטיקה]] (וליתר דיוק ב[[אלגברה הומולוגית]]), '''קוהומולוגיה של חבורות''' (באנגלית: '''group cohomology''') היא אוסף של כלים מתמטיים לחקר [[חבורה (מבנה אלגברי)|חבורות]] בעזרת תורת הקוהומולוגיה, טכניקה מ[[טופולוגיה אלגברית]]. בדומה ל[[הצגה (תורת החבורות)|הצגות של חבורות]], הקוהומולוגיה של חבורות מתבוננת בפעולות של חבורה <math>G</math> על <math>G</math>-מודול <math>M</math> מתאים כדי להבהיר את תכונות החבורה. כשמתייחסים ל-<math>G</math>-מודול כאל סוג של מרחב טופולוגי, שבו איברי <math>G^n</math> מייצגים סימפלקסים מממד <math>n</math>, אפשר לחשב תכונות טופולוגיות של המרחב, כמו חבורות הקוהומולוגיה <math>H^n(G, M)</math>. חבורות הקוהומולוגיה נותנות בתורן מידע על המבנה של החבורה <math>G</math> ושל ה-<math>G</math>-מודול <math>M</math> עצמם. הקוהומולוגיה של חבורות משחקת תפקיד בחקר נקודות השבת של פעולת חבורה על מודול או על מרחב, ובחקר מודול המנה או מרחב המנה ביחס לפעולת חבורה. משתמשים בה באלגברה מופשטת, באלגברה הומולוגית, בטופולוגיה אלגברית ובתורת המספרים האלגברית, וגם בשימושים בתורת החבורות עצמה. כמו בטופולוגיה האלגברית, יש תורה דואלית שנקראת '''הומולוגיה של חבורות'''. אפשר גם להרחיב את הטכניקות למקרה שבו <math>G</math> פועלת, במקום על <math>G</math>-מודול, על <math>G</math>-חבורה לא אבלית; זו בעצם הכללה של מודול למקדמים לא אבליים.
+
+לרעיונות האלגבריים האלה יש קשר הדוק לרעיונות טופולוגיים. הקוהומולוגיה של חבורה בדידה <math>G</math> היא הקוהומולוגיה הסינגולרית של מרחב מתאים שה[[חבורה יסודית|חבורה היסודית]] שלו היא <math>G</math>, כלומר מרחב אילנברג–מקליין המתאים. כך, אפשר לחשוב על הקוהומולוגיה של <math>\mathbb Z</math> כעל הקוהומולוגיה הסינגולרית של המעגל <math>S^1</math>, ועל הקוהומולוגיה של <math>\mathbb Z/2\mathbb Z</math> כעל הקוהומולוגיה הסינגולרית של [[מרחב פרויקטיבי ממשי|המרחב הפרויקטיבי הממשי]] האינסופי <math>\mathbb P^\infty(\mathbb R)</math>.
+
+ידוע הרבה על הקוהומולוגיה של חבורות, כולל פירושים לקוהומולוגיה בממדים נמוכים, פונקטוריאליות, ואיך להחליף חבורות. התחום התחיל בשנות ה-20 של המאה ה-20, הבשיל בסוף שנות ה-40, והוא עדיין תחום מחקר פעיל.
+
+== מוטיבציה ==
+פרדיגמה כללית בתורת החבורות היא שחבורה <math>G</math> צריך לחקור דרך ההצגות שלה. הכללה קלה של ההצגות היא '''<math>G</math>-מודולים''': <math>G</math>-מודול הוא חבורה אבלית <math>M</math> יחד עם פעולה של <math>G</math> על <math>M</math>, שבה כל איבר של <math>G</math> פועל כאוטומורפיזם של <math>M</math>. נכתוב את <math>G</math> בכתיב כפלי ואת <math>M</math> בכתיב חיבורי.
+
+בהינתן <math>G</math>-מודול <math>M</math>, טבעי להתבונן בתת-המודול של האיברים האינווריאנטיים תחת <math>G</math>:
+:<math>M^G = \{x \in M \mid \forall g \in G:\ gx = x\}.</math>
+אם <math>N</math> תת-מודול של <math>M</math> (כלומר תת-חבורה של <math>M</math> ש-<math>G</math> מעבירה לעצמה), באופן כללי לא נכון שהאינווריאנטים ב-<math>M/N</math> מתקבלים כמנה של האינווריאנטים ב-<math>M</math> באינווריאנטים ב-<math>N</math>: להיות אינווריאנטי "מודולו <math>N</math>" הוא תנאי רחב יותר. המטרה של הקוהומולוגיה הראשונה <math>H^1(G, N)</math> היא למדוד בדיוק את ההבדל הזה.
+
+הפונקטורים <math>H^*</math> של הקוהומולוגיה של חבורות מודדים באופן כללי עד כמה לקיחת אינווריאנטים אינה שומרת על [[סדרה מדויקת|סדרות מדויקות]]. זה מתבטא בסדרה מדויקת ארוכה.
+
+== הגדרות ==
+אוסף כל ה-<math>G</math>-מודולים הוא [[קטגוריה (מתמטיקה)|קטגוריה]] (המורפיזמים הם הומומורפיזמים שקולים, כלומר הומומורפיזמים של חבורות <math>f</math> שמקיימים <math>f(g \cdot m) = g \cdot f(m)</math> לכל <math>g \in G</math> ו-<math>m \in M</math>). שליחת כל מודול <math>M</math> לחבורת האינווריאנטים <math>M^G</math> נותנת [[פונקטור]] מקטגוריית ה-<math>G</math>-מודולים לקטגוריית החבורות האבליות. הפונקטור הזה מדויק משמאל, אבל לא בהכרח מדויק מימין. לכן אפשר לבנות את ה[[פונקטור נגזר|פונקטורים הנגזרים]] הימניים שלו (בקטגוריית ה-<math>G</math>-מודולים יש מספיק אובייקטים אינג'קטיביים, כי היא איזומורפית לקטגוריית המודולים מעל [[חוג חבורה|חוג החבורה]] <math>\mathbb Z[G]</math>). הערכים שלהם הם חבורות אבליות, והם מסומנים <math>H^n(G, M)</math>, "חבורת הקוהומולוגיה ה-<math>n</math>-ית של <math>G</math> עם מקדמים ב-<math>M</math>". בנוסף, אפשר לזהות את <math>H^0(G, M)</math> עם <math>M^G</math>.
+
+=== קומפלקסים של קושרשראות ===
+את ההגדרה הקטגורית בעזרת פונקטורים נגזרים אפשר לממש ולחשב בעזרת קומפלקס קושרשראות סטנדרטי, שחלק מהמחברים משתמשים בו כהגדרה. עבור <math>n \ge 0</math>, תהי <math>C^n(G, M)</math> החבורה של כל הפונקציות מ-<math>G^n</math> ל-<math>M</math> (כאן <math>G^0</math> היא קבוצה בת נקודה אחת, ולכן <math>C^0(G, M) = M</math>).{{הערה|בערך האנגלי נכתב ש-<math>G^0</math> פירושו <math>\operatorname{id}_G</math>. הכוונה היא למכפלה הריקה, כלומר קבוצה בת איבר אחד, כך ש-<math>C^0(G, M) = M</math> ו-<math>d^1(m)(g) = gm - m</math>.}} זו חבורה אבלית, ואיבריה נקראים '''<math>n</math>-קושרשראות''' (לא-הומוגניות). הומומורפיזמי הקו-שפה מוגדרים על ידי
+:<math>d^{n+1}: C^n(G, M) \to C^{n+1}(G, M),</math>
+:<math>\left(d^{n+1}\varphi\right)(g_1, \ldots, g_{n+1}) = g_1\varphi(g_2, \dots, g_{n+1}) + \sum_{i=1}^n(-1)^i\varphi(g_1, \ldots, g_{i-1}, g_ig_{i+1}, \ldots, g_{n+1}) + (-1)^{n+1}\varphi(g_1, \ldots, g_n).</math>
+אפשר לבדוק ש-<math>d^{n+1} \circ d^n = 0</math>, ולכן זה קומפלקס קושרשראות שאפשר לחשב את הקוהומולוגיה שלו. אפשר להראות שההגדרה שלמעלה בעזרת פונקטורים נגזרים איזומורפית לקוהומולוגיה של הקומפלקס הזה,
+:<math>H^n(G, M) = Z^n(G, M)/B^n(G, M),</math>
+כאשר חבורות ה-<math>n</math>-קוציקלים וה-<math>n</math>-קושפות מוגדרות כ-
+:<math>Z^n(G, M) = \ker(d^{n+1}),\qquad B^n(G, M) = \begin{cases}0 & n = 0\\ \operatorname{im}(d^n) & n \ge 1.\end{cases}</math>
+
+=== הפונקטורים <math>\operatorname{Ext}^n</math> וההגדרה הפורמלית ===
+אם חושבים על <math>G</math>-מודולים כעל מודולים מעל חוג החבורה <math>\mathbb Z[G]</math>, אפשר לשים לב ש-
+:<math>H^0(G, M) = M^G = \operatorname{Hom}_{\mathbb Z[G]}(\mathbb Z, M),</math>
+כלומר תת-החבורה של האיברים האינווריאנטיים מזוהה עם חבורת ההומומורפיזמים מ-<math>\mathbb Z</math>, כ-<math>G</math>-מודול טריוויאלי (כל איבר של <math>G</math> פועל כזהות), ל-<math>M</math>. מכיוון שפונקטורי Ext הם הפונקטורים הנגזרים של Hom, יש איזומורפיזם טבעי
+:<math>H^n(G, M) = \operatorname{Ext}^n_{\mathbb Z[G]}(\mathbb Z, M).</math>
+את חבורות ה-Ext אפשר לחשב גם בעזרת רזולוציה פרויקטיבית של <math>\mathbb Z</math>, והיתרון הוא שרזולוציה כזו תלויה רק ב-<math>G</math> ולא ב-<math>M</math>. תהי <math>F</math> רזולוציה פרויקטיבית (למשל חופשית) של ה-<math>\mathbb Z[G]</math>-מודול הטריוויאלי <math>\mathbb Z</math>:
+:<math>\cdots \to F_n \to F_{n-1} \to \cdots \to F_0 \to \mathbb Z \to 0.</math>
+למשל, תמיד אפשר לקחת את רזולוציית חוגי החבורה <math>F_n = \mathbb Z[G^{n+1}]</math>, עם המורפיזמים
+:<math>f_n: \mathbb Z[G^{n+1}] \to \mathbb Z[G^n],\qquad (g_0, g_1, \ldots, g_n) \mapsto \sum_{i=0}^n(-1)^i(g_0, \ldots, \widehat{g_i}, \dots, g_n).</math>
+עבור <math>\mathbb Z[G]</math>-מודולים <math>N</math> ו-<math>M</math>, <math>\operatorname{Hom}_G(N, M)</math> היא החבורה האבלית של ה-<math>\mathbb Z[G]</math>-הומומורפיזמים מ-<math>N</math> ל-<math>M</math>. מכיוון ש-<math>\operatorname{Hom}_G(-, M)</math> פונקטור קונטרה-וריאנטי שהופך חצים, הפעלתו על <math>F</math> איבר אחר איבר, והשמטת <math>\operatorname{Hom}_G(\mathbb Z, M)</math>, נותנת קומפלקס קושרשראות
+:<math>\cdots \leftarrow \operatorname{Hom}_G(F_n, M) \leftarrow \operatorname{Hom}_G(F_{n-1}, M) \leftarrow \dots \leftarrow \operatorname{Hom}_G(F_0, M) \leftarrow 0.</math>
+חבורות הקוהומולוגיה <math>H^*(G, M)</math> מוגדרות כקוהומולוגיה של הקומפלקס הזה:
+:<math>H^n(G, M) = H^n(\operatorname{Hom}_G(F, M)),\qquad n \ge 0.</math>
+
+הבנייה הזאת נותנת תחילה אופרטור קו-שפה שפועל על קושרשראות '''הומוגניות''': אלה איברי <math>\operatorname{Hom}_G(F, M)</math>, כלומר פונקציות <math>\phi_n: G^n \to M</math> שמקיימות
+:<math>g\phi_n(g_1, g_2, \ldots, g_n) = \phi_n(gg_1, gg_2, \ldots, gg_n).</math>
+אופרטור הקו-שפה <math>\delta: C^n \to C^{n+1}</math> מוגדר באופן טבעי, למשל
+:<math>\delta\phi_2(g_1, g_2, g_3) = \phi_2(g_2, g_3) - \phi_2(g_1, g_3) + \phi_2(g_1, g_2).</math>
+הקשר לאופרטור <math>d</math> מהפרק הקודם, שפועל על הקושרשראות הלא-הומוגניות <math>\varphi</math>, ניתן על ידי שינוי הפרמטרים
+:<math>\varphi_2(g_1, g_2) = \phi_3(1, g_1, g_1g_2),\qquad \varphi_3(g_1, g_2, g_3) = \phi_4(1, g_1, g_1g_2, g_1g_2g_3),</math>
+וכן הלאה. לכן
+:<math>\begin{align}
+d\varphi_2(g_1, g_2, g_3) &= \delta\phi_3(1, g_1, g_1g_2, g_1g_2g_3)\\
+&= \phi_3(g_1, g_1g_2, g_1g_2g_3) - \phi_3(1, g_1g_2, g_1g_2g_3) + \phi_3(1, g_1, g_1g_2g_3) - \phi_3(1, g_1, g_1g_2)\\
+&= g_1\varphi_2(g_2, g_3) - \varphi_2(g_1g_2, g_3) + \varphi_2(g_1, g_2g_3) - \varphi_2(g_1, g_2),
+\end{align}</math>
+כמו בפרק הקודם.
+
+=== קוהומולוגיה של המרחב המסווג ===
+דרך נוספת להגדיר קוהומולוגיה של חבורות היא בעזרת תורות קוהומולוגיה טופולוגיות (כמו קוהומולוגיה סימפליציאלית, סינגולרית או קוהומולוגיה של אלומות). ליתר דיוק, אפשר לבטא את חבורות הקוהומולוגיה גם כ-
+:<math>H^n(BG, \mathbb Z) \cong H^n(G, \mathbb Z),</math>
+כאשר <math>BG</math> '''מרחב מסווג''' של <math>G</math>: מרחב שהחבורה היסודית שלו היא <math>G</math> וחבורות ההומוטופיה הגבוהות שלו מתאפסות (מרחב אילנברג–מקליין <math>K(G, 1)</math>; כאן <math>G</math> בדידה, ולחבורות טופולוגיות כלליות <math>\pi_n(BG) = \pi_{n-1}(G)</math>). למשל, מרחבים מסווגים ל-<math>\mathbb Z</math>, ל-<math>\mathbb Z/2</math> ול-<math>\mathbb Z/n</math> הם המעגל <math>S^1</math>, המרחב הפרויקטיבי הממשי האינסופי <math>\mathbb P^\infty(\mathbb R) = \bigcup_n\mathbb P^n(\mathbb R)</math>, ומרחבי עדשה, בהתאמה. באופן כללי אפשר לבנות את <math>BG</math> כמנה <math>EG/G</math>, כאשר <math>EG</math> מרחב כוויץ ש-<math>G</math> פועלת עליו באופן חופשי. למרחב <math>BG</math> אין בהכרח תיאור גאומטרי נוח, אף שיש כזה לכמה מחלקות חשובות של חבורות, למשל חבורות היפרבוליות במובן של גרומוב וחבורות אריתמטיות.
+
+באופן כללי יותר, לכל <math>G</math>-מודול <math>M</math> אפשר להתאים מערכת מקדמים מקומית על <math>BG</math>, והאיזומורפיזם שלמעלה מוכלל לאיזומורפיזם <math>H^n(BG, M) = H^n(G, M)</math>.
+
+== הומולוגיה של חבורות ==
+באופן דואלי לבניית הקוהומולוגיה של חבורות, יש ההגדרה הבאה של '''הומולוגיה של חבורות''': בהינתן <math>G</math>-מודול <math>M</math>, יהי <math>DM</math> תת-המודול שנוצר על ידי האיברים מהצורה <math>g \cdot m - m</math>, <math>g \in G</math>, <math>m \in M</math>. מתאימים ל-<math>M</math> את '''מודול הקו-אינווריאנטים''' שלו, המנה
+:<math>M_G := M/DM;</math>
+זה פונקטור מדויק מימין. הפונקטורים הנגזרים השמאליים שלו הם לפי ההגדרה ההומולוגיה של החבורה, <math>H_n(G, M)</math>.
+
+הפונקטור הקו-וריאנטי ששולח את <math>M</math> ל-<math>M_G</math> איזומורפי לפונקטור ששולח את <math>M</math> ל-<math>\mathbb Z \otimes_{\mathbb Z[G]} M</math>, כאשר על <math>\mathbb Z</math> הפעולה הטריוויאלית של <math>G</math>. לכן יש גם ביטוי להומולוגיה של חבורות בעזרת פונקטורי Tor,
+:<math>H_n(G, M) = \operatorname{Tor}_n^{\mathbb Z[G]}(\mathbb Z, M).</math>
+שימו לב שמוסכמת האינדקס העליון/התחתון לקוהומולוגיה/הומולוגיה מתאימה למוסכמה לאינווריאנטים/קו-אינווריאנטים, בעוד שהקידומת "קו-" מתחלפת:
+* אינדקסים עליונים מתאימים לקוהומולוגיה <math>H^*</math> ולאינווריאנטים <math>X^G</math>, ואילו
+* אינדקסים תחתונים מתאימים להומולוגיה <math>H_*</math> ולקו-אינווריאנטים <math>X_G := X/G</math>.
+
+במפורש, את חבורות ההומולוגיה <math>H_n(G, M)</math> אפשר לחשב כך: מתחילים מרזולוציה פרויקטיבית <math>F</math> של ה-<math>\mathbb Z[G]</math>-מודול הטריוויאלי <math>\mathbb Z</math>, כמו בפרק הקודם, ומפעילים את הפונקטור הקו-וריאנטי <math>\cdot \otimes_{\mathbb Z[G]} M</math> על <math>F</math> איבר אחר איבר, ומקבלים קומפלקס שרשראות <math>F \otimes_{\mathbb Z[G]} M</math>. אז <math>H_n(G, M) = H_n(F \otimes_{\mathbb Z[G]} M)</math> לכל <math>n \ge 0</math>.
+
+את ההומולוגיה והקוהומולוגיה אפשר לטפל באופן אחיד עבור חבורות מסוימות, בעיקר חבורות סופיות, בעזרת רזולוציות שלמות ו[[חבורת קוהומולוגיה של טייט|חבורות הקוהומולוגיה של טייט]].
+
+ההומולוגיה <math>H_*(G, k)</math> של חבורות אבליות <math>G</math> עם ערכים בתחום ראשי <math>k</math> קשורה קשר הדוק לאלגברה החיצונית <math>\wedge^*(G \otimes k)</math>; למשל, השתיים איזומורפיות אם כל הראשוניים <math>p</math> שעבורם יש ל-<math>G</math> פיתול <math>p</math> הפיכים ב-<math>k</math>.
+
+== חבורות קוהומולוגיה בממדים נמוכים ==
+לפי ההגדרה, הקוהומולוגיה בממד 0 היא <math>H^0(G, M) = M^G</math>, מודול האינווריאנטים. גם לקוהומולוגיות בממד הראשון ובממד השני יש פירושים אלגבריים פשוטים.
+
+=== <math>H^1</math> ===
+חבורת הקוהומולוגיה הראשונה היא המנה של מה שנקרא '''הומומורפיזמים מוצלבים''', כלומר העתקות (של קבוצות) <math>f: G \to M</math> שמקיימות <math>f(ab) = f(a) + af(b)</math> לכל <math>a, b \in G</math>, ב'''הומומורפיזמים המוצלבים הראשיים''', כלומר העתקות <math>f: G \to M</math> מהצורה <math>f(g) = gm - m</math> עבור <math>m \in M</math> קבוע. זה נובע מהגדרת הקושרשראות שלמעלה.
+
+אם הפעולה של <math>G</math> על <math>M</math> '''טריוויאלית''', מתקבל <math>H^1(G, M) = \operatorname{Hom}(G, M)</math>, חבורת ההומומורפיזמים <math>G \to M</math>: ההומומורפיזמים המוצלבים הם אז פשוט הומומורפיזמים רגילים, והקושפות (ההומומורפיזמים המוצלבים הראשיים) הן זהותית אפס.
+
+לעומת זאת, נתבונן ב-<math>H^1(\mathbb Z/2, \mathbb Z_-)</math>, כאשר <math>\mathbb Z_-</math> מסמן את המבנה הלא טריוויאלי של <math>\mathbb Z/2</math>-מודול על החבורה החיבורית של השלמים, ששולח את <math>a</math> ל-<math>-a</math>; ונחשוב על <math>\mathbb Z/2</math> כעל החבורה <math>\{\pm1\}</math>. בדיקת כל האפשרויות לתמונות של <math>\{1, -1\}</math> מראה שההומומורפיזמים המוצלבים הם כל ההעתקות <math>f_t: \{\pm1\} \to \mathbb Z</math> עם <math>f_t(1) = 0</math> ו-<math>f_t(-1) = t</math>, עבור שלם כלשהו <math>t</math>. הומומורפיזמים מוצלבים ראשיים מקיימים בנוסף <math>f_t(-1) = (-1)m - m = -2m</math> עבור שלם <math>m</math>; לכן כל הומומורפיזם מוצלב <math>f_t</math> ששולח את <math>-1</math> לשלם זוגי הוא ראשי, ומכאן
+:<math>H^1(\mathbb Z/2, \mathbb Z_-) \cong \mathbb Z/2 = \langle f: f(1) = 0,\ f(-1) = 1\rangle,</math>
+כאשר פעולת החבורה היא חיבור נקודתי, <math>(f_s + f_t)(x) = f_{s+t}(x)</math>, ו-<math>f_0</math> הוא איבר היחידה.
+
+=== <math>H^2</math> ===
+אם <math>M</math> <math>G</math>-מודול טריוויאלי, חבורת הקוהומולוגיה השנייה <math>H^2(G, M)</math> נמצאת בהתאמה חד-חד-ערכית עם קבוצת ההרחבות המרכזיות של <math>G</math> על ידי החבורה החיבורית של <math>M</math> (עד יחס שקילות טבעי). באופן כללי יותר, אם הפעולה של <math>G</math> על <math>M</math> לא טריוויאלית, <math>H^2(G, M)</math> מסווגת את מחלקות האיזומורפיזם של כל הרחבות החבורות <math>0 \to M \to E \to G \to 0</math> של <math>G</math> על ידי <math>M</math>, שבהן הפעולה של <math>G</math> על <math>E</math> (על ידי אוטומורפיזמים פנימיים) נותנת ל(תמונה של) <math>M</math> מבנה <math>G</math>-מודול שאיזומורפי ל-<math>M</math>.
+
+בדוגמה מהפרק על <math>H^1</math>, <math>H^2(\mathbb Z/2, \mathbb Z_-) = 0</math>, כי ההרחבה היחידה של <math>\mathbb Z/2</math> על ידי <math>\mathbb Z</math> עם הפעולה הלא טריוויאלית הנתונה היא החבורה הדיהדרלית האינסופית, שהיא הרחבה מתפצלת (מכפלה חצי-ישרה), ולכן טריוויאלית ב-<math>H^2</math>.
+
+דוגמה לחבורת קוהומולוגיה שנייה היא [[חבורת בראואר]]: זו הקוהומולוגיה של חבורת גלואה המוחלטת של שדה <math>k</math>, שפועלת על האיברים ההפיכים בסגור ספרבילי:
+:<math>H^2\left(\mathrm{Gal}(k), (k^{\mathrm{sep}})^\times\right).</math>
+היא מסווגת [[חוג עם חילוק|אלגבראות עם חילוק]] מרכזיות מעל <math>k</math>.
+
+== דוגמאות בסיסיות ==
+=== קוהומולוגיה של חבורה ציקלית סופית ===
+עבור ה[[חבורה ציקלית|חבורה הציקלית]] הסופית <math>G = C_m</math> מסדר <math>m</math> עם יוצר <math>\sigma</math>, האיבר <math>\sigma - 1</math> בחוג החבורה <math>\mathbb Z[G]</math> הוא מחלק אפס, כי המכפלה שלו עם
+:<math>N = 1 + \sigma + \sigma^2 + \cdots + \sigma^{m-1} \in \mathbb Z[G]</math>
+היא <math>N(1 - \sigma) = 1 - \sigma^m = 0</math>. בעזרת התכונה הזאת בונים את הרזולוציה של ה-<math>\mathbb Z[G]</math>-מודול הטריוויאלי <math>\mathbb Z</math>:
+:<math>\cdots \xrightarrow{\sigma - 1}\mathbb Z[G] \xrightarrow{N}\mathbb Z[G] \xrightarrow{\sigma - 1}\mathbb Z[G] \xrightarrow{\mathrm{aug}}\mathbb Z \to 0,</math>
+כאשר העתקת האוגמנטציה <math>\mathrm{aug}\left(\sum_g a_gg\right) = \sum_g a_g</math> נותנת ל-<math>\mathbb Z</math> את מבנה ה-<math>\mathbb Z[G]</math>-מודול. הפעלת הפונקטור <math>\operatorname{Hom}_{\mathbb Z[G]}(-, A)</math> על הקומפלקס (בלי <math>\mathbb Z</math>) נותנת, לכל <math>\mathbb Z[G]</math>-מודול <math>A</math>,
+:<math>H^k(G, A) = \begin{cases}A^G/NA & k\ \text{זוגי},\ k \ge 2\\ {}_NA/(\sigma - 1)A & k\ \text{אי-זוגי},\ k \ge 1\end{cases}\qquad {}_NA = \{a \in A : Na = 0\}.</math>
+למשל, עבור המודול הטריוויאלי <math>A = \mathbb Z</math>: <math>\mathbb Z^G = \mathbb Z</math>, <math>N\mathbb Z = \mathrm{aug}(N)\mathbb Z = m\mathbb Z</math> ו-<math>{}_N\mathbb Z = 0</math>, ולכן
+:<math>H^k(C_m, \mathbb Z) = \begin{cases}\mathbb Z/m\mathbb Z & k\ \text{זוגי},\ k \ge 2\\ 0 & k\ \text{אי-זוגי},\ k \ge 1.\end{cases}</math>
+
+'''קוציקלים מפורשים.''' את הקוציקלים של הקוהומולוגיה של חבורה ציקלית אפשר לכתוב במפורש בעזרת רזולוציית ה-bar. עבור <math>l</math> אי-זוגי, קבוצה שלמה של יוצרים ל-<math>l</math>-קוציקלים עם ערכים ב-<math>k^*</math> (כאשר <math>k</math> שדה שמכיל את שורשי היחידה מסדר <math>m</math>, ו-<math>\zeta_m</math> שורש יחידה פרימיטיבי) היא ההעתקות
+:<math>\omega_a: [g^{i_1}, \ldots, g^{i_l}] \mapsto \zeta_m^{\,a i_1\left\lfloor\frac{i_2 + i_3}{m}\right\rfloor\cdots\left\lfloor\frac{i_{l-1} + i_l}{m}\right\rfloor},\qquad 0 \le a \le m - 1,</math>
+כאשר <math>g</math> יוצר של <math>C_m</math> ו-<math>0 \le i_1, \ldots, i_l \le m - 1</math>.
+
+=== קוהומולוגיה של חבורות חופשיות ===
+'''בעזרת רזולוציה.''' בהינתן קבוצה <math>S</math>, ל[[חבורה חופשית|חבורה החופשית]] <math>G = \mathrm{Free}(S)</math> יש רזולוציה מפורשת של המודול הטריוויאלי <math>\mathbb Z</math>. הגרעין של העתקת האוגמנטציה <math>\mathbb Z[G] \to \mathbb Z</math> הוא תת-המודול החופשי <math>I_S = \bigoplus_{s \in S}\mathbb Z[G](s - 1)</math>, ולכן <math>0 \to I_S \to \mathbb Z[G] \to \mathbb Z \to 0</math> היא רזולוציה. הפעלת <math>\operatorname{Hom}_{\mathbb Z[G]}(-, \mathbb Z)</math> נותנת
+:<math>H^k(G, \mathbb Z) = \begin{cases}\mathbb Z & k = 0\\ \bigoplus_{s \in S}\mathbb Z & k = 1\\ 0 & k \ge 2.\end{cases}</math>
+(ההעתקה הדואלית <math>\operatorname{Hom}(\mathbb Z[G], \mathbb Z) \to \operatorname{Hom}(I_S, \mathbb Z)</math> היא אפס, כי כל <math>\mathbb Z[G]</math>-הומומורפיזם ל-<math>\mathbb Z</math> הוא כפולה של האוגמנטציה ושולח את <math>s - 1</math> ל-0; ו-<math>\operatorname{Hom}(I_S, \mathbb Z)</math> חופשית עם בסיס ההעתקות ששולחות <math>s - 1 \mapsto 1</math> עבור <math>s</math> אחד ואת השאר ל-0.)
+
+'''בעזרת טופולוגיה.''' המרחב המסווג של החבורה החופשית ב-<math>n</math> יוצרים <math>\mathbb Z * \cdots * \mathbb Z</math> הוא זר (wedge) של <math>n</math> מעגלים <math>S^1 \vee \cdots \vee S^1</math>, כפי שמראים בעזרת [[משפט ואן קמפן]]; מכאן <math>H^0 = \mathbb Z</math>, <math>H^1 = \mathbb Z^n</math> ו-<math>H^k = 0</math> עבור <math>k \ge 2</math>.
+
+=== קוהומולוגיה של חבורות אבליות חופשיות ===
+את חבורות הקוהומולוגיה של החבורה האבלית החופשית <math>\mathbb Z^n</math> אפשר לחשב במפורש. מרחב מסווג ל-<math>\mathbb Z^n</math> הוא ה[[טורוס]] ה-<math>n</math>-ממדי <math>\mathbb T^n = \mathbb R^n/\mathbb Z^n</math>. מבנה תאים פשוט של <math>\mathbb T^n</math> מראה ש-<math>H^k(\mathbb T^n, \mathbb Z) \cong \mathbb Z^{\binom nk}</math>. דרך אחרת היא לשים לב שהטורוס ה-<math>n</math>-ממדי הוא מכפלה קרטזית של <math>n</math> מעגלים, ולהשתמש בנוסחת קינת.
+
+== תכונות ==
+בהמשך, <math>M</math> הוא <math>G</math>-מודול.
+
+=== הסדרה המדויקת הארוכה ===
+בפועל, מחשבים לעתים קרובות את חבורות הקוהומולוגיה בעזרת העובדה הבאה: אם <math>0 \to L \to M \to N \to 0</math> סדרה מדויקת קצרה של <math>G</math>-מודולים, אז מתקבלת סדרה מדויקת ארוכה
+:<math>0 \to L^G \to M^G \to N^G \xrightarrow{\delta^0} H^1(G, L) \to H^1(G, M) \to H^1(G, N) \xrightarrow{\delta^1} H^2(G, L) \to \cdots</math>
+את '''הומומורפיזמי הקישור''' <math>\delta^n: H^n(G, N) \to H^{n+1}(G, L)</math> אפשר לתאר בקושרשראות לא-הומוגניות: אם <math>c \in H^n(G, N)</math> מיוצגת על ידי <math>n</math>-קוציקל <math>\phi: G^n \to N</math>, אז <math>\delta^n(c)</math> מיוצגת על ידי <math>d^{n+1}(\psi)</math>, כאשר <math>\psi: G^n \to M</math> <math>n</math>-קושרשרת ש"מרימה" את <math>\phi</math> (כלומר <math>\phi</math> היא ההרכבה של <math>\psi</math> עם ההעתקה על <math>M \to N</math>).
+
+=== פונקטוריאליות ===
+הקוהומולוגיה של חבורות תלויה באופן קונטרה-וריאנטי בחבורה <math>G</math>: אם <math>f: H \to G</math> הומומורפיזם של חבורות, יש מורפיזם מושרה טבעי <math>H^n(G, M) \to H^n(H, M)</math> (כאשר בצד ימין <math>M</math> נחשב כ-<math>H</math>-מודול דרך <math>f</math>). ההעתקה הזאת נקראת '''העתקת הצמצום''' (restriction). אם ה[[אינדקס (תורת החבורות)|אינדקס]] של <math>H</math> ב-<math>G</math> סופי, יש גם העתקה בכיוון ההפוך, שנקראת '''העתקת ההעברה''' (או קו-צמצום),
+:<math>\mathrm{cor}_H^G: H^n(H, M) \to H^n(G, M).</math>
+בממד 0 היא נתונה על ידי <math>M^H \to M^G</math>, <math>m \mapsto \sum_{g \in G/H}gm</math>. מורפיזם של <math>G</math>-מודולים <math>M \to N</math> נותן מורפיזם של חבורות קוהומולוגיה <math>H^n(G, M) \to H^n(G, N)</math>.
+
+=== מכפלות ===
+כמו תורות קוהומולוגיה אחרות בטופולוגיה ובגאומטריה, לקוהומולוגיה של חבורות יש מבנה כפלי: העתקה טבעית שנקראת '''מכפלת כוס''' (cup product),
+:<math>H^n(G, N) \otimes H^m(G, M) \to H^{n+m}(G, M \otimes N),</math>
+לכל שני <math>G</math>-מודולים <math>M</math> ו-<math>N</math>. זה נותן מבנה של חוג מדורג אנטי-קומוטטיבי על <math>\bigoplus_{n \ge 0}H^n(G, R)</math>, כאשר <math>R</math> חוג כמו <math>\mathbb Z</math> או <math>\mathbb Z/p</math>. עבור חבורה סופית <math>G</math>, החלק הזוגי של חוג הקוהומולוגיה במאפיין <math>p</math>, <math>\bigoplus_{n \ge 0}H^{2n}(G, \mathbb Z/p)</math>, נושא מידע רב על המבנה של <math>G</math>; למשל, ממד קרול של החוג הזה שווה לדרגה המקסימלית של תת-חבורה אבלית אלמנטרית <math>(\mathbb Z/p)^r</math> (קווילן, 1971).
+
+למשל, תהי <math>G</math> החבורה בת שני איברים, עם הטופולוגיה הבדידה. המרחב הפרויקטיבי הממשי <math>\mathbb P^\infty(\mathbb R)</math> הוא מרחב מסווג ל-<math>G</math>. יהי <math>k = \mathbb F_2</math>. אז
+:<math>H^*(G; k) \cong k[x],</math>
+אלגברת פולינומים מעל <math>k</math> ביוצר אחד, כי זה חוג הקוהומולוגיה התאית של <math>\mathbb P^\infty(\mathbb R)</math>.
+
+=== נוסחת קינת ===
+אם <math>M = k</math> שדה, אז <math>H^*(G; k)</math> אלגברה מדורגת מעל <math>k</math>, והקוהומולוגיה של מכפלת חבורות קשורה לקוהומולוגיות של הגורמים לפי נוסחת קינת:
+:<math>H^*(G_1 \times G_2; k) \cong H^*(G_1; k) \otimes H^*(G_2; k).</math>
+למשל, אם <math>G</math> חבורת 2 אבלית אלמנטרית מדרגה <math>r</math>, ו-<math>k = \mathbb F_2</math>, נוסחת קינת מראה שהקוהומולוגיה של <math>G</math> היא אלגברת פולינומים מעל <math>k</math> שנוצרת על ידי <math>r</math> מחלקות ב-<math>H^1(G; k)</math>:
+:<math>H^*(G; k) \cong k[x_1, \ldots, x_r].</math>
+
+=== הומולוגיה לעומת קוהומולוגיה ===
+כמו בתורות קוהומולוגיה אחרות, כמו קוהומולוגיה סינגולרית, הקוהומולוגיה וההומולוגיה של חבורות קשורות זו לזו בסדרה מדויקת קצרה
+:<math>0 \to \operatorname{Ext}^1_{\mathbb Z}\left(H_{n-1}(G, \mathbb Z), A\right) \to H^n(G, A) \to \operatorname{Hom}\left(H_n(G, \mathbb Z), A\right) \to 0,</math>
+כאשר על <math>A</math> הפעולה הטריוויאלית של <math>G</math>.
+
+=== מכפלות עם אמלגמציה ===
+בהינתן חבורה <math>A</math> שהיא תת-חבורה של שתי חבורות <math>G_1</math> ו-<math>G_2</math>, ההומולוגיה (עם מקדמים שלמים) של המכפלה החופשית עם אמלגמציה <math>G := G_1 *_A G_2</math> נמצאת בסדרה מדויקת ארוכה
+:<math>\cdots \to H_n(A) \to H_n(G_1) \oplus H_n(G_2) \to H_n(G) \to H_{n-1}(A) \to \cdots</math>
+בעזרתה אפשר לחשב את ההומולוגיה של <math>\mathrm{SL}_2(\mathbb Z) = \mathbb Z/4 *_{\mathbb Z/2}\mathbb Z/6</math>:
+:<math>H_n(\mathrm{SL}_2(\mathbb Z)) = \begin{cases}\mathbb Z & n = 0\\ \mathbb Z/12 & n\ \text{אי-זוגי}\\ 0 & \text{אחרת}.\end{cases}</math>
+אפשר להשתמש בסדרה המדויקת הזאת גם כדי להראות שההומולוגיה של <math>\mathrm{SL}_2(k[t])</math> ושל <math>\mathrm{SL}_2(k)</math> מתלכדות עבור שדה אינסופי <math>k</math>.
+
+=== החלפת חבורה ===
+הסדרה הספקטרלית של הוכשילד–סר מקשרת בין הקוהומולוגיה של תת-חבורה נורמלית <math>N</math> של <math>G</math> ושל המנה <math>G/N</math> לבין הקוהומולוגיה של <math>G</math>. ממנה מתקבלת הסדרה המדויקת של אינפלציה–צמצום.
+
+== דוגמאות נוספות ==
+=== מכפלות חצי-ישרות של חבורות ===
+יש דרך לחשב את הקוהומולוגיה של מכפלה חצי-ישרה של חבורות בעזרת הטופולוגיה של סיבים ותכונות של מרחבי אילנברג–מקליין. למכפלה חצי-ישרה <math>G = N \rtimes H</math> יש סדרה מדויקת קצרה של חבורות <math>1 \to N \to N \rtimes H \to H \to 1</math>. בעזרת מרחבי אילנברג–מקליין המתאימים מתקבל סיב של סר <math>K(N, 1) \to K(G, 1) \to K(H, 1)</math>, שאפשר להפעיל עליו את הסדרה הספקטרלית של סר. מתקבל דף <math>E_2</math>
+:<math>E_2^{p,q} = H^p(K(H, 1), H^q(K(N, 1))) \Rightarrow H^{p+q}(K(G, 1)),</math>
+שנותן מידע על הקוהומולוגיה של <math>G</math> מהקוהומולוגיה של <math>H</math> ושל <math>N</math>. את הפורמליזם הזה אפשר להפעיל גם באופן תורת-חבורתי טהור, בעזרת הסדרה הספקטרלית של לינדון–הוכשילד–סר.
+
+== קוהומולוגיה של חבורות סופיות ==
+=== חבורות הקוהומולוגיה הגבוהות הן חבורות פיתול ===
+חבורות הקוהומולוגיה <math>H^n(G, M)</math> של חבורות סופיות <math>G</math> הן כולן חבורות פיתול, לכל <math>n \ge 1</math>. הסיבה: ההרכבה של הצמצום לתת-החבורה הטריוויאלית עם ההעברה בחזרה, <math>\mathrm{cor}\circ\mathrm{res}: H^n(G, M) \to H^n(\{1\}, M) \to H^n(G, M)</math>, היא כפל ב-<math>|G|</math>, ו-<math>H^n(\{1\}, M) = 0</math> עבור <math>n \ge 1</math>; לכן <math>|G|</math> מאפס את <math>H^n(G, M)</math>.{{הערה|בערך האנגלי הנימוק הוא שלפי [[משפט משקה]] קטגוריית ההצגות של חבורה סופית מעל שדה ממאפיין 0 היא חצי-פשוטה, ולכן הקוהומולוגיה מתאפסת שם. הנימוק הזה מראה רק ש-<math>H^n(G, V) = 0</math> כאשר <math>V</math> מרחב וקטורי מעל שדה כזה, ולא שחבורות הקוהומולוגיה עם מקדמים כלליים (למשל <math>\mathbb Z</math>) הן חבורות פיתול. הטענה הכללית נובעת מהזהות <math>\mathrm{cor}\circ\mathrm{res} = |G|</math>.}} גם הנימוק הבא נכון במקרה ש-<math>M</math> מרחב וקטורי מעל שדה ממאפיין אפס: לפי [[משפט משקה]], קטגוריית ההצגות של חבורה סופית חצי-פשוטה מעל כל שדה כזה (ובאופן כללי יותר, מעל כל שדה שהמאפיין שלו אינו מחלק את סדר החבורה), ולכן הפונקטורים הנגזרים מתאפסים; לחלופין, מעל שדה ממאפיין אפס אלגברת החבורה של חבורה סופית היא סכום ישר של אלגבראות מטריצות (אולי מעל אלגבראות עם חילוק), ואלגברת מטריצות שקולה מוריטה לשדה הבסיס שלה ולכן הקוהומולוגיה שלה טריוויאלית.
+
+אם הסדר של <math>G</math> הפיך ב-<math>G</math>-מודול <math>M</math> (למשל, אם <math>M</math> מרחב וקטורי מעל <math>\mathbb Q</math>), אפשר להשתמש בהעתקת ההעברה כדי להראות ש-<math>H^n(G, M) = 0</math> עבור <math>n \ge 1</math>. שימוש טיפוסי בעובדה הזאת: הסדרה המדויקת הארוכה של הסדרה המדויקת הקצרה (עם פעולה טריוויאלית על שלושת המודולים)
+:<math>0 \to \mathbb Z \to \mathbb Q \to \mathbb Q/\mathbb Z \to 0</math>
+נותנת איזומורפיזם
+:<math>\operatorname{Hom}(G, \mathbb Q/\mathbb Z) = H^1(G, \mathbb Q/\mathbb Z) \cong H^2(G, \mathbb Z).</math>
+
+=== קוהומולוגיה של טייט ===
+[[חבורת קוהומולוגיה של טייט|חבורות הקוהומולוגיה של טייט]] משלבות את ההומולוגיה ואת הקוהומולוגיה של חבורה סופית <math>G</math>:
+:<math>\widehat H^n(G, M) := \begin{cases}H^n(G, M) & n \ge 1\\ \operatorname{coker}N & n = 0\\ \ker N & n = -1\\ H_{-n-1}(G, M) & n \le -2,\end{cases}</math>
+כאשר <math>N: M_G \to M^G</math> מושרית מהעתקת הנורמה <math>m \mapsto \sum_{g \in G}gm</math>. לקוהומולוגיה של טייט יש תכונות דומות, כמו סדרות מדויקות ארוכות ומבנה כפלי. שימוש חשוב הוא בתורת שדות המחלקות (ראו מבנה מחלקות).
+
+הקוהומולוגיה של טייט של חבורות ציקליות סופיות <math>G = \mathbb Z/n</math> מחזורית עם מחזור 2, במובן שיש איזומורפיזמים
+:<math>\widehat H^m(G, M) \cong \widehat H^{m+2}(G, M)\qquad \text{לכל}\ m \in \mathbb Z.</math>
+תנאי הכרחי ומספיק לכך שהקוהומולוגיה מחזורית (עם מחזור <math>d</math> כלשהו) הוא שכל תת-החבורות האבליות של <math>G</math> ציקליות. למשל, לכל מכפלה חצי-ישרה <math>\mathbb Z/n \rtimes \mathbb Z/m</math> עם <math>n</math> ו-<math>m</math> זרים יש התכונה הזאת.
+
+== שימושים ==
+=== תורת K האלגברית והומולוגיה של חבורות ליניאריות ===
+תורת K האלגברית קשורה קשר הדוק לקוהומולוגיה של חבורות: בבניית "+" של קווילן, תורת K של חוג <math>R</math> מוגדרת כחבורות ההומוטופיה של המרחב <math>\mathrm{BGL}(R)^+</math>. כאן <math>\mathrm{GL}(R) = \bigcup_{n \ge 1}\mathrm{GL}_n(R)</math> החבורה הליניארית הכללית האינסופית. למרחב <math>\mathrm{BGL}(R)^+</math> יש אותה הומולוגיה כמו ל-<math>\mathrm{BGL}(R)</math>, כלומר ההומולוגיה של החבורה <math>\mathrm{GL}(R)</math>. במקרים מסוימים, תוצאות '''יציבות''' אומרות שהסדרה
+:<math>\dots \to H_m(\mathrm{GL}_n(R)) \to H_m(\mathrm{GL}_{n+1}(R)) \to \cdots</math>
+נעשית קבועה עבור <math>n</math> גדול מספיק, וכך החישוב של ההומולוגיה של החבורה הליניארית הכללית האינסופית מצטמצם לזה של <math>\mathrm{GL}_n(R)</math> כלשהי. תוצאות כאלה הוכחו כש-<math>R</math> שדה (סוסלין) או עבור חוגי שלמים בשדות מספרים (בורל, עם מקדמים רציונליים). התופעה שההומולוגיה של סדרת חבורות <math>G_n</math> מתייצבת נקראת '''יציבות הומולוגית'''. מלבד המקרה <math>G_n = \mathrm{GL}_n(R)</math>, היא חלה גם על חבורות אחרות, כמו החבורות הסימטריות וחבורות המחלקות של העתקות.
+
+=== הצגות פרויקטיביות והרחבות של חבורות ===
+במכניקת הקוונטים יש לעתים קרובות מערכות עם חבורת סימטריה <math>G</math>. מצפים לפעולה של <math>G</math> על [[מרחב הילברט]] <math>\mathcal H</math> על ידי מטריצות אוניטריות <math>U(g)</math>. אפשר היה לצפות ש-<math>U(g_1)U(g_2) = U(g_1g_2)</math>, אבל כללי מכניקת הקוונטים דורשים רק
+:<math>U(g_1)U(g_2) = \exp\{2\pi i\omega(g_1, g_2)\}U(g_1g_2),</math>
+כאשר <math>\exp\{2\pi i\omega(g_1, g_2)\} \in \mathrm U(1)</math> פאזה. את ההצגה הפרויקטיבית הזאת של <math>G</math> אפשר לראות גם כהצגה רגילה של הרחבה <math>\tilde G</math> של <math>G</math> על ידי <math>\mathrm U(1)</math>, כמתואר בסדרה המדויקת
+:<math>1 \to \mathrm U(1) \to \tilde G \to G \to 1.</math>
+הדרישה לאסוציאטיביות <math>U(g_1)[U(g_2)U(g_3)] = [U(g_1)U(g_2)]U(g_3)</math> נותנת
+:<math>\omega(g_2, g_3) - \omega(g_1g_2, g_3) + \omega(g_1, g_2g_3) - \omega(g_1, g_2) = 0,</math>
+ובזה מזהים את הטענה ש-<math>d\omega(g_1, g_2, g_3) = 0</math>, כלומר ש-<math>\omega</math> קוציקל עם ערכים ב-<math>\mathbb R/\mathbb Z \simeq \mathrm U(1)</math>. אפשר לשאול אם אפשר לסלק את הפאזות על ידי הגדרה מחדש <math>U(g) \to \exp\{2\pi i\eta(g)\}U(g)</math>, שמשנה את <math>\omega</math> ל-
+:<math>\omega(g_1, g_2) \to \omega(g_1, g_2) + \eta(g_2) - \eta(g_1g_2) + \eta(g_1).</math>
+בזה מזהים הזזה של <math>\omega</math> בקושפה, <math>\omega \to \omega + d\eta</math>. לכן ההצגות הפרויקטיביות השונות מסווגות על ידי <math>H^2(G, \mathbb R/\mathbb Z)</math>. אם מתירים לחבורה לפעול גם על הפאזות עצמן (למשל, היפוך זמן מצמיד את הפאזה), האיבר הראשון בכל אחת מפעולות הקו-שפה יהיה עם <math>g_1</math> שפועל עליו, כמו בהגדרות הכלליות של קו-שפה שלמעלה; למשל <math>d\eta(g_1, g_2) \to g_1\eta(g_2) - \eta(g_1g_2) + \eta(g_1)</math>.
+
+== הרחבות ==
+=== קוהומולוגיה של חבורות טופולוגיות ===
+בהינתן [[חבורה טופולוגית]] <math>G</math>, טבעי להתבונן ב-<math>G</math>-מודולים רציפים, כלומר לדרוש שהפעולה <math>G \times M \to M</math> תהיה רציפה. גם למודולים כאלה אפשר להתבונן בפונקטור הנגזר של <math>M \mapsto M^G</math>. מקרה מיוחד שמופיע באלגברה ובתורת המספרים הוא כש-<math>G</math> [[חבורה פרו-סופית|פרו-סופית]], למשל חבורת גלואה המוחלטת של שדה. הקוהומולוגיה שמתקבלת נקראת [[קוהומולוגיית גלואה]].
+
+=== קוהומולוגיה לא אבלית ===
+בעזרת האינווריאנטים תחת <math>G</math> וה-1-קושרשראות אפשר לבנות את הקוהומולוגיה בממד אפס ובממד אחד של חבורה <math>G</math> עם מקדמים בחבורה לא אבלית. במפורש, '''<math>G</math>-חבורה''' היא חבורה (לא בהכרח אבלית) <math>A</math> יחד עם פעולה של <math>G</math>.
+
+'''הקוהומולוגיה בממד אפס של <math>G</math> עם מקדמים ב-<math>A</math>''' מוגדרת כתת-החבורה <math>H^0(G, A) = A^G</math> של איברי <math>A</math> ש-<math>G</math> משאירה במקומם.
+
+'''הקוהומולוגיה בממד אחד של <math>G</math> עם מקדמים ב-<math>A</math>''' מוגדרת כ-1-קוציקלים מודולו יחס שקילות, במקום מודולו 1-קושפות. התנאי לכך שהעתקה <math>\varphi</math> תהיה 1-קוציקל הוא <math>\varphi(gh) = \varphi(g)[g\varphi(h)]</math>, ו-<math>\varphi \sim \varphi'</math> אם יש <math>a \in A</math> כך ש-<math>a\varphi'(g) = \varphi(g) \cdot (ga)</math>. באופן כללי, <math>H^1(G, A)</math> אינה חבורה כש-<math>A</math> לא אבלית. במקום זאת יש לה מבנה של קבוצה מנוקדת, בדיוק כמו בחבורת ההומוטופיה ה-0 <math>\pi_0(X; x)</math>, שעבור מרחב טופולוגי כללי אינה חבורה אלא קבוצה מנוקדת. (חבורה היא בפרט קבוצה מנוקדת, כשאיבר היחידה הוא הנקודה המובחנת.)
+
+בעזרת חישובים מפורשים עדיין מקבלים סדרה מדויקת ארוכה '''קטועה''' בקוהומולוגיה. במפורש, אם <math>1 \to A \to B \to C \to 1</math> סדרה מדויקת קצרה של <math>G</math>-חבורות, יש סדרה מדויקת של קבוצות מנוקדות
+:<math>1 \to A^G \to B^G \to C^G \to H^1(G, A) \to H^1(G, B) \to H^1(G, C).</math>
+
+== היסטוריה וקשר לתחומים אחרים ==
+את הקוהומולוגיה בממדים נמוכים של חבורה חקרו באופן קלאסי בצורות אחרות, הרבה לפני שמושג הקוהומולוגיה של חבורות נוסח בשנים 1943–1945. את המשפט הראשון בתחום אפשר לזהות במשפט 90 של הילברט מ-1897; הוא נוסח מחדש כ"משוואות של [[אמי נתר]]" ב[[תורת גלואה]] (הופעה של קוציקלים של <math>H^1</math>). רעיון '''מערכות הגורמים''' לבעיית ההרחבה של חבורות (שקשורה ל-<math>H^2</math>) הופיע בעבודה של אוטו הלדר (1893), במחקר של יסכיי שור מ-1904 על הצגות פרויקטיביות, בטיפול של [[אוטו שרייר]] מ-1926, ובמחקר של [[ריכרד בראואר]] מ-1928 על אלגבראות פשוטות ועל חבורת בראואר.
+
+ב-1941, בחקר <math>H^2(G, \mathbb Z)</math> (שיש לה תפקיד מיוחד בחבורות), גילה היינץ הופף את מה שנקרא היום '''נוסחת ההומולוגיה השלמה של הופף''', שזהה לנוסחה של שור למכפל שור של חבורה סופית, מוצגת סופית:
+:<math>H_2(G, \mathbb Z) \cong (R \cap [F, F])/[F, R],</math>
+כאשר <math>G \cong F/R</math> ו-<math>F</math> חבורה חופשית.
+
+התוצאה של הופף הובילה לגילוי בלתי תלוי של הקוהומולוגיה של חבורות על ידי כמה קבוצות בשנים 1943–1945: סמואל איילנברג וסונדרס מק'ליין בארצות הברית; הופף ובנו אקמן בשווייץ; הנס פרוידנטל בהולנד; ודמיטרי פדייב בברית המועצות. המצב היה כאוטי, כי התקשורת בין המדינות האלה הייתה קשה בזמן מלחמת העולם השנייה.
+
+מנקודת מבט טופולוגית, ההומולוגיה והקוהומולוגיה של <math>G</math> הוגדרו תחילה כהומולוגיה וכקוהומולוגיה של מודל למרחב המסווג <math>BG</math>, כפי שתואר למעלה. בפועל, פירוש הדבר היה שימוש בטופולוגיה כדי לייצר את קומפלקסי השרשראות שבהגדרות האלגבריות הפורמליות. מנקודת מבט של תורת המודולים, זה שולב בתורת האלגברה ההומולוגית של קרטן ואיילנברג בתחילת שנות ה-50.
+
+השימוש בתורת המספרים האלגברית, בתורת שדות המחלקות, נתן משפטים שתקפים להרחבות גלואה כלליות (לא רק להרחבות אבליות). החלק הקוהומולוגי של תורת שדות המחלקות הועמד על אקסיומות כתורת '''מבני המחלקות''' (class formations). זה הוביל בתורו למושג [[קוהומולוגיית גלואה]] ולקוהומולוגיה האטאלית (שנבנית עליו). אחרי 1960 נעשו בתורה כמה עידונים, כמו קוציקלים רציפים וההגדרה המחודשת של ג'ון טייט, אבל קווי המתאר הבסיסיים נשארו. זה תחום רחב, והוא היום בסיסי בתורת החבורות האלגבריות.
+
+התורה המקבילה ל[[אלגברת לי|אלגבראות לי]], שנקראת קוהומולוגיה של אלגבראות לי, פותחה לראשונה בסוף שנות ה-40 על ידי קלוד שבלה ואיילנברג, ועל ידי ז'אן-לואי קוסול. היא דומה מבחינה פורמלית, ומשתמשת בהגדרה המתאימה של אינווריאנט לפעולה של אלגברת לי. יש לה שימושים רבים בתורת ההצגות, והיא קשורה קשר הדוק לקוונטיזציית BRST בפיזיקה התאורטית.
+
+לקוהומולוגיה של חבורות יש גם שימוש ישיר בפיזיקה של חומר מעובה. כמו שתורת החבורות היא הבסיס המתמטי לפאזות של שבירת סימטריה ספונטנית, הקוהומולוגיה של חבורות היא הבסיס המתמטי למחלקה של מצבים קוונטיים של חומר: מצבים שזורים בטווח קצר עם סימטריה, שנקראים גם '''מצבים טופולוגיים מוגני סימטריה'''.
+
+== דוגמה חישובית ==
+הקוד מחשב את הקוהומולוגיה ישירות מהקומפלקס של הקושרשראות הלא-הומוגניות: בונה את מטריצות הקו-שפה <math>d^{n+1}: C^n \to C^{n+1}</math> עם מקדמים ב-<math>\mathbb F_p</math>, ומחשב <math>\dim H^n = \dim C^n - \operatorname{rank}d^{n+1} - \operatorname{rank}d^n</math>. התוצאות:
+# <math>\dim H^n(C_2, \mathbb F_2) = 1</math> ו-<math>\dim H^n(C_2 \times C_2, \mathbb F_2) = n + 1</math>, כמו באלגבראות הפולינומים <math>k[x]</math> ו-<math>k[x_1, x_2]</math> (נוסחת קינת);
+# <math>H^n(S_3, \mathbb F_2) \cong H^n(C_2, \mathbb F_2)</math>, ו-<math>H^n(S_3, \mathbb F_3)</math> שונה מאפס בדיוק עבור <math>n \equiv 0, 3 \pmod 4</math> (עד <math>n = 3</math>), ועם פעולת הסימן עבור <math>n \equiv 1, 2</math>;
+# את הנוסחאות למקרה הציקלי: <math>H^1(\mathbb Z/2, \mathbb Z_-) = \mathbb Z/2</math>, <math>H^2(\mathbb Z/2, \mathbb Z_-) = 0</math>, ו-<math>H^k(C_m, \mathbb Z)</math>;
+# ש-<math>H_1(\mathrm{SL}_2(\mathbb Z)) = \mathbb Z/12</math>, מהצגת החבורה <math>\langle S, T \mid S^4 = 1, S^2 = (ST)^3\rangle</math>.
+
+<div dir="ltr"><pre>
+# קוהומולוגיה של חבורות: חישוב ישיר מהקומפלקס של קושרשראות לא-הומוגניות
+from itertools import product
+import numpy as np
+from cypari2 import Pari
+pari = Pari()
+
+def rank_mod_p(A, p):
+    A = A.copy() % p
+    r = 0
+    rows, cols = A.shape
+    for c in range(cols):
+        piv = next((i for i in range(r, rows) if A[i, c]), None)
+        if piv is None: continue
+        A[ [r, piv] ] = A[ [piv, r] ]
+        A[r] = (A[r] * pow(int(A[r, c]), -1, p)) % p
+        nz = np.nonzero(A[:, c])[0]
+        for i in nz:
+            if i != r: A[i] = (A[i] - A[i, c] * A[r]) % p
+        r += 1
+        if r == rows: break
+    return r
+
+def coboundary(G, mul, act, n, p):
+    """d: C^n(G, F_p) -> C^(n+1)(G, F_p), כמטריצה; act(g, x) = הפעולה של g על F_p"""
+    src = list(product(range(len(G)), repeat=n))
+    dst = list(product(range(len(G)), repeat=n + 1))
+    idx = {t: i for i, t in enumerate(src)}
+    D = np.zeros((len(dst), len(src)), dtype=np.int64)
+    for j, g in enumerate(dst):
+        # g_1 phi(g_2..g_{n+1}) + sum (-1)^i phi(.., g_i g_{i+1}, ..) + (-1)^{n+1} phi(g_1..g_n)
+        D[j, idx[g[1:] ] ] += act(g[0], 1)
+        for i in range(n):
+            t = g[:i] + (mul[g[i] ][g[i + 1] ],) + g[i + 2:]
+            D[j, idx[t] ] += (-1) ** (i + 1)
+        D[j, idx[g[:n] ] ] += (-1) ** (n + 1)
+    return D % p
+
+def cohomology_dims(G, mul, act, p, nmax):
+    ranks = [rank_mod_p(coboundary(G, mul, act, n, p), p) for n in range(nmax + 1)]
+    dims = []
+    for n in range(nmax + 1):
+        dimC = len(G) ** n
+        dims.append(dimC - ranks[n] - (ranks[n - 1] if n else 0))
+    return dims
+
+# חבורות קטנות כטבלאות כפל
+def cyclic(m): return list(range(m)), [ [(a + b) % m for b in range(m)] for a in range(m)]
+V4 = [(a, b) for a in range(2) for b in range(2)]
+V4mul = [ [V4.index(((x[0] + y[0]) % 2, (x[1] + y[1]) % 2)) for y in V4] for x in V4]
+from itertools import permutations
+S3 = list(permutations(range(3)))
+S3mul = [ [S3.index(tuple(a[b[i] ] for i in range(3))) for b in S3] for a in S3]
+sign = lambda s: 1 if sum(1 for i in range(3) for j in range(i + 1, 3) if s[i] > s[j]) % 2 == 0 else -1
+triv = lambda g, x: x
+print("H^n(C_2, F_2), n = 0..4:      ", cohomology_dims(*cyclic(2), triv, 2, 4), " (k[x]: 1 in every degree)")
+print("H^n(C_2 x C_2, F_2), n = 0..4:", cohomology_dims(V4, V4mul, triv, 2, 4), " (k[x1, x2]: n + 1)")
+print("H^n(C_3, F_3), n = 0..4:      ", cohomology_dims(*cyclic(3), triv, 3, 4))
+print("H^n(S_3, F_2), n = 0..3:      ", cohomology_dims(S3, S3mul, triv, 2, 3), " (= H^n(C_2, F_2))")
+print("H^n(S_3, F_3), n = 0..3:      ", cohomology_dims(S3, S3mul, triv, 3, 3), " (nonzero for n = 0, 3 mod 4)")
+print("H^n(S_3, F_3(sign)), n = 0..3:", cohomology_dims(S3, S3mul, lambda g, x: sign(S3[g]) * x, 3, 3), " (nonzero for n = 1, 2 mod 4)")
+
+# H^k(C_m, A) מהרזולוציה המחזורית: A^G/NA (k זוגי), ker N/(sigma - 1)A (k אי-זוגי).
+# עבור A = Z שעליו sigma פועל ככפל ב-eps = +-1, כל ההעתקות הן כפל בשלם.
+def Z_quot(kernel_is_Z, image_mult):
+    """המנה (תת-חבורה של Z: Z או 0) / (image_mult * Z)"""
+    if not kernel_is_Z: return "0"
+    return "Z" if image_mult == 0 else ("0" if abs(image_mult) == 1 else f"Z/{abs(image_mult)}")
+def H_cyclic(m, eps, k):
+    Nmult = sum(eps**i for i in range(m))          # N = 1 + sigma + ... + sigma^(m-1)
+    smult = eps - 1                                 # sigma - 1
+    if k == 0: return "Z" if smult == 0 else "0"
+    if k % 2 == 0: return Z_quot(smult == 0, Nmult)          # A^G / N A
+    return Z_quot(Nmult == 0, smult)                         # ker N / (sigma - 1) A
+print("H^1(Z/2, Z_-) =", H_cyclic(2, -1, 1), "; H^2(Z/2, Z_-) =", H_cyclic(2, -1, 2))
+for m in [2, 3, 4, 6]:
+    print(f"H^k(C_{m}, Z) for k = 0..4:", [H_cyclic(m, 1, k) for k in range(5)])
+
+# H_1(SL_2(Z)) = האבליזציה: <S, T | S^4 = 1, S^2 = (ST)^3>; מטריצת היחסים באבליזציה
+rel = pari.matrix(2, 2, [4, 0, -1, -3])        # 4s = 0, 2s - 3(s + t) = -s - 3t = 0
+print("H_1(SL_2(Z), Z): Smith normal form of relations", pari.matsnf(rel), "-> Z/12Z")
+# ובדיקה ישירה: S = [ [0,-1],[1,0] ], T = [ [1,1],[0,1] ] מקיימות את היחסים
+S = pari.matrix(2, 2, [0, -1, 1, 0]); T = pari.matrix(2, 2, [1, 1, 0, 1])
+print("S^4 = 1:", S**4 == pari.matid(2), "; S^2 = (ST)^3:", S**2 == (S*T)**3)
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+H^n(C_2, F_2), n = 0..4:       [1, 1, 1, 1, 1]  (k[x]: 1 in every degree)
+H^n(C_2 x C_2, F_2), n = 0..4: [1, 2, 3, 4, 5]  (k[x1, x2]: n + 1)
+H^n(C_3, F_3), n = 0..4:       [1, 1, 1, 1, 1]
+H^n(S_3, F_2), n = 0..3:       [1, 1, 1, 1]  (= H^n(C_2, F_2))
+H^n(S_3, F_3), n = 0..3:       [1, 0, 0, 1]  (nonzero for n = 0, 3 mod 4)
+H^n(S_3, F_3(sign)), n = 0..3: [0, 1, 1, 0]  (nonzero for n = 1, 2 mod 4)
+H^1(Z/2, Z_-) = Z/2 ; H^2(Z/2, Z_-) = 0
+H^k(C_2, Z) for k = 0..4: ['Z', '0', 'Z/2', '0', 'Z/2']
+H^k(C_3, Z) for k = 0..4: ['Z', '0', 'Z/3', '0', 'Z/3']
+H^k(C_4, Z) for k = 0..4: ['Z', '0', 'Z/4', '0', 'Z/4']
+H^k(C_6, Z) for k = 0..4: ['Z', '0', 'Z/6', '0', 'Z/6']
+H_1(SL_2(Z), Z): Smith normal form of relations [12, 1] -> Z/12Z
+S^4 = 1: True ; S^2 = (ST)^3: True
+</pre></div>
+
+== ראו גם ==
+* [[קוהומולוגיית גלואה]]
+* [[חבורת קוהומולוגיה של טייט]]
+* [[הקוציקל של טייכמילר]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">K. S. Brown, Cohomology of Groups, Graduate Texts in Mathematics 87, Springer, 1982.</span>
+* <span dir="ltr">A. Adem, R. J. Milgram, Cohomology of Finite Groups, 2nd ed., Grundlehren der Mathematischen Wissenschaften 309, Springer, 2004.</span>
+* <span dir="ltr">J.-P. Serre, Local Fields, Graduate Texts in Mathematics 67, Springer, 1979, chapter VII.</span>
+* <span dir="ltr">J.-P. Serre, Cohomologie Galoisienne, 5th ed., Lecture Notes in Mathematics 5, Springer, 1994.</span>
+* <span dir="ltr">J. S. Milne, Class Field Theory, chapter II: The Cohomology of Groups, lecture notes, 2013.</span>
+* <span dir="ltr">C. A. Weibel, An Introduction to Homological Algebra, Cambridge University Press, 1994, chapter 6.</span>
+* <span dir="ltr">C. A. Weibel, History of homological algebra, in: History of Topology, North-Holland, 1999, 797–836.</span>
+* <span dir="ltr">K. P. Knudson, Homology of Linear Groups, Progress in Mathematics 193, Birkhäuser, 2001.</span>
+
+== הערות שוליים ==
+{{הערות שוליים}}
+
+[[קטגוריה:תורת המספרים האלגברית]]
+[[קטגוריה:תורת החבורות]]
