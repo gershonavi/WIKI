@@ -969,7 +969,7 @@ Additive number theory:
 - [x] Pisot–Vijayaraghavan number
 - [x] Principal root of unity
 - [x] Salem number
-- [ ] Artin transfer (group theory)
+- [x] Artin transfer (group theory)
 - [x] Geometric class field theory
 - [x] Non-abelian class field theory
 - [x] Principalization (algebra)
