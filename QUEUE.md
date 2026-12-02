@@ -607,7 +607,7 @@ Additive number theory:
 - [x] Wiener–Ikehara theorem
 - [x] Zsigmondy's theorem
 - [x] Erdős–Ulam problem
-- [ ] Field with one element
+- [x] Field with one element
 - [x] Hall's conjecture
 - [x] Mason–Stothers theorem
 - [x] N conjecture
