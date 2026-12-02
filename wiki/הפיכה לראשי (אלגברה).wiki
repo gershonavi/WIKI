@@ -1,0 +1,249 @@
+ב[[תורת המספרים האלגברית]], המושג '''הפיכה לראשי''' (באנגלית: '''principalization''', ונקרא גם '''קפיטולציה''', capitulation) מתייחס לתופעה שבה [[אידיאל (אלגברה)|אידיאל]] (או, באופן כללי יותר, אידיאל שברי) של חוג השלמים של שדה מספרים, שאינו [[אידיאל (אלגברה)#אידיאל ראשי|ראשי]] בשדה הזה, נעשה ראשי אחרי הרחבה לחוג השלמים של שדה מספרים אלגבריים גדול יותר.
+
+חקר ההפיכה לראשי מתחיל בעבודה של [[ארנסט קומר]] בשנות ה-40 של המאה ה-19 על מספרים אידיאליים. קומר הראה שלכל שדה מספרים אלגבריים יש הרחבה שבה כל האידיאלים של חוג השלמים שלו (שתמיד אפשר ליצור בשני איברים לכל היותר) נעשים ראשיים.
+
+ב-1897 שיער [[דויד הילברט]] ששדה המחלקות של הילברט (ההרחבה האבלית המקסימלית של שדה מספרים שאינה מסועפת בשום מקום) נותן הרחבה כזו. הטענה הזאת, שנקראת היום [[משפט האידיאל הראשי (תורת שדות המחלקה)|משפט האידיאל הראשי]], הוכחה ב-1930 על ידי פיליפ פורטוונגלר, אחרי שאמיל ארטין ניסח אותה מחדש ב-1929 בעזרת [[הדדיות ארטין|חוק ההדדיות הכללי]] שלו.
+
+ההוכחה של פורטוונגלר נשענה על '''העברות ארטין''' בחבורות לא אבליות מאורך נגזר 2. בהמשך לכך ניסו חוקרים להשתמש בשיטות של תורת החבורות כדי לחקור את ההפיכה לראשי בשדות ביניים בין שדה בסיס לבין שדה המחלקות של הילברט שלו. התרומות המשמעותיות הראשונות היו ב-1934 של ארנולד שולץ ו[[אולגה טאוסקי-טוד|אולגה טאוסקי]], שהציגו את המונח "קפיטולציה" כשם נרדף להפיכה לראשי.
+
+גישה חלופית לבעיית ההפיכה לראשי, שמבוססת על [[קוהומולוגיית גלואה]] של חבורות יחידות, חוזרת גם היא להילברט. ב"דוח המספרים" (Zahlbericht) שלו הוא פיתח את נקודת המבט הזאת בהקשר של הרחבות ציקליות ממעלה ראשונית, ובשיאה המשפט המפורסם '''משפט 94 של הילברט'''.
+
+== הרחבה של מחלקות ==
+יהי <math>K</math> שדה מספרים אלגבריים, שנקרא '''שדה הבסיס''', ותהי <math>L/K</math> הרחבת שדות ממעלה סופית. נסמן ב-<math>\mathcal O_K, \mathcal I_K, \mathcal P_K</math> וב-<math>\mathcal O_L, \mathcal I_L, \mathcal P_L</math> את חוג השלמים, את חבורת האידיאלים השבריים השונים מאפס ואת תת-החבורה של האידיאלים השבריים הראשיים של <math>K</math> ושל <math>L</math> בהתאמה. אז העתקת ההרחבה של אידיאלים שבריים
+:<math>\iota_{L/K}: \mathcal I_K \to \mathcal I_L,\qquad \mathfrak a \mapsto \mathfrak a\mathcal O_L</math>
+היא הומומורפיזם חד-חד-ערכי של חבורות. מכיוון ש-<math>\iota_{L/K}(\mathcal P_K) \subseteq \mathcal P_L</math>, ההעתקה משרה את '''הומומורפיזם ההרחבה של [[חבורת מחלקות האידיאלים|חבורות מחלקות האידיאלים]]'''
+:<math>j_{L/K}: \mathcal I_K/\mathcal P_K \to \mathcal I_L/\mathcal P_L,\qquad \mathfrak a\mathcal P_K \mapsto (\mathfrak a\mathcal O_L)\mathcal P_L.</math>
+אם יש אידיאל לא ראשי <math>\mathfrak a \in \mathcal I_K</math> (כלומר <math>\mathfrak a\mathcal P_K \ne \mathcal P_K</math>) שהרחבתו ל-<math>L</math> ראשית (כלומר <math>\mathfrak a\mathcal O_L = A\mathcal O_L</math> עבור <math>A \in \mathcal O_L</math> כלשהו, ו-<math>(\mathfrak a\mathcal O_L)\mathcal P_L = \mathcal P_L</math>), מדברים על '''הפיכה לראשי''' או '''קפיטולציה''' ב-<math>L/K</math>. במקרה הזה אומרים שהאידיאל <math>\mathfrak a</math> והמחלקה שלו <math>\mathfrak a\mathcal P_K</math> '''נעשים ראשיים''' (או '''מתקפלים''') ב-<math>L</math>. נוח לתאר את התופעה בעזרת '''גרעין ההפיכה לראשי''' או '''גרעין הקפיטולציה''', כלומר הגרעין <math>\ker(j_{L/K})</math> של הומומורפיזם ההרחבה.
+
+באופן כללי יותר, יהי <math>\mathfrak m = \mathfrak m_0\mathfrak m_\infty</math> מודולוס ב-<math>K</math>, כאשר <math>\mathfrak m_0</math> אידיאל שונה מאפס של <math>\mathcal O_K</math> ו-<math>\mathfrak m_\infty</math> מכפלה פורמלית של ראשוניים ממשיים אינסופיים שונים של <math>K</math>. אז
+:<math>\mathcal S_{K,\mathfrak m} = \langle\alpha\mathcal O_K \mid \alpha \equiv 1 \bmod \mathfrak m\rangle \le \mathcal I_K(\mathfrak m)</math>
+הוא '''הקרן''' מודולו <math>\mathfrak m</math>, כאשר <math>\mathcal I_K(\mathfrak m) = \mathcal I_K(\mathfrak m_0)</math> חבורת האידיאלים השבריים השונים מאפס ב-<math>K</math> שזרים ל-<math>\mathfrak m_0</math>, והתנאי <math>\alpha \equiv 1 \bmod \mathfrak m</math> פירושו <math>\alpha \equiv 1 \bmod \mathfrak m_0</math> ו-<math>v(\alpha) \gt 0</math> לכל ראשוני ממשי אינסופי <math>v</math> שמחלק את <math>\mathfrak m_\infty</math>. אם <math>\mathcal S_{K,\mathfrak m} \le \mathcal H \le \mathcal I_K(\mathfrak m)</math>, החבורה <math>\mathcal I_K(\mathfrak m)/\mathcal H</math> נקראת '''חבורת מחלקות אידיאלים מוכללת''' עבור <math>\mathfrak m</math>. אם <math>\mathcal I_K(\mathfrak m_K)/\mathcal H_K</math> ו-<math>\mathcal I_L(\mathfrak m_L)/\mathcal H_L</math> חבורות מחלקות מוכללות כך ש-<math>\mathfrak a\mathcal O_L \in \mathcal I_L(\mathfrak m_L)</math> לכל <math>\mathfrak a \in \mathcal I_K(\mathfrak m_K)</math> ו-<math>\mathfrak a\mathcal O_L \in \mathcal H_L</math> לכל <math>\mathfrak a \in \mathcal H_K</math>, אז <math>\iota_{L/K}</math> משרה את הומומורפיזם ההרחבה של חבורות המחלקות המוכללות
+:<math>j_{L/K}: \mathcal I_K(\mathfrak m_K)/\mathcal H_K \to \mathcal I_L(\mathfrak m_L)/\mathcal H_L,\qquad \mathfrak a\mathcal H_K \mapsto (\mathfrak a\mathcal O_L)\mathcal H_L.</math>
+
+== הרחבות גלואה של שדות מספרים ==
+תהי <math>F/K</math> [[הרחבת גלואה]] של שדות מספרים אלגבריים עם חבורת גלואה <math>G = \mathrm{Gal}(F/K)</math>, ויהיו <math>\mathbb P_K, \mathbb P_F</math> קבוצות ה[[אידיאל ראשוני|אידיאלים הראשוניים]] של <math>K</math> ושל <math>F</math>. נניח ש-<math>\mathfrak p \in \mathbb P_K</math> אידיאל ראשוני של <math>K</math> שאינו מחלק את הדיסקרימיננטה היחסית <math>\mathfrak d = \mathfrak d(F/K)</math>, ולכן אינו מסועף ב-<math>F</math>, ויהי <math>\mathfrak P \in \mathbb P_F</math> אידיאל ראשוני של <math>F</math> מעל <math>\mathfrak p</math>.
+
+=== אוטומורפיזם פרובניוס ===
+יש אוטומורפיזם יחיד <math>\sigma \in G</math> כך ש-<math>A^{\mathrm N(\mathfrak p)} \equiv \sigma(A) \bmod \mathfrak P</math> לכל שלם אלגברי <math>A \in \mathcal O_F</math>, כאשר <math>\mathrm N(\mathfrak p)</math> הנורמה של <math>\mathfrak p</math>. ההעתקה <math>\left[\frac{F/K}{\mathfrak P}\right] := \sigma</math> נקראת [[הומומורפיזם פרובניוס|אוטומורפיזם פרובניוס]] של <math>\mathfrak P</math>. היא יוצרת את '''חבורת הפירוק''' <math>D_{\mathfrak P} = \{\sigma \in G \mid \sigma(\mathfrak P) = \mathfrak P\}</math> של <math>\mathfrak P</math>, והסדר שלה שווה ל'''דרגת האינרציה''' <math>f := f(\mathfrak P \mid \mathfrak p) = [\mathcal O_F/\mathfrak P : \mathcal O_K/\mathfrak p]</math>. (אם <math>\mathfrak p</math> מסועף, <math>\left[\frac{F/K}{\mathfrak P}\right]</math> מוגדר ויוצר את <math>D_{\mathfrak P}</math> רק מודולו '''חבורת האינרציה'''
+:<math>I_{\mathfrak P} = \{\sigma \in G \mid \sigma(A) \equiv A \bmod \mathfrak P\ \text{לכל}\ A \in \mathcal O_F\} = \ker\left(D_{\mathfrak P} \to \mathrm{Gal}\big((\mathcal O_F/\mathfrak P)/(\mathcal O_K/\mathfrak p)\big)\right),</math>
+שהסדר שלה הוא מדד הסיעוף <math>e(\mathfrak P \mid \mathfrak p)</math>.) כל אידיאל ראשוני אחר של <math>F</math> שמחלק את <math>\mathfrak p</math> הוא מהצורה <math>\tau(\mathfrak P)</math> עבור <math>\tau \in G</math> כלשהו, ואוטומורפיזם פרובניוס שלו הוא
+:<math>\left[\frac{F/K}{\tau(\mathfrak P)}\right] = \tau\left[\frac{F/K}{\mathfrak P}\right]\tau^{-1},</math>
+כי <math>\tau(A)^{\mathrm N(\mathfrak p)} \equiv (\tau\sigma\tau^{-1})(\tau(A)) \bmod \tau(\mathfrak P)</math> לכל <math>A \in \mathcal O_F</math>; לכן חבורת הפירוק <math>D_{\tau(\mathfrak P)} = \tau D_{\mathfrak P}\tau^{-1}</math> צמודה ל-<math>D_{\mathfrak P}</math>. במצב הכללי הזה, '''סמל ארטין''' הוא ההעתקה
+:<math>\mathfrak p \mapsto \left(\frac{F/K}{\mathfrak p}\right) := \left\{\tau\left[\frac{F/K}{\mathfrak P}\right]\tau^{-1} \,\middle|\, \tau \in G\right\},</math>
+שמתאימה [[הצמדה (תורת החבורות)|מחלקת צמידות]] שלמה של אוטומורפיזמים לכל אידיאל ראשוני לא מסועף <math>\mathfrak p \nmid \mathfrak d</math>, ומתקיים <math>\left(\frac{F/K}{\mathfrak p}\right) = 1</math> אם ורק אם <math>\mathfrak p</math> מתפצל לגמרי ב-<math>F</math>.
+
+=== פירוק של אידיאלים ראשוניים ===
+כש-<math>K \subseteq L \subseteq F</math> שדה ביניים עם חבורת גלואה יחסית <math>H = \mathrm{Gal}(F/L) \le G</math>, אפשר לומר דברים מדויקים יותר על <math>\iota_{L/K}</math> ועל <math>j_{L/K}</math>, כי אפשר לבנות את הפירוק של <math>\mathfrak p</math> (שאינו מסועף ב-<math>F</math>, כמו למעלה) ב-<math>\mathcal O_L</math> מהפירוק שלו ב-<math>\mathcal O_F</math>, כך. האידיאלים הראשוניים ב-<math>\mathcal O_F</math> מעל <math>\mathfrak p</math> נמצאים בהתאמה חד-חד-ערכית ושקולה ביחס ל-<math>G</math> עם ה-<math>G</math>-קבוצה של המחלקות השמאליות <math>G/D_{\mathfrak P}</math>, כאשר <math>\tau(\mathfrak P)</math> מתאים למחלקה <math>\tau D_{\mathfrak P}</math>. לכל אידיאל ראשוני <math>\mathfrak q</math> ב-<math>\mathcal O_L</math> מעל <math>\mathfrak p</math>, חבורת גלואה <math>H</math> פועלת באופן טרנזיטיבי על קבוצת האידיאלים הראשוניים ב-<math>\mathcal O_F</math> מעל <math>\mathfrak q</math>; לכן אידיאלים כאלה <math>\mathfrak q</math> מתאימים למסלולים של הפעולה של <math>H</math> על <math>G/D_{\mathfrak P}</math> בכפל משמאל. המסלולים האלה מתאימים בתורם למחלקות הכפולות <math>H\backslash G/D_{\mathfrak P}</math>. תהי <math>(\tau_1, \ldots, \tau_g)</math> מערכת נציגים שלמה של המחלקות הכפולות, כלומר <math>G = \dot\bigcup_{i=1}^g H\tau_iD_{\mathfrak P}</math>. נסמן ב-<math>H \cdot \tau_iD_{\mathfrak P}</math> את המסלול של המחלקה <math>\tau_iD_{\mathfrak P}</math> בפעולה של <math>H</math> על <math>G/D_{\mathfrak P}</math> בכפל משמאל, וב-<math>H\tau_i \cdot D_{\mathfrak P}</math> את המסלול של המחלקה <math>H\tau_i</math> בפעולה של <math>D_{\mathfrak P}</math> על המחלקות הימניות <math>H\backslash G</math> בכפל מימין. אז <math>\mathfrak p</math> מתפרק ב-<math>\mathcal O_L</math> כ-<math>\mathfrak p\mathcal O_L = \prod_{i=1}^g\mathfrak q_i</math>, כאשר <math>\mathfrak q_i \in \mathbb P_L</math> האידיאלים הראשוניים מעל <math>\mathfrak p</math> ב-<math>L</math>, והם מקיימים <math>\mathfrak q_i\mathcal O_F = \prod_\varrho\varrho(\mathfrak P)</math>, כשהמכפלה עוברת על מערכת נציגים כלשהי של <math>H \cdot \tau_iD_{\mathfrak P}</math>.
+
+מתקיים
+:<math>\#(H \cdot \tau_iD_{\mathfrak P}) \cdot \#D_{\mathfrak P} = \#H\tau_iD_{\mathfrak P} = \#(H\tau_i \cdot D_{\mathfrak P}) \cdot \#H.</math>
+תהי <math>D_i</math> חבורת הפירוק של <math>\tau_i(\mathfrak P)</math> מעל <math>L</math>. אז <math>D_i = H \cap D_{\tau_i(\mathfrak P)}</math> היא המייצב של <math>\tau_iD_{\mathfrak P}</math> בפעולה של <math>H</math> על <math>G/D_{\mathfrak P}</math>, ולכן לפי משפט המסלול-מייצב <math>\#D_i = \#H/\#(H \cdot \tau_iD_{\mathfrak P})</math>. מצד שני <math>\#D_i = f(\tau_i(\mathfrak P) \mid \mathfrak q_i)</math>, ויחד מתקבל
+:<math>f(\mathfrak q_i \mid \mathfrak p) = \frac{f(\tau_i(\mathfrak P) \mid \mathfrak p)}{f(\tau_i(\mathfrak P) \mid \mathfrak q_i)} = \frac{f(\mathfrak P \mid \mathfrak p)}{\#D_i} = \frac{\#D_{\mathfrak P}}{\#H/\#(H \cdot \tau_iD_{\mathfrak P})} = \frac{\#(H \cdot \tau_iD_{\mathfrak P}) \cdot \#D_{\mathfrak P}}{\#H} = \frac{\#H\tau_iD_{\mathfrak P}}{\#H} = \#(H\tau_i \cdot D_{\mathfrak P}).</math>
+במילים אחרות, דרגת האינרציה <math>f_i := f(\mathfrak q_i \mid \mathfrak p)</math> שווה לגודל המסלול של המחלקה <math>H\tau_i</math> בפעולה של <math>\left[\frac{F/K}{\mathfrak P}\right]</math> על המחלקות הימניות <math>H\backslash G</math> בכפל מימין. במעבר להפכיים, זה שווה לגודל המסלול <math>D_{\mathfrak P} \cdot \tau_i^{-1}H</math> של המחלקה <math>\tau_i^{-1}H</math> בפעולה של <math>\left[\frac{F/K}{\mathfrak P}\right]</math> על המחלקות השמאליות <math>G/H</math> בכפל משמאל. גם האידיאלים הראשוניים ב-<math>\mathcal O_L</math> מעל <math>\mathfrak p</math> מתאימים למסלולים של הפעולה הזאת.
+
+לכן שיכון האידיאלים נתון על ידי <math>\iota_{L/K}(\mathfrak p) = \mathfrak p\mathcal O_L = \prod_{i=1}^g\mathfrak q_i</math>, והרחבת המחלקות על ידי
+:<math>j_{L/K}(\mathfrak p\mathcal H_K) = (\mathfrak p\mathcal O_L)\mathcal H_L = \prod_{i=1}^g\mathfrak q_i\mathcal H_L.</math>
+
+=== חוק ההדדיות של ארטין ===
+נניח עכשיו בנוסף ש-<math>F/K</math> הרחבה אבלית, כלומר <math>G</math> אבלית. אז כל חבורות הפירוק הצמודות של אידיאלים ראשוניים של <math>F</math> מעל <math>\mathfrak p</math> מתלכדות, <math>D_{\mathfrak p} := D_{\tau(\mathfrak P)}</math> לכל <math>\tau \in G</math>, וסמל ארטין <math>\left(\frac{F/K}{\mathfrak p}\right) = \left[\frac{F/K}{\mathfrak P}\right]</math> שווה לאוטומורפיזם פרובניוס של כל <math>\mathfrak P \mid \mathfrak p</math>, ו-<math>A^{\mathrm N(\mathfrak p)} \equiv \left(\frac{F/K}{\mathfrak p}\right)(A) \bmod \mathfrak P</math> לכל <math>A \in \mathcal O_F</math> ולכל <math>\mathfrak P \mid \mathfrak p</math>.
+
+לפי תורת שדות המחלקות, ההרחבה האבלית <math>F/K</math> מתאימה באופן יחיד לחבורת ביניים <math>\mathcal S_{K,\mathfrak f} \le \mathcal H \le \mathcal I_K(\mathfrak f)</math> בין הקרן מודולו <math>\mathfrak f</math> של <math>K</math> לבין <math>\mathcal I_K(\mathfrak f)</math>, כאשר <math>\mathfrak f = \mathfrak f_0\mathfrak f_\infty = \mathfrak f(F/K)</math> המוליך היחסי (<math>\mathfrak f_0</math> מתחלק באותם אידיאלים ראשוניים כמו <math>\mathfrak d</math>). את סמל ארטין
+:<math>\mathbb P_K(\mathfrak f) \to G,\qquad \mathfrak p \mapsto \left(\frac{F/K}{\mathfrak p}\right),</math>
+שמתאים לכל אידיאל ראשוני <math>\mathfrak p</math> של <math>K</math> שאינו מסועף ב-<math>F</math> את אוטומורפיזם פרובניוס שלו, אפשר להרחיב בכפליות להומומורפיזם על
+:<math>\mathcal I_K(\mathfrak f) \to G,\qquad \mathfrak a = \prod\mathfrak p^{v_{\mathfrak p}(\mathfrak a)} \mapsto \left(\frac{F/K}{\mathfrak a}\right) := \prod\left(\frac{F/K}{\mathfrak p}\right)^{v_{\mathfrak p}(\mathfrak a)},</math>
+עם הגרעין <math>\mathcal H = \mathcal S_{K,\mathfrak f} \cdot \mathrm N_{F/K}(\mathcal I_F(\mathfrak f))</math> (כאן <math>\mathcal I_F(\mathfrak f)</math> פירושו <math>\mathcal I_F(\mathfrak f_0\mathcal O_F)</math>), שנקרא '''העתקת ארטין'''. הוא משרה איזומורפיזם
+:<math>\mathcal I_K(\mathfrak f)/\mathcal H \to G = \mathrm{Gal}(F/K),\qquad \mathfrak a\mathcal H \mapsto \left(\frac{F/K}{\mathfrak a}\right)</math>
+של חבורת המחלקות המוכללת <math>\mathcal I_K(\mathfrak f)/\mathcal H</math> על חבורת גלואה <math>G</math>. האיזומורפיזם המפורש הזה נקרא [[הדדיות ארטין|חוק ההדדיות של ארטין]] או '''חוק ההדדיות הכללי'''.
+
+== ניסוח הבעיה בתורת החבורות ==
+חוק ההדדיות הזה אפשר לארטין לתרגם את '''בעיית ההפיכה לראשי הכללית''' לשדות מספרים <math>K \subseteq L \subseteq F</math> לתורת החבורות, לפי התרחיש הבא. תהי <math>F/K</math> הרחבת גלואה של שדות מספרים אלגבריים עם חבורת אוטומורפיזמים <math>G = \mathrm{Gal}(F/K)</math>. נניח ש-<math>K \subseteq L \subseteq F</math> שדה ביניים עם חבורה יחסית <math>H = \mathrm{Gal}(F/L) \le G</math>, ויהיו <math>K'/K</math> ו-<math>L'/L</math> תת-ההרחבות האבליות המקסימליות של <math>K</math> ושל <math>L</math> בתוך <math>F</math>. אז החבורות היחסיות המתאימות הן [[קומוטטור|תת-חבורות הקומוטטורים]] <math>G' = \mathrm{Gal}(F/K') \le G</math> ו-<math>H' = \mathrm{Gal}(F/L') \le H</math>. לפי תורת שדות המחלקות יש חבורות ביניים <math>\mathcal S_{K,\mathfrak m_K} \le \mathcal H_K \le \mathcal I_K(\mathfrak d)</math> ו-<math>\mathcal S_{L,\mathfrak m_L} \le \mathcal H_L \le \mathcal I_L(\mathfrak d)</math>, כך שהעתקות ארטין נותנות איזומורפיזמים
+:<math>\left(\frac{K'/K}{\cdot}\right): \mathcal I_K(\mathfrak d)/\mathcal H_K \to \mathrm{Gal}(K'/K) \simeq G/G',\qquad \left(\frac{L'/L}{\cdot}\right): \mathcal I_L(\mathfrak d)/\mathcal H_L \to \mathrm{Gal}(L'/L) \simeq H/H'.</math>
+כאן <math>\mathfrak d = \mathfrak d(F/K)</math>, <math>\mathcal I_L(\mathfrak d)</math> פירושו <math>\mathcal I_L(\mathfrak d\mathcal O_L)</math>, ו-<math>\mathfrak m_K, \mathfrak m_L</math> מודולוסים שמתחלקים ב-<math>\mathfrak f(K'/K), \mathfrak f(L'/L)</math> בהתאמה, ובכל הראשוניים שמחלקים את <math>\mathfrak d</math> ואת <math>\mathfrak d\mathcal O_L</math> בהתאמה.
+
+הומומורפיזם הרחבת האידיאלים <math>\iota_{L/K}: \mathcal I_K(\mathfrak d) \to \mathcal I_L(\mathfrak d)</math>, '''העברת ארטין המושרית''' <math>\tilde T_{G,H}</math> והעתקות ארטין האלה קשורים בנוסחה
+:<math>\tilde T_{G,H} \circ \left(\frac{K'/K}{\cdot}\right) = \left(\frac{L'/L}{\cdot}\right) \circ \iota_{L/K}.</math>
+מכיוון ש-<math>\mathcal I_K(\mathfrak d)</math> נוצרת על ידי האידיאלים הראשוניים של <math>K</math> שאינם מחלקים את <math>\mathfrak d</math>, מספיק לבדוק את השוויון על היוצרים האלה. נניח אפוא ש-<math>\mathfrak p \in \mathbb P_K</math> אידיאל ראשוני של <math>K</math> שאינו מחלק את <math>\mathfrak d</math>, ויהי <math>\mathfrak P \in \mathbb P_F</math> אידיאל ראשוני של <math>F</math> מעל <math>\mathfrak p</math>. מצד אחד, <math>\iota_{L/K}</math> שולח את <math>\mathfrak p</math> לאידיאל המורחב <math>\mathfrak p\mathcal O_L = \prod_{i=1}^g\mathfrak q_i</math> ב-<math>L</math>, והעתקת ארטין של <math>L</math> שולחת את מכפלת האידיאלים הראשוניים הזאת למכפלת הצמודים של אוטומורפיזמי פרובניוס
+:<math>\prod_{i=1}^g\left(\frac{L'/L}{\mathfrak q_i}\right) = \prod_{i=1}^g\left[\frac{F/L}{\tau_i(\mathfrak P)}\right] \cdot H' = \prod_{i=1}^g\tau_i\left[\frac{F/L}{\mathfrak P}\right]\tau_i^{-1} \cdot H' = \prod_{i=1}^g\tau_i\left[\frac{F/K}{\mathfrak P}\right]^{f_i}\tau_i^{-1} \cdot H',</math>
+כאשר הפירוק למחלקות כפולות והנציגים הם כמו בפרק הקודם-לקודם. מצד שני, העתקת ארטין של שדה הבסיס <math>K</math> שולחת את <math>\mathfrak p</math> לאוטומורפיזם פרובניוס <math>\left(\frac{K'/K}{\mathfrak p}\right) = \left[\frac{F/K}{\mathfrak P}\right] \cdot G'</math>. ה-<math>g</math>-יה <math>(\tau_1^{-1}, \ldots, \tau_g^{-1})</math> היא מערכת נציגים של המחלקות הכפולות <math>D_{\mathfrak P}\backslash G/H</math>, שמתאימות למסלולים של הפעולה של <math>\left[\frac{F/K}{\mathfrak P}\right]</math> על <math>G/H</math> בכפל משמאל, ו-<math>f_i = \#(H\tau_i \cdot D_{\mathfrak P}) = \#(D_{\mathfrak P} \cdot \tau_i^{-1}H)</math> הוא גודל המסלול של <math>\tau_i^{-1}H</math> בפעולה הזאת. לכן העברת ארטין המושרית שולחת את <math>\left[\frac{F/K}{\mathfrak P}\right] \cdot G'</math> למכפלה
+:<math>\tilde T_{G,H}\left(\left[\frac{F/K}{\mathfrak P}\right] \cdot G'\right) = T_{G,H}\left(\left[\frac{F/K}{\mathfrak P}\right]\right) = \prod_{i=1}^g(\tau_i^{-1})^{-1}\left[\frac{F/K}{\mathfrak P}\right]^{f_i}\tau_i^{-1} \cdot H' = \prod_{i=1}^g\tau_i\left[\frac{F/K}{\mathfrak P}\right]^{f_i}\tau_i^{-1} \cdot H'.</math>
+ביטוי המכפלה הזה היה הצורה המקורית של הומומורפיזם ההעברה של ארטין, והוא מתאים לפירוק של הצגת התמורות למחזורים זרים.
+
+מכיוון שהגרעינים של העתקות ארטין <math>\left(\tfrac{K'/K}{\cdot}\right)</math> ו-<math>\left(\tfrac{L'/L}{\cdot}\right)</math> הם <math>\mathcal H_K</math> ו-<math>\mathcal H_L</math>, מהנוסחה נובע ש-<math>\iota_{L/K}(\mathcal H_K) \subseteq \mathcal H_L</math>. לכן יש הומומורפיזם הרחבת מחלקות <math>j_{L/K}: \mathcal I_K(\mathfrak d)/\mathcal H_K \to \mathcal I_L(\mathfrak d)/\mathcal H_L</math>, ו-<math>j_{L/K}</math> והעברת ארטין המושרית <math>\tilde T_{G,H}</math> קשורים בדיאגרמה קומוטטיבית דרך האיזומורפיזמים שמשרות העתקות ארטין:
+:<math>\tilde T_{G,H} \circ \left(\tfrac{K'/K}{\cdot}\right) = \left(\tfrac{L'/L}{\cdot}\right) \circ j_{L/K}.</math>
+
+== מגדל שדות המחלקה ==
+הדיאגרמה הקומוטטיבית מהפרק הקודם, שמקשרת בין הומומורפיזם הרחבת המחלקות <math>j_{L/K}</math> של תורת המספרים לבין העברת ארטין <math>T_{G,H}</math> של תורת החבורות, אפשרה לפורטוונגלר להוכיח את משפט האידיאל הראשי, על ידי התמקדות במצב ש-<math>L = F^1(K)</math> הוא שדה המחלקות (הראשון) של הילברט של <math>K</math>, כלומר ההרחבה האבלית הלא מסועפת המקסימלית של <math>K</math>, ו-<math>F = F^2(K)</math> הוא '''שדה המחלקות השני של הילברט''' של <math>K</math>, כלומר ההרחבה המטאבלית הלא מסועפת המקסימלית של <math>K</math> (וההרחבה האבלית הלא מסועפת המקסימלית של <math>F^1(K)</math>). אז <math>K' = L</math>, <math>L' = F</math>, <math>\mathfrak d = \mathcal O_K</math>, <math>\mathcal H_K = \mathcal P_K</math>, <math>\mathcal H_L = \mathcal P_L</math>, ו-<math>H = G'</math> תת-חבורת הקומוטטורים של <math>G</math>. ליתר דיוק, פורטוונגלר הראה שבאופן כללי העברת ארטין <math>T_{G,G'}</math> מחבורה מטאבלית סופית <math>G</math> לתת-חבורת הקומוטטורים שלה <math>G'</math> היא ההומומורפיזם הטריוויאלי. למעשה זה נכון גם כש-<math>G</math> אינה מטאבלית, כי אפשר לעבור למקרה המטאבלי על ידי החלפת <math>G</math> ב-<math>G/G''</math>. זה נכון גם לחבורות אינסופיות, בתנאי ש-<math>G</math> נוצרת סופית ו-<math>[G : G'] \lt \infty</math>. מכאן שכל אידיאל של <math>K</math> נעשה ראשי ב-<math>F^1(K)</math>.
+
+אבל לדיאגרמה הקומוטטיבית יש פוטנציאל לשימושים מתוחכמים הרבה יותר. במצב ש-<math>p</math> ראשוני, <math>F = F^2_p(K)</math> '''שדה ה-<math>p</math>-מחלקות השני של הילברט''' של <math>K</math> (ההרחבה המטאבלית הלא מסועפת המקסימלית של <math>K</math> שמעלתה חזקה של <math>p</math>), <math>L</math> עובר על שדות הביניים בין <math>K</math> לשדה ה-<math>p</math>-מחלקות הראשון של הילברט <math>F^1_p(K)</math>, ו-<math>H = \mathrm{Gal}(F^2_p(K)/L) \le G = \mathrm{Gal}(F^2_p(K)/K)</math> עובר בהתאם על חבורות הביניים בין <math>G</math> ל-<math>G'</math>, חישוב כל גרעיני ההפיכה לראשי <math>\ker(j_{L/K})</math> וכל חבורות ה-<math>p</math>-מחלקות <math>\mathrm{Cl}_p(L)</math> מתורגם למידע על הגרעינים <math>\ker(T_{G,H})</math> ועל המטרות <math>H/H'</math> של העברות ארטין <math>T_{G,H}</math>. זה מאפשר לקבוע במדויק את '''חבורת ה-<math>p</math>-מחלקות השנייה''' <math>G = \mathrm{Gal}(F^2_p(K)/K)</math> של <math>K</math> בעזרת '''זיהוי תבניות''', ולעתים קרובות אפילו להסיק מסקנות על כל '''מגדל שדות ה-<math>p</math>-מחלקה''' של <math>K</math>, כלומר על חבורת גלואה <math>\mathrm{Gal}(F^\infty_p(K)/K)</math> של ההרחבה המקסימלית הלא מסועפת מטיפוס pro-<math>p</math> של <math>K</math>.
+
+הרעיונות האלה מופיעים במפורש כבר במאמר של שולץ וטאוסקי מ-1934. בשלבים המוקדמים האלה, זיהוי תבניות היה קביעה של '''אידיאלי המאפסים''' (או '''הסדרים הסימבוליים''') ושל '''יחסי שרייר''' של <math>p</math>-חבורות מטאבליות, ואחר כך שימוש במשפט יחידות של אוטו שרייר על הרחבות של חבורות. היום משתמשים ב'''אלגוריתם יצירת <math>p</math>-חבורות''' של מ. פ. ניומן ושל א. א. אובריאן לבניית '''עצי צאצאים''' של <math>p</math>-חבורות, ולחיפוש תבניות, שמוגדרות על ידי הגרעינים והמטרות של העברות ארטין, בין הקודקודים של העצים האלה.
+
+== קוהומולוגיית גלואה ==
+בפרק על הרחבות ציקליות ממעלה ראשונית של שדות מספרים ב"דוח המספרים" שלו מ-1897, הילברט מוכיח סדרה של משפטים חשובים שמגיעים לשיאם במשפט 94, הזרע המקורי של תורת שדות המחלקות. היום אפשר לראות במשפטים האלה את ראשיתה של מה שנקרא היום קוהומולוגיית גלואה. הילברט מתבונן בהרחבה יחסית סופית <math>L/K</math> של שדות מספרים אלגבריים עם חבורת גלואה ציקלית <math>G = \mathrm{Gal}(L/K) = \langle\sigma\rangle</math>, שנוצרת על ידי אוטומורפיזם <math>\sigma</math> עם <math>\sigma^\ell = 1</math> עבור המעלה היחסית <math>\ell = [L : K]</math>, שמניחים שהיא ראשוני אי-זוגי.
+
+הוא חוקר שני אנדומורפיזמים של חבורת היחידות <math>U = U_L</math> של שדה ההרחבה, כמודול גלואה ביחס ל-<math>G</math> (בקיצור, <math>G</math>-מודול). האנדומורפיזם הראשון,
+:<math>\Delta: U \to U,\qquad E \mapsto E^{\sigma - 1} := \sigma(E)/E,</math>
+הוא העלאה סימבולית בחזקת ההפרש <math>\sigma - 1 \in \mathbb Z[G]</math>, והשני,
+:<math>N: U \to U,\qquad E \mapsto E^{T_G} := \prod_{i=0}^{\ell-1}\sigma^i(E),</math>
+הוא '''העתקת הנורמה האלגברית''', כלומר העלאה סימבולית בחזקת העקבה <math>T_G = \sum_{i=0}^{\ell-1}\sigma^i \in \mathbb Z[G]</math>. למעשה, התמונה של העתקת הנורמה מוכלת בחבורת היחידות <math>U_K</math> של שדה הבסיס, ו-<math>N(E) = \mathrm N_{L/K}(E)</math> מתלכדת עם נורמת השדות הרגילה, כמכפלת כל הצמודים. ההרכבות מקיימות <math>\Delta \circ N = 1</math> ו-<math>N \circ \Delta = 1</math>.
+
+בעזרת הגרעינים והתמונות של האנדומורפיזמים האלה אפשר להגדיר שתי חבורות קוהומולוגיה חשובות. חבורת הקוהומולוגיה ה-0 של טייט של <math>G</math> ב-<math>U_L</math> היא המנה <math>H^0(G, U_L) := \ker(\Delta)/\mathrm{im}(N) = U_K/\mathrm N_{L/K}(U_L)</math>, שמורכבת מ'''שאריות הנורמה''' של <math>U_K</math>, וחבורת הקוהומולוגיה ה-(<math>-1</math>) של טייט של <math>G</math> ב-<math>U_L</math> היא המנה <math>H^{-1}(G, U_L) := \ker(N)/\mathrm{im}(\Delta) = E_{L/K}/U_L^{\sigma - 1}</math> של חבורת '''היחידות היחסיות''' <math>E_{L/K} = \{E \in U_L \mid N(E) = 1\}</math> של <math>L/K</math> מודולו תת-החבורה של החזקות הסימבוליות של יחידות עם המעריך הפורמלי <math>\sigma - 1</math>.
+
+ב'''משפט 92''' שלו הילברט מוכיח שיש יחידה יחסית <math>H \in E_{L/K}</math> שאי אפשר לכתוב כ-<math>H = \sigma(E)/E</math> לאף יחידה <math>E \in U_L</math>; כלומר <math>H^{-1}(G, U_L) = E_{L/K}/U_L^{\sigma - 1}</math> לא טריוויאלית, מסדר שמתחלק ב-<math>\ell</math>. לעומת זאת, בבנייה דומה לגמרי אפשר להגדיר את <math>H^{-1}(G, L^\times) = \{A \in L^\times \mid N(A) = 1\}/(L^\times)^{\sigma - 1}</math> של ה-<math>G</math>-מודול <math>L^\times = L \setminus \{0\}</math>, החבורה הכפלית של שדה ההרחבה, והילברט מראה שהיא טריוויאלית, <math>H^{-1}(G, L^\times) = 1</math>, במשפט המפורסם שלו, '''משפט 90'''.
+
+לבסוף, הילברט יכול לנסח את '''משפט 94''' המפורסם שלו: אם <math>L/K</math> הרחבה ציקלית של שדות מספרים ממעלה ראשונית אי-זוגית <math>\ell</math> עם דיסקרימיננטה יחסית טריוויאלית <math>\mathfrak d_{L/K} = \mathcal O_K</math>, כלומר לא מסועפת בראשוניים הסופיים, אז יש אידיאל לא ראשי <math>\mathfrak j \in \mathcal I_K \setminus \mathcal P_K</math> של שדה הבסיס <math>K</math> שנעשה ראשי בשדה ההרחבה <math>L</math>, כלומר <math>\mathfrak j\mathcal O_L = A\mathcal O_L \in \mathcal P_L</math> עבור <math>A \in \mathcal O_L</math> כלשהו. יתרה מזו, החזקה ה-<math>\ell</math>-ית של האידיאל הלא ראשי הזה ראשית כבר בשדה הבסיס, <math>\mathfrak j^\ell = \mathrm N_{L/K}(A)\mathcal O_K \in \mathcal P_K</math>; לכן מספר המחלקה של שדה הבסיס מתחלק ב-<math>\ell</math>, ואפשר לקרוא לשדה ההרחבה <math>L</math> '''שדה מחלקות''' של <math>K</math>.
+
+ההוכחה: לפי משפט 92 יש יחידה <math>H \in E_{L/K} \setminus U_L^{\sigma - 1}</math>, ומשפט 90 מבטיח שיש <math>A \in L^\times</math> (בהכרח לא יחידה) כך ש-<math>H = A^{\sigma - 1}</math>, כלומר <math>A^\sigma = A \cdot H</math>. אם צריך, כופלים את <math>A</math> בשלם מתאים, ומניחים ש-<math>A</math> שלם אלגברי. ה-<math>A</math> הזה יוצר אידיאל ראשי '''דו-משמעי''' (ambiguous) של <math>L/K</math>, כי <math>(A\mathcal O_L)^\sigma = A^\sigma\mathcal O_L = A \cdot H\mathcal O_L = A\mathcal O_L</math>. אבל האידיאל המתאים <math>\mathfrak j := (A\mathcal O_L) \cap \mathcal O_K</math> של תת-השדה <math>K</math> אינו יכול להיות ראשי. נניח בשלילה ש-<math>\mathfrak j = \beta\mathcal O_K</math> עבור <math>\beta \in \mathcal O_K</math>. מכיוון ש-<math>L/K</math> לא מסועפת, כל אידיאל דו-משמעי <math>\mathfrak a</math> של <math>\mathcal O_L</math> הוא הרמה של אידיאל של <math>\mathcal O_K</math>, ובפרט <math>\mathfrak a = (\mathfrak a \cap \mathcal O_K)\mathcal O_L</math>. לכן <math>\beta\mathcal O_L = \mathfrak j\mathcal O_L = A\mathcal O_L</math>, ומכאן <math>A = \beta E</math> עבור יחידה <math>E \in U_L</math>. זה היה נותן את הסתירה <math>H = A^{\sigma - 1} = (\beta E)^{\sigma - 1} = E^{\sigma - 1}</math>, כי <math>\beta^{\sigma - 1} = 1</math>. מצד שני,
+:<math>\mathfrak j^\ell\mathcal O_L = (\mathfrak j\mathcal O_L)^\ell = \mathrm N_{L/K}(\mathfrak j\mathcal O_L)\mathcal O_L = \mathrm N_{L/K}(A\mathcal O_L)\mathcal O_L = \mathrm N_{L/K}(A)\mathcal O_L,</math>
+ולכן <math>\mathfrak j^\ell = \mathrm N_{L/K}(A)\mathcal O_K</math> ראשי כבר בשדה הבסיס <math>K</math>.
+
+משפטים 92 ו-94 אינם נכונים כפי שנוסחו עבור <math>\ell = 2</math>; השדות <math>K = \mathbb Q(\sqrt3)</math> ו-<math>L = K(i)</math> הם דוגמה נגדית (במקרה הזה <math>L</math> הוא שדה המחלקות הצר של הילברט של <math>K</math>: מספר המחלקה של <math>K</math> הוא 1, אבל מספר המחלקה הצר שלו הוא 2, כי ליחידה היסודית <math>2 + \sqrt3</math> יש נורמה <math>+1</math>). הסיבה היא שהילברט מתחשב רק בסיעוף בראשוניים סופיים ולא בראשוניים אינסופיים (אומרים שראשוני ממשי אינסופי של <math>K</math> מסתעף ב-<math>L</math> אם יש לו הרחבה לא ממשית ל-<math>L</math>). כש-<math>[L : K]</math> אי-זוגי אין לזה חשיבות, כי אז ההרחבה לא מסועפת בראשוניים האינסופיים. הילברט מציין שמשפטים 92 ו-94 נכונים עבור <math>\ell = 2</math> בתנאי שמניחים בנוסף שמספר השדות הצמודים ל-<math>L</math> שהם ממשיים הוא פי שניים ממספר השדות הממשיים הצמודים ל-<math>K</math>. התנאי הזה שקול לכך ש-<math>L/K</math> לא מסועפת בראשוניים האינסופיים, ולכן משפט 94 נכון לכל ראשוני <math>\ell</math> אם מניחים ש-<math>L/K</math> לא מסועפת בשום מקום.
+
+ממשפט 94 נובע אי-השוויון הפשוט <math>\#\ker(j_{L/K}) \ge \ell = [L : K]</math> לסדר של גרעין ההפיכה לראשי של ההרחבה <math>L/K</math>. אבל לסדר של הגרעין הזה אפשר לקבל נוסחה מדויקת, להרחבה ציקלית לא מסועפת (כולל בראשוניים האינסופיים, ולא בהכרח ממעלה ראשונית), בעזרת '''מנת הרברנד''' <math>h(G, U_L)</math> של ה-<math>G</math>-מודול <math>U_L</math>:
+:<math>h(G, U_L) := \#H^{-1}(G, U_L)/\#H^0(G, U_L) = (\ker(N) : \mathrm{im}(\Delta))/(\ker(\Delta) : \mathrm{im}(N)) = (E_{L/K} : U_L^{\sigma - 1})/(U_K : \mathrm N_{L/K}(U_L)).</math>
+אפשר להראות ש-<math>h(G, U_L) = [L : K]</math> (בלי לחשב את הסדר של אף אחת מחבורות הקוהומולוגיה). מכיוון שההרחבה <math>L/K</math> לא מסועפת, <math>\mathcal I_L^G = \mathcal I_K\mathcal O_L</math>, ולכן <math>\mathcal P_L^G = \mathcal P_L \cap \mathcal I_K\mathcal O_L</math>. בעזרת האיזומורפיזם של איוואסאווה <math>H^1(G, U_L) \cong \mathcal P_L^G/\mathcal P_K\mathcal O_L</math>, עבור הרחבה ציקלית שהקוהומולוגיה שלה מחזורית עם מחזור 2, מקבלים
+:<math>\begin{align}
+\#\ker(j_{L/K}) &= \#(\mathcal P_L \cap \mathcal I_K\mathcal O_L/\mathcal P_K\mathcal O_L) = \#(\mathcal P_L^G/\mathcal P_K\mathcal O_L) = \#H^1(G, U_L) = \#H^{-1}(G, U_L)\\
+&= h(G, U_L) \cdot \#H^0(G, U_L) = [L : K] \cdot \#H^0(G, U_L) = [L : K] \cdot (U_K : \mathrm N_{L/K}(U_L)).
+\end{align}</math>
+היחס הזה מגדיל את החסם התחתון בפקטור <math>(U_K : \mathrm N_{L/K}(U_L))</math>, '''מדד הנורמה של היחידות'''. למשל, לשדה ריבועי מדומה <math>K \ne \mathbb Q(\sqrt{-1}), \mathbb Q(\sqrt{-3})</math> ולהרחבה ציקלית לא מסועפת <math>L/K</math> ממעלה 3: <math>U_K = \{\pm1\}</math> ו-<math>-1 = \mathrm N_{L/K}(-1)</math>, ולכן <math>\#\ker(j_{L/K}) = 3</math> בדיוק.
+
+== היסטוריה ==
+כפי שהוזכר בפתיחה, כמה חוקרים ניסו להכליל את משפט האידיאל הראשי של הילברט–ארטין–פורטוונגלר מ-1930 לשאלות על הפיכה לראשי בהרחבות ביניים בין שדה הבסיס לשדה המחלקות של הילברט שלו. מצד אחד, הם הוכיחו משפטים כלליים על הפיכה לראשי מעל שדות מספרים כלליים, כמו פורטוונגלר (1932), טאוסקי (1932), טאוסקי (1970) וקיסילבסקי (1970). מצד שני, הם חיפשו דוגמאות מספריות קונקרטיות להפיכה לראשי בהרחבות ציקליות לא מסועפות של סוגים מסוימים של שדות בסיס.
+
+=== שדות ריבועיים ===
+את ההפיכה לראשי של 3-מחלקות של [[שדה ריבועי|שדות ריבועיים]] מדומים <math>K = \mathbb Q(\sqrt d)</math> עם 3-דרגה שתיים, בהרחבות קוביות ציקליות לא מסועפות, חישבו ביד שולץ וטאוסקי ב-1934 לשלוש דיסקרימיננטות <math>d \in \{-3299, -4027, -9748\}</math>. מכיוון שהחישובים האלה דורשים הרכבה של תבניות ריבועיות בינריות וידיעה מפורשת של מערכות יסודיות של יחידות בשדות מספרים קוביים, משימה קשה מאוד ב-1934, המחקר עמד במקום חצי מאה, עד שב-1982 השתמשו פ.-פ. היידר וב. שמיטהלס במחשב CDC Cyber 76 של [[אוניברסיטת קלן]] כדי להרחיב את המידע על ההפיכה לראשי לטווח <math>-2 \cdot 10^4 \lt d \lt 10^5</math>, שמכיל 27 דיסקרימיננטות רלוונטיות, ונתנו את הניתוח הראשון של חמישה שדות ריבועיים ממשיים. שנתיים אחר כך חישב ג'. ר. ברינק את טיפוסי ההפיכה לראשי של 66 שדות ריבועיים מרוכבים. החישוב הנרחב ביותר כיום של נתוני הפיכה לראשי, לכל 4596 השדות הריבועיים עם דיסקרימיננטות <math>-10^6 \lt d \lt 10^7</math> וחבורת 3-מחלקה מטיפוס <math>(3, 3)</math>, נעשה על ידי ד. ק. מאייר ב-2010, שהשתמש בקשר שגילה זמן קצר קודם לכן בין גרעיני ההעברה לבין מטרות ההעברה לתכנון '''אלגוריתם הפיכה לראשי''' חדש.
+
+את ההפיכה לראשי של 2-מחלקות בהרחבות ריבועיות לא מסועפות של שדות ריבועיים מדומים עם חבורת 2-מחלקה מטיפוס <math>(2, 2)</math> חקר ה. קיסילבסקי ב-1976. מחקרים דומים של שדות ריבועיים ממשיים ערכו א. בנג'מין וק. סניידר ב-1995.
+
+=== שדות קוביים ===
+את ההפיכה לראשי של 2-מחלקות בהרחבות ריבועיות לא מסועפות של שדות קוביים ציקליים עם חבורת 2-מחלקה מטיפוס <math>(2, 2)</math> חקר א. דרהם ב-1988. שבע שנים אחר כך חקר מ. עיאדי את ההפיכה לראשי של 3-מחלקות בהרחבות קוביות ציקליות לא מסועפות של שדות קוביים ציקליים <math>K \subset \mathbb Q(\zeta_f)</math>, <math>\zeta_f^f = 1</math>, עם חבורת 3-מחלקה מטיפוס <math>(3, 3)</math> ומוליך <math>f</math> שמתחלק בשניים או בשלושה ראשוניים.
+
+=== שדות ממעלה שישית ===
+ב-1992 חקר מ. ק. אסמאעילי את ההפיכה לראשי של 3-מחלקות בהרחבות קוביות ציקליות לא מסועפות של הסגור הנורמלי של שדות קוביים טהורים <math>K = \mathbb Q(\sqrt[3]D)</math>, במקרה ששדה המספרים הזה ממעלה שישית, <math>N = K(\zeta_3)</math>, <math>\zeta_3^3 = 1</math>, הוא בעל חבורת 3-מחלקה מטיפוס <math>(3, 3)</math>.
+
+=== שדות ממעלה רביעית ===
+ב-1993 חקר א. עזיזי את ההפיכה לראשי של 2-מחלקות בהרחבות ריבועיות לא מסועפות של שדות דו-ריבועיים '''מטיפוס דיריכלה''' <math>K = \mathbb Q(\sqrt d, \sqrt{-1})</math> עם חבורת 2-מחלקה מטיפוס <math>(2, 2)</math>. לאחרונה, ב-2014, הרחיב א. זכניני את המחקרים לשדות דיריכלה עם חבורת 2-מחלקה מטיפוס <math>(2, 2, 2)</math>, ונתן את הדוגמאות הראשונות להפיכה לראשי של 2-מחלקות בשתי השכבות של הרחבות ריבועיות ודו-ריבועיות לא מסועפות של שדות ממעלה רביעית עם חבורות מחלקה מ-2-דרגה שלוש.
+
+הגישה האלגברית, של תורת החבורות, לבעיית ההפיכה לראשי של הילברט–ארטין–פורטוונגלר, והגישה האריתמטית, הקוהומולוגית, של הילברט–הרברנד–איוואסאווה, מוצגות בפירוט גם בשני "תנ"כי הקפיטולציה": של ז'.-פ. ז'ולן (1988) ושל ק. מיאקה (1989).
+
+== דוגמה חישובית ==
+הקוד בודק:
+# את הגרסה החבורתית של משפט האידיאל הראשי (פורטוונגלר): עבור החבורות המטאבליות <math>S_3</math>, <math>A_4</math> ו-<math>D_4</math>, העברת ארטין <math>T_{G,G'}</math>, שמחושבת לפי ההגדרה <math>g t_i = t_{\pi(i)}h_i \mapsto \prod h_i</math>, טריוויאלית;
+# בעזרת PARI/GP (דרך cypari2) את הדוגמה הנגדית <math>\mathbb Q(\sqrt3)</math>: חבורת המחלקות טריוויאלית, חבורת המחלקות הצרה מסדר 2, והיחידה היסודית <math>2 + \sqrt3</math> מנורמה 1;
+# את הנוסחה <math>\#\ker(j_{L/K}) = [L : K](U_K : \mathrm N_{L/K}U_L) = 3</math> לשני השדות של שולץ וטאוסקי, <math>d = -3299</math> (חבורת מחלקות <math>(9, 3)</math>) ו-<math>d = -4027</math> (חבורת מחלקות <math>(3, 3)</math>): לכל אחת מארבע ההרחבות הקוביות הציקליות הלא מסועפות <math>L/K</math> (שנבנות ב-<code>bnrclassfield</code>), בודקים אילו מחלקות מסדר 3 של <math>K</math> נעשות ראשיות ב-<math>L</math> (הגרעין מוכל ב-<math>\mathrm{Cl}(K)[3]</math>, כי <math>\mathrm N_{L/K}(j(x)) = x^3</math>). בכל המקרים בדיוק שתי מחלקות לא טריוויאליות מתקפלות, כלומר <math>\#\ker(j_{L/K}) = 3</math>. (חבורות המחלקות של <math>L</math> מחושבות ב-<code>bnfinit</code>, שתוצאותיו מותנות בהשערת רימן המוכללת.)
+
+<div dir="ltr"><pre>
+# הפיכה לראשיים (קפיטולציה): בדיקות ב-PARI/GP ובתורת החבורות
+from itertools import permutations, product
+from cypari2 import Pari
+pari = Pari()
+pari.allocatemem(10**9, 4*10**9, silent=True)
+
+# 1. משפט האידיאל הראשי בגרסה החבורתית (פורטוונגלר): ההעברה T: G -> G'/G'' טריוויאלית.
+def compose(a, b): return tuple(a[b[i] ] for i in range(len(b)))
+def closure(gens):
+    G = {tuple(range(len(gens[0])))}; frontier = list(G)
+    while frontier:
+        g = frontier.pop()
+        for s in gens:
+            h = compose(s, g)
+            if h not in G: G.add(h); frontier.append(h)
+    return G
+def inverse(a):
+    r = [0]*len(a)
+    for i, x in enumerate(a): r[x] = i
+    return tuple(r)
+def commutator_subgroup(G):
+    return closure([compose(compose(inverse(a), inverse(b)), compose(a, b)) for a in G for b in G])
+def transfer_is_trivial(G, H):
+    """H נורמלית ואבלית; מחשבים V(g) = prod h_i עם g t_i = t_{pi(i)} h_i"""
+    reps, seen = [], set()
+    for g in sorted(G):
+        if g not in seen:
+            reps.append(g); seen |= {compose(g, h) for h in H}
+    def coset_of(x): return next(t for t in reps if compose(inverse(t), x) in H)
+    for g in G:
+        V = tuple(range(len(g)))
+        for t in reps:
+            u = coset_of(compose(g, t))
+            V = compose(V, compose(inverse(u), compose(g, t)))
+        if V != tuple(range(len(g))): return False
+    return True
+S3 = closure([(1, 0, 2), (1, 2, 0)])
+A4 = closure([(1, 2, 0, 3), (0, 2, 3, 1)])
+D4 = closure([(1, 2, 3, 0), (3, 2, 1, 0)])
+for name, G in [("S3", S3), ("A4", A4), ("D4", D4)]:
+    D = commutator_subgroup(G)
+    assert commutator_subgroup(D) == {tuple(range(len(next(iter(G)))))}   # מטאבלית: G'' = 1
+    print(f"{name}: |G| = {len(G)}, |G'| = {len(D)}, transfer G -> G' trivial: {transfer_is_trivial(G, D)}")
+
+# 2. Q(sqrt 3): מספר המחלקה 1, אבל מספר המחלקה הצר 2 (היחידה היסודית 2 + sqrt 3 מנורמה +1)
+K = pari.bnfinit('x^2 - 3', 1)
+print("Q(sqrt 3): class group", K.bnf_get_cyc(), "; narrow class group", pari.bnfnarrow(K)[1],
+      "; fundamental unit", K.bnf_get_fu()[0], "of norm", pari.norm(K.bnf_get_fu()[0]))
+
+# 3. נוסחת הרברנד–איוואסאווה: לשדה ריבועי מדומה K עם 3-דרגה 2, בכל אחת מארבע
+#    ההרחבות הציקליות הקוביות הלא מסועפות L/K: #ker(j) = [L:K] (U_K : N U_L) = 3 * 1 = 3.
+for d in [-3299, -4027]:
+    K = pari.bnfinit('y^2 - (%d)' % d, 1)
+    cyc = K.bnf_get_cyc()
+    gens = K.bnf_get_gen()
+    print(f"d = {d}: Cl(K) = {cyc}")
+    # תת-חבורות מאינדקס 3 של Cl(K): 4 כאלה (3-דרגה 2); הגרעין מוכל ב-Cl(K)[3], כי N(j(x)) = x^3
+    subs = pari.subgrouplist(cyc, [3])
+    for H in subs:
+        pol = pari.bnrclassfield(K, H, 2)          # פולינום מוחלט של L (מעלה 6 מעל Q)
+        L = pari.bnfinit(pari.polredbest(pol), 1)
+        emb = pari.nfisincl(pari('y^2 - (%d)' % d), L.nf_get_pol())[0]   # שיכון K -> L
+        dead = 0
+        for a, b in product(range(3), repeat=2):
+            if (a, b) == (0, 0): continue
+            # המחלקה a*g1 + b*g2 של K (בחלק ה-3 של חבורת המחלקות)
+            I = pari.idealmul(K, pari.idealpow(K, gens[0], a * (int(cyc[0]) // 3)), pari.idealpow(K, gens[1], b * (int(cyc[1]) // 3)))
+            # הרמה ל-L: היוצרים של I (הצגה בשני איברים) מוצבים דרך השיכון
+            two = pari.idealtwoelt(K, I)                 # I = (a, b) עם a שלם
+            b = pari.lift(pari.nfbasistoalg(K, two[1]))  # פולינום ב-y
+            bL = pari.subst(b, 'y', pari.lift(emb))      # התמונה ב-L (פולינום ב-x)
+            J = pari.idealhnf(L, two[0], bL)
+            if all(e == 0 for e in pari.bnfisprincipal(L, J, 0)): dead += 1
+        print(f"   L of degree {pari.poldegree(L.nf_get_pol())}: Cl(L) = {L.bnf_get_cyc()}, "
+              f"classes of order 3 of K that capitulate: {dead} (+ the trivial class -> #ker = {dead + 1})")
+</pre></div>
+פלט:
+<div dir="ltr"><pre>
+S3: |G| = 6, |G'| = 3, transfer G -> G' trivial: True
+A4: |G| = 12, |G'| = 4, transfer G -> G' trivial: True
+D4: |G| = 8, |G'| = 2, transfer G -> G' trivial: True
+Q(sqrt 3): class group [] ; narrow class group [2] ; fundamental unit Mod(x + 2, x^2 - 3) of norm 1
+d = -3299: Cl(K) = [9, 3]
+   L of degree 6: Cl(L) = [9, 3, 3], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+   L of degree 6: Cl(L) = [27, 3], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+   L of degree 6: Cl(L) = [27, 3], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+   L of degree 6: Cl(L) = [9, 3, 3], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+d = -4027: Cl(K) = [3, 3]
+   L of degree 6: Cl(L) = [9, 3], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+   L of degree 6: Cl(L) = [18, 6], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+   L of degree 6: Cl(L) = [18, 6], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+   L of degree 6: Cl(L) = [3, 3, 3], classes of order 3 of K that capitulate: 2 (+ the trivial class -> #ker = 3)
+</pre></div>
+
+== ראו גם ==
+* [[משפט האידיאל הראשי (תורת שדות המחלקה)]]
+* [[הדדיות ארטין]]
+* [[חבורת מחלקות האידיאלים]]
+* [[חבורת המחלקות הצרה]]
+* [[קוהומולוגיה של חבורות]]
+
+== לקריאה נוספת ==
+* <span dir="ltr">D. Hilbert, Die Theorie der algebraischen Zahlkörper, Jahresbericht der DMV 4 (1897), 175–546.</span>
+* <span dir="ltr">E. Artin, Idealklassen in Oberkörpern und allgemeines Reziprozitätsgesetz, Abh. Math. Sem. Univ. Hamburg 7 (1929), 46–51.</span>
+* <span dir="ltr">A. Scholz, O. Taussky, Die Hauptideale der kubischen Klassenkörper imaginär quadratischer Zahlkörper, J. Reine Angew. Math. 171 (1934), 19–41.</span>
+* <span dir="ltr">K. Iwasawa, A note on the group of units of an algebraic number field, J. Math. Pures Appl. 35 (1956), 189–192.</span>
+* <span dir="ltr">J.-F. Jaulent, L'état actuel du problème de la capitulation, Séminaire de Théorie des Nombres de Bordeaux 17 (1988), 1–33.</span>
+* <span dir="ltr">K. Miyake, Algebraic investigations of Hilbert's Theorem 94, the principal ideal theorem and the capitulation problem, Expositiones Math. 7 (1989), 289–346.</span>
+* <span dir="ltr">D. C. Mayer, Principalization algorithm via class group structure, J. Théor. Nombres Bordeaux 26 (2014), 415–464.</span>
+* <span dir="ltr">J. Neukirch, A. Schmidt, K. Wingberg, Cohomology of Number Fields, 2nd ed., Springer, 2008.</span>
+
+[[קטגוריה:תורת שדות המחלקה]]
+[[קטגוריה:תורת החבורות]]

@@ -972,7 +972,7 @@ Additive number theory:
 - [ ] Artin transfer (group theory)
 - [x] Geometric class field theory
 - [x] Non-abelian class field theory
-- [ ] Principalization (algebra)
+- [x] Principalization (algebra)
 - [x] Quasi-finite field
 - [x] Symbol (number theory)
 - [x] Tate cohomology group
