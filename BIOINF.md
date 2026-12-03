@@ -28,7 +28,7 @@
 
 שיעור 3: מאגרי מידע ופורמטים (בכתיבה)
 
-ערכים: [GenBank](https://he.wikipedia.org/wiki/GenBank) ↗ · [UniProt](pages/UniProt.md) · [בנק מידע החלבונים](https://he.wikipedia.org/wiki/%D7%91%D7%A0%D7%A7_%D7%9E%D7%99%D7%93%D7%A2_%D7%94%D7%97%D7%9C%D7%91%D7%95%D7%A0%D7%99%D7%9D) ↗ · [פורמט FASTA](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_FASTA) ↗ · [פורמט FASTQ](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_FASTQ) ↗ · מספר גישה ⏳ · [אנוטציה גנומית](pages/%D7%90%D7%A0%D7%95%D7%98%D7%A6%D7%99%D7%94%20%D7%92%D7%A0%D7%95%D7%9E%D7%99%D7%AA.md)
+ערכים: [GenBank](https://he.wikipedia.org/wiki/GenBank) ↗ · [UniProt](pages/UniProt.md) · [בנק מידע החלבונים](https://he.wikipedia.org/wiki/%D7%91%D7%A0%D7%A7_%D7%9E%D7%99%D7%93%D7%A2_%D7%94%D7%97%D7%9C%D7%91%D7%95%D7%A0%D7%99%D7%9D) ↗ · [פורמט FASTA](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_FASTA) ↗ · [פורמט FASTQ](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_FASTQ) ↗ · [מספר גישה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%92%D7%99%D7%A9%D7%94.md) · [אנוטציה גנומית](pages/%D7%90%D7%A0%D7%95%D7%98%D7%A6%D7%99%D7%94%20%D7%92%D7%A0%D7%95%D7%9E%D7%99%D7%AA.md)
 
 ### יחידה 4: תכנות מדעי וכלי עבודה
 
@@ -40,13 +40,13 @@
 
 שיעור 5: הסתברות וסטטיסטיקה לביולוגיה (בכתיבה)
 
-ערכים: [התפלגות בינומית](https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA_%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%AA) ↗ · [התפלגות פואסון](https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA_%D7%A4%D7%95%D7%90%D7%A1%D7%95%D7%9F) ↗ · [בדיקת השערות](https://he.wikipedia.org/wiki/%D7%91%D7%93%D7%99%D7%A7%D7%AA_%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA) ↗ · [ערך-p](https://he.wikipedia.org/wiki/%D7%A2%D7%A8%D7%9A-p) ↗ · בדיקות מרובות ⏳ · [תיקון בונפרוני](https://he.wikipedia.org/wiki/%D7%AA%D7%99%D7%A7%D7%95%D7%9F_%D7%91%D7%95%D7%A0%D7%A4%D7%A8%D7%95%D7%A0%D7%99) ↗ · [שיעור התגליות השגויות](https://he.wikipedia.org/wiki/%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%AA%D7%92%D7%9C%D7%99%D7%95%D7%AA_%D7%94%D7%A9%D7%92%D7%95%D7%99%D7%95%D7%AA) ↗
+ערכים: [התפלגות בינומית](https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA_%D7%91%D7%99%D7%A0%D7%95%D7%9E%D7%99%D7%AA) ↗ · [התפלגות פואסון](https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA_%D7%A4%D7%95%D7%90%D7%A1%D7%95%D7%9F) ↗ · [בדיקת השערות](https://he.wikipedia.org/wiki/%D7%91%D7%93%D7%99%D7%A7%D7%AA_%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA) ↗ · [ערך-p](https://he.wikipedia.org/wiki/%D7%A2%D7%A8%D7%9A-p) ↗ · [בדיקות מרובות](pages/%D7%91%D7%93%D7%99%D7%A7%D7%95%D7%AA%20%D7%9E%D7%A8%D7%95%D7%91%D7%95%D7%AA.md) · [תיקון בונפרוני](https://he.wikipedia.org/wiki/%D7%AA%D7%99%D7%A7%D7%95%D7%9F_%D7%91%D7%95%D7%A0%D7%A4%D7%A8%D7%95%D7%A0%D7%99) ↗ · [שיעור התגליות השגויות](https://he.wikipedia.org/wiki/%D7%A9%D7%99%D7%A2%D7%95%D7%A8_%D7%94%D7%AA%D7%92%D7%9C%D7%99%D7%95%D7%AA_%D7%94%D7%A9%D7%92%D7%95%D7%99%D7%95%D7%AA) ↗
 
 ### יחידה 6: אלגוריתמים ומבני נתונים ברצפים
 
 שיעור 6: אלגוריתמים ומבני נתונים ברצפים (בכתיבה)
 
-ערכים: [סיבוכיות זמן](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA_%D7%96%D7%9E%D7%9F) ↗ · [תכנון דינמי](https://he.wikipedia.org/wiki/%D7%AA%D7%9B%D7%A0%D7%95%D7%9F_%D7%93%D7%99%D7%A0%D7%9E%D7%99) ↗ · [אלגוריתם חמדן](https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9D_%D7%97%D7%9E%D7%93%D7%9F) ↗ · [עץ סיפות](https://he.wikipedia.org/wiki/%D7%A2%D7%A5_%D7%A1%D7%99%D7%A4%D7%95%D7%AA) ↗ · מערך סיומות ⏳ · [טבלת גיבוב](https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%9C%D7%AA_%D7%92%D7%99%D7%91%D7%95%D7%91) ↗
+ערכים: [סיבוכיות זמן](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA_%D7%96%D7%9E%D7%9F) ↗ · [תכנון דינמי](https://he.wikipedia.org/wiki/%D7%AA%D7%9B%D7%A0%D7%95%D7%9F_%D7%93%D7%99%D7%A0%D7%9E%D7%99) ↗ · [אלגוריתם חמדן](https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%92%D7%95%D7%A8%D7%99%D7%AA%D7%9D_%D7%97%D7%9E%D7%93%D7%9F) ↗ · [עץ סיפות](https://he.wikipedia.org/wiki/%D7%A2%D7%A5_%D7%A1%D7%99%D7%A4%D7%95%D7%AA) ↗ · [מערך סיומות](pages/%D7%9E%D7%A2%D7%A8%D7%9A%20%D7%A1%D7%99%D7%95%D7%9E%D7%95%D7%AA.md) · [טבלת גיבוב](https://he.wikipedia.org/wiki/%D7%98%D7%91%D7%9C%D7%AA_%D7%92%D7%99%D7%91%D7%95%D7%91) ↗
 
 ## שנה ב – ניתוח רצפים
 
@@ -116,43 +116,43 @@
 
 שיעור 17: מיפוי קריאות ואינדקסים (בכתיבה)
 
-ערכים: [מיפוי קריאות](pages/%D7%9E%D7%99%D7%A4%D7%95%D7%99%20%D7%A7%D7%A8%D7%99%D7%90%D7%95%D7%AA.md) · [התמרת בורוז-וילר](pages/%D7%94%D7%AA%D7%9E%D7%A8%D7%AA%20%D7%91%D7%95%D7%A8%D7%95%D7%96-%D7%95%D7%99%D7%9C%D7%A8.md) · [אינדקס FM](pages/%D7%90%D7%99%D7%A0%D7%93%D7%A7%D7%A1%20FM.md) · Bowtie ⏳ · פורמט SAM ⏳
+ערכים: [מיפוי קריאות](pages/%D7%9E%D7%99%D7%A4%D7%95%D7%99%20%D7%A7%D7%A8%D7%99%D7%90%D7%95%D7%AA.md) · [התמרת בורוז-וילר](pages/%D7%94%D7%AA%D7%9E%D7%A8%D7%AA%20%D7%91%D7%95%D7%A8%D7%95%D7%96-%D7%95%D7%99%D7%9C%D7%A8.md) · [אינדקס FM](pages/%D7%90%D7%99%D7%A0%D7%93%D7%A7%D7%A1%20FM.md) · [Bowtie](pages/Bowtie.md) · [פורמט SAM](pages/%D7%A4%D7%95%D7%A8%D7%9E%D7%98%20SAM.md)
 
 ### יחידה 18: גילוי וריאנטים
 
 שיעור 18: גילוי וריאנטים (בכתיבה)
 
-ערכים: [SNP](https://he.wikipedia.org/wiki/SNP) ↗ · גילוי וריאנטים ⏳ · [פורמט VCF](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_VCF) ↗ · אינדל (גנטיקה) ⏳ · סינון וריאנטים ⏳
+ערכים: [SNP](https://he.wikipedia.org/wiki/SNP) ↗ · [גילוי וריאנטים](pages/%D7%92%D7%99%D7%9C%D7%95%D7%99%20%D7%95%D7%A8%D7%99%D7%90%D7%A0%D7%98%D7%99%D7%9D.md) · [פורמט VCF](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_VCF) ↗ · [אינדל (גנטיקה)](pages/%D7%90%D7%99%D7%A0%D7%93%D7%9C%20%28%D7%92%D7%A0%D7%98%D7%99%D7%A7%D7%94%29.md) · [סינון וריאנטים](pages/%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%D7%95%D7%A8%D7%99%D7%90%D7%A0%D7%98%D7%99%D7%9D.md)
 
 ### יחידה 19: RNA-seq וביטוי דיפרנציאלי
 
 שיעור 19: RNA-seq וביטוי דיפרנציאלי (בכתיבה)
 
-ערכים: [RNA-seq](https://he.wikipedia.org/wiki/RNA-seq) ↗ · נרמול ביטוי ⏳ · ביטוי דיפרנציאלי ⏳ · TPM (ביטוי גנים) ⏳ · DESeq2 ⏳ · [ניתוח אשכולות](https://he.wikipedia.org/wiki/%D7%A0%D7%99%D7%AA%D7%95%D7%97_%D7%90%D7%A9%D7%9B%D7%95%D7%9C%D7%95%D7%AA) ↗
+ערכים: [RNA-seq](https://he.wikipedia.org/wiki/RNA-seq) ↗ · [נרמול ביטוי](pages/%D7%A0%D7%A8%D7%9E%D7%95%D7%9C%20%D7%91%D7%99%D7%98%D7%95%D7%99.md) · [ביטוי דיפרנציאלי](pages/%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%93%D7%99%D7%A4%D7%A8%D7%A0%D7%A6%D7%99%D7%90%D7%9C%D7%99.md) · [TPM (ביטוי גנים)](pages/TPM%20%28%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%92%D7%A0%D7%99%D7%9D%29.md) · [DESeq2](pages/DESeq2.md) · [ניתוח אשכולות](https://he.wikipedia.org/wiki/%D7%A0%D7%99%D7%AA%D7%95%D7%97_%D7%90%D7%A9%D7%9B%D7%95%D7%9C%D7%95%D7%AA) ↗
 
 ### יחידה 20: גנומיקה פונקציונלית וניתוח העשרה
 
 שיעור 20: גנומיקה פונקציונלית וניתוח העשרה (בכתיבה)
 
-ערכים: ניתוח העשרה ⏳ · [אונטולוגיית גנים](https://he.wikipedia.org/wiki/%D7%90%D7%95%D7%A0%D7%98%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%99%D7%AA_%D7%92%D7%A0%D7%99%D7%9D) ↗ · [מסלול מטבולי](https://he.wikipedia.org/wiki/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C_%D7%9E%D7%98%D7%91%D7%95%D7%9C%D7%99) ↗ · KEGG ⏳ · [מפת חום](https://he.wikipedia.org/wiki/%D7%9E%D7%A4%D7%AA_%D7%97%D7%95%D7%9D) ↗
+ערכים: [ניתוח העשרה](pages/%D7%A0%D7%99%D7%AA%D7%95%D7%97%20%D7%94%D7%A2%D7%A9%D7%A8%D7%94.md) · [אונטולוגיית גנים](https://he.wikipedia.org/wiki/%D7%90%D7%95%D7%A0%D7%98%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%99%D7%AA_%D7%92%D7%A0%D7%99%D7%9D) ↗ · [מסלול מטבולי](https://he.wikipedia.org/wiki/%D7%9E%D7%A1%D7%9C%D7%95%D7%9C_%D7%9E%D7%98%D7%91%D7%95%D7%9C%D7%99) ↗ · [KEGG](pages/KEGG.md) · [מפת חום](https://he.wikipedia.org/wiki/%D7%9E%D7%A4%D7%AA_%D7%97%D7%95%D7%9D) ↗
 
 ### יחידה 21: מבנה חלבון וניבויו
 
 שיעור 21: מבנה חלבון וניבויו (בכתיבה)
 
-ערכים: [קיפול חלבונים](https://he.wikipedia.org/wiki/%D7%A7%D7%99%D7%A4%D7%95%D7%9C_%D7%97%D7%9C%D7%91%D7%95%D7%A0%D7%99%D7%9D) ↗ · מבנה משני ⏳ · [AlphaFold](https://he.wikipedia.org/wiki/AlphaFold) ↗ · ניבוי מבנה ⏳ · RMSD ⏳
+ערכים: [קיפול חלבונים](https://he.wikipedia.org/wiki/%D7%A7%D7%99%D7%A4%D7%95%D7%9C_%D7%97%D7%9C%D7%91%D7%95%D7%A0%D7%99%D7%9D) ↗ · [מבנה משני](pages/%D7%9E%D7%91%D7%A0%D7%94%20%D7%9E%D7%A9%D7%A0%D7%99.md) · [AlphaFold](https://he.wikipedia.org/wiki/AlphaFold) ↗ · [ניבוי מבנה](pages/%D7%A0%D7%99%D7%91%D7%95%D7%99%20%D7%9E%D7%91%D7%A0%D7%94.md) · [RMSD](pages/RMSD.md)
 
 ### יחידה 22: עגינה מולקולרית וגילוי תרופות
 
 שיעור 22: עגינה מולקולרית וגילוי תרופות (בכתיבה)
 
-ערכים: עגינה מולקולרית ⏳ · סינון וירטואלי ⏳ · פונקציית ניקוד (עגינה מולקולרית) ⏳ · [דינמיקה מולקולרית](https://he.wikipedia.org/wiki/%D7%93%D7%99%D7%A0%D7%9E%D7%99%D7%A7%D7%94_%D7%9E%D7%95%D7%9C%D7%A7%D7%95%D7%9C%D7%A8%D7%99%D7%AA) ↗ · תכנון תרופות ⏳
+ערכים: [עגינה מולקולרית](pages/%D7%A2%D7%92%D7%99%D7%A0%D7%94%20%D7%9E%D7%95%D7%9C%D7%A7%D7%95%D7%9C%D7%A8%D7%99%D7%AA.md) · [סינון וירטואלי](pages/%D7%A1%D7%99%D7%A0%D7%95%D7%9F%20%D7%95%D7%99%D7%A8%D7%98%D7%95%D7%90%D7%9C%D7%99.md) · [פונקציית ניקוד (עגינה מולקולרית)](pages/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%A0%D7%99%D7%A7%D7%95%D7%93%20%28%D7%A2%D7%92%D7%99%D7%A0%D7%94%20%D7%9E%D7%95%D7%9C%D7%A7%D7%95%D7%9C%D7%A8%D7%99%D7%AA%29.md) · [דינמיקה מולקולרית](https://he.wikipedia.org/wiki/%D7%93%D7%99%D7%A0%D7%9E%D7%99%D7%A7%D7%94_%D7%9E%D7%95%D7%9C%D7%A7%D7%95%D7%9C%D7%A8%D7%99%D7%AA) ↗ · [תכנון תרופות](pages/%D7%AA%D7%9B%D7%A0%D7%95%D7%9F%20%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA.md)
 
 ### יחידה 23: ביולוגיה מערכתית ורשתות
 
 שיעור 23: ביולוגיה מערכתית ורשתות (בכתיבה)
 
-ערכים: [רשת ביולוגית](https://he.wikipedia.org/wiki/%D7%A8%D7%A9%D7%AA_%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%AA) ↗ · רשת אינטראקציות חלבונים ⏳ · [תורת הגרפים](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%92%D7%A8%D7%A4%D7%99%D7%9D) ↗ · מידת מרכזיות ⏳ · מודול רשת ⏳
+ערכים: [רשת ביולוגית](https://he.wikipedia.org/wiki/%D7%A8%D7%A9%D7%AA_%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%AA) ↗ · [רשת אינטראקציות חלבונים](pages/%D7%A8%D7%A9%D7%AA%20%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%90%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%97%D7%9C%D7%91%D7%95%D7%A0%D7%99%D7%9D.md) · [תורת הגרפים](https://he.wikipedia.org/wiki/%D7%AA%D7%95%D7%A8%D7%AA_%D7%94%D7%92%D7%A8%D7%A4%D7%99%D7%9D) ↗ · [מידת מרכזיות](pages/%D7%9E%D7%99%D7%93%D7%AA%20%D7%9E%D7%A8%D7%9B%D7%96%D7%99%D7%95%D7%AA.md) · [מודול רשת](pages/%D7%9E%D7%95%D7%93%D7%95%D7%9C%20%D7%A8%D7%A9%D7%AA.md)
 
 ## שנה ד – למידה, אוכלוסיות ואתיקה
 
@@ -160,7 +160,7 @@
 
 שיעור 24: למידת מכונה בביולוגיה (בכתיבה)
 
-ערכים: [למידת מכונה](https://he.wikipedia.org/wiki/%D7%9C%D7%9E%D7%99%D7%93%D7%AA_%D7%9E%D7%9B%D7%95%D7%A0%D7%94) ↗ · [למידה מונחית](https://he.wikipedia.org/wiki/%D7%9C%D7%9E%D7%99%D7%93%D7%94_%D7%9E%D7%95%D7%A0%D7%97%D7%99%D7%AA) ↗ · אימות צולב ⏳ · [עקומת ROC](https://he.wikipedia.org/wiki/%D7%A2%D7%A7%D7%95%D7%9E%D7%AA_ROC) ↗ · [התאמת יתר](https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%90%D7%9E%D7%AA_%D7%99%D7%AA%D7%A8) ↗ · [יער אקראי](https://he.wikipedia.org/wiki/%D7%99%D7%A2%D7%A8_%D7%90%D7%A7%D7%A8%D7%90%D7%99) ↗
+ערכים: [למידת מכונה](https://he.wikipedia.org/wiki/%D7%9C%D7%9E%D7%99%D7%93%D7%AA_%D7%9E%D7%9B%D7%95%D7%A0%D7%94) ↗ · [למידה מונחית](https://he.wikipedia.org/wiki/%D7%9C%D7%9E%D7%99%D7%93%D7%94_%D7%9E%D7%95%D7%A0%D7%97%D7%99%D7%AA) ↗ · [אימות צולב](pages/%D7%90%D7%99%D7%9E%D7%95%D7%AA%20%D7%A6%D7%95%D7%9C%D7%91.md) · [עקומת ROC](https://he.wikipedia.org/wiki/%D7%A2%D7%A7%D7%95%D7%9E%D7%AA_ROC) ↗ · [התאמת יתר](https://he.wikipedia.org/wiki/%D7%94%D7%AA%D7%90%D7%9E%D7%AA_%D7%99%D7%AA%D7%A8) ↗ · [יער אקראי](https://he.wikipedia.org/wiki/%D7%99%D7%A2%D7%A8_%D7%90%D7%A7%D7%A8%D7%90%D7%99) ↗
 
 ### יחידה 25: למידה עמוקה ברצפים
 
@@ -184,7 +184,7 @@
 
 שיעור 28: גנומיקה של תא בודד (בכתיבה)
 
-ערכים: [ריצוף ברמת התא הבודד](https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A6%D7%95%D7%A3_%D7%91%D7%A8%D7%9E%D7%AA_%D7%94%D7%AA%D7%90_%D7%94%D7%91%D7%95%D7%93%D7%93) ↗ · מטריצת ספירות ⏳ · הורדת ממדים ⏳ · UMAP ⏳ · מסלול התמיינות ⏳
+ערכים: [ריצוף ברמת התא הבודד](https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A6%D7%95%D7%A3_%D7%91%D7%A8%D7%9E%D7%AA_%D7%94%D7%AA%D7%90_%D7%94%D7%91%D7%95%D7%93%D7%93) ↗ · [מטריצת ספירות](pages/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA%20%D7%A1%D7%A4%D7%99%D7%A8%D7%95%D7%AA.md) · הורדת ממדים ⏳ · UMAP ⏳ · מסלול התמיינות ⏳
 
 ### יחידה 29: שחזוריות וזרימות עבודה
 

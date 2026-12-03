@@ -40,8 +40,18 @@ def page_cats(title):
     return [c.strip() for c in re.findall(r'\[\[קטגוריה:([^\]|]+)', open(p, encoding='utf-8').read())]
 
 
+def cat_is_science(name, seen=None):
+    if name in SCIENCE_CATS:
+        return True
+    seen = seen or set()
+    if name in seen:
+        return False
+    seen.add(name)
+    return any(cat_is_science(p, seen) for p in CAT_PARENTS.get(name, ()))
+
+
 def is_science(title):
-    return any(c in SCIENCE_CATS for c in page_cats(title))
+    return any(cat_is_science(c) for c in page_cats(title))
 
 
 BIO = re.compile(r'^(ילידי|נפטרים|סגל |עמיתי|בוגרי|מתמטיקאים|עובדי|קריפטוגרפים|חברי|זוכי|פרופסורים|אמריקאים|ישראלים|היסטוריונים)')
