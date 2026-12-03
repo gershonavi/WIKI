@@ -10,6 +10,20 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, 'wiki'), os.path.join(ROOT, 'pages')
 CATDIR = os.path.join(ROOT, 'categories')
 # biographical categories copied from Hebrew Wikipedia; they get no index page of their own
+SCIENCE_CATS = ('ביולוגיה', 'כימיה', 'פיזיקה', 'מדע')
+
+
+def page_cats(title):
+    p = os.path.join(SRC, title + '.wiki')
+    if not os.path.exists(p):
+        return []
+    return [c.strip() for c in re.findall(r'\[\[קטגוריה:([^\]|]+)', open(p, encoding='utf-8').read())]
+
+
+def is_science(title):
+    return any(c in SCIENCE_CATS for c in page_cats(title))
+
+
 BIO = re.compile(r'^(ילידי|נפטרים|סגל |עמיתי|בוגרי|מתמטיקאים|עובדי|קריפטוגרפים|חברי|זוכי|פרופסורים|אמריקאים|ישראלים|היסטוריונים)')
 
 
@@ -25,6 +39,16 @@ def lesson_backlinks():
         lst = back.setdefault(t, [])
         if (label, path) not in lst:
             lst.append((label, path))
+    cdir = os.path.join(ROOT, 'course')
+    if os.path.isdir(cdir):
+        for lf in sorted(os.listdir(cdir)):
+            if not lf.endswith('.md'):
+                continue
+            body = open(os.path.join(cdir, lf), encoding='utf-8').read()
+            m = re.match(r'# (.+)', body)
+            label = m.group(1).strip() if m else lf[:-3]
+            for mm in re.finditer(r'\]\(\.\./pages/([^)\s]+)\.md\)', body):
+                add(urllib.parse.unquote(mm.group(1)), label, 'course/' + urllib.parse.quote(lf))
     for tsv, prefix in (('units.tsv', 'שיעור'), ('proofs.tsv', 'שיטות הוכחה')):
         p = os.path.join(ROOT, 'course', tsv)
         if not os.path.exists(p):
@@ -142,6 +166,26 @@ def render_template(name, pos, named):
         return f'<ref name="{ref}"/>' if ref else ''
     if name in ('הערות שוליים', 'reflist', 'Reflist'):
         return '<references/>'
+    if name in ('צ-מאמר', 'צ-ספר', 'צ-אתר', 'צ-עיתון', 'cite journal', 'cite book', 'cite web'):
+        g = lambda *keys: next((named[k].strip() for k in keys if named.get(k, '').strip()), '')
+        au, title = g('מחבר', 'מחברים', 'author', 'last'), g('שם', 'כותרת', 'title')
+        work = g('כתב עת', 'כתב-עת', 'אתר', 'עיתון', 'journal', 'work', 'website')
+        vol, pages = g('כרך', 'volume'), g('עמודים', 'עמוד', 'pages', 'page')
+        year, url = g('שנת הוצאה', 'שנה', 'תאריך', 'year', 'date'), g('כתובת', 'url')
+        pub, doi = g('מוציא לאור', 'publisher'), g('doi', 'DOI')
+        pmid, isbn = g('pmid', 'PMID'), g('מסת"ב', 'isbn', 'ISBN')
+        name_t = f'[{url} {title}]' if url and title else (title or url)
+        bits = [b for b in (au, name_t, (f"''{work}''" if work else ''), pub, vol, pages, year) if b]
+        s = ', '.join(bits)
+        for lab, val, pre in (('doi', doi, 'https://doi.org/'), ('PMID', pmid, 'https://pubmed.ncbi.nlm.nih.gov/'), ('מסת"ב', isbn, '')):
+            if val:
+                s += f', [{pre}{val} {lab}:{val}]' if pre else f', {lab} {val}'
+        return s + ('.' if s and not s.endswith('.') else '')
+    if name in ('PMID', 'pmid'):
+        p = get('1').strip()
+        return f'[https://pubmed.ncbi.nlm.nih.gov/{p} PMID:{p}]'
+    if name in ('ISBN', 'מסת"ב'):
+        return 'מסת"ב ' + get('1').strip()
     if name == 'DOI':
         d = get('1').strip()
         return f'[https://doi.org/{d} doi:{d}]'
@@ -152,7 +196,8 @@ def render_template(name, pos, named):
         links = ', '.join(f'[[{p.strip()}]]' for p in pos if p.strip())
         return f"''ערך מורחב: {links}''"
     if name == 'אנגלית':
-        return '(באנגלית)'
+        v = get('1').strip()
+        return f'<span dir="ltr">{v}</span>' if v else '(באנגלית)'
     if name == 'משוואה':
         return expand(get('1'))
     if name in ('ltr', 'שמאל'):
@@ -217,9 +262,15 @@ def strip_file_links(s):
         fname = parts[0].split(':', 1)[1].strip()
         caption = parts[-1] if len(parts) > 1 else ''
         caption = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', caption)
-        url = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(fname.replace(' ', '_'))
+        local_img = os.path.join(ROOT, 'course', 'img', fname)
+        if os.path.exists(local_img):
+            url = '../course/img/' + urllib.parse.quote(fname)
+            width = 560
+        else:
+            url = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + urllib.parse.quote(fname.replace(' ', '_'))
+            width = 320
         cap = caption.replace('"', "'")
-        out.append(f'<img src="{url}" alt="{cap}" width="320">\n\n')
+        out.append(f'<img src="{url}" alt="{cap}" width="{width}">\n\n<sub>{cap}</sub>\n\n')
         i = k
     return ''.join(out)
 
@@ -339,7 +390,7 @@ def courses_section():
     return out
 
 
-TERMS = [  # file, title, one-line description, field
+TERMS_OLD = [  # unused; the hub is built from wiki/ categories
     ('W01-Cas9.md', 'Cas9', 'האנזים החותך של מערכת CRISPR, ואיך מכוונים אותו לרצף שנבחר', 'ביולוגיה'),
     ('W02-אלגינט.md', 'אלגינט', 'רב-סוכר מאצות שיוצר ג׳ל עם סידן, ומשמש לקיבוע תאים ואנזימים', 'כימיה'),
     ('W03-בטא-גלקטוזידאז.md', 'בטא-גלקטוזידאז', 'האנזים של הגן lacZ, והבסיס לסינון כחול-לבן', 'ביולוגיה'),
@@ -356,14 +407,35 @@ TERMS = [  # file, title, one-line description, field
 
 
 def write_terms():
-    lines = ['# מושגים', '',
-             'ערכים בכימיה ובביולוגיה שאין להם ערך נפרד בוויקיפדיה העברית, ושנדרשים ב[קורסי התיכון](SCHOOL.md).',
-             'כל מושג מקושר מהשיעורים שבהם הוא מופיע.', '',
-             '| מושג | תחום | בקצרה |', '|---|---|---|']
-    for f, title, desc, field in TERMS:
-        if os.path.exists(os.path.join(ROOT, 'course', f)):
-            lines.append(f'| [{title}](course/{urllib.parse.quote(f)}) | {field} | {desc} |')
-    lines += ['', '---', '[כל קורסי התיכון](SCHOOL.md) · [ביוטכנולוגיה](BIOTECH.md) · [דף הבית](README.md)', '',
+    """TERMS.md: the science wiki hub (biology, chemistry, physics entries)."""
+    bycat, back = {}, lesson_backlinks()
+    for f in sorted(os.listdir(SRC)):
+        if not f.endswith('.wiki'):
+            continue
+        title = f[:-5]
+        cats = page_cats(title)
+        for c in cats:
+            if c in SCIENCE_CATS:
+                bycat.setdefault(c, []).append((title, [x for x in cats if x not in SCIENCE_CATS]))
+    order = [c for c in ('ביולוגיה', 'כימיה', 'פיזיקה', 'מדע') if c in bycat]
+    total = len({t for c in bycat for t, _ in bycat[c]})
+    lines = ['# ויקי מדעים', '',
+             f'ערכים בביולוגיה, בכימיה ובפיזיקה שאין להם ערך נפרד בוויקיפדיה העברית, ושנדרשים ב[קורסי התיכון](SCHOOL.md). '
+             f'כרגע {total} ערכים.', '',
+             'כל ערך נכתב בקוד ויקי תקני עם הפניות, בדיוק כמו ערכי [ויקי תורת המספרים](README.md): '
+             'הוא מופיע כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/` שאפשר להעתיק ישירות לוויקיפדיה.', '',
+             '**רישיון:** [CC BY-SA 4.0](LICENSE-CONTENT.md), כמו ויקיפדיה.', '']
+    for c in order:
+        lines += [f'## [{c}](categories/{urllib.parse.quote(c)}.md)', '']
+        for title, sub in sorted(set((t, tuple(s)) for t, s in bycat[c])):
+            s = f'* [{title}](pages/{urllib.parse.quote(title)}.md)'
+            if sub:
+                s += ' – ' + ', '.join(sub)
+            if back.get(title):
+                s += ' · בקורס: ' + ', '.join(f'[{l.split(":")[0]}]({ls})' for l, ls in back[title][:3])
+            lines.append(s)
+        lines.append('')
+    lines += ['---', '[כל הקטגוריות](CATEGORIES.md) · [קורסי התיכון](SCHOOL.md) · [ביוטכנולוגיה](BIOTECH.md) · [דף הבית](README.md)', '',
               '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
     open(os.path.join(ROOT, 'TERMS.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
@@ -488,7 +560,7 @@ def write_course(local):
                     items.append(f'{a} ⏳')
         lines.append('ערכים: ' + ' · '.join(items))
         lines.append('')
-    missing = sorted(local - assigned)
+    missing = sorted(x for x in (local - assigned) if not is_science(x))
     if missing:
         lines += ['## ערכים נוספים', '', 'ערכים בוויקי שעוד לא שובצו ביחידה:', ''] + [f'* [{t}](pages/{urllib.parse.quote(t)}.md)' for t in missing] + ['']
         print('unassigned:', ', '.join(missing))

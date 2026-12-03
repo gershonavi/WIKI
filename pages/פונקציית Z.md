@@ -2,7 +2,11 @@
 
 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Z_function_in_the_complex_plane%2C_-5%2C_5.svg" alt="פונקציית Z במישור המרוכב, בשיטת צביעת תחום." width="320">
 
+<sub>פונקציית Z במישור המרוכב, בשיטת צביעת תחום.</sub>
+
 <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Z_function_in_the_complex_plane%2C_-40_--_40.svg" alt="פונקציית Z במישור המרוכב, בתחום רחב יותר." width="320">
+
+<sub>פונקציית Z במישור המרוכב, בתחום רחב יותר.</sub>
 
 ב[מתמטיקה](https://he.wikipedia.org/wiki/%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94), **פונקציית Z** (ב[אנגלית](https://he.wikipedia.org/wiki/%D7%90%D7%A0%D7%92%D7%9C%D7%99%D7%AA): Z function) היא [פונקציה](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%94) המשמשת לחקר [פונקציית זטא של רימן](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA_%D7%96%D7%98%D7%90_%D7%A9%D7%9C_%D7%A8%D7%99%D7%9E%D7%9F) לאורך הישר הקריטי, שבו החלק הממשי של הארגומנט הוא חצי. היא נקראת גם **פונקציית Z של רימן-זיגל**, **פונקציית הזטא של רימן-זיגל**, **פונקציית הארדי** ו**פונקציית Z של הארדי**, על שם [גודפרי הרולד הארדי](https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%93%D7%A4%D7%A8%D7%99_%D7%94%D7%A8%D7%95%D7%9C%D7%93_%D7%94%D7%90%D7%A8%D7%93%D7%99). אפשר להגדיר אותה בעזרת [פונקציית התטא של רימן-זיגל](%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20%D7%94%D7%AA%D7%98%D7%90%20%D7%A9%D7%9C%20%D7%A8%D7%99%D7%9E%D7%9F-%D7%96%D7%99%D7%92%D7%9C.md) $`\theta(t)`$ ופונקציית זטא של רימן:
 

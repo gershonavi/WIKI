@@ -114,7 +114,7 @@
 
 **השיעור הקודם:** [מעבדה 7: טרנספורמציה של pGLO](B11-13-מעבדה-pGLO.md) · **הקורס הבא:** [ביוטכנולוגיה לכיתה יב](../BIOTECH12.md)
 
-**להעמקה:** [קריספר](https://he.wikipedia.org/wiki/%D7%A7%D7%A8%D7%99%D7%A1%D7%A4%D7%A8) · [בטא-גלקטוזידאז](W03-%D7%91%D7%98%D7%90-%D7%92%D7%9C%D7%A7%D7%98%D7%95%D7%96%D7%99%D7%93%D7%90%D7%96.md) · [ריצוף DNA](https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A6%D7%95%D7%A3_DNA)
+**להעמקה:** [קריספר](https://he.wikipedia.org/wiki/%D7%A7%D7%A8%D7%99%D7%A1%D7%A4%D7%A8) · [בטא-גלקטוזידאז](../pages/%D7%91%D7%98%D7%90-%D7%92%D7%9C%D7%A7%D7%98%D7%95%D7%96%D7%99%D7%93%D7%90%D7%96.md) · [ריצוף DNA](https://he.wikipedia.org/wiki/%D7%A8%D7%99%D7%A6%D7%95%D7%A3_DNA)
 
 ---
 <sub>חלק מהקורס [ביוטכנולוגיה לכיתה יא](../BIOTECH11.md). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</sub>

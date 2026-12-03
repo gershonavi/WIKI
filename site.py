@@ -115,7 +115,7 @@ def page(title, desc, body, url, depth):
 {MATHJAX}
 </head>
 <body>
-<header><a href="{up}index.html">דף הבית</a><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}PROOFS.html">שיטות הוכחה</a><a href="{up}SCHOOL.html">תיכון</a><a href="{up}GEOMETRY.html">גאומטריה</a><a href="{up}BIOTECH.html">ביוטכנולוגיה</a><a href="{up}TERMS.html">מושגים</a><a href="{up}CATEGORIES.html">קטגוריות</a><a href="{REPO}">GitHub</a></header>
+<header><a href="{up}index.html">דף הבית</a><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}PROOFS.html">שיטות הוכחה</a><a href="{up}SCHOOL.html">תיכון</a><a href="{up}GEOMETRY.html">גאומטריה</a><a href="{up}BIOTECH.html">ביוטכנולוגיה</a><a href="{up}TERMS.html">מדעים</a><a href="{up}CATEGORIES.html">קטגוריות</a><a href="{REPO}">GitHub</a></header>
 <main>
 {body}
 </main>

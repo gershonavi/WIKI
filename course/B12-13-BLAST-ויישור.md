@@ -136,7 +136,7 @@
 
 **השיעור הקודם:** [מרצף למבנה](B12-12-%D7%9E%D7%A8%D7%A6%D7%A3-%D7%9C%D7%9E%D7%91%D7%A0%D7%94.md) · **השיעור הבא:** [תכנון פריימרים וחקרי מקרה](B12-14-%D7%A4%D7%A8%D7%99%D7%99%D7%9E%D7%A8%D7%99%D7%9D-%D7%95%D7%97%D7%A7%D7%A8%D7%99-%D7%9E%D7%A7%D7%A8%D7%94.md)
 
-**להעמקה:** [BLAST](W10-BLAST.md) · [יישור רצפים](W10-BLAST.md) · [עץ פילוגנטי](https://he.wikipedia.org/wiki/%D7%A2%D7%A5_%D7%A4%D7%99%D7%9C%D7%95%D7%92%D7%A0%D7%98%D7%99)
+**להעמקה:** [BLAST](../pages/BLAST.md) · [יישור רצפים](../pages/BLAST.md) · [עץ פילוגנטי](https://he.wikipedia.org/wiki/%D7%A2%D7%A5_%D7%A4%D7%99%D7%9C%D7%95%D7%92%D7%A0%D7%98%D7%99)
 
 ---
 <sub>חלק מהקורס [ביוטכנולוגיה לכיתה יב](../BIOTECH12.md). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</sub>

@@ -124,7 +124,7 @@
 
 **השיעור הקודם:** [עריכה גנומית: CRISPR](B11-12-CRISPR.md) · **השיעור הבא:** [מעבדה 8: עריכה גנטית ב-E. coli בעזרת CRISPR](B11-14-מעבדה-CRISPR.md)
 
-**להעמקה:** [טרנספורמציה](https://he.wikipedia.org/wiki/%D7%98%D7%A8%D7%A0%D7%A1%D7%A4%D7%95%D7%A8%D7%9E%D7%A6%D7%99%D7%94_%28%D7%92%D7%A0%D7%98%D7%99%D7%A7%D7%94%29) · [חלבון ירוק זרחני](https://he.wikipedia.org/wiki/%D7%97%D7%9C%D7%91%D7%95%D7%9F_%D7%A4%D7%9C%D7%95%D7%90%D7%95%D7%A8%D7%A1%D7%A6%D7%A0%D7%98%D7%99_%D7%99%D7%A8%D7%95%D7%A7) · [אמפיצילין](https://he.wikipedia.org/wiki/%D7%90%D7%9E%D7%A4%D7%99%D7%A6%D7%99%D7%9C%D7%99%D7%9F)
+**להעמקה:** [טרנספורמציה](https://he.wikipedia.org/wiki/%D7%98%D7%A8%D7%A0%D7%A1%D7%A4%D7%95%D7%A8%D7%9E%D7%A6%D7%99%D7%94_%28%D7%92%D7%A0%D7%98%D7%99%D7%A7%D7%94%29) · [חלבון ירוק זרחני](https://he.wikipedia.org/wiki/%D7%97%D7%9C%D7%91%D7%95%D7%9F_%D7%A4%D7%9C%D7%95%D7%90%D7%95%D7%A8%D7%A1%D7%A6%D7%A0%D7%98%D7%99_%D7%99%D7%A8%D7%95%D7%A7) · [אמפיצילין](https://he.wikipedia.org/wiki/%D7%90%D7%9E%D7%A4%D7%99%D7%A6%D7%99%D7%9C%D7%99%D7%9F) · [תאים קומפטנטיים](../pages/%D7%AA%D7%90%D7%99%D7%9D%20%D7%A7%D7%95%D7%9E%D7%A4%D7%98%D7%A0%D7%98%D7%99%D7%99%D7%9D.md)
 
 ---
 <sub>חלק מהקורס [ביוטכנולוגיה לכיתה יא](../BIOTECH11.md). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).</sub>
