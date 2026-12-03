@@ -542,6 +542,56 @@ def write_index(files, sources):
     open(os.path.join(ROOT, 'README.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 
+def write_bioinf(local):
+    path = os.path.join(ROOT, 'course', 'bioinf.tsv')
+    if not os.path.exists(path):
+        return
+    years = {'שנה א – יסודות': (1, 6), 'שנה ב – ניתוח רצפים': (7, 14),
+             'שנה ג – אומיקס, מבנה ורשתות': (15, 23), 'שנה ד – למידה, אוכלוסיות ואתיקה': (24, 30)}
+    lines = ['# קורס אקדמי: ביואינפורמטיקה', '',
+             'תוכנית לימודים בהיקף של תואר ראשון בביואינפורמטיקה, בעברית, בנויה לפי הסדר שבו הידע נבנה: כל יחידה נשענת על היחידות שלפניה.',
+             'הקורס עומד בפני עצמו: הידע הנדרש הוא ביולוגיה ומתמטיקה של תיכון. כל רקע ביולוגי, סטטיסטי ואלגוריתמי נבנה בתוך הקורס, ביחידות 2–6.',
+             'המטרה: בסוף הקורס אפשר לקרוא מאמר מחקר בביואינפורמטיקה, להבין את הצינור החישובי שמאחוריו ולשחזר אותו.',
+             'בכל יחידה יש שיעור עם הסבר, דוגמאות פתורות שלב אחר שלב ותרגילים עם פתרונות, ואחריו רשימת ערכים להעמקה.',
+             'לכל דוגמה פתורה ולכל תרגיל מצורף איור (האיורים נוצרים על ידי `course/school_figures.py`).', '',
+             'הקורס מפנה לערכים ב[ויקי המדעים](TERMS.md) שלנו ולמגמת [הביוטכנולוגיה](BIOTECH.md) לבית הספר.', '',
+             'מקרא: ערכים בלי סימון נמצאים בוויקי הזה; ↗ – ערך קיים בוויקיפדיה העברית.', '']
+    rows = []
+    for row in open(path, encoding='utf-8').read().splitlines():
+        if not row.strip() or row.startswith('#'):
+            continue
+        num, title, lesson, arts = row.split('\t')
+        rows.append((int(num), title, lesson, arts))
+    for year, (lo, hi) in years.items():
+        lines += ['## ' + year, '']
+        for num, title, lesson, arts in rows:
+            if not lo <= num <= hi:
+                continue
+            lp = os.path.join(ROOT, 'course', lesson)
+            lines.append('### יחידה %d: %s' % (num, title))
+            lines.append('')
+            if os.path.exists(lp):
+                lines.append(f'**[שיעור {num}: {title}](course/{urllib.parse.quote(lesson)})**')
+            else:
+                lines.append(f'שיעור {num}: {title} (בכתיבה)')
+            lines.append('')
+            items = []
+            for a in arts.split('|'):
+                a = a.strip()
+                if not a:
+                    continue
+                if a.startswith('he:'):
+                    t = a[3:]
+                    items.append(f'[{t}](https://he.wikipedia.org/wiki/{urllib.parse.quote(t.replace(" ", "_"))}) \u2197')
+                elif a in local:
+                    items.append(f'[{a}](pages/{urllib.parse.quote(a)}.md)')
+                else:
+                    items.append(f'{a} \u23f3')
+            lines.append('ערכים: ' + ' · '.join(items))
+            lines.append('')
+    open(os.path.join(ROOT, 'BIOINF.md'), 'w', encoding='utf-8').write('\n'.join(lines))
+
+
 def write_course(local):
     path = os.path.join(ROOT, 'course', 'units.tsv')
     if not os.path.exists(path):
@@ -651,6 +701,7 @@ def main():
     write_index(files, sources)
     write_categories(files, sources, back)
     write_course(local)
+    write_bioinf(local)
     write_proofs()
     write_school()
     write_terms()

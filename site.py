@@ -43,7 +43,7 @@ MATHJAX = """<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],display
 
 def sources():
     out = [('README.md', 'index.html')]
-    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'BIOTECH.md', 'BIOTECH9.md', 'BIOTECH10.md', 'BIOTECH11.md', 'BIOTECH12.md', 'TERMS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
+    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'BIOTECH.md', 'BIOTECH9.md', 'BIOTECH10.md', 'BIOTECH11.md', 'BIOTECH12.md', 'BIOINF.md', 'TERMS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
         if os.path.exists(os.path.join(ROOT, f)):
             out.append((f, f[:-3] + '.html'))
     for d in ['pages', 'course', 'categories']:
@@ -115,7 +115,7 @@ def page(title, desc, body, url, depth):
 {MATHJAX}
 </head>
 <body>
-<header><a href="{up}index.html">דף הבית</a><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}PROOFS.html">שיטות הוכחה</a><a href="{up}SCHOOL.html">תיכון</a><a href="{up}GEOMETRY.html">גאומטריה</a><a href="{up}BIOTECH.html">ביוטכנולוגיה</a><a href="{up}TERMS.html">מדעים</a><a href="{up}CATEGORIES.html">קטגוריות</a><a href="{REPO}">GitHub</a></header>
+<header><a href="{up}index.html">דף הבית</a><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}PROOFS.html">שיטות הוכחה</a><a href="{up}SCHOOL.html">תיכון</a><a href="{up}GEOMETRY.html">גאומטריה</a><a href="{up}BIOTECH.html">ביוטכנולוגיה</a><a href="{up}BIOINF.html">ביואינפורמטיקה</a><a href="{up}TERMS.html">מדעים</a><a href="{up}CATEGORIES.html">קטגוריות</a><a href="{REPO}">GitHub</a></header>
 <main>
 {body}
 </main>
