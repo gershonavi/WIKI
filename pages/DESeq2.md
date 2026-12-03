@@ -1,6 +1,6 @@
 # DESeq2
 
-**DESeq2** היא חבילת תוכנה בשפת [R](https://he.wikipedia.org/wiki/R_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), מפרויקט [Bioconductor](https://he.wikipedia.org/wiki/Bioconductor), לניתוח [ביטוי דיפרנציאלי](%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%93%D7%99%D7%A4%D7%A8%D7%A0%D7%A6%D7%99%D7%90%D7%9C%D7%99.md) בנתוני ספירות. היא אחד הכלים הנפוצים ביותר בניתוח [RNA-seq](https://he.wikipedia.org/wiki/RNA-seq), ופורסמה ב-2014 על ידי מייקל לאב, וולפגנג הובר וסימון אנדרס.[^1]
+**DESeq2** היא חבילת תוכנה בשפת [R](https://he.wikipedia.org/wiki/R_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), מפרויקט Bioconductor, לניתוח [ביטוי דיפרנציאלי](%D7%91%D7%99%D7%98%D7%95%D7%99%20%D7%93%D7%99%D7%A4%D7%A8%D7%A0%D7%A6%D7%99%D7%90%D7%9C%D7%99.md) בנתוני ספירות. היא אחד הכלים הנפוצים ביותר בניתוח [RNA-seq](https://he.wikipedia.org/wiki/RNA-seq), ופורסמה ב-2014 על ידי מייקל לאב, וולפגנג הובר וסימון אנדרס.[^1]
 
 ## הקלט
 
