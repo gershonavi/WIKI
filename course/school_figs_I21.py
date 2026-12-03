@@ -156,3 +156,18 @@ def _():
             fontsize=8.5, color=GOAL)
     ax.text(5.5, 0.2, 'ולכן דינמיקה מולקולרית וניסוי לא התייתרו', ha='center',
             fontsize=8, color=INK)
+
+
+@fig('I21-y4')
+def _():
+    f, ax = plt.subplots(figsize=(5.6, 2.7))
+    ident = np.linspace(5, 80, 200)
+    acc = 1 / (1 + np.exp(-(ident - 28) / 5.0))
+    ax.plot(ident, acc, color=GIVEN, lw=2.2)
+    ax.axvspan(20, 30, color=GOAL, alpha=0.14)
+    ax.text(25, 0.12, 'אזור הדמדומים', ha='center', fontsize=8.5, color=GOAL)
+    ax.axvline(30, color=GR, ls='--', lw=1.2)
+    ax.set_xlabel('אחוז זהות בין המטרה לתבנית', fontsize=9)
+    ax.set_ylabel('אמינות המודל', fontsize=9)
+    ax.set_yticks([]); ax.grid(alpha=0.2); ax.tick_params(labelsize=8)
+    ax.set_title('מתחת ל-30% היישור עצמו נשבר, ואיתו המודל', fontsize=9)

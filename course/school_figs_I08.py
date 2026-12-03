@@ -152,3 +152,20 @@ def _():
                            'שומר אות מאות מיליוני שנים']):
         ax.text(8.2, 2.4 - i * 0.55, s, ha='center', fontsize=8, color=INK)
     ax.text(5.5, 0.35, 'ברצף מקודד — תמיד להשוות ברמת החלבון', ha='center', fontsize=8.5, color=GOAL)
+
+
+@fig('I08-y4')
+def _():
+    f, ax = plt.subplots(figsize=(5.8, 2.7))
+    ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(-0.06, 1)
+    rows = [('JC69', 'כל ההחלפות שוות', 'פשוט; מוטה', GR),
+            ('K80', 'טרנזיציה מול טרנסוורסיה', 'תיקון חשוב', GIVEN),
+            ('HKY85', 'ועוד שכיחויות בסיס', 'מציאותי יותר', KEY),
+            ('GTR', 'שישה קצבים חופשיים', 'התקן בפילוגנטיקה', AUX),
+            ('+Γ  +I', 'שונות בין אתרים', 'התיקון המשמעותי ביותר', GOAL)]
+    ax.text(0.5, 0.94, 'מודלי החלפה, מהפשוט למורכב', ha='center', fontsize=9.5, color=INK)
+    for i, (n, w, note, c) in enumerate(rows):
+        y = 0.75 - i * 0.165
+        ax.text(0.05, y, n, fontsize=9, family='monospace', color=c, va='center')
+        ax.text(0.28, y, w, fontsize=8.5, color=INK, va='center')
+        ax.text(0.66, y, note, fontsize=8.5, color=GR, va='center')

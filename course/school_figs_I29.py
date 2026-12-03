@@ -134,3 +134,20 @@ def _():
     ax.text(5.5, 1.1, 'אפשר לשחזר במדויק ניתוח מוטעה', ha='center', fontsize=9, color=GOAL)
     ax.text(5.5, 0.5, 'וחופש הבחירה בניתוח שובר את תקפות המובהקות גם בצינור מתועד',
             ha='center', fontsize=8.5, color=INK)
+
+
+@fig('I29-y4')
+def _():
+    f, ax = plt.subplots(figsize=(5.8, 2.7))
+    ax.axis('off'); ax.set_xlim(0, 1); ax.set_ylim(-0.06, 1)
+    rows = [('גרסאות כלים', 'python 3.11.4, לא "python 3"', GIVEN),
+            ('מהדורת ייחוס', 'GRCh38.p14, GENCODE v44', AUX),
+            ('זרע אקראי', 'בכל מקום שיש בו אקראיות', KEY),
+            ('קונפיגורציה', 'נפרדת מהקוד, בלי נתיבים', GR),
+            ('נתוני בדיקה', 'מריצים את כל הצינור בדקות', GOAL)]
+    ax.text(0.5, 0.94, 'מה מתעדים', ha='center', fontsize=9.5, color=INK)
+    for i, (a, b, c) in enumerate(rows):
+        y = 0.75 - i * 0.165
+        ax.text(0.05, y, a, fontsize=8.5, color=c, va='center')
+        ax.text(0.38, y, '→', fontsize=9, color=GR, va='center')
+        ax.text(0.44, y, b, fontsize=8.5, color=INK, va='center')

@@ -170,3 +170,23 @@ def _():
     ax.set_xlabel('גודל הגנום (בסיסים)', fontsize=9)
     ax.set_ylabel('מספר גנים', fontsize=9)
     ax.grid(alpha=0.25, which='both'); ax.tick_params(labelsize=8)
+
+
+@fig('I02-e3')
+def _():
+    ax = canvas(6.4, 2.4)
+    ax.set_xlim(0, 11); ax.set_ylim(0, 3.0); ax.set_aspect('auto')
+    top, bot = 'GAATTC', 'CTTAAG'
+    for i, (a, b) in enumerate(zip(top, bot)):
+        x = 3.4 + i * 0.62
+        ax.text(x, 2.3, a, ha='center', fontsize=13, family='monospace', color=GIVEN)
+        ax.text(x, 1.7, b, ha='center', fontsize=13, family='monospace', color=KEY)
+        ax.plot([x, x], [2.12, 1.88], color=GR, lw=0.8)
+    ax.text(2.9, 2.3, "5'", fontsize=8, color=GR); ax.text(7.3, 2.3, "3'", fontsize=8, color=GR)
+    ax.text(2.9, 1.7, "3'", fontsize=8, color=GR); ax.text(7.3, 1.7, "5'", fontsize=8, color=GR)
+    ax.text(5.5, 1.05, 'המשלים ההפוך של הרצף הוא הרצף עצמו', ha='center',
+            fontsize=8.5, color=GOAL)
+    ax.text(5.5, 0.55, 'פלינדרום הפוך — ולכן אופייני לאתרי אנזימי הגבלה', ha='center',
+            fontsize=8.5, color=INK)
+    ax.text(5.5, 0.15, 'האנזים פועל כדימר, וכל יחידה מזהה גדיל אחד', ha='center',
+            fontsize=8, color=GR)

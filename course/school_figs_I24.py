@@ -149,3 +149,17 @@ def _():
         ax.text(0.65, y, interp, fontsize=8.5, color=INK, va='center')
     ax.text(0.5, -0.03, 'בשאלות קליניות, פרשנות אינה מותרות', ha='center',
             fontsize=8, color=GOAL)
+
+
+@fig('I24-y4')
+def _():
+    f, ax = plt.subplots(figsize=(5.6, 2.7))
+    x = np.linspace(-4, 8, 400)
+    tr = np.exp(-((x - 0.5) / 1.1) ** 2)
+    te = np.exp(-((x - 3.4) / 1.3) ** 2)
+    ax.plot(x, tr, color=GIVEN, lw=2, label='נתוני האימון')
+    ax.plot(x, te, color=GOAL, lw=2, label='נתוני המעבדה החדשה')
+    ax.fill_between(x, 0, np.minimum(tr, te), color=AUX, alpha=0.25)
+    ax.set_xlabel('מרחב התכונות', fontsize=9); ax.set_ylabel('צפיפות', fontsize=9)
+    ax.set_yticks([]); ax.legend(fontsize=8); ax.grid(alpha=0.2); ax.tick_params(labelsize=8)
+    ax.set_title('הסחת התפלגות: המודל נשאל על מה שלא ראה', fontsize=9)

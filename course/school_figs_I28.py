@@ -126,3 +126,20 @@ def _():
         ax.text(8.2, 2.3 - i * 0.45, s, ha='center', fontsize=8.5, color=INK)
     ax.text(5.5, 0.45, 'ניסוי תא בודד הוא תצלום — והסדר מוסק, לא נמדד',
             ha='center', fontsize=8.5, color=GOAL)
+
+
+@fig('I28-y4')
+def _():
+    f, ax = plt.subplots(figsize=(5.6, 2.7))
+    genes = ['CD3E', 'CD19', 'LYZ', 'NKG7', 'PPBP']
+    clusters = ['אשכול 1', 'אשכול 2', 'אשכול 3', 'אשכול 4']
+    M = np.array([[2.4, 0.1, 0.2, 0.3],
+                  [0.1, 2.6, 0.1, 0.2],
+                  [0.2, 0.2, 2.8, 0.4],
+                  [0.5, 0.1, 0.2, 2.3],
+                  [0.1, 0.1, 0.3, 0.2]])
+    im = ax.imshow(M, cmap='Reds', aspect='auto')
+    ax.set_xticks(range(4)); ax.set_xticklabels(clusters, fontsize=8)
+    ax.set_yticks(range(5)); ax.set_yticklabels(genes, fontsize=8, family='monospace')
+    f.colorbar(im, ax=ax, fraction=0.04, pad=0.02).ax.tick_params(labelsize=7)
+    ax.set_title('סמנים ידועים לפי אשכול — PPBP אינו מזהה אף אחד', fontsize=8.5)
