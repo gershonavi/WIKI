@@ -10,6 +10,24 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, OUT = os.path.join(ROOT, 'wiki'), os.path.join(ROOT, 'pages')
 CATDIR = os.path.join(ROOT, 'categories')
 # biographical categories copied from Hebrew Wikipedia; they get no index page of their own
+CAT_PARENTS = {
+    'ביולוגיה מולקולרית': ['ביולוגיה'], 'ביולוגיה של התא': ['ביולוגיה'],
+    'ביוטכנולוגיה': ['ביולוגיה'], 'מיקרוביולוגיה': ['ביולוגיה'],
+    'אימונולוגיה': ['ביולוגיה'], 'בוטניקה': ['ביולוגיה'],
+    'ביואינפורמטיקה': ['ביולוגיה'], 'פיזיולוגיה': ['ביולוגיה'],
+    'גנטיקה': ['ביולוגיה'], 'וירולוגיה': ['ביולוגיה'], 'אקולוגיה': ['ביולוגיה'],
+    'ביוכימיה': ['ביולוגיה', 'כימיה'],
+    'כימיה אנליטית': ['כימיה'], 'כימיה אורגנית': ['כימיה'], 'כימיה פיזיקלית': ['כימיה'],
+    'אופטיקה': ['פיזיקה'], 'תרמודינמיקה': ['פיזיקה'],
+    'שיטות מדידה': ['מדע'], 'ניסויים מדעיים': ['מדע'], 'תקשורת מדעית': ['מדע'],
+    'ציוד מעבדה': ['מדע'], 'סטטיסטיקה': ['מדע'], 'רפואה': ['מדע'], 'חקלאות': ['מדע'],
+}
+
+
+def cat_children(name):
+    return sorted(c for c, ps in CAT_PARENTS.items() if name in ps)
+
+
 SCIENCE_CATS = ('ביולוגיה', 'כימיה', 'פיזיקה', 'מדע')
 
 
@@ -95,7 +113,16 @@ def write_categories(files, sources, back):
             s += ' · בקורס: ' + ', '.join(f'[{l.split(":")[0]}]({up}{ls})' for l, ls in back[t])
         return s
     for c, ts in bycat.items():
-        lines = [f'# קטגוריה: {c}', '', f'{len(ts)} ערכים בוויקי. לצד כל ערך מופיעים השיעורים בקורס שמפנים אליו.', '']
+        lines = [f'# קטגוריה: {c}', '']
+        parents = CAT_PARENTS.get(c, [])
+        if parents:
+            lines += ['תת-קטגוריה של: ' + ' · '.join(
+                f'[{p}]({urllib.parse.quote(p)}.md)' for p in parents), '']
+        kids = [k for k in cat_children(c) if k in bycat]
+        if kids:
+            lines += ['תת-קטגוריות: ' + ' · '.join(
+                f'[{k}]({urllib.parse.quote(k)}.md) ({len(bycat[k])})' for k in kids), '']
+        lines += [f'{len(ts)} ערכים בוויקי. לצד כל ערך מופיעים השיעורים בקורס שמפנים אליו.', '']
         lines += [item(t, '../') for t in sorted(ts)]
         lines += ['', '---', '[כל הקטגוריות](../CATEGORIES.md) · [הקורס](../COURSE.md) · [דף הבית](../README.md)', '']
         open(os.path.join(CATDIR, c + '.md'), 'w', encoding='utf-8').write('\n'.join(lines))
