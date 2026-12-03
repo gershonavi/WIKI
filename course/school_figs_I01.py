@@ -96,7 +96,7 @@ def _():
     k = np.arange(0, 9)
     import math as _m
     lam = 1.0
-    p = np.array([lam ** i * np.exp(-lam) / _m.factorial(int(i)) for i in k])
+    p = np.array([lam ** int(i) * np.exp(-lam) / _m.factorial(int(i)) for i in k])
     ax.bar(k, p, color=GIVEN, alpha=0.75)
     ax.axvline(3.5, color=GOAL, lw=1.8, ls='--')
     ax.text(3.7, p.max() * 0.8, 'התוצאה שנמצאה', color=GOAL, fontsize=8)
