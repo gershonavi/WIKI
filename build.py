@@ -339,6 +339,30 @@ def courses_section():
     return out
 
 
+TERMS = [  # file, title, one-line description, field
+    ('W01-Cas9.md', 'Cas9', 'האנזים החותך של מערכת CRISPR, ואיך מכוונים אותו לרצף שנבחר', 'ביולוגיה'),
+    ('W02-אלגינט.md', 'אלגינט', 'רב-סוכר מאצות שיוצר ג׳ל עם סידן, ומשמש לקיבוע תאים ואנזימים', 'כימיה'),
+    ('W03-בטא-גלקטוזידאז.md', 'בטא-גלקטוזידאז', 'האנזים של הגן lacZ, והבסיס לסינון כחול-לבן', 'ביולוגיה'),
+    ('W04-קוסמיד.md', 'קוסמיד', 'נשא שמשלב פלסמיד ופאג׳ למדא, לשיבוט קטעי DNA גדולים', 'ביולוגיה'),
+    ('W05-ניסוי-מזלסון-וסטאל.md', 'ניסוי מזלסון וסטאל', 'הניסוי שהוכיח ששכפול ה-DNA הוא חצי-שמרני', 'ביולוגיה'),
+    ('W06-עקומת-גדילה.md', 'עקומת גדילה של תרבית חיידקים', 'ארבעת שלבי הגדילה, זמן דור, ודרכי המדידה', 'ביולוגיה'),
+    ('W07-אורז-זהוב.md', 'אורז זהוב', 'אורז מהונדס שמייצר בטא-קרוטן, והוויכוח סביבו', 'ביולוגיה'),
+]
+
+
+def write_terms():
+    lines = ['# מושגים', '',
+             'ערכים בכימיה ובביולוגיה שאין להם ערך נפרד בוויקיפדיה העברית, ושנדרשים ב[קורסי התיכון](SCHOOL.md).',
+             'כל מושג מקושר מהשיעורים שבהם הוא מופיע.', '',
+             '| מושג | תחום | בקצרה |', '|---|---|---|']
+    for f, title, desc, field in TERMS:
+        if os.path.exists(os.path.join(ROOT, 'course', f)):
+            lines.append(f'| [{title}](course/{urllib.parse.quote(f)}) | {field} | {desc} |')
+    lines += ['', '---', '[כל קורסי התיכון](SCHOOL.md) · [ביוטכנולוגיה](BIOTECH.md) · [דף הבית](README.md)', '',
+              '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+    open(os.path.join(ROOT, 'TERMS.md'), 'w', encoding='utf-8').write('\n'.join(lines))
+
+
 def write_school():
     rows = school_rows()
     hub = ['# קורסים לתיכון', '',
@@ -525,6 +549,7 @@ def main():
     write_course(local)
     write_proofs()
     write_school()
+    write_terms()
     print(f'built {len(files) - len(failed)} / {len(files)}')
     for t, e in failed:
         print('FAILED', t, e)
