@@ -14,19 +14,19 @@
 
 ### יחידה 1: מהי ביואינפורמטיקה
 
-שיעור 1: מהי ביואינפורמטיקה (בכתיבה)
+**[שיעור 1: מהי ביואינפורמטיקה](course/I01-%D7%9E%D7%91%D7%95%D7%90.md)**
 
 ערכים: [ביואינפורמטיקה](https://he.wikipedia.org/wiki/%D7%91%D7%99%D7%95%D7%90%D7%99%D7%A0%D7%A4%D7%95%D7%A8%D7%9E%D7%98%D7%99%D7%A7%D7%94) ↗ · [ביולוגיה חישובית](https://he.wikipedia.org/wiki/%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94_%D7%97%D7%99%D7%A9%D7%95%D7%91%D7%99%D7%AA) ↗ · [גנומיקה](https://he.wikipedia.org/wiki/%D7%92%D7%A0%D7%95%D7%9E%D7%99%D7%A7%D7%94) ↗ · [פרוטאומיקה](https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%95%D7%98%D7%90%D7%95%D7%9E%D7%99%D7%A7%D7%94) ↗ · [ביולוגיה מערכתית](https://he.wikipedia.org/wiki/%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94_%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%D7%99%D7%AA) ↗
 
 ### יחידה 2: ביולוגיה מולקולרית לביואינפורמטיקאים
 
-שיעור 2: ביולוגיה מולקולרית לביואינפורמטיקאים (בכתיבה)
+**[שיעור 2: ביולוגיה מולקולרית לביואינפורמטיקאים](course/I02-%D7%A8%D7%A7%D7%A2-%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99.md)**
 
 ערכים: [DNA](https://he.wikipedia.org/wiki/DNA) ↗ · [RNA](https://he.wikipedia.org/wiki/RNA) ↗ · [חלבון](https://he.wikipedia.org/wiki/%D7%97%D7%9C%D7%91%D7%95%D7%9F) ↗ · [הקוד הגנטי](https://he.wikipedia.org/wiki/%D7%94%D7%A7%D7%95%D7%93_%D7%94%D7%92%D7%A0%D7%98%D7%99) ↗ · [שעתוק (ביולוגיה)](https://he.wikipedia.org/wiki/%D7%A9%D7%A2%D7%AA%D7%95%D7%A7_%28%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94%29) ↗ · [תרגום (ביולוגיה)](https://he.wikipedia.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%28%D7%91%D7%99%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94%29) ↗ · [אינטרון](https://he.wikipedia.org/wiki/%D7%90%D7%99%D7%A0%D7%98%D7%A8%D7%95%D7%9F) ↗ · [אקסון](https://he.wikipedia.org/wiki/%D7%90%D7%A7%D7%A1%D7%95%D7%9F) ↗ · [גנום](https://he.wikipedia.org/wiki/%D7%92%D7%A0%D7%95%D7%9D) ↗ · [מסגרת קריאה פתוחה](https://he.wikipedia.org/wiki/%D7%9E%D7%A1%D7%92%D7%A8%D7%AA_%D7%A7%D7%A8%D7%99%D7%90%D7%94_%D7%A4%D7%AA%D7%95%D7%97%D7%94) ↗
 
 ### יחידה 3: מאגרי מידע ופורמטים
 
-שיעור 3: מאגרי מידע ופורמטים (בכתיבה)
+**[שיעור 3: מאגרי מידע ופורמטים](course/I03-%D7%9E%D7%90%D7%92%D7%A8%D7%99%D7%9D.md)**
 
 ערכים: [GenBank](https://he.wikipedia.org/wiki/GenBank) ↗ · [UniProt](pages/UniProt.md) · [בנק מידע החלבונים](https://he.wikipedia.org/wiki/%D7%91%D7%A0%D7%A7_%D7%9E%D7%99%D7%93%D7%A2_%D7%94%D7%97%D7%9C%D7%91%D7%95%D7%A0%D7%99%D7%9D) ↗ · [פורמט FASTA](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_FASTA) ↗ · [פורמט FASTQ](https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A8%D7%9E%D7%98_FASTQ) ↗ · [מספר גישה](pages/%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%92%D7%99%D7%A9%D7%94.md) · [אנוטציה גנומית](pages/%D7%90%D7%A0%D7%95%D7%98%D7%A6%D7%99%D7%94%20%D7%92%D7%A0%D7%95%D7%9E%D7%99%D7%AA.md)
 
