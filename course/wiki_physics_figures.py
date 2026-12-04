@@ -1938,6 +1938,65 @@ def ano_pi0():
     save('ANO-4-pi0')
 
 
+# ===================================================================== Applications of quantum mechanics
+@fig('AQM-1-tunnel')
+def aqm_tunnel():
+    hbar = h / (2 * np.pi)
+    d = np.linspace(0.2e-9, 3e-9, 300)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for V, col in [(1.0, GREEN), (3.0, BLUE), (3.2, GREY)]:
+        kappa = np.sqrt(2 * me * V * e) / hbar
+        ax.semilogy(d * 1e9, np.exp(-2 * kappa * d), color=col, lw=1.8, label=f'barrier {V} eV')
+    ax.set_xlabel('barrier thickness d (nm)')
+    ax.set_ylabel(r'transmission $T \approx e^{-2\kappa d}$')
+    ax.text(1.55, 1e-4, 'every extra 0.1 nm of oxide\ncuts the current ~6x (3 eV)', fontsize=8.5)
+    ax.legend(fontsize=8.5)
+    save('AQM-1-tunnel')
+
+
+@fig('AQM-2-led')
+def aqm_led():
+    E = np.linspace(1.2, 3.6, 300)
+    lam = 1239.84 / E
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(E, lam, color=INK, lw=1.4)
+    mats = [('GaAs', 1.42, '#7f0000'), ('AlGaInP', 1.91, '#e4002b'), ('GaP:N', 2.23, '#7ac143'),
+            ('InGaN', 2.7, '#1f6feb'), ('GaN', 3.4, '#7b2cbf')]
+    for name, Eg, col in mats:
+        ax.plot([Eg], [1239.84 / Eg], 'o', color=col, ms=9)
+        ax.text(Eg + 0.05, 1239.84 / Eg + 15, f'{name}\n{1239.84 / Eg:.0f} nm', fontsize=8)
+    ax.axhspan(380, 750, color='#fff3b0', zorder=0)
+    ax.text(3.2, 760, 'visible', fontsize=8)
+    ax.set_xlabel(r'band gap $E_g$ (eV)')
+    ax.set_ylabel(r'emission wavelength $\lambda = hc/E_g$ (nm)')
+    save('AQM-2-led')
+
+
+@fig('AQM-3-bb84')
+def aqm_bb84():
+    fr = np.linspace(0, 1, 50)
+    f, ax = plt.subplots(figsize=(5.0, 3.1))
+    ax.plot(fr * 100, fr / 4 * 100, color=RED, lw=2)
+    ax.axhline(11, color=GREY, ls='--')
+    ax.text(2, 12, 'about 11%: above this no secret key can be distilled', fontsize=8)
+    ax.set_xlabel('fraction of photons Eve intercepts and resends (%)')
+    ax.set_ylabel('error rate Bob sees (%)')
+    ax.text(55, 8, 'error rate = f/4', color=RED, fontsize=10)
+    save('AQM-3-bb84')
+
+
+@fig('AQM-4-grover')
+def aqm_grover():
+    N = np.logspace(1, 12, 100)
+    f, ax = plt.subplots(figsize=(5.0, 3.1))
+    ax.loglog(N, N / 2, color=GREY, lw=2, label='classical search: N/2 tries on average')
+    ax.loglog(N, np.pi / 4 * np.sqrt(N), color=BLUE, lw=2, label=r'Grover: $(\pi/4)\sqrt{N}$ queries')
+    ax.set_xlabel('number of items N')
+    ax.set_ylabel('queries needed')
+    ax.legend(fontsize=8.5)
+    save('AQM-4-grover')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

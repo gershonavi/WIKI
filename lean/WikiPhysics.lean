@@ -21,5 +21,6 @@ import WikiPhysics.Neutron
 import WikiPhysics.OPERA
 import WikiPhysics.Outline
 import WikiPhysics.PhysicalProperty
+import WikiPhysics.QMApplications
 import WikiPhysics.Symmetry
 import WikiPhysics.Thermodynamics
