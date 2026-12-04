@@ -2624,6 +2624,83 @@ def blt_cone():
     save('BLT-4-lightcone')
 
 
+# ===================================================================== Berman flow
+def _berman(Re):
+    from scipy.integrate import solve_bvp
+    def fun(x, y):
+        return np.vstack([y[1], y[2], y[3], -Re * (y[1] * y[2] - y[0] * y[3])])
+    def bc(a, b):
+        return np.array([a[0], a[2], b[0] - 1, b[1]])
+    x = np.linspace(0, 1, 200)
+    y = np.vstack([(3 * x - x ** 3) / 2, 1.5 * (1 - x ** 2), -3 * x, -3 + 0 * x])
+    return solve_bvp(fun, bc, x, y, tol=1e-8, max_nodes=100000).sol
+
+
+@fig('BRF-1-channel')
+def brf_channel():
+    ax = blank(6.4, 3.0)
+    for yy in [1, -1]:
+        for xx in np.arange(0, 6.01, 0.25):
+            ax.plot([xx, xx + 0.15], [yy, yy], color=INK, lw=3)
+    for xx in np.arange(0.6, 6, 1.0):
+        arrow(ax, (xx, 0.8), (xx, 1.45), c=RED, lw=1.3, ms=9)
+        arrow(ax, (xx, -0.8), (xx, -1.45), c=RED, lw=1.3, ms=9)
+    eta = np.linspace(-1, 1, 41)
+    prof = 1.5 * (1 - eta ** 2)
+    for x0, sc in [(0.2, 1.0), (3.2, 0.55)]:
+        ax.plot(x0 + 0.9 * sc * prof, eta, color=BLUE, lw=1.6)
+        ax.plot([x0, x0], [-1, 1], color=BLUE, lw=0.8)
+        for e_ in np.linspace(-0.8, 0.8, 5):
+            arrow(ax, (x0, e_), (x0 + 0.9 * sc * 1.5 * (1 - e_ ** 2), e_), c=BLUE, lw=0.9, ms=7)
+    ax.text(3.0, 1.6, 'suction through both porous walls, speed V', ha='center', color=RED, fontsize=9)
+    ax.text(6.3, 1.0, 'y = +h', fontsize=8.5, va='center')
+    ax.text(6.3, -1.0, 'y = −h', fontsize=8.5, va='center')
+    ax.text(6.3, 0, 'y = 0', fontsize=8.5, va='center', color=GREY)
+    ax.plot([0, 6.2], [0, 0], color=GREY, ls=':', lw=0.8)
+    ax.text(1.0, -1.85, 'axial flow decreases\nlinearly with x', fontsize=8.5, color=BLUE, ha='center')
+    ax.set_xlim(-0.3, 7.0)
+    ax.set_ylim(-2.2, 1.9)
+    save('BRF-1-channel')
+
+
+@fig('BRF-2-profiles')
+def brf_profiles():
+    eta = np.linspace(0, 1, 201)
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.2))
+    cols = {-50: GREEN, -5: '#56a35b', 0: INK, 5: ORANGE, 20: RED}
+    for Re, col in cols.items():
+        sol = _berman(Re)
+        y = sol(eta)
+        axs[0].plot(y[1], eta, color=col, lw=1.6, label=f'Re = {Re}')
+        axs[1].plot(y[0], eta, color=col, lw=1.6)
+    axs[0].plot(np.pi / 2 * np.cos(np.pi * eta / 2), eta, color=GREEN, ls=':', lw=1.4, label=r'Re $\to -\infty$')
+    axs[0].set_xlabel(r"$f'(\eta)$: axial velocity $u/U(x)$")
+    axs[0].set_ylabel(r'$\eta = y/h$')
+    axs[0].legend(fontsize=7.5, loc='lower left')
+    axs[1].set_xlabel(r'$f(\eta)$: transverse velocity $v/V$')
+    axs[0].set_xlim(0, 1.75)
+    f.tight_layout()
+    save('BRF-2-profiles')
+
+
+@fig('BRF-3-streamlines')
+def brf_stream():
+    sol = _berman(5.0)
+    eta = np.linspace(-1, 1, 201)
+    fe = np.sign(eta) * sol(np.abs(eta))[0]
+    x = np.linspace(0, 1, 201)
+    X, E = np.meshgrid(x, eta)
+    PSI = (1 - X) * np.interp(E, eta, fe)
+    f, ax = plt.subplots(figsize=(6.0, 2.8))
+    ax.contour(X, E, PSI, levels=np.linspace(-0.95, 0.95, 20), colors=BLUE, linewidths=0.9, linestyles='solid')
+    ax.axhline(1, color=INK, lw=3)
+    ax.axhline(-1, color=INK, lw=3)
+    ax.set_xlabel(r'$x\,V/(h\,\bar u_0)$ (all the inflow has left through the walls at 1)')
+    ax.set_ylabel(r'$y/h$')
+    ax.set_title('streamlines, Re = 5 (suction)', fontsize=10)
+    save('BRF-3-streamlines')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
