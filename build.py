@@ -412,20 +412,64 @@ def school_rows():
     return rows
 
 
-def courses_section():
+def _tsv(name):
+    path = os.path.join(ROOT, 'course', name)
+    rows = []
+    if os.path.exists(path):
+        for row in open(path, encoding='utf-8').read().splitlines():
+            if row.strip() and not row.startswith('#'):
+                rows.append(row.split('\t'))
+    return rows
+
+
+def _lesson_item(num, title, lesson):
+    """One flat-list line: a link if the lesson exists, plain text otherwise."""
+    if os.path.exists(os.path.join(ROOT, 'course', lesson)):
+        return f'* [{num}. {title}](course/{urllib.parse.quote(lesson)})'
+    return f'* {num}. {title} (בכתיבה)'
+
+
+def school_section():
     rows = school_rows()
-    def count(k):
-        return sum(1 for r in rows if r[0] == k and os.path.exists(os.path.join(ROOT, 'course', r[3])))
-    cf = os.listdir(os.path.join(ROOT, 'course'))
-    nt = sum(1 for f in cf if f.endswith('.md') and re.match(r'(\d|T\d)', f))
-    pf = sum(1 for f in cf if f.endswith('.md') and re.match(r'P\d', f))
-    out = ['## הקורסים', '',
-           '| הקורס | מה לומדים | שיעורים |', '|---|---|---|',
-           f'| **[תורת המספרים בעברית](COURSE.md)** | מהתחלקות ועד השערת רימן ותוכנית לנגלנדס; הקורס הראשי של האתר | {nt} |',
-           f'| **[שיטות הוכחה](PROOFS.md)** | אינדוקציה, שלילה, שובך היונים, ירידה אינסופית ועוד | {pf} |']
+    out = ['## תיכון', '',
+           'קורסים לפי שכבת גיל, מכיתה ט ועד כיתה יב: מתמטיקה ב-5 יחידות לימוד, גאומטריה של המישור, '
+           'וארבעת קורסי מגמת הביוטכנולוגיה. בכל שיעור: הסבר, איורים, דוגמאות פתורות שלב אחר שלב, '
+           'ותרגילים עם פתרונות מלאים.', '',
+           'ריכוז נוסף: [דף קורסי התיכון](SCHOOL.md) · [דף קורסי הביוטכנולוגיה](BIOTECH.md)', '']
     for k, f, t, d in SCHOOL:
-        out.append(f'| **[{t}]({f})** | {d} | {count(k)} |')
-    out += ['', 'כל הקורסים לתיכון מרוכזים גם [בדף קורסי התיכון](SCHOOL.md).', '']
+        ls = [r for r in rows if r[0] == k]
+        n = sum(1 for r in ls if os.path.exists(os.path.join(ROOT, 'course', r[3])))
+        out += [f'### [{t}]({f}) — {n} שיעורים', '', d, '']
+        for r in ls:
+            out.append(_lesson_item(r[1], r[2], r[3]))
+        out.append('')
+    return out
+
+
+def academic_section():
+    out = ['## קורסים אקדמיים מלאים', '',
+           'שני קורסים ברמת תואר, שכל אחד מהם בנוי כך שבסופו אפשר לקרוא מאמר מחקר בתחום, '
+           'ולצידם קורס קצר בשיטות הוכחה. כל שיעור כולל דוגמאות פתורות ותרגילים עם פתרונות, '
+           'ולכל דוגמה ולכל תרגיל יש איור משלו.', '']
+    blocks = [
+        ('תורת המספרים בעברית', 'COURSE.md', 'units.tsv',
+         'מהתחלקות ועד השערת רימן ותוכנית לנגלנדס. שיעורי הכלים (כ1, כ2, ...) מסבירים כל כלי מתמטי '
+         'שאינו נלמד בתיכון, בדיוק לפני השיעור הראשון שמשתמש בו.'),
+        ('ביואינפורמטיקה', 'BIOINF.md', 'bioinf.tsv',
+         'ארבע שנות לימוד ועוד קורסי בחירה וסמינר מסכם: מיסודות ביולוגיים ועד אומיקס, מבנה, '
+         'רשתות, למידת מכונה, רפואה גנומית וקריאה ביקורתית של מאמרים. היקף הנושאים נבדק מול מסגרת '
+         'הכשירויות של ISCB ומול תוכניות הלימוד ב-MIT, UCSD, מישיגן, הונג קונג, הטכניון, '
+         'תל אביב ובר-אילן.'),
+        ('שיטות הוכחה בתורת המספרים', 'PROOFS.md', 'proofs.tsv',
+         'קורס קצר ומשלים: אינדוקציה, שלילה, שובך היונים, ירידה אינסופית ועוד — כל שיטה בשיעור משלה.'),
+    ]
+    for title, hub, tsv, desc in blocks:
+        rows = _tsv(tsv)
+        n = sum(1 for r in rows if os.path.exists(os.path.join(ROOT, 'course', r[2])))
+        out += [f'### [{title}]({hub}) — {n} שיעורים', '', desc, '']
+        for r in rows:
+            out.append(_lesson_item(r[0], r[1], r[2]))
+        out.append('')
     return out
 
 
@@ -534,23 +578,36 @@ def write_index(files, sources):
         cats = topic_cats([c.strip() for c in re.findall(r'\[\[קטגוריה:([^\]|]+)', text)]) or ['שונות']
         bycat.setdefault(cats[0], []).append(title)
     lines = ['# ויקי תורת המספרים בעברית', '',
-             'אוסף ערכים בתורת המספרים, מתורגמים לעברית מוויקיפדיה האנגלית, וקורס מסודר המבוסס עליהם.', '',
-             *courses_section(), 
+             'אוסף קורסים מלאים בעברית — לתיכון ולרמת תואר — ואוסף ערכי ויקיפדיה בעברית שנכתבו עבורם. '
+             'כל התוכן פתוח, וכל ערך כתוב בקוד ויקי תקני שאפשר להעתיק ישירות לוויקיפדיה.', '',
+             'שלושת החלקים של הדף: **תיכון**, **קורסים אקדמיים מלאים**, ו**ערכי ויקיפדיה בעברית**. '
+             'בכל חלק רשימה שטוחה ומלאה של כל השיעורים או הערכים, כדי שאפשר יהיה למצוא כל דבר '
+             'בחיפוש בדף (Ctrl+F).', '',
              'כל התוכן זמין גם כאתר: **[gershonavi.github.io/WIKI](https://gershonavi.github.io/WIKI/)**.', '',
-             'כל ערך מופיע פעמיים: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/` שאפשר להעתיק ישירות לוויקיפדיה.', '',
-             '**רישיון:** התוכן ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md), כמו ויקיפדיה, כך שכל אחד רשאי להעתיק אותו בחזרה לוויקיפדיה עם ציון המקור. '
-             'הקוד (סקריפט ההמרה) ברישיון [MIT](LICENSE).', '',
-             '**הערה:** לפני העתקת ערך לוויקיפדיה, כדאי לעבור עליו ולוודא שהניסוח והעובדות תואמים את מקורותיו.', '',
-             '**[קטגוריות ואינדקס ערכים לפי האלף-בית](CATEGORIES.md)**', '',
-             f'## ערכים ({len(files)})', '', 'כל ערך מופיע כאן תחת הקטגוריה הראשית שלו; ערך יכול להופיע בכמה קטגוריות בדף הקטגוריות.', '']
+             '---', '',
+             *school_section(),
+             '---', '',
+             *academic_section(),
+             '---', '',
+             f'## ערכי ויקיפדיה בעברית ({len(files)})', '',
+             'כל ערך מופיע כאן פעם אחת, תחת הקטגוריה הראשית שלו; בדף הקטגוריות הוא יכול להופיע בכמה קטגוריות. '
+             'כל ערך קיים פעמיים בקוד המקור: כדף לקריאה בתיקייה `pages/`, וכקוד ויקי בתיקייה `wiki/`.', '',
+             'אינדקסים נוספים: [קטגוריות וערכים לפי האלף-בית](CATEGORIES.md) · '
+             '[ערכי המדעים](TERMS.md)', '',
+             '**לפני העתקה לוויקיפדיה:** כדאי לעבור על הערך ולוודא שהניסוח והעובדות תואמים את מקורותיו.', '']
     for cat in sorted(bycat):
         lines += [f'### [{cat}](categories/{urllib.parse.quote(cat)}.md)', '']
         for t in sorted(bycat[cat]):
             en = sources.get(t)
             lines.append(f'* [{t}](pages/{urllib.parse.quote(t)}.md)' + (f' – {en}' if en else ''))
         lines.append('')
-    lines += ['## בנייה מחדש', '', '```', 'python3 build.py', '```', '',
-              'הסקריפט ממיר כל קובץ `wiki/*.wiki` לדף Markdown ב-`pages/` (דורש pandoc).', '']
+    lines += ['---', '',
+              '## רישיון ובנייה', '',
+              'התוכן ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md), כמו ויקיפדיה, כך שכל אחד רשאי להעתיק '
+              'אותו בחזרה לוויקיפדיה עם ציון המקור. הקוד (סקריפט ההמרה) ברישיון [MIT](LICENSE).', '',
+              'בנייה מחדש:', '', '```', 'python3 build.py', '```', '',
+              'הסקריפט ממיר כל קובץ `wiki/*.wiki` לדף Markdown ב-`pages/` (דורש pandoc), ובונה מחדש '
+              'את דפי הקורסים ואת הדף הזה.', '']
     open(os.path.join(ROOT, 'README.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 
