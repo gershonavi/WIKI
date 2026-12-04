@@ -2808,6 +2808,86 @@ def beg_size():
     save('BEG-4-size')
 
 
+# ===================================================================== BKS theory
+@fig('BKS-1-timeline')
+def bks_timeline():
+    ev = [('1900', 'Planck:\nquantum of action'), ('1905', 'Einstein:\nlight quantum'),
+          ('1913', 'Bohr atom'), ('1923', 'Compton\neffect'), ('Jan 1924', 'BKS paper'),
+          ('Apr 1925', 'Bothe–Geiger;\nCompton–Simon'), ('Jul 1925', 'Heisenberg:\nmatrix mechanics'),
+          ('1926', 'Born: probability\ninterpretation')]
+    f, ax = plt.subplots(figsize=(6.8, 2.2))
+    ax.axis('off')
+    ax.plot([-0.4, len(ev) - 0.6], [0, 0], color=INK, lw=1.5)
+    for k, (yr, lab) in enumerate(ev):
+        col = RED if 'BKS' in lab else (GREEN if 'Bothe' in lab else BLUE)
+        side = 1 if k % 2 == 0 else -1
+        ax.plot(k, 0, 'o', color=col, ms=6)
+        ax.text(k, -0.18 * side, yr, ha='center', va='top' if side > 0 else 'bottom', fontsize=7.5, color=GREY)
+        ax.text(k, 0.22 * side, lab, ha='center', va='bottom' if side > 0 else 'top', fontsize=7.5, color=col)
+    ax.set_xlim(-0.6, len(ev) - 0.4)
+    ax.set_ylim(-1.0, 1.0)
+    ax.text(len(ev) - 0.5, -0.95, '(not to scale)', fontsize=7, color=GREY, ha='right')
+    save('BKS-1-timeline')
+
+
+@fig('BKS-2-coincidence')
+def bks_coinc():
+    ax = blank(6.0, 3.0)
+    arrow(ax, (-2.6, 0), (-0.25, 0), c=ORANGE, lw=2)
+    ax.text(-2.5, 0.18, 'X-rays', color=ORANGE, fontsize=9)
+    ax.add_patch(Circle((0, 0), 0.22, fc='#dddddd', ec=INK))
+    ax.text(0, -0.45, 'scatterer\n(hydrogen gas)', ha='center', va='top', fontsize=8)
+    arrow(ax, (0.15, 0.15), (1.6, 1.2), c=ORANGE, lw=1.6)
+    ax.text(0.7, 0.95, 'scattered\nX-ray', fontsize=8, color=ORANGE, ha='right')
+    arrow(ax, (0.15, -0.1), (1.7, -0.9), c=BLUE, lw=1.6)
+    ax.text(1.25, -1.15, 'recoil\nelectron', fontsize=8, color=BLUE, ha='right', va='top')
+    for (x, y_, lab) in [(1.95, 1.35, 'counter 1'), (2.05, -1.05, 'counter 2')]:
+        ax.add_patch(Rectangle((x - 0.25, y_ - 0.22), 0.5, 0.44, fc='white', ec=INK))
+        ax.text(x + 0.35, y_, lab, fontsize=8, va='center')
+    ax.plot([2.2, 3.3, 3.3], [1.35, 1.35, 0.25], color=GREY, lw=1)
+    ax.plot([2.3, 3.3, 3.3], [-1.05, -1.05, -0.25], color=GREY, lw=1)
+    ax.add_patch(Rectangle((2.95, -0.25), 0.7, 0.5, fc='white', ec=GREEN, lw=1.5))
+    ax.text(3.3, 0, 'same\ninstant?', ha='center', va='center', fontsize=7.5, color=GREEN)
+    ax.set_xlim(-2.8, 4.2)
+    ax.set_ylim(-1.6, 1.8)
+    save('BKS-2-coincidence')
+
+
+@fig('BKS-3-prediction')
+def bks_pred():
+    t = np.linspace(-5, 5, 400)
+    f, ax = plt.subplots(figsize=(5.2, 3.0))
+    ax.plot(t, 1 + 6 * np.exp(-t ** 2 / 0.3), color=BLUE, lw=2, label='photon picture: excess at zero delay')
+    ax.plot(t, 1 + 0 * t, color=RED, lw=2, ls='--', label='BKS: no correlation, random level only')
+    ax.set_xlabel('delay between the two counters (arbitrary units)')
+    ax.set_ylabel('coincidence rate')
+    ax.set_yticks([])
+    ax.set_ylim(0, 8.5)
+    ax.legend(fontsize=8)
+    ax.set_title('schematic', fontsize=9, color=GREY)
+    save('BKS-3-prediction')
+
+
+@fig('BKS-4-angles')
+def bks_angles():
+    th = np.linspace(0.01, np.pi, 300)
+    f, axs = plt.subplots(1, 2, figsize=(6.4, 3.0))
+    for a, col in [(0.05, BLUE), (0.2, GREEN), (1.0, RED)]:
+        Ep = 1 / (1 + a * (1 - np.cos(th)))
+        phi = np.arctan(1 / ((1 + a) * np.tan(th / 2)))
+        axs[0].plot(np.degrees(th), Ep, color=col, lw=1.6, label=f'α = {a}')
+        axs[1].plot(np.degrees(th), np.degrees(phi), color=col, lw=1.6)
+    axs[0].set_xlabel('photon scattering angle θ (°)')
+    axs[0].set_ylabel("E′ / E")
+    axs[0].legend(fontsize=8)
+    axs[1].set_xlabel('photon scattering angle θ (°)')
+    axs[1].set_ylabel('electron recoil angle φ (°)')
+    for ax in axs:
+        ax.set_xticks([0, 45, 90, 135, 180])
+    f.tight_layout()
+    save('BKS-4-angles')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
