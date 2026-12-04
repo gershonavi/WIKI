@@ -67,15 +67,15 @@ theorem rho_lifetime : 4.39e-24 ≤ hbar_MeVs / Gamma_rho ∧ hbar_MeVs / Gamma_
 /-! ## Gell-Mann–Okubo for the pseudoscalar octet (squared masses)
 
 4 m_K² = m_π² + 3 m_η². With m_K = (493.677 + 497.614)/2, m_π = (2·139.570 + 134.977)/3 and
-m_η = 547.862 the two sides agree to about 6.4 %; the residual is attributed to η–η′ mixing. -/
+m_η = 547.862 the left side is larger by about 6.9 %; the residual is attributed to η–η′ mixing. -/
 
 noncomputable def mK : ℝ := (493.677 + 497.614) / 2
 noncomputable def mPi : ℝ := (2 * 139.570 + 134.977) / 3
 def mEta : ℝ := 547.862
 
 theorem gmo_pseudoscalar :
-    0.06 * (mPi ^ 2 + 3 * mEta ^ 2) < (mPi ^ 2 + 3 * mEta ^ 2) - 4 * mK ^ 2 ∧
-      (mPi ^ 2 + 3 * mEta ^ 2) - 4 * mK ^ 2 < 0.07 * (mPi ^ 2 + 3 * mEta ^ 2) := by
+    0.06 * (mPi ^ 2 + 3 * mEta ^ 2) < 4 * mK ^ 2 - (mPi ^ 2 + 3 * mEta ^ 2) ∧
+      4 * mK ^ 2 - (mPi ^ 2 + 3 * mEta ^ 2) < 0.07 * (mPi ^ 2 + 3 * mEta ^ 2) := by
   unfold mK mPi mEta; constructor <;> norm_num
 
 /-! ## Quark charges of the mesons -/
