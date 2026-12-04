@@ -256,7 +256,7 @@
 
 ### יחידה 26: מטריצת צפיפות ושזירה
 
-שיעור 26: מטריצת צפיפות ושזירה (בכתיבה)
+**[שיעור 26: מטריצת צפיפות ושזירה](course/Q26-%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA-%D7%A6%D7%A4%D7%99%D7%A4%D7%95%D7%AA.md)**
 
 ערכים: [מטריצת צפיפות](https://he.wikipedia.org/wiki/%D7%9E%D7%98%D7%A8%D7%99%D7%A6%D7%AA_%D7%A6%D7%A4%D7%99%D7%A4%D7%95%D7%AA) ↗ · [שזירה קוונטית](https://he.wikipedia.org/wiki/%D7%A9%D7%96%D7%99%D7%A8%D7%94_%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA) ↗ · [אנטרופיית פון נוימן](https://he.wikipedia.org/wiki/%D7%90%D7%A0%D7%98%D7%A8%D7%95%D7%A4%D7%99%D7%99%D7%AA_%D7%A4%D7%95%D7%9F_%D7%A0%D7%95%D7%99%D7%9E%D7%9F) ↗ · [מצב קוונטי](https://he.wikipedia.org/wiki/%D7%9E%D7%A6%D7%91_%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99) ↗ · [מצב בל](https://he.wikipedia.org/wiki/%D7%9E%D7%A6%D7%91_%D7%91%D7%9C) ↗
 
