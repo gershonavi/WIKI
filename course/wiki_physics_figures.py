@@ -2397,6 +2397,60 @@ def au_levels():
     save('AU-3-levels')
 
 
+# ===================================================================== Barn (unit)
+@fig('BRN-1-scale')
+def brn_scale():
+    items = [('Xe-135 thermal neutron capture', 2.6e6), ('Cd-113 thermal neutron capture', 2.06e4),
+             ('U-235 thermal fission', 585), ('U-238 nucleus, geometric', 1.7), ('p-p total at the LHC', 0.11),
+             ('He-4 nucleus, geometric', 0.09), ('Higgs production at 13 TeV', 55e-12),
+             ('neutrino-nucleon, 1 GeV', 7e-15)]
+    f, ax = plt.subplots(figsize=(6.4, 3.4))
+    y = np.arange(len(items))[::-1]
+    ax.barh(y, [v for _, v in items], color=[RED, RED, RED, GREY, BLUE, GREY, BLUE, GREEN], left=1e-16)
+    ax.set_xscale('log')
+    ax.set_yticks(y)
+    ax.set_yticklabels([n for n, _ in items], fontsize=8.5)
+    ax.axvline(1, color=INK, ls='--', lw=1)
+    ax.text(1.3, 7.3, '1 barn', fontsize=8.5)
+    ax.set_xlim(1e-16, 1e8)
+    ax.set_xlabel('cross-section (barn, log scale)')
+    save('BRN-1-scale')
+
+
+@fig('BRN-2-slab')
+def brn_slab():
+    ax = blank(5.6, 3.2)
+    ax.add_patch(Rectangle((0, -1.2), 1.0, 2.4, fc='#eef3f8', ec=INK))
+    rng = np.random.default_rng(4)
+    for _ in range(26):
+        x, yy = rng.uniform(0.08, 0.92), rng.uniform(-1.1, 1.1)
+        ax.add_patch(Circle((x, yy), 0.06, fc=RED, ec='none', alpha=0.7))
+    for yy in np.linspace(-1.0, 1.0, 7):
+        arrow(ax, (-1.4, yy), (-0.05, yy), c=BLUE, lw=1.2, ms=9)
+    ax.text(-1.45, 1.35, 'beam', color=BLUE, fontsize=9)
+    ax.text(0.15, 1.35, 'target: n nuclei per m$^3$, thickness L', fontsize=8.5)
+    ax.text(1.15, 0.6, r'each nucleus blocks an area $\sigma$', color=RED, fontsize=9)
+    ax.text(1.15, 0.0, r'probability to interact $= n\,\sigma\,L$', fontsize=10)
+    ax.text(1.15, -0.6, r'(thin target)', fontsize=8.5, color=GREY)
+    ax.set_xlim(-1.6, 3.6)
+    ax.set_ylim(-1.4, 1.6)
+    save('BRN-2-slab')
+
+
+@fig('BRN-3-oneoverv')
+def brn_onev():
+    E = np.logspace(-3, 0, 200)
+    s0, E0 = 585.0, 0.0253
+    f, ax = plt.subplots(figsize=(5.0, 3.2))
+    ax.loglog(E, s0 * np.sqrt(E0 / E), color=BLUE, lw=2, label=r'$\sigma \propto 1/v \propto E^{-1/2}$')
+    ax.plot([E0], [s0], 'o', color=RED)
+    ax.text(E0 * 1.2, s0 * 1.2, '585 b at 0.0253 eV\n(2200 m/s)', fontsize=8.5)
+    ax.set_xlabel('neutron energy (eV)')
+    ax.set_ylabel('U-235 fission cross-section (b)')
+    ax.legend(fontsize=8.5)
+    save('BRN-3-oneoverv')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

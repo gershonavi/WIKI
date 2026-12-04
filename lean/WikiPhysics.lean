@@ -12,6 +12,7 @@ import WikiPhysics.AtomicAge
 import WikiPhysics.AtomicUnits
 import WikiPhysics.Atmosphere
 import WikiPhysics.BackgroundRadiation
+import WikiPhysics.Barn
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality
