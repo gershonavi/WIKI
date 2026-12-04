@@ -80,7 +80,7 @@
 - [x] Atomic units
 - [x] Barn (unit)
 - [x] Baryon asymmetry
-- [ ] Bell test
+- [x] Bell test
 - [ ] Berman flow
 - [ ] Binding energy
 - [ ] BKS theory
