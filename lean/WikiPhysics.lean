@@ -8,6 +8,7 @@ import WikiPhysics.ElementaryCharge
 import WikiPhysics.GaugeIntro
 import WikiPhysics.Glass
 import WikiPhysics.InertialFrame
+import WikiPhysics.Mesons
 import WikiPhysics.Neutron
 import WikiPhysics.PhysicalProperty
 import WikiPhysics.Symmetry
