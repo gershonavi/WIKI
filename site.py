@@ -257,7 +257,7 @@ def page(title, desc, body, url, depth, cls=''):
 <main>
 {body}
 </main>
-<footer>התוכן מתורגם מוויקיפדיה האנגלית ומופץ ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY-SA 4.0</a>. הקוד ברישיון <a href="{REPO}/blob/main/LICENSE">MIT</a>.</footer>
+<footer>מותר להעתיק ולשנות כל דבר באתר, בתנאי שמציינים את המקור: WIKI — gershonavi. הקורסים והאיורים ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY 4.0</a>; הערכים המתורגמים מוויקיפדיה ברישיון <a href="{up}LICENSE-CONTENT.html">CC BY-SA 4.0</a>; הקוד ברישיון <a href="{REPO}/blob/main/LICENSE">MIT</a>.</footer>
 <a class="totop" href="#top" title="חזרה למעלה" aria-label="חזרה למעלה">&#8593;</a>
 <script>(function(){{var ds=document.querySelectorAll("header details");ds.forEach(function(d){{d.addEventListener("toggle",function(){{if(d.open)ds.forEach(function(o){{if(o!==d)o.removeAttribute("open")}})}})}});document.addEventListener("click",function(e){{ds.forEach(function(d){{if(!d.contains(e.target))d.removeAttribute("open")}})}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")ds.forEach(function(d){{d.removeAttribute("open")}})}});}})();</script>
 </body>

@@ -530,7 +530,7 @@ def write_terms():
             lines.append(s)
         lines.append('')
     lines += ['---', '[כל הקטגוריות](CATEGORIES.md) · [קורסי התיכון](SCHOOL.md) · [ביוטכנולוגיה](BIOTECH.md) · [דף הבית](README.md)', '',
-              '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+              '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
     open(os.path.join(ROOT, 'TERMS.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 
@@ -573,11 +573,11 @@ def write_school():
         if k.startswith('B'):
             bio_hub.append('')
         lines += ['', '---', ('[כל קורסי הביוטכנולוגיה](BIOTECH.md) · ' if k.startswith('B') else '') + '[כל קורסי התיכון](SCHOOL.md) · [דף הבית](README.md)', '',
-                  '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+                  '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
         open(os.path.join(ROOT, f), 'w', encoding='utf-8').write('\n'.join(lines))
-    hub += ['---', '[דף הבית](README.md)', '', '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+    hub += ['---', '[דף הבית](README.md)', '', '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
     open(os.path.join(ROOT, 'SCHOOL.md'), 'w', encoding='utf-8').write('\n'.join(hub))
-    bio_hub += ['---', '[כל קורסי התיכון](SCHOOL.md) · [דף הבית](README.md)', '', '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+    bio_hub += ['---', '[כל קורסי התיכון](SCHOOL.md) · [דף הבית](README.md)', '', '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
     open(os.path.join(ROOT, 'BIOTECH.md'), 'w', encoding='utf-8').write('\n'.join(bio_hub))
 
 
@@ -614,7 +614,7 @@ def write_index(files, sources):
         lines.append('')
     lines += ['---', '',
               '## רישיון ובנייה', '',
-              'התוכן ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md), כמו ויקיפדיה, כך שכל אחד רשאי להעתיק '
+              'מותר להעתיק ולשנות כל דבר באתר, בתנאי שמציינים את המקור (WIKI — gershonavi). הערכים המתורגמים ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md), כמו ויקיפדיה, כך שכל אחד רשאי להעתיק '
               'אותו בחזרה לוויקיפדיה עם ציון המקור. הקוד (סקריפט ההמרה) ברישיון [MIT](LICENSE).', '',
               'בנייה מחדש:', '', '```', 'python3 build.py', '```', '',
               'הסקריפט ממיר כל קובץ `wiki/*.wiki` לדף Markdown ב-`pages/` (דורש pandoc), ובונה מחדש '
@@ -673,7 +673,7 @@ def write_quantum(local):
                 else:
                     items.append(f'{a} ⏳')
             lines += ['ערכים: ' + ' · '.join(items), '']
-    lines += ['---', '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+    lines += ['---', '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
     open(os.path.join(ROOT, 'QUANTUM.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 
@@ -796,7 +796,7 @@ def write_proofs():
         num, title, lesson, idea = row.split('\t')
         lines.append(f'| {num} | [{title}](course/{urllib.parse.quote(lesson)}) | {idea} |')
     lines += ['', '**סדר מומלץ:** P1–P4 הן שיטות לוגיות כלליות; P5–P8 הן שיטות שמשמשות בעיקר בתורת המספרים; P9–P12 משלבות כמה שיטות יחד.',
-              '', '---', '<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>', '']
+              '', '---', '<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>', '']
     open(os.path.join(ROOT, 'PROOFS.md'), 'w', encoding='utf-8').write('\n'.join(lines))
 
 
@@ -832,7 +832,7 @@ def main():
         src = (f'מבוסס על הערך [{en}](https://en.wikipedia.org/wiki/{urllib.parse.quote(en.replace(" ", "_"))}) '
                f'בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title={urllib.parse.quote(en.replace(" ", "_"))}&action=history)). ') if en else ''
         foot += ('\n\n---\n<sub>' + src + 'התוכן מופץ ברישיון [CC BY-SA 4.0]'
-                 '(https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. '
+                 '(https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). '
                  f'[קוד הוויקי של הדף](../wiki/{urllib.parse.quote(f)})</sub>\n')
         open(os.path.join(OUT, title + '.md'), 'w', encoding='utf-8').write(head + md + foot)
     write_index(files, sources)

@@ -88,4 +88,4 @@
 
 
 ---
-<sub>מבוסס על הערך [Q-expansion principle](https://en.wikipedia.org/wiki/Q-expansion_principle) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Q-expansion_principle&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%A2%D7%A7%D7%A8%D7%95%D7%9F%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20q.wiki)</sub>
+<sub>מבוסס על הערך [Q-expansion principle](https://en.wikipedia.org/wiki/Q-expansion_principle) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Q-expansion_principle&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%A2%D7%A7%D7%A8%D7%95%D7%9F%20%D7%A4%D7%99%D7%AA%D7%95%D7%97%20q.wiki)</sub>

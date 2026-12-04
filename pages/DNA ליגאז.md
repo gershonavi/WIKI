@@ -49,4 +49,4 @@
 
 
 ---
-<sub>מבוסס על הערך [DNA ligase](https://en.wikipedia.org/wiki/DNA_ligase) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=DNA_ligase&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/DNA%20%D7%9C%D7%99%D7%92%D7%90%D7%96.wiki)</sub>
+<sub>מבוסס על הערך [DNA ligase](https://en.wikipedia.org/wiki/DNA_ligase) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=DNA_ligase&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/DNA%20%D7%9C%D7%99%D7%92%D7%90%D7%96.wiki)</sub>

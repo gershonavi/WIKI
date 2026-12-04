@@ -40,4 +40,4 @@ L(M,V,s) = \sum_{\mu\in (M\setminus\{0\})/V} \frac{\mathrm{sign}\, N(\mu)}{|N(\m
 
 
 ---
-<sub>מבוסס על הערך [Shimizu L-function](https://en.wikipedia.org/wiki/Shimizu_L-function) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Shimizu_L-function&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20L%20%D7%A9%D7%9C%20%D7%A9%D7%99%D7%9E%D7%99%D7%96%D7%95.wiki)</sub>
+<sub>מבוסס על הערך [Shimizu L-function](https://en.wikipedia.org/wiki/Shimizu_L-function) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Shimizu_L-function&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%99%D7%AA%20L%20%D7%A9%D7%9C%20%D7%A9%D7%99%D7%9E%D7%99%D7%96%D7%95.wiki)</sub>

@@ -240,4 +240,4 @@ y=e^{W_{-1}(x\ln x)}
 
 
 ---
-<sub>מבוסס על הערך [Equation xy = yx](https://en.wikipedia.org/wiki/Equation_xy_%3D_yx) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Equation_xy_%3D_yx&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20x%5Ey%3Dy%5Ex.wiki)</sub>
+<sub>מבוסס על הערך [Equation xy = yx](https://en.wikipedia.org/wiki/Equation_xy_%3D_yx) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Equation_xy_%3D_yx&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%94%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%94%20x%5Ey%3Dy%5Ex.wiki)</sub>

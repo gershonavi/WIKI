@@ -94,4 +94,4 @@ E_k = 1 - \frac{2k}{B_k}\sum_{n\ge1}\sigma_{k-1}(n)q^n,
 
 
 ---
-<sub>מבוסס על הערך [P-adic modular form](https://en.wikipedia.org/wiki/P-adic_modular_form) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=P-adic_modular_form&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20p-%D7%90%D7%93%D7%99%D7%AA.wiki)</sub>
+<sub>מבוסס על הערך [P-adic modular form](https://en.wikipedia.org/wiki/P-adic_modular_form) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=P-adic_modular_form&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%AA%D7%91%D7%A0%D7%99%D7%AA%20%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%AA%20p-%D7%90%D7%93%D7%99%D7%AA.wiki)</sub>

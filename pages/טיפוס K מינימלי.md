@@ -81,4 +81,4 @@
 
 
 ---
-<sub>מבוסס על הערך [Minimal K-type](https://en.wikipedia.org/wiki/Minimal_K-type) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Minimal_K-type&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%98%D7%99%D7%A4%D7%95%D7%A1%20K%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%9C%D7%99.wiki)</sub>
+<sub>מבוסס על הערך [Minimal K-type](https://en.wikipedia.org/wiki/Minimal_K-type) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Minimal_K-type&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%98%D7%99%D7%A4%D7%95%D7%A1%20K%20%D7%9E%D7%99%D7%A0%D7%99%D7%9E%D7%9C%D7%99.wiki)</sub>

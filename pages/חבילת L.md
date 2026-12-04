@@ -97,4 +97,4 @@
 
 
 ---
-<sub>מבוסס על הערך [L-packet](https://en.wikipedia.org/wiki/L-packet) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=L-packet&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%97%D7%91%D7%99%D7%9C%D7%AA%20L.wiki)</sub>
+<sub>מבוסס על הערך [L-packet](https://en.wikipedia.org/wiki/L-packet) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=L-packet&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%97%D7%91%D7%99%D7%9C%D7%AA%20L.wiki)</sub>

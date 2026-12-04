@@ -117,4 +117,4 @@ $`\mu(a+p^n\mathbb Z_p)=\sum_{b=0}^{p-1}\mu(a+bp^n+p^{n+1}\mathbb Z_p).`$
 
 
 ---
-<sub>מבוסס על הערך [P-adic distribution](https://en.wikipedia.org/wiki/P-adic_distribution) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=P-adic_distribution&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), ואפשר להעתיק אותו בחזרה לוויקיפדיה. [קוד הוויקי של הדף](../wiki/%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA%20p-%D7%90%D7%93%D7%99%D7%AA.wiki)</sub>
+<sub>מבוסס על הערך [P-adic distribution](https://en.wikipedia.org/wiki/P-adic_distribution) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=P-adic_distribution&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%94%D7%AA%D7%A4%D7%9C%D7%92%D7%95%D7%AA%20p-%D7%90%D7%93%D7%99%D7%AA.wiki)</sub>

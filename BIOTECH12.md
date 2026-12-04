@@ -32,4 +32,4 @@
 ---
 [כל קורסי הביוטכנולוגיה](BIOTECH.md) · [כל קורסי התיכון](SCHOOL.md) · [דף הבית](README.md)
 
-<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](LICENSE-CONTENT.md).</sub>
+<sub>החומר מופץ ברישיון [CC BY 4.0](LICENSE-CONTENT.md): מותר להעתיק ולשנות, בתנאי שמציינים את המקור (WIKI — gershonavi).</sub>
