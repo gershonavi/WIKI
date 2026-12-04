@@ -82,7 +82,7 @@
 - [x] Baryon asymmetry
 - [x] Bell test
 - [x] Berman flow
-- [ ] Binding energy
+- [x] Binding energy
 - [ ] BKS theory
 - [ ] Boiling water reactor
 - [ ] Bonding in solids
