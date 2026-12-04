@@ -46,15 +46,15 @@
 
 ### זכוכית ותעשיית הזכוכית (10)
 
-- [ ] Architectural glass
+- [x] Architectural glass
 - [x] Float glass
 - [x] Fused quartz
-- [ ] Glass-ceramic
+- [x] Glass-ceramic
 - [ ] History of glass
 - [ ] List of glassware
-- [ ] Lumentum
+- [x] Lumentum
 - [=] Pitcher (container) — מכוסה בוויקיפדיה העברית: כד
-- [ ] Roman glass
+- [x] Roman glass
 - [x] Soda–lime glass
 
 ## חשיבות גבוהה
