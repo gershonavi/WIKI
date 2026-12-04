@@ -2701,6 +2701,113 @@ def brf_stream():
     save('BRF-3-streamlines')
 
 
+# ===================================================================== Binding energy (general)
+@fig('BEG-1-curve')
+def beg_curve():
+    A = np.arange(4, 260)
+    Z = np.round(A / (1.98 + 0.0155 * A ** (2 / 3)))
+    aV, aS, aC, aA = 15.75, 17.8, 0.711, 23.7
+    B = aV * A - aS * A ** (2 / 3) - aC * Z * (Z - 1) / A ** (1 / 3) - aA * (A - 2 * Z) ** 2 / A
+    pts = {'²H': (2, 1.112), '⁴He': (4, 7.074), '⁶Li': (6, 5.332), '¹²C': (12, 7.680), '¹⁶O': (16, 7.976),
+           '⁵⁶Fe': (56, 8.790), '⁶²Ni': (62, 8.795), '¹²⁰Sn': (120, 8.505), '²⁰⁸Pb': (208, 7.868), '²³⁸U': (238, 7.570)}
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    ax.plot(A, B / A, color=BLUE, lw=1.6, label='semi-empirical mass formula')
+    offs = {'²H': (4, -0.1), '⁴He': (-3, 0.25), '⁶Li': (4, -0.15), '¹²C': (5, -0.45), '¹⁶O': (5, -0.05),
+            '⁵⁶Fe': (-14, 0.25), '⁶²Ni': (4, 0.25), '¹²⁰Sn': (0, 0.25), '²⁰⁸Pb': (-6, 0.25), '²³⁸U': (2, 0.25)}
+    for k, (a, b) in pts.items():
+        ax.plot(a, b, 'o', color=RED, ms=4)
+        dx, dy = offs[k]
+        ax.text(a + dx, b + dy, k, fontsize=8)
+    ax.annotate('fusion releases energy', xy=(20, 7.0), xytext=(40, 4.6), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=GREEN), color=GREEN)
+    ax.annotate('fission releases energy', xy=(220, 7.7), xytext=(130, 5.2), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=ORANGE), color=ORANGE)
+    ax.set_xlabel('mass number A')
+    ax.set_ylabel('binding energy per nucleon (MeV)')
+    ax.set_ylim(0, 9.6)
+    ax.set_xlim(0, 255)
+    ax.legend(fontsize=8, loc='lower right')
+    save('BEG-1-curve')
+
+
+@fig('BEG-2-scales')
+def beg_scales():
+    items = [('gravitational, Earth of H (per atom)', 0.39), ('C–C chemical bond', 3.6),
+             ('Cs outer electron (ionisation)', 3.89), ('He atom, both electrons', 79.0),
+             ('gravitational, Sun of H (per atom)', 1196), ('Cu innermost electron', 1.157e4),
+             ('deuteron (whole nucleus)', 2.2246e6), ('⁶²Ni, per nucleon', 8.795e6),
+             ('proton: mass not in quark masses', 9.29e8)]
+    f, ax = plt.subplots(figsize=(6.2, 3.5))
+    y = np.arange(len(items))[::-1]
+    cols = [GREY, GREEN, BLUE, BLUE, GREY, BLUE, RED, RED, ORANGE]
+    ax.barh(y, [v for _, v in items], color=cols, left=0.05)
+    ax.set_xscale('log')
+    ax.set_xlim(0.05, 5e9)
+    ax.set_yticks(y)
+    ax.set_yticklabels([n for n, _ in items], fontsize=8)
+    ax.set_xlabel('energy (eV, log scale)')
+    for x_, lab in [(1, '1 eV'), (1e3, '1 keV'), (1e6, '1 MeV'), (1e9, '1 GeV')]:
+        ax.axvline(x_, color=GREY, lw=0.5, ls=':')
+    save('BEG-2-scales')
+
+
+@fig('BEG-3-defect')
+def beg_defect():
+    f, axs = plt.subplots(1, 2, figsize=(6.4, 3.2), gridspec_kw={'width_ratios': [1.2, 1]})
+    ax = axs[0]
+    r = np.linspace(0.3, 6, 300)
+    V = -3.0 * np.exp(-(r / 1.6) ** 2) * 1.0
+    ax.plot(r, V, color=INK, lw=1.6)
+    ax.axhline(0, color=GREY, lw=0.8)
+    ax.hlines(-1.0, 0.3, 2.0, color=BLUE, lw=2)
+    ax.annotate('', xy=(2.5, 0), xytext=(2.5, -1.0), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax.text(2.65, -0.55, 'binding\nenergy', color=RED, fontsize=8.5)
+    ax.text(0.4, -1.3, 'bound state', color=BLUE, fontsize=8.5)
+    ax.text(3.6, 0.15, 'free parts (E = 0)', fontsize=8.5)
+    ax.set_xlabel('separation')
+    ax.set_ylabel('energy')
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_ylim(-3.3, 0.8)
+    ax = axs[1]
+    mp, mn, md = 1.007276467, 1.008664916, 2.013553213
+    ax.bar([0], [mp + mn], color=BLUE, width=0.6)
+    ax.bar([1], [md], color=GREEN, width=0.6)
+    ax.set_ylim(2.010, 2.0168)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(['proton +\nneutron', 'deuteron'], fontsize=8.5)
+    ax.set_ylabel('mass (u), axis cut')
+    ax.annotate('', xy=(1.4, mp + mn), xytext=(1.4, md), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(1.5, 2.0147, 'Δm = 0.002388 u\n= 2.2246 MeV/c²', fontsize=8, ha='left', va='center')
+    ax.set_xlim(-0.5, 2.6)
+    f.tight_layout()
+    save('BEG-3-defect')
+
+
+@fig('BEG-4-size')
+def beg_size():
+    sys_ = [('H₂ molecule (bond)', 0.074e-9, 4.48), ('H atom', 0.053e-9, 13.6),
+            ('Cu 1s electron', 0.053e-9 / 29, 1.157e4), ('deuteron', 2.1e-15, 2.22e6),
+            ('⁴He nucleus', 1.68e-15, 28.3e6)]
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for n, r_, E in sys_:
+        ax.plot(r_, E, 'o', color=RED)
+        ax.text(r_ * 1.4, E * 0.6, n, fontsize=8)
+    rr = np.logspace(-15.5, -9.5, 50)
+    hbarc = 197.327e-9   # eV m
+    ax.plot(rr, hbarc ** 2 / (2 * 0.511e6 * rr ** 2), color=BLUE, ls='--', lw=1,
+            label=r'$\hbar^2/2m_er^2$ (electron)')
+    ax.plot(rr, hbarc ** 2 / (2 * 938.3e6 / 2 * rr ** 2), color=GREEN, ls='--', lw=1,
+            label=r'$\hbar^2/2\mu r^2$ (two nucleons)')
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    ax.set_xlabel('size of the bound system (m)')
+    ax.set_ylabel('binding energy (eV)')
+    ax.legend(fontsize=8)
+    ax.set_ylim(0.3, 1e9)
+    save('BEG-4-size')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
