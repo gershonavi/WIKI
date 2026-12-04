@@ -1354,6 +1354,96 @@ def opn_results():
     save('OPN-4-results')
 
 
+# ===================================================================== Absolute space and time
+@fig('AST-1-spheres')
+def ast_spheres():
+    ax = blank(5.6, 3.2)
+    ax.plot([-1.6, 1.6], [0, 0], color=INK, lw=1.5)
+    for x in (-1.6, 1.6):
+        ax.add_patch(Circle((x, 0), 0.35, fc='#c9d6e3', ec=INK, zorder=3))
+        ax.text(x, 0, 'm', ha='center', va='center', zorder=4)
+    ax.plot([0], [0], '+', color=RED, ms=10, mew=2)
+    ax.add_patch(Arc((0, 0), 4.4, 1.6, theta1=20, theta2=160, color=BLUE, lw=1.4))
+    arrow(ax, (-1.9, 0.45), (-2.1, 0.2), c=BLUE)
+    ax.text(0, 0.95, r'$\omega$', color=BLUE, ha='center', fontsize=13)
+    arrow(ax, (1.2, -0.15), (0.55, -0.15), c=RED)
+    arrow(ax, (-1.2, -0.15), (-0.55, -0.15), c=RED)
+    ax.text(0.85, -0.45, r'$T = m\omega^2 r$', color=RED, fontsize=11, ha='center')
+    ax.annotate('', xy=(0, -0.9), xytext=(1.6, -0.9), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(0.8, -1.15, r'$r$', ha='center')
+    ax.text(0, -1.55, 'rope tension measures rotation, with no reference body', ha='center', fontsize=9)
+    ax.set_xlim(-2.6, 2.6)
+    ax.set_ylim(-1.8, 1.3)
+    save('AST-1-spheres')
+
+
+@fig('AST-2-bucket')
+def ast_bucket():
+    g = 9.81
+    R = 0.15
+    r = np.linspace(-R, R, 200)
+    f, ax = plt.subplots(figsize=(5.4, 3.4))
+    for w, col in [(0, GREY), (6, BLUE), (10, GREEN), (13, RED)]:
+        z0 = 0.10 - w ** 2 * R ** 2 / (4 * g)            # volume conserved: mean height stays 0.10 m
+        z = z0 + w ** 2 * r ** 2 / (2 * g)
+        ax.plot(r * 100, z * 100, color=col, lw=1.8, label=rf'$\omega$ = {w} rad/s')
+    ax.plot([-R * 100, -R * 100, R * 100, R * 100], [22, 0, 0, 22], color=INK, lw=2.5)
+    ax.text(0, 20.5, r'$z(r) = z_0 + \omega^2 r^2 / 2g$', ha='center', fontsize=11)
+    ax.set_xlabel('r (cm)')
+    ax.set_ylabel('water height z (cm)')
+    ax.legend(fontsize=8, loc='lower right')
+    ax.set_ylim(0, 23)
+    save('AST-2-bucket')
+
+
+@fig('AST-3-simultaneity')
+def ast_simultaneity():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.6))
+    v = 0.5
+    for a, title in ((a1, 'Newton: absolute time'), (a2, 'Einstein: relative simultaneity')):
+        a.set_aspect('equal')
+        a.set_xlim(-2, 2)
+        a.set_ylim(-0.3, 2.2)
+        a.axhline(0, color=INK, lw=0.8)
+        a.axvline(0, color=INK, lw=0.8)
+        a.set_xlabel('x')
+        a.set_title(title, fontsize=10, pad=14)
+        a.plot([0, v * 2.2], [0, 2.2], color=RED, lw=1.5)
+        a.text(v * 2.2 + 0.05, 1.7, "worldline of\nframe S'", color=RED, fontsize=8)
+    a1.set_ylabel('t')
+    for t0 in (0.5, 1.0, 1.5):
+        a1.plot([-2, 2], [t0, t0], color=BLUE, lw=1)
+    a1.text(-1.95, 1.05, "t = t' = const\n(same for S and S')", color=BLUE, fontsize=8)
+    gam = 1 / np.sqrt(1 - v ** 2)
+    xs = np.linspace(-2, 2, 2)
+    for tp in (0.5, 1.0, 1.5):
+        a2.plot(xs, tp / gam + v * xs, color=BLUE, lw=1)        # t' = const lines: t = t'/gamma + v x
+        a2.plot([-2, 2], [tp, tp], color=GREY, lw=0.7, ls=':')
+    a2.plot([-1, 0, 1], [1.0, 1.0, 1.0], 'o', color=INK)
+    a2.text(0.07, 0.85, 'A', fontsize=9)
+    a2.text(-1.15, 1.12, 'B', fontsize=9)
+    a2.text(1.05, 1.12, 'C', fontsize=9)
+    a2.text(-1.95, 1.75, "blue: t' = const\n(slope v/c)", color=BLUE, fontsize=8)
+    save('AST-3-simultaneity')
+
+
+@fig('AST-4-foucault')
+def ast_foucault():
+    lat = np.linspace(5, 90, 300)
+    Tsid = 23.934
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(lat, Tsid / np.sin(np.radians(lat)), color=BLUE, lw=2)
+    for name, phi in [('Jerusalem', 31.78), ('Paris (Pantheon)', 48.85), ('North Pole', 90)]:
+        T = Tsid / np.sin(np.radians(phi))
+        ax.plot([phi], [T], 'o', color=RED)
+        ax.text(phi + 1.5, T + 6, f'{name}\n{T:.1f} h', fontsize=8.5)
+    ax.set_xlabel(r'latitude $\varphi$ (degrees)')
+    ax.set_ylabel('time for one full turn (hours)')
+    ax.text(30, 230, r'$T = T_{\rm sidereal} / \sin\varphi$', fontsize=11)
+    ax.set_ylim(0, 280)
+    save('AST-4-foucault')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
