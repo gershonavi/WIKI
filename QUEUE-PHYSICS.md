@@ -83,7 +83,7 @@
 - [x] Bell test
 - [x] Berman flow
 - [x] Binding energy
-- [ ] BKS theory
+- [x] BKS theory
 - [ ] Boiling water reactor
 - [ ] Bonding in solids
 - [ ] Born rule
