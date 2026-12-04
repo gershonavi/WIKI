@@ -69,7 +69,7 @@
 - [x] Acoustic resonance
 - [x] AdS/CFT correspondence
 - [x] Amount of substance
-- [ ] Angular displacement
+- [x] Angular displacement
 - [ ] Anomaly (physics)
 - [ ] Applications of quantum mechanics
 - [ ] Applied mechanics
