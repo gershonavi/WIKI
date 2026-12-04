@@ -444,6 +444,378 @@ def ne_recoil():
     save('NE-2-recoil')
 
 
+# ===================================================================== Symmetry
+@fig('SY-1-noether')
+def sy_noether():
+    # pendulum-free example: projectile under gravity, energy constant (time-translation symmetry)
+    g, m = 9.81, 1.0
+    t = np.linspace(0, 2.0, 200)
+    vx, vy0 = 3.0, 9.0
+    y = vy0 * t - g * t ** 2 / 2
+    vy = vy0 - g * t
+    K = 0.5 * m * (vx ** 2 + vy ** 2)
+    U = m * g * y
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(t, K, color=RED, label='kinetic')
+    ax.plot(t, U, color=BLUE, label='potential')
+    ax.plot(t, K + U, color=INK, lw=2.4, label='total (conserved)')
+    ax.set_xlabel('t (s)')
+    ax.set_ylabel('energy (J)')
+    ax.legend(frameon=False, fontsize=8)
+    save('SY-1-noether')
+
+
+@fig('SY-2-parity')
+def sy_parity():
+    ax = blank(5.2, 3.2)
+    ax.plot([-2.2, 2.2], [0, 0], color=GREY, lw=0.8)
+    ax.plot([0, 0], [-1.4, 1.4], color=GREY, lw=0.8)
+    P = np.array([1.3, 0.8])
+    for Q, col, lab in ((P, BLUE, r'$\mathbf{r}$'), (np.array([-P[0], P[1]]), GREEN, 'mirror'),
+                        (-P, RED, r'$-\mathbf{r}$ (parity)')):
+        arrow(ax, (0, 0), Q, c=col)
+        ax.text(Q[0] * 1.08, Q[1] * 1.08 + 0.05, lab, color=col, fontsize=10, ha='center')
+    ax.set_xlim(-2.4, 2.4)
+    ax.set_ylim(-1.4, 1.4)
+    save('SY-2-parity')
+
+
+@fig('SY-3-u1')
+def sy_u1():
+    ax = blank(3.6, 3.4)
+    th = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(th), np.sin(th), color=INK)
+    for a, col, lab in ((0.6, BLUE, r'$\theta$'), (0.6 + 1.4, RED, r'$\theta+\varphi$')):
+        ax.plot([0, np.cos(a)], [0, np.sin(a)], color=col, lw=2)
+        ax.text(1.15 * np.cos(a), 1.15 * np.sin(a), lab, color=col, ha='center', fontsize=12)
+    ax.add_patch(Arc((0, 0), 0.8, 0.8, theta1=np.degrees(0.6), theta2=np.degrees(2.0), color=ORANGE))
+    ax.text(0.05, 0.5, r'$\varphi$', color=ORANGE, fontsize=12)
+    ax.text(0, -1.45, r'$U(1)$: $e^{i\theta}e^{i\varphi}=e^{i\varphi}e^{i\theta}$', ha='center', fontsize=11)
+    ax.set_xlim(-1.4, 1.4)
+    ax.set_ylim(-1.6, 1.4)
+    save('SY-3-u1')
+
+
+# ===================================================================== Background radiation
+@fig('BR-1-doses')
+def br_doses():
+    cats = ['radon', 'food/water', 'ground', 'cosmic', 'medical', 'other artificial']
+    data = {'World': [1.26, 0.29, 0.48, 0.39, 0.60, 0.0122],
+            'USA': [2.28, 0.28, 0.21, 0.33, 3.00, 0.138],
+            'Japan': [0.40, 0.40, 0.40, 0.30, 2.30, 0.031]}
+    cols = [BLUE, GREEN, '#8c6d31', '#6f42c1', RED, GREY]
+    f, ax = plt.subplots(figsize=(5.8, 3.0))
+    for i2, (k, v) in enumerate(data.items()):
+        left = 0
+        for c2, val, col in zip(cats, v, cols):
+            ax.barh(i2, val, left=left, color=col, label=c2 if i2 == 0 else None)
+            left += val
+        ax.text(left + 0.05, i2, f'{left:.2f}', va='center', fontsize=9)
+    ax.set_yticks(range(3))
+    ax.set_yticklabels(list(data))
+    ax.set_xlabel('effective dose (mSv per year)')
+    ax.legend(frameon=False, fontsize=7, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.25))
+    save('BR-1-doses')
+
+
+@fig('BR-2-decay')
+def br_decay():
+    t = np.linspace(0, 4.5, 300)  # Gyr since formation of the Earth
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    for half, col, lab in ((4.468, BLUE, 'U-238 (4.47 Gyr)'), (1.25, RED, 'K-40 (1.25 Gyr)'),
+                           (14.0, GREEN, 'Th-232 (14 Gyr)')):
+        ax.plot(t, 2 ** (-t / half), color=col, lw=2, label=lab)
+    ax.set_xlabel('time since the Earth formed (Gyr)')
+    ax.set_ylabel('fraction remaining')
+    ax.set_ylim(0, 1.05)
+    ax.axvline(4.5, color=GREY, ls=':')
+    ax.legend(frameon=False, fontsize=8)
+    save('BR-2-decay')
+
+
+@fig('BR-3-altitude')
+def br_altitude():
+    # cosmic-ray dose roughly doubles every ~1.5 km near the ground (illustrative exponential)
+    h2 = np.linspace(0, 12, 200)
+    d0 = 0.33
+    dose = d0 * 2 ** (h2 / 1.65)
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    ax.semilogy(h2, dose, color=BLUE, lw=2)
+    for hh, name in ((0, 'sea level'), (1.65, 'Denver'), (11, 'cruising altitude')):
+        ax.plot([hh], [d0 * 2 ** (hh / 1.65)], 'o', color=RED)
+        ax.text(hh + 0.2, d0 * 2 ** (hh / 1.65) * 0.7, name, fontsize=8)
+    ax.set_xlabel('altitude (km)')
+    ax.set_ylabel('cosmic dose rate (mSv/yr, schematic)')
+    save('BR-3-altitude')
+
+
+# ===================================================================== Causality
+@fig('CA-1-lightcone')
+def ca_lightcone():
+    f, ax = plt.subplots(figsize=(4.6, 4.0))
+    x = np.linspace(-2, 2, 10)
+    ax.fill_between(x, np.abs(x), 2.2, color=BLUE, alpha=0.12)
+    ax.fill_between(x, -2.2, -np.abs(x), color=RED, alpha=0.12)
+    ax.plot(x, x, color=INK, lw=1)
+    ax.plot(x, -x, color=INK, lw=1)
+    ax.plot([0], [0], 'ko')
+    ax.text(0, 1.6, 'future\n(can be affected)', ha='center', fontsize=9, color=BLUE)
+    ax.text(0, -1.8, 'past\n(can be a cause)', ha='center', fontsize=9, color=RED)
+    ax.text(1.55, 0.05, 'elsewhere\n(spacelike)', ha='center', fontsize=9)
+    ax.set_xlabel('x')
+    ax.set_ylabel(r'$ct$')
+    ax.set_xlim(-2, 2)
+    ax.set_ylim(-2.2, 2.2)
+    ax.set_aspect('equal')
+    save('CA-1-lightcone')
+
+
+@fig('CA-2-boost')
+def ca_boost():
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.6))
+    beta = 0.75
+    g = 1 / np.sqrt(1 - beta ** 2)
+    for ax, (w, x), title in ((axs[0], (1.6, 0.8), 'timelike: order kept'), (axs[1], (1.0, 2.0), 'spacelike: order can flip')):
+        wp, xp = g * (w - beta * x), g * (x - beta * w)
+        L = 3.0
+        xx = np.linspace(-L, L, 10)
+        ax.plot(xx, xx, color=GREY, lw=0.8)
+        ax.plot(xx, -xx, color=GREY, lw=0.8)
+        ax.plot([0], [0], 'ko')
+        ax.plot([x], [w], 'o', color=BLUE, ms=7, label='event B, frame S')
+        ax.plot([xp], [wp], 's', color=RED, ms=7, label=f"event B, frame S' (beta={beta})")
+        ax.axhline(0, color=INK, lw=0.6)
+        ax.set_xlim(-L, L)
+        ax.set_ylim(-L, L)
+        ax.set_aspect('equal')
+        ax.set_title(title, fontsize=10)
+        ax.set_xlabel('x')
+        ax.set_ylabel(r'$ct$')
+    axs[0].legend(frameon=False, fontsize=7, loc='lower left')
+    plt.tight_layout()
+    save('CA-2-boost')
+
+
+# ===================================================================== Atmospheric physics
+@fig('AT-1-spectra')
+def at_spectra():
+    lam = np.logspace(-7, -4.3, 2000)
+
+    def B(T):
+        return 2 * h * c ** 2 / lam ** 5 / (np.exp(h * c / (lam * kB * T)) - 1)
+    sun = B(5772) * (6.957e8 / 1.496e11) ** 2   # radiance diluted to Earth's distance
+    earth = B(288)
+    f, ax = plt.subplots(figsize=(5.8, 3.2))
+    ax.plot(lam * 1e6, lam * sun / (lam * sun).max(), color=ORANGE, lw=2, label='sunlight (5772 K)')
+    ax.plot(lam * 1e6, lam * earth / (lam * earth).max(), color=BLUE, lw=2, label='Earth (288 K)')
+    ax.axvspan(0.4, 0.7, color=GREEN, alpha=0.12)
+    ax.text(0.53, 1.04, 'visible', ha='center', fontsize=8, color=GREEN)
+    ax.set_xscale('log')
+    ax.set_xlabel(r'wavelength ($\mu$m)')
+    ax.set_ylabel(r'$\lambda B_\lambda$ (each normalised)')
+    ax.set_ylim(0, 1.12)
+    ax.legend(frameon=False, fontsize=8)
+    save('AT-1-spectra')
+
+
+@fig('AT-2-tide')
+def at_tide():
+    t = np.linspace(0, 48, 500)
+    # semidiurnal (12 h) dominates surface pressure tide in the tropics; maxima near 10 and 22 local time
+    S2 = 1.2 * np.cos(2 * np.pi * (t - 10) / 12)
+    S1 = 0.6 * np.cos(2 * np.pi * (t - 5) / 24)
+    f, ax = plt.subplots(figsize=(5.8, 3.0))
+    ax.plot(t, S2, color=BLUE, ls='--', label='12-hour component')
+    ax.plot(t, S1, color=GREEN, ls=':', label='24-hour component')
+    ax.plot(t, S1 + S2, color=INK, lw=2, label='sum (schematic, hPa)')
+    ax.set_xticks(range(0, 49, 6))
+    ax.set_xlabel('local solar time (h)')
+    ax.set_ylabel('pressure anomaly (hPa)')
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.25))
+    save('AT-2-tide')
+
+
+# ===================================================================== Physical property
+@fig('PP-1-mixture')
+def pp_mixture():
+    r1, r2 = 0.79, 1.00   # ethanol-like and water (ideal mixing, no volume change)
+    phi = np.linspace(0, 1, 100)
+    f, axs = plt.subplots(1, 2, figsize=(7.0, 2.9))
+    axs[0].plot(phi, r1 * (1 - phi) + r2 * phi, color=BLUE, lw=2)
+    axs[0].set_xlabel('volume fraction of liquid 2')
+    axs[0].set_ylabel(r'density (g/cm$^3$)')
+    axs[0].set_title('intensive: average', fontsize=10)
+    V = np.linspace(0, 2, 100)
+    axs[1].plot(V, r1 * V, color=RED, lw=2, label='mass of liquid 1')
+    axs[1].plot(V, r2 * V, color=GREEN, lw=2, label='mass of liquid 2')
+    axs[1].set_xlabel('volume (litre)')
+    axs[1].set_ylabel('mass (kg)')
+    axs[1].set_title('extensive: proportional to size', fontsize=10)
+    axs[1].legend(frameon=False, fontsize=8)
+    plt.tight_layout()
+    save('PP-1-mixture')
+
+
+# ===================================================================== Gauge theory intro
+@fig('GA-1-potential')
+def ga_potential():
+    x = np.linspace(-2, 2, 300)
+    V = 1.0 / (1 + x ** 2)
+    f, axs = plt.subplots(1, 2, figsize=(7.0, 2.9))
+    axs[0].plot(x, V, color=BLUE, lw=2, label='V(x)')
+    axs[0].plot(x, V + 0.6, color=RED, lw=2, ls='--', label='V(x) + C')
+    axs[0].set_xlabel('x')
+    axs[0].set_ylabel('potential')
+    axs[0].legend(frameon=False, fontsize=8)
+    E = 2 * x / (1 + x ** 2) ** 2
+    axs[1].plot(x, E, color=INK, lw=2.5, label='E = -dV/dx (both)')
+    axs[1].plot(x, E, color=RED, lw=1, ls='--')
+    axs[1].set_xlabel('x')
+    axs[1].set_ylabel('field')
+    axs[1].legend(frameon=False, fontsize=8)
+    plt.tight_layout()
+    save('GA-1-potential')
+
+
+@fig('GA-2-ab')
+def ga_ab():
+    ax = blank(5.6, 3.2)
+    ax.plot([0], [0], 'o', color=INK)
+    ax.text(-0.15, -0.35, 'source', fontsize=9)
+    ax.plot([1.5, 1.5], [-1.5, -0.45], color=INK, lw=3)
+    ax.plot([1.5, 1.5], [-0.25, 0.25], color=INK, lw=3)
+    ax.plot([1.5, 1.5], [0.45, 1.5], color=INK, lw=3)
+    ax.add_patch(Circle((2.3, 0), 0.22, fc=BLUE, ec=INK))
+    ax.text(2.3, -0.5, 'solenoid\nB inside only', ha='center', fontsize=8, color=BLUE)
+    tt = np.linspace(0, 1, 50)
+    for sgn, col in ((1, RED), (-1, GREEN)):
+        xs = 1.5 + 2.2 * tt
+        ys = sgn * (0.35 + 0.25 * np.sin(np.pi * tt))
+        ax.plot(np.r_[0, xs, 4.3], np.r_[0, ys, 0], color=col, lw=1.6)
+    ax.plot([4.3, 4.3], [-1.4, 1.4], color=INK, lw=2)
+    ax.text(4.4, 0.9, 'screen:\nfringes shift', fontsize=8)
+    ax.set_xlim(-0.4, 5.4)
+    ax.set_ylim(-1.6, 1.6)
+    save('GA-2-ab')
+
+
+# ===================================================================== Glass
+@fig('GL-1-float')
+def gl_float():
+    ax = blank(7.0, 2.4)
+    ax.add_patch(Rectangle((0, 0.3), 1.6, 1.1, fc='#f3c9a8', ec=INK))
+    ax.text(0.8, 0.85, 'furnace\n~1500 C', ha='center', fontsize=8)
+    ax.add_patch(Rectangle((1.6, 0.3), 2.6, 0.35, fc='#c0c0c0', ec=INK))
+    ax.text(2.9, 0.42, 'molten tin bath (N2 + H2 above)', ha='center', fontsize=7)
+    ax.add_patch(Rectangle((1.6, 0.65), 2.6, 0.08, fc='#7fb3d5', ec=INK))
+    ax.text(1.75, 0.9, '1100 C', fontsize=7)
+    ax.text(3.75, 0.9, '600 C', fontsize=7)
+    ax.add_patch(Rectangle((4.2, 0.3), 1.8, 0.9, fc='#f7e3b5', ec=INK))
+    ax.text(5.1, 0.75, 'annealing lehr', ha='center', fontsize=8)
+    ax.add_patch(Rectangle((6.0, 0.5), 0.8, 0.12, fc='#7fb3d5', ec=INK))
+    ax.text(6.4, 0.25, 'cutting', ha='center', fontsize=8)
+    arrow(ax, (4.25, 1.35), (5.95, 1.35), c=INK)
+    ax.text(5.1, 1.45, 'ribbon moves', ha='center', fontsize=8)
+    ax.set_xlim(-0.1, 7.0)
+    ax.set_ylim(0, 1.8)
+    save('GL-1-float')
+
+
+@fig('GL-2-viscosity')
+def gl_viscosity():
+    A, B, T0 = -2.585, 4215.0, 263.0
+    T = np.linspace(450, 1450, 400)
+    lg = A + B / (T - T0)
+    f, ax = plt.subplots(figsize=(5.6, 3.4))
+    ax.plot(T, lg, color=BLUE, lw=2)
+    for val, name in ((4, 'working point'), (7.6, 'softening point'), (13, 'annealing point'), (14.5, 'strain point')):
+        Tp = T0 + B / (val - A)
+        ax.plot([Tp], [val], 'o', color=RED)
+        ax.text(Tp + 15, val + 0.3, f'{name}: {Tp:.0f} C', fontsize=8)
+    ax.set_xlabel('temperature (C)')
+    ax.set_ylabel(r'$\log_{10}\eta$ (poise)')
+    save('GL-2-viscosity')
+
+
+@fig('GL-3-expansion')
+def gl_expansion():
+    names = ['fused quartz', 'LAS glass-ceramic', 'borosilicate', 'soda-lime']
+    vals = [0.55, 0.0, 3.3, 9.0]
+    f, ax = plt.subplots(figsize=(5.4, 2.6))
+    ax.barh(range(4), vals, color=[BLUE, GREEN, ORANGE, RED])
+    for i2, v in enumerate(vals):
+        ax.text(v + 0.15, i2, f'{v:g}', va='center', fontsize=9)
+    ax.set_yticks(range(4))
+    ax.set_yticklabels(names)
+    ax.set_xlabel(r'thermal expansion ($10^{-6}$/K)')
+    save('GL-3-expansion')
+
+
+@fig('GL-4-glassceramic')
+def gl_glassceramic():
+    x = np.linspace(0, 1, 200)   # crystalline fraction
+    a_glass, a_cryst = 4.0, -6.0  # 1e-6/K, illustrative rule of mixtures
+    a = (1 - x) * a_glass + x * a_cryst
+    f, ax = plt.subplots(figsize=(5.2, 3.0))
+    ax.plot(x * 100, a, color=BLUE, lw=2)
+    ax.axhline(0, color=GREY, ls=':')
+    x0 = a_glass / (a_glass - a_cryst)
+    ax.plot([x0 * 100], [0], 'o', color=RED)
+    ax.text(x0 * 100 + 2, 0.5, f'zero expansion at {x0*100:.0f}% crystal', fontsize=8, color=RED)
+    ax.set_xlabel('crystalline fraction (%)')
+    ax.set_ylabel(r'expansion ($10^{-6}$/K, schematic)')
+    save('GL-4-glassceramic')
+
+
+@fig('GL-5-tempered')
+def gl_tempered():
+    z = np.linspace(-1, 1, 200)   # position across thickness
+    sig = 50 - 150 * z ** 2   # tension positive: core in tension, surfaces in compression; integral = 0
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    ax.plot(z, sig, color=BLUE, lw=2)
+    ax.axhline(0, color=GREY, lw=0.8)
+    ax.fill_between(z, sig, 0, where=sig < 0, color=BLUE, alpha=0.15)
+    ax.fill_between(z, sig, 0, where=sig > 0, color=RED, alpha=0.15)
+    ax.text(0, 15, 'tension (core)', ha='center', color=RED, fontsize=9)
+    ax.text(-0.98, -60, 'compression\n(surface)', color=BLUE, fontsize=9)
+    ax.text(0.62, -60, 'compression\n(surface)', color=BLUE, fontsize=9)
+    ax.set_xlabel('position across the thickness (surface = -1, +1)')
+    ax.set_ylabel('residual stress (MPa, schematic)')
+    save('GL-5-tempered')
+
+
+@fig('GL-6-roman')
+def gl_roman():
+    f, ax = plt.subplots(figsize=(6.2, 2.2))
+    events = [(-50, 'glassblowing\ninvented'), (-27, 'Augustus'), (70, 'colourless\nglass dominant'),
+              (100, 'peak\nproduction'), (330, 'Constantinople'), (350, 'gold glass\nroundels')]
+    ax.axhline(0, color=INK)
+    for i2, (yr, lab) in enumerate(events):
+        ax.plot([yr], [0], 'o', color=BLUE)
+        ax.text(yr, 0.15 if i2 % 2 == 0 else -0.5, lab, ha='center', fontsize=8)
+    ax.set_ylim(-0.7, 0.6)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlabel('year (negative = BC)')
+    save('GL-6-roman')
+
+
+@fig('LU-1-timeline')
+def lu_timeline():
+    f, ax = plt.subplots(figsize=(6.2, 2.0))
+    events = [(2015, 'spin-off\nfrom JDSU'), (2018, 'Oclaro'), (2022, 'NeoPhotonics'), (2023, 'Cloud Light'),
+              (2026, 'S&P 500,\nNasdaq-100')]
+    ax.axhline(0, color=INK)
+    for i2, (yr, lab) in enumerate(events):
+        ax.plot([yr], [0], 'o', color=BLUE)
+        ax.text(yr, 0.15 if i2 % 2 == 0 else -0.55, lab, ha='center', fontsize=8)
+    ax.set_ylim(-0.7, 0.6)
+    ax.set_xlim(2014, 2027)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    save('LU-1-timeline')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
