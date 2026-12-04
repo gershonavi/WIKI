@@ -1788,6 +1788,75 @@ def aos_molarvolume():
     save('AOS-3-molarvolume')
 
 
+# ===================================================================== Angular displacement
+def _rx(t):
+    return np.array([[1, 0, 0], [0, np.cos(t), -np.sin(t)], [0, np.sin(t), np.cos(t)]])
+
+
+def _ry(t):
+    return np.array([[np.cos(t), 0, np.sin(t)], [0, 1, 0], [-np.sin(t), 0, np.cos(t)]])
+
+
+@fig('ANG-1-radian')
+def ang_radian():
+    ax = blank(4.6, 3.8)
+    th = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(th), np.sin(th), color=GREY, lw=1)
+    t1 = 1.0
+    ax.plot([0, 1], [0, 0], color=INK, lw=1.5)
+    ax.plot([0, np.cos(t1)], [0, np.sin(t1)], color=INK, lw=1.5)
+    a = np.linspace(0, t1, 60)
+    ax.plot(np.cos(a), np.sin(a), color=RED, lw=3)
+    ax.plot(0.25 * np.cos(a), 0.25 * np.sin(a), color=BLUE, lw=1.4)
+    ax.text(0.3, 0.12, r'$\theta$', color=BLUE, fontsize=13)
+    ax.text(1.02 * np.cos(0.5) + 0.05, 1.02 * np.sin(0.5), r'$s = r\theta$', color=RED, fontsize=12)
+    ax.text(0.45, -0.12, r'$r$', fontsize=12)
+    ax.text(-1.0, -1.35, r'$\theta = 1$ rad when the arc $s$ equals the radius $r$' + '\n'
+            + r'full turn: $s = 2\pi r$, so $\theta = 2\pi$ rad $= 360^\circ$', fontsize=9)
+    ax.set_xlim(-1.2, 1.6)
+    ax.set_ylim(-1.55, 1.2)
+    save('ANG-1-radian')
+
+
+@fig('ANG-2-noncommute')
+def ang_noncommute():
+    from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+    # a flat "book": 2 x 1.4 x 0.3, with the spine coloured
+    X = np.array([[x, y, z] for x in (-1, 1) for y in (-0.7, 0.7) for z in (-0.15, 0.15)])
+    faces = [(0, 1, 3, 2), (4, 5, 7, 6), (0, 1, 5, 4), (2, 3, 7, 6), (0, 2, 6, 4), (1, 3, 7, 5)]
+    cols = ['#c9d6e3', '#c9d6e3', '#f2cc8f', '#f2cc8f', RED, '#9be3a6']
+    seqs = [('start', np.eye(3)), ('x 90', _rx(np.pi / 2)), ('then y 90', _ry(np.pi / 2) @ _rx(np.pi / 2)),
+            ('start', np.eye(3)), ('y 90', _ry(np.pi / 2)), ('then x 90', _rx(np.pi / 2) @ _ry(np.pi / 2))]
+    f = plt.figure(figsize=(7.2, 4.6))
+    for k, (lab, Rm) in enumerate(seqs):
+        ax = f.add_subplot(2, 3, k + 1, projection='3d')
+        P = X @ Rm.T
+        ax.add_collection3d(Poly3DCollection([[P[i] for i in fc] for fc in faces], facecolors=cols,
+                                             edgecolors=INK, linewidths=0.6, alpha=0.95))
+        for v, c in zip(np.eye(3), (RED, GREEN, BLUE)):
+            ax.plot([0, 1.4 * v[0]], [0, 1.4 * v[1]], [0, 1.4 * v[2]], color=c, lw=0.8)
+        ax.set_xlim(-1.2, 1.2); ax.set_ylim(-1.2, 1.2); ax.set_zlim(-1.2, 1.2)
+        ax.set_xticks([]); ax.set_yticks([]); ax.set_zticks([])
+        ax.set_title(lab, fontsize=9)
+        ax.view_init(22, 35)
+    f.text(0.02, 0.73, 'x then y', fontsize=9, rotation=90)
+    f.text(0.02, 0.27, 'y then x', fontsize=9, rotation=90)
+    save('ANG-2-noncommute')
+
+
+@fig('ANG-3-commutator')
+def ang_commutator():
+    t = np.logspace(-3, 0, 60)
+    err = [np.linalg.norm(_rx(a) @ _ry(a) - _ry(a) @ _rx(a)) for a in t]
+    f, ax = plt.subplots(figsize=(5.0, 3.2))
+    ax.loglog(t, err, color=BLUE, lw=2, label=r'$\|R_xR_y - R_yR_x\|$')
+    ax.loglog(t, np.sqrt(2) * t ** 2, color=RED, ls='--', label=r'$\sqrt{2}\,\theta^2$ (slope 2)')
+    ax.set_xlabel(r'rotation angle $\theta$ (rad)')
+    ax.set_ylabel('difference of the two orders')
+    ax.legend(fontsize=8.5)
+    save('ANG-3-commutator')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
