@@ -2451,6 +2451,89 @@ def brn_onev():
     save('BRN-3-oneoverv')
 
 
+# ===================================================================== Baryon asymmetry
+@fig('BAS-1-sakharov')
+def bas_sakharov():
+    ax = blank(6.4, 3.0)
+    boxes = [('1. baryon number\nviolation', 'B changes', BLUE),
+             ('2. C and CP\nviolation', 'matter and antimatter\nprocesses at different rates', RED),
+             ('3. departure from\nthermal equilibrium', 'reactions slower than\nthe expansion', GREEN)]
+    for i, (t, sub, col) in enumerate(boxes):
+        x = i * 2.2
+        ax.add_patch(Rectangle((x, 0.3), 1.9, 1.1, fc='white', ec=col, lw=2))
+        ax.text(x + 0.95, 0.85, t, ha='center', va='center', fontsize=9.5, color=col)
+        ax.text(x + 0.95, -0.15, sub, ha='center', va='center', fontsize=8, color=INK)
+    ax.text(3.2, 1.75, 'Sakharov (1967): all three are necessary', ha='center', fontsize=10)
+    ax.set_xlim(-0.2, 6.6)
+    ax.set_ylim(-0.6, 2.0)
+    save('BAS-1-sakharov')
+
+
+@fig('BAS-2-annihilation')
+def bas_annih():
+    f, axs = plt.subplots(1, 2, figsize=(6.4, 3.0))
+    ax = axs[0]
+    ax.bar([0, 1], [1e9 + 1, 1e9], color=[BLUE, RED], width=0.6)
+    ax.set_xticks([0, 1])
+    ax.set_xticklabels(['quarks', 'antiquarks'])
+    ax.set_ylim(0, 1.25e9)
+    ax.set_title('early universe', fontsize=10)
+    ax.text(0, 1.05e9, '1 000 000 001', ha='center', fontsize=8.5)
+    ax.text(1, 1.05e9, '1 000 000 000', ha='center', fontsize=8.5)
+    ax.set_yticks([])
+    ax = axs[1]
+    ax.bar([0, 1, 2], [1, 0, 2e9], color=[BLUE, RED, ORANGE], width=0.6)
+    ax.set_yscale('log')
+    ax.set_ylim(0.5, 1e10)
+    ax.set_xticks([0, 1, 2])
+    ax.set_xticklabels(['quarks', 'antiquarks', 'photons'])
+    ax.set_title('after annihilation (log scale)', fontsize=10)
+    ax.text(0, 1.6, '1', ha='center', fontsize=9)
+    ax.text(1, 1.6, '0', ha='center', fontsize=9)
+    ax.text(2, 3e9, r'$\sim 2\times10^9$', ha='center', fontsize=9)
+    f.tight_layout()
+    save('BAS-2-annihilation')
+
+
+@fig('BAS-3-planck')
+def bas_planck():
+    x = np.linspace(0.001, 12, 400)
+    y = x ** 2 / np.expm1(x)
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    ax.plot(x, y, color=BLUE, lw=2)
+    ax.fill_between(x, y, color=BLUE, alpha=0.15)
+    ax.text(4.2, 0.45, r'$\int_0^\infty \frac{x^2}{e^x-1}dx = 2\zeta(3) \approx 2.404$', fontsize=10)
+    ax.axvline(x[np.argmax(y)], color=GREY, ls=':', lw=1)
+    ax.text(1.75, 0.05, r'peak at $x\approx1.59$', fontsize=8, color=GREY)
+    ax.set_xlabel(r'$x = E/k_BT$')
+    ax.set_ylabel('photons per unit $x$ (arbitrary)')
+    save('BAS-3-planck')
+
+
+@fig('BAS-4-gstar')
+def bas_gstar():
+    # simplified Standard-Model step function for the effective number of relativistic degrees of freedom
+    edges = [1e5, 170, 80, 4.2, 1.5, 0.15, 0.10, 0.0005, 1e-5]
+    vals = [106.75, 96.25, 86.25, 72.25, 61.75, 17.25, 10.75, 3.36]
+    f, ax = plt.subplots(figsize=(5.6, 3.3))
+    for i, v in enumerate(vals):
+        ax.hlines(v, edges[i + 1], edges[i], color=BLUE, lw=2)
+        if i + 1 < len(vals):
+            ax.vlines(edges[i + 1], vals[i + 1], v, color=BLUE, lw=1, ls=':')
+    ax.set_xscale('log')
+    ax.set_yscale('log')
+    ax.invert_xaxis()
+    ax.set_xlim(1e4, 1e-5)
+    ax.set_ylim(2, 200)
+    ax.set_xlabel('temperature $k_BT$ (GeV) — time runs to the right')
+    ax.set_ylabel(r'$g_*(T)$')
+    ax.text(3e3, 120, '106.75: all Standard Model particles', fontsize=8)
+    ax.text(0.09, 25, 'QCD transition:\nquarks and gluons\nbind into hadrons', fontsize=8)
+    ax.text(3e-4, 4.0, r'3.36 today ($g_{*s}=3.91$)', fontsize=8)
+    ax.text(5e-3, 12.5, r'10.75: $\gamma$, $e^\pm$, 3 $\nu$', fontsize=8)
+    save('BAS-4-gstar')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
