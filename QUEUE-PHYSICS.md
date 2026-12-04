@@ -64,7 +64,7 @@
 ### מושגים ותופעות (339)
 
 - [x] 2011 OPERA faster-than-light neutrino anomaly
-- [ ] Absolute space and time
+- [x] Absolute space and time
 - [ ] Absorption band
 - [ ] Acoustic resonance
 - [ ] AdS/CFT correspondence
