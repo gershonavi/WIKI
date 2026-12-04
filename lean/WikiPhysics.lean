@@ -10,6 +10,7 @@ import WikiPhysics.Glass
 import WikiPhysics.InertialFrame
 import WikiPhysics.Mesons
 import WikiPhysics.Neutron
+import WikiPhysics.Outline
 import WikiPhysics.PhysicalProperty
 import WikiPhysics.Symmetry
 import WikiPhysics.Thermodynamics

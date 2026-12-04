@@ -29,3 +29,4 @@
 - [ ] 24. List of mesons, טבלת הסיכום — η₁(1855) מופיע עם 0⁺(2⁻⁺): הכתב התחתי 1 בשם מציין J = 1, והחלקיק (BESIII, 2022) הוא מזון אקזוטי בעל J^PC = 1⁻⁺. תיקון: 0⁺(1⁻⁺).
 - [ ] 25. List of mesons, טבלת הסיכום — "K*₀(2045) ½(4⁺)": הכתב התחתי צריך להיות J, כלומר K*₄(2045). תיקון: "K TR * BR 4 (2045)".
 - [ ] 26. List of mesons, טבלת הסיכום, מזונים תחתיים — מופיעים "B₁(5721)⁰ ½(1⁺)" ו-"B*₁(5721)⁰ ½(2⁺)": השני הוא B*₂(5747)⁰ (J^P = 2⁺) לפי PDG. תיקון השם והמסה.
+- [ ] 27. Outline of physics, פרק Branches — "Stellar astronomy – natural science that deals with the study of celestial objects (such as stars, planets, comets, nebulae, star clusters, and galaxies)...": זו ההגדרה של אסטרונומיה כולה (היא מופיעה כמעט מילה במילה שורות ספורות קודם, תחת Astronomy). אסטרונומיה כוכבית עוסקת בכוכבים: מבנה, אבולוציה, ספקטרום והתפלגות. תיקון: "Stellar astronomy – the study of stars: their structure, evolution, spectra and distribution."
