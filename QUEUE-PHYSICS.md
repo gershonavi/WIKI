@@ -74,7 +74,7 @@
 - [x] Applications of quantum mechanics
 - [x] Applied mechanics
 - [x] Astronomia nova
-- [ ] Astronomical spectroscopy
+- [x] Astronomical spectroscopy
 - [ ] Atomic Age
 - [=] Atomic force microscopy (מיקרוסקופ כוח אטומי)
 - [ ] Atomic units
