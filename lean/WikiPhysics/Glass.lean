@@ -1,0 +1,72 @@
+import WikiPhysics.Basic
+
+/-!
+# קוורץ מותך, זכוכית סודה-סיד (Fused quartz, soda–lime glass)
+-/
+
+namespace WikiPhysics.Glass
+
+/-! ## Fused quartz: elastic constants
+
+Lamé constants λ = 15.87 GPa, μ = 31.26 GPa. Isotropic elasticity gives
+ν = λ / (2(λ + μ)), K = λ + 2μ/3, E = μ (3λ + 2μ) / (λ + μ). -/
+
+def lam : ℝ := 15.87
+def mu : ℝ := 31.26
+
+/-- Poisson's ratio ≈ 0.168, matching the tabulated 0.17. -/
+theorem poisson : 0.168 < lam / (2 * (lam + mu)) ∧ lam / (2 * (lam + mu)) < 0.169 := by
+  unfold lam mu; constructor <;> norm_num
+
+/-- Bulk modulus ≈ 36.7 GPa, matching the tabulated "about 37". -/
+theorem bulk : 36.7 < lam + 2 * mu / 3 ∧ lam + 2 * mu / 3 < 36.8 := by
+  unfold lam mu; constructor <;> norm_num
+
+/-- Young's modulus from the Lamé constants is ≈ 73.0 GPa, about 2 % above the tabulated
+71.7 GPa: the two rows of the table come from slightly different samples. -/
+theorem young : 73.0 < mu * (3 * lam + 2 * mu) / (lam + mu) ∧
+    mu * (3 * lam + 2 * mu) / (lam + mu) < 73.1 := by
+  unfold lam mu; constructor <;> norm_num
+
+/-- Thermal expansion: soda–lime (9 × 10⁻⁶/K) expands about 16 times as much as fused
+quartz (5.5 × 10⁻⁷/K). -/
+theorem expansion_ratio : 16 < (9e-6 : ℝ) / 5.5e-7 ∧ (9e-6 : ℝ) / 5.5e-7 < 17 := by
+  constructor <;> norm_num
+
+/-! ## Soda–lime glass: Vogel–Fulcher–Tammann viscosity
+
+log₁₀ η = A + B / (T − T₀), η in poise, T in °C; flat glass A = −2.585, B = 4215, T₀ = 263. -/
+
+def A : ℝ := -2.585
+def B : ℝ := 4215
+def T0 : ℝ := 263
+
+def logEta (T : ℝ) : ℝ := A + B / (T - T0)
+
+/-- Working range: η ≈ 10⁴ poise near 900 °C. -/
+theorem working_point : 4 < logEta 900 ∧ logEta 900 < 4.1 := by
+  unfold logEta A B T0; constructor <;> norm_num
+
+/-- The softening point (η = 10^7.6 poise) is at T₀ + B/(7.6 − A) ≈ 677 °C. -/
+theorem softening_point : logEta (T0 + B / (7.6 - A)) = 7.6 := by
+  unfold logEta A B T0; norm_num
+
+/-- The annealing point (η = 10¹³ poise) is at ≈ 533 °C. -/
+theorem annealing_point : 533 < T0 + B / (13 - A) ∧ T0 + B / (13 - A) < 534 := by
+  unfold A B T0; constructor <;> norm_num
+
+/-- Apparent activation energy E(T) = ln 10 · R · B · T_K² / (T − T₀)². Its
+temperature-dependent factor T_K² / (T − T₀)² is larger at 600 °C than at 1400 °C, so the
+activation energy *decreases* with temperature (correction no. 14). -/
+theorem activation_energy_decreases :
+    (1673.15 : ℝ) ^ 2 / (1400 - 263) ^ 2 < (873.15 : ℝ) ^ 2 / (600 - 263) ^ 2 := by
+  norm_num
+
+/-- Container-glass composition sums to about 100 %. -/
+theorem container_sum :
+    (74 : ℝ) + 13 + 10.5 + 0.2 + 1.3 + 0.3 + 0.04 + 0.01 = 99.35 := by norm_num
+
+/-- Chemical strengthening bath: 450 °C = 842 °F. -/
+theorem bath_F : 1.8 * (450 : ℝ) + 32 = 842 := by norm_num
+
+end WikiPhysics.Glass
