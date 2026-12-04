@@ -65,4 +65,14 @@ theorem theory_vs_experiment : |lam_theory - lam_exp| ≤ 0.05e-10 := by
   rw [abs_le]
   constructor <;> linarith
 
+/-- The surface-grating condition and Bragg's law agree: planes tilted by θ/2 with spacing
+d' = d sin(θ/2), glancing angle φ = π/2 − θ/2, give 2 d' sin φ = d sin θ. -/
+theorem bragg_equals_grating (d θ : ℝ) :
+    2 * (d * Real.sin (θ / 2)) * Real.sin (Real.pi / 2 - θ / 2) = d * Real.sin θ := by
+  rw [Real.sin_pi_div_two_sub]
+  have h2 := Real.sin_two_mul (θ / 2)
+  rw [show 2 * (θ / 2) = θ by ring] at h2
+  rw [h2]
+  ring
+
 end WikiPhysics.DavissonGermer
