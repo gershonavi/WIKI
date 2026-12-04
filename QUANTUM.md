@@ -282,7 +282,7 @@
 
 ### רקע מתמטי מ15: חישוב וסיבוכיות
 
-שיעור מ15: חישוב וסיבוכיות (בכתיבה)
+**[שיעור מ15: חישוב וסיבוכיות](course/QM15-%D7%97%D7%99%D7%A9%D7%95%D7%91-%D7%95%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA.md)**
 
 ערכים: [מכונת טיורינג](https://he.wikipedia.org/wiki/%D7%9E%D7%9B%D7%95%D7%A0%D7%AA_%D7%98%D7%99%D7%95%D7%A8%D7%99%D7%A0%D7%92) ↗ · [סיבוכיות](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA) ↗ · [P (סיבוכיות)](https://he.wikipedia.org/wiki/P_%28%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA%29) ↗ · [NP (סיבוכיות)](https://he.wikipedia.org/wiki/NP_%28%D7%A1%D7%99%D7%91%D7%95%D7%9B%D7%99%D7%95%D7%AA%29) ↗ · [BQP](https://he.wikipedia.org/wiki/BQP) ↗ · [שבר משולב](https://he.wikipedia.org/wiki/%D7%A9%D7%91%D7%A8_%D7%9E%D7%A9%D7%95%D7%9C%D7%91) ↗
 
