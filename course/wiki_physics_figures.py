@@ -2057,6 +2057,128 @@ def apm_buckling():
     save('APM-3-buckling')
 
 
+# ===================================================================== Astronomia nova
+def _kepler_nu(M, e):
+    E = M.copy()
+    for _ in range(60):
+        E = M + e * np.sin(E)
+    nu = 2 * np.arctan2(np.sqrt(1 + e) * np.sin(E / 2), np.sqrt(1 - e) * np.cos(E / 2))
+    return E, nu
+
+
+def _equant_lon(M, e):
+    B, C = np.array([-e, 0.0]), np.array([-2 * e, 0.0])
+    out = np.zeros_like(M)
+    for i2, m in enumerate(M):
+        d = np.array([np.cos(m), np.sin(m)])
+        f_ = C - B
+        b = 2 * f_ @ d
+        c_ = f_ @ f_ - 1
+        s_ = (-b + np.sqrt(b * b - 4 * c_)) / 2
+        P = C + s_ * d
+        out[i2] = np.arctan2(P[1], P[0])
+    return out
+
+
+@fig('ANV-1-equant')
+def anv_equant():
+    ax = blank(5.0, 4.2)
+    e = 0.25                      # exaggerated
+    A, B, C = np.array([0, 0]), np.array([-e, 0]), np.array([-2 * e, 0])
+    th = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(B[0] + np.cos(th), B[1] + np.sin(th), color=GREY)
+    ax.plot([-1.3, 0.8], [0, 0], color=INK, lw=0.8)
+    m = np.radians(60)
+    d = np.array([np.cos(m), np.sin(m)])
+    f_ = C - B
+    s_ = (-(2 * f_ @ d) + np.sqrt((2 * f_ @ d) ** 2 - 4 * (f_ @ f_ - 1))) / 2
+    G = C + s_ * d
+    for P_, lab, col, dy in [(A, 'A sun', ORANGE, -0.16), (B, 'B centre', INK, 0.08), (C, 'C equant', BLUE, -0.16)]:
+        ax.plot(*P_, 'o', color=col)
+        ax.text(P_[0], P_[1] + dy, lab, fontsize=8, ha='center', color=col)
+    ax.plot(*G, 'o', color=RED, ms=8)
+    ax.text(G[0] + 0.05, G[1] + 0.05, 'G Mars', color=RED, fontsize=9)
+    ax.plot([C[0], G[0]], [C[1], G[1]], color=BLUE, lw=1.2)
+    ax.plot([A[0], G[0]], [A[1], G[1]], color=ORANGE, lw=1.2)
+    ax.text(0.78, 0.05, 'H', fontsize=9)
+    ax.text(-1.33, 0.05, 'I', fontsize=9)
+    ax.text(-0.95, 0.3, 'mean anomaly\n(uniform in time)', color=BLUE, fontsize=8)
+    ax.text(0.25, 0.42, 'true\nanomaly', color=ORANGE, fontsize=8)
+    ax.text(-1.25, -1.3, 'bisected eccentricity: AB = BC', fontsize=9)
+    ax.set_xlim(-1.4, 1.0)
+    ax.set_ylim(-1.4, 1.15)
+    save('ANV-1-equant')
+
+
+@fig('ANV-2-eightminutes')
+def anv_eight():
+    e = 0.0934
+    M = np.linspace(0, 2 * np.pi, 721)
+    E, nu = _kepler_nu(M, e)
+    lon = _equant_lon(M, e)
+    diff = np.angle(np.exp(1j * (lon - nu))) * 180 / np.pi * 60
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(np.degrees(M), diff, color=RED, lw=2)
+    ax.axhspan(-2, 2, color=GREEN, alpha=0.2)
+    ax.text(10, 2.4, "Tycho's accuracy, about 2'", color=GREEN, fontsize=8.5)
+    ax.set_xlabel('mean anomaly (degrees from perihelion)')
+    ax.set_ylabel('circle + equant minus ellipse (arcmin)')
+    ax.set_xlim(0, 360)
+    ax.set_xticks([0, 90, 180, 270, 360])
+    ax.text(200, 6.5, 'up to about 8-9 arcmin', color=RED, fontsize=9)
+    save('ANV-2-eightminutes')
+
+
+@fig('ANV-3-keplereq')
+def anv_keplereq():
+    ax = blank(5.4, 4.0)
+    a, e = 1.0, 0.6               # exaggerated to show the construction
+    b = a * np.sqrt(1 - e ** 2)
+    th = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(a * np.cos(th), a * np.sin(th), color=GREY, lw=1)
+    ax.plot(a * np.cos(th), b * np.sin(th), color=BLUE, lw=2)
+    F = np.array([a * e, 0])
+    E = np.radians(70)
+    Q = np.array([a * np.cos(E), a * np.sin(E)])
+    P = np.array([a * np.cos(E), b * np.sin(E)])
+    tt = np.linspace(0, E, 50)
+    sector = np.vstack([[F], np.column_stack([a * np.cos(tt), b * np.sin(tt)])])
+    ax.fill(sector[:, 0], sector[:, 1], color=ORANGE, alpha=0.35)
+    ax.plot([0, Q[0]], [0, Q[1]], color=GREY, ls='--')
+    ax.plot([Q[0], Q[0]], [Q[1], 0], color=GREY, ls=':')
+    ax.plot([F[0], P[0]], [F[1], P[1]], color=RED)
+    ax.plot(*F, 'o', color=ORANGE, ms=9)
+    ax.plot(0, 0, 'k+', ms=10)
+    ax.plot(*P, 'o', color=RED)
+    ax.plot(*Q, 'o', color=GREY)
+    ax.add_patch(Arc((0, 0), 0.5, 0.5, theta1=0, theta2=70, color=INK))
+    ax.text(0.2, 0.1, 'E', fontsize=11)
+    ax.text(F[0] + 0.05, -0.15, 'sun (focus)', fontsize=8.5)
+    ax.text(P[0] + 0.04, P[1] - 0.02, 'planet', color=RED, fontsize=8.5)
+    ax.text(Q[0] + 0.04, Q[1] + 0.02, 'auxiliary circle', color=GREY, fontsize=8)
+    ax.text(-1.05, -1.2, r'swept area $\propto$ time:  $M = E - e\sin E$', fontsize=10)
+    ax.set_xlim(-1.15, 1.25)
+    ax.set_ylim(-1.3, 1.15)
+    save('ANV-3-keplereq')
+
+
+@fig('ANV-4-thirdlaw')
+def anv_third():
+    pl = [('Mercury', 0.387, 0.241), ('Venus', 0.723, 0.615), ('Earth', 1.0, 1.0), ('Mars', 1.524, 1.881),
+          ('Jupiter', 5.203, 11.86), ('Saturn', 9.537, 29.46)]
+    f, ax = plt.subplots(figsize=(5.0, 3.4))
+    a = np.array([p[1] for p in pl]); T = np.array([p[2] for p in pl])
+    x = np.logspace(-0.6, 1.1, 50)
+    ax.loglog(x, x ** 1.5, color=BLUE, lw=1.4, label=r'$T = a^{3/2}$')
+    ax.loglog(a, T, 'o', color=RED)
+    for name, ai, Ti in pl:
+        ax.text(ai * 1.1, Ti * 0.8, name, fontsize=8)
+    ax.set_xlabel('semi-major axis a (AU)')
+    ax.set_ylabel('period T (years)')
+    ax.legend(fontsize=9)
+    save('ANV-4-thirdlaw')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
