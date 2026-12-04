@@ -78,6 +78,18 @@ theorem gmo_pseudoscalar :
       4 * mK ^ 2 - (mPi ^ 2 + 3 * mEta ^ 2) < 0.07 * (mPi ^ 2 + 3 * mEta ^ 2) := by
   unfold mK mPi mEta; constructor <;> norm_num
 
+/-! ## K_L–K_S mass difference
+
+Δm_K = 0.5293 × 10¹⁰ ħ s⁻¹ (PDG). In MeV: Δm_K c² = 0.5293 × 10¹⁰ × 6.582119569 × 10⁻²² MeV
+≈ 3.484 × 10⁻¹² MeV (correction no. 23). -/
+theorem kaon_mass_difference :
+    3.48e-12 < (0.5293e10 : ℝ) * hbar_MeVs ∧ (0.5293e10 : ℝ) * hbar_MeVs < 3.49e-12 := by
+  unfold hbar_MeVs; constructor <;> norm_num
+
+/-! ## Yukawa: range of a force carried by mass m is ħ/(mc); for R = 1.4 fm, mc² ≈ 141 MeV -/
+theorem yukawa_mass : 140 < (197.327 : ℝ) / 1.4 ∧ (197.327 : ℝ) / 1.4 < 141 := by
+  constructor <;> norm_num
+
 /-! ## Quark charges of the mesons -/
 
 theorem pi_plus_charge : (2 / 3 : ℚ) + 1 / 3 = 1 := by norm_num   -- u d̄
