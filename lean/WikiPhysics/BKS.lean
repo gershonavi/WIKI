@@ -52,7 +52,7 @@ theorem compton_wavelength :
   · rw [div_lt_iff₀ hpos]; unfold h c; nlinarith
 
 /-- The largest shift (back-scattering, θ = 180°) is twice that: about 4.85 pm. -/
-theorem max_shift : 4.852 < 2 * 2.42631 ∧ (2 * 2.42632 : ℝ) < 4.853 := by
+theorem max_shift : (4.852 : ℝ) < 2 * 2.42631 ∧ (2 * 2.42632 : ℝ) < 4.853 := by
   constructor <;> norm_num
 
 /-- `m_e c² ≈ 511 keV`: X-rays of 17.5 keV (Mo Kα, a typical source of the time) have
