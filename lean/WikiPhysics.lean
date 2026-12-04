@@ -1,4 +1,5 @@
 import WikiPhysics.AbsoluteSpace
+import WikiPhysics.AbsorptionBand
 import WikiPhysics.Atmosphere
 import WikiPhysics.BackgroundRadiation
 import WikiPhysics.Baryons

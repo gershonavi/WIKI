@@ -1444,6 +1444,107 @@ def ast_foucault():
     save('AST-4-foucault')
 
 
+# ===================================================================== Absorption band
+@fig('ABS-1-atmbands')
+def abs_atmbands():
+    rows = [('O$_2$', [(67, 100, 'Hopfield'), (101.9, 130, 'diffuse'), (135, 176, 'Schumann-Runge cont.'),
+                        (176, 192.6, 'S-R bands'), (240, 260, 'Herzberg'), (538, 771, 'atmospheric (A, B, ...)'),
+                        (990, 1010, '')]),
+            ('O$_3$', [(200, 300, 'Hartley'), (320, 360, 'Huggins'), (375, 650, 'Chappuis')]),
+            ('N$_2$', [(140, 170, 'Lyman-Birge-Hopfield')])]
+    cols = {'O$_2$': BLUE, 'O$_3$': GREEN, 'N$_2$': ORANGE}
+    f, ax = plt.subplots(figsize=(7.4, 2.8))
+    for i2, (gas, bands) in enumerate(rows):
+        y = len(rows) - i2
+        for k, (a, b, lab) in enumerate(bands):
+            ax.add_patch(Rectangle((a, y - 0.3), b - a, 0.6, fc=cols[gas], alpha=0.7, ec='white'))
+            if lab:
+                ax.text(np.sqrt(a * b), y + (0.38 if (k % 2 == 0 or lab.startswith('atmos')) else -0.55), lab, ha='center', fontsize=7)
+        ax.text(55, y, gas, va='center', ha='right', fontsize=11)
+    ax.axvspan(380, 750, color='#fff3b0', zorder=0)
+    ax.text(530, 0.05, 'visible', ha='center', fontsize=8)
+    ax.set_xscale('log')
+    ax.set_xlim(60, 1200)
+    ax.set_ylim(-0.1, 4)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlabel('wavelength (nm)')
+    ax.set_xticks([70, 100, 200, 300, 500, 700, 1000])
+    ax.set_xticklabels(['70', '100', '200', '300', '500', '700', '1000'])
+    save('ABS-1-atmbands')
+
+
+@fig('ABS-2-lineshape')
+def abs_lineshape():
+    x = np.linspace(-5, 5, 600)
+    G = 2.0
+    L = (G / 2) ** 2 / (x ** 2 + (G / 2) ** 2)
+    s = G / (2 * np.sqrt(2 * np.log(2)))
+    Ga = np.exp(-x ** 2 / (2 * s ** 2))
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(x, L, color=BLUE, lw=2, label='Lorentzian (lifetime)')
+    ax.plot(x, Ga, color=RED, lw=2, ls='--', label='Gaussian (Doppler)')
+    ax.annotate('', xy=(-1, 0.5), xytext=(1, 0.5), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(0, 0.54, 'FWHM', ha='center', fontsize=9)
+    ax.text(3.2, 0.15, 'long Lorentzian\nwings', color=BLUE, fontsize=8.5, ha='center')
+    ax.set_xlabel(r'$(\nu - \nu_0)$ / (FWHM/2)')
+    ax.set_ylabel('relative absorption')
+    ax.legend(fontsize=8.5)
+    save('ABS-2-lineshape')
+
+
+@fig('ABS-3-levels')
+def abs_levels():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(7.2, 3.4))
+    for a in (a1, a2):
+        a.axis('off')
+        a.set_xlim(0, 4)
+        a.set_ylim(-0.3, 4.4)
+    a1.set_title('gas: discrete levels -> lines', fontsize=9.5)
+    for E in (0.0, 0.25, 0.5):
+        a1.plot([0.3, 1.6], [E, E], color=INK, lw=1)
+    for E in (3.0, 3.25, 3.5, 3.75):
+        a1.plot([0.3, 1.6], [E, E], color=INK, lw=1)
+    a1.text(1.7, 0.2, 'ground state\n+ vibrational levels', fontsize=7.5, va='center')
+    a1.text(1.7, 3.4, 'excited state', fontsize=7.5, va='center')
+    for x0, Ef in [(0.5, 3.0), (0.8, 3.25), (1.1, 3.5), (1.4, 3.75)]:
+        arrow(a1, (x0, 0.0), (x0, Ef), c=BLUE, lw=1.2, ms=8)
+    a1.text(0.95, 1.6, r'$h\nu = E_f - E_i$', color=BLUE, fontsize=9, ha='center',
+            bbox=dict(fc='white', ec='none'))
+    a2.set_title('solid: bands of states -> broad band', fontsize=9.5)
+    a2.add_patch(Rectangle((0.3, -0.2), 1.6, 1.0, fc='#c9d6e3', ec=INK))
+    a2.add_patch(Rectangle((0.3, 2.6), 1.6, 1.6, fc='#f6f8fa', ec=INK))
+    a2.text(1.1, 0.3, 'filled band', ha='center', fontsize=8)
+    a2.text(1.1, 3.4, 'empty band', ha='center', fontsize=8)
+    a2.annotate('', xy=(2.15, 2.6), xytext=(2.15, 0.8), arrowprops=dict(arrowstyle='<->', color=RED))
+    a2.text(2.25, 1.7, r'gap $E_g$', color=RED, fontsize=9)
+    for x0, y0, y1 in [(0.6, 0.6, 2.8), (1.0, 0.2, 3.6), (1.5, 0.7, 4.0)]:
+        arrow(a2, (x0, y0), (x0, y1), c=BLUE, lw=1.2, ms=8)
+    a2.text(2.25, 3.6, r'absorbs all $h\nu > E_g$', fontsize=8, color=BLUE)
+    save('ABS-3-levels')
+
+
+@fig('ABS-4-rotational')
+def abs_rotational():
+    B = 1.9225          # CO, cm^-1
+    T = 300.0
+    c2 = 1.4388         # hc/k in cm K
+    J = np.arange(0, 40)
+    nu = 2 * B * (J + 1)
+    pop = (2 * J + 1) * np.exp(-B * J * (J + 1) * c2 / T)
+    I = pop * nu * (1 - np.exp(-nu * c2 / T))
+    I /= I.max()
+    f, ax = plt.subplots(figsize=(5.8, 3.0))
+    ax.vlines(nu, 0, I, color=BLUE, lw=2)
+    ax.annotate('', xy=(nu[5], 1.05), xytext=(nu[6], 1.05), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax.text((nu[5] + nu[6]) / 2, 1.1, r'$2B$', color=RED, ha='center')
+    ax.set_xlabel(r'wavenumber (cm$^{-1}$)')
+    ax.set_ylabel('relative absorption')
+    ax.set_ylim(0, 1.25)
+    ax.text(110, 0.85, r'CO at 300 K, $B = 1.92$ cm$^{-1}$' + '\nlines at $2B(J+1)$', fontsize=9)
+    save('ABS-4-rotational')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
