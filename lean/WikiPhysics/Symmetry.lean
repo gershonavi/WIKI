@@ -29,7 +29,8 @@ theorem parity_det : (-1 : ℤ) ^ 3 = -1 ∧ (-1 : ℤ) ^ 2 = 1 := by norm_num
 same at every time — the derivative of the position is the constant `v`. -/
 theorem free_motion_constant_velocity (x₀ v : ℝ) (t : ℝ) :
     deriv (fun s => x₀ + v * s) t = v := by
-  simp
+  have := ((hasDerivAt_id t).const_mul v).const_add x₀
+  simpa using this.deriv
 
 /-- U(1): phases are angles modulo 360°; 5° and 365° are the same phase. -/
 theorem phase_mod : (365 : ℤ) % 360 = 5 := by norm_num
