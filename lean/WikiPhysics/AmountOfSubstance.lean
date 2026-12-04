@@ -36,7 +36,7 @@ theorem faraday_const : 96485.3 < e * NA ∧ e * NA < 96485.4 := by
 
 /-- 20 g NaCl (58.443 g/mol) in 100 g water (18.015 g/mol): mole fraction of NaCl ≈ 0.05807. -/
 theorem nacl_fraction :
-    0.05806 < (20 / 58.443) / (20 / 58.443 + 100 / 18.015) ∧
+    (0.05806 : ℝ) < (20 / 58.443) / (20 / 58.443 + 100 / 18.015) ∧
     (20 / 58.443) / (20 / 58.443 + 100 / 18.015) < (0.05808 : ℝ) := by
   constructor <;> norm_num
 
