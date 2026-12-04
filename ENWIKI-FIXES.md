@@ -13,3 +13,5 @@
 - [ ] 10. Baby-step giant-step (8 בדצמבר) — היתרון של פוליג–הלמן תלוי בכך שלסדר החבורה יש רק גורמים ראשוניים קטנים, לא בכך שהמודולו אינו ראשוני.
 
 ## נמצאו בתרגום ערכי הפיזיקה (ממתינים לתזמון)
+- [ ] 11. Thermodynamic temperature (גרסה 1382826903), הערת שוליים על מהירות מולקולות האוויר — "average molecular translational speed of 1822 km/hour": 1822 קמ"ש (506 מ'/ש') הוא שורש ממוצע הריבועים, √(3RT/M), עבור M=28.838 גרם/מול ו-T=296.15 K. המהירות הממוצעת, √(8RT/πM), היא כ-466 מ'/ש' ≈ 1679 קמ"ש. תיקון: "root-mean-square speed of 1822 km/hour" (או להשאיר "average" ולשנות ל-1679).
+- [ ] 12. Thermodynamic temperature (אותה גרסה), הערת שוליים על מבנים צפופים — "Diamond is a closest-packed structure with an FCC crystal lattice": ליהלום יש סריג בראווה FCC, אבל המבנה (diamond cubic) אינו צפוף — מקדם האריזה שלו כ-0.34, לעומת 0.74 במבנה צפוף. תיקון: למחוק את המשפט או לנסח "Diamond has an FCC Bravais lattice but is not close-packed (packing fraction ≈ 0.34)".

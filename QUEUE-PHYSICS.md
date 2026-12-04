@@ -13,27 +13,27 @@
 
 (דפי שיחה של הפניות ושל דפים שנמחקו — 578 — לא נספרו.) "יש ערך בעברית" פירושו קישור בין-לשוני בוויקינתונים. לפני תרגום כל ערך בודקים שוב אם יש לו מקבילה בוויקיפדיה העברית בשם אחר או כחלק מערך רחב יותר, ואם יש ערך עברי של ממש — מסמנים כך במקום לתרגם. אם בעברית יש רק הפניה לערך רחב יותר (למשל "מטען יסודי" ← "מטען חשמלי"), מתרגמים לערך נפרד בשם ההפניה.
 
-סדר העבודה: עליונה ← גבוהה ← בינונית ← נמוכה; בתוך כל רמה — מושגים ותופעות קודם, אחר כך אישים ומוסדות, ובסוף רשימות ונושאי זכוכית. ערכים שתורגמו מסומנים ב-[x].
+סדר העבודה: עליונה ← גבוהה ← בינונית ← נמוכה; בתוך כל רמה — מושגים ותופעות קודם, אחר כך אישים ומוסדות, ובסוף רשימות ונושאי זכוכית. ערכים שתורגמו מסומנים ב-[x]; ערכים שנמצא להם ערך עברי מלא בשם אחר — ב-[=].
 
 ## חשיבות עליונה
 
 ### מושגים ותופעות (15)
 
-- [ ] Atmospheric physics
-- [ ] Background radiation
-- [ ] Causality (physics)
-- [ ] Classical electromagnetism
+- [x] Atmospheric physics
+- [x] Background radiation
+- [x] Causality (physics)
+- [=] Classical electromagnetism — מכוסה בוויקיפדיה העברית: אלקטרומגנטיות
 - [x] Davisson–Germer experiment
 - [x] Discovery of the neutron
 - [x] Elementary charge
 - [x] Inertial frame of reference
 - [x] Laws of thermodynamics
-- [ ] Physical property
-- [ ] SI base unit
-- [ ] Speed
-- [ ] Statistical mechanics
-- [ ] Symmetry (physics)
-- [ ] Thermodynamic temperature
+- [x] Physical property
+- [=] SI base unit — מכוסה בוויקיפדיה העברית: מערכת היחידות הבין-לאומית
+- [=] Speed — מכוסה בוויקיפדיה העברית: מהירות
+- [=] Statistical mechanics — מכוסה בוויקיפדיה העברית: פיזיקה סטטיסטית
+- [x] Symmetry (physics)
+- [x] Thermodynamic temperature
 
 ### רשימות, סקירות והיסטוריה (6)
 
