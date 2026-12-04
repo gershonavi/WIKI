@@ -112,7 +112,7 @@ theorem siphon_limit : (10.3 : ℝ) < 101325 / (1000 * 9.80665) ∧
 
 /-! ## Shear modulus (entry "מודול גזירה")
 Isotropic solid: `G = E / (2 (1 + ν))`. Steel, `E = 200` GPa and `ν = 0.29`: `G ≈ 77.5` GPa. -/
-theorem steel_shear_modulus : (75 : ℝ) < 200 / (2 * (1 + 0.29)) ∧ 200 / (2 * (1 + 0.29)) < 80 := by
+theorem steel_shear_modulus : (75 : ℝ) < 200 / (2 * (1 + 0.29)) ∧ (200 : ℝ) / (2 * (1 + 0.29)) < 80 := by
   constructor <;> norm_num
 
 /-! ## Mechanical advantage (entries "מנוף", "גלגלת")
