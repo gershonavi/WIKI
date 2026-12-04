@@ -2534,6 +2534,96 @@ def bas_gstar():
     save('BAS-4-gstar')
 
 
+# ===================================================================== Bell test
+@fig('BLT-1-setup')
+def blt_setup():
+    ax = blank(6.6, 2.8)
+    ax.add_patch(Circle((0, 0), 0.25, fc=ORANGE, ec=INK))
+    ax.text(0, -0.5, 'source S', ha='center', fontsize=9)
+    for sgn, lab, setting in [(-1, 'Alice', 'a or a\''), (1, 'Bob', 'b or b\'')]:
+        arrow(ax, (sgn * 0.3, 0), (sgn * 1.9, 0), c=RED, lw=1.4)
+        ax.add_patch(Rectangle((sgn * 2.2 - 0.18, -0.35), 0.36, 0.7, fc='#eef3f8', ec=INK))
+        ax.text(sgn * 2.2, 0.55, 'polariser\n' + setting, ha='center', fontsize=8)
+        ax.text(sgn * 2.2, 1.15, lab, ha='center', fontsize=10, color=BLUE)
+        for yy, sign in [(0.35, '+'), (-0.35, '-')]:
+            ax.plot([sgn * 2.4, sgn * 3.0], [0, yy * 1.6], color=RED, lw=1)
+            ax.add_patch(Rectangle((sgn * 3.05 - 0.12, yy * 1.6 - 0.12), 0.24, 0.24, fc=INK))
+            ax.text(sgn * 3.4, yy * 1.6, sign, ha='center', va='center', fontsize=11)
+        ax.plot([sgn * 3.05, sgn * 3.05, 0], [-0.68, -1.3, -1.3], color=GREY, lw=1)
+    ax.add_patch(Rectangle((-0.45, -1.55), 0.9, 0.5, fc='white', ec=GREEN, lw=1.5))
+    ax.text(0, -1.3, 'CM', ha='center', va='center', fontsize=9, color=GREEN)
+    ax.text(0, -1.85, 'coincidence monitor: counts N++, N+-, N-+, N--', ha='center', fontsize=8.5)
+    ax.set_xlim(-3.8, 3.8)
+    ax.set_ylim(-2.1, 1.5)
+    save('BLT-1-setup')
+
+
+@fig('BLT-2-correlation')
+def blt_corr():
+    th = np.linspace(0, 90, 361)
+    qm = np.cos(np.radians(2 * th))
+    lhv = 1 - 4 * th / 180
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(th, qm, color=BLUE, lw=2, label=r'quantum mechanics: $E=\cos 2\theta$')
+    ax.plot(th, lhv, color=RED, lw=2, ls='--', label='simple local model (straight line)')
+    for t in [22.5, 67.5]:
+        ax.vlines(t, np.cos(np.radians(2 * t)), 1 - 4 * t / 180, color=GREEN, lw=2)
+    ax.text(24, 0.6, 'gap at 22.5°', color=GREEN, fontsize=8.5)
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel(r'angle between polarisers $\theta = a-b$ (degrees)')
+    ax.set_ylabel(r'correlation $E(a,b)$')
+    ax.set_xticks([0, 22.5, 45, 67.5, 90])
+    ax.legend(fontsize=8, loc='lower left')
+    save('BLT-2-correlation')
+
+
+@fig('BLT-3-S')
+def blt_S():
+    th = np.linspace(0, 90, 361)
+    r = np.radians(th)
+    S = 3 * np.cos(2 * r) - np.cos(6 * r)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(th, S, color=BLUE, lw=2, label=r'$S(\theta)=3\cos2\theta-\cos6\theta$ (quantum)')
+    ax.axhspan(-2, 2, color=GREY, alpha=0.15)
+    ax.axhline(2, color=RED, ls='--', lw=1)
+    ax.axhline(-2, color=RED, ls='--', lw=1)
+    ax.axhline(2 * np.sqrt(2), color=GREEN, ls=':', lw=1)
+    ax.axhline(-2 * np.sqrt(2), color=GREEN, ls=':', lw=1)
+    ax.text(48, 2.1, 'local limit |S| = 2', color=RED, fontsize=8.5)
+    ax.text(48, 2.9, r'Tsirelson bound $2\sqrt{2}$', color=GREEN, fontsize=8.5)
+    ax.text(60, 0.3, 'allowed for any\nlocal hidden variables', fontsize=8, color=INK)
+    ax.plot([22.5, 67.5], [2 * np.sqrt(2), -2 * np.sqrt(2)], 'o', color=BLUE)
+    ax.set_xticks([0, 22.5, 45, 67.5, 90])
+    ax.set_xlabel('θ (degrees); settings a = 0, b = θ, a′ = 2θ, b′ = 3θ')
+    ax.set_ylabel('S')
+    ax.set_ylim(-3.3, 3.6)
+    ax.legend(fontsize=8, loc='lower left')
+    save('BLT-3-S')
+
+
+@fig('BLT-4-lightcone')
+def blt_cone():
+    f, ax = plt.subplots(figsize=(5.4, 3.4))
+    L, v = 1.3, 0.2998   # km, km per microsecond
+    T = 9
+    for x0, col in [(-L / 2, BLUE), (L / 2, RED)]:
+        ax.fill_between([x0 - v * T, x0, x0 + v * T], [T, 0, T], [T, T, T], color=col, alpha=0.12)
+        ax.plot([x0 - v * T, x0, x0 + v * T], [T, 0, T], color=col, lw=1)
+        ax.plot([x0], [0], 'o', color=col)
+        ax.plot([x0, x0], [0, 3.7], color=col, lw=3)
+    ax.text(-L / 2 - 0.08, 0.6, 'Alice:\nsetting chosen,\nresult recorded', ha='right', fontsize=8, color=BLUE)
+    ax.text(L / 2 + 0.05, 3.9, 'Bob', ha='left', fontsize=8, color=RED)
+    ax.axhline(L / v, color=GREY, ls=':', lw=1)
+    ax.text(1.05, L / v + 0.2, '4.3 μs: earliest time a light\nsignal can link the two', fontsize=8)
+    ax.annotate('', xy=(L / 2, -0.4), xytext=(-L / 2, -0.4), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(0, -1.1, '1.3 km', ha='center', fontsize=8)
+    ax.set_xlim(-2.2, 2.6)
+    ax.set_ylim(-1.5, T)
+    ax.set_xlabel('position (km)')
+    ax.set_ylabel('time (μs)')
+    save('BLT-4-lightcone')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

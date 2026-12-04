@@ -14,6 +14,7 @@ import WikiPhysics.Atmosphere
 import WikiPhysics.BackgroundRadiation
 import WikiPhysics.Barn
 import WikiPhysics.BaryonAsymmetry
+import WikiPhysics.BellTest
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality
