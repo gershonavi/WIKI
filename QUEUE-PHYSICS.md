@@ -66,7 +66,7 @@
 - [x] 2011 OPERA faster-than-light neutrino anomaly
 - [x] Absolute space and time
 - [x] Absorption band
-- [ ] Acoustic resonance
+- [x] Acoustic resonance
 - [ ] AdS/CFT correspondence
 - [ ] Amount of substance
 - [ ] Angular displacement
