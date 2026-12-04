@@ -31,7 +31,6 @@ theorem charges_per_coulomb : 6.2415e18 < 1 / e ∧ 1 / e < 6.2416e18 := by
 theorem e_from_KJ_RK (q hh : ℝ) (hq : q ≠ 0) (hh0 : hh ≠ 0) :
     2 / ((2 * q / hh) * (hh / q ^ 2)) = q := by
   field_simp
-  ring
 
 /-! ## Historical measurements as axioms with error bars
 

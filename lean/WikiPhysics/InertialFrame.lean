@@ -26,7 +26,7 @@ theorem acceleration_invariant (x : ℝ → ℝ) (hd : Differentiable ℝ x)
     deriv (deriv (galilean x v x0)) t = deriv (deriv x) t := by
   rw [velocity_shift x hd v x0]
   have := (hd2 t).hasDerivAt.sub_const v
-  simpa using this.deriv
+  simp [this.deriv]
 
 /-! ## The two-car example -/
 

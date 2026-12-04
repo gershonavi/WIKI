@@ -19,7 +19,7 @@ def reflZ (r : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ := (r.1, r.2.1, -r.2.2)
 theorem parity_is_three_reflections (r : ℝ × ℝ × ℝ) :
     reflX (reflY (reflZ r)) = -r := by
   obtain ⟨x, y, z⟩ := r
-  simp [reflX, reflY, reflZ]
+  ext <;> simp [reflX, reflY, reflZ]
 
 /-- A single mirror reflection has determinant −1, parity in 3D has determinant (−1)³ = −1,
 and in 2D a point reflection is a rotation by 180° (determinant (−1)² = +1). -/

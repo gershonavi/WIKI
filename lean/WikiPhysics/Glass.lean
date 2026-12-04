@@ -41,7 +41,7 @@ def A : ℝ := -2.585
 def B : ℝ := 4215
 def T0 : ℝ := 263
 
-def logEta (T : ℝ) : ℝ := A + B / (T - T0)
+noncomputable def logEta (T : ℝ) : ℝ := A + B / (T - T0)
 
 /-- Working range: η ≈ 10⁴ poise near 900 °C. -/
 theorem working_point : 4 < logEta 900 ∧ logEta 900 < 4.1 := by
