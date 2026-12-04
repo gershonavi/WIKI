@@ -78,7 +78,7 @@
 - [x] Atomic Age
 - [=] Atomic force microscopy (מיקרוסקופ כוח אטומי)
 - [x] Atomic units
-- [ ] Barn (unit)
+- [x] Barn (unit)
 - [ ] Baryon asymmetry
 - [ ] Bell test
 - [ ] Berman flow
