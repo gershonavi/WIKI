@@ -101,4 +101,18 @@ theorem tempered_balance (a b : ℝ) (h : 2 * a - 2 * b / 3 = 0) : a - b = -2 * 
 theorem raw_glass_wrecks : 0.017 < (8 : ℝ) / 470 ∧ (8 : ℝ) / 470 < 0.018 := by
   constructor <;> norm_num
 
+/-! ## Crown glass: about 4 kg spun into a disc 1.5 m across
+
+Volume 4000 g / 2.5 g cm⁻³ = 1600 cm³, area π · 75² cm², mean thickness 1600 / (π · 75²) cm. -/
+
+/-- The mean thickness is between 0.7 and 0.91 mm: less than a millimetre. -/
+theorem crown_thickness :
+    0.07 < 1600 / (Real.pi * 75 ^ 2) ∧ 1600 / (Real.pi * 75 ^ 2) < 0.091 := by
+  have h1 : (3.14 : ℝ) < Real.pi := Real.pi_gt_d2
+  have h2 := Real.pi_le_four
+  have hp := Real.pi_pos
+  constructor
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith
+  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+
 end WikiPhysics.Glass
