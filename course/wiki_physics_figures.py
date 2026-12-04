@@ -1644,6 +1644,92 @@ def acr_roommodes():
     save('ACR-4-roommodes')
 
 
+# ===================================================================== AdS/CFT
+@fig('ADS-1-disk')
+def ads_disk():
+    ax = blank(4.6, 4.6)
+    th = np.linspace(0, 2 * np.pi, 400)
+    ax.plot(np.cos(th), np.sin(th), color=INK, lw=2)
+    # geodesics: circles orthogonal to the unit circle, centred at distance 1/cos(a) at angle phi
+    for phi in np.linspace(0, 2 * np.pi, 9)[:-1]:
+        for a in (0.35, 0.7):
+            c0 = 1 / np.cos(a)
+            rad = np.tan(a)
+            cx, cy = c0 * np.cos(phi), c0 * np.sin(phi)
+            t = np.linspace(0, 2 * np.pi, 600)
+            x, y = cx + rad * np.cos(t), cy + rad * np.sin(t)
+            m = x ** 2 + y ** 2 <= 1.0001
+            x, y = np.where(m, x, np.nan), np.where(m, y, np.nan)
+            ax.plot(x, y, color=BLUE, lw=0.8, alpha=0.7)
+    # points equally spaced in hyperbolic distance along a radius: r = tanh(d/2)
+    for d in range(0, 8):
+        r = np.tanh(d / 2)
+        ax.plot([r], [0], 'o', color=RED, ms=4)
+    ax.text(0.05, -0.12, 'd = 0, 1, 2, ...', color=RED, fontsize=8.5)
+    ax.text(0, 1.08, 'boundary: infinitely far', ha='center', fontsize=9)
+    ax.set_xlim(-1.15, 1.15)
+    ax.set_ylim(-1.15, 1.2)
+    save('ADS-1-disk')
+
+
+@fig('ADS-2-cylinder')
+def ads_cylinder():
+    f = plt.figure(figsize=(4.4, 4.8))
+    ax = f.add_subplot(projection='3d')
+    th = np.linspace(0, 2 * np.pi, 80)
+    z = np.linspace(0, 3, 2)
+    T, Z = np.meshgrid(th, z)
+    ax.plot_surface(np.cos(T), np.sin(T), Z, color=GREEN, alpha=0.18, linewidth=0)
+    for z0 in (0, 1, 2, 3):
+        ax.plot(np.cos(th), np.sin(th), z0, color=INK, lw=1)
+        for a in np.linspace(0, 2 * np.pi, 7)[:-1]:
+            rr = np.linspace(0, 1, 20)
+            ax.plot(rr * np.cos(a), rr * np.sin(a), z0, color=BLUE, lw=0.5, alpha=0.6)
+    ax.text2D(0.62, 0.86, 'boundary surface:\nCFT lives here', transform=ax.transAxes, color=GREEN, fontsize=9)
+    ax.text2D(0.38, 0.12, 'bulk (inside): gravity', transform=ax.transAxes, color=BLUE, fontsize=9)
+    ax.set_zlabel('time')
+    ax.set_xticks([]); ax.set_yticks([]); ax.set_zticks([])
+    ax.view_init(18, 30)
+    save('ADS-2-cylinder')
+
+
+@fig('ADS-3-regge')
+def ads_regge():
+    mesons = [('rho(770)', 0.7753, 1), ('a2(1320)', 1.3182, 2), ('rho3(1690)', 1.6888, 3), ('a4(1970)', 1.967, 4)]
+    M2 = np.array([m ** 2 for _, m, _ in mesons])
+    J = np.array([j for _, _, j in mesons])
+    a, b = np.polyfit(M2, J, 1)
+    f, ax = plt.subplots(figsize=(5.2, 3.4))
+    x = np.linspace(0, 4.3, 50)
+    ax.plot(x, a * x + b, color=BLUE, lw=1.4, label=rf"fit: $J = {b:.2f} + {a:.2f}\,M^2$")
+    ax.plot(M2, J, 'o', color=RED)
+    for (name, m, j) in mesons:
+        ax.text(m ** 2 + 0.08, j - 0.15, name, fontsize=8.5)
+    ax.set_xlabel(r'$M^2$ (GeV$^2$)')
+    ax.set_ylabel('spin J')
+    ax.legend(fontsize=8.5, loc='upper left')
+    ax.set_xlim(0, 4.6)
+    ax.set_ylim(0, 5)
+    save('ADS-3-regge')
+
+
+@fig('ADS-4-strongweak')
+def ads_strongweak():
+    f, ax = plt.subplots(figsize=(6.6, 2.2))
+    lam = np.logspace(-2, 3, 400)
+    ax.semilogx(lam, 0 * lam, color=INK)
+    ax.axvspan(1e-2, 1, color=BLUE, alpha=0.15)
+    ax.axvspan(10, 1e3, color=GREEN, alpha=0.15)
+    ax.text(0.1, 0.45, 'gauge theory weakly coupled\nFeynman diagrams work', ha='center', fontsize=8.5, color=BLUE)
+    ax.text(100, 0.45, 'gauge theory strongly coupled\n= classical gravity in AdS', ha='center', fontsize=8.5, color=GREEN)
+    ax.text(3.2, -0.5, r"$\lambda = g^2_{YM} N = R^4/\ell_s^4$", ha='center', fontsize=10)
+    ax.set_ylim(-0.8, 0.9)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlabel(r"'t Hooft coupling $\lambda$")
+    save('ADS-4-strongweak')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
