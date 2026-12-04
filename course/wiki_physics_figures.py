@@ -1545,6 +1545,105 @@ def abs_rotational():
     save('ABS-4-rotational')
 
 
+# ===================================================================== Acoustic resonance
+@fig('ACR-1-pipes')
+def acr_pipes():
+    x = np.linspace(0, 1, 300)
+    f, axs = plt.subplots(3, 2, figsize=(7.2, 4.2), sharex=True)
+    for row in range(3):
+        # open-open: displacement antinodes at both ends, mode n = row+1: |cos(n pi x)|
+        n = row + 1
+        a = axs[row, 0]
+        a.fill_between(x, np.cos(n * np.pi * x), -np.cos(n * np.pi * x), color=BLUE, alpha=0.25)
+        a.plot(x, np.cos(n * np.pi * x), color=BLUE)
+        a.plot(x, -np.cos(n * np.pi * x), color=BLUE)
+        a.text(1.03, 0, rf'$f_{n} = {n}\,v/2L$', va='center', fontsize=9)
+        # closed (x=0) - open (x=1): node at 0, antinode at 1, odd quarter waves m = 2row+1
+        m = 2 * row + 1
+        b = axs[row, 1]
+        b.fill_between(x, np.sin(m * np.pi * x / 2), -np.sin(m * np.pi * x / 2), color=GREEN, alpha=0.25)
+        b.plot(x, np.sin(m * np.pi * x / 2), color=GREEN)
+        b.plot(x, -np.sin(m * np.pi * x / 2), color=GREEN)
+        b.axvline(0, color=INK, lw=4)
+        b.text(1.03, 0, rf'$f_{m} = {m}\,v/4L$', va='center', fontsize=9)
+        for a_ in (a, b):
+            a_.set_yticks([])
+            a_.set_ylim(-1.2, 1.2)
+            a_.spines['left'].set_visible(False)
+    axs[0, 0].set_title('open - open (flute)', fontsize=10)
+    axs[0, 1].set_title('closed - open (clarinet, stopped pipe)', fontsize=10)
+    for a_ in axs[-1]:
+        a_.set_xticks([0, 1])
+        a_.set_xticklabels(['0', 'L'])
+    save('ACR-1-pipes')
+
+
+@fig('ACR-2-resonance')
+def acr_resonance():
+    r = np.linspace(0.01, 2, 2000)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for Q, col in [(2, GREY), (5, BLUE), (20, GREEN), (100, RED)]:
+        A = 1 / np.sqrt((1 - r ** 2) ** 2 + (r / Q) ** 2)
+        ax.semilogy(r, A, color=col, lw=1.6, label=f'Q = {Q}')
+    ax.set_xlabel(r'driving frequency / natural frequency  $\omega/\omega_0$')
+    ax.set_ylabel('amplitude / static amplitude')
+    ax.legend(fontsize=8.5)
+    ax.text(1.05, 60, r'peak $\approx Q$', color=RED, fontsize=9)
+    ax.set_ylim(0.2, 200)
+    save('ACR-2-resonance')
+
+
+@fig('ACR-3-helmholtz')
+def acr_helmholtz():
+    ax = blank(6.4, 3.2)
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(1.4 * np.cos(th), 1.4 * np.sin(th) - 0.3, color=INK, lw=2)
+    ax.add_patch(Rectangle((-0.25, 1.05), 0.5, 0.75, fc='#c9d6e3', ec=INK))
+    ax.text(0, 1.43, 'air plug\nmass\n' + r'$\rho A L$', ha='center', va='center', fontsize=7.5)
+    ax.text(0, -0.4, r'air volume $V_0$' + '\n(spring)', ha='center', fontsize=10)
+    arrow(ax, (0.5, 1.6), (0.5, 1.2), c=RED)
+    arrow(ax, (0.5, 1.25), (0.5, 1.65), c=RED)
+    ax.text(0.6, 1.4, r'$x$', color=RED)
+    ax.text(-0.95, 1.9, r'neck: area $A$, length $L$', fontsize=8.5)
+    # spring analogy
+    ax.plot([3.2, 3.2], [-1.5, -1.3], color=INK, lw=2)
+    ax.plot([2.7, 3.7], [-1.5, -1.5], color=INK, lw=3)
+    zz = np.linspace(-1.3, 0.6, 9)
+    ax.plot([3.2 + (0.2 if k % 2 else -0.2) * (0 < k < 8) for k in range(9)], zz, color=INK)
+    ax.add_patch(Rectangle((2.85, 0.6), 0.7, 0.5, fc=ORANGE, ec=INK))
+    ax.text(3.2, 0.85, 'm', ha='center', va='center')
+    ax.text(3.75, -0.4, r'$k = \rho v^2 A^2 / V_0$', fontsize=9)
+    ax.text(2.6, 1.55, r'$f = \frac{v}{2\pi}\sqrt{\frac{A}{V_0 L}}$', fontsize=12)
+    ax.set_xlim(-1.8, 5.3)
+    ax.set_ylim(-1.8, 2.1)
+    save('ACR-3-helmholtz')
+
+
+@fig('ACR-4-roommodes')
+def acr_roommodes():
+    v = 343.0
+    Lx, Ly, Lz = 5.0, 4.0, 2.5
+    fs = {'axial': [], 'tangential': [], 'oblique': []}
+    for l in range(0, 6):
+        for m in range(0, 6):
+            for n in range(0, 4):
+                if l == m == n == 0:
+                    continue
+                f_ = v / 2 * np.sqrt((l / Lx) ** 2 + (m / Ly) ** 2 + (n / Lz) ** 2)
+                if f_ < 200:
+                    k = (l > 0) + (m > 0) + (n > 0)
+                    fs[['axial', 'tangential', 'oblique'][k - 1]].append(f_)
+    f, ax = plt.subplots(figsize=(6.4, 2.6))
+    for (name, vals), col, hgt in zip(fs.items(), (RED, BLUE, GREEN), (1.0, 0.7, 0.45)):
+        ax.vlines(vals, 0, hgt, color=col, lw=1.6, label=f'{name} ({len(vals)})')
+    ax.set_xlabel('frequency (Hz)  -  room 5 m x 4 m x 2.5 m')
+    ax.set_yticks([])
+    ax.set_xlim(0, 200)
+    ax.set_ylim(0, 1.3)
+    ax.legend(fontsize=8, loc='upper left', ncol=3)
+    save('ACR-4-roommodes')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
