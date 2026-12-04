@@ -115,4 +115,25 @@ theorem crown_thickness :
   · rw [lt_div_iff₀ (by positivity)]; nlinarith
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
 
+/-! ## Glassware volumes in imperial fluid ounces (1 imp fl oz = 28.4130625 ml exactly) -/
+
+def impFlOz : ℝ := 28.4130625
+
+/-- Australian "pot"/"middy": 285 ml ≈ 10 imperial fl oz. -/
+theorem pot_10oz : 10 < 285 / impFlOz ∧ 285 / impFlOz < 10.1 := by
+  unfold impFlOz; constructor <;> norm_num
+/-- "Schooner": 425 ml ≈ 15 imperial fl oz. -/
+theorem schooner_15oz : 14.9 < 425 / impFlOz ∧ 425 / impFlOz < 15 := by
+  unfold impFlOz; constructor <;> norm_num
+/-- "Glass": 200 ml ≈ 7 imperial fl oz. -/
+theorem glass_7oz : 7 < 200 / impFlOz ∧ 200 / impFlOz < 7.1 := by
+  unfold impFlOz; constructor <;> norm_num
+/-- Imperial pint = 20 imperial fl oz = 568.26125 ml. -/
+theorem imperial_pint : 20 * impFlOz = 568.26125 := by unfold impFlOz; norm_num
+
+/-- Flute vs coupe: the same 150 ml with an open surface of radius 2.5 cm (flute) or 5.5 cm
+(coupe). Gas escapes through the surface, and the coupe's surface is (5.5/2.5)² = 4.84 times
+larger. -/
+theorem coupe_vs_flute : (5.5 : ℝ) ^ 2 / 2.5 ^ 2 = 4.84 := by norm_num
+
 end WikiPhysics.Glass
