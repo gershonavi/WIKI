@@ -1,5 +1,6 @@
 import WikiPhysics.Atmosphere
 import WikiPhysics.BackgroundRadiation
+import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality
 import WikiPhysics.DavissonGermer
