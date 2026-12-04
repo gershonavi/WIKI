@@ -69,4 +69,36 @@ theorem container_sum :
 /-- Chemical strengthening bath: 450 °C = 842 °F. -/
 theorem bath_F : 1.8 * (450 : ℝ) + 32 = 842 := by norm_num
 
+/-! ## Thermal shock
+
+Quenching a surface by ΔT creates a stress σ = E α ΔT / (1 − ν). Per kelvin:
+soda–lime (E = 72 GPa, α = 9 × 10⁻⁶/K, ν = 0.22) vs fused quartz
+(E = 71.7 GPa, α = 5.5 × 10⁻⁷/K, ν = 0.17). -/
+
+noncomputable def stressPerK (E α ν : ℝ) : ℝ := E * α / (1 - ν)
+
+/-- Soda–lime builds up about 0.83 MPa per kelvin of sudden temperature change. -/
+theorem sodalime_stress : 0.82e6 < stressPerK 72e9 9e-6 0.22 ∧ stressPerK 72e9 9e-6 0.22 < 0.84e6 := by
+  unfold stressPerK; constructor <;> norm_num
+
+/-- Fused quartz builds up only about 0.048 MPa per kelvin. -/
+theorem quartz_stress : 0.047e6 < stressPerK 71.7e9 5.5e-7 0.17 ∧
+    stressPerK 71.7e9 5.5e-7 0.17 < 0.048e6 := by
+  unfold stressPerK; constructor <;> norm_num
+
+/-! ## Tempered glass: parabolic residual stress
+
+σ(z) = a − b z² on −1 ≤ z ≤ 1 with zero net force (∫σ = 2a − 2b/3 = 0) forces b = 3a, so the
+surface stress σ(±1) = −2a: surface compression is twice the central tension. -/
+
+theorem tempered_balance (a b : ℝ) (h : 2 * a - 2 * b / 3 = 0) : a - b = -2 * a := by
+  have hb : b = 3 * a := by linarith
+  rw [hb]; ring
+
+/-! ## Roman glass: raw-glass shipwrecks -/
+
+/-- 8 of about 470 Roman wrecks carried raw glass: about 1.7 %. -/
+theorem raw_glass_wrecks : 0.017 < (8 : ℝ) / 470 ∧ (8 : ℝ) / 470 < 0.018 := by
+  constructor <;> norm_num
+
 end WikiPhysics.Glass
