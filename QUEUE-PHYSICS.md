@@ -73,7 +73,7 @@
 - [x] Anomaly (physics)
 - [x] Applications of quantum mechanics
 - [x] Applied mechanics
-- [ ] Astronomia nova
+- [x] Astronomia nova
 - [ ] Astronomical spectroscopy
 - [ ] Atomic Age
 - [=] Atomic force microscopy (מיקרוסקופ כוח אטומי)
