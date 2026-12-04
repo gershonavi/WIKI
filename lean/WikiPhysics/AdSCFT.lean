@@ -48,9 +48,26 @@ theorem kss_value : 6.07e-13 < h / (8 * Real.pi ^ 2 * kB) ∧
   · rw [lt_div_iff₀ hden]; unfold kB; nlinarith
   · rw [div_lt_iff₀ hden]; unfold kB; nlinarith
 
-/-- Poincaré disk: the Euclidean radius of a point at hyperbolic distance `d` is `tanh(d/2)`,
-which is always less than 1 — no finite distance reaches the boundary circle. -/
-theorem disk_radius_lt_one (d : ℝ) : Real.tanh (d / 2) < 1 := Real.tanh_lt_one _
+/-- Poincaré disk: the Euclidean radius of a point at hyperbolic distance `d` is
+`tanh(d/2) = (e^d − 1)/(e^d + 1)` (invert `d = ln((1+r)/(1−r))`), which is always less than 1 —
+no finite distance reaches the boundary circle. -/
+theorem disk_radius_lt_one (d : ℝ) : (Real.exp d - 1) / (Real.exp d + 1) < 1 := by
+  have h := Real.exp_pos d
+  rw [div_lt_one (by linarith)]
+  linarith
+
+/-- And the inversion is exact: with `r = (e^d − 1)/(e^d + 1)`, `(1 + r)/(1 − r) = e^d`. -/
+theorem disk_inversion (d : ℝ) :
+    (1 + (Real.exp d - 1) / (Real.exp d + 1)) / (1 - (Real.exp d - 1) / (Real.exp d + 1)) =
+      Real.exp d := by
+  have h := Real.exp_pos d
+  have h1 : Real.exp d + 1 ≠ 0 := by linarith
+  have e1 : 1 + (Real.exp d - 1) / (Real.exp d + 1) = 2 * Real.exp d / (Real.exp d + 1) := by
+    rw [eq_div_iff h1, add_mul, div_mul_cancel₀ _ h1]; ring
+  have e2 : 1 - (Real.exp d - 1) / (Real.exp d + 1) = 2 / (Real.exp d + 1) := by
+    rw [eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]; ring
+  rw [e1, e2, div_div_div_cancel_right₀ h1]
+  field_simp
 
 /-- 't Hooft coupling and the AdS radius: `λ = g² N`, and `R⁴/ℓ_s⁴ = λ`; doubling N at fixed
 `g²` doubles `λ`, so `R/ℓ_s` grows by `2^{1/4}`. -/
