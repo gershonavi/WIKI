@@ -71,7 +71,7 @@
 - [x] Amount of substance
 - [x] Angular displacement
 - [x] Anomaly (physics)
-- [ ] Applications of quantum mechanics
+- [x] Applications of quantum mechanics
 - [ ] Applied mechanics
 - [ ] Astronomia nova
 - [ ] Astronomical spectroscopy
