@@ -63,7 +63,7 @@ theorem g_combo_deriv (x : ℝ) :
     HasDerivAt (fun y => g1 y ^ 2 - g0 y * g2 y) (3 * x ^ 3) x := by
   have h := (hasDerivAt_const x (9 / 4 : ℝ)).add (d_mono (3 / 4) 3 x)
   have e : (fun y => g1 y ^ 2 - g0 y * g2 y) = (fun y => (9 / 4 : ℝ) + 3 / 4 * y ^ (3 + 1)) := by
-    funext y; rw [g_combo]; ring
+    funext y; rw [g_combo]
   rw [e]
   exact h.congr_deriv (by push_cast; ring)
 
