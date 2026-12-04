@@ -2267,6 +2267,74 @@ def asp_binary():
     save('ASP-4-binary')
 
 
+# ===================================================================== Atomic Age
+@fig('ATA-1-energydensity')
+def ata_energy():
+    items = [('TNT', 4.184), ('coal', 24.0), ('gasoline', 46.4), ('U-235 fission', 8.2e7), ('D-T fusion', 3.4e8)]
+    f, ax = plt.subplots(figsize=(5.6, 3.0))
+    cols = [GREY, GREY, GREY, RED, BLUE]
+    ax.barh([n for n, _ in items], [v for _, v in items], color=cols)
+    ax.set_xscale('log')
+    for i2, (n, v) in enumerate(items):
+        ax.text(v * 1.4, i2, f'{v:.3g} MJ/kg', va='center', fontsize=8.5)
+    ax.set_xlim(1, 1e10)
+    ax.set_xlabel('energy released per kilogram of fuel (MJ/kg, log scale)')
+    save('ATA-1-energydensity')
+
+
+@fig('ATA-2-chain')
+def ata_chain():
+    n = np.arange(0, 81)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for k, col, lab in [(0.95, GREEN, 'k = 0.95 (subcritical: dies out)'), (1.0, ORANGE, 'k = 1 (reactor: steady)'),
+                        (1.05, RED, 'k = 1.05'), (2.0, INK, 'k = 2 (bomb)')]:
+        ax.semilogy(n, k ** n, color=col, lw=1.8, label=lab)
+    ax.axhline(1.2e24, color=GREY, ls=':')
+    ax.text(2, 3e24, '~1 kg of U-235 fissioned', fontsize=8, color=GREY)
+    ax.set_xlabel('neutron generation (each ~10 ns in a bomb)')
+    ax.set_ylabel('fissions per generation')
+    ax.set_ylim(1e-2, 1e27)
+    ax.legend(fontsize=8, loc='center right')
+    save('ATA-2-chain')
+
+
+@fig('ATA-3-warheads')
+def ata_warheads():
+    yrs = [1945, 1950, 1955, 1960, 1965, 1970, 1975, 1980, 1986, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2024]
+    n = [2, 300, 2500, 20000, 37000, 38000, 47000, 55000, 70300, 55000, 41000, 31000, 26000, 22000, 16000, 13400, 12100]
+    f, ax = plt.subplots(figsize=(5.8, 3.2))
+    ax.plot(yrs, np.array(n) / 1000, color=RED, lw=2, marker='o', ms=3)
+    ax.set_xlabel('year')
+    ax.set_ylabel('nuclear warheads worldwide (thousands)')
+    ax.annotate('peak 1986: ~70 000', xy=(1986, 70.3), xytext=(1995, 64), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.text(1946, 66, 'approximate (FAS estimates)', fontsize=8, color=GREY)
+    save('ATA-3-warheads')
+
+
+@fig('ATA-4-binding')
+def ata_binding():
+    A = np.arange(2, 260)
+    Z = np.round(A / (1.98 + 0.0155 * A ** (2 / 3)))
+    aV, aS, aC, aA = 15.75, 17.8, 0.711, 23.7
+    B = aV * A - aS * A ** (2 / 3) - aC * Z * (Z - 1) / A ** (1 / 3) - aA * (A - 2 * Z) ** 2 / A
+    f, ax = plt.subplots(figsize=(5.6, 3.3))
+    ax.plot(A[A > 10], (B / A)[A > 10], color=BLUE, lw=2, label='semi-empirical mass formula')
+    pts = [('He-4', 4, 7.074), ('C-12', 12, 7.680), ('O-16', 16, 7.976), ('Fe-56', 56, 8.790), ('U-235', 235, 7.591)]
+    for name, a, b in pts:
+        ax.plot([a], [b], 'o', color=RED)
+        ax.text(a + 4, b - 0.35, name, fontsize=8)
+    arrow(ax, (8, 6.3), (40, 8.4), c=GREEN, ms=10)
+    ax.text(22, 5.7, 'fusion: light nuclei join,\nmove up the curve', fontsize=8, color=GREEN)
+    arrow(ax, (235, 7.3), (125, 8.3), c=RED, ms=10)
+    ax.text(150, 6.6, 'fission: a heavy nucleus\nsplits, moves up the curve', fontsize=8, color=RED)
+    ax.set_xlabel('mass number A')
+    ax.set_ylabel('binding energy per nucleon (MeV)')
+    ax.set_ylim(5, 9.3)
+    ax.legend(fontsize=8, loc='lower right')
+    save('ATA-4-binding')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
