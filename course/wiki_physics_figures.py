@@ -2335,6 +2335,68 @@ def ata_binding():
     save('ATA-4-binding')
 
 
+# ===================================================================== Atomic units
+@fig('AU-1-bohr')
+def au_bohr():
+    ax = blank(4.4, 4.0)
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(th), np.sin(th), color=GREY, ls='--')
+    ax.plot(0, 0, 'o', color=RED, ms=12)
+    ax.text(0.08, -0.15, '+1', color=RED)
+    ax.plot(np.cos(0.8), np.sin(0.8), 'o', color=BLUE, ms=8)
+    ax.text(np.cos(0.8) + 0.06, np.sin(0.8) + 0.06, r'$-1$', color=BLUE)
+    ax.plot([0, np.cos(0.8)], [0, np.sin(0.8)], color=INK, lw=1)
+    ax.text(0.2, 0.42, r'$r = 1\ (a_0)$', fontsize=10)
+    arrow(ax, (np.cos(0.8), np.sin(0.8)), (np.cos(0.8) - 0.45 * np.sin(0.8), np.sin(0.8) + 0.45 * np.cos(0.8)), c=GREEN)
+    ax.text(0.05, 1.12, r'$v = 1$ (= $\alpha c$)', color=GREEN, fontsize=10)
+    ax.text(-1.3, -1.35, 'mass 1, charge 1, angular momentum 1\nperiod $2\\pi$, energy $-1/2$ (hartree)', fontsize=9)
+    ax.set_xlim(-1.4, 1.5)
+    ax.set_ylim(-1.55, 1.4)
+    save('AU-1-bohr')
+
+
+@fig('AU-2-radial')
+def au_radial():
+    r = np.linspace(0, 16, 800)
+    P1s = 4 * r ** 2 * np.exp(-2 * r)
+    P2s = r ** 2 * (2 - r) ** 2 * np.exp(-r) / 8
+    P2p = r ** 4 * np.exp(-r) / 24
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(r, P1s, color=BLUE, lw=2, label='1s')
+    ax.plot(r, P2s, color=GREEN, lw=2, label='2s')
+    ax.plot(r, P2p, color=RED, lw=2, label='2p')
+    ax.axvline(1, color=BLUE, ls=':', lw=1)
+    ax.text(1.1, 0.5, r'most probable 1s radius $= 1\,a_0$', fontsize=8.5, color=BLUE)
+    ax.set_xlabel(r'r (atomic units, $a_0$)')
+    ax.set_ylabel(r'radial probability $r^2|R(r)|^2$')
+    ax.legend(fontsize=9)
+    save('AU-2-radial')
+
+
+@fig('AU-3-levels')
+def au_levels():
+    f, ax = plt.subplots(figsize=(4.8, 3.6))
+    for n in range(1, 7):
+        E = -0.5 / n ** 2
+        ax.plot([0, 1], [E, E], color=INK, lw=1.5)
+        if n <= 3:
+            ax.text(1.03, E, f'n = {n}: {E:.4f}', va='center', fontsize=8)
+    ax.plot([0, 1], [0, 0], color=GREY, ls='--')
+    ax.text(1.03, 0.012, 'n = 4, 5, ... crowd toward 0', fontsize=8, color=GREY)
+    for n2, col in [(2, BLUE), (3, BLUE), (4, BLUE)]:
+        arrow(ax, (0.1 + 0.08 * n2, -0.5 / n2 ** 2), (0.1 + 0.08 * n2, -0.5), c=col, ms=8, lw=1)
+    for n2 in (3, 4, 5):
+        arrow(ax, (0.55 + 0.08 * n2, -0.5 / n2 ** 2), (0.55 + 0.08 * n2, -0.125), c=RED, ms=8, lw=1)
+    ax.text(0.15, -0.3, 'Lyman', color=BLUE, fontsize=8.5)
+    ax.text(0.75, -0.08, 'Balmer', color=RED, fontsize=8.5)
+    ax.set_xlim(0, 1.6)
+    ax.set_ylim(-0.55, 0.05)
+    ax.set_xticks([])
+    ax.set_ylabel('energy (hartree)')
+    ax.spines['bottom'].set_visible(False)
+    save('AU-3-levels')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
