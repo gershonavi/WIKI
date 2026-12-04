@@ -21,7 +21,7 @@ theorem hartree_two_forms (κ ħ m e : ℝ) (hκ : κ ≠ 0) (hħ : ħ ≠ 0) (h
 /-- `a₀ = ħ/(α m c)` with `α = e²/(κ ħ c)`. -/
 theorem bohr_radius_alpha (κ ħ m e c : ℝ) (hκ : κ ≠ 0) (hħ : ħ ≠ 0) (hm : m ≠ 0) (he : e ≠ 0)
     (hc : c ≠ 0) : κ * ħ ^ 2 / (m * e ^ 2) = ħ / (e ^ 2 / (κ * ħ * c) * m * c) := by
-  field_simp
+  field_simp <;> ring
 
 /-- `E_h = e²/(κ a₀) = α² m c²`. -/
 theorem hartree_alpha (κ ħ m e c : ℝ) (hκ : κ ≠ 0) (hħ : ħ ≠ 0) (hm : m ≠ 0) (he : e ≠ 0)
