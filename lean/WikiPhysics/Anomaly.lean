@@ -47,7 +47,7 @@ theorem leptons_alone_anomalous : 2 * yL ^ 3 - ye ^ 3 ≠ 0 := by norm_num [yL, 
 /-! ## π⁰ → γγ -/
 
 /-- Fine-structure constant (CODATA, 1/137.036), pion mass and decay constant, in MeV. -/
-def alpha : ℝ := 1 / 137.036
+noncomputable def alpha : ℝ := 1 / 137.036
 def mpi : ℝ := 134.977
 def fpi : ℝ := 92.1
 
