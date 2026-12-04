@@ -73,10 +73,15 @@ theorem neutron_mass_one_within_error_bar :
   constructor <;> norm_num
 
 /-- A gamma-ray photon cannot be the explanation: to give a proton 5.7 MeV by Compton
-scattering it needs E with 2E²/(2E + m_p c²) = 5.7 MeV (m_p c² = 938.3 MeV), i.e. E ≈ 52 MeV,
-far above any energy available from Po-α + Be. -/
-theorem compton_needs_about_52_MeV :
-    2 * (52 : ℝ) ^ 2 / (2 * 52 + 938.3) < 5.7 ∧ 5.7 < 2 * (53 : ℝ) ^ 2 / (2 * 53 + 938.3) := by
+scattering it needs E with 2E²/(2E + m_p c²) = 5.7 MeV (m_p c² = 938.3 MeV), i.e. E between
+54 and 55 MeV, far above any energy available from Po-α + Be (about 14 MeV at most). For
+5 MeV protons (the Joliot-Curie figure) E is about 51 MeV. -/
+theorem compton_needs_about_55_MeV :
+    2 * (54 : ℝ) ^ 2 / (2 * 54 + 938.3) < 5.7 ∧ 5.7 < 2 * (55 : ℝ) ^ 2 / (2 * 55 + 938.3) := by
+  constructor <;> norm_num
+
+theorem compton_5MeV_needs_about_51_MeV :
+    2 * (50 : ℝ) ^ 2 / (2 * 50 + 938.3) < 5 ∧ 5 < 2 * (52 : ℝ) ^ 2 / (2 * 52 + 938.3) := by
   constructor <;> norm_num
 
 end WikiPhysics.Neutron
