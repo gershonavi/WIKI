@@ -53,7 +53,7 @@
 - [x] Fused quartz
 - [x] Glass-ceramic
 - [x] History of glass
-- [ ] List of glassware
+- [x] List of glassware
 - [x] Lumentum
 - [=] Pitcher (container) — מכוסה בוויקיפדיה העברית: כד
 - [x] Roman glass

@@ -863,6 +863,55 @@ def hg_crown():
     save('HG-2-crown')
 
 
+@fig('GW-1-shapes')
+def gw_shapes():
+    # schematic profiles (right half mirrored): (x, y) points of the outer outline, in cm
+    shapes = {
+        'tumbler': [(3.2, 0), (3.6, 9)],
+        'highball': [(3.0, 0), (3.2, 15)],
+        'shot': [(2.0, 0), (2.4, 6)],
+        'pint': [(3.0, 0), (4.3, 15)],
+        'flute': [(3.2, 0), (0.3, 0.4), (0.3, 9), (2.0, 11), (2.4, 15), (2.5, 22)],
+        'coupe': [(3.5, 0), (0.3, 0.4), (0.3, 10), (5.5, 11.5), (6.0, 14)],
+        'snifter': [(3.5, 0), (0.4, 0.4), (0.4, 4), (4.5, 7), (5.0, 10), (4.2, 13), (3.2, 14)],
+        'wine': [(3.6, 0), (0.3, 0.4), (0.3, 9), (3.8, 12), (4.0, 17), (3.3, 21)],
+    }
+    f, ax = plt.subplots(figsize=(8.4, 2.9))
+    x0 = 0
+    for name, pts in shapes.items():
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        if len(pts) == 2:
+            xs = [pts[0][0], pts[1][0]]
+            ax.plot([x0 - pts[0][0], x0 + pts[0][0]], [0, 0], color=INK)
+        else:
+            ax.plot([x0 - pts[0][0], x0 + pts[0][0]], [0, 0], color=INK)
+            xs, ys = xs[1:], ys[1:]
+        ax.plot([x0 + x for x in xs], ys, color=BLUE, lw=1.8)
+        ax.plot([x0 - x for x in xs], ys, color=BLUE, lw=1.8)
+        if len(pts) == 2:
+            ax.plot([x0 + pts[0][0], x0 + pts[1][0]], [0, pts[1][1]], color=BLUE, lw=1.8)
+            ax.plot([x0 - pts[0][0], x0 - pts[1][0]], [0, pts[1][1]], color=BLUE, lw=1.8)
+        ax.text(x0, -2.5, name, ha='center', fontsize=8)
+        x0 += 13
+    ax.set_aspect('equal')
+    ax.axis('off')
+    save('GW-1-shapes')
+
+
+@fig('GW-2-surface')
+def gw_surface():
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    r = np.linspace(1.5, 6.5, 200)
+    ax.plot(r, np.pi * r ** 2, color=BLUE, lw=2)
+    for rr, name in ((2.5, 'flute'), (5.5, 'coupe')):
+        ax.plot([rr], [np.pi * rr ** 2], 'o', color=RED)
+        ax.text(rr + 0.15, np.pi * rr ** 2 - 8, f'{name}: {np.pi*rr**2:.0f} cm$^2$', fontsize=9)
+    ax.set_xlabel('radius of the liquid surface (cm)')
+    ax.set_ylabel(r'surface area (cm$^2$)')
+    save('GW-2-surface')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
