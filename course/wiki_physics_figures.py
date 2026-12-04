@@ -993,6 +993,67 @@ def ba_masses():
     save('BA-3-masses')
 
 
+@fig('ME-1-nonets')
+def me_nonets():
+    f, axs = plt.subplots(1, 2, figsize=(7.6, 3.6))
+    ps = [(-0.5, 1, r'$K^0$'), (0.5, 1, r'$K^+$'), (-1, 0, r'$\pi^-$'), (1, 0, r'$\pi^+$'),
+          (-0.5, -1, r'$K^-$'), (0.5, -1, r'$\bar K^0$')]
+    vc = [(-0.5, 1, r'$K^{*0}$'), (0.5, 1, r'$K^{*+}$'), (-1, 0, r'$\rho^-$'), (1, 0, r'$\rho^+$'),
+          (-0.5, -1, r'$K^{*-}$'), (0.5, -1, r'$\bar K^{*0}$')]
+    for ax, pts, centre, title in ((axs[0], ps, [r'$\pi^0$', r'$\eta$', r"$\eta'$"], r'pseudoscalar, $J^P=0^-$'),
+                                   (axs[1], vc, [r'$\rho^0$', r'$\omega$', r'$\phi$'], r'vector, $J^P=1^-$')):
+        hexagon = [(-0.5, 1), (0.5, 1), (1, 0), (0.5, -1), (-0.5, -1), (-1, 0), (-0.5, 1)]
+        ax.plot(*zip(*hexagon), color=GREY, lw=0.8)
+        for x, y, lab in pts:
+            ax.plot(x, y, 'o', color=BLUE, ms=9)
+            ax.text(x, y + 0.2, lab, ha='center', fontsize=11)
+        for k, lab in enumerate(centre):
+            ax.plot(-0.18 + 0.18 * k, 0, 'o', color=RED, ms=7)
+        ax.text(0, 0.22, ', '.join(centre), ha='center', fontsize=10, color=RED)
+        ax.set_title(title, fontsize=10)
+        ax.set_xlabel(r'$I_3$')
+        ax.set_ylabel('strangeness S')
+        ax.set_xlim(-1.6, 1.6)
+        ax.set_ylim(-1.5, 1.6)
+        ax.set_yticks([-1, 0, 1])
+    plt.tight_layout()
+    save('ME-1-nonets')
+
+
+@fig('ME-2-decaylength')
+def me_decaylength():
+    p = np.logspace(-1, 2.5, 300)  # GeV/c
+    f, ax = plt.subplots(figsize=(5.6, 3.4))
+    for name, m, tau, col in (('$\\pi^\\pm$', 0.13957, 2.6033e-8, BLUE), ('$K^\\pm$', 0.493677, 1.2380e-8, GREEN),
+                              ('$K^0_S$', 0.497614, 8.954e-11, RED), ('$K^0_L$', 0.497614, 5.116e-8, ORANGE),
+                              ('$B^\\pm$', 5.27926, 1.638e-12, '#6f42c1')):
+        L = p / m * c * tau
+        ax.loglog(p, L, color=col, lw=2, label=name)
+    ax.set_xlabel('momentum p (GeV/c)')
+    ax.set_ylabel(r'mean decay length $\beta\gamma c\tau$ (m)')
+    ax.legend(frameon=False, fontsize=8, ncol=2)
+    save('ME-2-decaylength')
+
+
+@fig('ME-3-quarkonium')
+def me_quarkonium():
+    f, axs = plt.subplots(1, 2, figsize=(6.0, 3.2))
+    for ax, (m0, m1, n0, n1) in zip(axs, ((2983.6, 3096.916, r'$\eta_c(1S)$', r'$J/\psi$'),
+                                          (9398.0, 9460.30, r'$\eta_b(1S)$', r'$\Upsilon(1S)$'))):
+        ax.plot([0, 1], [m0, m0], color=BLUE, lw=3)
+        ax.plot([0, 1], [m1, m1], color=RED, lw=3)
+        ax.text(1.05, m0, n0 + r'  $0^{-+}$', va='center', fontsize=9, color=BLUE)
+        ax.text(1.05, m1, n1 + r'  $1^{--}$', va='center', fontsize=9, color=RED)
+        ax.annotate('', (0.5, m1), (0.5, m0), arrowprops=dict(arrowstyle='<->', color=INK))
+        ax.text(0.55, (m0 + m1) / 2, f'{m1-m0:.0f} MeV', fontsize=9)
+        ax.set_xlim(-0.1, 2.2)
+        ax.set_ylim(m0 - 0.4 * (m1 - m0), m1 + 0.4 * (m1 - m0))
+        ax.set_xticks([])
+        ax.set_ylabel(r'mass (MeV/$c^2$)')
+    plt.tight_layout()
+    save('ME-3-quarkonium')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
