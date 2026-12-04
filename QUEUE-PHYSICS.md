@@ -67,7 +67,7 @@
 - [x] Absolute space and time
 - [x] Absorption band
 - [x] Acoustic resonance
-- [ ] AdS/CFT correspondence
+- [x] AdS/CFT correspondence
 - [ ] Amount of substance
 - [ ] Angular displacement
 - [ ] Anomaly (physics)
