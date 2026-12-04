@@ -912,6 +912,87 @@ def gw_surface():
     save('GW-2-surface')
 
 
+@fig('BA-1-multiplets')
+def ba_multiplets():
+    f, axs = plt.subplots(1, 2, figsize=(7.6, 3.6))
+    # octet J=1/2: (I3, S, label)
+    octet = [(-0.5, 0, 'n'), (0.5, 0, 'p'), (-1, -1, r'$\Sigma^-$'), (0, -1, r'$\Sigma^0$'), (1, -1, r'$\Sigma^+$'),
+             (-0.5, -2, r'$\Xi^-$'), (0.5, -2, r'$\Xi^0$')]
+    ax = axs[0]
+    hexagon = [(-0.5, 0), (0.5, 0), (1, -1), (0.5, -2), (-0.5, -2), (-1, -1), (-0.5, 0)]
+    ax.plot(*zip(*hexagon), color=GREY, lw=0.8)
+    for x, y, lab in octet:
+        ax.plot(x, y, 'o', color=BLUE, ms=9)
+        ax.text(x, y + 0.22, lab, ha='center', fontsize=11)
+    ax.plot(0.12, -1, 'o', color=RED, ms=7)
+    ax.text(0.2, -1.3, r'$\Lambda$', color=RED, fontsize=11)
+    ax.set_title(r'octet, $J^P=1/2^+$', fontsize=10)
+    dec = [(-1.5, 0, r'$\Delta^-$'), (-0.5, 0, r'$\Delta^0$'), (0.5, 0, r'$\Delta^+$'), (1.5, 0, r'$\Delta^{++}$'),
+           (-1, -1, r'$\Sigma^{*-}$'), (0, -1, r'$\Sigma^{*0}$'), (1, -1, r'$\Sigma^{*+}$'),
+           (-0.5, -2, r'$\Xi^{*-}$'), (0.5, -2, r'$\Xi^{*0}$'), (0, -3, r'$\Omega^-$')]
+    ax = axs[1]
+    ax.plot([-1.5, 1.5, 0, -1.5], [0, 0, -3, 0], color=GREY, lw=0.8)
+    for x, y, lab in dec:
+        ax.plot(x, y, 'o', color=RED if lab == r'$\Omega^-$' else BLUE, ms=9)
+        ax.text(x, y + 0.22, lab, ha='center', fontsize=11)
+    ax.set_title(r'decuplet, $J^P=3/2^+$', fontsize=10)
+    for ax in axs:
+        ax.set_xlabel(r'isospin projection $I_3$')
+        ax.set_ylabel('strangeness S')
+        ax.set_xlim(-2, 2)
+        ax.set_ylim(-3.5, 0.6)
+        ax.set_yticks([0, -1, -2, -3])
+    plt.tight_layout()
+    save('BA-1-multiplets')
+
+
+@fig('BA-2-spacing')
+def ba_spacing():
+    S = [0, -1, -2, -3]
+    m = [1232, (1382.80 + 1383.7 + 1387.2) / 3, (1531.80 + 1535.0) / 2, 1672.45]
+    f, ax = plt.subplots(figsize=(5.0, 3.2))
+    ax.plot(S[:3], m[:3], 'o', color=BLUE, ms=8, label='measured (input)')
+    step = ((m[1] - m[0]) + (m[2] - m[1])) / 2
+    ax.plot([0, -3], [m[0], m[0] + 3 * step], ls='--', color=GREY)
+    ax.plot([-3], [m[2] + step], 's', color=GREEN, ms=8, label=f'predicted: {m[2]+step:.0f} MeV')
+    ax.errorbar([-3], [m[3]], yerr=[0.29], fmt='o', color=RED, capsize=4, label='measured 1672.45 MeV')
+    ax.set_xlabel('strangeness S')
+    ax.set_ylabel(r'mass (MeV/$c^2$)')
+    ax.invert_xaxis()
+    ax.legend(frameon=False, fontsize=8)
+    for x, y, lab in zip(S, m, [r'$\Delta$', r'$\Sigma^*$', r'$\Xi^*$', r'$\Omega^-$']):
+        ax.text(x + 0.15, y + 10, lab, fontsize=10)
+    save('BA-2-spacing')
+
+
+@fig('BA-3-masses')
+def ba_masses():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('bd', os.path.join(os.path.dirname(OUT), '..', 'tools', 'baryons_data.py'))
+    bd = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(bd)
+    import re as _re
+    f, ax = plt.subplots(figsize=(6.4, 3.4))
+    for rows, col, lab, dx in ((bd.HALF, BLUE, r'$J=1/2$', -0.12), (bd.THREEHALF, RED, r'$J=3/2$', 0.12)):
+        xs, ys = [], []
+        for r in rows:
+            mm = _re.match(r'[0-9.]+', r[3].replace(' ', ''))
+            if not mm:
+                continue
+            nheavy = r[2].count('c') + r[2].count('b') * 1
+            nb = r[2].count('b')
+            nc = r[2].count('c')
+            x = nc + 3 * nb
+            xs.append(x + dx)
+            ys.append(float(mm.group()))
+        ax.plot(xs, ys, 'o', color=col, ms=5, label=lab)
+    ax.set_xticks([0, 1, 2, 3])
+    ax.set_xticklabels(['u, d, s only', 'one c', 'two c', 'one b'])
+    ax.set_ylabel(r'mass (MeV/$c^2$)')
+    ax.legend(frameon=False, fontsize=8)
+    save('BA-3-masses')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

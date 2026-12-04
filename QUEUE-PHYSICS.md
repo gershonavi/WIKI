@@ -41,7 +41,7 @@
 
 - [ ] Glossary of physics
 - [x] Introduction to gauge theory
-- [ ] List of baryons
+- [x] List of baryons
 - [ ] List of mesons
 - [=] List of Nobel laureates in Physics — מכוסה בוויקיפדיה העברית: פרס נובל לפיזיקה
 - [ ] Outline of physics
