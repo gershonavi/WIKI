@@ -81,7 +81,7 @@
 - [x] Barn (unit)
 - [x] Baryon asymmetry
 - [x] Bell test
-- [ ] Berman flow
+- [x] Berman flow
 - [ ] Binding energy
 - [ ] BKS theory
 - [ ] Boiling water reactor
