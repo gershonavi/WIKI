@@ -1997,6 +1997,66 @@ def aqm_grover():
     save('AQM-4-grover')
 
 
+# ===================================================================== Applied mechanics
+@fig('APM-1-buoyancy')
+def apm_buoyancy():
+    ax = blank(4.8, 3.8)
+    ax.add_patch(Rectangle((-2.2, -2.6), 4.4, 2.6, fc='#d8ecfb', ec='none'))
+    ax.plot([-2.2, 2.2], [0, 0], color=BLUE, lw=1.5)
+    ax.add_patch(Rectangle((-0.6, -1.8), 1.2, 1.0, fc='#f2cc8f', ec=INK))
+    for x in np.linspace(-0.45, 0.45, 4):
+        arrow(ax, (x, -0.35), (x, -0.78), c=RED, lw=1.2, ms=8)
+        arrow(ax, (x, -2.45), (x, -1.82), c=RED, lw=1.6, ms=9)
+    for y in (-1.05, -1.55):
+        L = 0.25 + 0.25 * (-y)
+        arrow(ax, (-0.6 - L, y), (-0.62, y), c=GREY, lw=1, ms=7)
+        arrow(ax, (0.6 + L, y), (0.62, y), c=GREY, lw=1, ms=7)
+    ax.text(0.75, -0.45, r'$p = \rho g h$', fontsize=10)
+    ax.text(0.75, -2.35, r'$p = \rho g (h + a)$', fontsize=10)
+    ax.text(-2.1, -2.95, r'net upward force $= \rho g a A = \rho_{fluid}\, V g$', fontsize=10)
+    ax.text(-2.1, 0.12, 'water surface', fontsize=8.5, color=BLUE)
+    ax.set_xlim(-2.3, 2.6)
+    ax.set_ylim(-3.15, 0.5)
+    save('APM-1-buoyancy')
+
+
+@fig('APM-2-cantilever')
+def apm_cantilever():
+    L, P, E, I = 2.0, 1000.0, 200e9, 8.33e-6
+    x = np.linspace(0, L, 200)
+    y = P * x ** 2 * (3 * L - x) / (6 * E * I)
+    f, ax = plt.subplots(figsize=(5.6, 3.0))
+    ax.plot(x, -y * 1000, color=BLUE, lw=3)
+    ax.plot([0, L], [0, 0], color=GREY, ls='--')
+    ax.add_patch(Rectangle((-0.12, -1.2), 0.12, 1.6, fc='#bbbbbb', ec=INK, hatch='//'))
+    arrow(ax, (L, 0.5), (L, -y[-1] * 1000 - 0.05), c=RED)
+    ax.text(L - 0.45, 0.55, r'$P = 1$ kN', color=RED)
+    ax.text(0.3, -1.0, r'$y(x) = \frac{P x^2 (3L - x)}{6EI}$, tip: $\frac{PL^3}{3EI}$', fontsize=10)
+    ax.set_xlabel('x (m)')
+    ax.set_ylabel('deflection (mm)')
+    ax.set_xlim(-0.2, 2.3)
+    save('APM-2-cantilever')
+
+
+@fig('APM-3-buckling')
+def apm_buckling():
+    E, sy = 200e3, 250.0
+    lam = np.linspace(10, 250, 400)
+    euler = np.pi ** 2 * E / lam ** 2
+    lam_c = np.sqrt(2 * np.pi ** 2 * E / sy)
+    johnson = np.where(lam < lam_c, sy - (sy * lam / (2 * np.pi)) ** 2 / E, euler)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(lam, np.minimum(euler, 600), color=GREY, ls='--', label=r'Euler $\pi^2 E/\lambda^2$')
+    ax.plot(lam, johnson, color=BLUE, lw=2, label='with yielding (Johnson)')
+    ax.axhline(sy, color=RED, lw=0.8, ls=':')
+    ax.text(180, sy + 10, 'yield stress 250 MPa', color=RED, fontsize=8)
+    ax.set_xlabel(r'slenderness $\lambda = L_{eff}/r$')
+    ax.set_ylabel('critical stress (MPa)')
+    ax.set_ylim(0, 400)
+    ax.legend(fontsize=8.5)
+    save('APM-3-buckling')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

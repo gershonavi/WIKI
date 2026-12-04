@@ -5,6 +5,7 @@ import WikiPhysics.AdSCFT
 import WikiPhysics.AmountOfSubstance
 import WikiPhysics.AngularDisplacement
 import WikiPhysics.Anomaly
+import WikiPhysics.AppliedMechanics
 import WikiPhysics.Atmosphere
 import WikiPhysics.BackgroundRadiation
 import WikiPhysics.Baryons
