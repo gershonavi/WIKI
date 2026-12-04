@@ -56,11 +56,11 @@ The Ω⁻ is predicted one more step above Ξ*, with the step taken as the mean 
 measured steps. -/
 
 def mDelta : ℝ := 1232
-def mSigmaStar : ℝ := (1382.80 + 1383.7 + 1387.2) / 3
-def mXiStar : ℝ := (1531.80 + 1535.0) / 2
+noncomputable def mSigmaStar : ℝ := (1382.80 + 1383.7 + 1387.2) / 3
+noncomputable def mXiStar : ℝ := (1531.80 + 1535.0) / 2
 
 /-- Equal-spacing prediction: m_Ω = m_Ξ* + ((m_Σ* − m_Δ) + (m_Ξ* − m_Σ*)) / 2. -/
-def omegaPrediction : ℝ := mXiStar + ((mSigmaStar - mDelta) + (mXiStar - mSigmaStar)) / 2
+noncomputable def omegaPrediction : ℝ := mXiStar + ((mSigmaStar - mDelta) + (mXiStar - mSigmaStar)) / 2
 
 theorem omega_prediction_value : 1684 < omegaPrediction ∧ omegaPrediction < 1684.2 := by
   unfold omegaPrediction mXiStar mSigmaStar mDelta; constructor <;> norm_num
