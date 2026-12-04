@@ -75,7 +75,7 @@
 - [x] Applied mechanics
 - [x] Astronomia nova
 - [x] Astronomical spectroscopy
-- [ ] Atomic Age
+- [x] Atomic Age
 - [=] Atomic force microscopy (מיקרוסקופ כוח אטומי)
 - [ ] Atomic units
 - [ ] Barn (unit)
