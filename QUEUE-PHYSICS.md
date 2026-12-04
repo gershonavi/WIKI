@@ -72,7 +72,7 @@
 - [x] Angular displacement
 - [x] Anomaly (physics)
 - [x] Applications of quantum mechanics
-- [ ] Applied mechanics
+- [x] Applied mechanics
 - [ ] Astronomia nova
 - [ ] Astronomical spectroscopy
 - [ ] Atomic Age
