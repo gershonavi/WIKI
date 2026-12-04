@@ -1857,6 +1857,87 @@ def ang_commutator():
     save('ANG-3-commutator')
 
 
+# ===================================================================== Anomaly (physics)
+@fig('ANO-1-triangle')
+def ano_triangle():
+    ax = blank(5.0, 3.6)
+    P = np.array([[0, 1.0], [-0.95, -0.6], [0.95, -0.6]])
+    for a_, b_ in [(0, 1), (1, 2), (2, 0)]:
+        A, B = P[a_], P[b_]
+        ax.plot([A[0], B[0]], [A[1], B[1]], color=INK, lw=2)
+        M = (A + B) / 2
+        d = (B - A) / np.linalg.norm(B - A)
+        arrow(ax, tuple(M - 0.08 * d), tuple(M + 0.08 * d), c=INK, ms=14)
+    def wavy(A, B, col):
+        t = np.linspace(0, 1, 200)
+        d = B - A
+        nrm = np.array([-d[1], d[0]]) / np.linalg.norm(d)
+        pts = A[None, :] + t[:, None] * d[None, :] + 0.06 * np.sin(2 * np.pi * 7 * t)[:, None] * nrm[None, :]
+        ax.plot(pts[:, 0], pts[:, 1], color=col, lw=1.6)
+    wavy(P[0], P[0] + np.array([0, 0.9]), RED)
+    wavy(P[1], P[1] + np.array([-0.8, -0.5]), BLUE)
+    wavy(P[2], P[2] + np.array([0.8, -0.5]), BLUE)
+    ax.text(0.12, 1.75, r'axial current $J^\mu_5$ (or gauge field $B$)', fontsize=9, color=RED)
+    ax.text(-1.9, -1.25, r'photon / $W^a$', fontsize=9, color=BLUE)
+    ax.text(1.0, -1.25, r'photon / $W^b$', fontsize=9, color=BLUE)
+    ax.text(0, -0.25, 'fermion\nloop', ha='center', fontsize=9)
+    ax.set_xlim(-2.0, 2.4)
+    ax.set_ylim(-1.4, 2.0)
+    save('ANO-1-triangle')
+
+
+@fig('ANO-2-running')
+def ano_running():
+    MZ, aZ = 91.1876, 0.118
+    def alpha(Q, nf):
+        b0 = 11 - 2 * nf / 3
+        return 1 / (1 / aZ + b0 / (2 * np.pi) * np.log(Q / MZ))
+    Q = np.logspace(np.log10(2), 3, 300)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.semilogx(Q, alpha(Q, 5), color=BLUE, lw=2, label='one loop, 5 flavours')
+    pts = [(5, 0.214, 0.01), (10, 0.177, 0.006), (91.19, 0.118, 0.001), (200, 0.105, 0.003), (500, 0.093, 0.004)]
+    for q, a, e in pts:
+        ax.errorbar([q], [a], yerr=[e], fmt='o', color=RED, capsize=3, ms=4)
+    ax.set_xlabel('energy scale Q (GeV)')
+    ax.set_ylabel(r'strong coupling $\alpha_s(Q)$')
+    ax.text(30, 0.19, 'weak at short distances\n(asymptotic freedom)', fontsize=8.5)
+    ax.legend(fontsize=8.5)
+    save('ANO-2-running')
+
+
+@fig('ANO-3-cancel')
+def ano_cancel():
+    # left-handed Weyl fields of one generation (right-handed counted with conjugate charge)
+    fields = [('Q_L', 6, 1 / 6, BLUE), ('u_R', 3, -2 / 3, GREEN), ('d_R', 3, 1 / 3, '#7cc47f'),
+              ('L_L', 2, -1 / 2, ORANGE), ('e_R', 1, 1, RED)]
+    conds = [('grav-U(1): sum Y', lambda m, y: m * y), ('U(1)$^3$: sum Y$^3$', lambda m, y: m * y ** 3)]
+    f, axs = plt.subplots(1, 2, figsize=(7.0, 3.0))
+    for ax, (title, fn) in zip(axs, conds):
+        vals = [fn(m, y) for _, m, y, _ in fields]
+        ax.bar([n for n, *_ in fields], vals, color=[c for *_, c in fields])
+        ax.axhline(0, color=INK, lw=0.8)
+        ax.set_title(f'{title} = {sum(vals):.0f}', fontsize=10)
+        for i2, v in enumerate(vals):
+            ax.text(i2, v + (0.04 if v >= 0 else -0.12), f'{v:+.3f}', ha='center', fontsize=7.5)
+    save('ANO-3-cancel')
+
+
+@fig('ANO-4-pi0')
+def ano_pi0():
+    al, m, fpi = 1 / 137.036, 134.977, 92.1
+    def gamma(Nc):
+        return (Nc / 3) ** 2 * al ** 2 * m ** 3 / (64 * np.pi ** 3 * fpi ** 2) * 1e6   # eV
+    f, ax = plt.subplots(figsize=(5.0, 3.2))
+    N = np.arange(1, 5)
+    ax.plot(N, [gamma(n) for n in N], 'o', color=BLUE, ms=8, label='anomaly prediction')
+    ax.axhspan(7.80 - 0.12, 7.80 + 0.12, color=RED, alpha=0.25, label='measured 7.80 +- 0.12 eV')
+    ax.set_xticks(N)
+    ax.set_xlabel(r'number of quark colours $N_c$')
+    ax.set_ylabel(r'$\Gamma(\pi^0\to\gamma\gamma)$ (eV)')
+    ax.legend(fontsize=8.5, loc='upper left')
+    save('ANO-4-pi0')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
