@@ -79,7 +79,7 @@
 - [=] Atomic force microscopy (מיקרוסקופ כוח אטומי)
 - [x] Atomic units
 - [x] Barn (unit)
-- [ ] Baryon asymmetry
+- [x] Baryon asymmetry
 - [ ] Bell test
 - [ ] Berman flow
 - [ ] Binding energy
