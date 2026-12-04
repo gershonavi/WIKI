@@ -68,7 +68,7 @@
 - [x] Absorption band
 - [x] Acoustic resonance
 - [x] AdS/CFT correspondence
-- [ ] Amount of substance
+- [x] Amount of substance
 - [ ] Angular displacement
 - [ ] Anomaly (physics)
 - [ ] Applications of quantum mechanics
