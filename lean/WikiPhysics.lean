@@ -6,6 +6,7 @@ import WikiPhysics.Causality
 import WikiPhysics.DavissonGermer
 import WikiPhysics.ElementaryCharge
 import WikiPhysics.GaugeIntro
+import WikiPhysics.Glossary
 import WikiPhysics.Glass
 import WikiPhysics.InertialFrame
 import WikiPhysics.Mesons

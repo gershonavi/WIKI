@@ -39,7 +39,7 @@
 
 ### רשימות, סקירות והיסטוריה (6)
 
-- [ ] Glossary of physics
+- [x] Glossary of physics
 - [x] Introduction to gauge theory
 - [x] List of baryons
 - [x] List of mesons

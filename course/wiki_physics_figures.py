@@ -1094,6 +1094,158 @@ def op_scales():
     ax.spines['left'].set_visible(False)
     save('OP-2-scales')
 
+# ===================================================================== Glossary of physics
+@fig('GP-1-spectrum')
+def gp_spectrum():
+    bands = [(-14, -11, 'gamma', '#6e40c9'), (-11, -8, 'X-ray', '#8250df'), (-8, -6.4, 'UV', '#a475f9'),
+             (-6.4, -6.1, '', None), (-6.1, -3, 'infrared', '#d1242f'), (-3, -1, 'microwave', '#e16f24'),
+             (-1, 3, 'radio', '#bf8700')]
+    f, ax = plt.subplots(figsize=(7.6, 2.3))
+    for a, b, lab, col in bands:
+        if col:
+            ax.add_patch(Rectangle((a, 0), b - a, 1, fc=col, ec='white', alpha=0.85))
+            ax.text((a + b) / 2, 0.5, lab, ha='center', va='center', color='white', fontsize=9)
+    vis = np.linspace(-6.4, -6.1, 40)
+    cmap = plt.get_cmap('nipy_spectral')
+    for i2 in range(39):
+        ax.add_patch(Rectangle((vis[i2], 0), vis[i2 + 1] - vis[i2], 1, fc=cmap(0.15 + 0.7 * i2 / 39), ec='none'))
+    ax.annotate('visible\n380-750 nm', xy=(-6.25, 1.0), xytext=(-6.25, 1.55), ha='center', fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.set_xlim(-14, 3)
+    ax.set_ylim(-0.1, 2.1)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlabel(r'$\log_{10}(\lambda$ / m$)$')
+    sec = ax.secondary_xaxis('top', functions=(lambda x: np.log10(c) - x, lambda y: np.log10(c) - y))
+    sec.set_xlabel(r'$\log_{10}(f$ / Hz$)$')
+    save('GP-1-spectrum')
+
+
+@fig('GP-2-stressstrain')
+def gp_stressstrain():
+    E = 200e3   # MPa
+    eps = np.linspace(0, 0.25, 600)
+    sy, su = 250.0, 420.0
+    ey = sy / E
+    sig = np.where(eps < ey, E * eps,
+                   np.where(eps < 0.02, sy,
+                            np.where(eps < 0.15, sy + (su - sy) * np.sin(np.pi / 2 * (eps - 0.02) / 0.13),
+                                     su - 900 * (eps - 0.15) ** 2)))
+    sig = np.where(eps <= 0.22, sig, np.nan)
+    f, ax = plt.subplots(figsize=(5.6, 3.6))
+    ax.plot(eps * 100, sig, color=BLUE, lw=2)
+    ax.plot([22], [su - 900 * 0.07 ** 2], 'x', color=RED, ms=10, mew=2)
+    ax.annotate('elastic: slope = E', xy=(0.06, 120), xytext=(3, 60), fontsize=9,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.annotate('yield point', xy=(0.5, sy), xytext=(3, 180), fontsize=9, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.annotate('strain hardening', xy=(9, 380), xytext=(4, 300), fontsize=9)
+    ax.annotate('ultimate tensile strength', xy=(15, su), xytext=(9, 455), fontsize=9,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.annotate('fracture', xy=(22, 376), xytext=(19.5, 300), fontsize=9, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.axvspan(0, 22, ymax=0.0)
+    ax.fill_between(eps * 100, 0, np.nan_to_num(sig), color=BLUE, alpha=0.08)
+    ax.text(11, 120, 'area = toughness\n(energy per volume)', ha='center', fontsize=9, color=BLUE)
+    ax.set_xlabel(r'strain $\varepsilon$ (%)')
+    ax.set_ylabel(r'stress $\sigma$ (MPa)')
+    ax.set_xlim(0, 25)
+    ax.set_ylim(0, 500)
+    save('GP-2-stressstrain')
+
+
+@fig('GP-3-standing')
+def gp_standing():
+    x = np.linspace(0, 1, 400)
+    f, axs = plt.subplots(3, 1, figsize=(5.4, 3.8), sharex=True)
+    for n, ax in zip((1, 2, 3), axs):
+        for ph in np.linspace(0, np.pi, 7):
+            ax.plot(x, np.sin(n * np.pi * x) * np.cos(ph), color=BLUE, alpha=0.25 + 0.5 * (ph in (0, np.pi)), lw=1.2)
+        nodes = np.arange(0, n + 1) / n
+        ax.plot(nodes, 0 * nodes, 'o', color=RED, ms=5)
+        ax.text(1.03, 0, rf'$n={n}$,  $\lambda={2}L/{n}$' if n > 1 else r'$n=1$,  $\lambda=2L$', va='center', fontsize=10)
+        ax.set_yticks([])
+        ax.set_ylim(-1.2, 1.2)
+        ax.spines['left'].set_visible(False)
+    axs[-1].set_xticks([0, 1])
+    axs[-1].set_xticklabels(['0', 'L'])
+    axs[0].text(0.5, 1.35, 'red dots: nodes', ha='center', fontsize=9, color=RED)
+    save('GP-3-standing')
+
+
+@fig('GP-4-phase')
+def gp_phase():
+    f, ax = plt.subplots(figsize=(5.4, 3.8))
+    # schematic water diagram, log pressure
+    Tt, pt = 273.16, 611.657
+    Tc, pc = 647.1, 22.064e6
+    T1 = np.linspace(200, Tt, 100)
+    ps = pt * np.exp(-51059 / 8.314 * (1 / T1 - 1 / Tt))          # sublimation (Clausius-Clapeyron)
+    T2 = np.linspace(Tt, Tc, 200)
+    pv = pt * np.exp(-40700 / 8.314 * (1 / T2 - 1 / Tt))          # vaporisation (approx.)
+    pv = pv * (pc / pv[-1]) ** ((T2 - Tt) / (Tc - Tt))            # pin to the critical point
+    pm = np.logspace(np.log10(pt), 9, 50)
+    Tm = Tt - 7.4e-8 * (pm - pt)                                  # melting line leans left (water)
+    ax.semilogy(T1, ps, color=INK)
+    ax.semilogy(T2, pv, color=INK)
+    ax.semilogy(Tm, pm, color=INK)
+    ax.plot([Tt], [pt], 'o', color=RED)
+    ax.plot([Tc], [pc], 'o', color=BLUE)
+    ax.annotate('triple point\n273.16 K, 611.657 Pa', xy=(Tt, pt), xytext=(300, 15), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    ax.annotate('critical point\n647 K, 22.1 MPa', xy=(Tc, pc), xytext=(520, 3e8), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=BLUE))
+    ax.text(220, 1e6, 'solid', fontsize=11)
+    ax.text(400, 3e7, 'liquid', fontsize=11)
+    ax.text(450, 3e2, 'gas', fontsize=11)
+    ax.axhline(101325, color=GREY, ls=':', lw=1)
+    ax.text(205, 1.4e5, '1 atm', fontsize=8, color=GREY)
+    ax.set_xlabel('temperature T (K)')
+    ax.set_ylabel('pressure p (Pa)')
+    ax.set_xlim(200, 700)
+    ax.set_ylim(1, 1e9)
+    save('GP-4-phase')
+
+
+@fig('GP-5-machines')
+def gp_machines():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 3.0))
+    for a in (a1, a2):
+        a.set_aspect('equal')
+        a.axis('off')
+    # lever
+    a1.plot([-3, 1], [0.5, 0.5], color=INK, lw=4)
+    a1.add_patch(Polygon([[0, 0.45], [-0.3, -0.1], [0.3, -0.1]], fc=GREY, ec=INK))
+    a1.add_patch(Rectangle((0.55, 0.55), 0.4, 0.4, fc=ORANGE, ec=INK))
+    arrow(a1, (0.75, 0.55), (0.75, -0.6), c=RED)
+    arrow(a1, (-2.9, 1.6), (-2.9, 0.55), c=GREEN)
+    a1.text(0.95, -0.6, r'$F_2$', color=RED)
+    a1.text(-2.75, 1.4, r'$F_1$', color=GREEN)
+    a1.annotate('', xy=(-3, 0.15), xytext=(0, 0.15), arrowprops=dict(arrowstyle='<->', color=INK))
+    a1.text(-1.5, -0.2, r'$d_1$', ha='center')
+    a1.annotate('', xy=(0, 1.1), xytext=(0.75, 1.1), arrowprops=dict(arrowstyle='<->', color=INK))
+    a1.text(0.37, 1.2, r'$d_2$', ha='center')
+    a1.text(-1, -0.8, r'$F_1 d_1 = F_2 d_2$', ha='center', fontsize=11)
+    a1.set_xlim(-3.4, 1.5)
+    a1.set_ylim(-1.0, 2.0)
+    # block and tackle: fixed pulley above, movable pulley carries the load; 2 strands hold it
+    a2.plot([-1.6, 1.6], [3, 3], color=INK, lw=3)
+    a2.add_patch(Circle((0.45, 2.3), 0.45, fc='white', ec=INK, lw=1.5, zorder=3))
+    a2.add_patch(Circle((-0.45, 0.9), 0.45, fc='white', ec=INK, lw=1.5, zorder=3))
+    a2.plot([0.45, 0.45], [2.3, 3], color=INK, zorder=4)
+    a2.add_patch(Arc((-0.45, 0.9), 0.9, 0.9, theta1=180, theta2=360, color=BLUE, lw=1.6, zorder=4))
+    a2.add_patch(Arc((0.45, 2.3), 0.9, 0.9, theta1=0, theta2=180, color=BLUE, lw=1.6, zorder=4))
+    a2.plot([-0.9, -0.9], [0.9, 3], color=BLUE, lw=1.6)        # strand 1: ceiling to movable pulley
+    a2.plot([0.0, 0.0], [0.9, 2.3], color=BLUE, lw=1.6)        # strand 2: movable to fixed pulley
+    a2.plot([0.9, 0.9], [2.3, 0.3], color=BLUE, lw=1.6)        # free end
+    arrow(a2, (0.9, 0.3), (0.9, -0.4), c=GREEN)
+    a2.text(1.0, -0.3, r'$F = W/2$', color=GREEN)
+    a2.plot([-0.45, -0.45], [0.45, 0.1], color=INK)
+    a2.add_patch(Rectangle((-0.85, -0.6), 0.8, 0.7, fc=ORANGE, ec=INK))
+    a2.text(-0.45, -0.25, r'$W$', ha='center', va='center')
+    a2.text(-1.9, 1.6, '2 strands\nhold the load', fontsize=8.5, color=BLUE, ha='center')
+    a2.set_xlim(-2.6, 2.2)
+    a2.set_ylim(-1.0, 3.2)
+    save('GP-5-machines')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
