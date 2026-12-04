@@ -1054,6 +1054,47 @@ def me_quarkonium():
     save('ME-3-quarkonium')
 
 
+@fig('OP-1-domains')
+def op_domains():
+    f, ax = plt.subplots(figsize=(5.6, 4.0))
+    ax.add_patch(Rectangle((0, 0), 1, 1, fc='#e8f0fb', ec=INK))
+    ax.add_patch(Rectangle((1, 0), 1, 1, fc='#fbe8e8', ec=INK))
+    ax.add_patch(Rectangle((0, 1), 1, 1, fc='#e8f7ea', ec=INK))
+    ax.add_patch(Rectangle((1, 1), 1, 1, fc='#fff1dc', ec=INK))
+    ax.text(0.5, 0.5, 'classical\nmechanics', ha='center', va='center', fontsize=11)
+    ax.text(1.5, 0.5, 'relativistic\nmechanics', ha='center', va='center', fontsize=11)
+    ax.text(0.5, 1.5, 'quantum\nmechanics', ha='center', va='center', fontsize=11)
+    ax.text(1.5, 1.5, 'quantum field\ntheory', ha='center', va='center', fontsize=11)
+    ax.set_xticks([0.5, 1.5])
+    ax.set_xticklabels([r'$v \ll c$', r'$v \sim c$'])
+    ax.set_yticks([0.5, 1.5])
+    ax.set_yticklabels([r'$S \gg \hbar$', r'$S \sim \hbar$'])
+    ax.set_xlabel('speed compared with light')
+    ax.set_ylabel(r'action compared with $\hbar$')
+    ax.set_xlim(0, 2)
+    ax.set_ylim(0, 2)
+    ax.set_aspect('equal')
+    save('OP-1-domains')
+
+
+@fig('OP-2-scales')
+def op_scales():
+    items = [(-35, 'Planck length'), (-18, 'quarks probed at LHC'), (-15, 'proton'), (-10, 'atom'),
+             (-7, 'virus'), (-5, 'cell'), (0, 'human'), (7, 'Earth'), (11, 'Sun - Earth'),
+             (16, 'light year'), (21, 'galaxy'), (26, 'observable universe')]
+    f, ax = plt.subplots(figsize=(7.4, 2.4))
+    ax.axhline(0, color=INK)
+    for i2, (e, lab) in enumerate(items):
+        ax.plot([e], [0], 'o', color=BLUE)
+        y = 0.3 if i2 % 2 == 0 else -0.45
+        ax.text(e, y, lab, ha='center', fontsize=7.5)
+    ax.set_xlabel(r'$\log_{10}$(size / metre)')
+    ax.set_yticks([])
+    ax.set_ylim(-0.8, 0.7)
+    ax.spines['left'].set_visible(False)
+    save('OP-2-scales')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

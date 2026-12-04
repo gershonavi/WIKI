@@ -44,7 +44,7 @@
 - [x] List of baryons
 - [x] List of mesons
 - [=] List of Nobel laureates in Physics — מכוסה בוויקיפדיה העברית: פרס נובל לפיזיקה
-- [ ] Outline of physics
+- [x] Outline of physics
 
 ### זכוכית ותעשיית הזכוכית (10)
 
