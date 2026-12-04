@@ -2179,6 +2179,94 @@ def anv_third():
     save('ANV-4-thirdlaw')
 
 
+# ===================================================================== Astronomical spectroscopy
+@fig('ASP-1-blackbody')
+def asp_blackbody():
+    lam = np.linspace(100e-9, 3000e-9, 600)
+    f, ax = plt.subplots(figsize=(5.6, 3.4))
+    b = 2.897771955e-3
+    for T, col in [(3500, RED), (5772, ORANGE), (10000, BLUE)]:
+        B = 2 * h * c ** 2 / lam ** 5 / (np.exp(h * c / (lam * kB * T)) - 1)
+        ax.plot(lam * 1e9, B / 1e12, color=col, lw=1.8, label=f'{T} K')
+        ax.plot([b / T * 1e9], [2 * h * c ** 2 / (b / T) ** 5 / (np.exp(h * c / (b * kB)) - 1) / 1e12], 'o', color=col)
+    ax.axvspan(380, 750, color='#fff3b0', zorder=0)
+    ax.set_yscale('log')
+    ax.set_ylim(1e-3, 1e3)
+    ax.set_xlabel('wavelength (nm)')
+    ax.set_ylabel(r'spectral radiance (TW m$^{-3}$ sr$^{-1}$)')
+    ax.text(1500, 2e2, r'peaks: $\lambda_{max} T = b$', fontsize=10)
+    ax.legend(fontsize=8.5, loc='lower right')
+    save('ASP-1-blackbody')
+
+
+@fig('ASP-2-fraunhofer')
+def asp_fraunhofer():
+    lines = [('A', 759.370), ('B', 686.719), ('C', 656.281), ('D', 589.3), ('E', 527.039), ('b', 517.3),
+             ('F', 486.134), ('G', 430.790), ('h', 410.175), ('H', 396.847), ('K', 393.368)]
+    lam = np.linspace(380, 770, 800)
+    f, ax = plt.subplots(figsize=(7.2, 1.9))
+    def wl_rgb(w):   # approximate visible colour (Bruton)
+        if w < 440: r, g, b = -(w - 440) / 60, 0, 1
+        elif w < 490: r, g, b = 0, (w - 440) / 50, 1
+        elif w < 510: r, g, b = 0, 1, -(w - 510) / 20
+        elif w < 580: r, g, b = (w - 510) / 70, 1, 0
+        elif w < 645: r, g, b = 1, -(w - 645) / 65, 0
+        else: r, g, b = 1, 0, 0
+        fac = 0.3 + 0.7 * (w - 380) / 40 if w < 420 else (0.3 + 0.7 * (780 - w) / 80 if w > 700 else 1)
+        return (r * fac, g * fac, b * fac)
+    for i2 in range(len(lam) - 1):
+        ax.axvspan(lam[i2], lam[i2 + 1], color=wl_rgb(lam[i2]), lw=0)
+    for name, l in lines:
+        ax.axvline(l, color='black', lw=2.2 if name in ('C', 'F', 'H', 'K', 'D') else 1.2)
+        ax.text(l + (-3 if name == 'K' else 3 if name == 'H' else 0), 1.06, name, ha='center', fontsize=9,
+                transform=ax.get_xaxis_transform())
+    ax.set_xlim(385, 770)
+    ax.set_yticks([])
+    ax.set_xlabel('wavelength (nm)')
+    save('ASP-2-fraunhofer')
+
+
+@fig('ASP-3-grating')
+def asp_grating():
+    d = 1e-3 / 600
+    ax = blank(5.4, 3.6)
+    ax.plot([-0.05, 0.05], [-1.2, 1.2], color=INK, lw=3)
+    arrow(ax, (-1.6, 0), (-0.05, 0), c=INK)
+    ax.text(-1.55, 0.08, 'white light', fontsize=9)
+    for m in range(-2, 3):
+        for lam, col in [(420e-9, BLUE), (650e-9, RED)]:
+            sn = m * lam / d
+            if abs(sn) < 1:
+                th = np.arcsin(sn)
+                L = 1.6
+                ax.plot([0.05, 0.05 + L * np.cos(th)], [0, L * np.sin(th)], color=col if m else INK, lw=1.4)
+        if m:
+            th = np.arcsin(m * 540e-9 / d)
+            ax.text(0.05 + 1.75 * np.cos(th), 1.75 * np.sin(th), f'm = {m}', fontsize=8.5, va='center')
+    ax.text(1.75, -0.1, 'm = 0', fontsize=8.5)
+    ax.text(-1.55, -1.1, r'$d\,\sin\theta = m\lambda$' + '\n600 lines/mm', fontsize=10)
+    ax.set_xlim(-1.7, 2.2)
+    ax.set_ylim(-1.7, 1.7)
+    save('ASP-3-grating')
+
+
+@fig('ASP-4-binary')
+def asp_binary():
+    P = 10.0
+    t = np.linspace(0, 2 * P, 400)
+    K1, K2, g = 30.0, 60.0, 15.0
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(t, g + K1 * np.sin(2 * np.pi * t / P), color=BLUE, lw=2, label='heavier star (2 M)')
+    ax.plot(t, g - K2 * np.sin(2 * np.pi * t / P), color=RED, lw=2, label='lighter star (M)')
+    ax.axhline(g, color=GREY, ls='--')
+    ax.text(0.3, g + 3, 'centre-of-mass velocity', fontsize=8, color=GREY)
+    ax.set_xlabel('time (days)')
+    ax.set_ylabel('radial velocity (km/s)')
+    ax.legend(fontsize=8.5, loc='lower left')
+    ax.text(12, 70, r'$K_1/K_2 = M_2/M_1$', fontsize=10)
+    save('ASP-4-binary')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
