@@ -38,24 +38,24 @@
 ### רשימות, סקירות והיסטוריה (6)
 
 - [ ] Glossary of physics
-- [ ] Introduction to gauge theory
+- [x] Introduction to gauge theory
 - [ ] List of baryons
 - [ ] List of mesons
-- [ ] List of Nobel laureates in Physics
+- [=] List of Nobel laureates in Physics — מכוסה בוויקיפדיה העברית: פרס נובל לפיזיקה
 - [ ] Outline of physics
 
 ### זכוכית ותעשיית הזכוכית (10)
 
 - [ ] Architectural glass
-- [ ] Float glass
-- [ ] Fused quartz
+- [x] Float glass
+- [x] Fused quartz
 - [ ] Glass-ceramic
 - [ ] History of glass
 - [ ] List of glassware
 - [ ] Lumentum
-- [ ] Pitcher (container)
+- [=] Pitcher (container) — מכוסה בוויקיפדיה העברית: כד
 - [ ] Roman glass
-- [ ] Soda–lime glass
+- [x] Soda–lime glass
 
 ## חשיבות גבוהה
 
