@@ -1730,6 +1730,64 @@ def ads_strongweak():
     save('ADS-4-strongweak')
 
 
+# ===================================================================== Amount of substance
+@fig('AOS-1-fegold')
+def aos_fegold():
+    m = 100.0
+    data = [('iron (Fe)', 55.845, 7.874, '#8c8c8c'), ('gold (Au)', 196.967, 19.30, '#d4a017')]
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(6.6, 2.8))
+    names = [d[0] for d in data]
+    a1.bar(names, [m / d[1] for d in data], color=[d[3] for d in data])
+    for i2, d in enumerate(data):
+        a1.text(i2, m / d[1] + 0.05, f'{m / d[1]:.3f} mol\n= {m / d[1] * 6.02214076e23:.2e} atoms', ha='center', fontsize=8)
+    a1.set_ylabel('amount n (mol)')
+    a1.set_title('100 g of each: n = m / M', fontsize=10)
+    a1.set_ylim(0, 2.4)
+    a2.bar(names, [m / d[2] for d in data], color=[d[3] for d in data])
+    for i2, d in enumerate(data):
+        a2.text(i2, m / d[2] + 0.3, f'{m / d[2]:.1f} cm$^3$', ha='center', fontsize=8.5)
+    a2.set_ylabel(r'volume (cm$^3$)')
+    a2.set_title('volume = m / density', fontsize=10)
+    a2.set_ylim(0, 15.5)
+    save('AOS-1-fegold')
+
+
+@fig('AOS-2-dulongpetit')
+def aos_dulongpetit():
+    el = [('Be', 9.012, 16.4), ('C (diamond)', 12.011, 6.11), ('Al', 26.98, 24.2), ('Si', 28.09, 19.8),
+          ('Fe', 55.85, 25.10), ('Cu', 63.55, 24.44), ('Zn', 65.38, 25.39), ('Ag', 107.87, 25.35),
+          ('Sn', 118.71, 27.11), ('W', 183.84, 24.27), ('Au', 196.97, 25.42), ('Pb', 207.2, 26.65)]
+    R = 8.314462618
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    ax.axhline(3 * R, color=RED, ls='--', lw=1.4)
+    ax.text(130, 3 * R - 3.0, r'$3R = 24.94$ J/(mol K)', color=RED, fontsize=9)
+    for name, A, C in el:
+        ax.plot([A], [C], 'o', color=BLUE)
+        ax.text(A + 3, C - 1.6 if name in ('Si', 'Be') else C + 0.5, name, fontsize=8)
+    ax.set_xlabel('molar mass (g/mol)')
+    ax.set_ylabel(r'molar heat capacity $C_{p,m}$ at 25 $^\circ$C (J/(mol K))')
+    ax.set_ylim(0, 32)
+    ax.set_xlim(0, 225)
+    save('AOS-2-dulongpetit')
+
+
+@fig('AOS-3-molarvolume')
+def aos_molarvolume():
+    R = 8.314462618
+    T = np.linspace(200, 400, 100)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    for p, col, lab in [(101325, BLUE, '1 atm'), (100000, GREEN, '1 bar')]:
+        ax.plot(T, R * T / p * 1000, color=col, lw=1.6, label=lab)
+    for T0, lab in [(273.15, '22.414 L'), (298.15, '24.465 L')]:
+        V = R * T0 / 101325 * 1000
+        ax.plot([T0], [V], 'o', color=RED)
+        ax.text(T0 + 4, V - 0.9, lab, fontsize=8.5, color=RED)
+    ax.set_xlabel('temperature T (K)')
+    ax.set_ylabel(r'molar volume $V_m = RT/p$ (L/mol)')
+    ax.legend(fontsize=8.5)
+    save('AOS-3-molarvolume')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
