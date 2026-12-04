@@ -1,0 +1,593 @@
+# תור תרגום — פיזיקה
+
+ספירה של ערכי הפיזיקה בוויקיפדיה האנגלית, לפי תבנית WikiProject Physics בדפי השיחה, נכון ל-4 בדצמבר 2026.
+
+| חשיבות | ערכים | יש ערך בעברית | אין ערך בעברית |
+|---|---|---|---|
+| עליונה (Top) | 263 | 232 | 31 |
+| גבוהה (High) | 1,414 | 900 | 514 |
+| בינונית (Mid) | 5,566 | 1,337 | 4,229 |
+| נמוכה (Low) | 15,600 | 1,015 | 14,585 |
+| לא מדורגת | 1,752 | 46 | 1,706 |
+| **סה"כ** | **24,595** | **3,530** | **21,065** |
+
+(דפי שיחה של הפניות ושל דפים שנמחקו — 578 — לא נספרו.) "יש ערך בעברית" פירושו קישור בין-לשוני בוויקינתונים. לפני תרגום כל ערך בודקים שוב אם יש לו מקבילה בוויקיפדיה העברית בשם אחר או כחלק מערך רחב יותר, ואם כן — מסמנים כך במקום לתרגם.
+
+סדר העבודה: עליונה ← גבוהה ← בינונית ← נמוכה; בתוך כל רמה — מושגים ותופעות קודם, אחר כך אישים ומוסדות, ובסוף רשימות ונושאי זכוכית. ערכים שתורגמו מסומנים ב-[x].
+
+## חשיבות עליונה
+
+### מושגים ותופעות (15)
+
+- [ ] Atmospheric physics
+- [ ] Background radiation
+- [ ] Causality (physics)
+- [ ] Classical electromagnetism
+- [ ] Davisson–Germer experiment
+- [ ] Discovery of the neutron
+- [ ] Elementary charge
+- [ ] Inertial frame of reference
+- [ ] Laws of thermodynamics
+- [ ] Physical property
+- [ ] SI base unit
+- [ ] Speed
+- [ ] Statistical mechanics
+- [ ] Symmetry (physics)
+- [ ] Thermodynamic temperature
+
+### רשימות, סקירות והיסטוריה (6)
+
+- [ ] Glossary of physics
+- [ ] Introduction to gauge theory
+- [ ] List of baryons
+- [ ] List of mesons
+- [ ] List of Nobel laureates in Physics
+- [ ] Outline of physics
+
+### זכוכית ותעשיית הזכוכית (10)
+
+- [ ] Architectural glass
+- [ ] Float glass
+- [ ] Fused quartz
+- [ ] Glass-ceramic
+- [ ] History of glass
+- [ ] List of glassware
+- [ ] Lumentum
+- [ ] Pitcher (container)
+- [ ] Roman glass
+- [ ] Soda–lime glass
+
+## חשיבות גבוהה
+
+### מושגים ותופעות (339)
+
+- [ ] 2011 OPERA faster-than-light neutrino anomaly
+- [ ] Absolute space and time
+- [ ] Absorption band
+- [ ] Acoustic resonance
+- [ ] AdS/CFT correspondence
+- [ ] Amount of substance
+- [ ] Angular displacement
+- [ ] Anomaly (physics)
+- [ ] Applications of quantum mechanics
+- [ ] Applied mechanics
+- [ ] Astronomia nova
+- [ ] Astronomical spectroscopy
+- [ ] Atomic Age
+- [ ] Atomic force microscopy
+- [ ] Atomic units
+- [ ] Barn (unit)
+- [ ] Baryon asymmetry
+- [ ] Bell test
+- [ ] Berman flow
+- [ ] Binding energy
+- [ ] BKS theory
+- [ ] Boiling water reactor
+- [ ] Bonding in solids
+- [ ] Born rule
+- [ ] Bound state
+- [ ] Breaking wave
+- [ ] Caesium standard
+- [ ] Canonical ensemble
+- [ ] Carnot heat engine
+- [ ] Cathode
+- [ ] Celestial mechanics
+- [ ] Chiral media
+- [ ] Chirality
+- [ ] Classical limit
+- [ ] Classical unified field theories
+- [ ] Closed system
+- [ ] Cockcroft–Walton generator
+- [ ] Computational fluid dynamics
+- [ ] Conformal field theory
+- [ ] Constant of motion
+- [ ] Contact mechanics
+- [ ] Cosmic variance
+- [ ] Cosmological principle
+- [ ] Cosmos
+- [ ] Coulomb scattering
+- [ ] Cowan–Reines neutrino experiment
+- [ ] Crystallization
+- [ ] Crystallographic texture
+- [ ] Cyclotron radiation
+- [ ] D-brane
+- [ ] Daylight
+- [ ] Decay product
+- [ ] Deformation (engineering)
+- [ ] Diffuse sky radiation
+- [ ] Diffusion equation
+- [ ] Discovery of nuclear fission
+- [ ] Dispersion (water waves)
+- [ ] Dispersive prism
+- [ ] Distance modulus
+- [ ] Doppler cooling
+- [ ] Ductility
+- [ ] Eddington number
+- [ ] Eightfold way (physics)
+- [ ] Elastic scattering
+- [ ] Electric dipole spin resonance
+- [ ] Electric flux
+- [ ] Electric heating
+- [ ] Electrical resistivity and conductivity
+- [ ] Electron diffraction
+- [ ] Electrospray ionization
+- [ ] Electrostatic generator
+- [ ] Embodied energy
+- [ ] Endothermic process
+- [ ] Energy density
+- [ ] Ensemble interpretation
+- [ ] Entropy (classical thermodynamics)
+- [ ] Entropy (energy dispersal)
+- [ ] Entropy (order and disorder)
+- [ ] Entropy (statistical thermodynamics)
+- [ ] Entropy as an arrow of time
+- [ ] Entropy of mixing
+- [ ] Environmental impact of wind power
+- [ ] Equations for a falling body
+- [ ] Equilibrium thermodynamics
+- [ ] Equipotential
+- [ ] Exothermic process
+- [ ] Fermi level
+- [ ] Fermi surface
+- [ ] Fiber-optic cable
+- [ ] Flight
+- [ ] Fluctuation theorem
+- [ ] Fluctuation–dissipation theorem
+- [ ] Focal length
+- [ ] Foucault's measurements of the speed of light
+- [ ] Four-momentum
+- [ ] Free body diagram
+- [ ] Functional integration
+- [ ] Fundamental thermodynamic relation
+- [ ] Fusion power
+- [ ] Gas laws
+- [ ] General covariance
+- [ ] Generator (mathematics)
+- [ ] Geodesics in general relativity
+- [ ] Geophysical survey (archaeology)
+- [ ] Gradient-index optics
+- [ ] Grand canonical ensemble
+- [ ] Granular material
+- [ ] Graphane
+- [ ] Graphyne
+- [ ] Gravitational energy
+- [ ] Gravitational field
+- [ ] Gravitational microlensing
+- [ ] Gravitational potential
+- [ ] Gravitoelectromagnetism
+- [ ] Gravity of Earth
+- [ ] Ground state
+- [ ] Gyromagnetic ratio
+- [ ] Hamiltonian (quantum mechanics)
+- [ ] Hamiltonian fluid mechanics
+- [ ] Heat pump and refrigeration cycle
+- [ ] Helium atom
+- [ ] Hierarchy problem
+- [ ] High-energy nuclear physics
+- [ ] Hulse–Taylor pulsar
+- [ ] Hydrogen ion
+- [ ] Hydrogen spectral series
+- [ ] Hydrogen-alpha
+- [ ] Illuminance
+- [ ] Impact (mechanics)
+- [ ] Inelastic scattering
+- [ ] Infinitesimal rotation matrix
+- [ ] Instability
+- [ ] International Prototype of the Kilogram
+- [ ] Interpretations of quantum mechanics
+- [ ] Invariant (physics)
+- [ ] Irradiance
+- [ ] Josephson junction
+- [ ] Length contraction
+- [ ] Lie algebra extension
+- [ ] Lie superalgebra
+- [ ] Light-emitting diode physics
+- [ ] Linear density
+- [ ] Linear motion
+- [ ] Linear particle accelerator
+- [ ] Linearization
+- [ ] Local hidden-variable theory
+- [ ] Lorentz covariance
+- [ ] Lorentz group
+- [ ] Luminance
+- [ ] Luminous flux
+- [ ] Luminous intensity
+- [ ] Macroscopic scale
+- [ ] Magnetic flux
+- [ ] Magnetic flux quantum
+- [ ] Magnetic resonance
+- [ ] Magnetic semiconductor
+- [ ] Magnetic structure
+- [ ] Magnitude (astronomy)
+- [ ] Mathematics of general relativity
+- [ ] Maxwell–Boltzmann statistics
+- [ ] Measurement in quantum mechanics
+- [ ] Mechanical resonance
+- [ ] Mesoscopic physics
+- [ ] Metallic hydrogen
+- [ ] Metallization pressure
+- [ ] Metamaterial cloaking
+- [ ] Microgram
+- [ ] Minimal Supersymmetric Standard Model
+- [ ] Minkowski spacetime
+- [ ] MKS units
+- [ ] Molecular diffusion
+- [ ] Moment (physics)
+- [ ] Monte Carlo method in statistical mechanics
+- [ ] MRI pulse sequence
+- [ ] Multiverse
+- [ ] Naïve physics
+- [ ] Near and far field
+- [ ] Negative-index metamaterial
+- [ ] Neutral particle oscillation
+- [ ] Neutrino oscillation
+- [ ] Neutron radiation
+- [ ] Nonlinear metamaterial
+- [ ] Nonlinear partial differential equation
+- [ ] Nuclear fuel cycle information system
+- [ ] Nuclear isomer
+- [ ] Nuclear magnetic resonance spectroscopy
+- [ ] Nuclear reaction
+- [ ] Nuclear structure
+- [ ] Observable
+- [ ] Observational cosmology
+- [ ] Ohmic contact
+- [ ] On Physical Lines of Force
+- [ ] Operator (physics)
+- [ ] Optical pumping
+- [ ] Orbital mechanics
+- [ ] Outgoing longwave radiation
+- [ ] P–n junction
+- [ ] Particle decay
+- [ ] Particle number
+- [ ] Particle statistics
+- [ ] Parton (particle physics)
+- [ ] Penrose diagram
+- [ ] Penrose–Hawking singularity theorems
+- [ ] Perfect gas
+- [ ] Phase (matter)
+- [ ] Phases of ice
+- [ ] Photon gas
+- [ ] Physics beyond the Standard Model
+- [ ] Physics education
+- [ ] Planck postulate
+- [ ] Planck relation
+- [ ] Point particle
+- [ ] Point source
+- [ ] Polaron
+- [ ] Polymer physics
+- [ ] Polymer science
+- [ ] Position and momentum spaces
+- [ ] Principle of maximum entropy
+- [ ] Probability amplitude
+- [ ] Projectile
+- [ ] Pulsed laser
+- [ ] QCD matter
+- [ ] QCD vacuum
+- [ ] Quantum contextuality
+- [ ] Quantum fluctuation
+- [ ] Quantum hydrodynamics
+- [ ] Quantum indeterminacy
+- [ ] Quantum information science
+- [ ] Quantum logic
+- [ ] Quantum nonlocality
+- [ ] Quantum potential
+- [ ] Quantum spin Hall effect
+- [ ] Quark model
+- [ ] Radiance
+- [ ] Radio frequency
+- [ ] Radioactive decay
+- [ ] Radioactive source
+- [ ] Rapidity
+- [ ] Ray (optics)
+- [ ] Rayleigh problem
+- [ ] Reaction (physics)
+- [ ] Recombination (cosmology)
+- [ ] Recrystallization (chemistry)
+- [ ] Relative velocity
+- [ ] Relativistic Doppler effect
+- [ ] Relativistic mechanics
+- [ ] Relativistic quantum mechanics
+- [ ] Renormalization group
+- [ ] Representation theory of the Lorentz group
+- [ ] Resultant force
+- [ ] Reynolds transport theorem
+- [ ] Rock magnetism
+- [ ] Rotation operator (quantum mechanics)
+- [ ] Rotational spectroscopy
+- [ ] Rydberg constant
+- [ ] Rydberg formula
+- [ ] Scalar field theory
+- [ ] Scale invariance
+- [ ] Scanning probe microscopy
+- [ ] Schwinger's quantum action principle
+- [ ] Scientific law
+- [ ] Scintillation (physics)
+- [ ] Scintillator
+- [ ] Screw axis
+- [ ] Seismic metamaterial
+- [ ] Self-organized criticality
+- [ ] Shock (mechanics)
+- [ ] Simple harmonic motion
+- [ ] Single-layer materials
+- [ ] Single-phase generator
+- [ ] Sinusoidal plane wave
+- [ ] Slosh dynamics
+- [ ] Solar cell efficiency
+- [ ] Solar phenomena
+- [ ] Sound pressure
+- [ ] Sound speed gradient
+- [ ] Space physics
+- [ ] Specific heat capacity
+- [ ] Spectral line
+- [ ] Spin 1/2
+- [ ] Spin–orbit interaction
+- [ ] Spinor
+- [ ] Spinthariscope
+- [ ] Stochastic cooling
+- [ ] Stokes problem
+- [ ] Stress–energy tensor
+- [ ] Superconducting magnet
+- [ ] Superfluid helium-4
+- [ ] Superheated steam
+- [ ] Superheating
+- [ ] Superlens
+- [ ] Surface plasmon
+- [ ] Surface plasmon polariton
+- [ ] Surface science
+- [ ] Symmetry in quantum mechanics
+- [ ] Synchrotron radiation
+- [ ] Temperature measurement
+- [ ] Tensor derivative (continuum mechanics)
+- [ ] Terahertz metamaterial
+- [ ] Test particle
+- [ ] Thermal energy storage
+- [ ] Thermal equilibrium
+- [ ] Thermal fluctuations
+- [ ] Thermal mass
+- [ ] Thermodynamic cycle
+- [ ] Thermodynamic equations
+- [ ] Thermodynamic state
+- [ ] Thermodynamic system
+- [ ] Thomson scattering
+- [ ] Thorium-based nuclear power
+- [ ] Time derivative
+- [ ] Time in physics
+- [ ] Topological order
+- [ ] Transformation optics
+- [ ] Transport phenomena
+- [ ] Transverse mode
+- [ ] Tsunami warning system
+- [ ] Tunable metamaterial
+- [ ] Turbulence
+- [ ] Type Ia supernova
+- [ ] Type-II superconductor
+- [ ] Ultraviolet catastrophe
+- [ ] Unitary transformation (quantum mechanics)
+- [ ] Vacuum energy
+- [ ] Vacuum permeability
+- [ ] Vacuum permittivity
+- [ ] Vaporization
+- [ ] Variational method (quantum mechanics)
+- [ ] Variational principle
+- [ ] Vector (mathematics and physics)
+- [ ] Vertical pressure variation
+- [ ] Virtual image
+- [ ] Virtual state
+- [ ] Wheeler–Feynman absorber theory
+- [ ] Wien approximation
+- [ ] Wittenberg interpretation of Copernicus
+- [ ] Women in physics
+- [ ] Wu experiment
+- [ ] Yang–Mills existence and mass gap
+
+### אישים (38)
+
+- [ ] Kristian Birkeland
+- [ ] Joseph Black
+- [ ] Hendrik Wade Bode
+- [ ] Robert Brout
+- [ ] Karl Compton
+- [ ] Clyde Cowan
+- [ ] John M. Dawson
+- [ ] James Dewar
+- [ ] Artur Ekert
+- [ ] George F. R. Ellis
+- [ ] Sergei Godunov
+- [ ] Eugen Goldstein
+- [ ] William E. Gordon
+- [ ] Edwin Hall
+- [ ] Akira Hasegawa
+- [ ] Pervez Hoodbhoy
+- [ ] James Jeans
+- [ ] Oskar Klein
+- [ ] Horace Lamb
+- [ ] Edward Libbey
+- [ ] Fusa Miyake
+- [ ] Michael Joseph Owens
+- [ ] Salvatore Pais
+- [ ] Ludwig Prandtl
+- [ ] Alexandru Proca
+- [ ] Lawrence Saint
+- [ ] Mayly Sánchez
+- [ ] Sisir Kumar Sarkar
+- [ ] Roy Schwitters
+- [ ] Lu Jeu Sham
+- [ ] George Johnstone Stoney
+- [ ] S. Donald Stookey
+- [ ] Toshiki Tajima
+- [ ] Petr Vaníček
+- [ ] Friedrich Wagner
+- [ ] William Wailes
+- [ ] Carl Friedrich von Weizsäcker
+- [ ] Zhang Wenyu
+
+### מוסדות, מאיצים וניסויים (18)
+
+- [ ] American Institute of Physics
+- [ ] American Physical Society
+- [ ] Argonne National Laboratory
+- [ ] Atacama Large Millimeter Array
+- [ ] B Reactor
+- [ ] Collider Detector at Fermilab
+- [ ] DESY
+- [ ] Homestake experiment
+- [ ] Hubble Legacy Field
+- [ ] Institut Laue–Langevin
+- [ ] International Heliophysical Year
+- [ ] National High Magnetic Field Laboratory
+- [ ] Pacific Tsunami Warning Center
+- [ ] Relativistic Heavy Ion Collider
+- [ ] Russian Tsunami Warning System
+- [ ] SLAC National Accelerator Laboratory
+- [ ] Tevatron
+- [ ] World Year of Physics 2005
+
+### רשימות, סקירות והיסטוריה (45)
+
+- [ ] Outline of acoustics
+- [ ] List of American Physical Society prizes and awards
+- [ ] History of classical mechanics
+- [ ] History of electromagnetic theory
+- [ ] History of entropy
+- [ ] History of general relativity
+- [ ] History of geophysics
+- [ ] History of gravitational theory
+- [ ] History of materials science
+- [ ] History of optics
+- [ ] History of radiation protection
+- [ ] History of radio
+- [ ] History of spectroscopy
+- [ ] History of the Big Bang theory
+- [ ] History of the periodic table
+- [ ] Introduction to electromagnetism
+- [ ] Introduction to entropy
+- [ ] Introduction to general relativity
+- [ ] Introduction to quantum mechanics
+- [ ] List of accelerators in particle physics
+- [ ] List of common physics notations
+- [ ] List of experiments in physics
+- [ ] List of fluid flows named after people
+- [ ] List of German physicists
+- [ ] List of Indian physicists
+- [ ] List of materials properties
+- [ ] List of neutrino experiments
+- [ ] List of nominees for the Nobel Prize in Physics
+- [ ] List of physical constants
+- [ ] List of physical quantities
+- [ ] List of physics awards
+- [ ] List of pseudoscience topics
+- [ ] List of publications in physics
+- [ ] List of quasiparticles
+- [ ] List of SI electromagnetism units
+- [ ] List of textbooks on relativity
+- [ ] Outline of applied physics
+- [ ] Outline of black holes
+- [ ] Outline of fluid dynamics
+- [ ] Outline of physical science
+- [ ] List of physicists
+- [ ] Timeline of chemical element discoveries
+- [ ] Timeline of cosmological theories
+- [ ] Timeline of discovery of Solar System planets and their moons
+- [ ] Timeline of fundamental physics discoveries
+
+### זכוכית ותעשיית הזכוכית (74)
+
+- [ ] Anglo-Saxon glass
+- [ ] Annealing (glass)
+- [ ] Australasian strewnfield
+- [ ] Bioactive glass
+- [ ] Bioglass 45S5
+- [ ] Bohemian glass
+- [ ] Bologna bottle
+- [ ] Borophosphosilicate glass
+- [ ] Broad sheet glass
+- [ ] Caneworking
+- [ ] Cobalt glass
+- [ ] Corning Inc.
+- [ ] Crown glass (window)
+- [ ] Cylinder blown sheet glass
+- [ ] Dealkalization
+- [ ] Fluorophosphate glass
+- [ ] Fluorosilicate glass
+- [ ] Forest glass
+- [ ] Fourcault process
+- [ ] Fusibility
+- [ ] Glass bead making
+- [ ] Glass bottle
+- [ ] Glass casting
+- [ ] Glass database
+- [ ] Glass etching
+- [ ] Glass fiber
+- [ ] Glass fusing
+- [ ] Glass microsphere
+- [ ] Glass recycling
+- [ ] Glass-ceramic-to-metal seals
+- [ ] Glass-to-metal seal
+- [ ] Hellenistic glass
+- [ ] Hoya Corporation
+- [ ] Johns Manville
+- [ ] Laboratory glassware
+- [ ] Laminated glass
+- [ ] Lampworking
+- [ ] Lehr (glassmaking)
+- [ ] Low emissivity
+- [ ] Low-dispersion glass
+- [ ] Moldavite
+- [ ] Antonio Neri (chemist)
+- [ ] Nikon F-mount
+- [ ] Nippon Sheet Glass
+- [ ] Norwich School (glassmakers)
+- [ ] O-I Glass
+- [ ] Optical coating
+- [ ] Osram
+- [ ] Overflow downdraw method
+- [ ] Owens Corning
+- [ ] Painted glass
+- [ ] Passau Glass Museum
+- [ ] Pauly & C. – Compagnia Venezia Murano
+- [ ] Phosphate glass
+- [ ] Phosphosilicate glass
+- [ ] Pilkington
+- [ ] Plate glass
+- [ ] Potassium silicate
+- [ ] Precision glass moulding
+- [ ] Pyrex
+- [ ] Pyrolytic coating
+- [ ] Riedel (glass manufacturer)
+- [ ] Saint-Gobain
+- [ ] Schott AG
+- [ ] Sodium silicate
+- [ ] Steuben Glass Works
+- [ ] Tiffany glass
+- [ ] Tin-glazing
+- [ ] Ultra low expansion glass
+- [ ] United States Glass Company
+- [ ] Venetian glass
+- [ ] Vycor
+- [ ] Water-repellent glass
+- [ ] Windshield
+
+## חשיבות בינונית, נמוכה ולא מדורגת
+
+יתווספו לרשימה כשמגיעים אליהן (4,229 + 14,585 + 1,706 ערכים).
