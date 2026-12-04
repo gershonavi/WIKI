@@ -1,0 +1,25 @@
+'''פירוק שמידט''' ({{אנגלית|Schmidt decomposition}}) הוא דרך לכתוב '''כל''' מצב טהור של מערכת דו-חלקית כסכום אחד של מכפלות, עם בסיסים אורתונורמליים מתאימים בכל צד:
+:<math>|\psi\rangle_{AB} = \sum_{i=1}^{r} \sqrt{\lambda_i}\; |a_i\rangle_A \otimes |b_i\rangle_B ,\qquad \lambda_i > 0,\ \ \sum_i \lambda_i = 1 .</math>
+המספרים <math>\lambda_i</math> נקראים '''מקדמי שמידט''', ומספרם <math>r</math> — '''דרגת שמידט'''. זה בעצם [[פירוק לערכים סינגולריים]] (SVD) של מטריצת המקדמים של המצב.
+
+== איך מחשבים ==
+כותבים <math>|\psi\rangle = \sum_{jk} M_{jk}|j\rangle|k\rangle</math> ומפרקים <math>M = U\Sigma V^\dagger</math>. הערכים הסינגולריים <math>\sigma_i</math> הם <math>\sqrt{\lambda_i}</math>, ועמודות <math>U</math> ו-<math>\overline V</math> הן הבסיסים <math>|a_i\rangle, |b_i\rangle</math>.
+
+== מה הוא אומר ==
+* מטריצות הצפיפות המצומצמות הן <math>\rho_A = \sum_i \lambda_i |a_i\rangle\langle a_i|</math> ו-<math>\rho_B = \sum_i \lambda_i |b_i\rangle\langle b_i|</math> — '''אותם ערכים עצמיים''' בשני הצדדים, גם כשהממדים שונים.
+* המצב '''אינו שזור''' אם ורק אם <math>r = 1</math>.
+* [[אנטרופיית פון נוימן]] של כל צד היא <math>S = -\sum_i\lambda_i\log\lambda_i</math>, והיא המדד הקנוני לשזירה של מצבים טהורים. השזירה מרבית כשכל ה-<math>\lambda_i</math> שווים.
+
+== דוגמאות ==
+* <math>(|00\rangle + |11\rangle)/\sqrt2</math> — דרגה 2, <math>\lambda = (\tfrac12,\tfrac12)</math>, שזירה מרבית (ביט אחד).
+* <math>(|00\rangle + |01\rangle + |10\rangle + |11\rangle)/2 = |{+}\rangle|{+}\rangle</math> — נראה כסכום של ארבעה איברים, אבל דרגת שמידט 1: מצב מכפלה.
+
+== חשיבות ==
+פירוק שמידט הוא הבסיס ל'''מצבי מכפלת מטריצות''' (MPS) ולאלגוריתם DMRG: כאשר השזירה בין חלקי שרשרת קטנה, די לשמור מעט מקדמי שמידט בכל חתך, וכך אפשר לסמלץ ביעילות מערכות קוונטיות חד-ממדיות על מחשב קלאסי.
+
+== ראו גם ==
+* [[עקבה חלקית]]
+* [[אנטרופיית פון נוימן]]
+* [[שזירה קוונטית]]
+
+[[קטגוריה:מידע קוונטי]]

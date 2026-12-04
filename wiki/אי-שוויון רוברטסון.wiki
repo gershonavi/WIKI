@@ -1,0 +1,23 @@
+'''אי-שוויון רוברטסון''' הוא הניסוח הכללי של [[עקרון אי-הוודאות]] לכל שני [[אובזרבבל|אובזרבבלים]]. הוא הוכח בידי הווארד פרסי רוברטסון ב-1929, והוא מראה שאי-הוודאות אינה תכונה מיוחדת של מקום ותנע אלא תוצאה ישירה של אי-ההתחלפות של אופרטורים.
+
+== הניסוח ==
+לכל מצב <math>|\psi\rangle</math> ולכל שני אופרטורים הרמיטיים <math>\hat A, \hat B</math>:
+:<math>\sigma_A\, \sigma_B \;\ge\; \frac{1}{2}\,\bigl|\langle [\hat A,\hat B] \rangle\bigr| ,</math>
+כאשר <math>\sigma_A^2 = \langle \hat A^2\rangle - \langle \hat A\rangle^2</math> היא השונות, ו-<math>[\hat A,\hat B] = \hat A\hat B - \hat B\hat A</math> הוא ה[[קומוטטור]].
+
+== ההוכחה בשלוש שורות ==
+מגדירים <math>|f\rangle = (\hat A - \langle A\rangle)|\psi\rangle</math> ו-<math>|g\rangle = (\hat B - \langle B\rangle)|\psi\rangle</math>. אז <math>\sigma_A^2 = \langle f|f\rangle</math> ו-<math>\sigma_B^2 = \langle g|g\rangle</math>. לפי אי-שוויון קושי-שוורץ, <math>\langle f|f\rangle\langle g|g\rangle \ge |\langle f|g\rangle|^2</math>, ואת <math>|\langle f|g\rangle|^2</math> חוסמים מלמטה בריבוע החלק המדומה שלו, שהוא בדיוק <math>\tfrac{1}{2i}\langle[\hat A,\hat B]\rangle</math>.
+
+== מקרים מיוחדים ==
+* '''מקום ותנע''': <math>[\hat x,\hat p] = i\hbar</math>, ולכן <math>\sigma_x\sigma_p \ge \hbar/2</math> — עקרון הייזנברג. השוויון מתקבל בדיוק במצבים גאוסיאניים.
+* '''רכיבי ספין''': <math>[\hat S_x,\hat S_y] = i\hbar \hat S_z</math>, ולכן <math>\sigma_{S_x}\sigma_{S_y} \ge \tfrac{\hbar}{2}|\langle S_z\rangle|</math>. החסם תלוי במצב, ובמצב שבו <math>\langle S_z\rangle = 0</math> הוא מתאפס.
+
+== הרחבה ==
+שרדינגר הוסיף לאגף ימין גם איבר המתאם (ה'''אנטי-קומוטטור'''), וקיבל חסם הדוק יותר: '''אי-שוויון רוברטסון–שרדינגר'''. חשוב להבחין: אי-השוויון עוסק בפיזור של '''מדידות נפרדות''' על אנסמבל של מצבים זהים, ולא בהפרעה שמדידה אחת גורמת לשנייה; לזו יש ניסוחים נפרדים (אוזאווה).
+
+== ראו גם ==
+* [[עקרון אי-הוודאות]]
+* [[קומוטטור]]
+* [[אובזרבבל]]
+
+[[קטגוריה:מכניקת הקוונטים]]

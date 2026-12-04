@@ -84,7 +84,7 @@ MATHJAX = """<script>window.MathJax={tex:{inlineMath:[['\\\\(','\\\\)']],display
 
 def sources():
     out = [('README.md', 'index.html')]
-    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'BIOTECH.md', 'BIOTECH9.md', 'BIOTECH10.md', 'BIOTECH11.md', 'BIOTECH12.md', 'BIOINF.md', 'TERMS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
+    for f in ['COURSE.md', 'PROOFS.md', 'SCHOOL.md', 'GRADE9.md', 'GRADE10.md', 'GRADE11.md', 'GRADE12.md', 'GEOMETRY.md', 'BIOTECH.md', 'BIOTECH9.md', 'BIOTECH10.md', 'BIOTECH11.md', 'BIOTECH12.md', 'BIOINF.md', 'QUANTUM.md', 'TERMS.md', 'CATEGORIES.md', 'LICENSE-CONTENT.md']:
         if os.path.exists(os.path.join(ROOT, f)):
             out.append((f, f[:-3] + '.html'))
     for d in ['pages', 'course', 'categories']:
@@ -253,7 +253,7 @@ def page(title, desc, body, url, depth, cls=''):
 {MATHJAX}
 </head>
 <body{(' class="' + cls + '"') if cls else ''}>
-<header id="top"><a href="{up}index.html">דף הבית</a><details><summary>תיכון</summary><div class="drop"><a href="{up}SCHOOL.html">כל קורסי התיכון</a><hr><b>מתמטיקה (5 יח"ל)</b><a href="{up}GRADE9.html">כיתה ט</a><a href="{up}GRADE10.html">כיתה י</a><a href="{up}GRADE11.html">כיתה יא</a><a href="{up}GRADE12.html">כיתה יב</a><a href="{up}GEOMETRY.html">גאומטריה של המישור</a><hr><b>ביוטכנולוגיה</b><a href="{up}BIOTECH9.html">כיתה ט</a><a href="{up}BIOTECH10.html">כיתה י</a><a href="{up}BIOTECH11.html">כיתה יא</a><a href="{up}BIOTECH12.html">כיתה יב</a></div></details><details><summary>קורסים אקדמיים</summary><div class="drop"><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}BIOINF.html">ביואינפורמטיקה</a><a href="{up}PROOFS.html">שיטות הוכחה</a></div></details><details><summary>ערכים</summary><div class="drop"><a href="{up}index.html#ערכי-ויקיפדיה-בעברית">כל הערכים לפי נושא</a><a href="{up}CATEGORIES.html">קטגוריות ואינדקס א–ת</a><a href="{up}TERMS.html">ערכי המדעים</a></div></details><a class="gh" href="{REPO}">GitHub</a></header>
+<header id="top"><a href="{up}index.html">דף הבית</a><details><summary>תיכון</summary><div class="drop"><a href="{up}SCHOOL.html">כל קורסי התיכון</a><hr><b>מתמטיקה (5 יח"ל)</b><a href="{up}GRADE9.html">כיתה ט</a><a href="{up}GRADE10.html">כיתה י</a><a href="{up}GRADE11.html">כיתה יא</a><a href="{up}GRADE12.html">כיתה יב</a><a href="{up}GEOMETRY.html">גאומטריה של המישור</a><hr><b>ביוטכנולוגיה</b><a href="{up}BIOTECH9.html">כיתה ט</a><a href="{up}BIOTECH10.html">כיתה י</a><a href="{up}BIOTECH11.html">כיתה יא</a><a href="{up}BIOTECH12.html">כיתה יב</a></div></details><details><summary>קורסים אקדמיים</summary><div class="drop"><a href="{up}COURSE.html">תורת המספרים</a><a href="{up}BIOINF.html">ביואינפורמטיקה</a><a href="{up}QUANTUM.html">מכניקת הקוונטים ומחשוב קוונטי</a><a href="{up}PROOFS.html">שיטות הוכחה</a></div></details><details><summary>ערכים</summary><div class="drop"><a href="{up}index.html#ערכי-ויקיפדיה-בעברית">כל הערכים לפי נושא</a><a href="{up}CATEGORIES.html">קטגוריות ואינדקס א–ת</a><a href="{up}TERMS.html">ערכי המדעים</a></div></details><a class="gh" href="{REPO}">GitHub</a></header>
 <main>
 {body}
 </main>
