@@ -70,7 +70,7 @@
 - [x] AdS/CFT correspondence
 - [x] Amount of substance
 - [x] Angular displacement
-- [ ] Anomaly (physics)
+- [x] Anomaly (physics)
 - [ ] Applications of quantum mechanics
 - [ ] Applied mechanics
 - [ ] Astronomia nova
