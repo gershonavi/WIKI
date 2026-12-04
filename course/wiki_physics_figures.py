@@ -816,6 +816,53 @@ def lu_timeline():
     save('LU-1-timeline')
 
 
+@fig('HG-1-timeline')
+def hg_timeline():
+    ev = [(-2500, 'first beads'), (-2050, 'Eridu cobalt glass'), (-1500, 'core-formed vessels'),
+          (-1320, 'Uluburun ingots'), (-650, 'Ashurbanipal manual'), (-50, 'glassblowing'),
+          (100, 'clear glass (MnO2)'), (1000, 'potash glass N. Europe'), (1291, 'Murano'),
+          (1674, 'lead crystal'), (1688, 'cast plate'), (1851, 'Crystal Palace'), (1903, 'Owens bottle machine'),
+          (1959, 'float glass')]
+    f, ax = plt.subplots(figsize=(7.6, 3.2))
+    ax.axhline(0, color=INK)
+    for i2, (yr, lab) in enumerate(ev):
+        y = (0.25 + 0.22 * (i2 % 3)) * (1 if i2 % 2 == 0 else -1)
+        ax.plot([yr], [0], 'o', color=BLUE, ms=4)
+        ax.plot([yr, yr], [0, y], color=GREY, lw=0.6)
+        ax.text(yr, y + (0.03 if y > 0 else -0.09), lab, ha='center', fontsize=7)
+    ax.set_ylim(-0.9, 0.9)
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlabel('year (negative = BCE)')
+    save('HG-1-timeline')
+
+
+@fig('HG-2-crown')
+def hg_crown():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={'width_ratios': [1, 1.4]})
+    ax = axs[0]
+    ax.set_aspect('equal')
+    ax.axis('off')
+    ax.add_patch(Circle((0, 0), 0.75, fc='#d8ecf3', ec=INK))
+    ax.add_patch(Circle((0, 0), 0.07, fc='#7fb3d5', ec=INK))
+    for k in range(-2, 3):
+        ax.add_patch(Rectangle((-0.6 + 0.25 * (k + 2) - 0.1, 0.2), 0.2, 0.25, fc='none', ec=RED, lw=0.8))
+    ax.annotate('', (-0.75, -0.9), (0.75, -0.9), arrowprops=dict(arrowstyle='<->'))
+    ax.text(0, -1.05, '1.5 m', ha='center', fontsize=9)
+    ax.text(0.1, -0.15, 'bullseye', fontsize=8)
+    ax.set_xlim(-0.9, 0.9)
+    ax.set_ylim(-1.15, 0.9)
+    r = np.linspace(0, 75, 300)
+    t = 0.82 + 4.0 * np.exp(-(r / 4) ** 2)   # mm, schematic: thick centre, thin rim
+    ax = axs[1]
+    ax.plot(r, t, color=BLUE, lw=2)
+    ax.axhline(0.9, color=RED, ls='--')
+    ax.text(40, 1.05, 'mean 0.9 mm', color=RED, fontsize=8)
+    ax.set_xlabel('distance from centre (cm)')
+    ax.set_ylabel('thickness (mm, schematic)')
+    save('HG-2-crown')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
