@@ -11,6 +11,7 @@ import WikiPhysics.Glass
 import WikiPhysics.InertialFrame
 import WikiPhysics.Mesons
 import WikiPhysics.Neutron
+import WikiPhysics.OPERA
 import WikiPhysics.Outline
 import WikiPhysics.PhysicalProperty
 import WikiPhysics.Symmetry

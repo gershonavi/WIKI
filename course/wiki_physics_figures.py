@@ -1247,6 +1247,113 @@ def gp_machines():
     save('GP-5-machines')
 
 
+# ===================================================================== OPERA neutrino anomaly
+@fig('OPN-1-chord')
+def opn_chord():
+    R, L = 6371.0, 731.278
+    half = np.arcsin(L / 2 / R)
+    f, ax = plt.subplots(figsize=(6.4, 3.0))
+    th = np.linspace(-2.2 * half, 2.2 * half, 300)
+    ax.plot(R * np.sin(th), R * np.cos(th) - R, color=GREEN, lw=2)
+    xa, xb = -R * np.sin(half), R * np.sin(half)
+    ya = R * np.cos(half) - R
+    ax.plot([xa, xb], [ya, ya], color=RED, lw=2)
+    ax.plot([xa, xb], [ya, ya], 'o', color=INK)
+    ax.text(xa, ya + 4, 'CERN\n(Geneva)', ha='center', va='bottom', fontsize=9)
+    ax.text(xb, ya + 4, 'LNGS\n(Gran Sasso)', ha='center', va='bottom', fontsize=9)
+    ax.annotate('', xy=(0, ya), xytext=(0, 0), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(8, ya / 2, r'$s \approx L^2/8R = 10.5$ km', fontsize=9.5, va='center')
+    ax.text(0, ya - 3, r'$L = 731$ km, flight time $L/c = 2.44$ ms', ha='center', va='top', color=RED, fontsize=9.5)
+    ax.text(xa - 40, ya - 12, r'beam tilted $3.3^\circ$ down', fontsize=8.5, color=INK)
+    ax.text(-540, -24, "Earth's surface", color=GREEN, fontsize=9)
+    ax.set_xlim(-560, 560)
+    ax.set_ylim(-30, 22)
+    ax.set_xlabel('km (vertical scale exaggerated)')
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    save('OPN-1-chord')
+
+
+@fig('OPN-2-timing')
+def opn_timing():
+    ax = blank(8.6, 3.8)
+    def box(x, y, w, hh, t, fc='#eef3f8'):
+        ax.add_patch(Rectangle((x, y), w, hh, fc=fc, ec=INK))
+        ax.text(x + w / 2, y + hh / 2, t, ha='center', va='center', fontsize=8.5)
+    box(0, 0, 1.7, 0.8, 'SPS protons\n10.5 us spill')
+    box(2.2, 0, 1.3, 0.8, 'BCT\n(t = 0)', fc='#fff1e5')
+    box(4.0, 0, 1.7, 0.8, 'graphite target\npions, kaons')
+    box(6.2, 0, 1.7, 0.8, 'decay tunnel\n1 km')
+    box(10.9, 0, 2.5, 0.8, 'OPERA detector\n1400 m under rock', fc='#e8f5ec')
+    for a_, b_ in [(1.7, 2.2), (3.5, 4.0), (5.7, 6.2)]:
+        arrow(ax, (a_, 0.4), (b_, 0.4))
+    arrow(ax, (7.9, 0.4), (11.0, 0.4), c=RED)
+    ax.text(9.45, 0.55, r'$\nu_\mu$, 731 km', ha='center', color=RED, fontsize=9)
+    box(5.2, 2.9, 2.8, 0.7, 'GPS satellites (common view)', fc='#f3eefc')
+    box(1.6, 1.7, 2.2, 0.7, 'GPS + Cs clock\nCERN', fc='#f3eefc')
+    box(10.6, 1.7, 2.2, 0.7, 'GPS + Cs clock\nLNGS surface', fc='#f3eefc')
+    arrow(ax, (5.8, 2.9), (3.2, 2.4), c='#8250df', ls='--')
+    arrow(ax, (7.4, 2.9), (11.2, 2.4), c='#8250df', ls='--')
+    arrow(ax, (2.85, 1.7), (2.85, 0.8), c='#8250df')
+    ax.text(0.0, 1.15, '+10085 ns cables\n-580 ns BCT signal', fontsize=7.5, color='#8250df')
+    arrow(ax, (12.1, 1.7), (12.1, 0.8), c='#8250df')
+    ax.text(12.25, 1.15, '8.3 km fibre\n(about 40 us)', fontsize=7.5, color=RED)
+    ax.set_xlim(-0.2, 14.0)
+    ax.set_ylim(-0.3, 3.8)
+    save('OPN-2-timing')
+
+
+@fig('OPN-3-likelihood')
+def opn_likelihood():
+    rng = np.random.default_rng(3)
+    t = np.linspace(-1.5, 12, 1500)          # microseconds
+    def wave(x):
+        env = 1 / (1 + np.exp(-(x - 0.0) / 0.03)) * 1 / (1 + np.exp((x - 10.5) / 0.03))
+        return env * (1 + 0.25 * np.sin(2 * np.pi * x / 0.6) * np.exp(-x / 6))
+    w = wave(t)
+    shift = -0.0600                             # neutrinos 60 ns early (exaggerated in the zoom)
+    # draw arrival times from the waveform
+    cdf = np.cumsum(w); cdf /= cdf[-1]
+    ts = np.interp(rng.random(15000), cdf, t) + shift
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 3.0), gridspec_kw={'width_ratios': [2, 1]})
+    a1.hist(ts, bins=120, density=True, color=GREEN, alpha=0.5, label='detected neutrinos')
+    a1.plot(t, w / np.trapezoid(w, t), color=BLUE, lw=1.4, label='proton waveform PDF')
+    a1.set_xlabel(r'time after $L/c$ ($\mu$s)')
+    a1.set_yticks([])
+    a1.legend(fontsize=8, loc='lower center')
+    z = np.linspace(-0.3, 0.3, 400)
+    edge = lambda x: 1 / (1 + np.exp(-x / 0.03))
+    a2.plot(z * 1000, edge(z), color=BLUE, label='protons')
+    a2.plot(z * 1000, edge(z - shift), color=GREEN, ls='--', label='neutrinos (fit)')
+    a2.annotate('', xy=(shift * 1000, 0.5), xytext=(0, 0.5), arrowprops=dict(arrowstyle='<->', color=RED))
+    a2.text(-30, 0.56, r'$\delta t$', color=RED, ha='center')
+    a2.set_xlabel('leading edge (ns)')
+    a2.set_yticks([])
+    a2.legend(fontsize=7.5, loc='upper left')
+    save('OPN-3-likelihood')
+
+
+@fig('OPN-4-results')
+def opn_results():
+    rows = [('MINOS 2007', 126, 72, GREY), ('OPERA Sep 2011', 60.7, 10.1, RED),
+            ('OPERA Nov 2011', 57.8, 10.5, RED), ('OPERA rerun Nov 2011\n(3 ns bunches)', 62.1, 3.7, RED),
+            ('ICARUS Mar 2012', 0.1, 2.5, BLUE), ('OPERA final Jul 2012', 6.5, 11.4, BLUE)]
+    f, ax = plt.subplots(figsize=(6.4, 3.4))
+    for i2, (lab, v, err, col) in enumerate(rows):
+        y = len(rows) - 1 - i2
+        ax.errorbar([v], [y], xerr=[err], fmt='o', color=col, capsize=4)
+        ax.text(-95, y, lab, va='center', ha='right', fontsize=8.5)
+    ax.axvline(0, color=INK, lw=1)
+    ax.text(2, len(rows) - 0.45, 'v = c', fontsize=8.5)
+    ax.annotate('loose fibre connector:\n73 ns too early', xy=(60.7, 4.25), xytext=(105, 3.0), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=ORANGE), color=ORANGE)
+    ax.set_xlabel(r'early arrival $\delta t$ (ns), 1$\sigma$ (stat. and syst. combined)')
+    ax.set_yticks([])
+    ax.spines['left'].set_visible(False)
+    ax.set_xlim(-90, 210)
+    save('OPN-4-results')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

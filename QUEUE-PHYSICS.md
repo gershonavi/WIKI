@@ -76,7 +76,7 @@
 - [ ] Astronomia nova
 - [ ] Astronomical spectroscopy
 - [ ] Atomic Age
-- [ ] Atomic force microscopy
+- [=] Atomic force microscopy (מיקרוסקופ כוח אטומי)
 - [ ] Atomic units
 - [ ] Barn (unit)
 - [ ] Baryon asymmetry
@@ -91,7 +91,7 @@
 - [ ] Breaking wave
 - [ ] Caesium standard
 - [ ] Canonical ensemble
-- [ ] Carnot heat engine
+- [=] Carnot heat engine (מנוע קרנו)
 - [ ] Cathode
 - [ ] Celestial mechanics
 - [ ] Chiral media
