@@ -155,6 +155,7 @@ import WikiPhysics.MechanicalResonance
 import WikiPhysics.MesoscopicPhysics
 import WikiPhysics.MetallicHydrogen
 import WikiPhysics.MetallizationPressure
+import WikiPhysics.MetamaterialCloaking
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

@@ -13910,6 +13910,85 @@ def mpr_herzfeld():
     save('MPR-2-herzfeld')
 
 
+
+def _mcl_map(x, y, a, b):
+    r = np.hypot(x, y); th = np.arctan2(y, x)
+    rp = np.where(r < b, a + r * (b - a) / b, r)
+    return rp * np.cos(th), rp * np.sin(th)
+
+
+@fig('MCL-1-rays')
+def mcl_rays():
+    a, b = 1.0, 2.0
+    f, axs = plt.subplots(1, 2, figsize=(9.4, 4.4))
+    ax = axs[0]
+    t = np.linspace(-3.2, 3.2, 400)
+    for c in np.arange(-3, 3.01, 0.4):
+        ax.plot(*_mcl_map(t, np.full_like(t, c), a, b), color=GREY, lw=0.7)
+        ax.plot(*_mcl_map(np.full_like(t, c), t, a, b), color=GREY, lw=0.7)
+    ax.add_patch(Circle((0, 0), a, color=RED, alpha=0.3)); ax.add_patch(Circle((0, 0), b, fill=False, color=BLUE, lw=1.5))
+    ax.set_title('virtual Cartesian grid, squeezed into the shell a < r < b', fontsize=9)
+    ax = axs[1]
+    for c in np.linspace(-2.6, 2.6, 22):
+        x = np.linspace(-3.4, 3.4, 800)
+        ax.plot(*_mcl_map(x, np.full_like(x, c), a, b), color=ORANGE, lw=1.2)
+    ax.add_patch(Circle((0, 0), a, color=RED, alpha=0.3)); ax.add_patch(Circle((0, 0), b, fill=False, color=BLUE, lw=1.5))
+    ax.text(0, 0, 'hidden\nobject', ha='center', va='center', fontsize=8)
+    ax.set_title('rays: straight lines of the virtual space, mapped', fontsize=9)
+    for ax in axs:
+        ax.set_aspect('equal'); ax.set_xlim(-3.2, 3.2); ax.set_ylim(-3.0, 3.0); ax.axis('off')
+    f.tight_layout()
+    save('MCL-1-rays')
+
+
+@fig('MCL-2-params')
+def mcl_params():
+    a, b = 27.1, 58.9
+    r = np.linspace(a + 0.01, b, 400)
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    ax = axs[0]
+    ax.plot(r, (r - a) / r, color=BLUE, lw=2, label=r'$\varepsilon_r=\mu_r=(r-a)/r$')
+    ax.plot(r, r / (r - a), color=RED, lw=2, label=r'$\varepsilon_\theta=\mu_\theta=r/(r-a)$')
+    ax.plot(r, (b / (b - a)) ** 2 * (r - a) / r, color=GREEN, lw=2, label=r'$\varepsilon_z=\mu_z=(\frac{b}{b-a})^2\frac{r-a}{r}$')
+    ax.set_yscale('log'); ax.set_ylim(1e-2, 1e2)
+    ax.set_xlabel('r (mm)'); ax.legend(fontsize=7.5, frameon=False, loc='upper right')
+    ax.set_title('ideal cylindrical cloak: ε_θ → ∞ at the inner wall', fontsize=9)
+    ax = axs[1]
+    ax.plot(r, ((r - a) / r) ** 2, color=BLUE, lw=2, label=r'$\mu_r=((r-a)/r)^2$')
+    ax.axhline((b / (b - a)) ** 2, color=GREEN, lw=2, label=r'$\varepsilon_z=(b/(b-a))^2\approx3.43$')
+    ax.axhline(1, color=RED, lw=2, label=r'$\mu_\theta=1$')
+    ax.set_xlabel('r (mm)'); ax.legend(fontsize=7.5, frameon=False, loc='center right')
+    ax.set_ylim(0, 4)
+    ax.set_title('reduced parameters, 2006 microwave cloak (a = 27.1, b = 58.9 mm)', fontsize=9)
+    f.tight_layout()
+    save('MCL-2-params')
+
+
+@fig('MCL-3-carpet')
+def mcl_carpet():
+    f, ax = plt.subplots(figsize=(8.0, 3.6))
+    H = 1.6
+    def h(x):
+        return 0.45 * np.exp(-x ** 2 / 0.35)
+    def m(x, y):
+        return x, np.where(y < H, h(x) + y * (1 - h(x) / H), y)
+    xx = np.linspace(-3, 3, 400)
+    for k in np.linspace(0, H, 9):
+        ax.plot(*m(xx, np.full_like(xx, k)), color=GREY, lw=0.6)
+    for x0 in np.linspace(-2.8, -0.6, 7):
+        xs = np.linspace(x0 - 0.8, x0 + 2.8, 600)
+        ys = np.abs(3.2 - (xs - (x0 - 0.8)) * 3.2 / 2.4)
+        ax.plot(*m(xs, ys), color=ORANGE, lw=1.1)
+    ax.fill_between(xx, 0, h(xx), color=RED, alpha=0.35)
+    ax.text(0, 0.1, 'hidden', ha='center', fontsize=8)
+    ax.plot(xx, np.zeros_like(xx), color=INK, lw=2.5)
+    ax.plot(xx, np.full_like(xx, H), color=BLUE, lw=1, ls='--'); ax.text(2.2, H + 0.08, 'edge of the cloak', fontsize=7.5, color=BLUE)
+    ax.set_xlim(-3, 3); ax.set_ylim(-0.1, 3.3); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('carpet (ground-plane) cloak: the bump reflects like a flat mirror', fontsize=9)
+    f.tight_layout()
+    save('MCL-3-carpet')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
