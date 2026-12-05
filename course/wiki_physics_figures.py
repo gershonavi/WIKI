@@ -14641,6 +14641,125 @@ def nff_fieldlines():
     save('NFF-4-fieldlines')
 
 
+
+@fig('NIM-1-refraction')
+def nim_refraction():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 4.0))
+    th1 = np.radians(40)
+    for ax, n2, title in ((axs[0], 1.5, 'ordinary medium, n = +1.5'), (axs[1], -1.5, 'negative-index medium, n = -1.5')):
+        ax.axhspan(-2, 0, color=(BLUE if n2 > 0 else RED), alpha=0.08)
+        ax.axhline(0, color=INK, lw=1); ax.plot([0, 0], [-2, 2], color=GREY, ls=':', lw=1)
+        ax.annotate('', xy=(0, 0), xytext=(-1.6 * np.sin(th1), 1.6 * np.cos(th1)), arrowprops=dict(arrowstyle='->', color=INK, lw=2))
+        th2 = np.arcsin(np.sin(th1) / n2)
+        end = (1.8 * np.sin(th2), -1.8 * np.cos(th2))
+        ax.annotate('', xy=end, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=(BLUE if n2 > 0 else RED), lw=2))
+        mid = (0.9 * np.sin(th2), -0.9 * np.cos(th2))
+        kdir = np.array([np.sin(th2), -np.cos(th2)]) * (1 if n2 > 0 else -1)
+        ax.annotate('', xy=(mid[0] + 0.45 * kdir[0] + 0.25, mid[1] + 0.45 * kdir[1]), xytext=(mid[0] + 0.25, mid[1]),
+                    arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+        ax.text(mid[0] + 0.45 * kdir[0] + 0.3, mid[1] + 0.45 * kdir[1], 'k', color=GREEN, fontsize=10)
+        ax.text(end[0] + 0.05, end[1], 'S (energy)', fontsize=8)
+        ax.text(-1.9, 1.75, 'air, n = 1', fontsize=8)
+        ax.set_xlim(-2, 2); ax.set_ylim(-2, 2); ax.set_aspect('equal'); ax.axis('off'); ax.set_title(title, fontsize=9)
+    f.tight_layout()
+    save('NIM-1-refraction')
+
+
+@fig('NIM-2-epsmu')
+def nim_epsmu():
+    f, ax = plt.subplots(figsize=(7.4, 4.0))
+    fr = np.linspace(8, 15, 800)
+    fp, f0, F, g = 13.5, 10.0, 0.4, 0.03
+    eps = 1 - fp ** 2 / fr ** 2
+    mu = (1 - F * fr ** 2 / (fr ** 2 - f0 ** 2 + 1j * g * fr)).real
+    fm = f0 / np.sqrt(1 - F)
+    ax.plot(fr, eps, color=BLUE, lw=2, label=r'$\varepsilon_{\rm eff}=1-f_p^2/f^2$: wire array (Drude)')
+    ax.plot(fr, mu, color=RED, lw=2, label=r'$\mu_{\rm eff}=1-Ff^2/(f^2-f_0^2)$: split rings')
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.axvspan(f0, min(fm, fp), color=GREEN, alpha=0.12)
+    ax.text(f0 + 0.1, 3.6, 'both negative:\nnegative index', fontsize=8, color=GREEN)
+    for x, lab in ((f0, r'$f_0$'), (fm, r'$f_{\rm m}$'), (fp, r'$f_p$')):
+        ax.axvline(x, color=GREY, ls=':'); ax.text(x + 0.05, 4.4, lab, fontsize=9)
+    ax.set_ylim(-6, 5); ax.set_xlabel('frequency (GHz)'); ax.set_ylabel('relative value')
+    ax.legend(fontsize=8, frameon=False, loc='lower right')
+    ax.set_title('effective permittivity and permeability of a wire + split-ring metamaterial (model)', fontsize=9)
+    f.tight_layout()
+    save('NIM-2-epsmu')
+
+
+@fig('NIM-3-lens')
+def nim_lens():
+    f, ax = plt.subplots(figsize=(8.0, 3.6))
+    d, a = 2.0, 0.8
+    ax.add_patch(Rectangle((0, -1.6), d, 3.2, color=RED, alpha=0.12))
+    ax.text(d / 2, 1.45, 'slab, n = -1', ha='center', fontsize=9, color=RED)
+    for th in np.radians([-50, -30, -15, 15, 30, 50]):
+        t = np.tan(th)
+        y1 = a * t
+        ax.plot([-a, 0], [0, y1], color=BLUE, lw=1)
+        ax.plot([0, d], [y1, y1 - d * t], color=BLUE, lw=1)
+        ax.plot([d, d + (2 * d - 2 * a) / 1 if False else d + 2 * (d - a)], [y1 - d * t, y1 - d * t + 2 * (d - a) * t], color=BLUE, lw=1)
+    ax.plot([-a], [0], 'o', color=INK); ax.text(-a - 0.1, -0.3, 'source', fontsize=8, ha='center')
+    ax.plot([a], [0], 'o', color=ORANGE); ax.text(a, -0.3, 'internal\nfocus', fontsize=7, ha='center')
+    ax.plot([2 * d - a], [0], 'o', color=GREEN); ax.text(2 * d - a, -0.3, 'image', fontsize=8, ha='center')
+    ax.annotate('', xy=(0, -1.3), xytext=(-a, -1.3), arrowprops=dict(arrowstyle='<->', color=GREY)); ax.text(-a / 2, -1.25, 'a', fontsize=9, ha='center')
+    ax.annotate('', xy=(d, -1.5), xytext=(0, -1.5), arrowprops=dict(arrowstyle='<->', color=GREY)); ax.text(d / 2, -1.45, 'd', fontsize=9, ha='center')
+    ax.annotate('', xy=(2 * d - a, -1.3), xytext=(d, -1.3), arrowprops=dict(arrowstyle='<->', color=GREY)); ax.text(d + (d - a) / 2, -1.25, 'd - a', fontsize=9, ha='center')
+    ax.set_xlim(-1.2, 4.6); ax.set_ylim(-1.7, 1.7); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Veselago flat lens: a slab with n = -1 focuses a point source twice, with no curved surface', fontsize=9)
+    f.tight_layout()
+    save('NIM-3-lens')
+
+
+@fig('NIM-4-prism')
+def nim_prism():
+    f, axs = plt.subplots(1, 2, figsize=(9.2, 3.8), gridspec_kw=dict(width_ratios=[1.1, 1]))
+    ax = axs[0]
+    al = np.arctan(1 / 3)
+    ax.add_patch(Polygon([[0, 0], [3, 0], [3, 1], [0, 0]], closed=True, color=GREY, alpha=0.4))
+    ax.annotate('', xy=(1.5, 0.25), xytext=(1.5, -1.2), arrowprops=dict(arrowstyle='->', color=INK, lw=2))
+    ax.text(1.55, -1.1, 'incident\nbeam', fontsize=8)
+    p0 = np.array([1.5, 0.5])
+    nrm = np.array([-np.sin(al), np.cos(al)])
+    ax.plot([p0[0] - 1.2 * nrm[0], p0[0] + 1.6 * nrm[0]], [p0[1] - 1.2 * nrm[1], p0[1] + 1.6 * nrm[1]], color=GREY, ls=':')
+    for ang, col, lab in ((np.radians(-61), RED, 'metamaterial: -61°'), (np.radians(27), BLUE, 'Teflon: +27°')):
+        R = np.array([[np.cos(ang), np.sin(ang)], [-np.sin(ang), np.cos(ang)]])
+        v = R @ nrm
+        ax.annotate('', xy=p0 + 2.0 * v, xytext=p0, arrowprops=dict(arrowstyle='->', color=col, lw=2))
+        ax.text(*(p0 + 2.1 * v), lab, fontsize=8, color=col)
+    ax.text(2.0, 0.05, r'$\alpha=18.4°$', fontsize=8)
+    ax.set_xlim(-0.6, 4.2); ax.set_ylim(-1.3, 2.7); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Shelby, Smith & Schultz 2001: wedge experiment', fontsize=9)
+    ax = axs[1]
+    th = np.linspace(-90, 90, 500)
+    ax.plot(th, np.exp(-((th + 61) / 9) ** 2), color=RED, lw=2, label='left-handed metamaterial')
+    ax.plot(th, 0.8 * np.exp(-((th - 27) / 9) ** 2), color=BLUE, lw=2, label='Teflon (n = 1.4)')
+    ax.axvline(0, color=GREY, ls=':')
+    ax.set_xlabel('exit angle from the surface normal (degrees)'); ax.set_ylabel('detected power (schematic)')
+    ax.legend(fontsize=8, frameon=False, loc='upper right'); ax.set_ylim(0, 1.3)
+    ax.set_title(r'Snell: $n=\sin\theta/\sin\alpha$ gives $n=-2.7\pm0.1$', fontsize=9)
+    f.tight_layout()
+    save('NIM-4-prism')
+
+
+@fig('NIM-5-perfectlens')
+def nim_perfect():
+    f, ax = plt.subplots(figsize=(7.4, 3.4))
+    a, d, kap = 0.5, 1.0, 3.0
+    z = np.linspace(0, 2 * d, 400)
+    amp = np.where(z < a, np.exp(-kap * z), np.where(z < a + d, np.exp(-kap * a) * np.exp(kap * (z - a)), np.exp(-kap * a + kap * d) * np.exp(-kap * (z - a - d))))
+    ax.semilogy(z, amp, color=RED, lw=2, label='with the n = -1 slab')
+    ax.semilogy(z, np.exp(-kap * z), color=GREY, ls='--', lw=1.5, label='free space only')
+    ax.axvspan(a, a + d, color=RED, alpha=0.1); ax.text(a + d / 2, 3, 'slab', ha='center', fontsize=9, color=RED)
+    ax.plot([0], [1], 'o', color=INK); ax.plot([2 * d], [1], 'o', color=GREEN)
+    ax.text(0.03, 1.4, 'object', fontsize=8); ax.text(2 * d - 0.15, 1.4, 'image', fontsize=8)
+    ax.set_xlabel('distance z'); ax.set_ylabel('amplitude of one evanescent component'); ax.set_ylim(1e-3, 10)
+    ax.legend(fontsize=8, frameon=False, loc='lower left')
+    ax.set_title("Pendry's perfect lens: the slab amplifies the evanescent waves that carry sub-wavelength detail", fontsize=9)
+    f.tight_layout()
+    save('NIM-5-perfectlens')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

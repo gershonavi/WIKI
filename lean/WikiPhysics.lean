@@ -166,6 +166,7 @@ import WikiPhysics.MonteCarloStatMech
 import WikiPhysics.MRIPulseSequence
 import WikiPhysics.NaivePhysics
 import WikiPhysics.NearFarField
+import WikiPhysics.NegativeIndexMetamaterial
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
