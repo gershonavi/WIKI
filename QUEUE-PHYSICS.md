@@ -195,7 +195,7 @@
 - [x] Inelastic scattering
 - [x] Infinitesimal rotation matrix
 - [x] Instability
-- [ ] International Prototype of the Kilogram
+- [x] International Prototype of the Kilogram
 - [ ] Interpretations of quantum mechanics
 - [ ] Invariant (physics)
 - [ ] Irradiance
