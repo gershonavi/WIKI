@@ -79,6 +79,7 @@ import WikiPhysics.Equipotential
 import WikiPhysics.FermiLevel
 import WikiPhysics.FermiSurface
 import WikiPhysics.FiberOpticCable
+import WikiPhysics.Flight
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

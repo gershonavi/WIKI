@@ -8146,6 +8146,135 @@ def foc_guiding():
     save('FOC-4-guiding')
 
 
+
+@fig('FLT-1-drag')
+def flt_drag():
+    W, S, AR, e, CD0, rho = 10e3, 16.0, 7.5, 0.8, 0.03, 1.225
+    v = np.linspace(20, 90, 400)
+    q = 0.5 * rho * v ** 2
+    CL = W / (q * S)
+    Dp = q * S * CD0
+    Di = q * S * CL ** 2 / (np.pi * e * AR)
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.1))
+    ax = axs[0]
+    ax.plot(v, Dp / 1000, color=BLUE, lw=1.5, ls='--', label='parasite drag ∝ v²')
+    ax.plot(v, Di / 1000, color=RED, lw=1.5, ls='--', label='induced drag ∝ 1/v²')
+    ax.plot(v, (Dp + Di) / 1000, color=INK, lw=2, label='total drag')
+    i = np.argmin(Dp + Di)
+    ax.plot(v[i], (Dp + Di)[i] / 1000, 'o', color=GREEN)
+    ax.annotate(f'minimum drag\nv = {v[i]:.0f} m/s, L/D = {W / (Dp + Di)[i]:.1f}', xy=(v[i], (Dp + Di)[i] / 1000), xytext=(62, 0.3), fontsize=7, color=GREEN, arrowprops=dict(arrowstyle='->', color=GREEN, lw=0.8))
+    ax.set_ylim(0, 3); ax.set_xlabel('airspeed v (m/s)'); ax.set_ylabel('drag (kN)')
+    ax.legend(fontsize=7, frameon=False, loc='upper center')
+    ax.set_title('light aircraft, W = 10 kN: drag in level flight', fontsize=8)
+    ax = axs[1]
+    CLs = np.linspace(0.05, 1.5, 300)
+    LD = CLs / (CD0 + CLs ** 2 / (np.pi * e * AR))
+    ax.plot(CLs, LD, color=BLUE, lw=2)
+    CLopt = np.sqrt(CD0 * np.pi * e * AR)
+    ax.plot(CLopt, CLopt / (2 * CD0), 'o', color=GREEN)
+    ax.text(0.45, 4.0, 'max L/D at C_L = √(C_D0 π e AR):\ninduced drag = parasite drag', fontsize=7, color=GREEN)
+    ax.set_ylim(0, 15)
+    ax.set_xlabel('lift coefficient C_L'); ax.set_ylabel('L/D')
+    ax.set_title('lift-to-drag ratio along the drag polar', fontsize=8)
+    f.tight_layout()
+    save('FLT-1-drag')
+
+
+@fig('FLT-2-glide')
+def flt_glide():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    ax = axs[0]
+    for LD, col, name in [(4, RED, 'L/D = 4 (short wings)'), (10, ORANGE, 'L/D = 10'), (20, BLUE, 'L/D = 20 (airliner, engines off)'), (60, GREEN, 'L/D = 60 (high-performance sailplane)')]:
+        x = np.linspace(0, LD * 1.0, 50)
+        ax.plot(x, 1000 - 1000 * x / LD, color=col, lw=2, label=name)
+    ax.set_xlim(0, 62); ax.set_ylim(0, 1050)
+    ax.set_xlabel('distance (km)'); ax.set_ylabel('height (m)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('glide from 1000 m: distance = height × L/D', fontsize=8)
+    ax = axs[1]
+    Ws = np.linspace(3, 6, 4)
+    rho, S, CL = 1.225, 15.0, 0.9
+    for W, col in zip([3000, 4500, 6000], [BLUE, ORANGE, RED]):
+        v = np.sqrt(2 * W / (rho * S * CL))
+        vs = v / 40
+        t = np.linspace(0, 40000 / v, 50)
+        ax.plot(t / 60, 1000 - t * v / 40, color=col, lw=2, label=f'W = {W / 1000:.1f} kN: v = {v:.0f} m/s, {40 / v * 1000 / 60:.0f} min')
+    ax.set_xlabel('time (min)'); ax.set_ylabel('height (m)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('same glider, L/D = 40, more ballast: same path, less time', fontsize=8)
+    f.tight_layout()
+    save('FLT-2-glide')
+
+
+@fig('FLT-3-scaling')
+def flt_scaling():
+    m = np.logspace(-3, 2, 300)
+    req = (m / 15.0) ** (1 / 6)
+    av = (m / 15.0) ** (-1 / 3)
+    f, ax = plt.subplots(figsize=(6.2, 3.2))
+    ax.loglog(m, req, color=RED, lw=2, label='power needed per kg ∝ m^(1/6)')
+    ax.loglog(m, av, color=BLUE, lw=2, label='muscle power available per kg ∝ m^(-1/3)')
+    ax.axvline(15, color=GREY, ls=':', lw=1)
+    ax.text(16, 3, 'upper limit for\nflapping flight\n(~15-20 kg)', fontsize=7)
+    for name, mm in [('hummingbird', 0.004), ('sparrow', 0.03), ('pigeon', 0.4), ('swan', 10)]:
+        ax.plot(mm, (mm / 15.0) ** (1 / 6), 'o', color=INK, ms=3)
+        ax.text(mm, (mm / 15.0) ** (1 / 6) * 0.82, name, fontsize=7, ha='center', va='top')
+    ax.set_xlabel('body mass (kg)'); ax.set_ylabel('relative specific power')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title("scaling of bird flight (Pennycuick): why there are no 100 kg flying birds", fontsize=8)
+    save('FLT-3-scaling')
+
+
+@fig('FLT-4-mach')
+def flt_mach():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    ax = axs[0]
+    M = np.linspace(0, 26, 300)
+    T = 220.0
+    ax.semilogy(M, T * (1 + 0.2 * M ** 2), color=RED, lw=2, label='ideal gas, γ = 1.4')
+    for name, Mx in [('airliner M0.85', 0.85), ('Concorde M2.0', 2.04), ('SR-71 M3.2', 3.2), ('re-entry M25', 25)]:
+        ax.plot(Mx, T * (1 + 0.2 * Mx ** 2), 'o', color=INK, ms=4)
+        ax.text(Mx + 0.6, T * (1 + 0.2 * Mx ** 2) * 0.72, name, fontsize=7)
+    ax.axhspan(2500, 40000, color=ORANGE, alpha=0.12)
+    ax.text(13, 2900, 'O₂ and N₂ dissociate:\nhypersonic chemistry', fontsize=7, color=ORANGE)
+    ax.set_ylim(150, 40000)
+    ax.set_xlabel('Mach number'); ax.set_ylabel('stagnation temperature (K)')
+    ax.set_title('T₀ = T(1 + 0.2 M²) for air at 220 K', fontsize=8)
+    ax = axs[1]
+    Mm = np.linspace(1.01, 6, 300)
+    ax.plot(Mm, np.degrees(np.arcsin(1 / Mm)), color=BLUE, lw=2)
+    ax.plot(2, 30, 'o', color=RED)
+    ax.text(2.15, 32, 'M = 2: μ = 30°', fontsize=7, color=RED)
+    ax.set_xlabel('Mach number'); ax.set_ylabel('Mach angle μ (deg)')
+    ax.set_title('Mach cone: sin μ = 1/M', fontsize=8)
+    f.tight_layout()
+    save('FLT-4-mach')
+
+
+@fig('FLT-5-buoyancy')
+def flt_buoyancy():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    ax = axs[0]
+    names = ['hydrogen', 'helium', 'hot air\n(100 °C)', 'hot air\n(60 °C)']
+    lift = [1.120, 1.038, 0.258, 0.144]
+    ax.bar(names, lift, color=[BLUE, ORANGE, RED, RED])
+    for i, v in enumerate(lift):
+        ax.text(i, v + 0.03, f'{v:.2f}', ha='center', fontsize=7)
+    ax.set_ylabel('net lift (kg per m³)'); ax.set_ylim(0, 1.3)
+    ax.set_title('buoyant lift at 20 °C, 1 atm: ρ_air − ρ_gas', fontsize=8)
+    ax = axs[1]
+    dv = np.linspace(0, 12, 200)
+    for ve, col, name in [(3.0, RED, 'v_e = 3.0 km/s (kerosene-oxygen, sea level)'), (4.4, BLUE, 'v_e = 4.4 km/s (hydrogen-oxygen, vacuum)')]:
+        ax.semilogy(dv, np.exp(dv / ve), color=col, lw=2, label=name)
+    ax.axvline(9.4, color=GREY, ls=':', lw=1)
+    ax.text(9.5, 1.3, 'to low\nEarth orbit\n≈ 9.4 km/s', fontsize=7)
+    ax.set_xlabel('Δv (km/s)'); ax.set_ylabel('mass ratio m₀/m_f')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('rocket equation: m₀/m_f = exp(Δv / v_e)', fontsize=8)
+    f.tight_layout()
+    save('FLT-5-buoyancy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
