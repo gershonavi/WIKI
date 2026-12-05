@@ -1,0 +1,150 @@
+ב[[תרמודינמיקה]], '''הקשר התרמודינמי היסודי''' (fundamental thermodynamic relation) הוא משוואה — ובצורותיה השונות, ארבע משוואות יסודיות — שמראה כיצד ארבעה גדלים תרמודינמיים חשובים תלויים במשתנים שאפשר לשלוט בהם ולמדוד אותם בניסוי. בעזרת המשוואות היסודיות אפשר להשתמש בנתונים ניסיוניים כדי לקבוע גדלים מבוקשים, כמו <math>G</math> ([[אנרגיה חופשית של גיבס]]) או <math>H</math> ([[אנתלפיה]]). (המשוואות הדיפרנציאליות האלה אינן [[משוואת מצב|משוואות מצב]] בעצמן; אבל הפונקציה <math>U(S,V)</math> שהן גוזרות — "המשוואה היסודית" — מכילה את כל המידע התרמודינמי על המערכת, ומשוואות המצב נגזרות ממנה.) הקשר מבוטא בדרך כלל כשינוי [[אינפיניטסימלי]] ב[[אנרגיה פנימית|אנרגיה הפנימית]] כפונקציה של שינויים אינפיניטסימליים ב[[אנטרופיה]] וב[[נפח (תרמודינמיקה)|נפח]], ל[[מערכת סגורה]] בשיווי משקל תרמי, כך:
+:<math>\mathrm dU=T\,\mathrm dS-P\,\mathrm dV.</math>
+כאן <math>U</math> היא האנרגיה הפנימית, <math>T</math> [[טמפרטורה תרמודינמית|הטמפרטורה המוחלטת]], <math>S</math> האנטרופיה, <math>P</math> ה[[לחץ]] ו-<math>V</math> ה[[נפח]].
+
+זהו רק ביטוי אחד של הקשר התרמודינמי היסודי. אפשר לבטא אותו בדרכים אחרות, עם משתנים שונים (למשל בעזרת [[פוטנציאלים תרמודינמיים]]). למשל, אפשר לבטא את הקשר היסודי בעזרת ה[[אנתלפיה]] <math>H</math>:
+:<math>\mathrm dH=T\,\mathrm dS+V\,\mathrm dP,</math>
+בעזרת [[אנרגיה חופשית של הלמהולץ|האנרגיה החופשית של הלמהולץ]] <math>F</math>:
+:<math>\mathrm dF=-S\,\mathrm dT-P\,\mathrm dV,</math>
+ובעזרת [[אנרגיה חופשית של גיבס|האנרגיה החופשית של גיבס]] <math>G</math>:
+:<math>\mathrm dG=-S\,\mathrm dT+V\,\mathrm dP.</math>
+
+'''גזירה: התמרות לז'נדר.''' נגדיר <math>H=U+PV</math>. לפי כלל המכפלה, <math>\mathrm dH=\mathrm dU+P\,\mathrm dV+V\,\mathrm dP=(T\,\mathrm dS-P\,\mathrm dV)+P\,\mathrm dV+V\,\mathrm dP=T\,\mathrm dS+V\,\mathrm dP</math>. באותה דרך, <math>F=U-TS</math> נותן <math>\mathrm dF=\mathrm dU-T\,\mathrm dS-S\,\mathrm dT=-S\,\mathrm dT-P\,\mathrm dV</math>, ו-<math>G=U-TS+PV</math> נותן <math>\mathrm dG=-S\,\mathrm dT+V\,\mathrm dP</math>. כל התמרה כזו מחליפה משתנה אחד בגודל הצמוד לו: <math>H</math> הוא הפוטנציאל הטבעי כשהלחץ (ולא הנפח) נשלט, <math>F</math> כשהטמפרטורה (ולא האנטרופיה) נשלטת, ו-<math>G</math> כששניהם נשלטים — וזו הסיבה ש-<math>G</math> הוא הפוטנציאל של הכימיה, שבה ניסויים נערכים בדרך כלל בלחץ ובטמפרטורה קבועים.
+
+[[קובץ:FTR-3-legendre.svg|ממוזער|500px|המשמעות הגאומטרית של התמרת לז'נדר: בנפח קבוע, הטמפרטורה היא השיפוע של <math>U(S)</math>, והאנרגיה החופשית <math>F=U-TS</math> היא נקודת החיתוך של המשיק שבשיפוע <math>T</math> עם הציר <math>S=0</math>. מכיוון ש-<math>U(S)</math> קמורה, לכל שיפוע יש משיק יחיד, ולכן <math>F(T)</math> מכילה את אותו מידע כמו <math>U(S)</math>.]]
+'''גזירה: יחסי מקסוול.''' מכיוון ש-<math>U(S,V)</math> היא פונקציית מצב, הנגזרות החלקיות השניות המעורבות שלה שוות (<math>\partial^2U/\partial V\partial S=\partial^2U/\partial S\partial V</math>). עם <math>T=(\partial U/\partial S)_V</math> ו-<math>P=-(\partial U/\partial V)_S</math> מתקבל
+:<math>\left(\frac{\partial T}{\partial V}\right)_S=-\left(\frac{\partial P}{\partial S}\right)_V,</math>
+ומשלושת הפוטנציאלים האחרים מתקבלים עוד שלושה [[יחסי מקסוול]], למשל <math>(\partial S/\partial V)_T=(\partial P/\partial T)_V</math> מ-<math>F</math> — יחס שקושר שינוי אנטרופיה, שקשה למדוד, למקדם לחץ-טמפרטורה, שקל למדוד.
+
+== החוק הראשון והחוק השני של התרמודינמיקה ==
+[[החוק הראשון של התרמודינמיקה]] קובע:
+:<math>\mathrm dU=\delta Q-\delta W,</math>
+כאשר <math>\delta Q</math> ו-<math>\delta W</math> הם כמויות [[אינפיניטסימלי|אינפיניטסימליות]] של חום שהסביבה מספקת למערכת ושל עבודה שהמערכת עושה על הסביבה, בהתאמה.
+
+לפי [[החוק השני של התרמודינמיקה]], בתהליך הפיך:
+:<math>\mathrm dS=\frac{\delta Q}{T}.</math>
+ולכן:
+:<math>\delta Q=T\,\mathrm dS.</math>
+הצבה בחוק הראשון נותנת:
+:<math>\mathrm dU=T\,\mathrm dS-\delta W.</math>
+אם <math>\delta W</math> היא [[עבודה (תרמודינמיקה)|עבודת לחץ-נפח]] הפיכה שהמערכת עושה על הסביבה,
+:<math>\delta W=P\,\mathrm dV,</math>
+מקבלים:
+:<math>\mathrm dU=T\,\mathrm dS-P\,\mathrm dV.</math>
+
+המשוואה הזו נגזרה במקרה של שינויים הפיכים. אבל מכיוון ש-<math>U</math>, <math>S</math> ו-<math>V</math> הן [[פונקציית מצב|פונקציות מצב]] תרמודינמיות, שתלויות רק במצב ההתחלתי ובמצב הסופי של תהליך תרמודינמי, הקשר שלמעלה מתקיים גם לשינויים בלתי הפיכים, בתנאי ש-<math>U</math> תלויה רק ב-<math>S</math> וב-<math>V</math>. (במקרה בלתי הפיך, <math>T\,\mathrm dS\ne\delta Q</math> ו-<math>P\,\mathrm dV\ne\delta W</math>, אבל ההפרשים מבטלים זה את זה.) למעשה, אם <math>U</math> היא פונקציה של הפרמטרים <math>S</math> ו-<math>V</math> בלבד (כלומר <math>U(S,V)</math>), אפשר לכתוב את <math>\mathrm dU</math> כך:
+:<math>\mathrm dU=\left(\frac{\partial U}{\partial S}\right)_V\mathrm dS+\left(\frac{\partial U}{\partial V}\right)_S\mathrm dV,</math>
+ולכן אפשר להגדיר את <math>T</math> ואת <math>P</math> כך:
+:<math>T=\left(\frac{\partial U}{\partial S}\right)_V,\qquad P=-\left(\frac{\partial U}{\partial V}\right)_S.</math>
+
+[[קובץ:FTR-2-expansion.svg|ממוזער|500px|משמאל: התפשטות חופשית של גז אידיאלי (לתוך ריק, בבידוד). לא נכנס חום ולא נעשתה עבודה, ובכל זאת האנטרופיה גדלה ב-<math>Nk\ln(V_2/V_1)</math> — אותו שינוי כמו בהתפשטות הפיכה איזותרמית בין אותם מצבים, שבה הוא שווה ל-<math>\int\delta Q/T</math>. מימין: גודל איבר התיקון בגזירה הסטטיסטית (ראו להלן) לגז אידיאלי, <math>2/3N</math> — זניח לחלוטין במערכת מקרוסקופית.]]
+'''דוגמה: התפשטות חופשית.''' גז אידיאלי בכלי מבודד מתפשט פתאום לתוך ריק, לנפח כפול. <math>\delta Q=0</math> ו-<math>\delta W=0</math>, ולכן <math>\Delta U=0</math> והטמפרטורה (של גז אידיאלי) לא משתנה. הקשר היסודי, שמתקיים בין מצבי שיווי המשקל ההתחלתי והסופי, נותן אז <math>T\,\mathrm dS=P\,\mathrm dV</math>, כלומר <math>\mathrm dS=Nk\,\mathrm dV/V</math>, ו-<math>\Delta S=Nk\ln2</math>. למול אחד, <math>\Delta S=R\ln2\approx5.76</math> ג'אול לקלווין — אף שלא עבר חום כלל. האנטרופיה גדלה משום שהתהליך בלתי הפיך.
+
+'''דוגמה: הגז האידיאלי החד-אטומי.''' המשוואה היסודית של גז אידיאלי חד-אטומי (ממשוואת [[משוואת סאקור-טטרודה|סאקור-טטרודה]], בהיפוך) היא <math>U(S,V)=cV^{-2/3}e^{2S/3Nk}</math>, כאשר <math>c</math> תלוי במספר החלקיקים ובמסתם. גזירה לפי <math>S</math> נותנת <math>T=2U/3Nk</math>, כלומר <math>U=\tfrac32NkT</math> ([[עקרון החלוקה השווה]]). גזירה לפי <math>V</math> נותנת <math>P=-\partial U/\partial V=2U/3V</math>. חלוקה של שני הביטויים נותנת <math>PV=NkT</math> — [[משוואת הגז האידיאלי]] נגזרת מהמשוואה היסודית. (גם יחס מקסוול מתקיים: <math>(\partial T/\partial V)_S=\frac{2}{3Nk}\cdot\left(-\frac{2U}{3V}\right)=-\frac{2}{3V}\cdot\frac{2U}{3Nk}=-(\partial P/\partial S)_V</math>.)
+
+[[קובץ:FTR-1-surface.svg|ממוזער|500px|קווי שווה-אנרגיה של המשוואה היסודית <math>U(S,V)</math> של גז אידיאלי חד-אטומי. בכל נקודה, השיפוע בכיוון <math>S</math> הוא הטמפרטורה, והשיפוע בכיוון <math>V</math> הוא מינוס הלחץ.]]
+אם גם ההרכב — כלומר הכמויות <math>n_i</math> של הרכיבים הכימיים — במערכת בעלת טמפרטורה ולחץ אחידים יכול להשתנות, למשל בגלל תגובה כימית, הקשר התרמודינמי היסודי מוכלל ל:
+:<math>\mathrm dU=T\,\mathrm dS-P\,\mathrm dV+\sum_i\mu_i\,\mathrm dn_i.</math>
+ה-<math>\mu_i</math> הם [[פוטנציאל כימי|הפוטנציאלים הכימיים]] של החלקיקים מסוג <math>i</math>. '''תוצאה: יחס אוילר ומשוואת גיבס-דוהם.''' <math>U</math>, <math>S</math>, <math>V</math> ו-<math>n_i</math> כולם [[גודל אקסטנסיבי|אקסטנסיביים]]: הכפלת המערכת פי <math>\lambda</math> מכפילה את כולם, כלומר <math>U(\lambda S,\lambda V,\lambda n_i)=\lambda U(S,V,n_i)</math>. גזירה לפי <math>\lambda</math> ב-<math>\lambda=1</math> נותנת את '''יחס אוילר''' <math>U=TS-PV+\sum_i\mu_in_i</math>. מכאן <math>G=U-TS+PV=\sum_i\mu_in_i</math>: הפוטנציאל הכימי הוא אנרגיית גיבס לחלקיק. גזירה של יחס אוילר והשוואה לקשר היסודי נותנות את [[משוואת גיבס-דוהם]], <math>S\,\mathrm dT-V\,\mathrm dP+\sum_in_i\,\mathrm d\mu_i=0</math>: המשתנים האינטנסיביים אינם בלתי תלויים.
+
+אם יש למערכת פרמטרים חיצוניים נוספים, מלבד הנפח, שיכולים להשתנות, הקשר התרמודינמי היסודי מוכלל ל:
+:<math>\mathrm dU=T\,\mathrm dS-\sum_jX_j\,\mathrm dx_j+\sum_i\mu_i\,\mathrm dn_i.</math>
+כאן <math>X_j</math> הם [[כוח מוכלל|הכוחות המוכללים]] שמתאימים לפרמטרים החיצוניים <math>x_j</math>, ומוגדרים כך ש-<math>X_j\,\mathrm dx_j</math> היא העבודה שהמערכת עושה כש-<math>x_j</math> גדל ב-<math>\mathrm dx_j</math> (כמו בפרק הבא); לנפח, <math>X=P</math>. (יש מחברים שמשתמשים במוסכמה ההפוכה, שבה <math>X_j\,\mathrm dx_j</math> היא העבודה '''על''' המערכת ובקשר מופיע <math>+\sum_jX_j\,\mathrm dx_j</math>; אז הלחץ מופיע עם סימן שלילי, <math>X=-P</math>, משום שלחץ הוא מאמץ דוחס שנוטה להקטין את הנפח. דוגמאות: למוט מתוח, <math>\mathrm dU=T\,\mathrm dS+f\,\mathrm dL</math>; לחומר מגנטי, <math>\mathrm dU=T\,\mathrm dS+\mu_0H\,\mathrm dM</math>.)
+
+== הקשר למכניקה סטטיסטית ==
+אפשר לגזור את הקשר התרמודינמי היסודי ואת עקרונות המכניקה הסטטיסטית זה מזה.
+
+=== גזירה מעקרונות המכניקה הסטטיסטית ===
+הגזירה שלמעלה משתמשת בחוק הראשון ובחוק השני של התרמודינמיקה. החוק הראשון של התרמודינמיקה הוא בעצם הגדרה של [[חום]]: חום הוא השינוי באנרגיה הפנימית של מערכת שאינו נגרם משינוי בפרמטרים החיצוניים של המערכת.
+
+לעומת זאת, החוק השני של התרמודינמיקה אינו יחס שמגדיר את האנטרופיה. ההגדרה היסודית של האנטרופיה של מערכת מבודדת שמכילה כמות אנרגיה <math>E</math> היא:
+:<math>S=k_\text{B}\log\left[\Omega(E)\right],</math>
+כאשר <math>\Omega(E)</math> הוא מספר [[מיקרו-מצב|המיקרו-מצבים]] בתחום קטן בין <math>E</math> ל-<math>E+\delta E</math>. כאן <math>\delta E</math> הוא תחום אנרגיה קטן מקרוסקופית, שנשמר קבוע. במובן הצר, פירוש הדבר שהאנטרופיה תלויה בבחירה של <math>\delta E</math>. אבל ב[[גבול תרמודינמי|גבול התרמודינמי]] (כלומר בגבול של מערכת גדולה לאין סוף), האנטרופיה הסגולית (אנטרופיה ליחידת נפח או ליחידת מסה) אינה תלויה ב-<math>\delta E</math>. ('''למה:''' <math>\Omega(E)\approx g(E)\delta E</math>, כאשר <math>g</math> היא צפיפות המצבים; אז <math>\ln\Omega=\ln g(E)+\ln\delta E</math>. האיבר הראשון גדל כמו <math>N</math>, והשני תלוי ב-<math>\delta E</math> רק לוגריתמית, כך שחלוקה ב-<math>N</math> מעלימה אותו.) לכן האנטרופיה היא מדד לאי-הוודאות בשאלה באיזה מיקרו-מצב בדיוק נמצאת המערכת, בהינתן שידוע שהאנרגיה שלה נמצאת בתחום ברוחב <math>\delta E</math>.
+
+גזירת הקשר התרמודינמי היסודי מעקרונות ראשונים מסתכמת אפוא בהוכחה שההגדרה הזו של אנטרופיה גוררת, לתהליכים הפיכים:
+:<math>\mathrm dS=\frac{\delta Q}{T}.</math>
+
+ההנחה הרלוונטית מ[[מכניקה סטטיסטית|המכניקה הסטטיסטית]] היא שכל <math>\Omega(E)</math> המצבים באנרגיה מסוימת סבירים במידה שווה. זה מאפשר לחלץ את כל הגדלים התרמודינמיים המעניינים. הטמפרטורה מוגדרת כך:
+:<math>\frac{1}{k_\text{B}T}\equiv\beta\equiv\frac{\mathrm d\log[\Omega(E)]}{\mathrm dE}.</math>
+את ההגדרה הזו אפשר לגזור מ[[אנסמבל מיקרו-קנוני|האנסמבל המיקרו-קנוני]], כלומר ממערכת בעלת מספר קבוע של חלקיקים ונפח קבוע, שאינה מחליפה אנרגיה עם סביבתה. ('''נימוק:''' כששתי מערכות כאלה מוצמדות ומחליפות אנרגיה, מספר המצבים הכולל <math>\Omega_1(E_1)\Omega_2(E-E_1)</math> מרבי כש-<math>\mathrm d\ln\Omega_1/\mathrm dE_1=\mathrm d\ln\Omega_2/\mathrm dE_2</math> — הגודל ששווה בשיווי משקל תרמי הוא אפוא פונקציה של הטמפרטורה.) נניח שלמערכת יש פרמטר חיצוני כלשהו, <math>x</math>, שאפשר לשנות. באופן כללי, [[מצב עצמי|המצבים העצמיים]] של האנרגיה של המערכת יהיו תלויים ב-<math>x</math>. לפי [[המשפט האדיאבטי]] של מכניקת הקוונטים, בגבול של שינוי איטי לאין סוף של ההמילטוניאן של המערכת, המערכת תישאר באותו מצב עצמי של האנרגיה, ולכן האנרגיה שלה תשתנה בהתאם לשינוי באנרגיה של המצב העצמי שבו היא נמצאת.
+
+הכוח המוכלל <math>X</math>, שמתאים לפרמטר החיצוני <math>x</math>, מוגדר כך ש-<math>X\,\mathrm dx</math> היא העבודה שהמערכת עושה אם <math>x</math> גדל בשיעור <math>\mathrm dx</math>. למשל, אם <math>x</math> הוא הנפח, <math>X</math> הוא הלחץ. הכוח המוכלל של מערכת שידוע שהיא במצב העצמי <math>E_r</math> של האנרגיה הוא:
+:<math>X=-\frac{\mathrm dE_r}{\mathrm dx}.</math>
+מכיוון שהמערכת יכולה להיות בכל מצב עצמי של האנרגיה בתחום <math>\delta E</math>, נגדיר את הכוח המוכלל של המערכת כתוחלת של הביטוי שלמעלה:
+:<math>X=-\left\langle\frac{\mathrm dE_r}{\mathrm dx}\right\rangle.</math>
+כדי לחשב את הממוצע, נחלק את <math>\Omega(E)</math> המצבים העצמיים לפי מספר המצבים שערך <math>\mathrm dE_r/\mathrm dx</math> שלהם נמצא בתחום בין <math>Y</math> ל-<math>Y+\delta Y</math>. נקרא למספר הזה <math>\Omega_Y(E)</math>, ואז:
+:<math>\Omega(E)=\sum_Y\Omega_Y(E).</math>
+את הממוצע שמגדיר את הכוח המוכלל אפשר לכתוב עכשיו כך:
+:<math>X=-\frac{1}{\Omega(E)}\sum_YY\,\Omega_Y(E).</math>
+אפשר לקשור זאת לנגזרת של האנטרופיה לפי <math>x</math> באנרגיה קבועה <math>E</math>, כך: נניח שמשנים את <math>x</math> ל-<math>x+\mathrm dx</math>. אז <math>\Omega(E)</math> ישתנה, משום שהמצבים העצמיים של האנרגיה תלויים ב-<math>x</math>, ולכן מצבים עצמיים נכנסים לתחום שבין <math>E</math> ל-<math>E+\delta E</math> או יוצאים ממנו. נתמקד שוב במצבים העצמיים שעבורם <math>\mathrm dE_r/\mathrm dx</math> נמצא בתחום בין <math>Y</math> ל-<math>Y+\delta Y</math>. מכיוון שהאנרגיה של המצבים האלה גדלה ב-<math>Y\,\mathrm dx</math>, כל המצבים כאלה שנמצאים בתחום מ-<math>E-Y\,\mathrm dx</math> עד <math>E</math> עוברים ממתחת ל-<math>E</math> אל מעליו. יש
+:<math>N_Y(E)=\frac{\Omega_Y(E)}{\delta E}Y\,\mathrm dx</math>
+מצבים עצמיים כאלה. אם <math>Y\,\mathrm dx\le\delta E</math>, כל המצבים האלה יעברו לתחום שבין <math>E</math> ל-<math>E+\delta E</math> ויתרמו להגדלת <math>\Omega</math>. מספר המצבים העצמיים שעוברים ממתחת ל-<math>E+\delta E</math> אל מעליו נתון, כמובן, על ידי <math>N_Y(E+\delta E)</math>. ההפרש
+:<math>N_Y(E)-N_Y(E+\delta E)</math>
+הוא אפוא התרומה נטו להגדלת <math>\Omega</math>. יש לשים לב שאם <math>Y\,\mathrm dx</math> גדול מ-<math>\delta E</math>, יהיו מצבים עצמיים שעוברים ממתחת ל-<math>E</math> אל מעל <math>E+\delta E</math>. הם נספרים גם ב-<math>N_Y(E)</math> וגם ב-<math>N_Y(E+\delta E)</math>, ולכן הביטוי שלמעלה תקף גם במקרה הזה.
+
+ביטוי ההפרש כנגזרת לפי <math>E</math> (<math>N_Y(E)-N_Y(E+\delta E)\approx-\delta E\,\partial N_Y/\partial E</math>) וסכימה על <math>Y</math> נותנים את הביטוי:
+:<math>\left(\frac{\partial\Omega}{\partial x}\right)_E=-\sum_YY\left(\frac{\partial\Omega_Y}{\partial E}\right)_x=\left(\frac{\partial(\Omega X)}{\partial E}\right)_x.</math>
+הנגזרת הלוגריתמית של <math>\Omega</math> לפי <math>x</math> היא אפוא (חלוקה ב-<math>\Omega</math> ושימוש ב-<math>\partial\ln\Omega/\partial E=\beta</math>):
+:<math>\left(\frac{\partial\log\Omega}{\partial x}\right)_E=\beta X+\left(\frac{\partial X}{\partial E}\right)_x.</math>
+האיבר הראשון אינטנסיבי, כלומר אינו משתנה עם גודל המערכת. לעומתו, האיבר האחרון פרופורציוני להופכי של גודל המערכת, ולכן נעלם בגבול התרמודינמי. ('''דוגמה:''' לגז אידיאלי, <math>X=P=2E/3V</math> ו-<math>\beta=3N/2E</math>, כך ש-<math>\beta X=N/V</math> ואילו <math>\partial X/\partial E=2/3V</math>; היחס הוא <math>2/3N</math>.) מצאנו אפוא:
+:<math>\left(\frac{\partial S}{\partial x}\right)_E=\frac XT.</math>
+שילוב עם
+:<math>\left(\frac{\partial S}{\partial E}\right)_x=\frac1T</math>
+נותן:
+:<math>\mathrm dS=\left(\frac{\partial S}{\partial E}\right)_x\mathrm dE+\left(\frac{\partial S}{\partial x}\right)_E\mathrm dx=\frac{\mathrm dE}{T}+\frac XT\,\mathrm dx,</math>
+ואפשר לכתוב זאת כך:
+:<math>\mathrm dE=T\,\mathrm dS-X\,\mathrm dx.</math>
+
+=== גזירת עקרונות המכניקה הסטטיסטית מהקשר התרמודינמי היסודי ===
+הוכח שהקשר התרמודינמי היסודי, יחד עם שלוש ההנחות הבאות:
+# פונקציית צפיפות ההסתברות פרופורציונית לפונקציה כלשהי של פרמטרי האנסמבל ושל המשתנים האקראיים;
+# פונקציות המצב התרמודינמיות מתוארות על ידי ממוצעי אנסמבל של משתנים אקראיים;
+# האנטרופיה כפי שהיא מוגדרת ב[[נוסחת האנטרופיה של גיבס]] מתאימה לאנטרופיה כפי שהיא מוגדרת ב[[אנטרופיה (תרמודינמיקה קלאסית)|תרמודינמיקה הקלאסית]];
+מספיק כדי לבנות את תורת המכניקה הסטטיסטית בלי הנחת ההסתברויות השוות מראש.
+
+למשל, כדי לגזור את [[התפלגות בולצמן]], נניח שצפיפות ההסתברות של המיקרו-מצב <math>i</math> מקיימת <math>\Pr(i)\propto f(E_i,T)</math>. גורם הנרמול ([[פונקציית חלוקה|פונקציית החלוקה]]) הוא אפוא
+:<math>Z=\sum_if(E_i,T).</math>
+האנטרופיה (לפי נוסחת גיבס, <math>S=-k_\text{B}\sum_ip_i\log p_i</math>) היא אפוא
+:<math>S=-k_\text{B}\sum_i\frac{f(E_i,T)}{Z}\log\left(\frac{f(E_i,T)}{Z}\right).</math>
+אם משנים את הטמפרטורה <math>T</math> ב-<math>\mathrm dT</math> ושומרים על נפח המערכת קבוע, השינוי באנטרופיה מקיים
+:<math>\mathrm dS=\left(\frac{\partial S}{\partial T}\right)_V\mathrm dT,</math>
+כאשר
+:<math>\left(\frac{\partial S}{\partial T}\right)_V=-k_\text{B}\sum_i\frac{\partial}{\partial T}\left(\frac{f(E_i,T)}{Z}\right)\cdot\log f(E_i,T).</math>
+('''פירוט:''' נסמן <math>p_i=f_i/Z</math>. אז <math>\partial_T(-\sum p_i\log p_i)=-\sum(\partial_Tp_i)\log p_i-\sum\partial_Tp_i</math>. האיבר השני אפס, משום ש-<math>\sum_ip_i=1</math> קבוע; ובאיבר הראשון <math>\log p_i=\log f_i-\log Z</math>, והחלק של <math>\log Z</math> נעלם מאותה סיבה.) בהתחשב בכך ש
+:<math>\langle E\rangle=\sum_i\frac{f(E_i,T)}{Z}\cdot E_i,</math>
+מקבלים
+:<math>\mathrm d\langle E\rangle=\sum_i\frac{\partial}{\partial T}\left(\frac{f(E_i,T)}{Z}\right)\cdot E_i\cdot\mathrm dT.</math>
+מהקשר התרמודינמי היסודי מתקבל
+:<math>-\frac{\mathrm dS}{k_\text{B}}+\frac{\mathrm d\langle E\rangle}{k_\text{B}T}+\frac{P}{k_\text{B}T}\mathrm dV=0.</math>
+מכיוון ששמרנו על <math>V</math> קבוע כששינינו את <math>T</math>, <math>\mathrm dV=0</math>. שילוב המשוואות שלמעלה נותן
+:<math>\sum_i\frac{\partial}{\partial T}\left(\frac{f(E_i,T)}{Z}\right)\cdot\left[\log f(E_i,T)+\frac{E_i}{k_\text{B}T}\right]\cdot\mathrm dT=0.</math>
+חוקי הפיזיקה צריכים להיות אוניברסליים, כלומר המשוואה שלמעלה חייבת להתקיים לכל מערכת, והדרך היחידה שבה זה יכול לקרות היא
+:<math>\log f(E_i,T)+\frac{E_i}{k_\text{B}T}=0.</math>
+כלומר
+:<math>f(E_i,T)=\exp\left(-\frac{E_i}{k_\text{B}T}\right).</math>
+('''בדיקה:''' עבור ההתפלגות הזו <math>-\log p_i=E_i/k_\text{B}T+\log Z</math>, ולכן <math>S=-k_\text{B}\sum p_i\log p_i=\langle E\rangle/T+k_\text{B}\log Z</math>, כלומר <math>F=\langle E\rangle-TS=-k_\text{B}T\log Z</math> — הקשר המוכר בין האנרגיה החופשית לפונקציית החלוקה.)
+
+הוכח שאפשר להחליף את ההנחה השלישית בניסוח שלמעלה בהנחה הבאה:
+<ol start="3"><li>בטמפרטורה אינסופית, לכל המיקרו-מצבים אותה הסתברות.</li></ol>
+עם זאת, הגזירה המתמטית במקרה הזה מסובכת הרבה יותר.
+
+== ראו גם ==
+* [[פוטנציאלים תרמודינמיים]]
+* [[יחסי מקסוול]]
+* [[משוואת גיבס-דוהם]]
+* [[החוק הראשון של התרמודינמיקה]]
+* [[החוק השני של התרמודינמיקה]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/FundamentalThermodynamicRelation.lean FundamentalThermodynamicRelation.lean]: שלוש התמרות לז'נדר (<math>\mathrm dH</math>, <math>\mathrm dF</math>, <math>\mathrm dG</math>); הנגזרות של המשוואה היסודית של גז אידיאלי חד-אטומי לפי <math>S</math> ולפי <math>V</math>, ומהן <math>PV=NkT</math> ו-<math>U=\tfrac32NkT</math>; יחס מקסוול לגז הזה; שינוי האנטרופיה בהתפשטות חופשית למול אחד (בין 5.76 ל-5.77 ג'אול לקלווין, מקבוע הגזים המדויק); איבר התיקון <math>2/3N</math>; והזהות <math>-\log p_i=\beta E_i+\log Z</math> להתפלגות בולצמן.
+
+== לקריאה נוספת ==
+* H. B. Callen, ''Thermodynamics and an Introduction to Thermostatistics'', מהדורה 2, Wiley, 1985, פרקים 2–5.
+* F. Reif, ''Fundamentals of Statistical and Thermal Physics'', McGraw-Hill, 1965, פרק 3.
+* X. Gao, E. Gallicchio, A. Roitberg, "The generalized Boltzmann distribution is the only distribution in which the Gibbs-Shannon entropy equals the thermodynamic entropy", ''Journal of Chemical Physics'' 151, 034113 (2019).
+* X. Gao, "The Mathematics of the Ensemble Theory", ''Results in Physics'' 34, 105230 (2022).
+* "Differential Forms of Fundamental Equations", Chemistry LibreTexts, 2013.
+* [http://theory.physics.manchester.ac.uk/~judith/stat_therm/node38.html The Fundamental Thermodynamic Relation], University of Manchester.
+
+[[קטגוריה:תרמודינמיקה]]
+[[קטגוריה:מכניקה סטטיסטית]]

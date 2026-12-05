@@ -160,7 +160,7 @@
 - [x] Four-momentum
 - [x] Free body diagram
 - [x] Functional integration
-- [ ] Fundamental thermodynamic relation
+- [x] Fundamental thermodynamic relation
 - [ ] Fusion power
 - [ ] Gas laws
 - [ ] General covariance
