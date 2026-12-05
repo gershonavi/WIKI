@@ -5318,6 +5318,75 @@ def dpr_mantle():
     save('DPR-3-mantle')
 
 
+# ===================================================================== Diffuse sky radiation
+@fig('DSR-1-spectrum')
+def dsr_spec():
+    lam = np.linspace(0.38, 0.75, 300)   # micrometres
+    h, c, k = 6.626e-34, 2.998e8, 1.381e-23
+    B = 1 / (lam ** 5 * (np.exp(h * c / (lam * 1e-6 * k * 5778)) - 1))
+    tau = 0.0088 * lam ** -4.05
+    sky = B * lam ** -4
+    sunset = B * np.exp(-tau * 38)
+    f, ax = plt.subplots(figsize=(5.6, 3.3))
+    ax.plot(lam * 1000, B / B.max(), color=ORANGE, lw=2, label='sunlight above the atmosphere')
+    ax.plot(lam * 1000, sky / sky.max(), color=BLUE, lw=2, label=r'clear sky (Rayleigh, $\propto\lambda^{-4}$)')
+    ax.plot(lam * 1000, sunset / sunset.max(), color=RED, lw=2, label='Sun at the horizon (air mass 38)')
+    ax.set_xlabel('wavelength (nm)'); ax.set_ylabel('relative spectral radiance')
+    ax.legend(fontsize=7.5)
+    ax.set_title('scattering removes blue from the beam and puts it into the sky', fontsize=9)
+    save('DSR-1-spectrum')
+
+
+@fig('DSR-2-polarization')
+def dsr_pol():
+    th = np.linspace(0, 180, 300)
+    t = np.radians(th)
+    P = np.sin(t) ** 2 / (1 + np.cos(t) ** 2)
+    I = (1 + np.cos(t) ** 2) / 2
+    f, ax = plt.subplots(figsize=(5.2, 3.1))
+    ax.plot(th, P, color=BLUE, lw=2, label=r'degree of polarization $\sin^2\theta/(1+\cos^2\theta)$')
+    ax.plot(th, I, color=ORANGE, lw=2, label=r'scattered intensity $\propto(1+\cos^2\theta)$')
+    ax.axvline(90, color=GREY, ls=':')
+    ax.set_xlabel('scattering angle from the Sun (degrees)'); ax.set_ylim(0, 1.05)
+    ax.legend(fontsize=7.5, loc='lower center')
+    ax.set_title('Rayleigh scattering: sky light is most polarized 90° from the Sun', fontsize=9)
+    save('DSR-2-polarization')
+
+
+@fig('DSR-3-ghi')
+def dsr_ghi():
+    hrs = np.linspace(5.5, 18.5, 300)
+    lat = np.radians(31.8); dec = np.radians(23.44)
+    H = np.radians(15 * (hrs - 12))
+    cz = np.sin(lat) * np.sin(dec) + np.cos(lat) * np.cos(dec) * np.cos(H)
+    cz = np.clip(cz, 0, None)
+    AM = np.where(cz > 0.01, 1 / (cz + 0.50572 * (96.07995 - np.degrees(np.arccos(np.clip(cz, 0, 1)))) ** -1.6364), np.inf)
+    DNI = np.where(cz > 0.01, 1353 * 0.7 ** (AM ** 0.678), 0)
+    DHI = np.where(cz > 0.01, 0.1 * 1353 * cz ** 0.8 + 20 * (cz > 0.01), 0)
+    f, ax = plt.subplots(figsize=(7.0, 3.2))
+    ax.plot(hrs, DNI, color=ORANGE, lw=1.5, ls='--', label='DNI (direct, normal to the beam)')
+    ax.plot(hrs, DNI * cz, color=RED, lw=2, label='direct horizontal = DNI·cos z')
+    ax.plot(hrs, DHI, color=BLUE, lw=2, label='DHI (diffuse horizontal, model)')
+    ax.plot(hrs, DHI + DNI * cz, color=INK, lw=2, label='GHI = DHI + DNI·cos z')
+    ax.set_xlabel('local solar time (hours)'); ax.set_ylabel('irradiance (W/m²)')
+    ax.set_title('clear summer day at 31.8° N (simple model)', fontsize=9)
+    ax.legend(fontsize=7, loc='upper left', bbox_to_anchor=(1.0, 1.0))
+    save('DSR-3-ghi')
+
+
+@fig('DSR-4-tilt')
+def dsr_tilt():
+    b = np.linspace(0, 90, 200)
+    br = np.radians(b)
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    ax.plot(b, (1 + np.cos(br)) / 2, color=BLUE, lw=2, label=r'sky view factor $R_d=(1+\cos\beta)/2$')
+    ax.plot(b, 0.2 * (1 - np.cos(br)) / 2, color=GREEN, lw=2, label=r'ground reflection $R_r=\rho(1-\cos\beta)/2$, $\rho=0.2$')
+    ax.set_xlabel(r'tilt of the surface $\beta$ (degrees)'); ax.set_ylabel('factor')
+    ax.legend(fontsize=7.5)
+    ax.set_title('isotropic sky: a vertical wall sees half the sky', fontsize=9)
+    save('DSR-4-tilt')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
