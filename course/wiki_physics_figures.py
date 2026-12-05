@@ -8504,6 +8504,144 @@ def fdt_glass():
     save('FDT-4-glass')
 
 
+
+@fig('FCL-1-rays')
+def fcl_rays():
+    f, axs = plt.subplots(2, 2, figsize=(7.6, 4.6))
+    ys = [-0.6, -0.3, 0.0, 0.3, 0.6]
+    F = 2.0
+    ax = axs[0, 0]
+    for y in ys:
+        ax.plot([-3, 0], [y, y], color=RED, lw=1)
+        ax.plot([0, 3.5], [y, y - y / F * 3.5], color=RED, lw=1)
+    ax.add_patch(plt.matplotlib.patches.Ellipse((0, 0), 0.25, 1.6, color=BLUE, alpha=0.35))
+    ax.plot(F, 0, 'o', color=INK, ms=4); ax.text(F, -0.25, 'F', ha='center', fontsize=8)
+    ax.annotate('', xy=(F, 0.95), xytext=(0, 0.95), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(F / 2, 1.02, 'f > 0', ha='center', fontsize=8, color=GREEN)
+    ax.set_title('converging lens: parallel rays meet at F', fontsize=8)
+    ax = axs[0, 1]
+    for y in ys:
+        ax.plot([-3, 0], [y, y], color=RED, lw=1)
+        ax.plot([0, 3.0], [y, y + y / F * 3.0], color=RED, lw=1)
+        ax.plot([-F, 0], [0, y], color=RED, lw=0.7, ls=':')
+    ax.add_patch(plt.Polygon([[-0.15, -0.8], [0.15, -0.8], [0.05, 0], [0.15, 0.8], [-0.15, 0.8], [-0.05, 0]], color=BLUE, alpha=0.35))
+    ax.plot(-F, 0, 'o', color=INK, ms=4); ax.text(-F, -0.25, 'F', ha='center', fontsize=8)
+    ax.annotate('', xy=(-F, 0.95), xytext=(0, 0.95), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(-F / 2, 1.02, 'f < 0', ha='center', fontsize=8, color=GREEN)
+    ax.set_title('diverging lens: rays seem to come from F', fontsize=8)
+    R = 4.0
+    yy = np.linspace(-0.85, 0.85, 50)
+    ax = axs[1, 0]
+    ax.plot(-(R - np.sqrt(R ** 2 - yy ** 2)), yy, color=BLUE, lw=3)
+    for y in ys:
+        xm = -(R - np.sqrt(R ** 2 - y ** 2))
+        ax.plot([-3, xm], [y, y], color=RED, lw=1)
+        Fx = -R / 2
+        slope = (0 - y) / (Fx - xm)
+        ax.plot([xm, -3], [y, y + slope * (-3 - xm)], color=RED, lw=1)
+    ax.plot(-R / 2, 0, 'o', color=INK, ms=4); ax.text(-R / 2, -0.25, 'F', ha='center', fontsize=8)
+    ax.annotate('', xy=(-R / 2, 0.95), xytext=(0, 0.95), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(-R / 4, 1.02, 'f = R/2 > 0', ha='center', fontsize=8, color=GREEN)
+    ax.set_title('concave mirror: parallel rays reflect through F', fontsize=8)
+    ax = axs[1, 1]
+    ax.plot(R - np.sqrt(R ** 2 - yy ** 2), yy, color=BLUE, lw=3)
+    for y in ys:
+        xm = R - np.sqrt(R ** 2 - y ** 2)
+        ax.plot([-3, xm], [y, y], color=RED, lw=1)
+        Fx = R / 2
+        slope = (y - 0) / (xm - Fx)
+        ax.plot([xm, -3], [y, y + slope * (-3 - xm)], color=RED, lw=1)
+        ax.plot([xm, Fx], [y, 0], color=RED, lw=0.7, ls=':')
+    ax.plot(R / 2, 0, 'o', color=INK, ms=4); ax.text(R / 2, -0.25, 'F', ha='center', fontsize=8)
+    ax.annotate('', xy=(R / 2, 0.95), xytext=(0, 0.95), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(R / 4, 1.02, 'f < 0', ha='center', fontsize=8, color=GREEN)
+    ax.set_title('convex mirror: rays seem to come from F behind it', fontsize=8)
+    for a in axs.flat:
+        a.axhline(0, color=GREY, lw=0.5)
+        a.set_xlim(-3.2, 3.6); a.set_ylim(-1.2, 1.2); a.axis('off')
+    f.tight_layout()
+    save('FCL-1-rays')
+
+
+
+@fig('FCL-2-thinlens')
+def fcl_thinlens():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    fl = 50.0
+    u = np.linspace(55, 3000, 500)
+    v = 1 / (1 / fl - 1 / u)
+    ax = axs[0]
+    ax.plot(u / 1000, v - fl, color=BLUE, lw=2)
+    ax.plot(1.0, 1 / (1 / fl - 1 / 1000) - fl, 'o', color=RED)
+    ax.text(1.05, 1 / (1 / fl - 1 / 1000) - fl + 0.6, 'subject at 1 m:\nextension 2.6 mm', fontsize=7, color=RED)
+    ax.set_yscale('log'); ax.set_ylim(0.5, 60)
+    ax.set_xlabel('subject distance s₁ (m)'); ax.set_ylabel('lens extension s₂ − f (mm)')
+    ax.set_title('focusing a 50 mm lens: 1/s₁ + 1/s₂ = 1/f', fontsize=8)
+    ax = axs[1]
+    uu = np.linspace(-3, 6, 2000)
+    vv = 1 / (1 - 1 / uu)
+    vv[np.abs(uu - 1) < 0.01] = np.nan
+    vv[np.abs(uu) < 0.01] = np.nan
+    ax.plot(uu[uu > 0], vv[uu > 0], color=BLUE, lw=2)
+    ax.axhline(1, color=GREY, lw=0.7, ls=':'); ax.axvline(1, color=GREY, lw=0.7, ls=':')
+    for x, lab in [(2, 'u = 2f: v = 2f, m = −1'), (1.5, 'u = 1.5f: v = 3f, m = −2'), (0.5, 'u = f/2: v = −f (virtual), m = +2')]:
+        y = 1 / (1 - 1 / x)
+        ax.plot(x, y, 'o', color=RED, ms=4)
+        ax.text(x + 0.15, y + (0.3 if x != 2 else -1.0), lab, fontsize=7)
+    ax.set_xlim(0, 6); ax.set_ylim(-6, 8)
+    ax.set_xlabel('object distance u / f'); ax.set_ylabel('image distance v / f')
+    ax.set_title('converging lens: real images for u > f, virtual for u < f', fontsize=8)
+    f.tight_layout()
+    save('FCL-2-thinlens')
+
+
+@fig('FCL-3-fov')
+def fcl_fov():
+    fl = np.linspace(10, 400, 400)
+    d = np.hypot(36, 24)
+    fov = 2 * np.degrees(np.arctan(d / (2 * fl)))
+    f, ax = plt.subplots(figsize=(6.2, 3.1))
+    ax.plot(fl, fov, color=BLUE, lw=2, label='diagonal angle of view 2 arctan(d/2f), full frame')
+    ax.plot(fl, np.degrees(d / fl), color=RED, lw=1.2, ls='--', label='small-angle approximation d/f (∝ 1/f)')
+    for x, lab in [(28, '28 mm'), (50, '50 mm'), (70, '70 mm'), (210, '210 mm')]:
+        y = 2 * np.degrees(np.arctan(d / (2 * x)))
+        ax.plot(x, y, 'o', color=INK, ms=4)
+        ax.text(x + 6, y + 3, f'{lab}: {y:.0f}°', fontsize=7)
+    ax.set_ylim(0, 180); ax.set_xlim(0, 400)
+    ax.set_xlabel('focal length (mm)'); ax.set_ylabel('angle of view (degrees)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('angle of view is not inversely proportional to f, except for long lenses', fontsize=8)
+    save('FCL-3-fov')
+
+
+@fig('FCL-4-thick')
+def fcl_thick():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    n, R1, R2 = 1.5, 50.0, -50.0
+    d = np.linspace(0, 60, 200)
+    P = (n - 1) * (1 / R1 - 1 / R2 + (n - 1) * d / (n * R1 * R2))
+    fe = 1 / P
+    bfd = fe * (1 - (n - 1) * d / (n * R1))
+    ax = axs[0]
+    ax.plot(d, fe, color=BLUE, lw=2, label='effective focal length f')
+    ax.plot(d, bfd, color=RED, lw=2, label='back focal distance BFD')
+    ax.plot(10, 1 / ((n - 1) * (2 / 50 - (n - 1) * 10 / (n * 2500))), 'o', color=INK, ms=4)
+    ax.set_xlabel('lens thickness d (mm)'); ax.set_ylabel('mm')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('biconvex lens, n = 1.5, |R| = 50 mm', fontsize=8)
+    ax = axs[1]
+    sep = np.linspace(0, 1.0, 200)
+    for P1, P2, col in [(2.0, 0.5, BLUE), (2.0, -2.0, RED), (5.0, 5.0, GREEN)]:
+        Pt = P1 + P2 - sep * P1 * P2
+        ax.plot(sep * 100, Pt, color=col, lw=2, label=f'{P1:+.1f} D and {P2:+.1f} D')
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('separation (cm)'); ax.set_ylabel('combined power (dioptres)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('two thin lenses: P = P₁ + P₂ − d P₁P₂', fontsize=8)
+    f.tight_layout()
+    save('FCL-4-thick')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
