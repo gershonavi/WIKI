@@ -13989,6 +13989,42 @@ def mcl_carpet():
     save('MCL-3-carpet')
 
 
+
+@fig('MUG-1-scale')
+def mug_scale():
+    f, ax = plt.subplots(figsize=(8.4, 3.6))
+    items = [('water droplet, 0.1 mm across', 0.52, BLUE), ('vitamin B12, daily need (adult)', 2.4, GREEN),
+             ('vitamin D, daily need (adult)', 15, GREEN), ('selenium, daily need', 55, GREEN),
+             ('iodine, daily need', 150, GREEN), ('folate, daily need', 400, GREEN),
+             ('1 mm³ of water = 1 mg', 1000, BLUE), ('50 μg: drift between kilogram copies in a century', 50, RED)]
+    items.sort(key=lambda t: t[1])
+    y = np.arange(len(items))
+    ax.barh(y, [t[1] for t in items], color=[t[2] for t in items])
+    ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([t[0] for t in items], fontsize=8)
+    for i, t in enumerate(items):
+        ax.text(t[1] * 1.15, i, f'{t[1]:g} μg', va='center', fontsize=7.5)
+    ax.set_xlim(0.2, 5000); ax.set_xlabel('mass (micrograms)')
+    ax.set_title('how much is a microgram (10⁻⁶ g)', fontsize=9)
+    f.tight_layout()
+    save('MUG-1-scale')
+
+
+@fig('MUG-2-kibble')
+def mug_kibble():
+    f, ax = plt.subplots(figsize=(7.4, 3.0))
+    h0 = 6.62607015
+    v, u = (6.626070133 / h0 - 1) * 1e9, 0.000000060 / h0 * 1e9
+    ax.errorbar([v], [1], xerr=[u], fmt='o', color=INK, capsize=5, label='NRC Kibble balance (2017)')
+    ax.axvline(0, color=GREEN, lw=2, label='exact SI value since 2019')
+    ax.axvline(50, color=RED, lw=2, ls='--', label='if the kilogram were off by 50 μg')
+    ax.set_yticks([]); ax.set_ylim(0.5, 1.6); ax.set_xlim(-20, 60)
+    ax.set_xlabel('deviation of the Planck constant from 6.62607015e-34 J s (parts per billion = μg per kg)')
+    ax.legend(fontsize=7.5, frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.32), ncol=3)
+    ax.set_title('a Kibble balance resolves about 9 μg per kilogram', fontsize=9)
+    f.tight_layout()
+    save('MUG-2-kibble')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
