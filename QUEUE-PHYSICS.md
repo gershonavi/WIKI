@@ -194,7 +194,7 @@
 - [x] Impact (mechanics)
 - [x] Inelastic scattering
 - [x] Infinitesimal rotation matrix
-- [ ] Instability
+- [x] Instability
 - [ ] International Prototype of the Kilogram
 - [ ] Interpretations of quantum mechanics
 - [ ] Invariant (physics)
