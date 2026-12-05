@@ -5170,6 +5170,74 @@ def dbr_hawk():
     save('DBR-3-hawking')
 
 
+# ===================================================================== Daylight
+@fig('DAY-1-illuminance')
+def day_lux():
+    items = [('brightest sunlight', 120000), ('AM1.5 global (1000 W/m²)', 109880), ('clear-sky shade, midday', 20000),
+             ('overcast day, midday', 1500), ('sunrise/sunset, clear', 400), ('overcast, sunset', 40),
+             ('full Moon', 0.25), ('quarter Moon', 0.01), ('starlight + airglow', 0.002), ('Venus at brightest', 0.00014),
+             ('starlight, overcast', 0.0001)]
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    y = np.arange(len(items))[::-1]
+    cols = [ORANGE if v >= 40 else BLUE for _, v in items]
+    ax.barh(y, [np.log10(v) + 4.5 for _, v in items], left=-4.5, color=cols, alpha=0.8)
+    ax.set_yticks(y); ax.set_yticklabels([n for n, _ in items], fontsize=7.5)
+    ax.set_xlabel(r'$\log_{10}$(illuminance / lux)')
+    ax.set_xlim(-4.5, 5.5)
+    ax.set_title('nine orders of magnitude between noon sun and an overcast night', fontsize=9)
+    save('DAY-1-illuminance')
+
+
+@fig('DAY-2-daylength')
+def day_len():
+    d = np.arange(1, 366)
+    dec = np.radians(-23.44) * np.cos(2 * np.pi * (d + 10) / 365)
+    f, ax = plt.subplots(figsize=(6.2, 3.3))
+    for lat, col in [(0, GREY), (31.8, BLUE), (52, GREEN), (66.6, ORANGE), (78, RED)]:
+        ph = np.radians(lat)
+        x = (np.sin(np.radians(-0.833)) - np.sin(ph) * np.sin(dec)) / (np.cos(ph) * np.cos(dec))
+        H = np.degrees(np.arccos(np.clip(x, -1, 1)))
+        ax.plot(d, 2 * H / 15, color=col, lw=1.8, label=f'{lat}° N')
+    ax.set_xlabel('day of the year'); ax.set_ylabel('hours of daylight')
+    ax.set_ylim(0, 24.5); ax.set_xlim(1, 365)
+    ax.legend(fontsize=7.5, loc='center left', bbox_to_anchor=(1.0, 0.5))
+    ax.set_title('day length (Sun\'s upper limb above the horizon, with refraction)', fontsize=9)
+    save('DAY-2-daylength')
+
+
+@fig('DAY-3-elevation')
+def day_elev():
+    h = np.linspace(0.5, 90, 300)
+    z = np.radians(90 - h)
+    AM = 1 / (np.cos(z) + 0.50572 * (96.07995 - np.degrees(z)) ** -1.6364)   # Kasten-Young
+    In = 1353 * 0.7 ** (AM ** 0.678)        # Meinel, W/m^2
+    Edir = In * np.cos(z) * 93                # lux, luminous efficacy ~93 lm/W
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(h, Edir / 1000, color=ORANGE, lw=2, label='direct sun on a horizontal surface')
+    ax.plot(h, 1353 * 93 * np.cos(z) / 1000, color=GREY, ls='--', lw=1, label='same, without atmosphere')
+    ax.set_xlabel('solar elevation (degrees)'); ax.set_ylabel('illuminance (thousand lux)')
+    ax.legend(fontsize=8)
+    ax.set_title('the atmosphere matters most when the Sun is low (air mass)', fontsize=9)
+    save('DAY-3-elevation')
+
+
+@fig('DAY-4-terminator')
+def day_term():
+    lon = np.linspace(-180, 180, 361); lat = np.linspace(-90, 90, 181)
+    L, B = np.meshgrid(np.radians(lon), np.radians(lat))
+    dec = np.radians(9.4)   # mid-April
+    subsolar_lon = np.radians(-15.0)   # 13:00 UTC
+    cosz = np.sin(B) * np.sin(dec) + np.cos(B) * np.cos(dec) * np.cos(L - subsolar_lon)
+    f, ax = plt.subplots(figsize=(6.0, 3.1))
+    ax.contourf(lon, lat, np.degrees(np.arcsin(np.clip(cosz, -1, 1))), levels=[-90, -18, -12, -6, -0.833, 90],
+                colors=['#1b2a49', '#2f4b7c', '#4f6fa8', '#8fa8d6', '#fff2c6'])
+    ax.plot(np.degrees(subsolar_lon), np.degrees(dec), '*', color=ORANGE, ms=12)
+    ax.set_xlabel('longitude'); ax.set_ylabel('latitude')
+    ax.set_title('daylight and twilight zones, mid-April, 13:00 UTC (no coastlines)', fontsize=9)
+    ax.text(100, -70, 'night', color='white', fontsize=9); ax.text(-40, 20, 'day', fontsize=9)
+    save('DAY-4-terminator')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
