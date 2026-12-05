@@ -125,7 +125,7 @@
 - [=] Doppler cooling — מכוסה בוויקיפדיה העברית: קירור באמצעות לייזרים (פרקים "טכניקת הקירור הדופלרי", "גבול דופלר", "דחיסות עננה מקסימלית", "מבנה אטומי")
 - [x] Ductility
 - [x] Eddington number
-- [ ] Eightfold way (physics)
+- [x] Eightfold way (physics)
 - [ ] Elastic scattering
 - [ ] Electric dipole spin resonance
 - [ ] Electric flux
