@@ -2704,7 +2704,7 @@ def brf_stream():
 # ===================================================================== Binding energy (general)
 @fig('BEG-1-curve')
 def beg_curve():
-    A = np.arange(4, 260)
+    A = np.arange(12, 260)
     Z = np.round(A / (1.98 + 0.0155 * A ** (2 / 3)))
     aV, aS, aC, aA = 15.75, 17.8, 0.711, 23.7
     B = aV * A - aS * A ** (2 / 3) - aC * Z * (Z - 1) / A ** (1 / 3) - aA * (A - 2 * Z) ** 2 / A
@@ -15504,6 +15504,61 @@ def nmr_karplus():
     axs[1].set_title('dipolar couplings average to zero when spinning at the magic angle', fontsize=9)
     f.tight_layout()
     save('NMR-5-karplus')
+
+
+
+@fig('NRX-1-binding')
+def nrx_binding():
+    f, ax = plt.subplots(figsize=(7.6, 4.0))
+    A = np.arange(12, 260)
+    Z = np.round(A / (1.98 + 0.0155 * A ** (2 / 3)))
+    B = 15.75 * A - 17.8 * A ** (2 / 3) - 0.711 * Z * (Z - 1) / A ** (1 / 3) - 23.7 * (A - 2 * Z) ** 2 / A
+    ax.plot(A, B / A, color=GREY, lw=1.5, label='semi-empirical mass formula')
+    pts = [('²H', 2, 1.112), ('³He', 3, 2.573), ('⁴He', 4, 7.074), ('⁶Li', 6, 5.332), ('⁷Li', 7, 5.606), ('⁹Be', 9, 6.463),
+           ('¹²C', 12, 7.680), ('¹⁶O', 16, 7.976), ('⁵⁶Fe', 56, 8.790), ('⁶²Ni', 62, 8.795), ('¹²⁰Sn', 120, 8.505),
+           ('²⁰⁸Pb', 208, 7.868), ('²³⁵U', 235, 7.591)]
+    for lab, a, b in pts:
+        ax.plot([a], [b], 'o', color=BLUE, ms=4); ax.text(a * 1.06, b - 0.35, lab, fontsize=7)
+    ax.annotate('', xy=(25, 3.2), xytext=(2.5, 3.2), arrowprops=dict(arrowstyle='->', color=RED)); ax.text(3, 3.4, 'fusion of light nuclei releases energy', fontsize=8, color=RED)
+    ax.annotate('', xy=(110, 6.6), xytext=(235, 6.6), arrowprops=dict(arrowstyle='->', color=GREEN)); ax.text(70, 5.3, 'fission of heavy nuclei\nreleases energy', fontsize=8, color=GREEN)
+    ax.set_xscale('log'); ax.set_xlabel('mass number A'); ax.set_ylabel('binding energy per nucleon (MeV)')
+    ax.set_ylim(0, 9.4); ax.legend(fontsize=8, frameon=False, loc='lower right')
+    ax.set_title('binding energy per nucleon: ⁴He stands far above its neighbours; the curve peaks near iron', fontsize=9)
+    f.tight_layout()
+    save('NRX-1-binding')
+
+
+@fig('NRX-2-barrier')
+def nrx_barrier():
+    f, ax = plt.subplots(figsize=(7.4, 3.8))
+    R = 1.2 * (4 ** (1 / 3) + 14 ** (1 / 3))
+    r = np.linspace(0.1, 30, 600)
+    V = np.where(r > R, 1.44 * 14 / r, -30)
+    ax.plot(r, V, color=BLUE, lw=2)
+    ax.axhline(7.69, color=RED, ls='--'); ax.text(18, 8.1, "Rutherford's α (7.69 MeV)", fontsize=8, color=RED)
+    ax.axhline(1.44 * 14 / R, color=GREY, ls=':'); ax.text(9, 1.44 * 14 / R + 0.4, 'barrier top ≈ %.1f MeV at R = %.1f fm' % (1.44 * 14 / R, R), fontsize=8)
+    ax.set_ylim(-32, 12); ax.set_xlabel('distance between centres (fm)'); ax.set_ylabel('potential energy (MeV)')
+    ax.text(0.5, -27, 'nuclear\nattraction', fontsize=8)
+    ax.set_title(r'Coulomb barrier for $\alpha$ + ¹⁴N: $V=1.44\,\mathrm{MeV\,fm}\cdot Z_1Z_2/r$', fontsize=9)
+    f.tight_layout()
+    save('NRX-2-barrier')
+
+
+@fig('NRX-3-crosssection')
+def nrx_cross():
+    f, ax = plt.subplots(figsize=(7.4, 3.8))
+    E = np.logspace(-3, 3, 600)
+    ax.loglog(E, 3840 * np.sqrt(0.0253 / E), color=BLUE, lw=2, label=r'¹⁰B(n,α): $\sigma\propto1/v$')
+    s0 = 680 * np.sqrt(0.0253 / E)
+    Er, G = 6.67, 0.027
+    bw = 2.2e4 * (G / 2) ** 2 / ((E - Er) ** 2 + (G / 2) ** 2) * np.sqrt(Er / E)
+    ax.loglog(E, s0 + bw, color=RED, lw=1.5, label='²³⁸U(n,γ)-like: 1/v plus a Breit–Wigner resonance')
+    ax.axvline(0.0253, color=GREY, ls=':'); ax.text(0.028, 8, 'thermal\n0.0253 eV', fontsize=8)
+    ax.set_xlabel('neutron energy (eV)'); ax.set_ylabel('cross section (barn)')
+    ax.legend(fontsize=8, frameon=False, loc='lower left')
+    ax.set_title('neutron reactions: slow neutrons are caught more easily; resonances add sharp peaks', fontsize=9)
+    f.tight_layout()
+    save('NRX-3-crosssection')
 
 
 if __name__ == '__main__':
