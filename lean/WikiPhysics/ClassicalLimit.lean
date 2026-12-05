@@ -19,8 +19,8 @@ noncomputable def hbar : ℝ := h / (2 * Real.pi)
 
 theorem hbar_bounds : 1.0545e-34 < hbar ∧ hbar < 1.0546e-34 := by
   unfold hbar h
-  have p1 := Real.pi_gt_d4
-  have p2 := Real.pi_lt_d4
+  have p1 := Real.pi_gt_d6
+  have p2 := Real.pi_lt_d6
   have hpos : 0 < 2 * Real.pi := by positivity
   constructor
   · rw [lt_div_iff₀ hpos]; nlinarith
@@ -54,7 +54,7 @@ theorem doubling (σ0 : ℝ) : σ0 ^ 2 * (1 + Real.sqrt 3 ^ 2) = (2 * σ0) ^ 2 :
 /-- Doubling time `2√3 mσ₀²/ħ`: electron (σ₀ = 0.1 nm) under 3.1 × 10⁻¹⁶ s;
 1 μg grain (σ₀ = 1 μm) over 3 × 10¹³ s (a million years). -/
 theorem doubling_times :
-    2 * 1.7321 * 9.1094e-31 * (1e-10) ^ 2 / 1.0545e-34 < 3.1e-16 ∧
+    (2 * 1.7321 * 9.1094e-31 * (1e-10) ^ 2 / 1.0545e-34 : ℝ) < 3.1e-16 ∧
     (3e13 : ℝ) < 2 * 1.732 * 1e-9 * (1e-6) ^ 2 / 1.0546e-34 := by
   constructor <;> norm_num
 
