@@ -46,7 +46,8 @@ theorem wenner_rho (ρ I a V : ℝ) (ha : a ≠ 0) (hI : I ≠ 0) (hV : V = ρ *
 theorem wenner_example : 100.5 < 2 * Real.pi * 1 * 0.016 / 0.001 ∧ 2 * Real.pi * 1 * 0.016 / 0.001 < 100.6 := by
   have h1 := Real.pi_gt_d4
   have h2 := Real.pi_lt_d4
-  constructor <;> nlinarith
+  rw [show (2 * Real.pi * 1 * 0.016 / 0.001 : ℝ) = 32 * Real.pi by ring]
+  constructor <;> linarith
 
 /-! ## Magnetometry -/
 
@@ -78,15 +79,15 @@ theorem gpr_depth : (0.1 : ℝ) * 16 / 2 = 0.8 := by norm_num
 
 /-- Attenuation `α = σ Z₀/(2√ε_r)` (Z₀ ≈ 376.73 Ω): 1/e depths `1/α`. -/
 theorem gpr_attenuation :
-    0.26 < 1 / (0.1 * 376.73 / (2 * 5)) ∧ 1 / (0.1 * 376.73 / (2 * 5)) < 0.27 ∧
-    106 < 1 / (1e-4 * 376.73 / (2 * 2)) ∧ 1 / (1e-4 * 376.73 / (2 * 2)) < 107 := by norm_num
+    (0.26 : ℝ) < 1 / (0.1 * 376.73 / (2 * 5)) ∧ (1 : ℝ) / (0.1 * 376.73 / (2 * 5)) < 0.27 ∧
+    (106 : ℝ) < 1 / (1e-4 * 376.73 / (2 * 2)) ∧ (1 : ℝ) / (1e-4 * 376.73 / (2 * 2)) < 107 := by norm_num
 
 /-! ## EM conductivity -/
 
 /-- EM38: `s = 1 m`, `f = 14.6 kHz`, `μ₀ ≈ 1.25664 × 10⁻⁶`: `4/(ω μ₀ s²)` is 34–35 S/m per unit
 ratio, so `H_s/H_p = 10⁻³` means ≈ 0.035 S/m (≈ 29 Ω m). -/
-theorem em38 : 34 < 4 / (2 * 3.1416 * 14600 * 1.25664e-6) ∧
-    4 / (2 * 3.1416 * 14600 * 1.25664e-6) < 35 := by norm_num
+theorem em38 : (34 : ℝ) < 4 / (2 * 3.1416 * 14600 * 1.25664e-6) ∧
+    (4 : ℝ) / (2 * 3.1416 * 14600 * 1.25664e-6) < 35 := by norm_num
 
 /-! ## Sampling -/
 
