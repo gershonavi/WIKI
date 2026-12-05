@@ -10462,6 +10462,133 @@ def goe_direction():
     save('GOE-4-direction')
 
 
+# ---------- Ground state ----------
+@fig('GST-1-box')
+def gst_box():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    x = np.linspace(0, 1, 400)
+    cols = [INK, BLUE, GREEN, ORANGE]
+    for n in range(1, 5):
+        En = n ** 2
+        axs[0].axhline(En, color=GREY, lw=0.6, ls=':')
+        axs[0].plot(x, En + 0.9 * np.sin(n * np.pi * x), color=cols[n - 1], lw=2 if n == 1 else 1.3)
+        axs[0].text(1.03, En, f'n={n}, {n - 1} node' + ('s' if n != 2 else ''), fontsize=7, va='center',
+                    color=cols[n - 1])
+    axs[0].plot([0, 0], [0, 17.5], color=INK, lw=2.5); axs[0].plot([1, 1], [0, 17.5], color=INK, lw=2.5)
+    axs[0].set_xlim(-0.05, 1.45); axs[0].set_ylim(0, 17.5)
+    axs[0].set_xlabel('$x/L$'); axs[0].set_ylabel(r'$E_n / E_1$  (wave functions offset)')
+    axs[0].set_title('particle in a box: $E_n=n^2h^2/8mL^2$', fontsize=9)
+    # harmonic oscillator
+    xx = np.linspace(-4, 4, 400)
+    axs[1].plot(xx, 0.5 * xx ** 2, color=GREY, lw=1.2)
+    from numpy.polynomial.hermite import hermval
+    import math
+    for n in range(4):
+        cc = np.zeros(n + 1); cc[n] = 1
+        psi = hermval(xx, cc) * np.exp(-xx ** 2 / 2) / np.sqrt(2 ** n * math.factorial(n) * np.sqrt(np.pi))
+        axs[1].axhline(n + 0.5, color=GREY, lw=0.6, ls=':')
+        axs[1].plot(xx, n + 0.5 + 0.8 * psi, color=cols[n], lw=2 if n == 0 else 1.3)
+    axs[1].annotate(r'ground state $E_0=\frac{1}{2}\hbar\omega$' + '\n(zero-point energy)', (0, 0.5), (1.6, 0.25),
+                    fontsize=8, arrowprops=dict(arrowstyle='-', color=INK, lw=0.6))
+    axs[1].set_xlim(-4, 4); axs[1].set_ylim(0, 4.4)
+    axs[1].set_xlabel(r'$x\,\sqrt{m\omega/\hbar}$'); axs[1].set_ylabel(r'$E/\hbar\omega$')
+    axs[1].set_title('harmonic oscillator', fontsize=9)
+    f.tight_layout()
+    save('GST-1-box')
+
+
+def _gst_energy(x, psi):
+    # <H> for H = -1/2 d2/dx2 + x^2/2 (units hbar = m = omega = 1), psi on a grid, normalised here
+    dx = x[1] - x[0]
+    nrm = np.sum(psi ** 2) * dx
+    dpsi = np.gradient(psi, dx)
+    return (0.5 * np.sum(dpsi ** 2) * dx + np.sum(0.5 * x ** 2 * psi ** 2) * dx) / nrm
+
+
+@fig('GST-2-nodes')
+def gst_nodes():
+    x = np.linspace(-6, 6, 120001)
+    psi = -x * np.exp(-x ** 2 / 2)             # first excited state, node at 0, E = 3/2
+    c = 1.0
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    eps = 0.35
+    defo = np.where(np.abs(x) > eps, np.abs(psi), np.abs(np.interp(eps, x, psi)))
+    axs[0].plot(x, psi, color=GREY, lw=1.5, label=r'$\psi$ (node at 0), $E=1.5\,\hbar\omega$')
+    axs[0].plot(x, np.abs(psi), color=BLUE, lw=1.2, ls='--', label=r'$|\psi|$: same energy')
+    axs[0].plot(x, defo, color=RED, lw=2, label=r"$\psi'$: flattened on $[-\varepsilon,\varepsilon]$")
+    axs[0].axvspan(-eps, eps, color=RED, alpha=0.08)
+    axs[0].axhline(0, color=GREY, lw=0.5)
+    axs[0].set_xlim(-3.5, 3.5); axs[0].set_xlabel(r'$x$'); axs[0].legend(fontsize=7, frameon=False, loc='lower left')
+    axs[0].set_title(r'removing the node ($\varepsilon=0.35$, unnormalised)', fontsize=9)
+    es = np.linspace(0.0, 0.6, 31)
+    E = []
+    for ep in es:
+        if ep == 0:
+            E.append(_gst_energy(x, np.abs(psi)))
+        else:
+            E.append(_gst_energy(x, np.where(np.abs(x) > ep, np.abs(psi), np.abs(np.interp(ep, x, psi)))))
+    E = np.array(E)
+    axs[1].plot(es, E, color=RED, lw=2, label=r"$\langle H\rangle$ of $\psi'$")
+    axs[1].plot(es, 1.5 - (2 / np.sqrt(np.pi)) * es, color=INK, lw=1, ls='--',
+                label=r'$1.5-\frac{2}{\sqrt{\pi}}\,\varepsilon$ (first order)')
+    axs[1].axhline(0.5, color=GREEN, lw=1.2, label=r'true ground state, $0.5\,\hbar\omega$')
+    axs[1].set_xlabel(r'$\varepsilon$'); axs[1].set_ylabel(r'energy ($\hbar\omega$)')
+    axs[1].set_ylim(0.3, 1.6); axs[1].legend(fontsize=7, frameon=False, loc='upper right')
+    axs[1].set_title('the energy drops linearly in $\\varepsilon$', fontsize=9)
+    f.tight_layout()
+    save('GST-2-nodes')
+
+
+@fig('GST-3-hydrogen')
+def gst_hydrogen():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw=dict(width_ratios=[1.4, 1]))
+    r = np.linspace(0, 6, 600)
+    axs[0].plot(r, np.exp(-2 * r), color=BLUE, lw=1.6, label=r'$|\psi_{1s}|^2 \propto e^{-2r/a_0}$')
+    P = 4 * r ** 2 * np.exp(-2 * r)
+    axs[0].plot(r, P, color=INK, lw=2, label=r'$P(r)=4\pi r^2|\psi|^2$ (per unit $r$)')
+    axs[0].axvline(1, color=RED, lw=1, ls='--')
+    axs[0].text(1.05, 0.85, r'peak at $r=a_0$', color=RED, fontsize=8)
+    axs[0].axvline(1.5, color=GREEN, lw=1, ls=':')
+    axs[0].text(1.55, 0.7, r'$\langle r\rangle=\frac{3}{2}a_0$', color=GREEN, fontsize=8)
+    axs[0].set_xlabel(r'$r/a_0$'); axs[0].set_xlim(0, 6); axs[0].set_ylim(0, 1.05)
+    axs[0].legend(fontsize=7, frameon=False, loc='upper right')
+    axs[0].set_title('hydrogen 1s', fontsize=9)
+    for n in range(1, 7):
+        E = -13.6057 / n ** 2
+        axs[1].plot([0, 1], [E, E], color=RED if n == 1 else INK, lw=2.2 if n == 1 else 1.2)
+        if n <= 3:
+            axs[1].text(1.05, E, f'n={n}: {E:.2f} eV', fontsize=8, va='center')
+    axs[1].plot([0, 1], [0, 0], color=GREY, lw=1, ls='--'); axs[1].text(1.05, 0.3, 'ionisation (0)', fontsize=8)
+    arrow(axs[1], (0.5, -13.6), (0.5, 0), c=GREEN, lw=1.5)
+    axs[1].text(0.55, -7, '13.6 eV', color=GREEN, fontsize=8)
+    axs[1].set_xlim(0, 2.2); axs[1].set_ylim(-14.5, 1.5); axs[1].set_xticks([])
+    axs[1].set_ylabel('energy (eV)'); axs[1].set_title(r'$E_n=-13.6\,\mathrm{eV}/n^2$', fontsize=9)
+    f.tight_layout()
+    save('GST-3-hydrogen')
+
+
+@fig('GST-4-caesium')
+def gst_caesium():
+    f, ax = plt.subplots(figsize=(6.4, 3.4))
+    ax.plot([0, 1.4], [0, 0], color=INK, lw=2)
+    ax.text(-0.05, 0, r'$6^2S_{1/2}$', ha='right', va='center', fontsize=10)
+    for y, F, gF in ((1.0, 4, 1), (-1.0, 3, -1)):
+        ax.plot([2.0, 3.4], [y, y], color=BLUE if F == 4 else RED, lw=2)
+        ax.plot([1.4, 2.0], [0, y], color=GREY, lw=0.8, ls=':')
+        ax.text(3.45, y, f'F = {F}', va='center', fontsize=9)
+        for m in range(-F, F + 1):
+            yy = y + 0.07 * gF * m
+            ax.plot([4.3, 5.4], [yy, yy], color=BLUE if F == 4 else RED, lw=1)
+        ax.plot([3.4, 4.3], [y, y], color=GREY, lw=0.6, ls=':')
+    ax.annotate('', (2.7, 1.0), (2.7, -1.0), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.6))
+    ax.text(2.0, 0.15, '9 192 631 770 Hz\n(defines the second)', color=GREEN, fontsize=8, ha='right')
+    ax.text(4.85, 1.55, 'small field:\nZeeman sublevels', fontsize=7, ha='center')
+    ax.text(4.85, -1.55, r'clock uses $m_F=0 \leftrightarrow m_F=0$', fontsize=7, ha='center')
+    ax.set_xlim(-0.8, 5.8); ax.set_ylim(-1.9, 1.9); ax.axis('off')
+    ax.set_title('hyperfine splitting of the caesium-133 ground state (not to scale)', fontsize=9)
+    save('GST-4-caesium')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

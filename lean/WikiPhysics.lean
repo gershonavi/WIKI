@@ -105,6 +105,7 @@ import WikiPhysics.Microlensing
 import WikiPhysics.GravitationalPotential
 import WikiPhysics.Gravitoelectromagnetism
 import WikiPhysics.GravityOfEarth
+import WikiPhysics.GroundState
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
