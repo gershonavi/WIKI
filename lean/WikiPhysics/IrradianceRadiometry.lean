@@ -21,14 +21,14 @@ noncomputable def pointIrr (P r : ℝ) : ℝ := P / (4 * Real.pi * r ^ 2)
 
 theorem double_distance (P r : ℝ) (hr : r ≠ 0) : pointIrr P (2 * r) = pointIrr P r / 4 := by
   have := Real.pi_pos.ne'
-  unfold pointIrr; field_simp; ring
+  unfold pointIrr; field_simp <;> ring
 
 theorem double_irradiance (P r : ℝ) (hr : r ≠ 0) :
     pointIrr P (r / Real.sqrt 2) = 2 * pointIrr P r := by
   have := Real.pi_pos.ne'
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   have hs : Real.sqrt 2 ≠ 0 := by positivity
-  unfold pointIrr; rw [div_pow, h2]; field_simp; ring
+  unfold pointIrr; rw [div_pow, h2]; field_simp <;> ring
 
 theorem alpha_cen :
     2.6e-8 < pointIrr (1.5 * 3.828e26) (4.34 * 9.4607e15) ∧
@@ -49,7 +49,7 @@ theorem solar_field :
 /-- Stefan–Boltzmann constant, W m⁻² K⁻⁴ (from the exact SI constants, 10 digits). -/
 def sigma : ℝ := 5.670374419e-8
 
-def tsiModel : ℝ := sigma * 5772 ^ 4 * (6.957e8 / 1.495978707e11) ^ 2
+noncomputable def tsiModel : ℝ := sigma * 5772 ^ 4 * (6.957e8 / 1.495978707e11) ^ 2
 
 /-- Total solar irradiance, Kopp & Lean (2011). -/
 axiom tsi : ℝ
