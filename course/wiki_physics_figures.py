@@ -16422,6 +16422,85 @@ def pdc_kin():
     save('PDC-3-kinematics')
 
 
+
+@fig('PNU-1-fluct')
+def pnu_fluct():
+    rng = np.random.default_rng(11)
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    N = np.logspace(0, 23, 200)
+    a1.loglog(N, 1 / np.sqrt(N), color=BLUE, lw=2)
+    for n, lab in ((2.47e7, '1 µm³ of air'), (2.47e16, '1 mm³'), (2.47e22, '1 litre')):
+        a1.plot(n, 1 / np.sqrt(n), 'o', color=RED); a1.annotate(lab, (n, 1 / np.sqrt(n)), xytext=(5, 5), textcoords='offset points', fontsize=8)
+    a1.set_xlabel('mean number of molecules ⟨N⟩'); a1.set_ylabel(r'relative fluctuation $\Delta N/\langle N\rangle$')
+    a1.set_title(r'ideal gas: $\Delta N=\sqrt{\langle N\rangle}$', fontsize=9)
+    counts = rng.binomial(100000, 100 / 100000, size=20000)
+    k = np.arange(60, 141)
+    a2.hist(counts, bins=np.arange(59.5, 141.5), color=BLUE, alpha=0.6, density=True, label='molecules in a small box (simulation)')
+    from math import lgamma
+    pois = np.exp(k * np.log(100) - 100 - np.array([lgamma(x + 1) for x in k]))
+    a2.plot(k, pois, color=RED, lw=2, label='Poisson, mean 100, σ = 10')
+    a2.set_xlabel('N in the sub-volume'); a2.set_ylabel('probability'); a2.legend(fontsize=7.5)
+    a2.set_title('an open sub-system: N fluctuates', fontsize=9)
+    f.tight_layout()
+    save('PNU-1-fluct')
+
+
+@fig('PNU-2-mu')
+def pnu_mu():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    k = 1.380649e-23; h = 6.62607015e-34; m = 4.002602 * 1.66053907e-27
+    n = np.logspace(20, 30, 200)
+    for T, c in ((300, BLUE), (30, GREEN), (4, RED)):
+        lam = h / np.sqrt(2 * np.pi * m * k * T)
+        a1.semilogx(n, np.log(n * lam ** 3), color=c, lw=2, label=f'helium, {T} K')
+    a1.axhline(0, color=GREY, ls='--'); a1.text(1.5e20, 0.6, r'$n\lambda^3=1$: quantum effects', fontsize=8)
+    a1.axvline(2.48e25, color=GREY, ls=':'); a1.text(3e25, -25, '1 atm, 23 °C', fontsize=8, rotation=90)
+    a1.set_xlabel(r'number density n (m$^{-3}$)'); a1.set_ylabel(r'$\mu/kT=\ln(n\lambda^3)$')
+    a1.legend(fontsize=8); a1.set_title('chemical potential of a classical ideal gas', fontsize=9)
+    from math import lgamma
+    kk = np.arange(0, 31); mean = 10
+    pois = np.exp(kk * np.log(mean) - mean - np.array([lgamma(x + 1) for x in kk]))
+    therm = (1 / (1 + mean)) * (mean / (1 + mean)) ** kk
+    a2.bar(kk - 0.2, pois, width=0.4, color=BLUE, label='coherent (laser): Poisson, ΔN = √10')
+    a2.bar(kk + 0.2, therm, width=0.4, color=ORANGE, label='thermal light: ΔN ≈ ⟨N⟩')
+    a2.bar([10], [0.5], width=0.15, color=RED, label='Fock state |10⟩: ΔN = 0 (bar cut at 0.5)')
+    a2.set_ylim(0, 0.5); a2.set_xlabel('photon number N'); a2.set_ylabel('probability')
+    a2.legend(fontsize=7.5); a2.set_title('three states of light with ⟨N⟩ = 10', fontsize=9)
+    f.tight_layout()
+    save('PNU-2-mu')
+
+
+@fig('PNU-3-counting')
+def pnu_count():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    corners = [(x, y) for x in (0, 1) for y in (0, 1)]
+    def proj(x, y, z):
+        return x + 0.35 * z, y + 0.25 * z
+    for (x0, y0, z0), (x1, y1, z1) in [((0, 0, 0), (1, 0, 0)), ((0, 0, 0), (0, 1, 0)), ((0, 0, 0), (0, 0, 1)),
+                                       ((1, 1, 1), (0, 1, 1)), ((1, 1, 1), (1, 0, 1)), ((1, 1, 1), (1, 1, 0)),
+                                       ((1, 0, 0), (1, 1, 0)), ((1, 0, 0), (1, 0, 1)), ((0, 1, 0), (1, 1, 0)),
+                                       ((0, 1, 0), (0, 1, 1)), ((0, 0, 1), (1, 0, 1)), ((0, 0, 1), (0, 1, 1))]:
+        p0 = proj(x0, y0, z0); p1 = proj(x1, y1, z1)
+        a1.plot([p0[0], p1[0]], [p0[1], p1[1]], color=GREY, lw=1)
+    pts_c = [(x, y, z) for x in (0, 1) for y in (0, 1) for z in (0, 1)]
+    pts_f = [(0.5, 0.5, 0), (0.5, 0.5, 1), (0.5, 0, 0.5), (0.5, 1, 0.5), (0, 0.5, 0.5), (1, 0.5, 0.5)]
+    pts_i = [(0.25, 0.25, 0.25), (0.75, 0.75, 0.25), (0.75, 0.25, 0.75), (0.25, 0.75, 0.75)]
+    for pts, c, lab in ((pts_c, BLUE, '8 corners × 1/8 = 1'), (pts_f, GREEN, '6 faces × 1/2 = 3'), (pts_i, RED, '4 inside × 1 = 4')):
+        P = np.array([proj(*q) for q in pts])
+        a1.scatter(P[:, 0], P[:, 1], s=60, color=c, zorder=3, label=lab)
+    a1.set_aspect('equal'); a1.axis('off'); a1.legend(fontsize=8, loc='lower right')
+    a1.set_title('silicon (diamond cubic): 8 atoms per cubic cell', fontsize=9)
+    labels = ['20 nm particles', '2.5 µm particles']
+    vals = [2.39e5, 0.122]
+    a2.bar(labels, vals, color=[RED, BLUE]); a2.set_yscale('log')
+    for i, v in enumerate(vals):
+        a2.text(i, v * 1.5, f'{v:.3g} per cm³', ha='center', fontsize=8.5)
+    a2.set_ylabel('particles per cm³'); a2.set_ylim(0.01, 1e7)
+    a2.set_title('same mass, 1 µg/m³ (density 1 g/cm³): number differs ×2 000 000', fontsize=9)
+    f.tight_layout()
+    save('PNU-3-counting')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
