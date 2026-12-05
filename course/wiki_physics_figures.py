@@ -12521,6 +12521,34 @@ def ldp_droop():
     f.tight_layout()
     save('LDP-2-droop')
 
+@fig('LDN-1-rod')
+def ldn_rod():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    L = 1.0
+    x = np.linspace(0, L, 400)
+    lam = 2.0 + 4.0 * x ** 2
+    m = 2.0 * x + 4.0 / 3 * x ** 3
+    ax = axs[0]
+    ax.plot(x, m, color=INK, lw=2, label=r'mass to the left of $x$: $m(x)$')
+    ax.plot(x, lam, color=BLUE, lw=2, ls='--', label=r'linear density $\lambda=dm/dx$')
+    M = m[-1]; xc = np.trapezoid(x * lam, x) / M
+    ax.axvline(xc, color=RED, lw=1, ls=':'); ax.text(xc + 0.02, 0.4, f'centre of mass {xc:.3f} L', color=RED, fontsize=8)
+    ax.set_xlabel('$x/L$'); ax.set_ylabel('kg (or kg/m), L = 1 m')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'rod with $\lambda(x)=2+4x^2$ kg/m: $M=10/3$ kg', fontsize=9)
+    ax = axs[1]
+    mu = np.logspace(-5, -1, 200)
+    for T, col in ((10, GREEN), (70, BLUE), (500, RED)):
+        ax.loglog(mu, np.sqrt(T / mu), color=col, lw=1.8, label=f'T = {T} N')
+    for nm, m_, T in (('guitar E4 (0.010 in steel)', 3.96e-4, 72.1), ('guitar E2 (wound)', 6.4e-3, 78)):
+        ax.plot(m_, np.sqrt(T / m_), 'o', color=INK, ms=4)
+        ax.text(m_ * 1.3, np.sqrt(T / m_) * 1.05, nm, fontsize=7)
+    ax.set_xlabel(r'linear density $\mu$ (kg/m)'); ax.set_ylabel(r'wave speed $\sqrt{T/\mu}$ (m/s)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('string waves: the basis of the vibroscope', fontsize=9)
+    f.tight_layout()
+    save('LDN-1-rod')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
