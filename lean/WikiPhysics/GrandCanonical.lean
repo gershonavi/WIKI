@@ -33,15 +33,13 @@ theorem reservoir_expansion (S0 E N T μ k : ℝ) (hT : T ≠ 0) (hk : k ≠ 0) 
 
 /-- `x/(1+x) = 1/(1/x + 1)`: with `x = e^{(μ−ε)/kT}` this is Fermi–Dirac. -/
 theorem fermi_dirac (x : ℝ) (hx : 0 < x) : x / (1 + x) = 1 / (1 / x + 1) := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- `e^a/(e^a + 1)² = n (1 − n)` with `n = 1/(e^a + 1)`: the fermionic variance. -/
 theorem fermi_variance (a : ℝ) :
     Real.exp a / (Real.exp a + 1) ^ 2 = (1 / (Real.exp a + 1)) * (1 - 1 / (Real.exp a + 1)) := by
   have h : Real.exp a + 1 ≠ 0 := by positivity
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-! ## Bosons -/
 
