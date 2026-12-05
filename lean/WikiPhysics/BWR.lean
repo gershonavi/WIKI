@@ -25,8 +25,8 @@ theorem quality : 0.144 < (6.5e6 : ℝ) / 45e6 ∧ (6.5e6 : ℝ) / 45e6 < 0.145 
 /-- Saturated water at 7 MPa: liquid 739.7 kg/m³, vapour 36.5 kg/m³. With equal phase velocities
 (homogeneous flow) the void fraction is `α = 1/(1 + ((1−x)/x)(ρ_g/ρ_l))`: at x = 0.144, α ≈ 77%. -/
 theorem void_homogeneous :
-    0.77 < 1 / (1 + (1 - 0.144) / 0.144 * (36.5 / 739.7)) ∧
-    1 / (1 + (1 - 0.144) / 0.144 * (36.5 / 739.7)) < 0.78 := by
+    (0.77 : ℝ) < 1 / (1 + (1 - 0.144) / 0.144 * (36.5 / 739.7)) ∧
+    1 / (1 + (1 - 0.144) / 0.144 * (36.5 / 739.7)) < (0.78 : ℝ) := by
   constructor <;> norm_num
 
 /-- Thermal power: 6.5 × 10⁶ kg/h = 1805.6 kg/s of steam, each kilogram heated from feedwater
