@@ -55,11 +55,11 @@ theorem kdv_amplitude_speed (A c κ : ℝ) (hA : A ≠ 0)
     (h2 : -c * A + 4 * A * κ ^ 2 = 0) (h4 : 3 * A ^ 2 - 6 * A * κ ^ 2 = 0) :
     c = 4 * κ ^ 2 ∧ A = 2 * κ ^ 2 := by
   constructor
-  · have : A * (4 * κ ^ 2 - c) = 0 := by linarith
+  · have : A * (4 * κ ^ 2 - c) = 0 := by linear_combination h2
     rcases mul_eq_zero.mp this with h | h
     · exact absurd h hA
     · linarith
-  · have : A * (3 * A - 6 * κ ^ 2) = 0 := by linarith
+  · have : A * (3 * A - 6 * κ ^ 2) = 0 := by linear_combination h4
     rcases mul_eq_zero.mp this with h | h
     · exact absurd h hA
     · linarith
