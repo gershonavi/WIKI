@@ -18,7 +18,7 @@ open Real intervalIntegral
 /-- The hemisphere integral of cos θ (times sin θ from dΩ = sin θ dθ dφ). -/
 theorem cos_sin_integral : ∫ θ in (0 : ℝ)..(π / 2), cos θ * sin θ = 1 / 2 := by
   have hd : ∀ x ∈ Set.uIcc (0 : ℝ) (π / 2),
-      HasDerivAt (fun θ => sin θ ^ 2 / 2) (cos θ * sin θ) x := by
+      HasDerivAt (fun θ => sin θ ^ 2 / 2) (cos x * sin x) x := by
     intro x _
     have := ((hasDerivAt_sin x).pow 2).div_const 2
     convert this using 1
