@@ -138,7 +138,7 @@
 - [=] Endothermic process — מכוסה בוויקיפדיה העברית: תגובה אנדותרמית (ההפניה "אנדותרמי" מובילה אליו)
 - [x] Energy density
 - [x] Ensemble interpretation
-- [ ] Entropy (classical thermodynamics)
+- [x] Entropy (classical thermodynamics)
 - [ ] Entropy (energy dispersal)
 - [ ] Entropy (order and disorder)
 - [ ] Entropy (statistical thermodynamics)
