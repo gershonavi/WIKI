@@ -54,8 +54,8 @@ theorem solar_illuminance (S : ℝ) (h : (pm 1360.8 0.5).mem S) : 126500 < 93 * 
   simp only [pm] at h1 h2
   constructor <;> linarith
 
-/-- `x = 10^{0.4×12.56}`, the magnitude formula for the Sun (V = −26.74), satisfies `x^{125} = 10^{628}`;
-    we check instead the decimal value 1.057×10⁵ is more than 15 % below 1.265×10⁵. -/
+/-- The magnitude formula with −14.18 gives `10^{(−14.18+26.74)/2.5} = 1.057×10⁵` lx for the Sun (evaluated
+    numerically); this is more than 15 % below the 126 500 lx implied by the solar irradiance. -/
 theorem magnitude_formula_low : (1.057e5 : ℝ) < 0.85 * 126500 := by norm_num
 
 end WikiPhysics.Illuminance
