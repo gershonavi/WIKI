@@ -161,7 +161,7 @@
 - [x] Free body diagram
 - [x] Functional integration
 - [x] Fundamental thermodynamic relation
-- [ ] Fusion power
+- [x] Fusion power
 - [ ] Gas laws
 - [ ] General covariance
 - [ ] Generator (mathematics)

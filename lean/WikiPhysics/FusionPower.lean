@@ -86,8 +86,8 @@ theorem neutron_share (Ea En Q ma mn' : ℝ) (h1 : Ea + En = Q) (h2 : Ea * ma = 
   linear_combination ma * h1 - h2
 
 /-- With the article's rounded masses, the neutron carries 14.0–14.1 MeV (≈ 4/5 of 17.59). -/
-theorem neutron_energy : 14.0 < 17.59 * 4.0026 / (4.0026 + 1.00866) ∧
-    17.59 * 4.0026 / (4.0026 + 1.00866) < 14.1 ∧ (17.59 : ℝ) * 4 / 5 < 14.1 ∧
+theorem neutron_energy : (14.0 : ℝ) < 17.59 * 4.0026 / (4.0026 + 1.00866) ∧
+    (17.59 : ℝ) * 4.0026 / (4.0026 + 1.00866) < 14.1 ∧ (17.59 : ℝ) * 4 / 5 < 14.1 ∧
     (3.4 : ℝ) < 17.59 / 5 ∧ (17.59 : ℝ) / 5 < 3.6 := by
   norm_num
 
@@ -170,7 +170,7 @@ theorem kelvin_per_keV : 1.16e7 < 1e3 * e / kB ∧ 1e3 * e / kB < 1.161e7 ∧
 
 /-- 1000 m³ at 10²⁰ ions/m³ is 10²³ ions; at 2.5 u each, about 0.4 g of fuel. -/
 theorem fuel_mass : (1000 : ℝ) * 1e20 = 1e23 ∧
-    0.41e-3 < 1e23 * 2.5 * 1.66053906892e-27 ∧ 1e23 * 2.5 * 1.66053906892e-27 < 0.42e-3 := by
+    (0.41e-3 : ℝ) < 1e23 * 2.5 * 1.66053906892e-27 ∧ (1e23 : ℝ) * 2.5 * 1.66053906892e-27 < 0.42e-3 := by
   norm_num
 
 /-- A 1 GWe plant at 1/3 efficiency (3 GW thermal) runs ≈ 1.06 × 10²¹ reactions/s and makes
