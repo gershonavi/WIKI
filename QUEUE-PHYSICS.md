@@ -127,7 +127,7 @@
 - [x] Eddington number
 - [x] Eightfold way (physics)
 - [x] Elastic scattering
-- [ ] Electric dipole spin resonance
+- [x] Electric dipole spin resonance
 - [ ] Electric flux
 - [ ] Electric heating
 - [ ] Electrical resistivity and conductivity
