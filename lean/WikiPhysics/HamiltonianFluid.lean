@@ -33,8 +33,7 @@ theorem iso_e1 (c ρ : ℝ) (hρ : 0 < ρ) :
   have h := (hasDerivAt_id' ρ).mul (Real.hasDerivAt_log hρ.ne')
   have := h.const_mul (c ^ 2)
   refine this.congr_deriv ?_
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem iso_e2 (c ρ : ℝ) (hρ : 0 < ρ) :
     HasDerivAt (fun r => c ^ 2 * (Real.log r + 1)) (c ^ 2 / ρ) ρ := by
@@ -82,6 +81,8 @@ axiom c_air_meas_bar : (pm 343.2 0.5).mem c_air_meas
 
 theorem air_within_error_bar : (pm 343.2 0.5).mem (Real.sqrt (1.4 * 101325 / 1.2041)) := by
   obtain ⟨h1, h2⟩ := air_c
-  constructor <;> norm_num <;> linarith
+  generalize Real.sqrt (1.4 * 101325 / 1.2041) = s at h1 h2 ⊢
+  simp only [pm, Bar.mem]
+  constructor <;> linarith
 
 end WikiPhysics.HamiltonianFluid
