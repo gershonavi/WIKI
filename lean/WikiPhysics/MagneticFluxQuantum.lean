@@ -20,7 +20,7 @@ open Real
 /-- The algebraic core of the derivation: (ħ/q)·(2πn) = n·h/q with h = 2πħ. -/
 theorem flux_from_winding (ħ q : ℝ) (n : ℤ) (hq : q ≠ 0) :
     ħ / q * (2 * π * n) = n * (2 * π * ħ) / q := by
-  field_simp; ring
+  field_simp
 
 /-- Φ₀ = h/(2e). -/
 noncomputable def Φ₀ : ℝ := h / (2 * e)
