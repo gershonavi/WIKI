@@ -69,6 +69,7 @@ import WikiPhysics.EnsembleInterpretation
 import WikiPhysics.EntropyClassical
 import WikiPhysics.EntropyDispersal
 import WikiPhysics.EntropyOrder
+import WikiPhysics.EntropyStatistical
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

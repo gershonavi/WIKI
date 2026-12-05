@@ -7292,6 +7292,84 @@ def eod_hardspheres():
     save('EOD-4-hardspheres')
 
 
+@fig('EST-1-coins')
+def est_coins():
+    from math import comb, log10
+    n = np.arange(0, 101)
+    W = np.array([comb(100, int(k)) for k in n], dtype=float)
+    f, ax = plt.subplots(figsize=(6.2, 3.2))
+    ax.semilogy(n, W, 'o', ms=2.5, color=BLUE)
+    ax.annotate('50 heads: C(100,50) ≈ 1.009 × 10²⁹', (50, W[50]), xytext=(58, 3e29), fontsize=7,
+                arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.annotate('100 heads: exactly 1 microstate', (100, 1), xytext=(62, 10), fontsize=7,
+                arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.set_xlabel('number of heads (macrostate)'); ax.set_ylabel('number of microstates Ω (log)')
+    ax.set_ylim(0.3, 1e31)
+    ax.set_title('100 coins: S = k ln Ω is largest for the macrostate about which we know least', fontsize=8)
+    save('EST-1-coins')
+
+
+@fig('EST-2-twolevel')
+def est_twolevel():
+    t = np.linspace(0.02, 5, 400)          # kT/epsilon
+    b = 1 / t
+    Z = 1 + np.exp(-b)
+    p1 = np.exp(-b) / Z
+    S = np.log(Z) + b * p1
+    C = b ** 2 * np.exp(-b) / Z ** 2
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    axs[0].plot(t, S, color=BLUE, lw=2, label='S/(N k_B) = ln Z + βε p₁')
+    axs[0].axhline(np.log(2), color=GREY, ls=':', lw=1); axs[0].text(3.2, np.log(2) + 0.02, 'ln 2', fontsize=7)
+    axs[0].plot(t, p1, color=ORANGE, lw=1.5, ls='--', label='upper-level population p₁')
+    axs[0].set_xlabel('k_B T / ε'); axs[0].set_ylim(0, 0.8); axs[0].legend(fontsize=7, frameon=False, loc='center right')
+    axs[0].set_title('two-level system in the canonical ensemble', fontsize=8)
+    axs[1].plot(t, C, color=RED, lw=2)
+    axs[1].set_xlabel('k_B T / ε'); axs[1].set_ylabel('C/(N k_B)')
+    axs[1].set_title('Schottky peak: T dS/dT', fontsize=8)
+    f.tight_layout()
+    save('EST-2-twolevel')
+
+
+@fig('EST-3-sackur')
+def est_sackur():
+    k = 1.380649e-23; h = 6.62607015e-34; NA = 6.02214076e23; u = 1.66053906660e-27
+    gases = [('He', 4.002602, 126.153), ('Ne', 20.1797, 146.328), ('Ar', 39.948, 154.846),
+             ('Kr', 83.798, 164.085), ('Xe', 131.293, 169.685)]
+    T, P = 298.15, 1e5
+    M = np.logspace(0.4, 2.3, 100)
+    St = k * NA * (np.log((k * T / P) * (2 * np.pi * M * u * k * T / h ** 2) ** 1.5) + 2.5)
+    f, ax = plt.subplots(figsize=(6.2, 3.4))
+    ax.semilogx(M, St, color=BLUE, lw=1.5, label='Sackur–Tetrode, 298.15 K, 1 bar')
+    for name, Mi, Si in gases:
+        ax.plot(Mi, Si, 'o', color=RED, ms=6)
+        ax.annotate(name, (Mi, Si), xytext=(5, -10), textcoords='offset points', fontsize=8)
+    ax.plot([], [], 'o', color=RED, label='tabulated standard entropy (CODATA)')
+    ax.set_xlabel('molar mass (g/mol)'); ax.set_ylabel('S° (J/(mol·K))')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('noble gases: S rises by (3/2) R ln M — absolute entropy from counting states', fontsize=8)
+    save('EST-3-sackur')
+
+
+@fig('EST-4-gibbs')
+def est_gibbs():
+    p = np.linspace(1e-4, 1 - 1e-4, 400)
+    H = -(p * np.log(p) + (1 - p) * np.log(1 - p))
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    axs[0].plot(p, H, color=BLUE, lw=2)
+    axs[0].axhline(np.log(2), color=GREY, ls=':', lw=1); axs[0].text(0.02, np.log(2) + 0.02, 'ln 2 = Boltzmann value for Ω = 2', fontsize=7)
+    axs[0].set_xlabel('probability p of state 1'); axs[0].set_ylabel('S/k_B = −Σ p ln p')
+    axs[0].set_title('Gibbs entropy of two states', fontsize=8); axs[0].set_ylim(0, 0.8)
+    n = np.arange(1, 41)
+    axs[1].plot(n, np.log(n), 'o-', color=RED, ms=3, label='uniform: ln Ω')
+    rng = np.random.default_rng(3)
+    nonu = [-(q * np.log(q)).sum() for q in [rng.dirichlet(np.ones(int(m))) for m in n]]
+    axs[1].plot(n, nonu, 's', color=GREY, ms=3, label='random (non-uniform) distributions')
+    axs[1].set_xlabel('number of accessible states Ω'); axs[1].set_ylabel('S/k_B')
+    axs[1].legend(fontsize=7, frameon=False); axs[1].set_title('uniform distribution maximizes S', fontsize=8)
+    f.tight_layout()
+    save('EST-4-gibbs')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
