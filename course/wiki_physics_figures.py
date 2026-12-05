@@ -6866,6 +6866,91 @@ def emb_building():
     save('EMB-4-building')
 
 
+@fig('END-1-map')
+def end_map():
+    pts = [('hydrogen (liquid)', 120, 8.49, BLUE), ('hydrogen 700 bar', 120, 4.5, BLUE), ('methane (1 atm)', 55.6, 0.0378, BLUE),
+           ('LNG', 53.6, 22.2, BLUE), ('gasoline', 46.4, 34.2, RED), ('diesel', 45.6, 38.6, RED), ('jet fuel', 43, 35, RED),
+           ('ethanol', 30, 24, ORANGE), ('methanol', 19.7, 15.6, ORANGE), ('coal (bituminous)', 30, 37, INK),
+           ('wood', 18, 9, ORANGE), ('aluminium', 31, 83.8, GREY), ('iron (→Fe2O3)', 7.4, 57.7, GREY),
+           ('TNT', 4.184, 6.92, GREY), ('Li-ion battery', 0.7, 2.0, GREEN), ('lead-acid', 0.17, 0.56, GREEN),
+           ('alkaline cell', 0.48, 1.3, GREEN), ('supercapacitor', 0.02, 0.03, GREEN), ('compressed air 300 bar', 0.5, 0.2, '#8888cc')]
+    f, ax = plt.subplots(figsize=(6.4, 4.0))
+    side = {'diesel': 200, 'gasoline': 110, 'jet fuel': 60, 'coal (bituminous)': 33, 'ethanol': 18, 'methanol': 10}
+    offs = {'aluminium': (8, 2), 'iron (→Fe2O3)': (-30, 10), 'wood': (8, -10), 'LNG': (8, -6)}
+    for name, se, ed, col in pts:
+        ax.loglog(se, ed, 'o', color=col, ms=6)
+        if name in side:
+            ax.annotate(name, (se, ed), xytext=(0.6, side[name]), textcoords='data', fontsize=6.5, va='center',
+                        arrowprops=dict(arrowstyle='-', color=GREY, lw=0.5))
+        else:
+            ax.annotate(name, (se, ed), xytext=offs.get(name, (4, 3)), textcoords='offset points', fontsize=6.5)
+    ax.set_xlabel('specific energy (MJ/kg)'); ax.set_ylabel('energy density (MJ/L)')
+    ax.set_xlim(0.01, 400); ax.set_ylim(0.01, 400)
+    ax.set_title('fuels and storage: per kilogram vs per litre (oxidiser not counted for fuels)', fontsize=8)
+    save('END-1-map')
+
+
+@fig('END-2-orders')
+def end_orders():
+    items = [('water, 100 m dam', 0.000981), ('flywheel', 0.4), ('compressed air 300 bar', 0.5), ('lead-acid battery', 0.17),
+             ('Li-ion battery', 0.7), ('TNT', 4.18), ('wood', 18), ('gasoline', 46.4), ('hydrogen (LHV)', 120),
+             ('Pu-238 decay (RTG)', 2.24e6), ('U fission (breeder)', 8.06e7), ('D–T fusion', 3.37e8),
+             ('H → He fusion', 6.4e8), ('matter–antimatter', 8.99e10)]
+    f, ax = plt.subplots(figsize=(6.4, 3.8))
+    y = np.arange(len(items))
+    cols = [GREEN if v < 1 else (ORANGE if v < 1e3 else (RED if v < 1e10 else INK)) for _, v in items]
+    ax.barh(y, [v for _, v in items], color=cols)
+    ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([n for n, _ in items], fontsize=7)
+    ax.set_xlabel('specific energy (MJ/kg), log scale')
+    ax.set_title('14 orders of magnitude: mechanical → chemical → nuclear → E = mc²', fontsize=8)
+    save('END-2-orders')
+
+
+@fig('END-3-fields')
+def end_fields():
+    eps0, mu0 = 8.854e-12, 4e-7 * np.pi
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    E = np.logspace(3, 10, 200)
+    axs[0].loglog(E, eps0 * E ** 2 / 2, color=BLUE, lw=2)
+    for v, lab in [(3e6, 'air breakdown\n3 MV/m: 40 J/m³'), (1e9, 'inside a capacitor\nfilm ~1 GV/m')]:
+        axs[0].plot(v, eps0 * v ** 2 / 2, 'o', color=RED)
+        axs[0].annotate(lab, (v, eps0 * v ** 2 / 2), xytext=(6, -14), textcoords='offset points', fontsize=7)
+    axs[0].set_xlabel('electric field (V/m)'); axs[0].set_ylabel('energy density (J/m³)')
+    axs[0].set_title(r'$u = \varepsilon_0E^2/2$', fontsize=9)
+    B = np.logspace(-5, 2, 200)
+    axs[1].loglog(B, B ** 2 / (2 * mu0), color=ORANGE, lw=2)
+    for v, lab in [(5e-5, "Earth's field"), (1.0, '1 T: 0.4 MJ/m³'), (8.3, 'LHC dipole'), (45, '45 T record')]:
+        axs[1].plot(v, v ** 2 / (2 * mu0), 'o', color=RED)
+        axs[1].annotate(lab, (v, v ** 2 / (2 * mu0)), xytext=(-60 if v > 10 else 6, -14 if v < 10 else 6),
+                        textcoords='offset points', fontsize=7)
+    axs[1].set_xlabel('magnetic field (T)'); axs[1].set_ylabel('energy density (J/m³) = magnetic pressure (Pa)')
+    axs[1].set_title(r'$u = B^2/2\mu_0$', fontsize=9)
+    f.tight_layout()
+    save('END-3-fields')
+
+
+@fig('END-4-resilience')
+def end_resilience():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    eps = np.linspace(0, 0.011, 100)
+    E = 210e3   # MPa
+    sig = E * eps
+    axs[0].plot(eps * 100, sig, color=BLUE, lw=2)
+    axs[0].fill_between(eps * 100, 0, sig, color=BLUE, alpha=0.2)
+    axs[0].text(0.45, 600, r'area = $\sigma\varepsilon/2 = \sigma^2/2E$', fontsize=10)
+    axs[0].set_xlabel('strain (%)'); axs[0].set_ylabel('stress (MPa)')
+    axs[0].set_title('elastic energy per volume (spring steel)', fontsize=9)
+    mats = [('rubber band', 4000), ('spring steel A228', 1600), ('acetal', 908), ('CuBe', 684), ('Al 7077-T8', 399),
+            ('mild steel', 42.4), ('copper', 23.1), ('glass', 8)]
+    y = np.arange(len(mats))
+    axs[1].barh(y, [m[1] for m in mats], color=ORANGE)
+    axs[1].set_xscale('log'); axs[1].set_yticks(y); axs[1].set_yticklabels([m[0] for m in mats], fontsize=7)
+    axs[1].set_xlabel('J/kg (log)')
+    axs[1].set_title('mechanical storage per mass', fontsize=9)
+    f.tight_layout()
+    save('END-4-resilience')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

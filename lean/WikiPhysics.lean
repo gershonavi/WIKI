@@ -64,6 +64,7 @@ import WikiPhysics.ElectronDiffraction
 import WikiPhysics.Electrospray
 import WikiPhysics.ElectrostaticGenerator
 import WikiPhysics.EmbodiedEnergy
+import WikiPhysics.EnergyDensity
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
