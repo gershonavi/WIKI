@@ -106,7 +106,7 @@ theorem R_in_2014_bar : (pm 8.3144598 0.0000048).mem R := by
 /-- Dalton: the partial pressures `nᵢ R T / V` add up to `(Σ nᵢ) R T / V`. -/
 theorem dalton {ι : Type*} (s : Finset ι) (n : ι → ℝ) (Rg T V : ℝ) :
     ∑ i ∈ s, n i * Rg * T / V = (∑ i ∈ s, n i) * Rg * T / V := by
-  rw [Finset.sum_div, Finset.sum_mul, Finset.sum_mul, Finset.sum_div]
+  rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_div]
 
 /-- Amagat: the partial volumes `nᵢ R T / P` add up to `(Σ nᵢ) R T / P`. -/
 theorem amagat {ι : Type*} (s : Finset ι) (n : ι → ℝ) (Rg T P : ℝ) :
