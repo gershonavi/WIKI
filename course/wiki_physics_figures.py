@@ -14560,6 +14560,87 @@ def nph_falling():
     save('NPH-3-falling')
 
 
+
+@fig('NFF-1-terms')
+def nff_terms():
+    f, ax = plt.subplots(figsize=(7.2, 3.8))
+    x = np.logspace(-1.3, 1.3, 400)
+    ax.loglog(x, 1 / x ** 3, color=BLUE, lw=2, label=r'$1/(kr)^3$  quasi-static (electrostatic) term')
+    ax.loglog(x, 1 / x ** 2, color=GREEN, lw=2, label=r'$1/(kr)^2$  induction term')
+    ax.loglog(x, 1 / x, color=RED, lw=2, label=r'$1/(kr)$  radiation term')
+    ax.axvline(1, color=GREY, ls='--')
+    ax.axvspan(x[0], 1, color=BLUE, alpha=0.06); ax.axvspan(1, x[-1], color=RED, alpha=0.06)
+    ax.text(0.08, 0.02, 'reactive near field', fontsize=9, color=BLUE)
+    ax.text(2.2, 0.02, 'far field', fontsize=9, color=RED)
+    ax.text(1.06, 3000, r'$r=\lambda/2\pi$', fontsize=9)
+    ax.set_xlabel(r'$kr=2\pi r/\lambda$'); ax.set_ylabel('relative magnitude of the term')
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title('the three terms in the field of an oscillating dipole are equal at kr = 1', fontsize=9)
+    f.tight_layout()
+    save('NFF-1-terms')
+
+
+@fig('NFF-2-impedance')
+def nff_impedance():
+    f, ax = plt.subplots(figsize=(7.2, 4.0))
+    eta = 376.73
+    rl = np.logspace(-2.5, 1, 500)
+    x = 2 * np.pi * rl
+    zE = eta * np.sqrt((x ** 4 - x ** 2 + 1) / (x ** 4 + x ** 2))
+    zM = eta ** 2 / zE
+    ax.loglog(rl, zE, color=BLUE, lw=2, label='short rod (electric dipole): high, capacitive')
+    ax.loglog(rl, zM, color=RED, lw=2, label='small loop (magnetic dipole): low, inductive')
+    ax.loglog(rl, 60 / rl, color=BLUE, ls=':', lw=1)
+    ax.loglog(rl, 2370 * rl, color=RED, ls=':', lw=1)
+    ax.axhline(eta, color=INK, ls='--', lw=1); ax.text(0.004, eta * 1.15, r'$Z_0\approx377\ \Omega$', fontsize=9)
+    ax.text(0.004, 60 / 0.004 * 0.35, r'$60\ \Omega\cdot\lambda/r$', fontsize=8, color=BLUE)
+    ax.text(0.004, 2370 * 0.004 * 1.6, r'$2370\ \Omega\cdot r/\lambda$', fontsize=8, color=RED)
+    ax.axvline(1 / (2 * np.pi), color=GREY, ls='--', lw=1)
+    ax.set_xlabel(r'$r/\lambda$'); ax.set_ylabel(r'wave impedance $|E/H|$ ($\Omega$)')
+    ax.set_ylim(3, 3e4); ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title('wave impedance near a dipole tends to that of free space far away', fontsize=9)
+    f.tight_layout()
+    save('NFF-2-impedance')
+
+
+@fig('NFF-3-aperture')
+def nff_aperture():
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    z = np.logspace(-2.2, 1.2, 4000)
+    I = 4 * np.sin(np.pi / (8 * z)) ** 2
+    ax.loglog(z, I, color=BLUE, lw=1.2, label='on-axis intensity behind a circular aperture of diameter D')
+    ax.loglog(z, (np.pi / (8 * z)) ** 2 * 4, color=RED, ls='--', lw=1.5, label=r'far-field law $\propto 1/z^2$')
+    ax.axvline(2, color=INK, ls=':', lw=1); ax.text(2.1, 4.5, r'$2D^2/\lambda$', fontsize=9)
+    ax.axvspan(z[0], 2, color=GREEN, alpha=0.07)
+    ax.text(0.01, 3e-2, 'Fresnel region:\nintensity oscillates', fontsize=8, color=GREEN)
+    ax.text(3, 0.5, 'Fraunhofer\nregion', fontsize=8, color=RED)
+    ax.set_xlabel(r'distance $z$ in units of $D^2/\lambda$'); ax.set_ylabel(r'$I/I_0$')
+    ax.set_ylim(1e-4, 10); ax.legend(fontsize=7.5, frameon=False, loc='lower left')
+    ax.set_title(r'$I(z)=4I_0\sin^2(\pi D^2/8\lambda z)$: the last maximum is at $D^2/4\lambda$; beyond $2D^2/\lambda$ the $1/z^2$ law holds', fontsize=9)
+    f.tight_layout()
+    save('NFF-3-aperture')
+
+
+@fig('NFF-4-fieldlines')
+def nff_fieldlines():
+    f, ax = plt.subplots(figsize=(6.4, 5.2))
+    n = 500
+    X, Z = np.meshgrid(np.linspace(-12, 12, n), np.linspace(-10, 10, n))
+    R = np.hypot(X, Z) + 1e-9
+    s2 = (X / R) ** 2
+    Q = s2 * (np.cos(R) - np.sin(R) / R)
+    Q[R < 0.4] = np.nan
+    ax.contour(X, Z, Q, levels=np.linspace(-0.9, 0.9, 16), colors=BLUE, linewidths=0.8)
+    ax.add_patch(Rectangle((-0.12, -0.6), 0.24, 1.2, color=INK))
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(th), np.sin(th), color=RED, ls='--', lw=1)
+    ax.text(1.0, 0.9, r'$kr=1$', color=RED, fontsize=9)
+    ax.set_aspect('equal'); ax.set_xlabel(r'$kx$'); ax.set_ylabel(r'$kz$ (dipole axis)')
+    ax.set_title('electric field lines of an oscillating dipole (snapshot): near the source the lines\nend on the charges; beyond about one wavelength closed loops detach and travel outward', fontsize=8.5)
+    f.tight_layout()
+    save('NFF-4-fieldlines')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
