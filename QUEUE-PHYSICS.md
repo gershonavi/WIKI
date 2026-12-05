@@ -185,7 +185,7 @@
 - [x] Heat pump and refrigeration cycle
 - [x] Helium atom
 - [x] Hierarchy problem
-- [ ] High-energy nuclear physics
+- [x] High-energy nuclear physics
 - [ ] Hulse–Taylor pulsar
 - [ ] Hydrogen ion
 - [ ] Hydrogen spectral series
