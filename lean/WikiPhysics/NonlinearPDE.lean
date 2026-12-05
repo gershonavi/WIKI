@@ -25,11 +25,12 @@ theorem burgers_ut (x t : ℝ) (ht : 1 + t ≠ 0) :
 theorem burgers_ux (x t : ℝ) : HasDerivAt (fun y => y / (1 + t)) (1 / (1 + t)) x :=
   (hasDerivAt_id' x).div_const (1 + t)
 
-theorem burgers_solution (x t : ℝ) : -x / (1 + t) ^ 2 + x / (1 + t) * (1 / (1 + t)) = 0 := by ring
+theorem burgers_solution (x t : ℝ) : -x / (1 + t) ^ 2 + x / (1 + t) * (1 / (1 + t)) = 0 := by
+  generalize 1 + t = w; ring
 
 theorem superposition_fails (x t : ℝ) (hx : x ≠ 0) (ht : 1 + t ≠ 0) :
     -(2 * x) / (1 + t) ^ 2 + 2 * x / (1 + t) * (2 / (1 + t)) ≠ 0 := by
-  rw [show -(2 * x) / (1 + t) ^ 2 + 2 * x / (1 + t) * (2 / (1 + t)) = 2 * x / (1 + t) ^ 2 by ring]
+  rw [show -(2 * x) / (1 + t) ^ 2 + 2 * x / (1 + t) * (2 / (1 + t)) = 2 * x / (1 + t) ^ 2 by generalize 1 + t = w; ring]
   exact div_ne_zero (mul_ne_zero two_ne_zero hx) (pow_ne_zero 2 ht)
 
 /-- Cole–Hopf. With p = φ_x, q = φ_xx, r = φ_xxx and φ_t = νq, φ_tx = νr:
