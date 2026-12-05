@@ -54,8 +54,7 @@ theorem somigliana_pole (a b Ge Gp : ℝ) (ha : 0 < a) (hb : 0 < b) (hGe : 0 < G
     Ge * (1 + (b * Gp - a * Ge) / (a * Ge)) / Real.sqrt (1 - (1 - (b / a) ^ 2)) = Gp := by
   have h : 1 - (1 - (b / a) ^ 2) = (b / a) ^ 2 := by ring
   rw [h, Real.sqrt_sq (by positivity)]
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- At the equator (`s = 0`) it returns `G_e`. -/
 theorem somigliana_equator (Ge k e2 : ℝ) : Ge * (1 + k * 0) / Real.sqrt (1 - e2 * 0) = Ge := by
@@ -117,8 +116,7 @@ theorem linear_mass (ρ₀ Δ R r : ℝ) (hR : R ≠ 0) :
     have := (h3.sub h4).const_mul (4 * Real.pi)
     refine this.congr_deriv ?_
     push_cast
-    field_simp
-    ring
+    field_simp <;> ring
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd
     (by apply Continuous.intervalIntegrable; fun_prop)]
   ring
@@ -127,14 +125,12 @@ theorem linear_mass (ρ₀ Δ R r : ℝ) (hR : R ≠ 0) :
 theorem linear_g (G ρ₀ Δ R r : ℝ) (hR : R ≠ 0) (hr : r ≠ 0) :
     G * (4 * Real.pi * (ρ₀ * r ^ 3 / 3 - Δ * r ^ 4 / (4 * R))) / r ^ 2 =
       4 * Real.pi / 3 * G * ρ₀ * r - Real.pi * G * Δ * r ^ 2 / R := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- The derivative of the linear-model `g` vanishes at `r = 2ρ₀R/(3Δ)`. -/
 theorem linear_max (G ρ₀ Δ R : ℝ) (hR : R ≠ 0) (hΔ : Δ ≠ 0) :
     4 * Real.pi / 3 * G * ρ₀ - 2 * Real.pi * G * Δ * (2 * ρ₀ * R / (3 * Δ)) / R = 0 := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-! ### Numbers -/
 
