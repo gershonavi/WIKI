@@ -103,7 +103,7 @@
 - [x] Computational fluid dynamics
 - [x] Conformal field theory
 - [x] Constant of motion
-- [ ] Contact mechanics
+- [x] Contact mechanics
 - [ ] Cosmic variance
 - [ ] Cosmological principle
 - [ ] Cosmos
