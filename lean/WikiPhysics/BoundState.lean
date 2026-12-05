@@ -28,7 +28,7 @@ theorem decay_d2 (κ x : ℝ) :
 
 /-- Delta well: the jump condition `−2κ = −2mα/ħ²` fixes `κ`, and then
 `E = −ħ²κ²/(2m) = −mα²/(2ħ²)`. -/
-theorem delta_well (m α hb κ : ℝ) (hm : m ≠ 0) (hh : hb ≠ 0) (hκ : -2 * κ = -(2 * m * α / hb ^ 2)) :
+theorem delta_well (m α hb κ : ℝ) (hm : m ≠ 0) (hh : hb ≠ 0) (hκ : -2 * κ = -2 * (m * α / hb ^ 2)) :
     -(hb ^ 2 * κ ^ 2 / (2 * m)) = -(m * α ^ 2 / (2 * hb ^ 2)) := by
   have : κ = m * α / hb ^ 2 := by linarith
   subst this
