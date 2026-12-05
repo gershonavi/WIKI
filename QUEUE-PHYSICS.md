@@ -156,7 +156,7 @@
 - [x] Fluctuation theorem
 - [x] Fluctuation–dissipation theorem
 - [x] Focal length
-- [ ] Foucault's measurements of the speed of light
+- [x] Foucault's measurements of the speed of light
 - [ ] Four-momentum
 - [ ] Free body diagram
 - [ ] Functional integration
