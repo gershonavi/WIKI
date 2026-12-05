@@ -200,7 +200,7 @@
 - [x] Invariant (physics)
 - [x] Irradiance
 - [x] Josephson junction
-- [ ] Length contraction
+- [x] Length contraction
 - [ ] Lie algebra extension
 - [ ] Lie superalgebra
 - [ ] Light-emitting diode physics
