@@ -42,7 +42,8 @@ theorem parallel_axis {ι : Type*} (s : Finset ι) (m x : ι → ℝ) (a M X : �
 
 theorem dipole_axis (q r d : ℝ) (h1 : r - d / 2 ≠ 0) (h2 : r + d / 2 ≠ 0) (h3 : r ^ 2 - d ^ 2 / 4 ≠ 0) :
     q / (r - d / 2) - q / (r + d / 2) = q * d / (r ^ 2 - d ^ 2 / 4) := by
-  field_simp; ring
+  rw [div_sub_div _ _ h1 h2, show (r - d / 2) * (r + d / 2) = r ^ 2 - d ^ 2 / 4 by ring]
+  congr 1; ring
 
 /-! ## The Earth -/
 
