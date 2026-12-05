@@ -222,7 +222,7 @@
 - [x] Magnetic structure
 - [x] Magnitude (astronomy)
 - [x] Mathematics of general relativity
-- [ ] Maxwell–Boltzmann statistics
+- [x] Maxwell–Boltzmann statistics
 - [ ] Measurement in quantum mechanics
 - [ ] Mechanical resonance
 - [ ] Mesoscopic physics
