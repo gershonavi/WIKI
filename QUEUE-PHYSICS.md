@@ -252,7 +252,7 @@
 - [x] Nuclear reaction
 - [x] Nuclear structure
 - [x] Observable
-- [ ] Observational cosmology
+- [x] Observational cosmology
 - [ ] Ohmic contact
 - [ ] On Physical Lines of Force
 - [ ] Operator (physics)
