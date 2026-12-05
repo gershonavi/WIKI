@@ -16283,6 +16283,87 @@ def olr_models():
     save('OLR-3-models')
 
 
+
+@fig('PNJ-1-equilibrium')
+def pnj_eq():
+    eps = 11.7 * 8.8541878128e-14; q = 1.602176634e-19; kT = 0.025852
+    NA, ND, ni = 1e17, 1e15, 1e10
+    Vbi = kT * np.log(NA * ND / ni ** 2)
+    W = np.sqrt(2 * eps * Vbi * (NA + ND) / (q * NA * ND)); xn = W * NA / (NA + ND); xp = W * ND / (NA + ND)
+    x = np.linspace(-0.5e-4, 2.0e-4, 2000)
+    rho = np.where((x > -xp) & (x < 0), -q * NA, 0) + np.where((x >= 0) & (x < xn), q * ND, 0)
+    E = np.where((x > -xp) & (x < 0), -q * NA * (x + xp) / eps, 0) + np.where((x >= 0) & (x < xn), -q * ND * (xn - x) / eps, 0)
+    V = np.zeros_like(x); dx = x[1] - x[0]; V = -np.cumsum(E) * dx; V -= V[0]
+    f, axs = plt.subplots(2, 2, figsize=(9.2, 5.2))
+    um = x * 1e4
+    axs[0, 0].plot(um, rho / q, color=INK, lw=2); axs[0, 0].set_yscale('symlog', linthresh=1e14)
+    axs[0, 0].set_title(r'net charge density $\rho/q$ (cm$^{-3}$)', fontsize=9)
+    axs[0, 1].plot(um, E / 1e3, color=RED, lw=2); axs[0, 1].set_title('electric field (kV/cm)', fontsize=9)
+    axs[0, 1].annotate(f'peak {abs(E.min())/1e3:.1f} kV/cm', (0, E.min() / 1e3), xytext=(0.4, -12), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    axs[1, 0].plot(um, V, color=BLUE, lw=2); axs[1, 0].set_title(f'potential (V): built-in {Vbi:.3f} V', fontsize=9)
+    n = np.where(x < 0, ni ** 2 / NA * np.exp(V / kT), ND * np.exp((V - Vbi) / kT))
+    pc = ni ** 2 / n
+    axs[1, 1].semilogy(um, n, color=BLUE, lw=2, label='electrons')
+    axs[1, 1].semilogy(um, pc, color=RED, lw=2, label='holes')
+    axs[1, 1].set_title(r'carrier concentrations (cm$^{-3}$), $np=n_i^2$', fontsize=9); axs[1, 1].legend(fontsize=8)
+    for a in axs.flat:
+        a.axvspan(-xp * 1e4, xn * 1e4, color=GREY, alpha=0.12); a.axvline(0, color=GREY, lw=0.6)
+        a.set_xlabel('x (µm): p side (1e17) left, n side (1e15) right', fontsize=8)
+    f.suptitle(f'one-sided silicon junction: depletion width {W*1e4:.3f} µm, almost all of it on the lightly doped n side', fontsize=9)
+    f.tight_layout()
+    save('PNJ-1-equilibrium')
+
+
+@fig('PNJ-2-bands')
+def pnj_bands():
+    f, axs = plt.subplots(1, 3, figsize=(9.6, 3.4), sharey=True)
+    x = np.linspace(-3, 3, 400)
+    for ax, V, title in zip(axs, (0, 0.4, -0.8), ('equilibrium', 'forward bias (+0.4 V)', 'reverse bias (−0.8 V)')):
+        Ecp = 0.97; Ecn = 0.25 + V
+        barrier = Ecp - Ecn
+        w = 0.5 * np.sqrt(max(barrier, 0.05) / 0.72)
+        Ec = Ecp + (Ecn - Ecp) * (0.5 + 0.5 * np.tanh(x / w))
+        ax.plot(x, Ec, color=BLUE, lw=2); ax.plot(x, Ec - 1.12, color=RED, lw=2)
+        ax.plot([-3, -0.4], [0, 0], color=INK, ls='--', lw=1); ax.plot([0.4, 3], [V, V], color=INK, ls='--', lw=1)
+        ax.text(-2.9, 0.05, r'$E_{F}$ (p)', fontsize=8); ax.text(2.0, V + 0.05, r'$E_{F}$ (n)', fontsize=8)
+        ax.text(-2.9, Ecp + 0.05, r'$E_c$', fontsize=8, color=BLUE); ax.text(-2.9, Ecp - 1.12 + 0.05, r'$E_v$', fontsize=8, color=RED)
+        ax.annotate('', (0.9, Ecp), (0.9, Ecn), arrowprops=dict(arrowstyle='<->', color=GREEN))
+        ax.text(1.0, (Ecp + Ecn) / 2, f'{barrier:.2f} eV', fontsize=8, color=GREEN)
+        if V != 0:
+            ax.annotate('', (2.6, 0), (2.6, V), arrowprops=dict(arrowstyle='<->', color=ORANGE))
+            ax.text(2.65, V / 2, f'qV', fontsize=8, color=ORANGE)
+        ax.set_title(title, fontsize=9); ax.set_xticks([]); ax.set_xlabel('p side        |        n side')
+    axs[0].set_ylabel('electron energy (eV)')
+    f.suptitle('band diagrams: the applied voltage splits the Fermi levels by qV and changes the barrier to 0.72 − V eV', fontsize=9)
+    f.tight_layout()
+    save('PNJ-2-bands')
+
+
+@fig('PNJ-3-iv')
+def pnj_iv():
+    kT = 0.025852; Is = 5.6e-15
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(10.0, 3.4))
+    V = np.linspace(-1, 0.75, 600)
+    I = Is * (np.exp(V / kT) - 1)
+    a1.plot(V, I * 1e3, color=BLUE, lw=2); a1.set_ylim(-0.5, 5); a1.axhline(0, color=GREY, lw=0.6); a1.axvline(0, color=GREY, lw=0.6)
+    a1.set_xlabel('V (V)'); a1.set_ylabel('I (mA)'); a1.set_title('Shockley diode, 100 µm × 100 µm', fontsize=9)
+    a1.annotate('0.7 V: 3.2 mA', (0.7, 3.2), xytext=(0.0, 3.5), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    Vf = np.linspace(0.2, 0.75, 200)
+    a2.semilogy(Vf, Is * np.exp(Vf / kT), color=BLUE, lw=2, label='ideal (n = 1)')
+    a2.semilogy(Vf, 1e-12 * np.exp(Vf / (2 * kT)), color=ORANGE, lw=1.5, ls='--', label='recombination (n = 2)')
+    a2.set_xlabel('forward V (V)'); a2.set_ylabel('I (A)'); a2.legend(fontsize=7.5)
+    a2.set_title('59.5 mV per decade at 300 K', fontsize=9)
+    eps = 11.7 * 8.8541878128e-14; q = 1.602176634e-19; ND = 1e15; Vbi = 0.714
+    Vr = np.linspace(-10, 0.3, 200)
+    C = eps / np.sqrt(2 * eps * (Vbi - Vr) / (q * ND))
+    a3.plot(Vr, 1 / C ** 2 / 1e16, color=GREEN, lw=2)
+    a3.plot(Vbi, 0, 'o', color=RED); a3.annotate('intercept = built-in potential', (Vbi, 0), xytext=(-8, 0.4), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a3.set_xlabel('V (V)'); a3.set_ylabel(r'$1/C^2$ (10$^{16}$ cm$^4$/F$^2$)')
+    a3.set_title(r'C–V: slope gives the doping $N_D$', fontsize=9)
+    f.tight_layout()
+    save('PNJ-3-iv')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

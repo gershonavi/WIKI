@@ -186,6 +186,7 @@ import WikiPhysics.OperatorPhysics
 import WikiPhysics.OpticalPumping
 import WikiPhysics.OrbitalMechanics
 import WikiPhysics.OutgoingLongwave
+import WikiPhysics.PNJunction
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
