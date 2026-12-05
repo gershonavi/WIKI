@@ -11838,6 +11838,83 @@ def ins_kinematics():
     f.tight_layout()
     save('INS-2-kinematics')
 
+def _irm_rot(axis, t):
+    c, s = np.cos(t), np.sin(t)
+    if axis == 'x':
+        return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    if axis == 'y':
+        return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+
+@fig('IRM-1-order')
+def irm_order():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    th = np.logspace(-4, 0, 60)
+    Lx = np.array([[0, 0, 0], [0, 0, -1], [0, 1, 0]]); Ly = np.array([[0, 0, 1], [0, 0, 0], [-1, 0, 0]])
+    comm = [np.linalg.norm(_irm_rot('x', t) @ _irm_rot('y', t) - _irm_rot('y', t) @ _irm_rot('x', t)) for t in th]
+    orth = [np.linalg.norm((np.eye(3) + t * Lx).T @ (np.eye(3) + t * Lx) - np.eye(3)) for t in th]
+    first = [np.linalg.norm(np.eye(3) + t * Lx - _irm_rot('x', t)) for t in th]
+    ax.loglog(th, comm, color=RED, lw=2, label=r'$\|R_xR_y-R_yR_x\|$')
+    ax.loglog(th, orth, color=BLUE, lw=2, ls='--', label=r'$\|(I+\theta L_x)^T(I+\theta L_x)-I\|$')
+    ax.loglog(th, first, color=GREEN, lw=2, ls=':', label=r'$\|I+\theta L_x-R_x(\theta)\|$')
+    ax.loglog(th, th, color=GREY, lw=1, label=r'$\theta$ (first order)')
+    ax.set_xlabel(r'angle $\theta$ (rad)'); ax.set_ylabel('size of the error')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('all three errors are second order: slope 2', fontsize=9)
+    ax = axs[1]
+    v = np.array([1.0, 0.0, 0.0])
+    for t in np.radians([10, 30, 60, 90]):
+        a = _irm_rot('x', t) @ _irm_rot('y', t) @ v
+        b = _irm_rot('y', t) @ _irm_rot('x', t) @ v
+        ax.plot(np.degrees(t), np.degrees(np.arccos(np.clip(a @ b, -1, 1))), 'o', color=RED, ms=5)
+    tt = np.radians(np.linspace(0.5, 90, 200))
+    d = [np.degrees(np.arccos(np.clip((_irm_rot('x', t) @ _irm_rot('y', t) @ v) @ (_irm_rot('y', t) @ _irm_rot('x', t) @ v), -1, 1))) for t in tt]
+    ax.plot(np.degrees(tt), d, color=RED, lw=1.5, label='exact')
+    ax.plot(np.degrees(tt), np.degrees(tt) ** 2 * np.pi / 180, color=GREY, ls='--', lw=1, label=r'$\theta^2$')
+    ax.set_xlabel(r'$\theta$ (degrees), rotate about $x$ and $y$'); ax.set_ylabel('angle between results (degrees)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left'); ax.set_ylim(0, 110)
+    ax.set_title(r'final position of $\hat x$: order matters, by $\sim\theta^2$', fontsize=9)
+    f.tight_layout()
+    save('IRM-1-order')
+
+
+@fig('IRM-2-exp')
+def irm_exp():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    t = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(t), np.sin(t), color=GREY, lw=1)
+    theta = 2 * np.pi * 0.75
+    for N, col in ((4, RED), (8, ORANGE), (32, BLUE)):
+        M = np.array([[1, -theta / N], [theta / N, 1]])
+        p = [np.array([1.0, 0.0])]
+        for _ in range(N):
+            p.append(M @ p[-1])
+        p = np.array(p)
+        ax.plot(p[:, 0], p[:, 1], 'o-', color=col, ms=3, lw=1.2, label=f'N = {N}')
+    ax.plot(np.cos(theta), np.sin(theta), '*', color=INK, ms=12, label=r'$\exp(\theta A)\,\hat x$')
+    ax.set_aspect('equal'); ax.set_xlim(-4.5, 3.5); ax.set_ylim(-5.5, 2.5)
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title(r'$(I+\theta A/N)^N\hat x$, $\theta=270^\circ$', fontsize=9)
+    ax = axs[1]
+    Ns = np.unique(np.logspace(0, 4, 40).astype(int))
+    th = np.pi / 2
+    err = []; rad = []
+    for N in Ns:
+        M = np.linalg.matrix_power(np.array([[1, -th / N], [th / N, 1]]), N)
+        err.append(np.linalg.norm(M - np.array([[0, -1], [1, 0]])))
+        rad.append(np.sqrt(np.linalg.det(M)) - 1)
+    ax.loglog(Ns, err, color=INK, lw=2, label=r'$\|(I+\theta A/N)^N-e^{\theta A}\|$')
+    ax.loglog(Ns, rad, color=BLUE, lw=2, ls='--', label=r'length growth $(1+\theta^2/N^2)^{N/2}-1$')
+    ax.loglog(Ns, th ** 2 / (2 * Ns), color=GREY, lw=1, ls=':', label=r'$\theta^2/2N$')
+    ax.set_xlabel('number of steps N'); ax.set_ylabel('error')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title(r'quarter turn: error falls as $1/N$', fontsize=9)
+    f.tight_layout()
+    save('IRM-2-exp')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
