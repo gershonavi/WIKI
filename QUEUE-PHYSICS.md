@@ -210,7 +210,7 @@
 - [x] Linearization
 - [x] Local hidden-variable theory
 - [x] Lorentz covariance
-- [ ] Lorentz group
+- [x] Lorentz group
 - [ ] Luminance
 - [ ] Luminous flux
 - [ ] Luminous intensity
