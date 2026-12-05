@@ -18,6 +18,7 @@ import WikiPhysics.BellTest
 import WikiPhysics.BermanFlow
 import WikiPhysics.BindingEnergyGeneral
 import WikiPhysics.BKS
+import WikiPhysics.BWR
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality

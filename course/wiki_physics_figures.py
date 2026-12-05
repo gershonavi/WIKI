@@ -2888,6 +2888,120 @@ def bks_angles():
     save('BKS-4-angles')
 
 
+# ===================================================================== Boiling water reactor
+@fig('BWR-1-loop')
+def bwr_loop():
+    ax = blank(6.6, 3.4)
+    ax.add_patch(Rectangle((0, 0), 1.3, 2.6, fc='#eef3f8', ec=INK, lw=1.5))
+    ax.add_patch(Rectangle((0.25, 0.3), 0.8, 1.0, fc='#f3c9c9', ec=RED))
+    for xx in np.linspace(0.35, 0.95, 5):
+        ax.plot([xx, xx], [0.35, 1.25], color=RED, lw=1)
+    ax.text(0.65, 0.12, 'core', ha='center', fontsize=8, color=RED)
+    rng = np.random.default_rng(1)
+    for _ in range(25):
+        ax.add_patch(Circle((rng.uniform(0.15, 1.15), rng.uniform(1.4, 2.0)), 0.04, fc='white', ec=BLUE, lw=0.6))
+    ax.text(0.65, 2.3, 'steam–water\nmixture', ha='center', fontsize=7.5)
+    ax.text(0.65, -0.35, 'reactor pressure vessel\n7 MPa, 286 °C', ha='center', fontsize=8)
+    ax.plot([1.3, 3.0, 3.0], [2.4, 2.4, 2.1], color=ORANGE, lw=2.5)
+    ax.text(2.0, 2.55, 'steam', color=ORANGE, fontsize=9, ha='center')
+    ax.add_patch(Polygon([[2.7, 2.1], [3.3, 2.1], [3.6, 1.3], [2.4, 1.3]], fc='#dddddd', ec=INK))
+    ax.text(3.0, 1.65, 'turbine', ha='center', fontsize=8.5)
+    ax.plot([3.6, 4.2], [1.7, 1.7], color=INK, lw=2)
+    ax.add_patch(Circle((4.5, 1.7), 0.3, fc='white', ec=INK))
+    ax.text(4.5, 1.7, 'G', ha='center', va='center', fontsize=10)
+    ax.add_patch(Rectangle((2.4, 0.2), 1.2, 0.8, fc='#dff0df', ec=GREEN))
+    ax.text(3.0, 0.6, 'condenser', ha='center', fontsize=8.5, color=GREEN)
+    ax.plot([3.0, 3.0], [1.3, 1.0], color=ORANGE, lw=2)
+    for yy in [0.4, 0.75]:
+        ax.plot([3.6, 4.6], [yy, yy], color=BLUE, lw=1.2)
+    ax.text(4.65, 0.57, 'cooling water\n(sea / river)', fontsize=7.5, color=BLUE, va='center')
+    ax.plot([2.4, 1.9, 1.9, 1.3], [0.6, 0.6, 1.9, 1.9], color=BLUE, lw=2.5)
+    ax.add_patch(Circle((1.9, 1.2), 0.13, fc='white', ec=BLUE))
+    ax.text(2.08, 1.2, 'feedwater\npump', fontsize=7, va='center', color=BLUE)
+    ax.set_xlim(-0.3, 5.6)
+    ax.set_ylim(-0.8, 2.9)
+    save('BWR-1-loop')
+
+
+@fig('BWR-2-void')
+def bwr_void():
+    rl, rg = 739.7, 36.5
+    x = np.linspace(0.0005, 0.3, 300)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    for S, col, lab in [(1, BLUE, 'homogeneous (slip S = 1)'), (2, GREEN, 'slip S = 2')]:
+        a = 1 / (1 + (1 - x) / x * rg / rl * S)
+        ax.plot(x * 100, a * 100, color=col, lw=2, label=lab)
+    ax.axvline(14.4, color=GREY, ls=':', lw=1)
+    ax.text(15, 20, 'core exit\nquality 14.4%', fontsize=8, color=GREY)
+    ax.set_xlabel('steam quality x (% of mass that is steam)')
+    ax.set_ylabel('void fraction α (% of volume)')
+    ax.set_title('saturated water at 7 MPa', fontsize=9)
+    ax.legend(fontsize=8, loc='lower right')
+    ax.set_ylim(0, 100)
+    save('BWR-2-void')
+
+
+@fig('BWR-3-saturation')
+def bwr_sat():
+    P = [0.1, 0.5, 1, 2, 4, 6, 7, 8, 10, 12, 14, 15.5, 16, 18, 20, 22.064]
+    T = [99.6, 151.8, 179.9, 212.4, 250.4, 275.6, 285.8, 295.0, 311.0, 324.7, 336.7, 344.8, 347.4, 357.0, 365.8, 373.95]
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(T, P, color=INK, lw=2)
+    ax.fill_between(T, P, 25, color=BLUE, alpha=0.08)
+    ax.text(200, 15, 'liquid', color=BLUE, fontsize=10)
+    ax.text(330, 4, 'steam', color=ORANGE, fontsize=10)
+    ax.plot(285.8, 7, 'o', color=RED, ms=8)
+    ax.text(222, 7.6, 'BWR: boils at\n7 MPa, 286 °C', color=RED, fontsize=8.5)
+    ax.plot([290, 325], [15.5, 15.5], color=GREEN, lw=4)
+    ax.text(245, 17.2, 'PWR: 15.5 MPa, 290–325 °C,\nbelow boiling (345 °C)', color=GREEN, fontsize=8.5)
+    ax.plot(373.95, 22.064, 's', color=INK)
+    ax.text(352, 23, 'critical point', fontsize=8)
+    ax.set_xlabel('temperature (°C)')
+    ax.set_ylabel('pressure (MPa)')
+    ax.set_xlim(100, 400)
+    ax.set_ylim(0, 25)
+    save('BWR-3-saturation')
+
+
+@fig('BWR-4-decay')
+def bwr_decay():
+    t = np.logspace(0, 7, 300)
+    T0 = 3.15e7
+    frac = 0.066 * (t ** -0.2 - (t + T0) ** -0.2)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.loglog(t, frac * 3300, color=RED, lw=2)
+    for tt, lab in [(60, '1 min'), (3600, '1 h'), (86400, '1 day'), (2.6e6, '1 month')]:
+        ax.axvline(tt, color=GREY, ls=':', lw=0.8)
+        ax.text(tt * 1.15, 2.5, lab, fontsize=8, color=GREY)
+    ax.set_xlabel('time after shutdown (s)')
+    ax.set_ylabel('decay heat (MW)')
+    ax.set_title('3300 MW-thermal core after a year at full power (Way–Wigner)', fontsize=9)
+    save('BWR-4-decay')
+
+
+@fig('BWR-5-pin')
+def bwr_pin():
+    q, k, R = 43e3, 3.0, 4.1e-3
+    Ts, gapdT, cladR = 295.0, 120.0, 4.8e-3
+    r = np.linspace(0, R, 100)
+    Tsurf = Ts + 25 + gapdT
+    Tp = Tsurf + q / (4 * np.pi * k) * (1 - (r / R) ** 2)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(r * 1e3, Tp, color=RED, lw=2, label='fuel pellet (UO$_2$)')
+    ax.plot([R * 1e3, (R + 0.08e-3) * 1e3], [Tsurf, Ts + 25], color=ORANGE, lw=2, label='gas gap')
+    ax.plot([(R + 0.08e-3) * 1e3, cladR * 1e3], [Ts + 25, Ts], color=GREY, lw=2, label='zirconium cladding')
+    ax.axhline(286, color=BLUE, ls='--', lw=1)
+    ax.text(0.2, 300, 'coolant 286 °C', color=BLUE, fontsize=8)
+    ax.annotate('', xy=(0.15, Tp[0]), xytext=(0.15, Tsurf), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(0.3, (Tp[0] + Tsurf) / 2, r"$\Delta T = q'/4\pi k \approx 1140$ K", fontsize=9)
+    ax.set_xlabel('radius (mm)')
+    ax.set_ylabel('temperature (°C)')
+    ax.set_xlim(0, 5)
+    ax.legend(fontsize=8, loc='upper right')
+    ax.set_title("43 kW/m (the linear heat rate limit), k = 3 W/(m·K)", fontsize=9)
+    save('BWR-5-pin')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
