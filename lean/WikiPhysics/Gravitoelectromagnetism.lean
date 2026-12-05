@@ -75,4 +75,13 @@ theorem frame_dragging_within_error_bar :
     (pm 37.2 7.2).lo < 0.957 * 40.7 ∧ 0.957 * 40.9 < (pm 37.2 7.2).hi := by
   simp only [pm]; norm_num
 
+/-- Newtonian gravity predicts no geodetic precession at all (`Ω = 0`). The measured value excludes it:
+0 lies below the error bar, more than 360 standard deviations away. -/
+theorem newton_excluded : ¬ (pm 6601.8 18.3).mem 0 ∧ (360 : ℝ) < (6601.8 - 0) / 18.3 := by
+  simp only [pm, Bar.mem]; constructor <;> norm_num
+
+/-- Likewise Newtonian gravity has no frame dragging; the measured 37.2 ± 7.2 excludes zero by 5 σ. -/
+theorem newton_no_frame_dragging : ¬ (pm 37.2 7.2).mem 0 ∧ (5 : ℝ) < 37.2 / 7.2 := by
+  simp only [pm, Bar.mem]; constructor <;> norm_num
+
 end WikiPhysics.Gravitoelectromagnetism
