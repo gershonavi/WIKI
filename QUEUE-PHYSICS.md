@@ -94,7 +94,7 @@
 - [=] Carnot heat engine (מנוע קרנו)
 - [x] Cathode
 - [x] Celestial mechanics
-- [ ] Chiral media
+- [x] Chiral media
 - [ ] Chirality
 - [ ] Classical limit
 - [ ] Classical unified field theories
