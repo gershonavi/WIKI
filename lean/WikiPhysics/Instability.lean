@@ -37,9 +37,8 @@ theorem J_sq : J * J = 0 := by
 
 /-- Because `J² = 0`, `(I + tJ)(I + sJ) = I + (t+s)J`: the flow is `exp(tJ) = I + tJ`. -/
 theorem jordan_flow (t s : ℝ) : (1 + t • J) * (1 + s • J) = 1 + (t + s) • J := by
-  rw [add_mul, mul_add, mul_add, one_mul, mul_one, one_mul, smul_mul_smul_comm, J_sq, smul_zero,
-    add_zero, add_smul]
-  abel
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [J, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
 
 /-- Euler buckling load of a pinned rod, `π² E I / L²` with `I = π d⁴ / 64`. -/
 noncomputable def buckling (E d L : ℝ) : ℝ := Real.pi ^ 2 * E * (Real.pi * d ^ 4 / 64) / L ^ 2
