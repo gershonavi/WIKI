@@ -25,13 +25,13 @@ def ev (a d : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![a, 0; 0, d]
 def od (b c : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![0, b; c, 0]
 
 theorem str_even_even (a d a' d' : ℝ) : str (ev a d * ev a' d' - ev a' d' * ev a d) = 0 := by
-  simp [str, ev, Matrix.mul_apply, Fin.sum_univ_two]; ring
+  simp [str, ev, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem str_even_odd (a d b c : ℝ) : str (ev a d * od b c - od b c * ev a d) = 0 := by
-  simp [str, ev, od, Matrix.mul_apply, Fin.sum_univ_two]
+  simp [str, ev, od, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 theorem str_odd_odd (b c b' c' : ℝ) : str (od b c * od b' c' + od b' c' * od b c) = 0 := by
-  simp [str, od, Matrix.mul_apply, Fin.sum_univ_two]; ring
+  simp [str, od, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 /-- The odd–odd anticommutator lands in the even (diagonal) part. -/
 theorem odd_odd_even (b c b' c' : ℝ) :
@@ -57,10 +57,10 @@ noncomputable def hmap (α : ℝ) : ℝ := -1 / (1 + α)
 
 theorem D21_order_three (α : ℝ) (h0 : α ≠ 0) (h1 : 1 + α ≠ 0) : hmap (hmap (hmap α)) = α := by
   unfold hmap
-  have e1 : 1 + -1 / (1 + α) = α / (1 + α) := by field_simp; ring
+  have e1 : 1 + -1 / (1 + α) = α / (1 + α) := by field_simp <;> ring
   have e1' : 1 + -1 / (1 + α) ≠ 0 := by rw [e1]; exact div_ne_zero h0 h1
   have e2 : 1 + -1 / (1 + -1 / (1 + α)) = -1 / α := by
-    rw [e1]; field_simp; ring
+    rw [e1]; field_simp <;> ring
   rw [e2]
   field_simp
 
