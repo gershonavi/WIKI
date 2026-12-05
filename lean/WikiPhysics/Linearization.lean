@@ -82,7 +82,7 @@ theorem J0_det (ω : ℝ) : (J0 ω).det = ω ^ 2 := by
 /-- J² = −ω²·1: the linearized motion is harmonic oscillation (eigenvalues ±iω, a center). -/
 theorem J0_sq (ω : ℝ) : J0 ω * J0 ω = -(ω ^ 2) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [J0, Matrix.mul_apply, Fin.sum_univ_two]
+  fin_cases i <;> fin_cases j <;> simp [J0, Matrix.mul_apply, Fin.sum_univ_two] <;> (try ring)
 
 theorem Jpi_det (ω : ℝ) : (Jpi ω).det = -ω ^ 2 := by
   simp [Jpi, Matrix.det_fin_two]
