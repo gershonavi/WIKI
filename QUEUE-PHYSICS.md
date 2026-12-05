@@ -116,7 +116,7 @@
 - [x] Daylight
 - [x] Decay product
 - [=] Deformation (engineering) — מכוסה בוויקיפדיה העברית: מעוות
-- [ ] Diffuse sky radiation
+- [x] Diffuse sky radiation
 - [ ] Diffusion equation
 - [ ] Discovery of nuclear fission
 - [ ] Dispersion (water waves)
