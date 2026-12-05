@@ -14357,6 +14357,69 @@ def mom_earth():
     save('MOM-3-earth')
 
 
+
+def _mcs_sweep(S, beta, rng, mask):
+    for m in mask:
+        nb = np.roll(S, 1, 0) + np.roll(S, -1, 0) + np.roll(S, 1, 1) + np.roll(S, -1, 1)
+        dE = 2 * S * nb
+        acc = (rng.random(S.shape) < np.exp(-beta * dE)) & m
+        S[acc] *= -1
+    return S
+
+
+def _mcs_masks(L):
+    ii, jj = np.indices((L, L))
+    return [((ii + jj) % 2 == 0), ((ii + jj) % 2 == 1)]
+
+
+@fig('MCS-1-snapshots')
+def mcs_snapshots():
+    rng = np.random.default_rng(11)
+    L = 96
+    mask = _mcs_masks(L)
+    f, axs = plt.subplots(1, 3, figsize=(9.0, 3.3))
+    for ax, T in zip(axs, (1.8, 2.27, 3.2)):
+        S = rng.choice([-1, 1], size=(L, L))
+        for _ in range(600):
+            _mcs_sweep(S, 1 / T, rng, mask)
+        ax.imshow(S, cmap='coolwarm', interpolation='nearest')
+        ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f'T = {T} J/k' + ('  (≈ T_c)' if T == 2.27 else ''), fontsize=9)
+    f.suptitle('Metropolis single-spin-flip, 96×96 Ising lattice, 600 sweeps from a random start', fontsize=9)
+    f.tight_layout()
+    save('MCS-1-snapshots')
+
+
+@fig('MCS-2-magnetization')
+def mcs_magnetization():
+    rng = np.random.default_rng(5)
+    L = 32
+    mask = _mcs_masks(L)
+    Ts = np.linspace(1.2, 3.6, 17)
+    mm = []
+    for T in Ts:
+        S = np.ones((L, L), dtype=int)
+        acc = []
+        for k in range(1500):
+            _mcs_sweep(S, 1 / T, rng, mask)
+            if k > 300:
+                acc.append(abs(S.mean()))
+        mm.append(np.mean(acc))
+    f, ax = plt.subplots(figsize=(7.0, 3.5))
+    Tf = np.linspace(1.0, 3.6, 400)
+    Tc = 2 / np.log(1 + np.sqrt(2))
+    Mex = np.where(Tf < Tc, np.clip(1 - np.sinh(2 / Tf) ** -4, 0, None) ** 0.125, 0)
+    ax.plot(Tf, Mex, color=INK, lw=2, label='Onsager–Yang exact (infinite lattice)')
+    ax.plot(Ts, mm, 'o', color=RED, label='Monte Carlo, 32×32')
+    ax.axvline(Tc, color=GREY, ls=':'); ax.text(Tc + 0.03, 0.9, r'$T_c=2/\ln(1+\sqrt{2})\approx2.269$', fontsize=8)
+    ax.axvline(4, color=ORANGE, ls='--'); ax.text(3.45, 0.55, 'mean field: 4', fontsize=8, color=ORANGE)
+    ax.set_xlim(1, 4.2); ax.set_xlabel('temperature (J/k)'); ax.set_ylabel('|magnetization| per spin')
+    ax.legend(fontsize=8, frameon=False, loc='lower left')
+    ax.set_title('2D Ising model: simulation against the exact solution', fontsize=9)
+    f.tight_layout()
+    save('MCS-2-magnetization')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

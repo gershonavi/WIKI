@@ -162,6 +162,7 @@ import WikiPhysics.MinkowskiSpacetime
 import WikiPhysics.MKSUnits
 import WikiPhysics.MolecularDiffusion
 import WikiPhysics.MomentPhysics
+import WikiPhysics.MonteCarloStatMech
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
