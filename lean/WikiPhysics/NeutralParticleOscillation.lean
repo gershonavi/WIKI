@@ -40,7 +40,7 @@ theorem rabi_full_iff (w2 Δ : ℝ) (hw : 0 < w2) : 4 * w2 / (4 * w2 + Δ ^ 2) =
 /-- ∫₀^∞ Γe^{−Γt} sin²(Δm t/2) dt = ½(1 − Γ²/(Γ² + Δm²)) = x²/(2(1 + x²)). -/
 theorem chi_identity (x : ℝ) : (1 - 1 / (1 + x ^ 2)) / 2 = x ^ 2 / (2 * (1 + x ^ 2)) := by
   have h : (1 : ℝ) + x ^ 2 ≠ 0 := by positivity
-  rw [one_sub_div h]; ring
+  rw [one_sub_div h, div_div, show (1 : ℝ) + x ^ 2 - 1 = x ^ 2 by ring, mul_comm (1 + x ^ 2) 2]
 
 theorem x_d_range (dm τ : ℝ) (h1 : 0.5050 ≤ dm) (h2 : dm ≤ 0.5088) (h3 : 1.513 ≤ τ) (h4 : τ ≤ 1.521) :
     0.764 ≤ dm * τ ∧ dm * τ ≤ 0.774 := by
