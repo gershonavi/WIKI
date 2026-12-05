@@ -169,7 +169,7 @@
 - [x] Geophysical survey (archaeology)
 - [x] Gradient-index optics
 - [x] Grand canonical ensemble
-- [ ] Granular material
+- [x] Granular material
 - [ ] Graphane
 - [ ] Graphyne
 - [ ] Gravitational energy
