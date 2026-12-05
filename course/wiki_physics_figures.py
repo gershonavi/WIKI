@@ -7146,6 +7146,67 @@ def etc_lostwork():
     save('ETC-4-lostwork')
 
 
+@fig('EDP-1-einstein')
+def edp_einstein():
+    from math import lgamma
+    def lnOmega(N, q):
+        return lgamma(q + N) - lgamma(q + 1) - lgamma(N)
+    NA, NB, q = 300, 200, 100
+    qa = np.arange(0, q + 1)
+    la = np.array([lnOmega(NA, x) for x in qa]); lb = np.array([lnOmega(NB, q - x) for x in qa])
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    axs[0].plot(qa, la, color=BLUE, lw=1.8, label='ln Ω_A (300 oscillators)')
+    axs[0].plot(qa, lb, color=RED, lw=1.8, label='ln Ω_B (200 oscillators)')
+    axs[0].plot(qa, la + lb, color=INK, lw=2.2, label='ln Ω_A + ln Ω_B = S/k')
+    k = np.argmax(la + lb)
+    axs[0].axvline(qa[k], color=GREY, ls=':', lw=1)
+    axs[0].text(qa[k] + 2, 120, f'max at q_A = {qa[k]}\n(energy shared ∝ size)', fontsize=7)
+    axs[0].set_xlabel('quanta in solid A (of 100)'); axs[0].set_ylabel('ln (number of microstates)')
+    axs[0].set_ylim(-110, 290)
+    axs[0].legend(fontsize=6.5, frameon=False, loc='lower center')
+    axs[0].set_title('two Einstein solids sharing 100 quanta', fontsize=8)
+    P = np.exp(la + lb - (la + lb).max()); P /= P.sum()
+    axs[1].bar(qa, P, color=BLUE, width=1.0)
+    axs[1].set_xlabel('quanta in solid A'); axs[1].set_ylabel('probability')
+    axs[1].set_title('all microstates equally likely ⇒ sharply peaked split', fontsize=8)
+    f.tight_layout()
+    save('EDP-1-einstein')
+
+
+@fig('EDP-2-box')
+def edp_box():
+    f, axs = plt.subplots(1, 2, figsize=(6.8, 3.4), sharey=True)
+    kT = 30.0
+    for ax, L, title in [(axs[0], 1.0, 'box of length L'), (axs[1], 2.0, 'after expansion to 2L')]:
+        n = np.arange(1, 60)
+        E = n ** 2 / L ** 2
+        w = np.exp(-E / kT); w /= w.sum()
+        for En, wn in zip(E, w):
+            if En < 120:
+                ax.plot([0, 1], [En, En], color=GREY, lw=0.6)
+                ax.plot([1.05, 1.05 + 6 * wn], [En, En], color=BLUE, lw=2)
+        ax.set_xlim(0, 2.0); ax.set_ylim(0, 120); ax.set_xticks([])
+        nacc = np.exp(-(w * np.log(w)).sum())
+        ax.set_title(f'{title}\n≈ {nacc:.0f} levels effectively occupied', fontsize=8)
+    axs[0].set_ylabel('energy (units of h²/8mL²)')
+    f.suptitle('same temperature (free expansion of an ideal gas), levels 4× closer: the energy is spread over more states', fontsize=8)
+    f.tight_layout()
+    save('EDP-2-box')
+
+
+@fig('EDP-3-qT')
+def edp_qT():
+    T = np.linspace(100, 1000, 200)
+    f, ax = plt.subplots(figsize=(6.0, 3.0))
+    ax.plot(T, 1000 / T, color=BLUE, lw=2)
+    for Tv in [273.15, 373.15, 600]:
+        ax.plot(Tv, 1000 / Tv, 'o', color=RED)
+        ax.annotate(f'{1000 / Tv:.2f} J/K at {Tv:.0f} K', (Tv, 1000 / Tv), xytext=(8, 6), textcoords='offset points', fontsize=7)
+    ax.set_xlabel('temperature at which 1000 J is added (K)'); ax.set_ylabel('entropy increase q/T (J/K)')
+    ax.set_title('the same energy disperses "more" into a cold body than into a hot one', fontsize=8)
+    save('EDP-3-qT')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
