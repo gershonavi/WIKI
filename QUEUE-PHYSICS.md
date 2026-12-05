@@ -243,7 +243,7 @@
 - [x] Negative-index metamaterial
 - [x] Neutral particle oscillation
 - [x] Neutrino oscillation
-- [ ] Neutron radiation
+- [x] Neutron radiation
 - [ ] Nonlinear metamaterial
 - [ ] Nonlinear partial differential equation
 - [ ] Nuclear fuel cycle information system
