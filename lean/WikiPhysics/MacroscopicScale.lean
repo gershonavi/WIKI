@@ -19,9 +19,9 @@ relative to the mean μ: (σ/μ)/√N. Algebraic core: √(N σ²)/N = σ/√N. 
 theorem mean_spread (N σ : ℝ) (hN : 0 < N) (hσ : 0 ≤ σ) :
     √(N * σ ^ 2) / N = σ / √N := by
   have hs : 0 < √N := Real.sqrt_pos.mpr hN
-  rw [Real.sqrt_mul hN.le, Real.sqrt_sq hσ]
-  field_simp
-  rw [Real.sq_sqrt hN.le]
+  rw [Real.sqrt_mul hN.le, Real.sqrt_sq hσ, div_eq_div_iff hN.ne' hs.ne']
+  have := Real.mul_self_sqrt hN.le
+  linear_combination σ * this
 
 /-- Molecules in 1 µm³ of water: 10⁻¹⁵ kg / (0.018 kg/mol) × N_A. -/
 noncomputable def nWater : ℝ := 1e-15 / 0.018 * NA
