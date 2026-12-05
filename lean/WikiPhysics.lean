@@ -119,6 +119,7 @@ import WikiPhysics.HydrogenSeries
 import WikiPhysics.HydrogenAlpha
 import WikiPhysics.Illuminance
 import WikiPhysics.Impact
+import WikiPhysics.InelasticScattering
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

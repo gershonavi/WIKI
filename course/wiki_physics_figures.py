@@ -11773,6 +11773,71 @@ def imp_energy():
     save('IMP-2-energy')
 
 
+@fig('INS-1-raman')
+def ins_raman():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw={'width_ratios': [1, 1.5]})
+    ax = axs[0]
+    ax.set_xlim(0, 3.3); ax.set_ylim(-0.2, 3.3); ax.axis('off')
+    for y in (0, 0.5):
+        ax.plot([0.1, 3.2], [y, y], color=INK, lw=1.5)
+    ax.plot([0.1, 3.2], [2.8, 2.8], color=GREY, lw=1, ls='--')
+    ax.text(3.2, 2.88, 'virtual state', fontsize=7, ha='right', color=GREY)
+    ax.text(3.2, 0.03, 'v = 0', fontsize=7, ha='right'); ax.text(3.2, 0.53, 'v = 1', fontsize=7, ha='right')
+    def updown(x, y0, y1, col, lab):
+        ax.annotate('', (x, 2.8), (x, y0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.6))
+        ax.annotate('', (x + 0.25, y1), (x + 0.25, 2.8), arrowprops=dict(arrowstyle='->', color=col, lw=1.6))
+        ax.text(x + 0.12, -0.18, lab, fontsize=8, ha='center', color=col)
+    updown(0.3, 0, 0, GREEN, 'Rayleigh')
+    updown(1.25, 0, 0.5, RED, 'Stokes')
+    updown(2.2, 0.5, 0, BLUE, 'anti-Stokes')
+    ax.set_title('energy-level picture', fontsize=9)
+    ax = axs[1]
+    T = 300.0; nu0 = 1e7 / 532
+    lines = ((218, 0.55), (314, 0.6), (459, 1.0), (762, 0.12), (790, 0.12))
+    x = np.linspace(-900, 900, 4000)
+    y = np.zeros_like(x)
+    for nv, a in lines:
+        bz = np.exp(-1.4388 * nv / T)
+        s = a * ((nu0 - nv) / nu0) ** 4
+        aS = a * bz * ((nu0 + nv) / nu0) ** 4
+        y += s / (1 + ((x - nv) / 6) ** 2) + aS / (1 + ((x + nv) / 6) ** 2)
+    ax.plot(x, y, color=INK, lw=1.2)
+    ax.axvline(0, color=GREEN, lw=6, alpha=0.25); ax.text(0, 1.05, 'Rayleigh\n(off scale)', fontsize=7, ha='center')
+    ax.text(459, 1.0, '459', fontsize=7, ha='center', va='bottom', color=RED)
+    ax.text(-459, 0.13, '-459', fontsize=7, ha='center', va='bottom', color=BLUE)
+    ax.text(450, 0.75, 'Stokes', color=RED, fontsize=8); ax.text(-700, 0.75, 'anti-Stokes', color=BLUE, fontsize=8)
+    ax.set_ylim(0, 1.25); ax.set_xlim(-900, 900)
+    ax.set_xlabel(r'Raman shift (cm$^{-1}$)'); ax.set_ylabel('intensity (arb.)')
+    ax.set_title(r'CCl$_4$, 532 nm laser, 300 K: anti-Stokes/Stokes at 459 cm$^{-1}$ = 0.13', fontsize=9)
+    f.tight_layout()
+    save('INS-1-raman')
+
+
+@fig('INS-2-kinematics')
+def ins_kinematics():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    th = np.linspace(0, np.pi, 300)
+    for E, col in ((17.4, BLUE), (100, GREEN), (511, INK), (5000, RED)):
+        Ep = E / (1 + E / 511 * (1 - np.cos(th)))
+        ax.plot(np.degrees(th), Ep / E, color=col, lw=1.8, label=f'{E:g} keV')
+    ax.set_xlabel('scattering angle (degrees)'); ax.set_ylabel(r"$E'/E$")
+    ax.set_xticks([0, 45, 90, 135, 180]); ax.set_ylim(0, 1.03)
+    ax.legend(fontsize=7, frameon=False, loc='lower left', title='photon energy', title_fontsize=7)
+    ax.set_title('Compton scattering off an electron', fontsize=9)
+    ax = axs[1]
+    r = np.logspace(-5, 1.3, 300)
+    ax.plot(r, 1 / (1 + r), color=INK, lw=2)
+    for nm, rr in (('e on Hg', 5.49e-4 / 200.6), ('n on C', 1.009 / 12), ('n on Fe', 1.009 / 56), ('n on H', 1.0), ('C on p', 12)):
+        ax.plot(rr, 1 / (1 + rr), 'o', color=RED, ms=4)
+        ax.text(rr * 1.4, 1 / (1 + rr) + 0.02, nm, fontsize=7)
+    ax.set_xscale('log'); ax.set_ylim(0, 1.08)
+    ax.set_xlabel('projectile mass / target mass  $m/M$')
+    ax.set_ylabel(r'$E_{cm}/E_{lab}=M/(m+M)$')
+    ax.set_title('energy available for excitation', fontsize=9)
+    f.tight_layout()
+    save('INS-2-kinematics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
