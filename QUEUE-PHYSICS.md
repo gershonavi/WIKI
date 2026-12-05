@@ -111,7 +111,7 @@
 - [x] Cowan–Reines neutrino experiment
 - [x] Crystallization
 - [x] Crystallographic texture
-- [ ] Cyclotron radiation
+- [x] Cyclotron radiation
 - [ ] D-brane
 - [ ] Daylight
 - [ ] Decay product
