@@ -228,7 +228,7 @@
 - [x] Mesoscopic physics
 - [x] Metallic hydrogen
 - [x] Metallization pressure
-- [ ] Metamaterial cloaking
+- [x] Metamaterial cloaking
 - [ ] Microgram
 - [ ] Minimal Supersymmetric Standard Model
 - [ ] Minkowski spacetime
