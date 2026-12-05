@@ -214,7 +214,7 @@
 - [x] Luminance
 - [x] Luminous flux
 - [x] Luminous intensity
-- [ ] Macroscopic scale
+- [x] Macroscopic scale
 - [ ] Magnetic flux
 - [ ] Magnetic flux quantum
 - [ ] Magnetic resonance
