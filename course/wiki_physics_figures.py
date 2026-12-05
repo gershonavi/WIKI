@@ -3377,6 +3377,101 @@ def brw_cap():
     save('BRW-4-capillary')
 
 
+# ===================================================================== Caesium standard
+@fig('CSS-1-breitrabi')
+def css_br():
+    dE = 9.192631770   # GHz
+    I = 3.5
+    gJ, gI = 2.00254, -0.00039885
+    muB = 13.99624   # GHz per tesla
+    B = np.linspace(0, 0.12, 400)   # tesla
+    x = (gJ - gI) * muB * B / dE
+    f, ax = plt.subplots(figsize=(5.4, 3.4))
+    for F_ in (4, 3):
+        for m in range(-F_, F_ + 1):
+            sgn = 1 if F_ == 4 else -1
+            if F_ == 4 and abs(m) == 4:
+                E = dE * (2 * I) / (2 * (2 * I + 1)) + np.sign(m) * 0.5 * (gJ + 2 * I * gI) * muB * B if False else \
+                    -dE / (2 * (2 * I + 1)) + gI * muB * m * B + 0.5 * dE * (1 + np.sign(m) * x)
+            else:
+                E = -dE / (2 * (2 * I + 1)) + gI * muB * m * B + sgn * 0.5 * dE * np.sqrt(1 + 4 * m * x / (2 * I + 1) + x ** 2)
+            col = RED if m == 0 else (BLUE if F_ == 4 else GREEN)
+            ax.plot(B * 1e3, E, color=col, lw=1.8 if m == 0 else 0.8)
+    ax.annotate('', xy=(5, 4.6), xytext=(5, -4.6), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax.text(7, 0, 'clock transition\n(F=3, m=0) ↔ (F=4, m=0)\n9 192 631 770 Hz', color=RED, fontsize=8, va='center')
+    ax.text(70, 5.9, 'F = 4', color=BLUE, fontsize=9)
+    ax.text(70, -6.6, 'F = 3', color=GREEN, fontsize=9)
+    ax.set_xlabel('magnetic field (mT)')
+    ax.set_ylabel('energy / h (GHz)')
+    ax.set_title('caesium-133 ground state 6²S₁/₂ (Breit–Rabi)', fontsize=9)
+    save('CSS-1-breitrabi')
+
+
+@fig('CSS-2-ramsey')
+def css_ramsey():
+    T, tau = 0.5, 0.01
+    d = np.linspace(-6, 6, 3000)   # Hz detuning
+    Om = np.pi / (2 * tau)
+    W = np.sqrt(Om ** 2 + (2 * np.pi * d) ** 2)
+    th = W * tau
+    a = 2 * np.pi * d * T / 2
+    # standard Ramsey transition probability for two pulses of length tau separated by T
+    P = 4 * (Om / W) ** 2 * np.sin(th / 2) ** 2 * (np.cos(a) * np.cos(th / 2) - (2 * np.pi * d / W) * np.sin(a) * np.sin(th / 2)) ** 2
+    f, ax = plt.subplots(figsize=(5.4, 3.0))
+    ax.plot(d, P, color=BLUE, lw=1.6)
+    ax.annotate('', xy=(-0.5, 0.5), xytext=(0.5, 0.5), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax.text(0.6, 0.45, '1/(2T) = 1 Hz\nfull width', color=RED, fontsize=8)
+    ax.set_xlabel('detuning from 9 192 631 770 Hz (Hz)')
+    ax.set_ylabel('transition probability')
+    ax.set_title('Ramsey fringes, fountain with T = 0.5 s between passages', fontsize=9)
+    save('CSS-2-ramsey')
+
+
+@fig('CSS-3-fountain')
+def css_fountain():
+    g = 9.81
+    t = np.linspace(0, 1.0, 200)
+    z = 4.905 * t - 0.5 * g * t ** 2 + 0.0
+    f, axs = plt.subplots(1, 2, figsize=(6.4, 3.2), gridspec_kw={'width_ratios': [1, 1.4]})
+    ax = axs[0]
+    ax.axis('off')
+    ax.set_xlim(-1, 1); ax.set_ylim(-0.25, 1.45)
+    ax.add_patch(Circle((0, 0), 0.12, fc=ORANGE, alpha=0.6))
+    ax.text(0.2, -0.05, 'laser-cooled\natom ball', fontsize=7.5)
+    ax.add_patch(Rectangle((-0.25, 0.3), 0.5, 0.12, fc='#dddddd', ec=INK))
+    ax.text(0.3, 0.33, 'microwave\ncavity', fontsize=7.5)
+    ax.annotate('', xy=(-0.05, 1.2), xytext=(-0.05, 0.15), arrowprops=dict(arrowstyle='->', color=BLUE))
+    ax.annotate('', xy=(0.05, 0.15), xytext=(0.05, 1.2), arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax.text(-0.5, 1.28, 'apex ≈ 1.2 m above launch', fontsize=7.5)
+    ax.add_patch(Rectangle((-0.35, -0.22), 0.7, 0.08, fc=RED, alpha=0.5))
+    ax.text(0.4, -0.2, 'detection', fontsize=7.5)
+    ax = axs[1]
+    ax.plot(t, z, color=BLUE, lw=2)
+    ax.axhspan(0.3, 0.42, color=GREY, alpha=0.3)
+    ax.text(0.42, 0.18, 'cavity: first and second passage', fontsize=8)
+    ax.set_xlabel('time after launch (s)')
+    ax.set_ylabel('height (m)')
+    ax.set_title(r'$h = gT^2/8$ for a total flight time $T$', fontsize=9)
+    f.tight_layout()
+    save('CSS-3-fountain')
+
+
+@fig('CSS-4-accuracy')
+def css_accuracy():
+    yrs = [1955, 1960, 1970, 1980, 1990, 2000, 2010, 2020]
+    cs = [1e-10, 1e-11, 1e-12, 1e-13, 1e-14, 1e-15, 3e-16, 2e-16]
+    opt_y = [2000, 2005, 2010, 2015, 2020]
+    opt = [1e-14, 1e-16, 1e-17, 2e-18, 1e-18]
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.semilogy(yrs, cs, 'o-', color=BLUE, label='caesium (beam, then fountain)')
+    ax.semilogy(opt_y, opt, 's-', color=RED, label='optical clocks')
+    ax.set_xlabel('year')
+    ax.set_ylabel('fractional uncertainty (order of magnitude)')
+    ax.legend(fontsize=8)
+    ax.set_title('approximate trend', fontsize=9, color=GREY)
+    save('CSS-4-accuracy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
