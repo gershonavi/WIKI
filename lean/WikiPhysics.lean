@@ -167,6 +167,7 @@ import WikiPhysics.MRIPulseSequence
 import WikiPhysics.NaivePhysics
 import WikiPhysics.NearFarField
 import WikiPhysics.NegativeIndexMetamaterial
+import WikiPhysics.NeutralParticleOscillation
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

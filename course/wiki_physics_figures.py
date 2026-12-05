@@ -14760,6 +14760,71 @@ def nim_perfect():
     save('NIM-5-perfectlens')
 
 
+
+@fig('NPO-1-rabi')
+def npo_rabi():
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    t = np.linspace(0, 4, 600)
+    W = 1.0
+    for D, col in ((0, BLUE), (1.5, GREEN), (4, RED)):
+        Om = np.sqrt(4 * W ** 2 + D ** 2)
+        ax.plot(t, 4 * W ** 2 / Om ** 2 * np.sin(Om * t * np.pi / 2) ** 2, color=col, lw=2,
+                label=r'$|E_1-E_2|=%g\,|W_{12}|$' % D)
+    ax.set_xlabel(r'time (units of $\pi\hbar/|W_{12}|$)'); ax.set_ylabel(r'$P_{2\leftarrow1}(t)$')
+    ax.set_ylim(0, 1.15); ax.legend(fontsize=8, frameon=False, loc='upper right', ncol=3)
+    ax.set_title('Rabi formula: full conversion only when the unperturbed levels are degenerate', fontsize=9)
+    f.tight_layout()
+    save('NPO-1-rabi')
+
+
+@fig('NPO-2-bmixing')
+def npo_bmixing():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4), sharey=True)
+    for ax, x, title in ((axs[0], 0.769, r'$B^0_d$: $x_d=\Delta m_d\,\tau\approx0.77$'), (axs[1], 27.0, r'$B^0_s$: $x_s\approx27$')):
+        t = np.linspace(0, 4, 2000)
+        ax.plot(t, np.exp(-t) * (1 + np.cos(x * t)) / 2, color=BLUE, lw=1.6, label='unmixed')
+        ax.plot(t, np.exp(-t) * (1 - np.cos(x * t)) / 2, color=RED, lw=1.6, label='mixed (antiparticle)')
+        ax.set_xlabel(r'proper time $t/\tau$'); ax.set_title(title, fontsize=9)
+    axs[0].set_ylabel('probability density (units of 1/τ)')
+    axs[0].legend(fontsize=8, frameon=False, loc='upper right')
+    f.suptitle(r'particle–antiparticle oscillation with decay: $\frac{1}{2}e^{-\Gamma t}(1\pm\cos\Delta m\,t)$', fontsize=10)
+    f.tight_layout()
+    save('NPO-2-bmixing')
+
+
+@fig('NPO-3-neutrino')
+def npo_neutrino():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    LE = np.logspace(0, 5, 2000)
+    for dm2, s2, col, lab in ((7.5e-5, 0.85, BLUE, r'solar/reactor: $\Delta m^2=7.5\times10^{-5}$ eV$^2$, $\sin^22\theta=0.85$'),
+                              (2.5e-3, 0.99, RED, r'atmospheric: $\Delta m^2=2.5\times10^{-3}$ eV$^2$, $\sin^22\theta\approx1$')):
+        ax.semilogx(LE, 1 - s2 * np.sin(1.267 * dm2 * LE) ** 2, color=col, lw=1.4, label=lab)
+    ax.set_xlabel('L/E (km/GeV)'); ax.set_ylabel('survival probability')
+    ax.set_ylim(0, 1.25); ax.legend(fontsize=7.5, frameon=False, loc='upper left')
+    ax.set_title(r'two-flavour survival probability $1-\sin^22\theta\,\sin^2(1.27\,\Delta m^2L/E)$', fontsize=9)
+    f.tight_layout()
+    save('NPO-3-neutrino')
+
+
+@fig('NPO-4-kaon')
+def npo_kaon():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    t = np.linspace(0, 20, 2000)
+    x, r = 0.474, 1 / 570.0
+    gS, gL = 1.0, r
+    G = (gS + gL) / 2
+    K0 = 0.25 * (np.exp(-gS * t) + np.exp(-gL * t) + 2 * np.exp(-G * t) * np.cos(x * t))
+    K0b = 0.25 * (np.exp(-gS * t) + np.exp(-gL * t) - 2 * np.exp(-G * t) * np.cos(x * t))
+    ax.plot(t, K0, color=BLUE, lw=2, label=r'$K^0$ (strangeness +1)')
+    ax.plot(t, K0b, color=RED, lw=2, label=r'$\bar K^0$ (strangeness −1)')
+    ax.axhline(0.25, color=GREY, ls=':'); ax.text(14, 0.27, r'pure $K_L$: $K^0$ and $\bar K^0$ each 1/4', fontsize=8, color=GREY)
+    ax.set_xlabel(r'proper time $t/\tau_S$'); ax.set_ylabel('probability')
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title(r'a beam born as pure $K^0$: strangeness oscillates while the $K_S$ part decays away', fontsize=9)
+    f.tight_layout()
+    save('NPO-4-kaon')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
