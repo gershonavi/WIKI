@@ -4851,6 +4851,93 @@ def crx_beta():
     save('CRX-4-beta')
 
 
+# ===================================================================== Crystallization
+@fig('CRY-1-barrier')
+def cry_barrier():
+    r = np.linspace(0, 3.2, 400)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for dg, col in [(1.0, BLUE), (1.4, GREEN), (2.0, RED)]:
+        G = -4 / 3 * np.pi * r ** 3 * dg + 4 * np.pi * r ** 2 * 1.0
+        ax.plot(r, G, color=col, lw=2, label=fr'$\Delta g_v$ = {dg}')
+        rs = 2 / dg; Gs = 16 * np.pi / (3 * dg ** 2)
+        ax.plot(rs, Gs, 'o', color=col)
+    ax.plot(r, 4 * np.pi * r ** 2, color=GREY, ls=':', lw=1, label=r'surface term $4\pi r^2\gamma$')
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_ylim(-25, 25)
+    ax.set_xlabel(r'cluster radius $r$ (units of $\gamma$/[energy density])')
+    ax.set_ylabel(r'$\Delta G(r)$')
+    ax.set_title('classical nucleation: a barrier at the critical radius $r^* = 2\\gamma/\\Delta g_v$', fontsize=9)
+    ax.legend(fontsize=7.5, loc='lower left')
+    save('CRY-1-barrier')
+
+
+@fig('CRY-2-rate')
+def cry_rate():
+    Tm = 1.0
+    T = np.linspace(0.30, 0.995, 500)
+    dT = Tm - T
+    nuc = np.exp(-0.06 / (T * dT ** 2))
+    mob = np.exp(-3.0 / (T - 0.2))
+    J = nuc * mob
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(T, J / J.max(), color=RED, lw=2, label='nucleation rate')
+    ax.plot(T, nuc / nuc.max(), color=BLUE, lw=1, ls='--', label=r'thermodynamic factor $e^{-\Delta G^*/kT}$')
+    ax.plot(T, mob / mob.max(), color=GREEN, lw=1, ls='--', label='molecular mobility')
+    ax.set_xlabel(r'temperature $T/T_m$')
+    ax.set_ylabel('relative value')
+    ax.set_title('too little undercooling: no driving force; too much: no mobility', fontsize=9)
+    ax.legend(fontsize=7.5, loc='upper left')
+    save('CRY-2-rate')
+
+
+@fig('CRY-3-sodium-sulfate')
+def cry_na2so4():
+    T = [0, 10, 20, 30, 32.4, 40, 50, 60, 80, 100]
+    g = [4.9, 9.1, 19.5, 40.8, 49.7, 48.8, 46.7, 45.3, 43.7, 42.5]   # g per 100 g water
+    w = [100 * x / (100 + x) for x in g]
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(T, w, 'o-', color=BLUE, lw=2)
+    ax.axvline(32.4, color=GREY, ls='--', lw=0.8)
+    ax.text(5, 31, 'decahydrate\n(Glauber salt)\nprecipitates', fontsize=8)
+    ax.text(55, 25, 'anhydrous Na₂SO₄:\nsolubility falls with T', fontsize=8)
+    ax.annotate('', xy=(0, 4.7), xytext=(30, 29), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    ax.text(13, 11, 'cooling 30 → 0 °C', color=RED, fontsize=8, rotation=38)
+    ax.set_xlabel('temperature (°C)')
+    ax.set_ylabel('Na₂SO₄ in saturated solution (mass %)')
+    save('CRY-3-sodium-sulfate')
+
+
+@fig('CRY-4-gibbs')
+def cry_gibbs():
+    T = np.linspace(0.6, 1.4, 100)
+    Gs = -1.0 * T + 0.0
+    Gl = -1.6 * T + 0.6
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    ax.plot(T, Gs, color=BLUE, lw=2, label=r'crystal: $G = H_s - TS_s$')
+    ax.plot(T, Gl, color=RED, lw=2, label=r'liquid: $G = H_l - TS_l$ (steeper: larger $S$)')
+    ax.axvline(1.0, color=GREY, ls='--')
+    ax.text(1.01, -0.65, r'$T_m = \Delta H/\Delta S$', fontsize=8.5)
+    ax.annotate('', xy=(0.8, -0.8), xytext=(0.8, -0.68), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(0.62, -0.86, r'$\Delta G \approx \Delta S\,\Delta T$', color=GREEN, fontsize=8.5)
+    ax.set_xlabel(r'temperature $T/T_m$'); ax.set_ylabel('Gibbs free energy')
+    ax.legend(fontsize=7.5, loc='lower left')
+    save('CRY-4-gibbs')
+
+
+@fig('CRY-5-hetero')
+def cry_hetero():
+    th = np.linspace(0, 180, 300)
+    c = np.cos(np.radians(th))
+    fth = (2 + c) * (1 - c) ** 2 / 4
+    f, ax = plt.subplots(figsize=(5.0, 3.0))
+    ax.plot(th, fth, color=BLUE, lw=2)
+    ax.set_xlabel('contact angle θ of the nucleus on the surface (degrees)')
+    ax.set_ylabel(r'$\Delta G^*_{het} / \Delta G^*_{hom}$')
+    ax.set_title(r'heterogeneous nucleation: $f(\theta) = (2+\cos\theta)(1-\cos\theta)^2/4$', fontsize=9)
+    ax.plot(90, 0.5, 'o', color=RED); ax.text(93, 0.44, 'θ = 90°: barrier halved', fontsize=8, color=RED)
+    save('CRY-5-hetero')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

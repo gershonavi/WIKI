@@ -41,6 +41,7 @@ import WikiPhysics.CosmologicalPrinciple
 import WikiPhysics.Cosmos
 import WikiPhysics.CoulombScattering
 import WikiPhysics.CowanReines
+import WikiPhysics.Crystallization
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
