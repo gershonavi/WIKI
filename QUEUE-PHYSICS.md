@@ -184,7 +184,7 @@
 - [x] Hamiltonian fluid mechanics
 - [x] Heat pump and refrigeration cycle
 - [x] Helium atom
-- [ ] Hierarchy problem
+- [x] Hierarchy problem
 - [ ] High-energy nuclear physics
 - [ ] Hulse–Taylor pulsar
 - [ ] Hydrogen ion
