@@ -82,9 +82,7 @@ theorem rodrigues_z (θ : ℝ) : 1 + Real.sin θ • Lz + (1 - Real.cos θ) • 
 
 theorem Rz_orthogonal (θ : ℝ) : (Rz θ)ᵀ * Rz θ = 1 := by
   ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Rz, Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply] <;>
-    first | exact Real.cos_sq_add_sin_sq θ | exact Real.sin_sq_add_cos_sq θ | ring
+  fin_cases i <;> fin_cases j <;> simp [Rz, Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply] <;> (try ring_nf) <;> (try simp [Real.sin_sq_add_cos_sq, Real.cos_sq_add_sin_sq])
 
 /-- Two dimensions: one first-order step `I + εJ` scales areas by `1 + ε²`. -/
 theorem det_step_2d (ε : ℝ) : (!![1, -ε; ε, 1] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 + ε ^ 2 := by
