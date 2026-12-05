@@ -117,7 +117,7 @@
 - [x] Decay product
 - [=] Deformation (engineering) — מכוסה בוויקיפדיה העברית: מעוות
 - [x] Diffuse sky radiation
-- [ ] Diffusion equation
+- [x] Diffusion equation
 - [ ] Discovery of nuclear fission
 - [ ] Dispersion (water waves)
 - [ ] Dispersive prism
