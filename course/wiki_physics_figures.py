@@ -15268,7 +15268,7 @@ def fcb_zitter():
 def nfc_cycle():
     f, ax = plt.subplots(figsize=(10.0, 4.2))
     boxes = [('mining &\nmilling', 0.5, 2.5, '~230 t U\n(as U3O8)'), ('conversion\nto UF6', 2.3, 2.5, '~230 t U'),
-             ('enrichment', 4.1, 2.5, '~170,000 SWU\n→ 24.6 t at 4.5%\n+ 205 t tails'), ('fuel\nfabrication', 5.9, 2.5, '24.6 t U\nin fuel'),
+             ('enrichment', 4.1, 2.5, '~170,000 SWU\n→ 24.6 t at 4.5%\n+ 202 t tails'), ('fuel\nfabrication', 5.9, 2.5, '24.6 t U\nin fuel'),
              ('reactor\n1 GWe-year', 7.7, 2.5, '45 GWd/t\n≈1.1 t fissioned'), ('spent-fuel\nstorage', 7.7, 0.6, 'cooling\nin pools, casks'),
              ('reprocessing', 5.0, 0.6, 'U and Pu\nrecycled (MOX)'), ('geological\ndisposal', 9.5, 0.6, 'final\nrepository')]
     pos = {}

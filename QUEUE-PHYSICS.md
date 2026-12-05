@@ -246,7 +246,7 @@
 - [x] Neutron radiation
 - [x] Nonlinear metamaterial
 - [x] Nonlinear partial differential equation
-- [ ] Nuclear fuel cycle information system
+- [x] Nuclear fuel cycle information system
 - [ ] Nuclear isomer
 - [ ] Nuclear magnetic resonance spectroscopy
 - [ ] Nuclear reaction
