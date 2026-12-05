@@ -73,6 +73,6 @@ axiom fd_meas_bar : (pm 37.2 7.2).mem fd_meas
 /-- Projected prediction `0.957 × [40.7, 40.9]` lies in [30.0, 44.4]. -/
 theorem frame_dragging_within_error_bar :
     (pm 37.2 7.2).lo < 0.957 * 40.7 ∧ 0.957 * 40.9 < (pm 37.2 7.2).hi := by
-  norm_num
+  simp only [pm]; norm_num
 
 end WikiPhysics.Gravitoelectromagnetism
