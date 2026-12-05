@@ -65,7 +65,8 @@ theorem bethe_excluded (x : ℝ) (hx : 2.88 < x) : ¬ (pm 2.2692 0.0005).mem x :
   unfold Bar.mem pm; intro h; linarith [h.2]
 
 theorem bethe_value : 2.88 < 2 / log 2 := by
-  rw [lt_div_iff₀ Real.log_two_pos]
+  have hp : 0 < log 2 := Real.log_pos (by norm_num)
+  rw [lt_div_iff₀ hp]
   have := Real.log_two_lt_d9
   norm_num at this ⊢; linarith
 
