@@ -5037,6 +5037,78 @@ def tex_aniso():
     save('TEX-3-anisotropy')
 
 
+# ===================================================================== Cyclotron radiation
+@fig('CYR-1-pattern')
+def cyr_pattern():
+    th = np.linspace(0, 2 * np.pi, 400)
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.1))
+    ax = axs[0]
+    t = np.linspace(0, 6 * np.pi, 600)
+    ax.plot(np.cos(t), 0.08 * t, color=BLUE, lw=1.2)
+    ax.annotate('', xy=(0, 2.0), xytext=(0, -0.3), arrowprops=dict(arrowstyle='->', color=INK, lw=1.5))
+    ax.text(0.08, 1.9, r'$\mathbf{B}$', fontsize=11)
+    ax.set_title('electron spirals around the field line', fontsize=9)
+    ax.set_xlim(-1.6, 1.6); ax.set_ylim(-0.4, 2.1); ax.set_aspect('equal'); ax.axis('off')
+    ax = axs[1]
+    r = 1 + np.cos(th) ** 2
+    ax.plot(r * np.sin(th), r * np.cos(th), color=RED, lw=2)
+    ax.annotate('', xy=(0, 2.4), xytext=(0, -2.4), arrowprops=dict(arrowstyle='->', color=INK, lw=1))
+    ax.text(0.1, 2.25, r'$\mathbf{B}$', fontsize=10)
+    ax.text(1.05, 0.15, 'circular orbit\n(edge-on)', fontsize=7.5)
+    ax.plot([-1, 1], [0, 0], color=BLUE, lw=2)
+    ax.set_title(r'radiated power per solid angle $\propto 1+\cos^2\theta$', fontsize=9)
+    ax.set_xlim(-2.4, 2.4); ax.set_ylim(-2.5, 2.5); ax.set_aspect('equal'); ax.axis('off')
+    f.tight_layout()
+    save('CYR-1-pattern')
+
+
+@fig('CYR-2-harmonics')
+def cyr_harm():
+    from math import factorial
+    n = np.arange(1, 7)
+    f, ax = plt.subplots(figsize=(5.4, 3.1))
+    w = 0.25
+    for k, (b, col) in enumerate([(0.1, BLUE), (0.3, GREEN), (0.6, RED)]):
+        P = np.array([(m + 1) * m ** (2 * m + 1) / factorial(2 * m + 1) * b ** (2 * m) for m in n])
+        ax.bar(n + (k - 1) * w, P / P[0], width=w, color=col, label=f'v/c = {b}')
+    ax.set_yscale('log'); ax.set_ylim(1e-12, 3)
+    ax.set_xlabel('harmonic number n (frequency n·ω_c)')
+    ax.set_ylabel('power relative to fundamental')
+    ax.set_title(r'harmonics grow with speed: $P_n/P_1 \sim \beta^{2(n-1)}$ (leading order)', fontsize=9)
+    ax.legend(fontsize=8, loc='lower left')
+    save('CYR-2-harmonics')
+
+
+@fig('CYR-3-decay')
+def cyr_decay():
+    t = np.linspace(0, 6, 400)
+    f, ax = plt.subplots(figsize=(5.2, 3.1))
+    for B, col in [(1, BLUE), (2, GREEN), (5, RED)]:
+        tau = 2.58 / B ** 2
+        ax.plot(t, np.exp(-t / tau), color=col, lw=2, label=f'B = {B} T, τ = {tau:.2f} s')
+    ax.set_xlabel('time (s)')
+    ax.set_ylabel(r'perpendicular energy / initial')
+    ax.set_title('radiative cooling of an electron: τ ≈ 2.58 s / B²[T]', fontsize=9)
+    ax.legend(fontsize=8)
+    save('CYR-3-decay')
+
+
+@fig('CYR-4-cres')
+def cyr_cres():
+    K = np.linspace(17.0, 18.8, 300)   # keV
+    me = 510.99895
+    f0 = 27.99249   # GHz per tesla
+    fr = f0 / (1 + K / me)
+    f_, ax = plt.subplots(figsize=(5.2, 3.1))
+    ax.plot(K, fr, color=BLUE, lw=2)
+    ax.axvline(18.574, color=RED, ls='--', lw=1)
+    ax.text(18.55, 27.06, 'tritium endpoint\n18.57 keV', color=RED, fontsize=8, ha='right')
+    ax.set_xlabel('electron kinetic energy (keV)')
+    ax.set_ylabel('cyclotron frequency at 1 T (GHz)')
+    ax.set_title(r'$f = eB/(2\pi\gamma m_e)$: frequency measures energy', fontsize=9)
+    save('CYR-4-cres')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
