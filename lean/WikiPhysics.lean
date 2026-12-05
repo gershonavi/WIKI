@@ -144,6 +144,7 @@ import WikiPhysics.LuminousIntensity
 import WikiPhysics.MacroscopicScale
 import WikiPhysics.MagneticFlux
 import WikiPhysics.MagneticFluxQuantum
+import WikiPhysics.MagneticResonance
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

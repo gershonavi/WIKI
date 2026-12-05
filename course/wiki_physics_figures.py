@@ -13205,6 +13205,47 @@ def mfq_vortex():
     save('MFQ-2-vortex')
 
 
+@fig('MRS-1-rabi')
+def mrs_rabi():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    t = np.linspace(0, 4 * np.pi, 400)  # in units of 1/Omega
+    for d, col in ((0, BLUE), (1, GREEN), (2, RED)):
+        W = np.sqrt(1 + d ** 2)
+        ax.plot(t / np.pi, 1 / W ** 2 * np.sin(W * t / 2) ** 2, color=col, lw=2, label=f'detuning Δ = {d} Ω')
+    ax.axvline(1, color=GREY, ls=':', lw=1); ax.text(1.05, 0.9, 'π pulse', fontsize=7)
+    ax.set_xlabel(r'pulse length $\Omega t/\pi$'); ax.set_ylabel('probability of a spin flip')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('Rabi oscillations', fontsize=9)
+    ax = axs[1]
+    d = np.linspace(-6, 6, 400)
+    ax.plot(d, 1 / (1 + d ** 2), color=INK, lw=2, label=r'maximum flip probability $\Omega^2/(\Omega^2+\Delta^2)$')
+    ax.plot(d, np.sin(np.pi / 2 * np.sqrt(1 + d ** 2)) ** 2 / (1 + d ** 2), color=BLUE, lw=1.5, ls='--',
+            label='after a π pulse')
+    ax.set_xlabel(r'detuning $(\omega-\omega_0)/\Omega$'); ax.set_ylabel('probability')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('the resonance line: width set by Ω', fontsize=9)
+    f.tight_layout()
+    save('MRS-1-rabi')
+
+
+@fig('MRS-2-larmor')
+def mrs_larmor():
+    f, ax = plt.subplots(figsize=(7.5, 3.6))
+    B = np.logspace(-5, 1.5, 200)
+    for g, lab, col in ((28024.95, 'electron (EPR)', RED), (42.577, r'$^1$H proton (NMR, MRI)', BLUE),
+                        (10.708, r'$^{13}$C', GREEN), (4.316, r'$^{15}$N (|γ|)', ORANGE)):
+        ax.loglog(B, g * B * 1e6, color=col, lw=2, label=lab)
+    ax.plot(1.5, 42.577 * 1.5e6, 'o', color=INK); ax.text(1.8, 42.577 * 1.5e6 * 0.5, 'MRI 1.5 T: 64 MHz', fontsize=7)
+    ax.plot(0.35, 28024.95 * 0.35e6, 'o', color=INK); ax.text(0.03, 28024.95 * 0.35e6 * 1.6, 'X-band EPR 0.35 T: 9.8 GHz', fontsize=7)
+    ax.plot(5e-5, 42.577 * 5e-5 * 1e6, 'o', color=INK); ax.text(6e-5, 42.577 * 5e-5 * 1e6 * 0.35, "Earth's field: 2.1 kHz", fontsize=7)
+    ax.set_xlabel('magnetic field B (T)'); ax.set_ylabel('resonance frequency (Hz)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'Larmor frequency $f = (\gamma/2\pi)\,B$', fontsize=9)
+    f.tight_layout()
+    save('MRS-2-larmor')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
