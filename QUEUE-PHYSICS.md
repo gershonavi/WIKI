@@ -249,7 +249,7 @@
 - [x] Nuclear fuel cycle information system
 - [x] Nuclear isomer
 - [x] Nuclear magnetic resonance spectroscopy
-- [ ] Nuclear reaction
+- [x] Nuclear reaction
 - [ ] Nuclear structure
 - [ ] Observable
 - [ ] Observational cosmology
