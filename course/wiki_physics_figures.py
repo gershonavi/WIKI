@@ -4085,6 +4085,88 @@ def cwg_reaction():
     save('CWG-3-reaction')
 
 
+# ===================================================================== Computational fluid dynamics
+@fig('CFD-1-hierarchy')
+def cfd_hier():
+    ax = blank(6.8, 3.6)
+    boxes = {'NS': (0, 2.2, 'compressible\nNavier–Stokes'), 'INS': (-2.6, 1.0, 'incompressible\nNavier–Stokes'),
+             'EU': (0, 1.0, 'Euler\n(no viscosity)'), 'RANS': (2.6, 1.0, 'RANS / LES\n(turbulence models)'),
+             'ST': (-3.4, -0.3, 'Stokes\n(Re ≪ 1)'), 'BL': (-1.7, -0.3, 'boundary\nlayer'),
+             'FP': (0, -0.3, 'full potential\n(no vorticity)'), 'LEE': (1.8, -0.3, 'linearized Euler\n(acoustics)'),
+             'LP': (0, -1.5, 'linear potential\n(panel methods)'), 'WE': (1.8, -1.5, 'wave\nequation')}
+    for k, (x, y, lab) in boxes.items():
+        ax.add_patch(Rectangle((x - 0.75, y - 0.32), 1.5, 0.64, fc='#eef3f8', ec=INK))
+        ax.text(x, y, lab, ha='center', va='center', fontsize=7)
+    for a, b in [('NS', 'INS'), ('NS', 'EU'), ('NS', 'RANS'), ('INS', 'ST'), ('INS', 'BL'), ('EU', 'FP'),
+                 ('EU', 'LEE'), ('FP', 'LP'), ('LEE', 'WE')]:
+        xa, ya, _ = boxes[a]; xb, yb, _ = boxes[b]
+        ax.annotate('', xy=(xb, yb + 0.33), xytext=(xa, ya - 0.33), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.text(3.6, 2.2, 'more physics,\nmore cost', fontsize=7.5, color=RED, ha='center')
+    ax.text(3.6, -1.5, 'simpler,\ncheaper', fontsize=7.5, color=GREEN, ha='center')
+    ax.set_xlim(-4.4, 4.4)
+    ax.set_ylim(-2.0, 2.7)
+    save('CFD-1-hierarchy')
+
+
+@fig('CFD-2-advection')
+def cfd_adv():
+    N, L = 200, 1.0
+    dx = L / N
+    x = np.arange(N) * dx
+    u0 = np.where((x > 0.1) & (x < 0.3), 1.0, 0.0)
+    nu = 0.5
+    steps = int(0.5 / (nu * dx))
+    up = u0.copy(); lw = u0.copy()
+    for _ in range(steps):
+        up = up - nu * (up - np.roll(up, 1))
+        lw = lw - 0.5 * nu * (np.roll(lw, -1) - np.roll(lw, 1)) + 0.5 * nu ** 2 * (np.roll(lw, -1) - 2 * lw + np.roll(lw, 1))
+    exact = np.roll(u0, int(round(0.5 / dx)))
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(x, exact, color=INK, lw=1.5, label='exact (shifted pulse)')
+    ax.plot(x, up, color=BLUE, lw=1.8, label='first-order upwind: smeared')
+    ax.plot(x, lw, color=RED, lw=1.2, label='Lax–Wendroff: oscillations')
+    ax.set_xlabel('x')
+    ax.set_ylabel('u')
+    ax.set_title(r'advection $u_t + a u_x = 0$, Courant number 0.5', fontsize=9)
+    ax.legend(fontsize=7.5)
+    save('CFD-2-advection')
+
+
+@fig('CFD-3-stability')
+def cfd_stab():
+    N = 41
+    x = np.linspace(0, 1, N)
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 2.9))
+    for ax, r, col in [(axs[0], 0.45, BLUE), (axs[1], 0.55, RED)]:
+        u = np.sin(np.pi * x) + 1e-4 * np.sin(39 * np.pi * x)
+        for step in range(51):
+            if step in (0, 25, 50):
+                ax.plot(x, u, color=col, lw=1, alpha=0.4 + 0.3 * (step // 25), label=f'step {step}')
+            u[1:-1] = u[1:-1] + r * (u[2:] - 2 * u[1:-1] + u[:-2])
+        ax.set_title(f'r = αΔt/Δx² = {r}: ' + ('stable' if r <= 0.5 else 'unstable'), fontsize=9)
+        ax.set_xlabel('x')
+        ax.set_ylim(-1.2, 1.2)
+    axs[0].set_ylabel('temperature')
+    axs[1].legend(fontsize=7)
+    f.tight_layout()
+    save('CFD-3-stability')
+
+
+@fig('CFD-4-dns')
+def cfd_dns():
+    Re = np.logspace(3, 9, 50)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.loglog(Re, Re ** 2.25, color=BLUE, lw=2, label=r'grid points $\sim Re^{9/4}$')
+    ax.loglog(Re, Re ** 3, color=RED, lw=2, label=r'total work $\sim Re^3$')
+    for r_, lab in [(1e4, 'pipe flow'), (1e6, 'car'), (1e8, 'airliner wing')]:
+        ax.axvline(r_, color=GREY, ls=':', lw=0.8)
+        ax.text(r_ * 1.2, 1e5, lab, fontsize=8, rotation=90, color=GREY)
+    ax.set_xlabel('Reynolds number')
+    ax.set_ylabel('cost of direct numerical simulation')
+    ax.legend(fontsize=8)
+    save('CFD-4-dns')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

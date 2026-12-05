@@ -32,6 +32,7 @@ import WikiPhysics.Chirality
 import WikiPhysics.ClassicalLimit
 import WikiPhysics.ClosedSystem
 import WikiPhysics.CockcroftWalton
+import WikiPhysics.CFD
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
