@@ -13246,6 +13246,60 @@ def mrs_larmor():
     save('MRS-2-larmor')
 
 
+@fig('MSC-1-zener')
+def msc_zener():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    p = np.logspace(19, 21.3, 200)
+    for x, col in ((0.025, GREEN), (0.05, BLUE), (0.10, RED)):
+        Tc = 110 * (x / 0.05) * (p / 3.5e20) ** (1 / 3)
+        ax.semilogx(p, Tc, color=col, lw=2, label=f'x = {x:.3f}')
+    ax.plot(3.5e20, 110, 'o', color=INK); ax.text(4.2e20, 95, '(Ga,Mn)As, x = 5 %:\n110 K', fontsize=7)
+    ax.axhline(300, color=GREY, ls=':', lw=1); ax.text(1.2e19, 305, 'room temperature', fontsize=7)
+    ax.set_xlabel(r'hole concentration p (cm$^{-3}$)'); ax.set_ylabel('Curie temperature (K)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'Zener mean-field scaling: $T_C \propto x\,p^{1/3}$', fontsize=9)
+    ax = axs[1]
+    yrs = [1996, 1998, 2002, 2004, 2008, 2011]
+    tcs = [60, 110, 150, 173, 185, 200]
+    ax.plot(yrs, tcs, 'o-', color=BLUE, lw=2)
+    ax.axhline(300, color=GREY, ls=':', lw=1); ax.text(1996.2, 285, 'room temperature', fontsize=7)
+    ax.set_xticks([1996, 2000, 2004, 2008, 2012])
+    ax.set_ylim(0, 320); ax.set_xlabel('year'); ax.set_ylabel('record Curie temperature (K)')
+    ax.set_title('(Ga,Mn)As record Curie temperature (approximate)', fontsize=9)
+    f.tight_layout()
+    save('MSC-1-zener')
+
+
+@fig('MSC-2-spin')
+def msc_spin():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    E = np.linspace(0, 1, 200)
+    Ef = E[E <= 0.25]
+    ax.fill_betweenx(Ef, 0, -np.sqrt(Ef), color=BLUE, alpha=0.4)
+    ax.text(-0.45, 0.1, 'filled', fontsize=7, color=BLUE)
+    ax.plot(-np.sqrt(E), E, color=BLUE, lw=2); ax.plot(np.sqrt(E), E + 0.35, color=RED, lw=2)
+    ax.axhline(0.25, color=INK, ls='--', lw=1); ax.text(0.55, 0.27, 'Fermi level', fontsize=7)
+    ax.text(-0.95, 1.1, 'spin ↑ band', fontsize=8, color=BLUE); ax.text(0.45, 1.25, 'spin ↓ band', fontsize=8, color=RED)
+    ax.annotate('', xy=(0.05, 0.35), xytext=(0.05, 0.0), arrowprops=dict(arrowstyle='<->', lw=0.8))
+    ax.text(0.08, 0.13, 'exchange\nsplitting', fontsize=7)
+    ax.axvline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('density of states'); ax.set_ylabel('energy (arb.)'); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title('only spin-↑ carriers below the Fermi level: P = 100 %', fontsize=9)
+    ax = axs[1]
+    P = np.linspace(0.05, 0.95, 200)
+    ax.plot(P * 100, 2 * P ** 2 / (1 - P ** 2) * 100, color=INK, lw=2, label=r'Jullière: $2P^2/(1-P^2)$')
+    ax.plot(50, 2 * 0.25 / 0.75 * 100, 'o', color=BLUE); ax.text(52, 50, 'iron-like, P = 50 %: 67 %', fontsize=7)
+    ax.plot(90, 2 * 0.81 / 0.19 * 100, 'o', color=RED); ax.text(55, 900, 'P = 90 %: 850 %', fontsize=7)
+    ax.set_yscale('log'); ax.set_xlabel('spin polarization of both electrodes P (%)')
+    ax.set_ylabel('tunnel magnetoresistance (%)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('why near-total polarization matters', fontsize=9)
+    f.tight_layout()
+    save('MSC-2-spin')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
