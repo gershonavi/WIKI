@@ -13695,6 +13695,102 @@ def mre_tacoma():
     save('MRE-4-tacoma')
 
 
+
+@fig('MSP-1-scales')
+def msp_scales():
+    f, ax = plt.subplots(figsize=(9.0, 3.6))
+    ax.set_xscale('log'); ax.set_xlim(1e-10, 1e-3); ax.set_ylim(0, 7)
+    ax.axvspan(1e-8, 1e-6, color=GREEN, alpha=0.12)
+    ax.text(1e-7, 6.55, 'typical mesoscopic range (10 nm – 1 μm)', ha='center', fontsize=8, color=GREEN)
+    items = [
+        (6.0, [(1e-10, 3e-10)], 'atom', INK),
+        (5.2, [(1e-7, 1e-7)], 'virus ~100 nm', INK),
+        (5.2, [(1e-6, 1e-6)], 'bacterium ~1 μm', INK),
+        (4.2, [(5e-10, 5e-10)], 'Fermi wavelength, copper', BLUE),
+        (4.2, [(4e-8, 4e-8)], 'Fermi wavelength, GaAs 2DEG', BLUE),
+        (3.2, [(4e-8, 4e-8)], 'mean free path, Cu 300 K', RED),
+        (3.2, [(1e-5, 1e-4)], 'mean free path, GaAs 2DEG at 4 K', RED),
+        (2.2, [(1e-6, 1e-5)], 'phase-coherence length at ~1 K', ORANGE),
+        (1.2, [(1e-8, 3e-8)], 'smallest transistor features', GREY),
+    ]
+    for y, spans, lab, col in items:
+        for a, b in spans:
+            if a == b:
+                ax.plot([a], [y], 'o', color=col, ms=6)
+            else:
+                ax.plot([a, b], [y, y], color=col, lw=6, solid_capstyle='butt')
+            ax.text(b * 1.5, y, lab, va='center', fontsize=7.5, color=col)
+    ax.set_yticks([]); ax.set_xlabel('length (m)')
+    ax.set_title('length scales: mesoscopic = smaller than the coherence length, larger than an atom', fontsize=9)
+    f.tight_layout()
+    save('MSP-1-scales')
+
+
+@fig('MSP-2-qpc')
+def msp_qpc():
+    f, ax = plt.subplots(figsize=(7.5, 3.6))
+    Vg = np.linspace(-2.2, -0.4, 600)
+    E = (Vg + 2.1) * 4.2
+    for w, col, lab in ((0.35, RED, 'T ≈ 15 K'), (0.09, ORANGE, 'T ≈ 4 K'), (0.025, BLUE, 'T ≈ 0.6 K')):
+        G = np.zeros_like(E)
+        for n in range(9):
+            G += 1 / (1 + np.exp(-(E - (n + 0.5)) / w))
+        ax.plot(Vg, G, color=col, lw=2, label=lab)
+    for n in range(1, 8):
+        ax.axhline(n, color=GREY, lw=0.6, ls=':')
+    ax.set_xlabel('gate voltage (V)  — less negative = wider constriction')
+    ax.set_ylabel(r'conductance $G\,/\,(2e^2/h)$')
+    ax.legend(fontsize=8, frameon=False, loc='upper left')
+    ax.set_title('quantum point contact: conductance rises in steps of 2e²/h', fontsize=9)
+    f.tight_layout()
+    save('MSP-2-qpc')
+
+
+@fig('MSP-3-confinement')
+def msp_conf():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    ax = axs[0]
+    L = np.logspace(-9, -6, 300)
+    hbar = 1.054571817e-34; me = 9.1093837e-31; q = 1.602176634e-19
+    for mrel, col, lab in ((1.0, BLUE, 'free-electron mass'), (0.067, RED, 'GaAs conduction electron')):
+        E1 = np.pi ** 2 * hbar ** 2 / (2 * mrel * me * L ** 2) / q * 1000
+        ax.plot(L * 1e9, E1, color=col, lw=2, label=lab)
+    for T, ls in ((300, '--'), (4.2, ':')):
+        ax.axhline(8.617e-2 * T, color=GREY, ls=ls, lw=1)
+        ax.text(1.1, 8.617e-2 * T * 1.2, f'$k_BT$ at {T} K', fontsize=7, color=GREY)
+    ax.set_xscale('log'); ax.set_yscale('log')
+    ax.set_xlabel('box size L (nm)'); ax.set_ylabel(r'$E_1=\pi^2\hbar^2/2mL^2$ (meV)')
+    ax.legend(fontsize=7.5, frameon=False); ax.set_title('confinement energy vs thermal energy', fontsize=9)
+    ax = axs[1]
+    n = np.arange(3, 4000)
+    frac = 1 - ((n - 2) / n) ** 3
+    ax.plot(n * 0.256, frac * 100, color=GREEN, lw=2)
+    ax.set_xscale('log'); ax.set_yscale('log')
+    ax.set_xlabel('cube edge (nm), copper-like lattice 0.256 nm'); ax.set_ylabel('atoms on the surface (%)')
+    ax.axvline(1000, color=GREY, ls=':', lw=1); ax.text(1100, 30, '1 μm', fontsize=7, color=GREY)
+    ax.set_title('surface fraction 1 − (1 − 2/n)³', fontsize=9)
+    f.tight_layout()
+    save('MSP-3-confinement')
+
+
+@fig('MSP-4-coulomb')
+def msp_coulomb():
+    f, ax = plt.subplots(figsize=(7.5, 3.4))
+    ng = np.linspace(0, 4, 1200)
+    for t, col, lab in ((0.02, BLUE, r'$k_BT = 0.02\,E_C$'), (0.1, ORANGE, r'$k_BT = 0.1\,E_C$'), (0.5, RED, r'$k_BT = 0.5\,E_C$')):
+        G = np.zeros_like(ng)
+        for N in range(5):
+            d = (ng - (N + 0.5)) * 2
+            G += 1 / np.cosh(d / (2 * t)) ** 2
+        G = G / G.max()
+        ax.plot(ng, G, color=col, lw=2, label=lab)
+    ax.set_xlabel(r'gate charge $C_g V_g / e$'); ax.set_ylabel('conductance (normalised)')
+    ax.legend(fontsize=8, frameon=False, loc='upper right', bbox_to_anchor=(1.0, 1.18), ncol=3)
+    ax.set_title('Coulomb blockade: one electron at a time', fontsize=9, pad=24)
+    f.tight_layout()
+    save('MSP-4-coulomb')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

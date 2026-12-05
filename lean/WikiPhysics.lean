@@ -152,6 +152,7 @@ import WikiPhysics.MathGeneralRelativity
 import WikiPhysics.MaxwellBoltzmannStatistics
 import WikiPhysics.MeasurementQuantumMechanics
 import WikiPhysics.MechanicalResonance
+import WikiPhysics.MesoscopicPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
