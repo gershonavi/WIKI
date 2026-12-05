@@ -27,8 +27,7 @@ open WikiPhysics
 `−(E − μN)/(kT)`. -/
 theorem reservoir_expansion (S0 E N T μ k : ℝ) (hT : T ≠ 0) (hk : k ≠ 0) :
     (S0 - E * (1 / T) - N * (-μ / T)) / k = S0 / k - (E - μ * N) / (k * T) := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-! ## Fermions -/
 
