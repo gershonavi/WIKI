@@ -99,7 +99,7 @@
 - [x] Classical limit
 - [x] Classical unified field theories
 - [x] Closed system
-- [ ] Cockcroft–Walton generator
+- [x] Cockcroft–Walton generator
 - [ ] Computational fluid dynamics
 - [ ] Conformal field theory
 - [ ] Constant of motion
