@@ -120,7 +120,7 @@
 - [x] Diffusion equation
 - [x] Discovery of nuclear fission
 - [x] Dispersion (water waves)
-- [ ] Dispersive prism
+- [x] Dispersive prism
 - [ ] Distance modulus
 - [ ] Doppler cooling
 - [ ] Ductility
