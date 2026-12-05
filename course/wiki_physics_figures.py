@@ -11708,6 +11708,71 @@ def ill_laws():
     save('ILL-2-laws')
 
 
+# ---------- Impact (mechanics) ----------
+def _imp_hertz(v=1.0, R=0.0125, E=210e9, nu=0.3, rho=7850.0):
+    m = rho * 4 / 3 * np.pi * R ** 3
+    ms = m / 2; Rs = R / 2; Es = E / (2 * (1 - nu ** 2))
+    k = 4 / 3 * Es * np.sqrt(Rs)
+    dt = 1e-8; x, u, t = 0.0, v, 0.0
+    T, F = [0.0], [0.0]
+    while True:
+        a = -k * max(x, 0) ** 1.5 / ms
+        u += a * dt; x += u * dt; t += dt
+        if x <= 0 and t > 1e-6:
+            break
+        T.append(t); F.append(k * max(x, 0) ** 1.5)
+    return np.array(T), np.array(F), ms
+
+
+@fig('IMP-1-hertz')
+def imp_hertz():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    for v, col in ((0.5, BLUE), (1.0, INK), (2.0, RED)):
+        T, F, ms = _imp_hertz(v)
+        ax.plot(T * 1e6, F, color=col, lw=1.8, label=f'{v} m/s: {T[-1] * 1e6:.0f} $\\mu$s, peak {F.max():.0f} N')
+    ax.set_xlabel(r'time ($\mu$s)'); ax.set_ylabel('contact force (N)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('two 25 mm steel balls (Hertz contact, $F=k\\delta^{3/2}$)', fontsize=9)
+    ax = axs[1]
+    T, F, ms = _imp_hertz(1.0)
+    J = np.trapezoid(F, T)
+    ax.plot(T * 1e3, F, color=INK, lw=1.8, label=f'steel on steel: impulse {J * 1e3:.1f} mN s')
+    for tc, col, lab in ((2e-3, BLUE, 'padded, 2 ms'), (10e-3, GREEN, 'soft cushion, 10 ms')):
+        tt = np.linspace(0, tc, 300)
+        Fp = J * np.pi / (2 * tc) * np.sin(np.pi * tt / tc)
+        ax.plot(tt * 1e3, Fp, color=col, lw=1.8, label=f'{lab}: peak {Fp.max():.0f} N')
+    ax.set_xscale('symlog', linthresh=0.05); ax.set_yscale('log'); ax.set_ylim(1, 3e3)
+    ax.set_xlabel('time (ms)'); ax.set_ylabel('force (N)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('same impulse, longer contact: smaller force', fontsize=9)
+    f.tight_layout()
+    save('IMP-1-hertz')
+
+
+@fig('IMP-2-energy')
+def imp_energy():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    e = np.linspace(0, 1, 200)
+    ax.plot(e, 1 - e ** 2, color=INK, lw=2)
+    for nm, ee in (('clay / car crash', 0.05), ('tennis ball', 0.75), ('steel balls', 0.95), ('superball', 0.9)):
+        ax.plot(ee, 1 - ee ** 2, 'o', color=RED, ms=4); ax.text(ee + 0.02, 1 - ee ** 2 + 0.03, nm, fontsize=7)
+    ax.set_xlabel('coefficient of restitution $e$'); ax.set_ylabel(r'$\Delta K\,/\,\frac{1}{2}\mu u_{rel}^2$')
+    ax.set_title(r'kinetic energy lost: $\Delta K=\frac{1}{2}\mu(1-e^2)u_{rel}^2$', fontsize=9)
+    ax = axs[1]
+    s = np.linspace(0.2, 1.5, 200)
+    for vk, col in ((30, GREEN), (50, BLUE), (80, RED)):
+        v = vk / 3.6
+        ax.plot(s, v ** 2 / (2 * s) / 9.80665, color=col, lw=1.8, label=f'{vk} km/h')
+    ax.axhline(20, color=GREY, lw=0.8, ls=':'); ax.text(1.0, 21, 'about 20 g: serious injury risk rises', fontsize=7)
+    ax.set_xlabel('crumple distance (m)'); ax.set_ylabel('mean deceleration (g)'); ax.set_ylim(0, 80)
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(r'constant deceleration: $a=v^2/2s$', fontsize=9)
+    f.tight_layout()
+    save('IMP-2-energy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
