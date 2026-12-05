@@ -68,7 +68,7 @@ theorem box_mean : (1 / 2 : ℝ) * 1 + 1 / 2 * 4 = 5 / 2 := by norm_num
 theorem box_spread : ((1 / 2 : ℝ) * 1 + 1 / 2 * 16) - (5 / 2) ^ 2 = (3 / 2) ^ 2 := by norm_num
 
 /-- Hydrogen 1S–2S: eigenvalue difference of the Hamiltonian. -/
-def bohr : ℝ := 0.75 * 3289841960250800 * (183615267343 / 183715267343)
+noncomputable def bohr : ℝ := 0.75 * 3289841960250800 * (183615267343 / 183715267343)
 
 axiom f1S2S : ℝ
 axiom f1S2S_bar : (pm 2466061413187035 10).mem f1S2S
