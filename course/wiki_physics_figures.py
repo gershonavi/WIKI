@@ -7370,6 +7370,105 @@ def est_gibbs():
     save('EST-4-gibbs')
 
 
+@fig('EAT-1-ehrenfest')
+def eat_ehrenfest():
+    rng = np.random.default_rng(11)
+    f, ax = plt.subplots(figsize=(6.4, 3.4))
+    for N, col in [(10, ORANGE), (100, BLUE), (1000, INK)]:
+        steps = 6 * N
+        left = N; tr = [left / N]
+        for _ in range(steps):
+            if rng.random() < left / N:
+                left -= 1
+            else:
+                left += 1
+            tr.append(left / N)
+        ax.plot(np.arange(steps + 1) / N, tr, color=col, lw=1.1, label=f'N = {N}')
+    tt = np.linspace(0, 6, 200)
+    ax.plot(tt, 0.5 + 0.5 * np.exp(-2 * tt), color=RED, ls='--', lw=1.2, label='mean: ½ + ½e^{−2t/N}')
+    ax.set_xlabel('time (moves per particle)'); ax.set_ylabel('fraction in the left half')
+    ax.legend(fontsize=7, frameon=False); ax.set_ylim(0, 1.05)
+    ax.set_title('Ehrenfest urn: every move is reversible, yet large systems relax and stay relaxed', fontsize=8)
+    save('EAT-1-ehrenfest')
+
+
+@fig('EAT-2-kac')
+def eat_kac():
+    rng = np.random.default_rng(5)
+    n, m = 500, 51
+    markers = np.zeros(n, bool); markers[rng.choice(n, m, replace=False)] = True
+    c = np.ones(n, bool)
+    T = 2 * n + 60
+    frac = []
+    for t in range(T + 1):
+        frac.append(c.mean())
+        c = np.roll(c ^ markers, 1)
+    tt = np.arange(T + 1)
+    mu = m / n
+    f, ax = plt.subplots(figsize=(6.4, 3.2))
+    ax.plot(tt, frac, color=BLUE, lw=1, label='Kac ring, 500 sites, 51 markers')
+    ax.plot(tt[:n], 0.5 + 0.5 * (1 - 2 * mu) ** tt[:n], color=RED, ls='--', lw=1.2, label='Boltzmann-style prediction ½ + ½(1−2μ)^t')
+    ax.axvline(n, color=GREY, ls=':', lw=1); ax.axvline(2 * n, color=GREY, ls=':', lw=1)
+    ax.text(n + 8, 0.08, 't = N: every colour\nflipped (51 markers, odd)', fontsize=6.5)
+    ax.text(2 * n - 200, 0.92, 't = 2N: exact\nrecurrence →', fontsize=6.5)
+    ax.set_xlabel('time step'); ax.set_ylabel('fraction of white balls')
+    ax.legend(fontsize=6.5, frameon=False, loc='upper center', ncol=1); ax.set_ylim(-0.05, 1.35)
+    ax.set_title('reversible, deterministic dynamics: relaxation, then recurrence', fontsize=8)
+    save('EAT-2-kac')
+
+
+@fig('EAT-3-baker')
+def eat_baker():
+    rng = np.random.default_rng(2)
+    pts = rng.uniform(0, 0.25, (20000, 2)) + np.array([0.05, 0.05])
+    def baker(p):
+        x, y = p[:, 0], p[:, 1]
+        left = x < 0.5
+        xn = np.where(left, 2 * x, 2 * x - 1)
+        yn = np.where(left, y / 2, y / 2 + 0.5)
+        return np.c_[xn, yn]
+    def cg_entropy(p, g=16):
+        H, _, _ = np.histogram2d(p[:, 0], p[:, 1], bins=g, range=[[0, 1], [0, 1]])
+        q = H.ravel() / H.sum(); q = q[q > 0]
+        return -(q * np.log(q)).sum()
+    f = plt.figure(figsize=(6.4, 5.0))
+    gs = f.add_gridspec(2, 4, height_ratios=[1, 1.4])
+    snaps = {0: None, 2: None, 4: None, 6: None}
+    P = pts.copy(); S = []
+    for t in range(13):
+        if t in snaps: snaps[t] = P.copy()
+        S.append(cg_entropy(P)); P = baker(P)
+    for i, t in enumerate(snaps):
+        ax = f.add_subplot(gs[0, i]); ax.scatter(snaps[t][:, 0], snaps[t][:, 1], s=0.05, color=BLUE)
+        ax.set_xlim(0, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.set_yticks([]); ax.set_aspect('equal')
+        for sp in ax.spines.values(): sp.set_visible(True)
+        ax.set_title(f'n = {t}', fontsize=8)
+    ax = f.add_subplot(gs[1, :])
+    ax.plot(range(13), S, 'o-', color=RED, ms=3, label='coarse-grained entropy (16×16 cells)')
+    ax.axhline(np.log(256), color=GREY, ls=':', lw=1); ax.text(0.2, np.log(256) + 0.08, 'ln 256 (uniform over all cells)', fontsize=7)
+    ax.axhline(np.log(16), color=INK, ls='--', lw=1); ax.text(6, np.log(16) + 0.08, 'fine-grained: ln 16, constant (area preserved)', fontsize=7)
+    ax.set_xlabel("iteration of the baker's map"); ax.set_ylabel('entropy (nats)')
+    ax.legend(fontsize=7, frameon=False, loc='center right'); ax.set_ylim(2.5, 6)
+    f.suptitle("the baker's map is reversible and area-preserving, but coarse-grained entropy rises", fontsize=8)
+    f.tight_layout()
+    save('EAT-3-baker')
+
+
+@fig('EAT-4-waiting')
+def eat_waiting():
+    N = np.arange(1, 201)
+    tau = 1e-10
+    tw = tau * 2.0 ** N
+    f, ax = plt.subplots(figsize=(6.2, 3.2))
+    ax.semilogy(N, tw, color=BLUE, lw=2, label='mean waiting time ≈ τ·2^N (τ = 0.1 ns)')
+    for v, lab in [(1, '1 s'), (3.156e7, '1 year'), (4.35e17, 'age of the universe')]:
+        ax.axhline(v, color=GREY, ls=':', lw=1); ax.text(2, v * 2, lab, fontsize=7)
+    ax.set_xlabel('number of molecules N'); ax.set_ylabel('time until all are on one side (s)')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('spontaneous "un-mixing": common for N = 10, never seen for N ≳ 100', fontsize=8)
+    save('EAT-4-waiting')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

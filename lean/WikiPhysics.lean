@@ -70,6 +70,7 @@ import WikiPhysics.EntropyClassical
 import WikiPhysics.EntropyDispersal
 import WikiPhysics.EntropyOrder
 import WikiPhysics.EntropyStatistical
+import WikiPhysics.EntropyArrow
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
