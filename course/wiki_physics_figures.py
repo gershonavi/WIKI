@@ -3782,6 +3782,72 @@ def chm_quartz():
     save('CHM-3-quartz')
 
 
+# ===================================================================== Chirality (general)
+@fig('CHI-1-tetromino')
+def chi_tetro():
+    ax = blank(6.0, 2.6)
+    shapes = {'S': [(1, 0), (2, 0), (0, 1), (1, 1)], 'L': [(0, 0), (1, 0), (2, 0), (2, 1)]}
+    x0 = 0
+    for name, cells in shapes.items():
+        for mirror, col in [(False, BLUE), (True, RED)]:
+            for (cx, cy) in cells:
+                xx = (2 - cx) if mirror else cx
+                ax.add_patch(Rectangle((x0 + xx * 0.5, cy * 0.5), 0.48, 0.48, fc=col, alpha=0.8))
+            x0 += 1.9
+        ax.plot([x0 - 2.08, x0 - 2.08], [-0.2, 1.2], color=GREY, ls='--', lw=1)
+        x0 += 0.6
+    ax.text(0.7, -0.45, 'S and its mirror image Z', fontsize=8.5)
+    ax.text(5.1, -0.45, 'L and its mirror image J', fontsize=8.5)
+    ax.text(3.0, 1.45, 'no rotation within the plane turns blue into red', ha='center', fontsize=8.5)
+    ax.set_xlim(-0.3, 8.6)
+    ax.set_ylim(-0.7, 1.7)
+    save('CHI-1-tetromino')
+
+
+@fig('CHI-2-molecule')
+def chi_mol():
+    ax = blank(5.8, 3.0)
+    subs = [((0, 1.0), RED, 'a'), ((-0.85, -0.45), GREEN, 'b'), ((0.85, -0.45), ORANGE, 'c'), ((0.25, -0.15), BLUE, 'd')]
+    for cx, sgn in [(-1.6, 1), (1.6, -1)]:
+        for (dx, dy), col, lab in subs:
+            ax.plot([cx, cx + sgn * dx], [0, dy], color=INK, lw=3 if lab == 'd' else 1.5)
+            ax.add_patch(Circle((cx + sgn * dx, dy), 0.22, fc=col, ec=INK))
+            ax.text(cx + sgn * dx, dy, lab, ha='center', va='center', fontsize=8, color='white')
+        ax.add_patch(Circle((cx, 0), 0.18, fc=INK))
+    ax.plot([0, 0], [-1.2, 1.4], color=GREY, ls='--')
+    ax.text(0.05, 1.3, 'mirror', fontsize=8, color=GREY)
+    ax.text(-1.6, -1.25, 'one enantiomer', ha='center', fontsize=8.5)
+    ax.text(1.6, -1.25, 'the other', ha='center', fontsize=8.5)
+    ax.text(0, -1.6, 'a carbon atom with four different groups (d points toward the viewer)', ha='center', fontsize=8)
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-1.8, 1.6)
+    save('CHI-2-molecule')
+
+
+@fig('CHI-3-pion')
+def chi_pion():
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 2.8), gridspec_kw={'width_ratios': [1.1, 1]})
+    ax = axs[0]
+    ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-2.4, 2.4); ax.set_ylim(-1.2, 1.4)
+    ax.add_patch(Circle((0, 0), 0.2, fc=GREY))
+    ax.text(0, -0.45, 'π⁺ (spin 0)', ha='center', fontsize=8)
+    for sgn, lab, col in [(1, 'ν (left-handed)', BLUE), (-1, 'μ⁺ / e⁺', RED)]:
+        arrow(ax, (sgn * 0.3, 0), (sgn * 1.4, 0), c=col)
+        ax.text(sgn * 1.5, 0.3, lab, ha='center', fontsize=8, color=col)
+        ax.annotate('', xy=(sgn * 1.2 - 0.4, 0.75), xytext=(sgn * 1.2 + 0.4, 0.75),
+                    arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    ax.text(0, 1.15, 'spins (green) must cancel:\nthe charged lepton is forced to the "wrong" helicity', ha='center', fontsize=7.5)
+    ax = axs[1]
+    ax.bar([0, 1], [1, 1.23e-4], color=[RED, BLUE])
+    ax.set_yscale('log')
+    ax.set_xticks([0, 1]); ax.set_xticklabels(['π⁺→μ⁺ν', 'π⁺→e⁺ν'])
+    ax.set_ylabel('branching ratio')
+    ax.text(1, 3e-4, '1.23 × 10⁻⁴', ha='center', fontsize=8)
+    ax.set_ylim(1e-5, 3)
+    f.tight_layout()
+    save('CHI-3-pion')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
