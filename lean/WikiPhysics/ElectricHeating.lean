@@ -9,7 +9,7 @@ Checks for the Hebrew article "חימום חשמלי":
 * a 2 kW element at 230 V has `R = 26.45 Ω`; in 0.5 mm nichrome wire (resistivity as a
   measured axiom) it is between 4.5 m and 5 m long;
 * heat pump: from `Q_h = Q_c + W` and `Q_c/T_c = Q_h/T_h`, `COP = Q_h/W = T_h/(T_h - T_c)`;
-  numbers for 35 °C/0 °C and 55 °C/-10 °C;
+  numbers for 35 °C from 0 °C and 55 °C from −10 °C;
 * primary energy: a heat pump with COP 3 on 40%-efficient power uses less fuel than a 90% boiler;
 * a 2 kW kettle heats 1 kg of water by 80 K in 167–168 s (heat capacity as an axiom);
 * an electric shower: 5 L/min heated by 15 K needs about 5.2 kW;
