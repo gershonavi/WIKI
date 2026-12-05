@@ -110,6 +110,7 @@ import WikiPhysics.GyromagneticRatio
 import WikiPhysics.HamiltonianQM
 import WikiPhysics.HamiltonianFluid
 import WikiPhysics.HeatPumpCycle
+import WikiPhysics.HeliumAtom
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

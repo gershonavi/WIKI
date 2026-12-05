@@ -11050,6 +11050,118 @@ def hpr_absorption():
     save('HPR-4-absorption')
 
 
+# ---------- Helium atom ----------
+@fig('HEA-1-levels')
+def hea_levels():
+    # excitation energies above the ground state (eV), NIST ASD, rounded
+    para = [('1¹S', 0.0), ('2¹S', 20.616), ('2¹P', 21.218), ('3¹S', 22.920), ('3¹P', 23.087), ('3¹D', 23.074)]
+    ortho = [('2³S', 19.820), ('2³P', 20.964), ('3³S', 22.718), ('3³P', 23.007), ('3³D', 23.074)]
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 4.0), gridspec_kw=dict(width_ratios=[1, 1.5]))
+    ax = axs[0]
+    for lab, E in para:
+        ax.plot([0, 1], [E, E], color=BLUE, lw=2)
+    for lab, E in ortho:
+        ax.plot([1.6, 2.6], [E, E], color=RED, lw=2)
+    ax.axhline(24.587, color=GREY, lw=1, ls='--'); ax.text(0.05, 24.8, 'ionisation 24.587 eV', fontsize=7)
+    ax.text(0.5, -3.2, 'parahelium\n(singlet, S=0)', ha='center', fontsize=8, color=BLUE)
+    ax.text(2.1, -3.2, 'orthohelium\n(triplet, S=1)', ha='center', fontsize=8, color=RED)
+    ax.text(1.05, 0, '1¹S', fontsize=8, va='center')
+    ax.text(2.65, 19.82, '2³S (metastable)', fontsize=7, va='center')
+    ax.set_xlim(-0.2, 3.9); ax.set_ylim(-5, 26); ax.set_xticks([]); ax.set_ylabel('energy above the ground state (eV)')
+    ax.set_title('term scheme (no 1³S state)', fontsize=9)
+    ax = axs[1]
+    for k, (lab, E) in enumerate(para[1:]):
+        pass
+    lv = [('2S', 20.616, 19.820), ('2P', 21.218, 20.964), ('3S', 22.920, 22.718), ('3P', 23.087, 23.007)]
+    for k, (lab, Es, Et) in enumerate(lv):
+        ax.plot([k - 0.3, k + 0.3], [Es, Es], color=BLUE, lw=2.2)
+        ax.plot([k - 0.3, k + 0.3], [Et, Et], color=RED, lw=2.2)
+        ax.annotate('', (k + 0.35, Et), (k + 0.35, Es), arrowprops=dict(arrowstyle='<->', lw=0.8))
+        ax.text(k + 0.4, (Es + Et) / 2, f'{1000 * (Es - Et):.0f} meV', fontsize=7, va='center')
+    ax.set_xticks(range(4)); ax.set_xticklabels(['1s2s', '1s2p', '1s3s', '1s3p'])
+    ax.set_ylabel('eV'); ax.set_ylim(19.5, 23.4)
+    ax.plot([], [], color=BLUE, lw=2, label='singlet'); ax.plot([], [], color=RED, lw=2, label='triplet')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('the triplet is always lower: exchange splitting $2J$', fontsize=9)
+    f.tight_layout()
+    save('HEA-1-levels')
+
+
+@fig('HEA-2-approximations')
+def hea_approx():
+    E1 = -13.6057
+    Z = np.linspace(1.2, 2.3, 300)
+    E = (-2 * Z ** 2 + 27 * Z / 4) * E1
+    f, axs = plt.subplots(1, 2, figsize=(9.2, 3.7))
+    ax = axs[0]
+    ax.plot(Z, E, color=INK, lw=2, label=r'$\langle H\rangle(Z)=(-2Z^2+\frac{27}{4}Z)E_1$')
+    zm = 27 / 16
+    ax.plot(zm, 2 * zm ** 2 * E1, 'o', color=RED)
+    ax.annotate(f'Z = 27/16 = {zm:.4f}\n{2 * zm ** 2 * E1:.2f} eV', (zm, 2 * zm ** 2 * E1), (1.25, -72.5), fontsize=8,
+                arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax.axhline(-79.005, color=GREEN, lw=1.2, ls='--', label='measured: -79.005 eV')
+    ax.plot(2, (-8 + 13.5) * E1, 's', color=BLUE, label='Z = 2 (first-order perturbation)')
+    ax.set_xlabel('effective charge $Z$'); ax.set_ylabel('energy (eV)')
+    ax.set_ylim(-80, -70); ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('variational method', fontsize=9)
+    ax = axs[1]
+    labs = ['no e-e\nrepulsion', '1st-order\nperturbation', 'variational\n(screened)', 'Hartree-Fock\nlimit', 'exact\n(non-rel.)', 'measured']
+    vals = [-108.85, -74.83, -77.49, -77.87, -79.004, -79.005]
+    cols = [GREY, BLUE, ORANGE, GREEN, INK, RED]
+    ax.barh(range(len(vals)), [-v for v in vals], color=cols)
+    for k, v in enumerate(vals):
+        ax.text(-v + 0.5, k, f'{v:.2f}', va='center', fontsize=8)
+    ax.set_yticks(range(len(vals))); ax.set_yticklabels(labs, fontsize=7)
+    ax.set_xlim(70, 115); ax.invert_yaxis()
+    ax.set_xlabel('binding energy of both electrons (eV)')
+    ax.set_title('ground-state energy: the ladder of approximations', fontsize=9)
+    f.tight_layout()
+    save('HEA-2-approximations')
+
+
+def _hea_mc(sign, Z=2.0, nw=20000, nsteps=2000, seed=3):
+    rng = np.random.default_rng(seed)
+
+    def phi1(r):
+        return np.exp(-Z * r)
+
+    def phi2(r):
+        return (2 - Z * r) * np.exp(-Z * r / 2)
+
+    def psi(x1, x2):
+        r1 = np.linalg.norm(x1, axis=1); r2 = np.linalg.norm(x2, axis=1)
+        return phi1(r1) * phi2(r2) + sign * phi1(r2) * phi2(r1)
+    x1 = rng.normal(scale=0.6, size=(nw, 3)); x2 = rng.normal(scale=1.5, size=(nw, 3))
+    p = psi(x1, x2) ** 2
+    out = []
+    for n in range(nsteps):
+        y1 = x1 + rng.normal(scale=0.35, size=(nw, 3)); y2 = x2 + rng.normal(scale=0.35, size=(nw, 3))
+        q = psi(y1, y2) ** 2
+        acc = rng.random(nw) < q / np.maximum(p, 1e-300)
+        x1[acc] = y1[acc]; x2[acc] = y2[acc]; p[acc] = q[acc]
+        if n > 400 and n % 10 == 0:
+            out.append(np.linalg.norm(x1 - x2, axis=1))
+    return np.concatenate(out)
+
+
+@fig('HEA-3-exchange')
+def hea_exchange():
+    f, ax = plt.subplots(figsize=(6.8, 3.6))
+    Ha = 27.211386
+    bins = np.linspace(0, 8, 81)
+    for sign, col, lab in ((+1, BLUE, 'singlet (symmetric space)'), (-1, RED, 'triplet (antisymmetric space)')):
+        r12 = _hea_mc(sign)
+        h, e = np.histogram(r12, bins=bins, density=True)
+        c = 0.5 * (e[1:] + e[:-1])
+        inv = np.mean(1 / r12) * Ha
+        ax.plot(c, h, color=col, lw=2, label=f'{lab}: <1/r12> = {inv:.2f} eV')
+    ax.text(4.2, 0.26, f'exact: I + J = {11.422 + 1.194:.2f} eV,  I - J = {11.422 - 1.194:.2f} eV', fontsize=8)
+    ax.set_xlabel(r'distance between the electrons $r_{12}$ ($a_0$)'); ax.set_ylabel('probability density')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('1s2s helium (Z = 2, no screening): the triplet keeps the electrons apart', fontsize=9)
+    save('HEA-3-exchange')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
