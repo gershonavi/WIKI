@@ -10891,6 +10891,165 @@ def hfm_conservation():
     save('HFM-2-conservation')
 
 
+# ---------- Heat pump and refrigeration cycle ----------
+def _hpr_cycle(Te=273.15, Tc=318.15, fluid='Propane'):
+    import CoolProp.CoolProp as CP
+    pe = CP.PropsSI('P', 'T', Te, 'Q', 1, fluid); pc = CP.PropsSI('P', 'T', Tc, 'Q', 0, fluid)
+    s1 = CP.PropsSI('S', 'T', Te, 'Q', 1, fluid); h1 = CP.PropsSI('H', 'T', Te, 'Q', 1, fluid)
+    h2 = CP.PropsSI('H', 'P', pc, 'S', s1, fluid); T2 = CP.PropsSI('T', 'P', pc, 'S', s1, fluid)
+    h3 = CP.PropsSI('H', 'T', Tc, 'Q', 0, fluid); s3 = CP.PropsSI('S', 'T', Tc, 'Q', 0, fluid)
+    s4 = CP.PropsSI('S', 'P', pe, 'H', h3, fluid)
+    return dict(pe=pe, pc=pc, s1=s1, h1=h1, h2=h2, T2=T2, h3=h3, s3=s3, s4=s4, Te=Te, Tc=Tc, CP=CP, f=fluid)
+
+
+@fig('HPR-1-vapour')
+def hpr_vapour():
+    d = _hpr_cycle(); CP = d['CP']; fl = d['f']
+    Tcrit = CP.PropsSI('Tcrit', fl)
+    Ts = np.linspace(200, Tcrit - 0.05, 300)
+    sl = [CP.PropsSI('S', 'T', T, 'Q', 0, fl) / 1e3 for T in Ts]
+    sv = [CP.PropsSI('S', 'T', T, 'Q', 1, fl) / 1e3 for T in Ts]
+    f, axs = plt.subplots(1, 2, figsize=(9.2, 3.9))
+    ax = axs[0]
+    ax.plot(sl, Ts - 273.15, color=GREY, lw=1.2); ax.plot(sv, Ts - 273.15, color=GREY, lw=1.2)
+    # 1 -> 2 isentropic compression
+    ax.plot([d['s1'] / 1e3] * 2, [d['Te'] - 273.15, d['T2'] - 273.15], color=RED, lw=2)
+    # 2 -> 3 at condenser pressure: desuperheat then condense
+    s23 = np.linspace(d['s1'], d['s3'], 60)
+    T23 = [CP.PropsSI('T', 'P', d['pc'], 'S', s, fl) - 273.15 for s in s23]
+    ax.plot(s23 / 1e3, T23, color=ORANGE, lw=2)
+    # 3 -> 4 throttling (isenthalpic, irreversible): dashed
+    h3 = d['h3']; ps = np.linspace(d['pc'], d['pe'], 40)
+    s34 = [CP.PropsSI('S', 'P', p, 'H', h3, fl) / 1e3 for p in ps]
+    T34 = [CP.PropsSI('T', 'P', p, 'H', h3, fl) - 273.15 for p in ps]
+    ax.plot(s34, T34, color=GREEN, lw=1.6, ls='--')
+    # 4 -> 1 evaporation
+    ax.plot([d['s4'] / 1e3, d['s1'] / 1e3], [d['Te'] - 273.15] * 2, color=BLUE, lw=2)
+    for (s, T, lab, dx, dy) in ((d['s1'], d['Te'], '1', 0.03, -6), (d['s1'], d['T2'], '2', 0.03, 1),
+                                (d['s3'], d['Tc'], '3', -0.12, 2), (d['s4'], d['Te'], '4', -0.05, -7)):
+        ax.plot(s / 1e3, T - 273.15, 'o', color=INK, ms=4); ax.text(s / 1e3 + dx, T - 273.15 + dy, lab, fontsize=10)
+    ax.set_xlabel('specific entropy $s$ (kJ/kg K)'); ax.set_ylabel(r'$T$ ($^\circ$C)')
+    ax.set_xlim(0.8, 2.7); ax.set_ylim(-30, 110)
+    ax.set_title('ideal cycle, propane (R290), 0 / 45 $^\\circ$C', fontsize=9)
+    ax.text(1.75, 70, '1-2 compressor\n2-3 condenser\n3-4 expansion valve\n4-1 evaporator', fontsize=7)
+    # p-h diagram
+    ax = axs[1]
+    hl = [CP.PropsSI('H', 'T', T, 'Q', 0, fl) / 1e3 for T in Ts]
+    hv = [CP.PropsSI('H', 'T', T, 'Q', 1, fl) / 1e3 for T in Ts]
+    pp = [CP.PropsSI('P', 'T', T, 'Q', 0, fl) / 1e5 for T in Ts]
+    ax.semilogy(hl, pp, color=GREY, lw=1.2); ax.semilogy(hv, pp, color=GREY, lw=1.2)
+    H = np.array([d['h1'], d['h2'], d['h3'], d['h3'], d['h1']]) / 1e3
+    P = np.array([d['pe'], d['pc'], d['pc'], d['pe'], d['pe']]) / 1e5
+    cols = [RED, ORANGE, GREEN, BLUE]
+    for k in range(4):
+        ax.semilogy(H[k:k + 2], P[k:k + 2], color=cols[k], lw=2, ls='--' if k == 2 else '-')
+    qL = (d['h1'] - d['h3']) / 1e3; w = (d['h2'] - d['h1']) / 1e3; qH = (d['h2'] - d['h3']) / 1e3
+    ax.text(330, 2.3, f'$q_L$ = {qL:.0f} kJ/kg', color=BLUE, fontsize=8)
+    ax.text(330, 25, f'$q_H$ = {qH:.0f} kJ/kg', color=ORANGE, fontsize=8)
+    ax.text(600, 8, f'$w$ = {w:.0f} kJ/kg', color=RED, fontsize=8)
+    ax.text(150, 1.25, f'COP$_R$ = {qL / w:.2f}, COP$_{{HP}}$ = {qH / w:.2f}\nCarnot: 6.07 and 7.07', fontsize=8)
+    ax.set_xlabel('specific enthalpy $h$ (kJ/kg)'); ax.set_ylabel('pressure (bar)')
+    ax.set_xlim(100, 700); ax.set_ylim(1, 50)
+    ax.set_title('the same cycle on the $p$-$h$ diagram', fontsize=9)
+    f.tight_layout()
+    save('HPR-1-vapour')
+
+
+@fig('HPR-2-cop')
+def hpr_cop():
+    lift = np.linspace(5, 80, 300)
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    for TL, col in ((273.15 - 10, BLUE), (273.15, GREEN), (273.15 + 10, ORANGE)):
+        TH = TL + lift
+        axs[0].plot(lift, TH / (TH - TL), color=col, lw=1.8, label=f'$T_L$ = {TL - 273.15:.0f} $^\\circ$C')
+    axs[0].set_yscale('log'); axs[0].set_xlabel(r'temperature lift $T_H-T_L$ (K)')
+    axs[0].set_ylabel(r'COP$_{HP,\mathrm{Carnot}}=T_H/(T_H-T_L)$')
+    axs[0].plot(45, 318.15 / 45, 'o', color=INK)
+    axs[0].annotate('0 -> 45 C: Carnot 7.07,\nideal R290 cycle 5.61', (45, 7.07), (50, 15), fontsize=7,
+                    arrowprops=dict(arrowstyle='-', lw=0.5))
+    axs[0].legend(fontsize=7, frameon=False)
+    axs[0].set_title('the Carnot limit falls with the lift', fontsize=9)
+    # energy flow bars
+    ax = axs[1]
+    W, QL = 1.0, 4.61
+    ax.bar([0], [QL], color=BLUE, width=0.5); ax.bar([0], [W], bottom=[QL], color=RED, width=0.5)
+    ax.bar([1], [QL + W], color=ORANGE, width=0.5)
+    ax.text(0, QL / 2, '$Q_L$\nfrom the\ncold side', ha='center', va='center', color='white', fontsize=8)
+    ax.text(0, QL + W / 2, '$W$', ha='center', va='center', color='white', fontsize=9)
+    ax.text(1, (QL + W) / 2, '$|Q_H|=Q_L+W$\nto the\nwarm side', ha='center', va='center', color='white', fontsize=8)
+    ax.set_xticks([0, 1]); ax.set_xticklabels(['in', 'out'])
+    ax.set_ylabel('energy per unit work')
+    ax.set_title('first law: COP$_{HP}$ = 1 + COP$_R$', fontsize=9)
+    f.tight_layout()
+    save('HPR-2-cop')
+
+
+@fig('HPR-3-carnot-brayton')
+def hpr_carnot_brayton():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    TL, TH, s1, s2 = 1.0, 1.4, 1.0, 2.0
+    ax.fill([s1, s2, s2, s1], [TL, TL, TH, TH], color=RED, alpha=0.12)
+    ax.fill_between([s1, s2], [0.6, 0.6], [TL, TL], color=BLUE, alpha=0.15)
+    xs = [s1, s2, s2, s1, s1]; ys = [TL, TL, TH, TH, TL]
+    for k, col in zip(range(4), (BLUE, RED, ORANGE, GREEN)):
+        arrow(ax, (xs[k], ys[k]), (xs[k + 1], ys[k + 1]), c=col, lw=2)
+    ax.text(1.5, 0.8, '$Q_L=T_L\\Delta s$', ha='center', fontsize=9, color=BLUE)
+    ax.text(1.5, 1.2, '$W=(T_H-T_L)\\Delta s$', ha='center', fontsize=9, color=RED)
+    ax.text(0.65, TL, '$T_L$', fontsize=9, va='center'); ax.text(0.65, TH, '$T_H$', fontsize=9, va='center')
+    ax.set_xlim(0.6, 2.3); ax.set_ylim(0.6, 1.6); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_xlabel('$s$'); ax.set_ylabel('$T$')
+    ax.set_title('reversed Carnot: COP$_R=T_L/(T_H-T_L)$', fontsize=9)
+    ax = axs[1]
+    g = 1.4; r = 3.0 ** ((g - 1) / g)
+    T1, T3 = 1.0, 1.15
+    T2, T4 = T1 * r, T3 / r
+    cp = 1.0
+    sA = 0.0; sB = cp * np.log(T3 / T4)
+    TT = np.linspace(T4, T1, 50); ax.plot(sA + cp * np.log(TT / T4), TT, color=BLUE, lw=2)
+    ax.plot([sA + np.log(T1 / T4)] * 2, [T1, T2], color=RED, lw=2)
+    TT = np.linspace(T2, T3, 50); ax.plot(sA + np.log(T1 / T4) + cp * np.log(TT / T2), TT, color=ORANGE, lw=2)
+    ax.plot([0, 0], [T3, T4], color=GREEN, lw=2)
+    for (s, T, lab) in ((np.log(T1 / T4), T1, '1'), (np.log(T1 / T4), T2, '2'), (0, T3, '3'), (0, T4, '4')):
+        ax.plot(s, T, 'o', color=INK, ms=4); ax.text(s + 0.01, T + 0.01, lab, fontsize=9)
+    ax.axhline(T1, color=BLUE, lw=0.6, ls=':'); ax.axhline(T3, color=ORANGE, lw=0.6, ls=':')
+    ax.text(0.06, T1 - 0.03, 'cold space $T_1$', fontsize=7, color=BLUE)
+    ax.text(0.03, T3 + 0.012, 'ambient $T_3$', fontsize=7, color=ORANGE)
+    ax.set_xlabel('$s$ ($c_p$ units)'); ax.set_ylabel('$T/T_1$')
+    ax.set_title(f'reversed Brayton (pressure ratio 3): COP = {1 / (r - 1):.2f}\nCarnot between $T_1$ and $T_3$: {T1 / (T3 - T1):.1f}', fontsize=8)
+    f.tight_layout()
+    save('HPR-3-carnot-brayton')
+
+
+@fig('HPR-4-absorption')
+def hpr_absorption():
+    f, ax = plt.subplots(figsize=(9.4, 4.0))
+
+    def box(x, y, w, h, txt, col):
+        ax.add_patch(Rectangle((x, y), w, h, fc='white', ec=col, lw=1.8))
+        ax.text(x + w / 2, y + h / 2, txt, ha='center', va='center', fontsize=8)
+    box(0.2, 2.6, 1.6, 0.8, 'condenser\n(high p)', ORANGE)
+    box(0.2, 0.2, 1.6, 0.8, 'evaporator\n(low p)', BLUE)
+    box(3.4, 2.6, 1.8, 0.8, 'generator\n(heat in)', RED)
+    box(3.4, 0.2, 1.8, 0.8, 'absorber\n(heat out)', GREEN)
+    arrow(ax, (3.4, 3.0), (1.8, 3.0), c=INK); ax.text(2.6, 3.1, 'NH$_3$ vapour', ha='center', fontsize=7)
+    arrow(ax, (1.0, 2.6), (1.0, 1.0), c=INK); ax.text(1.05, 1.8, 'liquid, valve', fontsize=7)
+    arrow(ax, (1.8, 0.6), (3.4, 0.6), c=INK); ax.text(2.6, 0.7, 'NH$_3$ vapour', ha='center', fontsize=7)
+    arrow(ax, (4.0, 1.0), (4.0, 2.6), c=INK); ax.text(3.45, 1.8, 'strong\nsolution,\npump', fontsize=7)
+    arrow(ax, (4.6, 2.6), (4.6, 1.0), c=GREY); ax.text(4.65, 1.8, 'weak\nsolution,\nvalve', fontsize=7)
+    arrow(ax, (4.3, 4.0), (4.3, 3.4), c=RED, lw=2); ax.text(4.35, 3.75, '$Q_G$', color=RED, fontsize=9)
+    arrow(ax, (1.0, 3.4), (1.0, 4.0), c=ORANGE, lw=2); ax.text(1.05, 3.75, '$Q_C$', color=ORANGE, fontsize=9)
+    arrow(ax, (1.0, -0.4), (1.0, 0.2), c=BLUE, lw=2); ax.text(1.05, -0.25, '$Q_L$', color=BLUE, fontsize=9)
+    arrow(ax, (4.3, 0.2), (4.3, -0.4), c=GREEN, lw=2); ax.text(4.35, -0.25, '$Q_A$', color=GREEN, fontsize=9)
+    ax.plot([2.9, 2.9], [-0.5, 4.1], color=GREY, lw=0.8, ls=':')
+    ax.text(5.6, 2.9, 'the generator-absorber pair\nreplaces the compressor:\nit "compresses" the vapour\nby dissolving it at low pressure,\npumping the liquid,\nand boiling it off at high pressure', fontsize=7.5, va='center')
+    ax.text(5.6, 0.6, 'ideal (reversible) COP with\nheat in at $T_G$, cold at $T_L$,\nambient at $T_0$:\n' +
+            r'$\mathrm{COP}=\left(1-\frac{T_0}{T_G}\right)\frac{T_L}{T_0-T_L}$', fontsize=7.5, va='center')
+    ax.set_xlim(0, 9.0); ax.set_ylim(-0.6, 4.3); ax.axis('off')
+    ax.set_title('absorption refrigeration cycle (ammonia-water)', fontsize=9)
+    save('HPR-4-absorption')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
