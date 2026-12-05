@@ -58,7 +58,7 @@ axiom m_pi_bar : (pm 139.57039 0.00018).mem m_pi
 /-- Tree-level helicity-suppression ratio at the central values: between 1.28 and 1.29 × 10⁻⁴
 (the measured value, 1.230 × 10⁻⁴, also includes radiative corrections of about −4%). -/
 theorem pion_ratio_central :
-    1.28e-4 < (0.51099895 / 105.6583755) ^ 2 *
+    (1.28e-4 : ℝ) < (0.51099895 / 105.6583755) ^ 2 *
       ((139.57039 ^ 2 - 0.51099895 ^ 2) / (139.57039 ^ 2 - 105.6583755 ^ 2)) ^ 2 ∧
     (0.51099895 / 105.6583755) ^ 2 *
       ((139.57039 ^ 2 - 0.51099895 ^ 2) / (139.57039 ^ 2 - 105.6583755 ^ 2)) ^ 2 < (1.29e-4 : ℝ) := by
