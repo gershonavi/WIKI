@@ -4938,6 +4938,105 @@ def cry_hetero():
     save('CRY-5-hetero')
 
 
+# ===================================================================== Crystallographic texture
+def _rand_rot(rng, n):
+    q = rng.normal(size=(n, 4)); q /= np.linalg.norm(q, axis=1)[:, None]
+    w, x, y, z = q.T
+    R = np.empty((n, 3, 3))
+    R[:, 0, 0] = 1 - 2 * (y * y + z * z); R[:, 0, 1] = 2 * (x * y - z * w); R[:, 0, 2] = 2 * (x * z + y * w)
+    R[:, 1, 0] = 2 * (x * y + z * w); R[:, 1, 1] = 1 - 2 * (x * x + z * z); R[:, 1, 2] = 2 * (y * z - x * w)
+    R[:, 2, 0] = 2 * (x * z - y * w); R[:, 2, 1] = 2 * (y * z + x * w); R[:, 2, 2] = 1 - 2 * (x * x + y * y)
+    return R
+
+
+def _small_rot(rng, n, sigma):
+    v = rng.normal(scale=sigma, size=(n, 3))
+    th = np.linalg.norm(v, axis=1); k = v / np.maximum(th, 1e-12)[:, None]
+    K = np.zeros((n, 3, 3))
+    K[:, 0, 1] = -k[:, 2]; K[:, 0, 2] = k[:, 1]; K[:, 1, 0] = k[:, 2]; K[:, 1, 2] = -k[:, 0]; K[:, 2, 0] = -k[:, 1]; K[:, 2, 1] = k[:, 0]
+    I = np.eye(3)[None]
+    return I + np.sin(th)[:, None, None] * K + (1 - np.cos(th))[:, None, None] * (K @ K)
+
+
+def _pole_fig(ax, R, title):
+    poles = np.concatenate([R[:, :, i] for i in range(3)])  # crystal <100> axes in sample frame (columns)
+    poles = np.concatenate([poles, -poles])
+    up = poles[poles[:, 2] >= 0]
+    X = up[:, 0] / (1 + up[:, 2]); Y = up[:, 1] / (1 + up[:, 2])
+    ax.plot(X, Y, '.', ms=1.2, color=BLUE, alpha=0.6)
+    t = np.linspace(0, 2 * np.pi, 200); ax.plot(np.cos(t), np.sin(t), color=INK, lw=0.8)
+    ax.text(1.05, 0, 'RD', fontsize=7, va='center'); ax.text(0, 1.05, 'TD', fontsize=7, ha='center')
+    ax.set_aspect('equal'); ax.axis('off'); ax.set_title(title, fontsize=8.5)
+
+
+@fig('TEX-1-pole-figures')
+def tex_pf():
+    rng = np.random.default_rng(4)
+    n = 1500
+    f, axs = plt.subplots(1, 3, figsize=(7.0, 2.7))
+    _pole_fig(axs[0], _rand_rot(rng, n), '{100} random: no texture')
+    _pole_fig(axs[1], _small_rot(rng, n, 0.12), '{100} cube texture (001)[100]')
+    # <111> fibre along ND: rotate crystal so [111] -> z, then random spin about z
+    a = np.array([1, 1, 1]) / np.sqrt(3); z = np.array([0, 0, 1.0])
+    v = np.cross(a, z); s_ = np.linalg.norm(v); c_ = a @ z
+    K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]])
+    R0 = np.eye(3) + K + K @ K * ((1 - c_) / s_ ** 2)
+    phi = rng.uniform(0, 2 * np.pi, n)
+    Rz = np.zeros((n, 3, 3)); Rz[:, 0, 0] = np.cos(phi); Rz[:, 0, 1] = -np.sin(phi); Rz[:, 1, 0] = np.sin(phi); Rz[:, 1, 1] = np.cos(phi); Rz[:, 2, 2] = 1
+    Rf = Rz @ R0[None] @ _small_rot(rng, n, 0.06)
+    _pole_fig(axs[2], Rf, '{100} ⟨111⟩ fibre ∥ ND')
+    f.tight_layout()
+    save('TEX-1-pole-figures')
+
+
+@fig('TEX-2-mackenzie')
+def tex_mack():
+    rng = np.random.default_rng(6)
+    import itertools
+    ops = []
+    for perm in itertools.permutations(range(3)):
+        for signs in itertools.product([1, -1], repeat=3):
+            M = np.zeros((3, 3))
+            for i, j in enumerate(perm):
+                M[i, j] = signs[i]
+            if np.linalg.det(M) > 0:
+                ops.append(M)
+    ops = np.array(ops)
+    def mis(R):
+        tr = np.einsum('kij,nji->nk', ops, R)
+        c = np.clip((tr.max(axis=1) - 1) / 2, -1, 1)
+        return np.degrees(np.arccos(c))
+    rnd = mis(_rand_rot(rng, 40000))
+    tex = mis(_small_rot(rng, 40000, 0.12))
+    f, ax = plt.subplots(figsize=(5.4, 3.1))
+    ax.hist(rnd, bins=63, range=(0, 63), density=True, color=GREY, alpha=0.7, label='random orientations (Mackenzie)')
+    ax.hist(tex, bins=63, range=(0, 63), density=True, color=BLUE, alpha=0.6, label='cube texture, 7° spread')
+    ax.axvline(62.8, color=RED, ls='--', lw=0.8)
+    ax.text(61.5, 0.05, 'max 62.8°', color=RED, fontsize=8, ha='right')
+    ax.set_xlabel('angle from the cube orientation (degrees, cubic symmetry)')
+    ax.set_ylabel('probability density')
+    ax.legend(fontsize=7.5)
+    save('TEX-2-mackenzie')
+
+
+@fig('TEX-3-anisotropy')
+def tex_aniso():
+    S11, S12, S44 = 7.67, -2.83, 8.57   # iron, 1/TPa
+    th = np.linspace(0, 2 * np.pi, 721)
+    n = np.c_[np.sin(th) / np.sqrt(2), np.sin(th) / np.sqrt(2), np.cos(th)]   # (1-10) plane
+    J = (n[:, 0] * n[:, 1]) ** 2 + (n[:, 1] * n[:, 2]) ** 2 + (n[:, 2] * n[:, 0]) ** 2
+    E = 1000 / (S11 - 2 * (S11 - S12 - S44 / 2) * J)
+    f = plt.figure(figsize=(4.4, 4.0))
+    ax = f.add_subplot(111, projection='polar')
+    ax.plot(th, E, color=BLUE, lw=2)
+    for ang, lab in [(0, '[001]'), (np.arctan(np.sqrt(2)), '[111]'), (np.pi / 2, '[110]')]:
+        ax.plot([ang], [1000 / (S11 - 2 * (S11 - S12 - S44 / 2) * ((np.sin(ang) ** 2 / 2) ** 2 + 2 * (np.sin(ang) * np.cos(ang) / np.sqrt(2)) ** 2))], 'o', color=RED)
+        ax.text(ang, 330, lab, fontsize=8, color=RED, ha='center')
+    ax.set_rmax(340); ax.set_rticks([100, 200, 300])
+    ax.set_title("Young's modulus of an iron crystal (GPa)\nin the (1-10) plane", fontsize=9)
+    save('TEX-3-anisotropy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
