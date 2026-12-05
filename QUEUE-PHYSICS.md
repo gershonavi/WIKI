@@ -261,7 +261,7 @@
 - [x] Outgoing longwave radiation
 - [x] P–n junction
 - [x] Particle decay
-- [ ] Particle number
+- [x] Particle number
 - [ ] Particle statistics
 - [ ] Parton (particle physics)
 - [ ] Penrose diagram
