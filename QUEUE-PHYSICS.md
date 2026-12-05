@@ -197,7 +197,7 @@
 - [x] Instability
 - [x] International Prototype of the Kilogram
 - [x] Interpretations of quantum mechanics
-- [ ] Invariant (physics)
+- [x] Invariant (physics)
 - [ ] Irradiance
 - [ ] Josephson junction
 - [ ] Length contraction
