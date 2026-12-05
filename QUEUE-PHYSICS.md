@@ -153,7 +153,7 @@
 - [x] Fermi surface
 - [x] Fiber-optic cable
 - [x] Flight
-- [ ] Fluctuation theorem
+- [x] Fluctuation theorem
 - [ ] Fluctuation–dissipation theorem
 - [ ] Focal length
 - [ ] Foucault's measurements of the speed of light
