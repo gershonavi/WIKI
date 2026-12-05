@@ -100,6 +100,7 @@ import WikiPhysics.GranularMaterial
 import WikiPhysics.Graphane
 import WikiPhysics.Graphyne
 import WikiPhysics.GravitationalEnergy
+import WikiPhysics.GravitationalField
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

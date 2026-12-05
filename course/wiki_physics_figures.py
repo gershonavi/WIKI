@@ -10071,6 +10071,58 @@ def gre_binding():
     save('GRE-2-binding')
 
 
+
+# ===================================================================== Gravitational field
+@fig('GFD-1-earthmoon')
+def gfd_earthmoon():
+    GE, GM_, d = 3.986004418e14, 4.9028e12, 3.844e8
+    x = np.linspace(-0.35, 1.3, 400) * d
+    y = np.linspace(-0.6, 0.6, 300) * d
+    X, Y = np.meshgrid(x, y)
+    r1 = np.hypot(X, Y) + 1e-3; r2 = np.hypot(X - d, Y) + 1e-3
+    Phi = -GE / r1 - GM_ / r2
+    gx = -GE * X / r1 ** 3 - GM_ * (X - d) / r2 ** 3
+    gy = -GE * Y / r1 ** 3 - GM_ * Y / r2 ** 3
+    f, ax = plt.subplots(figsize=(7.2, 3.8))
+    lev = -np.logspace(np.log10(9e5), np.log10(6e6), 12)[::-1]
+    ax.contour(X / d, Y / d, Phi, levels=np.sort(lev), colors=[RED], linewidths=0.7)
+    ax.streamplot(X / d, Y / d, gx, gy, color=BLUE, density=1.1, linewidth=0.6, arrowsize=0.7)
+    xn = d / (1 + np.sqrt(GM_ / GE))
+    ax.plot(xn / d, 0, 'o', color=INK, ms=5)
+    ax.text(xn / d - 0.02, 0.07, f'g = 0 at {xn / 1e3:,.0f} km', fontsize=8, ha='right')
+    ax.add_patch(Circle((0, 0), 6.371e6 / d * 3, color='#3b7dd8'))
+    ax.add_patch(Circle((1, 0), 1.737e6 / d * 3, color=GREY))
+    ax.set_aspect('equal'); ax.set_xlim(-0.35, 1.3); ax.set_ylim(-0.6, 0.6)
+    ax.set_xlabel('distance along the Earth–Moon line / 384 400 km')
+    ax.set_title('field lines g (blue) and equipotentials Φ (red) of the Earth and the Moon (bodies ×3)', fontsize=8)
+    save('GFD-1-earthmoon')
+
+
+@fig('GFD-2-inside')
+def gfd_inside():
+    R = 1.0
+    r = np.linspace(0, 4, 400)
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.3))
+    g_uni = np.where(r < R, r / R, 1 / np.maximum(r, 1e-9) ** 2)
+    axs[0].plot(r, g_uni, color=BLUE, lw=2, label='uniform sphere: g ∝ r inside, ∝ 1/r² outside')
+    axs[0].plot(r[r > 0.3], 1 / r[r > 0.3] ** 2, color=GREY, lw=1, ls=':', label='point mass')
+    axs[0].axvline(R, color=GREY, lw=0.6, ls='--')
+    axs[0].set_ylim(0, 1.6); axs[0].set_xlabel('r / R'); axs[0].set_ylabel('g / g(R)')
+    axs[0].legend(fontsize=7, frameon=False); axs[0].set_title("Gauss's law: only the mass inside counts", fontsize=9)
+    ax = axs[1]
+    ax.add_patch(Circle((0, 0), 1, fc='#dbe9f6', ec=BLUE))
+    for ang in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+        p = np.array([np.cos(ang), np.sin(ang)])
+        tid = np.array([2 * np.cos(ang), -np.sin(ang)]) * 0.35
+        arrow(ax, p, p + tid, c=RED, lw=1.4, ms=8)
+    ax.annotate('', xy=(3.3, 0), xytext=(2.4, 0), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.text(2.4, 0.15, 'to the Moon', fontsize=8, color=GREY)
+    ax.set_xlim(-2, 3.5); ax.set_ylim(-1.7, 1.7); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('tidal field: g(here) − g(centre), stretched along the line', fontsize=9)
+    f.tight_layout()
+    save('GFD-2-inside')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
