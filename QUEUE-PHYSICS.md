@@ -123,7 +123,7 @@
 - [x] Dispersive prism
 - [x] Distance modulus
 - [=] Doppler cooling — מכוסה בוויקיפדיה העברית: קירור באמצעות לייזרים (פרקים "טכניקת הקירור הדופלרי", "גבול דופלר", "דחיסות עננה מקסימלית", "מבנה אטומי")
-- [ ] Ductility
+- [x] Ductility
 - [ ] Eddington number
 - [ ] Eightfold way (physics)
 - [ ] Elastic scattering
