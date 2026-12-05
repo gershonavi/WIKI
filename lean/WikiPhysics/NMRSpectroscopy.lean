@@ -56,8 +56,8 @@ theorem shielding_within_error_bar (g g' : ℝ) (hg : (Bar.mk 42.5774784 42.5774
   norm_num at a1 a2 b1 b2
   have hpos : 0 < g := by linarith
   constructor
-  · rw [show 1 - g' / g = (g - g') / g by field_simp, lt_div_iff₀ hpos]; nlinarith
-  · rw [show 1 - g' / g = (g - g') / g by field_simp, div_lt_iff₀ hpos]; nlinarith
+  · rw [show 1 - g' / g = (g - g') / g by rw [sub_div, div_self hpos.ne'], lt_div_iff₀ hpos]; nlinarith
+  · rw [show 1 - g' / g = (g - g') / g by rw [sub_div, div_self hpos.ne'], div_lt_iff₀ hpos]; nlinarith
 
 theorem deshielding_claim_excluded (g g' : ℝ) (hg : (Bar.mk 42.5774784 42.5774786).mem g)
     (hg' : (pm 42.57638474 0.00000046).mem g') : ¬ (g ≤ g') := by
