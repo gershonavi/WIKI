@@ -66,6 +66,7 @@ import WikiPhysics.ElectrostaticGenerator
 import WikiPhysics.EmbodiedEnergy
 import WikiPhysics.EnergyDensity
 import WikiPhysics.EnsembleInterpretation
+import WikiPhysics.EntropyClassical
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

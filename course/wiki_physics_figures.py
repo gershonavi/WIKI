@@ -7030,6 +7030,122 @@ def eni_duane():
     save('ENI-4-duane')
 
 
+@fig('ETC-1-icewater')
+def etc_icewater():
+    Tr, Tg = 293.15, 273.15
+    t = np.linspace(0, 60, 300)          # minutes
+    Q = 33400 * (1 - np.exp(-t / 15))     # J: 100 g of ice melting, saturating
+    f, ax = plt.subplots(figsize=(6.2, 3.2))
+    ax.plot(t, Q / Tg, color=BLUE, lw=2, label='glass of ice water: +Q/273.15 K')
+    ax.plot(t, -Q / Tr, color=RED, lw=2, label='room: −Q/293.15 K')
+    ax.plot(t, Q / Tg - Q / Tr, color=INK, lw=2.4, label='total (isolated system)')
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('time (min)'); ax.set_ylabel('entropy change (J/K)')
+    ax.legend(fontsize=7, frameon=False, loc='center', bbox_to_anchor=(0.62, 0.68))
+    ax.set_title('100 g of ice melting in a 20 °C room: ΔS_total = Q(1/T_glass − 1/T_room) ≈ +8.3 J/K', fontsize=8)
+    save('ETC-1-icewater')
+
+
+@fig('ETC-2-paths')
+def etc_paths():
+    R = 8.314; Cp = 3.5 * R
+    T0, P0, T1, P1 = 300.0, 1.0, 600.0, 10.0
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    ax = axs[0]
+    ax.annotate('', xy=(T1, P0), xytext=(T0, P0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    ax.annotate('', xy=(T1, P1), xytext=(T1, P0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    ax.annotate('', xy=(T0, P1), xytext=(T0, P0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    ax.annotate('', xy=(T1, P1), xytext=(T0, P1), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    TT = np.linspace(T0, T1, 50)
+    ax.plot(TT, P0 * (P1 / P0) ** ((TT - T0) / (T1 - T0)), color=GREEN, lw=2, ls='--')
+    ax.plot([T0, T1], [P0, P1], 'o', color=INK)
+    ax.text(T0 - 5, P0 - 0.8, 'A (300 K, 1 bar)', fontsize=7, ha='left')
+    ax.text(T1 - 5, P1 + 0.4, 'B (600 K, 10 bar)', fontsize=7, ha='right')
+    ax.set_xlabel('T (K)'); ax.set_ylabel('P (bar)'); ax.set_ylim(-0.5, 11.5); ax.set_xlim(260, 640)
+    ax.set_title('three paths from A to B', fontsize=8)
+    ax = axs[1]
+    u = np.linspace(0, 1, 101)
+    pathA = np.where(u < 0.5, Cp * np.log((T0 + (T1 - T0) * 2 * u) / T0),
+                     Cp * np.log(T1 / T0) - R * np.log((P0 + (P1 - P0) * (2 * u - 1).clip(0)) / P0))
+    pathB = np.where(u < 0.5, -R * np.log((P0 + (P1 - P0) * 2 * u) / P0),
+                     -R * np.log(P1 / P0) + Cp * np.log((T0 + (T1 - T0) * (2 * u - 1).clip(0)) / T0))
+    Tu = T0 + (T1 - T0) * u; Pu = P0 * (P1 / P0) ** u
+    pathC = Cp * np.log(Tu / T0) - R * np.log(Pu / P0)
+    ax.plot(u, pathA, color=BLUE, lw=2, label='heat at 1 bar, then compress at 600 K')
+    ax.plot(u, pathB, color=RED, lw=2, label='compress at 300 K, then heat at 10 bar')
+    ax.plot(u, pathC, color=GREEN, lw=2, ls='--', label='diagonal')
+    total = Cp * np.log(T1 / T0) - R * np.log(P1 / P0)
+    ax.plot(1, total, 'o', color=INK); ax.text(0.97, total + 1.5, f'ΔS = {total:.2f} J/(mol·K)', fontsize=7, ha='right')
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('progress along the path'); ax.set_ylabel('S − S(A)  (J/(mol·K))')
+    ax.legend(fontsize=6.5, frameon=False, loc='lower left')
+    ax.set_title('ideal diatomic gas: every path ends at the same ΔS', fontsize=8)
+    f.tight_layout()
+    save('ETC-2-paths')
+
+
+@fig('ETC-3-TS-N2')
+def etc_ts_n2():
+    import CoolProp.CoolProp as CP
+    fl = 'Nitrogen'
+    Tt, Tc = CP.PropsSI('Ttriple', fl), CP.PropsSI('Tcrit', fl)
+    f, ax = plt.subplots(figsize=(6.4, 4.2))
+    Ts = np.linspace(Tt + 0.01, Tc - 0.05, 200)
+    sl = np.array([CP.PropsSI('S', 'T', T, 'Q', 0, fl) for T in Ts]) / 1000
+    sv = np.array([CP.PropsSI('S', 'T', T, 'Q', 1, fl) for T in Ts]) / 1000
+    ax.plot(np.r_[sl, sv[::-1]], np.r_[Ts, Ts[::-1]], color=RED, lw=2)
+    for P in [1, 5, 10, 20, 50, 100, 200]:
+        TT = np.linspace(Tt + 0.5, 300, 300)
+        ss = []
+        for T in TT:
+            try:
+                ss.append(CP.PropsSI('S', 'T', T, 'P', P * 1e5, fl) / 1000)
+            except ValueError:
+                ss.append(np.nan)
+        ax.plot(ss, TT, color=INK, lw=0.8)
+        k = np.nanargmax(np.array(ss) > -1e9) if P < 50 else -1
+        ax.text(ss[-1] + 0.02, 300, f'{P}', fontsize=6, va='bottom')
+    for H in [0, 100, 200, 300]:
+        Pg = np.logspace(5, np.log10(2e7), 200)
+        pts = []
+        for P in Pg:
+            try:
+                T = CP.PropsSI('T', 'H', H * 1e3, 'P', P, fl)
+                s_ = CP.PropsSI('S', 'H', H * 1e3, 'P', P, fl) / 1000
+                if Tt < T <= 300:
+                    pts.append((s_, T))
+            except ValueError:
+                pass
+        if pts:
+            pts = np.array(pts)
+            ax.plot(pts[:, 0], pts[:, 1], color=BLUE, lw=0.8)
+            ax.text(pts[0, 0], pts[0, 1] + 3, f'{H}', color=BLUE, fontsize=6)
+    ax.set_xlabel('specific entropy s (kJ/(kg·K))'); ax.set_ylabel('temperature T (K)')
+    ax.set_ylim(60, 310)
+    ax.set_title('T–s diagram of nitrogen: saturation dome (red), isobars in bar (black), isenthalps in kJ/kg (blue)', fontsize=7)
+    save('ETC-3-TS-N2')
+
+
+@fig('ETC-4-lostwork')
+def etc_lostwork():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    TH = np.linspace(300, 1500, 200); Ta = 300
+    axs[0].plot(TH, 1 - Ta / TH, color=BLUE, lw=2, label='heat engine: W_max/Q_H = 1 − T_a/T_H')
+    axs[0].set_xlabel('T_H (K), with T_a = 300 K'); axs[0].set_ylabel('W_max / Q_H')
+    axs[0].set_title('Carnot limit for a heat engine', fontsize=8); axs[0].set_ylim(0, 1)
+    Si = np.linspace(0, 1.0, 50); QH = 1000; THv = 600
+    W = (1 - Ta / THv) * QH - Ta * Si
+    axs[1].plot(Si, W, color=BLUE, lw=2, label='work W')
+    axs[1].plot(Si, Ta / THv * QH + Ta * Si, color=RED, lw=2, label='heat to cold sink Q_a')
+    axs[1].axhline((1 - Ta / THv) * QH, color=GREY, ls=':', lw=1)
+    axs[1].text(0.6, (1 - Ta / THv) * QH + 15, 'W_max (Carnot)', fontsize=7)
+    axs[1].set_xlabel('entropy produced per cycle S_i (J/K)'); axs[1].set_ylabel('energy per cycle (J)')
+    axs[1].set_title('Q_H = 1000 J, T_H = 600 K, T_a = 300 K: lost work T_a·S_i', fontsize=8)
+    axs[1].legend(fontsize=7, frameon=False, loc='center right')
+    f.tight_layout()
+    save('ETC-4-lostwork')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
