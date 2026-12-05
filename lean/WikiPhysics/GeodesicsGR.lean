@@ -53,8 +53,8 @@ theorem twin_factor : Real.sqrt (1 - 0.6 ^ 2) = (0.8 : ℝ) := by
 
 /-- For `0 ≤ v < 1` any moving segment has `√(1 − v²) ≤ 1`, with equality only at `v = 0`. -/
 theorem moving_clock_slower (v : ℝ) (hv : 0 < v) (hv1 : v < 1) : Real.sqrt (1 - v ^ 2) < 1 := by
-  rw [show (1 : ℝ) = Real.sqrt 1 by simp]
-  exact Real.sqrt_lt_sqrt (by nlinarith) (by nlinarith)
+  rw [Real.sqrt_lt' one_pos]
+  nlinarith
 
 /-! ## Charged particles -/
 
