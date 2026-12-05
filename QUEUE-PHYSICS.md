@@ -151,7 +151,7 @@
 - [=] Exothermic process — מכוסה בוויקיפדיה העברית: תגובה אקסותרמית
 - [x] Fermi level
 - [x] Fermi surface
-- [ ] Fiber-optic cable
+- [x] Fiber-optic cable
 - [ ] Flight
 - [ ] Fluctuation theorem
 - [ ] Fluctuation–dissipation theorem
