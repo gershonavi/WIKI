@@ -66,6 +66,14 @@ theorem short_range (u : ℝ) (hu : 0 < u) :
     u * ((u ^ 2 - u + 1) / (u ^ 2 + u)) = (u ^ 2 - u + 1) / (u + 1) := by
   rw [show u ^ 2 + u = u * (u + 1) by ring, mul_div_assoc', mul_comm u, mul_div_mul_right _ _ hu.ne']
 
+/-- Time-averaged radial Poynting flux ∝ Re(E_θ · conj H_φ). With y = 1/(kr):
+E_θ ∝ (y³ − y) − i y², conj H_φ ∝ y − i y². The real part is −y², from the radiation terms alone:
+the near-field terms carry no net power (they are 90° out of phase). The imaginary (reactive) part
+is −y⁵, which dominates close to the source. -/
+theorem poynting_real (y : ℝ) : (y ^ 3 - y) * y - (-y ^ 2) * (-y ^ 2) = -y ^ 2 := by ring
+
+theorem poynting_imag (y : ℝ) : (y ^ 3 - y) * (-y ^ 2) + (-y ^ 2) * y = -y ^ 5 := by ring
+
 /-! ## Examples -/
 
 theorem dsn_fraunhofer :
