@@ -102,7 +102,7 @@
 - [x] Cockcroft–Walton generator
 - [x] Computational fluid dynamics
 - [x] Conformal field theory
-- [ ] Constant of motion
+- [x] Constant of motion
 - [ ] Contact mechanics
 - [ ] Cosmic variance
 - [ ] Cosmological principle
