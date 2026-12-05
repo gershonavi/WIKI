@@ -208,7 +208,7 @@
 - [x] Linear motion
 - [x] Linear particle accelerator
 - [x] Linearization
-- [ ] Local hidden-variable theory
+- [x] Local hidden-variable theory
 - [ ] Lorentz covariance
 - [ ] Lorentz group
 - [ ] Luminance
