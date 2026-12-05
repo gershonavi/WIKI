@@ -201,7 +201,7 @@
 - [x] Irradiance
 - [x] Josephson junction
 - [x] Length contraction
-- [ ] Lie algebra extension
+- [x] Lie algebra extension
 - [ ] Lie superalgebra
 - [ ] Light-emitting diode physics
 - [ ] Linear density
