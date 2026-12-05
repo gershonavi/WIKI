@@ -26,6 +26,7 @@ import WikiPhysics.BreakingWave
 import WikiPhysics.CaesiumStandard
 import WikiPhysics.CanonicalEnsemble
 import WikiPhysics.Cathode
+import WikiPhysics.CelestialMechanics
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality

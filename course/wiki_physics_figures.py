@@ -3611,6 +3611,119 @@ def cat_diode():
     save('CAT-3-diode')
 
 
+# ===================================================================== Celestial mechanics
+@fig('CLM-1-kepler')
+def clm_kepler():
+    a, e = 1.0, 0.6
+    b = a * np.sqrt(1 - e ** 2)
+    E = np.linspace(0, 2 * np.pi, 400)
+    x = a * (np.cos(E) - e)
+    y = b * np.sin(E)
+    ax = blank(5.6, 3.4)
+    ax.plot(x, y, color=INK, lw=1.5)
+    ax.plot(0, 0, 'o', color=ORANGE, ms=12)
+    ax.text(0.03, -0.2, 'Sun (focus)', fontsize=8)
+    # equal areas: two sectors with equal time
+    def pos(M):
+        from scipy.optimize import brentq
+        Ee = brentq(lambda Z: Z - e * np.sin(Z) - M, M - 2, M + 2)
+        return a * (np.cos(Ee) - e), b * np.sin(Ee)
+    for M0, col in [(-0.25, BLUE), (np.pi - 0.25, GREEN)]:
+        pts = [pos(M0 + t) for t in np.linspace(0, 0.5, 30)]
+        poly = [(0, 0)] + pts
+        ax.add_patch(Polygon(poly, fc=col, alpha=0.35, ec=col))
+    ax.text(0.45, 0.1, 'equal\nareas', fontsize=8, color=BLUE)
+    ax.text(-1.45, 0.42, 'equal times', fontsize=8, color=GREEN)
+    ax.plot([a * (1 - e)], [0], 'o', color=BLUE, ms=4)
+    ax.text(a * (1 - e) + 0.03, 0.03, 'perihelion', fontsize=8)
+    ax.plot([-a * (1 + e)], [0], 'o', color=GREEN, ms=4)
+    ax.text(-a * (1 + e) - 0.05, -0.12, 'aphelion', fontsize=8, ha='right')
+    ax.set_xlim(-1.9, 0.9)
+    ax.set_ylim(-0.95, 0.95)
+    save('CLM-1-kepler')
+
+
+@fig('CLM-2-lagrange')
+def clm_lagrange():
+    mu = 0.1
+    x = np.linspace(-1.6, 1.6, 500)
+    X, Y = np.meshgrid(x, x)
+    r1 = np.sqrt((X + mu) ** 2 + Y ** 2)
+    r2 = np.sqrt((X - 1 + mu) ** 2 + Y ** 2)
+    Om = 0.5 * (X ** 2 + Y ** 2) + (1 - mu) / r1 + mu / r2
+    f, ax = plt.subplots(figsize=(4.8, 4.4))
+    levels = np.sort(np.concatenate([np.linspace(1.5, 2.2, 14), [1.69, 1.73, 1.79]]))
+    ax.contour(X, Y, np.minimum(Om, 3), levels=levels, colors=GREY, linewidths=0.7)
+    from scipy.optimize import brentq
+    def dOm(xx):
+        return xx - (1 - mu) * (xx + mu) / abs(xx + mu) ** 3 - mu * (xx - 1 + mu) / abs(xx - 1 + mu) ** 3
+    L1 = brentq(dOm, -mu + 0.05, 1 - mu - 0.05)
+    L2 = brentq(dOm, 1 - mu + 0.05, 2)
+    L3 = brentq(dOm, -2, -mu - 0.05)
+    pts = {'L1': (L1, 0), 'L2': (L2, 0), 'L3': (L3, 0), 'L4': (0.5 - mu, np.sqrt(3) / 2), 'L5': (0.5 - mu, -np.sqrt(3) / 2)}
+    for k, (px, py) in pts.items():
+        ax.plot(px, py, 'x' if k in ('L1', 'L2', 'L3') else 'o', color=RED, ms=8, mew=2)
+        ax.text(px + 0.05, py + 0.07, k, color=RED, fontsize=9)
+    ax.plot(-mu, 0, 'o', color=ORANGE, ms=14)
+    ax.plot(1 - mu, 0, 'o', color=BLUE, ms=7)
+    ax.set_aspect('equal')
+    ax.set_title('Lagrange points, rotating frame, mass ratio 0.1\n(×: unstable; ●: stable if ratio < 0.0385)', fontsize=8.5)
+    ax.set_xticks([]); ax.set_yticks([])
+    save('CLM-2-lagrange')
+
+
+@fig('CLM-3-mercury')
+def clm_mercury():
+    items = [('Venus', 277.4), ('Jupiter', 153.6), ('Earth', 90.0), ('other planets', 10.6), ('solar oblateness', 0.03),
+             ('general relativity', 43.0)]
+    f, ax = plt.subplots(figsize=(5.6, 3.0))
+    left = 0
+    cols = [BLUE, GREEN, ORANGE, GREY, GREY, RED]
+    for (n, v), c in zip(items, cols):
+        ax.barh(0, v, left=left, color=c, edgecolor='white')
+        if v > 80:
+            ax.text(left + v / 2, 0, f'{n}\n{v:g}″', ha='center', va='center', fontsize=7.5, color='white')
+        left += v
+    ax.annotate('general relativity: 43″', xy=(553, -0.3), xytext=(420, -0.75), fontsize=8, color=RED,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    ax.barh(1, 574.1, color=INK)
+    ax.text(287, 1, 'observed: 574″ per century (relative to the stars)', ha='center', va='center', color='white', fontsize=8)
+    ax.set_yticks([0, 1]); ax.set_yticklabels(['computed', 'observed'])
+    ax.set_xlabel('advance of Mercury\'s perihelion (arcseconds per century)')
+    ax.set_xlim(0, 600)
+    ax.set_ylim(-0.9, 1.5)
+    save('CLM-3-mercury')
+
+
+@fig('CLM-4-chaos')
+def clm_chaos():
+    from scipy.integrate import solve_ivp
+    m = np.array([3.0, 4.0, 5.0])
+    def rhs(t, y):
+        r = y[:6].reshape(3, 2); v = y[6:].reshape(3, 2)
+        a = np.zeros((3, 2))
+        for i in range(3):
+            for j in range(3):
+                if i != j:
+                    d = r[j] - r[i]
+                    a[i] += m[j] * d / (np.dot(d, d) + 1e-6) ** 1.5
+        return np.concatenate([v.ravel(), a.ravel()])
+    y0 = np.array([1, 3, -2, -1, 1, -1, 0, 0, 0, 0, 0, 0], float)
+    f, ax = plt.subplots(figsize=(5.2, 3.6))
+    for dx, col, ls in [(0, BLUE, '-'), (1e-3, RED, '--')]:
+        yy = y0.copy(); yy[0] += dx
+        sol = solve_ivp(rhs, (0, 40), yy, rtol=1e-10, atol=1e-12, max_step=0.01)
+        ax.plot(sol.y[0], sol.y[1], color=col, lw=0.8, ls=ls, label=f'body of mass 3, start shifted by {dx:g}')
+    ax.plot(1, 3, 'o', color=INK)
+    ax.set_aspect('equal')
+    ax.legend(fontsize=7.5, loc='lower left')
+    ax.set_title('three-body problem (Burrau, masses 3, 4, 5): t = 0 to 40', fontsize=9)
+    ax.set_xticks([]); ax.set_yticks([])
+    for sp in ax.spines.values():
+        sp.set_visible(False)
+    save('CLM-4-chaos')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
