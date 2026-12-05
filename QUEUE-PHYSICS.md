@@ -188,7 +188,7 @@
 - [x] High-energy nuclear physics
 - [x] Hulse–Taylor pulsar
 - [x] Hydrogen ion
-- [ ] Hydrogen spectral series
+- [x] Hydrogen spectral series
 - [ ] Hydrogen-alpha
 - [ ] Illuminance
 - [ ] Impact (mechanics)
