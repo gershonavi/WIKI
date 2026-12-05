@@ -9368,6 +9368,75 @@ def gcv_hole():
     save('GCV-3-hole')
 
 
+
+# ===================================================================== Generator (mathematics)
+@fig('GEN-1-roots')
+def gen_roots():
+    from math import gcd
+    n = 12
+    f, axs = plt.subplots(1, 2, figsize=(8.0, 4.0))
+    z = np.exp(2j * np.pi * np.arange(n) / n)
+    for ax, k in zip(axs, (5, 4)):
+        ax.add_patch(Circle((0, 0), 1, fill=False, ec=GREY, lw=0.7))
+        for j in range(n):
+            col = GREEN if gcd(j, n) == 1 else GREY
+            ax.plot(z[j].real, z[j].imag, 'o', color=col, ms=7 if gcd(j, n) == 1 else 5)
+            ax.text(1.17 * z[j].real, 1.17 * z[j].imag, str(j), ha='center', va='center', fontsize=8)
+        path = [(k * m) % n for m in range(n + 1)]
+        reached = sorted(set(path))
+        for a, b in zip(path[:-1], path[1:]):
+            if a == b: break
+            arrow(ax, (0.92 * z[a].real, 0.92 * z[a].imag), (0.92 * z[b].real, 0.92 * z[b].imag), c=BLUE, lw=1, ms=8)
+        ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-1.4, 1.4); ax.set_ylim(-1.5, 1.4)
+        ax.set_title(f'powers of ω^{k}: reaches {len(reached)} of 12' + (' → generator' if len(reached) == n else ''), fontsize=9)
+    axs[1].text(-1.35, -1.45, 'green: the φ(12) = 4 generators ω^1, ω^5, ω^7, ω^11 (gcd(k,12) = 1)', fontsize=8, color=GREEN)
+    save('GEN-1-roots')
+
+
+@fig('GEN-2-rotation')
+def gen_rotation():
+    th = 2.0
+    J = np.array([[0, -1], [1, 0]])
+    v0 = np.array([1.0, 0.0])
+    f, ax = plt.subplots(figsize=(5.4, 4.2))
+    ax.add_patch(Circle((0, 0), 1, fill=False, ec=GREY, lw=0.7, ls='--'))
+    term = v0.copy(); S = v0.copy(); pts = [S.copy()]
+    for k in range(1, 13):
+        term = th / k * (J @ term)
+        S = S + term
+        pts.append(S.copy())
+    pts = np.array(pts)
+    ax.plot(pts[:, 0], pts[:, 1], '-o', color=BLUE, ms=3, lw=1)
+    for k in (0, 1, 2, 3):
+        ax.text(pts[k, 0] + 0.06, pts[k, 1] + 0.04, f'N={k}', fontsize=7, color=BLUE)
+    exact = np.array([np.cos(th), np.sin(th)])
+    ax.plot(*exact, '*', color=RED, ms=12)
+    ax.annotate('limit: exp(θJ)·e₁ = (cos θ, sin θ)', xy=exact, xytext=(-1.95, -0.75), color=RED, fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=RED, lw=0.8))
+    ax.set_aspect('equal'); ax.set_xlim(-2.0, 1.6); ax.set_ylim(-1.2, 2.4)
+    ax.axhline(0, color=GREY, lw=0.5); ax.axvline(0, color=GREY, lw=0.5)
+    ax.set_title('partial sums Σ (θJ)ⁿ/n! · e₁ of the rotation generator, θ = 2', fontsize=9)
+    save('GEN-2-rotation')
+
+
+@fig('GEN-3-translation')
+def gen_translation():
+    from math import factorial
+    x = np.linspace(-4, 4, 400)
+    a = 1.5
+    f, ax = plt.subplots(figsize=(6.2, 3.5))
+    ax.plot(x, np.sin(x), color=GREY, lw=1.5, label='f(x) = sin x')
+    ax.plot(x, np.sin(x + a), color=RED, lw=2.5, label='f(x + a), a = 1.5')
+    ders = [np.sin, np.cos, lambda t: -np.sin(t), lambda t: -np.cos(t)]
+    for N, col in [(1, ORANGE), (3, GREEN), (7, BLUE)]:
+        S = sum(a ** n / factorial(n) * ders[n % 4](x) for n in range(N + 1))
+        ax.plot(x, S, color=col, lw=1.2, ls='--', label=f'Σ_(n≤{N}) aⁿ/n! · dⁿf/dxⁿ')
+    ax.set_ylim(-2.2, 2.6); ax.set_xlabel('x')
+    ax.legend(fontsize=7, frameon=False, loc='upper left', ncol=2)
+    ax.set_title('momentum generates translations: exp(a d/dx) f(x) = f(x + a)', fontsize=9)
+    save('GEN-3-translation')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
