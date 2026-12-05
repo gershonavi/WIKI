@@ -179,6 +179,7 @@ import WikiPhysics.NMRSpectroscopy
 import WikiPhysics.NuclearReaction
 import WikiPhysics.NuclearStructure
 import WikiPhysics.Observable
+import WikiPhysics.ObservationalCosmology
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

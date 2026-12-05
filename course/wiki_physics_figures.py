@@ -15705,6 +15705,98 @@ def obs_unc():
     save('OBS-3-uncertainty')
 
 
+
+@fig('OCO-1-hubble')
+def oco_hubble():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    d = np.linspace(0, 2.2, 50)
+    for H, c, lab in ((500, GREY, 'Hubble 1929: 500'), (73.04, RED, 'Cepheids + SN Ia 2022: 73.0'),
+                      (67.4, BLUE, 'Planck CMB 2018: 67.4')):
+        a1.plot(d, H * d, color=c, lw=2, label=lab)
+    a1.set_xlabel('distance (Mpc)'); a1.set_ylabel('recession velocity (km/s)'); a1.set_ylim(0, 1200)
+    a1.set_title('Hubble law v = H0 d  (H0 in km/s/Mpc)', fontsize=9); a1.legend(fontsize=8)
+    yrs = [1927, 1929, 1956, 1958, 1976, 1976, 2001, 2018, 2022]
+    val = [625, 500, 180, 75, 55, 100, 72, 67.4, 73.04]
+    err = [0, 0, 0, 0, 0, 0, 8, 0.5, 1.04]
+    lab = ['Lemaître', 'Hubble', 'Humason–Mayall–Sandage', 'Sandage', 'Sandage–Tammann', 'de Vaucouleurs',
+           'HST Key Project', 'Planck', 'SH0ES']
+    a2.errorbar(yrs, val, yerr=err, fmt='o', color=INK, ms=4, capsize=3)
+    offs = [(4, 2), (4, 2), (4, 2), (4, -8), (4, -8), (4, 2), (-58, 6), (4, -10), (4, 4)]
+    for y, v, l, o in zip(yrs, val, lab, offs):
+        a2.annotate(l, (y, v), xytext=o, textcoords='offset points', fontsize=6.5)
+    a2.set_yscale('log'); a2.set_xlabel('year'); a2.set_ylabel('H0 (km/s/Mpc)')
+    a2.set_title('a century of H0: from 500 to the 67 vs 73 "tension"', fontsize=9)
+    a2.set_xlim(1920, 2040)
+    f.tight_layout()
+    save('OCO-1-hubble')
+
+
+@fig('OCO-2-distances')
+def oco_dist():
+    from scipy.integrate import quad
+    c = 299792.458; H0 = 70.0; DH = c / H0
+    z = np.linspace(0.01, 1.5, 120)
+    def dl(Om, OL):
+        Ok = 1 - Om - OL
+        out = []
+        for zz in z:
+            Dc = quad(lambda x: 1 / np.sqrt(Om * (1 + x) ** 3 + Ok * (1 + x) ** 2 + OL), 0, zz)[0]
+            if Ok > 1e-9:
+                Dm = np.sinh(np.sqrt(Ok) * Dc) / np.sqrt(Ok)
+            else:
+                Dm = Dc
+            out.append(DH * Dm * (1 + zz))
+        return np.array(out)
+    milne = dl(0, 0)
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    for (Om, OL), col, lab in (((0.3, 0.7), BLUE, r'flat, $\Omega_m=0.3,\ \Omega_\Lambda=0.7$'),
+                               ((1, 0), RED, r'matter only, $\Omega_m=1$'), ((0, 0), GREY, 'empty (coasting)')):
+        a1.plot(z, 5 * np.log10(dl(Om, OL) / milne), color=col, lw=2, label=lab)
+    a1.axvline(0.5, color=GREY, ls=':')
+    a1.set_xlabel('redshift z'); a1.set_ylabel('magnitude difference from empty universe')
+    a1.set_title('supernova Hubble diagram: accelerating = fainter', fontsize=9); a1.legend(fontsize=7.5)
+    zz = np.linspace(0, 20, 300)
+    Om, OL = 0.315, 0.685; tH = 977.79 / 67.4
+    lb = [tH * quad(lambda x: 1 / ((1 + x) * np.sqrt(Om * (1 + x) ** 3 + OL)), 0, q)[0] for q in zz]
+    a2.plot(zz, lb, color=GREEN, lw=2)
+    a2.axhline(13.80, color=GREY, ls='--'); a2.text(14, 14.2, 'age 13.8 Gyr', fontsize=8)
+    for q in (1, 3, 10):
+        t = tH * quad(lambda x: 1 / ((1 + x) * np.sqrt(Om * (1 + x) ** 3 + OL)), 0, q)[0]
+        a2.plot(q, t, 'o', color=GREEN); a2.annotate(f'z={q}: {t:.1f} Gyr', (q, t), xytext=(5, -12), textcoords='offset points', fontsize=7.5)
+    a2.set_xlabel('redshift z'); a2.set_ylabel('lookback time (Gyr)'); a2.set_ylim(0, 15)
+    a2.set_title('lookback time (Planck 2018 parameters)', fontsize=9)
+    f.tight_layout()
+    save('OCO-2-distances')
+
+
+@fig('OCO-3-cmb')
+def oco_cmb():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    h, k, c = 6.62607015e-34, 1.380649e-23, 2.99792458e8
+    T = 2.72548
+    nu = np.logspace(9, 12.5, 400)
+    I = 2 * h * nu ** 3 / c ** 2 / np.expm1(h * nu / (k * T)) * 1e20
+    a1.loglog(nu / 1e9, I, color=BLUE, lw=2, label='blackbody 2.725 K')
+    a1.axvline(160.2, color=GREY, ls=':'); a1.text(175, 900, 'peak 160 GHz', fontsize=8)
+    nupw = c / 0.0735
+    Ipw = 2 * h * nupw ** 3 / c ** 2 / np.expm1(h * nupw / (k * 3.5)) * 1e20
+    a1.errorbar([nupw / 1e9], [Ipw], fmt='s', color=RED, ms=6, label='Penzias–Wilson 1965 (7.35 cm, 3.5 ± 1 K)')
+    a1.set_ylim(1e-2, 2e3); a1.set_xlabel('frequency (GHz)'); a1.set_ylabel(r'$I_\nu$ (10$^{-20}$ W m$^{-2}$ Hz$^{-1}$ sr$^{-1}$)')
+    a1.set_title('cosmic microwave background spectrum', fontsize=9); a1.legend(fontsize=7.5, loc='lower center')
+    Q = 1.293; tau = 878.4
+    TMeV = np.logspace(np.log10(3), np.log10(0.06), 300)
+    t = 1.32 / TMeV ** 2
+    eq = np.exp(-Q / TMeV)
+    frozen = np.where(TMeV > 0.72, eq, np.exp(-Q / 0.72) * np.exp(-(t - 1.32 / 0.72 ** 2) / tau))
+    a2.semilogx(t, eq / (1 + eq), color=GREY, ls='--', lw=1.5, label=r'equilibrium $e^{-Q/kT}$')
+    a2.semilogx(t, frozen / (1 + frozen), color=ORANGE, lw=2, label='freeze-out, then neutron decay')
+    a2.axvline(180, color=GREY, ls=':'); a2.text(190, 0.35, 'deuterium\nbottleneck\nbreaks', fontsize=7.5)
+    a2.set_xlabel('time after the Big Bang (s)'); a2.set_ylabel('neutron fraction n/(n+p)')
+    a2.set_title('why the universe is 25% helium: Y = 2 n/(n+p)', fontsize=9); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('OCO-3-cmb')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
