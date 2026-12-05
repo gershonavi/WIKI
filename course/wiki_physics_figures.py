@@ -3186,6 +3186,110 @@ def brl_trine():
     save('BRL-4-trine')
 
 
+# ===================================================================== Bound state
+@fig('BST-1-levels')
+def bst_levels():
+    r = np.linspace(0.05, 12, 400)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(r, -1 / r, color=INK, lw=2)
+    for n in range(1, 6):
+        E = -0.5 / n ** 2
+        ax.hlines(E, 0.05, min(12, 2 * n ** 2), color=BLUE, lw=1.4)
+        if n <= 3:
+            ax.text(12.2, E, f'n = {n}', fontsize=8, va='center', color=BLUE)
+    ax.fill_between([0, 12], 0, 0.45, color=ORANGE, alpha=0.2)
+    ax.text(5, 0.2, 'continuum: scattering states (E > 0)', fontsize=8.5, color=ORANGE)
+    ax.text(5, -0.62, 'bound states: discrete, E < 0', fontsize=8.5, color=BLUE)
+    ax.axhline(0, color=GREY, lw=0.8)
+    ax.set_ylim(-0.75, 0.45)
+    ax.set_xlim(0, 13.5)
+    ax.set_xlabel('distance r (Bohr radii)')
+    ax.set_ylabel('energy (Hartree)')
+    ax.set_title('hydrogen atom: Coulomb potential and levels E = −1/(2n²)', fontsize=9)
+    save('BST-1-levels')
+
+
+@fig('BST-2-wellgraph')
+def bst_wellgraph():
+    z0 = 8.0
+    z = np.linspace(0.001, z0, 2000)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    rhs = np.sqrt(z0 ** 2 - z ** 2) / z
+    t = np.tan(z)
+    t[np.abs(t) > 12] = np.nan
+    ax.plot(z, t, color=BLUE, lw=1.6, label='tan z (even states)')
+    c = -1 / np.tan(z)
+    c[np.abs(c) > 12] = np.nan
+    ax.plot(z, c, color=GREEN, lw=1.6, label='−cot z (odd states)')
+    ax.plot(z, rhs, color=RED, lw=2, label=r'$\sqrt{z_0^2-z^2}/z$')
+    from scipy.optimize import brentq
+    roots = []
+    for k in range(6):
+        for g in (lambda x: np.tan(x) - np.sqrt(z0 ** 2 - x ** 2) / x, lambda x: -1 / np.tan(x) - np.sqrt(z0 ** 2 - x ** 2) / x):
+            a, b = k * np.pi / 2 + 1e-6, (k + 1) * np.pi / 2 - 1e-6
+            b = min(b, z0 - 1e-9)
+            if a < b and g(a) * g(b) < 0:
+                try:
+                    roots.append(brentq(g, a, b))
+                except Exception:
+                    pass
+    for r_ in sorted(set(np.round(roots, 6))):
+        ax.plot(r_, np.sqrt(z0 ** 2 - r_ ** 2) / r_, 'o', color=INK, ms=5)
+    ax.set_ylim(-2, 10)
+    ax.set_xlim(0, 8.5)
+    ax.set_xlabel(r'$z = a\sqrt{2m(E+V_0)}/\hbar$')
+    ax.set_title(r'finite square well, $z_0 = 8$: 6 bound states', fontsize=9)
+    ax.legend(fontsize=7.5, loc='upper right')
+    save('BST-2-wellgraph')
+
+
+@fig('BST-3-nodes')
+def bst_nodes():
+    from scipy.linalg import eigh_tridiagonal
+    N = 1500
+    x = np.linspace(-3, 3, N)
+    h = x[1] - x[0]
+    V = np.where(np.abs(x) < 1, -32.0, 0.0)
+    d = 1 / h ** 2 + V
+    e = -0.5 / h ** 2 * np.ones(N - 1)
+    w, v = eigh_tridiagonal(d, e, select='i', select_range=(0, 3))
+    f, ax = plt.subplots(figsize=(5.4, 3.4))
+    ax.plot(x, V, color=INK, lw=1.5)
+    for k in range(4):
+        psi = v[:, k] / np.max(np.abs(v[:, k])) * 1.4
+        if psi[N // 2 + 10] < 0 and k % 2 == 0:
+            psi = -psi
+        ax.plot(x, w[k] + psi, color=[BLUE, GREEN, ORANGE, RED][k], lw=1.5)
+        ax.axhline(w[k], color=GREY, lw=0.5, ls=':')
+        ax.text(2.1, w[k] + 0.6, f'n = {k + 1}: {k} node' + ('s' if k != 1 else ''), fontsize=8)
+    ax.set_xlabel('x')
+    ax.set_ylabel('energy (and ψ, offset)')
+    ax.set_ylim(-34, 4)
+    save('BST-3-nodes')
+
+
+@fig('BST-4-yukawa')
+def bst_yukawa():
+    from scipy.linalg import eigh_tridiagonal
+    def E0(D, R=80, N=8000):
+        r = np.linspace(R / N, R, N); hh = r[1] - r[0]
+        Vv = -np.exp(-r / D) / r
+        return eigh_tridiagonal(1 / hh ** 2 + Vv, -0.5 / hh ** 2 * np.ones(N - 1), select='i', select_range=(0, 0))[0][0]
+    Ds = np.logspace(np.log10(0.86), 2, 40)
+    Es = np.array([E0(D) for D in Ds])
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.semilogx(Ds, -Es / 0.5, color=BLUE, lw=2)
+    ax.axvline(0.84, color=RED, ls='--', lw=1)
+    ax.text(0.62, 0.55, 'no bound\nstate', color=RED, fontsize=8.5)
+    ax.axhline(1, color=GREY, ls=':', lw=1)
+    ax.text(12, 1.03, 'Coulomb limit (massless carrier)', fontsize=8, color=GREY)
+    ax.set_xlabel(r'$D = \alpha\mu c^2 / (m_\chi c^2)$ (log scale)')
+    ax.set_ylabel('binding energy / Coulomb value')
+    ax.set_ylim(0, 1.15)
+    ax.set_xlim(0.6, 100)
+    save('BST-4-yukawa')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
