@@ -164,7 +164,7 @@
 - [x] Fusion power
 - [x] Gas laws
 - [x] General covariance
-- [ ] Generator (mathematics)
+- [x] Generator (mathematics)
 - [ ] Geodesics in general relativity
 - [ ] Geophysical survey (archaeology)
 - [ ] Gradient-index optics
