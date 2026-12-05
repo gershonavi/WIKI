@@ -106,6 +106,7 @@ import WikiPhysics.GravitationalPotential
 import WikiPhysics.Gravitoelectromagnetism
 import WikiPhysics.GravityOfEarth
 import WikiPhysics.GroundState
+import WikiPhysics.GyromagneticRatio
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

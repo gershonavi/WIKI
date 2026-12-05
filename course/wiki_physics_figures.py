@@ -10589,6 +10589,110 @@ def gst_caesium():
     save('GST-4-caesium')
 
 
+# ---------- Gyromagnetic ratio ----------
+_GYR_NUC = [('1H', 42.577478), ('2H', 6.536), ('3H', 45.415), ('3He', -32.434), ('7Li', 16.546),
+            ('13C', 10.7084), ('14N', 3.077), ('15N', -4.316), ('17O', -5.772), ('19F', 40.078),
+            ('23Na', 11.262), ('27Al', 11.103), ('29Si', -8.465), ('31P', 17.235), ('35Cl', 4.176),
+            ('57Fe', 1.382), ('63Cu', 11.319), ('67Zn', 2.669), ('129Xe', -11.777)]
+
+
+@fig('GYR-1-ring')
+def gyr_ring():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    t = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(t), 0.35 * np.sin(t), color=INK, lw=2)
+    for th in (0.3, 2.0, 3.6, 5.0):
+        P = np.array([np.cos(th), 0.35 * np.sin(th)]); T = np.array([-np.sin(th), 0.35 * np.cos(th)])
+        T = T / np.linalg.norm(T)
+        arrow(ax, P, P + 0.32 * T, c=BLUE, lw=1.6)
+    arrow(ax, (0, 0), (0, 1.25), c=RED, lw=2.2)
+    ax.text(0.06, 1.15, r'$\mathbf{L}=mvr\,\hat z$', color=RED, fontsize=10)
+    arrow(ax, (0.25, 0), (0.25, 0.85), c=GREEN, lw=2.2)
+    ax.text(0.31, 0.6, r'$\boldsymbol{\mu}=IA\,\hat z$', color=GREEN, fontsize=10)
+    ax.plot([0, 1], [0, 0], color=GREY, lw=0.8, ls=':'); ax.text(0.45, -0.1, '$r$', fontsize=10)
+    ax.text(-1.15, -0.62, r'$I=\frac{qv}{2\pi r},\ A=\pi r^2$' + '\n' + r'$\mu=\frac{qvr}{2}=\frac{q}{2m}L$', fontsize=9)
+    ax.text(0.75, -0.45, '$q,\\ m$', color=BLUE, fontsize=10)
+    ax.set_xlim(-1.3, 1.4); ax.set_ylim(-0.8, 1.45); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('charged ring: $\\gamma=q/2m$', fontsize=9)
+    ax = axs[1]
+    phi = np.radians(30)
+    Lh = 1.3
+    top = np.array([0, Lh * np.cos(phi)]); rr = Lh * np.sin(phi)
+    ax.plot(rr * np.cos(t), top[1] + 0.3 * rr * np.sin(t), color=GREY, lw=1, ls='--')
+    arrow(ax, (0, -0.2), (0, 1.55), c=INK, lw=1.4); ax.text(0.05, 1.5, r'$\mathbf{B}$', fontsize=11)
+    tip = np.array([rr * np.cos(-0.5), top[1] + 0.3 * rr * np.sin(-0.5)])
+    arrow(ax, (0, 0), tip, c=RED, lw=2.2); ax.text(tip[0] + 0.04, tip[1] - 0.12, r'$\mathbf{J},\ \boldsymbol{\mu}$', color=RED, fontsize=10)
+    arrow(ax, tip, tip + np.array([0.28, 0.07]), c=BLUE, lw=1.8)
+    ax.text(tip[0] + 0.3, tip[1] + 0.2, r'$\frac{d\mathbf{J}}{dt}=\boldsymbol{\mu}\times\mathbf{B}$', color=BLUE, fontsize=9)
+    ax.plot([0, 0], [0, top[1]], color=GREY, lw=0.6)
+    ax.text(0.04, 0.35, r'$\phi$', fontsize=10)
+    ax.text(-1.05, -0.45, r'radius of the circle: $J\sin\phi$' + '\n' + r'$\omega=\frac{\mu B\sin\phi}{J\sin\phi}=\gamma B$', fontsize=9)
+    ax.set_xlim(-1.1, 1.3); ax.set_ylim(-0.7, 1.7); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Larmor precession ($\\gamma>0$)', fontsize=9)
+    save('GYR-1-ring')
+
+
+@fig('GYR-2-nuclei')
+def gyr_nuclei():
+    names = [n for n, _ in _GYR_NUC]; vals = [v for _, v in _GYR_NUC]
+    order = np.argsort(vals)[::-1]
+    f, ax = plt.subplots(figsize=(8.6, 3.6))
+    cols = [BLUE if vals[i] > 0 else RED for i in order]
+    ax.bar(range(len(order)), [vals[i] for i in order], color=cols)
+    ax.set_xticks(range(len(order)))
+    ax.set_xticklabels([names[i] for i in order], fontsize=8)
+    for k, i in enumerate(order):
+        ax.text(k, vals[i] + (1 if vals[i] > 0 else -1), f'{vals[i]:.1f}', ha='center',
+                va='bottom' if vals[i] > 0 else 'top', fontsize=6.5)
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.set_ylabel(r'$\bar\gamma=\gamma/2\pi$ (MHz/T)')
+    ax.set_ylim(-40, 52)
+    ax.text(len(order) - 0.5, 45, 'electron: -28 025 MHz/T\n(about 660 times the proton)', ha='right', fontsize=8)
+    ax.set_title('gyromagnetic ratios of nuclei (blue: positive, red: negative)', fontsize=9)
+    save('GYR-2-nuclei')
+
+
+@fig('GYR-3-nmr')
+def gyr_nmr():
+    B = np.linspace(0, 12, 200)
+    f, ax = plt.subplots(figsize=(6.8, 3.8))
+    for n, g, c in (('1H', 42.577478, INK), ('19F', 40.078, ORANGE), ('31P', 17.235, GREEN),
+                    ('13C', 10.7084, BLUE), ('2H', 6.536, GREY), ('15N', -4.316, RED)):
+        ax.plot(B, abs(g) * B, color=c, lw=1.6, label=f'{n}' + (' (|γ|, γ<0)' if g < 0 else ''))
+    for b in (1.5, 3.0, 7.0, 11.7):
+        ax.axvline(b, color=GREY, lw=0.5, ls=':')
+        ax.text(b + 0.1, 495, f'{b} T', fontsize=7, color=GREY)
+    ax.annotate('1H at 1.5 T: 63.9 MHz', (1.5, 63.87), (0.2, 240), fontsize=7,
+                arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax.annotate('1H at 11.7 T: 500 MHz\n("500 MHz spectrometer")', (11.74, 500), (6.2, 420), fontsize=7,
+                arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax.set_xlabel('magnetic field $B$ (T)'); ax.set_ylabel(r'Larmor frequency $f=|\bar\gamma| B$ (MHz)')
+    ax.set_xlim(0, 12); ax.set_ylim(0, 530); ax.legend(fontsize=7, frameon=False, loc='upper left')
+    save('GYR-3-nmr')
+
+
+@fig('GYR-4-qed')
+def gyr_qed():
+    a = 1 / 137.035999177; x = a / np.pi
+    terms = [x / 2, -0.328478965579 * x ** 2, 1.181241456 * x ** 3, -1.9122457649 * x ** 4, 6.737 * x ** 5]
+    meas = 0.00115965218059
+    s = np.cumsum(terms)
+    f, ax = plt.subplots(figsize=(6.8, 3.6))
+    k = np.arange(1, 6)
+    ax.semilogy(k, np.abs(s - meas), 'o-', color=INK, lw=1.6, label='|theory up to order $(\\alpha/\\pi)^n$ - measured|')
+    ax.semilogy(k, np.abs(terms), 's--', color=BLUE, lw=1, label='size of the $n$-th term')
+    ax.semilogy([6], [abs(s[-1] + 4.47e-12 - meas)], 'D', color=GREEN, ms=6,
+                label=r'+ muon/tau loops, hadrons, weak ($4.5\times10^{-12}$)')
+    ax.axhline(1.3e-13, color=RED, lw=1, ls=':', label='measurement uncertainty (2023)')
+    ax.set_xticks([1, 2, 3, 4, 5, 6]); ax.set_xticklabels(['1', '2', '3', '4', '5', '5+'])
+    ax.set_xlabel('order $n$ of the QED series')
+    ax.set_ylabel(r'$a_e=(|g|-2)/2$')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('electron anomaly: each order brings theory closer to experiment', fontsize=9)
+    save('GYR-4-qed')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
