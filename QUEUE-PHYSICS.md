@@ -236,7 +236,7 @@
 - [x] Molecular diffusion
 - [x] Moment (physics)
 - [x] Monte Carlo method in statistical mechanics
-- [ ] MRI pulse sequence
+- [x] MRI pulse sequence
 - [ ] Multiverse
 - [ ] Naïve physics
 - [ ] Near and far field
