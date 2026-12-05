@@ -14931,6 +14931,71 @@ def nos_zenith():
     save('NOS-5-zenith')
 
 
+
+@fig('NRD-1-moderation')
+def nrd_moderation():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    ax = axs[0]
+    A = np.logspace(0, np.log10(240), 300)
+    ax.semilogx(A, 4 * A / (1 + A) ** 2, color=BLUE, lw=2)
+    for a, lab in ((1, 'H'), (2, 'D'), (12, 'C'), (16, 'O'), (56, 'Fe'), (238, 'U')):
+        ax.plot([a], [4 * a / (1 + a) ** 2], 'o', color=RED); ax.text(a * 1.08, 4 * a / (1 + a) ** 2 + 0.02, lab, fontsize=9)
+    ax.set_xlabel('mass number A of the target nucleus'); ax.set_ylabel(r'maximum energy loss per collision, $1-\alpha$')
+    ax.set_title(r'head-on elastic collision: $1-\alpha=4A/(1+A)^2$', fontsize=9)
+    ax = axs[1]
+    rng = np.random.default_rng(3)
+    for a, col, lab in ((1, BLUE, 'hydrogen'), (12, RED, 'carbon (graphite)')):
+        al = ((a - 1) / (a + 1)) ** 2
+        for k in range(3):
+            E = [2e6]
+            while E[-1] > 0.025 and len(E) < 400:
+                E.append(E[-1] * (al + (1 - al) * rng.random()))
+            ax.semilogy(range(len(E)), E, color=col, lw=0.9, alpha=0.8, label=lab if k == 0 else None)
+    ax.axhline(0.025, color=GREY, ls=':'); ax.text(60, 0.04, 'thermal, 0.025 eV', fontsize=8)
+    ax.set_xlabel('number of collisions'); ax.set_ylabel('neutron energy (eV)')
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title('slowing down from 2 MeV: about 18 collisions in hydrogen, about 115 in carbon', fontsize=9)
+    f.tight_layout()
+    save('NRD-1-moderation')
+
+
+@fig('NRD-2-spectrum')
+def nrd_spectrum():
+    f, ax = plt.subplots(figsize=(7.6, 3.6))
+    E = np.logspace(-4, 7.3, 800)
+    kT = 0.0253
+    th = E / kT ** 2 * np.exp(-E / kT)
+    watt = np.exp(-E / 0.988e6) * np.sinh(np.sqrt(2.249e-6 * E))
+    ax.loglog(E, E * th / (E * th).max(), color=BLUE, lw=2, label='thermal (Maxwell–Boltzmann, 20 °C)')
+    ax.loglog(E, E * watt / (E * watt).max(), color=RED, lw=2, label='fission spectrum (Watt, U-235)')
+    for x0, x1, lab in ((1e-4, 0.005, 'cold'), (0.005, 0.5, 'thermal'), (0.5, 1e5, 'epithermal /\nslowing down'), (1e5, 2e7, 'fast')):
+        ax.axvspan(x0, x1, color=GREY, alpha=0.06 if lab != 'thermal' else 0.12)
+        ax.text(np.sqrt(x0 * x1), 2.5, lab, ha='center', fontsize=8)
+    ax.set_ylim(1e-3, 5); ax.set_xlabel('neutron energy (eV)'); ax.set_ylabel(r'$E\,\phi(E)$ (normalised)')
+    ax.legend(fontsize=8, frameon=False, loc='lower center')
+    ax.set_title('neutrons are born fast (~2 MeV) and are slowed by nine orders of magnitude in a thermal reactor', fontsize=9)
+    f.tight_layout()
+    save('NRD-2-spectrum')
+
+
+@fig('NRD-3-lifetime')
+def nrd_lifetime():
+    f, ax = plt.subplots(figsize=(7.4, 3.8))
+    data = [('Byrne et al. 1996 (beam)', 889.2, 4.8, RED), ('Yue et al. 2013 (beam)', 887.7, 2.2, RED),
+            ('Serebrov et al. 2005 (bottle)', 878.5, 0.8, BLUE), ('Pichlmaier et al. 2010 (bottle)', 880.7, 1.8, BLUE),
+            ('Arzumanov et al. 2015 (bottle)', 880.2, 1.2, BLUE), ('Serebrov et al. 2018 (bottle)', 881.5, 0.9, BLUE),
+            ('UCNτ 2021 (magnetic bottle)', 877.75, 0.34, BLUE)]
+    for i, (lab, v, e, col) in enumerate(data):
+        ax.errorbar([v], [i], xerr=[e], fmt='o', color=col, capsize=3)
+        ax.text(869.5, i, lab, fontsize=8, va='center')
+    ax.axvspan(877.75 - 0.34, 877.75 + 0.34, color=BLUE, alpha=0.12)
+    ax.axvspan(887.7 - 2.2, 887.7 + 2.2, color=RED, alpha=0.12)
+    ax.set_xlim(869, 895); ax.set_yticks([]); ax.set_xlabel('free-neutron lifetime (s)')
+    ax.set_title('the neutron-lifetime puzzle: counting surviving neutrons (bottle) vs counting decay protons (beam)', fontsize=9)
+    f.tight_layout()
+    save('NRD-3-lifetime')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
