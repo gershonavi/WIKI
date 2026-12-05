@@ -11915,6 +11915,70 @@ def irm_exp():
     f.tight_layout()
     save('IRM-2-exp')
 
+@fig('IST-1-types')
+def ist_types():
+    f, axs = plt.subplots(1, 3, figsize=(10.0, 3.4))
+    ax = axs[0]
+    x = np.linspace(-1.6, 1.6, 200)
+    for off, y, lab, bx, by in ((0, x ** 2 / 2, 'stable', 0, 0.1), (4, -x ** 2 / 2 + 1.3, 'unstable', 4, 1.4), (8, 0 * x + 0.4, 'marginal', 8, 0.5)):
+        ax.plot(x + off, y, color=INK, lw=1.8)
+        ax.add_patch(Circle((bx, by), 0.1, color=RED))
+        ax.text(off, -0.6, lab, ha='center', fontsize=8)
+    ax.annotate('', (4.9, 0.75), (4.3, 1.25), arrowprops=dict(arrowstyle='->', color=RED))
+    ax.set_xlim(-2, 10); ax.set_ylim(-0.8, 1.9); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('potential energy: small push', fontsize=9)
+    ax = axs[1]
+    t = np.linspace(0, 6, 300)
+    ax.plot(t, 0.1 * np.exp(0.6 * t), color=RED, lw=1.8, label=r'Re$\,s>0$: $e^{0.6t}$')
+    ax.plot(t, np.exp(-0.4 * t) * np.cos(3 * t), color=BLUE, lw=1.5, label=r'Re$\,s<0$: decays')
+    ax.plot(t, 0.6 * np.cos(3 * t), color=GREEN, lw=1.2, ls='--', label=r'Re$\,s=0$, simple: bounded')
+    ax.plot(t, 0.25 * t, color=ORANGE, lw=1.8, label=r'$s=0$ double: $x\propto t$')
+    ax.set_ylim(-1.2, 3.5); ax.set_xlabel('time'); ax.set_ylabel('deviation $x(t)$')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('response of a linear system', fontsize=9)
+    ax = axs[2]
+    ax.axvspan(0, 2, color=RED, alpha=0.12); ax.axvspan(-2, 0, color=BLUE, alpha=0.08)
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(th), np.sin(th), color=INK, lw=1.5)
+    ax.axhline(0, color=GREY, lw=0.6); ax.axvline(0, color=GREY, lw=0.6)
+    ax.text(1.05, 1.55, 'unstable\n(continuous time)', fontsize=7, color=RED)
+    ax.text(-1.9, 1.55, 'stable\n(continuous)', fontsize=7, color=BLUE)
+    ax.text(-0.55, -0.15, 'inside: stable\n(discrete time)', fontsize=7, ha='center', va='top')
+    ax.set_xlim(-2, 2); ax.set_ylim(-2, 2); ax.set_aspect('equal')
+    ax.set_xlabel('Re'); ax.set_ylabel('Im')
+    ax.set_title('where the eigenvalues must lie', fontsize=9)
+    f.tight_layout()
+    save('IST-1-types')
+
+
+@fig('IST-2-growth')
+def ist_growth():
+    from scipy.special import iv
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    k = np.linspace(0.1, 800, 2000)
+    rho1, rho2, sig = 1000.0, 1.2, 0.072
+    A = (rho1 - rho2) / (rho1 + rho2)
+    s2 = A * 9.81 * k - sig * k ** 3 / (rho1 + rho2)
+    ax.plot(2 * np.pi / k * 100, np.sqrt(np.clip(s2, 0, None)), color=INK, lw=2)
+    kc = np.sqrt((rho1 - rho2) * 9.81 / sig)
+    ax.axvline(2 * np.pi / kc * 100, color=RED, ls='--', lw=1)
+    ax.text(2 * np.pi / kc * 100 * 1.1, 2, f'cutoff {2 * np.pi / kc * 100:.1f} cm', color=RED, fontsize=8)
+    ax.set_xscale('log'); ax.set_xlabel('wavelength (cm)'); ax.set_ylabel(r'growth rate (s$^{-1}$)')
+    ax.set_title('Rayleigh-Taylor: water above air', fontsize=9)
+    ax = axs[1]
+    x = np.linspace(0.001, 1, 400)
+    w2 = x * (1 - x ** 2) * iv(1, x) / iv(0, x)
+    ax.plot(x, np.sqrt(w2), color=INK, lw=2)
+    i = np.argmax(w2)
+    ax.plot(x[i], np.sqrt(w2[i]), 'o', color=RED)
+    ax.text(x[i], np.sqrt(w2[i]) + 0.02, f'fastest: $kR$ = {x[i]:.3f}, $\\lambda$ = {2 * np.pi / x[i]:.2f} R', ha='center', fontsize=8)
+    ax.axvline(1, color=RED, ls='--', lw=1); ax.text(0.97, 0.05, r'$\lambda=2\pi R$', ha='right', fontsize=8, color=RED)
+    ax.set_xlabel('$kR$'); ax.set_ylabel(r'growth rate / $\sqrt{\gamma/\rho R^3}$'); ax.set_ylim(0, 0.42)
+    ax.set_title('Plateau-Rayleigh: a liquid jet breaks into drops', fontsize=9)
+    f.tight_layout()
+    save('IST-2-growth')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

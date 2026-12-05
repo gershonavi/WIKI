@@ -121,6 +121,7 @@ import WikiPhysics.Illuminance
 import WikiPhysics.Impact
 import WikiPhysics.InelasticScattering
 import WikiPhysics.InfinitesimalRotation
+import WikiPhysics.Instability
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
