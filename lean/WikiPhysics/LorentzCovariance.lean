@@ -35,9 +35,9 @@ theorem boost_preserves_metric (γ β : ℝ) (hγ : γ ^ 2 * (1 - β ^ 2) = 1) :
   fin_cases i <;> fin_cases j <;>
     simp [boost, eta, Matrix.mul_apply, Fin.sum_univ_two] <;>
     first
-    | ring
     | linear_combination hγ
     | linear_combination (-1 : ℝ) * hγ
+    | ring
 
 /-- Composition of collinear boosts is a boost with the relativistic sum of velocities. -/
 theorem boost_compose (γ₁ β₁ γ₂ β₂ : ℝ) :
@@ -46,6 +46,7 @@ theorem boost_compose (γ₁ β₁ γ₂ β₂ : ℝ) :
   by_cases h : 1 + β₁ * β₂ = 0
   · exact Or.inr h
   · left
+    have h' : 1 + β₂ * β₁ ≠ 0 := by rw [mul_comm]; exact h
     ext i j
     fin_cases i <;> fin_cases j <;>
       simp [boost, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
