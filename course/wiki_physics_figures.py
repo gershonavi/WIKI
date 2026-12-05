@@ -12097,6 +12097,70 @@ def qim_bohm():
     f.tight_layout()
     save('QIM-2-bohm')
 
+@fig('INV-1-lorentz')
+def inv_lorentz():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 4.0))
+    ax = axs[0]
+    eta = np.linspace(-1.6, 1.6, 300)
+    for s2, col in ((1, BLUE), (4, BLUE), (-1, RED), (-4, RED)):
+        r = np.sqrt(abs(s2))
+        if s2 > 0:
+            ax.plot(r * np.sinh(eta), r * np.cosh(eta), color=col, lw=1)
+        else:
+            ax.plot(r * np.cosh(eta), r * np.sinh(eta), color=col, lw=1)
+    ax.plot([-3, 3], [-3, 3], color=ORANGE, lw=1.2); ax.plot([-3, 3], [3, -3], color=ORANGE, lw=1.2)
+    x0, t0 = 0.5, 2.0
+    for b in (-0.6, -0.3, 0, 0.3, 0.6):
+        g = 1 / np.sqrt(1 - b ** 2)
+        ax.plot(g * (x0 - b * t0), g * (t0 - b * x0), 'o', color=INK, ms=4)
+    r0 = np.sqrt(t0 ** 2 - x0 ** 2)
+    ax.plot(r0 * np.sinh(eta), r0 * np.cosh(eta), color=INK, lw=0.8, ls='--')
+    ax.text(-2.9, 2.75, 'one event seen from 5 frames', fontsize=7)
+    ax.text(1.6, 0.25, r'$s^2<0$', color=RED, fontsize=8); ax.text(-0.3, 1.2, r'$s^2>0$', color=BLUE, fontsize=8)
+    ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_aspect('equal')
+    ax.set_xlabel('$x$'); ax.set_ylabel('$ct$')
+    ax.set_title(r'invariant interval: $s^2=(ct)^2-x^2$ is fixed', fontsize=9)
+    ax = axs[1]
+    b = np.linspace(0, 0.99, 300); g = 1 / np.sqrt(1 - b ** 2)
+    E0 = 1.0
+    Ep = g * E0; cBp = g * b * E0
+    ax.plot(b, Ep, color=BLUE, lw=2, label=r"$E'_y=\gamma E$")
+    ax.plot(b, cBp, color=RED, lw=2, label=r"$cB'_z=-\gamma\beta E$ (magnitude)")
+    ax.plot(b, Ep ** 2 - cBp ** 2, color=INK, lw=2, ls='--', label=r"$E'^2-c^2B'^2$")
+    ax.set_ylim(0, 5); ax.set_xlabel(r'frame speed $\beta=v/c$'); ax.set_ylabel('in units of the rest-frame $E$')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('a pure electric field seen from a moving frame', fontsize=9)
+    f.tight_layout()
+    save('INV-1-lorentz')
+
+
+@fig('INV-2-michelson')
+def inv_michelson():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw={'width_ratios': [1, 1.3]})
+    ax = axs[0]
+    ax.set_xlim(0, 10); ax.set_ylim(0, 10); ax.axis('off')
+    ax.add_patch(Rectangle((0.3, 4.6), 1.0, 0.8, color=ORANGE)); ax.text(0.8, 3.9, 'lamp', ha='center', fontsize=7)
+    ax.plot([1.3, 8.6], [5, 5], color=RED, lw=1.2); ax.plot([4.5, 4.5], [5, 9.2], color=RED, lw=1.2)
+    ax.plot([4.5, 4.5], [5, 0.9], color=RED, lw=1.2, ls='--')
+    ax.plot([4.0, 5.0], [4.5, 5.5], color=INK, lw=2.5); ax.text(5.1, 4.2, 'beam splitter', fontsize=7)
+    ax.plot([8.7, 8.7], [4.3, 5.7], color=INK, lw=3); ax.plot([3.8, 5.2], [9.3, 9.3], color=INK, lw=3)
+    ax.text(8.9, 5.0, 'mirror', fontsize=7, va='center'); ax.text(4.5, 9.6, 'mirror', fontsize=7, ha='center')
+    ax.add_patch(Rectangle((4.1, 0.2), 0.8, 0.6, color=GREY)); ax.text(5.1, 0.4, 'fringes', fontsize=7)
+    ax.annotate('', (8.5, 2.5), (6.0, 2.5), arrowprops=dict(arrowstyle='->', color=BLUE))
+    ax.text(6.0, 1.8, 'assumed ether wind', fontsize=7, color=BLUE)
+    ax.set_title('Michelson-Morley interferometer (1887)', fontsize=9)
+    ax = axs[1]
+    th = np.linspace(0, 360, 400)
+    ax.plot(th, 0.2 * np.cos(np.radians(2 * th)), color=BLUE, lw=2, label='expected with an ether (0.4 fringe swing)')
+    ax.axhspan(-0.01, 0.01, color=RED, alpha=0.25, label='observed: below 1/20 of expected')
+    ax.axhline(0, color=INK, lw=1, ls=':')
+    ax.set_xticks([0, 90, 180, 270, 360]); ax.set_ylim(-0.3, 0.35)
+    ax.set_xlabel('rotation of the apparatus (degrees)'); ax.set_ylabel('fringe shift')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('the speed of light is the same in every direction', fontsize=9)
+    f.tight_layout()
+    save('INV-2-michelson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

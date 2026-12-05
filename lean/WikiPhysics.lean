@@ -124,6 +124,7 @@ import WikiPhysics.InfinitesimalRotation
 import WikiPhysics.Instability
 import WikiPhysics.KilogramPrototype
 import WikiPhysics.QuantumInterpretations
+import WikiPhysics.InvariantPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
