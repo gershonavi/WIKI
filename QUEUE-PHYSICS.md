@@ -86,7 +86,7 @@
 - [x] BKS theory
 - [x] Boiling water reactor
 - [x] Bonding in solids
-- [ ] Born rule
+- [x] Born rule
 - [ ] Bound state
 - [ ] Breaking wave
 - [ ] Caesium standard
