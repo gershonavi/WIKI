@@ -11665,6 +11665,49 @@ def hal_recombination():
     save('HAL-2-recombination')
 
 
+# ---------- Illuminance ----------
+@fig('ILL-1-levels')
+def ill_levels():
+    items = [('reading large text (limit)', 1e8), ('direct sunlight', 1.0e5), ('shade on a sunny day', 1e4),
+             ('overcast day', 1e3), ('office lighting (typical)', 500), ('very dark day', 100), ('twilight', 10),
+             ('deep twilight', 1), ('full moon', 0.1), ('quarter moon', 0.01), ('starlight', 1e-3),
+             ('overcast night', 1e-4), ('white objects just visible', 5e-5)]
+    f, ax = plt.subplots(figsize=(7.6, 4.2))
+    for k, (lab, E) in enumerate(items):
+        ax.barh(k, np.log10(E) + 5, left=-5, color=ORANGE if E >= 1e3 else (BLUE if E < 1 else GREEN))
+        ax.text(np.log10(E) + 0.15, k, f'{E:g} lx', va='center', fontsize=7)
+    ax.set_yticks(range(len(items))); ax.set_yticklabels([i[0] for i in items], fontsize=7)
+    ax.invert_yaxis(); ax.set_xlim(-5, 9.5)
+    ax.set_xlabel(r'$\log_{10}(E_v/\mathrm{lx})$')
+    ax.set_title('illuminance: the eye works over about 12 orders of magnitude', fontsize=9)
+    save('ILL-1-levels')
+
+
+@fig('ILL-2-laws')
+def ill_laws():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    x = np.linspace(-5, 5, 400)
+    for h, col in ((1.5, RED), (2.5, BLUE), (4.0, GREEN)):
+        ax.plot(x, 1000 * h / (h ** 2 + x ** 2) ** 1.5, color=col, lw=1.8, label=f'lamp height {h} m')
+    ax.set_xlabel('horizontal distance on the floor (m)'); ax.set_ylabel('illuminance (lx)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(r'$E=\frac{I\cos\theta}{D^2}=\frac{Ih}{(h^2+x^2)^{3/2}}$, $I$ = 1000 cd', fontsize=9)
+    ax = axs[1]
+    m = np.linspace(-28, 7, 200)
+    ax.semilogy(m, 10 ** ((-14.18 - m) / 2.5), color=INK, lw=1.6, label='$E_v=10^{(-14.18-m_V)/2.5}$')
+    ax.semilogy(m, 10 ** ((-13.98 - m) / 2.5), color=RED, lw=1, ls='--', label='constant -13.98 (fits the Sun)')
+    for nm, mv in (('Sun', -26.74), ('full Moon', -12.74), ('Venus', -4.6), ('Sirius', -1.46), ('naked-eye limit', 6.0)):
+        E = 10 ** ((-14.18 - mv) / 2.5)
+        ax.plot(mv, E, 'o', color=BLUE, ms=4); ax.text(mv + 0.8, E, nm, fontsize=7, va='center')
+    ax.axhline(1.27e5, color=ORANGE, lw=0.8, ls=':'); ax.text(-10, 2.2e5, 'sunlight above the air: 1361 W/m$^2$ x 93 lm/W', fontsize=7, color=ORANGE)
+    ax.set_xlabel('apparent V magnitude'); ax.set_ylabel('illuminance (lx)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('stars as illuminance', fontsize=9)
+    f.tight_layout()
+    save('ILL-2-laws')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -117,6 +117,7 @@ import WikiPhysics.HulseTaylor
 import WikiPhysics.HydrogenIon
 import WikiPhysics.HydrogenSeries
 import WikiPhysics.HydrogenAlpha
+import WikiPhysics.Illuminance
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
