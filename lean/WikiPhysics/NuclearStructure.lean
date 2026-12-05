@@ -29,7 +29,7 @@ theorem sqrt56 : 7.4833 < Real.sqrt 56 ∧ Real.sqrt 56 < 7.4834 := by
   · rw [Real.lt_sqrt (by norm_num)]; norm_num
   · rw [Real.sqrt_lt' (by norm_num)]; norm_num
 
-def semf (c s : ℝ) : ℝ := 15.8 * 56 - 18.3 * c ^ 2 - 0.714 * 26 * 25 / c - 23.2 * 16 / 56 + 12 / s
+noncomputable def semf (c s : ℝ) : ℝ := 15.8 * 56 - 18.3 * c ^ 2 - 0.714 * 26 * 25 / c - 23.2 * 16 / 56 + 12 / s
 
 theorem semf_fe56 (c s : ℝ) (hc1 : 3.8258 < c) (hc2 : c < 3.826) (hs1 : 7.4833 < s) (hs2 : s < 7.4834) :
     490.5 < semf c s ∧ semf c s < 490.7 := by
