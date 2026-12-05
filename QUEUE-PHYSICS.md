@@ -189,7 +189,7 @@
 - [x] Hulse–Taylor pulsar
 - [x] Hydrogen ion
 - [x] Hydrogen spectral series
-- [ ] Hydrogen-alpha
+- [x] Hydrogen-alpha
 - [ ] Illuminance
 - [ ] Impact (mechanics)
 - [ ] Inelastic scattering
