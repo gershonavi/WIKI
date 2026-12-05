@@ -79,10 +79,13 @@ theorem log10_bounds : (2.3024 : ℝ) < Real.log 10 ∧ Real.log 10 < 2.3027 := 
   have l' : (-0.024 : ℝ) ≤ Real.log (1000 / 1024) := by
     have : (1 : ℝ) - (1000 / 1024)⁻¹ = -0.024 := by norm_num
     linarith
-  have e1 : Real.log ((10 : ℝ) ^ 3) = 3 * Real.log 10 := by rw [Real.log_pow]; norm_num
-  have e2 : Real.log ((2 : ℝ) ^ 10) = 10 * Real.log 2 := by rw [Real.log_pow]; norm_num
-  have e3 : Real.log ((10 : ℝ) ^ 3) = Real.log ((2 : ℝ) ^ 10) + Real.log (1000 / 1024) := by
-    rw [← Real.log_mul (by norm_num) (by norm_num)]; norm_num
+  have h3 : 3 * Real.log 10 = 10 * Real.log 2 + Real.log (1000 / 1024) := by
+    calc 3 * Real.log 10 = Real.log ((10 : ℝ) ^ 3) := by rw [Real.log_pow]; norm_num
+      _ = Real.log ((2 : ℝ) ^ 10 * (1000 / 1024)) := by norm_num
+      _ = 10 * Real.log 2 + Real.log (1000 / 1024) := by
+          rw [Real.log_mul (by norm_num) (by norm_num), Real.log_pow]; norm_num
+  generalize Real.log (1000 / 1024) = L at h3 u' l'
+  generalize Real.log 2 = a at h3 h2a h2b
   constructor <;> linarith
 
 /-- Hence `δd ≈ 0.4605 d δμ` (the article's "0.461"). -/
