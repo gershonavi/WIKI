@@ -1,0 +1,175 @@
+'''משפט תנודה-פיזור''' (fluctuation–dissipation theorem, FDT), או '''יחס תנודה-פיזור''' (FDR), הוא כלי רב עוצמה ב[[פיזיקה סטטיסטית]] לחיזוי ההתנהגות של מערכות שמקיימות [[איזון מפורט]]. בהינתן שמערכת מקיימת איזון מפורט, המשפט מוכיח ש[[תנודות תרמיות|התנודות התרמודינמיות]] של משתנה פיזיקלי מנבאות את התגובה, שמכומתת על ידי ה[[אדמיטנס]] או ה[[עכבה חשמלית|עכבה]] (במובן הכללי שלהן, לא רק במובן האלקטרומגנטי) של אותו משתנה פיזיקלי (כמו מתח, הפרש טמפרטורות וכדומה), ולהפך. משפט תנודה-פיזור חל הן על מערכות [[פיזיקה קלאסית|קלאסיות]] והן על מערכות [[מכניקת הקוונטים|קוונטיות]].
+
+את משפט תנודה-פיזור הוכיחו [[הרברט קאלן]] ו[[תאודור וולטון]] ב-1951, ו[[ריוגו קובו]] הרחיב אותו. לתוצאה הכללית קדמו מקרים פרטיים, ביניהם ההסבר של [[אלברט איינשטיין|איינשטיין]] ל[[תנועה בראונית]] ב[[שנת הפלאות של איינשטיין|שנת הפלאות]] שלו (1905), וההסבר של [[הארי נייקוויסט]] ב-1928 ל[[רעש ג'ונסון]] בנגדים חשמליים.
+
+== סקירה איכותית ודוגמאות ==
+משפט תנודה-פיזור אומר שכשיש תהליך שמפזר אנרגיה והופך אותה לחום (למשל [[חיכוך]]), יש תהליך הפוך שקשור ל[[תנודות תרמיות]]. הדרך הטובה ביותר להבין זאת היא בעזרת כמה דוגמאות:
+; [[גרר (פיזיקה)|גרר]] ו[[תנועה בראונית]]: גוף שנע בזורם חווה [[גרר (פיזיקה)|גרר]] (התנגדות אוויר או התנגדות הזורם). הגרר מפזר [[אנרגיה קינטית]] והופך אותה לחום. התנודה המתאימה היא [[תנועה בראונית]]. גוף בזורם אינו עומד במקום, אלא נע במהירות קטנה שמשתנה במהירות, כשמולקולות הזורם מתנגשות בו. התנועה הבראונית הופכת אנרגיית חום לאנרגיה קינטית — ההפך מגרר.
+; [[התנגדות חשמלית]] ו[[רעש ג'ונסון]]: אם [[זרם חשמלי]] זורם בלולאת תיל שיש בה [[נגד]], הזרם יירד במהירות לאפס בגלל ההתנגדות (בזמן אופייני <math>L/R</math>, כאשר <math>L</math> ה[[השראות]] של הלולאה). ההתנגדות מפזרת [[אנרגיה חשמלית]] והופכת אותה לחום ([[חוק ג'ול]]). התנודה המתאימה היא [[רעש ג'ונסון]]. בלולאת תיל עם נגד אין בעצם זרם אפס, אלא זרם קטן שמשתנה במהירות, שנגרם מהתנודות התרמיות של האלקטרונים והאטומים בנגד. רעש ג'ונסון הופך אנרגיית חום לאנרגיה חשמלית — ההפך מהתנגדות.
+; [[בליעה (קרינה אלקטרומגנטית)|בליעת אור]] ו[[קרינה תרמית]]: כשאור פוגע בגוף, חלק מהאור נבלע ומחמם את הגוף. כך בליעת אור הופכת אנרגיית אור לחום. התנודה המתאימה היא [[קרינה תרמית]] (למשל הזוהר של גוף "מלובן"). קרינה תרמית הופכת אנרגיית חום לאנרגיית אור — ההפך מבליעת אור. ואכן, [[חוק קירכהוף לקרינה תרמית]] מאשר שככל שגוף בולע אור ביעילות רבה יותר, הוא פולט יותר קרינה תרמית (בכל אורך גל, היחס בין הפליטה לבליעה הוא פונקציה אוניברסלית של הטמפרטורה — [[חוק פלאנק|פונקציית פלאנק]]).
+
+המכנה המשותף: אותן התנגשויות מיקרוסקופיות שמעמעמות תנועה מסודרת (פיזור) גם מעוררות תנועה אקראית (תנודות), ובשיווי משקל שני התהליכים מאוזנים בדיוק, כך שהמערכת נשארת בטמפרטורה של הסביבה. משום כך גודל התנודות וגודל הפיזור אינם בלתי תלויים: אחד קובע את השני, והטמפרטורה היא מקדם הפרופורציה.
+
+== דוגמאות מפורטות ==
+משפט תנודה-פיזור הוא תוצאה כללית של [[תרמודינמיקה סטטיסטית|התרמודינמיקה הסטטיסטית]], שמכמתת את הקשר בין התנודות במערכת שמקיימת [[איזון מפורט]] לבין התגובה של המערכת להפרעות חיצוניות.
+
+=== תנועה בראונית ===
+למשל, [[אלברט איינשטיין]] ציין במאמרו מ-1905 על [[תנועה בראונית]] שאותם כוחות אקראיים שגורמים לתנועה הבלתי סדירה של חלקיק בתנועה בראונית יגרמו גם לגרר אם ימשכו את החלקיק דרך הזורם. במילים אחרות, לתנודה של החלקיק במנוחה יש אותו מקור כמו לכוח החיכוך המפזר, שנגדו צריך לעשות עבודה אם מנסים להפריע למערכת בכיוון מסוים.
+
+מתוך התצפית הזו הצליח איינשטיין להשתמש ב[[מכניקה סטטיסטית]] כדי לגזור את [[יחס איינשטיין-סמולוחובסקי]]
+:<math>D=\mu\,k_\text{B}T,</math>
+שקושר בין [[חוקי פיק|מקדם הדיפוזיה]] <math>D</math> לבין ה[[ניידות]] <math>\mu</math> של החלקיק — היחס בין [[מהירות סחיפה|מהירות הסחיפה]] ה[[מהירות סופית|סופית]] של החלקיק לבין הכוח שמופעל עליו. <math>k_\text{B}</math> הוא [[קבוע בולצמן]] ו-<math>T</math> [[טמפרטורה תרמודינמית|הטמפרטורה המוחלטת]].
+
+'''גזירה בעזרת משוואת לנז'בן.''' נתאר את מהירות החלקיק במשוואת [[משוואת לנז'בן|לנז'בן]]:
+:<math>m\frac{dv}{dt}=-\gamma v+\eta(t),\qquad\langle\eta(t)\eta(t')\rangle=2\Gamma\,\delta(t-t'),</math>
+כאשר <math>-\gamma v</math> הוא כוח החיכוך (הפיזור; <math>\gamma=1/\mu</math>) ו-<math>\eta</math> הוא הכוח האקראי מההתנגשויות (התנודות), שעוצמתו <math>\Gamma</math> עדיין לא ידועה. פתרון המשוואה הוא <math>v(t)=\frac1m\int_{-\infty}^te^{-(t-s)\gamma/m}\eta(s)\,ds</math>, ולכן
+:<math>\langle v^2\rangle=\frac{1}{m^2}\int_{-\infty}^t e^{-2(t-s)\gamma/m}\,2\Gamma\,ds=\frac{2\Gamma}{m^2}\cdot\frac{m}{2\gamma}=\frac{\Gamma}{\gamma m}.</math>
+בשיווי משקל, לפי [[עקרון החלוקה השווה]], <math>\tfrac12m\langle v^2\rangle=\tfrac12k_\text{B}T</math>, כלומר <math>\langle v^2\rangle=k_\text{B}T/m</math>. ההשוואה נותנת
+:<math>\Gamma=\gamma k_\text{B}T:</math>
+'''עוצמת התנודות נקבעת על ידי מקדם הפיזור''' — זהו משפט תנודה-פיזור במקרה הפשוט ביותר. בזמנים ארוכים מ-<math>m/\gamma</math> החלקיק מתפזר עם <math>\langle x^2\rangle=2Dt</math>, ומקדם הדיפוזיה הוא האינטגרל של פונקציית המתאם של המהירות: <math>D=\int_0^\infty\langle v(0)v(s)\rangle ds=\frac{k_\text{B}T}{m}\cdot\frac m\gamma=\frac{k_\text{B}T}{\gamma}=\mu k_\text{B}T</math>, כלומר יחס איינשטיין.
+
+'''דוגמה מספרית.''' לכדור ברדיוס <math>a</math> במים, לפי [[חוק סטוקס]] <math>\gamma=6\pi\eta a</math> (כאן <math>\eta</math> היא ה[[צמיגות]]). לחרוז בקוטר מיקרומטר אחד (<math>a=0.5</math> מיקרומטר) במים (<math>\eta=1.0</math> מילי-פסקל·שנייה) ב-300 K:
+:<math>D=\frac{k_\text{B}T}{6\pi\eta a}=\frac{1.38\times10^{-23}\times300}{6\pi\times10^{-3}\times0.5\times10^{-6}}\approx4.4\times10^{-13}\ \text{m}^2/\text{s},</math>
+כלומר תזוזה טיפוסית של כמיקרומטר בשנייה — בדיוק מה שנראה במיקרוסקופ. מדידה כזו (של [[ז'אן פרן]], 1908) אפשרה לחשב את קבוע בולצמן, ומכאן את [[מספר אבוגדרו]].
+
+=== רעש תרמי בנגד ===
+[[קובץ:FDT-1-johnson.svg|ממוזער|500px|רעש ג'ונסון במעגל RC (נגד של 1 קילו-אוהם וקבל של 1 פיקו-פאראד ב-300 K), בסימולציה של משוואת לנז'בן למטען על הקבל. משמאל: המתח על הקבל כפונקציה של הזמן; ערך ה-rms שלו, <math>\sqrt{k_\text{B}T/C}\approx64</math> מיקרו-וולט, אינו תלוי בהתנגדות. מימין: הספקטרום — רעש לבן <math>4Rk_\text{B}T</math> בתדירויות נמוכות, שמסונן על ידי המעגל מעל <math>1/(2\pi RC)\approx160</math> מגה-הרץ.]]
+ב-1928 גילה [[ג'ון ברטרנד ג'ונסון|ג'ון ב. ג'ונסון]] את [[רעש ג'ונסון-נייקוויסט]], ו[[הארי נייקוויסט]] הסביר אותו. בלי זרם מופעל, ריבוע המתח הממוצע תלוי בהתנגדות <math>R</math>, ב-<math>k_\text{B}T</math> וב[[רוחב פס (עיבוד אותות)|רוחב הפס]] <math>\Delta\nu</math> שבו המתח נמדד:
+:<math>\langle V^2\rangle\approx4Rk_\text{B}T\,\Delta\nu.</math>
+לנגד של 1 קילו-אוהם ב-300 K, ברוחב פס של 10 קילו-הרץ, מתקבל <math>\langle V^2\rangle=1.66\times10^{-13}</math> וולט בריבוע, כלומר כ-0.41 מיקרו-וולט rms — סף הרעש של כל מגבר שמחובר לנגד כזה.
+
+'''הגזירה של נייקוויסט.''' נחבר שני נגדים זהים <math>R</math>, באותה טמפרטורה <math>T</math>, בקו תמסורת חסר הפסדים באורך <math>\ell</math> שהעכבה האופיינית שלו <math>R</math> (כך שאין החזרות). בשיווי משקל, ההספק שכל נגד שולח לשני שווה להספק שהוא מקבל ממנו. נקצר את שני הקצוות לרגע: הקו הופך ל[[תהודה|מהוד]] שבו אופני התנודה הם גלים עומדים בתדירויות <math>\nu_n=nv/2\ell</math>, כלומר <math>2\ell\Delta\nu/v</math> אופנים ברוחב פס <math>\Delta\nu</math>. לפי [[עקרון החלוקה השווה]] לכל אופן אנרגיה <math>k_\text{B}T</math>, ולכן האנרגיה בקו ברוחב הפס הזה היא <math>2\ell\Delta\nu\,k_\text{B}T/v</math>. האנרגיה הזו הגיעה משני הנגדים בזמן המעבר <math>\ell/v</math>, ולכן כל נגד שולח הספק <math>P=k_\text{B}T\Delta\nu</math>. נגד רועש הוא נגד חסר רעש בטור עם מקור מתח <math>V_n</math>; כשהוא מחובר לעומס מותאם <math>R</math>, ההספק שמגיע לעומס הוא <math>\langle V_n^2\rangle/4R</math>. ההשוואה ל-<math>k_\text{B}T\Delta\nu</math> נותנת <math>\langle V_n^2\rangle=4Rk_\text{B}T\Delta\nu</math>. הרעש תלוי רק ב-<math>R</math> — הגודל שמתאר את הפיזור.
+
+את התצפית הזו אפשר להבין גם דרך משפט תנודה-פיזור הכללי (ראו בהמשך). ניקח, למשל, מעגל פשוט שמורכב מ[[נגד]] בעל התנגדות <math>R</math> ומ[[קבל]] בעל קיבול <math>C</math>. המשתנה המתנודד הוא המטען <math>Q</math> על הקבל, והכוח המצומד אליו הוא מתח חיצוני <math>V</math> (האנרגיה מכילה איבר <math>-VQ</math>). לפי [[חוקי קירכהוף]], סכום מפלי המתח לאורך הלולאה שווה למתח המופעל:
+:<math>V=R\frac{dQ}{dt}+\frac QC.</math>
+במוסכמת [[התמרת פורייה]] <math>\hat f(\omega)=\int f(t)e^{-i\omega t}dt</math> (שבה <math>d/dt\to i\omega</math>), פונקציית התגובה של המעגל היא
+:<math>\hat\chi(\omega)\equiv\frac{Q(\omega)}{V(\omega)}=\frac{1}{\frac1C+i\omega R}=\frac{\frac1C-i\omega R}{\frac{1}{C^2}+\omega^2R^2}.</math>
+בגבול התדירויות הנמוכות <math>\omega\ll(RC)^{-1}</math>, החלק המדומה שלה הוא פשוט
+:<math>\operatorname{Im}\hat\chi(\omega)\approx-\omega RC^2.</math>
+(הסימן השלילי הוא סימן ההיכר של פיזור במוסכמה הזו.) את החלק המדומה אפשר לקשור ל[[צפיפות ספקטרלית|צפיפות ההספק הספקטרלית]] <math>S_V(\omega)</math> של המתח דרך משפט תנודה-פיזור (בצורה <math>S_Q=-\frac{2k_\text{B}T}{\omega}\operatorname{Im}\hat\chi</math>, ראו בהמשך) — הרעש במתח על הקבל בתדירויות נמוכות הוא <math>V=Q/C</math>:
+:<math>S_V(\omega)=\frac{S_Q(\omega)}{C^2}\approx-\frac{2k_\text{B}T}{C^2\omega}\operatorname{Im}\hat\chi(\omega)=2Rk_\text{B}T.</math>
+רעש המתח של ג'ונסון-נייקוויסט <math>\langle V^2\rangle</math> נמדד ברוחב פס צר של תדירויות <math>\Delta\nu=\Delta\omega/(2\pi)</math>, סביב <math>\omega=\pm\omega_0</math>. הספקטרום הדו-צדדי תורם משני הסימנים של התדירות, ולכן
+:<math>\langle V^2\rangle\approx S_V(\omega)\times2\Delta\nu\approx4Rk_\text{B}T\Delta\nu.</math>
+
+'''רעש kT/C.''' בכל התדירויות, הרעש הלבן <math>4Rk_\text{B}T</math> מסונן על ידי המעגל בגורם <math>1/(1+(\omega RC)^2)</math>. האינטגרל על כל התדירויות הוא
+:<math>\langle V^2\rangle=\int_0^\infty\frac{4Rk_\text{B}T\,d\nu}{1+(2\pi\nu RC)^2}=4Rk_\text{B}T\cdot\frac{1}{2\pi RC}\left[\arctan(2\pi\nu RC)\right]_0^\infty=4Rk_\text{B}T\cdot\frac{1}{4RC}=\frac{k_\text{B}T}{C}.</math>
+ההתנגדות מתבטלת: נגד גדול מייצר יותר רעש, אבל גם מסנן אותו בתדירות נמוכה יותר. התוצאה היא בדיוק מה שעקרון החלוקה השווה נותן לאנרגיה בקבל, <math>\langle Q^2\rangle/2C=k_\text{B}T/2</math>. לקבל של 1 פיקו-פאראד ב-300 K זה כ-64 מיקרו-וולט — "רעש kT/C" שמגביל חיישני תמונה ודוגמי מתח.
+
+== ניסוח כללי ==
+את משפט תנודה-פיזור אפשר לנסח בדרכים רבות; צורה שימושית במיוחד היא זו.
+
+יהי <math>x(t)</math> [[גודל נצפה]] של [[מערכת דינמית]] בעלת [[מכניקה המילטונית|המילטוניאן]] <math>H_0(x)</math>, שנתונה לתנודות תרמיות. הגודל <math>x(t)</math> יתנודד סביב הערך הממוצע שלו <math>\langle x\rangle_0</math>, עם תנודות שמאופיינות על ידי [[ספקטרום הספק]] <math>S_x(\omega)=\langle\hat x(\omega)\hat x^*(\omega)\rangle</math>. נניח שאפשר להפעיל שדה <math>f(t)</math>, משתנה בזמן וקבוע במרחב, שמשנה את ההמילטוניאן ל-<math>H(x)=H_0(x)-f(t)x</math>. התגובה של <math>x(t)</math> לשדה תלוי הזמן <math>f(t)</math> מאופיינת, בסדר הראשון, על ידי ה[[סוספטיביליות]] או [[פונקציית תגובה ליניארית|פונקציית התגובה הליניארית]] <math>\chi(t)</math> של המערכת:
+:<math>\langle x(t)\rangle=\langle x\rangle_0+\int_{-\infty}^tf(\tau)\chi(t-\tau)\,d\tau,</math>
+כאשר ההפרעה מופעלת באופן אדיאבטי (לאט מאוד) מ-<math>\tau=-\infty</math>.
+
+משפט תנודה-פיזור קושר את ספקטרום ההספק הדו-צדדי (כלומר בתדירויות חיוביות ושליליות) של <math>x</math> לחלק המדומה של [[התמרת פורייה]] <math>\hat\chi(\omega)</math> של הסוספטיביליות <math>\chi(t)</math>:
+:<math>S_x(\omega)=-\frac{2k_\text{B}T}{\omega}\operatorname{Im}\hat\chi(\omega),</math>
+במוסכמת התמרת פורייה <math>\hat f(\omega)=\int_{-\infty}^\infty f(t)e^{-i\omega t}dt</math>. האגף השמאלי מתאר את ה'''תנודות''' ב-<math>x</math>, והאגף הימני קשור קשר הדוק לאנרגיה ש'''מתפזרת''' במערכת כשהיא מוזנת על ידי שדה מתנודד <math>f(t)=F\sin(\omega t+\phi)</math>. '''למה Im χ הוא פיזור.''' ההספק הממוצע שהשדה מעביר למערכת הוא <math>\langle f\dot x\rangle</math>. עבור <math>f=F\cos\omega t</math>, התגובה היא <math>x=F|\hat\chi|\cos(\omega t-\delta)</math>, כאשר <math>\delta</math> הוא פיגור הפאזה (<math>\operatorname{Im}\hat\chi=-|\hat\chi|\sin\delta</math>). ממוצע על מחזור נותן <math>\bar P=\tfrac12\omega F^2|\hat\chi|\sin\delta=-\tfrac12\omega F^2\operatorname{Im}\hat\chi(\omega)</math>: רק החלק ה"לא-בפאזה" של התגובה בולע אנרגיה. ספקטרום התנודות חושף את התגובה הליניארית, משום שתנודות בעבר גורמות לתנודות בעתיד דרך תגובה ליניארית של המערכת על עצמה.
+
+זוהי הצורה הקלאסית של המשפט; כדי להביא בחשבון תנודות קוונטיות מחליפים את <math>2k_\text{B}T/\omega</math> ב-<math>\hbar\coth(\hbar\omega/2k_\text{B}T)</math> (שהגבול שלו כש-<math>\hbar\to0</math> הוא <math>2k_\text{B}T/\omega</math>). הוכחה אפשר לקבל מתנאי [[תנאי KMS|קובו-מרטין-שווינגר]] (KMS) — הזהות על העקיבה שמוצגת בפרק "הגרסה הקוונטית".
+
+אפשר להכליל את משפט תנודה-פיזור באופן ישיר לשדות שתלויים במקום, למקרה של כמה משתנים, או למסגרת קוונטית.
+
+== גזירה ==
+=== הגרסה הקלאסית ===
+[[קובץ:FDT-2-response.svg|ממוזער|500px|המחשה של הגזירה: חרוז במלכודת הרמונית (סימולציה של משוואת לנז'בן במשטר המרוסן-יתר). כחול: הממוצע של מיקום החרוז אחרי שכוח קבוע <math>f_0</math>, שפעל זמן רב, מכובה ב-<math>t=0</math>. אדום: פונקציית המתאם העצמי של מיקום החרוז בשיווי משקל, בלי שום כוח. שתי העקומות זהות — בדיוק התוכן של משוואה (1).]]
+נגזור את משפט תנודה-פיזור בצורה שהוצגה למעלה, באותם סימונים. נתבונן במקרה הבדיקה הבא: השדה <math>f</math> פעל זמן אינסופי, ומכובה ב-<math>t=0</math>:
+:<math>f(t)=f_0\,\theta(-t),</math>
+כאשר <math>\theta(t)</math> היא [[פונקציית מדרגה|פונקציית הביסייד]]. אפשר לבטא את התוחלת של <math>x</math> בעזרת התפלגות ההסתברות <math>W(x,0)</math> והסתברות המעבר <math>P(x',t|x,0)</math>:
+:<math>\langle x(t)\rangle=\int dx'\int dx\,x'P(x',t|x,0)W(x,0).</math>
+פונקציית ההתפלגות <math>W(x,0)</math> היא התפלגות של שיווי משקל, ולכן נתונה על ידי [[התפלגות בולצמן]] של ההמילטוניאן <math>H(x)=H_0(x)-xf_0</math>:
+:<math>W(x,0)=\frac{\exp(-\beta H(x))}{\int dx'\exp(-\beta H(x'))},</math>
+כאשר <math>\beta^{-1}=k_\text{B}T</math>. לשדה חלש, <math>\beta xf_0\ll1</math>, אפשר לפתח את האגף הימני: במונה <math>e^{\beta xf_0}\approx1+\beta xf_0</math>, ובמכנה <math>\int e^{-\beta H_0}(1+\beta x'f_0)\approx Z_0(1+\beta f_0\langle x\rangle_0)</math>; החלוקה נותנת, בסדר הראשון ב-<math>f_0</math>,
+:<math>W(x,0)\approx W_0(x)\left[1+\beta f_0(x-\langle x\rangle_0)\right],</math>
+כאשר <math>W_0(x)</math> היא התפלגות שיווי המשקל בהיעדר שדה. אחרי <math>t=0</math> השדה כבוי, ולכן <math>P</math> היא הסתברות המעבר של המערכת החופשית. הצבת הקירוב בנוסחה של <math>\langle x(t)\rangle</math> נותנת
+:<math>\langle x(t)\rangle=\langle x\rangle_0+\beta f_0A(t),\qquad(1)</math>
+כאשר <math>A(t)</math> היא פונקציית ה[[מתאם עצמי|מתאם העצמי]] של <math>x</math> בהיעדר שדה:
+:<math>A(t)=\left\langle[x(t)-\langle x\rangle_0][x(0)-\langle x\rangle_0]\right\rangle_0.</math>
+(האיבר <math>\langle x\rangle_0</math> נובע מ-<math>\int dx'\,x'P\,W_0=\langle x\rangle_0</math>, משום ש-<math>W_0</math> סטציונרית.) יש לשים לב שבהיעדר שדה המערכת אינווריאנטית להזזות בזמן. אפשר לכתוב את <math>\langle x(t)\rangle-\langle x\rangle_0</math> גם בעזרת הסוספטיביליות של המערכת: <math>f_0\int_{-\infty}^0\chi(t-\tau)d\tau=f_0\int_t^\infty\chi(s)ds</math>. ההשוואה למשוואה (1) נותנת
+:<math>f_0\int_t^\infty\chi(s)\,ds=\beta f_0A(t),</math>
+ובגזירה לפי <math>t</math>:
+:<math>-\chi(t)=\beta\frac{dA(t)}{dt}\theta(t).\qquad(2)</math>
+'''דוגמה.''' לחרוז במלכודת הרמונית בעלת קשיחות <math>\kappa</math> ומקדם חיכוך <math>\gamma</math>, במשטר המרוסן-יתר, <math>A(t)=\frac{k_\text{B}T}{\kappa}e^{-t/\tau}</math> עם <math>\tau=\gamma/\kappa</math>. משוואה (2) נותנת <math>\chi(t)=\frac{1}{\kappa\tau}e^{-t/\tau}=\frac1\gamma e^{-t/\tau}</math> — ואכן זו בדיוק התגובה של <math>\gamma\dot x=-\kappa x+f</math> לדחיפה רגעית.
+
+כדי לקבל טענה על התלות בתדירות, צריך לבצע התמרת פורייה של משוואה (2). באינטגרציה בחלקים, <math>\int_0^\infty\dot Ae^{-i\omega t}dt=-A(0)+i\omega\int_0^\infty Ae^{-i\omega t}dt</math>, ולכן
+:<math>-\hat\chi(\omega)=i\omega\beta\int_0^\infty e^{-i\omega t}A(t)\,dt-\beta A(0).</math>
+מכיוון ש-<math>A(t)</math> ממשית וסימטרית (<math>A(-t)=A(t)</math>), <math>\int_0^\infty A(t)\cos\omega t\,dt=\tfrac12\hat A(\omega)</math>, והחלק הממשי של האינטגרל הוא חצי ההתמרה המלאה. לכן החלק המדומה של האגף הימני הוא <math>\omega\beta\cdot\tfrac12\hat A(\omega)</math>, ונובע ש:
+:<math>2\operatorname{Im}\hat\chi(\omega)=-\omega\beta\hat A(\omega).</math>
+לבסוף, ל[[תהליך סטציונרי|תהליכים סטציונריים]], [[משפט וינר-חינצ'ין]] קובע ש[[צפיפות ספקטרלית|הצפיפות הספקטרלית]] הדו-צדדית שווה להתמרת פורייה של פונקציית המתאם העצמי:
+:<math>S_x(\omega)=\hat A(\omega).</math>
+מכאן נובע ש:
+:<math>S_x(\omega)=-\frac{2k_\text{B}T}{\omega}\operatorname{Im}\hat\chi(\omega).</math>
+
+=== הגרסה הקוונטית ===
+[[קובץ:FDT-3-quantum.svg|ממוזער|500px|משמאל: עוצמת התנודות הסימטרית, <math>\tfrac{\hbar\omega}{2}\coth(\hbar\omega/2k_\text{B}T)</math>, לעומת הערך הקלאסי <math>k_\text{B}T</math>. בתדירויות נמוכות מ-<math>k_\text{B}T/h</math> (6.25 טרה-הרץ ב-300 K) התוצאה הקלאסית נכונה; בתדירויות גבוהות התנודות נשלטות על ידי אנרגיית נקודת האפס. מימין: הספקטרום הקוונטי אינו סימטרי בתדירות — בתדירויות חיוביות הוא פרופורציוני ל-<math>n+1</math>, ובשליליות ל-<math>n</math>.]]
+משפט תנודה-פיזור קושר את [[פונקציית מתאם|פונקציית המתאם]] של הגודל הנצפה, <math>\langle\hat x(t)\hat x(0)\rangle</math> (מדד לתנודה), לחלק המדומה של [[פונקציית תגובה|פונקציית התגובה]], <math>\operatorname{Im}[\chi(\omega)]=[\chi(\omega)-\chi^*(\omega)]/2i</math>, במרחב התדירויות (מדד לפיזור). את הקשר בין הגדלים האלה אפשר למצוא דרך '''[[נוסחת קובו]]''':
+:<math>\chi(t-t')=\frac i\hbar\theta(t-t')\left\langle[\hat x(t),\hat x(t')]\right\rangle,</math>
+שנובעת, בהנחות של [[פונקציית תגובה ליניארית|תורת התגובה הליניארית]], מההתפתחות בזמן של [[ממוצע אנסמבל|ממוצע האנסמבל]] של הגודל הנצפה <math>\langle\hat x(t)\rangle</math> בנוכחות מקור מפריע. ('''שלד הגזירה:''' בתמונת האינטראקציה, <math>\delta\rho(t)=\frac{i}{\hbar}\int_{-\infty}^tf(t')[\hat x(t'),\rho_0]dt'</math> בסדר הראשון, ולכן <math>\delta\langle\hat x(t)\rangle=\operatorname{Tr}[\hat x(t)\delta\rho]=\frac i\hbar\int f(t')\langle[\hat x(t),\hat x(t')]\rangle dt'</math>, בעזרת המחזוריות של העקיבה.) אחרי התמרת פורייה (כאן במוסכמה <math>e^{+i\omega t}</math>, המקובלת בספרות הקוונטית), נוסחת קובו מאפשרת לכתוב את החלק המדומה של פונקציית התגובה כך:
+:<math>\operatorname{Im}[\chi(\omega)]=\frac{1}{2\hbar}\int_{-\infty}^{+\infty}\langle\hat x(t)\hat x(0)-\hat x(0)\hat x(t)\rangle e^{i\omega t}dt.</math>
+ב[[אנסמבל קנוני|אנסמבל הקנוני]], אפשר לבטא את האיבר השני כך:
+:<math>\langle\hat x(0)\hat x(t)\rangle=\operatorname{Tr}e^{-\beta\hat H}\hat x(0)\hat x(t)=\operatorname{Tr}\hat x(t)e^{-\beta\hat H}\hat x(0)=\operatorname{Tr}e^{-\beta\hat H}\underbrace{e^{\beta\hat H}\hat x(t)e^{-\beta\hat H}}_{\hat x(t-i\hbar\beta)}\hat x(0)=\langle\hat x(t-i\hbar\beta)\hat x(0)\rangle,</math>
+כאשר בשוויון השני הזזנו את <math>\hat x(t)</math> בעזרת התכונה המחזורית של העקיבה (וגם השמטנו את גורם הנרמול <math>1/Z</math>, שמופיע בשני האגפים). בשוויון השלישי הכנסנו <math>e^{-\beta\hat H}e^{\beta\hat H}</math> לתוך העקיבה, ופירשנו את <math>e^{-\beta\hat H}</math> כאופרטור התפתחות בזמן <math>e^{-\frac i\hbar\hat H\Delta t}</math> עם מרווח [[זמן מדומה]] <math>\Delta t=-i\hbar\beta</math>. ההזזה בזמן מדומה הופכת לגורם <math>e^{-\beta\hbar\omega}</math> אחרי התמרת פורייה (הזזת קו האינטגרציה במישור המרוכב):
+:<math>\int_{-\infty}^{+\infty}\langle\hat x(t-i\hbar\beta)\hat x(0)\rangle e^{i\omega t}dt=e^{-\beta\hbar\omega}\int_{-\infty}^{+\infty}\langle\hat x(t)\hat x(0)\rangle e^{i\omega t}dt,</math>
+ולכן אפשר לכתוב בקלות את הביטוי ל-<math>\operatorname{Im}[\chi(\omega)]</math> כיחס תנודה-פיזור הקוונטי: <math>\operatorname{Im}\chi=\frac{1}{2\hbar}(1-e^{-\beta\hbar\omega})S_x(\omega)</math>, כלומר
+:<math>S_x(\omega)=2\hbar\left[n_\text{BE}(\omega)+1\right]\operatorname{Im}[\chi(\omega)],</math>
+כאשר צפיפות ההספק הספקטרלית <math>S_x(\omega)</math> היא התמרת פורייה של המתאם העצמי <math>\langle\hat x(t)\hat x(0)\rangle</math>, ו-<math>n_\text{BE}(\omega)=\left(e^{\beta\hbar\omega}-1\right)^{-1}</math> היא פונקציית ההתפלגות של [[סטטיסטיקת בוז-איינשטיין|בוז-איינשטיין]] (השתמשנו בזהות <math>1/(1-e^{-x})=n_\text{BE}+1</math>). אותו חישוב נותן גם
+:<math>S_x(-\omega)=e^{-\beta\hbar\omega}S_x(\omega)=2\hbar\,n_\text{BE}(\omega)\operatorname{Im}[\chi(\omega)]\neq S_x(+\omega),</math>
+(שוויון זה נובע מ-<math>e^{-x}(n_\text{BE}+1)=n_\text{BE}</math>), ולכן, בשונה מהמקרה הקלאסי, צפיפות ההספק הספקטרלית אינה סימטרית בדיוק בתדירות ב[[גבול קוונטי|גבול הקוונטי]]. בהתאם לכך, ל-<math>\langle\hat x(t)\hat x(0)\rangle</math> יש חלק מדומה שמקורו ביחסי החילוף של האופרטורים. האיבר הנוסף "<math>+1</math>" בביטוי ל-<math>S_x(\omega)</math> בתדירויות חיוביות קשור גם ל[[פליטה ספונטנית]]. תוצאה שמצוטטת לעתים קרובות היא גם צפיפות ההספק הספקטרלית הסימטרית:
+:<math>\frac{S_x(\omega)+S_x(-\omega)}{2}=2\hbar\left[n_\text{BE}(\omega)+\frac12\right]\operatorname{Im}[\chi(\omega)]=\hbar\coth\left(\frac{\hbar\omega}{2k_\text{B}T}\right)\operatorname{Im}[\chi(\omega)].</math>
+(הזהות <math>n_\text{BE}+\tfrac12=\tfrac12\coth(\beta\hbar\omega/2)</math> נובעת מ-<math>\frac{1}{e^x-1}+\frac12=\frac{e^x+1}{2(e^x-1)}</math>.) את ה-"<math>+1/2</math>" אפשר לראות כקשור ל[[תנודה קוונטית|תנודות קוונטיות]], או ל[[אנרגיית נקודת האפס|תנועת נקודת האפס]] של הגודל הנצפה <math>\hat x</math>. בטמפרטורות גבוהות מספיק, <math>n_\text{BE}\approx(\beta\hbar\omega)^{-1}\gg1</math>, כלומר התרומה הקוונטית זניחה, ומקבלים בחזרה את הגרסה הקלאסית. ב-300 K, <math>\hbar\omega=k_\text{B}T</math> בתדירות <math>k_\text{B}T/h\approx6.25</math> טרה-הרץ; לכן בכל האלקטרוניקה הרגילה (עד מאות ג'יגה-הרץ) הרעש התרמי קלאסי, ואילו במעגלים קוונטיים מוליכי-על, שפועלים בכמה ג'יגה-הרץ ובטמפרטורות של עשרות מילי-קלווין, רעש נקודת האפס שולט.
+
+== הפרות במערכות זכוכיתיות ==
+[[קובץ:FDT-4-glass.svg|ממוזער|500px|"גרף תנודה-פיזור" (סכמטי): <math>T\chi</math> כפונקציה של המתאם <math>C</math>. בשיווי משקל הנקודות נופלות על הישר <math>T\chi=1-C</math>. במערכת זכוכיתית מזדקנת, מתחת לערך <math>q_\text{EA}</math> (פרמטר הסדר של אדוארדס-אנדרסון) השיפוע קטן, וכך מוגדרת "טמפרטורה אפקטיבית" <math>T/X</math> גבוהה מטמפרטורת האמבט.]]
+משפט תנודה-פיזור נותן יחס כללי בין התגובה של מערכות שמקיימות [[איזון מפורט]], אבל כשהאיזון המפורט מופר, ההשוואה בין תנודות לפיזור מורכבת יותר. מתחת ל[[טמפרטורת מעבר הזכוכית|טמפרטורת הזכוכית]] <math>T_\text{g}</math>, [[זכוכית ספין|מערכות זכוכיתיות]] אינן בשיווי משקל, והן מתקרבות לשיווי המשקל שלהן לאט. ההתקרבות האיטית הזו לשיווי משקל שקולה להפרה של איזון מפורט. לכן צריך לחקור את המערכות האלה בסקאלות זמן ארוכות, בזמן שהן נעות לאט לעבר שיווי משקל.
+
+כדי לחקור את ההפרה של יחס תנודה-פיזור במערכות זכוכיתיות, ובמיוחד ב[[זכוכית ספין|זכוכיות ספין]], חוקרים ערכו סימולציות נומריות של מערכות מקרוסקופיות (כלומר גדולות ביחס לאורכי המתאם שלהן), שמתוארות על ידי [[מודל אדוארדס-אנדרסון]] התלת-ממדי, במחשבי-על. בסימולציות שלהם המערכת הוכנה תחילה בטמפרטורה גבוהה, קוררה במהירות לטמפרטורה <math>T=0.64T_\text{g}</math>, מתחת לטמפרטורת הזכוכית <math>T_\text{g}</math>, והושארה להתקרב לשיווי משקל במשך זמן ארוך מאוד <math>t_\text{w}</math> ("זמן ההמתנה"). אחר כך, בזמן מאוחר יותר <math>t+t_\text{w}</math>, נבדקו שני גדלים דינמיים: [[פונקציית תגובה|פונקציית התגובה]]
+:<math>\chi(t+t_\text{w},t_\text{w})\equiv\left.\frac{\partial m(t+t_\text{w})}{\partial H}\right|_{H=0}</math>
+(התגובה לשדה מגנטי <math>H</math> שמופעל בזמן <math>t_\text{w}</math>), ו[[פונקציית מתאם|פונקציית המתאם]] הזמנית של הספינים
+:<math>C(t+t_\text{w},t_\text{w})\equiv\frac1V\left.\sum_x\langle S_x(t_\text{w})S_x(t+t_\text{w})\rangle\right|_{H=0},</math>
+כאשר <math>S_x=\pm1</math> הוא הספין שנמצא בצומת <math>x</math> של הסריג הקובי שנפחו <math>V</math>, ו-<math>m(t)\equiv\frac1V\sum_x\langle S_x(t)\rangle</math> היא צפיפות המגנטיזציה. את יחס תנודה-פיזור במערכת הזו אפשר לכתוב בעזרת הגדלים הנצפים האלה כך:
+:<math>T\chi(t+t_\text{w},t_\text{w})=1-C(t+t_\text{w},t_\text{w}).</math>
+(זוהי הצורה האינטגרלית של משוואה (2): עבור ספינים איזינג <math>C(t,t)=1</math>, וההפרש <math>1-C</math> מתאים ל-<math>A(0)-A(t)</math>.) התוצאות שלהם מאשרות את הציפייה שככל שהמערכת מושארת זמן רב יותר להתקרב לשיווי משקל, יחס תנודה-פיזור מתקיים טוב יותר.
+
+באמצע שנות ה-90, בחקר הדינמיקה של מודלים של זכוכיות ספין, התגלתה הכללה של משפט תנודה-פיזור שמתקיימת במצבים לא-סטציונריים אסימפטוטיים, שבה הטמפרטורה שמופיעה ביחס של שיווי המשקל מוחלפת ב[[טמפרטורה אפקטיבית]], שתלויה באופן לא טריוויאלי בסקאלות הזמן. מוצע שהיחס הזה מתקיים במערכות זכוכיתיות גם מעבר למודלים שבהם נמצא לראשונה. בפרט, הפרה של משפט תנודה-פיזור נצפית במערכות ב[[נקודה קריטית (תרמודינמיקה)|מצב קריטי]] — בנקודות של [[מעבר פאזה|מעבר פאזה מסדר שני]] — ובפאזה של הטמפרטורות הנמוכות של מערכות בעלות [[מעבר ברזינסקי-קוסטרליץ-תאולס]].
+
+== אמבטים שאינם בשיווי משקל ==
+לגשוש איטי שמצומד בחלשות לאמבט מונע או אקטיבי (למשל תרחיש של חיידקים שוחים), הדינמיקה המצומצמת כוללת איבר חיכוך ואיבר רעש שאינם קשורים ביניהם דרך יחס תנודה-פיזור הרגיל "מהסוג השני" (<math>\Gamma=\gamma k_\text{B}T</math> שלמעלה). אפשר לפרק את החיכוך לשתי תרומות, אחת אנטרופית ואחת "[[פרנזיה (פיזיקה)|פרנטית]]" (frenetic), בעקבות הפיצול של פעולת מרחב-המסלולים של האמבט. ההפרה של משפט תנודה-פיזור (שנקרא גם יחס איינשטיין) נובעת מאי-השוויון בין החלק האנטרופי לחלק הפרנטי בחיכוך, שאופייני לאמבטים שאינם בשיווי משקל.
+
+על יחס תנודה-פיזור המתוקן "מהסוג הראשון" (שנותן יחסי תגובה מחוץ לשיווי משקל), ראו [[פונקציית תגובה ליניארית]].
+
+== מערכות מונעות שאינן בשיווי משקל ==
+במערכות שפועל עליהן כוח מניע חיצוני, שיכול להיות [[שדה אלקטרומגנטי]] או [[זרימת גזירה]] מכנית, משפט תנודה-פיזור הרגיל משתנה, משום שהסטטיסטיקה של האמבט מושפעת מהשדה המניע. כתוצאה מכך, הרעש התרמי נעשה מוטה, ויחס תנודה-פיזור נעשה מטבעו לא-מרקובי, בדרך כלל עם זיכרון שקשור למתאם העצמי בזמן של השדה החיצוני (במקרה של הנעה חיצונית תלוית זמן). את יחסי תנודה-פיזור המתוקנים האלה אפשר לגזור מ[[המילטוניאן קלדירה-לגט]] של חלקיק שמקיים אינטראקציה עם אמבט תרמי, כשגם החלקיק וגם האמבט מגיבים לשדה החיצוני.
+
+== ראו גם ==
+* [[תרמודינמיקה של מערכות שאינן בשיווי משקל]]
+* [[יחסי גרין-קובו]]
+* [[יחסי ההדדיות של אונזגר]]
+* [[עקרון החלוקה השווה]]
+* [[התפלגות בולצמן]]
+* [[מערכת מפזרת]]
+* [[משפט התנודות]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/FluctuationDissipation.lean FluctuationDissipation.lean]: משוואה (2) לחרוז במלכודת הרמונית (נגזרת המתאם העצמי ותגובה <math>e^{-t/\tau}/\gamma</math>); ההשוואה לעקרון החלוקה השווה שנותנת <math>\Gamma=\gamma k_\text{B}T</math>; מקדם הדיפוזיה של חרוז בקוטר מיקרומטר במים (בין 4.39 ל-<math>4.40\times10^{-13}</math> מ"ר לשנייה, מקבוע בולצמן המדויק); רעש ג'ונסון של 1 קילו-אוהם ב-10 קילו-הרץ (0.40–0.41 מיקרו-וולט); הפונקציה הקדומה של ספקטרום לורנץ ותוצאת kT/C (64–65 מיקרו-וולט לפיקו-פאראד אחד); תדירות המעבר 6.25 טרה-הרץ ב-300 K; והזהויות של גורם בוז-איינשטיין, <math>n+1=e^{x}n</math> ו-<math>n+\tfrac12=\tfrac12\coth(x/2)</math>.
+
+== לקריאה נוספת ==
+* H. B. Callen, T. A. Welton, "Irreversibility and Generalized Noise", ''Physical Review'' 83, 34–40 (1951).
+* R. Kubo, "The fluctuation-dissipation theorem", ''Reports on Progress in Physics'' 29, 255–284 (1966).
+* A. Einstein, "Über die von der molekularkinetischen Theorie der Wärme geforderte Bewegung von in ruhenden Flüssigkeiten suspendierten Teilchen", ''Annalen der Physik'' 322, 549–560 (1905).
+* H. Nyquist, "Thermal Agitation of Electric Charge in Conductors", ''Physical Review'' 32, 110–113 (1928).
+* J. B. Johnson, "Thermal Agitation of Electricity in Conductors", ''Physical Review'' 32, 97–109 (1928).
+* L. D. Landau, E. M. Lifshitz, ''Statistical Physics'', Course of Theoretical Physics כרך 5, מהדורה 3, 1980.
+* S. J. Blundell, K. M. Blundell, ''Concepts in Thermal Physics'', Oxford University Press, 2009.
+* P. Hänggi, G.-L. Ingold, "Fundamental aspects of quantum Brownian motion", ''Chaos'' 15, 026105 (2005).
+* A. A. Clerk, M. H. Devoret, S. M. Girvin, F. Marquardt, R. J. Schoelkopf, "Introduction to Quantum Noise, Measurement and Amplification", ''Reviews of Modern Physics'' 82, 1155 (2010).
+* L. F. Cugliandolo, J. Kurchan, "Analytical solution of the off-equilibrium dynamics of a long-range spin-glass model", ''Physical Review Letters'' 71, 173–176 (1993).
+* M. Baity-Jesi ואחרים, "A statics-dynamics equivalence through the fluctuation–dissipation ratio provides a window into the spin-glass phase from nonequilibrium measurements", ''PNAS'' 114, 1838–1843 (2017).
+* A. Crisanti, F. Ritort, "Violation of the fluctuation-dissipation theorem in glassy systems: basic notions and the numerical evidence", ''Journal of Physics A'' 36, R181–R290 (2003).
+* U. Marini Bettolo Marconi, A. Puglisi, L. Rondoni, A. Vulpiani, "Fluctuation-Dissipation: Response Theory in Statistical Physics", ''Physics Reports'' 461, 111–195 (2008).
+* C. Maes, "On the Second Fluctuation-Dissipation Theorem for Nonequilibrium Baths", ''Journal of Statistical Physics'' 154, 705–722 (2014).
+* B. Cui, A. Zaccone, "Generalized Langevin equation and fluctuation-dissipation theorem for particle-bath systems in external oscillating fields", ''Physical Review E'' 97, 060102(R) (2018).
+* D. Chandler, ''Introduction to Modern Statistical Mechanics'', Oxford University Press, 1987, עמ' 231–265.
+* H. B. Callen, ''Thermodynamics and an Introduction to Thermostatistics'', מהדורה 2, Wiley, 1985, עמ' 307–325.
+
+[[קטגוריה:מכניקה סטטיסטית]]
+[[קטגוריה:תרמודינמיקה]]

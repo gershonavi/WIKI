@@ -154,7 +154,7 @@
 - [x] Fiber-optic cable
 - [x] Flight
 - [x] Fluctuation theorem
-- [ ] Fluctuation–dissipation theorem
+- [x] Fluctuation–dissipation theorem
 - [ ] Focal length
 - [ ] Foucault's measurements of the speed of light
 - [ ] Four-momentum
