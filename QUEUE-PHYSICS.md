@@ -216,7 +216,7 @@
 - [x] Luminous intensity
 - [x] Macroscopic scale
 - [x] Magnetic flux
-- [ ] Magnetic flux quantum
+- [x] Magnetic flux quantum
 - [ ] Magnetic resonance
 - [ ] Magnetic semiconductor
 - [ ] Magnetic structure
