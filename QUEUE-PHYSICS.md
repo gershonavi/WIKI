@@ -126,7 +126,7 @@
 - [x] Ductility
 - [x] Eddington number
 - [x] Eightfold way (physics)
-- [ ] Elastic scattering
+- [x] Elastic scattering
 - [ ] Electric dipole spin resonance
 - [ ] Electric flux
 - [ ] Electric heating
