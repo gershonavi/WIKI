@@ -8,7 +8,7 @@ Checks for the Hebrew article "פיזיקה של דיודה פולטת אור":
 * photon energy `hc/(eλ)`: 450 nm → 2.75–2.76 eV, 630 nm → 1.96–1.97 eV;
 * escape cone: a point source inside a chip of index n sends the fraction `(1 − cos θ_c)/2`
   (with `sin θ_c = 1/n`) into the escape cone of one flat face: GaAs (n = 3.5) 2.08–2.09 %,
-  n = 2.5: 4.17–4.18 %; and `(1 − √(1 − 1/n²))/2 ≤ 1/(4n²) · (something ≥ 1)` is bounded by `1/(2n²)`;
+  n = 2.5: 4.17–4.18 % (close to the small-angle estimate `1/(4n²)`);
 * normal-incidence Fresnel transmission `1 − ((n−1)/(n+1))² = 4n/(n+1)²`, 0.69 for GaAs;
 * ABC model: `An + Cn³ ≥ 2√(AC) n²` (AM–GM) with equality at `n = √(A/C)`, so the internal
   quantum efficiency `Bn²/(An + Bn² + Cn³)` never exceeds `B/(B + 2√(AC))`; for A = 10⁷ s⁻¹,
@@ -32,7 +32,7 @@ theorem red_630 : 1.96 < photonEV 630e-9 ∧ photonEV 630e-9 < 1.97 := by
   · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
 theorem fresnel (n : ℝ) (hn : n + 1 ≠ 0) : 1 - ((n - 1) / (n + 1)) ^ 2 = 4 * n / (n + 1) ^ 2 := by
-  field_simp; ring
+  field_simp <;> ring
 
 theorem fresnel_gaas : 0.69 < 4 * (3.5 : ℝ) / (3.5 + 1) ^ 2 ∧ 4 * (3.5 : ℝ) / (3.5 + 1) ^ 2 < 0.70 := by
   constructor <;> norm_num
