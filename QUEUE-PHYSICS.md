@@ -250,7 +250,7 @@
 - [x] Nuclear isomer
 - [x] Nuclear magnetic resonance spectroscopy
 - [x] Nuclear reaction
-- [ ] Nuclear structure
+- [x] Nuclear structure
 - [ ] Observable
 - [ ] Observational cosmology
 - [ ] Ohmic contact
