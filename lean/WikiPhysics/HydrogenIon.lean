@@ -66,7 +66,7 @@ theorem pH_step (x : ℝ) (hx : 0 < x) (h : x ^ 10 = 10) : 1.258 < x ∧ x < 1.2
 theorem fractions_sum (H K1 K2 : ℝ) (hD : H ^ 2 + K1 * H + K1 * K2 ≠ 0) :
     H ^ 2 / (H ^ 2 + K1 * H + K1 * K2) + K1 * H / (H ^ 2 + K1 * H + K1 * K2) +
       K1 * K2 / (H ^ 2 + K1 * H + K1 * K2) = 1 := by
-  field_simp
+  rw [← add_div, ← add_div, div_self hD]
 
 /-- `K₁ = 10^{−5.86} ≈ 1.380×10⁻⁶`, `K₂ = 10^{−8.92} ≈ 1.202×10⁻⁹`, `[H⁺] = 6.310×10⁻⁹` (8.2), `7.943×10⁻⁹` (8.1). -/
 theorem carbonate_falls :
