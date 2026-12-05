@@ -128,6 +128,7 @@ import WikiPhysics.InvariantPhysics
 import WikiPhysics.IrradianceRadiometry
 import WikiPhysics.JosephsonJunction
 import WikiPhysics.LengthContraction
+import WikiPhysics.LieAlgebraExtension
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

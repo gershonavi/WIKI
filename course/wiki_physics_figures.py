@@ -12349,6 +12349,61 @@ def lco_terrell():
     f.tight_layout()
     save('LCO-2-terrell')
 
+@fig('LAE-1-types')
+def lae_types():
+    f, ax = plt.subplots(figsize=(9.0, 3.8))
+    ax.set_xlim(0, 10); ax.set_ylim(0, 4.6); ax.axis('off')
+    y0 = 4.0
+    for x, lab in ((0.6, '0'), (2.4, r'$\mathfrak{h}$'), (5.0, r'$\mathfrak{e}$'), (7.6, r'$\mathfrak{g}$'), (9.4, '0')):
+        ax.text(x, y0, lab, fontsize=14, ha='center', va='center')
+    for (a, b, lab) in ((0.8, 2.1, ''), (2.7, 4.7, r'$i$ (injective)'), (5.3, 7.3, r'$s$ (onto)'), (7.9, 9.2, '')):
+        ax.annotate('', (b, y0), (a, y0), arrowprops=dict(arrowstyle='->', color=INK, lw=1.4))
+        ax.text((a + b) / 2, y0 + 0.3, lab, ha='center', fontsize=8)
+    ax.text(5.0, 3.35, r'exact: $\ker s=\mathrm{im}\,i$, so $\mathfrak{h}$ is an ideal and $\mathfrak{g}\cong\mathfrak{e}/\mathfrak{h}$', ha='center', fontsize=9)
+    boxes = ((0.2, 'trivial', r'$\mathfrak{e}=\mathfrak{h}\oplus\mathfrak{g}$' + '\nboth are ideals', GREEN),
+             (2.7, 'split (semidirect)', r'$\mathfrak{g}$ is a subalgebra' + '\n' + r'$[G,H]=\psi_G(H)$', BLUE),
+             (5.2, 'central', r'$\mathfrak{h}\subset Z(\mathfrak{e})$' + '\n' + r'$[G_1,G_2]_{\mathfrak{e}}=$' + '\n' + r'$[G_1,G_2]+\varphi(G_1,G_2)C$', RED),
+             (7.7, 'by a derivation', r'$\mathfrak{g}=\mathbb{C}\delta$' + '\n' + r'$[\delta,H]=\delta(H)$' + '\n(a special split)', ORANGE))
+    for x, t, body, col in boxes:
+        ax.add_patch(Rectangle((x, 0.3), 2.2, 2.4, fill=False, ec=col, lw=1.6))
+        ax.text(x + 1.1, 2.4, t, ha='center', fontsize=9, color=col, weight='bold')
+        ax.text(x + 1.1, 1.4, body, ha='center', va='center', fontsize=8)
+    ax.text(2.55, 1.4, r'$\subset$', fontsize=14, ha='center', va='center')
+    ax.text(5.0, 0.05, 'examples: Poincare = translations (split) by Lorentz;  Heisenberg = central extension of R^2;  affine Kac-Moody = loop algebra, central, then derivation', ha='center', fontsize=7, color=GREY)
+    save('LAE-1-types')
+
+
+@fig('LAE-2-virasoro')
+def lae_virasoro():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    m = np.arange(-6, 7)
+    ax.axhline(0, color=GREY, lw=0.6)
+    mm = np.linspace(-6, 6, 300)
+    ax.plot(mm, (mm ** 3 - mm) / 12, color=INK, lw=1.2)
+    ax.plot(m, (m ** 3 - m) / 12, 'o', color=RED, ms=5, label=r'$(m^3-m)/12$')
+    ax.plot(mm, mm / 12 * 3, color=BLUE, ls='--', lw=1.2, label=r'$\gamma m$: a coboundary (removable)')
+    for k in (-1, 0, 1):
+        ax.plot(k, 0, 's', color=GREEN, ms=7)
+    ax.text(0.3, 2.5, r'zero at $m=0,\pm1$:' + '\n' + r'$\mathfrak{sl}(2)$ unextended', fontsize=8, color=GREEN)
+    ax.set_xlabel('$m$'); ax.set_ylabel(r'central term in $[L_m,L_{-m}]$ per unit $c$')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('Virasoro 2-cocycle', fontsize=9)
+    ax = axs[1]
+    labels = ['26 bosons', 'b,c ghosts', 'total', '', '10 bosons', '10 fermions', 'ghosts', 'total']
+    vals = [26, -26, 0, 0, 10, 5, -15, 0]
+    cols = [BLUE, RED, INK, 'none', BLUE, GREEN, RED, INK]
+    ax.bar(range(len(vals)), vals, color=cols)
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xticks(range(len(vals))); ax.set_xticklabels(labels, rotation=30, ha='right', fontsize=7)
+    ax.text(1, -33, 'bosonic string: D = 26', ha='center', fontsize=8)
+    ax.text(5.5, -33, 'superstring: D = 10', ha='center', fontsize=8)
+    ax.set_ylim(-36, 30)
+    ax.set_ylabel('contribution to the central charge $c$')
+    ax.set_title('anomaly cancellation fixes the dimension', fontsize=9)
+    f.tight_layout()
+    save('LAE-2-virasoro')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
