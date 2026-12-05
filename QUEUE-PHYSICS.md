@@ -176,7 +176,7 @@
 - [x] Gravitational field
 - [x] Gravitational microlensing
 - [x] Gravitational potential
-- [ ] Gravitoelectromagnetism
+- [x] Gravitoelectromagnetism
 - [ ] Gravity of Earth
 - [ ] Ground state
 - [ ] Gyromagnetic ratio
