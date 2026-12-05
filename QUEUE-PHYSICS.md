@@ -221,7 +221,7 @@
 - [x] Magnetic semiconductor
 - [x] Magnetic structure
 - [x] Magnitude (astronomy)
-- [ ] Mathematics of general relativity
+- [x] Mathematics of general relativity
 - [ ] Maxwell–Boltzmann statistics
 - [ ] Measurement in quantum mechanics
 - [ ] Mechanical resonance
