@@ -33,8 +33,8 @@ theorem far_order (x : ℝ) (h1 : 1 < x) : 1 / x ^ 3 < 1 / x ^ 2 ∧ 1 / x ^ 2 <
   · apply one_div_lt_one_div_of_lt (by positivity); nlinarith
 
 theorem reactive_boundary : 0.159 < 1 / (2 * π) ∧ 1 / (2 * π) < 0.160 := by
-  have hp1 := Real.pi_gt_d2
-  have hp2 := Real.pi_lt_d2
+  have hp1 := Real.pi_gt_d4
+  have hp2 := Real.pi_lt_d4
   constructor
   · rw [lt_div_iff₀ (by positivity)]; nlinarith
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
@@ -64,7 +64,7 @@ theorem impedance_floor (u : ℝ) (hu : 0 < u) : 0.46 < (u ^ 2 - u + 1) / (u ^ 2
 /-- Short range: u·|Z/Z₀|² = (u² − u + 1)/(u + 1) → 1 as u → 0, i.e. |Z| ≈ Z₀/(kr). -/
 theorem short_range (u : ℝ) (hu : 0 < u) :
     u * ((u ^ 2 - u + 1) / (u ^ 2 + u)) = (u ^ 2 - u + 1) / (u + 1) := by
-  rw [show u ^ 2 + u = u * (u + 1) by ring, mul_div_assoc', mul_comm u, mul_div_mul_right _ _ hu.ne']
+  rw [show u ^ 2 + u = u * (u + 1) by ring, mul_div_assoc', mul_comm _ u, mul_div_mul_left _ _ hu.ne']
 
 /-- Time-averaged radial Poynting flux ∝ Re(E_θ · conj H_φ). With y = 1/(kr):
 E_θ ∝ (y³ − y) − i y², conj H_φ ∝ y − i y². The real part is −y², from the radiation terms alone:
