@@ -10693,6 +10693,128 @@ def gyr_qed():
     save('GYR-4-qed')
 
 
+# ---------- Hamiltonian (quantum mechanics) ----------
+@fig('HAM-1-spectra')
+def ham_spectra():
+    f, ax = plt.subplots(figsize=(8.6, 4.0))
+    cols = [INK, BLUE, RED, GREEN]
+    titles = ['particle in a box\n$E_n\\propto n^2$', 'harmonic oscillator\n$E_n=(n+\\frac{1}{2})\\hbar\\omega$',
+              'hydrogen\n$E_n=-13.6\\,\\mathrm{eV}/n^2$', 'rigid rotor\n$E_J=\\frac{\\hbar^2}{2I}J(J+1)$']
+    levels = [([n ** 2 for n in range(1, 5)], [1] * 4),
+              ([n + 0.5 for n in range(0, 7)], [1] * 7),
+              ([-1 / n ** 2 for n in range(1, 7)], [n ** 2 for n in range(1, 7)]),
+              ([J * (J + 1) for J in range(0, 5)], [2 * J + 1 for J in range(0, 5)])]
+    for k, ((E, g), t) in enumerate(zip(levels, titles)):
+        E = np.array(E, float)
+        En = (E - E.min()) / (E.max() - E.min())
+        x0 = 2.2 * k
+        for e_, gg in zip(En, g):
+            ax.plot([x0, x0 + 1.2], [e_, e_], color=cols[k], lw=2)
+            if 1 < gg <= 9:
+                ax.text(x0 + 1.25, e_, f'g={gg}', fontsize=6.5, va='center', color=cols[k])
+        ax.text(x0 + 0.6, -0.17, t, ha='center', va='top', fontsize=8)
+    ax.text(6.6 + 0.6, 1.05, 'degeneracy $g=2J+1$', ha='center', fontsize=7, color=GREEN)
+    ax.text(4.4 + 0.6, 1.05, '$g=n^2$ (no spin)', ha='center', fontsize=7, color=RED)
+    ax.set_xlim(-0.3, 8.6); ax.set_ylim(-0.45, 1.12); ax.axis('off')
+    ax.set_title('the spectrum of the Hamiltonian = the possible results of an energy measurement (scaled)', fontsize=9)
+    save('HAM-1-spectra')
+
+
+@fig('HAM-2-variational')
+def ham_variational():
+    s = np.linspace(0.2, 2.5, 400)   # sigma in units sqrt(hbar/m omega)
+    T = 1 / (8 * s ** 2); V = s ** 2 / 2
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    axs[0].plot(s, T, color=BLUE, lw=1.5, label=r'$\langle T\rangle=\hbar^2/8m\sigma^2$')
+    axs[0].plot(s, V, color=GREEN, lw=1.5, label=r'$\langle V\rangle=m\omega^2\sigma^2/2$')
+    axs[0].plot(s, T + V, color=INK, lw=2.2, label=r'$\langle H\rangle$')
+    axs[0].axhline(0.5, color=RED, lw=1, ls='--', label=r'$\frac{1}{2}\hbar\omega$')
+    axs[0].axhline(0, color=GREY, lw=0.8, ls=':', label=r'$V_{\min}=0$')
+    axs[0].plot([np.sqrt(0.5)], [0.5], 'o', color=RED)
+    axs[0].set_xlabel(r'width $\sigma$ of a Gaussian trial state ($\sqrt{\hbar/m\omega}$)')
+    axs[0].set_ylabel(r'energy ($\hbar\omega$)'); axs[0].set_ylim(-0.1, 2.0)
+    axs[0].legend(fontsize=7, frameon=False, loc='upper right')
+    axs[0].set_title(r'$\langle H\rangle \geq \frac{1}{2}\hbar\omega > V_{\min}$', fontsize=9)
+    x = np.linspace(-3, 3, 400)
+    Vx = 0.5 * x ** 2 + 0.6 * np.exp(-4 * x ** 2) - 0.0
+    axs[1].plot(x, Vx, color=GREY, lw=1.5, label='$V(x)$')
+    # ground state numerically
+    N = 800; xx = np.linspace(-6, 6, N); dx = xx[1] - xx[0]
+    Vg = 0.5 * xx ** 2 + 0.6 * np.exp(-4 * xx ** 2)
+    Hm = np.diag(1 / dx ** 2 + Vg) + np.diag(-0.5 / dx ** 2 * np.ones(N - 1), 1) + np.diag(-0.5 / dx ** 2 * np.ones(N - 1), -1)
+    w, vv = np.linalg.eigh(Hm)
+    psi = vv[:, 0] / np.sqrt(dx)
+    axs[1].axhline(w[0], color=RED, lw=1.2, ls='--')
+    axs[1].plot(xx, w[0] + 0.6 * psi ** 2, color=RED, lw=1.6, label=f'ground state, $E_0={w[0]:.3f}$')
+    axs[1].axhline(Vg.min(), color=GREY, lw=0.8, ls=':')
+    axs[1].text(-2.9, Vg.min() + 0.04, f'$V_{{\\min}}={Vg.min():.3f}$', fontsize=8, color=GREY)
+    axs[1].set_xlim(-3, 3); axs[1].set_ylim(0, 2.5); axs[1].set_xlabel(r'$x$')
+    axs[1].legend(fontsize=7, frameon=False, loc='upper center')
+    axs[1].set_title('double-well-like potential: $E_0$ above the minimum', fontsize=9)
+    f.tight_layout()
+    save('HAM-2-variational')
+
+
+@fig('HAM-3-twolevel')
+def ham_twolevel():
+    t = np.linspace(0, 4 * np.pi, 600)
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    for D, c in ((0.0, INK), (1.0, BLUE), (2.0, GREEN)):
+        Om = 1.0
+        W = np.sqrt(Om ** 2 + D ** 2)
+        P = (Om / W) ** 2 * np.sin(W * t / 2) ** 2
+        axs[0].plot(t, P, color=c, lw=1.8, label=f'$\\Delta/\\Omega={D:.0f}$')
+    axs[0].set_xlabel(r'$\Omega t$'); axs[0].set_ylabel(r'$|a_2(t)|^2$')
+    axs[0].legend(fontsize=7, frameon=False, loc='upper right'); axs[0].set_ylim(0, 1.25)
+    axs[0].set_title('two-level system: Rabi oscillations', fontsize=9)
+    # Hamilton's equations: detuned case, exact propagation
+    Om, D = 1.0, 1.0
+    Hm = np.array([[0, Om / 2], [Om / 2, D]], complex)
+    w, V = np.linalg.eigh(Hm)
+    psi = np.array([V @ (np.exp(-1j * w * tt) * (V.conj().T @ np.array([1, 0], complex))) for tt in t])
+    a1, a2 = psi[:, 0], psi[:, 1]
+    axs[1].plot(a1.real, a1.imag, color=INK, lw=2, label=r'$a_1(t)$')
+    axs[1].plot(a2.real, a2.imag, color=RED, lw=2, label=r'$a_2(t)$')
+    axs[1].plot(np.cos(t), np.sin(t), color=GREY, lw=0.6, ls=':')
+    Hexp = np.real(np.einsum('ti,ij,tj->t', psi.conj(), Hm, psi))
+    axs[1].text(-1.25, -1.22, f'spread of <H>(t): {np.ptp(Hexp):.0e} (conserved)', fontsize=7)
+    axs[1].set_aspect('equal'); axs[1].set_xlim(-1.3, 1.3); axs[1].set_ylim(-1.3, 1.3)
+    axs[1].set_xlabel('Re'); axs[1].set_ylabel('Im')
+    axs[1].legend(fontsize=7, frameon=False, loc='upper right')
+    axs[1].set_title(r'$\Delta=\Omega$: the coordinates $a_n(t)$ in the complex plane', fontsize=9)
+    f.tight_layout()
+    save('HAM-3-twolevel')
+
+
+@fig('HAM-4-degeneracy')
+def ham_degeneracy():
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.6))
+    ax = axs[0]
+    th = np.linspace(0, 2 * np.pi, 300)
+    for kk, c in ((1.0, BLUE), (1.6, GREEN)):
+        ax.plot(kk * np.cos(th), kk * np.sin(th), color=c, lw=1.5)
+        ax.text(kk * 0.72, -kk * 0.72 - 0.15, f'$E\\propto k^2$', color=c, fontsize=8)
+    for a in (0, 0.9, 2.2):
+        arrow(ax, (0, 0), (1.6 * np.cos(a), 1.6 * np.sin(a)), c=GREEN, lw=1.4)
+    ax.annotate('', (1.6 * np.cos(0.9), 1.6 * np.sin(0.9)), (1.6, 0.0),
+                arrowprops=dict(arrowstyle='->', color=RED, lw=1.2, connectionstyle='arc3,rad=0.3'))
+    ax.text(1.75, 0.75, 'rotation $U$', color=RED, fontsize=8)
+    ax.set_xlabel('$k_x$'); ax.set_ylabel('$k_y$'); ax.set_aspect('equal')
+    ax.set_xlim(-2.1, 2.6); ax.set_ylim(-2.1, 2.1)
+    ax.set_title('free particle: all $\\mathbf{k}$ on a circle are degenerate', fontsize=9)
+    ax = axs[1]
+    ax.plot([0, 1], [1, 1], color=INK, lw=2.2); ax.plot([0, 1], [2, 2], color=INK, lw=2.2)
+    ax.text(1.1, 1, r'$|1\rangle$, $U|1\rangle=+|1\rangle$', va='center', fontsize=9)
+    ax.text(1.1, 2, r'$|2\rangle$, $U|2\rangle=-|2\rangle$', va='center', fontsize=9)
+    ax.text(0.0, 2.75, r'$H=\mathrm{diag}(1,2)$, $U=\mathrm{diag}(1,-1)$', fontsize=9)
+    ax.text(0.0, 0.25, '$[U,H]=0$, $U\\neq I$, yet no degeneracy:\n$U$ only multiplies each eigenstate by a phase',
+            fontsize=8, color=RED)
+    ax.set_xlim(-0.1, 3.2); ax.set_ylim(0, 3.1); ax.axis('off')
+    ax.set_title('a commuting unitary is not enough', fontsize=9)
+    f.tight_layout()
+    save('HAM-4-degeneracy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
