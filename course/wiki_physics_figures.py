@@ -10014,6 +10014,63 @@ def gyn_dirac():
     save('GYN-2-dirac')
 
 
+
+# ===================================================================== Gravitational energy
+@fig('GRE-1-potential')
+def gre_potential():
+    GM, R = 3.986004418e14, 6.371e6
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.4))
+    r = np.linspace(R, 8 * R, 400)
+    axs[0].plot(r / R, -GM / r / 1e6, color=BLUE, lw=2, label='U/m = −GM/r')
+    h = r - R
+    axs[0].plot(r / R, (-GM / R + GM / R ** 2 * h) / 1e6, color=RED, lw=1.4, ls='--', label='U/m ≈ −GM/R + g h')
+    for rr, lab in [(R + 400e3, 'ISS'), (42164e3, 'GEO')]:
+        axs[0].plot(rr / R, -GM / rr / 1e6, 'o', color=INK, ms=4)
+        axs[0].text(rr / R + 0.12, -GM / rr / 1e6 - 3, lab, fontsize=8)
+    axs[0].axhline(0, color=GREY, lw=0.6)
+    axs[0].text(5.0, 2.5, 'escape: E ≥ 0', fontsize=8, color=GREEN)
+    axs[0].set_ylim(-66, 10); axs[0].set_xlabel('r / R_E'); axs[0].set_ylabel('potential energy per kg (MJ/kg)')
+    axs[0].legend(fontsize=7, frameon=False, loc='lower right')
+    axs[0].set_title('Earth: exact −GMm/r and the linear mgh', fontsize=9)
+    hh = np.logspace(0, 7, 300)
+    axs[1].loglog(hh / 1e3, 100 * hh / R, color=BLUE, lw=2)
+    for hv, lab in [(8.849e3, 'Everest'), (400e3, 'ISS'), (35786e3, 'GEO')]:
+        axs[1].plot(hv / 1e3, 100 * hv / R, 'o', color=RED, ms=4)
+        axs[1].text(hv / 1e3 * 1.3, 100 * hv / R * 0.5, lab, fontsize=8)
+    axs[1].set_xlabel('height h (km)'); axs[1].set_ylabel('overestimate of mgh (%)')
+    axs[1].set_title('mgh overestimates ΔU by the factor 1 + h/R', fontsize=9)
+    f.tight_layout()
+    save('GRE-1-potential')
+
+
+@fig('GRE-2-binding')
+def gre_binding():
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.4), gridspec_kw={'width_ratios': [1, 1.3]})
+    ax = axs[0]
+    ax.add_patch(Circle((0, 0), 1.0, fc='#dbe9f6', ec=BLUE))
+    ax.add_patch(Circle((0, 0), 1.0, fill=False, ec=INK, lw=0.6))
+    ax.add_patch(Circle((0, 0), 1.25, fill=False, ec=RED, lw=6, alpha=0.5))
+    ax.text(0, 0, 'M(r) = (4/3)πr³ρ', ha='center', fontsize=8)
+    ax.annotate('new shell\ndm = 4πr²ρ dr', xy=(0.9, 0.9), xytext=(1.25, 1.35), fontsize=8, color=RED,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    ax.text(0, -1.7, 'dU = −G M(r) dm / r', ha='center', fontsize=9)
+    ax.set_xlim(-1.8, 2.4); ax.set_ylim(-2.0, 2.0); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('assembling a sphere shell by shell', fontsize=9)
+    G, c = 6.6743e-11, 299792458.0
+    bodies = [('Earth', 5.972e24, 6.371e6), ('Sun', 1.989e30, 6.957e8), ('white dwarf', 1.989e30, 7e6),
+              ('neutron star\n(1.4 M☉, 12 km)', 1.4 * 1.989e30, 1.2e4)]
+    frac = [0.6 * G * M / (R * c ** 2) for _, M, R in bodies]
+    axs[1].bar([b[0] for b in bodies], frac, color=[BLUE, ORANGE, GREY, RED])
+    axs[1].set_yscale('log'); axs[1].set_ylim(1e-10, 1)
+    for i, v in enumerate(frac):
+        axs[1].text(i, v * 1.8, f'{v:.1e}', ha='center', fontsize=8)
+    axs[1].set_ylabel('|U| / Mc²  (uniform sphere: 3GM/5Rc²)')
+    axs[1].set_title('binding energy as a fraction of rest energy', fontsize=9)
+    axs[1].tick_params(axis='x', labelsize=7)
+    f.tight_layout()
+    save('GRE-2-binding')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

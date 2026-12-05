@@ -99,6 +99,7 @@ import WikiPhysics.GrandCanonical
 import WikiPhysics.GranularMaterial
 import WikiPhysics.Graphane
 import WikiPhysics.Graphyne
+import WikiPhysics.GravitationalEnergy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

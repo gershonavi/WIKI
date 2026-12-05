@@ -171,7 +171,7 @@
 - [x] Grand canonical ensemble
 - [x] Granular material
 - [x] Graphane
-- [ ] Graphyne
+- [x] Graphyne
 - [ ] Gravitational energy
 - [ ] Gravitational field
 - [ ] Gravitational microlensing
