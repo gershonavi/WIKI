@@ -150,6 +150,7 @@ import WikiPhysics.MagneticStructure
 import WikiPhysics.MagnitudeAstronomy
 import WikiPhysics.MathGeneralRelativity
 import WikiPhysics.MaxwellBoltzmannStatistics
+import WikiPhysics.MeasurementQuantumMechanics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

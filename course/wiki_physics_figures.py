@@ -13510,6 +13510,101 @@ def mbs_speeds():
     save('MBS-2-speeds')
 
 
+
+@fig('MQM-1-stern-gerlach')
+def mqm_sg():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4), gridspec_kw={'width_ratios': [1.5, 1]})
+    ax = axs[0]
+    ax.add_patch(Rectangle((0, -0.35), 0.8, 0.7, color=GREY))
+    ax.text(0.4, -0.6, 'oven (Ag)', ha='center', fontsize=8)
+    ax.plot([0.8, 3.0], [0, 0], color=BLUE, lw=2)
+    ax.add_patch(Polygon([[3.0, 0.45], [5.0, 0.45], [4.0, 0.15]], color=RED))
+    ax.add_patch(Rectangle((3.0, -0.8), 2.0, 0.35, color=BLUE, alpha=0.5))
+    ax.text(4.0, 0.6, 'N (pointed pole)', ha='center', fontsize=7, color=RED)
+    ax.text(4.0, -0.95, 'S (flat pole)', ha='center', fontsize=7, color=BLUE)
+    ax.plot([3.0, 5.0, 7.0], [0, 0.12, 0.62], color=BLUE, lw=2)
+    ax.plot([3.0, 5.0, 7.0], [0, -0.12, -0.62], color=BLUE, lw=2)
+    ax.plot([7.0, 7.0], [-1.0, 1.0], color=INK, lw=3)
+    ax.text(7.1, 0.85, 'screen', fontsize=8)
+    ax.text(5.3, 0.55, r'$m_s=+\frac{1}{2}$', fontsize=8); ax.text(5.3, -0.7, r'$m_s=-\frac{1}{2}$', fontsize=8)
+    ax.set_xlim(-0.2, 8.0); ax.set_ylim(-1.15, 1.1); ax.axis('off')
+    ax.set_title('field gradient along z: the force depends on the spin component', fontsize=9)
+    ax = axs[1]
+    z = np.linspace(-1.6, 1.6, 400)
+    cl = np.where(np.abs(z) <= 1, 0.5, 0)
+    qm = 0.5 * (np.exp(-(z - 1) ** 2 / (2 * 0.12 ** 2)) + np.exp(-(z + 1) ** 2 / (2 * 0.12 ** 2))) / (np.sqrt(2 * np.pi) * 0.12)
+    ax.fill_between(z, cl, color=GREY, alpha=0.5, label='classical: random orientation')
+    ax.plot(z, qm, color=RED, lw=2, label='observed: two spots')
+    ax.set_xlabel('deflection on the screen (units of the maximum)'); ax.set_ylabel('density of hits')
+    ax.legend(fontsize=7, frameon=False, loc='upper center')
+    ax.set_title('what the screen shows', fontsize=9)
+    f.tight_layout()
+    save('MQM-1-stern-gerlach')
+
+
+@fig('MQM-2-oscillator')
+def mqm_osc():
+    from numpy.polynomial.hermite import hermval
+    from math import factorial
+    f, axs = plt.subplots(1, 4, figsize=(9.6, 2.9), sharey=True)
+    x = np.linspace(-4.5, 4.5, 800)
+    for n, ax in enumerate(axs):
+        c = np.zeros(n + 1); c[n] = 1
+        psi = hermval(x, c) * np.exp(-x ** 2 / 2) / np.sqrt(2 ** n * factorial(n) * np.sqrt(np.pi))
+        ax.fill_between(x, psi ** 2, color=BLUE, alpha=0.35)
+        ax.plot(x, psi ** 2, color=BLUE, lw=1.5, label='quantum $|\\psi_n(x)|^2$')
+        A = np.sqrt(2 * n + 1)
+        xc = x[np.abs(x) < A * 0.999]
+        ax.plot(xc, 1 / (np.pi * np.sqrt(A ** 2 - xc ** 2)), color=RED, lw=1.2, ls='--', label='classical, same energy')
+        ax.axvline(A, color=GREY, lw=0.8, ls=':'); ax.axvline(-A, color=GREY, lw=0.8, ls=':')
+        ax.set_title(f'n = {n},  E = {n}.5 ' + r'$\hbar\omega$', fontsize=9)
+        ax.set_xlabel(r'$x\,/\sqrt{\hbar/m\omega}$')
+        ax.set_ylim(0, 0.75)
+    axs[0].set_ylabel('probability density')
+    axs[0].legend(fontsize=6.5, frameon=False, loc='upper left')
+    f.tight_layout()
+    save('MQM-2-oscillator')
+
+
+@fig('MQM-3-povm')
+def mqm_povm():
+    f, ax = plt.subplots(figsize=(5.2, 5.0))
+    ax.add_patch(Circle((0, 0), 1, fill=False, color=INK, lw=1.2))
+    ax.plot([-1.15, 1.15], [0, 0], color=GREY, lw=0.6); ax.plot([0, 0], [-1.15, 1.15], color=GREY, lw=0.6)
+    def arrow(dx, dz, col, lw=2.2):
+        ax.add_patch(FancyArrowPatch((0, 0), (dx, dz), arrowstyle='-|>', mutation_scale=14, color=col, lw=lw))
+    arrow(0, 1, BLUE); ax.text(0.05, 1.05, r'$|\psi\rangle=|0\rangle$', color=BLUE, fontsize=10)
+    arrow(1, 0, BLUE); ax.text(1.03, 0.06, r'$|\varphi\rangle=|+\rangle$', color=BLUE, fontsize=10)
+    arrow(0, -1, RED); ax.text(0.05, -1.12, r'$E_1\propto|1\rangle\langle 1|$: "it was $\varphi$"', color=RED, fontsize=8.5)
+    arrow(-1, 0, RED); ax.text(-1.15, 0.12, r'$E_2\propto|-\rangle\langle -|$' + '\n"it was ψ"', color=RED, fontsize=8.5, ha='left', va='bottom')
+    arrow(0.7071, 0.7071, ORANGE); ax.text(0.62, 0.8, r'$E_?$' + ': "don’t know"', color=ORANGE, fontsize=8.5)
+    ax.text(0, -1.45, r'success probability $1-|\langle\psi|\varphi\rangle| = 1-1/\sqrt{2}\approx 0.293$', ha='center', fontsize=9)
+    ax.set_xlim(-1.5, 1.6); ax.set_ylim(-1.6, 1.3); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Bloch sphere, x–z plane: unambiguous discrimination', fontsize=9)
+    save('MQM-3-povm')
+
+
+@fig('MQM-4-decoherence')
+def mqm_deco():
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.3))
+    ax = axs[0]
+    t = np.linspace(0, 5, 300)
+    ax.plot(t, 0.5 * np.ones_like(t), color=BLUE, lw=2, label=r'populations $\rho_{00}=\rho_{11}$')
+    ax.plot(t, 0.5 * np.exp(-t), color=RED, lw=2, label=r'coherence $|\rho_{01}|$')
+    ax.set_xlabel(r'time / $\tau_D$'); ax.set_ylabel('density-matrix element')
+    ax.legend(fontsize=7.5, frameon=False); ax.set_ylim(0, 0.6)
+    ax.set_title('environment records which-state: coherence decays', fontsize=9)
+    ax = axs[1]
+    th = np.linspace(-np.pi, np.pi, 500)
+    for V, col, lab in ((1.0, BLUE, 'pure superposition'), (np.exp(-1), ORANGE, r'after $t=\tau_D$'), (np.exp(-5), RED, r'after $t=5\tau_D$')):
+        ax.plot(th, 0.5 * (1 + V * np.cos(th)), color=col, lw=2, label=lab)
+    ax.set_xlabel('interferometer phase (rad)'); ax.set_ylabel(r'probability of $|+\rangle$')
+    ax.legend(fontsize=7.5, frameon=False, loc='lower center'); ax.set_ylim(0, 1.05)
+    ax.set_title('fringe visibility = 2|ρ₀₁|', fontsize=9)
+    f.tight_layout()
+    save('MQM-4-decoherence')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
