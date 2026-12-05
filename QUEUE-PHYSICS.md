@@ -178,7 +178,7 @@
 - [x] Gravitational potential
 - [x] Gravitoelectromagnetism
 - [x] Gravity of Earth
-- [ ] Ground state
+- [x] Ground state
 - [ ] Gyromagnetic ratio
 - [ ] Hamiltonian (quantum mechanics)
 - [ ] Hamiltonian fluid mechanics
