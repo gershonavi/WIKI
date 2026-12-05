@@ -85,7 +85,7 @@
 - [x] Binding energy
 - [x] BKS theory
 - [x] Boiling water reactor
-- [ ] Bonding in solids
+- [x] Bonding in solids
 - [ ] Born rule
 - [ ] Bound state
 - [ ] Breaking wave
