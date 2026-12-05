@@ -36,11 +36,11 @@ theorem chi_at_neel (C TN : ℝ) : chi C TN (-TN) = C / (2 * TN) := by
 
 theorem mno_frustration : (610 : ℝ) / 118 > 5 := by norm_num
 
-/-- Curie temperatures (K) of the four candidate elements. -/
-def curie : List (String × ℚ) := [("Fe", 1044), ("Co", 1390), ("Ni", 630), ("Gd", 293.4)]
+/-- Curie temperatures of the four candidate elements, in tenths of a kelvin. -/
+def curie : List (String × ℕ) := [("Fe", 10440), ("Co", 13900), ("Ni", 6300), ("Gd", 2934)]
 
 theorem room_temperature_ferromagnets :
-    (curie.filter (fun p => decide (p.2 > 298))).map Prod.fst = ["Fe", "Co", "Ni"] := by
+    (curie.filter (fun p => decide (p.2 > 2980))).map Prod.fst = ["Fe", "Co", "Ni"] := by
   decide
 
 /-- Spin-only effective moment of Mn²⁺: 2√(S(S+1)) with S = 5/2 equals √35. -/
