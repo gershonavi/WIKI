@@ -224,7 +224,7 @@
 - [x] Mathematics of general relativity
 - [x] Maxwell–Boltzmann statistics
 - [x] Measurement in quantum mechanics
-- [ ] Mechanical resonance
+- [x] Mechanical resonance
 - [ ] Mesoscopic physics
 - [ ] Metallic hydrogen
 - [ ] Metallization pressure
