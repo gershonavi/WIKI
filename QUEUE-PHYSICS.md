@@ -247,7 +247,7 @@
 - [x] Nonlinear metamaterial
 - [x] Nonlinear partial differential equation
 - [x] Nuclear fuel cycle information system
-- [ ] Nuclear isomer
+- [x] Nuclear isomer
 - [ ] Nuclear magnetic resonance spectroscopy
 - [ ] Nuclear reaction
 - [ ] Nuclear structure
