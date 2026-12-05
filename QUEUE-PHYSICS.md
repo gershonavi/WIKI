@@ -235,7 +235,7 @@
 - [x] MKS units
 - [x] Molecular diffusion
 - [x] Moment (physics)
-- [ ] Monte Carlo method in statistical mechanics
+- [x] Monte Carlo method in statistical mechanics
 - [ ] MRI pulse sequence
 - [ ] Multiverse
 - [ ] Naïve physics
