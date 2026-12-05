@@ -213,7 +213,7 @@
 - [x] Lorentz group
 - [x] Luminance
 - [x] Luminous flux
-- [ ] Luminous intensity
+- [x] Luminous intensity
 - [ ] Macroscopic scale
 - [ ] Magnetic flux
 - [ ] Magnetic flux quantum
