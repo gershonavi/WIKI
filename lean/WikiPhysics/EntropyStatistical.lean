@@ -48,13 +48,11 @@ theorem gibbs_two : -((1 / 2 : ℝ) * Real.log (1 / 2) + (1 / 2) * Real.log (1 /
 
 /-- With `b = βε`, `Z = 1 + e^{-b}`, `p₀ = 1/Z`, `p₁ = e^{-b}/Z`:
 `-p₀ ln p₀ - p₁ ln p₁ = ln Z + b p₁`. -/
-theorem two_level (b : ℝ) :
-    let Z := 1 + Real.exp (-b)
+theorem two_level (b Z : ℝ) (hZdef : Z = 1 + Real.exp (-b)) :
     -((1 / Z) * Real.log (1 / Z) + (Real.exp (-b) / Z) * Real.log (Real.exp (-b) / Z)) =
       Real.log Z + b * (Real.exp (-b) / Z) := by
-  intro Z
   have hE : 0 < Real.exp (-b) := Real.exp_pos _
-  have hZ : 0 < Z := by show 0 < 1 + Real.exp (-b); positivity
+  have hZ : 0 < Z := by rw [hZdef]; positivity
   rw [Real.log_div one_ne_zero hZ.ne', Real.log_div hE.ne' hZ.ne', Real.log_one, Real.log_exp]
   have hsum : 1 / Z + Real.exp (-b) / Z = 1 := by
     rw [div_add_div_same]; exact div_self hZ.ne'
@@ -84,7 +82,6 @@ theorem sackur_tetrode_mass_within_error_bar :
   obtain ⟨b1, b2⟩ := S_Xe_bar
   obtain ⟨c1, c2⟩ := M_He_bar
   obtain ⟨d1, d2⟩ := M_Xe_bar
-  simp only [pm] at a1 a2 b1 b2 c1 c2 d1 d2
   have hHe : 0 < M_He := by linarith
   have q1 : 32.8003 < M_Xe / M_He := by
     rw [lt_div_iff₀ hHe]; nlinarith
@@ -125,7 +122,7 @@ theorem pauling_within_error_bar : (pm 3.43 0.21).mem (R * Real.log (3 / 2)) := 
   have t1 := Real.log_two_gt_d9
   have t2 := Real.log_two_lt_d9
   have hR : R = 8.31446261815324 := by norm_num [R, kB, NA]
-  simp only [pm, Bar.mem]
+  simp only [Bar.mem]
   rw [hR]
   push_cast at h98
   norm_num at u2
