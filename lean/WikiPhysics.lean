@@ -175,6 +175,7 @@ import WikiPhysics.NonlinearPDE
 import WikiPhysics.FeynmanCheckerboard
 import WikiPhysics.NuclearFuelCycle
 import WikiPhysics.NuclearIsomer
+import WikiPhysics.NMRSpectroscopy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

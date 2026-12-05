@@ -15388,6 +15388,124 @@ def nis_shape():
     f.tight_layout()
     save('NIS-3-shape')
 
+
+def _lorentz(x, x0, w):
+    return (w / 2) ** 2 / ((x - x0) ** 2 + (w / 2) ** 2)
+
+
+@fig('NMR-1-larmor')
+def nmr_larmor():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    ax = axs[0]
+    B = np.linspace(0, 10, 100)
+    ax.plot(B, -0.5 * B, color=BLUE, lw=2); ax.plot(B, 0.5 * B, color=RED, lw=2)
+    ax.text(7, -3.0, r'$m=+\frac{1}{2}$ (along $B_0$)', fontsize=9, color=BLUE); ax.text(6, 3.8, r'$m=-\frac{1}{2}$', fontsize=9, color=RED)
+    ax.annotate('', xy=(8, 4), xytext=(8, -4), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(8.2, 0, r'$\Delta E=\gamma\hbar B_0=h\nu_0$', fontsize=9)
+    ax.set_xlabel(r'magnetic field $B_0$'); ax.set_ylabel('energy'); ax.set_yticks([])
+    ax.set_title(r'Zeeman splitting of a spin-$\frac{1}{2}$ nucleus', fontsize=9)
+    ax = axs[1]
+    B = np.linspace(0, 25, 100)
+    for g, col, lab in ((42.577, RED, '¹H'), (40.078, ORANGE, '¹⁹F'), (17.235, GREEN, '³¹P'), (10.708, BLUE, '¹³C'), (6.536, GREY, '²H'), (-4.316, INK, '¹⁵N')):
+        ax.plot(B, abs(g) * B, color=col, lw=1.8, label=lab)
+    ax.axvline(21.14, color=GREY, ls=':'); ax.text(17.2, 960, '"900 MHz" magnet', fontsize=8)
+    ax.axvline(9.4, color=GREY, ls=':'); ax.text(6.3, 960, '"400 MHz"', fontsize=8)
+    ax.set_xlabel('magnetic field (T)'); ax.set_ylabel(r'Larmor frequency $|\gamma|B_0/2\pi$ (MHz)')
+    ax.legend(fontsize=8, frameon=False, loc='upper left'); ax.set_ylim(0, 1100)
+    ax.set_title('each isotope resonates at its own frequency', fontsize=9)
+    f.tight_layout()
+    save('NMR-1-larmor')
+
+
+@fig('NMR-2-ethanol')
+def nmr_ethanol():
+    f, axs = plt.subplots(2, 1, figsize=(8.0, 5.4))
+    nu0 = 400.0
+    J = 7.0
+    lines = []
+    for k, w in enumerate((1, 2, 1)):
+        lines.append((1.18 * nu0 + (k - 1) * J, 3 * w / 4))
+    for k, w in enumerate((1, 3, 3, 1)):
+        lines.append((3.69 * nu0 + (k - 1.5) * J, 2 * w / 8))
+    lines.append((2.61 * nu0, 1.0))
+    t = np.linspace(0, 0.6, 6000)
+    fid = sum(a * np.cos(2 * np.pi * (fq - 1000) * t) for fq, a in lines) * np.exp(-t / 0.25)
+    axs[0].plot(t, fid, color=BLUE, lw=0.5)
+    axs[0].set_xlabel('time (s)'); axs[0].set_yticks([]); axs[0].set_title('free induction decay (time domain; frequencies relative to 1000 Hz)', fontsize=9)
+    d = np.linspace(0.6, 4.3, 20000)
+    spec = sum(a * _lorentz(d * nu0, fq, 1.3) for fq, a in lines)
+    axs[1].plot(d, spec, color=INK, lw=1)
+    axs[1].set_xlim(4.3, 0.6); axs[1].set_xlabel('chemical shift δ (ppm)'); axs[1].set_yticks([])
+    axs[1].text(3.69, 0.85, r'CH$_2$ quartet' + '\n1:3:3:1', ha='center', fontsize=8)
+    axs[1].text(2.61, 1.05, 'OH singlet', ha='center', fontsize=8)
+    axs[1].text(1.18, 1.65, r'CH$_3$ triplet' + '\n1:2:1', ha='center', fontsize=8)
+    axs[1].set_ylim(0, 2.1)
+    for (lo, hi, pos) in ((3.62, 3.76, [0.25, 0.52, 0.17, 0.45]), (1.11, 1.25, [0.62, 0.52, 0.17, 0.45])):
+        ins = axs[1].inset_axes(pos)
+        dd = np.linspace(lo, hi, 3000)
+        ins.plot(dd, sum(a * _lorentz(dd * nu0, fq, 1.3) for fq, a in lines), color=BLUE, lw=1)
+        ins.set_xlim(hi, lo); ins.set_yticks([]); ins.tick_params(labelsize=6)
+    axs[1].set_title(r'Fourier transform: the ¹H spectrum of ethanol at 400 MHz (J = 7 Hz; areas 2 : 1 : 3)', fontsize=9)
+    f.tight_layout()
+    save('NMR-2-ethanol')
+
+
+@fig('NMR-3-relaxation')
+def nmr_relax():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.6))
+    t = np.linspace(0, 5, 300)
+    axs[0].plot(t, 1 - 2 * np.exp(-t), color=BLUE, lw=2)
+    axs[0].axhline(0, color=INK, lw=0.8); axs[0].axvline(np.log(2), color=RED, ls='--')
+    axs[0].text(0.75, -0.6, r'null at $\tau=T_1\ln 2$', fontsize=9, color=RED)
+    axs[0].set_xlabel(r'delay $\tau/T_1$'); axs[0].set_ylabel(r'$M_z/M_0$')
+    axs[0].set_title(r'inversion recovery: $M_z=M_0(1-2e^{-\tau/T_1})$', fontsize=9)
+    th = np.linspace(0, 400, 400)
+    axs[1].plot(th, np.sin(np.radians(th)), color=GREEN, lw=2)
+    for a in (90, 180, 270, 360):
+        axs[1].axvline(a, color=GREY, ls=':')
+    axs[1].set_xlabel(r'flip angle $\theta=\gamma B_1 t_p$ (degrees)'); axs[1].set_ylabel('signal (signed)')
+    axs[1].set_title('pulse calibration: signal ∝ sin θ, zero at 180° and 360°', fontsize=9)
+    f.tight_layout()
+    save('NMR-3-relaxation')
+
+
+@fig('NMR-4-ab')
+def nmr_ab():
+    f, ax = plt.subplots(figsize=(7.6, 4.2))
+    J = 7.0
+    x = np.linspace(-60, 60, 6000)
+    for i, r in enumerate((10, 3, 1, 0.3)):
+        dv = r * J
+        D = np.sqrt(dv ** 2 + J ** 2)
+        s2 = J / D
+        lines = [(-D / 2 - J / 2, 1 - s2), (-D / 2 + J / 2, 1 + s2), (D / 2 - J / 2, 1 + s2), (D / 2 + J / 2, 1 - s2)]
+        y = sum(a * _lorentz(x, fq, 0.8) for fq, a in lines)
+        ax.plot(x, y / 2 + 2.3 * i, color=[BLUE, GREEN, ORANGE, RED][i], lw=1.2)
+        ax.text(45, 2.3 * i + 0.4, r'$\Delta\nu/J=%g$' % r, fontsize=9)
+    ax.set_yticks([]); ax.set_xlabel('frequency relative to the centre (Hz)')
+    ax.set_title('two coupled protons (AB system): as Δν/J shrinks the doublets lean toward each other ("roofing")', fontsize=9)
+    f.tight_layout()
+    save('NMR-4-ab')
+
+
+@fig('NMR-5-karplus')
+def nmr_karplus():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.6))
+    phi = np.linspace(0, 180, 300)
+    A, B, C = 7.76, -1.10, 1.40
+    axs[0].plot(phi, A * np.cos(np.radians(phi)) ** 2 + B * np.cos(np.radians(phi)) + C, color=BLUE, lw=2)
+    axs[0].set_xlabel('H–C–C–H dihedral angle φ (degrees)'); axs[0].set_ylabel(r'$^3J$ (Hz)')
+    axs[0].set_title(r'Karplus relation $^3J=A\cos^2\varphi+B\cos\varphi+C$', fontsize=9)
+    th = np.linspace(0, 90, 300)
+    axs[1].plot(th, 3 * np.cos(np.radians(th)) ** 2 - 1, color=RED, lw=2)
+    axs[1].axhline(0, color=INK, lw=0.8); axs[1].axvline(54.7356, color=GREY, ls='--')
+    axs[1].text(56, 1.2, 'magic angle\n54.74°', fontsize=9)
+    axs[1].set_xlabel('angle between spinning axis and $B_0$ (degrees)'); axs[1].set_ylabel(r'$3\cos^2\theta-1$')
+    axs[1].set_title('dipolar couplings average to zero when spinning at the magic angle', fontsize=9)
+    f.tight_layout()
+    save('NMR-5-karplus')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
