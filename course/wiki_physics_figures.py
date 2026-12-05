@@ -3472,6 +3472,70 @@ def css_accuracy():
     save('CSS-4-accuracy')
 
 
+# ===================================================================== Canonical ensemble
+@fig('CEN-1-boltzmann')
+def cen_boltz():
+    n = np.arange(0, 8)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    for kT, col, off in [(0.5, BLUE, -0.27), (1.5, GREEN, 0), (4.0, RED, 0.27)]:
+        w = np.exp(-n / kT)
+        ax.bar(n + off, w / w.sum(), width=0.26, color=col, label=f'kT = {kT} ε')
+    ax.set_xlabel('level n (energy n·ε)')
+    ax.set_ylabel('probability P(n) = e^{−E/kT} / Z')
+    ax.set_ylabel(r'probability $e^{-E_n/kT}/Z$')
+    ax.legend(fontsize=8)
+    save('CEN-1-boltzmann')
+
+
+@fig('CEN-2-twolevel')
+def cen_two():
+    t = np.linspace(0.02, 3, 400)
+    x = 1 / t
+    E = 1 / (np.exp(x) + 1)
+    C = x ** 2 * np.exp(x) / (np.exp(x) + 1) ** 2
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(t, E, color=BLUE, lw=2, label=r'$\langle E\rangle/\varepsilon$')
+    ax.plot(t, C, color=RED, lw=2, label=r'$C/k$ (Schottky anomaly)')
+    i = np.argmax(C)
+    ax.plot(t[i], C[i], 'o', color=RED)
+    ax.text(t[i] + 0.08, C[i] + 0.02, f'peak at kT ≈ {t[i]:.2f} ε', fontsize=8, color=RED)
+    ax.axhline(0.5, color=GREY, ls=':', lw=0.8)
+    ax.set_xlabel(r'temperature $kT/\varepsilon$')
+    ax.legend(fontsize=8)
+    ax.set_title('two-level system (levels 0 and ε)', fontsize=9)
+    save('CEN-2-twolevel')
+
+
+@fig('CEN-3-fluct')
+def cen_fluct():
+    from scipy.stats import gamma
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    x = np.linspace(0, 3, 1500)
+    for N, col in [(1, GREY), (10, BLUE), (100, GREEN), (1000, RED)]:
+        k = 1.5 * N
+        pdf = gamma.pdf(x * k, k) * k
+        ax.plot(x, pdf / pdf.max(), color=col, lw=1.6, label=f'N = {N}: relative width {1 / np.sqrt(k):.2f}')
+    ax.set_xlabel(r'total energy / mean energy')
+    ax.set_ylabel('probability density (scaled)')
+    ax.set_title('energy distribution of N ideal-gas atoms in a heat bath', fontsize=9)
+    ax.legend(fontsize=7.5)
+    save('CEN-3-fluct')
+
+
+@fig('CEN-4-oscillator')
+def cen_osc():
+    t = np.linspace(0.02, 2.5, 400)
+    x = 1 / t
+    C = x ** 2 * np.exp(x) / (np.exp(x) - 1) ** 2
+    f, ax = plt.subplots(figsize=(5.2, 3.0))
+    ax.plot(t, C, color=BLUE, lw=2, label='quantum oscillator (Einstein)')
+    ax.axhline(1, color=GREY, ls='--', lw=1, label='classical: C = k (equipartition)')
+    ax.set_xlabel(r'temperature $kT/\hbar\omega$')
+    ax.set_ylabel('heat capacity C / k')
+    ax.legend(fontsize=8, loc='lower right')
+    save('CEN-4-oscillator')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
