@@ -5777,6 +5777,103 @@ def dps_newton():
     save('DPS-4-newton')
 
 
+@fig('DMD-1-ladder')
+def dmd_ladder():
+    objs = [('Hyades', 47.0), ('Pleiades', 136.0), ('Orion Nebula', 414.0), ('Galactic Centre', 8.2e3),
+            ('LMC', 49.6e3), ('SMC', 62e3), ('Andromeda (M31)', 7.6e5), ('M81', 3.6e6),
+            ('Virgo cluster', 16.5e6), ('Coma cluster', 1.0e8)]
+    d = np.logspace(0, 9, 300)
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    ax.semilogx(d, 5 * np.log10(d) - 5, color=BLUE, lw=2)
+    for i, (name, dd) in enumerate(objs):
+        mu = 5 * np.log10(dd) - 5
+        ax.plot(dd, mu, 'o', color=RED, ms=4)
+        off = (-62, 4) if name == 'SMC' else (6, -10 + (i % 2) * 2)
+        ax.annotate(f'{name}  μ = {mu:.1f}', (dd, mu), xytext=off, textcoords='offset points', fontsize=7)
+    ax.axhline(0, color=GREY, lw=0.8); ax.axvline(10, color=GREY, lw=0.8)
+    ax.text(12, -4, 'd = 10 pc: μ = 0', fontsize=7, color=GREY)
+    ax.set_xlabel('distance d (parsec)'); ax.set_ylabel('distance modulus μ = m − M')
+    ax.set_title('every factor of 10 in distance adds 5 to μ', fontsize=9)
+    ax.set_xlim(1, 1e10); ax.set_ylim(-6, 42)
+    save('DMD-1-ladder')
+
+
+@fig('DMD-2-visibility')
+def dmd_visibility():
+    d = np.logspace(0, 9, 300)
+    mu = 5 * np.log10(d) - 5
+    f, ax = plt.subplots(figsize=(6.0, 3.4))
+    for M, lab, col in [(4.83, 'Sun-like star, M = +4.8', ORANGE), (-4.0, 'classical Cepheid, M ≈ −4', GREEN),
+                        (-19.3, 'type Ia supernova, M ≈ −19.3', RED)]:
+        ax.semilogx(d, M + mu, color=col, lw=2, label=lab)
+    for m, lab in [(6, 'naked eye (m ≈ 6)'), (30, 'Hubble deep field (m ≈ 30)')]:
+        ax.axhline(m, color=INK, ls='--', lw=0.9)
+        ax.text(1e7 if m < 10 else 1.3, m - 1.3, lab, fontsize=7)
+    ax.invert_yaxis()
+    ax.set_xlabel('distance d (parsec)'); ax.set_ylabel('apparent magnitude m = M + μ')
+    ax.set_title('how far each standard candle can be seen (brighter is up)', fontsize=9)
+    ax.legend(fontsize=7, loc='lower left')
+    save('DMD-2-visibility')
+
+
+@fig('DMD-3-extinction')
+def dmd_extinction():
+    A = np.linspace(0, 30, 300)
+    f, axs = plt.subplots(1, 2, figsize=(7.0, 3.0))
+    axs[0].semilogy(A, 10 ** (A / 5), color=RED, lw=2)
+    axs[0].set_xlabel(r'extinction $A_V$ (mag)'); axs[0].set_ylabel('naive distance / true distance')
+    axs[0].set_title(r'ignoring extinction: $d_{naive}=d\,10^{A_V/5}$', fontsize=9)
+    axs[0].axvline(30, color=GREY, lw=0.8)
+    axs[0].text(17, 3, 'Galactic Centre\nin V band:\nA ≈ 30 mag', fontsize=7, color=GREY)
+    lam = np.array([0.44, 0.55, 0.66, 0.80, 1.25, 1.65, 2.2])
+    AV = 1.0
+    x = 1 / lam
+    rel = np.array([1.32, 1.0, 0.75, 0.60, 0.28, 0.18, 0.11])     # A_lambda / A_V, R_V = 3.1 (approx.)
+    axs[1].plot(lam, rel * AV, 'o-', color=BLUE, lw=2)
+    for l, r, b in zip(lam, rel, ['B', 'V', 'R', 'I', 'J', 'H', 'K']):
+        axs[1].annotate(b, (l, r), xytext=(4, 4), textcoords='offset points', fontsize=8)
+    axs[1].set_xlabel('wavelength (µm)'); axs[1].set_ylabel(r'$A_\lambda / A_V$')
+    axs[1].set_title('dust dims blue light more than infrared', fontsize=9)
+    f.tight_layout()
+    save('DMD-3-extinction')
+
+
+@fig('DMD-4-cosmology')
+def dmd_cosmology():
+    from scipy.integrate import quad
+    c, H0 = 299792.458, 70.0
+    z = np.logspace(-2, 0.3, 120)
+    def dl(z, Om, OL):
+        Ok = 1 - Om - OL
+        I = quad(lambda x: 1 / np.sqrt(Om * (1 + x) ** 3 + Ok * (1 + x) ** 2 + OL), 0, z)[0]
+        DH = c / H0
+        if abs(Ok) < 1e-8:
+            Dc = DH * I
+        elif Ok > 0:
+            Dc = DH / np.sqrt(Ok) * np.sinh(np.sqrt(Ok) * I)
+        else:
+            Dc = DH / np.sqrt(-Ok) * np.sin(np.sqrt(-Ok) * I)
+        return (1 + z) * Dc
+    mu = lambda d: 5 * np.log10(d) + 25
+    ref = np.array([mu(dl(zz, 0.3, 0.7)) for zz in z])
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.1))
+    axs[0].semilogx(z, ref, color=BLUE, lw=2, label='ΛCDM (Ωm = 0.3, ΩΛ = 0.7)')
+    axs[0].semilogx(z, mu(c * z / H0), color=INK, ls='--', lw=1, label='Hubble law d = cz/H₀')
+    axs[0].set_xlabel('redshift z'); axs[0].set_ylabel('μ (mag)')
+    axs[0].set_title(r'$\mu = 5\log_{10}(d_L/\mathrm{Mpc}) + 25$', fontsize=9)
+    axs[0].legend(fontsize=7)
+    for (Om, OL), col, lab in [((1.0, 0.0), RED, 'matter only (Ωm = 1)'), ((0.0, 0.0), GREEN, 'empty (Ωm = 0)'),
+                               ((0.3, 0.7), BLUE, 'ΛCDM')]:
+        mm = np.array([mu(dl(zz, Om, OL)) for zz in z])
+        axs[1].semilogx(z, mm - np.array([mu(dl(zz, 0.0, 0.0)) for zz in z]), color=col, lw=2, label=lab)
+    axs[1].axhline(0, color=GREY, lw=0.8)
+    axs[1].set_xlabel('redshift z'); axs[1].set_ylabel('μ − μ(empty), mag (+ = fainter)')
+    axs[1].set_title('ΛCDM: distant SNe Ia fainter than in an empty universe', fontsize=8)
+    axs[1].legend(fontsize=7)
+    f.tight_layout()
+    save('DMD-4-cosmology')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
