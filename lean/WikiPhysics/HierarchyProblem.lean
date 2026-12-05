@@ -66,8 +66,15 @@ theorem vev_from_GF (GF v : ℝ) (hGF : (pm 1.1663788e-5 6e-12).mem GF) (hv : 0 
   have s1 : (1.41421 : ℝ) < Real.sqrt 2 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have s2 : Real.sqrt 2 < (1.41422 : ℝ) := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
   have hGFpos : 0 < GF := by linarith
+  have hP1 : (1.41421 : ℝ) * (1.1663788e-5 - 6e-12) ≤ Real.sqrt 2 * GF := by
+    nlinarith [mul_nonneg (sub_nonneg.2 s1.le) (sub_nonneg.2 g1)]
+  have hP2 : Real.sqrt 2 * GF ≤ (1.41422 : ℝ) * (1.1663788e-5 + 6e-12) := by
+    nlinarith [mul_nonneg (sub_nonneg.2 s2.le) (sub_nonneg.2 g2)]
   have hprod : 0 < Real.sqrt 2 * GF := by positivity
-  have key : v ^ 2 * (Real.sqrt 2 * GF) = 1 := by rw [h]; field_simp
-  constructor <;> nlinarith [mul_pos hGFpos (by linarith : (0:ℝ) < Real.sqrt 2), sq_nonneg (v - 246.22)]
+  have lo : (246.21 : ℝ) ^ 2 < v ^ 2 := by
+    rw [h, lt_div_iff₀ hprod]; nlinarith
+  have hi : v ^ 2 < (246.23 : ℝ) ^ 2 := by
+    rw [h, div_lt_iff₀ hprod]; nlinarith
+  constructor <;> nlinarith
 
 end WikiPhysics.HierarchyProblem
