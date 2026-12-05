@@ -100,7 +100,7 @@
 - [x] Classical unified field theories
 - [x] Closed system
 - [x] Cockcroft–Walton generator
-- [ ] Computational fluid dynamics
+- [x] Computational fluid dynamics
 - [ ] Conformal field theory
 - [ ] Constant of motion
 - [ ] Contact mechanics
