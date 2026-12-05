@@ -89,8 +89,7 @@ theorem modal_dispersion :
 /-- The improvement factor `(LnΔ/c)/(LnΔ²/8c) = 8/Δ`. -/
 theorem improvement (L n Δ c : ℝ) (hL : L ≠ 0) (hn : n ≠ 0) (hΔ : Δ ≠ 0) (hc : c ≠ 0) :
     (L * n * Δ / c) / (L * n * Δ ^ 2 / (8 * c)) = 8 / Δ := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-! ## Reflection, Luneburg, Maxwell -/
 
