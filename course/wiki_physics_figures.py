@@ -15086,6 +15086,80 @@ def nlm_shg():
     save('NLM-4-shg')
 
 
+
+@fig('NPD-1-burgers')
+def npd_burgers():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    u0 = lambda x: np.exp(-x ** 2)
+    x0 = np.linspace(-3, 4, 60)
+    ax = axs[0]
+    for xx in x0:
+        t = np.linspace(0, 2, 2)
+        ax.plot(xx + u0(xx) * t, t, color=BLUE, lw=0.7)
+    ts = 1 / np.max(np.sqrt(2) * np.exp(-0.5))
+    ax.axhline(ts, color=RED, ls='--'); ax.text(-2.9, ts + 0.04, r'$t^*=-1/\min u_0^\prime\approx1.17$', fontsize=8, color=RED, bbox=dict(fc='white', ec='none'))
+    ax.set_xlim(-3, 4); ax.set_ylim(0, 2); ax.set_xlabel('x'); ax.set_ylabel('t')
+    ax.set_title(r'characteristics $x=x_0+u_0(x_0)\,t$ of $u_t+uu_x=0$ cross', fontsize=9)
+    ax = axs[1]
+    X = np.linspace(-3, 4, 2000)
+    nu = 0.02
+    for t, col in ((0, GREY), (0.6, BLUE), (1.17, GREEN), (2.2, RED)):
+        if t == 0:
+            ax.plot(X, u0(X), color=col, lw=2, label='t = 0'); continue
+        y = np.linspace(-8, 10, 6000)
+        Fy = np.cumsum(u0(y)) * (y[1] - y[0])
+        arg = -((X[:, None] - y[None, :]) ** 2 / (2 * t) + Fy[None, :]) / (2 * nu)
+        arg -= arg.max(1, keepdims=True)
+        w = np.exp(arg)
+        u = (w * (X[:, None] - y[None, :]) / t).sum(1) / w.sum(1)
+        ax.plot(X, u, color=col, lw=2, label='t = %.2f' % t)
+    ax.set_xlabel('x'); ax.set_ylabel('u'); ax.legend(fontsize=8, frameon=False, loc='upper left')
+    ax.set_title(r'viscous Burgers ($\nu=0.02$, exact via Cole–Hopf): the front steepens into a shock', fontsize=9)
+    f.tight_layout()
+    save('NPD-1-burgers')
+
+
+@fig('NPD-2-kdv')
+def npd_kdv():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.8), gridspec_kw=dict(width_ratios=[1.2, 1]))
+    k1, k2 = 1.6, 1.0
+    A12 = ((k1 - k2) / (k1 + k2)) ** 2
+    x = np.linspace(-25, 25, 4000)
+    dx = x[1] - x[0]
+    def u(t):
+        e1 = k1 * (x + 10) - k1 ** 3 * t
+        e2 = k2 * (x + 3) - k2 ** 3 * t
+        lt = np.logaddexp.reduce([np.zeros_like(x), e1, e2, np.log(A12) + e1 + e2], axis=0)
+        return 2 * np.gradient(np.gradient(lt, dx), dx)
+    ax = axs[0]
+    for i, (t, col) in enumerate(((0, BLUE), (3.5, GREEN), (7, RED))):
+        ax.plot(x, u(t) + 1.6 * i, color=col, lw=1.8, label='t = %g' % t)
+    ax.set_xlim(-20, 25); ax.set_xlabel('x'); ax.set_yticks([])
+    ax.legend(fontsize=8, frameon=False, loc='upper left')
+    ax.set_title('KdV two-soliton solution: the tall fast soliton overtakes the small one', fontsize=9)
+    ax = axs[1]
+    T = np.linspace(0, 8, 160)
+    Z = np.array([u(t) for t in T])
+    ax.imshow(Z, extent=[x[0], x[-1], T[0], T[-1]], origin='lower', aspect='auto', cmap='Blues')
+    ax.set_xlim(-20, 20); ax.set_xlabel('x'); ax.set_ylabel('t')
+    ax.set_title('space–time: both emerge unchanged, only shifted in phase', fontsize=9)
+    f.tight_layout()
+    save('NPD-2-kdv')
+
+
+@fig('NPD-3-soliton')
+def npd_soliton():
+    f, ax = plt.subplots(figsize=(7.2, 3.4))
+    x = np.linspace(-10, 10, 600)
+    for c, col in ((0.5, GREY), (1.0, BLUE), (2.0, RED)):
+        ax.plot(x, c / 2 / np.cosh(np.sqrt(c) / 2 * x) ** 2, color=col, lw=2, label=r'$c=%g$: amplitude $c/2$, width $\propto1/\sqrt{c}$' % c)
+    ax.set_xlabel(r'$\xi=x-ct$'); ax.set_ylabel('u')
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title(r'KdV solitary waves $u=\frac{c}{2}\,\mathrm{sech}^2\left(\frac{\sqrt{c}}{2}(x-ct)\right)$: taller is faster and narrower', fontsize=9)
+    f.tight_layout()
+    save('NPD-3-soliton')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

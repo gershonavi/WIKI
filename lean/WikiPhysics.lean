@@ -171,6 +171,7 @@ import WikiPhysics.NeutralParticleOscillation
 import WikiPhysics.NeutrinoOscillation
 import WikiPhysics.NeutronRadiation
 import WikiPhysics.NonlinearMetamaterial
+import WikiPhysics.NonlinearPDE
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
