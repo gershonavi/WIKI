@@ -10192,6 +10192,54 @@ def gml_planet():
     save('GML-2-planet')
 
 
+
+# ===================================================================== Gravitational potential
+@fig('GPT-1-sphere')
+def gpt_sphere():
+    r = np.linspace(0, 4, 400)
+    V = np.where(r <= 1, 0.5 * (r ** 2 - 3), -1 / np.maximum(r, 1e-9))
+    f, ax = plt.subplots(figsize=(6.0, 3.5))
+    ax.plot(r, V, color=BLUE, lw=2.2, label='uniform sphere')
+    rr = r[r > 0.25]
+    ax.plot(rr, -1 / rr, color=GREY, lw=1, ls=':', label='point mass −GM/r')
+    ax.axvline(1, color=GREY, lw=0.6, ls='--')
+    ax.plot(0, -1.5, 'o', color=RED); ax.text(0.05, -1.62, 'centre: −3GM/2R', fontsize=8, color=RED)
+    ax.plot(1, -1, 'o', color=INK); ax.text(1.05, -1.08, 'surface: −GM/R (slopes match)', fontsize=8)
+    ax.set_xlabel('r / R'); ax.set_ylabel('V / (GM/R)'); ax.set_ylim(-1.8, 0.05)
+    ax.legend(fontsize=8, frameon=False, loc='lower right')
+    ax.set_title('V = GM(r² − 3R²)/(2R³) inside, −GM/r outside', fontsize=9)
+    save('GPT-1-sphere')
+
+
+@fig('GPT-2-multipole')
+def gpt_multipole():
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.8), gridspec_kw={'width_ratios': [1, 1.2]})
+    x = np.linspace(-3, 3, 400); X, Y = np.meshgrid(x, x)
+    pts = np.linspace(-1.2, 1.2, 25)
+    Vrod = -sum(1 / 25 / np.hypot(X - p, Y) for p in pts)
+    Vpt = -1 / np.hypot(X, Y)
+    lev = [-1.2, -0.8, -0.6, -0.45, -0.35]
+    axs[0].contour(X, Y, Vpt, levels=lev, colors=[GREY], linewidths=0.8, linestyles=':')
+    axs[0].contour(X, Y, Vrod, levels=lev, colors=[BLUE], linewidths=1.2, linestyles='solid')
+    axs[0].plot([-1.2, 1.2], [0, 0], color=INK, lw=4)
+    axs[0].set_aspect('equal'); axs[0].axis('off')
+    axs[0].set_title('elongated body (blue) vs point mass (dotted):\nequipotentials stretch along the long axis', fontsize=8)
+    locs = ['Earth surface', 'LEO', 'GPS orbit', 'Voyager 1']
+    GE, GS = 3.986004418e14, 1.32712440018e20
+    rE = [6.371e6, 6.771e6, 2.656e7, 1.7e13]
+    rS = [1.496e11, 1.496e11, 1.496e11, 1.7e13 + 1.496e11]
+    vE = [GE / r for r in rE]; vS = [GS / r for r in rS]
+    xx = np.arange(len(locs))
+    axs[1].bar(xx - 0.2, vE, width=0.4, color=BLUE, label='|V| from the Earth')
+    axs[1].bar(xx + 0.2, vS, width=0.4, color=ORANGE, label='|V| from the Sun')
+    axs[1].set_yscale('log'); axs[1].set_xticks(xx); axs[1].set_xticklabels(locs, fontsize=8)
+    axs[1].set_ylabel('|V| (J/kg)'); axs[1].legend(fontsize=7, frameon=False)
+    axs[1].axhline(1.3e11, color=GREY, lw=0.8, ls='--'); axs[1].text(0, 1.6e11, 'Milky Way ≥ 130 GJ/kg', fontsize=7, color=GREY)
+    axs[1].set_title('depth of the potential wells (|V| = v_esc²/2)', fontsize=9)
+    f.tight_layout()
+    save('GPT-2-multipole')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
