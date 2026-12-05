@@ -113,7 +113,7 @@
 - [x] Crystallographic texture
 - [x] Cyclotron radiation
 - [x] D-brane
-- [ ] Daylight
+- [x] Daylight
 - [ ] Decay product
 - [ ] Deformation (engineering)
 - [ ] Diffuse sky radiation
