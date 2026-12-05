@@ -3111,6 +3111,81 @@ def bis_ionic():
     save('BIS-4-ionic')
 
 
+# ===================================================================== Born rule
+@fig('BRL-1-box')
+def brl_box():
+    x = np.linspace(0, 1, 400)
+    f, axs = plt.subplots(1, 2, figsize=(6.4, 2.9))
+    for n, col in [(1, BLUE), (2, GREEN)]:
+        psi = np.sqrt(2) * np.sin(n * np.pi * x)
+        axs[0].plot(x, psi, color=col, lw=1.8, label=f'n = {n}')
+        axs[1].plot(x, psi ** 2, color=col, lw=1.8)
+    m = x <= 0.25
+    axs[1].fill_between(x[m], 2 * np.sin(np.pi * x[m]) ** 2, color=BLUE, alpha=0.3)
+    axs[1].text(0.02, 2.15, 'P(0 < x < L/4) = 1/4 − 1/(2π) ≈ 9.1%', fontsize=8, color=BLUE)
+    axs[1].set_ylim(0, 2.45)
+    axs[0].axhline(0, color=GREY, lw=0.6)
+    axs[0].set_title(r'amplitude $\psi(x)$', fontsize=9)
+    axs[1].set_title(r'probability density $|\psi(x)|^2$', fontsize=9)
+    for ax in axs:
+        ax.set_xlabel('x / L')
+    axs[0].legend(fontsize=8)
+    f.tight_layout()
+    save('BRL-1-box')
+
+
+@fig('BRL-2-spin')
+def brl_spin():
+    th = np.linspace(0, 180, 300)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(th, np.cos(np.radians(th) / 2) ** 2, color=BLUE, lw=2, label=r'Born rule: $\cos^2(\theta/2)$')
+    rng = np.random.default_rng(7)
+    angs = np.arange(0, 181, 20)
+    N = 200
+    p = np.cos(np.radians(angs) / 2) ** 2
+    k = rng.binomial(N, p)
+    fr = k / N
+    err = np.sqrt(fr * (1 - fr) / N)
+    ax.errorbar(angs, fr, yerr=err, fmt='o', color=RED, ms=4, capsize=2, label=f'simulated: {N} spins per angle')
+    ax.set_xlabel('angle θ between preparation and measurement axes (°)')
+    ax.set_ylabel('fraction measured "up"')
+    ax.set_xticks([0, 45, 90, 135, 180])
+    ax.legend(fontsize=8)
+    save('BRL-2-spin')
+
+
+@fig('BRL-3-interference')
+def brl_interf():
+    x = np.linspace(-1, 1, 800)
+    env = np.exp(-x ** 2 / 0.25)
+    k = 25
+    a1 = env * np.exp(1j * k * x / 2)
+    a2 = env * np.exp(-1j * k * x / 2)
+    f, ax = plt.subplots(figsize=(5.4, 3.0))
+    ax.plot(x, np.abs(a1 + a2) ** 2 / 2, color=BLUE, lw=1.8, label=r'$|\psi_1+\psi_2|^2$: add amplitudes, then square')
+    ax.plot(x, (np.abs(a1) ** 2 + np.abs(a2) ** 2) / 2, color=RED, ls='--', lw=1.8, label=r'$|\psi_1|^2+|\psi_2|^2$: add probabilities')
+    ax.set_xlabel('position on the screen')
+    ax.set_ylabel('probability density')
+    ax.set_yticks([])
+    ax.legend(fontsize=7.5, loc='upper right')
+    ax.set_ylim(0, 2.6)
+    save('BRL-3-interference')
+
+
+@fig('BRL-4-trine')
+def brl_trine():
+    ax = blank(3.6, 3.4)
+    ax.add_patch(Circle((0, 0), 1, fc='none', ec=GREY, ls=':'))
+    for k_, col in zip(range(3), [BLUE, RED, GREEN]):
+        a = np.radians(90 + 120 * k_)
+        arrow(ax, (0, 0), (np.cos(a), np.sin(a)), c=col, lw=2)
+        ax.text(1.22 * np.cos(a), 1.22 * np.sin(a), f'$F_{k_ + 1}$', ha='center', va='center', color=col, fontsize=11)
+    ax.text(0, -1.45, r'$F_k=\frac{2}{3}|\phi_k\rangle\langle\phi_k|$,  $F_1+F_2+F_3=I$', ha='center', fontsize=9)
+    ax.set_xlim(-1.5, 1.5)
+    ax.set_ylim(-1.7, 1.45)
+    save('BRL-4-trine')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

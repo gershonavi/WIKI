@@ -20,6 +20,7 @@ import WikiPhysics.BindingEnergyGeneral
 import WikiPhysics.BKS
 import WikiPhysics.BWR
 import WikiPhysics.BondingSolids
+import WikiPhysics.BornRule
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality
