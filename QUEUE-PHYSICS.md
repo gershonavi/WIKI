@@ -251,7 +251,7 @@
 - [x] Nuclear magnetic resonance spectroscopy
 - [x] Nuclear reaction
 - [x] Nuclear structure
-- [ ] Observable
+- [x] Observable
 - [ ] Observational cosmology
 - [ ] Ohmic contact
 - [ ] On Physical Lines of Force

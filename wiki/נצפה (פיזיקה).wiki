@@ -1,0 +1,157 @@
+ב[[פיזיקה]], '''נצפה''' (ב[[אנגלית]]: Observable) הוא [[גודל פיזיקלי|תכונה או גודל פיזיקלי]] שאפשר ל[[מדידה|מדוד]]: מיקום, [[תנע]], [[אנרגיה]], [[תנע זוויתי]], [[ספין]] וכדומה. ב[[מכניקה קלאסית]], נצפה הוא [[פונקציה (מתמטיקה)|פונקציה]] ממשית על קבוצת כל המצבים האפשריים של המערכת ([[מרחב פאזה|מרחב הפאזה]]). ב[[מכניקת הקוונטים]], נצפה מתואר על ידי [[אופרטור הרמיטי|אופרטור ליניארי צמוד לעצמו]] שפועל על מרחב המצבים. ההבדל בין שני התיאורים הוא לב ההבדל בין הפיזיקה הקלאסית לקוונטית, ובערך הזה נראה בדוגמאות מחושבות למה הוא הכרחי ומה הוא גורר.
+
+נצפים בעלי משמעות פיזיקלית צריכים גם לקיים חוקי טרנספורמציה, שמקשרים בין מדידות של [[צופה (פיזיקה)|צופים]] שונים ב[[מערכת ייחוס|מערכות ייחוס]] שונות. חוקי הטרנספורמציה האלה הם [[אוטומורפיזם|אוטומורפיזמים]] של מרחב המצבים — [[פונקציה חד-חד-ערכית ועל|העתקות הפיכות]] ששומרות על תכונות מתמטיות מסוימות של המרחב.
+
+== נצפים במכניקה הקלאסית ==
+במכניקה קלאסית, המצב של חלקיק בממד אחד הוא זוג מספרים <math>(x,p)</math> — נקודה במרחב הפאזה. כל נצפה הוא פונקציה <math>A(x,p)</math>: האנרגיה <math>H=\frac{p^2}{2m}+V(x)</math>, התנע הזוויתי <math>L_z=xp_y-yp_x</math>, וכן הלאה. שלוש תכונות חשובות:
+* '''לכל נצפה יש ערך מוגדר בכל מצב.''' אם המצב ידוע, ערכו של כל נצפה ידוע.
+* '''אפשר למדוד הכול בבת אחת, ובכל סדר.''' המדידה אינה משנה את המצב (לפחות עקרונית: אפשר להקטין את ההפרעה כרצוננו).
+* '''האבולוציה בזמן נקבעת על ידי [[סוגרי פואסון]]:''' <math>\frac{dA}{dt}=\{A,H\}</math>, עם <math>\{A,B\}=\frac{\partial A}{\partial x}\frac{\partial B}{\partial p}-\frac{\partial A}{\partial p}\frac{\partial B}{\partial x}</math>. למשל <math>\{x,p\}=1</math>.
+
+במכניקת הקוונטים שתי התכונות הראשונות נשברות, והשלישית הופכת ל"כלל התרגום" של [[פול דיראק|דיראק]]: <math>\{A,B\}\to\frac1{i\hbar}[\hat A,\hat B]</math>, ובפרט <math>[\hat x,\hat p]=i\hbar</math>.
+
+== מכניקת הקוונטים ==
+כל גודל נצפה במערכת קוונטית מיוצג על ידי אופרטור ליניארי. [[ג'ון ארצ'יבלד וילר]] השתמש באנלוגיה של מכונה כדי לתאר אופרטורים: מצב קוונטי נכנס למכונה, ויוצא ממנה מצב התוצאה. מצב התוצאה הוא אחד מ[[וקטור עצמי|המצבים העצמיים]] של האופרטור. אם הקלט היה מצב עצמי, הפלט יהיה אותו מצב עצמי. בכל מקרה אחר, הפלט אינו דטרמיניסטי: אחד המצבים העצמיים יתקבל, בהסתברות שתלויה באופרטור ובקלט.
+
+=== המבנה המתמטי ===
+ב[[ניסוח המתמטי של מכניקת הקוונטים]], [[מצב טהור|מצבים טהורים]] הם וקטורים שונים מאפס ב[[מרחב הילברט]] <math>V</math> [[מרחב ספרבילי|ספרבילי]] מעל ה[[מספר מרוכב|מספרים המרוכבים]], עד כדי [[גורם פאזה|קבוע פאזה]]: שני וקטורים <math>\mathbf v</math> ו-<math>\mathbf w</math> מייצגים את אותו מצב אם ורק אם <math>\mathbf w=c\mathbf v</math> עבור <math>c\in\mathbb C</math> כלשהו, שונה מאפס. נצפים הם [[אופרטור צמוד לעצמו|אופרטורים צמודים לעצמם]] על <math>V</math>, כלומר אופרטורים שמקיימים <math>\langle\phi|\hat A\psi\rangle=\langle\hat A\phi|\psi\rangle</math> לכל <math>\phi,\psi</math>.
+
+ה[[ערך עצמי|ערכים העצמיים]] של האופרטור <math>\hat A</math> הם הערכים האפשריים שהמדידה יכולה לתת. אם <math>|\psi_a\rangle</math> הוא [[וקטור עצמי]] של <math>\hat A</math> עם ערך עצמי <math>a</math>,
+:<math>\hat A|\psi_a\rangle=a|\psi_a\rangle,</math>
+אז מדידה של <math>\hat A</math> במצב <math>|\psi_a\rangle</math> נותנת את <math>a</math> בוודאות. אם המערכת במצב כללי <math>|\phi\rangle</math> (וקטור יחידה), התוצאה <math>a</math> מתקבלת בהסתברות
+:<math>P(a)=|\langle\psi_a|\phi\rangle|^2</math>
+([[כלל בורן]]; אם המרחב העצמי של <math>a</math> רב-ממדי, מסכמים על בסיס אורתונורמלי שלו). אחרי המדידה, המצב הוא <math>|\psi_a\rangle</math> ("[[קריסת פונקציית הגל]]").
+
+=== למה דווקא אופרטורים צמודים לעצמם? ===
+שתי דרישות פיזיקליות מובילות לכך, וכל אחת מהן מוכחת בשתי שורות.
+
+'''1. תוצאות מדידה הן מספרים ממשיים.''' אם <math>\hat A=\hat A^\dagger</math> ו-<math>\hat A|\psi\rangle=a|\psi\rangle</math>, אז
+:<math>a\langle\psi|\psi\rangle=\langle\psi|\hat A\psi\rangle=\langle\hat A\psi|\psi\rangle=a^*\langle\psi|\psi\rangle,</math>
+ומכיוון ש-<math>\langle\psi|\psi\rangle\neq0</math>, נובע <math>a=a^*</math>: הערך העצמי ממשי.
+
+'''2. תוצאות שונות ניתנות להבחנה מוחלטת.''' אם <math>\hat A|\psi_1\rangle=a_1|\psi_1\rangle</math> ו-<math>\hat A|\psi_2\rangle=a_2|\psi_2\rangle</math> עם <math>a_1\neq a_2</math>, אז
+:<math>a_2\langle\psi_1|\psi_2\rangle=\langle\psi_1|\hat A\psi_2\rangle=\langle\hat A\psi_1|\psi_2\rangle=a_1\langle\psi_1|\psi_2\rangle,</math>
+ולכן <math>(a_2-a_1)\langle\psi_1|\psi_2\rangle=0</math>, כלומר <math>\langle\psi_1|\psi_2\rangle=0</math>: המצבים העצמיים [[אורתוגונליות|ניצבים]]. בזכות זה ההסתברויות בכלל בורן מסתכמות ל-1: אם <math>\{|\psi_a\rangle\}</math> בסיס אורתונורמלי ו-<math>|\phi\rangle=\sum_ac_a|\psi_a\rangle</math>, אז <math>\sum_aP(a)=\sum_a|c_a|^2=\langle\phi|\phi\rangle=1</math> (זה [[משפט פיתגורס]] במרחב הילברט).
+
+'''דוגמה מחושבת: מטריצה סימטרית מול מטריצה לא סימטרית.''' למטריצה ממשית סימטרית <math>\begin{pmatrix}a&b\\b&d\end{pmatrix}</math> יש פולינום אופייני <math>\lambda^2-(a+d)\lambda+(ad-b^2)</math>, שה[[דיסקרימיננטה]] שלו היא
+:<math>(a+d)^2-4(ad-b^2)=(a-d)^2+4b^2\ \ge0,</math>
+ולכן תמיד יש לה ערכים עצמיים ממשיים. לעומתה, למטריצה <math>J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}</math> (שאינה סימטרית — היא יוצרת סיבובים) יש פולינום אופייני <math>\lambda^2+1</math>, בלי שורשים ממשיים: הערכים העצמיים הם <math>\pm i</math>. "מכשיר מדידה" שהתוצאות שלו הן <math>\pm i</math> אינו קיים, ולכן <math>J</math> אינו נצפה (אבל <math>iJ</math> כבר כן — זהו <math>-\sigma_y</math>, ראו להלן).
+
+לא כל אופרטור צמוד לעצמו מתאים לנצפה בעל משמעות פיזיקלית (למשל, בגלל [[כלל ברירת-על|כללי ברירת-על]]: אין נצפה שמערבב מצבים עם מטען חשמלי שונה). וגם לא כל גודל פיזיקלי מתואר על ידי אופרטור לא טריוויאלי. '''דוגמה:''' בתורת הקוונטים הלא-יחסותית, ה[[מסה]] מופיעה כפרמטר בהמילטוניאן, לא כאופרטור. [[ולנטיין ברגמן]] הראה (1954) שחבורת גליליי מכריחה אפילו כלל ברירת-על למסה: אי אפשר ליצור סופרפוזיציה של מצבים עם מסות שונות.
+
+=== דוגמה מחושבת: ספין ½ ===
+הדוגמה הפשוטה ביותר היא [[ספין]] של אלקטרון. מרחב המצבים דו-ממדי, עם בסיס <math>|\!\uparrow\rangle=\binom10</math> ו-<math>|\!\downarrow\rangle=\binom01</math>. רכיבי הספין הם <math>\hat S_i=\frac\hbar2\sigma_i</math>, כאשר [[מטריצות פאולי]] הן
+:<math>\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad\sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\qquad\sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.</math>
+כל אחת מהן הרמיטית, ו-<math>\sigma_i^2=1</math>. '''מסקנה מיידית:''' אם <math>\sigma|\psi\rangle=\lambda|\psi\rangle</math> אז <math>|\psi\rangle=\sigma^2|\psi\rangle=\lambda^2|\psi\rangle</math>, ולכן <math>\lambda=\pm1</math>. כל מדידה של רכיב ספין, '''בכל כיוון''', נותנת רק <math>+\hbar/2</math> או <math>-\hbar/2</math> — זו התוצאה של [[ניסוי שטרן–גרלך]] (1922), שבו אלומת אטומי כסף התפצלה לשתי כתמים בדיוק, במקום להתמרח.
+
+'''שלב 1: המצבים העצמיים של <math>\sigma_x</math>.''' פותרים <math>\begin{pmatrix}0&1\\1&0\end{pmatrix}\binom uv=\lambda\binom uv</math>, כלומר <math>v=\lambda u</math> ו-<math>u=\lambda v</math>. עם <math>\lambda=+1</math>: <math>u=v</math>, ולאחר נרמול <math>|{+x}\rangle=\frac1{\sqrt2}\binom11</math>. עם <math>\lambda=-1</math>: <math>|{-x}\rangle=\frac1{\sqrt2}\binom1{-1}</math>. בדיקה: <math>\langle{+x}|{-x}\rangle=\frac12(1-1)=0</math> — ניצבים, כמו שהוכחנו.
+
+'''שלב 2: מדידה של <math>S_z</math> במצב <math>|{+x}\rangle</math>.''' לפי כלל בורן:
+:<math>P(+\tfrac\hbar2)=|\langle\uparrow|{+x}\rangle|^2=\left|\tfrac1{\sqrt2}\right|^2=\tfrac12,\qquad P(-\tfrac\hbar2)=\tfrac12.</math>
+ספין שמצביע בכיוון <math>x</math> נותן, במדידה לאורך <math>z</math>, "למעלה" או "למטה" בהסתברות שווה. ממוצע: <math>\langle S_z\rangle=\frac12\cdot\frac\hbar2+\frac12\cdot(-\frac\hbar2)=0</math>.
+
+'''שלב 3: זווית כללית.''' ספין שמצביע בזווית <math>\theta</math> מציר <math>z</math> (במישור <math>xz</math>) הוא <math>|\theta\rangle=\binom{\cos(\theta/2)}{\sin(\theta/2)}</math> (בדיקה: הוא מצב עצמי של <math>\cos\theta\,\sigma_z+\sin\theta\,\sigma_x</math> עם ערך עצמי 1). לכן:
+:<math>P(+\tfrac\hbar2)=\cos^2\tfrac\theta2,\qquad\langle S_z\rangle=\tfrac\hbar2\left(\cos^2\tfrac\theta2-\sin^2\tfrac\theta2\right)=\tfrac\hbar2\cos\theta.</math>
+'''עם מספרים, <math>\theta=60^\circ</math>:''' <math>P(+)=\cos^230^\circ=\left(\frac{\sqrt3}2\right)^2=\frac34</math>, <math>P(-)=\frac14</math>; <math>\langle S_z\rangle=\frac\hbar2\left(\frac34-\frac14\right)=\frac\hbar2\cdot\frac12=\frac\hbar2\cos60^\circ</math>. סטיית התקן: <math>\langle\sigma_z^2\rangle-\langle\sigma_z\rangle^2=1-\frac14=\frac34</math>, כלומר <math>\Delta S_z=\frac\hbar2\cdot\frac{\sqrt3}2\approx0.87\cdot\frac\hbar2</math>.
+[[קובץ:OBS-2-born.svg|ממוזער|500px|משמאל: הסתברות התוצאה <math>+\hbar/2</math> (כחול) והממוצע (אדום) כפונקציה של הזווית. מימין: סימולציה של <math>n</math> מדידות במצב <math>\theta=60^\circ</math>. כל תוצאה בודדת אקראית, אבל השכיחות מתכנסת ל-0.75, והסטייה קטנה כמו <math>1/\sqrt n</math>.]]
+כלל בורן אינו אומר מה תהיה תוצאה בודדת; הוא אומר מה תהיה '''השכיחות''' בסדרה ארוכה של מערכות שהוכנו באותו אופן. אחרי <math>n</math> מדידות, השכיחות הנמדדת סוטה מ-<math>P</math> בסדר גודל של <math>\sqrt{P(1-P)/n}</math>: ל-<math>n=10{,}000</math> ו-<math>P=0.75</math>, הסטייה הטיפוסית היא <math>\sqrt{0.1875/10^4}\approx0.004</math>.
+
+=== ערך תוחלת ===
+את הממוצע של מדידות רבות אפשר לחשב בלי למצוא קודם את הערכים העצמיים:
+:<math>\langle A\rangle=\sum_aa\,P(a)=\sum_aa|\langle\psi_a|\phi\rangle|^2=\langle\phi|\hat A|\phi\rangle.</math>
+'''הגזירה:''' מציבים <math>\hat A=\sum_aa|\psi_a\rangle\langle\psi_a|</math> ([[משפט הפירוק הספקטרלי]], שמתקיים בדיוק בגלל שהאופרטור צמוד לעצמו), ומקבלים <math>\langle\phi|\hat A|\phi\rangle=\sum_aa\langle\phi|\psi_a\rangle\langle\psi_a|\phi\rangle=\sum_aa|\langle\psi_a|\phi\rangle|^2</math>.
+
+'''דוגמה מחושבת: חלקיק בקופסה.''' ל[[חלקיק בקופסה]] יש רמות אנרגיה <math>E_n=n^2E_1</math>. נניח שהחלקיק במצב <math>|\phi\rangle=\frac1{\sqrt2}(|1\rangle+|2\rangle)</math>.
+* תוצאות אפשריות של מדידת אנרגיה: '''רק''' <math>E_1</math> או <math>4E_1</math>, כל אחת בהסתברות <math>\frac12</math>. אף מדידה לא תיתן את הממוצע.
+* ממוצע: <math>\langle E\rangle=\frac12E_1+\frac12\cdot4E_1=\frac52E_1</math>.
+* פיזור: <math>\langle E^2\rangle=\frac12E_1^2+\frac12\cdot16E_1^2=\frac{17}2E_1^2</math>, ולכן <math>(\Delta E)^2=\frac{17}2-\frac{25}4=\frac94</math>, כלומר <math>\Delta E=\frac32E_1</math>.
+* אחרי מדידה שנתנה <math>4E_1</math>, המצב הוא <math>|2\rangle</math>, ומדידה חוזרת מיד אחריה תיתן <math>4E_1</math> בוודאות.
+
+=== הספקטרום: הערכים העצמיים נמדדים ישירות ===
+[[ספקטרוסקופיה]] מודדת הפרשים בין ערכים עצמיים של ההמילטוניאן. '''דוגמה מחושבת: מימן.''' לפי [[מודל בוהר]] (שזהה לערכים העצמיים של משוואת שרדינגר עם פוטנציאל קולון), <math>E_n=-\frac{hcR_\infty}{n^2}\cdot\frac\mu{m_e}</math>, כאשר <math>\mu=\frac{m_em_p}{m_e+m_p}</math> היא [[מסה מצומצמת|המסה המצומצמת]]. למעבר 1S–2S:
+:<math>f=\frac34\,cR_\infty\cdot\frac{\mu}{m_e}=\frac34\times3.2898419602508\times10^{15}\ \text{Hz}\times\frac{1836.15267343}{1837.15267343}=2.466038\times10^{15}\ \text{Hz}.</math>
+המדידה (פרטהיי ועמיתיו, 2011, במסרק תדרים אופטי): <math>f=2\,466\,061\,413\,187\,035\pm10</math> הרץ. ההתאמה: <math>9.3\times10^{-6}</math>. ההפרש הנותר, כ-23 ג'יגה-הרץ, הוא [[מבנה דק]] ו[[היסט למב]] — תיקונים יחסותיים ותיקוני [[אלקטרודינמיקה קוונטית]] להמילטוניאן, שגם הם מחושבים כהפרשים בין ערכים עצמיים. בלי תיקון המסה המצומצמת (גרעין אינסופי) מקבלים <math>2.467381\times10^{15}</math> הרץ — רחוק פי 57 יותר.
+
+== נצפים תואמים ונצפים שאינם תואמים ==
+הבדל מכריע בין גדלים קלאסיים לנצפים קוונטיים הוא שיש זוגות של נצפים קוונטיים שאי אפשר למדוד בו-זמנית — תכונה שנקראת [[עקרון ההשלמה|השלמה]]. מתמטית, זה מתבטא בכך שהאופרטורים המתאימים אינם [[חילופיות|מתחלפים]], כלומר ה[[קומוטטור]] שלהם שונה מאפס:
+:<math>\left[\hat A,\hat B\right]:=\hat A\hat B-\hat B\hat A\neq\hat0.</math>
+נצפים שהאופרטורים שלהם מתחלפים נקראים '''נצפים תואמים'''. למשל, התנע בכיוון <math>x</math> והתנע בכיוון <math>y</math> תואמים. נצפים שהאופרטורים שלהם אינם מתחלפים נקראים '''נצפים שאינם תואמים''' או '''משתנים משלימים'''. למשל, המיקום והתנע לאורך אותו ציר אינם תואמים.
+
+=== למה קומוטטור מאפס פירושו מדידה משותפת ===
+'''משפט:''' אם <math>[\hat A,\hat B]=0</math>, יש בסיס של מצבים עצמיים משותפים. '''הוכחה (למקרה שהערכים העצמיים של <math>\hat A</math> אינם מנוונים):''' יהי <math>\hat A|\psi\rangle=a|\psi\rangle</math>. אז <math>\hat A(\hat B|\psi\rangle)=\hat B\hat A|\psi\rangle=a(\hat B|\psi\rangle)</math>, כלומר <math>\hat B|\psi\rangle</math> הוא גם וקטור עצמי של <math>\hat A</math> עם ערך עצמי <math>a</math>. מכיוון שהמרחב העצמי חד-ממדי, <math>\hat B|\psi\rangle=b|\psi\rangle</math> — <math>|\psi\rangle</math> הוא מצב עצמי גם של <math>\hat B</math>. (במקרה המנוון מלכסנים את <math>\hat B</math> בתוך כל מרחב עצמי של <math>\hat A</math>.) במצבים האלה לשני הנצפים ערכים מוגדרים בו-זמנית, ומדידה של אחד לא משנה את התוצאה של השני.
+
+'''ההפך:''' לנצפים שאינם תואמים לא יכולה להיות קבוצה '''שלמה''' של מצבים עצמיים משותפים. יכולים להיות כמה מצבים עצמיים משותפים, אבל לא מספיק כדי ליצור [[בסיס (אלגברה ליניארית)|בסיס]]. '''דוגמה:''' <math>L_x</math> ו-<math>L_z</math> אינם מתחלפים, אבל למצב עם <math>\ell=0</math> יש <math>L_x=L_z=0</math> בו-זמנית.
+
+=== דוגמה מחושבת: שרשרת שטרן–גרלך ===
+[[קובץ:OBS-1-sterngerlach.svg|ממוזער|500px|שלושה מכשירי שטרן–גרלך בטור. המכשיר הראשון ממיין לפי <math>S_z</math>, השני לפי <math>S_x</math>, והשלישי שוב לפי <math>S_z</math>. אף שהאלומה שנכנסת למכשיר השני הייתה כולה <math>+\hbar/2</math> ב-<math>z</math>, אחרי מדידת <math>S_x</math> חצי ממנה יוצא <math>-\hbar/2</math> ב-<math>z</math>.]]
+'''חישוב הקומוטטור:'''
+:<math>\sigma_z\sigma_x=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}0&1\\1&0\end{pmatrix}=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad\sigma_x\sigma_z=\begin{pmatrix}0&-1\\1&0\end{pmatrix},</math>
+:<math>[\sigma_z,\sigma_x]=\begin{pmatrix}0&2\\-2&0\end{pmatrix}=2i\sigma_y\neq0.</math>
+(וגם <math>\sigma_z\sigma_x+\sigma_x\sigma_z=0</math> — הן "אנטי-מתחלפות".) מכאן <math>[S_z,S_x]=i\hbar S_y</math>.
+
+'''הניסוי (ראו האיור):'''
+# אלומה לא מקוטבת נכנסת למכשיר <math>S_z</math>. חוסמים את <math>-\hbar/2</math>. עובר: <math>\frac12</math> מהאטומים, כולם במצב <math>|\!\uparrow\rangle</math>.
+# המכשיר השני מודד <math>S_x</math>. ב-<math>|\!\uparrow\rangle=\frac1{\sqrt2}(|{+x}\rangle+|{-x}\rangle)</math>, ולכן חצי יוצאים <math>+x</math>. חוסמים את <math>-x</math>. עובר: <math>\frac12\cdot\frac12=\frac14</math> מהאלומה המקורית, כולם במצב <math>|{+x}\rangle</math>.
+# המכשיר השלישי מודד שוב את <math>S_z</math>. קלאסית היינו מצפים שכולם יצאו "למעלה" — הרי כבר סיננו אותם. בפועל: <math>|\langle\uparrow|{+x}\rangle|^2=\frac12</math> יוצאים למעלה ו-<math>\frac12</math> למטה, כלומר <math>\frac18</math> מהאלומה המקורית בכל ערוץ.
+מדידת <math>S_x</math> '''מחקה''' את המידע על <math>S_z</math>. אילו <math>\sigma_z</math> ו-<math>\sigma_x</math> היו מתחלפות, המצב <math>|\!\uparrow\rangle</math> היה גם מצב עצמי של <math>\sigma_x</math>, והמכשיר השני לא היה משנה אותו.
+
+=== דוגמה מחושבת: מיקום ותנע ===
+'''גזירת <math>[\hat x,\hat p]=i\hbar</math>.''' בהצגת המיקום, <math>\hat x\psi=x\psi</math> ו-<math>\hat p\psi=-i\hbar\psi'</math>. נפעיל את הקומוטטור על פונקציה כלשהי:
+:<math>[\hat x,\hat p]\psi=x(-i\hbar\psi')-(-i\hbar)(x\psi)'=-i\hbar x\psi'+i\hbar(\psi+x\psi')=i\hbar\psi.</math>
+האיברים עם <math>\psi'</math> מתבטלים, ונשאר רק האיבר שנובע מכלל [[כלל המכפלה|גזירת המכפלה]]. לכן <math>[\hat x,\hat p]=i\hbar</math> — בדיוק סוגרי פואסון הקלאסיים <math>\{x,p\}=1</math> כפול <math>i\hbar</math>.
+
+'''גזירת עקרון אי-הוודאות (רוברטסון, 1929).''' נגדיר <math>\delta\hat A=\hat A-\langle A\rangle</math>, <math>\delta\hat B=\hat B-\langle B\rangle</math>, ו-<math>|f\rangle=\delta\hat A|\phi\rangle</math>, <math>|g\rangle=\delta\hat B|\phi\rangle</math>. אז <math>\langle f|f\rangle=(\Delta A)^2</math> ו-<math>\langle g|g\rangle=(\Delta B)^2</math>.
+# [[אי-שוויון קושי–שוורץ]]: <math>(\Delta A)^2(\Delta B)^2\ge|\langle f|g\rangle|^2</math>.
+# לכל מספר מרוכב <math>|z|^2\ge(\operatorname{Im}z)^2=\left(\frac{z-z^*}{2i}\right)^2</math>.
+# <math>\langle f|g\rangle-\langle g|f\rangle=\langle\phi|\delta\hat A\delta\hat B-\delta\hat B\delta\hat A|\phi\rangle=\langle[\hat A,\hat B]\rangle</math> (הקבועים מתחלפים עם הכול).
+מכאן
+:<math>\Delta A\,\Delta B\ \ge\ \frac12\left|\langle[\hat A,\hat B]\rangle\right|.</math>
+למיקום ולתנע: <math>\Delta x\,\Delta p\ge\frac\hbar2</math> — [[עקרון אי-הוודאות של הייזנברג]]. לספין: <math>\Delta S_x\,\Delta S_y\ge\frac\hbar2|\langle S_z\rangle|</math>. '''בדיקה במספרים:''' במצב <math>|\!\uparrow\rangle</math>: <math>\langle S_x\rangle=\langle S_y\rangle=0</math>, ו-<math>\langle S_x^2\rangle=\langle S_y^2\rangle=\frac{\hbar^2}4</math>, ולכן <math>\Delta S_x\Delta S_y=\frac{\hbar^2}4</math>. האגף הימני: <math>\frac\hbar2\cdot\frac\hbar2=\frac{\hbar^2}4</math>. שוויון — זה מצב של אי-ודאות מינימלית.
+[[קובץ:OBS-3-uncertainty.svg|ממוזער|500px|שתי פונקציות גל עם אותו רוחב במיקום (<math>\Delta x=1</math>). לגאוסיאנית (כחול) יש <math>\Delta p=\hbar/2</math> — המינימום המותר. לפונקציה השטוחה (כתום) יש קצוות חדים, וההתפלגות בתנע דועכת רק כמו <math>1/p^2</math>, כך שסטיית התקן שלה בתנע אינסופית.]]
+'''דוגמה: חבילת גלים גאוסיאנית.''' <math>\psi(x)\propto e^{-x^2/4\sigma^2}</math> נותנת <math>|\psi|^2\propto e^{-x^2/2\sigma^2}</math>, כלומר <math>\Delta x=\sigma</math>. ה[[התמרת פורייה]] של גאוסיאן היא גאוסיאן: <math>\tilde\psi(p)\propto e^{-\sigma^2p^2/\hbar^2}</math>, ולכן <math>|\tilde\psi|^2\propto e^{-2\sigma^2p^2/\hbar^2}</math> ו-<math>\Delta p=\frac\hbar{2\sigma}</math>. המכפלה: <math>\Delta x\,\Delta p=\frac\hbar2</math> בדיוק. כל צורה אחרת נותנת מכפלה גדולה יותר. '''עם מספרים:''' אלקטרון שכלוא ל-<math>\Delta x=0.1</math> ננומטר (בגודל של אטום) — <math>\Delta p\ge\frac{1.055\times10^{-34}}{2\times10^{-10}}=5.3\times10^{-25}</math> ק"ג·מ'/ש', כלומר מהירות של כ-580 ק"מ לשנייה. לכן אלקטרון באטום אינו יכול "לנוח" על הגרעין.
+
+אי-השוויון מבטא תלות של תוצאות המדידה בסדר שבו מודדים את <math>\hat A</math> ואת <math>\hat B</math>: מדידה של <math>\hat A</math> משנה את המצב הקוונטי באופן שאינו תואם מדידה של <math>\hat B</math> אחריה, ולהפך.
+
+== חוקי טרנספורמציה ==
+לחוקי הטרנספורמציה במכניקת הקוונטים, האוטומורפיזמים הדרושים הם [[אופרטור אוניטרי|אוניטריים]] (או [[אופרטור אנטי-אוניטרי|אנטי-אוניטריים]]) — זה [[משפט ויגנר]] (1931): כל העתקה של מצבים ששומרת על ההסתברויות <math>|\langle\psi|\phi\rangle|^2</math> ניתנת לתיאור על ידי אופרטור כזה. נצפה <math>\hat A</math> עובר טרנספורמציה <math>\hat A\to\hat U^\dagger\hat A\hat U</math>, ששומרת על הערכים העצמיים — שני צופים שמודדים את אותו גודל מסכימים על התוצאות האפשריות. '''דוגמה:''' תחת הזזה במרחק <math>a</math>, <math>\hat U=e^{-ia\hat p/\hbar}</math>, ו-<math>\hat U^\dagger\hat x\hat U=\hat x+a</math> (בדקו בסדר ראשון: <math>\hat U^\dagger\hat x\hat U\approx\hat x+\frac{ia}\hbar[\hat p,\hat x]=\hat x+a</math>). תחת [[יחסות גליליי]] או [[תורת היחסות הפרטית|יחסות פרטית]], המתמטיקה של מערכות הייחוס פשוטה במיוחד, וזה מצמצם מאוד את קבוצת הנצפים בעלי המשמעות הפיזיקלית: הם צריכים להשתנות לפי הייצוגים של [[חבורת גליליי]] או [[חבורת פואנקרה]].
+
+== תכונות לא אינטואיטיביות של המדידה ==
+במכניקת הקוונטים, למדידה של נצפים יש תכונות שנראות לא אינטואיטיביות. אם המערכת במצב שמתואר על ידי וקטור במרחב הילברט, תהליך המדידה משפיע על המצב באופן לא דטרמיניסטי, אבל צפוי סטטיסטית. בפרט, אחרי מדידה התיאור של המצב בווקטור אחד עשוי להיהרס, ובמקומו יבוא [[אנסמבל סטטיסטי]] ([[מטריצת צפיפות]]): אם לא קוראים את תוצאת המדידה, <math>\rho\to\sum_aP_a\rho P_a</math>, כאשר <math>P_a</math> הם ההטלות על המרחבים העצמיים.
+
+'''דוגמה מחושבת:''' <math>|{+x}\rangle</math> כמטריצת צפיפות היא <math>\rho=\frac12\begin{pmatrix}1&1\\1&1\end{pmatrix}</math>. אחרי מדידה של <math>S_z</math> שאת תוצאתה לא קראנו, האיברים שמחוץ לאלכסון נמחקים: <math>\rho'=\frac12\begin{pmatrix}1&0\\0&1\end{pmatrix}</math>. עכשיו מדידה של <math>S_x</math> כבר לא נותנת <math>+\hbar/2</math> בוודאות, אלא בהסתברות <math>\frac12</math>.
+
+ה[[תהליך הפיך|אי-הפיכות]] הזו מתוארת מתמטית על ידי [[פעולה קוונטית|פעולות קוונטיות]]. לפי [[משפט סטיינספרינג]], כל פעולה כזו אפשר לממש כאבולוציה אוניטרית של מערכת גדולה יותר (המערכת יחד עם מכשיר המדידה והסביבה), ואחריה [[עקבה חלקית]] על החלק שאינו נצפה. המשפט הזה הוא עובדה מתמטית שמתקיימת בכל פרשנות; הוא מתיישב היטב עם [[פרשנות העולמות המרובים|פרשנות המצב היחסי]] של אוורט, אבל אינו מוכיח אותה. [[בעיית המדידה]] עצמה אינה אי-ההפיכות, אלא השאלה איך מתיישבת אבולוציה אוניטרית ודטרמיניסטית עם כך שכל מדידה בודדת נותנת תוצאה אחת מוגדרת.
+
+== ספקטרום רציף ==
+למיקום ולתנע יש ספקטרום רציף. "המצבים העצמיים" שלהם — <math>\delta(x-x_0)</math> ו-<math>e^{ip_0x/\hbar}</math> — אינם שייכים למרחב הילברט, כי הנורמה שלהם אינסופית. במקום הסתברות לערך מסוים מדברים על '''צפיפות הסתברות''': <math>|\psi(x)|^2dx</math> היא ההסתברות למצוא את החלקיק בין <math>x</math> ל-<math>x+dx</math>. המסגרת המתמטית המדויקת היא [[מרחב הילברט מצויד]] (rigged Hilbert space) של גלפנד. במסגרת הזו יש "ערכים עצמיים" שאינם ממשיים — למשל [[מצב גאמוב|מצבי גאמוב]] של רזוננסים, עם אנרגיה <math>E-i\Gamma/2</math> שהחלק המדומה שלה מתאר דעיכה. לכן ההבחנה מדויקת: מצבים עצמיים שהם מצבים פיזיקליים (שייכים למרחב הילברט) נותנים ערכים עצמיים ממשיים, אבל לא כל "ערך עצמי" מוכלל הוא תוצאה אפשרית של מדידה. כתוצאה, רק מדידות מסוימות יכולות לקבוע את ערכו של נצפה במצב מסוים של מערכת קוונטית — בעוד שבמכניקה קלאסית '''כל''' מדידה אפשר לבצע כדי לקבוע ערך של נצפה.
+
+== ראו גם ==
+* [[אופרטור הרמיטי]]
+* [[ערך עצמי]]
+* [[ערך תוחלת (מכניקת הקוונטים)]]
+* [[מדידה]]
+* [[עקרון אי-הוודאות של הייזנברג]]
+* [[ניסוי שטרן–גרלך]]
+* [[מצב קוונטי]]
+* [[גודל פיזיקלי]]
+* [[בעיית המדידה]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/Observable.lean Observable.lean]:
+* <math>\sigma_z^2=\sigma_x^2=1</math> (רק התוצאות <math>\pm1</math>); <math>\sigma_z\sigma_x+\sigma_x\sigma_z=0</math>; <math>[\sigma_z,\sigma_x]=2J\neq0</math> — '''הנצפים אינם תואמים'''.
+* לכל מטריצה ממשית סימטרית <math>2\times2</math> יש ערך עצמי ממשי; '''ל-<math>J</math> אין''' (<math>\lambda^2+1=0</math> בלי פתרון ממשי).
+* כלל בורן ב-<math>60^\circ</math>: <math>\cos^2(\pi/6)=3/4</math>, ממוצע <math>\cos(\pi/3)</math>, סטיית תקן <math>\sqrt3/2</math>; שרשרת שטרן–גרלך <math>1/8</math>; חלקיק בקופסה: <math>\langle E\rangle=\frac52E_1</math>, <math>\Delta E=\frac32E_1</math>.
+* מימן 1S–2S: נוסחת בוהר עם מסה מצומצמת '''בתוך <math>10^{-5}</math>''' מהערך הנמדד; '''גרעין אינסופי נפסל'''; ונוסחת בוהר לבדה '''נפסלת ברמת הדיוק של המדידה''' (ההפרש גדול מ-<math>10^9</math> הרץ, לעומת שגיאה של 10 הרץ) — דרושים תיקוני האלקטרודינמיקה הקוונטית.
+
+== לקריאה נוספת ==
+* C. Cohen-Tannoudji, B. Diu, F. Laloë, ''Quantum Mechanics'', Vol. 1, 2nd ed., Wiley-VCH, 2019.
+* J. J. Sakurai, J. Napolitano, ''Modern Quantum Mechanics'', 3rd ed., Cambridge University Press, 2020 (פרק 1: ניסוי שטרן–גרלך ונצפים).
+* G. Teschl, ''Mathematical Methods in Quantum Mechanics'', 2nd ed., American Mathematical Society, 2014.
+* R. de la Madrid Modino, ''Quantum Mechanics in Rigged Hilbert Space Language'', PhD thesis, Universidad de Valladolid, 2001.
+* H. P. Robertson, "The uncertainty principle", ''Physical Review'' 34 (1929) 163.
+* V. Bargmann, "On unitary ray representations of continuous groups", ''Annals of Mathematics'' 59 (1954) 1–46.
+* C. G. Parthey et al., "Improved measurement of the hydrogen 1S–2S transition frequency", ''Physical Review Letters'' 107 (2011) 203001.
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:פיזיקה מתמטית]]
+[[קטגוריה:מדידה]]
