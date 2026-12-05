@@ -139,6 +139,7 @@ import WikiPhysics.LocalHiddenVariable
 import WikiPhysics.LorentzCovariance
 import WikiPhysics.LorentzGroup
 import WikiPhysics.Luminance
+import WikiPhysics.LuminousFlux
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

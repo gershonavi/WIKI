@@ -12928,6 +12928,81 @@ def lum_scale():
     save('LUM-2-scale')
 
 
+_V_LAM = np.arange(380, 781, 10)
+_V_PHOT = np.array([0.000039, 0.00012, 0.000396, 0.00121, 0.004, 0.0116, 0.023, 0.038, 0.06, 0.09098, 0.13902,
+                    0.20802, 0.323, 0.503, 0.71, 0.862, 0.954, 0.99495, 0.995, 0.952, 0.87, 0.757, 0.631, 0.503,
+                    0.381, 0.265, 0.175, 0.107, 0.061, 0.032, 0.017, 0.00821, 0.004102, 0.002091, 0.001047,
+                    0.00052, 0.000249, 0.00012, 0.00006, 0.00003, 0.000015])
+_V_SCOT = np.array([0.000589, 0.002209, 0.00929, 0.03484, 0.0966, 0.1998, 0.3281, 0.455, 0.567, 0.676, 0.793,
+                    0.904, 0.982, 0.997, 0.935, 0.811, 0.650, 0.481, 0.3288, 0.2076, 0.1212, 0.0655, 0.03315,
+                    0.01593, 0.00737, 0.003335, 0.001497, 0.000677, 0.0003129, 0.000148, 0.0000715, 0.00003533,
+                    0.0000178, 0, 0, 0, 0, 0, 0, 0, 0])
+
+
+@fig('LFX-1-vlambda')
+def lfx_vlambda():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    l = np.linspace(380, 780, 801)
+    ax.plot(l, 683 * np.interp(l, _V_LAM, _V_PHOT), color=INK, lw=2, label=r'photopic: 683 V(λ)')
+    ax.plot(l, 1700 * np.interp(l, _V_LAM, _V_SCOT), color=GREEN, lw=2, ls='--', label=r"scotopic: 1700 V'(λ)")
+    ax.axvline(555, color=GREY, ls=':', lw=1); ax.text(560, 1500, '555 nm\n(540 THz)', fontsize=7)
+    ax.plot(532, 683 * np.interp(532, _V_LAM, _V_PHOT), 'o', color=GREEN)
+    ax.annotate('532 nm laser: ≈ 600 lm/W', xy=(532, 601), xytext=(600, 1000), fontsize=7, color=GREEN, arrowprops=dict(arrowstyle='->', color=GREEN, lw=0.8))
+    ax.set_xlabel('wavelength (nm)'); ax.set_ylabel('lumens per watt')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('how many lumens one watt is worth', fontsize=9)
+    ax = axs[1]
+    lm = np.linspace(380, 780, 2001) * 1e-9
+    Vi = np.interp(lm * 1e9, _V_LAM, _V_PHOT)
+    T = np.linspace(1500, 15000, 200)
+    h, c, k, s = 6.626e-34, 2.998e8, 1.381e-23, 5.670e-8
+    K = []
+    for Ti in T:
+        B = 2 * np.pi * h * c ** 2 / lm ** 5 / (np.exp(h * c / (lm * k * Ti)) - 1)
+        K.append(683 * np.trapezoid(Vi * B, lm) / (s * Ti ** 4))
+    ax.plot(T, K, color=RED, lw=2)
+    for Ti, lab in ((2800, 'incandescent\n2800 K: 15'), (5772, 'Sun 5772 K: 92')):
+        Ki = np.interp(Ti, T, K); ax.plot(Ti, Ki, 'o', color=INK)
+        ax.text(Ti + 300, Ki - 12, lab + ' lm/W', fontsize=7)
+    ax.set_xlabel('black-body temperature (K)'); ax.set_ylabel('luminous efficacy (lm/W)')
+    ax.set_title('a hot body is at best 96 lm/W (near 6600 K)', fontsize=9)
+    f.tight_layout()
+    save('LFX-1-vlambda')
+
+
+@fig('LFX-2-sphere')
+def lfx_sphere():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ax.add_patch(Circle((0, 0), 1, fill=False, lw=2, color=INK))
+    ax.add_patch(Circle((0, 0), 0.08, color=ORANGE))
+    ax.add_patch(Rectangle((0.15, -0.35), 0.06, 0.7, color=GREY))
+    ax.text(0.23, 0.38, 'baffle', fontsize=7)
+    ax.add_patch(Rectangle((0.97, -0.08), 0.12, 0.16, color=BLUE))
+    ax.text(1.12, 0.12, 'detector', fontsize=7, color=BLUE)
+    rng = np.random.default_rng(2)
+    p = np.array([0.0, 0.0])
+    for i in range(7):
+        a = rng.uniform(0, 2 * np.pi) if i == 0 else rng.uniform(0, 2 * np.pi)
+        q = np.array([np.cos(a), np.sin(a)])
+        ax.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='->', color=RED, lw=0.8, alpha=1 - i * 0.12))
+        p = q
+    ax.text(-0.95, -1.25, 'white diffuse coating, reflectance ρ', fontsize=7)
+    ax.set_xlim(-1.3, 1.5); ax.set_ylim(-1.35, 1.2); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('integrating sphere: many diffuse bounces', fontsize=9)
+    ax = axs[1]
+    rho = np.linspace(0.5, 0.99, 200)
+    ax.semilogy(rho, rho / (1 - rho), color=BLUE, lw=2, label=r'sphere multiplier $\rho/(1-\rho)$')
+    for r in (0.9, 0.95, 0.98):
+        ax.plot(r, r / (1 - r), 'o', color=INK); ax.text(r - 0.08, r / (1 - r) * 1.3, f'ρ = {r}: {r/(1-r):.0f}', fontsize=7)
+    ax.set_xlabel('wall reflectance ρ'); ax.set_ylabel('gain over a single bounce')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'$\rho + \rho^2 + \rho^3 + \dots = \rho/(1-\rho)$', fontsize=9)
+    f.tight_layout()
+    save('LFX-2-sphere')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
