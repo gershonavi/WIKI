@@ -217,7 +217,7 @@
 - [x] Macroscopic scale
 - [x] Magnetic flux
 - [x] Magnetic flux quantum
-- [ ] Magnetic resonance
+- [x] Magnetic resonance
 - [ ] Magnetic semiconductor
 - [ ] Magnetic structure
 - [ ] Magnitude (astronomy)
