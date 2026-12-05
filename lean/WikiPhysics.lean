@@ -35,6 +35,7 @@ import WikiPhysics.CockcroftWalton
 import WikiPhysics.CFD
 import WikiPhysics.CFT
 import WikiPhysics.ConstantOfMotion
+import WikiPhysics.ContactMechanics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

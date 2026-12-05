@@ -4364,6 +4364,105 @@ def com_hh():
     save('COM-4-henon-heiles')
 
 
+# ===================================================================== Contact mechanics
+@fig('CTM-1-pressure')
+def ctm_p():
+    r = np.linspace(0, 0.999, 400)
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(r, np.sqrt(1 - r ** 2), color=BLUE, lw=2, label=r'sphere (Hertz): $p_0\sqrt{1-r^2/a^2}$')
+    ax.plot(r, 0.5 / np.sqrt(1 - r ** 2), color=RED, lw=2, label=r'flat punch: $\propto (1-r^2/a^2)^{-1/2}$')
+    rr = np.linspace(0.01, 0.999, 400)
+    ax.plot(rr, 0.4 * np.arccosh(1 / rr), color=GREEN, lw=2, label=r'cone: $\propto \cosh^{-1}(a/r)$')
+    ax.set_xlabel(r'distance from centre $r/a$')
+    ax.set_ylabel('contact pressure (arbitrary units)')
+    ax.set_ylim(0, 2.2)
+    ax.legend(fontsize=7.5, loc='upper center')
+    save('CTM-1-pressure')
+
+
+@fig('CTM-2-force-depth')
+def ctm_fd():
+    d = np.logspace(-2, 0, 100)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.loglog(d, 2 * d, color=RED, lw=2, label=r'flat punch: $F = 2E^*Rd$  (slope 1)')
+    ax.loglog(d, 4 / 3 * d ** 1.5, color=BLUE, lw=2, label=r'sphere: $F = \frac{4}{3}E^*R^{1/2}d^{3/2}$  (slope 3/2)')
+    ax.loglog(d, 2 / np.pi * d ** 2, color=GREEN, lw=2, label=r'cone: $F \propto d^2$  (slope 2)')
+    ax.set_xlabel('indentation depth d')
+    ax.set_ylabel('normal force F')
+    ax.legend(fontsize=7.5)
+    save('CTM-2-force-depth')
+
+
+@fig('CTM-3-subsurface')
+def ctm_sub():
+    z = np.linspace(0.001, 3, 400)
+    nu = 0.3
+    sz = -1 / (1 + z ** 2)
+    sr = -(1 + nu) * (1 - z * np.arctan(1 / z)) + 1 / (2 * (1 + z ** 2))
+    tau = 0.5 * np.abs(sz - sr)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(sz, z, color=BLUE, lw=2, label=r'$\sigma_z/p_0$')
+    ax.plot(sr, z, color=GREEN, lw=2, label=r'$\sigma_r/p_0$')
+    ax.plot(tau, z, color=RED, lw=2, label=r'max shear $\tau_1/p_0$')
+    i = np.argmax(tau)
+    ax.plot(tau[i], z[i], 'o', color=RED)
+    ax.annotate(f'max {tau[i]:.2f} p0 at z = {z[i]:.2f} a', (tau[i], z[i]), xytext=(0.05, 1.3), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.invert_yaxis()
+    ax.axvline(0, color=GREY, lw=0.6)
+    ax.set_ylabel(r'depth below centre $z/a$')
+    ax.set_xlabel(r'stress / $p_0$  (Hertz sphere, $\nu = 0.3$)')
+    ax.legend(fontsize=8, loc='lower left')
+    save('CTM-3-subsurface')
+
+
+@fig('CTM-4-jkr')
+def ctm_jkr():
+    # units: R = 1, E* = 3/4 so that Hertz a^3 = F; gamma such that 3 pi gamma R = 1 (JKR pull-off = -1)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    F = np.linspace(0, 3, 200)
+    ax.plot(F, F ** (1 / 3), color=GREY, lw=2, label='Hertz (no adhesion)')
+    Fj = np.linspace(-1, 3, 400)
+    ax.plot(Fj, (Fj + 2 + np.sqrt(4 * Fj + 4)) ** (1 / 3), color=BLUE, lw=2, label='JKR (stable branch)')
+    ax.plot(Fj, np.cbrt(np.clip(Fj + 2 - np.sqrt(4 * Fj + 4), 0, None)), color=BLUE, lw=1.2, ls='--', label='JKR (unstable branch)')
+    Fd = np.linspace(-4 / 3, 3, 200)
+    ax.plot(Fd, np.cbrt(Fd + 4 / 3), color=GREEN, lw=2, label='DMT')
+    ax.plot([-1], [1], 'o', color=BLUE); ax.plot([-4 / 3], [0], 'o', color=GREEN)
+    ax.annotate(r'JKR pull-off $-\frac{3}{2}\pi R\Delta\gamma$', (-1, 1), xytext=(-1.3, 1.55), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.annotate(r'DMT pull-off $-2\pi R\Delta\gamma$', (-4 / 3, 0), xytext=(-0.6, 0.15), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.axvline(0, color=GREY, lw=0.6)
+    ax.set_xlabel(r'load $F / (\frac{3}{2}\pi R\Delta\gamma)$')
+    ax.set_ylabel('contact radius a (scaled)')
+    ax.legend(fontsize=7.5, loc='lower right')
+    save('CTM-4-jkr')
+
+
+@fig('CTM-5-gw')
+def ctm_gw():
+    s = np.linspace(-6, 8, 4001); ds = s[1] - s[0]
+    phi = np.exp(-s ** 2 / 2) / np.sqrt(2 * np.pi)
+    h = np.linspace(0.0, 4.0, 60)
+    F1 = np.array([np.sum(np.clip(s - hh, 0, None) * phi) * ds for hh in h])
+    F32 = np.array([np.sum(np.clip(s - hh, 0, None) ** 1.5 * phi) * ds for hh in h])
+    F0 = np.array([np.sum((s > hh) * phi) * ds for hh in h])
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.0))
+    axs[0].loglog(F32, F1, color=BLUE, lw=2, label='real contact area')
+    axs[0].loglog(F32, F32 / F32[0] * F1[0], color=GREY, ls='--', lw=1, label='exactly proportional')
+    axs[0].set_xlabel(r'load  $\propto F_{3/2}(h)$')
+    axs[0].set_ylabel(r'area  $\propto F_1(h)$')
+    axs[0].legend(fontsize=7.5)
+    axs[1].semilogx(F32, F32 / F1, color=RED, lw=2, label='mean pressure')
+    axs[1].semilogx(F32, F1 / F0, color=GREEN, lw=2, label='mean spot size')
+    axs[1].set_xlabel(r'load  $\propto F_{3/2}(h)$')
+    axs[1].set_title('per micro-contact: only weakly load dependent', fontsize=8.5)
+    axs[1].legend(fontsize=7.5)
+    axs[0].set_title('Greenwood–Williamson, Gaussian asperities', fontsize=8.5)
+    f.tight_layout()
+    save('CTM-5-gw')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
