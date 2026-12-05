@@ -149,7 +149,7 @@
 - [x] Equilibrium thermodynamics
 - [x] Equipotential
 - [=] Exothermic process — מכוסה בוויקיפדיה העברית: תגובה אקסותרמית
-- [ ] Fermi level
+- [x] Fermi level
 - [ ] Fermi surface
 - [ ] Fiber-optic cable
 - [ ] Flight
