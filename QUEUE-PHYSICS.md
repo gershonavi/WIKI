@@ -167,7 +167,7 @@
 - [x] Generator (mathematics)
 - [x] Geodesics in general relativity
 - [x] Geophysical survey (archaeology)
-- [ ] Gradient-index optics
+- [x] Gradient-index optics
 - [ ] Grand canonical ensemble
 - [ ] Granular material
 - [ ] Graphane
