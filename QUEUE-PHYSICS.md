@@ -199,7 +199,7 @@
 - [x] Interpretations of quantum mechanics
 - [x] Invariant (physics)
 - [x] Irradiance
-- [ ] Josephson junction
+- [x] Josephson junction
 - [ ] Length contraction
 - [ ] Lie algebra extension
 - [ ] Lie superalgebra
