@@ -16562,6 +16562,70 @@ def pst_deg():
     save('PST-3-degeneracy')
 
 
+
+@fig('PRT-1-dis')
+def prt_dis():
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    def arr(p0, p1, c, lw=2, ls='-'):
+        ax.add_patch(FancyArrowPatch(p0, p1, arrowstyle='-|>', mutation_scale=13, color=c, lw=lw, ls=ls))
+    arr((0, 3), (2, 2.2), BLUE); ax.text(0.2, 3.05, "electron  k", color=BLUE, fontsize=9)
+    arr((2, 2.2), (4.2, 3.2), BLUE); ax.text(3.4, 3.25, "electron  k'", color=BLUE, fontsize=9)
+    t = np.linspace(0, 1, 100); xs = 2 + 0.0 * t; ys = 2.2 - 1.1 * t
+    ax.plot(xs + 0.08 * np.sin(t * 30), ys, color=ORANGE, lw=1.8); ax.text(2.15, 1.95, r'virtual photon $q$, $Q^2=-q^2$', color=ORANGE, fontsize=9)
+    ax.add_patch(Circle((1.0, 0.6), 0.45, fc='#f6e0e0', ec=RED)); ax.text(0.15, 0.0, 'proton  P', color=RED, fontsize=9)
+    arr((-0.6, 0.6), (0.55, 0.6), RED)
+    arr((1.4, 0.8), (2.0, 1.1), GREEN); ax.text(1.05, 1.1, r'quark $xP$', color=GREEN, fontsize=9)
+    arr((2.0, 1.1), (4.0, 1.5), GREEN); ax.text(3.5, 1.25, r'$xP+q$', color=GREEN, fontsize=9)
+    arr((1.45, 0.5), (4.0, 0.2), GREY, ls='--'); ax.text(3.1, 0.0, 'remnant (other partons)', color=GREY, fontsize=8)
+    ax.text(-0.6, -0.55, r'massless struck quark: $(xP+q)^2=0\ \Rightarrow\ x=Q^2/(2P\cdot q)$', fontsize=10)
+    ax.set_xlim(-0.8, 4.8); ax.set_ylim(-0.8, 3.5); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('deep inelastic scattering in the parton picture', fontsize=9)
+    f.tight_layout()
+    save('PRT-1-dis')
+
+
+@fig('PRT-2-pdfs')
+def prt_pdf():
+    from math import gamma
+    x = np.logspace(-3, -0.0005, 400)
+    Au = 2 / (gamma(0.5) * gamma(4) / gamma(4.5)); Ad = 1 / (gamma(0.5) * gamma(5) / gamma(5.5))
+    xuv = Au * x ** 0.5 * (1 - x) ** 3; xdv = Ad * x ** 0.5 * (1 - x) ** 4
+    xsea = 0.17 * 8 * (1 - x) ** 7
+    xg = 0.517 / (gamma(0.9) * gamma(6) / gamma(6.9)) * x ** -0.1 * (1 - x) ** 5
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    a1.semilogx(x, xuv, color=GREEN, lw=2, label=r'$xu_v$ (2 quarks)')
+    a1.semilogx(x, xdv, color=BLUE, lw=2, label=r'$xd_v$ (1 quark)')
+    a1.semilogx(x, xsea, color=ORANGE, lw=2, label='x·sea (all flavours)')
+    a1.semilogx(x, xg / 10, color=RED, lw=2, label=r'$xg/10$ (gluons)')
+    a1.set_xlabel('momentum fraction x'); a1.set_ylabel('x · f(x)'); a1.legend(fontsize=7.5)
+    a1.set_title('proton PDFs (illustrative shape obeying the sum rules)', fontsize=9)
+    labels = ['u valence', 'd valence', 'sea quarks', 'gluons']
+    vals = [0.222, 0.091, 0.170, 0.517]
+    a2.pie(vals, labels=[f'{l}\n{v:.0%}' for l, v in zip(labels, vals)], colors=[GREEN, BLUE, ORANGE, RED],
+           startangle=90, wedgeprops=dict(alpha=0.7), textprops=dict(fontsize=8))
+    a2.set_title('momentum sum rule: gluons carry about half', fontsize=9)
+    f.tight_layout()
+    save('PRT-2-pdfs')
+
+
+@fig('PRT-3-qcd')
+def prt_qcd():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    Q = np.logspace(0.2, 3, 300)
+    b0 = 23 / (12 * np.pi); Lam = 91.1876 * np.exp(-1 / (2 * b0 * 0.118))
+    a1.semilogx(Q, 1 / (b0 * np.log(Q ** 2 / Lam ** 2)), color=RED, lw=2, label='one loop, 5 flavours')
+    a1.plot(91.19, 0.118, 'o', color=INK); a1.annotate(r'$\alpha_s(M_Z)=0.118$', (91.19, 0.118), xytext=(150, 0.16), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('Q (GeV)'); a1.set_ylabel(r'$\alpha_s(Q)$'); a1.legend(fontsize=8)
+    a1.set_title('asymptotic freedom: partons look free at large Q', fontsize=9)
+    names = ['naive model\n(ū = d̄)', 'NMC 1994\n(measured)', 'with E866\nd̄ − ū = 0.118']
+    vals = [1 / 3, 0.235, 1 / 3 - 2 / 3 * 0.118]; errs = [0, 0.026, 2 / 3 * 0.012]
+    a2.bar(names, vals, yerr=errs, color=[GREY, RED, BLUE], capsize=5)
+    a2.set_ylabel(r'Gottfried sum $\int (F_2^p-F_2^n)\,dx/x$'); a2.set_ylim(0, 0.4)
+    a2.set_title('the proton sea has more d̄ than ū', fontsize=9)
+    f.tight_layout()
+    save('PRT-3-qcd')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
