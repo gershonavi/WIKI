@@ -11429,6 +11429,82 @@ def htp_eccentricity():
     save('HTP-3-eccentricity')
 
 
+# ---------- Hydrogen ion ----------
+@fig('HIO-1-sizes')
+def hio_sizes():
+    items = [('proton H$^+$\n(charge radius)', 0.84075e-15), ('hydrogen atom\n(Bohr radius)', 52.9e-12),
+             ('Na$^+$\n(ionic radius)', 102e-12), ('hydride H$^-$\n(ionic radius, ~)', 140e-12),
+             ('H$_3$O$^+$\n(~)', 138e-12)]
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw=dict(width_ratios=[1.3, 1]))
+    ax = axs[0]
+    cols = [RED, INK, BLUE, GREEN, ORANGE]
+    for k, ((lab, r), c) in enumerate(zip(items, cols)):
+        ax.barh(k, np.log10(r) + 16, color=c, left=-16)
+        ax.text(np.log10(r) + 0.1, k, f'{r * 1e12:.3g} pm' if r > 1e-13 else f'{r * 1e15:.3g} fm', va='center', fontsize=8)
+    ax.set_xlim(-16, -8.5)
+    ax.set_yticks(range(len(items))); ax.set_yticklabels([i[0] for i in items], fontsize=7)
+    ax.set_xlabel(r'$\log_{10}(r/\mathrm{m})$')
+    ax.set_title('the bare proton is 10$^5$ times smaller than any other ion', fontsize=9)
+    ax = axs[1]
+    rp, rna = 0.84075e-15, 102e-12
+    labs = ['surface charge\ndensity $q/4\\pi r^2$', 'volume charge\ndensity $q/\\frac{4}{3}\\pi r^3$']
+    vals = [np.log10((rna / rp) ** 2), np.log10((rna / rp) ** 3)]
+    ax.bar(range(2), vals, color=[BLUE, RED])
+    for k, v in enumerate(vals):
+        ax.text(k, v + 0.3, f'$\\times10^{{{v:.1f}}}$', ha='center', fontsize=9)
+    ax.set_xticks(range(2)); ax.set_xticklabels(labs, fontsize=8)
+    ax.set_ylabel(r'$\log_{10}$ (proton / Na$^+$)'); ax.set_ylim(0, 17.5)
+    ax.set_title('how much denser is the charge of H$^+$ than of Na$^+$?', fontsize=9)
+    f.tight_layout()
+    save('HIO-1-sizes')
+
+
+@fig('HIO-2-carbonate')
+def hio_carbonate():
+    pK1, pK2 = 5.86, 8.92   # seawater, 25 C, S = 35
+    pH = np.linspace(4, 11, 500)
+    H = 10 ** -pH; K1 = 10 ** -pK1; K2 = 10 ** -pK2
+    D = H ** 2 + K1 * H + K1 * K2
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw=dict(width_ratios=[1.4, 1]))
+    ax = axs[0]
+    ax.plot(pH, H ** 2 / D, color=GREY, lw=2, label='CO$_2$(aq) + H$_2$CO$_3$')
+    ax.plot(pH, K1 * H / D, color=BLUE, lw=2, label='HCO$_3^-$')
+    ax.plot(pH, K1 * K2 / D, color=RED, lw=2, label='CO$_3^{2-}$')
+    ax.axvspan(8.1, 8.2, color=GREEN, alpha=0.25); ax.text(8.25, 0.85, 'ocean\n8.2 -> 8.1', fontsize=7, color=GREEN)
+    ax.axvline(pK1, color=GREY, lw=0.6, ls=':'); ax.axvline(pK2, color=GREY, lw=0.6, ls=':')
+    ax.text(pK1 + 0.05, 0.03, 'p$K_1$', fontsize=7); ax.text(pK2 + 0.05, 0.03, 'p$K_2$', fontsize=7)
+    ax.set_xlabel('pH'); ax.set_ylabel('fraction of dissolved inorganic carbon')
+    ax.legend(fontsize=7, frameon=False, loc='center left')
+    ax.set_title('Bjerrum plot, seawater (25 $^\\circ$C)', fontsize=9)
+    ax = axs[1]
+    for p, col in ((8.2, BLUE), (8.1, RED)):
+        h = 10 ** -p; d = h ** 2 + K1 * h + K1 * K2
+        ax.bar([0 + (p == 8.1) * 0.35, 1 + (p == 8.1) * 0.35], [h * 1e9, 100 * K1 * K2 / d], width=0.35, color=col,
+               label=f'pH {p}')
+    ax.set_xticks([0.17, 1.17]); ax.set_xticklabels(['[H$^+$] (nmol/L)', 'CO$_3^{2-}$ share (%)'], fontsize=8)
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('a drop of 0.1 in pH: +26% H$^+$, less carbonate', fontsize=9)
+    f.tight_layout()
+    save('HIO-2-carbonate')
+
+
+@fig('HIO-3-levels')
+def hio_levels():
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    lv = [('H$^+$ + 2e$^-$ (free)', 0.0, RED), ('H + e$^-$', -13.6057, INK), ('H$^-$', -13.6057 - 0.75420, GREEN)]
+    for k, (lab, E, c) in enumerate(lv):
+        ax.plot([k, k + 0.8], [E, E], color=c, lw=3)
+        ax.text(k + 0.4, E + 0.6, lab, ha='center', fontsize=8)
+        ax.text(k + 0.4, E - 1.2, f'{E:.2f} eV', ha='center', fontsize=8, color=c)
+    ax.annotate('', (0.9, -13.6057), (0.9, 0), arrowprops=dict(arrowstyle='<->', lw=0.8))
+    ax.text(0.95, -6.8, 'ionisation\n13.6 eV', fontsize=7)
+    ax.annotate('', (2.9, -14.36), (2.9, -13.6), arrowprops=dict(arrowstyle='<->', lw=0.8))
+    ax.text(2.95, -14.6, 'electron affinity\n0.754 eV', fontsize=7)
+    ax.set_xlim(-0.2, 3.9); ax.set_ylim(-17, 2.5); ax.set_xticks([]); ax.set_ylabel('energy (eV)')
+    ax.set_title('the three charge states of hydrogen', fontsize=9)
+    save('HIO-3-levels')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
