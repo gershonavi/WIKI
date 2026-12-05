@@ -55,6 +55,7 @@ import WikiPhysics.DispersivePrism
 import WikiPhysics.DistanceModulus
 import WikiPhysics.Ductility
 import WikiPhysics.EddingtonNumber
+import WikiPhysics.EightfoldWay
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

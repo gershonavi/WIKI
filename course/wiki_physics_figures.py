@@ -6050,6 +6050,93 @@ def edn_matrix():
     save('EDN-3-matrix')
 
 
+def _weight_diagram(ax, parts, title, shape=None, mass=False):
+    """parts: list of (label, I3, S, extra_label); S on the vertical axis."""
+    if shape is not None:
+        ax.add_patch(Polygon(shape, closed=True, fill=False, edgecolor=GREY, lw=1, ls='--'))
+    seen = {}
+    for lab, i3, sv, extra in parts:
+        k = (i3, sv)
+        n = seen.get(k, 0); seen[k] = n + 1
+        ax.plot(i3, sv, 'o', color=BLUE if n == 0 else RED, ms=9 if n == 0 else 5, zorder=3)
+        dy = 0.16 if n == 0 else -0.3
+        ax.text(i3, sv + dy, lab, ha='center', fontsize=9)
+        if extra:
+            ax.text(i3 + 0.11, sv + dy + 0.02, extra, ha='left', fontsize=6.5, color=GREY)
+    ax.set_xlabel('isospin projection $I_3$'); ax.set_ylabel('strangeness S')
+    ax.set_title(title, fontsize=9)
+    ax.set_aspect('equal')
+
+
+@fig('EFW-1-octets')
+def efw_octets():
+    f, axs = plt.subplots(1, 2, figsize=(7.6, 3.8))
+    mes = [('K⁰', -0.5, 1, '498'), ('K⁺', 0.5, 1, '494'), ('π⁻', -1, 0, '140'), ('π⁰', 0, 0, '135'),
+           ('η', 0, 0, '548'), ('π⁺', 1, 0, '140'), ('K⁻', -0.5, -1, '494'), ('K̄⁰', 0.5, -1, '498')]
+    hexm = [(-0.5, 1), (0.5, 1), (1, 0), (0.5, -1), (-0.5, -1), (-1, 0)]
+    _weight_diagram(axs[0], mes, 'pseudoscalar mesons, J = 0 (masses in MeV)', hexm)
+    axs[0].set_ylim(-1.7, 1.6); axs[0].set_xlim(-1.6, 1.6)
+    bar = [('n', -0.5, 0, '940'), ('p', 0.5, 0, '938'), ('Σ⁻', -1, -1, '1197'), ('Σ⁰', 0, -1, '1193'),
+           ('Λ', 0, -1, '1116'), ('Σ⁺', 1, -1, '1189'), ('Ξ⁻', -0.5, -2, '1322'), ('Ξ⁰', 0.5, -2, '1315')]
+    hexb = [(-0.5, 0), (0.5, 0), (1, -1), (0.5, -2), (-0.5, -2), (-1, -1)]
+    _weight_diagram(axs[1], bar, 'baryons, J = 1/2 (masses in MeV)', hexb)
+    axs[1].set_ylim(-2.7, 0.6); axs[1].set_xlim(-1.6, 1.6)
+    for a in axs:
+        a.set_xticks([-1, -0.5, 0, 0.5, 1])
+    f.tight_layout()
+    save('EFW-1-octets')
+
+
+@fig('EFW-2-decuplet')
+def efw_decuplet():
+    f, ax = plt.subplots(figsize=(5.0, 4.4))
+    dec = [('Δ⁻', -1.5, 0, ''), ('Δ⁰', -0.5, 0, ''), ('Δ⁺', 0.5, 0, ''), ('Δ⁺⁺', 1.5, 0, ''),
+           ('Σ*⁻', -1, -1, ''), ('Σ*⁰', 0, -1, ''), ('Σ*⁺', 1, -1, ''),
+           ('Ξ*⁻', -0.5, -2, ''), ('Ξ*⁰', 0.5, -2, ''), ('Ω⁻', 0, -3, '')]
+    _weight_diagram(ax, dec, 'baryon decuplet, J = 3/2', [(-1.5, 0), (1.5, 0), (0, -3)])
+    for sv, m, d in [(0, 1232, None), (-1, 1385, 153), (-2, 1533, 148), (-3, 1672, 139)]:
+        ax.text(2.0, sv, f'{m} MeV' + (f'   (+{d})' if d else ''), va='center', fontsize=8)
+    ax.text(0.25, -3.35, 'predicted 1962 (≈1680 MeV),\nfound 1964 at Brookhaven', fontsize=7, color=RED)
+    ax.set_xlim(-2.0, 3.6); ax.set_ylim(-3.8, 0.6)
+    ax.set_xticks([-1.5, -1, -0.5, 0, 0.5, 1, 1.5])
+    save('EFW-2-decuplet')
+
+
+@fig('EFW-3-quarks')
+def efw_quarks():
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.0))
+    q = [('u', 0.5, 0, ''), ('d', -0.5, 0, ''), ('s', 0, -1, '')]
+    _weight_diagram(axs[0], q, 'quark triplet 3', [(-0.5, 0), (0.5, 0), (0, -1)])
+    aq = [('ū', -0.5, 0, ''), ('d̄', 0.5, 0, ''), ('s̄', 0, 1, '')]
+    _weight_diagram(axs[1], aq, 'antiquark triplet 3̄', [(-0.5, 0), (0.5, 0), (0, 1)])
+    axs[0].set_xlim(-1, 1); axs[0].set_ylim(-1.5, 0.6)
+    axs[1].set_xlim(-1, 1); axs[1].set_ylim(-0.6, 1.5)
+    f.suptitle(r'3 ⊗ 3̄ = 8 ⊕ 1 (mesons),   3 ⊗ 3 ⊗ 3 = 10 ⊕ 8 ⊕ 8 ⊕ 1 (baryons)', fontsize=9)
+    f.tight_layout()
+    save('EFW-3-quarks')
+
+
+@fig('EFW-4-spacing')
+def efw_spacing():
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    S = np.array([0, -1, -2, -3])
+    m = np.array([1232, 1384.6, 1533.4, 1672.45])
+    ax.plot(-S, m, 'o', color=BLUE, ms=7, label='decuplet (isospin-averaged)')
+    fit = np.polyfit(-S[:3], m[:3], 1)
+    xx = np.linspace(0, 3, 10)
+    ax.plot(xx, np.polyval(fit, xx), color=GREY, ls='--', lw=1, label='equal spacing from Δ, Σ*, Ξ*')
+    ax.plot(3, np.polyval(fit, 3), 's', color=RED, ms=7, label=f'prediction for Ω⁻: {np.polyval(fit, 3):.0f} MeV')
+    oc = {'N': (0, 938.9), 'Λ': (1, 1115.7), 'Σ': (1, 1193.2), 'Ξ': (2, 1318.3)}
+    for k, (x, y) in oc.items():
+        ax.plot(x, y, 'D', color=GREEN, ms=5)
+        ax.annotate(k, (x, y), xytext=(5, -3), textcoords='offset points', fontsize=8, color=GREEN)
+    ax.set_xticks([0, 1, 2, 3]); ax.set_xlabel('number of strange quarks (−S)')
+    ax.set_ylabel('mass (MeV)')
+    ax.set_title('each strange quark adds ~150 MeV; green: octet', fontsize=9)
+    ax.legend(fontsize=7, loc='upper left')
+    save('EFW-4-spacing')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
