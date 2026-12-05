@@ -229,7 +229,7 @@
 - [x] Metallic hydrogen
 - [x] Metallization pressure
 - [x] Metamaterial cloaking
-- [ ] Microgram
+- [x] Microgram
 - [ ] Minimal Supersymmetric Standard Model
 - [ ] Minkowski spacetime
 - [ ] MKS units
