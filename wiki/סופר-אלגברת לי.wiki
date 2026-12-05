@@ -1,0 +1,123 @@
+ב[[מתמטיקה]], '''סופר-אלגברת לי''' (Lie superalgebra) היא הכללה של [[אלגברת לי]] כך שתכלול [[אלגברה מדורגת|דירוג]] לפי <math>\mathbb Z/2\mathbb Z</math>: כל איבר הומוגני הוא "זוגי" או "אי-זוגי". סופר-אלגברות לי חשובות ב[[פיזיקה תאורטית]], שבה הן משמשות לתיאור המתמטיקה של [[סופר-סימטריה]].
+
+מושג הדירוג לפי <math>\mathbb Z/2\mathbb Z</math> שבו מדובר כאן שונה מדירוג שני לפי <math>\mathbb Z/2\mathbb Z</math>, שמקורו קוהומולוגי. ל[[אלגברת לי מדורגת]] (למשל לפי <math>\mathbb Z</math> או לפי <math>\mathbb N</math>) שהיא אנטי-קומוטטיבית ומקיימת [[זהות יעקובי]] מדורגת יש גם דירוג לפי <math>\mathbb Z/2\mathbb Z</math>: זה ה"גלגול" של האלגברה לחלק זוגי ולחלק אי-זוגי. הגלגול הזה אינו נקרא בדרך כלל "סופר". לכן לסופר-אלגברות לי שמדורגות-על יש '''זוג''' של דירוגים לפי <math>\mathbb Z/2\mathbb Z</math>: אחד סופר-סימטרי ואחד קלאסי. [[פייר דלין]] קורא לדירוג הסופר-סימטרי "דירוג-על", ולקלאסי "הדירוג הקוהומולוגי". שני הדירוגים חייבים להיות מתואמים, ולעיתים קרובות יש מחלוקת על האופן שבו יש להתייחס אליהם.
+
+== הגדרה ==
+[[קובץ:LSA-1-blocks.svg|ממוזער|500px|משמאל: מטריצה ב-<math>\mathfrak{gl}(3|2)</math>. הבלוקים האלכסוניים <math>A</math> ו-<math>D</math> זוגיים, והבלוקים שמחוץ לאלכסון <math>B</math> ו-<math>C</math> אי-זוגיים. ה'''סופר-עקבה''' היא <math>\operatorname{tr}A-\operatorname{tr}D</math>. מימין: הסופר-קומוטטור הוא קומוטטור רגיל, אלא אם שני האיברים אי-זוגיים — ואז הוא אנטי-קומוטטור.]]
+באופן פורמלי, סופר-אלגברת לי היא [[אלגברה מדורגת]] לפי <math>\mathbb Z_2</math>, לא אסוציאטיבית, או [[סופר-אלגברה]], מעל [[חוג קומוטטיבי]] (בדרך כלל <math>\mathbb R</math> או <math>\mathbb C</math>), שהמכפלה שלה <math>[\cdot,\cdot]</math>, שנקראת '''סופר-סוגר לי''' או '''סופר-קומוטטור''', מקיימת שני תנאים (המקבילים לאקסיומות הרגילות של [[אלגברת לי]], עם הדירוג):
+
+'''סופר-אנטי-סימטריה:'''
+:<math>[x,y]=-(-1)^{|x||y|}[y,x].</math>
+
+'''זהות יעקובי-על:'''
+:<math>(-1)^{|x||z|}[x,[y,z]]+(-1)^{|y||x|}[y,[z,x]]+(-1)^{|z||y|}[z,[x,y]]=0,</math>
+
+כאשר <math>x</math>, <math>y</math> ו-<math>z</math> הומוגניים בדירוג לפי <math>\mathbb Z_2</math>. כאן <math>|x|</math> מסמן את הדרגה של <math>x</math> (0 או 1). הדרגה של <math>[x,y]</math> היא סכום הדרגות של <math>x</math> ושל <math>y</math>, מודולו 2.
+
+('''כלל הסימנים:''' כל פעם שמחליפים את הסדר של שני איברים אי-זוגיים, מופיע סימן מינוס, כמו במשתני גרסמן. לכן הסופר-אנטי-סימטריה אומרת שהסוגר אנטי-סימטרי כרגיל, אלא אם שני הארגומנטים אי-זוגיים — ואז הוא '''סימטרי''': <math>[x,y]=+[y,x]</math>. בפיזיקה כותבים את הסוגר של שני איברים אי-זוגיים כאנטי-קומוטטור, <math>\{x,y\}</math>.)
+
+לעיתים מוסיפים גם את האקסיומות <math>[x,x]=0</math> עבור <math>|x|=0</math> (אם 2 הפיך, זה נובע אוטומטית מהסופר-אנטי-סימטריה), ו-<math>[[x,x],x]=0</math> עבור <math>|x|=1</math> (אם 3 הפיך, זה נובע אוטומטית מזהות יעקובי-על, כששלושת הארגומנטים שווים: שלושת האיברים זהים, ולכן <math>3[x,[x,x]]=0</math>). כשחוג הבסיס הוא השלמים, או כשסופר-אלגברת לי היא מודול חופשי, התנאים האלה שקולים לכך ש[[משפט פואנקרה–בירקהוף–ויט]] מתקיים (ובאופן כללי, הם תנאים הכרחיים לכך שהמשפט יתקיים).
+
+בדיוק כמו באלגברות לי, אפשר לתת ל[[אלגברה עוטפת אוניברסלית|אלגברה העוטפת האוניברסלית]] של סופר-אלגברת לי מבנה של [[אלגברת הופף]].
+
+== הערות ==
+סופר-אלגברות לי מופיעות בפיזיקה בכמה דרכים שונות. ב[[סופר-סימטריה]] המקובלת, האיברים ה'''זוגיים''' של הסופר-אלגברה מתאימים ל[[בוזון|בוזונים]], והאי-זוגיים ל[[פרמיון|פרמיונים]]. זה מתאים לסוגר עם דירוג אפס:
+:<math>|[a,b]|=|a|+|b|.</math>
+זה לא תמיד המצב. לדוגמה, ב[[סימטריית BRST]] וב[[פורמליזם בטלין–וילקוביסקי]] המצב הפוך, וזה מתאים לסוגר עם דירוג <math>-1</math>:
+:<math>|[a,b]|=|a|+|b|-1.</math>
+ההבחנה הזו נעשית רלוונטית במיוחד כשלאלגברה יש לא אחת, אלא שתי [[חוג מדורג|מכפלות אסוציאטיביות מדורגות]]. בנוסף לסוגר לי, ייתכן שיש גם מכפלה "רגילה", ואז מתקבלות [[סופר-אלגברת פואסון]] ו[[אלגברת גרסטנהבר]]. דירוגים כאלה נצפים גם ב[[תורת הדפורמציות]].
+
+'''הדוגמה הפיזיקלית הפשוטה ביותר: מכניקת קוונטים סופר-סימטרית.''' נניח איבר זוגי אחד, <math>H</math> (ההמילטוניאן), ושני איברים אי-זוגיים <math>Q,Q^\dagger</math>, עם
+:<math>\{Q,Q^\dagger\}=H,\qquad\{Q,Q\}=\{Q^\dagger,Q^\dagger\}=0,\qquad[H,Q]=[H,Q^\dagger]=0.</math>
+זהות יעקובי-על מתקיימת (למשל <math>[Q,\{Q,Q^\dagger\}]=[Q,H]=0</math>, בהתאמה עם <math>\{Q,Q\}=0</math>). שתי מסקנות פיזיקליות נובעות מיד מהאלגברה: (א) <math>\langle\psi|H|\psi\rangle=\|Q\psi\|^2+\|Q^\dagger\psi\|^2\ge0</math> — האנרגיה אינה שלילית; (ב) <math>Q</math> מתחלף עם <math>H</math>, ולכן הוא מעביר מצב באנרגיה <math>E>0</math> למצב באותה אנרגיה בדיוק — כל רמה חיובית מופיעה בזוג, "בוזונית" ו"פרמיונית". רק מצב עם <math>E=0</math> יכול להיות בודד, והוא קיים אם ורק אם הסופר-סימטריה אינה שבורה.
+
+[[קובץ:LSA-2-susyqm.svg|ממוזער|500px|מכניקת קוונטים סופר-סימטרית: שני "שותפים" — מתנד הרמוני מוזז כלפי מטה (משמאל) וכלפי מעלה (מימין) בחצי קוונט. כל הרמות שלהם זהות, מלבד מצב היסוד באנרגיה אפס של השותף השמאלי, שאין לו בן זוג.]]
+
+== תכונות ==
+תהי <math>\mathfrak g=\mathfrak g_0\oplus\mathfrak g_1</math> סופר-אלגברת לי. אם בוחנים את זהות יעקובי, רואים שיש שמונה מקרים, לפי אם הארגומנטים זוגיים או אי-זוגיים. הם נחלקים לארבע מחלקות, לפי מספר האיברים האי-זוגיים:
+# '''אין איברים אי-זוגיים.''' הטענה היא פשוט ש-<math>\mathfrak g_0</math> היא אלגברת לי רגילה.
+# '''איבר אי-זוגי אחד.''' אז <math>\mathfrak g_1</math> היא <math>\mathfrak g_0</math>-מודול, תחת הפעולה <math>\mathrm{ad}_a\colon b\mapsto[a,b]</math>, <math>a\in\mathfrak g_0</math>, <math>b,[a,b]\in\mathfrak g_1</math>. (זהות יעקובי עם <math>a,a'\in\mathfrak g_0</math> ו-<math>b\in\mathfrak g_1</math> היא בדיוק <math>\mathrm{ad}_{[a,a']}=[\mathrm{ad}_a,\mathrm{ad}_{a'}]</math> על <math>\mathfrak g_1</math>.)
+# '''שני איברים אי-זוגיים.''' הסוגר <math>\mathfrak g_1\otimes\mathfrak g_1\to\mathfrak g_0</math> סימטרי (זה נובע מהסופר-אנטי-סימטריה), וזהות יעקובי אומרת שהוא <math>\mathfrak g_0</math>-שקול: <math>[a,\{b,b'\}]=\{[a,b],b'\}+\{b,[a,b']\}</math>.
+# '''שלושה איברים אי-זוגיים.''' לכל <math>b\in\mathfrak g_1</math>, <math>[b,[b,b]]=0</math>.
+
+לכן תת-האלגברה הזוגית <math>\mathfrak g_0</math> של סופר-אלגברת לי היא אלגברת לי רגילה, כי כל הסימנים נעלמים, והסופר-סוגר הופך לסוגר לי רגיל; <math>\mathfrak g_1</math> היא [[הצגה של אלגברת לי|הצגה ליניארית]] של <math>\mathfrak g_0</math>; ויש [[העתקה ליניארית]] [[סימטריה|סימטרית]] ו[[שקילות (מתמטיקה)|<math>\mathfrak g_0</math>-שקולה]] <math>\{\cdot,\cdot\}\colon\mathfrak g_1\otimes\mathfrak g_1\to\mathfrak g_0</math>, כך ש-
+:<math>[\{x,y\},z]+[\{y,z\},x]+[\{z,x\},y]=0,\qquad x,y,z\in\mathfrak g_1.</math>
+('''גזירה של התנאי:''' מציבים שלושה איברים אי-זוגיים בזהות יעקובי-על. כל הסימנים <math>(-1)^{|x||z|}</math> הם <math>-1</math>, ומכפילים ב-<math>-1</math>. כל סוגר פנימי של שניים אי-זוגיים הוא <math>\{\cdot,\cdot\}</math>, ולכן <math>[x,\{y,z\}]+[y,\{z,x\}]+[z,\{x,y\}]=0</math>; והסוגר בין איבר אי-זוגי לזוגי אנטי-סימטרי, <math>[x,\{y,z\}]=-[\{y,z\},x]</math>.) מאחר שהתנאי סימטרי ותלת-ליניארי, מספיק לבדוק אותו עבור <math>x=y=z</math>, ומקבלים את תנאי (4) בצורה <math>[\{b,b\},b]=0</math> (בשדה שבו 3 הפיך, בעזרת [[פולריזציה (אלגברה)|פולריזציה]]).
+
+תנאים (1)–(3) ליניאריים, ואפשר להבין את כולם במונחים של אלגברות לי רגילות. תנאי (4) אינו ליניארי, והוא הקשה ביותר לבדיקה כשבונים סופר-אלגברת לי מאלגברת לי רגילה (<math>\mathfrak g_0</math>) ומהצגה (<math>\mathfrak g_1</math>). ('''דוגמה:''' [[אלגברת סופר-פואנקרה]]: <math>\mathfrak g_0</math> היא [[אלגברת פואנקרה]], <math>\mathfrak g_1</math> היא הצגה ספינורית <math>Q_\alpha</math>, ו-<math>\{Q_\alpha,\bar Q_{\dot\beta}\}=2\sigma^\mu_{\alpha\dot\beta}P_\mu</math>. תנאי (4) מתקיים כי <math>P_\mu</math> מתחלף עם <math>Q</math>.)
+
+== אינוולוציה ==
+'''סופר-אלגברת לי עם <math>*</math>''' היא סופר-אלגברת לי מרוכבת, עם העתקה [[אינוולוציה (מתמטיקה)|אינוולוטיבית]] ו[[העתקה אנטי-ליניארית|אנטי-ליניארית]] מעצמה לעצמה, ששומרת על הדירוג לפי <math>\mathbb Z_2</math> ומקיימת <math>[x,y]^*=[y^*,x^*]</math> לכל <math>x</math> ו-<math>y</math> בסופר-אלגברת לי. (יש מחברים שמעדיפים את המוסכמה <math>[x,y]^*=(-1)^{|x||y|}[y^*,x^*]</math>; החלפת <math>*</math> ב-<math>-*</math> מעבירה בין שתי המוסכמות.) האלגברה העוטפת האוניברסלית שלה תהיה [[אלגברת-*|אלגברת-<math>*</math>]] רגילה. (בפיזיקה, <math>*</math> הוא הצמדה הרמיטית, ו-<math>Q^\dagger</math> בדוגמה של מכניקת הקוונטים הסופר-סימטרית הוא <math>Q^*</math>.)
+
+== דוגמאות ==
+בהינתן כל [[סופר-אלגברה אסוציאטיבית]] <math>A</math>, אפשר להגדיר את הסופר-קומוטטור על איברים הומוגניים
+:<math>[x,y]=xy-(-1)^{|x||y|}yx,</math>
+ולהרחיב אותו ליניארית לכל האיברים. האלגברה <math>A</math>, יחד עם הסופר-קומוטטור, הופכת לסופר-אלגברת לי. (הסופר-אנטי-סימטריה מיידית; זהות יעקובי-על נובעת מהאסוציאטיביות, בדיוק כמו בקומוטטור רגיל, כשעוקבים אחרי הסימנים.) הדוגמה הפשוטה ביותר להליך הזה היא כנראה כש-<math>A</math> הוא המרחב של כל ההעתקות הליניאריות <math>\mathbf{End}(V)</math> מ[[סופר-מרחב וקטורי]] <math>V</math> לעצמו. כש-<math>V=\mathbb K^{p|q}</math>, המרחב הזה מסומן <math>M^{p|q}</math> או <math>M(p|q)</math>. עם סוגר לי כמו למעלה, המרחב מסומן <math>\mathfrak{gl}(p|q)</math>. במטריצות בבלוקים, <math>\left(\begin{smallmatrix}A&B\\C&D\end{smallmatrix}\right)</math>, הבלוקים <math>A</math> (<math>p\times p</math>) ו-<math>D</math> (<math>q\times q</math>) זוגיים, ו-<math>B</math>, <math>C</math> אי-זוגיים. ה'''סופר-עקבה''' <math>\operatorname{str}M=\operatorname{tr}A-\operatorname{tr}D</math> מתאפסת על כל סופר-קומוטטור — המקבילה של <math>\operatorname{tr}[X,Y]=0</math>. ('''הסבר:''' בזוג אי-זוגי, <math>\operatorname{str}(XY+YX)=\operatorname{tr}(BC'+B'C)-\operatorname{tr}(CB'+C'B)=0</math>, לפי המחזוריות של העקבה הרגילה; הסימן <math>+</math> באנטי-קומוטטור הוא בדיוק מה שמתקן את הסימן <math>-</math> בסופר-עקבה.)
+
+[[אלגברת פואסון]] היא אלגברה אסוציאטיבית יחד עם סוגר לי. אם נותנים לאלגברה דירוג לפי <math>\mathbb Z_2</math>, כך שסוגר לי הופך לסופר-סוגר לי, מתקבלת [[סופר-אלגברת פואסון]]. אם, בנוסף, המכפלה האסוציאטיבית [[סופר-קומוטטיביות|סופר-קומוטטיבית]], מתקבלת סופר-אלגברת פואסון סופר-קומוטטיבית.
+
+[[מכפלת ווייטהד]] על [[חבורות הומוטופיה]] נותנת דוגמאות רבות לסופר-אלגברות לי מעל השלמים.
+
+[[אלגברת סופר-פואנקרה]] יוצרת את האיזומטריות של [[סופר-מרחב]] שטוח.
+
+== מיון ==
+סופר-אלגברות לי פשוטות, מרוכבות וסוף-ממדיות מוינו בידי [[ויקטור קאץ']] (1977). הן (מלבד אלגברות לי):
+
+'''סופר-אלגברת לי הליניארית המיוחדת''' <math>\mathfrak{sl}(m|n)</math>. היא תת-האלגברה של <math>\mathfrak{gl}(m|n)</math> שמורכבת ממטריצות עם סופר-עקבה אפס. היא פשוטה כש-<math>m\neq n</math>. אם <math>m=n</math>, מטריצת היחידה <math>I_{2m}</math> (שהסופר-עקבה שלה <math>m-m=0</math>, ולכן היא שייכת ל-<math>\mathfrak{sl}(m|m)</math>, ומתחלפת עם הכול) יוצרת אידאל. המנה לפי האידאל הזה, <math>\mathfrak{sl}(m|m)/\langle I_{2m}\rangle</math>, פשוטה עבור <math>m\ge2</math>.
+
+'''סופר-אלגברת לי האורתו-סימפלקטית''' <math>\mathfrak{osp}(m|2n)</math>. נתבונן בתבנית בילינארית זוגית, לא מנוונת וסופר-סימטרית <math>\langle\cdot,\cdot\rangle</math> על <math>\mathbb C^{m|2n}</math> (סימטרית על החלק הזוגי, אנטי-סימטרית על החלק האי-זוגי). סופר-אלגברת לי האורתו-סימפלקטית היא תת-האלגברה של <math>\mathfrak{gl}(m|2n)</math> שמורכבת מהמטריצות ששומרות על התבנית הזו:
+:<math>\mathfrak{osp}(m|2n)=\{X\in\mathfrak{gl}(m|2n)\mid\langle Xu,v\rangle+(-1)^{|X||u|}\langle u,Xv\rangle=0\text{ for all }u,v\in\mathbb C^{m|2n}\}.</math>
+החלק הזוגי שלה הוא <math>\mathfrak{so}(m)\oplus\mathfrak{sp}(2n)</math>, בממד <math>m(m-1)/2+n(2n+1)</math>, והחלק האי-זוגי בממד <math>2mn</math> (ההצגה <math>\mathbb C^m\otimes\mathbb C^{2n}</math>). הדוגמה הקטנה ביותר, <math>\mathfrak{osp}(1|2)</math>, היא בממד <math>(3|2)</math>: <math>\mathfrak{sl}(2)</math> ועוד דובלט אי-זוגי — האלגברה של הסופר-סימטריה בממד אחד.
+
+'''סופר-אלגברת לי החריגה''' <math>D(2,1;\alpha)</math>. יש משפחה של סופר-אלגברות לי בממד <math>(9|8)</math>, שתלויה בפרמטר <math>\alpha</math>. הן דפורמציות של <math>D(2,1)=\mathfrak{osp}(4|2)</math>. החלק הזוגי הוא <math>\mathfrak{sl}(2)\oplus\mathfrak{sl}(2)\oplus\mathfrak{sl}(2)</math> (<math>3\times3=9</math>), והחלק האי-זוגי הוא <math>\mathbb C^2\otimes\mathbb C^2\otimes\mathbb C^2</math> (8). אם <math>\alpha\neq0</math> ו-<math>\alpha\neq-1</math>, אז <math>D(2,1;\alpha)</math> פשוטה. יתרה מזו, <math>D(2,1;\alpha)\cong D(2,1;\beta)</math> אם <math>\alpha</math> ו-<math>\beta</math> באותו מסלול תחת ההעתקות <math>\alpha\mapsto\alpha^{-1}</math> ו-<math>\alpha\mapsto-1-\alpha</math>. (ההעתקות האלה יוצרות חבורה מסדר 6, איזומורפית לחבורה הסימטרית <math>S_3</math>, שמתמירה את שלושת עותקי <math>\mathfrak{sl}(2)</math>: ההרכבה שלהן, <math>\alpha\mapsto-1/(1+\alpha)</math>, היא מסדר 3.)
+
+'''סופר-אלגברת לי החריגה''' <math>F(4)</math>. היא בממד <math>(24|16)</math>. החלק הזוגי שלה הוא <math>\mathfrak{sl}(2)\oplus\mathfrak{so}(7)</math> (<math>3+21=24</math>), והחלק האי-זוגי הוא <math>\mathbb C^2\otimes</math> הצגת הספינור של <math>\mathfrak{so}(7)</math> (<math>2\times8=16</math>).
+
+'''סופר-אלגברת לי החריגה''' <math>G(3)</math>. היא בממד <math>(17|14)</math>. החלק הזוגי שלה הוא <math>\mathfrak{sl}(2)\oplus G_2</math> (<math>3+14=17</math>), והחלק האי-זוגי <math>\mathbb C^2\otimes\mathbb C^7</math> (14).
+
+יש גם שתי סדרות "מוזרות", <math>\mathfrak{pe}(n)</math> ו-<math>\mathfrak q(n)</math>.
+
+'''טיפוסי קרטן.''' אפשר לחלק אותם לארבע משפחות: <math>W(n)</math>, <math>S(n)</math>, <math>\widetilde S(2n)</math> ו-<math>H(n)</math>. בסופר-אלגברות לי הפשוטות מטיפוס קרטן, החלק האי-זוגי כבר אינו פריק לגמרי תחת הפעולה של החלק הזוגי. (<math>W(n)</math> היא סופר-אלגברת הגזירות של [[אלגברת גרסמן]] עם <math>n</math> יוצרים — המקבילה הסופר-סימטרית לאלגברה של שדות וקטוריים.)
+
+== מיון של סופר-אלגברות לי פשוטות, אינסוף-ממדיות וקומפקטיות ליניארית ==
+המיון כולל את עשר הסדרות <math>W(m,n)</math>, <math>S(m,n)</math> (<math>(m,n)\neq(1,1)</math>), <math>H(2m,n)</math>, <math>K(2m+1,n)</math>, <math>HO(m,m)</math> (<math>m\ge2</math>), <math>SHO(m,m)</math> (<math>m\ge3</math>), <math>KO(m,m+1)</math>, <math>SKO(m,m+1;\beta)</math> (<math>m\ge2</math>), <math>SHO^\sim(2m,2m)</math>, <math>SKO^\sim(2m+1,2m+3)</math>, ואת חמש האלגברות החריגות:
+:<math>E(1,6),\ E(5,10),\ E(4,4),\ E(3,6),\ E(3,8).</math>
+שתי האחרונות מעניינות במיוחד (לפי קאץ'), כי אלגברת הרמה האפס שלהן היא חבורת הכיול של [[המודל הסטנדרטי]], <math>\mathrm{SU}(3)\times\mathrm{SU}(2)\times\mathrm U(1)</math>. סופר-אלגברות לי אינסוף-ממדיות (אפיניות) הן סימטריות חשובות ב[[תורת מיתרי-העל]]. במיוחד, [[אלגברת וירסורו|אלגברות וירסורו]] עם <math>\mathcal N</math> סופר-סימטריות הן <math>K(1,\mathcal N)</math>, ויש להן הרחבות מרכזיות רק עד <math>\mathcal N=4</math>.
+
+== הגדרה בשפת תורת הקטגוריות ==
+ב[[תורת הקטגוריות]], אפשר להגדיר '''סופר-אלגברת לי''' כ[[סופר-אלגברה]] לא אסוציאטיבית שהמכפלה שלה מקיימת
+* <math>[\cdot,\cdot]\circ(\mathrm{id}+\tau_{A,A})=0,</math>
+* <math>[\cdot,\cdot]\circ([\cdot,\cdot]\otimes\mathrm{id})\circ(\mathrm{id}+\sigma+\sigma^2)=0,</math>
+כאשר <math>\sigma</math> היא קליעת התמורה המחזורית <math>(\mathrm{id}\otimes\tau_{A,A})\circ(\tau_{A,A}\otimes\mathrm{id})</math>, ו-<math>\tau_{A,A}</math> היא הקליעה של הקטגוריה של סופר-מרחבים וקטוריים: <math>\tau(x\otimes y)=(-1)^{|x||y|}y\otimes x</math>. כל הסימנים של ההגדרה הרגילה "מסתתרים" בקליעה: אותן שתי משוואות, בקטגוריה של מרחבים וקטוריים רגילים (שבה <math>\tau</math> היא החלפה פשוטה), הן האנטי-סימטריה וזהות יעקובי של אלגברת לי רגילה.
+
+== ראו גם ==
+* [[אלגברת גרסטנהבר]]
+* [[אלגברת לי אניונית]]
+* [[אלגברת גרסמן]]
+* [[הצגה של סופר-אלגברת לי]]
+* [[סופר-מרחב]]
+* [[סופר-חבורה (פיזיקה)|סופר-חבורה]]
+* [[אלגברה עוטפת אוניברסלית]]
+* [[סופר-סימטריה]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/LieSuperalgebra.lean LieSuperalgebra.lean]:
+* ב-<math>\mathfrak{gl}(1|1)</math>, הסופר-עקבה של הסופר-קומוטטור מתאפסת בשלושת מקרי הזוגיות, והאנטי-קומוטטור של שני איברים אי-זוגיים זוגי.
+* זהות יעקובי-על <math>[Q,\{Q,Q\}]=0</math>, ואי-השליליות של האנרגיה במכניקת קוונטים סופר-סימטרית.
+* הממדים של <math>F(4)</math>, <math>G(3)</math>, <math>\mathfrak{osp}(1|2)</math> ו-<math>\mathfrak{osp}(4|2)</math>.
+* ההעתקה <math>\alpha\mapsto-1/(1+\alpha)</math> של <math>D(2,1;\alpha)</math> היא מסדר 3.
+
+== לקריאה נוספת ==
+* V. G. Kac, "Lie superalgebras", ''Advances in Mathematics'' 26 (1977) 8–96.
+* V. G. Kac, "Classification of Infinite-Dimensional Simple Groups of Supersymmetries and Quantum Field Theory", in ''Visions in Mathematics'', Birkhäuser, 2010, pp. 162–183.
+* S.-J. Cheng, W. Wang, ''Dualities and Representations of Lie Superalgebras'', Graduate Studies in Mathematics 144, AMS, 2012.
+* P. G. O. Freund, ''Introduction to Supersymmetry'', Cambridge University Press, 1983.
+* P. Grozman, D. Leites, I. Shchepochkina, "Lie Superalgebras of String Theories", ''Acta Mathematica Vietnamica'' 26 (2005) 27–63.
+* Y. I. Manin, ''Gauge Field Theory and Complex Geometry'', 2nd ed., Springer, 1997.
+* I. M. Musson, ''Lie Superalgebras and Enveloping Algebras'', Graduate Studies in Mathematics 131, AMS, 2012.
+* V. S. Varadarajan, ''Supersymmetry for Mathematicians: An Introduction'', Courant Lecture Notes 11, AMS, 2004.
+* E. Witten, "Dynamical breaking of supersymmetry", ''Nuclear Physics B'' 188 (1981) 513 — מכניקת קוונטים סופר-סימטרית.
+* '''היסטורי:''' A. Frölicher, A. Nijenhuis, "Theory of vector valued differential forms. Part I", ''Indagationes Mathematicae'' 59 (1956) 338–350; M. Gerstenhaber, "The cohomology structure of an associative ring", ''Annals of Mathematics'' 78 (1963) 267–288; M. Gerstenhaber, "On the Deformation of Rings and Algebras", ''Annals of Mathematics'' 79 (1964) 59–103; J. W. Milnor, J. C. Moore, "On the structure of Hopf algebras", ''Annals of Mathematics'' 81 (1965) 211–264.
+
+[[קטגוריה:סופר-סימטריה]]
+[[קטגוריה:אלגברות לי]]

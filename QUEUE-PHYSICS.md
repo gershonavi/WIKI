@@ -202,7 +202,7 @@
 - [x] Josephson junction
 - [x] Length contraction
 - [x] Lie algebra extension
-- [ ] Lie superalgebra
+- [x] Lie superalgebra
 - [ ] Light-emitting diode physics
 - [ ] Linear density
 - [ ] Linear motion
