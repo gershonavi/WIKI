@@ -192,7 +192,7 @@
 - [x] Hydrogen-alpha
 - [x] Illuminance
 - [x] Impact (mechanics)
-- [ ] Inelastic scattering
+- [x] Inelastic scattering
 - [ ] Infinitesimal rotation matrix
 - [ ] Instability
 - [ ] International Prototype of the Kilogram
