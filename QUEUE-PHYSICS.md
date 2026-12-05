@@ -206,7 +206,7 @@
 - [x] Light-emitting diode physics
 - [x] Linear density
 - [x] Linear motion
-- [ ] Linear particle accelerator
+- [x] Linear particle accelerator
 - [ ] Linearization
 - [ ] Local hidden-variable theory
 - [ ] Lorentz covariance
