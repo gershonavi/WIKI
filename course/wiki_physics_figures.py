@@ -9204,6 +9204,97 @@ def fup_fuels():
     save('FUP-5-fuels')
 
 
+
+# ===================================================================== Gas laws
+# Boyle 1662, "A Defence of the Doctrine Touching the Spring and Weight of the Air":
+# length of the trapped air column (quarter-inches) and total pressure (inches of mercury).
+_BOYLE = [(48, 29 + 2 / 16), (46, 30 + 9 / 16), (44, 31 + 15 / 16), (42, 33 + 8 / 16), (40, 35 + 5 / 16),
+          (38, 37), (36, 39 + 5 / 16), (34, 41 + 10 / 16), (32, 44 + 3 / 16), (30, 47 + 1 / 16),
+          (28, 50 + 5 / 16), (26, 54 + 5 / 16), (24, 58 + 13 / 16), (23, 61 + 5 / 16), (22, 64 + 1 / 16),
+          (21, 67 + 1 / 16), (20, 70 + 11 / 16), (19, 74 + 2 / 16), (18, 77 + 14 / 16), (16, 87 + 14 / 16),
+          (14, 100 + 7 / 16), (12, 117 + 9 / 16)]
+
+
+@fig('GSL-1-boyle')
+def gsl_boyle():
+    V = np.array([v for v, _ in _BOYLE]); P = np.array([p for _, p in _BOYLE])
+    k = np.mean(P * V)
+    f, axs = plt.subplots(1, 2, figsize=(8.0, 3.3))
+    vv = np.linspace(10, 50, 200)
+    axs[0].plot(vv, k / vv, color=BLUE, lw=1.6, label=f'P = {k:.0f} / V')
+    axs[0].errorbar(V, P, yerr=1 / 16, fmt='o', color=RED, ms=3.5, label='Boyle 1662')
+    axs[0].set_xlabel('air column (quarter-inches)  ∝ V'); axs[0].set_ylabel('total pressure (inches Hg)')
+    axs[0].legend(fontsize=8, frameon=False)
+    axs[1].plot(V, P * V, 'o', color=RED, ms=3.5)
+    axs[1].axhline(k, color=BLUE, lw=1.2)
+    axs[1].fill_between([10, 50], k * 0.992, k * 1.008, color=BLUE, alpha=0.12)
+    axs[1].set_ylim(1380, 1430); axs[1].set_xlim(10, 50)
+    axs[1].text(12, 1424, f'mean PV = {k:.0f};  all points within ±0.8%', fontsize=8)
+    axs[1].set_xlabel('air column (quarter-inches)'); axs[1].set_ylabel('P × V')
+    f.tight_layout()
+    save('GSL-1-boyle')
+
+
+@fig('GSL-2-charles')
+def gsl_charles():
+    f, ax = plt.subplots(figsize=(6.2, 3.5))
+    t = np.linspace(-300, 150, 300)
+    for V0, col in zip([1.0, 0.7, 0.4], [BLUE, GREEN, ORANGE]):
+        meas = np.linspace(-50, 120, 50)
+        ax.plot(meas, V0 * (1 + meas / 273.15), color=col, lw=2.2)
+        ax.plot(t, V0 * (1 + t / 273.15), color=col, lw=0.9, ls='--')
+    ax.plot(-273.15, 0, 'o', color=RED)
+    ax.text(-255, -0.08, 'all lines meet at −273.15 °C = 0 K', color=RED, fontsize=8)
+    ax.plot(t, 1 + t / 266.66, color=INK, lw=0.9, ls='-.')
+    ax.plot(-266.66, 0, 'x', color=INK)
+    ax.text(-200, 1.2, 'Gay-Lussac 1802 (dash-dot):\nα = 1/266.66 per °C → zero at −266.66 °C', color=INK, fontsize=7)
+    ax.axhline(0, color=INK, lw=0.6); ax.set_ylim(-0.15, 1.6); ax.set_xlim(-300, 150)
+    ax.set_xlabel('temperature t (°C)'); ax.set_ylabel('volume (top line: V(0 °C) = 1)')
+    ax.set_title('Charles: V ∝ T at constant P (solid: measurable gas; dashed: extrapolation)', fontsize=8)
+    save('GSL-2-charles')
+
+
+@fig('GSL-3-combined')
+def gsl_combined():
+    f, ax = plt.subplots(figsize=(5.8, 3.6))
+    V = np.linspace(0.5, 3.4, 300)
+    for T, col in [(300, BLUE), (450, RED)]:
+        ax.plot(V, T / 300 / V, color=col, lw=1.2, label=f'isotherm T = {T} K')
+    P1, V1, P2 = 1.0, 1.0, 0.6
+    Vx = V1 * P1 / P2
+    V2 = Vx * 450 / 300
+    vv = np.linspace(V1, Vx, 50); ax.plot(vv, 1 / vv, color=GREEN, lw=4, alpha=0.6)
+    ax.plot([Vx, V2], [P2, P2], color=ORANGE, lw=4, alpha=0.7)
+    for (x, y, l, dx, dy) in [(V1, P1, '1: (P₁, V₁, T₁)', 0.06, 0.08), (Vx, P2, 'x: (P₂, Vₓ, T₁)', -0.35, -0.2),
+                              (V2, P2, '2: (P₂, V₂, T₂)', 0.05, -0.17)]:
+        ax.plot(x, y, 'o', color=INK, ms=4); ax.text(x + dx, y + dy, l, fontsize=8)
+    ax.text(0.55, 0.45, 'Boyle (T₁ fixed):\nP₁V₁ = P₂Vₓ', color=GREEN, fontsize=8)
+    ax.text(1.8, 0.66, 'Charles (P₂ fixed):\nVₓ/T₁ = V₂/T₂', color=ORANGE, fontsize=8)
+    ax.set_xlabel('V'); ax.set_ylabel('P'); ax.set_ylim(0, 2.2)
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title('combined law from a two-step path: P₁V₁/T₁ = P₂V₂/T₂', fontsize=9)
+    save('GSL-3-combined')
+
+
+@fig('GSL-4-vdw')
+def gsl_vdw():
+    a, b, R = 0.3640, 4.267e-5, 8.314462618
+    Tc, Pc, Vc = 8 * a / (27 * R * b), a / (27 * b * b), 3 * b
+    f, ax = plt.subplots(figsize=(6.0, 3.8))
+    v = np.linspace(1.6 * b, 12 * b, 600)
+    for T, col in [(0.9 * Tc, BLUE), (Tc, RED), (1.1 * Tc, GREEN), (1.3 * Tc, ORANGE)]:
+        p = R * T / (v - b) - a / v ** 2
+        ax.plot(v * 1e6, p / 1e6, color=col, lw=1.6, label=f'T = {T:.0f} K')
+        ax.plot(v * 1e6, R * T / v / 1e6, color=col, lw=0.8, ls=':')
+    ax.plot(Vc * 1e6, Pc / 1e6, 'o', color=RED)
+    ax.text(Vc * 1e6 + 10, Pc / 1e6 + 0.5, f'critical point\n{Tc:.0f} K, {Pc / 1e6:.2f} MPa', fontsize=8, color=RED)
+    ax.set_ylim(0, 14); ax.set_xlim(60, 500)
+    ax.set_xlabel('molar volume v (cm³/mol)'); ax.set_ylabel('pressure (MPa)')
+    ax.set_title('CO₂: van der Waals (solid) vs ideal gas (dotted)', fontsize=9)
+    ax.legend(fontsize=7, frameon=False)
+    save('GSL-4-vdw')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
