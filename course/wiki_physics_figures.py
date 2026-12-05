@@ -15561,6 +15561,79 @@ def nrx_cross():
     save('NRX-3-crosssection')
 
 
+
+@fig('NST-1-semf')
+def nst_semf():
+    f, ax = plt.subplots(figsize=(7.6, 4.2))
+    A = np.arange(10, 251).astype(float)
+    Z = np.round(A / (1.98 + 0.0155 * A ** (2 / 3)))
+    vol = 15.8 * np.ones_like(A)
+    surf = 18.3 * A ** (2 / 3) / A
+    coul = 0.714 * Z * (Z - 1) / A ** (1 / 3) / A
+    asym = 23.2 * (A - 2 * Z) ** 2 / A / A
+    ax.plot(A, vol, color=BLUE, lw=1.5, label='volume  +15.8')
+    ax.plot(A, vol - surf, color=GREEN, lw=1.5, label='− surface')
+    ax.plot(A, vol - surf - coul, color=ORANGE, lw=1.5, label='− Coulomb')
+    ax.plot(A, vol - surf - coul - asym, color=RED, lw=2, label='− asymmetry  = total')
+    pts = [(12, 7.680), (16, 7.976), (56, 8.790), (120, 8.505), (208, 7.868), (238, 7.570)]
+    ax.plot(*zip(*pts), 'o', color=INK, ms=4, label='measured')
+    ax.set_ylim(0, 17); ax.set_xlabel('mass number A'); ax.set_ylabel('binding energy per nucleon (MeV)')
+    ax.legend(fontsize=8, frameon=False, loc='upper right', ncol=2)
+    ax.set_title('liquid-drop (Weizsäcker) formula, term by term, along the valley of stability', fontsize=9)
+    f.tight_layout()
+    save('NST-1-semf')
+
+
+@fig('NST-2-shells')
+def nst_shells():
+    f, ax = plt.subplots(figsize=(8.0, 6.4))
+    ho = [(0, '1s', 2), (1, '1p', 6), (2, '1d 2s', 12), (3, '1f 2p', 20), (4, '1g 2d 3s', 30), (5, '1h 2f 3p', 42), (6, '1i 2g 3d 4s', 56)]
+    so = [('1s1/2', 2), ('1p3/2', 4), ('1p1/2', 2), ('1d5/2', 6), ('2s1/2', 2), ('1d3/2', 4), ('1f7/2', 8), ('2p3/2', 4), ('1f5/2', 6),
+          ('2p1/2', 2), ('1g9/2', 10), ('1g7/2', 8), ('2d5/2', 6), ('2d3/2', 4), ('3s1/2', 2), ('1h11/2', 12), ('1h9/2', 10),
+          ('2f7/2', 8), ('2f5/2', 6), ('3p3/2', 4), ('3p1/2', 2), ('1i13/2', 14)]
+    tot = 0
+    for N, lab, g in ho:
+        y = N * 1.0
+        tot += g
+        ax.plot([0, 1.4], [y, y], color=BLUE, lw=2)
+        ax.text(-0.1, y, 'N=%d  %s' % (N, lab), ha='right', va='center', fontsize=8)
+        ax.text(1.45, y, '%d (%d)' % (g, tot), va='center', fontsize=8, color=BLUE)
+    ax.text(0.7, 7.0, 'harmonic oscillator\nmagic: 2, 8, 20, 40, 70, 112', ha='center', fontsize=8, color=BLUE)
+    gaps = {'1s1/2': 2, '1p1/2': 8, '1d3/2': 20, '1f7/2': 28, '1g9/2': 50, '1h11/2': 82, '1i13/2': 126}
+    y, tot = 0, 0
+    for k, (lab, g) in enumerate(so):
+        tot += g
+        ax.plot([3.4, 4.6], [y, y], color=RED, lw=2)
+        ax.text(4.7, y, '%s (%d)' % (lab, g), va='center', fontsize=7)
+        if lab in gaps:
+            ax.text(5.9, y, str(gaps[lab]), va='center', fontsize=10, color=RED, weight='bold')
+            y += 0.55
+        else:
+            y += 0.22
+    ax.text(4.0, 7.0, 'with spin–orbit coupling\nmagic: 2, 8, 20, 28, 50, 82, 126', ha='center', fontsize=8, color=RED)
+    ax.set_xlim(-2.6, 6.5); ax.set_ylim(-0.5, 7.6); ax.axis('off')
+    ax.set_title('nuclear shell model: single-particle levels (schematic order; number of nucleons per level, cumulative)', fontsize=9)
+    f.tight_layout()
+    save('NST-2-shells')
+
+
+@fig('NST-3-woodssaxon')
+def nst_ws():
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    A = 208; R = 1.25 * A ** (1 / 3); a = 0.65
+    r = np.linspace(0, 12, 400)
+    ax.plot(r, -50 / (1 + np.exp((r - R) / a)), color=BLUE, lw=2, label='Woods–Saxon potential (MeV)')
+    ax2 = ax.twinx()
+    rho = 0.16 / (1 + np.exp((r - 1.07 * A ** (1 / 3)) / 0.54))
+    ax2.plot(r, rho, color=RED, lw=2, ls='--', label='density (nucleons/fm³)')
+    ax2.set_ylim(0, 0.2); ax2.set_ylabel(r'density (fm$^{-3}$)', color=RED)
+    ax.axvline(R, color=GREY, ls=':'); ax.text(R + 0.2, -45, 'R = 1.25 A$^{1/3}$ fm', fontsize=8)
+    ax.set_xlabel('r (fm)'); ax.set_ylabel('potential (MeV)', color=BLUE); ax.set_ylim(-55, 5)
+    ax.set_title('lead-208: a flat interior (≈0.16 nucleons/fm³) and a thin surface (diffuseness ≈ 0.5–0.65 fm)', fontsize=9)
+    f.tight_layout()
+    save('NST-3-woodssaxon')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
