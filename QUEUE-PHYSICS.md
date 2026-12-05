@@ -97,7 +97,7 @@
 - [x] Chiral media
 - [x] Chirality
 - [x] Classical limit
-- [ ] Classical unified field theories
+- [x] Classical unified field theories
 - [ ] Closed system
 - [ ] Cockcroft–Walton generator
 - [ ] Computational fluid dynamics
