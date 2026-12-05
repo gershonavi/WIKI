@@ -53,8 +53,7 @@ theorem unification_log : 32.9 < 2 * π * (59.0 - 29.6) / (33 / 5 - 1) ∧
     2 * π * (59.0 - 29.6) / (33 / 5 - 1) < 33.1 := by
   have h1 := Real.pi_gt_d2
   have h2 := Real.pi_lt_d2
-  have e : (2 * π * (59.0 - 29.6) / (33 / 5 - 1) : ℝ) = 10.5 * π := by ring_nf; norm_num; ring
-  rw [e]; constructor <;> linarith
+  constructor <;> norm_num <;> linarith
 
 /-- α_GUT⁻¹ = α₁⁻¹ − b₁(α₁⁻¹ − α₂⁻¹)/(b₁ − b₂): π cancels. -/
 theorem alpha_gut : (59.0 : ℚ) - 33 / 5 * (59.0 - 29.6) / (33 / 5 - 1) = 24.35 := by norm_num
@@ -78,7 +77,7 @@ theorem required_log :
   have h2 := Real.pi_lt_d2
   have hp1 : 9.8596 < π ^ 2 := by nlinarith
   have hp2 : π ^ 2 < 9.9225 := by nlinarith
-  constructor <;> nlinarith
+  constructor <;> norm_num <;> linarith
 
 /-- Stop-mixing term x(1 − x/12) with x = X_t²/M_S² is at most 3 (at x = 6). -/
 theorem maximal_mixing (x : ℝ) : x * (1 - x / 12) ≤ 3 := by nlinarith [sq_nonneg (x - 6)]
