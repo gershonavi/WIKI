@@ -29,7 +29,7 @@ theorem gaussian_solves (D t x : ℝ) (hD : D ≠ 0) (ht : t ≠ 0) :
 
 theorem counterdiffusion_symmetric (DAB DBA RT g : ℝ) (hRT : RT ≠ 0) (hg : g ≠ 0)
     (h : -DAB / RT * g = -(-DBA / RT * (-g))) : DAB = DBA := by
-  have h2 : (DAB - DBA) * (g / RT) = 0 := by
+  have h2 : (DBA - DAB) * (g / RT) = 0 := by
     have : -DAB / RT * g - -(-DBA / RT * (-g)) = 0 := by rw [h]; ring
     rw [← this]; ring
   rcases mul_eq_zero.mp h2 with h1 | h1
