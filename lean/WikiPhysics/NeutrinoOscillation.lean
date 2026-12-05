@@ -68,7 +68,7 @@ theorem msw_within_error_bar (s : ℝ) (h1 : 0.29 ≤ s) (h2 : s ≤ 0.32) : (pm
 theorem vacuum_average_excluded (s : ℝ) (h1 : 0.29 ≤ s) (h2 : s ≤ 0.32) :
     ¬ (pm 0.301 0.033).mem (1 - 2 * s * (1 - s)) := by
   unfold Bar.mem pm; rintro ⟨_, h⟩
-  nlinarith
+  nlinarith [mul_nonneg (sub_nonneg.2 h2) (show (0 : ℝ) ≤ 0.68 - s by linarith)]
 
 theorem no_solar_oscillation_excluded : ¬ (pm 0.301 0.033).mem 1 := by
   unfold Bar.mem pm; norm_num
