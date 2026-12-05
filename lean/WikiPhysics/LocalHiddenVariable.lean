@@ -21,7 +21,7 @@ open Real
 
 /-- λ uniform on [−½, ½]; x = cos θ. Probability of +1: for x ≥ 0 the event λ > −|x|/2,
 for x < 0 its complement. -/
-def probPlus (x : ℝ) : ℝ := if 0 ≤ x then (1 + |x|) / 2 else (1 - |x|) / 2
+noncomputable def probPlus (x : ℝ) : ℝ := if 0 ≤ x then (1 + |x|) / 2 else (1 - |x|) / 2
 
 theorem bell_model_prob (x : ℝ) : probPlus x = (1 + x) / 2 := by
   unfold probPlus
