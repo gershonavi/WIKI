@@ -12297,6 +12297,58 @@ def joj_squid():
     f.tight_layout()
     save('JOJ-2-squid')
 
+@fig('LCO-1-contraction')
+def lco_contraction():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.9))
+    ax = axs[0]
+    b = np.linspace(0, 0.9999, 2000)
+    ax.plot(b, np.sqrt(1 - b ** 2), color=INK, lw=2)
+    for bb, lab, dx, dy in ((0.0447, '0.0447c: 99.9%', 0.0, -0.10), (0.141, '0.141c: 99%', 0.05, -0.20), (0.866, '0.866c: 50%', -0.03, -0.03), (0.998, '0.998c (cosmic-ray muon): 6%', -0.03, 0.0)):
+        y = np.sqrt(1 - bb ** 2)
+        ax.plot(bb, y, 'o', color=RED, ms=4)
+        ax.annotate(lab, (bb, y), (bb + dx - 0.02, y + dy), fontsize=7, ha='right' if bb > 0.5 else 'left', arrowprops=dict(arrowstyle='-', color=GREY, lw=0.5))
+    ax.set_xlabel(r'$\beta=v/c$'); ax.set_ylabel(r'$L/L_0=\sqrt{1-\beta^2}$'); ax.set_ylim(0, 1.05)
+    ax.set_title('measured length of a moving rod', fontsize=9)
+    ax = axs[1]
+    beta = 0.6; g = 1 / np.sqrt(1 - beta ** 2); L0 = 1.0
+    t = np.linspace(-0.5, 3, 10)
+    # rod at rest in S' : endpoints x' = 0 and x' = L0 ; in S they move with speed beta
+    for xp in (0, L0):
+        tt = np.linspace(-0.2, 2.8, 50)
+        ax.plot(xp / g + beta * tt, tt, color=BLUE, lw=1.6)
+    ax.fill_betweenx(np.linspace(-0.2, 2.8, 50), beta * np.linspace(-0.2, 2.8, 50), L0 / g + beta * np.linspace(-0.2, 2.8, 50), color=BLUE, alpha=0.10)
+    ax.plot([0, L0 / g], [0, 0], color=RED, lw=3, label=r'S: ends at the same $t$: $L_0/\gamma$')
+    tp = 1.2
+    xs = np.array([0, L0]); x_ = (xs + beta * tp) * g; t_ = (tp + beta * xs) * g
+    ax.plot(x_, t_, color=GREEN, lw=3, label=r"S': ends at the same $t'$: $L_0$")
+    ax.plot([-0.3, 3], [0, 0], color=GREY, lw=0.6); ax.plot([0, 0], [-0.3, 3], color=GREY, lw=0.6)
+    ax.set_xlim(-0.3, 3); ax.set_ylim(-0.3, 3); ax.set_aspect('equal')
+    ax.set_xlabel('$x$'); ax.set_ylabel('$ct$')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'world strip of a rod moving at 0.6c', fontsize=9)
+    f.tight_layout()
+    save('LCO-1-contraction')
+
+
+@fig('LCO-2-terrell')
+def lco_terrell():
+    f, axs = plt.subplots(1, 3, figsize=(9.0, 3.2), sharey=True)
+    for ax, beta in zip(axs, (0.0, 0.5, 0.9)):
+        g = np.sqrt(1 - beta ** 2)
+        # far-away camera looking along -y at a cube of side 1 moving along +x
+        front = g; side = beta
+        ax.add_patch(Rectangle((side, 0), front, 1, color=BLUE, alpha=0.6))
+        if beta > 0:
+            ax.add_patch(Rectangle((0, 0), side, 1, color=RED, alpha=0.5))
+        ax.text(side + front / 2, 0.5, f'front\n{front:.2f}', ha='center', va='center', fontsize=8)
+        if beta > 0:
+            ax.text(side / 2, 0.5, f'rear\n{side:.2f}', ha='center', va='center', fontsize=7)
+        ax.set_xlim(-0.1, 1.6); ax.set_ylim(-0.1, 1.3); ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(fr'$\beta={beta}$: image width {front + side:.2f}', fontsize=9)
+    f.suptitle('photograph of a unit cube passing a distant camera: rotated, not squashed', fontsize=9)
+    f.tight_layout()
+    save('LCO-2-terrell')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
