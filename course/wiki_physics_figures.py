@@ -6323,6 +6323,88 @@ def eds_enhancement():
     save('EDS-4-enhancement')
 
 
+@fig('EFX-1-tilt')
+def efx_tilt():
+    f, axs = plt.subplots(1, 2, figsize=(7.0, 3.1))
+    ax = axs[0]
+    for y in np.linspace(-1.2, 1.2, 9):
+        ax.annotate('', (1.6, y), (-1.6, y), arrowprops=dict(arrowstyle='->', color=BLUE, lw=0.8))
+    th = np.radians(35)
+    L = 1.0
+    p1 = np.array([-L * np.sin(th), -L * np.cos(th)]); p2 = -p1
+    ax.plot([p1[0], p2[0]], [p1[1], p2[1]], color=INK, lw=4)
+    nrm = np.array([np.cos(th), -np.sin(th)]) * 0.9
+    ax.annotate('', tuple(nrm), (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    ax.text(nrm[0] + 0.05, nrm[1] - 0.15, r'$\hat n$', color=RED, fontsize=10)
+    ax.text(0.25, -0.12, 'θ', fontsize=10)
+    ax.text(-1.55, 1.35, r'uniform $\mathbf{E}$', color=BLUE, fontsize=9)
+    ax.set_xlim(-1.7, 1.7); ax.set_ylim(-1.5, 1.6); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('surface of area A, tilted', fontsize=9)
+    t = np.linspace(0, 180, 300)
+    axs[1].plot(t, np.cos(np.radians(t)), color=BLUE, lw=2)
+    axs[1].axhline(0, color=GREY, lw=0.8)
+    for x, lab in [(0, 'max: E·A'), (90, 'zero: field\nparallel to surface'), (180, 'min: −E·A')]:
+        axs[1].plot(x, np.cos(np.radians(x)), 'o', color=RED)
+        axs[1].annotate(lab, (x, np.cos(np.radians(x))), xytext=(8 if x < 150 else -70, -18 if x != 90 else 12),
+                        textcoords='offset points', fontsize=7)
+    axs[1].set_xlabel('angle θ between E and the normal (deg)'); axs[1].set_ylabel(r'$\Phi_E / (EA) = \cos\theta$')
+    axs[1].set_title('flux through a flat surface', fontsize=9)
+    f.tight_layout()
+    save('EFX-1-tilt')
+
+
+@fig('EFX-2-gauss')
+def efx_gauss():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.5))
+    ang = np.linspace(0, 2 * np.pi, 17)[:-1]
+    for ax, title in zip(axs, ['charge inside: every line leaves once', 'charge outside: every line enters and leaves']):
+        q = np.array([0.0, 0.0]) if 'inside' in title else np.array([-1.9, 0.0])
+        for a in ang:
+            ax.plot([q[0], q[0] + 3 * np.cos(a)], [q[1], q[1] + 3 * np.sin(a)], color=BLUE, lw=0.8)
+        ax.plot(*q, 'o', color=RED, ms=8)
+        ax.text(q[0] - 0.15, q[1] - 0.35, '+q', color=RED, fontsize=9)
+        phi = np.linspace(0, 2 * np.pi, 400)
+        r = 1.2 + 0.35 * np.sin(3 * phi) + 0.15 * np.cos(5 * phi)
+        cx = 0.0 if 'inside' in title else 0.6
+        ax.fill(cx + r * np.cos(phi), r * np.sin(phi), color=ORANGE, alpha=0.15)
+        ax.plot(cx + r * np.cos(phi), r * np.sin(phi), color=ORANGE, lw=2)
+        ax.set_xlim(-2.6, 2.6); ax.set_ylim(-2.2, 2.2); ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(title, fontsize=9)
+    axs[0].text(-1.0, -2.1, r'$\oint \mathbf{E}\cdot d\mathbf{A} = q/\varepsilon_0$', fontsize=10)
+    axs[1].text(-0.3, -2.1, r'$\oint \mathbf{E}\cdot d\mathbf{A} = 0$', fontsize=10)
+    save('EFX-2-gauss')
+
+
+@fig('EFX-3-dipole-plane')
+def efx_dipole_plane():
+    x, y = np.meshgrid(np.linspace(-3, 3, 300), np.linspace(-2.5, 2.5, 250))
+    def field(qx, q):
+        dx, dy = x - qx, y
+        r3 = (dx ** 2 + dy ** 2) ** 1.5 + 1e-9
+        return q * dx / r3, q * dy / r3
+    ex1, ey1 = field(-1, 1); ex2, ey2 = field(1, -1)
+    ex, ey = ex1 + ex2, ey1 + ey2
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.3))
+    axs[0].streamplot(x, y, ex, ey, color=BLUE, density=1.2, linewidth=0.7, arrowsize=0.6)
+    axs[0].axvline(0, color=ORANGE, lw=3, alpha=0.6)
+    axs[0].plot(-1, 0, 'o', color=RED, ms=8); axs[0].plot(1, 0, 'o', color=INK, ms=8)
+    axs[0].text(-1.15, -0.45, '+q', color=RED); axs[0].text(0.9, -0.45, '−q')
+    axs[0].set_aspect('equal'); axs[0].axis('off')
+    axs[0].set_title('dipole: every line crosses the mid-plane', fontsize=9)
+    rho = np.linspace(0, 10, 400)
+    d = 1.0
+    cum = 1 - d / np.sqrt(rho ** 2 + d ** 2)
+    axs[1].plot(rho, cum, color=BLUE, lw=2, label='one charge, plane at distance d')
+    axs[1].plot(rho, 2 * cum, color=RED, lw=2, label='dipole, mid-plane')
+    axs[1].axhline(1, color=BLUE, ls=':', lw=1); axs[1].axhline(2, color=RED, ls=':', lw=1)
+    axs[1].set_xlabel('radius ρ/d of the disc in the plane')
+    axs[1].set_ylabel(r'flux through disc, units of $q/2\varepsilon_0$')
+    axs[1].set_title('flux through the plane: q/2ε₀ and q/ε₀', fontsize=9)
+    axs[1].legend(fontsize=7, loc='lower right')
+    f.tight_layout()
+    save('EFX-3-dipole-plane')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
