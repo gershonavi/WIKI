@@ -10815,6 +10815,82 @@ def ham_degeneracy():
     save('HAM-4-degeneracy')
 
 
+# ---------- Hamiltonian fluid mechanics ----------
+def _hfm_run(amp, T=0.9, N=400, L=4.0, c=1.0, dt=None, snaps=(0, 0.3, 0.6, 0.9)):
+    dx = L / N
+    x = (np.arange(N) + 0.5) * dx
+    rho = 1.0 + amp * np.exp(-((x - L / 2) / 0.12) ** 2)
+    phi = np.zeros(N)
+
+    def rhs(r, p):
+        u = (np.roll(p, -1) - p) / dx                 # u_{i+1/2}
+        rh = 0.5 * (r + np.roll(r, -1))               # rho_{i+1/2}
+        flux = rh * u
+        dr = (np.roll(flux, 1) - flux) / dx           # = dH/dphi_i / dx
+        dp = -(0.25 * (u ** 2 + np.roll(u, 1) ** 2) + c ** 2 * (np.log(r) + 1))
+        return dr, dp
+
+    def energy(r, p):
+        u = (np.roll(p, -1) - p) / dx
+        rh = 0.5 * (r + np.roll(r, -1))
+        return np.sum(0.5 * rh * u ** 2 + c ** 2 * r * np.log(r)) * dx
+
+    dt = dt or 0.25 * dx / c
+    out, E, ts, M = {}, [], [], []
+    t = 0.0
+    steps = int(round(T / dt))
+    for n in range(steps + 1):
+        for s in snaps:
+            if abs(t - s) < dt / 2 and s not in out:
+                out[s] = rho.copy()
+        if n % 5 == 0:
+            E.append(energy(rho, phi)); ts.append(t); M.append(np.sum(rho) * dx)
+        k1 = rhs(rho, phi)
+        k2 = rhs(rho + dt / 2 * k1[0], phi + dt / 2 * k1[1])
+        k3 = rhs(rho + dt / 2 * k2[0], phi + dt / 2 * k2[1])
+        k4 = rhs(rho + dt * k3[0], phi + dt * k3[1])
+        rho = rho + dt / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+        phi = phi + dt / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        t += dt
+    return x, out, np.array(ts), np.array(E), np.array(M)
+
+
+@fig('HFM-1-sound')
+def hfm_sound():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), sharey=False)
+    cols = [GREY, BLUE, GREEN, INK]
+    for ax, amp, ttl in ((axs[0], 0.02, 'small pulse: two sound waves at speed $c$'),
+                         (axs[1], 0.6, 'large pulse: the fronts steepen')):
+        x, out, *_ = _hfm_run(amp)
+        for (s, r), col in zip(sorted(out.items()), cols):
+            ax.plot(x, (r - 1) / amp, color=col, lw=1.6, label=f't = {s:.1f}')
+        if amp < 0.1:
+            for s in (0.3, 0.6, 0.9):
+                for sg in (-1, 1):
+                    ax.axvline(2 + sg * s, color=RED, lw=0.6, ls=':')
+            ax.text(2.95, 0.6, '$x=L/2\\pm ct$', color=RED, fontsize=7)
+        ax.set_xlabel('$x$'); ax.set_ylabel(r'$(\rho-\rho_0)/A$'); ax.set_xlim(0.6, 3.4)
+        ax.set_title(ttl, fontsize=9); ax.legend(fontsize=7, frameon=False, loc='upper right')
+    f.tight_layout()
+    save('HFM-1-sound')
+
+
+@fig('HFM-2-conservation')
+def hfm_conservation():
+    f, ax = plt.subplots(figsize=(6.6, 3.4))
+    for amp, col in ((0.02, BLUE), (0.6, INK)):
+        x, out, ts, E, M = _hfm_run(amp, T=0.9)
+        ax.semilogy(ts[1:], np.abs(E[1:] - E[0]) / abs(E[0]) + 1e-17, color=col, lw=1.6,
+                    label=f'energy $H$, A = {amp}')
+        ax.semilogy(ts[1:], np.abs(M[1:] - M[0]) / M[0] + 1e-17, color=col, lw=1, ls='--',
+                    label=f'mass, A = {amp}')
+    ax.set_xlabel('time'); ax.set_ylabel('relative change')
+    ax.set_ylim(1e-17, 1e-5)
+    ax.legend(fontsize=7, frameon=False, loc='upper left', ncol=2)
+    ax.set_title('the discretised Hamiltonian system conserves mass exactly and $H$ to RK4 accuracy', fontsize=8)
+    save('HFM-2-conservation')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
