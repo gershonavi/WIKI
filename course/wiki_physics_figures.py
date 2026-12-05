@@ -16501,6 +16501,67 @@ def pnu_count():
     save('PNU-3-counting')
 
 
+
+@fig('PST-1-counting')
+def pst_count():
+    f, axs = plt.subplots(1, 3, figsize=(9.6, 3.6))
+    configs = {
+        'Maxwell–Boltzmann (labelled A, B): 4': [('AB', ''), ('', 'AB'), ('A', 'B'), ('B', 'A')],
+        'Bose–Einstein (identical): 3': [('●●', ''), ('', '●●'), ('●', '●')],
+        'Fermi–Dirac (identical, one per state): 1': [('●', '●')],
+    }
+    for ax, (title, cfg) in zip(axs, configs.items()):
+        for r, (l, rr) in enumerate(cfg):
+            y = 3 - r
+            ax.add_patch(Rectangle((0, y), 1, 0.8, fc='#eef3fb', ec=BLUE)); ax.add_patch(Rectangle((1.2, y), 1, 0.8, fc='#eef3fb', ec=BLUE))
+            ax.text(0.5, y + 0.4, l, ha='center', va='center', fontsize=12, color=RED)
+            ax.text(1.7, y + 0.4, rr, ha='center', va='center', fontsize=12, color=RED)
+        ax.text(0.5, 4.0, 'state 1', ha='center', fontsize=8); ax.text(1.7, 4.0, 'state 2', ha='center', fontsize=8)
+        ax.set_xlim(-0.2, 2.4); ax.set_ylim(-0.3, 4.4); ax.axis('off'); ax.set_title(title, fontsize=8.5)
+    f.suptitle('two particles, two states: probability that both share a state = 1/2, 2/3, 0', fontsize=9.5)
+    f.tight_layout()
+    save('PST-1-counting')
+
+
+@fig('PST-2-occupation')
+def pst_occ():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    x = np.linspace(-4, 6, 500)
+    xb = x[x > 0.02]
+    a1.semilogy(xb, 1 / (np.exp(xb) - 1), color=BLUE, lw=2, label='Bose–Einstein  1/(eˣ − 1)')
+    a1.semilogy(x, np.exp(-x), color=GREY, lw=2, ls='--', label='Maxwell–Boltzmann  e⁻ˣ')
+    a1.semilogy(x, 1 / (np.exp(x) + 1), color=RED, lw=2, label='Fermi–Dirac  1/(eˣ + 1)')
+    a1.set_ylim(1e-3, 50); a1.set_xlabel(r'$x=(\varepsilon-\mu)/kT$'); a1.set_ylabel('mean occupation of a state')
+    a1.legend(fontsize=8); a1.set_title('the three distributions agree when occupation ≪ 1', fontsize=9)
+    E = np.linspace(0, 10, 400)
+    for T, c in ((0.01, INK), (300 / 81600 * 7.03, ORANGE), (0.5, RED), (1.5, GREEN)):
+        a2.plot(E, 1 / (np.exp((E - 7.03) / max(T, 1e-4)) + 1), color=c, lw=2, label=f'kT = {T:.3g} eV')
+    a2.axvline(7.03, color=GREY, ls=':'); a2.text(7.2, 0.9, r'$E_F$ = 7.0 eV (copper)', fontsize=8)
+    a2.set_xlabel('electron energy (eV)'); a2.set_ylabel('occupation'); a2.legend(fontsize=7.5, loc='lower left')
+    a2.set_title('electrons in copper: room temperature (orange) is almost T = 0', fontsize=9)
+    f.tight_layout()
+    save('PST-2-occupation')
+
+
+@fig('PST-3-degeneracy')
+def pst_deg():
+    f, ax = plt.subplots(figsize=(7.8, 3.2))
+    sysv = [('nitrogen, room air', 1.7e-7), ('helium gas, room', 3.2e-6), ('liquid ⁴He at 2.17 K', 4.5),
+            ('Rb gas at 100 nK (BEC)', 21), ('white dwarf electrons', 410), ('electrons in copper, 300 K', 6750)]
+    for i, (lab, v) in enumerate(sysv):
+        ax.plot(v, 0, 'o', color=RED if v > 1 else BLUE, ms=9)
+        ax.annotate(lab, (v, 0), xytext=(0, [20, 40, 40, -45, 20, -45][i]), textcoords='offset points', ha='center', fontsize=8,
+                    arrowprops=dict(arrowstyle='-', color=GREY))
+    ax.axvline(1, color=INK, ls='--'); ax.axvline(2.612, color=GREEN, ls=':')
+    ax.text(0.9, 0.06, 'classical ←', ha='right', fontsize=9, color=BLUE); ax.text(1.1, 0.06, '→ quantum', fontsize=9, color=RED)
+    ax.text(1.5e-2, -0.05, 'dotted line 2.612: Bose–Einstein condensation (ideal gas)', fontsize=7.5, color=GREEN)
+    ax.set_xscale('log'); ax.set_xlim(1e-8, 1e5); ax.set_ylim(-0.06, 0.08); ax.set_yticks([])
+    ax.set_xlabel(r'degeneracy parameter $n\lambda^3$ (particles per thermal de Broglie volume)')
+    ax.set_title('when does quantum statistics matter?', fontsize=9)
+    f.tight_layout()
+    save('PST-3-degeneracy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
