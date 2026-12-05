@@ -112,7 +112,7 @@
 - [x] Crystallization
 - [x] Crystallographic texture
 - [x] Cyclotron radiation
-- [ ] D-brane
+- [x] D-brane
 - [ ] Daylight
 - [ ] Decay product
 - [ ] Deformation (engineering)
