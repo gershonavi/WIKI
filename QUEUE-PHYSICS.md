@@ -175,7 +175,7 @@
 - [x] Gravitational energy
 - [x] Gravitational field
 - [x] Gravitational microlensing
-- [ ] Gravitational potential
+- [x] Gravitational potential
 - [ ] Gravitoelectromagnetism
 - [ ] Gravity of Earth
 - [ ] Ground state
