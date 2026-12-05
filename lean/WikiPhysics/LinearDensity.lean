@@ -52,6 +52,7 @@ theorem vibroscope (T μ L f : ℝ) (hμ : 0 < μ) (hL : 0 < L) (hf : f = Real.s
   left
   have hs : Real.sqrt (T / μ) ^ 2 = T / μ := Real.sq_sqrt (by positivity)
   subst hf
+  have hT0 : T ≠ 0 := hpos.ne'
   rw [div_pow, mul_pow, hs]
   field_simp
 
