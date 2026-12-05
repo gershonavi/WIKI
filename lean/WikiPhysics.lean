@@ -112,6 +112,7 @@ import WikiPhysics.HamiltonianFluid
 import WikiPhysics.HeatPumpCycle
 import WikiPhysics.HeliumAtom
 import WikiPhysics.HierarchyProblem
+import WikiPhysics.HighEnergyNuclear
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

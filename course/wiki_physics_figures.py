@@ -11247,6 +11247,100 @@ def hie_extra():
     save('HIE-3-extra')
 
 
+# ---------- High-energy nuclear physics ----------
+@fig('HEN-1-energies')
+def hen_energies():
+    mN = 0.9315
+    fixed = [('Bevalac / Dubna\n~1 GeV/n', 1985, 1.0 + mN), ('AGS Au+Au\n11 GeV/n', 1992, 11.7 + mN),
+             ('SPS Pb+Pb\n158 GeV/n', 1994, np.hypot(158, mN))]
+    coll = [('RHIC Au+Au', 2000, 130), ('RHIC Au+Au', 2001, 200), ('LHC Pb+Pb', 2010, 2760),
+            ('LHC Pb+Pb', 2015, 5020), ('LHC Pb+Pb', 2023, 5360)]
+    f, ax = plt.subplots(figsize=(7.6, 3.8))
+    for lab, yr, E in fixed:
+        s = np.sqrt(2 * mN ** 2 + 2 * mN * E)
+        ax.semilogy(yr, s, 's', color=BLUE, ms=7)
+        ax.text(yr + 0.6, s, lab + f'\n$\\sqrt{{s_{{NN}}}}$ = {s:.1f} GeV', fontsize=7, va='center')
+    offs = [(-0.8, 1.0, 'right'), (0.8, 1.0, 'left'), (-0.8, 1.0, 'right'), (-0.8, 1.7, 'right'), (0.0, 1.9, 'center')]
+    for (lab, yr, s), (dx, fy, ha) in zip(coll, offs):
+        ax.semilogy(yr, s, 'o', color=RED, ms=7)
+        ax.text(yr + dx, s * fy, f'{lab} {s / 1000 if s > 1000 else s:g}' + (' TeV' if s > 1000 else ' GeV'),
+                fontsize=7, ha=ha, va='center')
+    ax.semilogy([], [], 's', color=BLUE, label='fixed target: $\\sqrt{s}=\\sqrt{2m^2+2mE}$')
+    ax.semilogy([], [], 'o', color=RED, label='collider: $\\sqrt{s}=2E$')
+    ax.set_xlabel('year'); ax.set_ylabel(r'$\sqrt{s_{NN}}$ (GeV)'); ax.set_xlim(1982, 2027); ax.set_ylim(1, 3e4)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('centre-of-mass energy per nucleon pair in heavy-ion experiments', fontsize=9)
+    save('HEN-1-energies')
+
+
+def _hen_glauber(nev=400, A=208, R=6.62, a=0.546, sig_mb=67.6, seed=5):
+    rng = np.random.default_rng(seed)
+    d2max = sig_mb * 0.1 / np.pi   # fm^2 (1 mb = 0.1 fm^2)
+
+    def nucleus():
+        out = []
+        while len(out) < A:
+            r = rng.random(4 * A) * 3 * R
+            keep = rng.random(4 * A) < r ** 2 / (1 + np.exp((r - R) / a)) / (3 * R) ** 2
+            out.extend(r[keep].tolist())
+        r = np.array(out[:A])
+        ct = rng.uniform(-1, 1, A); ph = rng.uniform(0, 2 * np.pi, A); st = np.sqrt(1 - ct ** 2)
+        return np.c_[r * st * np.cos(ph), r * st * np.sin(ph)]
+    bs = np.linspace(0, 18, 19)
+    Np, Nc = [], []
+    for b in bs:
+        npart, ncoll = [], []
+        for _ in range(nev // 4):
+            P = nucleus() + [b / 2, 0]; T = nucleus() - [b / 2, 0]
+            d2 = ((P[:, None, :] - T[None, :, :]) ** 2).sum(-1)
+            hit = d2 < d2max
+            ncoll.append(hit.sum()); npart.append(hit.any(1).sum() + hit.any(0).sum())
+        Np.append(np.mean(npart)); Nc.append(np.mean(ncoll))
+    return bs, np.array(Np), np.array(Nc)
+
+
+@fig('HEN-2-glauber')
+def hen_glauber():
+    bs, Np, Nc = _hen_glauber()
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw=dict(width_ratios=[1.3, 1]))
+    ax = axs[0]
+    ax.plot(bs, Np, 'o-', color=BLUE, lw=1.6, label='participants $N_{part}$')
+    ax.plot(bs, Nc, 's-', color=RED, lw=1.6, label='binary collisions $N_{coll}$')
+    ax.axhline(416, color=GREY, lw=0.8, ls=':'); ax.text(13, 430, '2 x 208 = 416', fontsize=7, color=GREY)
+    ax.set_xlabel('impact parameter $b$ (fm)'); ax.set_ylabel('number'); ax.set_xlim(0, 18)
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('Glauber Monte Carlo, Pb+Pb, $\\sigma_{NN}$ = 68 mb', fontsize=9)
+    ax = axs[1]
+    for x0, col in ((-0.6, BLUE), (0.6, RED)):
+        ax.add_patch(Rectangle((x0 - 0.04, -1), 0.08, 2, color=col, alpha=0.7))
+    arrow(ax, (-1.1, 0), (-0.75, 0), c=BLUE, lw=2); arrow(ax, (1.1, 0), (0.75, 0), c=RED, lw=2)
+    ax.add_patch(Circle((-2.0, 1.3), 0.35, fc='none', ec=GREY)); ax.text(-1.55, 1.25, 'at rest', fontsize=7)
+    ax.text(0, -1.35, 'Lorentz contraction $\\gamma\\approx2900$ at the LHC:\n14 fm $\\to$ 0.005 fm', ha='center', fontsize=7)
+    ax.set_xlim(-2.6, 2.6); ax.set_ylim(-1.8, 1.8); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('two "pancakes" of nuclear matter', fontsize=9)
+    f.tight_layout()
+    save('HEN-2-glauber')
+
+
+@fig('HEN-3-temperature')
+def hen_temperature():
+    kB = 8.617333e-11   # MeV/K
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    items = [('centre of the Sun', 1.57e7), ('hottest fusion plasma (JT-60, ~5e8 K)', 5.2e8),
+             ('QCD crossover, 155 MeV', 155 / kB), ('RHIC direct photons, 221 MeV', 221 / kB),
+             ('ALICE direct photons, 297 MeV', 297 / kB)]
+    for k, (lab, T) in enumerate(items):
+        ax.barh(k, np.log10(T), color=[GREY, GREY, GREEN, BLUE, RED][k])
+        ax.text(np.log10(T) + (0.4 if k == 4 else 0.1), k + (0.3 if k == 4 else 0), f'{T:.2g} K', va='center', fontsize=8)
+    ax.errorbar(np.log10(297 / kB), 4, xerr=[[np.log10(297 / kB) - np.log10(254 / kB)], [np.log10(340 / kB) - np.log10(297 / kB)]],
+                fmt='none', color=INK, capsize=3)
+    ax.axvline(np.log10(5.5e12), color=INK, lw=1, ls='--'); ax.text(np.log10(5.5e12) + 0.05, 0.5, '"5.5 trillion K"\n(press reports)', fontsize=7)
+    ax.set_yticks(range(len(items))); ax.set_yticklabels([i[0] for i in items], fontsize=8)
+    ax.set_xlabel(r'$\log_{10}(T/\mathrm{K})$'); ax.set_xlim(6, 13.5)
+    ax.set_title('temperatures: the measured photon slopes (inverse-slope temperatures)', fontsize=9)
+    save('HEN-3-temperature')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
