@@ -52,22 +52,13 @@ theorem f1T_bounds : (27.99 : ℝ) < f1T ∧ f1T < 28.00 := by
   · rw [div_lt_iff₀ (by norm_num), div_lt_iff₀ hd]; nlinarith
 
 /-- Lorentz factor at the tritium endpoint and the shifted frequency (GHz). -/
-theorem endpoint_ratio : (0.0363 : ℝ) < 18.574 / 510.99895 ∧ 18.574 / 510.99895 < 0.0364 := by
-  constructor
-  · rw [lt_div_iff₀ (by norm_num)]; norm_num
-  · rw [div_lt_iff₀ (by norm_num)]; norm_num
-
-theorem endpoint_gamma : (1.0363 : ℝ) < 1 + 18.574 / 510.99895 ∧ 1 + 18.574 / 510.99895 < 1.0364 := by
-  obtain ⟨h1, h2⟩ := endpoint_ratio
-  constructor <;> linarith
+theorem endpoint_gamma : (1.0363 : ℝ) < 1 + 18.574 / 510.99895 ∧
+    (1 + 18.574 / 510.99895 : ℝ) < 1.0364 := by
+  constructor <;> norm_num
 
 theorem endpoint_frequency : (27.00 : ℝ) < 27.99249 / (1 + 18.574 / 510.99895) ∧
-    27.99249 / (1 + 18.574 / 510.99895) < 27.02 := by
-  obtain ⟨h1, h2⟩ := endpoint_ratio
-  have hpos : (0 : ℝ) < 1 + 18.574 / 510.99895 := by linarith
-  constructor
-  · rw [lt_div_iff₀ hpos]; nlinarith
-  · rw [div_lt_iff₀ hpos]; nlinarith
+    (27.99249 / (1 + 18.574 / 510.99895) : ℝ) < 27.02 := by
+  constructor <;> norm_num
 
 /-- Cooling time at 1 T (s): `3π ε₀ m³ c³/e⁴` with `ε₀ = 8.8541878e-12`, `m = 9.1093837e-31`. -/
 theorem cooling_time :
