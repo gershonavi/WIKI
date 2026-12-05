@@ -7968,6 +7968,79 @@ def fml_volta():
     save('FML-4-volta')
 
 
+@fig('FSF-1-harrison')
+def fsf_harrison():
+    f, axs = plt.subplots(1, 3, figsize=(7.6, 2.8))
+    th = np.linspace(0, 2 * np.pi, 400)
+    for ax, Z in zip(axs, [1, 2, 3]):
+        kF = np.sqrt(Z / (2 * np.pi)) * 2 * np.pi
+        for m in range(-2, 3):
+            for n in range(-2, 3):
+                ax.plot(kF * np.cos(th) + 2 * np.pi * m, kF * np.sin(th) + 2 * np.pi * n, color=GREY, lw=0.4, alpha=0.6)
+        ax.plot(kF * np.cos(th), kF * np.sin(th), color=BLUE, lw=2)
+        ax.add_patch(plt.Rectangle((-np.pi, -np.pi), 2 * np.pi, 2 * np.pi, fill=False, color=RED, lw=1.5))
+        ax.add_patch(plt.Polygon([[2 * np.pi, 0], [0, 2 * np.pi], [-2 * np.pi, 0], [0, -2 * np.pi]], fill=False, color=ORANGE, lw=1, ls='--'))
+        ax.set_xlim(-7, 7); ax.set_ylim(-7, 7); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f'valence {Z}: k_F = {kF / np.pi:.2f} π/a', fontsize=8)
+    f.suptitle('free-electron Fermi circles in a square lattice: 1st zone (red), 2nd-zone boundary (orange dashed)', fontsize=8)
+    f.tight_layout()
+    save('FSF-1-harrison')
+
+
+@fig('FSF-2-occupation')
+def fsf_occupation():
+    k = np.linspace(0, 1.6, 500)
+    EF = 7.0; kB = 8.617333e-5
+    f, ax = plt.subplots(figsize=(6.0, 3.0))
+    for T, col in [(0, INK), (300, BLUE), (3000, ORANGE), (20000, RED)]:
+        E = EF * k ** 2
+        if T == 0:
+            n = (E < EF).astype(float)
+        else:
+            n = 1 / (np.exp((E - EF) / (kB * T)) + 1)
+        ax.plot(k, n, color=col, lw=1.8, label=f'T = {T} K')
+    ax.axvline(1, color=GREY, ls=':', lw=1)
+    ax.set_xlabel('|k| / k_F'); ax.set_ylabel('occupation ⟨n_k⟩'); ax.legend(fontsize=7, frameon=False)
+    ax.set_title('free electrons with E_F = 7 eV (copper): the surface stays sharp until T ≳ 10⁴ K', fontsize=8)
+    save('FSF-2-occupation')
+
+
+@fig('FSF-3-dhva')
+def fsf_dhva():
+    Fb, Fn = 5.9e4, 2.2e3
+    invB = np.linspace(1 / 10.0, 1 / 6.0, 400000)
+    M = 0.25 * np.sin(2 * np.pi * Fn * invB) + np.sin(2 * np.pi * Fb * invB) * 0.6
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.0))
+    w = invB < 0.1 + 0.0015
+    axs[0].plot(invB[w], M[w], color=BLUE, lw=0.6)
+    axs[0].set_xlabel('1/B (1/T), near B = 10 T'); axs[0].set_ylabel('magnetization (arb.)')
+    axs[0].set_title('dHvA in copper, field along ⟨111⟩: neck + belly', fontsize=8)
+    ff = np.fft.rfftfreq(len(invB), invB[1] - invB[0]); A = np.abs(np.fft.rfft(M * np.hanning(len(M))))
+    axs[1].plot(ff / 1000, A / A.max(), color=RED, lw=1.2)
+    axs[1].set_xlim(0, 70); axs[1].set_xlabel('dHvA frequency F (kT)'); axs[1].set_ylabel('Fourier amplitude')
+    axs[1].text(2.5, 0.6, 'neck\n2.2 kT', fontsize=7); axs[1].text(52, 0.9, 'belly\n59 kT', fontsize=7)
+    axs[1].set_title('Onsager: F = ħA/(2πe) gives the extremal areas', fontsize=8)
+    f.tight_layout()
+    save('FSF-3-dhva')
+
+
+@fig('FSF-4-lindhard')
+def fsf_lindhard():
+    x = np.linspace(0.01, 2.5, 800)
+    chi3 = 0.5 + (1 - x ** 2) / (4 * x) * np.log(np.abs((1 + x) / (1 - x + 1e-12)))
+    chi2 = np.where(x < 1, 1, 1 - np.sqrt(np.clip(1 - 1 / x ** 2, 0, 1)))
+    chi1 = np.log(np.abs((1 + x) / (1 - x + 1e-12))) / (2 * x)
+    f, ax = plt.subplots(figsize=(6.2, 3.4))
+    ax.plot(x, chi1, color=RED, lw=1.8, label='1D: diverges at 2k_F (perfect nesting)')
+    ax.plot(x, chi2, color=ORANGE, lw=1.8, label='2D: kink at 2k_F')
+    ax.plot(x, chi3, color=BLUE, lw=1.8, label='3D: smooth, infinite slope at 2k_F')
+    ax.axvline(1, color=GREY, ls=':', lw=1)
+    ax.set_ylim(0, 3); ax.set_xlabel('q / 2k_F'); ax.set_ylabel('χ(q) / χ(0)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('Lindhard response: the Fermi surface shapes instabilities (Peierls, CDW/SDW)', fontsize=8)
+    save('FSF-4-lindhard')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

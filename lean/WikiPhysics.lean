@@ -77,6 +77,7 @@ import WikiPhysics.FallingBody
 import WikiPhysics.EquilibriumThermo
 import WikiPhysics.Equipotential
 import WikiPhysics.FermiLevel
+import WikiPhysics.FermiSurface
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
