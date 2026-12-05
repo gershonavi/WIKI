@@ -139,7 +139,7 @@
 - [x] Energy density
 - [x] Ensemble interpretation
 - [x] Entropy (classical thermodynamics)
-- [ ] Entropy (energy dispersal)
+- [x] Entropy (energy dispersal)
 - [ ] Entropy (order and disorder)
 - [ ] Entropy (statistical thermodynamics)
 - [ ] Entropy as an arrow of time
