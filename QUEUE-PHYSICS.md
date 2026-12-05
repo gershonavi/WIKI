@@ -219,7 +219,7 @@
 - [x] Magnetic flux quantum
 - [x] Magnetic resonance
 - [x] Magnetic semiconductor
-- [ ] Magnetic structure
+- [x] Magnetic structure
 - [ ] Magnitude (astronomy)
 - [ ] Mathematics of general relativity
 - [ ] Maxwell–Boltzmann statistics
