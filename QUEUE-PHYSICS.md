@@ -140,7 +140,7 @@
 - [x] Ensemble interpretation
 - [x] Entropy (classical thermodynamics)
 - [x] Entropy (energy dispersal)
-- [ ] Entropy (order and disorder)
+- [x] Entropy (order and disorder)
 - [ ] Entropy (statistical thermodynamics)
 - [ ] Entropy as an arrow of time
 - [ ] Entropy of mixing
