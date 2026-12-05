@@ -8730,6 +8730,82 @@ def fcm_history():
     save('FCM-3-history')
 
 
+
+@fig('FMO-1-hyperbola')
+def fmo_hyperbola():
+    f, ax = plt.subplots(figsize=(5.8, 3.6))
+    pp = np.linspace(-3, 3, 300)
+    for m, col in [(1.0, BLUE), (2.0, ORANGE)]:
+        ax.plot(pp, np.sqrt(pp ** 2 + m ** 2), color=col, lw=2, label=f'mass shell E² = (pc)² + (mc²)², mc² = {m:g}')
+    ax.plot(pp, np.abs(pp), color=RED, lw=1.5, ls='--', label='light cone: massless particles, E = |p|c')
+    for b in [0, 0.6, 0.8, 0.9]:
+        g = 1 / np.sqrt(1 - b ** 2)
+        ax.plot(g * b, g, 'o', color=INK, ms=4)
+        ax.text(g * b + 0.08, g - 0.12, f'v = {b}c', fontsize=7)
+    ax.set_xlim(-3, 3); ax.set_ylim(0, 3.5)
+    ax.set_xlabel('pc'); ax.set_ylabel('E')
+    ax.legend(fontsize=7, frameon=False, loc='upper center')
+    ax.set_title('every boost moves the four-momentum along its mass hyperbola', fontsize=8)
+    save('FMO-1-hyperbola')
+
+
+@fig('FMO-2-invmass')
+def fmo_invmass():
+    rng = np.random.default_rng(2)
+    MZ, GZ = 91.19, 2.50
+    n_sig = 60000
+    m_sig = MZ + GZ / 2 * np.tan(np.pi * (rng.random(n_sig) - 0.5))
+    m_sig = m_sig + rng.normal(0, 1.5, n_sig)
+    m_bkg = 60 + rng.exponential(25, 30000)
+    m_all = np.concatenate([m_sig, m_bkg])
+    f, ax = plt.subplots(figsize=(6.2, 3.1))
+    ax.hist(m_all, bins=120, range=(60, 120), color=BLUE, alpha=0.75, label='all muon pairs (simulated)')
+    ax.hist(m_bkg, bins=120, range=(60, 120), color=GREY, alpha=0.6, label='pairs not from a Z (background)')
+    ax.axvline(MZ, color=RED, ls='--', lw=1)
+    ax.text(MZ + 1, ax.get_ylim()[1] * 0.85, 'M = 91.19 GeV/c²', fontsize=7, color=RED)
+    ax.set_xlabel('invariant mass √((E₁+E₂)² − |p₁+p₂|²c²) / c² (GeV/c²)'); ax.set_ylabel('pairs per 0.5 GeV')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('reconstructing a decayed particle: a bump in the invariant-mass spectrum', fontsize=8)
+    save('FMO-2-invmass')
+
+
+@fig('FMO-3-compton')
+def fmo_compton():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    th = np.linspace(0, np.pi, 300)
+    lc = 2.426
+    axs[0].plot(np.degrees(th), lc * (1 - np.cos(th)), color=BLUE, lw=2)
+    axs[0].set_xlabel('scattering angle θ (deg)'); axs[0].set_ylabel('Δλ (pm)')
+    axs[0].set_title('Compton shift Δλ = (h/m_e c)(1 − cos θ)', fontsize=8)
+    for E0, col in [(662.0, RED), (100.0, ORANGE), (1332.0, GREEN)]:
+        E1 = E0 / (1 + E0 / 511.0 * (1 - np.cos(th)))
+        axs[1].plot(np.degrees(th), E1, color=col, lw=2, label=f'E = {E0:g} keV')
+    axs[1].text(92, 700, 'Cs-137 (662 keV) at 180°: 184 keV;\nelectron gets up to 478 keV\n(the Compton edge)', fontsize=7, color=RED)
+    axs[1].set_xlabel('scattering angle θ (deg)'); axs[1].set_ylabel("scattered photon energy (keV)")
+    axs[1].legend(fontsize=7, frameon=False, loc='upper right', bbox_to_anchor=(1.0, 1.0))
+    axs[1].set_ylim(0, 1700)
+    axs[1].set_title('energy after scattering off a free electron', fontsize=8)
+    f.tight_layout()
+    save('FMO-3-compton')
+
+
+@fig('FMO-4-threshold')
+def fmo_threshold():
+    mp = 0.938
+    M = np.linspace(2, 1000, 400)
+    fixed = (M ** 2 - 2 * mp ** 2) / (2 * mp)
+    coll = M / 2
+    f, ax = plt.subplots(figsize=(6.0, 3.1))
+    ax.loglog(M, fixed, color=RED, lw=2, label='proton beam on a proton at rest')
+    ax.loglog(M, coll, color=BLUE, lw=2, label='two equal colliding proton beams (each)')
+    ax.plot(4 * mp, 7 * mp, 'o', color=INK, ms=4)
+    ax.text(2.2, 40, 'antiproton production:\nE = 7 m_p c² (6.6 GeV total,\n5.6 GeV kinetic)', fontsize=7)
+    ax.set_xlabel('total final-state mass (GeV/c²)'); ax.set_ylabel('beam energy needed (GeV)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('threshold from the invariant mass: why we build colliders', fontsize=8)
+    save('FMO-4-threshold')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
