@@ -37,7 +37,7 @@ theorem f_inverse (R₁ R₂ r' : ℝ) (h : R₂ - R₁ ≠ 0) (h2 : R₂ ≠ 0)
 theorem eps_radial (R₁ R₂ r' : ℝ) (h : R₂ - R₁ ≠ 0) (h2 : R₂ ≠ 0) (hr : r' ≠ 0) :
     (R₂ - R₁) / R₂ * ((r' - R₁) * R₂ / (R₂ - R₁)) ^ 2 / r' ^ 2
       = R₂ / (R₂ - R₁) * ((r' - R₁) / r') ^ 2 := by
-  field_simp; ring
+  field_simp
 
 /-- Tangential components: 1/f' = R₂/(R₂ − R₁). -/
 theorem eps_tangential (R₁ R₂ : ℝ) (h : R₂ - R₁ ≠ 0) (h2 : R₂ ≠ 0) :
