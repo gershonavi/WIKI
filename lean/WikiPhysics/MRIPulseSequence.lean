@@ -63,8 +63,8 @@ axiom gamma_shielded_bar : (pm 42.57638474 0.00000046).mem gamma_shielded
 theorem bare_proton_excluded : ¬ (pm 42.57638474 0.00000046).mem 42.57747852 := by
   unfold Bar.mem pm; norm_num
 
-theorem shielding_ppm : 25 < (42.57747852 - 42.57638474) / 42.57747852 * 1e6 ∧
-    (42.57747852 - 42.57638474) / 42.57747852 * 1e6 < 26 := by
+theorem shielding_ppm : (25e-6 : ℝ) * 42.57747852 < 42.57747852 - 42.57638474 ∧
+    (42.57747852 : ℝ) - 42.57638474 < 26e-6 * 42.57747852 := by
   constructor <;> norm_num
 
 end WikiPhysics.MRIPulseSequence
