@@ -190,7 +190,7 @@
 - [x] Hydrogen ion
 - [x] Hydrogen spectral series
 - [x] Hydrogen-alpha
-- [ ] Illuminance
+- [x] Illuminance
 - [ ] Impact (mechanics)
 - [ ] Inelastic scattering
 - [ ] Infinitesimal rotation matrix
