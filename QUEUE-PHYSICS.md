@@ -118,7 +118,7 @@
 - [=] Deformation (engineering) — מכוסה בוויקיפדיה העברית: מעוות
 - [x] Diffuse sky radiation
 - [x] Diffusion equation
-- [ ] Discovery of nuclear fission
+- [x] Discovery of nuclear fission
 - [ ] Dispersion (water waves)
 - [ ] Dispersive prism
 - [ ] Distance modulus
