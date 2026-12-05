@@ -90,6 +90,7 @@ import WikiPhysics.FunctionalIntegration
 import WikiPhysics.FundamentalThermodynamicRelation
 import WikiPhysics.FusionPower
 import WikiPhysics.GasLaws
+import WikiPhysics.GeneralCovariance
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

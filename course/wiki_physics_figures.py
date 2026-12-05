@@ -9295,6 +9295,79 @@ def gsl_vdw():
     save('GSL-4-vdw')
 
 
+
+# ===================================================================== General covariance
+@fig('GCV-1-polar')
+def gcv_polar():
+    t = np.linspace(-3, 3, 400)
+    x, y = t, 0 * t + 1.0
+    r, th = np.hypot(x, y), np.arctan2(y, x)
+    f, axs = plt.subplots(1, 3, figsize=(9.6, 3.0))
+    axs[0].plot(x, y, color=BLUE, lw=2)
+    for tt in (-2, 0, 2):
+        axs[0].plot(tt, 1, 'o', color=RED, ms=4)
+    axs[0].plot(0, 0, '+', color=INK)
+    axs[0].set_xlim(-3.2, 3.2); axs[0].set_ylim(-0.5, 2); axs[0].set_aspect('equal')
+    axs[0].set_title('free particle: ẍ = ÿ = 0', fontsize=9); axs[0].set_xlabel('x'); axs[0].set_ylabel('y')
+    axs[1].plot(t, r, color=GREEN, lw=2, label='r(t)')
+    axs[1].plot(t, th, color=ORANGE, lw=2, label='θ(t)')
+    axs[1].set_xlabel('t'); axs[1].legend(fontsize=8, frameon=False)
+    axs[1].set_title('same motion in polar coordinates', fontsize=9)
+    rd = np.gradient(r, t); rdd = np.gradient(rd, t); thd = np.gradient(th, t)
+    axs[2].plot(t, rdd, color=GREEN, lw=2, label='r̈  (≠ 0)')
+    axs[2].plot(t, r * thd ** 2, color=RED, lw=1.5, ls='--', label='r θ̇²')
+    axs[2].plot(t, rdd - r * thd ** 2, color=INK, lw=1, label='r̈ − r θ̇²  (= 0)')
+    axs[2].set_xlabel('t'); axs[2].legend(fontsize=7, frameon=False)
+    axs[2].set_title('naive "r̈ = 0" fails; covariant form holds', fontsize=9)
+    f.tight_layout()
+    save('GCV-1-polar')
+
+
+@fig('GCV-2-basis')
+def gcv_basis():
+    ax = blank(5.0, 4.4)
+    for rr in (0.5, 1.0, 1.5, 2.0):
+        ax.add_patch(Circle((0, 0), rr, fill=False, ec=GREY, lw=0.7))
+    for a in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+        ax.plot([0, 2.1 * np.cos(a)], [0, 2.1 * np.sin(a)], color=GREY, lw=0.7)
+    for (rr, a) in [(1.0, 0.3), (1.5, 1.9)]:
+        P = np.array([rr * np.cos(a), rr * np.sin(a)])
+        er = np.array([np.cos(a), np.sin(a)]) * 0.45
+        eth = np.array([-np.sin(a), np.cos(a)]) * rr * 0.45
+        arrow(ax, P, P + er, c=BLUE, lw=2)
+        arrow(ax, P, P + eth, c=RED, lw=2)
+        ax.plot(*P, 'o', color=INK, ms=3)
+        ax.text(*(P + er * 1.15), 'e_r', color=BLUE, fontsize=9)
+        ax.text(*(P + eth * 1.1), 'e_θ', color=RED, fontsize=9)
+    ax.text(-2.2, -2.45, 'e_r keeps unit length but turns; e_θ = r × (unit vector) grows with r.\n'
+            'Hence ∂e_r/∂θ = e_θ / r,  ∂e_θ/∂θ = −r e_r: the Christoffel symbols.', fontsize=8)
+    ax.set_xlim(-2.3, 2.3); ax.set_ylim(-2.6, 2.3)
+    save('GCV-2-basis')
+
+
+@fig('GCV-3-hole')
+def gcv_hole():
+    f, axs = plt.subplots(1, 2, figsize=(8.0, 3.6))
+    u = np.linspace(-2, 2, 9)
+    def warp(X, Y):
+        b = np.exp(-(X ** 2 + Y ** 2) / 0.5)
+        return X + 0.35 * b * Y, Y - 0.35 * b * X
+    s = np.linspace(-2, 2, 200)
+    for k, ax in enumerate(axs):
+        for c0 in u:
+            X, Y = s, 0 * s + c0
+            if k: X, Y = warp(X, Y)
+            ax.plot(X, Y, color=BLUE, lw=0.9)
+            X, Y = 0 * s + c0, s
+            if k: X, Y = warp(X, Y)
+            ax.plot(X, Y, color=BLUE, lw=0.9)
+        ax.add_patch(Circle((0, 0), 1.0, fill=True, fc=ORANGE, alpha=0.12, ec=ORANGE, lw=1.5, ls='--'))
+        ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(['solution g', 'φ*g: same outside the hole, different inside'][k], fontsize=9)
+        ax.text(0.65, -1.25, 'hole', color=ORANGE, fontsize=9)
+    save('GCV-3-hole')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
