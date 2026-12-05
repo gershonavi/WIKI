@@ -12449,6 +12449,78 @@ def lsa_susyqm():
     f.tight_layout()
     save('LSA-2-susyqm')
 
+@fig('LDP-1-extraction')
+def ldp_extraction():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    n = 3.5
+    tc = np.arcsin(1 / n)
+    ax.add_patch(Rectangle((-3, -2), 6, 2, color=BLUE, alpha=0.15))
+    ax.axhline(0, color=INK, lw=1)
+    ax.plot(0, -1.2, 'o', color=RED, ms=6)
+    for th in np.linspace(-np.pi / 2 + 0.05, np.pi / 2 - 0.05, 25):
+        x = 1.2 * np.tan(th)
+        if abs(x) > 3:
+            continue
+        esc = abs(th) < tc
+        ax.plot([0, x], [-1.2, 0], color=RED if esc else GREY, lw=1 if esc else 0.6)
+        if esc:
+            th_out = np.arcsin(n * np.sin(th))
+            ax.plot([x, x + 1.5 * np.sin(th_out)], [0, 1.5 * np.cos(th_out)], color=RED, lw=1)
+        else:
+            ax.plot([x, 2 * x], [0, -1.2], color=GREY, lw=0.6, ls=':')
+    ax.text(-2.9, -1.9, f'GaAs, n = {n}: critical angle {np.degrees(tc):.1f}°', fontsize=8)
+    ax.text(-2.9, 1.3, 'air', fontsize=8)
+    ax.set_xlim(-3, 3); ax.set_ylim(-2, 1.7); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('escape cone: only red rays leave the top face', fontsize=9)
+    ax = axs[1]
+    nn = np.linspace(1.6, 4.0, 300)
+    f_air = (1 - np.sqrt(1 - 1 / nn ** 2)) / 2 * 4 * nn / (nn + 1) ** 2
+    ne = 1.5
+    f_epo = (1 - np.sqrt(1 - (ne / nn) ** 2)) / 2 * 4 * nn * ne / (nn + ne) ** 2
+    ax.plot(nn, 100 * f_air, color=INK, lw=2, label='flat face into air (with Fresnel loss)')
+    ax.plot(nn, 100 * f_epo, color=BLUE, lw=2, label='into an epoxy dome, n = 1.5')
+    for name, v in (('GaN', 2.45), ('GaP', 3.3), ('GaAs', 3.5), ('Si', 3.96)):
+        ax.axvline(v, color=GREY, lw=0.6, ls=':'); ax.text(v, 0.3, name, fontsize=7, ha='center')
+    ax.set_xlabel('refractive index of the chip'); ax.set_ylabel('fraction of the light leaving one face (%)')
+    ax.set_ylim(0, 10); ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('light extraction through one flat face', fontsize=9)
+    f.tight_layout()
+    save('LDP-1-extraction')
+
+
+@fig('LDP-2-droop')
+def ldp_droop():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    A, B, C = 1e7, 1e-11, 1e-30
+    nc = np.logspace(16, 20.5, 400)
+    eta = B * nc ** 2 / (A * nc + B * nc ** 2 + C * nc ** 3)
+    J = 1.602e-19 * 3e-7 * (A * nc + B * nc ** 2 + C * nc ** 3)
+    ax.semilogx(J, eta, color=INK, lw=2)
+    npk = np.sqrt(A / C); i = np.argmin(abs(nc - npk))
+    ax.plot(J[i], eta[i], 'o', color=RED)
+    ax.text(J[i] * 1.5, eta[i], f'peak {eta[i]:.2f} at n = (A/C)$^{{1/2}}$', fontsize=8, color=RED, va='center')
+    ax.set_xlabel(r'current density (A/cm$^2$), 3 nm active layer'); ax.set_ylabel('internal quantum efficiency')
+    ax.set_ylim(0, 1)
+    ax.set_title(r'ABC model: $\eta=Bn^2/(An+Bn^2+Cn^3)$', fontsize=9)
+    ax = axs[1]
+    lam = np.linspace(360, 830, 400)
+    V = np.exp(-0.5 * ((lam - 555) / 42) ** 2)
+    ax.plot(lam, 683 * V, color=GREEN, lw=2, label=r'683 lm/W $\times V(\lambda)$ (approx.)')
+    ax.set_xlabel('wavelength (nm)'); ax.set_ylabel('lm per optical watt')
+    ax2 = ax.twinx()
+    mats = (('GaAs', 1.42), ('AlGaAs', 1.8), ('GaP', 2.26), ('InGaN green', 2.4), ('InGaN blue', 2.7), ('GaN', 3.4))
+    for k, (nm, Eg) in enumerate(mats):
+        l = 1239.84 / Eg
+        if l <= 830:
+            ax2.plot(l, Eg, 's', color=RED, ms=5); ax2.text(l + 8, Eg, nm, fontsize=7, va='center')
+    ax2.set_ylabel('band gap (eV)', color=RED); ax2.set_ylim(1.4, 3.6)
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(r'$\lambda=hc/E_g=1239.8\,$nm$\,/E_g$[eV]', fontsize=9)
+    f.tight_layout()
+    save('LDP-2-droop')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

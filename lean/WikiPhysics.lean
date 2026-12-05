@@ -130,6 +130,7 @@ import WikiPhysics.JosephsonJunction
 import WikiPhysics.LengthContraction
 import WikiPhysics.LieAlgebraExtension
 import WikiPhysics.LieSuperalgebra
+import WikiPhysics.LEDPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
