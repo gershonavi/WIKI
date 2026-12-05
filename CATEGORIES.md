@@ -141,6 +141,7 @@
 * [אנליזה נומרית](categories/%D7%90%D7%A0%D7%9C%D7%99%D7%96%D7%94%20%D7%A0%D7%95%D7%9E%D7%A8%D7%99%D7%AA.md) (1)
 * [אנליזה פונקציונלית](categories/%D7%90%D7%A0%D7%9C%D7%99%D7%96%D7%94%20%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%A0%D7%9C%D7%99%D7%AA.md) (1)
 * [אנליזת פורייה](categories/%D7%90%D7%A0%D7%9C%D7%99%D7%96%D7%AA%20%D7%A4%D7%95%D7%A8%D7%99%D7%99%D7%94.md) (1)
+* [אנרגיה ואיכות הסביבה](categories/%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94%20%D7%95%D7%90%D7%99%D7%9B%D7%95%D7%AA%20%D7%94%D7%A1%D7%91%D7%99%D7%91%D7%94.md) (1)
 * [אקולוגיה](categories/%D7%90%D7%A7%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94.md) (1)
 * [אקוסטיקה](categories/%D7%90%D7%A7%D7%95%D7%A1%D7%98%D7%99%D7%A7%D7%94.md) (1)
 * [בעיות לא כריעות](categories/%D7%91%D7%A2%D7%99%D7%95%D7%AA%20%D7%9C%D7%90%20%D7%9B%D7%A8%D7%99%D7%A2%D7%95%D7%AA.md) (1)
@@ -204,7 +205,7 @@
 * [תמורות](categories/%D7%AA%D7%9E%D7%95%D7%A8%D7%95%D7%AA.md) (1)
 * [תקשורת מדעית](categories/%D7%AA%D7%A7%D7%A9%D7%95%D7%A8%D7%AA%20%D7%9E%D7%93%D7%A2%D7%99%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (1707)
+## כל הערכים לפי סדר האלף-בית (1708)
 
 
 ### א
@@ -654,6 +655,7 @@
 * [השערת שולץ](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A9%D7%95%D7%9C%D7%A5.md) – Scholz conjecture · בקורס: [שיעור 3](course/03-%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%99%D7%9D.md)
 * [השערת שנואל](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A9%D7%A0%D7%95%D7%90%D7%9C.md) – Schanuel's conjecture · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [השערת שפירו](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A9%D7%A4%D7%99%D7%A8%D7%95.md) – Szpiro's conjecture · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
+* [השפעה סביבתית של אנרגיית רוח](pages/%D7%94%D7%A9%D7%A4%D7%A2%D7%94%20%D7%A1%D7%91%D7%99%D7%91%D7%AA%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%99%D7%AA%20%D7%A8%D7%95%D7%97.md) – Environmental impact of wind power
 * [התאמת AdS-CFT](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20AdS-CFT.md) – AdS/CFT correspondence
 * [התאמת ז'אקה–לנגלנדס](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%96%27%D7%90%D7%A7%D7%94%E2%80%93%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md) – Jacquet–Langlands correspondence · בקורס: [שיעור 23](course/23-%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md)
 * [התאמת לנגלנדס הגאומטרית](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1%20%D7%94%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%AA.md) – Geometric Langlands correspondence · בקורס: [שיעור 23](course/23-%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md)
