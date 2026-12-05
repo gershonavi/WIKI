@@ -237,7 +237,7 @@
 - [x] Moment (physics)
 - [x] Monte Carlo method in statistical mechanics
 - [x] MRI pulse sequence
-- [ ] Multiverse
+- [=] Multiverse — מכוסה בוויקיפדיה העברית: יקום מקביל (הפניות: רב-יקום, מולטיוורס)
 - [ ] Naïve physics
 - [ ] Near and far field
 - [ ] Negative-index metamaterial
