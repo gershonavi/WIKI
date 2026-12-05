@@ -13003,6 +13003,46 @@ def lfx_sphere():
     save('LFX-2-sphere')
 
 
+@fig('LIT-1-inverse')
+def lit_inverse():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ax.plot(0, 0, 'o', color=ORANGE, ms=10)
+    for r, col in ((1, BLUE), (2, GREEN), (3, RED)):
+        ax.plot([r, r], [-0.25 * r, 0.25 * r], color=col, lw=3)
+        ax.text(r - 0.1, 0.25 * r + 0.12, f'r = {r}\narea × {r*r}\nE ÷ {r*r}', fontsize=7, color=col)
+    ax.plot([0, 3.3], [0, 0.825], color=GREY, lw=0.8); ax.plot([0, 3.3], [0, -0.825], color=GREY, lw=0.8)
+    ax.text(0.15, -0.5, 'same solid angle,\nsame flux', fontsize=7)
+    ax.set_xlim(-0.3, 3.8); ax.set_ylim(-1.1, 1.4); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title(r'inverse-square law: $E = I/r^2$', fontsize=9)
+    ax = axs[1]
+    th = np.linspace(0, 90, 200)
+    ax.plot(th, np.cos(np.radians(th)), color=BLUE, lw=2, label=r'$E(\theta)/E(0)=\cos\theta$')
+    ax.plot(th, np.cos(np.radians(th)) ** 3, color=RED, lw=2, ls='--',
+            label=r'on a flat floor: $\cos^3\theta$ (also $r$ grows)')
+    ax.set_xlabel(r'angle of incidence $\theta$ (deg)'); ax.set_ylabel('relative illuminance')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('cosine law of illuminance', fontsize=9)
+    f.tight_layout()
+    save('LIT-1-inverse')
+
+
+@fig('LIT-2-fivetimes')
+def lit_fivetimes():
+    f, ax = plt.subplots(figsize=(7.0, 3.4))
+    x = np.linspace(0.2, 12, 400)  # r / D
+    a = 0.5  # radius in units of D
+    err = 1 - x ** 2 / (x ** 2 + a ** 2)
+    ax.loglog(x, 100 * (1 / (1 - err) - 1), color=INK, lw=2, label='error of the point-source law (%)')
+    ax.axvline(5, color=BLUE, ls='--', lw=1); ax.axhline(1, color=GREY, ls=':', lw=1)
+    ax.text(5.3, 3, 'five-times rule:\nr = 5 D gives 1 %', fontsize=7, color=BLUE)
+    ax.set_xlabel('distance / source diameter'); ax.set_ylabel('overestimate (%)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(r'uniform disc: $E=\pi L\,a^2/(r^2+a^2)$ versus $I/r^2=\pi L\,a^2/r^2$', fontsize=9)
+    f.tight_layout()
+    save('LIT-2-fivetimes')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
