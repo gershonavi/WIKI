@@ -42,12 +42,12 @@ def P : Matrix (Fin 4) (Fin 4) ℝ := diagonal ![1, -1, -1, -1]
 def T : Matrix (Fin 4) (Fin 4) ℝ := diagonal ![-1, 1, 1, 1]
 
 theorem P_lorentz : Pᵀ * eta * P = eta := by
-  simp [P, eta, diagonal_transpose, diagonal_mul_diagonal]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+  simp only [P, eta, diagonal_transpose, diagonal_mul_diagonal]
+  congr 1; funext i; fin_cases i <;> norm_num
 
 theorem T_lorentz : Tᵀ * eta * T = eta := by
-  simp [T, eta, diagonal_transpose, diagonal_mul_diagonal]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+  simp only [T, eta, diagonal_transpose, diagonal_mul_diagonal]
+  congr 1; funext i; fin_cases i <;> norm_num
 
 theorem det_P : P.det = -1 := by simp [P, det_diagonal, Fin.prod_univ_four]
 theorem det_T : T.det = -1 := by simp [T, det_diagonal, Fin.prod_univ_four]
@@ -80,7 +80,7 @@ theorem boost_commutator : Kx * Ky - Ky * Kx = Rz := by
 
 def eta3 : Matrix (Fin 3) (Fin 3) ℝ := !![1, 0, 0; 0, -1, 0; 0, 0, -1]
 
-def nullRot (a : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+noncomputable def nullRot (a : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   !![1 + a ^ 2 / 2, a, -(a ^ 2 / 2); a, 1, -a; a ^ 2 / 2, a, 1 - a ^ 2 / 2]
 
 theorem nullRot_lorentz (a : ℝ) : (nullRot a)ᵀ * eta3 * nullRot a = eta3 := by
@@ -137,11 +137,12 @@ theorem symplectic (S : Matrix (Fin 2) (Fin 2) ℂ) : Sᵀ * omega * S = S.det �
 theorem aberration_dilation (β C : ℝ) (h1 : 1 + β * C ≠ 0) (h2 : 1 + β ≠ 0) (h3 : 1 + C ≠ 0) :
     (1 - (C + β) / (1 + β * C)) / (1 + (C + β) / (1 + β * C))
       = (1 - β) / (1 + β) * ((1 - C) / (1 + C)) := by
-  have h4 : 1 + β * C + (C + β) ≠ 0 := by
-    have : 1 + β * C + (C + β) = (1 + β) * (1 + C) := by ring
-    rw [this]; exact mul_ne_zero h2 h3
-  field_simp
-  ring
+  have e1 : 1 - (C + β) / (1 + β * C) = (1 - β) * (1 - C) / (1 + β * C) := by
+    field_simp <;> ring
+  have e2 : 1 + (C + β) / (1 + β * C) = (1 + β) * (1 + C) / (1 + β * C) := by
+    field_simp <;> ring
+  rw [e1, e2, div_div_div_cancel_right₀ h1]
+  field_simp <;> ring
 
 /-- β = 0.8 gives the factor 1/9 on tan²(θ/2), i.e. a dilation by 1/3. -/
 theorem aberration_08 : (1 - 0.8 : ℝ) / (1 + 0.8) = 1 / 9 := by norm_num
