@@ -256,7 +256,7 @@
 - [x] Ohmic contact
 - [x] On Physical Lines of Force
 - [x] Operator (physics)
-- [ ] Optical pumping
+- [x] Optical pumping
 - [ ] Orbital mechanics
 - [ ] Outgoing longwave radiation
 - [ ] P–n junction
