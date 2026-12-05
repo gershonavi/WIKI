@@ -9793,6 +9793,81 @@ def gce_cesium():
     save('GCE-3-cesium')
 
 
+
+# ===================================================================== Granular material
+@fig('GRM-1-janssen')
+def grm_janssen():
+    rho, g, R, mu, K = 800.0, 9.81, 3.0, 0.4, 0.5
+    lam = R / (2 * mu * K)
+    z = np.linspace(0, 30, 300)
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    ax.plot(rho * g * z / 1e3, z, color=GREY, lw=1.8, ls='--', label='hydrostatic ρgz (a liquid)')
+    ax.plot(rho * g * lam * (1 - np.exp(-z / lam)) / 1e3, z, color=BLUE, lw=2.2, label=f'Janssen, λ = R/(2μK) = {lam:.1f} m')
+    ax.axvline(rho * g * lam / 1e3, color=RED, lw=0.8, ls=':')
+    ax.text(rho * g * lam / 1e3 + 3, 14, f'p∞ = ρgλ ≈ {rho * g * lam / 1e3:.0f} kPa', color=RED, fontsize=8)
+    ax.invert_yaxis(); ax.set_xlabel('vertical stress (kPa)'); ax.set_ylabel('depth below the surface (m)')
+    ax.set_title('wheat in a silo, R = 3 m, μ = 0.4, K = 0.5: the walls carry the weight', fontsize=8)
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    save('GRM-1-janssen')
+
+
+@fig('GRM-2-ulam')
+def grm_ulam():
+    rng = np.random.default_rng(1)
+    N, steps = 20000, 120000
+    eps = np.ones(N)
+    m2 = []
+    for k in range(steps):
+        i, j = rng.integers(N, size=2)
+        if i == j: continue
+        s_ = eps[i] + eps[j]; z = rng.random()
+        eps[i], eps[j] = z * s_, (1 - z) * s_
+        if k % 2000 == 0: m2.append((k / N * 2, np.mean(eps ** 2)))
+    f, axs = plt.subplots(1, 2, figsize=(8.4, 3.2))
+    axs[0].hist(eps, bins=60, range=(0, 6), density=True, color=BLUE, alpha=0.6, label='simulation, 20 000 grains')
+    e = np.linspace(0, 6, 200)
+    axs[0].plot(e, np.exp(-e), color=RED, lw=2, label='Boltzmann e^(−ε/T), T = ⟨ε⟩ = 1')
+    axs[0].set_xlabel('energy ε'); axs[0].set_ylabel('density'); axs[0].legend(fontsize=7, frameon=False)
+    axs[0].set_title('Ulam model: energies become exponential', fontsize=9)
+    m2 = np.array(m2)
+    axs[1].plot(m2[:, 0], m2[:, 1], 'o', color=BLUE, ms=3, label='simulation')
+    t = np.linspace(0, m2[-1, 0], 200)
+    axs[1].plot(t, 2 - np.exp(-t / 3), color=RED, lw=1.8, label='2⟨ε⟩² − (2⟨ε⟩² − ⟨ε²⟩₀) e^(−Γt/3)')
+    axs[1].set_xlabel('collisions per grain, Γt'); axs[1].set_ylabel('⟨ε²⟩'); axs[1].legend(fontsize=7, frameon=False)
+    axs[1].set_title('second moment relaxes to 2⟨ε⟩²', fontsize=9)
+    f.tight_layout()
+    save('GRM-2-ulam')
+
+
+@fig('GRM-3-discharge')
+def grm_discharge():
+    h = np.linspace(0.02, 1.0, 200)
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    D = 0.02
+    q_water = 1000 * np.pi * D ** 2 / 4 * np.sqrt(2 * 9.81 * h)
+    q_sand = 0.58 * 1600 * np.sqrt(9.81) * (D - 1.4 * 0.0005) ** 2.5 * np.ones_like(h)
+    ax.plot(h, q_water, color=BLUE, lw=2, label='water (Torricelli): ∝ √h')
+    ax.plot(h, q_sand, color=ORANGE, lw=2, label='sand (Beverloo): independent of h')
+    ax.set_xlabel('fill height h (m)'); ax.set_ylabel('mass flow through a 2 cm hole (kg/s)')
+    ax.set_title('why an hourglass keeps time', fontsize=9)
+    ax.legend(fontsize=8, frameon=False)
+    save('GRM-3-discharge')
+
+
+@fig('GRM-4-packing')
+def grm_packing():
+    labels = ['random loose\npacking', 'random close\npacking', 'sheared grains\ncrystallize', 'FCC / HCP\n(Kepler)']
+    vals = [0.55, 0.64, 0.646, np.pi / (3 * np.sqrt(2))]
+    f, ax = plt.subplots(figsize=(6.0, 3.2))
+    b = ax.bar(labels, vals, color=[GREY, BLUE, GREEN, RED])
+    for i, v in enumerate(vals):
+        ax.text(i, v + 0.01, f'{v:.3f}', ha='center', fontsize=8)
+    ax.set_ylim(0.4, 0.8); ax.set_ylabel('volume fraction φ of equal spheres')
+    ax.set_title('how densely can grains pack?', fontsize=9)
+    ax.tick_params(axis='x', labelsize=8)
+    save('GRM-4-packing')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

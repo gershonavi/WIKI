@@ -96,6 +96,7 @@ import WikiPhysics.GeodesicsGR
 import WikiPhysics.GeophysicalSurvey
 import WikiPhysics.GradientIndexOptics
 import WikiPhysics.GrandCanonical
+import WikiPhysics.GranularMaterial
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

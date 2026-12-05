@@ -168,7 +168,7 @@
 - [x] Geodesics in general relativity
 - [x] Geophysical survey (archaeology)
 - [x] Gradient-index optics
-- [ ] Grand canonical ensemble
+- [x] Grand canonical ensemble
 - [ ] Granular material
 - [ ] Graphane
 - [ ] Graphyne
