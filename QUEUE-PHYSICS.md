@@ -115,7 +115,7 @@
 - [x] D-brane
 - [x] Daylight
 - [x] Decay product
-- [ ] Deformation (engineering)
+- [=] Deformation (engineering) — מכוסה בוויקיפדיה העברית: מעוות
 - [ ] Diffuse sky radiation
 - [ ] Diffusion equation
 - [ ] Discovery of nuclear fission
