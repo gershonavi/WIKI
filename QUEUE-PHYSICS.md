@@ -203,7 +203,7 @@
 - [x] Length contraction
 - [x] Lie algebra extension
 - [x] Lie superalgebra
-- [ ] Light-emitting diode physics
+- [x] Light-emitting diode physics
 - [ ] Linear density
 - [ ] Linear motion
 - [ ] Linear particle accelerator
