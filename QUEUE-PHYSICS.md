@@ -257,7 +257,7 @@
 - [x] On Physical Lines of Force
 - [x] Operator (physics)
 - [x] Optical pumping
-- [ ] Orbital mechanics
+- [x] Orbital mechanics
 - [ ] Outgoing longwave radiation
 - [ ] P–n junction
 - [ ] Particle decay
