@@ -14501,6 +14501,65 @@ def mps_diffusion():
     save('MPS-4-diffusion')
 
 
+
+@fig('NPH-1-intuitions')
+def nph_intuitions():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    ax.add_patch(Rectangle((-1.0, -2.0), 1.0, 2.0, color=GREY, alpha=0.5))
+    x = np.linspace(0, 2.0, 200)
+    ax.plot(x, -0.5 * x ** 2, color=BLUE, lw=2, label='real: parabola')
+    ax.plot([0, 1.2, 1.2], [0, 0, -2.0], color=RED, lw=2, ls='--', label='"impetus" intuition')
+    ax.plot([0], [0], 'ko')
+    ax.set_xlim(-1.1, 2.4); ax.set_ylim(-2.1, 0.4); ax.set_aspect('equal'); ax.axis('off')
+    ax.legend(fontsize=8, frameon=False, loc='upper right'); ax.set_title('a ball rolling off a table', fontsize=9)
+    ax = axs[1]
+    th = np.linspace(np.pi, 1.5 * np.pi, 100)
+    ax.plot(np.cos(th), np.sin(th) + 1, color=INK, lw=6, alpha=0.3)
+    ex, ey = np.cos(1.5 * np.pi), np.sin(1.5 * np.pi) + 1
+    ax.plot([ex, ex + 1.4], [ey, ey], color=BLUE, lw=2, label='real: straight line (Newton I)')
+    tt = np.linspace(1.5 * np.pi, 1.85 * np.pi, 60)
+    ax.plot(np.cos(tt), np.sin(tt) + 1, color=RED, lw=2, ls='--', label='"curvilinear impetus" answer')
+    ax.text(-1.05, 1.05, 'curved tube', fontsize=8)
+    ax.set_xlim(-1.2, 1.6); ax.set_ylim(-0.3, 1.3); ax.set_aspect('equal'); ax.axis('off')
+    ax.legend(fontsize=8, frameon=False, loc='upper right'); ax.set_title('a ball leaving a curved tube (seen from above)', fontsize=9)
+    f.tight_layout()
+    save('NPH-1-intuitions')
+
+
+@fig('NPH-2-coriolis')
+def nph_coriolis():
+    f, ax = plt.subplots(figsize=(7.0, 3.5))
+    h = np.linspace(0, 200, 200)
+    om, g = 7.292e-5, 9.81
+    for lat, col in ((0, RED), (32, ORANGE), (50.9, BLUE), (70, GREEN)):
+        t = np.sqrt(2 * h / g)
+        ax.plot(h, 1000 * om * g * t ** 3 * np.cos(np.radians(lat)) / 3, color=col, lw=2, label=f'latitude {lat}°')
+    ax.errorbar([158.5], [28.4], yerr=[4.0], fmt='o', color=INK, capsize=4, label='Reich 1831, Freiberg mine shaft')
+    ax.axhline(0, color=GREY, ls=':'); ax.text(5, 1.5, '"straight down"', fontsize=8, color=GREY)
+    ax.set_xlabel('drop height (m)'); ax.set_ylabel('eastward deflection (mm)')
+    ax.legend(fontsize=7.5, frameon=False, loc='upper left')
+    ax.set_title(r'a dropped stone lands east of the plumb line: $\Delta x=\frac{1}{3}\omega g t^3\cos\lambda$', fontsize=9)
+    f.tight_layout()
+    save('NPH-2-coriolis')
+
+
+@fig('NPH-3-falling')
+def nph_falling():
+    f, ax = plt.subplots(figsize=(7.4, 3.4))
+    data = [(1687, 1e-3, 'Newton, pendulums'), (1832, 2e-5, 'Bessel'), (1922, 5e-9, 'Eötvös'), (1964, 1e-11, 'Roll, Krotkov, Dicke'),
+            (1972, 1e-12, 'Braginsky, Panov'), (2008, 2e-13, 'Eöt-Wash'), (2022, 3e-15, 'MICROSCOPE (satellite)')]
+    ys = [d[1] for d in data]; xs = [d[0] for d in data]
+    ax.semilogy(xs, ys, 'o-', color=BLUE)
+    for x, y, lab in data:
+        ax.text(x + 3, y * 1.6, lab, fontsize=7)
+    ax.axhline(0.3, color=RED, ls='--'); ax.text(1700, 0.45, 'Aristotle: heavier falls faster (difference of order 1)', fontsize=8, color=RED)
+    ax.set_xlabel('year'); ax.set_ylabel('bound on |Δa|/a between materials'); ax.set_ylim(1e-16, 3)
+    ax.set_title('do all bodies fall alike? tests of the universality of free fall', fontsize=9)
+    f.tight_layout()
+    save('NPH-3-falling')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
