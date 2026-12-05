@@ -12549,6 +12549,53 @@ def ldn_rod():
     f.tight_layout()
     save('LDN-1-rod')
 
+@fig('LMO-1-graphs')
+def lmo_graphs():
+    t = np.linspace(0, 20, 2001)
+    a = np.where(t < 5, 2.0, np.where(t < 12, 0.0, np.where(t < 17, -2.0, 0.0)))
+    v = np.concatenate([[0], np.cumsum((a[1:] + a[:-1]) / 2 * np.diff(t))])
+    x = np.concatenate([[0], np.cumsum((v[1:] + v[:-1]) / 2 * np.diff(t))])
+    f, axs = plt.subplots(3, 1, figsize=(7.5, 6.0), sharex=True)
+    axs[0].plot(t, x, color=INK, lw=2); axs[0].set_ylabel('position x (m)')
+    axs[0].text(7.5, x[1000] - 40, 'slope = velocity', fontsize=8, color=BLUE)
+    axs[1].plot(t, v, color=BLUE, lw=2); axs[1].fill_between(t, 0, v, color=BLUE, alpha=0.12)
+    axs[1].set_ylabel('velocity v (m/s)'); axs[1].text(8, 3, f'area = displacement = {x[-1]:.0f} m', fontsize=8, color=BLUE)
+    axs[1].text(0.4, 7, 'slope = acceleration', fontsize=8, color=RED)
+    axs[2].plot(t, a, color=RED, lw=2); axs[2].fill_between(t, 0, a, color=RED, alpha=0.12)
+    axs[2].set_ylabel(r'a (m/s$^2$)'); axs[2].set_xlabel('time t (s)')
+    axs[2].text(0.5, -1.5, 'area = change of velocity', fontsize=8, color=RED)
+    axs[0].set_title('accelerate 2 m/s$^2$ for 5 s, cruise 7 s, brake 2 m/s$^2$ for 5 s', fontsize=9)
+    f.tight_layout()
+    save('LMO-1-graphs')
+
+
+@fig('LMO-2-examples')
+def lmo_examples():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    vmax, tau = 12.2, 1.27
+    t = np.linspace(0, 11, 500)
+    v = vmax * (1 - np.exp(-t / tau)); x = vmax * (t - tau * (1 - np.exp(-t / tau)))
+    ax.plot(t, v, color=BLUE, lw=2, label='speed (m/s)')
+    ax2 = ax.twinx(); ax2.plot(t, x, color=INK, lw=1.5, label='distance (m)'); ax2.axhline(100, color=GREY, ls=':', lw=1)
+    t100 = t[np.argmin(abs(x - 100))]
+    ax2.axvline(t100, color=RED, ls=':', lw=1); ax2.text(t100 - 0.1, 20, f'100 m at {t100:.2f} s', color=RED, fontsize=8, ha='right')
+    ax.set_xlabel('time (s)'); ax.set_ylabel('speed (m/s)', color=BLUE); ax2.set_ylabel('distance (m)')
+    ax.set_title(r'sprint model $v=v_{max}(1-e^{-t/\tau})$, 12.2 m/s, 1.27 s', fontsize=9)
+    ax = axs[1]
+    vk = np.linspace(0, 130, 200); vv = vk / 3.6
+    react = vv * 1.0; brake = vv ** 2 / (2 * 7.0)
+    ax.fill_between(vk, 0, react, color=ORANGE, alpha=0.5, label='reaction, 1 s')
+    ax.fill_between(vk, react, react + brake, color=RED, alpha=0.4, label=r'braking, $v^2/2a$, a = 7 m/s$^2$')
+    for s in (50, 90, 120):
+        d = s / 3.6 + (s / 3.6) ** 2 / 14
+        ax.plot(s, d, 'o', color=INK, ms=4); ax.text(s - 3, d + 4, f'{d:.0f} m', fontsize=7, ha='right')
+    ax.set_xlabel('speed (km/h)'); ax.set_ylabel('stopping distance (m)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('stopping a car: linear plus quadratic in speed', fontsize=9)
+    f.tight_layout()
+    save('LMO-2-examples')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
