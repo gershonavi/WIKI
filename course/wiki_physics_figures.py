@@ -8402,6 +8402,108 @@ def flu_reversal():
     save('FLU-4-reversal')
 
 
+
+@fig('FDT-1-johnson')
+def fdt_johnson():
+    kB, T, R, C = 1.380649e-23, 300.0, 1e3, 1e-12
+    tau = R * C
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    rng = np.random.default_rng(5)
+    dt = tau / 20
+    n = 200000
+    V = np.zeros(n)
+    sig = np.sqrt(2 * kB * T / (R * C ** 2) * dt)
+    v = 0.0
+    xi = rng.normal(0, 1, n)
+    for i in range(n):
+        v += -v / tau * dt + sig * xi[i]
+        V[i] = v
+    t = np.arange(n) * dt
+    axs[0].plot(t[:2000] * 1e9, V[:2000] * 1e6, color=BLUE, lw=0.7)
+    rms = np.sqrt(np.mean(V ** 2))
+    axs[0].axhline(np.sqrt(kB * T / C) * 1e6, color=RED, ls='--', lw=1)
+    axs[0].axhline(-np.sqrt(kB * T / C) * 1e6, color=RED, ls='--', lw=1)
+    axs[0].set_ylim(-230, 260)
+    axs[0].text(1, 215, f'dashed: ±√(kT/C) = ±{np.sqrt(kB * T / C) * 1e6:.0f} μV; simulated rms {rms * 1e6:.0f} μV', fontsize=7, color=RED)
+    axs[0].set_xlabel('time (ns)'); axs[0].set_ylabel('voltage on the capacitor (μV)')
+    axs[0].set_title('R = 1 kΩ, C = 1 pF, T = 300 K (simulation)', fontsize=8)
+    from scipy.signal import welch
+    fr, P = welch(V, fs=1 / dt, nperseg=8192)
+    axs[1].loglog(fr[1:], P[1:], color=BLUE, lw=1, label='simulated spectrum')
+    axs[1].loglog(fr[1:], 4 * R * kB * T / (1 + (2 * np.pi * fr[1:] * R * C) ** 2), color=RED, lw=1.5, ls='--', label='4RkT / (1 + (ωRC)²)')
+    axs[1].set_xlabel('frequency (Hz)'); axs[1].set_ylabel('one-sided PSD (V²/Hz)')
+    axs[1].legend(fontsize=7, frameon=False, loc='lower left')
+    axs[1].set_title('flat Johnson noise 4RkT, filtered by the RC circuit', fontsize=8)
+    f.tight_layout()
+    save('FDT-1-johnson')
+
+
+@fig('FDT-2-response')
+def fdt_response():
+    rng = np.random.default_rng(11)
+    n, dt, f0 = 200000, 0.01, 0.5
+    x = rng.normal(f0, 1, n)
+    ts = np.arange(0, 4.0, dt)
+    mean_off = []
+    for t in ts:
+        mean_off.append(x.mean())
+        x += -x * dt + np.sqrt(2 * dt) * rng.normal(0, 1, n)
+    xe = np.zeros(400000)
+    xe[0] = 0
+    nz = rng.normal(0, 1, xe.size)
+    for i in range(1, xe.size):
+        xe[i] = xe[i - 1] - xe[i - 1] * dt + np.sqrt(2 * dt) * nz[i]
+    lags = np.arange(0, ts.size, 10)
+    A = [np.mean(xe[:-l or None] * xe[l:]) if l > 0 else np.mean(xe ** 2) for l in lags]
+    f, ax = plt.subplots(figsize=(6.4, 3.1))
+    ax.plot(ts, np.array(mean_off) / f0, color=BLUE, lw=2, label='response: ⟨x(t)⟩ / f₀ after the force is switched off')
+    ax.plot(ts[lags], A, 'o', color=RED, ms=3, label='equilibrium autocorrelation A(t), no force applied')
+    ax.plot(ts, np.exp(-ts), color=INK, lw=1, ls='--', label='e^(−t/τ)')
+    ax.set_xlabel('time t / τ'); ax.set_ylabel('units of kT/κ')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('bead in a harmonic trap: relaxation from a push = decay of spontaneous fluctuations', fontsize=8)
+    save('FDT-2-response')
+
+
+@fig('FDT-3-quantum')
+def fdt_quantum():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    x = np.logspace(-2, 1.3, 300)
+    axs[0].loglog(x, 0.5 * x / np.tanh(0.5 * x), color=RED, lw=2, label='quantum: (ħω/2) coth(ħω/2kT)')
+    axs[0].loglog(x, np.ones_like(x), color=BLUE, lw=1.5, ls='--', label='classical: kT')
+    axs[0].loglog(x, 0.5 * x, color=GREY, lw=1, ls=':', label='zero point: ħω/2')
+    axs[0].set_xlabel('ħω / kT'); axs[0].set_ylabel('energy per mode (units of kT)')
+    axs[0].legend(fontsize=7, frameon=False)
+    axs[0].set_title('symmetrized fluctuation strength; at 300 K, ħω = kT at 6.25 THz', fontsize=8)
+    w = np.linspace(-6, 6, 400)
+    nbe = 1 / (np.exp(np.abs(w)) - 1 + 1e-12)
+    Spos = np.where(w > 0, nbe + 1, nbe)
+    axs[1].plot(w, Spos * np.abs(w) / (1 + w ** 2) * 2, color=RED, lw=2)
+    axs[1].set_xlabel('ħω / kT'); axs[1].set_ylabel('S_x(ω) (arb.)')
+    axs[1].text(0.68, 0.85, 'ω > 0: ∝ n + 1', fontsize=7, transform=axs[1].transAxes)
+    axs[1].text(0.02, 0.85, 'ω < 0: ∝ n', fontsize=7, transform=axs[1].transAxes)
+    axs[1].set_title('quantum noise is asymmetric: S(−ω) = e^(−ħω/kT) S(ω)', fontsize=8)
+    f.tight_layout()
+    save('FDT-3-quantum')
+
+
+@fig('FDT-4-glass')
+def fdt_glass():
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    C = np.linspace(0, 1, 200)
+    ax.plot(C, 1 - C, color=BLUE, lw=2, label='equilibrium: Tχ = 1 − C')
+    q = 0.6
+    X = 0.45
+    y = np.where(C > q, 1 - C, (1 - q) + X * (q - C))
+    ax.plot(C, y, color=RED, lw=2, ls='--', label='aging glass (schematic): slope −X, T_eff = T/X')
+    ax.axvline(q, color=GREY, ls=':', lw=1)
+    ax.text(q + 0.01, 0.85, 'q_EA', fontsize=7)
+    ax.set_xlabel('correlation C(t + t_w, t_w)'); ax.set_ylabel('T χ(t + t_w, t_w)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('fluctuation–dissipation plot (Cugliandolo–Kurchan)', fontsize=8)
+    save('FDT-4-glass')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
