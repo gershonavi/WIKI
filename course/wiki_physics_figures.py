@@ -15263,6 +15263,71 @@ def fcb_zitter():
     save('FCB-4-zitter')
 
 
+
+@fig('NFC-1-cycle')
+def nfc_cycle():
+    f, ax = plt.subplots(figsize=(10.0, 4.2))
+    boxes = [('mining &\nmilling', 0.5, 2.5, '~230 t U\n(as U3O8)'), ('conversion\nto UF6', 2.3, 2.5, '~230 t U'),
+             ('enrichment', 4.1, 2.5, '~170,000 SWU\n→ 24.6 t at 4.5%\n+ 205 t tails'), ('fuel\nfabrication', 5.9, 2.5, '24.6 t U\nin fuel'),
+             ('reactor\n1 GWe-year', 7.7, 2.5, '45 GWd/t\n≈1.1 t fissioned'), ('spent-fuel\nstorage', 7.7, 0.6, 'cooling\nin pools, casks'),
+             ('reprocessing', 5.0, 0.6, 'U and Pu\nrecycled (MOX)'), ('geological\ndisposal', 9.5, 0.6, 'final\nrepository')]
+    pos = {}
+    for name, x, y, note in boxes:
+        ax.add_patch(Rectangle((x - 0.75, y - 0.45), 1.5, 0.9, fc='white', ec=BLUE, lw=1.5))
+        ax.text(x, y, name, ha='center', va='center', fontsize=8)
+        ax.text(x, y + 0.75 if y > 1 else y - 0.85, note, ha='center', va='center', fontsize=7, color=GREY)
+        pos[name.split('\n')[0]] = (x, y)
+    def arr(a, b, col=INK):
+        ax.add_patch(FancyArrowPatch(a, b, arrowstyle='->', mutation_scale=12, color=col, lw=1.3))
+    for x0 in (0.5, 2.3, 4.1, 5.9):
+        arr((x0 + 0.75, 2.5), (x0 + 1.05, 2.5))
+    arr((7.7, 2.05), (7.7, 1.05))
+    arr((6.95, 0.6), (5.75, 0.6), GREEN); arr((5.0, 1.05), (5.6, 2.05), GREEN)
+    arr((8.45, 0.6), (8.75, 0.6), RED)
+    ax.text(3.0, 1.35, 'front end', fontsize=9, color=BLUE); ax.text(8.6, 1.6, 'back end', fontsize=9, color=RED)
+    ax.set_xlim(-0.4, 10.4); ax.set_ylim(-0.5, 3.6); ax.axis('off')
+    ax.set_title('the nuclear fuel cycle, with yearly flows for a 1 GWe light-water reactor (33% efficiency, 4.5% fuel, 0.25% tails)', fontsize=9)
+    f.tight_layout()
+    save('NFC-1-cycle')
+
+
+@fig('NFC-2-swu')
+def nfc_swu():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    V = lambda x: (2 * x - 1) * np.log(x / (1 - x))
+    xf = 0.00711
+    xp = np.linspace(0.01, 0.20, 300)
+    for xt, col in ((0.002, BLUE), (0.0025, GREEN), (0.003, RED)):
+        F = (xp - xt) / (xf - xt); T = F - 1
+        axs[0].plot(100 * xp, F, color=col, lw=2, label='tails %.2f%%' % (100 * xt))
+        axs[1].plot(100 * xp, V(xp) + T * V(xt) - F * V(xf), color=col, lw=2, label='tails %.2f%%' % (100 * xt))
+    for ax in axs:
+        ax.axvline(4.5, color=GREY, ls=':'); ax.set_xlabel('product enrichment (% U-235)')
+        ax.legend(fontsize=8, frameon=False, loc='upper left')
+    axs[0].set_ylabel('kg natural U per kg product'); axs[0].set_title(r'mass balance: $F/P=(x_p-x_t)/(x_f-x_t)$', fontsize=9)
+    axs[1].set_ylabel('SWU per kg product'); axs[1].set_title('separative work per kg product', fontsize=9)
+    axs[0].plot([4.5], [9.22], 'o', color=INK); axs[0].text(4.9, 8.4, '9.22 kg', fontsize=8)
+    axs[1].plot([4.5], [6.87], 'o', color=INK); axs[1].text(4.9, 6.2, '6.87 SWU', fontsize=8)
+    f.tight_layout()
+    save('NFC-2-swu')
+
+
+@fig('NFC-3-abundance')
+def nfc_abundance():
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    l5 = np.log(2) / 7.04e8; l8 = np.log(2) / 4.468e9; r0 = 0.7204 / 99.2742
+    t = np.linspace(0, 4.5e9, 400)
+    r = r0 * np.exp((l5 - l8) * t)
+    ax.semilogy(t / 1e9, 100 * r / (1 + r), color=BLUE, lw=2)
+    ax.axhline(0.72, color=GREY, ls=':'); ax.text(3.2, 0.8, 'today: 0.72%', fontsize=8)
+    ax.axvspan(1.7, 2.0, color=GREEN, alpha=0.15); ax.text(1.72, 12, 'Oklo natural\nreactors', fontsize=8, color=GREEN)
+    ax.axhspan(3, 5, color=ORANGE, alpha=0.12); ax.text(3.3, 3.4, 'LWR fuel today', fontsize=8, color=ORANGE)
+    ax.set_xlabel('billions of years ago'); ax.set_ylabel('U-235 atom fraction (%)')
+    ax.set_title('U-235 decays 6.3 times faster than U-238: two billion years ago natural uranium was "enriched"', fontsize=9)
+    f.tight_layout()
+    save('NFC-3-abundance')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
