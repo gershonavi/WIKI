@@ -223,7 +223,7 @@
 - [x] Magnitude (astronomy)
 - [x] Mathematics of general relativity
 - [x] Maxwell–Boltzmann statistics
-- [ ] Measurement in quantum mechanics
+- [x] Measurement in quantum mechanics
 - [ ] Mechanical resonance
 - [ ] Mesoscopic physics
 - [ ] Metallic hydrogen
