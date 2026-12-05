@@ -57,6 +57,7 @@ import WikiPhysics.Ductility
 import WikiPhysics.EddingtonNumber
 import WikiPhysics.EightfoldWay
 import WikiPhysics.ElasticScattering
+import WikiPhysics.EDSR
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

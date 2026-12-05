@@ -6226,6 +6226,103 @@ def els_light():
     save('ELS-3-light')
 
 
+@fig('EDS-1-levels')
+def eds_levels():
+    muB = 5.7883818e-5        # eV/T
+    hbar_e = 1.054571817e-34 / 1.602176634e-19
+    me = 9.1093837e-31
+    B = np.linspace(0, 1.0, 200)
+    mstar, g = 0.014, -51.0
+    wc = 1.602176634e-19 * B / (mstar * me) * hbar_e * 1000      # meV
+    ws = abs(g) * muB * B * 1000
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.4))
+    for s_, col in [(0.5, BLUE), (-0.5, RED)]:
+        axs[0].plot(B, s_ * 2.0023 * muB * B * 1e6, color=col, lw=2, label=f'$S_z$ = {"+" if s_ > 0 else "−"}1/2')
+    b0 = 0.7
+    axs[0].annotate('', (b0, -0.5 * 2.0023 * muB * b0 * 1e6), (b0, 0.5 * 2.0023 * muB * b0 * 1e6),
+                    arrowprops=dict(arrowstyle='<->', color=INK))
+    axs[0].text(b0 + 0.02, 0, r'$\hbar\omega_S = g\mu_B B$' + '\n(28 GHz at 1 T)', fontsize=8, va='center')
+    axs[0].set_xlabel('magnetic field B (T)'); axs[0].set_ylabel('energy (µeV)')
+    axs[0].set_title('free electron: Zeeman doublet (ESR)', fontsize=9)
+    axs[0].legend(fontsize=7, loc='upper left')
+    for n in range(3):
+        for sg, ls in [(+1, '-'), (-1, '--')]:
+            E = (n + 0.5) * wc + sg * 0.5 * ws * np.sign(g)
+            axs[1].plot(B, E, color=[BLUE, GREEN, ORANGE][n], ls=ls, lw=1.6)
+    bb = 0.8
+    i = np.argmin(abs(B - bb))
+    e00u = 0.5 * wc[i] - 0.5 * ws[i]; e00d = 0.5 * wc[i] + 0.5 * ws[i]
+    e10u = 1.5 * wc[i] - 0.5 * ws[i]; e10d = 1.5 * wc[i] + 0.5 * ws[i]
+    for (y1, y2, lab, dx) in [(e00u, e00d, r'$\omega_S$', -0.12), (e00u, e10u, r'$\omega_C$', 0.0),
+                              (e00u, e10d, r'$\omega_C+\omega_S$', 0.1)]:
+        axs[1].annotate('', (bb + dx, y2), (bb + dx, y1), arrowprops=dict(arrowstyle='->', color=INK, lw=1))
+        axs[1].text(bb + dx + 0.01, (y1 + y2) / 2, lab, fontsize=7)
+    axs[1].set_xlabel('magnetic field B (T)'); axs[1].set_ylabel('energy (meV)')
+    axs[1].set_title('InSb electron: Landau levels ± spin (m* = 0.014, g = −51)', fontsize=8)
+    axs[1].set_ylim(0, 25)
+    f.tight_layout()
+    save('EDS-1-levels')
+
+
+@fig('EDS-2-dot')
+def eds_dot():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    x = np.linspace(-3, 3, 300)
+    for x0, col, lab in [(-0.6, BLUE, 'E(t) < 0'), (0, GREY, 'E = 0'), (0.6, RED, 'E(t) > 0')]:
+        axs[0].plot(x, 0.5 * (x - x0) ** 2, color=col, lw=2, label=lab)
+        psi = np.exp(-(x - x0) ** 2)
+        axs[0].fill_between(x, 0, 0.9 * psi, color=col, alpha=0.15)
+    axs[0].set_ylim(0, 3); axs[0].set_xlabel('position x (units of dot size)'); axs[0].set_yticks([])
+    axs[0].set_title('AC gate field shakes the electron: x₀(t) ∝ E(t)', fontsize=9)
+    axs[0].legend(fontsize=7, loc='upper center')
+    lso = 4.0
+    xs = np.linspace(-2, 2, 9)
+    for xv in xs:
+        ang = 2 * xv / lso
+        axs[1].arrow(xv, 0, 0.35 * np.sin(ang), 0.35 * np.cos(ang), width=0.02, color=GREEN, length_includes_head=True)
+    axs[1].set_xlim(-2.5, 2.5); axs[1].set_ylim(-0.3, 0.6); axs[1].set_aspect('equal')
+    axs[1].set_yticks([]); axs[1].set_xlabel('position x')
+    axs[1].set_title('spin–orbit: effective field direction rotates with x\n(angle 2x/l_so): moving the electron wobbles the field', fontsize=8)
+    f.tight_layout()
+    save('EDS-2-dot')
+
+
+@fig('EDS-3-chevron')
+def eds_chevron():
+    Om = 2 * np.pi * 5.0          # Rabi frequency, MHz (rad/us)
+    det = np.linspace(-40, 40, 301) * 2 * np.pi
+    t = np.linspace(0, 0.6, 301)
+    D, T = np.meshgrid(det, t)
+    W = np.sqrt(Om ** 2 + D ** 2)
+    P = Om ** 2 / W ** 2 * np.sin(W * T / 2) ** 2
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.2), gridspec_kw={'width_ratios': [1.4, 1]})
+    im = axs[0].pcolormesh(det / (2 * np.pi), t * 1000, P, cmap='Blues', shading='auto')
+    axs[0].set_xlabel('detuning (MHz)'); axs[0].set_ylabel('microwave gate pulse (ns)')
+    axs[0].set_title('spin-flip probability: Rabi "chevron"', fontsize=9)
+    f.colorbar(im, ax=axs[0], fraction=0.05)
+    axs[1].plot(t * 1000, np.sin(Om * t / 2) ** 2, color=BLUE, lw=2)
+    axs[1].set_xlabel('pulse length (ns)'); axs[1].set_ylabel('P(spin flipped)')
+    axs[1].set_title('on resonance: Rabi oscillation\n(π pulse = 100 ns at 5 MHz)', fontsize=8)
+    f.tight_layout()
+    save('EDS-3-chevron')
+
+
+@fig('EDS-4-enhancement')
+def eds_enhancement():
+    mats = [('InSb', 0.014, 0.235), ('InAs', 0.023, 0.354), ('GaAs', 0.067, 1.519), ('Ge (L)', 0.12, 0.74),
+            ('Si (Δ)', 0.26, 1.17)]
+    names = [m[0] for m in mats]
+    val = [(1 / ms) * (0.511e6 / eg) for _, ms, eg in mats]
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.bar(names, val, color=[BLUE, BLUE, GREEN, ORANGE, GREY])
+    ax.set_yscale('log'); ax.set_ylim(1e5, 1e9)
+    for i, v in enumerate(val):
+        ax.text(i, v * 1.3, f'{v:.1e}', ha='center', fontsize=7)
+    ax.set_ylabel(r'$(m_0/m^*)(m_0c^2/E_G)$')
+    ax.set_title('crystal enhancement of spin–electric coupling (estimate)', fontsize=9)
+    save('EDS-4-enhancement')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
