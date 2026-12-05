@@ -12404,6 +12404,51 @@ def lae_virasoro():
     f.tight_layout()
     save('LAE-2-virasoro')
 
+@fig('LSA-1-blocks')
+def lsa_blocks():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8), gridspec_kw={'width_ratios': [1, 1.2]})
+    ax = axs[0]
+    m, n = 3, 2
+    ax.add_patch(Rectangle((0, n), m, m, color=BLUE, alpha=0.35)); ax.add_patch(Rectangle((m, 0), n, n, color=BLUE, alpha=0.35))
+    ax.add_patch(Rectangle((m, n), n, m, color=RED, alpha=0.35)); ax.add_patch(Rectangle((0, 0), m, n, color=RED, alpha=0.35))
+    ax.text(m / 2, n + m / 2, 'A\n(m x m)\neven', ha='center', va='center', fontsize=9)
+    ax.text(m + n / 2, n / 2, 'D\n(n x n)\neven', ha='center', va='center', fontsize=9)
+    ax.text(m + n / 2, n + m / 2, 'B\nodd', ha='center', va='center', fontsize=9)
+    ax.text(m / 2, n / 2, 'C\nodd', ha='center', va='center', fontsize=9)
+    ax.plot([0, m + n, m + n, 0, 0], [0, 0, m + n, m + n, 0], color=INK, lw=1)
+    ax.set_xlim(-0.2, m + n + 0.2); ax.set_ylim(-0.6, m + n + 0.2); ax.set_aspect('equal'); ax.axis('off')
+    ax.text((m + n) / 2, -0.45, r'$\mathfrak{gl}(3|2)$: str $=$ tr A $-$ tr D', ha='center', fontsize=9)
+    ax.set_title('even and odd blocks', fontsize=9)
+    ax = axs[1]; ax.axis('off')
+    rows = [('even, even', r'$[x,y]=xy-yx$', 'commutator', BLUE), ('even, odd', r'$[x,y]=xy-yx$', 'commutator', BLUE),
+            ('odd, odd', r'$[x,y]=xy+yx$', 'anticommutator', RED)]
+    for k, (a, b, c, col) in enumerate(rows):
+        y = 0.8 - 0.25 * k
+        ax.text(0.02, y, a, fontsize=10); ax.text(0.35, y, b, fontsize=11, color=col); ax.text(0.75, y, c, fontsize=9, color=col)
+    ax.text(0.02, 0.1, r'super Jacobi with signs $(-1)^{|x||z|}$; degree of $[x,y]$ = $|x|+|y|$ mod 2', fontsize=8)
+    ax.set_title(r'supercommutator $[x,y]=xy-(-1)^{|x||y|}yx$', fontsize=9)
+    save('LSA-1-blocks')
+
+
+@fig('LSA-2-susyqm')
+def lsa_susyqm():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8), sharey=True)
+    x = np.linspace(-3.5, 3.5, 400)
+    for ax, sgn, lab, levels, col in ((axs[0], -1, r'$H_-=\frac{1}{2}(p^2+x^2-1)$', range(0, 5), BLUE),
+                                     (axs[1], +1, r'$H_+=\frac{1}{2}(p^2+x^2+1)$', range(1, 5), RED)):
+        ax.plot(x, 0.5 * (x ** 2 + sgn), color=INK, lw=1.5)
+        for E in levels:
+            xt = np.sqrt(max(2 * E - sgn, 0))
+            ax.plot([-xt, xt], [E, E], color=col, lw=2)
+            ax.text(xt + 0.1, E, f'E = {E}', fontsize=7, va='center')
+        ax.set_ylim(-0.8, 5.5); ax.set_xlim(-3.5, 3.5); ax.set_xlabel('$x$')
+        ax.set_title(lab, fontsize=9)
+    axs[0].set_ylabel(r'energy ($\hbar\omega$)')
+    axs[0].text(-3.3, 0.15, 'unpaired\nground state', fontsize=7, color=BLUE)
+    f.suptitle(r'supersymmetric quantum mechanics: $\{Q,Q^\dagger\}=H$ pairs the levels of the two partners', fontsize=9)
+    f.tight_layout()
+    save('LSA-2-susyqm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
