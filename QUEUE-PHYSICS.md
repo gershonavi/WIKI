@@ -108,7 +108,7 @@
 - [x] Cosmological principle
 - [x] Cosmos
 - [x] Coulomb scattering
-- [ ] Cowan–Reines neutrino experiment
+- [x] Cowan–Reines neutrino experiment
 - [ ] Crystallization
 - [ ] Crystallographic texture
 - [ ] Cyclotron radiation
