@@ -142,6 +142,7 @@ import WikiPhysics.Luminance
 import WikiPhysics.LuminousFlux
 import WikiPhysics.LuminousIntensity
 import WikiPhysics.MacroscopicScale
+import WikiPhysics.MagneticFlux
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

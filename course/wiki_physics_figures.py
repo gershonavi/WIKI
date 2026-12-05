@@ -13089,6 +13089,65 @@ def mac_debroglie():
     save('MAC-2-debroglie')
 
 
+@fig('MFX-1-generator')
+def mfx_generator():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.add_patch(Circle((0, 0), 1, fill=False, ls=':', color=GREY))
+    for x in np.linspace(-1.5, 1.5, 7):
+        ax.annotate('', xy=(x, 1.6), xytext=(x, -1.6), arrowprops=dict(arrowstyle='->', color=BLUE, lw=0.8))
+    ang = np.radians(35)
+    ax.plot([-np.cos(ang), np.cos(ang)], [-np.sin(ang), np.sin(ang)], color=RED, lw=4)
+    ax.annotate('', xy=(-0.6 * np.sin(ang), 0.6 * np.cos(ang)), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=1.5))
+    ax.text(-0.75, 0.55, r'normal $\hat n$', fontsize=8)
+    ax.text(1.0, 1.35, r'$\mathbf{B}$', fontsize=10, color=BLUE)
+    ax.text(0.15, -0.35, r'$\theta=\omega t$', fontsize=8)
+    ax.text(-1.6, -1.95, 'coil seen edge-on, turning about an axis out of the page', fontsize=7)
+    ax.set_xlim(-1.8, 1.8); ax.set_ylim(-2.1, 1.8); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title(r'flux $\Phi = BA\cos\omega t$', fontsize=9)
+    ax = axs[1]
+    t = np.linspace(0, 0.04, 400); w = 2 * np.pi * 50
+    N, B, A = 100, 0.5, 0.01
+    ax.plot(t * 1000, N * B * A * np.cos(w * t) * 1000, color=BLUE, lw=2, label=r'flux linkage $N\Phi$ (mWb)')
+    ax.plot(t * 1000, N * B * A * w * np.sin(w * t), color=RED, lw=2, label=r'emf $-N\,d\Phi/dt$ (V)')
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('time (ms)'); ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('100 turns, 0.5 T, 100 cm², 50 Hz: peak 157 V', fontsize=9)
+    f.tight_layout()
+    save('MFX-1-generator')
+
+
+@fig('MFX-2-rod')
+def mfx_rod():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    ax = axs[0]
+    ax.plot([0, 3.2], [0, 0], color=INK, lw=2); ax.plot([0, 3.2], [1, 1], color=INK, lw=2)
+    ax.plot([0, 0], [0, 1], color=INK, lw=2); ax.text(-0.35, 0.45, 'R', fontsize=9)
+    ax.plot([2.0, 2.0], [-0.1, 1.1], color=RED, lw=4)
+    ax.annotate('', xy=(2.7, 0.5), xytext=(2.05, 0.5), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    ax.text(2.25, 0.6, 'v', fontsize=9, color=RED)
+    ax.add_patch(Rectangle((0, 0), 2.0, 1, color=BLUE, alpha=0.15))
+    for x in np.arange(0.25, 3.2, 0.5):
+        for y in (0.25, 0.75):
+            ax.plot(x, y, 'x', color=BLUE, ms=5)
+    ax.text(0.6, 1.2, r'B into the page; shaded area $= L\,x$', fontsize=7)
+    ax.annotate('', xy=(2.0, -0.35), xytext=(0, -0.35), arrowprops=dict(arrowstyle='<->', lw=0.8))
+    ax.text(0.9, -0.55, 'x(t)', fontsize=8)
+    ax.text(2.1, 0.05, 'L', fontsize=8)
+    ax.set_xlim(-0.6, 3.4); ax.set_ylim(-0.8, 1.5); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title(r'sliding rod: $\mathcal{E} = d(BLx)/dt = BLv$', fontsize=9)
+    ax = axs[1]
+    v = np.linspace(0, 10, 100)
+    for B, col in ((0.1, BLUE), (0.5, GREEN), (1.0, RED)):
+        ax.plot(v, B * 0.2 * v, color=col, lw=2, label=f'B = {B} T')
+    ax.set_xlabel('rod speed v (m/s)'); ax.set_ylabel('emf (V), rod length 20 cm')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('motional emf grows linearly with speed', fontsize=9)
+    f.tight_layout()
+    save('MFX-2-rod')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
