@@ -90,7 +90,7 @@
 - [x] Bound state
 - [x] Breaking wave
 - [x] Caesium standard
-- [ ] Canonical ensemble
+- [x] Canonical ensemble
 - [=] Carnot heat engine (מנוע קרנו)
 - [ ] Cathode
 - [ ] Celestial mechanics
