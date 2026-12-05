@@ -3908,6 +3908,60 @@ def cll_paths():
     save('CLL-3-paths')
 
 
+# ===================================================================== Classical unified field theories
+@fig('CUF-1-timeline')
+def cuf_timeline():
+    ev = [('1912', 'Mie: field theory\nof matter'), ('1915', 'Einstein:\ngeneral relativity'),
+          ('1918', 'Weyl: gauge\n(length) geometry'), ('1921', 'Kaluza: fifth\ndimension'),
+          ('1921', 'Eddington: affine\nconnection'), ('1926', 'Klein: compact\nfifth dimension'),
+          ('1928', 'Einstein: distant\nparallelism'), ('1938', 'Einstein–Infeld–\nHoffmann'),
+          ('1945–55', 'Einstein: non-\nsymmetric field'), ('1940–51', 'Schrödinger:\npure affine')]
+    f, ax = plt.subplots(figsize=(7.2, 2.4))
+    ax.axis('off')
+    ax.plot([-0.4, len(ev) - 0.6], [0, 0], color=INK, lw=1.5)
+    for k, (yr, lab) in enumerate(ev):
+        side = 1 if k % 2 == 0 else -1
+        col = GREY if 'general relativity' in lab else BLUE
+        ax.plot(k, 0, 'o', color=col, ms=5)
+        ax.text(k, -0.16 * side, yr, ha='center', va='top' if side > 0 else 'bottom', fontsize=7, color=GREY)
+        ax.text(k, 0.2 * side, lab, ha='center', va='bottom' if side > 0 else 'top', fontsize=7, color=col)
+    ax.set_xlim(-0.6, len(ev) - 0.4)
+    ax.set_ylim(-1.0, 1.0)
+    save('CUF-1-timeline')
+
+
+@fig('CUF-2-cylinder')
+def cuf_cyl():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    f = plt.figure(figsize=(5.2, 3.2))
+    ax = f.add_subplot(111, projection='3d')
+    th = np.linspace(0, 2 * np.pi, 60)
+    xx = np.linspace(0, 10, 30)
+    T, X = np.meshgrid(th, xx)
+    ax.plot_surface(X, 0.6 * np.cos(T), 0.6 * np.sin(T), color=BLUE, alpha=0.25, linewidth=0)
+    for x0 in (2, 5, 8):
+        ax.plot(np.full_like(th, x0), 0.6 * np.cos(th), 0.6 * np.sin(th), color=RED, lw=1.5)
+    ax.text(5, 0, -1.6, 'ordinary space-time (along the cylinder)', fontsize=8, ha='center')
+    ax.text(5, 0, 1.2, 'tiny circle at every point: the fifth dimension', fontsize=8, color=RED, ha='center')
+    ax.set_box_aspect((5, 1, 1))
+    ax.set_axis_off()
+    ax.view_init(18, -60)
+    save('CUF-2-cylinder')
+
+
+@fig('CUF-3-strength')
+def cuf_strength():
+    f, ax = plt.subplots(figsize=(5.2, 2.8))
+    vals = [('electric force', 2.27e39), ('gravitational force', 1.0)]
+    ax.barh([1, 0], [v for _, v in vals], color=[ORANGE, BLUE])
+    ax.set_xscale('log')
+    ax.set_yticks([1, 0]); ax.set_yticklabels([n for n, _ in vals])
+    ax.set_xlabel('relative strength between a proton and an electron (log scale)')
+    ax.text(2e39, 1, '2.3 × 10³⁹', va='center', ha='right', color='white', fontsize=9)
+    ax.set_xlim(0.1, 1e41)
+    save('CUF-3-strength')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
