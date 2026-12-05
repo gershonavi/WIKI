@@ -150,7 +150,7 @@
 - [x] Equipotential
 - [=] Exothermic process — מכוסה בוויקיפדיה העברית: תגובה אקסותרמית
 - [x] Fermi level
-- [ ] Fermi surface
+- [x] Fermi surface
 - [ ] Fiber-optic cable
 - [ ] Flight
 - [ ] Fluctuation theorem
