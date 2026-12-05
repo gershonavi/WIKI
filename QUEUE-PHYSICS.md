@@ -183,7 +183,7 @@
 - [x] Hamiltonian (quantum mechanics)
 - [x] Hamiltonian fluid mechanics
 - [x] Heat pump and refrigeration cycle
-- [ ] Helium atom
+- [x] Helium atom
 - [ ] Hierarchy problem
 - [ ] High-energy nuclear physics
 - [ ] Hulse–Taylor pulsar
