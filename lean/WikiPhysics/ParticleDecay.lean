@@ -57,7 +57,7 @@ theorem tree_within_five_percent : |Rtree - 1.2344e-4| < 0.05 * 1.2344e-4 := by
   unfold Rtree; rw [abs_lt]; constructor <;> norm_num
 
 theorem no_helicity_suppression_excluded :
-    ¬ (pm 1.2344e-4 0.0030e-4).mem ((139.57039 ^ 2 - 0.51099895 ^ 2) / (139.57039 ^ 2 - 105.6583755 ^ 2)) ^ 2 := by
+    ¬ (pm 1.2344e-4 0.0030e-4).mem (((139.57039 ^ 2 - 0.51099895 ^ 2) / (139.57039 ^ 2 - 105.6583755 ^ 2)) ^ 2) := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 theorem muon_lifetime_fermi : 2.18e-6 < 6.582119569e-25 * (192 * Real.pi ^ 3) / ((1.1663787e-5) ^ 2 * 0.1056583755 ^ 5) ∧
