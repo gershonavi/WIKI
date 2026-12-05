@@ -53,20 +53,20 @@ theorem resonance_ratio : gF 2 (3 / 2) (1 / 2) / gF 3 (5 / 2) (1 / 2) = 3 / 2 :=
 theorem larmor_Rb87 : (1.3996 : ℝ) * (1 / 2) = 0.6998 := by norm_num
 
 axiom gJ_Rb : ℝ
-axiom gJ_Rb_bar : (pm 2.00233113 2e-8).mem gJ_Rb
+axiom gJ_Rb_bar : (pm 2.00233113 2e-7).mem gJ_Rb
 
-theorem free_electron_within_1e5 (g : ℝ) (hg : (pm 2.00233113 2e-8).mem g) :
+theorem free_electron_within_1e5 (g : ℝ) (hg : (pm 2.00233113 2e-7).mem g) :
     |2.00231930436 - g| < 1e-5 * g := by
   obtain ⟨h1, h2⟩ := hg
   norm_num at h1 h2
   rw [abs_lt]; constructor <;> linarith
 
-theorem dirac_excluded (g : ℝ) (hg : (pm 2.00233113 2e-8).mem g) : ¬ (|2 - g| < 1e-5 * g) := by
+theorem dirac_excluded (g : ℝ) (hg : (pm 2.00233113 2e-7).mem g) : ¬ (|2 - g| < 1e-5 * g) := by
   obtain ⟨h1, h2⟩ := hg
   norm_num at h1 h2
   rw [abs_lt]; rintro ⟨h, _⟩; linarith
 
-theorem free_electron_excluded_at_precision : ¬ (pm 2.00233113 2e-8).mem 2.00231930436 := by
+theorem free_electron_excluded_at_precision : ¬ (pm 2.00233113 2e-7).mem 2.00231930436 := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 end WikiPhysics.OpticalPumping
