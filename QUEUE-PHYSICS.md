@@ -233,7 +233,7 @@
 - [x] Minimal Supersymmetric Standard Model
 - [x] Minkowski spacetime
 - [x] MKS units
-- [ ] Molecular diffusion
+- [x] Molecular diffusion
 - [ ] Moment (physics)
 - [ ] Monte Carlo method in statistical mechanics
 - [ ] MRI pulse sequence
