@@ -173,7 +173,7 @@
 - [x] Graphane
 - [x] Graphyne
 - [x] Gravitational energy
-- [ ] Gravitational field
+- [x] Gravitational field
 - [ ] Gravitational microlensing
 - [ ] Gravitational potential
 - [ ] Gravitoelectromagnetism
