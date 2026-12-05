@@ -205,7 +205,7 @@
 - [x] Lie superalgebra
 - [x] Light-emitting diode physics
 - [x] Linear density
-- [ ] Linear motion
+- [x] Linear motion
 - [ ] Linear particle accelerator
 - [ ] Linearization
 - [ ] Local hidden-variable theory
