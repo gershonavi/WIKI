@@ -262,7 +262,7 @@
 - [x] P–n junction
 - [x] Particle decay
 - [x] Particle number
-- [ ] Particle statistics
+- [x] Particle statistics
 - [ ] Parton (particle physics)
 - [ ] Penrose diagram
 - [ ] Penrose–Hawking singularity theorems
