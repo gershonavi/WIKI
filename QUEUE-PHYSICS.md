@@ -220,7 +220,7 @@
 - [x] Magnetic resonance
 - [x] Magnetic semiconductor
 - [x] Magnetic structure
-- [ ] Magnitude (astronomy)
+- [x] Magnitude (astronomy)
 - [ ] Mathematics of general relativity
 - [ ] Maxwell–Boltzmann statistics
 - [ ] Measurement in quantum mechanics
