@@ -191,7 +191,7 @@
 - [x] Hydrogen spectral series
 - [x] Hydrogen-alpha
 - [x] Illuminance
-- [ ] Impact (mechanics)
+- [x] Impact (mechanics)
 - [ ] Inelastic scattering
 - [ ] Infinitesimal rotation matrix
 - [ ] Instability
