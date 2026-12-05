@@ -26,10 +26,10 @@ axiom phiB_Al : ℝ
 axiom phiB_Al_bar : (pm 0.72 0.05).mem phiB_Al
 
 theorem schottky_mott_excluded : ¬ (pm 0.72 0.05).mem (4.28 - 4.05) := by
-  rintro ⟨h1, h2⟩; norm_num at h1 h2
+  rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 theorem midgap_pinning_excluded : ¬ (pm 0.72 0.05).mem (1.12 / 2) := by
-  rintro ⟨h1, h2⟩; norm_num at h1 h2
+  rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 theorem cnl_pinning_within_error_bar : (pm 0.72 0.05).mem (1.12 - 0.36) := by
   constructor <;> norm_num
@@ -82,6 +82,6 @@ theorem tlm_extraction : (2 : ℝ) / 2 = 1 ∧ (1 : ℝ) * 100e-4 / 100 = 1e-4 �
 theorem nano_contact : (1e-9 : ℝ) / (20e-7 * 20e-7) = 250 := by norm_num
 
 theorem capacitor_energy (V R C : ℝ) (hR : R ≠ 0) : V ^ 2 / R * (R * C / 2) = C * V ^ 2 / 2 := by
-  field_simp; ring
+  field_simp
 
 end WikiPhysics.OhmicContact
