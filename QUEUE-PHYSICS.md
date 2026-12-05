@@ -155,7 +155,7 @@
 - [x] Flight
 - [x] Fluctuation theorem
 - [x] Fluctuation–dissipation theorem
-- [ ] Focal length
+- [x] Focal length
 - [ ] Foucault's measurements of the speed of light
 - [ ] Four-momentum
 - [ ] Free body diagram
