@@ -6807,6 +6807,65 @@ def egn_timeline():
     save('EGN-3-timeline')
 
 
+@fig('EMB-1-materials')
+def emb_materials():
+    mats = [('aggregate', 0.083, 2240), ('concrete', 1.11, 2400), ('brick', 3.0, 1700), ('timber', 8.5, 600),
+            ('glass', 15.0, 2500), ('steel', 20.1, 7800), ('copper', 42.0, 8600), ('stainless steel', 56.7, 7850),
+            ('PVC', 77.2, 1380), ('EPS insulation', 88.6, 20), ('aluminium', 155.0, 2700)]
+    names = [m[0] for m in mats]
+    f, axs = plt.subplots(1, 2, figsize=(7.6, 3.6))
+    y = np.arange(len(mats))
+    axs[0].barh(y, [m[1] for m in mats], color=BLUE)
+    axs[0].set_xscale('log'); axs[0].set_yticks(y); axs[0].set_yticklabels(names, fontsize=7)
+    axs[0].set_xlabel('MJ per kg'); axs[0].set_title('embodied energy per mass (ICE, Bath)', fontsize=8)
+    axs[1].barh(y, [m[1] * m[2] / 1000 for m in mats], color=ORANGE)
+    axs[1].set_xscale('log'); axs[1].set_yticks(y); axs[1].set_yticklabels([])
+    axs[1].set_xlabel('GJ per m³'); axs[1].set_title('per volume (× density): insulation is cheap', fontsize=8)
+    f.tight_layout()
+    save('EMB-1-materials')
+
+
+@fig('EMB-2-eroei')
+def emb_eroei():
+    R = np.linspace(1.05, 50, 400)
+    f, ax = plt.subplots(figsize=(5.8, 3.3))
+    ax.plot(R, 100 * (1 - 1 / R), color=BLUE, lw=2, label='net energy share: 1 − 1/EROEI')
+    ax.plot(R, 100 / (R - 1), color=RED, lw=2, label='embodied add-on per unit of net energy: 1/(EROEI − 1)')
+    ax.axvline(8, color=GREY, ls=':', lw=1); ax.text(8.5, 60, 'EROEI = 8:\nadd 1/7 = 14.3%', fontsize=7)
+    ax.set_ylim(0, 100); ax.set_xlabel('EROEI'); ax.set_ylabel('%')
+    ax.set_title('the "net energy cliff"', fontsize=9)
+    ax.legend(fontsize=7, loc='center right')
+    save('EMB-2-eroei')
+
+
+@fig('EMB-3-pv')
+def emb_pv():
+    G = np.linspace(800, 2400, 200)          # kWh/m2/yr
+    f, ax = plt.subplots(figsize=(5.8, 3.3))
+    for name, E, eta, col in [('monocrystalline', 1319.5, 0.18, BLUE), ('polycrystalline', 1130.5, 0.16, GREEN),
+                              ('thin film', 362.5, 0.11, ORANGE)]:
+        ax.plot(G, E / (eta * 0.8 * G), color=col, lw=2, label=f'{name}: {E:.0f} kWh/m², η = {eta:.0%}')
+    ax.axvspan(1000, 1150, color=GREY, alpha=0.15); ax.text(1010, 9.5, 'UK', fontsize=7)
+    ax.axvspan(1900, 2200, color=ORANGE, alpha=0.12); ax.text(1950, 9.5, 'Israel', fontsize=7)
+    ax.set_ylim(0, 10.5); ax.set_xlabel('solar irradiation (kWh per m² per year)'); ax.set_ylabel('energy payback time (years)')
+    ax.set_title('PV energy payback = embodied energy / yearly output (0.8 system factor)', fontsize=8)
+    ax.legend(fontsize=7)
+    save('EMB-3-pv')
+
+
+@fig('EMB-4-building')
+def emb_building():
+    yrs = np.linspace(0, 60, 300)
+    f, ax = plt.subplots(figsize=(5.8, 3.3))
+    for lab, E0, op, col in [('standard house', 1500, 150, RED), ('low-energy house (more insulation)', 2000, 50, BLUE),
+                             ('passive house + heat pump', 2400, 20, GREEN)]:
+        ax.plot(yrs, E0 + op * yrs, color=col, lw=2, label=lab)
+    ax.set_xlabel('years in use'); ax.set_ylabel('cumulative energy (GJ, schematic)')
+    ax.set_title('embodied (intercept) + operational (slope) energy', fontsize=9)
+    ax.legend(fontsize=7)
+    save('EMB-4-building')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
