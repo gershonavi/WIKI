@@ -259,7 +259,7 @@
 - [x] Optical pumping
 - [x] Orbital mechanics
 - [x] Outgoing longwave radiation
-- [ ] P–n junction
+- [x] P–n junction
 - [ ] Particle decay
 - [ ] Particle number
 - [ ] Particle statistics
