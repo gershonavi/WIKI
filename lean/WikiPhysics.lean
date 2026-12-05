@@ -22,6 +22,7 @@ import WikiPhysics.BWR
 import WikiPhysics.BondingSolids
 import WikiPhysics.BornRule
 import WikiPhysics.BoundState
+import WikiPhysics.BreakingWave
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality

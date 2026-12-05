@@ -3290,6 +3290,93 @@ def bst_yukawa():
     save('BST-4-yukawa')
 
 
+# ===================================================================== Breaking wave
+def _kh(h, L0):
+    from scipy.optimize import brentq
+    k0 = 2 * np.pi / L0
+    return brentq(lambda k: k * np.tanh(k * h) - k0, 1e-9, 50 * k0 / np.sqrt(np.tanh(k0 * h) + 1e-12) + 100)
+
+
+@fig('BRW-1-iribarren')
+def brw_irib():
+    f, ax = plt.subplots(figsize=(6.0, 2.4))
+    regs = [(0.05, 0.5, 'spilling', BLUE), (0.5, 3.3, 'plunging', GREEN), (3.3, 20, 'collapsing / surging', RED)]
+    for a, b, lab, col in regs:
+        ax.axvspan(a, b, color=col, alpha=0.18)
+        ax.text(np.sqrt(a * b), 0.62, lab, ha='center', fontsize=9, color=col)
+    ax.set_xscale('log')
+    ax.set_xlim(0.05, 20)
+    ax.set_ylim(0, 1)
+    ax.set_yticks([])
+    ax.set_xlabel(r'Iribarren number $\xi = \tan\alpha\,/\,\sqrt{H/L_0}$')
+    for xi, lab in [(0.25, 'gentle beach\n(1:50), swell'), (1.25, 'steep beach\n(1:10), swell')]:
+        ax.plot(xi, 0.3, 'v', color=INK)
+        ax.text(xi, 0.08, lab, ha='center', fontsize=7.5)
+    save('BRW-1-iribarren')
+
+
+@fig('BRW-2-shoaling')
+def brw_shoal():
+    g, T, H0 = 9.81, 10.0, 1.0
+    L0 = g * T ** 2 / (2 * np.pi)
+    hs = np.logspace(np.log10(0.5), np.log10(100), 200)
+    cg0 = g * T / (4 * np.pi)
+    H = []
+    for h in hs:
+        k = _kh(h, L0)
+        c = 2 * np.pi / T / k
+        n = 0.5 * (1 + 2 * k * h / np.sinh(2 * k * h))
+        H.append(H0 * np.sqrt(cg0 / (n * c)))
+    H = np.array(H)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.plot(hs, H, color=BLUE, lw=2, label='wave height, linear shoaling (T = 10 s, H₀ = 1 m)')
+    ax.plot(hs, 0.78 * hs, color=RED, ls='--', lw=1.5, label='breaking limit H = 0.78 h')
+    i = np.argmin(np.abs(H - 0.78 * hs))
+    ax.plot(hs[i], H[i], 'o', color=INK)
+    ax.text(hs[i] * 6, H[i] * 1.12, f'breaks at h ≈ {hs[i]:.1f} m, H ≈ {H[i]:.2f} m', fontsize=8)
+    ax.set_xscale('log')
+    ax.invert_xaxis()
+    ax.set_xlabel('water depth h (m) — the wave moves to the right')
+    ax.set_ylabel('wave height H (m)')
+    ax.set_ylim(0.8, 2.0)
+    ax.legend(fontsize=7.5, loc='upper left')
+    save('BRW-2-shoaling')
+
+
+@fig('BRW-3-miche')
+def brw_miche():
+    hL = np.logspace(-2, 0, 200)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.loglog(hL, 0.142 * np.tanh(2 * np.pi * hL), color=BLUE, lw=2, label=r'Miche: $H/L = 0.142\tanh(2\pi h/L)$')
+    ax.loglog(hL, 0.78 * hL, color=RED, ls='--', lw=1.3, label='McCowan: H = 0.78 h')
+    ax.axhline(0.142, color=GREY, ls=':', lw=1)
+    ax.text(0.012, 0.155, 'deep water: H/L = 1/7 (Stokes, 120° crest)', fontsize=8, color=GREY)
+    ax.set_xlabel('relative depth h / L')
+    ax.set_ylabel('maximum steepness H / L')
+    ax.legend(fontsize=7.5, loc='lower right')
+    ax.set_ylim(5e-3, 0.3)
+    save('BRW-3-miche')
+
+
+@fig('BRW-4-capillary')
+def brw_cap():
+    g, sig, rho = 9.81, 0.0728, 1000.0
+    lam = np.logspace(-3, 0, 300)
+    k = 2 * np.pi / lam
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.loglog(lam * 100, np.sqrt(g / k + sig * k / rho) * 100, color=BLUE, lw=2, label='gravity + surface tension')
+    ax.loglog(lam * 100, np.sqrt(g / k) * 100, color=GREY, ls='--', lw=1, label='gravity only')
+    ax.loglog(lam * 100, np.sqrt(sig * k / rho) * 100, color=GREEN, ls='--', lw=1, label='surface tension only')
+    ax.plot(1.71, 23.1, 'o', color=RED)
+    ax.text(3.0, 12, 'minimum: 23 cm/s\nat λ = 1.7 cm', fontsize=8, color=RED)
+    ax.axvspan(0.1, 7, color=GREEN, alpha=0.07)
+    ax.set_xlabel('wavelength (cm)')
+    ax.set_ylabel('phase speed (cm/s)')
+    ax.set_ylim(5, 200)
+    ax.legend(fontsize=7.5, loc='upper center')
+    save('BRW-4-capillary')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
