@@ -225,7 +225,7 @@
 - [x] Maxwell–Boltzmann statistics
 - [x] Measurement in quantum mechanics
 - [x] Mechanical resonance
-- [ ] Mesoscopic physics
+- [x] Mesoscopic physics
 - [ ] Metallic hydrogen
 - [ ] Metallization pressure
 - [ ] Metamaterial cloaking
