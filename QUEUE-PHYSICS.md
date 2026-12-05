@@ -230,7 +230,7 @@
 - [x] Metallization pressure
 - [x] Metamaterial cloaking
 - [x] Microgram
-- [ ] Minimal Supersymmetric Standard Model
+- [x] Minimal Supersymmetric Standard Model
 - [ ] Minkowski spacetime
 - [ ] MKS units
 - [ ] Molecular diffusion
