@@ -21,7 +21,8 @@ namespace WikiPhysics.JosephsonJunction
 
 theorem inductance (hb e Ic φ dφ : ℝ) (he : e ≠ 0) (hc : Ic * Real.cos φ ≠ 0) :
     hb / (2 * e) * dφ = (hb / (2 * e) / (Ic * Real.cos φ)) * (Ic * Real.cos φ * dφ) := by
-  field_simp <;> ring
+  rw [div_mul_eq_mul_div, mul_comm (Ic * Real.cos φ) dφ, mul_assoc, mul_div_assoc,
+    div_self hc, mul_one]
 
 theorem no_minimum (Ic I φ : ℝ) (hI : Ic < I) (hc : 0 ≤ Ic) : Ic * Real.sin φ - I < 0 := by
   have := Real.sin_le_one φ
