@@ -9437,6 +9437,105 @@ def gen_translation():
     save('GEN-3-translation')
 
 
+
+# ===================================================================== Geodesics in general relativity
+def _rk4_orbit(f, y0, x):
+    y = np.array(y0, float); out = [y.copy()]
+    for i in range(len(x) - 1):
+        h = x[i + 1] - x[i]
+        k1 = f(x[i], y); k2 = f(x[i] + h / 2, y + h / 2 * k1)
+        k3 = f(x[i] + h / 2, y + h / 2 * k2); k4 = f(x[i] + h, y + h * k3)
+        y = y + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4); out.append(y.copy())
+    return np.array(out)
+
+
+@fig('GGR-1-precession')
+def ggr_precession():
+    M = 1.0
+    rp, ra = 10.0, 30.0
+    u1, u2 = 1 / ra, 1 / rp
+    L2n = 2 * M * rp * ra / (rp + ra)                       # Newton: same turning points
+    L2g = 1 / ((u1 + u2) / (2 * M) - (u1 ** 2 + u1 * u2 + u2 ** 2))   # Schwarzschild: same turning points
+    phi = np.linspace(0, 6 * np.pi, 12000)
+    newt = _rk4_orbit(lambda x, y: np.array([y[1], M / L2n - y[0]]), [u2, 0], phi)
+    gr = _rk4_orbit(lambda x, y: np.array([y[1], M / L2g - y[0] + 3 * M * y[0] ** 2]), [u2, 0], phi)
+    du = gr[:, 1]
+    k = np.where((du[:-1] < 0) & (du[1:] >= 0))[0]           # u minima = apastra
+    k2 = np.where((du[:-1] > 0) & (du[1:] <= 0) & (np.arange(len(du) - 1) > 10))[0]
+    adv = np.degrees(phi[k2[0]] - 2 * np.pi) if len(k2) else float('nan')
+    f, ax = plt.subplots(figsize=(5.4, 4.6))
+    for sol, col, lab, lw in [(newt, GREY, 'Newton: closed ellipse', 1.4), (gr, BLUE, 'Schwarzschild geodesic', 1.1)]:
+        r = 1 / sol[:, 0]
+        ax.plot(r * np.cos(phi), r * np.sin(phi), color=col, lw=lw, label=lab)
+    ax.plot(0, 0, 'o', color=ORANGE, ms=8)
+    ax.set_title(f'same r_p = 10M, r_a = 30M: the perihelion advances ≈ {adv:.0f}° per orbit\n'
+                 f'(weak-field formula 6πM/[a(1−e²)] = {np.degrees(6 * np.pi / 15):.0f}°; Mercury: 0.10″ per orbit)', fontsize=8)
+    ax.set_aspect('equal'); ax.legend(fontsize=8, frameon=False, loc='lower left')
+    ax.set_xlabel('x / M'); ax.set_ylabel('y / M')
+    save('GGR-1-precession')
+
+
+@fig('GGR-2-potential')
+def ggr_potential():
+    r = np.linspace(2.05, 40, 800)
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    for L, col in [(3.0, GREY), (np.sqrt(12), RED), (4.0, BLUE), (4.5, GREEN)]:
+        V = (1 - 2 / r) * (1 + L ** 2 / r ** 2)
+        ax.plot(r, V, color=col, lw=1.6, label=f'L = {L:.2f} M')
+    ax.axvline(6, color=RED, lw=0.8, ls=':')
+    ax.text(6.3, 0.83, 'ISCO, r = 6M', color=RED, fontsize=8)
+    ax.axhline(1, color=INK, lw=0.6)
+    ax.set_ylim(0.8, 1.15); ax.set_xlim(2, 40)
+    ax.set_xlabel('r / M'); ax.set_ylabel('V_eff = (1 − 2M/r)(1 + L²/r²)')
+    ax.set_title('timelike geodesics in Schwarzschild: E² = ṙ² + V_eff', fontsize=9)
+    ax.legend(fontsize=8, frameon=False)
+    save('GGR-2-potential')
+
+
+@fig('GGR-3-twins')
+def ggr_twins():
+    f, ax = plt.subplots(figsize=(4.6, 4.4))
+    T, v = 10.0, 0.6
+    ax.plot([0, 0], [0, T], color=BLUE, lw=2.5, label=f'geodesic (inertial): τ = {T:.0f}')
+    ax.plot([0, v * T / 2, 0], [0, T / 2, T], color=RED, lw=2.5,
+            label=f'v = 0.6 out and back: τ = {T * np.sqrt(1 - v ** 2):.0f}')
+    vv = np.linspace(-0.99, 0.99, 7)
+    ax.fill_between([-1, 6], [-1, 6], [1, -6], color=GREY, alpha=0.0)
+    for x0 in (0,):
+        ax.plot([0, 5], [0, 5], color=GREY, lw=0.6, ls='--'); ax.plot([0, -5], [0, 5], color=GREY, lw=0.6, ls='--')
+    ax.plot([0, 0], [0, 0], 'o', color=INK); ax.plot([0], [T], 'o', color=INK)
+    ax.text(0.15, -0.6, 'A', fontsize=9); ax.text(0.15, T + 0.2, 'B', fontsize=9)
+    ax.set_xlim(-3, 6); ax.set_ylim(-1, 11.5); ax.set_aspect('equal')
+    ax.set_xlabel('x (light-years)'); ax.set_ylabel('t (years)')
+    ax.legend(fontsize=7, frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.14))
+    ax.set_title('the timelike geodesic has the longest proper time', fontsize=9)
+    save('GGR-3-twins')
+
+
+@fig('GGR-4-light')
+def ggr_light():
+    M = 1.0
+    f, ax = plt.subplots(figsize=(6.4, 4.4))
+    for b, col in [(6.0, RED), (8.0, ORANGE), (12.0, GREEN), (20.0, BLUE)]:
+        phi = np.linspace(0, np.pi + 1.2, 8000)
+        sol = _rk4_orbit(lambda x, y: np.array([y[1], -y[0] + 3 * M * y[0] ** 2]), [0.0, 1 / b], phi)
+        u = sol[:, 0]
+        ok = np.argmax(u < 0) if np.any(u < 0) else len(u)
+        u, ph = u[1:ok], phi[1:ok]
+        r = 1 / u
+        x, y = -r * np.cos(ph), r * np.sin(ph)
+        sel = (np.abs(x) < 60) & (y > -20)
+        ax.plot(x[sel], y[sel], color=col, lw=1.4, label=f'b = {b:.0f}M: δ ≈ {np.degrees(4 * M / b):.0f}° (4M/b)')
+        ax.plot([-60, 60], [b, b], color=col, lw=0.5, ls=':')
+    ax.add_patch(Circle((0, 0), 2 * M, color=INK))
+    ax.add_patch(Circle((0, 0), 3 * M, fill=False, ec=GREY, ls='--'))
+    ax.set_xlim(-60, 60); ax.set_ylim(-20, 28); ax.set_aspect('equal')
+    ax.set_xlabel('x / M'); ax.set_ylabel('y / M')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('null geodesics past a mass M (photon sphere r = 3M dashed)', fontsize=9)
+    save('GGR-4-light')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

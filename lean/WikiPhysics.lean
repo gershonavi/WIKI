@@ -92,6 +92,7 @@ import WikiPhysics.FusionPower
 import WikiPhysics.GasLaws
 import WikiPhysics.GeneralCovariance
 import WikiPhysics.Generator
+import WikiPhysics.GeodesicsGR
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
