@@ -54,6 +54,7 @@ import WikiPhysics.DispersionWaterWaves
 import WikiPhysics.DispersivePrism
 import WikiPhysics.DistanceModulus
 import WikiPhysics.Ductility
+import WikiPhysics.EddingtonNumber
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

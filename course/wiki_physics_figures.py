@@ -5990,6 +5990,66 @@ def duc_barba():
     save('DUC-5-barba')
 
 
+@fig('EDN-1-large-numbers')
+def edn_large_numbers():
+    items = [('Avogadro number', np.log10(6.022e23)),
+             ('stars in observable universe (~)', 22.5),
+             ('force ratio e²/(4πε₀G m_p m_e)', np.log10(2.27e39)),
+             ('√N_Edd (Dirac)', np.log10(np.sqrt(136 * 2.0 ** 256))),
+             ("Archimedes' grains of sand", 63.0),
+             ('Eddington number 136·2²⁵⁶', np.log10(136 * 2.0 ** 256)),
+             ('baryons in observable universe', np.log10(9.0e79)),
+             ('CMB photons in observable universe', np.log10(1.5e89)),
+             ('googol', 100.0)]
+    f, ax = plt.subplots(figsize=(6.4, 3.6))
+    y = np.arange(len(items))
+    cols = [RED if 'Eddington' in n else (BLUE if 'baryons' in n else GREY) for n, _ in items]
+    ax.barh(y, [v for _, v in items], color=cols)
+    for yi, (n, v) in zip(y, items):
+        ax.text(v + 1, yi, f'{n}:  10^{v:.1f}', va='center', fontsize=7)
+    ax.set_yticks([]); ax.set_xlim(0, 150)
+    ax.set_xlabel('log₁₀ of the number')
+    ax.set_title('Eddington number among other large numbers', fontsize=9)
+    save('EDN-1-large-numbers')
+
+
+@fig('EDN-2-count')
+def edn_count():
+    rho_b = 0.02237 * 1.8783e-26                  # kg/m^3 (Omega_b h^2 x critical density / h^2)
+    mp = 1.67262e-27
+    gly = 9.4607e24                               # metres per Gly
+    R = np.logspace(-3, np.log10(60), 300)
+    N = rho_b * 4 / 3 * np.pi * (R * gly) ** 3 / mp
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    ax.loglog(R, N, color=BLUE, lw=2, label='baryons within comoving radius R')
+    for (r, lab), dy in zip([(14.4, 'Hubble radius c/H₀'), (46.5, 'particle horizon (observable universe)')],
+                            [(0.0015, 1e74), (0.15, 1e67)]):
+        n = rho_b * 4 / 3 * np.pi * (r * gly) ** 3 / mp
+        ax.plot(r, n, 'o', color=INK)
+        ax.annotate(f'{lab}\nR = {r} Gly: N ≈ {n:.1e}', (r, n), xytext=dy,
+                    fontsize=7, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.axhline(136 * 2.0 ** 256, color=RED, ls='--', lw=1)
+    ax.text(1.2e-3, 136 * 2.0 ** 256 * 0.02, 'Eddington: 1.57×10⁷⁹', fontsize=7, color=RED)
+    ax.set_xlabel('comoving radius R (billion light-years)'); ax.set_ylabel('number of protons + neutrons')
+    ax.set_title(r'$N = \Omega_b\rho_c\cdot\frac{4}{3}\pi R^3 / m_p$ (Planck: $\Omega_b h^2$ = 0.0224)', fontsize=9)
+    ax.set_ylim(1e64, 1e83)
+    ax.legend(fontsize=7, loc='upper left')
+    save('EDN-2-count')
+
+
+@fig('EDN-3-matrix')
+def edn_matrix():
+    f, ax = plt.subplots(figsize=(4.2, 4.2))
+    for i in range(16):
+        for j in range(16):
+            col = BLUE if j >= i else '#eeeeee'
+            ax.add_patch(Rectangle((j, 15 - i), 0.95, 0.95, color=col))
+    ax.set_xlim(-0.2, 16.2); ax.set_ylim(-1.8, 16.2); ax.set_aspect('equal'); ax.axis('off')
+    ax.text(8, -1.2, '16 × 17 / 2 = 136 independent entries of a symmetric 16×16 matrix', ha='center', fontsize=7)
+    ax.set_title("Eddington's 136 (and 137 = 136 + 1)", fontsize=9)
+    save('EDN-3-matrix')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
