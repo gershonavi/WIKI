@@ -212,7 +212,7 @@
 - [x] Lorentz covariance
 - [x] Lorentz group
 - [x] Luminance
-- [ ] Luminous flux
+- [x] Luminous flux
 - [ ] Luminous intensity
 - [ ] Macroscopic scale
 - [ ] Magnetic flux
