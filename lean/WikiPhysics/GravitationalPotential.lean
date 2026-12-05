@@ -24,9 +24,10 @@ open WikiPhysics
 
 theorem inside_derivative (GM R r : ℝ) (hR : R ≠ 0) :
     HasDerivAt (fun r => GM * (r ^ 2 - 3 * R ^ 2) / (2 * R ^ 3)) (GM * r / R ^ 3) r := by
-  have h := (((hasDerivAt_id' r).pow 2).sub_const (3 * R ^ 2)).const_mul GM
+  have h := ((hasDerivAt_pow 2 r).sub_const (3 * R ^ 2)).const_mul GM
   have h2 := h.div_const (2 * R ^ 3)
   refine h2.congr_deriv ?_
+  push_cast
   field_simp <;> ring
 
 theorem surface_value (GM R : ℝ) (hR : R ≠ 0) : GM * (R ^ 2 - 3 * R ^ 2) / (2 * R ^ 3) = -GM / R := by
