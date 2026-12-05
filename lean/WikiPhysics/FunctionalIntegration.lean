@@ -64,7 +64,9 @@ theorem chapman_kolmogorov (a b x : ℝ) (ha : 0 < a) (hb : 0 < b) :
 theorem oscillator (x : ℝ) (hx : 0 < x) :
     1 / (2 * Real.sinh (x / 2)) = Real.exp (-(x / 2)) / (1 - Real.exp (-x)) := by
   have hu : 0 < Real.exp (-(x / 2)) := Real.exp_pos _
-  have hlt : Real.exp (-(x / 2)) < 1 := Real.exp_lt_one (by linarith)
+  have hlt : Real.exp (-(x / 2)) < 1 := by
+    have := Real.exp_lt_exp.mpr (show -(x / 2) < 0 by linarith)
+    rwa [Real.exp_zero] at this
   have e1 : Real.exp (x / 2) = (Real.exp (-(x / 2)))⁻¹ := by rw [Real.exp_neg, inv_inv]
   have e2 : Real.exp (-x) = Real.exp (-(x / 2)) ^ 2 := by
     rw [sq, ← Real.exp_add]; ring_nf
