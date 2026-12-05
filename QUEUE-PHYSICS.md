@@ -240,7 +240,7 @@
 - [=] Multiverse — מכוסה בוויקיפדיה העברית: יקום מקביל (הפניות: רב-יקום, מולטיוורס)
 - [x] Naïve physics
 - [x] Near and far field
-- [ ] Negative-index metamaterial
+- [x] Negative-index metamaterial
 - [ ] Neutral particle oscillation
 - [ ] Neutrino oscillation
 - [ ] Neutron radiation
