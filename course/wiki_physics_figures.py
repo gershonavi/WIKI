@@ -13791,6 +13791,86 @@ def msp_coulomb():
     save('MSP-4-coulomb')
 
 
+
+@fig('MHY-1-phase')
+def mhy_phase():
+    f, ax = plt.subplots(figsize=(8.4, 4.6))
+    P = np.linspace(0, 600, 400)
+    Tm = 14 + 1050 * (P / 90) * np.exp(1 - P / 90)
+    Tm = np.where(P < 2, 14 + P * 50, Tm)
+    ax.plot(P, Tm, color=INK, lw=2)
+    ax.fill_between(P, 0, Tm, color=BLUE, alpha=0.08)
+    ax.text(150, 300, 'molecular solid\n(phases I–IV)', fontsize=8, color=BLUE)
+    Pl = np.linspace(90, 450, 200)
+    Tl = np.interp(Pl, [90, 140, 200, 300, 450], [4500, 3000, 1800, 1000, 500])
+    ax.plot(Pl, Tl, color=RED, lw=2, ls='--')
+    ax.text(30, 3600, 'molecular fluid H₂', fontsize=9)
+    ax.text(320, 3200, 'atomic metallic fluid', fontsize=9, color=RED)
+    ax.axvspan(450, 600, ymax=0.08, color=ORANGE, alpha=0.35)
+    ax.text(520, 250, 'solid\nmetal?', fontsize=8, color=ORANGE)
+    pts = [(140, 3000, 'Weir et al. 1996 (shock)', 's', GREEN, (150, 3150)),
+           (200, 1800, 'NIF 2018 (deuterium)', 'D', GREEN, (210, 1950)),
+           (300, 1000, 'Z machine 2015 (deuterium)', '^', GREEN, (310, 1150)),
+           (342, 100, 'Narayana et al. 1998:\nstill insulating', 'x', INK, (250, 650)),
+           (425, 80, 'Loubeyre et al. 2020', 'o', ORANGE, (380, 900)),
+           (495, 5.5, 'Dias & Silvera 2017', '*', ORANGE, (470, 1250))]
+    for x, y, lab, mk, col, xy in pts:
+        ax.plot([x], [max(y, 40)], mk, color=col, ms=8)
+        ax.annotate(lab, xy=(x, max(y, 40)), xytext=xy, fontsize=7, color=col,
+                    arrowprops=dict(arrowstyle='-', color=col, lw=0.6))
+    ax.annotate('Wigner–Huntington 1935\nprediction: 25 GPa', xy=(25, 60), xytext=(40, 1500), fontsize=7.5,
+                arrowprops=dict(arrowstyle='->', color=GREY), color=GREY)
+    ax.set_xlim(0, 600); ax.set_ylim(0, 5000)
+    ax.set_xlabel('pressure (GPa)'); ax.set_ylabel('temperature (K)')
+    ax.set_title('hydrogen phase diagram (schematic): melting line has a maximum', fontsize=9)
+    f.tight_layout()
+    save('MHY-1-phase')
+
+
+@fig('MHY-2-drude')
+def mhy_drude():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    ax = axs[0]
+    E = np.linspace(0.3, 45, 800)
+    for wp, g, col, lab in ((30.1, 1.0, ORANGE, 'ħω_p = 30.1 eV (Dias & Silvera)'), (15.0, 1.0, BLUE, 'ħω_p = 15 eV')):
+        eps = 1 - wp ** 2 / (E ** 2 + 1j * g * E)
+        n = np.sqrt(eps)
+        R = np.abs((n - 1) / (n + 1)) ** 2
+        ax.plot(E, R, color=col, lw=2, label=lab)
+    ax.axvspan(1.65, 3.26, color=GREY, alpha=0.2); ax.text(2.0, 0.08, 'visible', fontsize=7, rotation=90)
+    ax.set_xlabel('photon energy (eV)'); ax.set_ylabel('reflectance')
+    ax.set_xscale('log'); ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('Drude metal: mirror below the plasma edge', fontsize=9)
+    ax = axs[1]
+    labels = ['gap, H₂ at 1 atm', 'gap at 140 GPa\n(Weir et al.)', r'$k_BT$ at 3000 K']
+    vals = [15, 0.3, 0.2585]
+    ax.barh(range(3), vals, color=[BLUE, RED, ORANGE])
+    ax.set_xscale('log'); ax.set_yticks(range(3)); ax.set_yticklabels(labels, fontsize=8)
+    for i, v in enumerate(vals):
+        ax.text(v * 1.1, i, f'{v:g} eV', va='center', fontsize=8)
+    ax.set_xlim(0.1, 60); ax.set_xlabel('energy (eV)')
+    ax.set_title('1996: the gap shrank to about k_BT', fontsize=9)
+    f.tight_layout()
+    save('MHY-2-drude')
+
+
+@fig('MHY-3-jupiter')
+def mhy_jupiter():
+    f, ax = plt.subplots(figsize=(5.2, 5.0))
+    ax.add_patch(Circle((0, 0), 1.0, color='#e8c39e'))
+    ax.add_patch(Circle((0, 0), 0.85, color=RED, alpha=0.55))
+    ax.add_patch(Circle((0, 0), 0.45, color='#8c564b', alpha=0.55))
+    ax.add_patch(Circle((0, 0), 0.15, color=INK, alpha=0.7))
+    ax.text(0, 0.91, 'molecular H₂ + He', ha='center', fontsize=8)
+    ax.text(0, 0.6, 'liquid metallic hydrogen', ha='center', fontsize=8, color='white')
+    ax.text(0, 0.25, 'dilute core\n(H, He + heavy elements)', ha='center', fontsize=7, color='white')
+    ax.text(0, -0.05, 'compact\ncore?', ha='center', fontsize=6.5, color='white')
+    ax.annotate('~0.85 R_J, ~1.5–2 Mbar', xy=(0.6, -0.6), xytext=(0.55, -1.15), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.set_xlim(-1.2, 1.2); ax.set_ylim(-1.3, 1.15); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Jupiter interior (schematic)', fontsize=9)
+    save('MHY-3-jupiter')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
