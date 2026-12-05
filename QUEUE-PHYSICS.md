@@ -187,7 +187,7 @@
 - [x] Hierarchy problem
 - [x] High-energy nuclear physics
 - [x] Hulse–Taylor pulsar
-- [ ] Hydrogen ion
+- [x] Hydrogen ion
 - [ ] Hydrogen spectral series
 - [ ] Hydrogen-alpha
 - [ ] Illuminance
