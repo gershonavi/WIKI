@@ -9942,6 +9942,78 @@ def gpn_gap():
     save('GPN-2-gap')
 
 
+
+# ===================================================================== Graphyne
+def _graphyne(ax, n, L, title):
+    rb = 1.40
+    a1 = np.array([L, 0.0]); a2 = np.array([L / 2, L * np.sqrt(3) / 2])
+    centers = [i * a1 + j * a2 for i in range(-1, 3) for j in range(-1, 3)]
+    for c0 in centers:
+        ang = np.radians(np.arange(6) * 60)
+        V = c0 + rb * np.stack([np.cos(ang), np.sin(ang)], 1)
+        ax.add_patch(Polygon(V, closed=True, fill=False, ec=INK, lw=1.2))
+        ax.plot(V[:, 0], V[:, 1], 'o', color=BLUE, ms=3.2)
+        for k in range(0, 6, 2):                       # chains along 0°, 120°, 240° to the neighbours
+            u = np.array([np.cos(ang[k]), np.sin(ang[k])])
+            p0, p1 = c0 + rb * u, c0 + (L - rb) * u
+            pts = [p0 + (p1 - p0) * (m + 1) / (2 * n + 1) for m in range(2 * n)]
+            ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=INK, lw=1)
+            for m in range(0, 2 * n, 2):
+                q0, q1 = pts[m], pts[m + 1]
+                nrm = np.array([-u[1], u[0]]) * 0.12
+                ax.plot([q0[0] + nrm[0], q1[0] + nrm[0]], [q0[1] + nrm[1], q1[1] + nrm[1]], color=INK, lw=0.8)
+                ax.plot([q0[0] - nrm[0], q1[0] - nrm[0]], [q0[1] - nrm[1], q1[1] - nrm[1]], color=INK, lw=0.8)
+            for q in pts:
+                ax.plot(*q, 'o', color=RED, ms=3.2)
+    ax.set_xlim(-1.5, 1.6 * L); ax.set_ylim(-1.5, 1.4 * L); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title(title, fontsize=8)
+
+
+@fig('GYN-1-structure')
+def gyn_structure():
+    f, axs = plt.subplots(1, 2, figsize=(8.8, 4.2))
+    _graphyne(axs[0], 1, 6.86, 'γ-graphyne (graphyne-1): a = 6.86 Å, 12 atoms per cell')
+    _graphyne(axs[1], 2, 9.46, 'graphdiyne (graphyne-2): a = 9.46 Å, 18 atoms per cell')
+    axs[1].plot([], [], 'o', color=BLUE, label='sp² (benzene rings)')
+    axs[1].plot([], [], 'o', color=RED, label='sp (acetylenic links, ≡)')
+    axs[1].legend(fontsize=8, frameon=False, loc='upper center', bbox_to_anchor=(0.0, -0.01), ncol=2)
+    save('GYN-1-structure')
+
+
+@fig('GYN-2-dirac')
+def gyn_dirac():
+    t, a = 2.7, 1.42
+    a1 = a * np.array([1.5, np.sqrt(3) / 2]); a2 = a * np.array([1.5, -np.sqrt(3) / 2])
+    G = np.array([0, 0]); K = np.array([2 * np.pi / (3 * a), 2 * np.pi / (3 * np.sqrt(3) * a)])
+    M = np.array([2 * np.pi / (3 * a), 0])
+    path = []; ticks = [0]
+    for P, Q in [(G, K), (K, M), (M, G)]:
+        seg = [P + (Q - P) * s for s in np.linspace(0, 1, 150)]
+        path += seg; ticks.append(len(path) - 1)
+    path = np.array(path)
+    fk = np.abs(1 + np.exp(1j * path @ a1) + np.exp(1j * path @ a2))
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.3))
+    x = np.arange(len(path))
+    axs[0].plot(x, t * fk, color=BLUE, lw=2); axs[0].plot(x, -t * fk, color=RED, lw=2)
+    axs[0].set_xticks(ticks); axs[0].set_xticklabels(['Γ', 'K', 'M', 'Γ'])
+    axs[0].axhline(0, color=GREY, lw=0.6); axs[0].set_ylabel('E (eV)')
+    axs[0].set_title('honeycomb tight binding (graphene, t = 2.7 eV): E = ±t|f(k)|', fontsize=8)
+    q = np.linspace(-0.25, 0.25, 200)
+    vf = 3 * t * a / 2                                   # eV·Å  (= ħ v_F)
+    axs[1].plot(q, vf * np.abs(q), color=BLUE, lw=2, label=f'graphene: ħv_F = 3ta/2 = {vf:.2f} eV·Å')
+    axs[1].plot(q, -vf * np.abs(q), color=RED, lw=2)
+    Eg = 0.48
+    axs[1].plot(q, np.sqrt((Eg / 2) ** 2 + (0.6 * vf * q) ** 2), color=GREEN, lw=1.5, ls='--',
+                label='γ-graphyne (schematic): gap 0.48 eV')
+    axs[1].plot(q, -np.sqrt((Eg / 2) ** 2 + (0.6 * vf * q) ** 2), color=GREEN, lw=1.5, ls='--')
+    axs[1].set_xlabel('distance from K (Å⁻¹)'); axs[1].set_ylabel('E (eV)')
+    axs[1].legend(fontsize=7, frameon=False, loc='upper center')
+    axs[1].set_title('Dirac cone near K vs a gapped band edge', fontsize=8)
+    axs[1].set_ylim(-1.6, 1.9)
+    f.tight_layout()
+    save('GYN-2-dirac')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

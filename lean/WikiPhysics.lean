@@ -98,6 +98,7 @@ import WikiPhysics.GradientIndexOptics
 import WikiPhysics.GrandCanonical
 import WikiPhysics.GranularMaterial
 import WikiPhysics.Graphane
+import WikiPhysics.Graphyne
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
