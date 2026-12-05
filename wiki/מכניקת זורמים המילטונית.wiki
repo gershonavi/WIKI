@@ -1,0 +1,87 @@
+'''מכניקת זורמים המילטונית''' היא היישום של שיטות [[מכניקה המילטונית|המכניקה ההמילטונית]] ל[[מכניקת זורמים]]. הפורמליזם הזה חל רק על זורמים לא [[דיסיפציה|דיסיפטיביים]] — בלי צמיגות ובלי הולכת חום.
+
+'''הרעיון.''' במכניקה ההמילטונית של חלקיקים, המצב הוא קבוצה סופית של זוגות (מקום, תנע) <math>(q_i,p_i)</math>, וההתפתחות בזמן נקבעת על ידי פונקציה אחת — האנרגיה <math>H(q,p)</math> — דרך משוואות המילטון, <math>\dot q_i=\partial H/\partial p_i</math> ו-<math>\dot p_i=-\partial H/\partial q_i</math>. בזורם, המצב הוא '''שדות''' — פונקציות של המקום — ולכן האינדקס הבדיד <math>i</math> מוחלף במשתנה רציף <math>\mathbf x</math>, הסכומים מוחלפים באינטגרלים, והנגזרות החלקיות מוחלפות ב[[נגזרת פונקציונלית|נגזרות פונקציונליות]]. היתרון: חוקי השימור (אנרגיה, תנע, ובזרימה עם מערבולות גם [[הליסיטי]] וגדלים נוספים) נובעים מסימטריות, כמו ב[[משפט נתר]], ואפשר להשתמש בכלים של מערכות המילטוניות — יציבות, תורת הפרעות ושיטות נומריות ששומרות על המבנה.
+
+== זרימה בארוטרופית ללא מערבולות ==
+ניקח את הדוגמה הפשוטה של זורם [[בארוטרופי]] (שהלחץ בו תלוי רק בצפיפות), [[זורם אידיאלי|ללא צמיגות]] ו[[זרימה פוטנציאלית|ללא מערבולות]].
+
+במקרה הזה, [[משתנים צמודים|השדות הצמודים]] הם שדה [[צפיפות מסה|צפיפות המסה]] <math>\rho</math> ו[[פוטנציאל מהירות|פוטנציאל המהירות]] <math>\varphi</math>. [[סוגרי פואסון]] נתונים על ידי
+:<math>\{\rho(\mathbf y),\varphi(\mathbf x)\}=\delta^d(\mathbf x-\mathbf y),</math>
+וההמילטוניאן על ידי:
+:<math>H=\int d^dx\,\mathcal H=\int d^dx\left(\frac12\rho(\nabla\varphi)^2+e(\rho)\right),</math>
+כאשר <math>e</math> היא צפיפות ה[[אנרגיה פנימית|אנרגיה הפנימית]] (ליחידת נפח), כפונקציה של <math>\rho</math>. האיבר הראשון הוא צפיפות האנרגיה הקינטית, <math>\tfrac12\rho u^2</math>, עם <math>\mathbf u=\nabla\varphi</math>.
+
+'''הקשר ללחץ.''' בזרימה הבארוטרופית הזו, האנרגיה הפנימית קשורה ללחץ <math>p</math> כך:
+:<math>e''=\frac1\rho p',</math>
+כאשר הגרש מסמן גזירה לפי <math>\rho</math>. '''גזירה:''' נסתכל על אלמנט זורם בעל מסה קבועה <math>M</math> ונפח <math>V=M/\rho</math>. האנרגיה הפנימית שלו היא <math>eV=Me/\rho</math>. לפי [[החוק הראשון של התרמודינמיקה]], בתהליך הפיך בלי מעבר חום, <math>d(eV)=-p\,dV</math>. נחשב את שני האגפים כפונקציות של <math>\rho</math>: <math>\frac d{d\rho}\left(\frac{Me}\rho\right)=M\frac{\rho e'-e}{\rho^2}</math>, ו-<math>-p\frac{dV}{d\rho}=\frac{pM}{\rho^2}</math>. משווים ומקבלים
+:<math>p=\rho e'-e.</math>
+גוזרים שוב לפי <math>\rho</math>: <math>p'=e'+\rho e''-e'=\rho e''</math>, וזה הקשר שלמעלה. '''דוגמה — גז איזותרמי:''' <math>p=c^2\rho</math> (<math>c</math> קבוע) מתקבל מ-<math>e=c^2\rho\ln\rho</math>: אז <math>e'=c^2(\ln\rho+1)</math>, ולכן <math>\rho e'-e=c^2\rho</math>, ו-<math>e''=c^2/\rho</math>.
+
+=== משוואות התנועה ===
+המבנה ההמילטוני הזה נותן את שתי [[משוואות תנועה|משוואות התנועה]] הבאות:
+:<math>\begin{align}\frac{\partial\rho}{\partial t}&=+\frac{\delta H}{\delta\varphi}=-\nabla\cdot(\rho\mathbf u),\\\frac{\partial\varphi}{\partial t}&=-\frac{\delta H}{\delta\rho}=-\frac12\mathbf u\cdot\mathbf u-e',\end{align}</math>
+כאשר <math>\mathbf u\ \stackrel{\text{def}}=\ \nabla\varphi</math> היא המהירות, והיא [[זרימה פוטנציאלית|חסרת מערבולות]]. כאן <math>\delta H/\delta\varphi</math> ו-<math>\delta H/\delta\rho</math> הן [[נגזרת פונקציונלית|נגזרות פונקציונליות]], ולא נגזרות חלקיות של הצפיפות <math>\mathcal H</math> (שאינה תלויה ב-<math>\varphi</math> עצמה, אלא רק בגרדיאנט שלה).
+
+'''חישוב הנגזרות הפונקציונליות.''' הנגזרת הפונקציונלית מוגדרת על ידי השינוי ב-<math>H</math> תחת שינוי קטן בשדה: <math>\delta H=\int\frac{\delta H}{\delta\varphi}\delta\varphi\,d^dx</math>.
+* '''לפי <math>\varphi</math>:''' <math>\delta H=\int\rho\nabla\varphi\cdot\nabla\delta\varphi\,d^dx=-\int\nabla\cdot(\rho\nabla\varphi)\,\delta\varphi\,d^dx</math>. בצעד השני עשינו אינטגרציה בחלקים (משפט הדיברגנץ), בהנחה שהשדות דועכים בשפה או מחזוריים. לכן <math>\delta H/\delta\varphi=-\nabla\cdot(\rho\mathbf u)</math>.
+* '''לפי <math>\rho</math>:''' <math>\mathcal H</math> תלויה ב-<math>\rho</math> בלי נגזרות, ולכן <math>\delta H/\delta\rho=\partial\mathcal H/\partial\rho=\tfrac12(\nabla\varphi)^2+e'(\rho)</math>.
+'''הסימנים.''' סוגרי הפואסון <math>\{\rho,\varphi\}=\delta</math> אומרים ש-<math>\rho</math> משחקת את תפקיד ה"קואורדינטה" ו-<math>\varphi</math> את תפקיד ה"תנע". לכן <math>\dot\rho=\delta H/\delta\varphi</math> ו-<math>\dot\varphi=-\delta H/\delta\rho</math>, בדיוק כמו <math>\dot q=\partial H/\partial p</math> ו-<math>\dot p=-\partial H/\partial q</math>.
+
+המשוואה הראשונה היא [[משוואת הרציפות]] — שימור המסה. המשוואה השנייה היא [[משוואת ברנולי]] הלא-סטציונרית: <math>\partial_t\varphi+\tfrac12u^2+h=0</math>, כאשר <math>h=e'</math> היא ה[[אנתלפיה]] ליחידת מסה. ('''למה <math>e'</math> היא אנתלפיה:''' <math>h=(e+p)/\rho=(e+\rho e'-e)/\rho=e'</math>.)
+
+=== משוואות אוילר ===
+המשוואה השנייה מובילה ל[[משוואות אוילר (דינמיקת זורמים)|משוואות אוילר]]:
+:<math>\frac{\partial\mathbf u}{\partial t}+(\mathbf u\cdot\nabla)\mathbf u=-e''\nabla\rho=-\frac1\rho\nabla p,</math>
+אחרי שמנצלים את העובדה שה[[ערבוליות]] היא אפס:
+:<math>\nabla\times\mathbf u=\mathbf 0.</math>
+'''פירוט:''' לוקחים גרדיאנט של המשוואה השנייה: <math>\partial_t\mathbf u=-\nabla\left(\tfrac12u^2\right)-\nabla e'</math>.
+* '''האיבר הקינטי.''' לפי הזהות הווקטורית, <math>\nabla\left(\tfrac12u^2\right)=(\mathbf u\cdot\nabla)\mathbf u+\mathbf u\times(\nabla\times\mathbf u)</math>. כשהערבוליות אפס, נשאר <math>(\mathbf u\cdot\nabla)\mathbf u</math>. ברכיבים: <math>\partial_i\left(\tfrac12\sum_ju_j^2\right)=\sum_ju_j\partial_iu_j</math>. מאחר ש-<math>u_j=\partial_j\varphi</math>, מתקיים <math>\partial_iu_j=\partial_i\partial_j\varphi=\partial_ju_i</math>, ולכן זה <math>\sum_ju_j\partial_ju_i</math>.
+* '''איבר הלחץ.''' לפי כלל השרשרת, <math>\nabla e'(\rho)=e''\nabla\rho</math>, ולפי הקשר שלמעלה, <math>e''\nabla\rho=\frac{p'}\rho\nabla\rho=\frac1\rho\nabla p</math>.
+
+=== גלי קול ===
+[[קובץ:HFM-1-sound.svg|ממוזער|500px|פתרון נומרי של משוואות המילטון לזורם איזותרמי בממד אחד (<math>c=1</math>). משמאל: הפרעה קטנה בצפיפות מתפצלת לשני גלי קול, שנעים בדיוק במהירות <math>c</math> (הקווים המקווקווים). מימין: בהפרעה גדולה החלקים הצפופים נעים מהר יותר, והחזיתות מתחדדות עד שנוצר הלם. בנקודה הזו הזורם הלא-דיסיפטיבי מפסיק להיות מודל טוב: בשריג מופיעות תנודות, ובמציאות צמיגות מייצבת את ההלם.]]
+המבנה ההמילטוני מוביל ישירות לגלי קול. '''ליניאריזציה:''' נכתוב <math>\rho=\rho_0+\rho_1</math>, כאשר <math>\rho_1</math> ו-<math>\varphi</math> קטנים, ונשאיר רק איברים מסדר ראשון. ההמילטוניאן הופך לריבועי:
+:<math>H\approx\int\left(\tfrac12\rho_0(\nabla\varphi)^2+\tfrac12e''(\rho_0)\rho_1^2\right)d^dx+\text{const},</math>
+ומשוואות התנועה הן <math>\dot\rho_1=-\rho_0\nabla^2\varphi</math> ו-<math>\dot\varphi=-e''(\rho_0)\rho_1</math>. גוזרים את הראשונה לפי הזמן ומציבים את השנייה:
+:<math>\ddot\rho_1=\rho_0e''(\rho_0)\nabla^2\rho_1=c_s^2\nabla^2\rho_1,\qquad c_s^2=\rho_0e''(\rho_0)=p'(\rho_0).</math>
+זו [[משוואת הגלים]], ו[[מהירות הקול]] היא <math>c_s=\sqrt{dp/d\rho}</math>. לגל מישורי <math>\rho_1=A\cos(kx-\omega t)</math> מתקבל <math>-\omega^2A=-c_s^2k^2A</math>, כלומר <math>\omega=c_sk</math>: אין [[נפיצה (פיזיקה)|נפיצה]], ולכן פולס שומר על צורתו (באיור, משמאל). '''באוויר''' הדחיסה של גלי קול היא [[תהליך אדיאבטי|אדיאבטית]], <math>p\propto\rho^\gamma</math>, ולכן <math>c_s^2=\gamma p/\rho</math>. עם <math>\gamma=1.4</math>, <math>p=101\,325</math> פסקל ו-<math>\rho=1.2041</math> ק"ג למ"ק (20°C), מתקבל <math>c_s=343.2</math> מטר לשנייה, בהתאמה לערך הנמדד.
+
+=== שימור האנרגיה ===
+[[קובץ:HFM-2-conservation.svg|ממוזער|450px|בפתרון הנומרי (שבו השדות מוגדרים על שריג והאינטגרל מוחלף בסכום) המסה נשמרת עד דיוק המכונה. ההמילטוניאן נשמר עד שגיאת שיטת האינטגרציה (רונגה-קוטה מסדר 4). בהפרעה הגדולה השגיאה גדלה כשההלם מתחיל להיווצר.]]
+ההמילטוניאן נשמר בזמן. '''הוכחה:''' <math>\frac{dH}{dt}=\int\left(\frac{\delta H}{\delta\rho}\dot\rho+\frac{\delta H}{\delta\varphi}\dot\varphi\right)d^dx=\int\left(\frac{\delta H}{\delta\rho}\frac{\delta H}{\delta\varphi}-\frac{\delta H}{\delta\varphi}\frac{\delta H}{\delta\rho}\right)d^dx=0.</math> המסה <math>\int\rho\,d^dx</math> נשמרת כי <math>\dot\rho</math> הוא דיברגנץ. גם התנע, <math>\int\rho\nabla\varphi\,d^dx</math>, נשמר, כתוצאה מאינווריאנטיות ההמילטוניאן להזזות.
+
+== זרימה עם מערבולות וניסוחים לא קנוניים ==
+הניסוח הקנוני שלמעלה מתאר רק זרימה חסרת מערבולות. בזרימה כללית, במשתנים האוילריים (<math>\mathbf u</math>, <math>\rho</math>), הדינמיקה היא '''לא קנונית''': סוגרי הפואסון תלויים בשדות עצמם (סוגרי לי-פואסון), ויש להם אינסוף [[קזימיר (מכניקה המילטונית)|אינווריאנטים של קזימיר]] — גדלים שנשמרים לכל המילטוניאן. בזורם דו-ממדי לא דחיס, לדוגמה, <math>\int f(\omega)\,d^2x</math> נשמר לכל פונקציה <math>f</math> של הערבוליות <math>\omega</math>. בתלת-ממד, ה[[הליסיטי]] <math>\int\mathbf u\cdot(\nabla\times\mathbf u)\,d^3x</math> הוא קזימיר. אפשר לחזור לתיאור קנוני במשתני לגראנז' (מקום החלקיקים) או בעזרת פוטנציאלים של קלבש (<math>\mathbf u=\nabla\varphi+\alpha\nabla\beta</math>).
+
+מאחר שדינמיקת זורמים מתוארת על ידי דינמיקה לא קנונית, שיש לה אינסוף אינווריאנטים של קזימיר, אפשר להציג ניסוח המילטוני חלופי של דינמיקת זורמים בעזרת [[מכניקת נמבו]]. בניסוח הזה, הקזימיר (למשל ההליסיטי או ה[[אנסטרופיה]]) משמש כ"המילטוניאן שני", וההתפתחות נכתבת בסוגריים שתלויים בשני הגדלים השמורים.
+
+== ראו גם ==
+* [[העיקרון הווריאציוני של לוק]]
+* [[תורת שדות המילטונית]]
+* [[משוואות אוילר (דינמיקת זורמים)]]
+* [[זרימה פוטנציאלית]]
+* [[משוואת ברנולי]]
+* [[מהירות הקול]]
+* [[המילטוניאן (מכניקת הקוונטים)]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/HamiltonianFluid.lean HamiltonianFluid.lean]:
+* <math>dp/d\rho=\rho e''</math> כש-<math>p=\rho e'-e</math>.
+* הנגזרות והלחץ של הגז האיזותרמי.
+* הזהות <math>\sum_ju_j\partial_iu_j=\sum_ju_j\partial_ju_i</math> כשמטריצת הגרדיאנט סימטרית.
+* שימור האנרגיה במשוואות קנוניות.
+* יחס הנפיצה של גלי קול.
+* מהירות הקול באוויר, 343.0–343.5 מטר לשנייה, בתוך תחום השגיאה של הערך הנמדד (אקסיומה).
+
+== לקריאה נוספת ==
+* G. Badin, F. Crisciani, ''Variational Formulation of Fluid and Geophysical Fluid Dynamics — Mechanics, Symmetries and Conservation Laws'', Springer, 2018.
+* P. J. Morrison, "Hamiltonian Fluid Mechanics", ''Encyclopedia of Mathematical Physics'', כרך 2, Elsevier, 2006, עמ' 593–600.
+* P. J. Morrison, "Hamiltonian Description of the Ideal Fluid", ''Reviews of Modern Physics'' 70 (1998) 467.
+* R. Salmon, "Hamiltonian Fluid Mechanics", ''Annual Review of Fluid Mechanics'' 20 (1988) 225.
+* T. G. Shepherd, "Symmetries, Conservation Laws, and Hamiltonian Structure in Geophysical Fluid Dynamics", ''Advances in Geophysics'' 32 (1990) 287.
+* G. E. Swaters, ''Introduction to Hamiltonian Fluid Dynamics and Stability Theory'', Chapman & Hall/CRC, 2000.
+* P. Névir, R. Blender, "A Nambu representation of incompressible hydrodynamics using helicity and enstrophy", ''Journal of Physics A'' 26 (1993) L1189.
+* R. Blender, G. Badin, "Hydrodynamic Nambu mechanics derived by geometric constraints", ''Journal of Physics A'' 48 (2015) 105501.
+
+[[קטגוריה:דינמיקת זורמים]]
+[[קטגוריה:פיזיקה מתמטית]]

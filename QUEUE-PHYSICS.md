@@ -181,7 +181,7 @@
 - [x] Ground state
 - [x] Gyromagnetic ratio
 - [x] Hamiltonian (quantum mechanics)
-- [ ] Hamiltonian fluid mechanics
+- [x] Hamiltonian fluid mechanics
 - [ ] Heat pump and refrigeration cycle
 - [ ] Helium atom
 - [ ] Hierarchy problem
