@@ -207,7 +207,7 @@
 - [x] Linear density
 - [x] Linear motion
 - [x] Linear particle accelerator
-- [ ] Linearization
+- [x] Linearization
 - [ ] Local hidden-variable theory
 - [ ] Lorentz covariance
 - [ ] Lorentz group
