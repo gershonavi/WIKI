@@ -125,7 +125,7 @@ theorem hamilton_form (ħ adot : ℂ) (hħ : ħ ≠ 0) :
 /-! ### Rigid rotor: carbon monoxide -/
 
 /-- Reduced mass of ¹²C¹⁶O (kg) and equilibrium bond length (m). -/
-def mu : ℝ := 12 * 15.99491462 / (12 + 15.99491462) * 1.66053906892e-27
+noncomputable def mu : ℝ := 12 * 15.99491462 / (12 + 15.99491462) * 1.66053906892e-27
 def re : ℝ := 1.128323e-10
 
 noncomputable def Be : ℝ := h / (8 * Real.pi ^ 2 * mu * re ^ 2)
