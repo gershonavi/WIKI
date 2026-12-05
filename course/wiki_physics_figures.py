@@ -12824,6 +12824,67 @@ def lcv_alvager():
     save('LCV-2-alvager')
 
 
+@fig('LGR-1-orbits')
+def lgr_orbits():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    f = plt.figure(figsize=(9.6, 3.6))
+    u = np.linspace(0, 2 * np.pi, 60)
+    titles = ['Q > 0: two-sheet hyperboloid\n(massive particles, timelike)',
+              'Q = 0: light cone\n(massless particles)',
+              'Q < 0: one-sheet hyperboloid\n(spacelike, tachyons)']
+    for k in range(3):
+        ax = f.add_subplot(1, 3, k + 1, projection='3d')
+        if k == 0:
+            s = np.linspace(0, 1.6, 30); S, U = np.meshgrid(s, u)
+            for sg, col in ((1, BLUE), (-1, RED)):
+                ax.plot_surface(np.sinh(S) * np.cos(U), np.sinh(S) * np.sin(U), sg * np.cosh(S), color=col, alpha=0.45, lw=0)
+        elif k == 1:
+            r = np.linspace(0, 2.5, 30); Rr, U = np.meshgrid(r, u)
+            for sg, col in ((1, BLUE), (-1, RED)):
+                ax.plot_surface(Rr * np.cos(U), Rr * np.sin(U), sg * Rr, color=col, alpha=0.45, lw=0)
+        else:
+            s = np.linspace(-1.6, 1.6, 30); S, U = np.meshgrid(s, u)
+            ax.plot_surface(np.cosh(S) * np.cos(U), np.cosh(S) * np.sin(U), np.sinh(S), color=GREEN, alpha=0.45, lw=0)
+        ax.set_xlabel('x', fontsize=7); ax.set_ylabel('y', fontsize=7); ax.set_zlabel('t', fontsize=7)
+        ax.set_xticks([]); ax.set_yticks([]); ax.set_zticks([])
+        ax.set_title(titles[k], fontsize=8)
+        ax.view_init(elev=12, azim=35)
+    f.tight_layout()
+    save('LGR-1-orbits')
+
+
+@fig('LGR-2-sky')
+def lgr_sky():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 4.0))
+    ax = axs[0]
+    th = np.linspace(0, np.pi, 300)
+    for b, col in ((0, GREY), (0.5, BLUE), (0.9, GREEN), (0.99, RED)):
+        thp = np.arccos((np.cos(th) + b) / (1 + b * np.cos(th)))
+        ax.plot(np.degrees(th), np.degrees(thp), color=col, lw=2, label=f'β = {b}')
+    ax.set_xlabel('angle from the direction of motion, at rest (deg)')
+    ax.set_ylabel('apparent angle while moving (deg)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('aberration: the sky crowds forward', fontsize=9)
+    ax = axs[1]
+    rng = np.random.default_rng(3)
+    n = 500
+    z = rng.uniform(-1, 1, n); ph = rng.uniform(0, 2 * np.pi, n)
+    thz = np.arccos(z)
+    keep = thz < np.radians(150)
+    r0 = np.tan(thz / 2)
+    b = 0.8; k = np.sqrt((1 - b) / (1 + b))
+    ax.scatter(r0[keep] * np.cos(ph[keep]), r0[keep] * np.sin(ph[keep]), s=4, color=GREY, label='at rest')
+    ax.scatter(k * r0[keep] * np.cos(ph[keep]), k * r0[keep] * np.sin(ph[keep]), s=4, color=BLUE, label='same stars, moving at 0.8c toward the centre')
+    tt = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(tt), np.sin(tt), color=INK, lw=0.8, ls='--'); ax.text(0.72, 0.75, '90°', fontsize=7)
+    ax.set_xlim(-3.7, 3.7); ax.set_ylim(-3.7, 3.7); ax.set_aspect('equal')
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title(r'stereographic map: the boost shrinks it by $e^{-\eta}$ = 1/3', fontsize=9)
+    f.tight_layout()
+    save('LGR-2-sky')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
