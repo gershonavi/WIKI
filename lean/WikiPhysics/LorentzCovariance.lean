@@ -70,12 +70,12 @@ theorem B2E2_invariant (γ u ex ey ez bx by_ bz : ℝ) (hγ : γ ^ 2 * (1 - u ^ 
 /-! ## Light from a moving source -/
 
 /-- Relativistic addition of c and v gives c. -/
-theorem light_speed_addition (c v : ℝ) (hc : c ≠ 0) (h : 1 + v / c ≠ 0) :
+theorem light_speed_addition (c v : ℝ) (hc : c ≠ 0) (hcv : c + v ≠ 0) :
     (c + v) / (1 + v * c / c ^ 2) = c := by
-  have h' : c + v ≠ 0 := by
-    intro h0; apply h; field_simp; linarith
-  field_simp
-  ring
+  have h1 : 1 + v * c / c ^ 2 = (c + v) / c := by
+    field_simp <;> ring
+  rw [h1]
+  field_simp <;> ring
 
 /-- Speed of the π⁰ (E = 6 GeV, m = 135 MeV): β > 0.9997. -/
 theorem pion_speed : (0.9997 : ℝ) < Real.sqrt (1 - (0.135 / 6) ^ 2) := by
