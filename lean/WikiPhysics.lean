@@ -85,6 +85,7 @@ import WikiPhysics.FluctuationDissipation
 import WikiPhysics.FocalLength
 import WikiPhysics.FoucaultSpeedOfLight
 import WikiPhysics.FourMomentum
+import WikiPhysics.FreeBodyDiagram
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

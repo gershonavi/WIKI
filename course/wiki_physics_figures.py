@@ -8806,6 +8806,131 @@ def fmo_threshold():
     save('FMO-4-threshold')
 
 
+
+def _arrow(ax, x, y, dx, dy, col, lab=None, off=(0.05, 0.05), hatch=False):
+    ax.annotate('', xy=(x + dx, y + dy), xytext=(x, y), arrowprops=dict(arrowstyle='-|>', color=col, lw=1.8))
+    if hatch:
+        mx, my = x + 0.5 * dx, y + 0.5 * dy
+        nx, ny = -dy, dx
+        L = np.hypot(nx, ny)
+        nx, ny = 0.06 * nx / L, 0.06 * ny / L
+        for k in (-0.04, 0.04):
+            ax.plot([mx + k * dx - nx, mx + k * dx + nx], [my + k * dy - ny, my + k * dy + ny], color=col, lw=1)
+    if lab:
+        ax.text(x + dx + off[0], y + dy + off[1], lab, fontsize=8, color=col)
+
+
+@fig('FBD-1-ramp')
+def fbd_ramp():
+    th = np.radians(25)
+    f, axs = plt.subplots(1, 2, figsize=(7.6, 3.2))
+    ax = axs[0]
+    ax.fill([0, 3, 3], [0, 0, 3 * np.tan(th)], color='#dddddd')
+    u = np.array([np.cos(th), np.sin(th)]); n = np.array([-np.sin(th), np.cos(th)])
+    c0 = 1.6 * u
+    corners = [c0, c0 + 0.7 * u, c0 + 0.7 * u + 0.5 * n, c0 + 0.5 * n]
+    ax.fill([p[0] for p in corners], [p[1] for p in corners], color=BLUE, alpha=0.5)
+    ax.text(0.45, 0.06, 'θ', fontsize=9)
+    ax.set_xlim(-0.2, 3.2); ax.set_ylim(-0.2, 2.0); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('block resting on a ramp', fontsize=8)
+    ax = axs[1]
+    ctr = np.array([0.0, 0.0])
+    sq = [ctr + a * u * 0.35 + b * n * 0.25 for a, b in [(-1, -1), (1, -1), (1, 1), (-1, 1)]]
+    ax.fill([p[0] for p in sq], [p[1] for p in sq], color=BLUE, alpha=0.3)
+    _arrow(ax, 0, 0, 0, -1.2, INK, 'mg', (0.05, -0.1))
+    base = ctr - 0.25 * n
+    _arrow(ax, base[0], base[1], 1.2 * np.cos(th) * n[0], 1.2 * np.cos(th) * n[1], RED, 'N', (-0.15, 0.05), hatch=True)
+    _arrow(ax, base[0], base[1], 1.2 * np.sin(th) * u[0], 1.2 * np.sin(th) * u[1], GREEN, 'F_f', (0.05, -0.05), hatch=True)
+    ax.annotate('', xy=(-1.3 + 0.5 * u[0], -1.0 + 0.5 * u[1]), xytext=(-1.3, -1.0), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.annotate('', xy=(-1.3 - 0.5 * n[0] * -1, -1.0 + 0.5 * n[1]), xytext=(-1.3, -1.0), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.text(-1.3 + 0.55 * u[0], -1.0 + 0.55 * u[1], 'x', fontsize=8, color=GREY)
+    ax.text(-1.3 + 0.55 * n[0], -1.0 + 0.55 * n[1], 'y', fontsize=8, color=GREY)
+    ax.set_xlim(-1.6, 1.4); ax.set_ylim(-1.5, 1.4); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('its free body diagram (reactions hatched)', fontsize=8)
+    f.tight_layout()
+    save('FBD-1-ramp')
+
+
+@fig('FBD-2-incline')
+def fbd_incline():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    th = np.linspace(0, 60, 300)
+    t = np.radians(th)
+    ax = axs[0]
+    ax.plot(th, np.cos(t), color=RED, lw=2, label='N / mg = cos θ')
+    ax.plot(th, np.sin(t), color=GREEN, lw=2, label='friction needed F_f / mg = sin θ')
+    ax.plot(th, 0.5 * np.cos(t), color=GREEN, lw=1.2, ls='--', label='largest static friction μ_s N, μ_s = 0.5')
+    ts = np.degrees(np.arctan(0.5))
+    ax.axvline(ts, color=GREY, ls=':', lw=1)
+    ax.text(ts + 1, 1.08, f'slides above θ = arctan μ_s = {ts:.1f}°', fontsize=7)
+    ax.set_ylim(0, 1.25)
+    ax.set_xlabel('ramp angle θ (deg)'); ax.set_ylabel('force / mg')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('equilibrium on a ramp', fontsize=8)
+    ax = axs[1]
+    mu = np.linspace(0.05, 1.5, 300)
+    ax.plot(mu, np.degrees(np.arctan(mu)), color=GREEN, lw=2, label='sliding starts: tan θ = μ_s')
+    for wh, col in [(0.5, RED), (1.0, ORANGE)]:
+        ax.axhline(np.degrees(np.arctan(wh)), color=col, lw=1.5, ls='--', label=f'tipping starts: tan θ = w/h = {wh}')
+    ax.set_xlabel('coefficient of static friction μ_s'); ax.set_ylabel('critical angle (deg)')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('slide or tip? whichever angle is reached first', fontsize=8)
+    f.tight_layout()
+    save('FBD-2-incline')
+
+
+@fig('FBD-3-ladder')
+def fbd_ladder():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.1))
+    ax = axs[0]
+    th = np.radians(60)
+    L = 2.0
+    A = np.array([0.0, 0.0]); B = np.array([L * np.cos(th), L * np.sin(th)])
+    ax.plot([A[0], B[0]], [A[1], B[1]], color=ORANGE, lw=4)
+    ax.plot([B[0] + 0.05] * 2, [0, 2.1], color=GREY, lw=3)
+    ax.plot([-0.3, 1.4], [0, 0], color=GREY, lw=3)
+    G = (A + B) / 2
+    _arrow(ax, G[0], G[1], 0, -0.5, INK, 'W', (0.05, -0.05))
+    _arrow(ax, A[0], A[1], 0, 0.7, RED, 'N₁', (0.05, 0), hatch=True)
+    _arrow(ax, A[0], A[1], 0.5, 0, GREEN, 'F_f', (-0.1, -0.22), hatch=True)
+    _arrow(ax, B[0], B[1], -0.5, 0, RED, 'N₂', (-0.25, 0.08), hatch=True)
+    ax.text(0.25, 0.06, 'θ', fontsize=9)
+    ax.set_xlim(-0.5, 1.6); ax.set_ylim(-0.3, 2.2); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('ladder against a smooth wall', fontsize=8)
+    ax = axs[1]
+    mu = np.linspace(0.1, 1.5, 300)
+    ax.plot(mu, np.degrees(np.arctan(1 / (2 * mu))), color=BLUE, lw=2)
+    ax.plot(0.4, np.degrees(np.arctan(1 / 0.8)), 'o', color=RED)
+    ax.text(0.45, np.degrees(np.arctan(1 / 0.8)) + 2, f'μ = 0.4: θ_min = {np.degrees(np.arctan(1 / 0.8)):.0f}°', fontsize=7, color=RED)
+    ax.set_xlabel('friction coefficient at the floor μ'); ax.set_ylabel('smallest safe angle θ (deg)')
+    ax.set_title('torque balance about the foot: tan θ ≥ 1/(2μ)', fontsize=8)
+    f.tight_layout()
+    save('FBD-3-ladder')
+
+
+@fig('FBD-4-polygon')
+def fbd_polygon():
+    P = np.array([[2.0, 0.5], [1.0, 1.5], [-0.5, 1.8], [-1.5, 0.6], [-0.8, -1.0], [0.6, -0.9]])
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.2))
+    ax = axs[0]
+    cols = [BLUE, ORANGE, GREEN, RED, INK, GREY]
+    for k, (v, col) in enumerate(zip(P, cols)):
+        _arrow(ax, 0, 0, v[0], v[1], col, f'P{k + 1}', (0.05, 0.05))
+    ax.set_xlim(-2, 2.6); ax.set_ylim(-1.5, 2.3); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('six forces applied at point O', fontsize=8)
+    ax = axs[1]
+    pos = np.zeros(2)
+    for k, (v, col) in enumerate(zip(P, cols)):
+        _arrow(ax, pos[0], pos[1], v[0], v[1], col, f'P{k + 1}', (0.05, 0.05))
+        pos = pos + v
+    _arrow(ax, 0, 0, pos[0], pos[1], RED, 'R', (0.15, -0.6))
+    ax.plot(0, 0, 'o', color=INK, ms=3); ax.text(-0.2, -0.25, 'O', fontsize=8)
+    ax.set_xlim(-0.5, 3.6); ax.set_ylim(-0.6, 4.4); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title(f'force polygon: closing side R = ({pos[0]:.1f}, {pos[1]:.1f})', fontsize=8)
+    f.tight_layout()
+    save('FBD-4-polygon')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
