@@ -110,7 +110,7 @@
 - [x] Coulomb scattering
 - [x] Cowan–Reines neutrino experiment
 - [x] Crystallization
-- [ ] Crystallographic texture
+- [x] Crystallographic texture
 - [ ] Cyclotron radiation
 - [ ] D-brane
 - [ ] Daylight
