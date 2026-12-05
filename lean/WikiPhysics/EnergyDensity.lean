@@ -179,4 +179,26 @@ theorem range_efficiency : (0.027 : ℝ) < 0.36 * 0.9 / (46.4 * 0.25) ∧
     (0.875 : ℝ) * 0.9 / (46.4 * 0.25) < 0.068 ∧ (0.067 : ℝ) < 0.875 * 0.9 / (46.4 * 0.25) := by
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
+/-! ## Heating values and Gibbs energy of hydrogen -/
+
+/-- HHV − LHV of hydrogen: 141.86 − 119.93 = 21.93 MJ/kg. One kilogram of H₂ (2.016 g/mol) gives
+18.015/2.016 ≈ 8.94 kg of water, whose latent heat at 25 °C (2.442 MJ/kg) is ≈ 21.8 MJ. -/
+theorem hhv_minus_lhv : (141.86 : ℝ) - 119.93 = 21.93 ∧
+    (21.8 : ℝ) < 18.015 / 2.016 * 2.442 ∧ (18.015 : ℝ) / 2.016 * 2.442 < 21.9 := by
+  refine ⟨?_, ?_, ?_⟩ <;> norm_num
+
+/-- ΔG of 2H₂ + O₂ per kilogram of hydrogen: 237.13 kJ/mol (liquid water) → 117.6 MJ/kg,
+228.59 kJ/mol (vapour) → 113.4 MJ/kg; ΔH = 285.83 kJ/mol → 141.8 MJ/kg (HHV). -/
+theorem hydrogen_per_kg :
+    (117.5 : ℝ) < 237.13 / 2.016 ∧ (237.13 : ℝ) / 2.016 < 117.7 ∧
+    (113.3 : ℝ) < 228.59 / 2.016 ∧ (228.59 : ℝ) / 2.016 < 113.5 ∧
+    (141.7 : ℝ) < 285.83 / 2.016 ∧ (285.83 : ℝ) / 2.016 < 141.9 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> norm_num
+
+/-- Diesel as CH₁.₉ (13.92 g per carbon) needs 1 + 1.9/4 = 1.475 mol O₂ = 47.2 g; air is 23.2 %
+oxygen by mass, so ≈ 14.6 kg of air per kg of fuel ("≈ 15 kg"). -/
+theorem diesel_air : (14.5 : ℝ) < (1 + 1.9 / 4) * 32 / 0.232 / (12.011 + 1.9 * 1.008) ∧
+    (1 + 1.9 / 4) * 32 / 0.232 / (12.011 + 1.9 * 1.008) < (14.7 : ℝ) := by
+  constructor <;> norm_num
+
 end WikiPhysics.EnergyDensity
