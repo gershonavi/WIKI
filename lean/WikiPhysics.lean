@@ -74,6 +74,7 @@ import WikiPhysics.EntropyArrow
 import WikiPhysics.EntropyOfMixing
 import WikiPhysics.WindImpact
 import WikiPhysics.FallingBody
+import WikiPhysics.EquilibriumThermo
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

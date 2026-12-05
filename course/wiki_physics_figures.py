@@ -7708,6 +7708,67 @@ def efb_radial():
     save('EFB-4-radial')
 
 
+@fig('EQT-1-gibbs')
+def eqt_gibbs():
+    R, T = 8.314462618, 298.15
+    dG0 = 2 * 51.31e3 - 97.89e3
+    xi = np.linspace(1e-4, 1 - 1e-4, 500)
+    ntot = 1 + xi
+    xA = (1 - xi) / ntot; xB = 2 * xi / ntot
+    Gstd = (2 * xi * 51.31e3 + (1 - xi) * 97.89e3) / 1000
+    Gmix = R * T * ((1 - xi) * np.log(xA) + 2 * xi * np.log(xB)) / 1000
+    G = Gstd + Gmix
+    K = np.exp(-dG0 / (R * T)); xe = np.sqrt(K / (4 + K))
+    f, ax = plt.subplots(figsize=(6.4, 3.6))
+    ax.plot(xi, Gstd, color=GREY, ls='--', lw=1.5, label='pure components: Σ nᵢ G°ᵢ')
+    ax.plot(xi, Gmix + 97.89, color=ORANGE, ls=':', lw=1.5, label='mixing term (shifted): RT Σ nᵢ ln xᵢ')
+    ax.plot(xi, G, color=BLUE, lw=2, label='total Gibbs energy G(ξ)')
+    ax.axvline(xe, color=RED, lw=1); ax.text(xe + 0.02, 94.4, f'equilibrium ξ = {xe:.3f}\nK = {K:.3f}', fontsize=7, color=RED)
+    ax.set_xlabel('extent of reaction ξ (mol), N₂O₄ ⇌ 2 NO₂, from 1 mol N₂O₄')
+    ax.set_ylabel('G (kJ, relative to elements)')
+    ax.set_ylim(94, 104); ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('298.15 K, 1 bar: equilibrium is the minimum of G, not of G°', fontsize=8)
+    save('EQT-1-gibbs')
+
+
+@fig('EQT-2-piston')
+def eqt_piston():
+    R, T = 8.314, 300.0
+    n1, n2, V = 1.0, 3.0, 0.1
+    V1 = np.linspace(0.002, 0.098, 400)
+    F = -n1 * R * T * np.log(V1) - n2 * R * T * np.log(V - V1)
+    F = (F - F.min()) / 1000
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    axs[0].plot(V1 * 1000, F, color=BLUE, lw=2)
+    v1e = n1 * V / (n1 + n2)
+    axs[0].axvline(v1e * 1000, color=RED, lw=1); axs[0].text(v1e * 1000 + 2, 3, f'minimum at V₁ = {v1e * 1000:.0f} L\n(p₁ = p₂)', fontsize=7, color=RED)
+    axs[0].set_xlabel('volume of left gas V₁ (L)'); axs[0].set_ylabel('F − F_min (kJ)')
+    axs[0].set_title('free piston, 1 mol | 3 mol, T = 300 K: minimum of F', fontsize=8); axs[0].set_ylim(0, 8)
+    p1 = n1 * R * T / V1 / 1e5; p2 = n2 * R * T / (V - V1) / 1e5
+    axs[1].plot(V1 * 1000, p1, color=ORANGE, lw=2, label='p₁ = n₁RT/V₁')
+    axs[1].plot(V1 * 1000, p2, color=GREEN, lw=2, label='p₂ = n₂RT/(V − V₁)')
+    axs[1].axvline(v1e * 1000, color=RED, lw=1)
+    axs[1].set_ylim(0, 6); axs[1].set_xlabel('V₁ (L)'); axs[1].set_ylabel('pressure (bar)')
+    axs[1].legend(fontsize=7, frameon=False); axs[1].set_title('dF/dV₁ = p₂ − p₁', fontsize=8)
+    f.tight_layout()
+    save('EQT-2-piston')
+
+
+@fig('EQT-3-fluct')
+def eqt_fluct():
+    N = np.logspace(0, 24, 200)
+    rel = np.sqrt(2 / (3 * N))
+    f, ax = plt.subplots(figsize=(6.0, 3.2))
+    ax.loglog(N, rel, color=BLUE, lw=2, label='ideal monatomic gas: ΔE/⟨E⟩ = √(2/3N)')
+    for n, lab in [(100, '100 atoms: 8 %'), (6.022e23, '1 mol: 10⁻¹²')]:
+        ax.plot(n, np.sqrt(2 / (3 * n)), 'o', color=RED)
+        ax.annotate(lab, (n, np.sqrt(2 / (3 * n))), xytext=(6, 6), textcoords='offset points', fontsize=7)
+    ax.set_xlabel('number of particles N'); ax.set_ylabel('relative energy fluctuation (canonical)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('why a large system in equilibrium has sharply defined state variables', fontsize=8)
+    save('EQT-3-fluct')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
