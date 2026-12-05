@@ -13148,6 +13148,63 @@ def mfx_rod():
     save('MFX-2-rod')
 
 
+@fig('MFQ-1-ring')
+def mfq_ring():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    phi = np.linspace(0, 2 * np.pi, 400)
+    for n, r, col in ((0, 0.6, GREY), (1, 1.0, BLUE), (2, 1.4, RED)):
+        ax.plot(r * np.cos(phi), r * np.sin(phi), color=col, lw=1)
+        for k in range(16):
+            a = 2 * np.pi * k / 16
+            th = n * a
+            ax.arrow(r * np.cos(a), r * np.sin(a), 0.13 * np.cos(th), 0.13 * np.sin(th),
+                     head_width=0.04, color=col, lw=0.8)
+        ax.text(r * 0.72, -r * 0.72 - 0.12, f'n = {n}', fontsize=7, color=col)
+    ax.set_xlim(-1.75, 1.75); ax.set_ylim(-1.75, 1.75); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title(r'phase arrows of $\Psi$ around the ring wind n times', fontsize=9)
+    ax = axs[1]
+    x = np.linspace(-0.2, 4.2, 800)
+    ax.plot(x, np.round(x), color=BLUE, lw=2, label='trapped flux (superconductor, h/2e)')
+    ax.plot(x, x, color=GREY, ls=':', lw=1, label='applied flux (normal metal)')
+    ax.plot(x, np.round(x / 2) * 2, color=RED, lw=1.2, ls='--', label='London 1948 prediction (h/e)')
+    ax.set_xlabel(r'field applied while cooling, in units of $h/2e$ through the hole')
+    ax.set_ylabel(r'trapped flux / $\Phi_0$')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('1961: the steps are h/2e, not h/e', fontsize=9)
+    f.tight_layout()
+    save('MFQ-1-ring')
+
+
+@fig('MFQ-2-vortex')
+def mfq_vortex():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    a = 1.0
+    pts = [(i * a + (j % 2) * a / 2, j * a * np.sqrt(3) / 2) for i in range(-1, 7) for j in range(-1, 7)]
+    xs = np.linspace(-0.5, 6, 300); ys = np.linspace(-0.5, 5.2, 300)
+    X, Y = np.meshgrid(xs, ys)
+    Bmap = np.zeros_like(X)
+    for px, py in pts:
+        Bmap += np.exp(-((X - px) ** 2 + (Y - py) ** 2) / (2 * 0.22 ** 2))
+    ax.imshow(Bmap, extent=(xs[0], xs[-1], ys[0], ys[-1]), origin='lower', cmap='Blues')
+    ax.set_xlim(0, 5.5); ax.set_ylim(0, 4.7); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title(r'Abrikosov lattice: one $\Phi_0$ per vortex', fontsize=9)
+    ax = axs[1]
+    B = np.logspace(-4, 1, 200)
+    Phi0 = 2.067833848e-15
+    spacing = np.sqrt(2 * Phi0 / (np.sqrt(3) * B))
+    ax.loglog(B, spacing * 1e9, color=INK, lw=2)
+    for Bi in (1e-3, 0.1, 1, 10):
+        ax.plot(Bi, np.sqrt(2 * Phi0 / (np.sqrt(3) * Bi)) * 1e9, 'o', color=RED)
+        ax.text(Bi * 1.3, np.sqrt(2 * Phi0 / (np.sqrt(3) * Bi)) * 1e9 * 1.15,
+                f'{Bi:g} T: {np.sqrt(2*Phi0/(np.sqrt(3)*Bi))*1e9:.0f} nm', fontsize=7)
+    ax.set_xlabel('magnetic field B (T)'); ax.set_ylabel('vortex spacing (nm)')
+    ax.set_title(r'triangular lattice: $a=\sqrt{2\Phi_0/(\sqrt{3}B)}$', fontsize=9)
+    f.tight_layout()
+    save('MFQ-2-vortex')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
