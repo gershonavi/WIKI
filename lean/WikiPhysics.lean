@@ -88,6 +88,7 @@ import WikiPhysics.FourMomentum
 import WikiPhysics.FreeBodyDiagram
 import WikiPhysics.FunctionalIntegration
 import WikiPhysics.FundamentalThermodynamicRelation
+import WikiPhysics.FusionPower
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

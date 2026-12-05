@@ -2319,7 +2319,7 @@ def ata_binding():
     aV, aS, aC, aA = 15.75, 17.8, 0.711, 23.7
     B = aV * A - aS * A ** (2 / 3) - aC * Z * (Z - 1) / A ** (1 / 3) - aA * (A - 2 * Z) ** 2 / A
     f, ax = plt.subplots(figsize=(5.6, 3.3))
-    ax.plot(A[A > 10], (B / A)[A > 10], color=BLUE, lw=2, label='semi-empirical mass formula')
+    ax.plot(A[A > 10], (B / A)[A > 10], color=BLUE, lw=2, label='semi-empirical mass formula (A ≥ 12)')
     pts = [('He-4', 4, 7.074), ('C-12', 12, 7.680), ('O-16', 16, 7.976), ('Fe-56', 56, 8.790), ('U-235', 235, 7.591)]
     for name, a, b in pts:
         ax.plot([a], [b], 'o', color=RED)
@@ -9076,6 +9076,132 @@ def ftr_legendre():
     ax.legend(fontsize=7, frameon=False, loc='upper left')
     ax.set_title('Legendre transform: F(T) is the intercept of the tangent of slope T', fontsize=8)
     save('FTR-3-legendre')
+
+
+
+# ===================================================================== Fusion power
+_BH = {  # Bosch & Hale, Nucl. Fusion 32 (1992) 611: BG [sqrt keV], m_r c^2 [keV], C1..C7
+    'DT':   (34.3827, 1124656, 1.17302e-9, 1.51361e-2, 7.51886e-2, 4.60643e-3, 1.35e-2, -1.0675e-4, 1.366e-5),
+    'DHe3': (68.7508, 1124572, 5.51036e-10, 6.41918e-3, -2.02896e-3, -1.91080e-5, 1.35776e-4, 0, 0),
+    'DDn':  (31.3970, 937814, 5.43360e-12, 5.85778e-3, 7.68222e-3, 0, -2.964e-6, 0, 0),
+    'DDp':  (31.3970, 937814, 5.65718e-12, 3.41267e-3, 1.99167e-3, 0, 1.05060e-5, 0, 0),
+}
+
+
+def _sigv(key, T):
+    """Maxwell-averaged reactivity <sigma v> in m^3/s, T in keV (valid 0.2-100 keV)."""
+    BG, mr, C1, C2, C3, C4, C5, C6, C7 = _BH[key]
+    th = T / (1 - T * (C2 + T * (C4 + T * C6)) / (1 + T * (C3 + T * (C5 + T * C7))))
+    xi = (BG ** 2 / (4 * th)) ** (1 / 3)
+    return C1 * th * np.sqrt(xi / (mr * T ** 3)) * np.exp(-3 * xi) * 1e-6
+
+
+@fig('FUP-1-binding')
+def fup_binding():
+    A = np.arange(12, 241)
+    Z = np.round(A / (1.98 + 0.0155 * A ** (2 / 3)))
+    B = 15.75 * A - 17.8 * A ** (2 / 3) - 0.711 * Z * (Z - 1) / A ** (1 / 3) - 23.7 * (A - 2 * Z) ** 2 / A
+    f, ax = plt.subplots(figsize=(6.2, 3.6))
+    ax.plot(A, B / A, color=BLUE, lw=1.8, label='semi-empirical mass formula')
+    meas = {'²H': (2, 1.112), '³H': (3, 2.827), '³He': (3, 2.573), '⁴He': (4, 7.074), '⁶Li': (6, 5.332),
+            '⁷Li': (7, 5.606), '⁹Be': (9, 6.463), '¹²C': (12, 7.680), '¹⁶O': (16, 7.976),
+            '⁵⁶Fe': (56, 8.790), '²³⁵U': (235, 7.591)}
+    for k, (a, b) in meas.items():
+        ax.plot(a, b, 'o', color=RED, ms=4)
+        ax.text(a * 1.07, b - 0.05 if k not in ('³He', '⁵⁶Fe') else b + 0.25, k, fontsize=8, va='top')
+    ax.annotate('', xy=(4, 7.074), xytext=(2.6, 2.0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.6))
+    ax.text(1.25, 4.6, 'fusion\nreleases\nenergy', color=GREEN, fontsize=8)
+    ax.annotate('', xy=(110, 8.55), xytext=(235, 7.75), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=1.6))
+    ax.text(140, 8.95, 'fission releases energy', color=ORANGE, fontsize=8)
+    ax.set_xscale('log'); ax.set_xlim(1, 300); ax.set_ylim(0, 9.6)
+    ax.set_xlabel('mass number A'); ax.set_ylabel('binding energy per nucleon (MeV)')
+    ax.plot([], [], 'o', color=RED, ms=4, label='measured')
+    ax.legend(fontsize=8, frameon=False, loc='lower right')
+    save('FUP-1-binding')
+
+
+@fig('FUP-2-reactivity')
+def fup_reactivity():
+    T = np.logspace(np.log10(0.5), 2, 300)
+    f, ax = plt.subplots(figsize=(6.0, 3.7))
+    ax.loglog(T, _sigv('DT', T), color=RED, lw=2, label='D + T → ⁴He + n')
+    ax.loglog(T, _sigv('DDn', T) + _sigv('DDp', T), color=BLUE, lw=2, label='D + D (both branches)')
+    ax.loglog(T, _sigv('DHe3', T), color=GREEN, lw=2, label='D + ³He → ⁴He + p')
+    i = np.argmax(_sigv('DT', T))
+    ax.plot(T[i], _sigv('DT', T)[i], 'o', color=RED, ms=4)
+    ax.text(T[i] * 0.55, _sigv('DT', T)[i] * 1.6, f'peak ≈ {_sigv("DT", T)[i]:.1e} m³/s at {T[i]:.0f} keV', fontsize=7)
+    ax.axvspan(10, 20, color=GREY, alpha=0.15)
+    ax.text(10.5, 2e-26, 'reactor\nwindow', fontsize=7, color=INK)
+    ax.set_ylim(1e-26, 3e-21)
+    ax.set_xlabel('ion temperature T (keV)   [1 keV ≈ 11.6 MK]'); ax.set_ylabel('⟨σv⟩ (m³/s)')
+    ax.legend(fontsize=8, frameon=False, loc='lower right')
+    save('FUP-2-reactivity')
+
+
+@fig('FUP-3-lawson')
+def fup_lawson():
+    T = np.logspace(np.log10(3), 2, 300)
+    req = 12 * T ** 2 / (_sigv('DT', T) * 3.5e3)
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    ax.loglog(T, req, color=BLUE, lw=2)
+    ax.fill_between(T, req, 1e25, color=GREEN, alpha=0.12)
+    i = np.argmin(req)
+    ax.plot(T[i], req[i], 'o', color=RED, ms=5)
+    ax.text(T[i] * 1.1, req[i] * 0.45, f'minimum ≈ {req[i]:.1e} keV·s/m³ at T ≈ {T[i]:.0f} keV', fontsize=8, color=RED)
+    ax.text(20, 3e23, 'ignition (self-heating)', color=GREEN, fontsize=9)
+    ax.text(4, 1.5e21, 'no ignition', color=INK, fontsize=9)
+    ax.set_ylim(1e21, 1e25)
+    ax.set_xlabel('temperature T (keV)'); ax.set_ylabel('n T τ_E  (keV·s/m³)')
+    ax.set_title('D–T ignition: n T τ_E ≥ 12 T² / (⟨σv⟩ E_α),  E_α = 3.5 MeV', fontsize=9)
+    save('FUP-3-lawson')
+
+
+@fig('FUP-4-gain')
+def fup_gain():
+    f, axs = plt.subplots(1, 2, figsize=(8.0, 3.3), gridspec_kw={'width_ratios': [1.5, 1]})
+    Q = np.logspace(-1, 2.3, 300)
+    for (ee, eh), col in zip([(0.45, 0.8), (0.4, 0.5), (0.3, 0.1)], [GREEN, BLUE, RED]):
+        axs[0].loglog(Q, ee * eh * (Q + 1), color=col, lw=2, label=f'η_e = {ee}, η_h = {eh}')
+        q1 = 1 / (ee * eh) - 1
+        axs[0].plot(q1, 1, 'o', color=col, ms=4)
+    axs[0].axhline(1, color=GREY, ls='--', lw=1)
+    axs[0].text(0.12, 1.15, 'Q_E = 1: plant breaks even', fontsize=7)
+    axs[0].set_xlabel('plasma gain Q'); axs[0].set_ylabel('engineering gain Q_E')
+    axs[0].set_title('Q_E = η_e η_h (Q + 1)', fontsize=9)
+    axs[0].legend(fontsize=7, frameon=False, loc='upper left')
+    lab = ['laser on\ntarget', 'fusion\nyield', 'grid energy\nfor lasers']
+    val = [2.05, 3.15, 300]
+    axs[1].bar(lab, val, color=[BLUE, RED, GREY])
+    axs[1].set_yscale('log'); axs[1].set_ylim(1, 1000)
+    for i, v in enumerate(val):
+        axs[1].text(i, v * 1.25, f'{v:g} MJ', ha='center', fontsize=8)
+    axs[1].set_ylabel('energy (MJ)')
+    axs[1].set_title('NIF, 5 Dec 2022: target gain 1.5', fontsize=9)
+    axs[1].tick_params(axis='x', labelsize=8)
+    f.tight_layout()
+    save('FUP-4-gain')
+
+
+@fig('FUP-5-fuels')
+def fup_fuels():
+    f, axs = plt.subplots(1, 2, figsize=(8.0, 3.2))
+    fuels = ['D–T', 'D–D', 'D–³He', 'p–¹¹B']
+    frac = [14.07 / 17.59, 2.45 / (3.27 + 4.03), 0, 0]
+    b = axs[0].bar(fuels, frac, color=[RED, BLUE, GREEN, ORANGE])
+    for i, v in enumerate(frac):
+        axs[0].text(i, v + 0.02, f'{100 * v:.0f}%', ha='center', fontsize=8)
+    axs[0].set_ylim(0, 1); axs[0].set_ylabel('fraction of energy in neutrons')
+    axs[0].set_title('primary reactions only', fontsize=9)
+    t = np.linspace(0, 40, 300)
+    axs[1].plot(t, 100 * 0.5 ** (t / 12.32), color=BLUE, lw=2)
+    for y in (12.32, 24.64):
+        axs[1].plot(y, 100 * 0.5 ** (y / 12.32), 'o', color=RED, ms=4)
+        axs[1].text(y + 0.8, 100 * 0.5 ** (y / 12.32) + 3, f'{100 * 0.5 ** (y / 12.32):.0f}% after {y:g} y', fontsize=7)
+    axs[1].text(16, 80, 'loss ≈ 5.5% per year', fontsize=8, color=RED)
+    axs[1].set_xlabel('years'); axs[1].set_ylabel('tritium remaining (%)')
+    axs[1].set_title('tritium half-life 12.32 y', fontsize=9)
+    f.tight_layout()
+    save('FUP-5-fuels')
 
 
 if __name__ == '__main__':
