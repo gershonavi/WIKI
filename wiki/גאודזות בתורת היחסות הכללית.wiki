@@ -1,0 +1,194 @@
+{{ערך מורחב|גאודזה}}
+ב[[תורת היחסות הכללית]], '''גאודזה''' מכלילה את המושג "קו ישר" ל[[מרחב-זמן]] עקום. חשוב מכך: [[קו עולם|קו העולם]] של חלקיק שלא פועלים עליו כוחות חיצוניים שאינם כבידתיים הוא סוג מסוים של [[גאודזה]]. במילים אחרות, חלקיק שנע באופן חופשי, או נופל בחופשיות, נע תמיד לאורך גאודזה.
+
+בתורת היחסות הכללית, אפשר להתייחס ל[[כבידה]] לא כ[[כוח]], אלא כתוצאה של גאומטריה עקומה של המרחב-זמן, שמקור העקמומיות שלה הוא [[טנזור האנרגיה-תנע]] (שמייצג, למשל, חומר). כך, למשל, המסלול של כוכב לכת שמקיף כוכב הוא ההיטל, על המרחב התלת-ממדי, של גאודזה בגאומטריה הארבע-ממדית העקומה של המרחב-זמן סביב הכוכב.
+
+'''למה "קו ישר" ולמה דווקא חלקיקים חופשיים.''' ב[[מכניקה ניוטונית]] ובתורת היחסות הפרטית, חלקיק חופשי נע בקו ישר במהירות קבועה — קו ישר במרחב-זמן. ה[[עקרון השקילות]] אומר שבנפילה חופשית, בסביבה קטנה, אי אפשר להבחין בכבידה: האסטרונאוטים בתחנת חלל מרחפים, כאילו אין כבידה כלל. לכן בכל מערכת שנופלת חופשית, החלקיקים החופשיים נעים "בקו ישר" מקומית. גאודזה היא בדיוק עקומה שהיא "ישרה ככל האפשר" בכל נקודה — ומכאן שהגאודזות הן מסלולי הנפילה החופשית.
+
+== ביטוי מתמטי ==
+'''משוואת הגאודזה''' המלאה היא
+:<math>\frac{d^2x^\mu}{ds^2}+\Gamma^\mu{}_{\alpha\beta}\frac{dx^\alpha}{ds}\frac{dx^\beta}{ds}=0,</math>
+כאשר <math>s</math> הוא פרמטר סקלרי של התנועה (למשל [[זמן עצמי|הזמן העצמי]]), ו-<math>\Gamma^\mu{}_{\alpha\beta}</math> הם [[סימבולי כריסטופל]] (שנקראים לפעמים מקדמי [[קשר אפיני|הקשר האפיני]] או מקדמי [[קשר לוי-צ'יוויטה]]), סימטריים בשני האינדקסים התחתונים. אינדקסים יווניים מקבלים את הערכים 0, 1, 2, 3, ומשתמשים ב[[מוסכמת הסכימה של איינשטיין|מוסכמת הסכימה]] לגבי האינדקסים החוזרים <math>\alpha</math> ו-<math>\beta</math>. הגודל שבצד שמאל של הסכום במשוואה הוא התאוצה של החלקיק, ולכן המשוואה מקבילה ל[[חוקי התנועה של ניוטון]], שגם הם נותנים נוסחאות לתאוצה של חלקיק. סימבולי כריסטופל הם פונקציות של ארבע קואורדינטות המרחב-זמן, ולכן אינם תלויים במהירות, בתאוצה או בתכונות אחרות של [[חלקיק בוחן|חלקיק הבוחן]] שתנועתו מתוארת על ידי משוואת הגאודזה. זו הצורה המתמטית של [[עקרון השקילות|עקרון השקילות החלש]]: כל הגופים נופלים באותה צורה, בלי תלות במסה ובהרכב שלהם.
+
+=== זמן הקואורדינטות כפרמטר ===
+עד כה נכתבה משוואת התנועה הגאודזית בעזרת פרמטר סקלרי <math>s</math>. אפשר לכתוב אותה גם בעזרת קואורדינטת הזמן, <math>t\equiv x^0</math> (כאן משמש הסימן <math>\equiv</math> להגדרה). משוואת התנועה הגאודזית נעשית אז:
+:<math>\frac{d^2x^\mu}{dt^2}=-\Gamma^\mu{}_{\alpha\beta}\frac{dx^\alpha}{dt}\frac{dx^\beta}{dt}+\Gamma^0{}_{\alpha\beta}\frac{dx^\alpha}{dt}\frac{dx^\beta}{dt}\frac{dx^\mu}{dt}.</math>
+הניסוח הזה של משוואת התנועה הגאודזית שימושי לחישובים במחשב, ולהשוואה בין תורת היחסות הכללית לכבידה הניוטונית. הגזירה שלו מהצורה שמשתמשת בזמן העצמי כפרמטר היא פשוטה, בעזרת [[כלל השרשרת]] (ראו בהמשך). שימו לב ששני צדי המשוואה מתאפסים כש-<math>\mu=0</math>: אז <math>dx^0/dt=1</math>, והאיבר השני מבטל בדיוק את הראשון.
+
+'''הגבול הניוטוני.''' אם מהירות החלקיק קטנה מספיק, <math>dx^n/dt\ll1</math> (ביחידות שבהן <math>c=1</math>), הרכיבים המרחביים של המהירות זניחים לעומת <math>dx^0/dt=1</math>, ובסכום נשאר רק האיבר עם <math>\alpha=\beta=0</math>. משוואת הגאודזה מצטמצמת ל:
+:<math>\frac{d^2x^n}{dt^2}=-\Gamma^n{}_{00}.</math>
+כאן האינדקס הלטיני <math>n</math> מקבל את הערכים 1, 2, 3. המשמעות היא שכל חלקיקי הבוחן במקום ובזמן מסוימים יקבלו אותה תאוצה — תכונה ידועה של הכבידה הניוטונית. לדוגמה, כל מה שמרחף ב[[תחנת החלל הבינלאומית]] עובר בערך אותה תאוצה כבידתית (כ-8.6 מטר לשנייה בריבוע בגובה 420 ק"מ — רק 12% פחות מעל פני כדור הארץ; האסטרונאוטים מרחפים לא משום שאין כבידה, אלא משום שהם והתחנה נופלים יחד). '''חיבור לפוטנציאל הניוטוני:''' בשדה חלש וסטטי, <math>g_{00}=-(1+2\Phi)</math>, כאשר <math>\Phi</math> הוא [[פוטנציאל כבידתי|הפוטנציאל הכבידתי הניוטוני]], ו-<math>g_{nm}\approx\delta_{nm}</math>. מהנוסחה לסימבולי כריסטופל (ראו בהמשך), <math>\Gamma^n{}_{00}=-\tfrac12g^{nn}\partial_ng_{00}=\partial_n\Phi</math>, ולכן <math>\ddot x^n=-\partial_n\Phi</math> — [[חוק הכבידה של ניוטון]]. כלומר, '''הכבידה הניוטונית כולה היא העקמומיות של הזמן''' — רכיב <math>g_{00}</math> של המטריקה.
+
+=== גזירה ישירה מעקרון השקילות ===
+הפיזיקאי [[סטיבן ויינברג]] הציג גזירה של משוואת התנועה הגאודזית ישירות מ[[עקרון השקילות]]. הצעד הראשון בגזירה כזו הוא להניח שחלקיק בנפילה חופשית אינו מואץ, בסביבה של [[אירוע (יחסות)|נקודה-אירוע]], ביחס למערכת קואורדינטות שנופלת חופשית (<math>X^\mu</math>). נסמן <math>T\equiv X^0</math>, ונקבל את המשוואה הבאה, שתקפה מקומית בנפילה חופשית:
+:<math>\frac{d^2X^\mu}{dT^2}=0.</math>
+הצעד הבא הוא להשתמש בכלל השרשרת הרב-ממדי. <math>X^\mu</math> הן פונקציות של הקואורדינטות הכלליות <math>x^\nu</math>, ולכן:
+:<math>\frac{dX^\mu}{dT}=\frac{dx^\nu}{dT}\frac{\partial X^\mu}{\partial x^\nu}.</math>
+נגזור שוב לפי הזמן. לפי כלל המכפלה, יש שני איברים: נגזרת של <math>dx^\nu/dT</math>, ונגזרת של <math>\partial X^\mu/\partial x^\nu</math> — שהיא עצמה פונקציה של <math>x</math>, ולכן הנגזרת שלה לפי <math>T</math> היא <math>\frac{\partial^2X^\mu}{\partial x^\nu\partial x^\alpha}\frac{dx^\alpha}{dT}</math>:
+:<math>\frac{d^2X^\mu}{dT^2}=\frac{d^2x^\nu}{dT^2}\frac{\partial X^\mu}{\partial x^\nu}+\frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\frac{\partial^2X^\mu}{\partial x^\nu\partial x^\alpha}.</math>
+כבר אמרנו שצד שמאל של המשוואה האחרונה חייב להתאפס בגלל עקרון השקילות. לכן:
+:<math>\frac{d^2x^\nu}{dT^2}\frac{\partial X^\mu}{\partial x^\nu}=-\frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\frac{\partial^2X^\mu}{\partial x^\nu\partial x^\alpha}.</math>
+נכפול את שני הצדדים ב-<math>\partial x^\lambda/\partial X^\mu</math> (ונסכם על <math>\mu</math>). מכיוון ש-<math>\frac{\partial X^\mu}{\partial x^\nu}\frac{\partial x^\lambda}{\partial X^\mu}=\delta^\lambda_\nu</math> (כלל השרשרת למטריצת יעקובי ולהופכית שלה), בצד שמאל נשאר רק <math>d^2x^\lambda/dT^2</math>:
+:<math>\frac{d^2x^\lambda}{dT^2}=-\frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}\left[\frac{\partial^2X^\mu}{\partial x^\nu\partial x^\alpha}\frac{\partial x^\lambda}{\partial X^\mu}\right].</math>
+ויינברג מגדיר את הקשר האפיני כך:
+:<math>\Gamma^\lambda{}_{\nu\alpha}=\left[\frac{\partial^2X^\mu}{\partial x^\nu\partial x^\alpha}\frac{\partial x^\lambda}{\partial X^\mu}\right],</math>
+וזה מוביל לנוסחה:
+:<math>\frac{d^2x^\lambda}{dT^2}=-\Gamma^\lambda{}_{\nu\alpha}\frac{dx^\nu}{dT}\frac{dx^\alpha}{dT}.</math>
+הגדרה זו מראה מיד את הסימטריה <math>\Gamma^\lambda{}_{\nu\alpha}=\Gamma^\lambda{}_{\alpha\nu}</math> (הנגזרות החלקיות השניות מתחלפות). היא גם מראה למה <math>\Gamma</math> מתאפסים במערכת הנופלת: שם <math>X=x</math>, והנגזרת השנייה אפס.
+
+כאן הגזירה הושלמה: חלקיק שנע באופן אחיד במערכת הנופלת חופשית, <math>T</math> פרופורציוני ל[[זמן עצמי|זמן העצמי]] שלו (בפקטור <math>\gamma</math> קבוע), ולכן אפשר להחליף את <math>T</math> בזמן העצמי — הזמן המקומי שנמדד על ידי שעון שנע לאורך קו התנועה הנדון (במקרה הזה, הקו הגאודזי של חלקיק בנפילה חופשית). נמשיך כדי לגזור את המשוואות עם זמן הקואורדינטות כפרמטר. לפי כלל השרשרת החד-ממדי, <math>\frac{d^2x^\lambda}{dT^2}=\frac{d^2x^\lambda}{dt^2}\left(\frac{dt}{dT}\right)^2+\frac{dx^\lambda}{dt}\frac{d^2t}{dT^2}</math>, ולכן:
+:<math>\frac{d^2x^\lambda}{dt^2}\left(\frac{dt}{dT}\right)^2+\frac{dx^\lambda}{dt}\frac{d^2t}{dT^2}=-\Gamma^\lambda{}_{\nu\alpha}\frac{dx^\nu}{dt}\frac{dx^\alpha}{dt}\left(\frac{dt}{dT}\right)^2.</math>
+נחלק ב-<math>(dt/dT)^2</math>:
+:<math>\frac{d^2x^\lambda}{dt^2}+\frac{dx^\lambda}{dt}\frac{d^2t}{dT^2}\left(\frac{dT}{dt}\right)^2=-\Gamma^\lambda{}_{\nu\alpha}\frac{dx^\nu}{dt}\frac{dx^\alpha}{dt}.</math>
+כמו קודם, נציב <math>t\equiv x^0</math>. אז הנגזרת הראשונה של <math>x^0</math> לפי <math>t</math> היא אחת, והשנייה היא אפס. נציב <math>\lambda=0</math>:
+:<math>\frac{d^2t}{dT^2}\left(\frac{dT}{dt}\right)^2=-\Gamma^0{}_{\nu\alpha}\frac{dx^\nu}{dt}\frac{dx^\alpha}{dt}.</math>
+נחסר <math>dx^\lambda/dt</math> כפול המשוואה הזו מהמשוואה הקודמת, ונקבל:
+:<math>\frac{d^2x^\lambda}{dt^2}=-\Gamma^\lambda{}_{\nu\alpha}\frac{dx^\nu}{dt}\frac{dx^\alpha}{dt}+\Gamma^0{}_{\nu\alpha}\frac{dx^\nu}{dt}\frac{dx^\alpha}{dt}\frac{dx^\lambda}{dt},</math>
+וזו הצורה של משוואת התנועה הגאודזית עם זמן הקואורדינטות כפרמטר.
+
+אפשר לגזור את משוואת התנועה הגאודזית גם בעזרת המושג [[העתקה מקבילית]] (ראו בהמשך).
+
+=== גזירת משוואת הגאודזה מפעולה ===
+אפשר (וזו השיטה הנפוצה ביותר) לגזור את משוואת הגאודזה מ[[עקרון הפעולה המינימלית|עקרון הפעולה]]. נתבונן בבעיה של מציאת גאודזה בין שני אירועים שההפרדה ביניהם [[מרחב-זמן#מרווח|דמוית-זמן]].
+
+נגדיר את הפעולה
+:<math>S=\int ds,</math>
+כאשר <math>ds=\sqrt{-g_{\mu\nu}(x)\,dx^\mu\,dx^\nu}</math> הוא [[אלמנט קו|אלמנט הקו]] (בסימנים <math>(-,+,+,+)</math>). יש סימן מינוס בתוך השורש, משום שהעקומה חייבת להיות דמוית-זמן. <math>S</math> הוא אם כן הזמן העצמי לאורך העקומה. כדי לקבל את משוואת הגאודזה, צריך לבצע וריאציה של הפעולה. לשם כך נכתוב את העקומה כפונקציה של פרמטר <math>\lambda</math>:
+:<math>S=\int\sqrt{-g_{\mu\nu}\frac{dx^\mu}{d\lambda}\frac{dx^\nu}{d\lambda}}\,d\lambda.</math>
+עכשיו נבצע וריאציה של הפעולה ביחס לעקומה <math>x^\mu</math>. לפי [[עקרון הפעולה המינימלית|עקרון הפעולה הסטציונרית]], <math>\delta S=0</math>. הווריאציה של שורש היא <math>\delta\sqrt Q=\delta Q/(2\sqrt Q)</math>, ו-<math>\sqrt Q=d\tau/d\lambda</math>, כאשר
+:<math>\frac{d\tau}{d\lambda}=\sqrt{-g_{\mu\nu}\frac{dx^\mu}{d\lambda}\frac{dx^\nu}{d\lambda}}.</math>
+לכן
+:<math>0=\delta S=-\frac12\int\frac{\delta\left(g_{\mu\nu}\frac{dx^\mu}{d\lambda}\frac{dx^\nu}{d\lambda}\right)}{d\tau/d\lambda}\,d\lambda=-\frac12\int\delta\left(g_{\mu\nu}\frac{dx^\mu}{d\lambda}\frac{dx^\nu}{d\lambda}\right)\frac{d\lambda}{d\tau}\,d\lambda.</math>
+הווריאציה פועלת על שלושה גורמים — על המטריקה (דרך התלות שלה במקום, <math>\delta g_{\mu\nu}=\partial_\alpha g_{\mu\nu}\,\delta x^\alpha</math>) ועל כל אחת משתי המהירויות. בגלל הסימטריה של <math>g_{\mu\nu}</math>, שני האיברים האחרונים שווים. אחרי שנכתוב <math>\frac{dx^\nu}{d\lambda}\frac{d\lambda}{d\tau}=\frac{dx^\nu}{d\tau}</math>, נקבל:
+:<math>0=\int\left(\frac{dx^\mu}{d\tau}\frac{dx^\nu}{d\tau}\partial_\alpha g_{\mu\nu}\,\delta x^\alpha+2g_{\mu\nu}\frac{d\,\delta x^\mu}{d\tau}\frac{dx^\nu}{d\tau}\right)d\tau.</math>
+נבצע [[אינטגרציה בחלקים]] באיבר האחרון ונשמיט את הנגזרת השלמה (שמתאפסת בקצוות, כי שם <math>\delta x=0</math>). הנגזרת של <math>g_{\mu\nu}\,dx^\nu/d\tau</math> לפי <math>\tau</math> כוללת שני איברים — נגזרת של המטריקה לאורך העקומה, <math>\partial_\alpha g_{\mu\nu}\,dx^\alpha/d\tau</math>, ונגזרת של המהירות:
+:<math>0=\int\left(\frac{dx^\mu}{d\tau}\frac{dx^\nu}{d\tau}\partial_\alpha g_{\mu\nu}\,\delta x^\alpha-2\,\delta x^\mu\,\partial_\alpha g_{\mu\nu}\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}-2\,\delta x^\mu g_{\mu\nu}\frac{d^2x^\nu}{d\tau^2}\right)d\tau.</math>
+נשנה את שמות האינדקסים באיבר הראשון (<math>\alpha\leftrightarrow\mu</math>), כך שכל האיברים יוכפלו ב-<math>\delta x^\mu</math>:
+:<math>0=\int\left(-2g_{\mu\nu}\frac{d^2x^\nu}{d\tau^2}+\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}\partial_\mu g_{\alpha\nu}-2\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}\partial_\alpha g_{\mu\nu}\right)\delta x^\mu\,d\tau.</math>
+באיבר האחרון אפשר לפצל את ה-2 לשני חצאים, ולשנות בחצי אחד את שמות האינדקסים <math>\alpha\leftrightarrow\nu</math> (המכפלה <math>\dot x^\alpha\dot x^\nu</math> סימטרית):
+:<math>0=\int\left(-2g_{\mu\nu}\frac{d^2x^\nu}{d\tau^2}+\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}\partial_\mu g_{\alpha\nu}-\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}\partial_\alpha g_{\mu\nu}-\frac{dx^\nu}{d\tau}\frac{dx^\alpha}{d\tau}\partial_\nu g_{\mu\alpha}\right)\delta x^\mu\,d\tau.</math>
+נכפול את המשוואה ב-<math>-\tfrac12</math>:
+:<math>0=\int\left(g_{\mu\nu}\frac{d^2x^\nu}{d\tau^2}+\frac12\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}\left(\partial_\alpha g_{\mu\nu}+\partial_\nu g_{\mu\alpha}-\partial_\mu g_{\alpha\nu}\right)\right)\delta x^\mu\,d\tau.</math>
+מכיוון ש-<math>\delta x^\mu</math> שרירותי, הביטוי בסוגריים חייב להתאפס בכל נקודה. כך, לפי [[עקרון המילטון]], [[משוואת אוילר-לגראנז']] היא
+:<math>g_{\mu\nu}\frac{d^2x^\nu}{d\tau^2}+\frac12\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}\left(\partial_\alpha g_{\mu\nu}+\partial_\nu g_{\mu\alpha}-\partial_\mu g_{\alpha\nu}\right)=0.</math>
+נכפול ב[[טנזור מטרי|טנזור המטרי]] ההופכי <math>g^{\mu\beta}</math> (ונשתמש ב-<math>g^{\mu\beta}g_{\mu\nu}=\delta^\beta_\nu</math>):
+:<math>\frac{d^2x^\beta}{d\tau^2}+\frac12g^{\mu\beta}\left(\partial_\alpha g_{\mu\nu}+\partial_\nu g_{\mu\alpha}-\partial_\mu g_{\alpha\nu}\right)\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}=0.</math>
+כך מתקבלת משוואת הגאודזה:
+:<math>\frac{d^2x^\beta}{d\tau^2}+\Gamma^\beta{}_{\alpha\nu}\frac{dx^\alpha}{d\tau}\frac{dx^\nu}{d\tau}=0,</math>
+כשסימבול כריסטופל מוגדר בעזרת הטנזור המטרי כך:
+:<math>\Gamma^\beta{}_{\alpha\nu}=\frac12g^{\mu\beta}\left(\partial_\alpha g_{\mu\nu}+\partial_\nu g_{\mu\alpha}-\partial_\mu g_{\alpha\nu}\right).</math>
+
+'''גאודזות אור ופעולת האנרגיה.''' לגאודזות מרחביות אפשר לבצע גזירה דומה, עם שינויים קלים (<math>ds=\sqrt{+g_{\mu\nu}dx^\mu dx^\nu}</math>). לגאודזות של אור (null) הגזירה הזו '''אינה''' עובדת כמות שהיא, כי לאורכן <math>ds=0</math>, והחלוקה ב-<math>d\tau/d\lambda</math> אסורה. במקום זאת משתמשים ב"פעולת האנרגיה" <math>E=\tfrac12\int g_{\mu\nu}\dot x^\mu\dot x^\nu\,d\lambda</math>, שאין בה שורש. משוואות אוילר-לגראנז' שלה הן בדיוק משוואת הגאודזה עם פרמטר אפיני, לכל סוג של עקומה — דמוית-זמן, דמוית-מרחב או דמוית-אור. בפועל זו הדרך הנוחה ביותר לחשב סימבולי כריסטופל: כותבים את הלגראנז'יאן <math>g_{\mu\nu}\dot x^\mu\dot x^\nu</math> ו"קוראים" את <math>\Gamma</math> ממשוואות אוילר-לגראנז'.
+
+=== האם משוואת התנועה נובעת ממשוואות השדה בריק? ===
+[[אלברט איינשטיין]] האמין שאפשר לגזור את משוואת התנועה הגאודזית מ[[משוואות השדה של איינשטיין#משוואות השדה בריק|משוואות השדה בריק]], כלומר מכך ש[[טנזור ריצ'י|עקמומיות ריצ'י]] מתאפסת. ב''משמעות היחסות'' הוא כתב שחוק התנועה — כשהוא מוכלל למסות כבידתיות גדולות כרצוננו — נובע ממשוואות השדה של הריק לבדן, מתוך הדרישה שהשדה לא יהיה סינגולרי בשום מקום מחוץ לנקודות המסה שיוצרות אותו. במאמר משותף עם [[נתן רוזן]] (1935) הוא הוסיף שאחד הפגמים בתאוריה המקורית היה שבתור תאוריית שדות היא אינה שלמה: היא הוסיפה, כהנחה נפרדת, שחוק התנועה של חלקיק נתון על ידי משוואת הגאודזה. לפי איינשטיין ורוזן, תאוריית שדות שלמה מכירה רק שדות, ולא את המושגים "חלקיק" ו"תנועה", שצריכים להיות חלק מהשדה; ותיאור של חלקיק בלי סינגולריות מאפשר לפתור יחד את בעיית השדה ואת בעיית התנועה.
+
+פיזיקאים ופילוסופים חזרו פעמים רבות על הטענה שאפשר לקבל את משוואת הגאודזה ממשוואות השדה כדי לתאר את התנועה של [[סינגולריות כבידתית]], אבל הטענה הזו שנויה במחלוקת. לפי [[דייוויד מלמנט]], אף שאפשר לקבל את עקרון הגאודזה כמשפט בתורת היחסות הכללית, הוא אינו נובע ממשוואת איינשטיין (או מעקרון השימור) לבדה, ודרושות הנחות נוספות כדי להוכיח את המשפטים האלה. פחות שנוי במחלוקת הרעיון שמשוואות השדה קובעות את התנועה של נוזל או של אבק (בניגוד לתנועה של סינגולריות נקודתית). '''הנימוק:''' משוואות השדה גוררות את <math>\nabla_\mu T^{\mu\nu}=0</math> (מזהויות ביאנקי). לאבק, <math>T^{\mu\nu}=\rho u^\mu u^\nu</math>, ומהמשוואה הזו נובע <math>u^\mu\nabla_\mu u^\nu=0</math> — משוואת הגאודזה לכל חלקיק אבק.
+
+=== הרחבה לחלקיק טעון ===
+בגזירת משוואת הגאודזה מעקרון השקילות הנחנו שחלקיקים אינם מואצים במערכת קואורדינטות אינרציאלית מקומית. אבל במציאות, חלקיקים יכולים להיות טעונים, ולכן הם יכולים להיות מואצים מקומית לפי [[כוח לורנץ]]. כלומר:
+:<math>\frac{d^2X^\mu}{ds^2}=\frac qmF^{\mu\beta}\frac{dX^\alpha}{ds}\eta_{\alpha\beta},</math>
+עם
+:<math>\eta_{\alpha\beta}\frac{dX^\alpha}{ds}\frac{dX^\beta}{ds}=-1.</math>
+[[מרחב מינקובסקי|הטנזור של מינקובסקי]] <math>\eta_{\alpha\beta}</math> נתון על ידי:
+:<math>\eta_{\alpha\beta}=\begin{pmatrix}-1&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.</math>
+אפשר להשתמש בשלוש המשוואות האחרונות כנקודת מוצא לגזירת משוואת תנועה בתורת היחסות הכללית, במקום להניח שהתאוצה בנפילה חופשית היא אפס. מאחר שמעורב כאן הטנזור של מינקובסקי, צריך להכניס את ה[[טנזור מטרי|טנזור המטרי]] של תורת היחסות הכללית. הטנזור המטרי <math>g</math> סימטרי, ומצטמצם מקומית לטנזור של מינקובסקי בנפילה חופשית. משוואת התנועה שמתקבלת היא:
+:<math>\frac{d^2x^\mu}{ds^2}=-\Gamma^\mu{}_{\alpha\beta}\frac{dx^\alpha}{ds}\frac{dx^\beta}{ds}+\frac qmF^{\mu\beta}\frac{dx^\alpha}{ds}g_{\alpha\beta},</math>
+עם
+:<math>g_{\alpha\beta}\frac{dx^\alpha}{ds}\frac{dx^\beta}{ds}=-1.</math>
+המשוואה האחרונה אומרת שקו העולם של החלקיק הוא '''דמוי-זמן''' ושהפרמטר <math>s</math> הוא הזמן העצמי. (חלקיק טעון בשדה אלקטרומגנטי אינו נע לאורך גאודזה — כוח לורנץ מסיט אותו ממנה — אבל קו העולם שלו נשאר דמוי-זמן.) חלקיקים חסרי מסה כמו ה[[פוטון]] נעים לאורך גאודזות אור (מחליפים את <math>-1</math> באפס בצד ימין של המשוואה האחרונה). חשוב ששתי המשוואות האחרונות יהיו עקביות זו עם זו, כשגוזרים את האחרונה לפי הזמן העצמי. '''בדיקה:''' נגזור את <math>g_{\alpha\beta}u^\alpha u^\beta</math> לאורך העקומה. החלק הגאומטרי מתבטל בדיוק בזכות הנוסחה לסימבולי כריסטופל,
+:<math>\Gamma^\lambda{}_{\alpha\beta}=\frac12g^{\lambda\tau}\left(\frac{\partial g_{\tau\alpha}}{\partial x^\beta}+\frac{\partial g_{\tau\beta}}{\partial x^\alpha}-\frac{\partial g_{\alpha\beta}}{\partial x^\tau}\right)</math>
+(שמבטיחה <math>\nabla g=0</math>), ונשאר <math>2\frac qmF_{\mu\alpha}u^\mu u^\alpha</math>. הביטוי הזה מתאפס, כי <math>F_{\mu\alpha}</math> [[מטריצה אנטי-סימטרית|אנטי-סימטרי]] ו-<math>u^\mu u^\alpha</math> סימטרי: כשמחליפים את שמות האינדקסים, הסכום שווה למינוס עצמו. כוח לורנץ תמיד ניצב (במובן של המטריקה) למהירות הארבע-ממדית. המשוואה לסימבולי כריסטופל אינה כוללת את השדות האלקטרומגנטיים, והיא תקפה גם בגבול שבו השדות מתאפסים. האות <math>g</math> עם אינדקסים עליונים מסמנת את [[מטריצה הפיכה|ההופכי]] של הטנזור המטרי. בתורת היחסות הכללית, מורידים ומעלים אינדקסים של טנזורים על ידי [[צמצום טנזורים|צמצום]] עם הטנזור המטרי או עם ההופכי שלו, בהתאמה.
+
+=== גאודזות כעקומות של מרווח סטציונרי ===
+[[קובץ:GGR-3-twins.svg|ממוזער|350px|[[פרדוקס התאומים]] כתכונה של גאודזות: בין האירועים A ו-B, קו העולם הישר (הגאודזה, כחול) צובר 10 שנים של זמן עצמי. קו עולם שיוצא במהירות 0.6 מהירות האור וחוזר (אדום) צובר רק <math>10\sqrt{1-0.6^2}=8</math> שנים. במרחב מינקובסקי, הגאודזה דמוית-הזמן היא העקומה בעלת הזמן העצמי '''הארוך''' ביותר.]]
+אפשר לתאר גאודזה בין שני אירועים גם כעקומה שמחברת את שני האירועים ושה[[מרחב-זמן#מרווח|מרווח]] שלה (ה"אורך" הארבע-ממדי) סטציונרי. "סטציונרי" כאן במובן של [[חשבון וריאציות]]: השינוי הראשון במרווח לאורך העקומה, בין עקומות סמוכות לגאודזה, מתאפס.
+
+במרחב מינקובסקי (שהוא [[קשירות פשוטה|פשוט קשר]]) יש רק גאודזה אחת שמחברת כל זוג אירועים, ועבור גאודזה דמוית-זמן זו העקומה בעלת [[זמן עצמי|הזמן העצמי]] הארוך ביותר בין שני האירועים. '''למה:''' במערכת שבה שני האירועים נמצאים באותו מקום, הגאודזה היא קו העולם של שעון בנוח, שצובר זמן עצמי <math>T</math>. כל עקומה אחרת זזה במהירות <math>v(t)\ne0</math> בחלק מהזמן, וצוברת <math>\int\sqrt{1-v^2}\,dt<T</math>, כי <math>\sqrt{1-v^2}<1</math>. במרחב-זמן עקום, ייתכן שבין זוג אירועים מרוחקים יהיו כמה גאודזות דמויות-זמן. במקרים כאלה, הזמנים העצמיים לאורך הגאודזות השונות לא יהיו שווים באופן כללי. עבור חלק מהגאודזות במקרים כאלה, ייתכן שעקומה שמחברת את שני האירועים וסמוכה לגאודזה תהיה בעלת זמן עצמי ארוך יותר או קצר יותר מזה של הגאודזה. '''דוגמה:''' לוויין במסלול מעגלי סביב כדור הארץ ואסטרונאוט שנזרק אנכית כלפי מעלה ונופל חזרה יכולים להיפגש פעמיים; שני קווי העולם הם גאודזות, אבל הזמנים העצמיים שלהם שונים.
+
+עבור גאודזה דמוית-מרחב בין שני אירועים, תמיד יש עקומות סמוכות שעוברות דרך שני האירועים ושה[[אורך עצמי|אורך העצמי]] שלהן ארוך או קצר מזה של הגאודזה, אפילו במרחב מינקובסקי. במרחב מינקובסקי, הגאודזה היא קו ישר. כל עקומה שנבדלת מהגאודזה רק במרחב (כלומר, אינה משנה את קואורדינטת הזמן) בכל מערכת ייחוס אינרציאלית, תהיה בעלת אורך עצמי ארוך יותר מזה של הגאודזה; אבל עקומה שנבדלת מהגאודזה רק בזמן (כלומר, אינה משנה את קואורדינטות המרחב) במערכת ייחוס כזו, תהיה בעלת אורך עצמי קצר יותר. הגאודזה דמוית-המרחב היא נקודת אוכף של האורך.
+
+המרווח של עקומה במרחב-זמן הוא
+:<math>l=\int\sqrt{\left|g_{\mu\nu}\dot x^\mu\dot x^\nu\right|}\,ds.</math>
+אז [[משוואת אוילר-לגראנז']],
+:<math>\frac d{ds}\frac\partial{\partial\dot x^\alpha}\sqrt{\left|g_{\mu\nu}\dot x^\mu\dot x^\nu\right|}=\frac\partial{\partial x^\alpha}\sqrt{\left|g_{\mu\nu}\dot x^\mu\dot x^\nu\right|},</math>
+הופכת, אחרי חישוב, ל
+:<math>2\left(\Gamma^\lambda{}_{\mu\nu}\dot x^\mu\dot x^\nu+\ddot x^\lambda\right)=U^\lambda\frac d{ds}\ln\left|U_\nu U^\nu\right|,</math>
+כאשר <math>U^\mu=\dot x^\mu</math>.
+
+'''הוכחה.''' המטרה היא למצוא עקומה שעבורה הערך של
+:<math>l=\int d\tau=\int\frac{d\tau}{d\phi}\,d\phi=\int\sqrt{\frac{-g_{\mu\nu}dx^\mu dx^\nu}{d\phi\,d\phi}}\,d\phi=\int f\,d\phi</math>
+סטציונרי, כאשר <math>f=\sqrt{-g_{\mu\nu}\dot x^\mu\dot x^\nu}</math>. אפשר להשיג זאת בעזרת משוואת אוילר-לגראנז' עבור <math>f</math>:
+:<math>\frac d{d\tau}\frac{\partial f}{\partial\dot x^\lambda}=\frac{\partial f}{\partial x^\lambda}.</math>
+'''צד שמאל.''' <math>\partial f/\partial\dot x^\lambda=-\frac{g_{\lambda\nu}\dot x^\nu+g_{\mu\lambda}\dot x^\mu}{2f}=-\frac{\dot x_\lambda}{f}</math> (בזכות הסימטריה של <math>g</math>). '''צד ימין.''' <math>\partial f/\partial x^\lambda=-\frac{g_{\mu\nu,\lambda}\dot x^\mu\dot x^\nu}{2f}</math>. נכפול את שני הצדדים ב-<math>-2</math>:
+:<math>\frac d{d\tau}\left(\frac{2\dot x_\lambda}f\right)=\frac{g_{\mu\nu,\lambda}\dot x^\mu\dot x^\nu}f.</math>
+לפי כלל המנה, <math>\frac d{d\tau}\frac{2\dot x_\lambda}f=\frac{2}{f}\frac{d\dot x_\lambda}{d\tau}-\frac{2\dot x_\lambda}{f^2}\frac{df}{d\tau}</math>, ו-<math>\frac{df}{d\tau}=\frac{1}{2f}\frac{d(f^2)}{d\tau}</math>. נכפול ב-<math>f</math>:
+:<math>2\frac{d\dot x_\lambda}{d\tau}-g_{\mu\nu,\lambda}\dot x^\mu\dot x^\nu=\dot x_\lambda\frac{1}{f^2}\frac{d(f^2)}{d\tau}=\dot x_\lambda\frac{d}{d\tau}\ln f^2.</math>
+עכשיו <math>\frac{d\dot x_\lambda}{d\tau}=\frac{d}{d\tau}(g_{\lambda\mu}\dot x^\mu)=g_{\lambda\mu}\ddot x^\mu+g_{\lambda\mu,\nu}\dot x^\nu\dot x^\mu</math>. נפצל את האיבר האחרון לשני חצאים סימטריים, ונקבל בצד שמאל:
+:<math>2g_{\lambda\mu}\ddot x^\mu+\left(g_{\lambda\mu,\nu}+g_{\lambda\nu,\mu}-g_{\mu\nu,\lambda}\right)\dot x^\mu\dot x^\nu=2\left(g_{\lambda\mu}\ddot x^\mu+\Gamma_{\lambda\mu\nu}\dot x^\mu\dot x^\nu\right),</math>
+כאשר <math>\Gamma_{\lambda\mu\nu}=\tfrac12(g_{\lambda\mu,\nu}+g_{\lambda\nu,\mu}-g_{\mu\nu,\lambda})</math> הוא סימבול כריסטופל עם אינדקס תחתון. ומכיוון ש-<math>f^2=-U_\nu U^\nu</math>:
+:<math>2\left(\Gamma_{\lambda\mu\nu}\dot x^\mu\dot x^\nu+\ddot x_\lambda\right)=U_\lambda\frac d{d\tau}\ln\left|U_\nu U^\nu\right|.</math>
+נעלה את האינדקס <math>\lambda</math> עם <math>g^{\lambda\kappa}</math>, וזה בדיוק השוויון שלמעלה — במרחק צעד אחד ממשוואת הגאודזה.
+
+אם בוחרים את הפרמטר <math>s</math> כ'''אפיני''' (למשל הזמן העצמי עצמו), צד ימין של המשוואה מתאפס, כי <math>U_\nu U^\nu</math> קבוע (שווה <math>-1</math>). לבסוף, מקבלים את משוואת הגאודזה
+:<math>\Gamma^\lambda{}_{\mu\nu}\dot x^\mu\dot x^\nu+\ddot x^\lambda=0.</math>
+אם הפרמטר אינו אפיני, המשוואה שקיבלנו אומרת שהתאוצה "הגאודזית" מקבילה למהירות — העקומה היא אותה גאודזה, רק בפרמטריזציה אחרת.
+
+=== גזירה בעזרת העתקה אוטו-מקבילית ===
+אפשר לגזור את משוואת הגאודזה גם מהעתקה אוטו-מקבילית של עקומות. הגזירה מבוססת על ההרצאות של פרדריק שולר בבית הספר הבינלאומי של קרן WE-Heraeus "כבידה ואור".
+
+תהי <math>(M,O,A,\nabla)</math> [[יריעה חלקה]] עם [[קשר (גאומטריה דיפרנציאלית)|קשר]], ותהי <math>\gamma</math> עקומה על היריעה. אומרים שהעקומה '''מועתקת באופן אוטו-מקבילי''' אם ורק אם <math>\nabla_{v_\gamma}v_\gamma=0</math>, כלומר וקטור המהירות שלה מועתק במקביל לאורכה — "העקומה אינה פונה". זו ההגדרה הגאומטרית של "ישר", שאינה תלויה בשום מושג של אורך.
+
+כדי לגזור את משוואת הגאודזה, צריך לבחור מפה <math>(U,x)\in A</math>:
+:<math>\nabla_{\dot\gamma^i\frac\partial{\partial x^i}}\left(\dot\gamma^m\frac\partial{\partial x^m}\right)=0.</math>
+לפי ה[[העתקה לינארית|לינאריות]] (מעל הפונקציות החלקות) בכיוון הנגזרת, ו[[כלל לייבניץ]] בארגומנט:
+:<math>\dot\gamma^i\left(\nabla_{\frac\partial{\partial x^i}}\dot\gamma^m\right)\frac\partial{\partial x^m}+\dot\gamma^i\dot\gamma^m\nabla_{\frac\partial{\partial x^i}}\left(\frac\partial{\partial x^m}\right)=0.</math>
+הקשר פועל על פונקציות (<math>\dot\gamma^m</math>) כנגזרת כיוונית רגילה. את האיבר השני נפתח בעזרת פונקציות מקדמי הקשר, <math>\nabla_{\partial_i}\partial_m=\Gamma^q_{im}\partial_q</math>:
+:<math>\dot\gamma^i\frac{\partial\dot\gamma^m}{\partial x^i}\frac\partial{\partial x^m}+\dot\gamma^i\dot\gamma^m\Gamma^q_{im}\frac\partial{\partial x^q}=0.</math>
+לפי כלל השרשרת, <math>\dot\gamma^i\,\partial\dot\gamma^m/\partial x^i=d\dot\gamma^m/d\lambda=\ddot\gamma^m</math>, כך שאפשר לפשט את האיבר הראשון ל-<math>\ddot\gamma^m\frac\partial{\partial x^m}</math>. נשנה את שמות אינדקסי הסכימה:
+:<math>\ddot\gamma^q\frac\partial{\partial x^q}+\dot\gamma^i\dot\gamma^m\Gamma^q_{im}\frac\partial{\partial x^q}=0.</math>
+וקטורי הבסיס <math>\partial/\partial x^q</math> בלתי תלויים, ולכן כל רכיב מתאפס, ומגיעים למשוואת הגאודזה:
+:<math>\ddot\gamma^q+\dot\gamma^i\dot\gamma^m\Gamma^q_{im}=0.</math>
+שתי ההגדרות — "הקצרה/הארוכה ביותר" (מהפעולה) ו"הישרה ביותר" (מהעתקה מקבילית) — נותנות את אותה משוואה בדיוק כשהקשר הוא קשר לוי-צ'יוויטה, כלומר כש-<math>\Gamma</math> נקבעים מהמטריקה לפי הנוסחה שלמעלה.
+
+== דוגמאות: גאודזות במרחב-זמן של שוורצשילד ==
+מחוץ לגוף כדורי בעל מסה <math>M</math>, המרחב-זמן מתואר על ידי [[מטריקת שוורצשילד]] (ביחידות <math>G=c=1</math>):
+:<math>ds^2=-\left(1-\frac{2M}r\right)dt^2+\left(1-\frac{2M}r\right)^{-1}dr^2+r^2\,d\Omega^2.</math>
+למטריקה שתי סימטריות — היא אינה תלויה ב-<math>t</math> ולא בזווית <math>\phi</math> — ולכן יש לגאודזות שני גדלים שמורים: אנרגיה ליחידת מסה <math>E=(1-2M/r)\,\dot t</math> ותנע זוויתי ליחידת מסה <math>L=r^2\dot\phi</math>. נציב אותם בתנאי הנרמול <math>g_{\mu\nu}\dot x^\mu\dot x^\nu=-1</math> (במישור המשווה), ונקבל משוואה חד-ממדית:
+:<math>\dot r^2+V_\text{eff}(r)=E^2,\qquad V_\text{eff}=\left(1-\frac{2M}r\right)\left(1+\frac{L^2}{r^2}\right).</math>
+[[קובץ:GGR-2-potential.svg|ממוזער|500px|הפוטנציאל האפקטיבי לגאודזות דמויות-זמן במרחב-זמן של שוורצשילד. בניגוד למקרה הניוטוני, ל-<math>V_\text{eff}</math> יש גם מקסימום: חלקיק עם אנרגיה גבוהה מספיק "נופל פנימה". ב-<math>L^2=12M^2</math> המינימום והמקסימום מתמזגים ב-<math>r=6M</math> — המסלול המעגלי היציב הפנימי ביותר (ISCO).]]
+'''המסלול המעגלי היציב הפנימי ביותר.''' נפתח: <math>V_\text{eff}=1-\frac{2M}r+\frac{L^2}{r^2}-\frac{2ML^2}{r^3}</math>. מסלול מעגלי נמצא ב-<math>V'=0</math>, והוא יציב אם <math>V''>0</math>. המסלול היציב האחרון הוא כש-<math>V'=V''=0</math>: <math>V'=\frac{2M}{r^2}-\frac{2L^2}{r^3}+\frac{6ML^2}{r^4}</math> ו-<math>V''=-\frac{4M}{r^3}+\frac{6L^2}{r^4}-\frac{24ML^2}{r^5}</math>. הצבה של <math>r=6M</math> ו-<math>L^2=12M^2</math> מאפסת את שתיהן. לכן חומר שמסתחרר סביב חור שחור ב[[דיסקת ספיחה]] יכול לנוע במסלולים יציבים רק עד <math>r=6M</math>, ומשם הוא צולל פנימה.
+
+'''נקיפת הפריהליון.''' עם <math>u=1/r</math> ו-<math>\phi</math> כמשתנה, משוואת הגאודזה הרדיאלית הופכת ל:
+:<math>\frac{d^2u}{d\phi^2}+u=\frac M{L^2}+3Mu^2.</math>
+בלי האיבר <math>3Mu^2</math> זו המשוואה הניוטונית, שפתרונה [[אליפסה]] סגורה. האיבר הנוסף, קטן במסלולים רחוקים, גורם לכך שהמסלול אינו נסגר: הפריהליון מתקדם בכל הקפה בזווית <math>\Delta\phi\approx6\pi M/[a(1-e^2)]</math> (ביחידות רגילות, <math>6\pi GM/[c^2a(1-e^2)]</math>). '''כוכב חמה:''' עם <math>GM_\odot=1.32712\times10^{20}</math> מ"ק לשנייה בריבוע, <math>a=5.7909\times10^{10}</math> מטר ו-<math>e=0.2056</math>, מתקבלים כ-0.1 שניות קשת להקפה. בכל מאה שנה יש <math>36525/87.969\approx415</math> הקפות, ובסך הכול 42.98 שניות קשת למאה. זה בדיוק ההפרש בין הנקיפה הנמדדת לבין מה שמסבירות הפרעות של כוכבי הלכת האחרים — הפרש שהיה תעלומה מאז [[אורבן לה ורייה]] (1859). הערך הנמדד, לפי קלמנס (1947), הוא <math>43.11\pm0.45</math> שניות קשת למאה. איינשטיין חישב את הנקיפה ב-1915, וזה היה הניצחון הראשון של התאוריה.
+[[קובץ:GGR-1-precession.svg|ממוזער|400px|גאודזה במרחב-זמן של שוורצשילד (כחול) לעומת אליפסה ניוטונית (אפור) עם אותו פריהליון (<math>10M</math>) ואותו אפהליון (<math>30M</math>). קרוב לגוף המסיבי, הנקיפה ענקית — כ-106 מעלות להקפה; ההערכה של השדה החלש נותנת 72 מעלות. לכוכב חמה, שרחוק פי <math>2\times10^7</math> מרדיוס שוורצשילד של השמש, הנקיפה היא רק 0.1 שניות קשת להקפה.]]
+
+'''כפיפת אור.''' לגאודזות אור, אותה גזירה נותנת <math>\frac{d^2u}{d\phi^2}+u=3Mu^2</math>. בלי צד ימין, הפתרון הוא קו ישר <math>u=\sin\phi/b</math> (<math>b</math> — [[פרמטר פגיעה]]). צד ימין מסיט את הקרן בזווית <math>\delta\approx4M/b</math> (ביחידות רגילות, <math>4GM/(c^2b)</math>) — כפליים מהערך ש"מחשב" ניוטוני היה נותן לחלקיק שנע במהירות האור. אור כוכב שעובר בשפת השמש (<math>b=R_\odot=6.957\times10^8</math> מטר) מוסט ב-1.75 שניות קשת. במשלחות [[ליקוי החמה של 29 במאי 1919|ליקוי החמה ב-1919]] נמדד בפרינסיפה <math>1.61\pm0.30</math> שניות קשת, בהתאמה לתחזית; בסוברל, בעדשה של 4 אינץ', <math>1.98\pm0.12</math> — מעל התחזית בכשתי שגיאות תקן. מדידות רדיו מודרניות (VLBI) מאשרות את התחזית ברמת דיוק של כ-0.03%. קרן שעוברת קרוב מאוד, <math>b<3\sqrt3\,M</math>, נבלעת; ב-<math>r=3M</math> ([[ספירת הפוטונים]]) אור יכול להקיף את הגוף במעגל (לא יציב): <math>d/dr\,[(1-2M/r)/r^2]=0</math> ב-<math>r=3M</math>, ו-<math>b^2=r^3/(r-2M)=27M^2</math>.
+[[קובץ:GGR-4-light.svg|ממוזער|500px|גאודזות אור שעוברות ליד גוף בעל מסה <math>M</math>, בפרמטרי פגיעה שונים <math>b</math>. ככל שהקרן עוברת קרוב יותר, היא מוסטת יותר (בקירוב <math>4M/b</math> לקרניים רחוקות). המעגל השחור הוא אופק האירועים (<math>2M</math>), והמקווקו הוא ספירת הפוטונים (<math>3M</math>).]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/GeodesicsGR.lean GeodesicsGR.lean]. מוכח המעבר מהזמן העצמי לזמן הקואורדינטות במשוואת הגאודזה. נבדקים הגבול הניוטוני <math>\Gamma^n{}_{00}=\partial_n\Phi</math> ותאוצת הכבידה בתחנת החלל (בין 8.6 ל-8.7 מטר לשנייה בריבוע). מוכח ש-<math>\sqrt{1-0.6^2}=0.8</math>, ושכל קטע בתנועה צובר פחות זמן עצמי. מוכח ש-<math>F_{\mu\nu}u^\mu u^\nu=0</math> לכל <math>F</math> אנטי-סימטרי. נבדקים ה-ISCO ב-<math>6M</math> וספירת הפוטונים ב-<math>3M</math>. נקיפת הפריהליון של כוכב חמה מחושבת כ-42.9 עד 43.1 שניות קשת למאה, ונמצאת בתוך תחום השגיאה של המדידה (אקסיומה). כפיפת האור בשפת השמש מחושבת כ-1.751 עד 1.752 שניות קשת. מוכח שהיא בתוך תחום השגיאה של פרינסיפה ומחוץ לתחום של סוברל.
+
+== ראו גם ==
+* [[גאודזה]]
+* [[מסילה גאודזית]]
+* [[משוואת הגאודזה]]
+* [[נגזרת קווריאנטית]]
+* [[סטיית גאודזות]]
+* [[עקרון השקילות]]
+* [[קווריאנטיות כללית]]
+* [[בדיקות של תורת היחסות הכללית]]
+
+== לקריאה נוספת ==
+* S. Weinberg, ''Gravitation and Cosmology: Principles and Applications of the General Theory of Relativity'', Wiley, 1972.
+* C. W. Misner, K. S. Thorne, J. A. Wheeler, ''Gravitation'', Freeman, 1973, עמ' 316–319.
+* R. M. Wald, ''General Relativity'', University of Chicago Press, 1984.
+* J. Plebański, A. Krasiński, ''An Introduction to General Relativity and Cosmology'', Cambridge University Press, 2006.
+* C. M. Will, ''Theory and Experiment in Gravitational Physics'', Cambridge University Press, 1993.
+* A. Einstein, ''The Meaning of Relativity'', Routledge, 2003.
+* A. Einstein, N. Rosen, "The Particle Problem in the General Theory of Relativity", ''Physical Review'' 48 (1935) 73.
+* D. Malament, "A Remark About the 'Geodesic Principle' in General Relativity", ב-''Analysis and Interpretation in the Exact Sciences'', Springer, 2012.
+* F. P. Schuller, ''Lectures on Gravity and Light'', WE-Heraeus International Winter School, 2015.
+
+[[קטגוריה:תורת היחסות]]

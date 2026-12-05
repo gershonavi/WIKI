@@ -165,7 +165,7 @@
 - [x] Gas laws
 - [x] General covariance
 - [x] Generator (mathematics)
-- [ ] Geodesics in general relativity
+- [x] Geodesics in general relativity
 - [ ] Geophysical survey (archaeology)
 - [ ] Gradient-index optics
 - [ ] Grand canonical ensemble
