@@ -162,7 +162,7 @@
 - [x] Functional integration
 - [x] Fundamental thermodynamic relation
 - [x] Fusion power
-- [ ] Gas laws
+- [x] Gas laws
 - [ ] General covariance
 - [ ] Generator (mathematics)
 - [ ] Geodesics in general relativity
