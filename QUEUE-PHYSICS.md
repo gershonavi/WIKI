@@ -107,7 +107,7 @@
 - [x] Cosmic variance
 - [x] Cosmological principle
 - [x] Cosmos
-- [ ] Coulomb scattering
+- [x] Coulomb scattering
 - [ ] Cowan–Reines neutrino experiment
 - [ ] Crystallization
 - [ ] Crystallographic texture
