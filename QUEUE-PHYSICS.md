@@ -172,7 +172,7 @@
 - [x] Granular material
 - [x] Graphane
 - [x] Graphyne
-- [ ] Gravitational energy
+- [x] Gravitational energy
 - [ ] Gravitational field
 - [ ] Gravitational microlensing
 - [ ] Gravitational potential
