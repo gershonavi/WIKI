@@ -75,6 +75,7 @@ theorem haff (T0 τ t : ℝ) (hτ : τ ≠ 0) (hu : 0 < 1 + t / τ) :
   have h3 := ((h.mul h).inv hne).const_mul T0
   refine h3.congr_deriv ?_
   have := hu.ne'
+  simp only [Pi.mul_apply]
   field_simp <;> ring
 
 /-! ## Ulam model -/
