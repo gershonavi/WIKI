@@ -174,7 +174,7 @@
 - [x] Graphyne
 - [x] Gravitational energy
 - [x] Gravitational field
-- [ ] Gravitational microlensing
+- [x] Gravitational microlensing
 - [ ] Gravitational potential
 - [ ] Gravitoelectromagnetism
 - [ ] Gravity of Earth
