@@ -93,7 +93,7 @@
 - [x] Canonical ensemble
 - [=] Carnot heat engine (מנוע קרנו)
 - [x] Cathode
-- [ ] Celestial mechanics
+- [x] Celestial mechanics
 - [ ] Chiral media
 - [ ] Chirality
 - [ ] Classical limit
