@@ -11162,6 +11162,91 @@ def hea_exchange():
     save('HEA-3-exchange')
 
 
+# ---------- Hierarchy problem ----------
+@fig('HIE-1-scales')
+def hie_scales():
+    items = [('neutrino (~0.05 eV)', 5e-11), ('electron', 5.11e-4), ('proton', 0.938), ('W boson', 80.37),
+             ('Higgs boson', 125.2), ('top quark', 172.6), ('LHC collisions (13.6 TeV)', 1.36e4),
+             ('grand unification (~2e16)', 2e16), ('reduced Planck mass', 2.435e18), ('Planck mass', 1.221e19)]
+    f, ax = plt.subplots(figsize=(8.4, 3.6))
+    for k, (lab, m) in enumerate(items):
+        col = RED if 'Higgs' in lab else (INK if m < 1e5 else BLUE)
+        ax.plot(np.log10(m), 0, 'o', color=col, ms=6)
+        ax.annotate(lab, (np.log10(m), 0), (np.log10(m), 0.35 + 0.28 * (k % 4)), rotation=0, fontsize=7,
+                    ha='right' if 'reduced' in lab else 'center', arrowprops=dict(arrowstyle='-', lw=0.4, color=GREY))
+    ax.annotate('', (np.log10(1.221e19), -0.35), (np.log10(125.2), -0.35),
+                arrowprops=dict(arrowstyle='<->', color=RED, lw=1.4))
+    ax.text((np.log10(125.2) + 19.1) / 2, -0.55, 'about 17 orders of magnitude: $M_{Pl}/m_H\\approx10^{17}$',
+            ha='center', fontsize=8, color=RED)
+    ax.set_yticks([]); ax.set_ylim(-0.8, 1.6); ax.set_xlim(-12, 21)
+    ax.set_xlabel(r'$\log_{10}$(mass / GeV)')
+    ax.spines['left'].set_visible(False)
+    ax.set_title('the mass scales of particle physics', fontsize=9)
+    save('HIE-1-scales')
+
+
+@fig('HIE-2-tuning')
+def hie_tuning():
+    yt, mh = 0.992, 125.2
+    L = np.logspace(3, 19.1, 300)
+    dm2 = 3 * yt ** 2 / (8 * np.pi ** 2) * L ** 2
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ax.loglog(L, dm2 / mh ** 2, color=INK, lw=2, label=r'$|\Delta m_H^2|/m_H^2$, top loop')
+    ax.axhline(1, color=GREY, lw=0.8, ls=':')
+    for Lx, t in ((1e4, '10 TeV'), (1.221e19, 'Planck')):
+        v = 3 * yt ** 2 / (8 * np.pi ** 2) * Lx ** 2 / mh ** 2
+        ax.plot(Lx, v, 'o', color=RED, ms=4)
+        ax.annotate(f'{t}: 1 part in {v:.0e}', (Lx, v), (Lx / 3e3 if Lx > 1e10 else Lx * 10, v / 30 if Lx > 1e10 else v * 30),
+                    fontsize=7, arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax.set_xlabel(r'cutoff $\Lambda_{UV}$ (GeV)'); ax.set_ylabel('required cancellation')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'$\Delta m_H^2=-\frac{3y_t^2}{8\pi^2}\Lambda^2$: the fine-tuning grows as $\Lambda^2$', fontsize=8)
+    ax = axs[1]
+    Lam = 2e16
+    ms = np.logspace(2.5, 4.5, 200)
+    res = 3 * yt ** 2 / (8 * np.pi ** 2) * ms ** 2 * np.log(Lam ** 2 / ms ** 2)
+    ax.loglog(ms / 1e3, res / mh ** 2, color=BLUE, lw=2, label='with stops (supersymmetry)')
+    ax.axhline(3 * yt ** 2 / (8 * np.pi ** 2) * Lam ** 2 / mh ** 2, color=INK, lw=1.2, ls='--',
+               label=r'without: $\sim10^{28}$')
+    ax.axvspan(0.1, 1.3, color=RED, alpha=0.08); ax.text(0.35, 3, 'excluded\nby LHC\n(roughly)', fontsize=7, color=RED)
+    ax.set_xlabel('stop mass (TeV)'); ax.set_ylabel(r'$|\Delta m_H^2|/m_H^2$')
+    ax.set_xlim(ms[0] / 1e3, ms[-1] / 1e3); ax.set_ylim(1, 1e30)
+    ax.legend(fontsize=7, frameon=False, loc='center right')
+    ax.set_title(r'superpartners cut $\Lambda^2$ down to $m_{\tilde t}^2\ln(\Lambda^2/m_{\tilde t}^2)$', fontsize=8)
+    f.tight_layout()
+    save('HIE-2-tuning')
+
+
+@fig('HIE-3-extra')
+def hie_extra():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    r = np.logspace(-2, 2, 400)
+    for d, col in ((1, BLUE), (2, GREEN), (3, ORANGE)):
+        g = np.where(r < 1, r ** (-2 - d), r ** -2)
+        ax.loglog(r, g * r ** 2, color=col, lw=1.8, label=f'$\\delta$ = {d}: $r^{{{-2 - d}}}$ inside')
+    ax.axvline(1, color=GREY, lw=0.8, ls=':'); ax.text(1.1, 1e4, 'size $n$ of the\nextra dimensions', fontsize=7)
+    ax.set_xlabel('$r/n$'); ax.set_ylabel(r'force $\times r^2$ (arb.)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('Gauss law: the flux spreads into $3+\\delta$ dimensions below $n$', fontsize=8)
+    ax = axs[1]
+    hbarc = 1.97327e-16   # m GeV
+    MPl = 1.221e19
+    for Ms, col in ((1e3, INK), (1e4, BLUE)):
+        ds = np.arange(1, 7)
+        n = (MPl ** 2 / Ms ** (2 + ds)) ** (1 / ds) * hbarc
+        ax.semilogy(ds, n, 'o-', color=col, lw=1.6, label=f'$M_*$ = {Ms / 1e3:.0f} TeV')
+    ax.axhline(38.6e-6, color=RED, lw=1.2, ls='--')
+    ax.text(3.2, 1e-4, "Newton's law tested to 38.6 $\\mu$m (torsion balance, 2020)", fontsize=7, color=RED)
+    ax.axhline(1.5e11, color=GREY, lw=0.8, ls=':'); ax.text(3.2, 3e11, 'Earth-Sun distance', fontsize=7, color=GREY)
+    ax.set_xlabel(r'number of extra dimensions $\delta$'); ax.set_ylabel('required size $n$ (m)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title(r'$M_{Pl}^2=M_*^{2+\delta}n^\delta$', fontsize=9)
+    f.tight_layout()
+    save('HIE-3-extra')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
