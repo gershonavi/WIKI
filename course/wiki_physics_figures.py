@@ -3848,6 +3848,66 @@ def chi_pion():
     save('CHI-3-pion')
 
 
+# ===================================================================== Classical limit
+@fig('CLL-1-oscillator')
+def cll_osc():
+    from scipy.special import eval_hermite, gammaln
+    n = 30
+    x = np.linspace(-9, 9, 3000)
+    lognorm = -0.5 * (n * np.log(2) + gammaln(n + 1) + 0.5 * np.log(np.pi))
+    psi = np.exp(lognorm - x ** 2 / 2) * eval_hermite(n, x)
+    A = np.sqrt(2 * n + 1)
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(x, psi ** 2, color=BLUE, lw=1, label=r'quantum: $|\psi_{30}(x)|^2$')
+    xc = np.linspace(-A + 1e-3, A - 1e-3, 1000)
+    ax.plot(xc, 1 / (np.pi * np.sqrt(A ** 2 - xc ** 2)), color=RED, lw=2, label=r'classical: $1/(\pi\sqrt{A^2-x^2})$')
+    ax.set_ylim(0, 0.3)
+    ax.set_xlabel(r'position (units of $\sqrt{\hbar/m\omega}$)')
+    ax.set_ylabel('probability density')
+    ax.legend(fontsize=8)
+    ax.set_title('harmonic oscillator, n = 30', fontsize=9)
+    save('CLL-1-oscillator')
+
+
+@fig('CLL-2-spreading')
+def cll_spread():
+    hbar = 1.054571817e-34
+    t = np.logspace(-18, 17, 400)
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    for lab, m, s0, col in [('electron, σ₀ = 0.1 nm', 9.109e-31, 1e-10, BLUE),
+                             ('C₆₀ molecule, σ₀ = 1 nm', 1.2e-24, 1e-9, GREEN),
+                             ('dust grain 1 μg, σ₀ = 1 μm', 1e-9, 1e-6, RED)]:
+        sig = s0 * np.sqrt(1 + (hbar * t / (2 * m * s0 ** 2)) ** 2)
+        ax.loglog(t, sig / s0, color=col, lw=2, label=lab)
+    ax.axhline(2, color=GREY, ls=':', lw=1)
+    ax.axvline(3.15e7, color=GREY, ls=':', lw=0.8)
+    ax.text(4e7, 1e5, '1 year', fontsize=8, color=GREY)
+    ax.set_xlabel('time (s)')
+    ax.set_ylabel('width / initial width')
+    ax.set_ylim(0.8, 1e8)
+    ax.legend(fontsize=7.5, loc='upper left')
+    ax.set_title('free spreading of a Gaussian wave packet', fontsize=9)
+    save('CLL-2-spreading')
+
+
+@fig('CLL-3-paths')
+def cll_paths():
+    a = np.linspace(-3, 3, 2000)
+    f, axs = plt.subplots(1, 2, figsize=(6.4, 2.9))
+    for hb, col in [(1.0, BLUE), (0.05, RED)]:
+        axs[0].plot(a, np.cos(a ** 2 / hb), color=col, lw=0.8, label=f'ħ/S = {hb}')
+    axs[0].set_xlabel('deviation of the path from the classical one')
+    axs[0].set_ylabel(r'Re $e^{iS/\hbar}$')
+    axs[0].legend(fontsize=7.5, loc='lower left')
+    z = np.cumsum(np.exp(1j * a ** 2 / 0.05)) * (a[1] - a[0])
+    axs[1].plot(z.real, z.imag, color=RED, lw=1)
+    axs[1].set_aspect('equal')
+    axs[1].set_title('running sum of the phases (ħ/S = 0.05):\nonly paths near the classical one add up', fontsize=8)
+    axs[1].set_xticks([]); axs[1].set_yticks([])
+    f.tight_layout()
+    save('CLL-3-paths')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
