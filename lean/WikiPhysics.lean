@@ -93,6 +93,7 @@ import WikiPhysics.GasLaws
 import WikiPhysics.GeneralCovariance
 import WikiPhysics.Generator
 import WikiPhysics.GeodesicsGR
+import WikiPhysics.GeophysicalSurvey
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

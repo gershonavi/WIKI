@@ -9536,6 +9536,90 @@ def ggr_light():
     save('GGR-4-light')
 
 
+
+# ===================================================================== Geophysical survey (archaeology)
+@fig('GSV-1-wenner')
+def gsv_wenner():
+    f, ax = plt.subplots(figsize=(6.6, 3.4))
+    a = 1.0
+    xs = {'C1': -1.5 * a, 'P1': -0.5 * a, 'P2': 0.5 * a, 'C2': 1.5 * a}
+    X, Z = np.meshgrid(np.linspace(-3, 3, 400), np.linspace(-2.2, 0, 200))
+    V = 1 / np.hypot(X - xs['C1'], Z) - 1 / np.hypot(X - xs['C2'], Z)
+    ax.contour(X, Z, V, levels=[l for l in np.linspace(-4, 4, 17) if abs(l) > 1e-9], colors=[BLUE], linewidths=0.7, linestyles='solid')
+    # current lines: stream function of a source/sink pair in the half-space
+    psi = np.arctan2(-Z, X - xs['C2']) - np.arctan2(-Z, X - xs['C1'])
+    ax.contour(X, Z, psi, levels=np.linspace(0.2, 3.0, 9), colors=[RED], linewidths=0.8, linestyles='--')
+    ax.axhline(0, color=INK, lw=1.5)
+    for k, x in xs.items():
+        ax.plot([x, x], [0, 0.25], color=INK, lw=2)
+        ax.text(x, 0.32, k, ha='center', fontsize=9)
+    for i in range(3):
+        ax.annotate('', xy=(xs[list(xs)[i + 1]], -0.08), xytext=(xs[list(xs)[i]], -0.08),
+                    arrowprops=dict(arrowstyle='<->', color=GREY, lw=0.8))
+        ax.text((xs[list(xs)[i]] + xs[list(xs)[i + 1]]) / 2, -0.25, 'a', ha='center', fontsize=8, color=GREY)
+    ax.set_xlim(-3, 3); ax.set_ylim(-2.2, 0.85); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Wenner array: current lines (dashed) and equipotentials;  ρ_a = 2π a V / I', fontsize=9)
+    save('GSV-1-wenner')
+
+
+@fig('GSV-2-magnetic')
+def gsv_magnetic():
+    mu0_4pi = 1e-7
+    inc = np.radians(65)
+    t_hat = np.array([np.cos(inc), -np.sin(inc)])          # (north, down) components of the field direction
+    x = np.linspace(-6, 6, 600)                             # m along a south-north line
+    def total_field(h, d=1.0, m=1.0):
+        rx, rz = x - 0, -(d + h)                            # from dipole to sensor (z up)
+        r = np.hypot(rx, rz)
+        rh = np.stack([rx / r, rz / r])
+        mvec = m * np.array([np.cos(inc), -np.sin(inc)])     # induced moment along the field
+        B = mu0_4pi * (3 * (mvec @ rh) * rh - mvec[:, None]) / r ** 3
+        return 1e9 * (B[0] * t_hat[0] + B[1] * t_hat[1])   # nT along the field
+    regional = 3.0 * x                                      # 3 nT/m geological trend
+    f, axs = plt.subplots(1, 2, figsize=(8.4, 3.2))
+    for h, col in [(0.3, BLUE), (1.3, ORANGE)]:
+        axs[0].plot(x, total_field(h) + regional, color=col, lw=1.6, label=f'sensor {h} m above ground')
+    axs[0].set_xlabel('distance along a south → north line (m)'); axs[0].set_ylabel('total-field anomaly (nT)')
+    axs[0].legend(fontsize=7, frameon=False); axs[0].set_title('total field: anomaly + regional trend', fontsize=9)
+    axs[1].plot(x, total_field(0.3) - total_field(1.3), color=GREEN, lw=2)
+    axs[1].axhline(0, color=GREY, lw=0.6)
+    axs[1].set_xlabel('distance (m)'); axs[1].set_ylabel('lower − upper sensor (nT)')
+    axs[1].set_title('gradiometer: regional trend cancels', fontsize=9)
+    f.suptitle('buried fired-clay hearth: m = 1 A·m², 1 m deep, field inclination 65°', fontsize=9)
+    f.tight_layout()
+    save('GSV-2-magnetic')
+
+
+@fig('GSV-3-gpr')
+def gsv_gpr():
+    f, axs = plt.subplots(1, 2, figsize=(8.4, 3.4))
+    v = 0.1                                                 # m/ns, eps_r = 9
+    x = np.linspace(-3, 3, 300)
+    t = np.linspace(0, 60, 400)
+    Xg, Tg = np.meshgrid(x, t)
+    img = np.zeros_like(Xg)
+    for x0, d in [(-1.2, 0.8), (1.5, 1.6)]:
+        tt = 2 * np.hypot(Xg - x0, d) / v
+        img += np.exp(-((Tg - tt) / 1.2) ** 2) * np.cos(2 * np.pi * (Tg - tt) / 3) * np.exp(-0.02 * tt)
+    img += 0.8 * np.exp(-((Tg - 2 * 2.6 / v) / 1.2) ** 2) * np.cos(2 * np.pi * (Tg - 2 * 2.6 / v) / 3)
+    axs[0].imshow(img, extent=[-3, 3, 60, 0], aspect='auto', cmap='gray')
+    axs[0].set_xlabel('position (m)'); axs[0].set_ylabel('two-way time (ns)')
+    axs[0].set_title('radargram: buried objects make hyperbolas', fontsize=9)
+    sec = axs[0].secondary_yaxis('right', functions=(lambda tt: tt * v / 2, lambda dd: 2 * dd / v))
+    sec.set_ylabel('depth for v = 0.1 m/ns (m)')
+    sig = np.logspace(-4, -0.5, 200)
+    for er, col in [(4, ORANGE), (9, BLUE), (25, GREEN)]:
+        alpha = sig / 2 * 376.73 / np.sqrt(er)               # low-loss attenuation, Np/m
+        axs[1].loglog(sig, 1 / alpha, color=col, lw=2, label=f'ε_r = {er}')
+    axs[1].axvspan(1e-4, 1e-3, color=GREY, alpha=0.15); axs[1].text(1.2e-4, 0.03, 'dry sand', fontsize=7)
+    axs[1].axvspan(3e-2, 3e-1, color=RED, alpha=0.08); axs[1].text(3.5e-2, 0.03, 'wet clay', fontsize=7)
+    axs[1].set_xlabel('conductivity σ (S/m)'); axs[1].set_ylabel('1/e amplitude depth (m)')
+    axs[1].set_title('why clay blinds GPR: δ = 2√ε / (σ Z₀)', fontsize=9)
+    axs[1].legend(fontsize=7, frameon=False)
+    f.tight_layout()
+    save('GSV-3-gpr')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
