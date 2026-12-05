@@ -179,7 +179,7 @@
 - [x] Gravitoelectromagnetism
 - [x] Gravity of Earth
 - [x] Ground state
-- [ ] Gyromagnetic ratio
+- [x] Gyromagnetic ratio
 - [ ] Hamiltonian (quantum mechanics)
 - [ ] Hamiltonian fluid mechanics
 - [ ] Heat pump and refrigeration cycle
