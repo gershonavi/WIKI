@@ -141,6 +141,7 @@ import WikiPhysics.LorentzGroup
 import WikiPhysics.Luminance
 import WikiPhysics.LuminousFlux
 import WikiPhysics.LuminousIntensity
+import WikiPhysics.MacroscopicScale
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

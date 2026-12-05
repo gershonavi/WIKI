@@ -13043,6 +13043,52 @@ def lit_fivetimes():
     save('LIT-2-fivetimes')
 
 
+@fig('MAC-1-fluct')
+def mac_fluct():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    N = np.logspace(0, 25, 300)
+    ax.loglog(N, 1 / np.sqrt(N), color=INK, lw=2, label=r'relative fluctuation $1/\sqrt{N}$')
+    pts = [(1, 'one molecule'), (1e4, 'protein (10⁴ atoms)'), (3.3e10, '1 µm³ of water'), (3.3e19, '1 mm³'), (6.02e23, '1 mole')]
+    for n, lab in pts:
+        ax.plot(n, 1 / np.sqrt(n), 'o', color=RED)
+        ax.text(n * 1.8, 1 / np.sqrt(n) * 1.4, lab, fontsize=7)
+    ax.set_xlabel('number of particles N'); ax.set_ylabel(r'$\Delta E / E$')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('why averages become sharp: the law of large numbers', fontsize=9)
+    ax = axs[1]
+    rng = np.random.default_rng(5)
+    for n, col in ((10, RED), (1000, GREEN), (100000, BLUE)):
+        means = rng.exponential(1.0, size=(400, n)).mean(axis=1)
+        ax.hist(means, bins=80, range=(0.3, 1.8), density=True, color=col, alpha=0.5, label=f'N = {n}')
+    ax.set_xlabel('energy per particle / kT'); ax.set_ylabel('probability density')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('400 samples of the average energy', fontsize=9)
+    f.tight_layout()
+    save('MAC-1-fluct')
+
+
+@fig('MAC-2-debroglie')
+def mac_debroglie():
+    f, ax = plt.subplots(figsize=(8.0, 3.8))
+    u = 1.66054e-27; h = 6.626e-34; k = 1.381e-23
+    m = np.logspace(-30, 0, 300)
+    lam = h / np.sqrt(3 * m * k * 300)
+    ax.loglog(m, lam, color=BLUE, lw=2, label='thermal de Broglie wavelength at 300 K')
+    objs = [(9.109e-31, 'electron'), (1.675e-27, 'neutron'), (720 * u, r'C$_{60}$ (1999)'),
+            (25000 * u, '25 000 u molecule (2019)'), (1e-15, 'bacterium'), (0.145, 'baseball')]
+    for mi, lab in objs:
+        li = h / np.sqrt(3 * mi * k * 300)
+        ax.plot(mi, li, 'o', color=RED if mi < 1e-20 else INK)
+        ax.text(mi * 2, li * 2, lab, fontsize=7)
+    ax.axhspan(1e-10, 1e-9, color=GREEN, alpha=0.15); ax.text(1e-21, 2.2e-10, 'size of an atom', fontsize=7, color=GREEN)
+    ax.set_xlabel('mass (kg)'); ax.set_ylabel('wavelength (m)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('red: matter-wave interference observed', fontsize=9)
+    f.tight_layout()
+    save('MAC-2-debroglie')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
