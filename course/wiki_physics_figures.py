@@ -10240,6 +10240,45 @@ def gpt_multipole():
     save('GPT-2-multipole')
 
 
+
+# ===================================================================== Gravitoelectromagnetism
+@fig('GEM-1-dipole')
+def gem_dipole():
+    x = np.linspace(-3, 3, 300); X, Z = np.meshgrid(x, x)
+    r = np.hypot(X, Z) + 1e-9
+    # B_g ∝ (L − 3(L·r̂)r̂)/r³ with L along +z
+    Bx = -3 * Z * X / r ** 5; Bz = (1 - 3 * Z ** 2 / r ** 2) / r ** 3
+    inside = r < 1
+    Bx[inside] = 0; Bz[inside] = 2.0           # uniform-ish field inside for display
+    f, ax = plt.subplots(figsize=(5.4, 5.0))
+    ax.streamplot(X, Z, Bx, Bz, color=BLUE, density=1.2, linewidth=0.7, arrowsize=0.8)
+    ax.add_patch(Circle((0, 0), 1, color='#3b7dd8', zorder=3))
+    arrow(ax, (0, -1.4), (0, 1.6), c=RED, lw=2)
+    ax.text(0.1, 1.65, 'L', color=RED, fontsize=10)
+    th = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(1.6 * np.cos(th), 1.6 * np.sin(th), color=ORANGE, lw=1, ls='--')
+    ax.text(1.65, -1.2, 'polar orbit\n(Gravity Probe B)', fontsize=8, color=ORANGE)
+    ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('gravitomagnetic field of the rotating Earth: B_g ∝ (L − 3(L·r̂)r̂)/r³', fontsize=8)
+    save('GEM-1-dipole')
+
+
+@fig('GEM-2-gpb')
+def gem_gpb():
+    f, axs = plt.subplots(1, 2, figsize=(8.0, 3.2))
+    axs[0].errorbar([0], [6601.8], yerr=[18.3], fmt='o', color=INK, capsize=4, label='Gravity Probe B (2011)')
+    axs[0].axhline(6606.1, color=RED, lw=1.5, label='GR: 6606.1 mas/yr')
+    axs[0].set_xlim(-1, 1); axs[0].set_xticks([]); axs[0].set_ylabel('mas / year')
+    axs[0].set_title('geodetic precession', fontsize=9); axs[0].legend(fontsize=7, frameon=False)
+    axs[1].errorbar([0], [37.2], yerr=[7.2], fmt='o', color=INK, capsize=4, label='Gravity Probe B (2011)')
+    axs[1].axhline(39.2, color=BLUE, lw=1.5, label='GR: 39.2 mas/yr')
+    axs[1].axhline(0, color=GREY, lw=0.8, ls=':', label='no frame dragging')
+    axs[1].set_xlim(-1, 1); axs[1].set_xticks([]); axs[1].set_ylabel('mas / year')
+    axs[1].set_title('frame dragging (gravitomagnetic)', fontsize=9); axs[1].legend(fontsize=7, frameon=False)
+    f.tight_layout()
+    save('GEM-2-gpb')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

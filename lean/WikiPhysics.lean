@@ -103,6 +103,7 @@ import WikiPhysics.GravitationalEnergy
 import WikiPhysics.GravitationalField
 import WikiPhysics.Microlensing
 import WikiPhysics.GravitationalPotential
+import WikiPhysics.Gravitoelectromagnetism
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
