@@ -92,7 +92,7 @@
 - [x] Caesium standard
 - [x] Canonical ensemble
 - [=] Carnot heat engine (מנוע קרנו)
-- [ ] Cathode
+- [x] Cathode
 - [ ] Celestial mechanics
 - [ ] Chiral media
 - [ ] Chirality
