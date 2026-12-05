@@ -88,7 +88,7 @@ theorem duane (p d h n s : ℝ) (hp : p ≠ 0) (hd : d ≠ 0) (hs : p * s = n * 
 noncomputable def zeno (N : ℕ) : ℝ := (1 - Real.cos (Real.pi / N) ^ N) / 2
 
 theorem zeno_one : zeno 1 = 1 := by
-  simp [zeno]; norm_num
+  norm_num [zeno]
 
 theorem zeno_two : zeno 2 = 1 / 2 := by
   simp [zeno, Real.cos_pi_div_two]
