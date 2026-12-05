@@ -109,7 +109,7 @@
 - [x] Cosmos
 - [x] Coulomb scattering
 - [x] Cowan–Reines neutrino experiment
-- [ ] Crystallization
+- [x] Crystallization
 - [ ] Crystallographic texture
 - [ ] Cyclotron radiation
 - [ ] D-brane
