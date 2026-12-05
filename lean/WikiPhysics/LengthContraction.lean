@@ -22,12 +22,12 @@ namespace WikiPhysics.LengthContraction
 theorem from_lorentz (γ v L0 : ℝ) (hγ : γ ^ 2 * (1 - v ^ 2) = 1) (hg : γ ≠ 0) :
     γ * (L0 - v * (v * L0)) = L0 / γ := by
   field_simp
-  linear_combination L0 * hγ
+  first | linear_combination L0 * hγ | linear_combination (-L0) * hγ
 
 theorem from_time_dilation (γ v T0' L0 : ℝ) (hv : v ≠ 0) (hg : γ ≠ 0)
     (hT : L0 / v = γ * T0') : T0' * v = L0 / γ := by
   field_simp at hT ⊢
-  linarith
+  first | linear_combination hT | linear_combination -hT
 
 theorem slow_99_9 : 0.9989 < Real.sqrt (1 - 0.0447 ^ 2) ∧ Real.sqrt (1 - 0.0447 ^ 2) < 0.9991 := by
   constructor
@@ -52,7 +52,7 @@ theorem michelson_morley_restored (L v γ : ℝ) (hγ : γ ^ 2 * (1 - v ^ 2) = 1
     (h1 : 1 - v ≠ 0) (h2 : 1 + v ≠ 0) :
     (L / γ) / (1 - v) + (L / γ) / (1 + v) = 2 * L * γ := by
   field_simp
-  linear_combination (-2 * L) * hγ
+  first | linear_combination (-2 * L) * hγ | linear_combination (2 * L) * hγ
 
 /-- The contraction hypothesis predicts zero shift: inside the Michelson–Morley bar. -/
 theorem contraction_within_error_bar : (pm 0 0.02).mem 0 :=
