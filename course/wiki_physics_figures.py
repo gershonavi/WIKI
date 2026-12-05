@@ -7207,6 +7207,91 @@ def edp_qT():
     save('EDP-3-qT')
 
 
+@fig('EOD-1-box')
+def eod_box():
+    from math import lgamma, log
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    for N, col in [(10, ORANGE), (100, BLUE), (1000, INK)]:
+        k = np.arange(0, N + 1)
+        lnW = np.array([lgamma(N + 1) - lgamma(x + 1) - lgamma(N - x + 1) for x in k])
+        P = np.exp(lnW - N * log(2))
+        axs[0].plot(k / N, P * N, color=col, lw=1.6, label=f'N = {N}')
+        axs[1].plot(k / N, lnW / N, color=col, lw=1.6, label=f'N = {N}')
+    axs[0].set_xlabel('fraction of particles in the left half'); axs[0].set_ylabel('probability density')
+    axs[0].set_title('random placement: the even split dominates', fontsize=8); axs[0].legend(fontsize=7, frameon=False)
+    axs[1].axhline(np.log(2), color=GREY, ls=':', lw=1)
+    axs[1].text(0.02, np.log(2) + 0.02, 'ln 2 per particle', fontsize=7)
+    axs[1].set_xlabel('fraction of particles in the left half'); axs[1].set_ylabel('(ln W)/N = S/(N k_B)')
+    axs[1].set_title('"all on one side" has W = 1, S = 0', fontsize=8); axs[1].set_ylim(0, 0.8)
+    f.tight_layout()
+    save('EOD-1-box')
+
+
+@fig('EOD-2-water')
+def eod_water():
+    Tm, Tb = 273.15, 373.15
+    T1 = np.linspace(5, Tm, 100); S_ice = 0.137 * T1 + 3.95
+    T2 = np.linspace(Tm, Tb, 100); S_liq = 69.95 + 75.3 * np.log(T2 / 298.15)
+    T3 = np.linspace(Tb, 500, 100); S_gas = 195.8 + 33.6 * np.log(T3 / Tb)
+    f, ax = plt.subplots(figsize=(6.2, 3.6))
+    ax.plot(T1, S_ice, color=BLUE, lw=2, label='ice')
+    ax.plot(T2, S_liq, color=GREEN, lw=2, label='liquid water')
+    ax.plot(T3, S_gas, color=RED, lw=2, label='steam (1 atm)')
+    ax.plot([Tm, Tm], [S_ice[-1], S_liq[0]], color=GREY, ls='--')
+    ax.plot([Tb, Tb], [S_liq[-1], S_gas[0]], color=GREY, ls='--')
+    ax.text(Tm + 4, 25, 'melting: ΔS = 6010/273.15\n≈ 22.0 J/(mol·K)', fontsize=7)
+    ax.text(Tb + 4, 140, 'boiling: ΔS = 40 660/373.15\n≈ 109 J/(mol·K)', fontsize=7)
+    ax.annotate('residual entropy ≈ R ln(3/2)\n(proton disorder, Pauling)', (5, 4.6), xytext=(40, 40), textcoords='data',
+                fontsize=7, arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.set_xlabel('temperature (K)'); ax.set_ylabel('molar entropy (J/(mol·K))')
+    ax.legend(fontsize=7, frameon=False, loc='upper left'); ax.set_ylim(0, 230)
+    ax.set_title('entropy of H₂O at 1 atm: solid < liquid < gas, with jumps at the transitions', fontsize=8)
+    save('EOD-2-water')
+
+
+@fig('EOD-3-demag')
+def eod_demag():
+    muB, kB = 9.274e-24, 1.380649e-23
+    T = np.logspace(-3, 1, 400)
+    def S(B, T):
+        x = muB * B / (kB * T)
+        return np.log(2 * np.cosh(x)) - x * np.tanh(x)
+    f, ax = plt.subplots(figsize=(6.2, 3.6))
+    Bi = 5.0
+    for B, col, lab in [(Bi, BLUE, 'B = 5 T'), (0.01, RED, 'B = 0.01 T (residual internal field)')]:
+        ax.semilogx(T, S(B, T), color=col, lw=2, label=lab)
+    Ti = 2.0; Si = S(Bi, Ti); Tf = Ti * 0.01 / Bi
+    ax.annotate('', xy=(Ti, Si), xytext=(Ti, np.log(2) * 0.998), arrowprops=dict(arrowstyle='->', color=INK, lw=1.5))
+    ax.annotate('', xy=(Tf, Si), xytext=(Ti, Si), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    ax.text(2.3, 0.45, '1. magnetize at 2 K\n(heat to the helium bath)', fontsize=7)
+    ax.text(0.03, Si + 0.05, '2. remove field adiabatically:\nS constant ⇒ B/T constant', fontsize=7, color=GREEN)
+    ax.plot(Tf, Si, 'o', color=GREEN); ax.text(Tf * 1.15, Si + 0.02, f'{Tf * 1000:.0f} mK', fontsize=7)
+    ax.axhline(np.log(2), color=GREY, ls=':', lw=1); ax.text(1.5e-3, np.log(2) + 0.01, 'ln 2 (random spins)', fontsize=7)
+    ax.set_xlabel('temperature (K)'); ax.set_ylabel('spin entropy per ion, S/k_B')
+    ax.legend(fontsize=7, frameon=False, loc='lower right'); ax.set_ylim(0, 0.8)
+    ax.set_title('adiabatic demagnetization of a spin-½ paramagnet', fontsize=8)
+    save('EOD-3-demag')
+
+
+@fig('EOD-4-hardspheres')
+def eod_hardspheres():
+    phi = np.linspace(0.01, 0.53, 300)
+    Zf = (1 + phi + phi ** 2 - phi ** 3) / (1 - phi) ** 3
+    pcp = np.pi / (3 * np.sqrt(2))
+    phis = np.linspace(0.50, 0.72, 300); z = phis / pcp
+    Zs = 3 / (1 - z) - 0.5921 * (z - 0.7072) / (z - 0.601)
+    f, ax = plt.subplots(figsize=(6.2, 3.6))
+    ax.plot(phi, Zf, color=BLUE, lw=2, label='fluid (Carnahan–Starling)')
+    ax.plot(phis, Zs, color=RED, lw=2, label='fcc crystal (Speedy)')
+    ax.axvspan(0.494, 0.545, color=GREY, alpha=0.25)
+    ax.text(0.497, 40, 'coexistence\n0.494–0.545', fontsize=7)
+    ax.axvline(pcp, color=INK, ls=':', lw=1); ax.text(pcp - 0.005, 40, 'close packing\nπ/(3√2) = 0.7405', fontsize=7, ha='right')
+    ax.set_xlabel('packing fraction φ'); ax.set_ylabel('compressibility factor PV/(Nk_BT)')
+    ax.set_ylim(0, 50); ax.set_xlim(0, 0.76); ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('hard spheres: no energy at all, yet they crystallize — entropy-driven order', fontsize=8)
+    save('EOD-4-hardspheres')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
