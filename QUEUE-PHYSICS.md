@@ -198,7 +198,7 @@
 - [x] International Prototype of the Kilogram
 - [x] Interpretations of quantum mechanics
 - [x] Invariant (physics)
-- [ ] Irradiance
+- [x] Irradiance
 - [ ] Josephson junction
 - [ ] Length contraction
 - [ ] Lie algebra extension
