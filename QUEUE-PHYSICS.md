@@ -182,7 +182,7 @@
 - [x] Gyromagnetic ratio
 - [x] Hamiltonian (quantum mechanics)
 - [x] Hamiltonian fluid mechanics
-- [ ] Heat pump and refrigeration cycle
+- [x] Heat pump and refrigeration cycle
 - [ ] Helium atom
 - [ ] Hierarchy problem
 - [ ] High-energy nuclear physics
