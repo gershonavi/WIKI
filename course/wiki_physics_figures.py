@@ -13871,6 +13871,45 @@ def mhy_jupiter():
     save('MHY-3-jupiter')
 
 
+
+@fig('MPR-1-elements')
+def mpr_elements():
+    f, ax = plt.subplots(figsize=(9.2, 4.2))
+    data = [('As', 0.022, 0), ('Te', 0.04, 1), ('P', 0.048, 1), ('Ge', 0.11, 1), ('Si', 0.12, 1),
+            ('I', 0.16, 1), ('Se', 0.23, 1), ('Br', 0.25, 1), ('S', 0.83, 1), ('O', 0.96, 1),
+            ('Xe', 1.3, 1), ('B', 1.6, 1), ('Cl', 2.0, 1), ('Kr', 3.1, 0), ('H', 4.5, 0), ('Ar', 5.1, 0),
+            ('C', 11, 0), ('F', 25, 0), ('He', 329, 0), ('Ne', 2084, 0)]
+    x = np.arange(len(data))
+    ax.bar(x, [d[1] for d in data], color=[GREEN if d[2] else ORANGE for d in data])
+    ax.set_yscale('log'); ax.set_xticks(x); ax.set_xticklabels([d[0] for d in data])
+    for y, lab, col, k in ((3.6, 'centre of the Earth', GREY, 0.72), (5.0, 'about the limit of diamond anvil cells', BLUE, 1.12), (40, 'centre of Jupiter (≈40–70 Mbar)', RED, 1.12)):
+        ax.axhline(y, color=col, ls='--', lw=1); ax.text(-0.4, y * k, lab, fontsize=7, color=col)
+    ax.set_ylabel('metallization pressure (Mbar = 100 GPa)')
+    ax.plot([], [], 's', color=GREEN, label='measured'); ax.plot([], [], 's', color=ORANGE, label='calculated')
+    ax.legend(fontsize=8, frameon=False, loc='upper left')
+    ax.set_ylim(0.01, 5000)
+    ax.set_title('metallization pressures of the non-metallic elements', fontsize=9)
+    f.tight_layout()
+    save('MPR-1-elements')
+
+
+@fig('MPR-2-herzfeld')
+def mpr_herzfeld():
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    xx = np.linspace(0, 0.97, 400)
+    ax.plot(xx, (1 + 2 * xx) / (1 - xx), color=BLUE, lw=2)
+    ax.axvline(1, color=RED, lw=1.5, ls='--'); ax.text(0.86, 60, 'polarization\ncatastrophe', fontsize=8, color=RED)
+    for xv, lab in ((2.02 / 23.0, 'solid H₂, 1 atm'), (10.2 / 35.0, 'solid Xe, 1 atm')):
+        ax.plot([xv], [(1 + 2 * xv) / (1 - xv)], 'o', color=INK)
+        ax.text(xv + 0.01, (1 + 2 * xv) / (1 - xv) + 3, lab, fontsize=7.5)
+    ax.set_ylim(0, 80); ax.set_xlim(0, 1.05)
+    ax.set_xlabel(r'$x = R_m/V_m = \frac{4\pi}{3} N_A \alpha \,/\, V_m$')
+    ax.set_ylabel(r'dielectric constant $\varepsilon = (1+2x)/(1-x)$')
+    ax.set_title('Herzfeld criterion: the insulator fails when x reaches 1', fontsize=9)
+    f.tight_layout()
+    save('MPR-2-herzfeld')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
