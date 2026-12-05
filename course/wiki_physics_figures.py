@@ -11505,6 +11505,103 @@ def hio_levels():
     save('HIO-3-levels')
 
 
+# ---------- Hydrogen spectral series ----------
+_HSS_RH = 10973731.568157 / (1 + 1 / 1836.15267343)
+_HSS_NAMES = ['Lyman', 'Balmer', 'Paschen', 'Brackett', 'Pfund', 'Humphreys']
+
+
+def _hss_wl(n1, n2):
+    return 1e9 / (_HSS_RH * (1 / n1 ** 2 - 1 / n2 ** 2))   # vacuum, nm
+
+
+def _hss_rgb(wl):
+    if wl < 380 or wl > 750:
+        return (0.5, 0.5, 0.5)
+    if wl < 440:
+        r, g, b = -(wl - 440) / 60, 0, 1
+    elif wl < 490:
+        r, g, b = 0, (wl - 440) / 50, 1
+    elif wl < 510:
+        r, g, b = 0, 1, -(wl - 510) / 20
+    elif wl < 580:
+        r, g, b = (wl - 510) / 70, 1, 0
+    elif wl < 645:
+        r, g, b = 1, -(wl - 645) / 65, 0
+    else:
+        r, g, b = 1, 0, 0
+    return (r, g, b)
+
+
+@fig('HSS-1-spectrum')
+def hss_spectrum():
+    cols = [ORANGE, RED, BLUE, GREEN, INK, GREY]
+    f, ax = plt.subplots(figsize=(9.0, 3.6))
+    for k in range(6):
+        n1 = k + 1
+        y0 = 5 - k
+        for n2 in range(n1 + 1, n1 + 40):
+            wl = _hss_wl(n1, n2)
+            h = 0.8 if n2 == n1 + 1 else 0.8 * (n1 + 1) ** 2 / n2 ** 2 + 0.15
+            ax.plot([wl, wl], [y0, y0 + h], color=cols[k], lw=1.2 if n2 < n1 + 6 else 0.4)
+        lim = 1e9 * n1 ** 2 / _HSS_RH
+        ax.plot([lim, lim], [y0, y0 + 0.9], color=cols[k], lw=0.8, ls=':')
+        ax.text(1.2e4 * 1.6, y0 + 0.35, f'{_HSS_NAMES[k]} ($n\'$={n1})', fontsize=8, color=cols[k], va='center')
+    ax.axvspan(380, 750, color='#f2e600', alpha=0.15); ax.text(450, 6.05, 'visible', fontsize=7)
+    ax.set_xscale('log'); ax.set_xlim(80, 4e4); ax.set_ylim(-0.2, 6.3); ax.set_yticks([])
+    ax.set_xlabel('vacuum wavelength (nm)')
+    ax.set_title('the hydrogen series: each converges (dotted) at $n\'^2/R_H$; from Paschen on they overlap', fontsize=9)
+    save('HSS-1-spectrum')
+
+
+@fig('HSS-2-levels')
+def hss_levels():
+    f, ax = plt.subplots(figsize=(8.4, 4.4))
+    E = lambda n: -13.6057 / n ** 2
+    for n in range(1, 8):
+        ax.plot([0, 10], [E(n), E(n)], color=GREY, lw=1)
+        if n <= 4:
+            ax.text(10.1, E(n), f'n = {n}  ({E(n):.2f} eV)', va='center', fontsize=7)
+    ax.plot([0, 10], [0, 0], color=INK, lw=1, ls='--'); ax.text(10.1, 0.3, 'n = 5, 6, 7 ... ionisation', fontsize=7)
+    cols = [ORANGE, RED, BLUE, GREEN, INK]
+    for k, n1 in enumerate(range(1, 6)):
+        for j, n2 in enumerate(range(n1 + 1, 8)):
+            x = 0.5 + 1.9 * k + 0.25 * j
+            ax.annotate('', (x, E(n1)), (x, E(n2)), arrowprops=dict(arrowstyle='->', color=cols[k], lw=1.1))
+        ax.text(0.5 + 1.9 * k, E(n1) - 0.7 if n1 == 1 else E(n1) - 0.45, _HSS_NAMES[k], fontsize=8, color=cols[k])
+    ax.set_xlim(0, 12.2); ax.set_ylim(-14.8, 1.0); ax.set_xticks([]); ax.set_ylabel('energy (eV)')
+    ax.set_title('transitions down to $n\'$ = 1 ... 5 (energies to scale)', fontsize=9)
+    save('HSS-2-levels')
+
+
+@fig('HSS-3-balmer')
+def hss_balmer():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4), gridspec_kw=dict(width_ratios=[1.4, 1]))
+    ax = axs[0]
+    ax.set_facecolor('black')
+    for n2, lab in zip(range(3, 10), ['H$\\alpha$', 'H$\\beta$', 'H$\\gamma$', 'H$\\delta$', 'H$\\epsilon$', '', '']):
+        wl = _hss_wl(2, n2) / 1.000277
+        ax.plot([wl, wl], [0, 1], color=_hss_rgb(wl), lw=3 if n2 < 7 else 1.5)
+        if lab:
+            ax.text(wl, 1.05, f'{lab}\n{wl:.1f}', ha='center', fontsize=7, color='white')
+    lim = 1e9 * 4 / _HSS_RH / 1.000277
+    ax.plot([lim, lim], [0, 1], color='white', lw=0.8, ls=':')
+    ax.set_xlim(350, 700); ax.set_ylim(0, 1.35); ax.set_yticks([])
+    ax.set_xlabel('wavelength in air (nm)')
+    ax.set_title('the Balmer lines (approximate colours)', fontsize=9)
+    ax = axs[1]
+    n = np.arange(3, 12)
+    x = 1 / n ** 2; y = 1 / (_hss_wl(2, n) * 1e-9) / 1e6
+    ax.plot(x, y, 'o', color=RED, ms=5)
+    xx = np.linspace(0, 0.12, 10)
+    ax.plot(xx, _HSS_RH / 1e6 * (0.25 - xx), color=INK, lw=1.2, label=r'$1/\lambda=R_H(\frac{1}{4}-\frac{1}{n^2})$')
+    ax.set_xlabel('$1/n^2$'); ax.set_ylabel(r'$1/\lambda$ ($\mu$m$^{-1}$)')
+    ax.text(0.06, 2.45, f'intercept $R_H/4$\nslope $-R_H$ = -{_HSS_RH / 1e6:.4f}', fontsize=7)
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('Rydberg: a straight line in $1/n^2$', fontsize=9)
+    f.tight_layout()
+    save('HSS-3-balmer')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
