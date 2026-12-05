@@ -145,7 +145,7 @@
 - [x] Entropy as an arrow of time
 - [x] Entropy of mixing
 - [x] Environmental impact of wind power
-- [ ] Equations for a falling body
+- [x] Equations for a falling body
 - [ ] Equilibrium thermodynamics
 - [ ] Equipotential
 - [ ] Exothermic process
