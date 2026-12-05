@@ -7866,6 +7866,108 @@ def eqp_conductor():
     save('EQP-4-conductor')
 
 
+@fig('FML-1-fd')
+def fml_fd():
+    kB = 8.617333e-5
+    e = np.linspace(-0.3, 0.3, 600)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    for T, col in [(10, INK), (77, BLUE), (300, GREEN), (1000, RED)]:
+        x = e / (kB * T)
+        fd = 1 / (np.exp(np.clip(x, -700, 700)) + 1)
+        axs[0].plot(e, fd, color=col, lw=1.8, label=f'T = {T} K')
+        axs[1].plot(e, fd * (1 - fd) / (kB * T), color=col, lw=1.8)
+    axs[0].axhline(0.5, color=GREY, ls=':', lw=1); axs[0].axvline(0, color=GREY, ls=':', lw=1)
+    axs[0].set_xlabel('ε − μ (eV)'); axs[0].set_ylabel('occupation f(ε)'); axs[0].legend(fontsize=7, frameon=False)
+    axs[0].set_title('Fermi–Dirac: f(μ) = ½ at every temperature', fontsize=8)
+    axs[1].set_xlabel('ε − μ (eV)'); axs[1].set_ylabel('−∂f/∂ε (1/eV)'); axs[1].set_ylim(0, 12)
+    axs[1].set_title('the "thermal window": width ≈ 3.5 k_BT', fontsize=8)
+    f.tight_layout()
+    save('FML-1-fd')
+
+
+@fig('FML-2-bands')
+def fml_bands():
+    kT = 0.025852
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.4), gridspec_kw={'width_ratios': [1.4, 1]})
+    ax = axs[0]
+    cases = [('metal', None), ('insulator', 5.0), ('intrinsic Si', 1.12), ('n-type Si', 1.12), ('p-type Si', 1.12)]
+    mus = {'metal': 0.0, 'insulator': 0.0, 'intrinsic Si': 0.0, 'n-type Si': 0.56 - 0.205, 'p-type Si': -0.56 + 0.18}
+    for i, (name, Eg) in enumerate(cases):
+        x0 = i * 1.2
+        if Eg is None:
+            ax.add_patch(plt.Rectangle((x0, -2.5), 0.9, 2.5, color=BLUE, alpha=0.6))
+            ax.add_patch(plt.Rectangle((x0, 0), 0.9, 2.0, color=BLUE, alpha=0.15))
+        else:
+            sc = 0.5 if Eg > 2 else 1
+            ax.add_patch(plt.Rectangle((x0, -2.5), 0.9, 2.5 - Eg / 2 * sc, color=BLUE, alpha=0.6))
+            ax.add_patch(plt.Rectangle((x0, Eg / 2 * sc), 0.9, 2.0 - Eg / 2 * sc, color=BLUE, alpha=0.15))
+        ax.plot([x0 - 0.05, x0 + 0.95], [mus[name], mus[name]], color=RED, lw=2)
+        ax.text(x0 + 0.45, -2.85, name, ha='center', fontsize=7)
+    ax.text(5.9, 0.0, 'μ', color=RED, fontsize=10, va='center')
+    ax.set_xlim(-0.2, 6.2); ax.set_ylim(-3.1, 2.2); ax.axis('off')
+    ax.set_title('where μ (red) sits: filled bands dark, empty bands light', fontsize=8)
+    ND = np.logspace(13, 19, 200)
+    Nc = 2.8e19
+    axs[1].semilogx(ND, kT * np.log(Nc / ND), color=BLUE, lw=2)
+    axs[1].plot(1e16, kT * np.log(Nc / 1e16), 'o', color=RED)
+    axs[1].annotate('N_D = 10¹⁶ cm⁻³:\n0.205 eV below E_C', (1e16, kT * np.log(Nc / 1e16)), xytext=(8, 8), textcoords='offset points', fontsize=7)
+    axs[1].set_xlabel('donor density N_D (cm⁻³)'); axs[1].set_ylabel('E_C − μ (eV)')
+    axs[1].set_title('n-type Si, 300 K: E_C − μ = k_BT ln(N_C/N_D)', fontsize=8)
+    f.tight_layout()
+    save('FML-2-bands')
+
+
+@fig('FML-3-pn')
+def fml_pn():
+    q, eps, kT = 1.602e-19, 11.7 * 8.854e-12, 0.025852
+    NA = ND = 1e22
+    ni = 1e16
+    Vbi = kT * np.log(NA * ND / ni ** 2)
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.2), sharey=True)
+    for ax, Va, title in [(axs[0], 0.0, 'equilibrium: one flat Fermi level'), (axs[1], 0.4, 'forward bias 0.4 V: quasi-Fermi levels split')]:
+        W = np.sqrt(2 * eps * (Vbi - Va) / q * (NA + ND) / (NA * ND))
+        xp = W * ND / (NA + ND); xn = W * NA / (NA + ND)
+        x = np.linspace(-3 * xp, 3 * xn, 600)
+        psi = np.where(x < -xp, 0, np.where(x < 0, q * NA / (2 * eps) * (x + xp) ** 2,
+              np.where(x < xn, (Vbi - Va) - q * ND / (2 * eps) * (xn - x) ** 2, Vbi - Va)))
+        Ec = 1.12 / 2 + 0.56 - kT * np.log(1e22 / ni) * 0 - psi
+        Ec = 0.56 - psi + (0.56 - kT * np.log(NA / ni))
+        Ev = Ec - 1.12
+        X = x * 1e6
+        ax.plot(X, Ec, color=INK, lw=1.8); ax.plot(X, Ev, color=INK, lw=1.8)
+        Efp = np.zeros_like(x); Efn = np.full_like(x, Va)
+        ax.plot(X, Efp, color=RED, ls='--', lw=1.5, label='hole quasi-Fermi level' if Va else 'Fermi level μ')
+        if Va:
+            ax.plot(X, Efn, color=BLUE, ls='--', lw=1.5, label='electron quasi-Fermi level')
+        ax.text(X[20], Ec[20] + 0.05, 'E_C', fontsize=7); ax.text(X[20], Ev[20] - 0.15, 'E_V', fontsize=7)
+        ax.text(X[20], 1.05, 'p side', fontsize=7); ax.text(X[-120], 1.05, 'n side', fontsize=7)
+        ax.set_xlabel('position (μm)'); ax.set_title(title, fontsize=8); ax.legend(fontsize=6.5, frameon=False, loc='lower left'); ax.set_ylim(-1.6, 1.25)
+    axs[0].set_ylabel('electron energy (eV)')
+    f.suptitle(f'abrupt Si p–n junction, N_A = N_D = 10¹⁶ cm⁻³: built-in potential {Vbi:.2f} V', fontsize=8)
+    f.tight_layout()
+    save('FML-3-pn')
+
+
+@fig('FML-4-volta')
+def fml_volta():
+    f, ax = plt.subplots(figsize=(6.0, 3.2))
+    phiAu, phiAl = 5.1, 4.28
+    ax.add_patch(plt.Rectangle((0, -4), 2, 4, color='#d4af37', alpha=0.5)); ax.text(1, -2, 'gold', ha='center')
+    ax.add_patch(plt.Rectangle((2, -4), 2, 4, color=GREY, alpha=0.5)); ax.text(3, -2, 'aluminium', ha='center')
+    ax.plot([0, 4], [0, 0], color=RED, lw=2); ax.text(4.1, 0, 'common Fermi level μ', color=RED, fontsize=8, va='center')
+    ax.plot([0, 2], [phiAu, phiAu], color=INK, lw=2); ax.plot([2, 4], [phiAl, phiAl], color=INK, lw=2)
+    ax.plot([2, 2], [phiAl, phiAu], color=INK, lw=1, ls=':')
+    ax.annotate('', xy=(0.5, phiAu), xytext=(0.5, 0), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    ax.text(0.6, phiAu / 2, 'W(Au) ≈ 5.1 eV', fontsize=8, color=BLUE)
+    ax.annotate('', xy=(3.5, phiAl), xytext=(3.5, 0), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    ax.text(3.6, phiAl / 2, 'W(Al) ≈ 4.28 eV', fontsize=8, color=BLUE)
+    ax.text(2.05, (phiAu + phiAl) / 2, 'Volta potential\n≈ 0.8 V', fontsize=7)
+    ax.text(0.1, phiAu + 0.2, 'vacuum level just outside', fontsize=7)
+    ax.set_xlim(-0.2, 6.2); ax.set_ylim(-4.2, 6.2); ax.axis('off')
+    ax.set_title('two metals in contact: equal μ, unequal "vacuum levels"', fontsize=8)
+    save('FML-4-volta')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

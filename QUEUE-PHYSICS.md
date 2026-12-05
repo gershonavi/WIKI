@@ -148,7 +148,7 @@
 - [x] Equations for a falling body
 - [x] Equilibrium thermodynamics
 - [x] Equipotential
-- [ ] Exothermic process
+- [=] Exothermic process — מכוסה בוויקיפדיה העברית: תגובה אקסותרמית
 - [ ] Fermi level
 - [ ] Fermi surface
 - [ ] Fiber-optic cable
