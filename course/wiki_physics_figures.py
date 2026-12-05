@@ -14420,6 +14420,87 @@ def mcs_magnetization():
     save('MCS-2-magnetization')
 
 
+
+@fig('MPS-1-spinecho')
+def mps_spinecho():
+    f, ax = plt.subplots(figsize=(8.6, 4.2))
+    t = np.linspace(0, 10, 2000)
+    rows = [('RF', 4), ('slice select', 3), ('phase encode', 2), ('readout', 1), ('signal', 0)]
+    for name, y in rows:
+        ax.plot([0, 10], [y, y], color=GREY, lw=0.6); ax.text(-0.2, y, name, ha='right', va='center', fontsize=8)
+    def pulse(c, w, h, y, col):
+        tt = np.linspace(c - w, c + w, 200)
+        ax.plot(tt, y + h * np.sinc((tt - c) / w * 3), color=col, lw=1.6)
+    pulse(1.0, 0.35, 0.45, 4, BLUE); ax.text(1.0, 4.55, '90°', ha='center', fontsize=8)
+    pulse(4.0, 0.35, 0.7, 4, RED); ax.text(4.0, 4.8, '180°', ha='center', fontsize=8)
+    for c in (1.0, 4.0):
+        ax.add_patch(Rectangle((c - 0.4, 3), 0.8, 0.3, color=GREEN, alpha=0.6))
+    ax.add_patch(Rectangle((1.45, 2.7), 0.3, -0.25, color=GREEN, alpha=0.6))
+    for k in np.linspace(-0.3, 0.3, 7):
+        ax.plot([2.0, 2.0, 2.8, 2.8], [2, 2 + k, 2 + k, 2], color=ORANGE, lw=0.8)
+    ax.add_patch(Rectangle((2.0, 1), 0.8, 0.25, color=GREEN, alpha=0.6))
+    ax.add_patch(Rectangle((6.0, 1), 2.0, 0.25, color=GREEN, alpha=0.6))
+    tt = np.linspace(6.0, 8.0, 400)
+    ax.plot(tt, 0.4 * np.exp(-((tt - 7) / 0.35) ** 2) * np.cos(40 * (tt - 7)), color=INK, lw=1)
+    ax.annotate('', xy=(7.0, -0.65), xytext=(1.0, -0.65), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(4.0, -0.85, 'TE', ha='center', fontsize=9)
+    ax.annotate('', xy=(4.0, -0.4), xytext=(1.0, -0.4), arrowprops=dict(arrowstyle='<->', color=GREY))
+    ax.text(2.5, -0.33, 'TE/2', ha='center', fontsize=8, color=GREY)
+    ax.set_xlim(-2.2, 10); ax.set_ylim(-1.1, 5.2); ax.axis('off')
+    ax.set_title('spin-echo sequence: timing of RF pulses, gradients and the echo', fontsize=9)
+    save('MPS-1-spinecho')
+
+
+@fig('MPS-2-contrast')
+def mps_contrast():
+    tissues = [('white matter', 600, 80, 0.69, BLUE), ('grey matter', 950, 100, 0.80, GREEN), ('CSF', 4000, 2000, 1.0, RED)]
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    TR = np.linspace(0, 6000, 400)
+    for name, T1, T2, PD, col in tissues:
+        axs[0].plot(TR, PD * (1 - np.exp(-TR / T1)), color=col, lw=2, label=name)
+    axs[0].axvline(500, color=GREY, ls=':'); axs[0].text(520, 0.05, 'short TR:\nT1 weighting', fontsize=7)
+    axs[0].set_xlabel('repetition time TR (ms)'); axs[0].set_ylabel('available longitudinal magnetisation')
+    axs[0].legend(fontsize=8, frameon=False); axs[0].set_title('T1 recovery (1.5 T)', fontsize=9)
+    TE = np.linspace(0, 300, 400)
+    for name, T1, T2, PD, col in tissues:
+        axs[1].plot(TE, PD * np.exp(-TE / T2), color=col, lw=2, label=name)
+    axs[1].axvline(100, color=GREY, ls=':'); axs[1].text(105, 0.9, 'long TE:\nT2 weighting', fontsize=7)
+    axs[1].set_xlabel('echo time TE (ms), long TR'); axs[1].set_ylabel('signal')
+    axs[1].set_title('T2 decay: CSF bright at long TE', fontsize=9)
+    f.tight_layout()
+    save('MPS-2-contrast')
+
+
+@fig('MPS-3-inversion')
+def mps_inversion():
+    f, ax = plt.subplots(figsize=(7.4, 3.5))
+    TI = np.linspace(0, 4500, 600)
+    for name, T1, col in (('fat', 260, ORANGE), ('white matter', 600, BLUE), ('CSF', 3600, RED)):
+        ax.plot(TI, 1 - 2 * np.exp(-TI / T1), color=col, lw=2, label=f'{name} (T1 = {T1} ms)')
+        ax.plot([T1 * np.log(2)], [0], 'o', color=col)
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.text(180, -0.25, 'STIR\n≈180 ms', fontsize=7, color=ORANGE)
+    ax.text(2550, 0.1, 'FLAIR ≈2500 ms', fontsize=7, color=RED)
+    ax.set_xlabel('inversion time TI (ms)'); ax.set_ylabel(r'$M_z/M_0$')
+    ax.legend(fontsize=7.5, frameon=False, loc='lower right')
+    ax.set_title(r'inversion recovery: $M_z=M_0(1-2e^{-TI/T_1})$ vanishes at $TI=T_1\ln 2$', fontsize=9)
+    f.tight_layout()
+    save('MPS-3-inversion')
+
+
+@fig('MPS-4-diffusion')
+def mps_diffusion():
+    f, ax = plt.subplots(figsize=(7.0, 3.4))
+    b = np.linspace(0, 3000, 300)
+    for name, D, col in (('free water, 37 °C', 3.0e-3, RED), ('normal brain', 0.8e-3, BLUE), ('acute stroke', 0.4e-3, INK)):
+        ax.plot(b, np.exp(-b * D), color=col, lw=2, label=f'{name}: ADC = {D * 1e3:g}×10⁻³ mm²/s')
+    ax.axvline(1000, color=GREY, ls=':'); ax.text(1020, 0.9, 'clinical b = 1000', fontsize=8)
+    ax.set_xlabel('b-value (s/mm²)'); ax.set_ylabel(r'$S/S_0=e^{-bD}$'); ax.legend(fontsize=7.5, frameon=False)
+    ax.set_title('diffusion weighting: restricted water stays bright', fontsize=9)
+    f.tight_layout()
+    save('MPS-4-diffusion')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
