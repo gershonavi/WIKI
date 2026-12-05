@@ -4701,6 +4701,78 @@ def csm_scales():
     save('CSM-4-scales')
 
 
+# ===================================================================== Coulomb scattering
+@fig('CSC-1-trajectories')
+def csc_traj():
+    f, ax = plt.subplots(figsize=(5.8, 3.6))
+    rmin = 1.0
+    for b, col in zip([0.06, 0.15, 0.3, 0.5, 0.8, 1.2, 2.0, 3.0], plt.cm.viridis(np.linspace(0, 0.9, 8))):
+        # integrate x'' = r_min/2 * r_hat / r^2 (units m v0^2 = 1, k q q = r_min/2)
+        z = np.array([-8.0, b, 1.0, 0.0]); h = 0.002; xs = []; ys = []
+        for _ in range(9000):
+            def acc(p):
+                r3 = (p[0] ** 2 + p[1] ** 2) ** 1.5
+                return 0.5 * rmin * p[:2] / r3
+            a1 = acc(z); zm = z.copy(); zm[:2] += h / 2 * z[2:]; zm[2:] += h / 2 * a1
+            a2 = acc(zm); z[:2] += h * zm[2:]; z[2:] += h * a2
+            xs.append(z[0]); ys.append(z[1])
+            if abs(z[0]) > 8 or abs(z[1]) > 6:
+                break
+        ax.plot(xs, ys, color=col, lw=1.2)
+        ax.plot(xs, -np.array(ys), color=col, lw=1.2)
+    ax.plot(0, 0, 'o', color=RED, ms=7)
+    ax.set_xlim(-8, 6); ax.set_ylim(-4.5, 4.5); ax.set_aspect('equal')
+    ax.set_xlabel(r'$x / r_{min}$'); ax.set_ylabel(r'$y / r_{min}$')
+    ax.set_title('hyperbolic orbits in a repulsive Coulomb field (same energy, different b)', fontsize=8.5)
+    save('CSC-1-trajectories')
+
+
+@fig('CSC-2-angle')
+def csc_angle():
+    x = np.logspace(-1.3, 1.5, 300)
+    th = np.degrees(2 * np.arctan(1 / (2 * x)))
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.semilogx(x, th, color=BLUE, lw=2, label=r'$\theta = 2\arctan(r_{min}/2b)$')
+    tb = [(10, 5.7), (5, 11.4), (2, 28), (1, 53), (0.5, 90), (0.25, 127), (0.125, 152)]
+    ax.plot([t[0] for t in tb], [t[1] for t in tb], 'o', color=RED, label="Rutherford's 1911 table")
+    ax.set_xlabel(r'impact parameter $b / r_{min}$')
+    ax.set_ylabel('scattering angle (degrees)')
+    ax.legend(fontsize=8)
+    save('CSC-2-angle')
+
+
+@fig('CSC-3-cross-section')
+def csc_xs():
+    th = np.linspace(2, 179, 400)
+    ruth = 1 / np.sin(np.radians(th) / 2) ** 4
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    ax.semilogy(th, ruth / ruth[-1], color=BLUE, lw=2, label=r'Rutherford: $\propto 1/\sin^4(\theta/2)$')
+    sig = 0.8
+    thomson = np.exp(-(th / sig) ** 2) / np.exp(-(2 / sig) ** 2) * ruth[0] / ruth[-1]
+    ax.semilogy(th, np.clip(thomson, 1e-30, None), color=RED, lw=2, label='Thomson multiple scattering (0.8° spread)')
+    ax.set_ylim(0.5, 1e8)
+    ax.set_xlabel('scattering angle (degrees)')
+    ax.set_ylabel('relative counts per solid angle')
+    ax.legend(fontsize=7.5)
+    ax.set_title('a point nucleus predicts back-scattering; a diffuse atom does not', fontsize=8.5)
+    save('CSC-3-cross-section')
+
+
+@fig('CSC-4-screened')
+def csc_scr():
+    th = np.linspace(0.2, 180, 600)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    for ka, col in [(2, RED), (5, ORANGE), (20, GREEN), (100, BLUE)]:
+        q2 = (2 * ka * np.sin(np.radians(th) / 2)) ** 2
+        ax.loglog(th, 1 / (q2 + 1) ** 2, color=col, lw=1.6, label=f'ka = {ka}')
+    ax.loglog(th, 1 / (2 * 100 * np.sin(np.radians(th) / 2)) ** 4, color=INK, ls='--', lw=1, label='bare Coulomb (ka = 100)')
+    ax.set_xlabel('scattering angle (degrees)')
+    ax.set_ylabel(r'$|f(\theta)|^2$ (units of $(2\mu Z e^2 a^2/\hbar^2)^2$)')
+    ax.set_title('screened Coulomb, Born approximation: finite forward peak', fontsize=8.5)
+    ax.legend(fontsize=7.5)
+    save('CSC-4-screened')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
