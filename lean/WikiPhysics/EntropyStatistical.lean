@@ -55,7 +55,7 @@ theorem two_level (b Z : ℝ) (hZdef : Z = 1 + Real.exp (-b)) :
   have hZ : 0 < Z := by rw [hZdef]; positivity
   rw [Real.log_div one_ne_zero hZ.ne', Real.log_div hE.ne' hZ.ne', Real.log_one, Real.log_exp]
   have hsum : 1 / Z + Real.exp (-b) / Z = 1 := by
-    rw [div_add_div_same]; exact div_self hZ.ne'
+    rw [div_add_div_same, ← hZdef]; exact div_self hZ.ne'
   linear_combination (Real.log Z) * hsum
 
 /-! ## Sackur–Tetrode: mass dependence for He and Xe -/
