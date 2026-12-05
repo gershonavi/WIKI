@@ -16041,6 +16041,85 @@ def opr_box():
     save('OPR-3-box')
 
 
+
+@fig('OPU-1-kastler')
+def opu_kastler():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8), gridspec_kw={'width_ratios': [1.1, 1]})
+    for xm, lab, labu in ((-1, r'$m=-\frac{1}{2}$', r"$m'=-\frac{1}{2}$"), (1, r'$m=+\frac{1}{2}$', r"$m'=+\frac{1}{2}$")):
+        a1.plot([xm - 0.4, xm + 0.4], [0, 0], color=INK, lw=2.5); a1.text(xm, -0.35, lab, ha='center', fontsize=10)
+        a1.plot([xm - 0.4, xm + 0.4], [3, 3], color=INK, lw=2.5); a1.text(xm, 3.2, labu, ha='center', fontsize=10)
+    a1.text(-2.1, 0, r'$^2S_{1/2}$', fontsize=10, va='center'); a1.text(-2.1, 3, r'$^2P_{1/2}$', fontsize=10, va='center')
+    a1.add_patch(FancyArrowPatch((-1.25, 0.05), (0.75, 2.95), arrowstyle='-|>', mutation_scale=14, color=RED, lw=2.5))
+    a1.text(-1.05, 1.7, r'$\sigma^+$ absorbed', color=RED, fontsize=9, rotation=55)
+    a1.add_patch(FancyArrowPatch((1.08, 2.95), (1.08, 0.05), arrowstyle='-|>', mutation_scale=12, color=BLUE, lw=1.8, ls='--'))
+    a1.text(1.15, 1.5, 'decay 1/3', color=BLUE, fontsize=9)
+    a1.add_patch(FancyArrowPatch((1.0, 2.95), (-0.75, 0.08), arrowstyle='-|>', mutation_scale=12, color=GREEN, lw=1.5, ls='--'))
+    a1.text(0.15, 0.95, 'decay 2/3', color=GREEN, fontsize=9, rotation=-55)
+    a1.text(1, -0.85, 'dark state: no level\nwith m\' = 3/2 to absorb into', ha='center', fontsize=8, color=ORANGE)
+    a1.set_xlim(-2.5, 2.3); a1.set_ylim(-1.4, 3.7); a1.axis('off')
+    a1.set_title(r'Kastler pumping on the D1 line ($J=\frac{1}{2}\to J\'=\frac{1}{2}$, nuclear spin ignored)', fontsize=8.5)
+    k = np.arange(0, 21)
+    a2.semilogy(k, (2 / 3) ** k, 'o-', color=RED, label=r'left in $m=-\frac{1}{2}$ after k absorptions: $(2/3)^k$')
+    r = np.logspace(-2, 2, 200)
+    a3 = a2.twiny()
+    a3.semilogx(r, (1 / 3) * r / ((1 / 3) * r + 1), color=BLUE, lw=2)
+    a3.set_xlabel(r'pumping rate / relaxation rate  $R/\gamma$', color=BLUE, fontsize=8)
+    a2.set_xlabel('number of absorbed photons k'); a2.set_ylabel('fraction (red, log)')
+    a2.legend(fontsize=7.5, loc='lower left')
+    a2.text(6, 0.012, r'steady polarisation $P=\frac{R/3}{R/3+\gamma}$ (blue)', fontsize=7.5, color=BLUE)
+    f.tight_layout()
+    save('OPU-1-kastler')
+
+
+@fig('OPU-2-lasers')
+def opu_lasers():
+    f, axs = plt.subplots(1, 3, figsize=(9.6, 3.6), gridspec_kw={'width_ratios': [1, 1, 1.15]})
+    def lev(ax, y, lab, x0=0, x1=1, c=INK):
+        ax.plot([x0, x1], [y, y], color=c, lw=2.5); ax.text(x1 + 0.05, y, lab, va='center', fontsize=8)
+    def arr(ax, x, y0, y1, c, ls='-'):
+        ax.add_patch(FancyArrowPatch((x, y0), (x, y1), arrowstyle='-|>', mutation_scale=12, color=c, lw=2, ls=ls))
+    a = axs[0]
+    lev(a, 0, 'ground (1)'); lev(a, 2.3, 'laser level (2): τ = 3 ms'); lev(a, 3.1, 'pump bands (3)')
+    arr(a, 0.2, 0, 3.1, GREEN); arr(a, 0.5, 3.1, 2.3, GREY, '--'); arr(a, 0.8, 2.3, 0, RED)
+    a.text(0.85, 1.0, '694 nm', color=RED, fontsize=8); a.text(0.0, 1.5, 'pump', color=GREEN, fontsize=8, rotation=90)
+    a.set_title('three-level (ruby)', fontsize=9); a.set_xlim(-0.2, 2.2); a.set_ylim(-0.4, 3.5); a.axis('off')
+    a = axs[1]
+    lev(a, 0, 'ground (0)'); lev(a, 0.6, 'lower laser level (1): empties in ns'); lev(a, 1.9, 'upper laser level (2): τ = 230 µs'); lev(a, 2.6, 'pump level (3)')
+    arr(a, 0.2, 0, 2.6, GREEN); arr(a, 0.5, 2.6, 1.9, GREY, '--'); arr(a, 0.8, 1.9, 0.6, RED); arr(a, 0.95, 0.6, 0, GREY, '--')
+    a.text(0.84, 1.15, '1064 nm', color=RED, fontsize=8); a.text(0.0, 1.0, '808 nm pump', color=GREEN, fontsize=8, rotation=90)
+    a.set_title('four-level (Nd:YAG)', fontsize=9); a.set_xlim(-0.2, 2.2); a.set_ylim(-0.4, 3.5); a.axis('off')
+    a = axs[2]
+    W = np.logspace(-2, 2, 300)
+    a.semilogx(W, -1 / (2 * W + 1), color=GREY, lw=2, label='two levels: never inverted')
+    a.semilogx(W, (W - 1) / (W + 1), color=ORANGE, lw=2, label='three levels (ruby)')
+    a.semilogx(W, W / (W + 1), color=BLUE, lw=2, label='four levels (Nd:YAG)')
+    a.axhline(0, color=INK, lw=0.6)
+    a.set_xlabel(r'pump rate × lifetime  $W\tau$'); a.set_ylabel(r'inversion $(N_2-N_1)/N$')
+    a.set_ylim(-1.05, 1.05); a.legend(fontsize=7.5, loc='lower right')
+    a.set_title('steady-state inversion (rate equations)', fontsize=9)
+    f.tight_layout()
+    save('OPU-2-lasers')
+
+
+@fig('OPU-3-rfscan')
+def opu_rf():
+    f, ax = plt.subplots(figsize=(7.2, 3.3))
+    B = np.linspace(-0.4, 2.8, 800)
+    nu = 1.0; w = 0.04
+    def dip(B0, depth):
+        return depth * w ** 2 / ((B - B0) ** 2 + w ** 2)
+    T = 1 - dip(0, 0.5) - dip(nu / 0.700, 0.28 * 0.6) - dip(nu / 0.4665, 0.72 * 0.6)
+    ax.plot(B, T, color=BLUE, lw=2)
+    ax.annotate('zero field: all\nsublevels degenerate', (0, 0.5), xytext=(0.25, 0.55), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.annotate(r'$^{87}$Rb, $g_F=1/2$: 1.43 G', (1 / 0.7, 1 - 0.168), xytext=(0.95, 0.68), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.annotate(r'$^{85}$Rb, $g_F=1/3$: 2.14 G', (1 / 0.4665, 1 - 0.432), xytext=(2.25, 0.62), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.set_xlabel('magnetic field (gauss)'); ax.set_ylabel('transmitted pump light (relative)')
+    ax.set_title('simulated undergraduate scan: RF fixed at 1 MHz, field swept', fontsize=9)
+    ax.set_ylim(0.35, 1.05)
+    f.tight_layout()
+    save('OPU-3-rfscan')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
