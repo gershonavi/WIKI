@@ -193,7 +193,7 @@
 - [x] Illuminance
 - [x] Impact (mechanics)
 - [x] Inelastic scattering
-- [ ] Infinitesimal rotation matrix
+- [x] Infinitesimal rotation matrix
 - [ ] Instability
 - [ ] International Prototype of the Kilogram
 - [ ] Interpretations of quantum mechanics
