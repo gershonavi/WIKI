@@ -136,7 +136,7 @@
 - [x] Electrostatic generator
 - [x] Embodied energy
 - [=] Endothermic process — מכוסה בוויקיפדיה העברית: תגובה אנדותרמית (ההפניה "אנדותרמי" מובילה אליו)
-- [ ] Energy density
+- [x] Energy density
 - [ ] Ensemble interpretation
 - [ ] Entropy (classical thermodynamics)
 - [ ] Entropy (energy dispersal)
