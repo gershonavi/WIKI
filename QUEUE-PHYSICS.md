@@ -226,7 +226,7 @@
 - [x] Measurement in quantum mechanics
 - [x] Mechanical resonance
 - [x] Mesoscopic physics
-- [ ] Metallic hydrogen
+- [x] Metallic hydrogen
 - [ ] Metallization pressure
 - [ ] Metamaterial cloaking
 - [ ] Microgram
