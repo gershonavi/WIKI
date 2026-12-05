@@ -5238,6 +5238,86 @@ def day_term():
     save('DAY-4-terminator')
 
 
+# ===================================================================== Decay product
+def _bateman(halflives, N0, t):
+    from scipy.linalg import expm
+    lam = np.log(2) / np.array(halflives, dtype=float)
+    n = len(lam)
+    M = np.zeros((n, n))
+    for i in range(n):
+        M[i, i] = -lam[i]
+        if i > 0:
+            M[i, i - 1] = lam[i - 1]
+    out = np.array([expm(M * tt) @ N0 for tt in t])
+    return out * lam[None, :]          # activities
+
+
+@fig('DPR-1-equilibria')
+def dpr_eq():
+    f, axs = plt.subplots(1, 2, figsize=(6.8, 3.1))
+    t = np.linspace(0, 150, 300)            # hours
+    A = _bateman([65.94, 6.0067], np.array([1.0, 0.0]), t)
+    A_tc = A[:, 1] * 0.876                  # branching to Tc-99m
+    axs[0].plot(t, A[:, 0] / A[0, 0], color=BLUE, lw=2, label='parent ⁹⁹Mo (66 h)')
+    axs[0].plot(t, A_tc / A[0, 0], color=RED, lw=2, label='daughter ⁹⁹ᵐTc (6 h)')
+    axs[0].set_xlabel('time (hours)'); axs[0].set_ylabel('activity / initial parent activity')
+    axs[0].set_title('transient equilibrium (technetium generator)', fontsize=8.5)
+    axs[0].legend(fontsize=7.5)
+    t2 = np.linspace(0, 30, 300)            # days
+    A2 = _bateman([1600 * 365.25, 3.8235], np.array([1.0, 0.0]), t2)
+    axs[1].plot(t2, A2[:, 0] / A2[0, 0], color=BLUE, lw=2, label='parent ²²⁶Ra (1600 y)')
+    axs[1].plot(t2, A2[:, 1] / A2[0, 0], color=RED, lw=2, label='daughter ²²²Rn (3.8 d)')
+    axs[1].set_xlabel('time (days)')
+    axs[1].set_title('secular equilibrium', fontsize=8.5)
+    axs[1].legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('DPR-1-equilibria')
+
+
+@fig('DPR-2-u238-chain')
+def dpr_chain():
+    chain = [('²³⁸U', 92, 146, '4.47 Gy'), ('²³⁴Th', 90, 144, '24 d'), ('²³⁴ᵐPa', 91, 143, '1.2 min'),
+             ('²³⁴U', 92, 142, '245 ky'), ('²³⁰Th', 90, 140, '75 ky'), ('²²⁶Ra', 88, 138, '1600 y'),
+             ('²²²Rn', 86, 136, '3.8 d'), ('²¹⁸Po', 84, 134, '3.1 min'), ('²¹⁴Pb', 82, 132, '27 min'),
+             ('²¹⁴Bi', 83, 131, '20 min'), ('²¹⁴Po', 84, 130, '164 μs'), ('²¹⁰Pb', 82, 128, '22 y'),
+             ('²¹⁰Bi', 83, 127, '5.0 d'), ('²¹⁰Po', 84, 126, '138 d'), ('²⁰⁶Pb', 82, 124, 'stable')]
+    f, ax = plt.subplots(figsize=(7.2, 4.6))
+    for i, (lab, Z, N, hl) in enumerate(chain):
+        col = GREEN if hl == 'stable' else BLUE
+        ax.add_patch(Rectangle((N - 0.45, Z - 0.45), 0.9, 0.9, fc='#eef3f8' if col == BLUE else '#e6f4ea', ec=col))
+        ax.text(N, Z + 0.12, lab, ha='center', va='center', fontsize=6.5)
+        ax.text(N, Z - 0.22, hl, ha='center', va='center', fontsize=5.5, color=GREY)
+        if i + 1 < len(chain):
+            _, Z2, N2, _ = chain[i + 1]
+            col2 = RED if Z2 < Z else ORANGE
+            ax.annotate('', xy=(N2 + 0.3 * np.sign(N - N2) * (N != N2), Z2 + 0.3 * np.sign(Z - Z2)),
+                        xytext=(N - 0.3 * np.sign(N - N2) * (N != N2), Z - 0.3 * np.sign(Z - Z2)),
+                        arrowprops=dict(arrowstyle='->', color=col2, lw=1.6))
+    ax.set_xlim(123, 147.5); ax.set_ylim(81, 93.8); ax.set_aspect('equal')
+    ax.set_xlabel('neutron number N'); ax.set_ylabel('proton number Z')
+    ax.text(124, 92.6, 'red: α (Z−2, N−2)   orange: β⁻ (Z+1, N−1)', fontsize=7.5)
+    ax.set_title('uranium series: 8 α and 6 β⁻ decays from ²³⁸U to ²⁰⁶Pb', fontsize=9)
+    save('DPR-2-u238-chain')
+
+
+@fig('DPR-3-mantle')
+def dpr_mantle():
+    # Th-232, Ra-228, Ac-228, Th-228, Ra-224, Rn-220, Po-216, Pb-212, Bi-212 (years)
+    y = 365.25
+    hl = [1.405e10, 5.75, 6.15 / 24 / y, 1.9116, 3.6319 / y, 55.6 / 86400 / y, 0.145 / 86400 / y, 10.64 / 24 / y, 60.55 / 1440 / y]
+    lam = np.log(2) / np.array(hl)
+    N0 = np.zeros(9); N0[0] = 1 / lam[0]; N0[3] = 1 / lam[3]     # chemically pure thorium, equal Th activities
+    t = np.concatenate([np.linspace(0, 0.2, 80), np.linspace(0.2, 40, 300)])
+    A = _bateman(hl, N0, t)
+    total = A.sum(axis=1)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(t, total / total[-1], color=BLUE, lw=2)
+    ax.set_xscale('symlog', linthresh=0.2)
+    ax.set_xlabel('years since the thorium was purified'); ax.set_ylabel('total activity / final equilibrium value')
+    ax.set_title('thorium: short daughters grow in within weeks; Ra-228 refills over decades', fontsize=8.5)
+    save('DPR-3-mantle')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
