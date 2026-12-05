@@ -15797,6 +15797,103 @@ def oco_cmb():
     save('OCO-3-cmb')
 
 
+
+@fig('OHM-1-bands')
+def ohm_bands():
+    f, axs = plt.subplots(1, 3, figsize=(9.6, 3.4))
+    titles = ['Schottky barrier (n-type, light doping)', 'ohmic: barrier below the band edge',
+              'ohmic: heavy doping, thin barrier (tunneling)']
+    for ax, title, mode in zip(axs, titles, ('schottky', 'accum', 'tunnel')):
+        ax.add_patch(Rectangle((-1.0, -2.0), 1.0, 2.0, fc='#d8dee9', ec='none'))
+        ax.plot([-1, 0], [0, 0], color=INK, lw=1.2)
+        ax.text(-0.5, 0.12, r'$E_F$ (metal)', ha='center', fontsize=8)
+        x = np.linspace(0, 3, 300)
+        if mode == 'schottky':
+            W = 1.6; Ec = np.where(x < W, 0.3 + 0.7 * (1 - x / W) ** 2, 0.3)
+        elif mode == 'accum':
+            Ec = 0.3 - 0.25 * np.exp(-x / 0.3)
+        else:
+            W = 0.18; Ec = np.where(x < W, 0.3 + 0.7 * (1 - x / W) ** 2, 0.3)
+        Ec = Ec - 0.25 if mode != 'accum' else Ec - 0.25
+        ax.plot(x, Ec, color=BLUE, lw=2); ax.plot(x, Ec - 1.12, color=RED, lw=2)
+        ax.plot([0, 3], [0, 0], color=INK, ls='--', lw=1)
+        ax.text(3.02, Ec[-1], r'$E_c$', color=BLUE, fontsize=9, va='center')
+        ax.text(3.02, Ec[-1] - 1.12, r'$E_v$', color=RED, fontsize=9, va='center')
+        ax.text(3.02, -0.16, r'$E_F$', fontsize=9, va='center')
+        if mode == 'schottky':
+            ax.annotate('', (0.05, Ec[0]), (0.05, 0), arrowprops=dict(arrowstyle='<->', color=GREEN))
+            ax.text(0.12, Ec[0] / 2, r'$\Phi_B$', color=GREEN, fontsize=10)
+            ax.annotate('', (0, 1.0), (1.6, 1.0), arrowprops=dict(arrowstyle='<->', color=GREY))
+            ax.text(0.8, 1.05, 'depletion W', ha='center', fontsize=7.5, color=GREY)
+        if mode == 'tunnel':
+            ax.add_patch(FancyArrowPatch((-0.3, -0.05), (0.6, -0.05), arrowstyle='-|>', mutation_scale=10, color=GREEN))
+            ax.text(0.7, -0.35, 'electrons tunnel\nthrough a few nm', fontsize=7.5, color=GREEN)
+        if mode == 'accum':
+            ax.add_patch(FancyArrowPatch((-0.3, 0.2), (1.2, 0.2), arrowstyle='<|-|>', mutation_scale=10, color=GREEN))
+            ax.text(0.2, 0.32, 'no barrier', fontsize=7.5, color=GREEN)
+        ax.text(-0.5, -1.0, 'metal', ha='center', fontsize=8)
+        ax.text(1.8, -0.9, 'semiconductor', ha='center', fontsize=8)
+        ax.set_xlim(-1.1, 3.5); ax.set_ylim(-1.8, 1.3); ax.axis('off')
+        ax.set_title(title, fontsize=8.5)
+    f.tight_layout()
+    save('OHM-1-bands')
+
+
+@fig('OHM-2-barrier')
+def ohm_barrier():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    k = 8.617333e-5; T = 300; kT = k * T; A = 112
+    V = np.linspace(-0.3, 0.3, 400)
+    for phi, col, lab in ((0.72, RED, r'$\Phi_B=0.72$ eV (Al on lightly doped n-Si)'),
+                          (0.30, ORANGE, r'$\Phi_B=0.30$ eV'), (0.10, GREEN, r'$\Phi_B=0.10$ eV')):
+        Js = A * T ** 2 * np.exp(-phi / kT)
+        J = Js * (np.exp(V / kT) - 1)
+        a1.semilogy(V, np.abs(J) + 1e-30, color=col, lw=2, label=lab)
+    a1.set_ylim(1e-8, 1e8)
+    a1.set_xlabel('applied voltage (V)'); a1.set_ylabel(r'|current density| (A/cm$^2$)')
+    a1.set_title('thermionic emission J = J_s (exp(qV/kT) - 1):\nevery 0.06 eV less barrier = 10x more current', fontsize=8.5)
+    a1.legend(fontsize=7.5, loc='upper left')
+    wf = {'Ti': (4.33, 0.50), 'Ag': (4.26, 0.78), 'Al': (4.28, 0.72), 'W': (4.55, 0.67), 'Cu': (4.65, 0.58),
+          'Au': (5.10, 0.80), 'Pt': (5.65, 0.90)}
+    x = np.linspace(4.0, 5.9, 10)
+    a2.plot(x, x - 4.05, color=GREY, ls='--', lw=1.5, label=r'Schottky–Mott: $\Phi_B=\Phi_m-\chi$')
+    for m, (w, b) in wf.items():
+        a2.plot(w, b, 'o', color=BLUE); a2.annotate(m, (w, b), xytext=(4, 3), textcoords='offset points', fontsize=8)
+    a2.axhline(1.12, color=RED, lw=0.8); a2.text(4.02, 1.15, 'band gap of Si', fontsize=7.5, color=RED)
+    a2.set_xlabel('metal work function (eV)'); a2.set_ylabel('barrier height on n-Si (eV)')
+    a2.set_ylim(0, 1.9); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('Fermi-level pinning: measured barriers barely follow the metal', fontsize=8.5)
+    f.tight_layout()
+    save('OHM-2-barrier')
+
+
+@fig('OHM-3-rhoc')
+def ohm_rhoc():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    k = 8.617333e-5; T = 300; kT = k * T; A = 112; hb = 1.054571817e-34
+    N = np.logspace(15, 20.5, 300)
+    E00 = hb / 2 * np.sqrt(N * 1e6 / (0.26 * 9.1093837e-31 * 11.7 * 8.8541878128e-12))
+    E0 = E00 / np.tanh(E00 / kT)
+    for phi, col in ((0.72, RED), (0.5, ORANGE), (0.3, GREEN)):
+        rho = kT / (A * T ** 2) * np.exp(phi / E0)
+        a1.loglog(N, rho, color=col, lw=2, label=rf'$\Phi_B$ = {phi} eV')
+    a1.axvline(1.3e19, color=GREY, ls=':'); a1.text(1.5e19, 1e3, r'$E_{00}=kT$', fontsize=8)
+    a1.set_xlabel(r'donor concentration $N_D$ (cm$^{-3}$)'); a1.set_ylabel(r'specific contact resistivity (Ω cm$^2$)')
+    a1.set_title('heavy doping turns a barrier into a tunnel\n(simplified thermionic-field model, n-Si)', fontsize=8.5)
+    a1.legend(fontsize=7.5); a1.set_ylim(1e-9, 1e5)
+    L = np.array([5, 10, 20, 40]); R = 2 + 100 * L / 100
+    a2.plot(L, R, 'o', color=BLUE, ms=7, label='measured total resistance (example)')
+    xx = np.linspace(-4, 45, 10)
+    a2.plot(xx, 2 + xx, color=BLUE, lw=1.2)
+    a2.axhline(0, color=GREY, lw=0.6); a2.axvline(0, color=GREY, lw=0.6)
+    a2.plot(0, 2, 's', color=RED); a2.annotate(r'intercept $2R_c$ = 2 Ω', (0, 2), xytext=(14, 4), textcoords='data', fontsize=8, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    a2.plot(-2, 0, 's', color=GREEN); a2.annotate(r'$-2L_T$ = −2 µm', (-2, 0), xytext=(14, -4.5), textcoords='data', fontsize=8, color=GREEN, arrowprops=dict(arrowstyle='->', color=GREEN)); a2.set_ylim(-7, 47)
+    a2.set_xlabel('gap between contacts L (µm)'); a2.set_ylabel('total resistance (Ω)')
+    a2.set_title(r'transmission-line method: $R_T=2R_c+R_{sh}L/W$', fontsize=8.5); a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('OHM-3-rhoc')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
