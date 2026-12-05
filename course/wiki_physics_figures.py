@@ -15966,6 +15966,81 @@ def opl_speeds():
     save('OPL-3-speeds')
 
 
+
+@fig('OPR-1-expmap')
+def opr_exp():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    th = np.pi / 2
+    J = np.array([[0, -1], [1, 0]])
+    a1.add_patch(Arc((0, 0), 2, 2, theta1=0, theta2=90, color=GREY, ls='--'))
+    for N, c in ((1, RED), (2, ORANGE), (4, GREEN), (16, BLUE)):
+        M = np.eye(2) + th / N * J
+        v = np.array([1.0, 0.0]); pts = [v.copy()]
+        for _ in range(N):
+            v = M @ v; pts.append(v.copy())
+        pts = np.array(pts)
+        a1.plot(pts[:, 0], pts[:, 1], 'o-', color=c, ms=3, lw=1.2, label=f'N = {N}: end at ({pts[-1,0]:.2f}, {pts[-1,1]:.2f})')
+    a1.plot(0, 1, '*', color=INK, ms=12, label='exact exp(θJ): (0, 1)')
+    a1.set_aspect('equal'); a1.set_xlim(-1.9, 1.5); a1.set_ylim(-0.2, 2.6)
+    a1.legend(fontsize=7, loc='upper left'); a1.set_title(r'rotation by 90° as $(I+\theta J/N)^N$', fontsize=9)
+    x = np.linspace(-1, 2 * np.pi + 1, 400); a = 1.5
+    a2.plot(x, np.sin(x), color=GREY, lw=1, label='f(x) = sin x')
+    a2.plot(x, np.sin(x - a), color=INK, lw=2.5, label='f(x − a), a = 1.5')
+    from math import factorial
+    for nmax, c in ((1, RED), (3, ORANGE), (7, GREEN)):
+        tot = np.zeros_like(x)
+        for k in range(nmax + 1):
+            dk = np.sin(x + k * np.pi / 2)
+            tot += (-a) ** k / factorial(k) * dk
+        a2.plot(x, tot, color=c, lw=1.4, ls='--', label=f'exp(−aD) to order {nmax}')
+    a2.set_ylim(-2.5, 2.5); a2.legend(fontsize=7, loc='lower left')
+    a2.set_title('translation = exponential of the derivative (Taylor series)', fontsize=9)
+    f.tight_layout()
+    save('OPR-1-expmap')
+
+
+@fig('OPR-2-ccr')
+def opr_ccr():
+    N = 8
+    a = np.diag(np.sqrt(np.arange(1, N)), 1)
+    X = (a + a.T) / np.sqrt(2); P = (a - a.T) / (1j * np.sqrt(2))
+    C = (X @ P - P @ X) / 1j
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    im = a1.imshow(C.real, cmap='RdBu_r', vmin=-7, vmax=7)
+    for i in range(N):
+        a1.text(i, i, f'{C[i,i].real:.0f}', ha='center', va='center', fontsize=8)
+    a1.set_title(r'$[X,P]/i\hbar$ with the oscillator basis cut at 8 states', fontsize=9)
+    a1.set_xticks(range(N)); a1.set_yticks(range(N)); f.colorbar(im, ax=a1, fraction=0.046)
+    ns = np.arange(1, 41)
+    a2.plot(ns, ns - 1, 'o', color=RED, ms=3, label='trace of [X,P] restricted to n states: 0 always')
+    a2.plot(ns, np.zeros_like(ns), color=RED, lw=1)
+    a2.plot(ns, ns, color=BLUE, lw=2, label=r'trace of $i\hbar I$ would be $n$ (in units of $i\hbar$)')
+    a2.lines[0].set_data(ns, np.zeros_like(ns))
+    a2.set_xlabel('matrix size n'); a2.set_ylabel(r'trace / $i\hbar$')
+    a2.legend(fontsize=7.5); a2.set_title('why [x, p] = iħ needs infinite matrices', fontsize=9)
+    f.tight_layout()
+    save('OPR-2-ccr')
+
+
+@fig('OPR-3-box')
+def opr_box():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    x = np.linspace(0, 1, 400)
+    for n, c in ((1, BLUE), (2, GREEN), (3, ORANGE)):
+        a1.plot(x, 2 * np.sin(n * np.pi * x) ** 2 + 2.5 * (n - 1), color=c, lw=2)
+        a1.text(1.02, 2.5 * (n - 1) + 0.3, f'n = {n}', color=c, fontsize=8)
+    a1.set_xlabel('x / L'); a1.set_yticks([]); a1.set_title(r'probability densities $|\psi_n|^2$ in a box', fontsize=9)
+    n = np.arange(1, 11)
+    prod = np.sqrt(n ** 2 * np.pi ** 2 / 12 - 0.5)
+    a2.plot(n, prod, 'o-', color=BLUE, label=r'$\Delta x\,\Delta p/\hbar=\sqrt{n^2\pi^2/12-1/2}$')
+    a2.axhline(0.5, color=RED, ls='--', label=r'Robertson bound $1/2$')
+    a2.annotate('n = 1: 0.568', (1, prod[0]), xytext=(2.2, 0.6), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('quantum number n'); a2.legend(fontsize=8); a2.set_ylim(0, 9.5)
+    a2.set_title('uncertainty product in the box', fontsize=9)
+    f.tight_layout()
+    save('OPR-3-box')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

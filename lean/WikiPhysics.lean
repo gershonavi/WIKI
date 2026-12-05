@@ -182,6 +182,7 @@ import WikiPhysics.Observable
 import WikiPhysics.ObservationalCosmology
 import WikiPhysics.OhmicContact
 import WikiPhysics.PhysicalLinesOfForce
+import WikiPhysics.OperatorPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
