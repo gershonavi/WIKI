@@ -88,11 +88,11 @@ theorem Jpi_det (ω : ℝ) : (Jpi ω).det = -ω ^ 2 := by
   simp [Jpi, Matrix.det_fin_two]
 
 /-- At the top, (1, ω) is an eigenvector with eigenvalue +ω: a growing mode, a saddle. -/
-theorem Jpi_unstable (ω : ℝ) : Jpi ω *ᵥ ![1, ω] = ω • ![1, ω] := by
+theorem Jpi_unstable (ω : ℝ) : Matrix.mulVec (Jpi ω) ![1, ω] = ω • ![1, ω] := by
   ext i
   fin_cases i <;> simp [Jpi, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
-theorem Jpi_stable_dir (ω : ℝ) : Jpi ω *ᵥ ![1, -ω] = (-ω) • ![1, -ω] := by
+theorem Jpi_stable_dir (ω : ℝ) : Matrix.mulVec (Jpi ω) ![1, -ω] = (-ω) • ![1, -ω] := by
   ext i
   fin_cases i <;> simp [Jpi, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
 
