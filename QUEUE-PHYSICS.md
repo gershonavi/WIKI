@@ -104,7 +104,7 @@
 - [x] Conformal field theory
 - [x] Constant of motion
 - [x] Contact mechanics
-- [ ] Cosmic variance
+- [x] Cosmic variance
 - [ ] Cosmological principle
 - [ ] Cosmos
 - [ ] Coulomb scattering
