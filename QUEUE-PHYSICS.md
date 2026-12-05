@@ -130,7 +130,7 @@
 - [x] Electric dipole spin resonance
 - [x] Electric flux
 - [x] Electric heating
-- [ ] Electrical resistivity and conductivity
+- [=] Electrical resistivity and conductivity — מכוסה בוויקיפדיה העברית: מוליכות חשמלית (ההפניה "התנגדות סגולית" מובילה אליו)
 - [ ] Electron diffraction
 - [ ] Electrospray ionization
 - [ ] Electrostatic generator
