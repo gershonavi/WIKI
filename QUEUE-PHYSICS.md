@@ -253,7 +253,7 @@
 - [x] Nuclear structure
 - [x] Observable
 - [x] Observational cosmology
-- [ ] Ohmic contact
+- [x] Ohmic contact
 - [ ] On Physical Lines of Force
 - [ ] Operator (physics)
 - [ ] Optical pumping
