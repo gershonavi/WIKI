@@ -16364,6 +16364,64 @@ def pnj_iv():
     save('PNJ-3-iv')
 
 
+
+@fig('PDC-1-survival')
+def pdc_surv():
+    rng = np.random.default_rng(7)
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    tau = 2.197
+    t = rng.exponential(tau, 20000)
+    a1.hist(t, bins=60, range=(0, 15), color=BLUE, alpha=0.6, label='20 000 simulated decays')
+    tt = np.linspace(0, 15, 200)
+    a1.plot(tt, 20000 * 0.25 * np.exp(-tt / tau) / tau, color=RED, lw=2, label=r'$N_0\,e^{-t/\tau}/\tau$, τ = 2.197 µs')
+    a1.set_xlabel('decay time (µs), muon at rest'); a1.set_ylabel('decays per 0.25 µs'); a1.legend(fontsize=8)
+    a1.set_title('a Poisson process: exponential survival', fontsize=9)
+    tt = np.linspace(0, 300, 400)
+    a2.semilogy(tt, np.exp(-tt / tau), color=GREY, lw=2, label='at rest: τ = 2.197 µs')
+    a2.semilogy(tt, np.exp(-tt / 64.38), color=BLUE, lw=2, label='γ = 29.30: γτ = 64.38 µs (theory)')
+    a2.errorbar([64.419], [np.exp(-1)], xerr=[0.058], fmt='o', color=RED, ms=5, label='CERN storage ring 1977: 64.419 ± 0.058 µs')
+    a2.set_ylim(1e-4, 1.5); a2.set_xlabel('lab time (µs)'); a2.set_ylabel('surviving fraction')
+    a2.legend(fontsize=7.5); a2.set_title('time dilation of circulating muons', fontsize=9)
+    f.tight_layout()
+    save('PDC-1-survival')
+
+
+@fig('PDC-2-zline')
+def pdc_z():
+    M = 91.1876; Gee = 0.08392; Ghad = 1.7444; Gnu = 0.1672; Gvis = 2.4952 - 3 * Gnu
+    rs = np.linspace(87, 95, 400); s_ = rs ** 2
+    f, ax = plt.subplots(figsize=(7.0, 3.6))
+    for N, c in ((2, GREEN), (3, RED), (4, BLUE)):
+        G = Gvis + N * Gnu
+        sig0 = 12 * np.pi * Gee * Ghad / (M ** 2 * G ** 2) * 3.894e5
+        sig = sig0 * s_ * G ** 2 / ((s_ - M ** 2) ** 2 + s_ ** 2 * G ** 2 / M ** 2)
+        ax.plot(rs, sig, color=c, lw=2, label=f'{N} light neutrino species (Γ = {G*1000:.0f} MeV)')
+    ax.set_xlabel('collision energy √s (GeV)'); ax.set_ylabel('σ(e⁺e⁻ → hadrons) (nb)')
+    ax.legend(fontsize=8); ax.set_title('Breit–Wigner resonance of the Z (no radiative corrections)', fontsize=9)
+    f.tight_layout()
+    save('PDC-2-zline')
+
+
+@fig('PDC-3-kinematics')
+def pdc_kin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    x = np.linspace(0, 1, 300)
+    a1.plot(x * 52.8, 6 * x ** 2 * (3 - 2 * x) / 6, color=BLUE, lw=2, label=r'muon → e ν ν̄: Michel spectrum $x^2(3-2x)$')
+    a1.axvline(29.79 * 0 + 4.12, color=RED, lw=3, label='pion → μ ν: one line, T = 4.12 MeV')
+    a1.set_xlabel('kinetic energy of the charged daughter (MeV)'); a1.set_ylabel('relative rate')
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('two-body: one energy; three-body: a spectrum', fontsize=9)
+    th = np.linspace(0, np.pi, 300)
+    bstar = 0.99
+    for g, c in ((1.0, GREY), (2.0, GREEN), (5.0, ORANGE), (20.0, RED)):
+        b = np.sqrt(1 - 1 / g ** 2)
+        thl = np.arctan2(np.sin(th), g * (b / bstar + np.cos(th)))
+        a2.plot(np.degrees(th), np.degrees(thl), color=c, lw=2, label=f'γ = {g:g}')
+    a2.set_xlabel('angle in the parent rest frame (deg)'); a2.set_ylabel('angle in the lab (deg)')
+    a2.legend(fontsize=8); a2.set_title(r"$\tan\theta'=\sin\theta/[\gamma(\beta/\beta^*+\cos\theta)]$, β* = 0.99", fontsize=9)
+    f.tight_layout()
+    save('PDC-3-kinematics')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
