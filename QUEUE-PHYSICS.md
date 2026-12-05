@@ -131,7 +131,7 @@
 - [x] Electric flux
 - [x] Electric heating
 - [=] Electrical resistivity and conductivity — מכוסה בוויקיפדיה העברית: מוליכות חשמלית (ההפניה "התנגדות סגולית" מובילה אליו)
-- [ ] Electron diffraction
+- [x] Electron diffraction
 - [ ] Electrospray ionization
 - [ ] Electrostatic generator
 - [ ] Embodied energy
