@@ -12030,6 +12030,73 @@ def ipk_drift():
     f.tight_layout()
     save('IPK-2-drift')
 
+@fig('QIM-1-bell')
+def qim_bell():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    th = np.linspace(0, 180, 361)
+    ax.plot(th, -np.cos(np.radians(th)), color=BLUE, lw=2, label=r'quantum: $E=-\cos\theta$')
+    ax.plot(th, -1 + 2 * th / 180, color=RED, lw=1.8, ls='--', label='simplest local hidden variables')
+    ax.set_xlabel(r'angle between the two analysers $\theta$ (degrees)'); ax.set_ylabel(r'correlation $E(\theta)$')
+    ax.set_xticks([0, 45, 90, 135, 180]); ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('singlet pair: correlation of the two results', fontsize=9)
+    ax = axs[1]
+    ax.axhspan(0, 2, color=RED, alpha=0.10); ax.text(0.5, 1.0, 'allowed by any local\nhidden-variable theory', ha='center', fontsize=8, color=RED)
+    ax.axhline(2 * np.sqrt(2), color=BLUE, ls='--', lw=1.2); ax.text(1.55, 2 * np.sqrt(2) + 0.04, r'quantum maximum $2\sqrt{2}$', fontsize=8, color=BLUE, ha='right')
+    for x, S, e, lab in ((0.5, 2.73, 0.02, 'Weihs et al. 1998\n(locality loophole closed)'), (1.2, 2.42, 0.20, 'Hensen et al. 2015\n(loophole-free)')):
+        ax.errorbar(x, S, yerr=e, fmt='o', color=INK, capsize=4)
+        ax.text(x + 0.08, S - 0.38, lab, fontsize=7)
+    ax.set_xlim(0, 1.8); ax.set_ylim(0, 3.2); ax.set_xticks([])
+    ax.set_ylabel('CHSH value $S$')
+    ax.set_title('experiment: local hidden variables excluded', fontsize=9)
+    f.tight_layout()
+    save('QIM-1-bell')
+
+
+@fig('QIM-2-bohm')
+def qim_bohm():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8), gridspec_kw={'width_ratios': [1.4, 1]})
+    ax = axs[0]
+    # two Gaussian slits, units hbar = m = 1; free evolution of each packet
+    d, s0 = 8.0, 0.5
+    def psi(x, t):
+        st = s0 * (1 + 1j * t / (2 * s0 ** 2))
+        g = lambda x0: np.exp(-(x - x0) ** 2 / (4 * s0 * st)) / np.sqrt(st)
+        return g(-d / 2) + g(d / 2)
+    def vel(x, t, h=1e-5):
+        p = psi(x, t)
+        dp = (psi(x + h, t) - psi(x - h, t)) / (2 * h)
+        return np.imag(dp / p)
+    rng = np.random.default_rng(3)
+    n = 3000
+    x0 = np.concatenate([rng.normal(-d / 2, s0, n // 2), rng.normal(d / 2, s0, n // 2)])
+    T = np.linspace(0, 6, 1500); dt = T[1] - T[0]
+    X = np.empty((len(T), len(x0))); X[0] = x0
+    for i in range(1, len(T)):
+        x = X[i - 1]
+        k1 = vel(x, T[i - 1]); k2 = vel(x + dt / 2 * k1, T[i - 1] + dt / 2)
+        k3 = vel(x + dt / 2 * k2, T[i - 1] + dt / 2); k4 = vel(x + dt * k3, T[i])
+        X[i] = x + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+    show = np.concatenate([np.argsort(x0[:n // 2])[::50], n // 2 + np.argsort(x0[n // 2:])[::50]])
+    for j in show:
+        ax.plot(T, X[:, j], color=BLUE if x0[j] < 0 else RED, lw=0.6)
+    ax.axhline(0, color=GREY, lw=0.6, ls=':')
+    ax.set_xlabel(r'time ($m\sigma_0^2/\hbar$ units)'); ax.set_ylabel('transverse position')
+    ax.set_ylim(-16, 16)
+    ax.set_title('de Broglie-Bohm trajectories behind two slits', fontsize=9)
+    ax = axs[1]
+    xs = np.linspace(-16, 16, 1200)
+    rho = np.abs(psi(xs, T[-1])) ** 2
+    rho = rho / np.trapezoid(rho, xs)
+    ax.hist(X[-1], bins=80, range=(-16, 16), orientation='horizontal', density=True, color=GREY, alpha=0.6,
+            label='arrivals of 3000 trajectories')
+    ax.plot(rho, xs, color=INK, lw=1.3, label=r'$|\psi|^2$ at the screen')
+    ax.set_ylim(-16, 16); ax.set_xlabel('probability density')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('the fringes are reproduced', fontsize=9)
+    f.tight_layout()
+    save('QIM-2-bohm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

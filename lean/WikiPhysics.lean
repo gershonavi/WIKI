@@ -123,6 +123,7 @@ import WikiPhysics.InelasticScattering
 import WikiPhysics.InfinitesimalRotation
 import WikiPhysics.Instability
 import WikiPhysics.KilogramPrototype
+import WikiPhysics.QuantumInterpretations
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
