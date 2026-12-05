@@ -241,7 +241,7 @@
 - [x] Naïve physics
 - [x] Near and far field
 - [x] Negative-index metamaterial
-- [ ] Neutral particle oscillation
+- [x] Neutral particle oscillation
 - [ ] Neutrino oscillation
 - [ ] Neutron radiation
 - [ ] Nonlinear metamaterial
