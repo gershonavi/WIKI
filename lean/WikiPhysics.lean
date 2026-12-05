@@ -59,6 +59,7 @@ import WikiPhysics.EightfoldWay
 import WikiPhysics.ElasticScattering
 import WikiPhysics.EDSR
 import WikiPhysics.ElectricFlux
+import WikiPhysics.ElectricHeating
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

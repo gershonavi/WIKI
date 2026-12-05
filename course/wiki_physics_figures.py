@@ -6405,6 +6405,99 @@ def efx_dipole_plane():
     save('EFX-3-dipole-plane')
 
 
+@fig('EHT-1-joule')
+def eht_joule():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    R = np.linspace(5, 200, 300)
+    axs[0].plot(R, 230 ** 2 / R / 1000, color=BLUE, lw=2, label='fixed voltage 230 V: P = V²/R')
+    axs[0].plot(R, 10 ** 2 * R / 1000, color=RED, lw=2, label='fixed current 10 A: P = I²R')
+    axs[0].axhline(2, color=GREY, ls=':', lw=1)
+    axs[0].axvline(26.45, color=GREY, ls=':', lw=1)
+    axs[0].text(125, 3.0, '2 kW at 230 V\nneeds R = 26.5 Ω', fontsize=7)
+    axs[0].set_xlabel('resistance R (Ω)'); axs[0].set_ylabel('power (kW)'); axs[0].set_ylim(0, 12)
+    axs[0].set_title('Joule heating', fontsize=9)
+    axs[0].legend(fontsize=7, loc='upper right')
+    rho = 1.10e-6
+    d = np.linspace(0.2, 1.5, 200) * 1e-3
+    A = np.pi * d ** 2 / 4
+    for P, col in [(1000, GREEN), (2000, BLUE), (3000, ORANGE)]:
+        Rn = 230 ** 2 / P
+        axs[1].plot(d * 1e3, Rn * A / rho, color=col, lw=2, label=f'{P / 1000:.0f} kW at 230 V')
+    axs[1].plot(0.5, 26.45 * np.pi * 0.25e-6 / rho, 'o', color=INK)
+    axs[1].annotate('0.5 mm wire: 4.7 m', (0.5, 26.45 * np.pi * 0.25e-6 / rho), xytext=(0.6, 30), fontsize=7,
+                    arrowprops=dict(arrowstyle='->', color=INK))
+    axs[1].set_xlabel('nichrome wire diameter (mm)'); axs[1].set_ylabel('wire length needed (m)')
+    axs[1].set_title(r'element design: $L = RA/\rho$, $\rho_{NiCr}$ = 1.1 µΩ·m', fontsize=9)
+    axs[1].legend(fontsize=7)
+    f.tight_layout()
+    save('EHT-1-joule')
+
+
+@fig('EHT-2-heatpump')
+def eht_heatpump():
+    Tout = np.linspace(-20, 15, 200)
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    for Tin, col, lab in [(35, BLUE, 'underfloor (35 °C)'), (55, RED, 'radiators (55 °C)')]:
+        carnot = (Tin + 273.15) / (Tin - Tout)
+        ax.plot(Tout, carnot, color=col, lw=1.2, ls='--', label=f'Carnot limit, {lab}')
+        ax.plot(Tout, 0.5 * carnot, color=col, lw=2, label=f'typical (½ Carnot), {lab}')
+    ax.axhline(1, color=INK, lw=2, label='resistance heater: COP = 1')
+    ax.set_ylim(0, 15)
+    ax.set_xlabel('outdoor (source) temperature (°C)'); ax.set_ylabel('coefficient of performance')
+    ax.set_title(r'heat pump: $COP \leq T_h/(T_h - T_c)$', fontsize=9)
+    ax.legend(fontsize=6.5, loc='upper left')
+    save('EHT-2-heatpump')
+
+
+@fig('EHT-3-primary')
+def eht_primary():
+    cases = [('gas boiler\n(η = 0.9)', 1 / 0.9, ORANGE),
+             ('resistance heater,\nfossil power (η = 0.4)', 1 / 0.4, RED),
+             ('heat pump COP 3,\nfossil power (η = 0.4)', 1 / (0.4 * 3), BLUE),
+             ('heat pump COP 3,\nCCGT (η = 0.58)', 1 / (0.58 * 3), GREEN)]
+    f, ax = plt.subplots(figsize=(6.0, 3.3))
+    ax.bar(range(len(cases)), [c[1] for c in cases], color=[c[2] for c in cases])
+    for i, c in enumerate(cases):
+        ax.text(i, c[1] + 0.05, f'{c[1]:.2f}', ha='center', fontsize=8)
+    ax.set_xticks(range(len(cases))); ax.set_xticklabels([c[0] for c in cases], fontsize=7)
+    ax.set_ylabel('fuel energy per unit of delivered heat')
+    ax.set_title('where the efficiency boundary is drawn matters', fontsize=9)
+    save('EHT-3-primary')
+
+
+@fig('EHT-4-skin')
+def eht_skin():
+    fr = np.logspace(1, 7, 300)
+    mu0 = 4e-7 * np.pi
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    for name, rho, mur, col in [('copper', 1.68e-8, 1, ORANGE), ('aluminium', 2.65e-8, 1, GREY),
+                                ('steel (μr ≈ 100, below Curie point)', 1.5e-7, 100, BLUE),
+                                ('steel above Curie point (μr = 1)', 1.2e-6, 1, RED)]:
+        delta = np.sqrt(2 * rho / (2 * np.pi * fr * mu0 * mur))
+        ax.loglog(fr, delta * 1000, color=col, lw=2, label=name)
+    ax.axvline(50, color=GREY, ls=':', lw=1); ax.text(55, 30, '50 Hz', fontsize=7)
+    ax.axvline(25e3, color=GREY, ls=':', lw=1); ax.text(27e3, 30, '25 kHz (cooktop)', fontsize=7)
+    ax.set_xlabel('frequency (Hz)'); ax.set_ylabel('skin depth δ (mm)')
+    ax.set_title(r'induction heating: $\delta = \sqrt{2\rho/(\omega\mu)}$', fontsize=9)
+    ax.legend(fontsize=6.5, loc='lower left')
+    save('EHT-4-skin')
+
+
+@fig('EHT-5-shower')
+def eht_shower():
+    Q = np.linspace(2, 12, 200)           # L/min
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    for dT, col in [(10, GREEN), (20, BLUE), (30, RED)]:
+        P = 1000 * 4181 * Q / 60000 * dT / 1000
+        ax.plot(Q, P, color=col, lw=2, label=f'ΔT = {dT} K')
+    ax.axhspan(5, 6, color=ORANGE, alpha=0.15)
+    ax.text(2.3, 5.2, 'typical "winter" setting 5–6 kW', fontsize=7, color=ORANGE)
+    ax.set_xlabel('flow rate (litres per minute)'); ax.set_ylabel('electric power needed (kW)')
+    ax.set_title(r'instantaneous water heating: $P = \rho c\,\dot V\,\Delta T$', fontsize=9)
+    ax.legend(fontsize=8)
+    save('EHT-5-shower')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
