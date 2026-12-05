@@ -248,7 +248,7 @@
 - [x] Nonlinear partial differential equation
 - [x] Nuclear fuel cycle information system
 - [x] Nuclear isomer
-- [ ] Nuclear magnetic resonance spectroscopy
+- [x] Nuclear magnetic resonance spectroscopy
 - [ ] Nuclear reaction
 - [ ] Nuclear structure
 - [ ] Observable
