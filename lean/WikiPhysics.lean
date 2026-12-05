@@ -37,6 +37,7 @@ import WikiPhysics.CFT
 import WikiPhysics.ConstantOfMotion
 import WikiPhysics.ContactMechanics
 import WikiPhysics.CosmicVariance
+import WikiPhysics.CosmologicalPrinciple
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

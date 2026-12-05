@@ -4532,6 +4532,98 @@ def cvr_patch():
     save('CVR-3-patches')
 
 
+# ===================================================================== Cosmological principle
+@fig('CPR-1-hom-iso')
+def cpr_hi():
+    rng = np.random.default_rng(11)
+    f, axs = plt.subplots(1, 3, figsize=(7.0, 2.6))
+    x, y = rng.uniform(-1, 1, (2, 700))
+    axs[0].plot(x, y, '.', ms=2.5, color=BLUE)
+    axs[0].set_title('homogeneous and isotropic', fontsize=8.5)
+    for k in range(-6, 7):
+        xs = rng.uniform(-1, 1, 70)
+        axs[1].plot(xs, k / 6 + 0.01 * rng.normal(size=70), '.', ms=2.5, color=BLUE)
+    axs[1].set_title('homogeneous, not isotropic\n(same everywhere, but has a direction)', fontsize=8.5)
+    for rr in np.arange(0.12, 1.4, 0.18):
+        th = rng.uniform(0, 2 * np.pi, int(60 * rr))
+        axs[2].plot(rr * np.cos(th), rr * np.sin(th), '.', ms=2.5, color=BLUE)
+    axs[2].plot(0, 0, '*', color=RED, ms=10)
+    axs[2].set_title('isotropic about one point,\nnot homogeneous', fontsize=8.5)
+    for ax in axs:
+        ax.set_xlim(-1, 1); ax.set_ylim(-1, 1); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    f.tight_layout()
+    save('CPR-1-hom-iso')
+
+
+@fig('CPR-2-homogeneity-scale')
+def cpr_scale():
+    rng = np.random.default_rng(5)
+    L = 1000.0
+    # Neyman-Scott: cluster centres with power-law-ish nested clustering
+    parents = rng.uniform(0, L, (300, 3))
+    pts = []
+    for p_ in parents:
+        nchild = rng.poisson(40)
+        rad = rng.uniform(5, 60)
+        pts.append(p_ + rng.normal(scale=rad, size=(nchild, 3)))
+    pts = np.concatenate(pts) % L
+    centres = pts[rng.choice(len(pts), 600, replace=False)]
+    rs = np.logspace(1.0, 2.6, 22)
+    nbar = len(pts) / L ** 3
+    ratio = []
+    for r in rs:
+        cnt = []
+        for c in centres:
+            d = np.abs(pts - c); d = np.minimum(d, L - d)
+            cnt.append(np.sum(np.sum(d ** 2, axis=1) < r ** 2) - 1)
+        ratio.append(np.mean(cnt) / (nbar * 4 / 3 * np.pi * r ** 3))
+    ratio = np.array(ratio)
+    D2 = 3 + np.gradient(np.log(ratio), np.log(rs))
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.semilogx(rs, D2, 'o-', color=BLUE, ms=3)
+    ax.axhline(3, color=GREY, ls='--')
+    ax.axhline(2.97, color=RED, ls=':', lw=1)
+    ax.text(rs[-1], 3.03, 'D₂ = 3: homogeneous', fontsize=8, color=GREY, ha='right', va='bottom')
+    ax.text(rs[0], 2.93, '1 % threshold (2.97)', fontsize=8, color=RED, va='top')
+    ax.set_xlabel('sphere radius r (arbitrary length units)')
+    ax.set_ylabel(r'correlation dimension $D_2(r)$')
+    ax.set_ylim(1.3, 3.25)
+    ax.set_title('clustered point set: fractal-like on small scales, homogeneous on large', fontsize=8.5)
+    save('CPR-2-homogeneity-scale')
+
+
+@fig('CPR-3-hubble')
+def cpr_hubble():
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.1))
+    g = np.array([(i, j) for i in range(-2, 3) for j in range(-2, 3)], dtype=float)
+    for ax, obs, col, ttl in [(axs[0], np.array([0.0, 0.0]), BLUE, 'seen from galaxy A'),
+                              (axs[1], np.array([1.0, 1.0]), RED, 'seen from galaxy B')]:
+        for p_ in g:
+            ax.plot(*p_, 'o', color=GREY, ms=4)
+            if np.any(p_ != obs):
+                v = 0.25 * (p_ - obs)
+                ax.annotate('', xy=p_ + v, xytext=p_, arrowprops=dict(arrowstyle='->', color=col, lw=1))
+        ax.plot(*obs, 'o', color=col, ms=8)
+        ax.set_title(ttl + r': $\mathbf{v} = H\,\mathbf{r}$', fontsize=9)
+        ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_aspect('equal'); ax.axis('off')
+    f.tight_layout()
+    save('CPR-3-hubble')
+
+
+@fig('CPR-4-dipole')
+def cpr_dip():
+    th = np.linspace(0, np.pi, 300)
+    T0 = 2.72548; beta = 369.82 / 299792.458; gam = 1 / np.sqrt(1 - beta ** 2)
+    T = T0 / (gam * (1 - beta * np.cos(th)))
+    f, ax = plt.subplots(figsize=(5.2, 3.1))
+    ax.plot(np.degrees(th), (T - T0) * 1e3, color=RED, lw=2)
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('angle from direction of motion (degrees)')
+    ax.set_ylabel(r'$T - T_0$ (mK)')
+    ax.set_title(r'CMB dipole: Sun moves at 370 km/s, $\Delta T \approx T_0 v/c \approx 3.36$ mK', fontsize=9)
+    save('CPR-4-dipole')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
