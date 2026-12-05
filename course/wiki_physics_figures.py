@@ -12221,6 +12221,82 @@ def irr_spectral():
     f.tight_layout()
     save('IRR-2-spectral')
 
+def _joj_rcsj(i_bias, Q, phi0=0.0, v0=0.0, steps=6000, dt=0.02, a=0.0, Om=0.0):
+    # phi'' + phi'/Q + sin phi = i + a sin(Om t); returns mean phi' over the second half
+    phi = np.full_like(i_bias, phi0, dtype=float); v = np.full_like(i_bias, v0, dtype=float)
+    acc = np.zeros_like(i_bias, dtype=float); t = 0.0
+    for k in range(steps):
+        f = i_bias + a * np.sin(Om * t) - np.sin(phi) - v / Q
+        v = v + dt * f; phi = phi + dt * v; t += dt
+        if k >= steps // 2:
+            acc += v
+    return acc / (steps - steps // 2), phi, v
+
+
+@fig('JOJ-1-washboard')
+def joj_washboard():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ph = np.linspace(-2 * np.pi, 4 * np.pi, 600)
+    for i, col in ((0, INK), (0.5, BLUE), (0.9, GREEN), (1.2, RED)):
+        ax.plot(ph / np.pi, -np.cos(ph) - i * ph, color=col, lw=1.6, label=f'$I/I_c$ = {i}')
+    ax.set_xlabel(r'phase difference $\varphi/\pi$'); ax.set_ylabel(r'$U/E_J$')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title(r'tilted washboard: $U=-E_J\cos\varphi-(\hbar I/2e)\varphi$', fontsize=9)
+    ax = axs[1]
+    up = np.linspace(0, 2.0, 81)
+    ii = np.linspace(0, 2.0, 400)
+    ax.plot(np.sqrt(np.clip(ii ** 2 - 1, 0, None)), ii, color=BLUE, lw=1.8, label=r'overdamped (RSJ): $V=R\sqrt{I^2-I_c^2}$')
+    for Q, col, lab in ((4.0, RED, r'underdamped, $Q=4$'),):
+        vu = []; phi = 0.0; v = 0.0
+        for i in up:
+            m, phi_, v_ = _joj_rcsj(np.array([i]), Q, phi, v)
+            vu.append(m[0]); phi, v = phi_[0], v_[0]
+        vd = []
+        for i in up[::-1]:
+            m, phi_, v_ = _joj_rcsj(np.array([i]), Q, phi, v)
+            vd.append(m[0]); phi, v = phi_[0], v_[0]
+        ax.plot(np.array(vu) / Q, up, color=col, lw=1.6, label=lab + ' (sweep up)')
+        ax.plot(np.array(vd) / Q, up[::-1], color=col, lw=1.0, ls='--')
+    ax.plot([0, 2.0], [0, 2.0], color=GREY, lw=0.8, ls=':'); ax.text(1.45, 1.3, 'ohmic $V=IR$', fontsize=7, color=GREY)
+    ax.set_xlabel(r'mean voltage $\langle V\rangle/I_cR$'); ax.set_ylabel(r'bias current $I/I_c$')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('RCSJ model: current-voltage curve (dashed: sweep down)', fontsize=9)
+    f.tight_layout()
+    save('JOJ-1-washboard')
+
+
+@fig('JOJ-2-squid')
+def joj_squid():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    fl = np.linspace(-2, 2, 400)
+    ax.plot(fl, 2 * np.abs(np.cos(np.pi * fl)), color=INK, lw=2, label='identical junctions')
+    a = 0.2
+    ax.plot(fl, 2 * np.sqrt(np.cos(np.pi * fl) ** 2 + a ** 2 * np.sin(np.pi * fl) ** 2), color=BLUE, lw=1.5, ls='--', label='20% asymmetry')
+    ax.set_xlabel(r'flux through the loop $\Phi/\Phi_0$'); ax.set_ylabel(r'SQUID critical current / $I_c$')
+    ax.legend(fontsize=7, frameon=False, loc='lower right'); ax.set_ylim(0, 2.2)
+    ax.set_title(r'DC SQUID: $I_c(\Phi)=2I_c|\cos(\pi\Phi/\Phi_0)|$', fontsize=9)
+    ax = axs[1]
+    ib = np.linspace(0, 3.0, 500)
+    Om = 1.0; a = 1.0; dt = 0.01
+    phi = np.zeros_like(ib); t = 0.0
+    nper = 300; nsteps = int(nper * 2 * np.pi / Om / dt)
+    acc = np.zeros_like(ib)
+    for k in range(nsteps):
+        dphi = ib + a * np.sin(Om * t) - np.sin(phi)
+        phi = phi + dt * dphi; t += dt
+        if k >= nsteps // 3:
+            acc += dphi
+    m = acc / (nsteps - nsteps // 3)
+    ax.plot(m / Om, ib, color=INK, lw=1.5)
+    for n in range(0, 4):
+        ax.axvline(n, color=RED, lw=0.6, ls=':')
+    ax.set_xlabel(r'mean voltage in units of $\hbar\omega/2e$'); ax.set_ylabel(r'dc bias $I/I_c$'); ax.set_xlim(-0.1, 3.3)
+    ax.set_title(r'Shapiro steps under microwaves: $V=n\,hf/2e$', fontsize=9)
+    f.tight_layout()
+    save('JOJ-2-squid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

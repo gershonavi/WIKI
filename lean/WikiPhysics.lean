@@ -126,6 +126,7 @@ import WikiPhysics.KilogramPrototype
 import WikiPhysics.QuantumInterpretations
 import WikiPhysics.InvariantPhysics
 import WikiPhysics.IrradianceRadiometry
+import WikiPhysics.JosephsonJunction
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
