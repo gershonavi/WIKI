@@ -209,7 +209,7 @@
 - [x] Linear particle accelerator
 - [x] Linearization
 - [x] Local hidden-variable theory
-- [ ] Lorentz covariance
+- [x] Lorentz covariance
 - [ ] Lorentz group
 - [ ] Luminance
 - [ ] Luminous flux
