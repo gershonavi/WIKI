@@ -8041,6 +8041,111 @@ def fsf_lindhard():
     save('FSF-4-lindhard')
 
 
+
+@fig('FOC-1-attenuation')
+def foc_attenuation():
+    lam = np.linspace(0.75, 1.70, 800)
+    ray = 0.80 / lam ** 4
+    ir = 7.81e11 * np.exp(-48.48 / lam)
+    oh = 0.45 * np.exp(-((lam - 1.383) / 0.012) ** 2) + 0.06 * np.exp(-((lam - 1.24) / 0.015) ** 2) + 0.05 * np.exp(-((lam - 0.945) / 0.012) ** 2)
+    tot = ray + ir + oh
+    f, ax = plt.subplots(figsize=(6.4, 3.4))
+    ax.semilogy(lam * 1000, ray, color=BLUE, lw=1.2, ls='--', label='Rayleigh scattering ∝ λ⁻⁴')
+    ax.semilogy(lam * 1000, ir, color=RED, lw=1.2, ls='--', label='infrared (Si–O vibration) absorption')
+    ax.semilogy(lam * 1000, tot, color=INK, lw=2, label='total (with OH⁻ water peaks)')
+    for x, name in [(850, '1st window\n850 nm'), (1310, 'O-band\n1310 nm'), (1550, 'C-band\n1550 nm')]:
+        ax.axvline(x, color=GREEN, lw=0.8, ls=':')
+        ax.text(x + 8, 4.2, name, fontsize=7, color=GREEN, va='top')
+    ax.set_ylim(0.01, 5); ax.set_xlim(750, 1700)
+    ax.set_xlabel('wavelength (nm)'); ax.set_ylabel('attenuation (dB/km)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('silica fiber: loss is lowest between Rayleigh scattering and infrared absorption', fontsize=8)
+    save('FOC-1-attenuation')
+
+
+@fig('FOC-2-budget')
+def foc_budget():
+    f, ax = plt.subplots(figsize=(6.6, 3.2))
+    x = [0.0]; P = [0.0]
+    P0 = 0.0
+    # transmitter connector
+    P0 -= 0.6; x.append(0.0); P.append(P0)
+    pos = 0.0
+    for i in range(8):
+        nxt = pos + 5.0
+        P0 -= 5.0 * 0.25; x.append(nxt); P.append(P0)
+        if i < 7:
+            P0 -= 0.1; x.append(nxt); P.append(P0)
+        pos = nxt
+    P0 -= 0.6; x.append(pos); P.append(P0)
+    ax.plot(x, P, color=BLUE, lw=2, label='optical power along the link')
+    ax.axhline(-24, color=RED, lw=1.2, ls='--', label='receiver sensitivity (−24 dBm)')
+    ax.annotate('', xy=(41.5, -24), xytext=(41.5, P0), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(42.2, (P0 - 24) / 2, 'margin\n12 dB', fontsize=7, color=GREEN, va='center')
+    ax.text(1.0, -5.5, 'connector at each end: 0.6 dB', fontsize=7, color=INK)
+    ax.text(12.0, -7.5, 'fusion splice every 5 km: 0.1 dB', fontsize=7, color=INK)
+    ax.set_xlim(-1, 47); ax.set_ylim(-27, 2)
+    ax.set_xlabel('distance from transmitter (km)'); ax.set_ylabel('power (dBm)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('loss budget: 40 km of single-mode fiber at 1550 nm (0.25 dB/km)', fontsize=8)
+    save('FOC-2-budget')
+
+
+@fig('FOC-3-latency')
+def foc_latency():
+    f, axs = plt.subplots(1, 2, figsize=(7.6, 3.0))
+    L = np.linspace(0, 5000, 200)
+    cc = 299792.458
+    for n, col, name in [(1.468, BLUE, 'solid silica core (n ≈ 1.468)'), (1.0003, ORANGE, 'hollow core (n ≈ 1.0003)')]:
+        axs[0].plot(L, 2 * L * n / cc * 1000, color=col, lw=2, label=name)
+    axs[0].set_xlabel('route length (km)'); axs[0].set_ylabel('round-trip delay (ms)')
+    axs[0].legend(fontsize=7, frameon=False)
+    axs[0].set_title('delay = 2Ln/c: about 4.9 μs per km of glass', fontsize=8)
+    dB = np.linspace(0, 20, 200)
+    axs[1].semilogy(dB, 10 ** (-dB / 10), color=INK, lw=2)
+    for d, lab in [(3, '3 dB → 1/2'), (6, '6 dB → 1/4'), (10, '10 dB → 1/10'), (20, '20 dB → 1/100')]:
+        axs[1].plot(d, 10 ** (-d / 10), 'o', color=RED, ms=4)
+        axs[1].text(d + 0.6, 10 ** (-d / 10) * 1.15, lab, fontsize=7)
+    axs[1].set_xlabel('loss (dB)'); axs[1].set_ylabel('fraction of power left')
+    axs[1].set_title('decibels: losses add, fractions multiply', fontsize=8)
+    f.tight_layout()
+    save('FOC-3-latency')
+
+
+@fig('FOC-4-guiding')
+def foc_guiding():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    ax = axs[0]
+    ax.add_patch(plt.Rectangle((0, -1), 10, 2, color='#dbe9f7'))
+    ax.add_patch(plt.Rectangle((0, 1), 10, 0.6, color='#eeeeee'))
+    ax.add_patch(plt.Rectangle((0, -1.6), 10, 0.6, color='#eeeeee'))
+    th = np.radians(20)
+    xs = [0]; ys = [-0.3]
+    y = -0.3; x = 0; d = 1
+    while x < 10:
+        dx = ((1 if d > 0 else -1) - y) / np.tan(th) * d
+        x2 = min(x + dx, 10); y2 = y + d * np.tan(th) * (x2 - x)
+        xs.append(x2); ys.append(y2); x, y, d = x2, y2, -d
+    ax.plot(xs, ys, color=RED, lw=1.5)
+    ax.plot([-2.2, 0], [-0.3 - 2.2 * np.tan(np.radians(29.6)), -0.3], color=RED, lw=1.5)
+    ax.text(5, 0.1, 'core n₁', fontsize=8, ha='center')
+    ax.text(5, 1.25, 'cladding n₂ < n₁', fontsize=7, ha='center')
+    ax.text(-2.3, 0.6, 'acceptance\nangle θₐ', fontsize=7)
+    ax.set_xlim(-2.5, 10); ax.set_ylim(-2, 2); ax.axis('off')
+    ax.set_title('total internal reflection: NA = sin θₐ = √(n₁² − n₂²)', fontsize=8)
+    ax = axs[1]
+    p = np.linspace(40, 200, 200)
+    for r, col in [(3.0, BLUE), (4.0, ORANGE), (5.0, RED)]:
+        k = 2 * np.pi / p
+        win = k ** 2 * r * 0.5 / (1 + (k * r) ** 2)
+        ax.plot(p, 100 * win, color=col, lw=2, label=f'lay radius r = {r:.0f} mm')
+    ax.set_xlabel('lay pitch p (mm)'); ax.set_ylabel('strain-free window (%)')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('loose tube, fiber free to move 0.5 mm inward', fontsize=8)
+    f.tight_layout()
+    save('FOC-4-guiding')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
