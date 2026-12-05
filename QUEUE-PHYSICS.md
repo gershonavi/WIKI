@@ -196,7 +196,7 @@
 - [x] Infinitesimal rotation matrix
 - [x] Instability
 - [x] International Prototype of the Kilogram
-- [ ] Interpretations of quantum mechanics
+- [x] Interpretations of quantum mechanics
 - [ ] Invariant (physics)
 - [ ] Irradiance
 - [ ] Josephson junction
