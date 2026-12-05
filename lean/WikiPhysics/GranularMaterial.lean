@@ -28,8 +28,7 @@ theorem janssen_balance (ρ g R μ K σ : ℝ) (hR : R ≠ 0) (hμ : μ ≠ 0) (
     (ρ * g * Real.pi * R ^ 2 - 2 * Real.pi * R * μ * K * σ) / (Real.pi * R ^ 2)
       = ρ * g - σ / (R / (2 * μ * K)) := by
   have hp := Real.pi_pos.ne'
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- `σ(z) = ρgλ(1 − e^{−z/λ})` solves `σ' = ρg − σ/λ`. -/
 theorem janssen_solution (ρg lam z : ℝ) (hl : lam ≠ 0) :
@@ -37,7 +36,7 @@ theorem janssen_solution (ρg lam z : ℝ) (hl : lam ≠ 0) :
       (ρg - ρg * lam * (1 - Real.exp (-z / lam)) / lam) z := by
   have h1 : HasDerivAt (fun z => -z / lam) (-1 / lam) z := ((hasDerivAt_id' z).neg).div_const lam
   have h2 := ((h1.exp).const_sub 1).const_mul (ρg * lam)
-  exact h2.congr_deriv (by field_simp; ring)
+  exact h2.congr_deriv (by field_simp <;> ring)
 
 /-- Wheat silo: `R = 3`, `μ = 0.4`, `K = 0.5` give `λ = 7.5 m`; `ρ = 800`, `g = 9.81`:
 `p∞ = 58 860 Pa`, against `ρg · 30 = 235 440 Pa` for a liquid. -/
@@ -75,8 +74,7 @@ theorem haff (T0 τ t : ℝ) (hτ : τ ≠ 0) (hu : 0 < 1 + t / τ) :
   have h3 := h2.const_mul T0
   refine h3.congr_deriv ?_
   have := hu.ne'
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-! ## Ulam model -/
 
@@ -101,8 +99,7 @@ theorem steady_state (m1 m2 Γ : ℝ) (hΓ : Γ ≠ 0) (h : -(Γ / 3) * m2 + 2 *
 /-- `g(λ) = 1/(1 + λT)`, `g' = −T/(1 + λT)²`: `λ g' + g = g²`. -/
 theorem laplace_fixed_point (l T : ℝ) (h : 1 + l * T ≠ 0) :
     l * (-T / (1 + l * T) ^ 2) + 1 / (1 + l * T) = (1 / (1 + l * T)) ^ 2 := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-! ## Packing -/
 
