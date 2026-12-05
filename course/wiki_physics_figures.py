@@ -10279,6 +10279,189 @@ def gem_gpb():
     save('GEM-2-gpb')
 
 
+# ---------- Gravity of Earth ----------
+_GOE_a, _GOE_b = 6378137.0, 6356752.314245
+_GOE_Ge, _GOE_Gp = 9.7803253359, 9.8321849378
+
+
+def _goe_som(p):
+    k = (_GOE_b * _GOE_Gp - _GOE_a * _GOE_Ge) / (_GOE_a * _GOE_Ge)
+    e2 = 1 - (_GOE_b / _GOE_a) ** 2
+    s = np.sin(p) ** 2
+    return _GOE_Ge * (1 + k * s) / np.sqrt(1 - e2 * s)
+
+
+def _goe_grs(p):
+    return 9.780327 * (1 + 0.0053024 * np.sin(p) ** 2 - 0.0000058 * np.sin(2 * p) ** 2)
+
+
+# (name, latitude deg, elevation m, value quoted in the English article or None)
+_GOE_CITIES = [('Anchorage', 61.22, 30, 9.826), ('Helsinki', 60.17, 15, 9.825), ('Oslo', 59.91, 20, 9.825),
+               ('London', 51.51, 20, 9.816), ('Paris', 48.86, 35, 9.809), ('Rome', 41.90, 20, 9.803),
+               ('New York', 40.71, 10, 9.802), ('Washington', 38.90, 30, 9.801), ('Denver', 39.74, 1616, 9.798),
+               ('Tokyo', 35.68, 40, 9.798), ('Tel Aviv', 32.08, 20, None), ('Jerusalem', 31.78, 754, None),
+               ('Hong Kong', 22.32, 30, 9.785), ('Mexico City', 19.43, 2240, 9.776), ('Bangkok', 13.75, 2, 9.780),
+               ('Kotagiri', 11.42, 1980, 9.817), ('Kuala Lumpur', 3.14, 60, 9.776), ('Singapore', 1.35, 15, 9.776)]
+
+
+def _goe_est(lat, h):
+    # normal gravity plus the simple Bouguer gradient (free-air 3.086e-6 minus plate 1.119e-6 per metre)
+    return _goe_grs(np.radians(abs(lat))) - 1.967e-6 * h
+
+
+@fig('GOE-1-latitude')
+def goe_latitude():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ph = np.linspace(0, 90, 361); p = np.radians(ph)
+    axs[0].plot(ph, _goe_som(p), color=INK, lw=2, label='WGS 84 (Somigliana, closed form)')
+    axs[0].plot(ph, _goe_grs(p), color=ORANGE, lw=1, ls='--', label='GRS 80 series')
+    axs[0].axhline(9.80665, color=GREY, lw=0.8, ls=':')
+    axs[0].text(2, 9.8074, r'$g_n = 9.80665$ (1901)', fontsize=8, color=GREY)
+    for nm, lat, hh, w in _GOE_CITIES:
+        if w is not None:
+            axs[0].plot(abs(lat), w, 'o', ms=3.5, color=RED, zorder=4)
+        axs[0].plot(abs(lat), _goe_est(lat, hh), 's', ms=3.5, mfc='none', color=BLUE, zorder=4)
+    for nm, dx, dy in (('Kotagiri', 3, 0.002), ('Helsinki', 3, 0.004), ('Kuala Lumpur', 4, -0.004),
+                       ('Mexico City', 6, 0.0015), ('Denver', 3, 0.004)):
+        lat, hh, w = [(x[1], x[2], x[3]) for x in _GOE_CITIES if x[0] == nm][0]
+        axs[0].annotate(nm, (abs(lat), w), (abs(lat) + dx, w + dy),
+                        fontsize=7, color=RED, arrowprops=dict(arrowstyle='-', color=RED, lw=0.5))
+    axs[0].plot([], [], 'o', ms=3.5, color=RED, label='city values quoted in en-wiki')
+    axs[0].plot([], [], 's', ms=3.5, mfc='none', color=BLUE, label='formula + Bouguer height term')
+    axs[0].set_xlabel('latitude (deg)'); axs[0].set_ylabel(r'$g$ (m/s$^2$)')
+    axs[0].set_xlim(0, 90); axs[0].legend(fontsize=7, frameon=False, loc='lower right')
+    # decomposition at sea level
+    GM, om, J2 = 3.986004418e14, 7.292115e-5, 1.08263e-3
+    a, b = _GOE_a, _GOE_b
+    rr = a * b / np.sqrt((b * np.cos(p)) ** 2 + (a * np.sin(p)) ** 2)
+    sph = GM / rr ** 2
+    cen = om ** 2 * rr * np.cos(p) ** 2
+    axs[1].plot(ph, sph - sph[0], color=BLUE, lw=1.6, label=r'$GM/r^2$: closer to the centre')
+    axs[1].plot(ph, -(cen - cen[0]), color=GREEN, lw=1.6, label=r'$-\omega^2 r\cos^2\phi$: centrifugal')
+    tot = _goe_som(p)
+    axs[1].plot(ph, tot - tot[0], color=INK, lw=2.2, label='total (WGS 84)')
+    axs[1].plot(ph, (tot - tot[0]) - (sph - sph[0]) + (cen - cen[0]), color=ORANGE, lw=1.2, ls='--',
+                label=r'rest: mass of the bulge ($J_2$)')
+    axs[1].axhline(0, color=GREY, lw=0.6)
+    axs[1].set_xlabel('latitude (deg)'); axs[1].set_ylabel(r'$g(\phi)-g(0)$ (m/s$^2$)')
+    axs[1].set_xlim(0, 90); axs[1].legend(fontsize=7, frameon=False, loc='upper left')
+    f.tight_layout()
+    save('GOE-1-latitude')
+
+
+def _goe_prem(r):
+    R = 6371.0
+    L = [(0, 1221.5, [13.0885, 0, -8.8381, 0]), (1221.5, 3480, [12.5815, -1.2638, -3.6426, -5.5281]),
+         (3480, 5701, [7.9565, -6.4761, 5.5283, -3.0807]), (5701, 5771, [5.3197, -1.4836, 0, 0]),
+         (5771, 5971, [11.2494, -8.0298, 0, 0]), (5971, 6151, [7.1089, -3.8045, 0, 0]),
+         (6151, 6346.6, [2.6910, 0.6924, 0, 0]), (6346.6, 6356, [2.9, 0, 0, 0]), (6356, 6368, [2.6, 0, 0, 0]),
+         (6368, 6371, [1.02, 0, 0, 0])]
+    rho = np.zeros_like(r)
+    for lo, hi, cc in L:
+        m = (r >= lo) & (r <= hi); x = r[m] / R
+        rho[m] = cc[0] + cc[1] * x + cc[2] * x ** 2 + cc[3] * x ** 3
+    return rho
+
+
+@fig('GOE-2-depth')
+def goe_depth():
+    G, R = 6.674e-11, 6371.0
+    r = np.linspace(0, R, 20001)
+    rho = _goe_prem(r)
+    dm = 4 * np.pi * (r * 1e3) ** 2 * rho * 1e3
+    M = np.concatenate([[0], np.cumsum(0.5 * (dm[1:] + dm[:-1]) * np.diff(r * 1e3))])
+    g = np.where(r > 0, G * M / np.maximum(r * 1e3, 1.0) ** 2, 0)
+    rbar = M[-1] / (4 / 3 * np.pi * (R * 1e3) ** 3) / 1e3
+    rho0 = 13.0885; d = 4 * (rho0 - rbar) / 3; rho1 = rho0 - d
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    axs[0].plot(r, rho, color=INK, lw=2, label='PREM')
+    axs[0].axhline(rbar, color=GREEN, lw=1.2, ls='--', label=f'uniform ({rbar:.2f} g/cm$^3$)')
+    axs[0].plot(r, rho0 - d * r / R, color=GREEN, lw=1.2, alpha=0.55, label=f'linear ({rho0:.1f} to {rho1:.2f})')
+    for x, t in ((1221.5, 'inner\ncore'), (3480, 'outer core'), (5701, 'lower\nmantle')):
+        axs[0].axvline(x, color=GREY, lw=0.5, ls=':')
+    axs[0].text(300, 2.2, 'inner\ncore', fontsize=7); axs[0].text(1900, 2.2, 'outer core', fontsize=7)
+    axs[0].text(3900, 2.2, 'mantle', fontsize=7); axs[0].text(5800, 8.5, 'crust\n& upper\nmantle', fontsize=6)
+    axs[0].set_xlabel('distance from centre (km)'); axs[0].set_ylabel(r'density (g/cm$^3$)')
+    axs[0].set_xlim(0, R); axs[0].set_ylim(0, 14); axs[0].legend(fontsize=7, frameon=False, loc='upper right')
+    axs[1].plot(r, g, color=INK, lw=2, label='PREM')
+    gs = g[-1]
+    axs[1].plot(r, gs * r / R, color=GREEN, lw=1.2, ls='--', label='uniform: $g_0\\,r/R$')
+    gl = 4 * np.pi / 3 * G * rho0 * 1e3 * r * 1e3 - np.pi * G * d * 1e3 * (r * 1e3) ** 2 / (R * 1e3)
+    axs[1].plot(r, gl, color=GREEN, lw=1.2, alpha=0.55, label='linear density')
+    i = np.argmax(g)
+    axs[1].annotate(f'{g[i]:.2f} m/s$^2$ at the\ncore-mantle boundary', (r[i], g[i]), (700, 10.9),
+                    fontsize=7, arrowprops=dict(arrowstyle='-', color=INK, lw=0.6))
+    axs[1].axvline(3480, color=GREY, lw=0.5, ls=':')
+    axs[1].set_xlabel('distance from centre (km)'); axs[1].set_ylabel(r'$g$ (m/s$^2$)')
+    axs[1].set_xlim(0, R); axs[1].set_ylim(0, 12); axs[1].legend(fontsize=7, frameon=False, loc='lower right')
+    f.tight_layout()
+    save('GOE-2-depth')
+
+
+@fig('GOE-3-altitude')
+def goe_altitude():
+    R = 6371.00877
+    h = np.linspace(0, 36000, 2000)
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4), gridspec_kw=dict(width_ratios=[1.6, 1]))
+    axs[0].plot(h, 9.80665 * (R / (R + h)) ** 2, color=INK, lw=2)
+    for hh, nm in ((400, 'ISS'), (20200, 'GPS'), (35786, 'geostationary')):
+        gg = 9.80665 * (R / (R + hh)) ** 2
+        axs[0].plot(hh, gg, 'o', color=RED, ms=4)
+        axs[0].annotate(f'{nm}: {gg:.2f} m/s$^2$ ({100 * gg / 9.80665:.1f}%)', (hh, gg),
+                        (hh + {400: 900, 20200: -9000}.get(hh, -15500), gg + {400: 0.9, 20200: 2.2}.get(hh, 1.0)), fontsize=7,
+                        arrowprops=dict(arrowstyle='-', color=RED, lw=0.5))
+    axs[0].set_xlabel('height above the surface (km)'); axs[0].set_ylabel(r'$g_h$ (m/s$^2$)')
+    axs[0].set_xlim(0, 36000); axs[0].set_ylim(0, 10.5)
+    hk = np.linspace(0, 20, 200)
+    axs[1].plot(hk, 100 * (1 - (R / (R + hk)) ** 2), color=INK, lw=2, label='exact')
+    axs[1].plot(hk, 100 * 2 * hk / R, color=ORANGE, lw=1.2, ls='--', label='$2h/R$')
+    for hh, nm in ((8.849, 'Everest'), (9.144, '30,000 ft')):
+        axs[1].plot(hh, 100 * (1 - (R / (R + hh)) ** 2), 'o', color=RED, ms=3.5)
+    axs[1].annotate('30,000 ft: 0.29%', (9.144, 100 * (1 - (R / (R + 9.144)) ** 2)), (10.5, 0.17), fontsize=7,
+                    arrowprops=dict(arrowstyle='-', color=RED, lw=0.5))
+    axs[1].set_xlabel('height (km)'); axs[1].set_ylabel('decrease of $g$ (%)')
+    axs[1].legend(fontsize=7, frameon=False, loc='upper left')
+    f.tight_layout()
+    save('GOE-3-altitude')
+
+
+@fig('GOE-4-direction')
+def goe_direction():
+    a, b = 1.0, 0.82   # exaggerated flattening
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8), gridspec_kw=dict(width_ratios=[1, 1.3]))
+    ax = axs[0]
+    t = np.linspace(0, 2 * np.pi, 400)
+    ax.plot(a * np.cos(t), b * np.sin(t), color=INK, lw=1.6)
+    ax.plot(np.cos(t), np.sin(t), color=GREY, lw=0.6, ls=':')
+    phg = np.radians(45)  # geodetic latitude
+    N = a / np.sqrt(1 - (1 - (b / a) ** 2) * np.sin(phg) ** 2)
+    P = np.array([N * np.cos(phg), N * (b / a) ** 2 * np.sin(phg)])
+    nrm = np.array([np.cos(phg), np.sin(phg)])
+    ax.plot([0, P[0]], [0, P[1]], color=BLUE, lw=1.2)
+    ax.plot([P[0] - 1.05 * nrm[0], P[0] + 0.3 * nrm[0]], [P[1] - 1.05 * nrm[1], P[1] + 0.3 * nrm[1]], color=RED, lw=1.2)
+    arrow(ax, P, P - 0.3 * nrm, c=RED, lw=2)
+    ax.plot(*P, 'o', color=INK, ms=4)
+    ax.plot([-1.2, 1.2], [0, 0], color=GREY, lw=0.6)
+    x0 = P[0] - P[1] / np.tan(phg)
+    ax.text(0.12, 0.03, r'$\phi_c$', color=BLUE, fontsize=10)
+    ax.text(x0 + 0.08, 0.03, r'$\phi$', color=RED, fontsize=10)
+    ax.text(P[0] + 0.05, P[1] + 0.02, 'plumb line', color=RED, fontsize=8)
+    ax.set_aspect('equal'); ax.set_xlim(-1.15, 1.4); ax.set_ylim(-1.0, 1.1); ax.axis('off')
+    ax.set_title('flattening exaggerated', fontsize=8)
+    A, B = _GOE_a, _GOE_b
+    ph = np.linspace(0, 90, 901)
+    pc = np.degrees(np.arctan((B / A) ** 2 * np.tan(np.radians(ph))))
+    axs[1].plot(ph, (ph - pc) * 60, color=INK, lw=2)
+    i = np.argmax(ph - pc)
+    axs[1].annotate(f'max {60 * (ph - pc)[i]:.1f}′ at {ph[i]:.0f}°', (ph[i], 60 * (ph - pc)[i]), (55, 6),
+                    fontsize=8, arrowprops=dict(arrowstyle='-', color=INK, lw=0.6))
+    axs[1].set_xlabel(r'geodetic latitude $\phi$ (deg)')
+    axs[1].set_ylabel(r'$\phi-\phi_c$ (arc minutes)')
+    axs[1].set_xlim(0, 90); axs[1].set_ylim(0, 13)
+    f.tight_layout()
+    save('GOE-4-direction')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
