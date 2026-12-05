@@ -9868,6 +9868,80 @@ def grm_packing():
     save('GRM-4-packing')
 
 
+
+# ===================================================================== Graphane
+@fig('GPN-1-structure')
+def gpn_structure():
+    d = 1.52
+    th = np.radians(109.47)
+    dp = d * np.sin(th)                 # in-plane projection of a C–C bond
+    h = d * np.cos(np.pi - th)          # height difference between the sublattices (d/3)
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.8), gridspec_kw={'width_ratios': [1.1, 1]})
+    ax = axs[0]
+    a1 = np.array([np.sqrt(3) * dp, 0]); a2 = np.array([np.sqrt(3) * dp / 2, 1.5 * dp])
+    A, B = [], []
+    for i in range(-2, 4):
+        for j in range(-2, 3):
+            o = i * a1 + j * a2
+            A.append(o); B.append(o + np.array([0, dp]))
+    A, B = np.array(A), np.array(B)
+    box = lambda P: (P[:, 0] > -0.1) & (P[:, 0] < 7.6) & (P[:, 1] > -0.1) & (P[:, 1] < 5.8)
+    A, B = A[box(A)], B[box(B)]
+    for p in A:
+        for q in B:
+            if abs(np.hypot(*(p - q)) - dp) < 1e-6:
+                ax.plot([p[0], q[0]], [p[1], q[1]], color=INK, lw=1)
+    ax.plot(A[:, 0], A[:, 1], 'o', color=RED, ms=7, label='C, H up')
+    ax.plot(B[:, 0], B[:, 1], 'o', color=BLUE, ms=7, label='C, H down')
+    ax.set_xlim(-0.5, 8); ax.set_ylim(-0.5, 6.2); ax.set_aspect('equal'); ax.axis('off')
+    ax.legend(fontsize=8, frameon=False, loc='upper center', bbox_to_anchor=(0.5, -0.02), ncol=2)
+    ax.set_title(f'chair graphane, top view: a = √3 · d · sin 109.5° = {np.sqrt(3) * dp:.2f} Å (ideal)', fontsize=8)
+    ax = axs[1]
+    xs = np.arange(0, 6) * dp * np.sqrt(3) / 2
+    zs = np.array([0, h, 0, h, 0, h])
+    ax.plot(xs, zs, '-', color=INK, lw=1.5)
+    for x, z in zip(xs, zs):
+        up = z > 0
+        hz = z + (1.09 if up else -1.09)
+        ax.plot([x, x], [z, hz], color=GREY, lw=1)
+        ax.plot(x, hz, 'o', color='white', mec=INK, ms=6)
+        ax.plot(x, z, 'o', color=RED if up else BLUE, ms=8)
+    ax.annotate('', xy=(xs[2] + 0.45, h), xytext=(xs[2] + 0.45, 0), arrowprops=dict(arrowstyle='<->', lw=0.8))
+    ax.text(xs[2] + 0.52, h / 2 - 0.05, f'{h:.2f} Å', fontsize=8, va='center')
+    ax.text(xs[2], -1.75, 'C–C 1.52 Å (sp³), C–H 1.09 Å', ha='center', fontsize=8)
+    ax.set_xlim(-0.6, xs[-1] + 0.8); ax.set_ylim(-2.0, 2.2); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('side view: buckled carbon sheet, H alternately up and down', fontsize=8)
+    save('GPN-1-structure')
+
+
+@fig('GPN-2-gap')
+def gpn_gap():
+    f, axs = plt.subplots(1, 2, figsize=(8.4, 3.2))
+    names = ['graphene', 'hydrogenated\ngraphene (2009)', 'graphane\n(DFT)', 'graphane\n(GW)']
+    lo = [0, 0, 3.5, 5.4]; hi = [0, 0.8, 3.5, 5.4]
+    for i, (l, h_) in enumerate(zip(lo, hi)):
+        if h_ > l:
+            axs[0].bar(i, h_ - l, bottom=l, color=ORANGE, width=0.6)
+        else:
+            axs[0].plot([i - 0.3, i + 0.3], [l, l], color=RED if l else INK, lw=4)
+        axs[0].text(i, h_ + 0.15, f'{l:g}' if h_ == l else f'{l:g}–{h_:g}', ha='center', fontsize=8)
+    axs[0].axhspan(1.65, 3.26, color=GREEN, alpha=0.12)
+    axs[0].text(3.45, 2.3, 'visible\nphotons', fontsize=7, color=GREEN, ha='right')
+    axs[0].set_xticks(range(4)); axs[0].set_xticklabels(names, fontsize=7)
+    axs[0].set_ylabel('band gap (eV)'); axs[0].set_ylim(0, 6.2)
+    axs[0].set_title('hydrogen opens a gap in graphene', fontsize=9)
+    labels = ['graphane (CH)ₙ', 'DOE 2025\nonboard target', 'liquid H₂\n(tank excluded)']
+    vals = [100 * 1.008 / (12.011 + 1.008), 5.5, 100]
+    axs[1].bar(labels[:2], vals[:2], color=[BLUE, GREY])
+    for i, v in enumerate(vals[:2]):
+        axs[1].text(i, v + 0.2, f'{v:.2f} wt%', ha='center', fontsize=8)
+    axs[1].set_ylabel('hydrogen mass fraction (%)'); axs[1].set_ylim(0, 9.5)
+    axs[1].set_title('hydrogen storage capacity', fontsize=9)
+    axs[1].tick_params(axis='x', labelsize=8)
+    f.tight_layout()
+    save('GPN-2-gap')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
