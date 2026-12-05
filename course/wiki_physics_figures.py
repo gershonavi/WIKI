@@ -9620,6 +9620,113 @@ def gsv_gpr():
     save('GSV-3-gpr')
 
 
+
+# ===================================================================== Gradient-index optics
+def _ray_trace(n, grad, r0, d0, ds, steps, stop=None):
+    """Integrate d/ds(n dr/ds) = grad n with r, p = n dr/ds (2-D)."""
+    r = np.array(r0, float); p = n(r) * np.array(d0, float) / np.linalg.norm(d0)
+    out = [r.copy()]
+    f = lambda r, p: (p / n(r), grad(r))
+    for _ in range(steps):
+        k1 = f(r, p); k2 = f(r + ds / 2 * k1[0], p + ds / 2 * k1[1])
+        k3 = f(r + ds / 2 * k2[0], p + ds / 2 * k2[1]); k4 = f(r + ds * k3[0], p + ds * k3[1])
+        r = r + ds / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+        p = p + ds / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+        out.append(r.copy())
+        if stop is not None and stop(r): break
+    return np.array(out)
+
+
+@fig('GRN-1-rod')
+def grn_rod():
+    n0, A = 1.6, 0.25                          # mm^-2; pitch 2π/√A = 12.6 mm
+    a = 1.0                                    # rod radius, mm
+    P = 2 * np.pi / np.sqrt(A)
+    n = lambda r: n0 * (1 - A * r[1] ** 2 / 2)
+    g = lambda r: np.array([0.0, -n0 * A * r[1]])
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.0), gridspec_kw={'width_ratios': [3, 1]})
+    ax = axs[0]
+    ax.add_patch(Rectangle((0, -a), P, 2 * a, fc='#dbe9f6', ec=INK, lw=0.8))
+    for y0 in np.linspace(-0.7, 0.7, 7):
+        ray = _ray_trace(n, g, [0, y0], [1, 0], 0.02, int(P / 0.02))
+        ax.plot(ray[:, 0], ray[:, 1], color=RED, lw=0.9)
+    ray = _ray_trace(n, g, [0, 0], [1, 0.25], 0.02, int(P / 0.02))
+    ax.plot(ray[:, 0], ray[:, 1], color=GREEN, lw=1.2)
+    for k, lab in [(0.25, 'P/4: focus'), (0.5, 'P/2: inverted'), (1.0, 'P: erect')]:
+        ax.axvline(k * P, color=GREY, ls=':', lw=0.8); ax.text(k * P, 1.12, lab, ha='center', fontsize=7)
+    ax.set_xlim(-0.3, P + 0.3); ax.set_ylim(-1.3, 1.35); ax.set_xlabel('z (mm)'); ax.set_ylabel('r (mm)')
+    ax.set_title(f'parabolic GRIN rod: rays r(z) = r₀ cos(√A z) + …,  pitch P = 2π/√A = {P:.1f} mm', fontsize=8)
+    rr = np.linspace(-a, a, 100)
+    axs[1].plot(n0 * (1 - A * rr ** 2 / 2), rr, color=BLUE, lw=2)
+    axs[1].set_xlabel('n(r)'); axs[1].set_yticks([]); axs[1].set_title('index profile', fontsize=8)
+    f.tight_layout()
+    save('GRN-1-rod')
+
+
+@fig('GRN-2-mirage')
+def grn_mirage():
+    # air index n = 1 + 2.93e-4 * (273.15 / T); hot road: T falls from 50 °C to 30 °C in the bottom metre
+    def T(h): return 303.15 + 20.0 * np.exp(-h / 0.25)
+    def n_of(h): return 1 + 2.93e-4 * 273.15 / T(h)
+    def dn(h): return 2.93e-4 * 273.15 / T(h) ** 2 * 20.0 / 0.25 * np.exp(-h / 0.25)
+    n = lambda r: n_of(r[1]); g = lambda r: np.array([0.0, dn(r[1])])
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.2), gridspec_kw={'width_ratios': [3, 1]})
+    ax = axs[0]
+    eye = np.array([0.0, 1.6])
+    for ang in np.radians(np.linspace(-0.55, -0.12, 8)):
+        ray = _ray_trace(n, g, eye, [np.cos(ang), np.sin(ang)], 1.0, 900, stop=lambda r: r[1] < 0 or r[1] > 4)
+        ax.plot(ray[:, 0], ray[:, 1], color=RED if ray[-1, 1] > 0 else GREY, lw=0.9)
+    ax.axhline(0, color=INK, lw=2)
+    ax.plot(*eye, 'o', color=INK)
+    ax.text(5, 2.0, 'observer looks slightly down …', fontsize=8)
+    ax.text(330, 2.8, '… and sees light from the sky (red)', fontsize=8, color=RED)
+    ax.set_xlim(0, 900); ax.set_ylim(-0.2, 4); ax.set_xlabel('distance (m)'); ax.set_ylabel('height (m)')
+    ax.set_title('road mirage: rays curve upward in the hot, low-index layer (note the different scales)', fontsize=8)
+    h = np.linspace(0, 1.5, 100)
+    axs[1].plot((n_of(h) - 1) * 1e6, h, color=BLUE, lw=2)
+    axs[1].set_xlabel('(n − 1) × 10⁶'); axs[1].set_ylabel('height (m)'); axs[1].set_title('index profile', fontsize=8)
+    f.tight_layout()
+    save('GRN-2-mirage')
+
+
+@fig('GRN-3-fiber')
+def grn_fiber():
+    n1, Delta, L = 1.48, 0.01, 1000.0
+    c0 = 299792458.0
+    th = np.linspace(0, np.arccos(1 - Delta), 200)          # ray angle in the core up to the critical angle
+    x = (th / th[-1]) ** 2                                  # ≈ (mode number / number of modes)²
+    t_step = L * n1 / c0 * (1 / np.cos(th) - 1) * 1e9
+    t_par = L * n1 / c0 * Delta ** 2 / 2 * x * 1e12          # Gloge–Marcatili, α = 2
+    f, axs = plt.subplots(1, 2, figsize=(8.6, 3.2))
+    axs[0].plot(np.degrees(th), t_step, color=RED, lw=2, label='step index: up to L n₁Δ/c ≈ 49 ns')
+    axs[0].plot(np.degrees(th), t_par / 1e3, color=BLUE, lw=2, label='parabolic: almost flat (≤ 0.25 ns)')
+    axs[0].set_xlabel('ray angle inside the core (°)'); axs[0].set_ylabel('extra delay over 1 km (ns)')
+    axs[0].legend(fontsize=7, frameon=False); axs[0].set_title('n₁ = 1.48, Δ = 1 %', fontsize=9)
+    axs[1].plot(x, t_par, color=BLUE, lw=2, label='α = 2: up to L n₁Δ²/2c ≈ 247 ps')
+    axs[1].axhline(L * n1 * Delta ** 2 / (8 * c0) * 1e12, color=GREEN, ls='--', lw=1.2,
+                   label='optimal α ≈ 2 − 12Δ/5: L n₁Δ²/8c ≈ 62 ps')
+    axs[1].set_xlabel('(mode number / number of modes)²'); axs[1].set_ylabel('extra delay over 1 km (ps)')
+    axs[1].legend(fontsize=7, frameon=False); axs[1].set_title('graded index, zoomed ×1000', fontsize=9)
+    f.tight_layout()
+    save('GRN-3-fiber')
+
+
+@fig('GRN-4-luneburg')
+def grn_luneburg():
+    n = lambda r: np.sqrt(2 - min(r @ r, 1.0)) if r @ r < 1 else 1.0
+    g = lambda r: -r / n(r) if r @ r < 1 else np.zeros(2)
+    f, ax = plt.subplots(figsize=(4.6, 3.6))
+    ax.add_patch(Circle((0, 0), 1, fc='#dbe9f6', ec=INK))
+    for y0 in np.linspace(-0.9, 0.9, 9):
+        x0 = -np.sqrt(1 - y0 ** 2)
+        ray = _ray_trace(n, g, [x0, y0], [1, 0], 0.004, 3000, stop=lambda r: r @ r > 1.0001 and r[0] > 0)
+        ax.plot(np.r_[-1.6, ray[:, 0]], np.r_[y0, ray[:, 1]], color=RED, lw=0.9)
+    ax.plot(1, 0, 'o', color=INK, ms=4)
+    ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-1.65, 1.2)
+    ax.set_title('Luneburg lens, n(r) = √(2 − r²): parallel rays meet on the far surface', fontsize=8)
+    save('GRN-4-luneburg')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
