@@ -15160,6 +15160,109 @@ def npd_soliton():
     save('NPD-3-soliton')
 
 
+
+def _fcb_paths(nsteps):
+    import itertools
+    out = []
+    for seq in itertools.product('RL', repeat=nsteps):
+        prev, turns, x, pts = 'R', 0, 0, [(0, 0)]
+        for k, d in enumerate(seq):
+            turns += d != prev; prev = d
+            x += 1 if d == 'R' else -1
+            pts.append((x, k + 1))
+        out.append((seq, turns, pts))
+    return out
+
+
+@fig('FCB-1-paths')
+def fcb_paths():
+    paths = [p for p in _fcb_paths(4) if p[2][-1][0] == 0]
+    f, axs = plt.subplots(1, len(paths), figsize=(11.0, 3.4))
+    cols = {0: GREY, 1: BLUE, 2: GREEN, 3: ORANGE, 4: RED}
+    for ax, (seq, turns, pts) in zip(axs, paths):
+        for i in range(-4, 5):
+            for j in range(0, 5):
+                if (i + j) % 2 == 0:
+                    ax.add_patch(Rectangle((i - 0.5, j - 0.5), 1, 1, color=GREY, alpha=0.18))
+        xs, ts = zip(*pts)
+        ax.plot(xs, ts, '-o', color=cols[turns], lw=2.2, ms=3)
+        for k in range(1, 5):
+            if k < 4 and seq[k] != seq[k - 1] or (k == 1 and seq[0] != 'R'):
+                pass
+        ax.annotate('', xy=(0.5, -0.3), xytext=(0, -0.3), arrowprops=dict(arrowstyle='->', color=INK))
+        ax.set_xlim(-3.5, 3.5); ax.set_ylim(-0.6, 4.5); ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(''.join(seq) + '\n%d turn%s: $a^{%d}$' % (turns, '' if turns == 1 else 's', turns), fontsize=8)
+    f.suptitle(r'all 4-step paths from x = 0 back to x = 0, starting with direction R (time upward); amplitude $a$ per turn, $a=-i\epsilon mc^2/\hbar$', fontsize=9)
+    f.tight_layout()
+    save('FCB-1-paths')
+
+
+@fig('FCB-2-propagator')
+def fcb_propagator():
+    from scipy.special import j0, j1
+    em, T = 0.01, 10.0
+    eps = em; N = int(T / eps)
+    M = 2 * N + 3; R = np.zeros(M, complex); L = np.zeros(M, complex); c = N + 1; R[c] = 1; a = -1j * em
+    for _ in range(N):
+        R2 = np.zeros(M, complex); L2 = np.zeros(M, complex)
+        R2[1:] = R[:-1] + a * L[:-1]; L2[:-1] = L[1:] + a * R[1:]; R, L = R2, L2
+    n = np.arange(M) - c; x = n * eps
+    sel = (n + N) % 2 == 0
+    growth = (1 + em ** 2) ** (N / 2)
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.8))
+    xx = np.linspace(-T + 1e-6, T - 1e-6, 2000); z = np.sqrt(T ** 2 - xx ** 2)
+    axs[0].plot(x[sel], (L[sel] / (2 * eps) / growth).imag, '.', ms=2, color=BLUE, label='checkerboard sum (÷ growth factor)')
+    axs[0].plot(xx, -0.5 * j0(z), color=RED, lw=1.2, label=r'continuum: $-\frac{m}{2}J_0(m\sqrt{t^2-x^2})$')
+    axs[0].set_title(r'Im $K_{LR}$: turned an odd number of times', fontsize=9)
+    axs[1].plot(x[sel], (R[sel] / (2 * eps) / growth).real, '.', ms=2, color=BLUE, label='checkerboard sum (÷ growth factor)')
+    axs[1].plot(xx, -0.5 * np.sqrt((T + xx) / (T - xx)) * j1(z), color=RED, lw=1.2, label=r'continuum: $-\frac{m}{2}\sqrt{\frac{t+x}{t-x}}J_1$')
+    axs[1].set_ylim(-1.2, 0.6)
+    axs[1].set_title(r'Re $K_{RR}$: turned an even number of times', fontsize=9)
+    for ax in axs:
+        ax.set_xlabel(r'$x$ (units of $\hbar/mc$)'); ax.legend(fontsize=7.5, frameon=False, loc='lower left')
+    f.suptitle(r'propagator at $t=10\,\hbar/mc^2$ from a checkerboard with $\epsilon=0.01\,\hbar/mc^2$ (1000 steps), and the Dirac continuum limit', fontsize=9)
+    f.tight_layout()
+    save('FCB-2-propagator')
+
+
+@fig('FCB-3-dispersion')
+def fcb_dispersion():
+    f, ax = plt.subplots(figsize=(7.2, 3.8))
+    p = np.linspace(-3, 3, 400)
+    for em, col in ((0.5, ORANGE), (0.2, GREEN), (0.05, BLUE)):
+        eps = em
+        c = np.cos(p * eps)
+        lam = c + 1j * np.sqrt(np.sin(p * eps) ** 2 + em ** 2)
+        ax.plot(p, np.angle(lam) / eps, color=col, lw=1.6, label=r'checkerboard, $\epsilon m=%g$' % em)
+    ax.plot(p, np.sqrt(p ** 2 + 1), color=RED, ls='--', lw=1.5, label=r'Dirac: $E=\sqrt{p^2+m^2}$')
+    ax.plot(p, np.abs(p), color=GREY, ls=':', lw=1.2, label=r'massless: $E=|p|$')
+    ax.set_xlabel(r'momentum $p$ (units of $mc$)'); ax.set_ylabel(r'energy (units of $mc^2$)')
+    ax.legend(fontsize=8, frameon=False, loc='upper center')
+    ax.set_title('the eigenvalues of the one-step transfer matrix give the relativistic energy–momentum relation', fontsize=9)
+    f.tight_layout()
+    save('FCB-3-dispersion')
+
+
+@fig('FCB-4-zitter')
+def fcb_zitter():
+    f, ax = plt.subplots(figsize=(7.2, 3.4))
+    em = 0.1; N = 80
+    R, L = 1.0 + 0j, 0j
+    tr, pr = [0], [1.0]
+    for s in range(N):
+        R, L = R + (-1j * em) * L, L + (-1j * em) * R
+        n2 = abs(R) ** 2 + abs(L) ** 2
+        tr.append((s + 1) * em); pr.append(abs(R) ** 2 / n2)
+    t = np.linspace(0, N * em, 400)
+    ax.plot(t, np.cos(t) ** 2, color=RED, lw=2, label=r'continuum: $P_R=\cos^2(mc^2t/\hbar)$')
+    ax.plot(tr, pr, 'o', ms=3, color=BLUE, label=r'checkerboard, $\epsilon m=0.1$')
+    ax.set_xlabel(r'time (units of $\hbar/mc^2$)'); ax.set_ylabel('probability of moving right')
+    ax.legend(fontsize=8, frameon=False, loc='lower right'); ax.set_ylim(-0.05, 1.25)
+    ax.set_title('a particle at rest keeps flipping its direction of motion (zitterbewegung) at rate mc²/ħ', fontsize=9)
+    f.tight_layout()
+    save('FCB-4-zitter')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
