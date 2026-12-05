@@ -106,7 +106,7 @@
 - [x] Contact mechanics
 - [x] Cosmic variance
 - [x] Cosmological principle
-- [ ] Cosmos
+- [x] Cosmos
 - [ ] Coulomb scattering
 - [ ] Cowan–Reines neutrino experiment
 - [ ] Crystallization
