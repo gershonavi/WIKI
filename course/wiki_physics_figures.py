@@ -3962,6 +3962,43 @@ def cuf_strength():
     save('CUF-3-strength')
 
 
+# ===================================================================== Closed system
+@fig('CLS-1-types')
+def cls_types():
+    f, axs = plt.subplots(1, 3, figsize=(7.0, 2.6))
+    specs = [('open system', True, True), ('closed system', False, True), ('isolated system', False, False)]
+    for ax, (title, mass, energy) in zip(axs, specs):
+        ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-2, 2); ax.set_ylim(-1.7, 1.7)
+        ax.add_patch(Rectangle((-0.8, -0.8), 1.6, 1.6, fc='#eef3f8', ec=INK, lw=2 if not energy else 1.5,
+                               ls='-' if mass is False else '--'))
+        if mass:
+            ax.annotate('', xy=(-0.85, 0.4), xytext=(-1.8, 0.4), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+            ax.text(-1.9, 0.6, 'matter', fontsize=7.5, color=GREEN)
+        if energy:
+            ax.annotate('', xy=(1.8, 0.4), xytext=(0.85, 0.4), arrowprops=dict(arrowstyle='<->', color=RED, lw=2))
+            ax.text(1.0, 0.6, 'heat', fontsize=7.5, color=RED)
+            ax.annotate('', xy=(1.8, -0.4), xytext=(0.85, -0.4), arrowprops=dict(arrowstyle='<->', color=ORANGE, lw=2))
+            ax.text(1.0, -0.75, 'work', fontsize=7.5, color=ORANGE)
+        ax.set_title(title, fontsize=9)
+    save('CLS-1-types')
+
+
+@fig('CLS-2-isothermal')
+def cls_iso():
+    R, T, n = 8.314, 300, 1
+    V = np.linspace(0.012, 0.05, 300)
+    P = n * R * T / V
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(V * 1000, P / 1000, color=BLUE, lw=2)
+    m = (V >= 0.0249) & (V <= 0.0499)
+    ax.fill_between(V[m] * 1000, P[m] / 1000, color=BLUE, alpha=0.2)
+    ax.text(31, 40, r'$W = nRT\ln(V_2/V_1)$' + '\n≈ 1.73 kJ', fontsize=9)
+    ax.set_xlabel('volume (litres)')
+    ax.set_ylabel('pressure (kPa)')
+    ax.set_title('1 mol of ideal gas in a sealed cylinder, 300 K: volume doubles', fontsize=8.5)
+    save('CLS-2-isothermal')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

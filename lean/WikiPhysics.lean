@@ -30,6 +30,7 @@ import WikiPhysics.CelestialMechanics
 import WikiPhysics.ChiralMedia
 import WikiPhysics.Chirality
 import WikiPhysics.ClassicalLimit
+import WikiPhysics.ClosedSystem
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
