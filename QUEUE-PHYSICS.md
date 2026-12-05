@@ -147,7 +147,7 @@
 - [x] Environmental impact of wind power
 - [x] Equations for a falling body
 - [x] Equilibrium thermodynamics
-- [ ] Equipotential
+- [x] Equipotential
 - [ ] Exothermic process
 - [ ] Fermi level
 - [ ] Fermi surface
