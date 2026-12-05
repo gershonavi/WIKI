@@ -141,7 +141,7 @@
 - [x] Entropy (classical thermodynamics)
 - [x] Entropy (energy dispersal)
 - [x] Entropy (order and disorder)
-- [ ] Entropy (statistical thermodynamics)
+- [x] Entropy (statistical thermodynamics)
 - [ ] Entropy as an arrow of time
 - [ ] Entropy of mixing
 - [ ] Environmental impact of wind power
