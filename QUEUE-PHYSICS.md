@@ -96,7 +96,7 @@
 - [x] Celestial mechanics
 - [x] Chiral media
 - [x] Chirality
-- [ ] Classical limit
+- [x] Classical limit
 - [ ] Classical unified field theories
 - [ ] Closed system
 - [ ] Cockcroft–Walton generator
