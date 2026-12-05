@@ -16212,6 +16212,77 @@ def orb_kepler():
     save('ORB-3-kepler')
 
 
+
+@fig('OLR-1-spectra')
+def olr_spectra():
+    h, c, k = 6.62607015e-34, 2.99792458e8, 1.380649e-23
+    lam = np.logspace(-7, -3.7, 600)
+    def B(T):
+        return 2 * h * c ** 2 / lam ** 5 / np.expm1(h * c / (lam * k * T))
+    f, ax = plt.subplots(figsize=(7.6, 3.5))
+    sun = B(5772) * np.pi * (6.957e8 / 1.496e11) ** 2 * (1 - 0.29) / 4
+    earth = B(255) * np.pi
+    ax.fill_between(lam * 1e6, lam * sun / np.max(lam * sun), color=ORANGE, alpha=0.5, label='sunlight (5772 K)')
+    ax.fill_between(lam * 1e6, lam * earth / np.max(lam * earth), color=RED, alpha=0.4, label='Earth (255 K)')
+    ax.axvline(4, color=INK, ls='--'); ax.text(4.3, 0.9, '4 µm', fontsize=9)
+    ax.set_xscale('log'); ax.set_xlim(0.1, 200)
+    ax.set_xlabel('wavelength (µm)'); ax.set_ylabel('normalised spectral flux per log λ')
+    ax.text(0.65, 1.03, 'peak ≈ 0.65 µm (per log λ)', ha='center', fontsize=8); ax.text(15, 1.03, 'peak ≈ 15 µm (per log λ)', ha='center', fontsize=8)
+    ax.set_ylim(0, 1.12); ax.legend(fontsize=8, loc='center right')
+    ax.set_title('shortwave in, longwave out: under 1% overlap beyond 4 µm', fontsize=9)
+    f.tight_layout()
+    save('OLR-1-spectra')
+
+
+@fig('OLR-2-olrspec')
+def olr_spec():
+    h, c, k = 6.62607015e-34, 2.99792458e8, 1.380649e-23
+    nu = np.linspace(100, 2000, 1500)
+    def Bn(T):
+        nn = nu * 100
+        return 2 * h * c ** 2 * nn ** 3 / np.expm1(h * c * nn / (k * T)) * 100 * np.pi * 1e3
+    Te = np.full_like(nu, 288.0)
+    Te = np.where(nu < 550, 260 - 0 * nu, Te)
+    co2 = np.exp(-((nu - 667) / 55) ** 2)
+    Te = np.where((nu > 550) & (nu < 800), 288 - (288 - 220) * np.clip(co2 * 1.4, 0, 1), Te)
+    Te = np.where((nu > 1000) & (nu < 1070), 255, Te)
+    Te = np.where(nu > 1300, 258, Te)
+    olr = Bn(Te)
+    f, ax = plt.subplots(figsize=(7.8, 3.6))
+    ax.plot(nu, Bn(288), color=GREY, lw=1.5, label='blackbody 288 K (surface)')
+    ax.plot(nu, Bn(220), color=BLUE, lw=1.2, ls='--', label='blackbody 220 K (tropopause)')
+    ax.fill_between(nu, 0, olr, color=RED, alpha=0.35, label='outgoing (schematic)')
+    ax.fill_between(nu, olr, Bn(288), color=ORANGE, alpha=0.25, label='greenhouse effect')
+    mx = np.max(Bn(288))
+    ax.text(667, 0.08 * mx, r'CO$_2$ 15 µm', ha='center', fontsize=8); ax.text(1035, 0.45 * mx, r'O$_3$', ha='center', fontsize=8)
+    ax.text(900, 0.4 * mx, 'window\n8–12 µm', ha='center', fontsize=8); ax.text(300, 0.3 * mx, r'H$_2$O rotation', ha='center', fontsize=8)
+    ax.text(1600, 0.1 * mx, r'H$_2$O 6.3 µm', ha='center', fontsize=8)
+    ax.set_xlabel(r'wavenumber (cm$^{-1}$)'); ax.set_ylabel(r'flux density (mW m$^{-2}$ per cm$^{-1}$)')
+    ax.legend(fontsize=7.5); ax.set_xlim(100, 2000); ax.set_ylim(0, 1.15 * np.max(Bn(288)))
+    ax.set_title('clear-sky outgoing longwave spectrum (schematic emission temperatures)', fontsize=9)
+    f.tight_layout()
+    save('OLR-2-olrspec')
+
+
+@fig('OLR-3-models')
+def olr_models():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    eps = np.linspace(0, 1, 200); Te = 255.5
+    a1.plot(eps, Te * (2 / (2 - eps)) ** 0.25, color=BLUE, lw=2)
+    a1.axhline(288, color=RED, ls='--'); a1.text(0.02, 289.5, 'observed mean 288 K', fontsize=8, color=RED)
+    a1.plot(0.771, 288, 'o', color=RED); a1.annotate('ε = 0.77', (0.771, 288), xytext=(0.5, 296), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('long-wave emissivity of the atmosphere layer ε'); a1.set_ylabel('surface temperature (K)')
+    a1.set_title(r'one-layer model: $T_s=T_e\,[2/(2-\varepsilon)]^{1/4}$', fontsize=9)
+    z = np.linspace(0, 12, 100); T = 288 - 6.5 * z
+    a2.plot(T, z, color=INK, lw=2, label='troposphere, lapse rate 6.5 K/km')
+    a2.axhline(5.08, color=BLUE, ls='--'); a2.text(222, 5.25, 'mean emission level 5.1 km (255 K)', fontsize=8, color=BLUE)
+    a2.axhline(5.08 + 0.15, color=RED, ls=':'); a2.text(222, 3.9, r'after 2×CO$_2$: +150 m, 1 K colder', fontsize=8, color=RED)
+    a2.set_xlabel('temperature (K)'); a2.set_ylabel('altitude (km)'); a2.legend(fontsize=7.5, loc='upper right')
+    a2.set_title('why "saturation" does not stop the greenhouse effect', fontsize=9)
+    f.tight_layout()
+    save('OLR-3-models')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
