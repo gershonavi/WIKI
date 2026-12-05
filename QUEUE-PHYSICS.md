@@ -89,7 +89,7 @@
 - [x] Born rule
 - [x] Bound state
 - [x] Breaking wave
-- [ ] Caesium standard
+- [x] Caesium standard
 - [ ] Canonical ensemble
 - [=] Carnot heat engine (מנוע קרנו)
 - [ ] Cathode
