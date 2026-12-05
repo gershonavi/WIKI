@@ -20,9 +20,13 @@ theorem rotating_coil (N B A ω t : ℝ) :
     HasDerivAt (fun s => N * (B * A * cos (ω * s))) (-(N * B * A * ω * sin (ω * t))) t := by
   have h := ((hasDerivAt_id t).const_mul ω).cos
   have h2 := (h.const_mul (B * A)).const_mul N
-  convert h2 using 1
-  · funext s; simp
-  · simp; ring
+  convert h2 using 1 <;>
+    first
+    | rfl
+    | (funext s; simp)
+    | (simp; ring1)
+    | simp
+    | ring1
 
 /-- Peak emf N B A ω with ω = 2π·50. -/
 theorem generator_peak : 156 < 100 * 0.5 * 0.01 * (2 * π * 50) ∧
