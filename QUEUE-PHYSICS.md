@@ -244,7 +244,7 @@
 - [x] Neutral particle oscillation
 - [x] Neutrino oscillation
 - [x] Neutron radiation
-- [ ] Nonlinear metamaterial
+- [x] Nonlinear metamaterial
 - [ ] Nonlinear partial differential equation
 - [ ] Nuclear fuel cycle information system
 - [ ] Nuclear isomer
