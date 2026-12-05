@@ -12161,6 +12161,66 @@ def inv_michelson():
     f.tight_layout()
     save('INV-2-michelson')
 
+@fig('IRR-1-geometry')
+def irr_geometry():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    lat = np.radians(31.8)
+    h = np.linspace(-6, 6, 400)
+    for dec, col, lab in ((np.radians(23.44), RED, 'June 21'), (0.0, INK, 'equinox'), (np.radians(-23.44), BLUE, 'Dec 21')):
+        cz = np.sin(lat) * np.sin(dec) + np.cos(lat) * np.cos(dec) * np.cos(np.radians(15 * h))
+        cz = np.clip(cz, 0, None)
+        am = np.where(cz > 0.02, 1 / np.maximum(cz, 0.02), np.inf)
+        dni = np.where(cz > 0.02, 1353 * 0.7 ** (am ** 0.678), 0)
+        ax.plot(h + 12, 1.1 * dni * cz, color=col, lw=1.8, label=f'{lab}: {np.trapezoid(1.1 * dni * cz, h) / 1000:.1f} kWh/m$^2$')
+    ax.set_xlim(5, 19); ax.set_ylim(0, 1100)
+    ax.set_xlabel('solar time (h)'); ax.set_ylabel(r'horizontal irradiance (W/m$^2$)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title(r'clear sky at 31.8$^\circ$N (Jerusalem), simple model', fontsize=9)
+    ax = axs[1]
+    a = np.linspace(0, 90, 200)
+    ax.plot(a, np.cos(np.radians(a)), color=INK, lw=2, label=r'$E_e=E_\perp\cos\alpha$')
+    r = np.linspace(1, 3, 200)
+    ax2 = ax.twiny()
+    ax2.plot(r, 1 / r ** 2, color=RED, lw=2, ls='--')
+    ax2.set_xlabel('distance from a point source ($r/r_0$)', color=RED, fontsize=8)
+    ax2.tick_params(axis='x', colors=RED)
+    ax.text(5, 0.12, r'red: $E\propto1/r^2$; at $\sqrt{2}\,r_0$ it halves', color=RED, fontsize=8)
+    ax.set_xlabel(r'angle between beam and surface normal $\alpha$ (degrees)'); ax.set_ylabel(r'$E_e/E_\perp$')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_ylim(0, 1.05)
+    f.tight_layout()
+    save('IRR-1-geometry')
+
+
+@fig('IRR-2-spectral')
+def irr_spectral():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    h_, c_, k_ = 6.62607015e-34, 299792458.0, 1.380649e-23
+    T = 5772.0
+    scale = (6.957e8 / 1.495978707e11) ** 2 * np.pi
+    lam = np.linspace(100e-9, 3000e-9, 2000)
+    El = scale * 2 * h_ * c_ ** 2 / lam ** 5 / np.expm1(h_ * c_ / (lam * k_ * T)) * 1e-9
+    ax = axs[0]
+    ax.plot(lam * 1e9, El, color=INK, lw=2)
+    i = np.argmax(El); ax.plot(lam[i] * 1e9, El[i], 'o', color=RED)
+    ax.text(lam[i] * 1e9 + 60, El[i], f'peak {lam[i] * 1e9:.0f} nm', fontsize=8, color=RED)
+    ax.axvspan(380, 750, color=ORANGE, alpha=0.12)
+    ax.set_xlabel('wavelength (nm)'); ax.set_ylabel(r'$E_{e,\lambda}$ (W m$^{-2}$ nm$^{-1}$)')
+    lw = np.logspace(-7.5, -3, 20000)
+    tot = np.trapezoid(scale * 2 * h_ * c_ ** 2 / lw ** 5 / np.expm1(h_ * c_ / (lw * k_ * T)), lw)
+    ax.set_title(f'5772 K black body at 1 au: total {tot:.0f} W/m$^2$', fontsize=9)
+    ax = axs[1]
+    nu = np.linspace(1e13, 3e15, 3000)
+    En = scale * 2 * h_ * nu ** 3 / c_ ** 2 / np.expm1(h_ * nu / (k_ * T)) * 1e12
+    ax.plot(nu / 1e12, En, color=INK, lw=2)
+    j = np.argmax(En); ax.plot(nu[j] / 1e12, En[j], 'o', color=RED)
+    ax.text(nu[j] / 1e12 + 60, En[j], f'peak {nu[j] / 1e12:.0f} THz = {c_ / nu[j] * 1e9:.0f} nm', fontsize=8, color=RED)
+    ax.set_xlabel('frequency (THz)'); ax.set_ylabel(r'$E_{e,\nu}$ (W m$^{-2}$ THz$^{-1}$)')
+    ax.set_title('same spectrum per unit frequency: the peak moves', fontsize=9)
+    f.tight_layout()
+    save('IRR-2-spectral')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

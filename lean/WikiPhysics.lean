@@ -125,6 +125,7 @@ import WikiPhysics.Instability
 import WikiPhysics.KilogramPrototype
 import WikiPhysics.QuantumInterpretations
 import WikiPhysics.InvariantPhysics
+import WikiPhysics.IrradianceRadiometry
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
