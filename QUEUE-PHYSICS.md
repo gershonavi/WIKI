@@ -211,7 +211,7 @@
 - [x] Local hidden-variable theory
 - [x] Lorentz covariance
 - [x] Lorentz group
-- [ ] Luminance
+- [x] Luminance
 - [ ] Luminous flux
 - [ ] Luminous intensity
 - [ ] Macroscopic scale
