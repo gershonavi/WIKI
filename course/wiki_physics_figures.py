@@ -14092,6 +14092,99 @@ def msm_higgs():
     save('MSM-3-higgs')
 
 
+
+@fig('MNK-1-lightcone')
+def mnk_lightcone():
+    f, ax = plt.subplots(figsize=(6.2, 6.0))
+    L = 3
+    ax.fill_between([-L, 0, L], [L, 0, L], [L, L, L], color=BLUE, alpha=0.12)
+    ax.fill_between([-L, 0, L], [-L, 0, -L], [-L, -L, -L], color=RED, alpha=0.12)
+    ax.plot([-L, L], [-L, L], color=ORANGE, lw=2); ax.plot([-L, L], [L, -L], color=ORANGE, lw=2)
+    ax.text(0, 2.5, 'absolute future\n(timelike, t > 0)', ha='center', fontsize=8, color=BLUE)
+    ax.text(0, -2.6, 'absolute past', ha='center', fontsize=8, color=RED)
+    ax.text(2.0, 0.15, 'elsewhere\n(spacelike)', ha='center', fontsize=8)
+    ax.text(-2.0, 0.15, 'elsewhere', ha='center', fontsize=8)
+    ax.text(2.25, 2.7, 'light cone', fontsize=8, color=ORANGE, rotation=45)
+    u = np.linspace(-1.8, 1.8, 200)
+    for k in (1, 2):
+        ax.plot(k * np.sinh(u), k * np.cosh(u), color=BLUE, lw=0.9, ls='--')
+        ax.plot(k * np.cosh(u), k * np.sinh(u), color=GREY, lw=0.9, ls='--')
+    ax.text(0.08, 1.05, r'$t^2-x^2=1$', fontsize=8, color=BLUE)
+    v = 0.5
+    ax.plot([-L * v, L * v], [-L, L], color=GREEN, lw=1.6); ax.plot([-L, L], [-L * v, L * v], color=GREEN, lw=1.6)
+    ax.text(L * v + 0.05, L - 0.2, "t' (v = 0.5c)", fontsize=8, color=GREEN)
+    ax.text(L - 0.45, L * v - 0.35, "x'", fontsize=9, color=GREEN)
+    g = 1 / np.sqrt(1 - v * v)
+    ax.plot([g * v], [g], 'o', color=GREEN); ax.plot([g], [g * v], 'o', color=GREEN)
+    ax.axhline(0, color=INK, lw=0.8); ax.axvline(0, color=INK, lw=0.8)
+    ax.text(L - 0.2, -0.3, 'x', fontsize=10); ax.text(0.1, L - 0.2, 'ct', fontsize=10)
+    ax.set_xlim(-L, L); ax.set_ylim(-L, L); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Minkowski diagram: cone, invariant hyperbolae, boosted axes', fontsize=9)
+    save('MNK-1-lightcone')
+
+
+@fig('MNK-2-twins')
+def mnk_twins():
+    f, ax = plt.subplots(figsize=(5.4, 5.6))
+    ax.plot([0, 0], [0, 10], color=BLUE, lw=2.5, label='stays home: τ = 10 years')
+    ax.plot([0, 4, 0], [0, 5, 10], color=RED, lw=2.5, label='travels at 0.8c: τ = 3 + 3 = 6 years')
+    ax.plot([0, 5], [0, 5], color=ORANGE, lw=1, ls=':'); ax.plot([5, 0], [5, 10], color=ORANGE, lw=1, ls=':')
+    for k in range(1, 4):
+        ax.plot([4 * k / 3], [5 * k / 3], 'o', color=RED, ms=4)
+        ax.plot([4 - 4 * k / 3], [5 + 5 * k / 3], 'o', color=RED, ms=4)
+    for k in range(1, 10):
+        ax.plot([0], [k], 'o', color=BLUE, ms=3)
+    ax.text(4.1, 5, 'turn-around\n(4 light-years)', fontsize=8)
+    ax.set_xlabel('x (light-years)'); ax.set_ylabel('t (years)')
+    ax.set_xlim(-0.5, 6); ax.set_ylim(0, 10.5); ax.set_aspect('equal')
+    ax.legend(fontsize=7.5, frameon=False, loc='upper right')
+    ax.set_title('reversed triangle inequality: the straight path is longest', fontsize=9)
+    f.tight_layout()
+    save('MNK-2-twins')
+
+
+@fig('MNK-3-hafele')
+def mnk_hafele():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    xs = np.array([0, 1])
+    pred = [-40, 275]; perr = [23, 21]; meas = [-59, 273]; merr = [10, 7]
+    kin = [-184, 96]; grav = [144, 179]
+    ax.bar(xs - 0.3, kin, 0.18, color=GREY, label='special relativity alone (flat spacetime)')
+    ax.bar(xs - 0.1, grav, 0.18, color=GREEN, label='gravitational term alone')
+    ax.errorbar(xs + 0.1, pred, yerr=perr, fmt='s', color=BLUE, capsize=4, label='prediction (both)')
+    ax.errorbar(xs + 0.3, meas, yerr=merr, fmt='o', color=RED, capsize=4, label='measured (Hafele–Keating 1971)')
+    ax.axhline(0, color=INK, lw=1); ax.text(1.35, 8, 'Newton: 0', fontsize=8)
+    ax.set_xticks(xs); ax.set_xticklabels(['eastward flight', 'westward flight'])
+    ax.set_ylabel('time gained by the flying clocks (ns)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left'); ax.set_xlim(-0.6, 1.6); ax.set_ylim(-260, 340)
+    ax.set_title('atomic clocks round the world', fontsize=9)
+    f.tight_layout()
+    save('MNK-3-hafele')
+
+
+@fig('MNK-4-hyperboloid')
+def mnk_hyper():
+    f, ax = plt.subplots(figsize=(6.0, 5.0))
+    R = 1.0
+    w = np.linspace(-1.6, 1.6, 300)
+    ax.plot(R * np.sinh(w), R * np.cosh(w), color=GREEN, lw=2.5, label=r'hyperboloid $\tau^2-x^2=R^2$')
+    ax.plot([-R, R], [0, 0], color=RED, lw=4, label='Poincaré disk |u| < R')
+    S = (0, -R)
+    ax.plot(*S, 'ko'); ax.text(0.05, -R - 0.15, 'S = (−R, 0)', fontsize=8)
+    for uu in (-0.8, -0.5, 0.3, 0.7):
+        lam = (R * R - uu * uu) / (2 * R * R)
+        tau = R * (1 - lam) / lam; x = uu / lam
+        ax.plot([S[0], x], [S[1], tau], color=GREY, lw=0.8)
+        ax.plot([x], [tau], 'o', color=GREEN, ms=4); ax.plot([uu], [0], 'o', color=RED, ms=4)
+    ax.plot([-2.5, 2.5], [-2.5, 2.5], color=ORANGE, lw=0.8, ls=':'); ax.plot([-2.5, 2.5], [2.5, -2.5], color=ORANGE, lw=0.8, ls=':')
+    ax.set_xlim(-2.6, 2.6); ax.set_ylim(-1.3, 2.8); ax.set_aspect('equal')
+    ax.set_xlabel('x'); ax.set_ylabel(r'$\tau = ct$')
+    ax.legend(fontsize=8, frameon=False, loc='upper center')
+    ax.set_title('hyperbolic stereographic projection', fontsize=9)
+    f.tight_layout()
+    save('MNK-4-hyperboloid')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

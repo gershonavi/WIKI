@@ -158,6 +158,7 @@ import WikiPhysics.MetallizationPressure
 import WikiPhysics.MetamaterialCloaking
 import WikiPhysics.Microgram
 import WikiPhysics.MinimalSupersymmetricStandardModel
+import WikiPhysics.MinkowskiSpacetime
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
