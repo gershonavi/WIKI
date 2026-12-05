@@ -170,7 +170,7 @@
 - [x] Gradient-index optics
 - [x] Grand canonical ensemble
 - [x] Granular material
-- [ ] Graphane
+- [x] Graphane
 - [ ] Graphyne
 - [ ] Gravitational energy
 - [ ] Gravitational field
