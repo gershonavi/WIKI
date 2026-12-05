@@ -101,7 +101,7 @@
 - [x] Closed system
 - [x] Cockcroft–Walton generator
 - [x] Computational fluid dynamics
-- [ ] Conformal field theory
+- [x] Conformal field theory
 - [ ] Constant of motion
 - [ ] Contact mechanics
 - [ ] Cosmic variance
