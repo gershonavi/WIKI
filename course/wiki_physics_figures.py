@@ -13300,6 +13300,59 @@ def msc_spin():
     save('MSC-2-spin')
 
 
+@fig('MST-1-orders')
+def mst_orders():
+    f, axs = plt.subplots(1, 5, figsize=(10.0, 1.6))
+    titles = ['ferromagnet', 'antiferromagnet', 'ferrimagnet', 'helimagnet', 'spin-density wave']
+    for k, ax in enumerate(axs):
+        for i in range(8):
+            x = i * 0.5
+            if k == 0:
+                dx, dy, L = 0, 1, 1
+            elif k == 1:
+                dx, dy, L = 0, (-1) ** i, 1
+            elif k == 2:
+                dx, dy, L = 0, (-1) ** i, 1 if i % 2 == 0 else 0.5
+            elif k == 3:
+                a = i * np.pi / 4; dx, dy, L = np.sin(a), np.cos(a), 1
+            else:
+                dx, dy, L = 0, (-1) ** i, abs(np.cos(i * np.pi / 4 * 0.9)) + 0.15
+            col = BLUE if dy >= 0 else RED
+            vx, vy = 0.42 * dx * L, 0.42 * dy * L
+            ax.arrow(x - vx / 2, 1.5 - vy / 2, vx, vy, head_width=0.07, color=col, length_includes_head=True)
+        ax.set_xlim(-0.35, 3.85); ax.set_ylim(1.2, 1.8); ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(titles[k], fontsize=8)
+    f.tight_layout()
+    save('MST-1-orders')
+
+
+@fig('MST-2-mno')
+def mst_mno():
+    f, ax = plt.subplots(figsize=(8.0, 3.4))
+    a, lam = 4.445, 1.057
+    tt = np.linspace(5, 45, 2000)
+
+    def peak(h2, amp):
+        d = a / np.sqrt(h2)
+        th = 2 * np.degrees(np.arcsin(lam / (2 * d)))
+        return amp * np.exp(-((tt - th) / 0.35) ** 2), th
+    nuc = [(3, 0.7), (4, 1.0), (8, 0.8), (11, 0.4), (12, 0.35)]
+    mag = [(0.75, 1.0), (2.75, 0.55), (4.75, 0.3), (6.75, 0.2)]
+    above = sum(peak(h, A)[0] for h, A in nuc)
+    below = above + sum(peak(h, A)[0] for h, A in mag)
+    ax.plot(tt, above + 1.4, color=GREY, lw=1.5, label='300 K (paramagnetic)')
+    ax.plot(tt, below, color=BLUE, lw=1.5, label='80 K (below the Néel temperature, 118 K)')
+    th0 = peak(0.75, 1)[1]
+    ax.annotate('magnetic (½ ½ ½)', xy=(th0, 1.0), xytext=(th0 + 3, 1.15), fontsize=7,
+                arrowprops=dict(arrowstyle='->', lw=0.8))
+    ax.set_xlabel(r'scattering angle 2$\theta$ (deg), λ = 1.057 Å'); ax.set_yticks([])
+    ax.set_ylabel('neutron counts (illustrative)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('MnO: new peaks at half-integer indices — the magnetic cell is twice the chemical one', fontsize=9)
+    f.tight_layout()
+    save('MST-2-mno')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
