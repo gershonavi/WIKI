@@ -128,7 +128,7 @@
 - [x] Eightfold way (physics)
 - [x] Elastic scattering
 - [x] Electric dipole spin resonance
-- [ ] Electric flux
+- [x] Electric flux
 - [ ] Electric heating
 - [ ] Electrical resistivity and conductivity
 - [ ] Electron diffraction
