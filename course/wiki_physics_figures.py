@@ -16120,6 +16120,98 @@ def opu_rf():
     save('OPU-3-rfscan')
 
 
+
+@fig('ORB-1-conics')
+def orb_conics():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.9))
+    p = 1.0
+    for e, c, lab in ((0, BLUE, 'e = 0 circle'), (0.5, GREEN, 'e = 0.5 ellipse'), (1.0, ORANGE, 'e = 1 parabola'),
+                      (1.5, RED, 'e = 1.5 hyperbola')):
+        if e < 1:
+            th = np.linspace(0, 2 * np.pi, 400)
+        else:
+            thmax = np.arccos(-1 / e) - 0.02 if e > 1 else np.pi - 0.35
+            th = np.linspace(-thmax, thmax, 400)
+        r = p / (1 + e * np.cos(th))
+        a1.plot(r * np.cos(th), r * np.sin(th), color=c, lw=2, label=lab)
+    a1.plot(0, 0, 'o', color=INK, ms=8); a1.text(0.05, -0.18, 'focus\n(planet)', fontsize=7.5)
+    a1.set_aspect('equal'); a1.set_xlim(-2.3, 1.3); a1.set_ylim(-2.2, 2.2); a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_title(r'$r=p/(1+e\cos\theta)$, same semi-latus rectum p', fontsize=9)
+    r = np.linspace(0.3, 6, 400); L = 1.0
+    Ueff = -1 / r + L ** 2 / (2 * r ** 2)
+    a2.plot(r, Ueff, color=INK, lw=2, label=r'$-\mu/r+h^2/2r^2$')
+    a2.plot(r, -1 / r, color=GREY, ls=':', label=r'$-\mu/r$')
+    for E, c, lab in ((-0.5, BLUE, 'circular (minimum)'), (-0.3, GREEN, 'elliptic: bounded'), (0.0, ORANGE, 'parabolic: E = 0'),
+                      (0.25, RED, 'hyperbolic: E > 0')):
+        ok = Ueff <= E + 1e-9
+        rr = r[ok]
+        if len(rr):
+            a2.plot([rr.min(), rr.max() if E < 0 else 6], [E, E], color=c, lw=2, label=lab)
+    a2.plot(1.0, -0.5, 'o', color=BLUE, ms=8)
+    a2.set_ylim(-0.7, 0.5); a2.set_xlabel('r (units of p)'); a2.set_ylabel('specific energy')
+    a2.legend(fontsize=7.5); a2.set_title('effective potential: energy decides the conic', fontsize=9)
+    f.tight_layout()
+    save('ORB-1-conics')
+
+
+@fig('ORB-2-hohmann')
+def orb_hohmann():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 4.0))
+    r1, r2 = 6678, 42164
+    th = np.linspace(0, 2 * np.pi, 300)
+    a1.add_patch(Circle((0, 0), 6378, fc='#cfe3f5', ec=BLUE))
+    a1.plot(r1 * np.cos(th), r1 * np.sin(th), color=GREEN, lw=1.5, label='LEO 300 km')
+    a1.plot(r2 * np.cos(th), r2 * np.sin(th), color=RED, lw=1.5, label='GEO 42 164 km')
+    a = (r1 + r2) / 2; e = (r2 - r1) / (r2 + r1)
+    t = np.linspace(0, np.pi, 200); rr = a * (1 - e ** 2) / (1 + e * np.cos(t))
+    a1.plot(rr * np.cos(t), rr * np.sin(t), color=ORANGE, lw=2, ls='--', label='transfer ellipse (5.3 h)')
+    a1.annotate('Δv₁ = 2.43 km/s', (r1, 0), xytext=(12000, -9000), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.annotate('Δv₂ = 1.47 km/s', (-r2, 0), xytext=(-40000, -12000), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_aspect('equal'); a1.set_xlim(-48000, 48000); a1.set_ylim(-46000, 46000); a1.axis('off')
+    a1.legend(fontsize=7.5, loc='upper right'); a1.set_title('Hohmann transfer LEO → GEO (total 3.89 km/s)', fontsize=9)
+    R = np.linspace(1.01, 60, 600)
+    hoh = (np.sqrt(2 * R / (1 + R)) - 1) + (1 / np.sqrt(R)) * (1 - np.sqrt(2 / (1 + R)))
+    a2.plot(R, hoh, color=ORANGE, lw=2, label='Hohmann')
+    for Rb, c in ((15, GREY), (40, GREEN), (1e6, BLUE)):
+        Rb_arr = np.maximum(Rb, R)
+        bi = (np.sqrt(2 * Rb_arr / (1 + Rb_arr)) - 1) + np.sqrt(2 / Rb_arr) * (np.sqrt(1 / (1 + Rb_arr)) + np.sqrt(R / (R + Rb_arr)) * 0 + 0) * 0
+        v1 = np.sqrt(2 * Rb_arr / (1 + Rb_arr)) - 1
+        v2 = np.sqrt(2 / Rb_arr) * (np.sqrt(R / (R + Rb_arr)) - np.sqrt(1 / (1 + Rb_arr)))
+        v3 = np.sqrt(2 * Rb_arr / (R * (R + Rb_arr))) - 1 / np.sqrt(R)
+        lab = 'bi-elliptic, intermediate → ∞' if Rb > 1e5 else f'bi-elliptic, intermediate = {Rb}'
+        a2.plot(R, v1 + v2 + np.abs(v3), color=c, lw=1.5, ls='--', label=lab)
+    a2.axvline(11.94, color=GREY, lw=0.8, ls=':'); a2.axvline(15.58, color=GREY, lw=0.8, ls=':')
+    a2.text(12.2, 0.32, '11.94', fontsize=7.5); a2.text(15.9, 0.34, '15.58', fontsize=7.5)
+    a2.set_xlabel(r'radius ratio $r_2/r_1$'); a2.set_ylabel(r'total $\Delta v\,/\,v_{\rm circ}(r_1)$')
+    a2.set_ylim(0.3, 0.6); a2.legend(fontsize=7); a2.set_title('Hohmann vs bi-elliptic', fontsize=9)
+    f.tight_layout()
+    save('ORB-2-hohmann')
+
+
+@fig('ORB-3-kepler')
+def orb_kepler():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.7))
+    E = np.linspace(0, 2 * np.pi, 400)
+    for e, c in ((0, GREY), (0.5, BLUE), (0.9, RED)):
+        a1.plot(E - e * np.sin(E), E, color=c, lw=2, label=f'e = {e}')
+    a1.plot(1.0, 1.4987, 'o', color=BLUE); a1.annotate('M = 1, e = 0.5 → E = 1.4987', (1.0, 1.4987), xytext=(1.6, 0.6), fontsize=8,
+                                                     arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('mean anomaly M (rad) — proportional to time'); a1.set_ylabel('eccentric anomaly E (rad)')
+    a1.legend(fontsize=8); a1.set_title(r'Kepler equation $M=E-e\sin E$', fontsize=9)
+    n = 2 * np.pi; t = np.linspace(0, 2, 500); dv = 1.0
+    x = 2 * dv / n * (1 - np.cos(n * t)); y = 4 * dv / n * np.sin(n * t) - 3 * dv * t
+    a2.plot(y, x, color=ORANGE, lw=2)
+    a2.plot(0, 0, '*', color=RED, ms=12, label='target (and chaser at the burn)')
+    for k in (1, 2):
+        a2.plot(-3 * k, 0, 'o', color=ORANGE); a2.text(-3 * k, -0.08, f'after {k} orbit' + ('s' if k > 1 else ''), fontsize=7.5, ha='center', va='top')
+    a2.annotate('', (0.5, 0.0), (0, 0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); a2.text(0.1, 0.05, 'push forward', color=GREEN, fontsize=7.5)
+    a2.set_xlabel(r'along-track position (units of $\Delta v\,T$, + = ahead)'); a2.set_ylabel(r'radial (units of $\Delta v\,T$, + = up)')
+    a2.set_ylim(-0.25, 0.8); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('rendezvous paradox: speeding up makes you fall behind', fontsize=9)
+    f.tight_layout()
+    save('ORB-3-kepler')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
