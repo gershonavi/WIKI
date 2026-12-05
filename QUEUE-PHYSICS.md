@@ -238,7 +238,7 @@
 - [x] Monte Carlo method in statistical mechanics
 - [x] MRI pulse sequence
 - [=] Multiverse — מכוסה בוויקיפדיה העברית: יקום מקביל (הפניות: רב-יקום, מולטיוורס)
-- [ ] Naïve physics
+- [x] Naïve physics
 - [ ] Near and far field
 - [ ] Negative-index metamaterial
 - [ ] Neutral particle oscillation
