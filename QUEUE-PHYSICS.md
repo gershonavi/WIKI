@@ -132,7 +132,7 @@
 - [x] Electric heating
 - [=] Electrical resistivity and conductivity — מכוסה בוויקיפדיה העברית: מוליכות חשמלית (ההפניה "התנגדות סגולית" מובילה אליו)
 - [x] Electron diffraction
-- [ ] Electrospray ionization
+- [x] Electrospray ionization
 - [ ] Electrostatic generator
 - [ ] Embodied energy
 - [ ] Endothermic process
