@@ -8642,6 +8642,94 @@ def fcl_thick():
     save('FCL-4-thick')
 
 
+
+@fig('FCM-1-geometry')
+def fcm_geometry():
+    def refl(d, n):
+        n = n / np.linalg.norm(n)
+        return d - 2 * np.dot(d, n) * n
+    def rot(v, a):
+        return np.array([v[0] * np.cos(a) - v[1] * np.sin(a), v[0] * np.sin(a) + v[1] * np.cos(a)])
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.2))
+    S = np.array([-3.0, -1.5]); R = np.array([0.0, 0.0]); M = np.array([6.0, 0.0])
+    din = (R - S) / np.linalg.norm(R - S)
+    dout = np.array([1.0, 0.0])
+    nrm = dout - din
+    for ax, th, title in [(axs[0], 0.0, 'R at rest: the image returns to the slit S'), (axs[1], 0.10, 'R turned by θ during the round trip: image shifted by 2θ')]:
+        ax.plot(*S, 's', color=INK, ms=5); ax.text(S[0] - 0.1, S[1] - 0.45, 'S', fontsize=8)
+        ax.plot([S[0], R[0]], [S[1], R[1]], color=RED, lw=1.2)
+        ax.plot([R[0], M[0]], [R[1], M[1]], color=RED, lw=1.2)
+        tang = rot(nrm / np.linalg.norm(nrm), np.pi / 2)
+        ax.plot([R[0] - 0.8 * tang[0], R[0] + 0.8 * tang[0]], [R[1] - 0.8 * tang[1], R[1] + 0.8 * tang[1]], color=BLUE, lw=3, alpha=0.4 if th else 1)
+        n2 = rot(nrm, th)
+        t2 = rot(tang, th)
+        if th:
+            ax.plot([R[0] - 0.8 * t2[0], R[0] + 0.8 * t2[0]], [R[1] - 0.8 * t2[1], R[1] + 0.8 * t2[1]], color=BLUE, lw=3)
+        back = refl(np.array([-1.0, 0.0]), n2)
+        ax.plot([R[0], R[0] + 3.6 * back[0]], [R[1], R[1] + 3.6 * back[1]], color=GREEN, lw=1.5, ls='--' if not th else '-')
+        if th:
+            end = R + 3.6 * back
+            ax.plot(*end, 'o', color=GREEN, ms=4)
+            ax.text(end[0] - 0.2, end[1] - 0.45, 'image', fontsize=7, color=GREEN)
+            ax.text(-1.55, -0.45, '2θ', fontsize=8, color=GREEN)
+        ax.plot([M[0], M[0]], [-0.8, 0.8], color=BLUE, lw=3)
+        ax.text(M[0] + 0.15, 0.6, 'M', fontsize=8)
+        ax.text(0.2, 0.55, 'R', fontsize=8)
+        ax.annotate('', xy=(M[0] - 0.1, -1.0), xytext=(R[0] + 0.3, -1.0), arrowprops=dict(arrowstyle='<->', color=GREY))
+        ax.text(3, -1.3, 'h', fontsize=8, color=GREY)
+        ax.set_xlim(-3.8, 6.6); ax.set_ylim(-2.2, 1.2); ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(title, fontsize=8)
+    f.tight_layout()
+    save('FCM-1-geometry')
+
+
+@fig('FCM-2-displacement')
+def fcm_displacement():
+    c0 = 299792458.0
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    rps = np.linspace(10, 900, 100)
+    for h, rs, col, name in [(20.0, 1.0, BLUE, 'Foucault 1862: h ≈ 20 m, slit 1 m from R'), (605.4, 10.0, RED, 'Michelson 1879: h = 605 m, slit 10 m from R')]:
+        th = 2 * h * 2 * np.pi * rps / c0
+        axs[0].plot(rps, 2 * th * rs * 1000, color=col, lw=2, label=name)
+    axs[0].plot(257, 2 * 2 * 605.4 * 2 * np.pi * 257 / c0 * 10 * 1000, 'o', color=RED)
+    axs[0].set_yscale('log'); axs[0].set_ylim(0.01, 1000)
+    axs[0].set_xlabel('mirror rotation (rev/s)'); axs[0].set_ylabel('image displacement (mm)')
+    axs[0].legend(fontsize=7, frameon=False, loc='lower right')
+    axs[0].set_title('displacement = 2θ × (distance R to slit), θ = 2hω/c', fontsize=8)
+    L, Lw, n = 4.0, 3.0, 1.333
+    air = 2 * L
+    wave = 2 * ((L - Lw) + n * Lw)
+    emis = 2 * ((L - Lw) + Lw / n)
+    names = ['air', 'water\n(wave theory)', 'water\n(emission theory)']
+    vals = [1.0, wave / air, emis / air]
+    axs[1].bar(names, vals, color=[GREY, BLUE, ORANGE])
+    for i, v in enumerate(vals):
+        axs[1].text(i, v + 0.03, f'{v:.2f}', ha='center', fontsize=7)
+    axs[1].set_ylabel('shift relative to the air image')
+    axs[1].set_ylim(0, 1.5)
+    axs[1].tick_params(axis='x', labelsize=7)
+    axs[1].set_title('1850: 3 m of water in a 4 m arm', fontsize=8)
+    f.tight_layout()
+    save('FCM-2-displacement')
+
+
+@fig('FCM-3-history')
+def fcm_history():
+    c0 = 299792.458
+    data = [('Foucault 1862', 1862, 298000, 500), ('Michelson 1879', 1879, 299944, 51),
+            ('Michelson 1926', 1926, 299796, 4), ('Michelson, Pease, Pearson 1935', 1935, 299774, 11)]
+    f, ax = plt.subplots(figsize=(6.4, 3.1))
+    for name, yr, v, e in data:
+        ax.errorbar(yr, v - c0, yerr=e, fmt='o', color=BLUE, capsize=3, ms=4)
+        ax.text(yr + 1.5, v - c0 + (40 if v > c0 else -60), name, fontsize=7)
+    ax.axhline(0, color=RED, lw=1, label='exact value since 1983: 299 792.458 km/s')
+    ax.set_xlabel('year'); ax.set_ylabel('measured − exact (km/s)')
+    ax.set_xlim(1855, 1950); ax.set_ylim(-2400, 400)
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('rotating-mirror measurements of the speed of light', fontsize=8)
+    save('FCM-3-history')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

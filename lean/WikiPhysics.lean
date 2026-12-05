@@ -83,6 +83,7 @@ import WikiPhysics.Flight
 import WikiPhysics.FluctuationTheorem
 import WikiPhysics.FluctuationDissipation
 import WikiPhysics.FocalLength
+import WikiPhysics.FoucaultSpeedOfLight
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
