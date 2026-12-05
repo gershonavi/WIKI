@@ -242,7 +242,7 @@
 - [x] Near and far field
 - [x] Negative-index metamaterial
 - [x] Neutral particle oscillation
-- [ ] Neutrino oscillation
+- [x] Neutrino oscillation
 - [ ] Neutron radiation
 - [ ] Nonlinear metamaterial
 - [ ] Nonlinear partial differential equation
