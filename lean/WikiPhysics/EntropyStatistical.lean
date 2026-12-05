@@ -82,6 +82,7 @@ theorem sackur_tetrode_mass_within_error_bar :
   obtain ⟨b1, b2⟩ := S_Xe_bar
   obtain ⟨c1, c2⟩ := M_He_bar
   obtain ⟨d1, d2⟩ := M_Xe_bar
+  simp only at a1 a2 b1 b2 c1 c2 d1 d2
   have hHe : 0 < M_He := by linarith
   have q1 : 32.8003 < M_Xe / M_He := by
     rw [lt_div_iff₀ hHe]; nlinarith
