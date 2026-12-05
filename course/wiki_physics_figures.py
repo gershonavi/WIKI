@@ -4624,6 +4624,83 @@ def cpr_dip():
     save('CPR-4-dipole')
 
 
+# ===================================================================== Cosmos
+@fig('CSM-1-anaximander')
+def csm_anax():
+    ax = blank(5.0, 5.0)
+    for R, col, lab in [(9, GREY, 'stars: 9'), (18, BLUE, 'Moon: 18–19'), (27, ORANGE, 'Sun: 27–28')]:
+        t = np.linspace(0, 2 * np.pi, 400)
+        ax.plot(R * np.cos(t), R * np.sin(t), color=col, lw=3 if R > 9 else 1.5, ls='-' if R > 9 else '--')
+        ax.text((R + 2.5) * np.cos(0.9), (R + 2.5) * np.sin(0.9), lab, color=col, fontsize=9, ha='left')
+    ax.add_patch(Rectangle((-0.5, -1 / 6), 1, 1 / 3, color=GREEN))
+    ax.plot([27], [0], 'o', color=ORANGE, ms=9)
+    ax.plot([-18 * np.cos(0.3)], [18 * np.sin(0.3)], 'o', color=BLUE, ms=6)
+    ax.annotate('Earth: a drum,\nwidth = 3 × height', (0, 0), xytext=(-12, -8), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=GREY))
+    ax.text(0, -31, 'radii in Earth diameters (after Hippolytus and Aëtius)', ha='center', fontsize=8)
+    ax.set_xlim(-30, 30); ax.set_ylim(-33, 30); ax.set_aspect('equal')
+    save('CSM-1-anaximander')
+
+
+@fig('CSM-2-aristarchus')
+def csm_arist():
+    f, axs = plt.subplots(1, 2, figsize=(6.8, 3.0), gridspec_kw={'width_ratios': [1.2, 1]})
+    ax = axs[0]
+    ax.set_aspect('equal'); ax.axis('off')
+    E = np.array([0, 0]); M = np.array([1, 0]); S = np.array([1, 3.2])
+    ax.plot(*zip(E, M), color=INK); ax.plot(*zip(M, S), color=INK); ax.plot(*zip(E, S), color=INK)
+    ax.plot(*E, 'o', color=GREEN, ms=9); ax.plot(*M, 'o', color=GREY, ms=7); ax.plot(*S, 'o', color=ORANGE, ms=14)
+    ax.text(-0.1, -0.25, 'Earth', fontsize=8.5); ax.text(1.05, -0.25, 'half Moon', fontsize=8.5); ax.text(1.15, 3.15, 'Sun', fontsize=8.5)
+    ax.text(1.04, 0.1, '90°', fontsize=8); ax.text(0.12, 0.08, 'θ', fontsize=10)
+    ax.text(-1.4, 2.4, 'ES / EM = 1 / cos θ', fontsize=9)
+    ax.set_title('the half-moon method (drawing not to scale)', fontsize=8.5)
+    th = np.linspace(80, 89.9, 400)
+    axs[1].semilogy(th, 1 / np.cos(np.radians(th)), color=BLUE, lw=2)
+    for t_, lab, col in [(87, 'Aristarchus: 87° → 19', RED), (89.853, 'true: 89.85° → 390', GREEN)]:
+        axs[1].plot(t_, 1 / np.cos(np.radians(t_)), 'o', color=col)
+        axs[1].text(81.0, 1 / np.cos(np.radians(t_)) * 1.25, lab, color=col, fontsize=8)
+    axs[1].set_xlabel('measured angle θ (degrees)')
+    axs[1].set_ylabel('Sun distance / Moon distance')
+    f.tight_layout()
+    save('CSM-2-aristarchus')
+
+
+@fig('CSM-3-retrograde')
+def csm_retro():
+    t = np.linspace(0, 8.0, 6000)  # years
+    e = np.c_[np.cos(2 * np.pi * t), np.sin(2 * np.pi * t)]
+    P = 1.881; a = 1.524
+    m = a * np.c_[np.cos(2 * np.pi * t / P + 1.0), np.sin(2 * np.pi * t / P + 1.0)]
+    rel = m - e
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.2))
+    axs[0].plot(e[:, 0], e[:, 1], color=GREEN, lw=1); axs[0].plot(m[:, 0], m[:, 1], color=RED, lw=1)
+    axs[0].plot(0, 0, 'o', color=ORANGE, ms=10)
+    axs[0].set_title('heliocentric: simple circles', fontsize=9)
+    axs[1].plot(rel[:, 0], rel[:, 1], color=RED, lw=1)
+    axs[1].plot(0, 0, 'o', color=GREEN, ms=8)
+    axs[1].set_title('Mars seen from Earth: loops\n(what epicycles described)', fontsize=9)
+    for ax in axs:
+        ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    f.tight_layout()
+    save('CSM-3-retrograde')
+
+
+@fig('CSM-4-scales')
+def csm_scales():
+    items = [('Earth radius', 6.371e6), ('Earth–Moon', 3.844e8), ('Earth–Sun (1 au)', 1.496e11),
+             ('Neptune orbit', 4.5e12), ('nearest star', 4.0e16), ('Milky Way disk', 9.5e20),
+             ('Andromeda', 2.4e22), ('Virgo cluster', 5.0e23), ('Laniakea', 4.9e24),
+             ('homogeneity scale', 1.2e25), ('observable universe (radius)', 4.4e26)]
+    f, ax = plt.subplots(figsize=(6.2, 3.4))
+    y = np.arange(len(items))
+    ax.barh(y, [np.log10(v) for _, v in items], left=0, color=BLUE, alpha=0.75)
+    ax.set_yticks(y); ax.set_yticklabels([n for n, _ in items], fontsize=8)
+    ax.set_xlim(6, 27.5)
+    ax.set_xlabel(r'$\log_{10}$(distance / m)')
+    ax.set_title('the cosmos spans 20 orders of magnitude', fontsize=9)
+    save('CSM-4-scales')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
