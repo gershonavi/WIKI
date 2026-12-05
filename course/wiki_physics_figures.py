@@ -4244,6 +4244,126 @@ def cft_2pt():
     save('CFT-4-two-point')
 
 
+# ===================================================================== Constant of motion
+@fig('COM-1-pendulum')
+def com_pend():
+    th = np.linspace(-2 * np.pi, 2 * np.pi, 400)
+    p_ = np.linspace(-3, 3, 300)
+    T, P = np.meshgrid(th, p_)
+    E = 0.5 * P ** 2 - np.cos(T)
+    f, ax = plt.subplots(figsize=(5.8, 3.2))
+    ax.contour(T, P, E, levels=[-0.9, -0.6, -0.2, 0.3, 0.7, 1.4, 2.2, 3.2], colors=BLUE, linewidths=0.9, linestyles='solid')
+    ax.contour(T, P, E, levels=[1.0], colors=RED, linewidths=1.6)
+    ax.set_xlabel(r'angle $\theta$')
+    ax.set_ylabel(r'momentum $p$')
+    ax.set_title(r'pendulum: every trajectory is a level curve of $E = p^2/2 - \cos\theta$', fontsize=9)
+    ax.text(0, 0.15, 'oscillation', ha='center', fontsize=8)
+    ax.text(0, 2.55, 'rotation', ha='center', fontsize=8)
+    ax.text(-3.14, -2.75, 'separatrix (E = 1)', color=RED, fontsize=8, ha='center', bbox=dict(fc='white', ec='none', pad=1))
+    save('COM-1-pendulum')
+
+
+@fig('COM-2-poinsot')
+def com_poinsot():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa
+    I = np.array([1.0, 2.0, 3.0])
+    f = plt.figure(figsize=(4.6, 4.2))
+    ax = f.add_subplot(111, projection='3d')
+    u, v = np.mgrid[0:2 * np.pi:40j, 0:np.pi:20j]
+    ax.plot_wireframe(np.cos(u) * np.sin(v), np.sin(u) * np.sin(v), np.cos(v), color=GREY, lw=0.3, alpha=0.4)
+    ph = np.linspace(0, 2 * np.pi, 400)
+    for x0 in [0.3, 0.6, 0.85, 0.99]:
+        for sgn in (1, -1):
+            # orbits around L1 axis (smallest I): level sets near x = ±1
+            a = np.sqrt(1 - x0 ** 2)
+            # solve E constant: start (x0, a, 0) -> integrate Euler equations
+            L = np.array([sgn * x0, a, 0.0]); pts = []
+            for _ in range(16000):
+                w = L / I
+                k1 = np.cross(L, w)
+                L2 = L + 0.005 * k1; w2 = L2 / I
+                L = L + 0.0025 * (k1 + np.cross(L2, w2)); L /= np.linalg.norm(L)
+                pts.append(L.copy())
+            pts = np.array(pts)
+            ax.plot(pts[:, 0], pts[:, 1], pts[:, 2], color=BLUE, lw=1)
+    for z0 in [0.4, 0.75, 0.95]:
+        for sgn in (1, -1):
+            L = np.array([np.sqrt(1 - z0 ** 2), 0.0, sgn * z0]); pts = []
+            for _ in range(16000):
+                w = L / I
+                k1 = np.cross(L, w)
+                L2 = L + 0.005 * k1; w2 = L2 / I
+                L = L + 0.0025 * (k1 + np.cross(L2, w2)); L /= np.linalg.norm(L)
+                pts.append(L.copy())
+            pts = np.array(pts)
+            ax.plot(pts[:, 0], pts[:, 1], pts[:, 2], color=GREEN, lw=1)
+    ax.set_xlabel(r'$L_1$'); ax.set_ylabel(r'$L_2$'); ax.set_zlabel(r'$L_3$')
+    ax.set_title('angular momentum in the body frame:\nsphere |L| = const meets energy ellipsoids', fontsize=8.5)
+    ax.set_box_aspect((1, 1, 1))
+    save('COM-2-poinsot')
+
+
+@fig('COM-3-lrl')
+def com_lrl():
+    ax = blank(5.6, 3.6)
+    e, a = 0.6, 1.0
+    b = a * np.sqrt(1 - e ** 2)
+    t = np.linspace(0, 2 * np.pi, 400)
+    ax.plot(a * np.cos(t) - a * e, b * np.sin(t), color=INK, lw=1.2)
+    ax.plot(0, 0, 'o', color=ORANGE, ms=10)
+    # A = p x L - mk r_hat, with m = k = 1; A = e along +x
+    for E_ in [0.0, 1.3, 2.4, 3.6, 5.0]:
+        x, y = a * np.cos(E_) - a * e, b * np.sin(E_)
+        r = np.hypot(x, y)
+        # velocity from vis-viva direction: derivative wrt eccentric anomaly scaled
+        vx, vy = -a * np.sin(E_), b * np.cos(E_)
+        sp = np.sqrt(2 / r - 1 / a); n = np.hypot(vx, vy); vx, vy = vx / n * sp, vy / n * sp
+        Lz = x * vy - y * vx
+        px, py = vy * Lz, -vx * Lz          # p x L
+        rx, ry = -x / r, -y / r              # -r_hat
+        arrow(ax, (x, y), (x + 0.5 * px, y + 0.5 * py), c=BLUE, lw=1.2)
+        arrow(ax, (x + 0.5 * px, y + 0.5 * py), (x + 0.5 * (px + rx), y + 0.5 * (py + ry)), c=GREEN, lw=1.2)
+        arrow(ax, (x, y), (x + 0.5 * (px + rx), y + 0.5 * (py + ry)), c=RED, lw=1.8)
+    ax.text(-1.6, -1.05, r'$\mathbf{p}\times\mathbf{L}$', color=BLUE, fontsize=9)
+    ax.text(-0.9, -1.05, r'$-mk\,\hat{\mathbf{r}}$', color=GREEN, fontsize=9)
+    ax.text(-0.1, -1.05, r'$\mathbf{A}$: same at every point', color=RED, fontsize=9)
+    ax.set_xlim(-2.0, 1.4)
+    ax.set_ylim(-1.2, 1.0)
+    ax.set_aspect('equal')
+    save('COM-3-lrl')
+
+
+@fig('COM-4-henon-heiles')
+def com_hh():
+    def rhs(z):
+        x, y, px, py = z
+        return np.array([px, py, -x - 2 * x * y, -y - x ** 2 + y ** 2])
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.2))
+    rng = np.random.default_rng(1)
+    for ax, E in [(axs[0], 1 / 12), (axs[1], 1 / 6)]:
+        for _ in range(14):
+            while True:
+                y0 = rng.uniform(-0.4, 0.6); py0 = rng.uniform(-0.5, 0.5)
+                rest = 2 * E - py0 ** 2 - y0 ** 2 + 2 * y0 ** 3 / 3
+                if rest > 0:
+                    break
+            z = np.array([0.0, y0, np.sqrt(rest), py0]); h = 0.02
+            ys, pys = [], []
+            for _ in range(15000):
+                k1 = rhs(z); k2 = rhs(z + h / 2 * k1); k3 = rhs(z + h / 2 * k2); k4 = rhs(z + h * k3)
+                zn = z + h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+                if z[0] < 0 <= zn[0] and zn[2] > 0:
+                    ys.append(zn[1]); pys.append(zn[3])
+                z = zn
+            ax.plot(ys, pys, '.', ms=1.2, color=BLUE)
+        ax.set_title(f'E = 1/{round(1 / E)}: ' + ('mostly regular' if E < 0.1 else 'largely chaotic'), fontsize=9)
+        ax.set_xlabel('y')
+    axs[0].set_ylabel(r'$p_y$')
+    f.suptitle('Hénon–Heiles Poincaré sections (x = 0)', fontsize=9)
+    f.tight_layout()
+    save('COM-4-henon-heiles')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
