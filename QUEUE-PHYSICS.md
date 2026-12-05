@@ -180,7 +180,7 @@
 - [x] Gravity of Earth
 - [x] Ground state
 - [x] Gyromagnetic ratio
-- [ ] Hamiltonian (quantum mechanics)
+- [x] Hamiltonian (quantum mechanics)
 - [ ] Hamiltonian fluid mechanics
 - [ ] Heat pump and refrigeration cycle
 - [ ] Helium atom
