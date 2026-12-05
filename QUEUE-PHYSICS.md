@@ -146,7 +146,7 @@
 - [x] Entropy of mixing
 - [x] Environmental impact of wind power
 - [x] Equations for a falling body
-- [ ] Equilibrium thermodynamics
+- [x] Equilibrium thermodynamics
 - [ ] Equipotential
 - [ ] Exothermic process
 - [ ] Fermi level
