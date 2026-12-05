@@ -42,11 +42,14 @@ theorem normalization (a : ℝ) (ha : 0 < a) :
 theorem speed_peak (a v : ℝ) :
     HasDerivAt (fun x => x ^ 2 * exp (-(a * x ^ 2)))
       (2 * v * exp (-(a * v ^ 2)) * (1 - a * v ^ 2)) v := by
-  have h1 := hasDerivAt_pow 2 v
-  have h2 := ((hasDerivAt_pow 2 v).const_mul a).neg.exp
+  have h1 : HasDerivAt (fun x : ℝ => x ^ 2) (2 * v) v := by
+    simpa using hasDerivAt_pow 2 v
+  have hin : HasDerivAt (fun x : ℝ => -(a * x ^ 2)) (-(a * (2 * v))) v := by
+    simpa using ((hasDerivAt_pow 2 v).const_mul a).neg
+  have h2 := hin.exp
   have := h1.mul h2
   convert this using 1
-  push_cast; ring
+  ring
 
 theorem peak_at (a v : ℝ) (h : a * v ^ 2 = 1) :
     2 * v * exp (-(a * v ^ 2)) * (1 - a * v ^ 2) = 0 := by
