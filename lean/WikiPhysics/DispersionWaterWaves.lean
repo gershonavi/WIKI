@@ -79,7 +79,7 @@ theorem capillary_min (g s k m : ℝ) (hs : 0 < s) (hk : 0 < k) (hm : m ^ 2 = g 
 
 /-- Measured surface tension of water at 20 °C (N/m). -/
 axiom σw : ℝ
-axiom σw_bar : Bar.mem σw (pm 0.0728 0.0005)
+axiom σw_bar : (pm 0.0728 0.0005).mem σw
 
 /-- `c_min⁴ = 4 g σ/ρ`: with the measured σ, `0.2307 < c_min < 0.2316` m/s. -/
 theorem capillary_cmin :
