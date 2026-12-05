@@ -6951,6 +6951,85 @@ def end_resilience():
     save('END-4-resilience')
 
 
+@fig('ENI-1-buildup')
+def eni_buildup():
+    rng = np.random.default_rng(7)
+    x = np.linspace(-1, 1, 2001)
+    pdf = np.cos(np.pi * 6 * x) ** 2 * np.sinc(2.2 * x) ** 2
+    pdf /= pdf.sum()
+    f, axs = plt.subplots(1, 4, figsize=(7.6, 2.6), sharey=True)
+    for ax, n in zip(axs, [20, 200, 2000, 20000]):
+        xs = rng.choice(x, size=n, p=pdf) + rng.normal(0, 0.004, n)
+        ys = rng.uniform(0, 1, n)
+        ax.scatter(xs, ys, s=0.6 if n > 2000 else 3, color=INK, alpha=0.6 if n > 2000 else 0.9, linewidths=0)
+        ax.set_xlim(-1, 1); ax.set_ylim(0, 1); ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(f'{n} electrons', fontsize=8)
+    f.suptitle('each electron lands at one point; the fringes exist only in the ensemble', fontsize=8)
+    f.tight_layout()
+    save('ENI-1-buildup')
+
+
+@fig('ENI-2-superposition')
+def eni_superposition():
+    x = np.linspace(-1, 1, 1500)
+    env1 = np.exp(-((x + 0.08) / 0.45) ** 2)
+    env2 = np.exp(-((x - 0.08) / 0.45) ** 2)
+    k = 30
+    a1 = np.sqrt(env1) * np.exp(1j * k * x / 2)
+    a2 = np.sqrt(env2) * np.exp(-1j * k * x / 2)
+    coh = np.abs(a1 + a2) ** 2 / 2
+    mix = (np.abs(a1) ** 2 + np.abs(a2) ** 2) / 2
+    f, ax = plt.subplots(figsize=(6.4, 3.0))
+    ax.plot(x, coh, color=BLUE, lw=1.6, label='superposition (|1⟩+|2⟩)/√2: |a₁+a₂|²/2')
+    ax.plot(x, mix, color=RED, lw=2, ls='--', label='50/50 mixture: (|a₁|²+|a₂|²)/2')
+    ax.plot(x, np.abs(a1) ** 2 / 2, color=GREY, lw=0.8, ls=':', label='one slit only')
+    ax.set_xlabel('position on screen (arb.)'); ax.set_ylabel('probability density')
+    ax.legend(fontsize=7, loc='upper right', frameon=False); ax.set_ylim(0, 2.3)
+    ax.set_title('same single-slit statistics, different ensembles: the cross term 2Re(a₁a₂*)', fontsize=8)
+    save('ENI-2-superposition')
+
+
+@fig('ENI-3-zeno')
+def eni_zeno():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    t = np.linspace(0, 1, 400)
+    axs[0].plot(t, np.sin(np.pi * t / 2) ** 2, color=GREY, lw=1.5, label='no measurement')
+    for N, col in [(4, ORANGE), (16, RED), (64, BLUE)]:
+        tt = np.linspace(0, 1, 2000)
+        k = np.floor(tt * N + 1e-12); tau = tt - k / N
+        z = np.cos(np.pi / N) ** k * np.cos(np.pi * tau)
+        axs[0].plot(tt, (1 - z) / 2, color=col, lw=1.3, label=f'N = {N} measurements')
+    axs[0].set_xlabel('time / (π-pulse duration)'); axs[0].set_ylabel('probability of having made the transition')
+    axs[0].legend(fontsize=7, frameon=False); axs[0].set_title('repeated measurement slows the transition', fontsize=8)
+    Ns = np.array([1, 2, 4, 8, 16, 32, 64])
+    P = (1 - np.cos(np.pi / Ns) ** Ns) / 2
+    axs[1].loglog(Ns, P, 'o-', color=BLUE, label=r'$(1-\cos^N(\pi/N))/2$')
+    nn = np.logspace(0.4, 2, 50)
+    axs[1].loglog(nn, np.pi ** 2 / (4 * nn), '--', color=RED, label=r'bound $\pi^2/4N$')
+    axs[1].set_xlabel('number of measurements N'); axs[1].set_ylabel('final transition probability')
+    axs[1].legend(fontsize=7, frameon=False); axs[1].set_title('Itano et al. (1990) protocol', fontsize=8)
+    f.tight_layout()
+    save('ENI-3-zeno')
+
+
+@fig('ENI-4-duane')
+def eni_duane():
+    f, ax = plt.subplots(figsize=(6.0, 3.2))
+    ax.set_xlim(-0.5, 6.5); ax.set_ylim(-3.2, 3.2); ax.axis('off')
+    for y in np.arange(-3, 3.01, 0.5):
+        ax.plot([2, 2], [y + 0.08, y + 0.42], color=INK, lw=3)
+    ax.annotate('', xy=(1.9, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=2, color=BLUE))
+    ax.text(0.2, 0.25, 'p', color=BLUE, fontsize=11)
+    for n, col in [(-2, GREY), (-1, ORANGE), (0, BLUE), (1, ORANGE), (2, GREY)]:
+        th = np.arcsin(n * 0.3)
+        ax.annotate('', xy=(2.1 + 3.8 * np.cos(th), 3.8 * np.sin(th)), xytext=(2.1, 0),
+                    arrowprops=dict(arrowstyle='->', lw=1.6, color=col))
+        ax.text(2.2 + 4.0 * np.cos(th), 4.0 * np.sin(th), f'n = {n}', fontsize=8, va='center')
+    ax.text(-0.45, -2.5, 'grating, period d:\nmomentum transfer\nin quanta h/d', fontsize=8)
+    ax.text(3.0, -3.1, r'$p\,\sin\theta_n = n\,h/d \;\Leftrightarrow\; d\,\sin\theta_n = n\,\lambda$', fontsize=10)
+    save('ENI-4-duane')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
