@@ -260,7 +260,7 @@
 - [x] Orbital mechanics
 - [x] Outgoing longwave radiation
 - [x] P–n junction
-- [ ] Particle decay
+- [x] Particle decay
 - [ ] Particle number
 - [ ] Particle statistics
 - [ ] Parton (particle physics)
