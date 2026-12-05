@@ -3999,6 +3999,92 @@ def cls_iso():
     save('CLS-2-isothermal')
 
 
+# ===================================================================== Cockcroft–Walton generator
+@fig('CWG-1-ladder')
+def cwg_ladder():
+    ax = blank(6.4, 3.4)
+    N = 3
+    dx = 1.6
+    def cap(x0, y0, x1, y1, lab):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        ax.plot([x0, mx - 0.12], [y0, my], color=INK, lw=1.2)
+        ax.plot([mx + 0.12, x1], [my, y1], color=INK, lw=1.2)
+        ax.plot([mx - 0.12, mx - 0.12], [my - 0.2, my + 0.2], color=BLUE, lw=2.5)
+        ax.plot([mx + 0.12, mx + 0.12], [my - 0.2, my + 0.2], color=BLUE, lw=2.5)
+        ax.text(mx, my + 0.3, lab, ha='center', fontsize=8, color=BLUE)
+    def diode(x0, y0, x1, y1, lab):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        ax.plot([x0, x1], [y0, y1], color=INK, lw=1.2)
+        ang = np.arctan2(y1 - y0, x1 - x0)
+        tri = np.array([[-0.15, -0.15], [-0.15, 0.15], [0.15, 0]])
+        R = np.array([[np.cos(ang), -np.sin(ang)], [np.sin(ang), np.cos(ang)]])
+        pts = tri @ R.T + [mx, my]
+        ax.add_patch(Polygon(pts, fc=RED, ec=RED))
+        ax.text(mx + 0.2, my, lab, fontsize=8, color=RED)
+    ytop, ybot = 1.5, 0.0
+    for k in range(N):
+        x = k * dx
+        cap(x, ytop, x + dx, ytop, f'C{2 * k + 1}')
+        cap(x, ybot, x + dx, ybot, f'C{2 * k + 2}')
+        diode(x, ybot, x, ytop, f'D{2 * k + 1}') if False else None
+        diode(x, ybot, x + dx, ytop, f'D{2 * k + 2}')
+        diode(x + dx, ytop, x + dx, ybot, f'D{2 * k + 3}') if k < N - 1 else None
+    diode(0, ybot, 0, ytop, 'D1')
+    ax.add_patch(Circle((-0.9, 0.75), 0.3, fc='white', ec=INK))
+    ax.text(-0.9, 0.75, '~', ha='center', va='center', fontsize=14)
+    ax.plot([-0.9, -0.9, 0], [1.05, ytop, ytop], color=INK, lw=1.2)
+    ax.plot([-0.9, -0.9, 0], [0.45, ybot, ybot], color=INK, lw=1.2)
+    ax.text(-1.4, 0.75, r'$V_p$', fontsize=10)
+    ax.text(N * dx + 0.1, ybot - 0.1, r'output $V_o = 2NV_p$', fontsize=9, color=GREEN, va='top')
+    ax.plot([0], [ybot], 'o', color=INK)
+    ax.text(-0.1, -0.35, 'ground', fontsize=7.5, ha='center')
+    ax.set_xlim(-1.8, N * dx + 1.6)
+    ax.set_ylim(-0.8, 2.2)
+    save('CWG-1-ladder')
+
+
+@fig('CWG-2-load')
+def cwg_load():
+    N = np.arange(1, 31)
+    Vp, I, f_, C = 10e3, 5e-3, 1e3, 1e-7
+    k = I / (f_ * C)
+    drop = k * (2 * N ** 3 / 3 + N ** 2 / 2 - N / 6)
+    ripple = k * N * (N + 1) / 2
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.0))
+    axs[0].plot(N, 2 * N * Vp / 1e3, color=GREY, ls='--', label='no load: 2NV_p')
+    axs[0].plot(N, (2 * N * Vp - drop) / 1e3, color=BLUE, lw=2, label='with 5 mA load')
+    i = np.argmax(2 * N * Vp - drop)
+    axs[0].plot(N[i], (2 * N[i] * Vp - drop[i]) / 1e3, 'o', color=RED)
+    axs[0].text(N[i] + 1, (2 * N[i] * Vp - drop[i]) / 1e3, f'best: N = {N[i]}', fontsize=8, color=RED)
+    axs[0].set_xlabel('number of stages N')
+    axs[0].set_ylabel('output voltage (kV)')
+    axs[0].legend(fontsize=7.5)
+    axs[0].set_ylim(0, 620)
+    axs[1].plot(N, ripple / 1e3, color=ORANGE, lw=2)
+    axs[1].set_xlabel('number of stages N')
+    axs[1].set_ylabel('ripple (kV peak-to-peak)')
+    f.suptitle('Vp = 10 kV, f = 1 kHz, C = 0.1 μF per capacitor', fontsize=8.5)
+    f.tight_layout()
+    save('CWG-2-load')
+
+
+@fig('CWG-3-reaction')
+def cwg_reaction():
+    f, ax = plt.subplots(figsize=(4.8, 3.0))
+    ax.hlines(8.023829, 0, 1, color=BLUE, lw=3)
+    ax.hlines(8.005206, 2, 3, color=RED, lw=3)
+    ax.text(0.5, 8.0255, 'p + ⁷Li\n8.02383 u', ha='center', fontsize=8.5)
+    ax.text(2.5, 8.0068, '2 ⁴He\n8.00521 u', ha='center', fontsize=8.5)
+    ax.annotate('', xy=(1.5, 8.005206), xytext=(1.5, 8.023829), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax.text(1.55, 8.0145, 'Q = 17.35 MeV\n(0.01862 u)', fontsize=8.5, color=GREEN)
+    ax.set_xlim(-0.2, 3.2)
+    ax.set_ylim(8.0, 8.03)
+    ax.set_xticks([])
+    ax.set_ylabel('total atomic mass (u)')
+    ax.set_title('the first reaction from an accelerator (1932)', fontsize=9)
+    save('CWG-3-reaction')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
