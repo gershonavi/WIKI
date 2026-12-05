@@ -4463,6 +4463,75 @@ def ctm_gw():
     save('CTM-5-gw')
 
 
+# ===================================================================== Cosmic variance
+def _toy_cmb(l):
+    # schematic TT spectrum D_l (muK^2): Sachs-Wolfe plateau + damped acoustic peaks (illustration only)
+    base = 1000 + 4600 * np.exp(-((l - 220) / 110) ** 2)
+    osc = 1 + 0.35 * np.cos(np.pi * (l - 220) / 300 * 1.0) * (l > 300)
+    damp = np.exp(-(l / 1400) ** 2)
+    peaks = 2600 * (np.exp(-((l - 540) / 90) ** 2) + 0.95 * np.exp(-((l - 810) / 100) ** 2))
+    return (base + peaks) * damp + 0 * osc
+
+
+@fig('CVR-1-band')
+def cvr_band():
+    l = np.arange(2, 1500)
+    D = _toy_cmb(l)
+    err = np.sqrt(2 / (2 * l + 1))
+    f, ax = plt.subplots(figsize=(5.8, 3.2))
+    ax.fill_between(l, D * (1 - err), D * (1 + err), color=BLUE, alpha=0.25, lw=0, label='cosmic variance (±1σ)')
+    ax.plot(l, D, color=BLUE, lw=1.5, label='theory (schematic spectrum)')
+    ax.set_xscale('log')
+    ax.set_xlabel(r'multipole $\ell$')
+    ax.set_ylabel(r'$\ell(\ell+1)C_\ell/2\pi$  (μK²)')
+    ax.set_title(r'relative uncertainty $\sqrt{2/(2\ell+1)}$: large at low $\ell$, tiny at high $\ell$', fontsize=9)
+    ax.legend(fontsize=8, loc='upper left')
+    save('CVR-1-band')
+
+
+@fig('CVR-2-realizations')
+def cvr_real():
+    rng = np.random.default_rng(3)
+    ls = np.arange(2, 31)
+    f, axs = plt.subplots(1, 2, figsize=(6.8, 3.1))
+    for k in range(40):
+        Ch = [np.mean(rng.normal(size=2 * l + 1) ** 2) for l in ls]
+        axs[0].plot(ls, Ch, color=GREY, lw=0.5, alpha=0.6)
+    axs[0].fill_between(ls, 1 - np.sqrt(2 / (2 * ls + 1)), 1 + np.sqrt(2 / (2 * ls + 1)), color=BLUE, alpha=0.25)
+    axs[0].axhline(1, color=BLUE, lw=1.5)
+    axs[0].set_xlabel(r'$\ell$')
+    axs[0].set_ylabel(r'measured $\hat C_\ell / C_\ell$')
+    axs[0].set_title('40 simulated skies, same theory', fontsize=9)
+    x = rng.chisquare(5, size=200000) / 5
+    axs[1].hist(x, bins=120, range=(0, 4), density=True, color=BLUE, alpha=0.7)
+    axs[1].axvline(1, color=INK, lw=1)
+    axs[1].set_xlabel(r'$\hat C_2 / C_2$ (quadrupole, 5 numbers)')
+    axs[1].set_title(r'distribution: $\chi^2_5/5$', fontsize=9)
+    frac = np.mean(x < 0.2)
+    axs[1].text(1.6, 0.55, f'P(below 0.2) = {frac:.1%}', fontsize=8)
+    f.tight_layout()
+    save('CVR-2-realizations')
+
+
+@fig('CVR-3-patches')
+def cvr_patch():
+    ax = blank(5.6, 3.2)
+    rng = np.random.default_rng(7)
+    x = rng.uniform(-3, 3, 900); y = rng.uniform(-1.7, 1.7, 900)
+    w = 1 + 0.8 * np.sin(1.3 * x + 0.5) * np.cos(1.7 * y - 0.3)
+    keep = rng.uniform(0, 2, 900) < w
+    ax.plot(x[keep], y[keep], '.', ms=2, color=GREY)
+    for cx, cy, col, lab in [(-1.6, 0.4, BLUE, 'survey A'), (1.4, -0.5, RED, 'survey B')]:
+        ax.add_patch(Circle((cx, cy), 0.75, fill=False, ec=col, lw=2))
+        n = np.sum(((x[keep] - cx) ** 2 + (y[keep] - cy) ** 2) < 0.75 ** 2)
+        ax.text(cx, cy + 0.85, f'{lab}: {n} galaxies', ha='center', color=col, fontsize=8.5, bbox=dict(fc='white', ec='none', pad=1))
+    ax.text(0, -1.95, 'same universe, same depth — counts differ by far more than √N because of large-scale structure',
+            ha='center', fontsize=7.5)
+    ax.set_xlim(-3, 3); ax.set_ylim(-2.1, 1.9)
+    ax.set_aspect('equal')
+    save('CVR-3-patches')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
