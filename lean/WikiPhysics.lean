@@ -62,6 +62,7 @@ import WikiPhysics.ElectricFlux
 import WikiPhysics.ElectricHeating
 import WikiPhysics.ElectronDiffraction
 import WikiPhysics.Electrospray
+import WikiPhysics.ElectrostaticGenerator
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

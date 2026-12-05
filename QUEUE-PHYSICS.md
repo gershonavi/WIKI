@@ -135,7 +135,7 @@
 - [x] Electrospray ionization
 - [ ] Electrostatic generator
 - [ ] Embodied energy
-- [ ] Endothermic process
+- [=] Endothermic process — מכוסה בוויקיפדיה העברית: תגובה אנדותרמית (ההפניה "אנדותרמי" מובילה אליו)
 - [ ] Energy density
 - [ ] Ensemble interpretation
 - [ ] Entropy (classical thermodynamics)

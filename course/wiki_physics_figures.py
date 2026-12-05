@@ -6730,6 +6730,83 @@ def esi_taylor():
     save('ESI-4-taylor')
 
 
+@fig('EGN-1-vdg')
+def egn_vdg():
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.4))
+    ax = axs[0]
+    ax.add_patch(Circle((0, 3.0), 1.0, facecolor='#dddddd', edgecolor=INK, lw=1.5))
+    ax.add_patch(Rectangle((-0.35, 0.0), 0.7, 2.2, facecolor='#f3e6c8', edgecolor=INK))
+    ax.plot([-0.25, -0.25], [0.3, 2.9], color=ORANGE, lw=3); ax.plot([0.25, 0.25], [0.3, 2.9], color=ORANGE, lw=3)
+    ax.add_patch(Circle((0, 0.3), 0.25, facecolor='white', edgecolor=INK))
+    ax.add_patch(Circle((0, 2.9), 0.25, facecolor='white', edgecolor=INK))
+    for y in np.linspace(0.6, 2.6, 7):
+        ax.text(-0.33, y, '+', color=RED, fontsize=8, ha='center', va='center')
+    ax.annotate('', (-0.25, 2.5), (-0.25, 1.0), arrowprops=dict(arrowstyle='->', color=RED))
+    ax.plot([-0.9, -0.3], [0.6, 0.6], color=INK, lw=1); ax.text(-1.95, 0.5, 'lower comb\n(sprays charge)', fontsize=6.5)
+    ax.plot([-0.3, -0.6], [2.9, 3.3], color=INK, lw=1); ax.text(-1.95, 3.4, 'upper comb\n(collects)', fontsize=6.5)
+    ang = np.linspace(0, 2 * np.pi, 16, endpoint=False)
+    for a in ang:
+        ax.text(1.12 * np.cos(a), 3.0 + 1.12 * np.sin(a), '+', color=RED, fontsize=7, ha='center', va='center')
+    ax.text(1.2, 4.2, 'E = 0 inside the shell', fontsize=7)
+    ax.set_xlim(-2.1, 2.3); ax.set_ylim(-0.2, 4.5); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Van de Graaff generator', fontsize=9)
+    R = np.linspace(0.05, 2.0, 200)
+    for Eb, col, lab in [(3e6, BLUE, 'air, 1 atm (3 MV/m)'), (3e6 * 8, RED, 'SF₆/N₂ at ~8 atm (schematic ×8)')]:
+        axs[1].plot(R, Eb * R / 1e6, color=col, lw=2, label=lab)
+    axs[1].set_xlabel('terminal radius R (m)'); axs[1].set_ylabel('maximum voltage (MV)')
+    axs[1].set_title(r'sphere: $V_{max} = E_{breakdown}\cdot R$', fontsize=9)
+    axs[1].legend(fontsize=7)
+    f.tight_layout()
+    save('EGN-1-vdg')
+
+
+@fig('EGN-2-influence')
+def egn_influence():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    n = np.arange(0, 21)
+    axs[0].semilogy(n, 2.0 ** n, 'o-', color=BLUE, ms=3, label="Bennet's doubler: q × 2 per cycle")
+    axs[0].semilogy(n, (1 + 2 / np.e) ** n * 0 + 1.0 * np.exp(0.5 * n), 's-', color=ORANGE, ms=3, label='leaky machine: growth rate reduced')
+    axs[0].axhline(1e6, color=GREY, ls=':', lw=1); axs[0].text(0.5, 1.4e6, 'factor 10⁶', fontsize=7, color=GREY)
+    axs[0].set_xlabel('cycles'); axs[0].set_ylabel('charge (units of the seed charge)')
+    axs[0].set_title('influence machines amplify a tiny seed charge', fontsize=8)
+    axs[0].legend(fontsize=7)
+    t = np.linspace(0, 10, 300)
+    k, Vb = 0.9, 15.0
+    V = 0.01 * np.exp(k * t)
+    V = np.where(V < Vb, V, np.nan)
+    axs[1].plot(t, V, color=RED, lw=2)
+    tb = np.log(Vb / 0.01) / k
+    axs[1].axvline(tb, color=GREY, ls=':', lw=1)
+    axs[1].text(tb - 3.6, 13, 'spark at\nbreakdown', fontsize=7)
+    axs[1].set_xlabel('time (s)'); axs[1].set_ylabel('voltage (kV)')
+    axs[1].set_title("Kelvin's water dropper: dV/dt = kV → exponential", fontsize=8)
+    f.tight_layout()
+    save('EGN-2-influence')
+
+
+@fig('EGN-3-timeline')
+def egn_timeline():
+    events = [(1663, 'Guericke: sulphur globe'), (1706, 'Hauksbee: glass globe'), (1745, 'Leyden jar'),
+              (1768, 'Ramsden: plate machine'), (1775, 'Volta: electrophorus'), (1787, 'Bennet: doubler'),
+              (1788, 'Nicholson: rotating doubler'), (1865, 'Holtz, Toepler: influence machines'),
+              (1867, 'Kelvin: water dropper'), (1883, 'Wimshurst machine'), (1893, 'Bonetti: sectorless'),
+              (1929, 'Van de Graaff'), (1960, 'Pelletron (1960s)')]
+    f, ax = plt.subplots(figsize=(6.6, 3.6))
+    ax.axhline(0, color=INK, lw=1)
+    hs = [1.0, -1.0, 2.6, -2.4, 1.2, -1.0, 2.0, -2.6, 1.0, -1.0, 2.3, -1.6, 1.0]
+    for i, (y, lab) in enumerate(events):
+        h = hs[i]
+        ax.plot([y, y], [0, h], color=GREY, lw=0.8)
+        ax.plot(y, 0, 'o', color=BLUE if y < 1800 else (GREEN if y < 1900 else RED), ms=5)
+        ax.text(y, h + (0.1 if h > 0 else -0.3), f'{y}\n{lab}' if h > 0 else f'{lab}\n{y}', ha='center', fontsize=6.5,
+                va='bottom' if h > 0 else 'top')
+    ax.set_ylim(-3.9, 3.9); ax.set_xlim(1640, 1985); ax.set_yticks([])
+    ax.set_title('electrostatic machines: friction (blue) → influence (green) → belt/chain (red)', fontsize=8)
+    for sp in ['left', 'right', 'top']:
+        ax.spines[sp].set_visible(False)
+    save('EGN-3-timeline')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
