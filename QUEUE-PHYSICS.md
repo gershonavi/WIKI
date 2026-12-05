@@ -98,7 +98,7 @@
 - [x] Chirality
 - [x] Classical limit
 - [x] Classical unified field theories
-- [ ] Closed system
+- [x] Closed system
 - [ ] Cockcroft–Walton generator
 - [ ] Computational fluid dynamics
 - [ ] Conformal field theory
