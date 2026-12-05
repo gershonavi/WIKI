@@ -7469,6 +7469,74 @@ def eat_waiting():
     save('EAT-4-waiting')
 
 
+@fig('EMX-1-ideal')
+def emx_ideal():
+    x = np.linspace(1e-4, 1 - 1e-4, 400)
+    S = -(x * np.log(x) + (1 - x) * np.log(1 - x))
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    axs[0].plot(x, S, color=BLUE, lw=2)
+    axs[0].axhline(np.log(2), color=GREY, ls=':', lw=1); axs[0].text(0.03, np.log(2) + 0.02, 'ln 2 ≈ 0.693 at x = ½', fontsize=7)
+    axs[0].set_xlabel('mole fraction x₂'); axs[0].set_ylabel('ΔS_mix / (nR)')
+    axs[0].set_title('ideal binary mixture', fontsize=8); axs[0].set_ylim(0, 0.8)
+    for T, col in [(200, BLUE), (300, GREEN), (400, RED)]:
+        axs[1].plot(x, -T * 8.314 * S / 1000, color=col, lw=1.8, label=f'T = {T} K')
+    axs[1].set_xlabel('mole fraction x₂'); axs[1].set_ylabel('ΔG_mix = −TΔS_mix (kJ/mol)')
+    axs[1].legend(fontsize=7, frameon=False, loc='lower center'); axs[1].set_title('always negative: spontaneous', fontsize=8)
+    f.tight_layout()
+    save('EMX-1-ideal')
+
+
+@fig('EMX-2-regular')
+def emx_regular():
+    x = np.linspace(1e-4, 1 - 1e-4, 400)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    for chi, col in [(1.0, BLUE), (2.0, GREEN), (2.5, ORANGE), (3.0, RED)]:
+        g = x * np.log(x) + (1 - x) * np.log(1 - x) + chi * x * (1 - x)
+        axs[0].plot(x, g, color=col, lw=1.8, label=f'χ = W/RT = {chi}')
+    axs[0].set_xlabel('mole fraction x'); axs[0].set_ylabel('ΔG_mix / (nRT)')
+    axs[0].legend(fontsize=6.5, frameon=False, loc='lower center'); axs[0].set_title('regular solution: double well for χ > 2', fontsize=8)
+    xs = np.linspace(0.001, 0.499, 300)
+    chib = np.log((1 - xs) / xs) / (1 - 2 * xs)
+    chis = 1 / (2 * xs * (1 - xs))
+    axs[1].plot(np.r_[xs, 1 - xs[::-1]], 2 / np.r_[chib, chib[::-1]], color=BLUE, lw=2, label='binodal (coexistence)')
+    axs[1].plot(np.r_[xs, 1 - xs[::-1]], 2 / np.r_[chis, chis[::-1]], color=RED, lw=1.5, ls='--', label='spinodal: 2χ x(1−x) = 1')
+    axs[1].plot(0.5, 1, 'o', color=INK); axs[1].text(0.52, 1.02, 'UCST: χ = 2, T_c = W/2R', fontsize=7)
+    axs[1].text(0.5, 0.35, 'two phases', ha='center', fontsize=8); axs[1].text(0.12, 1.1, 'one phase', ha='center', fontsize=8)
+    axs[1].set_xlabel('mole fraction x'); axs[1].set_ylabel('T / T_c'); axs[1].set_ylim(0, 1.2)
+    axs[1].legend(fontsize=6.5, frameon=False, loc='lower center'); axs[1].set_title('miscibility gap', fontsize=8)
+    f.tight_layout()
+    save('EMX-2-regular')
+
+
+@fig('EMX-3-stirling')
+def emx_stirling():
+    from math import lgamma
+    N = np.arange(2, 2001, 2)
+    exact = np.array([lgamma(n + 1) - 2 * lgamma(n / 2 + 1) for n in N])
+    stir = N * np.log(2)
+    f, ax = plt.subplots(figsize=(6.0, 3.0))
+    ax.semilogx(N, (stir - exact) / exact * 100, color=BLUE, lw=2)
+    ax.set_xlabel('number of molecules N (x = ½)'); ax.set_ylabel('error of N ln 2 vs ln C(N, N/2) (%)')
+    ax.set_title('Stirling\'s approximation: the error falls like (ln N)/N', fontsize=8)
+    for n in [10, 100, 1000]:
+        i = np.argmin(abs(N - n)); ax.plot(N[i], (stir[i] - exact[i]) / exact[i] * 100, 'o', color=RED)
+        ax.annotate(f'N = {n}: {(stir[i] - exact[i]) / exact[i] * 100:.1f}%', (N[i], (stir[i] - exact[i]) / exact[i] * 100),
+                    xytext=(6, 4), textcoords='offset points', fontsize=7)
+    save('EMX-3-stirling')
+
+
+@fig('EMX-4-flory')
+def emx_flory():
+    phi = np.linspace(1e-4, 1 - 1e-4, 400)
+    f, ax = plt.subplots(figsize=(6.0, 3.2))
+    for Nn, col in [(1, BLUE), (10, GREEN), (100, ORANGE), (1000, RED)]:
+        S = -(phi / Nn * np.log(phi) + (1 - phi) * np.log(1 - phi))
+        ax.plot(phi, S, color=col, lw=1.8, label=f'chain length N = {Nn}')
+    ax.set_xlabel('polymer volume fraction φ'); ax.set_ylabel('ΔS_mix / (k_B · lattice site)')
+    ax.legend(fontsize=7, frameon=False); ax.set_title('Flory–Huggins: long chains have little entropy of mixing', fontsize=8)
+    save('EMX-4-flory')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
