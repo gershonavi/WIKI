@@ -239,7 +239,7 @@
 - [x] MRI pulse sequence
 - [=] Multiverse — מכוסה בוויקיפדיה העברית: יקום מקביל (הפניות: רב-יקום, מולטיוורס)
 - [x] Naïve physics
-- [ ] Near and far field
+- [x] Near and far field
 - [ ] Negative-index metamaterial
 - [ ] Neutral particle oscillation
 - [ ] Neutrino oscillation
