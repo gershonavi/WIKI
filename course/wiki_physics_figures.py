@@ -5647,6 +5647,136 @@ def dww_wavelength():
     save('DWW-4-wavelength')
 
 
+def _sellmeier(lam_um, B, C):
+    l2 = np.asarray(lam_um) ** 2
+    return np.sqrt(1 + sum(b * l2 / (l2 - c) for b, c in zip(B, C)))
+
+
+_GLASS = {
+    'N-BK7 (crown)': ([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653]),
+    'SF11 (dense flint)': ([1.73759695, 0.313747346, 1.89878101], [0.013188707, 0.0623068142, 155.23629]),
+    'fused silica': ([0.6961663, 0.4079426, 0.8974794], [0.0684043 ** 2, 0.1162414 ** 2, 9.896161 ** 2]),
+}
+
+
+def _wl_rgb(nm):
+    import colorsys
+    hue = np.interp(nm, [400, 450, 490, 530, 580, 620, 700], [0.78, 0.66, 0.5, 0.33, 0.15, 0.05, 0.0])
+    return colorsys.hsv_to_rgb(hue, 1, 0.9)
+
+
+@fig('DPS-1-raytrace')
+def dps_raytrace():
+    B, C = _GLASS['SF11 (dense flint)']
+    alpha = np.radians(60)
+    # equilateral prism, apex at top
+    A = np.array([0, np.sqrt(3) / 2]); L = np.array([-0.5, 0]); R = np.array([0.5, 0])
+    f, ax = plt.subplots(figsize=(6.2, 3.6))
+    ax.add_patch(Polygon([A, L, R], closed=True, facecolor='#dfe9f5', edgecolor=INK, lw=1.2))
+    # left face normal (outward) and right face normal
+    def unit(v): return v / np.linalg.norm(v)
+    nL = unit(np.array([-np.sqrt(3) / 2, 0.5])); nR = unit(np.array([np.sqrt(3) / 2, 0.5]))
+    def refract(d, nrm, n1, n2):
+        cosi = -np.dot(nrm, d); r = n1 / n2
+        k = 1 - r * r * (1 - cosi * cosi)
+        return r * d + (r * cosi - np.sqrt(k)) * nrm
+    def hit(p, d, a, b):
+        M = np.array([d, a - b]).T
+        t, u = np.linalg.solve(M, a - p)
+        return p + t * d
+    P = 0.55 * L + 0.45 * A
+    n_ref = _sellmeier(0.589, B, C)
+    th0 = np.arcsin(n_ref * np.sin(alpha / 2))        # minimum-deviation incidence for yellow
+    din = np.array([np.cos(th0 - np.pi / 6), np.sin(th0 - np.pi / 6)])
+    start = P - 1.0 * din
+    ax.plot([start[0], P[0]], [start[1], P[1]], color=INK, lw=2.2)
+    ends = {}
+    for nm in np.linspace(410, 690, 15):
+        n = _sellmeier(nm / 1000, B, C)
+        d1 = refract(din, nL, 1.0, n)
+        Q = hit(P, d1, A, R)
+        d2 = refract(d1, -nR, n, 1.0)
+        col = _wl_rgb(nm)
+        ax.plot([P[0], Q[0]], [P[1], Q[1]], color=col, lw=0.8, alpha=0.8)
+        E = Q + 1.25 * d2
+        ax.plot([Q[0], E[0]], [Q[1], E[1]], color=col, lw=1.6)
+        ends[round(nm)] = E
+    ax.text(start[0] - 0.05, start[1] - 0.12, 'white light', fontsize=8)
+    ax.text(ends[690][0] + 0.03, ends[690][1], 'red (690 nm)', fontsize=8, color=_wl_rgb(690), va='center')
+    ax.text(ends[410][0] + 0.03, ends[410][1] - 0.05, 'violet (410 nm)', fontsize=8, color=_wl_rgb(410), va='center')
+    ax.text(-0.08, 0.62, '60°', fontsize=8)
+    ax.set_aspect('equal'); ax.set_xlim(-1.5, 2.3); ax.set_ylim(-0.95, 1.0); ax.axis('off')
+    ax.set_title('SF11 equilateral prism near minimum deviation (rays traced with Snell\'s law)', fontsize=9)
+    save('DPS-1-raytrace')
+
+
+@fig('DPS-2-deviation')
+def dps_deviation():
+    B, C = _GLASS['N-BK7 (crown)']
+    alpha = np.radians(60)
+    th0 = np.radians(np.linspace(25, 89, 500))
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    for nm in [436, 486, 589, 656, 760]:
+        n = _sellmeier(nm / 1000, B, C)
+        inner = alpha - np.arcsin(np.sin(th0) / n)
+        arg = n * np.sin(inner)
+        ok = np.abs(arg) < 1
+        dlt = np.degrees(th0[ok] + np.arcsin(arg[ok]) - alpha)
+        ax.plot(np.degrees(th0[ok]), dlt, color=_wl_rgb(min(nm, 699)), lw=2, label=f'{nm} nm  (n = {n:.4f})')
+        dm = 2 * np.degrees(np.arcsin(n * np.sin(alpha / 2))) - 60
+        tm = (dm + 60) / 2
+        ax.plot([tm], [dm], 'o', color=INK, ms=3)
+    ax.set_xlabel(r'angle of incidence $\theta_0$ (deg)'); ax.set_ylabel(r'deviation $\delta$ (deg)')
+    ax.set_title('N-BK7, apex 60°: dots mark minimum deviation', fontsize=9)
+    ax.legend(fontsize=7)
+    save('DPS-2-deviation')
+
+
+@fig('DPS-3-index')
+def dps_index():
+    lam = np.linspace(0.36, 1.6, 500)
+    f, ax = plt.subplots(figsize=(5.8, 3.3))
+    for (name, (B, C)), col in zip(_GLASS.items(), [BLUE, RED, GREEN]):
+        ax.plot(lam * 1000, _sellmeier(lam, B, C), color=col, lw=2, label=name)
+    ax.axvspan(400, 700, color=ORANGE, alpha=0.08)
+    ax.text(470, 1.86, 'visible', fontsize=8, color=ORANGE)
+    ax.set_xlabel('wavelength λ (nm)'); ax.set_ylabel('refractive index n')
+    ax.set_title('Sellmeier dispersion curves: n falls with λ, steepest toward the UV', fontsize=9)
+    ax.legend(fontsize=8)
+    save('DPS-3-index')
+
+
+@fig('DPS-4-newton')
+def dps_newton():
+    f, ax = plt.subplots(figsize=(6.6, 2.8))
+    ax.add_patch(Rectangle((0, 0.9), 0.08, 0.6, color=INK))
+    ax.add_patch(Rectangle((0, 0.0), 0.08, 0.8, color=INK))
+    ax.text(-0.05, 1.6, 'shutter hole', fontsize=8)
+    ax.plot([-0.8, 0.04], [0.85, 0.85], color='#c9a400', lw=2)
+    ax.text(-0.8, 0.95, 'sunlight', fontsize=8)
+    p1 = Polygon([[0.5, 0.45], [0.8, 1.25], [1.1, 0.45]], closed=True, facecolor='#dfe9f5', edgecolor=INK)
+    ax.add_patch(p1)
+    ax.plot([0.04, 0.68], [0.85, 0.85], color='#c9a400', lw=2)
+    for nm, y in [(420, 0.05), (480, 0.2), (530, 0.35), (580, 0.5), (650, 0.68)]:
+        ax.plot([0.68, 2.0], [0.85, y], color=_wl_rgb(nm), lw=1.5)
+    ax.add_patch(Rectangle((2.0, -0.05), 0.05, 0.42, color=INK))
+    ax.add_patch(Rectangle((2.0, 0.45), 0.05, 0.4, color=INK))
+    ax.text(1.85, 0.92, 'board with small hole', fontsize=8)
+    ax.add_patch(Rectangle((3.0, -0.05), 0.05, 0.3, color=INK))
+    ax.add_patch(Rectangle((3.0, 0.32), 0.05, 0.5, color=INK))
+    ax.plot([2.05, 3.0], [0.41, 0.285], color=_wl_rgb(580), lw=2)
+    p2 = Polygon([[3.4, 0.0], [3.7, 0.8], [4.0, 0.0]], closed=True, facecolor='#dfe9f5', edgecolor=INK)
+    ax.add_patch(p2)
+    ax.plot([3.05, 3.58], [0.285, 0.25], color=_wl_rgb(580), lw=2)
+    ax.plot([3.85, 4.8], [0.25, -0.15], color=_wl_rgb(580), lw=2)
+    ax.text(3.95, 0.35, 'refracted again,\nbut no new colours', fontsize=8)
+    ax.text(0.55, -0.25, 'first prism: spectrum', fontsize=8)
+    ax.text(2.9, -0.4, 'second prism: one colour in, same colour out', fontsize=8)
+    ax.set_xlim(-0.9, 5.0); ax.set_ylim(-0.5, 1.8); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title("Newton's experimentum crucis (1666–1672, schematic)", fontsize=9)
+    save('DPS-4-newton')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -51,6 +51,7 @@ import WikiPhysics.DiffuseSky
 import WikiPhysics.DiffusionEquation
 import WikiPhysics.FissionDiscovery
 import WikiPhysics.DispersionWaterWaves
+import WikiPhysics.DispersivePrism
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
