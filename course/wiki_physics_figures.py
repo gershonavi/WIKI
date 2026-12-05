@@ -8931,6 +8931,87 @@ def fbd_polygon():
     save('FBD-4-polygon')
 
 
+
+@fig('FNI-1-wiener')
+def fni_wiener():
+    rng = np.random.default_rng(4)
+    D, T, n = 1.0, 1.0, 400
+    t = np.linspace(0, T, n + 1)
+    dt = T / n
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    for k in range(25):
+        w = np.concatenate([[0], np.cumsum(rng.normal(0, np.sqrt(2 * D * dt), n))])
+        axs[0].plot(t, w, lw=0.6, color=BLUE, alpha=0.5)
+    axs[0].plot(t, 2 * np.sqrt(2 * D * t), color=RED, lw=1.5, ls='--', label='±2√(2Dt)')
+    axs[0].plot(t, -2 * np.sqrt(2 * D * t), color=RED, lw=1.5, ls='--')
+    axs[0].set_xlabel('t'); axs[0].set_ylabel('w(t)')
+    axs[0].legend(fontsize=7, frameon=False, loc='upper left')
+    axs[0].set_title('paths drawn from the Wiener measure (D = 1)', fontsize=8)
+    N = 200000
+    W = np.cumsum(rng.normal(0, np.sqrt(2 * D * dt), (N, 8)), axis=1)
+    x = np.linspace(-6, 6, 300)
+    for j, col in [(1, ORANGE), (3, GREEN), (7, BLUE)]:
+        tt = (j + 1) * dt * 50
+        Wj = np.cumsum(rng.normal(0, np.sqrt(2 * D * tt / (j + 1)), (N, j + 1)), axis=1)[:, -1]
+        axs[1].hist(Wj, bins=120, range=(-6, 6), density=True, histtype='step', color=col)
+        axs[1].plot(x, np.exp(-x ** 2 / (4 * D * tt)) / np.sqrt(4 * np.pi * D * tt), color=col, lw=1, ls='--', label=f't = {tt:.2f}: {j + 1} steps composed')
+    axs[1].set_xlabel('w(t)'); axs[1].set_ylabel('density')
+    axs[1].legend(fontsize=7, frameon=False)
+    axs[1].set_title('composing Gaussian steps gives a Gaussian of variance 2Dt', fontsize=8)
+    f.tight_layout()
+    save('FNI-1-wiener')
+
+
+@fig('FNI-2-oscillator')
+def fni_oscillator():
+    f, ax = plt.subplots(figsize=(6.2, 3.1))
+    betaw = np.array([0.5, 1.0, 2.0, 4.0])
+    Ns = np.arange(1, 65)
+    cols = [BLUE, ORANGE, GREEN, RED]
+    for bw, col in zip(betaw, cols):
+        eps = bw / Ns
+        th = np.arccosh(1 + eps ** 2 / 2)
+        ZN = 1 / (2 * np.sinh(Ns * th / 2))
+        Z = 1 / (2 * np.sinh(bw / 2))
+        ax.plot(Ns, ZN / Z, 'o-', color=col, ms=2.5, lw=1, label=f'βħω = {bw:g}')
+    ax.axhline(1, color=GREY, lw=0.8, ls=':')
+    ax.set_xscale('log')
+    ax.set_xlabel('number of time slices N'); ax.set_ylabel('Z_N / Z_exact')
+    ax.legend(fontsize=7, frameon=False)
+    ax.set_title('time-sliced path integral of the harmonic oscillator → 1/(2 sinh(βħω/2))', fontsize=8)
+    save('FNI-2-oscillator')
+
+
+@fig('FNI-3-field')
+def fni_field():
+    rng = np.random.default_rng(9)
+    L, a, m = 200, 1.0, 0.25
+    K = np.zeros((L, L))
+    for i in range(L):
+        K[i, i] = 2 / a ** 2 + m ** 2
+        K[i, (i + 1) % L] = -1 / a ** 2
+        K[i, (i - 1) % L] = -1 / a ** 2
+    C = np.linalg.inv(K)
+    Lc = np.linalg.cholesky(C)
+    S = 4000
+    fs = (Lc @ rng.normal(0, 1, (L, S))).T
+    f_, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    for k in range(3):
+        axs[0].plot(fs[k], lw=0.8)
+    axs[0].set_xlabel('lattice site x'); axs[0].set_ylabel('f(x)')
+    axs[0].set_title('samples of the Gaussian measure exp(−½ f·K f), K = −∂² + m²', fontsize=8)
+    r = np.arange(0, 30)
+    emp = [np.mean(fs[:, 0] * fs[:, rr]) for rr in r]
+    axs[1].plot(r, emp, 'o', color=BLUE, ms=3, label='⟨f(0) f(r)⟩ from the samples')
+    axs[1].plot(r, C[0, r], color=RED, lw=1.5, label='K⁻¹(0; r)')
+    axs[1].plot(r, np.exp(-m * r) / (2 * m), color=GREY, lw=1, ls='--', label='continuum e^(−m r)/(2m)')
+    axs[1].set_xlabel('separation r'); axs[1].set_ylabel('correlation')
+    axs[1].legend(fontsize=7, frameon=False)
+    axs[1].set_title('the two-point function is the inverse kernel', fontsize=8)
+    f_.tight_layout()
+    save('FNI-3-field')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

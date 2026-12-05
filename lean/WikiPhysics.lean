@@ -86,6 +86,7 @@ import WikiPhysics.FocalLength
 import WikiPhysics.FoucaultSpeedOfLight
 import WikiPhysics.FourMomentum
 import WikiPhysics.FreeBodyDiagram
+import WikiPhysics.FunctionalIntegration
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
