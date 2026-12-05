@@ -66,7 +66,7 @@ theorem pitch_example : Real.sqrt 0.25 = 0.5 ∧ 12.56 < 2 * Real.pi / 0.5 ∧ 2
 /-! ## Mirage and the setting Sun -/
 
 /-- Index of air `1 + 2.93 × 10⁻⁴ · 273.15/T`: between 30 °C and 50 °C, `Δn ≈ 1.6 × 10⁻⁵`. -/
-theorem mirage_dn : 1.5e-5 < 2.93e-4 * 273.15 / 303.15 - 2.93e-4 * 273.15 / 323.15 ∧
+theorem mirage_dn : (1.5e-5 : ℝ) < 2.93e-4 * 273.15 / 303.15 - 2.93e-4 * 273.15 / 323.15 ∧
     (2.93e-4 : ℝ) * 273.15 / 303.15 - 2.93e-4 * 273.15 / 323.15 < 1.7e-5 := by norm_num
 
 /-- `cos θ = 1 − θ²/2 = 1 − Δn` gives `θ² = 2Δn`; for `Δn = 1.6 × 10⁻⁵`, `θ` is between 5.6 and
