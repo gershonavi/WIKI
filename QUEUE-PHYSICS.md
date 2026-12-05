@@ -129,7 +129,7 @@
 - [x] Elastic scattering
 - [x] Electric dipole spin resonance
 - [x] Electric flux
-- [ ] Electric heating
+- [x] Electric heating
 - [ ] Electrical resistivity and conductivity
 - [ ] Electron diffraction
 - [ ] Electrospray ionization
