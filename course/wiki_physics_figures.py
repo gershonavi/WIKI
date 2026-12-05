@@ -5387,6 +5387,81 @@ def dsr_tilt():
     save('DSR-4-tilt')
 
 
+# ===================================================================== Diffusion equation
+@fig('DFE-1-gaussian')
+def dfe_gauss():
+    rng = np.random.default_rng(8)
+    x = np.linspace(-6, 6, 400)
+    f, ax = plt.subplots(figsize=(5.6, 3.3))
+    walkers = np.zeros(20000)
+    D = 0.5
+    t_prev = 0
+    for t, col in [(0.25, RED), (1.0, ORANGE), (4.0, BLUE)]:
+        steps = int((t - t_prev) / 0.01)
+        for _ in range(steps):
+            walkers += rng.choice([-0.1, 0.1], size=walkers.size)
+        t_prev = t
+        ax.hist(walkers, bins=np.arange(-6.1, 6.11, 0.2), density=True, color=col, alpha=0.25)
+        ax.plot(x, np.exp(-x ** 2 / (4 * D * t)) / np.sqrt(4 * np.pi * D * t), color=col, lw=2, label=f't = {t}')
+    ax.set_xlabel('x'); ax.set_ylabel(r'density $\phi(x,t)$')
+    ax.set_title(r'random walkers (histograms) vs $\phi=(4\pi Dt)^{-1/2}e^{-x^2/4Dt}$', fontsize=9)
+    ax.legend(fontsize=8)
+    save('DFE-1-gaussian')
+
+
+@fig('DFE-2-msd')
+def dfe_msd():
+    rng = np.random.default_rng(9)
+    f, axs = plt.subplots(1, 2, figsize=(6.8, 3.1))
+    for k in range(6):
+        steps = rng.normal(size=(2000, 2))
+        path = np.cumsum(steps, axis=0)
+        axs[0].plot(path[:, 0], path[:, 1], lw=0.6)
+    axs[0].set_aspect('equal'); axs[0].set_title('six Brownian paths (2000 steps)', fontsize=9)
+    axs[0].set_xticks([]); axs[0].set_yticks([])
+    W = np.cumsum(rng.normal(size=(3000, 500)), axis=1)
+    msd = (W ** 2).mean(axis=0)
+    n = np.arange(1, 501)
+    axs[1].loglog(n, msd, color=BLUE, lw=2, label='simulated ⟨x²⟩')
+    axs[1].loglog(n, n, color=RED, ls='--', label='⟨x²⟩ = 2Dt (slope 1)')
+    axs[1].set_xlabel('time (steps)'); axs[1].set_ylabel('mean-square displacement')
+    axs[1].legend(fontsize=8)
+    f.tight_layout()
+    save('DFE-2-msd')
+
+
+@fig('DFE-3-modes')
+def dfe_modes():
+    x = np.linspace(0, 1, 400)
+    D = 1e-3
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    for t, col in [(0, INK), (20, BLUE), (100, GREEN), (400, RED)]:
+        u = np.sin(np.pi * x) * np.exp(-D * np.pi ** 2 * t) + 0.5 * np.sin(8 * np.pi * x) * np.exp(-D * (8 * np.pi) ** 2 * t)
+        ax.plot(x, u, color=col, lw=1.6, label=f't = {t}')
+    ax.set_xlabel('x'); ax.set_ylabel('φ')
+    ax.set_title(r'each Fourier mode decays as $e^{-Dk^2t}$: fine detail disappears first', fontsize=9)
+    ax.legend(fontsize=8)
+    save('DFE-3-modes')
+
+
+@fig('DFE-4-nonlinear')
+def dfe_nonlin():
+    x = np.linspace(-4, 4, 600)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    for t, col in [(0.2, RED), (1.0, BLUE)]:
+        # Barenblatt for D = phi (m = 2), 1-D: phi = t^{-1/3} (C - x^2/(12 t^{2/3}))_+
+        C = 1.0
+        ph = t ** (-1 / 3) * np.clip(C - x ** 2 / (12 * t ** (2 / 3)), 0, None)
+        mass = np.trapezoid(ph, x)
+        ax.plot(x, ph, color=col, lw=2, label=f'nonlinear D ∝ φ, t = {t}')
+        g = mass * np.exp(-x ** 2 / (4 * 0.5 * t)) / np.sqrt(4 * np.pi * 0.5 * t)
+        ax.plot(x, g, color=col, lw=1, ls='--', label=f'linear, t = {t}')
+    ax.set_xlabel('x'); ax.set_ylabel('φ')
+    ax.set_title('nonlinear (porous-medium) diffusion: a sharp front moving at finite speed', fontsize=8.5)
+    ax.legend(fontsize=7.5)
+    save('DFE-4-nonlinear')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

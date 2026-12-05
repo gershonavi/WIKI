@@ -48,6 +48,7 @@ import WikiPhysics.DBrane
 import WikiPhysics.Daylight
 import WikiPhysics.DecayProduct
 import WikiPhysics.DiffuseSky
+import WikiPhysics.DiffusionEquation
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
