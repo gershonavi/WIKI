@@ -41,7 +41,8 @@ theorem SI_h_within_error_bar : (pm 6.626070133e-34 0.000000060e-34).mem h := by
 
 /-- Relative resolution 6.0 × 10⁻⁴²/6.626 × 10⁻³⁴ ≈ 9.06 × 10⁻⁹, i.e. about 9 μg per kg. -/
 theorem resolution_ug_per_kg :
-    9e-9 < 0.000000060e-34 / 6.626070133e-34 ∧ 0.000000060e-34 / 6.626070133e-34 < 9.1e-9 := by
+    (9e-9 : ℝ) * 6.626070133e-34 < 0.000000060e-34 ∧
+      (0.000000060e-34 : ℝ) < 9.1e-9 * 6.626070133e-34 := by
   constructor <;> norm_num
 
 /-- A kilogram wrong by 50 μg would shift h by 5 × 10⁻⁸ relative: excluded. -/
