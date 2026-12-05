@@ -22,7 +22,7 @@ theorem cos_sin_integral : ∫ θ in (0 : ℝ)..(π / 2), cos θ * sin θ = 1 / 
     intro x _
     have := ((hasDerivAt_sin x).pow 2).div_const 2
     convert this using 1
-    simp; ring
+    first | ring1 | (norm_num; ring1) | (simp; ring1) | simp | norm_num
   rw [integral_eq_sub_of_hasDerivAt hd (by apply Continuous.intervalIntegrable; fun_prop)]
   simp
 
@@ -49,6 +49,10 @@ theorem max_concentration :
   have hs2 := Real.sin_gt_sub_cube hpos (by norm_num)
   have hspos : 0 < sin (0.004653 : ℝ) := by linarith [show (0:ℝ) < 0.004653 - 0.004653 ^ 3 / 4 by norm_num]
   have hsq : 0 < sin (0.004653 : ℝ) ^ 2 := by positivity
+  have hup : sin (0.004653 : ℝ) ^ 2 < (0.004653 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ hs1 hspos.le (by norm_num)
+  have hdn : (0.004653 - 0.004653 ^ 3 / 4 : ℝ) ^ 2 < sin (0.004653 : ℝ) ^ 2 :=
+    pow_lt_pow_left₀ hs2 (by norm_num) (by norm_num)
   constructor
   · rw [lt_div_iff₀ hsq]; nlinarith
   · rw [div_lt_iff₀ hsq]; nlinarith
