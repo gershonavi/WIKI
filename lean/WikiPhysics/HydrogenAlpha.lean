@@ -42,7 +42,9 @@ theorem thermal_width (w l2 : ℝ) (hl1 : 0.693 < l2) (hl2 : l2 < 0.694) (hw : 0
     0.0465 < w ∧ w < 0.0470 := by
   have key : w ^ 2 = 656.28 ^ 2 * (8 * 1.380649e-23 * 1e4 * l2 / (1.6735575e-27 * 299792458 ^ 2)) := by
     rw [← h]; field_simp
-  constructor <;> nlinarith
+  have b1 : (0.0465 : ℝ) ^ 2 < w ^ 2 := by rw [key]; norm_num; linarith
+  have b2 : w ^ 2 < (0.0470 : ℝ) ^ 2 := by rw [key]; norm_num; linarith
+  exact ⟨lt_of_pow_lt_pow_left₀ 2 hw.le b1, lt_of_pow_lt_pow_left₀ 2 (by norm_num) b2⟩
 
 theorem log_two_bounds : (0.693 : ℝ) < Real.log 2 ∧ Real.log 2 < 0.694 := by
   constructor
