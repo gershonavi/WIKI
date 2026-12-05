@@ -11602,6 +11602,69 @@ def hss_balmer():
     save('HSS-3-balmer')
 
 
+# ---------- Hydrogen-alpha ----------
+@fig('HAL-1-filter')
+def hal_filter():
+    lam0 = 656.28
+    lam = np.linspace(650, 662, 6000)
+    d = 0.2e6   # etalon gap in nm (0.2 mm)
+    F = 4 * 15 ** 2 / np.pi ** 2 * 1.0   # coefficient of finesse for reflective finesse ~15
+    m = np.round(2 * d / lam0)
+    dd = m * lam0 / 2   # tune the gap so that one order sits on H-alpha
+    T_et = 1 / (1 + F * np.sin(2 * np.pi * dd / lam) ** 2)
+    T_block = np.exp(-0.5 * ((lam - lam0) / (1.0 / 2.355)) ** 2)
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ax.plot(lam, T_et, color=BLUE, lw=1, label='etalon alone (gap 0.2 mm)')
+    ax.plot(lam, T_block, color=GREY, lw=1.2, ls='--', label='blocking filter (1 nm)')
+    ax.plot(lam, T_et * T_block, color=RED, lw=2, label='combined')
+    ax.set_xlabel('wavelength in air (nm)'); ax.set_ylabel('transmission'); ax.set_xlim(651, 661.5)
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(f'free spectral range $\\lambda^2/2d$ = {lam0 ** 2 / (2 * d):.2f} nm', fontsize=9)
+    ax = axs[1]
+    lz = np.linspace(655.6, 657.0, 3000)
+    wth = 0.047 / 2.355
+    line = 1 - 0.8 * np.exp(-0.5 * ((lz - lam0) / (0.05)) ** 2)   # solar absorption line (schematic)
+    ax.plot(lz, line, color=INK, lw=1.6, label='solar H$\\alpha$ absorption (schematic)')
+    shift = lam0 * 100e3 / 299792458
+    ax.plot(lz, 1 - 0.8 * np.exp(-0.5 * ((lz - lam0 - shift) / 0.05) ** 2), color=ORANGE, lw=1.2, ls='--',
+            label=f'gas receding at 100 km/s: +{shift:.2f} nm')
+    pb = np.exp(-0.5 * ((lz - lam0) / (0.07 / 2.355)) ** 2)
+    ax.fill_between(lz, 0, pb, color=RED, alpha=0.2, label='0.07 nm passband')
+    ax.set_xlabel('wavelength in air (nm)'); ax.set_xlim(655.6, 657.0); ax.set_ylim(0, 1.25)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('the passband is as narrow as the line itself', fontsize=9)
+    f.tight_layout()
+    save('HAL-1-filter')
+
+
+@fig('HAL-2-recombination')
+def hal_recombination():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8), gridspec_kw=dict(width_ratios=[1.2, 1]))
+    ax = axs[0]
+    E = lambda n: -13.6057 / n ** 2
+    for n in range(1, 7):
+        ax.plot([0, 6], [E(n), E(n)], color=GREY, lw=1); ax.text(6.1, E(n), f'n={n}', fontsize=7, va='center')
+    ax.plot([0, 6], [0, 0], color=INK, lw=1, ls='--'); ax.text(6.1, 0.4, 'p + e$^-$', fontsize=7)
+    arrow(ax, (0.5, 1.2), (0.5, E(5)), c=GREEN, lw=1.4); ax.text(0.6, 0.6, 'recombination', fontsize=7, color=GREEN)
+    arrow(ax, (1.3, E(5)), (1.3, E(3)), c=GREY, lw=1.2)
+    arrow(ax, (2.1, E(3)), (2.1, E(2)), c=RED, lw=2.2); ax.text(2.2, -2.5, 'H$\\alpha$', fontsize=9, color=RED)
+    arrow(ax, (2.9, E(2)), (2.9, E(1)), c=BLUE, lw=1.4); ax.text(3.0, -9, 'Ly$\\alpha$ (absorbed\nand re-emitted\nin the nebula)', fontsize=7, color=BLUE)
+    ax.set_xlim(0, 7); ax.set_ylim(-14.5, 2); ax.set_xticks([]); ax.set_ylabel('energy (eV)')
+    ax.set_title('recombination and cascade in an H II region', fontsize=9)
+    ax = axs[1]
+    labs = ['H$\\alpha$', 'H$\\beta$', 'H$\\gamma$', 'H$\\delta$']
+    vals = [2.86, 1.0, 0.468, 0.259]
+    ax.bar(range(4), vals, color=[RED, '#2aa198', BLUE, '#6c3fc1'])
+    for k, v in enumerate(vals):
+        ax.text(k, v + 0.05, f'{v}', ha='center', fontsize=8)
+    ax.set_xticks(range(4)); ax.set_xticklabels(labs)
+    ax.set_ylabel('intensity relative to H$\\beta$')
+    ax.set_title('Balmer decrement, case B, $T$ = 10$^4$ K\n(Osterbrock & Ferland)', fontsize=9)
+    f.tight_layout()
+    save('HAL-2-recombination')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
