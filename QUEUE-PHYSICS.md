@@ -134,7 +134,7 @@
 - [x] Electron diffraction
 - [x] Electrospray ionization
 - [x] Electrostatic generator
-- [ ] Embodied energy
+- [x] Embodied energy
 - [=] Endothermic process — מכוסה בוויקיפדיה העברית: תגובה אנדותרמית (ההפניה "אנדותרמי" מובילה אליו)
 - [ ] Energy density
 - [ ] Ensemble interpretation
