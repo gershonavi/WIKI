@@ -87,7 +87,7 @@
 - [x] Boiling water reactor
 - [x] Bonding in solids
 - [x] Born rule
-- [ ] Bound state
+- [x] Bound state
 - [ ] Breaking wave
 - [ ] Caesium standard
 - [ ] Canonical ensemble
