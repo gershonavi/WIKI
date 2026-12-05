@@ -40,6 +40,7 @@ import WikiPhysics.CosmicVariance
 import WikiPhysics.CosmologicalPrinciple
 import WikiPhysics.Cosmos
 import WikiPhysics.CoulombScattering
+import WikiPhysics.CowanReines
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

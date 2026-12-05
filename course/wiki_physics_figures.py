@@ -4773,6 +4773,84 @@ def csc_scr():
     save('CSC-4-screened')
 
 
+# ===================================================================== Cowan–Reines neutrino experiment
+@fig('CRX-1-detector')
+def crx_det():
+    ax = blank(6.4, 4.0)
+    for y, lab in zip([4.0, 2.0, 0.0], ['scintillator I', 'scintillator II', 'scintillator III']):
+        ax.add_patch(Rectangle((0, y), 6, 0.8, fc='#fff4d6', ec=INK))
+        ax.text(5.9, y + 0.4, lab, ha='right', va='center', fontsize=8)
+        for xx in [-0.35, 6.05]:
+            ax.add_patch(Rectangle((xx, y + 0.2), 0.3, 0.4, fc=GREY, ec=INK))
+    for y, lab in zip([3.0, 1.0], ['target A: water + CdCl₂', 'target B: water + CdCl₂']):
+        ax.add_patch(Rectangle((0.3, y), 5.4, 0.8, fc='#dbe9f8', ec=INK))
+        ax.text(5.6, y + 0.4, lab, ha='right', va='center', fontsize=8)
+    P = np.array([1.2, 3.4])
+    arrow(ax, (-1.2, 5.3), P, c=GREEN, lw=1.5)
+    ax.text(-1.3, 5.35, r'$\bar\nu_e$ from reactor', color=GREEN, fontsize=8.5, va='bottom')
+    ax.plot(*P, 'o', color=INK, ms=4)
+    arrow(ax, P, (1.2, 4.5), c=RED, lw=1.4); arrow(ax, P, (1.2, 2.3), c=RED, lw=1.4)
+    ax.text(0.25, 4.45, 'γ', color=RED, fontsize=9); ax.text(0.25, 2.25, 'γ', color=RED, fontsize=9)
+    N = np.array([2.9, 3.35])
+    ax.plot([P[0], 1.7, 2.2, 2.5, N[0]], [P[1], 3.6, 3.2, 3.55, N[1]], color=BLUE, lw=1, ls=':')
+    ax.plot(*N, 'o', color=BLUE, ms=4)
+    arrow(ax, N, (3.3, 4.55), c=ORANGE, lw=1.4); arrow(ax, N, (3.6, 2.25), c=ORANGE, lw=1.4)
+    ax.text(0.15, -0.45, 'red: two 511 keV photons from e⁺ annihilation (prompt)   ·   blue: neutron drifts a few μs',
+            fontsize=7, color=INK)
+    ax.text(0.15, -0.8, 'orange: γ cascade after capture on cadmium (delayed)   ·   grey: photomultipliers', fontsize=7, color=INK)
+    ax.set_xlim(-1.6, 6.6); ax.set_ylim(-1.0, 5.8)
+    save('CRX-1-detector')
+
+
+@fig('CRX-2-spectrum')
+def crx_spec():
+    E = np.linspace(1.806, 9, 400)
+    phi = np.exp(0.870 - 0.160 * E - 0.0910 * E ** 2)   # Vogel-Engel fit, 235U, per fission per MeV
+    Ee = E - 1.293; pe = np.sqrt(np.clip(Ee ** 2 - 0.511 ** 2, 0, None))
+    sig = 9.52e-44 * Ee * pe   # cm^2, zeroth order
+    f, ax = plt.subplots(figsize=(5.6, 3.3))
+    Ef = np.linspace(0.5, 9, 400)
+    ax.plot(Ef, np.exp(0.870 - 0.160 * Ef - 0.0910 * Ef ** 2) / 1.5, color=BLUE, lw=1.6, label='reactor flux (scaled)')
+    ax.plot(E, sig / sig.max(), color=GREEN, lw=1.6, label='cross-section (scaled)')
+    prod = phi * sig
+    ax.fill_between(E, 0, prod / prod.max(), color=RED, alpha=0.3, label='detected spectrum = flux × σ')
+    ax.axvline(1.806, color=GREY, ls='--', lw=0.8)
+    ax.text(1.85, 0.92, 'threshold\n1.806 MeV', fontsize=7.5, color=GREY)
+    ax.set_xlabel('antineutrino energy (MeV)')
+    ax.set_ylabel('arbitrary units')
+    ax.legend(fontsize=7.5)
+    save('CRX-2-spectrum')
+
+
+@fig('CRX-3-delayed')
+def crx_delay():
+    rng = np.random.default_rng(2)
+    sig = rng.exponential(5.0, 600)
+    bkg = rng.uniform(0, 30, 260)
+    f, ax = plt.subplots(figsize=(5.4, 3.1))
+    ax.hist([bkg, sig], bins=np.arange(0, 31, 1), stacked=True, color=[GREY, BLUE], label=['accidental coincidences', 'neutron capture after e⁺'])
+    ax.set_xlabel('delay between prompt and delayed pulse (μs)')
+    ax.set_ylabel('events (simulated)')
+    ax.set_title('delayed coincidence: the signature of inverse beta decay', fontsize=9)
+    ax.legend(fontsize=8)
+    save('CRX-3-delayed')
+
+
+@fig('CRX-4-beta')
+def crx_beta():
+    Q = 0.782; me = 0.511
+    T = np.linspace(0.0005, Q - 0.0005, 400)
+    E = T + me; p = np.sqrt(E ** 2 - me ** 2)
+    N = p * E * (Q - T) ** 2
+    f, ax = plt.subplots(figsize=(5.4, 3.1))
+    ax.plot(T * 1000, N / N.max(), color=BLUE, lw=2, label='observed: continuous (3 bodies)')
+    ax.axvline(Q * 1000, color=RED, lw=2, label='expected if only e⁻ + p (2 bodies)')
+    ax.set_xlabel('electron kinetic energy (keV), free-neutron decay')
+    ax.set_ylabel('relative number')
+    ax.legend(fontsize=8)
+    save('CRX-4-beta')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
