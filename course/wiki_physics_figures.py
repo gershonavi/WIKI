@@ -15328,6 +15328,66 @@ def nfc_abundance():
     save('NFC-3-abundance')
 
 
+
+@fig('NIS-1-weisskopf')
+def nis_weisskopf():
+    f, ax = plt.subplots(figsize=(7.4, 4.0))
+    A = 100
+    E = np.logspace(-2, 0.5, 200)
+    lam = {r'E1': 1.0e14 * A ** (2 / 3) * E ** 3, r'E2': 7.3e7 * A ** (4 / 3) * E ** 5, r'E3': 34 * A ** 2 * E ** 7,
+           r'E4': 1.1e-5 * A ** (8 / 3) * E ** 9, r'E5': 2.4e-12 * A ** (10 / 3) * E ** 11}
+    cols = [BLUE, GREEN, ORANGE, RED, INK]
+    for (k, v), col in zip(lam.items(), cols):
+        ax.loglog(E * 1000, np.log(2) / v, color=col, lw=2, label=k)
+    for y, lab in ((1e-9, '1 ns: "isomer" threshold'), (3600, '1 hour'), (3.15e7, '1 year')):
+        ax.axhline(y, color=GREY, ls=':', lw=1); ax.text(11, y * 1.8, lab, fontsize=7, color=GREY)
+    ax.set_xlabel('transition energy (keV)'); ax.set_ylabel('Weisskopf half-life (s)')
+    ax.set_ylim(1e-17, 1e18); ax.legend(fontsize=8, frameon=False, loc='upper right', ncol=5)
+    ax.set_title(r'single-particle (Weisskopf) estimates, A = 100: each extra unit of $L$ costs ~5 orders of magnitude', fontsize=9)
+    f.tight_layout()
+    save('NIS-1-weisskopf')
+
+
+@fig('NIS-2-levels')
+def nis_levels():
+    f, axs = plt.subplots(1, 3, figsize=(10.0, 4.0))
+    schemes = [('technetium-99', [(0, 0.0, '9/2+', 'ground (2.1×10⁵ y)'), (140.5, 0.82, '7/2+', ''), (142.7, 1.0, '1/2−', 'isomer, 6.01 h')],
+                [(1.0, 0.82, 'E3, 2.2 keV (mostly by\nconversion electrons)'), (0.82, 0.0, 'M1, 140.5 keV\n(the medical gamma)')]),
+               ('barium-137', [(0, 0.0, '3/2+', 'ground (stable)'), (661.7, 1.0, '11/2−', 'isomer, 2.55 min')],
+                [(1.0, 0.0, 'M4, 661.7 keV')]),
+               ('tantalum-180', [(0, 0.0, '1+', 'ground (8.15 h)'), (39.5, 0.51, '2+', ''), (77.2, 1.0, '9−', 'isomer, > 2.9×10¹⁷ y')],
+                [(1.0, 0.51, 'would need E7 (or M8):\nnever observed')])]
+    for ax, (name, levels, trans) in zip(axs, schemes):
+        for E, y, J, lab in levels:
+            ax.plot([0, 1], [y, y], color=INK, lw=2)
+            ax.text(-0.05, y, J, ha='right', va='center', fontsize=9)
+            ax.text(1.05, y, ('%.1f keV' % E if E else '0') + ('\n' + lab if lab else ''), ha='left', va='center', fontsize=7)
+        for k, (y1, y2, lab) in enumerate(trans):
+            x = 0.25 + 0.4 * k
+            ax.add_patch(FancyArrowPatch((x, y1), (x, y2 + 0.01), arrowstyle='->', mutation_scale=10, color=RED, lw=1.5))
+            ax.text(x + 0.03, (y1 + y2) / 2, lab, fontsize=7, color=RED)
+        ax.set_xlim(-0.4, 1.9); ax.set_ylim(-0.12, 1.15); ax.axis('off'); ax.set_title(name, fontsize=9)
+    f.suptitle('why isomers live long: a large spin difference between the isomer and the states below it (levels not to scale)', fontsize=9)
+    f.tight_layout()
+    save('NIS-2-levels')
+
+
+@fig('NIS-3-shape')
+def nis_shape():
+    from scipy.interpolate import PchipInterpolator
+    f, ax = plt.subplots(figsize=(7.2, 3.6))
+    cs = PchipInterpolator([-0.1, 0.25, 0.5, 0.72, 0.98, 1.3, 1.6], [3, 0, 6, 2.4, 5.5, 0, -3])
+    b = np.linspace(-0.1, 1.6, 400)
+    ax.plot(b, cs(b), color=BLUE, lw=2)
+    ax.plot([0.18, 0.32], [0.4, 0.4], color=INK, lw=2); ax.text(0.12, 0.9, 'ground state', fontsize=8)
+    ax.plot([0.65, 0.79], [3.0, 3.0], color=RED, lw=2); ax.text(0.56, 3.4, 'shape (fission) isomer', fontsize=8, color=RED)
+    ax.annotate('', xy=(1.32, -0.3), xytext=(0.82, 3.0), arrowprops=dict(arrowstyle='->', color=RED, ls='--'))
+    ax.text(1.15, 2.2, 'tunnelling through\nthe outer barrier:\nfission (ns–ms)', fontsize=8, color=RED)
+    ax.set_xlabel('elongation of the nucleus'); ax.set_ylabel('energy (MeV, schematic)'); ax.set_ylim(-3.5, 7.5)
+    ax.set_title('double-humped fission barrier of an actinide: the second minimum holds a strongly deformed isomer', fontsize=9)
+    f.tight_layout()
+    save('NIS-3-shape')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

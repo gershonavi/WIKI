@@ -174,6 +174,7 @@ import WikiPhysics.NonlinearMetamaterial
 import WikiPhysics.NonlinearPDE
 import WikiPhysics.FeynmanCheckerboard
 import WikiPhysics.NuclearFuelCycle
+import WikiPhysics.NuclearIsomer
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
