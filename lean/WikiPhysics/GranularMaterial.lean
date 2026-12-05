@@ -65,16 +65,18 @@ theorem collision_loss (v1 v2 e : ℝ) :
 theorem collision_momentum (v1 v2 e : ℝ) :
     ((v1 + v2) / 2 - e * (v1 - v2) / 2) + ((v1 + v2) / 2 + e * (v1 - v2) / 2) = v1 + v2 := by ring
 
-/-- Haff's law: derivative of `T₀ (1 + t/τ)⁻²`. -/
+/-- Haff's law: derivative of `T₀ ((1 + t/τ)(1 + t/τ))⁻¹`. -/
 theorem haff (T0 τ t : ℝ) (hτ : τ ≠ 0) (hu : 0 < 1 + t / τ) :
-    HasDerivAt (fun t => T0 * ((1 + t / τ) ^ 2)⁻¹) (-2 * T0 / (τ * (1 + t / τ) ^ 3)) t := by
+    HasDerivAt (fun t => T0 * ((1 + t / τ) * (1 + t / τ))⁻¹)
+      (-2 * T0 / (τ * (1 + t / τ) ^ 3)) t := by
   have h : HasDerivAt (fun t => 1 + t / τ) (1 / τ) t :=
     ((hasDerivAt_id' t).div_const τ).const_add 1
-  have h2 := (h.pow 2).inv (pow_ne_zero 2 hu.ne')
-  have h3 := h2.const_mul T0
+  have hne : (1 + t / τ) * (1 + t / τ) ≠ 0 := mul_ne_zero hu.ne' hu.ne'
+  have h3 := ((h.mul h).inv hne).const_mul T0
   refine h3.congr_deriv ?_
   have := hu.ne'
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-! ## Ulam model -/
 
