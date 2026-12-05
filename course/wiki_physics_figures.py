@@ -12885,6 +12885,49 @@ def lgr_sky():
     save('LGR-2-sky')
 
 
+@fig('LUM-1-lambert')
+def lum_lambert():
+    f = plt.figure(figsize=(9.0, 3.8))
+    ax = f.add_subplot(1, 2, 1, projection='polar')
+    th = np.linspace(-np.pi / 2, np.pi / 2, 300)
+    ax.plot(th, np.cos(th), color=BLUE, lw=2, label=r'intensity $I(\theta)=I_0\cos\theta$')
+    ax.plot(th, np.ones_like(th), color=RED, lw=2, ls='--', label=r'luminance $L=I/(A\cos\theta)$ = const')
+    ax.set_theta_zero_location('N'); ax.set_thetamin(-90); ax.set_thetamax(90)
+    ax.set_rticks([0.5, 1]); ax.tick_params(labelsize=7)
+    ax.legend(fontsize=7, frameon=False, loc='lower center', bbox_to_anchor=(0.5, -0.32))
+    ax.set_title('Lambertian surface: same brightness from every angle', fontsize=9)
+    ax = f.add_subplot(1, 2, 2)
+    t = np.linspace(0, np.pi / 2, 300)
+    ax.plot(np.degrees(t), np.cos(t) * np.sin(t) * 2 * np.pi, color=INK, lw=2,
+            label=r'$2\pi\,\cos\theta\,\sin\theta$')
+    ax.fill_between(np.degrees(t), 0, np.cos(t) * np.sin(t) * 2 * np.pi, color=BLUE, alpha=0.25)
+    ax.text(30, 1.0, r'area = $\pi$' + '\n' + r'so $M = \pi L$', fontsize=9)
+    ax.set_xlabel(r'emission angle $\theta$ (deg)'); ax.set_ylabel('weight per radian')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(r'why the factor is $\pi$, not $2\pi$', fontsize=9)
+    f.tight_layout()
+    save('LUM-1-lambert')
+
+
+@fig('LUM-2-scale')
+def lum_scale():
+    f, ax = plt.subplots(figsize=(8.5, 3.8))
+    items = [('dark-adapted eye threshold', 1e-6), ('moonless sky, 22 mag/arcsec²', 1.7e-4),
+             ('office paper, 500 lx', 127), ('computer display', 250), ('HDR display peak', 1000),
+             ('full Moon disc', 2.5e3), ('clear blue sky', 8e3), ('incandescent filament', 1e7),
+             ('Sun at noon', 1.6e9)]
+    y = np.arange(len(items))
+    ax.barh(y, [np.log10(v) + 7 for _, v in items], left=-7, color=[GREY, GREY, BLUE, BLUE, BLUE, ORANGE, ORANGE, RED, RED])
+    ax.set_yticks(y); ax.set_yticklabels([n for n, _ in items], fontsize=8)
+    ax.set_xlabel(r'luminance, $\log_{10}$(cd/m²)')
+    for yi, (_, v) in zip(y, items):
+        ax.text(np.log10(v) + 0.15, yi, f'{v:.2g}', va='center', fontsize=7)
+    ax.set_xlim(-7, 11)
+    ax.set_title('fifteen orders of magnitude of luminance (approximate values)', fontsize=9)
+    f.tight_layout()
+    save('LUM-2-scale')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
