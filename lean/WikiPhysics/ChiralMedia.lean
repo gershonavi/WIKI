@@ -36,7 +36,7 @@ theorem rotation_angle (Δn d lam : ℝ) : (2 * Real.pi * Δn * d / lam) / 2 = R
 
 /-- Quartz at 589 nm: 21.7°/mm. With `θ = 21.7° = 21.7 π/180` rad over `d = 1 mm`,
 `Δn = θλ/(πd) = 21.7 · 589 × 10⁻⁹ /(180 · 10⁻³)` (π cancels): about 7.1 × 10⁻⁵. -/
-theorem quartz_dn : 7.09e-5 < 21.7 * 589e-9 / (180 * 1e-3) ∧ (21.7 * 589e-9 / (180 * 1e-3) : ℝ) < 7.11e-5 := by
+theorem quartz_dn : (7.09e-5 : ℝ) < 21.7 * 589e-9 / (180 * 1e-3) ∧ (21.7 * 589e-9 / (180 * 1e-3) : ℝ) < 7.11e-5 := by
   constructor <;> norm_num
 
 /-- Biot's law check: `ρ λ²` is nearly constant for quartz — 21.7 × 589.3² vs 48.9 × 404.7²
