@@ -53,7 +53,12 @@ theorem dipole_consistent : |dipole_theory - dipole_measured| < 0.0021 := by
   obtain ⟨h3, h4⟩ := dipole_bar
   simp only [pm] at h1 h2 h3 h4
   unfold dipole_theory
+  have ht1 : (3.3611 : ℝ) ≤ 2725.48 * v_sun / 299792.458 := by
+    rw [le_div_iff₀ (by norm_num)]; norm_num at h1 ⊢; linarith
+  have ht2 : 2725.48 * v_sun / 299792.458 ≤ (3.36312 : ℝ) := by
+    rw [div_le_iff₀ (by norm_num)]; norm_num at h2 ⊢; linarith
   rw [abs_lt]
-  constructor <;> nlinarith
+  norm_num at h3 h4
+  constructor <;> linarith
 
 end WikiPhysics.CosmologicalPrinciple
