@@ -107,7 +107,7 @@ theorem mars_transfer : 0.708 < Real.sqrt (((1 + 1.5237) / 2) ^ 3) / 2 ∧
   have h2 : Real.sqrt (((1 + 1.5237) / 2) ^ 3) < 1.418 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
   constructor <;> linarith
 
-def mercuryGR : ℝ :=
+noncomputable def mercuryGR : ℝ :=
   3888000 * 1.32712440018e20 * (36525 / 87.969) / (299792458 ^ 2 * 5.7909050e10 * (1 - 0.205630 ^ 2))
 
 axiom mercury_obs : ℝ
