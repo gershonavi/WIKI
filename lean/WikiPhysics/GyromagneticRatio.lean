@@ -35,8 +35,8 @@ theorem spin_over_cyclotron (g e B m : ℝ) (he : e ≠ 0) (hB : B ≠ 0) (hm : 
 /-- Proton, `γ̄_p = γ_p/2π` in Hz/T. -/
 theorem proton_bar : (42.5774e6 : ℝ) < 2.6752218708e8 / (2 * Real.pi) ∧
     2.6752218708e8 / (2 * Real.pi) < (42.5775e6 : ℝ) := by
-  have h1 := Real.pi_gt_d6
-  have h2 := Real.pi_lt_d6
+  have h1 := Real.pi_gt_d20
+  have h2 := Real.pi_lt_d20
   constructor
   · rw [lt_div_iff₀ (by positivity)]; nlinarith
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
@@ -86,36 +86,46 @@ axiom ae_meas_bar : (pm 0.00115965218059 0.00000000000013).mem ae_meas
 /-- `α/π` with `α = 1/137.035999177`. -/
 noncomputable def x : ℝ := 1 / 137.035999177 / Real.pi
 
-theorem x_bounds : (0.0023228194 : ℝ) < x ∧ x < (0.0023228197 : ℝ) := by
-  have h1 := Real.pi_gt_d6
-  have h2 := Real.pi_lt_d6
+theorem x_bounds : (0.0023228194641953 : ℝ) < x ∧ x < (0.0023228194641954 : ℝ) := by
+  have h1 := Real.pi_gt_d20
+  have h2 := Real.pi_lt_d20
   have hp := Real.pi_pos
   unfold x
+  rw [div_div]
   constructor
-  · rw [lt_div_iff₀ hp]; nlinarith
-  · rw [div_lt_iff₀ hp]; nlinarith
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith
+  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+
+/-- Bounds on `x`, `x²`, `x³` (the QED partial sums are linear in these). -/
+theorem x_pows : (0.0023228194641953 : ℝ) < x ∧ x < 0.0023228194641954 ∧
+    (0.0023228194641953 : ℝ) ^ 2 < x ^ 2 ∧ x ^ 2 < (0.0023228194641954 : ℝ) ^ 2 ∧
+    (0.0023228194641953 : ℝ) ^ 3 < x ^ 3 ∧ x ^ 3 < (0.0023228194641954 : ℝ) ^ 3 := by
+  obtain ⟨b1, b2⟩ := x_bounds
+  have hx : (0 : ℝ) ≤ 0.0023228194641953 := by norm_num
+  have hx' : (0 : ℝ) ≤ x := by linarith
+  exact ⟨b1, b2, pow_lt_pow_left₀ b1 hx (by norm_num), pow_lt_pow_left₀ b2 hx' (by norm_num),
+    pow_lt_pow_left₀ b1 hx (by norm_num), pow_lt_pow_left₀ b2 hx' (by norm_num)⟩
 
 theorem order1 (a : ℝ) (ha : (pm 0.00115965218059 0.00000000000013).mem a) :
     |x / 2 - a| < (2e-6 : ℝ) := by
   obtain ⟨h1, h2⟩ := ha
-  obtain ⟨b1, b2⟩ := x_bounds
+  obtain ⟨b1, b2, -, -, -, -⟩ := x_pows
   simp only [pm] at h1 h2
-  rw [abs_lt]; constructor <;> nlinarith
+  rw [abs_lt]; constructor <;> linarith
 
 theorem order2 (a : ℝ) (ha : (pm 0.00115965218059 0.00000000000013).mem a) :
     |x / 2 - 0.328478965579 * x ^ 2 - a| < (2e-8 : ℝ) := by
   obtain ⟨h1, h2⟩ := ha
-  obtain ⟨b1, b2⟩ := x_bounds
+  obtain ⟨b1, b2, c1, c2, -, -⟩ := x_pows
   simp only [pm] at h1 h2
-  rw [abs_lt]; constructor <;> nlinarith
+  rw [abs_lt]; constructor <;> linarith
 
 theorem order3 (a : ℝ) (ha : (pm 0.00115965218059 0.00000000000013).mem a) :
     |x / 2 - 0.328478965579 * x ^ 2 + 1.181241456 * x ^ 3 - a| < (6e-11 : ℝ) := by
   obtain ⟨h1, h2⟩ := ha
-  obtain ⟨b1, b2⟩ := x_bounds
+  obtain ⟨b1, b2, c1, c2, d1, d2⟩ := x_pows
   simp only [pm] at h1 h2
-  have hx0 : 0 < x := by linarith
-  rw [abs_lt]; constructor <;> nlinarith [pow_pos hx0 2, pow_pos hx0 3, mul_pos hx0 hx0]
+  rw [abs_lt]; constructor <;> linarith
 
 theorem order3_meas : |x / 2 - 0.328478965579 * x ^ 2 + 1.181241456 * x ^ 3 - ae_meas| < (6e-11 : ℝ) :=
   order3 ae_meas ae_meas_bar
