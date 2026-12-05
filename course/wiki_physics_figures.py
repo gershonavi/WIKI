@@ -3002,6 +3002,115 @@ def bwr_pin():
     save('BWR-5-pin')
 
 
+# ===================================================================== Bonding in solids
+@fig('BIS-1-classes')
+def bis_classes():
+    f, axs = plt.subplots(1, 4, figsize=(7.2, 2.3))
+    for ax in axs:
+        ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-0.5, 3.5); ax.set_ylim(-0.5, 3.5)
+    ax = axs[0]
+    pts = [(i, j) for i in range(4) for j in range(4)]
+    for (i, j) in pts:
+        for (di, dj) in [(1, 0), (0, 1)]:
+            if i + di < 4 and j + dj < 4:
+                ax.plot([i, i + di], [j, j + dj], color=BLUE, lw=3, alpha=0.5)
+        ax.add_patch(Circle((i, j), 0.18, fc=INK))
+    ax.set_title('covalent network', fontsize=9)
+    ax = axs[1]
+    for (i, j) in pts:
+        pos = (i + j) % 2 == 0
+        ax.add_patch(Circle((i, j), 0.3 if pos else 0.42, fc=RED if pos else BLUE, alpha=0.8))
+        ax.text(i, j, '+' if pos else '−', ha='center', va='center', color='white', fontsize=9)
+    ax.set_title('ionic', fontsize=9)
+    ax = axs[2]
+    ax.add_patch(Rectangle((-0.5, -0.5), 4, 4, fc=ORANGE, alpha=0.25))
+    for (i, j) in pts:
+        ax.add_patch(Circle((i, j), 0.25, fc=GREY))
+        ax.text(i, j, '+', ha='center', va='center', fontsize=8, color='white')
+    rng = np.random.default_rng(2)
+    for _ in range(30):
+        ax.plot(*rng.uniform(-0.4, 3.4, 2), '.', color=ORANGE, ms=3)
+    ax.set_title('metallic', fontsize=9)
+    ax = axs[3]
+    for (i, j) in [(0.4, 0.4), (2.2, 0.6), (0.7, 2.3), (2.6, 2.6), (1.5, 1.4)]:
+        ax.add_patch(Circle((i - 0.22, j), 0.28, fc=GREEN, alpha=0.8))
+        ax.add_patch(Circle((i + 0.22, j), 0.28, fc=GREEN, alpha=0.8))
+    for (a, b) in [((0.4, 0.4), (1.5, 1.4)), ((2.2, 0.6), (1.5, 1.4)), ((0.7, 2.3), (1.5, 1.4)), ((2.6, 2.6), (1.5, 1.4))]:
+        ax.plot([a[0], b[0]], [a[1], b[1]], color=GREY, ls=':', lw=1)
+    ax.set_title('molecular', fontsize=9)
+    f.tight_layout()
+    save('BIS-1-classes')
+
+
+@fig('BIS-2-cohesive')
+def bis_cohesive():
+    data = [('diamond', 7.37, 3800, BLUE), ('Si', 4.63, 1687, BLUE), ('W', 8.90, 3695, ORANGE),
+            ('Cu', 3.49, 1358, ORANGE), ('Na', 1.113, 371, ORANGE), ('Hg', 0.67, 234, ORANGE),
+            ('NaCl', 3.28, 1074, RED), ('Ar', 0.080, 84, GREEN), ('Kr', 0.116, 116, GREEN), ('Xe', 0.16, 161, GREEN)]
+    f, ax = plt.subplots(figsize=(5.4, 3.4))
+    for n, E, Tm, col in data:
+        ax.plot(E, Tm, 'o', color=col, ms=6)
+        dx, dy = {'diamond': (0.55, 1.12), 'W': (1.08, 0.80)}.get(n, (1.08, 0.93))
+        ax.text(E * dx, Tm * dy, n, fontsize=8)
+    ax.set_xscale('log'); ax.set_yscale('log')
+    ax.set_xlabel('cohesive energy (eV per atom)')
+    ax.set_ylabel('melting point (K)')
+    for lab, col, y_ in [('covalent', BLUE, 0.95), ('metallic', ORANGE, 0.88), ('ionic', RED, 0.81), ('molecular', GREEN, 0.74)]:
+        ax.text(0.03, y_, lab, color=col, transform=ax.transAxes, fontsize=9)
+    E = np.logspace(-1.3, 1.1, 10)
+    ax.plot(E, 400 * E, color=GREY, ls='--', lw=0.8)
+    ax.text(0.5, 260, r'$T_m \approx E_{coh}\,/\,(30\,k_B)$', fontsize=8, color=GREY, rotation=28)
+    save('BIS-2-cohesive')
+
+
+@fig('BIS-3-potentials')
+def bis_potentials():
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.0))
+    k, M, n = 1.43996, 1.747565, 8
+    r0 = 0.2814
+    B = M * k * r0 ** (n - 1) / n
+    r = np.linspace(0.19, 0.6, 300)
+    axs[0].plot(r, -M * k / r + B / r ** n, color=INK, lw=2, label='total')
+    axs[0].plot(r, -M * k / r, color=RED, ls='--', lw=1, label='Madelung attraction')
+    axs[0].plot(r, B / r ** n, color=BLUE, ls='--', lw=1, label=r'repulsion $B/r^8$')
+    axs[0].axvline(r0, color=GREY, ls=':', lw=0.8)
+    axs[0].set_ylim(-14, 6)
+    axs[0].set_xlabel('Na–Cl distance (nm)')
+    axs[0].set_ylabel('energy per ion pair (eV)')
+    axs[0].set_title('NaCl (Born–Landé)', fontsize=9)
+    axs[0].legend(fontsize=7)
+    x = np.linspace(0.92, 2.0, 300)
+    A12, A6 = 12.13188, 14.45392
+    axs[1].plot(x, 2 * (A12 * x ** -12 - A6 * x ** -6), color=GREEN, lw=2)
+    axs[1].axhline(-8.61, color=GREY, ls=':', lw=0.8)
+    axs[1].axvline(1.0902, color=GREY, ls=':', lw=0.8)
+    axs[1].text(1.12, -8.2, r'$-8.61\,\varepsilon$ at $r_0 = 1.09\,\sigma$', fontsize=8)
+    axs[1].set_ylim(-10, 6)
+    axs[1].set_xlabel(r'nearest-neighbour distance $r/\sigma$')
+    axs[1].set_ylabel(r'energy per atom ($\varepsilon$)')
+    axs[1].set_title('noble-gas crystal (Lennard-Jones, fcc)', fontsize=9)
+    f.tight_layout()
+    save('BIS-3-potentials')
+
+
+@fig('BIS-4-ionic')
+def bis_ionic():
+    d = np.linspace(0, 3.5, 200)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(d, 100 * (1 - np.exp(-d ** 2 / 4)), color=INK, lw=2)
+    pts = [('C–C', 0.0), ('C–H', 0.35), ('H–Cl', 0.96), ('Si–O', 1.54), ('Al–O', 1.83), ('Na–Cl', 2.23),
+           ('K–F', 3.16)]
+    for n, dd in pts:
+        y = 100 * (1 - np.exp(-dd ** 2 / 4))
+        ax.plot(dd, y, 'o', color=RED)
+        ax.text(dd + 0.06, y - 5, n, fontsize=8)
+    ax.set_xlabel('electronegativity difference Δχ (Pauling)')
+    ax.set_ylabel('ionic character (%)')
+    ax.set_title(r'Pauling estimate $1-e^{-\Delta\chi^2/4}$', fontsize=9)
+    ax.set_ylim(-3, 100)
+    save('BIS-4-ionic')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
