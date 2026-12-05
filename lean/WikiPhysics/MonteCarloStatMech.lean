@@ -35,12 +35,12 @@ theorem flip_energy (J σ s : ℝ) : (-J * (-σ) * s) - (-J * σ * s) = 2 * J * 
 
 /-- Four neighbours ±1: the neighbour sum is one of −4, −2, 0, 2, 4. -/
 theorem neighbour_sums :
-    ∀ a b c d : ℤ, a ∈ ({-1, 1} : Finset ℤ) → b ∈ ({-1, 1} : Finset ℤ) → c ∈ ({-1, 1} : Finset ℤ) →
-      d ∈ ({-1, 1} : Finset ℤ) → 2 * (a + b + c + d) ∈ ({-8, -4, 0, 4, 8} : Finset ℤ) := by
+    ∀ a ∈ ({-1, 1} : Finset ℤ), ∀ b ∈ ({-1, 1} : Finset ℤ), ∀ c ∈ ({-1, 1} : Finset ℤ),
+      ∀ d ∈ ({-1, 1} : Finset ℤ), 2 * (a + b + c + d) ∈ ({-8, -4, 0, 4, 8} : Finset ℤ) := by
   decide
 
 theorem standard_error (σ2 : ℝ) (N : ℝ) (hN : N ≠ 0) : N * σ2 / N ^ 2 = σ2 / N := by
-  field_simp; ring
+  field_simp
 
 /-- sinh(ln(1 + √2)) = 1. -/
 theorem onsager_condition : sinh (log (1 + √2)) = 1 := by
@@ -63,5 +63,13 @@ theorem mean_field_excluded : ¬ (pm 2.2692 0.0005).mem 4 := by
 /-- Bethe–Peierls: 2/ln 2 ≈ 2.885 > 2.88 — outside the bar. -/
 theorem bethe_excluded (x : ℝ) (hx : 2.88 < x) : ¬ (pm 2.2692 0.0005).mem x := by
   unfold Bar.mem pm; intro h; linarith [h.2]
+
+theorem bethe_value : 2.88 < 2 / log 2 := by
+  rw [lt_div_iff₀ Real.log_two_pos]
+  have := Real.log_two_lt_d9
+  norm_num at this ⊢; linarith
+
+theorem bethe_value_excluded : ¬ (pm 2.2692 0.0005).mem (2 / log 2) :=
+  bethe_excluded _ bethe_value
 
 end WikiPhysics.MonteCarloStatMech
