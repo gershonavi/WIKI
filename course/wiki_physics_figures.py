@@ -5540,6 +5540,113 @@ def dnf_time():
     save('DNF-4-timeline')
 
 
+@fig('DWW-1-speeds')
+def dww_speeds():
+    hl = np.linspace(0.005, 1.0, 600)          # h / lambda
+    kh = 2 * np.pi * hl
+    th = np.tanh(kh)
+    n = 0.5 * (1 + 2 * kh / np.sinh(2 * kh))
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    # left: normalised by sqrt(g h)
+    cp = np.sqrt(th / kh)
+    axs[0].plot(hl, cp, color=BLUE, lw=2, label='phase $c_p$')
+    axs[0].plot(hl, n * cp, color=RED, lw=2, label='group $c_g$')
+    axs[0].axhline(1, color=INK, ls='--', lw=1, label=r'$\sqrt{gh}$')
+    axs[0].plot(hl, np.sqrt(1 / kh), color=BLUE, ls=':', lw=1)
+    axs[0].plot(hl, 0.5 * np.sqrt(1 / kh), color=RED, ls=':', lw=1)
+    axs[0].set_ylim(0, 1.15); axs[0].set_xlim(0, 1)
+    axs[0].set_xlabel(r'$h/\lambda$'); axs[0].set_ylabel(r'$c\,/\sqrt{gh}$')
+    axs[0].set_title('fixed depth, varying wavelength', fontsize=9)
+    axs[0].legend(fontsize=8, loc='upper right')
+    # right: normalised by deep-water speed sqrt(g lambda / 2 pi)
+    cp2 = np.sqrt(th)
+    axs[1].plot(hl, cp2, color=BLUE, lw=2, label='phase $c_p$')
+    axs[1].plot(hl, n * cp2, color=RED, lw=2, label='group $c_g$')
+    axs[1].plot(hl, np.sqrt(kh), color=INK, ls='--', lw=1, label=r'$\sqrt{gh}$')
+    axs[1].axhline(1, color=BLUE, ls=':', lw=1); axs[1].axhline(0.5, color=RED, ls=':', lw=1)
+    for x, lab in [(0.05, r'$\lambda/20$'), (0.5, r'$\lambda/2$')]:
+        for a in axs:
+            a.axvline(x, color=GREY, lw=0.8)
+        axs[1].text(x + 0.01, 1.12, lab, fontsize=8, color=GREY)
+    axs[1].set_ylim(0, 1.2); axs[1].set_xlim(0, 1)
+    axs[1].set_xlabel(r'$h/\lambda$'); axs[1].set_ylabel(r'$c\,/\sqrt{g\lambda/2\pi}$')
+    axs[1].set_title('fixed wavelength, varying depth', fontsize=9)
+    axs[1].legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('DWW-1-speeds')
+
+
+@fig('DWW-2-group')
+def dww_group():
+    g = 9.81
+    k1, k2 = 1.0, 1.12
+    w1, w2 = np.sqrt(g * k1), np.sqrt(g * k2)
+    x = np.linspace(0, 160, 2000)
+    t = np.linspace(0, 60, 1500)
+    f, axs = plt.subplots(2, 1, figsize=(6.6, 4.2))
+    eta = np.sin(k1 * x) + np.sin(k2 * x)
+    env = 2 * np.abs(np.cos((k1 - k2) / 2 * x))
+    axs[0].plot(x, eta, color=BLUE, lw=1)
+    axs[0].plot(x, env, color=ORANGE, lw=1.2); axs[0].plot(x, -env, color=ORANGE, lw=1.2)
+    axs[0].set_xlabel('x (m)  at t = 0'); axs[0].set_yticks([])
+    Lg = 2 * np.pi / (k2 - k1)
+    axs[0].set_title(f'in space: group length {Lg:.0f} m holds {Lg / (2*np.pi/((k1+k2)/2)):.1f} waves', fontsize=9)
+    eta_t = np.sin(-w1 * t) + np.sin(-w2 * t)
+    env_t = 2 * np.abs(np.cos((w1 - w2) / 2 * t))
+    axs[1].plot(t, eta_t, color=BLUE, lw=1)
+    axs[1].plot(t, env_t, color=ORANGE, lw=1.2); axs[1].plot(t, -env_t, color=ORANGE, lw=1.2)
+    Tg = 2 * np.pi / (w2 - w1)
+    axs[1].set_xlabel('t (s)  at x = 0'); axs[1].set_yticks([])
+    axs[1].set_title(f'in time: group duration {Tg:.0f} s holds {Tg / (2*np.pi/((w1+w2)/2)):.1f} waves  (ratio $c_g/c_p$ = 1/2)', fontsize=9)
+    f.tight_layout()
+    save('DWW-2-group')
+
+
+@fig('DWW-3-capillary')
+def dww_capillary():
+    g, sig, rho = 9.81, 0.074, 1000.0
+    lam = np.logspace(-3.3, -0.7, 600)          # metres
+    k = 2 * np.pi / lam
+    w = np.sqrt(g * k + sig / rho * k ** 3)
+    cp = w / k
+    cg = (g + 3 * sig / rho * k ** 2) / (2 * w)
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    ax.loglog(lam * 100, cp * 100, color=BLUE, lw=2, label='phase $c_p$')
+    ax.loglog(lam * 100, cg * 100, color=RED, lw=2, label='group $c_g$')
+    ax.loglog(lam * 100, np.sqrt(g / k) * 100, color=BLUE, ls='--', lw=1, label='gravity only')
+    ax.loglog(lam * 100, np.sqrt(sig / rho * k) * 100, color=BLUE, ls='-.', lw=1, label='capillary only')
+    km = np.sqrt(rho * g / sig)
+    cmin = (4 * g * sig / rho) ** 0.25
+    ax.plot([2 * np.pi / km * 100], [cmin * 100], 'o', color=INK)
+    ax.annotate(f'minimum: {cmin*100:.1f} cm/s\nat λ = {2*np.pi/km*100:.2f} cm', (2*np.pi/km*100, cmin*100),
+                xytext=(0.5, 12.5), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.axvspan(lam[0] * 100, 0.4, color=GREEN, alpha=0.08); ax.axvspan(7, lam[-1] * 100, color=ORANGE, alpha=0.08)
+    ax.text(0.06, 11, 'capillary', fontsize=8, color=GREEN); ax.text(9, 11, 'gravity', fontsize=8, color=ORANGE)
+    ax.set_ylim(10, 200)
+    ax.set_xlabel('wavelength λ (cm)'); ax.set_ylabel('speed (cm/s)')
+    ax.set_title('gravity–capillary waves on deep water (σ = 0.074 N/m)', fontsize=9)
+    ax.legend(fontsize=7, loc='upper right', ncol=2)
+    save('DWW-3-capillary')
+
+
+@fig('DWW-4-wavelength')
+def dww_wavelength():
+    from scipy.optimize import brentq
+    g = 9.81
+    T = np.linspace(2, 20, 200)
+    f, ax = plt.subplots(figsize=(5.6, 3.3))
+    for h, col in [(5, RED), (20, ORANGE), (50, GREEN), (200, BLUE)]:
+        lam = [brentq(lambda L: g * T_ ** 2 / (2 * np.pi) * np.tanh(2 * np.pi * h / L) - L, 1e-3, 2000) for T_ in T]
+        ax.plot(T, lam, color=col, lw=2, label=f'h = {h} m')
+        ax.plot(T, T * np.sqrt(g * h), color=col, ls=':', lw=0.8)
+    ax.plot(T, g * T ** 2 / (2 * np.pi), color=INK, ls='--', lw=1.2, label=r'deep water $gT^2/2\pi$')
+    ax.set_xlim(2, 20); ax.set_ylim(0, 450)
+    ax.set_xlabel('period T (s)'); ax.set_ylabel('wavelength λ (m)')
+    ax.set_title(r'solving $\lambda = \frac{gT^2}{2\pi}\tanh\frac{2\pi h}{\lambda}$ (dotted: $T\sqrt{gh}$)', fontsize=9)
+    ax.legend(fontsize=8)
+    save('DWW-4-wavelength')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
