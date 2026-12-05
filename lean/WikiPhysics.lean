@@ -151,6 +151,7 @@ import WikiPhysics.MagnitudeAstronomy
 import WikiPhysics.MathGeneralRelativity
 import WikiPhysics.MaxwellBoltzmannStatistics
 import WikiPhysics.MeasurementQuantumMechanics
+import WikiPhysics.MechanicalResonance
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

@@ -13605,6 +13605,96 @@ def mqm_deco():
     save('MQM-4-decoherence')
 
 
+
+@fig('MRE-1-response')
+def mre_response():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    r = np.linspace(0.001, 2.5, 1200)
+    cols = [RED, ORANGE, GREEN, BLUE, INK]
+    for z, col in zip((0.05, 0.1, 0.2, 0.5, 1 / np.sqrt(2)), cols):
+        A = 1 / np.sqrt((1 - r ** 2) ** 2 + (2 * z * r) ** 2)
+        ph = np.degrees(np.arctan2(2 * z * r, 1 - r ** 2))
+        lab = f'ζ = {z:.2f}' if z < 0.7 else 'ζ = 1/√2'
+        axs[0].plot(r, A, color=col, lw=1.8, label=lab)
+        axs[1].plot(r, ph, color=col, lw=1.8)
+        if z < 0.5:
+            rp = np.sqrt(1 - 2 * z ** 2)
+            axs[0].plot([rp], [1 / (2 * z * np.sqrt(1 - z ** 2))], 'o', color=col, ms=3)
+    axs[0].set_ylim(0, 11); axs[0].set_xlabel(r'$\omega/\omega_0$'); axs[0].set_ylabel(r'$A\,/\,(F_0/k)$')
+    axs[0].legend(fontsize=7, frameon=False); axs[0].set_title('amplitude: peak height ≈ Q = 1/(2ζ)', fontsize=9)
+    axs[1].set_xlabel(r'$\omega/\omega_0$'); axs[1].set_ylabel('phase lag (degrees)')
+    axs[1].set_yticks([0, 45, 90, 135, 180]); axs[1].axvline(1, color=GREY, lw=0.8, ls=':')
+    axs[1].set_title('phase: 90° behind the force exactly at ω₀', fontsize=9)
+    f.tight_layout()
+    save('MRE-1-response')
+
+
+@fig('MRE-2-tmd')
+def mre_tmd():
+    f, ax = plt.subplots(figsize=(7.5, 3.6))
+    r = np.linspace(0.6, 1.4, 2000)
+    z1 = 0.01
+    A0 = 1 / np.sqrt((1 - r ** 2) ** 2 + (2 * z1 * r) ** 2)
+    ax.plot(r, A0, color=GREY, lw=1.8, label='building alone (ζ = 1%)')
+    mu = 0.02
+    fopt = 1 / (1 + mu); zopt = np.sqrt(3 * mu / (8 * (1 + mu) ** 3))
+    w = r
+    k1, m1, c1 = 1.0, 1.0, 2 * z1
+    m2 = mu; k2 = m2 * fopt ** 2; c2 = 2 * zopt * m2 * fopt
+    A = []
+    for wi in w:
+        M = np.array([[k1 + k2 - m1 * wi ** 2 + 1j * wi * (c1 + c2), -(k2 + 1j * wi * c2)],
+                      [-(k2 + 1j * wi * c2), k2 - m2 * wi ** 2 + 1j * wi * c2]])
+        x = np.linalg.solve(M, np.array([1.0, 0.0]))
+        A.append(abs(x[0]))
+    ax.plot(w, A, color=BLUE, lw=2, label='with a tuned pendulum, 2% of the mass')
+    ax.set_xlabel(r'driving frequency / natural frequency of the building $\omega/\omega_1$')
+    ax.set_ylabel(r'sway $A/(F_0/k)$'); ax.set_yscale('log'); ax.set_ylim(0.5, 80)
+    ax.legend(fontsize=8, frameon=False)
+    ax.set_title('tuned mass damper (Den Hartog tuning): one tall peak becomes two low ones', fontsize=9)
+    f.tight_layout()
+    save('MRE-2-tmd')
+
+
+@fig('MRE-3-pendulum')
+def mre_pendulum():
+    from scipy.special import ellipk
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    ax = axs[0]
+    th = np.radians(np.linspace(0.5, 170, 400))
+    exact = 2 / np.pi * ellipk(np.sin(th / 2) ** 2)
+    ax.plot(np.degrees(th), exact, color=BLUE, lw=2, label='exact (elliptic integral)')
+    ax.plot(np.degrees(th), 1 + th ** 2 / 16, color=ORANGE, lw=1.5, ls='--', label=r'$1+\theta_0^2/16$')
+    ax.axhline(1, color=GREY, lw=1, ls=':', label='small-angle formula')
+    ax.set_xlabel('amplitude (degrees)'); ax.set_ylabel(r'period / $2\pi\sqrt{L/g}$')
+    ax.set_ylim(0.95, 2.6); ax.legend(fontsize=7.5, frameon=False, loc='upper left')
+    ax.set_title('the period of a pendulum grows with amplitude', fontsize=9)
+    ax = axs[1]
+    t = np.linspace(0, 2, 400)
+    ax.plot(t, np.cos(2 * np.pi * t) ** 2, color=RED, lw=2, label='potential energy')
+    ax.plot(t, np.sin(2 * np.pi * t) ** 2, color=GREEN, lw=2, label='kinetic energy')
+    ax.plot(t, np.ones_like(t), color=INK, lw=1, ls='--', label='total')
+    ax.set_xlabel('time / period'); ax.set_ylabel('fraction of total energy')
+    ax.legend(fontsize=7.5, frameon=False, loc='lower right', ncol=3); ax.set_ylim(0, 1.25)
+    ax.set_title('energy sloshes twice per period', fontsize=9)
+    f.tight_layout()
+    save('MRE-3-pendulum')
+
+
+@fig('MRE-4-tacoma')
+def mre_tacoma():
+    f, ax = plt.subplots(figsize=(7.0, 2.8))
+    ax.axvspan(0.18, 0.24, color=RED, alpha=0.25)
+    ax.text(0.21, 0.82, 'observed torsion\n12–14 twists per minute', ha='center', fontsize=8, color=RED, transform=ax.get_xaxis_transform())
+    ax.axvline(0.87, color=BLUE, lw=2.5)
+    ax.text(0.9, 0.5, 'vortex shedding\n' + r'$f = St\,U/D = 0.11\times19/2.4$', fontsize=8, color=BLUE, transform=ax.get_xaxis_transform())
+    ax.set_xlim(0, 1.4); ax.set_yticks([])
+    ax.set_xlabel('frequency (Hz)')
+    ax.set_title('Tacoma Narrows, 7 Nov 1940: the wind\'s own rhythm was four times too fast', fontsize=9)
+    f.tight_layout()
+    save('MRE-4-tacoma')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
