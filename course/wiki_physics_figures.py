@@ -3536,6 +3536,81 @@ def cen_osc():
     save('CEN-4-oscillator')
 
 
+# ===================================================================== Cathode
+@fig('CAT-1-cells')
+def cat_cells():
+    f, axs = plt.subplots(1, 2, figsize=(6.8, 3.1))
+    for ax, title, cat_x, plus_left in [(axs[0], 'galvanic cell (battery discharging)', 1.6, False),
+                                         (axs[1], 'electrolytic cell (battery charging)', 1.6, True)]:
+        ax.set_aspect('equal'); ax.axis('off')
+        ax.set_xlim(-2.4, 2.4); ax.set_ylim(-1.6, 2.1)
+        ax.add_patch(Rectangle((-2, -1.3), 4, 1.9, fc='#eef3f8', ec=INK))
+        for x0, lab, col in [(-1.6, 'anode', BLUE), (1.6, 'cathode', RED)]:
+            ax.add_patch(Rectangle((x0 - 0.15, -1.0), 0.3, 1.9, fc=col, alpha=0.7))
+            ax.text(x0, -1.5, lab, ha='center', fontsize=8.5, color=col)
+        ax.plot([-1.6, -1.6, 1.6, 1.6], [0.9, 1.6, 1.6, 0.9], color=INK, lw=1)
+        if plus_left:
+            ax.add_patch(Circle((0, 1.6), 0.22, fc='white', ec=INK))
+            ax.text(0, 1.6, '=', ha='center', va='center', fontsize=9)
+            ax.text(0, 1.95, 'external source', ha='center', fontsize=7.5)
+            ax.text(-1.95, 1.0, '+', fontsize=12, color=BLUE)
+            ax.text(1.8, 1.0, '−', fontsize=12, color=RED)
+        else:
+            ax.add_patch(Rectangle((-0.3, 1.45), 0.6, 0.3, fc='white', ec=INK))
+            ax.text(0, 1.95, 'load', ha='center', fontsize=7.5)
+            ax.text(-1.95, 1.0, '−', fontsize=12, color=BLUE)
+            ax.text(1.8, 1.0, '+', fontsize=12, color=RED)
+        ax.annotate('', xy=(-0.4, 1.6), xytext=(-0.9, 1.6), arrowprops=dict(arrowstyle='->', color=ORANGE))
+        ax.annotate('', xy=(0.95, 1.6), xytext=(0.45, 1.6), arrowprops=dict(arrowstyle='->', color=ORANGE))
+        ax.text(0.65, 1.3, 'e⁻', color=ORANGE, fontsize=8)
+        for yy in (-0.6, 0.1):
+            ax.annotate('', xy=(1.3, yy), xytext=(0.4, yy), arrowprops=dict(arrowstyle='->', color=RED))
+            ax.annotate('', xy=(-1.3, yy - 0.25), xytext=(-0.4, yy - 0.25), arrowprops=dict(arrowstyle='->', color=BLUE))
+        ax.text(0.5, 0.3, 'cations', fontsize=7.5, color=RED)
+        ax.text(-1.2, -1.05, 'anions', fontsize=7.5, color=BLUE)
+        ax.set_title(title, fontsize=9)
+    save('CAT-1-cells')
+
+
+@fig('CAT-2-richardson')
+def cat_rich():
+    k = 8.617333e-5
+    T = np.linspace(700, 3000, 400)
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for lab, phi, A, col in [('tungsten (φ = 4.5 eV)', 4.54, 6.0e5, BLUE),
+                             ('thoriated tungsten (φ ≈ 2.6 eV)', 2.63, 3.0e4, GREEN),
+                             ('Ba/Sr oxide coating (φ ≈ 1.1 eV)', 1.1, 1.0e3, RED)]:
+        J = A * T ** 2 * np.exp(-phi / (k * T))
+        ax.semilogy(T, J / 1e4, color=col, lw=2, label=lab)
+    ax.axhline(0.1, color=GREY, ls=':', lw=1)
+    ax.text(720, 0.13, 'useful: ~0.1 A/cm²', fontsize=8, color=GREY)
+    ax.set_xlabel('cathode temperature (K)')
+    ax.set_ylabel('emission current density (A/cm²)')
+    ax.set_ylim(1e-8, 1e3)
+    ax.legend(fontsize=7.5, loc='lower right')
+    ax.set_title(r'Richardson–Dushman: $J = AT^2e^{-\phi/kT}$ (typical A values)', fontsize=9)
+    save('CAT-2-richardson')
+
+
+@fig('CAT-3-diode')
+def cat_diode():
+    V = np.linspace(-6.5, 0.8, 600)
+    I = 1e-3 * (np.exp(V / 0.05) - 1)
+    I = np.clip(I, -5, 30)
+    VZ = -5.1
+    I = np.where(V < VZ, -2.0 * (VZ - V) / 0.05 * 0.5, I)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(V, I, color=BLUE, lw=2)
+    ax.axhline(0, color=GREY, lw=0.6); ax.axvline(0, color=GREY, lw=0.6)
+    ax.set_ylim(-12, 30)
+    ax.text(0.05, 20, 'forward:\ncurrent flows\nout of the cathode', fontsize=8, color=BLUE)
+    ax.text(-4.6, 4, 'reverse: blocked', fontsize=8)
+    ax.text(-6.4, -10.5, 'Zener breakdown', fontsize=8, color=RED)
+    ax.set_xlabel('voltage, anode minus cathode (V)')
+    ax.set_ylabel('current (mA)')
+    save('CAT-3-diode')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

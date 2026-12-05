@@ -25,6 +25,7 @@ import WikiPhysics.BoundState
 import WikiPhysics.BreakingWave
 import WikiPhysics.CaesiumStandard
 import WikiPhysics.CanonicalEnsemble
+import WikiPhysics.Cathode
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
 import WikiPhysics.Causality
