@@ -245,7 +245,7 @@
 - [x] Neutrino oscillation
 - [x] Neutron radiation
 - [x] Nonlinear metamaterial
-- [ ] Nonlinear partial differential equation
+- [x] Nonlinear partial differential equation
 - [ ] Nuclear fuel cycle information system
 - [ ] Nuclear isomer
 - [ ] Nuclear magnetic resonance spectroscopy
