@@ -218,7 +218,7 @@
 - [x] Magnetic flux
 - [x] Magnetic flux quantum
 - [x] Magnetic resonance
-- [ ] Magnetic semiconductor
+- [x] Magnetic semiconductor
 - [ ] Magnetic structure
 - [ ] Magnitude (astronomy)
 - [ ] Mathematics of general relativity
