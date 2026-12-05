@@ -12758,6 +12758,72 @@ def lhv_werner():
     save('LHV-2-werner')
 
 
+@fig('LCV-1-minkowski')
+def lcv_minkowski():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 4.0))
+    ax = axs[0]
+    b = 0.5; g = 1 / np.sqrt(1 - b ** 2)
+    ax.plot([-3, 3], [-3, 3], color=ORANGE, lw=1, ls='--'); ax.plot([-3, 3], [3, -3], color=ORANGE, lw=1, ls='--')
+    ax.text(2.1, 2.5, 'light cone', fontsize=7, color=ORANGE)
+    ax.arrow(0, 0, 0, 2.8, color=INK, head_width=0.08, lw=1); ax.arrow(0, 0, 2.8, 0, color=INK, head_width=0.08, lw=1)
+    ax.text(0.1, 2.85, 'ct', fontsize=8); ax.text(2.85, 0.1, 'x', fontsize=8)
+    ax.plot([0, 2.6 * b], [0, 2.6], color=BLUE, lw=1.5); ax.plot([0, 2.6], [0, 2.6 * b], color=BLUE, lw=1.5)
+    ax.text(2.6 * b + 0.05, 2.6, "ct'", fontsize=8, color=BLUE); ax.text(2.65, 2.6 * b, "x'", fontsize=8, color=BLUE)
+    s = np.linspace(-1.6, 1.6, 200)
+    for k in (1, 2):
+        for sg in (1, -1):
+            ax.plot(k * np.sinh(s), sg * k * np.cosh(s), color=GREEN, lw=1)
+            ax.plot(sg * k * np.cosh(s), k * np.sinh(s), color=RED, lw=1)
+    ax.text(-2.95, -2.9, r'green: $s^2=c^2t^2-x^2$ = 1, 4 (timelike)', fontsize=7, color=GREEN, bbox=dict(fc='white', ec='none', alpha=0.85))
+    ax.text(-2.95, -2.55, r'red: $s^2$ = -1, -4 (spacelike)', fontsize=7, color=RED, bbox=dict(fc='white', ec='none', alpha=0.85))
+    # an event and its two coordinate readings
+    E = (1.2, 2.0)
+    ax.plot(*E, 'o', color=INK)
+    ax.text(E[0] + 0.1, E[1] + 0.1, 'event', fontsize=7)
+    ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_aspect('equal')
+    ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title(r'a boost (v = c/2) slides points along hyperbolas', fontsize=9)
+    ax = axs[1]
+    beta = np.linspace(-0.9, 0.9, 300); gam = 1 / np.sqrt(1 - beta ** 2)
+    ey, bz = 1.0, 0.4
+    eyp = gam * (ey - beta * bz); bzp = gam * (bz - beta * ey)
+    ax.plot(beta, eyp, color=BLUE, lw=2, label=r"$E'_y/c$")
+    ax.plot(beta, bzp, color=RED, lw=2, label=r"$B'_z$")
+    ax.plot(beta, bzp ** 2 - eyp ** 2, color=INK, lw=2, ls='--', label=r"$B'^2-E'^2/c^2$ (invariant)")
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel(r'boost speed $\beta=v/c$ along x'); ax.set_ylabel('field (units of the original E/c)')
+    ax.legend(fontsize=7, frameon=False, loc='upper center')
+    ax.set_title('fields change, the invariant does not', fontsize=9)
+    f.tight_layout()
+    save('LCV-1-minkowski')
+
+
+@fig('LCV-2-alvager')
+def lcv_alvager():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    v = np.linspace(0, 1, 200)
+    ax.plot(v, 1 + v, color=RED, lw=2, ls='--', label='Galileo / emission theory: c + v')
+    ax.plot(v, np.ones_like(v), color=BLUE, lw=2, label=r'Lorentz: $(c+v)/(1+v/c)=c$')
+    ax.errorbar([0.99975], [1 - 3e-5 * 0.99975], yerr=[13e-5], fmt='o', color=INK, ms=5, capsize=3,
+                label=r'CERN 1964, $\pi^0\to\gamma\gamma$')
+    ax.set_xlabel('source speed v / c'); ax.set_ylabel('photon speed / c')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('the speed of light does not add to the source speed', fontsize=9)
+    ax = axs[1]
+    k = np.linspace(-1e-3, 1e-3, 400)
+    mu, sig = -3e-5, 13e-5
+    ax.plot(k * 1e5, np.exp(-0.5 * ((k - mu) / sig) ** 2), color=INK, lw=2)
+    ax.axvline(0, color=BLUE, lw=1.5); ax.text(5, 1.02, 'Lorentz: k = 0', fontsize=7, color=BLUE)
+    ax.fill_between(k * 1e5, 0, np.exp(-0.5 * ((k - mu) / sig) ** 2), where=abs(k - mu) <= sig, color=GREY, alpha=0.3)
+    ax.text(30, 0.5, 'emission theory: k = 1,\n100 000 on this axis —\n7700 error bars away', fontsize=7, color=RED)
+    ax.set_xlabel("k in c' = c + k v   (units of 1e-5)"); ax.set_ylabel('likelihood')
+    ax.set_ylim(0, 1.15)
+    ax.set_title(r'measured k = $(-3\pm13)\times10^{-5}$', fontsize=9)
+    f.tight_layout()
+    save('LCV-2-alvager')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
