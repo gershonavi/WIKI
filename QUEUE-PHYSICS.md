@@ -84,7 +84,7 @@
 - [x] Berman flow
 - [x] Binding energy
 - [x] BKS theory
-- [ ] Boiling water reactor
+- [x] Boiling water reactor
 - [ ] Bonding in solids
 - [ ] Born rule
 - [ ] Bound state
