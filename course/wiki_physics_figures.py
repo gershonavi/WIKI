@@ -7537,6 +7537,98 @@ def emx_flory():
     save('EMX-4-flory')
 
 
+@fig('EIW-1-ghg')
+def eiw_ghg():
+    src = [('coal (PC)', 820), ('gas, combined cycle', 490), ('biomass (dedicated)', 230), ('solar PV, utility', 48),
+           ('solar PV, rooftop', 41), ('geothermal', 38), ('concentrated solar', 27), ('hydropower', 24),
+           ('nuclear', 12), ('wind, offshore', 12), ('wind, onshore', 11)]
+    f, ax = plt.subplots(figsize=(6.2, 3.6))
+    y = np.arange(len(src))
+    cols = [GREY if 'wind' not in n else BLUE for n, _ in src]
+    ax.barh(y, [v for _, v in src], color=cols)
+    for yi, (n, v) in zip(y, src):
+        ax.text(v * 1.08, yi, f'{v}', va='center', fontsize=7)
+    ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([n for n, _ in src], fontsize=7)
+    ax.invert_yaxis(); ax.set_xlim(5, 2000)
+    ax.set_xlabel('life-cycle emissions, median (g CO₂-eq per kWh)')
+    ax.set_title('IPCC AR5 (2014), Annex III: wind is among the lowest-carbon sources', fontsize=8)
+    save('EIW-1-ghg')
+
+
+@fig('EIW-2-density')
+def eiw_density():
+    src = [('natural gas', 482.1), ('nuclear', 240.8), ('coal', 135.1), ('solar PV', 6.63), ('wind', 1.84),
+           ('hydropower', 0.14), ('biomass', 0.08)]
+    f, ax = plt.subplots(figsize=(6.2, 3.2))
+    y = np.arange(len(src))
+    ax.barh(y, [v for _, v in src], color=[BLUE if n == 'wind' else GREY for n, _ in src])
+    for yi, (n, v) in zip(y, src):
+        ax.text(v * 1.15, yi, f'{v:g}', va='center', fontsize=7)
+    ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([n for n, _ in src], fontsize=8)
+    ax.invert_yaxis(); ax.set_xlim(0.03, 3000)
+    ax.set_xlabel('life-cycle surface power density, median (W per m² of land)')
+    ax.set_title('van Zalk & Behrens (2018): wind needs 70–260× more land than thermal plants', fontsize=8)
+    save('EIW-2-density')
+
+
+@fig('EIW-3-noise')
+def eiw_noise():
+    r = np.linspace(100, 3000, 300)
+    LW = 105.0
+    Lp = LW - 20 * np.log10(r) - 8
+    Lpa = Lp - 0.002 * r
+    f, ax = plt.subplots(figsize=(6.2, 3.4))
+    ax.plot(r, Lp, color=BLUE, lw=2, label='hemispherical spreading only')
+    ax.plot(r, Lpa, color=RED, lw=2, ls='--', label='with air absorption ≈ 2 dB/km')
+    for v, lab in [(45, 'WHO 2018 guideline for wind turbines: 45 dB Lden'), (40, 'refrigerator ≈ 40 dB'), (30, 'quiet bedroom ≈ 30 dB')]:
+        ax.axhline(v, color=GREY, ls=':', lw=1); ax.text(1250, v + 0.6, lab, fontsize=7)
+    ax.plot(300, LW - 20 * np.log10(300) - 8, 'o', color=INK)
+    ax.annotate('≈ 45–47 dB at 300 m', (300, LW - 20 * np.log10(300) - 8), xytext=(10, 6), textcoords='offset points', fontsize=7)
+    ax.set_xlabel('distance from turbine (m)'); ax.set_ylabel('sound pressure level (dB(A))')
+    ax.set_ylim(20, 60); ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title('one turbine, sound power 105 dB(A): L = L_W − 20 log₁₀ r − 8', fontsize=8)
+    save('EIW-3-noise')
+
+
+@fig('EIW-4-birds')
+def eiw_birds():
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.2))
+    src = [('wind', 0.269), ('nuclear', 0.416), ('fossil fuels', 5.18)]
+    axs[0].bar([n for n, _ in src], [v for _, v in src], color=[BLUE, GREY, INK])
+    for i, (_, v) in enumerate(src):
+        axs[0].text(i, v + 0.1, f'{v}', ha='center', fontsize=8)
+    axs[0].set_ylabel('bird deaths per GWh'); axs[0].set_title('Sovacool (2013)', fontsize=8)
+    causes = [('cats', 2.4e9), ('buildings', 6.0e8), ('vehicles', 2.14e8), ('power lines', 3.0e7),
+              ('communication towers', 6.6e6), ('wind turbines', 2.34e5)]
+    y = np.arange(len(causes))
+    axs[1].barh(y, [v for _, v in causes], color=[BLUE if n == 'wind turbines' else GREY for n, _ in causes])
+    axs[1].set_xscale('log'); axs[1].set_yticks(y); axs[1].set_yticklabels([n for n, _ in causes], fontsize=7)
+    axs[1].invert_yaxis(); axs[1].set_xlim(1e5, 5e9); axs[1].set_xlabel('birds killed per year, USA (median estimates)')
+    axs[1].set_title('Loss, Will & Marra (2013–2015)', fontsize=8)
+    f.tight_layout()
+    save('EIW-4-birds')
+
+
+@fig('EIW-5-wake')
+def eiw_wake():
+    CT = 0.8
+    a0 = 1 - np.sqrt(1 - CT)
+    x = np.linspace(2, 40, 300)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.0))
+    for k, col, lab in [(0.075, ORANGE, 'onshore, k = 0.075'), (0.04, BLUE, 'offshore, k = 0.04')]:
+        d = a0 / (1 + 2 * k * x) ** 2
+        axs[0].plot(x, d * 100, color=col, lw=2, label=lab)
+        axs[1].plot(x, (1 - d) ** 3 * 100, color=col, lw=2, label=lab)
+    for ax in axs:
+        ax.axvline(7, color=GREY, ls=':', lw=1)
+        ax.set_xlabel('downstream distance (rotor diameters)')
+        ax.legend(fontsize=7, frameon=False)
+    axs[0].set_ylabel('wind-speed deficit (%)'); axs[0].set_title('Jensen (Park) wake model, C_T = 0.8', fontsize=8)
+    axs[1].set_ylabel('power of a turbine in the wake (%)'); axs[1].set_title('power ∝ u³', fontsize=8)
+    f.tight_layout()
+    save('EIW-5-wake')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
