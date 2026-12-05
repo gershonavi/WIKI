@@ -45,7 +45,7 @@ theorem atoms_per_cell (n : ℕ) : 6 + 6 * n = 6 * (n + 1) := by ring
 
 theorem sp_fractions : (6 : ℚ) / 12 = 1 / 2 ∧ (12 : ℚ) / 18 = 2 / 3 := by norm_num
 
-theorem areal_density : 0.77 < (12 / 6.86 ^ 2) / (2 / 2.46 ^ 2) ∧
+theorem areal_density : (0.77 : ℝ) < (12 / 6.86 ^ 2) / (2 / 2.46 ^ 2) ∧
     (12 / 6.86 ^ 2) / (2 / 2.46 ^ 2) < (0.78 : ℝ) := by norm_num
 
 /-- Band gap of multilayer γ-graphyne (Desyatkin et al. 2022), eV. -/
