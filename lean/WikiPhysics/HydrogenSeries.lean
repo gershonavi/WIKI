@@ -43,7 +43,7 @@ theorem series_limits : (364.70 : ℝ) < 4e9 / RH ∧ 4e9 / RH < 364.71 ∧ (820
     | (rw [lt_div_iff₀ hp]; nlinarith)
     | (rw [div_lt_iff₀ hp]; nlinarith)
 
-theorem lyman_alpha : (121.568 : ℝ) < 1e9 / (RH * (1 - 1 / 4)) ∧ 1e9 / (RH * (1 - 1 / 4)) < 121.569 := by
+theorem lyman_alpha : (121.5684 : ℝ) < 1e9 / (RH * (1 - 1 / 4)) ∧ 1e9 / (RH * (1 - 1 / 4)) < 121.5685 := by
   obtain ⟨h1, h2⟩ := RH_bounds
   have hp : 0 < RH * (1 - 1 / 4) := by nlinarith
   constructor
