@@ -102,4 +102,20 @@ theorem gmo_octet : |2 * (mN + mXi) - (3 * mLam + mSig)| < 0.006 * (3 * mLam + m
   simp only [pm] at a1 a2 b1 b2 c1 c2 d1 d2
   rw [abs_lt]; constructor <;> linarith
 
+/-- Okubo's mass operator `M = a + bY + c[I(I+1) - Y²/4]` on the octet
+(`N: Y=1, I=1/2`; `Ξ: Y=-1, I=1/2`; `Σ: Y=0, I=1`; `Λ: Y=0, I=0`) gives the GMO relation. -/
+theorem gmo_derivation (a b c : ℝ) :
+    let mN := a + b + c * ((1/2) * (3/2) - 1/4)
+    let mXi := a - b + c * ((1/2) * (3/2) - 1/4)
+    let mSig := a + c * (1 * 2 - 0)
+    let mLam := a + c * (0 - 0)
+    2 * (mN + mXi) = 3 * mLam + mSig := by
+  intro mN mXi mSig mLam
+  simp only [mN, mXi, mSig, mLam]; ring
+
+/-- In the decuplet `I = 1 + Y/2`, so `I(I+1) - Y²/4 = 2 + 3Y/2` is linear in `Y`:
+the masses are equally spaced. -/
+theorem decuplet_linear (Y : ℝ) : (1 + Y / 2) * ((1 + Y / 2) + 1) - Y ^ 2 / 4 = 2 + 3 * Y / 2 := by
+  ring
+
 end WikiPhysics.EightfoldWay
