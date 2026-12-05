@@ -9012,6 +9012,72 @@ def fni_field():
     save('FNI-3-field')
 
 
+
+@fig('FTR-1-surface')
+def ftr_surface():
+    S = np.linspace(-1, 2.5, 300)
+    V = np.linspace(0.3, 3, 300)
+    SS, VV = np.meshgrid(S, V)
+    U = VV ** (-2 / 3) * np.exp(2 * SS / 3)
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    cs = ax.contour(SS, VV, U, levels=[0.5, 1, 1.5, 2, 3, 4, 6], colors=[BLUE], linewidths=1)
+    ax.clabel(cs, fontsize=7, fmt='U=%g')
+    s0, v0 = 1.0, 1.2
+    u0 = v0 ** (-2 / 3) * np.exp(2 * s0 / 3)
+    T = 2 * u0 / 3
+    P = 2 * u0 / (3 * v0)
+    ax.plot(s0, v0, 'o', color=RED)
+    ax.annotate('', xy=(s0 + 0.5, v0), xytext=(s0, v0), arrowprops=dict(arrowstyle='->', color=RED))
+    ax.annotate('', xy=(s0, v0 + 0.5), xytext=(s0, v0), arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax.text(s0 + 0.55, v0 + 0.05, f'∂U/∂S = T = {T:.2f}', fontsize=7, color=RED)
+    ax.text(s0 + 0.05, v0 + 0.55, f'∂U/∂V = −P = −{P:.2f}', fontsize=7, color=GREEN)
+    ax.set_xlabel('entropy S (units of Nk)'); ax.set_ylabel('volume V')
+    ax.set_title('fundamental relation of a monatomic ideal gas, U ∝ V^(−2/3) e^(2S/3Nk)', fontsize=8)
+    save('FTR-1-surface')
+
+
+@fig('FTR-2-expansion')
+def ftr_expansion():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.0))
+    r = np.linspace(1, 4, 200)
+    axs[0].plot(r, np.log(r), color=BLUE, lw=2, label='ΔS / Nk = ln(V₂/V₁) — both processes')
+    axs[0].plot(r, np.log(r), color=RED, lw=1.2, ls='--', label='∫δQ/T along the reversible isotherm')
+    axs[0].plot(r, 0 * r, color=ORANGE, lw=1.5, label='∫δQ/T in free expansion (δQ = 0)')
+    axs[0].plot(2, np.log(2), 'o', color=INK, ms=4)
+    axs[0].text(2.05, np.log(2) - 0.15, 'doubling: ΔS = R ln 2 = 5.76 J/K per mol', fontsize=7)
+    axs[0].set_xlabel('V₂ / V₁'); axs[0].set_ylabel('Nk units')
+    axs[0].legend(fontsize=7, frameon=False, loc='upper left')
+    axs[0].set_title('free expansion: dU = T dS − P dV still holds between end states', fontsize=8)
+    N = np.logspace(0, 24, 100)
+    axs[1].loglog(N, 2 / (3 * N), color=GREEN, lw=2)
+    axs[1].set_xlabel('number of particles N'); axs[1].set_ylabel('(∂X/∂E) / (βX)')
+    axs[1].set_title('ideal gas: the correction term is 2/(3N)', fontsize=8)
+    f.tight_layout()
+    save('FTR-2-expansion')
+
+
+@fig('FTR-3-legendre')
+def ftr_legendre():
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    S = np.linspace(0.05, 3, 300)
+    U = np.exp(2 * S / 3)
+    ax.plot(S, U, color=BLUE, lw=2, label='U(S) at fixed V')
+    s0 = 1.8
+    u0 = np.exp(2 * s0 / 3)
+    T = 2 * u0 / 3
+    ax.plot(S, u0 + T * (S - s0), color=RED, lw=1.2, ls='--', label=f'tangent of slope T = {T:.2f}')
+    ax.plot(s0, u0, 'o', color=INK, ms=4)
+    F = u0 - T * s0
+    ax.plot(0, F, 'o', color=GREEN, ms=5)
+    ax.annotate('F = U − TS (intercept)', xy=(0, F), xytext=(0.4, F - 0.9), fontsize=7, color=GREEN, arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax.axvline(0, color=GREY, lw=0.6)
+    ax.set_ylim(-2, 8)
+    ax.set_xlabel('S'); ax.set_ylabel('U')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('Legendre transform: F(T) is the intercept of the tangent of slope T', fontsize=8)
+    save('FTR-3-legendre')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
