@@ -152,7 +152,7 @@
 - [x] Fermi level
 - [x] Fermi surface
 - [x] Fiber-optic cable
-- [ ] Flight
+- [x] Flight
 - [ ] Fluctuation theorem
 - [ ] Fluctuation–dissipation theorem
 - [ ] Focal length
