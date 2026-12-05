@@ -14185,6 +14185,50 @@ def mnk_hyper():
     save('MNK-4-hyperboloid')
 
 
+
+@fig('MKS-1-timeline')
+def mks_timeline():
+    f, ax = plt.subplots(figsize=(9.4, 3.4))
+    ev = [(1795, 'metric system\n(France)'), (1832, 'Gauss: mm–mg–s\nmagnetic units'), (1874, 'BAAS: CGS'),
+          (1889, 'prototype metre\nand kilogram'), (1901, 'Giorgi: MKS +\none electric unit'), (1935, 'IEC adopts\nMKS (Giorgi)'),
+          (1954, 'CGPM: ampere\nas 4th unit (MKSA)'), (1960, 'SI: + kelvin,\ncandela'), (1971, 'SI: + mole'), (2019, 'SI from fixed\nconstants')]
+    ax.axhline(0, color=INK, lw=1.5)
+    for i, (y, t) in enumerate(ev):
+        h = 1 if i % 2 == 0 else -1
+        if y == 1971:
+            h = 1.9
+        ax.plot([y, y], [0, 0.55 * h], color=GREY, lw=0.8)
+        ax.plot([y], [0], 'o', color=BLUE if y < 1900 else (GREEN if y < 1960 else RED))
+        ax.text(y, 0.62 * h, f'{y}\n{t}', ha='center', va='bottom' if h > 0 else 'top', fontsize=7)
+    ax.set_xlim(1780, 2035); ax.set_ylim(-1.7, 2.3); ax.axis('off')
+    ax.set_title('from the metric system to MKS and the SI', fontsize=9)
+    f.tight_layout()
+    save('MKS-1-timeline')
+
+
+@fig('MKS-2-units')
+def mks_units():
+    f, ax = plt.subplots(figsize=(8.4, 3.8))
+    groups = [('energy', [('erg (CGS)', 1e-7), ('joule (MKS)', 1)]),
+              ('force', [('dyne (CGS)', 1e-5), ('newton (MKS)', 1)]),
+              ('voltage', [('abvolt (EMU)', 1e-8), ('statvolt (ESU)', 299.792458), ('volt (MKS)', 1)]),
+              ('resistance', [('abohm (EMU)', 1e-9), ('statohm (ESU)', 8.987551787e11), ('ohm (MKS)', 1)])]
+    y = 0; ticks = []; labels = []
+    for g, items in groups:
+        for name, val in items:
+            ax.barh(y, np.log10(val), color=GREEN if 'MKS' in name else ORANGE, left=0)
+            ax.text(np.log10(val) + (0.2 if val >= 1 else -0.2), y, f'{val:.3g}', va='center', ha='left' if val >= 1 else 'right', fontsize=7)
+            ticks.append(y); labels.append(f'{g}: {name}')
+            y += 1
+        y += 0.6
+    ax.set_yticks(ticks); ax.set_yticklabels(labels, fontsize=7.5)
+    ax.axvline(0, color=INK, lw=1)
+    ax.set_xlim(-11, 14); ax.set_xlabel('log10(size of the unit in the practical/MKS unit)')
+    ax.set_title('CGS units are far from the practical ones; MKS units coincide with them', fontsize=9)
+    f.tight_layout()
+    save('MKS-2-units')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
