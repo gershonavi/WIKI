@@ -157,6 +157,7 @@ import WikiPhysics.MetallicHydrogen
 import WikiPhysics.MetallizationPressure
 import WikiPhysics.MetamaterialCloaking
 import WikiPhysics.Microgram
+import WikiPhysics.MinimalSupersymmetricStandardModel
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

@@ -14025,6 +14025,73 @@ def mug_kibble():
     save('MUG-2-kibble')
 
 
+
+@fig('MSM-1-unification')
+def msm_unif():
+    f, axs = plt.subplots(1, 2, figsize=(9.4, 3.8), sharey=True)
+    a0 = np.array([59.0, 29.6, 8.47])
+    bSM = np.array([41 / 10, -19 / 6, -7])
+    bMS = np.array([33 / 5, 1, -3])
+    lMZ = np.log(91.19)
+    mu = np.linspace(np.log10(91.19), 18, 400)
+    lm = mu * np.log(10)
+    cols = [BLUE, GREEN, RED]; labs = [r'$\alpha_1^{-1}$', r'$\alpha_2^{-1}$', r'$\alpha_3^{-1}$']
+    for i in range(3):
+        axs[0].plot(mu, a0[i] - bSM[i] / (2 * np.pi) * (lm - lMZ), color=cols[i], lw=2, label=labs[i])
+        lS = np.log(1000.0)
+        aS = a0[i] - bSM[i] / (2 * np.pi) * (lS - lMZ)
+        y = np.where(lm < lS, a0[i] - bSM[i] / (2 * np.pi) * (lm - lMZ), aS - bMS[i] / (2 * np.pi) * (lm - lS))
+        axs[1].plot(mu, y, color=cols[i], lw=2, label=labs[i])
+    axs[0].set_title('Standard Model: the three lines miss each other', fontsize=9)
+    axs[1].set_title('MSSM (superpartners at 1 TeV): they meet near 2×10¹⁶ GeV', fontsize=9)
+    axs[1].axvline(3, color=GREY, ls=':', lw=1)
+    for ax in axs:
+        ax.set_xlabel(r'$\log_{10}(\mu/\mathrm{GeV})$'); ax.set_ylim(0, 62); ax.legend(fontsize=8, frameon=False, loc='upper right')
+    axs[0].set_ylabel('inverse coupling (one loop)')
+    f.tight_layout()
+    save('MSM-1-unification')
+
+
+@fig('MSM-2-spectrum')
+def msm_spectrum():
+    f, ax = plt.subplots(figsize=(8.0, 3.8))
+    rows = [(r'quarks  $q$  (spin 1/2)', r'squarks  $\tilde q$  (spin 0)'),
+            (r'leptons  $\ell,\ \nu$  (spin 1/2)', r'sleptons  $\tilde\ell,\ \tilde\nu$  (spin 0)'),
+            (r'gluon  $g$  (spin 1)', r'gluino  $\tilde g$  (spin 1/2)'),
+            (r'$W,\ B$  (spin 1)', r'wino $\tilde W$, bino $\tilde B$  (spin 1/2)'),
+            (r'Higgs doublets  $H_u,\ H_d$  (spin 0)', r'higgsinos  $\tilde H_u,\ \tilde H_d$  (spin 1/2)')]
+    for i, (a, b) in enumerate(rows):
+        y = 4 - i
+        ax.text(0.02, y, a, fontsize=9, va='center', color=BLUE)
+        ax.annotate('', xy=(0.58, y), xytext=(0.44, y), arrowprops=dict(arrowstyle='<->', color=GREY))
+        ax.text(0.6, y, b, fontsize=9, va='center', color=RED)
+    ax.text(0.02, 5.0, 'Standard Model (R = +1)', fontsize=10, color=BLUE, weight='bold')
+    ax.text(0.6, 5.0, 'superpartners (R = −1)', fontsize=10, color=RED, weight='bold')
+    ax.text(0.6, -0.9, r'mass eigenstates: 4 neutralinos $\tilde\chi^0$, 2 charginos $\tilde\chi^\pm$', fontsize=8, color=RED)
+    ax.text(0.02, -0.9, r'after symmetry breaking: $h,\ H,\ A,\ H^\pm$', fontsize=8, color=BLUE)
+    ax.set_xlim(0, 1); ax.set_ylim(-1.3, 5.5); ax.axis('off')
+    save('MSM-2-spectrum')
+
+
+@fig('MSM-3-higgs')
+def msm_higgs():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    MS = np.logspace(np.log10(172.5), 4, 300)
+    mt, v, MZ = 172.5, 246.0, 91.1876
+    k = 3 * mt ** 4 / (np.pi ** 2 * v ** 2)
+    ax.plot(MS, np.sqrt(MZ ** 2 + k * np.log(MS / mt)), color=BLUE, lw=2, label='tree + leading one-loop top/stop term (no mixing)')
+    ax.axhline(MZ, color=GREY, ls='--', lw=1.2); ax.text(200, MZ + 1.5, 'tree-level ceiling: m_Z', fontsize=8, color=GREY)
+    ax.axhspan(125.25 - 0.17 * 5, 125.25 + 0.17 * 5, color=RED, alpha=0.3)
+    ax.text(200, 127.5, 'measured: 125.25 ± 0.17 GeV', fontsize=8, color=RED)
+    ax.axhline(114.4, color=ORANGE, ls=':', lw=1.2); ax.text(2000, 110.5, 'LEP limit 114.4 GeV', fontsize=8, color=ORANGE)
+    ax.axvline(905, color=INK, ls=':', lw=1); ax.text(950, 96, '≈ 0.9 TeV', fontsize=8)
+    ax.set_xscale('log'); ax.set_xlabel('stop mass scale M_S (GeV)'); ax.set_ylabel('lightest Higgs mass (GeV)')
+    ax.set_ylim(85, 140); ax.legend(fontsize=7.5, frameon=False, loc='lower right')
+    ax.set_title('MSSM Higgs mass: the tree-level bound must be lifted by loops', fontsize=9)
+    f.tight_layout()
+    save('MSM-3-higgs')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
