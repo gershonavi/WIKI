@@ -14825,6 +14825,112 @@ def npo_kaon():
     save('NPO-4-kaon')
 
 
+
+def _pmns(t12, t13, t23, d=0.0):
+    c12, s12, c13, s13, c23, s23 = np.cos(t12), np.sin(t12), np.cos(t13), np.sin(t13), np.cos(t23), np.sin(t23)
+    e = np.exp(1j * d)
+    return np.array([[c12 * c13, s12 * c13, s13 / e],
+                     [-s12 * c23 - c12 * s23 * s13 * e, c12 * c23 - s12 * s23 * s13 * e, s23 * c13],
+                     [s12 * s23 - c12 * c23 * s13 * e, -c12 * s23 - s12 * c23 * s13 * e, c23 * c13]])
+
+
+def _probs(a, LE):
+    U = _pmns(np.arcsin(np.sqrt(0.307)), np.arcsin(np.sqrt(0.022)), np.arcsin(np.sqrt(0.55)))
+    m2 = np.array([0, 7.5e-5, 2.5e-3])
+    ph = np.exp(-1j * 2 * 1.267 * np.outer(LE, m2))
+    amp = (np.conj(U[a])[None, :] * ph) @ U.T
+    return np.abs(amp) ** 2
+
+
+@fig('NOS-1-twoflavour')
+def nos_two():
+    f, ax = plt.subplots(figsize=(7.2, 3.4))
+    x = np.linspace(0, 3, 600)
+    s2 = 0.8
+    ax.plot(x, 1 - s2 * np.sin(np.pi * x) ** 2, color=BLUE, lw=2, label='survival: same flavour')
+    ax.plot(x, s2 * np.sin(np.pi * x) ** 2, color=RED, lw=2, label='appearance: other flavour')
+    ax.axhline(s2, color=GREY, ls=':'); ax.text(2.55, s2 + 0.03, r'$\sin^2 2\theta$', fontsize=9)
+    ax.set_xlabel(r'distance $L$ in units of the oscillation length $L_{\rm osc}=\pi E/(1.27\,\Delta m^2)$')
+    ax.set_ylabel('probability'); ax.set_ylim(0, 1.2); ax.legend(fontsize=8, frameon=False, loc='upper right', ncol=2)
+    ax.set_title(r'two-flavour vacuum oscillation: amplitude set by $\theta$, length set by $\Delta m^2$', fontsize=9)
+    f.tight_layout()
+    save('NOS-1-twoflavour')
+
+
+@fig('NOS-2-threeflavour')
+def nos_three():
+    f, axs = plt.subplots(1, 2, figsize=(10.0, 3.6))
+    for ax, a, LE, title in ((axs[0], 0, np.linspace(0, 35000, 3000), r'start as $\nu_e$: long range (slow "solar" oscillation)'),
+                             (axs[1], 1, np.linspace(0, 1500, 1500), r'start as $\nu_\mu$: short range (fast "atmospheric" oscillation)')):
+        P = _probs(a, LE)
+        for b, col, lab in ((0, INK, r'$\nu_e$'), (1, BLUE, r'$\nu_\mu$'), (2, RED, r'$\nu_\tau$')):
+            ax.plot(LE, P[:, b], color=col, lw=1.1, label=lab)
+        ax.set_xlabel('L/E (km/GeV)'); ax.set_ylim(0, 1.05); ax.set_title(title, fontsize=9)
+    axs[0].set_ylabel('probability'); axs[0].legend(fontsize=8, frameon=False, loc='upper center')
+    f.suptitle(r'three-flavour vacuum oscillation ($\sin^2\theta_{12}=0.307$, $\sin^2\theta_{13}=0.022$, $\sin^2\theta_{23}=0.55$, $\delta=0$, normal ordering)', fontsize=9)
+    f.tight_layout()
+    save('NOS-2-threeflavour')
+
+
+@fig('NOS-3-pendulums')
+def nos_pendulums():
+    f, ax = plt.subplots(figsize=(7.4, 3.4))
+    t = np.linspace(0, 60, 4000)
+    w1, w2 = 1.0, 1.1
+    xa = 0.5 * (np.cos(w1 * t) + np.cos(w2 * t))
+    xb = 0.5 * (np.cos(w1 * t) - np.cos(w2 * t))
+    ax.plot(t, xa + 1.3, color=BLUE, lw=1, label='pendulum a (started)')
+    ax.plot(t, xb - 1.3, color=RED, lw=1, label='pendulum b (at rest at t = 0)')
+    ax.plot(t, np.abs(np.cos((w2 - w1) * t / 2)) + 1.3, color=BLUE, ls='--', lw=0.8)
+    ax.plot(t, np.abs(np.sin((w2 - w1) * t / 2)) - 1.3, color=RED, ls='--', lw=0.8)
+    ax.set_yticks([]); ax.set_xlabel(r'time ($1/\omega_1$)')
+    ax.legend(fontsize=8, frameon=False, loc='upper right', ncol=2); ax.set_ylim(-2.6, 2.9)
+    ax.set_title('classical analogue: two weakly coupled pendulums trade their energy back and forth', fontsize=9)
+    f.tight_layout()
+    save('NOS-3-pendulums')
+
+
+@fig('NOS-4-solar')
+def nos_solar():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    E = np.logspace(-1, 1.3, 400)
+    s2, dm2, V = 0.307, 7.5e-5, 7.6e-12
+    c2 = 1 - 2 * s2; sn2 = 2 * np.sqrt(s2 * (1 - s2))
+    A = 2 * E * 1e6 * V
+    c2m = (dm2 * c2 - A) / np.sqrt((dm2 * c2 - A) ** 2 + (dm2 * sn2) ** 2)
+    P = 0.5 + 0.5 * c2 * c2m
+    ax.semilogx(E, P, color=BLUE, lw=2, label='MSW, adiabatic, produced at the solar centre')
+    ax.axhline(1 - 0.5 * sn2 ** 2, color=GREEN, ls='--', lw=1.5, label=r'vacuum, averaged: $1-\frac{1}{2}\sin^22\theta_{12}$')
+    ax.axhline(s2, color=GREY, ls=':', lw=1); ax.text(0.5, s2 + 0.02, r'$\sin^2\theta_{12}$', fontsize=8, color=GREY)
+    ax.errorbar([10], [0.301], yerr=[0.033], fmt='o', color=RED, capsize=4, label=r'SNO: $\phi_{CC}/\phi_{NC}=0.301\pm0.033$')
+    ax.axvline(1.9, color=GREY, ls=':'); ax.text(2.0, 0.85, 'resonance\n~2 MeV', fontsize=8)
+    ax.set_xlabel('neutrino energy (MeV)'); ax.set_ylabel(r'$P(\nu_e\to\nu_e)$'); ax.set_ylim(0, 1)
+    ax.legend(fontsize=7.5, frameon=False, loc='lower left')
+    ax.set_title('solar electron-neutrino survival: vacuum-like at low energy, matter-dominated at high energy', fontsize=9)
+    f.tight_layout()
+    save('NOS-4-solar')
+
+
+@fig('NOS-5-zenith')
+def nos_zenith():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    R, h = 6371.0, 15.0
+    cz = np.linspace(-1, 1, 300)
+    L = np.sqrt((R + h) ** 2 - R ** 2 * (1 - cz ** 2)) - R * cz
+    E = np.linspace(1.5, 10, 400)
+    w = E ** -1.7
+    P = (w[None, :] * (1 - np.sin(1.267 * 2.5e-3 * L[:, None] / E[None, :]) ** 2)).sum(1) / w.sum()
+    ax.plot(cz, P, color=BLUE, lw=2, label=r'$\nu_\mu$ survival, $\Delta m^2=2.5\times10^{-3}$ eV$^2$, $\sin^22\theta=1$, E = 1.5–10 GeV')
+    ax.axhline(1, color=GREY, ls='--', label='no oscillation')
+    ax.text(-0.95, 0.12, 'up-going: crossed the Earth\n(L up to 12,700 km)', fontsize=8)
+    ax.text(0.35, 0.82, 'down-going: from the sky above\n(L ~ 15–500 km)', fontsize=8)
+    ax.set_xlabel(r'cos(zenith angle)  (−1 = from below, +1 = from above)'); ax.set_ylabel('flux / no-oscillation flux')
+    ax.set_ylim(0, 1.25); ax.legend(fontsize=7.5, frameon=False, loc='upper left')
+    ax.set_title('Super-Kamiokande 1998: multi-GeV muon neutrinos coming up through the Earth are missing', fontsize=9)
+    f.tight_layout()
+    save('NOS-5-zenith')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

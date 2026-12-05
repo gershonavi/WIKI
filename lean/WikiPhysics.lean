@@ -168,6 +168,7 @@ import WikiPhysics.NaivePhysics
 import WikiPhysics.NearFarField
 import WikiPhysics.NegativeIndexMetamaterial
 import WikiPhysics.NeutralParticleOscillation
+import WikiPhysics.NeutrinoOscillation
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
