@@ -105,7 +105,7 @@
 - [x] Constant of motion
 - [x] Contact mechanics
 - [x] Cosmic variance
-- [ ] Cosmological principle
+- [x] Cosmological principle
 - [ ] Cosmos
 - [ ] Coulomb scattering
 - [ ] Cowan–Reines neutrino experiment
