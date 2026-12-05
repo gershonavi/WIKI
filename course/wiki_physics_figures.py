@@ -6498,6 +6498,137 @@ def eht_shower():
     save('EHT-5-shower')
 
 
+@fig('EDF-1-wavelength')
+def edf_wavelength():
+    E = np.logspace(1, 6.7, 400)                 # eV
+    hc = 1239.84198                              # eV nm
+    mc2 = 510998.95
+    lam_rel = hc / np.sqrt(E * (2 * mc2 + E))
+    lam_nr = hc / np.sqrt(2 * mc2 * E)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    axs[0].loglog(E, lam_rel * 1000, color=BLUE, lw=2, label='relativistic')
+    axs[0].loglog(E, lam_nr * 1000, color=RED, ls='--', lw=1.2, label='non-relativistic')
+    for e0, lab in [(54, 'Davisson–Germer\n54 eV'), (100, ''), (3e4, ''), (2e5, 'TEM 200 keV:\n2.51 pm')]:
+        if lab:
+            l0 = hc / np.sqrt(e0 * (2 * mc2 + e0)) * 1000
+            axs[0].plot(e0, l0, 'o', color=INK)
+            axs[0].annotate(lab, (e0, l0), xytext=(8, 6), textcoords='offset points', fontsize=7)
+    axs[0].axvspan(30, 200, color=GREEN, alpha=0.1); axs[0].text(35, 0.6, 'LEED', fontsize=7, color=GREEN)
+    axs[0].axvspan(6e4, 3e5, color=ORANGE, alpha=0.1); axs[0].text(6.5e4, 0.6, 'TEM', fontsize=7, color=ORANGE)
+    axs[0].set_xlabel('electron energy E (eV)'); axs[0].set_ylabel('wavelength λ (pm)')
+    axs[0].set_title('de Broglie wavelength of electrons', fontsize=9)
+    axs[0].legend(fontsize=7, loc='lower left')
+    gam = 1 + E / mc2
+    sig_rel = gam * lam_rel / lam_rel[0]
+    axs[1].semilogx(E, (gam * lam_rel) / (gam[0] * lam_rel[0]), color=BLUE, lw=2, label=r'with relativistic mass: $\propto\gamma\lambda$')
+    axs[1].semilogx(E, lam_nr / lam_nr[0], color=RED, ls='--', lw=1.2, label=r'non-relativistic: $\propto\lambda\propto E^{-1/2}$')
+    axs[1].set_yscale('log')
+    axs[1].set_xlabel('electron energy E (eV)'); axs[1].set_ylabel('interaction strength σ (relative)')
+    axs[1].set_title('interaction constant σ = 2πmeλ/h²: levels off', fontsize=9)
+    axs[1].legend(fontsize=7)
+    f.tight_layout()
+    save('EDF-1-wavelength')
+
+
+@fig('EDF-2-ewald')
+def edf_ewald():
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.6))
+    for ax, K, title in [(axs[0], 2.0, 'X-rays (λ ≈ 0.15 nm): small sphere'), (axs[1], 40.0, 'TEM electrons (λ ≈ 2.5 pm): almost a plane')]:
+        for i in range(-4, 5):
+            for j in range(-1, 4):
+                ax.plot(i, j, 'o', color=GREY, ms=3)
+        th = np.linspace(-np.pi, np.pi, 2000)
+        cx, cy = 0, K
+        ax.plot(cx + K * np.sin(th), cy - K * np.cos(th), color=BLUE, lw=1.5)
+        ax.annotate('', (0, 0), (0, K), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+        ax.text(0.1, min(K, 3.3) - 0.3 if K < 5 else 3.2, r'$\mathbf{k}_0$', color=RED)
+        ax.set_xlim(-4.5, 4.5); ax.set_ylim(-2.0, 3.8); ax.set_aspect('equal')
+        ax.set_xticks([]); ax.set_yticks([])
+        ax.set_title(title, fontsize=8)
+    axs[1].text(-4.2, -1.85, 'many reciprocal-lattice points lie close to\nthe sphere at once → a whole 2D spot pattern', fontsize=7)
+    axs[1].annotate('excitation\nerror s', (2, 0.05), xytext=(2.4, 1.3), fontsize=7, arrowprops=dict(arrowstyle='->'))
+    save('EDF-2-ewald')
+
+
+@fig('EDF-3-thickness')
+def edf_thickness():
+    t = np.linspace(0, 100, 600)              # nm
+    xi = 30.0                                  # extinction distance, nm
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.2))
+    for s, col in [(0.0, BLUE), (0.01, GREEN), (0.03, ORANGE)]:
+        kin = (np.pi * t / xi) ** 2 if s == 0 else (np.sin(np.pi * t * s) / (np.pi * s * xi)) ** 2 * np.pi ** 2
+        kin = (np.sin(np.pi * t * s) / (s * xi)) ** 2 if s > 0 else (np.pi * t / xi) ** 2
+        seff = np.sqrt(s ** 2 + 1 / xi ** 2)
+        dyn = np.sin(np.pi * t * seff) ** 2 / (1 + (s * xi) ** 2)
+        axs[1].plot(t, dyn, color=col, lw=2, label=f's = {s} nm⁻¹')
+        axs[0].plot(t, np.clip(kin, 0, 3), color=col, lw=2, label=f's = {s} nm⁻¹')
+    axs[0].set_ylim(0, 3); axs[0].axhline(1, color=GREY, ls=':', lw=1)
+    axs[0].set_title('kinematical: I ∝ sin²(πts)/(πs)² (unbounded at s = 0)', fontsize=8)
+    axs[1].set_title('dynamical two-beam: intensity rocks back and forth', fontsize=8)
+    for a in axs:
+        a.set_xlabel('sample thickness t (nm)'); a.set_ylabel('diffracted intensity (units of I₀)')
+        a.legend(fontsize=7)
+    axs[1].set_ylim(0, 1.05)
+    f.tight_layout()
+    save('EDF-3-thickness')
+
+
+@fig('EDF-4-patterns')
+def edf_patterns():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.6))
+    ax = axs[0]
+    ax.set_facecolor('black')
+    for h in range(-4, 5):
+        for k in range(-4, 5):
+            F = 1 + (-1) ** (h + k) + (-1) ** (h + 0) + (-1) ** (k + 0)
+            if F != 0:
+                g = np.hypot(h, k)
+                I = 1.0 if (h, k) == (0, 0) else np.exp(-0.15 * g ** 2)
+                ax.plot(h, k, 'o', color='white', ms=3 + 9 * I, alpha=0.9)
+    ax.set_xlim(-4.6, 4.6); ax.set_ylim(-4.6, 4.6); ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    ax.text(2.05, 0.35, '200', color=ORANGE, fontsize=7); ax.text(2.05, 2.35, '220', color=ORANGE, fontsize=7)
+    ax.set_title('fcc crystal along [001]: odd/mixed spots absent', fontsize=8)
+    ax = axs[1]
+    ax.set_facecolor('black')
+    a = 0.4078
+    lam = 2.508e-3
+    L = 1.0
+    rings = [(1, 1, 1), (2, 0, 0), (2, 2, 0), (3, 1, 1), (2, 2, 2), (4, 0, 0), (3, 3, 1), (4, 2, 0)]
+    phi = np.linspace(0, 2 * np.pi, 400)
+    for (h, k, l) in rings:
+        d = a / np.sqrt(h * h + k * k + l * l)
+        R = lam * L / d * 100
+        ax.plot(R * np.cos(phi), R * np.sin(phi), color='white', lw=1.6 - 0.12 * (h * h + k * k + l * l) / 3)
+        ax.text(R * 0.72, R * 0.72, f'{h}{k}{l}', color=ORANGE, fontsize=6)
+    ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title('polycrystalline gold: rings at r ∝ √(h²+k²+l²)', fontsize=8)
+    save('EDF-4-patterns')
+
+
+@fig('EDF-5-davisson')
+def edf_davisson():
+    hc, mc2 = 1239.84198, 510998.95
+    d = 0.215                                   # nm, Ni(111) surface row spacing
+    E = np.linspace(34, 80, 300)
+    lam = hc / np.sqrt(2 * mc2 * E)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.1))
+    phi = np.degrees(np.arcsin(np.clip(lam / d, -1, 1)))
+    axs[0].plot(E, phi, color=BLUE, lw=2, label=r'$d\sin\varphi = \lambda$ (surface grating, n = 1)')
+    axs[0].plot(54, 50, 'o', color=RED, ms=7, label='Davisson–Germer peak: 54 eV, 50°')
+    axs[0].set_xlabel('electron energy (eV)'); axs[0].set_ylabel('reflection angle φ (deg)')
+    axs[0].set_title('nickel, d = 0.215 nm', fontsize=9)
+    axs[0].legend(fontsize=7)
+    ang = np.radians(np.linspace(0, 90, 300))
+    I = 0.35 + 0.65 * np.exp(-((np.degrees(ang) - 50) / 7) ** 2) + 0.2 * np.cos(ang) ** 2
+    axp = f.add_subplot(1, 2, 2, projection='polar')
+    axs[1].axis('off')
+    axp.plot(ang, I, color=RED, lw=2)
+    axp.set_thetamin(0); axp.set_thetamax(90)
+    axp.set_title('scattered intensity vs angle (schematic)', fontsize=8)
+    f.tight_layout()
+    save('EDF-5-davisson')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
