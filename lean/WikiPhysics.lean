@@ -80,6 +80,7 @@ import WikiPhysics.FermiLevel
 import WikiPhysics.FermiSurface
 import WikiPhysics.FiberOpticCable
 import WikiPhysics.Flight
+import WikiPhysics.FluctuationTheorem
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

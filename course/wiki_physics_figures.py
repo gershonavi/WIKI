@@ -8275,6 +8275,133 @@ def flt_buoyancy():
     save('FLT-5-buoyancy')
 
 
+
+def _flu_drag(v, t_end, n=200000, dt=0.005, seed=1):
+    rng = np.random.default_rng(seed)
+    x = rng.normal(0, 1, n)
+    W = np.zeros(n)
+    steps = int(round(t_end / dt))
+    for k in range(steps):
+        lam = v * k * dt
+        W += -(x - lam) * v * dt
+        x += -(x - lam) * dt + np.sqrt(2 * dt) * rng.normal(0, 1, n)
+    return W
+
+
+@fig('FLU-1-distributions')
+def flu_distributions():
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.1))
+    v = 2.0
+    cols = [BLUE, ORANGE, RED]
+    for t_end, col in zip([0.25, 0.5, 1.0], cols):
+        W = _flu_drag(v, t_end, n=400000, seed=int(t_end * 100))
+        edges = np.linspace(-4.05, 8.05, 122)
+        cnt, e = np.histogram(W, bins=edges)
+        c = 0.5 * (e[1:] + e[:-1])
+        h = cnt / (W.size * (e[1] - e[0]))
+        axs[0].plot(c, h, color=col, lw=1.6, label=f't = {t_end}: ⟨Σ⟩ = {W.mean():.2f}')
+        axs[0].fill_between(c[c < 0], h[c < 0], color=col, alpha=0.2)
+        mid = int(np.argmin(np.abs(c)))
+        for j in range(1, mid + 1):
+            ip, im = mid + j, mid - j
+            if cnt[ip] > 200 and cnt[im] > 200:
+                axs[1].plot(c[ip], np.log(cnt[ip] / cnt[im]), 'o', ms=2.5, color=col)
+        axs[1].plot([], [], 'o', ms=3, color=col, label=f't = {t_end}')
+    axs[0].axvline(0, color=GREY, lw=0.8)
+    axs[0].set_xlim(-2, 5)
+    axs[0].set_xlabel('entropy production Σ (units of k)'); axs[0].set_ylabel('probability density')
+    axs[0].legend(fontsize=7, frameon=False)
+    axs[0].set_title('bead dragged in an optical trap (simulation): shaded = Σ < 0', fontsize=8)
+    a = np.linspace(0, 3, 10)
+    axs[1].plot(a, a, color=INK, lw=1.2, label='fluctuation theorem: slope 1')
+    axs[1].set_xlabel('A'); axs[1].set_ylabel('ln[ P(Σ = A) / P(Σ = −A) ]')
+    axs[1].legend(fontsize=7, frameon=False)
+    axs[1].set_title('all durations fall on the same line', fontsize=8)
+    f.tight_layout()
+    save('FLU-1-distributions')
+
+
+@fig('FLU-2-violation')
+def flu_violation():
+    from scipy.special import erfc
+    mu = np.logspace(-2, 3, 300)
+    P = 0.5 * erfc(np.sqrt(mu) / 2)
+    f, ax = plt.subplots(figsize=(6.2, 3.1))
+    ax.loglog(mu, P, color=RED, lw=2)
+    for m in [1, 10, 100]:
+        pm = 0.5 * erfc(np.sqrt(m) / 2)
+        ax.plot(m, pm, 'o', color=INK, ms=4)
+        ax.text(m * 1.3, pm, f'⟨Σ⟩ = {m}: P = {pm:.2g}', fontsize=7, va='center')
+    ax.set_ylim(1e-14, 1)
+    ax.set_xlabel('mean entropy production ⟨Σ⟩ (units of k)'); ax.set_ylabel('P(Σ < 0)')
+    ax.set_title('Gaussian case (variance = 2·mean): "second-law violations" vanish exponentially', fontsize=8)
+    save('FLU-2-violation')
+
+
+@fig('FLU-3-crooks')
+def flu_crooks():
+    rng = np.random.default_rng(7)
+    n, dt, tau = 200000, 0.002, 0.5
+    steps = int(tau / dt)
+    def run(k0, k1):
+        x = rng.normal(0, 1 / np.sqrt(k0), n)
+        W = np.zeros(n)
+        for i in range(steps):
+            ka = k0 + (k1 - k0) * i / steps
+            kb = k0 + (k1 - k0) * (i + 1) / steps
+            W += 0.5 * (kb - ka) * x ** 2
+            x += -kb * x * dt + np.sqrt(2 * dt) * rng.normal(0, 1, n)
+        return W
+    WF = run(1.0, 4.0)
+    WR = run(4.0, 1.0)
+    dF = 0.5 * np.log(4.0)
+    f, axs = plt.subplots(1, 2, figsize=(7.8, 3.1))
+    bins = np.linspace(-3, 6, 150)
+    hF, e = np.histogram(WF, bins=bins, density=True)
+    hR, _ = np.histogram(-WR, bins=bins, density=True)
+    c = 0.5 * (e[1:] + e[:-1])
+    axs[0].plot(c, hF, color=BLUE, lw=1.6, label='forward: trap stiffened ×4, P_F(W)')
+    axs[0].plot(c, hR, color=RED, lw=1.6, label='reverse: trap relaxed, P_R(−W)')
+    axs[0].axvline(dF, color=GREEN, ls='--', lw=1)
+    axs[0].text(dF + 0.1, axs[0].get_ylim()[1] * 0.85 if axs[0].get_ylim()[1] > 0 else 1, 'ΔF = ½ kT ln 4\n(curves cross here)', fontsize=7, color=GREEN)
+    axs[0].set_xlim(-1.5, 4); axs[0].set_xlabel('work W (units of kT)'); axs[0].set_ylabel('probability density')
+    axs[0].legend(fontsize=7, frameon=False, loc='upper right', bbox_to_anchor=(1.0, 0.75))
+    axs[0].set_title('Crooks: P_F(W) / P_R(−W) = exp[(W − ΔF)/kT]', fontsize=8)
+    Ns = np.unique(np.logspace(0.5, 5, 30).astype(int))
+    est = [-np.log(np.mean(np.exp(-WF[:N]))) for N in Ns]
+    mean = [np.mean(WF[:N]) for N in Ns]
+    axs[1].semilogx(Ns, est, color=BLUE, lw=1.6, label='Jarzynski: −kT ln⟨e^(−W/kT)⟩')
+    axs[1].semilogx(Ns, mean, color=ORANGE, lw=1.6, label='mean work ⟨W⟩')
+    axs[1].axhline(dF, color=GREEN, ls='--', lw=1, label='exact ΔF = 0.693 kT')
+    axs[1].set_xlabel('number of pulls'); axs[1].set_ylabel('kT')
+    axs[1].legend(fontsize=7, frameon=False)
+    axs[1].set_title('free energy from irreversible pulls; ⟨W⟩ ≥ ΔF', fontsize=8)
+    f.tight_layout()
+    save('FLU-3-crooks')
+
+
+@fig('FLU-4-reversal')
+def flu_reversal():
+    f, ax = plt.subplots(figsize=(6.4, 3.0))
+    rng = np.random.default_rng(3)
+    t = np.linspace(0, 1, 200)
+    base = 1.4 * t
+    for k in range(6):
+        noise = np.cumsum(rng.normal(0, 0.06, t.size))
+        noise -= noise[0]
+        y = base + noise - noise[-1] * t
+        ax.plot(t, y, color=BLUE, lw=0.8, alpha=0.7)
+        ax.plot(t, -y, color=RED, lw=0.8, alpha=0.5)
+    ax.plot(t, base, color=BLUE, lw=2.2, label='trajectories: Σ_t = +A')
+    ax.plot(t, -base, color=RED, lw=2.2, label='time-reversed (anti-)trajectories: Σ_t = −A')
+    ax.annotate('', xy=(0.98, -1.33), xytext=(0.98, 1.33), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(0.02, -1.45, 'probability ratio of the two bundles = exp(A)', fontsize=7)
+    ax.set_xlabel('time t'); ax.set_ylabel('accumulated dissipation (units of k)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('Evans–Searles: every trajectory has a time-reversed partner', fontsize=8)
+    save('FLU-4-reversal')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
