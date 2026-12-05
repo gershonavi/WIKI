@@ -13463,6 +13463,53 @@ def mgr_tests():
     save('MGR-2-tests')
 
 
+@fig('MBS-1-occupancy')
+def mbs_occupancy():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    x = np.linspace(-3, 5, 400)
+    ax.plot(x, np.exp(-x), color=INK, lw=2, label=r'Maxwell–Boltzmann $e^{-x}$')
+    xb = x[x > 0.05]
+    ax.plot(xb, 1 / (np.exp(xb) - 1), color=BLUE, lw=2, label=r'Bose–Einstein $1/(e^{x}-1)$')
+    ax.plot(x, 1 / (np.exp(x) + 1), color=RED, lw=2, label=r'Fermi–Dirac $1/(e^{x}+1)$')
+    ax.set_yscale('log'); ax.set_ylim(5e-3, 20)
+    ax.axvspan(2, 5, color=GREY, alpha=0.15); ax.text(2.2, 8, 'all three agree:\n' + r'$\langle n\rangle \ll 1$', fontsize=7)
+    ax.set_xlabel(r'$x = (\varepsilon-\mu)/k_BT$'); ax.set_ylabel(r'mean occupation $\langle n\rangle$')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('one formula, three statistics', fontsize=9)
+    ax = axs[1]
+    labels = ['air, 300 K, 1 atm', 'He vapour, 4.2 K, 1 atm', 'Na atoms at BEC onset', 'electrons in Cu, 300 K']
+    vals = [1.7e-7, 0.13, 2.612, 6.75e3]
+    cols = [GREEN, GREEN, RED, RED]
+    ax.barh(range(4), np.log10(vals), color=cols)
+    ax.axvline(0, color=INK, lw=1); ax.text(0.1, 3.4, r'$n\lambda^3 = 1$', fontsize=7)
+    ax.set_yticks(range(4)); ax.set_yticklabels(labels, fontsize=8)
+    ax.set_xlabel(r'$\log_{10}(n\lambda_{th}^3)$  (green: classical, red: quantum)')
+    ax.set_title('when Maxwell–Boltzmann statistics applies', fontsize=9)
+    f.tight_layout()
+    save('MBS-1-occupancy')
+
+
+@fig('MBS-2-speeds')
+def mbs_speeds():
+    f, ax = plt.subplots(figsize=(7.5, 3.5))
+    m = 32 * 1.66054e-27; k = 1.380649e-23
+    v = np.linspace(0, 1500, 500)
+    for Tc, col in ((-100, BLUE), (20, GREEN), (600, RED)):
+        T = Tc + 273.15
+        a = m / (2 * k * T)
+        fv = (a / np.pi) ** 1.5 * 4 * np.pi * v ** 2 * np.exp(-a * v ** 2)
+        ax.plot(v, fv * 1000, color=col, lw=2, label=f'{Tc} °C')
+        vp = np.sqrt(2 * k * T / m)
+        ax.axvline(vp, color=col, ls=':', lw=1)
+        ax.text(vp + 10, (a / np.pi) ** 1.5 * 4 * np.pi * vp ** 2 * np.exp(-1) * 1000 * 1.03, f'{vp:.0f} m/s', fontsize=7, color=col)
+    ax.set_xlabel('speed (m/s)'); ax.set_ylabel('probability density (per km/s)')
+    ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(r'O$_2$ speeds: $f(v) \propto v^2 e^{-mv^2/2k_BT}$, peak at $\sqrt{2k_BT/m}$', fontsize=9)
+    f.tight_layout()
+    save('MBS-2-speeds')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
