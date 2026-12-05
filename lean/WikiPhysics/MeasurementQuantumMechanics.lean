@@ -103,7 +103,6 @@ Kennard's bound. -/
 theorem ground_state_saturates (ħ m ω : ℝ) (hm : m ≠ 0) (hω : ω ≠ 0) :
     ħ / (2 * m * ω) * (m * ω * ħ / 2) = (ħ / 2) ^ 2 := by
   field_simp
-  ring
 
 theorem level_spacing (ħ ω : ℝ) (n : ℕ) :
     ħ * ω * ((n + 1 : ℝ) + 1 / 2) - ħ * ω * ((n : ℝ) + 1 / 2) = ħ * ω := by ring
