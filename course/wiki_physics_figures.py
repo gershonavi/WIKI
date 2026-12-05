@@ -6629,6 +6629,107 @@ def edf_davisson():
     save('EDF-5-davisson')
 
 
+@fig('ESI-1-rayleigh')
+def esi_rayleigh():
+    eps0, e = 8.854e-12, 1.602e-19
+    r = np.logspace(-8, -4, 200)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    for gam, col, lab in [(0.072, BLUE, 'water (γ = 0.072 N/m)'), (0.0225, ORANGE, 'methanol (γ = 0.0225 N/m)')]:
+        q = 8 * np.pi * np.sqrt(eps0 * gam * r ** 3)
+        axs[0].loglog(r * 1e6, q / e, color=col, lw=2, label=lab)
+    axs[0].set_xlabel('droplet radius (µm)'); axs[0].set_ylabel('Rayleigh limit (elementary charges)')
+    axs[0].set_title(r'$q_R = 8\pi\sqrt{\varepsilon_0\gamma r^3}$', fontsize=9)
+    axs[0].legend(fontsize=7)
+    gam = 0.072
+    r0 = 1.0e-6
+    q = 0.8 * 8 * np.pi * np.sqrt(eps0 * gam * r0 ** 3)
+    rr, qq = [r0], [q]
+    rad = r0
+    for _ in range(6):
+        qR = 8 * np.pi * np.sqrt(eps0 * gam * rad ** 3)
+        rnew = (q / (8 * np.pi)) ** (2 / 3) / (eps0 * gam) ** (1 / 3)
+        rs = np.linspace(rad, rnew, 30)
+        rr += list(rs); qq += [q] * 30
+        rad = rnew * 0.98 ** (1 / 3)
+        q *= 0.85
+        rr.append(rad); qq.append(q)
+    rr, qq = np.array(rr), np.array(qq)
+    rp = np.logspace(np.log10(rr.min() * 0.8), np.log10(r0 * 1.1), 100)
+    axs[1].loglog(rp * 1e6, 8 * np.pi * np.sqrt(eps0 * gam * rp ** 3) / e, color=BLUE, ls='--', lw=1, label='Rayleigh limit')
+    axs[1].loglog(rr * 1e6, qq / e, color=RED, lw=2, label='evaporate → fission (−2% mass, −15% charge)')
+    axs[1].set_xlabel('droplet radius (µm)'); axs[1].set_ylabel('droplet charge (e)')
+    axs[1].set_title('evaporation and Coulomb fission of the parent drop', fontsize=8)
+    axs[1].legend(fontsize=6.5, loc='lower right')
+    f.tight_layout()
+    save('ESI-1-rayleigh')
+
+
+@fig('ESI-2-envelope')
+def esi_envelope():
+    M = 16951.5
+    mH = 1.00728
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.2), gridspec_kw={'width_ratios': [1.6, 1]})
+    mz = np.linspace(600, 2300, 6000)
+    spec = np.zeros_like(mz)
+    for n in range(8, 26):
+        pos = (M + n * mH) / n
+        amp = np.exp(-((n - 17) / 4.0) ** 2)
+        spec += amp * np.exp(-((mz - pos) / 1.2) ** 2)
+        if n % 2 == 1 and amp > 0.25:
+            axs[0].text(pos, amp + 0.04, f'{n}+', ha='center', fontsize=6.5)
+    axs[0].plot(mz, spec, color=BLUE, lw=1)
+    axs[0].set_xlabel('m/z'); axs[0].set_ylabel('relative intensity'); axs[0].set_ylim(0, 1.2)
+    axs[0].set_title('simulated ESI spectrum of myoglobin (16.95 kDa): [M+nH]ⁿ⁺', fontsize=8)
+    m1 = (M + 17 * mH) / 17; m2 = (M + 16 * mH) / 16
+    n = (m2 - mH) / (m2 - m1)
+    Ms = np.linspace(16800, 17100, 400)
+    axs[1].plot(Ms, np.exp(-((Ms - M) / 4) ** 2), color=RED, lw=2)
+    axs[1].set_xlabel('neutral mass M (Da)'); axs[1].set_yticks([])
+    axs[1].set_title(f'deconvolution: from the 17+/16+ pair\nn = (m₂−m_H)/(m₂−m₁) = {n:.2f}', fontsize=8)
+    f.tight_layout()
+    save('ESI-2-envelope')
+
+
+@fig('ESI-3-charge-residue')
+def esi_charge_residue():
+    M = np.logspace(3.5, 6.3, 200)
+    f, ax = plt.subplots(figsize=(5.8, 3.3))
+    ax.loglog(M / 1000, 0.078 * np.sqrt(M), color=BLUE, lw=2, label=r'Rayleigh charge of a protein-sized water drop, $z_R\approx0.078\sqrt{M}$')
+    for name, m, z in [('ubiquitin', 8565, 6), ('cytochrome c', 12360, 7), ('myoglobin', 16950, 9), ('BSA', 66400, 17),
+                       ('IgG', 150000, 26), ('GroEL', 801000, 68)]:
+        ax.plot(m / 1000, z, 'o', color=RED, ms=5)
+        ax.annotate(name, (m / 1000, z), xytext=(4, -10), textcoords='offset points', fontsize=7)
+    ax.set_xlabel('protein mass (kDa)'); ax.set_ylabel('charge (native ESI)')
+    ax.set_title('folded proteins: charge set by the shrinking drop (CRM)', fontsize=9)
+    ax.legend(fontsize=6.5, loc='upper left')
+    save('ESI-3-charge-residue')
+
+
+@fig('ESI-4-taylor')
+def esi_taylor():
+    f, ax = plt.subplots(figsize=(6.0, 3.0))
+    ax.add_patch(Rectangle((-3.0, -0.35), 2.5, 0.7, color=GREY))
+    ax.text(-2.9, 0.45, 'capillary (+3 kV)', fontsize=8)
+    th = np.radians(49.3)
+    L = 1.2
+    ax.add_patch(Polygon([[-0.5, -0.35], [-0.5, 0.35], [-0.5 + 0.35 / np.tan(th), 0.0]], closed=True, color=BLUE, alpha=0.7))
+    ax.plot([-0.5 + 0.35 / np.tan(th), 1.0], [0, 0], color=BLUE, lw=2)
+    rng = np.random.default_rng(3)
+    for i in range(40):
+        x = 1.0 + rng.exponential(1.2)
+        y = rng.normal(0, 0.12 * (x - 0.9))
+        ax.plot(x, y, 'o', color=BLUE, ms=max(1.0, 5 - 0.8 * x))
+    ax.text(-0.45, -0.75, 'Taylor cone,\nhalf-angle 49.3°', fontsize=7, color=BLUE)
+    ax.text(1.1, 0.35, 'jet → charged droplets', fontsize=7)
+    ax.add_patch(Rectangle((5.2, -0.9), 0.15, 0.75, color=INK)); ax.add_patch(Rectangle((5.2, 0.15), 0.15, 0.75, color=INK))
+    ax.text(4.6, 1.0, 'MS inlet (0 V)', fontsize=7)
+    ax.annotate('', (5.15, 0), (4.4, 0), arrowprops=dict(arrowstyle='->', color=RED))
+    ax.text(3.0, -0.75, 'evaporation + Coulomb fission → gas-phase ions', fontsize=7, color=RED)
+    ax.set_xlim(-3.2, 5.6); ax.set_ylim(-1.1, 1.3); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('electrospray source (schematic)', fontsize=9)
+    save('ESI-4-taylor')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
