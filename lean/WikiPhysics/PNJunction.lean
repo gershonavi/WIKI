@@ -43,7 +43,7 @@ noncomputable def Js : ℝ := 1.602176634e-19 * (1e10) ^ 2 * (20.68 / (45.48e-4 
 theorem saturation_current : 5.5e-11 < Js ∧ Js < 5.7e-11 := by unfold Js; constructor <;> norm_num
 
 theorem hole_injection_dominates :
-    0.98 < (11.89 / (34.48e-4 * 1e15)) / (20.68 / (45.48e-4 * 1e17) + 11.89 / (34.48e-4 * 1e15)) := by
+    (0.98 : ℝ) < (11.89 / (34.48e-4 * 1e15)) / (20.68 / (45.48e-4 * 1e17) + 11.89 / (34.48e-4 * 1e15)) := by
   norm_num
 
 theorem avalanche_estimate :
