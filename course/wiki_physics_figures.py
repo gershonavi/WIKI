@@ -3724,6 +3724,64 @@ def clm_chaos():
     save('CLM-4-chaos')
 
 
+# ===================================================================== Chiral media
+@fig('CHM-1-helix')
+def chm_helix():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    z = np.linspace(0, 4 * np.pi, 300)
+    f = plt.figure(figsize=(6.4, 3.0))
+    for k, (sgn, title, col) in enumerate([(1, 'one handedness', BLUE), (-1, 'the other (mirror image)', RED)]):
+        ax = f.add_subplot(1, 2, k + 1, projection='3d')
+        ax.plot(z, np.cos(z), sgn * np.sin(z), color=col, lw=2)
+        for zz in z[::12]:
+            ax.plot([zz, zz], [0, np.cos(zz)], [0, sgn * np.sin(zz)], color=col, lw=0.5, alpha=0.6)
+        ax.plot([0, 4 * np.pi], [0, 0], [0, 0], color=INK, lw=1)
+        ax.set_title(title, fontsize=9)
+        ax.set_xticks([]); ax.set_yticks([]); ax.set_zticks([])
+        ax.set_xlabel('propagation', fontsize=8)
+    save('CHM-1-helix')
+
+
+@fig('CHM-2-rotation')
+def chm_rotation():
+    t = np.linspace(0, 2 * np.pi, 200)
+    f, axs = plt.subplots(1, 3, figsize=(6.8, 2.5))
+    titles = ['left circular', 'right circular', 'sum: linear,\nrotated by half the phase difference']
+    dphi = np.radians(60)
+    for ax, k in zip(axs, range(3)):
+        ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-2.3, 2.3); ax.set_ylim(-2.3, 2.3)
+        if k < 2:
+            ax.add_patch(Circle((0, 0), 1, fc='none', ec=[BLUE, RED][k], lw=1.5))
+            ang = (dphi / 2 if k == 0 else -dphi / 2)
+            arrow(ax, (0, 0), (np.cos(ang), np.sin(ang)), c=[BLUE, RED][k])
+            ax.annotate('', xy=(np.cos(ang + 0.7) * 1.25, np.sin(ang + 0.7) * 1.25 * (1 if k == 0 else -1)),
+                        xytext=(np.cos(ang) * 1.25, np.sin(ang) * 1.25), arrowprops=dict(arrowstyle='->', color=GREY,
+                        connectionstyle='arc3,rad=0.3'))
+        else:
+            ax.plot([-2 * np.cos(np.pi / 2), 2 * np.cos(np.pi / 2)], [-2, 2], color=GREY, ls=':', lw=1)
+            th = np.pi / 2 - dphi / 2
+            ax.plot([-2 * np.cos(th), 2 * np.cos(th)], [-2 * np.sin(th), 2 * np.sin(th)], color=GREEN, lw=2.5)
+            ax.text(0.2, 1.9, 'before', fontsize=7.5, color=GREY)
+            ax.text(1.0, 1.3, 'after', fontsize=7.5, color=GREEN)
+        ax.set_title(titles[k], fontsize=8)
+    save('CHM-2-rotation')
+
+
+@fig('CHM-3-quartz')
+def chm_quartz():
+    lam = np.array([404.7, 435.8, 486.1, 546.1, 589.3, 656.3])
+    rho = np.array([48.9, 41.5, 32.8, 25.5, 21.7, 17.3])
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    ax.plot(lam, rho, 'o', color=RED, label='quartz, measured (along the optic axis)')
+    L = np.linspace(390, 700, 200)
+    A = np.sum(rho / lam ** 2) / np.sum(1 / lam ** 4)
+    ax.plot(L, A / L ** 2, color=BLUE, lw=1.5, label=r'Biot: $\rho \propto 1/\lambda^2$')
+    ax.set_xlabel('wavelength (nm)')
+    ax.set_ylabel('rotatory power (degrees per mm)')
+    ax.legend(fontsize=8)
+    save('CHM-3-quartz')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
