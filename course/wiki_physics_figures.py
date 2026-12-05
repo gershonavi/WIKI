@@ -9727,6 +9727,72 @@ def grn_luneburg():
     save('GRN-4-luneburg')
 
 
+
+# ===================================================================== Grand canonical ensemble
+@fig('GCE-1-reservoir')
+def gce_reservoir():
+    from math import lgamma
+    f, axs = plt.subplots(1, 2, figsize=(8.4, 3.4), gridspec_kw={'width_ratios': [1, 1.4]})
+    ax = axs[0]
+    ax.add_patch(Rectangle((0, 0), 4, 3, fc='#eef3f8', ec=INK, lw=1.2))
+    ax.add_patch(Rectangle((1.3, 0.9), 1.4, 1.2, fc='#fde6d6', ec=RED, lw=1.5, ls='--'))
+    rng = np.random.default_rng(3)
+    pts = rng.uniform([0.1, 0.1], [3.9, 2.9], size=(140, 2))
+    ax.plot(pts[:, 0], pts[:, 1], '.', color=BLUE, ms=3)
+    ax.text(2.0, 1.5, 'system\n(V fixed)', ha='center', va='center', fontsize=8, color=RED)
+    ax.text(2.0, 2.65, 'reservoir: T, μ', ha='center', fontsize=8)
+    arrow(ax, (2.75, 1.5), (3.4, 1.5), c=ORANGE, lw=1.2); arrow(ax, (3.4, 1.2), (2.75, 1.2), c=ORANGE, lw=1.2)
+    ax.text(3.3, 0.8, 'E, N', color=ORANGE, fontsize=8)
+    ax.set_xlim(-0.1, 4.1); ax.set_ylim(-0.1, 3.1); ax.set_aspect('equal'); ax.axis('off')
+    N = np.arange(0, 140)
+    for Nbar, col in [(5, RED), (30, GREEN), (90, BLUE)]:
+        logp = N * np.log(Nbar) - Nbar - np.array([lgamma(k + 1) for k in N])
+        axs[1].plot(N, np.exp(logp), 'o-', color=col, ms=2.5, lw=1, label=f'⟨N⟩ = {Nbar}: ΔN = √⟨N⟩ = {np.sqrt(Nbar):.1f}')
+    axs[1].set_xlabel('number of particles N in the system'); axs[1].set_ylabel('P(N)')
+    axs[1].set_title('ideal gas: N is Poisson-distributed', fontsize=9)
+    axs[1].legend(fontsize=7, frameon=False)
+    f.tight_layout()
+    save('GCE-1-reservoir')
+
+
+@fig('GCE-2-occupancy')
+def gce_occupancy():
+    x = np.linspace(-4, 5, 500)
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    ax.plot(x, 1 / (np.exp(x) + 1), color=BLUE, lw=2, label='Fermi–Dirac: 1/(e^x + 1)')
+    xb = x[x > 0.05]
+    ax.plot(xb, 1 / (np.exp(xb) - 1), color=RED, lw=2, label='Bose–Einstein: 1/(e^x − 1)')
+    ax.plot(x, np.exp(-x), color=GREEN, lw=1.5, ls='--', label='Maxwell–Boltzmann: e^(−x)')
+    ax.axhline(1, color=GREY, lw=0.6, ls=':'); ax.axvline(0, color=GREY, lw=0.6, ls=':')
+    ax.set_ylim(0, 2.2); ax.set_xlabel('x = (ε − μ) / kT'); ax.set_ylabel('⟨N⟩ per orbital')
+    ax.set_title('one orbital = one grand canonical system', fontsize=9)
+    ax.legend(fontsize=8, frameon=False)
+    save('GCE-2-occupancy')
+
+
+@fig('GCE-3-cesium')
+def gce_cesium():
+    kT = 8.617333262e-5 * 1500
+    IE, EA = 3.894, 0.472
+    W = np.linspace(2.5, 5.5, 400)
+    # weights relative to neutral (g0 = 2); cation (g = 1) and anion (g = 1)
+    w_plus = 0.5 * np.exp((W - IE) / kT)
+    w_minus = 0.5 * np.exp((EA - W) / kT)
+    Z = 1 + w_plus + w_minus
+    Nel = (55 * 1 + 54 * w_plus + 56 * w_minus) / Z
+    f, ax = plt.subplots(figsize=(6.0, 3.4))
+    ax.plot(W, Nel, color=BLUE, lw=2)
+    ax.axvline(IE, color=RED, ls=':', lw=1); ax.text(IE + 0.03, 55.6, 'W = ionization energy 3.89 eV', fontsize=7, color=RED)
+    for w, name in [(2.14, 'Cs'), (4.55, 'W (tungsten)'), (5.65, 'Pt')]:
+        if 2.5 <= w <= 5.5:
+            ax.annotate(name, xy=(w, 54.05), xytext=(w, 54.35), ha='center', fontsize=7,
+                        arrowprops=dict(arrowstyle='->', color=GREY, lw=0.7))
+    ax.set_xlabel('work function of the surface W = −qφ − μ (eV)'); ax.set_ylabel('average number of electrons')
+    ax.set_title('caesium atom at 1500 K: neutral (55) or ion (54)?', fontsize=9)
+    ax.set_ylim(53.9, 55.9)
+    save('GCE-3-cesium')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
