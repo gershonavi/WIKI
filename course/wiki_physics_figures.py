@@ -5109,6 +5109,67 @@ def cyr_cres():
     save('CYR-4-cres')
 
 
+# ===================================================================== D-brane
+@fig('DBR-1-sectors')
+def dbr_sectors():
+    ax = blank(6.2, 3.6)
+    for x0, lab in [(0.0, 'D-brane 1'), (3.0, 'D-brane 2')]:
+        ax.add_patch(Polygon([[x0, 0], [x0 + 0.8, 0.8], [x0 + 0.8, 3.6], [x0, 2.8]], fc='#dbe9f8', ec=INK, alpha=0.9))
+        ax.text(x0 + 0.4, -0.3, lab, ha='center', fontsize=8.5)
+    def string(p, q, col, bow):
+        t = np.linspace(0, 1, 60)
+        x = p[0] + (q[0] - p[0]) * t; y = p[1] + (q[1] - p[1]) * t + bow * np.sin(np.pi * t)
+        ax.plot(x, y, color=col, lw=1.8)
+        ax.plot(*p, 'o', color=col, ms=4); ax.plot(*q, 'o', color=col, ms=4)
+    string((0.4, 2.6), (0.45, 1.6), RED, 0.0); ax.text(-0.35, 2.1, '[1 1]', color=RED, fontsize=8)
+    string((3.4, 1.0), (3.45, 2.0), RED, 0.0); ax.text(3.55, 1.4, '[2 2]', color=RED, fontsize=8)
+    string((0.5, 2.0), (3.4, 2.6), BLUE, 0.25); ax.text(1.7, 2.75, '[1 2]', color=BLUE, fontsize=8)
+    string((3.35, 1.4), (0.45, 1.0), GREEN, -0.25); ax.text(1.7, 0.75, '[2 1]', color=GREEN, fontsize=8)
+    t = np.linspace(0, 2 * np.pi, 100)
+    ax.plot(5.4 + 0.35 * np.cos(t), 2.8 + 0.2 * np.sin(t), color=ORANGE, lw=1.8)
+    ax.text(5.4, 2.45, 'closed string\n(graviton)\nfree to leave', ha='center', va='top', fontsize=7.5, color=ORANGE)
+    ax.annotate('', xy=(3.0, 0.15), xytext=(0.8, 0.15), arrowprops=dict(arrowstyle='<->', color=GREY))
+    ax.text(1.9, 0.25, 'separation L', fontsize=7.5, ha='center', color=GREY)
+    ax.set_xlim(-0.6, 6.2); ax.set_ylim(-0.5, 3.8)
+    save('DBR-1-sectors')
+
+
+@fig('DBR-2-tduality')
+def dbr_td():
+    R = np.logspace(-0.7, 0.7, 300)   # units of sqrt(alpha')
+    f, ax = plt.subplots(figsize=(5.4, 3.3))
+    for n, w, col in [(1, 0, BLUE), (0, 1, RED), (2, 0, BLUE), (0, 2, RED), (1, 1, GREEN)]:
+        M2 = (n / R) ** 2 + (w * R) ** 2
+        ax.loglog(R, M2, color=col, lw=1.6, ls='-' if n * w == 0 else '--')
+    ax.axvline(1, color=GREY, ls=':', lw=0.8)
+    ax.text(0.22, 30, 'momentum modes\n(n/R)²', color=BLUE, fontsize=8)
+    ax.text(4.8, 4, 'winding modes\n(wR/α′)²', color=RED, fontsize=8, ha='right')
+    ax.text(1.05, 0.25, r"self-dual radius $R=\sqrt{\alpha'}$", fontsize=8, color=GREY)
+    ax.set_xlabel(r"radius $R / \sqrt{\alpha'}$"); ax.set_ylabel(r"mass² contribution (units of $1/\alpha'$)")
+    from matplotlib.ticker import FixedLocator, FixedFormatter, NullLocator
+    ax.xaxis.set_major_locator(FixedLocator([0.2, 0.5, 1, 2, 5])); ax.xaxis.set_major_formatter(FixedFormatter(['0.2', '0.5', '1', '2', '5']))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.set_title(r"T-duality: the spectrum at $R$ equals the spectrum at $\alpha'/R$", fontsize=9)
+    save('DBR-2-tduality')
+
+
+@fig('DBR-3-hawking')
+def dbr_hawk():
+    M = np.logspace(10, 31, 200)   # kg
+    T = 1.227e23 / M
+    Ssun = 1.989e30
+    S_over_k = 4 * np.pi * 6.674e-11 * M ** 2 / (1.0546e-34 * 2.998e8)
+    f, ax1 = plt.subplots(figsize=(5.6, 3.3))
+    ax1.loglog(M / Ssun, T, color=RED, lw=2, label='Hawking temperature (K)')
+    ax1.loglog(M / Ssun, S_over_k, color=BLUE, lw=2, label=r'entropy $S/k_B$')
+    ax1.axvline(1, color=GREY, ls=':'); ax1.text(0.5, 1e-9, '1 solar\nmass', fontsize=8, color=GREY, ha='right')
+    ax1.axhline(2.725, color=GREEN, ls='--', lw=0.8); ax1.text(1e-19, 5, 'CMB 2.7 K', fontsize=8, color=GREEN)
+    ax1.set_xlabel('black-hole mass (solar masses)')
+    ax1.legend(fontsize=8, loc='center right')
+    ax1.set_title(r'$T_H \propto 1/M$, $S_{BH} \propto M^2$ (area/4 in Planck units)', fontsize=9)
+    save('DBR-3-hawking')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
