@@ -23,17 +23,17 @@ noncomputable def v2 (m1 m2 u1 u2 e : ℝ) : ℝ := (m1 * u1 + m2 * u2 + m1 * e 
 
 theorem momentum (m1 m2 u1 u2 e : ℝ) (hm : m1 + m2 ≠ 0) :
     m1 * v1 m1 m2 u1 u2 e + m2 * v2 m1 m2 u1 u2 e = m1 * u1 + m2 * u2 := by
-  unfold v1 v2; field_simp; ring
+  unfold v1 v2; field_simp <;> ring
 
 theorem restitution (m1 m2 u1 u2 e : ℝ) (hm : m1 + m2 ≠ 0) :
     v2 m1 m2 u1 u2 e - v1 m1 m2 u1 u2 e = e * (u1 - u2) := by
-  unfold v1 v2; field_simp; ring
+  unfold v1 v2; field_simp <;> ring
 
 theorem energy_loss (m1 m2 u1 u2 e : ℝ) (hm : m1 + m2 ≠ 0) :
     (m1 * u1 ^ 2 / 2 + m2 * u2 ^ 2 / 2) -
       (m1 * v1 m1 m2 u1 u2 e ^ 2 / 2 + m2 * v2 m1 m2 u1 u2 e ^ 2 / 2) =
       m1 * m2 / (m1 + m2) * (1 - e ^ 2) * (u1 - u2) ^ 2 / 2 := by
-  unfold v1 v2; field_simp; ring
+  unfold v1 v2; field_simp <;> ring
 
 /-- A target at rest is pushed forward whenever `e ≥ 0` and the projectile approaches. -/
 theorem target_speeds_up (m1 m2 u1 e : ℝ) (h1 : 0 < m1) (h2 : 0 < m2) (hu : 0 < u1) (he : 0 ≤ e) :
