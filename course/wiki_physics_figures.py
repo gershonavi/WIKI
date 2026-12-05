@@ -11341,6 +11341,94 @@ def hen_temperature():
     save('HEN-3-temperature')
 
 
+# ---------- Hulse-Taylor pulsar ----------
+_HTP = dict(mp=1.438, mc=1.390, Pb=0.322997448918 * 86400, e=0.6171340, Tsun=4.925490947e-6, GMsun=1.32712440018e20)
+
+
+def _htp_pdot():
+    d = _HTP; M = d['mp'] + d['mc']; e = d['e']
+    fe = (1 + 73 / 24 * e ** 2 + 37 / 96 * e ** 4) / (1 - e ** 2) ** 3.5
+    return -192 * np.pi / 5 * (d['Pb'] / (2 * np.pi)) ** (-5 / 3) * fe * d['Tsun'] ** (5 / 3) * d['mp'] * d['mc'] * M ** (-1 / 3)
+
+
+@fig('HTP-1-shift')
+def htp_shift():
+    Pdot = _htp_pdot(); Pb = _HTP['Pb']
+    yrs = np.linspace(1975, 2025, 400)
+    t = (yrs - 1975) * 3.15576e7
+    f, ax = plt.subplots(figsize=(6.8, 3.6))
+    ax.plot(yrs, 0.5 * Pdot / Pb * t ** 2, color=INK, lw=2, label='general relativity (no free parameters)')
+    ax.fill_between(yrs, 0.5 * Pdot / Pb * t ** 2 * (0.9983 - 0.0016), 0.5 * Pdot / Pb * t ** 2 * (0.9983 + 0.0016),
+                    color=RED, alpha=0.4, label='measured rate: 0.9983 $\\pm$ 0.0016 of GR (2016)')
+    ax.axhline(0, color=GREY, lw=0.8, ls=':', label='no gravitational radiation')
+    for y in (2005, 2025):
+        v = 0.5 * Pdot / Pb * ((y - 1975) * 3.15576e7) ** 2
+        ax.plot(y, v, 'o', color=INK, ms=4); ax.text(y - 1, v - 9, f'{v:.0f} s', fontsize=8, ha='right')
+    ax.set_xlabel('year'); ax.set_ylabel('cumulative shift of periastron time (s)')
+    ax.set_xlim(1975, 2026); ax.set_ylim(-120, 8)
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title(r'$\Delta T=\frac{1}{2}\frac{\dot P_b}{P_b}t^2$, $\dot P_b=-2.40\times10^{-12}$', fontsize=9)
+    save('HTP-1-shift')
+
+
+@fig('HTP-2-orbit')
+def htp_orbit():
+    d = _HTP; M = d['mp'] + d['mc']; e = d['e']
+    a = (d['GMsun'] * M * d['Pb'] ** 2 / (4 * np.pi ** 2)) ** (1 / 3) / 6.957e8   # solar radii
+    E = np.linspace(0, 2 * np.pi, 400)
+    xr = a * (np.cos(E) - e); yr = a * np.sqrt(1 - e ** 2) * np.sin(E)   # relative orbit, focus at origin
+    f, ax = plt.subplots(figsize=(7.4, 3.8))
+    for m, col, lab, s in ((d['mc'] / M, BLUE, 'pulsar', 1), (d['mp'] / M, RED, 'companion', -1)):
+        ax.plot(s * m * xr, s * m * yr, color=col, lw=1.6, label=lab)
+    ax.plot(0, 0, '+', color=INK, ms=8)
+    ax.add_patch(Circle((-3.5, 1.2), 1.0, fc='#f6c343', ec=ORANGE, alpha=0.6)); ax.text(-3.5, 1.2, 'Sun\n(to scale)', ha='center', va='center', fontsize=7)
+    ax.annotate(f'periastron: {a * (1 - e):.2f} $R_\\odot$\n443 / 459 km/s', (d['mc'] / M * a * (1 - e), 0), (0.9, -1.4), fontsize=7,
+                arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax.annotate(f'apastron: {a * (1 + e):.2f} $R_\\odot$\n105 / 109 km/s', (-d['mc'] / M * a * (1 + e), 0), (-2.4, -1.6), fontsize=7,
+                arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax.set_aspect('equal'); ax.set_xlim(-4.7, 2.3); ax.set_ylim(-2.0, 2.3)
+    ax.set_xlabel('$R_\\odot$'); ax.legend(fontsize=7, frameon=False, loc='upper right')
+    ax.set_title(f'the orbits about the centre of mass (P = 7.75 h, e = {e:.3f}, a = {a:.2f} $R_\\odot$)', fontsize=9)
+    save('HTP-2-orbit')
+
+
+@fig('HTP-3-eccentricity')
+def htp_eccentricity():
+    e = np.linspace(0, 0.9, 400)
+    fe = (1 + 73 / 24 * e ** 2 + 37 / 96 * e ** 4) / (1 - e ** 2) ** 3.5
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.5))
+    axs[0].semilogy(e, fe, color=INK, lw=2)
+    e0 = _HTP['e']; f0 = (1 + 73 / 24 * e0 ** 2 + 37 / 96 * e0 ** 4) / (1 - e0 ** 2) ** 3.5
+    axs[0].plot(e0, f0, 'o', color=RED); axs[0].annotate(f'B1913+16: f(e) = {f0:.2f}', (e0, f0), (0.15, 40), fontsize=8,
+                                                          arrowprops=dict(arrowstyle='-', lw=0.5))
+    axs[0].set_xlabel('eccentricity $e$'); axs[0].set_ylabel('enhancement $f(e)$')
+    axs[0].set_title(r'$f(e)=\frac{1+\frac{73}{24}e^2+\frac{37}{96}e^4}{(1-e^2)^{7/2}}$', fontsize=9)
+    # Peters evolution to merger
+    from scipy.integrate import solve_ivp
+    G, c = 6.6743e-11, 299792458.0
+    m1 = _HTP['mp'] * _HTP['GMsun'] / G; m2 = _HTP['mc'] * _HTP['GMsun'] / G
+    beta = 64 / 5 * G ** 3 * m1 * m2 * (m1 + m2) / c ** 5
+    a0 = ((m1 + m2) * G * _HTP['Pb'] ** 2 / (4 * np.pi ** 2)) ** (1 / 3)
+
+    def rhs(t, y):
+        a_, e_ = y
+        return [-beta / a_ ** 3 * (1 + 73 / 24 * e_ ** 2 + 37 / 96 * e_ ** 4) / (1 - e_ ** 2) ** 3.5,
+                -19 / 12 * beta / a_ ** 4 * e_ * (1 + 121 / 304 * e_ ** 2) / (1 - e_ ** 2) ** 2.5]
+    ev = lambda t, y: y[0] - 3e5
+    ev.terminal = True
+    s = solve_ivp(rhs, [0, 1e17], [a0, e0], events=ev, rtol=1e-9, max_step=3e13, dense_output=True)
+    tt = np.linspace(0, s.t[-1], 600)
+    y = s.sol(tt)
+    Myr = 3.15576e13
+    axs[1].plot(tt / Myr, y[0] / a0, color=BLUE, lw=2, label='$a/a_0$')
+    axs[1].plot(tt / Myr, y[1], color=RED, lw=2, label='$e$')
+    axs[1].set_xlabel('time from now (million years)'); axs[1].set_ylim(0, 1.05)
+    axs[1].legend(fontsize=7, frameon=False, loc='upper right')
+    axs[1].set_title(f'orbital decay (Peters 1964): merger in {s.t[-1] / Myr:.0f} Myr', fontsize=9)
+    f.tight_layout()
+    save('HTP-3-eccentricity')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
