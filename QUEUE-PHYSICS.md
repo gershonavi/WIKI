@@ -159,7 +159,7 @@
 - [x] Foucault's measurements of the speed of light
 - [x] Four-momentum
 - [x] Free body diagram
-- [ ] Functional integration
+- [x] Functional integration
 - [ ] Fundamental thermodynamic relation
 - [ ] Fusion power
 - [ ] Gas laws
