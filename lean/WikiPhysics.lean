@@ -170,6 +170,7 @@ import WikiPhysics.NegativeIndexMetamaterial
 import WikiPhysics.NeutralParticleOscillation
 import WikiPhysics.NeutrinoOscillation
 import WikiPhysics.NeutronRadiation
+import WikiPhysics.NonlinearMetamaterial
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

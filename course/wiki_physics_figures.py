@@ -14996,6 +14996,96 @@ def nrd_lifetime():
     save('NRD-3-lifetime')
 
 
+
+def _duffing_roots(w, F2, w0=1.0, beta=-0.5, g=0.02):
+    d = w0 ** 2 - w ** 2
+    c = [beta ** 2, 2 * beta * d, d ** 2 + (g * w) ** 2, -F2]
+    r = np.roots(c)
+    return sorted([x.real for x in r if abs(x.imag) < 1e-9 and x.real > 0])
+
+
+@fig('NLM-1-varactor')
+def nlm_varactor():
+    f, axs = plt.subplots(1, 2, figsize=(9.6, 3.6))
+    V = np.linspace(0, 10, 300)
+    C0, Vj, M = 2.7, 0.77, 0.5
+    C = C0 / (1 + V / Vj) ** M
+    axs[0].plot(V, C, color=BLUE, lw=2)
+    axs[0].set_xlabel('reverse voltage across the diode (V)'); axs[0].set_ylabel('capacitance (pF)')
+    axs[0].set_title(r'varactor: $C(V)=C_0/(1+V/V_j)^M$', fontsize=9)
+    axs[1].plot(V, np.sqrt(C0 / C), color=RED, lw=2)
+    axs[1].set_xlabel('reverse voltage across the diode (V)'); axs[1].set_ylabel(r'$\omega_0(V)/\omega_0(0)$')
+    axs[1].set_title(r'resonance of the ring: $\omega_0=1/\sqrt{LC(V)}$ rises with the voltage', fontsize=9)
+    f.tight_layout()
+    save('NLM-1-varactor')
+
+
+@fig('NLM-2-bistable')
+def nlm_bistable():
+    f, ax = plt.subplots(figsize=(7.4, 3.8))
+    ws = np.linspace(0.8, 1.08, 900)
+    for F2, col in ((1e-6, GREY), (2e-5, BLUE), (1.2e-4, RED)):
+        xs, ys = [], []
+        for w in ws:
+            for r in _duffing_roots(w, F2):
+                xs.append(w); ys.append(np.sqrt(r))
+        ax.plot(xs, ys, '.', ms=1.5, color=col)
+        ax.plot([], [], color=col, lw=2, label=r'drive $F^2=%.0e$' % F2)
+    ax.annotate('', xy=(0.905, 0.07), xytext=(0.93, 0.23), arrowprops=dict(arrowstyle='->', color=INK))
+    ax.text(0.81, 0.4, 'three solutions:\nbistability and\nhysteresis', fontsize=8)
+    ax.set_xlabel(r'frequency $\omega/\omega_0$'); ax.set_ylabel('current amplitude in the ring (arb.)')
+    ax.legend(fontsize=8, frameon=False, loc='upper right')
+    ax.set_title('nonlinear split-ring resonator: the resonance bends as the field grows', fontsize=9)
+    f.tight_layout()
+    save('NLM-2-bistable')
+
+
+@fig('NLM-3-switch')
+def nlm_switch():
+    f, ax = plt.subplots(figsize=(7.4, 3.8))
+    w, F, g = 0.93, 0.3, 0.05
+    P = np.linspace(5e-5, 2e-3, 800)
+    def track(order):
+        prev, out = None, []
+        for F2 in order:
+            r = _duffing_roots(w, F2, g=g)
+            u = (min(r) if prev is None else min(r, key=lambda x: abs(x - prev)))
+            out.append(u); prev = u
+        return np.array(out)
+    up = track(P); down = track(P[::-1])[::-1]
+    mu = lambda u: (1 - F * w ** 2 / (w ** 2 - (1 - 0.5 * u) + 1j * g * w)).real
+    ax.plot(P * 1e3, mu(up), color=BLUE, lw=2, label='power increasing')
+    ax.plot(P * 1e3, mu(down), color=RED, lw=2, ls='--', label='power decreasing')
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.text(0.1, 3.5, r'$\mu_{\rm eff}>0$: right-handed', fontsize=8); ax.text(1.2, -1.2, r'$\mu_{\rm eff}<0$: left-handed', fontsize=8); ax.set_ylim(-2.5, 4.5)
+    ax.set_xlabel(r'incident power (arb.)'); ax.set_ylabel(r'Re $\mu_{\rm eff}$ at a fixed frequency')
+    ax.legend(fontsize=8, frameon=False, loc='center right')
+    ax.set_title('intensity-dependent permeability with hysteresis: the medium switches handedness', fontsize=9)
+    f.tight_layout()
+    save('NLM-3-switch')
+
+
+@fig('NLM-4-shg')
+def nlm_shg():
+    f, axs = plt.subplots(2, 1, figsize=(7.4, 3.6))
+    for ax, title, back in ((axs[0], 'ordinary medium: second harmonic generated forward', False),
+                            (axs[1], 'negative-index medium (fundamental in the left-handed band): second harmonic travels backward', True)):
+        ax.add_patch(Rectangle((0, -0.5), 10, 1.0, color=(RED if back else BLUE), alpha=0.08))
+        ax.annotate('', xy=(4, 0.25), xytext=(1, 0.25), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+        ax.text(1, 0.32, r'$\omega$: energy $\rightarrow$', fontsize=8, color=BLUE)
+        if back:
+            ax.annotate('', xy=(3.2, 0.05), xytext=(4.8, 0.05), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+            ax.text(5.0, 0.0, r'$k_\omega$ (phase) $\leftarrow$', fontsize=8, color=GREEN)
+            ax.annotate('', xy=(6, -0.25), xytext=(9, -0.25), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+            ax.text(6, -0.45, r'$2\omega$: energy $\leftarrow$ (to the entrance face)', fontsize=8, color=RED)
+        else:
+            ax.annotate('', xy=(9, -0.25), xytext=(6, -0.25), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+            ax.text(6, -0.45, r'$2\omega$: energy $\rightarrow$', fontsize=8, color=RED)
+        ax.set_xlim(-0.5, 10.5); ax.set_ylim(-0.55, 0.55); ax.axis('off'); ax.set_title(title, fontsize=8.5)
+    f.tight_layout()
+    save('NLM-4-shg')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
