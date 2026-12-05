@@ -14297,6 +14297,66 @@ def mdf_counter():
     save('MDF-3-counter')
 
 
+
+@fig('MOM-1-lever')
+def mom_lever():
+    f, ax = plt.subplots(figsize=(7.4, 3.0))
+    ax.plot([-1.3, 3.3], [0, 0], color=INK, lw=4)
+    ax.add_patch(Polygon([[0, 0], [-0.25, -0.5], [0.25, -0.5]], color=GREY))
+    ax.add_patch(Rectangle((-1.2, 0.03), 0.4, 0.6, color=BLUE)); ax.text(-1.0, 0.75, '3 kg', ha='center', fontsize=9)
+    ax.add_patch(Rectangle((2.85, 0.03), 0.3, 0.25, color=RED)); ax.text(3.0, 0.4, '1 kg', ha='center', fontsize=9)
+    ax.annotate('', xy=(-1.0, -0.2), xytext=(0, -0.2), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    ax.text(-0.5, -0.4, '1 m', ha='center', fontsize=9, color=BLUE)
+    ax.annotate('', xy=(3.0, -0.2), xytext=(0, -0.2), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax.text(1.5, -0.4, '3 m', ha='center', fontsize=9, color=RED)
+    ax.text(1.0, 0.9, '3 kg × 1 m = 1 kg × 3 m : equal moments, balance', ha='center', fontsize=9)
+    ax.set_xlim(-1.6, 3.6); ax.set_ylim(-0.7, 1.15); ax.set_aspect('equal'); ax.axis('off')
+    save('MOM-1-lever')
+
+
+@fig('MOM-2-multipoles')
+def mom_multipoles():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    r = np.logspace(0, 2, 200)
+    for n, col, lab in ((1, BLUE, 'monopole  ~ 1/r'), (2, GREEN, 'dipole  ~ 1/r²'), (3, RED, 'quadrupole  ~ 1/r³')):
+        ax.plot(r, r ** (-n), color=col, lw=2, label=lab)
+    ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('distance r / size of the source'); ax.set_ylabel('potential (arbitrary)')
+    ax.legend(fontsize=8, frameon=False); ax.set_title('far away, the lowest non-zero moment wins', fontsize=9)
+    ax = axs[1]
+    X, Y = np.meshgrid(np.linspace(-3, 3, 300), np.linspace(-3, 3, 300))
+    V = 1 / np.hypot(X, Y - 0.5) - 1 / np.hypot(X, Y + 0.5)
+    ax.contour(X, Y, V, levels=np.linspace(-2, 2, 21), cmap='coolwarm', linewidths=0.8)
+    ax.plot([0], [0.5], 'o', color=RED); ax.plot([0], [-0.5], 'o', color=BLUE)
+    ax.text(0.15, 0.55, '+q', fontsize=9); ax.text(0.15, -0.65, '−q', fontsize=9)
+    ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title('equipotentials of a dipole p = q d', fontsize=9)
+    f.tight_layout()
+    save('MOM-2-multipoles')
+
+
+@fig('MOM-3-earth')
+def mom_earth():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    x = np.linspace(0, 1, 400)
+    ax.plot(x, np.full_like(x, 5.51), color=GREY, lw=2, label='uniform')
+    ax.plot(x, np.where(x < 0.546, 10.9, 4.45), color=ORANGE, lw=2, label='core + uniform mantle')
+    prem = np.where(x < 0.19, 13.0 - 0.9 * (x / 0.19) ** 2, np.where(x < 0.546, 12.1 - 2.2 * ((x - 0.19) / 0.356), 5.6 - 2.3 * (x - 0.546) / 0.454))
+    ax.plot(x, prem, color=BLUE, lw=2, label='seismic model (approx.)')
+    ax.set_xlabel('r / R_Earth'); ax.set_ylabel('density (g/cm³)'); ax.legend(fontsize=7.5, frameon=False)
+    ax.set_title('three density profiles, same total mass', fontsize=9)
+    ax = axs[1]
+    vals = [0.4, 0.3464, 0.3307]; labs = ['uniform', 'core + uniform\nmantle', 'measured\n(precession)']
+    ax.bar(range(3), vals, color=[GREY, ORANGE, BLUE])
+    for i, v in enumerate(vals):
+        ax.text(i, v + 0.004, f'{v:.4f}', ha='center', fontsize=8)
+    ax.set_xticks(range(3)); ax.set_xticklabels(labs, fontsize=8); ax.set_ylim(0.3, 0.42)
+    ax.set_ylabel(r'$C/MR^2$'); ax.set_title('moment of inertia factor of the Earth', fontsize=9)
+    f.tight_layout()
+    save('MOM-3-earth')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

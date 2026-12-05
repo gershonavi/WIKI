@@ -161,6 +161,7 @@ import WikiPhysics.MinimalSupersymmetricStandardModel
 import WikiPhysics.MinkowskiSpacetime
 import WikiPhysics.MKSUnits
 import WikiPhysics.MolecularDiffusion
+import WikiPhysics.MomentPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
