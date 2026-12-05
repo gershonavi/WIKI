@@ -15634,6 +15634,77 @@ def nst_ws():
     save('NST-3-woodssaxon')
 
 
+
+@fig('OBS-1-sterngerlach')
+def obs_sg():
+    f, ax = plt.subplots(figsize=(8.4, 3.0))
+    def box(x, lab):
+        ax.add_patch(Rectangle((x, 0.6), 1.2, 0.8, fc='#eef3fb', ec=BLUE, lw=1.6))
+        ax.text(x + 0.6, 1.0, lab, ha='center', va='center', fontsize=11)
+    def arr(x0, y0, x1, y1, c=INK):
+        ax.add_patch(FancyArrowPatch((x0, y0), (x1, y1), arrowstyle='-|>', mutation_scale=12, color=c, lw=1.4))
+    ax.text(-0.2, 1.0, 'oven\n(unpolarised)', ha='right', va='center', fontsize=8)
+    arr(0, 1.0, 0.8, 1.0)
+    box(0.8, r'$S_z$')
+    arr(2.0, 1.2, 3.0, 1.0, GREEN); ax.text(2.4, 1.32, r'$+\hbar/2$: 50%', fontsize=8, color=GREEN)
+    arr(2.0, 0.8, 2.6, 0.2, GREY); ax.text(2.6, 0.08, r'$-\hbar/2$: blocked', fontsize=8, color=GREY)
+    box(3.0, r'$S_x$')
+    arr(4.2, 1.2, 5.2, 1.0, GREEN); ax.text(4.6, 1.32, r'$+\hbar/2$: 50%', fontsize=8, color=GREEN)
+    arr(4.2, 0.8, 4.8, 0.2, GREY); ax.text(4.8, 0.08, r'$-\hbar/2$: blocked', fontsize=8, color=GREY)
+    box(5.2, r'$S_z$')
+    arr(6.4, 1.2, 7.3, 1.5, RED); ax.text(7.35, 1.5, r'$+\hbar/2$: 50%', fontsize=8, color=RED, va='center')
+    arr(6.4, 0.8, 7.3, 0.5, RED); ax.text(7.35, 0.5, r'$-\hbar/2$: 50%', fontsize=8, color=RED, va='center')
+    ax.text(4.0, 1.85, r'measuring $S_x$ erases the earlier $S_z$ result: $[S_z,S_x]\neq0$', ha='center', fontsize=9)
+    ax.set_xlim(-1.6, 8.6); ax.set_ylim(-0.1, 2.05); ax.axis('off')
+    f.tight_layout()
+    save('OBS-1-sterngerlach')
+
+
+@fig('OBS-2-born')
+def obs_born():
+    rng = np.random.default_rng(3)
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.3))
+    th = np.linspace(0, np.pi, 300)
+    a1.plot(np.degrees(th), np.cos(th / 2) ** 2, color=BLUE, lw=2, label=r'$P(+\hbar/2)=\cos^2(\theta/2)$')
+    a1.plot(np.degrees(th), np.cos(th), color=RED, lw=2, ls='--', label=r'$\langle S_z\rangle/(\hbar/2)=\cos\theta$')
+    for t in (0, 60, 90, 180):
+        a1.plot(t, np.cos(np.radians(t) / 2) ** 2, 'o', color=BLUE, ms=5)
+    a1.axhline(0, color=GREY, lw=0.6)
+    a1.set_xlabel(r'angle $\theta$ between the spin and the $z$ axis (degrees)'); a1.set_xticks([0, 45, 90, 135, 180])
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('Born rule for a spin-1/2', fontsize=9)
+    ns = np.array([10, 30, 100, 300, 1000, 3000, 10000])
+    freq = [rng.binomial(n, 0.75) / n for n in ns]
+    a2.semilogx(ns, freq, 'o-', color=GREEN, label='simulated frequency of +ħ/2')
+    a2.axhline(0.75, color=BLUE, ls='--', label=r'$\cos^2(30^\circ)=0.75$')
+    a2.fill_between(ns, 0.75 - np.sqrt(0.75 * 0.25 / ns), 0.75 + np.sqrt(0.75 * 0.25 / ns), color=BLUE, alpha=0.15,
+                    label=r'$\pm\sqrt{p(1-p)/n}$')
+    a2.set_xlabel('number of identically prepared spins n'); a2.set_ylim(0.4, 1.0)
+    a2.legend(fontsize=8); a2.set_title(r'$\theta=60^\circ$: single results are random, frequencies are not', fontsize=9)
+    f.tight_layout()
+    save('OBS-2-born')
+
+
+@fig('OBS-3-uncertainty')
+def obs_unc():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(8.6, 3.3))
+    x = np.linspace(-6, 6, 2001); dx = x[1] - x[0]
+    g = np.exp(-x ** 2 / 4); g /= np.sqrt(np.sum(g ** 2) * dx)
+    b = np.where(np.abs(x) < np.sqrt(3), 1.0, 0.0); b /= np.sqrt(np.sum(b ** 2) * dx)
+    a1.plot(x, g ** 2, color=BLUE, lw=2, label=r'Gaussian, $\Delta x=1$')
+    a1.plot(x, b ** 2, color=ORANGE, lw=2, label=r'flat, $\Delta x=1$')
+    a1.set_xlabel(r'$x$'); a1.set_title(r'position distribution $|\psi(x)|^2$', fontsize=9); a1.legend(fontsize=8)
+    k = np.linspace(-6, 6, 2001)
+    G = np.exp(-2 * k ** 2) * np.sqrt(2 / np.pi)
+    L = np.sqrt(3)
+    B = np.where(np.abs(k) < 1e-9, 1.0, np.sin(k * L) / (k * L + 1e-300)) ** 2 * (2 * L) / (2 * np.pi)
+    a2.plot(k, G, color=BLUE, lw=2, label=r'Gaussian: $\Delta p=\hbar/2$, $\Delta x\Delta p=\hbar/2$')
+    a2.plot(k, B, color=ORANGE, lw=2, label=r'flat: $\Delta p=\infty$ (tails $\propto 1/p^2$)')
+    a2.set_xlabel(r'$p$ (units of $\hbar$/length)'); a2.set_title(r'momentum distribution $|\tilde\psi(p)|^2$', fontsize=9)
+    a2.legend(fontsize=8)
+    f.tight_layout()
+    save('OBS-3-uncertainty')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
