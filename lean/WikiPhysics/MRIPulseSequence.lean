@@ -49,7 +49,8 @@ theorem free_water_b1000 : exp (-3) < 0.05 := by
     have := Real.add_one_le_exp 3
     have h2 : exp 3 = exp 1 ^ 3 := by rw [← Real.exp_nat_mul]; norm_num
     have h3 := Real.exp_one_gt_d9
-    rw [h2]; nlinarith [h3]
+    have h4 : (2.7182818283 : ℝ) ^ 3 < exp 1 ^ 3 := pow_lt_pow_left₀ h3 (by norm_num) (by norm_num)
+    rw [h2]; norm_num at h4 ⊢; linarith
   rw [Real.exp_neg]
   rw [inv_lt_comm₀ (Real.exp_pos 3) (by norm_num)]
   norm_num; linarith
