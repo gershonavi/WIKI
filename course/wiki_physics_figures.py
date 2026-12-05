@@ -15894,6 +15894,78 @@ def ohm_rhoc():
     save('OHM-3-rhoc')
 
 
+
+@fig('OPL-1-vortices')
+def opl_vortices():
+    f, ax = plt.subplots(figsize=(7.4, 4.2))
+    R = 0.85
+    centers = []
+    for i in range(5):
+        for j in range(3):
+            x = i * np.sqrt(3) * R + (np.sqrt(3) * R / 2 if j % 2 else 0); y = j * 1.5 * R
+            centers.append((x, y))
+    for (x, y) in centers:
+        ang = np.linspace(0, 2 * np.pi, 7) + np.pi / 6
+        ax.add_patch(Polygon(np.c_[x + R * np.cos(ang), y + R * np.sin(ang)], closed=True, fc='#eef3fb', ec=BLUE, lw=1.2))
+        ax.add_patch(Arc((x, y), 0.9, 0.9, theta1=30, theta2=320, color=BLUE, lw=1.2))
+        ax.add_patch(FancyArrowPatch((x + 0.45 * np.cos(np.radians(320)), y + 0.45 * np.sin(np.radians(320))),
+                                     (x + 0.45 * np.cos(np.radians(335)), y + 0.45 * np.sin(np.radians(335))),
+                                     arrowstyle='-|>', mutation_scale=9, color=BLUE))
+        ax.plot(x, y, 'o', color=BLUE, ms=2)
+    for (x, y) in centers:
+        for a in np.radians(np.arange(30, 390, 60)):
+            px, py = x + R * np.cos(a), y + R * np.sin(a)
+            ax.add_patch(Circle((px, py), 0.08, fc=ORANGE, ec=INK, lw=0.5, zorder=3))
+    ax.text(3.9, -1.25, 'hexagonal cells: molecular vortices spinning about the magnetic field (out of the page)',
+            ha='center', fontsize=8.5, color=BLUE)
+    ax.text(3.9, 3.55, 'small orange particles: "idle wheels" between the vortices — their motion is the electric current',
+            ha='center', fontsize=8.5, color=ORANGE)
+    ax.set_xlim(-1.2, 8.8); ax.set_ylim(-1.5, 3.8); ax.set_aspect('equal'); ax.axis('off')
+    f.tight_layout()
+    save('OPL-1-vortices')
+
+
+@fig('OPL-2-displacement')
+def opl_disp():
+    f, ax = plt.subplots(figsize=(7.4, 3.6))
+    ax.plot([-4, -0.6], [0, 0], color=INK, lw=2.5); ax.plot([0.6, 4], [0, 0], color=INK, lw=2.5)
+    ax.add_patch(Rectangle((-0.65, -1.2), 0.12, 2.4, fc=GREY, ec=INK))
+    ax.add_patch(Rectangle((0.53, -1.2), 0.12, 2.4, fc=GREY, ec=INK))
+    for yy in (-0.8, -0.4, 0, 0.4, 0.8):
+        ax.add_patch(FancyArrowPatch((-0.5, yy), (0.5, yy), arrowstyle='-|>', mutation_scale=8, color=GREEN, lw=1))
+    ax.add_patch(FancyArrowPatch((-3.5, 0.15), (-2.5, 0.15), arrowstyle='-|>', mutation_scale=12, color=RED))
+    ax.text(-3.0, 0.3, 'I', color=RED, fontsize=12, ha='center')
+    ax.add_patch(Arc((-2.0, 0), 0.5, 2.2, color=BLUE, lw=2))
+    ax.text(-2.0, 1.3, 'Ampère loop', ha='center', fontsize=8.5, color=BLUE)
+    ax.plot([-2.0, -2.0], [-1.1, 1.1], color=BLUE, ls=':', lw=1.5)
+    ax.text(-2.0, -1.55, 'surface 1 (flat): pierced by I', ha='center', fontsize=8, color=BLUE)
+    t = np.linspace(-np.pi / 2, np.pi / 2, 100)
+    ax.plot(-2.0 + 2.0 * np.cos(t), 1.1 * np.sin(t), color=ORANGE, ls='--', lw=1.5)
+    ax.text(1.0, -1.55, 'surface 2 (through the gap): no current, only changing E', ha='center', fontsize=8, color=ORANGE)
+    ax.text(0, 1.45, r'$\varepsilon_0\,\partial E/\partial t$ fills the gap', ha='center', fontsize=9, color=GREEN)
+    ax.set_xlim(-4.2, 4.2); ax.set_ylim(-1.9, 1.8); ax.set_aspect('equal'); ax.axis('off')
+    f.tight_layout()
+    save('OPL-2-displacement')
+
+
+@fig('OPL-3-speeds')
+def opl_speeds():
+    f, ax = plt.subplots(figsize=(7.2, 3.4))
+    names = ['Weber–Kohlrausch\nconstant (1856)', 'Maxwell 1862:\n1/sqrt(mu eps)', 'Fizeau 1849\n(toothed wheel)',
+             'Foucault 1862\n(rotating mirror)', 'today (exact)']
+    vals = [439450, 310740, 314858, 298000, 299792.458]
+    cols = [GREY, BLUE, ORANGE, ORANGE, GREEN]
+    ax.barh(range(5), vals, color=cols)
+    for i, v in enumerate(vals):
+        ax.text(v + 4000, i, f'{v:,.0f} km/s', va='center', fontsize=8.5)
+    ax.set_yticks(range(5)); ax.set_yticklabels(names, fontsize=8)
+    ax.set_xlim(0, 540000); ax.invert_yaxis()
+    ax.set_xlabel('speed (km/s)')
+    ax.set_title('the coincidence Maxwell noticed (Weber constant / sqrt 2 = speed of light)', fontsize=9)
+    f.tight_layout()
+    save('OPL-3-speeds')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
