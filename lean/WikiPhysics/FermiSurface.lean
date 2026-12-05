@@ -36,7 +36,7 @@ theorem fcc_ratio (s : ℝ) (hs : s = Real.sqrt 3) :
   have hs0 : s ≠ 0 := by rw [hs]; positivity
   have e3 : (s * Real.pi) ^ 3 = 3 * Real.pi ^ 2 * (s * Real.pi) := by
     have : (s * Real.pi) ^ 3 = s ^ 2 * (s * Real.pi) * Real.pi ^ 2 := by ring
-    rw [this, h3]
+    rw [this, h3]; ring
   rw [e3]
   field_simp <;> ring
 
