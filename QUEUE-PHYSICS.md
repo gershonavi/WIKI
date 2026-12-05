@@ -163,7 +163,7 @@
 - [x] Fundamental thermodynamic relation
 - [x] Fusion power
 - [x] Gas laws
-- [ ] General covariance
+- [x] General covariance
 - [ ] Generator (mathematics)
 - [ ] Geodesics in general relativity
 - [ ] Geophysical survey (archaeology)
