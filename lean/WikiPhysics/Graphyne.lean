@@ -36,7 +36,7 @@ theorem fermi_velocity :
   have p2 := Real.pi_lt_d4
   have e1 : 3 * (2.7 * e) * 1.42e-10 / (2 * (h / (2 * Real.pi))) =
       (3 * (2.7 * e) * 1.42e-10 / h) * Real.pi := by
-    unfold h; field_simp
+    unfold h; field_simp <;> ring
   rw [e1]
   unfold e h
   constructor <;> nlinarith
