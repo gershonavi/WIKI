@@ -122,7 +122,8 @@ theorem tsunami_speed : (198 : ℝ) ^ 2 < gn * 4000 ∧ gn * 4000 < (199 : ℝ) 
 `gk(ρ-ρ')/(ρ coth kh + ρ' coth kh')` reduces to `g k tanh(kh) = g k / coth(kh)`. -/
 theorem interfacial_reduces (g k ρ C C' : ℝ) (hρ : 0 < ρ) (hC : 0 < C) :
     g * k * (ρ - 0) / (ρ * C + 0 * C') = g * k / C := by
-  field_simp
+  rw [sub_zero, zero_mul, add_zero]
+  field_simp <;> ring
 
 /-- Deep two-layer limit: `coth → 1` gives `Ω² = g k (ρ-ρ')/(ρ+ρ')`. -/
 theorem interfacial_deep (g k ρ ρ' : ℝ) (h : 0 < ρ + ρ') :
