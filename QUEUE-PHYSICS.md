@@ -124,7 +124,7 @@
 - [x] Distance modulus
 - [=] Doppler cooling — מכוסה בוויקיפדיה העברית: קירור באמצעות לייזרים (פרקים "טכניקת הקירור הדופלרי", "גבול דופלר", "דחיסות עננה מקסימלית", "מבנה אטומי")
 - [x] Ductility
-- [ ] Eddington number
+- [x] Eddington number
 - [ ] Eightfold way (physics)
 - [ ] Elastic scattering
 - [ ] Electric dipole spin resonance
