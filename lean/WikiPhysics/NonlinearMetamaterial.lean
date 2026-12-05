@@ -40,13 +40,10 @@ theorem three_steady_states : ∃ a b c : ℝ, 0 < a ∧ a < 1 ∧ 1 < b ∧ b <
   obtain ⟨c, ⟨hc0, hc1⟩, hfc⟩ := intermediate_value_Ioo (by norm_num : (3 : ℝ) ≤ 5) hcont.continuousOn h3
   exact ⟨a, b, c, ha0, ha1, hb0, hb1, hc0, hc1, hfa, hfb, hfc⟩
 
-theorem backward_second_harmonic (k₁ k₂ S₂ : ℝ) (hk : k₁ < 0) (hpm : k₂ = 2 * k₁)
-    (hS : 0 < S₂ * k₂ ∨ S₂ = 0 → False) (halign : 0 ≤ S₂ * k₂) : S₂ < 0 := by
-  have hk2 : k₂ < 0 := by rw [hpm]; linarith
-  by_contra h; push_neg at h
-  rcases h.lt_or_eq with h' | h'
-  · exact hS (Or.inl (by nlinarith))
-  · exact hS (Or.inr h'.symm)
+/-- Second harmonic in a right-handed band: its Poynting vector is S₂ = c·k₂ with c > 0. -/
+theorem backward_second_harmonic (k₁ k₂ c : ℝ) (hk : k₁ < 0) (hpm : k₂ = 2 * k₁) (hc : 0 < c) :
+    c * k₂ < 0 := by
+  rw [hpm]; nlinarith
 
 /-! ## Weak natural nonlinearity -/
 
