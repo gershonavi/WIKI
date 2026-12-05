@@ -186,7 +186,7 @@
 - [x] Helium atom
 - [x] Hierarchy problem
 - [x] High-energy nuclear physics
-- [ ] Hulse–Taylor pulsar
+- [x] Hulse–Taylor pulsar
 - [ ] Hydrogen ion
 - [ ] Hydrogen spectral series
 - [ ] Hydrogen-alpha
