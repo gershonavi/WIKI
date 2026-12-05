@@ -258,7 +258,7 @@
 - [x] Operator (physics)
 - [x] Optical pumping
 - [x] Orbital mechanics
-- [ ] Outgoing longwave radiation
+- [x] Outgoing longwave radiation
 - [ ] P–n junction
 - [ ] Particle decay
 - [ ] Particle number
