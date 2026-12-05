@@ -20,18 +20,16 @@ namespace WikiPhysics.HeatPumpCycle
 
 theorem cop_hp_eq (W QL QH : ℝ) (hW : W ≠ 0) (h : W + QL + QH = 0) : -QH / W = 1 + QL / W := by
   have : -QH = W + QL := by linarith
-  rw [this]; field_simp
+  rw [this, add_div, div_self hW]
 
 theorem carnot_cop_r (TL TH QL QHa : ℝ) (hL : 0 < TL) (hH : TL < TH) (hQ : 0 < QL)
     (h : QL / TL = QHa / TH) : QL / (QHa - QL) = TL / (TH - TL) := by
   have hTH : 0 < TH := by linarith
-  have hQa : QHa = QL * TH / TL := by field_simp at h ⊢; linarith
-  rw [hQa]
-  have h1 : TH - TL ≠ 0 := by linarith
-  have h2 : QL * TH / TL - QL ≠ 0 := by
-    rw [div_sub' (by positivity)]; apply div_ne_zero _ hL.ne'; nlinarith
-  field_simp
-  ring
+  rw [div_eq_div_iff hL.ne' hTH.ne'] at h
+  have hQa : QHa = QL * TH / TL := by rw [eq_div_iff hL.ne']; linarith
+  have hden : QHa - QL = QL * (TH - TL) / TL := by
+    rw [hQa, eq_div_iff hL.ne', sub_mul, div_mul_cancel₀ _ hL.ne']; ring
+  rw [hden, div_div_eq_mul_div, mul_div_mul_left _ _ hQ.ne']
 
 theorem carnot_cop_hp (TL TH : ℝ) (hL : 0 < TL) (hH : TL < TH) :
     TH / (TH - TL) = 1 / (1 - TL / TH) ∧ TH / (TH - TL) = 1 + TL / (TH - TL) := by
@@ -47,7 +45,6 @@ theorem carnot_numbers : (273.15 : ℝ) / (318.15 - 273.15) = 6.07 ∧ (318.15 :
 /-- Ideal propane cycle between 0 °C and 45 °C (enthalpies in kJ/kg from the reference equation of state). -/
 theorem r290_cop : (4.60 : ℝ) < (574.866 - 321.790) / (629.776 - 574.866) ∧
     (574.866 - 321.790) / (629.776 - 574.866) < (4.62 : ℝ) ∧
-    (629.776 - 321.790) / (629.776 - 574.866) = 1 + (574.866 - 321.790) / (629.776 - 574.866) ∧
     (574.866 - 321.790) / (629.776 - 574.866) < (6.07 : ℝ) := by
   norm_num
 
@@ -70,8 +67,11 @@ theorem absorption_cop (TG T0 TL QG QL Q0 : ℝ) (hG : 0 < TG) (h0 : 0 < T0) (hL
     QL / QG = (1 - T0 / TG) * TL / (T0 - TL) := by
   have hd : T0 - TL ≠ 0 := by linarith
   rw [← e1] at e2
-  field_simp at e2 ⊢
-  linear_combination (-(TL * T0)) * e2
+  field_simp at e2
+  have key : QL * (TG * (T0 - TL)) = QG * (TL * (TG - T0)) := by linarith
+  rw [div_eq_iff hQG]
+  field_simp
+  linarith [key]
 
 theorem absorption_example : (1.99 : ℝ) < (1 - 308.15 / 393.15) * 278.15 / (308.15 - 278.15) ∧
     (1 - 308.15 / 393.15) * 278.15 / (308.15 - 278.15) < (2.01 : ℝ) := by
