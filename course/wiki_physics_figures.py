@@ -5874,6 +5874,122 @@ def dmd_cosmology():
     save('DMD-4-cosmology')
 
 
+@fig('DUC-1-stress-strain')
+def duc_stress_strain():
+    K, n = 600.0, 0.22                     # Hollomon parameters (MPa), annealed steel-like
+    et = np.linspace(1e-4, 0.55, 600)      # true strain
+    st = K * et ** n
+    e_eng = np.exp(et) - 1
+    s_eng = st / np.exp(et)                # volume conservation: A = A0 exp(-eps)
+    f, ax = plt.subplots(figsize=(6.0, 3.5))
+    ax.plot(et, st, color=BLUE, lw=2, label='true stress vs true strain')
+    iu = np.argmax(s_eng)
+    ax.plot(e_eng[:iu + 1], s_eng[:iu + 1], color=RED, lw=2, label='engineering (nominal) curve')
+    ax.plot(e_eng[iu], s_eng[iu], 'o', color=INK)
+    ax.annotate(f'UTS: necking starts\n(true strain = n = {n})', (e_eng[iu], s_eng[iu]),
+                xytext=(0.12, 140), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    # post-necking schematic drop of the nominal curve
+    xd = np.linspace(e_eng[iu], 0.42, 60)
+    yd = s_eng[iu] - 900 * (xd - e_eng[iu]) ** 2
+    ax.plot(xd, yd, color=RED, lw=2, ls='--')
+    ax.plot(xd[-1], yd[-1], 'x', color=RED, ms=8, mew=2)
+    ax.text(xd[-1] + 0.015, yd[-1] - 10, 'fracture\n(%EL)', fontsize=8, color=RED)
+    eb = np.linspace(0, 0.012, 50)
+    ax.plot(eb, 30000 * eb, color=GREEN, lw=2, label='brittle (cast iron, glass)')
+    ax.plot(eb[-1], 360, 'x', color=GREEN, ms=8, mew=2)
+    ax.set_xlim(0, 0.6); ax.set_ylim(0, 620)
+    ax.set_xlabel('strain'); ax.set_ylabel('stress (MPa)')
+    ax.set_title(r'Hollomon law $\sigma = K\varepsilon^n$: ductile vs brittle', fontsize=9)
+    ax.legend(fontsize=7, loc='lower right')
+    save('DUC-1-stress-strain')
+
+
+@fig('DUC-2-considere')
+def duc_considere():
+    K, n = 600.0, 0.22
+    e = np.linspace(1e-3, 0.6, 400)                # engineering strain
+    et = np.log1p(e)
+    st = K * et ** n
+    f, ax = plt.subplots(figsize=(5.6, 3.4))
+    ax.plot(e, st, color=BLUE, lw=2, label='true stress vs engineering strain')
+    eu = np.exp(n) - 1
+    su = K * n ** n
+    # tangent from (-1, 0)
+    xx = np.linspace(-1, 0.6, 10)
+    ax.plot(xx, su / (eu + 1) * (xx + 1), color=ORANGE, lw=1.2, ls='--', label='tangent from e = −1')
+    ax.plot(eu, su, 'o', color=INK)
+    ax.axhline(su / (eu + 1), color=GREY, lw=0.8)
+    ax.text(-0.95, su / (eu + 1) + 12, 'intercept = UTS', fontsize=8, color=GREY)
+    ax.annotate(f'tangent point: $e_u = e^n - 1$ = {eu:.3f}', (eu, su), xytext=(0.05, 150), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.axvline(0, color=INK, lw=0.6)
+    ax.set_xlim(-1.05, 0.6); ax.set_ylim(0, 650)
+    ax.set_xlabel('engineering strain e'); ax.set_ylabel('true stress (MPa)')
+    ax.set_title('Considère construction: necking where dσ/dε = σ', fontsize=9)
+    ax.legend(fontsize=7, loc='upper left')
+    save('DUC-2-considere')
+
+
+@fig('DUC-3-dbtt')
+def duc_dbtt():
+    T = np.linspace(-200, 150, 400)
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    for T0, w, col, lab in [(-10, 18, BLUE, 'bcc ferritic steel, coarse grain'),
+                            (-70, 18, GREEN, 'same steel, fine grain')]:
+        E = 10 + 140 * 0.5 * (1 + np.tanh((T - T0) / w))
+        ax.plot(T, E, color=col, lw=2, label=lab)
+        ax.plot([T0], [80], 'o', color=col)
+    ax.plot(T, 100 + 0.02 * T, color=ORANGE, lw=2, label='fcc (austenitic steel, Al, Cu)')
+    ax.plot(T, 12 + 0.01 * (T + 200), color=GREY, lw=2, label='high-strength / hcp: brittle')
+    ax.text(-15, 60, 'DBTT', fontsize=8, color=BLUE)
+    ax.set_xlabel('test temperature (°C)'); ax.set_ylabel('Charpy impact energy (J)')
+    ax.set_title('ductile–brittle transition (schematic)', fontsize=9)
+    ax.legend(fontsize=7, loc='center right', bbox_to_anchor=(1.0, 0.32))
+    save('DUC-3-dbtt')
+
+
+@fig('DUC-4-christensen')
+def duc_christensen():
+    nu = np.linspace(-0.6, 0.5, 500)
+    di = (3 * nu / (1 + nu)) ** 2
+    D = 3 * di ** 2 - 2 * di ** 3
+    f, ax = plt.subplots(figsize=(5.8, 3.4))
+    ax.plot(nu, D, color=BLUE, lw=2, label=r'$D = 3d_i^2 - 2d_i^3$')
+    ax.plot(nu, np.clip(di, 0, 3), color=GREY, lw=1, ls='--', label=r'$d_i = [3\nu/(1+\nu)]^2$')
+    for name, v in [('Be', 0.032), ('W', 0.28), ('Fe', 0.29), ('Cu', 0.34), ('Al', 0.35), ('Ag', 0.37),
+                    ('Pt', 0.38), ('Au', 0.44), ('Pb', 0.44)]:
+        d = (3 * v / (1 + v)) ** 2
+        y = 3 * d ** 2 - 2 * d ** 3
+        ax.plot(v, y, 'o', color=RED, ms=3)
+        ax.annotate(name, (v, y), xytext=(-8 if name == 'Pb' else 3, 4), textcoords='offset points', fontsize=7)
+    ax.axvline(0.26, color=GREEN, lw=0.8, ls=':')
+    ax.text(0.15, 1.15, 'Pugh: K/G = 1.75', fontsize=7, color=GREEN)
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_ylim(-1.2, 1.35); ax.set_xlim(-0.6, 0.5)
+    ax.set_xlabel("Poisson's ratio ν"); ax.set_ylabel('ductility measure')
+    ax.set_title("Christensen's D(ν); strongly auxetic ν gives D < 0", fontsize=9)
+    ax.legend(fontsize=7, loc='lower left')
+    save('DUC-4-christensen')
+
+
+@fig('DUC-5-barba')
+def duc_barba():
+    eu, beta = 0.20, 0.55
+    r = np.linspace(1, 15, 200)            # L0 / sqrt(A0)
+    f, ax = plt.subplots(figsize=(5.6, 3.2))
+    ax.plot(r, 100 * (eu + beta / r), color=BLUE, lw=2, label=r'%EL $= e_u + \beta\sqrt{A_0}/L_0$')
+    ax.axhline(100 * eu, color=GREY, ls='--', lw=1)
+    ax.text(10, 100 * eu + 1.5, 'uniform elongation (size-independent)', fontsize=7, color=GREY)
+    for rr, lab in [(5.65, 'ISO short\n$L_0=5.65\\sqrt{S_0}$'), (11.3, 'ISO long\n$11.3\\sqrt{S_0}$'),
+                    (4.51, 'ASTM\n4D')]:
+        ax.plot(rr, 100 * (eu + beta / rr), 'o', color=RED)
+        ax.annotate(lab, (rr, 100 * (eu + beta / rr)), xytext=(4, 6), textcoords='offset points', fontsize=7)
+    ax.set_xlabel(r'gauge length / $\sqrt{\mathrm{area}}$'); ax.set_ylabel('elongation at fracture (%)')
+    ax.set_title("Barba's law: same metal, different 'ductility'", fontsize=9)
+    ax.legend(fontsize=8)
+    save('DUC-5-barba')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
