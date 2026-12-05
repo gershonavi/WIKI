@@ -12705,6 +12705,59 @@ def lzn_pendulum():
     save('LZN-2-pendulum')
 
 
+@fig('LHV-1-correlation')
+def lhv_correlation():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    th = np.linspace(0, np.pi, 300)
+    ax.plot(np.degrees(th), np.cos(th), color=BLUE, lw=3, alpha=0.5, label=r'quantum: $\langle\sigma_a\rangle=\cos\theta$')
+    lam = np.random.default_rng(1).uniform(-0.5, 0.5, 4000)
+    thd = np.linspace(0, np.pi, 19)
+    ev = [np.mean(np.sign(lam + 0.5 * abs(np.cos(t))) * np.sign(np.cos(t) + 1e-12)) for t in thd]
+    ax.plot(np.degrees(thd), ev, 'o', color=RED, ms=4, label='Bell 1964 model, 4000 runs')
+    ax.set_xlabel(r'angle between state and measurement, $\theta$ (deg)'); ax.set_ylabel('mean outcome')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('one qubit: a local model reproduces everything', fontsize=9)
+    ax = axs[1]
+    ax.plot(np.degrees(th), -np.cos(th), color=BLUE, lw=2, label=r'quantum singlet: $-\cos\theta$')
+    ax.plot(np.degrees(th), -1 + 2 * th / np.pi, color=RED, lw=2, ls='--', label=r'local model: $-1+2\theta/\pi$')
+    for t in (0, 90, 180):
+        ax.plot(t, -np.cos(np.radians(t)), 'o', color=INK, ms=5)
+    t0 = np.arcsin(2 / np.pi)
+    ax.annotate('largest gap at 39.5° and 140.5°\n(where sin θ = 2/π)', xy=(np.degrees(t0), -np.cos(t0)), xytext=(60, -0.95), fontsize=7,
+                arrowprops=dict(arrowstyle='->', lw=0.8))
+    ax.set_xlabel(r'angle between the two detectors, $\theta$ (deg)'); ax.set_ylabel('correlation E')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('two qubits: agreement only at 0°, 90°, 180°', fontsize=9)
+    f.tight_layout()
+    save('LHV-1-correlation')
+
+
+@fig('LHV-2-werner')
+def lhv_werner():
+    f, ax = plt.subplots(figsize=(8.0, 3.4))
+    bands = [(0, 1 / 3, GREEN, 'separable'),
+             (1 / 3, 0.6875, ORANGE, 'entangled,\nyet local model'),
+             (0.6875, 0.6961, GREY, '?'),
+             (0.6961, 1, RED, 'violates some\nBell inequality')]
+    for a, b, col, lab in bands:
+        ax.add_patch(Rectangle((a, -0.35), b - a, 0.3, color=col, alpha=0.35, lw=0))
+        ax.text((a + b) / 2, -0.2, lab, ha='center', va='center', fontsize=7)
+    p = np.linspace(0, 1, 200)
+    ax.plot(p, 2 * np.sqrt(2) * p, color=BLUE, lw=2, label=r'CHSH value $S=2\sqrt{2}\,p$')
+    ax.axhline(2, color=INK, ls='--', lw=1); ax.text(0.02, 2.06, 'local bound S = 2', fontsize=7)
+    ax.axvline(1 / np.sqrt(2), color=BLUE, ls=':', lw=1); ax.text(0.715, 0.6, r'$p=1/\sqrt{2}$', fontsize=7, color=BLUE)
+    ax.axvline(0.5, color=GREY, ls=':', lw=1); ax.text(0.505, 0.9, 'Werner 1989:\nlocal up to 1/2', fontsize=7)
+    ax.axvspan(0.958, 0.972, color=RED, alpha=0.25)
+    ax.text(0.95, 1.1, 'Weihs 1998, read as a\nWerner state: S = 2.73 ± 0.02', fontsize=7, color=RED, ha='right')
+    ax.set_xlim(0, 1); ax.set_ylim(-0.4, 3.1)
+    ax.set_xlabel('singlet weight p in the Werner state'); ax.set_ylabel('S')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('noisy singlets: entanglement is not the same as nonlocality', fontsize=9)
+    f.tight_layout()
+    save('LHV-2-werner')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
