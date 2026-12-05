@@ -13404,6 +13404,65 @@ def mag_modulus():
     save('MAG-2-modulus')
 
 
+@fig('MGR-1-transport')
+def mgr_transport():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    f = plt.figure(figsize=(9.0, 4.0))
+    ax = f.add_subplot(1, 2, 1, projection='3d')
+    u, v = np.meshgrid(np.linspace(0, 2 * np.pi, 40), np.linspace(0, np.pi, 20))
+    ax.plot_surface(np.cos(u) * np.sin(v), np.sin(u) * np.sin(v), np.cos(v), color=GREY, alpha=0.15, lw=0)
+    # triangle: north pole -> equator at phi=0 -> equator at phi=pi/2 -> north pole
+    t = np.linspace(0, np.pi / 2, 50)
+    ax.plot(np.sin(t), 0 * t, np.cos(t), color=INK, lw=2)
+    ax.plot(np.cos(t), np.sin(t), 0 * t, color=INK, lw=2)
+    ax.plot(0 * t, np.sin(t[::-1]), np.cos(t[::-1]), color=INK, lw=2)
+    def arrow(p, d, col):
+        ax.quiver(*p, *d, length=0.55, color=col, lw=3, normalize=True, arrow_length_ratio=0.3)
+    arrow((0, 0, 1), (1, 0, 0), BLUE)
+    arrow((1, 0, 0), (0, 0, -1), BLUE)
+    arrow((0, 1, 0), (0, 0, -1), BLUE)
+    arrow((0, 0, 1), (0, 1, 0), RED)
+    ax.text(-0.1, 0.6, 1.1, 'returns rotated', fontsize=7, color=RED)
+    ax.text(0.1, 0.1, 1.25, 'start / end', fontsize=7)
+    ax.set_box_aspect((1, 1, 1)); ax.axis('off'); ax.view_init(28, 45)
+    ax.set_xlim(-0.8, 1.2); ax.set_ylim(-0.8, 1.2); ax.set_zlim(-0.6, 1.4)
+    ax.set_title('parallel transport around a 90°-90°-90° triangle\nrotates the vector by 90° = area / a²', fontsize=8)
+    ax = f.add_subplot(1, 2, 2)
+    s = np.linspace(0, 1, 200)
+    for x0 in (-0.6, -0.2, 0.2, 0.6):
+        ax.plot(s, x0 * np.cos(1.2 * s), color=BLUE, lw=1.5)
+        ax.plot(s, x0 * np.cosh(1.2 * s), color=RED, lw=1.5, ls='--')
+    ax.text(0.65, 0.05, 'positive curvature:\ngeodesics converge', fontsize=7, color=BLUE)
+    ax.text(0.02, 1.0, 'negative curvature: diverge', fontsize=7, color=RED)
+    ax.set_xlabel('proper time'); ax.set_ylabel('separation')
+    ax.set_title(r'geodesic deviation: $\ddot\xi = -R\,\xi$ (tides)', fontsize=9)
+    f.tight_layout()
+    save('MGR-1-transport')
+
+
+@fig('MGR-2-tests')
+def mgr_tests():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ax.errorbar([0], [43.11], yerr=[0.45], fmt='o', color=INK, capsize=4, label='observed anomaly (Clemence 1947)')
+    ax.axhline(42.98, color=BLUE, lw=2, label='general relativity: 42.98″')
+    ax.axhline(0, color=RED, lw=2, ls='--', label='Newton: 0″')
+    ax.set_xlim(-1, 1); ax.set_xticks([]); ax.set_ylabel('arcsec per century')
+    ax.legend(fontsize=7, frameon=False, loc='center right')
+    ax.set_title("Mercury's extra perihelion advance", fontsize=9)
+    ax = axs[1]
+    ax.errorbar([0], [1 + 2.1e-5], yerr=[2.3e-5], fmt='o', color=INK, capsize=4, label='Cassini 2003')
+    ax.axhline(1, color=BLUE, lw=2, label='general relativity: γ = 1')
+    ax.set_xlim(-1, 1); ax.set_xticks([]); ax.set_ylabel('γ (space curvature per unit mass)')
+    ax.ticklabel_format(axis='y', useOffset=False)
+    ax.text(-0.9, 1 + 6e-5, 'Newtonian (no space curvature): γ = 0,\n43 000 error bars below', fontsize=7, color=RED)
+    ax.set_ylim(1 - 6e-5, 1 + 9e-5)
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title('Shapiro delay of Cassini radio signals', fontsize=9)
+    f.tight_layout()
+    save('MGR-2-tests')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
