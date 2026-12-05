@@ -7769,6 +7769,103 @@ def eqt_fluct():
     save('EQT-3-fluct')
 
 
+@fig('EQP-1-charges')
+def eqp_charges():
+    x = np.linspace(-3, 3, 400); y = np.linspace(-2.2, 2.2, 300)
+    X, Y = np.meshgrid(x, y)
+    f, axs = plt.subplots(1, 2, figsize=(7.4, 3.0))
+    for ax, (q2, title) in zip(axs, [(-1, 'dipole: +q and −q'), (1, 'two equal charges +q, +q')]):
+        r1 = np.hypot(X + 1, Y); r2 = np.hypot(X - 1, Y)
+        V = 1 / r1 + q2 / r2
+        Ex = (X + 1) / r1 ** 3 + q2 * (X - 1) / r2 ** 3
+        Ey = Y / r1 ** 3 + q2 * Y / r2 ** 3
+        levels = np.array([-3, -2, -1.4, -1, -0.7, -0.45, -0.25, -0.1, 0, 0.1, 0.25, 0.45, 0.7, 1, 1.4, 2, 3]) if q2 < 0 else \
+            np.array([0.6, 0.8, 0.95, 1.0, 1.1, 1.3, 1.6, 2, 2.6, 3.5])
+        ax.contour(X, Y, np.clip(V, -5, 5), levels=levels, colors=BLUE, linewidths=0.9)
+        ax.streamplot(x, y, Ex, Ey, color=GREY, density=0.8, linewidth=0.6, arrowsize=0.6)
+        ax.plot([-1], [0], 'o', color=RED, ms=7); ax.plot([1], [0], 'o', color=RED if q2 > 0 else BLUE, ms=7)
+        ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([]); ax.set_title(title, fontsize=8)
+    f.suptitle('equipotentials (blue) cross field lines (grey) at right angles', fontsize=8)
+    f.tight_layout()
+    save('EQP-1-charges')
+
+
+@fig('EQP-2-point')
+def eqp_point():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    th = np.linspace(0, 2 * np.pi, 200)
+    for n in range(1, 7):
+        r = 1 / (1 - 0.15 * (n - 1)) * 0.5 if n < 7 else 3
+    Vs = [4, 3, 2, 1.5, 1.2, 1.0]
+    for V in [8, 4, 2.67, 2, 1.6, 1.33]:
+        r = 1 / V * 2
+        axs[0].plot(r * np.cos(th), r * np.sin(th), color=BLUE, lw=1)
+    axs[0].plot(0, 0, 'o', color=RED); axs[0].set_aspect('equal'); axs[0].set_xticks([]); axs[0].set_yticks([])
+    axs[0].set_title('equal steps in V: spacing grows as r²', fontsize=8)
+    r = np.linspace(0.2, 3, 300)
+    axs[1].plot(r, 1 / r, color=BLUE, lw=2)
+    for V in [4, 2, 4 / 3, 1]:
+        axs[1].axhline(V, color=GREY, ls=':', lw=0.8); axs[1].plot(1 / V, V, 'o', color=RED, ms=4)
+    axs[1].set_xlabel('r (units of kq/V₀)'); axs[1].set_ylabel('V / V₀'); axs[1].set_ylim(0, 5)
+    axs[1].set_title('V = kq/r', fontsize=8)
+    f.tight_layout()
+    save('EQP-2-point')
+
+
+@fig('EQP-3-geoid')
+def eqp_geoid():
+    GM, a, w, J2 = 3.986004418e14, 6.378137e6, 7.292115e-5, 1.08263e-3
+    th = np.linspace(0, 2 * np.pi, 721)
+    def Phi(r, colat):
+        P2 = 0.5 * (3 * np.cos(colat) ** 2 - 1)
+        return -GM / r * (1 - J2 * (a / r) ** 2 * P2) - 0.5 * w ** 2 * r ** 2 * np.sin(colat) ** 2
+    U0 = Phi(a, np.pi / 2)
+    rs = []
+    for c in th:
+        lo, hi = 6.3e6, 6.4e6
+        for _ in range(60):
+            mid = 0.5 * (lo + hi)
+            if Phi(mid, c) < U0: lo = mid
+            else: hi = mid
+        rs.append(0.5 * (lo + hi))
+    rs = np.array(rs)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.4))
+    exag = 40
+    rr = a + (rs - a) * exag
+    axs[0].plot(rr * np.sin(th) / 1e6, rr * np.cos(th) / 1e6, color=BLUE, lw=2, label='equipotential (deviation ×40)')
+    axs[0].plot(a * np.sin(th) / 1e6, a * np.cos(th) / 1e6, color=GREY, ls=':', lw=1, label='sphere')
+    axs[0].set_aspect('equal'); axs[0].legend(fontsize=6.5, frameon=False, loc='lower center')
+    axs[0].set_title('rotating Earth: the level surface is oblate', fontsize=8)
+    lat = 90 - np.degrees(th[:181])
+    axs[1].plot(lat, (rs[:181] - a) / 1000, color=BLUE, lw=2)
+    axs[1].set_xlabel('latitude (°)'); axs[1].set_ylabel('radius − 6378.137 km (km)')
+    fl = (a - rs[0]) / a
+    axs[1].set_title(f'polar radius 21.4 km shorter: flattening ≈ 1/{1 / fl:.0f}', fontsize=8)
+    f.tight_layout()
+    save('EQP-3-geoid')
+
+
+@fig('EQP-4-conductor')
+def eqp_conductor():
+    x = np.linspace(-3, 3, 500); y = np.linspace(-2.2, 2.2, 360)
+    X, Y = np.meshgrid(x, y)
+    R = 1.0
+    r = np.hypot(X, Y)
+    V = -X * (1 - R ** 3 / np.maximum(r, 1e-6) ** 3)
+    V[r < R] = 0
+    Ex = 1 + R ** 3 * (2 * X ** 2 - Y ** 2) / np.maximum(r, 1e-6) ** 5
+    Ey = R ** 3 * 3 * X * Y / np.maximum(r, 1e-6) ** 5
+    Ex[r < R] = np.nan; Ey[r < R] = np.nan
+    f, ax = plt.subplots(figsize=(6.0, 3.6))
+    ax.contour(X, Y, V, levels=np.linspace(-2.6, 2.6, 15), colors=BLUE, linewidths=0.9)
+    ax.streamplot(x, y, Ex, Ey, color=GREY, density=1.0, linewidth=0.6, arrowsize=0.6)
+    ax.add_patch(plt.Circle((0, 0), R, color=ORANGE, alpha=0.6))
+    ax.text(0, 0, 'V = 0\nE = 0', ha='center', va='center', fontsize=8)
+    ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title('conducting sphere in a uniform field: surface = equipotential', fontsize=8)
+    save('EQP-4-conductor')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
