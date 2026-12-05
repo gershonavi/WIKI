@@ -119,7 +119,7 @@
 - [x] Diffuse sky radiation
 - [x] Diffusion equation
 - [x] Discovery of nuclear fission
-- [ ] Dispersion (water waves)
+- [x] Dispersion (water waves)
 - [ ] Dispersive prism
 - [ ] Distance modulus
 - [ ] Doppler cooling
