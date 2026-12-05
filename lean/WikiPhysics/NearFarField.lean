@@ -64,7 +64,7 @@ theorem impedance_floor (u : ℝ) (hu : 0 < u) : 0.46 < (u ^ 2 - u + 1) / (u ^ 2
 /-- Short range: u·|Z/Z₀|² = (u² − u + 1)/(u + 1) → 1 as u → 0, i.e. |Z| ≈ Z₀/(kr). -/
 theorem short_range (u : ℝ) (hu : 0 < u) :
     u * ((u ^ 2 - u + 1) / (u ^ 2 + u)) = (u ^ 2 - u + 1) / (u + 1) := by
-  rw [show u ^ 2 + u = u * (u + 1) by ring, mul_div_assoc', mul_comm _ u, mul_div_mul_left _ _ hu.ne']
+  rw [show u ^ 2 + u = u * (u + 1) by ring, mul_div_assoc', mul_div_mul_left _ _ hu.ne']
 
 /-- Time-averaged radial Poynting flux ∝ Re(E_θ · conj H_φ). With y = 1/(kr):
 E_θ ∝ (y³ − y) − i y², conj H_φ ∝ y − i y². The real part is −y², from the radiation terms alone:
