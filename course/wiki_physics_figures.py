@@ -7629,6 +7629,85 @@ def eiw_wake():
     save('EIW-5-wake')
 
 
+@fig('EFB-1-strobe')
+def efb_strobe():
+    g = 9.80665
+    t = np.arange(0, 0.501, 0.05)
+    d = 0.5 * g * t ** 2
+    f, axs = plt.subplots(1, 2, figsize=(7.0, 3.6), gridspec_kw={'width_ratios': [1, 1.6]})
+    axs[0].scatter(np.zeros_like(t), -d * 100, s=60, color=BLUE)
+    for ti, di in zip(t[1:], d[1:]):
+        axs[0].text(0.15, -di * 100, f'{ti:.2f} s', va='center', fontsize=7)
+    axs[0].set_xlim(-0.5, 1); axs[0].set_xticks([]); axs[0].set_ylabel('drop (cm)')
+    axs[0].set_title('flash every 0.05 s', fontsize=8)
+    n = np.arange(1, 11)
+    axs[1].bar(n, (2 * n - 1), color=ORANGE)
+    axs[1].set_xlabel('interval number n'); axs[1].set_ylabel('distance in interval (units of 12.3 mm)')
+    axs[1].set_title("Galileo's odd-number rule: 1, 3, 5, 7, … (sum = n²)", fontsize=8)
+    f.tight_layout()
+    save('EFB-1-strobe')
+
+
+@fig('EFB-2-drag')
+def efb_drag():
+    g = 9.80665
+    t = np.linspace(0, 20, 400)
+    f, ax = plt.subplots(figsize=(6.4, 3.6))
+    ax.plot(t, g * t, color=GREY, ls='--', lw=1.5, label='vacuum: v = gt')
+    for vt, col, lab in [(54, BLUE, 'belly-to-earth, v_t ≈ 54 m/s'), (90, RED, 'head-down, v_t ≈ 90 m/s')]:
+        ax.plot(t, vt * np.tanh(g * t / vt), color=col, lw=2, label=lab)
+    vt = 54
+    for frac in [0.5, 0.9, 0.99]:
+        tf = vt * np.arctanh(frac) / g
+        ax.plot(tf, frac * vt, 'o', color=INK, ms=4)
+        ax.annotate(f'{int(frac * 100)} % at {tf:.1f} s', (tf, frac * vt), xytext=(5, -12), textcoords='offset points', fontsize=7)
+    ax.set_xlabel('time (s)'); ax.set_ylabel('speed (m/s)'); ax.set_ylim(0, 110)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('quadratic drag: v(t) = v_t tanh(gt/v_t)', fontsize=8)
+    save('EFB-2-drag')
+
+
+@fig('EFB-3-nonuniform')
+def efb_nonuniform():
+    GM, R = 3.986004418e14, 6.371e6
+    d = np.logspace(2, 8.5, 400)
+    v_const = np.sqrt(2 * GM / R ** 2 * d)
+    v_exact = np.sqrt(2 * GM * (1 / R - 1 / (R + d)))
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    axs[0].loglog(d / 1000, v_const / 1000, color=GREY, ls='--', lw=1.5, label='constant g: √(2gd)')
+    axs[0].loglog(d / 1000, v_exact / 1000, color=BLUE, lw=2, label='inverse-square: √(2GM(1/R − 1/(R+d)))')
+    axs[0].axhline(np.sqrt(2 * GM / R) / 1000, color=RED, ls=':', lw=1); axs[0].text(0.2, 12.5, 'escape speed 11.2 km/s', fontsize=7, color=RED)
+    axs[0].set_xlabel('height of fall d (km)'); axs[0].set_ylabel('impact speed (km/s)')
+    axs[0].legend(fontsize=6.5, frameon=False, loc='upper left')
+    axs[1].semilogx(d / 1000, (v_const / v_exact - 1) * 100, color=BLUE, lw=2)
+    for hh, lab in [(10e3, '10 km: 0.08 %'), (35786e3, 'geostationary altitude')]:
+        y = (np.sqrt(2 * GM / R ** 2 * hh) / np.sqrt(2 * GM * (1 / R - 1 / (R + hh))) - 1) * 100
+        axs[1].plot(hh / 1000, y, 'o', color=RED); axs[1].annotate(f'{lab}\n+{y:.2f} %' if y < 1 else f'{lab}\n+{y:.0f} %', (hh / 1000, y),
+                                                                     xytext=(-80, 10) if y > 1 else (5, 25), textcoords='offset points', fontsize=7)
+    axs[1].set_xlabel('height of fall d (km)'); axs[1].set_ylabel('overestimate by constant g (%)')
+    f.tight_layout()
+    save('EFB-3-nonuniform')
+
+
+@fig('EFB-4-radial')
+def efb_radial():
+    mu = 3.986004418e14 + 4.9048695e12
+    r = 3.844e8
+    u = np.linspace(0, 1, 400)            # x/r
+    t = (np.pi / 2 - np.arcsin(np.sqrt(u)) + np.sqrt(u * (1 - u))) / np.sqrt(2 * mu) * r ** 1.5
+    f, ax = plt.subplots(figsize=(6.2, 3.4))
+    ax.plot(t / 86400, u * r / 1e3, color=BLUE, lw=2, label='exact radial fall (inverse-square)')
+    g0 = mu / r ** 2
+    tt = np.linspace(0, np.sqrt(2 * r / g0), 200)
+    ax.plot(tt / 86400, (r - 0.5 * g0 * tt ** 2) / 1e3, color=GREY, ls='--', lw=1.5, label='constant g (value at start)')
+    tc = np.pi / 2 * np.sqrt(r ** 3 / (2 * mu))
+    ax.axvline(tc / 86400, color=RED, ls=':', lw=1); ax.text(tc / 86400 - 0.1, 3e5, f'collision after\n{tc / 86400:.2f} days', fontsize=7, ha='right')
+    ax.set_xlabel('time (days)'); ax.set_ylabel('distance between centres (km)')
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('if the Moon stopped in its orbit: t = (π/2)√(r³/2μ)', fontsize=8)
+    save('EFB-4-radial')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
