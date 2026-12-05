@@ -108,7 +108,7 @@ def cvd (T : ℝ) : ℝ := 100 * (1 + cvdA * T + cvdB * T ^ 2)
 def linR (T : ℝ) : ℝ := 100 * (1 + 0.00385 * T)
 
 /-- α is the secant slope between 0 and 100 °C, not the tangent slope A at 0 °C. -/
-theorem alpha_is_secant : (cvd 100 - cvd 0) / (100 * 100) = 0.003850555 := by
+theorem alpha_is_secant : (cvd 100 - cvd 0) / (100 * 100) = 0.00385055 := by
   norm_num [cvd, cvdA, cvdB]
 
 theorem tangent_slope_differs : cvdA - 0.00385 > 5e-5 := by
