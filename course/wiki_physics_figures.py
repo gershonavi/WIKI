@@ -13353,6 +13353,57 @@ def mst_mno():
     save('MST-2-mno')
 
 
+@fig('MAG-1-scale')
+def mag_scale():
+    f, ax = plt.subplots(figsize=(9.0, 3.4))
+    objs = [(-26.74, 'Sun'), (-12.7, 'full Moon'), (-4.6, 'Venus'), (-1.46, 'Sirius'), (0.03, 'Vega'),
+            (2.0, 'Polaris'), (6.0, 'naked-eye limit'), (10, '7×50 binoculars'), (14, 'Pluto'),
+            (27, '8 m telescopes'), (32, 'Hubble'), (34, 'JWST (near-IR)')]
+    ax.axhline(0, color=GREY, lw=1)
+    for k, (m, lab) in enumerate(objs):
+        ax.plot(m, 0, 'o', color=ORANGE if m < -5 else BLUE, ms=6)
+        y = 0.35 if k % 2 == 0 else -0.35
+        ax.annotate(lab, xy=(m, 0), xytext=(m, y), fontsize=7, ha='center', va='center',
+                    arrowprops=dict(arrowstyle='-', lw=0.5, color=GREY))
+    ax.set_xlim(-30, 37); ax.set_ylim(-0.6, 0.6); ax.set_yticks([])
+    ax2 = ax.secondary_xaxis('top', functions=(lambda m: -0.4 * m, lambda l: -2.5 * l))
+    ax2.set_xlabel(r'$\log_{10}$ (flux relative to magnitude 0)', fontsize=8)
+    ax.set_xlabel('apparent visual magnitude (brighter ←   → fainter)')
+    ax.set_title('24 orders of magnitude in flux on one line', fontsize=9)
+    f.tight_layout()
+    save('MAG-1-scale')
+
+
+@fig('MAG-2-modulus')
+def mag_modulus():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    d = np.logspace(0, 4, 200)
+    ax.semilogx(d, 5 * (np.log10(d) - 1), color=INK, lw=2, label='m − M = 5 log₁₀(d / 10 pc)')
+    ax.semilogx(d, 5 * (np.log10(d) - 1) + 0.7e-3 * d, color=RED, lw=1.5, ls='--', label='with extinction 0.7 mag/kpc')
+    for name, dd, mod in (('α Cen', 1.34, None), ('Betelgeuse', 168, None)):
+        ax.plot(dd, 5 * (np.log10(dd) - 1), 'o', color=BLUE); ax.text(dd * 1.2, 5 * (np.log10(dd) - 1) - 1.2, name, fontsize=7)
+    ax.axhline(0, color=GREY, lw=0.6); ax.axvline(10, color=GREY, lw=0.6, ls=':')
+    ax.set_xlabel('distance d (pc)'); ax.set_ylabel('distance modulus m − M')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('the distance modulus', fontsize=9)
+    ax = axs[1]
+    names = ['α Cen A', 'Betelgeuse']
+    app = [0.01, 0.5]; ab = [4.38, -5.85]
+    x = np.arange(2)
+    ax.bar(x - 0.18, app, 0.35, color=BLUE, label='apparent m')
+    ax.bar(x + 0.18, ab, 0.35, color=RED, label='absolute M')
+    ax.set_xticks(x); ax.set_xticklabels(names); ax.invert_yaxis(); ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_ylabel('magnitude (up = brighter)')
+    for xi, a_, b_ in zip(x, app, ab):
+        ax.text(xi - 0.18, a_ - 0.3 if a_ < 0.3 else a_ + 0.6, f'{a_:+.2f}', ha='center', fontsize=7)
+        ax.text(xi + 0.18, b_ + (0.6 if b_ > 0 else -0.3), f'{b_:+.2f}', ha='center', fontsize=7)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('same brightness in the sky, 12 000× different luminosity', fontsize=9)
+    f.tight_layout()
+    save('MAG-2-modulus')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

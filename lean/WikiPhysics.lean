@@ -147,6 +147,7 @@ import WikiPhysics.MagneticFluxQuantum
 import WikiPhysics.MagneticResonance
 import WikiPhysics.MagneticSemiconductor
 import WikiPhysics.MagneticStructure
+import WikiPhysics.MagnitudeAstronomy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
