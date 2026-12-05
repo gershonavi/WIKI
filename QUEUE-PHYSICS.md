@@ -88,7 +88,7 @@
 - [x] Bonding in solids
 - [x] Born rule
 - [x] Bound state
-- [ ] Breaking wave
+- [x] Breaking wave
 - [ ] Caesium standard
 - [ ] Canonical ensemble
 - [=] Carnot heat engine (מנוע קרנו)
