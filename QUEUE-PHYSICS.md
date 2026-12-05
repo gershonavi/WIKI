@@ -227,7 +227,7 @@
 - [x] Mechanical resonance
 - [x] Mesoscopic physics
 - [x] Metallic hydrogen
-- [ ] Metallization pressure
+- [x] Metallization pressure
 - [ ] Metamaterial cloaking
 - [ ] Microgram
 - [ ] Minimal Supersymmetric Standard Model
