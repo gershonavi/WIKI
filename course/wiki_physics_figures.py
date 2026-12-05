@@ -12652,6 +12652,59 @@ def lin_phase():
     f.tight_layout()
     save('LIN-2-phase')
 
+@fig('LZN-1-tangent')
+def lzn_tangent():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    x = np.linspace(0, 9, 400)
+    ax.plot(x, np.sqrt(x), color=INK, lw=2, label=r'$f(x)=\sqrt{x}$')
+    ax.plot(x, 2 + (x - 4) / 4, color=BLUE, lw=1.5, ls='--', label=r'$L(x)=2+(x-4)/4$')
+    ax.plot(4, 2, 'o', color=RED)
+    ax.annotate('', xy=(8, np.sqrt(8)), xytext=(8, 3), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax.text(6.4, 3.15, 'error 0.17', fontsize=7, color=RED)
+    ax.set_xlabel('x'); ax.set_ylabel('y'); ax.set_ylim(0, 3.6)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('tangent line at a = 4', fontsize=9)
+    ax = axs[1]
+    h = np.logspace(-4, 0.5, 200)
+    err = np.abs(np.sqrt(4 + h) - (2 + h / 4))
+    ax.loglog(h, err, color=INK, lw=2, label=r'$|\sqrt{4+h}-L(4+h)|$')
+    ax.loglog(h, h ** 2 / 64, color=GREEN, lw=1, ls='--', label=r'$h^2/64 = |f^{\prime\prime}(4)|h^2/2$')
+    ax.plot(0.001, abs(np.sqrt(4.001) - 2.00025), 'o', color=RED)
+    ax.text(0.0013, 4e-9, 'h = 0.001:\nerror 1.6e-8', fontsize=7, color=RED)
+    ax.set_xlabel('distance from the point, h'); ax.set_ylabel('error')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('the error shrinks like the square of h', fontsize=9)
+    f.tight_layout()
+    save('LZN-1-tangent')
+
+
+@fig('LZN-2-pendulum')
+def lzn_pendulum():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    ax = axs[0]
+    th, om = np.meshgrid(np.linspace(-1.2 * np.pi, 2.2 * np.pi, 40), np.linspace(-3, 3, 30))
+    ax.streamplot(th, om, om, -np.sin(th), color=GREY, density=1.0, linewidth=0.6, arrowsize=0.7)
+    ax.plot([0, 2 * np.pi], [0, 0], 'o', color=GREEN, ms=7)
+    ax.plot([np.pi, -np.pi], [0, 0], 'o', color=RED, ms=7)
+    ax.text(0.15, 0.3, 'center\n' + r'$\lambda=\pm i\omega$', fontsize=8, color=GREEN, bbox=dict(fc='white', ec='none', alpha=0.8))
+    ax.text(np.pi + 0.15, 0.3, 'saddle\n' + r'$\lambda=\pm\omega$', fontsize=8, color=RED, bbox=dict(fc='white', ec='none', alpha=0.8))
+    ax.set_xlabel(r'angle $\theta$ (rad)'); ax.set_ylabel(r'$\dot\theta/\omega$')
+    ax.set_title('pendulum phase plane and its two equilibria', fontsize=9)
+    ax = axs[1]
+    T = np.linspace(-50, 450, 300)
+    A, B = 3.9083e-3, -5.775e-7
+    ax.plot(T, 100 * (1 + A * T + B * T ** 2), color=INK, lw=2, label='Pt100 (IEC 60751)')
+    ax.plot(T, 100 * (1 + 0.00385 * T), color=BLUE, lw=1.5, ls='--', label=r'linear, $\alpha$ = 0.00385 /°C')
+    ax.plot(400, 100 * (1 + A * 400 + B * 400 ** 2), 'o', color=RED)
+    ax.annotate('at 400 °C the linear\nmodel is off by 6.9 Ω (18 °C)', xy=(400, 247), xytext=(220, 110), fontsize=7, color=RED, arrowprops=dict(arrowstyle='->', color=RED, lw=0.8))
+    ax.set_xlabel('temperature (°C)'); ax.set_ylabel('resistance (Ω)')
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('a linearized thermometer is good only near 0–100 °C', fontsize=9)
+    f.tight_layout()
+    save('LZN-2-pendulum')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

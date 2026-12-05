@@ -134,6 +134,7 @@ import WikiPhysics.LEDPhysics
 import WikiPhysics.LinearDensity
 import WikiPhysics.LinearMotion
 import WikiPhysics.LinearAccelerator
+import WikiPhysics.Linearization
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
