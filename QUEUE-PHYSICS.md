@@ -121,8 +121,8 @@
 - [x] Discovery of nuclear fission
 - [x] Dispersion (water waves)
 - [x] Dispersive prism
-- [ ] Distance modulus
-- [ ] Doppler cooling
+- [x] Distance modulus
+- [=] Doppler cooling — מכוסה בוויקיפדיה העברית: קירור באמצעות לייזרים (פרקים "טכניקת הקירור הדופלרי", "גבול דופלר", "דחיסות עננה מקסימלית", "מבנה אטומי")
 - [ ] Ductility
 - [ ] Eddington number
 - [ ] Eightfold way (physics)
