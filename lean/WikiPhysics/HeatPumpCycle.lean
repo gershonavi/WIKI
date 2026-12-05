@@ -37,7 +37,7 @@ theorem carnot_cop_hp (TL TH : ℝ) (hL : 0 < TL) (hH : TL < TH) :
   have h1 : TH - TL ≠ 0 := by linarith
   constructor
   · field_simp
-  · field_simp
+  · field_simp; ring
 
 theorem carnot_numbers : (273.15 : ℝ) / (318.15 - 273.15) = 6.07 ∧ (318.15 : ℝ) / (318.15 - 273.15) = 7.07 := by
   norm_num
