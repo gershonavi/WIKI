@@ -1,0 +1,142 @@
+''ערך זה עוסק במטריצה שמייצגת סיבוב קטן לאין שיעור, ובקשר שלה לאלגברת לי ולהעתקה המעריכית. לתיאור הכללי של סיבובים אינפיניטסימליים ולשימוש בהם במכניקה, ראו [[סיבוב אינפיניטסימלי]].''
+
+'''מטריצת סיבוב אינפיניטסימלית''' או '''מטריצת סיבוב דיפרנציאלית''' היא [[מטריצה]] שמייצגת [[סיבוב]] קטן לאין שיעור ([[אינפיניטסימל]]י).
+
+[[מטריצת סיבוב]] היא [[מטריצה אורתוגונלית]], <math>R^\mathsf T=R^{-1}</math>, שמייצגת איבר של <math>\mathrm{SO}(n)</math> ([[החבורה האורתוגונלית המיוחדת]]). לעומת זאת, ה[[דיפרנציאל]] של סיבוב הוא [[מטריצה אנטי-סימטרית]], <math>A^\mathsf T=-A</math>, שנמצאת ב[[מרחב משיק|מרחב המשיק]] <math>\mathfrak{so}(n)</math> (אלגברת לי של החבורה), והיא עצמה אינה מטריצת סיבוב.
+
+למטריצת סיבוב אינפיניטסימלית יש הצורה
+:<math>I+d\theta\,A,</math>
+כאשר <math>I</math> היא [[מטריצת היחידה]], <math>d\theta</math> קטן לאין שיעור, ו-<math>A\in\mathfrak{so}(n)</math>.
+
+לדוגמה, אם <math>A=L_x</math>, שמייצגת סיבוב אינפיניטסימלי תלת-ממדי סביב ציר <math>x</math> והיא איבר בסיס של <math>\mathfrak{so}(3)</math>, אז
+:<math>L_x=\begin{bmatrix}0&0&0\\0&0&-1\\0&1&0\end{bmatrix},\qquad I+d\theta\,L_x=\begin{bmatrix}1&0&0\\0&1&-d\theta\\0&d\theta&1\end{bmatrix}.</math>
+('''מאיפה זה בא:''' מטריצת הסיבוב בזווית <math>\theta</math> סביב <math>x</math> היא <math>R_x(\theta)=\left[\begin{smallmatrix}1&0&0\\0&\cos\theta&-\sin\theta\\0&\sin\theta&\cos\theta\end{smallmatrix}\right]</math>. מפתחים לסדר ראשון, <math>\cos d\theta\approx1</math> ו-<math>\sin d\theta\approx d\theta</math>, ומקבלים את המטריצה שלמעלה. <math>L_x</math> היא הנגזרת <math>dR_x/d\theta</math> ב-<math>\theta=0</math>.)
+
+כללי החישוב עם מטריצות סיבוב אינפיניטסימליות הם הכללים הרגילים, אלא שמשמיטים אינפיניטסימלים מסדר שני. עם הכללים האלה, המטריצות האלה אינן מקיימות את כל התכונות של מטריצות סיבוב סופיות. מתברר ש'''הסדר שבו מפעילים סיבובים אינפיניטסימליים אינו משנה'''.
+
+== דיון ==
+את הסיבוב האינפיניטסימלי עצמו מתארת המטריצה האנטי-סימטרית <math>d\Phi=A-I</math>, ולא <math>A</math> (שעל האלכסון שלה יש 1):
+* ה[[ערך עצמי|וקטור העצמי]] של <math>d\Phi</math> עם ערך עצמי 0 — ובאופן שקול, הווקטור העצמי של <math>A</math> עם ערך עצמי 1 — מגדיר את [[ציר סיבוב|ציר הסיבוב]]. ('''הערה:''' בשלושה ממדים, לכל סיבוב שאינו הזהות יש ערך עצמי 1 יחיד, וזה תוכן [[משפט הסיבוב של אוילר]]. אבל לא תמיד זה הערך העצמי הממשי היחיד: לסיבוב ב-180° יש ערכים עצמיים <math>1,-1,-1</math>. ובשני ממדים, לסיבוב כללי אין ערך עצמי ממשי בכלל.)
+* האורך של הווקטור <math>(d\phi_x,d\phi_y,d\phi_z)</math> הוא [[העתק זוויתי]] אינפיניטסימלי.
+
+צורת המטריצה:
+:<math>A=\begin{pmatrix}1&-d\phi_z(t)&d\phi_y(t)\\d\phi_z(t)&1&-d\phi_x(t)\\-d\phi_y(t)&d\phi_x(t)&1\end{pmatrix}.</math>
+
+=== גדלים נלווים ===
+למטריצת סיבוב אינפיניטסימלית <math>A</math> מתאים [[טנזור סיבוב אינפיניטסימלי]], <math>d\Phi(t)=A-I</math>:
+:<math>d\Phi(t)=\begin{pmatrix}0&-d\phi_z(t)&d\phi_y(t)\\d\phi_z(t)&0&-d\phi_x(t)\\-d\phi_y(t)&d\phi_x(t)&0\end{pmatrix}.</math>
+פעולתו על וקטור היא [[מכפלה וקטורית]]: <math>d\Phi\,\mathbf r=d\boldsymbol\phi\times\mathbf r</math>. (בדיקה: השורה הראשונה נותנת <math>-d\phi_z\,y+d\phi_y\,z=(d\boldsymbol\phi\times\mathbf r)_x</math>, ובאופן דומה לשתי האחרות.) חלוקה בהפרש הזמן נותנת את [[טנזור המהירות הזוויתית]]:
+:<math>\Omega=\frac{d\Phi(t)}{dt}=\begin{pmatrix}0&-\omega_z(t)&\omega_y(t)\\\omega_z(t)&0&-\omega_x(t)\\-\omega_y(t)&\omega_x(t)&0\end{pmatrix},\qquad\frac{d\mathbf r}{dt}=\Omega\mathbf r=\boldsymbol\omega\times\mathbf r.</math>
+
+== סדר הסיבובים ==
+[[קובץ:IRM-1-order.svg|ממוזער|500px|משמאל: שלוש השגיאות של הטיפול מסדר ראשון — אי-החילופיות של שני סיבובים סופיים, הסטייה של <math>I+\theta L_x</math> מאורתוגונליות, וההפרש בינה לבין הסיבוב המדויק — כולן קטנות כ-<math>\theta^2</math> (שיפוע 2 בסקאלה לוגריתמית), בעוד הסיבוב עצמו הוא מסדר <math>\theta</math>. מימין: מסובבים את הווקטור <math>\hat x</math> בזווית <math>\theta</math> סביב <math>x</math> ואחר כך סביב <math>y</math>, או בסדר ההפוך. הזווית בין שתי התוצאות היא בקירוב <math>\theta^2</math> רדיאנים.]]
+המטריצות האלה אינן מקיימות את כל התכונות של מטריצות סיבוב סופיות, בטיפול הרגיל באינפיניטסימלים. כדי להבין מה פירוש הדבר, נתבונן ב-
+:<math>dA_\mathbf x=\begin{bmatrix}1&0&0\\0&1&-d\theta\\0&d\theta&1\end{bmatrix}.</math>
+
+'''אורתוגונליות.''' ראשית, נבדוק את תנאי האורתוגונליות, <math>Q^\mathsf TQ=I</math>. המכפלה היא
+:<math>dA_\mathbf x^\mathsf T\,dA_\mathbf x=\begin{bmatrix}1&0&0\\0&1+d\theta^2&0\\0&0&1+d\theta^2\end{bmatrix}.</math>
+(האיבר <math>(2,2)</math>, למשל, הוא מכפלה סקלרית של העמודה השנייה בעצמה: <math>1^2+d\theta^2</math>. האיברים <math>(2,3)</math> ו-<math>(3,2)</math> הם <math>1\cdot(-d\theta)+d\theta\cdot1=0</math>.) המכפלה שונה ממטריצת היחידה באינפיניטסימלים מסדר שני, שמשמיטים כאן. לכן, בסדר ראשון, מטריצת סיבוב אינפיניטסימלית היא מטריצה אורתוגונלית. ('''משמעות:''' צעד מסדר ראשון מאריך כל וקטור שניצב לציר פי <math>\sqrt{1+d\theta^2}\approx1+\tfrac12d\theta^2</math>.)
+
+'''ריבוע.''' נבדוק את ריבוע המטריצה:
+:<math>dA_\mathbf x^2=\begin{bmatrix}1&0&0\\0&1-d\theta^2&-2d\theta\\0&2\,d\theta&1-d\theta^2\end{bmatrix}.</math>
+שוב, אם משמיטים את האיברים מסדר שני, הזווית פשוט מוכפלת: <math>dA_\mathbf x^2\approx I+2d\theta\,L_x</math>. זה מרמז על ההבדל המהותי ביותר בהתנהגות, שאפשר להדגים בעזרת סיבוב אינפיניטסימלי שני,
+:<math>dA_\mathbf y=\begin{bmatrix}1&0&d\phi\\0&1&0\\-d\phi&0&1\end{bmatrix}.</math>
+
+'''חילופיות.''' נשווה את המכפלות <math>dA_\mathbf x\,dA_\mathbf y</math> ו-<math>dA_\mathbf y\,dA_\mathbf x</math>:
+:<math>\begin{align}dA_\mathbf x\,dA_\mathbf y&=\begin{bmatrix}1&0&d\phi\\d\theta\,d\phi&1&-d\theta\\-d\phi&d\theta&1\end{bmatrix},\\dA_\mathbf y\,dA_\mathbf x&=\begin{bmatrix}1&d\theta\,d\phi&d\phi\\0&1&-d\theta\\-d\phi&d\theta&1\end{bmatrix}.\end{align}</math>
+ההפרש ביניהן הוא
+:<math>dA_\mathbf x\,dA_\mathbf y-dA_\mathbf y\,dA_\mathbf x=d\theta\,d\phi\begin{bmatrix}0&-1&0\\1&0&0\\0&0&0\end{bmatrix}=d\theta\,d\phi\,L_z.</math>
+מאחר ש-<math>d\theta\,d\phi</math> הוא מסדר שני, משמיטים אותו. כלומר, בסדר ראשון, הכפל של מטריצות סיבוב אינפיניטסימליות '''חילופי''':
+:<math>dA_\mathbf x\,dA_\mathbf y=dA_\mathbf y\,dA_\mathbf x.</math>
+במילים אחרות, '''הסדר שבו מפעילים סיבובים אינפיניטסימליים אינו משנה'''. אבל ההפרש מסדר שני אינו אקראי: הוא סיבוב סביב הציר השלישי, <math>z</math>, וזה בדיוק יחס החילוף <math>[L_x,L_y]=L_z</math> של [[אלגברת לי]] <math>\mathfrak{so}(3)</math>. ('''ניסוי מחשבתי:''' אם מסובבים גוף סביב <math>x</math>, אחר כך סביב <math>y</math>, אחר כך סביב <math>x</math> בכיוון ההפוך ולבסוף סביב <math>y</math> בכיוון ההפוך, הוא אינו חוזר בדיוק למצבו: בסדר שני, הוא מסובב סביב <math>z</math> בזווית <math>d\theta\,d\phi</math>, כי <math>dA_\mathbf x\,dA_\mathbf y\,dA_\mathbf x^{-1}dA_\mathbf y^{-1}\approx I+d\theta\,d\phi\,L_z</math>. זו הסיבה שאפשר להסתובב סביב ציר שאין עליו שליטה ישירה, בעזרת סדרה של סיבובים סביב שני הצירים האחרים.)
+
+העובדה השימושית הזאת מפשטת, למשל, את הגזירה של סיבוב [[גוף קשיח]]: מהירויות זוויתיות סביב צירים שונים מתחברות כווקטורים. אבל צריך תמיד להבחין בין (הטיפול מסדר ראשון ב)מטריצות הסיבוב האינפיניטסימליות לבין מטריצות סיבוב סופיות, ולבין איברים של אלגברת לי. במכפלה של מטריצות סיבוב סופיות, <math>e^Xe^Y</math>, [[נוסחת בייקר–קמפבל–האוסדורף]] נותנת <math>e^{X+Y+\frac12[X,Y]+\cdots}</math>, והקומוטטורים משנים את התוצאה. במטריצות סיבוב אינפיניטסימליות, כל איברי הקומוטטור הם אינפיניטסימלים מסדר שני, ומה שמתקבל הוא [[מרחב וקטורי]] של ממש. מבחינה טכנית, ההשמטה של כל האיברים מסדר שני היא [[כיווץ חבורות|כיווץ של חבורה]].
+
+== יוצרי הסיבובים ==
+[[קובץ:IRM-2-exp.svg|ממוזער|500px|משמאל: N צעדים קטנים מסדר ראשון, <math>(I+\theta A/N)^N</math>, שמופעלים על הווקטור <math>\hat x</math>, עבור סיבוב של 270°. כל צעד מאריך את הווקטור מעט, ולכן מתקבלת ספירלה; ככל ש-N גדל, הספירלה מתקרבת למעגל ולסיבוב המדויק <math>e^{\theta A}</math>. מימין: עבור רבע סיבוב, השגיאה קטנה כמו <math>1/N</math>.]]
+נניח שציר הסיבוב נתון על ידי [[וקטור יחידה]] <math>\mathbf u=(x,y,z)</math>, ונניח סיבוב קטן לאין שיעור בזווית <math>\Delta\theta</math> סביבו. בסדר ראשון, הסיבוב מזיז כל נקודה <math>\mathbf r</math> ב-<math>\Delta\theta\,\mathbf u\times\mathbf r</math> (המהירות של נקודה בגוף שמסתובב סביב <math>\mathbf u</math> ניצבת גם ל-<math>\mathbf u</math> וגם ל-<math>\mathbf r</math>). לכן, אם מפתחים את מטריצת הסיבוב לטור ולוקחים את הסדר הראשון, מטריצת הסיבוב <math>\Delta R</math> היא
+:<math>\Delta R=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}+\begin{bmatrix}0&-z&y\\z&0&-x\\-y&x&0\end{bmatrix}\Delta\theta=I+A\,\Delta\theta,</math>
+כאשר <math>A=\mathbf u\cdot\mathbf L=xL_x+yL_y+zL_z</math> היא המטריצה שמקיימת <math>A\mathbf r=\mathbf u\times\mathbf r</math>. (המטריצה המשוחלפת, <math>-A</math>, מתארת סיבוב באותה זווית בכיוון ההפוך — או, באופן שקול, סיבוב של מערכת הצירים במקום של הווקטור.)
+
+סיבוב סופי בזווית <math>\theta</math> סביב הציר הזה אפשר לראות כרצף של סיבובים קטנים סביב אותו ציר. אם נקרב את <math>\Delta\theta</math> ב-<math>\theta/N</math>, כאשר <math>N</math> מספר גדול, אפשר לייצג סיבוב בזווית <math>\theta</math> סביב הציר כ-
+:<math>R=\lim_{N\to\infty}\left(I+\frac{A\theta}N\right)^N=\exp(A\theta).</math>
+('''למה הגבול קיים ושווה לאקספוננט:''' כל המטריצות <math>I+A\theta/N</math> מתחלפות זו עם זו, ולכן אפשר לפתח את החזקה ה-N לפי [[הבינום של ניוטון]], בדיוק כמו במספרים: <math>\sum_k\binom Nk\frac{(A\theta)^k}{N^k}</math>. כש-<math>N\to\infty</math>, <math>\binom Nk/N^k\to1/k!</math>, והטור הופך ל-<math>\sum_k(A\theta)^k/k!=\exp(A\theta)</math>. השגיאה לאחר N צעדים היא מסדר <math>\theta^2/N</math>, כי כל צעד שוגה בסדר שני, <math>(\theta/N)^2</math>, ויש N צעדים.)
+
+אפשר לראות ש[[משפט הסיבוב של אוילר]] אומר, בעצם, שאפשר לייצג '''כל''' סיבוב בצורה הזאת. המכפלה <math>A\theta</math> היא ה"יוצר" של הסיבוב הנתון, ומתאים לה הווקטור <math>\theta(x,y,z)</math>. זה מראה שמטריצת הסיבוב וייצוג [[ציר-זווית]] קשורים זה לזה דרך הפונקציה המעריכית.
+
+'''היוצר של סיבוב במישור.''' אפשר לגזור ביטוי פשוט ליוצר <math>G</math>. מתחילים ממישור כלשהו (במרחב אוקלידי) שמוגדר על ידי זוג וקטורי יחידה ניצבים, <math>a</math> ו-<math>b</math>. במישור הזה בוחרים וקטור כלשהו <math>x</math>, ואת הווקטור <math>y</math> שניצב לו במישור. פותרים את <math>y</math> כפונקציה של <math>x</math>, ומציבים בביטוי לסיבוב במישור. כך מקבלים את מטריצת הסיבוב <math>R</math>, שכוללת את היוצר <math>G=ba^\mathsf T-ab^\mathsf T</math>:
+:<math>\begin{align}
+x&=a\cos\alpha+b\sin\alpha&&\text{(}x\text{ במישור, בזווית }\alpha\text{ מ-}a\text{)}\\
+y&=-a\sin\alpha+b\cos\alpha&&\text{(}x\text{ מסובב ב-90°)}\\
+\cos\alpha&=a^\mathsf Tx,\quad\sin\alpha=b^\mathsf Tx&&\text{(היטלים, כי }a,b\text{ אורתונורמליים)}\\
+y&=-ab^\mathsf Tx+ba^\mathsf Tx=\left(ba^\mathsf T-ab^\mathsf T\right)x&&\text{(מציבים)}\\[4pt]
+x'&=x\cos\beta+y\sin\beta=\left[I\cos\beta+\left(ba^\mathsf T-ab^\mathsf T\right)\sin\beta\right]x&&\text{(סיבוב בזווית }\beta\text{)}\\[4pt]
+R&=I\cos\beta+G\sin\beta,\qquad G=ba^\mathsf T-ab^\mathsf T.
+\end{align}</math>
+(בדיקה: <math>Ga=b(a^\mathsf Ta)-a(b^\mathsf Ta)=b</math> ו-<math>Gb=b(a^\mathsf Tb)-a(b^\mathsf Tb)=-a</math>, כלומר <math>G</math> מסובבת את <math>a</math> ל-<math>b</math> ואת <math>b</math> ל-<math>-a</math>: סיבוב ב-90° במישור. ו-<math>G^\mathsf T=ab^\mathsf T-ba^\mathsf T=-G</math>, כלומר <math>G</math> אנטי-סימטרית, כמו שיוצר צריך להיות.)
+
+כדי לכלול בסיבוב גם וקטורים שמחוץ למישור, צריך לשנות את הביטוי ל-<math>R</math> שלמעלה ולהוסיף שני [[הטלה (אלגברה ליניארית)|אופרטורי הטלה]] שמחלקים את המרחב. החישוב <math>G^2=(ba^\mathsf T-ab^\mathsf T)^2=-aa^\mathsf T-bb^\mathsf T</math> (משתמשים ב-<math>a^\mathsf Ta=b^\mathsf Tb=1</math> וב-<math>a^\mathsf Tb=0</math>) מראה ש-<math>-G^2</math> היא ההטלה על המישור. את מטריצת הסיבוב המתוקנת אפשר לכתוב כ[[אקספוננט של מטריצה|פונקציה מעריכית]]:
+:<math>\begin{align}P_{ab}&=-G^2,\\R&=I-P_{ab}+\left[I\cos\beta+G\sin\beta\right]P_{ab}=\exp(G\beta).\end{align}</math>
+(השוויון האחרון: מאחר ש-<math>G^3=-G</math>, בטור <math>\exp(G\beta)=\sum G^k\beta^k/k!</math> החזקות האי-זוגיות הן <math>\pm G</math> והזוגיות (מלבד הראשונה) הן <math>\pm G^2</math>. אוספים אותן: <math>I+G\sin\beta+G^2(1-\cos\beta)=I-P_{ab}+P_{ab}\cos\beta+G\sin\beta</math>, ו-<math>GP_{ab}=G</math>.)
+
+לעיתים קרובות קל יותר לנתח בעזרת היוצרים האלה, ולא בעזרת מטריצת הסיבוב המלאה. הניתוח במונחי היוצרים נקרא [[אלגברת לי]] של חבורת הסיבובים.
+
+== ההעתקה המעריכית ==
+את אלגברת לי ו[[חבורת לי]] מקשרת [[העתקה מעריכית (תורת לי)|ההעתקה המעריכית]], שמוגדרת בעזרת הטור הרגיל של [[אקספוננט של מטריצה]] עבור <math>\exp(A)</math>. לכל [[מטריצה אנטי-סימטרית]] <math>A</math>, <math>\exp(A)</math> היא תמיד מטריצת סיבוב. (ההעתקה המעריכית ממטריצות אנטי-סימטריות למטריצות סיבוב שונה מאוד מ[[טרנספורם קיילי]], <math>A\mapsto(I+A)(I-A)^{-1}</math>, שגם הוא נותן מטריצות סיבוב. ההפרש ביניהם הוא מסדר שלישי: <math>e^{2A}=I+2A+2A^2+\tfrac43A^3+\cdots</math> ו-<math>(I+A)(I-A)^{-1}=(I+A)(I+A+A^2+\cdots)=I+2A+2A^2+2A^3+\cdots</math>, ולכן <math>e^{2A}-\frac{I+A}{I-A}=-\tfrac23A^3+O(A^4)</math>. מאידך, מטריצה אנטי-סימטרית <math>A</math> שקובעת מטריצת סיבוב דרך העתקת קיילי, קובעת את '''אותה''' מטריצת סיבוב דרך ההעתקה <math>\exp(2\operatorname{artanh}A)</math>.)
+
+דוגמה מעשית חשובה היא המקרה של <math>3\times3</math>. ב[[חבורת הסיבובים SO(3)]] מראים שאפשר לזהות כל <math>A\in\mathfrak{so}(3)</math> עם וקטור אוילר <math>\boldsymbol\omega=\theta\mathbf u</math>, כאשר <math>\mathbf u=(x,y,z)</math> וקטור יחידה. לפי תכונות הזיהוי <math>\mathfrak{so}(3)\cong\mathbb R^3</math> (<math>A\mathbf r=\boldsymbol\omega\times\mathbf r</math>), הווקטור <math>\mathbf u</math> נמצא ב[[גרעין (אלגברה ליניארית)|גרעין]] של <math>A</math>, כי <math>\mathbf u\times\mathbf u=0</math>. לכן <math>\exp(A)</math> משאירה את <math>\mathbf u</math> במקומו, והוא ציר הסיבוב.
+
+'''נוסחת רודריגס.''' עבור וקטור יחידה, <math>(\mathbf u\cdot\mathbf L)^3=-\mathbf u\cdot\mathbf L</math> (כי <math>\mathbf u\times(\mathbf u\times(\mathbf u\times\mathbf r))=-\mathbf u\times\mathbf r</math>). לכן הטור המעריכי מתקפל, כמו בפרק הקודם, לשלושה איברים. אם משתמשים ב[[נוסחת הסיבוב של רודריגס#ייצוג מטריציוני|נוסחת רודריגס בצורה מטריציונית]] עם <math>\theta=\tfrac\theta2+\tfrac\theta2</math>, ובנוסחאות הרגילות של [[זהויות טריגונומטריות|הזווית הכפולה]], מקבלים
+:<math>\exp(A)=\exp(\theta(\mathbf u\cdot\mathbf L))=\exp\left(\left[\begin{smallmatrix}0&-z\theta&y\theta\\z\theta&0&-x\theta\\-y\theta&x\theta&0\end{smallmatrix}\right]\right)=I+2\cos\frac\theta2\sin\frac\theta2\,\mathbf u\cdot\mathbf L+2\sin^2\frac\theta2\,(\mathbf u\cdot\mathbf L)^2.</math>
+זו המטריצה של סיבוב סביב הציר <math>\mathbf u</math> בזווית <math>\theta</math>, בצורת חצי-זווית (<math>2\cos\frac\theta2\sin\frac\theta2=\sin\theta</math> ו-<math>2\sin^2\frac\theta2=1-\cos\theta</math>). '''דוגמה:''' עבור <math>\mathbf u=\hat z</math>, <math>L_z^2=\operatorname{diag}(-1,-1,0)</math>, ו-<math>I+\sin\theta\,L_z+(1-\cos\theta)L_z^2</math> היא בדיוק <math>\left[\begin{smallmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{smallmatrix}\right]</math>. לפרטים נוספים, ראו [[חבורת הסיבובים SO(3)#ההעתקה המעריכית|ההעתקה המעריכית של SO(3)]].
+
+שימו לב שבזוויות אינפיניטסימליות אפשר להתעלם מהאיברים מסדר שני, ונשאר <math>\exp(A)=I+A</math>.
+
+== הקשר למטריצות אנטי-סימטריות ==
+מטריצות אנטי-סימטריות מעל שדה המספרים הממשיים יוצרות את ה[[מרחב משיק|מרחב המשיק]] ל[[חבורה אורתוגונלית|חבורה האורתוגונלית]] הממשית <math>\mathrm O(n)</math> במטריצת היחידה; באופן פורמלי, את אלגברת לי האורתוגונלית המיוחדת. ('''למה:''' אם <math>R(t)</math> עקומה של מטריצות אורתוגונליות עם <math>R(0)=I</math>, גוזרים את <math>R(t)^\mathsf TR(t)=I</math> ב-<math>t=0</math> ומקבלים <math>\dot R(0)^\mathsf T+\dot R(0)=0</math>.) במובן הזה, אפשר לחשוב על מטריצות אנטי-סימטריות כעל ''סיבובים אינפיניטסימליים''.
+
+דרך אחרת לומר זאת היא שמרחב המטריצות האנטי-סימטריות הוא [[אלגברת לי]] <math>\mathfrak o(n)</math> של [[חבורת לי]] <math>\mathrm O(n)</math>. סוגר לי במרחב הזה ניתן על ידי ה[[קומוטטור]]:
+:<math>[A,B]=AB-BA.</math>
+קל לבדוק שהקומוטטור של שתי מטריצות אנטי-סימטריות הוא שוב אנטי-סימטרי:
+:<math>\begin{align}[A,B]^\mathsf T&=(AB)^\mathsf T-(BA)^\mathsf T=B^\mathsf TA^\mathsf T-A^\mathsf TB^\mathsf T\\&=(-B)(-A)-(-A)(-B)=BA-AB=-[A,B].\end{align}</math>
+ה[[אקספוננט של מטריצה]] של מטריצה אנטי-סימטרית <math>A</math> הוא אם כן [[מטריצה אורתוגונלית]] <math>R</math>:
+:<math>R=\exp(A)=\sum_{n=0}^\infty\frac{A^n}{n!}.</math>
+('''הוכחה:''' <math>R^\mathsf T=\exp(A^\mathsf T)=\exp(-A)</math>, ומאחר ש-<math>A</math> ו-<math>-A</math> מתחלפות, <math>R^\mathsf TR=\exp(-A)\exp(A)=\exp(0)=I</math>.)
+
+התמונה של [[העתקה מעריכית (תורת לי)|ההעתקה המעריכית]] של אלגברת לי נמצאת תמיד ב[[מרחב קשיר|רכיב הקשירות]] של חבורת לי שמכיל את [[איבר יחידה|איבר היחידה]]. במקרה של חבורת לי <math>\mathrm O(n)</math>, רכיב הקשירות הזה הוא [[החבורה האורתוגונלית המיוחדת]] <math>\mathrm{SO}(n)</math>, שמורכבת מכל המטריצות האורתוגונליות שה[[דטרמיננטה]] שלהן 1. לכן ל-<math>R=\exp(A)</math> תהיה דטרמיננטה <math>+1</math>. (אפשר גם לראות זאת ישירות: <math>\det\exp(A)=e^{\operatorname{tr}A}=e^0=1</math>, כי העקבה של מטריצה אנטי-סימטרית היא 0.) יתרה מזו, מאחר שההעתקה המעריכית של חבורת לי קשירה וקומפקטית היא תמיד על, מתברר ש'''כל''' מטריצה אורתוגונלית עם דטרמיננטה 1 היא אקספוננט של מטריצה אנטי-סימטרית כלשהי.
+
+במקרה החשוב של ממד <math>n=2</math>, הייצוג המעריכי של מטריצה אורתוגונלית מצטמצם ל[[מספר מרוכב#הצגה קוטבית|הצגה הקוטבית]] המוכרת של מספר מרוכב שהערך המוחלט שלו 1. אכן, אם <math>n=2</math>, למטריצה אורתוגונלית מיוחדת יש הצורה
+:<math>\begin{bmatrix}a&-b\\b&a\end{bmatrix},</math>
+עם <math>a^2+b^2=1</math>. לכן, אם מציבים <math>a=\cos\theta</math> ו-<math>b=\sin\theta</math>, אפשר לכתוב
+:<math>\begin{bmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{bmatrix}=\exp\left(\theta\begin{bmatrix}0&-1\\1&0\end{bmatrix}\right),</math>
+וזה מתאים בדיוק להצגה הקוטבית <math>\cos\theta+i\sin\theta=\exp(i\theta)</math> של מספר מרוכב שהערך המוחלט שלו 1. (המטריצה <math>J=\left[\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right]</math> מקיימת <math>J^2=-I</math>, בדיוק כמו <math>i</math>.) התמונה הזו מסבירה גם את הספירלה שבאיור: <math>\det(I+\varepsilon J)=1+\varepsilon^2</math>, כמו <math>|1+i\varepsilon|^2</math>, ולכן כל צעד מסדר ראשון מאריך את הווקטור פי <math>\sqrt{1+\varepsilon^2}</math>. אחרי N צעדים של <math>\varepsilon=\theta/N</math>, ההתארכות הכוללת היא <math>(1+\theta^2/N^2)^{N/2}\approx1+\theta^2/2N\to1</math>.
+
+בשלושה ממדים, האקספוננט של מטריצה הוא [[נוסחת הסיבוב של רודריגס#ייצוג מטריציוני|נוסחת הסיבוב של רודריגס בכתיב מטריציוני]], וכשמבטאים אותו בעזרת [[נוסחת אוילר–רודריגס]], האלגברה של ארבעת הפרמטרים שלה [[קווטרניונים וסיבובים מרחביים|מולידה את הקווטרניונים]].
+
+אפשר לקבל את הייצוג המעריכי של מטריצה אורתוגונלית מסדר <math>n</math> גם מהעובדה שבממד <math>n</math>, כל מטריצה אורתוגונלית מיוחדת <math>R</math> אפשר לכתוב כ-<math>R=QSQ^\mathsf T</math>, כאשר <math>Q</math> אורתוגונלית ו-<math>S</math> היא [[מטריצת בלוקים|מטריצת בלוקים אלכסונית]] עם <math>\lfloor n/2\rfloor</math> בלוקים מסדר 2, ועוד בלוק אחד מסדר 1 אם <math>n</math> אי-זוגי. מאחר שכל בלוק מסדר 2 הוא גם מטריצה אורתוגונלית, יש לו צורה מעריכית. בהתאם, המטריצה <math>S</math> נכתבת כאקספוננט של מטריצת בלוקים אנטי-סימטרית <math>\Sigma</math> מהצורה שלמעלה, <math>S=\exp(\Sigma)</math>, כך ש-<math>R=Q\exp(\Sigma)Q^\mathsf T=\exp(Q\Sigma Q^\mathsf T)</math> (כי <math>(Q\Sigma Q^\mathsf T)^k=Q\Sigma^kQ^\mathsf T</math>), אקספוננט של המטריצה האנטי-סימטרית <math>Q\Sigma Q^\mathsf T</math>. בכיוון ההפוך, היותה של ההעתקה המעריכית על, יחד עם הלכסון לבלוקים של מטריצות אנטי-סימטריות, גוררת את הלכסון לבלוקים של מטריצות אורתוגונליות. (בשלושה ממדים יש בלוק אחד מסדר 2 ובלוק אחד מסדר 1: זה משפט הסיבוב של אוילר.)
+
+== ראו גם ==
+* [[סיבוב אינפיניטסימלי]]
+* [[משפט הסיבוב של אוילר]]
+* [[מטריצת סיבוב]]
+* [[טנזור סיבוב אינפיניטסימלי]]
+* [[טרנספורמציה אינפיניטסימלית]]
+* [[חבורת הסיבובים SO(3)]]
+* [[קווטרניונים וסיבובים מרחביים]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/InfinitesimalRotation.lean InfinitesimalRotation.lean]:
+* <math>dA_\mathbf x^\mathsf TdA_\mathbf x</math>, <math>dA_\mathbf x^2</math>, וההפרש <math>dA_\mathbf xdA_\mathbf y-dA_\mathbf ydA_\mathbf x=d\theta\,d\phi\,L_z</math>, איבר אחר איבר.
+* הקומוטטור של שתי מטריצות אנטי-סימטריות (מכל גודל) הוא אנטי-סימטרי.
+* היוצר <math>G=ba^\mathsf T-ab^\mathsf T</math> אנטי-סימטרי, ושולח את <math>a</math> ל-<math>b</math> ואת <math>b</math> ל-<math>-a</math>.
+* נוסחת רודריגס סביב <math>z</math>, והאורתוגונליות של <math>R_z(\theta)</math>.
+* <math>\det(I+\varepsilon J)=1+\varepsilon^2</math> בשני ממדים, וההפרש <math>-\tfrac23</math> בין המקדמים של <math>A^3</math> בהעתקה המעריכית ובהעתקת קיילי.
+
+== לקריאה נוספת ==
+* H. Goldstein, C. P. Poole, J. L. Safko, ''Classical Mechanics'', 3rd ed., Addison Wesley, 2002, §4.8.
+* J. H. M. Wedderburn, ''Lectures on Matrices'', AMS, 1934, §8.02.
+* B. C. Hall, ''Lie Groups, Lie Algebras, and Representations'', 2nd ed., Springer, 2015, פרקים 2–3.
+
+[[קטגוריה:סיבוב]]
+[[קטגוריה:אלגברה ליניארית]]
+[[קטגוריה:חבורות לי]]

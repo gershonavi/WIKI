@@ -70,6 +70,7 @@ theorem G_b (a b : Fin 3 → ℝ) (hbb : b 0 * b 0 + b 1 * b 1 + b 2 * b 2 = 1)
 theorem G_skew (a b : Fin 3 → ℝ) : (G a b)ᵀ = -G a b := by
   ext i j
   simp [G, Matrix.transpose_apply]
+  ring
 
 noncomputable def Rz (θ : ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
   !![Real.cos θ, -Real.sin θ, 0; Real.sin θ, Real.cos θ, 0; 0, 0, 1]
@@ -83,10 +84,7 @@ theorem Rz_orthogonal (θ : ℝ) : (Rz θ)ᵀ * Rz θ = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Rz, Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, Matrix.one_apply] <;>
-    first
-    | ring
-    | linear_combination Real.cos_sq_add_sin_sq θ
-    | linear_combination Real.sin_sq_add_cos_sq θ
+    first | exact Real.cos_sq_add_sin_sq θ | exact Real.sin_sq_add_cos_sq θ | ring
 
 /-- Two dimensions: one first-order step `I + εJ` scales areas by `1 + ε²`. -/
 theorem det_step_2d (ε : ℝ) : (!![1, -ε; ε, 1] : Matrix (Fin 2) (Fin 2) ℝ).det = 1 + ε ^ 2 := by
