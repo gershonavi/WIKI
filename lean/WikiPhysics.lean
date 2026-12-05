@@ -101,6 +101,7 @@ import WikiPhysics.Graphane
 import WikiPhysics.Graphyne
 import WikiPhysics.GravitationalEnergy
 import WikiPhysics.GravitationalField
+import WikiPhysics.Microlensing
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

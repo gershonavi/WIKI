@@ -10123,6 +10123,75 @@ def gfd_inside():
     save('GFD-2-inside')
 
 
+
+# ===================================================================== Gravitational microlensing
+@fig('GML-1-paczynski')
+def gml_paczynski():
+    f, axs = plt.subplots(1, 2, figsize=(8.8, 3.6), gridspec_kw={'width_ratios': [1, 1.3]})
+    ax = axs[0]
+    ax.add_patch(Circle((0, 0), 1, fill=False, ec=GREY, ls='--'))
+    u = 0.45
+    tp = (u + np.sqrt(u * u + 4)) / 2; tm = (u - np.sqrt(u * u + 4)) / 2
+    ax.plot(0, 0, 'o', color=INK, ms=6); ax.text(0.05, -0.18, 'lens', fontsize=8)
+    ax.plot(u, 0, '*', color=ORANGE, ms=11); ax.text(u - 0.05, 0.12, 'source', fontsize=8, color=ORANGE)
+    for th, lab in [(tp, 'θ₊'), (tm, 'θ₋')]:
+        mu = abs((th ** 4) / (th ** 4 - 1)) if abs(th) != 1 else 1
+        ax.plot(th, 0, 'o', color=BLUE, ms=4 + 3 * np.sqrt(mu))
+        ax.text(th, 0.2, lab, ha='center', fontsize=9, color=BLUE)
+    ax.text(0, 1.08, 'Einstein ring θ_E', ha='center', fontsize=8, color=GREY)
+    ax.set_xlim(-1.6, 1.8); ax.set_ylim(-1.3, 1.3); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('images of a point source (u = 0.45)', fontsize=9)
+    t = np.linspace(-2.5, 2.5, 500)
+    for u0, col in [(0.1, RED), (0.3, ORANGE), (0.6, GREEN), (1.0, BLUE)]:
+        uu = np.sqrt(u0 ** 2 + t ** 2)
+        A = (uu ** 2 + 2) / (uu * np.sqrt(uu ** 2 + 4))
+        axs[1].plot(t, A, color=col, lw=2, label=f'u_min = {u0}')
+    axs[1].axhline(3 / np.sqrt(5), color=GREY, lw=0.6, ls=':')
+    axs[1].text(-2.45, 3 / np.sqrt(5) + 0.15, 'A(1) = 3/√5 = 1.34', fontsize=7, color=GREY)
+    axs[1].set_xlabel('(t − t₀) / t_E'); axs[1].set_ylabel('magnification A')
+    axs[1].set_ylim(0.9, 10.5); axs[1].legend(fontsize=7, frameon=False)
+    axs[1].set_title('Paczyński light curves: A = (u² + 2)/(u√(u² + 4))', fontsize=9)
+    f.tight_layout()
+    save('GML-1-paczynski')
+
+
+@fig('GML-2-planet')
+def gml_planet():
+    q, d = 4e-3, 1.2                         # planet/star mass ratio, separation (θ_E)
+    m1, m2 = 1 / (1 + q), q / (1 + q)
+    z1, z2 = -m2 * d, m1 * d                 # star and planet on the x axis (centre of mass at 0)
+    n = 3200
+    x = np.linspace(-2.2, 2.2, n)
+    X, Y = np.meshgrid(x, x)
+    Z = X + 1j * Y
+    W = Z - m1 / np.conj(Z - z1) - m2 / np.conj(Z - z2)
+    H, xe, ye = np.histogram2d(W.real.ravel(), W.imag.ravel(), bins=300, range=[[-1.2, 1.2], [-1.2, 1.2]])
+    cell_img = (x[1] - x[0]) ** 2; cell_src = (xe[1] - xe[0]) ** 2
+    A = H.T * cell_img / cell_src
+    K = np.ones((3, 3)) / 9.0
+    Ap = np.pad(A, 1, mode='edge')
+    A = sum(Ap[i:i + 300, j:j + 300] * K[i, j] for i in range(3) for j in range(3))
+    f, axs = plt.subplots(1, 2, figsize=(8.8, 3.8), gridspec_kw={'width_ratios': [1, 1.3]})
+    axs[0].imshow(np.log10(np.maximum(A, 0.5)), extent=[-1.2, 1.2, -1.2, 1.2], origin='lower', cmap='magma', vmin=0, vmax=1.5)
+    xc = d - 1 / d                       # planetary caustic on the star-planet axis
+    ang = np.radians(35)
+    s_ = np.linspace(-1.1, 1.1, 600)
+    tx, ty = xc + s_ * np.cos(ang), s_ * np.sin(ang)
+    axs[0].plot(tx, ty, color='white', lw=0.8)
+    axs[0].set_title(f'magnification map (source plane), q = {q:g}', fontsize=8)
+    axs[0].set_xlabel('β_x / θ_E'); axs[0].set_ylabel('β_y / θ_E')
+    ix = np.clip(((tx + 1.2) / 2.4 * 300).astype(int), 0, 299); iy = np.clip(((ty + 1.2) / 2.4 * 300).astype(int), 0, 299)
+    lc = A[iy, ix]
+    uu = np.hypot(tx - 0.0, ty)
+    A_single = (uu ** 2 + 2) / (uu * np.sqrt(uu ** 2 + 4))
+    axs[1].plot(s_, A_single, color=GREY, lw=1.5, ls='--', label='star alone')
+    axs[1].plot(s_, lc, color=RED, lw=1.2, label='star + planet (ray shooting)')
+    axs[1].set_xlabel('position along the track (θ_E)'); axs[1].set_ylabel('A')
+    axs[1].legend(fontsize=7, frameon=False); axs[1].set_title('a planet adds a short spike to the light curve', fontsize=9)
+    f.tight_layout()
+    save('GML-2-planet')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
