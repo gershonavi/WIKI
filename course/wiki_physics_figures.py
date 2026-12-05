@@ -4167,6 +4167,83 @@ def cfd_dns():
     save('CFD-4-dns')
 
 
+# ===================================================================== Conformal field theory
+@fig('CFT-1-conformal-map')
+def cft_map():
+    f, axs = plt.subplots(1, 2, figsize=(6.6, 3.2))
+    t = np.linspace(0.05, 1.5, 300)
+    for a in np.linspace(0.2, 1.4, 7):
+        for ax, F, ttl in [(axs[0], lambda z: z, r'grid in $z$'), (axs[1], lambda z: z ** 2, r'image under $w = z^2$')]:
+            w1 = F(a + 1j * t); w2 = F(t + 1j * a)
+            ax.plot(w1.real, w1.imag, color=BLUE, lw=0.9)
+            ax.plot(w2.real, w2.imag, color=RED, lw=0.9)
+            ax.set_title(ttl, fontsize=9)
+    for ax in axs:
+        ax.set_aspect('equal')
+        ax.set_xticks([]); ax.set_yticks([])
+    axs[1].set_xlabel('curves still meet at right angles', fontsize=8)
+    f.tight_layout()
+    save('CFT-1-conformal-map')
+
+
+@fig('CFT-2-minimal-models')
+def cft_mm():
+    m = np.arange(3, 16)
+    c = 1 - 6 / (m * (m + 1))
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(m, c, 'o', color=BLUE)
+    ax.axhline(1, color=GREY, ls='--', lw=0.8)
+    ax.text(14.6, 1.01, 'c = 1', fontsize=8, color=GREY, ha='right', va='bottom')
+    for mm, lab in [(3, 'Ising  c = 1/2'), (4, 'tricritical Ising  7/10'), (5, '3-state Potts  4/5')]:
+        cc = 1 - 6 / (mm * (mm + 1))
+        ax.annotate(lab, (mm, cc), xytext=(mm + 1.2, cc - 0.08), fontsize=8, arrowprops=dict(arrowstyle='-', color=GREY))
+    ax.set_xlabel('m')
+    ax.set_ylabel('central charge c')
+    ax.set_title(r'unitary minimal models: $c = 1 - 6/(m(m+1))$', fontsize=9)
+    ax.set_ylim(0.4, 1.08)
+    save('CFT-2-minimal-models')
+
+
+@fig('CFT-3-crossing')
+def cft_cross():
+    ax = blank(6.4, 2.4)
+    def chan(x0, horiz, lab):
+        pts = {1: (x0 - 0.9, 0.7), 2: (x0 - 0.9, -0.7), 3: (x0 + 0.9, 0.7), 4: (x0 + 0.9, -0.7)}
+        for k, (x, y) in pts.items():
+            ax.text(x + (-0.18 if x < x0 else 0.18), y, str(k), ha='center', va='center', fontsize=9)
+        if horiz:
+            ax.plot([pts[1][0], x0 - 0.4, pts[2][0]], [pts[1][1], 0, pts[2][1]], color=INK)
+            ax.plot([pts[3][0], x0 + 0.4, pts[4][0]], [pts[3][1], 0, pts[4][1]], color=INK)
+            ax.plot([x0 - 0.4, x0 + 0.4], [0, 0], color=RED, lw=2)
+            ax.text(x0, 0.15, r'$O_p$', color=RED, ha='center', fontsize=9)
+        else:
+            ax.plot([pts[1][0], x0, pts[3][0]], [pts[1][1], 0.35, pts[3][1]], color=INK)
+            ax.plot([pts[2][0], x0, pts[4][0]], [pts[2][1], -0.35, pts[4][1]], color=INK)
+            ax.plot([x0, x0], [0.35, -0.35], color=RED, lw=2)
+            ax.text(x0 + 0.12, 0, r'$O_p$', color=RED, fontsize=9, va='center')
+        ax.text(x0, -1.05, lab, ha='center', fontsize=8.5)
+    chan(-1.8, True, r'$\sum_p C_{12p}C_{p34}\,G_p^{(s)}$  (s-channel)')
+    ax.text(0, 0, '=', fontsize=18, ha='center', va='center')
+    chan(1.8, False, r'$\sum_p C_{13p}C_{p24}\,G_p^{(t)}$  (other channel)')
+    ax.set_xlim(-3.2, 3.2)
+    ax.set_ylim(-1.3, 1.0)
+    save('CFT-3-crossing')
+
+
+@fig('CFT-4-two-point')
+def cft_2pt():
+    r = np.logspace(-1, 1, 100)
+    f, ax = plt.subplots(figsize=(5.2, 3.2))
+    for D, col, lab in [(0.125, BLUE, r'Ising spin $\sigma$, $\Delta = 1/8$'), (1.0, GREEN, r'Ising energy $\varepsilon$, $\Delta = 1$'),
+                        (0.518, ORANGE, r'3D Ising $\sigma$, $\Delta \approx 0.518$')]:
+        ax.loglog(r, r ** (-2 * D), color=col, lw=2, label=lab)
+    ax.set_xlabel(r'distance $|x_1 - x_2|$')
+    ax.set_ylabel(r'$\langle O(x_1)O(x_2)\rangle$')
+    ax.set_title(r'two-point function $1/|x_{12}|^{2\Delta}$: a straight line on log-log axes', fontsize=9)
+    ax.legend(fontsize=7.5)
+    save('CFT-4-two-point')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
