@@ -5462,6 +5462,84 @@ def dfe_nonlin():
     save('DFE-4-nonlinear')
 
 
+# ===================================================================== Discovery of nuclear fission
+@fig('DNF-1-liquid-drop')
+def dnf_drop():
+    eps = np.linspace(0, 1.0, 300)
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    for x, col in [(0.5, GREEN), (0.7, BLUE), (0.9, ORANGE), (1.05, RED)]:
+        dE = (2 / 5) * eps ** 2 * (1 - x) - (4 / 105) * eps ** 3 * (1 + 2 * x)
+        ax.plot(eps, dE * 100, color=col, lw=2, label=f'fissility x = {x}')
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel(r'deformation $\varepsilon$ (stretching of the drop)')
+    ax.set_ylabel(r'energy change / $E_S$ (×100)')
+    ax.set_title(r'liquid drop: surface tension resists stretching, charge favours it ($x = E_C/2E_S$)', fontsize=8.5)
+    ax.legend(fontsize=7.5)
+    save('DNF-1-liquid-drop')
+
+
+@fig('DNF-2-binding')
+def dnf_bind():
+    A = np.arange(20, 260)
+    Z = A / (1.98 + 0.0155 * A ** (2 / 3))
+    av, as_, ac, aa = 15.75, 17.8, 0.711, 23.7
+    B = av * A - as_ * A ** (2 / 3) - ac * Z * (Z - 1) / A ** (1 / 3) - aa * (A - 2 * Z) ** 2 / A
+    f, ax = plt.subplots(figsize=(5.4, 3.2))
+    ax.plot(A, B / A, color=BLUE, lw=2)
+    def ba(a):
+        z = a / (1.98 + 0.0155 * a ** (2 / 3))
+        return (av * a - as_ * a ** (2 / 3) - ac * z * (z - 1) / a ** (1 / 3) - aa * (a - 2 * z) ** 2 / a) / a
+    for a, lab in [(236, 'U-236'), (141, 'Ba-141'), (92, 'Kr-92')]:
+        ax.plot(a, ba(a), 'o', color=RED)
+        ax.text(a + 3, ba(a) + 0.05, lab, fontsize=8, color=RED)
+    avg = (141 * ba(141) + 92 * ba(92)) / 233
+    ax.axhline(avg, color=GREEN, ls='--', lw=0.8)
+    ax.annotate('', xy=(236, avg), xytext=(236, ba(236)), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=1.5))
+    ax.text(150, 7.25, f'fragments: {avg:.2f}, uranium: {ba(236):.2f} MeV/nucleon\ndifference ≈ {avg - ba(236):.2f} MeV × 236 ≈ {236 * (avg - ba(236)):.0f} MeV', fontsize=7.5, color=GREEN)
+    ax.set_xlabel('mass number A'); ax.set_ylabel('binding energy per nucleon (MeV)')
+    ax.set_ylim(7.0, 9.0)
+    ax.set_title('semi-empirical mass formula (liquid drop)', fontsize=9)
+    save('DNF-2-binding')
+
+
+@fig('DNF-3-yield')
+def dnf_yield():
+    A = np.arange(70, 166)
+    y = 6.0 * (np.exp(-(A - 95) ** 2 / (2 * 5.8 ** 2)) + np.exp(-(A - 139) ** 2 / (2 * 5.8 ** 2))) + 0.01
+    f, ax = plt.subplots(figsize=(5.4, 3.0))
+    ax.semilogy(A, y, color=BLUE, lw=2)
+    for a, lab in [(140, 'Ba-140'), (92, 'Kr-92'), (139, 'La-139')]:
+        pass
+    ax.axvline(140, color=RED, ls=':'); ax.text(141, 0.03, 'barium\n(Z = 56)', color=RED, fontsize=8)
+    ax.axvline(92, color=GREEN, ls=':'); ax.text(76, 0.03, 'krypton\n(Z = 36)', color=GREEN, fontsize=8)
+    ax.set_xlabel('mass number of fragment'); ax.set_ylabel('yield (% per fission)')
+    ax.set_title('thermal-neutron fission of U-235: asymmetric split (schematic double hump)', fontsize=8.5)
+    save('DNF-3-yield')
+
+
+@fig('DNF-4-timeline')
+def dnf_time():
+    ev = [('1896', 'Becquerel: uranium salts emit rays'), ('1898', 'M. and P. Curie: polonium and radium'),
+          ('1911', 'Rutherford: the atomic nucleus'), ('1918', 'Hahn and Meitner: protactinium'),
+          ('1919', 'Rutherford: nitrogen transmuted into oxygen'), ('1932', 'Chadwick: the neutron'),
+          ('1934', 'Fermi irradiates uranium with neutrons; Noddack objects'), ('1934', 'Meitner, Hahn, Strassmann begin'),
+          ('Jul 1938', 'Meitner flees Germany'), ('Dec 1938', 'Hahn and Strassmann: the "radium" is barium'),
+          ('Jan 1939', 'Meitner and Frisch: explanation, energy, the word "fission"'),
+          ('Sep 1939', 'Bohr and Wheeler: theory of fission'), ('1940', 'McMillan and Abelson: neptunium'),
+          ('Nov 1945', 'Nobel Prize in Chemistry (1944) to Hahn alone')]
+    f, ax = plt.subplots(figsize=(6.0, 4.4))
+    n = len(ev)
+    ax.plot([0, 0], [0, n - 1], color=GREY, lw=1)
+    for k, (yr, lab) in enumerate(ev):
+        y = n - 1 - k
+        ax.plot(0, y, 'o', color=RED if '193' in yr and yr not in ('1932',) else BLUE, ms=5)
+        ax.text(-0.15, y, yr, ha='right', va='center', fontsize=7.5)
+        ax.text(0.15, y, lab, ha='left', va='center', fontsize=7.5)
+    ax.set_xlim(-1.6, 6.0); ax.set_ylim(-0.6, n - 0.4); ax.axis('off')
+    ax.set_title('from radioactivity to fission', fontsize=9)
+    save('DNF-4-timeline')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
