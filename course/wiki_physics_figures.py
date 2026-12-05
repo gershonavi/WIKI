@@ -14229,6 +14229,74 @@ def mks_units():
     save('MKS-2-units')
 
 
+
+@fig('MDF-1-spreading')
+def mdf_spreading():
+    from scipy.special import erfc
+    rng = np.random.default_rng(3)
+    f, axs = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    ax = axs[0]
+    cols = [BLUE, RED, GREEN, ORANGE, INK]
+    for k in range(5):
+        st = rng.normal(0, 1, size=(2000, 2))
+        path = np.cumsum(st, axis=0)
+        ax.plot(path[:, 0], path[:, 1], color=cols[k], lw=0.5, alpha=0.8)
+        ax.plot([0], [0], 'ko', ms=3)
+    th = np.linspace(0, 2 * np.pi, 200)
+    rr = np.sqrt(2 * 2000)
+    ax.plot(rr * np.cos(th), rr * np.sin(th), color=GREY, ls='--', lw=1)
+    ax.text(rr * 0.72, rr * 0.75, r'$\sqrt{\langle r^2\rangle}=\sqrt{2N}\,\ell$', fontsize=8, color=GREY)
+    ax.set_aspect('equal'); ax.set_xticks([]); ax.set_yticks([])
+    ax.set_title('five molecules, 2000 random steps each', fontsize=9)
+    ax = axs[1]
+    x = np.linspace(-6, 6, 400)
+    for t, col in ((0.01, INK), (0.25, BLUE), (1, GREEN), (4, ORANGE)):
+        c = 0.5 * erfc(x / (2 * np.sqrt(t)))
+        ax.plot(x, c, color=col, lw=2, label=f'Dt = {t:g}')
+    ax.set_xlabel('position x (arbitrary units)'); ax.set_ylabel('concentration / initial')
+    ax.legend(fontsize=7.5, frameon=False)
+    ax.set_title(r'removing a partition: $c=\frac{c_0}{2}\,\mathrm{erfc}(x/2\sqrt{Dt})$', fontsize=9)
+    f.tight_layout()
+    save('MDF-1-spreading')
+
+
+@fig('MDF-2-msd')
+def mdf_msd():
+    rng = np.random.default_rng(7)
+    f, ax = plt.subplots(figsize=(7.0, 3.4))
+    N, T = 2000, 400
+    st = rng.choice([-1.0, 1.0], size=(N, T))
+    x = np.cumsum(st, axis=1)
+    t = np.arange(1, T + 1)
+    ax.plot(t, (x ** 2).mean(axis=0), color=BLUE, lw=2, label='simulation: mean of x² over 2000 walkers')
+    ax.plot(t, t, color=RED, ls='--', lw=1.5, label=r'$\langle x^2\rangle = 2Dt$ with $D=\ell^2/2\tau$')
+    for i in range(3):
+        ax.plot(t, x[i] ** 2, color=GREY, lw=0.6, alpha=0.7)
+    ax.set_xlabel(r'time (steps $\tau$)'); ax.set_ylabel(r'$x^2$ (in $\ell^2$)')
+    ax.legend(fontsize=8, frameon=False, loc='upper left'); ax.set_ylim(0, 1200)
+    ax.set_title('mean-square displacement grows linearly in time (grey: three single walkers)', fontsize=9)
+    f.tight_layout()
+    save('MDF-2-msd')
+
+
+@fig('MDF-3-counter')
+def mdf_counter():
+    f, ax = plt.subplots(figsize=(7.0, 3.4))
+    x = np.linspace(0, 1, 50)
+    PA = 0.8 - 0.6 * x; PB = 1 - PA
+    ax.plot(x, PA, color=BLUE, lw=2.2, label=r'$P_A$'); ax.plot(x, PB, color=RED, lw=2.2, label=r'$P_B$')
+    ax.plot(x, PA + PB, color=INK, lw=1.2, ls='--', label='total pressure (constant)')
+    ax.annotate('', xy=(0.75, 0.45), xytext=(0.35, 0.45), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    ax.text(0.45, 0.48, r'$N_A$', color=BLUE)
+    ax.annotate('', xy=(0.35, 0.3), xytext=(0.75, 0.3), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    ax.text(0.5, 0.23, r'$N_B=-N_A$', color=RED)
+    ax.set_xlabel(r'position $(x-x_1)/(x_2-x_1)$'); ax.set_ylabel('partial pressure / total')
+    ax.legend(fontsize=8, frameon=False, loc='upper right'); ax.set_ylim(0, 1.15)
+    ax.set_title('equimolar counter-diffusion: straight-line partial pressures', fontsize=9)
+    f.tight_layout()
+    save('MDF-3-counter')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
