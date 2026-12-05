@@ -177,7 +177,7 @@
 - [x] Gravitational microlensing
 - [x] Gravitational potential
 - [x] Gravitoelectromagnetism
-- [ ] Gravity of Earth
+- [x] Gravity of Earth
 - [ ] Ground state
 - [ ] Gyromagnetic ratio
 - [ ] Hamiltonian (quantum mechanics)
