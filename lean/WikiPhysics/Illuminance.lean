@@ -12,7 +12,7 @@ Checks for the Hebrew article "הארה (פוטומטריה)":
 * Lambert: `∫₀^{π/2} sin θ cos θ dθ = 1/2`, so the hemisphere integral of `cos θ dΩ` is `2π · 1/2 = π`
   and `L = E R/π`;
 * the total solar irradiance (an axiom, 1360.8 ± 0.5 W/m²) times a luminous efficacy of 93 lm/W gives
-  126 500–126 600 lx above the atmosphere; the magnitude formula with −14.18 gives about 1.06×10⁵ lx for the
+  126 500–126 700 lx above the atmosphere; the magnitude formula with −14.18 gives about 1.06×10⁵ lx for the
   Sun, more than 15 % lower.
 -/
 
@@ -49,7 +49,7 @@ theorem lambertian_luminance (E R : ℝ) (hπ : Real.pi ≠ 0) : Real.pi * (E * 
 axiom tsi : ℝ
 axiom tsi_bar : (pm 1360.8 0.5).mem tsi
 
-theorem solar_illuminance (S : ℝ) (h : (pm 1360.8 0.5).mem S) : 126500 < 93 * S ∧ 93 * S < 126600 := by
+theorem solar_illuminance (S : ℝ) (h : (pm 1360.8 0.5).mem S) : 126500 < 93 * S ∧ 93 * S < 126700 := by
   obtain ⟨h1, h2⟩ := h
   simp only [pm] at h1 h2
   constructor <;> linarith
