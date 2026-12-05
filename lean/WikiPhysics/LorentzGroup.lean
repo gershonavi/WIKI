@@ -138,11 +138,10 @@ theorem aberration_dilation (β C : ℝ) (h1 : 1 + β * C ≠ 0) (h2 : 1 + β �
     (1 - (C + β) / (1 + β * C)) / (1 + (C + β) / (1 + β * C))
       = (1 - β) / (1 + β) * ((1 - C) / (1 + C)) := by
   have e1 : 1 - (C + β) / (1 + β * C) = (1 - β) * (1 - C) / (1 + β * C) := by
-    field_simp <;> ring
+    rw [eq_div_iff h1, sub_mul, div_mul_cancel₀ _ h1]; ring
   have e2 : 1 + (C + β) / (1 + β * C) = (1 + β) * (1 + C) / (1 + β * C) := by
-    field_simp <;> ring
-  rw [e1, e2, div_div_div_cancel_right₀ h1]
-  field_simp <;> ring
+    rw [eq_div_iff h1, add_mul, div_mul_cancel₀ _ h1]; ring
+  rw [e1, e2, div_div_div_cancel_right₀ h1, div_mul_div_comm]
 
 /-- β = 0.8 gives the factor 1/9 on tan²(θ/2), i.e. a dilation by 1/3. -/
 theorem aberration_08 : (1 - 0.8 : ℝ) / (1 + 0.8) = 1 / 9 := by norm_num
