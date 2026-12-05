@@ -80,7 +80,7 @@ theorem heisenberg_jacobi (a b c : ℝ × ℝ × ℝ) :
   simp [hbr]
 
 theorem heisenberg_antisymm (a b : ℝ × ℝ × ℝ) : hbr a b = -hbr b a := by
-  simp [hbr]; ring
+  simp [hbr] <;> ring
 
 theorem bosonic_dimension (D : ℚ) (h : D - 26 = 0) : D = 26 := by linarith
 
