@@ -12596,6 +12596,62 @@ def lmo_examples():
     f.tight_layout()
     save('LMO-2-examples')
 
+@fig('LIN-1-drifttubes')
+def lin_drifttubes():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    T = np.logspace(-3, 4, 400)  # MeV
+    for nm, mc2, col in (('electron', 0.511, BLUE), ('proton', 938.27, RED)):
+        g = 1 + T / mc2
+        ax.semilogx(T, np.sqrt(1 - 1 / g ** 2), color=col, lw=2, label=nm)
+    ax.axvline(6, color=GREY, ls=':', lw=1); ax.text(7, 0.3, '6 MeV: electron\nalready 0.997c', fontsize=7)
+    ax.axvline(31.5, color=GREY, ls=':', lw=1); ax.text(40, 0.1, 'Alvarez 1947:\n31.5 MeV p, 0.25c', fontsize=7, color=RED)
+    ax.set_xlabel('kinetic energy (MeV)'); ax.set_ylabel(r'$\beta=v/c$'); ax.set_ylim(0, 1.05)
+    ax.legend(fontsize=7, frameon=False, loc='upper left')
+    ax.set_title('why electrons and protons need different linacs', fontsize=9)
+    ax = axs[1]
+    f_rf = 200e6; lam = 299792458 / f_rf
+    V = 1.0  # MeV per gap
+    n = np.arange(1, 61)
+    for nm, mc2, col in (('proton', 938.27, RED), ('electron', 0.511, BLUE)):
+        Tk = 0.1 + n * V
+        g = 1 + Tk / mc2
+        beta = np.sqrt(1 - 1 / g ** 2)
+        ax.plot(n, beta * lam / 2, 'o-', color=col, ms=2.5, lw=1, label=f'{nm}: L = βλ/2')
+    ax.axhline(lam / 2, color=GREY, ls='--', lw=0.8); ax.text(2, lam / 2 + 0.02, r'$\lambda/2$ = 0.75 m (200 MHz)', fontsize=7)
+    ax.set_xlabel('gap number (1 MeV per gap)'); ax.set_ylabel('drift-tube length (m)')
+    ax.legend(fontsize=7, frameon=False, loc='center right')
+    ax.set_title('Wideroe drift tubes: length grows with speed', fontsize=9)
+    f.tight_layout()
+    save('LIN-1-drifttubes')
+
+
+@fig('LIN-2-phase')
+def lin_phase():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    ph = np.linspace(-np.pi, np.pi, 400)
+    ax.plot(np.degrees(ph), np.sin(ph), color=INK, lw=1.5)
+    ps = np.radians(35)
+    for d, col, lab in ((-0.35, BLUE, 'early: less kick'), (0, GREEN, 'reference'), (0.35, RED, 'late: more kick')):
+        ax.plot(np.degrees(ps + d), np.sin(ps + d), 'o', color=col, ms=7)
+        ax.text(np.degrees(ps + d) + 6, np.sin(ps + d) - 0.12, lab, fontsize=7, color=col)
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.set_xlabel('RF phase when the particle crosses the gap (degrees)'); ax.set_ylabel(r'gap voltage / $V_0$')
+    ax.set_title('phase stability on the rising slope', fontsize=9)
+    ax = axs[1]
+    E = np.linspace(10, 250, 300)
+    rho = 3100.0
+    U = 88.46e-6 * E ** 4 / rho
+    ax.semilogy(E, U, color=RED, lw=2, label='loss per turn, ring with ρ = 3.1 km')
+    ax.semilogy(E, E, color=INK, lw=1, ls='--', label='beam energy itself')
+    ax.plot(104.5, 88.46e-6 * 104.5 ** 4 / rho, 'o', color=RED); ax.text(108, 2.2, 'LEP, 104.5 GeV', fontsize=7)
+    ax.set_xlabel('electron energy (GeV)'); ax.set_ylabel('energy (GeV)')
+    ax.legend(fontsize=7, frameon=False, loc='lower right')
+    ax.set_title(r'synchrotron radiation $\propto E^4/\rho$: why linear colliders', fontsize=9)
+    f.tight_layout()
+    save('LIN-2-phase')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
