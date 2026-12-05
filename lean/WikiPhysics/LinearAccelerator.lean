@@ -31,8 +31,7 @@ theorem drift_ratio (n q V m : ℝ) (hq : 0 ≤ q * V / m) (hn : 0 ≤ n) (hpos 
   have hne : 2 * 1 * q * V / m ≠ 0 := by
     have : 2 * 1 * q * V / m = 2 * q * V / m := by ring
     rw [this]; exact hpos.ne'
-  field_simp
-  ring
+  rw [show 2 * n * q * V / m = n * (2 * 1 * q * V / m) by ring, mul_div_assoc, div_self hne, mul_one]
 
 noncomputable def beta (T mc2 : ℝ) : ℝ := Real.sqrt (1 - 1 / (1 + T / mc2) ^ 2)
 
