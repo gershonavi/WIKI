@@ -11979,6 +11979,57 @@ def ist_growth():
     f.tight_layout()
     save('IST-2-growth')
 
+@fig('IPK-1-shape')
+def ipk_shape():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    ax = axs[0]
+    V = 1000 / 21.5
+    x = np.logspace(-1, 1, 300)
+    r = (V / (2 * np.pi * x)) ** (1 / 3)
+    h = 2 * r * x
+    A = 2 * np.pi * r ** 2 + 2 * np.pi * r * h
+    Asph = 4 * np.pi * (3 * V / (4 * np.pi)) ** (2 / 3)
+    ax.semilogx(x, A, color=INK, lw=2, label='cylinder')
+    ax.axhline(Asph, color=BLUE, ls='--', lw=1.2, label=f'sphere: {Asph:.1f} cm$^2$')
+    ax.plot(1, A[np.argmin(np.abs(x - 1))], 'o', color=RED)
+    ax.text(1.1, A.min() - 3, f'h = d = {2 * r[np.argmin(np.abs(x - 1))] * 10:.1f} mm: {A.min():.1f} cm$^2$', color=RED, fontsize=8)
+    ax.set_xlabel('height / diameter'); ax.set_ylabel(r'surface area (cm$^2$)'); ax.set_ylim(50, 120)
+    ax.legend(fontsize=7, frameon=False, loc='upper center')
+    ax.set_title('1 kg of Pt-10Ir (21.5 g/cm$^3$): least area at h = d', fontsize=9)
+    ax = axs[1]
+    t = np.linspace(0, 36, 400)
+    m = np.where(t < 3, 1.11 * t, 1.11 * 3 + (t - 3) / 12)
+    ax.plot(t, m, color=INK, lw=2)
+    ax.axvline(3, color=GREY, ls=':', lw=1)
+    ax.text(0.3, 4.6, r'1.11 $\mu$g per month', fontsize=8); ax.text(14, 4.6, r'then about 1 $\mu$g per year', fontsize=8)
+    ax.set_xlabel('months after BIPM cleaning'); ax.set_ylabel(r'mass gained ($\mu$g)'); ax.set_ylim(0, 6.5)
+    ax.set_title('BIPM model of surface contamination', fontsize=9)
+    f.tight_layout()
+    save('IPK-1-shape')
+
+
+@fig('IPK-2-drift')
+def ipk_drift():
+    f, axs = plt.subplots(1, 2, figsize=(9.0, 3.6), gridspec_kw={'width_ratios': [1, 1.3]})
+    ax = axs[0]
+    ax.plot([1889, 1948, 1989], [-39, -19, -39], 'o-', color=BLUE, lw=1.6, label='K20 (US national standard)')
+    ax.plot([1889, 1989, 1999], [-75, -106, -116], 's-', color=RED, lw=1.6, label='K4 (US check standard)')
+    ax.axhline(0, color=GREY, lw=0.8); ax.text(1890, 3, 'IPK, by definition', fontsize=7, color=GREY)
+    ax.set_xlabel('year of verification'); ax.set_ylabel(r'mass $-$ 1 kg ($\mu$g)'); ax.set_ylim(-130, 15)
+    ax.legend(fontsize=7, frameon=False, loc='lower left')
+    ax.set_title('two US prototypes against the IPK', fontsize=9)
+    ax = axs[1]
+    units = ['N', 'Pa', 'J', 'W', 'mol', 'cd', 'lm', 'kat', 'A', 'C', 'V', 'Wb', 'T', r'$\Omega$', 'F', 'S', 'H', 'Gy']
+    ex = [1, 1, 1, 1, 1, 1, 1, 1, .5, .5, .5, .5, .5, 0, 0, 0, 0, 0]
+    cols = [RED if e == 1 else (ORANGE if e == .5 else GREY) for e in ex]
+    ax.bar(range(len(units)), ex, color=cols)
+    ax.set_xticks(range(len(units))); ax.set_xticklabels(units, fontsize=8)
+    ax.set_yticks([0, 0.5, 1]); ax.set_yticklabels(['0', '1/2', '1'])
+    ax.set_ylabel(r'exponent $p$ in unit $\propto m_{IPK}^{\,p}$')
+    ax.set_title('pre-2019 SI: how each unit followed the IPK', fontsize=9)
+    f.tight_layout()
+    save('IPK-2-drift')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
