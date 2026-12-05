@@ -1,0 +1,298 @@
+ב[[פיזיקה]], '''אופרטור''' הוא [[פונקציה (מתמטיקה)|פונקציה]] שפועלת על [[מרחב מצבים (פיזיקה)|מרחב של מצבים פיזיקליים]] ומעבירה כל מצב למצב אחר (באותו מרחב או במרחב אחר). הדוגמה הפשוטה ביותר לתועלת של אופרטורים היא חקר [[סימטריה (פיזיקה)|הסימטריה]] (ובזכותה מושג ה[[חבורה (מבנה אלגברי)|חבורה]] שימושי בהקשר הזה). לכן אופרטורים הם כלי שימושי ב[[מכניקה קלאסית]]. ב[[מכניקת הקוונטים]] הם חשובים עוד יותר: הם חלק מהותי מניסוח התאוריה, ויש להם תפקיד מרכזי בתיאור [[נצפה (פיזיקה)|נצפים]] (גדלים מדידים כמו אנרגיה, תנע וכו').
+
+לערך המתמטי, ראו [[אופרטור]]. כאן נתמקד בשני תפקידים שאופרטורים ממלאים בפיזיקה — '''טרנספורמציות''' (הזזה, סיבוב, היפוך) ו'''גדלים מדידים''' — ובקשר העמוק ביניהם: הגדלים המדידים הם ה'''יוצרים''' של הטרנספורמציות.
+
+== אופרטורים במכניקה הקלאסית ==
+במכניקה הקלאסית, התנועה של חלקיק (או של מערכת חלקיקים) נקבעת לגמרי על ידי ה[[לגראנז'יאן]] <math>L(q,\dot q,t)</math>, או באופן שקול על ידי ה[[המילטוניאן]] <math>H(q,p,t)</math> — פונקציה של ה[[קואורדינטות מוכללות|קואורדינטות המוכללות]] <math>q</math>, המהירויות המוכללות <math>\dot q=dq/dt</math> וה[[תנע צמוד|תנעים הצמודים]] להן:
+:<math>p=\frac{\partial L}{\partial\dot q}.</math>
+אם <math>L</math> או <math>H</math> אינם תלויים בקואורדינטה מוכללת <math>q</math> — כלומר <math>L</math> ו-<math>H</math> אינם משתנים כש-<math>q</math> משתנה, ולכן הדינמיקה של החלקיק נשארת זהה — אז התנע הצמוד לקואורדינטה הזו נשמר. '''הגזירה בשורה אחת:''' [[משוואות אוילר–לגראנז']] הן <math>\frac d{dt}\frac{\partial L}{\partial\dot q}=\frac{\partial L}{\partial q}</math>; אם <math>\partial L/\partial q=0</math>, אז <math>\frac{dp}{dt}=0</math>. זה חלק מ[[משפט נתר]], והאינווריאנטיות של התנועה ביחס לקואורדינטה <math>q</math> היא [[סימטריה (פיזיקה)|סימטריה]]. האופרטורים במכניקה הקלאסית קשורים לסימטריות האלה.
+
+'''דוגמה מחושבת:''' חלקיק בפוטנציאל מרכזי, <math>L=\frac m2(\dot r^2+r^2\dot\varphi^2)-V(r)</math>. <math>L</math> אינו תלוי ב-<math>\varphi</math> (הסימטריה: סיבוב סביב המרכז לא משנה כלום), ולכן <math>p_\varphi=\partial L/\partial\dot\varphi=mr^2\dot\varphi</math> נשמר — זה [[תנע זוויתי|התנע הזוויתי]], ומכאן [[חוקי קפלר|החוק השני של קפלר]] (שטחים שווים בזמנים שווים).
+
+באופן טכני יותר, כש-<math>H</math> אינווריאנטי תחת הפעולה של [[חבורה (מבנה אלגברי)|חבורת]] טרנספורמציות <math>G</math> מסוימת:
+:<math>S\in G,\qquad H(S(q,p))=H(q,p),</math>
+האיברים של <math>G</math> הם אופרטורים פיזיקליים, שמעבירים מצבים פיזיקליים זה לזה.
+
+=== טבלת אופרטורים במכניקה הקלאסית ===
+{| class="wikitable"
+|-
+! טרנספורמציה
+! אופרטור
+! מיקום
+! תנע
+|-
+| [[סימטריית הזזה|הזזה]]
+| <math>X(\mathbf a)</math>
+| <math>\mathbf r\to\mathbf r+\mathbf a</math>
+| <math>\mathbf p\to\mathbf p</math>
+|-
+| הזזה בזמן
+| <math>U(t_0)</math>
+| <math>\mathbf r(t)\to\mathbf r(t+t_0)</math>
+| <math>\mathbf p(t)\to\mathbf p(t+t_0)</math>
+|-
+| [[אינווריאנטיות סיבובית|סיבוב]]
+| <math>R(\hat{\mathbf n},\theta)</math>
+| <math>\mathbf r\to R(\hat{\mathbf n},\theta)\mathbf r</math>
+| <math>\mathbf p\to R(\hat{\mathbf n},\theta)\mathbf p</math>
+|-
+| [[טרנספורמציית גליליי|טרנספורמציות גליליי]]
+| <math>G(\mathbf v)</math>
+| <math>\mathbf r\to\mathbf r+\mathbf vt</math>
+| <math>\mathbf p\to\mathbf p+m\mathbf v</math>
+|-
+| [[זוגיות (פיזיקה)|זוגיות]]
+| <math>P</math>
+| <math>\mathbf r\to-\mathbf r</math>
+| <math>\mathbf p\to-\mathbf p</math>
+|-
+| [[סימטריית T|היפוך זמן]]
+| <math>T</math>
+| <math>\mathbf r\to\mathbf r(-t)</math>
+| <math>\mathbf p\to-\mathbf p(-t)</math>
+|}
+כאן <math>R(\hat{\mathbf n},\theta)</math> היא [[מטריצת סיבוב]] סביב ציר שמוגדר על ידי [[וקטור יחידה]] <math>\hat{\mathbf n}</math>, בזווית <math>\theta</math>.
+
+== יוצרים ==
+אם הטרנספורמציה [[אינפיניטסימלי]]ת, הפעולה של האופרטור צריכה להיות מהצורה
+:<math>I+\epsilon A,</math>
+כאשר <math>I</math> הוא אופרטור הזהות, <math>\epsilon</math> הוא פרמטר בעל ערך קטן, ו-<math>A</math> תלוי בטרנספורמציה המסוימת, ונקרא '''[[יוצר (מתמטיקה)|יוצר של החבורה]]'''. כדוגמה פשוטה, נגזור את היוצר של הזזות במרחב, על פונקציות של משתנה אחד.
+
+הזזה של פונקציה ב-<math>a</math> ימינה היא <math>T_af(x)=f(x-a)</math>. אם <math>a=\epsilon</math> אינפיניטסימלי, אפשר לכתוב (פיתוח טיילור לסדר ראשון):
+:<math>T_\epsilon f(x)=f(x-\epsilon)\approx f(x)-\epsilon f'(x),</math>
+כלומר
+:<math>T_\epsilon f(x)=(I-\epsilon D)f(x),</math>
+כאשר <math>D=d/dx</math> הוא היוצר של חבורת ההזזות — במקרה הזה, '''אופרטור הגזירה'''. לכן אומרים שהיוצר של הזזות הוא הנגזרת.
+
+'''דוגמה שנייה: סיבובים במישור.''' סיבוב בזווית קטנה <math>\epsilon</math>: <math>(x,y)\to(x-\epsilon y,\ y+\epsilon x)</math>, כלומר <math>R_\epsilon=I+\epsilon J</math> עם
+:<math>J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}.</math>
+על פונקציות, <math>f(R_{-\epsilon}\mathbf r)\approx f-\epsilon(-y\partial_x+x\partial_y)f</math>: היוצר הוא <math>x\partial_y-y\partial_x</math>, שהוא (עד כדי <math>-i\hbar</math>) <math>L_z</math> — התנע הזוויתי.
+
+== ההעתקה המעריכית ==
+[[קובץ:OPR-1-expmap.svg|ממוזער|500px|משמאל: סיבוב של 90 מעלות כמכפלה של <math>N</math> סיבובים "קטנים" <math>I+\theta J/N</math>. ככל ש-<math>N</math> גדל, התוצאה מתקרבת לסיבוב המדויק. מימין: הזזה של <math>\sin x</math> ב-1.5 כטור של חזקות של <math>D</math> — הסכומים החלקיים מתכנסים ל-<math>\sin(x-1.5)</math>.]]
+את כל החבורה אפשר בדרך כלל לשחזר מהיוצרים, דרך [[העתקה מעריכית (תורת לי)|ההעתקה המעריכית]]. בהזזות, הרעיון עובד כך: הזזה בערך סופי <math>a</math> מתקבלת מהפעלה חוזרת של הזזה אינפיניטסימלית:
+:<math>T_af(x)=\lim_{N\to\infty}T_{a/N}\cdots T_{a/N}f(x),</math>
+עם <math>N</math> הפעלות. אם <math>N</math> גדול, אפשר להתייחס לכל גורם כאינפיניטסימלי:
+:<math>T_af(x)=\lim_{N\to\infty}\left(I-\frac aND\right)^Nf(x).</math>
+את הגבול הזה אפשר לכתוב כמעריך (באותו אופן שבו <math>\lim(1+x/N)^N=e^x</math>):
+:<math>T_af(x)=\exp(-aD)f(x).</math>
+כדי להשתכנע בתקפות הביטוי הפורמלי הזה, נפתח את המעריך ל[[טור חזקות]]:
+:<math>T_af(x)=\left(I-aD+\frac{a^2D^2}{2!}-\frac{a^3D^3}{3!}+\cdots\right)f(x)=f(x)-af'(x)+\frac{a^2}{2!}f''(x)-\frac{a^3}{3!}f'''(x)+\cdots,</math>
+וזה בדיוק [[טור טיילור]] של <math>f(x-a)</math>, שהיה הערך המקורי של <math>T_af(x)</math>.
+
+'''דוגמה מחושבת 1:''' <math>f(x)=x^2</math>. <math>Df=2x</math>, <math>D^2f=2</math>, <math>D^3f=0</math>. לכן <math>e^{-aD}x^2=x^2-a\cdot2x+\frac{a^2}2\cdot2=x^2-2ax+a^2=(x-a)^2</math> — הטור נעצר אחרי שלושה איברים ונותן את ההזזה המדויקת.
+
+'''דוגמה מחושבת 2:''' <math>f(x)=e^{kx}</math>. <math>D^nf=k^nf</math>, ולכן <math>e^{-aD}e^{kx}=e^{-ak}e^{kx}=e^{k(x-a)}</math>. הפונקציה <math>e^{kx}</math> היא '''פונקציה עצמית''' של <math>D</math>, ולכן גם של ההזזה — ההזזה רק כופלת אותה במספר. זו הסיבה שגלים מישוריים הם המצבים הטבעיים במערכת עם סימטריית הזזה (ראו בהמשך: התנע).
+
+'''דוגמה מחושבת 3: סיבוב.''' מכיוון ש-<math>J^2=-I</math>, החזקות של <math>J</math> חוזרות במחזור: <math>J^3=-J</math>, <math>J^4=I</math>. לכן
+:<math>e^{\theta J}=I\left(1-\frac{\theta^2}{2!}+\cdots\right)+J\left(\theta-\frac{\theta^3}{3!}+\cdots\right)=I\cos\theta+J\sin\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.</math>
+'''עם מספרים, <math>\theta=90^\circ</math> (ראו האיור):''' עם <math>N=1</math>, <math>(I+\frac\pi2J)\binom10=\binom1{1.57}</math> — רחוק מאוד מהתשובה <math>\binom01</math>. עם <math>N=2</math>: <math>\binom{0.38}{1.57}</math>. עם <math>N=16</math>: <math>\binom{0.01}{1.08}</math>. הסטייה הנותרת בגודל, פי <math>(1+\theta^2/N^2)^{N/2}\approx1+\frac{\theta^2}{2N}</math>, נעלמת כש-<math>N\to\infty</math>.
+
+התכונות המתמטיות של אופרטורים פיזיקליים הן נושא חשוב כשלעצמו. למידע נוסף, ראו [[C*-אלגברה]] ו[[משפט גלפנד–נאימרק]].
+
+== אופרטורים במכניקת הקוונטים ==
+[[הניסוח המתמטי של מכניקת הקוונטים]] בנוי על מושג האופרטור.
+
+[[מצב טהור|מצבים טהורים]] במכניקת הקוונטים מיוצגים על ידי [[וקטור יחידה|וקטורים בעלי נורמה 1]] (ההסתברויות מסתכמות ל-1) ב[[מרחב הילברט]] מרוכב. [[התפתחות בזמן]] במרחב הזה ניתנת על ידי הפעלה של [[אופרטור ההתפתחות בזמן]]. מכיוון שהנורמה של המצב צריכה להישאר 1 לאורך זמן, אופרטור ההתפתחות חייב להיות [[טרנספורמציה אוניטרית|אוניטרי]]: <math>U^\dagger U=I</math>. כל סימטריה אחרת, שמעבירה מצב פיזיקלי למצב אחר, צריכה לקיים את אותה מגבלה (או להיות אנטי-אוניטרית, כמו היפוך זמן — [[משפט ויגנר]]).
+
+כל [[נצפה (פיזיקה)|נצפה]] — כלומר כל גודל שאפשר למדוד בניסוי פיזיקלי — צריך להיות מותאם ל[[אופרטור צמוד לעצמו|אופרטור ליניארי צמוד לעצמו]]. הערכים העצמיים שלו צריכים להיות ממשיים, כי הם הערכים שיכולים להתקבל כתוצאה של הניסוי. ההסתברות של כל ערך עצמי קשורה להטלה של המצב הפיזיקלי על המרחב העצמי שמתאים לערך העצמי הזה. '''שימו לב:''' ערכים עצמיים ממשיים '''אינם מספיקים''' — דרוש גם שהמצבים העצמיים יהיו ניצבים, ושיהוו בסיס שלם. אופרטור צמוד לעצמו מבטיח את שלושת הדברים.
+
+'''דוגמה מחושבת: ערכים עצמיים ממשיים בלי משמעות של הסתברות.''' למטריצה <math>M=\begin{pmatrix}1&1\\0&2\end{pmatrix}</math> (שאינה סימטרית) יש ערכים עצמיים ממשיים: 1, עם וקטור עצמי <math>\binom10</math>, ו-2, עם וקטור עצמי <math>\binom11</math>. אבל הווקטורים העצמיים אינם ניצבים: <math>(1,0)\cdot(1,1)=1\neq0</math>. ננסה "למדוד" את <math>M</math> במצב <math>\binom01</math>: נפרק אותו לפי הווקטורים העצמיים המנורמלים, <math>\binom01=-\binom10+\sqrt2\cdot\frac1{\sqrt2}\binom11</math>. ה"הסתברויות" היו <math>(-1)^2=1</math> ו-<math>(\sqrt2)^2=2</math>, כלומר סכום של 3. אין לזה פירוש הסתברותי, ולכן <math>M</math> אינו יכול לייצג נצפה.
+
+ב[[מכניקת הגלים]] (ניסוח שרדינגר), פונקציית הגל משתנה במרחב ובזמן (או, באופן שקול, בתנע ובזמן — ראו [[מרחב המיקום ומרחב התנע]]), ולכן הנצפים הם [[אופרטור דיפרנציאלי|אופרטורים דיפרנציאליים]]. ב[[מכניקת המטריצות]], האופרטורים מיוצגים כמטריצות.
+
+=== התנע: היוצר של ההזזות ===
+מכאן נובע אחד הרעיונות העמוקים בפיזיקה. במכניקת הקוונטים, ההזזה היא אופרטור אוניטרי, <math>T_a=e^{-ia\hat p/\hbar}</math>: היוצר שלה, כפול <math>i\hbar</math>, הוא '''אופרטור התנע'''. בהשוואה ל-<math>T_a=e^{-aD}</math> שגזרנו לעיל: <math>\hat p/\hbar=-iD</math>, כלומר
+:<math>\hat p=-i\hbar\frac{\partial}{\partial x}.</math>
+ה-<math>i</math> הכרחי: <math>D</math> עצמו '''אנטי-הרמיטי''' (ראו בהמשך), ורק <math>-iD</math> הרמיטי. באותו אופן: ההמילטוניאן הוא היוצר של הזזות בזמן (<math>U(t)=e^{-i\hat Ht/\hbar}</math>), והתנע הזוויתי הוא היוצר של סיבובים (<math>R(\theta)=e^{-i\theta\hat L_z/\hbar}</math>). כך משפט נתר מקבל צורה קוונטית: אם <math>\hat H</math> מתחלף עם היוצר של סימטריה, הגודל שמתאים ליוצר נשמר.
+
+'''דוגמה מחושבת:''' <math>\psi(x)=e^{ikx}</math> היא פונקציה עצמית של <math>\hat p</math>: <math>-i\hbar\frac d{dx}e^{ikx}=\hbar k\,e^{ikx}</math>, עם ערך עצמי <math>p=\hbar k=h/\lambda</math> — [[גל דה ברויי|יחס דה ברויי]]. אלקטרון עם אורך גל 0.1 ננומטר (בגודל של אטום): <math>p=\frac{6.626\times10^{-34}}{10^{-10}}=6.63\times10^{-24}</math> ק"ג·מ'/ש', ואנרגיה קינטית <math>\frac{p^2}{2m}=\frac{(6.63\times10^{-24})^2}{2\times9.11\times10^{-31}}=2.4\times10^{-17}</math> ג'ול = 150 eV.
+
+'''הניסוי של דייוויסון וגרמר (1927).''' אלקטרונים באנרגיה 54 eV פוזרו מגביש ניקל, ונמצא שיא חזק בזווית של 50 מעלות. ממרווח השורות של האטומים על המשטח, <math>d=0.215</math> ננומטר, ומתנאי ההתאבכות <math>d\sin\theta=\lambda</math>: <math>\lambda=0.215\times\sin50^\circ=0.165</math> ננומטר. לפי דה ברויי: <math>\lambda=\frac h{\sqrt{2mE}}=\frac{1.226\ \text{nm}}{\sqrt{54}}=0.167</math> ננומטר. ההתאמה (1%) הייתה האישור הניסויי הראשון לכך שלאלקטרון יש אורך גל, כלומר ש-<math>\hat p</math> פועל עליו כמו על גל. (פוטון באותה אנרגיה היה בעל אורך גל של 23 ננומטר, פי 140 יותר.)
+
+=== פונקציית הגל ===
+{{ערך מורחב|פונקציית גל}}
+פונקציית הגל חייבת להיות [[פונקציה אינטגרבילית בריבוע|אינטגרבילית בריבוע]] (ראו [[מרחב Lp|מרחבי <math>L^p</math>]]), כלומר:
+:<math>\iiint_{\mathbb R^3}|\psi(\mathbf r)|^2d^3\mathbf r=\iiint_{\mathbb R^3}\psi(\mathbf r)^*\psi(\mathbf r)\,d^3\mathbf r<\infty,</math>
+וניתנת לנרמול, כך ש:
+:<math>\iiint_{\mathbb R^3}|\psi(\mathbf r)|^2d^3\mathbf r=1.</math>
+
+יש שני מקרים של מצבים עצמיים (וערכים עצמיים):
+* במצבים עצמיים '''בדידים''' <math>|\phi_i\rangle</math>, שיוצרים בסיס בדיד, כל מצב הוא [[טור (מתמטיקה)|סכום]] <math>|\psi\rangle=\sum_ic_i|\phi_i\rangle</math>, כאשר <math>c_i</math> מספרים מרוכבים כך ש-<math>|c_i|^2=c_i^*c_i</math> היא ההסתברות למדוד את המצב <math>|\phi_i\rangle</math>. קבוצת הערכים העצמיים <math>a_i</math> בדידה — [[קבוצה סופית|סופית]] או [[קבוצה בת-מנייה|בת-מנייה]]. במקרה הזה, המכפלה הפנימית של שני מצבים עצמיים היא <math>\langle\phi_i|\phi_j\rangle=\delta_{ij}</math> ([[הדלתא של קרונקר]]).
+* ב'''רצף''' של מצבים עצמיים, שיוצרים בסיס רציף, כל מצב הוא [[אינטגרל]] <math>|\psi\rangle=\int c(\phi)\,d\phi\,|\phi\rangle</math>, כאשר <math>|c(\phi)|^2</math> היא '''צפיפות''' ההסתברות, וקבוצת הערכים העצמיים <math>a</math> אינה בת-מנייה. במקרה הזה, המכפלה הפנימית של שני מצבים עצמיים מוגדרת כ-<math>\langle\phi'|\phi\rangle=\delta(\phi-\phi')</math> ([[פונקציית הדלתא של דיראק]]). המצבים העצמיים עצמם אינם שייכים למרחב הילברט (הנורמה שלהם אינסופית).
+
+=== אופרטורים ליניאריים במכניקת הגלים ===
+{{ערך מורחב|פונקציית גל|סימון דיראק}}
+תהי <math>\psi</math> פונקציית הגל של מערכת קוונטית, ו-<math>\hat A</math> [[העתקה ליניארית|אופרטור ליניארי]] של נצפה <math>A</math> כלשהו (מיקום, תנע, אנרגיה, תנע זוויתי וכו'). אם <math>\psi</math> היא [[פונקציה עצמית]] של <math>\hat A</math>, אז
+:<math>\hat A\psi=a\psi,</math>
+כאשר <math>a</math> הוא [[ערך עצמי|הערך העצמי]] של האופרטור, שמתאים לערך הנמדד של הנצפה: לנצפה <math>A</math> יש ערך נמדד <math>a</math>.
+
+אם <math>\psi</math> היא פונקציה עצמית של <math>\hat A</math>, אז במדידה של <math>A</math> במצב <math>\psi</math> יתקבל ערך מוגדר (הערך העצמי <math>a</math>). להפך, אם <math>\psi</math> אינה פונקציה עצמית של <math>\hat A</math>, אין לנצפה ערך מוגדר יחיד. במקום זאת, המדידות של <math>A</math> יתנו כל ערך עצמי בהסתברות מסוימת, שקשורה לפירוק של <math>\psi</math> לפי הבסיס האורתונורמלי של המצבים העצמיים של <math>\hat A</math>. ב[[סימון דיראק]]: <math>\hat A\psi(\mathbf r)=\langle\mathbf r|\hat A|\psi\rangle</math>.
+
+בזכות הליניאריות, אפשר להגדיר אופרטורים וקטוריים בכל מספר ממדים, כשכל רכיב פועל על הפונקציה בנפרד. דוגמה מתמטית היא [[נבלה (אופרטור)|אופרטור הנבלה]], שהוא עצמו וקטור (שימושי באופרטורים שקשורים לתנע, בטבלה שבהמשך). אופרטור במרחב <math>n</math>-ממדי אפשר לכתוב כ-<math>\hat{\mathbf A}=\sum_{j=1}^n\mathbf e_j\hat A_j</math>, כאשר <math>\mathbf e_j</math> הם וקטורי הבסיס. אם <math>\psi</math> פונקציה עצמית של כל הרכיבים, <math>\hat A_j\psi=a_j\psi</math>, אז <math>\hat{\mathbf A}\psi=\left(\sum_j\mathbf e_ja_j\right)\psi</math>.
+
+=== אופרטורים הרמיטיים ===
+{{ערך מורחב|אופרטור צמוד לעצמו}}
+ההגדרה של [[אופרטור הרמיטי]]:
+:<math>\hat A=\hat A^\dagger,</math>
+ומכאן, בסימון דיראק:
+:<math>\langle\phi_i|\hat A|\phi_j\rangle=\langle\phi_j|\hat A|\phi_i\rangle^*.</math>
+תכונות חשובות של אופרטורים הרמיטיים:
+* ערכים עצמיים ממשיים;
+* וקטורים עצמיים עם ערכים עצמיים שונים ניצבים;
+* אפשר לבחור את הווקטורים העצמיים כך שיהוו [[בסיס אורתונורמלי]] שלם.
+(ההוכחות של שתי התכונות הראשונות, בשתי שורות כל אחת, מופיעות בערך [[נצפה (פיזיקה)]].)
+
+'''דוגמה מחושבת: למה <math>\hat p</math> הרמיטי ו-<math>D</math> לא.''' לשתי פונקציות <math>f,g</math> שדועכות באינסוף, [[אינטגרציה בחלקים]] נותנת:
+:<math>\langle f|Dg\rangle=\int_{-\infty}^\infty f^*g'\,dx=\big[f^*g\big]_{-\infty}^{\infty}-\int_{-\infty}^\infty(f^*)'g\,dx=-\langle Df|g\rangle.</math>
+איבר השפה מתאפס, ו-<math>D^\dagger=-D</math>: <math>D</math> '''אנטי-הרמיטי'''. לכן <math>\hat p=-i\hbar D</math> מקיים <math>\hat p^\dagger=(+i\hbar)(-D)=-i\hbar D=\hat p</math> — הרמיטי. החשבון הזה מראה גם '''מתי''' ההרמיטיות יכולה להישבר: אם איבר השפה אינו מתאפס, למשל על קטע סופי עם תנאי שפה לא מתאימים.
+
+=== חילופיות של אופרטורים ===
+{{ערך מורחב|קומוטטור}}
+אם לשני נצפים <math>A</math> ו-<math>B</math> יש אופרטורים ליניאריים <math>\hat A</math> ו-<math>\hat B</math>, ה[[קומוטטור]] מוגדר כ-
+:<math>\left[\hat A,\hat B\right]=\hat A\hat B-\hat B\hat A.</math>
+הקומוטטור הוא בעצמו אופרטור (מורכב). אם <math>\psi</math> פונקציה עצמית עם ערכים עצמיים <math>a</math> ו-<math>b</math> של שני הנצפים, אז <math>[\hat A,\hat B]\psi=a(b\psi)-b(a\psi)=0</math>. אם האופרטורים מתחלפים (<math>[\hat A,\hat B]=0</math> כאופרטור), יש בסיס של מצבים עצמיים משותפים, ואפשר למדוד את <math>A</math> ואת <math>B</math> בו-זמנית בדיוק אינסופי, כלומר <math>\Delta A=0</math> ו-<math>\Delta B=0</math> בו-זמנית. המדידה אינה מזיזה את המצב: אם מודדים <math>A</math> ומקבלים <math>a</math>, אחר כך מודדים <math>B</math> ומקבלים <math>b</math>, ושוב מודדים <math>A</math> — מקבלים שוב <math>a</math>.
+
+אם האופרטורים אינם מתחלפים, אי אפשר להכין את המערכת כך ששני הגדלים מוגדרים בדיוק שרירותי, ויש [[יחס אי-ודאות]] בין הנצפים ([[אי-שוויון רוברטסון]]):
+:<math>\Delta A\,\Delta B\ge\left|\frac12\langle[\hat A,\hat B]\rangle\right|.</math>
+זוגות בולטים: מיקום ותנע (<math>[\hat x,\hat p]=i\hbar</math>), ורכיבי תנע זוויתי (מסלולי, ספין או כולל) לאורך שני צירים ניצבים, כמו <math>L_x</math> ו-<math>L_y</math> (<math>[\hat L_x,\hat L_y]=i\hbar\hat L_z</math>).
+
+'''גזירת <math>[\hat L_x,\hat L_y]=i\hbar\hat L_z</math> מ-<math>[\hat x,\hat p]=i\hbar</math>.''' <math>\hat L_x=\hat y\hat p_z-\hat z\hat p_y</math>, <math>\hat L_y=\hat z\hat p_x-\hat x\hat p_z</math>. בקומוטטור, כל הזוגות מתחלפים חוץ מאלה שבהם מופיעים <math>\hat z</math> ו-<math>\hat p_z</math> יחד:
+:<math>[\hat L_x,\hat L_y]=[\hat y\hat p_z,\hat z\hat p_x]+[\hat z\hat p_y,\hat x\hat p_z]=\hat y\hat p_x[\hat p_z,\hat z]+\hat x\hat p_y[\hat z,\hat p_z]=i\hbar(\hat x\hat p_y-\hat y\hat p_x)=i\hbar\hat L_z.</math>
+
+'''אנרגיה וזמן — לא זוג של רוברטסון.''' ליחס <math>\Delta E\,\Delta t\gtrsim\hbar/2</math> יש מעמד אחר: הזמן במכניקת הקוונטים הוא פרמטר, לא אופרטור. [[וולפגנג פאולי]] הראה שאין אופרטור זמן צמוד לעצמו שמקיים <math>[\hat t,\hat H]=i\hbar</math> כשהאנרגיה חסומה מלמטה. הניסוח המדויק (מנדלשטם וטאם, 1945): לכל נצפה <math>A</math>, הזמן שבו הממוצע שלו משתנה בסטיית תקן אחת, <math>\Delta t_A=\Delta A/|d\langle A\rangle/dt|</math>, מקיים <math>\Delta E\,\Delta t_A\ge\hbar/2</math>. '''דוגמה מחושבת:''' רמת 2p במימן חיה <math>\tau=1.596</math> ננו-שנייה, ולכן לקו [[ליימן-אלפא]] יש רוחב טבעי <math>\Gamma/h=\frac1{2\pi\tau}=99.7</math> מגה-הרץ.
+
+=== דוגמה מחושבת: למה <math>[x,p]=i\hbar</math> דורש מטריצות אינסופיות ===
+[[קובץ:OPR-2-ccr.svg|ממוזער|500px|משמאל: הקומוטטור <math>[X,P]</math> של מטריצות המיקום והתנע של המתנד ההרמוני, כשחותכים את הבסיס ל-8 מצבים. על האלכסון: 1 (כצפוי) — חוץ מהאיבר האחרון, <math>-7</math>, שמאזן את הכול כך שהעקבה היא אפס. מימין: העקבה של קומוטטור היא תמיד אפס, אבל העקבה של <math>i\hbar I</math> היא <math>n</math>.]]
+ב[[מכניקת המטריצות]], האופרטורים הם מטריצות. אבל '''אין מטריצות סופיות''' <math>X,P</math> שמקיימות <math>XP-PX=i\hbar I</math>. '''ההוכחה:''' ה[[עקבה (אלגברה ליניארית)|עקבה]] מקיימת <math>\operatorname{tr}(XP)=\operatorname{tr}(PX)</math>, ולכן <math>\operatorname{tr}(XP-PX)=0</math>. אבל <math>\operatorname{tr}(i\hbar I_n)=i\hbar n\neq0</math>. סתירה. לכן מרחב המצבים של חלקיק חייב להיות אינסופי-ממדי. '''בפועל (ראו האיור):''' מטריצות המיקום והתנע של [[מתנד הרמוני קוונטי|המתנד ההרמוני]], בבסיס של <math>n</math> המצבים הנמוכים, נותנות קומוטטור שהוא <math>i\hbar</math> על כל האלכסון — חוץ מהאיבר האחרון, <math>-i\hbar(n-1)</math>, שמבטל את כל השאר.
+
+=== ערכי תוחלת ===
+[[ערך תוחלת (מכניקת הקוונטים)|ערך התוחלת]] (כלומר הממוצע) הוא התוצאה הממוצעת של מדידת נצפה, לחלקיק באזור <math>R</math>. ערך התוחלת <math>\langle\hat A\rangle</math> של האופרטור <math>\hat A</math> מחושב כך:
+:<math>\langle\hat A\rangle=\int_R\psi^*(\mathbf r)\,\hat A\psi(\mathbf r)\,d^3\mathbf r=\langle\psi|\hat A|\psi\rangle.</math>
+אפשר להכליל את זה לכל פונקציה <math>F</math> של אופרטור: <math>\langle F(\hat A)\rangle=\langle\psi|F(\hat A)|\psi\rangle</math>. דוגמה ל-<math>F</math> היא הפעלה כפולה, <math>F(\hat A)=\hat A^2</math>, שממנה מחשבים את הפיזור: <math>(\Delta A)^2=\langle\hat A^2\rangle-\langle\hat A\rangle^2</math>.
+
+'''דוגמה מחושבת: חלקיק בקופסה.''' במצב היסוד, <math>\psi(x)=\sqrt{2/L}\sin(\pi x/L)</math> על <math>0<x<L</math>.
+* <math>\langle x\rangle=L/2</math> (סימטריה).
+* <math>\langle x^2\rangle=\frac2L\int_0^Lx^2\sin^2\frac{\pi x}Ldx=L^2\left(\frac13-\frac1{2\pi^2}\right)</math>, ולכן <math>(\Delta x)^2=L^2\left(\frac1{12}-\frac1{2\pi^2}\right)</math>, <math>\Delta x=0.181L</math>.
+* <math>\langle p\rangle=0</math> (הפונקציה ממשית, ו-<math>\langle p\rangle=-i\hbar\int\psi\psi'</math> הוא מספר מדומה טהור שחייב להיות ממשי — לכן אפס).
+* <math>\langle p^2\rangle=-\hbar^2\int\psi\psi''=\hbar^2\frac{\pi^2}{L^2}</math>, ולכן <math>\Delta p=\pi\hbar/L</math>.
+* המכפלה: <math>(\Delta x\,\Delta p)^2=\hbar^2\left(\frac{\pi^2}{12}-\frac12\right)</math>, כלומר <math>\Delta x\,\Delta p=0.568\hbar</math>. גבול רוברטסון, <math>0.5\hbar</math>, מתקיים: <math>\frac{\pi^2}{12}-\frac12>\frac14</math> שקול ל-<math>\pi^2>9</math>.
+[[קובץ:OPR-3-box.svg|ממוזער|500px|משמאל: צפיפות ההסתברות בשלושת המצבים הנמוכים של חלקיק בקופסה. מימין: מכפלת אי-הוודאות <math>\Delta x\Delta p</math> במצב <math>n</math>. היא גדלה בערך כמו <math>n</math>, ותמיד מעל הגבול <math>\hbar/2</math>.]]
+
+=== אופרטורים במכניקת המטריצות ===
+אופרטור אפשר לכתוב בצורת מטריצה, שמעבירה וקטור בסיס אחד לאחר. מכיוון שהאופרטורים ליניאריים, המטריצה היא [[העתקה ליניארית]] בין בסיסים. כל איבר בסיס <math>\phi_j</math> אפשר לקשר לאחר בעזרת [[איבר מטריצה|איבר המטריצה]]:
+:<math>A_{ij}=\langle\phi_i|\hat A|\phi_j\rangle,\qquad\hat A=\begin{pmatrix}A_{11}&A_{12}&\cdots&A_{1n}\\A_{21}&A_{22}&\cdots&A_{2n}\\\vdots&\vdots&\ddots&\vdots\\A_{n1}&A_{n2}&\cdots&A_{nn}\end{pmatrix}.</math>
+בצורת מטריצה, את הערכים העצמיים (שמתאימים למדידות) מוצאים כמו בכל [[מטריצה ריבועית]], בפתרון [[פולינום אופייני|הפולינום האופייני]]:
+:<math>\det\left(\hat A-a\hat I\right)=0,</math>
+כאשר <math>I</math> היא [[מטריצת היחידה]] <math>n\times n</math>, שמתאימה כאופרטור לאופרטור הזהות. בבסיס בדיד: <math>\hat I=\sum_i|\phi_i\rangle\langle\phi_i|</math>; ובבסיס רציף: <math>\hat I=\int|\phi\rangle\langle\phi|\,d\phi</math> ("פירוק היחידה"). הניצבות של הווקטורים העצמיים מאפשרת לבחור קבוצת וקטורי בסיס מתאימה לייצוג המצב של המערכת הקוונטית.
+
+=== ההופכי של אופרטור ===
+לאופרטור לא סינגולרי <math>\hat A</math> יש הופכי <math>\hat A^{-1}</math>, שמוגדר על ידי <math>\hat A\hat A^{-1}=\hat A^{-1}\hat A=\hat I</math>. אופרטור בלי הופכי הוא אופרטור סינגולרי. במרחב סוף-ממדי, אופרטור הוא לא סינגולרי [[אם ורק אם]] ה[[דטרמיננטה]] שלו שונה מאפס, <math>\det\hat A\neq0</math>; לכן הדטרמיננטה של אופרטור סינגולרי היא אפס. '''דוגמה:''' אופרטור הטלה <math>P=|\phi\rangle\langle\phi|</math> (שמייצג את השאלה "האם המערכת במצב <math>\phi</math>?") סינגולרי: <math>P^2=P</math>, ולכן הערכים העצמיים שלו 0 ו-1 בלבד, והדטרמיננטה (בממד 2 ומעלה) אפס.
+
+=== טבלת אופרטורים במכניקת הקוונטים ===
+האופרטורים שמשמשים במכניקת הקוונטים מרוכזים בטבלה שבהמשך. הווקטורים המודגשים עם הכובע אינם [[וקטור יחידה|וקטורי יחידה]], אלא אופרטורים וקטוריים: שלושת הרכיבים המרחביים יחד.
+{| class="wikitable"
+|-
+! אופרטור
+! רכיב קרטזי
+! הגדרה כללית
+! יחידת SI
+|-
+! [[אופרטור המיקום|מיקום]]
+| <math>\hat x=x,\ \hat y=y,\ \hat z=z</math>
+| <math>\hat{\mathbf r}=\mathbf r</math>
+| מטר
+|-
+! rowspan="2" | [[אופרטור התנע|תנע]]
+| כללי: <math>\hat p_x=-i\hbar\frac\partial{\partial x}</math> וכו'
+| <math>\hat{\mathbf p}=-i\hbar\nabla</math>
+| ניוטון·שנייה
+|-
+| בשדה אלקטרומגנטי (תנע קינטי; <math>\mathbf A</math> — הפוטנציאל הווקטורי): <math>\hat p_x=-i\hbar\frac\partial{\partial x}-qA_x</math> וכו'
+| <math>\hat{\mathbf p}=-i\hbar\nabla-q\mathbf A</math>
+| ניוטון·שנייה
+|-
+! rowspan="3" | [[אנרגיה קינטית]]
+| הזזה: <math>\hat T_x=-\frac{\hbar^2}{2m}\frac{\partial^2}{\partial x^2}</math> וכו'
+| <math>\hat T=\frac{\hat{\mathbf p}^2}{2m}=-\frac{\hbar^2}{2m}\nabla^2</math>
+| ג'ול
+|-
+| בשדה אלקטרומגנטי
+| <math>\hat T=\frac1{2m}(-i\hbar\nabla-q\mathbf A)^2</math>
+| ג'ול
+|-
+| סיבוב (<math>I_i</math> — [[מומנט התמד|מומנטי ההתמד]] הראשיים)
+| <math>\hat T=\frac{\hat J_x^2}{2I_x}+\frac{\hat J_y^2}{2I_y}+\frac{\hat J_z^2}{2I_z}</math>; רק ל[[סביבון כדורי]] (<math>I_x=I_y=I_z=I</math>) זה <math>\hat{\mathbf J}^2/2I</math>
+| ג'ול
+|-
+! אנרגיה פוטנציאלית
+| —
+| <math>\hat V=V(\mathbf r,t)</math>
+| ג'ול
+|-
+! [[אופרטור האנרגיה|אנרגיה כוללת]]
+| —
+| <math>\hat E=i\hbar\frac\partial{\partial t}</math> (פועל על פתרונות של משוואת שרדינגר התלויה בזמן)
+| ג'ול
+|-
+! [[המילטוניאן (מכניקת הקוונטים)|המילטוניאן]]
+| —
+| <math>\hat H=\hat T+\hat V=\frac{\hat{\mathbf p}^2}{2m}+V</math>
+| ג'ול
+|-
+! [[אופרטור התנע הזוויתי|תנע זוויתי]]
+| <math>\hat L_x=-i\hbar\left(y\frac\partial{\partial z}-z\frac\partial{\partial y}\right)</math> וכו'
+| <math>\hat{\mathbf L}=\mathbf r\times(-i\hbar\nabla)</math>
+| ג'ול·שנייה
+|-
+! [[ספין]]
+| <math>\hat S_i=\frac\hbar2\sigma_i</math>, עם [[מטריצות פאולי]] <math>\sigma_x=\begin{pmatrix}0&1\\1&0\end{pmatrix},\ \sigma_y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\ \sigma_z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}</math> (לחלקיקים עם ספין ½)
+| <math>\hat{\mathbf S}=\frac\hbar2\boldsymbol\sigma</math>
+| ג'ול·שנייה
+|-
+! תנע זוויתי כולל
+| <math>\hat J_i=\hat L_i+\hat S_i</math>
+| <math>\hat{\mathbf J}=\hat{\mathbf L}+\hat{\mathbf S}</math>
+| ג'ול·שנייה
+|-
+! [[מומנט דיפול חשמלי]]
+| <math>\hat d_x=q\hat x</math> וכו'
+| <math>\hat{\mathbf d}=q\hat{\mathbf r}</math>
+| קולון·מטר
+|}
+
+=== דוגמאות להפעלת אופרטורים קוונטיים ===
+התהליך לחילוץ מידע מפונקציית גל הוא כזה. ניקח את התנע <math>p</math> של חלקיק כדוגמה. אופרטור התנע בבסיס המיקום, בממד אחד, הוא <math>\hat p=-i\hbar\frac\partial{\partial x}</math>. אם <math>\psi</math> פונקציה עצמית של <math>\hat p</math>, ערך התנע של החלקיק הוא הערך העצמי <math>p</math>: <math>-i\hbar\frac{\partial\psi}{\partial x}=p\psi</math>. הפתרון: <math>\psi=Ce^{ipx/\hbar}</math> — גל מישורי.
+
+בשלושה ממדים, אופרטור התנע משתמש באופרטור הנבלה: <math>\hat{\mathbf p}=-i\hbar\nabla</math>. בקואורדינטות קרטזיות: <math>\hat p_x=-i\hbar\frac\partial{\partial x}</math>, <math>\hat p_y=-i\hbar\frac\partial{\partial y}</math>, <math>\hat p_z=-i\hbar\frac\partial{\partial z}</math>. מכיוון שזו משוואה וקטורית ואופרטורית, אם <math>\psi</math> פונקציה עצמית, לכל רכיב של אופרטור התנע יהיה ערך עצמי שמתאים לאותו רכיב של התנע: <math>\hat p_j\psi=p_j\psi</math>, והפתרון הוא <math>\psi=Ce^{i\mathbf p\cdot\mathbf r/\hbar}</math>.
+
+'''דוגמה מחושבת: פונקציה שאינה עצמית.''' <math>\psi(x)=\cos(kx)=\frac12(e^{ikx}+e^{-ikx})</math>. <math>\hat p\psi=-i\hbar(-k\sin kx)=i\hbar k\sin kx</math>, שאינו פרופורציוני ל-<math>\psi</math> — אין לתנע ערך מוגדר. אבל <math>\hat p^2\psi=\hbar^2k^2\cos kx</math>: <math>\psi</math> פונקציה עצמית של <math>\hat p^2</math> (ולכן של האנרגיה הקינטית), עם <math>p^2=\hbar^2k^2</math>. מדידת תנע תיתן <math>+\hbar k</math> או <math>-\hbar k</math>, כל אחד בהסתברות <math>\frac12</math>, אבל מדידת <math>|p|</math> תיתן <math>\hbar k</math> בוודאות.
+
+== ראו גם ==
+* [[אופרטור]]
+* [[נצפה (פיזיקה)]]
+* [[אופרטור חסום]]
+* [[תורת ההצגות]]
+* [[יוצר (מתמטיקה)]]
+* [[משפט נתר]]
+* [[קומוטטור]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/OperatorPhysics.lean OperatorPhysics.lean]:
+* <math>e^{-aD}x^2=(x-a)^2</math> בשלושה איברים; <math>J^2=-1</math>.
+* למטריצה <math>M=\begin{pmatrix}1&1\\0&2\end{pmatrix}</math> יש ערכים עצמיים 1 ו-2, היא אינה סימטרית, הווקטורים העצמיים אינם ניצבים, ו"ההסתברויות" מסתכמות ל-3.
+* '''אין מטריצות סופיות''' עם <math>AB-BA=c\cdot I</math>, <math>c\neq0</math>.
+* חלקיק בקופסה: <math>\frac{\pi^2}{12}-\frac12>\frac14</math> (גבול רוברטסון) ו-<math><0.36</math>.
+* דייוויסון–גרמר: אורך הגל של דה ברויי '''בתוך פס השגיאה''' (0.165 ± 0.003 ננומטר); '''פוטון באותה אנרגיה נפסל'''.
+* רוחב ליימן-אלפא: בין 99.6 ל-99.8 מגה-הרץ.
+
+== לקריאה נוספת ==
+* C. Cohen-Tannoudji, B. Diu, F. Laloë, ''Quantum Mechanics'', Vol. 1, 2nd ed., Wiley-VCH, 2019.
+* J. J. Sakurai, J. Napolitano, ''Modern Quantum Mechanics'', 3rd ed., Cambridge University Press, 2020.
+* D. J. Griffiths, D. F. Schroeter, ''Introduction to Quantum Mechanics'', 3rd ed., Cambridge University Press, 2018.
+* H. Goldstein, C. Poole, J. Safko, ''Classical Mechanics'', 3rd ed., Addison-Wesley, 2002.
+* C. Davisson, L. H. Germer, "Diffraction of electrons by a crystal of nickel", ''Physical Review'' 30 (1927) 705.
+* L. Mandelstam, I. Tamm, "The uncertainty relation between energy and time in non-relativistic quantum mechanics", ''Journal of Physics (USSR)'' 9 (1945) 249.
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:פיזיקה מתמטית]]

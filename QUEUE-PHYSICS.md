@@ -255,7 +255,7 @@
 - [x] Observational cosmology
 - [x] Ohmic contact
 - [x] On Physical Lines of Force
-- [ ] Operator (physics)
+- [x] Operator (physics)
 - [ ] Optical pumping
 - [ ] Orbital mechanics
 - [ ] Outgoing longwave radiation
