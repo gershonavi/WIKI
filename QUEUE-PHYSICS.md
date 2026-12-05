@@ -166,7 +166,7 @@
 - [x] General covariance
 - [x] Generator (mathematics)
 - [x] Geodesics in general relativity
-- [ ] Geophysical survey (archaeology)
+- [x] Geophysical survey (archaeology)
 - [ ] Gradient-index optics
 - [ ] Grand canonical ensemble
 - [ ] Granular material
