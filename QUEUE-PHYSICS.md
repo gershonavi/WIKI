@@ -142,7 +142,7 @@
 - [x] Entropy (energy dispersal)
 - [x] Entropy (order and disorder)
 - [x] Entropy (statistical thermodynamics)
-- [ ] Entropy as an arrow of time
+- [x] Entropy as an arrow of time
 - [ ] Entropy of mixing
 - [ ] Environmental impact of wind power
 - [ ] Equations for a falling body
