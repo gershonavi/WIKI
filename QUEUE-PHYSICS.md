@@ -204,7 +204,7 @@
 - [x] Lie algebra extension
 - [x] Lie superalgebra
 - [x] Light-emitting diode physics
-- [ ] Linear density
+- [x] Linear density
 - [ ] Linear motion
 - [ ] Linear particle accelerator
 - [ ] Linearization
