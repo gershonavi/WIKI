@@ -55,6 +55,7 @@ theorem vibroscope (T μ L f : ℝ) (hμ : 0 < μ) (hL : 0 < L) (hf : f = Real.s
   have hT0 : T ≠ 0 := hpos.ne'
   rw [div_pow, mul_pow, hs]
   field_simp
+  norm_num
 
 /-- Tension of the PL010 string at E4, in pound-force. -/
 noncomputable def tensionLbf : ℝ :=
