@@ -114,7 +114,7 @@
 - [x] Cyclotron radiation
 - [x] D-brane
 - [x] Daylight
-- [ ] Decay product
+- [x] Decay product
 - [ ] Deformation (engineering)
 - [ ] Diffuse sky radiation
 - [ ] Diffusion equation
