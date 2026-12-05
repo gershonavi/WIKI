@@ -6137,6 +6137,95 @@ def efw_spacing():
     save('EFW-4-spacing')
 
 
+@fig('ELS-1-kinematics')
+def els_kinematics():
+    th = np.linspace(0, np.pi, 300)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    for A, col, lab in [(1, RED, 'A = 1 (hydrogen)'), (2, ORANGE, 'A = 2 (deuterium)'), (12, GREEN, 'A = 12 (carbon)'),
+                        (238, BLUE, 'A = 238 (uranium)')]:
+        r = (A ** 2 + 2 * A * np.cos(th) + 1) / (A + 1) ** 2
+        axs[0].plot(np.degrees(th), r, color=col, lw=2, label=lab)
+    axs[0].set_xlabel('scattering angle in CM frame (deg)'); axs[0].set_ylabel("E'/E of the neutron")
+    axs[0].set_title('energy kept after one elastic collision', fontsize=9)
+    axs[0].legend(fontsize=7)
+    names = ['H', 'D', 'Be', 'C', 'O', 'U']
+    As = np.array([1, 2, 9, 12, 16, 238])
+    xi = []
+    for A in As:
+        if A == 1:
+            xi.append(1.0)
+        else:
+            a = ((A - 1) / (A + 1)) ** 2
+            xi.append(1 + a * np.log(a) / (1 - a))
+    xi = np.array(xi)
+    n = np.log(2e6 / 0.025) / xi
+    axs[1].bar(names, n, color=[RED, ORANGE, GREY, GREEN, BLUE, INK])
+    for i, v in enumerate(n):
+        axs[1].text(i, v * 1.1, f'{v:.0f}', ha='center', fontsize=7)
+    axs[1].set_yscale('log'); axs[1].set_ylim(5, 8000)
+    axs[1].set_ylabel('collisions to thermalize')
+    axs[1].set_title('2 MeV → 0.025 eV: n = ln(E₀/E)/ξ', fontsize=9)
+    f.tight_layout()
+    save('ELS-1-kinematics')
+
+
+@fig('ELS-2-rutherford')
+def els_rutherford():
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.3))
+    d = 1.0
+    for b in np.linspace(-3, 3, 25):
+        if abs(b) < 1e-6:
+            continue
+        # hyperbolic orbit around a repulsive centre at origin (numerical integration)
+        x, y = -8.0, b
+        vx, vy = 1.0, 0.0
+        xs, ys = [x], [y]
+        dt = 0.01
+        for _ in range(2400):
+            r3 = (x * x + y * y) ** 1.5
+            ax_, ay_ = 0.5 * d * x / r3, 0.5 * d * y / r3
+            vx += ax_ * dt; vy += ay_ * dt
+            x += vx * dt; y += vy * dt
+            xs.append(x); ys.append(y)
+            if abs(x) > 8 or abs(y) > 6:
+                break
+        axs[0].plot(xs, ys, color=BLUE, lw=0.7)
+    axs[0].plot(0, 0, 'o', color=RED, ms=6)
+    axs[0].set_xlim(-8, 6); axs[0].set_ylim(-6, 6); axs[0].set_aspect('equal')
+    axs[0].set_xticks([]); axs[0].set_yticks([])
+    axs[0].set_title('trajectories in a repulsive 1/r potential', fontsize=9)
+    th = np.radians(np.linspace(5, 180, 300))
+    axs[1].semilogy(np.degrees(th), 1 / np.sin(th / 2) ** 4, color=BLUE, lw=2)
+    axs[1].set_xlabel('scattering angle θ (deg)'); axs[1].set_ylabel(r'$d\sigma/d\Omega$ (units of $(d/4)^2$)')
+    axs[1].set_title(r'Rutherford: $\propto 1/\sin^4(\theta/2)$', fontsize=9)
+    f.tight_layout()
+    save('ELS-2-rutherford')
+
+
+@fig('ELS-3-light')
+def els_light():
+    w = np.logspace(-2, 2, 600)          # omega / omega0
+    gam = 0.05
+    sig = w ** 4 / ((1 - w ** 2) ** 2 + (gam * w) ** 2)
+    f, axs = plt.subplots(1, 2, figsize=(7.2, 3.2))
+    axs[0].loglog(w, sig, color=BLUE, lw=2, label='bound electron (Lorentz oscillator)')
+    axs[0].loglog(w[w < 0.5], w[w < 0.5] ** 4, color=RED, ls='--', lw=1, label=r'Rayleigh: $\propto\omega^4$')
+    axs[0].axhline(1, color=GREEN, ls='--', lw=1, label='Thomson: σ = σ_T')
+    axs[0].set_xlabel(r'$\omega/\omega_0$'); axs[0].set_ylabel(r'$\sigma/\sigma_T$')
+    axs[0].set_ylim(1e-8, 1e4)
+    axs[0].set_title('elastic scattering of light by one electron', fontsize=9)
+    axs[0].legend(fontsize=7, loc='lower right')
+    lam = np.linspace(380, 750, 300)
+    rel = (550 / lam) ** 4
+    pts = np.array([lam, rel]).T.reshape(-1, 1, 2)
+    for i in range(len(lam) - 1):
+        axs[1].plot(lam[i:i + 2], rel[i:i + 2], color=_wl_rgb(min(lam[i], 699)), lw=3)
+    axs[1].set_xlabel('wavelength (nm)'); axs[1].set_ylabel('scattering relative to 550 nm')
+    axs[1].set_title(r'Rayleigh $\lambda^{-4}$: blue (450) ×5.9 vs red (700)', fontsize=9)
+    f.tight_layout()
+    save('ELS-3-light')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
