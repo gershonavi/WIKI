@@ -372,7 +372,7 @@
 - [x] Thermodynamic state
 - [x] Thermodynamic system
 - [x] Thomson scattering
-- [ ] Thorium-based nuclear power
+- [x] Thorium-based nuclear power
 - [ ] Time derivative
 - [ ] Time in physics
 - [ ] Topological order
@@ -381,7 +381,7 @@
 - [ ] Transverse mode
 - [ ] Tsunami warning system
 - [ ] Tunable metamaterial
-- [ ] Turbulence
+- [=] Turbulence — מכוסה בוויקיפדיה העברית: זרימה טורבולנטית
 - [ ] Type Ia supernova
 - [ ] Type-II superconductor
 - [ ] Ultraviolet catastrophe

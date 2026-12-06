@@ -22954,6 +22954,128 @@ def ths_reion():
     save('THS-3-reion')
 
 
+@fig('THP-1-chain')
+def thp_chain():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    names = ['U-233', 'Pu-239', 'U-235']
+    eta = [2.295, 2.111, 2.084]
+    cols = [GREEN, ORANGE, BLUE]
+    a1.bar(names, eta, color=cols, width=0.55)
+    a1.axhline(2.0, color=RED, ls='--', lw=1.5)
+    a1.text(-0.3, 2.40, 'η = 2 (dashed): one neutron for the chain\n+ one to convert Th-232; losses need more', fontsize=8, color=RED)
+    for i, v in enumerate(eta):
+        a1.text(i, v + 0.01, '%.3f\nmargin %.3f' % (v, v - 2), ha='center', fontsize=8)
+    a1.set_ylim(1.8, 2.45); a1.set_ylabel('η = ν / (1 + α)  (thermal, 0.0253 eV)')
+    a1.set_title('neutrons per absorption in a thermal spectrum', fontsize=9)
+    t = np.linspace(0, 300, 600)
+    lam = np.log(2) / 26.975
+    T_irr = 150
+    pa = np.where(t < T_irr, (1 - np.exp(-lam * t)) / lam, (1 - np.exp(-lam * T_irr)) / lam * np.exp(-lam * (t - T_irr)))
+    total = np.where(t < T_irr, t, T_irr)
+    u = total - pa
+    a2.plot(t, pa / T_irr, color=ORANGE, lw=2, label='Pa-233 (half-life 27.0 d)')
+    a2.plot(t, u / T_irr, color=GREEN, lw=2, label='U-233')
+    a2.axvline(T_irr, color=GREY, ls=':'); a2.text(T_irr + 3, 0.5, 'neutrons off', fontsize=8, color=GREY)
+    a2.set_xlabel('days'); a2.set_ylabel('atoms / (captures in 150 days)'); a2.legend(fontsize=8)
+    a2.set_title('Th-232 + n → Th-233 (22 min) → Pa-233 (27 d) → U-233', fontsize=9)
+    f.tight_layout()
+    save('THP-1-chain')
+
+
+@fig('THP-2-lwbr')
+def thp_lwbr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    steps = [('start of life', 501.02, BLUE), ('fissioned', -299.3, RED), ('captured\n(α = 0.086)', -25.6, ORANGE),
+             ('bred from\nthorium', 331.9, GREEN), ('end of life', 507.98, BLUE)]
+    level = 0
+    for i, (lab, v, col) in enumerate(steps):
+        if i in (0, 4):
+            a1.bar(i, v, color=col, width=0.6); a1.text(i, v + 8, '%.1f kg' % v, ha='center', fontsize=8)
+            level = v
+        else:
+            bottom = level + min(v, 0)
+            a1.bar(i, abs(v), bottom=bottom, color=col, width=0.6)
+            a1.text(i, level + max(v, 0) + 8, '%+.0f' % v, ha='center', fontsize=8)
+            level += v
+    a1.set_xticks(range(5)); a1.set_xticklabels([s[0] for s in steps], fontsize=7)
+    a1.set_ylabel('fissile uranium (kg)'); a1.set_ylim(0, 580)
+    a1.set_title('Shippingport LWBR, 1977–1982 (fission and capture estimated)', fontsize=9)
+    a2.errorbar([0], [1.0139], yerr=[0.0014], fmt='o', color=GREEN, capsize=5, label='measured 1.0139 ± 0.0014')
+    a2.axhline(1.0, color=GREY, ls='--', lw=1.2, label='converter limit (no net gain)')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(0.995, 1.02)
+    a2.set_ylabel('fissile inventory, end / start'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('proof of breeding: 10 standard deviations above 1', fontsize=9)
+    f.tight_layout()
+    save('THP-2-lwbr')
+
+
+# ===================================================================== Time derivative (נגזרת לפי הזמן)
+@fig('TDV-1-chain')
+def tdv_chain():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3), gridspec_kw={'width_ratios': [1.3, 1]})
+    t = np.linspace(0, 10, 500)
+    # smooth start: x(t) = 5[t − (5/π) sin(πt/5)] for t ≤ 5, then cruise
+    x = np.where(t < 5, 5 * (t - 5 / np.pi * np.sin(np.pi * t / 5)), 25 + 10 * (t - 5))
+    v = np.where(t < 5, 5 * (1 - np.cos(np.pi * t / 5)), 10.0)
+    a = np.where(t < 5, np.pi * np.sin(np.pi * t / 5), 0.0)
+    j = np.where(t < 5, np.pi ** 2 / 5 * np.cos(np.pi * t / 5), 0.0)
+    for y, col, lab, sc in [(x, INK, 'position x (÷10 m)', 0.1), (v, BLUE, 'velocity ẋ (m/s)', 1), (a, GREEN, 'acceleration ẍ (m/s²)', 1), (j, RED, 'jerk x⃛ (m/s³)', 1)]:
+        a1.plot(t, y * sc, color=col, lw=2, label=lab)
+    a1.axhline(0, color=GREY, lw=0.7); a1.axvline(5, color=GREY, ls=':')
+    a1.set_xlabel('time t (s)'); a1.legend(fontsize=8, loc='upper left')
+    a1.set_title('each curve is the time derivative of the one above', fontsize=10)
+    a2.set_aspect('equal'); a2.axis('off')
+    th = np.linspace(0, 2 * np.pi, 200); a2.plot(np.cos(th), np.sin(th), color=GREY)
+    t0 = np.radians(40); P = (np.cos(t0), np.sin(t0))
+    arrow(a2, (0, 0), P, c=INK); a2.text(0.35, 0.15, 'r', fontsize=11)
+    arrow(a2, P, (P[0] - 0.6 * np.sin(t0), P[1] + 0.6 * np.cos(t0)), c=BLUE); a2.text(0.25, 1.15, 'v = ṙ  (⊥ r)', color=BLUE, fontsize=9)
+    arrow(a2, P, (P[0] - 0.6 * np.cos(t0), P[1] - 0.6 * np.sin(t0)), c=GREEN); a2.text(0.55, 0.1, 'a = v̇ = −ω²r', color=GREEN, fontsize=9)
+    a2.plot(*P, 'o', color=INK)
+    a2.set_xlim(-1.3, 1.6); a2.set_ylim(-1.3, 1.5)
+    a2.set_title('uniform circular motion', fontsize=10)
+    f.tight_layout()
+    save('TDV-1-chain')
+
+
+@fig('TDV-2-numeric')
+def tdv_numeric():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    h = np.logspace(-8, -0.5, 200); x0 = 1.0
+    fwd = np.abs((np.sin(x0 + h) - np.sin(x0)) / h - np.cos(x0))
+    cen = np.abs((np.sin(x0 + h) - np.sin(x0 - h)) / (2 * h) - np.cos(x0))
+    a1.loglog(h, fwd, color=BLUE, lw=1.5, label='forward difference, error ≈ h|f″|/2')
+    a1.loglog(h, cen, color=RED, lw=1.5, label='central difference, error ≈ h²|f‴|/6')
+    a1.set_xlabel('time step h'); a1.set_ylabel('|error| in d(sin t)/dt at t = 1')
+    a1.legend(fontsize=8); a1.set_title('estimating a time derivative from samples', fontsize=10)
+    a1.text(1e-7, 1e-6, 'round-off\ndominates', fontsize=8, color=GREY)
+    yrs = np.linspace(0, 45, 200)
+    Pb = 0.322997448918 * 86400
+    a2.plot(1975 + yrs, 0.5 * (-2.40263e-12) / Pb * (yrs * 3.15576e7) ** 2, color=RED, lw=2, label='GR: Ṗ_b = −2.40263×10⁻¹²')
+    a2.plot(1975 + yrs, 0 * yrs, color=GREY, ls='--', label='no gravitational radiation')
+    a2.set_xlabel('year'); a2.set_ylabel('cumulative periastron time shift (s)')
+    a2.legend(fontsize=8, loc='lower left'); a2.set_title('PSR B1913+16: a measured time derivative', fontsize=10)
+    f.tight_layout()
+    save('TDV-2-numeric')
+
+
+@fig('TDV-3-growth')
+def tdv_growth():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    t = np.linspace(0, 70, 300)
+    for g, col in [(0.02, BLUE), (0.05, RED)]:
+        a1.plot(t, np.exp(g * t), color=col, lw=2, label='Ṗ/P = %d %%: doubles every %.1f years' % (100 * g, np.log(2) / g))
+    a1.axhline(2, color=GREY, ls=':'); a1.set_xlabel('years'); a1.set_ylabel('price level P(t)/P(0)')
+    a1.legend(fontsize=8); a1.set_title('constant growth rate = constant log-derivative', fontsize=10)
+    K = np.linspace(0, 12, 300); s, d, Yf = 0.25, 0.05, lambda k: k ** 0.3
+    a2.plot(K, s * Yf(K), color=GREEN, lw=2, label='investment sY = 0.25 K^0.3')
+    a2.plot(K, d * K, color=RED, lw=2, label='depreciation δK = 0.05 K')
+    Ks = (s / d) ** (1 / 0.7); a2.plot([Ks], [d * Ks], 'o', color=INK); a2.text(Ks + 0.2, d * Ks - 0.08, 'K̇ = 0: K* = %.1f' % Ks, fontsize=9)
+    a2.set_xlabel('capital stock K'); a2.set_ylabel('flow per year'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('stock and flow: K̇ = sY − δK', fontsize=10)
+    f.tight_layout()
+    save('TDV-3-growth')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
