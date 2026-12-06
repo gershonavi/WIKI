@@ -1,0 +1,133 @@
+ב[[מכניקת הקוונטים]], [[משוואת שרדינגר]] מתארת איך מערכת משתנה עם הזמן. היא עושה זאת בכך שהיא קושרת את השינויים במצב המערכת לאנרגיה שלה, שניתנת על ידי אופרטור שנקרא [[המילטוניאן (מכניקת הקוונטים)|ההמילטוניאן]]. לכן, ברגע שההמילטוניאן ידוע, הדינמיקה בזמן ידועה, עקרונית. כל מה שנשאר הוא להציב את ההמילטוניאן במשוואת שרדינגר ולפתור אותה, כדי למצוא את מצב המערכת כפונקציה של הזמן.
+
+אבל לעתים קרובות קשה לפתור את משוואת שרדינגר (גם [[שיטות נומריות למשוואות דיפרנציאליות רגילות|במחשב]]). לכן פיתחו הפיזיקאים שיטות מתמטיות שמפשטות את הבעיות האלה ומבהירות מה קורה פיזיקלית. אחת מהן היא להפעיל על ההמילטוניאן '''טרנספורמציה אוניטרית'''. כך אפשר לקבל גרסה פשוטה יותר של משוואת שרדינגר, שבכל זאת שקולה לגמרי למקורית: הפתרונות שלה קשורים לפתרונות המקוריים בטרנספורמציה ידועה.
+
+'''הרעיון במשפט אחד:''' כמו שבמכניקה קלאסית עוברים למערכת ייחוס מסתובבת כדי ש"סיבוב מהיר" ייעלם ויישאר רק השינוי האיטי, במכניקת הקוונטים עוברים ל"מערכת ייחוס" אחרת במרחב הילברט. האופרטור שמבצע את המעבר חייב להיות [[אופרטור אוניטרי|אוניטרי]], כדי לשמור על ההסתברויות (הנורמה של מצב).
+
+== הטרנספורמציה ==
+אפשר לבטא טרנספורמציה אוניטרית (או החלפת מערכת ייחוס) בעזרת המילטוניאן תלוי בזמן <math>H(t)</math> ואופרטור אוניטרי <math>U(t)</math>. תחת השינוי הזה, ההמילטוניאן עובר
+:<math>H\to UHU^\dagger+i\hbar\,\dot UU^\dagger=:\breve H.\qquad(0)</math>
+
+משוואת שרדינגר חלה על ההמילטוניאן החדש. גם הפתרונות של המשוואה המקורית והמשוואה החדשה קשורים ב-<math>U</math>: אם [[פונקציית גל|פונקציית הגל]] <math>\psi(t)</math> מקיימת את המשוואה המקורית, אז <math>U\psi(t)</math> מקיימת את החדשה.
+
+'''שני האיברים, ומה כל אחד עושה:''' האיבר הראשון, <math>UHU^\dagger</math>, הוא פשוט ההמילטוניאן "כפי שהוא נראה" בבסיס החדש (כמו סיבוב של מטריצה). האיבר השני, <math>i\hbar\dot UU^\dagger</math>, קיים רק כש-<math>U</math> תלוי בזמן. הוא המקביל הקוונטי ל"כוחות המדומים" (כוח צנטריפוגלי, כוח קוריוליס) במערכת ייחוס מאיצה. בזכותו אפשר "לבטל" חלק מההמילטוניאן.
+
+=== גזירה ===
+לפי ההגדרה של [[מטריצה אוניטרית]], <math>U^\dagger U=I</math>. נתחיל במשוואת שרדינגר:
+:<math>\dot\psi=-\frac i\hbar H\psi.</math>
+מותר "להכניס" את הזהות <math>U^\dagger U=I</math> בכל מקום. בפרט, נכניס אותה אחרי <math>H/\hbar</math>, ונכפול את שני האגפים מצד שמאל ב-<math>U</math>:
+:<math>U\dot\psi=-\frac i\hbar\left(UHU^\dagger\right)U\psi.\qquad(1)</math>
+לפי [[כלל המכפלה]],
+:<math>\frac d{dt}\left(U\psi\right)=\dot U\psi+U\dot\psi.</math>
+נכניס עוד <math>U^\dagger U</math> (אחרי <math>\dot U</math>) ונסדר מחדש:
+:<math>U\dot\psi=\frac d{dt}\Big(U\psi\Big)-\dot UU^\dagger U\psi.\qquad(2)</math>
+לבסוף, שילוב של (1) ו-(2) נותן את הטרנספורמציה הרצויה:
+:<math>\frac d{dt}\Big(U\psi\Big)=-\frac i\hbar\Big(UHU^\dagger+i\hbar\,\dot UU^\dagger\Big)\Big(U\psi\Big).\qquad(3)</math>
+(בדיקת המקדם: <math>-\frac i\hbar\cdot i\hbar\,\dot UU^\dagger=\dot UU^\dagger</math>, בדיוק האיבר שהעברנו מאגף לאגף ב-(2).)
+
+אם נסמן <math>\breve\psi:=U\psi</math> את פונקציית הגל אחרי הטרנספורמציה, אפשר לכתוב את המשוואות בצורה ברורה יותר. למשל, את (3) אפשר לכתוב כך:
+:<math>\frac d{dt}\breve\psi=-\frac i\hbar\breve H\breve\psi,\qquad(4)</math>
+ובצורה של משוואת שרדינגר המקורית:
+:<math>\breve H\breve\psi=i\hbar\frac{d\breve\psi}{dt}.</math>
+את פונקציית הגל המקורית מקבלים בחזרה מ-<math>\psi=U^\dagger\breve\psi</math>.
+
+'''למה האוניטריות חשובה:''' <math>\langle\breve\psi|\breve\psi\rangle=\langle\psi|U^\dagger U|\psi\rangle=\langle\psi|\psi\rangle</math>, כך שההסתברויות נשמרות. בנוסף, <math>\breve H</math> הרמיטי: <math>UHU^\dagger</math> הרמיטי, ו-<math>(i\hbar\dot UU^\dagger)^\dagger=-i\hbar U\dot U^\dagger=i\hbar\dot UU^\dagger</math>, כי גזירה של <math>UU^\dagger=I</math> נותנת <math>\dot UU^\dagger=-U\dot U^\dagger</math>.
+
+=== הקשר לתמונת האינטראקציה ===
+אפשר לראות בטרנספורמציות אוניטריות הכללה של [[תמונת האינטראקציה]] (תמונת דיראק). בתמונת האינטראקציה, ההמילטוניאן מפורק לחלק שאינו תלוי בזמן ולחלק תלוי בזמן:
+:<math>H(t)=H_0+V(t).\qquad(a)</math>
+במקרה הזה, משוואת שרדינגר נעשית
+:<math>\dot\psi_I=-\frac i\hbar\left(e^{iH_0t/\hbar}Ve^{-iH_0t/\hbar}\right)\psi_I,\qquad\psi_I=e^{iH_0t/\hbar}\psi.</math>
+את ההתאמה לטרנספורמציה אוניטרית אפשר להראות בבחירה <math>U(t)=\exp\left[+iH_0t/\hbar\right]</math>, כך ש-<math>U^\dagger(t)=\exp\left[-iH_0t/\hbar\right]</math>.
+
+בסימון של <math>(a)</math>, ההמילטוניאן אחרי הטרנספורמציה הוא
+:<math>\breve H=U\left[H_0+V(t)\right]U^\dagger+i\hbar\dot UU^\dagger.\qquad(b)</math>
+ראשית, מאחר ש-<math>U</math> הוא פונקציה של <math>H_0</math>, הם [[חילופיות|מתחלפים]]. לכן <math>UH_0U^\dagger=H_0</math>, וזה מטפל באיבר הראשון ב-<math>(b)</math>: <math>\breve H=H_0+UV(t)U^\dagger+i\hbar\dot UU^\dagger</math>. עכשיו נחשב לפי [[כלל השרשרת]]:
+:<math>i\hbar\dot UU^\dagger=i\hbar\left(\frac{dU}{dt}\right)e^{-iH_0t/\hbar}=i\hbar\left(\frac{iH_0}\hbar\right)e^{+iH_0t/\hbar}e^{-iH_0t/\hbar}=i\hbar\left(\frac{iH_0}\hbar\right)=-H_0,</math>
+וזה מבטל את ה-<math>H_0</math> האחר. נשארים עם <math>\breve H=UVU^\dagger</math>, ולכן <math>\dot\psi_I=-\frac i\hbar UVU^\dagger\psi_I</math>, כמו שראינו.
+
+כשמשתמשים בטרנספורמציה אוניטרית כללית, לא צריך לפרק את <math>H(t)</math> לחלקים, ו-<math>U(t)</math> אפילו לא חייב להיות פונקציה של חלק כלשהו של ההמילטוניאן.
+
+== דוגמאות ==
+=== מערכת ייחוס מסתובבת ===
+[[קובץ:UTR-1-rabi.svg|ממוזער|500px|משמאל: האכלוס של המצב המעורר באטום דו-רמתי תחת דחף. הקווים הדקים הם פתרון נומרי מדויק במערכת המעבדה (עם האדוות הקטנות של האיברים המסתובבים במהירות); הקווים המקווקווים הם הנוסחה שמתקבלת במערכת המסתובבת. מימין: העירור המרבי כפונקציה של ההיסט מהתהודה.]]
+נתבונן באטום [[מערכת קוונטית דו-מצבית|עם שני מצבים]], [[מצב יסוד]] <math>|g\rangle</math> ו[[מצב מעורר]] <math>|e\rangle</math>. ההמילטוניאן של האטום הוא <math>H=\hbar\omega|e\rangle\langle e|</math>, כאשר <math>\omega</math> היא תדירות האור שמתאימה ל[[מעבר אלקטרוני באטום|מעבר]] מהמצב היסודי למעורר. נניח שמאירים את האטום ב[[תנודה מאולצת|דחף]] בתדירות <math>\omega_d</math>, ש[[צימוד (פיזיקה)|מצמד]] בין שני המצבים, ושההמילטוניאן המודחף, התלוי בזמן, הוא
+:<math>H/\hbar=\omega|e\rangle\langle e|+\Omega\,e^{i\omega_dt}|g\rangle\langle e|+\Omega^*e^{-i\omega_dt}|e\rangle\langle g|,</math>
+עם עוצמת דחף מרוכבת <math>\Omega</math>. בגלל סקאלות התדירות המתחרות (<math>\omega</math>, <math>\omega_d</math> ו-<math>\Omega</math>), קשה לצפות מראש את השפעת הדחף.
+
+בלי דחף, הפאזה של <math>|e\rangle</math> מתנודדת ביחס ל-<math>|g\rangle</math>. בייצוג של [[ספירת בלוך]], זה סיבוב סביב ציר <math>z</math>. אפשר "להסיר" את הרכיב הזה של הדינמיקה, אם עוברים ל[[מערכת ייחוס מסתובבת]] שמוגדרת על ידי הטרנספורמציה האוניטרית <math>U=e^{i\omega t|e\rangle\langle e|}</math>. תחת הטרנספורמציה הזאת, ההמילטוניאן נעשה
+:<math>H/\hbar\to\Omega\,e^{i(\omega_d-\omega)t}|g\rangle\langle e|+\Omega^*e^{i(\omega-\omega_d)t}|e\rangle\langle g|.</math>
+'''הגזירה, שלב אחר שלב:''' <math>U=|g\rangle\langle g|+e^{i\omega t}|e\rangle\langle e|</math>. (1) <math>U|g\rangle\langle e|U^\dagger=e^{-i\omega t}|g\rangle\langle e|</math>, ו-<math>U|e\rangle\langle g|U^\dagger=e^{i\omega t}|e\rangle\langle g|</math>. (2) <math>U|e\rangle\langle e|U^\dagger=|e\rangle\langle e|</math>. (3) <math>i\hbar\dot UU^\dagger=i\hbar(i\omega)|e\rangle\langle e|=-\hbar\omega|e\rangle\langle e|</math>, שמבטל את האיבר <math>\hbar\omega|e\rangle\langle e|</math>. נשארים רק איברי הדחף, עם הפאזות המשולבות.
+
+אם תדירות הדחף שווה לתדירות המעבר, <math>\omega_d=\omega</math>, מתקבלת [[תהודה]], והמשוואה מצטמצמת ל
+:<math>\breve H/\hbar=\Omega|g\rangle\langle e|+\Omega^*|e\rangle\langle g|.</math>
+מכאן ברור, גם בלי להיכנס לפרטים, שהדינמיקה תכלול תנודה בין המצב היסודי למעורר. '''בפירוט:''' זה המילטוניאן שאינו תלוי בזמן, עם ערכים עצמיים <math>\pm\hbar|\Omega|</math>. מתחילים ב-<math>|g\rangle</math>, ואחרי זמן <math>t</math> ההסתברות להיות ב-<math>|e\rangle</math> היא <math>\sin^2(|\Omega|t)</math>: האמפליטודה מתנודדת בתדירות זוויתית <math>|\Omega|</math>, והאכלוס בתדירות זוויתית <math>2|\Omega|</math> ([[תנודות רבי]]).
+
+במקרה הגבולי השני, נניח שהדחף רחוק מאוד מתהודה, <math>|\omega_d-\omega|\gg|\Omega|</math>. אפשר להבין את הדינמיקה גם בלי לפתור ישירות את משוואת שרדינגר. נניח שהמערכת מתחילה במצב <math>|g\rangle</math>. בהתחלה, ההמילטוניאן יאכלס רכיב מסוים של <math>|e\rangle</math>. אבל זמן קצר אחר כך הוא יאכלס בערך אותה כמות של <math>|e\rangle</math>, בפאזה שונה לגמרי. לכן ההשפעה של דחף רחוק מתהודה נוטה לבטל את עצמה. אפשר לומר זאת גם כך: דחף רחוק מתהודה '''מסתובב מהר''' במערכת הייחוס של האטום ([[קירוב הגל המסתובב]]). '''כמותית:''' עם היסט <math>\Delta=\omega_d-\omega</math>, ההמילטוניאן במערכת שמסתובבת בתדירות הדחף הוא קבוע, והעירור המרבי הוא <math>|\Omega|^2/(|\Omega|^2+\Delta^2/4)</math> (בסימון שבו התנודה בתהודה היא <math>\sin^2|\Omega|t</math>): עקומת לורנץ ברוחב <math>\sim|\Omega|</math>.
+
+==== דוגמה מחושבת: פולס π ב-NMR ====
+גרעיני מימן בשדה של 1 טסלה מתנודדים (פרצסיה) ב-42.58 מגה-הרץ. שדה תדר-רדיו מסתובב, שתדירות רבי שלו היא <math>f_R=25</math> קילו-הרץ (במוסכמה שבה האכלוס הוא <math>\sin^2(\pi f_Rt)</math>).
+# '''במערכת המסתובבת''' נשאר רק השדה המסתובב, וכאילו אין שדה סטטי בכלל. הספין פשוט מסתובב סביב כיוון השדה המסתובב.
+# '''פולס π''' (היפוך מלא, <math>|g\rangle\to|e\rangle</math>) דורש זמן <math>1/(2f_R)=20</math> מיקרו-שניות; פולס <math>\pi/2</math> (מצב שווה-משקל), 10 מיקרו-שניות.
+# '''ספין אחר, 1 מגה-הרץ מחוץ לתהודה''' (למשל גרעין בסביבה כימית שונה מאוד): העירור המרבי הוא <math>f_R^2/(f_R^2+\Delta f^2)=25^2/(25^2+1000^2)=6.2\times10^{-4}</math>. זו הסיבה שאפשר לעורר בררנית סוגי גרעינים שונים.
+# '''המחיר של הקירוב:''' האיברים המסתובבים מהר (בתדירות <math>2\omega</math>) שנזנחו גורמים להזזה קטנה של התהודה, '''הזזת בלוך–זיגרט''', <math>\sim f_R^2/(4f_0)</math>, כאן כ-4 הרץ. באיור (משמאל) רואים את האדוות שהיא משאירה בפתרון המדויק.
+
+=== מערכת ייחוס מוסטת ===
+את הדוגמה הקודמת אפשר היה לנתח גם בתמונת האינטראקציה. הדוגמה הבאה קשה יותר לניתוח בלי הניסוח הכללי של טרנספורמציות אוניטריות. נתבונן בשני [[מתנד הרמוני קוונטי|מתנדים הרמוניים]], שרוצים ליצור ביניהם אינטראקציה של [[מפצל אלומה]]:
+:<math>g\,ab^\dagger+g^*a^\dagger b.</math>
+זה הושג בניסוי עם שני [[מהוד מיקרוגל|מהודי מיקרוגל]] בתפקיד <math>a</math> ו-<math>b</math>. להלן ניתוח של גרסה פשוטה של הניסוי.
+
+בנוסף למהודים, בניסוי היה גם [[טרנסמון|קיוביט טרנסמון]], <math>c</math>, שמצומד לשני האופנים. הקיוביט מודחף בו-זמנית בשתי תדירויות, <math>\omega_1</math> ו-<math>\omega_2</math>, כך ש-<math>\omega_1-\omega_2=\omega_a-\omega_b</math>:
+:<math>H_\text{drive}/\hbar=\operatorname{Re}\left[\epsilon_1e^{i\omega_1t}+\epsilon_2e^{i\omega_2t}\right](c+c^\dagger).</math>
+בנוסף, יש איברים רבים [[סדרי קירוב|מסדר רביעי]] ש[[צימוד אופנים|מצמדים בין האופנים]], אבל את רובם אפשר להזניח. שני איברים כאלה, שיהיו חשובים כאן, הם
+:<math>H_4/\hbar=g_4\Big(e^{i(\omega_b-\omega_a)t}ab^\dagger+\text{h.c.}\Big)c^\dagger c.</math>
+("h.c." הוא קיצור ל[[צמוד הרמיטי|צמוד ההרמיטי]].) מפעילים על האופן <math>c</math> טרנספורמציית [[אופרטור ההזזה|הזזה]], <math>U=D(-\xi_1e^{-i\omega_1t}-\xi_2e^{-i\omega_2t})</math>. '''המטרה של הטרנספורמציה:''' הדחף החזק מעורר את <math>c</math> למצב קוהרנטי גדול שמתנודד; ההזזה עוברת למערכת שבה <math>c</math> מתאר רק את התנודות '''סביב''' המצב הזה. באמפליטודות שנבחרו נכון, הטרנספורמציה מבטלת את <math>H_\text{drive}</math>, ובמקביל מזיזה את [[אופרטורי סולם|אופרטור הסולם]]: <math>c\to c+\xi_1e^{-i\omega_1t}+\xi_2e^{-i\omega_2t}</math>. נשארים עם
+:<math>H/\hbar=g_4\Big(e^{i(\omega_b-\omega_a)t}ab^\dagger+e^{i(\omega_a-\omega_b)t}a^\dagger b\Big)\left(c^\dagger+\xi_1^*e^{i\omega_1t}+\xi_2^*e^{i\omega_2t}\right)\left(c+\xi_1e^{-i\omega_1t}+\xi_2e^{-i\omega_2t}\right).</math>
+אם פותחים את הביטוי וזונחים את האיברים שמסתובבים מהר, נשאר ההמילטוניאן הרצוי:
+:<math>H/\hbar=g_4\xi_1^*\xi_2e^{i(\omega_b-\omega_a+\omega_1-\omega_2)t}\,ab^\dagger+\text{h.c.}=g\,ab^\dagger+g^*a^\dagger b.</math>
+'''למה דווקא האיבר הזה שורד:''' מכל המכפלות, רק <math>\xi_1^*\xi_2e^{i(\omega_1-\omega_2)t}</math> מבטל במדויק את <math>e^{i(\omega_b-\omega_a)t}</math> (כי <math>\omega_1-\omega_2=\omega_a-\omega_b</math>). שאר האיברים מסתובבים בתדירויות גבוהות ומתמצעים לאפס. עוצמת הצימוד, <math>g=g_4\xi_1^*\xi_2</math>, נשלטת על ידי עוצמות הדחפים: מפצל אלומה "שמדליקים" בעזרת דחף.
+
+=== הקשר לנוסחת בייקר–קמפבל–האוסדורף ===
+מקובל לכתוב את האופרטורים בטרנספורמציות אוניטריות כמעריכים של אופרטורים, <math>U=e^X</math>, כמו בדוגמאות למעלה. בנוסף, האופרטורים במעריך מקיימים בדרך כלל <math>X^\dagger=-X</math>, ולכן הטרנספורמציה של אופרטור <math>Y</math> היא <math>UYU^\dagger=e^XYe^{-X}</math>. נגדיר [[קומוטטור]] חוזר,
+:<math>[(X)^n,Y]\equiv\underbrace{[X,\cdots[X,[X}_{n\text{ times}},Y]]\cdots],\qquad[(X)^0,Y]\equiv Y,</math>
+ובעזרת מקרה פרטי של [[נוסחת בייקר–קמפבל–האוסדורף]] אפשר לכתוב את הטרנספורמציה בצורה תמציתית:
+:<math>e^XYe^{-X}=\sum_{n=0}^\infty\frac{[(X)^n,Y]}{n!},</math>
+או בצורה המלאה:
+:<math>e^XYe^{-X}=Y+[X,Y]+\frac1{2!}[X,[X,Y]]+\frac1{3!}[X,[X,[X,Y]]]+\cdots.</math>
+'''הוכחה קצרה:''' נגדיר <math>F(s)=e^{sX}Ye^{-sX}</math>. אז <math>F'(s)=e^{sX}[X,Y]e^{-sX}</math>, ובאינדוקציה <math>F^{(n)}(0)=[(X)^n,Y]</math>. פיתוח טיילור ב-<math>s=1</math> נותן את הטור.
+
+==== דוגמה מחושבת: סיבוב של אופרטור ספין ====
+<math>X=i\frac\theta2\sigma_z</math>, <math>Y=\sigma_x</math>. בעזרת <math>[\sigma_z,\sigma_x]=2i\sigma_y</math> ו-<math>[\sigma_z,\sigma_y]=-2i\sigma_x</math>:
+# <math>[X,\sigma_x]=i\frac\theta2\cdot2i\sigma_y=-\theta\sigma_y</math>; <math>[X,[X,\sigma_x]]=-\theta\cdot i\frac\theta2(-2i\sigma_x)=-\theta^2\sigma_x</math>.
+# הטור נסגר: <math>\sigma_x\left(1-\frac{\theta^2}{2!}+\cdots\right)-\sigma_y\left(\theta-\frac{\theta^3}{3!}+\cdots\right)=\sigma_x\cos\theta-\sigma_y\sin\theta</math>.
+# '''הפירוש:''' <math>e^{i\theta\sigma_z/2}</math> מסובב את הספין בזווית <math>\theta</math> סביב ציר <math>z</math>. אבל שימו לב לחצי ב-<math>\theta/2</math>: '''המצב''' עצמו מקבל רק את חצי הזווית. זה מוביל לתוצאה המפתיעה שבסעיף הבא.
+
+=== סיבוב של ספינור ב-360 מעלות ===
+[[קובץ:UTR-2-spinor.svg|ממוזער|500px|העוצמה במוצא של אינטרפרומטר נייטרונים, כשהנייטרונים בזרוע אחת עוברים פרצסיה בזווית <math>\theta</math> בשדה מגנטי. לספינור (כחול) המחזור הוא 720 מעלות; לווקטור קלאסי (מקווקו) הוא היה 360 מעלות. המדידה של ראוך ועמיתיו (1978) מסומנת באדום.]]
+האופרטור שמסובב מצב של חלקיק עם ספין ½ בזווית <math>\theta</math> סביב ציר <math>z</math> הוא
+:<math>U(\theta)=e^{-i\theta\sigma_z/2}=\begin{pmatrix}e^{-i\theta/2}&0\\0&e^{i\theta/2}\end{pmatrix}.</math>
+# '''סיבוב שלם, <math>\theta=2\pi</math>:''' <math>U(2\pi)=\mathrm{diag}(e^{-i\pi},e^{i\pi})=-I</math>. המצב חוזר לעצמו '''עם סימן מינוס'''.
+# '''שני סיבובים, <math>\theta=4\pi</math>:''' <math>U(4\pi)=I</math>. רק אחרי 720 מעלות המצב חוזר לגמרי.
+# '''איך אפשר לראות סימן?''' לבד, אי אפשר: הסתברויות תלויות ב-<math>|\psi|^2</math>. אבל ב[[אינטרפרומטר]], מפצלים את הנייטרון לשתי זרועות, מסובבים את הספין רק באחת, ומאחדים. העוצמה במוצא פרופורציונלית ל-<math>|1+e^{\mp i\theta/2}|^2\propto1+\cos(\theta/2)</math>, עם מחזור של 720 מעלות.
+# '''הניסוי:''' ב-1975 ביצעו את הניסוי באופן בלתי תלוי ורנר, קולֶלה, אוברהאוזר ואיגן (ארצות הברית) וראוך, צייליגר ועמיתיהם (וינה). במדידה המדויקת של ראוך ועמיתיו (1978), המחזור התאים לזווית סיבוב של <math>716.8\pm3.8</math> מעלות. החיזוי, 720 מעלות, בתוך פס השגיאה; וקטור קלאסי (360 מעלות) נשלל.
+# '''מספרים:''' לנייטרון במהירות 2200 מטר לשנייה (נייטרון תרמי), עם יחס גירומגנטי <math>\gamma_n=1.832\times10^8</math> רדיאן לשנייה לטסלה, שעובר אזור של 1 ס"מ, סיבוב של <math>4\pi</math> דורש <math>B=4\pi v/(\gamma_nL)=0.0151</math> טסלה (151 גאוס).
+
+== ראו גם ==
+* [[תמונת האינטראקציה]]
+* [[תמונת הייזנברג]]
+* [[קירוב הגל המסתובב]]
+* [[תנודות רבי]]
+* [[ספינור]]
+* [[נוסחת בייקר–קמפבל–האוסדורף]]
+
+== אימות פורמלי ==
+החישובים בערך נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/UnitaryTransformation.lean UnitaryTransformation.lean]. הנתון הניסיוני הוא מחזוריות הסיבוב של ספינור באינטרפרומטר נייטרונים (ראוך ועמיתיו, 1978): <math>716.8\pm3.8</math> מעלות. בקובץ מוגדרת המטריצה האוניטרית <math>U(\theta)=e^{-i\theta\sigma_z/2}</math>, ומוכח ש-<math>U(2\pi)=-I</math> ו-<math>U(4\pi)=I</math>, כך שמחזור של 720 מעלות בתוך פס השגיאה, ושווקטור קלאסי (360 מעלות) נשלל. בנוסף נבדקו הביטול של <math>H_0</math> במעבר למערכת המסתובבת, העירור המרבי רחוק מתהודה, משך פולס π והשדה הדרוש לסיבוב של 720 מעלות לנייטרון תרמי.
+
+== לקריאה נוספת ==
+* J. J. Sakurai, J. Napolitano, ''Modern Quantum Mechanics'', 2nd ed. (Addison-Wesley, 2011), פרקים 2–3.
+* C. Cohen-Tannoudji, J. Dupont-Roc, G. Grynberg, ''Atom–Photon Interactions'' (Wiley, 1992).
+* H. Rauch, A. Wilfing, W. Bauspiess, U. Bonse, "Precise determination of the 4π-periodicity factor of a spinor wave function", ''Z. Physik B'' 29, 281 (1978).
+* S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, "Observation of the Phase Shift of a Neutron Due to Precession in a Magnetic Field", ''Phys. Rev. Lett.'' 35, 1053 (1975).
+* Y. Y. Gao et al., "Programmable Interference between Two Microwave Quantum Memories", ''Phys. Rev. X'' 8, 021073 (2018).
+
+[[קטגוריה:מכניקת הקוונטים]]

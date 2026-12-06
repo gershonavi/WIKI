@@ -23727,6 +23727,92 @@ def sn1_chandra():
     f.tight_layout()
     save('SN1-3-chandra')
 
+# ===================================================================== Type-II superconductor (מוליך-על מסוג II)
+@fig('SC2-1-phase')
+def sc2_phase():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    t = np.linspace(0, 1, 200)
+    Hc1, Hc2, Hc = 0.15 * (1 - t ** 2), 1.0 * (1 - t ** 2), 0.4 * (1 - t ** 2)
+    a1.fill_between(t, 0, Hc1, color=BLUE, alpha=0.25)
+    a1.fill_between(t, Hc1, Hc2, color=GREEN, alpha=0.18)
+    a1.plot(t, Hc1, color=BLUE, lw=2, label='H_c1(T)')
+    a1.plot(t, Hc2, color=RED, lw=2, label='H_c2(T)')
+    a1.plot(t, Hc, color=GREY, ls='--', lw=1.2, label='H_c(T) (thermodynamic)')
+    a1.text(0.08, 0.05, 'Meissner state', fontsize=9, color=BLUE)
+    a1.text(0.2, 0.45, 'mixed (vortex) state', fontsize=9, color=GREEN)
+    a1.text(0.72, 0.9, 'normal state', fontsize=9, color=RED)
+    a1.set_xlabel('T / T_c'); a1.set_ylabel('H / H_c2(0)'); a1.set_ylim(0, 1.1); a1.set_xlim(0, 1.02)
+    a1.set_title('type-II phase diagram (schematic)', fontsize=10); a1.legend(fontsize=8, loc='upper right')
+    H = np.linspace(0, 1.1, 500)
+    k, bA = 3.0, 1.1596
+    Hc = 1.0 / (np.sqrt(2) * k)
+    hc1 = Hc * np.log(k) / (np.sqrt(2) * k)
+    Mlin = -(1.0 - H) / ((2 * k ** 2 - 1) * bA)
+    Mmix = np.where(H < 1.0, Mlin, 0.0)
+    Hj = hc1 + (1.0 - hc1) * 0.15
+    Mj = -(1.0 - Hj) / ((2 * k ** 2 - 1) * bA)
+    M2 = np.where(H < hc1, -H, np.where(H < Hj, -hc1 + (H - hc1) * (Mj + hc1) / (Hj - hc1), Mmix))
+    a2.plot(H, -M2, color=GREEN, lw=2, label='type II (κ = 3)')
+    a2.plot(H, np.where(H < Hc, H, 0), color=BLUE, lw=2, ls='--', label='type I with the same H_c')
+    a2.axvline(hc1, color=GREY, ls=':', lw=1); a2.text(hc1 + 0.01, 0.2, 'H_c1', fontsize=8)
+    a2.axvline(1.0, color=GREY, ls=':', lw=1); a2.text(0.93, 0.2, 'H_c2', fontsize=8)
+    a2.set_xlabel('applied field H / H_c2'); a2.set_ylabel('−M / H_c2')
+    a2.set_title('magnetization: gradual flux entry above H_c1', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('SC2-1-phase')
+
+
+@fig('SC2-2-vortex')
+def sc2_vortex():
+    from scipy.special import k0
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    lam, xi = 1.0, 0.1
+    r = np.linspace(0.005, 4, 600)
+    B = k0(np.sqrt(r ** 2 + xi ** 2) / lam) / k0(xi / lam)
+    psi = np.tanh(r / (np.sqrt(2) * xi)) ** 2
+    a1.plot(r, B, color=RED, lw=2, label='B(r) ∝ K₀(r/λ)  (field)')
+    a1.plot(r, psi, color=BLUE, lw=2, label='|ψ|²  (density of pairs)')
+    a1.axvline(xi, color=BLUE, ls=':', lw=1); a1.text(xi + 0.03, 0.55, 'ξ', color=BLUE)
+    a1.axvline(lam, color=RED, ls=':', lw=1); a1.text(lam + 0.03, 0.55, 'λ', color=RED)
+    a1.set_xlabel('distance from the vortex axis (units of λ)'); a1.set_ylabel('normalized')
+    a1.set_title('one vortex, κ = λ/ξ = 10; it carries Φ₀ = h/2e', fontsize=10); a1.legend(fontsize=8, loc='center right')
+    a = 1.0
+    pts = [(i * a + (j % 2) * a / 2, j * a * np.sqrt(3) / 2) for i in range(-1, 6) for j in range(-1, 6)]
+    X = np.linspace(-0.5, 5, 300); Y = np.linspace(-0.5, 4.5, 260)
+    XX, YY = np.meshgrid(X, Y)
+    F = np.zeros_like(XX)
+    for (px, py) in pts:
+        F += k0(np.maximum(np.hypot(XX - px, YY - py), 0.02) / 0.35)
+    a2.contourf(XX, YY, F, levels=30, cmap='Blues')
+    a2.plot([0, 1], [0, 0], color=RED, lw=2); a2.text(0.25, -0.3, 'a', color=RED)
+    a2.set_aspect('equal'); a2.set_xlim(-0.5, 5); a2.set_ylim(-0.5, 4.5); a2.set_xticks([]); a2.set_yticks([])
+    a2.set_title('Abrikosov lattice: a = √(2Φ₀/(√3 B)) = 48.9 nm at 1 T', fontsize=8.5)
+    f.tight_layout()
+    save('SC2-2-vortex')
+
+
+@fig('SC2-3-kappa')
+def sc2_kappa():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    k = np.logspace(np.log10(0.75), 2.3, 300)
+    a1.loglog(k, np.sqrt(2) * k, color=RED, lw=2, label='H_c2 / H_c = √2 κ')
+    kb = k[k >= 3]
+    a1.loglog(kb, np.log(kb) / (np.sqrt(2) * kb), color=BLUE, lw=2, label='H_c1 / H_c ≈ ln κ / (√2 κ)  (κ ≫ 1)')
+    a1.axhline(1, color=GREY, ls='--', lw=1)
+    a1.axvline(1 / np.sqrt(2), color=INK, ls=':', lw=1); a1.text(0.6, 30, 'κ = 1/√2', fontsize=8, rotation=90)
+    for kk, lab in [(1.0, 'Nb ~ 1'), (100, 'YBCO ~ 100')]:
+        a1.axvline(kk, color=GREEN, ls=':', lw=1); a1.text(kk * 1.08, 0.004, lab, fontsize=8, color=GREEN, rotation=90)
+    a1.set_ylim(3e-3, 400); a1.set_xlabel('Ginzburg–Landau parameter κ = λ/ξ'); a1.set_ylabel('field / H_c')
+    a1.set_title('the window H_c1 < H < H_c2 opens with κ', fontsize=10); a1.legend(fontsize=8, loc='center right')
+    x = np.linspace(-1, 1, 400)
+    for Ha, col in [(0.3, BLUE), (0.6, GREEN), (1.0, ORANGE), (1.6, RED)]:
+        Bp = np.maximum(Ha - (1 - np.abs(x)), 0)
+        a2.plot(x, Bp, color=col, lw=2, label='applied μ₀H = %.1f B*' % Ha)
+    a2.set_xlabel('position across the slab (units of half-width d)'); a2.set_ylabel('B inside (units of B* = μ₀J_c d)')
+    a2.set_title('Bean critical state: |dB/dx| = μ₀J_c', fontsize=10); a2.legend(fontsize=8, loc='upper center')
+    f.tight_layout()
+    save('SC2-3-kappa')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

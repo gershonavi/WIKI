@@ -385,7 +385,7 @@
 - [ ] Type Ia supernova
 - [ ] Type-II superconductor
 - [x] Ultraviolet catastrophe
-- [ ] Unitary transformation (quantum mechanics)
+- [x] Unitary transformation (quantum mechanics)
 - [ ] Vacuum energy
 - [ ] Vacuum permeability
 - [ ] Vacuum permittivity
