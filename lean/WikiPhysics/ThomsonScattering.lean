@@ -33,7 +33,7 @@ theorem K_bounds : 0.004852 < K ∧ K < 0.004853 := by
   · rw [div_lt_iff₀ (by positivity)]; nlinarith
 
 /-- τ for given K and the two square-root factors s = √(Ω_m(1+z)³ + Ω_Λ). -/
-def tau (k s_re s_he : ℝ) : ℝ := k * ((1 - 0.2454 + 0.2454 / 4) * (s_re - 1) + 0.2454 / 4 * (s_he - 1))
+noncomputable def tau (k s_re s_he : ℝ) : ℝ := k * ((1 - 0.2454 + 0.2454 / 4) * (s_re - 1) + 0.2454 / 4 * (s_he - 1))
 
 theorem s_bounds : 14.358 < Real.sqrt (0.3153 * 8.67 ^ 3 + 0.6847) ∧ Real.sqrt (0.3153 * 8.67 ^ 3 + 0.6847) < 14.359 ∧
     5.4236 < Real.sqrt (0.3153 * 4.5 ^ 3 + 0.6847) ∧ Real.sqrt (0.3153 * 4.5 ^ 3 + 0.6847) < 5.4237 ∧
