@@ -19687,6 +19687,68 @@ def sap_examples():
     save('SAP-2-examples')
 
 
+@fig('SCN-1-spectrum')
+def scn_spectrum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    E = 661.657; mc = 510.999
+    eps = E / mc
+    T = np.linspace(1, 2 * E * eps / (1 + 2 * eps) - 0.5, 400)
+    s_ = T / E
+    kn = 2 + s_ ** 2 / (eps ** 2 * (1 - s_) ** 2) + s_ / (1 - s_) * (s_ - 2 / eps)
+    Ebin = np.linspace(0, 800, 801)
+    spec = np.zeros_like(Ebin)
+    spec_c = np.interp(Ebin, T, kn, left=0, right=0)
+    spec += 0.9 * spec_c / spec_c.max()
+    sig = lambda e: 0.07 * np.sqrt(E * e) / 2.355
+    spec += 3.0 * np.exp(-(Ebin - E) ** 2 / (2 * sig(E) ** 2))
+    spec += 0.35 * np.exp(-(Ebin - 184.3) ** 2 / (2 * sig(184.3) ** 2))
+    spec += 0.8 * np.exp(-(Ebin - 32) ** 2 / (2 * sig(32) ** 2))
+    kern = np.exp(-np.linspace(-60, 60, 121) ** 2 / (2 * 20 ** 2)); kern /= kern.sum()
+    sm = np.convolve(spec, kern, mode='same')
+    a1.plot(Ebin, sm, color=BLUE, lw=1.6)
+    a1.axvline(477.3, color=RED, ls=':', lw=1); a1.text(482, 1.2, 'Compton edge\n477.3 keV', fontsize=7, color=RED)
+    a1.text(625, 1.9, 'photopeak\n661.7 keV', fontsize=7, ha='right')
+    a1.text(190, 0.95, 'back-scatter\n184.3 keV', fontsize=7)
+    a1.text(40, 1.6, 'Ba K X-ray 32 keV', fontsize=7)
+    a1.set_xlabel('deposited energy (keV)'); a1.set_ylabel('counts (arb.)')
+    a1.set_title('¹³⁷Cs in NaI(Tl): model pulse-height spectrum', fontsize=9)
+    t = np.linspace(0, 400, 600)
+    for frac, col, nm in [(0.85, BLUE, 'γ (electron recoil)'), (0.6, RED, 'neutron (proton recoil)')]:
+        I = frac / 4 * np.exp(-t / 4) + (1 - frac) / 250 * np.exp(-t / 250)
+        a2.semilogy(t, I / I[0], color=col, lw=2, label=nm)
+    a2.set_xlabel('time after interaction (ns)'); a2.set_ylabel('light (normalised)')
+    a2.set_ylim(1e-4, 1.2); a2.legend(fontsize=7)
+    a2.set_title('pulse-shape discrimination (model: τ = 4 and 250 ns)', fontsize=9)
+    f.tight_layout()
+    save('SCN-1-spectrum')
+
+
+@fig('SCN-2-perimeter')
+def scn_perimeter():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    for j, (nm, N, nocc) in enumerate([('benzene', 6, 1), ('naphthalene', 10, 2), ('anthracene', 14, 3)]):
+        x0 = j * 1.2
+        for q in range(0, nocc + 2):
+            Eq = q ** 2
+            col = BLUE if q <= nocc else GREY
+            a1.plot([x0, x0 + 0.8], [Eq / N ** 2 * 36, Eq / N ** 2 * 36], color=col, lw=2)
+        a1.annotate('', xy=(x0 + 0.4, (nocc + 1) ** 2 / N ** 2 * 36), xytext=(x0 + 0.4, nocc ** 2 / N ** 2 * 36), arrowprops=dict(arrowstyle='->', color=RED))
+        a1.text(x0 + 0.4, -0.6, nm, ha='center', fontsize=8)
+    a1.set_xticks([]); a1.set_ylabel('E_q / (h²/2m l²_benzene)')
+    a1.set_title('perimeter model: E_q = q²h²/(2ml²), l = N × 1.40 Å', fontsize=9)
+    a1.set_ylim(-1, 5)
+    names = ['benzene', 'naphthalene', 'anthracene']
+    pred = [6.49, 3.84, 2.74]
+    meas = [4.72, 3.97, 3.31]
+    xx = np.arange(3)
+    a2.bar(xx - 0.2, pred, width=0.4, color=BLUE, label='perimeter model HOMO→LUMO')
+    a2.bar(xx + 0.2, meas, width=0.4, color=ORANGE, label='measured S₁ origin')
+    a2.set_xticks(xx); a2.set_xticklabels(names); a2.set_ylabel('energy (eV)')
+    a2.legend(fontsize=7); a2.set_title('larger rings → longer l → redder light', fontsize=9)
+    f.tight_layout()
+    save('SCN-2-perimeter')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

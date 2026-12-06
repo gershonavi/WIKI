@@ -324,7 +324,7 @@
 - [x] Scanning probe microscopy
 - [x] Schwinger's quantum action principle
 - [=] Scientific law — מכוסה ב[[חוק טבע]]
-- [ ] Scintillation (physics)
+- [x] Scintillation (physics)
 - [ ] Scintillator
 - [ ] Screw axis
 - [ ] Seismic metamaterial
