@@ -20539,6 +20539,66 @@ def spr_levels():
     save('SPR-2-levels')
 
 
+def _trace(cfun, dcdz, z0, th0, xmax, dx=2.0, ground=True, top=None):
+    xs, zs = [0.0], [z0]
+    z, th = z0, th0
+    x = 0.0
+    while x < xmax:
+        th += -dcdz(z) / cfun(z) * dx
+        z += np.tan(th) * dx
+        x += dx
+        if ground and z < 0:
+            z = -z; th = -th
+        if top is not None and z > top:
+            xs.append(x); zs.append(z); break
+        xs.append(x); zs.append(z)
+    return np.array(xs), np.array(zs)
+
+
+@fig('SSG-1-atmosphere')
+def ssg_atmosphere():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9), sharey=True)
+    for ax, g, title in [(a1, -0.0039 * 6, 'day: c falls with height (g < 0), rays bend up'),
+                         (a2, +0.05, 'night / snow / water: inversion (g > 0), rays bend down')]:
+        cf = lambda z, g=g: 340 + g * z
+        dc = lambda z, g=g: g
+        for th in np.radians(np.linspace(-4, 6, 21)):
+            x, z = _trace(cf, dc, 2.0, th, 3000, dx=2.0, top=80)
+            ax.plot(x / 1000, z, color=BLUE if g < 0 else RED, lw=0.7, alpha=0.8)
+        ax.axhline(0, color=INK, lw=1.5)
+        ax.plot(0, 2, 'o', color=INK)
+        ax.set_xlim(0, 3); ax.set_ylim(0, 80); ax.set_xlabel('range (km)')
+        ax.set_title(title, fontsize=8.5)
+    a1.axvspan(0.48, 3, ymin=0, ymax=0.06, color=GREY, alpha=0.45)
+    a1.text(1.2, 6, 'shadow zone for a listener at 2 m', fontsize=8)
+    a1.set_ylabel('height (m)')
+    a1.text(1.6, 70, 'gradient ×6 the standard\nlapse (R ≈ 14.5 km)', fontsize=7, color=GREY)
+    f.tight_layout()
+    save('SSG-1-atmosphere')
+
+
+@fig('SSG-2-sofar')
+def ssg_sofar():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw={'width_ratios': [1, 2.6]}, sharey=True)
+    B, z1, eps, c1 = 1300.0, 1300.0, 0.00737, 1500.0
+    cf = lambda z: c1 * (1 + eps * (2 * (z - z1) / B - 1 + np.exp(-2 * (z - z1) / B)))
+    dc = lambda z: c1 * eps * (2 / B) * (1 - np.exp(-2 * (z - z1) / B))
+    zz = np.linspace(0, 5000, 400)
+    a1.plot(cf(zz), zz, color=INK, lw=2)
+    a1.axhline(z1, color=GREEN, ls='--', lw=1)
+    a1.text(1503, z1 - 80, 'SOFAR axis', color=GREEN, fontsize=8)
+    a1.set_xlabel('sound speed (m/s)'); a1.set_ylabel('depth (m)'); a1.invert_yaxis()
+    a1.set_title('Munk canonical profile', fontsize=9)
+    for th in np.radians(np.linspace(-11, 11, 12)):
+        x, z = _trace(cf, dc, z1, th, 200000, dx=100.0, ground=False)
+        ok = (z > 0) & (z < 5000)
+        a2.plot(x[ok] / 1000, z[ok], color=BLUE, lw=0.7, alpha=0.8)
+    a2.set_xlabel('range (km)'); a2.set_xlim(0, 200)
+    a2.set_title('rays from a source on the axis: trapped, refracting up and down', fontsize=9)
+    f.tight_layout()
+    save('SSG-2-sofar')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
