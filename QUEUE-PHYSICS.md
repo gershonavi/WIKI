@@ -344,7 +344,7 @@
 - [x] Spectral line
 - [x] Spin 1/2
 - [x] Spin–orbit interaction
-- [ ] Spinor
+- [x] Spinor
 - [ ] Spinthariscope
 - [ ] Stochastic cooling
 - [ ] Stokes problem
