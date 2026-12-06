@@ -17356,6 +17356,72 @@ def ppt_earnshaw():
     save('PPT-3-earnshaw')
 
 
+
+@fig('PSR-1-inverse')
+def psr_inverse():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.plot(0, 0, '*', color=ORANGE, ms=16)
+    for r, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        th = np.linspace(-0.35, 0.35, 50)
+        a1.plot(r * np.cos(th), r * np.sin(th), color=col, lw=3)
+        a1.text(r * np.cos(0.35) + 0.05, r * np.sin(0.35) + 0.12, f'r = {r}: area ×{r * r}', fontsize=8, color=col, ha='center')
+    for th in (-0.35, 0.35):
+        a1.plot([0, 3.3 * np.cos(th)], [0, 3.3 * np.sin(th)], color=GREY, ls=':')
+    a1.set_xlim(-0.3, 4.8); a1.set_ylim(-1.6, 1.6)
+    a1.set_title('the same power spreads over r² times more area', fontsize=9)
+    r = np.logspace(0, 3, 200)
+    a2.semilogx(r, 10 * np.log10(1 / (4 * np.pi * r ** 2) / 1e-12), color=BLUE, lw=2, label='1 W isotropic sound source')
+    a2.plot(10, 89.0, 'o', color=RED); a2.annotate('10 m: 89 dB', (10, 89), xytext=(20, 95), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    a2.plot([100, 200], [69.0, 63.0], 'o-', color=GREEN); a2.text(120, 72, 'distance ×2: −6.02 dB', fontsize=8, color=GREEN)
+    a2.set_xlabel('distance r (m)'); a2.set_ylabel('sound level (dB re 10⁻¹² W/m²)')
+    a2.set_title('inverse square in decibels', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('PSR-1-inverse')
+
+
+@fig('PSR-2-airy')
+def psr_airy():
+    from scipy.special import j1
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    x = np.linspace(-12, 12, 1000); xx = np.where(x == 0, 1e-9, x)
+    airy = (2 * j1(xx) / xx) ** 2
+    a1.plot(x / 3.8317, airy, color=BLUE, lw=2, label='point source (Airy pattern)')
+    a1.plot((x + 3.8317) / 3.8317, (2 * j1(np.where(x == 0, 1e-9, x)) / np.where(x == 0, 1e-9, x)) ** 2 * 0.7, color=RED, lw=1.5, ls='--',
+            label='second source at 1.22 λ/D')
+    a1.set_xlabel('angle / (1.22 λ/D)'); a1.set_ylabel('intensity'); a1.legend(fontsize=7.5)
+    a1.set_title('Rayleigh criterion: just resolved', fontsize=9)
+    stars = [('Sirius', 6.0e-3), ('Proxima Cen', 1.0e-3), ('Betelgeuse', 0.05), ('R Doradus', 0.057), ('Sun at 10 pc', 9.3e-4)]
+    for i, (n, th) in enumerate(stars):
+        a2.barh(i, th * 1000, color=ORANGE)
+        a2.text(th * 1000 * 1.1, i, f'{th * 1000:g} mas', va='center', fontsize=8)
+    a2.set_yticks(range(len(stars))); a2.set_yticklabels([s_[0] for s_ in stars], fontsize=8)
+    for lab, lim, col in [('Hubble 2.4 m', 57.7, BLUE), ('VLTI interferometer ≈130 m', 1.1, GREEN)]:
+        a2.axvline(lim, color=col, ls=':'); a2.text(lim * 1.05, 4.3, lab, fontsize=7.5, color=col, rotation=90, va='top')
+    a2.set_xscale('log'); a2.set_xlabel('angular diameter (milliarcseconds)')
+    a2.set_title('almost every star is a point source', fontsize=9)
+    f.tight_layout()
+    save('PSR-2-airy')
+
+
+@fig('PSR-3-rankine')
+def psr_rankine():
+    f, ax = plt.subplots(figsize=(7.2, 3.8))
+    U = 1.0; m = 1.0
+    x = np.linspace(-3, 6, 400); y = np.linspace(-3, 3, 300); X, Y = np.meshgrid(x, y)
+    psi = U * Y + m / (2 * np.pi) * np.arctan2(Y, X)
+    ax.contour(X, Y, psi, levels=np.linspace(-3, 3, 25), colors=[BLUE], linewidths=0.8, linestyles='solid')
+    ax.contour(X, Y, psi, levels=[-m / 2 + 1e-3, m / 2 - 1e-3], colors=[RED], linewidths=2, linestyles='solid')
+    a = m / (2 * np.pi * U)
+    ax.plot(-a, 0, 'o', color=INK); ax.text(-a - 0.9, 0.25, 'stagnation\npoint', fontsize=8)
+    ax.plot(0, 0, '*', color=ORANGE, ms=14)
+    ax.text(2.5, 0.0, 'source fluid', fontsize=9, color=RED, ha='center')
+    ax.set_aspect('equal'); ax.set_xlabel('x'); ax.set_ylabel('y')
+    ax.set_title('a point source in a uniform stream: the Rankine half-body (2D)', fontsize=9)
+    f.tight_layout()
+    save('PSR-3-rankine')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

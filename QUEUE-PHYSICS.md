@@ -275,7 +275,7 @@
 - [x] Planck postulate
 - [x] Planck relation
 - [x] Point particle
-- [ ] Point source
+- [x] Point source
 - [ ] Polaron
 - [ ] Polymer physics
 - [ ] Polymer science
