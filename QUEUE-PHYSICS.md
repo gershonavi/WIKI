@@ -316,7 +316,7 @@
 - [x] Reynolds transport theorem
 - [x] Rock magnetism
 - [x] Rotation operator (quantum mechanics)
-- [ ] Rotational spectroscopy
+- [x] Rotational spectroscopy
 - [ ] Rydberg constant
 - [=] Rydberg formula — מכוסה ב[[נוסחת רידברג]]
 - [ ] Scalar field theory

@@ -19349,6 +19349,57 @@ def rot_spin():
     save('ROT-1-spin')
 
 
+@fig('RSP-1-co')
+def rsp_co():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.8, 4.2), gridspec_kw={'width_ratios': [1, 1.4]})
+    B = 57.635968; D = 0.0001835
+    for J in range(6):
+        E = B * J * (J + 1)
+        a1.plot([0, 1], [E, E], color=INK, lw=1.5); a1.text(1.05, E, 'J = %d  (%d states)' % (J, 2 * J + 1), va='center', fontsize=8)
+    for J in range(5):
+        x = 0.15 + 0.15 * J
+        a1.annotate('', xy=(x, B * (J + 1) * (J + 2)), xytext=(x, B * J * (J + 1)), arrowprops=dict(arrowstyle='->', color=RED))
+        a1.text(x - 0.04, B * J * (J + 1) + B * (J + 1) - 30, '%.0f' % (2 * B * (J + 1)), fontsize=6.5, color=RED, rotation=90, ha='right')
+    a1.set_xlim(0, 1.9); a1.axis('off'); a1.set_title('CO energy levels BJ(J+1); arrows: lines in GHz', fontsize=9)
+    kT = 1.380649e-23 * 300 / 6.62607015e-34 / 1e9
+    Js = np.arange(0, 30)
+    nu = 2 * B * (Js + 1) - 4 * D * (Js + 1) ** 3
+    pop = (2 * Js + 1) * np.exp(-B * Js * (Js + 1) / kT) * (1 - np.exp(-nu / kT))
+    a2.vlines(nu, 0, pop / pop.max(), color=BLUE, lw=2)
+    kT10 = 1.380649e-23 * 10 / 6.62607015e-34 / 1e9
+    pop10 = (2 * Js + 1) * np.exp(-B * Js * (Js + 1) / kT10) * (1 - np.exp(-nu / kT10))
+    a2.vlines(nu + 15, 0, pop10 / pop10.max(), color=ORANGE, lw=2)
+    a2.plot([], [], color=BLUE, lw=2, label='300 K'); a2.plot([], [], color=ORANGE, lw=2, label='10 K (interstellar cloud)')
+    a2.set_xlabel('frequency (GHz)'); a2.set_ylabel('relative absorption'); a2.set_xlim(0, 3000)
+    a2.legend(fontsize=8); a2.set_title('lines every 2B = 115.3 GHz; envelope from (2J+1)e^(−E/kT)', fontsize=9)
+    f.tight_layout()
+    save('RSP-1-co')
+
+
+@fig('RSP-2-distortion')
+def rsp_distortion():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    B = 57635.968; D = 0.1835
+    J = np.arange(0, 40)
+    dev = -4 * D * (J + 1) ** 3
+    a1.plot(J + 1, dev / 1000, 'o-', color=RED, ms=3)
+    a1.set_xlabel('upper level J′'); a1.set_ylabel('shift from rigid rotor (GHz)')
+    a1.set_title('centrifugal distortion: −4D(J+1)³', fontsize=9)
+    a1.annotate('J = 2←1: −5.9 MHz', xy=(2, -0.0059), xytext=(8, -20), fontsize=8, arrowprops=dict(arrowstyle='->', color=GREY))
+    T = np.array([10, 30, 100, 300, 1000])
+    kTcm = 0.695 * T
+    jmax = np.sqrt(kTcm / (2 * 1.9225)) - 0.5
+    TT = np.linspace(5, 1200, 300)
+    a2.plot(TT, np.sqrt(0.695 * TT / (2 * 1.9225)) - 0.5, color=BLUE, lw=2)
+    a2.plot(T, jmax, 'o', color=BLUE)
+    for t, j in zip(T, jmax):
+        a2.text(t, j + 0.6, '%.1f' % j, fontsize=7, ha='center')
+    a2.set_xscale('log'); a2.set_xlabel('temperature (K)'); a2.set_ylabel('most populated J')
+    a2.set_title('J_max = √(kT / 2hcB) − ½ for CO', fontsize=9)
+    f.tight_layout()
+    save('RSP-2-distortion')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
