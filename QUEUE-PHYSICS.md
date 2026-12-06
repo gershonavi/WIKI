@@ -355,8 +355,8 @@
 - [x] Superheating
 - [x] Superlens
 - [x] Surface plasmon
-- [ ] Surface plasmon polariton
-- [ ] Surface science
+- [x] Surface plasmon polariton
+- [x] Surface science
 - [x] Symmetry in quantum mechanics
 - [x] Synchrotron radiation
 - [x] Temperature measurement
