@@ -361,7 +361,7 @@
 - [x] Synchrotron radiation
 - [x] Temperature measurement
 - [x] Tensor derivative (continuum mechanics)
-- [ ] Terahertz metamaterial
+- [x] Terahertz metamaterial
 - [ ] Test particle
 - [ ] Thermal energy storage
 - [ ] Thermal equilibrium
