@@ -298,6 +298,9 @@ import WikiPhysics.ThermodynamicSystem
 import WikiPhysics.ThomsonScattering
 import WikiPhysics.ThoriumPower
 import WikiPhysics.TimeDerivative
+import WikiPhysics.TimeInPhysics
+import WikiPhysics.TopologicalOrder
+import WikiPhysics.TransformationOptics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
