@@ -274,6 +274,7 @@ import WikiPhysics.StochasticCooling
 import WikiPhysics.StokesProblem
 import WikiPhysics.StressEnergyTensor
 import WikiPhysics.SuperconductingMagnet
+import WikiPhysics.SuperfluidHelium4
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

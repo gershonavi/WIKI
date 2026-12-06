@@ -21360,6 +21360,77 @@ def scm_decay():
     save('SCM-2-decay')
 
 
+@fig('SHE-1-phase')
+def she_phase():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.3))
+    vT = np.array([1.0, 1.5, 2.0, 2.1768, 2.5, 3.0, 3.5, 4.0, 4.222, 5.195])
+    vp = np.array([0.000156, 0.0047, 0.0313, 0.0504, 0.102, 0.240, 0.465, 0.816, 1.013, 2.275])
+    a1.semilogy(vT, vp, color=BLUE, lw=2)
+    mT = np.array([0.0, 1.0, 1.5, 1.763, 2.0, 2.5, 3.0, 4.0, 5.2])
+    mp = np.array([25.3, 25.3, 26.5, 30.1, 37.0, 51.0, 70.0, 113.0, 170.0])
+    a1.semilogy(mT, mp, color=INK, lw=2)
+    lT = np.linspace(2.1768, 1.763, 30)
+    lp = 0.0504 * (30.1 / 0.0504) ** (((2.1768 - lT) / (2.1768 - 1.763)) ** 0.75)
+    a1.semilogy(lT, lp, color=RED, lw=2, ls='--')
+    a1.plot([5.195], [2.275], 'o', color=BLUE); a1.text(4.4, 3.2, 'critical\npoint', fontsize=8, color=BLUE)
+    a1.text(0.4, 60, 'solid', fontsize=11); a1.text(0.6, 1.0, 'He II\n(superfluid)', fontsize=11, color=RED)
+    a1.text(3.0, 3.0, 'He I', fontsize=11); a1.text(3.6, 0.03, 'gas', fontsize=11)
+    a1.text(1.55, 0.2, 'λ-line', color=RED, fontsize=9, rotation=-75)
+    a1.set_xlim(0, 5.6); a1.set_ylim(1e-4, 300)
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('pressure (bar)')
+    a1.set_title('phase diagram of ⁴He (approximate): liquid down to 0 K', fontsize=9)
+    T = np.linspace(0.05, 2.17679, 400)
+    rn = (T / 2.1768) ** 5.6
+    rs = np.clip(1 - rn, 0, 1)
+    a2.plot(T, rs, color=BLUE, lw=2, label='ρs/ρ (superfluid)')
+    a2.plot(T, 1 - rs, color=RED, lw=2, label='ρn/ρ (normal)')
+    tt = np.linspace(1.0, 3.0, 800); tt = tt[np.abs(tt - 2.1768) > 1e-4]
+    C = np.where(tt < 2.1768, 4.5 - 1.25 * np.log(np.abs(1 - tt / 2.1768)) - 3 * (1 - tt / 2.1768) ** 0.5, 1.8 - 1.2 * np.log(np.abs(1 - tt / 2.1768)))
+    C = np.where(tt < 2.1768, C * np.clip((tt / 2.1768) ** 6 * 1.5, 0, 1), C)
+    ax2 = a2.twinx(); ax2.plot(tt, C, color=GREEN, lw=1.5); ax2.set_ylabel('specific heat (schematic)', color=GREEN); ax2.set_yticks([])
+    a2.axvline(2.1768, color=GREY, ls=':'); a2.text(2.2, 0.5, 'Tλ = 2.1768 K', fontsize=8, rotation=90)
+    a2.set_xlabel('temperature (K)'); a2.set_xlim(0, 3); a2.legend(fontsize=8, loc='center left')
+    a2.set_title('two-fluid fractions and the λ-shaped heat capacity', fontsize=9)
+    f.tight_layout()
+    save('SHE-1-phase')
+
+
+@fig('SHE-2-spectrum')
+def she_spectrum():
+    from scipy.interpolate import PchipInterpolator
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    kp = np.array([0, 0.1, 0.3, 0.6, 0.9, 1.13, 1.4, 1.7, 1.92, 2.15, 2.4, 2.6])
+    ep = np.array([0, 1.82, 5.4, 10.3, 13.2, 13.9, 12.4, 9.7, 8.62, 9.6, 12.5, 15.5])
+    k = np.linspace(0, 2.6, 400); e = PchipInterpolator(kp, ep)(k)
+    a1.plot(k, e, color=BLUE, lw=2.2, label='ε(k) of He II (approx.)')
+    kk = np.linspace(0, 0.75, 50)
+    a1.plot(kk, 18.19 * kk, color=GREY, ls=':', lw=2, label='phonons ħck, c = 238 m/s')
+    a1.plot(k, 8.62 / 1.92 * k, color=RED, ls='--', label='Landau line slope Δ/p₀ → v = 58.8 m/s')
+    a1.plot([1.92], [8.62], 'o', color=RED); a1.text(1.95, 7.3, 'roton\nΔ = 8.62 K, k₀ = 1.92 Å⁻¹', fontsize=7.5, color=RED)
+    a1.text(1.0, 14.4, 'maxon', fontsize=8)
+    a1.set_ylim(0, 17); a1.set_xlim(0, 2.6)
+    a1.set_xlabel('wavenumber k (Å⁻¹)'); a1.set_ylabel('energy ε/k_B (K)'); a1.legend(fontsize=7, loc='upper left')
+    a1.set_title('Landau excitation spectrum and the critical velocity', fontsize=9)
+    rng = np.random.default_rng(2)
+    R = 1.0; d = 0.22
+    pts = []
+    for i in range(-6, 7):
+        for j in range(-6, 7):
+            x = (i + 0.5 * (j % 2)) * d; y = j * d * np.sqrt(3) / 2
+            if x * x + y * y < (R - 0.05) ** 2:
+                pts.append((x, y))
+    pts = np.array(pts)
+    a2.add_patch(Circle((0, 0), R, fill=False, ec=INK, lw=1.5))
+    a2.scatter(pts[:, 0], pts[:, 1], s=18, color=BLUE)
+    a2.set_aspect('equal'); a2.axis('off'); a2.set_xlim(-1.3, 1.3); a2.set_ylim(-1.25, 1.35)
+    a2.annotate('', (0.75, 0.95), (0.95, 0.65), arrowprops=dict(arrowstyle='->', color=RED, connectionstyle='arc3,rad=0.3', lw=1.5))
+    a2.text(0.98, 0.9, 'Ω', color=RED, fontsize=12)
+    a2.text(0, -1.22, 'n_v = 2Ω/κ, κ = h/m₄: 2000 vortices per cm² at 1 rad/s, spacing 0.24 mm', ha='center', fontsize=7.5)
+    a2.set_title('rotating bucket: a lattice of quantized vortices', fontsize=9)
+    f.tight_layout()
+    save('SHE-2-spectrum')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
