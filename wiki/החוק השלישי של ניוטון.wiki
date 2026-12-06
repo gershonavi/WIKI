@@ -76,7 +76,11 @@
 * [[שימור התנע]]
 
 == אימות פורמלי ==
-LEANLINK
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/NewtonThirdLaw.lean NewtonThirdLaw.lean]:
+* מהחוק השלישי נובע שימור התנע של שני גופים.
+* הקפיצה: כוח שקול של <math>0.5mg</math>, ותאוצת כדור הארץ בין <math>1.14\times10^{-22}</math> ל-<math>1.15\times10^{-22}</math> מ'/ש².
+* מרכז המסה של השמש וכדור הארץ: בין 449 ל-450 ק"מ ממרכז השמש; מהירויות התגובה של השמש: 8.9–9.0 ס"מ/ש (כדור הארץ) ו-12.4–12.5 מ'/ש (צדק).
+* הערך הניסיוני הוא אקסיומה עם פס שגיאה: <math>S=0\pm4\times10^{-12}</math> (מדידת לייזר לירח). החוק השלישי (<math>S=0</math>) בתוך הפס, והפרה ברמה של <math>10^{-10}</math> נשללת.
 
 == לקריאה נוספת ==
 * R. P. Feynman, R. B. Leighton, M. Sands, ''The Feynman Lectures on Physics'', Volume 1, Addison Wesley Longman, 1970.

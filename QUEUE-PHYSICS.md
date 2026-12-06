@@ -303,7 +303,7 @@
 - [x] Rapidity
 - [x] Ray (optics)
 - [x] Rayleigh problem
-- [ ] Reaction (physics)
+- [x] Reaction (physics)
 - [ ] Recombination (cosmology)
 - [ ] Recrystallization (chemistry)
 - [ ] Relative velocity

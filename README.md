@@ -1234,7 +1234,7 @@ DNA, ביטוי גנים, אנזימי הגבלה, שיבוט, PCR ו-qPCR, West
 ### [מכניקה קלאסית](categories/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%94%20%D7%A7%D7%9C%D7%90%D7%A1%D7%99%D7%AA.md)
 
 * [אנרגיה כבידתית](pages/%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94%20%D7%9B%D7%91%D7%99%D7%93%D7%AA%D7%99%D7%AA.md) – Gravitational energy
-* [החוק השלישי של ניוטון](pages/%D7%94%D7%97%D7%95%D7%A7%20%D7%94%D7%A9%D7%9C%D7%99%D7%A9%D7%99%20%D7%A9%D7%9C%20%D7%A0%D7%99%D7%95%D7%98%D7%95%D7%9F.md)
+* [החוק השלישי של ניוטון](pages/%D7%94%D7%97%D7%95%D7%A7%20%D7%94%D7%A9%D7%9C%D7%99%D7%A9%D7%99%20%D7%A9%D7%9C%20%D7%A0%D7%99%D7%95%D7%98%D7%95%D7%9F.md) – Reaction (physics)
 * [העתק זוויתי](pages/%D7%94%D7%A2%D7%AA%D7%A7%20%D7%96%D7%95%D7%95%D7%99%D7%AA%D7%99.md) – Angular displacement
 * [התנגשות (מכניקה)](pages/%D7%94%D7%AA%D7%A0%D7%92%D7%A9%D7%95%D7%AA%20%28%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%94%29.md) – Impact (mechanics)
 * [טיסה](pages/%D7%98%D7%99%D7%A1%D7%94.md) – Flight
