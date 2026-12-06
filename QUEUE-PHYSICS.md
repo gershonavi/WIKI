@@ -343,7 +343,7 @@
 - [x] Specific heat capacity
 - [x] Spectral line
 - [x] Spin 1/2
-- [ ] Spin–orbit interaction
+- [x] Spin–orbit interaction
 - [ ] Spinor
 - [ ] Spinthariscope
 - [ ] Stochastic cooling
