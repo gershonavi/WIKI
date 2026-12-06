@@ -19199,6 +19199,67 @@ def rsf_moon():
     save('RSF-2-moon')
 
 
+@fig('RTT-1-leibniz')
+def rtt_leibniz():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    t, dt = 1.0, 0.15
+    x = np.linspace(0, 2.6, 300)
+    a1.plot(x, x * t, color=BLUE, lw=2, label='f(x, t) = x t')
+    a1.plot(x, x * (t + dt), color=ORANGE, lw=2, ls='--', label='f(x, t + dt)')
+    xx = np.linspace(t, 2 * t, 100)
+    a1.fill_between(xx, 0, xx * t, color=BLUE, alpha=0.15)
+    a1.fill_between(xx, xx * t, xx * (t + dt), color=GREEN, alpha=0.35, label='∫ ∂f/∂t dx · dt')
+    xb = np.linspace(2 * t, 2 * (t + dt), 30)
+    a1.fill_between(xb, 0, xb * (t + dt), color=RED, alpha=0.35, label="b′ f(b) dt  (gained)")
+    xa = np.linspace(t, t + dt, 30)
+    a1.fill_between(xa, 0, xa * t, color=GREY, alpha=0.5, label="a′ f(a) dt  (lost)")
+    a1.axvline(t, color=GREY, lw=0.6); a1.axvline(2 * t, color=GREY, lw=0.6)
+    a1.text(t - 0.05, -0.25, 'a = t', fontsize=8, ha='right'); a1.text(2 * t + 0.02, -0.25, 'b = 2t', fontsize=8)
+    a1.set_xlim(0, 2.6); a1.set_ylim(-0.4, 3.2); a1.set_xlabel('x'); a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_title('Leibniz rule: three ways the integral changes', fontsize=9)
+    th = np.linspace(0, 2 * np.pi, 300)
+    r0 = 1 + 0.15 * np.cos(3 * th); r1 = 1.15 + 0.2 * np.cos(3 * th + 0.3)
+    a2.fill(r0 * np.cos(th), r0 * np.sin(th), color=BLUE, alpha=0.15)
+    a2.plot(r0 * np.cos(th), r0 * np.sin(th), color=BLUE, lw=2, label='Ω(t)')
+    a2.plot(r1 * np.cos(th), r1 * np.sin(th), color=ORANGE, lw=2, ls='--', label='Ω(t + dt)')
+    for t0 in np.linspace(0, 2 * np.pi, 13)[:-1]:
+        i = int(t0 / (2 * np.pi) * 299)
+        p0 = np.array([r0[i] * np.cos(th[i]), r0[i] * np.sin(th[i])]); p1 = np.array([r1[i] * np.cos(th[i]), r1[i] * np.sin(th[i])])
+        a2.add_patch(FancyArrowPatch(p0, p0 + 1.6 * (p1 - p0), arrowstyle='->', mutation_scale=9, color=RED))
+    a2.text(0, 0, '∫ ∂f/∂t dV', ha='center', fontsize=9, color=BLUE)
+    a2.text(0.75, 1.25, 'v_b · n dA', color=RED, fontsize=9)
+    a2.set_aspect('equal'); a2.axis('off'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('3D: the boundary sweeps volume v_b·n dA per unit time', fontsize=9)
+    f.tight_layout()
+    save('RTT-1-leibniz')
+
+
+@fig('RTT-2-tank')
+def rtt_tank():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    A = 1.0; a = np.pi * 0.005 ** 2; g = 9.81; h0 = 1.0
+    for C, col, lab in [(1.0, GREY, 'ideal jet, C = 1'), (0.61, BLUE, 'C = 0.61 (vena contracta)')]:
+        T = A / (C * a) * np.sqrt(2 * h0 / g)
+        t = np.linspace(0, T, 200)
+        a1.plot(t / 3600, (np.sqrt(h0) - C * a / A * np.sqrt(g / 2) * t) ** 2, color=col, lw=2, label='%s: %.1f h' % (lab, T / 3600))
+    a1.set_xlabel('time (h)'); a1.set_ylabel('water depth h (m)'); a1.legend(fontsize=8)
+    a1.set_title('A dh/dt = −C a √(2gh): tank 1 m², hole 1 cm', fontsize=9)
+    a2.add_patch(Rectangle((0, 0), 2, 3, fill=False, ec=INK, lw=2))
+    a2.add_patch(Rectangle((0, 0), 2, 2.2, fc=BLUE, alpha=0.25, ec='none'))
+    a2.plot([0, 2], [2.2, 2.2], color=BLUE)
+    a2.plot([-0.15, 2.15, 2.15, -0.15, -0.15], [-0.15, -0.15, 2.35, 2.35, -0.15], color=RED, ls='--', lw=1)
+    a2.text(2.25, 1.2, 'control\nvolume', color=RED, fontsize=8)
+    yy = np.linspace(0, -1.6, 50); xx = 1.0 + 0.12 * np.sqrt(-yy + 0.02) * 0
+    a2.plot(1.0 - 0.06 + 0 * yy, yy, color=BLUE, lw=1); a2.plot(1.0 + 0.06 + 0 * yy, yy, color=BLUE, lw=1)
+    a2.annotate('', xy=(1.0, -1.5), xytext=(1.0, -0.2), arrowprops=dict(arrowstyle='->', color=BLUE))
+    a2.text(1.15, -0.9, 'v = √(2gh)\nthrough C·a', fontsize=8, color=BLUE)
+    a2.annotate('', xy=(2.5, 2.2), xytext=(2.5, 0), arrowprops=dict(arrowstyle='<->', color=GREY)); a2.text(2.6, 1.0, 'h', fontsize=9)
+    a2.set_xlim(-0.5, 3.4); a2.set_ylim(-1.8, 3.3); a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('mass balance on a control volume', fontsize=9)
+    f.tight_layout()
+    save('RTT-2-tank')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
