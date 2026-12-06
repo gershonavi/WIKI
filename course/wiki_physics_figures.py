@@ -22187,6 +22187,242 @@ def tdr_lame():
     save('TDR-2-lame')
 
 
+@fig('TFL-1-gamma')
+def tfl_gamma():
+    from scipy.stats import gamma as gdist, norm
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    x = np.linspace(0.001, 3, 600)
+    for m, col in [(1, GREY), (3, ORANGE), (10, GREEN), (100, BLUE)]:
+        a1.plot(x, gdist.pdf(x, m, scale=1 / m), color=col, lw=2, label='m = %d' % m)
+        if m >= 10:
+            a1.plot(x, norm.pdf(x, 1, 1 / np.sqrt(m)), color=col, ls=':', lw=1.3)
+    a1.set_ylim(0, 4.3); a1.set_xlabel('E / ⟨E⟩'); a1.set_ylabel('probability density')
+    a1.legend(fontsize=8); a1.set_title('canonical energy distribution (gamma), dotted: Gaussian', fontsize=9)
+    m = np.logspace(0, 24, 100)
+    a2.loglog(m, 1 / np.sqrt(m), color=BLUE, lw=2)
+    for mm, lab in [(1.5, 'one atom'), (1.5e3, '1000 atoms'), (1.5 * 6.022e23, '1 mol gas')]:
+        a2.plot(mm, 1 / np.sqrt(mm), 'o', color=RED)
+        a2.annotate(lab + ': %.1e' % (1 / np.sqrt(mm)), (mm, 1 / np.sqrt(mm)), (6, 6), textcoords='offset points', fontsize=8)
+    a2.set_xlabel('m (number of quadratic terms / 2)'); a2.set_ylabel('ΔE / ⟨E⟩')
+    a2.set_title('relative energy fluctuation = 1/√m', fontsize=9)
+    f.tight_layout()
+    save('TFL-1-gamma')
+
+
+@fig('TFL-2-noise')
+def tfl_noise():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12, 3.8), gridspec_kw=dict(width_ratios=[2, 1, 2]))
+    rng = np.random.default_rng(3)
+    kB, T, k = 1.380649e-23, 300.0, 0.1
+    w0, Q = 2 * np.pi * 1.0, 20.0
+    dt, n = 0.002, 200000
+    s2 = kB * T / k
+    x, v = 0.0, 0.0; xs = np.empty(n)
+    g = w0 / Q
+    for i in range(n):
+        v += (-w0 ** 2 * x - g * v) * dt + np.sqrt(2 * g * w0 ** 2 * s2 * dt) * rng.standard_normal()
+        x += v * dt; xs[i] = x
+    t = np.arange(n) * dt
+    a1.plot(t[:15000], xs[:15000] * 1e12, color=BLUE, lw=0.6)
+    a1.set_xlabel('time (in units of the period)'); a1.set_ylabel('x (pm)')
+    a1.set_title('Brownian motion of a cantilever, k = 0.1 N/m, 300 K', fontsize=9)
+    sd = np.sqrt(s2) * 1e12
+    a2.hist(xs[5000:] * 1e12, bins=60, orientation='horizontal', density=True, color=BLUE, alpha=0.5)
+    yy = np.linspace(-4 * sd, 4 * sd, 200)
+    a2.plot(np.exp(-yy ** 2 / 2 / sd ** 2) / np.sqrt(2 * np.pi) / sd, yy, color=RED, lw=2)
+    a2.set_title('x_rms = √(kT/k) = %.0f pm' % sd, fontsize=9); a2.set_xticks([])
+    h = 6.62607015e-34
+    fr = np.logspace(6, 14.5, 400)
+    for TT, col in [(300, RED), (4.2, BLUE), (0.02, GREEN)]:
+        q = h * fr / (kB * TT)
+        S = 4 * kB * TT * q / np.expm1(q)
+        a3.loglog(fr, S / (4 * kB * 300), color=col, lw=2, label='T = %g K' % TT)
+        a3.axvline(kB * TT / h, color=col, ls=':', lw=1)
+    a3.set_ylim(1e-6, 2); a3.set_xlabel('frequency (Hz)'); a3.set_ylabel('S_V / (4 k·300 K·R)')
+    a3.legend(fontsize=8); a3.set_title('Johnson noise: flat up to f ≈ kT/h', fontsize=9)
+    f.tight_layout()
+    save('TFL-2-noise')
+
+
+# ===================================================================== Terahertz metamaterial (מטא-חומר בתחום הטרה-הרץ)
+@fig('THZ-1-gap')
+def thz_gap():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.0), gridspec_kw={'width_ratios': [1.5, 1]})
+    a1.set_xscale('log'); a1.set_xlim(1e9, 1e15); a1.set_ylim(0, 4.2)
+    a1.add_patch(Rectangle((1e11, 0), 1e13 - 1e11, 4.2, fc=ORANGE, alpha=0.15, ec='none'))
+    a1.text(1e12, 3.9, 'THz band 0.1–10 THz', ha='center', fontsize=9, color=ORANGE)
+    a1.barh(3.0, 3e11 - 1e9, left=1e9, height=0.5, color=BLUE, alpha=0.7)
+    a1.text(1.3e9, 3.0, 'electronics (transistors, multipliers)', va='center', fontsize=8, color='white')
+    a1.barh(2.2, 1e15 - 3e12, left=3e12, height=0.5, color=RED, alpha=0.7)
+    a1.text(4e12, 2.2, 'photonics (lasers, IR/visible)', va='center', fontsize=8, color='white')
+    a1.axvline(6.25e12, color=GREY, ls='--', lw=1)
+    a1.text(6.8e12, 1.4, 'hf = k_BT\nat 300 K\n(6.2 THz)', fontsize=8, color=GREY)
+    for fr, lab in [(1e11, '3 mm'), (1e12, '300 μm\n4.1 meV, 48 K'), (1e13, '30 μm')]:
+        a1.plot([fr], [0.6], 'v', color=INK); a1.text(fr, 0.15, lab, ha='center', fontsize=7.5)
+    a1.set_yticks([]); a1.set_xlabel('frequency (Hz)')
+    a1.spines['left'].set_visible(False)
+    a1.set_title('the "terahertz gap" between electronics and photonics', fontsize=10)
+    # split-ring resonator, Yen et al. 2004 sample D1 (units μm)
+    a2.set_aspect('equal'); a2.axis('off')
+    def ring(L, W, gap, side):
+        x0 = -L / 2
+        pts = []
+        # draw as four bars with a gap on one side
+        a2.add_patch(Rectangle((x0, x0), L, W, fc='#c47a2c', ec='none'))
+        a2.add_patch(Rectangle((x0, -x0 - W), L, W, fc='#c47a2c', ec='none'))
+        a2.add_patch(Rectangle((x0, x0), W, L, fc='#c47a2c', ec='none'))
+        a2.add_patch(Rectangle((-x0 - W, x0), W, L, fc='#c47a2c', ec='none'))
+        gx = 0 if side == 'top' else 0
+        a2.add_patch(Rectangle((-gap / 2, (-x0 - W) if side == 'top' else x0), gap, W, fc='white', ec='none'))
+    ring(26, 4, 2, 'top'); ring(26 - 2 * 4 - 2 * 2, 4, 2, 'bottom')
+    a2.add_patch(Rectangle((-18, -18), 36, 36, fill=False, ec=GREY, ls=':'))
+    a2.annotate('', (13, -16), (-13, -16), arrowprops=dict(arrowstyle='<->', color=INK)); a2.text(0, -17.8, 'L = 26 μm', ha='center', va='top', fontsize=8)
+    a2.text(0, 14.5, 'split 2 μm', ha='center', fontsize=8)
+    a2.text(19, 10, 'unit cell\n36 μm', fontsize=8, color=GREY)
+    a2.text(19, -4, 'W = 4 μm\nG = 2 μm\nCu 3 μm thick\non quartz', fontsize=8)
+    arrow(a2, (-24, 0), (-24, 10), c=BLUE); a2.text(-26, 12, 'H ⊥ plane\ninduces ring current', fontsize=7.5, color=BLUE, ha='center')
+    a2.set_xlim(-32, 34); a2.set_ylim(-22, 20)
+    a2.set_title('split-ring resonator (sample D1, 2004)', fontsize=10)
+    f.tight_layout()
+    save('THZ-1-gap')
+
+
+@fig('THZ-2-response')
+def thz_response():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    fr = np.linspace(0.3, 3.0, 2000)
+    f0, F, g = 1.25, 0.3, 0.03
+    mu = 1 - F * fr ** 2 / (fr ** 2 - f0 ** 2 + 1j * g * fr)
+    a1.plot(fr, mu.real, color=BLUE, lw=2, label='Re μ (split rings, F = 0.3)')
+    a1.plot(fr, mu.imag, color=BLUE, lw=1.2, ls='--', label='Im μ')
+    fp, gw = 1.97, 0.02
+    eps = 1 - fp ** 2 / (fr ** 2 + 1j * gw * fr)
+    a1.plot(fr, eps.real, color=RED, lw=2, label='Re ε (wires, f_p = 1.97 THz)')
+    neg = (mu.real < 0) & (eps.real < 0)
+    a1.fill_between(fr, -6, 6, where=neg, color=GREEN, alpha=0.18, label='both negative: n < 0')
+    a1.axhline(0, color=GREY, lw=0.7)
+    a1.axvline(f0, color=GREY, ls=':'); a1.axvline(f0 / np.sqrt(1 - F), color=GREY, ls=':')
+    a1.set_ylim(-6, 6); a1.set_xlim(0.3, 3.0)
+    a1.set_xlabel('frequency (THz)'); a1.set_ylabel('relative ε, μ')
+    a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('Lorentz magnetism + Drude wires', fontsize=10)
+    n = np.sqrt(eps * mu + 0j)
+    n = np.where(n.imag < 0, -n, n)       # passive branch: Im n ≥ 0
+    a2.plot(fr, n.real, color=GREEN, lw=2, label='Re n')
+    a2.plot(fr, n.imag, color=GREEN, lw=1.2, ls='--', label='Im n (loss)')
+    a2.axhline(0, color=GREY, lw=0.7)
+    a2.set_xlim(0.3, 3.0); a2.set_ylim(-4, 4)
+    a2.set_xlabel('frequency (THz)'); a2.set_ylabel('refractive index')
+    a2.legend(fontsize=8); a2.set_title('n = √(εμ) on the passive branch', fontsize=10)
+    f.tight_layout()
+    save('THZ-2-response')
+
+
+@fig('THZ-3-active')
+def thz_active():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    fr = np.linspace(0.3, 1.2, 1500)
+    w = 2 * np.pi * fr * 1e12
+    w0 = 2 * np.pi * 0.72e12
+    Lr = 1.0; Cr = 1 / (w0 ** 2 * Lr); Rr = 0.12 * w0 * Lr
+    nsub = 3.6
+    for gs, col, lab in [(0.0, BLUE, 'insulating gap'), (0.3, GREEN, 'gap conductance G = 0.3 ω₀C'), (1.0, ORANGE, 'G = ω₀C'), (5.0, RED, 'G = 5 ω₀C (gap shorted)')]:
+        G = gs * w0 * Cr
+        Z0Y = 1.2 * w0 * Lr / (Rr + 1j * w * Lr + 1 / (1j * w * Cr + G))   # normalised shunt admittance of the ring layer
+        t = 2 / (1 + nsub + Z0Y)
+        tr = np.abs(t) ** 2 / np.abs(2 / (1 + nsub)) ** 2
+        a1.plot(fr, tr, color=col, lw=2, label=lab)
+    a1.set_xlabel('frequency (THz)'); a1.set_ylabel('|t|² relative to bare substrate')
+    a1.set_ylim(0, 1.05); a1.legend(fontsize=8, loc='lower right')
+    a1.set_title('switching the resonance: free carriers in the split gap', fontsize=10)
+    Ls = np.linspace(20, 40, 50)
+    a2.plot(Ls, 1.25 * 26 / Ls, color=BLUE, lw=2, label='f₀ ∝ 1/L, calibrated on D1')
+    a2.plot([26], [1.25], 'o', color=RED, ms=8, label='D1: measured 1.25 THz')
+    a2.errorbar([32, 36], [0.9, 0.9], yerr=[0.1, 0.1], fmt='s', color=GREEN, capsize=4, label='D2, D3: "between 0.8 and 1.0 THz"')
+    a2.set_xlabel('outer ring size L (μm)'); a2.set_ylabel('magnetic resonance f₀ (THz)')
+    a2.legend(fontsize=8); a2.set_title('scaling of the split-ring resonance (2004 data)', fontsize=10)
+    f.tight_layout()
+    save('THZ-3-active')
+
+
+# ===================================================================== Test particle (חלקיק בוחן)
+@fig('TPA-1-limit')
+def tpa_limit():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    k_ = 8.9875517862e9; Q = 1e-8; R = 0.05; r = 0.1
+    q = np.linspace(-10e-9, 10e-9, 200)
+    Fq = k_ * (Q / r ** 2 + q * (R / r ** 3 - R * r / (r ** 2 - R ** 2) ** 2))
+    a1.plot(q * 1e9, Fq, color=BLUE, lw=2, label='F/q measured with test charge q')
+    a1.axhline(k_ * Q / r ** 2, color=RED, ls='--', lw=1.5, label='true field kQ/r² = 8988 V/m')
+    a1.plot([0], [k_ * Q / r ** 2], 'o', color=RED)
+    a1.set_xlabel('test charge q (nC)'); a1.set_ylabel('F/q (V/m)')
+    a1.legend(fontsize=8, loc='lower left')
+    a1.set_title('charged conducting sphere (Q = 10 nC, R = 5 cm), r = 10 cm', fontsize=9.5)
+    a1.text(-9.5, 9300, 'image charges make F/q depend on q;\nthe field is the limit q → 0', fontsize=8)
+    # right: two-body orbits about the barycentre
+    t = np.linspace(0, 2 * np.pi, 400)
+    a2.set_aspect('equal')
+    for qq, col, lab in [(0.0, GREY, 'test particle (m/M → 0)'), (0.0123, BLUE, 'Earth–Moon, m/M = 0.0123'), (0.3, RED, 'm/M = 0.3')]:
+        rm = 1 / (1 + qq); rM = qq / (1 + qq)
+        a2.plot(rm * np.cos(t), rm * np.sin(t), color=col, lw=1.8, label=lab)
+        if qq > 0:
+            a2.plot(rM * np.cos(t + np.pi), rM * np.sin(t + np.pi), color=col, lw=1.2, ls='--')
+    a2.plot([0], [0], '+', color=INK, ms=10); a2.text(0.04, -0.1, 'barycentre', fontsize=8)
+    a2.set_xlim(-1.25, 1.25); a2.set_ylim(-1.25, 1.25)
+    a2.legend(fontsize=7.5, loc='upper center', bbox_to_anchor=(0.5, -0.02), ncol=1); a2.axis('off')
+    a2.set_title('both bodies orbit the centre of mass\n(dashed: the heavy body, separation = 1)', fontsize=9.5)
+    f.tight_layout()
+    save('TPA-1-limit')
+
+
+@fig('TPA-2-schwarzschild')
+def tpa_schwarzschild():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    r = np.linspace(2.05, 40, 2000)
+    for L2, col in [(10, GREY), (12, RED), (14, BLUE), (16, GREEN)]:
+        V = (1 - 2 / r) * (1 + L2 / r ** 2)
+        a1.plot(r, V, color=col, lw=2, label='L² = %d (GM/c)²' % L2)
+    a1.axvline(6, color=RED, ls=':', lw=1); a1.text(6.3, 1.08, 'ISCO, r = 6GM/c²', fontsize=8, color=RED)
+    a1.axvline(3, color=GREY, ls=':', lw=1); a1.text(3.2, 1.06, 'photon\nsphere', fontsize=8, color=GREY)
+    a1.set_xlim(2, 40); a1.set_ylim(0.8, 1.12)
+    a1.set_xlabel('r (units of GM/c²)'); a1.set_ylabel('effective potential (1−2M/r)(1+L²/r²)')
+    a1.legend(fontsize=8, loc='lower right')
+    a1.set_title('test particle around a Schwarzschild mass', fontsize=10)
+    # precessing orbit (exaggerated): u = (1 + e cos(k φ))/p with k < 1
+    phi = np.linspace(0, 12 * np.pi, 6000)
+    e, p, kk = 0.5, 1.0, 0.93
+    rr = p / (1 + e * np.cos(kk * phi))
+    a2.plot(rr * np.cos(phi), rr * np.sin(phi), color=BLUE, lw=1.0)
+    a2.plot([0], [0], 'o', color=ORANGE, ms=10)
+    for j in range(6):
+        ph = 2 * np.pi * j / kk
+        rp = p / (1 + e)
+        a2.plot(rp * np.cos(ph), rp * np.sin(ph), 'o', color=RED, ms=4)
+    a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('perihelion advance (exaggerated ×10⁶ for Mercury)\nΔφ = 6πGM / [c²a(1−e²)] per orbit', fontsize=9.5)
+    f.tight_layout()
+    save('TPA-2-schwarzschild')
+
+
+@fig('TPA-3-tides')
+def tpa_tides():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    X, Y = np.meshgrid(np.linspace(-1, 1, 13), np.linspace(-1, 1, 13))
+    a1.quiver(X, Y, 2 * X, -Y, color=BLUE, scale=30)
+    a1.add_patch(Circle((0, 0), 0.5, fill=False, ec=GREY, ls='--'))
+    a1.annotate('', (1.55, 0), (1.25, 0), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2))
+    a1.text(1.25, 0.12, 'to the\nattracting\nmass', fontsize=8, color=ORANGE)
+    a1.set_aspect('equal'); a1.set_xlim(-1.15, 1.7); a1.set_ylim(-1.15, 1.15); a1.axis('off')
+    a1.set_title('tidal acceleration relative to the cloud centre:\n(2x, −y, −z)·GM/r³', fontsize=9.5)
+    t = np.linspace(0, 2 * np.pi, 200)
+    for s, col in [(0, GREY), (0.15, GREEN), (0.3, BLUE), (0.45, RED)]:
+        a2.plot((1 + 2 * s) * np.cos(t), (1 - s) * np.sin(t), color=col, lw=2, label='τ = %.2f' % s)
+    a2.set_aspect('equal'); a2.axis('off'); a2.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, 0.0), ncol=4, title='stretch parameter')
+    a2.set_title('a ring of free test particles released from rest\nis stretched along, squeezed across the line', fontsize=9.5)
+    f.tight_layout()
+    save('TPA-3-tides')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

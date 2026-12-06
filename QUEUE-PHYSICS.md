@@ -365,7 +365,7 @@
 - [ ] Test particle
 - [ ] Thermal energy storage
 - [ ] Thermal equilibrium
-- [ ] Thermal fluctuations
+- [x] Thermal fluctuations
 - [ ] Thermal mass
 - [ ] Thermodynamic cycle
 - [ ] Thermodynamic equations
