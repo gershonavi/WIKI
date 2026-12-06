@@ -294,8 +294,8 @@
 - [x] Quantum logic
 - [x] Quantum nonlocality
 - [x] Quantum potential
-- [ ] Quantum spin Hall effect
-- [ ] Quark model
+- [x] Quantum spin Hall effect
+- [x] Quark model
 - [ ] Radiance
 - [ ] Radio frequency
 - [ ] Radioactive decay

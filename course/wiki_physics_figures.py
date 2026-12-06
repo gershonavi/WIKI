@@ -18363,6 +18363,99 @@ def qpt_hydrogen():
     save('QPT-2-hydrogen')
 
 
+
+@fig('QSH-1-edges')
+def qsh_edges():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.4))
+    for a, title, helical in [(a1, 'quantum Hall (B field): one chiral channel per edge', False),
+                              (a2, 'quantum spin Hall (B = 0): two counter-propagating spins per edge', True)]:
+        a.add_patch(Rectangle((0, 0), 6, 2.4, fc='#eef3fb', ec=INK, lw=1.2))
+        a.text(3, 1.2, 'insulating bulk', ha='center', va='center', fontsize=9, color=GREY)
+        a.annotate('', (5.6, 2.2), (0.4, 2.2), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+        a.annotate('', (0.4, 0.2), (5.6, 0.2), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+        if helical:
+            a.annotate('', (0.4, 1.95), (5.6, 1.95), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+            a.annotate('', (5.6, 0.45), (0.4, 0.45), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+            a.text(6.15, 2.2, 'spin ↑', color=RED, fontsize=8, va='center'); a.text(6.15, 1.92, 'spin ↓', color=BLUE, fontsize=8, va='center')
+            a.text(3, -0.45, 'G = 2e²/h (two-terminal), charge Hall = 0', ha='center', fontsize=8.5)
+        else:
+            a.text(3, -0.45, 'σ_xy = e²/h', ha='center', fontsize=8.5)
+        a.set_xlim(-0.3, 7.2); a.set_ylim(-0.8, 2.7); a.axis('off'); a.set_title(title, fontsize=9)
+    f.tight_layout()
+    save('QSH-1-edges')
+
+
+@fig('QSH-2-bhz')
+def qsh_bhz():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(10.0, 3.6))
+    k = np.linspace(-0.06, 0.06, 400)  # 1/Å
+    A, B = 3.65, -68.6
+    for a, M, title in [(a1, 0.010, 'thin well (M > 0 here): normal'), (a2, -0.010, 'thick well (M < 0): inverted')]:
+        Mk = M - B * k ** 2
+        E = np.sqrt((A * k) ** 2 + Mk ** 2)
+        a.fill_between(k, E, 0.08, color=BLUE, alpha=0.25); a.fill_between(k, -0.08, -E, color=RED, alpha=0.25)
+        a.plot(k, E, color=BLUE); a.plot(k, -E, color=RED)
+        if M < 0:
+            a.plot(k, A * k, color=INK, lw=2, label='edge, spin ↑'); a.plot(k, -A * k, color=INK, lw=2, ls='--', label='edge, spin ↓')
+            a.legend(fontsize=7, loc='lower right')
+        a.set_ylim(-0.06, 0.06); a.set_xlabel('k (Å⁻¹)'); a.set_ylabel('E (eV)')
+        a.set_title(title, fontsize=9)
+    d = [5.5, 7.3, 7.3]; G = [0.0, 2.0, 0.3]
+    a3.bar(['5.5 nm\n(normal)', '7.3 nm\nL = 1 µm', '7.3 nm\nL = 20 µm'], G, color=[GREY, GREEN, ORANGE])
+    a3.axhline(2, color=INK, ls='--', lw=1); a3.text(2.45, 2.05, '2e²/h', fontsize=8, ha='right')
+    a3.set_ylabel('G (units of e²/h), schematic'); a3.set_ylim(0, 2.5)
+    a3.set_title('König et al. 2007 (schematic)', fontsize=9)
+    f.tight_layout()
+    save('QSH-2-bhz')
+
+
+
+@fig('QRK-1-multiplets')
+def qrk_multiplets():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(10.4, 3.9))
+    def pts(a, items, title):
+        for (x, y, lab, col) in items:
+            a.plot([x], [y], 'o', ms=20, color=col, alpha=0.25)
+            a.text(x, y, lab, ha='center', va='center', fontsize=9)
+        a.set_xlabel('isospin I₃'); a.set_ylabel('strangeness S'); a.set_title(title, fontsize=9)
+        a.set_xlim(-2, 2); a.grid(alpha=0.3)
+    mes = [(-0.5, 1, 'K⁰', BLUE), (0.5, 1, 'K⁺', BLUE), (-1, 0, 'π⁻', BLUE), (1, 0, 'π⁺', BLUE), (0, 0.12, 'π⁰', BLUE), (0, -0.12, 'η', BLUE),
+           (-0.5, -1, 'K⁻', BLUE), (0.5, -1, 'K̄⁰', BLUE), (0.55, 0.05, "η′", RED)]
+    pts(a1, mes, 'pseudoscalar mesons: 3 ⊗ 3̄ = 8 ⊕ 1'); a1.set_ylim(-1.6, 1.6)
+    bar = [(-0.5, 0, 'n', GREEN), (0.5, 0, 'p', GREEN), (-1, -1, 'Σ⁻', GREEN), (1, -1, 'Σ⁺', GREEN), (0, -0.88, 'Σ⁰', GREEN), (0, -1.12, 'Λ', GREEN),
+           (-0.5, -2, 'Ξ⁻', GREEN), (0.5, -2, 'Ξ⁰', GREEN)]
+    pts(a2, bar, 'baryon octet, J = 1/2'); a2.set_ylim(-2.6, 0.6)
+    dec = [(-1.5, 0, 'Δ⁻', ORANGE), (-0.5, 0, 'Δ⁰', ORANGE), (0.5, 0, 'Δ⁺', ORANGE), (1.5, 0, 'Δ⁺⁺', ORANGE),
+           (-1, -1, 'Σ*⁻', ORANGE), (0, -1, 'Σ*⁰', ORANGE), (1, -1, 'Σ*⁺', ORANGE), (-0.5, -2, 'Ξ*⁻', ORANGE), (0.5, -2, 'Ξ*⁰', ORANGE), (0, -3, 'Ω⁻', RED)]
+    pts(a3, dec, 'baryon decuplet, J = 3/2 (Ω⁻ predicted 1962)'); a3.set_ylim(-3.6, 0.6)
+    f.tight_layout()
+    save('QRK-1-multiplets')
+
+
+@fig('QRK-2-decuplet')
+def qrk_decuplet():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    S = [0, -1, -2, -3]; m = [1232, 1384.6, 1533.4, 1672.45]
+    a1.plot(S, m, 'o', color=ORANGE, ms=9, label='measured')
+    fit = np.polyfit(S[:3], m[:3], 1)
+    ss = np.linspace(0.2, -3.2, 10)
+    a1.plot(ss, np.polyval(fit, ss), '--', color=GREY, label='equal spacing from Δ, Σ*, Ξ*')
+    a1.plot([-3], [np.polyval(fit, -3)], 's', color=GREY)
+    a1.text(-1.7, 1700, f'equal spacing predicts ≈ {np.polyval(fit, -3):.0f}', fontsize=8, color=GREY); a1.text(-1.7, 1655, 'measured Ω⁻: 1672.5', fontsize=8, color=ORANGE)
+    for s_, m_, lab in zip(S, m, ['Δ', 'Σ*', 'Ξ*', 'Ω⁻']):
+        a1.text(s_ + 0.12, m_ + 15, lab, fontsize=9)
+    a1.set_xlabel('strangeness S'); a1.set_ylabel('mass (MeV)'); a1.invert_xaxis(); a1.legend(fontsize=8, loc='upper left')
+    a1.set_title('decuplet: ~150 MeV per strange quark', fontsize=9)
+    labs = ['(m_N + m_Ξ)/2', '(3m_Λ + m_Σ)/4']
+    vals = [1128.6, 1135.05]
+    a2.bar(labs, vals, color=[BLUE, GREEN]); a2.set_ylim(1100, 1145)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 1, f'{v:.1f}', ha='center', fontsize=9)
+    a2.set_ylabel('MeV'); a2.set_title('Gell-Mann–Okubo for the octet: agree to 0.6 %', fontsize=9)
+    f.tight_layout()
+    save('QRK-2-decuplet')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
