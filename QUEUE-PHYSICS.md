@@ -352,7 +352,7 @@
 - [x] Superconducting magnet
 - [x] Superfluid helium-4
 - [x] Superheated steam
-- [ ] Superheating
+- [x] Superheating
 - [ ] Superlens
 - [ ] Surface plasmon
 - [ ] Surface plasmon polariton
