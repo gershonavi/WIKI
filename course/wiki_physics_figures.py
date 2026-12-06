@@ -24001,6 +24001,196 @@ def vmq_ladder():
     f.tight_layout()
     save('VMQ-3-ladder')
 
+# ===================================================================== Variational principle (עקרון וריאציוני)
+@fig('VPR-1-curves')
+def vpr_curves():
+    from scipy.integrate import quad
+    from scipy.optimize import brentq
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    th = np.linspace(0, np.pi, 300)
+    a1.plot(th - np.sin(th), -(1 - np.cos(th)), color=BLUE, lw=2, label='cycloid: T = π√(a/g) = 1.003 s')
+    a1.plot([0, np.pi], [0, -2], color=RED, lw=2, ls='--', label='straight line: T = √(π²+4)·√(a/g) = 1.189 s')
+    xs = np.linspace(0, np.pi, 300)
+    a1.plot(xs, -2 * np.sqrt(xs / np.pi), color=GREY, lw=1.2, ls=':', label='other curves: slower')
+    a1.plot([0, np.pi], [0, -2], 'o', color=INK)
+    a1.text(-0.1, 0.12, 'A', fontsize=10); a1.text(np.pi - 0.05, -2.3, 'B', fontsize=10)
+    a1.set_aspect('equal'); a1.set_xlabel('x / a'); a1.set_ylabel('y / a'); a1.set_ylim(-2.6, 0.5)
+    a1.set_title('brachistochrone, a = 1 m: drop 2a, span πa', fontsize=10); a1.legend(fontsize=7.5, loc='upper right')
+    a = brentq(lambda a: a * np.sinh(1 / a) - 1.2, 0.1, 10)
+    x = np.linspace(-1, 1, 200)
+    def length(k):
+        return quad(lambda t: np.sqrt(1 + (2 * k * t) ** 2), -1, 1)[0]
+    k = brentq(lambda k: length(k) - 2.4, 0.01, 5)
+    a2.plot(x, a * (np.cosh(x / a) - np.cosh(1 / a)), color=BLUE, lw=2, label='catenary a·cosh(x/a): U = −0.88944')
+    a2.plot(x, k * (x ** 2 - 1), color=ORANGE, lw=2, ls='--', label='parabola, same length: U = −0.88887')
+    a2.set_aspect('equal'); a2.set_xlabel('x (m)'); a2.set_ylabel('y (m)')
+    a2.set_title('hanging chain, span 2 m, length 2.4 m (U per weight per m)', fontsize=9); a2.legend(fontsize=7.5, loc='upper center')
+    a2.set_ylim(-0.75, 0.25)
+    f.tight_layout()
+    save('VPR-1-curves')
+
+
+@fig('VPR-2-fermat')
+def vpr_fermat():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    n1, n2, h1, h2, L = 1.0, 1.333, 1.0, 1.0, 1.0
+    xs = np.linspace(-0.5, 1.5, 400)
+    T = n1 * np.sqrt(h1 ** 2 + xs ** 2) + n2 * np.sqrt(h2 ** 2 + (L - xs) ** 2)
+    a1.plot(xs, T, color=BLUE, lw=2, label='optical path n₁ℓ₁ + n₂ℓ₂')
+    from scipy.optimize import minimize_scalar
+    x0 = minimize_scalar(lambda x: n1 * np.hypot(h1, x) + n2 * np.hypot(h2, L - x), bounds=(0, 1), method='bounded', options={'xatol': 1e-10}).x
+    i = np.argmin(np.abs(xs - x0))
+    s1, s2 = x0 / np.hypot(h1, x0), (L - x0) / np.hypot(h2, L - x0)
+    Tm = n1 * np.hypot(h1, x0) + n2 * np.hypot(h2, L - x0)
+    a1.plot([x0], [Tm], 'o', color=RED)
+    a1.annotate('minimum: sin θ₁ / sin θ₂ = %.3f = n₂/n₁' % (s1 / s2), (x0, Tm), (x0 - 0.4, Tm + 0.35), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('crossing point on the surface x'); a1.set_ylabel('optical path length')
+    a1.set_title("Fermat: light takes the stationary path (air → water)", fontsize=10); a1.legend(fontsize=8)
+    eps = np.linspace(-3, 3, 200)
+    m, Tt = 1.0, 1.0
+    a2.plot(eps, m * eps ** 2 * Tt ** 3 / 6, color=BLUE, lw=2, label='S(ε) − S_true = m ε² T³ / 6')
+    a2.set_xlabel('ε (m/s²): trial path y = y_true + ε t(T − t)'); a2.set_ylabel('extra action (J·s), m = 1 kg, T = 1 s')
+    a2.set_title("Hamilton: the true fall has the least action", fontsize=10); a2.legend(fontsize=8, loc='lower right')
+    ins = a2.inset_axes([0.33, 0.55, 0.32, 0.38])
+    t = np.linspace(0, 1, 100)
+    for e, col in [(0, RED), (2, GREY), (-2, GREY)]:
+        ins.plot(t, -0.5 * 9.81 * t ** 2 + e * t * (1 - t), color=col, lw=1.5 if e == 0 else 1)
+    ins.set_xlabel('t (s)', fontsize=7); ins.set_ylabel('y (m)', fontsize=7); ins.tick_params(labelsize=6)
+    f.tight_layout()
+    save('VPR-2-fermat')
+
+
+@fig('VPR-3-gw')
+def vpr_gw():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Mpc, c = 3.0856775814913673e22, 299792458.0
+    tD = 26 * Mpc / c
+    lag = np.linspace(0, 10, 200)
+    a1.plot(lag, (1.74 - lag) / tD * 1e15, color=BLUE, lw=2)
+    a1.axhspan(-3.0, 0.7, color=GREEN, alpha=0.15, label='allowed: −3×10⁻¹⁵ … +7×10⁻¹⁶')
+    a1.axhline(0, color=RED, ls='--', label='Einstein–Hilbert action: v = c exactly')
+    a1.set_xlabel('assumed intrinsic delay of the gamma-ray burst (s)'); a1.set_ylabel('(v_gw − c)/c  (×10⁻¹⁵)')
+    a1.set_title('GW170817: 1.74 s after 26 Mpc (≥ 85 million years)', fontsize=9.5); a1.legend(fontsize=8, loc='upper right')
+    D = np.logspace(0, 4, 100)
+    for dv, col in [(1e-15, BLUE), (1e-12, ORANGE), (1e-9, RED)]:
+        a2.loglog(D, D * Mpc / c * dv, color=col, lw=2, label='|Δv/c| = %.0e' % dv)
+    a2.axhline(1.74, color=GREY, ls=':'); a2.text(1.2, 2.2, '1.74 s', fontsize=8, color=GREY)
+    a2.axvline(40, color=GREEN, ls=':'); a2.text(48, 3e6, 'NGC 4993 ≈ 40 Mpc', fontsize=8, color=GREEN)
+    a2.set_xlabel('distance (Mpc)'); a2.set_ylabel('arrival-time difference (s)')
+    a2.set_title('why a tiny speed difference would show', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('VPR-3-gw')
+
+
+@fig('VPM-1-mu0')
+def vpm_mu0():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    r = np.linspace(0.05, 2, 300)
+    a1.plot(r, 2e-7 / r * 1e7, color=BLUE, lw=2)
+    a1.plot([1], [2], 'o', color=RED)
+    a1.annotate('1 A, 1 m apart: 2 × 10⁻⁷ N/m\n(the 1948–2019 ampere)', (1, 2), (1.05, 6), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('separation r (m)'); a1.set_ylabel('force per length (10⁻⁷ N/m)')
+    a1.set_ylim(0, 20); a1.set_title('F/L = μ₀I²/(2πr) between parallel wires, I = 1 A', fontsize=9)
+    yrs = [2018, 2022]; vals = [5.44, -1.32]; errs = [1.51, 1.59]
+    a2.errorbar(yrs, vals, yerr=errs, fmt='o', color=BLUE, capsize=5)
+    a2.axhline(0, color=RED, lw=1.5, label='former exact value 4π × 10⁻⁷')
+    for y, v in zip(yrs, vals):
+        a2.annotate('CODATA %d' % y, (y, v), (8, -4), textcoords='offset points', fontsize=8)
+    a2.set_xlim(2016, 2024); a2.set_ylim(-5, 9)
+    a2.set_xlabel('CODATA adjustment'); a2.set_ylabel('(μ₀ / 4π×10⁻⁷ − 1) × 10¹⁰')
+    a2.legend(fontsize=8, loc='upper right'); a2.set_title('μ₀ after 2019: measured through α', fontsize=9)
+    f.tight_layout()
+    save('VPM-1-mu0')
+
+# ===================================================================== Vector (mathematics and physics) (וקטור (מתמטיקה ופיזיקה))
+@fig('VEC-1-ops')
+def vec_ops():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    A, B = np.array([3.0, 0.0]), np.array([0.0, 4.0])
+    kw = dict(angles='xy', scale_units='xy', scale=1, width=0.012)
+    a1.quiver(0, 0, *A, color=BLUE, **kw); a1.quiver(0, 0, *B, color=GREEN, **kw)
+    a1.quiver(0, 0, *(A + B), color=RED, **kw)
+    a1.plot([3, 3], [0, 4], color=GREY, ls=':'); a1.plot([0, 3], [4, 4], color=GREY, ls=':')
+    a1.text(1.4, -0.45, 'F₁ = 3 N (east)', color=BLUE, fontsize=9)
+    a1.text(-0.2, 2.0, 'F₂ = 4 N', color=GREEN, fontsize=9, ha='right')
+    a1.text(1.75, 1.2, '|F₁ + F₂| = 5 N\nat 53.13°', color=RED, fontsize=9)
+    a1.set_xlim(-1.5, 4.5); a1.set_ylim(-1, 4.8); a1.set_aspect('equal'); a1.set_title('addition: parallelogram rule', fontsize=10)
+    a1.set_xlabel('x (N)'); a1.set_ylabel('y (N)')
+    a, b = np.array([3.0, 1.0]), np.array([1.0, 2.5])
+    a2.fill([0, a[0], a[0] + b[0], b[0]], [0, a[1], a[1] + b[1], b[1]], color=ORANGE, alpha=0.18)
+    a2.quiver(0, 0, *a, color=BLUE, **kw); a2.quiver(0, 0, *b, color=GREEN, **kw)
+    proj = a * (a @ b) / (a @ a)
+    a2.plot([b[0], proj[0]], [b[1], proj[1]], color=GREY, ls='--')
+    a2.quiver(0, 0, *proj, color=RED, **kw)
+    a2.text(3.05, 0.75, 'a', color=BLUE, fontsize=11); a2.text(0.7, 2.6, 'b', color=GREEN, fontsize=11)
+    a2.text(1.2, 0.05, 'projection: (a·b/|a|²) a', color=RED, fontsize=8)
+    a2.text(1.9, 2.3, 'area = |a × b| = %.1f' % abs(a[0] * b[1] - a[1] * b[0]), color=ORANGE, fontsize=9)
+    a2.text(0.1, 3.6, 'a·b = %.1f,  |a||b| cos θ' % (a @ b), fontsize=9)
+    a2.set_xlim(-0.5, 4.5); a2.set_ylim(-0.5, 4.2); a2.set_aspect('equal'); a2.set_title('dot product = projection, cross product = area', fontsize=10)
+    f.tight_layout()
+    save('VEC-1-ops')
+
+
+@fig('VEC-2-transform')
+def vec_transform():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    kw = dict(angles='xy', scale_units='xy', scale=1, width=0.012)
+    th = np.radians(30)
+    a1.quiver(0, 0, 1, 0, color=RED, **kw)
+    for ang, col, lab in [(0, GREY, 'x, y'), (th, BLUE, "x′, y′ (rotated 30°)")]:
+        ex, ey = np.array([np.cos(ang), np.sin(ang)]), np.array([-np.sin(ang), np.cos(ang)])
+        a1.plot([-1.3 * ex[0], 1.3 * ex[0]], [-1.3 * ex[1], 1.3 * ex[1]], color=col, lw=1)
+        a1.plot([-1.3 * ey[0], 1.3 * ey[0]], [-1.3 * ey[1], 1.3 * ey[1]], color=col, lw=1)
+    a1.text(1.0, -0.15, 'v', color=RED, fontsize=11)
+    a1.text(0.12, 1.05, "in x, y: v = (1, 0)\nin x′, y′: v = (0.866, −0.500)\nlength 1 in both", fontsize=8.5)
+    a1.text(1.12, 0.7, "x′", color=BLUE); a1.text(-0.75, 1.15, "y′", color=BLUE)
+    a1.set_xlim(-1.4, 1.5); a1.set_ylim(-1.4, 1.5); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('same arrow, different components', fontsize=10)
+    for s, x0, lab in [(1, -1.6, 'original'), (-1, 1.6, 'mirror x → −x')]:
+        r = np.array([0.9 * s, 0.0]); F = np.array([0.0, 0.9])
+        a2.quiver(x0, 0, *r, color=BLUE, **kw); a2.quiver(x0 + r[0], 0, *F, color=GREEN, **kw)
+        tz = r[0] * F[1]
+        a2.add_patch(plt.Circle((x0, 0), 0.18, fill=False, color=RED, lw=2))
+        a2.text(x0, -0.55, '%s\nτ_z = r_x F_y = %+.2f' % (lab, tz), ha='center', fontsize=8.5)
+        a2.text(x0 + r[0] / 2, 0.08, 'r', color=BLUE); a2.text(x0 + r[0] + 0.05, 0.6, 'F', color=GREEN)
+    a2.axvline(0, color=GREY, ls='--')
+    a2.text(0.0, 1.05, 'a polar vector along z would keep its z-component in this mirror;\nthe cross product flips it: τ is a pseudovector', fontsize=8, ha='center')
+    a2.set_xlim(-2.8, 2.8); a2.set_ylim(-1.0, 1.4); a2.set_aspect('equal'); a2.axis('off')
+    a2.text(0.0, 1.35, 'reflection: polar vs axial vectors', fontsize=10, ha='center')
+    f.tight_layout()
+    save('VEC-2-transform')
+
+
+@fig('VEC-3-foucault')
+def vec_foucault():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    kw = dict(angles='xy', scale_units='xy', scale=1, width=0.012)
+    t = np.linspace(0, 2 * np.pi, 200)
+    a1.plot(np.cos(t), np.sin(t), color=GREY)
+    a1.quiver(0, -1.3, 0, 2.6, color=INK, **kw); a1.text(0.05, 1.32, 'Ω (Earth rotation)', fontsize=9)
+    phi = np.radians(40)
+    P = np.array([np.cos(phi), np.sin(phi)])
+    up = P; north = np.array([-np.sin(phi), np.cos(phi)])
+    a1.plot(*P, 'o', color=RED)
+    a1.quiver(*P, *(0.8 * np.sin(phi) * up), color=RED, **kw)
+    a1.quiver(*P, *(0.8 * np.cos(phi) * north), color=BLUE, **kw)
+    a1.text(*(P + 0.62 * up + [0.05, 0]), 'Ω sin φ (vertical):\nturns the swing plane', color=RED, fontsize=8)
+    a1.text(-1.25, 0.85, 'Ω cos φ (horizontal):\nno effect on the swing plane', color=BLUE, fontsize=8)
+    a1.plot([0, P[0]], [0, P[1]], color=GREY, ls=':'); a1.text(0.3, 0.07, 'φ', fontsize=10)
+    a1.set_aspect('equal'); a1.axis('off'); a1.set_xlim(-1.3, 2.2); a1.set_ylim(-1.4, 1.6)
+    a1.set_title('only the vertical component of Ω matters', fontsize=10)
+    lat = np.linspace(0, 90, 200)
+    w = 360 / 23.9344696
+    a2.plot(lat, w * np.sin(np.radians(lat)), color=RED, lw=2, label='Ω·n̂ = Ω sin φ')
+    a2.plot(lat, w * np.cos(np.radians(lat)), color=BLUE, lw=1.5, ls='--', label='Ω cos φ (wrong component)')
+    a2.axhline(w, color=GREY, ls=':', label='|Ω| = 15.04 °/h (ignoring direction)')
+    a2.errorbar([26.9208], [6.8], yerr=[0.3], fmt='o', color=INK, capsize=4, label='Blumenau 2026: 6.8 ± 0.3 °/h')
+    a2.plot([48.846], [w * np.sin(np.radians(48.846))], 's', color=ORANGE, label='Paris 1851: 11.3 °/h (theory)')
+    a2.set_xlabel('latitude φ (degrees)'); a2.set_ylabel('precession of the swing plane (°/h)')
+    a2.set_title('Foucault pendulum: a dot product you can watch', fontsize=10); a2.legend(fontsize=7.5, loc='center right')
+    f.tight_layout()
+    save('VEC-3-foucault')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

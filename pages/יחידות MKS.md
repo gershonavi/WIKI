@@ -79,7 +79,7 @@
 - [רשימת יחידות מטריות](https://he.wikipedia.org/wiki/%D7%A8%D7%A9%D7%99%D7%9E%D7%AA_%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA_%D7%9E%D7%98%D7%A8%D7%99%D7%95%D7%AA)
 - [מערכת מטר-טון-שנייה](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%9E%D7%98%D7%A8-%D7%98%D7%95%D7%9F-%D7%A9%D7%A0%D7%99%D7%99%D7%94) (MTS)
 - [מערכת היחידות הבין-לאומית](https://he.wikipedia.org/wiki/%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA_%D7%94%D7%99%D7%97%D7%99%D7%93%D7%95%D7%AA_%D7%94%D7%91%D7%99%D7%9F-%D7%9C%D7%90%D7%95%D7%9E%D7%99%D7%AA)
-- [פרמאביליות הריק](https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%9E%D7%90%D7%91%D7%99%D7%9C%D7%99%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A7)
+- [פרמאביליות הריק](%D7%A4%D7%A8%D7%9E%D7%90%D7%91%D7%99%D7%9C%D7%99%D7%95%D7%AA%20%D7%94%D7%A8%D7%99%D7%A7.md)
 - [פרמיטיביות הריק](https://he.wikipedia.org/wiki/%D7%A4%D7%A8%D7%9E%D7%99%D7%98%D7%99%D7%91%D7%99%D7%95%D7%AA_%D7%94%D7%A8%D7%99%D7%A7)
 
 ## אימות פורמלי

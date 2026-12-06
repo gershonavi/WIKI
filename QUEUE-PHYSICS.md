@@ -387,7 +387,7 @@
 - [x] Ultraviolet catastrophe
 - [x] Unitary transformation (quantum mechanics)
 - [x] Vacuum energy
-- [ ] Vacuum permeability
+- [x] Vacuum permeability
 - [ ] Vacuum permittivity
 - [ ] Vaporization
 - [ ] Variational method (quantum mechanics)
