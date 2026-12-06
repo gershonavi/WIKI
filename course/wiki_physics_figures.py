@@ -21292,6 +21292,74 @@ def set_gamma():
     save('SET-3-gamma')
 
 
+@fig('SCM-1-solenoid')
+def scm_solenoid():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.4))
+    # field of a finite solenoid from current loops (r-z plane), elliptic integrals
+    from scipy.special import ellipk, ellipe
+    a, L = 1.0, 3.0
+    zs = np.linspace(-L / 2, L / 2, 60)
+    X, Z = np.meshgrid(np.linspace(-2.6, 2.6, 260), np.linspace(-3, 3, 220))
+    R = np.abs(X)
+    Br = np.zeros_like(R); Bz = np.zeros_like(R)
+    for z0 in zs:
+        z = Z - z0
+        k2 = 4 * a * R / ((a + R) ** 2 + z ** 2)
+        K, E = ellipk(k2), ellipe(k2)
+        den = np.sqrt((a + R) ** 2 + z ** 2)
+        Bz += (K + (a * a - R * R - z * z) / ((a - R) ** 2 + z * z) * E) / den
+        Br += z / R * (-K + (a * a + R * R + z * z) / ((a - R) ** 2 + z * z) * E) / den
+    a1.streamplot(X, Z, np.sign(X) * Br, Bz, color=BLUE, density=1.2, linewidth=0.8, arrowsize=0.7)
+    for z0 in zs[::4]:
+        a1.plot([a, -a], [z0, z0], 'o', color=RED, ms=3)
+    a1.annotate('', (1.45, 0), (1.05, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.annotate('', (-1.45, 0), (-1.05, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.text(1.5, 0.15, 'outward\nLorentz\nforce\nB²/2μ₀', color=RED, fontsize=8)
+    a1.set_xlim(-2.6, 2.6); a1.set_ylim(-3, 3); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('solenoid: uniform field inside, hoop force on the winding', fontsize=9)
+    T = np.linspace(0, 20, 300)
+    for Tc, B0, n, lab, col in [(9.2, 14.5, 1.7, 'Nb–Ti', BLUE), (18.0, 30.0, 1.5, 'Nb₃Sn', RED)]:
+        t = np.clip(T / Tc, 0, 1)
+        a2.plot(T, B0 * (1 - t ** n), color=col, lw=2, label=lab + ' (approx. B_c2)')
+    a2.plot([1.9], [8.33], 's', color=GREEN); a2.text(2.2, 8.0, 'LHC dipole\n8.33 T, 1.9 K', fontsize=7.5, color=GREEN)
+    a2.plot([4.2], [3.0], 'o', color=ORANGE); a2.text(4.5, 2.4, 'MRI 3 T, 4.2 K', fontsize=7.5, color=ORANGE)
+    a2.plot([4.2], [11.8], 'D', color=INK); a2.text(4.6, 12.2, 'ITER TF 11.8 T', fontsize=7.5)
+    a2.axvline(4.2, color=GREY, ls=':'); a2.text(4.3, 28, 'liquid He 4.2 K', fontsize=7, color=GREY)
+    a2.set_xlabel('temperature (K)'); a2.set_ylabel('upper critical field (T)'); a2.set_ylim(0, 31)
+    a2.legend(fontsize=8); a2.set_title('stay below the critical surface (and below J_c)', fontsize=9)
+    f.tight_layout()
+    save('SCM-1-solenoid')
+
+
+@fig('SCM-2-decay')
+def scm_decay():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    yr = 3.15576e7
+    t = np.logspace(-1, 13, 600)
+    for tau, lab, col in [(19.6, 'copper winding at 4 K (τ = 20 s)', RED), (101, 'LHC sector dump (τ = 101 s)', ORANGE),
+                          (50 / 1e-9, 'MRI with 1 nΩ joints (τ = 1600 yr)', BLUE), (1e5 * yr, 'File & Mills bound (τ > 10⁵ yr)', GREEN)]:
+        a1.semilogx(t, np.exp(-t / tau), color=col, lw=2, label=lab)
+    for x, s in [(60, 'min'), (86400, 'day'), (yr, 'year'), (1e3 * yr, '1000 yr')]:
+        a1.axvline(x, color=GREY, lw=0.5); a1.text(x * 1.2, 1.03, s, fontsize=7, color=GREY)
+    a1.set_xlabel('time (s)'); a1.set_ylabel('I(t) / I₀'); a1.set_ylim(0, 1.1)
+    a1.legend(fontsize=7, loc='lower left'); a1.set_title('L/R decay: what "zero resistance" buys', fontsize=9)
+    # ramp and quench of a 50 H MRI magnet
+    tt = np.linspace(0, 60, 600)
+    I = np.where(tt < 30, 400 * tt / 30, 400)
+    tq = 45
+    I = np.where(tt > tq, 400 * np.exp(-(tt - tq) / 1.5), I)
+    V = np.gradient(I, tt * 60) * 50
+    a2.plot(tt, I, color=BLUE, lw=2, label='current (A)')
+    ax2 = a2.twinx(); ax2.plot(tt, np.clip(V, -200, 200), color=RED, lw=1.2, label='L dI/dt (V)')
+    ax2.set_ylabel('voltage across coil (V, clipped at ±200)', color=RED)
+    a2.set_xlabel('time (min)'); a2.set_ylabel('current (A)', color=BLUE)
+    a2.text(2, 330, 'ramp 30 min: L dI/dt = 11 V', fontsize=8, color=BLUE)
+    a2.text(46, 300, 'quench:\nkV-scale\nspike', fontsize=8, color=RED)
+    a2.set_title('50 H MRI magnet: slow ramp, persistent mode, quench', fontsize=9)
+    f.tight_layout()
+    save('SCM-2-decay')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

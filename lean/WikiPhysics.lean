@@ -273,6 +273,7 @@ import WikiPhysics.Spinthariscope
 import WikiPhysics.StochasticCooling
 import WikiPhysics.StokesProblem
 import WikiPhysics.StressEnergyTensor
+import WikiPhysics.SuperconductingMagnet
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
