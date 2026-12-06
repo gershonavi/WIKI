@@ -34,17 +34,17 @@ theorem bulk_within_error_bar : (pm 11.0 0.4).mem (Real.sqrt Esq) := by
   obtain ⟨h1, h2⟩ := Esq_value
   constructor
   · show (11.0:ℝ) - 0.4 ≤ Real.sqrt Esq
-    exact Real.le_sqrt_of_sq_le (by nlinarith)
+    exact le_of_lt ((Real.lt_sqrt (by norm_num)).mpr (by nlinarith))
   · show Real.sqrt Esq ≤ (11.0:ℝ) + 0.4
-    exact (Real.sqrt_le' (by norm_num)).mpr (by nlinarith)
+    exact le_of_lt ((Real.sqrt_lt' (by norm_num)).mpr (by nlinarith))
 
 theorem surface_within_error_bar : (pm 7.5 0.4).mem (Real.sqrt (Esq / 2)) := by
   obtain ⟨h1, h2⟩ := Esq_value
   constructor
   · show (7.5:ℝ) - 0.4 ≤ Real.sqrt (Esq / 2)
-    exact Real.le_sqrt_of_sq_le (by nlinarith)
+    exact le_of_lt ((Real.lt_sqrt (by norm_num)).mpr (by nlinarith))
   · show Real.sqrt (Esq / 2) ≤ (7.5:ℝ) + 0.4
-    exact (Real.sqrt_le' (by norm_num)).mpr (by nlinarith)
+    exact le_of_lt ((Real.sqrt_lt' (by norm_num)).mpr (by nlinarith))
 
 theorem sphere_excluded : ¬ (pm 7.5 0.4).mem (Real.sqrt (Esq / 3)) := by
   obtain ⟨h1, h2⟩ := Esq_value
