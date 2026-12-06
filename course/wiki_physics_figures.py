@@ -16708,6 +16708,67 @@ def pen_kruskal():
     save('PEN-3-kruskal')
 
 
+
+@fig('SIN-1-focusing')
+def sin_focus():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    lam = np.linspace(0, 4, 800)
+    for th0, c in ((-1.0, RED), (-0.5, ORANGE), (0.0, GREY), (0.5, BLUE)):
+        th = 2 / (lam + 2 / th0) if th0 != 0 else 0 * lam
+        if th0 < 0:
+            m = lam < 2 / abs(th0) - 0.02
+            a1.plot(lam[m], th[m], color=c, lw=2, label=f'θ₀ = {th0}: caustic at λ = {2/abs(th0):.0f}')
+            a1.axvline(2 / abs(th0), color=c, ls=':', lw=1)
+        else:
+            a1.plot(lam, th, color=c, lw=2, label=f'θ₀ = {th0}')
+    a1.set_ylim(-8, 1); a1.set_xlabel('affine parameter λ'); a1.set_ylabel('expansion θ')
+    a1.legend(fontsize=7.5, loc='lower left'); a1.set_title(r'null Raychaudhuri, no shear or matter: $d\theta/d\lambda=-\theta^2/2$', fontsize=9)
+    phi = np.linspace(-np.pi, np.pi, 400)
+    a2.plot(np.cos(phi), np.sin(phi), color=GREY, lw=1)
+    for ang in np.linspace(-0.6, 0.6, 9):
+        t = np.linspace(0, np.pi, 200)
+        x = np.cos(t); y = np.sin(t) * np.sin(ang); z = np.sin(t) * np.cos(ang)
+        a2.plot(x, y + 0 * z, color=BLUE, lw=1)
+    a2.plot([1, -1], [0, 0], 'o', color=RED)
+    a2.text(1.05, 0.05, 'north pole', fontsize=8); a2.text(-1.5, 0.05, 'south pole', fontsize=8)
+    a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('positive curvature refocuses geodesics: meridians meet after πR', fontsize=9)
+    f.tight_layout()
+    save('SIN-1-focusing')
+
+
+@fig('SIN-2-cosmo')
+def sin_cosmo():
+    from scipy.integrate import solve_ivp
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.7))
+    tau = np.linspace(-1.2, 0.6, 600)
+    a_eds = np.where(1 + 1.5 * tau > 0, (np.maximum(1 + 1.5 * tau, 0)) ** (2 / 3), np.nan)
+    a_rad = np.where(1 + 2 * tau > 0, np.sqrt(np.maximum(1 + 2 * tau, 0)), np.nan)
+    a_milne = np.where(1 + tau > 0, 1 + tau, np.nan)
+    a1.plot(tau, a_eds, color=BLUE, lw=2, label='matter only: age 2/(3H₀)')
+    a1.plot(tau, a_rad, color=ORANGE, lw=2, label='radiation only: age 1/(2H₀)')
+    a1.plot(tau, a_milne, color=GREY, lw=2, ls='--', label='empty (coasting): age 1/H₀')
+    a1.plot(tau, np.exp(tau), color=GREEN, lw=2, label='de Sitter (Λ only): no a = 0')
+    Om, OL = 0.315, 0.685
+    sol = solve_ivp(lambda t, a: [np.sqrt(Om / a[0] + OL * a[0] ** 2)], [0, -0.96], [1.0], max_step=1e-3, events=lambda t, a: a[0] - 1e-3)
+    a1.plot(sol.t, sol.y[0], color=RED, lw=2, label='ΛCDM (Planck): age 0.951/H₀')
+    a1.axvline(-1, color=INK, lw=0.8, ls=':'); a1.text(-1.17, 1.6, '−1/H₀', fontsize=8)
+    a1.set_xlabel(r'time from today, units of $1/H_0$ = 14.5 Gyr'); a1.set_ylabel('scale factor a')
+    a1.set_ylim(0, 2); a1.legend(fontsize=7, loc='upper left'); a1.set_title('Hawking: with SEC, the past ends within 1/H₀', fontsize=9)
+    rho = np.linspace(-1, 2, 300)
+    a2.fill_between(rho, -rho, 3, where=rho >= 0, color=GREEN, alpha=0.12, label='WEC: ρ ≥ 0, ρ + p ≥ 0')
+    a2.fill_between(rho, np.maximum(-rho, -rho / 3), 3, color=BLUE, alpha=0.12, label='SEC: ρ + 3p ≥ 0, ρ + p ≥ 0')
+    a2.fill_between(rho, -np.abs(rho), np.abs(rho), where=rho >= 0, color=ORANGE, alpha=0.18, label='DEC: ρ ≥ |p|')
+    a2.plot(rho, -rho, color=INK, lw=1); a2.text(-0.95, 1.05, 'NEC boundary p = −ρ', fontsize=7.5, rotation=-38)
+    pts = {'dust': (1, 0), 'radiation': (1, 1 / 3), 'Λ / inflaton': (1, -1), 'stiff p = ρ': (1, 1)}
+    for k, (r_, p_) in pts.items():
+        a2.plot(r_, p_, 'o', color=RED); a2.annotate(k, (r_, p_), xytext=(5, 3), textcoords='offset points', fontsize=8)
+    a2.set_xlim(-1, 2); a2.set_ylim(-2, 2); a2.set_xlabel('energy density ρ'); a2.set_ylabel('pressure p')
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('energy conditions for a perfect fluid', fontsize=9)
+    f.tight_layout()
+    save('SIN-2-cosmo')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

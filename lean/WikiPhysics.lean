@@ -192,6 +192,7 @@ import WikiPhysics.ParticleNumber
 import WikiPhysics.ParticleStatistics
 import WikiPhysics.Parton
 import WikiPhysics.PenroseDiagram
+import WikiPhysics.SingularityTheorems
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
