@@ -42,7 +42,11 @@ theorem scalar_field_excluded (pi_val : ℝ) (h2 : pi_val < 3.1416) (h0 : 0 < pi
 
 theorem pressure_10nm (pi_val : ℝ) (h1 : 3.1415 < pi_val) (h2 : pi_val < 3.1416) :
     1.29e5 < pi_val ^ 2 * hbar * c / (240 * (10e-9) ^ 4) ∧ pi_val ^ 2 * hbar * c / (240 * (10e-9) ^ 4) < 1.31e5 := by
-  unfold hbar c; constructor <;> nlinarith
+  unfold hbar c
+  have e : pi_val ^ 2 * 1.054571817e-34 * 299792458 / (240 * (10e-9 : ℝ) ^ 4) = (1.054571817e-34 * 299792458 / (240 * (10e-9 : ℝ) ^ 4)) * pi_val ^ 2 := by ring
+  have q1 : (3.1415 : ℝ) ^ 2 < pi_val ^ 2 := by nlinarith
+  have q2 : pi_val ^ 2 < (3.1416 : ℝ) ^ 2 := by nlinarith
+  rw [e]; constructor <;> norm_num <;> nlinarith
 
 /-- ρ_Λ c² = Ω_Λ · 3H₀²c²/(8πG), H₀ = 67.4 km/s/Mpc. -/
 theorem dark_energy_density (pi_val : ℝ) (h1 : 3.1415 < pi_val) (h2 : pi_val < 3.1416) :
@@ -61,6 +65,9 @@ theorem planck_cutoff : 4.6e113 < (1.22089e19 : ℝ) ^ 4 / (1.973269804e-16) ^ 3
 theorem hawking_time (pi_val : ℝ) (h1 : 3.1415 < pi_val) (h2 : pi_val < 3.1416) :
     2.09e67 < 5120 * pi_val * 6.67430e-11 ^ 2 * 1.98892e30 ^ 3 / (hbar * c ^ 4) / 3.15576e7 ∧
     5120 * pi_val * 6.67430e-11 ^ 2 * 1.98892e30 ^ 3 / (hbar * c ^ 4) / 3.15576e7 < 2.10e67 := by
-  unfold hbar c; constructor <;> nlinarith
+  unfold hbar c
+  have e : 5120 * pi_val * (6.67430e-11 : ℝ) ^ 2 * 1.98892e30 ^ 3 / (1.054571817e-34 * 299792458 ^ 4) / 3.15576e7
+      = (5120 * (6.67430e-11 : ℝ) ^ 2 * 1.98892e30 ^ 3 / (1.054571817e-34 * 299792458 ^ 4) / 3.15576e7) * pi_val := by ring
+  rw [e]; constructor <;> norm_num <;> nlinarith
 
 end WikiPhysics.VacuumEnergy
