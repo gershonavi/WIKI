@@ -19804,6 +19804,64 @@ def sct_detector():
     save('SCT-2-detector')
 
 
+@fig('SCA-1-chasles')
+def sca_chasles():
+    f = plt.figure(figsize=(10, 4.2))
+    a1 = f.add_subplot(1, 2, 1)
+    sq = np.array([[0, 0], [0.6, 0], [0.6, 0.3], [0, 0.3], [0, 0]])
+    a1.plot(sq[:, 0], sq[:, 1], color=BLUE, lw=2, label='body before')
+    R = np.array([[0, -1], [1, 0]])
+    img = sq @ R.T + np.array([1, 0])
+    a1.plot(img[:, 0], img[:, 1], color=RED, lw=2, label='after: rotate 90°, shift (1, 0)')
+    a1.plot(0.5, 0.5, 'o', color=INK); a1.text(0.55, 0.55, 'C = (½, ½)\nfixed point', fontsize=8)
+    for p0 in sq[:4]:
+        p1 = R @ p0 + np.array([1, 0])
+        ang0 = np.arctan2(p0[1] - 0.5, p0[0] - 0.5); rr = np.hypot(p0[0] - 0.5, p0[1] - 0.5)
+        t = np.linspace(ang0, ang0 + np.pi / 2, 30)
+        a1.plot(0.5 + rr * np.cos(t), 0.5 + rr * np.sin(t), color=GREY, lw=0.8, ls=':')
+    a1.set_aspect('equal'); a1.set_xlim(-0.3, 1.3); a1.set_ylim(-0.3, 1.2); a1.legend(fontsize=7, loc='upper left')
+    a1.set_title('top view: the planar part is a rotation about C', fontsize=9)
+    a2 = f.add_subplot(1, 2, 2, projection='3d')
+    rr = np.sqrt(0.5)
+    t = np.linspace(0, 2 * np.pi, 400)
+    a2.plot(0.5 + rr * np.cos(t + 5 * np.pi / 4), 0.5 + rr * np.sin(t + 5 * np.pi / 4), 8 * t / (2 * np.pi), color=BLUE, lw=1.5)
+    a2.plot([0.5, 0.5], [0.5, 0.5], [0, 8.5], color=RED, lw=2)
+    a2.text(0.55, 0.5, 8.7, 'screw axis', color=RED, fontsize=8)
+    for k in range(0, 5):
+        th = k * np.pi / 2 + 5 * np.pi / 4
+        a2.scatter(0.5 + rr * np.cos(th), 0.5 + rr * np.sin(th), 2 * k, color=ORANGE, s=18)
+    a2.set_xlabel('x'); a2.set_ylabel('y'); a2.set_zlabel('z')
+    a2.set_title('repeated: helix of pitch 8 (2 per 90°)', fontsize=9)
+    f.tight_layout()
+    save('SCA-1-chasles')
+
+
+@fig('SCA-2-crystal')
+def sca_crystal():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    names = ['2₁', '3₁', '3₂', '4₁', '4₂', '4₃', '6₁', '6₂', '6₃', '6₄', '6₅']
+    for i, nm in enumerate(names):
+        n = int(nm[0]); m = '₀₁₂₃₄₅'.index(nm[1])
+        x0 = i
+        k = np.arange(0, n + 1)
+        ang = 2 * np.pi * k / n
+        z = k * m / n
+        a1.plot(x0 + 0.3 * np.cos(ang), z, 'o-', ms=3, lw=0.8, color=BLUE if m < n / 2 else (GREY if 2 * m == n else RED))
+        a1.text(x0, -0.25, nm, ha='center', fontsize=8)
+    a1.set_ylim(-0.4, max(1.0, 5.2)); a1.set_xticks([]); a1.set_ylabel('height (units of c)')
+    a1.set_title('the 11 screw axes: n-fold turn + (m/n)c per step', fontsize=9)
+    a1.set_ylim(-0.4, 5.2)
+    l = np.arange(0, 11)
+    F = np.where(l % 2 == 0, 1.0, 0.0)
+    a2.bar(l, F, color=[BLUE if v > 0 else RED for v in F])
+    for li in l[l % 2 == 1]:
+        a2.text(li, 0.05, '0', ha='center', color=RED, fontsize=8)
+    a2.set_xlabel('l in reflection (0 0 l)'); a2.set_ylabel('|1 + e^(iπl)| / 2')
+    a2.set_title('2₁ along c: (0 0 l) with odd l are missing', fontsize=9)
+    f.tight_layout()
+    save('SCA-2-crystal')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

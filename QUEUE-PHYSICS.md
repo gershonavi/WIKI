@@ -326,7 +326,7 @@
 - [=] Scientific law — מכוסה ב[[חוק טבע]]
 - [x] Scintillation (physics)
 - [x] Scintillator
-- [ ] Screw axis
+- [x] Screw axis
 - [ ] Seismic metamaterial
 - [ ] Self-organized criticality
 - [ ] Shock (mechanics)
