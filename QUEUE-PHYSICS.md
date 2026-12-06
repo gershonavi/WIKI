@@ -265,7 +265,7 @@
 - [x] Particle statistics
 - [x] Parton (particle physics)
 - [x] Penrose diagram
-- [ ] Penrose–Hawking singularity theorems
+- [x] Penrose–Hawking singularity theorems
 - [ ] Perfect gas
 - [ ] Phase (matter)
 - [ ] Phases of ice
