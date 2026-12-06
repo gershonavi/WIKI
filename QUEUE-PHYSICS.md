@@ -347,7 +347,7 @@
 - [x] Spinor
 - [x] Spinthariscope
 - [x] Stochastic cooling
-- [ ] Stokes problem
+- [x] Stokes problem
 - [ ] Stress–energy tensor
 - [ ] Superconducting magnet
 - [ ] Superfluid helium-4
