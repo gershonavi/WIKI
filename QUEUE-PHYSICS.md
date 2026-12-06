@@ -389,10 +389,10 @@
 - [x] Vacuum energy
 - [x] Vacuum permeability
 - [ ] Vacuum permittivity
-- [ ] Vaporization
-- [ ] Variational method (quantum mechanics)
-- [ ] Variational principle
-- [ ] Vector (mathematics and physics)
+- [x] Vaporization
+- [x] Variational method (quantum mechanics)
+- [x] Variational principle
+- [x] Vector (mathematics and physics)
 - [ ] Vertical pressure variation
 - [ ] Virtual image
 - [ ] Virtual state
