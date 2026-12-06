@@ -280,6 +280,7 @@ import WikiPhysics.Superheating
 import WikiPhysics.SymmetryQM
 import WikiPhysics.Superlens
 import WikiPhysics.SynchrotronRadiation
+import WikiPhysics.TemperatureMeasurement
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
