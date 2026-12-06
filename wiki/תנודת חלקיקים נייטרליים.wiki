@@ -196,6 +196,18 @@
 :<math>P_{K^0,\bar K^0}(t)=\frac14\left[e^{-\Gamma_St}+e^{-\Gamma_Lt}\pm2e^{-(\Gamma_S+\Gamma_L)t/2}\cos(\Delta m\,t)\right],</math>
 עם <math>\Delta m=m_L-m_S\approx3.48\times10^{-12}</math> MeV (<math>\Delta m\,\tau_S\approx0.47</math>). מדידת <math>\Delta m</math> מהתנודה הזו הייתה הדרך הראשונה לראות הפרש מסות זעיר כזה — יחסי <math>7\times10^{-15}</math> ממסת הקאון.
 
+'''דוגמה מחושבת: למה קאון "מספיק" להתנודד רק חצי פעם?''' נמיר את הפרש המסות לתדירות זוויתית: <math>\Delta m=3.484\times10^{-15}</math> GeV, ו-<math>\hbar=6.582\times10^{-25}</math> GeV·שנייה, ולכן
+:<math>\omega=\frac{\Delta m}{\hbar}=\frac{3.484\times10^{-15}}{6.582\times10^{-25}}=5.29\times10^9\ \text{s}^{-1},\qquad T=\frac{2\pi}\omega=1.19\times10^{-9}\ \text{s}.</math>
+זמן החיים של <math>K_S</math> הוא <math>\tau_S=0.8954\times10^{-10}</math> שניות, כלומר <math>x_K=\omega\tau_S=0.474</math>: בזמן חיים אחד של <math>K_S</math> הפאזה מתקדמת ב-0.47 רדיאן בלבד, פחות מעשירית מחזור. אז איך רואים את התנודה? היא נשארת נראית כי <math>K_L</math> חי פי 570 יותר (<math>\tau_L=5.116\times10^{-8}</math> שניות). נחשב את ההסתברות למצוא <math>\bar K^0</math> באלומה שנוצרה כ-<math>K^0</math>, בזמנים שונים (ב-<math>\Gamma_Lt\approx0</math>, כי <math>t\ll\tau_L</math>):
+* <math>t=\tau_S</math>: <math>\tfrac14[e^{-1}+1-2e^{-1/2}\cos0.474]=\tfrac14[0.368+1-2\times0.607\times0.890]=\tfrac14\times0.287=0.072</math>.
+* <math>t=5\tau_S</math> (פאזה <math>2.37</math> רדיאן, <math>\cos=-0.72</math>): <math>\tfrac14[0.007+1+2\times0.082\times0.72]=\tfrac14\times1.125=0.281</math>.
+* <math>t=10\tau_S</math> (פאזה 4.74, <math>\cos=0.03</math>): <math>\tfrac14[0+1-2\times0.0067\times0.03]\approx0.250</math>.
+כלומר, האיבר המתנודד "מספיק" לעבור את המקסימום הראשון שלו לפני שהרכיב <math>K_S</math> נעלם, ואז ההסתברות מתייצבת על <math>\tfrac14</math> (חצי מהקאונים ששרדו הם <math>\bar K^0</math>, כי מה שנשאר הוא <math>K_L</math> טהור). בניסוי מודדים את קצב הדעיכות הסמי-לפטוניות <math>\bar K^0\to\pi^+e^-\bar\nu</math> לעומת <math>K^0\to\pi^-e^+\nu</math> כפונקציה של הזמן, ומהתזמון של המקסימום מחלצים את <math>\Delta m</math>.
+
+'''דוגמה מחושבת: <math>B^0_s</math> — ערבוב מהיר מכדי לראות בלי שעון.''' למזונים <math>B^0_s</math>, ‏<math>\Delta m_s=17.77</math> לפיקו-שנייה ו-<math>\tau=1.51</math> פיקו-שניות, כלומר <math>x_s\approx26.7</math>. לפי הנוסחה המשולבת בזמן,
+:<math>\chi_s=\frac{x_s^2}{2(1+x_s^2)}=\frac{712.9}{2\times713.9}=0.4993 .</math>
+זה כמעט בדיוק <math>\tfrac12</math>, הערך של "ערבוב מלא" — ולכן מדידה משולבת בזמן אינה יכולה להבחין בין <math>x_s=27</math> ל-<math>x_s=50</math>: שניהם נותנים <math>\chi\approx0.5</math>. כדי למדוד את <math>\Delta m_s</math> היה צריך לראות את התנודה עצמה, שמחזורה <math>2\pi/17.77=0.354</math> פיקו-שניות. בתנע של כמה GeV, מזון B עובר בזמן הזה כ-<math>\beta\gamma c\,t\approx2\times0.3\ \text{mm/ps}\times0.354\ \text{ps}\approx0.2</math> מילימטר; גלאי הקודקודים של [[CDF]] בטבטרון, ברזולוציה של כעשרות מיקרומטרים, הצליח לעשות זאת ב-2006.
+
 ==== הפרת CP בדעיכה בלבד ====
 ל-<math>K_L^0</math> ול-<math>K_S^0</math> יש שני אופני דעיכה לשני פיונים: <math>\pi^0\pi^0</math> ו-<math>\pi^+\pi^-</math>. שני המצבים הסופיים הם מצבים עצמיים של CP. נגדיר את יחסי המשרעות:
 :<math>\eta_{+-}=\frac{\langle\pi^+\pi^-|K_L^0\rangle}{\langle\pi^+\pi^-|K_S^0\rangle}=\frac{1-\lambda_{\pi^+\pi^-}}{1+\lambda_{\pi^+\pi^-}},\qquad\eta_{00}=\frac{\langle\pi^0\pi^0|K_L^0\rangle}{\langle\pi^0\pi^0|K_S^0\rangle}=\frac{1-\lambda_{\pi^0\pi^0}}{1+\lambda_{\pi^0\pi^0}}.</math>
@@ -236,6 +248,7 @@
 * הערבוב המשולב בזמן: <math>\tfrac12(1-\tfrac1{1+x^2})=\tfrac{x^2}{2(1+x^2)}</math>; מ-<math>\Delta m_d</math> ומ-<math>\tau</math> נובע <math>0.764\le x_d\le0.774</math>, ו-<math>\chi_d</math> המחושב '''בתוך פס השגיאה''' של המדידה. '''"אין ערבוב" (<math>\chi=0</math>) ו"ערבוב מלא" (<math>\chi=\tfrac12</math>) נפסלים'''.
 * קאונים: '''שימור CP (<math>\varepsilon=0</math>) נפסל'''; ההפרש בין <math>|\eta_{+-}|</math> ל-<math>|\eta_{00}|</math> קטן מסטיית תקן משולבת אחת.
 * נייטרינו: הקבוע <math>10^3/(4\hbar c)</math> בין 1.266 ל-1.268.
+* הדוגמאות המחושבות: <math>\Delta m_K/\hbar</math> בין <math>5.29\times10^9</math> ל-<math>5.30\times10^9</math> לשנייה, ו-<math>x_K</math> בין 0.473 ל-0.475; ל-<math>B^0_s</math> (<math>x_s=26.7</math>), <math>\chi_s</math> בין 0.4992 ל-0.5.
 
 == לקריאה נוספת ==
 * M. Gell-Mann, A. Pais, "Behavior of Neutral Particles under Charge Conjugation", ''Physical Review'' 97 (1955) 1387.
