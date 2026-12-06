@@ -17,13 +17,18 @@ namespace WikiPhysics.QuantumFluctuation
 /-- Zero-point bound: the energy of any state of the oscillator with ⟨x²⟩⟨p²⟩ ≥ ħ²/4 is at least ħω/2. -/
 theorem zero_point_bound (m ω ħ X P : ℝ) (hm : 0 < m) (hω : 0 < ω) (hħ : 0 < ħ) (hX : 0 ≤ X) (hP : 0 ≤ P)
     (hu : ħ ^ 2 / 4 ≤ X * P) : ħ * ω / 2 ≤ P / (2 * m) + m * ω ^ 2 * X / 2 := by
-  have key : (ħ * ω) ^ 2 ≤ (2 * (P / (2 * m)) * 1) * (2 * (m * ω ^ 2 * X / 2)) * 1 := by
-    have : (2 * (P / (2 * m))) * (2 * (m * ω ^ 2 * X / 2)) = 2 * ω ^ 2 * (X * P) := by
-      field_simp; ring
-    nlinarith [this, sq_nonneg ω]
-  have a0 : 0 ≤ P / (2 * m) := by positivity
-  have b0 : 0 ≤ m * ω ^ 2 * X / 2 := by positivity
-  nlinarith [sq_nonneg (P / (2 * m) - m * ω ^ 2 * X / 2), mul_pos hħ hω]
+  set A := P / (2 * m) with hA
+  set B := m * ω ^ 2 * X / 2 with hB
+  have a0 : 0 ≤ A := by positivity
+  have b0 : 0 ≤ B := by positivity
+  have hAB : A * B = ω ^ 2 * (X * P) / 4 := by
+    rw [hA, hB]; field_simp; ring
+  have hw : ω ^ 2 * (ħ ^ 2 / 4) ≤ ω ^ 2 * (X * P) := mul_le_mul_of_nonneg_left hu (sq_nonneg ω)
+  have hsq : (ħ * ω / 2) ^ 2 ≤ (A + B) ^ 2 := by nlinarith [sq_nonneg (A - B)]
+  by_contra hc
+  push_neg at hc
+  have h0 : 0 ≤ A + B := by linarith
+  nlinarith [mul_pos hħ hω]
 
 def hbar : ℝ := h / (2 * Real.pi)
 
