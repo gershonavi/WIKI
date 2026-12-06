@@ -362,8 +362,8 @@
 - [x] Temperature measurement
 - [x] Tensor derivative (continuum mechanics)
 - [x] Terahertz metamaterial
-- [ ] Test particle
-- [ ] Thermal energy storage
+- [x] Test particle
+- [x] Thermal energy storage
 - [ ] Thermal equilibrium
 - [x] Thermal fluctuations
 - [x] Thermal mass

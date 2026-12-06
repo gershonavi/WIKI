@@ -22537,6 +22537,73 @@ def tes_clapeyron():
     save('TES-3-clapeyron')
 
 
+# ===================================================================== Thermal equilibrium (שיווי משקל תרמי)
+@fig('TEQ-1-relax')
+def teq_relax():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    C1, C2, G = 0.2 * 4186, 0.3 * 850, 2.0
+    Tf = (C1 * 80 + C2 * 20) / (C1 + C2)
+    tau = C1 * C2 / (G * (C1 + C2))
+    t = np.linspace(0, 5 * tau, 400)
+    T1 = Tf + (80 - Tf) * np.exp(-t / tau); T2 = Tf + (20 - Tf) * np.exp(-t / tau)
+    a1.plot(t / 60, T1, color=RED, lw=2, label='coffee, C = 837 J/K')
+    a1.plot(t / 60, T2, color=BLUE, lw=2, label='mug, C = 255 J/K')
+    a1.axhline(Tf, color=GREY, ls='--'); a1.text(t[-1] / 60 * 0.6, Tf + 2, 'T_f = 66.0 °C', fontsize=9)
+    a1.set_xlabel('time (min)'); a1.set_ylabel('temperature (°C)')
+    a1.legend(fontsize=8); a1.set_title('two bodies in thermal contact (G = 2 W/K, τ = 98 s)', fontsize=10)
+    Tk1 = T1 + 273.15; Tk2 = T2 + 273.15
+    dS = C1 * np.log(Tk1 / Tk1[0]) + C2 * np.log(Tk2 / Tk2[0])
+    rate = G * (T1 - T2) ** 2 / (Tk1 * Tk2)
+    a2.plot(t / 60, dS, color=GREEN, lw=2, label='total entropy change (J/K)')
+    ax2 = a2.twinx(); ax2.plot(t / 60, rate * 1000, color=ORANGE, lw=1.5, ls='--'); ax2.set_ylabel('entropy production (mJ/K per s)', color=ORANGE)
+    a2.set_xlabel('time (min)'); a2.set_ylabel('ΔS (J/K)', color=GREEN)
+    a2.set_title('entropy rises and stops rising at equilibrium', fontsize=10)
+    f.tight_layout()
+    save('TEQ-1-relax')
+
+
+@fig('TEQ-2-radiation')
+def teq_radiation():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1.4, 1]})
+    hP, cL, kB_ = 6.62607015e-34, 299792458.0, 1.380649e-23
+    lam = np.linspace(2e-6, 50e-6, 600)
+    for T, col in [(300, BLUE), (310, RED)]:
+        B = 2 * hP * cL ** 2 / lam ** 5 / (np.exp(hP * cL / (lam * kB_ * T)) - 1)
+        a1.plot(lam * 1e6, np.pi * B * 1e-6, color=col, lw=2, label='%d K: σT⁴ = %.0f W/m²' % (T, 5.670374419e-8 * T ** 4))
+    a1.set_xlabel('wavelength (μm)'); a1.set_ylabel('spectral exitance (W/m² per μm)')
+    a1.legend(fontsize=8); a1.set_title('two black bodies exchange 64 W/m² net (Prévost)', fontsize=10)
+    sig = 2 * np.pi ** 5 * kB_ ** 4 / (15 * hP ** 3 * cL ** 2)
+    a2.errorbar([0], [5.66967], yerr=[0.00076], fmt='o', color=INK, capsize=5, label='NPL 1985: 5.66967 ± 0.00076')
+    a2.axhline(sig * 1e8, color=GREEN, lw=2, label='Planck: 2π⁵k⁴/15h³c² = 5.670374')
+    a2.axhline(sig * 1e8 * 6 / (np.pi ** 4 / 15), color=RED, ls='--', lw=1.5, label='Wien approximation: 5.2391')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(5.20, 5.72)
+    a2.set_ylabel('σ (10⁻⁸ W m⁻² K⁻⁴)'); a2.legend(fontsize=7.5, loc='center')
+    a2.set_title('Stefan–Boltzmann constant', fontsize=10)
+    f.tight_layout()
+    save('TEQ-2-radiation')
+
+
+@fig('TEQ-3-planet')
+def teq_planet():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    z = np.linspace(0, 40, 200)
+    H = 8.71
+    a1.plot(np.exp(-z / H), z, color=BLUE, lw=2, label='isothermal 288 K: ρ ∝ exp(−z/H), H = 8.7 km')
+    a1.plot(np.full_like(z, 1.0), z, color=GREY, lw=1, ls=':')
+    a1.text(0.62, 30, 'temperature: uniform\n(equilibrium in gravity)', fontsize=8, color=GREY)
+    a1.set_xlabel('density / density at ground'); a1.set_ylabel('height z (km)')
+    a1.legend(fontsize=8, loc='upper right'); a1.set_title('a gas column in thermal equilibrium', fontsize=10)
+    A = np.linspace(0, 0.9, 100)
+    sig = 5.670374419e-8
+    a2.plot(A, (1361 * (1 - A) / (4 * sig)) ** 0.25, color=ORANGE, lw=2, label='Earth: S = 1361 W/m²')
+    a2.plot([0.30], [(1361 * 0.7 / (4 * sig)) ** 0.25], 'o', color=RED); a2.text(0.32, 257, 'A = 0.30: 255 K', fontsize=9, color=RED)
+    a2.axhline(288, color=BLUE, ls='--'); a2.text(0.02, 290, 'observed mean surface ≈ 288 K (greenhouse effect)', fontsize=8, color=BLUE)
+    a2.set_xlabel('Bond albedo A'); a2.set_ylabel('equilibrium temperature (K)')
+    a2.legend(fontsize=8, loc='lower left'); a2.set_title('radiative equilibrium: absorbed = emitted', fontsize=10)
+    f.tight_layout()
+    save('TEQ-3-planet')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
