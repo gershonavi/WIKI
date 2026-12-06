@@ -43,15 +43,15 @@ theorem otto_efficiency (cv T1 T4 x : ℝ) (hx : x ≠ 0) (hc : cv ≠ 0) (hT : 
   have : cv * (T4 * x - T1 * x) = cv * (T4 - T1) * x := by ring
   rw [this]; field_simp
 
-/-- r = 10, γ = 1.4: x = 10^0.4 satisfies x⁵ = 100, so 2.5063 < x < 2.5189 and η ≈ 0.602. -/
+/-- r = 10, γ = 1.4: x = 10^0.4 satisfies x⁵ = 100, so 2.511 < x < 2.5125 and η ≈ 0.602. -/
 theorem otto_r10 (x : ℝ) (hx : 0 < x) (h5 : x ^ 5 = 100) : 0.601 < 1 - 1 / x ∧ 1 - 1 / x < 0.603 := by
-  have lo : 2.5063 < x := by
+  have lo : 2.511 < x := by
     by_contra h; push_neg at h
-    have : x ^ 5 ≤ (2.5063 : ℝ) ^ 5 := pow_le_pow_left₀ hx.le h 5
+    have : x ^ 5 ≤ (2.511 : ℝ) ^ 5 := pow_le_pow_left₀ hx.le h 5
     norm_num at this; linarith
-  have hi : x < 2.5189 := by
+  have hi : x < 2.5125 := by
     by_contra h; push_neg at h
-    have : (2.5189 : ℝ) ^ 5 ≤ x ^ 5 := pow_le_pow_left₀ (by norm_num) h 5
+    have : (2.5125 : ℝ) ^ 5 ≤ x ^ 5 := pow_le_pow_left₀ (by norm_num) h 5
     norm_num at this; linarith
   constructor
   · rw [show (1 : ℝ) - 1 / x = (x - 1) / x by field_simp, lt_div_iff₀ hx]; nlinarith
