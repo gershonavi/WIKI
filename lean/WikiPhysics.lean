@@ -267,6 +267,7 @@ import WikiPhysics.SpacePhysics
 import WikiPhysics.SpecificHeatCapacity
 import WikiPhysics.SpectralLine
 import WikiPhysics.SpinHalf
+import WikiPhysics.SpinOrbitInteraction
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

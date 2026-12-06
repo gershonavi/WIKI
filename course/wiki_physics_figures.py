@@ -20872,6 +20872,69 @@ def spn_bloch():
     save('SPN-2-bloch-4pi')
 
 
+@fig('SOI-1-levels')
+def soi_levels():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw={'width_ratios': [1.4, 1]})
+    a1.axis('off'); a1.set_xlim(0, 10); a1.set_ylim(-60, 25)
+    a1.plot([0.3, 2.0], [0, 0], color=INK, lw=2); a1.text(1.15, 2, 'n = 2 (Bohr)', ha='center', fontsize=8)
+    # fine structure (GHz, Dirac): 2S1/2 & 2P1/2 at -54.6 relative? use scaled: E(j) shift from Bohr
+    # Dirac shifts for n=2: j=1/2: -5/64 α^4 mc^2... use values in GHz: j=1/2 -> -13.69, j=3/2 -> -2.74
+    lv = {'2P3/2': -2.74, '2S1/2, 2P1/2': -13.69}
+    a1.plot([3.2, 5.0], [lv['2P3/2'] * 3, lv['2P3/2'] * 3], color=BLUE, lw=2); a1.text(4.1, lv['2P3/2'] * 3 + 2, '2P₃/₂', ha='center', fontsize=8)
+    a1.plot([3.2, 5.0], [lv['2S1/2, 2P1/2'] * 3, lv['2S1/2, 2P1/2'] * 3], color=BLUE, lw=2); a1.text(4.1, lv['2S1/2, 2P1/2'] * 3 - 5, '2S₁/₂ , 2P₁/₂ (Dirac)', ha='center', fontsize=8)
+    for y in (lv['2P3/2'] * 3, lv['2S1/2, 2P1/2'] * 3):
+        a1.plot([2.0, 3.2], [0, y], color=GREY, lw=0.7, ls=':')
+    a1.annotate('', (5.6, lv['2P3/2'] * 3), (5.6, lv['2S1/2, 2P1/2'] * 3), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.5))
+    a1.text(5.8, (lv['2P3/2'] + lv['2S1/2, 2P1/2']) * 1.5, 'spin–orbit:\n10.95 GHz\n(3β/2)', color=RED, fontsize=8, va='center')
+    y0 = lv['2S1/2, 2P1/2'] * 3
+    a1.plot([7.2, 9.0], [y0 + 3.2, y0 + 3.2], color=GREEN, lw=2); a1.text(8.1, y0 + 5, '2S₁/₂', ha='center', fontsize=8)
+    a1.plot([7.2, 9.0], [y0, y0], color=GREEN, lw=2); a1.text(8.1, y0 - 5, '2P₁/₂', ha='center', fontsize=8)
+    a1.text(9.1, y0 + 1.2, 'Lamb shift\n1.06 GHz', fontsize=7, color=GREEN)
+    a1.plot([5.0, 7.2], [y0, y0 + 3.2], color=GREY, lw=0.7, ls=':'); a1.plot([5.0, 7.2], [y0, y0], color=GREY, lw=0.7, ls=':')
+    a1.text(0.3, -58, 'hydrogen n = 2 (not to scale between columns)', fontsize=7, color=GREY)
+    a1.set_title('fine structure: spin–orbit splits 2P into j = 1/2 and 3/2', fontsize=9)
+    ell = np.arange(1, 4)
+    names = ['p (ℓ=1)', 'd (ℓ=2)', 'f (ℓ=3)']
+    for i, l in enumerate(ell):
+        jp, jm = l + 0.5, l - 0.5
+        up = 0.5 * (jp * (jp + 1) - l * (l + 1) - 0.75)
+        dn = 0.5 * (jm * (jm + 1) - l * (l + 1) - 0.75)
+        a2.plot([i - 0.3, i + 0.3], [up, up], color=BLUE, lw=2); a2.text(i + 0.33, up, 'j=%d/2' % (2 * jp), fontsize=7, va='center')
+        a2.plot([i - 0.3, i + 0.3], [dn, dn], color=RED, lw=2); a2.text(i + 0.33, dn, 'j=%d/2' % (2 * jm), fontsize=7, va='center')
+        a2.plot([i - 0.3, i + 0.3], [0, 0], color=GREY, lw=0.8, ls=':')
+    a2.set_xticks(range(3)); a2.set_xticklabels(names); a2.set_ylabel('⟨L·S⟩ / ħ²')
+    a2.set_xlim(-0.6, 2.9); a2.set_title('Landé interval rule: gap = (ℓ + ½) β', fontsize=9)
+    f.tight_layout()
+    save('SOI-1-levels')
+
+
+@fig('SOI-2-rashba')
+def soi_rashba():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    k = np.linspace(-1.6, 1.6, 400)
+    a1.plot(k, k ** 2 - 0.8 * np.abs(k), color=GREY, lw=0)
+    a1.plot(k, k ** 2 + 0.8 * k, color=BLUE, lw=2, label='spin along −y')
+    a1.plot(k, k ** 2 - 0.8 * k, color=RED, lw=2, label='spin along +y')
+    a1.plot(k, k ** 2, color=GREY, ls=':', lw=1, label='no spin–orbit')
+    a1.axhline(0.3, color=INK, lw=0.6, ls='--'); a1.text(1.05, 0.36, 'E_F', fontsize=8)
+    a1.annotate('', (0.4, -0.16), (-0.4, -0.16), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    a1.text(-0.25, -0.33, '2k_R = 2m*α/ħ²', fontsize=7, color=GREEN)
+    a1.set_xlabel('k_x (arb.)'); a1.set_ylabel('E (arb.)'); a1.set_ylim(-0.4, 2.5); a1.legend(fontsize=6.5, loc='upper center')
+    a1.set_title('Rashba: E = ħ²k²/2m* ± αk', fontsize=9)
+    a2.set_aspect('equal')
+    for R, col, sgn in [(0.8, RED, 1), (1.4, BLUE, -1)]:
+        t = np.linspace(0, 2 * np.pi, 200)
+        a2.plot(R * np.cos(t), R * np.sin(t), color=col, lw=1.5)
+        for th in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+            x, y = R * np.cos(th), R * np.sin(th)
+            dx, dy = sgn * 0.25 * np.sin(th), -sgn * 0.25 * np.cos(th)
+            a2.annotate('', (x + dx, y + dy), (x, y), arrowprops=dict(arrowstyle='->', color=col, lw=1.2))
+    a2.set_xlim(-2, 2); a2.set_ylim(-2, 2); a2.set_xlabel('k_x'); a2.set_ylabel('k_y')
+    a2.set_title('spin texture on the two Fermi circles: s ⊥ k', fontsize=9)
+    f.tight_layout()
+    save('SOI-2-rashba')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
