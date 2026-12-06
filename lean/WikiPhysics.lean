@@ -236,6 +236,7 @@ import WikiPhysics.RelativeVelocity
 import WikiPhysics.RelativisticDoppler
 import WikiPhysics.RelativisticMechanics
 import WikiPhysics.RelativisticQuantumMechanics
+import WikiPhysics.RenormalizationGroup
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
