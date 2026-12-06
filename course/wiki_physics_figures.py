@@ -19031,6 +19031,53 @@ def rqm_gold():
     save('RQM-2-gold')
 
 
+@fig('RGR-1-flows')
+def rgr_flows():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.2))
+    K = np.linspace(0, 2, 400)
+    a1.plot(K, np.arctanh(np.tanh(K) ** 2), color=BLUE, lw=2, label="1D Ising: tanh K′ = tanh²K")
+    a1.plot(K, K, color=GREY, ls='--', label="K′ = K")
+    k = 1.6; xs, ys = [k], [0]
+    for i in range(6):
+        k2 = np.arctanh(np.tanh(k) ** 2); xs += [k, k2]; ys += [k2, k2]; k = k2
+    a1.plot(xs, ys, color=RED, lw=1)
+    a1.set_xlabel('K = J / k_BT'); a1.set_ylabel("K′ after one decimation"); a1.set_xlim(0, 2); a1.set_ylim(0, 2)
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('1D: every coupling flows to K = 0 (disorder)', fontsize=9)
+    K = np.linspace(0, 0.8, 400)
+    a2.plot(K, 0.5 * np.log(np.cosh(4 * K)), color=BLUE, lw=2, label="2D Migdal–Kadanoff: K′ = ½ ln cosh 4K")
+    a2.plot(K, K, color=GREY, ls='--')
+    Ks = 0.3046889
+    a2.plot([Ks], [Ks], 'o', color=RED); a2.text(Ks + 0.02, Ks - 0.06, 'K* = 0.305\n(exact K_c = 0.441)', fontsize=8, color=RED)
+    for k0, col in [(0.33, ORANGE), (0.28, GREEN)]:
+        k = k0; xs, ys = [k], [0]
+        for i in range(5):
+            k2 = 0.5 * np.log(np.cosh(4 * k)); xs += [k, k2]; ys += [k2, k2]; k = min(k2, 0.8)
+        a2.plot(xs, ys, color=col, lw=1)
+    a2.set_xlim(0, 0.8); a2.set_ylim(0, 0.8); a2.set_xlabel('K'); a2.set_ylabel("K′")
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('2D: an unstable fixed point = the critical point', fontsize=9)
+    f.tight_layout()
+    save('RGR-1-flows')
+
+
+@fig('RGR-2-running')
+def rgr_running():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    Q = np.logspace(-3, 3, 400)
+    ms = [0.000511, 0.10566, 1.77686]
+    inv = np.array([137.036 - 2 / (3 * np.pi) * sum(np.log(q / m) for m in ms if q > m) for q in Q])
+    a1.semilogx(Q, inv, color=BLUE, lw=2, label='one loop, leptons only')
+    a1.plot([91.19], [128.9], 'o', color=RED); a1.text(0.02, 128.5, 'measured at M_Z ≈ 128.9\n(quarks add the rest)', fontsize=8, color=RED)
+    a1.set_xlabel('energy scale Q (GeV)'); a1.set_ylabel('1/α(Q)'); a1.set_ylim(126, 138)
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('QED: charge grows at short distance', fontsize=9)
+    b0 = 23 / (12 * np.pi); Q = np.logspace(np.log10(1.5), 3.5, 300)
+    a2.semilogx(Q, 1 / (1 / 0.118 + b0 * np.log(Q ** 2 / 91.1876 ** 2)), color=ORANGE, lw=2, label='one loop, 5 flavours')
+    a2.plot([91.19], [0.118], 'o', color=RED); a2.text(100, 0.125, 'α_s(M_Z) = 0.118', fontsize=8, color=RED)
+    a2.set_xlabel('energy scale Q (GeV)'); a2.set_ylabel('α_s(Q)'); a2.legend(fontsize=8)
+    a2.set_title('QCD: asymptotic freedom', fontsize=9)
+    f.tight_layout()
+    save('RGR-2-running')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

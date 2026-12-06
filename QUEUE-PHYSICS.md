@@ -310,7 +310,7 @@
 - [x] Relativistic Doppler effect
 - [x] Relativistic mechanics
 - [x] Relativistic quantum mechanics
-- [ ] Renormalization group
+- [x] Renormalization group
 - [ ] Representation theory of the Lorentz group
 - [ ] Resultant force
 - [ ] Reynolds transport theorem
