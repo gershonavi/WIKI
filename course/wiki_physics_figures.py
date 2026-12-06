@@ -19581,6 +19581,63 @@ def sci_broken():
     save('SCI-2-broken')
 
 
+@fig('SPM-1-feedback')
+def spm_feedback():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11, 3.6))
+    d = np.linspace(3, 10, 200)
+    kap = 1.087
+    I = 1.0 * np.exp(-2 * kap * (d - 6))
+    a1.semilogy(d, I, color=BLUE, lw=2)
+    a1.set_xlabel('tip–sample gap d (Å)'); a1.set_ylabel('tunnelling current (nA)')
+    a1.set_title('I ∝ V exp(−2κd): ×8.8 per ångström', fontsize=9)
+    a1.annotate('', xy=(7, np.exp(-2 * kap)), xytext=(6, 1), arrowprops=dict(arrowstyle='->', color=RED))
+    a1.text(6.6, 1.4, '1 Å', color=RED, fontsize=8)
+    n = np.arange(0, 9)
+    for g, col in [(0.5, GREEN), (1.5, ORANGE), (2.5, RED)]:
+        e = (1 - g) ** n
+        a2.plot(n, e, 'o-', color=col, label='g = %.1f' % g)
+    a2.axhline(0, color=GREY, lw=0.7)
+    a2.set_ylim(-4, 4); a2.set_xlabel('feedback step n'); a2.set_ylabel('gap error (Å)')
+    a2.legend(fontsize=8); a2.set_title('error × (1 − g) each step', fontsize=9)
+    x = np.linspace(-40, 40, 600)
+    r = 5.0; R = 10.0
+    part = np.where(np.abs(x) < r, np.sqrt(np.maximum(r ** 2 - x ** 2, 0)) + r, 0)
+    app = np.where(np.abs(x) < 2 * np.sqrt(R * r) * 1.0, np.sqrt(np.maximum((R + r) ** 2 - x ** 2, 0)) - R + r, 0)
+    app = np.maximum(app, 0)
+    a3.add_patch(Circle((0, r), r, color=GREY, alpha=0.5, label='particle, r = 5 nm'))
+    a3.plot(x, app, color=BLUE, lw=2, label='image, tip R = 10 nm')
+    a3.add_patch(Circle((-np.sqrt((R + r) ** 2 - (R + 0) ** 2) * 0 - 2 * np.sqrt(R * r) + 0.0, R), R, fill=False, color=RED, lw=1, ls='--'))
+    a3.set_aspect('equal'); a3.set_xlim(-30, 30); a3.set_ylim(-1, 26)
+    a3.set_xlabel('x (nm)'); a3.set_ylabel('height (nm)'); a3.legend(fontsize=7, loc='upper right')
+    a3.set_title('tip convolution: width 4√(Rr) = 28 nm', fontsize=9)
+    f.tight_layout()
+    save('SPM-1-feedback')
+
+
+@fig('SPM-2-steps')
+def spm_steps():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    rng = np.random.default_rng(3)
+    x = np.linspace(0, 999, 800)
+    h = 313.56 * np.floor(x / 200)
+    a1.plot(x, h + rng.normal(0, 12, x.size), color=BLUE, lw=0.8, label='simulated AFM line scan')
+    a1.plot(x, h, color=RED, lw=1.5, label='a/√3 = 313.6 pm per step')
+    a1.set_xlabel('lateral position (nm)'); a1.set_ylabel('height (pm)'); a1.legend(fontsize=7)
+    a1.set_title('Si(111) atomic steps as a height ruler', fontsize=9)
+    z = np.linspace(0.32, 1.2, 400)
+    s0 = 0.34
+    F = 24 * 0.1 / s0 * (2 * (s0 / z) ** 13 - (s0 / z) ** 7)
+    a2.plot(z, F, color=INK, lw=2)
+    a2.axhline(0, color=GREY, lw=0.7)
+    a2.axvspan(0.32, 0.38, color=RED, alpha=0.12); a2.text(0.385, 2.4, '← contact (repulsive)', fontsize=7, color=RED)
+    a2.axvspan(0.38, 0.6, color=ORANGE, alpha=0.12); a2.text(0.43, 1.6, 'tapping: swings\nthrough both', fontsize=7, color=ORANGE)
+    a2.axvspan(0.6, 1.2, color=GREEN, alpha=0.10); a2.text(0.75, 1.6, 'non-contact\n(attractive)', fontsize=7, color=GREEN)
+    a2.set_ylim(-1.5, 3); a2.set_xlabel('tip–sample distance (nm)'); a2.set_ylabel('force (nN, model)')
+    a2.set_title('Lennard-Jones tip–sample force and AFM modes', fontsize=9)
+    f.tight_layout()
+    save('SPM-2-steps')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

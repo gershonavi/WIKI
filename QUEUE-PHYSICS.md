@@ -321,7 +321,7 @@
 - [=] Rydberg formula — מכוסה ב[[נוסחת רידברג]]
 - [x] Scalar field theory
 - [x] Scale invariance
-- [ ] Scanning probe microscopy
+- [x] Scanning probe microscopy
 - [ ] Schwinger's quantum action principle
 - [ ] Scientific law
 - [ ] Scintillation (physics)
