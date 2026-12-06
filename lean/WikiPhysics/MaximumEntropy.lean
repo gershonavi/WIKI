@@ -19,6 +19,8 @@ namespace WikiPhysics.MaximumEntropy
 theorem gibbs_two (p : ℝ) (h0 : 0 < p) (h1 : p < 1) :
     p * Real.log (1 / (2 * p)) + (1 - p) * Real.log (1 / (2 * (1 - p))) ≤ 0 := by
   have hq : 0 < 1 - p := by linarith
+  have hp0 : p ≠ 0 := h0.ne'
+  have hq0 : 1 - p ≠ 0 := hq.ne'
   have a := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 / (2 * p) by positivity)
   have b := Real.log_le_sub_one_of_pos (show (0 : ℝ) < 1 / (2 * (1 - p)) by positivity)
   have a' : p * Real.log (1 / (2 * p)) ≤ p * (1 / (2 * p) - 1) := mul_le_mul_of_nonneg_left a h0.le
@@ -34,7 +36,7 @@ theorem wallis_counts :
     Nat.factorial 12 / (Nat.factorial 4 * Nat.factorial 4 * Nat.factorial 4) = 34650 ∧
     Nat.factorial 12 / (Nat.factorial 6 * Nat.factorial 3 * Nat.factorial 3) = 18480 ∧
     Nat.factorial 12 / (Nat.factorial 12 * Nat.factorial 0 * Nat.factorial 0) = 1 := by
-  refine ⟨?_, ?_, ?_⟩ <;> decide
+  refine ⟨?_, ?_, ?_⟩ <;> first | decide | norm_num [Nat.factorial] | rfl
 
 theorem brandeis_mean :
     (4.4995 : ℝ) < (1 * 1.4493 + 2 * 1.4493 ^ 2 + 3 * 1.4493 ^ 3 + 4 * 1.4493 ^ 4 + 5 * 1.4493 ^ 5 + 6 * 1.4493 ^ 6) /
