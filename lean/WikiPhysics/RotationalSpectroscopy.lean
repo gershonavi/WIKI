@@ -28,8 +28,8 @@ theorem line_21 : 4 * B - 32 * D = 230538 := by unfold B D; norm_num
 
 /-- Peak of the thermal population, J_max = √(kT/2hcB) − ½: at 300 K, kT/hc = 208.5 cm⁻¹ and
 B = 1.9225 cm⁻¹, so kT/(2hcB) ∈ (54.2, 54.3) and √ of it ∈ (7.36, 7.37): J ≈ 7. -/
-theorem jmax_300 : (54.2 : ℝ) < 208.5 / (2 * 1.9225) ∧ 208.5 / (2 * 1.9225) < 54.3 ∧
-    (7.36 : ℝ) < Real.sqrt 54.2 ∧ Real.sqrt 54.3 < 7.37 := by
+theorem jmax_300 : (54.2 : ℝ) < 208.5 / (2 * 1.9225) ∧ (208.5 : ℝ) / (2 * 1.9225) < 54.3 ∧
+    (7.36 : ℝ) < Real.sqrt 54.2 ∧ Real.sqrt (54.3 : ℝ) < 7.37 := by
   refine ⟨by norm_num, by norm_num, ?_, ?_⟩
   · exact (Real.lt_sqrt (by norm_num)).mpr (by norm_num)
   · exact (Real.sqrt_lt' (by norm_num)).mpr (by norm_num)
