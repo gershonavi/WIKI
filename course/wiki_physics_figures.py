@@ -21431,6 +21431,71 @@ def she_spectrum():
     save('SHE-2-spectrum')
 
 
+@fig('SHS-1-Ts')
+def shs_ts():
+    from iapws import IAPWS97
+    f, ax = plt.subplots(figsize=(9, 5))
+    Ts = np.linspace(273.16, 647.0, 160)
+    sl = [IAPWS97(T=t, x=0).s for t in Ts]; sv = [IAPWS97(T=t, x=1).s for t in Ts]
+    ax.plot(sl, Ts - 273.15, color=INK, lw=1.5); ax.plot(sv, Ts - 273.15, color=INK, lw=1.5)
+    for P, lab in [(0.01, '0.1 bar'), (0.101325, '1 atm'), (10, '100 bar')]:
+        TT = np.linspace(280, 900, 300)
+        ss = []
+        for t in TT:
+            try:
+                ss.append(IAPWS97(P=P, T=t).s)
+            except Exception:
+                ss.append(np.nan)
+        ax.plot(ss, TT - 273.15, color=GREY, lw=0.7, ls='--')
+        ax.text(ss[-1] - 0.1 if not np.isnan(ss[-1]) else 8, 620, lab, fontsize=7, color=GREY, rotation=70)
+    c0, c1 = IAPWS97(P=0.01, x=0), IAPWS97(P=0.01, x=1)
+    p2 = IAPWS97(P=10, s=c0.s)
+    sat = IAPWS97(P=10, x=1); fl = IAPWS97(P=10, x=0); sup = IAPWS97(P=10, T=773.15)
+    def path(P, s0, s1, n=40):
+        return [(s, IAPWS97(P=P, s=s).T - 273.15) for s in np.linspace(s0, s1, n)]
+    A = [(c0.s, c0.T - 273.15), (p2.s, p2.T - 273.15)] + path(10, p2.s, sat.s)
+    A += [(sat.s, sat.T - 273.15), (sat.s, c0.T - 273.15), (c0.s, c0.T - 273.15)]
+    B = [(c0.s, c0.T - 273.15), (p2.s, p2.T - 273.15)] + path(10, p2.s, sup.s, 60)
+    B += [(sup.s, c0.T - 273.15), (c0.s, c0.T - 273.15)]
+    A, B = np.array(A), np.array(B)
+    ax.fill(B[:, 0], B[:, 1], color=RED, alpha=0.12); ax.plot(B[:, 0], B[:, 1], color=RED, lw=2, label='with superheat to 500 °C: η = 40.2 %, exit x = 0.79')
+    ax.fill(A[:, 0], A[:, 1], color=BLUE, alpha=0.15); ax.plot(A[:, 0], A[:, 1], color=BLUE, lw=2, label='saturated steam at 100 bar: η = 37.2 %, exit x = 0.66')
+    ax.plot([sat.s], [sat.T - 273.15], 'o', color=BLUE); ax.plot([sup.s], [500], 'o', color=RED)
+    ax.text(sup.s + 0.1, 505, 'superheated\n100 bar, 500 °C', fontsize=8, color=RED)
+    ax.text(3.2, 150, 'wet steam\n(liquid + vapour)', fontsize=9, ha='center')
+    ax.text(8.3, 300, 'superheated\nsteam', fontsize=10, ha='center')
+    ax.set_xlabel('specific entropy s (kJ/kg·K)'); ax.set_ylabel('temperature (°C)')
+    ax.set_xlim(0, 9.5); ax.set_ylim(0, 650); ax.legend(fontsize=8, loc='upper left')
+    ax.set_title('Rankine cycles on the T–s diagram of water (IAPWS-IF97)', fontsize=10)
+    f.tight_layout()
+    save('SHS-1-Ts')
+
+
+@fig('SHS-2-properties')
+def shs_properties():
+    from iapws import IAPWS97
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    P = 0.101325
+    Tb = IAPWS97(P=P, x=0).T
+    TL = np.linspace(274, Tb - 0.01, 80); TV = np.linspace(Tb + 0.01, 773, 120)
+    hl = [IAPWS97(P=P, T=t).h for t in TL]; hv = [IAPWS97(P=P, T=t).h for t in TV]
+    a1.plot(np.array(hl) / 1000, TL - 273.15, color=BLUE, lw=2, label='liquid')
+    a1.plot([hl[-1] / 1000, hv[0] / 1000], [Tb - 273.15] * 2, color=GREEN, lw=2, label='boiling: 2257 kJ/kg at 100 °C')
+    a1.plot(np.array(hv) / 1000, TV - 273.15, color=RED, lw=2, label='superheated: c_p ≈ 2 kJ/kg·K')
+    a1.set_xlabel('specific enthalpy (MJ/kg)'); a1.set_ylabel('temperature (°C)')
+    a1.legend(fontsize=8); a1.set_title('heating water at 1 atm', fontsize=9)
+    for Pp, col in [(0.1, BLUE), (1.0, GREEN), (5.0, ORANGE), (10.0, RED)]:
+        Tsat = IAPWS97(P=Pp, x=1).T
+        TT = np.linspace(Tsat + 0.5, 1073, 150)
+        Z = [Pp * 1e6 * IAPWS97(P=Pp, T=t).v / (461.526 * t) for t in TT]
+        a2.plot(TT - 273.15, Z, color=col, lw=2, label='%g MPa' % Pp)
+    a2.axhline(1, color=GREY, lw=0.8)
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('Z = pv/RT'); a2.legend(fontsize=8)
+    a2.set_title('superheated steam approaches an ideal gas far from saturation', fontsize=9)
+    f.tight_layout()
+    save('SHS-2-properties')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
