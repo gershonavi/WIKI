@@ -53,7 +53,7 @@ theorem efficiency_superheated (x : ℝ) (h1 : 0.79338 < x) (h2 : x < 0.79339) :
   · rw [div_lt_iff₀ hd]; nlinarith
 
 /-- Carnot limit between 500 °C and 45.81 °C. -/
-theorem carnot : (0.588 : ℝ) < 1 - 318.96 / 773.15 ∧ (1 : ℝ) - 318.96 / 773.15 < 0.589 := by
+theorem carnot : (0.587 : ℝ) < 1 - 318.96 / 773.15 ∧ (1 : ℝ) - 318.96 / 773.15 < 0.588 := by
   constructor <;> norm_num
 
 /-- Z at 0.1 MPa, 200 °C, v = 2.17249 m³/kg, R = 461.526 J/kg·K. -/
