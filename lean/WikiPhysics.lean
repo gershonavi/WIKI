@@ -210,6 +210,7 @@ import WikiPhysics.PositionMomentum
 import WikiPhysics.MaximumEntropy
 import WikiPhysics.ProbabilityAmplitude
 import WikiPhysics.Projectile
+import WikiPhysics.PulsedLaser
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
