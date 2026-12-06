@@ -20302,6 +20302,65 @@ def spw_polarization():
     save('SPW-2-polarization')
 
 
+@fig('SLO-1-modes')
+def slo_modes():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    L, h = 1.0, 0.4
+    x = np.linspace(0, L, 200)
+    a1.add_patch(Rectangle((0, -h), L, h + 0.25, fill=False, ec=INK, lw=1.5))
+    for n, c, amp in [(1, BLUE, 0.08), (2, RED, 0.06)]:
+        eta = amp * np.cos(n * np.pi * x / L)
+        a1.fill_between(x, -h, eta, color=c, alpha=0.18)
+        a1.plot(x, eta, color=c, lw=2, label='mode %d: k = %dπ/L' % (n, n))
+    a1.axhline(0, color=GREY, ls=':', lw=1)
+    a1.text(0.5, -h - 0.07, 'L', ha='center'); a1.text(1.03, -h / 2, 'h', va='center')
+    a1.set_xlim(-0.05, 1.12); a1.set_ylim(-0.52, 0.3); a1.set_aspect('equal'); a1.axis('off')
+    a1.legend(fontsize=7, loc='lower center', ncol=2, bbox_to_anchor=(0.5, -0.12))
+    a1.set_title('standing sloshing modes in a rectangular tank', fontsize=9)
+    r = np.linspace(0.02, 1.4, 300)
+    w = 0.5; g = 9.81; k = np.pi / w
+    a2.plot(r, np.sqrt(g * k * np.tanh(k * w * r)), color=INK, lw=2.2, label='potential theory  √(gk·tanh kh)')
+    a2.plot(r, k * np.sqrt(g * w * r), color=ORANGE, ls='--', lw=1.5, label='shallow water  k√(gh)')
+    a2.axhline(np.sqrt(g * k), color=GREEN, ls=':', lw=1.5, label='deep water  √(gk)')
+    a2.errorbar([0.8], [7.86], yerr=[0.10], fmt='o', color=RED, capsize=4, label='Bäuerlein & Avila (2021)')
+    a2.set_ylim(0, 10); a2.set_xlabel('fill ratio h / w   (w = 0.5 m)'); a2.set_ylabel('ω₁ (rad/s)')
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('first-mode frequency vs filling depth', fontsize=9)
+    f.tight_layout()
+    save('SLO-1-modes')
+
+
+@fig('SLO-2-free-surface')
+def slo_free_surface():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9), gridspec_kw={'width_ratios': [1.1, 1]})
+    th = np.radians(10)
+    R = np.array([[np.cos(th), -np.sin(th)], [np.sin(th), np.cos(th)]])
+    box = np.array([[-2, 0], [2, 0], [2, 2], [-2, 2]]) @ R.T
+    bp = Polygon(box, closed=True, fill=False, ec=INK, lw=1.5); a1.add_patch(bp)
+    y0 = 1.0 * np.cos(th)
+    liq = a1.add_patch(Rectangle((-3, -1), 6, y0 + 1, color=BLUE, alpha=0.18, lw=0)); liq.set_clip_path(bp)
+    ln, = a1.plot([-3, 3], [y0, y0], color=BLUE, lw=2); ln.set_clip_path(bp)
+    rig = np.array([[-2, 1], [2, 1]]) @ R.T
+    a1.plot(rig[:, 0], rig[:, 1], color=GREY, ls='--', lw=1.2)
+    gain = a1.add_patch(Polygon([rig[0], [0, y0], [-3, y0]], closed=True, color=RED, alpha=0.45, lw=0)); gain.set_clip_path(bp)
+    lose = a1.add_patch(Polygon([rig[1], [0, y0], [3, y0]], closed=True, color=GREEN, alpha=0.45, lw=0)); lose.set_clip_path(bp)
+    a1.annotate('', (-1.1, y0 + 0.25), (1.1, y0 + 0.25), arrowprops=dict(arrowstyle='->', color=INK, lw=1.4,
+                connectionstyle='arc3,rad=0.3'))
+    a1.text(1.0, rig[1, 1] + 0.12, 'lost', color=GREEN, fontsize=8); a1.text(-1.9, rig[0, 1] - 0.3, 'gained', color=RED, fontsize=8)
+    a1.text(-2.5, 2.55, 'liquid surface stays level; a wedge moves to the low side', fontsize=7.5)
+    a1.text(-0.2, -0.45, 'shift of liquid G = (i / V) · tan φ', fontsize=8, ha='center')
+    a1.set_xlim(-2.6, 2.6); a1.set_ylim(-0.7, 2.8); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('free-surface effect in a heeled tank (φ = 10°)', fontsize=9)
+    n = np.arange(1, 6)
+    rise = 900 * (10 * 8 ** 3 / 12) / 5e6 / n ** 2 * 100
+    a2.bar(n, rise, color=[ORANGE, BLUE, BLUE, BLUE, BLUE])
+    for ni, ri in zip(n, rise):
+        a2.text(ni, ri + 0.15, '%.2f cm' % ri, ha='center', fontsize=8)
+    a2.set_xlabel('number of longitudinal compartments n'); a2.set_ylabel('virtual rise of G (cm)')
+    a2.set_title('8 m wide oil tank, 5000 t ship: loss of GM ∝ 1/n²', fontsize=9)
+    f.tight_layout()
+    save('SLO-2-free-surface')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
