@@ -23,8 +23,7 @@ namespace WikiPhysics.PointSource
 open Real
 
 theorem inverse_square (P r : ℝ) (hr : r ≠ 0) : P / (4 * π * (2 * r) ^ 2) = (P / (4 * π * r ^ 2)) / 4 := by
-  have hp : π ≠ 0 := Real.pi_ne_zero
-  field_simp; ring
+  ring
 
 theorem sound_10m : (7.95e-4 : ℝ) < 1 / (4 * π * 10 ^ 2) ∧ 1 / (4 * π * 10 ^ 2) < 7.96e-4 := by
   have h1 := Real.pi_gt_d6
