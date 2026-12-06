@@ -68,8 +68,8 @@ theorem kcbs_quantum : (2.236 : ℝ) < Real.sqrt 5 ∧ Real.sqrt 5 < 2.237 := by
 /-- With cos(π/5) = (1+√5)/4, five times cos²θ = cos(π/5)/(1+cos(π/5)) is √5. -/
 theorem kcbs_value (s : ℝ) (hs : s ^ 2 = 5) (hpos : 0 < s) :
     5 * ((1 + s) / 4) / (1 + (1 + s) / 4) = s := by
-  have h5 : (5 + s) ≠ 0 := by linarith
-  rw [div_eq_iff (by positivity)]
+  have hd : (1 + (1 + s) / 4 : ℝ) ≠ 0 := ne_of_gt (by linarith)
+  rw [div_eq_iff hd]
   nlinarith [hs]
 
 theorem chsh_deterministic :
