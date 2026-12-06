@@ -351,7 +351,7 @@
 - [x] Stress–energy tensor
 - [x] Superconducting magnet
 - [x] Superfluid helium-4
-- [ ] Superheated steam
+- [x] Superheated steam
 - [ ] Superheating
 - [ ] Superlens
 - [ ] Surface plasmon
