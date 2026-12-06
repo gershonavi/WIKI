@@ -282,6 +282,7 @@ import WikiPhysics.Superlens
 import WikiPhysics.SynchrotronRadiation
 import WikiPhysics.TemperatureMeasurement
 import WikiPhysics.SurfacePlasmon
+import WikiPhysics.SurfacePlasmonPolariton
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
