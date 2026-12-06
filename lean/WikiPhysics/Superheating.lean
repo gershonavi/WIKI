@@ -16,7 +16,7 @@ import WikiPhysics.Basic
 namespace WikiPhysics.Superheating
 
 theorem laplace_force_balance (σ r : ℝ) (hr : 0 < r) : (2 * σ / r) * (Real.pi * r ^ 2) = σ * (2 * Real.pi * r) := by
-  field_simp; ring
+  field_simp
 
 theorem laplace_1um : (2 * 0.058918 : ℝ) / 1e-6 = 117836 := by norm_num
 theorem laplace_10um : (2 * 0.058918 : ℝ) / 1e-5 = 11783.6 := by norm_num
