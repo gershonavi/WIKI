@@ -17777,6 +17777,51 @@ def pam_step():
     save('PAM-2-step')
 
 
+
+@fig('PRJ-1-angles')
+def prj_angles():
+    f, ax = plt.subplots(figsize=(7.6, 3.8))
+    U = 25.0; g = 9.81
+    for deg, col in [(15, GREY), (30, BLUE), (45, RED), (60, GREEN), (75, ORANGE)]:
+        th = np.radians(deg); T = 2 * U * np.sin(th) / g
+        t = np.linspace(0, T, 200)
+        ax.plot(U * np.cos(th) * t, U * np.sin(th) * t - g * t ** 2 / 2, color=col, lw=2, label=f'{deg}°: R = {U ** 2 * np.sin(2 * th) / g:.1f} m')
+    ax.plot(27.59, 7.96, 'o', color=BLUE); ax.text(29, 6.4, '30°: peak 7.96 m', fontsize=8, color=BLUE)
+    ax.set_xlabel('horizontal distance (m)'); ax.set_ylabel('height (m)')
+    ax.set_title('25 m/s, no air: 30° and 60° land at the same point; 45° goes furthest', fontsize=9)
+    ax.set_aspect('equal'); ax.legend(fontsize=7.5, loc='upper right')
+    f.tight_layout()
+    save('PRJ-1-angles')
+
+
+@fig('PRJ-2-realistic')
+def prj_realistic():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    v = 13.7; h = 2.1; g = 9.81
+    th = np.radians(np.linspace(20, 60, 300))
+    R = v * np.cos(th) / g * (v * np.sin(th) + np.sqrt(v ** 2 * np.sin(th) ** 2 + 2 * g * h))
+    a1.plot(np.degrees(th), R, color=BLUE, lw=2)
+    i = np.argmax(R); a1.plot(np.degrees(th[i]), R[i], 'o', color=RED)
+    a1.text(np.degrees(th[i]) + 1, R[i] - 0.3, f'optimum {np.degrees(th[i]):.1f}°: {R[i]:.2f} m', fontsize=8, color=RED)
+    a1.axvline(45, color=GREY, ls=':'); a1.text(45.5, 19.1, '45°', fontsize=8)
+    a1.set_xlabel('release angle (°)'); a1.set_ylabel('range (m)')
+    a1.set_title('shot put from 2.1 m at 13.7 m/s: best angle is below 45°', fontsize=9)
+    m = 0.145; k = 0.5 * 1.2 * 0.35 * 4.26e-3
+    for drag, col, lab in [(0, GREY, 'vacuum'), (k, RED, 'with air drag')]:
+        x, y = 0.0, 1.0; vx, vy = 40 * np.cos(np.radians(35)), 40 * np.sin(np.radians(35)); xs, ys = [x], [y]
+        dt = 0.002
+        while y >= 0:
+            sp = np.hypot(vx, vy)
+            ax_ = -drag / m * sp * vx; ay_ = -g - drag / m * sp * vy
+            vx += ax_ * dt; vy += ay_ * dt; x += vx * dt; y += vy * dt
+            xs.append(x); ys.append(y)
+        a2.plot(xs, ys, color=col, lw=2, label=f'{lab}: {xs[-1]:.0f} m')
+    a2.set_xlabel('distance (m)'); a2.set_ylabel('height (m)'); a2.legend(fontsize=8)
+    a2.set_title('baseball hit at 40 m/s, 35°: drag shortens the flight a lot', fontsize=9)
+    f.tight_layout()
+    save('PRJ-2-realistic')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

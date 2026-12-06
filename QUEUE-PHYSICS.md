@@ -282,7 +282,7 @@
 - [x] Position and momentum spaces
 - [x] Principle of maximum entropy
 - [x] Probability amplitude
-- [ ] Projectile
+- [x] Projectile
 - [ ] Pulsed laser
 - [ ] QCD matter
 - [ ] QCD vacuum
