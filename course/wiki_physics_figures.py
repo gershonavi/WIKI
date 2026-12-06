@@ -19638,6 +19638,55 @@ def spm_steps():
     save('SPM-2-steps')
 
 
+@fig('SAP-1-region')
+def sap_region():
+    f, ax = plt.subplots(figsize=(8.6, 3.9))
+    x = np.linspace(0, 10, 200)
+    s1 = 0.6 + 0.25 * np.sin(0.7 * x)
+    s2 = 3.4 + 0.3 * np.sin(0.5 * x + 1)
+    ax.fill_between(x, s1, s2, color=BLUE, alpha=0.12)
+    ax.plot(x, s1, color=INK, lw=2); ax.plot(x, s2, color=INK, lw=2)
+    ax.text(10.1, s1[-1], 'σ₁ (early): state |A⟩', va='center', fontsize=9)
+    ax.text(10.1, s2[-1], 'σ₂ (late): state ⟨B|', va='center', fontsize=9)
+    ax.text(3.2, 2.0, 'bulk Ω: δφ inside\n→ Euler–Lagrange equations\n(operator equations of motion)', fontsize=9, color=BLUE, ha='center')
+    for xx in [6.5, 8.0]:
+        ax.add_patch(FancyArrowPatch((xx, 0.6 + 0.25 * np.sin(0.7 * xx) - 0.05), (xx, 0.6 + 0.25 * np.sin(0.7 * xx) + 0.5), arrowstyle='-|>', mutation_scale=9, color=RED))
+        ax.add_patch(FancyArrowPatch((xx, 3.4 + 0.3 * np.sin(0.5 * xx + 1) + 0.05), (xx, 3.4 + 0.3 * np.sin(0.5 * xx + 1) + 0.55), arrowstyle='-|>', mutation_scale=9, color=RED))
+    ax.text(7.2, 1.55, 'boundary terms G = ∫ π δφ dσ\n→ generators → [φ, π] = iδ', fontsize=9, color=RED, ha='center')
+    ax.text(5, 4.35, 'δ⟨B|A⟩ = i ⟨B| δS |A⟩', fontsize=12, ha='center')
+    ax.set_xlim(-0.2, 13); ax.set_ylim(0, 4.8); ax.axis('off')
+    f.tight_layout()
+    save('SAP-1-region')
+
+
+@fig('SAP-2-examples')
+def sap_examples():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    from math import factorial
+    n = np.arange(0, 8)
+    for nb, col, off in [(0.5, BLUE, -0.2), (2.0, ORANGE, 0.2)]:
+        P = np.array([np.exp(-nb) * nb ** k / factorial(k) for k in n])
+        a2.bar(n + off, P, width=0.4, color=col, label='n̄ = %.1f' % nb)
+    a2.set_xlabel('quanta n left in the oscillator'); a2.set_ylabel('probability')
+    a2.set_title('kicked oscillator: Poisson, P(0) = e^(−n̄)', fontsize=9); a2.legend(fontsize=8)
+    from scipy.integrate import quad
+    gs = np.linspace(0, 4, 25)
+    m2 = []; m4 = []
+    for g in gs:
+        w = lambda p, k: p ** k * np.exp(-p * p / 2 - g * p ** 4 / 24)
+        Z = quad(lambda p: w(p, 0), -30, 30)[0]
+        m2.append(quad(lambda p: w(p, 2), -30, 30)[0] / Z)
+        m4.append(quad(lambda p: w(p, 4), -30, 30)[0] / Z)
+    m2 = np.array(m2); m4 = np.array(m4)
+    a1.fill_between(gs, 0, m2, color=BLUE, alpha=0.5, label='⟨φ²⟩')
+    a1.fill_between(gs, m2, m2 + gs / 6 * m4, color=GREEN, alpha=0.5, label='(g/6)⟨φ⁴⟩')
+    a1.axhline(1, color=RED, ls='--', lw=1.2, label='sum = 1 (Schwinger–Dyson)')
+    a1.set_xlabel('coupling g'); a1.set_ylim(0, 1.2); a1.legend(fontsize=7, loc='lower left')
+    a1.set_title('zero-dimensional φ⁴: ⟨φ S′(φ)⟩ = 1 for every g', fontsize=9)
+    f.tight_layout()
+    save('SAP-2-examples')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

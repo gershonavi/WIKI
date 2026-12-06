@@ -1,0 +1,148 @@
+'''עקרון הפעולה הקוונטי של שווינגר''' הוא גישה [[שיטה וריאציונית|וריאציונית]] ל[[מכניקת הקוונטים]] ול[[תורת השדות הקוונטית]]. את התאוריה הציג [[ג'וליאן שווינגר]] בסדרת מאמרים שהחלה ב-1950. (אין לבלבל עם עקרון וריאציוני אחר של שווינגר, לחישוב מטריצת הפיזור.)
+
+הרעיון בקצרה: ב[[מכניקה קלאסית]], [[עקרון הפעולה המינימלית]] אומר שהמסלול הפיזיקלי הוא זה שבו הפעולה אינה משתנה בסדר ראשון, <math>\delta S=0</math>. שווינגר שאל מה קורה כשהפעולה היא '''אופרטור''', ובמקום המסלול מסתכלים על '''משרעת המעבר''' בין שני מצבים קוונטיים. התשובה שלו היא משוואה אחת, ממנה נובעים גם משוואות התנועה, גם יחסי החילוף וגם משוואות שווינגר-דייסון לפונקציות גרין.
+
+== הגישה ==
+בגישה של שווינגר, [[פעולה (פיזיקה)|עקרון הפעולה]] מכוון למכניקת הקוונטים. הפעולה נעשית '''פעולה קוונטית''', כלומר אופרטור, <math>S</math>. במבט ראשון היא שונה מ[[ניסוח אינטגרל המסלולים]], שבו הפעולה היא פונקציה קלאסית, אבל בניסוח המודרני שני הפורמליזמים זהים.
+
+נניח שיש שני מצבים שמוגדרים על ידי הערכים של [[קבוצה שלמה של אופרטורים מתחלפים]] בשני זמנים. נסמן את המצב המוקדם ואת המצב המאוחר <math>|A\rangle</math> ו-<math>|B\rangle</math>, בהתאמה. נניח שבלגרנז'יאן יש פרמטר שאפשר לשנות, בדרך כלל מקור של שדה. המשוואה המרכזית של עקרון הפעולה הקוונטי של שווינגר היא:
+:<math>\delta\langle B|A\rangle=i\langle B|\delta S|A\rangle,</math>
+כאשר הנגזרת היא לפי שינויים קטנים (<math>\delta</math>) בפרמטר, ו-<math>S=\int\mathcal L\,\mathrm dt</math>, כש-<math>\mathcal L</math> הוא [[מכניקה לגרנז'יאנית|אופרטור הלגרנז'יאן]]. (ביחידות שבהן <math>\hbar=1</math>. ביחידות רגילות הגורם הוא <math>i/\hbar</math>.)
+
+'''הבנה ראשונה — המקרה הפשוט ביותר.''' ניקח המילטוניאן שאינו תלוי בזמן, ונשנה רק אותו ב-<math>\delta H</math> קבוע (מספר) לאורך הזמן <math>T</math>. אז <math>\delta S=-\delta H\cdot T</math>, והמשוואה נותנת <math>\delta\langle B|A\rangle=-i\,\delta H\,T\langle B|A\rangle</math>. לכן <math>\langle B|A\rangle\propto e^{-iHT}</math>, בדיוק התפתחות בזמן לפי משוואת שרדינגר. לשינוי בגודל של <math>\delta H=10^{-6}</math> אלקטרון-וולט, לאורך <math>T=1</math> מיקרו-שנייה, מתאים מופע של <math>\delta H\,T/\hbar=10^{-6}\times1.519\times10^{15}\times10^{-6}=1.52</math> רדיאנים. כך עובדים [[שעון אטומי|שעונים אטומיים]] ואינטרפרומטרים: הם מודדים את <math>\delta\langle B|A\rangle</math>.
+
+בניסוח של אינטגרל המסלולים, משרעת המעבר מיוצגת כסכום על כל ההיסטוריות של <math>\exp(iS)</math>, עם [[תנאי שפה]] מתאימים שמייצגים את המצבים <math>|A\rangle</math> ו-<math>|B\rangle</math>. השינוי האינפיניטסימלי במשרעת נתון אז בבירור על ידי הנוסחה של שווינגר: <math>\delta\int e^{iS}=\int i\,\delta S\,e^{iS}</math>. בכיוון ההפוך, אם מתחילים מהנוסחה של שווינגר, קל להראות שהשדות מקיימים יחסי חילוף קנוניים ואת משוואות התנועה הקלאסיות, ולכן יש להם ייצוג של אינטגרל מסלולים. הניסוח של שווינגר היה משמעותי במיוחד כי הוא יכול היה לטפל בשדות פרמיוניים, שמקיימים יחסי אנטי-חילוף, באותו פורמליזם כמו שדות בוזוניים. בכך הוא הכניס, באופן מובלע, גזירה ואינטגרציה לפי קואורדינטות שאינן מתחלפות ([[מספרי גראסמן]]).
+
+[[קובץ:SAP-1-region.svg|ממוזער|500px|תחום המרחב-זמן <math>\Omega</math> בין שני משטחים דמויי-מרחב. וריאציה של השדה בתוך התחום נותנת את משוואות התנועה, ווריאציה על השפה נותנת את המחוללים, ומהם את יחסי החילוף.]]
+
+== גזירת משוואות השדה ויחסי החילוף ==
+עקרון הפעולה הקוונטי של שווינגר נותן מסגרת אחידה לגזירה גם של משוואות התנועה וגם של תנאי הקוונטיזציה (יחסי החילוף) של תורת שדות קוונטית. [[קוונטיזציה קנונית|הפורמליזם הקנוני]] מניח את יחסי החילוף כאקסיומה, ו[[ניסוח אינטגרל המסלולים|פורמליזם אינטגרל המסלולים]] נשען על אינטגרציה פונקציונלית. בשונה משניהם, השיטה של שווינגר גוזרת את התכונות האלה ישירות מהווריאציה של אופרטור הפעולה <math>\hat S</math>.
+
+=== העיקרון הווריאציוני ===
+העיקרון קובע שהווריאציה של משרעת הטרנספורמציה בין שני משטחים דמויי-מרחב, <math>\sigma_1</math> ו-<math>\sigma_2</math>, נקבעת לפי אלמנט המטריצה של הווריאציה של אופרטור הפעולה:
+:<math>\delta\langle\sigma_2|\sigma_1\rangle=i\langle\sigma_2|\delta\hat S_{21}|\sigma_1\rangle.</math>
+בתורת שדות עם שדה כללי <math>\hat\phi</math> וצפיפות לגרנז'יאן <math>\hat{\mathcal L}(\hat\phi,\partial_\mu\hat\phi)</math>, הפעולה היא האינטגרל על נפח המרחב-זמן <math>\Omega</math> שתחום בין <math>\sigma_1</math> ל-<math>\sigma_2</math>:
+:<math>\hat S_{21}=\int_{\sigma_1}^{\sigma_2}\mathrm d^4x\,\hat{\mathcal L}(\hat\phi,\partial_\mu\hat\phi).</math>
+הווריאציה <math>\delta\hat S</math> נובעת משינויים אינפיניטסימליים באופרטור השדה, <math>\hat\phi\to\hat\phi+\delta\hat\phi</math>.
+'''הצעדים:'''
+# לפי כלל השרשרת, <math>\delta\hat{\mathcal L}=\frac{\partial\hat{\mathcal L}}{\partial\hat\phi}\delta\hat\phi+\frac{\partial\hat{\mathcal L}}{\partial(\partial_\mu\hat\phi)}\partial_\mu\delta\hat\phi</math>.
+# האיבר השני הוא <math>\partial_\mu\left(\hat\pi^\mu\delta\hat\phi\right)-\left(\partial_\mu\hat\pi^\mu\right)\delta\hat\phi</math>, לפי כלל לייבניץ, עם <math>\hat\pi^\mu=\partial\hat{\mathcal L}/\partial(\partial_\mu\hat\phi)</math>.
+# לפי [[משפט הדיברגנץ]] (או, באופן כללי יותר, [[זהויות גרין]]), האינטגרל של דיברגנץ על <math>\Omega</math> הוא אינטגרל על השפה <math>\partial\Omega</math>.
+לכן הווריאציה מתפרקת לאינטגרל "נפחי" ול[[אינטגרל משטחי]] "על השפה":
+:<math>\delta\hat S_{21}=\int_\Omega\mathrm d^4x\left[\frac{\partial\hat{\mathcal L}}{\partial\hat\phi}-\partial_\mu\left(\frac{\partial\hat{\mathcal L}}{\partial(\partial_\mu\hat\phi)}\right)\right]\delta\hat\phi+\int_{\partial\Omega}\mathrm d\sigma_\mu\,\hat\pi^\mu\delta\hat\phi,</math>
+כאשר <math>\hat\pi^\mu=\frac{\partial\hat{\mathcal L}}{\partial(\partial_\mu\hat\phi)}</math> הוא [[ארבע-וקטור]] התנע הצמוד.
+
+=== משוואות אוילר-לגראנז' ===
+שווינגר הניח שכדי שלהתפתחות המצב תהיה משמעות פיזיקלית, משרעת המעבר צריכה להיות תלויה רק בתנאי השפה ב-<math>\sigma_1</math> וב-<math>\sigma_2</math>, ולא בווריאציות שרירותיות בתוך נפח המרחב-זמן. לכן האינטגרל הנפחי בווריאציה חייב להתאפס לכל וריאציה שרירותית של השדה, <math>\delta\hat\phi</math>, שמתאפסת על השפה.
+
+מהדרישה הזו נובעות מיד [[משוואות אוילר-לגראנז']], כמשוואות תנועה של אופרטורים:
+:<math>\partial_\mu\left(\frac{\partial\hat{\mathcal L}}{\partial(\partial_\mu\hat\phi)}\right)-\frac{\partial\hat{\mathcal L}}{\partial\hat\phi}=0.</math>
+'''דוגמה — אוסצילטור הרמוני.''' עבור <math>\hat L=\tfrac12m\dot{\hat q}^2-\tfrac12m\omega^2\hat q^2</math>, החלק הנפחי של <math>\delta\hat S</math> הוא <math>\int\mathrm dt\left(-m\ddot{\hat q}-m\omega^2\hat q\right)\delta q</math>. הדרישה שיתאפס נותנת <math>\ddot{\hat q}=-\omega^2\hat q</math>: משוואת האוסצילטור, כמשוואה בין אופרטורים בתמונת הייזנברג. הפתרון הוא <math>\hat q(t)=\hat q(0)\cos\omega t+\frac{\hat p(0)}{m\omega}\sin\omega t</math>.
+
+=== יחסי חילוף קנוניים ===
+החלק שנשאר בווריאציה של הפעולה הוא איבר השפה. אם השפות הן משטחי זמן קבוע <math>t_1</math> ו-<math>t_2</math>, אלמנט המשטח הוא <math>\mathrm d\sigma_\mu=(\mathrm d^3x,0,0,0)</math>, ואיבר השפה כולל את התנע הקנוני <math>\hat\pi=\hat\pi^0</math>. הווריאציה של הפעולה נעשית אז הפרש של מחוללים <math>\hat G</math> בשתי השפות:
+:<math>\delta\hat S_{21}=\hat G(t_2)-\hat G(t_1),\qquad\hat G(t)=\int\mathrm d^3x\,\hat\pi(\mathbf x,t)\,\delta\hat\phi(\mathbf x,t).</math>
+לפי עקרון הפעולה הקוונטי, המחולל <math>\hat G</math> יוצר טרנספורמציות יוניטריות אינפיניטסימליות של השדות. '''למה:''' אם <math>\delta\langle\sigma_2|\sigma_1\rangle=i\langle\sigma_2|\hat G(t_2)|\sigma_1\rangle-\ldots</math>, אז השינוי במצב בזמן <math>t_2</math> הוא <math>\langle\sigma_2|\to\langle\sigma_2|(1+i\hat G)</math>, כלומר טרנספורמציה יוניטרית <math>U=1+i\hat G</math>. אופרטור <math>\hat A</math> משתנה אז לפי <math>U^\dagger\hat AU</math>. עבור אופרטור כללי <math>\hat A</math>, הטרנספורמציה האינפיניטסימלית ש-<math>\hat G</math> יוצר נתונה על ידי החילוף:
+:<math>\delta\hat A=i[\hat G,\hat A].</math>
+כשבוחנים את הווריאציה של אופרטור השדה <math>\hat\phi(\mathbf y,t)</math> עצמו, מציבים <math>\hat A=\hat\phi(\mathbf y,t)</math>:
+:<math>\delta\hat\phi(\mathbf y,t)=i\left[\int\mathrm d^3x\,\hat\pi(\mathbf x,t)\,\delta\hat\phi(\mathbf x,t),\ \hat\phi(\mathbf y,t)\right].</math>
+אם מניחים שהווריאציה <math>\delta\hat\phi</math> מתחלפת עם אופרטורי השדה (וריאציה שהיא מספר, c-number), אפשר להוציא אותה מהחילוף:
+:<math>\delta\hat\phi(\mathbf y,t)=i\int\mathrm d^3x\,\delta\hat\phi(\mathbf x,t)\,[\hat\pi(\mathbf x,t),\hat\phi(\mathbf y,t)].</math>
+כדי שהמשוואה הזו תתקיים לכל פונקציית וריאציה שרירותית <math>\delta\hat\phi(\mathbf x,t)</math>, הגרעין של האינטגרל חייב להיות [[פונקציית הדלתא של דיראק]]: <math>i[\hat\pi(\mathbf x,t),\hat\phi(\mathbf y,t)]=\delta^{(3)}(\mathbf x-\mathbf y)</math>. מכאן נובע [[יחס חילוף קנוני|יחס החילוף הקנוני]]:
+:<math>[\hat\phi(\mathbf y,t),\hat\pi(\mathbf x,t)]=i\delta^{(3)}(\mathbf y-\mathbf x).</math>
+לכן הקוונטיזציה של השדה אינה הנחה שרירותית, אלא תוצאה הכרחית של איברי השפה בעקרון הפעולה של שווינגר.
+
+'''דוגמה — חלקיק יחיד.''' עבור <math>L=\tfrac12m\dot q^2-V(q)</math>, איבר השפה הוא <math>G=p\,\delta q</math>, עם <math>p=m\dot q</math>. הדרישה <math>\delta q=i[G,q]=i\,\delta q\,[p,q]</math> מתקיימת רק אם <math>[p,q]=-i</math>, כלומר <math>[q,p]=i</math>, ביחידות רגילות <math>i\hbar</math>. '''בדיקה:''' <math>i\cdot\delta q\cdot(-i)=-i^2\delta q=\delta q</math> ✓. אילו היה כתוב בלגרנז'יאן <math>\tfrac12m\dot q^2</math> עם מקדם אחר, למשל <math>m\dot q^2</math>, היה <math>p=2m\dot q</math>, ויחס החילוף היה מתאים לתנע הזה. התנע הקנוני, ולא <math>m\dot q</math>, הוא מה שמשלים את <math>q</math>.
+
+== דוגמה מחושבת: אוסצילטור שמקבל מכה ==
+המקרה החשוב ביותר בשימוש של שווינגר הוא שינוי של '''מקור''' חיצוני <math>J(t)</math> שמצומד לקואורדינטה: <math>L\to L+J(t)\hat q</math>. אז <math>\delta S=\int\mathrm dt\,\delta J(t)\,\hat q(t)</math>, ולכן לפי העיקרון
+:<math>\frac{\delta}{\delta J(t)}\ln\langle0_+|0_-\rangle_J=i\,\langle\hat q(t)\rangle_J,</math>
+כאשר <math>\langle0_+|0_-\rangle_J</math> היא משרעת "הישרדות הוואקום": ההסתברות שאוסצילטור שהתחיל במצב היסוד יימצא בו גם בסוף, אחרי שהמקור פעל עליו.
+# '''משוואת התנועה עם מקור.''' <math>m(\ddot q+\omega^2q)=J</math>. לפי עקרון שווינגר, היא מתקיימת לערך התצפית.
+# '''פונקציית גרין.''' הפתרון שמתאים לתנאי שפה של ואקום בשני הקצוות (תדירויות חיוביות יוצאות לעתיד ושליליות לעבר) הוא <math>\langle q(t)\rangle=\int D(t-t')J(t')\,\mathrm dt'</math>, עם <math>D(t)=\frac i{2m\omega}e^{-i\omega|t|}</math>. '''בדיקה:''' מחוץ ל-<math>t=0</math>, <math>D''=-\omega^2D</math>. ב-<math>t=0</math> לנגזרת יש קפיצה, <math>D'(0^+)-D'(0^-)=\frac i{2m\omega}(-2i\omega)=\frac1m</math>, ולכן <math>m(D''+\omega^2D)=\delta(t)</math> ✓.
+# '''אינטגרציה לפי <math>J</math>.''' מאחר ש-<math>\delta\ln Z/\delta J=i\int DJ</math>, מתקבל
+#:<math>\ln\langle0_+|0_-\rangle_J=\frac i2\iint J(t)D(t-t')J(t')=-\frac1{4m\omega}\iint J(t)J(t')e^{-i\omega|t-t'|}\,\mathrm dt\,\mathrm dt'.</math>
+# '''ההסתברות.''' החלק הממשי של הביטוי הוא <math>-\frac1{4m\omega}\iint JJ'\cos\omega(t-t')=-\frac{|\tilde J(\omega)|^2}{4m\omega}</math>, עם <math>\tilde J(\omega)=\int J(t)e^{i\omega t}\mathrm dt</math>. לכן
+#:<math>|\langle0_+|0_-\rangle_J|^2=e^{-\bar n},\qquad\bar n=\frac{|\tilde J(\omega)|^2}{2m\hbar\omega}.</math>
+# '''מכה רגעית.''' עבור <math>J=p_0\delta(t)</math> (מכה שמעבירה תנע <math>p_0</math>), <math>\tilde J=p_0</math>, ולכן <math>\bar n=\frac{p_0^2}{2m\hbar\omega}=\frac{p_0^2/2m}{\hbar\omega}</math>: האנרגיה הקלאסית שהמכה מעבירה, חלקי גודל הקוונטום. התוצאה הגיונית לחלוטין, והיא מתקבלת כאן בלי לכתוב אף פונקציית גל.
+# '''מספרים.''' עבור <math>p_0=m=\hbar=\omega=1</math>: <math>\bar n=0.5</math>, וההסתברות שהאוסצילטור יישאר במצב היסוד היא <math>e^{-0.5}=0.607</math>. ההתפלגות המלאה של מספר הקוונטים היא [[התפלגות פואסון]], <math>P(n)=e^{-\bar n}\bar n^n/n!</math>: 0.607, 0.303, 0.076, 0.013. האוסצילטור נמצא ב[[מצב קוהרנטי]].
+אותו חישוב, עם <math>\omega\to\sqrt{k^2+m^2}</math> לכל אופן, נותן את מספר הפוטונים שזרם קלאסי פולט. זו נקודת המוצא של [[תורת המקורות]] של שווינגר.
+
+[[קובץ:SAP-2-examples.svg|ממוזער|500px|משמאל: זהות שווינגר-דייסון בתורת <math>\phi^4</math> בממד אפס. <math>\langle\phi^2\rangle</math> יורד כשהצימוד גדל, ו-<math>(g/6)\langle\phi^4\rangle</math> משלים אותו בדיוק ל-1. מימין: ההתפלגות של מספר הקוונטים באוסצילטור שקיבל מכה היא פואסונית.]]
+
+== גזירת משוואות שווינגר-דייסון ==
+אפשר לגזור את [[משוואת שווינגר-דייסון|משוואות שווינגר-דייסון]] ישירות מעקרון הפעולה הקוונטי של שווינגר, בלי להיעזר ב[[ניסוח אינטגרל המסלולים|פורמליזם האינטגרל הפונקציונלי]]. בגישה הזו, שאת דרכה סלל [[ג'וליאן שווינגר]], נשענים על כך שהשדות הם אופרטורים ועל [[קוונטיזציה קנונית|יחסי החילוף הקנוניים]] שנובעים מעקרון הפעולה.
+
+=== עקרון הפעולה ומשוואות השדה ===
+עקרון הפעולה של שווינגר קובע שהווריאציה של משרעת המעבר בין שני מצבים, <math>\langle\text{out}|\text{in}\rangle</math>, תחת וריאציה של פרמטרים או שדות, פרופורציונלית לאלמנט המטריצה של הווריאציה של אופרטור הפעולה <math>\hat S</math>:
+:<math>\delta\langle\text{out}|\text{in}\rangle=i\left\langle\text{out}\left|\delta\hat S\right|\text{in}\right\rangle.</math>
+עבור תורת שדה סקלרי עם הפונקציונל
+:<math>S[\phi]=\int\mathrm d^4x\left(\tfrac12\partial_\mu\phi\,\partial^\mu\phi-V(\phi)\right),</math>
+העיקרון גורר שמשוואות אוילר-לגראנז' מתקיימות כמשוואות תנועה של אופרטורים (משוואות הייזנברג):
+:<math>\square\hat\phi(x)+V'\left(\hat\phi(x)\right)=0.</math>
+כשמצמדים מקור חיצוני <math>J(x)</math> לשדה באופן ליניארי, באיבר <math>\int J(x)\phi(x)\,\mathrm d^4x</math>, משוואת האופרטורים נעשית:
+:<math>\square_x\hat\phi(x)+V'\left(\hat\phi(x)\right)=J(x).</math>
+
+=== מכפלות מסודרות בזמן ואיברי מגע ===
+[[פונקציית גרין]] (פונקציית המתאם) עם <math>n+1</math> נקודות מוגדרת כערך התצפית בוואקום של [[מכפלה מסודרת בזמן|המכפלה המסודרת בזמן]] של אופרטורי השדה:
+:<math>G_{n+1}(x,x_1,\ldots,x_n)=\left\langle\Omega\left|T\{\hat\phi(x)\hat\phi(x_1)\cdots\hat\phi(x_n)\}\right|\Omega\right\rangle.</math>
+כדי לגזור את משוואות שווינגר-דייסון, מפעילים על פונקציית גרין הזו את האופרטור הדיפרנציאלי <math>\square_x</math>. אופרטור סידור הזמן <math>T</math> כולל [[פונקציית מדרגה|פונקציות מדרגה של הוויסייד]], <math>\theta(t-t')</math>. לכן נגזרות הזמן שבתוך הדלמברטיאן, <math>\square_x=\partial_t^2-\nabla^2</math>, פועלות גם על פונקציות המדרגה, ויוצרות [[פונקציית הדלתא של דיראק|פונקציות דלתא]] ("איברי מגע").
+
+לפי ההגדרה של סידור בזמן לשני שדות:
+:<math>T\left\{\hat\phi(x)\hat\phi(y)\right\}=\theta\left(x^0-y^0\right)\hat\phi(x)\hat\phi(y)+\theta\left(y^0-x^0\right)\hat\phi(y)\hat\phi(x).</math>
+נגזור פעם ראשונה לפי <math>x^0</math>. מאחר ש-<math>\partial_t\theta(t)=\delta(t)</math> ו-<math>\partial_t\theta(-t)=-\delta(t)</math>:
+:<math>\partial_{x^0}T\left\{\hat\phi(x)\hat\phi(y)\right\}=T\left\{\dot{\hat\phi}(x)\hat\phi(y)\right\}+\delta\left(x^0-y^0\right)\left[\hat\phi(x),\hat\phi(y)\right].</math>
+החילוף של שדות בזמנים שווים מתאפס, <math>\left[\hat\phi(\mathbf x,t),\hat\phi(\mathbf y,t)\right]=0</math>, ולכן האיבר השני נעלם. בגזירה השנייה לפי הזמן:
+:<math>\partial_{x^0}^2T\left\{\hat\phi(x)\hat\phi(y)\right\}=T\left\{\ddot{\hat\phi}(x)\hat\phi(y)\right\}+\delta\left(x^0-y^0\right)\left[\dot{\hat\phi}(x),\hat\phi(y)\right].</math>
+כאן עקרון הפעולה של שווינגר, דרך יחסי החילוף הקנוניים שנגזרו ממנו (<math>\hat\pi=\dot{\hat\phi}</math>), קובע:
+:<math>\left[\dot{\hat\phi}(\mathbf x,t),\hat\phi(\mathbf y,t)\right]=-i\delta^{(3)}(\mathbf x-\mathbf y).</math>
+לכן:
+:<math>\left(\partial_{x^0}^2-\nabla_x^2\right)T\left\{\hat\phi(x)\hat\phi(y)\right\}=T\left\{\left[\square_x\hat\phi(x)\right]\hat\phi(y)\right\}-i\delta^{(4)}(x-y).</math>
+'''בדיקה בשדה חופשי (אוסצילטור).''' לאוסצילטור עם <math>m=1</math>, <math>\langle0|T\{q(t)q(0)\}|0\rangle=\frac1{2\omega}e^{-i\omega|t|}</math>. כשמפעילים עליו <math>\partial_t^2+\omega^2</math>, הקפיצה בנגזרת נותנת <math>\frac1{2\omega}(-2i\omega)\delta(t)=-i\delta(t)</math>, ואילו <math>T\{(\ddot q+\omega^2q)q\}=0</math> לפי משוואת התנועה. בדיוק <math>-i\delta</math>, כמו שהנוסחה צופה ✓.
+
+כשמכלילים זאת ל-<math>n</math> שדות בתוך המכפלה המסודרת בזמן, האופרטור הדיפרנציאלי יוצר סכום של פונקציות דלתא, אחת לכל ארגומנט <math>x_k</math>:
+:<math>\square_x\left\langle T\left\{\hat\phi(x)\hat\phi(x_1)\cdots\hat\phi(x_n)\right\}\right\rangle=\left\langle T\left\{\left[\square_x\hat\phi(x)\right]\hat\phi(x_1)\cdots\hat\phi(x_n)\right\}\right\rangle-i\sum_{j=1}^n\delta^{(4)}\left(x-x_j\right)\left\langle T\left\{\hat\phi(x_1)\cdots\hat\phi\left(x_{j-1}\right)\hat\phi\left(x_{j+1}\right)\cdots\hat\phi(x_n)\right\}\right\rangle.</math>
+
+=== משוואת שווינגר-דייסון ===
+כשמציבים את משוואת התנועה של האופרטורים, <math>\square\hat\phi=-V'\left(\hat\phi\right)</math>, בביטוי שלמעלה, מקבלים את משוואת השדה הקלאסית בתוך פונקציית המתאם, ובתוספת איברי מגע קוונטיים:
+:<math>\square_xG_{n+1}(x,x_1,\ldots,x_n)+\left\langle T\left\{V'\left(\hat\phi(x)\right)\hat\phi(x_1)\cdots\hat\phi(x_n)\right\}\right\rangle=-i\sum_{j=1}^n\delta^{(4)}\left(x-x_j\right)G_{n-1}\left(x_1,\ldots,\hat x_j,\ldots,x_n\right),</math>
+כאשר <math>\hat x_j</math> מסמן שהארגומנט הזה מושמט.
+בפורמליזם של מקורות פונקציונליים, פונקציות המתאם הן נגזרות של הפונקציונל היוצר <math>Z[J]</math>. לכן השדה <math>\hat\phi(x)</math> שבתוך המכפלה המסודרת בזמן מוחלף בנגזרת הפונקציונלית <math>\frac1i\frac\delta{\delta J(x)}</math>, ואפשר לכתוב את משוואת שווינגר-דייסון בקצרה כמשוואה דיפרנציאלית פונקציונלית ל-<math>Z[J]</math>:
+:<math>\left[\square_x\left(\frac1i\frac\delta{\delta J(x)}\right)+V'\left(\frac1i\frac\delta{\delta J(x)}\right)\right]Z[J]=J(x)Z[J].</math>
+הגזירה הזו מראה שמשוואות שווינגר-דייסון הן תוצאה של משוואות התנועה, יחד עם אי-החילופיות של אופרטורים מסודרים בזמן, וכל זאת במסגרת האופרטורית בלבד.
+
+==== דוגמה מחושבת: משוואת שווינגר-דייסון בממד אפס ====
+את התוכן של המשוואות רואים היטב במודל צעצוע שבו "השדה" הוא משתנה ממשי אחד, והפעולה האוקלידית היא <math>S(\phi)=\tfrac12\phi^2+\tfrac g{24}\phi^4</math>. שם התפקיד של "משוואת התנועה עם איברי מגע" הוא הזהות
+:<math>\int\mathrm d\phi\,\frac{\mathrm d}{\mathrm d\phi}\left[\phi\,e^{-S(\phi)}\right]=0\quad\Rightarrow\quad\langle1\rangle-\langle\phi\,S'(\phi)\rangle=0\quad\Rightarrow\quad\langle\phi^2\rangle+\frac g6\langle\phi^4\rangle=1.</math>
+האיבר "1" הוא איבר המגע: הוא נובע מגזירת <math>\phi</math> עצמו, בדיוק כמו פונקציית הדלתא שנובעת מגזירת פונקציית המדרגה. '''בדיקה נומרית''' (אינטגרציה ישירה):
+* <math>g=0.5</math>: <math>\langle\phi^2\rangle=0.8386</math>, <math>\langle\phi^4\rangle=1.9369</math>, ו-<math>0.8386+\tfrac{0.5}6\times1.9369=1.0000</math>;
+* <math>g=1</math>: <math>0.7505+\tfrac16\times1.4969=1.0000</math>;
+* <math>g=2</math>: <math>0.6449+\tfrac26\times1.0652=1.0000</math>.
+הזהות מדויקת לכל <math>g</math>, גם כשתורת ההפרעות נכשלת. לכן משתמשים במשוואות שווינגר-דייסון מחוץ לתורת ההפרעות: ב[[כרומודינמיקה קוונטית|QCD]] פותרים אותן בקיטוע כדי ללמוד על כליאה ועל שבירת סימטריה כירלית.
+
+== יישום היסטורי: המומנט המגנטי של האלקטרון ==
+בתוכנית העבודה של שווינגר בפורמליזם האופרטורי של QED (1948–1951) הוא חישב את התיקון הראשון למומנט המגנטי של האלקטרון. לפי [[משוואת דיראק]], <math>g=2</math>. בסדר הראשון בצימוד, מתקבל
+:<math>\frac g2=1+\frac\alpha{2\pi}=1+\frac1{2\pi\times137.036}=1.0011614.</math>
+קוש ופולי מדדו ב-1948 <math>g/2=1.00119\pm0.00005</math>. התחזית של שווינגר בתוך פס השגיאה, וערך דיראק, <math>g/2=1</math>, נשלל בבירור. הנוסחה <math>\alpha/2\pi</math> חקוקה על המצבה של שווינגר.
+
+== ראו גם ==
+* [[שדה מקור]]
+* [[משוואת שווינגר-דייסון]]
+* [[ניסוח אינטגרל המסלולים]]
+* [[קוונטיזציה קנונית]]
+* [[עקרון הפעולה המינימלית]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/SchwingerActionPrinciple.lean SchwingerActionPrinciple.lean]:
+* העקביות של המחולל <math>G=p\,\delta q</math> עם <math>[q,p]=i</math>; מקדם פונקציית גרין של פיינמן, <math>m\cdot\frac i{2m\omega}\cdot(-2i\omega)=1</math> (במספרים מרוכבים); הזהות <math>\bar n=(p_0^2/2m)/\hbar\omega</math> לאוסצילטור שקיבל מכה; ואינטגרנד שווינגר-דייסון בממד אפס עם הבדיקה הנומרית ב-<math>g=1</math>.
+* הערך הניסיוני הוא אקסיומה עם פס שגיאה: <math>g/2=1.00119\pm0.00005</math> (קוש ופולי, 1948). התחזית <math>1+\alpha/2\pi</math> נמצאת בתוכו (<code>schwinger_within_error_bar</code>, עם חסמים על <math>\pi</math>), וערך דיראק <math>g/2=1</math> נשלל.
+
+== לקריאה נוספת ==
+* J. Schwinger, "The theory of quantized fields. I", ''Phys. Rev.'' 82 (1951) 914.
+* J. Schwinger, ''Quantum Kinematics and Dynamics'', Benjamin, 1970.
+* K. A. Milton (ed.), ''A Quantum Legacy: Seminal Papers of Julian Schwinger'', World Scientific, 2000.
+* P. Kusch, H. M. Foley, "The magnetic moment of the electron", ''Phys. Rev.'' 74 (1948) 250.
+
+[[קטגוריה:תורת ההפרעות]]
+[[קטגוריה:תורת השדות הקוונטית]]
+[[קטגוריה:עקרונות פיזיקליים]]

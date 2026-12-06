@@ -322,7 +322,7 @@
 - [x] Scalar field theory
 - [x] Scale invariance
 - [x] Scanning probe microscopy
-- [ ] Schwinger's quantum action principle
+- [x] Schwinger's quantum action principle
 - [ ] Scientific law
 - [ ] Scintillation (physics)
 - [ ] Scintillator
