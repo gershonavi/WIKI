@@ -274,7 +274,7 @@
 - [x] Physics education
 - [x] Planck postulate
 - [x] Planck relation
-- [ ] Point particle
+- [x] Point particle
 - [ ] Point source
 - [ ] Polaron
 - [ ] Polymer physics

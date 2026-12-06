@@ -227,3 +227,4 @@
 - [ ] 222. Planck postulate — "where n is an integer (1, 2, 3, ...)": הרמה n = 0 חייבת להיכלל; בלעדיה הסכום הסטטיסטי אינו נותן את חוק פלאנק (בגבול kT ≪ hν המתנד נמצא במצב n = 0). צ"ל (0, 1, 2, ...).
 - [ ] 223. Physics education — שגיאת לשון בפרק Research: "It a subfield of educational research" — חסר "is".
 - [ ] 224. Planck relation — בפרק Spectral forms האות y משמשת ל-"angular wavelength" (E = ħc/y); הסימון המקובל הוא ƛ = λ/2π (reduced wavelength), ו-y אינו סימון מוכר. כדאי להחליף ל-ƛ.
+- [ ] 225. Point particle — בפרק Point mass נאמר שגופים כדוריים מתנהגים כנקודות "as long as they do not touch each other"; זה מדויק רק לגופים בעלי סימטריה כדורית (צפיפות התלויה ברדיוס בלבד). כדאי להוסיף "spherically symmetric", כי כדור לא-אחיד בכיוונים (למשל פחוס) אינו שקול לנקודה גם מרחוק.

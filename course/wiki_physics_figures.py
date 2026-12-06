@@ -17288,6 +17288,74 @@ def prl_bohr():
     save('PRL-3-bohr')
 
 
+
+@fig('PPT-1-shell')
+def ppt_shell():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    a1.set_aspect('equal'); a1.axis('off')
+    th = np.linspace(0, 2 * np.pi, 200)
+    a1.plot(np.cos(th), np.sin(th), color=BLUE, lw=2)
+    t0 = 0.9
+    a1.plot([np.cos(t0), np.cos(t0)], [-np.sin(t0), np.sin(t0)], color=ORANGE, lw=3, label='ring at angle θ')
+    P = (2.4, 0)
+    a1.plot(*P, 'o', color=RED); a1.text(2.45, 0.08, 'P', fontsize=10)
+    a1.plot([0, P[0]], [0, 0], color=GREY, ls=':'); a1.text(1.2, -0.15, 'r', fontsize=9)
+    a1.plot([np.cos(t0), P[0]], [np.sin(t0), 0], color=INK, lw=1); a1.text(1.75, 0.45, 's', fontsize=9)
+    a1.plot([0, np.cos(t0)], [0, np.sin(t0)], color=GREY, lw=1); a1.text(0.18, 0.42, 'R', fontsize=9)
+    a1.add_patch(Arc((0, 0), 0.5, 0.5, theta1=0, theta2=np.degrees(t0), color=INK)); a1.text(0.3, 0.08, 'θ', fontsize=9)
+    a1.set_xlim(-1.3, 2.8); a1.set_ylim(-1.3, 1.3); a1.legend(fontsize=8, loc='lower left')
+    a1.set_title('shell theorem: summing rings of a thin shell', fontsize=9)
+    r = np.linspace(0.02, 4, 400)
+    g_ball = np.where(r < 1, r, 1 / r ** 2); g_shell = np.where(r < 1, 0, 1 / r ** 2)
+    a2.plot(r, 1 / r ** 2, color=GREY, ls='--', label='point mass: GM/r²')
+    a2.plot(r, g_ball, color=BLUE, lw=2, label='uniform ball')
+    a2.plot(r, g_shell, color=ORANGE, lw=2, label='thin shell')
+    a2.axvline(1, color=INK, ls=':', lw=0.8); a2.text(1.05, 2.6, 'surface r = R', fontsize=8)
+    a2.set_ylim(0, 3); a2.set_xlabel('r / R'); a2.set_ylabel('field / (GM/R²)')
+    a2.set_title('outside, a sphere is exactly a point', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('PPT-1-shell')
+
+
+@fig('PPT-2-sizes')
+def ppt_sizes():
+    f, ax = plt.subplots(figsize=(8.6, 3.0))
+    items = [(5.29e-11, 'Bohr radius\n52 900 fm', BLUE), (2.4263e-12, 'Compton wavelength\nof electron, 2426 fm', GREY),
+             (2.818e-15, 'classical electron\nradius 2.82 fm', ORANGE), (0.841e-15, 'proton charge\nradius 0.84 fm', RED),
+             (1e-18, 'electron: no structure\nseen above this', GREEN)]
+    for i, (x, lab, col) in enumerate(items):
+        ax.plot(x, 0, 'o', color=col, ms=9)
+        ax.text(x, 0.35 if i % 2 == 0 else -0.6, lab, ha='center', fontsize=8, color=col)
+    ax.set_xscale('log'); ax.set_xlim(1e-19, 1e-9); ax.set_ylim(-1, 1); ax.set_yticks([])
+    ax.axhline(0, color=INK, lw=0.8)
+    ax.set_xlabel('length (m)')
+    ax.set_title('how “point-like” are the particles?', fontsize=9)
+    f.tight_layout()
+    save('PPT-2-sizes')
+
+
+@fig('PPT-3-earnshaw')
+def ppt_earnshaw():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    x = np.linspace(-0.9, 0.9, 200); X, Y = np.meshgrid(x, x)
+    ch = [(1, 1), (1, -1), (-1, 1), (-1, -1)]
+    V = sum(1 / np.sqrt((X - a) ** 2 + (Y - b) ** 2) for a, b in ch)
+    cs = a1.contour(X, Y, V, levels=20, cmap='viridis')
+    a1.plot(0, 0, 'o', color=RED); a1.set_aspect('equal')
+    a1.set_title('potential of 4 equal charges at (±1, ±1)', fontsize=9)
+    a1.set_xlabel('x'); a1.set_ylabel('y')
+    z = np.linspace(-0.9, 0.9, 200)
+    Vx = sum(1 / np.sqrt((z - a) ** 2 + b ** 2 + 0 ** 2) for a, b in ch)
+    Vz = sum(1 / np.sqrt(a ** 2 + b ** 2 + z ** 2) for a, b in ch)
+    a2.plot(z, Vx - Vx[100], color=BLUE, lw=2, label='along x (in the plane): minimum')
+    a2.plot(z, Vz - Vz[100], color=RED, lw=2, label='along z (out of the plane): maximum')
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.set_xlabel('displacement from centre'); a2.set_ylabel('V − V(0)  (arb.)')
+    a2.set_title('Earnshaw: a saddle, never a minimum in 3D', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('PPT-3-earnshaw')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
