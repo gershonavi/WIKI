@@ -341,7 +341,7 @@
 - [x] Sound speed gradient
 - [x] Space physics
 - [x] Specific heat capacity
-- [ ] Spectral line
+- [x] Spectral line
 - [ ] Spin 1/2
 - [ ] Spin–orbit interaction
 - [ ] Spinor
