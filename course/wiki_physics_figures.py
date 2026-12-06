@@ -21203,6 +21203,95 @@ def skp_soil():
     save('SKP-3-soil')
 
 
+@fig('SET-1-components')
+def set_components():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.4), gridspec_kw=dict(width_ratios=[1, 1.15]))
+    a1.set_xlim(0, 4); a1.set_ylim(0, 4); a1.set_aspect('equal'); a1.axis('off')
+    for i in range(4):
+        for j in range(4):
+            if i == 0 and j == 0:
+                col, lab = RED, 'energy\ndensity'
+            elif i == 0 or j == 0:
+                col, lab = ORANGE, 'momentum\ndensity' if j == 0 else 'energy\nflux'
+            elif i == j:
+                col, lab = BLUE, 'pressure'
+            else:
+                col, lab = GREEN, 'shear'
+            a1.add_patch(Rectangle((j + 0.04, 3 - i + 0.04), 0.92, 0.92, color=col, alpha=0.35))
+            a1.text(j + 0.5, 3 - i + 0.62, 'T%s%s' % ('⁰¹²³'[i], '⁰¹²³'[j]), ha='center', fontsize=10)
+            a1.text(j + 0.5, 3 - i + 0.25, lab, ha='center', fontsize=6.5)
+    a1.set_title('T^{μν}: row μ = which component of 4-momentum,\ncolumn ν = across which surface it flows', fontsize=9)
+    a2.set_xlim(-0.3, 3.3); a2.set_ylim(-0.4, 3.0); a2.set_aspect('equal'); a2.axis('off')
+    # a cube face with flux arrows
+    sq = Polygon([[0.5, 0.3], [2.3, 0.3], [2.3, 2.1], [0.5, 2.1]], closed=True, fill=False, ec=INK, lw=1.5)
+    a2.add_patch(sq)
+    a2.text(1.4, 2.25, 'surface x = const (area A)', ha='center', fontsize=8)
+    a2.annotate('', (3.1, 1.6), (1.4, 1.6), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.2))
+    a2.text(2.45, 1.7, 'Tˣˣ A: x-momentum\nper second\n= normal force', fontsize=7.5, color=BLUE)
+    a2.annotate('', (2.6, 1.25), (1.4, 0.8), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.2))
+    a2.annotate('', (1.4, 1.25), (1.4, 0.8), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.2, ls='--'))
+    a2.text(2.45, 0.65, 'Tʸˣ A: y-momentum\nper second\n= shear force', fontsize=7.5, color=GREEN)
+    a2.annotate('', (3.1, 0.15), (1.4, 0.15), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2.2))
+    a2.text(0.0, -0.3, 'T⁰ˣ A: energy per second (power) through the surface', fontsize=7.5, color=ORANGE)
+    a2.set_title('reading a column: flow across one surface', fontsize=9)
+    f.tight_layout()
+    save('SET-1-components')
+
+
+@fig('SET-2-waves')
+def set_waves():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    x = np.linspace(0, 4 * np.pi, 600)
+    A, k, m = 1.0, 1.0, 1.2
+    w = np.sqrt(k * k + m * m)
+    th = k * x
+    u = 0.5 * A ** 2 * (w ** 2 + k ** 2) * np.sin(th) ** 2 + 0.5 * m ** 2 * A ** 2 * np.cos(th) ** 2
+    S = A ** 2 * w * k * np.sin(th) ** 2
+    a1.plot(x, u, color=RED, lw=2, label='energy density T⁰⁰')
+    a1.plot(x, S, color=BLUE, lw=2, label='energy flux T⁰ˣ')
+    a1.axhline(A ** 2 * w ** 2 / 2, color=RED, ls='--', lw=1); a1.axhline(A ** 2 * w * k / 2, color=BLUE, ls='--', lw=1)
+    a1.set_xlabel('x (t = 0)'); a1.legend(fontsize=8, loc='upper right'); a1.set_ylim(0, 3.6)
+    a1.set_title('Klein–Gordon wave, k = 1, m = 1.2 (c = ħ = 1): dashed = averages', fontsize=9)
+    kk = np.linspace(0.01, 4, 300)
+    for mm, col in [(0, INK), (0.5, BLUE), (1.2, RED)]:
+        ww = np.sqrt(kk ** 2 + mm ** 2)
+        a2.plot(kk, kk / ww, color=col, lw=2, label='⟨T⁰ˣ⟩/⟨T⁰⁰⟩, m = %.1f' % mm)
+        if mm > 0:
+            a2.plot(kk, ww / kk, color=col, lw=1, ls=':')
+    a2.axhline(1, color=GREY, lw=0.8)
+    a2.set_ylim(0, 2.5); a2.set_xlabel('k'); a2.set_ylabel('speed / c')
+    a2.text(0.5, 2.2, 'dotted: phase velocity ω/k > c', fontsize=8)
+    a2.set_title('energy moves at the group velocity k/ω ≤ c', fontsize=9)
+    a2.legend(fontsize=8, loc='center right')
+    f.tight_layout()
+    save('SET-2-waves')
+
+
+@fig('SET-3-gamma')
+def set_gamma():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    th = [('GR: full Tμν (γ = 1)', 1, GREEN), ('Newton/Soldner (γ = 0)', 0, ORANGE), ('Nordström: trace T only (γ = −1)', -1, RED)]
+    for lab, g, col in th:
+        a1.axhline(g, color=col, lw=2, label=lab)
+    data = [('Eddington 1919\nSobral', 1.261, 0.137), ('Eddington 1919\nPríncipe', 0.839, 0.343)]
+    for i, (lab, g, e) in enumerate(data):
+        a1.errorbar([i], [g], yerr=[e], fmt='o', color=INK, capsize=4)
+        a1.text(i, g + e + 0.08, lab, ha='center', fontsize=7.5)
+    a1.set_xlim(-0.8, 1.8); a1.set_ylim(-1.4, 1.9); a1.set_xticks([])
+    a1.set_ylabel('PPN γ'); a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('bending of starlight by the Sun: 0.88″ (1+γ)', fontsize=9)
+    d2 = [('Hipparcos\n1997', 0.997, 0.003), ('VLBI\n2004', 0.99983, 0.00045), ('VLBI\n2011', 0.99992, 0.00012), ('Cassini\n2003', 1.000021, 0.000023)]
+    for i, (lab, g, e) in enumerate(d2):
+        a2.errorbar([i], [(g - 1) * 1e3], yerr=[e * 1e3], fmt='o', color=INK, capsize=4)
+        a2.text(i, (g - 1) * 1e3 - e * 1e3 - 0.9, lab, ha='center', fontsize=7.5)
+    a2.axhline(0, color=GREEN, lw=2)
+    a2.set_ylim(-7.5, 2); a2.set_xlim(-0.6, 3.6); a2.set_xticks([])
+    a2.set_ylabel('(γ − 1) × 10³')
+    a2.set_title('modern tests (the rival theories are 10³–2×10³ off scale)', fontsize=9)
+    f.tight_layout()
+    save('SET-3-gamma')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
