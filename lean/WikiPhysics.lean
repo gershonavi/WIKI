@@ -245,6 +245,7 @@ import WikiPhysics.RotationOperator
 import WikiPhysics.RotationalSpectroscopy
 import WikiPhysics.RydbergConstant
 import WikiPhysics.ScalarFieldTheory
+import WikiPhysics.ScaleInvariance
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
