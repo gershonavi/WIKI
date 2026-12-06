@@ -281,7 +281,7 @@
 - [x] Polymer science
 - [x] Position and momentum spaces
 - [x] Principle of maximum entropy
-- [ ] Probability amplitude
+- [x] Probability amplitude
 - [ ] Projectile
 - [ ] Pulsed laser
 - [ ] QCD matter

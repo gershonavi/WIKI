@@ -17729,6 +17729,54 @@ def mxe_continuous():
     save('MXE-3-continuous')
 
 
+
+@fig('PAM-1-doubleslit')
+def pam_doubleslit():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    y = np.linspace(-10, 10, 800)
+    env = np.sinc(y / 8) ** 2
+    phi = 2 * np.pi * y / 2.5
+    p1 = env / 2; p2 = env / 2
+    a1.plot(y, p1 + p2, color=GREY, ls='--', lw=2, label='|ψ₁|² + |ψ₂|²  (adding probabilities)')
+    a1.plot(y, p1 + p2 + 2 * np.sqrt(p1 * p2) * np.cos(phi), color=BLUE, lw=2, label='|ψ₁ + ψ₂|²  (adding amplitudes)')
+    a1.set_xlabel('position on the screen (arb.)'); a1.set_ylabel('probability density')
+    a1.set_title('double slit: the interference term 2|ψ₁||ψ₂|cos(φ₁ − φ₂)', fontsize=9); a1.legend(fontsize=7.5, loc='upper right')
+    a2.set_aspect('equal')
+    for ph, col, lab in [(0, GREEN, 'φ = 0: |sum|² = 4'), (2 * np.pi / 3, ORANGE, 'φ = 120°: |sum|² = 1'), (np.pi, RED, 'φ = 180°: |sum|² = 0')]:
+        a2.add_patch(FancyArrowPatch((0, 0), (1, 0), arrowstyle='->', color=INK, mutation_scale=12))
+        a2.add_patch(FancyArrowPatch((1, 0), (1 + np.cos(ph), np.sin(ph)), arrowstyle='->', color=col, mutation_scale=12))
+        a2.plot([0, 1 + np.cos(ph)], [0, np.sin(ph)], color=col, ls=':', lw=1.5)
+        a2.text(1 + np.cos(ph) + 0.05, np.sin(ph) + 0.08, lab, fontsize=7.5, color=col)
+    a2.set_xlim(-0.3, 2.9); a2.set_ylim(-0.4, 1.3); a2.axis('off')
+    a2.set_title('two unit amplitudes added as arrows in the complex plane', fontsize=9)
+    f.tight_layout()
+    save('PAM-1-doubleslit')
+
+
+@fig('PAM-2-step')
+def pam_step():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    E = np.linspace(1.0001, 5, 300)
+    k1 = np.sqrt(E); k2 = np.sqrt(E - 1)
+    R = ((k1 - k2) / (k1 + k2)) ** 2; T = k2 / k1 * (2 * k1 / (k1 + k2)) ** 2
+    a1.plot(E, R, color=RED, lw=2, label='reflection R')
+    a1.plot(E, T, color=BLUE, lw=2, label='transmission T = (k₂/k₁)|t|²')
+    a1.plot(E, (2 * k1 / (k1 + k2)) ** 2, color=GREY, ls='--', label='|t|² alone (> 1!)')
+    a1.plot(2, 17 - 12 * np.sqrt(2), 'o', color=RED); a1.text(2.1, 0.06, 'E = 2V₀: R = 0.029', fontsize=8)
+    a1.set_xlabel('E / V₀'); a1.legend(fontsize=7.5); a1.set_ylim(0, 1.8)
+    a1.set_title('step potential: the current, not |amplitude|², is conserved', fontsize=9)
+    x = np.linspace(0, 1, 300)
+    a2.fill_between(x[x < 1 / 3], 2 * np.sin(np.pi * x[x < 1 / 3]) ** 2, color=ORANGE, alpha=0.4, label='P(0 < x < L/3) = 0.196')
+    a2.plot(x, 2 * np.sin(np.pi * x) ** 2, color=BLUE, lw=2, label='ground state |ψ₁|²')
+    for t, col in [(0, GREEN), (0.5, RED)]:
+        psi = (np.sqrt(2) * np.sin(np.pi * x) + np.sqrt(2) * np.sin(2 * np.pi * x) * np.exp(-1j * 2 * np.pi * t)) / np.sqrt(2)
+        a2.plot(x, np.abs(psi) ** 2, color=col, lw=1.3, ls='--', label=f'(ψ₁ + ψ₂)/√2 at t = {t} T')
+    a2.set_xlabel('x / L'); a2.set_ylabel('probability density'); a2.legend(fontsize=7)
+    a2.set_title('particle in a box: superpositions slosh back and forth', fontsize=9)
+    f.tight_layout()
+    save('PAM-2-step')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
