@@ -323,7 +323,7 @@
 - [x] Scale invariance
 - [x] Scanning probe microscopy
 - [x] Schwinger's quantum action principle
-- [ ] Scientific law
+- [=] Scientific law — מכוסה ב[[חוק טבע]]
 - [ ] Scintillation (physics)
 - [ ] Scintillator
 - [ ] Screw axis
