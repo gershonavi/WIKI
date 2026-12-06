@@ -338,7 +338,7 @@
 - [x] Solar cell efficiency
 - [x] Solar phenomena
 - [x] Sound pressure
-- [ ] Sound speed gradient
+- [x] Sound speed gradient
 - [ ] Space physics
 - [ ] Specific heat capacity
 - [ ] Spectral line

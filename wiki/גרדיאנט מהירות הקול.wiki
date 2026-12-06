@@ -51,7 +51,9 @@
 * [[חזיון תעתועים]] (אותה תופעה באור)
 
 == אימות פורמלי ==
-LEANLINK
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/SoundSpeedGradient.lean SoundSpeedGradient.lean]:
+* מקדם הטמפרטורה (0.606 מטרים בשנייה למעלה), מהירות הקול ב-20°C, הגרדיאנט באטמוספירה הסטנדרטית, רדיוס הקרן (86 קילומטרים), מרחק אזור הצל (1,175–1,176 מטרים), הרדיוס באוקיינוס, וגובה נקודת הפנייה של קרן בזווית של 1°.
+* הערך הניסיוני הוא אקסיומה עם פס שגיאה: מהירות הקול באוויר יבש ב-0°C, <math>331.29\pm0.04</math> מטרים בשנייה (וונג, 1986). הנוסחה של לפלס, שעליה נשען מקדם הטמפרטורה, נמצאת בתוכו (<code>laplace_within_error_bar</code>), ושימוש בערך של 20°C (343 מטרים בשנייה) ב-0°C נשלל.
 
 == לקריאה נוספת ==
 * W. H. Munk, "Sound channel in an exponentially stratified ocean, with application to SOFAR", ''J. Acoust. Soc. Am.'' 55 (1974) 220.
