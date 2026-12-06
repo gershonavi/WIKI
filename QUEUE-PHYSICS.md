@@ -357,7 +357,7 @@
 - [ ] Surface plasmon
 - [ ] Surface plasmon polariton
 - [ ] Surface science
-- [ ] Symmetry in quantum mechanics
+- [x] Symmetry in quantum mechanics
 - [ ] Synchrotron radiation
 - [ ] Temperature measurement
 - [ ] Tensor derivative (continuum mechanics)

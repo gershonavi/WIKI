@@ -21554,6 +21554,192 @@ def suh_gold():
     save('SUH-2-gold')
 
 
+# ===================================================================== Superlens (עדשת-על)
+def _sls_tslab(kx, em, eh, d, k0):
+    """TM (H-field) transmission of a slab em (thickness d) embedded in host eh."""
+    kz1 = np.sqrt(eh * k0 ** 2 - kx ** 2 + 0j)
+    kz2 = np.sqrt(em * k0 ** 2 - kx ** 2 + 0j)
+    kz1 = np.where(kz1.imag < 0, -kz1, kz1)
+    kz2 = np.where(kz2.imag < 0, -kz2, kz2)
+    p1, p2 = kz1 / eh, kz2 / em
+    r = (p2 - p1) / (p1 + p2)
+    t12, t21 = 2 * p1 / (p1 + p2), 2 * p2 / (p1 + p2)
+    return t12 * t21 * np.exp(1j * kz2 * d) / (1 - r ** 2 * np.exp(2j * kz2 * d)), kz1
+
+
+@fig('SLS-1-transfer')
+def sls_transfer():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1, 1.15]})
+    # left: Veselago flat lens, ray picture
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.add_patch(Rectangle((0, -1.6), 2.0, 3.2, fc='#dbe7f5', ec=INK))
+    a1.text(1.0, 1.75, 'slab n = −1, thickness d', ha='center', fontsize=9)
+    S = (-0.8, 0.0)
+    a1.plot(*S, 'o', color=RED); a1.text(S[0] - 0.1, -0.3, 'source', fontsize=9, ha='center', color=RED)
+    for sl in [-1.2, -0.6, 0.6, 1.2]:
+        y0 = S[1] + sl * 0.8           # height where ray hits front face
+        y1 = y0 - sl * 2.0             # n = −1: ray continues with mirrored slope
+        y2 = y1 + sl * 1.2
+        a1.plot([S[0], 0], [S[1], y0], color=RED, lw=1.2)
+        a1.plot([0, 2.0], [y0, y1], color=RED, lw=1.2)
+        a1.plot([2.0, 3.2], [y1, y2], color=RED, lw=1.2)
+    a1.plot(0.8, 0, '*', color=ORANGE, ms=11); a1.text(0.8, -1.45, 'internal focus\n(depth a)', ha='center', fontsize=8, color=ORANGE)
+    a1.plot(3.2, 0, '*', color=GREEN, ms=13); a1.text(3.25, 0.25, 'image', ha='center', fontsize=9, color=GREEN)
+    a1.annotate('', (0, -1.9), (-0.8, -1.9), arrowprops=dict(arrowstyle='<->', color=GREY))
+    a1.text(-0.4, -2.15, 'a', ha='center', fontsize=10)
+    a1.annotate('', (3.2, -1.9), (2.0, -1.9), arrowprops=dict(arrowstyle='<->', color=GREY))
+    a1.text(2.6, -2.15, 'd − a', ha='center', fontsize=10)
+    a1.set_xlim(-1.3, 3.6); a1.set_ylim(-2.4, 2.0)
+    a1.set_title('Veselago–Pendry flat lens (rays)', fontsize=10)
+    # right: |transfer function| object -> image plane, Fang et al. geometry
+    lam = 365.0; k0 = 2 * np.pi / lam; eh = 2.301; d = 35.0; a = 40.0
+    q = np.linspace(0.01, 8, 1600)
+    kx = q * k0
+    for em, col, lab in [(-2.4012 + 0.2488j, BLUE, 'silver at 365 nm, ε_m = −2.40 + 0.25i'),
+                         (-2.4012 + 0.8j, ORANGE, 'lossier metal, ε_m = −2.40 + 0.80i')]:
+        t, kz1 = _sls_tslab(kx, em, eh, d, k0)
+        a2.semilogy(q, np.abs(np.exp(1j * kz1 * a) * t), color=col, lw=2, label=lab)
+    kz1 = np.sqrt(eh * k0 ** 2 - kx ** 2 + 0j); kz1 = np.where(kz1.imag < 0, -kz1, kz1)
+    a2.semilogy(q, np.abs(np.exp(1j * kz1 * (a + d))), color=RED, lw=2, ls='--', label='control: 75 nm of PMMA, no silver')
+    a2.axvline(np.sqrt(eh), color=GREY, lw=0.8, ls=':')
+    a2.text(np.sqrt(eh) + 0.08, 60, '← propagating | evanescent →', fontsize=8, color=GREY)
+    a2.axvline(365 / 120, color=INK, lw=0.8, ls=':')
+    a2.text(365 / 120 + 0.08, 8, '120 nm grating', fontsize=8)
+    a2.set_ylim(1e-5, 200); a2.set_xlim(0, 8)
+    a2.set_xlabel('transverse wavenumber k_x / k₀'); a2.set_ylabel('|field transfer|, object → image')
+    a2.legend(fontsize=7.5, loc='lower left')
+    a2.set_title('40 nm PMMA + 35 nm slab, λ = 365 nm (TM)', fontsize=10)
+    f.tight_layout()
+    save('SLS-1-transfer')
+
+
+@fig('SLS-2-image')
+def sls_image():
+    lam = 365.0; k0 = 2 * np.pi / lam; eh = 2.301; d = 35.0; a = 40.0
+    N, L = 4096, 4000.0
+    x = (np.arange(N) - N // 2) * L / N
+    f, axs = plt.subplots(1, 2, figsize=(10.5, 3.9))
+    for ax, (w, sep, ttl) in zip(axs, [(40, 120, 'two 40 nm slits, 120 nm apart'), (40, 80, 'two 40 nm slits, 80 nm apart')]):
+        obj = ((np.abs(x - sep / 2) < w / 2) | (np.abs(x + sep / 2) < w / 2)).astype(float)
+        F = np.fft.fft(np.fft.ifftshift(obj))
+        kx = 2 * np.pi * np.fft.fftfreq(N, L / N)
+        t, kz1 = _sls_tslab(np.abs(kx), -2.4012 + 0.2488j, eh, d, k0)
+        Hl = np.exp(1j * kz1 * a) * t
+        Hc = np.exp(1j * kz1 * (a + d))
+        Il = np.abs(np.fft.fftshift(np.fft.ifft(F * Hl))) ** 2
+        Ic = np.abs(np.fft.fftshift(np.fft.ifft(F * Hc))) ** 2
+        w_ = np.abs(x) < 310
+        ax.fill_between(x[w_], 0, obj[w_], color=GREY, alpha=0.3, label='object (slits in Cr)')
+        ax.plot(x[w_], Il[w_] / Il.max(), color=BLUE, lw=2, label='image with silver superlens')
+        ax.plot(x[w_], Ic[w_] / Ic.max(), color=RED, lw=2, ls='--', label='image without silver (control)')
+        ax.set_xlim(-300, 300); ax.set_ylim(0, 1.25)
+        ax.set_xlabel('x (nm)'); ax.set_ylabel('intensity (normalised)')
+        ax.set_title(ttl, fontsize=10)
+    axs[0].legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('SLS-2-image')
+
+
+@fig('SLS-3-hyperlens')
+def sls_hyperlens():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    # left: isofrequency contours in units of k0
+    ed = 1.78 ** 2; em = -2.4012; fr = 0.5
+    ex = fr * em + (1 - fr) * ed               # in-plane (parallel to layers)
+    ez = em * ed / (fr * ed + (1 - fr) * em)   # normal to layers
+    th = np.linspace(0, 2 * np.pi, 300)
+    a1.plot(np.sqrt(ed) * np.cos(th), np.sqrt(ed) * np.sin(th), color=GREY, lw=2, label='isotropic Al₂O₃: circle, |k| ≤ 1.78 k₀')
+    kxx = np.linspace(-6, 6, 400)
+    kz = np.sqrt(ex * (1 - kxx ** 2 / ez))
+    a1.plot(kxx, kz, color=BLUE, lw=2, label='Ag/Al₂O₃ stack: hyperbola, open')
+    a1.plot(kxx, -kz, color=BLUE, lw=2)
+    a1.set_xlim(-6, 6); a1.set_ylim(-4.5, 4.5); a1.set_aspect('equal')
+    a1.axhline(0, color=GREY, lw=0.5); a1.axvline(0, color=GREY, lw=0.5)
+    a1.set_xlabel('k_x / k₀ (along the layers)'); a1.set_ylabel('k_z / k₀ (across the layers)')
+    a1.text(-5.8, 3.9, 'ε_x = %.2f,  ε_z = %.1f' % (ex, ez), fontsize=8, color=BLUE)
+    a1.legend(fontsize=7.5, loc='lower center')
+    a1.set_title('isofrequency curves (TM, λ = 365 nm)', fontsize=10)
+    # right: cylindrical hyperlens schematic
+    a2.set_aspect('equal'); a2.axis('off')
+    r1, r2 = 1.0, 2.4
+    for i, r in enumerate(np.linspace(r1, r2, 9)):
+        tt = np.linspace(0, np.pi, 200)
+        a2.plot(r * np.cos(tt), r * np.sin(tt), color=GREY if i % 2 else INK, lw=1.0)
+    for ang in [np.radians(84), np.radians(96)]:
+        a2.plot([r1 * np.cos(ang), 3.4 * np.cos(ang)], [r1 * np.sin(ang), 3.4 * np.sin(ang)], color=RED, lw=1.8)
+        a2.plot(r1 * np.cos(ang), r1 * np.sin(ang), 'o', color=RED, ms=5)
+    a2.text(0, 0.25, 'two lines, spacing s\n(on inner surface r₁)', ha='center', fontsize=7.5, color=RED)
+    a2.text(0, 3.55, 'spacing s·r₂/r₁ at outer surface:\nlarge enough for an ordinary microscope', ha='center', fontsize=8)
+    a2.text(2.55, 1.6, 'Ag / Al₂O₃\nlayers', fontsize=8, ha='left')
+    a2.annotate('', (r1, -0.15), (0, -0.15), arrowprops=dict(arrowstyle='<->', color=GREY)); a2.text(0.5, -0.4, 'r₁', ha='center')
+    a2.annotate('', (-r2, -0.15), (0, -0.15), arrowprops=dict(arrowstyle='<->', color=GREY)); a2.text(-1.2, -0.4, 'r₂', ha='center')
+    a2.set_xlim(-3, 3); a2.set_ylim(-0.6, 4.3)
+    a2.set_title('cylindrical hyperlens: radial channels magnify', fontsize=10)
+    f.tight_layout()
+    save('SLS-3-hyperlens')
+
+
+@fig('SQM-1-rotations')
+def sqm_rotations():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa
+    def Rx(t):
+        c, s = np.cos(t), np.sin(t); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+    def Ry(t):
+        c, s = np.cos(t), np.sin(t); return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+    fig = plt.figure(figsize=(10, 3.8))
+    book = [np.array([0, 0, 1.0]), np.array([1.0, 0, 0])]
+    cases = [('start', np.eye(3)), ('first Rx(90°), then Ry(90°)', Ry(np.pi / 2) @ Rx(np.pi / 2)),
+             ('first Ry(90°), then Rx(90°)', Rx(np.pi / 2) @ Ry(np.pi / 2))]
+    for k, (title, M) in enumerate(cases):
+        ax = fig.add_subplot(1, 3, k + 1, projection='3d')
+        for v, col, lab in [(book[0], RED, 'spine'), (book[1], BLUE, 'cover')]:
+            w = M @ v
+            ax.quiver(0, 0, 0, *w, color=col, lw=2.5, arrow_length_ratio=0.15)
+            ax.text(*(1.15 * w), lab, color=col, fontsize=8)
+        for e, l in [((1.3, 0, 0), 'x'), ((0, 1.3, 0), 'y'), ((0, 0, 1.3), 'z')]:
+            ax.plot([0, e[0]], [0, e[1]], [0, e[2]], color=GREY, lw=0.8); ax.text(*e, l, color=GREY)
+        ax.set_xlim(-1, 1); ax.set_ylim(-1, 1); ax.set_zlim(-1, 1)
+        ax.set_xticks([]); ax.set_yticks([]); ax.set_zticks([])
+        ax.set_title(title, fontsize=9); ax.view_init(20, 35)
+    fig.suptitle('rotations about different axes do not commute: [J_x, J_y] = i J_z', fontsize=10)
+    fig.tight_layout()
+    save('SQM-1-rotations')
+
+
+@fig('SQM-2-degeneracy')
+def sqm_degeneracy():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.3))
+    for col, (lab, deg) in enumerate([('1D oscillator', lambda n: 1), ('2D oscillator\nSU(2)', lambda n: n + 1),
+                                       ('3D oscillator\nSU(3)', lambda n: (n + 1) * (n + 2) // 2), ('hydrogen\nSO(4)', None)]):
+        x0 = col * 2.2
+        for n in range(4):
+            if deg is None:
+                E = 4 - 4 / (n + 1) ** 2; d = (n + 1) ** 2
+            else:
+                E = n + 0.5 * (1 + (col if col < 3 else 0)); d = deg(n)
+                E = n + 1
+            a1.plot([x0, x0 + 1.6], [E, E], color=BLUE if deg else RED, lw=2)
+            a1.text(x0 + 1.65, E, '×%d' % d, fontsize=8, va='center')
+        a1.text(x0 + 0.8, -0.2, lab, ha='center', va='top', fontsize=8)
+    a1.set_xlim(-0.3, 9); a1.set_ylim(-1.2, 4.6); a1.axis('off')
+    a1.set_title('symmetry ⇒ degeneracy (levels n = 0…3, degeneracy shown)', fontsize=9)
+    S = [0, -1, -2, -3]; rows = [[('Δ⁻', -1.5), ('Δ⁰', -0.5), ('Δ⁺', 0.5), ('Δ⁺⁺', 1.5)], [('Σ*⁻', -1), ('Σ*⁰', 0), ('Σ*⁺', 1)],
+                                 [('Ξ*⁻', -0.5), ('Ξ*⁰', 0.5)], [('Ω⁻', 0)]]
+    mass = [1232, 1384.6, 1533.4, 1672.45]
+    for s, row, m in zip(S, rows, mass):
+        for name, I3 in row:
+            a2.plot(I3, s, 'o', ms=14, color=RED if name == 'Ω⁻' else BLUE, alpha=0.8)
+            a2.text(I3, s + 0.28, name, ha='center', fontsize=9)
+        a2.text(2.3, s, '%.0f MeV' % m, va='center', fontsize=9)
+    for s in [-0.5, -1.5, -2.5]:
+        a2.text(3.4, s, '↓ %.0f' % (mass[int(-s + 0.5)] - mass[int(-s - 0.5)]), fontsize=8, color=GREEN, va='center')
+    a2.text(-1.9, -3.55, 'Gell-Mann 1962: Ω⁻ at ≈1680 MeV; found 1964: 1686 ± 12 MeV', fontsize=8, color=RED)
+    a2.set_xlim(-2.2, 4.4); a2.set_ylim(-3.8, 0.7); a2.set_xlabel('isospin I₃'); a2.set_ylabel('strangeness S')
+    a2.set_title('the SU(3) decuplet: equal mass spacing predicts the Ω⁻', fontsize=9)
+    f.tight_layout()
+    save('SQM-2-degeneracy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
