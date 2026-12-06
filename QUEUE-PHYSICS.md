@@ -336,7 +336,7 @@
 - [x] Sinusoidal plane wave
 - [x] Slosh dynamics
 - [x] Solar cell efficiency
-- [ ] Solar phenomena
+- [x] Solar phenomena
 - [ ] Sound pressure
 - [ ] Sound speed gradient
 - [ ] Space physics
