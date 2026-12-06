@@ -24849,6 +24849,142 @@ def wip_galaxy():
     f.tight_layout()
     save('WIP-3-galaxy')
 
+# ===================================================================== Yang–Mills existence and mass gap (קיום יאנג-מילס ופער המסה)
+@fig('YMG-1-running')
+def ymg_running():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    mu = np.logspace(np.log10(0.12), 3, 400)
+    L5 = 0.0878
+    a = 4 * np.pi / ((23 / 3) * np.log(mu ** 2 / L5 ** 2))
+    a1.semilogx(mu, a, color=RED, lw=2, label='QCD, 5 flavours, one loop: α_s(M_Z) = 0.118')
+    a1.plot([91.19], [0.118], 'o', color=INK); a1.text(110, 0.13, 'M_Z', fontsize=8)
+    al = 1 / (137.036 - 2 / (3 * np.pi) * np.log(mu / 0.000511))
+    a1.semilogx(mu, al * 20, color=BLUE, lw=1.5, ls='--', label='QED α × 20 (grows slowly)')
+    a1.set_ylim(0, 0.6); a1.set_xlabel('energy scale μ (GeV)'); a1.set_ylabel('coupling')
+    a1.set_title('asymptotic freedom: strong at low energy', fontsize=10); a1.legend(fontsize=7.5)
+    r = np.linspace(0.05, 1.5, 300)
+    hbarc = 0.1973269804
+    V = -4 / 3 * 0.3 * hbarc / r + 0.1936 / hbarc * r
+    a2.plot(r, V, color=BLUE, lw=2, label='V(r) = −(4/3)α_s ħc/r + σ r')
+    a2.plot(r, 0.1936 / hbarc * r, color=GREY, ls=':', label='σ = (440 MeV)² = 0.98 GeV/fm ≈ 16 t-force')
+    a2.set_ylim(-1.5, 1.6); a2.set_xlabel('quark–antiquark separation r (fm)'); a2.set_ylabel('potential energy (GeV)')
+    a2.set_title('confinement: energy grows linearly with distance', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('YMG-1-running')
+
+
+@fig('YMG-2-correlator')
+def ymg_corr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    t = np.arange(0, 16)
+    m0, m1 = 0.35, 0.60
+    C = 1.0 * np.exp(-m0 * t) + 0.8 * np.exp(-m1 * t)
+    rng = np.random.default_rng(3)
+    err = C * (0.002 + 0.004 * t / 15)
+    Cn = C * (1 + rng.normal(0, 1, len(t)) * (0.002 + 0.004 * t / 15))
+    a1.errorbar(t, Cn, yerr=err, fmt='o', color=INK, ms=4, capsize=2, label='correlator ⟨O(t) O(0)⟩ (illustrative)')
+    a1.semilogy(t, np.exp(-m0 * t), color=RED, ls='--', label='lightest state: e^(−Δt)')
+    a1.set_yscale('log'); a1.set_xlabel('Euclidean time t (lattice units)'); a1.set_ylabel('C(t)')
+    a1.set_title('the mass gap sets the slowest decay', fontsize=10); a1.legend(fontsize=7.5)
+    meff = np.log(Cn[:-1] / Cn[1:])
+    a2.plot(t[:-1], meff, 'o', color=BLUE, label='m_eff(t) = ln[C(t)/C(t+1)]')
+    a2.axhline(m0, color=RED, ls='--', label='plateau = Δ (lattice units)')
+    a2.set_ylim(0.2, 0.8); a2.set_xlabel('t'); a2.set_ylabel('effective mass')
+    a2.set_title('effective mass: excited states die out', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('YMG-2-correlator')
+
+
+@fig('YMG-3-spectrum')
+def ymg_spec():
+    f, ax = plt.subplots(figsize=(8, 4.4))
+    states = ['0⁺⁺', '2⁺⁺', '0⁻⁺']
+    m = [1730, 2400, 2590]; e = [80, 120, 130]
+    for i, (s, mm, ee) in enumerate(zip(states, m, e)):
+        ax.fill_between([i - 0.3, i + 0.3], mm - ee, mm + ee, color=BLUE, alpha=0.25)
+        ax.plot([i - 0.3, i + 0.3], [mm, mm], color=BLUE, lw=2)
+        ax.text(i + 0.32, mm, '%d ± %d' % (mm, ee), fontsize=8, va='center')
+    ax.errorbar([-0.05], [1723], yerr=[[6], [7]], fmt='s', color=RED, capsize=4, label='f₀(1710), PDG 2026: 1723 +7/−6 MeV')
+    ax.axhline(0, color=GREY, lw=1); ax.text(1.0, 120, 'perturbation theory: massless gluons, no gap', fontsize=8, color=GREY, ha='center')
+    ax.set_xticks(range(3)); ax.set_xticklabels(states)
+    ax.set_ylabel('mass (MeV)'); ax.set_ylim(-100, 3000); ax.set_xlim(-0.6, 2.9)
+    ax.set_title('pure SU(3) glueballs on the lattice (Morningstar & Peardon 1999)', fontsize=10)
+    ax.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('YMG-3-spectrum')
+
+# ===================================================================== Kristian Birkeland (קריסטיאן בירקלנד)
+@fig('KBI-1-currents')
+def kbi_currents():
+    f = plt.figure(figsize=(10.5, 4.3))
+    a1 = f.add_subplot(1, 2, 1, projection='polar')
+    th = np.linspace(0, 2 * np.pi, 400)
+    a1.set_theta_zero_location('S'); a1.set_theta_direction(1)
+    r1, r2 = 22, 26
+    a1.scatter(th[::8], np.full_like(th[::8], r1), c=np.where(np.sin(th[::8]) > 0, RED, BLUE), s=12)
+    a1.scatter(th[::8], np.full_like(th[::8], r2), c=np.where(np.sin(th[::8]) > 0, BLUE, RED), s=12)
+    a1.set_rmax(40); a1.set_rticks([10, 20, 30]); a1.set_yticklabels(['80°', '70°', '60°'], fontsize=7)
+    a1.set_xticks(np.radians([0, 90, 180, 270])); a1.set_xticklabels(['midnight', 'dawn', 'noon', 'dusk'], fontsize=8)
+    a1.set_title('Region 1 (inner) and Region 2 (outer)\nred: into the ionosphere, blue: out', fontsize=9)
+    a2 = f.add_subplot(1, 2, 2)
+    dB = np.linspace(20, 1200, 200) * 1e-9
+    K = dB / 1.25663706212e-6
+    circ = 1.7605e7
+    a2.plot(dB * 1e9, K * circ / 1e6, color=BLUE, lw=2, label='I = (ΔB/μ₀) × 17,600 km of oval')
+    a2.axhspan(1, 10, color=GREEN, alpha=0.15, label='observed totals: 10⁶–10⁷ A (Potemra 1980)')
+    for d in (100, 300):
+        a2.plot([d], [d * 1e-9 / 1.25663706212e-6 * circ / 1e6], 'o', color=INK)
+    a2.set_xlabel('transverse magnetic perturbation ΔB (nT)'); a2.set_ylabel('total sheet current (MA)')
+    a2.set_title('Ampère: ΔB = μ₀K across a current sheet', fontsize=10); a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('KBI-1-currents')
+
+
+@fig('KBI-2-nitrogen')
+def kbi_nitrogen():
+    from scipy.optimize import brentq
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    T = np.linspace(1500, 4000, 200)
+    K3000 = (10 ** -0.913) ** 2
+    K = K3000 * np.exp(-181000 / 8.314462618 * (1 / T - 1 / 3000))
+    x = np.array([brentq(lambda y: y * y - k * (0.79 - y / 2) * (0.21 - y / 2), 0, 0.2) for k in K])
+    a1.plot(T, x * 100, color=BLUE, lw=2, label='equilibrium NO in air (van ’t Hoff, ΔH = 181 kJ/mol)')
+    a1.plot([2000, 3000], [0.805, 4.63], 'o', color=RED, label='from NIST-JANAF log K_f')
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('NO in air at equilibrium (%)')
+    a1.set_title('why the arc must be hot', fontsize=10); a1.legend(fontsize=7.5)
+    t = np.linspace(0, 1.2, 300)
+    a2.plot(t * 1000, 3000 - 2000 * (1 - np.exp(-t / 0.002)), color=RED, lw=2, label='fast quench (ms): NO frozen in')
+    a2.plot(t * 1000, 3000 - 2000 * (1 - np.exp(-t / 0.3)), color=GREY, lw=1.5, ls='--', label='slow cooling: NO decomposes back')
+    a2.set_xscale('symlog', linthresh=1); a2.set_xlabel('time after leaving the arc (ms)'); a2.set_ylabel('gas temperature (K)')
+    a2.set_title('Birkeland–Eyde furnace: heat, then freeze (schematic)', fontsize=10); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('KBI-2-nitrogen')
+
+
+@fig('KBI-3-dipole')
+def kbi_dipole():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    th = np.linspace(0, 2 * np.pi, 200)
+    a1.fill(np.cos(th), np.sin(th), color='#cfe0f5'); a1.plot(np.cos(th), np.sin(th), color=BLUE)
+    for lat in [40, 55, 62, 67, 72]:
+        L = 1 / np.cos(np.radians(lat)) ** 2
+        lam = np.linspace(-np.radians(lat), np.radians(lat), 200)
+        r = L * np.cos(lam) ** 2
+        col = RED if lat == 67 else GREY
+        for s in (1, -1):
+            a1.plot(s * r * np.cos(lam), r * np.sin(lam), color=col, lw=1.8 if lat == 67 else 0.8)
+    a1.text(2.5, 2.5, '67° → L = 6.5 R_E', color=RED, fontsize=8)
+    a1.set_aspect('equal'); a1.set_xlim(-7.5, 7.5); a1.set_ylim(-4.5, 4.5); a1.axis('off')
+    a1.set_title('dipole field lines: the auroral zone maps far out', fontsize=10)
+    p = np.logspace(-0.5, 1.3, 200) * 1e-9
+    r = (2 * (3.12e-5) ** 2 / (1.25663706212e-6 * p)) ** (1 / 6)
+    a2.semilogx(p * 1e9, r, color=BLUE, lw=2, label='Chapman–Ferraro: (r/R_E)⁶ = 2B₀²/(μ₀ρv²)')
+    a2.plot([1.338], [10.25], 'o', color=INK); a2.annotate('5 cm⁻³, 400 km/s: 10.2 R_E', (1.338, 10.25), (2.5, 11.5), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('solar wind dynamic pressure ρv² (nPa)'); a2.set_ylabel('subsolar magnetopause (R_E)')
+    a2.set_title('where the solar wind meets the geomagnetic field', fontsize=10); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('KBI-3-dipole')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

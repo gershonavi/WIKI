@@ -400,7 +400,7 @@
 - [x] Wien approximation
 - [ ] Wittenberg interpretation of Copernicus
 - [ ] Women in physics
-- [ ] Wu experiment
+- [x] Wu experiment
 - [ ] Yang–Mills existence and mass gap
 
 ### אישים (38)
