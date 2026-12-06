@@ -249,6 +249,7 @@ import WikiPhysics.ScaleInvariance
 import WikiPhysics.ScanningProbe
 import WikiPhysics.SchwingerActionPrinciple
 import WikiPhysics.Scintillation
+import WikiPhysics.Scintillator
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
