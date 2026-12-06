@@ -213,6 +213,7 @@ import WikiPhysics.Projectile
 import WikiPhysics.PulsedLaser
 import WikiPhysics.QCDMatter
 import WikiPhysics.QCDVacuum
+import WikiPhysics.QuantumContextuality
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
