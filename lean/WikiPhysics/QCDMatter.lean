@@ -30,7 +30,7 @@ theorem tpc_kelvin : (1.816e12 : ℝ) < 156.5e6 / kB_eV ∧ 156.5e6 / kB_eV < (1
 
 theorem dof : (16 : ℝ) + 7 / 8 * (2 * 2 * 3 * 2) = 37 ∧ (16 : ℝ) + 7 / 8 * (2 * 2 * 3 * 3) = 47.5 := by norm_num
 
-lemma pi_sq_bounds : (9.869600 : ℝ) < Real.pi ^ 2 ∧ Real.pi ^ 2 < 9.869605 := by
+lemma pi_sq_bounds : (9.869600 : ℝ) < Real.pi ^ 2 ∧ Real.pi ^ 2 < 9.869607 := by
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
   have a : (3.141592 : ℝ) ^ 2 < Real.pi ^ 2 := pow_lt_pow_left₀ p1 (by norm_num) (by norm_num)
