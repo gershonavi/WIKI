@@ -18,7 +18,7 @@ theorem gold_air_decay : (11.6 : ℝ) / 10.6 - 1 = 1 / 10.6 ∧ (11.6 : ℝ) / 1
   constructor <;> norm_num
 
 theorem field_ratio : Real.sqrt (11.6 / 10.6) / Real.sqrt (1 / 10.6) = Real.sqrt 11.6 := by
-  rw [← Real.sqrt_div' ]; congr 1; norm_num
+  rw [← Real.sqrt_div' _ (by norm_num : (0:ℝ) ≤ 1 / 10.6)]; congr 1; norm_num
 
 theorem golden (s : ℝ) (hs : s ^ 2 = 5) : ((s - 1) / 2) ^ 2 = 3 / 2 - s / 2 := by
   nlinarith [hs]
