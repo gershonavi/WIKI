@@ -250,6 +250,7 @@ import WikiPhysics.ScanningProbe
 import WikiPhysics.SchwingerActionPrinciple
 import WikiPhysics.Scintillation
 import WikiPhysics.Scintillator
+import WikiPhysics.ScrewAxis
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
