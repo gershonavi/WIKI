@@ -238,6 +238,7 @@ import WikiPhysics.RelativisticMechanics
 import WikiPhysics.RelativisticQuantumMechanics
 import WikiPhysics.RenormalizationGroup
 import WikiPhysics.LorentzRepresentations
+import WikiPhysics.ResultantForce
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
