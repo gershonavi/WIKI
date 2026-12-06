@@ -73,4 +73,35 @@ theorem vacuum_average_excluded (s : ℝ) (h1 : 0.29 ≤ s) (h2 : s ≤ 0.32) :
 theorem no_solar_oscillation_excluded : ¬ (pm 0.301 0.033).mem 1 := by
   unfold Bar.mem pm; norm_num
 
+/-! ## Worked examples (rule 2א) -/
+
+/-- Daya Bay far hall: L = 1.65 km, E = 4 MeV, Δm²₃₁ = 2.5·10⁻³ eV². -/
+theorem dayabay_phase : (1.30 : ℝ) < 1.27 * 2.5e-3 * 1.65 / 0.004 ∧ 1.27 * 2.5e-3 * 1.65 / 0.004 < (1.32 : ℝ) := by
+  norm_num
+
+/-- T2K: L = 295 km, E = 0.6 GeV puts the first oscillation maximum within 0.02 rad of π/2. -/
+theorem t2k_near_maximum : |1.27 * 2.5e-3 * 295 / 0.6 - Real.pi / 2| < 0.02 := by
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
+  rw [abs_lt]; constructor <;> nlinarith
+
+/-- Down-going atmospheric ν_μ (L = 15 km, E = 1 GeV): the conversion probability is below 0.0023. -/
+theorem downgoing_small : Real.sin (1.27 * 2.5e-3 * 15 / 1) ^ 2 < 0.0023 := by
+  have h0 : (0 : ℝ) ≤ 1.27 * 2.5e-3 * 15 / 1 := by norm_num
+  have hpi := Real.pi_gt_three
+  have hs0 : 0 ≤ Real.sin (1.27 * 2.5e-3 * 15 / 1) :=
+    Real.sin_nonneg_of_nonneg_of_le_pi h0 (by norm_num; linarith)
+  have hs := Real.sin_le h0
+  have : Real.sin (1.27 * 2.5e-3 * 15 / 1) ^ 2 ≤ (1.27 * 2.5e-3 * 15 / 1) ^ 2 := pow_le_pow_left₀ hs0 hs 2
+  have : ((1.27 : ℝ) * 2.5e-3 * 15 / 1) ^ 2 < 0.0023 := by norm_num
+  linarith
+
+/-- MSW resonance for 10 MeV solar neutrinos needs ρ·Y_e between 19 and 20 g/cm³
+    (V = 7.63·10⁻¹⁴ eV per g/cm³ of ρY_e). -/
+theorem msw_density_10MeV : (19 : ℝ) < 7.5e-5 * 0.39 / (2 * 1e7 * 7.63e-14) ∧
+    7.5e-5 * 0.39 / (2 * 1e7 * 7.63e-14) < (20 : ℝ) := by norm_num
+
+/-- For 1 MeV the resonance needs 190–200 g/cm³, above the solar core's ρY_e ≈ 100. -/
+theorem msw_density_1MeV : (100 : ℝ) < 7.5e-5 * 0.39 / (2 * 1e6 * 7.63e-14) := by norm_num
+
 end WikiPhysics.NeutrinoOscillation
