@@ -20599,6 +20599,70 @@ def ssg_sofar():
     save('SSG-2-sofar')
 
 
+@fig('SPP-1-plasmas')
+def spp_plasmas():
+    f, ax = plt.subplots(figsize=(8.4, 4.6))
+    eps0, kB, e = 8.8541878e-12, 1.380649e-23, 1.602176634e-19
+    n = np.logspace(0, 32, 300)
+    for lD, lab in [(1e-9, '1 nm'), (1e-6, '1 μm'), (1e-3, '1 mm'), (1, '1 m'), (1e3, '1 km'), (1e6, '1000 km')]:
+        T = lD ** 2 * n * e ** 2 / (eps0 * kB)
+        ok = (T > 1e1) & (T < 1e9)
+        ax.loglog(n[ok], T[ok], color=GREY, lw=0.8, ls=':')
+        if ok.any():
+            i = np.where(ok)[0][len(np.where(ok)[0]) // 2]
+            ax.text(n[i], T[i], 'λ_D = ' + lab, fontsize=6.5, color=GREY, rotation=28)
+    regions = [('interstellar\nmedium', 1e5, 1e4, GREEN), ('solar wind\n(1 AU)', 5e6, 1e5, BLUE), ('magnetosphere', 1e6, 1e7, ORANGE),
+               ('ionosphere', 1e12, 1e3, RED), ('solar corona', 1e15, 1.5e6, ORANGE), ('Sun core', 1e32, 1.5e7, RED),
+               ('lightning', 1e24, 3e4, INK), ('tokamak', 1e20, 1e8, INK), ('neon sign', 1e17, 2e4, INK)]
+    for name, nn, TT, col in regions:
+        ax.plot(nn, TT, 'o', color=col, ms=7)
+        ax.annotate(name, (nn, TT), (nn * 3, TT * 1.6), fontsize=7.5, color=col)
+    ax.set_xlim(1e0, 1e33); ax.set_ylim(1e2, 1e9)
+    ax.set_xlabel('electron density n (m⁻³)'); ax.set_ylabel('temperature T (K)')
+    ax.set_title('space plasmas span 30 decades of density (dotted: constant Debye length)', fontsize=9)
+    f.tight_layout()
+    save('SPP-1-plasmas')
+
+
+@fig('SPP-2-magnetopause')
+def spp_magnetopause():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    mu0, mp = 4e-7 * np.pi, 1.67262192e-27
+    B0 = 3.1e-5
+    r = np.linspace(5, 15, 300)
+    pB = (2 * B0 / r ** 3) ** 2 / (2 * mu0)
+    a1.semilogy(r, pB * 1e9, color=INK, lw=2, label='magnetic pressure (2B)²/2μ₀ of the compressed dipole')
+    for nn, v, col, lab in [(5e6, 4e5, BLUE, 'quiet wind: 5 cm⁻³, 400 km/s'), (20e6, 8e5, RED, 'CME: 20 cm⁻³, 800 km/s')]:
+        pd = nn * mp * v ** 2
+        a1.axhline(pd * 1e9, color=col, ls='--', lw=1.5, label=lab + ' (%.1f nPa)' % (pd * 1e9))
+        r0 = (2 * B0 ** 2 / (mu0 * pd)) ** (1 / 6)
+        a1.plot(r0, pd * 1e9, 'o', color=col); a1.annotate('%.1f R_E' % r0, (r0, pd * 1e9), (r0 + 0.4, pd * 1e9 * 1.6), fontsize=8, color=col)
+    a1.axvline(6.6, color=GREY, ls=':'); a1.text(6.7, 0.15, 'geostationary', fontsize=7, color=GREY, rotation=90)
+    a1.set_xlabel('distance from Earth (R_E)'); a1.set_ylabel('pressure (nPa)'); a1.legend(fontsize=6.5, loc='upper right')
+    a1.set_title('Chapman–Ferraro pressure balance', fontsize=9)
+    a2.set_aspect('equal'); a2.axis('off')
+    a2.add_patch(Circle((0, 0), 1, color=BLUE, alpha=0.8))
+    for L in (1.5, 2.5, 4, 6, 8):
+        lat = np.linspace(-np.arccos(np.sqrt(1 / L)), np.arccos(np.sqrt(1 / L)), 200)
+        rr = L * np.cos(lat) ** 2
+        for sgn in (1, -1):
+            a2.plot(sgn * rr * np.cos(lat), rr * np.sin(lat), color=GREY, lw=0.8)
+    for Lc, w, col, lab in [(1.6, 0.5, RED, 'inner belt (protons)'), (4.5, 1.6, ORANGE, 'outer belt (electrons)')]:
+        for sgn in (1, -1):
+            a2.add_patch(Circle((sgn * Lc, 0), w / 2, color=col, alpha=0.35))
+        a2.annotate(lab, (Lc, w / 2), (Lc + 1.5, w / 2 + 2.2 + (1.5 if Lc > 2 else 0)), fontsize=7, color=col,
+                    arrowprops=dict(arrowstyle='->', color=col, lw=0.8))
+    th = np.linspace(-np.pi / 2, np.pi / 2, 100)
+    a2.plot(-10 * (2 / (1 + np.cos(th))) ** 0.5 * np.cos(th) / 1.1, 10 * (2 / (1 + np.cos(th))) ** 0.5 * np.sin(th) / 1.1, color=INK, lw=1.5)
+    a2.annotate('', (-9.5, 0), (-12.5, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a2.text(-12.7, 0.5, 'solar\nwind', fontsize=8, color=BLUE)
+    a2.text(-8.8, 3.5, 'magnetopause', fontsize=8)
+    a2.set_xlim(-13, 9); a2.set_ylim(-8, 8)
+    a2.set_title('dipole field lines, radiation belts, magnetopause (in R_E)', fontsize=9)
+    f.tight_layout()
+    save('SPP-2-magnetopause')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
