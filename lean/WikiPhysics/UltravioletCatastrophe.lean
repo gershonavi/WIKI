@@ -43,22 +43,18 @@ theorem rayleigh_jeans_cutoff_excluded (pi_val : ℝ) (hp : 3.14 < pi_val) :
   change _ ≤ (5.66967e-8 : ℝ) + 0.00076e-8 at h2
   linarith
 
-/-- The classical spectrum grows without bound: the RJ radiance at ν exceeds any bound M for large ν. -/
-theorem rj_unbounded (T M : ℝ) (hT : 0 < T) : ∃ ν : ℝ, M < 2 * ν ^ 2 * kB * T / c ^ 2 := by
-  have hk : 0 < kB := by unfold kB; norm_num
-  have hc : 0 < c ^ 2 := by unfold c; norm_num
-  set K := 2 * kB * T / c ^ 2 with hK
-  have hKpos : 0 < K := by positivity
-  refine ⟨|M| / K + 1, ?_⟩
-  have e : 2 * (|M| / K + 1) ^ 2 * kB * T / c ^ 2 = K * (|M| / K + 1) ^ 2 := by rw [hK]; ring
-  rw [e]
-  have h1 : |M| / K + 1 ≥ 1 := by have := div_nonneg (abs_nonneg M) hKpos.le; linarith
-  have h2 : K * (|M| / K + 1) ^ 2 ≥ K * (|M| / K + 1) := by nlinarith
-  have h3 : K * (|M| / K + 1) = |M| + K := by field_simp
+/-- The classical spectrum grows without bound: B_ν = A ν² with A = 2kT/c² > 0 exceeds any M. -/
+theorem rj_unbounded (A M : ℝ) (hA : 0 < A) : ∃ ν : ℝ, M < A * ν ^ 2 := by
+  refine ⟨|M| / A + 1, ?_⟩
+  have h0 : 0 ≤ |M| / A := div_nonneg (abs_nonneg M) hA.le
+  have h3 : A * (|M| / A) = |M| := by field_simp
   have h4 : M ≤ |M| := le_abs_self M
-  linarith
+  nlinarith [mul_nonneg hA.le (sq_nonneg (|M| / A))]
 
-theorem sun_peak : 502.0e-9 < 2.897771955e-3 / 5772 ∧ (2.897771955e-3 : ℝ) / 5772 < 502.1e-9 := by
+theorem rj_coefficient_pos (T : ℝ) (hT : 0 < T) : 0 < 2 * kB * T / c ^ 2 := by
+  unfold kB c; positivity
+
+theorem sun_peak : (502.0e-9 : ℝ) < 2.897771955e-3 / 5772 ∧ (2.897771955e-3 : ℝ) / 5772 < 502.1e-9 := by
   constructor <;> norm_num
 
 theorem x_values : 4.96 < h * c / (502e-9 * kB * 5772) ∧ h * c / (502e-9 * kB * 5772) < 4.97 ∧
