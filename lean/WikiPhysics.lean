@@ -276,6 +276,7 @@ import WikiPhysics.StressEnergyTensor
 import WikiPhysics.SuperconductingMagnet
 import WikiPhysics.SuperfluidHelium4
 import WikiPhysics.SuperheatedSteam
+import WikiPhysics.Superheating
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

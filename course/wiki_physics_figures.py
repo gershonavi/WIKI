@@ -21496,6 +21496,64 @@ def shs_properties():
     save('SHS-2-properties')
 
 
+@fig('SUH-1-bubble')
+def suh_bubble():
+    from iapws import IAPWS97
+    from iapws._iapws import _Tension
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    r = np.logspace(-8, -3, 200)
+    sig = _Tension(373.12)
+    dp = 2 * sig / r
+    Tb = []
+    for d in dp:
+        p = (101325 + d) / 1e6
+        Tb.append(IAPWS97(P=p, x=0).T - 273.15 if p < 22.0 else np.nan)
+    a1.loglog(r * 1e6, np.array(Tb) - 99.97, color=RED, lw=2, label='superheat needed to grow')
+    a1.set_xlabel('bubble radius r (μm)'); a1.set_ylabel('superheat T − T_b (K)')
+    ax = a1.twinx(); ax.loglog(r * 1e6, dp / 1e5, color=BLUE, lw=1.2, ls='--'); ax.set_ylabel('Laplace pressure 2σ/r (bar)', color=BLUE)
+    for rr, tx in [(1, '1 μm: 23 K'), (10, '10 μm: 3.1 K')]:
+        i = np.argmin(abs(r * 1e6 - rr)); a1.plot([rr], [Tb[i] - 99.97], 'o', color=RED); a1.text(rr * 1.3, (Tb[i] - 99.97) * 1.2, tx, fontsize=8, color=RED)
+    a1.set_title('a vapour bubble in water at 1 atm', fontsize=9); a1.legend(fontsize=8, loc='lower left')
+    kB = 1.380649e-23
+    T = np.linspace(453, 600, 300)
+    W = []
+    for t in T:
+        s = _Tension(t); d = IAPWS97(T=t, x=0).P * 1e6 - 101325
+        W.append(16 * np.pi * s ** 3 / (3 * d ** 2) / (kB * t))
+    a2.semilogy(T - 273.15, W, color=BLUE, lw=2, label='nucleation barrier W*/k_BT')
+    a2.axhline(70, color=GREY, ls='--'); a2.text(185, 85, 'W* ≈ 70 k_BT: bubbles appear "at once"', fontsize=8)
+    a2.axvline(302.8, color=BLUE, ls=':'); a2.text(304, 3e3, 'CNT 303 °C', fontsize=8, color=BLUE, rotation=90)
+    a2.axvline(279.5, color=RED, ls=':'); a2.text(270, 3e3, 'Apfel 1972: 279.5 °C', fontsize=8, color=RED, rotation=90)
+    a2.axvline(305.0, color=GREEN, ls='-.'); a2.text(307, 30, 'spinodal ≈ 305 °C', fontsize=8, color=GREEN, rotation=90)
+    a2.set_xlabel('temperature (°C)'); a2.set_ylim(10, 1e6); a2.legend(fontsize=8, loc='upper right')
+    a2.set_title('homogeneous nucleation: how hot can pure water get?', fontsize=9)
+    f.tight_layout()
+    save('SUH-1-bubble')
+
+
+@fig('SUH-2-gold')
+def suh_gold():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    Tm = 1337.33
+    labs = ['melting\npoint', 'earlier\nrecords\n1.4–2.1 Tm', 'entropy\ncatastrophe\n3 Tm', 'gold 2025\nlow fluence', 'gold 2025\nhigh fluence']
+    vals = [Tm, 2.1 * Tm, 3 * Tm, 13800, 19000]
+    errs = [0, 0, 0, 3200, 4000]
+    cols = [GREY, ORANGE, RED, BLUE, BLUE]
+    a1.bar(range(5), vals, yerr=errs, color=cols, alpha=0.8, capsize=5)
+    a1.set_xticks(range(5)); a1.set_xticklabels(labs, fontsize=7.5)
+    a1.set_ylabel('temperature (K)'); a1.set_title('a solid far above its melting point', fontsize=9)
+    E = np.linspace(-0.25, 0.25, 500)
+    mc2 = 196.96657 * 931.4941e6; E0 = 7491.9; kB = 8.617333262e-5
+    for T, col in [(300, GREY), (5000, ORANGE), (19000, BLUE)]:
+        fw = 2 * E0 * np.sqrt(8 * np.log(2) * kB * T / mc2)
+        s = fw / 2.3548
+        a2.plot(E * 1000, np.exp(-E ** 2 / (2 * s * s)), color=col, lw=2, label='T = %d K: FWHM %.0f meV' % (T, fw * 1000))
+    a2.set_xlabel('energy shift of the scattered X-ray (meV)'); a2.set_ylabel('intensity (normalised)')
+    a2.legend(fontsize=8); a2.set_title('thermometer: Doppler broadening, E₀ = 7.49 keV backscatter', fontsize=9)
+    f.tight_layout()
+    save('SUH-2-gold')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
