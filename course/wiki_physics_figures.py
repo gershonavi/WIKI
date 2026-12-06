@@ -17422,6 +17422,74 @@ def psr_rankine():
     save('PSR-3-rankine')
 
 
+
+@fig('POL-1-cloud')
+def pol_cloud():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.9))
+    a1.set_aspect('equal'); a1.axis('off')
+    for i in range(-4, 5):
+        for j in range(-3, 4):
+            x0, y0 = i, j
+            r = np.hypot(x0 - 0.5, y0 - 0.5) + 1e-9
+            pos = (i + j) % 2 == 0
+            d = 0.28 * np.exp(-r / 2.0)
+            dx, dy = ((x0 - 0.5) / r * d, (y0 - 0.5) / r * d)
+            if pos:
+                dx, dy = -dx, -dy
+            a1.add_patch(Circle((x0 + dx, y0 + dy), 0.22, color=RED if pos else BLUE, alpha=0.85))
+            a1.text(x0 + dx, y0 + dy, '+' if pos else '−', ha='center', va='center', color='white', fontsize=8)
+    a1.add_patch(Circle((0.5, 0.5), 0.12, color=INK)); a1.text(0.72, 0.62, 'e⁻', fontsize=10)
+    a1.add_patch(Circle((0.5, 0.5), 1.8, fill=False, ls='--', color=ORANGE, lw=1.5))
+    a1.set_xlim(-4.6, 4.6); a1.set_ylim(-3.6, 3.6)
+    a1.set_title('an electron in an ionic crystal: + ions pulled in, − ions pushed out', fontsize=9)
+    r = np.linspace(-6, 6, 400)
+    a2.plot(r, -1 / np.sqrt(r ** 2 + 1.0), color=BLUE, lw=2, label='self-induced polarization well')
+    psi = np.exp(-r ** 2 / 4.0)
+    a2.plot(r, 0.6 * psi ** 2 - 0.85, color=RED, lw=2, label='electron density |ψ|²')
+    a2.axhline(-0.55, color=GREY, ls=':'); a2.text(2.5, -0.5, 'polaron level', fontsize=8)
+    a2.set_xlabel('distance (arb.)'); a2.set_yticks([])
+    a2.set_title('the distortion digs a well that traps its own electron', fontsize=9); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('POL-1-cloud')
+
+
+@fig('POL-2-alpha')
+def pol_alpha():
+    f, ax = plt.subplots(figsize=(7.2, 4.2))
+    data = [('InSb', 0.023), ('InAs', 0.052), ('GaAs', 0.068), ('GaP', 0.20), ('CdTe', 0.29), ('ZnSe', 0.43), ('CdS', 0.53),
+            ('AgBr', 1.53), ('AgCl', 1.84), ('α-Al₂O₃', 2.40), ('KI', 2.5), ('TlBr', 2.55), ('KBr', 3.05), ('RbI', 3.16),
+            ('Bi₁₂SiO₂₀', 3.18), ('CdF₂', 3.2), ('KCl', 3.44), ('CsI', 3.67), ('SrTiO₃', 3.77), ('RbCl', 3.81)]
+    cols = [GREEN if a < 1 else (ORANGE if a < 3 else RED) for _, a in data]
+    ax.barh([d[0] for d in data], [d[1] for d in data], color=cols)
+    ax.set_xscale('log'); ax.set_xlabel('Fröhlich coupling constant α')
+    ax.axvline(1, color=GREY, ls=':'); ax.axvline(6, color=GREY, ls=':')
+    ax.set_ylim(-0.8, 21.2)
+    ax.text(0.025, 20.2, 'weak: covalent / III–V', fontsize=8, color=GREEN)
+    ax.text(1.05, 20.2, 'intermediate: ionic', fontsize=8, color=RED)
+    ax.set_title('Fröhlich coupling in real materials', fontsize=9)
+    f.tight_layout()
+    save('POL-2-alpha')
+
+
+@fig('POL-3-energy')
+def pol_energy():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    a = np.linspace(0, 12, 300)
+    a1.plot(a, -a - 0.0159 * a ** 2, color=BLUE, lw=2, label='weak coupling: −α − 0.0159α²')
+    a1.plot(a, -0.108513 * a ** 2, color=RED, lw=2, ls='--', label='strong coupling: −0.1085α² (Landau–Pekar)')
+    aa = a[a > 4]
+    a1.plot(aa, -aa ** 2 / (3 * np.pi) - 2.83, color=GREEN, lw=1.5, ls=':', label='Feynman, large α: −α²/3π − 2.83')
+    a1.set_xlabel('α'); a1.set_ylabel('ground-state energy / ħω_LO'); a1.legend(fontsize=7)
+    a1.set_title('polaron self-energy', fontsize=9)
+    a2.plot(a[a < 4], (1 + a / 6 + 0.0236 * a ** 2)[a < 4], color=BLUE, lw=2, label='m*/m ≈ 1 + α/6 + 0.0236α²')
+    for nm, al in [('GaAs', 0.068), ('AgBr', 1.53), ('KCl', 3.44)]:
+        a2.plot(al, 1 + al / 6 + 0.0236 * al ** 2, 'o', color=RED); a2.text(al + 0.08, 1 + al / 6 + 0.0236 * al ** 2 - 0.05, nm, fontsize=8)
+    a2.set_xlabel('α'); a2.set_ylabel('polaron mass / band mass'); a2.legend(fontsize=7.5)
+    a2.set_title('heavier with stronger coupling', fontsize=9)
+    f.tight_layout()
+    save('POL-3-energy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

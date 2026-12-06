@@ -276,7 +276,7 @@
 - [x] Planck relation
 - [x] Point particle
 - [x] Point source
-- [ ] Polaron
+- [x] Polaron
 - [ ] Polymer physics
 - [ ] Polymer science
 - [ ] Position and momentum spaces
