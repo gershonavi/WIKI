@@ -306,6 +306,7 @@ import WikiPhysics.TransverseMode
 import WikiPhysics.UltravioletCatastrophe
 import WikiPhysics.TsunamiWarning
 import WikiPhysics.UnitaryTransformation
+import WikiPhysics.TunableMetamaterial
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
