@@ -54,7 +54,10 @@ axiom g_half_measured : (pm 1.00119 0.00005).mem g_half
 theorem schwinger_within_error_bar : (pm 1.00119 0.00005).mem (1 + 1 / (2 * Real.pi * 137.036)) := by
   constructor
   · show (1.00119 : ℝ) - 0.00005 ≤ 1 + 1 / (2 * Real.pi * 137.036)
-    have : 0 < 1 / (2 * Real.pi * 137.036) := by positivity
+    have hp := Real.pi_lt_d2
+    have h1 : 1 / (2 * 3.15 * 137.036) ≤ 1 / (2 * Real.pi * 137.036) :=
+      one_div_le_one_div_of_le (by positivity) (by nlinarith)
+    have h2 : (0.00114 : ℝ) ≤ 1 / (2 * 3.15 * 137.036) := by norm_num
     linarith
   · show 1 + 1 / (2 * Real.pi * 137.036) ≤ (1.00119 : ℝ) + 0.00005
     have hp := Real.pi_gt_three
