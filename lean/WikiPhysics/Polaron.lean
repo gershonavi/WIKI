@@ -54,4 +54,31 @@ theorem lst_within_error_bar : (pm 1.184 0.02).mem ((291.9 / 268.6) ^ 2) := by
 theorem nonpolar_excluded : ¬ (pm 1.184 0.02).mem 1 := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
+/-! ## Pekar's strong-coupling estimate with a Gaussian trial function
+(units ħ = m = ω = 1; E(σ) = 3/(4σ²) − α/(√π σ); write u = 1/σ and s = √π) -/
+
+theorem pekar_square (α u s : ℝ) (hs : s ≠ 0) :
+    3 / 4 * u ^ 2 - α * u / s + α ^ 2 / (3 * s ^ 2) = 3 / 4 * (u - 2 * α / (3 * s)) ^ 2 := by
+  first | (field_simp; ring) | field_simp
+
+/-- The Gaussian Pekar energy is bounded below by −α²/(3π), with equality at u = 2α/(3√π). -/
+theorem pekar_bound (α u : ℝ) :
+    -(α ^ 2) / (3 * Real.pi) ≤ 3 / 4 * u ^ 2 - α * u / Real.sqrt Real.pi := by
+  have hs : Real.sqrt Real.pi ≠ 0 := (Real.sqrt_pos.mpr Real.pi_pos).ne'
+  have hsq : Real.sqrt Real.pi ^ 2 = Real.pi := Real.sq_sqrt Real.pi_pos.le
+  have key := pekar_square α u (Real.sqrt Real.pi) hs
+  rw [hsq] at key
+  have : 0 ≤ 3 / 4 * (u - 2 * α / (3 * Real.sqrt Real.pi)) ^ 2 := by positivity
+  have e : -(α ^ 2) / (3 * Real.pi) = -(α ^ 2 / (3 * Real.pi)) := by ring
+  rw [e]; linarith
+
+/-- 1/(3π) is between 0.1061 and 0.1062; the exact Pekar constant 0.108513 is 2.2% deeper. -/
+theorem gaussian_constant : (0.1061 : ℝ) < 1 / (3 * Real.pi) ∧ 1 / (3 * Real.pi) < 0.1062 := by
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
+  have hp : (0 : ℝ) < 3 * Real.pi := by positivity
+  constructor
+  · rw [lt_div_iff₀ hp]; nlinarith
+  · rw [div_lt_iff₀ hp]; nlinarith
+
 end WikiPhysics.Polaron
