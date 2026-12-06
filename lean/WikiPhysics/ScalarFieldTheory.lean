@@ -15,7 +15,7 @@ import WikiPhysics.Basic
 namespace WikiPhysics.ScalarFieldTheory
 
 /-- Mass dimension of the coupling gₙ in D dimensions. -/
-def couplingDim (D n : ℝ) : ℝ := D - n * (D - 2) / 2
+noncomputable def couplingDim (D n : ℝ) : ℝ := D - n * (D - 2) / 2
 
 theorem phi4_marginal_D4 : couplingDim 4 4 = 0 := by unfold couplingDim; norm_num
 theorem phi6_marginal_D3 : couplingDim 3 6 = 0 := by unfold couplingDim; norm_num
@@ -28,9 +28,9 @@ theorem marginal_iff (D n : ℝ) : couplingDim D n = 0 ↔ n * (D - 2) = 2 * D :
   unfold couplingDim; constructor <;> intro h <;> linarith
 
 /-- Double-well potential and its derivatives. -/
-def V (μ g φ : ℝ) : ℝ := -μ ^ 2 / 2 * φ ^ 2 + g / 24 * φ ^ 4
-def V' (μ g φ : ℝ) : ℝ := -μ ^ 2 * φ + g / 6 * φ ^ 3
-def V'' (μ g φ : ℝ) : ℝ := -μ ^ 2 + g / 2 * φ ^ 2
+noncomputable def V (μ g φ : ℝ) : ℝ := -μ ^ 2 / 2 * φ ^ 2 + g / 24 * φ ^ 4
+noncomputable def V' (μ g φ : ℝ) : ℝ := -μ ^ 2 * φ + g / 6 * φ ^ 3
+noncomputable def V'' (μ g φ : ℝ) : ℝ := -μ ^ 2 + g / 2 * φ ^ 2
 
 /-- At v with g v² = 6μ², V'(v) = 0 (a vacuum). -/
 theorem vacuum (μ g v : ℝ) (hv : g * v ^ 2 = 6 * μ ^ 2) : V' μ g v = 0 := by
@@ -64,7 +64,7 @@ theorem higgs_lambda : (0.129 : ℝ) < 125.25 ^ 2 / (2 * 246.22 ^ 2) ∧
 i.e. dg/dt = b g² (with b = 3/(16π²)); g blows up at t = 1/(b g₀). -/
 theorem running_solution (b g0 t : ℝ) (hg0 : g0 ≠ 0) (h : 1 - b * g0 * t ≠ 0) :
     1 / (g0 / (1 - b * g0 * t)) = 1 / g0 - b * t := by
-  field_simp <;> ring
+  field_simp
 
 /-- The Landau pole for g₀ = 1 is at ln(Λ/λ₀) = 16π²/3 ∈ (52.6, 52.7). -/
 theorem landau_log : (52.6 : ℝ) < 16 * Real.pi ^ 2 / 3 ∧ 16 * Real.pi ^ 2 / 3 < (52.7 : ℝ) := by
