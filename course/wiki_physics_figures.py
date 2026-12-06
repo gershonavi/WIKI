@@ -20663,6 +20663,80 @@ def spp_magnetopause():
     save('SPP-2-magnetopause')
 
 
+def _rotor_cv(T, th):
+    J = np.arange(0, 600)
+    def lnZ(t):
+        return np.log(np.sum((2 * J + 1) * np.exp(-J * (J + 1) * th / t)))
+    out = []
+    for t in T:
+        dt = t * 1e-3
+        U = lambda tt: tt ** 2 * (lnZ(tt + dt * 1e-3) - lnZ(tt - dt * 1e-3)) / (2 * dt * 1e-3)
+        out.append((U(t + dt) - U(t - dt)) / (2 * dt))
+    return np.array(out)
+
+
+def _einstein(x):
+    return x ** 2 * np.exp(x) / np.expm1(x) ** 2
+
+
+@fig('SHC-1-gases')
+def shc_gases():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    T = np.logspace(np.log10(15), np.log10(6000), 300)
+    a1.semilogx(T, 1.5 + 0 * T, color=GREEN, lw=2, label='monatomic (He, Ar): 3/2')
+    cvN2 = 1.5 + _rotor_cv(T, 2.88) + _einstein(3374 / T)
+    a1.semilogx(T, cvN2, color=BLUE, lw=2, label='N₂ (θ_rot 2.9 K, θ_vib 3374 K)')
+    cvH2 = 1.5 + _rotor_cv(T, 85.3) + _einstein(6332 / T)
+    a1.semilogx(T, cvH2, color=RED, lw=2, label='H₂ rigid-rotor model (θ_rot 85 K, θ_vib 6332 K)')
+    for y, lab in [(1.5, 'translation'), (2.5, '+ rotation'), (3.5, '+ vibration')]:
+        a1.axhline(y, color=GREY, ls=':', lw=0.8); a1.text(16, y + 0.05, lab, fontsize=7, color=GREY)
+    a1.axvline(288, color=INK, lw=0.8, ls='--'); a1.text(300, 0.6, 'room', fontsize=7)
+    a1.set_ylim(0.5, 4); a1.set_xlabel('temperature (K)'); a1.set_ylabel('molar c_V / R')
+    a1.legend(fontsize=6.5, loc='upper left'); a1.set_title('degrees of freedom freeze out', fontsize=9)
+    names = ['H₂ gas', 'He gas', 'water', 'ice', 'air (c_p)', 'aluminium', 'granite', 'iron', 'copper', 'lead']
+    vals = [14300, 5193, 4184, 2093, 1005, 897, 790, 449, 385, 129]
+    cols = [RED, GREEN, BLUE, BLUE, GREY, ORANGE, ORANGE, ORANGE, ORANGE, ORANGE]
+    y = np.arange(len(names))
+    a2.barh(y, vals, color=cols); a2.set_xscale('log')
+    for i, v in enumerate(vals):
+        a2.text(v * 1.1, i, '%d' % v, va='center', fontsize=7)
+    a2.set_yticks(y); a2.set_yticklabels(names, fontsize=8); a2.invert_yaxis(); a2.set_xlim(80, 60000)
+    a2.set_xlabel('specific heat capacity (J kg⁻¹ K⁻¹), ~25 °C')
+    a2.set_title('per kilogram: light molecules win', fontsize=9)
+    f.tight_layout()
+    save('SHC-1-gases')
+
+
+@fig('SHC-2-solids')
+def shc_solids():
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    def debye(t):
+        xD = 1 / t
+        return 3 * t ** 3 * quad(lambda x: x ** 4 * np.exp(x) / np.expm1(x) ** 2, 1e-9, xD)[0]
+    t = np.linspace(0.02, 1.6, 200)
+    a1.plot(t, [debye(tt) for tt in t], color=BLUE, lw=2.2, label='Debye')
+    a1.plot(t, _einstein(0.806 / t), color=ORANGE, lw=1.5, ls='--', label='Einstein (θ_E = 0.806 θ_D)')
+    a1.axhline(1, color=GREY, ls=':'); a1.text(1.2, 1.02, 'Dulong–Petit 3R', fontsize=7, color=GREY)
+    for name, th, col in [('lead', 105, INK), ('copper', 343, RED), ('diamond', 2230, GREEN)]:
+        tt = 298.15 / th
+        if tt < 1.6:
+            a1.plot(tt, debye(tt), 'o', color=col); a1.annotate(name, (tt, debye(tt)), (tt + 0.05, debye(tt) - 0.12), fontsize=8, color=col)
+        else:
+            a1.annotate(name + ' (T/θ = 2.8) →', (1.58, debye(1.58)), (1.05, 0.8), fontsize=8, color=col, arrowprops=dict(arrowstyle='->', color=col))
+    a1.set_xlabel('T / θ_D'); a1.set_ylabel('C_V / 3R per mole of atoms'); a1.legend(fontsize=7, loc='lower right')
+    a1.set_title('solids: 3R at high T, ∝ T³ near absolute zero', fontsize=9)
+    tl = np.linspace(0.005, 0.08, 100)
+    a2.loglog(tl, [debye(x) for x in tl], color=BLUE, lw=2, label='Debye')
+    a2.loglog(tl, (4 * np.pi ** 4 / 5) * tl ** 3, color=RED, ls='--', lw=1.3, label='(4π⁴/5)(T/θ_D)³')
+    a2.loglog(tl, _einstein(0.806 / tl), color=ORANGE, ls=':', lw=1.5, label='Einstein: exponential, too fast')
+    a2.set_xticks([0.005, 0.01, 0.02, 0.05]); a2.set_xticklabels(['0.005', '0.01', '0.02', '0.05'])
+    a2.minorticks_off(); a2.set_ylim(1e-8, 1e-1); a2.set_xlabel('T / θ_D'); a2.set_ylabel('C_V / 3R'); a2.legend(fontsize=7)
+    a2.set_title('low temperature: the T³ law (third law: C → 0)', fontsize=9)
+    f.tight_layout()
+    save('SHC-2-solids')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
