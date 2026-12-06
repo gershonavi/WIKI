@@ -373,7 +373,7 @@
 - [x] Thermodynamic system
 - [x] Thomson scattering
 - [x] Thorium-based nuclear power
-- [ ] Time derivative
+- [x] Time derivative
 - [ ] Time in physics
 - [ ] Topological order
 - [ ] Transformation optics
