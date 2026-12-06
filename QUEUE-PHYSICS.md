@@ -340,7 +340,7 @@
 - [x] Sound pressure
 - [x] Sound speed gradient
 - [x] Space physics
-- [ ] Specific heat capacity
+- [x] Specific heat capacity
 - [ ] Spectral line
 - [ ] Spin 1/2
 - [ ] Spin–orbit interaction
