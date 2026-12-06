@@ -16825,6 +16825,80 @@ def pgs_h():
     save('PGS-2-hierarchy')
 
 
+
+@fig('PHS-1-water')
+def phs_water():
+    f, ax = plt.subplots(figsize=(7.0, 4.4))
+    Tt, Pt = 273.16, 611.657
+    T = np.linspace(Tt, 647.096, 300)
+    # Wagner-type fit replaced by Clausius-Clapeyron with mildly T-dependent latent heat (illustrative)
+    Lv = lambda TT: 45054 - 42.0 * (TT - 273.16)
+    P = [Pt]
+    for i in range(1, len(T)):
+        Tm = 0.5 * (T[i] + T[i - 1])
+        P.append(P[-1] * np.exp(Lv(Tm) / 8.314 * (1 / T[i - 1] - 1 / T[i])))
+    P = np.array(P)
+    ax.semilogy(T - 273.15, P, color=BLUE, lw=2, label='liquid–vapour (ends at the critical point)')
+    Ts = np.linspace(200, Tt, 200)
+    Psub = Pt * np.exp(51059 / 8.314 * (1 / Tt - 1 / Ts))
+    ax.semilogy(Ts - 273.15, Psub, color=GREY, lw=2, label='solid–vapour (sublimation)')
+    Pm = np.logspace(np.log10(Pt), 2e8 ** 0 * 8.3, 100)
+    Pm = np.logspace(np.log10(Pt), np.log10(2.0e8), 200)
+    Tm = Tt - 7.43e-8 * (Pm - Pt)
+    ax.semilogy(Tm - 273.15, Pm, color=GREEN, lw=2, label='solid–liquid: negative slope, −7.4 mK per bar')
+    ax.plot(0.01, Pt, 'o', color=RED); ax.annotate('triple point\n0.01 °C, 611.657 Pa', (0.01, Pt), xytext=(40, 40), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.plot(373.946, 22.064e6, 'o', color=RED); ax.annotate('critical point\n374 °C, 22.06 MPa', (373.946, 22.064e6), xytext=(200, 1.5e8), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.axhline(101325, color=INK, ls=':', lw=1); ax.text(-70, 1.2e5, '1 atm', fontsize=8)
+    ax.text(-60, 1e7, 'ICE', fontsize=12, color=GREY); ax.text(150, 1e7, 'LIQUID', fontsize=12, color=BLUE); ax.text(250, 2e3, 'VAPOUR', fontsize=12, color=ORANGE)
+    ax.set_xlim(-75, 420); ax.set_ylim(1, 1e9)
+    ax.set_xlabel('temperature (°C)'); ax.set_ylabel('pressure (Pa)'); ax.legend(fontsize=7, loc='lower right')
+    ax.set_title('phase diagram of water (schematic curves through the measured triple and critical points)', fontsize=9)
+    f.tight_layout()
+    save('PHS-1-water')
+
+
+@fig('PHS-2-lever')
+def phs_lever():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.7))
+    x = np.linspace(0, 1, 200)
+    liq_l = 1000 - 700 * x / 0.6
+    liq_r = 300 + 250 * (x - 0.6) / 0.4
+    a1.plot(x[x <= 0.6], liq_l[x <= 0.6], color=BLUE, lw=2); a1.plot(x[x >= 0.6], liq_r[x >= 0.6], color=BLUE, lw=2)
+    a1.plot([0, 0.15], [1000, 300], color=GREEN, lw=2); a1.plot([0.92, 1], [300, 550], color=GREEN, lw=2)
+    a1.plot([0.15, 0.92], [300, 300], color=INK, lw=2)
+    a1.plot([0.08, 0.15], [300, 0], color=GREEN, lw=1); a1.plot([0.92, 0.96], [300, 0], color=GREEN, lw=1)
+    a1.text(0.4, 800, 'liquid', fontsize=10); a1.text(0.01, 150, 'α', fontsize=12); a1.text(0.95, 150, 'β', fontsize=12)
+    a1.text(0.45, 150, 'α + β', fontsize=10); a1.text(0.62, 320, 'eutectic', fontsize=8)
+    T0 = 600; xl = (1000 - T0) * 0.6 / 700; xa = 0.15 * (1000 - T0) / 700
+    a1.plot([xa, xl], [T0, T0], color=RED, lw=2); a1.plot(0.3, T0, 'o', color=RED)
+    a1.text(xa, T0 + 25, 'tie line', color=RED, fontsize=8)
+    a1.set_xlabel('composition (fraction of B)'); a1.set_ylabel('temperature (°C)'); a1.set_xlim(0, 1); a1.set_ylim(0, 1100)
+    a1.set_title('binary eutectic: the lever rule on a tie line', fontsize=9)
+    a2.barh(['ferrite (0.022 % C)', 'cementite Fe₃C (6.70 % C)'], [88.95, 11.05], color=[BLUE, ORANGE])
+    for i, v in enumerate([88.95, 11.05]):
+        a2.text(v + 1, i, f'{v:.1f} %', va='center', fontsize=9)
+    a2.set_xlim(0, 105); a2.set_xlabel('mass fraction in eutectoid steel (0.76 % C)')
+    a2.set_title('lever rule: (0.76 − 0.022)/(6.70 − 0.022) = 11 % cementite', fontsize=9)
+    f.tight_layout()
+    save('PHS-2-lever')
+
+
+@fig('PHS-3-interface')
+def phs_int():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.4))
+    r = np.logspace(-9, -4, 300); g = 0.0728; Vm = 1.8e-5
+    a1.loglog(r * 1e6, 2 * g / r / 101325, color=BLUE, lw=2)
+    a1.plot(1, 1.44, 'o', color=RED); a1.annotate('1 µm droplet: 1.4 atm', (1, 1.44), xytext=(3, 20), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('droplet radius (µm)'); a1.set_ylabel('Laplace pressure 2γ/r (atm)')
+    a1.set_title('the interface costs energy: pressure inside a drop', fontsize=9)
+    a2.semilogx(r * 1e6, (np.exp(2 * g * Vm / (r * 8.314 * 293.15)) - 1) * 100, color=RED, lw=2)
+    a2.set_xlabel('droplet radius (µm)'); a2.set_ylabel('vapour-pressure excess (%)'); a2.set_ylim(0, 200)
+    a2.annotate('10 nm: +11 %', (0.01, 11.4), xytext=(0.05, 60), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_title('Kelvin equation: why clouds need nuclei', fontsize=9)
+    f.tight_layout()
+    save('PHS-3-interface')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
