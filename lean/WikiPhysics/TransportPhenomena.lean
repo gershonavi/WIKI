@@ -46,7 +46,7 @@ theorem flat_plate_Re : (66666 : ℝ) < 2 * 0.5 / 1.5e-5 ∧ (2 * 0.5 / 1.5e-5 :
   constructor <;> norm_num
 
 theorem flat_plate_h (s : ℝ) (hs1 : 258.1 < s) (hs2 : s < 258.2) (p : ℝ) (hp1 : 0.8920 < p) (hp2 : p < 0.8922) :
-    3.94 < 0.332 * s * p * 0.0257 / 0.5 ∧ 0.332 * s * p * 0.0257 / 0.5 < 3.95 := by
+    3.92 < 0.332 * s * p * 0.0257 / 0.5 ∧ 0.332 * s * p * 0.0257 / 0.5 < 3.94 := by
   constructor <;> nlinarith
 
 theorem sqrt_Re_bounds : 258.1 < Real.sqrt (2 * 0.5 / 1.5e-5) ∧ Real.sqrt (2 * 0.5 / 1.5e-5) < 258.2 := by
