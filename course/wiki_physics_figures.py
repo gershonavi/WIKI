@@ -18038,6 +18038,51 @@ def qcx_kcbs():
     save('QCX-2-kcbs')
 
 
+
+@fig('QFL-1-oscillator')
+def qfl_osc():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    t = np.linspace(0.01, 3, 400)  # kT / (ħω)
+    a1.plot(t, 0.5 / np.tanh(1 / (2 * t)), color=BLUE, lw=2, label='quantum: ½ coth(ħω/2kT)')
+    a1.plot(t, t, color=RED, ls='--', label='classical: kT/ħω')
+    a1.axhline(0.5, color=GREY, ls=':', label='zero-point floor ½')
+    a1.set_xlabel('kT / ħω'); a1.set_ylabel('⟨x²⟩ / (ħ/mω)')
+    a1.set_title('position fluctuations of an oscillator', fontsize=9); a1.legend(fontsize=8)
+    a1.set_ylim(0, 3.2)
+    x = np.linspace(-0.6, 0.6, 400)
+    s = 0.0897
+    a2.fill_between(x, np.exp(-x ** 2 / (2 * s ** 2)), color=BLUE, alpha=0.3)
+    a2.plot(x, np.exp(-x ** 2 / (2 * s ** 2)), color=BLUE, lw=2, label='ground-state |ψ|² of the H₂ stretch')
+    a2.axvspan(-s, s, color=ORANGE, alpha=0.25, label='±x_rms = ±0.09 Å')
+    a2.set_xlabel('change in bond length (Å); equilibrium 0.74 Å'); a2.set_yticks([])
+    a2.set_title('H₂ at 0 K: the bond still "jitters" by ~12%', fontsize=9); a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('QFL-1-oscillator')
+
+
+@fig('QFL-2-casimir')
+def qfl_casimir():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    for n in range(1, 9):
+        xx = np.linspace(0, 1, 200)
+        a1.plot(xx, 0.4 * np.sin(n * np.pi * xx) + n, color=BLUE, lw=1)
+    a1.axvline(0, color=INK, lw=4); a1.axvline(1, color=INK, lw=4)
+    a1.text(0.5, 9.3, 'inside: only λ = 2d/n fit', ha='center', fontsize=9)
+    a1.text(1.15, 4.5, 'outside:\nall λ', fontsize=9, color=RED)
+    a1.set_xlim(-0.3, 1.5); a1.set_ylim(0, 10); a1.axis('off')
+    a1.set_title('plates remove long-wavelength vacuum modes', fontsize=9)
+    d = np.logspace(-8.3, -5.3, 200)
+    kc = np.pi * 6.62607015e-34 * 299792458 / 480
+    a2.loglog(d * 1e6, kc / d ** 4, color=BLUE, lw=2, label='P = π²ħc / (240 d⁴)')
+    a2.axhline(101325, color=GREY, ls=':'); a2.text(0.15, 1.6e5, '1 atm', fontsize=8, color=GREY)
+    a2.axvspan(0.5, 3.0, color=ORANGE, alpha=0.25, label='Bressi et al. 2002 range')
+    a2.plot([1], [kc / 1e-24], 'o', color=RED); a2.text(1.15, kc / 1e-24 * 1.6, '1.3 mPa at 1 µm', fontsize=8, color=RED)
+    a2.set_xlabel('plate separation d (µm)'); a2.set_ylabel('attractive pressure (Pa)')
+    a2.set_title('Casimir pressure between ideal plates', fontsize=9); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('QFL-2-casimir')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
