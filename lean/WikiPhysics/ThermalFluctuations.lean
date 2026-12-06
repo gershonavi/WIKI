@@ -36,7 +36,7 @@ theorem quantum_correction_negligible :
 ⟨ΔT ΔS⟩ = (C_V/T)⟨ΔT²⟩ = (C_V/T)(k T²/C_V) = k T. -/
 theorem temp_entropy_correlation (k T Cv : ℝ) (hT : T ≠ 0) (hC : Cv ≠ 0) :
     Cv / T * (k * T ^ 2 / Cv) = k * T := by
-  field_simp; ring
+  field_simp
 
 /-- Gamma density: mean m/β, variance m/β², so (ΔE)²/⟨E⟩² = 1/m. -/
 theorem gamma_relative_variance (m β : ℝ) (hm : m ≠ 0) (hb : β ≠ 0) :
