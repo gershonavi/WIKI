@@ -17613,6 +17613,67 @@ def psc_floryfox():
     save('PSC-3-floryfox')
 
 
+
+@fig('PMS-1-gaussian')
+def pms_gaussian():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+    x = np.linspace(-6, 6, 400); k = np.linspace(-6, 6, 400)
+    for s_, col in [(0.5, RED), (1.0, BLUE), (2.0, GREEN)]:
+        a1.plot(x, np.exp(-x ** 2 / (2 * s_ ** 2)) / np.sqrt(2 * np.pi * s_ ** 2), color=col, lw=2, label=f'σₓ = {s_}')
+        sk = 1 / (2 * s_)
+        a2.plot(k, np.exp(-k ** 2 / (2 * sk ** 2)) / np.sqrt(2 * np.pi * sk ** 2), color=col, lw=2, label=f'σₖ = {sk:g}')
+    a1.set_xlabel('x'); a1.set_ylabel('|ψ(x)|²'); a1.set_title('position space', fontsize=9); a1.legend(fontsize=8)
+    a2.set_xlabel('k'); a2.set_ylabel('|φ(k)|²'); a2.set_title('momentum space: narrow ↔ wide, σₓσₖ = 1/2', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('PMS-1-gaussian')
+
+
+@fig('PMS-2-phasespace')
+def pms_phasespace():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 4.0))
+    th = np.linspace(0, 2 * np.pi, 200)
+    for E in (0.5, 1, 2):
+        a1.plot(np.sqrt(2 * E) * np.cos(th), np.sqrt(2 * E) * np.sin(th), color=BLUE)
+    a1.add_patch(FancyArrowPatch((1.8, 0.3), (0.3, 1.8), connectionstyle='arc3,rad=0.4', arrowstyle='->', color=RED, mutation_scale=14))
+    a1.text(1.3, 1.35, 'Fourier transform:\nrotate by 90°', fontsize=8, color=RED)
+    a1.set_aspect('equal'); a1.set_xlabel('x'); a1.set_ylabel('p')
+    a1.set_title('oscillator orbits in phase space (ħ = m = ω = 1)', fontsize=9)
+    from numpy.polynomial.hermite import hermval
+    xx = np.linspace(-4, 4, 400)
+    for n, col in [(0, BLUE), (1, RED), (2, GREEN)]:
+        c_ = np.zeros(n + 1); c_[n] = 1
+        psi = hermval(xx, c_) * np.exp(-xx ** 2 / 2)
+        psi /= np.sqrt(np.trapezoid(psi ** 2, xx))
+        a2.plot(xx, psi + 1.2 * n, color=col, lw=2)
+        a2.text(3.0, 1.2 * n + 0.25, f'n = {n}: FT = (−i)^{n} × same', fontsize=8, color=col)
+    a2.set_xlabel('x or p'); a2.set_yticks([])
+    a2.set_title('oscillator eigenfunctions look the same in x and p', fontsize=9)
+    f.tight_layout()
+    save('PMS-2-phasespace')
+
+
+@fig('PMS-3-brillouin')
+def pms_brillouin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+    a = 1.0; k = np.linspace(-3 * np.pi, 3 * np.pi, 600)
+    a1.plot(k, k ** 2, color=GREY, ls='--', label='free electron E = ħ²k²/2m')
+    for G in (-2 * np.pi, 0, 2 * np.pi):
+        a1.plot(k, (k - G) ** 2, color=BLUE, lw=1)
+    a1.axvspan(-np.pi, np.pi, color=ORANGE, alpha=0.15); a1.text(0, 3, '1st Brillouin zone', fontsize=8, ha='center')
+    a1.set_ylim(0, 100); a1.set_xlabel('k (units of 1/a)'); a1.set_ylabel('E (arb.)')
+    a1.set_title('repeated-zone picture: k ≡ k + 2π/a', fontsize=9); a1.legend(fontsize=7, loc='upper center', bbox_to_anchor=(0.5, 1.0))
+    n = np.arange(0, 9)
+    xx = np.linspace(0, 8, 400)
+    k1 = 0.6; k2 = 0.6 + 2 * np.pi
+    a2.plot(xx, np.cos(k2 * xx), color=GREY, lw=0.8, label='cos((k + 2π/a)x)')
+    a2.plot(xx, np.cos(k1 * xx), color=BLUE, lw=2, label='cos(kx)')
+    a2.plot(n, np.cos(k1 * n), 'o', color=RED, label='values at the atoms x = na')
+    a2.set_xlabel('x / a'); a2.legend(fontsize=7.5, loc='lower left')
+    a2.set_title('on the lattice sites the two waves are identical (aliasing)', fontsize=9)
+    f.tight_layout()
+    save('PMS-3-brillouin')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

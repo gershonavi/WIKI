@@ -279,7 +279,7 @@
 - [x] Polaron
 - [x] Polymer physics
 - [x] Polymer science
-- [ ] Position and momentum spaces
+- [x] Position and momentum spaces
 - [ ] Principle of maximum entropy
 - [ ] Probability amplitude
 - [ ] Projectile
