@@ -30,7 +30,7 @@ theorem compton_edge : (477.3 : ℝ) < 2 * 661.657 ^ 2 / (510.99895 + 2 * 661.65
 theorem edge_formula (E mc : ℝ) (h : mc + 2 * E ≠ 0) (hm : mc ≠ 0) :
     E - E / (1 + 2 * E / mc) = 2 * E ^ 2 / (mc + 2 * E) := by
   have h1 : 1 + 2 * E / mc = (mc + 2 * E) / mc := by field_simp
-  rw [h1]; field_simp; ring
+  rw [h1, div_div_eq_mul_div, eq_div_iff h, sub_mul, div_mul_cancel₀ (E * mc) h]; ring
 
 /-- Back-scatter peak: E' = 661.657 − 477.334 ∈ (184.3, 184.4) keV. -/
 theorem backscatter : (184.3 : ℝ) < 661.657 - 2 * 661.657 ^ 2 / (510.99895 + 2 * 661.657) ∧
@@ -54,7 +54,7 @@ theorem resolution_limit : (0.0296 : ℝ) ^ 2 < 2.355 ^ 2 / 6289 ∧ (2.355 : �
 /-- Perimeter model: ψ ∝ cos(2πqx/l) has k = 2πq/l, so E = ħ²k²/2m = q²h²/(2ml²) when ħ = h/2π. -/
 theorem platt_energy (h m l q : ℝ) (hm : m ≠ 0) (hl : l ≠ 0) (hπ : Real.pi ≠ 0) :
     (h / (2 * Real.pi)) ^ 2 * (2 * Real.pi * q / l) ^ 2 / (2 * m) = q ^ 2 * h ^ 2 / (2 * m * l ^ 2) := by
-  field_simp; ring
+  field_simp
 
 /-- Benzene in the perimeter model: l = 6 × 1.39 Å, HOMO q = 1 → LUMO q = 2, ΔE = 3h²/(2ml²)
 ∈ (6.48, 6.50) eV. -/
