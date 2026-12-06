@@ -371,7 +371,7 @@
 - [x] Thermodynamic equations
 - [x] Thermodynamic state
 - [x] Thermodynamic system
-- [ ] Thomson scattering
+- [x] Thomson scattering
 - [ ] Thorium-based nuclear power
 - [ ] Time derivative
 - [ ] Time in physics
