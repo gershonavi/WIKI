@@ -353,12 +353,12 @@
 - [x] Superfluid helium-4
 - [x] Superheated steam
 - [x] Superheating
-- [ ] Superlens
+- [x] Superlens
 - [ ] Surface plasmon
 - [ ] Surface plasmon polariton
 - [ ] Surface science
 - [x] Symmetry in quantum mechanics
-- [ ] Synchrotron radiation
+- [x] Synchrotron radiation
 - [ ] Temperature measurement
 - [ ] Tensor derivative (continuum mechanics)
 - [ ] Terahertz metamaterial

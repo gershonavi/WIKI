@@ -21740,6 +21740,170 @@ def sqm_degeneracy():
     save('SQM-2-degeneracy')
 
 
+@fig('SYN-1-cone')
+def syn_cone():
+    f, axs = plt.subplots(1, 3, figsize=(10.5, 3.7), subplot_kw=dict(projection='polar'))
+    th = np.linspace(0, 2 * np.pi, 2000)
+    for ax, b in zip(axs, [0.0, 0.5, 0.9]):
+        g2 = 1 / (1 - b * b)
+        num = (1 - b * np.cos(th)) ** 2 - (1 - b * b) * np.sin(th) ** 2
+        P = np.clip(num, 0, None) / (1 - b * np.cos(th)) ** 5
+        P = P / P.max()
+        ax.plot(th, P, color=RED, lw=2)
+        ax.annotate('', (0, 1.25), (0, 0.0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+        ax.annotate('', (np.pi / 2, 0.9), (0, 0.0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+        ax.set_rticks([]); ax.set_ylim(0, 1.3)
+        ax.set_title('β = %.1f%s' % (b, '' if b == 0 else ',  1/γ = %.0f°' % np.degrees(np.sqrt(1 - b * b))), fontsize=9)
+    axs[0].text(0.15, 1.1, 'v', color=BLUE); axs[0].text(1.75, 0.85, 'a', color=GREEN)
+    f.suptitle('power per solid angle in the orbit plane, acceleration ⊥ velocity: a dipole bent into a forward cone', fontsize=9)
+    f.tight_layout()
+    save('SYN-1-cone')
+
+
+@fig('SYN-2-spectrum')
+def syn_spectrum():
+    from scipy.special import kv
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    x = np.logspace(-3, 1.2, 200)
+    F = np.array([xx * quad(lambda t: kv(5 / 3, t), xx, 60)[0] for xx in x])
+    S = 9 * np.sqrt(3) / (8 * np.pi) * F
+    a1.loglog(x, S, color=RED, lw=2, label='S(x), x = ω/ω_c')
+    a1.loglog(x, 1.333 * x ** (1 / 3) * 9 * np.sqrt(3) / (8 * np.pi), color=GREY, ls=':', label='∝ x^(1/3)')
+    a1.axvline(1, color=BLUE, ls='--'); a1.text(1.1, 1e-3, 'half the power\nabove ω_c', fontsize=8, color=BLUE)
+    a1.set_ylim(1e-4, 2); a1.set_xlabel('ω / ω_c'); a1.set_ylabel('power per unit x (normalised)')
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('the universal synchrotron spectrum', fontsize=9)
+    E = np.linspace(40, 105, 200)
+    a2.plot(E, 8.8463e-5 * E ** 4 / 3026 * 1000, color=RED, lw=2, label='U₀ = C_γ E⁴/ρ (ρ = 3026 m)')
+    a2.plot(E, 127 * (E / 45.625) ** 2, color=GREY, ls='--', label='if U₀ ∝ E² (wrong)')
+    a2.errorbar([45.625, 60.0], [126, 382], yerr=[9, 4], fmt='o', color=INK, capsize=4, label='LEP measured (1999)')
+    a2.set_yscale('log'); a2.set_xlabel('beam energy (GeV)'); a2.set_ylabel('energy loss per turn (MeV)')
+    a2.legend(fontsize=8); a2.set_title('LEP: the fourth power of the energy', fontsize=9)
+    f.tight_layout()
+    save('SYN-2-spectrum')
+
+
+@fig('SYN-3-superluminal')
+def syn_superluminal():
+    f, ax = plt.subplots(figsize=(7.5, 3.8))
+    th = np.linspace(0.001, np.pi / 2, 600)
+    for b, col in [(0.9, BLUE), (0.99, GREEN), (0.999, RED)]:
+        v = b * np.sin(th) / (1 - b * np.cos(th))
+        ax.plot(np.degrees(th), v, color=col, lw=2, label='β = %g: max γβ = %.1f' % (b, b / np.sqrt(1 - b * b)))
+    ax.axhline(1, color=GREY, ls=':'); ax.text(60, 1.3, 'apparent speed = c', fontsize=8, color=GREY)
+    ax.set_xlabel('angle between jet and line of sight (degrees)'); ax.set_ylabel('apparent transverse speed / c')
+    ax.set_xlim(0, 90); ax.legend(fontsize=8); ax.set_title('apparent superluminal motion of a relativistic jet', fontsize=9)
+    f.tight_layout()
+    save('SYN-3-superluminal')
+
+
+# ===================================================================== Surface plasmon (פלזמון משטחי)
+@fig('SFP-1-dispersion')
+def sfp_dispersion():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    q = np.linspace(0, 4, 800)                    # ck/ω_p
+    for ed, col in [(1.0, BLUE), (2.25, GREEN)]:
+        w = np.linspace(1e-3, 1 / np.sqrt(1 + ed) - 1e-4, 800)
+        em = 1 - 1 / w ** 2
+        k = w * np.sqrt(em * ed / (em + ed))
+        a1.plot(k, w, color=col, lw=2, label='SPP, ε_d = %g' % ed)
+        a1.plot(q, q / np.sqrt(ed), color=col, lw=0.8, ls=':')
+        a1.axhline(1 / np.sqrt(1 + ed), color=col, lw=0.8, ls='--')
+        a1.text(3.05, 1 / np.sqrt(1 + ed) + 0.015, 'ω_p/√(1+ε_d) = %.3f ω_p' % (1 / np.sqrt(1 + ed)), fontsize=8, color=col)
+    # lossy (γ = 0.05 ω_p): real k vs ω shows back-bending
+    w = np.linspace(0.02, 1.2, 3000)
+    em = 1 - 1 / (w ** 2 + 0.05j * w)
+    k = w * np.sqrt(em / (em + 1))
+    a1.plot(k.real, w, color=ORANGE, lw=1.3, label='with damping γ = 0.05 ω_p (Re k)')
+    wb = np.linspace(1, 1.6, 200)
+    a1.plot(np.sqrt(wb ** 2 - 1), wb, color=RED, lw=2, label='bulk plasmon–polariton, ω² = ω_p² + c²k²')
+    a1.axhline(1, color=RED, lw=0.8, ls='--')
+    a1.text(0.12, 0.30, 'light line ω = ck', fontsize=8, color=BLUE, rotation=52)
+    a1.set_xlim(0, 4); a1.set_ylim(0, 1.6)
+    a1.set_xlabel('wavenumber along the surface ck/ω_p'); a1.set_ylabel('frequency ω/ω_p')
+    a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('Drude metal: surface vs bulk plasmons', fontsize=10)
+    # right: field profile, gold–air at 633 nm
+    lam = 633.0; k0 = 2 * np.pi / lam; em = -11.6 + 1.2j; ed = 1.0
+    ksp = k0 * np.sqrt(em * ed / (em + ed))
+    kd = np.sqrt(ksp ** 2 - ed * k0 ** 2); km = np.sqrt(ksp ** 2 - em * k0 ** 2)
+    zd = np.linspace(0, 800, 400); zm = np.linspace(-100, 0, 200)
+    a2.fill_between([-100, 0], 0, 1.1, color='#f3d27a', alpha=0.4)
+    a2.plot(zd, np.exp(-kd.real * zd), color=BLUE, lw=2, label='|H_y| in air: 1/e at %.0f nm' % (1 / kd.real))
+    a2.plot(zm, np.exp(km.real * zm), color=ORANGE, lw=2, label='|H_y| in gold: 1/e at %.0f nm' % (1 / km.real))
+    a2.text(-92, 0.95, 'gold', fontsize=9); a2.text(560, 0.6, 'air', fontsize=9)
+    a2.set_xlabel('distance from the surface z (nm)'); a2.set_ylabel('field amplitude (normalised)')
+    a2.set_xlim(-100, 800); a2.set_ylim(0, 1.1)
+    a2.legend(fontsize=8, loc='upper right')
+    a2.set_title('gold–air, λ = 633 nm: λ_SPP = %.0f nm, L = %.1f μm' % (2 * np.pi / ksp.real, 1e-3 / (2 * ksp.imag)), fontsize=10)
+    f.tight_layout()
+    save('SFP-1-dispersion')
+
+
+@fig('SFP-2-energies')
+def sfp_energies():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    # Andersson et al., J. Chem. Phys. 134, 094511 (2011): large free clusters
+    data = [('Na', 5.9, 0.2, 3.9, 0.2), ('Mg', 11.0, 0.4, 7.5, 0.4), ('K', 3.7, 0.2, 2.6, 0.2)]
+    x = np.linspace(0, 12.5, 10)
+    a1.plot(x, x / np.sqrt(2), color=BLUE, lw=2, label='planar surface: ω_s = ω_p/√2')
+    a1.plot(x, x / np.sqrt(3), color=GREEN, lw=1.5, ls='--', label='small sphere: ω_p/√3')
+    a1.plot(x, x, color=GREY, lw=1, ls=':', label='no lowering: ω_s = ω_p')
+    for nm, b, db, s, ds in data:
+        a1.errorbar(b, s, xerr=db, yerr=ds, fmt='o', color=RED, capsize=3)
+        a1.text(b + 0.25, s - 0.55, nm, fontsize=9, color=RED)
+    fe = {'Na': 5.913, 'Mg': 10.897}
+    for nm, w in fe.items():
+        a1.plot(w, w / np.sqrt(2), 'x', color=INK, ms=8)
+    a1.plot([], [], 'x', color=INK, label='free-electron density (no fit)')
+    a1.errorbar([], [], fmt='o', color=RED, label='measured, large clusters (2011)')
+    a1.set_xlim(0, 12.5); a1.set_ylim(0, 12.5)
+    a1.set_xlabel('bulk plasmon energy ħω_p (eV)'); a1.set_ylabel('surface plasmon energy ħω_s (eV)')
+    a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_title('Ritchie\'s √2: measured loss energies', fontsize=10)
+    kd = np.linspace(0, 5, 300)
+    a2.plot(kd, np.sqrt((1 + np.exp(-kd)) / 2), color=RED, lw=2, label='ω₊ (charges antisymmetric)')
+    a2.plot(kd, np.sqrt((1 - np.exp(-kd)) / 2), color=BLUE, lw=2, label='ω₋ (charges symmetric)')
+    a2.axhline(1 / np.sqrt(2), color=GREY, ls='--', lw=1); a2.text(3.6, 0.73, 'ω_p/√2 (thick film)', fontsize=8)
+    a2.axhline(1, color=GREY, ls=':', lw=1)
+    a2.set_xlabel('k·d (wavenumber × film thickness)'); a2.set_ylabel('ω/ω_p')
+    a2.set_ylim(0, 1.05); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('thin metal film: the two surface modes split', fontsize=10)
+    f.tight_layout()
+    save('SFP-2-energies')
+
+
+@fig('SFP-3-spr')
+def sfp_spr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    lam = 633.0; k0 = 2 * np.pi / lam; npz = 1.515; em = -11.6 + 1.2j; d = 50.0
+    th = np.radians(np.linspace(60, 85, 1500))
+    for nd, col, lab in [(1.333, BLUE, 'water, n = 1.333'), (1.343, RED, 'n = 1.343 (after binding)')]:
+        eps = [npz ** 2, em, nd ** 2]
+        kx = npz * k0 * np.sin(th)
+        kz = [np.sqrt(e_ * k0 ** 2 - kx ** 2 + 0j) for e_ in eps]
+        kz = [np.where(k_.imag < 0, -k_, k_) for k_ in kz]
+        r = lambda i, j: (kz[i] / eps[i] - kz[j] / eps[j]) / (kz[i] / eps[i] + kz[j] / eps[j])
+        ph = np.exp(2j * kz[1] * d)
+        R = np.abs((r(0, 1) + r(1, 2) * ph) / (1 + r(0, 1) * r(1, 2) * ph)) ** 2
+        a1.plot(np.degrees(th), R, color=col, lw=2, label=lab)
+        i = np.argmin(R); a1.plot(np.degrees(th[i]), R[i], 'v', color=col)
+    a1.set_xlabel('angle of incidence in the prism (degrees)'); a1.set_ylabel('reflectance R (TM)')
+    a1.legend(fontsize=8, loc='lower left')
+    a1.set_title('Kretschmann SPR: BK7 / 50 nm gold / liquid, 633 nm', fontsize=10)
+    # localized plasmon of a small gold sphere (Drude + ε∞ model)
+    E = np.linspace(1.6, 3.4, 600); ei, wp_, g = 9.84, 9.0, 0.067
+    epsm = ei - wp_ ** 2 / (E ** 2 + 1j * g * E)
+    for ed, col, lab in [(1.0, GREY, 'air (ε_d = 1)'), (1.777, BLUE, 'water (ε_d = 1.78)'), (2.25, GREEN, 'glass (ε_d = 2.25)')]:
+        sig = E * np.sqrt(ed) ** 3 * np.imag((epsm - ed) / (epsm + 2 * ed))
+        a2.plot(1239.84 / E, sig / sig.max(), color=col, lw=2, label=lab)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('absorption (normalised)')
+    a2.set_xlim(380, 750); a2.legend(fontsize=8)
+    a2.set_title('small gold sphere: resonance at ε_m = −2ε_d', fontsize=10)
+    f.tight_layout()
+    save('SFP-3-spr')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
