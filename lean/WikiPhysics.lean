@@ -316,6 +316,11 @@ import WikiPhysics.VariationalMethodQM
 import WikiPhysics.VariationalPrinciple
 import WikiPhysics.VectorPhysics
 import WikiPhysics.VacuumPermittivity
+import WikiPhysics.VerticalPressure
+import WikiPhysics.VirtualImage
+import WikiPhysics.VirtualState
+import WikiPhysics.AbsorberTheory
+import WikiPhysics.WienApproximation
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
