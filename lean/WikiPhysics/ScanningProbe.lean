@@ -24,12 +24,16 @@ theorem kappa_sq :
 the new error is (1 − g)δ. -/
 theorem feedback_step (g δ : ℝ) : δ - g * δ = (1 - g) * δ := by ring
 
+/-- The error after n feedback steps. -/
+noncomputable def err (g δ : ℝ) : ℕ → ℝ
+  | 0 => δ
+  | n + 1 => err g δ n - g * err g δ n
+
 /-- After n steps the error is (1 − g)ⁿ δ₀. -/
-theorem feedback_n (g δ : ℝ) (n : ℕ) :
-    Nat.rec (motive := fun _ => ℝ) δ (fun _ e => e - g * e) n = (1 - g) ^ n * δ := by
+theorem feedback_n (g δ : ℝ) (n : ℕ) : err g δ n = (1 - g) ^ n * δ := by
   induction n with
-  | zero => simp
-  | succ n ih => simp only [Nat.rec] at ih ⊢; rw [ih]; ring
+  | zero => simp [err]
+  | succ n ih => rw [err, ih]; ring
 
 /-- g = 0.5 halves the error; g = 1.5 overshoots with alternating sign; g = 2.5 diverges. -/
 theorem feedback_cases : (1 - (0.5 : ℝ)) = 0.5 ∧ (1 - (1.5 : ℝ)) = -0.5 ∧ |1 - (2.5 : ℝ)| > 1 := by
