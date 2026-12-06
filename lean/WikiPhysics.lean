@@ -287,6 +287,7 @@ import WikiPhysics.SurfaceScience
 import WikiPhysics.TensorDerivative
 import WikiPhysics.ThermalFluctuations
 import WikiPhysics.TerahertzMetamaterial
+import WikiPhysics.ThermalMass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
