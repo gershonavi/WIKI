@@ -14,8 +14,8 @@ namespace WikiPhysics.RydbergConstant
 def Rinf : ℝ := 10973731.568157          -- m⁻¹
 def mp_me : ℝ := 1836.15267343
 def md_me : ℝ := 3670.48296788
-def RH : ℝ := Rinf / (1 + 1 / mp_me)
-def RD : ℝ := Rinf / (1 + 1 / md_me)
+noncomputable def RH : ℝ := Rinf / (1 + 1 / mp_me)
+noncomputable def RD : ℝ := Rinf / (1 + 1 / md_me)
 
 /-- Balmer α: 1/2² − 1/3² = 5/36. -/
 theorem balmer_alpha : (1 : ℝ) / 2 ^ 2 - 1 / 3 ^ 2 = 5 / 36 := by norm_num
@@ -69,7 +69,7 @@ theorem inverse_R_bohr_radius :
   refine ⟨by nlinarith, by nlinarith, ?_, ?_⟩ <;> unfold Rinf <;> norm_num
 
 /-- Bohr (reduced mass) prediction of the 1S–2S frequency, ¾ cR_H (Hz). -/
-def bohr12 : ℝ := 0.75 * 3.2898419602500e15 / (1 + 1 / mp_me)
+noncomputable def bohr12 : ℝ := 0.75 * 3.2898419602500e15 / (1 + 1 / mp_me)
 
 theorem bohr12_bounds : (2466038.4e9 : ℝ) < bohr12 ∧ bohr12 < (2466038.5e9 : ℝ) := by
   unfold bohr12 mp_me; constructor <;> norm_num
