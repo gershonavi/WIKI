@@ -240,6 +240,7 @@ import WikiPhysics.RenormalizationGroup
 import WikiPhysics.LorentzRepresentations
 import WikiPhysics.ResultantForce
 import WikiPhysics.ReynoldsTransport
+import WikiPhysics.RockMagnetism
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
