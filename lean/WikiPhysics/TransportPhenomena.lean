@@ -32,14 +32,14 @@ theorem prandtl_one_excluded : ¬ (pm 2.500 0.0175).mem (5 / 3) := by
 /-- Pr = c_p η/λ = γ c_v η/λ = γ/f; monatomic γ = 5/3 and f = 5/2 give 2/3. -/
 theorem prandtl (cv η : ℝ) (hc : cv ≠ 0) (hη : η ≠ 0) :
     (5 / 3 * cv) * η / (5 / 2 * η * cv) = 2 / 3 := by
-  field_simp; ring
+  field_simp
 
 theorem diffusion_times_water : (99 : ℝ) < 1e-4 / (1.002e-3 / 998.2) ∧ 1e-4 / (1.002e-3 / 998.2) < (100 : ℝ) ∧
     (43000 : ℝ) < 1e-4 / 2.3e-9 ∧ (1e-4 : ℝ) / 2.3e-9 < 44000 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Heat–mass analogy: h/h_m = (Nu k)/(Sh D) = (k/D) Le^{-n}, and k/D = ρ c_p Le. -/
-theorem heat_mass_ratio (rho cp α D : ℝ) (hD : D ≠ 0) :
+theorem heat_mass_ratio (rho cp α D : ℝ) :
     (rho * cp * α) / D = rho * cp * (α / D) := by ring
 
 theorem flat_plate_Re : (66666 : ℝ) < 2 * 0.5 / 1.5e-5 ∧ (2 * 0.5 / 1.5e-5 : ℝ) < 66667 := by
@@ -47,7 +47,10 @@ theorem flat_plate_Re : (66666 : ℝ) < 2 * 0.5 / 1.5e-5 ∧ (2 * 0.5 / 1.5e-5 :
 
 theorem flat_plate_h (s : ℝ) (hs1 : 258.1 < s) (hs2 : s < 258.2) (p : ℝ) (hp1 : 0.8920 < p) (hp2 : p < 0.8922) :
     3.92 < 0.332 * s * p * 0.0257 / 0.5 ∧ 0.332 * s * p * 0.0257 / 0.5 < 3.94 := by
-  constructor <;> nlinarith
+  have h1 : (258.1 : ℝ) * 0.8920 < s * p := mul_lt_mul'' hs1 hp1 (by norm_num) (by norm_num)
+  have h2 : s * p < (258.2 : ℝ) * 0.8922 := mul_lt_mul'' hs2 hp2 (by linarith) (by linarith)
+  have e : 0.332 * s * p * 0.0257 / 0.5 = 0.0170648 * (s * p) := by ring
+  rw [e]; constructor <;> linarith
 
 theorem sqrt_Re_bounds : 258.1 < Real.sqrt (2 * 0.5 / 1.5e-5) ∧ Real.sqrt (2 * 0.5 / 1.5e-5) < 258.2 := by
   constructor
