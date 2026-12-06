@@ -46,7 +46,8 @@ theorem four_pi_sign : Real.cos (4 * Real.pi / 2) = 1 := by
 
 /-- Bloch sphere: cos²(θ/2) = (1 + cos θ)/2. -/
 theorem bloch_probability (θ : ℝ) : Real.cos (θ / 2) ^ 2 = (1 + Real.cos θ) / 2 := by
-  rw [Real.cos_sq (θ / 2)]; ring_nf
+  have e : 2 * (θ / 2) = θ := by ring
+  rw [Real.cos_sq (θ / 2), e]; ring
 
 /-- Neutron speed at λ = 1.82 Å: h/(m_n λ) ∈ (2173, 2175) m/s. -/
 theorem neutron_speed : (2173 : ℝ) < h / (1.67492750e-27 * 1.82e-10) ∧
