@@ -22423,6 +22423,120 @@ def tpa_tides():
     save('TPA-3-tides')
 
 
+@fig('TMA-1-rc')
+def tma_rc():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    w = 2 * np.pi / 86400
+    t = np.linspace(0, 4 * 86400, 2000)
+    Tout = 20 + 8 * np.cos(w * (t - 15 * 3600))
+    a1.plot(t / 3600, Tout, color=GREY, lw=1.5, label='outdoor (no thermal mass)')
+    for tau, col, lab in [(1e5, ORANGE, 'light house, τ = 28 h'), (3e5, BLUE, 'heavy house, τ = 83 h')]:
+        A = 8 / np.sqrt(1 + (w * tau) ** 2); ph = np.arctan(w * tau)
+        a1.plot(t / 3600, 20 + A * np.cos(w * (t - 15 * 3600) - ph), color=col, lw=2, label=lab)
+    a1.set_xlabel('time (h)'); a1.set_ylabel('temperature (°C)'); a1.legend(fontsize=8, loc='lower right')
+    a1.set_title('lumped model C dT/dt = UA (T_out − T), daily swing ±8 K', fontsize=9)
+    tau = np.logspace(2.5, 6.5, 300)
+    a2.semilogx(tau / 3600, 1 / np.sqrt(1 + (w * tau) ** 2), color=BLUE, lw=2, label='amplitude ratio')
+    a2b = a2.twinx()
+    a2b.semilogx(tau / 3600, np.arctan(w * tau) / w / 3600, color=RED, lw=2)
+    a2b.set_ylabel('lag (h)', color=RED); a2b.set_ylim(0, 6.5)
+    a2.set_xlabel('time constant τ = C/UA (h)'); a2.set_ylabel('indoor / outdoor amplitude', color=BLUE)
+    a2.axvline(24 / (2 * np.pi), color=GREY, ls=':'); a2.text(4.2, 0.1, 'ωτ = 1', fontsize=8, color=GREY)
+    a2.set_title('more thermal mass: smaller swing, lag → 6 h', fontsize=9)
+    f.tight_layout()
+    save('TMA-1-rc')
+
+
+@fig('TMA-2-wave')
+def tma_wave():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    w = 2 * np.pi / 86400; alpha = 1.4 / (2300 * 880); d = np.sqrt(2 * alpha / w)
+    x = np.linspace(0, 0.5, 300)
+    for k, hr in enumerate([0, 4, 8, 12, 16, 20]):
+        a1.plot(x * 100, 8 * np.exp(-x / d) * np.cos(w * hr * 3600 - x / d), color=plt.cm.viridis(k / 6), lw=1.5, label='%d h' % hr)
+    a1.plot(x * 100, 8 * np.exp(-x / d), color=INK, ls='--', lw=1); a1.plot(x * 100, -8 * np.exp(-x / d), color=INK, ls='--', lw=1)
+    a1.axvline(d * 100, color=GREY, ls=':'); a1.text(d * 100 + 0.5, 6, 'δ = 13.8 cm', fontsize=8)
+    a1.set_xlabel('depth in concrete (cm)'); a1.set_ylabel('T − mean (K)'); a1.legend(fontsize=7, ncol=2)
+    a1.set_title('daily heat wave in concrete: T = 8 e^(−x/δ) cos(ωt − x/δ)', fontsize=9)
+    t = np.linspace(0, 48, 500)
+    for xx, col in [(0, RED), (0.1, ORANGE), (0.2, GREEN), (0.3, BLUE)]:
+        a2.plot(t, 8 * np.exp(-xx / d) * np.cos(w * t * 3600 - xx / d), color=col, lw=2, label='x = %g cm' % (xx * 100))
+    a2.set_xlabel('time (h)'); a2.set_ylabel('T − mean (K)'); a2.legend(fontsize=8)
+    a2.set_title('at 30 cm: amplitude ×0.11, delayed 8.3 h', fontsize=9)
+    f.tight_layout()
+    save('TMA-2-wave')
+
+
+# ===================================================================== Thermal energy storage (אגירת אנרגיה תרמית)
+@fig('TES-1-density')
+def tes_density():
+    f, ax = plt.subplots(figsize=(9.5, 4.3))
+    items = [('water, ΔT = 50 K', 58.1, BLUE), ('rock/concrete, ΔT = 100 K\n(c ≈ 0.85 kJ/kg·K)', 23.6, BLUE),
+             ('solar salt, 288→566 °C', 115.8, BLUE), ('ice melting\n(334 kJ/kg)', 92.8, GREEN),
+             ('silicon melting\n(1.79 MJ/kg)', 496.6, GREEN), ('Ca(OH)₂ ⇌ CaO + H₂O\n(108.5 kJ/mol)', 406.8, ORANGE),
+             ('norbornadiene →\nquadricyclane', 289.4, RED), ('pyrimidone MOST\n(2026)', 444.4, RED),
+             ('Li-ion cell\n(typical, electric)', 250, GREY)]
+    y = np.arange(len(items))
+    ax.barh(y, [v for _, v, _ in items], color=[c for _, _, c in items], alpha=0.85)
+    for i, (_, v, _) in enumerate(items):
+        ax.text(v + 6, i, '%.0f' % v, va='center', fontsize=8)
+    ax.set_yticks(y); ax.set_yticklabels([n for n, _, _ in items], fontsize=8)
+    ax.invert_yaxis(); ax.set_xlabel('stored energy per kilogram of medium (Wh/kg)')
+    ax.set_title('sensible (blue), latent (green), thermochemical (orange), molecular (red) storage', fontsize=10)
+    ax.set_xlim(0, 560)
+    f.tight_layout()
+    save('TES-1-density')
+
+
+@fig('TES-2-heating')
+def tes_heating():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    # heating 1 kg of ice from −20 °C to 40 °C
+    q1 = 2.09 * 20; q2 = q1 + 334; q3 = q2 + 4.186 * 40
+    a1.plot([0, q1], [-20, 0], color=BLUE, lw=2)
+    a1.plot([q1, q2], [0, 0], color=GREEN, lw=3, label='latent: 334 kJ at constant 0 °C')
+    a1.plot([q2, q3], [0, 40], color=RED, lw=2, label='sensible: 4.19 kJ per K (water)')
+    a1.plot([0, q3], [-20, -20 + q3 / 4.186], color=GREY, ls=':', lw=1.2, label='water only, no phase change')
+    a1.set_xlabel('heat added to 1 kg (kJ)'); a1.set_ylabel('temperature (°C)')
+    a1.legend(fontsize=8, loc='upper left'); a1.set_ylim(-25, 80)
+    a1.set_title('sensible vs latent heat', fontsize=10)
+    Lc = np.logspace(-1, 2.2, 200)
+    tau = 1000 * 4186 * Lc / (6 * 0.3) / 86400
+    a2.loglog(Lc, tau, color=BLUE, lw=2)
+    for L_, lab in [(0.67, '300 L tank: 18 days'), (10, '1,000 m³: 270 days'), (64, '262,000 m³: 4.7 years')]:
+        t_ = 1000 * 4186 * L_ / (6 * 0.3) / 86400
+        a2.plot(L_, t_, 'o', color=RED); a2.text(L_ * 1.2, t_ * 0.6, lab, fontsize=8, color=RED)
+    a2.axhline(365, color=GREY, ls=':'); a2.text(0.12, 420, '1 year', fontsize=8, color=GREY)
+    a2.set_xlabel('side of a cubic water store (m)'); a2.set_ylabel('cooling time constant τ = ρcV/(UA) (days)')
+    a2.set_title('why seasonal stores are big (U = 0.3 W/m²·K)', fontsize=10)
+    f.tight_layout()
+    save('TES-2-heating')
+
+
+@fig('TES-3-clapeyron')
+def tes_clapeyron():
+    from iapws._iapws import _Melting_Pressure
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    T = np.linspace(260, 273.16, 200)
+    p = np.array([_Melting_Pressure(t, 'Ih') for t in T])
+    a1.plot(T - 273.15, p, color=BLUE, lw=2, label='melting curve of ice Ih (IAPWS 2011)')
+    a1.plot(T - 273.15, 0.101325 - 13.4579 * (T - 273.15), color=RED, ls='--', lw=1.2, label='slope −13.46 MPa/K at 0 °C')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('melting pressure (MPa)')
+    a1.legend(fontsize=8); a1.set_title('pressure melts ice: dp/dT < 0 because v_water < v_ice', fontsize=9.5)
+    invT = np.linspace(1 / 900, 1 / 600, 100)
+    lnp = -108.5e3 / 8.314462618 * invT + 143.5 / 8.314462618
+    a2.plot(1000 * invT, lnp, color=ORANGE, lw=2, label='ln(p/p°) = −ΔH/RT + ΔS/R')
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.axvline(1000 / 756.1, color=RED, ls=':'); a2.text(1000 / 756.1 + 0.02, -3.2, 'T* = ΔH/ΔS = 756 K\n(483 °C) at 1 bar', fontsize=8, color=RED)
+    a2.text(1.12, -1.8, 'hotter than T*:\nCa(OH)₂ decomposes\n(charging)', fontsize=8)
+    a2.text(1.42, 0.8, 'cooler than T*:\nCaO takes up water\n(discharging)', fontsize=8)
+    a2.set_xlabel('1000/T (1/K)'); a2.set_ylabel('ln (equilibrium H₂O pressure / 1 bar)')
+    a2.legend(fontsize=8, loc='upper right')
+    a2.set_title('thermochemical store: Ca(OH)₂ ⇌ CaO + H₂O (van ’t Hoff)', fontsize=9.5)
+    f.tight_layout()
+    save('TES-3-clapeyron')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -366,7 +366,7 @@
 - [ ] Thermal energy storage
 - [ ] Thermal equilibrium
 - [x] Thermal fluctuations
-- [ ] Thermal mass
+- [x] Thermal mass
 - [ ] Thermodynamic cycle
 - [ ] Thermodynamic equations
 - [ ] Thermodynamic state
