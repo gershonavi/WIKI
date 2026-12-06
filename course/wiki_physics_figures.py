@@ -18824,6 +18824,55 @@ def rcr_methods():
     save('RCR-2-methods')
 
 
+@fig('RVL-1-classical')
+def rvl_classical():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    t = np.linspace(0, 2, 50)
+    a1.plot([0, 20], [0, 0], 'o', color=INK)
+    a1.plot(0 * t, 10 * t, color=BLUE, lw=2, label='ship A: (0, 10t)')
+    a1.plot(20 - 10 * t, 0 * t, color=RED, lw=2, label='ship B: (20 − 10t, 0)')
+    a1.plot([0, 10], [10, 0], color=GREEN, ls='--'); a1.plot([0, 10], [10, 0], 'o', color=GREEN)
+    a1.text(5.5, 6, 'closest at t = 1 h\nd = √200 ≈ 14.1 km', fontsize=8, color=GREEN)
+    a1.set_xlabel('x (km)'); a1.set_ylabel('y (km)'); a1.set_aspect('equal'); a1.set_xlim(-3, 23); a1.set_ylim(-3, 21)
+    a1.legend(fontsize=8, loc='upper right'); a1.set_title('ground frame', fontsize=9)
+    rx, ry = 20 - 10 * t, -10 * t
+    a2.plot(rx, ry, color=ORANGE, lw=2, label='B as seen from A:  r₀ + (v_B − v_A) t')
+    a2.plot([0], [0], 'o', color=BLUE); a2.text(0.6, 0.6, 'A (at rest)', fontsize=8, color=BLUE)
+    a2.plot([0, 10], [0, -10], color=GREEN, ls='--'); a2.plot([10], [-10], 'o', color=GREEN)
+    a2.add_patch(FancyArrowPatch((20, 0), (15, -5), arrowstyle='->', mutation_scale=14, color=INK))
+    a2.text(16, -1.5, 'v_rel = (−10, −10)', fontsize=8)
+    a2.set_xlabel('x (km)'); a2.set_ylabel('y (km)'); a2.set_aspect('equal'); a2.set_xlim(-3, 23); a2.set_ylim(-22, 4)
+    a2.legend(fontsize=8, loc='lower right'); a2.set_title('rest frame of A: a straight line', fontsize=9)
+    f.tight_layout()
+    save('RVL-1-classical')
+
+
+@fig('RVL-2-relativistic')
+def rvl_relativistic():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    u = np.linspace(0, 1, 200)
+    a1.plot(u, 2 * u, color=GREY, ls='--', lw=2, label='Galilean: 2u')
+    a1.plot(u, 2 * u / (1 + u * u), color=BLUE, lw=2, label='relativistic: 2u / (1 + u²)')
+    a1.axhline(1, color=RED, ls=':'); a1.text(0.02, 1.05, 'c', color=RED)
+    a1.plot([0.6], [15 / 17], 'o', color=ORANGE); a1.text(0.62, 0.8, '0.6c each → 0.882c', fontsize=8, color=ORANGE)
+    a1.set_xlabel('speed of each ship in the lab (units of c)'); a1.set_ylabel('relative speed (units of c)')
+    a1.set_ylim(0, 2.05); a1.legend(fontsize=8, loc='upper left'); a1.set_title('head-on approach', fontsize=9)
+    def arr(a, v, col, lab, dx, dy):
+        a.add_patch(FancyArrowPatch((0, 0), v, arrowstyle='->', mutation_scale=16, color=col, lw=2))
+        a.text(v[0] + dx, v[1] + dy, lab, color=col, fontsize=8)
+    arr(a2, (-0.6, 0.64), BLUE, 'v(B|A) = (−0.60, 0.64)', -0.55, 0.05)
+    arr(a2, (-0.36, 0.8), RED, '−v(A|B) = (−0.36, 0.80)', -0.25, 0.05)
+    th = np.linspace(np.arctan2(0.8, -0.36), np.arctan2(0.64, -0.6), 30); r = 0.45
+    a2.plot(r * np.cos(th), r * np.sin(th), color=GREEN)
+    a2.text(-0.12, 0.2, 'θ = 18.9°', color=GREEN, fontsize=8)
+    a2.add_patch(Circle((0, 0), np.sqrt(0.7696), fill=False, ec=GREY, ls=':'))
+    a2.text(0.2, 0.9, '|v| = 0.877c for both', fontsize=8, color=GREY)
+    a2.set_xlim(-1.2, 0.8); a2.set_ylim(-0.2, 1.1); a2.set_aspect('equal'); a2.axhline(0, color=GREY, lw=0.5); a2.axvline(0, color=GREY, lw=0.5)
+    a2.set_title('A at 0.6c along x, B at 0.8c along y', fontsize=9)
+    f.tight_layout()
+    save('RVL-2-relativistic')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

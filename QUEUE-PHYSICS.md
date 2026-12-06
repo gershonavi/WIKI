@@ -306,7 +306,7 @@
 - [x] Reaction (physics)
 - [x] Recombination (cosmology)
 - [x] Recrystallization (chemistry)
-- [ ] Relative velocity
+- [x] Relative velocity
 - [ ] Relativistic Doppler effect
 - [ ] Relativistic mechanics
 - [ ] Relativistic quantum mechanics
