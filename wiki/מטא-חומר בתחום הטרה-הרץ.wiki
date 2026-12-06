@@ -114,7 +114,7 @@
 * [[קרינת טרה-הרץ]]
 
 == אימות פורמלי ==
-החישובים בערך נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/TerahertzMetamaterial.lean TerahertzMetamaterial.lean]. הנתון הניסיוני הוא מקדם השבירה של סיליקון בעל התנגדות גבוהה בתחום הטרה-הרץ (Dai ועמיתיו, 2004): <math>n=3.4175\pm0.0002</math>. בקובץ מוכח שהערך <math>\sqrt{arepsilon_s}=\sqrt{11.68}</math> של גביש לא קוטבי בלי נפיצה נמצא בתוך פס השגיאה, ושנשללים מקדם השבירה של סיליקון באור נראה (3.88) והערך המקובל בספרי לימוד, <math>arepsilon_s=11.9</math>. הפס עצמו קובע את <math>arepsilon_s</math> בין 11.678 ל-11.681. בנוסף נבדקו הדוגמאות המחושבות: אורך הגל והטמפרטורה של טרה-הרץ אחד, תחום הפרמאביליות השלילית של הטבעות, חוק הקנה-מידה, המוליכות ורוחב אזור המחסור בהתקן הפעיל, הבולע והחיישן.
+החישובים בערך נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/TerahertzMetamaterial.lean TerahertzMetamaterial.lean]. הנתון הניסיוני הוא מקדם השבירה של סיליקון בעל התנגדות גבוהה בתחום הטרה-הרץ (Dai ועמיתיו, 2004): <math>n=3.4175\pm0.0002</math>. בקובץ מוכח שהערך <math>\sqrt{\varepsilon_s}=\sqrt{11.68}</math> של גביש לא קוטבי בלי נפיצה נמצא בתוך פס השגיאה, ושנשללים מקדם השבירה של סיליקון באור נראה (3.88) והערך המקובל בספרי לימוד, <math>\varepsilon_s=11.9</math>. הפס עצמו קובע את <math>\varepsilon_s</math> בין 11.678 ל-11.681. בנוסף נבדקו הדוגמאות המחושבות: אורך הגל והטמפרטורה של טרה-הרץ אחד, תחום הפרמאביליות השלילית של הטבעות, חוק הקנה-מידה, המוליכות ורוחב אזור המחסור בהתקן הפעיל, הבולע והחיישן.
 
 == לקריאה נוספת ==
 * J. B. Pendry, A. J. Holden, W. J. Stewart, I. Youngs, "Extremely low frequency plasmons in metallic mesostructures", ''Phys. Rev. Lett.'' 76 (1996) 4773.
