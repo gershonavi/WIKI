@@ -242,6 +242,7 @@ import WikiPhysics.ResultantForce
 import WikiPhysics.ReynoldsTransport
 import WikiPhysics.RockMagnetism
 import WikiPhysics.RotationOperator
+import WikiPhysics.RotationalSpectroscopy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
