@@ -19862,6 +19862,60 @@ def sca_crystal():
     save('SCA-2-crystal')
 
 
+@fig('SMM-1-resonant')
+def smm_resonant():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    mu = 0.5
+    w = np.linspace(0.01, 2.0, 2000)
+    meff = 1 + mu / (1 - w ** 2)
+    meff[np.abs(1 - w ** 2) < 0.004] = np.nan
+    a1.plot(w, meff, color=BLUE, lw=2)
+    a1.axhline(0, color=GREY, lw=0.7)
+    a1.axvspan(1, np.sqrt(1 + mu), color=RED, alpha=0.15)
+    a1.text(1.02, -4, 'band gap\nm_eff < 0', color=RED, fontsize=8)
+    a1.set_ylim(-6, 6); a1.set_xlabel('ω / ω₀'); a1.set_ylabel('m_eff / m₀')
+    a1.set_title('mass-in-mass resonator, m₁/m₀ = 0.5: gap ω₀ → 1.22 ω₀', fontsize=9)
+    R1, R2 = 1.0, 2.0
+    r = np.linspace(1.01, 2, 300)
+    a2.semilogy(r, r / (r - R1), color=RED, lw=2, label='ρ_r = r/(r − R₁)')
+    a2.semilogy(r, (r - R1) / r, color=BLUE, lw=2, label='ρ_θ = (r − R₁)/r')
+    a2.semilogy(r, (R2 / (R2 - R1)) ** 2 * (r - R1) / r, color=GREEN, lw=2, label='1/K')
+    a2.axvline(1.5, color=GREY, ls=':', lw=1)
+    a2.text(1.52, 4, 'r = 1.5: ρ_r = 3, ρ_θ = 1/3, K = 3/4', fontsize=7)
+    a2.set_xlabel('radius r (R₁ = 1, R₂ = 2)'); a2.set_ylabel('relative value')
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('cylindrical acoustic cloak parameters', fontsize=9)
+    f.tight_layout()
+    save('SMM-1-resonant')
+
+
+@fig('SMM-2-scales')
+def smm_scales():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    nus = np.linspace(0.0, 0.49, 60)
+    ratios = []
+    for nu in nus:
+        k2 = (1 - 2 * nu) / (2 * (1 - nu))
+        coeffs = [1, -8, 24 - 16 * k2, -16 * (1 - k2)]
+        rts = np.roots(coeffs)
+        good = [x.real for x in rts if abs(x.imag) < 1e-9 and 0 < x.real < 1]
+        ratios.append(np.sqrt(min(good)))
+    a1.plot(nus, ratios, color=BLUE, lw=2, label='exact (Rayleigh equation)')
+    a1.plot(nus, (0.87 + 1.12 * nus) / (1 + nus), color=ORANGE, ls='--', lw=1.5, label='(0.87 + 1.12ν)/(1 + ν)')
+    a1.plot(0.25, 0.9194, 'o', color=RED); a1.text(0.27, 0.912, 'ν = ¼: 0.9194', fontsize=8, color=RED)
+    a1.set_xlabel("Poisson's ratio ν"); a1.set_ylabel('v_R / v_S'); a1.legend(fontsize=7)
+    a1.set_title('Rayleigh waves are slightly slower than S waves', fontsize=9)
+    fr = np.logspace(-1, 2, 200)
+    for v, col, nm in [(200, ORANGE, 'soft soil, v = 200 m/s'), (78, GREEN, 'Grenoble silt, V_R = 78 m/s'), (3000, BLUE, 'rock, v = 3 km/s')]:
+        a2.loglog(fr, v / fr, color=col, lw=2, label=nm)
+    a2.axvspan(0.5, 5, color=RED, alpha=0.12); a2.text(0.55, 1.2e4, 'earthquake\ndamage band', fontsize=7, color=RED)
+    a2.axhline(1.73, color=GREY, ls=':'); a2.text(12, 2.0, 'borehole spacing 1.73 m', fontsize=7)
+    a2.axhline(30, color=GREY, ls=':'); a2.text(12, 34, '10-storey building', fontsize=7)
+    a2.set_xlabel('frequency (Hz)'); a2.set_ylabel('wavelength (m)'); a2.legend(fontsize=7, loc='lower left')
+    a2.set_title('why seismic metamaterials must be huge', fontsize=9)
+    f.tight_layout()
+    save('SMM-2-scales')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
