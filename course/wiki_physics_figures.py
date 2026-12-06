@@ -16769,6 +16769,62 @@ def sin_cosmo():
     save('SIN-2-cosmo')
 
 
+
+@fig('PGS-1-cp')
+def pgs_cp():
+    R = 8.314462618
+    T = np.linspace(50, 3000, 500)
+    x = 3374 / T
+    Ev = x ** 2 * np.exp(x) / np.expm1(x) ** 2
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    a1.plot(T, 3.5 * R + R * Ev, color=BLUE, lw=2, label='thermally perfect: + vibration (θ = 3374 K)')
+    a1.axhline(3.5 * R, color=RED, ls='--', lw=2, label='calorically perfect: (7/2)R = 29.1')
+    a1.axhline(4.5 * R, color=GREY, ls=':', lw=1.5, label='classical equipartition: (9/2)R')
+    for TT in (300, 1000, 2000):
+        v = 3.5 * R + R * (3374 / TT) ** 2 * np.exp(3374 / TT) / np.expm1(3374 / TT) ** 2
+        a1.plot(TT, v, 'o', color=BLUE); a1.annotate(f'{v:.1f}', (TT, v), xytext=(4, -12), textcoords='offset points', fontsize=8)
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel(r'$C_P$ of N$_2$ (J mol$^{-1}$ K$^{-1}$)')
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('nitrogen: when does "constant heat capacity" fail?', fontsize=9)
+    def cp(TT):
+        xx = 3374 / TT
+        return 3.5 * R + R * xx ** 2 * np.exp(xx) / np.expm1(xx) ** 2
+    ratios = np.linspace(1, 45, 200)
+    T_cal = 288 * ratios ** (2 / 7)
+    T_th = []
+    for r in ratios:
+        lnP = np.linspace(0, np.log(r), 400); TT = 288.0
+        for i in range(1, len(lnP)):
+            TT += R * TT / cp(TT) * (lnP[i] - lnP[i - 1])
+        T_th.append(TT)
+    a2.plot(ratios, T_cal, color=RED, lw=2, ls='--', label='calorically perfect (γ = 1.4)')
+    a2.plot(ratios, T_th, color=BLUE, lw=2, label='thermally perfect (C_P rises with T)')
+    a2.set_xlabel('compressor pressure ratio'); a2.set_ylabel('outlet temperature (K), from 288 K')
+    a2.legend(fontsize=8); a2.set_title('isentropic compression of air-like gas', fontsize=9)
+    f.tight_layout()
+    save('PGS-1-cp')
+
+
+@fig('PGS-2-hierarchy')
+def pgs_h():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    for (x0, y0, w, h, c, lab) in ((0, 0, 10, 6, GREY, 'real gases (intermolecular forces, P- and T-dependent C)'),
+                                   (0.6, 0.5, 8.8, 4.6, BLUE, 'ideal gas: PV = nRT, U = U(T)'),
+                                   (1.2, 1.0, 7.6, 3.1, GREEN, 'thermally perfect: C_V(T), C_P(T), no reactions'),
+                                   (1.8, 1.5, 6.4, 1.5, RED, 'calorically perfect: C_V, C_P constant')):
+        a1.add_patch(Rectangle((x0, y0), w, h, fc='none', ec=c, lw=2))
+        a1.text(x0 + 0.15, y0 + h - 0.45, lab, fontsize=7.5, color=c)
+    a1.set_xlim(-0.2, 10.2); a1.set_ylim(-0.2, 6.2); a1.axis('off'); a1.set_title('nested gas models', fontsize=9)
+    T = np.linspace(200, 350, 100)
+    R = 8.314462618; M = 0.0289647
+    a2.plot(T - 273.15, np.sqrt(1.4 * R * T / M), color=BLUE, lw=2, label='Laplace: adiabatic, γ = 7/5')
+    a2.plot(T - 273.15, np.sqrt(R * T / M), color=RED, lw=2, ls='--', label='Newton: isothermal')
+    a2.errorbar([0], [331.29], yerr=[0.04], fmt='o', color=INK, label='measured, dry air, 0 °C: 331.29 m/s')
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('speed of sound (m/s)'); a2.legend(fontsize=7.5)
+    a2.set_title('the speed of sound tests γ', fontsize=9)
+    f.tight_layout()
+    save('PGS-2-hierarchy')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -193,6 +193,7 @@ import WikiPhysics.ParticleStatistics
 import WikiPhysics.Parton
 import WikiPhysics.PenroseDiagram
 import WikiPhysics.SingularityTheorems
+import WikiPhysics.PerfectGas
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
