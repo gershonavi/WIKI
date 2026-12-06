@@ -20111,6 +20111,84 @@ def shm_pendulum():
     save('SHM-2-pendulum')
 
 
+def _honeycomb(nx, ny, a=1.0, rot=0.0):
+    a1 = np.array([a * np.sqrt(3), 0.0]); a2 = np.array([a * np.sqrt(3) / 2, 1.5 * a])
+    pts = []
+    for i in range(-nx, nx + 1):
+        for j in range(-ny, ny + 1):
+            o = i * a1 + j * a2
+            pts.append(o); pts.append(o + np.array([0, a]))
+    P = np.array(pts)
+    c, s_ = np.cos(rot), np.sin(rot)
+    return P @ np.array([[c, -s_], [s_, c]]).T
+
+
+@fig('SLM-1-graphene')
+def slm_graphene():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11, 3.7))
+    P = _honeycomb(4, 4)
+    for i in range(len(P)):
+        for j in range(i + 1, len(P)):
+            if abs(np.hypot(*(P[i] - P[j])) - 1) < 1e-6:
+                a1.plot([P[i, 0], P[j, 0]], [P[i, 1], P[j, 1]], color=GREY, lw=0.8)
+    a1.plot(P[::2, 0], P[::2, 1], 'o', color=BLUE, ms=4)
+    a1.plot(P[1::2, 0], P[1::2, 1], 'o', color=RED, ms=4)
+    v1 = np.array([np.sqrt(3), 0]); v2 = np.array([np.sqrt(3) / 2, 1.5])
+    cell = np.array([[0, 0], v1, v1 + v2, v2, [0, 0]])
+    a1.plot(cell[:, 0], cell[:, 1], color=GREEN, lw=2)
+    a1.text(0.1, -0.6, 'unit cell: 2 atoms, area (3√3/2)a²', fontsize=7, color=GREEN)
+    a1.set_xlim(-4, 4); a1.set_ylim(-3.2, 3.6); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('graphene: two sublattices (A, B)', fontsize=9)
+    t = 2.8; acc = 1.0
+    K = np.array([4 * np.pi / (3 * np.sqrt(3) * acc), 0]); M = np.array([np.pi / (np.sqrt(3) * acc), np.pi / (3 * acc)])
+    G = np.array([0.0, 0.0])
+    path = []; ticks = [0]
+    for A, B in [(K, G), (G, M), (M, K)]:
+        seg = np.linspace(0, 1, 120)
+        path += [A + (B - A) * u for u in seg]; ticks.append(len(path) - 1)
+    path = np.array(path)
+    d = np.array([[0, acc], [np.sqrt(3) / 2 * acc, -acc / 2], [-np.sqrt(3) / 2 * acc, -acc / 2]])
+    fk = np.array([np.sum(np.exp(1j * (d @ k))) for k in path])
+    a2.plot(np.arange(len(path)), t * np.abs(fk), color=BLUE, lw=2)
+    a2.plot(np.arange(len(path)), -t * np.abs(fk), color=RED, lw=2)
+    a2.set_xticks(ticks); a2.set_xticklabels(['K', 'Γ', 'M', 'K'])
+    a2.axhline(0, color=GREY, lw=0.6); a2.set_ylabel('energy (eV)')
+    a2.set_title('tight binding, t = 2.8 eV: Dirac cones at K', fontsize=9)
+    A_ = _honeycomb(14, 14, 1.0, 0.0); B_ = _honeycomb(14, 14, 1.0, np.radians(5))
+    a3.plot(A_[:, 0], A_[:, 1], '.', color=BLUE, ms=1.2)
+    a3.plot(B_[:, 0], B_[:, 1], '.', color=RED, ms=1.2)
+    a3.set_xlim(-18, 18); a3.set_ylim(-18, 18); a3.set_aspect('equal'); a3.axis('off')
+    a3.set_title('two layers twisted by 5°: moiré, period a/(2 sin 2.5°)', fontsize=9)
+    f.tight_layout()
+    save('SLM-1-graphene')
+
+
+@fig('SLM-2-properties')
+def slm_properties():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    d = np.linspace(0, 150e-9, 200)
+    a = 0.75e-6; q = 0.9795; E = 340; s0 = 0.3
+    F = s0 * np.pi * d + E * q ** 3 * d ** 3 / a ** 2
+    a1.plot(d * 1e9, F * 1e9, color=BLUE, lw=2, label='total')
+    a1.plot(d * 1e9, s0 * np.pi * d * 1e9, color=GREY, ls='--', lw=1, label='pre-tension σ₀πδ (σ₀ = 0.3 N/m)')
+    a1.plot(d * 1e9, E * q ** 3 * d ** 3 / a ** 2 * 1e9, color=RED, ls=':', lw=1.5, label='stretching E q³ δ³ / a²')
+    a1.plot(100, 568 + s0 * np.pi * 100, 'o', color=INK)
+    a1.set_xlabel('indentation depth δ (nm)'); a1.set_ylabel('force (nN)'); a1.legend(fontsize=7)
+    a1.set_title('AFM indentation of a graphene drum (a = 0.75 μm)', fontsize=9)
+    mats = ['graphene', 'plumbene', 'bismuthene', 'MoS₂ (1L)', 'phosphorene', 'graphane', 'SLSiN', 'h-BN']
+    gaps = [0, 0.2, 0.8, 1.8, 1.5, 3.5, 4.0, 6.0]
+    cols = [GREY, ORANGE, ORANGE, BLUE, BLUE, GREEN, GREEN, GREEN]
+    a2.barh(range(len(mats)), gaps, color=cols)
+    for i, gv in enumerate(gaps):
+        a2.text(gv + 0.08, i, '%.1f eV' % gv, va='center', fontsize=7)
+    a2.axvspan(1.65, 3.26, color='#f5e6ff', alpha=0.6, zorder=0); a2.text(1.7, 7.4, 'visible photons', fontsize=7, color='#7a3fa0')
+    a2.set_yticks(range(len(mats))); a2.set_yticklabels(mats, fontsize=8)
+    a2.set_xlabel('band gap (eV)'); a2.set_xlim(0, 7.2)
+    a2.set_title('from semimetal to insulator (orange: topological)', fontsize=9)
+    f.tight_layout()
+    save('SLM-2-properties')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

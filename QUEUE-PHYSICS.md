@@ -331,7 +331,7 @@
 - [x] Self-organized criticality
 - [x] Shock (mechanics)
 - [x] Simple harmonic motion
-- [ ] Single-layer materials
+- [x] Single-layer materials
 - [ ] Single-phase generator
 - [ ] Sinusoidal plane wave
 - [ ] Slosh dynamics
