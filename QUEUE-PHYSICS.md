@@ -332,7 +332,7 @@
 - [x] Shock (mechanics)
 - [x] Simple harmonic motion
 - [x] Single-layer materials
-- [ ] Single-phase generator
+- [x] Single-phase generator
 - [ ] Sinusoidal plane wave
 - [ ] Slosh dynamics
 - [ ] Solar cell efficiency
