@@ -289,6 +289,7 @@ import WikiPhysics.ThermalFluctuations
 import WikiPhysics.TerahertzMetamaterial
 import WikiPhysics.ThermalMass
 import WikiPhysics.TestParticle
+import WikiPhysics.ThermalEnergyStorage
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
