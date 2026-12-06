@@ -305,7 +305,7 @@
 - [x] Rayleigh problem
 - [x] Reaction (physics)
 - [x] Recombination (cosmology)
-- [ ] Recrystallization (chemistry)
+- [x] Recrystallization (chemistry)
 - [ ] Relative velocity
 - [ ] Relativistic Doppler effect
 - [ ] Relativistic mechanics

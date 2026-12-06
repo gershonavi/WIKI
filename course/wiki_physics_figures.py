@@ -18766,6 +18766,64 @@ def rec_history():
     save('REC-1-history')
 
 
+@fig('RCR-1-solubility')
+def rcr_solubility():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    T = np.array([0, 18, 25, 40, 75, 100.]); S = np.array([1.7, 2.7, 3.44, 5.51, 21.45, 56.31])
+    p = np.polyfit(1 / (T + 273.15), np.log(S), 2)
+    tt = np.linspace(0, 100, 200)
+    a1.plot(tt, np.exp(np.polyval(p, 1 / (tt + 273.15))), color=BLUE, lw=2, label='smooth fit of ln S against 1/T')
+    a1.plot(T, S, 'o', color=INK, label='measured (benzoic acid in water)')
+    V = 0.090
+    a1.annotate('', xy=(100, 4.75 / V), xytext=(100, 0), arrowprops=dict(arrowstyle='-', color=GREY, ls=':'))
+    a1.plot([100], [4.75 / V], 's', color=RED); a1.text(97, 4.75 / V + 2, '4.75 g in 90 mL\n(52.8 g/L) at 100 °C', ha='right', fontsize=8, color=RED)
+    a1.annotate('', xy=(2, 4), xytext=(96, 50), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a1.text(45, 33, 'cool:\ncrystals form', fontsize=8, color=RED)
+    a1.plot([0], [1.7], 's', color=GREEN); a1.text(2, 24, 'ice bath: 1.7 g/L stays\n→ 0.153 g lost, 96.8 % recovered', fontsize=8, color=GREEN)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('solubility (g / L)'); a1.set_ylim(0, 65)
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('a steep solubility curve is what makes recrystallization work', fontsize=9)
+    R = 8.314; Tm = 353.35; H = 19000
+    TT = np.linspace(250, Tm, 200)
+    a2.plot(TT - 273.15, np.exp(-H / R * (1 / TT - 1 / Tm)), color=ORANGE, lw=2, label='ideal solubility, naphthalene')
+    Tm2 = 395.5; H2 = 18000; TT2 = np.linspace(250, Tm2, 200)
+    a2.plot(TT2 - 273.15, np.exp(-H2 / R * (1 / TT2 - 1 / Tm2)), color=BLUE, lw=2, ls='--', label='ideal solubility, benzoic acid')
+    a2.plot([25], [0.302], 'o', color=RED); a2.text(40, 0.2, 'x = 0.302 at 25 °C', fontsize=8, color=RED)
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('mole fraction in solution'); a2.set_ylim(0, 1.05)
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('ln x = −(ΔH_fus/R)(1/T − 1/T_m)', fontsize=9)
+    f.tight_layout()
+    save('RCR-1-solubility')
+
+
+@fig('RCR-2-methods')
+def rcr_methods():
+    f, ax = plt.subplots(1, 4, figsize=(10, 3.4))
+    def vial(a, x, y, w, h, fill, frac=0.6, lw=1.5):
+        a.add_patch(Rectangle((x, y), w, h, fill=False, ec=INK, lw=lw))
+        a.add_patch(Rectangle((x, y), w, h * frac, fc=fill, ec='none', alpha=0.55))
+    def xtals(a, x, y, n=5, w=0.5):
+        for i in range(n):
+            a.add_patch(Polygon([[x + i * w / n, y], [x + i * w / n + 0.04, y + 0.09], [x + i * w / n + 0.08, y]], fc=ORANGE, ec=INK, lw=0.5))
+    for a in ax:
+        a.set_xlim(0, 2); a.set_ylim(0, 2); a.set_aspect('equal'); a.axis('off')
+    a = ax[0]; vial(a, 0.6, 0.3, 0.8, 1.3, ORANGE); xtals(a, 0.75, 0.3)
+    a.text(1, 1.85, 'slow cooling', ha='center', fontsize=9); a.text(1, 0.05, 'hot saturated → cold', ha='center', fontsize=8)
+    a = ax[1]; vial(a, 0.6, 0.3, 0.8, 1.3, ORANGE, 0.5); a.add_patch(Rectangle((0.92, 1.6), 0.16, 0.05, fc=INK))
+    a.annotate('', xy=(1, 1.95), xytext=(1, 1.66), arrowprops=dict(arrowstyle='->', color=GREY))
+    xtals(a, 0.75, 0.3); a.text(1, 0.05, 'solvent leaves via a pinhole', ha='center', fontsize=8)
+    a.text(1.12, 1.78, 'vapour', ha='left', fontsize=7, color=GREY); a.text(1, 2.05, 'slow evaporation', ha='center', fontsize=9)
+    a = ax[2]; a.add_patch(Rectangle((0.2, 0.3), 1.6, 1.4, fill=False, ec=INK, lw=1.5)); a.add_patch(Rectangle((0.2, 0.3), 1.6, 0.3, fc=BLUE, alpha=0.4, ec='none'))
+    vial(a, 0.75, 0.3, 0.5, 0.9, ORANGE, 0.5); xtals(a, 0.8, 0.3, 4, 0.4)
+    a.annotate('', xy=(1.0, 1.0), xytext=(1.5, 0.75), arrowprops=dict(arrowstyle='->', color=BLUE, connectionstyle='arc3,rad=-0.4'))
+    a.text(1, 1.85, 'vapour diffusion', ha='center', fontsize=9); a.text(1, 0.05, 'antisolvent enters as gas', ha='center', fontsize=8)
+    a = ax[3]; a.add_patch(Rectangle((0.8, 0.2), 0.4, 1.5, fill=False, ec=INK, lw=1.5))
+    a.add_patch(Rectangle((0.8, 0.2), 0.4, 0.6, fc=ORANGE, alpha=0.55, ec='none')); a.add_patch(Rectangle((0.8, 0.8), 0.4, 0.6, fc=BLUE, alpha=0.4, ec='none'))
+    a.add_patch(Rectangle((0.8, 0.72), 0.4, 0.16, fc=GREEN, alpha=0.5, ec='none')); xtals(a, 0.85, 0.76, 3, 0.3)
+    a.text(1, 1.85, 'layering', ha='center', fontsize=9); a.text(1.3, 1.1, 'antisolvent\n(lighter)', fontsize=7); a.text(1.3, 0.4, 'solution\n(denser)', fontsize=7)
+    a.text(1, 0.02, 'crystals at the interface', ha='center', fontsize=8)
+    f.tight_layout()
+    save('RCR-2-methods')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
