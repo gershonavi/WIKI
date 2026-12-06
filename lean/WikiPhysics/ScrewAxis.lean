@@ -40,7 +40,7 @@ theorem isa (w1 w2 w3 v1 v2 v3 : ℝ) (h : w1 ^ 2 + w2 ^ 2 + w3 ^ 2 ≠ 0) :
     v1 + (w2 * r3 - w3 * r2) = p * w1 ∧ v2 + (w3 * r1 - w1 * r3) = p * w2 ∧
       v3 + (w1 * r2 - w2 * r1) = p * w3 := by
   intro n r1 r2 r3 p
-  refine ⟨?_, ?_, ?_⟩ <;> · simp only [n, r1, r2, r3, p]; field_simp; ring
+  refine ⟨?_, ?_, ?_⟩ <;> (simp only [n, r1, r2, r3, p]; first | (field_simp; ring) | field_simp)
 
 /-- Worked numbers: ω = (0,0,2), v₀ = (1,0,0.5) → r = (0, ½, 0), pitch ω·v₀/|ω|² = ¼. -/
 theorem isa_example : (2 * 1 - 0 * 0.5 : ℝ) / 4 = 1 / 2 ∧ (0 * 1 + 0 * 0 + 2 * 0.5 : ℝ) / 4 = 1 / 4 := by
