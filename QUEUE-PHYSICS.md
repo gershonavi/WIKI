@@ -337,7 +337,7 @@
 - [x] Slosh dynamics
 - [x] Solar cell efficiency
 - [x] Solar phenomena
-- [ ] Sound pressure
+- [x] Sound pressure
 - [ ] Sound speed gradient
 - [ ] Space physics
 - [ ] Specific heat capacity
