@@ -20189,6 +20189,63 @@ def slm_properties():
     save('SLM-2-properties')
 
 
+@fig('SPG-1-elementary')
+def spg_elementary():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9), gridspec_kw={'width_ratios': [1, 1.35]})
+    a1.set_aspect('equal'); a1.axis('off'); a1.set_xlim(-2.6, 2.6); a1.set_ylim(-1.9, 1.9)
+    a1.add_patch(Rectangle((-2.5, -1.2), 0.7, 2.4, color=RED, alpha=0.85)); a1.text(-2.15, 0, 'N', color='white', ha='center', va='center', fontsize=14, weight='bold')
+    a1.add_patch(Rectangle((1.8, -1.2), 0.7, 2.4, color=BLUE, alpha=0.85)); a1.text(2.15, 0, 'S', color='white', ha='center', va='center', fontsize=14, weight='bold')
+    for y in np.linspace(-1.0, 1.0, 6):
+        a1.annotate('', (1.75, y), (-1.75, y), arrowprops=dict(arrowstyle='->', color=GREY, lw=0.8))
+    th = np.radians(35)
+    # loop seen edge-on: a segment through the axis, normal n at angle theta from B
+    L = 1.2
+    x0, y0 = -L * np.sin(th), L * np.cos(th)
+    a1.plot([x0, -x0], [y0, -y0], color=ORANGE, lw=4, solid_capstyle='round')
+    a1.add_patch(Circle((x0, y0), 0.13, color=INK)); a1.text(x0, y0, '·', color='white', ha='center', va='center', fontsize=14)
+    a1.add_patch(Circle((-x0, -y0), 0.13, color=INK)); a1.text(-x0, -y0, '×', color='white', ha='center', va='center', fontsize=9)
+    a1.annotate('', (1.0 * np.cos(th), 1.0 * np.sin(th)), (0, 0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a1.text(1.05 * np.cos(th) + 0.05, 1.05 * np.sin(th) + 0.05, 'n', color=GREEN, fontsize=12)
+    a1.add_patch(Arc((0, 0), 0.9, 0.9, theta1=0, theta2=35, color=GREEN))
+    a1.text(0.55, 0.13, 'θ = ωt', color=GREEN, fontsize=9)
+    a1.text(0, -1.75, 'B →   flux  Φ = N B A cos ωt', ha='center', fontsize=9)
+    a1.set_title('elementary generator (loop seen edge-on)', fontsize=9)
+    t = np.linspace(0, 360, 400)
+    a2.plot(t, np.cos(np.radians(t)), color=GREY, ls='--', lw=1.4, label='flux Φ / NBA')
+    a2.plot(t, np.sin(np.radians(t)), color=ORANGE, lw=2.2, label='EMF ε / NBAω')
+    for d in (0, 90, 180, 270, 360):
+        a2.axvline(d, color='#dddddd', lw=0.8, zorder=0)
+    a2.axhline(0, color=INK, lw=0.6)
+    a2.set_xticks([0, 90, 180, 270, 360]); a2.set_xlabel('rotation angle θ (degrees)')
+    a2.annotate('max flux, zero EMF', (0, 1.0), (40, 1.25), fontsize=7, arrowprops=dict(arrowstyle='->', lw=0.7))
+    a2.annotate('zero flux, max EMF', (90, 1.0), (120, 1.25), fontsize=7, arrowprops=dict(arrowstyle='->', lw=0.7))
+    a2.set_ylim(-1.3, 1.45); a2.legend(fontsize=7, loc='lower left')
+    a2.set_title('one revolution of a 2-pole machine = one AC cycle', fontsize=9)
+    f.tight_layout()
+    save('SPG-1-elementary')
+
+
+@fig('SPG-2-poles-power')
+def spg_poles_power():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    rev = np.linspace(0, 1, 500)
+    for P, c, lab in [(2, BLUE, '2 poles'), (4, RED, '4 poles'), (6, GREEN, '6 poles')]:
+        a1.plot(rev * 360, np.sin(2 * np.pi * (P / 2) * rev) + (P - 4) * 0, color=c, lw=1.8, label=lab)
+    a1.set_xticks([0, 90, 180, 270, 360]); a1.set_xlabel('rotor angle (degrees)'); a1.set_ylabel('EMF (relative)')
+    a1.legend(fontsize=7, loc='lower left'); a1.set_title('f = (P/2)·n : more poles, more cycles per turn', fontsize=9)
+    wt = np.linspace(0, 4 * np.pi, 600)
+    p1 = 2 * np.cos(wt) ** 2
+    p3 = (2 / 3) * (np.cos(wt) ** 2 + np.cos(wt - 2 * np.pi / 3) ** 2 + np.cos(wt + 2 * np.pi / 3) ** 2)
+    a2.plot(wt / (2 * np.pi), p1, color=ORANGE, lw=2, label='single phase: P(1 + cos 2ωt)')
+    a2.plot(wt / (2 * np.pi), p3, color=BLUE, lw=2, label='three phase: constant P')
+    a2.axhline(1, color=GREY, ls=':', lw=1)
+    a2.set_xlabel('time (cycles)'); a2.set_ylabel('instantaneous power / mean power')
+    a2.set_ylim(-0.1, 2.5); a2.legend(fontsize=7, loc='upper right')
+    a2.set_title('why polyphase won: power and torque pulsate at 2f', fontsize=9)
+    f.tight_layout()
+    save('SPG-2-poles-power')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
