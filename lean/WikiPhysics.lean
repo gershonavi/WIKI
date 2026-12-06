@@ -246,6 +246,7 @@ import WikiPhysics.RotationalSpectroscopy
 import WikiPhysics.RydbergConstant
 import WikiPhysics.ScalarFieldTheory
 import WikiPhysics.ScaleInvariance
+import WikiPhysics.ScanningProbe
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
