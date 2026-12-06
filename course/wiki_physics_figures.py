@@ -20420,6 +20420,71 @@ def sce_iv():
     save('SCE-2-iv')
 
 
+@fig('SPH-1-scales')
+def sph_scales():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    items = [('Hiroshima bomb', 6.3e13, GREY), ('Tsar Bomba', 2.1e17, GREY), ('world energy use, 1 year', 6.0e20, ORANGE),
+             ('large CME (kinetic)', 1e25, BLUE), ('largest flares', 6e25, RED), ('Sun output, 1 second', 3.828e26, INK)]
+    y = np.arange(len(items))
+    a1.barh(y, [np.log10(v) for _, v, _ in items], color=[c for _, _, c in items])
+    for i, (n, v, c) in enumerate(items):
+        a1.text(np.log10(v) + 0.2, i, '%.1e J' % v, va='center', fontsize=7)
+    a1.set_yticks(y); a1.set_yticklabels([n for n, _, _ in items], fontsize=8)
+    a1.set_xlim(10, 30); a1.set_xlabel('log₁₀(energy / J)')
+    a1.set_title('energy scales: a flare ≈ 1/6 of one second of sunshine', fontsize=9)
+    trav = [('light (8.3 min)', 499 / 3600), ('relativistic protons (~30 min)', 0.5), ('fast CME, 2000 km/s', 1.5e8 / 2000 / 3600),
+            ('CME, 1000 km/s', 1.5e8 / 1000 / 3600), ('slow solar wind, 400 km/s', 1.5e8 / 400 / 3600)]
+    y2 = np.arange(len(trav))
+    a2.barh(y2, [t for _, t in trav], color=[ORANGE, RED, BLUE, BLUE, GREEN])
+    a2.set_xscale('log'); a2.set_yticks(y2); a2.set_yticklabels([n for n, _ in trav], fontsize=8)
+    for i, (n, t) in enumerate(trav):
+        a2.text(t * 1.15, i, ('%.1f h' % t) if t < 48 else ('%.1f days' % (t / 24)), va='center', fontsize=7)
+    a2.set_xlim(0.05, 400); a2.set_xlabel('travel time Sun → Earth (hours)')
+    a2.set_title('warning time: light first, plasma days later', fontsize=9)
+    f.tight_layout()
+    save('SPH-1-scales')
+
+
+@fig('SPH-2-spectrum')
+def sph_spectrum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    h, c, k, sig = 6.62607015e-34, 299792458, 1.380649e-23, 5.670374419e-8
+    R, d = 6.957e8, 1.495978707e11
+    lam = np.linspace(100e-9, 3000e-9, 600)
+    for T, col in [(5772, ORANGE), (6000, GREY)]:
+        B = 2 * h * c ** 2 / lam ** 5 / np.expm1(h * c / (lam * k * T))
+        E = np.pi * B * (R / d) ** 2 * 1e-9
+        a2.plot(lam * 1e9, E, color=col, lw=2 if T == 5772 else 1.4, ls='-' if T == 5772 else '--',
+                label='%d K: %.0f W/m²' % (T, sig * T ** 4 * (R / d) ** 2))
+    a2.axvspan(380, 750, color='#fff3c4', zorder=0)
+    a2.axvline(502, color=INK, ls=':', lw=1); a2.text(520, 2.1, 'Wien peak 502 nm', fontsize=7)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('irradiance at 1 AU (W m⁻² nm⁻¹)')
+    a2.legend(fontsize=7); a2.set_title('black-body Sun seen from Earth', fontsize=9)
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.add_patch(Circle((0, 0), 1.0, color=ORANGE, alpha=0.9))
+    a1.add_patch(Circle((0, 0), 0.71, color='#f6c177'))
+    a1.add_patch(Circle((0, 0), 0.25, color=RED, alpha=0.8))
+    a1.add_patch(Circle((0, 0), 0.71, fill=False, ec=INK, ls='--', lw=1.2))
+    a1.text(0, 0, 'core\nfusion', ha='center', va='center', fontsize=7, color='white')
+    a1.text(0, 0.47, 'radiative zone', ha='center', fontsize=7)
+    a1.text(0, 0.82, 'convection zone', ha='center', fontsize=7)
+    a1.annotate('tachocline (0.7 R☉):\nlarge-scale dynamo', (0.5, -0.5), (1.15, -1.0), fontsize=7, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a1.annotate('photosphere 5772 K', (0.95, 0.3), (1.15, 0.6), fontsize=7, arrowprops=dict(arrowstyle='->', lw=0.8))
+    t = np.linspace(0.15 * np.pi, 0.35 * np.pi, 50)
+    a1.plot(1.0 + 0.25 * np.sin((t - t[0]) / (t[-1] - t[0]) * np.pi) * np.cos(np.linspace(0.6, 0.2, 50)) * 0 + np.cos(t) * 0, 0 * t, alpha=0)
+    th = np.linspace(0, np.pi, 60)
+    a1.plot(0.92 + 0.18 * (1 - np.cos(th)) * 0 + 0.0, 0 * th, alpha=0)
+    loopx = 1.0 * np.cos(np.radians(60)) + 0.0
+    xs = np.cos(np.radians(np.linspace(55, 75, 60))) * (1 + 0.25 * np.sin(np.linspace(0, np.pi, 60)))
+    ys = np.sin(np.radians(np.linspace(55, 75, 60))) * (1 + 0.25 * np.sin(np.linspace(0, np.pi, 60)))
+    a1.plot(xs, ys, color=RED, lw=2.5)
+    a1.text(0.35, 1.3, 'prominence / loop', fontsize=7, color=RED)
+    a1.set_xlim(-1.3, 2.3); a1.set_ylim(-1.4, 1.5)
+    a1.set_title('where solar phenomena come from', fontsize=9)
+    f.tight_layout()
+    save('SPH-2-spectrum')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
