@@ -308,7 +308,7 @@
 - [x] Recrystallization (chemistry)
 - [x] Relative velocity
 - [x] Relativistic Doppler effect
-- [ ] Relativistic mechanics
+- [x] Relativistic mechanics
 - [ ] Relativistic quantum mechanics
 - [ ] Renormalization group
 - [ ] Representation theory of the Lorentz group

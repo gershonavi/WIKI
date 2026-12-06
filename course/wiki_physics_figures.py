@@ -18932,6 +18932,55 @@ def rde_starfield():
     save('RDE-2-starfield')
 
 
+@fig('RMC-1-electron')
+def rmc_electron():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    m = 0.51099895
+    K = np.linspace(0.001, 5, 400)
+    a1.plot(K, np.sqrt(1 - (m / (K + m)) ** 2), color=BLUE, lw=2, label='relativistic  √(1 − (mc²/(K+mc²))²)')
+    a1.plot(K, np.sqrt(2 * K / m), color=ORANGE, ls='--', lw=2, label='Newtonian  √(2K/m)')
+    a1.axhline(1, color=RED, ls=':'); a1.text(3.6, 1.05, 'v = c', color=RED, fontsize=8)
+    a1.plot([1], [0.9411], 'o', color=BLUE); a1.text(1.1, 0.82, '1 MeV: 0.941c', fontsize=8, color=BLUE)
+    a1.plot([1], [1.978], 'o', color=ORANGE); a1.text(1.1, 2.0, 'Newton: 1.98c', fontsize=8, color=ORANGE)
+    a1.set_xlabel('kinetic energy K (MeV)'); a1.set_ylabel('v / c'); a1.set_ylim(0, 3)
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('electron speed vs. kinetic energy', fontsize=9)
+    b = np.linspace(0, 0.95, 300); g = 1 / np.sqrt(1 - b * b)
+    a2.plot(b, g, color=BLUE, lw=2, label='γ  (transverse mass / m₀)')
+    a2.plot(b, g ** 3, color=RED, lw=2, label='γ³  (longitudinal mass / m₀)')
+    a2.plot(b, g * b, color=GREEN, lw=2, label='p / (m₀c) = γβ')
+    a2.plot(b, b, color=GREY, ls='--', label='Newtonian p / (m₀c) = β')
+    a2.set_yscale('log'); a2.set_ylim(0.05, 40); a2.set_xlabel('β = v/c'); a2.set_ylabel('ratio')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('inertia grows with speed', fontsize=9)
+    f.tight_layout()
+    save('RMC-1-electron')
+
+
+@fig('RMC-2-invariant')
+def rmc_invariant():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    th = np.linspace(0, np.pi, 300)
+    a1.plot(np.degrees(th), np.sqrt(2 * 1 * 1 * (1 - np.cos(th))), color=BLUE, lw=2)
+    a1.set_xlabel('angle between two 1 GeV photons'); a1.set_ylabel('invariant mass of the pair (GeV/c²)')
+    a1.plot([180], [2], 'o', color=RED); a1.text(120, 1.25, 'head-on: 2 GeV/c²', fontsize=8, color=RED)
+    a1.plot([0], [0], 'o', color=GREY); a1.text(5, 0.1, 'parallel: 0', fontsize=8)
+    a1.set_title('M²c⁴ = 2E₁E₂(1 − cos θ): mass of a system ≠ sum of masses', fontsize=9)
+    b = np.logspace(-3, -0.05, 300); g = 1 / np.sqrt(1 - b * b)
+    exact = b * b / (np.sqrt(1 - b * b) * (1 + np.sqrt(1 - b * b)))
+    coef = [1.0]
+    for k in range(1, 200):
+        coef.append(coef[-1] * (2 * k - 1) / (2 * k))
+    def rem(n):
+        return sum(coef[k] * b ** (2 * k) for k in range(n + 1, 200)) / exact
+    a2.loglog(b, rem(1), color=ORANGE, lw=2, label='½β² (Newton)')
+    a2.loglog(b, rem(2), color=BLUE, lw=2, label='+ (3/8)β⁴')
+    a2.loglog(b, rem(3), color=GREEN, lw=2, label='+ (5/16)β⁶')
+    a2.axvline(0.1, color=GREY, ls=':'); a2.text(0.11, 1e-9, 'β = 0.1:\nNewton off by 0.75 %', fontsize=8)
+    a2.set_xlabel('β = v/c'); a2.set_ylabel('relative error in kinetic energy'); a2.set_ylim(1e-12, 1)
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('Newtonian limit: series for (γ − 1)m₀c²', fontsize=9)
+    f.tight_layout()
+    save('RMC-2-invariant')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
