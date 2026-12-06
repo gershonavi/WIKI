@@ -20935,6 +20935,62 @@ def soi_rashba():
     save('SOI-2-rashba')
 
 
+@fig('SPI-1-halfangle')
+def spi_halfangle():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw={'width_ratios': [1, 1.25]})
+    a1.set_aspect('equal'); a1.axis('off'); a1.set_xlim(-1.4, 1.4); a1.set_ylim(-1.4, 1.4)
+    t = np.linspace(0, 2 * np.pi, 200); a1.plot(np.cos(t), np.sin(t), color=GREY, lw=0.6)
+    a1.annotate('', (1, 0), (0, 0), arrowprops=dict(arrowstyle='->', color=GREY, lw=1.5))
+    a1.annotate('', (0, 1), (0, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2.2))
+    a1.annotate('', (np.cos(np.pi / 4), np.sin(np.pi / 4)), (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2.2))
+    a1.text(1.05, -0.12, 'σ₁ (start)', fontsize=8, color=GREY)
+    a1.text(-0.12, 1.08, 'vector: 90°', fontsize=8, color=BLUE)
+    a1.text(0.72, 0.78, 'spinor: 45°', fontsize=8, color=RED)
+    a1.text(-1.35, -1.3, 'γ = (1 − σ₁σ₂)/√2 = e^{−σ₁σ₂ π/4}', fontsize=8)
+    a1.set_title('the same γ turns a vector 90° but a spinor 45°', fontsize=9)
+    th = np.linspace(0, 4 * np.pi, 600)
+    a2.plot(np.degrees(th), np.cos(th), color=BLUE, lw=1.8, label='vector component cos θ')
+    a2.plot(np.degrees(th), np.cos(th / 2), color=RED, lw=2.2, label='spinor component cos(θ/2)')
+    for x0 in (360, 720):
+        a2.axvline(x0, color=INK, ls=':', lw=0.8)
+    a2.plot(360, -1, 'o', color=RED); a2.annotate('−1 after one turn', (360, -1), (400, -0.75), fontsize=8, color=RED)
+    a2.set_xticks([0, 180, 360, 540, 720]); a2.set_xlabel('rotation angle θ (degrees)')
+    a2.legend(fontsize=7, loc='lower left'); a2.set_ylim(-1.3, 1.3)
+    a2.set_title('a spinor needs 720° to come back', fontsize=9)
+    f.tight_layout()
+    save('SPI-1-halfangle')
+
+
+@fig('SPI-2-dimensions')
+def spi_dimensions():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    t = np.linspace(0, 2 * np.pi, 300)
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.plot(np.cos(t), np.sin(t), color=RED, lw=2); a1.text(0, 0, 'SU(2)\n≅ S³', ha='center', va='center', fontsize=9, color=RED)
+    a1.plot(1, 0, 'o', color=INK); a1.text(1.08, 0, '+I', fontsize=9)
+    a1.plot(-1, 0, 'o', color=INK); a1.text(-1.35, 0, '−I', fontsize=9)
+    a1.annotate('', (-0.7, 0.72), (0.7, 0.72), arrowprops=dict(arrowstyle='->', color=RED, connectionstyle='arc3,rad=0.4'))
+    a1.text(-0.45, 1.15, '0 → 2π: ends at −I', fontsize=7.5, color=RED)
+    a1.annotate('', (2.4, 0), (1.35, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=1.5)); a1.text(1.5, 0.12, '2 : 1', fontsize=8)
+    a1.plot(3.1 + 0.45 * np.cos(t), 0.45 * np.sin(t), color=BLUE, lw=2); a1.text(3.1, 0, 'SO(3)', ha='center', va='center', fontsize=8, color=BLUE)
+    a1.text(2.55, -0.8, 'the 2π loop is already\nclosed: +I and −I\ngive the same rotation', fontsize=7, color=BLUE)
+    a1.set_xlim(-1.6, 3.8); a1.set_ylim(-1.3, 1.4)
+    a1.set_title('double cover SU(2) → SO(3), kernel {±I}', fontsize=9)
+    n = np.arange(1, 13)
+    dims = 2 ** (n // 2)
+    types = {0: 'R', 1: 'R', 2: 'C', 3: 'H', 4: 'H', 5: 'H', 6: 'C', 7: 'R'}
+    col = {'R': GREEN, 'C': BLUE, 'H': ORANGE}
+    a2.bar(n, dims, color=[col[types[k % 8]] for k in n]); a2.set_yscale('log', base=2)
+    for k, d in zip(n, dims):
+        a2.text(k, d * 1.15, '%d' % d, ha='center', fontsize=7)
+    a2.set_xticks(n); a2.set_xlabel('Euclidean dimension n'); a2.set_ylabel('complex components 2^⌊n/2⌋')
+    from matplotlib.patches import Patch
+    a2.legend(handles=[Patch(color=GREEN, label='real type'), Patch(color=BLUE, label='complex type'), Patch(color=ORANGE, label='quaternionic type')], fontsize=7, loc='upper left')
+    a2.set_title('Dirac spinor size; type repeats with period 8 (Bott)', fontsize=9)
+    f.tight_layout()
+    save('SPI-2-dimensions')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
