@@ -50,7 +50,10 @@ theorem turning_height (co : ℝ) (h1 : 0.99984 < co) (h2 : co < 0.99985) :
   have hc : 0 < co := by linarith
   have e1 : (1.00015 : ℝ) < 1 / co := by rw [lt_div_iff₀ hc]; nlinarith
   have e2 : 1 / co < (1.000161 : ℝ) := by rw [div_lt_iff₀ hc]; nlinarith
-  constructor <;> nlinarith
+  generalize 1 / co = u at e1 e2 ⊢
+  have key : 340.3 * (u - 1) / 0.05 = 6806 * (u - 1) := by ring
+  rw [key]
+  constructor <;> linarith
 
 /-! ## The reference value c₀ -/
 
