@@ -17166,6 +17166,64 @@ def edu_duit():
     save('EDU-3-duit')
 
 
+
+@fig('PPO-1-ladder')
+def ppo_ladder():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.9))
+    for n in range(7):
+        a1.plot([0.2, 1.2], [n, n], color=BLUE, lw=2)
+        a1.text(1.3, n, f'n = {n}:  E = {n} hν', va='center', fontsize=8)
+        w = np.exp(-n / 1.5)
+        a1.barh(n, 1.2 * w, left=2.6, height=0.5, color=ORANGE)
+    a1.text(3.2, 6.3, 'Boltzmann weight e^(−n hν / kT)\n(kT = 1.5 hν)', fontsize=7.5, ha='center')
+    a1.plot([4.4, 4.4], [0, 6.5], color=GREY, lw=6, alpha=0.4); a1.text(4.6, 3.2, 'classical:\nany E', fontsize=8)
+    a1.set_xlim(0, 5.4); a1.set_ylim(-0.6, 7.2); a1.axis('off')
+    a1.set_title('allowed energies of a Planck oscillator', fontsize=9)
+    x = np.linspace(0.02, 6, 300)
+    a2.plot(x, np.ones_like(x), color=GREY, ls='--', label='equipartition: ⟨E⟩ = kT')
+    a2.plot(x, x / np.expm1(x), color=BLUE, lw=2, label='Planck: ⟨E⟩/kT = x/(eˣ − 1)')
+    a2.plot(x, 1 - x / 2, color=RED, ls=':', label='classical limit: 1 − x/2 + …')
+    a2.set_ylim(0, 1.1); a2.set_xlabel('x = hν / kT'); a2.set_ylabel('mean energy / kT')
+    a2.set_title('high-frequency oscillators are “frozen out”', fontsize=9); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('PPO-1-ladder')
+
+
+@fig('PPO-2-catastrophe')
+def ppo_catastrophe():
+    f, ax = plt.subplots(figsize=(7.0, 4.0))
+    h_, k_, c_ = 6.62607015e-34, 1.380649e-23, 299792458.0
+    T = 5000; nu = np.linspace(1e12, 1.2e15, 600)
+    rj = 8 * np.pi * nu ** 2 / c_ ** 3 * k_ * T
+    pl = 8 * np.pi * h_ * nu ** 3 / c_ ** 3 / np.expm1(h_ * nu / (k_ * T))
+    ax.plot(nu / 1e12, pl * 1e15, color=BLUE, lw=2.5, label='Planck (oscillators: E = n hν)')
+    ax.plot(nu / 1e12, rj * 1e15, color=RED, ls='--', lw=2, label='Rayleigh–Jeans (equipartition)')
+    ax.axvspan(400, 790, color=ORANGE, alpha=0.15); ax.text(595, 2.6, 'visible', ha='center', fontsize=8)
+    ax.set_ylim(0, 3); ax.set_xlabel('frequency (THz)'); ax.set_ylabel('u(ν) at 5000 K  (10⁻¹⁵ J m⁻³ Hz⁻¹)')
+    ax.set_title('the ultraviolet catastrophe and its cure', fontsize=9); ax.legend(fontsize=8)
+    f.tight_layout()
+    save('PPO-2-catastrophe')
+
+
+@fig('PPO-3-photoelectric')
+def ppo_photo():
+    f, ax = plt.subplots(figsize=(6.8, 4.0))
+    h_eV = 4.135667696e-15
+    nu = np.linspace(4e14, 1.2e15, 100)
+    for W, col, lab in [(2.28, ORANGE, 'sodium, W = 2.28 eV'), (4.31, GREY, 'zinc, W ≈ 4.3 eV')]:
+        K = h_eV * nu - W
+        ax.plot(nu / 1e14, np.where(K > 0, K, np.nan), color=col, lw=2, label=lab)
+        ax.plot(W / h_eV / 1e14, 0, 'o', color=col)
+    nu4 = 299792458 / 400e-9
+    ax.plot(nu4 / 1e14, h_eV * nu4 - 2.28, 's', color=RED)
+    ax.annotate('400 nm on sodium:\nK = 3.10 − 2.28 = 0.82 eV', (nu4 / 1e14, 0.82), xytext=(8.3, 0.25), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.set_xlabel('light frequency (10¹⁴ Hz)'); ax.set_ylabel('maximum kinetic energy (eV)')
+    ax.set_title('Einstein 1905: K = hν − W, slope h for every metal', fontsize=9)
+    ax.set_ylim(-0.1, 3.0); ax.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('PPO-3-photoelectric')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -272,7 +272,7 @@
 - [x] Photon gas
 - [x] Physics beyond the Standard Model
 - [x] Physics education
-- [ ] Planck postulate
+- [x] Planck postulate
 - [ ] Planck relation
 - [ ] Point particle
 - [ ] Point source
