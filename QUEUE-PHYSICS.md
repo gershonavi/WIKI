@@ -386,7 +386,7 @@
 - [x] Type-II superconductor
 - [x] Ultraviolet catastrophe
 - [x] Unitary transformation (quantum mechanics)
-- [ ] Vacuum energy
+- [x] Vacuum energy
 - [ ] Vacuum permeability
 - [ ] Vacuum permittivity
 - [ ] Vaporization
