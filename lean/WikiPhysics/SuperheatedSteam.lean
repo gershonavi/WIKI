@@ -6,7 +6,7 @@ import WikiPhysics.Basic
 * Rankine cycle 100 bar → 0.1 bar, pump work 10.09 kJ/kg:
   saturated steam (h = 2725.47, s = 5.61589): exit quality 0.662, efficiency 37.2 %;
   superheated to 500 °C (h = 3375.06, s = 6.59932): exit quality 0.793, efficiency 40.2 %;
-* superheated steam at 1 atm, 200 °C: Z = pv/RT ≈ 0.995;
+* superheated steam at 1 bar, 200 °C: Z = pv/RT ≈ 0.995;
 * the Clapeyron equation at 25 °C: L = T(v_g − v_f) dp/dT = 2441.7 kJ/kg = 43 987 J/mol;
   adding the vapour non-ideality (h_ideal − h_sat = 26.6 J/mol) gives the standard enthalpy of
   vaporization 44 014 J/mol. NBS calorimetry (Rossini 1939): 44 007 ± 13 int. J/mol
@@ -56,14 +56,14 @@ theorem efficiency_superheated (x : ℝ) (h1 : 0.79338 < x) (h2 : x < 0.79339) :
 theorem carnot : (0.588 : ℝ) < 1 - 318.96 / 773.15 ∧ (1 : ℝ) - 318.96 / 773.15 < 0.589 := by
   constructor <;> norm_num
 
-/-- Z at 0.101325 MPa, 200 °C, v = 2.17249 m³/kg, R = 461.526 J/kg·K. -/
-theorem compressibility : (0.994 : ℝ) < 0.101325e6 * 2.17249 / (461.526 * 473.15) ∧
-    (0.101325e6 : ℝ) * 2.17249 / (461.526 * 473.15) < 0.995 := by
+/-- Z at 0.1 MPa, 200 °C, v = 2.17249 m³/kg, R = 461.526 J/kg·K. -/
+theorem compressibility : (0.994 : ℝ) < 0.1e6 * 2.17249 / (461.526 * 473.15) ∧
+    (0.1e6 : ℝ) * 2.17249 / (461.526 * 473.15) < 0.995 := by
   constructor <;> norm_num
 
-/-- Clapeyron at 25 °C: 298.15 × (43.3402 − 0.0010030) × 188.974 ∈ (2.4415, 2.4419) × 10⁶ J/kg. -/
-theorem clapeyron_25C : (2.4415e6 : ℝ) < 298.15 * (43.3402 - 0.0010030) * 188.974 ∧
-    (298.15 : ℝ) * (43.3402 - 0.0010030) * 188.974 < 2.4419e6 := by
+/-- Clapeyron at 25 °C: 298.15 × (43.3373 − 0.0010030) × 188.974 ∈ (2.4415, 2.4419) × 10⁶ J/kg. -/
+theorem clapeyron_25C : (2.4415e6 : ℝ) < 298.15 * (43.3373 - 0.0010030) * 188.974 ∧
+    (298.15 : ℝ) * (43.3373 - 0.0010030) * 188.974 < 2.4419e6 := by
   constructor <;> norm_num
 
 /-- NBS: 44 007 ± 13 int. J/mol, 1 int. J = 1.000165 J. -/
