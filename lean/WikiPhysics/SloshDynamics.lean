@@ -47,6 +47,11 @@ theorem omega1sq_bounds : (60.7 : ℝ) < omega1sq ∧ omega1sq < 61.9 := by
   have hpi2 := Real.pi_lt_d2
   obtain ⟨t1, t2⟩ := th_bounds
   unfold omega1sq
+  have key : 9.81 * (π / 0.5) * th (π * 0.8) = 19.62 * (π * th (π * 0.8)) := by ring
+  rw [key]
+  have tpos : (0 : ℝ) < th (π * 0.8) := by linarith
+  have lo := mul_pos (sub_pos.mpr hpi1) (sub_pos.mpr t1)
+  have hi := mul_pos (sub_pos.mpr hpi2) tpos
   constructor <;> nlinarith
 
 /-- Bäuerlein & Avila, J. Fluid Mech. 2021 (free decay, w = 0.5 m, h = 0.4 m):
