@@ -24,9 +24,7 @@ theorem atwood (m1 m2 g a T : ℝ) (hm : m1 + m2 ≠ 0)
   constructor
   · rw [eq_div_iff hm]; linarith
   · rw [eq_div_iff hm]
-    have : T = m1 * g - m1 * a := by linarith
-    have e : a = (m1 - m2) * g / (m1 + m2) := by rw [eq_div_iff hm]; linarith
-    rw [this, e]; field_simp; ring
+    linear_combination (m1 + m2) * h1 - m1 * ha
 
 theorem atwood_numbers : (0.55 - 0.45) * (9.81 : ℝ) / (0.55 + 0.45) = 0.981 ∧
     2 * 0.55 * 0.45 * (9.81 : ℝ) / (0.55 + 0.45) = 4.85595 := by norm_num
