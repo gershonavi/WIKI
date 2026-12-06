@@ -25101,6 +25101,68 @@ def jbl_mixing():
     f.tight_layout()
     save('JBL-3-mixing')
 
+# ===================================================================== Hendrik Wade Bode (הנדריק ווייד בודה)
+@fig('HWB-1-bode')
+def hwb_bode():
+    f, (a1, a2) = plt.subplots(2, 1, figsize=(8.5, 5.6), sharex=True)
+    w = np.logspace(-2, 2, 500)
+    K = 4.0
+    L = K / (1 + 1j * w) ** 3
+    mag = 20 * np.log10(np.abs(L)); ph = np.degrees(np.unwrap(np.angle(L)))
+    a1.semilogx(w, mag, color=BLUE, lw=2, label='|L(jω)|, L = 4/(1+s)³')
+    a1.semilogx(w, np.where(w < 1, 20 * np.log10(K), 20 * np.log10(K) - 60 * np.log10(w)), color=GREY, ls='--', label='Bode asymptotes: flat 12 dB, then −60 dB/decade')
+    a1.axhline(0, color=INK, lw=0.8)
+    wc, w180 = 1.2328, np.sqrt(3)
+    a1.plot([w180], [20 * np.log10(K / 8)], 'o', color=RED); a1.annotate('gain margin 6.0 dB', (w180, -6.02), (3, 0), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_ylabel('magnitude (dB)'); a1.set_ylim(-60, 20); a1.legend(fontsize=7.5, loc='lower left')
+    a2.semilogx(w, ph, color=BLUE, lw=2)
+    a2.axhline(-180, color=INK, lw=0.8)
+    a2.plot([wc], [-152.86], 'o', color=RED); a2.annotate('phase margin 27.1°', (wc, -152.86), (0.05, -200), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_ylabel('phase (degrees)'); a2.set_xlabel('frequency ω (rad/s, normalised)'); a2.set_ylim(-280, 10)
+    a1.set_title('Bode plot of a three-pole feedback loop', fontsize=10)
+    f.tight_layout()
+    save('HWB-1-bode')
+
+
+@fig('HWB-2-gainphase')
+def hwb_gainphase():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    w = np.logspace(-2, 2, 400)
+    for n, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        a1.semilogx(w, np.degrees(-n * np.arctan(w)), color=col, lw=2, label='n = %d poles (slope −%d dB/dec)' % (n, 20 * n))
+        a1.axhline(-90 * n, color=col, ls=':', lw=1)
+    a1.set_xlabel('ω / ω_pole'); a1.set_ylabel('phase (degrees)')
+    a1.set_title('gain–phase: slope −20n dB/decade ↔ phase −90n°', fontsize=10); a1.legend(fontsize=7.5)
+    w2 = np.logspace(-2, 2, 2000)
+    for K, col in [(2, BLUE), (4, RED), (6, ORANGE)]:
+        S = 1 / (1 + K / (1 + 1j * w2) ** 3)
+        a2.semilogx(w2, 20 * np.log10(np.abs(S)), color=col, lw=2, label='K = %d' % K)
+    a2.axhline(0, color=INK, lw=0.8)
+    a2.set_xlabel('frequency ω'); a2.set_ylabel('|S(jω)| = |1/(1+L)| (dB)')
+    a2.set_title('Bode sensitivity integral: ∫ ln|S| dω = 0 (waterbed)', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('HWB-2-gainphase')
+
+
+@fig('HWB-3-feedback')
+def hwb_feedback():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    A = np.logspace(1, 7, 300); beta = 0.01
+    a1.semilogx(A, A / (1 + A * beta), color=BLUE, lw=2, label='closed loop A/(1 + Aβ), β = 0.01')
+    a1.semilogx(A, np.minimum(A, 1e3), color=GREY, ls=':', label='open loop (clipped)')
+    a1.axhline(100, color=RED, ls='--', lw=1, label='1/β = 100')
+    a1.plot([1e5], [99.90], 'o', color=INK)
+    a1.set_ylim(0, 120); a1.set_xlabel('open-loop gain A'); a1.set_ylabel('gain')
+    a1.set_title('negative feedback: gain set by β alone (Black, 1927)', fontsize=9.5); a1.legend(fontsize=7.5, loc='lower right')
+    a2.errorbar([0], [1.3806429], yerr=[0.0000069], fmt='o', color=INK, capsize=5, label='NIST 2017 Johnson-noise thermometry')
+    a2.axhline(1.380649, color=GREEN, lw=2, label='SI value (exact since 2019)')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(1.38062, 1.38067)
+    a2.set_ylabel('Boltzmann constant k (10⁻²³ J/K)')
+    a2.set_title('Nyquist (Bell Labs, 1928): ⟨V²⟩ = 4kTRΔf', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    a2.ticklabel_format(axis='y', useOffset=False)
+    f.tight_layout()
+    save('HWB-3-feedback')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

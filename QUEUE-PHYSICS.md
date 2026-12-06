@@ -398,19 +398,19 @@
 - [x] Virtual state
 - [x] Wheeler–Feynman absorber theory
 - [x] Wien approximation
-- [ ] Wittenberg interpretation of Copernicus
-- [ ] Women in physics
+- [x] Wittenberg interpretation of Copernicus
+- [x] Women in physics
 - [x] Wu experiment
-- [ ] Yang–Mills existence and mass gap
+- [x] Yang–Mills existence and mass gap
 
 ### אישים (38)
 
-- [ ] Kristian Birkeland
-- [ ] Joseph Black
+- [x] Kristian Birkeland
+- [x] Joseph Black
 - [ ] Hendrik Wade Bode
 - [ ] Robert Brout
 - [ ] Karl Compton
-- [ ] Clyde Cowan
+- [x] Clyde Cowan
 - [ ] John M. Dawson
 - [ ] James Dewar
 - [ ] Artur Ekert
