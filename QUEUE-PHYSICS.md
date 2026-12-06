@@ -278,7 +278,7 @@
 - [x] Point source
 - [x] Polaron
 - [x] Polymer physics
-- [ ] Polymer science
+- [x] Polymer science
 - [ ] Position and momentum spaces
 - [ ] Principle of maximum entropy
 - [ ] Probability amplitude

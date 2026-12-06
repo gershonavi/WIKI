@@ -17556,6 +17556,63 @@ def ply_spring():
     save('PLY-3-spring')
 
 
+
+@fig('PSC-1-timeline')
+def psc_timeline():
+    f, ax = plt.subplots(figsize=(9.6, 3.4))
+    ev = [(1833, 'Berzelius: "polymer"'), (1844, 'Goodyear: vulcanised rubber'), (1884, 'Chardonnet: rayon'),
+          (1907, 'Baekeland: Bakelite'), (1920, 'Staudinger: macromolecules'), (1935, 'Carothers: nylon'),
+          (1938, 'Plunkett: Teflon'), (1953, 'Ziegler–Natta catalysts'), (1965, 'Kwolek: Kevlar'),
+          (1977, 'conducting polyacetylene'), (1991, 'de Gennes: Nobel (physics)')]
+    ax.axhline(0, color=INK, lw=1.5)
+    hs = [0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.85, -0.85, 0.5, -0.5, 0.85]
+    for i, (y, lab) in enumerate(ev):
+        h = hs[i]
+        ax.plot([y, y], [0, h * 0.8], color=GREY, lw=0.8)
+        ax.plot(y, 0, 'o', color=BLUE)
+        ax.text(y, h, f'{y}\n{lab}', ha='center', va='center', fontsize=7)
+    ax.set_xlim(1820, 2005); ax.set_ylim(-1.1, 1.1); ax.set_yticks([])
+    ax.set_title('milestones of polymer science', fontsize=9)
+    for sp in ('left', 'right', 'top'):
+        ax.spines[sp].set_visible(False)
+    f.tight_layout()
+    save('PSC-1-timeline')
+
+
+@fig('PSC-2-stepgrowth')
+def psc_stepgrowth():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    p = np.linspace(0, 0.999, 500)
+    a1.semilogy(p, 1 / (1 - p), color=BLUE, lw=2, label='r = 1 (exact stoichiometry)')
+    for r, col in [(0.99, ORANGE), (0.95, RED)]:
+        a1.semilogy(p, (1 + r) / (1 + r - 2 * r * p), color=col, lw=2, label=f'r = {r}')
+    a1.axvline(0.99, color=GREY, ls=':'); a1.text(0.93, 150, 'p = 0.99 → Xₙ = 100', fontsize=8, ha='right')
+    a1.set_xlabel('extent of reaction p'); a1.set_ylabel('number-average degree of polymerization Xₙ')
+    a1.set_title('Carothers: long chains need p → 1', fontsize=9); a1.legend(fontsize=8, loc='upper left')
+    x = np.arange(1, 600)
+    for pp, col in [(0.98, BLUE), (0.99, RED)]:
+        w = x * (1 - pp) ** 2 * pp ** (x - 1)
+        a2.plot(x, w, color=col, lw=2, label=f'p = {pp}: Xₙ = {1 / (1 - pp):.0f}, PDI = {1 + pp}')
+    a2.set_xlabel('chain length x'); a2.set_ylabel('weight fraction w(x)')
+    a2.set_title('Flory–Schulz distribution', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('PSC-2-stepgrowth')
+
+
+@fig('PSC-3-floryfox')
+def psc_floryfox():
+    f, ax = plt.subplots(figsize=(6.4, 3.8))
+    M = np.logspace(3, 6, 200)
+    ax.semilogx(M, 373 - 1e5 / M, color=BLUE, lw=2, label='Flory–Fox: T_g = 373 K − 10⁵/Mₙ')
+    ax.axhline(373, color=GREY, ls=':'); ax.text(1.5e3, 375, 'T_g∞ = 373 K (100 °C)', fontsize=8)
+    ax.plot(1e4, 363, 'o', color=RED); ax.annotate('Mₙ = 10 000: 363 K', (1e4, 363), xytext=(2.5e4, 330), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.set_xlabel('number-average molar mass Mₙ (g/mol)'); ax.set_ylabel('glass transition T_g (K)')
+    ax.set_title('polystyrene: short chains have more chain ends → more free volume', fontsize=9)
+    ax.set_ylim(260, 385); ax.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('PSC-3-floryfox')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
