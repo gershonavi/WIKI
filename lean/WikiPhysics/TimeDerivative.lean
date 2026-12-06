@@ -31,7 +31,7 @@ theorem f_e_bounds (s : ℝ) (hs : s = Real.sqrt (1 - 0.6171340 ^ 2)) :
   · rw [lt_div_iff₀ hp]; nlinarith
   · rw [div_lt_iff₀ hp]; nlinarith
 
-theorem x_bounds : 1.1087e-9 < 2 * Real.pi * (1.32712440018e20 / c ^ 3) / (0.322997448918 * 86400) ∧
+theorem x_bounds : 1.1089e-9 < 2 * Real.pi * (1.32712440018e20 / c ^ 3) / (0.322997448918 * 86400) ∧
     2 * Real.pi * (1.32712440018e20 / c ^ 3) / (0.322997448918 * 86400) < 1.1093e-9 := by
   have p1 := Real.pi_gt_d6; have p2 := Real.pi_lt_d6
   unfold c; constructor
