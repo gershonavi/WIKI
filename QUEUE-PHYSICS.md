@@ -263,7 +263,7 @@
 - [x] Particle decay
 - [x] Particle number
 - [x] Particle statistics
-- [ ] Parton (particle physics)
+- [x] Parton (particle physics)
 - [ ] Penrose diagram
 - [ ] Penrose–Hawking singularity theorems
 - [ ] Perfect gas
