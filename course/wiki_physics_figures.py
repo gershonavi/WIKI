@@ -18981,6 +18981,56 @@ def rmc_invariant():
     save('RMC-2-invariant')
 
 
+@fig('RQM-1-spectrum')
+def rqm_spectrum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    p = np.linspace(-3, 3, 400)
+    a1.plot(p, np.sqrt(p * p + 1), color=BLUE, lw=2, label='E = +√(p²c² + m²c⁴)')
+    a1.plot(p, -np.sqrt(p * p + 1), color=RED, lw=2, label='E = −√(p²c² + m²c⁴)')
+    a1.plot(p, 1 + p * p / 2, color=GREY, ls='--', label='mc² + p²/2m (Schrödinger)')
+    a1.plot(p, np.abs(p), color=GREY, ls=':', lw=1); a1.plot(p, -np.abs(p), color=GREY, ls=':', lw=1)
+    a1.annotate('', xy=(0, 1), xytext=(0, -1), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    a1.text(0.1, 0.1, 'gap 2mc²\n= 1.022 MeV', color=GREEN, fontsize=8)
+    a1.set_xlabel('momentum pc / mc²'); a1.set_ylabel('energy E / mc²'); a1.set_ylim(-3.3, 3.6)
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('free-particle spectrum: two branches', fontsize=9)
+    Ebohr = -13.6057 / 4
+    a2.set_xlim(0, 10); a2.set_ylim(-0.4, 4.4); a2.axis('off')
+    def lvl(x0, y, lab, col=INK):
+        a2.plot([x0, x0 + 2.2], [y, y], color=col, lw=2); a2.text(x0 + 2.3, y, lab, fontsize=8, va='center', color=col)
+    lvl(0.2, 2, 'n = 2  (Bohr / Schrödinger)')
+    a2.plot([2.4, 3.6], [2, 3.4], color=GREY, lw=0.6); a2.plot([2.4, 3.6], [2, 0.8], color=GREY, lw=0.6)
+    lvl(3.6, 3.4, '2P₃/₂', BLUE); lvl(3.6, 0.8, '2S₁/₂, 2P₁/₂', BLUE); a2.text(3.7, 0.45, '(degenerate in Dirac)', fontsize=7, color=BLUE)
+    a2.annotate('', xy=(4.7, 3.35), xytext=(4.7, 0.85), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    a2.text(4.8, 2.1, 'fine structure\n10.95 GHz\n(Dirac: mc²α⁴/32)', fontsize=8, color=BLUE)
+    a2.plot([6.3, 7.3], [0.8, 1.15], color=GREY, lw=0.6); a2.plot([6.3, 7.3], [0.8, 0.6], color=GREY, lw=0.6)
+    lvl(7.3, 1.15, '2S₁/₂', RED); lvl(7.3, 0.6, '2P₁/₂', RED)
+    a2.text(7.0, -0.2, 'Lamb shift 1.058 GHz\n(QED, not Dirac)', fontsize=8, color=RED)
+    a2.set_title('hydrogen n = 2 (not to scale)', fontsize=9)
+    f.tight_layout()
+    save('RQM-1-spectrum')
+
+
+@fig('RQM-2-gold')
+def rqm_gold():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    Z = np.arange(1, 101); a = 1 / 137.036
+    g = 1 / np.sqrt(1 - (Z * a) ** 2)
+    a1.plot(Z, (1 - 1 / g) * 100, color=BLUE, lw=2)
+    for z, name in [(29, 'Cu'), (47, 'Ag'), (79, 'Au'), (80, 'Hg')]:
+        y = (1 - np.sqrt(1 - (z * a) ** 2)) * 100
+        a1.plot([z], [y], 'o', color=RED); a1.text(z - 6 + (8 if name == 'Hg' else 0), y + (2 if name != 'Hg' else -3), name, fontsize=8, color=RED)
+    a1.set_xlabel('nuclear charge Z'); a1.set_ylabel('1s contraction  1 − 1/γ  (%)')
+    a1.set_title('1s electron: v/c ≈ Zα, radius ∝ 1/γ', fontsize=9)
+    x = np.linspace(-6, 6, 600)
+    a2.plot(x, 0.6 * x / 6 + 0.3 * np.sin(2 * np.pi * x * 1.0), color=BLUE, lw=1.5, label='Dirac position ⟨x⟩(t): drift + trembling')
+    a2.plot(x, 0.6 * x / 6, color=RED, ls='--', label='classical drift')
+    a2.set_xlabel('time (units of h / 2mc² ≈ 4.0×10⁻²¹ s)'); a2.set_ylabel('position (units of ħ/mc)')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('Zitterbewegung (schematic): amplitude ħ/2mc ≈ 1.9×10⁻¹³ m', fontsize=9)
+    a2.set_ylim(-1.2, 1.4)
+    f.tight_layout()
+    save('RQM-2-gold')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

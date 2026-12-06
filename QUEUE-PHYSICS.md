@@ -309,7 +309,7 @@
 - [x] Relative velocity
 - [x] Relativistic Doppler effect
 - [x] Relativistic mechanics
-- [ ] Relativistic quantum mechanics
+- [x] Relativistic quantum mechanics
 - [ ] Renormalization group
 - [ ] Representation theory of the Lorentz group
 - [ ] Resultant force
