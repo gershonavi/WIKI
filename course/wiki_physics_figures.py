@@ -20812,6 +20812,66 @@ def spl_profiles():
     save('SPL-2-profiles')
 
 
+@fig('SPN-1-sterngerlach')
+def spn_sterngerlach():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8), gridspec_kw={'width_ratios': [1.5, 1]})
+    a1.axis('off'); a1.set_xlim(0, 10); a1.set_ylim(-3, 3)
+    a1.add_patch(Rectangle((0.2, -0.25), 0.8, 0.5, color=GREY)); a1.text(0.6, -0.7, 'oven\n(Ag)', ha='center', fontsize=7)
+    a1.plot([1, 3.2], [0, 0], color=ORANGE, lw=2)
+    a1.add_patch(Polygon([[3.2, 0.5], [6.2, 0.5], [5.2, 1.6], [4.2, 1.6]], color=RED, alpha=0.8)); a1.text(4.7, 1.0, 'N', color='white', ha='center', fontsize=11)
+    a1.add_patch(Polygon([[3.2, -0.5], [6.2, -0.5], [6.2, -1.6], [3.2, -1.6]], color=BLUE, alpha=0.8)); a1.text(4.7, -1.1, 'S', color='white', ha='center', fontsize=11)
+    a1.text(4.7, 2.0, 'inhomogeneous field: F_z = μ_z ∂B/∂z', ha='center', fontsize=7.5)
+    xx = np.linspace(3.2, 8.8, 50)
+    for sgn in (1, -1):
+        a1.plot(xx, sgn * 0.12 * ((xx - 3.2) / 3) ** 2 * (xx < 6.2) + sgn * (0.12 + 0.24 * (xx - 6.2)) * (xx >= 6.2), color=ORANGE, lw=1.8)
+    a1.plot([9, 9], [-2.5, 2.5], color=INK, lw=3); a1.text(9.2, 2.3, 'screen', fontsize=7)
+    a1.plot(9, 0.75, 'o', color=ORANGE, ms=10); a1.plot(9, -0.75, 'o', color=ORANGE, ms=10)
+    a1.set_title('Stern–Gerlach (1922): silver atoms split into two beams', fontsize=9)
+    z = np.linspace(-2, 2, 400)
+    a2.fill_between(z, 0, np.where(np.abs(z) < 1.2, 0.4, 0), color=GREY, alpha=0.4, label='classical: any orientation (a smear)')
+    for z0, lab, col in [(-1.0, '', ORANGE), (1.0, 'spin ½: two spots (2s+1 = 2)', ORANGE)]:
+        a2.plot(z, np.exp(-((z - z0) / 0.12) ** 2), color=col, lw=2, label=lab if lab else None)
+    for z0 in (-1.0, 0, 1.0):
+        a2.plot(z, 0.6 * np.exp(-((z - z0) / 0.12) ** 2), color=GREEN, lw=1.2, ls='--', label='integer spin 1: three spots' if z0 == 0 else None)
+    a2.set_xlabel('deflection on the screen (relative)'); a2.set_yticks([]); a2.legend(fontsize=6.5, loc='upper right')
+    a2.set_ylim(0, 1.5); a2.set_title('what the screen shows', fontsize=9)
+    f.tight_layout()
+    save('SPN-1-sterngerlach')
+
+
+@fig('SPN-2-bloch-4pi')
+def spn_bloch():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    f = plt.figure(figsize=(9.6, 4.0))
+    ax = f.add_subplot(1, 2, 1, projection='3d')
+    u, v = np.mgrid[0:2 * np.pi:40j, 0:np.pi:20j]
+    ax.plot_wireframe(np.cos(u) * np.sin(v), np.sin(u) * np.sin(v), np.cos(v), color=GREY, lw=0.3, alpha=0.5)
+    th, ph = np.radians(55), np.radians(40)
+    n = [np.sin(th) * np.cos(ph), np.sin(th) * np.sin(ph), np.cos(th)]
+    ax.quiver(0, 0, 0, *n, color=RED, lw=2.5, arrow_length_ratio=0.12)
+    ax.text(n[0] * 1.15, n[1] * 1.15, n[2] * 1.15, 'n', color=RED)
+    ax.text(0, 0, 1.25, '|↑⟩', ha='center', fontsize=9); ax.text(0, 0, -1.35, '|↓⟩', ha='center', fontsize=9)
+    ax.text(1.3, 0, 0, '|+x⟩', fontsize=8); ax.text(0, 1.3, 0, '|+y⟩', fontsize=8)
+    t = np.linspace(0, th, 30)
+    ax.plot(0.4 * np.sin(t) * np.cos(ph), 0.4 * np.sin(t) * np.sin(ph), 0.4 * np.cos(t), color=BLUE)
+    ax.text(0.15, 0.1, 0.55, 'θ', color=BLUE)
+    ax.set_axis_off(); ax.view_init(18, 30)
+    ax.set_title('Bloch sphere: cos(θ/2)|↑⟩ + e^{iφ} sin(θ/2)|↓⟩', fontsize=9)
+    a2 = f.add_subplot(1, 2, 2)
+    a = np.linspace(0, 1080, 600)
+    a2.plot(a, 1 + np.cos(np.radians(a) / 2), color=BLUE, lw=2.2, label='spinor: I ∝ 1 + cos(α/2), period 720°')
+    a2.plot(a, 1 + np.cos(np.radians(a)), color=GREY, lw=1.3, ls='--', label='if it were a vector: period 360°')
+    a2.axvspan(716.8 - 3.8, 716.8 + 3.8, color=RED, alpha=0.3)
+    a2.text(724, 1.75, 'Rauch et al. 1978:\n716.8 ± 3.8°', fontsize=7, color=RED)
+    for x0 in (360, 720):
+        a2.axvline(x0, color=INK, lw=0.6, ls=':')
+    a2.set_xticks([0, 360, 720, 1080]); a2.set_xlabel('precession angle α in one arm (degrees)')
+    a2.set_ylabel('interferometer count rate (relative)'); a2.legend(fontsize=6.5, loc='lower left'); a2.set_ylim(-0.1, 2.4)
+    a2.set_title('neutron interferometry: −1 after 360°, +1 after 720°', fontsize=9)
+    f.tight_layout()
+    save('SPN-2-bloch-4pi')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
