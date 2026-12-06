@@ -18456,6 +18456,63 @@ def qrk_decuplet():
     save('QRK-2-decuplet')
 
 
+
+@fig('RAD-1-definition')
+def rad_definition():
+    f = plt.figure(figsize=(9.6, 4.0))
+    a1 = f.add_subplot(1, 2, 1)
+    a1.plot([-1.6, 1.6], [0, 0], color=INK, lw=3)
+    a1.text(0, -0.18, 'surface element dA', ha='center', fontsize=9)
+    a1.annotate('', (0, 1.5), (0, 0), arrowprops=dict(arrowstyle='->', color=GREY))
+    a1.text(0.05, 1.55, 'normal', fontsize=8, color=GREY)
+    th = np.radians(40)
+    d = np.array([np.sin(th), np.cos(th)])
+    a1.annotate('', 2.2 * d, (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    for sgn in (-1, 1):
+        dd = np.array([np.sin(th + sgn * 0.12), np.cos(th + sgn * 0.12)])
+        a1.plot([0, 2.3 * dd[0]], [0, 2.3 * dd[1]], color=RED, lw=0.8, ls='--')
+    a1.text(1.6, 1.95, 'cone dΩ', color=RED, fontsize=9)
+    a1.add_patch(Arc((0, 0), 1.0, 1.0, theta1=50, theta2=90, color=INK))
+    a1.text(0.12, 0.62, 'θ', fontsize=11)
+    c0 = 0.35 * d
+    a1.plot([c0[0] - 0.5 * np.cos(th), c0[0] + 0.5 * np.cos(th)], [c0[1] + 0.5 * np.sin(th), c0[1] - 0.5 * np.sin(th)], color=BLUE, lw=3)
+    a1.text(-1.5, 1.1, 'projected area\ndA cos θ', color=BLUE, fontsize=9)
+    a1.text(-1.6, 2.35, 'L = d²Φ / (dΩ · dA cos θ)', fontsize=10)
+    a1.set_xlim(-1.8, 2.6); a1.set_ylim(-0.4, 2.6); a1.set_aspect('equal'); a1.axis('off')
+    a2 = f.add_subplot(1, 2, 2, projection='polar')
+    t = np.linspace(-np.pi / 2, np.pi / 2, 200)
+    a2.plot(t, np.cos(t), color=BLUE, lw=2, label='intensity dΦ/dΩ ∝ cos θ')
+    a2.plot(t, np.ones_like(t), color=RED, lw=2, ls='--', label='radiance L: constant')
+    a2.set_thetamin(-90); a2.set_thetamax(90); a2.set_theta_zero_location('N')
+    a2.set_title('Lambertian surface', fontsize=9); a2.legend(fontsize=8, loc='lower center', bbox_to_anchor=(0.5, -0.25))
+    f.tight_layout()
+    save('RAD-1-definition')
+
+
+@fig('RAD-2-compare')
+def rad_compare():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    names = ['full Moon', 'clear blue sky', 'tungsten\nfilament 3000 K', 'Sun', '1 mW laser\npointer']
+    vals = [1361 * 0.12 / np.pi, 30, 0.4 * 5.670374419e-8 * 3000 ** 4 / np.pi, 2.0e7, 4.05e8]
+    a1.barh(names, vals, color=[GREY, BLUE, ORANGE, RED, GREEN]); a1.set_xscale('log')
+    for i, v in enumerate(vals):
+        a1.text(v * 1.3, i, f'{v:.1e}', va='center', fontsize=8)
+    a1.set_xlabel('radiance (W sr⁻¹ m⁻², order of magnitude)'); a1.set_xlim(1, 1e10)
+    a1.set_title('radiance ("brightness") of common sources', fontsize=9)
+    x = np.linspace(-1, 1, 10)
+    a2.plot([0, 0], [-1.4, 1.4], color=INK, lw=2); a2.add_patch(Rectangle((-0.06, -1.4), 0.12, 2.8, fc='#eef3fb', ec=BLUE))
+    for y0 in np.linspace(-1.2, 1.2, 7):
+        a2.plot([-3, 0], [y0, y0], color=ORANGE, lw=0.8)
+        a2.plot([0, 2.0], [y0, 0], color=ORANGE, lw=0.8)
+    a2.text(-2.9, 1.5, 'Sun: L, small solid angle', fontsize=8.5)
+    a2.text(1.0, 1.0, 'image: same L,\nlarger solid angle,\nhigher irradiance', fontsize=8.5)
+    a2.plot([2.0], [0], 'o', color=RED)
+    a2.set_xlim(-3.2, 3.2); a2.set_ylim(-1.8, 1.9); a2.axis('off')
+    a2.set_title('a lens concentrates power but cannot raise radiance', fontsize=9)
+    f.tight_layout()
+    save('RAD-2-compare')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

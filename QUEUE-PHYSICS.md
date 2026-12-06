@@ -296,7 +296,7 @@
 - [x] Quantum potential
 - [x] Quantum spin Hall effect
 - [x] Quark model
-- [ ] Radiance
+- [x] Radiance
 - [ ] Radio frequency
 - [=] Radioactive decay — מכוסה ב[[רדיואקטיביות]]
 - [ ] Radioactive source
