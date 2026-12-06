@@ -335,7 +335,7 @@
 - [x] Single-phase generator
 - [x] Sinusoidal plane wave
 - [x] Slosh dynamics
-- [ ] Solar cell efficiency
+- [x] Solar cell efficiency
 - [ ] Solar phenomena
 - [ ] Sound pressure
 - [ ] Sound speed gradient
