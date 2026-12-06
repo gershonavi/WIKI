@@ -21043,6 +21043,99 @@ def spt_physics():
     save('SPT-2-physics')
 
 
+@fig('STC-1-loop')
+def stc_loop():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.3), gridspec_kw=dict(width_ratios=[1.1, 1]))
+    a1.set_aspect('equal'); a1.axis('off'); a1.set_xlim(-1.6, 1.6); a1.set_ylim(-1.35, 1.45)
+    th = np.linspace(0, 2 * np.pi, 300)
+    a1.plot(np.cos(th), np.sin(th), color=GREY, lw=6, alpha=0.5)
+    rng = np.random.default_rng(3)
+    ph = rng.uniform(0, 2 * np.pi, 120); dr = rng.normal(0, 0.035, 120)
+    a1.scatter((1 + dr) * np.cos(ph), (1 + dr) * np.sin(ph), s=3, color=INK, zorder=3)
+    pk = np.deg2rad(200); kk = np.deg2rad(20)
+    a1.add_patch(Rectangle((np.cos(pk) - 0.09, np.sin(pk) - 0.14), 0.18, 0.28, color=BLUE, zorder=4))
+    a1.text(np.cos(pk) - 0.15, np.sin(pk) - 0.32, 'pickup', color=BLUE, fontsize=9, ha='center')
+    a1.add_patch(Rectangle((np.cos(kk) - 0.09, np.sin(kk) - 0.14), 0.18, 0.28, color=RED, zorder=4))
+    a1.text(np.cos(kk) + 0.12, np.sin(kk) - 0.33, 'kicker', color=RED, fontsize=9, ha='center')
+    a1.annotate('', (np.cos(kk) - 0.1, np.sin(kk)), (np.cos(pk) + 0.1, np.sin(pk)),
+                arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a1.add_patch(Polygon([[-0.15, -0.06], [-0.15, -0.26], [0.12, -0.16]], color=GREEN, zorder=5))
+    a1.text(-0.25, 0.08, 'amplifier, gain g\nbandwidth W', ha='center', fontsize=8, color=GREEN)
+    a1.text(0, -0.62, 'signal takes the chord,\nthe particles take the arc:\nthe kick meets the same particles', ha='center', fontsize=7.5, color=INK)
+    a1.annotate('', (np.cos(np.deg2rad(115)) * 1.22, np.sin(np.deg2rad(115)) * 1.22),
+                (np.cos(np.deg2rad(160)) * 1.22, np.sin(np.deg2rad(160)) * 1.22),
+                arrowprops=dict(arrowstyle='->', color=INK, connectionstyle='arc3,rad=-0.2'))
+    a1.text(-0.95, 1.2, 'beam', fontsize=9)
+    a1.set_title('stochastic cooling loop', fontsize=10)
+    # sample picture
+    a2.set_xlim(0, 10); a2.set_ylim(-3.2, 3.2)
+    x = np.linspace(0.2, 9.8, 40); y = rng.normal(0, 1.1, 40)
+    a2.scatter(x, y, s=14, color=INK, zorder=3)
+    for s0 in np.arange(0, 10, 2.5):
+        a2.axvspan(s0, s0 + 2.5, color=BLUE if int(s0 / 2.5) % 2 == 0 else ORANGE, alpha=0.12)
+        m = y[(x >= s0) & (x < s0 + 2.5)].mean()
+        a2.plot([s0 + 0.1, s0 + 2.4], [m, m], color=RED, lw=2)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.text(5, 2.9, 'each sample, length 1/(2W), holds N_s = N/(2WT) particles', ha='center', fontsize=8)
+    a2.text(5, -3.0, 'red: the sample mean x̄, the only thing the pickup sees; the kick is −g·x̄', ha='center', fontsize=7.5, color=RED)
+    a2.set_xlabel('position along the beam (time at the pickup)'); a2.set_ylabel('deviation x')
+    a2.set_title('what a pickup of bandwidth W resolves', fontsize=10)
+    f.tight_layout()
+    save('STC-1-loop')
+
+
+@fig('STC-2-cooling')
+def stc_cooling():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    rng = np.random.default_rng(7)
+    N, Ns, turns = 4000, 40, 600
+    for g, col in [(1.0, RED), (0.5, BLUE), (1.6, GREEN)]:
+        x = rng.normal(0, 1, N); em = []
+        for t in range(turns):
+            em.append(np.mean(x ** 2))
+            rng.shuffle(x)
+            xs = x.reshape(-1, Ns)
+            xs -= g * xs.mean(axis=1, keepdims=True)
+            x = xs.ravel()
+        t = np.arange(turns)
+        a1.semilogy(t, em, color=col, lw=1.6, label='g = %.1f   simulation' % g)
+        a1.semilogy(t, np.exp(-(2 * g - g * g) * t / Ns), color=col, ls='--', lw=1)
+    a1.set_xlabel('turns'); a1.set_ylabel('⟨x²⟩ / ⟨x²⟩₀')
+    a1.set_title('N_s = 40, perfect mixing: dashed = exp(−(2g−g²)n/N_s)', fontsize=9)
+    a1.legend(fontsize=7)
+    g = np.linspace(0, 2.2, 300)
+    for K, col in [(1, RED), (2, ORANGE), (5, BLUE)]:
+        a2.plot(g, 2 * g - g * g * K, color=col, lw=2, label='M + U = %d' % K)
+        a2.plot([1 / K], [1 / K], 'o', color=col)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.set_ylim(-1.2, 1.2); a2.set_xlabel('gain g'); a2.set_ylabel('rate × N/(2W)')
+    a2.set_title('cooling (2g) against heating g²(M+U)', fontsize=9)
+    a2.legend(fontsize=8)
+    f.tight_layout()
+    save('STC-2-cooling')
+
+
+@fig('STC-3-schottky')
+def stc_schottky():
+    f, ax = plt.subplots(figsize=(9.5, 3.6))
+    k = 0.0025
+    fr = np.linspace(0.5, 160, 60000)
+    tot = np.zeros_like(fr)
+    for n in range(1, 200):
+        w = n * k
+        band = np.exp(-0.5 * ((fr - n) / w) ** 2) / np.sqrt(2 * np.pi) / w
+        tot += band
+        if n in (10, 40, 130):
+            ax.fill_between(fr, 0.3, np.maximum(band, 0.3), color=ORANGE, alpha=0.6)
+    ax.semilogy(fr, tot, color=BLUE, lw=0.7)
+    ax.set_ylim(0.3, 300); ax.set_xlim(0, 160)
+    ax.set_xlabel('frequency / revolution frequency  (harmonic number n)')
+    ax.set_ylabel('Schottky power per Hz')
+    ax.set_title('every band carries the same power but is n times wider: past n ≈ 1/(2|η|δ) they overlap (δ exaggerated)', fontsize=9)
+    ax.axvline(1 / (4 * k), color=RED, ls='--'); ax.text(1 / (4 * k) + 2, 120, 'bands overlap', color=RED, fontsize=9)
+    f.tight_layout()
+    save('STC-3-schottky')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -270,6 +270,7 @@ import WikiPhysics.SpinHalf
 import WikiPhysics.SpinOrbitInteraction
 import WikiPhysics.Spinor
 import WikiPhysics.Spinthariscope
+import WikiPhysics.StochasticCooling
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
