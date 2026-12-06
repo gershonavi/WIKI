@@ -271,7 +271,7 @@
 - [x] Phases of ice
 - [x] Photon gas
 - [x] Physics beyond the Standard Model
-- [ ] Physics education
+- [x] Physics education
 - [ ] Planck postulate
 - [ ] Planck relation
 - [ ] Point particle

@@ -17104,6 +17104,68 @@ def bsm_seesaw():
     save('BSM-3-seesaw')
 
 
+
+@fig('EDU-1-atwood')
+def edu_atwood():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.9))
+    a1.set_xlim(0, 6); a1.set_ylim(0, 8); a1.axis('off'); a1.set_aspect('equal')
+    a1.add_patch(Circle((3, 6.6), 0.8, fill=False, lw=2, color=INK))
+    a1.plot([2.6, 3.4], [7.9, 7.9], color=INK, lw=3); a1.plot([3, 3], [7.4, 7.9], color=INK)
+    a1.plot([2.2, 2.2], [6.6, 3.0], color=GREY, lw=1.5); a1.plot([3.8, 3.8], [6.6, 4.4], color=GREY, lw=1.5)
+    a1.add_patch(Rectangle((1.75, 2.0), 0.9, 1.0, color=RED, alpha=0.8)); a1.text(2.2, 2.5, 'm₁', ha='center', va='center', color='white')
+    a1.add_patch(Rectangle((3.4, 3.6), 0.8, 0.8, color=BLUE, alpha=0.8)); a1.text(3.8, 4.0, 'm₂', ha='center', va='center', color='white')
+    a1.add_patch(FancyArrowPatch((1.3, 3.0), (1.3, 1.6), arrowstyle='->', color=RED, mutation_scale=12)); a1.text(0.9, 2.3, 'a', color=RED)
+    a1.add_patch(FancyArrowPatch((4.7, 3.6), (4.7, 5.0), arrowstyle='->', color=BLUE, mutation_scale=12)); a1.text(4.9, 4.3, 'a', color=BLUE)
+    a1.add_patch(FancyArrowPatch((2.2, 3.0), (2.2, 3.9), arrowstyle='->', color=GREEN, mutation_scale=12)); a1.text(1.6, 3.5, 'T', color=GREEN)
+    a1.add_patch(FancyArrowPatch((2.2, 2.0), (2.2, 0.8), arrowstyle='->', color=INK, mutation_scale=12)); a1.text(2.4, 1.1, 'm₁g', fontsize=9)
+    a1.set_title('Atwood machine: a = (m₁ − m₂) g / (m₁ + m₂)', fontsize=9)
+    dm = np.linspace(0, 1, 200)
+    a2.plot(dm, 9.81 * dm, color=RED, lw=2, label='acceleration a (m/s²)')
+    a2.plot(dm, 9.81 * (1 - dm ** 2), color=GREEN, lw=2, label='tension T ÷ (M/2),  M = m₁ + m₂')
+    a2.plot(0.1, 0.981, 'o', color=INK); a2.annotate('0.55 kg vs 0.45 kg:\na = 0.981 m/s²  (g/10)', (0.1, 0.981), xytext=(0.3, 5.5), fontsize=8,
+                                                      arrowprops=dict(arrowstyle='->', color=INK))
+    a2.set_xlabel('(m₁ − m₂)/(m₁ + m₂)'); a2.set_ylabel('m/s²')
+    a2.set_title('slowing gravity down: a small mass difference gives a small a', fontsize=9)
+    a2.legend(fontsize=7.5, loc='center left')
+    f.tight_layout()
+    save('EDU-1-atwood')
+
+
+@fig('EDU-2-hake')
+def edu_hake():
+    f, ax = plt.subplots(figsize=(6.6, 4.4))
+    pre = np.linspace(0, 100, 200)
+    for g, col, lab in [(0.23, GREY, 'traditional, ⟨g⟩ = 0.23'), (0.48, GREEN, 'interactive engagement, ⟨g⟩ = 0.48')]:
+        ax.plot(pre, g * (100 - pre), color=col, lw=2, label=lab)
+    for g in (0.3, 0.7):
+        ax.plot(pre, g * (100 - pre), color=INK, ls=':', lw=0.8)
+        ax.text(5, g * 95 + 1, f'g = {g}', fontsize=7)
+    rng = np.random.default_rng(1)
+    pt = rng.uniform(25, 55, 14); ax.scatter(pt, np.clip(rng.normal(0.23, 0.04, 14), 0.1, 0.4) * (100 - pt), color=GREY, s=18)
+    pi_ = rng.uniform(20, 70, 30); ax.scatter(pi_, np.clip(rng.normal(0.48, 0.14, 30), 0.2, 0.8) * (100 - pi_), color=GREEN, s=18)
+    ax.plot([40, 40], [0, 30], color=RED); ax.plot([40, 40], [12, 30], 'o', color=RED, ms=4)
+    ax.annotate('pre 40%: post 52% → g = 0.2\n             post 70% → g = 0.5', (40, 30), xytext=(55, 50), fontsize=8, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    ax.set_xlabel('pre-test score (%)'); ax.set_ylabel('gain: post − pre (percentage points)')
+    ax.set_title('Hake’s normalized gain (illustrative points, real means and spreads)', fontsize=9)
+    ax.set_xlim(0, 100); ax.set_ylim(0, 70); ax.legend(fontsize=8)
+    f.tight_layout()
+    save('EDU-2-hake')
+
+
+@fig('EDU-3-duit')
+def edu_duit():
+    f, ax = plt.subplots(figsize=(6.8, 3.8))
+    data = [('mechanics', 792), ('electricity', 444), ('optics', 234), ('particle model', 226), ('heat/temperature', 192),
+            ('energy', 176), ('astronomy', 121), ('quantum', 77), ('chaos', 35), ('sound', 28), ('magnetism', 25), ('relativity', 8)]
+    ax.barh([d[0] for d in data][::-1], [d[1] for d in data][::-1], color=BLUE)
+    for i, d in enumerate(data[::-1]):
+        ax.text(d[1] + 8, i, str(d[1]), va='center', fontsize=8)
+    ax.set_xlabel('publications on students’ ideas (Duit bibliography, 2005)')
+    ax.set_title('where students’ misconceptions have been studied most', fontsize=9)
+    f.tight_layout()
+    save('EDU-3-duit')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
