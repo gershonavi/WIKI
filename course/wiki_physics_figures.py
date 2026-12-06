@@ -18873,6 +18873,65 @@ def rvl_relativistic():
     save('RVL-2-relativistic')
 
 
+@fig('RDE-1-factor')
+def rde_factor():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    b = np.linspace(-0.95, 0.95, 400)
+    a1.plot(b, np.sqrt((1 - b) / (1 + b)), color=BLUE, lw=2.2, label='relativistic  √((1−β)/(1+β))')
+    a1.plot(b, 1 / (1 + b), color=ORANGE, ls='--', lw=1.6, label='classical, moving source  1/(1+β)')
+    a1.plot(b, 1 - b, color=GREEN, ls='--', lw=1.6, label='classical, moving receiver  1−β')
+    a1.plot([0.6], [0.5], 'o', color=RED); a1.text(0.25, 0.3, 'β = 0.6 → ½', color=RED, fontsize=8)
+    a1.set_xlabel('β = v/c  (positive: receding)'); a1.set_ylabel('f_r / f_s'); a1.set_yscale('log'); a1.set_ylim(0.03, 40)
+    a1.legend(fontsize=8, loc='upper right'); a1.set_title('longitudinal Doppler factor', fontsize=9)
+    th = np.linspace(0, np.pi, 300)
+    for bb, col in [(0.3, GREEN), (0.6, BLUE), (0.9, RED)]:
+        g = 1 / np.sqrt(1 - bb * bb)
+        a2.plot(np.degrees(th), 1 / (g * (1 + bb * np.cos(th))), color=col, lw=2, label='β = %.1f' % bb)
+        a2.plot([90], [1 / g], 'o', color=col)
+    a2.axhline(1, color=GREY, ls=':')
+    a2.axvline(90, color=GREY, lw=0.6); a2.text(5, 1.25, 'dots at θ_r = 90°: f_s/γ\n(transverse redshift)', fontsize=8)
+    a2.set_yscale('log'); a2.set_yticks([0.25, 0.5, 1, 2, 4]); a2.set_yticklabels(['0.25', '0.5', '1', '2', '4']); a2.minorticks_off(); a2.set_xlabel('angle θ_r in the receiver frame (0° = receding)'); a2.set_ylabel('f_r / f_s')
+    a2.legend(fontsize=8, loc='lower right'); a2.set_title('f_r = f_s / [γ(1 + β cos θ_r)]', fontsize=9)
+    f.tight_layout()
+    save('RDE-1-factor')
+
+
+@fig('RDE-2-starfield')
+def rde_starfield():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    b = 0.89; g = 1 / np.sqrt(1 - b * b)
+    th = np.linspace(0.001, np.pi - 0.001, 400)
+    rel_ang = np.degrees(np.arccos((np.cos(th) + b) / (1 + b * np.cos(th))))
+    rel_lam = 570 / (g * (1 + b * np.cos(th)))
+    cl_ang = np.degrees(np.arctan2(np.sin(th), np.cos(th) + b))
+    cl_lam = 570 / (1 + b * np.cos(th))
+    a1.plot(rel_ang, rel_lam, color=BLUE, lw=2, label='relativistic')
+    a1.plot(cl_ang, cl_lam, color=ORANGE, lw=2, ls='--', label='non-relativistic (moving through a medium)')
+    a1.axhspan(380, 750, color='#f2e600', alpha=0.15); a1.text(150, 450, 'visible', fontsize=8)
+    a1.set_yscale('log'); a1.set_xlabel('apparent direction (0° = straight ahead)'); a1.set_ylabel('observed wavelength (nm)')
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('570 nm stars seen at 0.89c', fontsize=9)
+    for lam, ang, col in [(137.5, 0, BLUE), (2363, 180, BLUE), (301.6, 0, ORANGE), (5182, 180, ORANGE)]:
+        a1.plot([ang], [lam], 'o', color=col)
+    a1.text(5, 125, '137 nm', fontsize=8, color=BLUE); a1.text(150, 2000, '2360 nm', fontsize=8, color=BLUE)
+    a1.text(5, 330, '302 nm', fontsize=8, color=ORANGE); a1.text(150, 6200, '5180 nm', fontsize=8, color=ORANGE)
+    rest = np.radians(np.arange(5, 180, 10))
+    for t0 in rest:
+        a2.plot([0, np.cos(t0)], [1.1, 1.1 + np.sin(t0) * 0], color=GREY, lw=0)
+    a2.set_xlim(-1.2, 1.2); a2.set_ylim(-0.1, 1.25); a2.set_aspect('equal'); a2.axis('off')
+    for t0 in np.radians(np.arange(0, 181, 15)):
+        a2.plot([np.cos(t0)], [np.sin(t0)], 'o', color=GREY, ms=4)
+        tr = np.arccos((np.cos(t0) + b) / (1 + b * np.cos(t0)))
+        a2.plot([np.cos(tr)], [np.sin(tr)], 'o', color=BLUE, ms=4)
+    a2.add_patch(FancyArrowPatch((0, 0), (0.5, 0), arrowstyle='->', mutation_scale=14, color=RED, lw=2))
+    a2.text(0.15, 0.05, 'v = 0.89c', color=RED, fontsize=8)
+    t90 = np.arccos(b); a2.plot([0, np.cos(t90)], [0, np.sin(t90)], color=BLUE, ls=':')
+    a2.plot([0, 0], [0, 1], color=GREY, ls=':'); a2.text(0.03, 0.6, '63°', color=BLUE, fontsize=8)
+    a2.text(-1.15, 1.15, 'grey: directions at rest   blue: seen by the moving observer', fontsize=8)
+    a2.set_title('relativistic aberration: the sky crowds forward', fontsize=9)
+    f.tight_layout()
+    save('RDE-2-starfield')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

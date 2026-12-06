@@ -307,7 +307,7 @@
 - [x] Recombination (cosmology)
 - [x] Recrystallization (chemistry)
 - [x] Relative velocity
-- [ ] Relativistic Doppler effect
+- [x] Relativistic Doppler effect
 - [ ] Relativistic mechanics
 - [ ] Relativistic quantum mechanics
 - [ ] Renormalization group
