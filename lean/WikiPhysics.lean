@@ -227,6 +227,7 @@ import WikiPhysics.Radiance
 import WikiPhysics.RadioFrequency
 import WikiPhysics.RadioactiveSource
 import WikiPhysics.Rapidity
+import WikiPhysics.RayOptics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
