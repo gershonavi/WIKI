@@ -345,7 +345,7 @@
 - [x] Spin 1/2
 - [x] Spin–orbit interaction
 - [x] Spinor
-- [ ] Spinthariscope
+- [x] Spinthariscope
 - [ ] Stochastic cooling
 - [ ] Stokes problem
 - [ ] Stress–energy tensor
