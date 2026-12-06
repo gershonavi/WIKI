@@ -47,7 +47,7 @@ theorem quarter_C_halves (L C : ℝ) (hL : 0 < L) (hC : 0 < C) :
   rw [show L * (4 * C) = 2 ^ 2 * (L * C) by ring, Real.sqrt_mul (by norm_num), Real.sqrt_sq (by norm_num)]
 
 /-- High-impedance surface: L = μ₀ t with t = 1.6 mm. -/
-theorem his_inductance : 2.010e-9 < 1.25663706212e-6 * 1.6e-3 ∧ (1.25663706212e-6 : ℝ) * 1.6e-3 < 2.011e-9 := by
+theorem his_inductance : (2.010e-9 : ℝ) < 1.25663706212e-6 * 1.6e-3 ∧ (1.25663706212e-6 : ℝ) * 1.6e-3 < 2.011e-9 := by
   constructor <;> norm_num
 
 theorem yig_shift : (23 : ℝ) / 28 - 18 / 28 = 5 / 28 ∧ (5 : ℝ) / 20 = 0.25 := by
