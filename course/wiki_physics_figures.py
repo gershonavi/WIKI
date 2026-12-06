@@ -20991,6 +20991,58 @@ def spi_dimensions():
     save('SPI-2-dimensions')
 
 
+@fig('SPT-1-device')
+def spt_device():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9), gridspec_kw={'width_ratios': [1.6, 1]})
+    a1.axis('off'); a1.set_xlim(0, 10); a1.set_ylim(-2.2, 2.2)
+    a1.add_patch(Rectangle((1.0, -1.2), 6.5, 2.4, fill=False, ec=INK, lw=1.5))
+    a1.add_patch(Rectangle((1.0, -1.2), 0.15, 2.4, color=GREEN, alpha=0.8)); a1.text(0.9, -1.75, 'ZnS(Ag) screen', fontsize=7.5, color=GREEN)
+    a1.plot([1.6, 1.6], [-1.2, -0.05], color=GREY, lw=1.5); a1.plot(1.6, 0, 'o', color=RED, ms=6)
+    a1.text(1.75, -0.65, 'needle tip with\nα source (mm away)', fontsize=7)
+    rng = np.random.default_rng(3)
+    for k in range(9):
+        y = rng.uniform(-1.1, 1.1)
+        a1.annotate('', (1.15, y), (1.6, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=0.7))
+        a1.plot(1.12, y, '*', color=ORANGE, ms=6)
+    a1.add_patch(Polygon([[6.2, -1.0], [6.4, 0], [6.2, 1.0], [6.0, 0]], color=BLUE, alpha=0.5)); a1.text(5.6, 1.35, 'magnifier lens', fontsize=7.5, color=BLUE)
+    a1.text(8.2, 0, 'eye\n(dark-adapted)', fontsize=8, va='center')
+    a1.set_title('Crookes spinthariscope (1903)', fontsize=9)
+    a2.set_aspect('equal'); a2.set_facecolor('black')
+    a2.add_patch(Circle((0, 0), 1, color='#111111'))
+    pts = rng.uniform(-1, 1, (60, 2)); pts = pts[(pts ** 2).sum(1) < 0.95]
+    a2.scatter(pts[:, 0], pts[:, 1], s=rng.uniform(4, 30, len(pts)), color='#9cf7a0', alpha=0.9, edgecolors='none')
+    a2.scatter(pts[:, 0], pts[:, 1], s=rng.uniform(40, 120, len(pts)), color='#9cf7a0', alpha=0.15, edgecolors='none')
+    a2.set_xlim(-1.1, 1.1); a2.set_ylim(-1.1, 1.1); a2.set_xticks([]); a2.set_yticks([])
+    a2.set_title('what the eye sees over ~1 s: random flashes', fontsize=9)
+    f.tight_layout()
+    save('SPT-1-device')
+
+
+@fig('SPT-2-physics')
+def spt_physics():
+    from scipy.stats import poisson
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    a1.axis('off'); a1.set_xlim(0, 10); a1.set_ylim(-0.5, 6.5)
+    a1.plot([0.5, 3], [6, 6], color=INK, lw=2); a1.text(1.75, 6.15, '²⁴¹Am', ha='center', fontsize=9)
+    a1.plot([5.5, 9], [0.06 * 6 / 5.64 * 10, 0.06 * 6 / 5.64 * 10], color=INK, lw=0)
+    y0 = 0.4; y59 = y0 + 0.0595 / 5.6378 * 5.6
+    a1.plot([5.5, 9], [y0, y0], color=INK, lw=2); a1.text(9.1, y0, '²³⁷Np g.s.', fontsize=8, va='center')
+    a1.plot([5.5, 9], [y0 + 0.5, y0 + 0.5], color=BLUE, lw=2); a1.text(9.1, y0 + 0.55, '59.54 keV (×8 for clarity)', fontsize=7, va='center', color=BLUE)
+    a1.annotate('', (6.0, y0 + 0.5), (2.2, 6), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.text(0.3, 2.2, 'α  85 %\nQ − E* = 5578.3 keV\nE_α = 5485.6 keV\nrecoil 92.7 keV', fontsize=8, color=RED)
+    a1.annotate('', (7.8, y0 + 0.02), (7.8, y0 + 0.48), arrowprops=dict(arrowstyle='->', color=BLUE))
+    a1.text(7.9, y0 + 0.18, 'γ', color=BLUE, fontsize=10)
+    a1.text(0.4, -0.3, 'Q(α) = 5637.82 keV', fontsize=8)
+    a1.set_title('the alpha line used in modern toy spinthariscopes', fontsize=9)
+    k = np.arange(0, 16)
+    for mu, col in [(2, BLUE), (6, RED)]:
+        a2.bar(k + (0.2 if mu == 6 else -0.2), poisson.pmf(k, mu), width=0.4, color=col, alpha=0.8, label='mean %d flashes per second' % mu)
+    a2.set_xlabel('flashes counted in one second'); a2.set_ylabel('probability')
+    a2.legend(fontsize=7); a2.set_title('counting is Poisson: σ = √N', fontsize=9)
+    f.tight_layout()
+    save('SPT-2-physics')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
