@@ -21904,6 +21904,239 @@ def sfp_spr():
     save('SFP-3-spr')
 
 
+# ===================================================================== Surface plasmon polariton (פולריטון פלזמון משטחי)
+@fig('SPO-1-fields')
+def spo_fields():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.3), gridspec_kw={'width_ratios': [1.25, 1]})
+    # snapshot of E field of an SPP, silver–air at 370 nm (ε = −2.6 + 0.6i, the example in the text), loss ignored for the picture
+    lam = 0.370; k0 = 2 * np.pi / lam; em = -2.6; ed = 1.0
+    kx = k0 * np.sqrt(em * ed / (em + ed)); kd = np.sqrt(kx ** 2 - ed * k0 ** 2); km = np.sqrt(kx ** 2 - em * k0 ** 2)
+    X, Z = np.meshgrid(np.linspace(0, 2 * 2 * np.pi / kx, 300), np.linspace(-0.08, 0.16, 200))
+    Hy = np.where(Z > 0, np.exp(-kd * Z), np.exp(km * Z)) * np.cos(kx * X)
+    # E from Ampère: E_x ∝ (1/ε) ∂z H_y (90° shifted), E_z ∝ −(k_x/ε) H_y
+    epsZ = np.where(Z > 0, ed, em)
+    Ex = np.where(Z > 0, -kd * np.exp(-kd * Z), km * np.exp(km * Z)) * np.sin(kx * X) / epsZ
+    Ez = -kx * Hy / epsZ
+    a1.add_patch(Rectangle((0, -0.08), X.max(), 0.08, fc='#d9d9d9', ec='none'))
+    a1.streamplot(X * 1000, Z * 1000, Ex, Ez, color=BLUE, density=1.1, linewidth=0.9, arrowsize=0.9)
+    xs = np.linspace(0, X.max(), 17)
+    for x in xs[:-1]:
+        s = np.cos(kx * (x + X.max() / 32))
+        if abs(s) > 0.4:
+            a1.plot(1000 * (x + X.max() / 32), -5, marker='P' if s > 0 else 's', ms=9 if s > 0 else 7,
+                    color=RED if s > 0 else INK, ls='none', zorder=5)
+    a1.text(10, -70, 'silver, ε = −2.6   (red +: positive, black ■: negative surface charge)', fontsize=8.5, bbox=dict(fc='white', ec='none', alpha=0.8)); a1.text(10, 145, 'air', fontsize=9)
+    arrow(a1, (420, 120), (560, 120), c=INK); a1.text(565, 117, 'propagation (x)', fontsize=8, va='center')
+    a1.set_xlim(0, X.max() * 1000); a1.set_ylim(-80, 160)
+    a1.set_xlabel('x (nm)'); a1.set_ylabel('z (nm)')
+    a1.set_title('E-field lines and surface charge, λ₀ = 370 nm (λ_SPP = 297 nm)', fontsize=9.5)
+    # right: explicit dispersion for ε_d = 1, Drude, golden-ratio point
+    q = np.linspace(0, 3, 400)
+    w = np.sqrt(0.5 + q ** 2 - np.sqrt(0.25 + q ** 4))
+    a2.plot(q, w, color=BLUE, lw=2, label='SPP: ω² = ω_p²/2 + c²k² − √(ω_p⁴/4 + c⁴k⁴)')
+    a2.plot(q, q, color=GREY, lw=1, ls=':', label='light line ω = ck')
+    a2.axhline(1 / np.sqrt(2), color=GREEN, ls='--', lw=1, label='ω_sp = ω_p/√2')
+    a2.plot([1], [(np.sqrt(5) - 1) / 2], 'o', color=RED)
+    a2.annotate('ck = ω_p:  ω = 0.618 ω_p', (1, 0.618), (1.25, 0.35), fontsize=8.5, color=RED,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    a2.set_xlim(0, 3); a2.set_ylim(0, 1.0)
+    a2.set_xlabel('ck/ω_p'); a2.set_ylabel('ω/ω_p'); a2.legend(fontsize=7.5, loc='lower right')
+    a2.set_title('free-electron metal against vacuum', fontsize=10)
+    f.tight_layout()
+    save('SPO-1-fields')
+
+
+@fig('SPO-2-length')
+def spo_length():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1.3, 1]})
+    tab = {'Al': ([0.28], [2.5], GREY), 'Ag': ([0.65, 1.0, 1.55], [84, 340, 1200], BLUE),
+           'Cu': ([0.65, 1.0, 1.55], [24, 190, 820], ORANGE), 'Au': ([0.65, 1.0, 1.55], [20, 190, 730], '#c9a227')}
+    for m, (l, L, col) in tab.items():
+        a1.loglog(l, L, 'o-', color=col, lw=1.2, ms=7, label=m + ' (evaporated films, 2015)')
+    a1.errorbar([0.78], [194], yerr=[23], fmt='s', color=RED, capsize=4, ms=7, label='Ag, measured 2018: 194 ± 23 μm')
+    a1.set_xlabel('free-space wavelength (μm)'); a1.set_ylabel('propagation length L_SPP (μm)')
+    a1.set_xlim(0.25, 2); a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_title('how far an SPP travels on a metal–air interface', fontsize=10)
+    lam = 0.78; k0 = 2 * np.pi / lam
+    names = ['Johnson &\nChristy 1972', 'Wu et al.\n2014', 'Babar &\nWeaver 2015']
+    eps = [-29.384 + 0.365222j, -31.535 + 0.4328j, -29.688 + 0.57674j]
+    Ls = [1 / (2 * (k0 * np.sqrt(e_ / (e_ + 1))).imag) for e_ in eps]
+    a2.bar(range(3), Ls, color=[GREY, GREY, BLUE], alpha=0.8)
+    for i, Lv in enumerate(Ls):
+        a2.text(i, Lv + 6 if i < 2 else 60, '%.0f μm' % Lv, ha='center', fontsize=9, color=INK if i < 2 else 'white')
+    a2.axhspan(194 - 23, 194 + 23, color=RED, alpha=0.15)
+    a2.axhline(194, color=RED, lw=1.5); a2.text(2.45, 199, 'measured', color=RED, fontsize=8, ha='right')
+    a2.set_xticks(range(3)); a2.set_xticklabels(names, fontsize=8)
+    a2.set_ylabel('L = 1/(2 Im k_SPP) (μm)'); a2.set_ylim(0, 320)
+    a2.set_title('silver at 780 nm: theory from three ε data sets', fontsize=10)
+    f.tight_layout()
+    save('SPO-2-length')
+
+
+@fig('SPO-3-coupling')
+def spo_coupling():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    # left: grating coupling (Drude metal vs vacuum), folded light lines
+    q = np.linspace(0, 2.2, 400)
+    w = np.sqrt(0.5 + q ** 2 - np.sqrt(0.25 + q ** 4))
+    a1.plot(q, w, color=BLUE, lw=2, label='SPP')
+    a1.plot(q, q, color=GREY, lw=1.5, label='light line ω = ck')
+    G = 1.0
+    qq = np.linspace(0, 2.2, 200)
+    a1.fill_between(qq, np.abs(qq - G), 1.0, color=ORANGE, alpha=0.10)
+    a1.plot(qq, np.abs(qq - G), color=ORANGE, lw=1.5, ls='--', label='light cone shifted by G = 2π/Λ')
+    a1.axvline(G, color=ORANGE, lw=0.8, ls=':')
+    wG = np.sqrt(0.5 + G ** 2 - np.sqrt(0.25 + G ** 4))
+    a1.plot(G, wG, 'o', color=RED)
+    a1.annotate('normal incidence:\nk_SPP = G', (G, wG), (1.25, 0.25), fontsize=8, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    i = np.argmin(np.abs(w - (q - G)) + 10 * (q < G))
+    a1.plot(q[i], w[i], 's', color=ORANGE)
+    a1.annotate('grazing incidence', (q[i], w[i]), (1.75, 0.5), fontsize=8, color=ORANGE, arrowprops=dict(arrowstyle='->', color=ORANGE))
+    a1.fill_between(q, 0, q, color=GREY, alpha=0.12)
+    a1.text(0.15, 0.85, 'radiative region\n(|k| < ω/c)', fontsize=8, color=GREY)
+    a1.set_xlim(0, 2.2); a1.set_ylim(0, 1.0)
+    a1.set_xlabel('ck/ω_p'); a1.set_ylabel('ω/ω_p'); a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('a grating adds momentum G to the photon', fontsize=10)
+    # right: spoof plasmons on a perfect conductor drilled with square holes (Pendry et al. 2004)
+    for ad, col in [(0.5, GREEN), (0.7, BLUE), (0.9, RED)]:
+        wn = np.linspace(0.001, 0.9999, 800)        # ω/ω_pl
+        kk = np.sqrt(wn ** 2 + 64 * ad ** 4 * wn ** 4 / (np.pi ** 4 * (1 - wn ** 2)))   # ck/ω_pl
+        a2.plot(kk, wn, color=col, lw=2, label='a/d = %.1f' % ad)
+    a2.plot([0, 3], [0, 3], color=GREY, lw=1, ls=':')
+    a2.axhline(1, color=INK, ls='--', lw=1); a2.text(1.9, 1.02, 'ω_pl = πc/a (hole cut-off)', fontsize=8)
+    a2.set_xlim(0, 3); a2.set_ylim(0, 1.15)
+    a2.set_xlabel('ck_x/ω_pl'); a2.set_ylabel('ω/ω_pl'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('spoof SPPs on a perfect conductor with square holes', fontsize=10)
+    f.tight_layout()
+    save('SPO-3-coupling')
+
+
+@fig('TMS-1-sensors')
+def tms_sensors():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    T = np.linspace(-50, 150, 300)
+    Rpt = 100 * (1 + 3.9083e-3 * T - 5.775e-7 * T ** 2)
+    Rntc = 10e3 * np.exp(3950 * (1 / (T + 273.15) - 1 / 298.15))
+    a1.plot(T, Rpt, color=BLUE, lw=2, label='Pt100 RTD (Ω)')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('Pt100 resistance (Ω)', color=BLUE)
+    ax = a1.twinx(); ax.semilogy(T, Rntc / 1e3, color=RED, lw=2); ax.set_ylabel('NTC 10 kΩ, B = 3950 (kΩ, log)', color=RED)
+    a1.plot([100], [138.51], 'o', color=BLUE); a1.text(70, 142, '138.5 Ω at 100 °C', fontsize=8, color=BLUE)
+    a1.set_title('resistance thermometers: platinum (linear) vs thermistor (exponential)', fontsize=9)
+    Tk = np.linspace(0, 1300, 300)
+    a2.plot(Tk, 0.0412 * Tk, color=GREEN, lw=2, label='type K ≈ 41 μV/K')
+    a2.plot([1000], [41.276], 'o', color=INK); a2.text(700, 44, '41.276 mV at 1000 °C', fontsize=8)
+    a2.set_xlabel('hot-junction temperature (°C), cold junction 0 °C'); a2.set_ylabel('EMF (mV)')
+    a2.legend(fontsize=8); a2.set_title('thermocouple: Seebeck voltage', fontsize=9)
+    f.tight_layout()
+    save('TMS-1-sensors')
+
+
+@fig('TMS-2-planck')
+def tms_planck():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    h, c, k = 6.62607015e-34, 299792458.0, 1.380649e-23
+    lam = np.logspace(-7, -2.3, 800)
+    for T, col in [(300, BLUE), (1000, GREEN), (1500, ORANGE), (5772, RED)]:
+        B = 2 * h * c ** 2 / lam ** 5 / np.expm1(h * c / (lam * k * T))
+        a1.loglog(lam * 1e6, B, color=col, lw=2, label='%d K: peak %.2f μm' % (T, 2897.77 / T))
+    a1.set_ylim(1e0, 1e15); a1.set_xlabel('wavelength (μm)'); a1.set_ylabel('spectral radiance (W m⁻³ sr⁻¹)')
+    a1.legend(fontsize=7.5); a1.set_title('Planck curves: the pyrometer reads the colour', fontsize=9)
+    nu = np.linspace(1e9, 1e12, 500)
+    T = 2.72548
+    B = 2 * h * nu ** 3 / c ** 2 / np.expm1(h * nu / (k * T))
+    a2.plot(nu / 1e9, B * 1e20, color=RED, lw=2, label='Planck, T = 2.72548 K')
+    a2.axvline(160.2, color=GREY, ls=':'); a2.text(170, 50, 'peak 160.2 GHz\n(ν_max = 58.79 GHz/K × T)', fontsize=8)
+    a2.set_xlabel('frequency (GHz)'); a2.set_ylabel('B_ν (10⁻²⁰ W m⁻² sr⁻¹ Hz⁻¹)')
+    a2.legend(fontsize=8); a2.set_title('the cosmic microwave background as a thermometer', fontsize=9)
+    f.tight_layout()
+    save('TMS-2-planck')
+
+
+# ===================================================================== Surface science (מדע פני השטח)
+@fig('SSC-1-vacuum')
+def ssc_vacuum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    kB_, u_ = 1.380649e-23, 1.66053906660e-27
+    m = 28.0134 * u_; T = 300.0; torr = 133.322368
+    p = np.logspace(-12, 3, 300)                 # torr
+    F = p * torr / np.sqrt(2 * np.pi * m * kB_ * T)
+    t = 1.4997e19 / F
+    a1.loglog(p, t, color=BLUE, lw=2)
+    for pp, lab in [(1e-6, '10⁻⁶ torr: 3.9 s'), (1e-10, '10⁻¹⁰ torr: 11 h'), (760, '1 atm: 5 ns')]:
+        tt = 1.4997e19 / (pp * torr / np.sqrt(2 * np.pi * m * kB_ * T))
+        a1.plot(pp, tt, 'o', color=RED); a1.text(pp * 2, tt * 2, lab, fontsize=8, color=RED)
+    a1.axvspan(1e-12, 7.5e-10, color=GREEN, alpha=0.12); a1.text(2e-12, 1e-6, 'UHV\n(< 10⁻⁷ Pa)', fontsize=8, color=GREEN)
+    for yy, lab in [(1, '1 s'), (3600, '1 hour'), (86400, '1 day')]:
+        a1.axhline(yy, color=GREY, lw=0.6, ls=':'); a1.text(2e1, yy * 1.3, lab, fontsize=7, color=GREY)
+    a1.set_xlabel('pressure (torr)'); a1.set_ylabel('time to deliver one monolayer (s)')
+    a1.set_title('N₂ at 300 K on Pt(111), sticking coefficient 1', fontsize=10)
+    # Langmuir isotherms: chemisorption vs physisorption
+    P = np.logspace(-12, 8, 400)                 # Pa
+    ka = 1 / np.sqrt(2 * np.pi * m * kB_ * T) / 1.4997e19
+    for E, col in [(100e3, BLUE), (60e3, GREEN), (20e3, ORANGE)]:
+        K = ka / (1e13 * np.exp(-E / (8.314462618 * T)))
+        a2.semilogx(P, K * P / (1 + K * P), color=col, lw=2, label='E_ads = %d kJ/mol: θ = ½ at %.0e Pa' % (E / 1e3, 1 / K))
+    a2.axvline(101325, color=GREY, ls=':', lw=1); a2.text(1.5e5, 0.05, '1 atm', fontsize=8, color=GREY)
+    a2.axvline(1e-7, color=GREEN, ls=':', lw=1); a2.text(1.5e-7, 0.9, 'UHV', fontsize=8, color=GREEN)
+    a2.set_xlabel('gas pressure (Pa)'); a2.set_ylabel('coverage θ')
+    a2.legend(fontsize=7.5, loc='center left'); a2.set_ylim(0, 1.05)
+    a2.set_title('Langmuir isotherm θ = Kp/(1+Kp), T = 300 K', fontsize=10)
+    f.tight_layout()
+    save('SSC-1-vacuum')
+
+
+@fig('SSC-2-probes')
+def ssc_probes():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    E = np.logspace(0.5, 4, 400)
+    lam = 0.25 * (538 / E ** 2 + 0.41 * np.sqrt(0.25 * E))
+    a1.loglog(E, lam, color=BLUE, lw=2, label='Seah–Dench (elements, a = 0.25 nm)')
+    a1.axhspan(1, 10, color=GREEN, alpha=0.08); a1.text(4, 5, 'probed depth 1–10 nm (≈ 3λ)', fontsize=8, color=GREEN)
+    for EE, lab in [(50, 'LEED/AES, 50 eV'), (1400, 'XPS with Al Kα')]:
+        ll = 0.25 * (538 / EE ** 2 + 0.41 * np.sqrt(0.25 * EE))
+        a1.plot(EE, ll, 'o', color=RED); a1.text(EE * 1.2, ll * 0.65, '%s: %.2f nm' % (lab, ll), fontsize=8, color=RED)
+    a1.set_xlabel('electron kinetic energy (eV)'); a1.set_ylabel('inelastic mean free path λ (nm)')
+    a1.set_ylim(0.2, 20); a1.legend(fontsize=8, loc='upper left')
+    a1.set_title('why electron spectroscopies see only the surface', fontsize=10)
+    z = np.linspace(0, 10, 300)
+    hb, me_, e_ = 1.054571817e-34, 9.1093837139e-31, 1.602176634e-19
+    for phi, col in [(4.5, BLUE), (2.0, ORANGE)]:
+        k = np.sqrt(2 * me_ * phi * e_) / hb * 1e-10
+        a2.semilogy(z, np.exp(-2 * k * (z - 5)), color=col, lw=2, label='φ = %.1f eV: ×%.1f per Å' % (phi, np.exp(2 * k)))
+    a2.axvline(5, color=GREY, ls=':'); a2.text(5.1, 2e3, 'set point', fontsize=8, color=GREY)
+    a2.set_xlabel('tip–sample gap (Å)'); a2.set_ylabel('tunnelling current / set-point current')
+    a2.legend(fontsize=8); a2.set_ylim(1e-5, 1e5)
+    a2.set_title('STM: I ∝ exp(−2κd), κ = √(2mφ)/ħ', fontsize=10)
+    f.tight_layout()
+    save('SSC-2-probes')
+
+
+@fig('SSC-3-tpd')
+def ssc_tpd():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    R_ = 8.314462618; nu = 1e13; beta = 10.0
+    T = np.linspace(150, 700, 5000)
+    for E, col in [(80e3, GREEN), (99.7e3, BLUE), (120e3, RED)]:
+        th = np.empty_like(T); th[0] = 1.0
+        dT = T[1] - T[0]
+        for i in range(1, len(T)):
+            k = nu * np.exp(-E / (R_ * T[i - 1])) / beta
+            th[i] = th[i - 1] * np.exp(-k * dT)
+        rate = -np.gradient(th, T) * beta
+        i = np.argmax(rate)
+        a1.plot(T, rate, color=col, lw=2, label='E_d = %.0f kJ/mol: T_p = %.0f K' % (E / 1e3, T[i]))
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('desorption rate (ML/s)')
+    a1.legend(fontsize=8); a1.set_title('TPD, first order, ν = 10¹³ s⁻¹, β = 10 K/s', fontsize=10)
+    x = np.linspace(0, 6, 300)
+    for c, col in [(0.001, BLUE), (0.01, GREEN), (0.1, RED)]:
+        lD = 0.3043 / np.sqrt(c)
+        a2.plot(x, np.exp(-x / lD), color=col, lw=2, label='%g M: λ_D = %.2f nm' % (c, lD))
+    a2.set_xlabel('distance from the electrode (nm)'); a2.set_ylabel('potential ψ/ψ₀ (small ψ₀)')
+    a2.legend(fontsize=8); a2.set_title('diffuse double layer: ψ = ψ₀ exp(−x/λ_D), 1:1 salt, 25 °C', fontsize=10)
+    f.tight_layout()
+    save('SSC-3-tpd')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

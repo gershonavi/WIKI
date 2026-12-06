@@ -354,12 +354,12 @@
 - [x] Superheated steam
 - [x] Superheating
 - [x] Superlens
-- [ ] Surface plasmon
+- [x] Surface plasmon
 - [ ] Surface plasmon polariton
 - [ ] Surface science
 - [x] Symmetry in quantum mechanics
 - [x] Synchrotron radiation
-- [ ] Temperature measurement
+- [x] Temperature measurement
 - [ ] Tensor derivative (continuum mechanics)
 - [ ] Terahertz metamaterial
 - [ ] Test particle
