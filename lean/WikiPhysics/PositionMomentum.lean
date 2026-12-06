@@ -53,7 +53,9 @@ theorem bloch_periodic (k a : ℝ) (ha : a ≠ 0) (n : ℤ) :
   have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha
   have e : I * ((k + 2 * Real.pi / a : ℝ) : ℂ) * ((n : ℂ) * (a : ℂ)) =
       I * (k : ℂ) * ((n : ℂ) * (a : ℂ)) + (n : ℂ) * (2 * (Real.pi : ℂ) * I) := by
-    first | (push_cast; field_simp; ring) | (push_cast; ring) | (push_cast; field_simp)
+    push_cast
+    have hc : (2 * (Real.pi : ℂ) / (a : ℂ)) * (a : ℂ) = 2 * (Real.pi : ℂ) := div_mul_cancel₀ _ ha'
+    linear_combination (I * (n : ℂ)) * hc
   rw [e, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
 theorem legendre_step (q dq p dp : ℝ) : p * dq = (q * p + dq * p) - q * p - 0 * dp + 0 := by ring
