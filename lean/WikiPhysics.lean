@@ -205,6 +205,7 @@ import WikiPhysics.PointParticle
 import WikiPhysics.PointSource
 import WikiPhysics.Polaron
 import WikiPhysics.PolymerPhysics
+import WikiPhysics.PolymerScience
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
