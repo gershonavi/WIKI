@@ -333,7 +333,7 @@
 - [x] Simple harmonic motion
 - [x] Single-layer materials
 - [x] Single-phase generator
-- [ ] Sinusoidal plane wave
+- [x] Sinusoidal plane wave
 - [ ] Slosh dynamics
 - [ ] Solar cell efficiency
 - [ ] Solar phenomena
