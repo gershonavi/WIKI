@@ -364,11 +364,11 @@
 - [x] Terahertz metamaterial
 - [x] Test particle
 - [x] Thermal energy storage
-- [ ] Thermal equilibrium
+- [x] Thermal equilibrium
 - [x] Thermal fluctuations
 - [x] Thermal mass
 - [x] Thermodynamic cycle
-- [ ] Thermodynamic equations
+- [x] Thermodynamic equations
 - [ ] Thermodynamic state
 - [ ] Thermodynamic system
 - [ ] Thomson scattering

@@ -22809,6 +22809,151 @@ def tst_boltzmann():
     save('TST-3-boltzmann')
 
 
+# ===================================================================== Thermodynamic system (מערכת תרמודינמית)
+@fig('TSY-1-types')
+def tsy_types():
+    f, ax = plt.subplots(figsize=(10.5, 3.6))
+    ax.set_aspect('equal'); ax.axis('off')
+    specs = [(0, 'isolated', 'no matter, no energy', [], 4.0), (5, 'closed', 'energy (heat, work), no matter', ['Q', 'W'], 2.0),
+             (10, 'open', 'energy and matter', ['Q', 'W', 'm'], 1.2)]
+    for x0, name, sub, flows, lw in specs:
+        ax.add_patch(Rectangle((x0, 0), 3.4, 2.4, fill=True, fc='#eef3fa', ec=INK, lw=lw, ls='-' if name != 'open' else '--'))
+        ax.text(x0 + 1.7, 1.2, 'system', ha='center', fontsize=10)
+        ax.text(x0 + 1.7, 2.75, name, ha='center', fontsize=12, color=BLUE)
+        ax.text(x0 + 1.7, -0.45, sub, ha='center', fontsize=8.5)
+        for j, fl in enumerate(flows):
+            y = 0.5 + 0.6 * j
+            col = {'Q': RED, 'W': GREEN, 'm': ORANGE}[fl]
+            arrow(ax, (x0 - 0.9, y), (x0 + 0.5, y), c=col)
+            ax.text(x0 - 1.1, y, fl, color=col, fontsize=10, ha='right', va='center')
+    ax.text(1.7, 1.7, 'adiabatic, rigid,\nimpermeable walls', fontsize=7, color=GREY, ha='center')
+    ax.text(6.7, 1.7, 'diathermal or\nmovable walls', fontsize=7, color=GREY, ha='center')
+    ax.text(11.7, 1.7, 'permeable boundary\n(control surface)', fontsize=7, color=GREY, ha='center')
+    ax.set_xlim(-1.6, 13.8); ax.set_ylim(-0.9, 3.1)
+    save('TSY-1-types')
+
+
+@fig('TSY-2-open')
+def tsy_open():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0), gridspec_kw={'width_ratios': [1.2, 1]})
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.add_patch(Polygon([(1, 1.2), (4, 0.2), (4, 3.8), (1, 2.8)], closed=True, fc='#eef3fa', ec=INK, ls='--'))
+    a1.text(2.5, 2.0, 'turbine\n(control volume)', ha='center', fontsize=9)
+    arrow(a1, (-0.6, 2.0), (1.0, 2.0), c=ORANGE, lw=2.5); a1.text(-0.6, 2.35, 'ṁ, h_in = 3375 kJ/kg\n(10 MPa, 500 °C)', fontsize=8)
+    arrow(a1, (4.0, 2.0), (5.8, 2.0), c=ORANGE, lw=2.5); a1.text(4.2, 2.35, 'ṁ, h_out = 2345 kJ/kg\n(10 kPa, x = 0.9)', fontsize=8)
+    arrow(a1, (2.5, 3.5), (2.5, 4.6), c=GREEN, lw=2.5); a1.text(2.7, 4.3, 'shaft work Ẇ = ṁ(h_in − h_out)', fontsize=8, color=GREEN)
+    a1.set_xlim(-0.8, 6.6); a1.set_ylim(0, 5)
+    a1.set_title('steady-flow open system', fontsize=10)
+    items = [('enthalpy in', 3375.1, ORANGE), ('work out', 1030.4, GREEN), ('enthalpy out', 2344.7, ORANGE), ('kinetic energy\n(50 m/s)', 1.25, GREY)]
+    a2.bar(range(4), [v for _, v, _ in items], color=[c for _, _, c in items], alpha=0.85)
+    for i, (_, v, _) in enumerate(items):
+        a2.text(i, v + 40, '%.1f' % v, ha='center', fontsize=8)
+    a2.set_xticks(range(4)); a2.set_xticklabels([n for n, _, _ in items], fontsize=8)
+    a2.set_ylabel('kJ per kg of steam'); a2.set_title('energy balance per kilogram', fontsize=10)
+    f.tight_layout()
+    save('TSY-2-open')
+
+
+@fig('TSY-3-cmb')
+def tsy_cmb():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    hP, kB_, cL = 6.62607015e-34, 1.380649e-23, 299792458.0
+    T = 2.72548
+    nu = np.linspace(30e9, 700e9, 600)
+    x = hP * nu / (kB_ * T)
+    B = 2 * hP * nu ** 3 / cL ** 2 / (np.exp(x) - 1)
+    a1.plot(nu / 1e9, B * 1e20, color=BLUE, lw=2, label='Planck, T = 2.725 K (μ = 0)')
+    for mu, col in [(9e-5, GREEN), (1e-2, RED)]:
+        Bm = 2 * hP * nu ** 3 / cL ** 2 / (np.exp(x + mu) - 1)
+        a1.plot(nu / 1e9, Bm * 1e20, color=col, lw=1.2, ls='--', label='Bose–Einstein, μ = %g' % mu)
+    a1.set_xlabel('frequency (GHz)'); a1.set_ylabel('B_ν (10⁻²⁰ W m⁻² sr⁻¹ Hz⁻¹)')
+    a1.legend(fontsize=8); a1.set_title('the photon gas of the universe', fontsize=10)
+    for mu, col in [(9e-5, GREEN), (1.4e-4, ORANGE)]:
+        d = (1 / (np.exp(x + mu) - 1) - 1 / (np.exp(x) - 1)) * (np.exp(x) - 1)
+        a2.plot(nu / 1e9, d * 1e6, color=col, lw=2, label='μ = %g' % mu)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.set_xlabel('frequency (GHz)'); a2.set_ylabel('relative change of occupation (ppm)')
+    a2.legend(fontsize=8); a2.set_title('μ-distortion: FIRAS 1996 requires |μ| < 9×10⁻⁵', fontsize=10)
+    f.tight_layout()
+    save('TSY-3-cmb')
+
+
+# ===================================================================== Thomson scattering (פיזור תומסון)
+def _ths_kn(x):
+    x = np.asarray(x, dtype=float)
+    out = np.empty_like(x)
+    s = x < 1e-3
+    out[s] = 1 - 2 * x[s] + 5.2 * x[s] ** 2
+    y = x[~s]
+    out[~s] = 0.75 * ((1 + y) / y ** 3 * (2 * y * (1 + y) / (1 + 2 * y) - np.log(1 + 2 * y)) + np.log(1 + 2 * y) / (2 * y) - (1 + 3 * y) / (1 + 2 * y) ** 2)
+    return out
+
+
+@fig('THS-1-pattern')
+def ths_pattern():
+    f = plt.figure(figsize=(10.5, 4.2))
+    a1 = f.add_subplot(1, 2, 1, projection='polar')
+    th = np.linspace(0, 2 * np.pi, 400)
+    a1.plot(th, (1 + np.cos(th) ** 2) / 2, color=BLUE, lw=2, label='unpolarized: (1 + cos²θ)/2')
+    a1.plot(th, np.ones_like(th), color=GREEN, lw=1.2, ls='--', label='E ⊥ scattering plane: 1')
+    a1.plot(th, np.cos(th) ** 2, color=RED, lw=1.2, ls='--', label='E in scattering plane: cos²θ')
+    a1.set_yticklabels([]); a1.set_title('dσ/dΩ in units of r_e² (incident beam → θ = 0)', fontsize=9.5)
+    a1.legend(fontsize=7.5, loc='lower left', bbox_to_anchor=(-0.15, -0.18))
+    a2 = f.add_subplot(1, 2, 2)
+    t = np.linspace(0, 180, 361)
+    P = np.sin(np.radians(t)) ** 2 / (1 + np.cos(np.radians(t)) ** 2)
+    a2.plot(t, 100 * P, color=BLUE, lw=2)
+    a2.set_xlabel('scattering angle θ (degrees)'); a2.set_ylabel('degree of linear polarization (%)')
+    a2.set_title('unpolarized light becomes polarized: 100 % at 90°', fontsize=10)
+    a2.set_xlim(0, 180)
+    f.tight_layout()
+    save('THS-1-pattern')
+
+
+@fig('THS-2-kn')
+def ths_kn():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    E = np.logspace(-3, 4, 400)          # keV
+    a1.semilogx(E, _ths_kn(E / 510.99895), color=BLUE, lw=2, label='Klein–Nishina σ/σ_T')
+    a1.semilogx(E, np.clip(1 - 2 * E / 510.99895, 0, 1), color=GREY, ls='--', lw=1.2, label='first-order: 1 − 2ħω/mc²')
+    for EE, lab in [(10, '10 keV: 0.963'), (511, '511 keV: 0.431')]:
+        v = _ths_kn(np.array([EE / 510.99895]))[0]
+        a1.plot(EE, v, 'o', color=RED); a1.text(EE * 1.3, v + 0.04, lab, fontsize=8, color=RED)
+    a1.axvspan(1e-3, 3e-3, color=ORANGE, alpha=0.15); a1.text(1.2e-3, 0.3, 'visible\nlight', fontsize=8, color=ORANGE)
+    a1.set_xlabel('photon energy (keV)'); a1.set_ylabel('σ / σ_T'); a1.set_ylim(0, 1.08)
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('Thomson is the low-energy limit of Compton', fontsize=10)
+    lam = np.linspace(800, 1330, 600); c_ = 299792458.0; me_ = 9.1093837139e-31; e_ = 1.602176634e-19
+    for Te, col in [(100, GREEN), (1000, BLUE), (5000, RED)]:
+        w = 2 * np.sin(np.pi / 4) * 1064 * np.sqrt(2 * Te * e_ / me_) / c_
+        a2.plot(lam, np.exp(-((lam - 1064) / w) ** 2) / w, color=col, lw=2, label='T_e = %g eV: 1/e half-width %.0f nm' % (Te, w))
+    a2.axvline(1064, color=GREY, ls=':')
+    a2.set_xlabel('scattered wavelength (nm)'); a2.set_ylabel('spectral density (a.u.)')
+    a2.legend(fontsize=7.5); a2.set_title('laser Thomson scattering, Nd:YAG 1064 nm, θ = 90°', fontsize=10)
+    f.tight_layout()
+    save('THS-2-kn')
+
+
+@fig('THS-3-reion')
+def ths_reion():
+    from scipy.integrate import quad
+    f, ax = plt.subplots(figsize=(7.5, 4.2))
+    G_, c_, mH = 6.67430e-11, 299792458.0, 1.6735575e-27
+    sT = 6.6524587051e-29
+    h_ = 0.6736; H0 = h_ * 1e5 / 3.0856775814913673e22; Om = 0.3153; Y = 0.2454
+    rc = 3 * H0 ** 2 / (8 * np.pi * G_); nH = 0.02237 / h_ ** 2 * rc * (1 - Y) / mH; fHe = Y / (4 * (1 - Y))
+    fz = lambda z: (1 + z) ** 2 / (H0 * np.sqrt(Om * (1 + z) ** 3 + 1 - Om))
+    zr = np.linspace(3.5, 15, 60)
+    tau = [sT * c_ * nH * ((1 + fHe) * quad(fz, 0, z)[0] + fHe * quad(fz, 0, 3.5)[0]) for z in zr]
+    ax.plot(zr, tau, color=BLUE, lw=2, label='instantaneous reionization at z_re (Thomson, σ_T n_e c dt)')
+    ax.axhspan(0.0544 - 0.0073, 0.0544 + 0.0073, color=GREEN, alpha=0.2, label='Planck 2018: τ = 0.0544 ± 0.0073')
+    ax.axvline(6, color=RED, ls=':'); ax.text(6.1, 0.09, 'end of reionization\nfrom quasars (z ≈ 6)', fontsize=8, color=RED)
+    ax.set_xlabel('reionization redshift z_re'); ax.set_ylabel('Thomson optical depth τ')
+    ax.legend(fontsize=8, loc='upper left'); ax.set_ylim(0, 0.12)
+    ax.set_title('how many CMB photons were re-scattered by free electrons', fontsize=10)
+    f.tight_layout()
+    save('THS-3-reion')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
