@@ -350,7 +350,7 @@
 - [x] Stokes problem
 - [x] Stress–energy tensor
 - [x] Superconducting magnet
-- [ ] Superfluid helium-4
+- [x] Superfluid helium-4
 - [ ] Superheated steam
 - [ ] Superheating
 - [ ] Superlens
