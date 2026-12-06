@@ -348,7 +348,7 @@
 - [x] Spinthariscope
 - [x] Stochastic cooling
 - [x] Stokes problem
-- [ ] Stress–energy tensor
+- [x] Stress–energy tensor
 - [ ] Superconducting magnet
 - [ ] Superfluid helium-4
 - [ ] Superheated steam
