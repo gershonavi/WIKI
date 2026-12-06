@@ -22,7 +22,7 @@ namespace WikiPhysics.QCDVacuum
 axiom Sigma13 : ℝ
 axiom Sigma13_measured : (pm 272 5).mem Sigma13
 
-def gmor : ℝ := 134.98 ^ 2 * 86.2 ^ 2 / 6.98
+noncomputable def gmor : ℝ := 134.98 ^ 2 * 86.2 ^ 2 / 6.98
 
 theorem gmor_bounds : (268 : ℝ) ^ 3 < gmor ∧ gmor < (270 : ℝ) ^ 3 := by
   unfold gmor; constructor <;> norm_num
