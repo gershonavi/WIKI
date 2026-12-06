@@ -19749,6 +19749,61 @@ def scn_perimeter():
     save('SCN-2-perimeter')
 
 
+@fig('SCT-1-materials')
+def sct_materials():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    mats = [('NaI(Tl)', 230, 38, 3.67), ('CsI(Tl)', 1000, 54, 4.51), ('BGO', 300, 8, 7.13), ('LYSO', 41, 32, 7.1),
+            ('LaBr₃(Ce)', 16, 63, 5.08), ('BaF₂ fast', 0.7, 1.8, 4.89), ('plastic', 2.5, 10, 1.03), ('anthracene', 30, 16, 1.25)]
+    for nm, tau, ly, rho in mats:
+        a1.scatter(tau, ly, s=rho * 40, color=BLUE if rho > 3 else GREEN, alpha=0.7)
+        a1.text(tau * 1.15, ly * 1.05, nm, fontsize=7)
+    a1.set_xscale('log'); a1.set_yscale('log')
+    a1.set_xlabel('decay time (ns)'); a1.set_ylabel('light yield (photons / keV)')
+    a1.set_title('speed vs brightness (marker area ∝ density)', fontsize=9)
+    a1.set_xlim(0.3, 3000); a1.set_ylim(1, 120)
+    dedx = np.logspace(0, 3.2, 200)
+    for kB, col in [(0.0126, BLUE), (0.005, ORANGE)]:
+        a2.semilogx(dedx, 1 / (1 + kB * dedx), color=col, lw=2, label='kB = %.4f cm/MeV' % kB)
+    for x, nm in [(2, 'electron'), (90, 'proton ~5 MeV'), (900, 'alpha ~5 MeV')]:
+        a2.axvline(x, color=GREY, lw=0.6, ls=':'); a2.text(x * 1.1, 0.05, nm, fontsize=7, rotation=90)
+    a2.set_xlabel('dE/dx (MeV/cm)'); a2.set_ylabel('light per MeV / (light per MeV at low dE/dx)')
+    a2.set_ylim(0, 1.05); a2.legend(fontsize=7, loc='upper right')
+    a2.set_title("Birks' law: dL/dx = S dE/dx / (1 + kB dE/dx)", fontsize=9)
+    f.tight_layout()
+    save('SCT-1-materials')
+
+
+@fig('SCT-2-detector')
+def sct_detector():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    a1.add_patch(Rectangle((0, 0), 4, 2, facecolor='#dfe8f7', edgecolor=INK))
+    a1.text(2, 1.0, 'NaI(Tl)\nn = 1.85', ha='center', va='center', fontsize=8)
+    a1.add_patch(Rectangle((4, 0.2), 0.3, 1.6, facecolor='#eeeeee', edgecolor=INK)); a1.text(4.15, -0.25, 'window', ha='center', fontsize=7)
+    a1.add_patch(Polygon([[4.3, 0.2], [6.8, 0.0], [6.8, 2.0], [4.3, 1.8]], facecolor='#f6efe0', edgecolor=INK))
+    for k, xx in enumerate(np.linspace(4.7, 6.4, 6)):
+        y = 0.45 if k % 2 == 0 else 1.55
+        a1.plot([xx - 0.15, xx + 0.15], [y, y], color=ORANGE, lw=3)
+    a1.text(5.55, 1.0, 'dynodes δ = 4\n×10 → 10⁶', ha='center', va='center', fontsize=7)
+    a1.text(5.55, 2.25, 'photomultiplier', ha='center', fontsize=8)
+    a1.add_patch(FancyArrowPatch((-1.2, 1.4), (1.2, 1.1), arrowstyle='-|>', mutation_scale=10, color=RED))
+    a1.text(-1.2, 1.55, 'γ', color=RED, fontsize=10)
+    th = np.radians(32.7)
+    a1.plot([2.5, 4.0], [1.0, 1.0 + 1.5 * np.tan(th)], color=GREEN, lw=1)
+    a1.plot([2.5, 4.0], [1.0, 1.0 - 1.5 * np.tan(th)], color=GREEN, lw=1)
+    a1.text(2.4, 0.25, 'escape cone θc = 32.7°', fontsize=7, color=GREEN)
+    a1.set_xlim(-1.5, 7.2); a1.set_ylim(-0.5, 2.6); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('scintillation counter', fontsize=9)
+    E = np.linspace(0, 10, 300)
+    a2.plot([4.7835 * 2.05555 / 4.78347] * 2, [0, 1], color=RED, lw=2, label='α: 2.056 MeV')
+    a2.plot([2.72792] * 2, [0, 1], color=BLUE, lw=2, label='t: 2.728 MeV')
+    a2.axvline(4.7835, color=INK, ls='--', lw=1, label='Q = 4.783 MeV')
+    a2.set_xlim(0, 6); a2.set_ylim(0, 1.2); a2.set_yticks([])
+    a2.set_xlabel('kinetic energy (MeV)'); a2.legend(fontsize=7, loc='upper left')
+    a2.set_title('thermal neutron on ⁶Li: n + ⁶Li → α + t', fontsize=9)
+    f.tight_layout()
+    save('SCT-2-detector')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

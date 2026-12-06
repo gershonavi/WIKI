@@ -325,7 +325,7 @@
 - [x] Schwinger's quantum action principle
 - [=] Scientific law — מכוסה ב[[חוק טבע]]
 - [x] Scintillation (physics)
-- [ ] Scintillator
+- [x] Scintillator
 - [ ] Screw axis
 - [ ] Seismic metamaterial
 - [ ] Self-organized criticality
