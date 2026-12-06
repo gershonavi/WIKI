@@ -301,7 +301,7 @@
 - [=] Radioactive decay — מכוסה ב[[רדיואקטיביות]]
 - [x] Radioactive source
 - [x] Rapidity
-- [ ] Ray (optics)
+- [x] Ray (optics)
 - [ ] Rayleigh problem
 - [ ] Reaction (physics)
 - [ ] Recombination (cosmology)

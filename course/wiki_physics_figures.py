@@ -18610,6 +18610,79 @@ def rpd_hyperbola():
     save('RPD-1-hyperbola')
 
 
+
+@fig('ROP-1-snell')
+def rop_snell():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    a1.axhspan(-2, 0, color=BLUE, alpha=0.12); a1.axhline(0, color=INK, lw=1)
+    a1.text(-1.9, 0.15, 'air, n = 1', fontsize=9); a1.text(-1.9, -0.35, 'glass, n = 1.5', fontsize=9)
+    ti = np.radians(30); tt = np.arcsin(np.sin(ti) / 1.5)
+    a1.annotate('', (0, 0), (-1.8 * np.sin(ti), 1.8 * np.cos(ti)), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.annotate('', (1.8 * np.sin(ti), 1.8 * np.cos(ti)), (0, 0), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=1.5))
+    a1.annotate('', (1.9 * np.sin(tt), -1.9 * np.cos(tt)), (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.plot([0, 0], [-2, 2], color=GREY, ls=':')
+    for k in range(1, 6):   # wavefronts perpendicular to rays
+        d = 0.33 * k
+        c1 = np.array([-np.sin(ti), np.cos(ti)]) * d
+        if c1[1] > 0:
+            t1 = np.array([np.cos(ti), np.sin(ti)]) * 0.35
+            a1.plot([c1[0] - t1[0], c1[0] + t1[0]], [c1[1] - t1[1], c1[1] + t1[1]], color=BLUE, lw=1)
+        c2 = np.array([np.sin(tt), -np.cos(tt)]) * d * 0.667
+        t2 = np.array([np.cos(tt), np.sin(tt)]) * 0.35
+        a1.plot([c2[0] - t2[0], c2[0] + t2[0]], [c2[1] - t2[1], c2[1] + t2[1]], color=BLUE, lw=1)
+    a1.text(0.05, 1.1, '30°', fontsize=9); a1.text(0.12, -1.2, '19.5°', fontsize=9)
+    a1.text(0.95, 1.45, 'reflected 4 %', fontsize=8, color=ORANGE)
+    a1.set_xlim(-2, 2); a1.set_ylim(-2, 2); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('rays ⊥ wavefronts; Snell: sin 30° = 1.5 sin θₜ', fontsize=9)
+    th = np.linspace(-80, 80, 400)
+    T = lambda x: np.sqrt((x + 0.5) ** 2 + 1) + 1.5 * np.sqrt((1.5 - x) ** 2 + 1)
+    x = np.linspace(-1.5, 2.5, 400)
+    a2.plot(x, T(x), color=BLUE, lw=2)
+    xm = x[np.argmin(T(x))]
+    a2.plot([xm], [T(xm)], 'o', color=RED)
+    a2.text(xm + 0.1, T(xm) + 0.1, 'stationary (here: minimum)\n→ Snell\'s law', fontsize=8)
+    a2.set_xlabel('crossing point x on the interface'); a2.set_ylabel('optical path n₁ℓ₁ + n₂ℓ₂ (c · time)')
+    a2.set_title('Fermat: the ray makes the optical path stationary', fontsize=9)
+    f.tight_layout()
+    save('ROP-1-snell')
+
+
+@fig('ROP-2-rays')
+def rop_rays():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.0, 3.8), gridspec_kw={'width_ratios': [1.6, 1]})
+    u, fl = 200.0, 50.0; v = 1 / (1 / fl - 1 / u); r = 12.5; h = 30.0
+    a1.axhline(0, color=GREY, lw=0.8)
+    a1.annotate('', (-u, h), (-u, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=2)); a1.text(-u - 5, h + 3, 'object', fontsize=8)
+    a1.add_patch(FancyArrowPatch((0, -r - 6), (0, r + 6), arrowstyle='<->', color=BLUE, lw=2))
+    a1.plot([0, 0], [r, r + 4], color=INK, lw=4); a1.plot([0, 0], [-r, -r - 4], color=INK, lw=4)
+    yi = -h * v / u
+    a1.plot([-u, 0, v], [0, r, 0], color=RED, lw=1.5, label='marginal ray')
+    a1.plot([-u, 0, v], [0, -r, 0], color=RED, lw=1.5)
+    a1.plot([-u, 0, v], [h, 0, yi], color=GREEN, lw=1.5, label='chief ray (through stop centre)')
+    a1.annotate('', (v, yi), (v, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=2)); a1.text(v - 10, yi - 8, 'image', fontsize=8)
+    a1.set_xlim(-u - 20, v + 30); a1.set_ylim(-40, 40); a1.legend(fontsize=7.5, loc='upper right')
+    a1.set_xlabel('mm'); a1.set_title(f'thin lens f = 50 mm, stop at the lens (object at 200 mm → image at {v:.1f} mm)', fontsize=8.5)
+    n1, n2 = 1.48, 1.46
+    L = 30
+    a2.add_patch(Rectangle((0, -1), L, 2, fc='#eef3fb', ec=BLUE)); a2.add_patch(Rectangle((0, -1.4), L, 0.4, fc='#f3f3f3', ec=GREY)); a2.add_patch(Rectangle((0, 1), L, 0.4, fc='#f3f3f3', ec=GREY))
+    tc = np.arcsin(n2 / n1); ang = np.pi / 2 - tc
+    x, y, dy = 0, -0.6, np.tan(ang)
+    pts = [(x, y)]
+    while x < L:
+        xn = x + ((1 if dy > 0 else -1) - y) / dy
+        if xn > L:
+            pts.append((L, y + dy * (L - x))); break
+        pts.append((xn, 1 if dy > 0 else -1)); x, y, dy = xn, (1 if dy > 0 else -1), -dy
+    pts = np.array(pts); a2.plot(pts[:, 0], pts[:, 1], color=RED, lw=1.5)
+    th0 = np.arcsin(np.sqrt(n1 ** 2 - n2 ** 2))
+    a2.plot([-6, 0], [-0.6 - 6 * np.tan(th0), -0.6], color=RED, lw=1.5)
+    a2.text(-6.0, 1.7, f'acceptance half-angle {np.degrees(th0):.0f}°, NA = {np.sqrt(n1**2 - n2**2):.3f}', fontsize=8)
+    a2.set_xlim(-6.5, L + 0.5); a2.set_ylim(-2.4, 2.3); a2.axis('off')
+    a2.set_title('guided ray in a step-index fibre', fontsize=9)
+    f.tight_layout()
+    save('ROP-2-rays')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
