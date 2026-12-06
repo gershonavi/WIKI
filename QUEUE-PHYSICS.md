@@ -334,7 +334,7 @@
 - [x] Single-layer materials
 - [x] Single-phase generator
 - [x] Sinusoidal plane wave
-- [ ] Slosh dynamics
+- [x] Slosh dynamics
 - [ ] Solar cell efficiency
 - [ ] Solar phenomena
 - [ ] Sound pressure

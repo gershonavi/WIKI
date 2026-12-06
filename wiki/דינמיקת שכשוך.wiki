@@ -87,7 +87,10 @@
 * [[תנודת פוגו]]
 
 == אימות פורמלי ==
-LEANLINK
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/SloshDynamics.lean SloshDynamics.lean]:
+* תדירות האופן הראשון במכל המעבדה, <math>\omega_1^2=g\,(\pi/w)\tanh(\pi h/w)\in(60.7,61.9)</math>. ה-tanh נכתב דרך הפונקציה המעריכית, והחסם התחתון נשען על <math>e^{1.6\pi}>148</math>, שמוכח מ-<math>e>2.7182818283</math> ומ-<math>\pi>3.14</math>.
+* זמן המחזור של המכלית (6.4–6.6 שניות), אורך המטוטלת השקולה, ההרמה הווירטואלית של מרכז הכובד (7.6–7.7 סנטימטרים), ההקטנה פי 4 במחיצה אורכית (לכל מידות), ומספר בונד במיקרו-כבידה.
+* הערך הניסיוני הוא אקסיומה עם פס שגיאה: <math>\omega_1=7.86\pm0.10</math> רדיאנים בשנייה (בויירליין ואווילה, 2021). התאוריה הפוטנציאלית נמצאת בתוכו (<code>omega1_within_error_bar</code>), וקירוב המים הרדודים (מעל 12.4) נשלל.
 
 == לקריאה נוספת ==
 * H. N. Abramson (ed.), ''The Dynamic Behavior of Liquids in Moving Containers'', NASA SP-106 (1966).
