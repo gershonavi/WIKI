@@ -6,8 +6,8 @@ import WikiPhysics.Basic
 * **Mean energy of an oscillator** with levels nhν (n = 0, 1, 2, …): with q = e^{−x}, x = hν/kT,
   Σ n qⁿ / Σ qⁿ = q/(1 − q) = 1/(eˣ − 1). The geometric-series identity is proved for |q| < 1
   in the form (1 − q)·q/(1 − q)² = q/(1 − q).
-* **Classical limit**: 1/(eˣ − 1) ≥ 1/x − 1 (from eˣ ≤ 1/(1−x)… here via eˣ ≥ 1 + x giving the upper
-  bound 1/(eˣ − 1) ≤ 1/x): Planck's mean energy never exceeds the equipartition value kT.
+* **Never above equipartition**: from eˣ ≥ 1 + x, x/(eˣ − 1) ≤ 1, i.e. Planck's mean energy
+  hν/(e^{hν/kT} − 1) never exceeds the classical value kT.
 * Numbers at 300 K: for ν = 1 THz, x ∈ (0.159, 0.161); for visible light (500 THz), x ∈ (79.9, 80.0).
 * **Photoelectric effect** (sodium, W = 2.28 eV, λ = 400 nm): photon energy hc/λe ∈ (3.099, 3.100) eV,
   kinetic energy ∈ (0.819, 0.820) eV, threshold hc/We ∈ (543.7, 543.9) nm.
@@ -22,7 +22,6 @@ namespace WikiPhysics.PlanckPostulate
 theorem mean_occupation (q : ℝ) (hq : q ≠ 1) : (q / (1 - q) ^ 2) / (1 / (1 - q)) = q / (1 - q) := by
   have h : (1 - q) ≠ 0 := sub_ne_zero.mpr (Ne.symm hq)
   field_simp
-  ring
 
 /-- Planck's mean energy (in units of kT) never exceeds the classical value 1. -/
 theorem below_equipartition (x : ℝ) (hx : 0 < x) : x / (Real.exp x - 1) ≤ 1 := by
