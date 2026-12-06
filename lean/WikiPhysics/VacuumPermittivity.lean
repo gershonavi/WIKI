@@ -27,10 +27,12 @@ noncomputable def RK_oldSI : ℝ := 4 * Real.pi * 1e-7 * c / (2 * 7.2973525643e-
 
 theorem old_SI_within_error_bar : (pm 25812.80831 0.00124).mem RK_oldSI := by
   have p1 := Real.pi_gt_d20; have p2 := Real.pi_lt_d20
-  unfold RK_oldSI c
+  have hK : RK_oldSI = Real.pi * (4e-7 * 299792458 / (2 * 7.2973525643e-3)) := by
+    unfold RK_oldSI c; ring
+  rw [hK]
   constructor
-  · change (25812.80831:ℝ) - 0.00124 ≤ _; nlinarith
-  · change _ ≤ (25812.80831:ℝ) + 0.00124; nlinarith
+  · change (25812.80831:ℝ) - 0.00124 ≤ _; norm_num; nlinarith
+  · change _ ≤ (25812.80831:ℝ) + 0.00124; norm_num; nlinarith
 
 /-- ε₀ ≈ 10⁻⁹/(36π) corresponds to c = 3 × 10⁸: R_K would be scaled by (3 × 10⁸/c)². -/
 theorem engineering_approximation_excluded : ¬ (pm 25812.80831 0.00124).mem (h / e ^ 2 * (3e8 / c) ^ 2) := by

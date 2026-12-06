@@ -24332,6 +24332,93 @@ def vpv_alt():
     f.tight_layout()
     save('VPV-3-altimetry')
 
+# ===================================================================== Virtual image (דמות מדומה)
+@fig('VIM-1-rays')
+def vim_rays():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    fl, s, h = -20.0, 30.0, 6.0
+    sp = 1 / (1 / fl - 1 / s)
+    hi = h * (-sp / s)
+    a1.axhline(0, color=GREY, lw=0.8)
+    a1.plot([0, 0], [-10, 10], color=BLUE, lw=2); a1.text(0.8, -9.5, 'diverging lens, f = −20 cm', fontsize=8, color=BLUE)
+    a1.annotate('', (-s, h), (-s, 0), arrowprops=dict(arrowstyle='->', color=INK, lw=2)); a1.text(-s - 2, -1.8, 'object, 30 cm', fontsize=8)
+    a1.annotate('', (sp, hi), (sp, 0), arrowprops=dict(arrowstyle='->', color=GREY, lw=2)); a1.text(sp - 6, -4.5, 'virtual image I:\n12 cm in front, ×0.4', fontsize=8, color=GREY)
+    a1.plot([-s, 0], [h, h], color=RED); a1.plot([0, 25], [h, h + 25 * h / 20], color=RED)
+    a1.plot([fl, 0], [0, h], color=RED, ls='--', lw=1)
+    a1.plot([-s, 25], [h, h - 55 * h / s], color=RED)
+    a1.plot([fl], [0], 'o', color=INK, ms=3); a1.text(fl - 1, -1.5, 'F', fontsize=8)
+    a1.set_xlim(-34, 26); a1.set_ylim(-10, 13); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('diverging lens: rays diverge as if from I', fontsize=10)
+    R = 160.0; fm = -R / 2; s2, h2 = 1000.0, 1.0
+    sp2 = 1 / (1 / fm - 1 / s2); m2 = -sp2 / s2
+    th = np.linspace(-0.12, 0.12, 100)
+    a2.plot(R - R * np.cos(th) - 0, R * np.sin(th), color=BLUE, lw=2)
+    a2.text(5, 18, 'convex mirror, R = 1.6 m', fontsize=8, color=BLUE)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.annotate('', (-sp2, m2 * 15), (-sp2, 0), arrowprops=dict(arrowstyle='->', color=GREY, lw=2))
+    a2.text(-sp2 + 3, m2 * 15 + 0.5, 'virtual image behind\nthe mirror: 74 cm, ×0.074', fontsize=8, color=GREY)
+    for y0 in [6, 12]:
+        a2.plot([-120, 0], [y0, y0], color=RED)
+        n = np.array([-1.0, y0 / R]); n /= np.linalg.norm(n)
+        d = np.array([1.0, 0.0]); r = d - 2 * (d @ n) * n
+        a2.plot([0, 120 * r[0]], [y0, y0 + 120 * r[1]], color=RED)
+        a2.plot([0, -fm], [y0, 0], color=RED, ls='--', lw=1)
+    a2.plot([-fm], [0], 'o', color=INK, ms=3); a2.text(-fm, -2, 'F', fontsize=8)
+    a2.set_xlim(-125, 100); a2.set_ylim(-5, 22); a2.axis('off')
+    a2.set_title('convex mirror: reflected rays appear to come from behind it', fontsize=10)
+    f.tight_layout()
+    save('VIM-1-rays')
+
+
+@fig('VIM-2-lens')
+def vim_lens():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    fl = 10.0
+    s = np.linspace(1, 60, 1000)
+    sp = 1 / (1 / fl - 1 / s)
+    sp[np.abs(s - fl) < 0.15] = np.nan
+    a1.plot(s, sp, color=BLUE, lw=2, label='converging, f = +10 cm')
+    sd = 1 / (-1 / fl - 1 / s)
+    a1.plot(s, sd, color=RED, lw=2, label='diverging, f = −10 cm')
+    a1.axhline(0, color=GREY, lw=0.8); a1.axvline(fl, color=GREY, ls=':')
+    a1.fill_between([0, fl], -80, 0, color=ORANGE, alpha=0.1); a1.text(1.5, -70, 'virtual\n(s′ < 0)', fontsize=8, color=ORANGE)
+    a1.set_ylim(-80, 80); a1.set_xlabel('object distance s (cm)'); a1.set_ylabel('image distance s′ (cm)')
+    a1.set_title('1/s + 1/s′ = 1/f: negative s′ = virtual image', fontsize=10); a1.legend(fontsize=8)
+    m = -sp / s; md = -sd / s
+    a2.plot(s, m, color=BLUE, lw=2); a2.plot(s, md, color=RED, lw=2)
+    a2.axhline(0, color=GREY, lw=0.8); a2.axhline(1, color=GREY, ls=':')
+    a2.plot([25 / 6], [6], 'o', color=INK); a2.annotate('magnifier: s = 4.17 cm, m = 6', (25 / 6, 6), (15, 7), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_ylim(-8, 9); a2.set_xlabel('object distance s (cm)'); a2.set_ylabel('magnification m = −s′/s')
+    a2.set_title('virtual images are upright (m > 0)', fontsize=10)
+    f.tight_layout()
+    save('VIM-2-lens')
+
+
+@fig('VIM-3-depth')
+def vim_depth():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    n, d = 1.333, 2.0
+    a1.fill_between([-0.5, 3.2], -2.3, 0, color=BLUE, alpha=0.12)
+    a1.plot([0], [-d], 'o', color=INK); a1.text(0.06, -d - 0.15, 'coin, 2.00 m', fontsize=8)
+    for ta_deg in [15, 25]:
+        ta = np.radians(ta_deg); tw = np.arcsin(np.sin(ta) / n)
+        x = d * np.tan(tw)
+        a1.plot([0, x], [-d, 0], color=RED); a1.plot([x, x + 1.6 * np.sin(ta)], [0, 1.6 * np.cos(ta)], color=RED)
+        dp = d * np.cos(ta) ** 3 / (n * np.cos(tw) ** 3)
+        a1.plot([x, x - dp * np.tan(ta)], [0, -dp], color=RED, ls='--', lw=1)
+    a1.plot([0], [-d / n], 'o', color=GREY); a1.text(0.06, -d / n + 0.07, 'virtual image, 1.50 m (straight down)', fontsize=8, color=GREY)
+    a1.axhline(0, color=BLUE, lw=1)
+    a1.set_xlim(-0.5, 3.2); a1.set_ylim(-2.3, 1.7); a1.set_aspect('equal'); a1.set_xlabel('x (m)'); a1.set_ylabel('height (m)')
+    a1.set_title('a pool looks shallower than it is', fontsize=10)
+    ta = np.linspace(0, 80, 200); tr = np.radians(ta); tw = np.arcsin(np.sin(tr) / n)
+    a2.plot(ta, d * np.cos(tr) ** 3 / (n * np.cos(tw) ** 3), color=BLUE, lw=2, label='apparent depth, n = 1.333')
+    a2.axhline(d, color=GREY, ls=':', label='true depth 2 m')
+    a2.axhline(d / n, color=RED, ls='--', lw=1, label='d/n = 1.50 m (near-normal view)')
+    a2.set_xlabel('viewing angle from the vertical (degrees)'); a2.set_ylabel('apparent depth (m)')
+    a2.set_title('the image rises as you look more obliquely', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('VIM-3-depth')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
