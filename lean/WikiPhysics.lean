@@ -203,6 +203,7 @@ import WikiPhysics.PlanckPostulate
 import WikiPhysics.PlanckRelation
 import WikiPhysics.PointParticle
 import WikiPhysics.PointSource
+import WikiPhysics.Polaron
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
