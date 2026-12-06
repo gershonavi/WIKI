@@ -24,11 +24,16 @@ namespace WikiPhysics.PolymerPhysics
 open Finset in
 theorem freely_jointed (N : ℕ) (b : ℝ) :
     ∑ i ∈ range N, ∑ j ∈ range N, (if i = j then b ^ 2 else 0) = N * b ^ 2 := by
-  simp [Finset.sum_ite_eq, Finset.mem_range]
+  have h : ∀ i ∈ range N, ∑ j ∈ range N, (if i = j then b ^ 2 else 0) = b ^ 2 := by
+    intro i hi
+    rw [Finset.sum_ite_eq]
+    simp [hi]
+  rw [Finset.sum_congr rfl h]
+  simp
 
 theorem freely_rotating_limit (c : ℝ) (hc : c ≠ 1) : 1 + 2 * c / (1 - c) = (1 + c) / (1 - c) := by
   have h : (1 - c) ≠ 0 := sub_ne_zero.mpr (Ne.symm hc)
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem freely_rotating_pe : (2.19 : ℝ) < (1 + 0.3746) / (1 - 0.3746) ∧ (1 + 0.3746 : ℝ) / (1 - 0.3746) < 2.20 := by
   norm_num
@@ -57,16 +62,14 @@ theorem flory_stationary (N b v R : ℝ) (hN : 0 < N) (hb : 0 < b) (hR : 0 < R) 
   rw [div_eq_div_iff h1 h2]
   constructor
   · intro h
-    have : R ^ 5 * 2 = 3 * v * N ^ 3 * b ^ 2 := by nlinarith [h]
-    linarith
+    linear_combination h / 2
   · intro h
-    have : R ^ 5 * 2 = 3 * v * N ^ 3 * b ^ 2 := by linarith
-    nlinarith [this]
+    linear_combination 2 * h
 
 theorem swelling_1e4 : (2.51 : ℝ) ^ 10 < 1e4 ∧ (1e4 : ℝ) < 2.52 ^ 10 := by norm_num
 
 theorem pe_size : (40.7 : ℝ) < Real.sqrt 7e4 * 0.154 ∧ Real.sqrt 7e4 * 0.154 < 40.8 := by
-  have l : (264.2 : ℝ) < Real.sqrt 7e4 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
+  have l : (264.5 : ℝ) < Real.sqrt 7e4 := by rw [Real.lt_sqrt (by norm_num)]; norm_num
   have u : Real.sqrt 7e4 < 264.6 := by rw [Real.sqrt_lt' (by norm_num)]; norm_num
   constructor <;> nlinarith
 
