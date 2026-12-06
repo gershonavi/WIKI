@@ -63,4 +63,15 @@ theorem bottle_within_error_bar : (pm 877.75 0.34).mem 877.75 := by
 theorem tau_887_excluded : ¬ (pm 877.75 0.34).mem 887 := by
   unfold Bar.mem pm; norm_num
 
+/-! ## Worked examples (rule 2א) -/
+
+/-- Natural cadmium: n = 4.63·10²² cm⁻³, σ_a = 2520 b for thermal neutrons:
+    Σ = nσ between 116 and 117.5 cm⁻¹ (mean free path below 0.09 mm). -/
+theorem cadmium_sigma : (116 : ℝ) < 4.63e22 * 2520e-24 ∧ 4.63e22 * 2520e-24 < (117.5 : ℝ) := by norm_num
+
+theorem cadmium_mfp : 1 / (4.63e22 * 2520e-24 : ℝ) < 0.0086 := by norm_num
+
+/-- 1 mm of cadmium: transmission e^{−Σ·0.1} with Σ·0.1 > 11.6, i.e. less than e^{−11}. -/
+theorem cadmium_1mm_exponent : (11 : ℝ) < 4.63e22 * 2520e-24 * 0.1 := by norm_num
+
 end WikiPhysics.NeutronRadiation

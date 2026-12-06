@@ -90,4 +90,16 @@ theorem negative_index_within_error_bar (n : ℝ) (h : (pm (-2.7) 0.1).mem n) : 
 theorem positive_index_excluded (n : ℝ) (hn : 0 < n) : ¬ (pm (-2.7) 0.1).mem n := by
   rintro ⟨_, h2⟩; norm_num at h2; linarith
 
+/-! ## Worked examples (rule 2א) -/
+
+/-- Veselago lens (n = −1, slab thickness d, source at a < d in front): the internal focus is a
+    inside the slab, the final image d − a behind it, so the source–image distance is 2d. -/
+theorem veselago_total (a d : ℝ) : a + d + (d - a) = 2 * d := by ring
+
+theorem veselago_example : (4 : ℝ) + 10 + (10 - 4) = 20 ∧ (10 : ℝ) - 4 = 6 := by norm_num
+
+/-- Snell with n₂ = −n₁: the refracted angle is the negative of the incident one. -/
+theorem snell_negative (θ : ℝ) : 1 * Real.sin θ = (-1) * Real.sin (-θ) := by
+  rw [Real.sin_neg]; ring
+
 end WikiPhysics.NegativeIndexMetamaterial

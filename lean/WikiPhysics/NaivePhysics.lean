@@ -66,4 +66,18 @@ theorem heavier_falls_faster_excluded (x : ℝ) (hx : 1e-14 ≤ |x|) : ¬ (pm (-
   unfold Bar.mem pm; intro h
   rcases le_abs'.mp hx with h1 | h1 <;> norm_num at h <;> linarith [h.1, h.2]
 
+/-! ## Worked examples (rule 2א) -/
+
+/-- A ball dropped from 1 m falls for √(2/9.81) s, between 0.451 and 0.452 s. -/
+theorem fall_time : (0.451 : ℝ) < Real.sqrt (2 * 1 / 9.81) ∧ Real.sqrt (2 * 1 / 9.81) < 0.452 := by
+  constructor
+  · rw [Real.lt_sqrt (by norm_num)]; norm_num
+  · rw [Real.sqrt_lt' (by norm_num)]; norm_num
+
+/-- Walking at 1.5 m/s, the ball lands between 0.67 and 0.68 m ahead of the release point
+    (the "straight down" intuition predicts 0). -/
+theorem landing_ahead : (0.67 : ℝ) < 1.5 * Real.sqrt (2 * 1 / 9.81) ∧ 1.5 * Real.sqrt (2 * 1 / 9.81) < 0.68 := by
+  obtain ⟨h1, h2⟩ := fall_time
+  constructor <;> linarith
+
 end WikiPhysics.NaivePhysics

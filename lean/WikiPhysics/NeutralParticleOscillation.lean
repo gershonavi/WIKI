@@ -80,4 +80,39 @@ theorem eta_difference_within_one_sigma :
 theorem oscillation_constant : 1.266 < (1000 : ℝ) / (4 * 197.3269804) ∧ (1000 : ℝ) / (4 * 197.3269804) < 1.268 := by
   constructor <;> norm_num
 
+/-! ## Worked examples (rule 2א) -/
+
+/-- Time-integrated mixing probability χ = x²/(2(1+x²)) for B⁰_d, x_d = Δm_d τ = 0.770. -/
+noncomputable def chiOf (x : ℝ) : ℝ := x ^ 2 / (2 * (1 + x ^ 2))
+
+theorem chi_d_bounds : (0.1860 : ℝ) < chiOf 0.770 ∧ chiOf 0.770 < 0.1862 := by
+  unfold chiOf; constructor <;> norm_num
+
+axiom chiD : ℝ
+/-- Measured χ_d (PDG average). -/
+axiom chiD_bar : (pm 0.1858 0.0011).mem chiD
+
+theorem chi_d_within_error_bar : (pm 0.1858 0.0011).mem (chiOf 0.770) := by
+  obtain ⟨h1, h2⟩ := chi_d_bounds
+  constructor
+  · show (0.1858 : ℝ) - 0.0011 ≤ chiOf 0.770; linarith
+  · show chiOf 0.770 ≤ (0.1858 : ℝ) + 0.0011; linarith
+
+theorem no_b_mixing_excluded : ¬ (pm 0.1858 0.0011).mem 0 := by
+  rintro ⟨h1, h2⟩; revert h1 h2; norm_num
+
+theorem full_b_mixing_excluded : ¬ (pm 0.1858 0.0011).mem (1 / 2) := by
+  rintro ⟨h1, h2⟩; revert h1 h2; norm_num
+
+/-- B⁰_s, x_s = 26.7: almost exactly one half. -/
+theorem chi_s_bounds : (0.4992 : ℝ) < chiOf 26.7 ∧ chiOf 26.7 < 0.5 := by
+  unfold chiOf; constructor <;> norm_num
+
+/-- Kaons: Δm_K/ħ in s⁻¹ and x_K = Δm_K τ_S / ħ. -/
+theorem kaon_frequency : (5.29e9 : ℝ) < 3.484e-15 / 6.582e-25 ∧ 3.484e-15 / 6.582e-25 < (5.30e9 : ℝ) := by
+  norm_num
+
+theorem kaon_x : (0.473 : ℝ) < 3.484e-15 / 6.582e-25 * 0.8954e-10 ∧
+    3.484e-15 / 6.582e-25 * 0.8954e-10 < (0.475 : ℝ) := by norm_num
+
 end WikiPhysics.NeutralParticleOscillation

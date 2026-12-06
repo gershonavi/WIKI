@@ -104,4 +104,22 @@ theorem one_twenty_pi_excluded : ¬ (pm 376.730313 0.000001).mem (120 * π) := b
   unfold Bar.mem pm
   intro h; norm_num at h; linarith [h.2]
 
+/-! ## Worked examples (rule 2א) -/
+
+/-- A 1 m dish at 12 GHz (λ = 2.5 cm): Fraunhofer distance 2D²/λ = 80 m. -/
+theorem dish_fraunhofer : 2 * (1 : ℝ) ^ 2 / (3e8 / 12e9) = 80 := by norm_num
+
+/-- AM radio at 1 MHz: λ/2π lies between 47.7 and 47.8 m. -/
+theorem am_reactive_boundary : 47.7 * (2 * Real.pi) < (3e8 / 1e6 : ℝ) ∧ (3e8 / 1e6 : ℝ) < 47.8 * (2 * Real.pi) := by
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
+  constructor <;> nlinarith
+
+/-- Wi-Fi at 2.4 GHz: λ = 12.5 cm; Qi charging at 100 kHz: λ = 3 km. -/
+theorem wavelengths : (3e8 : ℝ) / 2.4e9 = 0.125 ∧ (3e8 : ℝ) / 1e5 = 3000 := by norm_num
+
+/-- The dipole terms 1/(kr)³, 1/(kr)², 1/(kr) are equal at kr = 1; at kr = 10 the 1/(kr)³ term
+    is 1/100 of the 1/(kr) term. -/
+theorem dipole_terms_kr10 : (1 / (10 : ℝ) ^ 3) / (1 / 10) = 1 / 100 := by norm_num
+
 end WikiPhysics.NearFarField
