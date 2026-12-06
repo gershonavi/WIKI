@@ -254,6 +254,7 @@ import WikiPhysics.ScrewAxis
 import WikiPhysics.SeismicMetamaterial
 import WikiPhysics.SelfOrganizedCriticality
 import WikiPhysics.ShockMechanics
+import WikiPhysics.SimpleHarmonicMotion
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
