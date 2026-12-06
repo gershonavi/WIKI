@@ -301,6 +301,7 @@ import WikiPhysics.TimeDerivative
 import WikiPhysics.TimeInPhysics
 import WikiPhysics.TopologicalOrder
 import WikiPhysics.TransformationOptics
+import WikiPhysics.TransportPhenomena
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
