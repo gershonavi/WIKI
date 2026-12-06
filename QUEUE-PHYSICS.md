@@ -349,7 +349,7 @@
 - [x] Stochastic cooling
 - [x] Stokes problem
 - [x] Stress–energy tensor
-- [ ] Superconducting magnet
+- [x] Superconducting magnet
 - [ ] Superfluid helium-4
 - [ ] Superheated steam
 - [ ] Superheating
