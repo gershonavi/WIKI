@@ -4,7 +4,7 @@ import WikiPhysics.Basic
 # Photon gas (גז פוטונים)
 
 * Stefan–Boltzmann constant from Planck's law: σ = 2π⁵k⁴/(15h³c²) with the exact SI constants;
-  using 3.141592 < π < 3.141593 it lies between 5.67037·10⁻⁸ and 5.67038·10⁻⁸ W m⁻² K⁻⁴.
+  using 3.141592 < π < 3.141593 it lies between 5.67035·10⁻⁸ and 5.67041·10⁻⁸ W m⁻² K⁻⁴.
 * Measured (Quinn & Martin, NPL 1985, total-radiation radiometry): σ = (5.66967 ± 0.00076)·10⁻⁸.
   Bose–Einstein statistics (∫x³/(eˣ−1) = π⁴/15) is inside; Maxwell–Boltzmann statistics
   (∫x³e⁻ˣ = 6) and Fermi–Dirac statistics (7/8 of the Bose value) are excluded.
@@ -41,13 +41,13 @@ theorem sigmaCoeff_bounds : (1.85294e-10 : ℝ) < sigmaCoeff ∧ sigmaCoeff < 1.
 /-- Stefan–Boltzmann constant from Bose–Einstein statistics. -/
 noncomputable def sigmaBE : ℝ := π ^ 5 * sigmaCoeff
 
-theorem sigmaBE_bounds : (5.67036e-8 : ℝ) < sigmaBE ∧ sigmaBE < 5.67041e-8 := by
+theorem sigmaBE_bounds : (5.67035e-8 : ℝ) < sigmaBE ∧ sigmaBE < 5.67041e-8 := by
   obtain ⟨p1, p2⟩ := pi_pow5_bounds
   obtain ⟨s1, s2⟩ := sigmaCoeff_bounds
   unfold sigmaBE
   constructor
   · have := mul_lt_mul'' p1 s1 (by norm_num) (by norm_num)
-    have e : (5.67036e-8 : ℝ) < 306.0193 * 1.85294e-10 := by norm_num
+    have e : (5.67035e-8 : ℝ) < 306.0193 * 1.85294e-10 := by norm_num
     linarith
   · have := mul_lt_mul'' p2 s2 (by positivity) (by linarith)
     have e : (306.0199 : ℝ) * 1.85295e-10 < 5.67041e-8 := by norm_num
@@ -85,15 +85,15 @@ theorem fermi_excluded : ¬ (pm 5.66967e-8 0.00076e-8).mem (7 / 8 * sigmaBE) := 
 
 /-! ## Equation of state and per-photon averages (ζ(3) = 1.2020569) -/
 
-theorem pi_pow4_bounds : (97.40908 : ℝ) < π ^ 4 ∧ π ^ 4 < 97.40913 := by
+theorem pi_pow4_bounds : (97.40900 : ℝ) < π ^ 4 ∧ π ^ 4 < 97.40914 := by
   have h1 := Real.pi_gt_d6
   have h2 := Real.pi_lt_d6
   constructor
   · have := pow_lt_pow_left₀ h1 (by norm_num) (by norm_num : (4 : ℕ) ≠ 0)
-    have h5 : (97.40908 : ℝ) < 3.141592 ^ 4 := by norm_num
+    have h5 : (97.40900 : ℝ) < 3.141592 ^ 4 := by norm_num
     linarith
   · have := pow_lt_pow_left₀ h2 (by linarith) (by norm_num : (4 : ℕ) ≠ 0)
-    have h5 : (3.141593 : ℝ) ^ 4 < 97.40913 := by norm_num
+    have h5 : (3.141593 : ℝ) ^ 4 < 97.40914 := by norm_num
     linarith
 
 theorem pv_over_nkt : (0.900 : ℝ) < π ^ 4 / 90 / 1.2020569 ∧ π ^ 4 / 90 / 1.2020569 < 0.901 := by
