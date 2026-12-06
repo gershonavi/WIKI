@@ -244,6 +244,7 @@ import WikiPhysics.RockMagnetism
 import WikiPhysics.RotationOperator
 import WikiPhysics.RotationalSpectroscopy
 import WikiPhysics.RydbergConstant
+import WikiPhysics.ScalarFieldTheory
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
