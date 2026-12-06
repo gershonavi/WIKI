@@ -33,7 +33,7 @@ noncomputable def U (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℂ :=
 
 theorem U_two_pi : U (2 * Real.pi) = -1 := by
   have h1 : exp (-((2 * Real.pi : ℝ) / 2 : ℂ) * I) = -1 := by
-    rw [show -(((2 * Real.pi : ℝ) / 2 : ℂ)) * I = -(Real.pi * I) by push_cast; ring, exp_neg, exp_pi_mul_I]; norm_num
+    rw [show -(((2 * Real.pi : ℝ) / 2 : ℂ)) * I = -(Real.pi * I) by push_cast; ring, Complex.exp_neg, exp_pi_mul_I]; norm_num
   have h2 : exp (((2 * Real.pi : ℝ) / 2 : ℂ) * I) = -1 := by
     rw [show (((2 * Real.pi : ℝ) / 2 : ℂ)) * I = Real.pi * I by push_cast; ring, exp_pi_mul_I]
   unfold U; rw [h1, h2]
@@ -41,7 +41,7 @@ theorem U_two_pi : U (2 * Real.pi) = -1 := by
 
 theorem U_four_pi : U (4 * Real.pi) = 1 := by
   have h1 : exp (-((4 * Real.pi : ℝ) / 2 : ℂ) * I) = 1 := by
-    rw [show -(((4 * Real.pi : ℝ) / 2 : ℂ)) * I = -(2 * Real.pi * I) by push_cast; ring, exp_neg,
+    rw [show -(((4 * Real.pi : ℝ) / 2 : ℂ)) * I = -(2 * Real.pi * I) by push_cast; ring, Complex.exp_neg,
       exp_two_pi_mul_I]; norm_num
   have h2 : exp (((4 * Real.pi : ℝ) / 2 : ℂ) * I) = 1 := by
     rw [show (((4 * Real.pi : ℝ) / 2 : ℂ)) * I = 2 * Real.pi * I by push_cast; ring, exp_two_pi_mul_I]
@@ -50,7 +50,7 @@ theorem U_four_pi : U (4 * Real.pi) = 1 := by
 
 /-- Frame change with U = e^{iωt} on |e⟩: iħ U̇ U† = iħ (iω) = −ħω cancels H₀ = ħω|e⟩⟨e| (scalar check). -/
 theorem frame_cancellation (ħ ω : ℝ) : (I * ħ) * (I * ω) + ħ * ω = 0 := by
-  ring_nf; simp [I_sq]; ring
+  ring_nf; simp [I_sq]
 
 /-- Detuned Rabi: maximum excitation Ω²/(Ω² + Δ²); NMR example Ω/2π = 25 kHz, Δ/2π = 1 MHz. -/
 theorem off_resonant_small : (25e3 : ℝ) ^ 2 / ((25e3) ^ 2 + (1e6) ^ 2) < 6.3e-4 := by norm_num
