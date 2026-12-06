@@ -346,7 +346,7 @@
 - [x] Spin–orbit interaction
 - [x] Spinor
 - [x] Spinthariscope
-- [ ] Stochastic cooling
+- [x] Stochastic cooling
 - [ ] Stokes problem
 - [ ] Stress–energy tensor
 - [ ] Superconducting magnet
