@@ -320,7 +320,7 @@
 - [x] Rydberg constant
 - [=] Rydberg formula — מכוסה ב[[נוסחת רידברג]]
 - [x] Scalar field theory
-- [ ] Scale invariance
+- [x] Scale invariance
 - [ ] Scanning probe microscopy
 - [ ] Schwinger's quantum action principle
 - [ ] Scientific law

@@ -19514,6 +19514,73 @@ def sft_modes():
     save('SFT-2-modes')
 
 
+@fig('SCI-1-selfsimilar')
+def sci_selfsimilar():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11, 3.7))
+    b = 0.2
+    th = np.linspace(0, 6 * np.pi, 2000)
+    r = np.exp(b * th)
+    a1.plot(r * np.cos(th), r * np.sin(th), color=BLUE, lw=1.6, label='r = exp(0.2 θ)')
+    r2 = 2 * r
+    a1.plot(r2 * np.cos(th), r2 * np.sin(th), color=RED, lw=1, ls='--', label='same curve × 2')
+    a1.set_aspect('equal'); a1.set_xlim(-45, 45); a1.set_ylim(-45, 45)
+    a1.legend(fontsize=7, loc='lower left'); a1.set_title('log spiral: ×2 = rotation by 198.6°', fontsize=9)
+    a1.set_xticks([]); a1.set_yticks([])
+
+    def koch(p0, p1, n):
+        if n == 0:
+            return [p0, p1]
+        p0 = np.array(p0); p1 = np.array(p1); d = (p1 - p0) / 3
+        a = p0 + d; c = p0 + 2 * d
+        rot = np.array([[0.5, -np.sqrt(3) / 2], [np.sqrt(3) / 2, 0.5]])
+        bpt = a + rot @ d
+        pts = []
+        for q0, q1 in [(p0, a), (a, bpt), (bpt, c), (c, p1)]:
+            seg = koch(q0, q1, n - 1)
+            pts += seg[:-1]
+        return pts + [p1]
+    for n, off in [(1, 0.0), (2, -0.45), (4, -0.9)]:
+        P = np.array(koch((0, off), (1, off), n))
+        a2.plot(P[:, 0], P[:, 1], color=INK, lw=0.8)
+        a2.text(1.03, off, 'n = %d: L = (4/3)^%d = %.2f' % (n, n, (4 / 3) ** n), fontsize=7, va='center')
+    a2.set_xlim(-0.05, 1.75); a2.set_ylim(-1.0, 0.4); a2.axis('off')
+    a2.set_title('Koch curve: D = ln 4 / ln 3 = 1.262', fontsize=9)
+    fr = np.logspace(-1, 2, 200)
+    for D, col, name in [(0, GREY, 'white  P ∝ f⁰  (Δ = 0)'), (1, RED, 'pink  P ∝ 1/f  (Δ = +1)'), (2, ORANGE, 'Brownian  P ∝ 1/f²  (Δ = +2)')]:
+        a3.loglog(fr, fr ** (-D), color=col, lw=2, label=name)
+    a3.set_xlabel('frequency f'); a3.set_ylabel('power P(f)'); a3.legend(fontsize=7)
+    a3.set_title('P(f) = λ^Δ P(λf): straight lines on log–log', fontsize=9)
+    f.tight_layout()
+    save('SCI-1-selfsimilar')
+
+
+@fig('SCI-2-broken')
+def sci_broken():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    Q = np.logspace(-3.5, 5.2, 400)
+    inv = np.full_like(Q, 137.036)
+    for m in [0.511, 105.66, 1776.86]:
+        L = np.log(np.maximum(Q / m, 1.0))
+        inv -= np.where(Q > m * np.exp(5 / 6), 2 / (3 * np.pi) * (L - 5 / 6), 0)
+    a1.semilogx(Q, inv, color=BLUE, lw=2, label='leptons only, one loop')
+    a1.plot([91187.6], [128.93], 'o', color=RED, label='1/α(m_Z) = 128.9 (with hadrons)')
+    a1.axhline(137.036, color=GREY, ls=':', lw=1)
+    for m, nm in [(0.511, 'e'), (105.66, 'μ'), (1776.86, 'τ')]:
+        a1.axvline(m, color=GREY, lw=0.6); a1.text(m * 1.2, 137.5, nm, fontsize=8)
+    a1.set_xlabel('energy scale Q (MeV)'); a1.set_ylabel('1/α(Q)'); a1.legend(fontsize=7, loc='lower left')
+    a1.set_title('QED is not scale invariant: the charge runs', fontsize=9)
+    a1.set_ylim(126, 139)
+    k = np.logspace(-4, 0, 200)
+    k0 = 0.05
+    a2.loglog(k, np.ones_like(k), color=GREY, lw=2, ls='--', label='n_s = 1 (exactly scale invariant)')
+    a2.loglog(k, (k / k0) ** (0.9649 - 1), color=BLUE, lw=2, label='n_s = 0.9649 (Planck 2018)')
+    a2.set_xlabel('k (Mpc⁻¹)'); a2.set_ylabel('Δ²(k) / Δ²(k₀)'); a2.legend(fontsize=7)
+    a2.set_title('primordial spectrum: nearly flat, slightly red', fontsize=9)
+    a2.set_ylim(0.8, 1.4)
+    f.tight_layout()
+    save('SCI-2-broken')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
