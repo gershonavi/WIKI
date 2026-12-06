@@ -23416,6 +23416,191 @@ def tvm_laser():
     save('TVM-2-laser')
 
 
+@fig('UVC-1-spectrum')
+def uvc_spectrum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    h, k, c = 6.62607015e-34, 1.380649e-23, 299792458.0
+    T = 5772.0
+    lam = np.linspace(50e-9, 3000e-9, 600)
+    x = h * c / (lam * k * T)
+    planck = 2 * h * c ** 2 / lam ** 5 / np.expm1(x)
+    rj = 2 * c * k * T / lam ** 4
+    wien = 2 * h * c ** 2 / lam ** 5 * np.exp(-x)
+    a1.plot(lam * 1e9, planck / 1e12, color=BLUE, lw=2.2, label='Planck')
+    a1.plot(lam * 1e9, rj / 1e12, color=RED, lw=2, label='Rayleigh–Jeans (classical)')
+    a1.plot(lam * 1e9, wien / 1e12, color=GREEN, lw=1.5, ls='--', label='Wien approximation')
+    a1.axvspan(10, 400, color='#d9c8f0', alpha=0.5); a1.text(120, 75, 'ultraviolet', fontsize=8)
+    a1.set_ylim(0, 90); a1.set_xlim(0, 3000)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('spectral radiance (kW m⁻² sr⁻¹ nm⁻¹)')
+    a1.legend(fontsize=8); a1.set_title('black body at 5772 K (the Sun)', fontsize=9)
+    xx = np.linspace(0.01, 8, 400)
+    a2.plot(xx, np.ones_like(xx), color=RED, lw=2, label='classical: ⟨E⟩ = kT')
+    a2.plot(xx, xx / np.expm1(xx), color=BLUE, lw=2, label='Planck: ⟨E⟩ = hν/(e^{hν/kT} − 1)')
+    a2.plot(xx, xx ** 2 / 8, color=GREY, lw=1, ls=':', label='number of modes ∝ ν² (scaled)')
+    a2.plot(xx, xx ** 3 / np.expm1(xx) / 1.42, color=ORANGE, lw=2, label='modes × energy (∝ Planck)')
+    a2.set_ylim(0, 1.6); a2.set_xlabel('hν / kT'); a2.set_ylabel('energy per mode / kT')
+    a2.legend(fontsize=7, loc='upper right'); a2.set_title('quantized modes above kT/h are frozen out', fontsize=9)
+    f.tight_layout()
+    save('UVC-1-spectrum')
+
+# ===================================================================== Tsunami warning system (מערכת התרעה לצונמי)
+def _tsw_cphase(T, h, g=9.81):
+    from scipy.optimize import brentq
+    w = 2 * np.pi / T
+    k = brentq(lambda k: w * w - g * k * np.tanh(k * h), 1e-10, 50.0)
+    return w / k
+
+
+@fig('TSW-1-speed')
+def tsw_speed():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    h = np.logspace(0, 4, 300)
+    c = np.sqrt(9.81 * h)
+    a1.loglog(h, c * 3.6, color=BLUE, lw=2, label='long wave: c = √(gh)')
+    for hh, lab in [(10, 'harbour, 10 m'), (100, 'shelf, 100 m'), (4000, 'deep ocean, 4 km')]:
+        cc = np.sqrt(9.81 * hh) * 3.6
+        a1.plot([hh], [cc], 'o', color=RED)
+        a1.annotate('%s: %.0f km/h' % (lab, cc), (hh, cc), (hh * 0.06 if hh > 1000 else hh * 1.5, cc * 0.45),
+                    fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a1.axhline(900, color=GREY, ls=':', lw=1); a1.text(1.3, 950, 'jet airliner ≈ 900 km/h', fontsize=8, color=GREY)
+    a1.set_xlabel('water depth h (m)'); a1.set_ylabel('tsunami speed (km/h)')
+    a1.set_title('speed is set by depth only', fontsize=10); a1.legend(fontsize=8, loc='lower right')
+    T = np.logspace(np.log10(60), np.log10(4000), 200)
+    cp = np.array([_tsw_cphase(t, 4000.0) for t in T])
+    a2.semilogx(T, cp, color=BLUE, lw=2, label='full dispersion ω² = gk tanh(kh)')
+    a2.axhline(np.sqrt(9.81 * 4000), color=GREY, ls='--', label='√(gh) = 198 m/s')
+    a2.semilogx(T, 9.81 * T / (2 * np.pi), color=ORANGE, ls=':', label='deep-water limit gT/2π')
+    a2.plot([200, 333], [184, 194], 's', color=RED, label='observed beams, Tohoku 2011 (Okal 2021)')
+    a2.set_ylim(60, 215); a2.set_xlabel('wave period T (s)'); a2.set_ylabel('phase speed (m/s)')
+    a2.set_title('h = 4 km: short periods are slower', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('TSW-1-speed')
+
+
+@fig('TSW-2-travel')
+def tsw_travel():
+    f, ax = plt.subplots(figsize=(8, 4.4))
+    d = np.linspace(0, 12000, 400)
+    t_ts = d * 1e3 / np.sqrt(9.81 * 4000) / 3600
+    t_se = d / 4.0 / 3600
+    ax.plot(d, t_ts, color=BLUE, lw=2, label='tsunami, h = 4 km (198 m/s)')
+    ax.plot(d, t_se, color=RED, lw=2, label='seismic waves (≈ 4 km/s)')
+    ax.fill_between(d, t_se, t_ts, color=BLUE, alpha=0.08)
+    ax.plot([10000], [14.8], 'o', color=INK)
+    ax.annotate('Chile → Hilo, 1960: 14.8 h', (10000, 14.8), (5200, 15.5), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    ax.text(6500, 5.0, 'warning window', fontsize=10, color=BLUE)
+    ax.set_xlabel('distance from the source (km)'); ax.set_ylabel('arrival time (hours)')
+    ax.set_title('the seismic signal outruns the tsunami', fontsize=10)
+    ins = ax.inset_axes([0.08, 0.55, 0.3, 0.38])
+    dd = np.linspace(0, 60, 100)
+    ins.plot(dd, dd * 1e3 / np.sqrt(9.81 * 1000) / 60, color=BLUE)
+    ins.plot(dd, dd / 4.0 / 60, color=RED)
+    ins.axhline(5, color=GREY, ls=':', lw=1)
+    ins.set_xlabel('km', fontsize=7); ins.set_ylabel('minutes', fontsize=7); ins.tick_params(labelsize=7)
+    ins.set_title('near source, h = 1 km', fontsize=7)
+    ax.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('TSW-2-travel')
+
+
+@fig('TSW-3-shoaling')
+def tsw_shoal():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    h = np.logspace(1, np.log10(4000), 200)
+    A = 0.5 * (4000 / h) ** 0.25
+    lam = np.sqrt(9.81 * h) * 900 / 1000
+    a1.semilogx(h, A, color=RED, lw=2, label="amplitude (Green's law, A ∝ h^-1/4)")
+    a1.set_xlabel('depth h (m)'); a1.set_ylabel('amplitude (m)', color=RED); a1.invert_xaxis()
+    a1b = a1.twinx(); a1b.semilogx(h, lam, color=BLUE, lw=2, ls='--'); a1b.set_ylabel('wavelength for T = 15 min (km), dashed', color=BLUE)
+    a1.set_title('0.5 m in the open ocean → 2.2 m at 10 m depth', fontsize=10)
+    t = np.linspace(0, 6, 600)
+    tide = 1.0 * np.sin(2 * np.pi * t / 12.42)
+    ts = np.where(t > 2.5, 0.05 * np.sin(2 * np.pi * (t - 2.5) / 0.4) * np.exp(-(t - 2.5) / 2.0), 0.0)
+    a2.plot(t, (tide + ts) * 100, color=GREY, lw=1, label='bottom pressure as water height (tide + tsunami)')
+    a2.plot(t, ts * 100 * 10, color=RED, lw=1.5, label='after removing the predicted tide (× 10)')
+    a2.set_xlabel('time (hours)'); a2.set_ylabel('equivalent water height (cm)')
+    a2.set_title('DART: 5 cm on a 4 km column (≈ 500 Pa in 40 MPa)', fontsize=10)
+    a2.legend(fontsize=7.5, loc='lower left')
+    f.tight_layout()
+    save('TSW-3-shoaling')
+
+# ===================================================================== Tunable metamaterial (מטא-חומר בר-כוונון)
+@fig('TMM-1-srr')
+def tmm_srr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    L = 8e-9
+    fr = np.linspace(1.0, 4.0, 800) * 1e9
+    for C, col in [(1.2e-12, BLUE), (0.6e-12, GREEN), (0.3e-12, RED)]:
+        f0 = 1 / (2 * np.pi * np.sqrt(L * C))
+        F, gam = 0.3, 0.02 * f0
+        mu = 1 - F * fr ** 2 / (fr ** 2 - f0 ** 2 + 1j * gam * fr)
+        a1.plot(fr / 1e9, mu.real, color=col, lw=1.8, label='C = %.1f pF → f₀ = %.2f GHz' % (C * 1e12, f0 / 1e9))
+    a1.axhline(0, color=GREY, lw=0.8)
+    a1.set_ylim(-4, 6); a1.set_xlabel('frequency (GHz)'); a1.set_ylabel('Re μ_eff')
+    a1.set_title('varactor-loaded SRR, L = 8 nH: f₀ = 1/(2π√(LC))', fontsize=10); a1.legend(fontsize=7.5)
+    V = np.linspace(0, 20, 200)
+    Cj0, phi, m = 1.2e-12, 0.7, 0.5
+    Cv = Cj0 / (1 + V / phi) ** m
+    a2.plot(V, 1 / (2 * np.pi * np.sqrt(L * Cv)) / 1e9, color=BLUE, lw=2, label='varactor alone')
+    a2.plot(V, 1 / (2 * np.pi * np.sqrt(L * (Cv + 0.5e-12))) / 1e9, color=ORANGE, lw=2, ls='--', label='with 0.5 pF fixed gap in parallel')
+    a2.set_xlabel('reverse bias (V)'); a2.set_ylabel('resonance f₀ (GHz)')
+    a2.set_title('C(V) = C₀/(1 + V/0.7 V)^½, C₀ = 1.2 pF', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('TMM-1-srr')
+
+
+@fig('TMM-2-yig')
+def tmm_yig():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    gam, Bm = 28.0, 0.175
+    fm = gam * Bm
+    fr = np.linspace(14, 30, 1200)
+    for B, col in [(0.643, BLUE), (0.73, GREEN), (0.821, RED)]:
+        f0 = gam * B
+        mu = 1 + f0 * fm / (f0 ** 2 - fr ** 2 + 1j * 0.004 * f0 * fr)
+        a1.plot(fr, mu.real, color=col, lw=1.6, label='B = %.3f T: f₀ = %.1f GHz' % (B, f0))
+        a1.axvspan(f0, np.sqrt(f0 * (f0 + fm)), color=col, alpha=0.12)
+    a1.axhline(0, color=GREY, lw=0.8); a1.set_ylim(-6, 8)
+    a1.set_xlabel('frequency (GHz)'); a1.set_ylabel('Re μ (Polder, transverse)')
+    a1.set_title('YIG: μ < 0 between f₀ and √(f₀(f₀+f_M))', fontsize=10); a1.legend(fontsize=7.5)
+    B = np.linspace(0, 1.0, 100)
+    a2.plot(B, gam * B, color=BLUE, lw=2, label='sphere: f₀ = (γ/2π) B, γ/2π = 28 GHz/T')
+    a2.plot(B, gam * np.sqrt(B * (B + Bm)), color=RED, lw=2, ls='--', label='in-plane film: f₀ = (γ/2π)√(B(B + μ₀M_s))')
+    a2.axhspan(18, 23, color=GREEN, alpha=0.15); a2.text(0.03, 19.8, 'He et al. 2007: 18–23 GHz', fontsize=8, color=GREEN)
+    a2.set_xlabel('bias field μ₀H (T)'); a2.set_ylabel('ferromagnetic resonance (GHz)')
+    a2.set_title('magnetic tuning (Kittel)', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('TMM-2-yig')
+
+
+@fig('TMM-3-his')
+def tmm_his():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    mu0, eps0, eta = 4e-7 * np.pi, 8.8541878128e-12, 376.73
+    t = 1.6e-3
+    L = mu0 * t
+    fr = np.linspace(4, 25, 800) * 1e9
+    for C, col, lab in [(7.03e-14, BLUE, 'C = 0.070 pF (fixed patches)'), (1.4e-13, GREEN, 'C = 0.14 pF'), (2.8e-13, RED, 'C = 0.28 pF (varactors added)')]:
+        w = 2 * np.pi * fr
+        Zs = 1j * w * L / (1 - w ** 2 * L * C)
+        G = (Zs - eta) / (Zs + eta)
+        a1.plot(fr / 1e9, np.degrees(np.angle(G)), color=col, lw=1.8, label=lab + ', f₀ = %.1f GHz' % (1 / (2 * np.pi * np.sqrt(L * C)) / 1e9))
+    a1.axhspan(-90, 90, color=GREY, alpha=0.12)
+    a1.set_xlabel('frequency (GHz)'); a1.set_ylabel('reflection phase (degrees)')
+    a1.set_title('Sievenpiper surface, t = 1.6 mm: phase 0 at f₀', fontsize=10); a1.legend(fontsize=7)
+    a1.set_yticks([-180, -90, 0, 90, 180])
+    th = np.linspace(0.2, 4, 100) * 1e-3
+    f0 = 1 / (2 * np.pi * np.sqrt(mu0 * th * 7.03e-14))
+    bw = np.sqrt(mu0 * th / 7.03e-14) / eta
+    a2.plot(th * 1e3, bw * 100, color=BLUE, lw=2, label='BW = √(L/C)/η₀')
+    a2.plot(th * 1e3, 2 * np.pi * th * f0 / 299792458 * 100, color=RED, ls='--', lw=1.5, label='= 2π t/λ₀ (same thing)')
+    a2.plot([1.6], [44.9], 'o', color=INK); a2.annotate('1.6 mm: 45 %', (1.6, 44.9), (2.2, 35), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('substrate thickness t (mm)'); a2.set_ylabel('fractional bandwidth, ±90° (%)')
+    a2.set_title('thicker surface → wider band (C fixed)', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('TMM-3-his')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -384,7 +384,7 @@
 - [=] Turbulence — מכוסה בוויקיפדיה העברית: זרימה טורבולנטית
 - [ ] Type Ia supernova
 - [ ] Type-II superconductor
-- [ ] Ultraviolet catastrophe
+- [x] Ultraviolet catastrophe
 - [ ] Unitary transformation (quantum mechanics)
 - [ ] Vacuum energy
 - [ ] Vacuum permeability
