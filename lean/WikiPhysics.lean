@@ -221,6 +221,7 @@ import WikiPhysics.QuantumInformationScience
 import WikiPhysics.QuantumLogic
 import WikiPhysics.QuantumNonlocality
 import WikiPhysics.QuantumPotential
+import WikiPhysics.QuantumSpinHall
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

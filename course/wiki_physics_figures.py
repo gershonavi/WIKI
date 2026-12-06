@@ -18312,6 +18312,57 @@ def qnl_polytope():
     save('QNL-1-polytope')
 
 
+
+@fig('QPT-1-twoslit')
+def qpt_twoslit():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.2), gridspec_kw={'width_ratios': [1.5, 1]})
+    d, s0 = 2.5, 0.7   # slit half-separation, width (units: hbar = m = 1)
+    def psi(x, t):
+        st = s0 * (1 + 1j * t / (2 * s0 ** 2))
+        return sum(np.exp(-(x - c) ** 2 / (4 * s0 * st)) / np.sqrt(st) for c in (-d, d))
+    def vel(x, t):
+        h = 1e-5
+        dps = (psi(x + h, t) - psi(x - h, t)) / (2 * h)
+        return np.imag(dps / psi(x, t))
+    T = np.linspace(0, 10, 1000); dt = T[1] - T[0]
+    X0 = np.concatenate([np.linspace(-d - 2.2 * s0, -d + 2.2 * s0, 14), np.linspace(d - 2.2 * s0, d + 2.2 * s0, 14)])
+    for x0 in X0:
+        x = x0; xs = [x]
+        for t in T[:-1]:
+            k1 = vel(x, t); k2 = vel(x + 0.5 * dt * k1, t + 0.5 * dt); k3 = vel(x + 0.5 * dt * k2, t + 0.5 * dt); k4 = vel(x + dt * k3, t + dt)
+            x = x + dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6; xs.append(x)
+        a1.plot(T, xs, color=BLUE, lw=0.7)
+    a1.set_xlabel('time (ħ = m = 1)'); a1.set_ylabel('transverse position x')
+    a1.set_title('Bohm trajectories behind two slits: they never cross', fontsize=9)
+    yl = a1.get_ylim()
+    xx = np.linspace(yl[0], yl[1], 1500)
+    rho = np.abs(psi(xx, 10.0)) ** 2
+    a2.plot(rho / rho.max(), xx, color=RED, lw=1.5)
+    a2.set_xlabel('|ψ|² at the screen'); a2.set_ylim(a1.get_ylim()); a2.set_yticks([])
+    a2.set_title('interference pattern = density of arrivals', fontsize=9)
+    f.tight_layout()
+    save('QPT-1-twoslit')
+
+
+@fig('QPT-2-hydrogen')
+def qpt_hydrogen():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    r = np.linspace(0.05, 5, 400)
+    V = -2 / r; Q = -1 + 2 / r
+    a1.plot(r, V, color=RED, lw=2, label='Coulomb V = −e²/4πε₀r')
+    a1.plot(r, Q, color=BLUE, lw=2, label='quantum potential Q')
+    a1.plot(r, V + Q, color=INK, lw=2.5, ls='--', label='V + Q = −13.6 eV')
+    a1.set_ylim(-6, 6); a1.set_xlabel('r / a₀'); a1.set_ylabel('energy / 13.6 eV')
+    a1.set_title('hydrogen 1s: Q cancels the Coulomb force', fontsize=9); a1.legend(fontsize=7.5, loc='upper right')
+    x = np.linspace(0.001, 0.999, 300)
+    a2.plot(x, 0.75 * np.sin(np.pi * x) ** 2, color=GREY, lw=2, label='ρ = sin²(πx/L) (scaled)')
+    a2.axhline(1.0, color=BLUE, lw=2, ls='--', label='Q = ħ²π²/2mL² = E')
+    a2.set_xlabel('x / L'); a2.set_ylim(0, 1.3); a2.set_yticks([])
+    a2.set_title('box ground state: Q constant, particle at rest', fontsize=9); a2.legend(fontsize=8, loc='lower center')
+    f.tight_layout()
+    save('QPT-2-hydrogen')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -293,7 +293,7 @@
 - [x] Quantum information science
 - [x] Quantum logic
 - [x] Quantum nonlocality
-- [ ] Quantum potential
+- [x] Quantum potential
 - [ ] Quantum spin Hall effect
 - [ ] Quark model
 - [ ] Radiance
