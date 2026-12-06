@@ -314,6 +314,7 @@ import WikiPhysics.VacuumPermeability
 import WikiPhysics.Vaporization
 import WikiPhysics.VariationalMethodQM
 import WikiPhysics.VariationalPrinciple
+import WikiPhysics.VectorPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
