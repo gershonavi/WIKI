@@ -310,6 +310,7 @@ import WikiPhysics.TunableMetamaterial
 import WikiPhysics.TypeIaSupernova
 import WikiPhysics.TypeIISuperconductor
 import WikiPhysics.VacuumEnergy
+import WikiPhysics.VacuumPermeability
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
