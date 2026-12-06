@@ -311,6 +311,9 @@ import WikiPhysics.TypeIaSupernova
 import WikiPhysics.TypeIISuperconductor
 import WikiPhysics.VacuumEnergy
 import WikiPhysics.VacuumPermeability
+import WikiPhysics.Vaporization
+import WikiPhysics.VariationalMethodQM
+import WikiPhysics.VariationalPrinciple
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
