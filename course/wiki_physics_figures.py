@@ -20246,6 +20246,62 @@ def spg_poles_power():
     save('SPG-2-poles-power')
 
 
+@fig('SPW-1-wavefronts')
+def spw_wavefronts():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw={'width_ratios': [1, 1.2]})
+    x, y = np.meshgrid(np.linspace(0, 4, 400), np.linspace(0, 3, 300))
+    n = np.array([0.6, 0.8]); lam = 1.0
+    F = np.cos(2 * np.pi * (x * n[0] + y * n[1]) / lam)
+    a1.imshow(F, extent=[0, 4, 0, 3], origin='lower', cmap='RdBu_r', alpha=0.75)
+    for m in range(0, 6):
+        # crest lines: 0.6x + 0.8y = m
+        xs = np.linspace(0, 4, 2); ys = (m - 0.6 * xs) / 0.8
+        a1.plot(xs, ys, color=INK, lw=0.8)
+    a1.annotate('', (1.2 + 0.6, 0.6 + 0.8), (1.2, 0.6), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.2))
+    a1.text(1.85, 1.45, 'n', color=GREEN, fontsize=13, weight='bold')
+    a1.annotate('', (1 / 0.6, 0.05), (0, 0.05), arrowprops=dict(arrowstyle='<->', color=ORANGE, lw=1.8))
+    a1.text(0.1, 0.25, 'crest spacing along x: λ/0.6 = 1.67 m', color=INK, fontsize=7, bbox=dict(fc='white', ec=ORANGE, alpha=0.9))
+    a1.set_xlim(0, 4); a1.set_ylim(0, 3); a1.set_aspect('equal')
+    a1.set_xlabel('x (m)'); a1.set_ylabel('y (m)')
+    a1.set_title('crests of a plane wave, λ = 1 m, n = (0.6, 0.8)', fontsize=9)
+    d = np.linspace(0, 3, 500)
+    for tt, c, lab in [(0, BLUE, 't = 0'), (0.25, RED, 't = T/4'), (0.5, GREEN, 't = T/2')]:
+        a2.plot(d, np.cos(2 * np.pi * (d - tt)), color=c, lw=1.8, label=lab)
+    a2.annotate('', (1.25, 1.12), (1.0, 1.12), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a2.text(1.02, 1.2, 'c·T/4 = λ/4', fontsize=8, color=RED)
+    a2.annotate('', (2.0, -1.2), (1.0, -1.2), arrowprops=dict(arrowstyle='<->', color=INK, lw=1))
+    a2.text(1.4, -1.38, 'λ', fontsize=10)
+    a2.set_ylim(-1.5, 1.5); a2.set_xlabel('distance along n, d = x·n (in units of λ)'); a2.set_ylabel('F / A')
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('the whole profile slides along n at speed c', fontsize=9)
+    f.tight_layout()
+    save('SPW-1-wavefronts')
+
+
+@fig('SPW-2-polarization')
+def spw_polarization():
+    from mpl_toolkits.mplot3d import Axes3D  # noqa: F401
+    f = plt.figure(figsize=(9.6, 4.0))
+    z = np.linspace(0, 2, 41)
+    for k, (title, Ex, Ey) in enumerate([
+            ('linear polarization: E along one fixed line', np.cos(2 * np.pi * z), 0 * z),
+            ('circular polarization: |E| constant, direction rotates', np.cos(2 * np.pi * z), np.sin(2 * np.pi * z))]):
+        ax = f.add_subplot(1, 2, k + 1, projection='3d')
+        ax.plot(z, 0 * z, 0 * z, color=INK, lw=1)
+        for zi, ex, ey in zip(z, Ex, Ey):
+            ax.plot([zi, zi], [0, ex], [0, ey], color=BLUE, lw=1)
+        zz = np.linspace(0, 2, 400)
+        ex = np.cos(2 * np.pi * zz); ey = (np.sin(2 * np.pi * zz) if k else 0 * zz)
+        ax.plot(zz, ex, ey, color=BLUE, lw=1.8, label='E')
+        if k == 0:
+            ax.plot(zz, 0 * zz, 0.6 * ex, color=RED, lw=1.5, label='B (scaled, perpendicular to E)')
+            ax.legend(fontsize=7, loc='upper left')
+        ax.set_xlabel('z (λ)', fontsize=8); ax.set_ylabel('x', fontsize=8); ax.set_zlabel('y', fontsize=8)
+        ax.set_title(title, fontsize=9); ax.view_init(18, -60)
+        ax.tick_params(labelsize=6)
+    f.tight_layout()
+    save('SPW-2-polarization')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

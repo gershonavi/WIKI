@@ -257,6 +257,7 @@ import WikiPhysics.ShockMechanics
 import WikiPhysics.SimpleHarmonicMotion
 import WikiPhysics.SingleLayerMaterials
 import WikiPhysics.SinglePhaseGenerator
+import WikiPhysics.SinusoidalPlaneWave
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
