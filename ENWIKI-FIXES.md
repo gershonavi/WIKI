@@ -226,3 +226,4 @@
 - [ ] 221. Physics beyond the Standard Model — כמה נתונים מיושנים: (א) "an upper limit of 2 eV" על מסת הנייטרינו מטריטיום — KATRIN נתן 0.8 eV ב-2022 ו-0.45 eV ב-2025 (Science 388, 180). (ב) "there has been no experimental probe of these [CP phases]" — T2K (Nature 580, 339, 2020) הציב מגבלה של 3σ על δ_CP. (ג) "a mass of about 126 GeV" — 125.1–125.2 GeV. (ד) "In 2017 a meta analysis ... reported a cumulative 5σ deviation" ב-R(D(*)) — הממוצע של HFLAV העדכני כ-3.3σ; כדאי לעדכן.
 - [ ] 222. Planck postulate — "where n is an integer (1, 2, 3, ...)": הרמה n = 0 חייבת להיכלל; בלעדיה הסכום הסטטיסטי אינו נותן את חוק פלאנק (בגבול kT ≪ hν המתנד נמצא במצב n = 0). צ"ל (0, 1, 2, ...).
 - [ ] 223. Physics education — שגיאת לשון בפרק Research: "It a subfield of educational research" — חסר "is".
+- [ ] 224. Planck relation — בפרק Spectral forms האות y משמשת ל-"angular wavelength" (E = ħc/y); הסימון המקובל הוא ƛ = λ/2π (reduced wavelength), ו-y אינו סימון מוכר. כדאי להחליף ל-ƛ.

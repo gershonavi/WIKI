@@ -17224,6 +17224,70 @@ def ppo_photo():
     save('PPO-3-photoelectric')
 
 
+
+@fig('PRL-1-spectrum')
+def prl_spectrum():
+    f, ax = plt.subplots(figsize=(9.0, 3.2))
+    bands = [(1e-9, 1e-5, 'radio', GREY), (1e-5, 1e-3, 'microwave', ORANGE), (1e-3, 1.65, 'infrared', RED),
+             (1.65, 3.26, 'visible', GREEN), (3.26, 124, 'ultraviolet', BLUE), (124, 1.24e5, 'X-ray', INK), (1.24e5, 1e9, 'gamma', '#7b3294')]
+    for lo, hi, lab, col in bands:
+        ax.axvspan(lo, hi, color=col, alpha=0.18)
+        ax.text(np.sqrt(lo * hi), 0.85, lab, ha='center', fontsize=8, transform=ax.get_xaxis_transform())
+    marks = [(5.87e-6, '21 cm H line\n5.9 µeV', 0.55, -1.2), (1.01e-5, 'microwave oven\n2.45 GHz (10 µeV)', 0.08, 0.6), (6.3e-4, 'CMB photon\n0.63 meV', 0.55, 0),
+             (2.33, '532 nm laser\n2.33 eV', 0.08, 0), (6e4, 'dental X-ray\n≈60 keV', 0.55, 0), (5.11e5, 'e⁺e⁻ annihilation\n511 keV', 0.08, 0.5)]
+    for E, lab, y, dx in marks:
+        ax.plot(E, 0.4, 'v', color=INK, transform=ax.get_xaxis_transform())
+        ax.text(E * 10 ** dx, y, lab, ha='center', fontsize=7, transform=ax.get_xaxis_transform())
+    ax.set_xscale('log'); ax.set_xlim(1e-9, 1e9); ax.set_yticks([])
+    ax.set_xlabel('photon energy E = hν (eV)')
+    sec = ax.secondary_xaxis('top', functions=(lambda E: 1239.84 / np.maximum(E, 1e-30), lambda L: 1239.84 / np.maximum(L, 1e-30)))
+    sec.set_xlabel('wavelength λ = hc/E (nm)')
+    f.tight_layout()
+    save('PRL-1-spectrum')
+
+
+@fig('PRL-2-debroglie')
+def prl_debroglie():
+    f, ax = plt.subplots(figsize=(7.0, 4.2))
+    h_, c_, e_ = 6.62607015e-34, 299792458.0, 1.602176634e-19
+    E = np.logspace(-3, 6, 300)
+    for m, col, lab in [(9.1093837e-31, BLUE, 'electron'), (1.67492750e-27, GREEN, 'neutron')]:
+        p_ = np.sqrt((E * e_ / c_) ** 2 + 2 * m * E * e_)
+        ax.loglog(E, h_ / p_ * 1e9, color=col, lw=2, label=lab + ':  λ = h/p')
+    ax.loglog(E, h_ * c_ / (E * e_) * 1e9, color=ORANGE, lw=2, ls='--', label='photon:  λ = hc/E')
+    ax.plot(54, 0.1669, 'o', color=RED); ax.annotate('Davisson–Germer: 54 eV → 0.167 nm', (54, 0.1669), xytext=(150, 2), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.plot(0.0253, 0.1798, 's', color=GREEN); ax.annotate('thermal neutron 25 meV → 0.18 nm', (0.0253, 0.18), xytext=(0.002, 0.004), fontsize=8, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.axhspan(0.05, 0.5, color=GREY, alpha=0.15); ax.text(2e3, 0.3, 'interatomic distances', fontsize=8)
+    ax.set_xlabel('kinetic energy (eV)'); ax.set_ylabel('wavelength (nm)')
+    ax.set_title('same energy, very different wavelengths', fontsize=9); ax.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('PRL-2-debroglie')
+
+
+@fig('PRL-3-bohr')
+def prl_bohr():
+    f, ax = plt.subplots(figsize=(6.6, 4.2))
+    R = 13.598
+    for n in range(1, 8):
+        En = -R / n ** 2
+        ax.plot([0, 6.5], [En, En], color=INK, lw=1)
+        if n <= 4:
+            ax.text(6.6, En, f'n = {n}: {En:.2f} eV', va='center', fontsize=7.5)
+    ax.text(6.6, -0.35, 'n = 5, 6, 7 …', va='center', fontsize=7.5)
+    cols = {3: RED, 4: '#1f9bd6', 5: '#3b3bd6', 6: '#7b3294'}
+    for i, (nu, col) in enumerate(cols.items()):
+        x0 = 1.0 + i * 1.2
+        E2, Eu = -R / 4, -R / nu ** 2
+        ax.add_patch(FancyArrowPatch((x0, Eu), (x0, E2), arrowstyle='->', color=col, mutation_scale=12, lw=2))
+        lam = 1239.84 / (Eu - E2)
+        ax.text(x0 + 0.1, (E2 + Eu) / 2, f'{lam:.0f} nm\n{Eu - E2:.2f} eV', fontsize=7, color=col)
+    ax.set_ylim(-14.2, 0.6); ax.set_xlim(0, 9); ax.set_xticks([])
+    ax.set_ylabel('energy (eV)')
+    ax.set_title('Bohr condition ΔE = hν: the Balmer lines of hydrogen', fontsize=9)
+    f.tight_layout()
+    save('PRL-3-bohr')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

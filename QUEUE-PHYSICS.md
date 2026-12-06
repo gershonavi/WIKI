@@ -273,7 +273,7 @@
 - [x] Physics beyond the Standard Model
 - [x] Physics education
 - [x] Planck postulate
-- [ ] Planck relation
+- [x] Planck relation
 - [ ] Point particle
 - [ ] Point source
 - [ ] Polaron
