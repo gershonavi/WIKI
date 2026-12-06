@@ -328,7 +328,7 @@
 - [x] Scintillator
 - [x] Screw axis
 - [x] Seismic metamaterial
-- [ ] Self-organized criticality
+- [x] Self-organized criticality
 - [ ] Shock (mechanics)
 - [ ] Simple harmonic motion
 - [ ] Single-layer materials

@@ -19916,6 +19916,92 @@ def smm_scales():
     save('SMM-2-scales')
 
 
+def _btw_run(L, grains, seed=1):
+    rng = np.random.default_rng(seed)
+    z = np.zeros((L, L), int); sizes = []; dens = []
+    for g in range(grains):
+        i, j = rng.integers(0, L, 2); z[i, j] += 1
+        s = 0; stack = [(i, j)] if z[i, j] >= 4 else []
+        while stack:
+            a, b = stack.pop()
+            if z[a, b] < 4:
+                continue
+            z[a, b] -= 4; s += 1
+            if z[a, b] >= 4:
+                stack.append((a, b))
+            for da, db in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                x, y = a + da, b + db
+                if 0 <= x < L and 0 <= y < L:
+                    z[x, y] += 1
+                    if z[x, y] >= 4:
+                        stack.append((x, y))
+        sizes.append(s); dens.append(z.mean())
+    return np.array(sizes), np.array(dens), z
+
+
+@fig('SOC-1-sandpile')
+def soc_sandpile():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11, 3.6))
+    sizes, dens, z = _btw_run(30, 40000)
+    a1.plot(np.arange(len(dens)) / 900, dens, color=BLUE, lw=1)
+    a1.axhline(2.125, color=RED, ls='--', lw=1); a1.text(5, 2.16, 'infinite-lattice value 17/8 = 2.125', fontsize=7, color=RED)
+    a1.set_xlabel('grains added / site'); a1.set_ylabel('mean height')
+    a1.set_title('BTW 30×30: the pile organises itself', fontsize=9); a1.set_ylim(0, 2.4)
+    s = sizes[15000:]; s = s[s > 0]
+    bins = np.unique(np.logspace(0, np.log10(s.max()), 30).astype(int))
+    h, e = np.histogram(s, bins=bins, density=True)
+    c = np.sqrt(e[:-1] * e[1:])
+    a2.loglog(c[h > 0], h[h > 0], 'o', color=BLUE, ms=4, label='simulation')
+    xx = np.logspace(0.3, 2.5, 20)
+    a2.loglog(xx, 0.5 * xx ** -1.2, color=RED, lw=1.5, label='slope −1.2')
+    a2.set_xlabel('avalanche size s (topplings)'); a2.set_ylabel('P(s)'); a2.legend(fontsize=7)
+    a2.set_title('avalanche sizes: power law up to L-cutoff', fontsize=9)
+    im = a3.imshow(z, cmap='viridis', vmin=0, vmax=3)
+    a3.set_xticks([]); a3.set_yticks([]); a3.set_title('a stationary configuration (0–3 grains)', fontsize=9)
+    f.colorbar(im, ax=a3, fraction=0.046)
+    f.tight_layout()
+    save('SOC-1-sandpile')
+
+
+@fig('SOC-2-branching')
+def soc_branching():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.6))
+    from math import comb, log, exp, lgamma
+    ks = np.arange(0, 400)
+    n = 2 * ks + 1
+    for p, col in [(0.5, BLUE), (0.45, ORANGE), (0.4, GREEN)]:
+        logC = np.array([lgamma(2 * k + 1) - lgamma(k + 1) - lgamma(k + 2) for k in ks])
+        P = np.exp(logC + ks * np.log(p) + (ks + 1) * np.log(1 - p))
+        a1.loglog(n, P, color=col, lw=2, label='σ = %.1f' % (2 * p))
+    a1.loglog(n, 0.4 * n ** -1.5, color=RED, ls='--', lw=1, label='n^(−3/2)')
+    a1.set_xlabel('avalanche size n'); a1.set_ylabel('P(n)'); a1.legend(fontsize=7)
+    a1.set_title('branching process: only σ = 1 is scale-free', fontsize=9)
+    a1.set_ylim(1e-9, 1)
+    grids = [np.array([[3, 3, 0], [3, 4, 3], [0, 3, 3]]), None, None, None]
+    g = grids[0].copy(); steps = [g.copy()]
+    while (g >= 4).any():
+        i, j = np.argwhere(g >= 4)[0]
+        g[i, j] -= 4
+        for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            x, y = i + di, j + dj
+            if 0 <= x < 3 and 0 <= y < 3:
+                g[x, y] += 1
+        steps.append(g.copy())
+    a2.axis('off')
+    for k, st in enumerate(steps[:9]):
+        ox = (k % 3) * 3.6; oy = -(k // 3) * 3.8
+        for i in range(3):
+            for j in range(3):
+                v = st[i, j]
+                a2.add_patch(Rectangle((ox + j, oy - i), 1, 1, facecolor=('#f4c7c3' if v >= 4 else '#e8eef8'), edgecolor=INK, lw=0.6))
+                a2.text(ox + j + 0.5, oy - i + 0.5, str(v), ha='center', va='center', fontsize=9)
+        a2.text(ox + 1.5, oy + 1.35, 'step %d' % k, ha='center', fontsize=7)
+    a2.set_xlim(-0.3, 10.6); a2.set_ylim(-10.1, 2.0); a2.set_aspect('equal')
+    a2.set_title('3×3 worked avalanche: 8 topplings, 8 grains leave', fontsize=9)
+    f.tight_layout()
+    save('SOC-2-branching')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
