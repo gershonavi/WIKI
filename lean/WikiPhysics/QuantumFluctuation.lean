@@ -30,7 +30,6 @@ theorem zero_point_bound (m ω ħ X P : ℝ) (hm : 0 < m) (hω : 0 < ω) (hħ : 
   have h0 : 0 ≤ A + B := by linarith
   nlinarith [mul_pos hħ hω]
 
-def hbar : ℝ := h / (2 * Real.pi)
 
 theorem h2_zero_point :
     (8.96e-12 : ℝ) ^ 2 < 1.0545718e-34 / (2 * 8.3678e-28 * 7.8394e14) ∧
