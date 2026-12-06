@@ -43,7 +43,7 @@ theorem kg_average (A k m w : ℝ) (hw : w ^ 2 = k ^ 2 + m ^ 2) (hw0 : w ≠ 0) 
     A ^ 2 * w * k / 2 = (k / w) * (A ^ 2 * w ^ 2 / 2) := by
   constructor
   · rw [hw]; ring
-  · field_simp; ring
+  · field_simp
 
 /-- Sunlight: 1361 W/m² ÷ c ∈ (4.539, 4.540) μJ/m³. -/
 theorem sunlight : (4.539e-6 : ℝ) < 1361 / c ∧ 1361 / c < 4.540e-6 := by
