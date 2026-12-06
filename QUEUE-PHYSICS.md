@@ -330,7 +330,7 @@
 - [x] Seismic metamaterial
 - [x] Self-organized criticality
 - [x] Shock (mechanics)
-- [ ] Simple harmonic motion
+- [x] Simple harmonic motion
 - [ ] Single-layer materials
 - [ ] Single-phase generator
 - [ ] Sinusoidal plane wave

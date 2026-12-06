@@ -20058,6 +20058,59 @@ def shk_cushion():
     save('SHK-2-cushion')
 
 
+@fig('SHM-1-kinematics')
+def shm_kinematics():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11, 3.6))
+    m, k = 0.5, 20.0; w = np.sqrt(k / m); A = 0.1
+    t = np.linspace(0, 2 * 2 * np.pi / w, 500)
+    a1.plot(t, A * np.cos(w * t), color=BLUE, lw=2, label='x (m)')
+    a1.plot(t, -A * w * np.sin(w * t) / w, color=GREEN, lw=2, label='v / ω (m)')
+    a1.plot(t, -A * w ** 2 * np.cos(w * t) / w ** 2, color=RED, lw=1.5, ls='--', label='a / ω² (m)')
+    a1.set_xlabel('t (s)'); a1.legend(fontsize=6.5, loc='lower left', framealpha=0.9); a1.set_ylim(-0.16, 0.12)
+    a1.set_title('m = 0.5 kg, k = 20 N/m: T = 0.993 s', fontsize=9)
+    th = np.linspace(0, 2 * np.pi, 300)
+    for E, col in [(0.025, BLUE), (0.1, GREEN), (0.225, ORANGE)]:
+        Ax = np.sqrt(2 * E / k); P = np.sqrt(2 * m * E)
+        a2.plot(Ax * np.cos(th), P * np.sin(th), color=col, lw=2, label='E = %.3f J, area = 2πE/ω' % E)
+    a2.set_xlabel('x (m)'); a2.set_ylabel('p (kg·m/s)'); a2.legend(fontsize=6.5, loc='upper right')
+    a2.set_title('phase space: ellipses of constant energy', fontsize=9); a2.set_ylim(-0.55, 0.75)
+    a3.add_patch(Circle((0, 0), 1, fill=False, color=GREY, lw=1))
+    ph = 0.9
+    a3.plot([0, np.cos(ph)], [0, np.sin(ph)], color=INK, lw=1)
+    a3.plot(np.cos(ph), np.sin(ph), 'o', color=RED, ms=8)
+    a3.plot([np.cos(ph), np.cos(ph)], [np.sin(ph), -1.35], color=RED, ls=':', lw=1)
+    a3.plot(np.cos(ph), -1.35, 's', color=BLUE, ms=8)
+    a3.plot([-1, 1], [-1.35, -1.35], color=BLUE, lw=1)
+    a3.text(np.cos(ph) + 0.08, np.sin(ph), 'uniform circular\nmotion', fontsize=7)
+    a3.text(-1.0, -1.6, 'its shadow: x = r cos ωt', fontsize=7, color=BLUE)
+    a3.set_aspect('equal'); a3.set_xlim(-1.3, 1.7); a3.set_ylim(-1.8, 1.3); a3.axis('off')
+    a3.set_title('SHM = projection of a circle', fontsize=9)
+    f.tight_layout()
+    save('SHM-1-kinematics')
+
+
+@fig('SHM-2-pendulum')
+def shm_pendulum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    from scipy.special import ellipk
+    th0 = np.radians(np.linspace(0.5, 170, 300))
+    exact = 2 / np.pi * ellipk(np.sin(th0 / 2) ** 2)
+    a1.plot(np.degrees(th0), exact, color=BLUE, lw=2, label='exact: (2/π) K(sin²(θ₀/2))')
+    a1.plot(np.degrees(th0), 1 + th0 ** 2 / 16, color=ORANGE, ls='--', lw=1.5, label='1 + θ₀²/16')
+    a1.axhline(1, color=GREY, lw=1, ls=':', label='SHM (isochronous)')
+    a1.plot(20, 1 + np.radians(20) ** 2 / 16, 'o', color=RED); a1.text(24, 1.03, '20°: +0.76 %', fontsize=7, color=RED)
+    a1.set_xlabel('amplitude θ₀ (degrees)'); a1.set_ylabel('T / T₀'); a1.legend(fontsize=7)
+    a1.set_ylim(0.95, 2.2); a1.set_title('the pendulum is isochronous only for small swings', fontsize=9)
+    t = np.linspace(0, 2, 400); w = 2 * np.pi
+    a2.plot(t, np.sin(w * t) ** 2, color=GREEN, lw=2, label='kinetic K / E')
+    a2.plot(t, np.cos(w * t) ** 2, color=BLUE, lw=2, label='potential U / E')
+    a2.plot(t, np.ones_like(t), color=INK, lw=1, ls='--', label='K + U')
+    a2.set_xlabel('t / T'); a2.set_ylim(-0.05, 1.25); a2.legend(fontsize=7, loc='upper right', ncol=3)
+    a2.set_title('energy sloshes at twice the frequency', fontsize=9)
+    f.tight_layout()
+    save('SHM-2-pendulum')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
