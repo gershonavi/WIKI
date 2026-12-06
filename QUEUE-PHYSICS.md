@@ -300,7 +300,7 @@
 - [x] Radio frequency
 - [=] Radioactive decay — מכוסה ב[[רדיואקטיביות]]
 - [x] Radioactive source
-- [ ] Rapidity
+- [x] Rapidity
 - [ ] Ray (optics)
 - [ ] Rayleigh problem
 - [ ] Reaction (physics)

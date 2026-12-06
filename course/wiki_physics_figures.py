@@ -18577,6 +18577,39 @@ def rsr_decay():
     save('RSR-1-decay')
 
 
+
+@fig('RPD-1-hyperbola')
+def rpd_hyperbola():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.2))
+    w = np.linspace(-1.6, 1.6, 300)
+    a1.plot(np.sinh(w), np.cosh(w), color=BLUE, lw=2, label='unit hyperbola (ct)² − x² = 1')
+    a1.plot(np.cosh(w), np.sinh(w), color=GREEN, lw=1.5, ls='--', label='x² − (ct)² = 1')
+    a1.plot([-2.5, 2.5], [-2.5, 2.5], color=GREY, lw=0.8); a1.plot([-2.5, 2.5], [2.5, -2.5], color=GREY, lw=0.8)
+    w0 = 0.7
+    a1.annotate('', (np.sinh(w0), np.cosh(w0)), (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.annotate('', (np.cosh(w0), np.sinh(w0)), (0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.text(np.sinh(w0) + 0.05, np.cosh(w0) + 0.08, "ct′ axis: (sinh w, cosh w)", fontsize=8, color=RED)
+    a1.text(np.cosh(w0) + 0.05, np.sinh(w0) - 0.25, "x′ axis", fontsize=8, color=RED)
+    ww = np.linspace(0, w0, 50)
+    a1.fill(np.r_[0, np.sinh(ww), 0], np.r_[0, np.cosh(ww), 0], color=ORANGE, alpha=0.3)
+    a1.text(0.1, 0.55, 'area = w/2', fontsize=8, color=ORANGE)
+    a1.set_xlim(-2.2, 2.6); a1.set_ylim(-0.5, 2.6); a1.set_aspect('equal')
+    a1.set_xlabel('x'); a1.set_ylabel('ct'); a1.legend(fontsize=7, loc='lower right')
+    a1.set_title('rapidity w = hyperbolic angle (w = 0.7: v = 0.60c)', fontsize=9)
+    w = np.linspace(0, 3, 300)
+    a2.plot(w, np.tanh(w), color=BLUE, lw=2, label='β = v/c = tanh w')
+    a2.plot(w, w, color=GREY, ls=':', label='Newtonian: β = w')
+    a2.plot(w, np.cosh(w) / 5, color=RED, lw=2, label='γ = cosh w (÷5)')
+    a2.axhline(1, color=INK, lw=0.8, ls='--')
+    a2.plot([np.arctanh(0.5), 2 * np.arctanh(0.5)], [0.5, 0.8], 'o', color=GREEN)
+    a2.annotate('0.5c ⊕ 0.5c = 0.8c\n(w: 0.549 + 0.549 = 1.099)', (2 * np.arctanh(0.5), 0.8), (1.35, 0.35), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=GREEN))
+    a2.set_xlabel('rapidity w'); a2.set_ylim(0, 2.1); a2.legend(fontsize=8, loc='upper left')
+    a2.set_title('velocities saturate, rapidities add', fontsize=9)
+    f.tight_layout()
+    save('RPD-1-hyperbola')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
