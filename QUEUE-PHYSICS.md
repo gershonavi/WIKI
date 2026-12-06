@@ -393,11 +393,11 @@
 - [x] Variational method (quantum mechanics)
 - [x] Variational principle
 - [x] Vector (mathematics and physics)
-- [ ] Vertical pressure variation
-- [ ] Virtual image
-- [ ] Virtual state
-- [ ] Wheeler–Feynman absorber theory
-- [ ] Wien approximation
+- [x] Vertical pressure variation
+- [x] Virtual image
+- [x] Virtual state
+- [x] Wheeler–Feynman absorber theory
+- [x] Wien approximation
 - [ ] Wittenberg interpretation of Copernicus
 - [ ] Women in physics
 - [ ] Wu experiment

@@ -24785,6 +24785,70 @@ def wit_scale():
     f.tight_layout()
     save('WIT-3-scale')
 
+# ===================================================================== Women in physics (נשים בפיזיקה)
+@fig('WIP-1-stats')
+def wip_stats():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    a1.plot([1966, 2010, 2020], [2, 20, 21], 'o', color=BLUE, ms=8, label='PhDs (US)')
+    a1.plot([2000, 2015, 2020], [23, 19, 25], 's', color=RED, ms=8, label="bachelor's (US; 2000 ≈ earlier peak)")
+    a1.set_xlabel('year'); a1.set_ylabel('share earned by women (%)'); a1.set_ylim(0, 30)
+    a1.set_title('women in US physics degrees (APS data points)', fontsize=10); a1.legend(fontsize=8)
+    names = ['M. Curie', 'M. Goeppert Mayer', 'D. Strickland', 'A. Ghez', "A. L'Huillier"]
+    yrs = [1903, 1963, 2018, 2020, 2023]
+    share = [0.25, 0.25, 0.25, 0.25, 1 / 3]
+    a2.scatter(yrs, share, s=80, color=ORANGE, zorder=3)
+    for n, y, s in zip(names, yrs, share):
+        a2.annotate(n, (y, s), (y - 8 if y > 2000 else y + 2, s + (0.03 if n != 'A. Ghez' else -0.04)), fontsize=8)
+    a2.set_ylim(0, 0.5); a2.set_xlim(1895, 2035)
+    a2.set_xlabel('year of the Nobel Prize in Physics'); a2.set_ylabel('share of the prize')
+    a2.set_title('the five women physics laureates (to 2023)', fontsize=10)
+    f.tight_layout()
+    save('WIP-1-stats')
+
+
+@fig('WIP-2-nuclear')
+def wip_nuclear():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    N = np.arange(7)
+    ho = np.cumsum((N + 1) * (N + 2))
+    so = [2, 8, 20, 28, 50, 82, 126]
+    a1.step(range(1, 8), ho, where='mid', color=GREY, lw=2, label='harmonic oscillator: 2, 8, 20, 40, 70, 112, 168')
+    a1.step(range(1, 8), so, where='mid', color=RED, lw=2, label='with spin–orbit: 2, 8, 20, 28, 50, 82, 126')
+    for i, m in enumerate(so):
+        a1.text(i + 1.1, m + 3, str(m), color=RED, fontsize=8)
+    a1.set_xlabel('shell closure number'); a1.set_ylabel('number of nucleons when the shell is full')
+    a1.set_title('Goeppert Mayer (1949): the magic numbers', fontsize=10); a1.legend(fontsize=7.5, loc='upper left')
+    d = np.linspace(8, 40, 200)
+    a2.plot(d, 1.44 * 46 * 46 / d, color=BLUE, lw=2, label='Coulomb energy of two Z = 46 fragments')
+    a2.axvline(2 * 1.2 * 118 ** (1 / 3), color=GREY, ls=':'); a2.text(12.1, 300, 'touching: 11.8 fm', fontsize=8)
+    a2.axhline(200, color=RED, ls='--', label='Meitner–Frisch estimate ≈ 200 MeV')
+    a2.plot([11.77], [258.8], 'o', color=INK)
+    a2.set_xlabel('distance between fragment centres (fm)'); a2.set_ylabel('energy (MeV)')
+    a2.set_title('Meitner & Frisch (1939): the energy of fission', fontsize=10); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('WIP-2-nuclear')
+
+
+@fig('WIP-3-galaxy')
+def wip_galaxy():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    r = np.linspace(0.5, 50, 300)
+    v_flat = 230 * (1 - np.exp(-r / 3))
+    v_kep = np.where(r < 10, 230 * (1 - np.exp(-r / 3)), 230 * (1 - np.exp(-10 / 3)) * np.sqrt(10 / r))
+    a1.plot(r, v_flat, color=BLUE, lw=2, label='observed: flat (Rubin & Ford, 1970s)')
+    a1.plot(r, v_kep, color=GREY, ls='--', lw=1.5, label='expected from visible mass: ∝ r^-½')
+    a1.set_xlabel('distance from the galactic centre (kpc)'); a1.set_ylabel('rotation speed (km/s)')
+    a1.text(22, 165, 'M(<50 kpc) = v²r/G\n= 6.1×10¹¹ M☉ at 230 km/s', fontsize=8)
+    a1.set_title('Vera Rubin: rotation curves', fontsize=10); a1.legend(fontsize=7.5, loc='lower right')
+    a2.errorbar([0], [0.88], yerr=[0.17], fmt='o', color=INK, capsize=5, label='Do, Hees, Ghez et al. 2019: Υ = 0.88 ± 0.17')
+    a2.axhline(1, color=GREEN, lw=2, label='general relativity: Υ = 1')
+    a2.axhline(0, color=RED, lw=2, ls='--', label='Newtonian gravity: Υ = 0')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(-0.2, 1.4)
+    a2.set_ylabel('relativistic-redshift parameter Υ')
+    a2.set_title('Andrea Ghez: star S0-2 at pericentre (2018)', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('WIP-3-galaxy')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
