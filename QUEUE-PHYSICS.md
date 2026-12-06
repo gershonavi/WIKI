@@ -383,7 +383,7 @@
 - [x] Tunable metamaterial
 - [=] Turbulence — מכוסה בוויקיפדיה העברית: זרימה טורבולנטית
 - [x] Type Ia supernova
-- [ ] Type-II superconductor
+- [x] Type-II superconductor
 - [x] Ultraviolet catastrophe
 - [x] Unitary transformation (quantum mechanics)
 - [ ] Vacuum energy

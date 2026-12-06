@@ -23897,6 +23897,111 @@ def vap_trouton():
     save('VAP-3-trouton')
 
 
+@fig('VEN-1-casimir')
+def ven_casimir():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    hb, c = 1.054571817e-34, 299792458.0
+    d = np.logspace(-8, -5, 300)
+    P = np.pi ** 2 * hb * c / (240 * d ** 4)
+    a1.loglog(d * 1e9, P, color=BLUE, lw=2, label='π²ħc/(240 d⁴)')
+    a1.loglog(d * 1e9, P / 2, color=GREY, lw=1.2, ls='--', label='scalar field (one polarization)')
+    dd = np.logspace(np.log10(0.5e-6), np.log10(3e-6), 50)
+    a1.loglog(dd * 1e9, 1.22e-27 / dd ** 4, color=RED, lw=7, alpha=0.35, solid_capstyle='butt',
+              label='Bressi et al. 2002 (0.5–3 μm): k = 1.22 ± 0.18 × 10⁻²⁷ N m²')
+    a1.axhline(101325, color=ORANGE, lw=1, ls=':'); a1.text(12, 1.4e5, '1 atm', fontsize=8, color=ORANGE)
+    a1.set_xlabel('plate separation d (nm)'); a1.set_ylabel('attractive pressure (Pa)')
+    a1.legend(fontsize=7, loc='lower left'); a1.set_title('Casimir pressure between parallel plates', fontsize=9)
+    names = ['Planck-scale\ncut-off', 'electroweak\n(246 GeV)', 'QCD\n(0.2 GeV)', 'observed\n(dark energy)']
+    vals = [4.6e113, 7.6e46, 3.3e34, 5.3e-10]
+    a2.bar(range(4), np.log10(vals), color=[RED, ORANGE, GREEN, BLUE], width=0.6)
+    for i, v in enumerate(vals):
+        a2.text(i, np.log10(v) + (3 if v > 1 else -12), '10^%d' % round(np.log10(v)), ha='center', fontsize=8)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.set_xticks(range(4)); a2.set_xticklabels(names, fontsize=8)
+    a2.set_ylabel('log₁₀ (vacuum energy density, J/m³)'); a2.set_ylim(-25, 125)
+    a2.set_title('the cosmological constant problem: 123 orders of magnitude', fontsize=9)
+    f.tight_layout()
+    save('VEN-1-casimir')
+
+# ===================================================================== Variational method (QM) (שיטת הווריאציה (מכניקת הקוונטים))
+@fig('VMQ-1-energy')
+def vmq_energy():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    al = np.linspace(0.02, 1.5, 400)
+    E = 1.5 * al - 2 * np.sqrt(2 * al / np.pi)
+    a1.plot(al, E, color=BLUE, lw=2, label='Gaussian trial e^(−αr²): E(α) = 3α/2 − 2√(2α/π)')
+    a1.axhline(-0.5, color=RED, ls='--', label='exact: −1/2 hartree')
+    am = 8 / (9 * np.pi)
+    a1.plot([am], [-4 / (3 * np.pi)], 'o', color=INK)
+    a1.annotate('α = 8/9π: E = −0.4244\n(15 % above exact)', (am, -4 / (3 * np.pi)), (0.55, -0.3), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_ylim(-0.55, 0.3); a1.set_xlabel('variational parameter α (1/a₀²)'); a1.set_ylabel('energy (hartree)')
+    a1.set_title('hydrogen: every α gives an upper bound', fontsize=10); a1.legend(fontsize=7.5, loc='upper right')
+    Z = np.linspace(1.2, 2.3, 300)
+    a2.plot(Z, Z ** 2 - 27 * Z / 8, color=BLUE, lw=2, label='E(Z) = Z² − 27Z/8 (two 1s orbitals with charge Z)')
+    a2.axhline(-2.90372, color=RED, ls='--', label='exact non-relativistic: −2.90372')
+    a2.plot([27 / 16], [-(27 / 16) ** 2], 'o', color=INK)
+    a2.annotate('Z = 27/16: −2.8477', (27 / 16, -(27 / 16) ** 2), (1.75, -2.6), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.plot([2], [-2.75], 's', color=ORANGE); a2.annotate('Z = 2 (no screening): −2.75', (2, -2.75), (1.85, -2.45), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('effective nuclear charge Z'); a2.set_ylabel('energy (hartree)')
+    a2.set_title('helium: screening lowers the bound', fontsize=10); a2.legend(fontsize=7.5, loc='upper left'); a2.set_ylim(-3.0, -2.0)
+    f.tight_layout()
+    save('VMQ-1-energy')
+
+
+@fig('VMQ-2-ritz')
+def vmq_ritz():
+    import scipy.linalg as sl
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    x = np.linspace(0, 1, 300)
+    a1.plot(x, np.sqrt(2) * np.sin(np.pi * x), color=RED, lw=2, label='exact: √2 sin πx, E = π² = 9.8696')
+    a1.plot(x, np.sqrt(30) * x * (1 - x), color=BLUE, lw=2, ls='--', label='trial √30·x(1−x): E = 10')
+    a1.set_xlabel('x / L'); a1.set_ylabel('ψ'); a1.set_title('particle in a box (ħ²/2m = L = 1)', fontsize=10); a1.legend(fontsize=8, loc='lower center')
+    from numpy.polynomial import polynomial as P
+    def mats(N):
+        H = np.zeros((N, N)); S = np.zeros((N, N))
+        polys = [P.polymul([0, 1, -1], [0] * k + [1]) for k in range(N)]
+        for i in range(N):
+            for j in range(N):
+                pij = P.polymul(polys[i], polys[j]); S[i, j] = P.polyval(1, P.polyint(pij))
+                dij = P.polymul(P.polyder(polys[i]), P.polyder(polys[j])); H[i, j] = P.polyval(1, P.polyint(dij))
+        return sl.eigh(H, S, eigvals_only=True)
+    Ns = range(1, 9)
+    ev = [mats(N) for N in Ns]
+    for n, col in [(0, BLUE), (1, GREEN), (2, RED)]:
+        xs = [N for N in Ns if len(ev[N - 1]) > n]
+        a2.semilogy(xs, [max(ev[N - 1][n] / ((n + 1) * np.pi) ** 2 - 1, 1e-11) for N in xs], 'o-', color=col, label='level %d' % (n + 1))
+    a2.set_xlabel('number of basis functions x^k · x(1−x)'); a2.set_ylabel('relative error E_Ritz / E_exact − 1')
+    a2.set_title('Rayleigh–Ritz: every level converges from above', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('VMQ-2-ritz')
+
+
+@fig('VMQ-3-ladder')
+def vmq_ladder():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    Eh = 27.211386245988
+    names = ['no e–e repulsion\n(not a bound)', 'Z = 2\nproduct', 'Z = 27/16', 'Hylleraas 1929', 'experiment\n−(I₁ + I₂)']
+    vals = [-4 * Eh, -2.75 * Eh, -(27 / 16) ** 2 * Eh, -2.90363 * Eh, -79.005147]
+    cols = [GREY, ORANGE, BLUE, GREEN, RED]
+    a1.barh(range(5), vals, color=cols, height=0.6)
+    for i, v in enumerate(vals):
+        a1.text(v / 2, i, '%.2f eV' % v, va='center', ha='center', fontsize=8, color='white')
+    a1.set_yticks(range(5)); a1.set_yticklabels(names, fontsize=8); a1.set_xlim(-115, 0)
+    a1.set_xlabel('helium ground-state energy (eV)'); a1.set_title('helium: better trial functions, lower bounds', fontsize=10)
+    labs = ['non-relativistic\n(variational)', '+ relativistic', '+ QED α³', '+ higher orders']
+    D = [36118.79774610, 36118.79774610 - 0.5312156, 36118.79774610 - 0.5312156 - 0.19491043, 36118.069632]
+    D = [d - 36118 for d in D]
+    a2.plot(range(4), D, 'o-', color=BLUE, lw=1.5)
+    a2.errorbar([3.15], [0.06962], yerr=[0.00037], fmt='s', color=RED, capsize=4, label='experiment 36 118.069 62(37) cm⁻¹')
+    for i, v in enumerate(D):
+        a2.text(i, v + 0.04, '%.4f' % (v + 36118), ha='center', fontsize=8)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labs, fontsize=8)
+    a2.set_ylabel('D₀ − 36 118 (cm⁻¹)'); a2.set_ylim(-0.05, 0.9)
+    a2.set_title('H₂: variational theory vs experiment', fontsize=10); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('VMQ-3-ladder')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
