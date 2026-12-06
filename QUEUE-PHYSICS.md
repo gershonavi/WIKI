@@ -264,7 +264,7 @@
 - [x] Particle number
 - [x] Particle statistics
 - [x] Parton (particle physics)
-- [ ] Penrose diagram
+- [x] Penrose diagram
 - [ ] Penrose–Hawking singularity theorems
 - [ ] Perfect gas
 - [ ] Phase (matter)
