@@ -53,13 +53,13 @@ theorem mass_defect_value : massDefect = 0.002388170085 := by unfold massDefect;
 
 /-- Binding energy of the deuteron from γ-ray spectroscopy of n + p → d + γ (Kessler et al. 1999), MeV. -/
 axiom B_d : ℝ
-axiom B_d_measured : (pm 2.2245661 0.000001).mem B_d
+axiom B_d_measured : (pm 2.22456614 0.00000041).mem B_d
 
-theorem mc2_within_error_bar : (pm 2.2245661 0.000001).mem (massDefect * 931.49410242) := by
+theorem mc2_within_error_bar : (pm 2.22456614 0.00000041).mem (massDefect * 931.49410242) := by
   unfold massDefect; constructor <;> norm_num
 
 /-- Newtonian mass conservation (no mass defect) is excluded. -/
-theorem mass_conservation_excluded : ¬ (pm 2.2245661 0.000001).mem 0 := by
+theorem mass_conservation_excluded : ¬ (pm 2.22456614 0.00000041).mem 0 := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 end WikiPhysics.RelativisticMechanics
