@@ -17986,6 +17986,58 @@ def qva_string():
     save('QVA-2-string')
 
 
+
+@fig('QCX-1-square')
+def qcx_square():
+    f, a = plt.subplots(figsize=(6.4, 5.0))
+    M = [['X⊗I', 'I⊗X', 'X⊗X'], ['I⊗Y', 'Y⊗I', 'Y⊗Y'], ['X⊗Y', 'Y⊗X', 'Z⊗Z']]
+    for i in range(3):
+        for j in range(3):
+            a.add_patch(Rectangle((j, 2 - i), 0.92, 0.92, fc='#eef3fb', ec=BLUE, lw=1.5))
+            a.text(j + 0.46, 2 - i + 0.46, M[i][j], ha='center', va='center', fontsize=15, color=INK)
+    for i in range(3):
+        a.text(3.15, 2 - i + 0.46, '→ +I', va='center', fontsize=13, color=GREEN)
+    for j, (t, col) in enumerate([('+I', GREEN), ('+I', GREEN), ('−I', RED)]):
+        a.text(j + 0.46, -0.3, '↓ ' + t, ha='center', fontsize=13, color=col)
+    a.text(1.5, 3.25, 'each row and column: three commuting observables (eigenvalues ±1)', ha='center', fontsize=9)
+    a.text(1.5, -0.85, 'rows: product of all nine values = +1;  columns: product = −1  →  no ±1 assignment exists', ha='center', fontsize=8.5, color=RED)
+    a.set_xlim(-0.3, 4.1); a.set_ylim(-1.05, 3.45); a.set_aspect('equal'); a.axis('off')
+    f.tight_layout()
+    save('QCX-1-square')
+
+
+@fig('QCX-2-kcbs')
+def qcx_kcbs():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 4.0))
+    phi = 4 * np.pi * np.arange(5) / 5
+    pts = np.c_[np.cos(phi + np.pi / 2), np.sin(phi + np.pi / 2)]
+    for k in range(5):
+        p, q = pts[k], pts[(k + 1) % 5]
+        a1.plot([p[0], q[0]], [p[1], q[1]], color=GREY, lw=1.2)
+    for k in range(5):
+        a1.annotate('', pts[k], (0, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+        a1.text(1.15 * pts[k][0], 1.15 * pts[k][1], f'v{k + 1}', ha='center', va='center', fontsize=10)
+    a1.plot([0], [0], 'o', color=RED, ms=9)
+    a1.text(0.08, -0.15, 'ψ (out of the page)', color=RED, fontsize=8)
+    a1.set_title('KCBS: 5 vectors on a cone around ψ, top view\nconsecutive vectors (grey links) are orthogonal', fontsize=9)
+    a1.set_xlim(-1.4, 1.4); a1.set_ylim(-1.35, 1.4); a1.set_aspect('equal'); a1.axis('off')
+    cats = ['KCBS\n(Σ probabilities)', 'CHSH\n(|S|)', 'Mermin–Peres\n(χ)']
+    cl = [2, 2, 4]; qm = [np.sqrt(5), 2 * np.sqrt(2), 6]; mx = [2.5, 4, 6]
+    x = np.arange(3); w = 0.26
+    a2.bar(x - w, np.array(cl) / np.array(mx), w, color=GREY, label='noncontextual bound')
+    a2.bar(x, np.array(qm) / np.array(mx), w, color=BLUE, label='quantum maximum')
+    a2.bar(x + w, np.ones(3), w, color=ORANGE, alpha=0.5, label='algebraic maximum')
+    a2.errorbar([2 + 0.0], [5.46 / 6], yerr=[0.04 / 6], fmt='o', color=RED, capsize=4, label='ions 2009: 5.46 ± 0.04')
+    for xi, c_, q_ in zip(x, cl, qm):
+        a2.text(xi - w, c_ / mx[list(x).index(xi)] + 0.02, f'{c_:g}', ha='center', fontsize=8)
+        a2.text(xi, q_ / mx[list(x).index(xi)] + 0.02, f'{q_:.3g}', ha='center', fontsize=8)
+    a2.set_xticks(x); a2.set_xticklabels(cats, fontsize=8.5); a2.set_ylim(0, 1.25)
+    a2.set_ylabel('fraction of algebraic maximum'); a2.legend(fontsize=7.5, loc='upper left', ncol=2)
+    a2.set_title('classical vs. quantum in three contextuality tests', fontsize=9)
+    f.tight_layout()
+    save('QCX-2-kcbs')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

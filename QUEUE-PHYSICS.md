@@ -286,7 +286,7 @@
 - [x] Pulsed laser
 - [x] QCD matter
 - [x] QCD vacuum
-- [ ] Quantum contextuality
+- [x] Quantum contextuality
 - [ ] Quantum fluctuation
 - [ ] Quantum hydrodynamics
 - [ ] Quantum indeterminacy
