@@ -277,6 +277,7 @@ import WikiPhysics.SuperconductingMagnet
 import WikiPhysics.SuperfluidHelium4
 import WikiPhysics.SuperheatedSteam
 import WikiPhysics.Superheating
+import WikiPhysics.SymmetryQM
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
