@@ -29,12 +29,12 @@ theorem haldane_copies (g ħ q : ℝ) (hq : q ≠ 0) :
   · ring
   · first | (field_simp; ring) | field_simp
 
-theorem edge_velocity : (5.54e5 : ℝ) < 3.65e-10 / 6.582119569e-16 ∧ 3.65e-10 / 6.582119569e-16 < 5.55e5 := by
+theorem edge_velocity : (5.54e5 : ℝ) < 3.65e-10 / 6.582119569e-16 ∧ (3.65e-10 : ℝ) / 6.582119569e-16 < 5.55e5 := by
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num
   · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
-theorem gap_kelvin : (232 : ℝ) < 0.020 / 8.617333262e-5 ∧ 0.020 / 8.617333262e-5 < 233 := by
+theorem gap_kelvin : (232 : ℝ) < 0.020 / 8.617333262e-5 ∧ (0.020 : ℝ) / 8.617333262e-5 < 233 := by
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num
   · rw [div_lt_iff₀ (by norm_num)]; norm_num
