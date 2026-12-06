@@ -45,7 +45,9 @@ theorem repetition_code_helps (p : ℝ) (h0 : 0 < p) (h1 : p < 1 / 2) : 3 * p ^ 
 theorem repetition_code_1pct : 3 * (0.01 : ℝ) ^ 2 - 2 * 0.01 ^ 3 = 2.98e-4 := by norm_num
 
 theorem shor_15 : 7 ^ 4 % 15 = 1 ∧ 7 ^ 2 % 15 ≠ 1 ∧ Nat.gcd (7 ^ 2 - 1) 15 = 3 ∧ Nat.gcd (7 ^ 2 + 1) 15 = 5 := by
-  decide
+  refine ⟨by norm_num, by norm_num, ?_, ?_⟩
+  · show Nat.gcd 48 15 = 3; first | rfl | norm_num | decide
+  · show Nat.gcd 50 15 = 5; first | rfl | norm_num | decide
 
 theorem grover_N4 : Real.sin (3 * (Real.pi / 6)) ^ 2 = 1 := by
   have : 3 * (Real.pi / 6) = Real.pi / 2 := by ring
