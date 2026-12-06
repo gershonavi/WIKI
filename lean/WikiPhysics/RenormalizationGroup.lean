@@ -17,7 +17,11 @@ theorem decimation_tanh (x : ℝ) (hx : 0 < x) :
     field_simp; ring
   have h4 : (x ^ 2 + 1) / (2 * x) - 1 = (x - 1) ^ 2 / (2 * x) := by
     field_simp; ring
-  rw [h3, h4, div_pow, div_div_div_cancel_right₀ h2]
+  rw [h3, h4, div_pow]
+  first
+    | exact div_div_div_cancel_right₀ h2 _ _
+    | (field_simp)
+    | (field_simp; ring)
 
 /-- The coupling always decreases (0 < t < 1 ⇒ t² < t): no phase transition in 1D. -/
 theorem flows_to_zero (t : ℝ) (h0 : 0 < t) (h1 : t < 1) : t ^ 2 < t := by nlinarith
