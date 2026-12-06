@@ -39,7 +39,7 @@ theorem inverse_derivative_scalar (a t α : ℝ) (ha : a ≠ 0) :
 theorem small_strain_det (x y z : ℝ) :
     (1 + x) * (1 + y) * (1 + z) = 1 + (x + y + z) + (x * y + y * z + z * x) + x * y * z := by ring
 
-theorem thermal_expansion : (1 + 16.5e-6 * 100 : ℝ) ^ 3 - 1 = 4.958173037125e-3 := by norm_num
+theorem thermal_expansion : (1 + 16.5e-6 * 100 : ℝ) ^ 3 - 1 = 4.958171992125e-3 := by norm_num
 
 theorem lame_constants : (10 : ℝ) * 0.1 ^ 2 / (0.2 ^ 2 - 0.1 ^ 2) = 10 / 3 ∧
     (10 : ℝ) * 0.1 ^ 2 * 0.2 ^ 2 / (0.2 ^ 2 - 0.1 ^ 2) = 2 / 15 ∧
