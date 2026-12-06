@@ -16626,6 +16626,88 @@ def prt_qcd():
     save('PRT-3-qcd')
 
 
+
+@fig('PEN-1-minkowski')
+def pen_mink():
+    f, ax = plt.subplots(figsize=(4.6, 5.6))
+    def tp(t, r):
+        U = np.arctan(t - r); V = np.arctan(t + r)
+        return V - U, V + U
+    r = np.linspace(0, 60, 2000)
+    for t0 in (-10, -3, -1, 0, 1, 3, 10):
+        R, T = tp(t0 + 0 * r, r); ax.plot(R, T, color=BLUE, lw=0.9)
+    t = np.linspace(-60, 60, 3000)
+    for r0 in (0.5, 1, 2, 5, 20):
+        R, T = tp(t, r0 + 0 * t); ax.plot(R, T, color=RED, lw=0.9)
+    ax.plot([0, np.pi, 0], [-np.pi, 0, np.pi], color=INK, lw=2); ax.plot([0, 0], [-np.pi, np.pi], color=GREY, lw=1, ls=':')
+    ax.text(0.05, np.pi + 0.12, r'$i^+$', fontsize=11); ax.text(0.05, -np.pi - 0.3, r'$i^-$', fontsize=11)
+    ax.text(np.pi + 0.08, 0, r'$i^0$', fontsize=11, va='center')
+    ax.text(1.75, 1.6, r'$\mathscr{I}^+$', fontsize=12); ax.text(1.75, -1.75, r'$\mathscr{I}^-$', fontsize=12)
+    ax.text(-0.45, 0, 'r = 0', rotation=90, fontsize=8, va='center')
+    ax.plot([0, np.pi / 2], [0, np.pi / 2], color=ORANGE, lw=2); ax.text(0.5, 0.75, 'light ray', color=ORANGE, fontsize=8, rotation=45)
+    ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Minkowski space: blue t = const, red r = const', fontsize=9)
+    f.tight_layout()
+    save('PEN-1-minkowski')
+
+
+@fig('PEN-2-schwarzschild')
+def pen_schw():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 4.2))
+    a = np.pi / 2
+    a1.plot([-2 * a, 0, 2 * a], [0, 2 * a, 0], color=INK, lw=0)
+    a1.plot([0, a, 2 * a, a, 0], [0, a, 0, -a, 0], color=INK, lw=2)
+    a1.plot([0, -a, -2 * a, -a, 0], [0, a, 0, -a, 0], color=INK, lw=2)
+    xs = np.linspace(-a, a, 200)
+    a1.plot(xs, a + 0.05 * np.sin(40 * xs), color=RED, lw=2); a1.plot(xs, -a + 0.05 * np.sin(40 * xs), color=RED, lw=2)
+    a1.plot([-a, a], [-a, a], color=ORANGE, lw=1.5, ls='--'); a1.plot([-a, a], [a, -a], color=ORANGE, lw=1.5, ls='--')
+    a1.text(1.0, 0, 'I\nour universe', ha='center', va='center', fontsize=8)
+    a1.text(-1.0, 0, 'III\nother\nexterior', ha='center', va='center', fontsize=8)
+    a1.text(0, 0.95, 'II  black hole', ha='center', fontsize=8); a1.text(0, -1.05, 'IV  white hole', ha='center', fontsize=8)
+    a1.text(0, a + 0.15, 'singularity r = 0', ha='center', color=RED, fontsize=8)
+    a1.text(0.62, 0.42, 'horizon', color=ORANGE, fontsize=8, rotation=45)
+    a1.add_patch(FancyArrowPatch((1.2, -0.25), (0.25, 1.45), arrowstyle='-|>', mutation_scale=10, color=GREEN, lw=1.5))
+    a1.text(1.25, -0.4, 'infalling observer', color=GREEN, fontsize=7.5)
+    a1.set_xlim(-3.4, 3.4); a1.set_ylim(-2.0, 2.0); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('maximally extended Schwarzschild (eternal black hole)', fontsize=9)
+    a2.plot([0, 0], [-2, 1], color=GREY, lw=1, ls=':')
+    a2.plot([0, 2, 1], [-2, 0, 1], color=INK, lw=2)
+    xs2 = np.linspace(0, 1, 100); a2.plot(xs2, 1 + 0.04 * np.sin(40 * xs2), color=RED, lw=2)
+    a2.plot([0, 1], [0, 1], color=ORANGE, lw=1.8, ls='--'); a2.text(0.55, 0.38, 'event horizon', color=ORANGE, fontsize=8, rotation=45)
+    ys = np.linspace(-2, 1, 100); xsurf = 0.5 * np.sin(np.pi * (ys + 2) / 3.4)
+    a2.fill_betweenx(ys, 0, xsurf, color='#f3d6b8'); a2.plot(xsurf, ys, color=ORANGE, lw=1)
+    a2.text(0.05, -1.2, 'collapsing\nstar', fontsize=8); a2.text(0.3, 1.1, 'singularity', color=RED, fontsize=8)
+    a2.text(1.55, 0.6, r'$\mathscr{I}^+$', fontsize=11); a2.text(1.05, -1.1, r'$\mathscr{I}^-$', fontsize=11)
+    a2.text(1.02, 1.05, r'$i^+$', fontsize=10); a2.text(2.05, 0, r'$i^0$', fontsize=10)
+    a2.set_xlim(-0.3, 2.4); a2.set_ylim(-2.2, 1.4); a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('a real black hole from stellar collapse', fontsize=9)
+    f.tight_layout()
+    save('PEN-2-schwarzschild')
+
+
+@fig('PEN-3-kruskal')
+def pen_kruskal():
+    f, ax = plt.subplots(figsize=(5.4, 5.0))
+    X = np.linspace(-3, 3, 600)
+    ax.plot(X, X, color=ORANGE, lw=2); ax.plot(X, -X, color=ORANGE, lw=2)
+    ax.plot(X, np.sqrt(X ** 2 + 1), color=RED, lw=2); ax.plot(X, -np.sqrt(X ** 2 + 1), color=RED, lw=2)
+    for rr in (2.2, 3, 5):
+        c = (rr / 2 - 1) * np.exp(rr / 2)
+        Xr = np.linspace(np.sqrt(c), 3, 200); ax.plot(Xr, np.sqrt(Xr ** 2 - c), color=BLUE, lw=0.8); ax.plot(Xr, -np.sqrt(Xr ** 2 - c), color=BLUE, lw=0.8)
+    for rr in (1.0, 1.6):
+        c = (1 - rr / 2) * np.exp(rr / 2)
+        Xr = np.linspace(-3, 3, 400); ax.plot(Xr, np.sqrt(Xr ** 2 + c), color=BLUE, lw=0.8, ls='--')
+    for tt in (-2, -1, 0, 1, 2):
+        Xr = np.linspace(0, 3, 100); ax.plot(Xr, np.tanh(tt / 2) * Xr, color=GREY, lw=0.7)
+    ax.text(1.9, 0.5, 'r = 2.2M, 3M, 5M', color=BLUE, fontsize=8); ax.text(-0.9, 1.6, 'r = 0 (singularity)', color=RED, fontsize=8)
+    ax.text(1.4, 2.6, 'r = 2M, t = +∞', color=ORANGE, fontsize=8); ax.text(2.2, -0.9, 't = const', color=GREY, fontsize=8)
+    ax.set_xlim(-3, 3); ax.set_ylim(-3, 3); ax.set_aspect('equal')
+    ax.set_xlabel('Kruskal X'); ax.set_ylabel('Kruskal T')
+    ax.set_title('Kruskal–Szekeres coordinates: light cones at 45° everywhere', fontsize=9)
+    f.tight_layout()
+    save('PEN-3-kruskal')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

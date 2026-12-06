@@ -191,6 +191,7 @@ import WikiPhysics.ParticleDecay
 import WikiPhysics.ParticleNumber
 import WikiPhysics.ParticleStatistics
 import WikiPhysics.Parton
+import WikiPhysics.PenroseDiagram
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
