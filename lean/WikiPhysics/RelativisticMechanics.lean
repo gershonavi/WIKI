@@ -47,9 +47,9 @@ theorem lhc_field : (8.08 : ℝ) < 6.8e12 / (299792458 * 2804) ∧ 6.8e12 / (299
   constructor <;> norm_num
 
 /-- Deuteron: mass defect (u) times 931.49410242 MeV/u. -/
-def massDefect : ℝ := 1.00727646688 + 1.00866491595 - 2.013553212745
+def massDefect : ℝ := 1.007276466621 + 1.00866491595 - 2.013553212745
 
-theorem mass_defect_value : massDefect = 0.002388170085 := by unfold massDefect; norm_num
+theorem mass_defect_value : massDefect = 0.002388169826 := by unfold massDefect; norm_num
 
 /-- Binding energy of the deuteron from γ-ray spectroscopy of n + p → d + γ (Kessler et al. 1999), MeV. -/
 axiom B_d : ℝ
