@@ -269,7 +269,7 @@
 - [x] Perfect gas
 - [x] Phase (matter)
 - [x] Phases of ice
-- [ ] Photon gas
+- [x] Photon gas
 - [ ] Physics beyond the Standard Model
 - [ ] Physics education
 - [ ] Planck postulate

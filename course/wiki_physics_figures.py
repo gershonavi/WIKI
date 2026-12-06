@@ -16975,6 +16975,82 @@ def ice_density():
     save('ICE-3-density')
 
 
+
+@fig('PGA-1-spectrum')
+def pga_spectrum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    h_, k_, c_ = 6.62607015e-34, 1.380649e-23, 299792458.0
+    nu = np.linspace(1e12, 6e14, 600)
+    for T, col in [(3000, RED), (4000, ORANGE), (5000, BLUE)]:
+        u = 8 * np.pi * h_ * nu ** 3 / c_ ** 3 / np.expm1(h_ * nu / (k_ * T))
+        a1.plot(nu / 1e12, u * 1e15, color=col, label=f'T = {T} K')
+        nupk = 2.821 * k_ * T / h_
+        a1.axvline(nupk / 1e12, color=col, ls=':', lw=0.8)
+    a1.set_xlabel('frequency (THz)'); a1.set_ylabel('u(ν, T)  (10⁻¹⁵ J m⁻³ Hz⁻¹)')
+    a1.set_title('Planck spectrum; dotted: peak at hν = 2.821 kT', fontsize=9); a1.legend(fontsize=8)
+    x = np.linspace(1e-3, 14, 600)
+    be = x ** 3 / np.expm1(x); mb = x ** 3 * np.exp(-x); fd = x ** 3 / (np.exp(x) + 1)
+    a2.plot(x, be, color=BLUE, lw=2, label='Bose–Einstein: area π⁴/15 = 6.494')
+    a2.plot(x, mb, color=GREY, ls='--', label='Maxwell–Boltzmann: area 6')
+    a2.plot(x, fd, color=RED, ls='-.', label='Fermi–Dirac: area 7π⁴/120 = 5.682')
+    a2.fill_between(x, be, color=BLUE, alpha=0.12)
+    a2.set_xlabel('x = hν / kT'); a2.set_ylabel('x³ × occupation')
+    a2.set_title('the integrand behind U ∝ T⁴', fontsize=9); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('PGA-1-spectrum')
+
+
+@fig('PGA-2-pressure')
+def pga_pressure():
+    f, ax = plt.subplots(figsize=(7.2, 4.2))
+    T = np.logspace(2, 9, 300)
+    sig = 5.670374e-8; c_ = 299792458.0; k_ = 1.380649e-23
+    prad = 4 * sig / (3 * c_) * T ** 4
+    ax.loglog(T, prad, color=RED, lw=2.5, label='radiation pressure (4σ/3c) T⁴')
+    for n, lab, col in [(2.5e25, 'gas, air density (2.5·10²⁵ m⁻³)', BLUE), (1.0e32, 'gas, solar-core density (≈10³² m⁻³)', GREEN)]:
+        ax.loglog(T, n * k_ * T, color=col, ls='--', label=lab)
+    ax.plot(1.57e7, 4 * sig / (3 * c_) * 1.57e7 ** 4, 'o', color=RED)
+    ax.annotate('Sun’s centre: 1.5·10¹³ Pa\n(gas: ≈2.5·10¹⁶ Pa)', xy=(1.57e7, 1.5e13), xytext=(2e5, 1e5), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.plot(500, 4 * sig / (3 * c_) * 500 ** 4, 'o', color=RED)
+    ax.annotate('oven, 500 K: 1.6·10⁻⁵ Pa', xy=(500, 1.6e-5), xytext=(1.5e3, 1e-8), fontsize=8,
+                arrowprops=dict(arrowstyle='->', color=INK))
+    ax.set_xlabel('temperature (K)'); ax.set_ylabel('pressure (Pa)')
+    ax.set_title('photon-gas pressure grows as T⁴, gas pressure only as T', fontsize=9)
+    ax.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('PGA-2-pressure')
+
+
+@fig('PGA-3-pv')
+def pga_pv():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    V = np.linspace(0.2, 3, 200)
+    for T, col in [(1.0, BLUE), (1.2, ORANGE), (1.4, RED)]:
+        a1.plot(V, np.full_like(V, T ** 4 / 3), color=col, lw=2, label=f'isotherm T = {T}')
+    for S in [0.6, 1.0, 1.6]:
+        Tad = (S / V) ** (1 / 3)
+        a1.plot(V, Tad ** 4 / 3, color=GREY, ls='--', lw=1)
+    a1.plot([], [], color=GREY, ls='--', label='adiabats P V^(4/3) = const')
+    a1.set_ylim(0, 1.6); a1.set_xlabel('volume V (arb.)'); a1.set_ylabel('pressure P (arb.)')
+    a1.set_title('P depends on T only: isotherms are horizontal', fontsize=9); a1.legend(fontsize=7.5)
+    a2.set_xlim(0, 10); a2.set_ylim(0, 6); a2.axis('off')
+    a2.add_patch(Rectangle((0.5, 1.5), 7.0, 3.0, fill=False, lw=2, color=INK))
+    a2.add_patch(Rectangle((0.5, 1.5), 4.0, 3.0, color=ORANGE, alpha=0.25))
+    a2.add_patch(Rectangle((4.5, 1.4), 0.3, 3.2, color=GREY))
+    a2.plot([4.8, 8.6], [3.0, 3.0], color=GREY, lw=4)
+    rng = np.random.default_rng(3)
+    for _ in range(18):
+        x0, y0 = rng.uniform(0.8, 4.2), rng.uniform(1.8, 4.2); ang = rng.uniform(0, 2 * np.pi)
+        a2.add_patch(FancyArrowPatch((x0, y0), (x0 + 0.35 * np.cos(ang), y0 + 0.35 * np.sin(ang)), arrowstyle='->', color=RED, mutation_scale=7))
+    a2.text(2.5, 0.9, 'black walls at T', ha='center', fontsize=8)
+    a2.text(7.0, 0.6, 'piston pulled out slowly:\nW = −P V₀,  Q = U + P V₀ = H', ha='center', fontsize=8)
+    a2.text(2.5, 4.9, 'photon gas: U = a V T⁴', ha='center', fontsize=8)
+    a2.set_title('isothermal creation of a photon gas', fontsize=9)
+    f.tight_layout()
+    save('PGA-3-pv')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
