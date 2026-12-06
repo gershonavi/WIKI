@@ -374,9 +374,9 @@
 - [x] Thomson scattering
 - [x] Thorium-based nuclear power
 - [x] Time derivative
-- [ ] Time in physics
-- [ ] Topological order
-- [ ] Transformation optics
+- [x] Time in physics
+- [x] Topological order
+- [x] Transformation optics
 - [ ] Transport phenomena
 - [ ] Transverse mode
 - [ ] Tsunami warning system

@@ -23076,6 +23076,298 @@ def tdv_growth():
     save('TDV-3-growth')
 
 
+# ===================================================================== Time in physics (זמן בפיזיקה)
+@fig('TIP-1-clocks')
+def tip_clocks():
+    f, ax = plt.subplots(figsize=(8.5, 4.2))
+    pts = [(1656, 1e-4, 'Huygens pendulum'), (1761, 7e-7, 'Harrison H4'), (1927, 1e-7, 'first quartz clock'),
+           (1955, 1e-10, 'Essen–Parry caesium'), (1999, 1e-15, 'NIST-F1 Cs fountain'), (2015, 2e-18, 'Sr lattice clock')]
+    ax.semilogy([p[0] for p in pts], [p[1] for p in pts], 'o-', color=BLUE, lw=1.5)
+    for x, y, lab in pts:
+        ax.text(x + 4, y * 1.8, lab, fontsize=8)
+    ax.axhline(1e-15, color=GREY, ls=':'); ax.text(1650, 1.6e-15, '1 s in 32 million years', fontsize=8, color=GREY)
+    ax.set_xlabel('year'); ax.set_ylabel('fractional frequency uncertainty (order of magnitude)')
+    ax.set_xlim(1640, 2060); ax.set_ylim(1e-19, 1e-2)
+    ax.set_title('how well clocks keep time (approximate orders of magnitude)', fontsize=10)
+    f.tight_layout()
+    save('TIP-1-clocks')
+
+
+@fig('TIP-2-dilation')
+def tip_dilation():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1, 1.3]})
+    a1.set_aspect('equal'); a1.axis('off')
+    for x0, lab in [(0, 'clock at rest'), (2.2, 'moving clock')]:
+        a1.plot([x0 - 0.3, x0 + 0.3], [0, 0], color=INK, lw=3); a1.plot([x0 - 0.3 + (0.9 if x0 else 0), x0 + 0.3 + (0.9 if x0 else 0)], [2, 2], color=INK, lw=3)
+        a1.text(x0 + (0.45 if x0 else 0), -0.45, lab, ha='center', fontsize=9)
+    arrow(a1, (0, 0.05), (0, 1.95), c=RED); a1.text(0.08, 1.0, 'L = c·τ/2', fontsize=8, color=RED)
+    arrow(a1, (2.2, 0.05), (2.65, 1.95), c=RED); a1.text(2.55, 0.8, 'c·t/2', fontsize=8, color=RED)
+    arrow(a1, (2.2, -0.15), (3.1, -0.15), c=BLUE); a1.text(2.65, -0.75, 'v·t', fontsize=8, color=BLUE, ha='center')
+    a1.set_xlim(-0.6, 3.6); a1.set_ylim(-1, 2.4)
+    a1.set_title('light clock: (ct/2)² = (cτ/2)² + (vt/2)²', fontsize=9.5)
+    om = np.logspace(-6, 0, 400)            # 1 − v/c
+    bb = 1 - om
+    a2.loglog(om, 1 / np.sqrt(1 - bb ** 2), color=BLUE, lw=2, label='γ = 1/√(1 − v²/c²)')
+    a2.errorbar([1 - 0.99941848], [64.419 / 2.1969811], yerr=[0.058 / 2.1969811], fmt='o', color=RED, capsize=4, label='μ⁺ in CERN storage ring (1977): γ = 29.32')
+    a2.plot([1 - 0.99941848], [1], 's', color=GREY, label='no dilation (Newton)')
+    a2.set_xlabel('1 − v/c'); a2.set_ylabel('lifetime / lifetime at rest')
+    a2.legend(fontsize=8, loc='upper right'); a2.set_ylim(0.8, 1000)
+    a2.set_title('time dilation: γ = 29.33 measured to 0.1 %', fontsize=10)
+    f.tight_layout()
+    save('TIP-2-dilation')
+
+
+@fig('TIP-3-gps')
+def tip_gps():
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    GM, c_, RE = 3.986004418e14, 299792458.0, 6.371e6
+    r = np.linspace(6.8e6, 45e6, 300)
+    grav = GM / c_ ** 2 * (1 / RE - 1 / r) * 86400e6
+    vel = -0.5 * GM / r / c_ ** 2 * 86400e6
+    a1.plot(r / 1e3, grav, color=BLUE, lw=2, label='gravity: clock higher up runs faster')
+    a1.plot(r / 1e3, vel, color=RED, lw=2, label='orbital speed: moving clock runs slower')
+    a1.plot(r / 1e3, grav + vel, color=INK, lw=2, label='net')
+    a1.axvline(26560, color=GREY, ls=':'); a1.text(27000, 20, 'GPS: +38.5 μs/day', fontsize=9)
+    a1.axhline(0, color=GREY, lw=0.7)
+    a1.set_xlabel('orbit radius (km)'); a1.set_ylabel('clock gain relative to ground (μs/day)')
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('satellite clocks on circular orbits', fontsize=10)
+    h = 0.6736; H0 = h * 1e5 / 3.0856775814913673e22; Om = 0.3153; Or = 9.0e-5; OL = 1 - Om - Or; Gyr = 3.15576e16
+    aa = np.logspace(-4, 0.3, 200)
+    tt = [quad(lambda x: 1 / (x * H0 * np.sqrt(Om / x ** 3 + Or / x ** 4 + OL)), 1e-10, A)[0] / Gyr for A in aa]
+    a2.plot(tt, aa, color=GREEN, lw=2, label='ΛCDM (Planck 2018)')
+    a2.plot([13.795], [1], 'o', color=RED); a2.text(10.5, 1.15, 'today: 13.8 Gyr', fontsize=9, color=RED)
+    a2.set_xlabel('cosmic time since the Big Bang (Gyr)'); a2.set_ylabel('scale factor a(t)')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('the age of the universe from ∫ da/(aH)', fontsize=10)
+    f.tight_layout()
+    save('TIP-3-gps')
+
+
+# ===================================================================== Topological order (סדר טופולוגי)
+@fig('TOP-1-toric')
+def top_toric():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.6))
+    a1.set_aspect('equal'); a1.axis('off')
+    L = 4
+    for i in range(L + 1):
+        a1.plot([0, L], [i, i], color=GREY, lw=1); a1.plot([i, i], [0, L], color=GREY, lw=1)
+    for i in range(L):
+        for j in range(L + 1):
+            a1.plot(i + 0.5, j, 'o', color=INK, ms=3); a1.plot(j, i + 0.5, 'o', color=INK, ms=3)
+    # vertex star at (1,3)
+    for dx, dy in [(0.5, 0), (-0.5, 0), (0, 0.5), (0, -0.5)]:
+        a1.plot(1 + dx, 3 + dy, 'o', color=RED, ms=7)
+    a1.text(1.15, 3.15, 'A_v = ∏X', color=RED, fontsize=9)
+    # plaquette at (2.5, 2.5)
+    for (x, y) in [(2.5, 2), (2.5, 3), (2, 2.5), (3, 2.5)]:
+        a1.plot(x, y, 's', color=BLUE, ms=7)
+    a1.text(2.25, 2.4, 'B_p\n= ∏Z', color=BLUE, fontsize=8)
+    # e-particle pair created by a Z string
+    a1.plot([0.5, 1.5, 2.5], [1, 1, 1], 's', color=GREEN, ms=7)
+    a1.plot([0, 3], [1, 1], color=GREEN, lw=2.5, alpha=0.5)
+    a1.plot([0, 3], [1, 1], '*', color=ORANGE, ms=14); a1.text(-0.3, 0.55, 'e', color=ORANGE, fontsize=12); a1.text(3.1, 0.55, 'e', color=ORANGE, fontsize=12)
+    a1.text(0.3, -0.5, 'Z-string creates a pair of e anyons at its ends', fontsize=8, color=GREEN)
+    a1.set_xlim(-0.6, L + 0.6); a1.set_ylim(-0.8, L + 0.4)
+    a1.set_title('toric code: qubits on edges, L × L torus', fontsize=10)
+    # torus with two non-contractible loops
+    a2.set_aspect('equal'); a2.axis('off')
+    th = np.linspace(0, 2 * np.pi, 300)
+    a2.plot(2.2 * np.cos(th), 1.1 * np.sin(th), color=INK, lw=2)
+    a2.plot(0.8 * np.cos(th[60:240]), 0.25 * np.sin(th[60:240]) + 0.05, color=INK, lw=1.5)
+    a2.plot(0.7 * np.cos(th[0:150]), -0.2 * np.sin(th[0:150]) + 0.15, color=INK, lw=1.5)
+    a2.plot(1.55 * np.cos(th), 0.65 * np.sin(th) - 0.05, color=RED, lw=2, ls='--')
+    a2.plot(0.35 * np.cos(th) + 1.55, 0.53 * np.sin(th), color=BLUE, lw=2, ls='--')
+    a2.text(-0.4, -0.95, 'loop 1', color=RED, fontsize=9); a2.text(1.95, 0.55, 'loop 2', color=BLUE, fontsize=9)
+    a2.text(0, -1.6, 'logical operators: Z or X strings around\nthe two loops → 2 logical qubits → GSD = 4', ha='center', fontsize=9)
+    a2.set_xlim(-2.6, 2.6); a2.set_ylim(-2.0, 1.5)
+    a2.set_title('ground-state degeneracy = 4 on a torus', fontsize=10)
+    f.tight_layout()
+    save('TOP-1-toric')
+
+
+@fig('TOP-2-entropy')
+def top_entropy():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Lb = np.linspace(0, 20, 50)
+    for g, col, lab in [(0, GREY, 'no topological order: γ = 0'), (np.log(2), BLUE, 'toric code: γ = ln 2'),
+                        (np.log(np.sqrt(3)), GREEN, 'ν = 1/3 Laughlin: γ = ln √3'), (np.log(np.sqrt(1 + ((1 + 5 ** 0.5) / 2) ** 2)), RED, 'Fibonacci: γ = ln √(1+φ²)')]:
+        a1.plot(Lb, 0.35 * Lb - g, color=col, lw=2, label=lab)
+    a1.axhline(0, color=GREY, lw=0.6)
+    a1.set_xlabel('boundary length L of region A'); a1.set_ylabel('entanglement entropy S_A = αL − γ')
+    a1.set_xlim(0, 6); a1.set_ylim(-1, 2.2); a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_title('topological entanglement entropy: the intercept', fontsize=10)
+    names = ['toric code\nD = 2', 'Laughlin 1/3\nD = √3', 'Laughlin 1/5\nD = √5', 'Fibonacci\nD = 1.902', 'Ising\nD = 2']
+    vals = [np.log(2), np.log(3) / 2, np.log(5) / 2, np.log(np.sqrt(1 + ((1 + 5 ** 0.5) / 2) ** 2)), np.log(2)]
+    a2.bar(range(5), vals, color=[BLUE, GREEN, GREEN, RED, ORANGE], alpha=0.85)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.02, '%.3f' % v, ha='center', fontsize=8)
+    a2.set_xticks(range(5)); a2.set_xticklabels(names, fontsize=8)
+    a2.set_ylabel('γ = ln D'); a2.set_title('total quantum dimension D = √(Σ d_a²)', fontsize=10)
+    f.tight_layout()
+    save('TOP-2-entropy')
+
+
+@fig('TOP-3-braiding')
+def top_braiding():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1.4, 1]})
+    B = np.linspace(0, 1, 1200)
+    N = np.floor(B * 4.5 + 0.2)          # number of localized quasiparticles (illustrative)
+    G = np.cos(2 * np.pi * (B * 18 / 3) - N * 2 * np.pi / 3)
+    a1.plot(B, G, color=BLUE, lw=1.2)
+    for k in range(1, 5):
+        Bk = (k - 0.2) / 4.5
+        a1.axvline(Bk, color=RED, ls=':', lw=1)
+    a1.text(0.02, 1.15, 'each jump: one more quasiparticle inside → phase shift 2π/3', fontsize=8, color=RED)
+    a1.set_ylim(-1.3, 1.35); a1.set_xlabel('magnetic field (arb.)'); a1.set_ylabel('δG (normalized)')
+    a1.set_title('Fabry–Pérot interferometer at ν = 1/3 (schematic)', fontsize=10)
+    cands = [('boson /\nfermion', 0.0), ('ν = 1/5\nanyon', 0.2), ('ν = 1/3\nanyon', 1 / 3), ('semion', 0.5)]
+    for i, (lab, v) in enumerate(cands):
+        a2.plot(i, v, 's', color=GREEN if abs(v - 1 / 3) < 1e-9 else GREY, ms=10)
+    a2.axhspan(0.27, 0.35, color=RED, alpha=0.15); a2.axhline(0.31, color=RED, lw=1.5)
+    a2.text(1.0, 0.40, 'measured 2020: 0.31 ± 0.04', fontsize=8, color=RED, ha='center')
+    a2.set_xticks(range(4)); a2.set_xticklabels([c[0] for c in cands], fontsize=8)
+    a2.set_ylabel('braiding phase θ / 2π'); a2.set_ylim(-0.05, 0.6)
+    a2.set_title('anyon braiding phase', fontsize=10)
+    f.tight_layout()
+    save('TOP-3-braiding')
+
+
+# ===================================================================== Transformation optics (אופטיקת טרנספורמציה)
+def _tro_map(x, y, a, b):
+    r = np.hypot(x, y)
+    s = np.where(r < b, (a + r * (b - a) / b) / np.maximum(r, 1e-12), 1.0)
+    return x * s, y * s
+
+
+@fig('TRO-1-cloak')
+def tro_cloak():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.8))
+    a, b = 1.0, 2.2
+    t = np.linspace(-4, 4, 800)
+    for ax, mapped, ttl in [(a1, False, 'virtual space: straight grid, straight rays'), (a2, True, 'physical space: r → a + r(b − a)/b inside r < b')]:
+        for c0 in np.linspace(-4, 4, 17):
+            for (x, y) in [(t, np.full_like(t, c0)), (np.full_like(t, c0), t)]:
+                X, Y = (_tro_map(x, y, a, b) if mapped else (x, y))
+                ax.plot(X, Y, color=GREY, lw=0.5)
+        for y0 in np.linspace(-1.9, 1.9, 9):
+            x, y = t, np.full_like(t, y0)
+            X, Y = (_tro_map(x, y, a, b) if mapped else (x, y))
+            ax.plot(X, Y, color=RED, lw=1.3)
+        th = np.linspace(0, 2 * np.pi, 200)
+        ax.plot(b * np.cos(th), b * np.sin(th), color=BLUE, lw=1.2, ls='--')
+        if mapped:
+            ax.fill(a * np.cos(th), a * np.sin(th), color='#cfd8e3'); ax.text(0, 0, 'hidden\nregion', ha='center', va='center', fontsize=8)
+        ax.set_aspect('equal'); ax.set_xlim(-4, 4); ax.set_ylim(-3.2, 3.2); ax.axis('off')
+        ax.set_title(ttl, fontsize=9.5)
+    f.tight_layout()
+    save('TRO-1-cloak')
+
+
+@fig('TRO-2-params')
+def tro_params():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    a, b = 27.1, 58.9
+    r = np.linspace(a + 0.05, b, 400)
+    a1.semilogy(r, (r - a) / r, color=BLUE, lw=2, label='ε_r = μ_r = (r − a)/r')
+    a1.semilogy(r, r / (r - a), color=RED, lw=2, label='ε_θ = μ_θ = r/(r − a)')
+    a1.semilogy(r, (b / (b - a)) ** 2 * (r - a) / r, color=GREEN, lw=2, label='ε_z = μ_z = [b/(b − a)]² (r − a)/r')
+    a1.set_xlabel('r (mm)'); a1.set_ylabel('relative parameter'); a1.set_ylim(1e-3, 1e3)
+    a1.legend(fontsize=7.5); a1.set_title('ideal cylindrical cloak (a = 27.1, b = 58.9 mm)', fontsize=10)
+    a2.plot(r, ((r - a) / r) ** 2, color=BLUE, lw=2, label='μ_r = [(r − a)/r]²')
+    a2.axhline(1, color=RED, lw=2, label='μ_θ = 1')
+    a2.axhline((b / (b - a)) ** 2, color=GREEN, lw=2, label='ε_z = [b/(b − a)]² = %.3f' % ((b / (b - a)) ** 2))
+    a2.set_xlabel('r (mm)'); a2.set_ylabel('relative parameter'); a2.set_ylim(0, 4)
+    a2.legend(fontsize=8, loc='center right'); a2.set_title('reduced parameters used at 8.5 GHz (2006)', fontsize=10)
+    f.tight_layout()
+    save('TRO-2-params')
+
+
+@fig('TRO-3-grin')
+def tro_grin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    R = 1.0
+    nf = lambda x, y: np.sqrt(np.clip(2 - (x * x + y * y) / R ** 2, 1, 2))
+    def grad(x, y, h=1e-5):
+        return ((nf(x + h, y) - nf(x - h, y)) / (2 * h), (nf(x, y + h) - nf(x, y - h)) / (2 * h))
+    th = np.linspace(0, 2 * np.pi, 200)
+    a1.fill(np.cos(th), np.sin(th), color='#e3ecf7'); a1.plot(np.cos(th), np.sin(th), color=BLUE)
+    for y0 in np.linspace(-0.9, 0.9, 11):
+        x, y = -1.6, y0; px, py = 1.0, 0.0
+        X, Y = [x], [y]; ds = 0.002
+        for _ in range(2200):
+            n = nf(x, y); gx, gy = grad(x, y)
+            x += ds * px / n; y += ds * py / n; px += ds * gx; py += ds * gy
+            X.append(x); Y.append(y)
+            if x > 1.7:
+                break
+        a1.plot(X, Y, color=RED, lw=1)
+    a1.plot([1], [0], 'o', color=INK)
+    a1.set_aspect('equal'); a1.set_xlim(-1.7, 1.8); a1.set_ylim(-1.3, 1.3); a1.axis('off')
+    a1.set_title('Luneburg lens n = √(2 − r²/R²): focus on the rim', fontsize=10)
+    nn = np.linspace(1.0, 2.0, 100)
+    a2.plot(nn, 1 - 1 / nn ** 2, color=BLUE, lw=2, label='Fresnel: f = 1 − 1/n² (relativistic addition)')
+    a2.axhline(1, color=GREY, ls='--', label='full drag: f = 1'); a2.axhline(0, color=GREY, ls=':', label='no drag: f = 0')
+    a2.errorbar([1.333], [0.434], yerr=[0.02], fmt='o', color=RED, capsize=4, label='water, Michelson & Morley 1886: 0.434 ± 0.02')
+    a2.set_xlabel('refractive index n'); a2.set_ylabel('drag coefficient f')
+    a2.legend(fontsize=7.5, loc='center right'); a2.set_ylim(-0.05, 1.1)
+    a2.set_title('moving medium = effective metric (Fizeau drag)', fontsize=10)
+    f.tight_layout()
+    save('TRO-3-grin')
+
+
+@fig('TRP-1-diffusivities')
+def trp_diff():
+    from scipy.special import erfc
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    t = 60.0
+    y = np.linspace(0, 12e-3, 400)
+    for D, col, lab in [(1.004e-6, BLUE, 'momentum, ν = 1.0e-6 m²/s'), (1.43e-7, RED, 'heat, α = 1.4e-7 m²/s'),
+                        (2.3e-9, GREEN, 'dissolved salt, D = 2.3e-9 m²/s')]:
+        a1.plot(y * 1e3, erfc(y / (2 * np.sqrt(D * t))), color=col, lw=2, label=lab)
+    a1.set_xlabel('distance from the wall (mm)'); a1.set_ylabel('normalized velocity / temperature / concentration')
+    a1.legend(fontsize=8); a1.set_title('water, 60 s after the wall starts moving, heats and dissolves', fontsize=9)
+    T = 30.0
+    def ps(Tc):
+        return 611.2 * np.exp(17.62 * Tc / (243.12 + Tc))
+    def rv(p, Tc):
+        return p * 0.018015 / (8.314462618 * (Tc + 273.15))
+    from scipy.optimize import brentq
+    RH = np.linspace(0.05, 1.0, 60)
+    tw = [brentq(lambda Tw: 1.16 * 1006 * 0.8487 ** (2 / 3) * (T - Tw) - 2.43e6 * (rv(ps(Tw), Tw) - rv(r * ps(T), T)), -20, T + 1e-9) for r in RH]
+    a2.plot(RH * 100, tw, color=BLUE, lw=2)
+    a2.plot([30], [17.2], 'o', color=RED); a2.annotate('30 % → 17.2 °C', (30, 17.2), (40, 13), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.axhline(30, color=GREY, ls=':', lw=1)
+    a2.set_xlabel('relative humidity (%)'); a2.set_ylabel('wet-bulb temperature (°C)')
+    a2.set_title('heat–mass analogy: wet bulb in air at 30 °C (Le = 0.85)', fontsize=9)
+    f.tight_layout()
+    save('TRP-1-diffusivities')
+
+
+@fig('TRP-2-plate')
+def trp_plate():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    x = np.linspace(0.01, 0.5, 200); U, nu, k = 2.0, 1.5e-5, 0.0257
+    Re = U * x / nu
+    h = 0.332 * np.sqrt(Re) * 0.71 ** (1 / 3) * k / x
+    a1.plot(x * 100, h, color=RED, lw=2, label='local h (heat)')
+    Da = 2.5e-5
+    hm = 0.332 * np.sqrt(Re) * 0.6 ** (1 / 3) * Da / x
+    a1b = a1.twinx(); a1b.plot(x * 100, hm * 1e3, color=GREEN, lw=2, ls='--'); a1b.set_ylabel('local h_m (mm/s), dashed', color=GREEN)
+    a1.set_xlabel('distance from the leading edge (cm)'); a1.set_ylabel('h (W/m²K)', color=RED)
+    a1.set_title('laminar flat plate, air at 2 m/s: Nu = 0.332 Re^½ Pr^⅓', fontsize=9)
+    names = ['naive\nmean free path', 'Pr = 1\n(Reynolds analogy)', 'Chapman–Enskog\n2.5 φ', 'Guildner 1975\nargon, 25 °C']
+    vals = [1.0, 5 / 3, 2.5025, 2.500]
+    cols = [GREY, ORANGE, BLUE, RED]
+    a2.bar(range(4), vals, color=cols, width=0.6)
+    a2.errorbar([3], [2.5], yerr=[0.0175], fmt='none', ecolor=INK, capsize=5)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.05, '%.3f' % v, ha='center', fontsize=8)
+    a2.set_xticks(range(4)); a2.set_xticklabels(names, fontsize=7); a2.set_ylabel('Eucken factor f = λ / (η c_v)')
+    a2.set_ylim(0, 3); a2.set_title('heat vs momentum transport in a monatomic gas', fontsize=9)
+    f.tight_layout()
+    save('TRP-2-plate')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
