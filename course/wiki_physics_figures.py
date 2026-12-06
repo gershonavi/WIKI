@@ -21136,6 +21136,73 @@ def stc_schottky():
     f.tight_layout()
     save('STC-3-schottky')
 
+@fig('SKP-1-profiles')
+def skp_profiles():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    eta = np.linspace(0, 7, 400)
+    cols = plt.cm.viridis(np.linspace(0, 0.9, 8))
+    for j, ph in enumerate(np.arange(8) * np.pi / 4):
+        a1.plot(np.exp(-eta) * np.cos(ph - eta), eta, color=cols[j], lw=1.5, label='ωt = %d°' % round(np.degrees(ph)))
+    a1.plot(np.exp(-eta), eta, 'k--', lw=1); a1.plot(-np.exp(-eta), eta, 'k--', lw=1)
+    a1.axvline(0, color=GREY, lw=0.6)
+    a1.axhline(2 * np.pi, color=RED, lw=0.8, ls=':'); a1.text(-1.0, 2 * np.pi + 0.15, 'y = 2πδ: back in phase, amplitude e^(−2π) = 0.2 %', fontsize=7, color=RED)
+    a1.set_xlabel('u / U'); a1.set_ylabel('y / δ,   δ = √(2ν/ω)')
+    a1.set_title('Stokes layer above an oscillating plate', fontsize=10)
+    a1.set_ylim(0, 9); a1.legend(fontsize=6.5, ncol=4, loc='upper center')
+    t = np.linspace(0, 4 * np.pi, 500)
+    a2.plot(t / np.pi, np.cos(t), color=BLUE, lw=2, label='plate velocity  U cos ωt')
+    a2.plot(t / np.pi, np.cos(t - 3 * np.pi / 4), color=RED, lw=2, label='force of fluid on plate  ∝ cos(ωt − 3π/4)')
+    a2.plot(t / np.pi, np.cos(t) * np.cos(t - 3 * np.pi / 4), color=GREEN, lw=1, ls='--', label='power fed by fluid (mean −1/(2√2) < 0)')
+    a2.axhline(-1 / (2 * np.sqrt(2)), color=GREEN, lw=0.8)
+    a2.set_xlabel('ωt / π'); a2.set_ylabel('normalised')
+    a2.set_title('the drag lags the velocity by 135°', fontsize=10)
+    a2.legend(fontsize=7, loc='lower left'); a2.set_ylim(-1.6, 1.3)
+    f.tight_layout()
+    save('SKP-1-profiles')
+
+
+@fig('SKP-2-variants')
+def skp_variants():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    eta = np.linspace(0, 7, 400)
+    amp = np.abs(1 - np.exp(-(1 + 1j) * eta))
+    a1.plot(amp, eta, color=RED, lw=2, label='amplitude |u|/U∞')
+    for ph in np.arange(4) * np.pi / 4:
+        a1.plot(np.real((1 - np.exp(-(1 + 1j) * eta)) * np.exp(1j * ph)), eta, color=BLUE, lw=0.9, alpha=0.7)
+    a1.axvline(1, color=GREY, lw=0.6, ls='--')
+    a1.plot([1.0694], [2.284], 'o', color=RED); a1.text(0.62, 2.6, 'overshoot 1.069\nat y = 2.28 δ', fontsize=8, color=RED)
+    a1.set_xlabel('u / U∞'); a1.set_ylabel('y / δ'); a1.legend(fontsize=8, loc='lower right')
+    a1.set_title('oscillating stream over a wall at rest', fontsize=10)
+    y = np.linspace(0, 1, 300)
+    for hd, col in [(0.5, BLUE), (2, GREEN), (5, RED)]:
+        k = (1 + 1j) * hd
+        a2.plot(np.abs(np.sinh(k * (1 - y)) / np.sinh(k)), y, color=col, lw=2, label='h = %.1f δ' % hd)
+    a2.plot(1 - y, y, 'k:', lw=1, label='Couette line 1 − y/h')
+    a2.set_xlabel('|u| / U'); a2.set_ylabel('y / h'); a2.legend(fontsize=8)
+    a2.set_title('oscillating plate under a fixed lid', fontsize=10)
+    f.tight_layout()
+    save('SKP-2-variants')
+
+
+@fig('SKP-3-soil')
+def skp_soil():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    d = 2.24
+    z = np.linspace(0, 10, 300)
+    a1.plot(12 * np.exp(-z / d), z, color=RED, lw=2, label='amplitude 12 e^(−z/δ) °C')
+    a1.plot(np.degrees(z / d) / 30, z, color=BLUE, lw=2, label='phase lag (months)')
+    a1.invert_yaxis(); a1.set_xlabel('°C  /  months'); a1.set_ylabel('depth z (m)')
+    a1.axhline(np.pi * d, color=GREY, ls='--'); a1.text(6, np.pi * d - 0.2, 'z = πδ = 7 m: half a year late', fontsize=8)
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('annual heat wave in soil, κ = 0.5 mm²/s', fontsize=10)
+    t = np.linspace(0, 24, 400)
+    for zz, col in [(0, RED), (1, ORANGE), (3, GREEN), (7, BLUE)]:
+        a2.plot(t, 10 + 12 * np.exp(-zz / d) * np.cos(2 * np.pi * t / 12 - zz / d), color=col, lw=1.8, label='z = %d m' % zz)
+    a2.set_xlabel('month'); a2.set_ylabel('temperature (°C)'); a2.legend(fontsize=8)
+    a2.set_title('same equation, same solution: u_t = ν u_yy', fontsize=10)
+    f.tight_layout()
+    save('SKP-3-soil')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

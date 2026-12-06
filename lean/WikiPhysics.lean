@@ -271,6 +271,7 @@ import WikiPhysics.SpinOrbitInteraction
 import WikiPhysics.Spinor
 import WikiPhysics.Spinthariscope
 import WikiPhysics.StochasticCooling
+import WikiPhysics.StokesProblem
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
