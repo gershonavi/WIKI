@@ -225,6 +225,7 @@ import WikiPhysics.QuantumSpinHall
 import WikiPhysics.QuarkModel
 import WikiPhysics.Radiance
 import WikiPhysics.RadioFrequency
+import WikiPhysics.RadioactiveSource
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
