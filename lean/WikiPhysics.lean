@@ -232,6 +232,7 @@ import WikiPhysics.RayleighProblem
 import WikiPhysics.NewtonThirdLaw
 import WikiPhysics.Recombination
 import WikiPhysics.Recrystallization
+import WikiPhysics.RelativeVelocity
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
