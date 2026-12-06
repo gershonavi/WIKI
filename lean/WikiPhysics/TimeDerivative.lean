@@ -47,20 +47,24 @@ theorem gr_within_error_bar (q m f : ℝ) (hq : 0 < q) (hm : 0 < m)
   obtain ⟨x1, x2⟩ := x_bounds
   have q1 : 1.0350e-3 < q := by
     by_contra h; push_neg at h
-    have : q ^ 3 ≤ (1.0350e-3 : ℝ) ^ 3 := pow_le_pow_left₀ hq.le h 3
-    rw [hq3] at this; norm_num at this; linarith
+    have h' : q ^ 3 ≤ (1.0350e-3 : ℝ) ^ 3 := pow_le_pow_left₀ hq.le h 3
+    have hn : (1.0350e-3 : ℝ) ^ 3 < 1.1089e-9 := by norm_num
+    linarith
   have q2 : q < 1.0352e-3 := by
     by_contra h; push_neg at h
-    have : (1.0352e-3 : ℝ) ^ 3 ≤ q ^ 3 := pow_le_pow_left₀ (by norm_num) h 3
-    rw [hq3] at this; norm_num at this; linarith
+    have h' : (1.0352e-3 : ℝ) ^ 3 ≤ q ^ 3 := pow_le_pow_left₀ (by norm_num) h 3
+    have hn : (1.1093e-9 : ℝ) < (1.0352e-3 : ℝ) ^ 3 := by norm_num
+    linarith
   have m1 : 1.4141 < m := by
     by_contra h; push_neg at h
-    have : m ^ 3 ≤ (1.4141 : ℝ) ^ 3 := pow_le_pow_left₀ hm.le h 3
-    rw [hm3] at this; norm_num at this
+    have h' : m ^ 3 ≤ (1.4141 : ℝ) ^ 3 := pow_le_pow_left₀ hm.le h 3
+    have hn : (1.4141 : ℝ) ^ 3 < 1.438 + 1.390 := by norm_num
+    linarith
   have m2 : m < 1.4142 := by
     by_contra h; push_neg at h
-    have : (1.4142 : ℝ) ^ 3 ≤ m ^ 3 := pow_le_pow_left₀ (by norm_num) h 3
-    rw [hm3] at this; norm_num at this
+    have h' : (1.4142 : ℝ) ^ 3 ≤ m ^ 3 := pow_le_pow_left₀ (by norm_num) h 3
+    have hn : (1.438 + 1.390 : ℝ) < (1.4142 : ℝ) ^ 3 := by norm_num
+    linarith
   have q5a : (1.0350e-3 : ℝ) ^ 5 < q ^ 5 := pow_lt_pow_left₀ q1 (by norm_num) (by norm_num)
   have q5b : q ^ 5 < (1.0352e-3 : ℝ) ^ 5 := pow_lt_pow_left₀ q2 hq.le (by norm_num)
   have A1 : 3.1415 * (1.0350e-3 : ℝ) ^ 5 < Real.pi * q ^ 5 := by nlinarith
