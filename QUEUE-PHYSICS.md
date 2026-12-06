@@ -317,7 +317,7 @@
 - [x] Rock magnetism
 - [x] Rotation operator (quantum mechanics)
 - [x] Rotational spectroscopy
-- [ ] Rydberg constant
+- [x] Rydberg constant
 - [=] Rydberg formula — מכוסה ב[[נוסחת רידברג]]
 - [ ] Scalar field theory
 - [ ] Scale invariance
