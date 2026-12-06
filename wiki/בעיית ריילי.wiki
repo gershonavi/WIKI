@@ -1,0 +1,85 @@
+ב[[דינמיקת זורמים]], '''בעיית ריילי''', שנקראת גם '''[[בעיית סטוקס|הבעיה הראשונה של סטוקס]]''', היא הבעיה של מציאת הזרימה שנוצרת כשלוח ארוך לאין שיעור מתחיל לפתע לנוע ממנוחה. היא קרויה על שם [[ג'ון ויליאם סטראט, הברון ריילי השלישי|לורד ריילי]] ו[[ג'ורג' גבריאל סטוקס|סר ג'ורג' סטוקס]]. היא נחשבת לאחת הבעיות הבלתי-עמידות (תלויות-זמן) הפשוטות ביותר שיש להן פתרון מדויק של [[משוואות נאוויה–סטוקס]]. את התנועה הפתאומית של לוח חצי-אינסופי חקר [[קית' סטיוארטסון]].
+
+הבעיה חשובה משום שהיא מראה בצורה הנקייה ביותר איך [[צמיגות]] מעבירה תנע: לא בגל, אלא ב[[דיפוזיה]]. אותה משוואה ואותו פתרון מתארים [[הולכת חום]] ממשטח שחומם לפתע, ודיפוזיה של חומר מומס — ולכן היא מקור טוב לאינטואיציה על עובי [[שכבת גבול|שכבות גבול]].
+
+== תיאור הזרימה ==
+נתבונן בלוח ארוך לאין שיעור, שנמצא ב-<math>y=0</math> בתוך תחום אינסופי של זורם, שבתחילה כולו במנוחה, ושמתחיל לפתע לנוע במהירות קבועה <math>U</math> בכיוון <math>x</math>. משוואות נאוויה–סטוקס הלא-דחיסות מצטמצמות ל-
+:<math>\frac{\partial u}{\partial t}=\nu\frac{\partial^2u}{\partial y^2},</math>
+כאשר <math>\nu</math> היא [[צמיגות קינמטית|הצמיגות הקינמטית]].
+'''למה הצמצום הזה.''' מכיוון שהלוח אינסופי, שום דבר אינו תלוי ב-<math>x</math>, ולכן <math>u=u(y,t)</math>. משוואת הרציפות <math>\partial_xu+\partial_yv=0</math> נותנת <math>\partial_yv=0</math>, ועם <math>v=0</math> על הלוח, <math>v\equiv0</math>. אז האיבר הלא-לינארי <math>(\mathbf u\cdot\nabla)u=u\,\partial_xu+v\,\partial_yu=0</math> נעלם, ואין מפל לחץ, כך שנשארים רק האיבר התלוי בזמן והאיבר הצמיג.
+
+תנאי ההתחלה ו[[תנאי אי-ההחלקה]] על הדופן הם
+:<math>u(y,0)=0,\qquad u(0,t>0)=U,\qquad u(\infty,t>0)=0,</math>
+כשהתנאי האחרון נובע מכך שהתנועה ב-<math>y=0</math> אינה מורגשת באינסוף. הזרימה נובעת רק מתנועת הלוח; אין מפל לחץ חיצוני.
+
+=== פתרון דמוי-עצמי ===
+הבעיה בכללותה דומה לבעיית הולכת החום החד-ממדית. לכן אפשר להכניס משתנה דמוי-עצמי
+:<math>\eta=\frac y{\sqrt{\nu t}},\qquad f(\eta)=\frac uU .</math>
+'''למה דווקא הצירוף הזה.''' לבעיה אין סקאלת אורך משלה (הלוח אינסופי) ואין סקאלת זמן משלה (המהירות קופצת ברגע אחד). הצירוף היחיד חסר-הממדים שאפשר לבנות מ-<math>y</math>, ‏<math>t</math> ו-<math>\nu</math> (שיחידותיה מ"ר לשנייה) הוא <math>y/\sqrt{\nu t}</math>, ולכן הפתרון חייב להיות פונקציה שלו בלבד.
+'''ההצבה.''' עם <math>u=Uf(\eta)</math>: <math>\partial_tu=Uf'\,\partial_t\eta=-U\frac{\eta}{2t}f'</math>, ו-<math>\partial_y^2u=\frac U{\nu t}f''</math>. הצבה במשוואה וכפל ב-<math>t/U</math> נותנים את [[משוואה דיפרנציאלית רגילה|המשוואה הדיפרנציאלית הרגילה]]
+:<math>f''+\tfrac12\eta f'=0</math>
+עם תנאי השפה
+:<math>f(0)=1,\qquad f(\infty)=0 .</math>
+'''הפתרון.''' עבור <math>g=f'</math>: <math>g'=-\tfrac12\eta g</math>, ולכן <math>g=-Ce^{-\eta^2/4}</math>. אינטגרציה מ-<math>\eta</math> עד אינסוף, עם <math>f(\infty)=0</math>: <math>f(\eta)=C\int_\eta^\infty e^{-s^2/4}ds</math>, והנרמול <math>f(0)=1</math> נותן <math>C=1/\sqrt\pi</math>. עם ההחלפה <math>s=2z</math> זו בדיוק [[פונקציית השגיאה המשלימה]]:
+:<math>u=U\,\operatorname{erfc}\Big(\frac y{\sqrt{4\nu t}}\Big).</math>
+
+הכוח ליחידת שטח שהזורם מפעיל על הלוח הוא
+:<math>F=\mu\Big(\frac{\partial u}{\partial y}\Big)_{y=0}=-\rho\sqrt{\frac{\nu U^2}{\pi t}}.</math>
+(גזירה: <math>\partial_y\operatorname{erfc}(y/\sqrt{4\nu t})=-\tfrac2{\sqrt\pi}\cdot\tfrac1{\sqrt{4\nu t}}</math> ב-<math>y=0</math>, ולכן <math>F=-\mu U/\sqrt{\pi\nu t}=-\rho U\sqrt{\nu/\pi t}</math>.)
+
+=== דוגמאות מחושבות ===
+'''עובי השכבה הנגררת.''' נגדיר את העובי <math>\delta_{99}</math> כמרחק שבו <math>u=0.01U</math>. מכיוון ש-<math>\operatorname{erfc}(1.821)=0.01</math>, ‏<math>\delta_{99}=2\times1.821\sqrt{\nu t}=3.64\sqrt{\nu t}</math>.
+* '''מים''' (<math>\nu=10^{-6}</math> מ"ר/ש): אחרי שנייה, <math>\delta=3.64\times10^{-3}</math> מ' = 3.6 מ"מ; אחרי דקה, <math>3.64\sqrt{60\times10^{-6}}=28</math> מ"מ; אחרי שעה, כ-22 ס"מ.
+* '''אוויר''' (<math>\nu=1.5\times10^{-5}</math> מ"ר/ש): אחרי שנייה, 14 מ"מ.
+ההשפעה מתפשטת כמו <math>\sqrt t</math> — לאט מאוד. כדי שתנועת הלוח "תורגש" במרחק של מטר במים, צריך לחכות כ-<math>(1/3.64)^2/10^{-6}\approx75{,}000</math> שניות — כמעט יום. לכן בזרימות מעשיות (שבהן הזורם גם נע), השפעת הצמיגות מרוכזת בשכבת גבול דקה.
+
+'''שימור תנע — בדיקה.''' התנע ליחידת שטח שנמסר לזורם הוא <math>P=\int_0^\infty\rho u\,dy=\rho U\sqrt{4\nu t}\int_0^\infty\operatorname{erfc}(z)\,dz=\rho U\sqrt{4\nu t}\cdot\tfrac1{\sqrt\pi}=2\rho U\sqrt{\nu t/\pi}</math>. קצב השינוי שלו הוא <math>dP/dt=\rho U\sqrt{\nu/\pi t}</math> — בדיוק הכוח שהלוח מפעיל על הזורם (<math>-F</math>). הכוח מתבדר ב-<math>t\to0</math> (קפיצת מהירות אינסופית), אבל התנע הכולל סופי.
+
+'''דוגמה מספרית לכוח.''' לוח של 1 מ"ר במים (<math>\rho=1000</math>), שמתחיל לנוע ב-<math>U=1</math> מ'/ש: אחרי שנייה <math>|F|=1000\times\sqrt{10^{-6}/\pi}=0.56</math> ניוטון; אחרי 100 שניות, 0.056 ניוטון.
+
+[[קובץ:RAY-1-profiles.svg|ממוזער|550px|משמאל: פרופילי המהירות במים מעל לוח שהתחיל לנוע לפתע, בזמנים שונים. באמצע: כשמשרטטים מול <math>\eta=y/\sqrt{\nu t}</math>, כל הפרופילים מתלכדים לעקומה אחת, <math>\operatorname{erfc}(\eta/2)</math>. מימין: הבעיה השנייה של סטוקס — לוח מתנודד ב-1 הרץ — פרופילים בחמישה מופעים, בתוך המעטפת <math>e^{-y/\delta}</math>.]]
+
+== תנועת דופן כלשהי ==
+במקום תנאי שפה של מדרגה בתנועת הדופן, אפשר לקבוע את מהירות הדופן כפונקציה כלשהי של הזמן, <math>U=f(t)</math>. אז הפתרון נתון על ידי
+:<math>u(y,t)=\int_0^t\frac{f(\tau)}{2\sqrt{\pi\nu}}\,\frac y{(t-\tau)^{3/2}}\,e^{-\frac{y^2}{4\nu(t-\tau)}}\,d\tau .</math>
+'''מאיפה זה בא (עקרון דוהאמל).''' המשוואה לינארית, ולכן אפשר לבנות את הפתרון מסכום של "מדרגות" קטנות. מדרגה בגודל <math>df=f'(\tau)d\tau</math> בזמן <math>\tau</math> תורמת <math>df\cdot\operatorname{erfc}\big(y/\sqrt{4\nu(t-\tau)}\big)</math>; אינטגרציה בחלקים ב-<math>\tau</math> מעבירה את הנגזרת מ-<math>f</math> לפונקציית ה-erfc, שהנגזרת שלה לפי <math>\tau</math> היא הגרעין שבנוסחה.
+
+=== דוגמה: הבעיה השנייה של סטוקס ===
+אם הלוח מתנודד, <math>f(t)=U\cos\omega t</math>, אחרי שהמעברים דועכים מתקבל הפתרון המחזורי
+:<math>u=U\,e^{-y/\delta}\cos(\omega t-y/\delta),\qquad\delta=\sqrt{2\nu/\omega}.</math>
+(הצבה במשוואה: עם <math>u=\operatorname{Re}[Ue^{i\omega t-ky}]</math>, <math>i\omega=\nu k^2</math>, ולכן <math>k=(1+i)\sqrt{\omega/2\nu}=(1+i)/\delta</math>.) זה גל צמיג שדועך פי <math>e</math> לכל <math>\delta</math>, ומתעכב במופע. למים ב-1 הרץ: <math>\delta=\sqrt{2\times10^{-6}/2\pi}=0.56</math> מ"מ — התנודה כמעט אינה מגיעה מעבר למילימטר.
+
+== בעיית ריילי בגאומטריה גלילית ==
+=== גליל מסתובב ===
+נניח שגליל ארוך לאין שיעור ברדיוס <math>a</math> מתחיל להסתובב לפתע, בזמן <math>t=0</math>, ב[[מהירות זוויתית]] <math>\Omega</math>. אז המהירות בכיוון <math>\theta</math> נתונה על ידי
+:<math>v_\theta=\frac{a\Omega}{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}\frac{K_1(r\sqrt{s/\nu})}{K_1(a\sqrt{s/\nu})}e^{st}\frac{ds}s\qquad(\gamma>0),</math>
+כאשר <math>K_1</math> היא [[פונקציות בסל|פונקציית בסל]] המותאמת מהסוג השני. (זו [[התמרת לפלס]] הפוכה: בהתמרה בזמן, המשוואה הופכת למשוואת בסל המותאמת ב-<math>r</math>, ו-<math>K_1</math> הוא הפתרון שדועך באינסוף.) כאשר <math>t\to\infty</math>, הפתרון מחוץ לגליל שואף ל'''מערבולת חופשית''' (פוטנציאלית), <math>v_\theta=\Omega a^2/r</math>: מהירות שווה למהירות הדופן ב-<math>r=a</math>, ודועכת כמו <math>1/r</math>, כך ש-<math>rv_\theta</math> קבוע והזרימה חסרת ערבוליות. (מערבולת "קשיחה", <math>v_\theta=\Omega r</math>, הייתה מתקבלת בתוך גליל חלול מסתובב שמלא בזורם.) הכוח ליחידת שטח שמופעל על הגליל הוא
+:<math>F=\mu\Big(\frac{\partial v_\theta}{\partial r}-\frac{v_\theta}r\Big)_{r=a},</math>
+ובמצב היציב, עם <math>v_\theta=\Omega a^2/r</math>, הוא <math>F=\mu(-\Omega-\Omega)=-2\mu\Omega</math> — מומנט הגרר שנדרש כדי להמשיך לסובב את הגליל.
+
+=== גליל מחליק ===
+פתרון מדויק קיים גם כשהגליל מתחיל להחליק בכיוון הצירי במהירות קבועה <math>U</math>. אם ציר הגליל בכיוון <math>x</math>, הפתרון הוא
+:<math>u=\frac U{2\pi i}\int_{\gamma-i\infty}^{\gamma+i\infty}\frac{K_0(r\sqrt{s/\nu})}{K_0(a\sqrt{s/\nu})}e^{st}\frac{ds}s .</math>
+בזמנים קצרים (<math>\sqrt{\nu t}\ll a</math>) השכבה הנגררת דקה ביחס לרדיוס, והגליל "נראה" כמו לוח שטוח, כך שהפתרון של ריילי מתקבל שוב; בזמנים ארוכים, בגלל הגאומטריה הגלילית, הזורם הנגרר גדל רק לוגריתמית.
+
+== ראו גם ==
+* [[בעיית סטוקס]]
+* [[שכבת גבול]]
+* [[משוואת החום]]
+* [[משוואות נאוויה–סטוקס]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/RayleighProblem.lean RayleighProblem.lean]:
+* משוואת הדמיון: <math>f''+\tfrac\eta2f'=0</math> מתקיימת לפרופיל ה-erfc.
+* עובי השכבה <math>3.6428\sqrt{\nu t}</math> (בריבוע): מים אחרי שנייה ואחרי דקה, ואוויר אחרי שנייה.
+* הבעיה השנייה של סטוקס: <math>\delta^2=2\times10^{-6}/2\pi</math> בין <math>(0.564\text{ mm})^2</math> ל-<math>(0.565\text{ mm})^2</math>.
+* המערבולת החופשית: <math>rv_\theta</math> קבוע, ו-<math>v_\theta=\Omega a</math> על הדופן.
+
+== לקריאה נוספת ==
+* Lord Rayleigh, "On the motion of solid bodies through viscous liquid", ''Phil. Mag.'' 21 (1911) 697.
+* G. K. Batchelor, ''An Introduction to Fluid Dynamics'', Cambridge University Press, 1967, §4.3.
+* H. Schlichting, K. Gersten, ''Boundary-Layer Theory'', 9th ed., Springer, 2017.
+* P. G. Drazin, N. Riley, ''The Navier–Stokes Equations: A Classification of Flows and Exact Solutions'', Cambridge University Press, 2006.
+
+[[קטגוריה:דינמיקת זורמים]]
+[[קטגוריה:משוואות נאוויה–סטוקס]]

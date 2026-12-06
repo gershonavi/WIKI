@@ -302,7 +302,7 @@
 - [x] Radioactive source
 - [x] Rapidity
 - [x] Ray (optics)
-- [ ] Rayleigh problem
+- [x] Rayleigh problem
 - [ ] Reaction (physics)
 - [ ] Recombination (cosmology)
 - [ ] Recrystallization (chemistry)

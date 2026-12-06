@@ -229,6 +229,7 @@ import WikiPhysics.RadioactiveSource
 import WikiPhysics.Rapidity
 import WikiPhysics.RayOptics
 import WikiPhysics.RayleighProblem
+import WikiPhysics.NewtonThirdLaw
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

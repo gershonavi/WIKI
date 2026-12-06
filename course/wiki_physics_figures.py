@@ -18683,6 +18683,58 @@ def rop_rays():
     save('ROP-2-rays')
 
 
+
+@fig('RAY-1-profiles')
+def ray_profiles():
+    from scipy.special import erfc
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(10.4, 3.7))
+    nu = 1e-6; y = np.linspace(0, 0.03, 400)
+    for t, col in [(1, RED), (10, ORANGE), (60, GREEN), (300, BLUE)]:
+        a1.plot(erfc(y / np.sqrt(4 * nu * t)), y * 1e3, color=col, lw=2, label=f't = {t} s')
+    a1.set_xlabel('u / U'); a1.set_ylabel('distance from plate y (mm)'); a1.legend(fontsize=8)
+    a1.set_title('water above an impulsively started plate', fontsize=9)
+    eta = np.linspace(0, 6, 300)
+    for t, col in [(1, RED), (10, ORANGE), (60, GREEN), (300, BLUE)]:
+        yy = eta * np.sqrt(nu * t)
+        a2.plot(erfc(yy / np.sqrt(4 * nu * t)), eta, color=col, lw=4 - 0.7 * [1, 10, 60, 300].index(t), alpha=0.6)
+    a2.axhline(3.64, color=GREY, ls=':'); a2.text(0.45, 3.75, 'u = 0.01U at η = 3.64', fontsize=8)
+    a2.set_xlabel('u / U'); a2.set_ylabel('η = y / √(νt)')
+    a2.set_title('all profiles collapse: u = U erfc(η/2)', fontsize=9)
+    om = 2 * np.pi; d = np.sqrt(2 * nu / om); yy = np.linspace(0, 6 * d, 300)
+    for ph, col in zip(np.linspace(0, np.pi, 5), [RED, ORANGE, GREEN, BLUE, GREY]):
+        a3.plot(np.exp(-yy / d) * np.cos(ph - yy / d), yy * 1e3, color=col, lw=1.8)
+    a3.plot(np.exp(-yy / d), yy * 1e3, color=INK, ls='--', lw=1); a3.plot(-np.exp(-yy / d), yy * 1e3, color=INK, ls='--', lw=1)
+    a3.set_xlabel('u / U'); a3.set_ylabel('y (mm)')
+    a3.set_title("Stokes' second problem, 1 Hz: δ = √(2ν/ω) = 0.56 mm", fontsize=9)
+    f.tight_layout()
+    save('RAY-1-profiles')
+
+
+
+@fig('NTL-1-pairs')
+def ntl_pairs():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.2))
+    a1.add_patch(Rectangle((-1.5, -0.2), 3, 0.2, fc='#d9c7a6', ec=INK))
+    a1.add_patch(Rectangle((-0.5, 0), 1, 0.4, fc='#eef3fb', ec=BLUE))
+    a1.text(0, 0.2, 'book', ha='center', va='center', fontsize=9)
+    a1.text(1.2, -0.45, 'table', fontsize=9)
+    a1.add_patch(Circle((0, -2.6), 0.5, fc='#e9f6ee', ec=GREEN)); a1.text(0, -2.6, 'Earth', ha='center', va='center', fontsize=8)
+    arr = dict(arrowstyle='->', lw=2)
+    a1.annotate('', (-0.25, -0.6), (-0.25, 0.2), arrowprops=dict(color=RED, **arr)); a1.text(-1.75, -0.85, 'F₁: Earth on book', color=RED, fontsize=8)
+    a1.annotate('', (-0.25, -1.75), (-0.25, -2.1), arrowprops=dict(color=RED, **arr)); a1.text(-1.6, -1.9, 'F₂: book on Earth', color=RED, fontsize=8)
+    a1.annotate('', (0.25, 0.95), (0.25, 0.15), arrowprops=dict(color=BLUE, **arr)); a1.text(0.35, 0.85, 'F₃: table on book', color=BLUE, fontsize=8)
+    a1.annotate('', (0.6, -0.55), (0.6, 0.0), arrowprops=dict(color=BLUE, **arr)); a1.text(0.7, -0.75, 'F₄: book on table', color=BLUE, fontsize=8)
+    a1.text(-1.6, 1.35, 'third-law pairs: (F₁, F₂) red, (F₃, F₄) blue\nF₁ = F₃ only because the book is at rest (second law)', fontsize=8)
+    a1.set_xlim(-1.8, 2.2); a1.set_ylim(-3.2, 1.7); a1.set_aspect('equal'); a1.axis('off')
+    t = np.linspace(0, 24, 600)
+    a2.plot(t, 12.5 * np.sin(2 * np.pi * t / 11.86), color=ORANGE, lw=2, label='Jupiter: K ≈ 12.5 m/s, P = 11.9 y')
+    a2.plot(t, 0.089 * 50 * np.sin(2 * np.pi * t / 1.0), color=BLUE, lw=0.8, label='Earth: K ≈ 0.09 m/s (×50)')
+    a2.set_xlabel('years'); a2.set_ylabel("Sun's reflex velocity toward a distant observer (m/s)")
+    a2.set_title('the reaction on the Sun: how exoplanets are found', fontsize=9); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('NTL-1-pairs')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
