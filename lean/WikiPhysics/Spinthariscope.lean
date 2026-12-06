@@ -59,9 +59,9 @@ theorem photons : (3.97e5 : ℝ) < 0.20 * 5.4856e6 / 2.76 ∧ (0.20 : ℝ) * 5.4
   constructor <;> norm_num
 
 /-- Rutherford–Geiger: charge per α 9.3 × 10⁻¹⁰ esu, so e = 4.65 × 10⁻¹⁰ esu; modern e in esu
-(e[C] × c/10) ≈ 4.803 × 10⁻¹⁰, about 3 % higher. -/
+(e[C] × c × 10) ≈ 4.803 × 10⁻¹⁰, about 3 % higher. -/
 theorem rg_charge : (9.3e-10 : ℝ) / 2 = 4.65e-10 ∧
-    (4.803e-10 : ℝ) < e * c / 10 ∧ e * c / 10 < 4.804e-10 := by
+    (4.803e-10 : ℝ) < e * c * 10 ∧ e * c * 10 < 4.804e-10 := by
   unfold e c; refine ⟨by norm_num, by norm_num, by norm_num⟩
 
 end WikiPhysics.Spinthariscope
