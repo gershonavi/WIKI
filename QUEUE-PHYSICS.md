@@ -288,7 +288,7 @@
 - [x] QCD vacuum
 - [x] Quantum contextuality
 - [x] Quantum fluctuation
-- [ ] Quantum hydrodynamics
+- [x] Quantum hydrodynamics
 - [ ] Quantum indeterminacy
 - [ ] Quantum information science
 - [ ] Quantum logic

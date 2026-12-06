@@ -18083,6 +18083,67 @@ def qfl_casimir():
     save('QFL-2-casimir')
 
 
+
+@fig('QHD-1-madelung')
+def qhd_madelung():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    x = np.linspace(-6, 6, 600)
+    for tau, col in [(0, BLUE), (1.0, GREEN), (2.5, ORANGE)]:
+        sig = np.sqrt(1 + tau ** 2)
+        rho = np.exp(-x ** 2 / (2 * sig ** 2)) / sig
+        a1.plot(x, rho, color=col, lw=2, label=f't = {tau:g} (σ = {sig:.2f} σ₀)')
+        if tau > 0:
+            xs = np.array([-3, -1.5, 1.5, 3]) * sig / 1.6
+            v = xs * tau / (1 + tau ** 2)
+            for xx, vv in zip(xs, v):
+                a1.annotate('', (xx + 0.6 * vv, 0.06 + 0.1 * tau), (xx, 0.06 + 0.1 * tau), arrowprops=dict(arrowstyle='->', color=col))
+    a1.set_xlabel('x / σ₀'); a1.set_ylabel('density ρ'); a1.legend(fontsize=7.5)
+    a1.set_title('free packet: quantum pressure drives v = x·σ̇/σ', fontsize=9)
+    x = np.linspace(-3, 3, 400)
+    V = 0.5 * x ** 2; Q = -0.5 * x ** 2 + 0.5
+    a2.plot(x, V, color=RED, lw=2, label='V = ½mω²x²')
+    a2.plot(x, Q, color=BLUE, lw=2, label='Q (Bohm quantum potential)')
+    a2.plot(x, V + Q, color=INK, lw=2.5, ls='--', label='V + Q = ħω/2 (flat: no force)')
+    a2.fill_between(x, -2.2, -2.2 + 1.2 * np.exp(-x ** 2), color=GREY, alpha=0.3, label='ρ (ground state)')
+    a2.set_xlabel('x / √(ħ/mω)'); a2.set_ylabel('energy / ħω'); a2.set_ylim(-2.3, 3); a2.legend(fontsize=7.5, loc='upper center')
+    a2.set_title('oscillator ground state as a static quantum fluid', fontsize=9)
+    f.tight_layout()
+    save('QHD-1-madelung')
+
+
+@fig('QHD-2-superfluid')
+def qhd_superfluid():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    k = np.linspace(0, 3.0, 600)  # 1/Å
+    c = 238.0; hbar = 1.0545718e-34; kB = 1.380649e-23
+    eph = hbar * c * k * 1e10 / kB
+    D, k0, mu = 8.62, 1.92, 0.16
+    erot = D + (hbar * (k - k0) * 1e10) ** 2 / (2 * mu * 6.6465e-27) / kB
+    from scipy.interpolate import PchipInterpolator
+    kk = [0, 0.3, 0.6, 0.9, 1.1, 1.4, 1.7, 1.92, 2.2, 2.5, 2.8, 3.0]
+    ee = [0, 5.4, 10.3, 13.2, 13.8, 12.6, 9.9, 8.62, 10.6, 14.5, 17.0, 17.4]
+    a1.plot(k, PchipInterpolator(kk, ee)(k), color=BLUE, lw=2, label='He II excitation spectrum (schematic)')
+    a1.plot(k, D / k0 * k, color=RED, ls='--', label='Landau line: slope Δ/p₀ → v ≈ 59 m/s')
+    a1.plot(k, eph, color=GREY, ls=':', label='phonons: ε = ħck, c = 238 m/s')
+    a1.plot([k0], [D], 'o', color=RED); a1.text(k0 + 0.05, D - 1.5, 'roton\n(Δ = 8.6 K)', fontsize=8)
+    a1.set_ylim(0, 18); a1.set_xlabel('wavenumber k (Å⁻¹)'); a1.set_ylabel('ε / k_B (K)')
+    a1.set_title('Landau critical velocity = min ε(p)/p', fontsize=9); a1.legend(fontsize=7, loc='upper left')
+    pts = []
+    for i in range(-6, 7):
+        for j in range(-6, 7):
+            x0 = i + 0.5 * (j % 2); y0 = j * np.sqrt(3) / 2
+            if x0 ** 2 + y0 ** 2 < 25:
+                pts.append((x0, y0))
+    pts = np.array(pts)
+    a2.add_patch(Circle((0, 0), 5.3, fc='#eef3fb', ec=INK, lw=1.5))
+    a2.plot(pts[:, 0], pts[:, 1], 'o', color=BLUE, ms=5)
+    a2.text(0, -6.1, 'rotating bucket: n_v = 2Ω/κ ≈ 20 per mm² at Ω = 1 rad/s', ha='center', fontsize=8.5)
+    a2.set_xlim(-6.5, 6.5); a2.set_ylim(-6.6, 5.8); a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('quantized vortices form a triangular lattice', fontsize=9)
+    f.tight_layout()
+    save('QHD-2-superfluid')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
