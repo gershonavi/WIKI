@@ -255,6 +255,7 @@ import WikiPhysics.SeismicMetamaterial
 import WikiPhysics.SelfOrganizedCriticality
 import WikiPhysics.ShockMechanics
 import WikiPhysics.SimpleHarmonicMotion
+import WikiPhysics.SingleLayerMaterials
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
