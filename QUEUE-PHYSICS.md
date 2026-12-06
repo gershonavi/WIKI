@@ -388,7 +388,7 @@
 - [x] Unitary transformation (quantum mechanics)
 - [x] Vacuum energy
 - [x] Vacuum permeability
-- [ ] Vacuum permittivity
+- [x] Vacuum permittivity
 - [x] Vaporization
 - [x] Variational method (quantum mechanics)
 - [x] Variational principle

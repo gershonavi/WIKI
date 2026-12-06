@@ -24419,6 +24419,139 @@ def vim_depth():
     f.tight_layout()
     save('VIM-3-depth')
 
+# ===================================================================== Virtual state (מצב וירטואלי (מכניקת הקוונטים))
+@fig('VST-1-levels')
+def vst_levels():
+    f, ax = plt.subplots(figsize=(10, 4.4))
+    def lvl(x, y, real=True, w=0.8, lab=None):
+        ax.plot([x - w / 2, x + w / 2], [y, y], color=INK if real else GREY, lw=2 if real else 1.5, ls='-' if real else '--')
+        if lab:
+            ax.text(x + w / 2 + 0.05, y, lab, fontsize=7.5, va='center', color=INK if real else GREY)
+    def arrow(x, y0, y1, col):
+        ax.annotate('', (x, y1), (x, y0), arrowprops=dict(arrowstyle='->', color=col, lw=2))
+    cols = [(0.5, 'Rayleigh'), (2.5, 'Stokes Raman'), (4.5, 'anti-Stokes Raman'), (6.5, 'two-photon absorption'), (8.5, 'fluorescence\n(real level)')]
+    for x, name in cols:
+        lvl(x, 0, lab='v = 0' if x < 6 else 'g'); ax.text(x, -0.75, name, ha='center', fontsize=8.5)
+    for x in (2.5, 4.5):
+        lvl(x, 0.6, lab='v = 1')
+    lvl(0.5, 2.33, real=False, lab='virtual'); arrow(0.4, 0, 2.33, GREEN); arrow(0.6, 2.33, 0, GREEN)
+    lvl(2.5, 2.33, real=False, lab='virtual'); arrow(2.4, 0, 2.33, GREEN); arrow(2.6, 2.33, 0.6, ORANGE)
+    lvl(4.5, 2.93, real=False, lab='virtual'); arrow(4.4, 0.6, 2.93, GREEN); arrow(4.6, 2.93, 0, BLUE)
+    lvl(6.5, 1.55, real=False, lab='virtual'); lvl(6.5, 3.1, lab='excited')
+    arrow(6.4, 0, 1.55, RED); arrow(6.4, 1.55, 3.1, RED)
+    lvl(8.5, 2.33, lab='excited'); arrow(8.4, 0, 2.33, GREEN); arrow(8.6, 2.33, 0, GREEN)
+    lvl(0.5, 6.0, lab='nearest real excited level (≈ 6 eV)'); ax.annotate('', (0.2, 6.0), (0.2, 2.33), arrowprops=dict(arrowstyle='<->', color=GREY))
+    ax.text(0.05, 4.1, 'ΔE = 3.67 eV\nΔt ≈ ħ/ΔE\n= 0.18 fs', fontsize=7.5, ha='right', color=GREY)
+    ax.set_xlim(-1.2, 10.2); ax.set_ylim(-1.1, 6.6); ax.axis('off')
+    ax.set_title('virtual levels (dashed) are not eigenstates: they exist only during the transition (532 nm, 800 nm photons)', fontsize=9.5)
+    f.tight_layout()
+    save('VST-1-levels')
+
+
+@fig('VST-2-detuning')
+def vst_detuning():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Em, G = 6.0, 0.02
+    E = np.linspace(0.5, 7.5, 2000)
+    sig = E ** 4 * (1 / (Em - E + 1j * G) + 1 / (Em + E)) ** 2
+    a1.semilogy(E, np.abs(sig) / np.abs(E[0] ** 4 * (1 / (Em - E[0]) + 1 / (Em + E[0])) ** 2), color=BLUE, lw=2, label='Kramers–Heisenberg, one level at 6 eV')
+    a1.semilogy(E, (E / E[0]) ** 4, color=GREY, ls='--', label='ω⁴ law (far from resonance)')
+    a1.axvline(2.33, color=GREEN, ls=':'); a1.text(2.4, 1e5, '532 nm', fontsize=8, color=GREEN)
+    a1.set_xlabel('photon energy (eV)'); a1.set_ylabel('scattering cross-section (relative)')
+    a1.set_title('pre-resonance: the virtual state "feels" the real level', fontsize=9.5); a1.legend(fontsize=7.5, loc='upper left')
+    dE = np.logspace(-3, 1, 200)
+    a2.loglog(dE, 6.582119569e-16 / dE * 1e15, color=RED, lw=2)
+    for d, lab in [(3.67, '532 nm, 6-eV level: 0.18 fs'), (0.001, '1 meV detuning: 0.66 ps')]:
+        a2.plot([d], [6.582119569e-16 / d * 1e15], 'o', color=INK)
+        a2.annotate(lab, (d, 6.582119569e-16 / d * 1e15), (d * (0.08 if d > 1 else 2), 6.582119569e-16 / d * 1e15 * (3 if d > 1 else 0.5)), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('energy mismatch ΔE (eV)'); a2.set_ylabel('time scale ħ/ΔE (fs)')
+    a2.set_title('the further from resonance, the shorter the virtual state', fontsize=9.5)
+    f.tight_layout()
+    save('VST-2-detuning')
+
+
+@fig('VST-3-np')
+def vst_np():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    hc, mu = 197.3269804, 469.4592
+    E = np.logspace(-4, 1, 400)
+    k = np.sqrt(2 * mu * E) / hc
+    for a, r0, col, lab in [(-23.74, 2.77, BLUE, 'singlet (virtual state), a = −23.74 fm'), (5.42, 1.75, RED, 'triplet (bound deuteron), a = +5.42 fm')]:
+        kcot = -1 / a + 0.5 * r0 * k ** 2
+        sig = 4 * np.pi / (k ** 2 + kcot ** 2) / 100
+        a1.loglog(E, sig, color=col, lw=2, label=lab)
+    a1.axvline(0.0736, color=BLUE, ls=':'); a1.text(0.08, 30, 'ħ²/(2μa²) = 74 keV', fontsize=8, color=BLUE)
+    a1.set_xlabel('neutron–proton energy in the c.m. frame (MeV)'); a1.set_ylabel('cross-section (b)')
+    a1.set_title('n–p scattering: a virtual state boosts low energies', fontsize=9.5); a1.legend(fontsize=7.5, loc='lower left')
+    a2.axhline(0, color=GREY, lw=0.8); a2.axvline(0, color=GREY, lw=0.8)
+    a2.plot([0], [1 / 5.42], 'o', color=RED, ms=8); a2.text(0.01, 1 / 5.42 + 0.01, 'bound state: k = +iκ\n(deuteron, −2.22 MeV)', fontsize=8, color=RED)
+    a2.plot([0], [-1 / 23.74], 's', color=BLUE, ms=8); a2.text(0.01, -1 / 23.74 - 0.05, 'virtual state: k = −i/|a|\n(singlet, |E| = 74 keV, unphysical sheet)', fontsize=8, color=BLUE)
+    a2.annotate('', (0.15, 0), (-0.15, 0), arrowprops=dict(arrowstyle='->', color=INK)); a2.text(0.1, 0.01, 'real k: scattering', fontsize=8)
+    a2.set_xlim(-0.2, 0.25); a2.set_ylim(-0.15, 0.25); a2.set_xlabel('Re k (1/fm)'); a2.set_ylabel('Im k (1/fm)')
+    a2.set_title('poles of the S-matrix in the complex k-plane', fontsize=9.5)
+    f.tight_layout()
+    save('VST-3-np')
+
+# ===================================================================== Wheeler–Feynman absorber theory (תורת הבולע של וילר ופיינמן)
+@fig('WFA-1-cones')
+def wfa_cones():
+    f, ax = plt.subplots(figsize=(8.5, 5))
+    ax.axhline(0, color=GREY, lw=0.6)
+    ax.plot([0, 0], [-3, 3], color=INK, lw=2); ax.text(0.08, 2.75, 'source (worldline)', fontsize=8)
+    ax.plot([0], [0], 'o', color=INK, ms=7); ax.text(0.1, -0.25, 'emission event', fontsize=8)
+    for s in (1, -1):
+        ax.plot([0, 3 * s], [0, 3], color=RED, lw=1.8)
+        ax.plot([0, 3 * s], [0, -3], color=BLUE, lw=1.8, ls='--')
+    ax.text(1.9, 2.4, '½ retarded', color=RED, fontsize=9); ax.text(1.9, -2.6, '½ advanced', color=BLUE, fontsize=9)
+    for xa in (2.2, -2.6):
+        ax.plot([xa, xa], [-3, 3], color=GREEN, lw=1.2)
+        ax.plot([xa], [abs(xa)], 's', color=GREEN)
+        ax.plot([xa, 0], [abs(xa), 0], color=GREEN, lw=1.5, ls=':')
+    ax.text(2.3, -1.6, 'absorber\nparticles', fontsize=8, color=GREEN)
+    ax.annotate('absorber response: advanced waves\nreach the source at the emission time', (0.3, 0.35), (-2.9, 1.6), fontsize=8.5,
+                arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax.set_xlim(-3.2, 3.2); ax.set_ylim(-3.1, 3.1); ax.set_xlabel('position x (light-units)'); ax.set_ylabel('time ct')
+    ax.set_title('time-symmetric emission, made causal by the absorber', fontsize=10)
+    f.tight_layout()
+    save('WFA-1-cones')
+
+
+@fig('WFA-2-fields')
+def wfa_fields():
+    f, axs = plt.subplots(2, 1, figsize=(9, 5), sharex=True)
+    x = np.linspace(-6, 6, 1200)
+    pulse = lambda u: np.exp(-u ** 2 / 0.08)
+    for ax, t, lab in [(axs[0], -3.0, 't = −3 (before emission)'), (axs[1], 3.0, 't = +3 (after emission)')]:
+        ret = (pulse(np.abs(x) - t) if t > 0 else 0 * x)
+        adv = (pulse(np.abs(x) + t) if t < 0 else 0 * x)
+        ax.plot(x, 0.5 * ret + 0.5 * adv + 2.4, color=INK, lw=1.5, label='source: ½(ret + adv)')
+        ax.plot(x, 0.5 * ret - 0.5 * adv + 1.2, color=GREEN, lw=1.5, label='absorber response: ½(ret − adv)')
+        ax.plot(x, ret, color=RED, lw=2, label='total = retarded only')
+        ax.set_yticks([]); ax.text(-5.9, 3.0, lab, fontsize=9)
+        ax.set_ylim(-0.7, 3.5)
+    axs[0].legend(fontsize=7.5, loc='upper center'); axs[1].set_xlabel('position x')
+    axs[0].set_title('fields at two times: the advanced parts cancel, the retarded parts add', fontsize=10)
+    f.tight_layout()
+    save('WFA-2-fields')
+
+
+@fig('WFA-3-damping')
+def wfa_damping():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    t = np.linspace(0, 60, 400)
+    a1.plot(t, np.exp(-t / 15.6), color=BLUE, lw=2, label='classical radiation reaction: τ = 1/(ω²τ₀) = 15.6 ns')
+    a1.plot(t, np.exp(-t / 16.23), color=RED, lw=1.5, ls='--', label='quantum (f = 0.641, g ratio ½): 16.2 ns')
+    a1.set_xlabel('time (ns)'); a1.set_ylabel('stored energy (relative)')
+    a1.set_title('radiative decay of a 589-nm oscillator', fontsize=10); a1.legend(fontsize=7.5)
+    a2.errorbar([0], [-1.1], yerr=[1.6], fmt='o', color=INK, capsize=5, label='Partridge 1973: δ = (−1.1 ± 1.6)×10⁻⁹')
+    a2.axhline(0, color=GREEN, lw=2, label='complete future absorption: δ = 0')
+    a2.set_xlim(-1, 1); a2.set_ylim(-4, 4); a2.set_xticks([])
+    a2.set_ylabel('δ = 1 − P(sky)/P(absorber)   (×10⁻⁹)')
+    a2.text(-0.9, 3.3, 'transparent future universe: δ → 1\n(10⁹ times off this scale)', fontsize=8, color=RED)
+    a2.set_title('does an antenna radiate less into empty sky?', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('WFA-3-damping')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
