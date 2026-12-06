@@ -45,7 +45,9 @@ theorem transfer_mu_minus (x : ℝ) (hx : 0 < x) :
 
 theorem image_condition (κ a d : ℝ) :
     Real.exp (-κ * a) * Real.exp (κ * d) * Real.exp (-κ * (d - a)) = 1 := by
-  rw [← Real.exp_add, ← Real.exp_add]; simp; ring_nf
+  rw [← Real.exp_add, ← Real.exp_add]
+  have h : -κ * a + κ * d + -κ * (d - a) = 0 := by ring
+  rw [h, Real.exp_zero]
 
 theorem fang_permittivity : (-1.0436 : ℝ) < -2.4012 / 2.301 ∧ (-2.4012 : ℝ) / 2.301 < -1.0435 ∧
     (0.1081 : ℝ) < 0.2488 / 2.301 ∧ (0.2488 : ℝ) / 2.301 < 0.1082 := by
