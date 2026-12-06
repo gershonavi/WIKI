@@ -20737,6 +20737,81 @@ def shc_solids():
     save('SHC-2-solids')
 
 
+def _wl_rgb(w):
+    w = float(w)
+    if 380 <= w < 440: r, g, b = -(w - 440) / 60, 0.0, 1.0
+    elif 440 <= w < 490: r, g, b = 0.0, (w - 440) / 50, 1.0
+    elif 490 <= w < 510: r, g, b = 0.0, 1.0, -(w - 510) / 20
+    elif 510 <= w < 580: r, g, b = (w - 510) / 70, 1.0, 0.0
+    elif 580 <= w < 645: r, g, b = 1.0, -(w - 645) / 65, 0.0
+    elif 645 <= w <= 780: r, g, b = 1.0, 0.0, 0.0
+    else: r, g, b = 0.0, 0.0, 0.0
+    f = 1.0 if 420 <= w <= 700 else (0.3 + 0.7 * (w - 380) / 40 if w < 420 else 0.3 + 0.7 * (780 - w) / 80)
+    return (r * f, g * f, b * f)
+
+
+@fig('SPL-1-spectra')
+def spl_spectra():
+    f, axs = plt.subplots(3, 1, figsize=(9.6, 4.8), sharex=True)
+    wl = np.linspace(380, 720, 1400)
+    rgb = np.array([_wl_rgb(w) for w in wl])
+    balmer = [656.28, 486.13, 434.05, 410.17, 397.01]
+    fraun = [(656.28, 0.8, 'C (Hα)'), (589.0, 0.9, 'D (Na)'), (589.6, 0.9, ''), (527.0, 0.6, 'E (Fe)'), (518.4, 0.7, 'b (Mg)'),
+             (486.13, 0.8, 'F (Hβ)'), (430.8, 0.6, 'G'), (396.85, 0.9, 'H (Ca II)'), (393.37, 0.9, 'K (Ca II)')]
+    axs[0].imshow(rgb[None, :, :], extent=[380, 720, 0, 1], aspect='auto')
+    axs[0].set_ylabel('continuous', rotation=0, ha='right', va='center', fontsize=8)
+    em = np.zeros((1, len(wl), 3))
+    for b in balmer:
+        prof = np.exp(-0.5 * ((wl - b) / 0.6) ** 2)
+        em[0] += prof[:, None] * rgb
+    axs[1].imshow(np.clip(em, 0, 1), extent=[380, 720, 0, 1], aspect='auto')
+    for b, n in zip(balmer, ['Hα', 'Hβ', 'Hγ', 'Hδ', 'Hε']):
+        axs[1].text(b, 1.08, n, ha='center', fontsize=7, transform=axs[1].get_xaxis_transform())
+    axs[1].set_ylabel('H emission\n(Balmer)', rotation=0, ha='right', va='center', fontsize=8)
+    ab = np.ones(len(wl))
+    for w0, d, _ in fraun:
+        ab *= 1 - d * np.exp(-0.5 * ((wl - w0) / 0.45) ** 2)
+    axs[2].imshow((rgb * ab[:, None])[None, :, :], extent=[380, 720, 0, 1], aspect='auto')
+    for w0, d, n in fraun:
+        axs[2].text(w0, 1.06, n, ha='center', va='bottom', fontsize=6, rotation=55, transform=axs[2].get_xaxis_transform())
+    axs[2].set_ylabel('Sun\n(absorption)', rotation=0, ha='right', va='center', fontsize=8)
+    for a in axs:
+        a.set_yticks([])
+    axs[2].set_xlabel('wavelength (nm, in air)')
+    f.suptitle('continuous, emission-line and absorption-line spectra', fontsize=9)
+    f.tight_layout()
+    save('SPL-1-spectra')
+
+
+@fig('SPL-2-profiles')
+def spl_profiles():
+    from scipy.special import wofz
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    x = np.linspace(-5, 5, 800)
+    g = np.exp(-4 * np.log(2) * x ** 2)
+    L = 1 / (1 + 4 * x ** 2)
+    sig = 1 / (2 * np.sqrt(2 * np.log(2))); gam = 0.5
+    z = (x + 1j * gam) / (sig * np.sqrt(2))
+    V = np.real(wofz(z)); V /= V.max()
+    a1.plot(x, g, color=BLUE, lw=2, label='Gaussian (Doppler)')
+    a1.plot(x, L, color=RED, lw=2, label='Lorentzian (natural, collisions)')
+    a1.plot(x, V, color=GREEN, lw=1.5, ls='--', label='Voigt (both, equal widths)')
+    a1.axhline(0.5, color=GREY, ls=':', lw=1); a1.text(1.1, 0.52, 'FWHM = 1', fontsize=7, color=GREY)
+    a1.set_xlabel('(ν − ν₀) / FWHM'); a1.set_ylabel('relative intensity'); a1.legend(fontsize=7)
+    a1.set_title('same width, different wings', fontsize=9)
+    names = ['natural (τ = 16.2 ns)', 'Doppler, 500 K vapour cell', 'Doppler, 5772 K (thermal)']
+    vals = [9.8e6, 1.70e9, 5.8e9]
+    cols = [RED, BLUE, ORANGE]
+    y = np.arange(len(names))
+    a2.barh(y, vals, color=cols); a2.set_xscale('log')
+    for i, v in enumerate(vals):
+        a2.text(v * 1.2, i, ('%.1f MHz' % (v / 1e6)) if v < 1e9 else ('%.1f GHz' % (v / 1e9)), va='center', fontsize=7)
+    a2.set_yticks(y); a2.set_yticklabels(names, fontsize=8); a2.set_xlim(1e6, 1e11)
+    a2.set_xlabel('FWHM (Hz)'); a2.set_title('widths of the sodium D₂ line (589 nm)', fontsize=9)
+    f.tight_layout()
+    save('SPL-2-profiles')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
