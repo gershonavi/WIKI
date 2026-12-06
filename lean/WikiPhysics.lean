@@ -293,6 +293,8 @@ import WikiPhysics.ThermalEnergyStorage
 import WikiPhysics.ThermodynamicCycle
 import WikiPhysics.ThermalEquilibrium
 import WikiPhysics.ThermodynamicEquations
+import WikiPhysics.ThermodynamicState
+import WikiPhysics.ThermodynamicSystem
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
