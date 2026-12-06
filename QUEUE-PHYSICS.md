@@ -342,7 +342,7 @@
 - [x] Space physics
 - [x] Specific heat capacity
 - [x] Spectral line
-- [ ] Spin 1/2
+- [x] Spin 1/2
 - [ ] Spin–orbit interaction
 - [ ] Spinor
 - [ ] Spinthariscope
