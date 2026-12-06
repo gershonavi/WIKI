@@ -201,6 +201,7 @@ import WikiPhysics.BeyondStandardModel
 import WikiPhysics.PhysicsEducation
 import WikiPhysics.PlanckPostulate
 import WikiPhysics.PlanckRelation
+import WikiPhysics.PointParticle
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
