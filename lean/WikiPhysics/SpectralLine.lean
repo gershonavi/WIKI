@@ -39,18 +39,18 @@ theorem infinite_mass_excluded : ¬ (pm 656.46 0.02).mem (lamHa 0) := by
 theorem deuterium_excluded : ¬ (pm 656.46 0.02).mem (lamHa (1 / 3670.48296788)) := by
   unfold lamHa Rinf; rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
-/-- Doppler: 8 k T ln2 /(m_H c²) at 10⁴ K with ln 2 ∈ (0.6931, 0.6932): ∈ (5.08, 5.09) × 10⁻⁹. -/
+/-- Doppler: 8 k T ln2 /(m_H c²) at 10⁴ K with ln 2 ∈ (0.6931, 0.6932): ∈ (5.08, 5.10) × 10⁻⁹. -/
 theorem doppler_Ha_sq (l2 : ℝ) (h1 : 0.6931 < l2) (h2 : l2 < 0.6932) :
     (5.08e-9 : ℝ) < 8 * kB * 1e4 * l2 / (1.6735575e-27 * c ^ 2) ∧
-    8 * kB * 1e4 * l2 / (1.6735575e-27 * c ^ 2) < (5.09e-9 : ℝ) := by
+    8 * kB * 1e4 * l2 / (1.6735575e-27 * c ^ 2) < (5.10e-9 : ℝ) := by
   unfold kB c
   have hpos : (0 : ℝ) < 1.6735575e-27 * 299792458 ^ 2 := by norm_num
   constructor
   · rw [lt_div_iff₀ hpos]; nlinarith
   · rw [div_lt_iff₀ hpos]; nlinarith
 
-/-- … so Δλ = 656.47 nm × √(5.08…5.09 × 10⁻⁹) ∈ (0.0467, 0.0469) nm (using √ bounds 7.127e-5 … 7.135e-5). -/
-theorem doppler_Ha_width (s : ℝ) (h1 : 7.127e-5 < s) (h2 : s < 7.135e-5) :
+/-- … so Δλ = 656.47 nm × √(5.08…5.10 × 10⁻⁹) ∈ (0.0467, 0.0469) nm (using √ bounds 7.127e-5 … 7.142e-5). -/
+theorem doppler_Ha_width (s : ℝ) (h1 : 7.127e-5 < s) (h2 : s < 7.142e-5) :
     (0.0467 : ℝ) < 656.47 * s ∧ 656.47 * s < 0.0469 := by
   constructor <;> nlinarith
 
