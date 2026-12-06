@@ -17867,6 +17867,65 @@ def pls_modelock():
     save('PLS-2-modelock')
 
 
+
+@fig('QCM-1-phase')
+def qcm_phase():
+    f, a = plt.subplots(figsize=(7.2, 5.0))
+    mu = np.linspace(0, 330, 200)
+    Tb = 157 * np.sqrt(np.clip(1 - (mu / 360) ** 2, 0, 1))
+    a.plot(mu, Tb, color=INK, lw=2, ls=':', label='crossover (lattice, μ < T)')
+    mu2 = np.linspace(330, 420, 100)
+    Tb2 = 157 * np.sqrt(np.clip(1 - (330 / 360) ** 2, 0, 1)) * (1 - (mu2 - 330) / 90) ** 0.6
+    a.plot(mu2, Tb2, color=INK, lw=2.5, label='conjectured first-order line')
+    a.plot([330], [157 * np.sqrt(1 - (330 / 360) ** 2)], marker='*', ms=16, color=RED, label='critical point (conjectured)')
+    a.fill_between(np.r_[mu, mu2], 0, np.r_[Tb, Tb2], color=BLUE, alpha=0.10)
+    a.text(60, 60, 'hadron gas\n(confined)', fontsize=10, color=BLUE)
+    a.text(150, 210, 'quark–gluon plasma', fontsize=11, color=RED)
+    a.text(440, 30, 'quark matter\n(colour-superconducting,\nCFL at very high μ)', fontsize=9, color=GREEN)
+    a.plot([308], [0], marker='o', ms=8, color=ORANGE, clip_on=False, zorder=5)
+    a.annotate('nuclear matter\nμ ≈ 308 MeV', (308, 2), (215, 45), fontsize=8.5, arrowprops=dict(arrowstyle='->', color=ORANGE))
+    a.annotate('early universe', (3, 290), (60, 290), fontsize=9, arrowprops=dict(arrowstyle='->', color=GREY), va='center')
+    a.annotate('', (3, 330), (3, 10), arrowprops=dict(arrowstyle='->', color=GREY, lw=1.5))
+    a.plot([1, 8, 80], [156, 155, 150], ls='', marker='s', color=GREY, zorder=6)
+    a.annotate('chemical freeze-out:\nLHC, RHIC, SPS', (80, 150), (120, 185), fontsize=8, color=GREY, arrowprops=dict(arrowstyle='->', color=GREY))
+    a.set_xlim(0, 620); a.set_ylim(0, 340)
+    a.set_xlabel('quark chemical potential μ (MeV)'); a.set_ylabel('temperature T (MeV)')
+    a.set_title('schematic QCD phase diagram (only T_pc ≈ 156.5 MeV at μ = 0 is computed)', fontsize=9)
+    a.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('QCM-1-phase')
+
+
+@fig('QCM-2-bag')
+def qcm_bag():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    T = np.linspace(60, 300, 600)
+    for b, col in [(145, GREY), (218, RED)]:
+        B = b ** 4
+        pq = 37 * np.pi ** 2 / 90 * T ** 4 - B
+        pp = 3 * np.pi ** 2 / 90 * T ** 4
+        p = np.maximum(pq, pp)
+        Tc = (90 * B / (34 * np.pi ** 2)) ** 0.25
+        a1.plot(T, p / T ** 4, color=col, lw=2, label=f'bag model, B^(1/4) = {b} MeV: T_c = {Tc:.0f} MeV')
+    a1.axhline(37 * np.pi ** 2 / 90, color=BLUE, ls='--', lw=1)
+    a1.text(205, 37 * np.pi ** 2 / 90 + 0.1, 'free QGP (g = 37)', color=BLUE, fontsize=8)
+    a1.axhline(3 * np.pi ** 2 / 90, color=GREEN, ls='--', lw=1)
+    a1.text(205, 3 * np.pi ** 2 / 90 + 0.1, 'pion gas (g = 3)', color=GREEN, fontsize=8)
+    a1.axvspan(155, 158, color=ORANGE, alpha=0.35, label='lattice T_pc = 156.5 ± 1.5 MeV')
+    a1.set_xlabel('T (MeV)'); a1.set_ylabel('p / T⁴'); a1.set_ylim(0, 4.6); a1.legend(fontsize=7, loc='center right')
+    a1.set_title('pressure: pions vs. quarks and gluons', fontsize=9)
+    labels = ['pions', 'QGP u,d', 'QGP u,d,s']
+    gl = [3, 16, 16]; gq = [0, 21, 31.5]
+    a2.bar(labels, gl, color=[GREEN, BLUE, BLUE], label='bosons (pions / gluons)')
+    a2.bar(labels, gq, bottom=gl, color=RED, label='quarks + antiquarks (× 7/8)')
+    for i, tot in enumerate([3, 37, 47.5]):
+        a2.text(i, tot + 1, f'g = {tot:g}', ha='center', fontsize=9)
+    a2.set_ylabel('effective degrees of freedom g'); a2.set_ylim(0, 55); a2.legend(fontsize=8, loc='upper left')
+    a2.set_title('deconfinement releases colour degrees of freedom', fontsize=9)
+    f.tight_layout()
+    save('QCM-2-bag')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -284,7 +284,7 @@
 - [x] Probability amplitude
 - [x] Projectile
 - [x] Pulsed laser
-- [ ] QCD matter
+- [x] QCD matter
 - [ ] QCD vacuum
 - [ ] Quantum contextuality
 - [ ] Quantum fluctuation
