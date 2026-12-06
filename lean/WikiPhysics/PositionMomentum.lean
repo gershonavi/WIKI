@@ -20,7 +20,7 @@ namespace WikiPhysics.PositionMomentum
 open Complex
 
 theorem gaussian_product (σ : ℝ) (hσ : σ ≠ 0) : σ * (1 / (2 * σ)) = 1 / 2 := by
-  field_simp
+  first | (field_simp; ring) | field_simp
 
 /-- ħ = h/2π with the exact h; the bounds use 3.141592 < π < 3.141593. -/
 theorem electron_dp : (5.27e-25 : ℝ) < h / (2 * Real.pi) / (2 * 1e-10) ∧ h / (2 * Real.pi) / (2 * 1e-10) < 5.28e-25 := by
@@ -53,9 +53,7 @@ theorem bloch_periodic (k a : ℝ) (ha : a ≠ 0) (n : ℤ) :
   have ha' : (a : ℂ) ≠ 0 := by exact_mod_cast ha
   have e : I * ((k + 2 * Real.pi / a : ℝ) : ℂ) * ((n : ℂ) * (a : ℂ)) =
       I * (k : ℂ) * ((n : ℂ) * (a : ℂ)) + (n : ℂ) * (2 * (Real.pi : ℂ) * I) := by
-    push_cast
-    field_simp
-    ring
+    first | (push_cast; field_simp; ring) | (push_cast; ring) | (push_cast; field_simp)
   rw [e, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
 
 theorem legendre_step (q dq p dp : ℝ) : p * dq = (q * p + dq * p) - q * p - 0 * dp + 0 := by ring
