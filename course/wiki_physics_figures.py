@@ -23368,6 +23368,54 @@ def trp_plate():
     save('TRP-2-plate')
 
 
+@fig('TVM-1-waveguide')
+def tvm_waveguide():
+    f = plt.figure(figsize=(10, 4.4))
+    a, b = 22.86, 10.16
+    x = np.linspace(0, a, 120); y = np.linspace(0, b, 60)
+    X, Y = np.meshgrid(x, y)
+    pats = [('TE₁₀', np.sin(np.pi * X / a)), ('TE₂₀', np.sin(2 * np.pi * X / a)),
+            ('TE₁₁ (|E|)', np.sqrt((np.cos(np.pi * X / a) * np.sin(np.pi * Y / b)) ** 2 * (1 / b) ** 2 + (np.sin(np.pi * X / a) * np.cos(np.pi * Y / b)) ** 2 * (1 / a) ** 2))]
+    for i, (lab, Z) in enumerate(pats):
+        ax = f.add_axes([0.04 + 0.19 * (i % 2), 0.55 - 0.47 * (i // 2), 0.17, 0.36])
+        ax.imshow(np.abs(Z) if i == 2 else Z, extent=[0, a, 0, b], cmap='RdBu_r' if i < 2 else 'viridis', aspect='equal', origin='lower')
+        ax.set_title(lab, fontsize=9); ax.set_xticks([]); ax.set_yticks([])
+    ax = f.add_axes([0.45, 0.13, 0.52, 0.78])
+    c = 299792458.0
+    beta = np.linspace(0, 600, 400)
+    for (m, n, col) in [(1, 0, BLUE), (2, 0, GREEN), (0, 1, ORANGE), (1, 1, RED)]:
+        kc = np.pi * np.sqrt((m / (a * 1e-3)) ** 2 + (n / (b * 1e-3)) ** 2)
+        fr = c / (2 * np.pi) * np.sqrt(beta ** 2 + kc ** 2)
+        ax.plot(beta, fr / 1e9, color=col, lw=2, label='TE%d%d, f_c = %.2f GHz' % (m, n, c * kc / (2 * np.pi) / 1e9))
+    ax.plot(beta, c * beta / (2 * np.pi) / 1e9, color=GREY, ls='--', lw=1, label='free space (TEM)')
+    ax.axhspan(6.557, 13.114, color=BLUE, alpha=0.08); ax.text(20, 9.5, 'single-mode band', fontsize=8, color=BLUE)
+    ax.set_xlabel('propagation constant β (rad/m)'); ax.set_ylabel('frequency (GHz)'); ax.set_ylim(0, 25)
+    ax.legend(fontsize=7, loc='lower right'); ax.set_title('WR-90 rectangular waveguide, 22.86 × 10.16 mm', fontsize=9)
+    save('TVM-1-waveguide')
+
+
+@fig('TVM-2-laser')
+def tvm_laser():
+    from scipy.special import eval_hermite, eval_genlaguerre
+    f, axs = plt.subplots(2, 4, figsize=(10, 5))
+    x = np.linspace(-3, 3, 200); X, Y = np.meshgrid(x, x)
+    hg = [(0, 0), (1, 0), (1, 1), (2, 1)]
+    for ax, (m, n) in zip(axs[0], hg):
+        I = (eval_hermite(m, np.sqrt(2) * X) * np.exp(-X ** 2)) ** 2 * (eval_hermite(n, np.sqrt(2) * Y) * np.exp(-Y ** 2)) ** 2
+        ax.imshow(I, cmap='inferno', extent=[-3, 3, -3, 3]); ax.set_title('TEM%d%d (HG): %d lobes' % (m, n, (m + 1) * (n + 1)), fontsize=8)
+        ax.axis('off')
+    lg = [(0, 1), (1, 1), (2, 1), (0, 2)]
+    R2 = X ** 2 + Y ** 2; PHI = np.arctan2(Y, X)
+    for ax, (p, l) in zip(axs[1], lg):
+        rho = 2 * R2
+        I = rho ** l * eval_genlaguerre(p, l, rho) ** 2 * np.cos(l * PHI) ** 2 * np.exp(-rho)
+        ax.imshow(I, cmap='inferno', extent=[-3, 3, -3, 3]); ax.set_title('TEM%d%d (LG): 2l(p+1) = %d' % (p, l, 2 * l * (p + 1)), fontsize=8)
+        ax.axis('off')
+    f.suptitle('laser transverse modes: Hermite–Gaussian (top) and Laguerre–Gaussian (bottom)', fontsize=10)
+    f.tight_layout()
+    save('TVM-2-laser')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

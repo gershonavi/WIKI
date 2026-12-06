@@ -378,7 +378,7 @@
 - [x] Topological order
 - [x] Transformation optics
 - [x] Transport phenomena
-- [ ] Transverse mode
+- [x] Transverse mode
 - [ ] Tsunami warning system
 - [ ] Tunable metamaterial
 - [=] Turbulence — מכוסה בוויקיפדיה העברית: זרימה טורבולנטית
