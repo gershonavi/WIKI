@@ -19078,6 +19078,63 @@ def rgr_running():
     save('RGR-2-running')
 
 
+@fig('RTL-1-table')
+def rtl_table():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.8, 4.4), gridspec_kw={'width_ratios': [1.1, 1]})
+    names = {(0, 0): 'scalar', (1, 0): 'Weyl L', (0, 1): 'Weyl R', (1, 1): '4-vector', (2, 0): 'self-dual\n2-form',
+             (0, 2): 'anti-self-\ndual 2-form', (2, 2): 'traceless\nsym. tensor'}
+    for i in range(4):
+        for j in range(4):
+            d = (i + 1) * (j + 1)
+            spin = (i + j) % 2 == 1
+            a1.add_patch(Rectangle((i, 3 - j), 1, 1, fc=(ORANGE if spin else BLUE), alpha=0.18 + 0.04 * d / 4, ec='white'))
+            a1.text(i + 0.5, 3 - j + 0.62, str(d), ha='center', fontsize=11, color=INK)
+            if (i, j) in names:
+                a1.text(i + 0.5, 3 - j + 0.25, names[(i, j)], ha='center', fontsize=6.5, color=INK)
+    a1.set_xlim(0, 4); a1.set_ylim(0, 4); a1.set_aspect('equal')
+    a1.set_xticks([0.5, 1.5, 2.5, 3.5]); a1.set_xticklabels(['0', '1/2', '1', '3/2']); a1.set_xlabel('m')
+    a1.set_yticks([3.5, 2.5, 1.5, 0.5]); a1.set_yticklabels(['0', '1/2', '1', '3/2']); a1.set_ylabel('n')
+    a1.set_title('(m, n): dimension (2m+1)(2n+1); orange = spinorial (m+n half-integer)', fontsize=8)
+    reps = [('(1/2,1/2)', [0, 1]), ('(1,1/2)', [0.5, 1.5]), ('(1,1)', [0, 1, 2]), ('(3/2,1/2)', [1, 2])]
+    y = 0
+    for lab, js in reps:
+        x = 0
+        for jj in js:
+            w = 2 * jj + 1
+            a2.add_patch(Rectangle((x, y), w, 0.7, fc=GREEN, alpha=0.3 + 0.15 * jj, ec='white'))
+            a2.text(x + w / 2, y + 0.35, 'j=%s' % ({0: '0', 0.5: '1/2', 1: '1', 1.5: '3/2', 2: '2'}[jj]), ha='center', va='center', fontsize=8)
+            x += w
+        a2.text(-0.3, y + 0.35, lab, ha='right', va='center', fontsize=9)
+        a2.text(x + 0.2, y + 0.35, '= %d' % x, va='center', fontsize=9)
+        y += 1
+    a2.set_xlim(-2.5, 11); a2.set_ylim(-0.3, 4); a2.axis('off')
+    a2.set_title('restriction to rotations: spins |m−n| … m+n, each once', fontsize=9)
+    f.tight_layout()
+    save('RTL-1-table')
+
+
+@fig('RTL-2-spinor')
+def rtl_spinor():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    th = np.linspace(0, 4 * np.pi, 400)
+    a1.plot(np.degrees(th), np.cos(th / 2), color=ORANGE, lw=2, label='spinor component: cos(θ/2)')
+    a1.plot(np.degrees(th), np.cos(th), color=BLUE, lw=2, label='vector component: cos θ')
+    for x in [360, 720]:
+        a1.axvline(x, color=GREY, ls=':')
+    a1.text(370, -1.22, '360°: spinor → −spinor', fontsize=8, color=ORANGE); a1.set_ylim(-1.3, 1.3)
+    a1.set_xlabel('rotation angle θ (degrees)'); a1.set_xticks([0, 180, 360, 540, 720])
+    a1.legend(fontsize=8, loc='upper center', ncol=2); a1.set_ylim(-1.3, 1.55); a1.set_title('SU(2) → SO(3) is 2 : 1', fontsize=9)
+    al = np.linspace(0, 1500, 600)
+    a2.plot(al, 1 + np.cos(np.radians(al) / 2), color=ORANGE, lw=2, label='spin ½: period 720°')
+    a2.plot(al, 1 + np.cos(np.radians(al)), color=BLUE, lw=1.2, ls='--', label='if single-valued: period 360°')
+    a2.axvspan(716.8 - 3.8, 716.8 + 3.8, color=RED, alpha=0.3)
+    a2.text(740, 2.15, 'measured 716.8 ± 3.8° (Rauch et al. 1978)', fontsize=8, color=RED); a2.set_ylim(0, 2.9)
+    a2.set_xlabel('neutron spin precession angle α (degrees)'); a2.set_ylabel('interferometer intensity (arb.)')
+    a2.legend(fontsize=8, loc='upper left', ncol=2); a2.set_title('neutron interferometry sees the sign', fontsize=9)
+    f.tight_layout()
+    save('RTL-2-spinor')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

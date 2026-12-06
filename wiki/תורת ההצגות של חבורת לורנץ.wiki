@@ -1,0 +1,713 @@
+[[חבורת לורנץ]] היא [[חבורת לי]] של סימטריות של ה[[מרחב-זמן]] של [[תורת היחסות הפרטית]]. אפשר לממש את החבורה הזו כאוסף של [[מטריצה|מטריצות]], של [[העתקה לינארית|העתקות לינאריות]] או של [[אופרטור אוניטרי|אופרטורים אוניטריים]] על [[מרחב הילברט]] כלשהו; יש לה מגוון של [[הצגה של חבורת לי|הצגות]]. החבורה חשובה משום שתורת היחסות הפרטית ו[[מכניקת הקוונטים]] הן שתי התאוריות הפיזיקליות המבוססות ביותר, והשילוב של שתיהן הוא חקר ההצגות האוניטריות האינסוף-ממדיות של חבורת לורנץ. להצגות האלה יש גם חשיבות היסטורית בפיזיקה המרכזית וגם קשרים לתאוריות ספקולטיביות בנות זמננו.
+
+התפתחות תורת ההצגות הלכה בעקבות התפתחות התורה הכללית יותר של הצגות של [[חבורה פשוטה למחצה|חבורות פשוטות למחצה]], בעיקר בזכות [[אלי קרטן]] ו[[הרמן וייל]], אבל חבורת לורנץ זכתה גם לתשומת לב מיוחדת בגלל חשיבותה בפיזיקה. בין התורמים הבולטים: הפיזיקאי [[יוג'ין ויגנר|א"פ ויגנר]] והמתמטיקאי [[ולנטיין ברגמן]], עם [[משוואות ברגמן–ויגנר|תוכנית ברגמן–ויגנר]], שאחת ממסקנותיה, בקירוב, היא ש'''סיווג כל ההצגות האוניטריות של חבורת לורנץ הלא-הומוגנית שקול לסיווג כל משוואות הגלים היחסותיות האפשריות'''. את סיווג ההצגות האי-פריקות האינסוף-ממדיות של חבורת לורנץ השלים ב-1947 [[הריש-צ'נדרה]], דוקטורנט של [[פול דיראק]] בפיזיקה תאורטית שהפך מאוחר יותר למתמטיקאי. עבודה קרובה מאוד פורסמה באופן בלתי תלוי באותה שנה בידי ברגמן, ובידי [[ישראל גלפנד]] ו[[מרק ניימרק]].
+
+התורה המלאה של ההצגות הסוף-ממדיות של [[אלגברת לי]] של חבורת לורנץ נגזרת מהמסגרת הכללית של תורת ההצגות של [[אלגברת לי פשוטה למחצה|אלגברות לי פשוטות למחצה]]. את ההצגות הסוף-ממדיות של [[רכיב קשירות|רכיב הקשירות]] <math>\mathrm{SO}(3;1)^+</math> של חבורת לורנץ המלאה <math>\mathrm O(3;1)</math> מקבלים בעזרת [[התאמת לי]] ו[[אקספוננט של מטריצה|האקספוננט של מטריצה]]. תורת ההצגות הסוף-ממדיות המלאה של [[חבורת כיסוי אוניברסלית|חבורת הכיסוי האוניברסלית]] (וגם [[חבורת ספין|חבורת הספין]], כיסוי כפול) <math>\mathrm{SL}(2,\mathbb C)</math> של <math>\mathrm{SO}(3;1)^+</math> מתקבלת ומוצגת במפורש כפעולה על מרחב פונקציות. אחר כך מוצגים הייצוגים של [[סימטריית T|היפוך הזמן]] ו[[זוגיות (פיזיקה)|היפוך המרחב]], וכך מושלמת התורה הסוף-ממדית לחבורת לורנץ המלאה; ומתוארות התכונות הכלליות של הצגות <math>(m,n)</math>. נדונה פעולה על מרחבי פונקציות, עם [[הרמוניות כדוריות]] ו[[המשוואה הדיפרנציאלית של רימן|פונקציות P של רימן]] כדוגמאות. המקרה האינסוף-ממדי של ההצגות האוניטריות האי-פריקות ממומש בסדרה הראשית ובסדרה המשלימה של <math>\mathrm{SL}(2,\mathbb C)</math>. לבסוף מוצגת [[נוסחת פלנשרל]] של <math>\mathrm{SL}(2,\mathbb C)</math>, וההצגות של <math>\mathrm{SO}(3,1)</math> מסווגות וממומשות לאלגברות לי.
+
+'''מפת הדרכים בקצרה.''' (1) האלגברה של חבורת לורנץ, אחרי "סיבוך", מתפרקת לשני עותקים בלתי תלויים של אלגברת התנע הזוויתי. (2) הצגות של כל עותק מסומנות ב"ספין" <math>0,\tfrac12,1,\dots</math>, ולכן הצגות של חבורת לורנץ מסומנות בזוג <math>(m,n)</math>. (3) כשעוברים מהאלגברה לחבורה, החבורה אינה פשוטת-קשר — יש לה כיסוי כפול <math>\mathrm{SL}(2,\mathbb C)</math> — ולכן חלק מההצגות דו-ערכיות: אלה הספינורים. (4) אף הצגה סוף-ממדית (פרט לטריוויאלית) אינה אוניטרית; ההצגות האוניטריות, שמכניקת הקוונטים זקוקה להן, הן אינסוף-ממדיות.
+
+== הצגות סוף-ממדיות ==
+תורת ההצגות של חבורות באופן כללי, ושל חבורות לי בפרט, היא נושא עשיר מאוד. לחבורת לורנץ יש תכונות שהופכות אותה ל"נוחה" ואחרות שהופכות אותה ל"לא כל כך נוחה" בהקשר של תורת ההצגות: החבורה [[חבורה פשוטה|פשוטה]], ולכן [[אלגברת לי פשוטה למחצה|פשוטה למחצה]], אבל היא אינה [[קבוצה קשירה|קשירה]], ואף אחד מרכיביה אינו [[מרחב פשוט קשר|פשוט קשר]]. נוסף על כך, חבורת לורנץ אינה [[מרחב קומפקטי|קומפקטית]].
+
+בהצגות סוף-ממדיות, הפשטות למחצה פירושה שאפשר לטפל בחבורת לורנץ באותה דרך כמו בחבורות פשוטות למחצה אחרות, בעזרת תורה מפותחת היטב. נוסף על כך, כל ההצגות בנויות מהצגות [[הצגה אי-פריקה|אי-פריקות]], משום שלאלגברת לי יש ''תכונת הפריקות המלאה''. אבל אי-הקומפקטיות של חבורת לורנץ, יחד עם היעדר הקשירות הפשוטה, מונעים טיפול בכל ההיבטים במסגרת הפשוטה שחלה על חבורות קומפקטיות ופשוטות קשר. אי-קומפקטיות פירושה, לחבורת לי פשוטה וקשירה, שאין לה הצגות [[הצגה אוניטרית|אוניטריות]] סוף-ממדיות לא טריוויאליות. היעדר קשירות פשוטה מוליד את [[הצגת ספין|הצגות הספין]] של החבורה. אי-הקשירות פירושה שבהצגות של חבורת לורנץ המלאה צריך לטפל בנפרד ב[[סימטריית T|היפוך הזמן]] וב[[זוגיות (פיזיקה)|היפוך הכיוון המרחבי]].
+
+=== היסטוריה ===
+התפתחות תורת ההצגות הסוף-ממדיות של חבורת לורנץ הולכת ברובה בעקבות תורת ההצגות הכללית. תורת לי נולדה אצל [[סופוס לי]] ב-1873. עד 1888 [[רשימת חבורות לי פשוטות|סיווג אלגברות לי הפשוטות]] הושלם בעיקרו בידי [[וילהלם קילינג]]. ב-1913 הושלם בידי [[אלי קרטן]] [[משפט המשקל העליון]] להצגות של אלגברות לי פשוטות — הדרך שבה נלך כאן. [[ריכרד בראואר]] היה אחראי, בשנים 1935–1938, לפיתוח [[מטריצות וייל–בראואר]], שמתארות כיצד אפשר לשכן הצגות ספין של אלגברת לורנץ ב[[אלגברת קליפורד|אלגברות קליפורד]]. חבורת לורנץ זכתה גם לתשומת לב מיוחדת בתורת ההצגות בגלל חשיבותה החריגה בפיזיקה. המתמטיקאים [[הרמן וייל]] והריש-צ'נדרה והפיזיקאים [[יוג'ין ויגנר]] ו[[ולנטיין ברגמן]] תרמו תרומות משמעותיות הן לתורת ההצגות הכללית והן לחבורת לורנץ בפרט. הפיזיקאי [[פול דיראק]] היה אולי הראשון שקשר את הכול באופן גלוי ליישום מעשי בעל חשיבות מתמשכת, עם [[משוואת דיראק]] ב-1928.
+
+=== אלגברת לי ===
+את ההצגות האי-פריקות של אלגברת לי של חבורת לורנץ אפשר לגזור על ידי פירוק האלגברה למכפלה ישרה של שתי תת-אלגברות. כל תת-אלגברה איזומורפית ל-<math>\mathfrak{su}(2)</math>, וההצגות האי-פריקות של <math>\mathfrak{su}(2)</math> מסומנות בחצאי-שלמים אי-שליליים. לכן ההצגות האי-פריקות של אלגברת לי של חבורת לורנץ מסומנות בזוגות סדורים <math>(m,n)</math> של חצאי-שלמים אי-שליליים.
+
+הפרק הזה עוסק בהצגות הלינאריות המרוכבות האי-פריקות של ה[[סיבוך (אלגברה)|סיבוך]] <math>\mathfrak{so}(3;1)_\mathbb C</math> של אלגברת לי <math>\mathfrak{so}(3;1)</math> של חבורת לורנץ. בסיס נוח ל-<math>\mathfrak{so}(3;1)</math> נתון בשלושת ה[[#נוסחאות מפורשות|יוצרים]] <math>J_i</math> של ה[[סיבוב|סיבובים]] ובשלושת היוצרים <math>K_i</math> של ה[[טרנספורמציית לורנץ|בוסטים]]. יחסי החילוף שלהם הם
+:<math>[J_i,J_j]=i\varepsilon_{ijk}J_k,\qquad[J_i,K_j]=i\varepsilon_{ijk}K_k,\qquad[K_i,K_j]=-i\varepsilon_{ijk}J_k.</math>
+(הראשון: הסיבובים יוצרים את אלגברת התנע הזוויתי; השני: <math>\mathbf K</math> הוא וקטור תחת סיבובים; השלישי, עם הסימן השלילי: שני בוסטים בכיוונים שונים מרכיבים סיבוב — [[סיבוב ויגנר|סיבוב תומאס–ויגנר]].)
+
+מסבכים את אלגברת לי, ומחליפים את הבסיס לרכיבים של שני האידיאלים שלה:
+:<math>\mathbf A=\frac{\mathbf J+i\mathbf K}2,\qquad\mathbf B=\frac{\mathbf J-i\mathbf K}2.</math>
+הרכיבים של <math>\mathbf A=(A_1,A_2,A_3)</math> ושל <math>\mathbf B=(B_1,B_2,B_3)</math> מקיימים כל אחד בנפרד את [[יחס חילוף|יחסי החילוף]] של אלגברת לי <math>\mathfrak{su}(2)</math>, ונוסף על כך הם מתחלפים זה עם זה:
+:<math>[A_i,A_j]=i\varepsilon_{ijk}A_k,\qquad[B_i,B_j]=i\varepsilon_{ijk}B_k,\qquad[A_i,B_j]=0,</math>
+כאשר <math>i,j,k</math> הם אינדקסים שמקבלים את הערכים 1, 2, 3, ו-<math>\varepsilon_{ijk}</math> הוא [[סמל לוי-צ'יוויטה]] התלת-ממדי.
+
+'''החישוב, צעד אחר צעד.''' נחשב את <math>[A_i,B_j]</math>:
+:<math>4[A_i,B_j]=[J_i+iK_i,\ J_j-iK_j]=[J_i,J_j]-i[J_i,K_j]+i[K_i,J_j]+[K_i,K_j].</math>
+נציב: <math>[J_i,J_j]=i\varepsilon_{ijk}J_k</math>; <math>-i[J_i,K_j]=-i\cdot i\varepsilon_{ijk}K_k=\varepsilon_{ijk}K_k</math>; <math>i[K_i,J_j]=-i[J_j,K_i]=-i\cdot i\varepsilon_{jik}K_k=\varepsilon_{jik}K_k=-\varepsilon_{ijk}K_k</math>; <math>[K_i,K_j]=-i\varepsilon_{ijk}J_k</math>. הסכום: <math>i\varepsilon J+\varepsilon K-\varepsilon K-i\varepsilon J=0</math>. באותו אופן, <math>4[A_i,A_j]=[J_i,J_j]+i[J_i,K_j]+i[K_i,J_j]-[K_i,K_j]=i\varepsilon_{ijk}(J_k+J_k)+i\cdot i\varepsilon_{ijk}(K_k+K_k)=2i\varepsilon_{ijk}(J_k+iK_k)=4i\varepsilon_{ijk}A_k</math>. הסימן השלילי ב-<math>[K,K]</math> הוא בדיוק מה שגורם לפירוק לעבוד.
+
+נסמן ב-<math>\mathbf A_\mathbb C</math> וב-<math>\mathbf B_\mathbb C</math> את ה[[פרישה לינארית|פרישות הלינאריות]] המרוכבות של <math>\mathbf A</math> ושל <math>\mathbf B</math>. יש האיזומורפיזמים
+{{משוואה|<math>\begin{align}
+\mathfrak{so}(3;1)\hookrightarrow\mathfrak{so}(3;1)_\mathbb C&\cong\mathbf A_\mathbb C\oplus\mathbf B_\mathbb C\cong\mathfrak{su}(2)_\mathbb C\oplus\mathfrak{su}(2)_\mathbb C\\
+&\cong\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)\\
+&\cong\mathfrak{sl}(2,\mathbb C)\oplus i\,\mathfrak{sl}(2,\mathbb C)=\mathfrak{sl}(2,\mathbb C)_\mathbb C\hookleftarrow\mathfrak{sl}(2,\mathbb C),
+\end{align}</math>|A1}}
+כאשר <math>\mathfrak{sl}(2,\mathbb C)</math> הוא הסיבוך של <math>\mathfrak{su}(2)\cong\mathbf A\cong\mathbf B</math>.
+
+התועלת באיזומורפיזמים האלה נובעת מכך שכל [[תורת ההצגות של SU(2)|ההצגות האי-פריקות של <math>\mathfrak{su}(2)</math>]], ולכן כל ההצגות הלינאריות המרוכבות האי-פריקות של <math>\mathfrak{sl}(2,\mathbb C)</math>, ידועות. ההצגה הלינארית המרוכבת האי-פריקה של <math>\mathfrak{sl}(2,\mathbb C)</math> איזומורפית לאחת מ[[הצגת משקל עליון|הצגות המשקל העליון]], והן מפורטות להלן.
+
+==== התכסיס האוניטרי ====
+אלגברת לי <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math> היא אלגברת לי של <math>\mathrm{SL}(2,\mathbb C)\times\mathrm{SL}(2,\mathbb C)</math>. היא מכילה את תת-החבורה הקומפקטית <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math>, עם אלגברת לי <math>\mathfrak{su}(2)\oplus\mathfrak{su}(2)</math>. האחרונה היא צורה ממשית קומפקטית של <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math>. לכן, לפי הטענה הראשונה של [[התכסיס האוניטרי]] (של וייל), יש התאמה חד-חד-ערכית בין הצגות של <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math> להצגות הולומורפיות של <math>\mathrm{SL}(2,\mathbb C)\times\mathrm{SL}(2,\mathbb C)</math>.
+
+בגלל הקומפקטיות, [[משפט פטר–וייל]] חל על <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math>, ולכן אפשר להסתמך על האורתונורמליות של [[קרקטר (תורת ההצגות)|הקרקטרים]] האי-פריקים. ההצגות האוניטריות האי-פריקות של <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math> הן בדיוק ה[[מכפלה טנזורית|מכפלות הטנזוריות]] של הצגות אוניטריות אי-פריקות של <math>\mathrm{SU}(2)</math>.
+
+בזכות הקשירות הפשוטה, מיישמים את הטענה השנייה של התכסיס האוניטרי. יש התאמה חד-חד-ערכית בין האובייקטים ברשימה הבאה:
+* הצגות הולומורפיות של <math>\mathrm{SL}(2,\mathbb C)\times\mathrm{SL}(2,\mathbb C)</math>;
+* הצגות חלקות של <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math>;
+* הצגות לינאריות ממשיות של <math>\mathfrak{su}(2)\oplus\mathfrak{su}(2)</math>;
+* הצגות לינאריות מרוכבות של <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math>.
+
+מכפלות טנזוריות של הצגות מופיעות ברמת אלגברת לי באחת משתי צורות:
+{{משוואה|<math>\begin{align}
+\pi_1\otimes\pi_2(X)&=\pi_1(X)\otimes\mathrm{Id}_V+\mathrm{Id}_U\otimes\pi_2(X),&X&\in\mathfrak g,\\
+\pi_1\otimes\pi_2(X,Y)&=\pi_1(X)\otimes\mathrm{Id}_V+\mathrm{Id}_U\otimes\pi_2(Y),&(X,Y)&\in\mathfrak g\oplus\mathfrak g,
+\end{align}</math>|A0}}
+כאשר <math>\mathrm{Id}</math> הוא אופרטור הזהות. (הצורה הזו היא נגזרת של <math>e^{tX}\otimes e^{tX}</math> לפי <math>t</math> ב-0 — [[כלל לייבניץ]].) כאן הכוונה לפירוש השני. הצגות המשקל העליון של <math>\mathfrak{sl}(2,\mathbb C)</math> מסומנות ב-<math>\mu</math>, עבור <math>\mu=0,\tfrac12,1,\dots</math> (המשקלים העליונים הם למעשה <math>2\mu=0,1,2,\dots</math>, אבל הסימון כאן מותאם לזה של <math>\mathfrak{so}(3;1)</math>). המכפלות הטנזוריות של שני גורמים לינאריים מרוכבים כאלה יוצרות אז את ההצגות הלינאריות המרוכבות האי-פריקות של <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math>.
+
+לבסוף, ההצגות ה-<math>\mathbb R</math>-לינאריות של ה[[צורה ממשית (תורת לי)|צורות הממשיות]] שבקצה השמאלי, <math>\mathfrak{so}(3;1)</math>, ובקצה הימני, <math>\mathfrak{sl}(2,\mathbb C)</math>, ב-(A1), מתקבלות מההצגות ה-<math>\mathbb C</math>-לינאריות של <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math> שתוארו בפסקה הקודמת.
+
+==== הצגות (μ, ν) של sl(2, C) ====
+ההצגות הלינאריות המרוכבות של הסיבוך של <math>\mathfrak{sl}(2,\mathbb C)</math>, <math>\mathfrak{sl}(2,\mathbb C)_\mathbb C</math>, שמתקבלות דרך האיזומורפיזמים ב-(A1), נמצאות בהתאמה חד-חד-ערכית עם ההצגות הלינאריות הממשיות של <math>\mathfrak{sl}(2,\mathbb C)</math>. לכן קבוצת כל ההצגות האי-פריקות ה''לינאריות הממשיות'' של <math>\mathfrak{sl}(2,\mathbb C)</math> מסומנת בזוג <math>(\mu,\nu)</math>. ההצגות הלינאריות המרוכבות, שמתאימות בדיוק לסיבוך של ההצגות הלינאריות הממשיות של <math>\mathfrak{su}(2)</math>, הן מהצורה <math>(\mu,0)</math>, וההצגות הלינאריות-הצמודות הן <math>(0,\nu)</math>. כל השאר לינאריות ממשית בלבד. תכונות הלינאריות נובעות מהשיכון הקנוני (הקצה הימני ב-(A1)) של <math>\mathfrak{sl}(2,\mathbb C)</math> בסיבוך שלה. הצגות מהצורה <math>(\nu,\nu)</math> או <math>(\mu,\nu)\oplus(\nu,\mu)</math> ניתנות במטריצות ''ממשיות'' (האחרונות אינן אי-פריקות). במפורש, הצגות <math>(\mu,\nu)</math> הלינאריות הממשיות של <math>\mathfrak{sl}(2,\mathbb C)</math> הן
+:<math>\varphi_{\mu,\nu}(X)=\left(\varphi_\mu\otimes\overline{\varphi_\nu}\right)(X)=\varphi_\mu(X)\otimes\mathrm{Id}_{2\nu+1}+\mathrm{Id}_{2\mu+1}\otimes\overline{\varphi_\nu(X)},\qquad X\in\mathfrak{sl}(2,\mathbb C),</math>
+כאשר <math>\varphi_\mu</math>, <math>\mu=0,\tfrac12,1,\tfrac32,\dots</math>, הן ההצגות הלינאריות המרוכבות האי-פריקות של <math>\mathfrak{sl}(2,\mathbb C)</math>, ו-<math>\overline{\varphi_\nu}</math> ההצגות הצמודות שלהן. (בספרות המתמטית נהוג לסמן <math>0,1,2,\dots</math>, אבל כאן נבחרו חצאי-שלמים כדי להתאים לסימון של <math>\mathfrak{so}(3,1)</math>; הממד של <math>\varphi_\mu</math> הוא <math>2\mu+1</math>.) כאן המכפלה הטנזורית מתפרשת במובן הראשון של (A0).
+
+==== הצגות (m, n) של so(3; 1) ====
+בעזרת האיזומורפיזמים ב-(A1), ובידיעת ההצגות הלינאריות המרוכבות האי-פריקות של <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math>, כשפותרים עבור <math>\mathbf J</math> ו-<math>\mathbf K</math> (<math>\mathbf J=\mathbf A+\mathbf B</math>, <math>\mathbf K=-i(\mathbf A-\mathbf B)</math>), מתקבלות כל ההצגות האי-פריקות של <math>\mathfrak{so}(3;1)_\mathbb C</math>, ובצמצום — של <math>\mathfrak{so}(3;1)</math>. ההצגות של <math>\mathfrak{so}(3;1)</math> שמתקבלות כך לינאריות ממשית (ולא לינאריות מרוכבת או צמודה), משום שהאלגברה אינה סגורה תחת הצמדה, אבל הן עדיין אי-פריקות. מכיוון ש-<math>\mathfrak{so}(3;1)</math> [[אלגברת לי פשוטה למחצה|פשוטה למחצה]], אפשר לבנות את כל ההצגות שלה כ[[סכום ישר|סכומים ישרים]] של האי-פריקות.
+
+לכן ההצגות האי-פריקות הסוף-ממדיות של אלגברת לורנץ מסווגות בזוג סדור של חצאי-שלמים, <math>m=\mu</math> ו-<math>n=\nu</math>, שנכתב בדרך כלל כ-
+:<math>(m,n)\equiv\pi_{(m,n)}:\mathfrak{so}(3;1)\to\mathfrak{gl}(V),</math>
+כאשר <math>V</math> מרחב וקטורי סוף-ממדי. הן נתונות באופן יחיד, עד כדי [[דמיון מטריצות|טרנספורמציית דמיון]], על ידי
+{{משוואה|<math>\begin{align}
+\pi_{(m,n)}(J_i)&=J_i^{(m)}\otimes1_{(2n+1)}+1_{(2m+1)}\otimes J_i^{(n)},\\
+\pi_{(m,n)}(K_i)&=-i\left(J_i^{(m)}\otimes1_{(2n+1)}-1_{(2m+1)}\otimes J_i^{(n)}\right),
+\end{align}</math>|A2}}
+כאשר <math>1_n</math> היא [[מטריצת היחידה]] בממד <math>n</math>, ו-
+:<math>\mathbf J^{(n)}=\left(J_1^{(n)},J_2^{(n)},J_3^{(n)}\right)</math>
+הן ההצגות האי-פריקות בממד <math>2n+1</math> של <math>\mathfrak{so}(3)\cong\mathfrak{su}(2)</math>, שנקראות גם [[מטריצות ספין]] או ''מטריצות תנע זוויתי''. במפורש,
+:<math>\begin{align}
+\left(J_1^{(j)}\right)_{a'a}&=\tfrac12\left(\sqrt{(j-a)(j+a+1)}\,\delta_{a',a+1}+\sqrt{(j+a)(j-a+1)}\,\delta_{a',a-1}\right),\\
+\left(J_2^{(j)}\right)_{a'a}&=\tfrac1{2i}\left(\sqrt{(j-a)(j+a+1)}\,\delta_{a',a+1}-\sqrt{(j+a)(j-a+1)}\,\delta_{a',a-1}\right),\\
+\left(J_3^{(j)}\right)_{a'a}&=a\,\delta_{a',a},
+\end{align}</math>
+כאשר <math>\delta</math> היא [[הדלתא של קרונקר]]. ברכיבים, עם <math>-m\le a,a'\le m</math> ו-<math>-n\le b,b'\le n</math>,
+:<math>\begin{align}
+\left(\pi_{(m,n)}(J_i)\right)_{a'b',ab}&=\delta_{b'b}\left(J_i^{(m)}\right)_{a'a}+\delta_{a'a}\left(J_i^{(n)}\right)_{b'b},\\
+\left(\pi_{(m,n)}(K_i)\right)_{a'b',ab}&=-i\left(\delta_{b'b}\left(J_i^{(m)}\right)_{a'a}-\delta_{a'a}\left(J_i^{(n)}\right)_{b'b}\right).
+\end{align}</math>
+
+'''דוגמה מחושבת — <math>j=\tfrac12</math> ו-<math>j=1</math>.''' עבור <math>j=\tfrac12</math>, <math>a\in\{\tfrac12,-\tfrac12\}</math>: <math>\sqrt{(j-a)(j+a+1)}</math> עם <math>a=-\tfrac12</math> הוא <math>\sqrt{1\cdot1}=1</math>, ולכן <math>J^{(1/2)}_1=\tfrac12\begin{pmatrix}0&1\\1&0\end{pmatrix}=\tfrac12\sigma_1</math>, ובאותו אופן <math>J^{(1/2)}_i=\tfrac12\sigma_i</math> — [[מטריצות פאולי]]. עבור <math>j=1</math>, עם <math>a\in\{1,0,-1\}</math>, המקדמים הם <math>\sqrt{(1-0)(1+0+1)}=\sqrt2</math>, ולכן <math>J^{(1)}_1=\tfrac1{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}</math>, ו-<math>J^{(1)}_3=\operatorname{diag}(1,0,-1)</math>. בדיקה: <math>(J^{(1)})^2=\sum_iJ_i^2=j(j+1)=2</math> כפול היחידה.
+
+'''דוגמה מחושבת — הצגת <math>(\tfrac12,0)</math>.''' מ-(A2), עם <math>n=0</math> (<math>J^{(0)}=0</math>, <math>1_{(1)}=1</math>): <math>\pi(J_i)=\tfrac12\sigma_i</math> ו-<math>\pi(K_i)=-\tfrac i2\sigma_i</math>. נבדוק את יחס החילוף השלישי: <math>[\pi(K_1),\pi(K_2)]=(-\tfrac i2)^2[\sigma_1,\sigma_2]=-\tfrac14\cdot2i\sigma_3=-\tfrac i2\sigma_3=-i\,\pi(J_3)</math> ✓. כאן <math>\mathbf A=\tfrac12(\mathbf J+i\mathbf K)=\tfrac12(\tfrac12\sigma+\tfrac12\sigma)=\tfrac12\boldsymbol\sigma</math> ו-<math>\mathbf B=0</math>: כל הפעולה ב"עותק A". בוסט ברפידיות <math>\zeta</math> לאורך ''z'' פועל כ-<math>e^{-i\zeta\pi(K_3)}=e^{-\zeta\sigma_3/2}=\operatorname{diag}(e^{-\zeta/2},e^{\zeta/2})</math> — ''לא'' אוניטרי, כמצופה.
+
+==== הצגות נפוצות ====
+{| class="wikitable" style="float:left; margin-right:1em"
+|+ הצגות אי-פריקות ל-<math>(m,n)</math> קטנים. בסוגריים: הממד.
+|-
+!
+! <math>m=0</math>
+! <math>\tfrac12</math>
+! <math>1</math>
+! <math>\tfrac32</math>
+|-
+! <math>n=0</math>
+| סקלר (1)
+| ספינור וייל שמאלי (2)
+| 2-תבנית דואלית-עצמית (3)
+| (4)
+|-
+! <math>\tfrac12</math>
+| ספינור וייל ימני (2)
+| ארבעה-וקטור (4)
+| (6)
+| (8)
+|-
+! <math>1</math>
+| 2-תבנית אנטי-דואלית-עצמית (3)
+| (6)
+| טנזור סימטרי חסר עקבה (9)
+| (12)
+|-
+! <math>\tfrac32</math>
+| (4) || (8) || (12) || (16)
+|}
+הצגות של אלגברת לי הזו משמשות בפיזיקה, משום שגדלים פיזיקליים רבים הם פונקציות, או אוספים של פונקציות, שמוגדרות על המרחב-זמן ומשתנות יחד תחת הצגה בממד מתאים.
+* הצגת <math>(0,0)</math> היא [[הצגה טריוויאלית|ההצגה הטריוויאלית]] החד-ממדית, ונישאת בידי תורות של [[שדה סקלרי|שדות סקלריים]] יחסותיים.
+* היוצרים הפרמיוניים של [[על-סימטריה]] משתנים תחת אחת מההצגות <math>(0,\tfrac12)</math> או <math>(\tfrac12,0)</math> (ספינורי וייל).
+* ה[[ארבעה-תנע]] של [[חלקיק]] (חסר מסה או [[מסה אינווריאנטית|בעל מסה]]) משתנה תחת הצגת <math>(\tfrac12,\tfrac12)</math>, [[ארבעה-וקטור]].
+* דוגמה פיזיקלית ל[[שדה טנזורי]] [[תבנית בילינארית סימטרית|סימטרי]] חסר עקבה <math>(1,1)</math> היא החלק חסר העקבה של [[טנזור האנרגיה-תנע]] <math>T^{\mu\nu}</math>. (ספירה: לטנזור סימטרי 4×4 יש 10 רכיבים; פחות העקבה — 9 = <math>3\times3</math>.)
+
+מכיוון שהצמדה מרוכבת מחליפה בין <math>(m,n)</math> ל-<math>(n,m)</math>, ל[[סכום ישר של הצגות|סכום הישר]] של <math>(m,n)</math> ו-<math>(n,m)</math> יש נציגים במטריצות ממשיות, ולכן יש לו חשיבות מיוחדת בפיזיקה.
+* <math>(\tfrac12,0)\oplus(0,\tfrac12)</math> היא הצגת [[ספינור דיראק]].
+* <math>(1,\tfrac12)\oplus(\tfrac12,1)</math> היא הצגת השדה של [[משוואת ריטה–שווינגר|ריטה–שווינגר]].
+* <math>(\tfrac32,0)\oplus(0,\tfrac32)</math> הייתה הסימטריה של ה[[גרביטינו]] ההיפותטי. אפשר לקבל אותה מהצגת <math>(1,\tfrac12)\oplus(\tfrac12,1)</math>.
+* <math>(1,0)\oplus(0,1)</math> היא ההצגה של שדה [[תבנית דיפרנציאלית|2-תבנית]] אינווריאנטי ל[[זוגיות (פיזיקה)|זוגיות]] (נקרא גם [[תבנית עקמומיות]]). [[טנזור השדה האלקטרומגנטי]] משתנה תחת ההצגה הזו.
+
+'''דוגמה — השדה האלקטרומגנטי כ-<math>(1,0)\oplus(0,1)</math>.''' נגדיר את הווקטור המרוכב <math>\mathbf F=\mathbf E+i\mathbf B</math> (ביחידות שבהן <math>c=1</math>). תחת סיבוב הוא וקטור. תחת בוסט במהירות <math>v</math> לאורך ''x'', טרנספורמציית השדות היא <math>E'_y=\gamma(E_y-vB_z)</math>, <math>B'_z=\gamma(B_z-vE_y)</math>, ובאופן דומה לרכיבים האחרים; בצורה מרוכבת, <math>F'_y=\gamma(F_y+ivF_z)</math>, <math>F'_z=\gamma(F_z-ivF_y)</math>, <math>F'_x=F_x</math>. עם <math>v=\tanh\zeta</math>, זה "סיבוב" של <math>(F_y,F_z)</math> בזווית ''מדומה'' <math>i\zeta</math> — כלומר בוסט פועל על <math>\mathbf F</math> כמו סיבוב מרוכב. לכן <math>\mathbf F</math> נושא את הצגה התלת-ממדית <math>(1,0)</math>, ו-<math>\overline{\mathbf F}=\mathbf E-i\mathbf B</math> את <math>(0,1)</math>. מכאן גם שני האינווריאנטים של השדה: <math>\mathbf F\cdot\mathbf F=(E^2-B^2)+2i\,\mathbf E\cdot\mathbf B</math> — החלק הממשי והמדומה שלו אינם תלויים במערכת הייחוס.
+
+[[קובץ:RTL-1-table.svg|ממוזער|500px|משמאל: ממדי ההצגות <math>(m,n)</math>, <math>(2m+1)(2n+1)</math>; בכתום — הצגות ספינוריות (<math>m+n</math> חצי-שלם). מימין: הפירוק לתת-הצגות של חבורת הסיבובים — ספינים <math>|m-n|,\dots,m+n</math>, כל אחד פעם אחת.]]
+
+=== החבורה ===
+הגישה בפרק הזה מבוססת על משפטים שבתורם מבוססים על [[התאמת לי]] היסודית. התאמת לי היא בעיקרה מילון בין חבורות לי קשירות לבין אלגברות לי. הקשר ביניהן הוא [[העתקה מעריכית (תורת לי)|ההעתקה המעריכית]] מאלגברת לי לחבורת לי, <math>\exp:\mathfrak g\to G</math>.
+
+אם <math>\pi:\mathfrak g\to\mathfrak{gl}(V)</math> היא הצגה, עבור מרחב וקטורי <math>V</math> כלשהו, מגדירים הצגה <math>\Pi</math> של רכיב הקשירות של <math>G</math> על ידי
+{{משוואה|<math>\begin{align}
+\Pi(g=e^{iX})&\equiv e^{i\pi(X)},&X&\in\mathfrak g,\quad g=e^{iX}\in\mathrm{im}(\exp),\\
+\Pi(g=g_1g_2\cdots g_n)&\equiv\Pi(g_1)\Pi(g_2)\cdots\Pi(g_n),&g&\notin\mathrm{im}(\exp),\quad g_1,\dots,g_n\in\mathrm{im}(\exp).
+\end{align}</math>|G2}}
+ההגדרה הזו חלה בין שההצגה המתקבלת פרויקטיבית ובין שלא.
+
+==== העתקה מעריכית על לחבורת SO(3, 1) ====
+מנקודת מבט מעשית, חשוב לדעת אם אפשר להשתמש בנוסחה הראשונה ב-(G2) לכל איברי ה''חבורה''. היא נכונה לכל <math>X\in\mathfrak g</math>, אבל במקרה הכללי, למשל ב-<math>\mathrm{SL}(2,\mathbb C)</math>, לא כל <math>g\in G</math> נמצאים בתמונה של <math>\exp</math>.
+
+אבל <math>\exp:\mathfrak{so}(3;1)\to\mathrm{SO}(3;1)^+</math> ''כן'' על. דרך אחת להראות זאת היא להשתמש באיזומורפיזם <math>\mathrm{SO}(3;1)^+\cong\mathrm{PGL}(2,\mathbb C)</math>, שהאחרון בהם הוא [[חבורת מביוס]]. זו מנה של <math>\mathrm{GL}(2,\mathbb C)</math>. נסמן את העתקת המנה ב-<math>p:\mathrm{GL}(2,\mathbb C)\to\mathrm{PGL}(2,\mathbb C)</math>. ההעתקה <math>\exp:\mathfrak{gl}(2,\mathbb C)\to\mathrm{GL}(2,\mathbb C)</math> על (כל מטריצה הפיכה מרוכבת היא אקספוננט: אפשר לקחת לוגריתם של כל [[צורת ז'ורדן|בלוק ז'ורדן]] הפיך, כי ב-<math>\mathbb C</math> כל מספר שונה מאפס הוא אקספוננט). נשתמש בהתאמת לי, כאשר <math>\pi</math> היא הדיפרנציאל של <math>p</math> בזהות. אז
+:<math>\forall X\in\mathfrak{gl}(2,\mathbb C):\quad p(\exp(iX))=\exp(i\pi(X)).</math>
+מכיוון שאגף שמאל על (גם <math>\exp</math> וגם <math>p</math> על), גם אגף ימין על, ולכן <math>\exp:\mathfrak{pgl}(2,\mathbb C)\to\mathrm{PGL}(2,\mathbb C)</math> על. לבסוף, חוזרים על הטיעון פעם נוספת, עכשיו עם האיזומורפיזם הידוע בין <math>\mathrm{SO}(3;1)^+</math> ל-<math>\mathrm{PGL}(2,\mathbb C)</math>, ומוצאים ש-<math>\exp</math> על לרכיב הקשירות של חבורת לורנץ.
+
+'''דוגמאות.''' בוסט לאורך ''x'' ברפידיות <math>\xi</math> וסיבוב סביב ''x'' בזווית <math>\theta</math> (בייצוג הארבעה-וקטורי, בקואורדינטות <math>(t,x,y,z)</math>):
+:<math>\exp(-i\xi K_1)=\begin{pmatrix}\cosh\xi&\sinh\xi&0&0\\\sinh\xi&\cosh\xi&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},\qquad\exp(-i\theta J_1)=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&\cos\theta&-\sin\theta\\0&0&\sin\theta&\cos\theta\end{pmatrix}.</math>
+הראשונה סימטרית והשנייה אורתוגונלית. (חישוב: <math>-iK_1</math> היא המטריצה עם 1 במקומות <math>(0,1),(1,0)</math>; ריבועה הוא ההטלה על המישור <math>(t,x)</math>, ולכן הטור של האקספוננט מתפצל לאיברים זוגיים, <math>\cosh\xi</math>, ואי-זוגיים, <math>\sinh\xi</math>.)
+
+==== החבורה היסודית ====
+חבורת לורנץ היא ''קשירה כפולה'', כלומר <math>\pi_1(\mathrm{SO}(3;1))</math> היא חבורה ששני איבריה הם שתי מחלקות שקילות של לולאות.
+
+'''הוכחה.''' כדי להציג את [[החבורה היסודית]] של <math>\mathrm{SO}(3;1)^+</math>, בוחנים את הטופולוגיה של חבורת הכיסוי שלה, <math>\mathrm{SL}(2,\mathbb C)</math>. לפי [[פירוק פולרי|משפט הפירוק הפולרי]], כל מטריצה <math>\lambda\in\mathrm{SL}(2,\mathbb C)</math> ניתנת לכתיבה ''יחידה'' כ-
+:<math>\lambda=ue^h,</math>
+כאשר <math>u</math> [[מטריצה אוניטרית|אוניטרית]] עם [[דטרמיננטה]] 1, ולכן ב-<math>\mathrm{SU}(2)</math>, ו-<math>h</math> [[מטריצה הרמיטית|הרמיטית]] עם [[עקבה (אלגברה לינארית)|עקבה]] אפס. תנאי העקבה והדטרמיננטה נותנים:
+:<math>h=\begin{pmatrix}c&a-ib\\a+ib&-c\end{pmatrix},\ (a,b,c)\in\mathbb R^3,\qquad u=\begin{pmatrix}d+ie&f+ig\\-f+ig&d-ie\end{pmatrix},\ (d,e,f,g)\in\mathbb R^4,\ d^2+e^2+f^2+g^2=1.</math>
+(<math>\det u=d^2+e^2+f^2+g^2</math>, ולכן תנאי הדטרמיננטה הוא בדיוק משוואת [[ספירה (טופולוגיה)|הספירה]] <math>\mathbb S^3</math>.) ההעתקה החד-חד-ערכית והרציפה בבירור היא [[הומאומורפיזם]] עם הפכית רציפה (המקום של <math>u</math> מזוהה עם <math>\mathbb S^3\subset\mathbb R^4</math>):
+:<math>\begin{cases}\mathbb R^3\times\mathbb S^3\to\mathrm{SL}(2,\mathbb C)\\(r,s)\mapsto u(s)e^{h(r)}\end{cases}</math>
+וזה מראה במפורש ש-<math>\mathrm{SL}(2,\mathbb C)</math> פשוטת קשר (<math>\mathbb R^3</math> ו-<math>\mathbb S^3</math> שתיהן פשוטות קשר). אבל <math>\mathrm{SO}(3;1)^+\cong\mathrm{SL}(2,\mathbb C)/\{\pm I\}</math>, כאשר <math>\{\pm I\}</math> הוא ה[[מרכז (תורת החבורות)|מרכז]] של <math>\mathrm{SL}(2,\mathbb C)</math>. זיהוי של <math>\lambda</math> ו-<math>-\lambda</math> שקול לזיהוי <math>u</math> עם <math>-u</math>, וזה שקול לזיהוי [[נקודות אנטיפודליות]] על <math>\mathbb S^3</math>. לכן, טופולוגית,
+:<math>\mathrm{SO}(3;1)^+\cong\mathbb R^3\times(\mathbb S^3/\mathbb Z_2),</math>
+והגורם האחרון (<math>\cong\mathbb{RP}^3\cong\mathrm{SO}(3)</math>) אינו פשוט קשר: מסלול מ-<math>u</math> ל-<math>-u</math> ב-<math>\mathrm{SU}(2)\cong\mathbb S^3</math> ''הוא'' לולאה ב-<math>\mathbb S^3/\mathbb Z_2</math>, משום ש-<math>u</math> ו-<math>-u</math> נקודות אנטיפודליות, ואי אפשר לכווץ אותה לנקודה. אבל מסלול מ-<math>u</math> ל-<math>-u</math> ומשם שוב ל-<math>u</math> הוא לולאה ב-<math>\mathbb S^3</math> ו''לולאה כפולה'' ב-<math>\mathbb S^3/\mathbb Z_2</math> (בהתחשב בכך ש-<math>p(ue^h)=p(-ue^h)</math>, כאשר <math>p:\mathrm{SL}(2,\mathbb C)\to\mathrm{SO}(3;1)</math> היא העתקת הכיסוי), ש''כן'' ניתנת לכיווץ לנקודה (מזיזים אותה ברציפות הרחק מ-<math>-u</math> "למעלה" ב-<math>\mathbb S^3</math>, ומכווצים שם את המסלול לנקודה <math>u</math>). לכן <math>\pi_1(\mathrm{SO}(3;1))</math> היא חבורה בעלת שני איברים, <math>\mathbb Z_2</math>; או בפשטות, <math>\mathrm{SO}(3;1)</math> ''קשירה כפולה''. ∎
+
+'''המחשה — סיבוב ב-360°.''' המסלול <math>u(\theta)=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})</math>, <math>0\le\theta\le2\pi</math>, ב-<math>\mathrm{SU}(2)</math> מתחיל ב-<math>I</math> ומסתיים ב-<math>-I</math>; בחבורת לורנץ הוא סיבוב סביב ''z'' מ-0 עד 360° — לולאה סגורה שאי אפשר לכווץ. סיבוב ב-720° (<math>\theta</math> עד <math>4\pi</math>) חוזר ל-<math>I</math> גם למעלה, וניתן לכווץ — זה "[[תכסיס הצלחת|תכסיס הצלחת של דיראק]]".
+
+==== הצגות פרויקטיביות ====
+מכיוון של-<math>\pi_1(\mathrm{SO}(3;1)^+)</math> יש שני איברים, חלק מההצגות של אלגברת לי ייתנו [[הצגה פרויקטיבית|הצגות פרויקטיביות]]. כשידוע אם הצגה פרויקטיבית, הנוסחה (G2) חלה על כל איברי החבורה ועל כל ההצגות, כולל הפרויקטיביות — בהבנה שהנציג של איבר חבורה יהיה תלוי באיזה איבר של אלגברת לי (ה-<math>X</math> ב-(G2)) משמש לייצוג איבר החבורה בהצגה הסטנדרטית.
+
+בחבורת לורנץ, הצגת <math>(m,n)</math> פרויקטיבית כאשר <math>m+n</math> הוא חצי-שלם. ראו [[#ספינורים|ספינורים]].
+
+להצגה פרויקטיבית <math>\Pi</math> של <math>\mathrm{SO}(3;1)^+</math> מתקיים
+{{משוואה|<math>\left[\Pi(\Lambda_1)\Pi(\Lambda_2)\Pi^{-1}(\Lambda_1\Lambda_2)\right]^2=1\ \Rightarrow\ \Pi(\Lambda_1\Lambda_2)=\pm\Pi(\Lambda_1)\Pi(\Lambda_2),\qquad\Lambda_1,\Lambda_2\in\mathrm{SO}(3;1),</math>|G5}}
+משום שכל לולאה ב-<math>\mathrm{SO}(3;1)^+</math> שעוברים עליה פעמיים ניתנת, בזכות הקשירות הכפולה, ל[[מרחב כוויץ|כיווץ]] לנקודה, כך שמחלקת ההומוטופיה שלה היא של העתקה קבועה. מכאן ש-<math>\Pi</math> היא פונקציה דו-ערכית. אי אפשר לבחור סימן באופן עקבי כדי לקבל הצגה רציפה של כל <math>\mathrm{SO}(3;1)^+</math>, אבל אפשר לעשות זאת ''מקומית'' סביב כל נקודה.
+
+'''דוגמה.''' בהצגת <math>(\tfrac12,0)</math>, נציג הסיבוב סביב ''z'' בזווית <math>\theta</math> הוא <math>e^{-i\theta\sigma_3/2}</math>. נבחר <math>\Lambda_1=\Lambda_2=R_z(\pi)</math> ונציגיהם <math>e^{-i\pi\sigma_3/2}=-i\sigma_3</math>. מכפלתם היא <math>(-i\sigma_3)^2=-I</math>, בעוד ש-<math>\Lambda_1\Lambda_2=R_z(2\pi)=1</math>, שנציגו (עם <math>X=0</math>) הוא <math>+I</math>: אכן <math>\Pi(\Lambda_1\Lambda_2)=-\Pi(\Lambda_1)\Pi(\Lambda_2)</math>.
+
+=== חבורת הכיסוי SL(2, C) ===
+נתייחס ל-<math>\mathfrak{sl}(2,\mathbb C)</math> כאל אלגברת לי ''ממשית'' עם הבסיס
+:<math>\left(\tfrac12\sigma_1,\tfrac12\sigma_2,\tfrac12\sigma_3,\tfrac i2\sigma_1,\tfrac i2\sigma_2,\tfrac i2\sigma_3\right)\equiv(j_1,j_2,j_3,k_1,k_2,k_3),</math>
+כאשר ה-<math>\sigma</math> הן [[מטריצות פאולי]]. מהיחסים
+{{משוואה|<math>[\sigma_i,\sigma_j]=2i\epsilon_{ijk}\sigma_k</math>|J1}}
+מתקבל
+{{משוואה|<math>[j_i,j_j]=i\epsilon_{ijk}j_k,\qquad[j_i,k_j]=i\epsilon_{ijk}k_k,\qquad[k_i,k_j]=-i\epsilon_{ijk}j_k,</math>|J2}}
+(למשל <math>[k_1,k_2]=(\tfrac i2)^2[\sigma_1,\sigma_2]=-\tfrac14\cdot2i\sigma_3=-i\cdot\tfrac12\sigma_3=-ij_3</math>), שהם בדיוק בצורת יחסי החילוף של <math>\mathfrak{so}(3;1)</math> בכתיב תלת-ממדי. לכן ההעתקה <math>J_i\leftrightarrow j_i</math>, <math>K_i\leftrightarrow k_i</math>, שהורחבה בלינאריות, היא איזומורפיזם. מכיוון ש-<math>\mathrm{SL}(2,\mathbb C)</math> פשוטת קשר, היא [[חבורת כיסוי אוניברסלית|חבורת הכיסוי האוניברסלית]] של <math>\mathrm{SO}(3;1)^+</math>.
+
+==== מבט גאומטרי ====
+יהי <math>p_g(t)</math>, <math>0\le t\le1</math>, מסלול מ-<math>1\in\mathrm{SO}(3;1)^+</math> ל-<math>g\in\mathrm{SO}(3;1)^+</math>; נסמן את מחלקת ההומוטופיה שלו ב-<math>[p_g]</math>, ונסמן ב-<math>\pi_g</math> את קבוצת כל מחלקות ההומוטופיה האלה. נגדיר את הקבוצה
+{{משוואה|<math>G=\{(g,[p_g]):g\in\mathrm{SO}(3;1)^+,\ [p_g]\in\pi_g\}</math>|C1}}
+ונצייד אותה בפעולת הכפל
+{{משוואה|<math>(g_1,[p_1])(g_2,[p_2])=(g_1g_2,[p_{12}]),</math>|C2}}
+כאשר <math>p_{12}</math> הוא [[החבורה היסודית#הגדרה|כפל המסלולים]] של <math>p_1</math> ו-<math>p_2</math> (את השני מזיזים בכפל משמאל ב-<math>g_1</math>):
+:<math>p_{12}(t)=(p_1*p_2)(t)=\begin{cases}p_1(2t),&0\le t\le\tfrac12,\\g_1\,p_2(2t-1),&\tfrac12\le t\le1.\end{cases}</math>
+עם הכפל הזה <math>G</math> הופכת ל[[חבורה (מבנה אלגברי)|חבורה]] איזומורפית ל-<math>\mathrm{SL}(2,\mathbb C)</math>, חבורת הכיסוי האוניברסלית של <math>\mathrm{SO}(3;1)^+</math>. מכיוון שלכל <math>\pi_g</math> יש שני איברים, לפי הבנייה הזו יש [[העתקת כיסוי|העתקת כיסוי 2:1]], <math>p:G\to\mathrm{SO}(3;1)^+</math>. לפי תורת [[חבורת כיסוי|חבורות הכיסוי]], אלגברות לי <math>\mathfrak{so}(3;1)</math>, <math>\mathfrak{sl}(2,\mathbb C)</math> ו-<math>\mathfrak g</math> של <math>G</math> כולן איזומורפיות. העתקת הכיסוי היא פשוט <math>p(g,[p_g])=g</math>.
+
+==== מבט אלגברי ====
+למבט אלגברי על חבורת הכיסוי האוניברסלית, נניח ל-<math>\mathrm{SL}(2,\mathbb C)</math> לפעול על קבוצת כל המטריצות ההרמיטיות 2×2, <math>\mathfrak h</math>, על ידי
+{{משוואה|<math>\begin{cases}\mathbf P(A):\mathfrak h\to\mathfrak h\\X\mapsto AXA^\dagger\end{cases}\qquad A\in\mathrm{SL}(2,\mathbb C).</math>|C3}}
+(<math>AXA^\dagger</math> הרמיטית כאשר <math>X</math> הרמיטית, ו-<math>\mathbf P(AB)X=ABXB^\dagger A^\dagger=\mathbf P(A)\mathbf P(B)X</math>, כלומר <math>\mathbf P</math> הומומורפיזם.) הפעולה על <math>\mathfrak h</math> לינארית. איבר של <math>\mathfrak h</math> אפשר לכתוב בצורה
+{{משוואה|<math>X=\begin{pmatrix}\xi_4+\xi_3&\xi_1+i\xi_2\\\xi_1-i\xi_2&\xi_4-\xi_3\end{pmatrix},\qquad\xi_1,\dots,\xi_4\in\mathbb R.</math>|C4}}
+ההעתקה <math>\mathbf P</math> היא הומומורפיזם של חבורות ל-<math>\mathrm{GL}(\mathfrak h)\subset\mathrm{End}(\mathfrak h)</math>. לכן <math>\mathbf P:\mathrm{SL}(2,\mathbb C)\to\mathrm{GL}(\mathfrak h)</math> היא הצגה 4-ממדית של <math>\mathrm{SL}(2,\mathbb C)</math>. הגרעין שלה צריך בפרט לשלוח את מטריצת היחידה לעצמה, <math>AIA^\dagger=AA^\dagger=I</math>, ולכן <math>A^\dagger=A^{-1}</math>. לכן <math>AX=XA</math> לכל <math>X</math>, ל-<math>A</math> בגרעין, ולפי [[הלמה של שור]] <math>A</math> היא כפולה של היחידה, שחייבת להיות <math>\pm I</math> משום ש-<math>\det A=1</math>. המרחב <math>\mathfrak h</math> מועתק ל[[מרחב מינקובסקי]] <math>\mathbf M^4</math> דרך
+{{משוואה|<math>X=(\xi_1,\xi_2,\xi_3,\xi_4)\leftrightarrow\overrightarrow{(\xi_1,\xi_2,\xi_3,\xi_4)}=(x,y,z,t)=\overrightarrow X.</math>|C5}}
+הפעולה של <math>\mathbf P(A)</math> על <math>\mathfrak h</math> שומרת על דטרמיננטות. ההצגה המושרית <math>\mathbf p</math> של <math>\mathrm{SL}(2,\mathbb C)</math> על <math>\mathbb R^4</math>, דרך האיזומורפיזם שלעיל,
+{{משוואה|<math>\mathbf p(A)\overrightarrow X=\overrightarrow{AXA^\dagger}</math>|C6}}
+שומרת על המכפלה הפנימית של לורנץ, משום ש-
+:<math>-\det X=\xi_1^2+\xi_2^2+\xi_3^2-\xi_4^2=x^2+y^2+z^2-t^2.</math>
+(החישוב: <math>\det X=(\xi_4+\xi_3)(\xi_4-\xi_3)-(\xi_1+i\xi_2)(\xi_1-i\xi_2)=\xi_4^2-\xi_3^2-\xi_1^2-\xi_2^2</math>.) כלומר <math>\mathbf p(A)</math> שייכת לחבורת לורנץ המלאה <math>\mathrm{SO}(3;1)</math>. לפי [[משפט הקשירות הראשי]], מכיוון ש-<math>\mathrm{SL}(2,\mathbb C)</math> קשירה, גם התמונה שלה תחת <math>\mathbf p</math> קשירה, ולכן מוכלת ב-<math>\mathrm{SO}(3;1)^+</math>.
+
+אפשר להראות ש[[דחיפה קדימה (דיפרנציאל)|העתקת לי]] של <math>\mathbf p:\mathrm{SL}(2,\mathbb C)\to\mathrm{SO}(3;1)^+</math> היא איזומורפיזם של אלגברות לי, <math>\pi:\mathfrak{sl}(2,\mathbb C)\to\mathfrak{so}(3;1)</math>. ההעתקה <math>\mathbf P</math> גם על. לכן <math>\mathrm{SL}(2,\mathbb C)</math>, משום שהיא פשוטת קשר, היא חבורת הכיסוי האוניברסלית של <math>\mathrm{SO}(3;1)^+</math>, איזומורפית לחבורה <math>G</math> שלעיל.
+
+'''דוגמה מחושבת — בוסט וסיבוב.'''
+* <math>A=\operatorname{diag}(e^{\zeta/2},e^{-\zeta/2})</math>: <math>AXA^\dagger</math> מכפיל את <math>X_{11}=t+z</math> ב-<math>e^\zeta</math>, את <math>X_{22}=t-z</math> ב-<math>e^{-\zeta}</math>, ואת הרכיבים שמחוץ לאלכסון (<math>x\pm iy</math>) ב-<math>e^{\zeta/2}e^{-\zeta/2}=1</math>. כלומר <math>t'=t\cosh\zeta+z\sinh\zeta</math>, <math>z'=z\cosh\zeta+t\sinh\zeta</math> — בוסט ברפידיות <math>\zeta</math> לאורך ''z''. (<math>(t'+z')(t'-z')=(t+z)(t-z)</math>.)
+* <math>A=\operatorname{diag}(e^{-i\theta/2},e^{i\theta/2})</math>: הרכיב <math>x+iy</math> (מקום <math>X_{12}</math> בסימון (C4), שם <math>\xi_1+i\xi_2</math>) מוכפל ב-<math>e^{-i\theta/2}\cdot\overline{e^{i\theta/2}}=e^{-i\theta}</math> — סיבוב בזווית <math>\theta</math> במישור <math>xy</math>. עבור <math>\theta=2\pi</math>, <math>A=-I</math>, וסיבוב ב-360° הוא הזהות על המרחב-זמן אבל <math>-I</math> בחבורת הכיסוי.
+
+==== אי-עליות ההעתקה המעריכית על SL(2, C) ====
+ההעתקה המעריכית <math>\exp:\mathfrak{sl}(2,\mathbb C)\to\mathrm{SL}(2,\mathbb C)</math> אינה על. המטריצה
+{{משוואה|<math>q=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}</math>|S6}}
+נמצאת ב-<math>\mathrm{SL}(2,\mathbb C)</math>, אבל אין <math>Q\in\mathfrak{sl}(2,\mathbb C)</math> כך ש-<math>q=\exp(Q)</math>.
+'''למה.''' ל-<math>Q\in\mathfrak{sl}(2,\mathbb C)</math> (עקבה אפס) ערכים עצמיים <math>\pm\lambda</math>. אם <math>\lambda\ne0</math>, <math>Q</math> לכסינה, וגם <math>e^Q</math> לכסינה, עם ערכים עצמיים <math>e^{\pm\lambda}</math>. כדי לקבל את הערכים העצמיים של <math>q</math> (<math>-1</math> פעמיים) צריך <math>e^\lambda=e^{-\lambda}=-1</math>, ואז <math>e^Q</math> לכסינה עם ערך עצמי כפול <math>-1</math>, כלומר <math>e^Q=-I\ne q</math>. אם <math>\lambda=0</math>, <math>Q</math> נילפוטנטית ו-<math>e^Q=I+Q</math>, שערכיה העצמיים 1. בשני המקרים <math>e^Q\ne q</math>.
+
+באופן כללי, אם <math>g</math> איבר של חבורת לי קשירה <math>G</math> עם אלגברת לי <math>\mathfrak g</math>, אז, לפי התאמת לי,
+{{משוואה|<math>g=\exp(X_1)\cdots\exp(X_n),\qquad X_1,\dots,X_n\in\mathfrak g.</math>|S7}}
+את המטריצה <math>q</math> אפשר לכתוב כ-
+{{משוואה|<math>q=\exp(-X)\exp(i\pi H)=\exp\begin{pmatrix}0&-1\\0&0\end{pmatrix}\exp\left(i\pi\begin{pmatrix}1&0\\0&-1\end{pmatrix}\right)=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\begin{pmatrix}-1&0\\0&-1\end{pmatrix}=\begin{pmatrix}-1&1\\0&-1\end{pmatrix}.</math>|S8}}
+(הגורם הראשון: <math>X^2=0</math>, ולכן <math>e^{-X}=I-X</math>. השני: <math>e^{i\pi}=e^{-i\pi}=-1</math>.)
+
+=== מימוש ההצגות של SL(2, C) ושל sl(2, C) ===
+את ההצגות הלינאריות המרוכבות של <math>\mathfrak{sl}(2,\mathbb C)</math> ושל <math>\mathrm{SL}(2,\mathbb C)</math> קל יותר לקבל מאשר את ההצגות של <math>\mathfrak{so}(3;1)^+</math>. ההצגות ה[[פונקציה הולומורפית|הולומורפיות]] של החבורה (שפירושן שהצגת אלגברת לי המתאימה לינארית מרוכבת) קשורות להצגות הלינאריות המרוכבות של אלגברת לי באקספוננציאציה. ההצגות הלינאריות הממשיות של <math>\mathfrak{sl}(2,\mathbb C)</math> הן בדיוק הצגות <math>(\mu,\nu)</math>, וגם אותן אפשר להעלות לאקספוננט. הצגות <math>(\mu,0)</math> לינאריות מרוכבות, והן (איזומורפיות ל)הצגות המשקל העליון.
+
+בפרק הזה משמשת, לנוחות, המוסכמה המתמטית: איברי אלגברת לי שונים בגורם <math>i</math>, ואין גורם <math>i</math> בהעתקה המעריכית, בהשוואה למוסכמה הפיזיקלית שבשאר הערך. יהי הבסיס של <math>\mathfrak{sl}(2,\mathbb C)</math>
+{{משוואה|<math>H=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad X=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad Y=\begin{pmatrix}0&0\\1&0\end{pmatrix}.</math>|S1}}
+הבחירה והסימון הזה סטנדרטיים בספרות המתמטית; היחסים הם <math>[H,X]=2X</math>, <math>[H,Y]=-2Y</math>, <math>[X,Y]=H</math>.
+
+==== הצגות לינאריות מרוכבות ====
+את ההצגות ההולומורפיות האי-פריקות בממד <math>n+1</math> של <math>\mathrm{SL}(2,\mathbb C)</math>, <math>n\ge0</math>, אפשר לממש על המרחב של [[פולינום הומוגני|הפולינומים ההומוגניים]] מ[[מעלה של פולינום|מעלה]] <math>n</math> בשני משתנים, <math>\mathbf P^2_n</math>, שאיבריו הם
+:<math>P\begin{pmatrix}z_1\\z_2\end{pmatrix}=c_nz_1^n+c_{n-1}z_1^{n-1}z_2+\cdots+c_0z_2^n,\qquad c_0,c_1,\dots,c_n\in\mathbb C.</math>
+הפעולה של <math>\mathrm{SL}(2,\mathbb C)</math> נתונה על ידי
+{{משוואה|<math>(\phi_n(g)P)\begin{pmatrix}z_1\\z_2\end{pmatrix}=\left[\phi_n\begin{pmatrix}a&b\\c&d\end{pmatrix}P\right]\begin{pmatrix}z_1\\z_2\end{pmatrix}=P\left(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}\begin{pmatrix}z_1\\z_2\end{pmatrix}\right),\qquad P\in\mathbf P^2_n.</math>|S2}}
+(ההפכי הכרחי כדי שתתקבל הצגה: <math>\phi_n(gh)=\phi_n(g)\phi_n(h)</math>.) הפעולה המתאימה של <math>\mathfrak{sl}(2,\mathbb C)</math>, על איברי הבסיס, היא (גוזרים את <math>P(e^{-tE}z)</math> לפי <math>t</math> ב-0, לפי כלל השרשרת)
+{{משוואה|<math>\phi_n(H)=-z_1\frac\partial{\partial z_1}+z_2\frac\partial{\partial z_2},\qquad\phi_n(X)=-z_2\frac\partial{\partial z_1},\qquad\phi_n(Y)=-z_1\frac\partial{\partial z_2}.</math>|S5}}
+בבחירת בסיס ל-<math>\mathbf P^2_n</math>, ההצגות האלה נעשות אלגברות לי של מטריצות.
+
+'''דוגמה — <math>n=2</math> (ממד 3).''' בבסיס <math>(z_1^2,\ z_1z_2,\ z_2^2)</math>: <math>\phi_2(H)</math> פועל על <math>z_1^az_2^b</math> כמכפלה ב-<math>b-a</math>, כלומר <math>\operatorname{diag}(-2,0,2)</math> — המשקלים <math>-2,0,2</math>, משקל עליון <math>2=2\mu</math> עם <math>\mu=1</math>. <math>\phi_2(X)=-z_2\partial_1</math> שולח <math>z_1^2\mapsto-2z_1z_2</math>, <math>z_1z_2\mapsto-z_2^2</math>, <math>z_2^2\mapsto0</math> — מטריצה נילפוטנטית שמעלה משקל ב-2. זו הצגת ספין 1, שקולה להצגה הצמודה (האדג'וינטית) של <math>\mathfrak{sl}(2,\mathbb C)</math>.
+
+==== הצגות לינאריות ממשיות ====
+את הצגות <math>(\mu,\nu)</math> מממשים על מרחב של פולינומים <math>\mathbf P^2_{\mu,\nu}</math> ב-<math>z_1,\overline{z_1},z_2,\overline{z_2}</math>, הומוגניים ממעלה <math>\mu</math> ב-<math>z_1,z_2</math> והומוגניים ממעלה <math>\nu</math> ב-<math>\overline{z_1},\overline{z_2}</math> (כאן <math>\mu,\nu</math> שלמים, כלומר כפליים מהסימון שלעיל). ההצגות נתונות על ידי
+{{משוואה|<math>(\phi_{\mu,\nu}(g)P)\begin{pmatrix}z_1\\z_2\end{pmatrix}=P\left(\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}\begin{pmatrix}z_1\\z_2\end{pmatrix}\right),\qquad P\in\mathbf P^2_{\mu,\nu}.</math>|S6}}
+שוב בגזירה מוצאים
+{{משוואה|<math>\begin{align}
+\phi_{\mu,\nu}(E)P=&-\frac{\partial P}{\partial z_1}(E_{11}z_1+E_{12}z_2)-\frac{\partial P}{\partial z_2}(E_{21}z_1+E_{22}z_2)\\
+&-\frac{\partial P}{\partial\overline{z_1}}\left(\overline{E_{11}}\,\overline{z_1}+\overline{E_{12}}\,\overline{z_2}\right)-\frac{\partial P}{\partial\overline{z_2}}\left(\overline{E_{21}}\,\overline{z_1}+\overline{E_{22}}\,\overline{z_2}\right),\qquad E\in\mathfrak{sl}(2,\mathbb C),
+\end{align}</math>|S7}}
+ובפרט לאיברי הבסיס
+{{משוואה|<math>\begin{align}
+\phi_{\mu,\nu}(H)&=-z_1\frac\partial{\partial z_1}+z_2\frac\partial{\partial z_2}-\overline{z_1}\frac\partial{\partial\overline{z_1}}+\overline{z_2}\frac\partial{\partial\overline{z_2}},\\
+\phi_{\mu,\nu}(X)&=-z_2\frac\partial{\partial z_1}-\overline{z_2}\frac\partial{\partial\overline{z_1}},\\
+\phi_{\mu,\nu}(Y)&=-z_1\frac\partial{\partial z_2}-\overline{z_1}\frac\partial{\partial\overline{z_2}}.
+\end{align}</math>|S8}}
+'''דוגמה — <math>(1,1)</math> במעלות, כלומר הארבעה-וקטור.''' המרחב נפרש על ידי <math>z_1\overline{z_1},\ z_1\overline{z_2},\ z_2\overline{z_1},\ z_2\overline{z_2}</math> — 4 פונקציות, שהן בדיוק רכיבי המטריצה ההרמיטית <math>zz^\dagger</math>. זו בדיוק ההצגה <math>X\mapsto AXA^\dagger</math> שראינו במבט האלגברי: הארבעה-וקטור הוא <math>(\tfrac12,\tfrac12)</math>.
+
+=== תכונות של הצגות (m, n) ===
+הצגות <math>(m,n)</math>, שהוגדרו לעיל דרך (A1) (כצמצומים לצורה הממשית <math>\mathfrak{so}(3;1)</math>) של מכפלות טנזוריות של הצגות לינאריות מרוכבות אי-פריקות <math>\pi_{m=\mu}</math> ו-<math>\pi_{n=\nu}</math> של <math>\mathfrak{sl}(2,\mathbb C)</math>, הן אי-פריקות, והן ההצגות האי-פריקות היחידות.
+* האי-פריקות נובעת מהתכסיס האוניטרי, ומכך שהצגה <math>\Pi</math> של <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math> אי-פריקה אם ורק אם <math>\Pi=\Pi_\mu\otimes\Pi_\nu</math>, כאשר <math>\Pi_\mu,\Pi_\nu</math> הצגות אי-פריקות של <math>\mathrm{SU}(2)</math>.
+* היחידות נובעת מכך שה-<math>\Pi_m</math> הן ההצגות האי-פריקות היחידות של <math>\mathrm{SU}(2)</math>, וזו אחת המסקנות של משפט המשקל העליון.
+
+==== אופרטורי קזימיר ====
+באלגברת לורנץ, [[אופרטור קזימיר|אופרטורי קזימיר]] הם איברים מרכזיים של [[האלגברה העוטפת האוניברסלית]], ולכן, לפי [[הלמה של שור]], הם פועלים כסקלרים על כל הצגה אי-פריקה. בתורה הסוף-ממדית נוח לעבור לסיבוך ולהשתמש בפירוק <math>\mathfrak{so}(3,1)_\mathbb C\cong\mathbf A_\mathbb C\oplus\mathbf B_\mathbb C</math>, כאשר כל אחד מ-<math>\mathbf A_\mathbb C</math> ו-<math>\mathbf B_\mathbb C</math> הוא עותק של <math>\mathfrak{sl}(2,\mathbb C)</math> (כאן <math>\mathfrak{su}(2)_\mathbb C</math>, עם היוצרים <math>A_i</math> ו-<math>B_i</math>).
+
+בנרמול הזה, אפשר לקחת את אופרטורי קזימיר הריבועיים של שני הגורמים כ-
+:<math>\Omega_A=A_1^2+A_2^2+A_3^2,\qquad\Omega_B=B_1^2+B_2^2+B_3^2,</math>
+או, באופן שקול, עם <math>A_\pm=A_1\pm iA_2</math> ו-<math>B_\pm=B_1\pm iB_2</math>,
+:<math>\Omega_A=A_3^2+\tfrac12(A_+A_-+A_-A_+),\qquad\Omega_B=B_3^2+\tfrac12(B_+B_-+B_-B_+).</math>
+מכיוון ששני הגורמים מתחלפים, <math>\Omega_A</math> ו-<math>\Omega_B</math> מרכזיים באלגברה העוטפת האוניברסלית של <math>\mathfrak{so}(3,1)_\mathbb C</math>. בחירה מנורמלת נוחה של זוג אופרטורי קזימיר ריבועיים בלתי תלויים אלגברית לאלגברת לורנץ היא לכן
+:<math>C_1=2(\Omega_A+\Omega_B),\qquad C_2=\Omega_A-\Omega_B.</math>
+במונחי יוצרי הסיבוב והבוסט:
+:<math>C_1=\mathbf J^2-\mathbf K^2,\qquad C_2=i\,\mathbf J\cdot\mathbf K.</math>
+(החישוב: <math>4\Omega_A=(\mathbf J+i\mathbf K)^2=\mathbf J^2-\mathbf K^2+i(\mathbf J\cdot\mathbf K+\mathbf K\cdot\mathbf J)</math>, ו-<math>4\Omega_B</math> עם <math>-i</math>. סכום: <math>2(\Omega_A+\Omega_B)=\mathbf J^2-\mathbf K^2</math>. הפרש: <math>\Omega_A-\Omega_B=\tfrac i2(\mathbf J\cdot\mathbf K+\mathbf K\cdot\mathbf J)=i\mathbf J\cdot\mathbf K</math>, משום ש-<math>\mathbf J\cdot\mathbf K-\mathbf K\cdot\mathbf J=\sum_i[J_i,K_i]=\sum_ii\varepsilon_{iik}K_k=0</math>.)
+
+אם <math>(m,n)</math> היא ההצגה האי-פריקה שמתקבלת מהצגת ספין <math>m</math> של <math>\mathbf A</math> ומהצגת ספין <math>n</math> של <math>\mathbf B</math>, אז <math>\Omega_A\mapsto m(m+1)</math>, <math>\Omega_B\mapsto n(n+1)</math>, ולכן
+:<math>C_1\mapsto2\bigl(m(m+1)+n(n+1)\bigr),\qquad C_2\mapsto m(m+1)-n(n+1).</math>
+בפרט, לזוג הצמוד <math>(m,n)</math> ו-<math>(n,m)</math> יש אותו <math>C_1</math> אבל <math>C_2</math> הפוך בסימן; כאשר <math>m=n</math>, הקזימיר השני מתאפס.
+'''דוגמאות.''' <math>(\tfrac12,0)</math>: <math>C_1=2\cdot\tfrac34=\tfrac32</math>, <math>C_2=\tfrac34</math>; <math>(0,\tfrac12)</math>: <math>C_1=\tfrac32</math>, <math>C_2=-\tfrac34</math> — כך מבחינים בין ספינור שמאלי לימני. <math>(\tfrac12,\tfrac12)</math>: <math>C_1=3</math>, <math>C_2=0</math>. בדיקה ישירה בארבעה-וקטור: <math>\mathbf J^2=\operatorname{diag}(0,2,2,2)</math> (הזמן סקלר, המרחב ספין 1) ו-<math>\mathbf K^2=\operatorname{diag}(-3,-1,-1,-1)</math> (כל <math>K_i</math> ב-4-וקטור מקיים <math>K_i^2=-</math>הטלה על המישור <math>(t,x_i)</math>), והסכום <math>\mathbf J^2-\mathbf K^2=3\cdot I</math> ✓.
+
+==== ממד ====
+הצגות <math>(m,n)</math> הן בממד <math>(2m+1)(2n+1)</math>. הדרך הקלה ביותר לראות זאת היא לספור ממדים במימוש מפורש כלשהו, כמו זה שבפרק הקודם. לאלגברת לי כללית <math>\mathfrak g</math> חלה [[נוסחת הקרקטר של וייל#נוסחת הממד של וייל|נוסחת הממד של וייל]],
+:<math>\dim\pi_\rho=\frac{\prod_{\alpha\in R^+}\langle\alpha,\rho+\delta\rangle}{\prod_{\alpha\in R^+}\langle\alpha,\delta\rangle},</math>
+כאשר <math>R^+</math> קבוצת השורשים החיוביים, <math>\rho</math> המשקל העליון, ו-<math>\delta</math> מחצית מסכום השורשים החיוביים. המכפלה הפנימית <math>\langle\cdot,\cdot\rangle</math> היא של אלגברת לי <math>\mathfrak g</math>, אינווריאנטית תחת פעולת [[חבורת וייל]] על <math>\mathfrak h\subset\mathfrak g</math>, [[תת-אלגברת קרטן]]. השורשים (שהם למעשה איברים של <math>\mathfrak h^*</math>) מזוהים דרך המכפלה הפנימית הזו עם איברים של <math>\mathfrak h</math>. ב-<math>\mathfrak{sl}(2,\mathbb C)</math> יש שורש חיובי אחד <math>\alpha</math>, <math>\delta=\alpha/2</math>, והמשקל העליון הוא <math>\rho=2\mu\cdot\tfrac\alpha2</math>; הנוסחה נותנת <math>\dim\pi_\mu=\frac{\langle\alpha,(2\mu+1)\alpha/2\rangle}{\langle\alpha,\alpha/2\rangle}=2\mu+1=2m+1</math>. מכפלה טנזורית נותנת את התוצאה.
+
+==== נאמנות ====
+אם הצגה (לא טריוויאלית) <math>\Pi</math> של חבורת לי <math>G</math> אינה נאמנה, אז <math>N=\ker\Pi</math> היא [[תת-חבורה נורמלית]] לא טריוויאלית. יש שלושה מקרים רלוונטיים:
+# <math>N</math> אינה בדידה ו[[חבורה אבלית|אבלית]];
+# <math>N</math> אינה בדידה ואינה אבלית;
+# <math>N</math> בדידה. במקרה הזה <math>N\subset Z</math>, כאשר <math>Z</math> המרכז של <math>G</math>.
+במקרה של <math>\mathrm{SO}(3;1)^+</math>, המקרה הראשון נשלל משום ש-<math>\mathrm{SO}(3;1)^+</math> פשוטה למחצה. המקרה השני (וגם הראשון) נשלל משום ש-<math>\mathrm{SO}(3;1)^+</math> פשוטה. למקרה השלישי: <math>\mathrm{SO}(3;1)^+</math> איזומורפית למנה <math>\mathrm{SL}(2,\mathbb C)/\{\pm I\}</math>, ו-<math>\{\pm I\}</math> הוא המרכז של <math>\mathrm{SL}(2,\mathbb C)</math>. מכאן שהמרכז של <math>\mathrm{SO}(3;1)^+</math> טריוויאלי, וזה שולל את המקרה השלישי. המסקנה היא שכל הצגה <math>\Pi:\mathrm{SO}(3;1)^+\to\mathrm{GL}(V)</math> וכל הצגה פרויקטיבית <math>\Pi:\mathrm{SO}(3;1)^+\to\mathrm{PGL}(W)</math>, עבור מרחבים וקטוריים סוף-ממדיים <math>V,W</math>, הן נאמנות.
+
+בעזרת התאמת לי היסודית, הטענות והנימוקים שלעיל עוברים ישירות לאלגברות לי, כשתת-חבורות נורמליות לא בדידות (אבליות) לא טריוויאליות מוחלפות באידיאלים (חד-ממדיים) לא טריוויאליים באלגברת לי, והמרכז של <math>\mathrm{SO}(3;1)^+</math> מוחלף במרכז של <math>\mathfrak{so}(3;1)</math>. המרכז של כל אלגברת לי פשוטה למחצה טריוויאלי, ו-<math>\mathfrak{so}(3;1)</math> פשוטה למחצה ופשוטה, ולכן אין לה אידיאלים לא טריוויאליים.
+
+עובדה קשורה היא שאם ההצגה המתאימה של <math>\mathrm{SL}(2,\mathbb C)</math> נאמנה, אז ההצגה פרויקטיבית. ולהפך, אם ההצגה אינה פרויקטיבית, אז ההצגה המתאימה של <math>\mathrm{SL}(2,\mathbb C)</math> אינה נאמנה, אלא 2:1 (<math>-I</math> מיוצג כזהות).
+
+==== אי-אוניטריות ====
+הצגת <math>(m,n)</math> של אלגברת לי אינה [[אופרטור הרמיטי|הרמיטית]]. בהתאם, ההצגה (הפרויקטיבית) המתאימה של החבורה לעולם אינה [[מטריצה אוניטרית|אוניטרית]]. זה נובע מאי-הקומפקטיות של חבורת לורנץ. למעשה, לחבורת לי קשירה, פשוטה ולא קומפקטית אין ''שום'' הצגה אוניטרית סוף-ממדית לא טריוויאלית. יש לכך הוכחה טופולוגית. תהי <math>u:G\to\mathrm{GL}(V)</math>, כאשר <math>V</math> סוף-ממדי, הצגה אוניטרית רציפה של חבורת לי קשירה, פשוטה ולא קומפקטית <math>G</math>. אז <math>u(G)\subset\mathrm U(V)\subset\mathrm{GL}(V)</math>, כאשר <math>\mathrm U(V)</math> תת-החבורה הקומפקטית של <math>\mathrm{GL}(V)</math> שמורכבת מהטרנספורמציות האוניטריות של <math>V</math>. ה[[גרעין (אלגברה)|גרעין]] של <math>u</math> הוא תת-חבורה נורמלית של <math>G</math>. מכיוון ש-<math>G</math> פשוטה, <math>\ker u</math> היא או כל <math>G</math>, ואז <math>u</math> טריוויאלית, או טריוויאלית, ואז <math>u</math> [[הצגה נאמנה|נאמנה]]. במקרה האחרון <math>u</math> היא [[דיפאומורפיזם]] על התמונה שלה, <math>u(G)\cong G</math>, ו-<math>u(G)</math> חבורת לי. פירוש הדבר ש-<math>u(G)</math> היא תת-חבורת לי לא קומפקטית ו[[תת-יריעה משוכנת|משוכנת]] של החבורה הקומפקטית <math>\mathrm U(V)</math>. זה בלתי אפשרי בטופולוגיית תת-המרחב על <math>u(G)\subset\mathrm U(V)</math>, משום שכל תת-חבורות לי ה''משוכנות'' של חבורת לי סגורות. אילו <math>u(G)</math> הייתה סגורה, היא הייתה קומפקטית, ואז <math>G</math> הייתה קומפקטית, בניגוד להנחה.
+
+במקרה של חבורת לורנץ אפשר לראות זאת גם ישירות מההגדרות. ההצגות של <math>\mathbf A</math> ו-<math>\mathbf B</math> שמשמשות בבנייה הרמיטיות. פירוש הדבר ש-<math>\mathbf J=\mathbf A+\mathbf B</math> הרמיטי, אבל <math>\mathbf K=-i(\mathbf A-\mathbf B)</math> [[אנטי-הרמיטי]], ולכן <math>e^{-i\zeta K}</math> הרמיטי חיובי ולא אוניטרי. בדוגמת <math>(\tfrac12,0)</math>: <math>\operatorname{diag}(e^{-\zeta/2},e^{\zeta/2})</math> משנה את נורמת הספינור. אי-האוניטריות אינה בעיה בתורת השדות הקוונטית, משום שהאובייקטים הנחקרים אינם נדרשים לנורמה חיובית מוגדרת אינווריאנטית ללורנץ.
+
+==== צמצום ל-SO(3) ====
+אבל הצגת <math>(m,n)</math> ''כן'' אוניטרית כשמצמצמים אותה לתת-חבורת הסיבובים <math>\mathrm{SO}(3)</math> — אלא שכהצגות של <math>\mathrm{SO}(3)</math> היא אינה אי-פריקה. אפשר להפעיל [[מקדמי קלבש–גורדן|פירוק קלבש–גורדן]] ולהראות שבהצגת <math>(m,n)</math> יש תת-מרחבים אינווריאנטיים ל-<math>\mathrm{SO}(3)</math> עם משקל עליון (ספין) <math>m+n,\ m+n-1,\ \dots,\ |m-n|</math>, וכל משקל עליון (ספין) אפשרי מופיע בדיוק פעם אחת. תת-מרחב משקל עם משקל עליון (ספין) <math>j</math> הוא בממד <math>2j+1</math>. כך, למשל, בהצגת <math>(\tfrac12,\tfrac12)</math> יש תת-מרחבים של ספין 1 ושל ספין 0, בממדים 3 ו-1 בהתאמה (הרכיבים המרחביים והזמני של ארבעה-וקטור).
+'''בדיקת ספירה.''' <math>\sum_{j=|m-n|}^{m+n}(2j+1)=(2m+1)(2n+1)</math>. עבור <math>(1,1)</math>: <math>1+3+5=9</math>; עבור <math>(1,\tfrac12)</math>: <math>2+4=6</math>; עבור <math>(\tfrac32,\tfrac32)</math>: <math>1+3+5+7=16</math>.
+
+מכיוון שאופרטור ה[[תנע זוויתי|תנע הזוויתי]] נתון על ידי <math>\mathbf J=\mathbf A+\mathbf B</math>, הספין הגבוה ביותר במכניקת הקוונטים בתת-ההצגה של הסיבובים יהיה <math>(m+n)\hbar</math>, והכללים ה"רגילים" לחיבור תנעים זוויתיים והפורמליזם של [[סמל 3-j|סמלי 3-j]], [[סמל 6-j|6-j]] וכו' חלים.
+
+==== ספינורים ====
+תת-המרחבים האינווריאנטיים ל-<math>\mathrm{SO}(3)</math> של ההצגות האי-פריקות הם שקובעים אם להצגה יש ספין. מהפסקה הקודמת רואים שלהצגת <math>(m,n)</math> יש ספין (חצי-שלם) אם <math>m+n</math> חצי-שלם. הפשוטות ביותר הן <math>(\tfrac12,0)</math> ו-<math>(0,\tfrac12)</math>, ספינורי וייל בממד 2. אחר כך, למשל, <math>(0,\tfrac32)</math> ו-<math>(1,\tfrac12)</math> הן הצגות ספין בממדים <math>2\cdot\tfrac32+1=4</math> ו-<math>(2+1)(2\cdot\tfrac12+1)=6</math> בהתאמה. לפי הפסקה הקודמת, בשני המקרים האחרונים יש תת-מרחבים עם ספין <math>\tfrac32</math> ו-<math>\tfrac12</math> — ב-<math>(1,\tfrac12)</math>; ב-<math>(0,\tfrac32)</math> יש רק ספין <math>\tfrac32</math> — ולכן <math>(1,\tfrac12)</math> כנראה אינה יכולה לייצג חלקיק פיזיקלי ''יחיד'', שצריך להתנהג היטב תחת <math>\mathrm{SO}(3)</math>. אבל אי אפשר לשלול באופן כללי שהצגות עם כמה תת-הצגות של <math>\mathrm{SO}(3)</math> בעלות ספין שונה מייצגות חלקיקים פיזיקליים עם ספין מוגדר היטב: ייתכן שיש משוואת גלים יחסותית מתאימה, שמסננת את ה''רכיבים הלא-פיזיקליים'' ומשאירה ספין יחיד. (זה בדיוק מה שעושה משוואת ריטה–שווינגר עם האילוץ <math>\gamma^\mu\psi_\mu=0</math>.)
+
+בניית הצגות של ספין טהור <math>n/2</math> לכל <math>n</math> (תחת <math>\mathrm{SO}(3)</math>) מההצגות האי-פריקות כרוכה בלקיחת מכפלות טנזוריות של הצגת דיראק עם הצגה שאינה ספינורית, חילוץ תת-מרחב מתאים, ולבסוף כפיית אילוצים דיפרנציאליים.
+
+==== הצגות דואליות ====
+המשפטים הבאים משמשים לבדיקה אם [[הצגה דואלית|ההצגה הדואלית]] של הצגה אי-פריקה [[תורת ההצגות#העתקות שקולות ואיזומורפיזמים|איזומורפית]] להצגה המקורית:
+# קבוצת ה[[משקל (תורת ההצגות)|משקלים]] של ההצגה הדואלית של הצגה אי-פריקה של אלגברת לי פשוטה למחצה היא, כולל ריבויים, השלילה של קבוצת המשקלים של ההצגה המקורית.
+# שתי הצגות אי-פריקות איזומורפיות אם ורק אם יש להן אותו [[משקל עליון]].
+# לכל אלגברת לי פשוטה למחצה יש איבר יחיד <math>w_0</math> של חבורת וייל, כך שאם <math>\mu</math> משקל שלם דומיננטי, אז <math>w_0\cdot(-\mu)</math> שוב משקל שלם דומיננטי.
+# אם <math>\pi_{\mu_0}</math> הצגה אי-פריקה עם משקל עליון <math>\mu_0</math>, אז ל-<math>\pi^*_{\mu_0}</math> יש משקל עליון <math>w_0\cdot(-\mu_0)</math>.
+כאן, איברי חבורת וייל נחשבים לטרנספורמציות אורתוגונליות, שפועלות בכפל מטריצות על המרחב הווקטורי הממשי של ה[[מערכת שורשים|שורשים]]. אם <math>-I</math> הוא איבר של חבורת וייל של אלגברת לי פשוטה למחצה, אז <math>w_0=-I</math>. ב-<math>\mathfrak{sl}(2,\mathbb C)</math> חבורת וייל היא <math>W=\{I,-I\}</math>. מכאן שכל <math>\pi_\mu</math>, <math>\mu=0,1,\dots</math>, איזומורפית לדואלית שלה, <math>\pi^*_\mu</math>. מערכת השורשים של <math>\mathfrak{sl}(2,\mathbb C)\oplus\mathfrak{sl}(2,\mathbb C)</math> היא <math>A_1\times A_1</math>: ארבעה שורשים <math>\pm\alpha,\pm\beta</math> על שני צירים ניצבים. חבורת וייל נוצרת על ידי <math>\{w_\gamma\}</math>, כאשר <math>w_\gamma</math> שיקוף במישור הניצב ל-<math>\gamma</math>, כש-<math>\gamma</math> עובר על כל השורשים. בבדיקה, <math>w_\alpha\cdot w_\beta=-I</math> (שני שיקופים בצירים ניצבים הם סיבוב ב-180°), ולכן <math>-I\in W</math>. בעזרת העובדה שאם <math>\pi,\sigma</math> הצגות של אלגברת לי ו-<math>\pi\cong\sigma</math>, אז <math>\Pi\cong\Sigma</math>, המסקנה ל-<math>\mathrm{SO}(3;1)^+</math> היא
+:<math>\pi^*_{m,n}\cong\pi_{m,n},\qquad\Pi^*_{m,n}\cong\Pi_{m,n},\qquad2m,2n\in\mathbb N.</math>
+'''דוגמה.''' בהצגת <math>(\tfrac12,0)</math>, האיזומורפיזם לדואלית ניתן על ידי <math>\epsilon=i\sigma_2=\begin{pmatrix}0&1\\-1&0\end{pmatrix}</math>: לכל <math>A\in\mathrm{SL}(2,\mathbb C)</math>, <math>\epsilon A\epsilon^{-1}=(A^T)^{-1}</math> (זו הנוסחה להפכי של מטריצה 2×2 עם דטרמיננטה 1). זה המקור ל"הורדת אינדקסים" של ספינורים בעזרת <math>\epsilon_{ab}</math>.
+
+==== הצגות צמודות מרוכבות ====
+אם <math>\pi</math> הצגה של אלגברת לי, אז <math>\overline\pi</math> היא הצגה, כאשר הקו מסמן הצמדה מרוכבת של כל איבר במטריצות המייצגות. זה נובע מכך שהצמדה מרוכבת מתחלפת עם חיבור וכפל. באופן כללי, כל הצגה אי-פריקה <math>\pi</math> של <math>\mathfrak{sl}(n,\mathbb C)</math> ניתנת לכתיבה יחידה כ-<math>\pi=\pi^++\pi^-</math>, כאשר
+:<math>\pi^\pm(X)=\tfrac12\left(\pi(X)\pm i\pi(i^{-1}X)\right),</math>
+עם <math>\pi^+</math> הולומורפית (לינארית מרוכבת) ו-<math>\pi^-</math> '''אנטי-הולומורפית''' (לינארית צמודה). ב-<math>\mathfrak{sl}(2,\mathbb C)</math>, מכיוון ש-<math>\pi_\mu</math> הולומורפית, <math>\overline{\pi_\mu}</math> אנטי-הולומורפית. בחינה ישירה של הביטויים המפורשים ל-<math>\pi_{\mu,0}</math> ול-<math>\pi_{0,\nu}</math> במשוואה (S8) מראה שהן הולומורפית ואנטי-הולומורפית, בהתאמה. בחינה זהירה יותר של (S8) מאפשרת גם לזהות את <math>\pi^+</math> ואת <math>\pi^-</math> ל-<math>\pi_{\mu,\nu}</math>:
+:<math>\pi^+_{\mu,\nu}=\pi_\mu^{\oplus_{\nu+1}},\qquad\pi^-_{\mu,\nu}=\overline{\pi_\nu^{\oplus_{\mu+1}}}.</math>
+בעזרת הזהויות האלה (שמתפרשות כחיבור פונקציות נקודתי), ל-<math>\mathrm{SO}(3;1)^+</math> מתקבל
+:<math>\begin{align}
+\overline{\pi_{m,n}}&=\overline{\pi^+_{m,n}+\pi^-_{m,n}}=\overline{\pi_m^{\oplus_{2n+1}}}+\overline{\overline{\pi_n}^{\oplus_{2m+1}}}\\
+&=\pi_n^{\oplus_{2m+1}}+\overline{\pi_m}^{\oplus_{2n+1}}=\pi^+_{n,m}+\pi^-_{n,m}=\pi_{n,m},\qquad2m,2n\in\mathbb N,\\
+\overline{\Pi_{m,n}}&=\Pi_{n,m},
+\end{align}</math>
+כאשר הטענה להצגות החבורה נובעת מ-<math>\exp(\overline X)=\overline{\exp(X)}</math>. מכאן שלהצגות האי-פריקות <math>(m,n)</math> יש נציגים במטריצות ממשיות אם ורק אם <math>m=n</math>. גם להצגות פריקות מהצורה <math>(m,n)\oplus(n,m)</math> יש מטריצות ממשיות.
+'''דוגמה.''' ב-<math>(\tfrac12,0)</math>, איבר חבורה הוא מטריצה <math>A\in\mathrm{SL}(2,\mathbb C)</math>, וההצגה הצמודה שולחת אותו ל-<math>\overline A</math>. בעזרת <math>\epsilon=i\sigma_2</math> (ממשית), <math>\epsilon\overline A\epsilon^{-1}=(\overline A^T)^{-1}=(A^\dagger)^{-1}</math>. לסיבוב, <math>A</math> אוניטרית ו-<math>(A^\dagger)^{-1}=A</math> — אותו סיבוב; לבוסט, <math>A</math> הרמיטית ו-<math>(A^\dagger)^{-1}=A^{-1}</math> — הבוסט ההפוך. כלומר ההצגה הצמודה מסובבת אותו דבר אבל "מבסטת" בכיוון ההפוך — בדיוק <math>(0,\tfrac12)</math>.
+
+=== ההצגה הצמודה, אלגברת קליפורד והצגת ספינור דיראק ===
+בתורת ההצגות הכללית, אם <math>(\pi,V)</math> הצגה של אלגברת לי <math>\mathfrak g</math>, יש הצגה מתאימה של <math>\mathfrak g</math> על <math>\mathrm{End}(V)</math>, שגם היא מסומנת <math>\pi</math>:
+{{משוואה|<math>\pi(X)(A)=[\pi(X),A],\qquad A\in\mathrm{End}(V),\ X\in\mathfrak g.</math>|I1}}
+באופן דומה, הצגה <math>(\Pi,V)</math> של חבורה <math>G</math> נותנת הצגה <math>\Pi</math> על <math>\mathrm{End}(V)</math> של <math>G</math>:
+{{משוואה|<math>\Pi(g)(A)=\Pi(g)A\Pi(g)^{-1},\qquad A\in\mathrm{End}(V),\ g\in G.</math>|I2}}
+אם <math>\pi</math> ו-<math>\Pi</math> הן ההצגות הסטנדרטיות על <math>\mathbb R^4</math>, והפעולה מצומצמת ל-<math>\mathfrak{so}(3,1)\subset\mathrm{End}(\mathbb R^4)</math>, אז שתי ההצגות שלעיל הן [[ההצגה הצמודה של אלגברת לי]] ו[[ההצגה הצמודה|ההצגה הצמודה של החבורה]], בהתאמה. ההצגות המתאימות (על <math>\mathbb R^n</math> או <math>\mathbb C^n</math> כלשהו) קיימות תמיד לכל חבורת לי של מטריצות, והן מרכזיות בחקר תורת ההצגות באופן כללי, ושל כל חבורת לי נתונה בפרט.
+
+כשמיישמים זאת לחבורת לורנץ, אם <math>(\Pi,V)</math> הצגה פרויקטיבית, חישוב ישיר בעזרת (G5) מראה שההצגה המושרית על <math>\mathrm{End}(V)</math> היא הצגה אמיתית, כלומר בלי גורמי פאזה: הסימן <math>\pm</math> מופיע פעמיים, ב-<math>\Pi</math> וב-<math>\Pi^{-1}</math>, ומתבטל.
+
+במכניקת הקוונטים, פירוש הדבר שאם <math>(\pi,H)</math> או <math>(\Pi,H)</math> הצגה שפועלת על מרחב הילברט <math>H</math> כלשהו, אז ההצגה המושרית המתאימה פועלת על קבוצת האופרטורים הלינאריים על <math>H</math>. לדוגמה, ההצגה המושרית של הצגת הספין הפרויקטיבית <math>(\tfrac12,0)\oplus(0,\tfrac12)</math> על <math>\mathrm{End}(H)</math> מכילה את הצגת הארבעה-וקטור הלא-פרויקטיבית <math>(\tfrac12,\tfrac12)</math>.
+
+לשם פשטות, נתייחס רק ל"חלק הבדיד" של <math>\mathrm{End}(H)</math>, כלומר, בהינתן בסיס ל-<math>H</math>, לקבוצת המטריצות הקבועות בממדים שונים. בהצגת הארבעה-וקטור המושרית על <math>\mathrm{End}(H)</math> המפושט הזה, יש תת-מרחב אינווריאנטי 4-ממדי שנפרש על ידי ארבע [[מטריצות גמא|מטריצות הגמא]]. באופן מתאים, [[אלגברת המרחב-זמן|אלגברת קליפורד]] השלמה של המרחב-זמן, <math>\mathcal{Cl}_{3,1}(\mathbb R)</math>, שהסיבוך שלה הוא <math>\mathrm M(4,\mathbb C)</math>, הנוצרת על ידי מטריצות הגמא, מתפרקת לסכום ישר של [[מרחב הצגה|מרחבי הצגה]] של הצגה אי-פריקה '''סקלרית''', <math>(0,0)</math>; הצגה אי-פריקה '''פסאודו-סקלרית''', גם היא <math>(0,0)</math>, אבל עם ערך עצמי <math>-1</math> להיפוך זוגיות (ראו הפרק הבא); הצגת ה'''וקטור''' שכבר הוזכרה, <math>(\tfrac12,\tfrac12)</math>; הצגה '''פסאודו-וקטורית''', <math>(\tfrac12,\tfrac12)</math> עם ערך עצמי <math>+1</math> (ולא <math>-1</math>) להיפוך זוגיות; והצגת '''טנזור''', <math>(1,0)\oplus(0,1)</math>. הממדים מסתכמים ל-<math>1+1+4+4+6=16</math>. במילים אחרות,
+{{משוואה|<math>\mathcal{Cl}_{3,1}(\mathbb R)=(0,0)\oplus\left(\tfrac12,\tfrac12\right)\oplus[(1,0)\oplus(0,1)]\oplus\left(\tfrac12,\tfrac12\right)_p\oplus(0,0)_p,</math>|I3}}
+כאשר, [[שימוש לרעה בסימון|כמקובל]], מזהים הצגה עם מרחב ההצגה שלה. (בסיס מפורש: <math>1</math>; <math>\gamma^\mu</math>; <math>\sigma^{\mu\nu}</math> (6); <math>\gamma^\mu\gamma^5</math> (4); <math>\gamma^5</math>. <math>16=4^2</math> — כל המטריצות 4×4.)
+
+==== הצגת הספין (½, 0) ⊕ (0, ½) ====
+למרחב ההצגה השישה-ממדי של הצגת הטנזור <math>(1,0)\oplus(0,1)</math> בתוך <math>\mathcal{Cl}_{3,1}(\mathbb R)</math> יש שני תפקידים. המטריצות
+{{משוואה|<math>\sigma^{\mu\nu}=-\frac i4\left[\gamma^\mu,\gamma^\nu\right],</math>|I4}}
+כאשר <math>\gamma^0,\dots,\gamma^3\in\mathcal{Cl}_{3,1}(\mathbb R)</math> הן מטריצות הגמא — ורק 6 מהן שונות מאפס בגלל האנטי-סימטריה של הסוגריים — פורשות את מרחב הצגת הטנזור. נוסף על כך, יש להן יחסי החילוף של אלגברת לורנץ,
+{{משוואה|<math>\left[\sigma^{\mu\nu},\sigma^{\rho\tau}\right]=i\left(\eta^{\tau\mu}\sigma^{\rho\nu}+\eta^{\nu\tau}\sigma^{\mu\rho}-\eta^{\rho\mu}\sigma^{\tau\nu}-\eta^{\nu\rho}\sigma^{\mu\tau}\right),</math>|I5}}
+ולכן הן מהוות הצגה (נוסף על כך שהן פורשות מרחב הצגה) שיושבת בתוך <math>\mathcal{Cl}_{3,1}(\mathbb R)</math>: הצגת הספין <math>(\tfrac12,0)\oplus(0,\tfrac12)</math>. לפרטים ראו [[ספינור דיראק]] ו[[אלגברת דיראק]].
+
+המסקנה היא שלכל איבר של <math>\mathcal{Cl}_{3,1}(\mathbb R)</math> המסובכת ב-<math>\mathrm{End}(H)</math> (כלומר לכל מטריצה מרוכבת 4×4) יש תכונות טרנספורמציה מוגדרות היטב תחת לורנץ. נוסף על כך, יש לה הצגת ספין של אלגברת לורנץ, שבאקספוננציאציה הופכת להצגת ספין של החבורה, שפועלת על <math>\mathbb C^4</math> והופכת אותו למרחב של ספינורי דיראק.
+
+=== הצגות פריקות ===
+אפשר לגזור הצגות אחרות מהאי-פריקות, כמו אלה שמתקבלות מסכומים ישרים, ממכפלות טנזוריות וממנות של ההצגות האי-פריקות. שיטות אחרות לקבלת הצגות כוללות צמצום של הצגה של חבורה גדולה יותר שמכילה את חבורת לורנץ, למשל <math>\mathrm{GL}(n,\mathbb R)</math> ו[[חבורת פואנקרה]]. ההצגות האלה בדרך כלל אינן אי-פריקות.
+
+לחבורת לורנץ ולאלגברת לי שלה יש ''תכונת הפריקות המלאה'': כל הצגה מתפרקת לסכום ישר של הצגות אי-פריקות.
+'''דוגמה.''' המכפלה הטנזורית של שני ארבעה-וקטורים: <math>(\tfrac12,\tfrac12)\otimes(\tfrac12,\tfrac12)=(0\oplus1,\ 0\oplus1)=(0,0)\oplus(1,0)\oplus(0,1)\oplus(1,1)</math>, בממדים <math>1+3+3+9=16</math> — העקבה <math>\eta_{\mu\nu}T^{\mu\nu}</math>, החלק האנטי-סימטרי (6 רכיבים, כמו <math>F^{\mu\nu}</math>) והחלק הסימטרי חסר העקבה.
+
+=== היפוך מרחב והיפוך זמן ===
+הצגת <math>(m,n)</math> (שאולי פרויקטיבית) אי-פריקה כהצגה של <math>\mathrm{SO}(3;1)^+</math>, רכיב הזהות של חבורת לורנץ — בטרמינולוגיה הפיזיקלית, [[טרנספורמציית לורנץ אורתוכרונית|חבורת לורנץ הנאותה האורתוכרונית]]. אם <math>m=n</math> אפשר להרחיב אותה להצגה של כל <math>\mathrm O(3;1)</math>, חבורת לורנץ המלאה, כולל [[זוגיות (פיזיקה)|היפוך זוגיות מרחבי]] ו[[סימטריית T|היפוך זמן]]. את ההצגות <math>(m,n)\oplus(n,m)</math> אפשר להרחיב באופן דומה.
+
+==== היפוך זוגיות מרחבי ====
+להיפוך זוגיות מרחבי, בוחנים את [[ההצגה הצמודה|הפעולה הצמודה]] <math>\mathrm{Ad}_P</math> של <math>P\in\mathrm{SO}(3;1)</math> על <math>\mathfrak{so}(3;1)</math>, כאשר <math>P=\operatorname{diag}(1,-1,-1,-1)</math> הוא הנציג הסטנדרטי של היפוך הזוגיות:
+{{משוואה|<math>\mathrm{Ad}_P(J_i)=PJ_iP^{-1}=J_i,\qquad\mathrm{Ad}_P(K_i)=PK_iP^{-1}=-K_i.</math>|F1}}
+התכונות האלה של <math>\mathbf K</math> ו-<math>\mathbf J</math> תחת <math>P</math> הן שמצדיקות את המונחים ''וקטור'' ל-<math>\mathbf K</math> ו[[פסאודו-וקטור]] או ''וקטור צירי'' ל-<math>\mathbf J</math>. באופן דומה, אם <math>\pi</math> הצגה כלשהי של <math>\mathfrak{so}(3;1)</math> ו-<math>\Pi</math> הצגת החבורה המתאימה, אז <math>\Pi(\mathrm{SO}(3;1)^+)</math> פועלת על ההצגה של <math>\pi</math> בפעולה הצמודה, <math>\pi(X)\mapsto\Pi(g)\pi(X)\Pi(g)^{-1}</math>. אם רוצים לכלול את <math>P</math> ב-<math>\Pi</math>, אז העקביות עם (F1) מחייבת
+{{משוואה|<math>\Pi(P)\pi(B_i)\Pi(P)^{-1}=\pi(A_i),</math>|F2}}
+כאשר <math>\mathbf A</math> ו-<math>\mathbf B</math> מוגדרים כמו בפרק הראשון (<math>P</math> משאיר את <math>\mathbf J</math> והופך את <math>\mathbf K</math>, ולכן מחליף בין <math>\mathbf A=\tfrac12(\mathbf J+i\mathbf K)</math> ל-<math>\mathbf B=\tfrac12(\mathbf J-i\mathbf K)</math>). זה יכול להתקיים רק אם ל-<math>A_i</math> ול-<math>B_i</math> אותם ממדים, כלומר רק אם <math>m=n</math>. כאשר <math>m\ne n</math>, אפשר להרחיב את <math>(m,n)\oplus(n,m)</math> להצגה אי-פריקה של חבורת לורנץ האורתוכרונית (כולל זוגיות). הנציג של היפוך הזוגיות, <math>\Pi(P)</math>, אינו בא אוטומטית עם הבנייה הכללית של הצגות <math>(m,n)</math>; יש לקבוע אותו בנפרד. בהצגת <math>(\tfrac12,0)\oplus(0,\tfrac12)</math> אפשר להשתמש במטריצה <math>\beta=\gamma^0</math> בייצוג הכיראלי (<math>\begin{pmatrix}0&I\\I&0\end{pmatrix}</math>, שמחליפה ספינור שמאלי בימני), או בכפולה שלה בגורם בעל ערך מוחלט 1.
+
+אם הזוגיות נכללת עם סימן מינוס (המטריצה 1×1 <math>[-1]</math>) בהצגת <math>(0,0)</math>, ההצגה נקראת [[פסאודו-סקלר|פסאודו-סקלרית]].
+
+==== היפוך זמן ====
+[[סימטריית T|היפוך זמן]], <math>T=\operatorname{diag}(-1,1,1,1)</math>, פועל באופן דומה על <math>\mathfrak{so}(3;1)</math>:
+{{משוואה|<math>\mathrm{Ad}_T(J_i)=TJ_iT^{-1}=-J_i,\qquad\mathrm{Ad}_T(K_i)=TK_iT^{-1}=K_i.</math>|F3}}
+(זהירות: כמטריצה לינארית, <math>T=\operatorname{diag}(-1,1,1,1)=-P</math>, ולכן הצמדה לינארית ב-<math>T</math> שווה להצמדה ב-<math>P</math>: <math>TJ_iT^{-1}=J_i</math> ו-<math>TK_iT^{-1}=-K_i</math>. היחסים (F3) מתקבלים כשהיפוך הזמן ממומש באופן '''אנטי-לינארי''', כפי שמוסבר מיד: הצמדה אנטי-לינארית הופכת את הגורם <math>i</math> שב-<math>J_i=i\times</math>(מטריצה ממשית), ולכן <math>\mathbf J\to-\mathbf J</math> — כמו שתנע זוויתי מתהפך כשמריצים את הסרט אחורה — ו-<math>\mathbf K\to\mathbf K</math>.) כשכוללים במפורש נציג של <math>T</math>, וגם של <math>P</math>, מתקבלת הצגה של חבורת לורנץ המלאה <math>\mathrm O(3;1)</math>. אבל ביישום לפיזיקה, ובפרט למכניקת הקוונטים, מופיעה בעיה עדינה. כשבוחנים את [[תורת ההצגות של חבורת פואנקרה|חבורת פואנקרה]] המלאה, ארבעה יוצרים נוספים, <math>P^\mu</math>, נוסף ל-<math>J^i</math> ול-<math>K^i</math>, יוצרים את החבורה. הם מתפרשים כיוצרי הזזות. רכיב הזמן <math>P^0</math> הוא ההמילטוניאן <math>H</math>. האופרטור <math>T</math> מקיים
+{{משוואה|<math>\mathrm{Ad}_T(iH)=TiHT^{-1}=-iH,</math>|F4}}
+בדומה ליחסים שלעיל, כש-<math>\mathfrak{so}(3;1)</math> מוחלפת ב[[תורת ההצגות של חבורת פואנקרה|אלגברת פואנקרה]] המלאה. אם פשוט מבטלים את ה-<math>i</math>, התוצאה <math>THT^{-1}=-H</math> הייתה מחייבת שלכל מצב <math>\Psi</math> בעל אנרגיה חיובית <math>E</math> במרחב הילברט של מצבים קוונטיים עם אינווריאנטיות להיפוך זמן, יהיה מצב <math>\Pi(T^{-1})\Psi</math> בעל אנרגיה שלילית <math>-E</math>. מצבים כאלה אינם קיימים. לכן בוחרים את האופרטור <math>\Pi(T)</math> [[אופרטור אנטי-לינארי|אנטי-לינארי]] ו[[אופרטור אנטי-אוניטרי|אנטי-אוניטרי]], כך שהוא [[אנטי-קומוטטור|אנטי-מתחלף]] עם <math>i</math>, והתוצאה היא <math>THT^{-1}=H</math>; גם פעולתו על מרחב הילברט אנטי-לינארית ואנטי-אוניטרית. אפשר לבטא אותו כהרכבה של [[הצמדה מרוכבת]] עם כפל במטריצה אוניטרית. זה תקין מתמטית (ראו [[משפט ויגנר]]), אבל <math>\Pi(T)</math> הוא אז אנטי-אוניטרי, ולא אופרטור הצגה לינארי מרוכב.
+'''דוגמה — אלקטרון.''' להצגת ספין 1/2, <math>\Pi(T)=-i\sigma_2K</math>, כאשר <math>K</math> היא הצמדה מרוכבת. אז <math>\Pi(T)^2=(-i\sigma_2)\overline{(-i\sigma_2)}=(-i\sigma_2)(-i\sigma_2)^*=-I</math>, ולכן <math>T^2=-1</math> על פרמיונים — מקור ל[[ניוון קרמרס]]: כל רמת אנרגיה של מערכת עם מספר אי-זוגי של אלקטרונים ובלי שדה מגנטי מנוונת לפחות פעמיים.
+
+כשבונים תאוריות כמו [[אלקטרודינמיקה קוונטית]], שהן אינווריאנטיות להיפוך זוגיות מרחבי ולהיפוך זמן, אפשר להשתמש בספינורי דיראק; תאוריות שאינן כאלה, כמו [[הכוח האלקטרו-חלש]], חייבות להיות מנוסחות בעזרת ספינורי וייל. הצגת דיראק, <math>(\tfrac12,0)\oplus(0,\tfrac12)</math>, נלקחת בדרך כלל כך שתכלול גם היפוך זוגיות וגם היפוך זמן. בלי היפוך זוגיות היא הצגה פריקה ולא אי-פריקה.
+
+הסימטריה הבדידה השלישית שנכנסת ל[[משפט CPT]] יחד עם <math>P</math> ו-<math>T</math>, [[צימוד מטען|צימוד המטען]] <math>C</math>, אינה קשורה ישירות לאינווריאנטיות לורנץ.
+
+== פעולה על מרחבי פונקציות ==
+אם <math>V</math> מרחב וקטורי של פונקציות של מספר סופי <math>n</math> של משתנים, אז הפעולה על פונקציה סקלרית <math>f\in V</math> שנתונה על ידי
+{{משוואה|<math>(\Pi(g)f)(x)=f\left(\Pi_x(g)^{-1}x\right),\qquad x\in\mathbb R^n,\ f\in V</math>|H1}}
+מייצרת פונקציה אחרת <math>\Pi f\in V</math>. כאן <math>\Pi_x</math> היא הצגה <math>n</math>-ממדית, ו-<math>\Pi</math> הצגה שאולי אינסוף-ממדית. מקרה פרטי של הבנייה הזו הוא כש-<math>V</math> מרחב של פונקציות שמוגדרות על חבורה לינארית <math>G</math> עצמה, שנחשבת ל[[יריעה]] <math>n</math>-ממדית שמשוכנת ב-<math>\mathbb R^{m^2}</math> (<math>m</math> ממד המטריצות). זו המסגרת שבה מנוסחים [[משפט פטר–וייל]] ו[[משפט בורל–וייל]]. הראשון מראה קיום של פירוק פורייה של פונקציות על חבורה קומפקטית ל[[קרקטר (מתמטיקה)|קרקטרים]] של הצגות סוף-ממדיות. השני, שנותן הצגות מפורשות יותר, משתמש ב[[התכסיס האוניטרי|תכסיס האוניטרי]] כדי לתת הצגות של חבורות מרוכבות לא קומפקטיות, למשל <math>\mathrm{SL}(2,\mathbb C)</math>.
+
+הדוגמאות הבאות מדגימות פעולה של חבורת לורנץ ושל תת-חבורת הסיבובים על כמה מרחבי פונקציות.
+
+=== סיבובים אוקלידיים ===
+{{ערך מורחב|הרמוניות כדוריות}}
+לתת-החבורה <math>\mathrm{SO}(3)</math> של הסיבובים האוקלידיים התלת-ממדיים יש הצגה אינסוף-ממדית על מרחב הילברט
+:<math>L^2(\mathbb S^2)=\overline{\operatorname{span}}\left\{Y^l_m,\ l\in\mathbb N,\ -l\le m\le l\right\},</math>
+כאשר <math>Y^l_m</math> הן ה[[הרמוניות כדוריות|הרמוניות הכדוריות]] (כולל <math>l=0</math>, הפונקציה הקבועה). כל פונקציה <math>f</math> שריבועה אינטגרבילי על [[ספירת היחידה]] אפשר לבטא כ-
+{{משוואה|<math>f(\theta,\varphi)=\sum_{l=0}^\infty\sum_{m=-l}^lf_{lm}Y^l_m(\theta,\varphi),</math>|H2}}
+כאשר <math>f_{lm}</math> הם [[טור פורייה מוכלל|מקדמי פורייה מוכללים]]. פעולת חבורת לורנץ מצטמצמת לזו של <math>\mathrm{SO}(3)</math>, ומתבטאת כ-
+{{משוואה|<math>(\Pi(R)f)(\theta(x),\varphi(x))=\sum_{l=0}^\infty\sum_{m=-l}^l\sum_{m'=-l}^lD^{(l)}_{mm'}(R)f_{lm'}Y^l_m\left(\theta(R^{-1}x),\varphi(R^{-1}x)\right),\qquad R\in\mathrm{SO}(3),\ x\in\mathbb S^2,</math>|H4}}
+כאשר <math>D^{(l)}</math> מתקבלות מהנציגים בממד אי-זוגי של יוצרי הסיבוב ([[מטריצת D של ויגנר|מטריצות D של ויגנר]]). כל <math>l</math> מופיע פעם אחת, וכולם שלמים: בפונקציות על הספירה אין ספינורים.
+'''דוגמה.''' הפונקציות <math>Y^1_m</math> פרופורציונליות ל-<math>x,y,z</math> (על הספירה). סיבוב משנה אותן כמו את הקואורדינטות עצמן — זו הצגת ספין 1, תלת-ממדית. <math>Y^2_m</math> הן חמשת הצירופים חסרי העקבה של <math>x_ix_j</math>.
+
+=== חבורת מביוס ===
+{{ערך מורחב|טרנספורמציית מביוס}}
+רכיב הזהות של חבורת לורנץ איזומורפי ל[[טרנספורמציית מביוס|חבורת מביוס]] <math>\mathrm M</math>. אפשר לחשוב על החבורה הזו כעל [[העתקה קונפורמית|העתקות קונפורמיות]] של [[המישור המרוכב]], או, דרך [[הטלה סטריאוגרפית]], של [[ספירת רימן]]. כך, אפשר לחשוב על חבורת לורנץ עצמה כפועלת קונפורמית על המישור המרוכב או על ספירת רימן — ''השמיים'' כפי שצופה רואה אותם: בוסט מזיז את כיווני הכוכבים בדיוק כמו טרנספורמציית מביוס ([[אברציה יחסותית]]).
+
+במישור, טרנספורמציית מביוס שמאופיינת במספרים המרוכבים <math>a,b,c,d</math> פועלת על המישור לפי
+{{משוואה|<math>f(z)=\frac{az+b}{cz+d},\qquad ad-bc\ne0,</math>|M1}}
+ואפשר לייצג אותה במטריצות מרוכבות
+{{משוואה|<math>\Pi_f=\begin{pmatrix}A&B\\C&D\end{pmatrix}=\lambda\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad\lambda\in\mathbb C\setminus\{0\},\ \det\Pi_f=1,</math>|M2}}
+משום שכפל בסקלר מרוכב שונה מאפס אינו משנה את <math>f</math>. אלה איברים של <math>\mathrm{SL}(2,\mathbb C)</math>, יחידים עד כדי סימן (משום ש-<math>\pm\Pi_f</math> נותנות אותה <math>f</math>), ולכן <math>\mathrm{SL}(2,\mathbb C)/\{\pm I\}\cong\mathrm{SO}(3;1)^+</math>.
+'''דוגמה — בוסט לאורך ''z'' כמתיחה.''' המטריצה <math>\operatorname{diag}(e^{\zeta/2},e^{-\zeta/2})</math> פועלת על הספירה כ-<math>z\mapsto e^\zeta z</math> — מתיחה של המישור. בהטלה הסטריאוגרפית מהקוטב הצפוני, <math>|z|=\cot(\theta/2)</math>, ולכן <math>\cot(\theta'/2)=e^\zeta\cot(\theta/2)</math>, או <math>\tan(\theta'/2)=e^{-\zeta}\tan(\theta/2)</math> — בדיוק נוסחת האברציה היחסותית, שדוחקת כיוונים לעבר הקוטב (כיוון התנועה). עבור <math>\theta=90^\circ</math> ו-<math>\zeta=\operatorname{artanh}0.89=1.42</math>: <math>\tan(\theta'/2)=e^{-1.42}=0.241</math>, <math>\theta'=27.1^\circ</math> — כפי שמתואר ב[[אפקט דופלר יחסותי]].
+
+=== פונקציות P של רימן ===
+{{ערך מורחב|המשוואה הדיפרנציאלית של רימן}}
+[[המשוואה הדיפרנציאלית של רימן|פונקציות P של רימן]], הפתרונות של המשוואה הדיפרנציאלית של רימן, הן דוגמה לקבוצת פונקציות שמשתנות בינן לבין עצמן תחת פעולת חבורת לורנץ. פונקציות P של רימן מתבטאות כ-
+{{משוואה|<math>\begin{align}
+w(z)=P\left\{\begin{matrix}a&b&c\\\alpha&\beta&\gamma&\;z\\\alpha'&\beta'&\gamma'\end{matrix}\right\}
+=\left(\frac{z-a}{z-b}\right)^\alpha\left(\frac{z-c}{z-b}\right)^\gamma P\left\{\begin{matrix}0&\infty&1\\0&\alpha+\beta+\gamma&0&\;\frac{(z-a)(c-b)}{(z-b)(c-a)}\\\alpha'-\alpha&\alpha+\beta'+\gamma&\gamma'-\gamma\end{matrix}\right\},
+\end{align}</math>|T1}}
+כאשר <math>a,b,c,\alpha,\beta,\gamma,\alpha',\beta',\gamma'</math> קבועים מרוכבים. את פונקציית P שבאגף ימין אפשר לבטא בעזרת [[פונקציה היפרגאומטרית|פונקציות היפרגאומטריות]] סטנדרטיות. הקשר הוא
+{{משוואה|<math>P\left\{\begin{matrix}0&\infty&1\\0&a&0&\;z\\1-c&b&c-a-b\end{matrix}\right\}={}_2F_1(a,\,b;\,c;\,z).</math>|T2}}
+הקבועים <math>0,\infty,1</math> בשורה העליונה באגף שמאל הם [[נקודה סינגולרית רגולרית|הנקודות הסינגולריות הרגולריות]] של [[פונקציה היפרגאומטרית#המשוואה הדיפרנציאלית ההיפרגאומטרית|המשוואה ההיפרגאומטרית של גאוס]]. ה''מעריכים'' שלה, כלומר הפתרונות של [[משוואה אינדיציאלית|המשוואה האינדיציאלית]], לפיתוח סביב הנקודה הסינגולרית 0 הם <math>0</math> ו-<math>1-c</math>, שמתאימים לשני הפתרונות הבלתי תלויים לינארית, ולפיתוח סביב הנקודה הסינגולרית 1 הם <math>0</math> ו-<math>c-a-b</math>. באופן דומה, המעריכים ב-<math>\infty</math> הם <math>a</math> ו-<math>b</math>.
+
+לכן
+{{משוואה|<math>w(z)=\left(\frac{z-a}{z-b}\right)^\alpha\left(\frac{z-c}{z-b}\right)^\gamma{}_2F_1\left(\alpha+\beta+\gamma,\,\alpha+\beta'+\gamma;\,1+\alpha-\alpha';\,\frac{(z-a)(c-b)}{(z-b)(c-a)}\right),</math>|T3}}
+כאשר נעשה שימוש בתנאי (שנקרא לעתים "הזהות של רימן")
+:<math>\alpha+\alpha'+\beta+\beta'+\gamma+\gamma'=1</math>
+על מעריכי הפתרונות של המשוואה הדיפרנציאלית של רימן, כדי להגדיר את <math>\gamma'</math>.
+
+קבוצת הקבועים הראשונה באגף שמאל ב-(T1), <math>a,b,c</math>, מסמנת את הנקודות הסינגולריות הרגולריות של המשוואה הדיפרנציאלית של רימן. הקבוצה השנייה, <math>\alpha,\beta,\gamma</math>, היא המעריכים המתאימים ב-<math>a,b,c</math> לאחד משני הפתרונות הבלתי תלויים לינארית, ובהתאם <math>\alpha',\beta',\gamma'</math> הם המעריכים ב-<math>a,b,c</math> לפתרון השני.
+
+נגדיר פעולה של חבורת לורנץ על קבוצת כל פונקציות P של רימן, תחילה על ידי
+{{משוואה|<math>u(\Lambda)(z)=\frac{Az+B}{Cz+D},</math>|T4}}
+כאשר <math>A,B,C,D</math> הם האיברים של
+{{משוואה|<math>\lambda=\begin{pmatrix}A&B\\C&D\end{pmatrix}\in\mathrm{SL}(2,\mathbb C),</math>|T5}}
+עבור <math>\Lambda=p(\lambda)\in\mathrm{SO}(3;1)^+</math>, טרנספורמציית לורנץ. נגדיר
+{{משוואה|<math>[\Pi(\Lambda)P](z)=P[u(\Lambda)(z)],</math>|T6}}
+כאשר <math>P</math> היא פונקציית P של רימן. הפונקציה המתקבלת היא שוב פונקציית P של רימן. האפקט של טרנספורמציית מביוס של הארגומנט הוא הזזת ה[[קוטב (אנליזה מרוכבת)|קטבים]] למקומות חדשים, ולכן שינוי הנקודות הקריטיות, אבל אין שינוי במעריכים של המשוואה הדיפרנציאלית שהפונקציה החדשה מקיימת. הפונקציה החדשה מתבטאת כ-
+:<math>[\Pi(\Lambda)P](u)=P\left\{\begin{matrix}\eta&\zeta&\theta\\\alpha&\beta&\gamma&\;u\\\alpha'&\beta'&\gamma'\end{matrix}\right\},</math>
+כאשר <math>\eta,\zeta,\theta</math> הן הנקודות שטרנספורמציית מביוס ''ההפוכה'' שולחת אליהן את <math>a,b,c</math> (כלומר <math>u(\Lambda)(\eta)=a</math> וכו'):
+{{משוואה|<math>\eta=\frac{Da-B}{-Ca+A},\qquad\zeta=\frac{Db-B}{-Cb+A},\qquad\theta=\frac{Dc-B}{-Cc+A}.</math>|T7}}
+(הסינגולריות של <math>P(u(\Lambda)z)</math> נמצאת היכן ש-<math>u(\Lambda)z=a</math>, כלומר ב-<math>z=u(\Lambda)^{-1}(a)</math>.)
+
+== הצגות אוניטריות אינסוף-ממדיות ==
+
+=== היסטוריה ===
+לחבורת לורנץ <math>\mathrm{SO}(3;1)^+</math> ולכיסוי הכפול שלה <math>\mathrm{SL}(2,\mathbb C)</math> יש גם הצגות אוניטריות אינסוף-ממדיות, שנחקרו באופן בלתי תלוי בידי ברגמן (1947), גלפנד וניימרק (1947) והריש-צ'נדרה (1947), ביוזמתו של [[פול דיראק]]. מסלול ההתפתחות הזה החל אצל דיראק (1936), שהגה את המטריצות <math>\mathbf U</math> ו-<math>\mathbf B</math> הנחוצות לתיאור ספין גבוה (השוו ל[[מטריצות דיראק]]); פירץ (1939) הרחיב אותן, וראו גם פירץ ופאולי (1939), שהציעו קודמות של [[משוואות ברגמן–ויגנר]]. בדיראק (1945) הוא הציע מרחב הצגה אינסוף-ממדי מוחשי, שאיבריו נקראו '''אקספנסורים''', כהכללה של טנזורים. הריש-צ'נדרה שילב את הרעיונות האלה והרחיב אותם ב'''אקספינורים''', הכללה אינסוף-ממדית של ספינורים, במאמרו מ-1947.
+
+[[נוסחת פלנשרל]] לחבורות האלה התקבלה לראשונה בידי גלפנד וניימרק בחישובים מסובכים. הטיפול פושט מאוד אחר כך בידי הריש-צ'נדרה (1951) ובידי גלפנד וגראייב (1953), על בסיס אנלוג ל-<math>\mathrm{SL}(2,\mathbb C)</math> של נוסחת האינטגרציה של [[הרמן וייל]] ל[[חבורת לי קומפקטית|חבורות לי קומפקטיות]]. הסברים יסודיים של הגישה הזו אפשר למצוא אצל רוהל (1970) ואצל קנאפ (2001).
+
+תורת ה[[פונקציה כדורית אזורית|פונקציות הכדוריות]] של חבורת לורנץ, שנחוצה ל[[אנליזה הרמונית]] על [[המודל ההיפרבולואידי]] של [[מרחב היפרבולי]] תלת-ממדי שיושב ב[[מרחב מינקובסקי]], קלה בהרבה מהתורה הכללית. היא מערבת רק הצגות מ[[הצגת סדרה ראשית|הסדרה הראשית]] הכדורית, ואפשר לטפל בה ישירות, משום שבקואורדינטות רדיאליות [[לפלסיאן|הלפלסיאן]] על ההיפרבולואיד שקול ללפלסיאן על <math>\mathbb R</math>. התורה הזו נדונה אצל טקהאשי (1963), הלגסון (1968, 2000), ובספר שיצא לאור אחרי מותו של לאנג, יורגנסון ולאנג (2008).
+'''למה אין הצגות אוניטריות סוף-ממדיות, ובכל זאת יש אינסוף-ממדיות — טיעון אלגברי.''' בהצגה אוניטרית, הבוסט <math>e^{-i\zeta K_3}</math> אוניטרי, כלומר <math>K_3</math> הרמיטי, ולכן ערכיו העצמיים ממשיים. מצד שני, בממד סופי <math>A_3</math> ו-<math>B_3</math> הם אופרטורים לכסינים ומתחלפים, עם ערכים עצמיים חצי-שלמים (ממשיים) — זו תורת ההצגות הסוף-ממדיות של <math>\mathfrak{sl}(2,\mathbb C)</math>. לכן <math>iK_3=A_3-B_3</math> בעל ערכים עצמיים ממשיים, כלומר ערכיו העצמיים של <math>K_3</math> מדומים טהורים. אופרטור שערכיו העצמיים גם ממשיים וגם מדומים טהורים — כולם אפס; ואופרטור הרמיטי שכל ערכיו העצמיים אפס הוא אפס. באותו אופן כל <math>K_i=0</math>, ואז <math>J_3=i[K_1,K_2]=0</math>: ההצגה טריוויאלית. בממד אינסופי הטיעון נשבר, משום ש-<math>A_3</math> כבר אינו חייב לפעול כבהצגה סוף-ממדית של <math>\mathfrak{sl}(2,\mathbb C)</math> — בדומה לכך ש-<math>[x,p]=i\hbar</math> אפשרי רק בממד אינסופי.
+
+=== הסדרה הראשית של SL(2, C) ===
+ה'''סדרה הראשית''', או '''הסדרה הראשית האוניטרית''', היא ההצגות האוניטריות ש[[הצגה מושרית|מושרות]] מההצגות החד-ממדיות של תת-החבורה המשולשית התחתונה <math>B</math> של <math>G=\mathrm{SL}(2,\mathbb C)</math>. מכיוון שההצגות החד-ממדיות של <math>B</math> מתאימות להצגות של המטריצות האלכסוניות, עם איברים מרוכבים שונים מאפס <math>z</math> ו-<math>z^{-1}</math>, הן מהצורה
+:<math>\chi_{\nu,k}\begin{pmatrix}z&0\\c&z^{-1}\end{pmatrix}=r^{i\nu}e^{ik\theta},</math>
+עבור <math>k</math> שלם, <math>\nu</math> ממשי, ו-<math>z=re^{i\theta}</math>. ההצגות [[הצגה אי-פריקה|אי-פריקות]]; החזרות היחידות, כלומר איזומורפיזמים של הצגות, מתרחשות כאשר מחליפים את <math>(\nu,k)</math> ב-<math>(-\nu,-k)</math>. לפי ההגדרה, ההצגות ממומשות על חתכים ב-<math>L^2</math> של [[אגד קווי|אגדים קוויים]] על <math>G/B=\mathbb S^2</math>, שאיזומורפי ל[[ספירת רימן]]. כאשר <math>k=0</math>, ההצגות האלה הן מה שנקרא '''הסדרה הראשית הכדורית'''.
+
+הצמצום של הצגה מהסדרה הראשית לתת-החבורה הקומפקטית המקסימלית <math>K=\mathrm{SU}(2)</math> של <math>G</math> ניתן למימוש גם כהצגה מושרית של <math>K</math>, בעזרת הזיהוי <math>G/B=K/T</math>, כאשר <math>T=B\cap K</math> הוא ה[[טורוס מקסימלי|טורוס המקסימלי]] ב-<math>K</math>, שמורכב ממטריצות אלכסוניות עם <math>|z|=1</math>. זו ההצגה שמושרית מההצגה החד-ממדית <math>z^k</math> של <math>T</math>, והיא אינה תלויה ב-<math>\nu</math>. לפי [[הדדיות פרובניוס]], על <math>K</math> הן מתפרקות לסכום ישר של ההצגות האי-פריקות של <math>K</math> בממדים <math>|k|+2m+1</math>, עם <math>m</math> שלם אי-שלילי. (כלומר ספינים <math>|k|/2,\ |k|/2+1,\ \dots</math> — כל אחד פעם אחת, עד אינסוף.)
+
+בעזרת הזיהוי בין ספירת רימן פחות נקודה לבין <math>\mathbb C</math>, אפשר להגדיר את הסדרה הראשית ישירות על <math>L^2(\mathbb C)</math> בנוסחה
+:<math>\pi_{\nu,k}\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}f(z)=|cz+d|^{-2-i\nu}\left(\frac{cz+d}{|cz+d|}\right)^{-k}f\left(\frac{az+b}{cz+d}\right).</math>
+'''למה זה אוניטרי.''' היעקוביאן של <math>w=(az+b)/(cz+d)</math> כהעתקה של <math>\mathbb R^2</math> הוא <math>|dw/dz|^2=|cz+d|^{-4}</math> (משום ש-<math>ad-bc=1</math>). לכן <math>\int|\pi f|^2d^2z=\int|cz+d|^{-4}|f(w)|^2d^2z=\int|f(w)|^2d^2w</math>: הגורם <math>|cz+d|^{-2}</math> (בריבוע) מפצה בדיוק על היעקוביאן, והגורמים <math>|cz+d|^{-i\nu}</math> ו-<math>(\cdot/|\cdot|)^{-k}</math> הם פאזות. זו הסיבה ש-<math>\nu</math> חייב להיות ממשי.
+
+אפשר לבדוק אי-פריקות בכמה דרכים:
+* ההצגה כבר אי-פריקה על <math>B</math>. אפשר לראות זאת ישירות, אבל זה גם מקרה פרטי של תוצאות כלליות על אי-פריקות של הצגות מושרות, של [[פרנסואה ברוהה]] ו[[ג'ורג' מקי]], שמבוססות על [[פירוק ברוהה]] <math>G=B\cup BsB</math>, כאשר <math>s</math> הוא איבר חבורת וייל <math>\begin{pmatrix}0&-1\\1&0\end{pmatrix}</math>.
+* אפשר לחשב במפורש את פעולת אלגברת לי <math>\mathfrak g</math> של <math>G</math> על הסכום הישר האלגברי של תת-המרחבים האי-פריקים של <math>K</math>, ולוודא ישירות שתת-המרחב בעל הממד הנמוך ביותר יוצר את הסכום הישר הזה כמודול על <math>\mathfrak g</math>.
+
+=== הסדרה המשלימה של SL(2, C) ===
+עבור <math>0<t<2</math>, '''הסדרה המשלימה''' מוגדרת על <math>L^2(\mathbb C)</math> עם המכפלה הפנימית
+:<math>(f,g)_t=\iint\frac{f(z)\overline{g(w)}}{|z-w|^{2-t}}\,dz\,dw,</math>
+והפעולה נתונה על ידי
+:<math>\pi_t\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}f(z)=|cz+d|^{-2-t}f\left(\frac{az+b}{cz+d}\right).</math>
+(כאן המעריך <math>-2-t</math> ממשי, וההצגה אוניטרית לא במכפלה הפנימית הרגילה, אלא במכפלה המיוחדת <math>(\cdot,\cdot)_t</math>; היא חיובית מוגדרת רק בתחום <math>0<t<2</math>.)
+
+ההצגות בסדרה המשלימה אי-פריקות ואינן איזומורפיות זו לזו. כהצגה של <math>K</math>, כל אחת איזומורפית לסכום הישר ההילברטי של כל ההצגות האי-פריקות בממד אי-זוגי של <math>K=\mathrm{SU}(2)</math> (ספינים שלמים <math>0,1,2,\dots</math>, כל אחד פעם אחת). אפשר להוכיח אי-פריקות בניתוח הפעולה של <math>\mathfrak g</math> על הסכום האלגברי של תת-המרחבים האלה, או ישירות בלי אלגברת לי.
+
+=== משפט פלנשרל ל-SL(2, C) ===
+ההצגות האוניטריות האי-פריקות היחידות של <math>\mathrm{SL}(2,\mathbb C)</math> הן הסדרה הראשית, הסדרה המשלימה וההצגה הטריוויאלית. מכיוון ש-<math>-I</math> פועל כ-<math>(-1)^k</math> על הסדרה הראשית וטריוויאלית על השאר, אלה נותנות את כל ההצגות האוניטריות האי-פריקות של חבורת לורנץ, בתנאי ש-<math>k</math> זוגי.
+
+כדי לפרק את ההצגה הרגולרית השמאלית של <math>G</math> על <math>L^2(G)</math> נחוצה רק הסדרה הראשית. זה נותן מיד את הפירוק על תת-ההצגות <math>L^2(G/\{\pm I\})</math>, ההצגה הרגולרית השמאלית של חבורת לורנץ, ו-<math>L^2(G/K)</math>, ההצגה הרגולרית על המרחב ההיפרבולי התלת-ממדי. (הראשונה מערבת רק הצגות מהסדרה הראשית עם <math>k</math> זוגי, והשנייה רק את אלה עם <math>k=0</math>.)
+
+ההצגות הרגולריות השמאלית והימנית, <math>\lambda</math> ו-<math>\rho</math>, מוגדרות על <math>L^2(G)</math> על ידי
+:<math>(\lambda(g)f)(x)=f(g^{-1}x),\qquad(\rho(g)f)(x)=f(xg).</math>
+אם <math>f</math> איבר של <math>C_c(G)</math>, האופרטור <math>\pi_{\nu,k}(f)</math> שמוגדר על ידי
+:<math>\pi_{\nu,k}(f)=\int_Gf(g)\pi(g)\,dg</math>
+הוא [[אופרטור הילברט–שמידט|הילברט–שמידט]]. נגדיר מרחב הילברט <math>H</math> על ידי
+:<math>H=\bigoplus_{k\ge0}\mathrm{HS}\left(L^2(\mathbb C)\right)\otimes L^2\left(\mathbb R,c_k\sqrt{\nu^2+k^2}\,d\nu\right),</math>
+כאשר
+:<math>c_k=\begin{cases}\frac1{4\pi^{3/2}},&k=0,\\\frac1{(2\pi)^{3/2}},&k\ne0,\end{cases}</math>
+ו-<math>\mathrm{HS}(L^2(\mathbb C))</math> מסמן את מרחב הילברט של אופרטורי הילברט–שמידט על <math>L^2(\mathbb C)</math>. אז ההעתקה <math>U</math>, שמוגדרת על <math>C_c(G)</math> על ידי
+:<math>U(f)(\nu,k)=\pi_{\nu,k}(f),</math>
+מתרחבת לאופרטור אוניטרי מ-<math>L^2(G)</math> על <math>H</math>. ההעתקה <math>U</math> מקיימת את תכונת השזירה
+:<math>U(\lambda(x)\rho(y)f)(\nu,k)=\pi_{\nu,k}(x)^{-1}\pi_{\nu,k}(f)\pi_{\nu,k}(y).</math>
+אם <math>f_1,f_2</math> ב-<math>C_c(G)</math>, אז מהאוניטריות
+:<math>(f_1,f_2)=\sum_{k\ge0}c_k^2\int_{-\infty}^\infty\operatorname{Tr}\left(\pi_{\nu,k}(f_1)\pi_{\nu,k}(f_2)^*\right)(\nu^2+k^2)\,d\nu.</math>
+לכן, אם <math>f=f_1*f_2^*</math> מסמן את ה[[קונבולוציה]] של <math>f_1</math> ו-<math>f_2^*</math>, ו-<math>f_2^*(g)=\overline{f_2(g^{-1})}</math>, אז
+:<math>f(1)=\sum_{k\ge0}c_k^2\int_{-\infty}^\infty\operatorname{Tr}\left(\pi_{\nu,k}(f)\right)(\nu^2+k^2)\,d\nu.</math>
+שתי הנוסחאות האחרונות נקראות בדרך כלל [[נוסחת פלנשרל]] ונוסחת [[התמרת פורייה הפוכה|היפוך פורייה]], בהתאמה. '''ההקבלה.''' על הישר, <math>\|f\|^2=\frac1{2\pi}\int|\hat f(\nu)|^2d\nu</math>: "הצגה" אחת, <math>e^{i\nu x}</math>, לכל <math>\nu</math>, עם מידה שטוחה. כאן כל "הצגה" היא מרחב אינסוף-ממדי (לכן העקבה של מכפלת אופרטורים במקום <math>|\hat f|^2</math>), והמידה <math>\nu^2+k^2</math> — "מידת פלנשרל" — אומרת כמה כל הצגה תורמת.
+
+נוסחת פלנשרל מתרחבת לכל <math>f_i\in L^2(G)</math>. לפי משפט של [[ז'אק דיקסמייה]] ו[[פול מליאווין]], כל פונקציה חלקה בעלת תומך קומפקטי על <math>G</math> היא סכום סופי של קונבולוציות של פונקציות דומות, ולכן נוסחת ההיפוך תקפה לכל <math>f</math> כזו. אפשר להרחיב אותה למחלקות רחבות בהרבה של פונקציות שמקיימות תנאי גזירות מתונים.
+
+=== סיווג ההצגות של SO(3, 1) ===
+האסטרטגיה בסיווג ההצגות האי-פריקות האינסוף-ממדיות היא, בדומה למקרה הסוף-ממדי, ''להניח'' שהן קיימות ולחקור את תכונותיהן. לכן נניח תחילה שבידינו הצגה אי-פריקה, [[טופולוגיית אופרטורים חזקה|רציפה חזק]] ואינסוף-ממדית <math>\Pi_H</math> של <math>\mathrm{SO}(3;1)^+</math> על מרחב הילברט <math>H</math>. מכיוון ש-<math>\mathrm{SO}(3)</math> תת-חבורה, <math>\Pi_H</math> היא גם הצגה שלה. כל תת-הצגה אי-פריקה של <math>\mathrm{SO}(3)</math> סוף-ממדית, והצגת <math>\mathrm{SO}(3)</math> פריקה לסכום ישר של הצגות אוניטריות אי-פריקות סוף-ממדיות של <math>\mathrm{SO}(3)</math>, אם <math>\Pi_H</math> אוניטרית.
+
+השלבים:
+# בוחרים בסיס מתאים של וקטורים עצמיים משותפים ל-<math>J^2</math> ול-<math>J_3</math>.
+# מחשבים את איברי המטריצה של <math>J_1,J_2,J_3</math> ושל <math>K_1,K_2,K_3</math>.
+# כופים את יחסי החילוף של אלגברת לי.
+# דורשים אוניטריות, יחד עם אורתונורמליות של הבסיס.
+
+==== שלב 1 ====
+בחירה מתאימה של בסיס וסימון היא
+:<math>\left|j_0\,j_1;j\,m\right\rangle.</math>
+אילו זו הייתה הצגה ''סוף-ממדית'', אז <math>j_0</math> היה מתאים לערך העצמי הנמוך ביותר <math>j(j+1)</math> של <math>J^2</math> שמופיע בהצגה, ששווה ל-<math>|m-n|</math>, ו-<math>j_1</math> היה מתאים לערך העצמי הגבוה ביותר, ששווה ל-<math>m+n</math> (למעשה <math>j_1=m+n+1</math> במוסכמה שבה הנוסחאות להלן מקבלות את צורתן הפשוטה). במקרה האינסוף-ממדי, <math>j_0\ge0</math> שומר על המשמעות הזו, אבל <math>j_1</math> לא. לשם פשטות מניחים שכל <math>j</math> נתון מופיע לכל היותר פעם אחת בהצגה נתונה (כך במקרה הסוף-ממדי), ואפשר להראות שאפשר להימנע מההנחה הזו (בחישוב מסובך מעט יותר) עם אותן תוצאות.
+
+==== שלב 2 ====
+השלב הבא הוא לחשב את איברי המטריצה של האופרטורים <math>J_1,J_2,J_3</math> ו-<math>K_1,K_2,K_3</math>, שמהווים את בסיס אלגברת לי <math>\mathfrak{so}(3;1)</math>. איברי המטריצה של <math>J_\pm=J_1\pm iJ_2</math> ושל <math>J_3</math> (אלגברת לי ה''מסובכת'' מובנת) ידועים מתורת ההצגות של חבורת הסיבובים:
+:<math>\langle j\,m|J_+|j\,m-1\rangle=\langle j\,m-1|J_-|j\,m\rangle=\sqrt{(j+m)(j-m+1)},\qquad\langle j\,m|J_3|j\,m\rangle=m,</math>
+כאשר התוויות <math>j_0</math> ו-<math>j_1</math> הושמטו, משום שהן זהות לכל וקטורי הבסיס בהצגה.
+
+בגלל יחסי החילוף <math>[J_i,K_j]=i\epsilon_{ijk}K_k</math>, השלישייה <math>(K_1,K_2,K_3)\equiv\mathbf K</math> היא [[אופרטור טנזורי#אופרטורים וקטוריים|אופרטור וקטורי]], ו[[משפט ויגנר–אקרט]] חל על חישוב איברי המטריצה בין המצבים שמיוצגים בבסיס הנבחר. איברי המטריצה של
+:<math>K^{(1)}_0=K_3,\qquad K^{(1)}_{\pm1}=\mp\frac1{\sqrt2}(K_1\pm iK_2),</math>
+כאשר העילי <math>(1)</math> מסמן שהגדלים שהוגדרו הם רכיבים של [[אופרטור טנזורי כדורי]] מדרגה <math>k=1</math> (וזה מסביר גם את הגורם <math>\sqrt2</math>), והאינדקסים התחתונים <math>0,\pm1</math> נקראים <math>q</math> בנוסחאות להלן, הם
+:<math>\begin{align}
+\left\langle j'\,m'\left|K^{(1)}_0\right|j\,m\right\rangle&=\langle j'\,m'\,k=1\,q=0|j\,m\rangle\left\langle j\left\|K^{(1)}\right\|j'\right\rangle,\\
+\left\langle j'\,m'\left|K^{(1)}_{\pm1}\right|j\,m\right\rangle&=\langle j'\,m'\,k=1\,q=\pm1|j\,m\rangle\left\langle j\left\|K^{(1)}\right\|j'\right\rangle.
+\end{align}</math>
+כאן הגורמים הראשונים באגפים הימניים הם [[מקדמי קלבש–גורדן]] לצימוד <math>j'</math> עם <math>k</math> לקבלת <math>j</math>. הגורמים השניים הם ''איברי המטריצה המצומצמים''. הם אינם תלויים ב-<math>m,m'</math> או ב-<math>q</math>, אבל תלויים ב-<math>j,j'</math> וכמובן ב-<math>\mathbf K</math>. לפי כללי הבחירה של אופרטור וקטורי, רק <math>j'=j,j\pm1</math> תורמים: בוסט יכול להעלות או להוריד את הספין באחד, או להשאיר אותו.
+
+==== שלב 3 ====
+השלב הבא הוא לדרוש שיחסי אלגברת לי יתקיימו, כלומר ש-
+:<math>[K_\pm,K_3]=\pm J_\pm,\qquad[K_+,K_-]=-2J_3.</math>
+(בדיקה מ-<math>[K_1,K_2]=-iJ_3</math>: <math>[K_+,K_-]=[K_1+iK_2,K_1-iK_2]=-2i[K_1,K_2]=-2i(-iJ_3)=-2J_3</math>.) זה נותן מערכת משוואות שפתרונותיה הם
+:<math>\begin{align}
+\left\langle j\left\|K^{(1)}\right\|j\right\rangle&=i\frac{j_1j_0}{\sqrt{j(j+1)}},\\
+\left\langle j\left\|K^{(1)}\right\|j-1\right\rangle&=-B_j\xi_j\sqrt{j(2j-1)},\\
+\left\langle j-1\left\|K^{(1)}\right\|j\right\rangle&=B_j\xi_j^{-1}\sqrt{j(2j+1)},
+\end{align}</math>
+כאשר
+:<math>B_j=\sqrt{\frac{(j^2-j_0^2)(j^2-j_1^2)}{j^2(4j^2-1)}},\qquad j_0=0,\tfrac12,1,\dots\quad\text{ו-}\quad j_1,\xi_j\in\mathbb C.</math>
+'''קריאת הנוסחה.''' <math>B_j</math> מתאפס כאשר <math>j=j_0</math> — ולכן הבוסט אינו יכול להוריד את הספין מתחת ל-<math>j_0</math> — וגם כאשר <math>j=j_1</math>. אם <math>j_1</math> הוא שלם-למחצה מתאים, גם המעבר מעלה נקטע, וההצגה סוף-ממדית, עם ספינים <math>j_0\le j<|j_1|</math>. לדוגמה, <math>j_0=0</math>, <math>j_1=2</math>: ספינים 0 ו-1 — הארבעה-וקטור. אם <math>j_1</math> אינו כזה, הסולם ממשיך לאינסוף.
+
+==== שלב 4 ====
+הדרישה לאוניטריות של הצגת ה''חבורה'' המתאימה מגבילה את הערכים האפשריים של המספרים המרוכבים השרירותיים <math>j_1</math> ו-<math>\xi_j</math>. אוניטריות של הצגת החבורה מתורגמת לדרישה שהנציגים של אלגברת לי יהיו הרמיטיים, כלומר
+:<math>K_\pm^\dagger=K_\mp,\qquad K_3^\dagger=K_3.</math>
+זה מתורגם ל-
+:<math>\left\langle j\left\|K^{(1)}\right\|j\right\rangle=\overline{\left\langle j\left\|K^{(1)}\right\|j\right\rangle},\qquad\left\langle j\left\|K^{(1)}\right\|j-1\right\rangle=-\overline{\left\langle j-1\left\|K^{(1)}\right\|j\right\rangle},</math>
+ומוביל ל-
+:<math>j_0\left(j_1+\overline{j_1}\right)=0,\qquad|B_j|\left(|\xi_j|^2-e^{-2i\beta_j}\right)=0,</math>
+כאשר <math>\beta_j</math> הוא הזווית של <math>B_j</math> בצורה פולרית. עבור <math>|B_j|\ne0</math> נובע <math>|\xi_j|^2=1</math> (ו-<math>B_j^2</math> ממשי חיובי), ובוחרים במוסכמה <math>\xi_j=1</math>. יש שני מקרים אפשריים:
+* <math>\underline{j_1+\overline{j_1}=0}</math>. במקרה הזה <math>j_1=-i\nu</math>, <math>\nu</math> ממשי, ו-
+::<math>\left\langle j\left\|K^{(1)}\right\|j\right\rangle=\frac{\nu j_0}{j(j+1)}\quad\text{ו-}\quad B_j=\sqrt{\frac{(j^2-j_0^2)(j^2+\nu^2)}{4j^2-1}}.</math>
+:זו ''הסדרה הראשית''. איבריה מסומנים <math>(j_0,\nu)</math>, <math>2j_0\in\mathbb N</math>, <math>\nu\in\mathbb R</math>. (כאן <math>j^2-j_1^2=j^2+\nu^2>0</math>, ו-<math>B_j^2</math> חיובי לכל <math>j>j_0</math>.)
+* <math>\underline{j_0=0}</math>. מכאן:
+::<math>\left\langle j\left\|K^{(1)}\right\|j\right\rangle=0\quad\text{ו-}\quad B_j=\sqrt{\frac{j^2-\nu^2}{4j^2-1}}.</math>
+:מכיוון ש-<math>B_0=B_{j_0}</math>, <math>B_j^2</math> ממשי וחיובי עבור <math>j=1,2,\dots</math>; התנאי ב-<math>j=1</math>, <math>1-\nu^2>0</math>, נותן <math>-1\le\nu\le1</math>. זו ''הסדרה המשלימה''. איבריה מסומנים <math>(0,\nu)</math>, <math>-1\le\nu\le1</math>.
+
+זה מראה שההצגות שלעיל הן ''כל'' ההצגות האוניטריות האי-פריקות האינסוף-ממדיות.
+
+'''דוגמה מספרית.''' בסדרה הראשית עם <math>j_0=0</math> ו-<math>\nu=1</math>: <math>B_1^2=(1)(1+1)/3=2/3</math>, <math>B_2^2=4\cdot5/15=4/3</math>, <math>B_3^2=9\cdot10/35=18/7</math> — גדלים כ-<math>j^2/4</math> לספינים גבוהים, כלומר בוסט מערבב בעוצמה גוברת ספינים גבוהים יותר ויותר, וכל הסולם <math>j=0,1,2,\dots</math> נחוץ. בסדרה המשלימה עם <math>\nu=0.5</math>: <math>B_1^2=0.75/3=0.25>0</math> ✓, ועם <math>\nu=1.2</math>: <math>B_1^2=(1-1.44)/3<0</math> — לא אוניטרי.
+
+== נוסחאות מפורשות ==
+
+=== מוסכמות ובסיסים לאלגברת לי ===
+המטריקה הנבחרת היא <math>\eta=\operatorname{diag}(-1,1,1,1)</math>, ומשמשת המוסכמה הפיזיקלית לאלגברות לי ולהעתקה המעריכית. הבחירות האלה שרירותיות, אבל ברגע שנעשו — הן קבועות. בחירה אפשרית אחת של [[בסיס (אלגברה לינארית)|בסיס]] לאלגברת לי, בהצגת הארבעה-וקטור (בקואורדינטות <math>(t,x,y,z)</math>), היא:
+:<math>\begin{align}
+J_1&=J^{23}=-J^{32}=i\begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&0&-1\\0&0&1&0\end{pmatrix},&
+K_1&=J^{01}=-J^{10}=i\begin{pmatrix}0&1&0&0\\1&0&0&0\\0&0&0&0\\0&0&0&0\end{pmatrix},\\
+J_2&=J^{31}=-J^{13}=i\begin{pmatrix}0&0&0&0\\0&0&0&1\\0&0&0&0\\0&-1&0&0\end{pmatrix},&
+K_2&=J^{02}=-J^{20}=i\begin{pmatrix}0&0&1&0\\0&0&0&0\\1&0&0&0\\0&0&0&0\end{pmatrix},\\
+J_3&=J^{12}=-J^{21}=i\begin{pmatrix}0&0&0&0\\0&0&-1&0\\0&1&0&0\\0&0&0&0\end{pmatrix},&
+K_3&=J^{03}=-J^{30}=i\begin{pmatrix}0&0&0&1\\0&0&0&0\\0&0&0&0\\1&0&0&0\end{pmatrix}.
+\end{align}</math>
+יחסי החילוף של אלגברת לי <math>\mathfrak{so}(3;1)</math> הם:
+:<math>\left[J^{\mu\nu},J^{\rho\sigma}\right]=i\left(\eta^{\sigma\mu}J^{\rho\nu}+\eta^{\nu\sigma}J^{\mu\rho}-\eta^{\rho\mu}J^{\sigma\nu}-\eta^{\nu\rho}J^{\mu\sigma}\right).</math>
+בכתיב תלת-ממדי, הם
+:<math>[J_i,J_j]=i\epsilon_{ijk}J_k,\qquad[J_i,K_j]=i\epsilon_{ijk}K_k,\qquad[K_i,K_j]=-i\epsilon_{ijk}J_k.</math>
+הבסיס שלעיל מקיים את היחסים, אבל אפשריות בחירות אחרות. יש לשים לב לשימוש הכפול בסמל <math>J</math> כאן ובהמשך.
+'''בדיקה של <math>[K_1,K_2]</math>.''' <math>K_1K_2=i^2\cdot</math>(מטריצה עם 1 במקום <math>(1,2)</math>) ו-<math>K_2K_1=i^2\cdot</math>(1 במקום <math>(2,1)</math>); ההפרש הוא <math>-(E_{12}-E_{21})</math>, ו-<math>-iJ_3=-i\cdot i(E_{21}-E_{12})=E_{21}-E_{12}</math> ✓ (<math>E_{ab}</math> מטריצה עם 1 במקום <math>(a,b)</math>, עם האינדקסים 0–3).
+
+לדוגמה, בוסט טיפוסי וסיבוב טיפוסי מתקבלים באקספוננציאציה כ-
+:<math>\exp(-i\xi K_1)=\begin{pmatrix}\cosh\xi&\sinh\xi&0&0\\\sinh\xi&\cosh\xi&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},\qquad\exp(-i\theta J_1)=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&\cos\theta&-\sin\theta\\0&0&\sin\theta&\cos\theta\end{pmatrix},</math>
+סימטרית ואורתוגונלית, בהתאמה.
+
+=== ספינורי וייל ===
+כשלוקחים, בזה אחר זה, <math>m=\tfrac12,n=0</math> ו-<math>m=0,n=\tfrac12</math>, ומציבים <math>J_i^{(1/2)}=\tfrac12\sigma_i</math> בביטוי הכללי (A2), ובעזרת היחסים הטריוויאליים <math>1_{(1)}=1</math> ו-<math>J^{(0)}=0</math>, מתקבל
+{{משוואה|<math>\begin{align}
+\pi_{(\frac12,0)}(J_i)&=\tfrac12\sigma_i\otimes1_{(1)}+1_{(2)}\otimes J^{(0)}_i=\tfrac12\sigma_i,&
+\pi_{(\frac12,0)}(K_i)&=-i\left(\tfrac12\sigma_i\otimes1_{(1)}-1_{(2)}\otimes J^{(0)}_i\right)=-\tfrac i2\sigma_i,\\
+\pi_{(0,\frac12)}(J_i)&=J^{(0)}_i\otimes1_{(2)}+1_{(1)}\otimes\tfrac12\sigma_i=\tfrac12\sigma_i,&
+\pi_{(0,\frac12)}(K_i)&=-i\left(J^{(0)}_i\otimes1_{(2)}-1_{(1)}\otimes\tfrac12\sigma_i\right)=\tfrac i2\sigma_i.
+\end{align}</math>|W1}}
+(הסימנים של <math>K</math> תלויים במוסכמה; עם (A2) כפי שנכתבה כאן, <math>(\tfrac12,0)</math> מקבלת <math>-\tfrac i2\sigma</math>. מה שאינו תלוי במוסכמה הוא שבשתי ההצגות <math>K</math> הפוך בסימן.) אלה הן הצגות [[ספינור וייל|ספינורי וייל]] השמאליים והימניים. הן פועלות בכפל מטריצות על [[מרחב קואורדינטות מרוכב|מרחבים וקטוריים מרוכבים]] דו-ממדיים (עם בחירת בסיס) <math>V_\mathrm L</math> ו-<math>V_\mathrm R</math>, שאיבריהם <math>\Psi_\mathrm L</math> ו-<math>\Psi_\mathrm R</math> נקראים ספינורי וייל שמאליים וימניים, בהתאמה. בהינתן
+:<math>\left(\pi_{(\frac12,0)},V_\mathrm L\right)\quad\text{ו-}\quad\left(\pi_{(0,\frac12)},V_\mathrm R\right),</math>
+יוצרים את הסכום הישר שלהן כהצגות,
+{{משוואה|<math>\pi_{(\frac12,0)\oplus(0,\frac12)}(J_i)=\frac12\begin{pmatrix}\sigma_i&0\\0&\sigma_i\end{pmatrix},\qquad\pi_{(\frac12,0)\oplus(0,\frac12)}(K_i)=-\frac i2\begin{pmatrix}\sigma_i&0\\0&-\sigma_i\end{pmatrix}.</math>|D1}}
+זוהי, עד כדי טרנספורמציית דמיון, הצגת [[ספינור דיראק]] <math>(\tfrac12,0)\oplus(0,\tfrac12)</math> של <math>\mathfrak{so}(3;1)</math>. היא פועלת על האיברים בני ארבעת הרכיבים <math>(\Psi_\mathrm L,\Psi_\mathrm R)</math> של <math>V_\mathrm L\oplus V_\mathrm R</math> בכפל מטריצות. אפשר לקבל את ההצגה גם בדרך כללית יותר ובלתי תלויה בבסיס, מהפעולה של [[אלגברת קליפורד]] המתאימה ושל חבורת הספין שלה על מודול ספינורי. הביטויים האלה לספינורי דיראק ולספינורי וייל מתרחבים בלינאריות של אלגברות לי והצגות לכל <math>\mathfrak{so}(3;1)</math>. ביטויים להצגות החבורה מתקבלים באקספוננציאציה.
+'''דוגמה — בוסט של ספינור וייל.''' בוסט ברפידיות <math>\zeta</math> לאורך ''z'': ב-<math>V_\mathrm L</math>, <math>e^{-i\zeta\pi(K_3)}=e^{-\zeta\sigma_3/2}=\operatorname{diag}(e^{-\zeta/2},e^{\zeta/2})</math>; ב-<math>V_\mathrm R</math>, <math>\operatorname{diag}(e^{\zeta/2},e^{-\zeta/2})</math>. לאלקטרון במנוחה עם ספין למעלה, <math>\Psi_\mathrm L=\Psi_\mathrm R=\binom10</math>. אחרי בוסט עם <math>\zeta=2</math> (<math>v=\tanh2=0.964c</math>): <math>\Psi_\mathrm L=e^{-1}\binom10=0.37\binom10</math> ו-<math>\Psi_\mathrm R=e\binom10=2.72\binom10</math>. היחס <math>|\Psi_\mathrm R|^2/|\Psi_\mathrm L|^2=e^{2\zeta}=e^4=55</math>: ככל שהחלקיק מהיר יותר, הוא כמעט כולו "ימני" — הליסיטי וכיראליות מתלכדים בגבול חסר המסה.
+
+[[קובץ:RTL-2-spinor.svg|ממוזער|500px|משמאל: רכיב של ספינור (<math>\cos\theta/2</math>) לעומת רכיב של וקטור (<math>\cos\theta</math>) תחת סיבוב — הספינור חוזר לעצמו רק אחרי 720°. מימין: עוצמה במתאבך נייטרונים כפונקציה של זווית הפרסציה של הספין; הפס האדום הוא המחזור הנמדד, <math>716.8\pm3.8^\circ</math>.]]
+
+== יישומים בפיזיקה ==
+רבות מההצגות, סוף-ממדיות ואינסוף-ממדיות, חשובות בפיזיקה תאורטית. הצגות מופיעות בתיאור שדות ב[[תורת השדות הקלאסית]], ובעיקר [[שדה אלקטרומגנטי|השדה האלקטרומגנטי]], ושל [[חלקיק|חלקיקים]] ב[[מכניקת קוונטים יחסותית]], וגם של חלקיקים ושל שדות קוונטיים ב[[תורת השדות הקוונטית]], ושל אובייקטים שונים ב[[תורת המיתרים]] ומעבר לה. תורת ההצגות מספקת גם את הבסיס התאורטי למושג ה[[ספין (פיזיקה)|ספין]]. התורה נכנסת ל[[תורת היחסות הכללית]] במובן שבאזורים קטנים מספיק של המרחב-זמן, הפיזיקה היא זו של היחסות הפרטית.
+
+ההצגות הסוף-ממדיות, האי-פריקות והלא-אוניטריות, יחד עם ההצגות האוניטריות האי-פריקות האינסוף-ממדיות של חבורת לורנץ ה''לא-הומוגנית'', [[חבורת פואנקרה]], הן ההצגות שיש להן רלוונטיות פיזיקלית ישירה.
+
+הצגות אוניטריות אינסוף-ממדיות של חבורת לורנץ מופיעות ב''צמצום'' של ההצגות האוניטריות האי-פריקות האינסוף-ממדיות של חבורת פואנקרה, שפועלות על מרחבי הילברט של מכניקת קוונטים יחסותית ושל תורת השדות הקוונטית. אבל הן גם בעלות עניין מתמטי, ובעלות רלוונטיות פיזיקלית ישירה ''אפשרית'' בתפקידים אחרים מאשר צמצום בלבד. היו תאוריות ספקולטיביות — לטנזורים ולספינורים יש מקבילים אינסופיים, ה''אקספנסורים'' וה''אקספינורים'' של דיראק ושל הריש-צ'נדרה, בהתאמה — שהתיישבו עם היחסות ועם מכניקת הקוונטים, אבל לא נמצא להן יישום פיזיקלי מוכח. לתאוריות ספקולטיביות מודרניות עשויים להיות מרכיבים דומים לאלה שלהלן.
+
+=== תורת השדות הקלאסית ===
+אף שהשדה האלקטרומגנטי, יחד עם [[שדה כבידה|שדה הכבידה]], הם השדות הקלאסיים היחידים שמספקים תיאורים מדויקים של הטבע, גם סוגים אחרים של שדות קלאסיים חשובים. בגישה ל[[תורת השדות הקוונטית]] שנקראת [[קוונטיזציה שנייה]], נקודת המוצא היא שדה קלאסי אחד או יותר, כאשר, למשל, פונקציות הגל שפותרות את [[משוואת דיראק]] נחשבות לשדות קלאסיים ''לפני'' הקוונטיזציה (השנייה). אף שקוונטיזציה שנייה ו[[לגרנז'יאן (תורת השדות)|הפורמליזם הלגרנז'יאני]] שקשור בה אינם היבט יסודי של תורת השדות הקוונטית, נכון לעכשיו אפשר לגשת כך לכל תורות השדות הקוונטיות, כולל [[המודל הסטנדרטי]]. המשוואות שמתארות את השדות חייבות להיות אינווריאנטיות יחסותית, והפתרונות שלהן (שייחשבו לפונקציות גל יחסותיות לפי ההגדרה להלן) חייבים להשתנות לפי הצגה כלשהי של חבורת לורנץ.
+
+הפעולה של חבורת לורנץ על מרחב ''תצורות השדה'' (תצורת שדה היא ההיסטוריה המרחב-זמנית של פתרון מסוים; למשל, השדה האלקטרומגנטי בכל המרחב לאורך כל הזמן הוא ''תצורת שדה אחת'') דומה לפעולה על מרחבי הילברט של מכניקת הקוונטים, אלא ש[[קומוטטור|סוגרי החילוף]] מוחלפים ב[[סוגרי פואסון]] של תורת השדות.
+
+=== מכניקת קוונטים יחסותית ===
+לצורך הדיון כאן נגדיר: ''פונקציית גל יחסותית'' היא קבוצה של <math>n</math> פונקציות <math>\psi^\alpha</math> על המרחב-זמן, שמשתנה תחת טרנספורמציית לורנץ נאותה שרירותית <math>\Lambda</math> כ-
+:<math>\psi'^\alpha(x)=D[\Lambda]^\alpha{}_\beta\,\psi^\beta\left(\Lambda^{-1}x\right),</math>
+כאשר <math>D[\Lambda]</math> נציג מטריציוני <math>n</math>-ממדי של <math>\Lambda</math>. (שוב שני חלקים: <math>D</math> מערבב את הרכיבים, ו-<math>\Lambda^{-1}</math> בארגומנט מזיז את הנקודה.)
+
+תאוריות החלקיק ה''יחיד'' המועילות ביותר של מכניקת קוונטים יחסותית (אין תאוריות כאלה עקביות לגמרי) הן [[משוואת קליין–גורדון]] ו[[משוואת דיראק]] בהקשרן המקורי. הן אינווריאנטיות יחסותית, והפתרונות שלהן משתנים תחת חבורת לורנץ כ[[סקלר לורנץ|סקלרי לורנץ]] וכ[[ספינור דיראק|ספינורי דיראק]], בהתאמה. גם השדה האלקטרומגנטי הוא פונקציית גל יחסותית לפי ההגדרה הזו.
+
+אפשר להשתמש בהצגות האינסוף-ממדיות בניתוח פיזור.
+
+=== תורת השדות הקוונטית ===
+ב[[תורת השדות הקוונטית]], הדרישה לאינווריאנטיות יחסותית נכנסת, בין היתר, בכך ש[[מטריצת S|מטריצת ה-S]] חייבת להיות אינווריאנטית תחת פואנקרה. משמעות הדבר שיש הצגה אינסוף-ממדית אחת או יותר של חבורת לורנץ שפועלת על [[מרחב פוק]]. דרך אחת להבטיח את קיומן של הצגות כאלה היא קיום תיאור לגרנז'יאני (עם דרישות מתונות) של המערכת בעזרת הפורמליזם הקנוני, שממנו אפשר לגזור מימוש של יוצרי חבורת לורנץ.
+
+הטרנספורמציות של אופרטורי שדה מדגימות את התפקיד המשלים שממלאות ההצגות הסוף-ממדיות של חבורת לורנץ וההצגות האוניטריות האינסוף-ממדיות של חבורת פואנקרה, ומעידות על האחדות העמוקה בין מתמטיקה לפיזיקה. להמחשה, נבחן את ההגדרה של [[אופרטור שדה]] בן <math>n</math> רכיבים: אופרטור שדה יחסותי הוא קבוצה של <math>n</math> פונקציות על המרחב-זמן שערכיהן אופרטורים, שמשתנה תחת טרנספורמציות פואנקרה נאותות <math>(\Lambda,a)</math> לפי
+:<math>\Psi^\alpha(x)\to\Psi'^\alpha(x)=U[\Lambda,a]\Psi^\alpha(x)U^{-1}[\Lambda,a]=D[\Lambda^{-1}]^\alpha{}_\beta\Psi^\beta(\Lambda x+a).</math>
+כאן <math>U[\Lambda,a]</math> הוא האופרטור האוניטרי שמייצג את <math>(\Lambda,a)</math> על מרחב הילברט שעליו מוגדר <math>\Psi</math>, ו-<math>D</math> הצגה <math>n</math>-ממדית של חבורת לורנץ. חוק הטרנספורמציה הזה הוא [[אקסיומות וייטמן|אקסיומת וייטמן]] השנייה של תורת השדות הקוונטית.
+
+משיקולים של אילוצים דיפרנציאליים שאופרטור השדה חייב לקיים כדי לתאר חלקיק יחיד בעל מסה מוגדרת <math>m</math> וספין <math>s</math> (או הליסיטי), נגזר ש-
+{{משוואה|<math>\Psi^\alpha(x)=\sum_\sigma\int dp\left(a(\mathbf p,\sigma)u^\alpha(\mathbf p,\sigma)e^{ip\cdot x}+a^\dagger(\mathbf p,\sigma)v^\alpha(\mathbf p,\sigma)e^{-ip\cdot x}\right),</math>|X1}}
+כאשר <math>a^\dagger,a</math> מתפרשים כ[[אופרטורי יצירה והשמדה|אופרטורי יצירה והשמדה]], בהתאמה. אופרטור היצירה <math>a^\dagger</math> משתנה לפי
+:<math>a^\dagger(\mathbf p,\sigma)\to a'^\dagger(\mathbf p,\sigma)=U[\Lambda]a^\dagger(\mathbf p,\sigma)U[\Lambda^{-1}]=a^\dagger(\Lambda\mathbf p,\rho)D^{(s)}\left[R(\Lambda,\mathbf p)^{-1}\right]^\rho{}_\sigma,</math>
+ובאופן דומה אופרטור ההשמדה. הנקודה היא שאופרטור השדה משתנה לפי הצגה סוף-ממדית ולא-אוניטרית של חבורת לורנץ, בעוד שאופרטור היצירה משתנה תחת ההצגה האוניטרית האינסוף-ממדית של חבורת פואנקרה, שמאופיינת במסה ובספין <math>(m,s)</math> של החלקיק. הקשר בין השתיים הוא ''פונקציות הגל'', שנקראות גם ''פונקציות מקדם'',
+:<math>u^\alpha(\mathbf p,\sigma)e^{ip\cdot x},\qquad v^\alpha(\mathbf p,\sigma)e^{-ip\cdot x},</math>
+שנושאות ''גם'' את האינדקסים <math>(x,\alpha)</math>, שעליהם פועלות טרנספורמציות לורנץ, ''וגם'' את האינדקסים <math>(\mathbf p,\sigma)</math>, שעליהם פועלות טרנספורמציות פואנקרה. אפשר לקרוא לזה הקשר לורנץ–פואנקרה. כדי להציג את הקשר, מפעילים על שני האגפים של (X1) טרנספורמציית לורנץ, ומקבלים, למשל עבור <math>u</math>,
+:<math>D[\Lambda]^\alpha{}_{\alpha'}u^{\alpha'}(\mathbf p,\lambda)=D^{(s)}[R(\Lambda,\mathbf p)]^{\lambda'}{}_\lambda\,u^\alpha(\Lambda\mathbf p,\lambda'),</math>
+כאשר <math>D</math> הוא הנציג הלא-אוניטרי של <math>\Lambda</math> בחבורת לורנץ, ו-<math>D^{(s)}</math> נציג אוניטרי של מה שנקרא ''[[סיבוב ויגנר]]'' <math>R</math> שמשויך ל-<math>\Lambda</math> ול-<math>\mathbf p</math>, שנובע מההצגה של חבורת פואנקרה, ו-<math>s</math> הוא הספין של החלקיק.
+'''דוגמה — ספינור דיראק כמקדם.''' לאלקטרון במנוחה, <math>u(\mathbf0,\sigma)=\sqrt m\binom{\chi_\sigma}{\chi_\sigma}</math> בייצוג הכיראלי (<math>\chi_\uparrow=\binom10</math>). לתנע <math>\mathbf p=m\sinh\zeta\,\hat z</math>, <math>u(\mathbf p,\sigma)=D[\text{boost}_\zeta]u(\mathbf0,\sigma)</math> — עם הבוסט של (D1): הרכיב השמאלי מוכפל ב-<math>e^{\mp\zeta/2}</math> והימני ב-<math>e^{\pm\zeta/2}</math>, לפי כיוון הספין. זה בדיוק הבוסט מהדוגמה של ספינורי וייל, וזו הדרך שבה ההצגה הסוף-ממדית (<math>D</math>) "תופרת" יחד את מצבי החלקיק בתנעים שונים (ההצגה האינסוף-ממדית).
+
+כל הנוסחאות שלעיל — כולל ההגדרה של אופרטור השדה במונחי אופרטורי יצירה והשמדה, המשוואות הדיפרנציאליות שאופרטור השדה מקיים לחלקיק עם מסה, ספין והצגת <math>(m,n)</math> נתונים, וגם זו של פונקציית הגל — אפשר לגזור משיקולים של תורת החבורות בלבד, ברגע שנתונות המסגרות של מכניקת הקוונטים ושל היחסות הפרטית.
+
+=== אימות ניסיוני: הסימן של ספינור ===
+שהספין 1/2 שייך להצגה ''פרויקטיבית'' — כלומר שסיבוב ב-360° כופל את פונקציית הגל ב-<math>-1</math> — אינו מוסכמה מתמטית בלבד: אפשר למדוד אותו. במתאבך נייטרונים מגביש סיליקון מושלם מפצלים את אלומת הנייטרונים לשני מסלולים, ובאחד מהם מסובבים את הספין בשדה מגנטי (פרסציית לרמור) בזווית <math>\alpha</math>, שתלויה בשדה. העוצמה במוצא היא <math>\propto1+\cos(\alpha/2)</math> — מחזורית ב-720° ולא ב-360°. ראוך ועמיתיו (1978) מדדו את המחזור, <math>\alpha=716.8\pm3.8</math> מעלות, בהתאמה לערך התאורטי 720° ובסתירה לערך 360° שהיה מתקבל מהצגה חד-ערכית. (מדידות ראשונות, ב-1975, נעשו בווינה בידי ראוך ועמיתיו ובאמריקה בידי ורנר ועמיתיו.)
+
+=== תאוריות ספקולטיביות ===
+בתאוריות שבהן למרחב-זמן יכולים להיות יותר מ-<math>D=4</math> ממדים, חבורות לורנץ המוכללות <math>\mathrm O(D-1;1)</math> בממד המתאים תופסות את מקום <math>\mathrm O(3;1)</math>.
+
+לדרישת אינווריאנטיות לורנץ יש אולי את ההשפעה הדרמטית ביותר שלה ב[[תורת המיתרים]]. מיתרים יחסותיים ''קלאסיים'' אפשר לטפל במסגרת הלגרנז'יאנית בעזרת [[פעולת נמבו–גוטו]]. זה נותן תאוריה אינווריאנטית יחסותית בכל ממד מרחב-זמן. אבל מתברר שאת התאוריה של [[מיתר פתוח|מיתרים פתוחים]] ו[[מיתר סגור|סגורים]] [[תורת המיתרים הבוזונית|בוזוניים]] (תורת המיתרים הפשוטה ביותר) אי אפשר לקוונטט כך שחבורת לורנץ תיוצג על מרחב המצבים (מרחב הילברט), אלא אם ממד המרחב-זמן הוא 26. התוצאה המקבילה ל[[תורת העל-מיתרים]] נגזרת שוב מדרישת אינווריאנטיות לורנץ, אבל עכשיו עם [[על-סימטריה]]. בתאוריות האלה [[אלגברת פואנקרה]] מוחלפת ב[[אלגברת על-סימטריה]], שהיא [[אלגברת לי מדורגת|אלגברת לי מדורגת <math>\mathbb Z_2</math>]] שמרחיבה את אלגברת פואנקרה. המבנה של אלגברה כזו נקבע במידה רבה מדרישות אינווריאנטיות לורנץ. בפרט, הממד היחיד האפשרי של המרחב-זמן בתאוריות כאלה הוא 10.
+
+== בעיות פתוחות ==
+הסיווג והאפיון של תורת ההצגות של חבורת לורנץ הושלמו ב-1947.
+
+ההצגות האוניטריות האי-פריקות האינסוף-ממדיות עשויות להיות בעלות רלוונטיות עקיפה למציאות הפיזיקלית בתאוריות מודרניות ספקולטיביות, משום שחבורת לורנץ (המוכללת) מופיעה כ[[החבורה הקטנה|חבורה הקטנה]] של חבורת פואנקרה לווקטורים מרחביים (spacelike) בממדי מרחב-זמן גבוהים יותר. ההצגות האוניטריות האינסוף-ממדיות המתאימות של חבורת פואנקרה (המוכללת) הן מה שנקרא ''הצגות טכיוניות''. [[טכיון|טכיונים]] מופיעים בספקטרום של [[תורת המיתרים הבוזונית|מיתרים בוזוניים]], וקשורים לאי-יציבות של הוואקום. אף שייתכן שטכיונים אינם מתממשים בטבע, יש ''להבין'' את ההצגות האלה מתמטית כדי להבין את תורת המיתרים. זאת משום שמצבים טכיוניים מתבררים כמופיעים גם בתורות על-מיתרים, בניסיונות לבנות מודלים מציאותיים.
+
+בעיה פתוחה אחת היא השלמת תוכנית ברגמן–ויגנר לחבורת האיזומטריות <math>\mathrm{SO}(D-2,1)</math> של [[מרחב-זמן דה-סיטר]] <math>\mathrm{dS}_{D-2}</math>. באופן אידיאלי, הרכיבים הפיזיקליים של פונקציות הגל היו ממומשים על ההיפרבולואיד <math>\mathrm{dS}_{D-2}</math> ברדיוס <math>\mu>0</math> שמשוכן ב-<math>\mathbb R^{D-2,1}</math>, ומשוואות הגלים הקו-וריאנטיות ל-<math>\mathrm O(D-2,1)</math> של ההצגה האוניטרית האינסוף-ממדית המתאימה היו ידועות.
+
+== ראו גם ==
+* [[חבורת לורנץ]]
+* [[תורת ההצגות של חבורת פואנקרה]]
+* [[תורת ההצגות של SU(2)]]
+* [[משוואות ברגמן–ויגנר]]
+* [[ספינור דיראק]]
+* [[ספינור וייל]]
+* [[מכניקת קוונטים יחסותית]]
+* [[סיבוב ויגנר]]
+* [[טרנספורמציית מביוס]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/LorentzRepresentations.lean LorentzRepresentations.lean]:
+* הדטרמיננטה של המטריצה ההרמיטית <math>\begin{pmatrix}t+z&x-iy\\x+iy&t-z\end{pmatrix}</math> היא <math>t^2-x^2-y^2-z^2</math> (לכל <math>t,x,y,z</math> ממשיים), והבוסט <math>\operatorname{diag}(e^{\zeta/2},e^{-\zeta/2})</math> משמר אותה.
+* הפירוק <math>q=\begin{pmatrix}1&-1\\0&1\end{pmatrix}\cdot(-I)</math> של המטריצה שאינה אקספוננט — חישוב מטריצות מפורש.
+* ספירת הממדים והפירוק לספינים (<math>4=1+3</math>, <math>6=2+4</math>, <math>9=1+3+5</math>, <math>16=1+3+5+7</math>), אלגברת קליפורד (<math>1+1+4+4+6=16</math>), ערכי הקזימירים, והאינווריאנט <math>(E+iB)^2=(E^2-B^2)+2iEB</math>.
+* הערך הניסיוני הוא אקסיומה עם פס שגיאה: מחזור הספינור במתאבך הנייטרונים, <math>716.8\pm3.8</math> מעלות (ראוך ועמיתיו, 1978). 720° (הצגה דו-ערכית) בתוך הפס (<code>spinor_within_error_bar</code>), ו-360° (חד-ערכית) נשלל.
+
+== לקריאה נוספת ==
+* V. Bargmann, "Irreducible unitary representations of the Lorentz group", ''Ann. of Math.'' 48 (1947) 568.
+* I. M. Gelfand, M. A. Naimark, "Unitary representations of the Lorentz group", ''Izv. Akad. Nauk SSSR'' 11 (1947) 411.
+* Harish-Chandra, "Infinite irreducible representations of the Lorentz group", ''Proc. R. Soc. Lond. A'' 189 (1947) 372.
+* E. P. Wigner, "On unitary representations of the inhomogeneous Lorentz group", ''Ann. of Math.'' 40 (1939) 149.
+* B. C. Hall, ''Lie Groups, Lie Algebras, and Representations'', 2nd ed., Springer, 2015.
+* A. W. Knapp, ''Representation Theory of Semisimple Groups: An Overview Based on Examples'', Princeton, 2001.
+* S. Weinberg, ''The Quantum Theory of Fields'', vol. 1, Cambridge University Press, 1995, פרקים 2 ו-5.
+* W. Rühl, ''The Lorentz Group and Harmonic Analysis'', Benjamin, 1970.
+* H. Rauch, A. Wilfing, W. Bauspiess, U. Bonse, "Precise determination of the 4π-periodicity factor of a spinor wave function", ''Z. Phys. B'' 29 (1978) 281.
+
+[[קטגוריה:תורת ההצגות של חבורות לי]]
+[[קטגוריה:תורת היחסות הפרטית]]
+[[קטגוריה:פיזיקה מתמטית]]

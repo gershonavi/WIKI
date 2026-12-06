@@ -311,7 +311,7 @@
 - [x] Relativistic mechanics
 - [x] Relativistic quantum mechanics
 - [x] Renormalization group
-- [ ] Representation theory of the Lorentz group
+- [x] Representation theory of the Lorentz group
 - [ ] Resultant force
 - [ ] Reynolds transport theorem
 - [ ] Rock magnetism
