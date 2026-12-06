@@ -298,7 +298,7 @@
 - [x] Quark model
 - [ ] Radiance
 - [ ] Radio frequency
-- [ ] Radioactive decay
+- [=] Radioactive decay — מכוסה ב[[רדיואקטיביות]]
 - [ ] Radioactive source
 - [ ] Rapidity
 - [ ] Ray (optics)
