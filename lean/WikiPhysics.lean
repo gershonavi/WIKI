@@ -197,6 +197,7 @@ import WikiPhysics.PerfectGas
 import WikiPhysics.PhaseMatter
 import WikiPhysics.PhasesOfIce
 import WikiPhysics.PhotonGas
+import WikiPhysics.BeyondStandardModel
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
