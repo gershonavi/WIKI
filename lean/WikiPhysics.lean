@@ -286,6 +286,7 @@ import WikiPhysics.SurfacePlasmonPolariton
 import WikiPhysics.SurfaceScience
 import WikiPhysics.TensorDerivative
 import WikiPhysics.ThermalFluctuations
+import WikiPhysics.TerahertzMetamaterial
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
