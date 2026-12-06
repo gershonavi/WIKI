@@ -54,8 +54,8 @@ theorem grover_N4 : Real.sin (3 * (Real.pi / 6)) ^ 2 = 1 := by
   rw [this, Real.sin_pi_div_two]; norm_num
 
 theorem grover_million : (785 : ℝ) < Real.pi / 4 * 1000 ∧ Real.pi / 4 * 1000 < 786 := by
-  have p1 := Real.pi_gt_d2
-  have p2 := Real.pi_lt_d2
+  have p1 := Real.pi_gt_d6
+  have p2 := Real.pi_lt_d6
   constructor <;> linarith
 
 end WikiPhysics.QuantumInformationScience
