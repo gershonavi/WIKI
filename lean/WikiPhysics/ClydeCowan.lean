@@ -31,7 +31,7 @@ theorem four_component_upper_edge_excluded : ¬ (pm 11 2.6).mem (6.3 * 1.25) := 
 theorem mean_free_path :
     (6.68e22 : ℝ) < 2 * 6.02214076e23 / 18.015 ∧ (2 * 6.02214076e23 / 18.015 : ℝ) < 6.69e22 ∧
     (1.49e20 : ℝ) < 1 / (6.69e22 * 1e-43) ∧ (1 / (6.68e22 * 1e-43) : ℝ) < 1.50e20 ∧
-    (158 : ℝ) < 1.49e20 / 9.4607e17 := by
+    (157 : ℝ) < 1.49e20 / 9.4607e17 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- σ at E_ν = 3 MeV: E_e = 1.707, p_e = √(1.707² − 0.511²) ∈ (1.628, 1.629). -/
