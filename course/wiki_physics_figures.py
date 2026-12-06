@@ -24191,6 +24191,147 @@ def vec_foucault():
     f.tight_layout()
     save('VEC-3-foucault')
 
+# ===================================================================== Vacuum permittivity (פרמיטיביות הריק)
+@fig('VPE-1-coulomb')
+def vpe_coulomb():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    eps0 = 8.8541878188e-12
+    d = np.linspace(0.1, 5, 300)
+    a1.plot(d, eps0 * 1.0 / (d * 1e-3) * 1e9, color=BLUE, lw=2, label='C = ε₀A/d, A = 1 m²')
+    a1.plot([1], [eps0 / 1e-3 * 1e9], 'o', color=RED)
+    a1.annotate('d = 1 mm: C = 8.854 nF', (1, 8.854), (1.6, 30), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('plate separation d (mm)'); a1.set_ylabel('capacitance (nF)')
+    a1.set_ylim(0, 90); a1.legend(fontsize=8); a1.set_title('parallel-plate capacitor in vacuum', fontsize=10)
+    r = np.linspace(0.02, 0.5, 300)
+    k = 1 / (4 * np.pi * eps0)
+    a2.semilogy(r * 100, k * 1e-12 / r**2, color=BLUE, lw=2, label='two charges of 1 μC')
+    a2.plot([10], [k * 1e-12 / 0.01], 'o', color=RED)
+    a2.annotate('r = 10 cm: F = 0.899 N', (10, 0.8988), (18, 4), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('separation r (cm)'); a2.set_ylabel('Coulomb force (N)')
+    a2.legend(fontsize=8); a2.set_title('F = q₁q₂ / (4πε₀r²)', fontsize=10)
+    f.tight_layout()
+    save('VPE-1-coulomb')
+
+@fig('VPE-2-media')
+def vpe_media():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    names = ['vacuum', 'air', 'PTFE', 'glass', 'ethanol', 'water']
+    er = [1.0, 1.00059, 2.1, 6.0, 24.5, 80.1]
+    cols = [RED, GREY, BLUE, BLUE, GREEN, GREEN]
+    a1.barh(names, er, color=cols)
+    a1.set_xscale('log'); a1.set_xlim(0.8, 200)
+    for i, v in enumerate(er):
+        a1.text(v * 1.08, i, '%g' % v, va='center', fontsize=8)
+    a1.set_xlabel('relative permittivity εᵣ = ε / ε₀ (log scale)'); a1.set_title('ε₀ is the baseline', fontsize=10)
+    r = np.linspace(0.2, 1.0, 300)
+    U = 1.439964548 / r  # eV for e² / (4πε₀ r) with r in nm
+    a2.semilogy(r, U, color=BLUE, lw=2, label='vacuum')
+    a2.semilogy(r, U / 80.1, color=GREEN, lw=2, label='water (εᵣ = 80)')
+    a2.axhline(0.025852, color=ORANGE, ls='--', lw=1.5, label='kT at 300 K')
+    a2.plot([0.28, 0.28], [1.4399 / 0.28, 1.4399 / 0.28 / 80.1], 'o', color=RED)
+    a2.annotate('Na⁺–Cl⁻ at 0.28 nm:\n5.14 eV in vacuum', (0.28, 5.14), (0.45, 3), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.annotate('0.064 eV ≈ 2.5 kT in water', (0.28, 0.0642), (0.45, 0.2), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('ion separation r (nm)'); a2.set_ylabel('binding energy (eV)')
+    a2.legend(fontsize=8, loc='upper right'); a2.set_title('why salt dissolves in water', fontsize=10)
+    f.tight_layout()
+    save('VPE-2-media')
+
+@fig('VPE-3-rk')
+def vpe_rk():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    th = np.linspace(0, 2 * np.pi, 200)
+    a1.set_aspect('equal')
+    for (x, y), col in zip([(1, 0), (0, 1), (-1, 0), (0, -1)], [BLUE, GREEN, BLUE, GREEN]):
+        a1.fill(x + 0.55 * np.cos(th), y + 0.55 * np.sin(th), color=col, alpha=0.35)
+    a1.text(0, -1.95, 'cross capacitance per length\nC = ε₀ ln2 / π = 1.953549 pF/m', ha='center', fontsize=9)
+    a1.text(0, 1.75, 'Thompson–Lampard: four bars', ha='center', fontsize=9)
+    a1.set_xlim(-2.2, 2.2); a1.set_ylim(-2.4, 2.2); a1.axis('off')
+    a2.errorbar([0], [3.30], yerr=[[4.8], [4.8]], fmt='o', color=BLUE, capsize=6, label='NIST 1998, 2σ')
+    a2.errorbar([0], [3.30], yerr=[[2.4], [2.4]], fmt='none', color=BLUE, capsize=3, lw=3)
+    a2.axhline(0, color=GREEN, lw=1.5, label='h/e² (exact since 2019)')
+    a2.annotate('ε₀ ≈ 10⁻⁹/(36π) would give\n+138 500 on this scale', (0.15, 8.5), fontsize=8, color=RED)
+    a2.set_xlim(-0.6, 0.6); a2.set_ylim(-6, 11); a2.set_xticks([])
+    a2.set_ylabel('(R_K measured / (h/e²) − 1) × 10⁸')
+    a2.legend(fontsize=8, loc='lower right'); a2.set_title('the ohm from ε₀ vs the quantum Hall effect', fontsize=10)
+    f.tight_layout()
+    save('VPE-3-rk')
+
+# ===================================================================== Vertical pressure variation (שינוי הלחץ עם הגובה)
+def _vpv_isa(h):
+    return 1013.25 * (1 - 0.0065 * h / 288.15) ** (9.80665 / (287.05 * 0.0065))
+
+
+@fig('VPV-1-profiles')
+def vpv_profiles():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    h = np.linspace(0, 11000, 300)
+    a1.plot(1013.25 * np.exp(-h / 8434.4), h / 1000, color=BLUE, lw=2, label='isothermal, T = 288 K (H = 8.43 km)')
+    a1.plot(_vpv_isa(h), h / 1000, color=GREEN, lw=2, label='standard atmosphere (−6.5 K/km)')
+    a1.plot(np.maximum(1013.25 - 1.225 * 9.80665 * h / 100, 0), h / 1000, color=GREY, ls='--', label='constant density 1.225 kg/m³')
+    a1.errorbar([377, 355], [7.945, 8.430], xerr=[6, 6], fmt='o', color=RED, capsize=3, label='Everest stations, 2019–20 (mean ± SD)')
+    a1.plot([335.3], [8.848], 's', color=ORANGE, label='Everest summit 251–253 Torr')
+    a1.set_xlabel('pressure (hPa)'); a1.set_ylabel('altitude (km)'); a1.set_xlim(0, 1050)
+    a1.set_title('pressure falls roughly exponentially', fontsize=10); a1.legend(fontsize=7, loc='upper right')
+    hh = np.linspace(7600, 9000, 100)
+    for T, col in [(240, BLUE), (250.65, RED), (260, GREEN)]:
+        a2.plot(377 * np.exp(-(hh - 7945) * 9.77 / (287.05 * T)), hh, color=col, lw=1.8, label='from South Col, T = %.0f K' % T)
+    a2.errorbar([355], [8430], xerr=[6], fmt='o', color=INK, capsize=4, label='Balcony measured 355 ± 6 hPa')
+    a2.plot([_vpv_isa(8430)], [8430], 'x', color=GREY, ms=8, mew=2, label='standard atmosphere: 334 hPa')
+    a2.plot([372.9], [8430], '+', color=ORANGE, ms=10, mew=2, label='isothermal from sea level: 373 hPa')
+    a2.set_xlabel('pressure (hPa)'); a2.set_ylabel('altitude (m)')
+    a2.set_title('hydrostatics between two stations', fontsize=10); a2.legend(fontsize=7, loc='upper right')
+    f.tight_layout()
+    save('VPV-1-profiles')
+
+
+@fig('VPV-2-paradox')
+def vpv_paradox():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    shapes = [[(0, 0), (1, 0), (1, 3), (0, 3)], [(1.6, 0), (2.6, 0), (3.4, 3), (0.8 + 2.0, 3)],
+              [(3.4, 0), (5.0, 0), (4.4, 3), (4.0, 3)]]
+    shapes = [[(0, 0), (1, 0), (1, 3), (0, 3)], [(1.8, 0), (2.8, 0), (3.6, 3), (1.0 + 1.8 - 0.8, 3)],
+              [(4.0, 0), (5.6, 0), (5.0, 3), (4.6, 3)]]
+    for sh in shapes:
+        xs, ys = zip(*sh)
+        (x0, _), (x1, _), (x2, _), (x3, _) = sh
+        xl, xr = x0 + (x3 - x0) * 0.9, x1 + (x2 - x1) * 0.9
+        a1.fill([x0, x1, xr, xl], [0, 0, 2.7, 2.7], color=BLUE, alpha=0.35)
+        a1.plot(list(xs) + [xs[0]], list(ys) + [ys[0]], color=INK, lw=1.2)
+    a1.axhline(2.7, color=BLUE, ls=':', lw=1)
+    a1.text(-0.2, 2.8, 'same water level h', fontsize=8, color=BLUE)
+    a1.text(2.8, -0.5, 'same bottom pressure p₀ + ρgh in every vessel', fontsize=8.5, ha='center')
+    a1.set_xlim(-0.4, 6); a1.set_ylim(-0.8, 3.4); a1.axis('off'); a1.set_title('hydrostatic paradox', fontsize=10)
+    hgt = np.linspace(0, 12, 100)
+    a2.plot(hgt, 1000 * 9.81 * hgt / 1000, color=BLUE, lw=2, label='Δp = ρgh, water (kPa)')
+    a2b = a2.twinx()
+    a2b.plot(hgt, 1000 * 9.81 * hgt * 0.5 / 1000, color=RED, lw=2, ls='--')
+    a2b.set_ylabel('force on a 0.5 m² barrel lid (kN), dashed', color=RED)
+    a2.plot([10], [98.1], 'o', color=INK); a2.annotate('10 m tube with 1 litre of water:\n98 kPa ≈ 1 atm extra', (10, 98.1), (2.0, 90), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('height of the water column (m)'); a2.set_ylabel('extra pressure (kPa)')
+    a2.set_title("Pascal's barrel: height, not amount, sets the pressure", fontsize=9.5); a2.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('VPV-2-paradox')
+
+
+@fig('VPV-3-altimetry')
+def vpv_alt():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    p = np.linspace(250, 1013.25, 300)
+    z_iso = 287.053 * 288.15 / 9.80665 * np.log(1013.25 / p)
+    z_lap = 288.15 / 0.0065 * (1 - (p / 1013.25) ** (287.053 * 0.0065 / 9.80665))
+    a1.plot(p, z_iso / 1000, color=BLUE, lw=2, label='isothermal, T = 288.15 K')
+    a1.plot(p, z_lap / 1000, color=GREEN, lw=2, label='linear lapse rate −6.5 K/km')
+    a1.invert_xaxis(); a1.set_xlabel('measured pressure (hPa)'); a1.set_ylabel('inferred altitude (km)')
+    a1.set_title('altimeter: altitude from pressure', fontsize=10); a1.legend(fontsize=8)
+    a2.plot(p, (z_iso - z_lap), color=RED, lw=2)
+    a2.invert_xaxis(); a2.set_xlabel('measured pressure (hPa)'); a2.set_ylabel('isothermal − lapse-rate altitude (m)')
+    i = np.argmin(abs(p - 500))
+    a2.plot([500], [z_iso[i] - z_lap[i]], 'o', color=INK)
+    a2.annotate('500 hPa: %.0f m' % (z_iso[i] - z_lap[i]), (500, z_iso[i] - z_lap[i]), (700, 700), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_title('the isothermal shortcut overestimates altitude', fontsize=10)
+    f.tight_layout()
+    save('VPV-3-altimetry')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

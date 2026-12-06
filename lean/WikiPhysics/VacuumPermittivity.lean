@@ -54,7 +54,7 @@ energy density at 3 MV/m (39.8 J/m³); 1 C in statcoulombs. -/
 theorem examples : (8.9875517862e9 : ℝ) * 1e-12 / 0.1 ^ 2 = 0.89875517862 ∧
     (8.8541878188e-12 : ℝ) * 1 / 1e-3 = 8.8541878188e-9 ∧
     (39.8 : ℝ) < 1 / 2 * 8.8541878188e-12 * (3e6) ^ 2 ∧ 1 / 2 * 8.8541878188e-12 * (3e6 : ℝ) ^ 2 < 39.9 ∧
-    (2997924580 : ℝ) ^ 2 = 8.98755178736818e14 * 1e4 := by
+    (2997924580 : ℝ) ^ 2 = 8987551787368176400 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Thompson–Lampard, symmetric case: x = e^{−πC/ε₀} with 2x = 1, so C = ε₀ ln 2/π. -/
