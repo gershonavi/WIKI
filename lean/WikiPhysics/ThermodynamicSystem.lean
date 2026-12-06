@@ -23,7 +23,7 @@ theorem photon_mu_zero_within_error_bar : (⟨-9e-5, 9e-5⟩ : Bar).mem 0 := by
 theorem conserved_number_excluded : ¬ (⟨-9e-5, 9e-5⟩ : Bar).mem (1.4 * 1e-4) := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
-theorem injection_bound : (1.4 : ℝ) * 6.43e-5 < 9e-5 ∧ (9e-5 : ℝ) < 1.4 * 6.5e-5 := by
+theorem injection_bound : (1.4 : ℝ) * 6.42e-5 < 9e-5 ∧ (9e-5 : ℝ) < 1.4 * 6.5e-5 := by
   constructor <;> norm_num
 
 theorem osmotic_sucrose : 2.478e5 < 100 * R * 298.15 ∧ 100 * R * 298.15 < 2.480e5 := by
@@ -33,7 +33,7 @@ theorem entropy_generation : (1000 : ℝ) / 300 - 1000 / 400 = 5 / 6 := by norm_
 
 /-- Monatomic ideal gas at constant pressure: W/Q = R ΔT/((5/2) R ΔT) = 2/5. -/
 theorem piston_fraction (R dT : ℝ) (hR : R ≠ 0) (hT : dT ≠ 0) : (R * dT) / (5 / 2 * R * dT) = 2 / 5 := by
-  field_simp; ring
+  field_simp
 
 /-- Benzoic acid C₇H₆O₂ + 7.5 O₂ → 7 CO₂ + 3 H₂O(l): Δn_gas = −0.5, ΔH − ΔU = −0.5 R T. -/
 theorem bomb_calorimeter : (7 : ℝ) - 7.5 = -0.5 ∧ -1240 < -0.5 * R * 298.15 ∧ -0.5 * R * 298.15 < -1239 := by

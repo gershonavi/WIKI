@@ -55,6 +55,6 @@ theorem vdw_pressure : 22.41e5 < R * 300 / (1e-3 - 4.267e-5) - 0.3640 / (1e-3) ^
 /-- Critical compressibility of the van der Waals gas: Z_c = p_c V_c/(R T_c) = 3/8. -/
 theorem vdw_Zc (a b R : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) (hR : R ≠ 0) :
     (a / (27 * b ^ 2)) * (3 * b) / (R * (8 * a / (27 * R * b))) = 3 / 8 := by
-  field_simp; ring
+  field_simp
 
 end WikiPhysics.ThermodynamicState
