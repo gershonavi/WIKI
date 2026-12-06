@@ -18558,6 +18558,25 @@ def rfq_skin():
     save('RFQ-2-skin')
 
 
+
+@fig('RSR-1-decay')
+def rsr_decay():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    t = np.linspace(0, 30, 600)
+    for name, T, col in [('Ir-192 (73.8 d)', 73.83 / 365.25, RED), ('Co-60 (5.27 y)', 5.2714, BLUE), ('Cs-137 (30.1 y)', 30.08, GREEN), ('Am-241 (432 y)', 432.6, ORANGE)]:
+        a1.plot(t, 100 * 2 ** (-t / T), color=col, lw=2, label=name)
+    a1.axhline(25, color=GREY, ls=':'); a1.text(20, 27, '25 % (two half-lives)', fontsize=8, color=GREY)
+    a1.set_xlabel('years'); a1.set_ylabel('activity (% of initial)'); a1.legend(fontsize=8)
+    a1.set_title('activity A(t) = A₀ · 2^(−t/T½)', fontsize=9)
+    x = np.linspace(0, 6, 300)
+    for name, hvl, col in [('Cs-137, HVL ≈ 0.65 cm', 0.65, GREEN), ('Co-60, HVL ≈ 1.2 cm', 1.2, BLUE)]:
+        a2.semilogy(x, 2 ** (-x / hvl), color=col, lw=2, label=name)
+    a2.set_xlabel('lead thickness (cm)'); a2.set_ylabel('transmitted fraction (narrow beam)')
+    a2.set_title('shielding: each half-value layer halves the beam', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('RSR-1-decay')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

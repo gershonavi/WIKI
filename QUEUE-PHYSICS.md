@@ -299,7 +299,7 @@
 - [x] Radiance
 - [x] Radio frequency
 - [=] Radioactive decay — מכוסה ב[[רדיואקטיביות]]
-- [ ] Radioactive source
+- [x] Radioactive source
 - [ ] Rapidity
 - [ ] Ray (optics)
 - [ ] Rayleigh problem
