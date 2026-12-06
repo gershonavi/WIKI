@@ -18513,6 +18513,51 @@ def rad_compare():
     save('RAD-2-compare')
 
 
+
+@fig('RFQ-1-bands')
+def rfq_bands():
+    f, a = plt.subplots(figsize=(10, 3.4))
+    bands = [('ELF', 3, 30), ('SLF', 30, 300), ('ULF', 300, 3e3), ('VLF', 3e3, 3e4), ('LF', 3e4, 3e5), ('MF', 3e5, 3e6), ('HF', 3e6, 3e7),
+             ('VHF', 3e7, 3e8), ('UHF', 3e8, 3e9), ('SHF', 3e9, 3e10), ('EHF', 3e10, 3e11), ('THF', 3e11, 3e12)]
+    cols = [BLUE, GREEN]
+    for i, (n, lo, hi) in enumerate(bands):
+        a.axvspan(lo, hi, ymin=0.55, ymax=0.85, color=cols[i % 2], alpha=0.25)
+        a.text(np.sqrt(lo * hi), 0.7, n, ha='center', va='center', fontsize=9)
+    ex = [(50, 'mains\n50 Hz'), (20e3, 'submarine\nVLF'), (1e6, 'AM radio'), (13.56e6, 'RFID /\nindustrial'), (1e8, 'FM radio'),
+          (2.4e9, 'Wi-Fi,\nmicrowave oven'), (1e10, 'radar,\nsatellite'), (7.7e10, 'car radar')]
+    for i, (fr, lab) in enumerate(ex):
+        a.annotate(lab, (fr, 0.52), (fr, 0.12 + 0.18 * (i % 2)), ha='center', fontsize=7.5, arrowprops=dict(arrowstyle='->', color=GREY))
+    ax2 = a.twiny(); ax2.set_xscale('log'); ax2.set_xlim(3e8 / 3, 3e8 / 3e12)
+    ax2.set_xlabel('wavelength (m)')
+    a.set_xscale('log'); a.set_xlim(3, 3e12); a.set_ylim(0, 1); a.set_yticks([])
+    a.axvspan(9e3, 3e11, ymin=0.88, ymax=0.92, color=RED)
+    a.text(1.6e7, 0.95, 'usual "radio frequency" range: 9 kHz – 300 GHz', color=RED, fontsize=8.5, ha='center')
+    a.set_xlabel('frequency (Hz)')
+    f.tight_layout()
+    save('RFQ-1-bands')
+
+
+@fig('RFQ-2-skin')
+def rfq_skin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    fr = np.logspace(1, 10.5, 200)
+    rho = 1.68e-8; mu = 4e-7 * np.pi
+    d = np.sqrt(2 * rho / (2 * np.pi * fr * mu))
+    a1.loglog(fr, d * 1e6, color=BLUE, lw=2)
+    for f0, lab in [(60, '60 Hz: 8.4 mm'), (1e6, '1 MHz: 65 µm'), (1e9, '1 GHz: 2.1 µm')]:
+        d0 = np.sqrt(2 * rho / (2 * np.pi * f0 * mu)) * 1e6
+        a1.plot([f0], [d0], 'o', color=RED); a1.text(f0 * 1.6, d0 * 1.3, lab, fontsize=8)
+    a1.set_xlabel('frequency (Hz)'); a1.set_ylabel('skin depth in copper (µm)')
+    a1.set_title('skin depth δ = √(2ρ / ωμ₀)', fontsize=9)
+    a2.loglog(fr, 1 / (2 * np.pi * fr * 1e-9), color=GREEN, lw=2, label='1 nF capacitor: 1/ωC')
+    a2.loglog(fr, 2 * np.pi * fr * 1e-7, color=ORANGE, lw=2, label='100 nH (≈10 cm of wire): ωL')
+    a2.axhline(50, color=GREY, ls=':'); a2.text(15, 60, '50 Ω', fontsize=8, color=GREY)
+    a2.set_xlabel('frequency (Hz)'); a2.set_ylabel('|reactance| (Ω)'); a2.legend(fontsize=8)
+    a2.set_title('at RF, capacitors conduct and wires choke', fontsize=9)
+    f.tight_layout()
+    save('RFQ-2-skin')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
