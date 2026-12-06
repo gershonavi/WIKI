@@ -16899,6 +16899,82 @@ def phs_int():
     save('PHS-3-interface')
 
 
+
+@fig('ICE-1-diagram')
+def ice_diagram():
+    f, ax = plt.subplots(figsize=(7.4, 5.0))
+    tp = {'IhIIIL': (251.165, 209.9), 'IhIIIII': (238.55, 212.9), 'IIIIIV': (248.85, 344.3), 'IIIVL': (256.165, 350.1),
+          'VVIL': (273.31, 632.4), 'IIVVI': (218.0, 620.0), 'VIVIIL': (355.0, 2216.0), 'VIVIIVIII': (278.0, 2100.0)}
+    Pm = np.logspace(-1, np.log10(209.9), 60)
+    Tm = 273.15 - (273.15 - 251.165) * (Pm / 209.9) ** 1.0
+    ax.semilogy(Tm, Pm, color=BLUE, lw=2.5)
+    melt = [tp['IhIIIL'], tp['IIIVL'], tp['VVIL'], tp['VIVIIL'], (450, 5000), (560, 10000), (640, 15000)]
+    ax.semilogy([m[0] for m in melt], [m[1] for m in melt], color=BLUE, lw=2.5, label='melting curve')
+    segs = [('IhIIIL', 'IhIIIII'), ('IhIIIII', 'IIIIIV'), ('IIIIIV', 'IIIVL'), ('IIIIIV', 'IIVVI'), ('VVIL', 'IIVVI'), ('VIVIIL', 'VIVIIVIII')]
+    for a_, b_ in segs:
+        ax.semilogy([tp[a_][0], tp[b_][0]], [tp[a_][1], tp[b_][1]], color=INK, lw=1.2)
+    ax.semilogy([tp['IhIIIII'][0], 100], [212.9, 200], color=INK, lw=1.2)
+    ax.semilogy([tp['IIVVI'][0], 100], [620, 700], color=INK, lw=1.2)
+    ax.semilogy([tp['VIVIIVIII'][0], 100], [2100, 2100], color=INK, lw=1.2)
+    ax.semilogy([278, 270], [2100, 15000], color=INK, lw=1.2)
+    for v in tp.values():
+        ax.plot(*v, 'o', color=RED, ms=4.5, zorder=5)
+    for lab, t, p_, fs in [('Ih', 180, 3, 13), ('II', 170, 330, 11), ('V', 246, 470, 8), ('VI', 230, 1150, 11), ('VIII', 170, 5000, 11),
+                           ('VII', 400, 7000, 11), ('liquid water', 320, 10, 11)]:
+        ax.text(t, p_, lab, fontsize=fs, color=GREEN if lab == 'liquid water' else INK, ha='center')
+    ax.annotate('III', xy=(250, 270), xytext=(300, 200), fontsize=10, arrowprops=dict(arrowstyle='->', color=INK))
+    ax.set_xlim(100, 600); ax.set_ylim(1e-1, 1.5e4)
+    ax.set_xlabel('temperature (K)'); ax.set_ylabel('pressure (MPa)')
+    ax.set_title('stable phases of ice; red dots are measured triple points, blue is melting', fontsize=9)
+    f.tight_layout()
+    save('ICE-1-diagram')
+
+
+@fig('ICE-2-pauling')
+def ice_pauling():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.6))
+    R = 8.314462618
+    names = ['all 6 orientations\nindependent: R ln 6', 'Pauling 1935:\nR ln 1.5', 'hexagon\nrefinement', 'Nagle 1966:\nR ln 1.50685', 'perfect order:\n0']
+    vals = [R * np.log(6), R * np.log(1.5), R * np.log(1.5 * (730 / 729) ** 2), R * np.log(1.50685), 0]
+    cols = [GREY, BLUE, BLUE, GREEN, GREY]
+    a1.bar(range(5), vals, color=cols)
+    a1.axhspan(3.3, 3.5, color=RED, alpha=0.25, label='measured 3.4 ± 0.1 (Giauque & Stout)')
+    a1.set_xticks(range(5)); a1.set_xticklabels(names, fontsize=7)
+    a1.set_ylabel('residual entropy (J mol⁻¹ K⁻¹)'); a1.legend(fontsize=7.5); a1.set_ylim(0, 16)
+    a1.set_title('residual entropy of ice at 0 K', fontsize=9)
+    ang = np.linspace(0, 2 * np.pi, 7)[:-1] + np.pi / 6
+    xs, ys = np.cos(ang), np.sin(ang)
+    for i in range(6):
+        a2.plot([xs[i], xs[(i + 1) % 6]], [ys[i], ys[(i + 1) % 6]], color=GREY, lw=1.5)
+        a2.plot(xs[i], ys[i], 'o', color=RED, ms=14)
+        a2.plot([xs[i], 1.45 * xs[i]], [ys[i], 1.45 * ys[i]], color=GREY, lw=1, ls=':')
+    rng = np.random.default_rng(2)
+    for i in range(6):
+        t = 0.3 if i % 2 == 0 else 0.7
+        hx = xs[i] + t * (xs[(i + 1) % 6] - xs[i]); hy = ys[i] + t * (ys[(i + 1) % 6] - ys[i])
+        a2.plot(hx, hy, 'o', color=BLUE, ms=6)
+    a2.text(0, 0, 'transfer matrix\n[[2, 1], [1, 2]]\ntrace(T⁶) = 3⁶ + 1 = 730', ha='center', va='center', fontsize=8)
+    a2.set_aspect('equal'); a2.axis('off'); a2.set_xlim(-1.7, 1.7); a2.set_ylim(-1.7, 1.7)
+    a2.set_title('a hexagonal ring: 730 allowed proton arrangements, not 729', fontsize=9)
+    f.tight_layout()
+    save('ICE-2-pauling')
+
+
+@fig('ICE-3-density')
+def ice_density():
+    f, ax = plt.subplots(figsize=(7.2, 3.4))
+    data = [('XVI (empty clathrate)', 0.81), ('Ih (ordinary)', 0.9167), ('liquid water, 0 °C', 0.9998), ('III', 1.16), ('V', 1.24),
+            ('VI', 1.31), ('VII (2.2 GPa)', 1.65), ('X (≈60 GPa)', 2.79)]
+    ax.barh([d[0] for d in data], [d[1] for d in data], color=[ORANGE, BLUE, GREEN, BLUE, BLUE, BLUE, BLUE, RED])
+    for i, d in enumerate(data):
+        ax.text(d[1] + 0.03, i, f'{d[1]:.2f} g/cm³', va='center', fontsize=8)
+    ax.axvline(0.9998, color=GREEN, ls=':')
+    ax.set_xlim(0, 3.3); ax.set_xlabel('density (g/cm³)')
+    ax.set_title('only ice Ih (and the porous ices) float on water', fontsize=9)
+    f.tight_layout()
+    save('ICE-3-density')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
