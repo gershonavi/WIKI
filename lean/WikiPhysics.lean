@@ -234,6 +234,7 @@ import WikiPhysics.Recombination
 import WikiPhysics.Recrystallization
 import WikiPhysics.RelativeVelocity
 import WikiPhysics.RelativisticDoppler
+import WikiPhysics.RelativisticMechanics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
