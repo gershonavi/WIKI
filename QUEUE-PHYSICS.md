@@ -339,7 +339,7 @@
 - [x] Solar phenomena
 - [x] Sound pressure
 - [x] Sound speed gradient
-- [ ] Space physics
+- [x] Space physics
 - [ ] Specific heat capacity
 - [ ] Spectral line
 - [ ] Spin 1/2
