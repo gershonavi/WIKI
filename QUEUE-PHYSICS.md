@@ -319,7 +319,7 @@
 - [x] Rotational spectroscopy
 - [x] Rydberg constant
 - [=] Rydberg formula — מכוסה ב[[נוסחת רידברג]]
-- [ ] Scalar field theory
+- [x] Scalar field theory
 - [ ] Scale invariance
 - [ ] Scanning probe microscopy
 - [ ] Schwinger's quantum action principle

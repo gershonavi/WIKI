@@ -19458,6 +19458,62 @@ def ryd_reduced():
     save('RYD-2-reduced')
 
 
+@fig('SFT-1-potential')
+def sft_potential():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(11, 3.6))
+    ph = np.linspace(-3.2, 3.2, 400)
+    g = 1.0
+    a1.plot(ph, 0.5 * ph ** 2 + g / 24 * ph ** 4, color=BLUE, lw=2, label='m² = +1')
+    mu = 1.0; v = np.sqrt(6 * mu ** 2 / g)
+    a1.plot(ph, -0.5 * mu ** 2 * ph ** 2 + g / 24 * ph ** 4, color=RED, lw=2, label='m² = −1')
+    a1.plot([-v, v], [-1.5 * mu ** 4 / g * 1] * 2, 'o', color=RED)
+    a1.set_ylim(-2, 4); a1.axhline(0, color=GREY, lw=0.6)
+    a1.set_xlabel('φ'); a1.set_ylabel('V(φ)'); a1.legend(fontsize=8)
+    a1.set_title('V = ½m²φ² + (g/4!)φ⁴, g = 1: minima at ±√6', fontsize=9)
+    x = np.linspace(-6, 6, 400)
+    k = mu / np.sqrt(2)
+    kink = v * np.tanh(k * x)
+    a2.plot(x, kink, color=BLUE, lw=2, label='φ(x) = v tanh(μx/√2)')
+    edens = 0.5 * (v * k / np.cosh(k * x) ** 2) ** 2 + (-0.5 * mu ** 2 * kink ** 2 + g / 24 * kink ** 4 + 1.5 * mu ** 4 / g)
+    a2.plot(x, edens, color=ORANGE, lw=2, label='energy density')
+    a2.axhline(v, color=GREY, ls=':'); a2.axhline(-v, color=GREY, ls=':')
+    a2.set_xlabel('x (units of 1/μ)'); a2.legend(fontsize=7, loc='lower right')
+    a2.set_title('kink: total energy 4√2 μ³/g = 5.66', fontsize=9)
+    R, TH = np.meshgrid(np.linspace(0, 3.3, 60), np.linspace(0, 2 * np.pi, 80))
+    Vh = -0.5 * R ** 2 + R ** 4 / 24
+    a3.contourf(R * np.cos(TH), R * np.sin(TH), Vh, levels=20, cmap='viridis')
+    a3.add_patch(Circle((0, 0), v, fill=False, color='white', lw=1.5, ls='--'))
+    a3.set_aspect('equal'); a3.set_xlabel('Re φ'); a3.set_ylabel('Im φ')
+    a3.set_title('"Mexican hat": a circle of vacua', fontsize=9)
+    f.tight_layout()
+    save('SFT-1-potential')
+
+
+@fig('SFT-2-modes')
+def sft_modes():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    m = 1.0
+    k = np.linspace(-np.pi, np.pi, 300)
+    a1.plot(k, np.sqrt(k ** 2 + m ** 2), color=BLUE, lw=2, label='continuum: √(k² + m²)')
+    for a, col in [(1.0, RED), (0.5, GREEN)]:
+        kk = np.linspace(-np.pi / a, np.pi / a, 300)
+        kk = kk[np.abs(kk) <= np.pi]
+        a1.plot(kk, np.sqrt(m ** 2 + 4 / a ** 2 * np.sin(kk * a / 2) ** 2), color=col, lw=1.5, ls='--', label='lattice, a = %.1f' % a)
+    N = 4; ks = 2 * np.pi * np.arange(-1, 3) / N
+    a1.plot(ks, np.sqrt(m ** 2 + 4 * np.sin(ks / 2) ** 2), 'o', color=RED, label='N = 4 ring (a = 1)')
+    a1.set_xlabel('wave number k'); a1.set_ylabel('frequency ω (units of m)'); a1.legend(fontsize=7)
+    a1.set_title('normal modes of coupled oscillators', fontsize=9)
+    t = np.linspace(0, 60, 400)
+    for g0, col in [(0.5, GREEN), (1.0, BLUE), (2.0, RED)]:
+        b = 3 / (16 * np.pi ** 2)
+        tt = t[t < 1 / (b * g0) - 0.3]
+        a2.plot(tt, g0 / (1 - b * g0 * tt), color=col, lw=2, label='g₀ = %.1f, pole at t = %.0f' % (g0, 1 / (b * g0)))
+    a2.set_ylim(0, 12); a2.set_xlabel('t = ln(λ / λ₀)'); a2.set_ylabel('g(λ)')
+    a2.legend(fontsize=7); a2.set_title('one loop: dg/dt = 3g²/16π² (Landau pole)', fontsize=9)
+    f.tight_layout()
+    save('SFT-2-modes')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
