@@ -102,4 +102,9 @@ theorem veselago_example : (4 : ℝ) + 10 + (10 - 4) = 20 ∧ (10 : ℝ) - 4 = 6
 theorem snell_negative (θ : ℝ) : 1 * Real.sin θ = (-1) * Real.sin (-θ) := by
   rw [Real.sin_neg]; ring
 
+/-- Shelby–Smith–Schultz prism, wedge angle α with tan α = 1/3, so sin²α = 1/10.
+    With n = −2.7 the exit angle has sin²β = 0.729 (β ≈ −58.6°); with Teflon (n = 1.4), 0.196 (β ≈ 26.3°). -/
+theorem prism_sin_sq : (1 / 3 : ℝ) ^ 2 / (1 + (1 / 3) ^ 2) = 1 / 10 ∧
+    (-2.7 : ℝ) ^ 2 * (1 / 10) = 0.729 ∧ (1.4 : ℝ) ^ 2 * (1 / 10) = 0.196 := by norm_num
+
 end WikiPhysics.NegativeIndexMetamaterial
