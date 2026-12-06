@@ -21,9 +21,8 @@ theorem boost_fluid (ρ p β g : ℝ) (hg : g ^ 2 * (1 - β ^ 2) = 1) :
     (ρ + p) * g ^ 2 - p = g ^ 2 * (ρ + β ^ 2 * p) ∧
     (ρ + p) * g ^ 2 * β ^ 2 + p = g ^ 2 * (β ^ 2 * ρ + p) := by
   refine ⟨by ring, ?_, ?_⟩
-  · have : p = p * (g ^ 2 * (1 - β ^ 2)) := by rw [hg]; ring
-    linear_combination (-p) * hg
   · linear_combination p * hg
+  · linear_combination (-p) * hg
 
 /-- Trace of a perfect fluid at rest: −ρ + 3p; radiation p = ρ/3 has zero trace. -/
 theorem trace_fluid (ρ p : ℝ) : -ρ + p + p + p = -ρ + 3 * p := by ring
