@@ -290,8 +290,8 @@
 - [x] Quantum fluctuation
 - [x] Quantum hydrodynamics
 - [x] Quantum indeterminacy
-- [ ] Quantum information science
-- [ ] Quantum logic
+- [x] Quantum information science
+- [x] Quantum logic
 - [ ] Quantum nonlocality
 - [ ] Quantum potential
 - [ ] Quantum spin Hall effect

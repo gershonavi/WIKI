@@ -18185,6 +18185,105 @@ def qin_singlet():
     save('QIN-2-singlet')
 
 
+
+@fig('QIS-1-teleport')
+def qis_teleport():
+    f, a = plt.subplots(figsize=(8.6, 3.6))
+    ys = [2, 1, 0]
+    names = ['|ψ⟩ (Alice)', 'Alice half of |Φ⁺⟩', 'Bob half of |Φ⁺⟩']
+    for y, n in zip(ys, names):
+        a.plot([0.9, 7.6 if y == 0 else 4.6], [y, y], color=INK, lw=1.3)
+        a.text(0.85, y, n, ha='right', va='center', fontsize=9)
+    a.plot([1.6, 1.6], [-0.15, 1.15], color=GREY, ls=':')
+    a.text(1.6, -0.45, 'shared earlier', ha='center', fontsize=8, color=GREY)
+    a.plot([2.4, 2.4], [1, 2], color=INK, lw=1.3); a.plot([2.4], [2], 'o', color=INK, ms=6)
+    a.add_patch(Circle((2.4, 1), 0.13, fc='white', ec=INK, lw=1.3)); a.plot([2.4, 2.4], [0.87, 1.13], color=INK); a.plot([2.27, 2.53], [1, 1], color=INK)
+    a.add_patch(Rectangle((3.05, 1.75), 0.5, 0.5, fc='#eef3fb', ec=BLUE)); a.text(3.3, 2, 'H', ha='center', va='center', fontsize=11)
+    for y, lab in [(2, 'm₁'), (1, 'm₂')]:
+        a.add_patch(Rectangle((4.1, y - 0.25), 0.5, 0.5, fc='#fdecea', ec=RED)); a.text(4.35, y, 'M', ha='center', va='center', fontsize=10, color=RED)
+        a.plot([4.6, 6.2 if y == 1 else 7.0], [y + 0.04, y + 0.04], color=RED, lw=1); a.plot([4.6, 6.2 if y == 1 else 7.0], [y - 0.04, y - 0.04], color=RED, lw=1)
+        a.text(4.75, y + 0.2, lab, fontsize=9, color=RED)
+    a.plot([6.2, 6.2], [0.25, 0.96], color=RED, lw=1.2); a.plot([7.0, 7.0], [0.25, 1.96], color=RED, lw=1.2)
+    a.add_patch(Rectangle((5.95, -0.25), 0.5, 0.5, fc='#e9f6ee', ec=GREEN)); a.text(6.2, 0, 'X', ha='center', va='center', fontsize=11)
+    a.add_patch(Rectangle((6.75, -0.25), 0.5, 0.5, fc='#e9f6ee', ec=GREEN)); a.text(7.0, 0, 'Z', ha='center', va='center', fontsize=11)
+    a.text(7.7, 0, '|ψ⟩', va='center', fontsize=11, color=GREEN)
+    a.text(4.4, 2.7, 'Bell measurement = CNOT + H + measure;  2 classical bits travel to Bob', ha='center', fontsize=8.5)
+    a.set_xlim(-1.6, 8.4); a.set_ylim(-0.7, 3.0); a.axis('off')
+    f.tight_layout()
+    save('QIS-1-teleport')
+
+
+@fig('QIS-2-grover-qec')
+def qis_grover_qec():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    N = 64; th = np.arcsin(1 / np.sqrt(N)); k = np.arange(0, 20)
+    a1.plot(k, np.sin((2 * k + 1) * th) ** 2, 'o-', color=BLUE, label='quantum: sin²((2k+1)θ)')
+    a1.plot(k, np.minimum((k + 1) / N, 1), 's--', color=GREY, ms=4, label='classical guessing: (k+1)/N')
+    a1.axvline(6, color=RED, ls=':'); a1.text(6.3, 0.5, 'k ≈ (π/4)√N ≈ 6', color=RED, fontsize=8)
+    a1.set_xlabel('iterations k'); a1.set_ylabel('success probability'); a1.legend(fontsize=8, loc='center right')
+    a1.set_title('Grover search, N = 64', fontsize=9)
+    p = np.logspace(-4, np.log10(0.5), 200)
+    a2.loglog(p, p, color=GREY, ls='--', label='unprotected qubit: p')
+    a2.loglog(p, 3 * p ** 2 - 2 * p ** 3, color=BLUE, lw=2, label='3-qubit code: 3p² − 2p³')
+    a2.plot([0.01], [2.98e-4], 'o', color=RED); a2.text(0.012, 1.6e-4, 'p = 1%: 3·10⁻⁴', fontsize=8, color=RED)
+    a2.set_xlabel('physical error probability p'); a2.set_ylabel('logical error probability')
+    a2.set_title('repetition code helps whenever p < 1/2', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('QIS-2-grover-qec')
+
+
+
+@fig('QLG-1-lattices')
+def qlg_lattices():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(10.0, 3.7), gridspec_kw={'width_ratios': [1, 1.25, 1.1]})
+    def node(a, x, y, t, col=INK):
+        a.add_patch(Circle((x, y), 0.17, fc='white', ec=col, lw=1.5, zorder=3))
+        a.text(x, y, t, ha='center', va='center', fontsize=9, zorder=4, color=col)
+    def edge(a, p, q):
+        a.plot([p[0], q[0]], [p[1], q[1]], color=GREY, lw=1, zorder=1)
+    P = {'0': (0, 0), 'p': (-0.8, 1), 'np': (0.8, 1), '1': (0, 2)}
+    for u, v in [('0', 'p'), ('0', 'np'), ('p', '1'), ('np', '1')]:
+        edge(a1, P[u], P[v])
+    for k, t in [('0', '⊥'), ('p', 'p'), ('np', '¬p'), ('1', '⊤')]:
+        node(a1, *P[k], t)
+    a1.set_title('classical: Boolean algebra\n(distributive)', fontsize=9)
+    Q = {'0': (0, 0), '1': (0, 2), 'b': (-1.5, 1), 'c': (-0.5, 1), 'a': (0.5, 1), 'na': (1.5, 1)}
+    for k in ['b', 'c', 'a', 'na']:
+        edge(a2, Q['0'], Q[k]); edge(a2, Q[k], Q['1'])
+    for k, t, col in [('0', '0', INK), ('1', 'ℝ²', INK), ('b', 'b', BLUE), ('c', 'c', BLUE), ('a', 'a', RED), ('na', 'a⊥', RED)]:
+        node(a2, *Q[k], t, col)
+    a2.set_title('qubit: lattice of subspaces (MO₂)\n(not distributive)', fontsize=9)
+    for a in (a1, a2):
+        a.set_xlim(-2, 2); a.set_ylim(-0.4, 2.4); a.set_aspect('equal'); a.axis('off')
+    for v, col, lab in [((1, 0), BLUE, 'b = |0⟩'), ((0, 1), BLUE, 'c = |1⟩'), ((1, 1), RED, 'a = |+⟩'), ((1, -1), RED, 'a⊥ = |−⟩')]:
+        v = np.array(v) / np.linalg.norm(v)
+        a3.plot([-1.3 * v[0], 1.3 * v[0]], [-1.3 * v[1], 1.3 * v[1]], color=col, lw=2)
+        a3.text(1.42 * v[0], 1.42 * v[1], lab, ha='center', va='center', fontsize=8.5, color=col)
+    a3.text(0, -1.85, 'a ∧ (b ∨ c) = a,  but  (a ∧ b) ∨ (a ∧ c) = 0', ha='center', fontsize=8.5)
+    a3.set_xlim(-1.8, 1.8); a3.set_ylim(-2.0, 1.7); a3.set_aspect('equal'); a3.axis('off')
+    a3.set_title('the four lines in ℝ²', fontsize=9)
+    f.tight_layout()
+    save('QLG-1-lattices')
+
+
+@fig('QLG-2-paley')
+def qlg_paley():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.6))
+    p = np.linspace(-3, 3, 600)
+    a1.fill_between(p, np.where(np.abs(p) <= 1, 0.5, 0), color=BLUE, alpha=0.35)
+    a1.plot(p, np.where(np.abs(p) <= 1, 0.5, 0), color=BLUE, lw=2)
+    a1.set_xlabel('momentum p'); a1.set_ylabel('|φ(p)|²'); a1.set_title('proposition a: |p| ≤ 1 holds with certainty', fontsize=9)
+    x = np.linspace(-25, 25, 2000)
+    psi = np.sinc(x / np.pi)
+    a2.plot(x, psi ** 2, color=RED, lw=1.5)
+    a2.axvspan(0, 25, color=GREY, alpha=0.15)
+    a2.text(12, 0.7, 'x ≥ 0: |ψ|² > 0 except\nat isolated points', ha='center', fontsize=8.5)
+    a2.set_xlabel('position x'); a2.set_ylabel('|ψ(x)|²')
+    a2.set_title('its position wave function sin x / x cannot vanish on a half-line', fontsize=9)
+    f.tight_layout()
+    save('QLG-2-paley')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
