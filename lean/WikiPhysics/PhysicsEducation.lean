@@ -70,4 +70,14 @@ theorem bands_disjoint (x : ℝ) (h : (pm 0.23 0.04).mem x) : ¬ (pm 0.48 0.14).
 
 theorem duit_total : 792 + 444 + 234 + 226 + 192 + 176 + 121 + 77 + 35 + 28 + 25 + 8 = 2358 := by norm_num
 
+/-- Peer instruction toy model: after pair discussion the correct fraction is 1 − (1 − p)²;
+    the improvement p(1 − p) is at least 0.21 whenever 0.3 ≤ p ≤ 0.7. -/
+theorem peer_gain (p : ℝ) : (1 - (1 - p) ^ 2) - p = p * (1 - p) := by ring
+
+theorem peer_gain_window (p : ℝ) (h1 : 0.3 ≤ p) (h2 : p ≤ 0.7) : 0.21 ≤ p * (1 - p) := by nlinarith
+
+/-- Ball thrown up at 10 m/s: top after 10/9.81 s (between 1.01 and 1.02 s), height v₀²/2g between 5.09 and 5.10 m. -/
+theorem ball_up : (1.01 : ℝ) < 10 / 9.81 ∧ (10 : ℝ) / 9.81 < 1.02 ∧
+    (5.09 : ℝ) < 10 ^ 2 / (2 * 9.81) ∧ (10 : ℝ) ^ 2 / (2 * 9.81) < 5.10 := by norm_num
+
 end WikiPhysics.PhysicsEducation
