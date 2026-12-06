@@ -18144,6 +18144,47 @@ def qhd_superfluid():
     save('QHD-2-superfluid')
 
 
+
+@fig('QIN-1-spin')
+def qin_spin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    th = np.linspace(0, 180, 300)
+    a1.plot(th, np.cos(np.radians(th) / 2) ** 2, color=BLUE, lw=2, label='P(+1) = cos²(θ/2)')
+    a1.plot(th, np.sin(np.radians(th) / 2) ** 2, color=RED, lw=2, label='P(−1) = sin²(θ/2)')
+    for t0 in (60, 90):
+        a1.plot([t0], [np.cos(np.radians(t0) / 2) ** 2], 'o', color=INK)
+    a1.text(62, 0.78, '60°: 3/4', fontsize=8); a1.text(92, 0.53, '90°: 1/2', fontsize=8)
+    a1.set_xlabel('angle θ between preparation and measurement axes (deg)'); a1.set_ylabel('probability')
+    a1.set_title('spin ½ prepared "up" along one axis', fontsize=9); a1.legend(fontsize=8)
+    rng = np.random.default_rng(7)
+    n = 1000
+    r1 = np.ones(n); r3 = rng.choice([1, -1], size=n)
+    a2.bar([-0.2, 0.8], [np.sum(r1 == 1), np.sum(r1 == -1)], 0.35, color=BLUE, label='σ₁ on ψ = (1,1)/√2')
+    a2.bar([0.2, 1.2], [np.sum(r3 == 1), np.sum(r3 == -1)], 0.35, color=ORANGE, label='σ₃ on the same ψ')
+    a2.set_xticks([0, 1]); a2.set_xticklabels(['+1', '−1'])
+    a2.set_ylabel(f'counts out of {n}'); a2.legend(fontsize=8)
+    a2.set_title('same state: one sharp, one indeterminate observable', fontsize=9)
+    f.tight_layout()
+    save('QIN-1-spin')
+
+
+@fig('QIN-2-singlet')
+def qin_singlet():
+    f, a = plt.subplots(figsize=(7.0, 4.0))
+    th = np.linspace(0, 180, 400)
+    a.plot(th, -np.cos(np.radians(th)), color=BLUE, lw=2, label='quantum: E(θ) = −cos θ')
+    a.plot(th, -1 + 2 * th / 180, color=RED, ls='--', lw=2, label='simplest local model (linear)')
+    for t0 in (45, 135):
+        a.axvline(t0, color=GREY, ls=':')
+        a.plot([t0, t0], [-np.cos(np.radians(t0)), -1 + 2 * t0 / 180], color=ORANGE, lw=3)
+    a.text(46, 0.55, '45°', fontsize=8, color=GREY); a.text(136, -0.6, '135°', fontsize=8, color=GREY)
+    a.set_xlabel('angle between Alice and Bob analysers θ (deg)'); a.set_ylabel('correlation E(θ)')
+    a.set_title('singlet pair: at the CHSH angles quantum correlations exceed any local model\n(spin angles 45°, 135°: |S| = 2√2 ≈ 2.83 vs 2; photons, Aspect 1982: 2.697 ± 0.015)', fontsize=9)
+    a.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('QIN-2-singlet')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -289,7 +289,7 @@
 - [x] Quantum contextuality
 - [x] Quantum fluctuation
 - [x] Quantum hydrodynamics
-- [ ] Quantum indeterminacy
+- [x] Quantum indeterminacy
 - [ ] Quantum information science
 - [ ] Quantum logic
 - [ ] Quantum nonlocality
