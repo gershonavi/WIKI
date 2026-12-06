@@ -62,7 +62,7 @@ theorem mean_square_m :
 theorem counts : ((5 : ℝ) / 0.25) ^ 2 = 400 := by norm_num
 
 /-- Kinetic energy 127.7 keV: γ = 1.25, v/c = 0.6. -/
-theorem electron_speed : 1.2499 < 1 + 127.7 / 510.999 ∧ 1 + 127.7 / 510.999 < (1.2500 : ℝ) ∧
+theorem electron_speed : (1.2499:ℝ) < 1 + 127.7 / 510.999 ∧ 1 + 127.7 / 510.999 < (1.2500 : ℝ) ∧
     Real.sqrt (1 - 1 / 1.25 ^ 2) = 0.6 := by
   refine ⟨by norm_num, by norm_num, ?_⟩
   rw [show (1:ℝ) - 1 / 1.25 ^ 2 = 0.6 ^ 2 by norm_num]
