@@ -28,7 +28,7 @@ theorem diatomic_gamma_excluded : ¬ (pm 8.314471 0.000014).mem (8.314471 * (5 /
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 theorem monatomic_gamma (R : ℝ) (hR : R ≠ 0) : (5 / 2 * R) / (3 / 2 * R) = 5 / 3 := by
-  field_simp; ring
+  field_simp
 
 /-- Ideal gas: α = 1/T, β_T = 1/p, V = nRT/p ⇒ T V α²/β_T = nR (Mayer's relation). -/
 theorem mayer (n R T p : ℝ) (hT : T ≠ 0) (hp : p ≠ 0) :
