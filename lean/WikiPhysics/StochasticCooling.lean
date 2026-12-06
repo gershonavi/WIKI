@@ -42,7 +42,10 @@ theorem optimum_attained (K : ℝ) (hK : 0 < K) : 2 * (1 / K) - (1 / K) ^ 2 * K 
 
 /-- Fermilab debuncher: N = 10⁸, W = 4 GHz, T = 1.695 μs: N_s = N/(2WT) ∈ (7374, 7375). -/
 theorem debuncher_sample : (7374 : ℝ) < 1e8 / (2 * 4e9 * 1.695e-6) ∧ 1e8 / (2 * 4e9 * 1.695e-6) < 7375 := by
-  constructor <;> norm_num
+  have h : (2 * 4e9 * 1.695e-6 : ℝ) = 13560 := by norm_num
+  rw [h]; constructor
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
 /-- Ideal rate 2W/N = 80 s⁻¹ for the same numbers. -/
 theorem debuncher_rate : 2 * (4e9 : ℝ) / 1e8 = 80 := by norm_num
