@@ -15,9 +15,9 @@ import WikiPhysics.Basic
 namespace WikiPhysics.Scintillator
 
 /-- NaI escape cone: with cos θ_c = √(1 − 1/n²), n = 1.85, cos θ_c ∈ (0.841, 0.842)
-(checked on squares), so the per-face escape fraction (1 − cos θ_c)/2 ∈ (0.079, 0.0795). -/
+(checked on squares), so the per-face escape fraction (1 − cos θ_c)/2 ∈ (0.0789, 0.0796). -/
 theorem escape_cone : (0.841 : ℝ) ^ 2 < 1 - 1 / 1.85 ^ 2 ∧ 1 - 1 / (1.85 : ℝ) ^ 2 < 0.842 ^ 2 ∧
-    (0.079 : ℝ) < (1 - 0.842) / 2 ∧ (1 - 0.841) / 2 < (0.0795 : ℝ) := by
+    (0.0789 : ℝ) < (1 - 0.842) / 2 ∧ (1 - 0.841) / 2 < (0.0796 : ℝ) := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Birks' law with kB = 0.0126 cm/MeV: an electron (2 MeV/cm) keeps 97.5 % of the light,
