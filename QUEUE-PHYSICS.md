@@ -292,7 +292,7 @@
 - [x] Quantum indeterminacy
 - [x] Quantum information science
 - [x] Quantum logic
-- [ ] Quantum nonlocality
+- [x] Quantum nonlocality
 - [ ] Quantum potential
 - [ ] Quantum spin Hall effect
 - [ ] Quark model

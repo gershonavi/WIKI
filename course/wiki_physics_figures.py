@@ -18284,6 +18284,34 @@ def qlg_paley():
     save('QLG-2-paley')
 
 
+
+@fig('QNL-1-polytope')
+def qnl_polytope():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0))
+    sq = np.array([[2, 0], [0, 2], [-2, 0], [0, -2], [2, 0]])
+    dm = np.array([[4, 0], [0, 4], [-4, 0], [0, -4], [4, 0]])
+    a1.fill(dm[:, 0], dm[:, 1], color=ORANGE, alpha=0.18, label='no-signalling (PR boxes at the tips)')
+    t = np.linspace(0, 2 * np.pi, 400)
+    a1.fill(2 * np.sqrt(2) * np.cos(t), 2 * np.sqrt(2) * np.sin(t), color=BLUE, alpha=0.25, label='quantum (radius 2√2)')
+    a1.fill(sq[:, 0], sq[:, 1], color=GREY, alpha=0.6, label='local (|S| ≤ 2)')
+    a1.plot([2 * np.sqrt(2)], [0], 'o', color=BLUE); a1.text(2.95, 0.15, 'Tsirelson', fontsize=8)
+    a1.plot([4], [0], 's', color=ORANGE); a1.text(3.4, -0.45, 'PR', fontsize=8)
+    a1.errorbar([2.42], [0.0], xerr=[0.20], fmt='D', color=RED, capsize=3, ms=4, label='Hensen 2015: 2.42 ± 0.20')
+    a1.set_xlabel('S (one CHSH expression)'); a1.set_ylabel("S′ (a relabelled CHSH)")
+    a1.set_aspect('equal'); a1.set_xlim(-4.4, 4.4); a1.set_ylim(-4.4, 4.4)
+    a1.set_title('a 2D slice of correlation space (schematic)', fontsize=9); a1.legend(fontsize=7, loc='lower left')
+    V = np.linspace(0, 1, 200)
+    a2.plot(V, 2 * np.sqrt(2) * V, color=BLUE, lw=2, label='CHSH value of a Werner state: 2√2·V')
+    a2.axhline(2, color=GREY, ls='--'); a2.text(0.02, 2.06, 'local bound', fontsize=8, color=GREY)
+    a2.axvspan(1 / 3, 1 / np.sqrt(2), color=ORANGE, alpha=0.25, label='entangled but no CHSH violation')
+    a2.axvline(1 / 3, color=ORANGE, ls=':'); a2.text(0.335, 0.2, 'V = 1/3', fontsize=8)
+    a2.axvline(1 / np.sqrt(2), color=RED, ls=':'); a2.text(0.71, 0.2, 'V = 1/√2', fontsize=8)
+    a2.set_xlabel('visibility V of V|Φ⁺⟩⟨Φ⁺| + (1−V) I/4'); a2.set_ylabel('S'); a2.set_ylim(0, 3)
+    a2.set_title('entanglement ≠ nonlocality', fontsize=9); a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('QNL-1-polytope')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
