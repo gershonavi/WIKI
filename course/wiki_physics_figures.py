@@ -20361,6 +20361,65 @@ def slo_free_surface():
     save('SLO-2-free-surface')
 
 
+@fig('SCE-1-ultimate')
+def sce_ultimate():
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    kT = 8.617333e-5 * 6000
+    D = np.pi ** 4 / 15
+    def u(xg):
+        return xg * quad(lambda x: x ** 2 / np.expm1(x), xg, 60)[0] / D
+    Eg = np.linspace(0.2, 3.5, 120)
+    a1.plot(Eg, [100 * u(e / kT) for e in Eg], color=INK, lw=2.2)
+    for name, e, c in [('Si 1.12 eV', 1.12, BLUE), ('GaAs 1.42 eV', 1.42, GREEN), ('a-Si 1.7 eV', 1.7, ORANGE)]:
+        a1.plot(e, 100 * u(e / kT), 'o', color=c); a1.annotate(name, (e, 100 * u(e / kT)), (e + 0.25, 100 * u(e / kT) + 2), fontsize=7, color=c)
+    a1.set_xlabel('band gap (eV)'); a1.set_ylabel('ultimate efficiency (%)'); a1.set_ylim(0, 50)
+    a1.set_title('Shockley–Queisser "ultimate efficiency" (6000 K sun): max 44 % at 1.12 eV', fontsize=8.5)
+    E = np.linspace(0.05, 4, 600)
+    spec = E ** 3 / np.expm1(E / kT)
+    spec /= spec.max()
+    g = 1.12
+    a2.fill_between(E[E < g], 0, spec[E < g], color=GREY, alpha=0.5, label='below gap: not absorbed (21 %)')
+    a2.fill_between(E[E >= g], g / E[E >= g] * spec[E >= g], spec[E >= g], color=RED, alpha=0.35, label='excess above gap: heat (35 %)')
+    a2.fill_between(E[E >= g], 0, g / E[E >= g] * spec[E >= g], color=BLUE, alpha=0.55, label='kept: E_g per photon (44 %)')
+    a2.axvline(g, color=INK, lw=1, ls='--')
+    a2.set_xlabel('photon energy (eV)'); a2.set_ylabel('spectral power (relative)')
+    a2.legend(fontsize=7); a2.set_title('where the sunlight goes in a 1.12 eV absorber', fontsize=9)
+    f.tight_layout()
+    save('SCE-1-ultimate')
+
+
+@fig('SCE-2-iv')
+def sce_iv():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    vt = 0.025693; jsc = 42.65; voc = 0.738
+    j0 = jsc / np.expm1(voc / vt)
+    V = np.linspace(0, 0.76, 500)
+    J = jsc - j0 * np.expm1(V / vt)
+    P = V * J
+    i = np.argmax(P)
+    a1.plot(V, J, color=BLUE, lw=2.2, label='J(V)')
+    a1.add_patch(Rectangle((0, 0), voc, jsc, fill=False, ec=GREY, ls='--', lw=1.2))
+    a1.add_patch(Rectangle((0, 0), V[i], J[i], color=GREEN, alpha=0.25))
+    a1.plot(V[i], J[i], 'o', color=GREEN)
+    a1.text(V[i] / 2, J[i] / 2, 'P_max\nFF = %.3f' % (P[i] / (voc * jsc)), ha='center', fontsize=8)
+    a1.text(0.6, jsc + 1.2, 'V_oc × J_sc', color=GREY, fontsize=8)
+    ax = a1.twinx(); ax.plot(V, P, color=ORANGE, lw=1.5); ax.set_ylabel('power density (mW/cm²)', color=ORANGE); ax.set_ylim(0, 35)
+    a1.set_ylim(0, 48); a1.set_xlim(0, 0.78)
+    a1.set_xlabel('voltage (V)'); a1.set_ylabel('current density (mA/cm²)')
+    a1.set_title('ideal-diode I–V of a 0.738 V / 42.65 mA/cm² cell', fontsize=9)
+    T = np.linspace(0, 70, 100)
+    a2.plot(T, 400 * (1 - 0.0045 * (T - 25)), color=RED, lw=2)
+    a2.axvline(25, color=GREY, ls=':'); a2.axvline(45, color=GREY, ls=':')
+    a2.plot([25, 45], [400, 364], 'o', color=INK)
+    a2.annotate('STC: 400 W', (25, 400), (5, 395), fontsize=8)
+    a2.annotate('45 °C cell: 364 W', (45, 364), (47, 375), fontsize=8)
+    a2.set_xlabel('cell temperature (°C)'); a2.set_ylabel('module power (W)')
+    a2.set_title('temperature coefficient −0.45 %/°C', fontsize=9)
+    f.tight_layout()
+    save('SCE-2-iv')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

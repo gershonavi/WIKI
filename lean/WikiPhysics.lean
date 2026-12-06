@@ -259,6 +259,7 @@ import WikiPhysics.SingleLayerMaterials
 import WikiPhysics.SinglePhaseGenerator
 import WikiPhysics.SinusoidalPlaneWave
 import WikiPhysics.SloshDynamics
+import WikiPhysics.SolarCellEfficiency
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
