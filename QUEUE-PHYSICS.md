@@ -280,7 +280,7 @@
 - [x] Polymer physics
 - [x] Polymer science
 - [x] Position and momentum spaces
-- [ ] Principle of maximum entropy
+- [x] Principle of maximum entropy
 - [ ] Probability amplitude
 - [ ] Projectile
 - [ ] Pulsed laser

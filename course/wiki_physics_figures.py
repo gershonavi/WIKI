@@ -17674,6 +17674,61 @@ def pms_brillouin():
     save('PMS-3-brillouin')
 
 
+
+@fig('MXE-1-binary')
+def mxe_binary():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.8))
+    p = np.linspace(1e-4, 1 - 1e-4, 400)
+    H = -p * np.log(p) - (1 - p) * np.log(1 - p)
+    a1.plot(p, H, color=BLUE, lw=2, label='H(p) = −p ln p − (1−p) ln(1−p)')
+    a1.axhline(np.log(2), color=RED, ls=':'); a1.text(0.02, np.log(2) + 0.02, 'ln 2 (uniform)', fontsize=8, color=RED)
+    a1.plot(p, np.minimum(1, 1) * 0 + (np.log(2) + (p - 0.5) * 0), color='none')
+    a1.set_xlabel('p'); a1.set_ylabel('entropy (nats)'); a1.legend(fontsize=8, loc='lower center')
+    a1.set_title('two outcomes: entropy is largest at p = 1/2', fontsize=9)
+    labels = ['(4,4,4)', '(5,4,3)', '(6,3,3)', '(6,6,0)', '(8,2,2)', '(12,0,0)']
+    from math import factorial as F
+    Ws = [F(12) // (F(a) * F(b) * F(c)) for a, b, c in [(4, 4, 4), (5, 4, 3), (6, 3, 3), (6, 6, 0), (8, 2, 2), (12, 0, 0)]]
+    a2.bar(labels, Ws, color=[GREEN] + [BLUE] * 5)
+    for i, w in enumerate(Ws):
+        a2.text(i, w * 1.02 + 200, f'{w:,}', ha='center', fontsize=7.5)
+    a2.set_ylabel('multiplicity W = 12!/(n₁!n₂!n₃!)')
+    a2.set_title('Wallis: 12 quanta in 3 buckets', fontsize=9)
+    f.tight_layout()
+    save('MXE-1-binary')
+
+
+@fig('MXE-2-dice')
+def mxe_dice():
+    f, ax = plt.subplots(figsize=(6.8, 3.8))
+    faces = np.arange(1, 7)
+    for mean, col in [(3.5, GREY), (4.5, RED), (2.5, BLUE)]:
+        from scipy.optimize import brentq
+        g = lambda x: (faces * x ** faces).sum() / (x ** faces).sum() - mean
+        x = brentq(g, 0.2, 5.0)
+        pr = x ** faces / (x ** faces).sum()
+        off = {3.5: 0, 4.5: 0.27, 2.5: -0.27}[mean]
+        ax.bar(faces + off, pr, width=0.25, color=col, label=f'mean {mean}: x = e^λ = {x:.4f}')
+    ax.set_xlabel('face'); ax.set_ylabel('probability'); ax.legend(fontsize=8)
+    ax.set_title('Jaynes’s Brandeis dice: the least-biased die with a given mean', fontsize=9)
+    f.tight_layout()
+    save('MXE-2-dice')
+
+
+@fig('MXE-3-continuous')
+def mxe_continuous():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.2, 3.6))
+    x = np.linspace(0, 6, 300)
+    a1.plot(x, np.exp(-x), color=BLUE, lw=2, label='max entropy, mean fixed: exponential')
+    a1.plot(x, np.where(x < 2, 0.5, 0), color=GREY, ls='--', label='uniform on [0, 2] (same mean, lower H)')
+    a1.set_xlabel('x ≥ 0'); a1.legend(fontsize=7.5); a1.set_title('Boltzmann: fix ⟨E⟩ → p ∝ e^(−βE)', fontsize=9)
+    xx = np.linspace(-4, 4, 300)
+    a2.plot(xx, np.exp(-xx ** 2 / 2) / np.sqrt(2 * np.pi), color=RED, lw=2, label='Gaussian: max H for fixed variance')
+    a2.plot(xx, 0.5 * np.exp(-np.abs(xx) * np.sqrt(2)) * np.sqrt(2) / 1, color=GREEN, ls='--', label='Laplace, same variance')
+    a2.set_xlabel('x'); a2.legend(fontsize=7.5); a2.set_title('fix mean and variance → Gaussian (Maxwell velocities)', fontsize=9)
+    f.tight_layout()
+    save('MXE-3-continuous')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
