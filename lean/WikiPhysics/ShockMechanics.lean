@@ -31,7 +31,7 @@ theorem half_sine_peak_2ms (p : ℝ) (h1 : 3.14159 < p) (h2 : p < 3.1416) :
 /-- Ten times the duration, one tenth the peak: A(T) · T is fixed by Δv. -/
 theorem cushioning (dv T : ℝ) (hT : T ≠ 0) :
     (Real.pi * dv / (2 * (10 * T))) = (Real.pi * dv / (2 * T)) / 10 := by
-  field_simp; ring
+  ring
 
 /-- HIC for a constant 100 g over 10 ms: 0.01 · (100² · √100) = 1000. -/
 theorem hic_example : (0.01 : ℝ) * (100 ^ 2 * Real.sqrt 100) = 1000 := by
@@ -45,7 +45,7 @@ theorem joukowsky : (6.55e6 : ℝ) < 1000 * 1480 * 4.4287 ∧ (1000 : ℝ) * 148
 
 /-- Impulse response of a mount: x(t) = (Δv/ω) sin ωt, so the peak acceleration ω²·(Δv/ω) = Δv ω. -/
 theorem mount_peak (dv ω : ℝ) (hω : ω ≠ 0) : ω ^ 2 * (dv / ω) = dv * ω := by
-  field_simp
+  rw [mul_div_assoc', div_eq_iff hω]; ring
 
 /-- Air cushion 0.1 m² × 0.1 m under 10 kg: adiabatic stiffness γpA/H = 141 855 N/m, ω² = k/m. -/
 theorem air_cushion : (1.4 : ℝ) * 101325 * 0.1 / 0.1 = 141855 ∧ (101325 : ℝ) * 0.1 / 0.1 = 101325 := by
