@@ -329,7 +329,7 @@
 - [x] Screw axis
 - [x] Seismic metamaterial
 - [x] Self-organized criticality
-- [ ] Shock (mechanics)
+- [x] Shock (mechanics)
 - [ ] Simple harmonic motion
 - [ ] Single-layer materials
 - [ ] Single-phase generator

@@ -20002,6 +20002,62 @@ def soc_branching():
     save('SOC-2-branching')
 
 
+@fig('SHK-1-pulses')
+def shk_pulses():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    T = 1.0; dv = 1.0
+    t = np.linspace(-0.1, 1.2, 600)
+    hs = np.where((t >= 0) & (t <= T), np.pi * dv / (2 * T) * np.sin(np.pi * t / T), 0)
+    hv = np.where((t >= 0) & (t <= T), dv / T * (1 - np.cos(2 * np.pi * t / T)), 0)
+    saw = np.where((t >= 0) & (t <= T), 2 * dv / T * t / T, 0)
+    tr = np.where((t >= 0) & (t <= T), np.minimum(np.minimum(t / 0.1, (T - t) / 0.1), 1) * dv / (0.9 * T), 0)
+    for y, col, nm in [(hs, BLUE, 'half sine: peak π/2 = 1.57'), (hv, GREEN, 'haversine: peak 2'), (saw, ORANGE, 'terminal-peak sawtooth: 2'), (tr, RED, 'trapezoid: 1.11')]:
+        a1.plot(t, y, color=col, lw=2, label=nm)
+    a1.set_xlabel('t / T'); a1.set_ylabel('acceleration / (Δv/T)')
+    a1.legend(fontsize=7); a1.set_title('same Δv (area), different shapes', fontsize=9)
+    fnT = np.logspace(-2, 1.3, 120)
+    srs = []
+    for x in fnT:
+        wn = 2 * np.pi * x
+        dt = min(0.002, 0.02 / x)
+        tt = np.arange(0, max(3.0, 3 / x) + 1, dt)
+        a = np.where(tt <= 1, np.pi / 2 * np.sin(np.pi * tt), 0.0)
+        z = 0.0; zd = 0.0; mx = 0.0
+        for k in range(len(tt)):
+            zdd = -a[k] - wn ** 2 * z
+            zd += zdd * dt; z += zd * dt
+            mx = max(mx, abs(wn ** 2 * z))
+        srs.append(mx / (np.pi / 2))
+    a2.semilogx(fnT, srs, color=BLUE, lw=2, label='maximax response / input peak')
+    a2.semilogx(fnT, 2 * np.pi * fnT / (np.pi / 2), color=GREY, ls='--', lw=1, label='impulse limit Δv·ωₙ')
+    a2.axhline(1, color=GREY, ls=':', lw=1)
+    a2.set_ylim(0, 2); a2.set_xlabel('fₙ · T'); a2.set_ylabel('response peak / input peak')
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('shock response spectrum of a half-sine (undamped)', fontsize=9)
+    f.tight_layout()
+    save('SHK-1-pulses')
+
+
+@fig('SHK-2-cushion')
+def shk_cushion():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.8))
+    v = np.sqrt(2 * 9.80665 * 1.0); dv = 1.5 * v
+    T = np.logspace(-3.3, -1.3, 100)
+    a1.loglog(T * 1000, np.pi * dv / (2 * T) / 9.80665, color=BLUE, lw=2)
+    for Tm, lab in [(0.002, 'concrete\n2 ms: 532 g'), (0.02, 'foam\n20 ms: 53 g')]:
+        A = np.pi * dv / (2 * Tm) / 9.80665
+        a1.plot(Tm * 1000, A, 'o', color=RED); a1.text(Tm * 1000 * 1.15, A * 1.1, lab, fontsize=7)
+    a1.set_xlabel('pulse duration (ms)'); a1.set_ylabel('peak acceleration (g)')
+    a1.set_title('1 m drop, e = 0.5: peak ∝ 1/duration', fontsize=9)
+    Tw = np.logspace(-3, -1.4, 100)
+    a2.loglog(Tw * 1000, (1000 / Tw) ** 0.4, color=RED, lw=2, label='HIC = 1000')
+    a2.loglog(Tw * 1000, (700 / Tw) ** 0.4, color=ORANGE, lw=1.5, ls='--', label='HIC = 700')
+    a2.plot(10, 100, 'o', color=INK); a2.text(11, 105, '100 g for 10 ms', fontsize=7)
+    a2.set_xlabel('pulse duration (ms)'); a2.set_ylabel('constant acceleration (g)')
+    a2.legend(fontsize=7); a2.set_title('head-injury limit: T·a^2.5 = HIC', fontsize=9)
+    f.tight_layout()
+    save('SHK-2-cushion')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
