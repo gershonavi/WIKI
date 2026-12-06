@@ -17926,6 +17926,66 @@ def qcm_bag():
     save('QCM-2-bag')
 
 
+
+@fig('QVA-1-ssb')
+def qva_ssb():
+    f = plt.figure(figsize=(9.6, 4.0))
+    a1 = f.add_subplot(1, 2, 1, projection='3d')
+    r = np.linspace(0, 1.3, 40); th = np.linspace(0, 2 * np.pi, 60)
+    R, TH = np.meshgrid(r, th)
+    V = (R ** 2 - 1) ** 2
+    a1.plot_surface(R * np.cos(TH), R * np.sin(TH), V, cmap='Blues', alpha=0.75, linewidth=0)
+    tt = np.linspace(0, 2 * np.pi, 100)
+    a1.plot(np.cos(tt), np.sin(tt), 0 * tt, color=RED, lw=2.5)
+    a1.scatter([1], [0], [0.02], color=INK, s=40)
+    a1.set_title('broken vacuum: flat valley = Goldstone direction', fontsize=9)
+    a1.set_axis_off(); a1.view_init(42, -60); a1.set_zlim(0, 1.0)
+    a2 = f.add_subplot(1, 2, 2)
+    names = ['π', 'K', 'η', "η′", 'ρ', 'K*', 'ω', 'φ']
+    mass = [138, 496, 548, 958, 775, 892, 783, 1019]
+    cols = [RED, RED, RED, ORANGE, BLUE, BLUE, BLUE, BLUE]
+    a2.bar(range(8), mass, color=cols)
+    for i, m in enumerate(mass):
+        a2.text(i, m + 20, str(m), ha='center', fontsize=8)
+    a2.set_xticks(range(8)); a2.set_xticklabels(names)
+    a2.set_ylabel('mass (MeV)'); a2.set_ylim(0, 1400)
+    from matplotlib.patches import Patch
+    a2.legend(handles=[Patch(color=RED, label='pseudoscalar octet (pseudo-Goldstone)'), Patch(color=ORANGE, label='singlet η′ (U_A(1) anomaly)'),
+                       Patch(color=BLUE, label='vector mesons')], fontsize=7.5, loc='upper left')
+    a2.set_title('light mesons: the Goldstone octet is anomalously light', fontsize=9)
+    f.tight_layout()
+    save('QVA-1-ssb')
+
+
+@fig('QVA-2-string')
+def qva_string():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.8))
+    r = np.linspace(0.05, 2.0, 500)
+    hbarc = 0.197327; sig = 0.44 ** 2 / hbarc; al = 0.3
+    V = -4 / 3 * al * hbarc / r + sig * r
+    a1.plot(r, V, color=BLUE, lw=1.2, ls='--', alpha=0.6)
+    a1.plot(r, np.minimum(V, 1.1), color=BLUE, lw=2, label='Cornell: −(4/3)α_s ħc/r + σr, then broken')
+    a1.plot(r, -4 / 3 * al * hbarc / r, color=GREY, ls='--', label='Coulomb part only')
+    a1.axhline(1.1, color=RED, ls=':', lw=1.5)
+    a1.text(0.08, 1.15, 'string breaks: a q q̄ pair is cheaper', color=RED, fontsize=8)
+    a1.set_ylim(-1.2, 2.0); a1.set_xlabel('r (fm)'); a1.set_ylabel('V(r) (GeV, up to a constant)')
+    a1.set_title('√σ = 440 MeV → σ ≈ 0.98 GeV/fm', fontsize=9); a1.legend(fontsize=7.5, loc='lower right')
+    y, x = np.mgrid[-2:2:200j, -3:3:300j]
+    for q, x0 in [(1, -1.5), (-1, 1.5)]:
+        pass
+    Ex = (x + 1.5) / ((x + 1.5) ** 2 + y ** 2) ** 1.5 - (x - 1.5) / ((x - 1.5) ** 2 + y ** 2) ** 1.5
+    Ey = y / ((x + 1.5) ** 2 + y ** 2) ** 1.5 - y / ((x - 1.5) ** 2 + y ** 2) ** 1.5
+    a2.streamplot(x, y + 0, Ex, Ey, color=GREY, density=0.9, linewidth=0.7, arrowsize=0.6)
+    a2.add_patch(Rectangle((-1.5, -0.18), 3.0, 0.36, color=RED, alpha=0.6, zorder=3))
+    a2.plot([-1.5], [0], 'o', color=BLUE, ms=11, zorder=4); a2.plot([1.5], [0], 'o', color=ORANGE, ms=11, zorder=4)
+    a2.text(0, 0.35, 'chromo-electric flux tube', ha='center', color=RED, fontsize=8.5, zorder=5, bbox=dict(fc='white', ec='none', alpha=0.85))
+    a2.text(0, -1.85, 'grey: dipole field lines of ordinary electrostatics', ha='center', color=INK, fontsize=8, zorder=5, bbox=dict(fc='white', ec='none', alpha=0.85))
+    a2.set_xlim(-3, 3); a2.set_ylim(-2, 2); a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('dual superconductor: flux squeezed into a tube', fontsize=9)
+    f.tight_layout()
+    save('QVA-2-string')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

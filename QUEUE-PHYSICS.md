@@ -285,7 +285,7 @@
 - [x] Projectile
 - [x] Pulsed laser
 - [x] QCD matter
-- [ ] QCD vacuum
+- [x] QCD vacuum
 - [ ] Quantum contextuality
 - [ ] Quantum fluctuation
 - [ ] Quantum hydrodynamics
