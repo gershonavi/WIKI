@@ -268,7 +268,7 @@
 - [x] Penrose–Hawking singularity theorems
 - [x] Perfect gas
 - [x] Phase (matter)
-- [ ] Phases of ice
+- [x] Phases of ice
 - [ ] Photon gas
 - [ ] Physics beyond the Standard Model
 - [ ] Physics education
