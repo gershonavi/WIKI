@@ -24552,6 +24552,239 @@ def wfa_damping():
     f.tight_layout()
     save('WFA-3-damping')
 
+# ===================================================================== Wien approximation (קירוב וין)
+_WAP_C2 = 6.62607015e-34 * 299792458.0 / 1.380649e-23
+
+
+@fig('WAP-1-spectra')
+def wap_spectra():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    h, c, k = 6.62607015e-34, 299792458.0, 1.380649e-23
+    T = 5772.0
+    lam = np.logspace(-7.3, -4, 400)
+    x = _WAP_C2 / (lam * T)
+    pre = 2 * h * c ** 2 / lam ** 5
+    a1.loglog(lam * 1e6, pre / np.expm1(x) * 1e-9, color=INK, lw=2, label='Planck')
+    a1.loglog(lam * 1e6, pre * np.exp(-x) * 1e-9, color=BLUE, lw=1.8, ls='--', label='Wien: e^(−hc/λkT)')
+    a1.loglog(lam * 1e6, 2 * c * k * T / lam ** 4 * 1e-9, color=RED, lw=1.5, ls=':', label='Rayleigh–Jeans')
+    a1.set_ylim(1e-2, 1e6); a1.set_xlabel('wavelength (μm)'); a1.set_ylabel('spectral radiance (W m⁻² sr⁻¹ nm⁻¹)')
+    a1.set_title('blackbody at 5772 K (the Sun)', fontsize=10); a1.legend(fontsize=8)
+    xx = np.logspace(-1, 1.3, 300)
+    a2.loglog(xx, 1 / (1 - np.exp(-xx)) - 1, color=BLUE, lw=2)
+    a2.axhline(0.01, color=GREY, ls=':'); a2.axvline(np.log(100), color=GREY, ls=':')
+    a2.text(4.8, 0.3, 'error < 1 % for x > ln 100 = 4.61', fontsize=8)
+    for lab, xv, dx, dy in [('Sun, 500 nm', 4.985, 1.3, 0.05), ('lamp 2800 K, 1 μm', 5.138, 0.35, 0.02), ('lamp 2800 K, 10 μm', 0.514, 1.15, 1.6), ('CMB peak', 2.821, 1.15, 1.6)]:
+        yv = 1 / (1 - np.exp(-xv)) - 1
+        a2.plot([xv], [yv], 'o', color=RED)
+        a2.annotate(lab, (xv, yv), (xv * dx, yv * dy), fontsize=7.5, arrowprops=dict(arrowstyle='-', lw=0.6))
+    a2.set_xlabel('x = hν/kT = hc/λkT'); a2.set_ylabel('Planck / Wien − 1')
+    a2.set_title('the relative error of the Wien approximation is 1/(eˣ − 1)', fontsize=9.5)
+    f.tight_layout()
+    save('WAP-1-spectra')
+
+
+@fig('WAP-2-cmb')
+def wap_cmb():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    h, c, k = 6.62607015e-34, 299792458.0, 1.380649e-23
+    T = 2.728
+    nt = np.linspace(1, 22, 400)
+    nu = nt * 100 * c; x = h * nu / (k * T)
+    pre = 2 * h * nu ** 3 / c ** 2 / 1e-20
+    a1.plot(nt, pre / np.expm1(x), color=INK, lw=2, label='Planck, T = 2.728 K')
+    a1.plot(nt, pre * np.exp(-x), color=BLUE, lw=1.8, ls='--', label='Wien')
+    a1.plot(nt, 2 * nu ** 2 * k * T / c ** 2 / 1e-20, color=RED, lw=1.5, ls=':', label='Rayleigh–Jeans')
+    a1.set_ylim(0, 450); a1.set_xlabel('frequency (cm⁻¹)'); a1.set_ylabel('intensity (MJy/sr)')
+    a1.set_title('cosmic microwave background', fontsize=10); a1.legend(fontsize=8)
+    rows = [(4.54, -30, 21), (4.99, -30, 18), (5.45, -10, 18), (9.98, 12, 16), (10.44, 11, 18), (10.89, -29, 22),
+            (18.15, 26, 32), (18.61, -26, 33), (19.06, -6, 35), (19.51, 8, 41), (19.97, 26, 55), (20.42, 57, 88)]
+    xs = np.array([r[0] for r in rows]); ys = np.array([r[1] for r in rows]); es = np.array([r[2] for r in rows])
+    a2.errorbar(xs, ys, yerr=es, fmt='o', color=INK, capsize=3, label='FIRAS residuals (Fixsen et al. 1996)')
+    nt2 = np.linspace(4, 21, 400); nu2 = nt2 * 100 * c; x2 = h * nu2 / (k * T)
+    wien_res = -2 * h * nu2 ** 3 / c ** 2 / np.expm1(x2) * np.exp(-x2) / 1e-23
+    a2.plot(nt2, wien_res, color=BLUE, lw=2, label='Wien − Planck')
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.set_yscale('symlog', linthresh=100)
+    a2.set_xlabel('frequency (cm⁻¹)'); a2.set_ylabel('residual from Planck (kJy/sr)')
+    a2.set_title('Wien fails at the peak, works in the tail', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('WAP-2-cmb')
+
+
+@fig('WAP-3-pyrometry')
+def wap_pyro():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    l1, l2 = 0.65e-6, 0.90e-6
+    T = np.linspace(800, 4000, 300)
+    RW = (l2 / l1) ** 5 * np.exp(-_WAP_C2 / T * (1 / l1 - 1 / l2))
+    RP = (l2 / l1) ** 5 * np.expm1(_WAP_C2 / (l2 * T)) / np.expm1(_WAP_C2 / (l1 * T))
+    a1.semilogy(T, RW, color=BLUE, lw=2, label='Wien')
+    a1.semilogy(T, RP, color=INK, lw=1.2, ls='--', label='Planck')
+    a1.plot([2000], [0.2352], 'o', color=RED); a1.annotate('2000 K: R = 0.235', (2000, 0.2352), (2300, 0.06), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('radiance ratio L(0.65 μm)/L(0.90 μm)')
+    a1.set_title('two-colour pyrometry', fontsize=10); a1.legend(fontsize=8)
+    TT = np.linspace(1000, 4000, 300)
+    for lam, col in [(0.65e-6, BLUE), (0.90e-6, GREEN), (2.0e-6, RED)]:
+        x = _WAP_C2 / (lam * TT)
+        TW = 1 / (1 / TT + lam / _WAP_C2 * np.log(1 - np.exp(-x)))
+        a2.semilogy(TT, TW - TT, color=col, lw=2, label='λ = %.2f μm' % (lam * 1e6))
+    a2.set_xlabel('true temperature (K)'); a2.set_ylabel('T_Wien − T (K)')
+    a2.set_title('single-wavelength thermometer: bias from using Wien', fontsize=9.5); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('WAP-3-pyrometry')
+
+# ===================================================================== Wu experiment (ניסוי וו)
+@fig('WUE-1-mirror')
+def wue_mirror():
+    f, axs = plt.subplots(1, 2, figsize=(10, 4.6))
+    th = np.linspace(0.15 * np.pi, 1.85 * np.pi, 100)
+    for ax, title, eup in [(axs[0], 'our world: electrons go opposite to the spin', False),
+                           (axs[1], 'mirror world (not observed): electrons along the spin', True)]:
+        ax.add_patch(plt.Circle((0, 0), 0.5, color=ORANGE, alpha=0.5))
+        ax.text(0, 0, '⁶⁰Co', ha='center', va='center', fontsize=11)
+        ax.annotate('', (0, 1.35), (0, 0.55), arrowprops=dict(arrowstyle='-|>', color=BLUE, lw=2.5))
+        ax.text(-1.75, 1.2, 'nuclear spin J\n(axial: unchanged\nby mirror)', color=BLUE, fontsize=8)
+        ax.plot(0.75 * np.cos(th), 0.25 * np.sin(th) + 0.75, color=BLUE, lw=1)
+        n_up, n_dn = (8, 3) if eup else (3, 8)
+        for k in range(n_dn):
+            x = (k - (n_dn - 1) / 2) * 0.18
+            ax.annotate('', (x * 2.2, -1.5), (x * 0.6, -0.55), arrowprops=dict(arrowstyle='->', color=RED, lw=1.2))
+        for k in range(n_up):
+            x = (k - (n_up - 1) / 2) * 0.18
+            ax.annotate('', (x * 2.2 + 0.55, 1.5), (x * 0.6 + 0.2, 0.55), arrowprops=dict(arrowstyle='->', color=RED, lw=1.2))
+        ax.text(0, -1.75, 'electron momentum p (polar: reversed by mirror)', ha='center', color=RED, fontsize=8)
+        ax.set_xlim(-1.8, 1.8); ax.set_ylim(-2.0, 1.9); ax.set_aspect('equal'); ax.axis('off')
+        ax.set_title(title, fontsize=9)
+    axs[0].plot([2.0, 2.0], [-1.9, 1.8], color=GREY, lw=3, clip_on=False)
+    f.tight_layout()
+    save('WUE-1-mirror')
+
+@fig('WUE-2-angular')
+def wue_angular():
+    f = plt.figure(figsize=(10.5, 4.4))
+    a1 = f.add_subplot(1, 2, 1, projection='polar')
+    th = np.linspace(0, 2 * np.pi, 400)
+    a1.plot(th, 1 - 0.65 * 0.6 * np.cos(th), color=RED, lw=2, label='V−A: W = 1 − P(v/c)cosθ, P = 0.65, v/c = 0.6')
+    a1.plot(th, np.ones_like(th), color=GREY, ls='--', lw=1.5, label='parity conserved: W = 1')
+    a1.set_theta_zero_location('N'); a1.set_rticks([0.5, 1.0, 1.5]); a1.set_rlim(0, 1.5)
+    a1.set_title('electron angular distribution (θ from the spin)', fontsize=9)
+    a1.legend(fontsize=7, loc='lower center', bbox_to_anchor=(0.5, -0.32))
+    a2 = f.add_subplot(1, 2, 2)
+    c = np.linspace(-1, 1, 200)
+    for b, col in [(0.3, GREEN), (0.6, RED), (0.95, BLUE)]:
+        a2.plot(c, (1 - b * c) / 2, color=col, lw=2, label='v/c = %.2f' % b)
+    a2.axhline(0.5, color=GREY, ls=':', lw=1)
+    a2.set_xlabel('cos θ (electron direction vs. +z)'); a2.set_ylabel('probability electron spin is +z')
+    a2.set_title('helicity −v/c: spin-up electrons prefer to go down', fontsize=9)
+    a2.legend(fontsize=8)
+    f.tight_layout()
+    save('WUE-2-angular')
+
+@fig('WUE-3-polarization')
+def wue_polarization():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    muN, k, I = 5.0507837e-27, 1.380649e-23, 5
+    mu = 3.799 * muN
+    T = np.logspace(-3.3, 0, 300)
+    ms = np.arange(-I, I + 1)
+    for B, col in [(1, GREY), (10, GREEN), (30, BLUE)]:
+        b = mu * B / (I * k * T)
+        w = np.exp(np.outer(b, ms))
+        P = (w * ms).sum(1) / w.sum(1) / I
+        a1.semilogx(T, P, color=col, lw=2, label='B = %d T' % B)
+    a1.axvline(0.01, color=ORANGE, ls='--', lw=1)
+    a1.text(0.0105, 0.9, '10 mK', color=ORANGE, fontsize=8)
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('nuclear polarization P = ⟨I_z⟩/I')
+    a1.set_title('⁶⁰Co (I = 5, μ = 3.80 μ_N): only a hyperfine field works', fontsize=9)
+    a1.legend(fontsize=8)
+    a2.axhspan(-1.01 - 0.02, -1.01 + 0.02, color=BLUE, alpha=0.25)
+    a2.errorbar([0.8], [-1.01], yerr=[0.02], fmt='o', color=BLUE, capsize=5, label='Chirovsky et al. 1980')
+    a2.annotate('', (0, -1.25), (0, -0.7), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a2.plot([0], [-0.7], 's', color=RED, label='Wu et al. 1957: A ≤ −0.7')
+    for y, lab, col in [(0, 'parity conserved', GREY), (-1, 'V − A (left-handed)', GREEN), (1, 'V + A (right-handed)', ORANGE)]:
+        a2.axhline(y, color=col, ls='--', lw=1.5)
+        a2.text(1.45, y + 0.04, lab, color=col, fontsize=8, ha='right')
+    a2.set_xlim(-0.5, 1.5); a2.set_ylim(-1.4, 1.2); a2.set_xticks([])
+    a2.set_ylabel('asymmetry parameter A'); a2.legend(fontsize=8, loc='upper left', bbox_to_anchor=(0, 0.85))
+    a2.set_title('A for ⁶⁰Co: measurements vs. theories', fontsize=9)
+    f.tight_layout()
+    save('WUE-3-polarization')
+
+# ===================================================================== Wittenberg interpretation of Copernicus (פרשנות ויטנברג לקופרניקוס)
+@fig('WIT-1-systems')
+def wit_systems():
+    f, axs = plt.subplots(1, 3, figsize=(11, 3.9))
+    th = np.linspace(0, 2 * np.pi, 300)
+    def circ(ax, r, cx=0, cy=0, **kw):
+        ax.plot(cx + r * np.cos(th), cy + r * np.sin(th), **kw)
+    a1, a2, a3 = axs
+    for ax in axs:
+        ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-2.2, 2.2); ax.set_ylim(-2.2, 2.2)
+    a1.plot([0], [0], 'o', color=BLUE, ms=9); a1.text(0.1, -0.25, 'Earth', fontsize=8)
+    circ(a1, 0.6, color=GREY); circ(a1, 1.0, color=ORANGE); a1.plot([1.0], [0], 'o', color=ORANGE); a1.text(1.05, 0.08, 'Sun', fontsize=8)
+    circ(a1, 1.6, color=RED, lw=1); circ(a1, 0.35, cx=1.6 * np.cos(0.8), cy=1.6 * np.sin(0.8), color=RED)
+    a1.plot([1.6 * np.cos(0.8) + 0.35], [1.6 * np.sin(0.8)], 'o', color=RED, ms=4); a1.text(0.3, 1.85, 'Mars on its epicycle', fontsize=8, color=RED)
+    a1.set_title('Ptolemy (geocentric)', fontsize=10)
+    a2.plot([0], [0], 'o', color=ORANGE, ms=11); a2.text(0.12, -0.25, 'Sun', fontsize=8)
+    for r, col, lab in [(0.72, GREEN, 'Venus'), (1.0, BLUE, 'Earth'), (1.52, RED, 'Mars')]:
+        circ(a2, r, color=col); a2.plot([r * np.cos(1.0)], [r * np.sin(1.0)], 'o', color=col, ms=5)
+        a2.text(r * np.cos(1.0) + 0.05, r * np.sin(1.0) + 0.05, lab, fontsize=8, color=col)
+    a2.set_title('Copernicus (heliocentric)', fontsize=10)
+    a3.plot([0], [0], 'o', color=BLUE, ms=9); a3.text(0.1, -0.25, 'Earth', fontsize=8)
+    sx, sy = np.cos(0.4), np.sin(0.4)
+    circ(a3, 1.0, color=ORANGE); a3.plot([sx], [sy], 'o', color=ORANGE, ms=10); a3.text(sx + 0.1, sy - 0.2, 'Sun', fontsize=8)
+    circ(a3, 0.72, cx=sx, cy=sy, color=GREEN); circ(a3, 1.52, cx=sx, cy=sy, color=RED)
+    a3.text(-2.1, -2.1, 'planets circle the Sun,\nthe Sun circles the Earth', fontsize=8)
+    a3.set_title('Tycho (1588): the Wittenberg compromise', fontsize=10)
+    f.tight_layout()
+    save('WIT-1-systems')
+
+
+@fig('WIT-2-retrograde')
+def wit_retro():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    t = np.linspace(0, 2 * 779.94, 2000)
+    PE, PM, aM = 365.256, 686.98, 1.5237
+    E = np.array([np.cos(2 * np.pi * t / PE), np.sin(2 * np.pi * t / PE)])
+    M = aM * np.array([np.cos(2 * np.pi * t / PM), np.sin(2 * np.pi * t / PM)])
+    d = M - E
+    lon = np.degrees(np.unwrap(np.arctan2(d[1], d[0])))
+    a1.plot(t, lon, color=RED, lw=2)
+    a1.set_xlabel('days'); a1.set_ylabel('geocentric longitude of Mars (degrees)')
+    a1.set_title('retrograde loops once per synodic period', fontsize=10)
+    for k in range(3):
+        a1.axvline(k * 779.94, color=GREY, ls=':', lw=1)
+    a1.text(30, lon.max() - 60, 'opposition every\n779.94 d', fontsize=8)
+    syn = np.linspace(430, 1200, 300)
+    a2.plot(syn, 1 / (1 / PE - 1 / syn), color=RED, lw=2, label='superior: 1/P = 1/E − 1/S')
+    syn2 = np.linspace(300, 1200, 300)
+    a2.plot(syn2, 1 / (1 / PE + 1 / syn2), color=GREEN, lw=2, label='inferior: 1/P = 1/E + 1/S')
+    a2.plot([779.94], [686.98], 'o', color=RED); a2.annotate('Mars: 779.94 → 687.0 d', (779.94, 686.98), (820, 1300), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.plot([583.92], [224.70], 'o', color=GREEN); a2.annotate('Venus: 583.92 → 224.7 d', (583.92, 224.70), (650, 450), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_ylim(0, 3000); a2.set_xlabel('synodic period S (days)'); a2.set_ylabel('sidereal period P (days)')
+    a2.set_title('Copernicus: periods follow from the Earth’s motion', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('WIT-2-retrograde')
+
+
+@fig('WIT-3-scale')
+def wit_scale():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    RE = 6378.137
+    names = ['Ptolemy\n1210 R⊕', 'Copernicus\n1142 R⊕', 'Cassini–Richer\n1672 (9.5″)', 'Encke 1835\n8.571″', 'Newcomb 1890\n8.79″', 'VT-2004\n(transit)']
+    vals = [1210 * RE, 1142 * RE, RE / np.radians(9.5 / 3600), RE / np.radians(8.571 / 3600), RE / np.radians(8.79 / 3600), 149608708.0]
+    cols = [GREY, ORANGE, BLUE, BLUE, BLUE, RED]
+    a1.bar(range(len(vals)), np.array(vals) / 1e6, color=cols, width=0.6)
+    a1.axhline(149.5978707, color=INK, ls='--', lw=1); a1.text(-0.3, 152, 'modern AU = 149.598 million km', fontsize=8)
+    a1.set_xticks(range(len(vals))); a1.set_xticklabels(names, fontsize=7)
+    a1.set_ylabel('Earth–Sun distance (million km)'); a1.set_title('the scale of the Copernican system', fontsize=10)
+    a2.errorbar([0], [149608708 / 1e6], yerr=[11835 / 1e6], fmt='o', color=RED, capsize=5, label='VT-2004: 149 608 708 ± 11 835 km')
+    a2.axhline(149.5978707, color=INK, ls='--', label='IAU 2012: 149 597 870.7 km')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(149.57, 149.63)
+    a2.set_ylabel('astronomical unit (million km)'); a2.set_title('1510 observers, 4550 contact timings', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('WIT-3-scale')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

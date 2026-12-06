@@ -35,14 +35,30 @@ theorem classical_lifetime :
     15.5e-9 < 1 / ((2 * Real.pi * c / 589e-9) ^ 2 * tau0) ∧ 1 / ((2 * Real.pi * c / 589e-9) ^ 2 * tau0) < 15.7e-9 := by
   have p1 := Real.pi_gt_d6; have p2 := Real.pi_lt_d6
   obtain ⟨t1, t2⟩ := tau0_value
-  have hc : c = 299792458 := rfl
-  have hpos : 0 < (2 * Real.pi * c / 589e-9) ^ 2 * tau0 := by
-    apply mul_pos; · positivity
-    · linarith
-  have key : (2 * Real.pi * c / 589e-9) ^ 2 * tau0 = Real.pi ^ 2 * (4 * c ^ 2 / 589e-9 ^ 2) * tau0 := by ring
-  rw [hc] at key
+  have key : (2 * Real.pi * c / 589e-9) ^ 2 * tau0 = Real.pi ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * tau0 := by
+    unfold c; ring
+  have hK : (0:ℝ) < 4 * 299792458 ^ 2 / 589e-9 ^ 2 := by norm_num
+  have ht : 0 < tau0 := by linarith
+  have hpos : 0 < Real.pi ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * tau0 := by positivity
+  rw [key]
+  have hpi2a : (3.141592:ℝ) ^ 2 < Real.pi ^ 2 := by nlinarith
+  have hpi2b : Real.pi ^ 2 < (3.141593:ℝ) ^ 2 := by nlinarith
   constructor
-  · rw [lt_div_iff₀ hpos, key]; nlinarith [mul_pos (mul_pos Real.pi_pos Real.pi_pos) (show (0:ℝ) < 4 * 299792458 ^ 2 / 589e-9 ^ 2 by norm_num)]
-  · rw [div_lt_iff₀ hpos, key]; nlinarith [mul_pos (mul_pos Real.pi_pos Real.pi_pos) (show (0:ℝ) < 4 * 299792458 ^ 2 / 589e-9 ^ 2 by norm_num)]
+  · rw [lt_div_iff₀ hpos]
+    have : Real.pi ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * tau0 < 3.141593 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * 6.267e-24 := by
+      have h1 : Real.pi ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) < 3.141593 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) := by
+        exact mul_lt_mul_of_pos_right hpi2b hK
+      calc _ < 3.141593 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * tau0 := mul_lt_mul_of_pos_right h1 ht
+        _ < _ := by apply mul_lt_mul_of_pos_left t2; positivity
+    have hn : (15.5e-9:ℝ) * (3.141593 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * 6.267e-24) < 1 := by norm_num
+    nlinarith
+  · rw [div_lt_iff₀ hpos]
+    have : 3.141592 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * 6.266e-24 < Real.pi ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * tau0 := by
+      have h1 : 3.141592 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) < Real.pi ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) := by
+        exact mul_lt_mul_of_pos_right hpi2a hK
+      calc _ < 3.141592 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * tau0 := by apply mul_lt_mul_of_pos_left t1; positivity
+        _ < _ := mul_lt_mul_of_pos_right h1 ht
+    have hn : 1 < (15.7e-9:ℝ) * (3.141592 ^ 2 * (4 * 299792458 ^ 2 / 589e-9 ^ 2) * 6.266e-24) := by norm_num
+    nlinarith
 
 end WikiPhysics.AbsorberTheory
