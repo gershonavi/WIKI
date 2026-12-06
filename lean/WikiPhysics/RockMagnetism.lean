@@ -27,8 +27,8 @@ theorem blocking_ratio : (25.2 : ℝ) < 1.35e4 * 7.77e-24 / (1.380649e-23 * 300)
 theorem thellier : (40 : ℝ) * (2.5 / 2.0) = 50 := by norm_num
 
 /-- Curie–Weiss: χ = C/(T - θ) diverges as T → θ⁺; e.g. doubling T - θ halves χ. -/
-theorem curie_weiss (C d : ℝ) (hd : d ≠ 0) : C / (2 * d) = (C / d) / 2 := by
-  field_simp
+theorem curie_weiss (C d : ℝ) : C / (2 * d) = (C / d) / 2 := by
+  rw [div_div, mul_comm d 2]
 
 /-- Measured moment of magnetite per formula unit at low temperature (in μ_B). -/
 axiom mu_fu : ℝ
