@@ -17822,6 +17822,51 @@ def prj_realistic():
     save('PRJ-2-realistic')
 
 
+
+@fig('PLS-1-pulses')
+def pls_pulses():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.7))
+    t = np.linspace(0, 50, 4000)
+    T = 12.5; w = 0.4
+    train = sum(np.exp(-((t - (k + 0.5) * T) / w) ** 2) for k in range(4))
+    a1.plot(t, train * 100, color=RED, lw=1.5, label='pulse train (peak, arb.)')
+    a1.axhline(100 * w * np.sqrt(np.pi) / T, color=BLUE, ls='--', label='average power')
+    a1.annotate('', (0.5 * T, 105), (1.5 * T, 105), arrowprops=dict(arrowstyle='<->', color=INK))
+    a1.text(T, 110, '1/f_rep = 12.5 ns', ha='center', fontsize=8)
+    a1.set_xlabel('time (ns, schematic)'); a1.set_ylabel('power (arb.)'); a1.set_ylim(0, 125)
+    a1.set_title('same average power, enormous peak power', fontsize=9); a1.legend(fontsize=7.5, loc='center right')
+    tt = np.linspace(-60, 60, 2000)
+    for dt, col in [(10, RED), (30, BLUE)]:
+        a2.plot(tt, np.exp(-4 * np.log(2) * tt ** 2 / dt ** 2), color=col, lw=2, label=f'Δt = {dt} fs → Δν = {441 / dt:.1f} THz')
+    a2.set_xlabel('time (fs)'); a2.set_ylabel('intensity'); a2.legend(fontsize=8)
+    a2.set_title('Fourier limit: Δν·Δt ≥ 0.441 (Gaussian)', fontsize=9)
+    f.tight_layout()
+    save('PLS-1-pulses')
+
+
+@fig('PLS-2-modelock')
+def pls_modelock():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.4, 3.7))
+    t = np.linspace(-1.5, 1.5, 3000)
+    N = 15
+    rng = np.random.default_rng(4)
+    for phases, col, lab in [(np.zeros(N), RED, 'locked phases'), (rng.uniform(0, 2 * np.pi, N), GREY, 'random phases')]:
+        E = sum(np.exp(1j * (2 * np.pi * n * t + phases[n])) for n in range(N))
+        a1.plot(t, np.abs(E) ** 2 / N, color=col, lw=1.2, label=lab)
+    a1.set_xlabel('time / round-trip time'); a1.set_ylabel('intensity / (N × one mode)')
+    a1.set_title(f'{N} modes: in phase they add to sharp pulses', fontsize=9); a1.legend(fontsize=8)
+    t2 = np.linspace(0, 1, 500)
+    gain = 1 - np.exp(-t2 / 0.25)
+    a2.plot(t2 * 200, gain, color=BLUE, lw=2, label='stored inversion (Q low)')
+    tq = np.linspace(0, 0.15, 300)
+    a2.plot(200 + tq * 200, np.exp(-((tq - 0.04) / 0.012) ** 2) * 1.0, color=RED, lw=2, label='Q-switched pulse')
+    a2.axvline(200, color=GREY, ls=':'); a2.text(202, 0.5, 'switch\nopened', fontsize=8)
+    a2.set_xlabel('time (µs, schematic)'); a2.set_yticks([])
+    a2.set_title('Q-switching: store energy, then dump it in nanoseconds', fontsize=9); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('PLS-2-modelock')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -283,7 +283,7 @@
 - [x] Principle of maximum entropy
 - [x] Probability amplitude
 - [x] Projectile
-- [ ] Pulsed laser
+- [x] Pulsed laser
 - [ ] QCD matter
 - [ ] QCD vacuum
 - [ ] Quantum contextuality
