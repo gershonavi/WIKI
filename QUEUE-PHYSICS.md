@@ -367,7 +367,7 @@
 - [ ] Thermal equilibrium
 - [x] Thermal fluctuations
 - [x] Thermal mass
-- [ ] Thermodynamic cycle
+- [x] Thermodynamic cycle
 - [ ] Thermodynamic equations
 - [ ] Thermodynamic state
 - [ ] Thermodynamic system

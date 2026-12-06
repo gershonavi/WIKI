@@ -22604,6 +22604,211 @@ def teq_planet():
     save('TEQ-3-planet')
 
 
+@fig('TDC-1-otto')
+def tdc_otto():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    g, r, cv, R_air = 1.4, 8.0, 718.0, 287.0
+    T1, p1, T3 = 300.0, 100e3, 1800.0
+    v1 = R_air * T1 / p1; v2 = v1 / r
+    T2 = T1 * r ** (g - 1); T4 = T3 / r ** (g - 1)
+    v = np.linspace(v2, v1, 200)
+    pc = p1 * (v1 / v) ** g
+    pe = (R_air * T3 / v2) * (v2 / v) ** g
+    a1.fill_between(v, pc / 1e3, pe / 1e3, color=BLUE, alpha=0.15)
+    a1.plot(v, pc / 1e3, color=BLUE, lw=2); a1.plot(v, pe / 1e3, color=RED, lw=2)
+    a1.plot([v2, v2], [p1 * r ** g / 1e3, R_air * T3 / v2 / 1e3], color=ORANGE, lw=2)
+    a1.plot([v1, v1], [p1 / 1e3, R_air * T4 / v1 / 1e3], color=GREEN, lw=2)
+    for (x, y, s) in [(v1, p1, '1'), (v2, p1 * r ** g, '2'), (v2, R_air * T3 / v2, '3'), (v1, R_air * T4 / v1, '4')]:
+        a1.annotate(s, (x, y / 1e3), (6, 4), textcoords='offset points', fontsize=10)
+    a1.set_yscale('log'); a1.set_xlabel('specific volume v (m³/kg)'); a1.set_ylabel('p (kPa)')
+    a1.text(0.45, 400, 'net work = area\n450 kJ/kg', fontsize=9, color=BLUE)
+    a1.set_title('air-standard Otto cycle, r = 8, T₁ = 300 K, T₃ = 1800 K', fontsize=9)
+    cp = cv + R_air
+    s = lambda T, vv: cv * np.log(T / T1) + R_air * np.log(vv / v1)
+    TT = np.linspace(T2, T3, 100); a2.plot(s(TT, v2), TT, color=ORANGE, lw=2)
+    TT = np.linspace(T1, T4, 100); a2.plot(s(TT, v1), TT, color=GREEN, lw=2)
+    a2.plot([s(T1, v1), s(T2, v2)], [T1, T2], color=BLUE, lw=2); a2.plot([s(T3, v2), s(T4, v1)], [T3, T4], color=RED, lw=2)
+    sl, sh = s(T1, v1), s(T3, v2)
+    a2.plot([sl, sh, sh, sl, sl], [T1, T1, T3, T3, T1], color=GREY, ls='--', lw=1)
+    a2.text(sl + 20, T3 + 40, 'Carnot between 300 K and 1800 K: 83 %', fontsize=8, color=GREY)
+    a2.text(sl + 250, 1000, 'Otto: 56.5 %', fontsize=9, color=INK)
+    a2.set_ylim(200, 2000); a2.set_xlabel('s − s₁ (J/kg·K)'); a2.set_ylabel('T (K)')
+    a2.set_title('T–s diagram: heat enters along a rising isochore', fontsize=9)
+    f.tight_layout()
+    save('TDC-1-otto')
+
+
+@fig('TDC-2-efficiency')
+def tdc_eff():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    r = np.linspace(1, 25, 300); g = 1.4
+    a1.plot(r, 1 - r ** (1 - g), color=BLUE, lw=2, label='Otto, γ = 1.4')
+    rc = 2.0
+    a1.plot(r[r > 2], 1 - (rc ** g - 1) / (g * (rc - 1) * r[r > 2] ** (g - 1)), color=RED, lw=2, label='Diesel, cut-off ratio 2')
+    a1.plot([8, 10, 18], [1 - 8 ** -0.4, 1 - 10 ** -0.4, 1 - (rc ** g - 1) / (g * (rc - 1) * 18 ** 0.4)], 'o', color=INK)
+    a1.set_xlabel('compression ratio r'); a1.set_ylabel('ideal efficiency'); a1.legend(fontsize=8); a1.set_ylim(0, 0.8)
+    a1.set_title('air-standard cycles', fontsize=9)
+    x = np.linspace(1, 21.5 / 6.6, 200)
+    a2.plot(x, 1 - 1 / x, color=BLUE, lw=2, label='quantum Otto: 1 − ν₁/ν₂')
+    a2.annotate('beyond ν₂/ν₁ = T₂/T₁ = 3.26\nit is no longer an engine', (3.26, 0.693), (2.0, 0.55), fontsize=8, arrowprops=dict(arrowstyle='->', color=GREY))
+    a2.set_xlim(1, 3.5)
+    a2.axhline(1 - 6.6 / 21.5, color=GREY, ls='--', lw=1.2, label='Carnot (spin temperatures 6.6, 21.5 peV)')
+    a2.errorbar([1.8], [0.42], yerr=[0.06], fmt='o', color=RED, capsize=4, label='Peterson et al. 2019: 0.42 ± 0.06')
+    a2.set_xlabel('gap ratio ν₂/ν₁'); a2.set_ylabel('efficiency'); a2.legend(fontsize=7, loc='lower right'); a2.set_ylim(0, 0.8)
+    a2.set_title('single nuclear spin (¹³C) as the working medium', fontsize=9)
+    f.tight_layout()
+    save('TDC-2-efficiency')
+
+
+# ===================================================================== Thermodynamic equations (משוואות תרמודינמיות)
+@fig('TDE-1-legendre')
+def tde_legendre():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    # thermodynamic square (Born diagram)
+    a2.set_aspect('equal'); a2.axis('off')
+    a2.add_patch(Rectangle((0, 0), 2, 2, fill=False, ec=INK, lw=1.5))
+    for (x, y, s) in [(1, 2.12, 'A'), (2.15, 1, 'G'), (1, -0.18, 'H'), (-0.15, 1, 'U')]:
+        a2.text(x, y, s, ha='center', va='center', fontsize=15, color=BLUE)
+    for (x, y, s) in [(-0.15, 2.12, 'V'), (2.15, 2.12, 'T'), (2.15, -0.18, 'p'), (-0.15, -0.18, 'S')]:
+        a2.text(x, y, s, ha='center', va='center', fontsize=15, color=RED)
+    arrow(a2, (0.1, 0.1), (1.9, 1.9), c=GREY, lw=1.2); arrow(a2, (0.1, 1.9), (1.9, 0.1), c=GREY, lw=1.2)
+    a2.text(1, -0.6, '"Valid Facts and Theoretical Understanding\nGenerate Solutions to Hard Problems"', ha='center', fontsize=8, color=GREY)
+    a2.text(1, 2.55, 'dG = −S dT + V dp  (read G: neighbours T, p;\ncoefficients from the diagonal corners)', ha='center', fontsize=8)
+    a2.set_xlim(-0.8, 2.8); a2.set_ylim(-1.0, 2.9)
+    a2.set_title('thermodynamic square (mnemonic)', fontsize=10)
+    # Legendre transform: U(S) convex, tangent with slope T, intercept A = U − TS
+    S = np.linspace(0.2, 3, 200)
+    U = 0.3 * np.exp(0.9 * S)
+    a1.plot(S, U, color=BLUE, lw=2, label='U(S) at fixed V')
+    S0 = 2.0; U0 = 0.3 * np.exp(1.8); T0 = 0.27 * np.exp(1.8)
+    Sl = np.linspace(0, 3, 10)
+    a1.plot(Sl, U0 + T0 * (Sl - S0), color=RED, lw=1.5, ls='--', label='tangent, slope T = ∂U/∂S')
+    a1.plot([S0], [U0], 'o', color=RED)
+    a1.plot([0], [U0 - T0 * S0], 's', color=GREEN, ms=8, label='intercept: A = U − TS')
+    a1.axvline(0, color=GREY, lw=0.8); a1.axhline(0, color=GREY, lw=0.8)
+    a1.set_xlabel('entropy S'); a1.set_ylabel('energy')
+    a1.legend(fontsize=8, loc='upper left'); a1.set_xlim(-0.2, 3); a1.set_ylim(-2.5, 5)
+    a1.set_title('Legendre transform: the tangent line family encodes U(S)', fontsize=10)
+    f.tight_layout()
+    save('TDE-1-legendre')
+
+
+@fig('TDE-2-water')
+def tde_water():
+    from iapws import IAPWS95
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    T = np.linspace(274, 368, 60)
+    a, dc = [], []
+    for t in T:
+        w = IAPWS95(T=t, P=0.101325)
+        a.append(w.alfav * 1e4); dc.append(t * (1 / w.rho) * w.alfav ** 2 / (w.kappa * 1e-6))
+    a1.plot(T - 273.15, a, color=BLUE, lw=2, label='thermal expansion α (10⁻⁴ /K)')
+    ax2 = a1.twinx(); ax2.plot(T - 273.15, dc, color=RED, lw=2); ax2.set_ylabel('c_p − c_v = Tvα²/β_T (J/kg·K)', color=RED)
+    a1.set_ylim(-1, 7.5); ax2.set_ylim(-60, 450)
+    a1.axhline(0, color=GREY, lw=0.8); a1.axvline(3.98, color=GREY, ls=':'); a1.text(5, 5.5, '4 °C: α = 0, c_p = c_v', fontsize=8)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('α (10⁻⁴ /K)', color=BLUE)
+    a1.set_title('liquid water at 1 atm (IAPWS-95)', fontsize=10)
+    Ts = np.linspace(330, 400, 80)
+    ps = [IAPWS95(T=t, x=0).P * 1000 for t in Ts]
+    a2.plot(Ts - 273.15, ps, color=BLUE, lw=2, label='saturation pressure')
+    Tb = 373.124
+    a2.plot(Ts - 273.15, 101.325 + 3.6166 * (Ts - Tb), color=RED, ls='--', lw=1.5, label='Clapeyron slope L/(TΔv) = 3.617 kPa/K')
+    a2.plot([Tb - 273.15], [101.325], 'o', color=RED)
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('pressure (kPa)')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('boiling curve of water', fontsize=10)
+    f.tight_layout()
+    save('TDE-2-water')
+
+
+@fig('TDE-3-sound')
+def tde_sound():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1.4, 1]})
+    R_ = 8.314462618
+    T = np.linspace(200, 400, 100)
+    for g, M, col, lab in [(5 / 3, 0.039948, GREEN, 'argon, γ = 5/3'), (1.4, 0.0289647, BLUE, 'air, γ = 7/5'), (1.0, 0.0289647, GREY, 'air, isothermal (Newton), γ = 1')]:
+        a1.plot(T - 273.15, np.sqrt(g * R_ * T / M), color=col, lw=2, ls='-' if g > 1 else '--', label=lab)
+    a1.plot([0], [331.29], 'o', color=RED, label='air at 0 °C, measured 1986: 331.29 m/s')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('speed of sound c = √(γRT/M) (m/s)')
+    a1.legend(fontsize=8); a1.set_title('c² = (∂p/∂ρ)_S = γ (∂p/∂ρ)_T', fontsize=10)
+    a2.errorbar([0], [8.314471], yerr=[0.000014], fmt='o', color=INK, capsize=5, label='acoustic, argon (1988)')
+    a2.axhline(8.314462618, color=GREEN, lw=2, label='SI exact: N_A·k = 8.314462618')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(8.31443, 8.31450)
+    a2.ticklabel_format(axis='y', useOffset=False)
+    a2.set_ylabel('R (J/mol·K)'); a2.legend(fontsize=8, loc='lower center')
+    a2.set_title('gas constant from sound speed', fontsize=10)
+    f.tight_layout()
+    save('TDE-3-sound')
+
+
+# ===================================================================== Thermodynamic state (מצב תרמודינמי)
+@fig('TST-1-paths')
+def tst_paths():
+    f, ax = plt.subplots(figsize=(7.5, 4.6))
+    R_ = 8.314462618
+    V1 = R_ * 300 / 101325; V2 = 2 * V1
+    V = np.linspace(V1, V2, 100)
+    pA, pB = R_ * 300 / V1, R_ * 600 / V2
+    # path 1: isochoric heating at V1 to 600 K, then isothermal at 600 K
+    ax.plot([V1 * 1e3, V1 * 1e3], [pA / 1e3, R_ * 600 / V1 / 1e3], color=RED, lw=2)
+    ax.plot(V * 1e3, R_ * 600 / V / 1e3, color=RED, lw=2, label='path 1: heat at constant V, then expand at 600 K: W = 3458 J, Q = 7199 J')
+    ax.fill_between(V * 1e3, 0, R_ * 600 / V / 1e3, color=RED, alpha=0.08)
+    # path 2: isothermal at 300 K, then isochoric heating
+    ax.plot(V * 1e3, R_ * 300 / V / 1e3, color=BLUE, lw=2, label='path 2: expand at 300 K, then heat at constant V: W = 1729 J, Q = 5470 J')
+    ax.plot([V2 * 1e3, V2 * 1e3], [R_ * 300 / V2 / 1e3, pB / 1e3], color=BLUE, lw=2)
+    ax.fill_between(V * 1e3, 0, R_ * 300 / V / 1e3, color=BLUE, alpha=0.12)
+    ax.plot([V1 * 1e3], [pA / 1e3], 'o', color=INK, ms=8); ax.text(V1 * 1e3 + 0.4, pA / 1e3 - 14, 'A: 300 K', fontsize=9)
+    ax.plot([V2 * 1e3], [pB / 1e3], 'o', color=INK, ms=8); ax.text(V2 * 1e3 + 0.4, pB / 1e3 + 4, 'B: 600 K', fontsize=9)
+    ax.text(30, 165, 'both paths: ΔU = 3742 J, ΔS = 14.41 J/K\n(state functions); Q and W differ', fontsize=9)
+    ax.set_xlabel('volume (L)'); ax.set_ylabel('pressure (kPa)'); ax.set_ylim(0, 230)
+    ax.legend(fontsize=7.5, loc='upper right')
+    ax.set_title('1 mol of monatomic ideal gas: same end states, different paths', fontsize=10)
+    f.tight_layout()
+    save('TST-1-paths')
+
+
+@fig('TST-2-phase')
+def tst_phase():
+    from iapws._iapws import _Melting_Pressure, _Sublimation_Pressure
+    from iapws import IAPWS97
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    Ts = np.linspace(200, 273.16, 100); a1.semilogy(Ts - 273.15, [_Sublimation_Pressure(t) * 1e6 for t in Ts], color=BLUE, lw=2, label='solid–vapour (P = 2: F = 1)')
+    Tv = np.linspace(273.16, 647.0, 200); a1.semilogy(Tv - 273.15, [IAPWS97(T=t, x=0).P * 1e6 for t in Tv], color=RED, lw=2, label='liquid–vapour')
+    Tm = np.linspace(252, 273.16, 60); a1.semilogy(Tm - 273.15, [_Melting_Pressure(t, 'Ih') * 1e6 for t in Tm], color=GREEN, lw=2, label='solid–liquid')
+    a1.plot([0.01], [611.657], 'o', color=INK); a1.text(5, 250, 'triple point\n(P = 3: F = 0)', fontsize=8)
+    a1.plot([373.946], [22.064e6], 's', color=INK); a1.text(250, 4e7, 'critical point', fontsize=8)
+    a1.text(-60, 1e7, 'ice', fontsize=10); a1.text(150, 1e7, 'liquid', fontsize=10); a1.text(200, 3e2, 'vapour (P = 1: F = 2)', fontsize=10)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('pressure (Pa)'); a1.set_ylim(1, 3e8); a1.set_xlim(-75, 420)
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('water: Gibbs phase rule F = C − P + 2', fontsize=10)
+    R_ = 8.314462618; a, b = 0.3640, 4.267e-5
+    Vm = np.linspace(6e-5, 6e-4, 600)
+    for T, col in [(280, BLUE), (304.0, INK), (330, RED)]:
+        a2.plot(Vm * 1e3, (R_ * T / (Vm - b) - a / Vm ** 2) / 1e5, color=col, lw=2, label='van der Waals, %g K' % T)
+    a2.plot(Vm * 1e3, R_ * 304.0 / Vm / 1e5, color=GREY, ls=':', label='ideal gas, 304 K')
+    a2.plot([3 * b * 1e3], [a / (27 * b * b) / 1e5], 'o', color=INK)
+    a2.set_ylim(0, 160); a2.set_xlim(0.06, 0.6)
+    a2.set_xlabel('molar volume (L/mol)'); a2.set_ylabel('pressure (bar)')
+    a2.legend(fontsize=7.5); a2.set_title('CO₂ equation of state: T_c = 304 K, p_c = 74 bar', fontsize=10)
+    f.tight_layout()
+    save('TST-2-phase')
+
+
+@fig('TST-3-boltzmann')
+def tst_boltzmann():
+    f, ax = plt.subplots(figsize=(7.5, 3.8))
+    data = [('acoustic gas, LNE-17', 1.38064880, 0.60e-6, BLUE), ('dielectric gas, PTB-17', 1.3806482, 1.9e-6, GREEN),
+            ('Johnson noise, NIM-17', 1.3806497, 2.7e-6, ORANGE), ('Johnson noise, NIST-17', 1.3806429, 5.0e-6, ORANGE)]
+    for i, (lab, v, u, col) in enumerate(data):
+        ax.errorbar([v * 1e6 - 1380000], [i], xerr=[v * u * 1e6], fmt='o', color=col, capsize=4)
+        ax.text(1.380636e6 - 1380000, i + 0.18, lab, fontsize=8)
+    ax.axvline(1.380649e6 - 1380000, color=INK, lw=1.5); ax.text(649.2, 3.6, 'SI value k = 1.380649', fontsize=8)
+    ax.axvline(1.380649e6 * 273.16 / 273.15 - 1380000, color=RED, ls='--'); ax.text(700.5, 3.6, 'TPW taken as 273.15 K', fontsize=8, color=RED, ha='right')
+    ax.set_yticks([]); ax.set_ylim(-0.6, 4.0)
+    ax.set_xlabel('k − 1.38 × 10⁻²³  (units of 10⁻²⁹ J/K)')
+    ax.set_title('one temperature, three kinds of system: Boltzmann constant at the water triple point', fontsize=9.5)
+    f.tight_layout()
+    save('TST-3-boltzmann')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
