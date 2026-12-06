@@ -17490,6 +17490,72 @@ def pol_energy():
     save('POL-3-energy')
 
 
+
+@fig('PLY-1-walks')
+def ply_walks():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 4.2))
+    rng = np.random.default_rng(7)
+    N = 400
+    steps = rng.integers(0, 4, N); dirs = np.array([[1, 0], [-1, 0], [0, 1], [0, -1]])
+    xy = np.vstack([[0, 0], np.cumsum(dirs[steps], axis=0)])
+    a1.plot(xy[:, 0], xy[:, 1], color=BLUE, lw=0.9)
+    a1.plot(*xy[0], 'o', color=GREEN); a1.plot(*xy[-1], 'o', color=RED)
+    a1.annotate('', xy[-1], xy[0], arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a1.set_aspect('equal'); a1.set_title(f'ideal chain (random walk), N = {N}\n√N = 20 steps expected end-to-end', fontsize=9)
+
+    def saw(N, tries=5000):
+        for _ in range(tries):
+            pos = [(0, 0)]; occ = {(0, 0)}
+            ok = True
+            for _ in range(N):
+                x, y = pos[-1]
+                nb = [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
+                nb = [q for q in nb if q not in occ]
+                if not nb:
+                    ok = False; break
+                q = nb[rng.integers(len(nb))]
+                pos.append(q); occ.add(q)
+            if ok:
+                return np.array(pos)
+        return np.array(pos)
+    sw = saw(150)
+    a2.plot(sw[:, 0], sw[:, 1], color=ORANGE, lw=1.2)
+    a2.plot(*sw[0], 'o', color=GREEN); a2.plot(*sw[-1], 'o', color=RED)
+    a2.set_aspect('equal'); a2.set_title('self-avoiding walk, N = 150: no site visited twice\n(swollen: R ∝ N^ν, ν = 3/4 in 2D, ≈0.588 in 3D)', fontsize=9)
+    f.tight_layout()
+    save('PLY-1-walks')
+
+
+@fig('PLY-2-scaling')
+def ply_scaling():
+    f, ax = plt.subplots(figsize=(6.8, 4.2))
+    N = np.logspace(1, 6, 100)
+    for nu, col, lab in [(1, GREY, 'rigid rod, ν = 1'), (0.588, RED, 'good solvent, ν ≈ 3/5 (Flory) / 0.588'),
+                         (0.5, BLUE, 'θ solvent / ideal, ν = 1/2'), (1 / 3, GREEN, 'poor solvent (globule), ν = 1/3')]:
+        ax.loglog(N, N ** nu, color=col, lw=2, label=lab)
+    ax.set_xlabel('number of segments N'); ax.set_ylabel('size R / b')
+    ax.set_title('the size of a polymer coil depends on the solvent', fontsize=9); ax.legend(fontsize=8)
+    f.tight_layout()
+    save('PLY-2-scaling')
+
+
+@fig('PLY-3-spring')
+def ply_spring():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.0, 3.8))
+    R = np.linspace(0, 3, 300)
+    P = 4 * np.pi * R ** 2 * (3 / (2 * np.pi)) ** 1.5 * np.exp(-1.5 * R ** 2)
+    a1.plot(R, P, color=BLUE, lw=2)
+    a1.axvline(1, color=RED, ls=':'); a1.text(1.05, 0.9, '√⟨R²⟩ = b√N', fontsize=8, color=RED)
+    a1.set_xlabel('end-to-end distance R / (b√N)'); a1.set_ylabel('probability density')
+    a1.set_title('Gaussian chain: distribution of |R|', fontsize=9)
+    a2.plot(R, 1.5 * R ** 2, color=RED, lw=2, label='ΔF / kT = 3R²/(2Nb²)')
+    a2.plot(R, -np.log(np.maximum(np.exp(-1.5 * R ** 2), 1e-300)), color=INK, ls=':', lw=1, label='−ln P(R) (same curve)')
+    a2.set_xlabel('R / (b√N)'); a2.set_ylabel('free energy / kT'); a2.legend(fontsize=8)
+    a2.set_title('entropic spring: K = 3kT/(Nb²)', fontsize=9)
+    f.tight_layout()
+    save('PLY-3-spring')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

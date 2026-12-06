@@ -277,7 +277,7 @@
 - [x] Point particle
 - [x] Point source
 - [x] Polaron
-- [ ] Polymer physics
+- [x] Polymer physics
 - [ ] Polymer science
 - [ ] Position and momentum spaces
 - [ ] Principle of maximum entropy
