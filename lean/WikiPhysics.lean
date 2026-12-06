@@ -196,6 +196,7 @@ import WikiPhysics.SingularityTheorems
 import WikiPhysics.PerfectGas
 import WikiPhysics.PhaseMatter
 import WikiPhysics.PhasesOfIce
+import WikiPhysics.PhotonGas
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
