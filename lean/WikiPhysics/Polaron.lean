@@ -10,9 +10,9 @@ import WikiPhysics.Basic
   and the prefactors combine to exactly −αħω. The algebraic identity
   (ħω)²·(2α/π)·(1/ω)·(π/(2ħ)) = αħω is proved here.
   Mass: 1 + α/6 + 0.0236α²: GaAs (α = 0.068) between 1.011 and 1.012; AgBr (α = 1.53) between 1.31 and 1.32.
-* **Strong coupling** (Landau–Pekar): E ≈ −0.108513 α² ħω. Below the weak-coupling −α − 0.0159α²
-  only when α is large: at α = 10 the strong-coupling energy is lower (−10.85 vs −11.59 is *not* lower;
-  the perturbative series has broken down) — we record both numbers.
+* **Strong coupling** (Landau–Pekar): E ≈ −0.108513 α² ħω. At α = 10 the truncated weak-coupling
+  series gives −11.59 ħω and Landau–Pekar −10.85 ħω; neither is exact there (Feynman's variational
+  method interpolates). Both numbers are recorded.
 * **Lyddane–Sachs–Teller** (the polar coupling 1/ε∞ − 1/εₛ ≠ 0 is the LO–TO splitting):
   ω_LO²/ω_TO² = εₛ/ε∞. GaAs Raman: 291.9 and 268.6 cm⁻¹ → ratio² between 1.180 and 1.182.
   Measured dielectric ratio εₛ/ε∞ = 1.184 ± 0.02 (spread of literature values, our estimate):
@@ -26,12 +26,13 @@ theorem gaas_alpha_sq : (0.0050 : ℝ) < (1 / 10.9 - 1 / 12.9) ^ 2 * (13.6057 * 
 
 theorem weak_coupling_energy (ℏ ω α : ℝ) (hh : ℏ ≠ 0) (hw : ω ≠ 0) (hp : Real.pi ≠ 0) :
     (ℏ * ω) ^ 2 * (2 * α / Real.pi) * (1 / ω) * (Real.pi / (2 * ℏ)) = α * ℏ * ω := by
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem q_integral_prefactors (ℏ m ω : ℝ) (hh : 0 < ℏ) (hm : 0 < m) (hw : 0 < ω) :
     Real.sqrt (ℏ / (2 * m * ω)) * Real.sqrt (2 * m / (ℏ * ω)) = 1 / ω := by
   rw [← Real.sqrt_mul (by positivity)]
-  have : ℏ / (2 * m * ω) * (2 * m / (ℏ * ω)) = (1 / ω) ^ 2 := by field_simp; ring
+  have : ℏ / (2 * m * ω) * (2 * m / (ℏ * ω)) = (1 / ω) ^ 2 := by
+    first | (field_simp; ring) | field_simp
   rw [this, Real.sqrt_sq (by positivity)]
 
 theorem mass_gaas : (1.011 : ℝ) < 1 + 0.068 / 6 + 0.0236 * 0.068 ^ 2 ∧ 1 + 0.068 / 6 + 0.0236 * (0.068 : ℝ) ^ 2 < 1.012 := by
