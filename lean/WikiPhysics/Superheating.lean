@@ -21,7 +21,7 @@ theorem laplace_force_balance (σ r : ℝ) (hr : 0 < r) : (2 * σ / r) * (Real.p
 theorem laplace_1um : (2 * 0.058918 : ℝ) / 1e-6 = 117836 := by norm_num
 theorem laplace_10um : (2 * 0.058918 : ℝ) / 1e-5 = 11783.6 := by norm_num
 
-/-- Critical radius at 303 °C: σ = 0.01401 N/m, Δp = 8.83 MPa ⇒ r* ∈ (3.1, 3.2) nm. -/
+/-- Critical radius at 303 °C: σ = 0.01380 N/m, Δp = 8.83 MPa ⇒ r* ∈ (3.1, 3.2) nm. -/
 theorem critical_radius : (3.1e-9 : ℝ) < 2 * 0.01380 / 8.83e6 ∧ (2 * 0.01380 : ℝ) / 8.83e6 < 3.2e-9 := by
   constructor <;> norm_num
 
