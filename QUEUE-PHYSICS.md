@@ -369,8 +369,8 @@
 - [x] Thermal mass
 - [x] Thermodynamic cycle
 - [x] Thermodynamic equations
-- [ ] Thermodynamic state
-- [ ] Thermodynamic system
+- [x] Thermodynamic state
+- [x] Thermodynamic system
 - [ ] Thomson scattering
 - [ ] Thorium-based nuclear power
 - [ ] Time derivative
