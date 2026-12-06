@@ -19400,6 +19400,64 @@ def rsp_distortion():
     save('RSP-2-distortion')
 
 
+@fig('RYD-1-levels')
+def ryd_levels():
+    f, ax = plt.subplots(figsize=(9.6, 4.6))
+    Ry = 13.598
+    for n in range(1, 8):
+        E = -Ry / n ** 2
+        ax.plot([0, 10], [E, E], color=INK, lw=1)
+        if n <= 4:
+            ax.text(10.15, E, 'n = %d   %.2f eV' % (n, E), va='center', fontsize=7)
+    ax.plot([0, 10], [0, 0], color=GREY, ls='--', lw=1)
+    ax.text(10.15, 0.35, 'n → ∞ (ionization)', fontsize=7, color=GREY)
+    RH = 10967758.34
+    def lam(n1, n2):
+        return 1e9 / (RH * (1 / n1 ** 2 - 1 / n2 ** 2))
+    series = [(1, [2, 3, 4], 0.5, BLUE, 'Lyman (UV)'), (2, [3, 4, 5, 6], 3.9, RED, 'Balmer (visible)'), (3, [4, 5, 6], 7.4, GREEN, 'Paschen (IR)')]
+    for n1, ups, x0, col, name in series:
+        for i, n2 in enumerate(ups):
+            x = x0 + 0.8 * i
+            ax.add_patch(FancyArrowPatch((x, -Ry / n2 ** 2), (x, -Ry / n1 ** 2), arrowstyle='-|>', mutation_scale=9, color=col, lw=1.3))
+            ax.text(x - 0.08, -Ry / n1 ** 2 - 0.15, '%.0f' % lam(n1, n2), fontsize=6.5, color=col, ha='right', va='top')
+        ax.text(x0, -Ry / n1 ** 2 - 1.0, name, fontsize=8, color=col)
+    ax.set_xlim(-0.3, 12.6); ax.set_ylim(-15, 1.2)
+    ax.set_xticks([]); ax.set_ylabel('energy (eV)')
+    ax.set_title('hydrogen: E_n = −hcR_H / n²; arrows labelled with vacuum wavelength in nm', fontsize=9)
+    for sp in ['top', 'right', 'bottom']:
+        ax.spines[sp].set_visible(False)
+    f.tight_layout()
+    save('RYD-1-levels')
+
+
+@fig('RYD-2-reduced')
+def ryd_reduced():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    M = np.logspace(-0.3, 5, 300)
+    a1.plot(M, 1 / (1 + 1 / M), color=BLUE, lw=2)
+    pts = [('positronium', 1.0), ('muonium', 206.77), ('H', 1836.15), ('D', 3670.48), ('T', 5496.92)]
+    for name, m in pts:
+        y = 1 / (1 + 1 / m)
+        a1.plot(m, y, 'o', color=RED, ms=5)
+        a1.text(m * 1.15, y - 0.045 if name != 'positronium' else y + 0.02, name, fontsize=7.5)
+    a1.set_xscale('log'); a1.set_xlabel('nuclear mass M / m_e'); a1.set_ylabel('R_M / R∞ = 1/(1 + m_e/M)')
+    a1.set_title('reduced-mass correction', fontsize=9)
+    a1.axhline(1, color=GREY, ls=':', lw=1)
+    labels = ['Bohr\n(reduced mass)', '+ Dirac\nfine structure', '+ Lamb\nshift', 'measured']
+    vals = [-22.990, -22.990 + 30.094, -22.990 + 30.094 - 7.127, 0]
+    cols = [GREY, ORANGE, GREEN, BLUE]
+    a2.bar(range(4), vals, color=cols)
+    for i, v in enumerate(vals):
+        a2.text(i, v + (0.8 if v >= 0 else -2.2), '%+.2f' % v, ha='center', fontsize=8)
+    a2.axhline(0, color=INK, lw=0.8)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=7.5)
+    a2.set_ylabel('prediction − measurement (GHz)')
+    a2.set_title('hydrogen 1S–2S: 2 466 061.413 GHz', fontsize=9)
+    a2.set_ylim(-27, 10)
+    f.tight_layout()
+    save('RYD-2-reduced')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
