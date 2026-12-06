@@ -23601,6 +23601,133 @@ def tmm_his():
     save('TMM-3-his')
 
 
+@fig('UTR-1-rabi')
+def utr_rabi():
+    from scipy.linalg import expm
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    w, Om = 2 * np.pi * 20.0, 2 * np.pi * 1.0
+    t = np.linspace(0, 1.0, 2000); dt = t[1] - t[0]
+    for wd, col, lab in [(w, BLUE, 'resonant, ω_d = ω'), (w + 2 * np.pi * 3.0, RED, 'detuned by 3Ω')]:
+        psi = np.array([1, 0], complex); P = []
+        for tt in t:
+            H = np.array([[0, Om / 2 * np.exp(1j * wd * tt) + Om / 2 * np.exp(-1j * wd * tt)],
+                          [Om / 2 * np.exp(-1j * wd * tt) + Om / 2 * np.exp(1j * wd * tt), w]])
+            P.append(abs(psi[1]) ** 2)
+            psi = expm(-1j * H * dt) @ psi
+        a1.plot(t, P, color=col, lw=1.2, label=lab + ' (exact, lab frame)')
+        D = wd - w
+        Pr = Om ** 2 / (Om ** 2 + D ** 2) * np.sin(np.sqrt(Om ** 2 + D ** 2) * t / 2) ** 2
+        a1.plot(t, Pr, color=col, lw=2, ls='--', alpha=0.7, label=lab + ' (rotating frame + RWA)')
+    a1.set_xlabel('time (units of 2π/Ω)'); a1.set_ylabel('excited-state population')
+    a1.legend(fontsize=7, loc='upper right'); a1.set_ylim(0, 1.25)
+    a1.set_title('Rabi oscillation: lab-frame numerics vs rotating-frame formula', fontsize=9)
+    D = np.linspace(-5, 5, 400)
+    a2.plot(D, 1 / (1 + D ** 2), color=BLUE, lw=2)
+    a2.set_xlabel('detuning Δ / Ω'); a2.set_ylabel('maximum excitation Ω²/(Ω² + Δ²)')
+    a2.set_title('off-resonant drive averages out (Lorentzian)', fontsize=9)
+    f.tight_layout()
+    save('UTR-1-rabi')
+
+
+@fig('UTR-2-spinor')
+def utr_spinor():
+    f, ax = plt.subplots(figsize=(7, 3.8))
+    th = np.linspace(0, 1440, 600)
+    ax.plot(th, 1 + np.cos(np.radians(th) / 2), color=BLUE, lw=2, label='spinor, U = e^{−iθσ_z/2}: period 720°')
+    ax.plot(th, 1 + np.cos(np.radians(th)), color=GREY, lw=1.5, ls='--', label='vector (classical): period 360°')
+    ax.axvspan(716.8 - 3.8, 716.8 + 3.8, color=RED, alpha=0.3)
+    ax.text(770, 1.45, 'Rauch et al. 1978:\n716.8 ± 3.8°', fontsize=8, color=RED)
+    ax.set_xlabel('precession angle in one arm θ (degrees)'); ax.set_ylabel('interferometer intensity (arb.)')
+    ax.set_xticks([0, 360, 720, 1080, 1440]); ax.legend(fontsize=8, loc='lower right')
+    ax.set_title('neutron interferometer: a 360° rotation flips the sign of the wave function', fontsize=9)
+    f.tight_layout()
+    save('UTR-2-spinor')
+
+# ===================================================================== Type Ia supernova (סופרנובה מסוג Ia)
+@fig('SN1-1-lightcurve')
+def sn1_lc():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Ms = 1.98892e33
+    tNi, tCo = 6.075 / np.log(2), 77.236 / np.log(2)
+    eNi, eCo = 3.9e10, 6.78e9
+    t = np.linspace(0.5, 400, 800)
+    M = 0.6 * Ms
+    LNi = M * eNi * np.exp(-t / tNi) / 1e7
+    LCo = M * eCo * (np.exp(-t / tCo) - np.exp(-t / tNi)) / 1e7
+    a1.semilogy(t, LNi + LCo, color=INK, lw=2, label='total radioactive power')
+    a1.semilogy(t, LNi, color=BLUE, ls='--', label='⁵⁶Ni → ⁵⁶Co (t½ = 6.1 d)')
+    a1.semilogy(t, LCo, color=RED, ls='--', label='⁵⁶Co → ⁵⁶Fe (t½ = 77.2 d)')
+    a1.plot([19], [1.122e36], 'o', color=ORANGE)
+    a1.annotate('Arnett: L(19 d) = 1.12×10³⁶ W\n= 2.9×10⁹ L☉ for 0.6 M☉ of ⁵⁶Ni', (19, 1.122e36), (90, 2.5e36), fontsize=8,
+                arrowprops=dict(arrowstyle='->'))
+    a1.set_ylim(1e34, 3e37); a1.set_xlabel('days after explosion'); a1.set_ylabel('power (W)')
+    a1.set_title('radioactive heating powers the light curve', fontsize=10); a1.legend(fontsize=7.5, loc='lower left')
+    mag = -2.5 * np.log10((LNi + LCo) / 3.828e26) + 4.74
+    a2.plot(t, mag, color=INK, lw=2, label='full deposition (bolometric)')
+    tt = np.linspace(150, 400, 10)
+    a2.plot(tt, mag[np.searchsorted(t, 150)] + 0.9744 * (tt - 150) / 100, color=RED, ls=':', lw=2,
+            label='Co tail: 0.97 mag per 100 d')
+    a2.invert_yaxis(); a2.set_xlabel('days after explosion'); a2.set_ylabel('bolometric absolute magnitude')
+    a2.set_title('the late tail is the ⁵⁶Co clock', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('SN1-1-lightcurve')
+
+
+@fig('SN1-2-hubble')
+def sn1_hubble():
+    from scipy.integrate import quad
+    c, H0 = 299792.458, 70.0
+    def DL(z, Om, OL):
+        Ok = 1 - Om - OL
+        I = quad(lambda x: 1 / np.sqrt(Om * (1 + x) ** 3 + Ok * (1 + x) ** 2 + OL), 0, z)[0]
+        if abs(Ok) < 1e-9:
+            return (1 + z) * c / H0 * I
+        s = np.sqrt(abs(Ok))
+        return (1 + z) * c / H0 * (np.sinh(s * I) / s if Ok > 0 else np.sin(s * I) / s)
+    z = np.linspace(0.01, 2.0, 200)
+    mu = lambda Om, OL: np.array([5 * np.log10(DL(zz, Om, OL) * 1e6 / 10) for zz in z])
+    m_empty = mu(0.0, 0.0)
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    for Om, OL, col, lab in [(0.334, 0.666, BLUE, 'flat ΛCDM, Ωm = 0.334'), (1.0, 0.0, RED, 'Einstein–de Sitter, Ωm = 1'),
+                             (0.0, 0.0, GREY, 'empty, Ωm = 0')]:
+        m = mu(Om, OL)
+        a1.plot(z, m, color=col, lw=2, label=lab)
+        a2.plot(z, m - m_empty, color=col, lw=2, label=lab)
+    lo, hi = mu(0.352, 0.648) - m_empty, mu(0.316, 0.684) - m_empty
+    a2.fill_between(z, lo, hi, color=BLUE, alpha=0.2, label='Pantheon+: Ωm = 0.334 ± 0.018')
+    a1.set_xlabel('redshift z'); a1.set_ylabel('distance modulus μ = m − M (mag)'); a1.legend(fontsize=8)
+    a1.set_title('Hubble diagram, H₀ = 70 km/s/Mpc', fontsize=10)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.set_xlabel('redshift z'); a2.set_ylabel('μ − μ(empty) (mag)')
+    a2.set_title('distant SNe Ia are fainter than in a decelerating universe', fontsize=9); a2.legend(fontsize=7.5, loc='lower left')
+    f.tight_layout()
+    save('SN1-2-hubble')
+
+
+@fig('SN1-3-chandra')
+def sn1_chandra():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Mch = 1.44
+    m = np.linspace(0.05, 1.439, 300)
+    x = m / Mch
+    R = 7.8e3 * x ** (-1 / 3) * np.sqrt(1 - x ** (4 / 3))
+    a1.plot(m, R, color=BLUE, lw=2, label='Nauenberg (1972) approximation')
+    a1.plot(m, 7.8e3 * x ** (-1 / 3), color=GREY, ls='--', label='non-relativistic: R ∝ M^-1/3')
+    a1.axvline(Mch, color=RED, ls=':'); a1.text(1.30, 15000, 'M_Ch ≈ 1.44 M☉', color=RED, fontsize=8, rotation=90)
+    a1.plot([0.6], [8.67e3], 'o', color=INK); a1.annotate('0.6 M☉: 8,700 km', (0.6, 8.67e3), (0.75, 13000), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_ylim(0, 20000); a1.set_xlabel('white-dwarf mass (M☉)'); a1.set_ylabel('radius (km)')
+    a1.set_title('relativistic electrons: radius → 0 at the limit', fontsize=10); a1.legend(fontsize=8)
+    names = ['C+O → ⁵⁶Ni\n(1.4 M☉, all burned)', 'kinetic energy\nof ejecta', 'radioactive decay\n0.6 M☉ ⁵⁶Ni → ⁵⁶Fe']
+    vals = [2.19, 1.5, 0.113]
+    a2.bar(range(3), vals, color=[ORANGE, BLUE, GREEN], width=0.6)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.04, '%.2f' % v, ha='center', fontsize=9)
+    a2.set_xticks(range(3)); a2.set_xticklabels(names, fontsize=8)
+    a2.set_ylabel('energy (10⁴⁴ J)'); a2.set_title('energy budget: most goes into motion', fontsize=10)
+    f.tight_layout()
+    save('SN1-3-chandra')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
