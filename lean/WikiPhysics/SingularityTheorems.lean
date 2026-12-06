@@ -21,7 +21,11 @@ theorem focusing_solution (c l : ℝ) (h : l + c ≠ 0) :
     HasDerivAt (fun x => 2 * (x + c)⁻¹) (2 * (-1 / (l + c) ^ 2)) l :=
   (((hasDerivAt_id' l).add_const c).inv h).const_mul 2
 
-theorem focusing_rhs (c l : ℝ) : 2 * (-1 / (l + c) ^ 2) = -(2 * (l + c)⁻¹) ^ 2 / 2 := by ring
+theorem focusing_rhs (c l : ℝ) (h : l + c ≠ 0) : 2 * (-1 / (l + c) ^ 2) = -(2 * (l + c)⁻¹) ^ 2 / 2 := by
+  first
+  | (rw [mul_pow, inv_pow]; ring)
+  | (field_simp; ring)
+  | field_simp
 
 theorem caustic_position (θ0 : ℝ) (h : θ0 < 0) : 0 < -(2 / θ0) ∧ -(2 / θ0) + 2 / θ0 = 0 := by
   constructor
