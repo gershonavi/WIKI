@@ -216,6 +216,7 @@ import WikiPhysics.QCDVacuum
 import WikiPhysics.QuantumContextuality
 import WikiPhysics.QuantumFluctuation
 import WikiPhysics.QuantumHydrodynamics
+import WikiPhysics.QuantumIndeterminacy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
