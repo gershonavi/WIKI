@@ -14,8 +14,8 @@ import WikiPhysics.Basic
 
 namespace WikiPhysics.PerfectGas
 
-theorem ideal_internal_pressure (n R T V : ℝ) (hV : V ≠ 0) : T * (n * R / V) - n * R * T / V = 0 := by
-  field_simp; ring
+theorem ideal_internal_pressure (n R T V : ℝ) : T * (n * R / V) - n * R * T / V = 0 := by
+  ring
 
 theorem vdw_internal_pressure (n R T V a b : ℝ) :
     T * (n * R / (V - n * b)) - (n * R * T / (V - n * b) - a * n ^ 2 / V ^ 2) = a * n ^ 2 / V ^ 2 := by ring
