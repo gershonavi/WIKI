@@ -312,7 +312,7 @@
 - [x] Relativistic quantum mechanics
 - [x] Renormalization group
 - [x] Representation theory of the Lorentz group
-- [ ] Resultant force
+- [x] Resultant force
 - [ ] Reynolds transport theorem
 - [ ] Rock magnetism
 - [ ] Rotation operator (quantum mechanics)

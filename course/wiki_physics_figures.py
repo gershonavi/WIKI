@@ -19135,6 +19135,70 @@ def rtl_spinor():
     save('RTL-2-spinor')
 
 
+@fig('RSF-1-resultant')
+def rsf_resultant():
+    f, ax = plt.subplots(1, 3, figsize=(10.5, 3.8))
+    def arr(a, p, v, col, lab=None, lw=2):
+        a.add_patch(FancyArrowPatch(p, (p[0] + v[0], p[1] + v[1]), arrowstyle='-|>', mutation_scale=14, color=col, lw=lw))
+        if lab:
+            a.text(p[0] + v[0] * 1.05, p[1] + v[1] * 1.05 + 0.08, lab, color=col, fontsize=9)
+    a = ax[0]
+    a.plot([-0.5, 3], [1, 1], color=GREY, ls=':'); a.plot([2, 2], [-0.6, 2.6], color=GREY, ls=':')
+    arr(a, (0, 1), (1.5, 0), BLUE); a.text(-0.4, 1.15, 'F₁ = (3,0) N', color=BLUE, fontsize=9)
+    arr(a, (2, -0.6), (0, 1.6), BLUE); a.text(2.1, -0.5, 'F₂ = (0,4) N', color=BLUE, fontsize=9)
+    arr(a, (2, 1), (1.5, 2.0), RED, 'F_R = (3,4) N')
+    xx = np.linspace(0.4, 3.9, 10); a.plot(xx, (4 * xx - 5) / 3, color=RED, ls='--', lw=0.8)
+    a.plot([2], [1], 'o', color=INK); a.text(2.15, 0.7, '(2,1)', fontsize=8)
+    a.set_title('lines of action meet: 4x − 3y = 5', fontsize=9)
+    a = ax[1]
+    a.plot([0, 5], [0, 0], color=INK, lw=4)
+    for x, F in [(0, 200), (2, 300), (5, 500)]:
+        arr(a, (x, 1.2 * F / 500 + 0.05), (0, -1.2 * F / 500), BLUE)
+        a.text(x + 0.1, 1.2 * F / 500 + 0.1, '%d N' % F, fontsize=8, color=BLUE)
+    arr(a, (3.1, -0.15), (0, -1.6), RED); a.text(3.2, -1.6, '1000 N at x = 3.1 m', fontsize=8, color=RED)
+    a.set_title('parallel loads on a beam', fontsize=9)
+    a = ax[2]
+    a.plot([0, 0], [-1, 1], color=GREY, ls=':'); a.plot([1.2, 1.2], [-1, 1], color=GREY, ls=':')
+    arr(a, (0, -0.8), (0, 1.4), BLUE, 'F'); arr(a, (1.2, 0.8), (0, -1.4), BLUE, '−F')
+    a.annotate('', xy=(1.2, -1.1), xytext=(0, -1.1), arrowprops=dict(arrowstyle='<->', color=GREY))
+    a.text(0.5, -1.3, 'd', fontsize=10)
+    a.add_patch(Arc((0.6, 0), 0.9, 0.9, theta1=20, theta2=320, color=RED, lw=1.5))
+    a.text(0.25, 0.65, 'τ = F d', color=RED, fontsize=9)
+    a.set_title('a couple: no resultant force', fontsize=9)
+    for a in ax:
+        a.set_aspect('equal'); a.axis('off')
+    ax[0].set_xlim(-0.6, 4.2); ax[0].set_ylim(-0.8, 3.4)
+    ax[1].set_xlim(-0.5, 6.5); ax[1].set_ylim(-2.0, 1.8)
+    ax[2].set_xlim(-0.8, 2.0); ax[2].set_ylim(-1.5, 1.5)
+    f.tight_layout()
+    save('RSF-1-resultant')
+
+
+@fig('RSF-2-moon')
+def rsf_moon():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    R = 1.496e11; r = 3.844e8
+    th = np.linspace(-0.27, 0.27, 4000)
+    wE = 1.0; wM = 365.25 / 29.53
+    xE, yE = R * np.cos(th), R * np.sin(th)
+    xM, yM = xE + r * np.cos(wM * th), yE + r * np.sin(wM * th)
+    a1.plot(yE / 1e9, (xE - R) / 1e9, color=BLUE, lw=1, label='Earth')
+    a1.plot(yM / 1e9, (xM - R) / 1e9, color=GREY, lw=1.5, label='Moon')
+    a1.set_xlabel('along the orbit (million km)'); a1.set_ylabel('toward the Sun ← (million km) → away')
+    a1.legend(fontsize=8); a1.set_title('the Moon around the Sun: never convex', fontsize=9)
+    a1.set_aspect('auto')
+    lab = ['Sun pull\n5.93 mm/s²', 'Earth pull\n2.72 mm/s²', 'resultant\n3.21 mm/s²']
+    vals = [5.93, -2.72, 3.21]; cols = [ORANGE, BLUE, RED]
+    a2.barh([2, 1, 0], vals, color=cols, alpha=0.7)
+    for y, v, l in zip([2, 1, 0], vals, lab):
+        a2.text(v + (0.15 if v > 0 else -0.15), y, l, va='center', ha='left' if v > 0 else 'right', fontsize=8)
+    a2.axvline(0, color=INK, lw=0.8); a2.set_xlim(-5, 9); a2.set_yticks([])
+    a2.set_xlabel('acceleration of the Moon at full moon (mm/s², + toward the Sun)')
+    a2.set_title('two opposite forces: the resultant points sunward', fontsize=9)
+    f.tight_layout()
+    save('RSF-2-moon')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
