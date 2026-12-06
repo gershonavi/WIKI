@@ -152,7 +152,7 @@ L(t)=M_{\rm Ni}\left[\varepsilon_{\rm Ni}e^{-t/\tau_{\rm Ni} }+\varepsilon_{\rm 
 
 ## אימות פורמלי
 
-LEANLINK
+החישובים בערך נבדקו פורמלית ב-Lean: [TypeIaSupernova.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/TypeIaSupernova.lean). הנתון הניסיוני הוא צפיפות החומר ביקום שנמדדה מסופרנובות מסוג Ia בלבד (Pantheon+, 2022): $`\Omega_m=0.334\pm0.018`$, כאן כתחום של שתי סטיות תקן. בקובץ מוכח שהערך שקרינת הרקע נותנת במודל ΛCDM (פלאנק, 2018), $`0.315`$, בתוך התחום (בסטיית תקן אחת הוא מחטיא ב-0.001), ושנשללים יקום של איינשטיין–דה סיטר בלי אנרגיה אפלה ($`\Omega_m=1`$) ויקום ריק. בנוסף נבדקו מסת צ'נדראסקאר, אנרגיית השריפה של פחמן וחמצן לניקל-56, מהירות החומר הנפלט, קצב הדעיכה של זנב עקומת האור ומרחק הבהירות ביקום איינשטיין–דה סיטר.
 
 ## לקריאה נוספת
 
@@ -172,4 +172,4 @@ LEANLINK
 
 
 ---
-<sub>התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%A1%D7%95%D7%A4%D7%A8%D7%A0%D7%95%D7%91%D7%94%20%D7%9E%D7%A1%D7%95%D7%92%20Ia.wiki)</sub>
+<sub>מבוסס על הערך [Type Ia supernova](https://en.wikipedia.org/wiki/Type_Ia_supernova) בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title=Type_Ia_supernova&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%A1%D7%95%D7%A4%D7%A8%D7%A0%D7%95%D7%91%D7%94%20%D7%9E%D7%A1%D7%95%D7%92%20Ia.wiki)</sub>

@@ -380,9 +380,9 @@
 - [x] Transport phenomena
 - [x] Transverse mode
 - [x] Tsunami warning system
-- [ ] Tunable metamaterial
+- [x] Tunable metamaterial
 - [=] Turbulence — מכוסה בוויקיפדיה העברית: זרימה טורבולנטית
-- [ ] Type Ia supernova
+- [x] Type Ia supernova
 - [ ] Type-II superconductor
 - [x] Ultraviolet catastrophe
 - [x] Unitary transformation (quantum mechanics)

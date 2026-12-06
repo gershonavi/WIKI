@@ -23813,6 +23813,89 @@ def sc2_kappa():
     f.tight_layout()
     save('SC2-3-kappa')
 
+# ===================================================================== Vaporization (אידוי (מעבר פאזה))
+@fig('VAP-1-clapeyron')
+def vap_clap():
+    from iapws import IAPWS95
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    T = np.linspace(273.16, 640, 120)
+    p = np.array([IAPWS95(T=t, x=0).P for t in T]) * 1e3
+    a1.semilogy(T - 273.15, p, color=BLUE, lw=2, label='saturation (IAPWS-95)')
+    for P, lab, dx in [(101.325, 'sea level: 100.0 °C', 12), (33.7, 'Everest summit, 33.7 kPa: 71.8 °C', 15)]:
+        Tb = IAPWS95(P=P / 1e3, x=0).T - 273.15
+        a1.plot([Tb], [P], 'o', color=RED)
+        a1.annotate(lab, (Tb, P), (Tb + dx, P * 0.25), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('vapour pressure (kPa)')
+    a1.set_title('water: boiling when p_sat reaches the ambient pressure', fontsize=9.5); a1.legend(fontsize=8, loc='lower right')
+    T2 = np.linspace(273.16, 473.15, 60)
+    p2 = np.array([IAPWS95(T=t, x=0).P for t in T2]) * 1e6
+    a2.plot(1000 / T2, np.log(p2 / 101325), 'o', color=BLUE, ms=3, label='IAPWS-95')
+    R, L = 8.314462618, 40.65e3
+    a2.plot(1000 / T2, -L / R * (1 / T2 - 1 / 373.124), color=RED, lw=1.5, label='Clausius–Clapeyron, L = 40.65 kJ/mol fixed')
+    a2.set_xlabel('1000 / T (1/K)'); a2.set_ylabel('ln(p / 1 atm)')
+    a2.set_title('ln p vs 1/T: slope = −L/R', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('VAP-1-clapeyron')
+
+
+@fig('VAP-2-latent')
+def vap_latent():
+    from iapws import IAPWS95
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    T = np.linspace(273.2, 646.5, 150)
+    Ls, Lid = [], []
+    R = 8.314462618 / 0.018015268
+    for t in T:
+        l, g = IAPWS95(T=t, x=0), IAPWS95(T=t, x=1)
+        Ls.append(g.h - l.h)
+        h = 1e-2
+        dp = (IAPWS95(T=t + h, x=0).P - IAPWS95(T=t - h, x=0).P) / (2 * h) * 1e6
+        Lid.append(R * t ** 2 * dp / (l.P * 1e6) / 1e3)
+    Ls, Lid = np.array(Ls), np.array(Lid)
+    Tc = 647.096
+    a1.plot(T - 273.15, Ls, color=BLUE, lw=2, label='IAPWS-95: h_vapour − h_liquid')
+    a1.plot(T - 273.15, 2256.47 * ((Tc - T) / (Tc - 373.124)) ** 0.38, color=ORANGE, ls='--', lw=1.5, label='Watson: L ∝ (T_c − T)^0.38')
+    a1.plot([25, 100], [2441.68, 2256.47], 'o', color=RED)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('latent heat L (kJ/kg)')
+    a1.set_title('L falls to zero at the critical point (374 °C)', fontsize=10); a1.legend(fontsize=8, loc='lower left')
+    a2.plot(T - 273.15, (Lid / Ls - 1) * 100, color=RED, lw=2)
+    a2.axhline(0, color=GREY, lw=0.8)
+    a2.plot([25, 100], [0.167, 1.637], 'o', color=INK)
+    a2.annotate('25 °C: +0.17 %', (25, 0.167), (60, 6), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.annotate('100 °C: +1.6 %', (100, 1.637), (140, 12), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_ylim(-2, 60); a2.set_xlabel('temperature (°C)'); a2.set_ylabel('error of ideal-gas Clausius–Clapeyron (%)')
+    a2.set_title('exact Clapeyron vs ideal-gas shortcut', fontsize=10)
+    f.tight_layout()
+    save('VAP-2-latent')
+
+
+@fig('VAP-3-trouton')
+def vap_trouton():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    data = [('He', 0.0829, 4.22), ('N₂', 5.57, 77.36), ('Ar', 6.43, 87.3), ('CH₄', 8.19, 111.7), ('NH₃', 23.33, 239.8),
+            ('C₆H₆', 30.72, 353.24), ('ethanol', 38.56, 351.39), ('H₂O', 40.65, 373.12), ('Hg', 59.11, 629.88)]
+    for name, H, T in data:
+        S = H * 1000 / T
+        col = RED if name in ('H₂O', 'ethanol', 'NH₃') else (GREY if name == 'He' else BLUE)
+        a1.plot(T, S, 'o', color=col)
+        off = {'ethanol': (0.55, 6), 'H₂O': (1.08, -9), 'N₂': (0.62, 3), 'Ar': (0.95, 4), 'CH₄': (1.08, -6)}.get(name, (1.08, 2))
+        a1.annotate(name, (T, S), (T * off[0], S + off[1]), fontsize=8)
+    a1.axhspan(85, 88, color=GREEN, alpha=0.2); a1.text(5, 89.5, "Trouton's rule: 85–88 J/(mol·K)", fontsize=8, color=GREEN)
+    a1.set_xscale('log'); a1.set_ylim(0, 125)
+    a1.set_xlabel('normal boiling point (K)'); a1.set_ylabel('ΔS_vap = ΔH_vap / T_b  (J/(mol·K))')
+    a1.set_title('entropy of vaporization (red: hydrogen bonds)', fontsize=10)
+    T = np.linspace(273.16, 373.15, 100)
+    from iapws import IAPWS95
+    m, k = 18.015268 * 1.66053907e-27, 1.380649e-23
+    p = np.array([IAPWS95(T=t, x=0).P for t in T]) * 1e6
+    flux = p / np.sqrt(2 * np.pi * m * k * T) * m
+    a2.semilogy(T - 273.15, flux, color=BLUE, lw=2, label='Hertz–Knudsen maximum, into vacuum')
+    a2.plot([25], [3.409], 'o', color=RED); a2.annotate('25 °C: 3.4 kg/(m²·s)', (25, 3.409), (35, 1.0), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('water temperature (°C)'); a2.set_ylabel('evaporation flux (kg m⁻² s⁻¹)')
+    a2.set_title('kinetic upper limit on evaporation', fontsize=10); a2.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('VAP-3-trouton')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
