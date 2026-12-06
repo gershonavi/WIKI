@@ -29,7 +29,7 @@ theorem no_latent_heat_excluded : ¬ (pm 333.555 0.2).mem 0 := by
 
 /-- Fixed air: CO₂ is 44.0 % of chalk (CaCO₃) and 52.2 % of magnesia alba (MgCO₃). -/
 theorem fixed_air : (0.4397 : ℝ) < 44.01 / 100.09 ∧ (44.01 : ℝ) / 100.09 < 0.4398 ∧
-    (0.5219 : ℝ) < 44.01 / 84.31 ∧ (44.01 : ℝ) / 84.31 < 0.5220 := by
+    (0.5220 : ℝ) < 44.01 / 84.31 ∧ (44.01 : ℝ) / 84.31 < 0.5221 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
 /-- Water 100 °F + mercury 150 °F: equal volumes give 115.6 °F, equal masses only 101.6 °F. -/

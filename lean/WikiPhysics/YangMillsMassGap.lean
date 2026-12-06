@@ -4,7 +4,7 @@ import WikiPhysics.Basic
 # Yang–Mills existence and mass gap — the lightest glueball
 
 * "Experimental" axiom (lattice computation of pure SU(3) Yang–Mills): m(0⁺⁺) = 1730 ± 50 ± 80 MeV
-  (Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)); errors combined in quadrature: ± 94 MeV.
+  (Morningstar & Peardon, Phys. Rev. D 60, 034509 (1999)); errors combined in quadrature: √(50² + 80²) = 94.3, rounded up to ± 94.4 MeV.
 * Compared value: the glueball candidate f₀(1710), PDG mass 1723 MeV — inside.
 * Excluded: no mass gap (massless gluons, 0) and taking the 2⁺⁺ (2400) or 0⁻⁺ (2590) state as the lightest.
 * Worked numbers: β₀ = 11 − 2n_f/3, the string tension in GeV/fm and in tonnes-force.
@@ -13,21 +13,20 @@ import WikiPhysics.Basic
 namespace WikiPhysics.YangMillsMassGap
 
 axiom m0pp : ℝ
-axiom m0pp_lattice : (pm 1730 94).mem m0pp
+axiom m0pp_lattice : (pm 1730 94.4).mem m0pp
 
-theorem combined_error : (94 : ℝ) ^ 2 > 50 ^ 2 + 80 ^ 2 ∧ (95 : ℝ) ^ 2 > 50 ^ 2 + 80 ^ 2 ∧
-    (93 : ℝ) ^ 2 < 50 ^ 2 + 80 ^ 2 := by
-  refine ⟨by norm_num, by norm_num, by norm_num⟩
+theorem combined_error : (94.3 : ℝ) ^ 2 < 50 ^ 2 + 80 ^ 2 ∧ (50 : ℝ) ^ 2 + 80 ^ 2 < 94.4 ^ 2 := by
+  constructor <;> norm_num
 
-theorem f0_1710_within_error_bar : (pm 1730 94).mem 1723 := by constructor <;> norm_num
+theorem f0_1710_within_error_bar : (pm 1730 94.4).mem 1723 := by constructor <;> norm_num
 
-theorem no_gap_excluded : ¬ (pm 1730 94).mem 0 := by
+theorem no_gap_excluded : ¬ (pm 1730 94.4).mem 0 := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
-theorem tensor_glueball_excluded : ¬ (pm 1730 94).mem 2400 := by
+theorem tensor_glueball_excluded : ¬ (pm 1730 94.4).mem 2400 := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
-theorem pseudoscalar_glueball_excluded : ¬ (pm 1730 94).mem 2590 := by
+theorem pseudoscalar_glueball_excluded : ¬ (pm 1730 94.4).mem 2590 := by
   rintro ⟨h1, h2⟩; revert h1 h2; norm_num
 
 /-- β₀ = 11N/3 − 2n_f/3: 11 for pure SU(3), 23/3 for five flavours. -/

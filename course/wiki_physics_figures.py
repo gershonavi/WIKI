@@ -24985,6 +24985,122 @@ def kbi_dipole():
     f.tight_layout()
     save('KBI-3-dipole')
 
+# ===================================================================== Clyde Cowan (קלייד קואן)
+@fig('CCW-1-crosssection')
+def ccw_crosssection():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    E = np.linspace(1.81, 8, 300)
+    Ee = E - 1.293
+    pe = np.sqrt(np.clip(Ee**2 - 0.511**2, 0, None))
+    s2 = 9.52e-44 * Ee * pe / 1e-43
+    a1.plot(E, s2, color=BLUE, lw=2, label='two-component ν (parity violated)')
+    a1.plot(E, s2 / 2, color=GREY, lw=2, ls='--', label='four-component ν (parity conserved)')
+    spec = np.exp(0.870 - 0.160 * E - 0.091 * E**2)
+    ax2 = a1.twinx()
+    ax2.fill_between(E, spec * s2, color=ORANGE, alpha=0.25)
+    ax2.set_yticks([]); ax2.spines['right'].set_visible(False)
+    a1.text(5.2, 1.0, 'detected spectrum\n(flux × σ, shaded)', color=ORANGE, fontsize=8)
+    a1.set_xlabel('antineutrino energy (MeV)'); a1.set_ylabel('σ(ν̄ p → n e⁺)  (10⁻⁴³ cm²)')
+    a1.axvline(1.806, color=RED, lw=1); a1.text(1.9, 6.5, 'threshold\n1.806 MeV', color=RED, fontsize=8)
+    a1.legend(fontsize=8, loc='upper left', bbox_to_anchor=(0.0, 0.85)); a1.set_title('inverse beta decay: the factor of two', fontsize=10)
+    a2.axhspan(11 - 2.6, 11 + 2.6, color=BLUE, alpha=0.2)
+    a2.errorbar([1], [11], yerr=[2.6], fmt='o', color=BLUE, capsize=6, label='Reines & Cowan 1959 (measured)')
+    a2.axhline(12.6, color=GREEN, lw=2, label='two-component: 2 × 6.3 = 12.6')
+    a2.axhline(6.3, color=GREY, lw=2, ls='--', label='1956 prediction (four-component): 6.3')
+    a2.axhspan(6.3 * 0.75, 6.3 * 1.25, color=GREY, alpha=0.15)
+    a2.set_xlim(0, 2); a2.set_xticks([]); a2.set_ylim(0, 18)
+    a2.set_ylabel('cross-section per fission ν̄ (10⁻⁴⁴ cm²)')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('the measurement chose the left-handed neutrino', fontsize=10)
+    f.tight_layout()
+    save('CCW-1-crosssection')
+
+@fig('CCW-2-coincidence')
+def ccw_coincidence():
+    f, ax = plt.subplots(figsize=(9, 3.4))
+    t = np.linspace(-2, 30, 2000)
+    ax.plot(t, np.zeros_like(t), color=GREY, lw=1)
+    ax.bar([0], [1.0], width=0.35, color=RED)
+    ax.text(0.4, 1.02, 'prompt: e⁺ annihilation\n2 × 511 keV γ', color=RED, fontsize=9)
+    td = np.linspace(0, 30, 300)
+    ax.fill_between(td, 0.45 * np.exp(-td / 5.5), color=BLUE, alpha=0.25)
+    ax.bar([7], [0.8], width=0.35, color=BLUE)
+    ax.text(7.4, 0.82, 'delayed: n captured on Cd\nγ cascade ≈ 9 MeV', color=BLUE, fontsize=9)
+    ax.annotate('', (7, -0.12), (0, -0.12), arrowprops=dict(arrowstyle='<->', color=INK))
+    ax.text(3.5, -0.25, 'a few μs (neutron slows down and is captured)', ha='center', fontsize=9)
+    ax.set_xlim(-2, 30); ax.set_ylim(-0.35, 1.35); ax.set_yticks([])
+    ax.set_xlabel('time after the antineutrino interaction (μs)')
+    ax.set_title('the delayed-coincidence signature: ν̄ + p → n + e⁺', fontsize=10)
+    f.tight_layout()
+    save('CCW-2-coincidence')
+
+# ===================================================================== Joseph Black (ג'וזף בלק)
+@fig('JBL-1-heating')
+def jbl_heating():
+    f, ax = plt.subplots(figsize=(8.5, 4.3))
+    c_ice, c_w, c_s = 2.09, 4.186, 2.03
+    L_f, L_v = 333.5, 2257.0
+    q = [0]; T = [-20]
+    q.append(q[-1] + c_ice * 20); T.append(0)
+    q.append(q[-1] + L_f); T.append(0)
+    q.append(q[-1] + c_w * 100); T.append(100)
+    q.append(q[-1] + L_v); T.append(100)
+    q.append(q[-1] + c_s * 20); T.append(120)
+    ax.plot(q, T, color=BLUE, lw=2.5)
+    ax.annotate('melting: 333.5 J/g\nheat goes in, temperature stays', ((q[1] + q[2]) / 2, 0), (900, 10), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.annotate('boiling: 2257 J/g ("latent")', ((q[3] + q[4]) / 2, 100), ((q[3] + q[4]) / 2 - 900, 75), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.text(640, 40, 'water: 4.19 J/(g·K)', fontsize=8, color=GREY)
+    ax.set_xlabel('heat added per gram (J/g), starting from ice at −20 °C'); ax.set_ylabel('temperature (°C)')
+    ax.set_title('Black (1761): heat and temperature are different things', fontsize=10)
+    f.tight_layout()
+    save('JBL-1-heating')
+
+
+@fig('JBL-2-ice')
+def jbl_ice():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    t = np.linspace(0, 11, 300)
+    a1.plot(t, 47 - 14 * np.exp(-t / 0.7213), color=RED, lw=2, label='5 oz water at 33 °F: +7 °F in ½ hour')
+    a1.plot(t, np.where(t < 10.2, 32, np.minimum(32 + 26.7 * (t - 10.2), 47)), color=BLUE, lw=2, label='5 oz ice at 32 °F: 21 half-hours to reach 40 °F')
+    a1.axhline(47, color=GREY, ls=':', lw=1); a1.text(0.2, 47.5, 'room air 47 °F', fontsize=8)
+    a1.plot([0.5], [40], 'o', color=RED); a1.plot([10.5], [40], 'o', color=BLUE)
+    a1.set_xlabel('time (hours)'); a1.set_ylabel('temperature (°F)'); a1.set_ylim(30, 50)
+    a1.set_title("Black's melting-time experiment (Glasgow, 1761–62)", fontsize=10); a1.legend(fontsize=7.5, loc='center right')
+    names = ['Black: melting\ntime (140 °F)', 'Black: mixing\nwith 176 °F water', 'Clapeyron\n(IAPWS slope)', 'Osborne 1939\n333.5 ± 0.2']
+    vals = [140 * 5 / 9 * 4.186, 144 * 5 / 9 * 4.186, 333.39, 333.555]
+    cols = [ORANGE, ORANGE, BLUE, RED]
+    a2.bar(range(4), vals, color=cols, width=0.6)
+    a2.errorbar([3], [333.555], yerr=[0.2], fmt='none', ecolor=INK, capsize=6)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.6, '%.1f' % v, ha='center', fontsize=8)
+    a2.set_ylim(315, 340); a2.set_xticks(range(4)); a2.set_xticklabels(names, fontsize=7.5)
+    a2.set_ylabel('latent heat of fusion of ice (J/g)')
+    a2.set_title('from Black’s degrees to modern joules', fontsize=10)
+    f.tight_layout()
+    save('JBL-2-ice')
+
+
+@fig('JBL-3-mixing')
+def jbl_mixing():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    rv = np.linspace(0, 3, 200)
+    r = 13.546 * 0.1395 / (4.184 * 0.9982)
+    a1.plot(rv, (100 + 150 * r * rv) / (1 + r * rv), color=BLUE, lw=2, label='modern heat capacities')
+    a1.plot(rv, (100 + 150 * rv) / (1 + rv), color=GREY, ls='--', label='if mercury held heat like water')
+    a1.plot([1], [120], 'o', color=RED, label="Black's report: equal measures → 120 °F")
+    a1.plot([1], [115.6], 's', color=BLUE)
+    a1.plot([1.5], [125], 'o', color=ORANGE, label="Black: 3 : 2 measures → 125 °F")
+    a1.set_xlabel('volume of mercury (150 °F) per volume of water (100 °F)'); a1.set_ylabel('final temperature (°F)')
+    a1.set_title('the first heat-capacity measurement', fontsize=10); a1.legend(fontsize=7.5, loc='lower right')
+    from iapws._iapws import _Melting_Pressure
+    T = np.linspace(268.0, 273.15, 60)
+    p = np.array([_Melting_Pressure(t) for t in T])
+    a2.plot(T - 273.15, p, color=BLUE, lw=2, label='ice Ih melting curve (IAPWS)')
+    a2.set_xlabel('melting temperature (°C)'); a2.set_ylabel('pressure (MPa)')
+    a2.text(-4.5, 10, 'slope −13.46 MPa/K:\nL = T Δv dp/dT = 333.4 J/g', fontsize=8.5)
+    a2.set_title('pressure lowers the melting point (Clapeyron)', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('JBL-3-mixing')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
