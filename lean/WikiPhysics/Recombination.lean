@@ -8,7 +8,7 @@ import WikiPhysics.Basic
   are the far Wien tail, and there are ~1.6·10⁹ photons per baryon.
 * **Experimental axiom 1.** Planck 2018: redshift of last scattering z* = 1089.92 ± 0.25.
   Saha equilibrium (50 % at z ≈ 1373) and the naive estimate are excluded — recombination is out of equilibrium.
-* **Experimental axiom 2.** CMB temperature at z = 1.7293 from fine-structure excitation of C I (Srianand et al. 2008):
+* **Experimental axiom 2.** CMB temperature at z = 1.7293 from CO rotational excitation (Srianand et al. 2008):
   T = 7.2 ± 0.8 K. The adiabatic law T₀(1+z) = 2.7255 · 2.7293 lies inside; a non-evolving 2.7255 K is excluded.
 -/
 

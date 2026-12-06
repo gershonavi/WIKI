@@ -304,7 +304,7 @@
 - [x] Ray (optics)
 - [x] Rayleigh problem
 - [x] Reaction (physics)
-- [ ] Recombination (cosmology)
+- [x] Recombination (cosmology)
 - [ ] Recrystallization (chemistry)
 - [ ] Relative velocity
 - [ ] Relativistic Doppler effect

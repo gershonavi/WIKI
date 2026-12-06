@@ -18735,6 +18735,37 @@ def ntl_pairs():
     save('NTL-1-pairs')
 
 
+
+@fig('REC-1-history')
+def rec_history():
+    import math
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    d = np.load('/home/claude/WIKI/course/data/peebles.npy')
+    kB = 8.617333e-5; me = 9.1093837e-31; hbar = 1.054571817e-34; kJ = 1.380649e-23; T0 = 2.7255; nH0 = 0.21
+    def saha(z):
+        T = T0 * (1 + z); S = (me * kJ * T / (2 * math.pi * hbar ** 2)) ** 1.5 * math.exp(-13.6057 / (kB * T)) / (nH0 * (1 + z) ** 3)
+        return (-S + math.sqrt(S * S + 4 * S)) / 2
+    zz = np.linspace(1700, 200, 400)
+    a1.plot(zz, [saha(z) for z in zz], color=GREY, lw=2, ls='--', label='Saha equilibrium')
+    a1.plot(d[:, 0], d[:, 1], color=BLUE, lw=2, label='Peebles three-level atom (numerical)')
+    a1.axvline(1089.9, color=RED, ls=':'); a1.text(1070, 0.2, 'last scattering\nz* = 1090 (Planck)', fontsize=8, color=RED, ha='left')
+    a1.set_xlim(1700, 200); a1.set_yscale('log'); a1.set_ylim(1e-4, 1.5)
+    a1.set_xlabel('redshift z'); a1.set_ylabel('free-electron fraction xₑ'); a1.legend(fontsize=8, loc='lower left')
+    a1.set_title('hydrogen recombination: equilibrium vs. reality', fontsize=9)
+    T = np.linspace(2500, 9000, 200)
+    eta = 6.1e-10
+    def frac(x):
+        return quad(lambda u: u * u / np.expm1(u), x, 200)[0] / (2 * 1.2020569)
+    r = [frac(13.6057 / (kB * t)) / eta for t in T]
+    a2.semilogy(T, r, color=ORANGE, lw=2)
+    a2.axhline(1, color=GREY, ls=':'); a2.text(2600, 1.6, 'one ionizing photon per baryon', fontsize=8)
+    a2.set_xlabel('temperature (K)'); a2.set_ylabel('photons with E > 13.6 eV per baryon')
+    a2.set_title('η ≈ 6·10⁻¹⁰: the Wien tail outnumbers baryons down to ≈ 5600 K', fontsize=9)
+    f.tight_layout()
+    save('REC-1-history')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
