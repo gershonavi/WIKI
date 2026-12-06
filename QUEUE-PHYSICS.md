@@ -314,7 +314,7 @@
 - [x] Representation theory of the Lorentz group
 - [x] Resultant force
 - [x] Reynolds transport theorem
-- [ ] Rock magnetism
+- [x] Rock magnetism
 - [ ] Rotation operator (quantum mechanics)
 - [ ] Rotational spectroscopy
 - [ ] Rydberg constant

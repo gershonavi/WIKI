@@ -19260,6 +19260,66 @@ def rtt_tank():
     save('RTT-2-tank')
 
 
+@fig('RMG-1-order')
+def rmg_order():
+    f, ax = plt.subplots(1, 5, figsize=(11, 3.0))
+    titles = ['diamagnet', 'paramagnet', 'ferromagnet', 'ferrimagnet', 'canted\nantiferromagnet']
+    rng = np.random.default_rng(3)
+    for k, a in enumerate(ax):
+        a.set_xlim(-0.5, 3.5); a.set_ylim(-0.6, 2.9); a.set_aspect('equal'); a.axis('off')
+        a.set_title(titles[k], fontsize=9)
+        for i in range(4):
+            for j in range(2):
+                x, y = i, 0.3 + 1.3 * j
+                if k == 0:
+                    a.add_patch(Circle((x, y + 0.3), 0.18, fill=False, ec=GREY))
+                    continue
+                if k == 1:
+                    ang = rng.uniform(0, 2 * np.pi); L = 0.5; col = GREY
+                elif k == 2:
+                    ang = np.pi / 2; L = 0.6; col = BLUE
+                elif k == 3:
+                    up = (i + j) % 2 == 0; ang = np.pi / 2 if up else -np.pi / 2; L = 0.7 if up else 0.4; col = BLUE if up else RED
+                else:
+                    up = (i + j) % 2 == 0; ang = (np.pi / 2 - 0.3) if up else (-np.pi / 2 + 0.3); L = 0.6; col = BLUE if up else RED
+                x0, y0 = x - 0.5 * L * np.cos(ang), y + 0.3 - 0.5 * L * np.sin(ang)
+                a.add_patch(FancyArrowPatch((x0, y0), (x0 + L * np.cos(ang), y0 + L * np.sin(ang)), arrowstyle='-|>', mutation_scale=10, color=col, lw=1.6))
+    ax[0].text(1.5, -0.45, 'no moments; χ < 0', ha='center', fontsize=8)
+    ax[1].text(1.5, -0.45, 'random; χ = C/T', ha='center', fontsize=8)
+    ax[2].text(1.5, -0.45, 'all parallel (Fe)', ha='center', fontsize=8)
+    ax[3].text(1.5, -0.45, 'unequal, opposed (magnetite)', ha='center', fontsize=8)
+    ax[4].text(1.5, -0.45, 'small net moment (hematite)', ha='center', fontsize=8)
+    f.tight_layout()
+    save('RMG-1-order')
+
+
+@fig('RMG-2-blocking')
+def rmg_blocking():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    kB = 1.380649e-23; K = 1.35e4; tau0 = 1e-9
+    d = np.linspace(10e-9, 45e-9, 400); V = np.pi / 6 * d ** 3
+    for T, col in [(300, BLUE), (500, ORANGE)]:
+        tau = tau0 * np.exp(np.minimum(K * V / (kB * T), 700))
+        a1.semilogy(d * 1e9, tau, color=col, lw=2, label='T = %d K' % T)
+    a1.axhline(100, color=GREY, ls=':'); a1.text(10.5, 200, 'lab measurement (100 s)', fontsize=8)
+    a1.axhline(3.156e16, color=RED, ls=':'); a1.text(10.5, 6e16, '1 billion years', fontsize=8, color=RED)
+    a1.axvline(24.6, color=GREY, lw=0.6); a1.axvline(32.5, color=RED, lw=0.6)
+    a1.set_ylim(1e-9, 1e30); a1.set_xlabel('magnetite grain diameter (nm)'); a1.set_ylabel('Néel relaxation time τ (s)')
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('τ = τ₀ exp(KV / k_BT): superparamagnetic → stable', fontsize=9)
+    T = np.linspace(0, 853, 400)
+    Ms = np.where(T < 853, (1 - T / 853) ** 0.39, 0)
+    a2.plot(T - 273, Ms, color=BLUE, lw=2, label='spontaneous magnetization of magnetite')
+    TB = 500
+    a2.axvline(TB - 273, color=RED, ls='--'); a2.text(TB - 268, 0.95, 'blocking\ntemperature', color=RED, fontsize=8)
+    a2.axvline(580, color=GREY, ls=':'); a2.text(585, 0.35, 'Curie\n580 °C', fontsize=8)
+    Tc = np.linspace(20, TB - 273, 100)
+    a2.plot(Tc, 0.25 * np.ones_like(Tc), color=ORANGE, lw=3, label='TRM frozen in on cooling'); a2.set_xlim(0, 650)
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('relative magnetization'); a2.set_ylim(0, 1.1)
+    a2.legend(fontsize=8, loc='upper right'); a2.set_title('thermoremanent magnetization', fontsize=9)
+    f.tight_layout()
+    save('RMG-2-blocking')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
