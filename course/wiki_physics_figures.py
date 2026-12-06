@@ -20485,6 +20485,60 @@ def sph_spectrum():
     save('SPH-2-spectrum')
 
 
+@fig('SPR-1-wave')
+def spr_wave():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    t = np.linspace(0, 4, 800)
+    a1.axhline(0, color=GREY, lw=1, ls='--')
+    a1.plot(t, np.where(t < 1, 0, 0.6 * np.sin(2 * np.pi * 1.5 * (t - 1)) * np.exp(-0.1 * (t - 1))), color=BLUE, lw=2)
+    a1.annotate('', (2.33, 0.57), (2.33, 0), arrowprops=dict(arrowstyle='<->', color=RED))
+    a1.text(2.4, 0.25, 'sound pressure p', color=RED, fontsize=8)
+    a1.text(0.05, 0.08, 'silence', fontsize=8)
+    a1.text(0.05, -0.18, 'p_stat ≈ 101 325 Pa', fontsize=8, color=GREY)
+    a1.set_ylim(-1, 1); a1.set_yticks([]); a1.set_xlabel('time')
+    a1.set_ylabel('total pressure − atmospheric')
+    a1.set_title('p_total = p_stat + p   (p ≪ p_stat: 1 Pa = 94 dB)', fontsize=9)
+    x = np.linspace(0, 2, 400)
+    a2.plot(x, np.cos(2 * np.pi * x), color=GREEN, lw=1.8, label='displacement δ')
+    a2.plot(x, np.sin(2 * np.pi * x), color=BLUE, lw=2.2, label='velocity v')
+    a2.plot(x, np.sin(2 * np.pi * x), color=RED, lw=1.2, ls='--', label='pressure p = ρc·v')
+    for xx in np.arange(0, 2.01, 0.05):
+        d = 0.06 * np.cos(2 * np.pi * xx)
+        a2.plot([xx + d, xx + d], [-1.75, -1.35], color=INK, lw=0.8)
+    a2.text(0.02, -1.95, 'air layers: crowded where p > 0', fontsize=7)
+    a2.set_ylim(-2.05, 1.4); a2.set_xlabel('position x (wavelengths), t = 0'); a2.set_yticks([])
+    a2.legend(fontsize=7, loc='upper right', ncol=3)
+    a2.set_title('progressive wave: p and v in phase, δ a quarter-cycle off', fontsize=9)
+    f.tight_layout()
+    save('SPR-1-wave')
+
+
+@fig('SPR-2-levels')
+def spr_levels():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 4.0), gridspec_kw={'width_ratios': [1.15, 1]})
+    ex = [('hearing threshold, 1 kHz', 2e-5), ('very calm room', 4e-4), ('conversation, 1 m', 0.01),
+          ('vacuum cleaner, 1.8 m', 0.36), ('1 pascal', 1.0), ('jackhammer, 1 m', 2.0), ('threshold of pain', 20),
+          ('jet engine, 1 m', 630), ('Krakatoa 1883, 165 km', 8000), ('1 atm (RMS)', 71648)]
+    y = np.arange(len(ex))
+    L = [20 * np.log10(p / 2e-5) for _, p in ex]
+    cols = [GREEN if l < 85 else (ORANGE if l < 120 else RED) for l in L]
+    a1.barh(y, L, color=cols)
+    for i, ((n, p), l) in enumerate(zip(ex, L)):
+        a1.text(l + 2, i, '%.0f dB  (%.2g Pa)' % (l, p), va='center', fontsize=7)
+    a1.set_yticks(y); a1.set_yticklabels([n for n, _ in ex], fontsize=7.5); a1.set_xlim(0, 260)
+    a1.set_xlabel('L_p = 20 log₁₀(p / 20 μPa)  (dB)')
+    a1.set_title('eleven decades of pressure in 190 dB', fontsize=9)
+    r = np.logspace(-0.3, 2, 200)
+    a2.semilogx(r, 100 - 20 * np.log10(r), color=BLUE, lw=2, label='one source: −6 dB per doubling')
+    a2.semilogx(r, 100 - 20 * np.log10(r) + 10 * np.log10(2), color=RED, lw=1.5, ls='--', label='two equal incoherent sources: +3 dB')
+    for rr in (1, 2, 4, 8):
+        a2.plot(rr, 100 - 20 * np.log10(rr), 'o', color=BLUE, ms=4)
+    a2.set_xlabel('distance r (m)'); a2.set_ylabel('L_p (dB)'); a2.legend(fontsize=7)
+    a2.set_title('free field: p ∝ 1/r', fontsize=9)
+    f.tight_layout()
+    save('SPR-2-levels')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

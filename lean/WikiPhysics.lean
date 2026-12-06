@@ -261,6 +261,7 @@ import WikiPhysics.SinusoidalPlaneWave
 import WikiPhysics.SloshDynamics
 import WikiPhysics.SolarCellEfficiency
 import WikiPhysics.SolarPhenomena
+import WikiPhysics.SoundPressure
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
