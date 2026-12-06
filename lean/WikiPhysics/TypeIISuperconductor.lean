@@ -32,7 +32,7 @@ theorem flux_quantum : 2.0678e-15 < h / (2 * e) ∧ h / (2 * e) < 2.0679e-15 := 
 /-- GL: H_c2 = √2 κ H_c, H_c1 = (ln κ/(√2 κ)) H_c ⇒ H_c1 H_c2 = H_c² ln κ. -/
 theorem gl_identity (Hc κ L s : ℝ) (hκ : κ ≠ 0) (hs : s ≠ 0) :
     (L / (s * κ) * Hc) * (s * κ * Hc) = Hc ^ 2 * L := by
-  field_simp; ring
+  field_simp
 
 theorem hc2_ybco (pi_val : ℝ) (h1 : 3.1415 < pi_val) (h2 : pi_val < 3.1416) :
     146 < 2.067834e-15 / (2 * pi_val * (1.5e-9) ^ 2) ∧ 2.067834e-15 / (2 * pi_val * (1.5e-9) ^ 2) < 147 := by
