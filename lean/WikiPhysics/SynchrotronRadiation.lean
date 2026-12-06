@@ -28,7 +28,7 @@ theorem larmor_circular (q ε c ρ β γ : ℝ) (hρ : ρ ≠ 0) (hε : ε ≠ 0
     q ^ 2 * (β ^ 2 * c ^ 2 / ρ) ^ 2 * γ ^ 4 / (6 * Real.pi * ε * c ^ 3)
       = q ^ 2 * c * β ^ 4 * γ ^ 4 / (6 * Real.pi * ε * ρ ^ 2) := by
   have hp : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp; ring
+  field_simp
 
 theorem lep_100 : (2.92 : ℝ) < 8.8463e-5 * 100 ^ 4 / 3026 ∧ (8.8463e-5 : ℝ) * 100 ^ 4 / 3026 < 2.93 := by
   constructor <;> norm_num
@@ -65,7 +65,7 @@ theorem esrf_angle : (84.6 : ℝ) < 1e6 / (6.04 / 0.51099895e-3) ∧ (1e6 : ℝ)
 theorem superluminal_max (β s : ℝ) (hs : 0 < s) (h : s ^ 2 = 1 - β ^ 2) :
     β * s / (1 - β * β) = β / s := by
   have h1 : 1 - β * β = s ^ 2 := by rw [h]; ring
-  rw [h1]; field_simp; ring
+  rw [h1]; field_simp
 
 /-- Crab: γ² = ν/(1.5 ν_g) with ν = 2.418 × 10¹⁷ Hz, ν_g = 839.8 Hz: γ ∈ (1.38, 1.39) × 10⁷. -/
 theorem crab_gamma : (1.38e7 : ℝ) ^ 2 < 2.418e17 / (1.5 * 839.8) ∧ (2.418e17 : ℝ) / (1.5 * 839.8) < 1.39e7 ^ 2 := by

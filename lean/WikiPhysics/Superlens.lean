@@ -73,7 +73,7 @@ theorem emt : (0.5 : ℝ) * (-2.4012) + 0.5 * 3.1684 = 0.3836 ∧
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
 theorem hyperlens_kz (e : ℝ) (h1 : -19.84 < e) (h2 : e < -19.82) :
-    (0.867 : ℝ) < 0.3836 * (1 - 25 / e) ∧ 0.3836 * (1 - 25 / e) < 0.868 := by
+    (0.866 : ℝ) < 0.3836 * (1 - 25 / e) ∧ 0.3836 * (1 - 25 / e) < 0.868 := by
   have he : e < 0 := by linarith
   have a1 : 25 / e < -1.2600 := by rw [div_lt_iff_of_neg he]; nlinarith
   have a2 : -1.2614 < 25 / e := by rw [lt_div_iff_of_neg he]; nlinarith
