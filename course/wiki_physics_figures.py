@@ -17051,6 +17051,59 @@ def pga_pv():
     save('PGA-3-pv')
 
 
+
+@fig('BSM-1-running')
+def bsm_running():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9), sharey=True)
+    inv0 = np.array([59.0, 29.6, 8.47]); MZ = 91.19
+    lmu = np.linspace(np.log10(MZ), 19, 300); t = (lmu - np.log10(MZ)) * np.log(10)
+    for ax, b, title in [(a1, (4.1, -19 / 6, -7), 'Standard Model'), (a2, (6.6, 1, -3), 'MSSM (superpartners from M_Z, schematic)')]:
+        for i, (col, lab) in enumerate([(BLUE, '1/α₁ (hypercharge, GUT-normalised)'), (GREEN, '1/α₂ (weak)'), (RED, '1/α₃ (strong)')]):
+            ax.plot(lmu, inv0[i] - b[i] / (2 * np.pi) * t, color=col, lw=2, label=lab)
+        ax.set_xlabel('log₁₀(μ / GeV)'); ax.set_title(title, fontsize=9); ax.set_ylim(0, 65)
+    a2.axvspan(16.2, 16.45, color=ORANGE, alpha=0.3)
+    a2.text(16.3, 55, 'near-meeting\n≈2·10¹⁶ GeV', fontsize=8, ha='center')
+    a1.set_ylabel('inverse coupling 1/α')
+    a1.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('BSM-1-running')
+
+
+@fig('BSM-2-hierarchy')
+def bsm_hierarchy():
+    f, ax = plt.subplots(figsize=(7.0, 3.8))
+    L = np.logspace(3, 19, 200)
+    yt2 = 2 * 172.57 ** 2 / 246.22 ** 2
+    r = 3 * yt2 / (8 * np.pi ** 2) * L ** 2 / 125.2 ** 2
+    ax.loglog(L, r, color=RED, lw=2.5, label='top-loop correction δm²_H / m²_H')
+    ax.axhline(1, color=GREY, ls=':')
+    for Lm, lab in [(1e4, '10 TeV: ≈240'), (2e16, 'GUT: ≈10²⁷'), (1.22e19, 'Planck: ≈4·10³²')]:
+        v = 3 * yt2 / (8 * np.pi ** 2) * Lm ** 2 / 125.2 ** 2
+        ax.plot(Lm, v, 'o', color=INK); ax.annotate(lab, (Lm, v), xytext=(10, -14) if Lm < 1e5 else (-70, 8), textcoords='offset points', fontsize=8)
+    ax.set_xlabel('cut-off scale Λ (GeV)'); ax.set_ylabel('required cancellation')
+    ax.set_title('hierarchy problem: how finely must the bare Higgs mass cancel the loop?', fontsize=9)
+    ax.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('BSM-2-hierarchy')
+
+
+@fig('BSM-3-seesaw')
+def bsm_seesaw():
+    f, ax = plt.subplots(figsize=(7.0, 4.0))
+    mD = np.logspace(-4, 3, 200)
+    for mnu, col in [(0.05e-9, RED), (0.0086e-9, ORANGE)]:
+        ax.loglog(mD, mD ** 2 / mnu, color=col, lw=2, label=f'm_ν = {mnu * 1e9 * 1000:.1f} meV')
+    for m, lab in [(0.000511, 'e'), (0.1057, 'μ'), (1.777, 'τ'), (4.18, 'b'), (172.6, 't')]:
+        ax.axvline(m, color=GREY, ls=':', lw=0.8); ax.text(m * 1.1, 1e-2, lab, fontsize=9)
+    ax.axhspan(1e15, 1e17, color=BLUE, alpha=0.12); ax.text(2e-4, 3e15, 'GUT scale', fontsize=8, color=BLUE)
+    ax.axhline(1.22e19, color=INK, ls='--', lw=1); ax.text(2e-4, 2e19, 'Planck mass', fontsize=8)
+    ax.set_xlabel('Dirac mass m_D (GeV)'); ax.set_ylabel('heavy Majorana mass M = m_D² / m_ν (GeV)')
+    ax.set_title('seesaw: a top-like Dirac mass points to M ≈ 6·10¹⁴ GeV', fontsize=9)
+    ax.set_ylim(1e-3, 1e22); ax.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('BSM-3-seesaw')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
