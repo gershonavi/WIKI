@@ -323,6 +323,11 @@ import WikiPhysics.AbsorberTheory
 import WikiPhysics.WienApproximation
 import WikiPhysics.WuExperiment
 import WikiPhysics.ClydeCowan
+import WikiPhysics.JosephBlack
+import WikiPhysics.Birkeland
+import WikiPhysics.WittenbergCopernicus
+import WikiPhysics.WomenInPhysics
+import WikiPhysics.YangMillsMassGap
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
