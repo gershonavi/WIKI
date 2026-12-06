@@ -1,0 +1,232 @@
+ה[[נגזרת כיוונית|נגזרות]] של [[סקלר (מתמטיקה)|סקלרים]], [[וקטור|וקטורים]] ו[[טנזור|טנזורים]] מסדר שני לפי טנזורים מסדר שני שימושיות מאוד ב[[מכניקת הרצף]]. משתמשים בהן בתאוריות של [[גמישות לא-ליניארית]] ושל [[פלסטיות (פיזיקה)|פלסטיות]], ובמיוחד בתכנון [[אלגוריתם|אלגוריתמים]] ל[[סימולציה נומרית|סימולציות נומריות]] (למשל, '''מטריצת הקשיחות הטנגנטית''' בשיטת [[שיטת האלמנטים הסופיים|האלמנטים הסופיים]] היא נגזרת של המאמץ לפי העיוות).
+
+ה[[נגזרת כיוונית|נגזרת הכיוונית]] נותנת דרך שיטתית למצוא את הנגזרות האלה.
+
+== נגזרות לפי וקטורים ולפי טנזורים מסדר שני ==
+להלן ההגדרות של נגזרות כיווניות במצבים שונים. מניחים שהפונקציות חלקות מספיק כדי שאפשר יהיה לגזור.
+
+'''הרעיון הכללי:''' כדי לגזור לפי אובייקט מסובך (וקטור, טנזור), מזיזים אותו מעט בכיוון שרירותי, <math>\mathbf v\to\mathbf v+\alpha\mathbf u</math>, ומקבלים פונקציה של משתנה ממשי אחד, <math>\alpha</math>. גוזרים אותה כרגיל ב-<math>\alpha=0</math>. התוצאה ליניארית בכיוון <math>\mathbf u</math>, והאובייקט שמבצע את ההעתקה הליניארית הזאת הוא הנגזרת.
+
+=== נגזרות של פונקציות סקלריות של וקטורים ===
+תהי <math>f(\mathbf v)</math> פונקציה ממשית של הווקטור <math>\mathbf v</math>. הנגזרת של <math>f(\mathbf v)</math> לפי <math>\mathbf v</math> (או ב-<math>\mathbf v</math>) היא ה'''וקטור''' שמוגדר דרך ה[[מכפלה סקלרית|מכפלה הסקלרית]] שלו עם כל וקטור <math>\mathbf u</math>:
+:<math>\frac{\partial f}{\partial\mathbf v}\cdot\mathbf u=Df(\mathbf v)[\mathbf u]=\left[\frac d{d\alpha}f(\mathbf v+\alpha\mathbf u)\right]_{\alpha=0}</math>
+לכל וקטור <math>\mathbf u</math>. המכפלה הסקלרית היא סקלר, ואם <math>\mathbf u</math> הוא [[וקטור יחידה]], היא הנגזרת הכיוונית של <math>f</math> ב-<math>\mathbf v</math>, בכיוון <math>\mathbf u</math>.
+
+תכונות:
+# אם <math>f=f_1+f_2</math>, אז <math>\frac{\partial f}{\partial\mathbf v}\cdot\mathbf u=\left(\frac{\partial f_1}{\partial\mathbf v}+\frac{\partial f_2}{\partial\mathbf v}\right)\cdot\mathbf u</math>.
+# אם <math>f=f_1f_2</math>, אז <math>\frac{\partial f}{\partial\mathbf v}\cdot\mathbf u=\left(\frac{\partial f_1}{\partial\mathbf v}\cdot\mathbf u\right)f_2+f_1\left(\frac{\partial f_2}{\partial\mathbf v}\cdot\mathbf u\right)</math>.
+# אם <math>f=f_1(f_2(\mathbf v))</math>, אז <math>\frac{\partial f}{\partial\mathbf v}\cdot\mathbf u=\frac{\partial f_1}{\partial f_2}\frac{\partial f_2}{\partial\mathbf v}\cdot\mathbf u</math>.
+
+==== דוגמה מחושבת: הנגזרת של <math>|\mathbf v|^2</math> ושל <math>|\mathbf v|</math> ====
+# <math>f(\mathbf v)=\mathbf v\cdot\mathbf v</math>. אז <math>f(\mathbf v+\alpha\mathbf u)=\mathbf v\cdot\mathbf v+2\alpha\,\mathbf v\cdot\mathbf u+\alpha^2\mathbf u\cdot\mathbf u</math>.
+# הנגזרת לפי <math>\alpha</math> ב-0: <math>2\mathbf v\cdot\mathbf u</math>. לכן <math>\partial f/\partial\mathbf v=2\mathbf v</math>.
+# לפי כלל השרשרת, ל-<math>g=|\mathbf v|=\sqrt f</math>: <math>\partial g/\partial\mathbf v=\frac1{2\sqrt f}\cdot2\mathbf v=\mathbf v/|\mathbf v|</math>, וקטור היחידה בכיוון <math>\mathbf v</math>.
+# '''מספרים:''' ל-<math>\mathbf v=(3,4,0)</math> ו-<math>\mathbf u=(0,1,0)</math>: <math>\partial g/\partial\mathbf v\cdot\mathbf u=4/5=0.8</math>. בדיקה: <math>|(3,4+\alpha,0)|=\sqrt{25+8\alpha+\alpha^2}\approx5+0.8\alpha</math>. ✓
+
+=== נגזרות של פונקציות וקטוריות של וקטורים ===
+תהי <math>\mathbf f(\mathbf v)</math> פונקציה וקטורית של הווקטור <math>\mathbf v</math>. הנגזרת שלה לפי <math>\mathbf v</math> היא ה'''טנזור מסדר שני''' שמוגדר דרך המכפלה שלו בכל וקטור <math>\mathbf u</math>:
+:<math>\frac{\partial\mathbf f}{\partial\mathbf v}\cdot\mathbf u=D\mathbf f(\mathbf v)[\mathbf u]=\left[\frac d{d\alpha}\mathbf f(\mathbf v+\alpha\mathbf u)\right]_{\alpha=0}</math>
+לכל וקטור <math>\mathbf u</math>. המכפלה היא וקטור, ואם <math>\mathbf u</math> וקטור יחידה, היא הנגזרת הכיוונית של <math>\mathbf f</math> בכיוון <math>\mathbf u</math>. (ברכיבים, זו [[מטריצת יעקובי]], <math>J_{ij}=\partial f_i/\partial v_j</math>.)
+
+תכונות:
+# אם <math>\mathbf f=\mathbf f_1+\mathbf f_2</math>, אז <math>\frac{\partial\mathbf f}{\partial\mathbf v}\cdot\mathbf u=\left(\frac{\partial\mathbf f_1}{\partial\mathbf v}+\frac{\partial\mathbf f_2}{\partial\mathbf v}\right)\cdot\mathbf u</math>.
+# אם <math>\mathbf f=\mathbf f_1\times\mathbf f_2</math>, אז <math>\frac{\partial\mathbf f}{\partial\mathbf v}\cdot\mathbf u=\left(\frac{\partial\mathbf f_1}{\partial\mathbf v}\cdot\mathbf u\right)\times\mathbf f_2+\mathbf f_1\times\left(\frac{\partial\mathbf f_2}{\partial\mathbf v}\cdot\mathbf u\right)</math>.
+# אם <math>\mathbf f=\mathbf f_1(\mathbf f_2(\mathbf v))</math>, אז <math>\frac{\partial\mathbf f}{\partial\mathbf v}\cdot\mathbf u=\frac{\partial\mathbf f_1}{\partial\mathbf f_2}\cdot\left(\frac{\partial\mathbf f_2}{\partial\mathbf v}\cdot\mathbf u\right)</math>.
+
+=== נגזרות של פונקציות סקלריות של טנזורים מסדר שני ===
+תהי <math>f(\boldsymbol S)</math> פונקציה ממשית של הטנזור מסדר שני <math>\boldsymbol S</math>. הנגזרת של <math>f</math> לפי <math>\boldsymbol S</math>, בכיוון <math>\boldsymbol T</math>, היא ה'''טנזור מסדר שני''' שמוגדר על ידי
+:<math>\frac{\partial f}{\partial\boldsymbol S}:\boldsymbol T=Df(\boldsymbol S)[\boldsymbol T]=\left[\frac d{d\alpha}f(\boldsymbol S+\alpha\boldsymbol T)\right]_{\alpha=0}</math>
+לכל טנזור מסדר שני <math>\boldsymbol T</math>. (כאן <math>\boldsymbol A:\boldsymbol B=A_{ij}B_{ij}</math>, המכפלה הכפולה, היא המקבילה הטנזורית של המכפלה הסקלרית.) לנגזרת יש תכונות של סכום, מכפלה ושרשרת, בדיוק כמו קודם.
+
+==== דוגמה מחושבת: הנגזרת של העקבה ושל <math>\operatorname{tr}(\boldsymbol S^2)</math> ====
+# <math>f=\operatorname{tr}\boldsymbol S</math>: <math>\operatorname{tr}(\boldsymbol S+\alpha\boldsymbol T)=\operatorname{tr}\boldsymbol S+\alpha\operatorname{tr}\boldsymbol T</math>. הנגזרת: <math>\operatorname{tr}\boldsymbol T=\boldsymbol1:\boldsymbol T</math>, ולכן <math>\partial\operatorname{tr}\boldsymbol S/\partial\boldsymbol S=\boldsymbol1</math>.
+# <math>f=\operatorname{tr}(\boldsymbol S^2)</math>: <math>(\boldsymbol S+\alpha\boldsymbol T)^2=\boldsymbol S^2+\alpha(\boldsymbol S\boldsymbol T+\boldsymbol T\boldsymbol S)+\alpha^2\boldsymbol T^2</math>. העקבה של האיבר הליניארי היא <math>2\operatorname{tr}(\boldsymbol S\boldsymbol T)=2\boldsymbol S^\textsf T:\boldsymbol T</math>. לכן <math>\partial\operatorname{tr}(\boldsymbol S^2)/\partial\boldsymbol S=2\boldsymbol S^\textsf T</math>.
+# '''לכן''' ל-<math>I_2=\tfrac12[(\operatorname{tr}\boldsymbol S)^2-\operatorname{tr}\boldsymbol S^2]</math>: <math>\partial I_2/\partial\boldsymbol S=\operatorname{tr}\boldsymbol S\,\boldsymbol1-\boldsymbol S^\textsf T</math>, בהתאם לנוסחה בהמשך.
+
+=== נגזרות של פונקציות טנזוריות של טנזורים מסדר שני ===
+תהי <math>\boldsymbol F(\boldsymbol S)</math> פונקציה עם ערכים בטנזורים מסדר שני, של הטנזור מסדר שני <math>\boldsymbol S</math>. הנגזרת שלה לפי <math>\boldsymbol S</math>, בכיוון <math>\boldsymbol T</math>, היא ה'''טנזור מסדר רביעי''' שמוגדר על ידי
+:<math>\frac{\partial\boldsymbol F}{\partial\boldsymbol S}:\boldsymbol T=D\boldsymbol F(\boldsymbol S)[\boldsymbol T]=\left[\frac d{d\alpha}\boldsymbol F(\boldsymbol S+\alpha\boldsymbol T)\right]_{\alpha=0}</math>
+לכל טנזור מסדר שני <math>\boldsymbol T</math>.
+
+תכונות:
+# אם <math>\boldsymbol F=\boldsymbol F_1+\boldsymbol F_2</math>, אז <math>\frac{\partial\boldsymbol F}{\partial\boldsymbol S}:\boldsymbol T=\left(\frac{\partial\boldsymbol F_1}{\partial\boldsymbol S}+\frac{\partial\boldsymbol F_2}{\partial\boldsymbol S}\right):\boldsymbol T</math>.
+# אם <math>\boldsymbol F=\boldsymbol F_1\cdot\boldsymbol F_2</math>, אז <math>\frac{\partial\boldsymbol F}{\partial\boldsymbol S}:\boldsymbol T=\left(\frac{\partial\boldsymbol F_1}{\partial\boldsymbol S}:\boldsymbol T\right)\cdot\boldsymbol F_2+\boldsymbol F_1\cdot\left(\frac{\partial\boldsymbol F_2}{\partial\boldsymbol S}:\boldsymbol T\right)</math> (הסדר חשוב: טנזורים לא מתחלפים).
+# אם <math>\boldsymbol F=\boldsymbol F_1(\boldsymbol F_2(\boldsymbol S))</math>, אז <math>\frac{\partial\boldsymbol F}{\partial\boldsymbol S}:\boldsymbol T=\frac{\partial\boldsymbol F_1}{\partial\boldsymbol F_2}:\left(\frac{\partial\boldsymbol F_2}{\partial\boldsymbol S}:\boldsymbol T\right)</math>.
+# אם <math>f=f_1(\boldsymbol F_2(\boldsymbol S))</math>, אז <math>\frac{\partial f}{\partial\boldsymbol S}:\boldsymbol T=\frac{\partial f_1}{\partial\boldsymbol F_2}:\left(\frac{\partial\boldsymbol F_2}{\partial\boldsymbol S}:\boldsymbol T\right)</math>.
+
+== גרדיאנט של שדה טנזורי ==
+ה[[גרדיאנט]] <math>\boldsymbol\nabla\boldsymbol T</math> של שדה טנזורי <math>\boldsymbol T(\mathbf x)</math>, בכיוון של וקטור קבוע שרירותי <math>\mathbf c</math>, מוגדר כך:
+:<math>\boldsymbol\nabla\boldsymbol T\cdot\mathbf c=\left.\frac d{d\alpha}\boldsymbol T(\mathbf x+\alpha\mathbf c)\right|_{\alpha=0}.</math>
+הגרדיאנט של [[שדה טנזורי]] מסדר <math>n</math> הוא שדה טנזורי מסדר <math>n+1</math>.
+
+=== קואורדינטות קרטזיות ===
+(עם [[מוסכמת הסכימה של איינשטיין]].) אם <math>\mathbf e_1,\mathbf e_2,\mathbf e_3</math> הם וקטורי הבסיס במערכת [[קואורדינטות קרטזיות]], עם קואורדינטות <math>(x_1,x_2,x_3)</math>, הגרדיאנט של <math>\boldsymbol T</math> הוא
+:<math>\boldsymbol\nabla\boldsymbol T=\frac{\partial\boldsymbol T}{\partial x_i}\otimes\mathbf e_i.</math>
+'''הוכחה:''' נכתוב <math>\mathbf x=x_i\mathbf e_i</math>, <math>\mathbf c=c_i\mathbf e_i</math>, ו-<math>\mathbf y=\mathbf x+\alpha\mathbf c</math>. לפי כלל השרשרת, <math>\frac d{d\alpha}\boldsymbol T(y_1,y_2,y_3)=\frac{\partial\boldsymbol T}{\partial y_i}\frac{\partial y_i}{\partial\alpha}=\frac{\partial\boldsymbol T}{\partial y_i}c_i</math>. ב-<math>\alpha=0</math>, <math>\mathbf y=\mathbf x</math>, ולכן <math>\boldsymbol\nabla\boldsymbol T\cdot\mathbf c=\frac{\partial\boldsymbol T}{\partial x_i}c_i=\frac{\partial\boldsymbol T}{\partial x_i}(\mathbf e_i\cdot\mathbf c)=\left[\frac{\partial\boldsymbol T}{\partial x_i}\otimes\mathbf e_i\right]\cdot\mathbf c</math>. ∎
+
+וקטורי הבסיס במערכת קרטזית לא משתנים, ולכן לשדה סקלרי <math>\phi</math>, לשדה וקטורי <math>\mathbf v</math> ולשדה טנזורי מסדר שני <math>\boldsymbol S</math>:
+:<math>\boldsymbol\nabla\phi=\phi_{,i}\mathbf e_i,\qquad\boldsymbol\nabla\mathbf v=v_{j,i}\,\mathbf e_j\otimes\mathbf e_i,\qquad\boldsymbol\nabla\boldsymbol S=S_{jk,i}\,\mathbf e_j\otimes\mathbf e_k\otimes\mathbf e_i.</math>
+
+=== קואורדינטות עקומות ===
+אם <math>\mathbf g^1,\mathbf g^2,\mathbf g^3</math> הם [[קו-וריאנטיות וקונטרה-וריאנטיות|וקטורי הבסיס הקונטרה-וריאנטיים]] במערכת [[קואורדינטות עקומות]], עם קואורדינטות <math>(\xi^1,\xi^2,\xi^3)</math>, הגרדיאנט הוא <math>\boldsymbol\nabla\boldsymbol T=\frac{\partial\boldsymbol T}{\partial\xi^i}\otimes\mathbf g^i</math>. מכאן:
+:<math>\boldsymbol\nabla\phi=\frac{\partial\phi}{\partial\xi^i}\mathbf g^i,</math>
+:<math>\boldsymbol\nabla\mathbf v=\frac{\partial(v^j\mathbf g_j)}{\partial\xi^i}\otimes\mathbf g^i=\left(\frac{\partial v^j}{\partial\xi^i}+v^k\Gamma^j_{ik}\right)\mathbf g_j\otimes\mathbf g^i=\left(\frac{\partial v_j}{\partial\xi^i}-v_k\Gamma^k_{ij}\right)\mathbf g^j\otimes\mathbf g^i,</math>
+:<math>\boldsymbol\nabla\boldsymbol S=\left(\frac{\partial S_{jk}}{\partial\xi^i}-S_{lk}\Gamma^l_{ij}-S_{jl}\Gamma^l_{ik}\right)\mathbf g^j\otimes\mathbf g^k\otimes\mathbf g^i,</math>
+כאשר [[סמל כריסטופל]] <math>\Gamma^k_{ij}</math> מוגדר על ידי <math>\Gamma^k_{ij}\mathbf g_k=\frac{\partial\mathbf g_i}{\partial\xi^j}</math>, כלומר <math>\Gamma^k_{ij}=\frac{\partial\mathbf g_i}{\partial\xi^j}\cdot\mathbf g^k=-\mathbf g_i\cdot\frac{\partial\mathbf g^k}{\partial\xi^j}</math>. '''הסיבה לאיברים הנוספים:''' בקואורדינטות עקומות, וקטורי הבסיס משתנים ממקום למקום, וגם אותם צריך לגזור (כלל המכפלה).
+
+==== קואורדינטות גליליות ====
+ב[[קואורדינטות גליליות]] (בבסיס היחידה הפיזיקלי <math>\mathbf e_r,\mathbf e_\theta,\mathbf e_z</math>, שבו <math>\partial\mathbf e_r/\partial\theta=\mathbf e_\theta</math> ו-<math>\partial\mathbf e_\theta/\partial\theta=-\mathbf e_r</math>):
+:<math>\boldsymbol\nabla\phi=\frac{\partial\phi}{\partial r}\mathbf e_r+\frac1r\frac{\partial\phi}{\partial\theta}\mathbf e_\theta+\frac{\partial\phi}{\partial z}\mathbf e_z,</math>
+:<math>\begin{align}\boldsymbol\nabla\mathbf v={}&\frac{\partial v_r}{\partial r}\mathbf e_r\otimes\mathbf e_r+\frac1r\left(\frac{\partial v_r}{\partial\theta}-v_\theta\right)\mathbf e_r\otimes\mathbf e_\theta+\frac{\partial v_r}{\partial z}\mathbf e_r\otimes\mathbf e_z\\&+\frac{\partial v_\theta}{\partial r}\mathbf e_\theta\otimes\mathbf e_r+\frac1r\left(\frac{\partial v_\theta}{\partial\theta}+v_r\right)\mathbf e_\theta\otimes\mathbf e_\theta+\frac{\partial v_\theta}{\partial z}\mathbf e_\theta\otimes\mathbf e_z\\&+\frac{\partial v_z}{\partial r}\mathbf e_z\otimes\mathbf e_r+\frac1r\frac{\partial v_z}{\partial\theta}\mathbf e_z\otimes\mathbf e_\theta+\frac{\partial v_z}{\partial z}\mathbf e_z\otimes\mathbf e_z.\end{align}</math>
+(הגרדיאנט של טנזור מסדר שני בקואורדינטות גליליות מכיל 27 רכיבים, באותו מבנה: לכל רכיב <math>1/r</math> שמתאים לגזירה לפי <math>\theta</math>, מתווספים איברים מסיבוב וקטורי הבסיס, למשל <math>\frac1r\left[\frac{\partial S_{rr}}{\partial\theta}-(S_{\theta r}+S_{r\theta})\right]</math> ברכיב <math>rr\theta</math> ו-<math>\frac1r\left[\frac{\partial S_{r\theta}}{\partial\theta}+(S_{rr}-S_{\theta\theta})\right]</math> ברכיב <math>r\theta\theta</math>.)
+
+[[קובץ:TDR-2-lame.svg|ממוזער|500px|משמאל: סיבוב קשיח, <math>\mathbf v=\omega r\mathbf e_\theta</math>. הרכיב <math>v_\theta=\omega r</math> לא תלוי ב-<math>\theta</math>, ובכל זאת לגרדיאנט יש רכיב <math>-v_\theta/r=-\omega</math>, כי וקטורי הבסיס מסתובבים. מימין: המאמצים בצילינדר עבה תחת לחץ פנימי (פתרון לאמה), מהמשוואה <math>\boldsymbol\nabla\cdot\boldsymbol\sigma=0</math> בקואורדינטות גליליות.]]
+
+==== דוגמה מחושבת: סיבוב קשיח ====
+<math>\mathbf v=\omega r\mathbf e_\theta</math> (<math>v_r=v_z=0</math>, <math>v_\theta=\omega r</math>).
+# '''הרכיבים שאינם אפס:''' <math>(\nabla\mathbf v)_{r\theta}=\frac1r(0-\omega r)=-\omega</math>, ו-<math>(\nabla\mathbf v)_{\theta r}=\partial v_\theta/\partial r=\omega</math>. כל השאר אפס (למשל <math>(\nabla\mathbf v)_{\theta\theta}=\frac1r(0+0)=0</math>).
+# '''החלק הסימטרי''' (קצב העיוות) הוא אפס: <math>\tfrac12(-\omega+\omega)=0</math>. סיבוב קשיח לא מעוות את החומר. ✓
+# '''החלק האנטי-סימטרי''' (הספין) הוא <math>\pm\omega</math>, והערבוליות היא <math>2\omega</math>. ✓
+# '''בלי האיבר <math>-v_\theta/r</math>''' היה מתקבל קצב עיוות של <math>\omega/2</math>: סיבוב פשוט היה נראה כמו גזירה. זו בדיוק הטעות שהאיברים "הנוספים" מונעים.
+
+== דיברגנץ של שדה טנזורי ==
+ה[[דיברגנץ]] של שדה טנזורי <math>\boldsymbol T(\mathbf x)</math> מוגדר ביחס רקורסיבי:
+:<math>(\boldsymbol\nabla\cdot\boldsymbol T)\cdot\mathbf c=\boldsymbol\nabla\cdot\left(\mathbf c\cdot\boldsymbol T^\textsf T\right);\qquad\boldsymbol\nabla\cdot\mathbf v=\operatorname{tr}(\boldsymbol\nabla\mathbf v),</math>
+כאשר <math>\mathbf c</math> וקטור קבוע שרירותי ו-<math>\mathbf v</math> [[שדה וקטורי]]. אם <math>\boldsymbol T</math> שדה טנזורי מסדר <math>n>1</math>, הדיברגנץ הוא טנזור מסדר <math>n-1</math>.
+
+=== קואורדינטות קרטזיות ===
+:<math>\boldsymbol\nabla\cdot\mathbf v=\frac{\partial v_i}{\partial x_i}=v_{i,i},\qquad\boldsymbol\nabla\cdot\boldsymbol S=\frac{\partial S_{ik}}{\partial x_i}\mathbf e_k=S_{ik,i}\mathbf e_k.</math>
+שימו לב ש-<math>\boldsymbol\nabla\cdot\boldsymbol S\ne\boldsymbol\nabla\cdot\boldsymbol S^\textsf T</math> באופן כללי. לטנזור סימטרי (כמו טנזור המאמצים), כותבים לעתים קרובות <math>\boldsymbol\nabla\cdot\boldsymbol S=S_{ki,i}\mathbf e_k</math>. לפעמים משתמשים בביטוי הזה כהגדרה של <math>\boldsymbol\nabla\cdot\boldsymbol S</math> (או <math>\operatorname{div}\boldsymbol S</math>) גם לטנזור לא סימטרי, אבל הגדרה כזאת לא עקבית עם שאר הערך. ההבדל הוא אם גוזרים לפי השורות או לפי העמודות של <math>\boldsymbol S</math>, וזו מוסכמה. דוגמה: אם <math>\boldsymbol S=\boldsymbol\nabla\mathbf v</math> בקואורדינטות קרטזיות,
+:<math>\boldsymbol\nabla\cdot(\boldsymbol\nabla\mathbf v)=\boldsymbol\nabla\cdot(v_{i,j}\mathbf e_i\otimes\mathbf e_j)=v_{i,ji}\mathbf e_j=\boldsymbol\nabla(\boldsymbol\nabla\cdot\mathbf v),</math>
+:<math>\boldsymbol\nabla\cdot\left[(\boldsymbol\nabla\mathbf v)^\textsf T\right]=\boldsymbol\nabla\cdot(v_{j,i}\mathbf e_i\otimes\mathbf e_j)=v_{j,ii}\mathbf e_j=\nabla^2\mathbf v.</math>
+התוצאה האחרונה שקולה להגדרה החלופית <math>(\boldsymbol\nabla\cdot)_\text{alt}(\boldsymbol\nabla\mathbf v)=v_{i,jj}\mathbf e_i=\nabla^2\mathbf v</math>. '''הלקח:''' באותה כתיבה, <math>\boldsymbol\nabla\cdot\boldsymbol\nabla\mathbf v</math>, אפשר לקבל <math>\nabla(\nabla\cdot\mathbf v)</math> או <math>\nabla^2\mathbf v</math>, לפי המוסכמה. ב[[משוואות נאוויה–סטוקס]], <math>\nabla\cdot\boldsymbol\sigma</math> עם <math>\boldsymbol\sigma=\mu(\nabla\mathbf v+\nabla\mathbf v^\textsf T)</math> נותן <math>\mu[\nabla^2\mathbf v+\nabla(\nabla\cdot\mathbf v)]</math>, וכאן שני הסדרים מופיעים יחד.
+
+=== קואורדינטות עקומות ===
+בקואורדינטות עקומות:
+:<math>\boldsymbol\nabla\cdot\mathbf v=\frac{\partial v^i}{\partial\xi^i}+v^k\Gamma^i_{ik},</math>
+:<math>\boldsymbol\nabla\cdot\boldsymbol S=\left[\frac{\partial S^{ij}}{\partial q^i}+\Gamma^i_{il}S^{lj}+\Gamma^j_{il}S^{il}\right]\mathbf b_j=\left[\frac{\partial S^i{}_j}{\partial q^i}+\Gamma^i_{il}S^l{}_j-\Gamma^l_{ij}S^i{}_l\right]\mathbf b^j.</math>
+(<math>\Gamma^i_{ik}=\partial_k\ln\sqrt g</math>, ולכן <math>\nabla\cdot\mathbf v=\frac1{\sqrt g}\partial_i(\sqrt gv^i)</math>.)
+
+==== קואורדינטות גליליות ====
+:<math>\boldsymbol\nabla\cdot\mathbf v=\frac{\partial v_r}{\partial r}+\frac1r\left(\frac{\partial v_\theta}{\partial\theta}+v_r\right)+\frac{\partial v_z}{\partial z},</math>
+:<math>\begin{align}\boldsymbol\nabla\cdot\boldsymbol S={}&\frac{\partial S_{rr}}{\partial r}\mathbf e_r+\frac{\partial S_{r\theta}}{\partial r}\mathbf e_\theta+\frac{\partial S_{rz}}{\partial r}\mathbf e_z\\&+\frac1r\left[\frac{\partial S_{\theta r}}{\partial\theta}+(S_{rr}-S_{\theta\theta})\right]\mathbf e_r+\frac1r\left[\frac{\partial S_{\theta\theta}}{\partial\theta}+(S_{r\theta}+S_{\theta r})\right]\mathbf e_\theta+\frac1r\left[\frac{\partial S_{\theta z}}{\partial\theta}+S_{rz}\right]\mathbf e_z\\&+\frac{\partial S_{zr}}{\partial z}\mathbf e_r+\frac{\partial S_{z\theta}}{\partial z}\mathbf e_\theta+\frac{\partial S_{zz}}{\partial z}\mathbf e_z.\end{align}</math>
+
+==== דוגמה מחושבת: צילינדר עבה תחת לחץ (בעיית לאמה) ====
+צינור עבה, רדיוס פנימי <math>a</math> ורדיוס חיצוני <math>b</math>, עם לחץ פנימי <math>p</math>. מסימטריה, <math>\sigma_{rr}(r)</math> ו-<math>\sigma_{\theta\theta}(r)</math> בלבד.
+# '''שיווי משקל''' (הרכיב <math>r</math> של <math>\nabla\cdot\boldsymbol\sigma=0</math>, מהנוסחה למעלה): <math>\frac{d\sigma_{rr}}{dr}+\frac{\sigma_{rr}-\sigma_{\theta\theta}}r=0</math>. האיבר השני מגיע כולו מסיבוב וקטורי הבסיס.
+# '''הפתרון''' (עם תנאי תאימות לעיוות בגמישות ליניארית): <math>\sigma_{rr}=A-B/r^2</math>, <math>\sigma_{\theta\theta}=A+B/r^2</math>. בדיקה: <math>2B/r^3+(-2B/r^2)/r=0</math>. ✓
+# '''תנאי שפה:''' <math>\sigma_{rr}(a)=-p</math>, <math>\sigma_{rr}(b)=0</math>, ולכן <math>A=\frac{pa^2}{b^2-a^2}</math>, <math>B=\frac{pa^2b^2}{b^2-a^2}</math>.
+# '''מספרים:''' <math>a=0.1</math> מטר, <math>b=0.2</math> מטר, <math>p=10</math> מגה-פסקל: <math>A=10\times0.01/0.03=3.33</math> מגה-פסקל, <math>B=0.133</math> מגה-פסקל·מ"ר. המאמץ ההיקפי בדופן הפנימית: <math>\sigma_{\theta\theta}(a)=3.33+13.33=16.67</math> מגה-פסקל, פי 1.67 מהלחץ. הנוסחה של צינור דק, <math>pa/t=10\times0.1/0.1=10</math>, מעריכה את המאמץ בחסר של 40%.
+
+== רוטור של שדה טנזורי ==
+ה[[רוטור (מתמטיקה)|רוטור]] של שדה טנזורי <math>\boldsymbol T(\mathbf x)</math> מסדר <math>n>1</math> מוגדר גם הוא ביחס רקורסיבי:
+:<math>(\boldsymbol\nabla\times\boldsymbol T)\cdot\mathbf c=\boldsymbol\nabla\times(\mathbf c\cdot\boldsymbol T);\qquad(\boldsymbol\nabla\times\mathbf v)\cdot\mathbf c=\boldsymbol\nabla\cdot(\mathbf v\times\mathbf c),</math>
+כאשר <math>\mathbf c</math> וקטור קבוע שרירותי ו-<math>\mathbf v</math> שדה וקטורי.
+
+=== רוטור של שדה טנזורי מסדר ראשון (שדה וקטורי) ===
+נתבונן בשדה וקטורי <math>\mathbf v</math> ובווקטור קבוע שרירותי <math>\mathbf c</math>. בכתיב אינדקסים, ה[[מכפלה וקטורית|מכפלה הווקטורית]] היא <math>\mathbf v\times\mathbf c=\varepsilon_{ijk}v_jc_k\mathbf e_i</math>, כאשר <math>\varepsilon_{ijk}</math> הוא [[סמל לוי-צ'יוויטה]]. אז <math>\boldsymbol\nabla\cdot(\mathbf v\times\mathbf c)=\varepsilon_{ijk}v_{j,i}c_k=(\varepsilon_{ijk}v_{j,i}\mathbf e_k)\cdot\mathbf c=(\boldsymbol\nabla\times\mathbf v)\cdot\mathbf c</math>, ולכן <math>\boldsymbol\nabla\times\mathbf v=\varepsilon_{ijk}v_{j,i}\mathbf e_k</math>.
+
+=== רוטור של שדה טנזורי מסדר שני ===
+לטנזור מסדר שני <math>\boldsymbol S</math>, <math>\mathbf c\cdot\boldsymbol S=c_mS_{mj}\mathbf e_j</math>. לכן, לפי ההגדרה של רוטור של שדה וקטורי,
+:<math>\boldsymbol\nabla\times(\mathbf c\cdot\boldsymbol S)=\varepsilon_{ijk}c_mS_{mj,i}\mathbf e_k=(\varepsilon_{ijk}S_{mj,i}\mathbf e_k\otimes\mathbf e_m)\cdot\mathbf c=(\boldsymbol\nabla\times\boldsymbol S)\cdot\mathbf c,</math>
+ולכן <math>\boldsymbol\nabla\times\boldsymbol S=\varepsilon_{ijk}S_{mj,i}\mathbf e_k\otimes\mathbf e_m</math>.
+
+=== זהויות עם רוטור של שדה טנזורי ===
+הזהות הנפוצה ביותר עם רוטור של שדה טנזורי <math>\boldsymbol T</math> היא <math>\boldsymbol\nabla\times(\boldsymbol\nabla\boldsymbol T)=\boldsymbol0</math>. היא נכונה לשדות טנזוריים מכל סדר. במקרה החשוב של שדה וקטורי <math>\mathbf v</math> (כש-<math>\boldsymbol S=\nabla\mathbf v</math>, <math>S_{mj}=v_{m,j}</math>), הזהות אומרת <math>\varepsilon_{ijk}v_{m,ji}=0</math>, כלומר <math>v_{m,ij}-v_{m,ji}=0</math>: סדר הגזירה לא משנה ([[משפט שוורץ]]). '''והכיוון ההפוך חשוב ביותר:''' אם שדה טנזורי מסדר שני <math>\boldsymbol S</math> מקיים <math>\nabla\times\boldsymbol S=\boldsymbol0</math> בתחום פשוט קשר, אז הוא גרדיאנט של שדה וקטורי. זה הבסיס ל'''תנאי התאימות''' ב[[תורת הגמישות]]: שדה עיוות שרירותי לא בהכרח נובע מהזזה, וכדי שינבע מהזזה, צריך שהרוטור הכפול שלו יתאפס (<math>\nabla\times(\nabla\times\boldsymbol\varepsilon)^\textsf T=\boldsymbol0</math>, תנאי סן-ונאן).
+
+== הנגזרת של הדטרמיננטה של טנזור מסדר שני ==
+הנגזרת של ה[[דטרמיננטה]] של טנזור מסדר שני <math>\boldsymbol A</math> היא
+:<math>\frac\partial{\partial\boldsymbol A}\det(\boldsymbol A)=\det(\boldsymbol A)\left[\boldsymbol A^{-1}\right]^\textsf T\qquad(\text{[[נוסחת יעקובי]]}).</math>
+ב[[בסיס אורתונורמלי]], אפשר לכתוב את הרכיבים של <math>\boldsymbol A</math> כמטריצה, ואז האגף הימני הוא מטריצת ה[[מינור (אלגברה ליניארית)|קו-פקטורים]].
+
+'''הוכחה:''' תהי <math>f(\boldsymbol A)=\det\boldsymbol A</math>.
+# '''לפי ההגדרה:''' <math>\frac{\partial f}{\partial\boldsymbol A}:\boldsymbol T=\left.\frac d{d\alpha}\det(\boldsymbol A+\alpha\boldsymbol T)\right|_{\alpha=0}</math>.
+# '''פירוק:''' <math>\boldsymbol A+\alpha\boldsymbol T=\boldsymbol A(\boldsymbol1+\alpha\boldsymbol A^{-1}\boldsymbol T)</math>, ולכן <math>\det(\boldsymbol A+\alpha\boldsymbol T)=\det\boldsymbol A\cdot\det(\boldsymbol1+\alpha\boldsymbol B)</math>, עם <math>\boldsymbol B=\boldsymbol A^{-1}\boldsymbol T</math>.
+# '''הפולינום האופייני:''' <math>\det(\lambda\boldsymbol1+\boldsymbol B)=\lambda^3+I_1(\boldsymbol B)\lambda^2+I_2(\boldsymbol B)\lambda+I_3(\boldsymbol B)</math>. עם <math>\lambda=1/\alpha</math> וכפל ב-<math>\alpha^3</math>: <math>\det(\boldsymbol1+\alpha\boldsymbol B)=1+I_1(\boldsymbol B)\alpha+I_2(\boldsymbol B)\alpha^2+I_3(\boldsymbol B)\alpha^3</math>.
+# '''הגזירה ב-<math>\alpha=0</math>''' נותנת <math>\det\boldsymbol A\cdot I_1(\boldsymbol B)=\det\boldsymbol A\operatorname{tr}(\boldsymbol A^{-1}\boldsymbol T)=\det\boldsymbol A\left[\boldsymbol A^{-1}\right]^\textsf T:\boldsymbol T</math>.
+# '''מאחר ש-<math>\boldsymbol T</math> שרירותי''', <math>\frac{\partial f}{\partial\boldsymbol A}=\det\boldsymbol A\left[\boldsymbol A^{-1}\right]^\textsf T</math>. ∎
+
+[[קובץ:TDR-1-jacobi.svg|ממוזער|500px|משמאל: <math>\det(\boldsymbol A+\alpha\boldsymbol T)</math> כפונקציה של <math>\alpha</math> (כחול) והמשיק שלה ב-<math>\alpha=0</math> (מקווקו), עם שיפוע <math>\det\boldsymbol A\operatorname{tr}(\boldsymbol A^{-1}\boldsymbol T)=3.25</math>. מימין: ארבעת הרכיבים של <math>(\boldsymbol A+\alpha\boldsymbol T)^{-1}</math> והמשיקים שלהם, <math>\boldsymbol A^{-1}-\alpha\boldsymbol A^{-1}\boldsymbol T\boldsymbol A^{-1}</math>.]]
+
+==== דוגמה מחושבת: נוסחת יעקובי בשני ממדים ====
+<math>\boldsymbol A=\begin{pmatrix}2&1\\0.5&3\end{pmatrix}</math>, <math>\boldsymbol T=\begin{pmatrix}1&-0.5\\0.8&0.4\end{pmatrix}</math>.
+# '''פיתוח ישיר:''' <math>\det(\boldsymbol A+\alpha\boldsymbol T)=(2+\alpha)(3+0.4\alpha)-(1-0.5\alpha)(0.5+0.8\alpha)</math>. האיבר החופשי: <math>6-0.5=5.5</math>. המקדם של <math>\alpha</math>: <math>0.8+3-0.8+0.25=3.25</math>.
+# '''לפי הנוסחה:''' <math>\det\boldsymbol A\,\boldsymbol A^{-1}=\operatorname{adj}\boldsymbol A=\begin{pmatrix}3&-1\\-0.5&2\end{pmatrix}</math>. <math>\operatorname{tr}(\operatorname{adj}\boldsymbol A\cdot\boldsymbol T)=(3\times1+(-1)\times0.8)+((-0.5)\times(-0.5)+2\times0.4)=2.2+1.05=3.25</math>. ✓
+# '''יישום פיזיקלי:''' ב[[מכניקת הרצף]], <math>J=\det\boldsymbol F</math> הוא היחס בין נפח אחרי העיוות לנפח לפניו. קצב השינוי שלו: <math>\dot J=J\operatorname{tr}(\boldsymbol F^{-1}\dot{\boldsymbol F})=J\,\nabla\cdot\mathbf v</math>. מכאן [[משוואת הרציפות]]: חומר שהזרימה שלו ללא דיברגנץ שומר על הנפח.
+# '''עיוות קטן''': <math>\det(\boldsymbol1+\boldsymbol\varepsilon)\approx1+\operatorname{tr}\boldsymbol\varepsilon</math>. התפשטות תרמית איזוטרופית, <math>\boldsymbol\varepsilon=\alpha\Delta T\boldsymbol1</math>: שינוי נפח <math>(1+\alpha\Delta T)^3-1\approx3\alpha\Delta T</math>. לנחושת (<math>\alpha=16.5\times10^{-6}</math>) ב-100 מעלות: <math>(1.00165)^3-1=4.958\times10^{-3}</math>, לעומת <math>3\alpha\Delta T=4.950\times10^{-3}</math>. ההפרש (0.16%) הוא האיבר הריבועי, <math>3(\alpha\Delta T)^2</math>.
+
+== הנגזרות של האינווריאנטים של טנזור מסדר שני ==
+האינווריאנטים העיקריים של טנזור מסדר שני הם
+:<math>I_1(\boldsymbol A)=\operatorname{tr}\boldsymbol A,\qquad I_2(\boldsymbol A)=\tfrac12\left[(\operatorname{tr}\boldsymbol A)^2-\operatorname{tr}\boldsymbol A^2\right],\qquad I_3(\boldsymbol A)=\det\boldsymbol A.</math>
+הנגזרות שלהם לפי <math>\boldsymbol A</math> הן
+:<math>\frac{\partial I_1}{\partial\boldsymbol A}=\boldsymbol1,\qquad\frac{\partial I_2}{\partial\boldsymbol A}=I_1\boldsymbol1-\boldsymbol A^\textsf T,\qquad\frac{\partial I_3}{\partial\boldsymbol A}=\det\boldsymbol A\left[\boldsymbol A^{-1}\right]^\textsf T=\left(\boldsymbol A^2-I_1\boldsymbol A+I_2\boldsymbol1\right)^\textsf T.</math>
+
+'''הוכחה:''' את הנגזרת של <math>I_3</math> כבר מצאנו. לשאר, נחזור לפולינום האופייני, <math>\det(\lambda\boldsymbol1+\boldsymbol A)=\lambda^3+I_1\lambda^2+I_2\lambda+I_3</math>.
+# '''גזירה של שני האגפים לפי <math>\boldsymbol A</math>''' (עם נוסחת יעקובי באגף השמאלי): <math>\frac{\partial I_1}{\partial\boldsymbol A}\lambda^2+\frac{\partial I_2}{\partial\boldsymbol A}\lambda+\frac{\partial I_3}{\partial\boldsymbol A}=\det(\lambda\boldsymbol1+\boldsymbol A)\left[(\lambda\boldsymbol1+\boldsymbol A)^{-1}\right]^\textsf T</math>.
+# '''כפל משמאל ב-<math>(\lambda\boldsymbol1+\boldsymbol A)^\textsf T=\lambda\boldsymbol1+\boldsymbol A^\textsf T</math>:'''
+:<math>\left(\lambda\boldsymbol1+\boldsymbol A^\textsf T\right)\left[\frac{\partial I_1}{\partial\boldsymbol A}\lambda^2+\frac{\partial I_2}{\partial\boldsymbol A}\lambda+\frac{\partial I_3}{\partial\boldsymbol A}\right]=\left(\lambda^3+I_1\lambda^2+I_2\lambda+I_3\right)\boldsymbol1.</math>
+# '''השוואת מקדמים''' של כל חזקה של <math>\lambda</math> (מאחר שהשוויון נכון לכל <math>\lambda</math>):
+#* <math>\lambda^3</math>: <math>\frac{\partial I_1}{\partial\boldsymbol A}=\boldsymbol1</math>.
+#* <math>\lambda^2</math>: <math>\frac{\partial I_2}{\partial\boldsymbol A}+\boldsymbol A^\textsf T\frac{\partial I_1}{\partial\boldsymbol A}=I_1\boldsymbol1</math>, ולכן <math>\frac{\partial I_2}{\partial\boldsymbol A}=I_1\boldsymbol1-\boldsymbol A^\textsf T</math>.
+#* <math>\lambda^1</math>: <math>\frac{\partial I_3}{\partial\boldsymbol A}+\boldsymbol A^\textsf T\frac{\partial I_2}{\partial\boldsymbol A}=I_2\boldsymbol1</math>, ולכן <math>\frac{\partial I_3}{\partial\boldsymbol A}=I_2\boldsymbol1-\boldsymbol A^\textsf T(I_1\boldsymbol1-\boldsymbol A^\textsf T)=\left(\boldsymbol A^2-I_1\boldsymbol A+I_2\boldsymbol1\right)^\textsf T</math>.
+#* <math>\lambda^0</math>: <math>\boldsymbol A^\textsf T\frac{\partial I_3}{\partial\boldsymbol A}=I_3\boldsymbol1</math>. עם התוצאה הקודמת, זה <math>\boldsymbol A^3-I_1\boldsymbol A^2+I_2\boldsymbol A-I_3\boldsymbol1=\boldsymbol0</math>: '''[[משפט קיילי–המילטון]]'''. ∎
+
+==== דוגמה מחושבת: האינווריאנטים של מטריצה אלכסונית ====
+<math>\boldsymbol A=\mathrm{diag}(1,2,3)</math>.
+# <math>I_1=6</math>, <math>I_2=\tfrac12(36-14)=11</math> (או <math>1\cdot2+2\cdot3+3\cdot1=11</math>), <math>I_3=6</math>.
+# '''בדיקה:''' <math>(\lambda+1)(\lambda+2)(\lambda+3)=\lambda^3+6\lambda^2+11\lambda+6</math>. ✓
+# '''<math>\partial I_3/\partial\boldsymbol A</math>:''' <math>\boldsymbol A^2-6\boldsymbol A+11\boldsymbol1=\mathrm{diag}(1-6+11,4-12+11,9-18+11)=\mathrm{diag}(6,3,2)</math>. ולפי יעקובי: <math>\det\boldsymbol A\cdot\boldsymbol A^{-1}=6\,\mathrm{diag}(1,\tfrac12,\tfrac13)=\mathrm{diag}(6,3,2)</math>. ✓
+# '''פירוש:''' <math>\partial(abc)/\partial a=bc=6</math>, <math>\partial/\partial b=ac=3</math>, <math>\partial/\partial c=ab=2</math>.
+
+'''יישום: מודל ניאו-הוקי.''' בחומר [[גמישות-על|היפר-אלסטי]] כמו גומי, אנרגיית העיוות היא פונקציה של האינווריאנטים של <math>\boldsymbol C=\boldsymbol F^\textsf T\boldsymbol F</math>, למשל <math>W=\frac\mu2(I_1-3)</math>. המאמץ (פיולה–קירכהוף השני) הוא <math>\boldsymbol S=2\partial W/\partial\boldsymbol C=\mu\boldsymbol1</math> (ועוד לחץ שמבטיח אי-דחיסות). במתיחה חד-צירית של חומר בלתי דחיס, <math>\lambda_1=\lambda</math>, <math>\lambda_2=\lambda_3=\lambda^{-1/2}</math>, ומקבלים מאמץ הנדסי <math>P=\mu(\lambda-\lambda^{-2})</math>. בעיוות קטן, <math>\lambda=1+\varepsilon</math>: <math>P\approx3\mu\varepsilon</math>, כלומר [[מודול יאנג]] <math>E=3\mu</math>, כצפוי מ-<math>E=2\mu(1+\nu)</math> עם <math>\nu=1/2</math>.
+
+== הנגזרת של טנזור היחידה מסדר שני ==
+יהי <math>\boldsymbol1</math> טנזור היחידה מסדר שני. הנגזרת שלו לפי טנזור מסדר שני <math>\boldsymbol A</math> היא <math>\frac{\partial\boldsymbol1}{\partial\boldsymbol A}:\boldsymbol T=\boldsymbol{\mathsf0}:\boldsymbol T=\boldsymbol0</math>, כי <math>\boldsymbol1</math> לא תלוי ב-<math>\boldsymbol A</math>.
+
+== הנגזרת של טנזור מסדר שני לפי עצמו ==
+יהי <math>\boldsymbol A</math> טנזור מסדר שני. אז <math>\frac{\partial\boldsymbol A}{\partial\boldsymbol A}:\boldsymbol T=\left[\frac\partial{\partial\alpha}(\boldsymbol A+\alpha\boldsymbol T)\right]_{\alpha=0}=\boldsymbol T=\boldsymbol{\mathsf I}:\boldsymbol T</math>, ולכן <math>\frac{\partial\boldsymbol A}{\partial\boldsymbol A}=\boldsymbol{\mathsf I}</math>, כאשר <math>\boldsymbol{\mathsf I}</math> הוא טנזור היחידה מסדר רביעי. בכתיב אינדקסים, בבסיס אורתונורמלי:
+:<math>\boldsymbol{\mathsf I}=\delta_{ik}\delta_{jl}\,\mathbf e_i\otimes\mathbf e_j\otimes\mathbf e_k\otimes\mathbf e_l.</math>
+מכאן <math>\frac{\partial\boldsymbol A^\textsf T}{\partial\boldsymbol A}:\boldsymbol T=\boldsymbol{\mathsf I}^\textsf T:\boldsymbol T=\boldsymbol T^\textsf T</math>, עם <math>\boldsymbol{\mathsf I}^\textsf T=\delta_{jk}\delta_{il}\,\mathbf e_i\otimes\mathbf e_j\otimes\mathbf e_k\otimes\mathbf e_l</math>. לכן, אם הטנזור <math>\boldsymbol A</math> סימטרי, גם הנגזרת סימטרית, ומקבלים
+:<math>\frac{\partial\boldsymbol A}{\partial\boldsymbol A}=\boldsymbol{\mathsf I}^{(s)}=\tfrac12\left(\boldsymbol{\mathsf I}+\boldsymbol{\mathsf I}^\textsf T\right)=\tfrac12(\delta_{ik}\delta_{jl}+\delta_{il}\delta_{jk})\,\mathbf e_i\otimes\mathbf e_j\otimes\mathbf e_k\otimes\mathbf e_l.</math>
+(הסיבה: כשגוזרים לפי טנזור סימטרי, הרכיבים <math>A_{12}</math> ו-<math>A_{21}</math> אינם בלתי תלויים, ושינוי בכיוון <math>\boldsymbol T</math> חייב להיות סימטרי. ה-<math>\boldsymbol{\mathsf I}^{(s)}</math> מטיל כל <math>\boldsymbol T</math> על החלק הסימטרי שלו.)
+
+== הנגזרת של ההופכי של טנזור מסדר שני ==
+יהיו <math>\boldsymbol A</math> ו-<math>\boldsymbol T</math> טנזורים מסדר שני. אז
+:<math>\frac\partial{\partial\boldsymbol A}\left(\boldsymbol A^{-1}\right):\boldsymbol T=-\boldsymbol A^{-1}\cdot\boldsymbol T\cdot\boldsymbol A^{-1},</math>
+ובכתיב אינדקסים, בבסיס אורתונורמלי, <math>\frac{\partial A^{-1}_{ij}}{\partial A_{kl}}=-A^{-1}_{ik}A^{-1}_{lj}</math>. כמו כן <math>\frac\partial{\partial\boldsymbol A}\left(\boldsymbol A^{-\textsf T}\right):\boldsymbol T=-\boldsymbol A^{-\textsf T}\cdot\boldsymbol T^\textsf T\cdot\boldsymbol A^{-\textsf T}</math>, כלומר <math>\frac{\partial A^{-1}_{ji}}{\partial A_{kl}}=-A^{-1}_{li}A^{-1}_{jk}</math>. אם הטנזור <math>\boldsymbol A</math> סימטרי, <math>\frac{\partial A^{-1}_{ij}}{\partial A_{kl}}=-\tfrac12\left(A^{-1}_{ik}A^{-1}_{jl}+A^{-1}_{il}A^{-1}_{jk}\right)</math>.
+
+'''הוכחה:''' <math>\boldsymbol A^{-1}\cdot\boldsymbol A=\boldsymbol1</math>, ולכן הנגזרת של המכפלה היא אפס. לפי כלל המכפלה, <math>\left(\frac{\partial\boldsymbol A^{-1}}{\partial\boldsymbol A}:\boldsymbol T\right)\cdot\boldsymbol A+\boldsymbol A^{-1}\cdot\left(\frac{\partial\boldsymbol A}{\partial\boldsymbol A}:\boldsymbol T\right)=\boldsymbol0</math>. האיבר השני הוא <math>\boldsymbol A^{-1}\cdot\boldsymbol T</math>. כפל מימין ב-<math>\boldsymbol A^{-1}</math> נותן את התוצאה. ∎ (זו ההכללה של <math>d(1/a)=-da/a^2</math>; הסדר <math>\boldsymbol A^{-1}\boldsymbol T\boldsymbol A^{-1}</math> חשוב, כי הטנזורים לא מתחלפים.)
+
+==== דוגמה מחושבת: בדיקת סדר ראשון ====
+<math>(\boldsymbol A+\alpha\boldsymbol T)(\boldsymbol A^{-1}-\alpha\boldsymbol A^{-1}\boldsymbol T\boldsymbol A^{-1})=\boldsymbol1-\alpha\boldsymbol T\boldsymbol A^{-1}+\alpha\boldsymbol T\boldsymbol A^{-1}-\alpha^2\boldsymbol T\boldsymbol A^{-1}\boldsymbol T\boldsymbol A^{-1}=\boldsymbol1-\alpha^2(\boldsymbol T\boldsymbol A^{-1})^2</math>. השגיאה מסדר שני ב-<math>\alpha</math>, ולכן הקירוב נכון בסדר ראשון. במספרים (סקלרים): <math>a=2</math>, <math>t=1</math>, <math>\alpha=0.1</math>: <math>1/2.1=0.47619</math>, והקירוב <math>0.5-0.1\times0.25=0.475</math>. השגיאה <math>0.0012</math> בסדר של <math>\alpha^2t^2/a^3=0.00125</math>.
+
+== אינטגרציה בחלקים ==
+פעולה חשובה נוספת שקשורה לנגזרות טנזוריות במכניקת הרצף היא [[אינטגרציה בחלקים]]:
+:<math>\int_\Omega\boldsymbol F\otimes\boldsymbol\nabla\boldsymbol G\,d\Omega=\int_\Gamma\mathbf n\otimes(\boldsymbol F\otimes\boldsymbol G)\,d\Gamma-\int_\Omega\boldsymbol G\otimes\boldsymbol\nabla\boldsymbol F\,d\Omega,</math>
+כאשר <math>\boldsymbol F</math> ו-<math>\boldsymbol G</math> שדות טנזוריים גזירים מכל סדר, <math>\mathbf n</math> הנורמל היחידה כלפי חוץ לתחום <math>\Omega</math> (שהשפה שלו <math>\Gamma</math>), <math>\otimes</math> פעולת מכפלה טנזורית מוכללת, ו-<math>\boldsymbol\nabla</math> אופרטור גרדיאנט מוכלל. כש-<math>\boldsymbol F</math> הוא טנזור היחידה, מקבלים את [[משפט הדיברגנץ]]: <math>\int_\Omega\boldsymbol\nabla\boldsymbol G\,d\Omega=\int_\Gamma\mathbf n\otimes\boldsymbol G\,d\Gamma</math>. בכתיב אינדקסים קרטזי:
+:<math>\int_\Omega F_{ijk\ldots}G_{lmn\ldots,p}\,d\Omega=\int_\Gamma n_pF_{ijk\ldots}G_{lmn\ldots}\,d\Gamma-\int_\Omega G_{lmn\ldots}F_{ijk\ldots,p}\,d\Omega.</math>
+במקרה הפרטי שבו המכפלה היא כיווץ של אינדקס אחד, הגרדיאנט הוא דיברגנץ, ו-<math>\boldsymbol F</math>, <math>\boldsymbol G</math> טנזורים מסדר שני:
+:<math>\int_\Omega\boldsymbol F\cdot(\boldsymbol\nabla\cdot\boldsymbol G)\,d\Omega=\int_\Gamma\mathbf n\cdot\left(\boldsymbol G\cdot\boldsymbol F^\textsf T\right)d\Gamma-\int_\Omega(\boldsymbol\nabla\boldsymbol F):\boldsymbol G^\textsf T\,d\Omega,</math>
+ובכתיב אינדקסים <math>\int_\Omega F_{ij}G_{pj,p}\,d\Omega=\int_\Gamma n_pF_{ij}G_{pj}\,d\Gamma-\int_\Omega G_{pj}F_{ij,p}\,d\Omega</math>.
+
+'''יישום: עקרון העבודה הווירטואלית.''' אם <math>\boldsymbol\sigma</math> טנזור המאמצים ו-<math>\delta\mathbf u</math> הזזה וירטואלית, אינטגרציה בחלקים של <math>\int\delta\mathbf u\cdot(\nabla\cdot\boldsymbol\sigma)</math> נותנת <math>\int_\Omega\boldsymbol\sigma:\nabla\delta\mathbf u\,d\Omega=\int_\Gamma\delta\mathbf u\cdot\mathbf t\,d\Gamma+\int_\Omega\delta\mathbf u\cdot\mathbf b\,d\Omega</math>: העבודה הפנימית שווה לעבודה החיצונית. זו "הצורה החלשה" שעליה בנויה [[שיטת האלמנטים הסופיים]].
+
+== ראו גם ==
+* [[נגזרת קו-וריאנטית]]
+* [[חשבון ריצ'י]]
+* [[טנזור המאמצים של קושי]]
+* [[מכניקת הרצף]]
+* [[נוסחת יעקובי]]
+* [[משפט קיילי–המילטון]]
+
+== אימות פורמלי ==
+המזהות והחישובים בערך (נוסחת יעקובי בשני ממדים והדוגמה המספרית, הפולינום האופייני, משפט קיילי–המילטון בשני ממדים, נגזרת ההופכי בסדר ראשון, דטרמיננטה של עיוות קטן והתפשטות תרמית של נחושת, קבועי לאמה ושיווי המשקל של הצילינדר העבה) נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/TensorDerivative.lean TensorDerivative.lean].
+
+== לקריאה נוספת ==
+* J. Bonet, R. D. Wood, ''Nonlinear Continuum Mechanics for Finite Element Analysis'', 2nd ed. (Cambridge, 2008), פרק 2.
+* G. A. Holzapfel, ''Nonlinear Solid Mechanics'' (Wiley, 2000), פרק 1.
+* M. E. Gurtin, ''An Introduction to Continuum Mechanics'' (Academic Press, 1981).
+* R. W. Ogden, ''Non-Linear Elastic Deformations'' (Dover, 1997).
+
+[[קטגוריה:מכניקת מוצקים]]
+[[קטגוריה:מכניקה]]

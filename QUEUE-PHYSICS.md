@@ -360,7 +360,7 @@
 - [x] Symmetry in quantum mechanics
 - [x] Synchrotron radiation
 - [x] Temperature measurement
-- [ ] Tensor derivative (continuum mechanics)
+- [x] Tensor derivative (continuum mechanics)
 - [ ] Terahertz metamaterial
 - [ ] Test particle
 - [ ] Thermal energy storage

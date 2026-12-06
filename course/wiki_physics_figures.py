@@ -22137,6 +22137,56 @@ def ssc_tpd():
     save('SSC-3-tpd')
 
 
+@fig('TDR-1-jacobi')
+def tdr_jacobi():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4))
+    A = np.array([[2.0, 1.0], [0.5, 3.0]]); T = np.array([[1.0, -0.5], [0.8, 0.4]])
+    al = np.linspace(-1.5, 1.5, 300)
+    d = [np.linalg.det(A + a * T) for a in al]
+    slope = np.linalg.det(A) * np.trace(np.linalg.inv(A) @ T)
+    a1.plot(al, d, color=BLUE, lw=2, label='det(A + αT)')
+    a1.plot(al, np.linalg.det(A) + slope * al, color=RED, ls='--', lw=1.5, label='tangent: det A · tr(A⁻¹T) = %.2f' % slope)
+    a1.plot([0], [np.linalg.det(A)], 'o', color=INK)
+    a1.set_xlabel('α'); a1.set_ylabel('determinant'); a1.legend(fontsize=8)
+    a1.set_title("Jacobi's formula: the directional derivative of det", fontsize=9)
+    inv = np.array([np.linalg.inv(A + a * T) for a in al])
+    lin = np.linalg.inv(A) - np.outer(al, np.ones(1)).reshape(-1, 1, 1) * (np.linalg.inv(A) @ T @ np.linalg.inv(A))
+    for (i, j), col in [((0, 0), BLUE), ((0, 1), GREEN), ((1, 0), ORANGE), ((1, 1), RED)]:
+        a2.plot(al, inv[:, i, j], color=col, lw=2, label='(A+αT)⁻¹ [%d%d]' % (i + 1, j + 1))
+        a2.plot(al, lin[:, i, j], color=col, ls=':', lw=1)
+    a2.set_ylim(-1, 1.5); a2.set_xlabel('α'); a2.legend(fontsize=7, ncol=2)
+    a2.set_title('derivative of the inverse: −A⁻¹·T·A⁻¹ (dotted tangents)', fontsize=9)
+    f.tight_layout()
+    save('TDR-1-jacobi')
+
+
+@fig('TDR-2-lame')
+def tdr_lame():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2))
+    th = np.linspace(0, 2 * np.pi, 13)[:-1]
+    for r in [0.5, 1.0, 1.5]:
+        for t in th:
+            x, y = r * np.cos(t), r * np.sin(t)
+            a1.annotate('', (x - 0.35 * r * np.sin(t), y + 0.35 * r * np.cos(t)), (x, y), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.2))
+    t0 = np.pi / 4; x0, y0 = 1.5 * np.cos(t0), 1.5 * np.sin(t0)
+    a1.annotate('', (x0 + 0.5 * np.cos(t0), y0 + 0.5 * np.sin(t0)), (x0, y0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.annotate('', (x0 - 0.5 * np.sin(t0), y0 + 0.5 * np.cos(t0)), (x0, y0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a1.text(x0 + 0.5, y0 + 0.45, 'e_r', color=RED); a1.text(x0 - 0.75, y0 + 0.35, 'e_θ', color=GREEN)
+    a1.set_aspect('equal'); a1.axis('off'); a1.set_xlim(-2.3, 2.6); a1.set_ylim(-2.2, 2.4)
+    a1.set_title('rigid rotation v = ωr e_θ: ∂v_θ/∂θ = 0, yet ∇v ≠ 0\nbecause e_r, e_θ turn with θ (the −v_θ/r term)', fontsize=9)
+    a, b, p = 0.1, 0.2, 10.0
+    r = np.linspace(a, b, 200)
+    A = p * a * a / (b * b - a * a); B = p * a * a * b * b / (b * b - a * a)
+    a2.plot(r * 100, A - B / r ** 2, color=BLUE, lw=2, label='σ_rr')
+    a2.plot(r * 100, A + B / r ** 2, color=RED, lw=2, label='σ_θθ')
+    a2.axhline(0, color=GREY, lw=0.7)
+    a2.text(10.2, 15.5, 'σ_θθ(a) = 16.7 MPa', fontsize=8, color=RED); a2.text(10.2, -9.2, 'σ_rr(a) = −p = −10 MPa', fontsize=8, color=BLUE)
+    a2.set_xlabel('radius (cm)'); a2.set_ylabel('stress (MPa)'); a2.legend(fontsize=8)
+    a2.set_title('∇·σ = 0 in cylindrical coordinates: Lamé thick cylinder', fontsize=9)
+    f.tight_layout()
+    save('TDR-2-lame')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
