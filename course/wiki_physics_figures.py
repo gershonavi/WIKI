@@ -19320,6 +19320,35 @@ def rmg_blocking():
     save('RMG-2-blocking')
 
 
+@fig('ROT-1-spin')
+def rot_spin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(9.6, 3.9))
+    th = np.linspace(0, 4 * np.pi, 400); deg = np.degrees(th)
+    a1.plot(deg, np.cos(th / 2) ** 2, color=BLUE, lw=2, label='P(+z) = cos²(θ/2)')
+    a1.plot(deg, np.sin(th / 2) ** 2, color=RED, lw=2, label='P(−z) = sin²(θ/2)')
+    a1.plot(deg, np.cos(th / 2), color=GREY, ls='--', label='amplitude ⟨z+|D|z+⟩ = cos(θ/2)')
+    for x, l in [(60, '¾'), (90, '½')]:
+        a1.plot([x], [np.cos(np.radians(x) / 2) ** 2], 'o', color=BLUE); a1.text(x + 8, np.cos(np.radians(x) / 2) ** 2 + 0.03, l, color=BLUE)
+    a1.axvline(360, color=GREY, lw=0.6); a1.text(365, -0.95, '360°: amplitude −1', fontsize=8)
+    a1.set_xticks([0, 90, 180, 360, 540, 720]); a1.set_xlabel('rotation angle θ about y (degrees)')
+    a1.set_ylim(-1.1, 1.35); a1.legend(fontsize=7.5, loc='upper right', ncol=1)
+    a1.set_title('spin ½: D(y, θ) = exp(−iθσ_y/2) acting on |z+⟩', fontsize=9)
+    x = np.linspace(-3, 3, 200); X, Y = np.meshgrid(x, x)
+    def psi(X, Y):
+        return np.exp(-(X - 1.2) ** 2 / 0.6 - Y ** 2 / 0.15)
+    a2.contour(X, Y, psi(X, Y), levels=[0.2, 0.5, 0.8], colors=[BLUE])
+    phi = np.radians(60)
+    Xr = np.cos(phi) * X + np.sin(phi) * Y; Yr = -np.sin(phi) * X + np.cos(phi) * Y
+    a2.contour(X, Y, psi(Xr, Yr), levels=[0.2, 0.5, 0.8], colors=[ORANGE])
+    a2.add_patch(Arc((0, 0), 2.2, 2.2, theta1=5, theta2=55, color=RED, lw=1.5))
+    a2.text(1.05, 0.6, '60°', color=RED, fontsize=9)
+    a2.text(1.2, -0.75, 'ψ(r)', color=BLUE, fontsize=9); a2.text(-0.3, 1.9, '(R ψ)(r) = ψ(R⁻¹ r)', color=ORANGE, fontsize=9)
+    a2.set_aspect('equal'); a2.set_xlabel('x'); a2.set_ylabel('y')
+    a2.set_title('exp(−iφL_z/ħ) rotates a wave packet by φ', fontsize=9)
+    f.tight_layout()
+    save('ROT-1-spin')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

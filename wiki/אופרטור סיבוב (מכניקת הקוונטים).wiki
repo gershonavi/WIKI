@@ -1,0 +1,114 @@
+הערך הזה עוסק ב'''[[סיבוב|אופרטור הסיבוב]]''' כפי שהוא מופיע ב[[מכניקת הקוונטים]]. (לאופרטור הסיבוב באלגברה לינארית — מטריצה אורתוגונלית שמסובבת וקטורים — ראו [[אופרטור סיבוב]].)
+
+== סיבובים במכניקת הקוונטים ==
+לכל סיבוב פיזיקלי <math>R</math> מניחים קיום של אופרטור סיבוב קוונטי <math>\widehat D(R):H\to H</math>, כלל שמתאים לכל וקטור במרחב <math>H</math> את הווקטור
+:<math>|\alpha\rangle_R=\widehat D(R)|\alpha\rangle,</math>
+שגם הוא ב-<math>H</math>. נראה שבמונחי יוצרי הסיבוב,
+:<math>\widehat D(\hat{\mathbf n},\phi)=\exp\left(-i\phi\frac{\hat{\mathbf n}\cdot\widehat{\mathbf J}}\hbar\right),</math>
+כאשר <math>\hat{\mathbf n}</math> ציר הסיבוב, <math>\phi</math> זווית הסיבוב, <math>\widehat{\mathbf J}</math> [[אופרטור התנע הזוויתי]], ו-<math>\hbar</math> [[קבוע פלאנק המצומצם]].
+
+'''למה האופרטור חייב להיות אוניטרי.''' סיבוב אינו משנה הסתברויות: אם המערכת כולה מסובבת, גם המכשיר וגם המצב, כל התוצאות נשארות. לכן <math>\langle\beta|_R|\alpha\rangle_R=\langle\beta|\alpha\rangle</math>, כלומר <math>\widehat D^\dagger\widehat D=1</math> (לפי [[משפט ויגנר]], סימטריה רציפה מיוצגת באופרטור אוניטרי). אופרטור אוניטרי שתלוי ברציפות בפרמטר אחד <math>\phi</math> ומקיים <math>\widehat D(\phi_1+\phi_2)=\widehat D(\phi_1)\widehat D(\phi_2)</math> הוא בהכרח מהצורה <math>e^{-i\phi G/\hbar}</math> עם <math>G</math> הרמיטי ([[משפט סטון]]); היוצר <math>G</math> הוא, בהגדרה, התנע הזוויתי. השאר בערך הזה מראה שזו בדיוק ההגדרה הנכונה, בכך שהוא בונה את <math>G</math> במפורש מ-<math>\mathbf r\times\mathbf p</math>.
+
+== אופרטור ההזזה ==
+{{ערך מורחב|אופרטור הזזה (מכניקת הקוונטים)}}
+[[אופרטור (פיזיקה)|אופרטור]] ה[[סיבוב]] <math>\operatorname R(z,\theta)</math>, שהארגומנט הראשון שלו <math>z</math> מציין את [[מערכת צירים קרטזית|ציר]] הסיבוב והשני <math>\theta</math> את זווית הסיבוב, ניתן לבנייה דרך [[אופרטור הזזה|אופרטור ההזזה]] <math>\operatorname T(a)</math> לסיבובים אינפיניטסימליים, כפי שיוסבר להלן. לכן מראים קודם כיצד אופרטור ההזזה פועל על חלקיק במקום <math>x</math> (החלקיק נמצא אז ב[[מצב קוונטי|מצב]] <math>|x\rangle</math>, לפי מכניקת הקוונטים).
+
+הזזת החלקיק ממקום <math>x</math> למקום <math>x+a</math>: <math>\operatorname T(a)|x\rangle=|x+a\rangle</math>.
+
+מכיוון שהזזה ב-0 אינה משנה את מקום החלקיק, יש לנו (כאשר 1 הוא [[פונקציית הזהות|אופרטור הזהות]], שאינו עושה דבר):
+:<math>\operatorname T(0)=1,</math>
+:<math>\operatorname T(a)\operatorname T(da)|x\rangle=\operatorname T(a)|x+da\rangle=|x+a+da\rangle=\operatorname T(a+da)|x\rangle\ \Rightarrow\ \operatorname T(a)\operatorname T(da)=\operatorname T(a+da).</math>
+פיתוח [[טור טיילור|טיילור]] נותן:
+:<math>\operatorname T(da)=\operatorname T(0)+\frac{d\operatorname T(0)}{da}da+\cdots=1-\frac i\hbar p_x\,da,\qquad\text{עם}\qquad p_x=i\hbar\frac{d\operatorname T(0)}{da}.</math>
+(זו ההגדרה של התנע כיוצר ההזזות. אפשר לבדוק שהיא מתאימה לאופרטור התנע הרגיל: על פונקציית גל, <math>(\operatorname T(da)\psi)(x)=\psi(x-da)=\psi(x)-da\,\psi'(x)</math>, ולכן <math>-\tfrac i\hbar p_x\,da\,\psi=-da\,\psi'</math>, כלומר <math>p_x=-i\hbar\,d/dx</math>.)
+
+מכאן נובע:
+:<math>\operatorname T(a+da)=\operatorname T(a)\operatorname T(da)=\operatorname T(a)\left(1-\frac i\hbar p_x\,da\right)\ \Rightarrow\ \frac{\operatorname T(a+da)-\operatorname T(a)}{da}=\frac{d\operatorname T}{da}=-\frac i\hbar p_x\operatorname T(a).</math>
+זו [[משוואה דיפרנציאלית]], שהפתרון שלה (עם <math>\operatorname T(0)=1</math>) הוא
+:<math>\operatorname T(a)=\exp\left(-\frac i\hbar p_xa\right).</math>
+'''דוגמה — זה באמת הזזה.''' עם <math>p_x=-i\hbar\,d/dx</math>: <math>\operatorname T(a)=\exp\left(-a\frac d{dx}\right)=\sum_n\frac{(-a)^n}{n!}\frac{d^n}{dx^n}</math>, ולפי [[טור טיילור]], <math>(\operatorname T(a)\psi)(x)=\psi(x)-a\psi'(x)+\tfrac{a^2}2\psi''(x)-\cdots=\psi(x-a)</math>. חבילת גל שמרכזה ב-<math>x_0</math> עוברת למרכז ב-<math>x_0+a</math>. על גל מישורי <math>e^{ikx}</math> (מצב עצמי של התנע): <math>\operatorname T(a)e^{ikx}=e^{-ika}e^{ikx}</math> — רק פאזה.
+
+נוסף על כך, נניח ש[[המילטוניאן (מכניקת הקוונטים)|ההמילטוניאן]] <math>H</math> אינו תלוי במקום <math>x</math>. מכיוון שאפשר לכתוב את אופרטור ההזזה במונחי <math>p_x</math>, ו-<math>[p_x,H]=0</math>, אנחנו יודעים ש-<math>[H,\operatorname T(a)]=0</math>. התוצאה הזו פירושה ש[[תנע|התנע]] הקווי של המערכת נשמר (לפי [[משוואת הייזנברג]], <math>dp_x/dt=\tfrac i\hbar[H,p_x]=0</math>).
+
+== הקשר לתנע הזוויתי המסלולי ==
+{{ערך מורחב|ספירת בלוך}}
+קלאסית, [[תנע זוויתי|התנע הזוויתי]] הוא <math>\mathbf L=\mathbf r\times\mathbf p</math>. כך גם ב[[מכניקת הקוונטים]], כשמתייחסים ל-<math>\mathbf r</math> ול-<math>\mathbf p</math> כאופרטורים. קלאסית, סיבוב אינפיניטסימלי בזווית <math>dt</math> של הווקטור <math>\mathbf r=(x,y,z)</math> סביב ציר <math>z</math> ל-<math>\mathbf r'=(x',y',z)</math>, כש-<math>z</math> לא משתנה, אפשר לבטא בהזזות האינפיניטסימליות הבאות (בעזרת [[טור טיילור|קירוב טיילור]]):
+:<math>x'=r\cos(t+dt)=x-y\,dt+\cdots,\qquad y'=r\sin(t+dt)=y+x\,dt+\cdots</math>
+(כאן <math>x=r\cos t</math>, <math>y=r\sin t</math>, ו-<math>\cos(t+dt)\approx\cos t-dt\sin t</math>.) מכאן נובע למצבים:
+:<math>\operatorname R(z,dt)|\mathbf r\rangle=|x-y\,dt,\ y+x\,dt,\ z\rangle=\operatorname T_x(-y\,dt)\operatorname T_y(x\,dt)|x,y,z\rangle,</math>
+ולכן
+:<math>\operatorname R(z,dt)=\operatorname T_x(-y\,dt)\operatorname T_y(x\,dt),</math>
+כאשר <math>x</math> ו-<math>y</math> באגף ימין הם עכשיו אופרטורי המקום. (בסדר ראשון ב-<math>dt</math>, סדר האופרטורים אינו משנה: הקומוטטור בין <math>xp_y</math> ל-<math>yp_x</math> מופיע רק בסדר <math>dt^2</math>.) בעזרת
+:<math>\operatorname T_k(a)=\exp\left(-\frac i\hbar p_ka\right)</math>
+מלמעלה, עם <math>k=x,y</math>, ופיתוח טיילור, מקבלים:
+:<math>\operatorname R(z,dt)=\exp\left[-\frac i\hbar(xp_y-yp_x)\,dt\right]=\exp\left(-\frac i\hbar L_z\,dt\right)=1-\frac i\hbar L_z\,dt+\cdots,</math>
+עם <math>L_z=xp_y-yp_x</math>, רכיב <math>z</math> של התנע הזוויתי לפי [[מכפלה וקטורית|המכפלה הווקטורית]] הקלאסית.
+
+כדי לקבל סיבוב בזווית <math>t</math>, בונים את המשוואה הדיפרנציאלית הבאה, עם התנאי <math>\operatorname R(z,0)=1</math>:
+:<math>\begin{align}
+\operatorname R(z,t+dt)&=\operatorname R(z,t)\operatorname R(z,dt)\\
+\Rightarrow\ \frac{d\operatorname R}{dt}&=\frac{\operatorname R(z,t+dt)-\operatorname R(z,t)}{dt}=\operatorname R(z,t)\frac{\operatorname R(z,dt)-1}{dt}=-\frac i\hbar L_z\operatorname R(z,t)\\
+\Rightarrow\ \operatorname R(z,t)&=\exp\left(-\frac i\hbar\,t\,L_z\right).
+\end{align}</math>
+'''דוגמה — בקואורדינטות כדוריות.''' <math>L_z=-i\hbar\,\partial/\partial\varphi</math>, ולכן <math>\operatorname R(z,\varphi_0)=\exp(-\varphi_0\,\partial_\varphi)</math> — אותו טיעון טיילור כמו בהזזה, אבל בזווית: <math>(\operatorname R\psi)(r,\theta,\varphi)=\psi(r,\theta,\varphi-\varphi_0)</math>. פונקציית גל מסתובבת כגוף קשיח. על [[הרמוניות כדוריות|הרמוניה כדורית]] <math>Y_\ell^m\propto e^{im\varphi}</math>: <math>\operatorname R(z,\varphi_0)Y_\ell^m=e^{-im\varphi_0}Y_\ell^m</math>. מכיוון ש-<math>m</math> שלם, סיבוב ב-<math>2\pi</math> נותן <math>e^{-2\pi im}=1</math>: בתנע זוויתי מסלולי, סיבוב שלם הוא הזהות.
+
+בדומה לאופרטור ההזזה, אם נתון המילטוניאן <math>H</math> שסימטרי לסיבובים סביב ציר <math>z</math>, אז <math>[L_z,H]=0</math> גורר <math>[\operatorname R(z,t),H]=0</math>. התוצאה הזו פירושה שהתנע הזוויתי נשמר.
+
+לתנע הזוויתי של הספין, למשל סביב ציר <math>y</math>, פשוט מחליפים את <math>L_z</math> ב-<math>S_y=\tfrac\hbar2\sigma_y</math> (כאשר <math>\sigma_y</math> היא [[מטריצות פאולי|מטריצת פאולי Y]]), ומקבלים את אופרטור הסיבוב של ה[[ספין (פיזיקה)|ספין]]:
+:<math>\operatorname D(y,t)=\exp\left(-i\frac t2\sigma_y\right).</math>
+
+=== חישוב מפורש של exp(−iθσ/2) ===
+מכיוון ש-<math>\sigma_y^2=1</math>, החזקות הזוגיות של <math>\sigma_y</math> הן 1 והאי-זוגיות הן <math>\sigma_y</math>. לכן טור האקספוננט מתפצל:
+:<math>\exp\left(-i\frac\theta2\sigma_y\right)=\sum_{n\ \text{זוגי}}\frac{(-i\theta/2)^n}{n!}+\sigma_y\sum_{n\ \text{אי-זוגי}}\frac{(-i\theta/2)^n}{n!}=\cos\frac\theta2-i\sigma_y\sin\frac\theta2=\begin{pmatrix}\cos\frac\theta2&-\sin\frac\theta2\\\sin\frac\theta2&\cos\frac\theta2\end{pmatrix}.</math>
+(<math>-i\sigma_y=\begin{pmatrix}0&-1\\1&0\end{pmatrix}</math>.) באופן כללי, לציר <math>\hat{\mathbf n}</math>: <math>e^{-i\theta\hat{\mathbf n}\cdot\boldsymbol\sigma/2}=\cos\frac\theta2-i\,\hat{\mathbf n}\cdot\boldsymbol\sigma\sin\frac\theta2</math>, משום ש-<math>(\hat{\mathbf n}\cdot\boldsymbol\sigma)^2=1</math>.
+
+'''דוגמאות מחושבות.''' נפעיל על <math>|z+\rangle=\binom10</math>:
+* '''<math>\theta=90^\circ</math>:''' <math>\operatorname D|z+\rangle=\binom{\cos45^\circ}{\sin45^\circ}=\frac1{\sqrt2}\binom11=|x+\rangle</math> — הספין "הצביע למעלה" ועכשיו הוא מצביע בכיוון <math>+x</math>, בדיוק כמו וקטור שסובב ב-90° סביב <math>y</math>. ההסתברות למדוד <math>+z</math>: <math>\cos^245^\circ=\tfrac12</math>.
+* '''<math>\theta=60^\circ</math>:''' <math>\binom{\cos30^\circ}{\sin30^\circ}</math>, ו-<math>P(+z)=\cos^230^\circ=\tfrac34</math>, <math>P(-z)=\tfrac14</math>. הערך הצפוי <math>\langle S_z\rangle=\tfrac\hbar2(\tfrac34-\tfrac14)=\tfrac\hbar4=\tfrac\hbar2\cos60^\circ</math>, ו-<math>\langle S_x\rangle=\tfrac\hbar2\cdot2\cos30^\circ\sin30^\circ=\tfrac\hbar2\sin60^\circ</math>: וקטור התוחלות מסתובב בדיוק ב-60°, כמו וקטור קלאסי.
+* '''<math>\theta=360^\circ</math>:''' <math>\cos180^\circ=-1</math>, <math>\sin180^\circ=0</math>, ולכן <math>\operatorname D(y,2\pi)=-1</math>: המצב חוזר לעצמו עד כדי סימן מינוס. רק אחרי <math>720^\circ</math> (<math>\cos360^\circ=1</math>) הוא חוזר בדיוק. בניגוד לתנע זוויתי מסלולי, לספין חצי-שלם המחזור הוא <math>4\pi</math> (ראו [[תורת ההצגות של חבורת לורנץ]]).
+
+[[קובץ:ROT-1-spin.svg|ממוזער|500px|משמאל: ההסתברויות למדוד <math>\pm z</math> אחרי סיבוב של <math>|z+\rangle</math> סביב <math>y</math> בזווית <math>\theta</math>, והאמפליטודה <math>\cos(\theta/2)</math> — ששווה ל-<math>-1</math> אחרי 360°. מימין: <math>\exp(-i\varphi L_z/\hbar)</math> מסובב חבילת גל דו-ממדית ב-<math>\varphi=60^\circ</math>.]]
+
+=== דוגמה פיזיקלית: פרסציית לרמור ===
+חלקיק בעל מומנט מגנטי <math>\boldsymbol\mu=\gamma\mathbf S</math> בשדה <math>B\hat z</math> נמצא תחת ההמילטוניאן <math>H=-\gamma BS_z</math>, ולכן אופרטור ההתפתחות בזמן הוא
+:<math>U(t)=e^{-iHt/\hbar}=\exp\left(-i(-\gamma Bt)\frac{S_z}\hbar\right)=\operatorname R(z,-\gamma Bt)</math>
+— פשוט אופרטור סיבוב, בזווית שגדלה ליניארית עם הזמן: הספין עובר [[פרסציית לרמור|פרסציה]] בתדירות <math>\omega_L=\gamma B</math>. '''דוגמה:''' לנייטרון, <math>\gamma_n=1.832\times10^8</math> רדיאן לשנייה לטסלה. נייטרון תרמי (2,200 מטר לשנייה) שחוצה אזור של סנטימטר אחד עם שדה מגנטי נמצא בו <math>t=4.55\times10^{-6}</math> שניות. כדי לסובב את הספין שלו ב-720° (<math>4\pi</math>) צריך <math>B=4\pi/(\gamma t)=15</math> מיליטסלה.
+
+'''אימות ניסיוני.''' זה בדיוק הניסוי שבוצע ב-1975: במתאבך נייטרונים, אחת האלומות עוברת בשדה כזה והשנייה לא, והעוצמה במוצא תלויה בהפרש הפאזה, <math>\propto1+\cos(\alpha/2)</math>, כאשר <math>\alpha</math> זווית הפרסציה. ורנר, קולה, אוברהאוזר ואיגן (1975) מצאו שהדפוס חוזר אחרי <math>\alpha=704\pm38</math> מעלות — בהתאמה ל-720° ש-<math>e^{-i\alpha\sigma/2}</math> חוזה, ובסתירה ל-360° של תנע זוויתי שלם.
+
+== ההשפעה על אופרטור הספין ועל מצבים קוונטיים ==
+{{ערך מורחב|ספין (פיזיקה)#סיבובים}}
+אופרטורים אפשר לייצג ב[[מטריצה|מטריצות]]. מ[[אלגברה לינארית]] ידוע שמטריצה <math>A</math> ניתנת לייצוג ב[[בסיס (אלגברה לינארית)|בסיס]] אחר דרך הטרנספורמציה
+:<math>A'=PAP^{-1},</math>
+כאשר <math>P</math> היא מטריצת החלפת הבסיס. אם הווקטורים <math>b</math> ו-<math>c</math> הם ציר <math>z</math> בבסיס אחד ובבסיס אחר, בהתאמה, והם ניצבים לציר <math>y</math>, עם זווית <math>t</math> ביניהם (נמדדת מ-<math>b</math> ל-<math>c</math> בכיוון החיובי סביב <math>y</math>), אז אפשר להעביר את אופרטור הספין <math>S_b</math> בבסיס הראשון לאופרטור הספין <math>S_c</math> בבסיס השני דרך הטרנספורמציה:
+:<math>S_c=\operatorname D(y,t)\,S_b\,\operatorname D^{-1}(y,t).</math>
+מהתוצאות הידועות של מכניקת הקוונטים, <math>S_b|b+\rangle=\tfrac\hbar2|b+\rangle</math> ו-<math>S_c|c+\rangle=\tfrac\hbar2|c+\rangle</math>, כאשר <math>|b+\rangle</math> ו-<math>|c+\rangle</math> הם מצבי הספין "למעלה" בבסיסים המתאימים. לכן:
+:<math>\frac\hbar2|c+\rangle=S_c|c+\rangle=\operatorname D(y,t)\,S_b\,\operatorname D^{-1}(y,t)|c+\rangle\ \Rightarrow\ S_b\operatorname D^{-1}(y,t)|c+\rangle=\frac\hbar2\operatorname D^{-1}(y,t)|c+\rangle.</math>
+השוואה עם <math>S_b|b+\rangle=\tfrac\hbar2|b+\rangle</math> נותנת <math>|b+\rangle=\operatorname D^{-1}(y,t)|c+\rangle</math> (עד כדי פאזה), או באופן שקול <math>|c+\rangle=\operatorname D(y,t)|b+\rangle</math>.
+
+כלומר, אם מסובבים את המצב <math>|b+\rangle</math> סביב ציר <math>y</math> בזווית <math>t</math>, מתקבל המצב <math>|c+\rangle</math> (ולהפך, סיבוב של <math>|c+\rangle</math> בזווית <math>-t</math> מחזיר את <math>|b+\rangle</math>). את התוצאה אפשר להכליל לצירים כלשהם. בדוגמה של <math>t=90^\circ</math> ו-<math>b=z</math>: <math>c=x</math>, ו-<math>|x+\rangle=\operatorname D(y,90^\circ)|z+\rangle</math> — בדיוק החישוב המפורש לעיל.
+
+'''בדיקה של <math>S_c</math>.''' עם <math>t=90^\circ</math>, <math>\operatorname D=\tfrac1{\sqrt2}\begin{pmatrix}1&-1\\1&1\end{pmatrix}</math> ו-<math>S_b=S_z=\tfrac\hbar2\sigma_z</math>: <math>\operatorname D\sigma_z\operatorname D^{-1}=\tfrac12\begin{pmatrix}1&-1\\1&1\end{pmatrix}\begin{pmatrix}1&0\\0&-1\end{pmatrix}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\tfrac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\-1&1\end{pmatrix}=\begin{pmatrix}0&1\\1&0\end{pmatrix}=\sigma_x</math> ✓ — <math>S_c=S_x</math>.
+
+== ראו גם ==
+* [[סימטריה במכניקת הקוונטים]]
+* [[אופרטור הזזה (מכניקת הקוונטים)]]
+* [[אופרטור התנע הזוויתי]]
+* [[מטריצת D של ויגנר]]
+* [[ספירת בלוך]]
+* [[תורת ההצגות של חבורת לורנץ]]
+
+== אימות פורמלי ==
+החישובים שבערך מוכחים ב-[[Lean (שפת תכנות)|Lean]], בקובץ [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/RotationOperator.lean RotationOperator.lean]:
+* ההסתברויות <math>\cos^2 30^\circ=\tfrac34</math> ו-<math>\cos^2 45^\circ=\tfrac12</math>; <math>\cos(2\pi/2)=-1</math> (סיבוב שלם הופך את הסימן) ו-<math>\cos(4\pi/2)=1</math>; האוניטריות <math>\cos^2+\sin^2=1</math> לכל זווית; והשדה לסיבוב של 720° של נייטרון (בין 15.0 ל-15.2 מיליטסלה, עם חסמים על π).
+* הערך הניסיוני הוא אקסיומה עם פס שגיאה: מחזור הפרסציה הנמדד, <math>704\pm38</math> מעלות (ורנר ועמיתיו, 1975). 720° בתוך הפס (<code>spin_half_within_error_bar</code>), ו-360° נשלל.
+
+== לקריאה נוספת ==
+* L. D. Landau, E. M. Lifshitz, ''Quantum Mechanics: Non-Relativistic Theory'', Pergamon Press, 1985.
+* P. A. M. Dirac, ''The Principles of Quantum Mechanics'', Oxford University Press, 1958.
+* R. P. Feynman, R. B. Leighton, M. Sands, ''The Feynman Lectures on Physics'', vol. III, Addison-Wesley, 1965.
+* J. J. Sakurai, ''Modern Quantum Mechanics'', Addison-Wesley, 1994, פרק 3.
+* S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, "Observation of the phase shift of a neutron due to precession in a magnetic field", ''Phys. Rev. Lett.'' 35 (1975) 1053.
+
+[[קטגוריה:אופרטורים קוונטיים]]
+[[קטגוריה:סימטריה סיבובית]]

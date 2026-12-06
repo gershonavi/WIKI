@@ -315,10 +315,10 @@
 - [x] Resultant force
 - [x] Reynolds transport theorem
 - [x] Rock magnetism
-- [ ] Rotation operator (quantum mechanics)
+- [x] Rotation operator (quantum mechanics)
 - [ ] Rotational spectroscopy
 - [ ] Rydberg constant
-- [ ] Rydberg formula
+- [=] Rydberg formula — מכוסה ב[[נוסחת רידברג]]
 - [ ] Scalar field theory
 - [ ] Scale invariance
 - [ ] Scanning probe microscopy
