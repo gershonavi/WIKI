@@ -425,7 +425,7 @@
 - [x] Oskar Klein
 - [x] Horace Lamb
 - [ ] Edward Libbey
-- [ ] Fusa Miyake
+- [x] Fusa Miyake
 - [ ] Michael Joseph Owens
 - [ ] Salvatore Pais
 - [x] Ludwig Prandtl

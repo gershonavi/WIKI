@@ -26498,6 +26498,68 @@ def fwa_ipb98():
     f_.tight_layout()
     save('FWA-3-ipb98')
 
+# ===================================================================== Fusa Miyake (פוסה מיאקה)
+@fig('FMI-1-event')
+def fmi_event():
+    years = np.arange(750, 821)
+    dt = 0.05; t = np.arange(750, 821, dt)
+    A = np.zeros_like(t); S = np.zeros_like(t)
+    k_as, k_sa, k_sd = 1 / 7.0, 1 / 14.0, 1 / 40.0
+    for i in range(1, len(t)):
+        q = 1.0 / 0.5 if 774.5 <= t[i] < 775.0 else 0.0
+        dA = q - k_as * A[i - 1] + k_sa * S[i - 1]
+        dS = k_as * A[i - 1] - k_sa * S[i - 1] - k_sd * S[i - 1]
+        A[i] = A[i - 1] + dA * dt; S[i] = S[i - 1] + dS * dt
+    ann = np.array([A[(t >= y) & (t < y + 1)].mean() for y in years])
+    ann = ann / ann.max() * 12.0
+    rng = np.random.default_rng(3)
+    f_, ax = plt.subplots(figsize=(8.5, 4.3))
+    ax.plot(years, ann, color=BLUE, lw=2, label='two-box carbon model, pulse in 774/775 (illustrative)')
+    ax.plot(years[::2], ann[::2] + rng.normal(0, 1.5, len(years[::2])), 'o', color=INK, ms=4, label='synthetic annual rings, 1.5 permil noise')
+    ax.axvline(775, color=RED, ls=':', lw=1); ax.text(776, 11, '774-775 CE: ~12 permil in one year\n(Miyake et al. 2012)', fontsize=8.5, color=RED)
+    ax.set_xlabel('year CE'); ax.set_ylabel(r'excess $\Delta^{14}$C (permil)')
+    ax.set_title('Shape of a Miyake event: a one-year rise and a decades-long decay', fontsize=10)
+    ax.legend(fontsize=8, loc='upper left'); ax.grid(alpha=0.3); ax.set_ylim(-4, 16)
+    f_.tight_layout()
+    save('FMI-1-event')
+
+@fig('FMI-2-halflife')
+def fmi_halflife():
+    data = [(1951, 5568, 30, 'Libby value'), (1961, 5780, 65, ''), (1962, 5680, 40, ''), (1964, 5745, 50, ''), (1968, 5660, 30, ''), (1972, 5736, 56, '')]
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    for yr, v, e, lab in data:
+        a1.errorbar([yr], [v], yerr=[e], fmt='o', color=RED if lab else INK, capsize=4)
+    a1.text(1951.5, 5545, 'Libby 5568', fontsize=8.5, color=RED)
+    a1.axhspan(5686 - 40, 5686 + 40, color=GREEN, alpha=0.2, label='TUNL recommended 5686 +/- 40 yr')
+    a1.axhline(5730, color=BLUE, ls='--', lw=1.2, label='Cambridge 5730 +/- 40 yr (1962)')
+    a1.set_xlabel('year of measurement'); a1.set_ylabel('half-life (years)'); a1.set_ylim(5450, 5900)
+    a1.set_title('Measurements of the 14C half-life', fontsize=10); a1.legend(fontsize=8, loc='upper left'); a1.grid(alpha=0.3)
+    t = np.linspace(0, 50000, 400)
+    a2.semilogy(t, np.exp(-np.log(2) * t / 5700), color=GREEN, lw=2, label='half-life 5700 yr')
+    a2.semilogy(t, np.exp(-np.log(2) * t / 5568), color=RED, lw=1.5, ls='--', label='Libby 5568 yr')
+    a2.axhline(0.5, color=GREY, ls=':'); a2.set_xlabel('age (years)'); a2.set_ylabel('fraction of 14C left')
+    a2.set_title('Radioactive decay of 14C', fontsize=10); a2.legend(fontsize=8); a2.grid(alpha=0.3, which='both')
+    f_.tight_layout()
+    save('FMI-2-halflife')
+
+@fig('FMI-3-beta')
+def fmi_beta():
+    Q, me = 156.476, 511.0
+    T = np.linspace(0.01, Q, 600)
+    E = T + me; p = np.sqrt(E ** 2 - me ** 2)
+    eta = 2 * np.pi * 7 / 137.036 * E / p
+    F = eta / (1 - np.exp(-eta))
+    N = F * p * E * (Q - T) ** 2
+    f_, ax = plt.subplots(figsize=(8.5, 4.2))
+    ax.plot(T, N / N.max(), color=BLUE, lw=2, label='beta spectrum, allowed-shape approximation, Q = 156.476 keV (atomic masses)')
+    ax.axvspan(155, 157, color=ORANGE, alpha=0.3, label='measured endpoint 156 +/- 1 keV (1957)')
+    ax.axvline(Q, color=GREEN, lw=1.5)
+    ax.set_xlabel('electron kinetic energy (keV)'); ax.set_ylabel('relative intensity')
+    ax.set_title(r'$^{14}$C $\to$ $^{14}$N + e$^-$ + anti-neutrino: the endpoint equals the atomic mass difference', fontsize=10)
+    ax.legend(fontsize=8); ax.grid(alpha=0.3); ax.set_xlim(0, 170)
+    f_.tight_layout()
+    save('FMI-3-beta')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
