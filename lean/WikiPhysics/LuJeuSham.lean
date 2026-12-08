@@ -27,7 +27,7 @@ theorem kohn_sham_vs_slater : (4 / 3 : ℝ) / 2 = 2 / 3 := by norm_num
 
 /-- d/dn (n · C n^{1/3}) = (4/3) C n^{1/3}, verified on n = t³: d/dt(C t⁴) = 4 C t³ and dn/dt = 3t². -/
 theorem lda_potential (C t : ℝ) (ht : t ≠ 0) : (4 * C * t ^ 3) / (3 * t ^ 2) = 4 / 3 * (C * t) := by
-  field_simp; ring
+  field_simp <;> ring
 
 /-- Silicon: 8 atoms × 4 valence electrons in a cube of 5.431 Å: n = 32/5.431³ Å⁻³ ≈ 0.1998 Å⁻³. -/
 theorem valence_density : (0.1997 : ℝ) < 32 / 5.431 ^ 3 ∧ (32 / 5.431 ^ 3 : ℝ) < 0.1998 := by
