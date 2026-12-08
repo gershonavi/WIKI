@@ -332,6 +332,11 @@ import WikiPhysics.EdwinHall
 import WikiPhysics.OskarKlein
 import WikiPhysics.JamesJeans
 import WikiPhysics.EugenGoldstein
+import WikiPhysics.HendrikBode
+import WikiPhysics.RobertBrout
+import WikiPhysics.KarlCompton
+import WikiPhysics.JohnDawson
+import WikiPhysics.JamesDewar
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
