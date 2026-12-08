@@ -337,6 +337,7 @@ import WikiPhysics.RobertBrout
 import WikiPhysics.KarlCompton
 import WikiPhysics.JohnDawson
 import WikiPhysics.JamesDewar
+import WikiPhysics.HoraceLamb
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
