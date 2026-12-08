@@ -347,6 +347,11 @@ import WikiPhysics.SergeiGodunov
 import WikiPhysics.WilliamGordon
 import WikiPhysics.AkiraHasegawa
 import WikiPhysics.PervezHoodbhoy
+import WikiPhysics.LudwigPrandtl
+import WikiPhysics.AlexandruProca
+import WikiPhysics.GeorgeStoney
+import WikiPhysics.LuJeuSham
+import WikiPhysics.FriedrichWagner
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
