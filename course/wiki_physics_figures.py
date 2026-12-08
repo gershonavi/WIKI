@@ -25984,6 +25984,64 @@ def weg_mercury():
     f_.tight_layout()
     save('WEG-3-mercury')
 
+# ===================================================================== Institut Laue–Langevin (מכון לאואה–לנז'וון)
+@fig('ILN-1-bouncer')
+def iln_bouncer():
+    from scipy.special import airy, ai_zeros
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.4))
+    z0 = 5.868
+    zeros = -ai_zeros(4)[0]
+    z = np.linspace(0, 45, 600)
+    a1.plot(z * 0 + 0, z, color=INK, lw=3)
+    a1.plot(z / 45 * 3.2, z, color=GREY, ls='--', lw=1)
+    a1.text(2.4, 41, 'V = mgz', color=GREY, fontsize=8)
+    for n, an in enumerate(zeros[:3]):
+        zn = an * z0
+        psi = airy(z / z0 - an)[0]
+        psi = np.where(z >= 0, psi, 0)
+        dens = psi**2 / np.max(psi**2)
+        a1.axhline(zn, color=[BLUE, GREEN, ORANGE][n], lw=1, ls=':')
+        a1.plot(0.15 + 0.9 * dens + n * 0.0, z, color=[BLUE, GREEN, ORANGE][n], lw=2, label='n = %d: z = %.1f μm, E = %.2f peV' % (n + 1, zn, 1.674927e-27 * 9.80665 * zn * 1e-6 / 1.602177e-19 * 1e12))
+    a1.set_xlim(-0.2, 3.4); a1.set_ylim(0, 45); a1.set_xticks([])
+    a1.set_ylabel('height above the mirror (μm)'); a1.legend(fontsize=7, loc='upper right')
+    a1.set_title('quantum bouncer: |ψ_n(z)|² (Airy functions)', fontsize=10)
+    h = np.linspace(0, 60, 400)
+    classical = np.where(h > 0, (h / 60)**1.5, 0)
+    quantum = np.zeros_like(h)
+    for an in zeros:
+        zn = an * z0
+        quantum += np.where(h > zn, (1 - (zn / np.maximum(h, 1e-9))**2), 0) * 0.33
+    quantum = quantum / quantum[-1] * classical[-1]
+    a2.plot(h, classical, color=GREY, ls='--', lw=2, label='classical: ∝ h^1.5')
+    a2.plot(h, quantum, color=BLUE, lw=2, label='quantum: steps at the state heights')
+    a2.axvspan(12.2 - 1.93, 12.2 + 1.93, color=RED, alpha=0.2, label='measured threshold 12.2 ± 1.9 μm')
+    a2.axvline(13.72, color=GREEN, lw=1.5, label='theory z₁ = 13.7 μm')
+    a2.set_xlabel('slit height h (μm)'); a2.set_ylabel('transmitted neutrons (relative, schematic)')
+    a2.legend(fontsize=7, loc='upper left'); a2.set_title('no neutrons pass below the first state', fontsize=10)
+    f.tight_layout()
+    save('ILN-1-bouncer')
+
+@fig('ILN-2-neutrons')
+def iln_neutrons():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    mn, k, h = 1.67492750e-27, 1.380649e-23, 6.62607015e-34
+    v = np.linspace(1, 8000, 600)
+    for T, lab, col in [(25, 'cold source, 25 K', BLUE), (300, 'thermal, 300 K', GREEN), (2400, 'hot source, 2400 K', RED)]:
+        fv = v**2 * np.exp(-mn * v**2 / (2 * k * T))
+        a1.plot(v, fv / fv.max(), color=col, lw=2, label='%s: λ_peak = %.2f Å' % (lab, h / np.sqrt(2 * mn * k * T) * 1e10))
+    a1.set_xlabel('neutron speed (m/s)'); a1.set_ylabel('flux spectrum (normalized)')
+    a1.legend(fontsize=7); a1.set_title('moderators shift the neutron spectrum', fontsize=10)
+    lam = np.linspace(0.5, 20, 400)
+    E = h**2 / (2 * mn * (lam * 1e-10)**2) / 1.602177e-22
+    a2.loglog(lam, E, color=BLUE, lw=2)
+    for l, lab in [(1.8, 'thermal 1.8 Å, 25 meV'), (4.0, 'cold 4 Å, 5 meV'), (10, 'very cold 10 Å, 0.8 meV')]:
+        e = h**2 / (2 * mn * (l * 1e-10)**2) / 1.602177e-22
+        a2.plot([l], [e], 'o', color=RED); a2.annotate(lab, (l, e), (l * 1.1, e * 1.6), fontsize=8)
+    a2.set_xlabel('wavelength (Å)'); a2.set_ylabel('energy (meV)')
+    a2.set_title('neutron wavelengths match atomic spacings', fontsize=10)
+    f.tight_layout()
+    save('ILN-2-neutrons')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
