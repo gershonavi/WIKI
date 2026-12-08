@@ -339,6 +339,7 @@ import WikiPhysics.JohnDawson
 import WikiPhysics.JamesDewar
 import WikiPhysics.HoraceLamb
 import WikiPhysics.Weizsaecker
+import WikiPhysics.Homestake
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
