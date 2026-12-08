@@ -25508,6 +25508,196 @@ def jda_awake():
     f.tight_layout()
     save('JDA-3-awake')
 
+# ===================================================================== James Dewar (ג'יימס דיואר)
+@fig('JDE-1-flask')
+def jde_flask():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    sig = 5.670374419e-8
+    eps = np.logspace(-2.3, 0, 200)
+    for Tc, col, lab in [(77, BLUE, 'liquid nitrogen, 77 K'), (20.3, RED, 'liquid hydrogen, 20.3 K')]:
+        q = sig * (293 ** 4 - Tc ** 4) / (2 / eps - 1)
+        a1.loglog(eps, q, color=col, lw=2, label=lab)
+    a1.plot([0.02], [4.20], 'o', color=INK); a1.annotate('silvered, ε = 0.02: 4.2 W/m²', (0.02, 4.2), (0.006, 40), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.plot([0.9], [340.3], 's', color=INK); a1.annotate('bare glass, ε = 0.9: 340 W/m²', (0.9, 340.3), (0.03, 150), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('emissivity of each wall ε'); a1.set_ylabel('radiative heat leak (W/m²), outer wall 293 K')
+    a1.set_title('why Dewar silvered the walls', fontsize=10); a1.legend(fontsize=8, loc='lower right')
+    p = np.logspace(-4, 5, 200)
+    lam = 1.380649e-23 * 293 / (np.sqrt(2) * np.pi * (3.7e-10) ** 2 * p)
+    a2.loglog(p, lam, color=GREEN, lw=2, label='mean free path of air at 293 K')
+    a2.axhline(5e-3, color=GREY, ls='--', label='gap between the walls, 5 mm')
+    a2.plot([1e-3], [6.65], 'o', color=INK); a2.annotate('10⁻³ Pa: 6.7 m', (1e-3, 6.65), (1e-2, 30), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('pressure in the jacket (Pa)'); a2.set_ylabel('mean free path (m)')
+    a2.set_title('vacuum: molecules cross the gap without colliding', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('JDE-1-flask')
+
+
+@fig('JDE-2-jt')
+def jde_jt():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Tr = np.linspace(0.75, 6.75, 400)
+    Pr = 24 * np.sqrt(3 * Tr) - 12 * Tr - 27
+    for Tc, Pc, col, lab in [(33.2, 1.30, RED, 'H₂ (van der Waals, T_c = 33.2 K)'), (126.2, 3.40, BLUE, 'N₂ (van der Waals, T_c = 126.2 K)')]:
+        a1.plot(Tr * Tc, np.maximum(Pr, 0) * Pc, color=col, lw=2, label=lab)
+    a1.axvline(293, color=GREY, ls=':'); a1.text(296, 2, 'room', fontsize=8, color=GREY)
+    a1.text(150, 25, 'H₂ inside its curve only\nbelow 224 K: must pre-cool', fontsize=8, color=RED)
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('pressure (MPa)')
+    a1.set_title('Joule–Thomson inversion curves', fontsize=10); a1.legend(fontsize=7.5, loc='upper right')
+    steps = [('room', 293), ('liquid air\n(Dewar 1884–91)', 80), ('liquid H₂\n(1898)', 20.3), ('solid H₂\n(1899)', 14.0)]
+    a2.bar(range(4), [s[1] for s in steps], color=[GREY, BLUE, RED, ORANGE], width=0.6)
+    a2.set_yscale('log'); a2.set_xticks(range(4)); a2.set_xticklabels([s[0] for s in steps], fontsize=8)
+    for i, s in enumerate(steps):
+        a2.text(i, s[1] * 1.15, '%g K' % s[1], ha='center', fontsize=8)
+    a2.set_ylabel('temperature (K)'); a2.set_title('Dewar’s cascade towards absolute zero', fontsize=10)
+    f.tight_layout()
+    save('JDE-2-jt')
+
+
+@fig('JDE-3-sigma')
+def jde_sigma():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    x = np.linspace(0.01, 14, 400)
+    a1.plot(x, x ** 3 / np.expm1(x), color=INK, lw=2, label='Planck: x³/(eˣ − 1), area π⁴/15 = 6.494')
+    a1.plot(x, x ** 3 * np.exp(-x), color=BLUE, lw=1.8, ls='--', label='Wien: x³ e⁻ˣ, area 6')
+    a1.plot(x, x ** 2, color=RED, lw=1.2, ls=':', label='Rayleigh–Jeans: x², area ∞')
+    a1.set_ylim(0, 1.6); a1.set_xlabel('x = hν/kT'); a1.set_ylabel('spectral energy (dimensionless)')
+    a1.set_title('integrating the spectrum gives σT⁴', fontsize=10); a1.legend(fontsize=7.5)
+    a2.errorbar([0], [5.66967], yerr=[0.00076], fmt='o', color=INK, capsize=5, label='Quinn & Martin 1985: 5.66967 ± 0.00076')
+    a2.axhline(5.670374, color=GREEN, lw=2, label='2π⁵k⁴/(15h³c²) = 5.670374')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(5.666, 5.673)
+    a2.set_ylabel('Stefan–Boltzmann constant (10⁻⁸ W m⁻² K⁻⁴)')
+    a2.ticklabel_format(axis='y', useOffset=False)
+    a2.set_title('radiometric σ (Wien-law value 5.239, far below)', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('JDE-3-sigma')
+
+# ===================================================================== Eugen Goldstein (אויגן גולדשטיין)
+@fig('GOL-1-tube')
+def gol_tube():
+    f, ax = plt.subplots(figsize=(10, 3.6))
+    ax.add_patch(plt.Rectangle((0, 0), 10, 2, fill=False, ec=INK, lw=1.5))
+    ax.plot([6, 6], [0.1, 0.75], color=INK, lw=5); ax.plot([6, 6], [1.25, 1.9], color=INK, lw=5)
+    ax.plot([6, 6], [0.85, 1.15], color=INK, lw=5)
+    ax.text(6, 2.15, 'perforated cathode (−)', ha='center', fontsize=9)
+    ax.plot([0.4, 0.4], [0.3, 1.7], color=INK, lw=5); ax.text(0.4, 2.15, 'anode (+)', ha='center', fontsize=9)
+    for y in [0.4, 1.0, 1.6]:
+        ax.annotate('', (1.0, y), (5.8, y), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+    ax.text(3.2, 1.25, 'cathode rays (electrons)', color=BLUE, fontsize=9, ha='center')
+    for y in [0.8, 1.0, 1.2]:
+        ax.annotate('', (9.6, y + (y - 1) * 0.6), (6.1, y), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    ax.text(8.0, 1.55, 'canal rays\n(positive ions)', color=RED, fontsize=9, ha='center')
+    ax.fill_between([6.2, 9.9], 0.05, 1.95, color=RED, alpha=0.07)
+    ax.text(8.0, 0.25, 'glow behind the cathode', color=RED, fontsize=8, ha='center')
+    ax.set_xlim(-0.5, 10.5); ax.set_ylim(-0.2, 2.5); ax.set_aspect('equal'); ax.axis('off')
+    ax.set_title('Goldstein 1886: rays that go "the wrong way" through holes in the cathode', fontsize=10)
+    f.tight_layout()
+    save('GOL-1-tube')
+
+@fig('GOL-2-ivesstilwell')
+def gol_is():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    lam0 = 486.13
+    b = 0.005
+    g = 1 / np.sqrt(1 - b**2)
+    lf, lb = lam0 * g * (1 - b), lam0 * g * (1 + b)
+    for x, col, lab in [(lam0, GREY, 'at rest'), (lf, BLUE, 'toward the observer'), (lb, RED, 'away from the observer')]:
+        a1.axvline(x, color=col, lw=2, label='%s: %.3f nm' % (lab, x))
+    a1.axvline((lf + lb) / 2, color=GREEN, ls='--', lw=1.5, label='midpoint: +%.1f pm (time dilation)' % (((lf + lb) / 2 - lam0) * 1000))
+    a1.set_xlim(483, 489.5); a1.set_yticks([]); a1.set_xlabel('wavelength (nm)')
+    a1.legend(fontsize=7, loc='upper left'); a1.set_title('Hβ from canal rays at v = 0.005c', fontsize=10)
+    beta = np.linspace(0, 0.4, 200)
+    a2.plot(beta, 1 / np.sqrt(1 - beta**2) * np.sqrt(1 - beta**2), color=GREEN, lw=2, label='special relativity: γ√(1−β²) = 1')
+    a2.plot(beta, np.sqrt(1 - beta**2), color=GREY, ls='--', lw=2, label='no time dilation: √(1−β²)')
+    a2.errorbar([0.338], [1.0], yerr=[0.02], fmt='o', color=BLUE, capsize=5, label='Botermann et al. 2014 (bar ±2.3×10⁻⁹,\ndrawn 10⁷ times larger)')
+    a2.set_xlabel('ion speed β = v/c'); a2.set_ylabel('test quantity')
+    a2.legend(fontsize=7, loc='lower left'); a2.set_title('Ives–Stilwell test with stored Li⁺ ions', fontsize=10)
+    f.tight_layout()
+    save('GOL-2-ivesstilwell')
+
+# ===================================================================== Horace Lamb (הוראס למב)
+def _hla_k(w, g=9.80665, s=0.0720, rho=997.05):
+    from scipy.optimize import brentq
+    return brentq(lambda k: g * k + s * k ** 3 / rho - w * w, 1e-3, 1e6)
+
+@fig('HLA-1-damping')
+def hla_damping():
+    nu = 0.8903e-3 / 997.05
+    f = np.linspace(100, 400, 200)
+    ks = np.array([_hla_k(2 * np.pi * x) for x in f])
+    cg = (9.80665 + 3 * 0.0720 * ks ** 2 / 997.05) / (2 * 2 * np.pi * f)
+    cph = 2 * np.pi * f / ks
+    fig_, ax = plt.subplots(figsize=(8.5, 4.6))
+    ax.plot(f, 2 * nu * ks ** 2 / cg / 100, color=GREEN, lw=2.2, label=r'Lamb: $\delta = 2\nu k^2/c_g$')
+    ax.plot(f, 2 * nu * ks ** 2 / cph / 100, color=RED, lw=1.5, ls='--', label=r'wrong: $2\nu k^2/c$ (phase velocity)')
+    ax.plot(f, nu * ks ** 2 / cg / 100, color=ORANGE, lw=1.5, ls=':', label=r'wrong: $\nu k^2/c_g$ (factor 2 lost)')
+    ax.errorbar([220, 260, 300], [0.235, 0.290, 0.304], yerr=[0.026, 0.024, 0.031], fmt='o', color=INK,
+                capsize=4, label='Barik et al. 2006, water, 25 C')
+    ax.set_xlabel('frequency (Hz)'); ax.set_ylabel(r'spatial amplitude damping $\delta$ (cm$^{-1}$)')
+    ax.set_title('Capillary ripples on water: viscous damping from Lamb\'s formula', fontsize=10)
+    ax.set_ylim(0, 0.7); ax.legend(fontsize=8, loc='upper left'); ax.grid(alpha=0.3)
+    fig_.tight_layout()
+    save('HLA-1-damping')
+
+def _hla_lamb_roots(sym, fd_vals, cL, cT):
+    cs = np.linspace(300, 12000, 4000)
+    out = []
+    for fd in fd_vals:
+        w = 2 * np.pi * fd * 1e6       # fd in MHz*mm, thickness 1 mm -> half-thickness 0.5e-3
+        h = 0.5e-3
+        k = w / cs
+        p = np.sqrt((w / cL) ** 2 - k ** 2 + 0j); q = np.sqrt((w / cT) ** 2 - k ** 2 + 0j)
+        def sinc_(z):
+            zz = np.where(np.abs(z) < 1e-12, 1e-12, z)
+            return np.sin(zz * h) / zz
+        if sym:
+            F = (q ** 2 - k ** 2) ** 2 * np.cos(p * h) * sinc_(q) + 4 * k ** 2 * p * np.sin(p * h) * np.cos(q * h)
+        else:
+            F = (q ** 2 - k ** 2) ** 2 * sinc_(p) * np.cos(q * h) + 4 * k ** 2 * q * np.sin(q * h) * np.cos(p * h)
+        F = F.real / (np.abs(F.real).max() + 1e-300)
+        idx = np.where(np.sign(F[:-1]) * np.sign(F[1:]) < 0)[0]
+        for i in idx:
+            c0 = cs[i] - F[i] * (cs[i + 1] - cs[i]) / (F[i + 1] - F[i])
+            if abs(c0 - cT) > 15 and abs(c0 - cL) > 15:
+                out.append((fd, c0))
+    return np.array(out)
+
+@fig('HLA-2-lambwaves')
+def hla_lambwaves():
+    E, nu, rho = 70e9, 0.33, 2700.0
+    cL = np.sqrt(E * (1 - nu) / ((1 + nu) * (1 - 2 * nu) * rho)); cT = np.sqrt(E / (2 * (1 + nu) * rho))
+    fd = np.linspace(0.02, 6, 300)
+    S = _hla_lamb_roots(True, fd, cL, cT); A = _hla_lamb_roots(False, fd, cL, cT)
+    fig_, ax = plt.subplots(figsize=(8.5, 5))
+    ax.plot(S[:, 0], S[:, 1] / 1000, '.', ms=2.2, color=BLUE, label='symmetric modes S0, S1, ...')
+    ax.plot(A[:, 0], A[:, 1] / 1000, '.', ms=2.2, color=RED, label='antisymmetric modes A0, A1, ...')
+    cp = np.sqrt(E / (rho * (1 - nu ** 2)))
+    ax.axhline(cp / 1000, color=GREY, ls=':', lw=1); ax.text(0.1, cp / 1000 + 0.2, 'plate velocity 5.39 km/s', ha='left', fontsize=8, color=GREY)
+    ax.axhline(2.91, color=GREY, ls='--', lw=1); ax.text(5.9, 2.91 - 0.45, 'Rayleigh wave 2.91 km/s', ha='right', fontsize=8, color=GREY)
+    ax.set_xlim(0, 6); ax.set_ylim(0, 12)
+    ax.set_xlabel('frequency x thickness (MHz mm)'); ax.set_ylabel('phase velocity (km/s)')
+    ax.set_title('Rayleigh-Lamb dispersion curves, aluminium plate (E = 70 GPa, Poisson 0.33)', fontsize=10)
+    ax.legend(fontsize=8, loc='upper right', markerscale=5); ax.grid(alpha=0.3)
+    fig_.tight_layout()
+    save('HLA-2-lambwaves')
+
+@fig('HLA-3-oseen')
+def hla_oseen():
+    G, nu = 0.01, 1e-6
+    r = np.linspace(1e-4, 0.12, 600)
+    fig_, ax = plt.subplots(figsize=(8.5, 4.4))
+    ax.plot(r * 100, G / (2 * np.pi * r) * 100, color=GREY, ls='--', lw=1.3, label=r'point vortex $\Gamma/2\pi r$')
+    for t, c in [(10, BLUE), (100, GREEN), (1000, RED)]:
+        rc = np.sqrt(4 * nu * t)
+        v = G / (2 * np.pi * r) * (1 - np.exp(-r ** 2 / rc ** 2))
+        ax.plot(r * 100, v * 100, color=c, lw=2, label='Lamb-Oseen, t = %d s' % t)
+        i = np.argmax(v); ax.plot(r[i] * 100, v[i] * 100, 'o', color=c, ms=5)
+    ax.set_ylim(0, 19); ax.set_xlim(0, 12)
+    ax.set_xlabel('radius r (cm)'); ax.set_ylabel(r'azimuthal velocity (cm/s)')
+    ax.set_title(r'Decaying line vortex in water ($\Gamma$ = 0.01 m$^2$/s, $\nu$ = 10$^{-6}$ m$^2$/s); dots: maximum at r = 1.12 $\sqrt{4\nu t}$', fontsize=9)
+    ax.legend(fontsize=8); ax.grid(alpha=0.3)
+    fig_.tight_layout()
+    save('HLA-3-oseen')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

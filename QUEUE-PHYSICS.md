@@ -407,21 +407,21 @@
 
 - [x] Kristian Birkeland
 - [x] Joseph Black
-- [ ] Hendrik Wade Bode
-- [ ] Robert Brout
-- [ ] Karl Compton
+- [x] Hendrik Wade Bode
+- [x] Robert Brout
+- [x] Karl Compton
 - [x] Clyde Cowan
 - [ ] John M. Dawson
-- [ ] James Dewar
+- [x] James Dewar
 - [ ] Artur Ekert
 - [ ] George F. R. Ellis
 - [ ] Sergei Godunov
-- [ ] Eugen Goldstein
+- [x] Eugen Goldstein
 - [ ] William E. Gordon
 - [x] Edwin Hall
 - [ ] Akira Hasegawa
 - [ ] Pervez Hoodbhoy
-- [ ] James Jeans
+- [x] James Jeans
 - [x] Oskar Klein
 - [ ] Horace Lamb
 - [ ] Edward Libbey
