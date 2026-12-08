@@ -331,6 +331,7 @@ import WikiPhysics.YangMillsMassGap
 import WikiPhysics.EdwinHall
 import WikiPhysics.OskarKlein
 import WikiPhysics.JamesJeans
+import WikiPhysics.EugenGoldstein
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
