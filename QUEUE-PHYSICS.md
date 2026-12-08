@@ -453,7 +453,7 @@
 - [ ] B Reactor
 - [ ] Collider Detector at Fermilab
 - [ ] DESY
-- [ ] Homestake experiment
+- [x] Homestake experiment
 - [ ] Hubble Legacy Field
 - [ ] Institut Laue–Langevin
 - [ ] International Heliophysical Year

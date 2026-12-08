@@ -25912,6 +25912,78 @@ def hom_argon():
     f.tight_layout()
     save('HOM-2-argon')
 
+# ===================================================================== William E. Gordon (ויליאם גורדון)
+def _weg_spec(f, n, Te, Ti, mi_amu=16.0, fr=430e6):
+    from scipy.special import wofz
+    kB, me, e, eps0, amu = 1.380649e-23, 9.1093837e-31, 1.602176634e-19, 8.8541878128e-12, 1.66053907e-27
+    lam = 299792458.0 / fr; k = 4 * np.pi / lam
+    w = 2 * np.pi * np.asarray(f, dtype=float)
+    ve = np.sqrt(2 * kB * Te / me); vi = np.sqrt(2 * kB * Ti / (mi_amu * amu))
+    xe, xi = w / (k * ve), w / (k * vi)
+    Z = lambda x: 1j * np.sqrt(np.pi) * wofz(x)
+    che = (1 + xe * Z(xe)) * n * e * e / (eps0 * kB * Te * k * k)
+    chi = (1 + xi * Z(xi)) * n * e * e / (eps0 * kB * Ti * k * k)
+    eps = 1 + che + chi
+    fe = np.exp(-xe ** 2) / (np.sqrt(np.pi) * k * ve); fi = np.exp(-xi ** 2) / (np.sqrt(np.pi) * k * vi)
+    return (np.abs(1 + chi) ** 2 * 2 * np.pi * fe + np.abs(che) ** 2 * 2 * np.pi * fi) / np.abs(eps) ** 2, 2 * np.pi * fe
+
+@fig('WEG-1-spectrum')
+def weg_spectrum():
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    f = np.linspace(-12e3, 12e3, 2001)
+    for (Te, Ti), c in zip([(1000, 1000), (2000, 1000), (3000, 1000)], [BLUE, GREEN, RED]):
+        s, _ = _weg_spec(f, 1e12, Te, Ti)
+        a1.plot(f / 1e3, s * 1e3, color=c, lw=2, label='Te = %d K, Ti = %d K' % (Te, Ti))
+    a1.set_xlabel('Doppler shift (kHz)')
+    a1.set_ylabel('spectral density (per kHz, per electron)')
+    a1.set_title('Ion line at 430 MHz, O+ plasma, n = 1e12 m^-3', fontsize=10); a1.legend(fontsize=8); a1.grid(alpha=0.3)
+    fw = np.logspace(2, 6.3, 800)
+    s, fe = _weg_spec(fw, 1e12, 1000, 1000)
+    a2.loglog(fw / 1e3, s * 1e3, color=BLUE, lw=2, label='actual spectrum (Te = Ti = 1000 K)')
+    a2.loglog(fw / 1e3, fe * 1e3, color=ORANGE, lw=2, ls='--', label='Gordon 1958: free electrons only')
+    a2.set_ylim(1e-6, 1); a2.set_xlabel('Doppler shift (kHz)'); a2.set_ylabel('spectral density (per kHz, per electron)')
+    a2.set_title('Debye shielding squeezes the echo into a narrow ion line', fontsize=10)
+    a2.legend(fontsize=8, loc='lower left'); a2.grid(alpha=0.3, which='both')
+    f_.tight_layout()
+    save('WEG-1-spectrum')
+
+@fig('WEG-2-profile')
+def weg_profile():
+    h = np.linspace(100, 1000, 500)
+    Nm, hm, H = 1e12, 300.0, 60.0
+    z = (h - hm) / H
+    N = Nm * np.exp(0.5 * (1 - z - np.exp(-z)))
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.6), sharey=True)
+    a1.semilogx(N, h, color=INK, lw=2)
+    a1.fill_between([1e8, 2e12], hm, 1000, color=BLUE, alpha=0.07)
+    a1.text(1.2e8, 700, 'topside: invisible to\nground ionosondes,\nseen by incoherent scatter', fontsize=8.5, color=BLUE)
+    a1.axhline(hm, color=GREY, ls=':'); a1.text(1.5e10, hm + 10, 'F2 peak, fp = 8.98 MHz', fontsize=8.5)
+    a1.set_xlim(1e8, 2e12); a1.set_xlabel('electron density (m^-3)'); a1.set_ylabel('altitude (km)')
+    a1.set_title('Chapman layer: Nm = 1e12 m^-3, hm = 300 km, H = 60 km', fontsize=10); a1.grid(alpha=0.3, which='both')
+    re = 2.8179403262e-15; sig = 4 * np.pi * re ** 2
+    Pt, Ae, tau, c = 1e6, 3e4, 300e-6, 299792458.0
+    Pr = Pt * Ae * N * sig * c * tau / (8 * np.pi * (h * 1e3) ** 2)
+    a2.semilogx(Pr, h, color=RED, lw=2, label='received power (Pt = 1 MW, Ae = 3e4 m^2, 300 us)')
+    noise = 1.380649e-23 * 100 * 6e3
+    a2.axvline(noise, color=GREY, ls='--'); a2.text(noise * 1.3, 950, 'kTB: 100 K, 6 kHz', fontsize=8.5, color=GREY)
+    a2.set_xlabel('received power (W)'); a2.set_title('Radar equation for volume (Thomson) scatter', fontsize=10)
+    a2.legend(fontsize=8, loc='lower left'); a2.grid(alpha=0.3, which='both')
+    f_.tight_layout()
+    save('WEG-2-profile')
+
+@fig('WEG-3-mercury')
+def weg_mercury():
+    f_, ax = plt.subplots(figsize=(8, 5.4))
+    ax.errorbar([0], [59], yerr=[5], fmt='o', color=INK, capsize=6, ms=7, label='Pettengill & Dyce 1965, Arecibo radar: 59 +/- 5 d')
+    ax.axhline(2 / 3 * 87.9691, color=GREEN, lw=2, label='3:2 spin-orbit resonance: 2/3 x 87.969 = 58.646 d')
+    ax.axhline(87.9691, color=RED, lw=2, ls='--', label='synchronous rotation (pre-1965 belief): 87.969 d')
+    ax.axhline(43.98, color=ORANGE, lw=1.5, ls=':', label='2:1 resonance: 43.98 d')
+    ax.set_xlim(-1, 1); ax.set_xticks([]); ax.set_ylim(35, 95); ax.set_ylabel('sidereal rotation period of Mercury (days)')
+    ax.set_title('The first Arecibo planetary-radar surprise: Mercury does not keep one face to the Sun', fontsize=10)
+    ax.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.03)); ax.grid(alpha=0.3, axis='y')
+    f_.tight_layout()
+    save('WEG-3-mercury')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
