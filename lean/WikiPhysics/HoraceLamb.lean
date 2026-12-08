@@ -41,15 +41,13 @@ theorem inviscid_excluded : ¬ (pm 0.235 0.026).mem 0 := by
 theorem dissipation (μ k A z : ℝ) :
     HasDerivAt (fun z => 2 * μ * k ^ 3 * A ^ 2 * Real.exp (2 * k * z))
       (4 * μ * k ^ 4 * A ^ 2 * Real.exp (2 * k * z)) z := by
-  have h := ((hasDerivAt_id z).const_mul (2 * k)).exp
+  have h := ((hasDerivAt_id' z).const_mul (2 * k)).exp
   have h2 := h.const_mul (2 * μ * k ^ 3 * A ^ 2)
-  convert h2 using 1
-  · ext z; simp
-  · simp; ring
+  exact h2.congr_deriv (by ring)
 
 /-- Energy balance d(a²)/dt = −(2μk aω²·2k/(ρω²)) a² gives γ_amp = 2νk²: (2μk ω²)/(ρω²/(2k)) /2 = 2(μ/ρ)k². -/
 theorem damping_rate (μ ρ k ω : ℝ) (hρ : ρ ≠ 0) (hω : ω ≠ 0) (hk : k ≠ 0) :
     2 * μ * k * ω ^ 2 / (ρ * ω ^ 2 / (2 * k)) / 2 = 2 * (μ / ρ) * k ^ 2 := by
-  field_simp; ring
+  field_simp
 
 end WikiPhysics.HoraceLamb
