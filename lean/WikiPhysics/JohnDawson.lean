@@ -18,7 +18,9 @@ axiom fmod_measured : (pm 238e9 4e9).mem fmod
 /-- ω_p² = n e²/(ε₀ m_e) for n = 6.994 × 10²⁰ m⁻³. -/
 theorem omega_sq : 2.2259e24 < 6.994e20 * 1.602176634e-19 ^ 2 / (8.8541878188e-12 * 9.1093837139e-31) ∧
     6.994e20 * 1.602176634e-19 ^ 2 / (8.8541878188e-12 * 9.1093837139e-31) < (2.2260e24 : ℝ) := by
-  constructor <;> norm_num
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
 /-- With ω ∈ (1.4919 × 10¹², 1.4920 × 10¹²) (√ of the above) f = ω/2π lies in the bar. -/
 theorem plasma_frequency_within_error_bar (ω : ℝ) (h1 : 1.4919e12 < ω) (h2 : ω < 1.4920e12) :
