@@ -5,7 +5,7 @@ import WikiPhysics.Basic
 
 * Experimental axiom: excess antenna temperature at 4080 MHz, 3.5 ± 1.0 K (Penzias & Wilson, ApJ 142, 419 (1965)).
 * Theory: a 2.72548 K blackbody seen at 4.08 GHz has brightness temperature T·x/(eˣ − 1) with x = hν/kT ≈ 0.0718,
-  i.e. ≈ 2.63 K — inside (we bound x/(eˣ − 1) between 1 − x/2 and 1 − x/2 + x²/12).
+  i.e. ≈ 2.63 K — inside (we bound x/(eˣ − 1) between 1 − x and 1).
 * Excluded: steady-state cosmology without a thermal background (0 K).
 * Worked identities: Jeans dispersion ω² = c_s²k² − 4πGρ, mode counting 2·(1/8)·(4/3)π = π/3,
   the Jeans mass of a cloud core, the escape parameters of H and O at Earth's exobase.
@@ -21,7 +21,7 @@ noncomputable def x408 : ℝ := h * 4.08e9 / (kB * 2.72548)
 theorem x408_value : 0.0718 < x408 ∧ x408 < 0.0719 := by
   unfold x408 h kB; constructor <;> norm_num
 
-/-- For 0 < x the Planck/RJ ratio x/(eˣ − 1) lies in (1 − x/2, 1); with x < 0.0719 this gives T_b ∈ (2.62, 2.73). -/
+/-- For 0 < x < 1 the Planck/RJ ratio x/(eˣ − 1) lies in [1 − x, 1); with x < 0.0719 this gives T_b ∈ (2.52, 2.73). -/
 theorem cmb_within_error_bar : (pm 3.5 1.0).mem (2.72548 * (x408 / (Real.exp x408 - 1))) := by
   obtain ⟨hx1, hx2⟩ := x408_value
   have hpos : 0 < x408 := by linarith
@@ -30,8 +30,14 @@ theorem cmb_within_error_bar : (pm 3.5 1.0).mem (2.72548 * (x408 / (Real.exp x40
   have hd : 0 < Real.exp x408 - 1 := by linarith
   have r_lt : x408 / (Real.exp x408 - 1) < 1 := by rw [div_lt_one hd]; linarith
   have r_pos : 0 < x408 / (Real.exp x408 - 1) := div_pos hpos hd
+  have hneg : 1 - x408 ≤ Real.exp (-x408) := by have := Real.add_one_le_exp (-x408); linarith
+  have hprod : Real.exp x408 * Real.exp (-x408) = 1 := by rw [← Real.exp_add]; simp
+  have hep : 0 < Real.exp x408 := Real.exp_pos _
+  have key : (1 - x408) * Real.exp x408 ≤ 1 := by nlinarith
+  have r_ge : 1 - x408 ≤ x408 / (Real.exp x408 - 1) := by
+    rw [le_div_iff₀ hd]; nlinarith
   constructor
-  · change (3.5:ℝ) - 1.0 ≤ _; nlinarith [Real.quadratic_le_exp_of_nonneg (le_of_lt hpos)]
+  · change (3.5:ℝ) - 1.0 ≤ _; nlinarith
   · change _ ≤ (3.5:ℝ) + 1.0; nlinarith
 
 theorem steady_state_excluded : ¬ (pm 3.5 1.0).mem 0 := by
