@@ -16,7 +16,7 @@ axiom fmod : ℝ
 axiom fmod_measured : (pm 238e9 4e9).mem fmod
 
 /-- ω_p² = n e²/(ε₀ m_e) for n = 6.994 × 10²⁰ m⁻³. -/
-theorem omega_sq : 2.2259e24 < 6.994e20 * 1.602176634e-19 ^ 2 / (8.8541878188e-12 * 9.1093837139e-31) ∧
+theorem omega_sq : (2.2259e24:ℝ) < 6.994e20 * 1.602176634e-19 ^ 2 / (8.8541878188e-12 * 9.1093837139e-31) ∧
     6.994e20 * 1.602176634e-19 ^ 2 / (8.8541878188e-12 * 9.1093837139e-31) < (2.2260e24 : ℝ) := by
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num
