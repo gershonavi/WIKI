@@ -343,6 +343,10 @@ import WikiPhysics.Homestake
 import WikiPhysics.LaueLangevin
 import WikiPhysics.ArturEkert
 import WikiPhysics.GeorgeEllis
+import WikiPhysics.SergeiGodunov
+import WikiPhysics.WilliamGordon
+import WikiPhysics.AkiraHasegawa
+import WikiPhysics.PervezHoodbhoy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
