@@ -25698,6 +25698,220 @@ def hla_oseen():
     fig_.tight_layout()
     save('HLA-3-oseen')
 
+# ===================================================================== Carl Friedrich von Weizsäcker (קרל פרידריך פון וייצזקר)
+@fig('WEZ-1-semf')
+def wez_semf():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    aV, aS, aC, aA = 15.75, 17.8, 0.711, 23.7
+    A = np.arange(4, 260)
+    Z = A / (2 + 0.0153 * A**(2 / 3))
+    vol = aV * np.ones_like(A, dtype=float)
+    surf = aS * A**(-1 / 3)
+    coul = aC * Z * (Z - 1) / A**(4 / 3)
+    asym = aA * (A - 2 * Z)**2 / A**2
+    a1.plot(A, vol - surf - coul - asym, color=BLUE, lw=2, label='Weizsäcker formula (β-stable Z)')
+    pts = [(4, 7.074, '⁴He'), (12, 7.680, '¹²C'), (16, 7.976, '¹⁶O'), (56, 8.790, '⁵⁶Fe'), (208, 7.867, '²⁰⁸Pb'), (238, 7.570, '²³⁸U')]
+    for a, b, lab in pts:
+        a1.plot([a], [b], 'o', color=RED)
+        a1.annotate(lab, (a, b), (a + 6, b - 0.45), fontsize=8)
+    a1.set_ylim(4, 9.5); a1.set_xlabel('mass number A'); a1.set_ylabel('binding energy per nucleon (MeV)')
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('liquid-drop model vs measured nuclei', fontsize=10)
+    a2.stackplot(A, vol - surf - coul - asym, asym, coul, surf, colors=[BLUE, ORANGE, RED, GREEN], alpha=0.6,
+                 labels=['net B/A', 'asymmetry', 'Coulomb', 'surface'])
+    a2.axhline(aV, color=INK, ls=':', lw=1); a2.text(150, aV + 0.2, 'volume term 15.75 MeV', fontsize=8)
+    a2.set_xlabel('mass number A'); a2.set_ylabel('MeV per nucleon'); a2.set_ylim(0, 17)
+    a2.legend(fontsize=8, loc='lower right'); a2.set_title('what each term subtracts', fontsize=10)
+    f.tight_layout()
+    save('WEZ-1-semf')
+
+@fig('WEZ-2-cno')
+def wez_cno():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    T = np.linspace(5, 40, 300)
+    pp = (T / 15.7)**4
+    cno = 0.012 * (T / 15.7)**18
+    a1.semilogy(T, pp, color=BLUE, lw=2, label='pp chain (∝ T⁴)')
+    a1.semilogy(T, cno, color=RED, lw=2, label='CNO cycle (∝ T¹⁸)')
+    a1.axvline(15.7, color=GREY, ls=':', lw=1); a1.text(16.2, 1e-4, 'Sun\'s core\n15.7 MK', fontsize=8)
+    a1.set_xlabel('core temperature (million K)'); a1.set_ylabel('energy generation (relative)')
+    a1.set_ylim(1e-6, 1e6); a1.legend(fontsize=8); a1.set_title('CNO overtakes pp in hotter stars', fontsize=10)
+    a2.axhspan(6.1 - 0.71, 6.1 + 0.58, color=BLUE, alpha=0.2)
+    a2.errorbar([1], [6.1], yerr=[[0.71], [0.58]], fmt='o', color=BLUE, capsize=6, label='Borexino 2018')
+    a2.axhline(5.99, color=GREEN, lw=2, label='luminosity: 0.92 × 2L/(4πd² · 26.1 MeV)')
+    a2.axhline(0, color=RED, ls='--', lw=1.5, label='Sun powered by CNO alone (no pp ν)')
+    a2.axhline(3.0, color=GREY, ls='--', lw=1.5, label='one neutrino per helium nucleus')
+    a2.set_xlim(0, 2); a2.set_xticks([]); a2.set_ylim(-0.5, 8.5)
+    a2.set_ylabel('pp neutrino flux at Earth (10¹⁰ cm⁻² s⁻¹)')
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('the Sun runs on the pp chain', fontsize=10)
+    f.tight_layout()
+    save('WEZ-2-cno')
+
+# ===================================================================== Sergei Godunov (סרגיי גודונוב)
+_SGO_G = 1.4
+
+def _sgo_star(rL, uL, pL, rR, uR, pR, g=_SGO_G):
+    cL, cR = np.sqrt(g * pL / rL), np.sqrt(g * pR / rR)
+    def fK(p, rK, pK, cK):
+        if p > pK:
+            A = 2 / ((g + 1) * rK); B = (g - 1) / (g + 1) * pK
+            return (p - pK) * np.sqrt(A / (p + B)), np.sqrt(A / (B + p)) * (1 - (p - pK) / (2 * (B + p)))
+        return 2 * cK / (g - 1) * ((p / pK) ** ((g - 1) / (2 * g)) - 1), 1 / (rK * cK) * (p / pK) ** (-(g + 1) / (2 * g))
+    p = max(1e-8, 0.5 * (pL + pR) - 0.125 * (uR - uL) * (rL + rR) * (cL + cR))
+    for _ in range(40):
+        fl, dl = fK(p, rL, pL, cL); fr, dr = fK(p, rR, pR, cR)
+        dp = (fl + fr + uR - uL) / (dl + dr)
+        p = max(1e-8, p - dp)
+        if abs(dp) < 1e-12 * p:
+            break
+    u = 0.5 * (uL + uR) + 0.5 * (fK(p, rR, pR, cR)[0] - fK(p, rL, pL, cL)[0])
+    return p, u
+
+def _sgo_sample(rL, uL, pL, rR, uR, pR, s, g=_SGO_G):
+    p, u = _sgo_star(rL, uL, pL, rR, uR, pR, g)
+    if s <= u:   # left side
+        c = np.sqrt(g * pL / rL)
+        if p > pL:
+            S = uL - c * np.sqrt((g + 1) / (2 * g) * p / pL + (g - 1) / (2 * g))
+            if s < S: return rL, uL, pL
+            return rL * ((p / pL + (g - 1) / (g + 1)) / ((g - 1) / (g + 1) * p / pL + 1)), u, p
+        cs = c * (p / pL) ** ((g - 1) / (2 * g))
+        if s < uL - c: return rL, uL, pL
+        if s > u - cs: return rL * (p / pL) ** (1 / g), u, p
+        uu = 2 / (g + 1) * (c + (g - 1) / 2 * uL + s); cc = 2 / (g + 1) * (c + (g - 1) / 2 * (uL - s))
+        return rL * (cc / c) ** (2 / (g - 1)), uu, pL * (cc / c) ** (2 * g / (g - 1))
+    c = np.sqrt(g * pR / rR)
+    if p > pR:
+        S = uR + c * np.sqrt((g + 1) / (2 * g) * p / pR + (g - 1) / (2 * g))
+        if s > S: return rR, uR, pR
+        return rR * ((p / pR + (g - 1) / (g + 1)) / ((g - 1) / (g + 1) * p / pR + 1)), u, p
+    cs = c * (p / pR) ** ((g - 1) / (2 * g))
+    if s > uR + c: return rR, uR, pR
+    if s < u + cs: return rR * (p / pR) ** (1 / g), u, p
+    uu = 2 / (g + 1) * (-c + (g - 1) / 2 * uR + s); cc = 2 / (g + 1) * (c - (g - 1) / 2 * (uR - s))
+    return rR * (cc / c) ** (2 / (g - 1)), uu, pR * (cc / c) ** (2 * g / (g - 1))
+
+def _sgo_godunov(N=100, t_end=0.2, cfl=0.9, g=_SGO_G):
+    dx = 1.0 / N; x = (np.arange(N) + 0.5) * dx
+    r = np.where(x < 0.5, 1.0, 0.125); u = np.zeros(N); p = np.where(x < 0.5, 1.0, 0.1)
+    U = np.array([r, r * u, p / (g - 1) + 0.5 * r * u ** 2])
+    t = 0.0
+    while t < t_end - 1e-12:
+        r, m, E = U; u = m / r; p = (g - 1) * (E - 0.5 * r * u ** 2)
+        c = np.sqrt(g * p / r)
+        dt = min(cfl * dx / np.max(np.abs(u) + c), t_end - t)
+        rg = np.concatenate([[r[0]], r, [r[-1]]]); ug = np.concatenate([[u[0]], u, [u[-1]]]); pg = np.concatenate([[p[0]], p, [p[-1]]])
+        F = np.zeros((3, N + 1))
+        for i in range(N + 1):
+            rs, us, ps = _sgo_sample(rg[i], ug[i], pg[i], rg[i + 1], ug[i + 1], pg[i + 1], 0.0, g)
+            Es = ps / (g - 1) + 0.5 * rs * us ** 2
+            F[:, i] = [rs * us, rs * us ** 2 + ps, us * (Es + ps)]
+        U = U - dt / dx * (F[:, 1:] - F[:, :-1])
+        t += dt
+    r, m, E = U; u = m / r
+    return x, r, u, (g - 1) * (E - 0.5 * r * u ** 2)
+
+@fig('SGO-1-sod')
+def sgo_sod():
+    xe = np.linspace(0, 1, 1000)
+    ex = np.array([_sgo_sample(1.0, 0.0, 1.0, 0.125, 0.0, 0.1, (xx - 0.5) / 0.2) for xx in xe])
+    x, r, u, p = _sgo_godunov()
+    f_, axs = plt.subplots(1, 3, figsize=(12, 3.9))
+    for ax, k, num, name in zip(axs, range(3), [r, u, p], ['density', 'velocity', 'pressure']):
+        ax.plot(xe, ex[:, k], color=INK, lw=1.6, label='exact Riemann solution')
+        ax.plot(x, num, 'o', ms=3, color=BLUE, mfc='none', label='Godunov scheme, 100 cells')
+        ax.set_title(name, fontsize=10); ax.set_xlabel('x'); ax.grid(alpha=0.3)
+    axs[0].legend(fontsize=8, loc='lower left')
+    axs[2].annotate('shock\nx = 0.850', (0.85, 0.2), (0.88, 0.55), fontsize=8, arrowprops=dict(arrowstyle='->', color=RED), color=RED)
+    axs[0].annotate('contact\nx = 0.685', (0.685, 0.35), (0.58, 0.75), fontsize=8, arrowprops=dict(arrowstyle='->', color=GREEN), color=GREEN)
+    f_.suptitle('Sod shock tube at t = 0.2 (gamma = 1.4): exact solution vs. Godunov 1959 first-order scheme', fontsize=10)
+    f_.tight_layout()
+    save('SGO-1-sod')
+
+@fig('SGO-2-theorem')
+def sgo_theorem():
+    N, nu = 60, 0.5
+    x = (np.arange(N) + 0.5) / N
+    u0 = np.where((x > 0.1) & (x < 0.35), 1.0, 0.0)
+    up, lw = u0.copy(), u0.copy()
+    steps = 40
+    for _ in range(steps):
+        up = up - nu * (up - np.roll(up, 1))
+        lw = lw - nu / 2 * (np.roll(lw, -1) - np.roll(lw, 1)) + nu ** 2 / 2 * (np.roll(lw, -1) - 2 * lw + np.roll(lw, 1))
+    shift = steps * nu / N
+    xe = np.linspace(0, 1, 2000); ue = np.where((xe > 0.1 + shift) & (xe < 0.35 + shift), 1.0, 0.0)
+    f_, ax = plt.subplots(figsize=(9, 4.3))
+    ax.plot(xe, ue, color=INK, lw=1.5, label='exact (step moved by a t)')
+    ax.plot(x, up, 'o-', ms=3.5, color=BLUE, lw=1, label='Godunov / upwind: monotone, 1st order, smeared')
+    ax.plot(x, lw, 's-', ms=3.5, color=RED, lw=1, label='Lax-Wendroff: 2nd order, overshoots')
+    ax.axhline(1, color=GREY, ls=':', lw=0.8); ax.axhline(0, color=GREY, ls=':', lw=0.8)
+    ax.set_xlabel('x'); ax.set_ylabel('u'); ax.set_ylim(-0.3, 1.35)
+    ax.set_title("Godunov's theorem: a linear scheme cannot be both monotone and second order (CFL 0.5, 40 steps)", fontsize=9.5)
+    ax.legend(fontsize=8, loc='upper left'); ax.grid(alpha=0.3)
+    f_.tight_layout()
+    save('SGO-2-theorem')
+
+@fig('SGO-3-waves')
+def sgo_waves():
+    f_, ax = plt.subplots(figsize=(8.5, 4.5))
+    t = np.linspace(0, 0.2, 2)
+    head, tail, cont, shock = -1.18322, -0.07027, 0.92745, 1.75216
+    for s in np.linspace(head, tail, 7):
+        ax.plot(0.5 + s * t, t, color=BLUE, lw=1)
+    ax.plot(0.5 + cont * t, t, color=GREEN, lw=2, ls='--')
+    ax.plot(0.5 + shock * t, t, color=RED, lw=2.5)
+    ax.text(0.22, 0.17, 'rarefaction fan\n(speeds -1.183 ... -0.070)', color=BLUE, fontsize=8.5, ha='center')
+    ax.text(0.66, 0.205, 'contact\nu* = 0.927', color=GREEN, fontsize=8.5, ha='center')
+    ax.text(0.9, 0.17, 'shock\nS = 1.752', color=RED, fontsize=8.5, ha='center')
+    ax.text(0.12, 0.02, r'$\rho$=1, p=1', fontsize=9); ax.text(0.85, 0.02, r'$\rho$=0.125, p=0.1', fontsize=9)
+    ax.text(0.503, 0.135, 'p* = 0.303', fontsize=8, color=INK)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 0.23); ax.set_xlabel('x'); ax.set_ylabel('t')
+    ax.set_title('Wave pattern of the Sod Riemann problem in the x-t plane', fontsize=10)
+    f_.tight_layout()
+    save('SGO-3-waves')
+
+# ===================================================================== Homestake experiment (ניסוי הומסטייק)
+@fig('HOM-1-spectrum')
+def hom_spectrum():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    E = np.linspace(0.01, 16, 800)
+    pp = np.where(E < 0.42, 6e10 * 30 * E**2 * (0.42 - E)**2 / 0.42**5 * 5, 0) + 1e-3
+    b8 = np.where(E < 15, 1e6 * (E / 6.5)**2 * ((15 - E) / 8.5)**2, 0) + 1e-3
+    a1.loglog(E, pp, color=BLUE, lw=2, label='pp (continuum)')
+    a1.loglog(E, b8, color=RED, lw=2, label='⁸B (continuum)')
+    a1.vlines([0.862], 1, 5e9, color=GREEN, lw=2, label='⁷Be line 0.862 MeV')
+    a1.vlines([1.442], 1, 1.4e8, color=ORANGE, lw=2, label='pep line 1.442 MeV')
+    a1.axvspan(0.01, 0.814, color=GREY, alpha=0.2)
+    a1.text(0.03, 1e3, 'below the ³⁷Cl\nthreshold\n(0.814 MeV)', fontsize=8)
+    a1.set_xlim(0.05, 20); a1.set_ylim(1, 1e12)
+    a1.set_xlabel('neutrino energy (MeV)'); a1.set_ylabel('flux (cm⁻² s⁻¹ MeV⁻¹, schematic)')
+    a1.legend(fontsize=7, loc='upper right'); a1.set_title('what chlorine can see', fontsize=10)
+    a2.axhspan(2.56 - 0.23, 2.56 + 0.23, color=BLUE, alpha=0.25)
+    a2.axhspan(2.56 - 0.45, 2.56 + 0.45, color=BLUE, alpha=0.10)
+    a2.errorbar([1], [2.56], yerr=[0.23], fmt='o', color=BLUE, capsize=6, label='Homestake 1970–1994 (1σ, 2σ bands)')
+    a2.axhline(2.87, color=GREEN, lw=2, label='with oscillations (SNO ⁸B, Borexino ⁷Be)')
+    a2.axhline(8.1, color=RED, ls='--', lw=2, label='solar model, no oscillations')
+    a2.set_xlim(0, 2); a2.set_xticks([]); a2.set_ylim(0, 10)
+    a2.set_ylabel('capture rate (SNU)')
+    a2.legend(fontsize=7, loc='center right'); a2.set_title('one third of the prediction', fontsize=10)
+    f.tight_layout()
+    save('HOM-1-spectrum')
+
+@fig('HOM-2-argon')
+def hom_argon():
+    f, ax = plt.subplots(figsize=(9, 3.6))
+    tau = 35.04 / np.log(2)
+    t = np.linspace(0, 200, 400)
+    N = 24.2 * (1 - np.exp(-t / tau))
+    ax.plot(t, N, color=BLUE, lw=2, label='³⁷Ar atoms in the tank (0.48 per day, t½ = 35 d)')
+    ax.axhline(24.2, color=GREY, ls=':', lw=1); ax.text(150, 24.7, 'saturation 24 atoms', fontsize=8)
+    ax.plot([60], [24.2 * (1 - np.exp(-60 / tau))], 'o', color=RED)
+    ax.annotate('typical extraction after 60 days: ≈ 17 atoms', (60, 16.8), (75, 9), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax.set_xlabel('exposure time (days)'); ax.set_ylabel('number of ³⁷Ar atoms')
+    ax.set_ylim(0, 28); ax.legend(fontsize=8, loc='lower right')
+    ax.set_title('counting a few atoms in 615 tonnes of perchloroethylene', fontsize=10)
+    f.tight_layout()
+    save('HOM-2-argon')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

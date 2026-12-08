@@ -423,7 +423,7 @@
 - [ ] Pervez Hoodbhoy
 - [x] James Jeans
 - [x] Oskar Klein
-- [ ] Horace Lamb
+- [x] Horace Lamb
 - [ ] Edward Libbey
 - [ ] Fusa Miyake
 - [ ] Michael Joseph Owens
@@ -441,7 +441,7 @@
 - [ ] Petr Vaníček
 - [ ] Friedrich Wagner
 - [ ] William Wailes
-- [ ] Carl Friedrich von Weizsäcker
+- [x] Carl Friedrich von Weizsäcker
 - [ ] Zhang Wenyu
 
 ### מוסדות, מאיצים וניסויים (18)
