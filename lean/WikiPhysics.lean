@@ -329,6 +329,7 @@ import WikiPhysics.WittenbergCopernicus
 import WikiPhysics.WomenInPhysics
 import WikiPhysics.YangMillsMassGap
 import WikiPhysics.EdwinHall
+import WikiPhysics.OskarKlein
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
