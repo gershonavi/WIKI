@@ -25342,6 +25342,172 @@ def okl_scales():
     f.tight_layout()
     save('OKL-2-scales')
 
+# ===================================================================== Karl Compton (קרל קומפטון)
+@fig('KCO-1-photo')
+def kco_photo():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    he = 4.135667696923859e-15
+    nu = np.linspace(0, 2.0e15, 300)
+    for W, col, n in [(2.36, BLUE, 'sodium, 2.36 eV'), (4.55, RED, 'tungsten, 4.55 eV')]:
+        V = he * nu - W
+        a1.plot(nu / 1e15, np.where(V > 0, V, np.nan), color=col, lw=2, label=n)
+        a1.plot([W / he / 1e15], [0], 'o', color=col)
+    a1.plot([1.199], [2.60], 's', color=INK); a1.annotate('250 nm on sodium: 2.60 V', (1.199, 2.60), (0.6, 4.2), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('light frequency (10¹⁵ Hz)'); a1.set_ylabel('stopping potential (V)')
+    a1.set_title('Richardson & Compton (1912): slope h/e = 4.136×10⁻¹⁵ V·s', fontsize=9.5); a1.legend(fontsize=8)
+    k = 8.617333262e-5
+    T = np.linspace(1500, 3000, 200)
+    J = 120.17 * T ** 2 * np.exp(-4.55 / (k * T))
+    a2.semilogy(T, J, color=RED, lw=2, label='Richardson–Dushman, W = 4.55 eV, A₀ = 120 A cm⁻² K⁻²')
+    a2.plot([2500], [0.505], 'o', color=INK); a2.annotate('2500 K: 0.50 A/cm²', (2500, 0.505), (1700, 2), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_xlabel('cathode temperature (K)'); a2.set_ylabel('emission current density (A/cm²)')
+    a2.set_title('thermionic emission from a hot tungsten wire', fontsize=10); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('KCO-1-photo')
+
+
+@fig('KCO-2-levels')
+def kco_levels():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3))
+    levels = [('6s² ¹S₀ (ground)', 0.0), ('6s6p ³P₀', 4.6674), ('6s6p ³P₁', 4.8865), ('6s6p ³P₂', 5.4606), ('6s6p ¹P₁', 6.7037), ('ionization', 10.4375)]
+    for n, E in levels:
+        a1.plot([0, 1], [E, E], color=RED if 'ion' in n else INK, lw=2)
+        dy = {'6s6p ³P₀': -0.3, '6s6p ³P₁': 0.25}.get(n, 0)
+        a1.text(1.05, E + dy, '%s: %.3f eV' % (n, E), va='center', fontsize=8)
+    a1.annotate('', (0.3, 4.8865), (0.3, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5)); a1.text(0.32, 2.2, '253.7 nm', color=BLUE, fontsize=8)
+    a1.set_xlim(-0.1, 2.6); a1.set_ylim(-0.5, 11.2); a1.set_xticks([]); a1.set_ylabel('energy (eV)')
+    a1.set_title('mercury: the "critical potentials" (NIST levels)', fontsize=10)
+    U = np.linspace(0, 32, 1500)
+    I = U ** 1.5 * (0.6 + 0.4 * np.cos(2 * np.pi * (U - 1.0) / 4.89)) * np.exp(-0.0 * U)
+    a2.plot(U, I / I.max(), color=BLUE, lw=1.5)
+    a2.set_xlabel('accelerating voltage (V)'); a2.set_ylabel('collector current (arb.)')
+    a2.set_title('Franck–Hertz-type curve (schematic): dips every ~4.9 V', fontsize=9.5)
+    ins = a2.inset_axes([0.1, 0.55, 0.38, 0.38])
+    ins.errorbar([0], [4.65], yerr=[0.03], fmt='o', color=INK, capsize=4)
+    for E, col in [(4.6674, GREEN), (4.8865, RED)]:
+        ins.axhline(E, color=col, lw=1.2)
+    ins.set_xticks([]); ins.set_ylim(4.55, 4.95); ins.tick_params(labelsize=6)
+    ins.set_title('extrapolated threshold 4.65 ± 0.03 V\nvs ³P₀ (green) and ³P₁ (red)', fontsize=6.5)
+    f.tight_layout()
+    save('KCO-2-levels')
+
+
+@fig('KCO-3-mit')
+def kco_mit():
+    f, ax = plt.subplots(figsize=(8, 4))
+    labels = ['enrolment', 'employment', 'budget']
+    factors = [1.6, 3.0, 12.0]
+    ax.bar(range(3), factors, color=[BLUE, GREEN, ORANGE], width=0.6)
+    for i, v in enumerate(factors):
+        ax.text(i, v + 0.2, '×%.1f' % v, ha='center', fontsize=9)
+    ax.set_xticks(range(3)); ax.set_xticklabels(labels)
+    ax.set_ylabel('growth factor, 1930 → 1948')
+    ax.set_title('MIT under Compton’s presidency (as reported)', fontsize=10)
+    f.tight_layout()
+    save('KCO-3-mit')
+
+# ===================================================================== James Jeans (ג'יימס ג'ינס)
+@fig('JEA-1-cmb')
+def jea_cmb():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    h, k, c = 6.62607015e-34, 1.380649e-23, 299792458.0
+    T = 2.72548
+    nu = np.logspace(8, 12.3, 400)
+    x = h * nu / (k * T)
+    planck = 2 * h * nu**3 / c**2 / np.expm1(x)
+    rj = 2 * nu**2 * k * T / c**2
+    a1.loglog(nu / 1e9, planck * 1e20, color=BLUE, lw=2, label='Planck, 2.725 K')
+    a1.loglog(nu / 1e9, rj * 1e20, color=RED, lw=1.5, ls='--', label='Rayleigh–Jeans 2ν²kT/c²')
+    a1.axvline(4.08, color=GREEN, lw=1); a1.text(4.6, 1e-3, '4.08 GHz\n(Penzias & Wilson)', color=GREEN, fontsize=8)
+    a1.set_ylim(1e-4, 1e3); a1.set_xlabel('frequency (GHz)'); a1.set_ylabel('spectral radiance (10⁻²⁰ W m⁻² Hz⁻¹ sr⁻¹)')
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('the CMB: Rayleigh–Jeans below ~50 GHz', fontsize=10)
+    Tb = T * x / np.expm1(x)
+    a2.semilogx(nu / 1e9, Tb, color=BLUE, lw=2, label='brightness temperature of a 2.725 K blackbody')
+    a2.errorbar([4.08], [3.5], yerr=[1.0], fmt='o', color=GREEN, capsize=6, label='Penzias & Wilson 1965: 3.5 ± 1.0 K')
+    a2.axhline(0, color=GREY, ls='--', lw=1.5, label='steady state: no background')
+    a2.set_xlabel('frequency (GHz)'); a2.set_ylabel('antenna (brightness) temperature (K)')
+    a2.set_xlim(0.1, 2000); a2.set_ylim(-0.5, 5); a2.legend(fontsize=8, loc='center left', bbox_to_anchor=(0.0, 0.35))
+    a2.set_title('the measurement that ended Jeans\'s steady state', fontsize=10)
+    f.tight_layout()
+    save('JEA-1-cmb')
+
+@fig('JEA-2-instability')
+def jea_instability():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    kk = np.linspace(0, 2.5, 300)
+    w2 = kk**2 - 1
+    a1.plot(kk, w2, color=BLUE, lw=2)
+    a1.fill_between(kk, w2, 0, where=w2 < 0, color=RED, alpha=0.25)
+    a1.axhline(0, color=GREY, lw=1); a1.axvline(1, color=GREY, ls=':', lw=1)
+    a1.text(0.15, -0.6, 'ω² < 0: collapse\n(λ > λ_J)', color=RED, fontsize=9)
+    a1.text(1.5, 2.0, 'ω² > 0: sound waves\n(λ < λ_J)', color=BLUE, fontsize=9)
+    a1.set_xlabel('wavenumber k / k_J'); a1.set_ylabel('ω² / (4πGρ)')
+    a1.set_title('Jeans instability: ω² = c_s²k² − 4πGρ', fontsize=10)
+    lam = np.linspace(1, 120, 400)
+    a2.semilogy(lam, (1 + lam) * np.exp(-lam), color=BLUE, lw=2)
+    for L, lab, col in [(7.03, 'H, 1000 K', RED), (28.1, 'He, 1000 K', ORANGE), (112.5, 'O, 1000 K', GREEN)]:
+        a2.plot([L], [(1 + L) * np.exp(-L)], 'o', color=col)
+        a2.annotate(lab, (L, (1 + L) * np.exp(-L)), (L + 6, (1 + L) * np.exp(-L) * 30), fontsize=8, color=col)
+    a2.set_xlabel('escape parameter λ = (v_esc / v_th)²'); a2.set_ylabel('escape factor (1 + λ) e^(−λ)')
+    a2.set_title('Jeans escape from Earth\'s exobase', fontsize=10)
+    f.tight_layout()
+    save('JEA-2-instability')
+
+# ===================================================================== John M. Dawson (ג'ון דוסון (פיזיקאי))
+@fig('JDA-1-sheets')
+def jda_sheets():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.3), sharey=True)
+    x0 = np.linspace(0, 2 * np.pi, 40)
+    t = np.linspace(0, 2 * 2 * np.pi, 400)
+    for ax, A, title in [(a1, 0.6, 'kA = 0.6: sheets oscillate at ω_p, never cross'), (a2, 1.3, 'kA = 1.3: sheets cross → wave breaking')]:
+        for xi in x0:
+            x = xi + A * np.sin(xi) * np.cos(t)
+            ax.plot(x, t / (2 * np.pi), color=BLUE, lw=0.7)
+        ax.set_xlabel('position k x'); ax.set_title(title, fontsize=9.5)
+    a1.set_ylabel('time (plasma periods 2π/ω_p)')
+    f.tight_layout()
+    save('JDA-1-sheets')
+
+
+@fig('JDA-2-wake')
+def jda_wake():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    kp = 1.0
+    xi = np.linspace(-20, 4, 800)
+    L = np.exp(-xi ** 2 / 2.0)
+    src = np.exp(-xi ** 2 / 2.0)
+    Ez = np.array([np.trapezoid(src[xi >= x] * np.cos(kp * (x - xi[xi >= x])), xi[xi >= x]) if np.any(xi >= x) else 0 for x in xi])
+    a1.plot(xi, L, color=RED, lw=2, label='laser intensity envelope')
+    a1.plot(xi, Ez / np.abs(Ez).max(), color=BLUE, lw=2, label='longitudinal wake field E_z')
+    a1.axhline(0, color=GREY, lw=0.8)
+    a1.set_xlabel('ξ = z − ct (units of 1/k_p)'); a1.set_ylabel('normalised')
+    a1.set_title('Tajima–Dawson (1979): the laser leaves a plasma wave behind', fontsize=9.5); a1.legend(fontsize=7.5, loc='lower left')
+    n = np.logspace(16, 20, 200)
+    e, eps, me, c = 1.602176634e-19, 8.8541878128e-12, 9.1093837015e-31, 299792458.0
+    wp = np.sqrt(n * 1e6 * e * e / (eps * me))
+    w0 = 2 * np.pi * c / 800e-9
+    a2.loglog(n, me * c * wp / e / 1e9, color=BLUE, lw=2, label='wave-breaking field E₀ = m c ω_p / e (GV/m)')
+    a2.loglog(n, 2 * (w0 / wp) ** 2 * 0.51099895e-3, color=RED, lw=2, label='Tajima–Dawson energy 2(ω₀/ω_p)² m c² (GeV), 800 nm')
+    a2.plot([1e18], [96.2], 'o', color=INK); a2.plot([1e18], [1.78], 'o', color=INK)
+    a2.set_xlabel('plasma electron density (cm⁻³)'); a2.set_title('denser plasma: stronger field, lower final energy', fontsize=9.5)
+    a2.legend(fontsize=7.5, loc='upper center')
+    f.tight_layout()
+    save('JDA-2-wake')
+
+
+@fig('JDA-3-awake')
+def jda_awake():
+    f, ax = plt.subplots(figsize=(8, 4.3))
+    n = np.logspace(14, np.log10(1.2e15), 200)
+    ax.loglog(n, 8978.66e-9 * np.sqrt(n), color=BLUE, lw=2, label='f_pe = (1/2π)√(n e²/ε₀ m_e) = 8.98 kHz × √(n/cm⁻³)')
+    data = [(2.190e14, 133, 2), (2.457e14, 138, 4), (6.994e14, 238, 4)]
+    ax.errorbar([d[0] for d in data], [d[1] for d in data], yerr=[d[2] for d in data], fmt='o', color=RED, capsize=4, label='AWAKE: proton-bunch modulation frequency')
+    ax.loglog(n, 8978.66e-9 * np.sqrt(n) / np.sqrt(85 * 1822.888) * 100, color=GREY, ls=':', label='ion plasma frequency of Rb⁺ (× 100)')
+    ax.set_xlabel('rubidium plasma density (cm⁻³)'); ax.set_ylabel('frequency (GHz)')
+    ax.set_title('the plasma wake oscillates at the electron plasma frequency', fontsize=10); ax.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('JDA-3-awake')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

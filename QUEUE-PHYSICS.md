@@ -422,7 +422,7 @@
 - [ ] Akira Hasegawa
 - [ ] Pervez Hoodbhoy
 - [ ] James Jeans
-- [ ] Oskar Klein
+- [x] Oskar Klein
 - [ ] Horace Lamb
 - [ ] Edward Libbey
 - [ ] Fusa Miyake
