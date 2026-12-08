@@ -26042,6 +26042,65 @@ def iln_neutrons():
     f.tight_layout()
     save('ILN-2-neutrons')
 
+# ===================================================================== Artur Ekert (ארתור אקרט)
+@fig('EKE-1-correlation')
+def eke_corr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    th = np.linspace(0, 90, 400)
+    a1.plot(th, np.cos(2 * np.radians(th)), color=BLUE, lw=2, label='quantum: E = cos 2θ')
+    a1.plot(th, 1 - th / 45, color=GREY, ls='--', lw=2, label='a simple local model: E = 1 − θ/45°')
+    for t in [22.5, 67.5]:
+        a1.axvline(t, color=GREEN, ls=':', lw=1)
+    a1.text(23.5, 0.85, '22.5°', color=GREEN, fontsize=8); a1.text(68.5, 0.85, '67.5°', color=GREEN, fontsize=8)
+    a1.set_xlabel('angle between the two polarizers θ (degrees)'); a1.set_ylabel('polarization correlation E(θ)')
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('the entangled pair is more correlated than any local model', fontsize=9)
+    labels = ['intercept–\nresend\neavesdropper', 'local\nhidden\nvariables', 'Aspect 1982\n(measured)', 'quantum\n(ideal)']
+    vals = [np.sqrt(2), 2.0, 2.697, 2 * np.sqrt(2)]
+    cols = [ORANGE, GREY, BLUE, GREEN]
+    a2.bar(range(4), vals, color=cols, alpha=0.8)
+    a2.errorbar([2], [2.697], yerr=[0.015], fmt='none', color=INK, capsize=6)
+    a2.axhline(2, color=RED, ls='--', lw=1.5); a2.text(-0.4, 2.05, 'Bell–CHSH bound S ≤ 2', color=RED, fontsize=8)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.06, '%.3f' % v, ha='center', fontsize=8)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=8); a2.set_ylim(0, 3.2)
+    a2.set_ylabel('CHSH value S'); a2.set_title('E91: Alice and Bob check S to detect Eve', fontsize=10)
+    f.tight_layout()
+    save('EKE-1-correlation')
+
+# ===================================================================== George F. R. Ellis (ג'ורג' אליס)
+@fig('ELL-1-focusing')
+def ell_focusing():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    tau = np.linspace(0, 3, 400)
+    for th0, col in [(-1.0, RED), (-2.0, ORANGE), (-3.0, BLUE)]:
+        th = 1 / (1 / th0 + tau / 3)
+        th = np.where(1 / th0 + tau / 3 < 0, th, np.nan)
+        a1.plot(tau, th, color=col, lw=2, label='θ₀ = %g: caustic by τ = %g' % (th0, -3 / th0))
+        a1.axvline(-3 / th0, color=col, ls=':', lw=1)
+    a1.set_ylim(-20, 0); a1.set_xlabel('proper time τ'); a1.set_ylabel('expansion θ')
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('Raychaudhuri: converging geodesics must cross', fontsize=10)
+    labels = ['kinematic\nexpectation', 'CatWISE\nquasars\n(Secrest 2021)']
+    a2.bar([0, 1], [0.0072, 0.01554], color=[GREEN, BLUE], alpha=0.8)
+    a2.text(0, 0.0075, '0.0072', ha='center', fontsize=9); a2.text(1, 0.0159, '0.0155', ha='center', fontsize=9)
+    a2.set_xticks([0, 1]); a2.set_xticklabels(labels, fontsize=8); a2.set_ylim(0, 0.02)
+    a2.set_ylabel('number-count dipole amplitude D')
+    a2.set_title('the Ellis–Baldwin test: an open puzzle', fontsize=10)
+    f.tight_layout()
+    save('ELL-1-focusing')
+
+@fig('ELL-2-curvature')
+def ell_curvature():
+    f, ax = plt.subplots(figsize=(9, 3.4))
+    ax.errorbar([0.001], [0], xerr=[0.002], fmt='o', color=BLUE, capsize=6, label='Planck 2018 + BAO: Ω_K = 0.001 ± 0.002')
+    ax.axvline(0, color=GREEN, lw=2, label='flat FLRW (inflation): |Ω_K| ~ 10⁻⁵')
+    ax.axvline(0.69, color=RED, ls='--', lw=2, label='open universe without dark energy: Ω_K ≈ 0.69')
+    ax.set_xscale('symlog', linthresh=0.01); ax.set_xlim(-0.05, 1)
+    ax.set_yticks([]); ax.set_xlabel('spatial curvature parameter Ω_K (symmetric-log scale)')
+    ax.legend(fontsize=8, loc='upper right'); ax.set_ylim(-1, 1.6)
+    ax.set_title('how flat is the universe?', fontsize=10)
+    f.tight_layout()
+    save('ELL-2-curvature')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

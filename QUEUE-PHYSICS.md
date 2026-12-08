@@ -413,8 +413,8 @@
 - [x] Clyde Cowan
 - [x] John M. Dawson
 - [x] James Dewar
-- [ ] Artur Ekert
-- [ ] George F. R. Ellis
+- [x] Artur Ekert
+- [x] George F. R. Ellis
 - [ ] Sergei Godunov
 - [x] Eugen Goldstein
 - [ ] William E. Gordon
