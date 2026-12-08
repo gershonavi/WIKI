@@ -21,9 +21,9 @@ axiom Rmax_bound : (⟨0, 30e-6⟩ : Bar).mem Rmax
 noncomputable def kleinRadius : ℝ := Real.sqrt (16 * Real.pi / 7.2973525643e-3) * 1.616255e-35
 
 theorem klein_radius_value : 1.34e-33 < kleinRadius ∧ kleinRadius < 1.35e-33 := by
-  have p1 := Real.pi_gt_d2; have p2 := Real.pi_lt_d2
+  have p1 := Real.pi_gt_d6; have p2 := Real.pi_lt_d6
   unfold kleinRadius
-  have hlo : (82.9 : ℝ) < Real.sqrt (16 * Real.pi / 7.2973525643e-3) := by
+  have hlo : (82.97 : ℝ) < Real.sqrt (16 * Real.pi / 7.2973525643e-3) := by
     apply Real.lt_sqrt_of_sq_lt
     rw [lt_div_iff₀ (by norm_num)]; nlinarith
   have hhi : Real.sqrt (16 * Real.pi / 7.2973525643e-3) < 83.5 := by
