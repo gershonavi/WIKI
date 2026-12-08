@@ -411,7 +411,7 @@
 - [x] Robert Brout
 - [x] Karl Compton
 - [x] Clyde Cowan
-- [ ] John M. Dawson
+- [x] John M. Dawson
 - [x] James Dewar
 - [ ] Artur Ekert
 - [ ] George F. R. Ellis
