@@ -25,7 +25,7 @@ theorem open_no_lambda_excluded : ¬ (pm 0.001 0.002).mem (1 - 0.31) := by
 /-- Focusing: if 1/θ ≥ 1/θ₀ + τ/3 with θ₀ < 0, then at τ = 3/|θ₀| the right side is 0. -/
 theorem caustic_time (θ0 : ℝ) (h : θ0 < 0) : 1 / θ0 + (3 / (-θ0)) / 3 = 0 := by
   have : θ0 ≠ 0 := ne_of_lt h
-  field_simp; ring
+  field_simp <;> ring
 
 /-- 1/H₀ for H₀ = 67.4 km/s/Mpc is 14.5 Gyr (1 Mpc = 3.0857 × 10¹⁹ km, 1 Gyr = 3.15576 × 10¹⁶ s). -/
 theorem hubble_time : (14.50 : ℝ) < 3.0857e19 / 67.4 / 3.15576e16 ∧ (3.0857e19 / 67.4 / 3.15576e16 : ℝ) < 14.51 := by
