@@ -26101,6 +26101,127 @@ def ell_curvature():
     f.tight_layout()
     save('ELL-2-curvature')
 
+# ===================================================================== Akira Hasegawa (אקירה הסגאווה)
+def _aha_nls(N, zmax, nz=400, nt=1024, T=40.0, nonlin=True):
+    # normalized NLS  i u_z + 1/2 u_tt + |u|^2 u = 0  (z in units of L_D, t in units of T0)
+    t = np.linspace(-T / 2, T / 2, nt, endpoint=False)
+    w = 2 * np.pi * np.fft.fftfreq(nt, d=t[1] - t[0])
+    u = N / np.cosh(t) + 0j
+    dz = zmax / nz
+    lin = np.exp(-0.5j * w ** 2 * dz / 2)
+    out = [np.abs(u) ** 2]
+    sub = 8
+    h = dz / sub
+    linh = np.exp(-0.5j * w ** 2 * h / 2)
+    for _ in range(nz):
+        for _ in range(sub):
+            u = np.fft.ifft(linh * np.fft.fft(u))
+            if nonlin:
+                u = u * np.exp(1j * np.abs(u) ** 2 * h)
+            u = np.fft.ifft(linh * np.fft.fft(u))
+        out.append(np.abs(u) ** 2)
+    return t, np.linspace(0, zmax, nz + 1), np.array(out)
+
+@fig('AHA-1-soliton')
+def aha_soliton():
+    z0 = np.pi / 2
+    f_, axs = plt.subplots(1, 3, figsize=(12.5, 4.2))
+    cases = [(1, True, 'N = 1 fundamental soliton'), (2, True, 'N = 2: breathes with period z0'), (1, False, 'no Kerr effect: dispersion only')]
+    for ax, (N, nl, title) in zip(axs, cases):
+        t, z, I = _aha_nls(N, 2 * z0, nz=200, nonlin=nl)
+        m = np.abs(t) < 8
+        im = ax.pcolormesh(t[m], z / z0, I[:, m], shading='auto', cmap='magma')
+        ax.set_xlabel(r'time $t/T_0$'); ax.set_title(title, fontsize=10)
+        f_.colorbar(im, ax=ax, fraction=0.046, pad=0.03)
+    axs[0].set_ylabel(r'distance $z/z_0$  ($z_0 = \pi L_D/2$)')
+    f_.suptitle(r'Hasegawa-Tappert 1973: the nonlinear Schrodinger equation in a fibre with anomalous dispersion (|u|$^2$)', fontsize=10)
+    f_.tight_layout()
+    save('AHA-1-soliton')
+
+@fig('AHA-2-mi')
+def aha_mi():
+    b2, ga = 21.0, 1.2   # ps^2/km, 1/(W km)
+    f_, ax = plt.subplots(figsize=(8.5, 4.4))
+    for P, c in [(1, BLUE), (5, GREEN), (10, RED)]:
+        Oc = np.sqrt(4 * ga * P / b2)
+        Om = np.linspace(0, Oc, 400)
+        g = b2 * Om * np.sqrt(np.maximum(Oc ** 2 - Om ** 2, 0))
+        ax.plot(Om / (2 * np.pi) * 1e3, g, color=c, lw=2, label='P0 = %d W: peak %.0f GHz, gain %.1f /km' % (P, np.sqrt(2 * ga * P / b2) / (2 * np.pi) * 1e3, 2 * ga * P))
+    ax.set_xlabel('modulation frequency (GHz)'); ax.set_ylabel('power gain (1/km)')
+    ax.set_title(r'Modulational instability, $|\beta_2|$ = 21 ps$^2$/km, $\gamma$ = 1.2 /(W km)', fontsize=10)
+    ax.legend(fontsize=8); ax.grid(alpha=0.3)
+    f_.tight_layout()
+    save('AHA-2-mi')
+
+@fig('AHA-3-hm')
+def aha_hm():
+    k = np.linspace(0, 4, 400)
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    a1.plot(k, k / (1 + k ** 2), color=BLUE, lw=2, label=r'$\omega/(v_*/\rho_s) = k\rho_s/(1+k^2\rho_s^2)$')
+    a1.plot(k, k, color=GREY, ls='--', lw=1, label=r'without polarization drift: $\omega = k_y v_*$')
+    a1.plot([1], [0.5], 'o', color=RED); a1.text(1.1, 0.53, 'maximum at k rho_s = 1', fontsize=8.5, color=RED)
+    a1.set_ylim(0, 1.2); a1.set_xlabel(r'$k_y\rho_s$'); a1.set_ylabel(r'frequency in units of $v_*/\rho_s$')
+    a1.set_title('Hasegawa-Mima drift-wave dispersion', fontsize=10); a1.legend(fontsize=8, loc='upper left'); a1.grid(alpha=0.3)
+    a2.plot(k, (1 - k ** 2) / (1 + k ** 2) ** 2, color=GREEN, lw=2, label='group velocity / v*')
+    a2.plot(k, 1 / (1 + k ** 2), color=ORANGE, lw=2, ls='--', label='phase velocity / v*')
+    a2.axhline(0, color=INK, lw=0.8)
+    a2.set_xlabel(r'$k_y\rho_s$'); a2.set_title('short drift waves carry energy backwards', fontsize=10)
+    a2.legend(fontsize=8); a2.grid(alpha=0.3)
+    f_.tight_layout()
+    save('AHA-3-hm')
+
+# ===================================================================== Pervez Hoodbhoy (פרווז הודבוי)
+@fig('PHO-1-sumrules')
+def pho_sumrules():
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    a1.errorbar([0], [1.22], yerr=[0.1118], fmt='o', color=INK, capsize=6, ms=7, label='COMPASS 2016 (Bjorken sum rule): 1.22 +/- 0.11')
+    a1.axhline(1.2754, color=GREEN, lw=2, label='neutron beta decay: 1.2754')
+    a1.axhline(5 / 3, color=RED, lw=2, ls='--', label='non-relativistic quark model: 5/3')
+    a1.axhline(1.0, color=ORANGE, lw=1.5, ls=':', label='single free quark: 1')
+    a1.set_xlim(-1, 1); a1.set_xticks([]); a1.set_ylim(0.8, 2.15); a1.set_ylabel(r'$g_A/g_V$')
+    a1.set_title('Spin of the nucleon: Bjorken sum rule test', fontsize=10); a1.legend(fontsize=7.5, loc='upper left'); a1.grid(alpha=0.3, axis='y')
+    a2.errorbar([0], [0.235], yerr=[0.026], fmt='o', color=INK, capsize=6, ms=7, label='NMC 1994: 0.235 +/- 0.026')
+    a2.axhline(1 / 3, color=RED, lw=2, ls='--', label=r'flavour-symmetric sea ($\bar u=\bar d$): 1/3')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(0.15, 0.4); a2.set_ylabel('Gottfried sum')
+    a2.set_title('Gottfried sum: the proton sea has more anti-d than anti-u', fontsize=10); a2.legend(fontsize=7.5, loc='upper left'); a2.grid(alpha=0.3, axis='y')
+    f_.tight_layout()
+    save('PHO-1-sumrules')
+
+@fig('PHO-2-partons')
+def pho_partons():
+    from scipy.special import beta as B
+    x = np.linspace(1e-3, 1, 500)
+    Nu, Nd = 2 / B(0.5, 4), 1 / B(0.5, 5)
+    uv = Nu * x ** -0.5 * (1 - x) ** 3; dv = Nd * x ** -0.5 * (1 - x) ** 4
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    a1.plot(x, x * uv, color=BLUE, lw=2, label=r'$x u_v(x)$, $\int u_v = 2$')
+    a1.plot(x, x * dv, color=RED, lw=2, label=r'$x d_v(x)$, $\int d_v = 1$')
+    a1.set_xlabel('momentum fraction x'); a1.set_ylabel('x f(x)')
+    a1.set_title('Toy valence quark distributions of the proton', fontsize=10); a1.legend(fontsize=8); a1.grid(alpha=0.3)
+    F2 = x * (4 / 9 * uv + 1 / 9 * dv)
+    a2.plot(x, F2, color=INK, lw=2, label=r'$F_2^p = x(\frac{4}{9}u_v + \frac{1}{9}d_v)$')
+    a2.fill_between(x, 0, F2, color=GREY, alpha=0.2)
+    a2.text(0.45, 0.12, 'valence momentum:\nu 0.222 + d 0.091 = 0.313\n(the rest: gluons and sea)', fontsize=8.5)
+    a2.set_xlabel('Bjorken x'); a2.set_title('Structure function in the quark-parton model', fontsize=10)
+    a2.legend(fontsize=8); a2.grid(alpha=0.3)
+    f_.tight_layout()
+    save('PHO-2-partons')
+
+@fig('PHO-3-fission')
+def pho_fission():
+    kt = np.linspace(0, 50, 200)
+    g_per_kt = 4.184e12 / (200e6 * 1.602176634e-19) * 235.0439 * 1.66053907e-27 * 1000
+    f_, ax = plt.subplots(figsize=(8.5, 4.3))
+    ax.plot(kt, kt * g_per_kt / 1000, color=BLUE, lw=2, label='U-235 fissioned: %.1f g per kiloton (200 MeV per fission)' % g_per_kt)
+    for y, name in [(15, 'Hiroshima, ~15 kt'), (20, '20 kt')]:
+        ax.plot(y, y * g_per_kt / 1000, 'o', color=RED)
+        ax.annotate('%s: %.2f kg' % (name, y * g_per_kt / 1000), (y, y * g_per_kt / 1000), (y + 4, y * g_per_kt / 1000 - 0.3), fontsize=8.5, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
+    ax.set_xlabel('explosive yield (kilotons of TNT)'); ax.set_ylabel('mass actually fissioned (kg)')
+    ax.set_title('E = mc^2 at work: only about a kilogram is fissioned in a city-destroying bomb', fontsize=10)
+    ax.legend(fontsize=8, loc='upper left'); ax.grid(alpha=0.3)
+    f_.tight_layout()
+    save('PHO-3-fission')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

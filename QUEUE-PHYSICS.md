@@ -415,12 +415,12 @@
 - [x] James Dewar
 - [x] Artur Ekert
 - [x] George F. R. Ellis
-- [ ] Sergei Godunov
+- [x] Sergei Godunov
 - [x] Eugen Goldstein
-- [ ] William E. Gordon
+- [x] William E. Gordon
 - [x] Edwin Hall
-- [ ] Akira Hasegawa
-- [ ] Pervez Hoodbhoy
+- [x] Akira Hasegawa
+- [x] Pervez Hoodbhoy
 - [x] James Jeans
 - [x] Oskar Klein
 - [x] Horace Lamb
