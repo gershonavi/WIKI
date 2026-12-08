@@ -418,7 +418,7 @@
 - [ ] Sergei Godunov
 - [ ] Eugen Goldstein
 - [ ] William E. Gordon
-- [ ] Edwin Hall
+- [x] Edwin Hall
 - [ ] Akira Hasegawa
 - [ ] Pervez Hoodbhoy
 - [ ] James Jeans

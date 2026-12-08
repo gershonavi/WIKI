@@ -25163,6 +25163,185 @@ def hwb_feedback():
     f.tight_layout()
     save('HWB-3-feedback')
 
+# ===================================================================== Robert Brout (רובר בראוט)
+@fig('RBR-1-potential')
+def rbr_potential():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    v = 246.22
+    lam = 0.1293
+    mu2 = lam * v ** 2
+    phi = np.linspace(-1.4 * v, 1.4 * v, 400)
+    V = -0.5 * mu2 * phi ** 2 + 0.25 * lam * phi ** 4
+    a1.plot(phi, V / 1e8, color=BLUE, lw=2)
+    a1.plot([v, -v], [-0.25 * lam * v ** 4 / 1e8] * 2, 'o', color=RED)
+    a1.annotate('vacuum: |φ| = v = 246 GeV', (v, -0.25 * lam * v ** 4 / 1e8), (-60, -0.6), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('field value φ (GeV)'); a1.set_ylabel('V(φ) (10⁸ GeV⁴)')
+    a1.set_title('V = −½μ²φ² + ¼λφ⁴: symmetric law, asymmetric vacuum', fontsize=9.5)
+    x = np.linspace(-1.4, 1.4, 200); X, Y = np.meshgrid(x, x)
+    R2 = X ** 2 + Y ** 2
+    Z = -0.5 * R2 + 0.25 * R2 ** 2
+    a2.contourf(X, Y, Z, levels=25, cmap='Blues_r')
+    th = np.linspace(0, 2 * np.pi, 200)
+    a2.plot(np.cos(th), np.sin(th), color=RED, lw=1.5, ls='--')
+    a2.annotate('', (np.cos(0.5) * 1.25, np.sin(0.5) * 1.25), (np.cos(0.5) * 0.75, np.sin(0.5) * 0.75), arrowprops=dict(arrowstyle='<->', color=INK))
+    a2.text(-1.35, -1.3, 'black: radial mode = Higgs boson (125 GeV)', fontsize=7.5)
+    a2.annotate('', (np.cos(2.2), np.sin(2.2)), (np.cos(1.7), np.sin(1.7)), arrowprops=dict(arrowstyle='->', color=GREEN, connectionstyle='arc3,rad=0.2'))
+    a2.text(-1.35, 1.25, 'green: along the rim = Goldstone mode (eaten)', fontsize=7.5, color=GREEN)
+    a2.set_aspect('equal'); a2.set_xticks([]); a2.set_yticks([])
+    a2.set_title('the "Mexican hat" (two real components)', fontsize=10)
+    f.tight_layout()
+    save('RBR-1-potential')
+
+
+@fig('RBR-2-couplings')
+def rbr_couplings():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    v = 246.22
+    parts = [('μ', 0.10566, 'f'), ('τ', 1.777, 'f'), ('b', 4.18, 'f'), ('W', 80.369, 'V'), ('Z', 91.1876, 'V'), ('t', 172.57, 'f')]
+    m = np.logspace(-1.2, 2.5, 100)
+    a1.loglog(m, m / v, color=BLUE, lw=2, label='SM: y_f/√2 = m_f/v (fermions), √(g_V/2v) = m_V/v (W, Z)')
+    for n, mm, k in parts:
+        y = mm / v
+        a1.plot([mm], [y], 'o', color=RED)
+        a1.text(mm * 1.15, y * 0.8, n, fontsize=9)
+    a1.set_xlabel('particle mass (GeV)'); a1.set_ylabel('reduced coupling to the Higgs field')
+    a1.set_title('coupling ∝ mass: the BEH mechanism', fontsize=10); a1.legend(fontsize=7.5, loc='upper left')
+    a2.errorbar([0], [1.002], yerr=[0.057], fmt='o', color=INK, capsize=5, label='CMS 2022: μ = 1.002 ± 0.057')
+    a2.axhline(1, color=GREEN, lw=2, label='Standard Model (one Higgs doublet): μ = 1')
+    a2.axhline(0, color=RED, ls='--', label='no Higgs boson: μ = 0')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(-0.2, 1.4)
+    a2.set_ylabel('signal strength μ = σ·B / (σ·B)_SM')
+    a2.set_title('the Higgs boson ten years after discovery', fontsize=10); a2.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('RBR-2-couplings')
+
+
+@fig('RBR-3-wmass')
+def rbr_wmass():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    s2 = np.linspace(0.18, 0.28, 200)
+    a1.plot(s2, 91.1876 * np.sqrt(1 - s2), color=BLUE, lw=2, label='M_W = M_Z cos θ_W (tree level, ρ = 1)')
+    a1.axhline(80.369, color=RED, ls='--', label='measured M_W = 80.369 ± 0.013 GeV')
+    a1.axvline(0.2232, color=GREY, ls=':'); a1.text(0.225, 77, 'sin²θ_W = 0.2232', fontsize=8)
+    a1.set_xlabel('sin²θ_W'); a1.set_ylabel('M_W (GeV)')
+    a1.set_title('W and Z masses from one Higgs vacuum', fontsize=10); a1.legend(fontsize=7.5)
+    names = ['tree, α(0)', 'tree, α(M_Z)', 'measured (PDG)']
+    vals = [80.94, 79.83, 80.369]; errs = [0, 0, 0.013]
+    cols = [GREY, ORANGE, RED]
+    for i, (n, vv, e, c) in enumerate(zip(names, vals, errs, cols)):
+        a2.errorbar([i], [vv], yerr=[e], fmt='o', color=c, capsize=4)
+        a2.text(i, vv + 0.08, '%.3f' % vv, ha='center', fontsize=8)
+    a2.set_xticks(range(3)); a2.set_xticklabels(names, fontsize=8); a2.set_ylim(79.6, 81.2); a2.set_xlim(-0.5, 2.5)
+    a2.set_ylabel('M_W (GeV)'); a2.set_title('radiative corrections matter at the 1% level', fontsize=10)
+    f.tight_layout()
+    save('RBR-3-wmass')
+
+# ===================================================================== Edwin Hall (אדווין הול)
+@fig('EHA-1-hall')
+def eha_hall():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    a1.add_patch(plt.Rectangle((0, 0), 4, 1.6, color=ORANGE, alpha=0.35))
+    a1.annotate('', (4.6, 0.8), (-0.6, 0.8), arrowprops=dict(arrowstyle='-|>', color=INK, lw=2))
+    a1.text(-0.6, 1.0, 'current I', fontsize=9)
+    for x in [0.6, 1.6, 2.6, 3.6]:
+        a1.text(x, 0.45, '⊙', fontsize=14, color=BLUE, ha='center')
+    a1.text(4.1, 0.25, 'B (out of page)', color=BLUE, fontsize=8)
+    a1.annotate('', (1.8, 1.5), (1.8, 0.95), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2))
+    a1.text(1.95, 1.25, 'magnetic force on\nthe moving carriers', color=RED, fontsize=8)
+    for x in np.linspace(0.3, 3.7, 8):
+        a1.text(x, 1.68, '−', color=RED, fontsize=13, ha='center')
+        a1.text(x, -0.28, '+', color=GREEN, fontsize=13, ha='center')
+    a1.text(4.3, 0.9, 'V_H', fontsize=10)
+    a1.plot([4.2, 4.2], [-0.1, 1.7], color=GREY, lw=1)
+    a1.set_xlim(-0.8, 5.2); a1.set_ylim(-0.6, 2.2); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('electrons pile up on one edge until eE_H = evB', fontsize=10)
+    B = np.linspace(0, 1, 50)
+    e = 1.602176634e-19
+    for n, t, I, lab, col in [(8.49e28, 1e-4, 10, 'copper, 0.1 mm, 10 A', ORANGE),
+                              (5.9e28, 1e-7, 0.1, 'gold leaf, 0.1 μm, 0.1 A', RED),
+                              (1e22, 1e-5, 1e-3, 'semiconductor sensor, 1 mA', BLUE)]:
+        a2.semilogy(B[1:], I * B[1:] / (n * e * t), color=col, lw=2, label=lab)
+    a2.set_xlabel('magnetic field B (T)'); a2.set_ylabel('Hall voltage V_H = IB/(net)  (V)')
+    a2.legend(fontsize=8); a2.set_title('why Hall needed thin gold leaf', fontsize=10)
+    f.tight_layout()
+    save('EHA-1-hall')
+
+@fig('EHA-2-qhe')
+def eha_qhe():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    RK = 25812.80745
+    B = np.linspace(0.2, 12, 2000)
+    n = 3e15
+    nu = n * 6.62607015e-34 / (1.602176634e-19 * B)
+    k = np.maximum(1, np.round(nu))
+    steps = RK / k
+    ker = np.ones(25) / 25
+    steps = np.convolve(np.pad(steps, 12, mode='edge'), ker, mode='valid')
+    a1.plot(B, B / (n * 1.602176634e-19) / 1000, color=GREY, ls='--', lw=1.5, label='classical B/(ne)')
+    a1.plot(B, steps / 1000, color=BLUE, lw=2, label='quantum Hall: plateaus h/(νe²)')
+    for v in [1, 2, 3, 4]:
+        a1.axhline(RK / v / 1000, color=GREEN, lw=0.6, ls=':')
+        a1.text(0.3, RK / v / 1000 + 0.3, 'ν = %d' % v, fontsize=7, color=GREEN)
+    a1.set_xlabel('magnetic field B (T)'); a1.set_ylabel('Hall resistance (kΩ)')
+    a1.set_ylim(0, 30); a1.legend(fontsize=8, loc='lower right'); a1.set_title('two-dimensional electrons at 1 K (sketch)', fontsize=10)
+    a2.errorbar([0], [-4.7], yerr=[8.7], fmt='o', color=BLUE, capsize=6, label='Janssen et al. 2012 (graphene vs GaAs)')
+    a2.axhline(0, color=GREEN, lw=2, label='universality: R = h/(νe²) exactly')
+    a2.axhline(30, color=RED, ls='--', lw=1.5, label='a hypothetical 3 × 10⁻¹⁰ correction')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(-20, 40)
+    a2.set_ylabel('relative difference (10⁻¹¹)')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('same h/e² in two very different materials', fontsize=10)
+    f.tight_layout()
+    save('EHA-2-qhe')
+
+# ===================================================================== Oskar Klein (אוסקר קליין)
+@fig('OKL-1-kleinnishina')
+def okl_kn():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    me = 0.51099895
+    E = np.logspace(-3, 2, 400)
+    k = E / me
+    L = np.log(1 + 2 * k)
+    ratio = 0.75 * (((1 + k) / k**2) * (2 * (1 + k) / (1 + 2 * k) - L / k) + L / (2 * k) - (1 + 3 * k) / (1 + 2 * k)**2)
+    a1.semilogx(E, ratio, color=BLUE, lw=2, label='Klein–Nishina (1929)')
+    a1.axhline(1, color=GREY, ls='--', lw=1.5, label='Thomson (classical)')
+    for e0, lab in [(0.662, '¹³⁷Cs 662 keV'), (1.333, '⁶⁰Co 1.33 MeV')]:
+        kk = e0 / me; LL = np.log(1 + 2 * kk)
+        r0 = 0.75 * (((1 + kk) / kk**2) * (2 * (1 + kk) / (1 + 2 * kk) - LL / kk) + LL / (2 * kk) - (1 + 3 * kk) / (1 + 2 * kk)**2)
+        a1.plot([e0], [r0], 'o', color=RED)
+        a1.annotate('%s: %.3f' % (lab, r0), (e0, r0), (e0 * 0.05, r0 - 0.18), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('photon energy (MeV)'); a1.set_ylabel('σ / σ_Thomson'); a1.set_ylim(0, 1.1)
+    a1.legend(fontsize=8); a1.set_title('total Compton cross-section per electron', fontsize=10)
+    a2.remove()
+    a2 = plt.subplot(1, 2, 2, projection='polar')
+    th = np.linspace(0, 2 * np.pi, 400)
+    for E0, col in [(0.001, GREY), (0.511, GREEN), (5.0, RED)]:
+        kk = E0 / me
+        P = 1 / (1 + kk * (1 - np.cos(th)))
+        d = 0.5 * P**2 * (P + 1 / P - np.sin(th)**2)
+        a2.plot(th, d, color=col, lw=2, label='%g MeV' % E0)
+    a2.set_theta_zero_location('E'); a2.set_rticks([0.5, 1.0])
+    a2.set_title('dσ/dΩ in units of r_e² (forward peaking)', fontsize=9)
+    a2.legend(fontsize=8, loc='lower left', bbox_to_anchor=(-0.15, -0.15))
+    f.tight_layout()
+    save('OKL-1-kleinnishina')
+
+@fig('OKL-2-scales')
+def okl_scales():
+    f, ax = plt.subplots(figsize=(10, 3.4))
+    items = [(1.616e-35, 'Planck length', GREY), (1.341e-33, "Klein's radius √(16π/α)·ℓ_P", BLUE),
+             (1e-19, 'resolved at the LHC', GREY), (30e-6, 'Eöt-Wash 2020 bound: R < 30 μm', GREEN),
+             (2.4e-3, 'ADD, 2 extra dimensions, M* = 1 TeV', RED)]
+    for i, (x, lab, col) in enumerate(items):
+        ax.plot([x], [0], 'o', color=col, ms=9)
+        ax.annotate(lab, (x, 0), (x, 0.5 + 0.35 * (i % 2)), fontsize=8, color=col, ha='center',
+                    arrowprops=dict(arrowstyle='-', color=col))
+    ax.axvspan(1e-36, 30e-6, color=GREEN, alpha=0.08)
+    ax.set_xscale('log'); ax.set_xlim(1e-36, 1e-1); ax.set_ylim(-0.4, 1.2); ax.set_yticks([])
+    ax.set_xlabel('size of a compact extra dimension (m)')
+    ax.set_title('Kaluza–Klein: how small can the fifth dimension be, and how large is it allowed to be?', fontsize=10)
+    f.tight_layout()
+    save('OKL-2-scales')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
