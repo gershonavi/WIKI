@@ -428,18 +428,18 @@
 - [ ] Fusa Miyake
 - [ ] Michael Joseph Owens
 - [ ] Salvatore Pais
-- [ ] Ludwig Prandtl
-- [ ] Alexandru Proca
+- [x] Ludwig Prandtl
+- [x] Alexandru Proca
 - [ ] Lawrence Saint
 - [ ] Mayly Sánchez
 - [ ] Sisir Kumar Sarkar
 - [ ] Roy Schwitters
-- [ ] Lu Jeu Sham
-- [ ] George Johnstone Stoney
+- [x] Lu Jeu Sham
+- [x] George Johnstone Stoney
 - [ ] S. Donald Stookey
 - [ ] Toshiki Tajima
 - [ ] Petr Vaníček
-- [ ] Friedrich Wagner
+- [x] Friedrich Wagner
 - [ ] William Wailes
 - [x] Carl Friedrich von Weizsäcker
 - [ ] Zhang Wenyu

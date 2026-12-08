@@ -26222,6 +26222,282 @@ def pho_fission():
     f_.tight_layout()
     save('PHO-3-fission')
 
+# ===================================================================== Ludwig Prandtl (לודוויג פרנדטל)
+def _lpr_blasius():
+    from scipy.integrate import solve_ivp
+    from scipy.optimize import brentq
+    rhs = lambda e, y: [y[1], y[2], -0.5 * y[0] * y[2]]
+    a = brentq(lambda a: solve_ivp(rhs, [0, 12], [0, 0, a], rtol=1e-10, atol=1e-12).y[1, -1] - 1, 0.2, 0.5)
+    s = solve_ivp(rhs, [0, 12], [0, 0, a], rtol=1e-10, atol=1e-12, dense_output=True)
+    e = np.linspace(0, 12, 6001)
+    return e, s.sol(e)
+
+@fig('LPR-1-blasius')
+def lpr_blasius():
+    e, f = _lpr_blasius()
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    a1.plot(f[1], e, color=BLUE, lw=2.2, label=r"Blasius $u/U = f'(\eta)$")
+    for val, name, c in [(4.91, r'$\delta_{99}$: 4.91', GREEN), (1.7208, r'$\delta^*$: 1.721', ORANGE), (0.6641, r'$\theta$: 0.664', RED)]:
+        a1.axhline(val, color=c, ls='--', lw=1.2); a1.text(0.02, val + 0.12, name, color=c, fontsize=9)
+    a1.set_xlabel('u/U'); a1.set_ylabel(r'$\eta = y\sqrt{U/\nu x}$'); a1.set_ylim(0, 7); a1.set_xlim(0, 1.05)
+    a1.set_title("Blasius profile (f''(0) = 0.33206)", fontsize=10); a1.legend(fontsize=8, loc='upper left'); a1.grid(alpha=0.3)
+    x = np.linspace(0.001, 0.5, 300); nu, U = 1.5e-5, 5.0
+    d = 4.91 * np.sqrt(nu * x / U)
+    a2.fill_between(x * 100, 0, d * 1000, color=BLUE, alpha=0.15)
+    a2.plot(x * 100, d * 1000, color=BLUE, lw=2, label=r'$\delta_{99} = 4.91\sqrt{\nu x/U}$')
+    a2.plot(x * 100, 1.7208 * np.sqrt(nu * x / U) * 1000, color=ORANGE, lw=1.8, ls='--', label=r'$\delta^* = 1.721\sqrt{\nu x/U}$')
+    a2.set_xlabel('distance from leading edge x (cm)'); a2.set_ylabel('thickness (mm)')
+    a2.set_title('Air at 5 m/s along a flat plate (Re_L = 1.67e5 at 50 cm)', fontsize=10); a2.legend(fontsize=8); a2.grid(alpha=0.3)
+    fig_.tight_layout()
+    save('LPR-1-blasius')
+
+@fig('LPR-2-prandtl')
+def lpr_prandtl():
+    from scipy.integrate import cumulative_trapezoid
+    e, f = _lpr_blasius()
+    F = cumulative_trapezoid(f[0], e, initial=0)
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    a1.plot(f[1], e, color=INK, lw=2, label='velocity u/U')
+    for Pr, c in [(2 / 3, GREEN), (7.0, RED), (0.1, BLUE)]:
+        g = np.exp(-Pr / 2 * F); G = cumulative_trapezoid(g, e, initial=0); th = G / G[-1]
+        a1.plot(th, e, color=c, lw=1.8, ls='--', label='temperature, Pr = %.2g' % Pr)
+    a1.set_ylim(0, 10); a1.set_xlabel('normalized profile'); a1.set_ylabel(r'$\eta$')
+    a1.set_title('Thermal vs velocity boundary layer (Pohlhausen)', fontsize=10); a1.legend(fontsize=8); a1.grid(alpha=0.3)
+    a2.errorbar([0], [0.6641], yerr=[0.0188], fmt='o', color=INK, capsize=6, ms=7, label='argon, 300 K, dilute: 0.664 +/- 0.019 (Lemmon & Jacobsen 2004)')
+    a2.axhline(2 / 3, color=GREEN, lw=2, label='kinetic theory, monatomic gas: 2/3')
+    a2.axhline(1.0, color=ORANGE, lw=1.5, ls=':', label='Reynolds analogy: Pr = 1')
+    a2.axhline(5 / 3, color=RED, lw=1.5, ls='--', label='naive mean-free-path theory: Pr = cp/cv = 5/3')
+    a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(0.5, 2.15); a2.set_ylabel('Prandtl number')
+    a2.set_title('Prandtl number of a monatomic gas', fontsize=10); a2.legend(fontsize=7.5, loc='upper left'); a2.grid(alpha=0.3, axis='y')
+    fig_.tight_layout()
+    save('LPR-2-prandtl')
+
+@fig('LPR-3-liftingline')
+def lpr_liftingline():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    CL = np.linspace(0, 1.2, 200)
+    for AR, c in [(5, RED), (8, GREEN), (12, BLUE)]:
+        a1.plot(0.008 + CL ** 2 / (np.pi * AR), CL, color=c, lw=2, label='AR = %d' % AR)
+    a1.set_xlabel(r'drag coefficient $C_D = C_{D0} + C_L^2/(\pi AR)$'); a1.set_ylabel(r'lift coefficient $C_L$')
+    a1.set_title('Induced drag: elliptic wings, profile drag 0.008', fontsize=10); a1.legend(fontsize=8); a1.grid(alpha=0.3)
+    AR = np.linspace(1, 30, 300)
+    a2.plot(AR, 2 * np.pi / (1 + 2 / AR), color=BLUE, lw=2, label=r'lifting line: $2\pi/(1+2/AR)$')
+    a2.axhline(2 * np.pi, color=GREY, ls='--', label=r'thin airfoil (infinite span): $2\pi$')
+    a2.plot([8], [2 * np.pi / 1.25], 'o', color=RED); a2.text(9, 4.8, 'AR = 8: 5.03 per rad', color=RED, fontsize=9)
+    a2.set_xlabel('aspect ratio AR'); a2.set_ylabel('lift-curve slope (per radian)'); a2.set_ylim(0, 7)
+    a2.set_title("Prandtl's lifting-line theory (1918)", fontsize=10); a2.legend(fontsize=8, loc='lower right'); a2.grid(alpha=0.3)
+    fig_.tight_layout()
+    save('LPR-3-liftingline')
+
+# ===================================================================== Alexandru Proca (אלכסנדרו פרוקה)
+@fig('APR-1-yukawa')
+def apr_yukawa():
+    r = np.linspace(0.05, 5, 400)
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    a1.plot(r, 1 / r, color=GREY, ls='--', lw=1.5, label=r'Coulomb, $m = 0$: $1/r$')
+    for lam, c in [(3.0, GREEN), (1.0, BLUE), (0.3, RED)]:
+        a1.plot(r, np.exp(-r / lam) / r, color=c, lw=2, label=r'Proca: $e^{-r/\lambda}/r$, $\lambda$ = %.1f' % lam)
+    a1.set_ylim(0, 4); a1.set_xlabel(r'distance $r$ (arbitrary units)'); a1.set_ylabel('potential (arbitrary units)')
+    a1.set_title('Static potential of a point charge', fontsize=10); a1.legend(fontsize=8); a1.grid(alpha=0.3)
+    x = np.logspace(-3, 1, 300)
+    a2.loglog(x, 1 - (1 + x) * np.exp(-x), color=BLUE, lw=2, label=r'$1-(1+r/\lambda)e^{-r/\lambda}$')
+    a2.loglog(x, x ** 2 / 2, color=ORANGE, ls='--', lw=1.5, label=r'small $r$: $r^2/2\lambda^2$')
+    a2.set_xlabel(r'$r/\lambda$'); a2.set_ylabel(r'fractional deficit of the force vs $1/r^2$')
+    a2.set_title("Deviation from Coulomb's inverse-square law", fontsize=10); a2.legend(fontsize=8); a2.grid(alpha=0.3, which='both')
+    f_.tight_layout()
+    save('APR-1-yukawa')
+
+@fig('APR-2-limits')
+def apr_limits():
+    hc = 1.973269804e-7
+    data = [('Williams, Faller, Hill 1971\n(Coulomb law, lab)', 1e-14), ('Bonetti 2016\n(fast radio bursts)', 1.8e-14),
+            ('Retino 2016\n(Ampere law, solar wind)', 1.9e-15), ('Fischbach 1994\n(Earth field)', 8e-16),
+            ('Lakes 1998\n(torsion balance)', 1e-17), ('Ryutov 2007, PDG adopted\n(solar-wind MHD)', 1e-18)]
+    f_, ax = plt.subplots(figsize=(9, 4.6))
+    y = np.arange(len(data))
+    ax.barh(y, [d[1] for d in data], color=[GREY] * 5 + [GREEN], height=0.55)
+    ax.set_xscale('log'); ax.set_yticks(y); ax.set_yticklabels([d[0] for d in data], fontsize=8)
+    ax.set_xlim(1e-19, 1e-13); ax.set_xlabel('upper limit on photon mass (eV)')
+    for yi, (_, m) in zip(y, data):
+        ax.text(m * 1.3, yi, 'range > %.2g m' % (hc / m), va='center', fontsize=8)
+    ax.axvline(hc / 6.371e6, color=RED, ls=':', lw=1.2); ax.text(hc / 6.371e6 * 0.9, 5.45, 'range = Earth radius', color=RED, fontsize=8, ha='right')
+    ax.set_title('Experimental upper limits on the photon mass (Proca theory with m > 0)', fontsize=10)
+    ax.grid(alpha=0.3, axis='x')
+    f_.tight_layout()
+    save('APR-2-limits')
+
+@fig('APR-3-dispersion')
+def apr_dispersion():
+    hbar = 6.582119569e-16
+    f = np.logspace(0.4, 4, 400); w = 2 * np.pi * f
+    f_, ax = plt.subplots(figsize=(8.5, 4.3))
+    for m, c in [(1e-14, RED), (1e-15, BLUE), (1e-18, GREEN)]:
+        wm = m / hbar
+        vg = np.sqrt(np.clip(1 - (wm / w) ** 2, 0, 1))
+        ax.semilogx(f, 1 - vg + 1e-30, color=c, lw=2, label='m = %.0e eV (cut-off %.2g Hz)' % (m, wm / (2 * np.pi)))
+    ax.set_yscale('log'); ax.set_ylim(1e-12, 1.5)
+    ax.set_xlabel('wave frequency (Hz)'); ax.set_ylabel(r'$1 - v_g/c$')
+    ax.set_title(r'Proca dispersion $\omega^2 = c^2k^2 + (mc^2/\hbar)^2$: low frequencies lag', fontsize=10)
+    ax.legend(fontsize=8); ax.grid(alpha=0.3, which='both')
+    f_.tight_layout()
+    save('APR-3-dispersion')
+
+# ===================================================================== George Johnstone Stoney (ג'ורג' ג'ונסטון סטוני)
+@fig('GJS-1-charge')
+def gjs_charge():
+    esu = 2.99792458e9
+    data = [('Stoney 1874', 3e-11 / esu, ORANGE), ('Richarz 1891', 12.9e-11 / esu, ORANGE), ('J. J. Thomson 1898', 6.5e-10 / esu, BLUE),
+            ('Millikan 1913', 4.774e-10 / esu, BLUE), ('exact SI value (2019)', 1.602176634e-19, GREEN)]
+    f_, ax = plt.subplots(figsize=(8.5, 4.3))
+    y = np.arange(len(data))
+    ax.scatter([d[1] for d in data], y, c=[d[2] for d in data], s=60, zorder=3)
+    for yi, (name, v, c) in zip(y, data):
+        ax.text(v * 1.25, yi, '%.2g C' % v, va='center', fontsize=8.5)
+    ax.axvline(1.602176634e-19, color=GREEN, lw=1, ls='--')
+    ax.set_xscale('log'); ax.set_xlim(5e-21, 1e-18); ax.set_yticks(y); ax.set_yticklabels([d[0] for d in data], fontsize=9)
+    ax.set_xlabel('elementary charge (coulomb)')
+    ax.set_title('Estimates of the elementary charge: Stoney (from Faraday + kinetic theory) to Millikan', fontsize=10)
+    ax.grid(alpha=0.3, axis='x')
+    f_.tight_layout()
+    save('GJS-1-charge')
+
+@fig('GJS-2-faraday')
+def gjs_faraday():
+    f_, ax = plt.subplots(figsize=(8.5, 4.5))
+    ax.errorbar([0], [96486.17], yerr=[0.13], fmt='s', color=RED, capsize=5, label='Bower et al. 1982, NBS-as-maintained ampere (1975): 96486.17(13)')
+    ax.errorbar([1], [96486.06], yerr=[0.13], fmt='s', color=ORANGE, capsize=5, label='same, BIPM 1969 as-maintained ampere: 96486.06(13)')
+    ax.errorbar([2], [96485.44], yerr=[0.14], fmt='o', color=INK, capsize=5, ms=7, label='same, converted to SI ampere: 96485.44(14)')
+    ax.axhline(96485.33212, color=GREEN, lw=2, label=r'$N_A e$ (exact since 2019): 96485.33212')
+    ax.set_xlim(-0.6, 2.6); ax.set_xticks([0, 1, 2]); ax.set_xticklabels(['A(NBS 1975)', 'A(BI 1969)', 'A(SI)'])
+    ax.set_ylabel('Faraday constant (C/mol)'); ax.ticklabel_format(axis='y', useOffset=False)
+    ax.set_ylim(96484.9, 96486.9)
+    ax.set_title('NBS silver coulometer: the unit conversion matters at the ppm level', fontsize=10)
+    ax.legend(fontsize=7.5, loc='upper right'); ax.grid(alpha=0.3, axis='y')
+    f_.tight_layout()
+    save('GJS-2-faraday')
+
+@fig('GJS-3-units')
+def gjs_units():
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    for n, c in [(3, RED), (4, '#1aa3a3'), (5, BLUE), (6, '#6f42c1')]:
+        nu = (1 / 4 - 1 / n ** 2) / (1 / 4 - 1 / 9) * 20
+        a1.axvline(nu, color=c, lw=3)
+        a1.text(nu, 1.03, 'n = %d\n%.2f' % (n, nu), ha='center', fontsize=8.5, transform=a1.get_xaxis_transform())
+    a1.set_xlim(18, 34); a1.set_yticks([]); a1.set_xlabel(r'wavenumber in units of $H\alpha/20$')
+    a1.set_title('Hydrogen lines (Balmer series): Stoney 1871 noticed 20 : 27 : 32', fontsize=9.5, pad=28)
+    names = ['length (m)', 'mass (kg)', 'time (s)']
+    st = [1.38068e-36, 1.85921e-9, 4.60545e-45]; pl = [1.61626e-35, 2.17643e-8, 5.39125e-44]
+    x = np.arange(3)
+    a2.bar(x - 0.18, st, 0.36, color=BLUE, label='Stoney units (G, c, e)'); a2.bar(x + 0.18, pl, 0.36, color=GREY, label='Planck units (G, c, hbar)')
+    a2.set_yscale('log'); a2.set_xticks(x); a2.set_xticklabels(names)
+    a2.set_title(r'Stoney units = Planck units $\times\sqrt{\alpha}$ = 0.0854', fontsize=10); a2.legend(fontsize=8); a2.grid(alpha=0.3, axis='y')
+    f_.tight_layout()
+    save('GJS-3-units')
+
+# ===================================================================== Lu Jeu Sham (לו ג'ו שאם)
+@fig('LJS-1-structurefactors')
+def ljs_sf():
+    refl = ['111', '220', '311', '222', '400']
+    calc = [10.600, 8.397, 7.694, 0.161, 6.998]
+    meas = [10.6025, 8.3881, 7.6814, 0.1820, 6.9958]
+    sig = [0.0029, 0.0022, 0.0019, 0.0010, 0.0012]
+    x = np.arange(len(refl))
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    a1.errorbar(x, [1000 * (m - c) for m, c in zip(meas, calc)], yerr=[1000 * s for s in sig], fmt='o', color=INK, capsize=5, label='measured - LDA')
+    a1.plot(x[:1], [1000 * (10.6025 - 10.455)], 's', color=RED, label='(111): measured - free-atom superposition = 148')
+    a1.axhline(0, color=GREEN, lw=1.5)
+    a1.set_xticks(x); a1.set_xticklabels(refl); a1.set_xlabel('reflection hkl'); a1.set_ylabel('difference (milli-electrons per atom)')
+    a1.set_ylim(-40, 160); a1.set_title('Silicon X-ray structure factors vs Kohn-Sham LDA', fontsize=10); a1.legend(fontsize=8); a1.grid(alpha=0.3)
+    a2.bar([0, 1, 2], [0.0, 0.161, 0.182], color=[GREY, BLUE, INK], width=0.5)
+    a2.errorbar([2], [0.182], yerr=[0.001], fmt='none', color=INK, capsize=5)
+    a2.set_xticks([0, 1, 2]); a2.set_xticklabels(['spherical atoms', 'LDA', 'measured'])
+    a2.set_ylabel('F(222) (electrons per atom)'); a2.set_title('The "forbidden" (222) reflection: bonding charge', fontsize=10); a2.grid(alpha=0.3, axis='y')
+    f_.tight_layout()
+    save('LJS-1-structurefactors')
+
+@fig('LJS-2-exchange')
+def ljs_exchange():
+    rs = np.linspace(0.8, 6, 300); Ha = 27.211386
+    ex = -0.4582 / rs * Ha
+    f_, ax = plt.subplots(figsize=(8.5, 4.3))
+    ax.plot(rs, ex, color=BLUE, lw=2, label=r'exchange energy per electron $\epsilon_x = -0.458/r_s$ Ha')
+    ax.plot(rs, 4 / 3 * ex, color=GREEN, lw=2, label=r'Kohn-Sham potential $v_x = \frac{4}{3}\epsilon_x$')
+    ax.plot(rs, 2 * ex, color=RED, lw=1.8, ls='--', label=r'Slater 1951 potential $2\epsilon_x$ (= 3/2 of Kohn-Sham)')
+    ax.axvline(2.005, color=GREY, ls=':'); ax.text(2.08, -22, 'Si valence electrons\nr_s = 2.0', fontsize=8.5, color=GREY)
+    ax.set_xlabel(r'density parameter $r_s$ (bohr)'); ax.set_ylabel('energy (eV)')
+    ax.set_title('Local-density exchange for the uniform electron gas', fontsize=10); ax.legend(fontsize=8, loc='lower right'); ax.grid(alpha=0.3)
+    f_.tight_layout()
+    save('LJS-2-exchange')
+
+@fig('LJS-3-gap')
+def ljs_gap():
+    I, A = 5.0, 1.0
+    f_, ax = plt.subplots(figsize=(8.5, 4.4))
+    w = np.linspace(-1, 1, 201)
+    E = np.where(w < 0, -I * w, -A * w)
+    ax.plot(w, E, color=INK, lw=2.2, label='exact E(N0 + w): straight segments')
+    Ecurv = -0.5 * (I + A) * w + 0.5 * (I - A) * w ** 2
+    ax.plot(w, Ecurv, color=RED, lw=1.8, ls='--', label='approximate functional (LDA-like): smooth, convex')
+    ax.annotate('slope = -I', (-0.6, 0.6 * I), (-0.4, 4.2), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    ax.annotate('slope = -A', (0.6, -0.6 * A), (0.35, 2.0), fontsize=9, arrowprops=dict(arrowstyle='->'))
+    ax.text(0.05, 0.7, 'kink at w = 0: derivative jumps by I - A = gap', fontsize=9, color=BLUE)
+    ax.set_xlabel('fractional electron number w = N - N0'); ax.set_ylabel('E(N) - E(N0) (eV, illustrative I = 5, A = 1)')
+    ax.set_title('Why Kohn-Sham eigenvalue gaps miss the true gap (Perdew-Levy, Sham-Schluter 1983)', fontsize=9.5)
+    ax.legend(fontsize=8, loc='upper right'); ax.grid(alpha=0.3)
+    f_.tight_layout()
+    save('LJS-3-gap')
+
+# ===================================================================== Friedrich Wagner (פרידריך וגנר)
+@fig('FWA-1-pedestal')
+def fwa_pedestal():
+    r = np.linspace(0, 1, 400)
+    L = 2.0 * (1 - r ** 2) ** 1.5 + 0.05
+    ped = np.where(r < 0.92, 1.0, (1 - r) / 0.08)
+    H = (2.0 * np.clip(1 - (r / 0.92) ** 2, 0, None) ** 1.5 + 1.0) * ped + 0.05
+    f_, ax = plt.subplots(figsize=(8.5, 4.4))
+    ax.plot(r, L, color=BLUE, lw=2, label='L-mode (low confinement)')
+    ax.plot(r, H, color=RED, lw=2, label='H-mode: edge transport barrier and pedestal')
+    ax.axvspan(0.92, 1.0, color=ORANGE, alpha=0.15); ax.text(0.925, 2.6, 'pedestal\n(~ few cm)', fontsize=8.5, color=ORANGE)
+    ax.set_xlabel('normalized minor radius r/a'); ax.set_ylabel('pressure (arbitrary units)')
+    ax.set_title('Schematic pressure profiles: the H-mode raises the whole profile on a steep edge "pedestal"', fontsize=9.5)
+    ax.legend(fontsize=8.5, loc='lower left'); ax.grid(alpha=0.3); ax.set_ylim(0, 3.3)
+    f_.tight_layout()
+    save('FWA-1-pedestal')
+
+@fig('FWA-2-threshold')
+def fwa_threshold():
+    n = np.linspace(0.2, 1.2, 200)
+    f_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    for (name, B, S, c, ax) in [('ASDEX Upgrade (B = 2.35 T, S = 43.5 m^2)', 2.35, 43.5, BLUE, a1), ('ITER (B = 5.3 T, S = 678 m^2)', 5.3, 678.0, RED, a2)]:
+        P = 0.0488 * n ** 0.717 * B ** 0.803 * S ** 0.941
+        ax.plot(n, P, color=c, lw=2, label='Martin 2008 scaling')
+        ax.fill_between(n, P / 1.308, P * 1.308, color=c, alpha=0.15, label='+/- 30.8% (rms scatter of the fit)')
+        ax.set_xlabel(r'line-average density ($10^{20}$ m$^{-3}$)'); ax.set_ylabel('L-H threshold power (MW)')
+        ax.set_title(name, fontsize=10); ax.grid(alpha=0.3)
+    a1.plot([0.45], [0.75 * 1.902], 'o', color=INK, ms=7, label='AUG tungsten wall: about 25% below scaling (Ryter et al.)')
+    a1.legend(fontsize=7.5, loc='upper left')
+    a2.plot([0.5, 1.0], [52.3, 85.9], 's', color=INK, label='52 MW and 86 MW (Martin et al. Table 1)')
+    a2.legend(fontsize=7.5, loc='upper left')
+    f_.tight_layout()
+    save('FWA-2-threshold')
+
+@fig('FWA-3-ipb98')
+def fwa_ipb98():
+    P = np.linspace(40, 200, 300)
+    ka = 22 / (np.pi * 4)
+    tau = 0.0562 * 15 ** 0.93 * 5.3 ** 0.15 * P ** -0.69 * 10 ** 0.41 * 2.5 ** 0.19 * 6.2 ** 1.97 * (2 / 6.2) ** 0.58 * ka ** 0.78
+    f_, ax = plt.subplots(figsize=(8.5, 4.9))
+    ax.plot(P, tau, color=BLUE, lw=2, label=r'$\tau_E$ from IPB98(y,2) (left axis)')
+    ax.set_xlabel('loss power (MW)'); ax.set_ylabel(r'energy confinement time $\tau_E$ (s)', color=BLUE)
+    ax2 = ax.twinx(); ax2.plot(P, tau * P, color=RED, lw=2, ls='--', label=r'stored energy $W = \tau_E P$ (right axis)')
+    ax2.set_ylabel('stored energy (MJ)', color=RED)
+    ax.plot([87], [3.675], 'o', color=BLUE); ax.text(92, 3.75, '87 MW: 3.67 s, 320 MJ', fontsize=8.5)
+    ax.set_title('ITER (15 MA, 5.3 T, n = 1e20 m^-3, DT): power degradation of confinement', fontsize=10)
+    h1, l1 = ax.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels(); ax.legend(h1 + h2, l1 + l2, fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.15), ncol=2)
+    ax.grid(alpha=0.3)
+    f_.tight_layout()
+    save('FWA-3-ipb98')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
