@@ -38,10 +38,10 @@ theorem per_day : (0.478 : ℝ) < 2.56e-36 * 2.1655e30 * 86400 ∧ (2.56e-36 * 2
   constructor <;> norm_num
 
 /-- dN/dt = R − λN from N(0) = 0 is solved by N = (R/λ)(1 − e^{−λt}). -/
-theorem saturation_solution (R λ t : ℝ) (hl : λ ≠ 0) :
-    HasDerivAt (fun t => R / λ * (1 - Real.exp (-λ * t)))
-      (R - λ * (R / λ * (1 - Real.exp (-λ * t)))) t := by
-  have h := (((hasDerivAt_id' t).const_mul (-λ)).exp).const_sub 1 |>.const_mul (R / λ)
+theorem saturation_solution (R l t : ℝ) (hl : l ≠ 0) :
+    HasDerivAt (fun t => R / l * (1 - Real.exp (-l * t)))
+      (R - l * (R / l * (1 - Real.exp (-l * t)))) t := by
+  have h := ((((hasDerivAt_id' t).const_mul (-l)).exp).const_sub 1).const_mul (R / l)
   refine h.congr_deriv ?_
   field_simp; ring
 
