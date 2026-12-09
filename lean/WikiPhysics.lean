@@ -373,6 +373,7 @@ import WikiPhysics.BReactor
 import WikiPhysics.CDF
 import WikiPhysics.DESY
 import WikiPhysics.HubbleLegacyField
+import WikiPhysics.InternationalHeliophysicalYear
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

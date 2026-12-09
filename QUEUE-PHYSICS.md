@@ -454,7 +454,7 @@
 - [x] Collider Detector at Fermilab
 - [x] DESY
 - [x] Homestake experiment
-- [ ] Hubble Legacy Field
+- [x] Hubble Legacy Field
 - [x] Institut Laue–Langevin
 - [ ] International Heliophysical Year
 - [ ] National High Magnetic Field Laboratory

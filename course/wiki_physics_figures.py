@@ -27145,6 +27145,34 @@ def hlf_cosmology():
     f.tight_layout()
     save('HLF-1-cosmology')
 
+# ===================================================================== International Heliophysical Year (השנה הבינלאומית של ההליופיזיקה)
+@fig('IHY-1-solarwind')
+def ihy_solarwind():
+    f = plt.figure(figsize=(10.5, 4.2))
+    a1 = f.add_subplot(1, 2, 1)
+    Om = 2.865e-6; v = 400e3; AU = 1.496e11
+    r = np.linspace(0.02, 2.0, 400) * AU
+    for phi0, col in [(0, BLUE), (np.pi / 2, BLUE), (np.pi, BLUE), (3 * np.pi / 2, BLUE)]:
+        phi = phi0 - Om * r / v
+        a1.plot(r / AU * np.cos(phi), r / AU * np.sin(phi), color=col, lw=1.3)
+    a1.add_patch(plt.Circle((0, 0), 1, fill=False, ls='--', color=GREY))
+    a1.plot([1], [0], 'o', color=GREEN, ms=7); a1.text(1.05, 0.08, 'Earth', fontsize=8)
+    a1.plot([0], [0], '*', color=ORANGE, ms=14)
+    a1.set_aspect('equal'); a1.set_xlim(-2.1, 2.1); a1.set_ylim(-2.1, 2.1)
+    a1.set_xlabel('AU'); a1.set_ylabel('AU'); a1.set_title('Parker spiral, v = 400 km/s: 47° at 1 AU', fontsize=10)
+    a2 = f.add_subplot(1, 2, 2)
+    mu0, B0, mp = 4e-7 * np.pi, 3.0e-5, 1.67262192e-27
+    P = np.logspace(-0.5, 1.5, 200) * 1e-9
+    a2.plot(P * 1e9, (2 * B0**2 / mu0 / (0.88 * P))**(1 / 6), color=BLUE, lw=2, label='Chapman–Ferraro, field doubled at boundary')
+    a2.plot(P * 1e9, (0.5 * B0**2 / mu0 / (0.88 * P))**(1 / 6), color=RED, lw=1.5, ls='--', label='without the doubling')
+    a2.axhspan(10, 12, color=GREEN, alpha=0.15, label='typical observed standoff 10–12 R_E')
+    a2.axvline(1.34, color=GREY, ls=':'); a2.text(1.4, 4.5, 'n = 5 cm⁻³, v = 400 km/s', fontsize=7.5)
+    a2.axhline(6.6, color=ORANGE, ls=':'); a2.text(10, 6.8, 'geostationary orbit', fontsize=7.5, color=ORANGE)
+    a2.set_xscale('log'); a2.set_xlabel('solar-wind dynamic pressure (nPa)'); a2.set_ylabel('subsolar magnetopause (Earth radii)')
+    a2.legend(fontsize=7.5, loc='upper right'); a2.set_title('r ∝ P^(−1/6)', fontsize=10); a2.set_ylim(4, 16)
+    f.tight_layout()
+    save('IHY-1-solarwind')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
