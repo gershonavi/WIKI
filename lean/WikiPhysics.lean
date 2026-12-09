@@ -358,6 +358,7 @@ import WikiPhysics.MaylySanchez
 import WikiPhysics.RoySchwitters
 import WikiPhysics.ZhangWenyu
 import WikiPhysics.EdwardLibbey
+import WikiPhysics.MichaelOwens
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
