@@ -45,10 +45,10 @@ theorem R_glass : 0.0421 < R 1.5168 ∧ R 1.5168 < 0.0422 := by unfold R; constr
 theorem two_surfaces (n : ℝ) (hn : 0 < n) : (1 - R n) / (1 + R n) = 2 * n / (n ^ 2 + 1) := by
   unfold R
   have h1 : n + 1 ≠ 0 := by linarith
-  have h2 : (n + 1) ^ 2 + (n - 1) ^ 2 ≠ 0 := by positivity
-  have h3 : n ^ 2 + 1 ≠ 0 := by positivity
+  have h2 : (n + 1) ^ 2 + (n - 1) ^ 2 ≠ 0 := ne_of_gt (by nlinarith)
+  have h3 : n ^ 2 + 1 ≠ 0 := ne_of_gt (by nlinarith)
   rw [div_pow, one_sub_div (pow_ne_zero 2 h1), one_add_div (pow_ne_zero 2 h1),
-    div_div_div_cancel_right₀ (pow_ne_zero 2 h1), div_eq_div_iff (by rwa [add_comm]) h3]
+    div_div_div_cancel_right₀ (pow_ne_zero 2 h1), div_eq_div_iff h2 h3]
   ring
 
 theorem pane_transmittance : 0.919 < 2 * (1.5168 : ℝ) / (1.5168 ^ 2 + 1) ∧ 2 * (1.5168 : ℝ) / (1.5168 ^ 2 + 1) < 0.9192 := by
