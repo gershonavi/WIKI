@@ -19,7 +19,7 @@ axiom Tsid_measured : (pm 27.321661 0.000001).mem Tsid
 
 noncomputable def kepler (mu : ℝ) : ℝ := 2 * Real.pi * Real.sqrt (384399 ^ 3 / (398600.4418 * mu)) / 86400
 
-def tide : ℝ := 1 + (27.321661 / 365.256363) ^ 2 / 4
+noncomputable def tide : ℝ := 1 + (27.321661 / 365.256363) ^ 2 / 4
 
 noncomputable def lunar : ℝ := kepler 1.0123000371 * tide
 
@@ -33,6 +33,8 @@ lemma kepler_bounds : 27.28448 < kepler 1.0123000371 ∧ kepler 1.0123000371 < 2
   obtain ⟨s1, s2⟩ := sqrt_bounds
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
+  have m1 := mul_lt_mul'' p1 s1 (by norm_num) (by norm_num)
+  have m2 := mul_lt_mul'' p2 s2 (by linarith) (Real.sqrt_nonneg _)
   unfold kepler
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith
@@ -44,6 +46,8 @@ lemma tide_bounds : 1.001398 < tide ∧ tide < 1.001400 := by
 lemma lunar_bounds : 27.3226 < lunar ∧ lunar < 27.3228 := by
   obtain ⟨k1, k2⟩ := kepler_bounds
   obtain ⟨t1, t2⟩ := tide_bounds
+  have m1 := mul_lt_mul'' k1 t1 (by norm_num) (by norm_num)
+  have m2 := mul_lt_mul'' k2 t2 (by linarith) (by linarith)
   unfold lunar
   constructor <;> nlinarith
 
@@ -72,6 +76,7 @@ theorem without_moon_mass_excluded : ¬ (pm 27.321661 0.011).mem (kepler 1) := b
   have s : 377489 < Real.sqrt (384399 ^ 3 / (398600.4418 * 1)) := by
     apply Real.lt_sqrt_of_sq_lt; norm_num
   have p1 := Real.pi_gt_d6
+  have m1 := mul_lt_mul'' p1 s (by norm_num) (by norm_num)
   have k : 27.45 < kepler 1 := by
     unfold kepler; rw [lt_div_iff₀ (by norm_num)]; nlinarith
   rintro ⟨_, h⟩
@@ -80,13 +85,15 @@ theorem without_moon_mass_excluded : ¬ (pm 27.321661 0.011).mem (kepler 1) := b
 
 /-- Galileo: the distance covered in the n-th unit of time is 2n − 1. -/
 theorem odd_numbers (n : ℕ) : (n + 1) ^ 2 - n ^ 2 = 2 * n + 1 := by
-  rw [Nat.sub_eq_of_eq_add]; ring
+  apply Nat.sub_eq_of_eq_add; ring
 
 /-- Huygens's seconds pendulum: 9.80665/π² is between 0.9936 and 0.9937 m. -/
 theorem seconds_pendulum : 0.9936 < 9.80665 / Real.pi ^ 2 ∧ 9.80665 / Real.pi ^ 2 < 0.9937 := by
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
   have hp : 0 < Real.pi ^ 2 := by positivity
+  have m1 := mul_lt_mul'' p1 p1 (by norm_num) (by norm_num)
+  have m2 := mul_lt_mul'' p2 p2 (by linarith) (by linarith)
   constructor
   · rw [lt_div_iff₀ hp]; nlinarith
   · rw [div_lt_iff₀ hp]; nlinarith
