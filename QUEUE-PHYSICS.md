@@ -424,7 +424,7 @@
 - [x] James Jeans
 - [x] Oskar Klein
 - [x] Horace Lamb
-- [ ] Edward Libbey
+- [x] Edward Libbey
 - [x] Fusa Miyake
 - [ ] Michael Joseph Owens
 - [ ] Salvatore Pais
