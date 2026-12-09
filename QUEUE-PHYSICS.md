@@ -438,9 +438,9 @@
 - [x] George Johnstone Stoney
 - [x] S. Donald Stookey
 - [x] Toshiki Tajima
-- [ ] Petr Vaníček
+- [x] Petr Vaníček
 - [x] Friedrich Wagner
-- [ ] William Wailes
+- [x] William Wailes
 - [x] Carl Friedrich von Weizsäcker
 - [x] Zhang Wenyu
 

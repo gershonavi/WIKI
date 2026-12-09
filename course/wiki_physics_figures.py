@@ -26932,6 +26932,54 @@ def van_clairaut():
     fig.tight_layout()
     save('VAN-2-clairaut')
 
+# ===================================================================== William Wailes (ויליאם ווייילס)
+@fig('WAI-1-optics')
+def wai_optics():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    n = 1.5168
+    th = np.radians(np.linspace(0, 89.9, 400))
+    tt = np.arcsin(np.sin(th) / n)
+    rs = ((np.cos(th) - n * np.cos(tt)) / (np.cos(th) + n * np.cos(tt)))**2
+    rp = ((n * np.cos(th) - np.cos(tt)) / (n * np.cos(th) + np.cos(tt)))**2
+    a1.plot(np.degrees(th), rs * 100, color=BLUE, lw=2, label='s-polarised')
+    a1.plot(np.degrees(th), rp * 100, color=RED, lw=2, label='p-polarised')
+    a1.plot(np.degrees(th), (rs + rp) / 2 * 100, color=INK, lw=1.5, ls='--', label='unpolarised')
+    b = np.degrees(np.arctan(n)); a1.axvline(b, color=GREEN, ls=':'); a1.text(b - 22, 60, f'Brewster {b:.1f}°', fontsize=8, color=GREEN)
+    a1.set_xlabel('angle of incidence (°)'); a1.set_ylabel('reflectance of one surface (%)'); a1.set_ylim(0, 100)
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('Fresnel reflection, n = 1.5168', fontsize=10)
+    lam = np.linspace(400, 700, 300)
+    alpha = 15 / (1 + ((lam - 530) / 45)**2)  # per mm, illustrative band
+    T0 = 2 * n / (n**2 + 1)
+    for d, col, lab in [(0.05, '#e88fb0', 'pink: 0.05 mm gold layer'), (0.2, '#b0103a', 'ruby: 0.2 mm gold layer')]:
+        a2.plot(lam, T0 * np.exp(-alpha * d) * 100, color=col, lw=2.2, label=lab)
+    a2.axhline(T0 * 100, color=GREY, ls='--', lw=1); a2.text(405, T0 * 100 + 2, 'clear pane: 91.9%', fontsize=8, color=GREY)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('transmittance (%)'); a2.set_ylim(0, 100)
+    a2.legend(fontsize=8, loc='lower right'); a2.set_title('flashed glass: Beer–Lambert (illustrative band)', fontsize=10)
+    f.tight_layout()
+    save('WAI-1-optics')
+
+# ===================================================================== American Institute of Physics (המכון האמריקאי לפיזיקה)
+@fig('AIP-1-sound')
+def aip_sound():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    R, M = 8.314462618, 0.0289647
+    T = np.linspace(-40, 60, 200) + 273.15
+    a1.plot(T - 273.15, np.sqrt(1.4 * R * T / M), color=BLUE, lw=2, label='Laplace (adiabatic, γ = 1.4)')
+    a1.plot(T - 273.15, np.sqrt(R * T / M), color=RED, lw=2, ls='--', label='Newton (isothermal)')
+    a1.errorbar([0], [331.29], fmt='o', color=INK, ms=6, label='Wong 1986: 331.29')
+    a1.plot([0], [331.45], 's', color=GREEN, ms=6, label='Hardy et al. 1942: 331.45')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('speed of sound in dry air (m/s)')
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('Newton was 15% low: sound is adiabatic', fontsize=10)
+    x = np.linspace(-6, 6, 600)
+    from scipy.special import j1
+    I = (2 * j1(np.pi * x) / (np.pi * x))**2
+    a2.plot(x, I, color=BLUE, lw=2, label='one star')
+    a2.plot(x, (2 * j1(np.pi * (x - 1.22)) / (np.pi * (x - 1.22)))**2, color=ORANGE, lw=1.5, ls='--', label='second star, 1.22 λ/D away')
+    a2.set_xlabel('angle (units of λ/D)'); a2.set_ylabel('intensity'); a2.legend(fontsize=8)
+    a2.set_title('Airy pattern and the Rayleigh criterion', fontsize=10)
+    f.tight_layout()
+    save('AIP-1-sound')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
