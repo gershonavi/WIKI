@@ -437,7 +437,7 @@
 - [x] Lu Jeu Sham
 - [x] George Johnstone Stoney
 - [ ] S. Donald Stookey
-- [ ] Toshiki Tajima
+- [x] Toshiki Tajima
 - [ ] Petr Vaníček
 - [x] Friedrich Wagner
 - [ ] William Wailes

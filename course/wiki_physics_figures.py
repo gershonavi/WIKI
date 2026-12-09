@@ -26560,6 +26560,69 @@ def fmi_beta():
     f_.tight_layout()
     save('FMI-3-beta')
 
+# ===================================================================== Toshiki Tajima (טושיקי טג'ימה)
+@fig('TTA-1-wake')
+def tta_wake():
+    f, (a1, a2) = plt.subplots(2, 1, figsize=(10, 5.2), sharex=True)
+    xi = np.linspace(-6, 1.5, 800)
+    env = np.exp(-((xi - 0.6) / 0.25)**2)
+    dn = np.where(xi < 0.6, 0.35 * np.sin(2 * np.pi * (xi - 0.6)), 0) * (1 - np.exp(-((xi - 0.6) / 0.4)**2))
+    a1.plot(xi, dn, color=BLUE, lw=2, label='electron density perturbation δn/n')
+    a1.fill_between(xi, env * 0.9, color=RED, alpha=0.35, label='laser pulse (moving right at ≈ c)')
+    a1.set_ylabel('δn/n, intensity'); a1.legend(fontsize=8, loc='lower left')
+    a1.set_title('laser wakefield: a plasma wave trailing the pulse at the speed of light', fontsize=10)
+    Ez = np.where(xi < 0.6, -np.cos(2 * np.pi * (xi - 0.6)), 0) * (1 - np.exp(-((xi - 0.6) / 0.4)**2))
+    a2.plot(xi, Ez, color=GREEN, lw=2, label='longitudinal field E_z / E₀')
+    a2.fill_between(xi, Ez, 0, where=Ez < 0, color=GREEN, alpha=0.15)
+    a2.annotate('', (-1.0, -0.55), (-2.0, -0.55), arrowprops=dict(arrowstyle='<->', color=INK))
+    a2.text(-1.5, -0.85, 'λp', ha='center', fontsize=10)
+    a2.set_xlabel('position behind the pulse, ξ = z − ct (in units of λ_p)'); a2.set_ylabel('field')
+    a2.legend(fontsize=8, loc='lower left')
+    f.tight_layout()
+    save('TTA-1-wake')
+
+@fig('TTA-2-scaling')
+def tta_scaling():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    e, me, eps0 = 1.602176634e-19, 9.1093837139e-31, 8.8541878188e-12
+    n = np.logspace(14, 20, 300)
+    E0 = me * 299792458 * np.sqrt(n * 1e6 * e**2 / (eps0 * me)) / e
+    a1.loglog(n, E0, color=BLUE, lw=2, label='wave-breaking field m c ω_p / e')
+    a1.axhline(1e8, color=GREY, ls='--', lw=1.5); a1.text(2e14, 1.3e8, 'conventional RF ≈ 0.1 GV/m', fontsize=8)
+    a1.plot([1e18], [96.2e9], 'o', color=RED); a1.annotate('10¹⁸ cm⁻³: 96 GV/m', (1e18, 9.6e10), (1e16, 3e11), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a1.set_xlabel('plasma density (cm⁻³)'); a1.set_ylabel('accelerating field (V/m)')
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('why plasma accelerators are short', fontsize=10)
+    nn = np.logspace(14, 15, 100)
+    fp = np.sqrt(nn * 1e6 * e**2 / (eps0 * me)) / (2 * np.pi) / 1e9
+    a2.plot(nn, fp, color=BLUE, lw=2, label='f_p = (1/2π)√(n e²/ε₀ m)')
+    a2.errorbar([2.190e14, 2.457e14, 6.994e14], [133, 138, 238], yerr=[2, 4, 4], fmt='o', color=RED, capsize=4, label='AWAKE 2019 modulation frequency')
+    a2.set_xlabel('plasma density (cm⁻³)'); a2.set_ylabel('frequency (GHz)')
+    a2.legend(fontsize=8, loc='upper left'); a2.set_title('the wake rings at the plasma frequency', fontsize=10)
+    f.tight_layout()
+    save('TTA-2-scaling')
+
+# ===================================================================== Mayly Sánchez (מיילי סאנצ'ס)
+@fig('MSA-1-disappearance')
+def msa_disappearance():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    E = np.linspace(0.5, 5, 400)
+    for dm, col, lab in [(2.41e-3, BLUE, 'Δm² = 2.41 × 10⁻³ eV² (NOvA)'), (2.466e-3, GREEN, 'Δm² = 2.466 × 10⁻³ eV² (Daya Bay)')]:
+        P = 1 - np.sin(1.267 * dm * 810 / E)**2
+        a1.plot(E, P, color=col, lw=2, label=lab)
+    a1.plot(E, 1 - np.sin(1.267 * 7.53e-5 * 810 / E)**2, color=GREY, ls='--', lw=1.5, label='solar Δm² only (no dip)')
+    a1.axvline(1.575, color=RED, ls=':', lw=1); a1.text(1.62, 0.9, 'first maximum\n1.57 GeV', fontsize=8, color=RED)
+    a1.set_xlabel('neutrino energy (GeV)'); a1.set_ylabel('νμ survival probability at 810 km')
+    a1.set_ylim(-0.05, 1.1); a1.legend(fontsize=7, loc='lower right'); a1.set_title('two-flavour disappearance (maximal mixing)', fontsize=10)
+    labels = ['NOvA 2022\n(νμ, accelerator)', 'Daya Bay 2023\n(ν̄e, reactor)', 'MINOS 2020\n(νμ)', 'T2K 2023\n(νμ)']
+    vals = [2.41, 2.466, 2.40, 2.494]; lo = [0.07, 0.06, 0.09, 0.058]; hi = [0.07, 0.06, 0.08, 0.041]
+    a2.errorbar(range(4), vals, yerr=[lo, hi], fmt='o', color=BLUE, capsize=5)
+    a2.axhspan(2.41 - 0.07, 2.41 + 0.07, color=BLUE, alpha=0.1)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=7); a2.set_ylim(2.2, 2.65)
+    a2.set_ylabel('Δm²₃₂ (10⁻³ eV², normal ordering)')
+    a2.set_title('one Δm² for muon and electron flavours', fontsize=10)
+    f.tight_layout()
+    save('MSA-1-disappearance')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
