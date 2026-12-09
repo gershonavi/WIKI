@@ -432,7 +432,7 @@
 - [x] Alexandru Proca
 - [x] Lawrence Saint
 - [x] Mayly Sánchez
-- [ ] Sisir Kumar Sarkar
+- [x] Sisir Kumar Sarkar
 - [x] Roy Schwitters
 - [x] Lu Jeu Sham
 - [x] George Johnstone Stoney

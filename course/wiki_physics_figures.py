@@ -26861,6 +26861,30 @@ def sks_lines():
     f.tight_layout()
     save('SKS-1-lines')
 
+# ===================================================================== S. Donald Stookey (דונלד סטוקי)
+@fig('STK-1-glassceramic')
+def stk_glassceramic():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    r = np.linspace(0, 3, 300)  # nm
+    gam = 0.1  # J/m^2, illustrative
+    for dGv, col, lab in [(2e8, BLUE, 'small undercooling'), (4e8, GREEN, 'medium'), (8e8, RED, 'large undercooling')]:
+        G = 4 * np.pi * (r * 1e-9)**2 * gam - 4 / 3 * np.pi * (r * 1e-9)**3 * dGv
+        a1.plot(r, G / 1.380649e-23 / 900, color=col, lw=2, label=f'{lab}: r* = {2 * gam / dGv * 1e9:.2f} nm')
+    a1.axhline(0, color=GREY, lw=0.8); a1.set_ylim(-60, 120)
+    a1.set_xlabel('nucleus radius r (nm)'); a1.set_ylabel('ΔG / k_BT  (T = 900 K)')
+    a1.legend(fontsize=7.5); a1.set_title('classical nucleation (illustrative γ = 0.1 J/m²)', fontsize=9.5)
+    fr = np.linspace(0, 1, 200)
+    ag, ac = 3.0, -0.6   # illustrative, 10^-6 / K
+    a2.plot(fr * 100, fr * ac + (1 - fr) * ag, color=BLUE, lw=2, label='rule of mixtures')
+    fz = ag / (ag - ac)
+    a2.axhspan(-0.10, 0.10, color=ORANGE, alpha=0.15, label='±0.10 (expansion class 2)')
+    a2.axhspan(-0.02, 0.02, color=GREEN, alpha=0.35, label='±0.02 (class 0)')
+    a2.axvline(fz * 100, color=INK, ls='--', lw=1); a2.text(fz * 100 + 1, 1.5, f'zero at {fz*100:.1f}% crystal', fontsize=8)
+    a2.set_xlabel('crystal fraction (%)'); a2.set_ylabel('expansion coefficient (10⁻⁶/K)')
+    a2.legend(fontsize=7.5, loc='lower left'); a2.set_title('rule of mixtures (illustrative: glass +3.0, crystal −0.6)', fontsize=9)
+    f.tight_layout()
+    save('STK-1-glassceramic')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
