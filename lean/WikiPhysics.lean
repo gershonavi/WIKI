@@ -383,6 +383,7 @@ import WikiPhysics.Tevatron
 import WikiPhysics.WorldYearOfPhysics
 import WikiPhysics.OutlineOfAcoustics
 import WikiPhysics.APSPrizes
+import WikiPhysics.HistoryOfClassicalMechanics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
