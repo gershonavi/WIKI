@@ -433,7 +433,7 @@
 - [ ] Lawrence Saint
 - [x] Mayly Sánchez
 - [ ] Sisir Kumar Sarkar
-- [ ] Roy Schwitters
+- [x] Roy Schwitters
 - [x] Lu Jeu Sham
 - [x] George Johnstone Stoney
 - [ ] S. Donald Stookey

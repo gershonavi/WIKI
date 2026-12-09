@@ -26665,6 +26665,55 @@ def rsc_rigidity():
     f.tight_layout()
     save('RSC-2-rigidity')
 
+# ===================================================================== Zhang Wenyu (ג'אנג ונ-יו)
+def _zwy_levels(Z, A, R, N=4000, want_wf=False):
+    from scipy.linalg import eigh_tridiagonal
+    hbarc = 197.3269804; alpha = 1 / 137.035999; mmu = 105.6583755
+    M = A * 931.494; mu = mmu * M / (mmu + M); aB = hbarc / (mu * alpha * Z)
+    rmax = 40 * aB; h = rmax / N; r = h * np.arange(1, N + 1)
+    V = np.where(r > R, -Z * alpha * hbarc / r, -Z * alpha * hbarc / (2 * R) * (3 - (r / R)**2))
+    E = []; wf = None
+    for l in (0, 1):
+        d = hbarc**2 / (2 * mu) * 2 / h**2 + V + hbarc**2 / (2 * mu) * l * (l + 1) / r**2
+        e = -hbarc**2 / (2 * mu) / h**2 * np.ones(N - 1)
+        w, v = eigh_tridiagonal(d, e, select='i', select_range=(0, 0)); E.append(w[0])
+        if l == 0: wf = (r, v[:, 0])
+    return ((E[1] - E[0]) * 1e3, wf) if want_wf else (E[1] - E[0]) * 1e3
+
+@fig('ZWY-1-xrays')
+def zwy_xrays():
+    f, ax = plt.subplots(figsize=(7, 4.4))
+    Zs = np.array([3, 6, 8, 13, 20, 26, 30, 40, 50, 60, 70, 82])
+    As = np.array([7, 12, 16, 27, 40, 56, 64, 90, 120, 140, 174, 208])
+    Ry = 13.605693e-3; me = 0.51099895; mmu = 105.6583755
+    Zc = np.linspace(2, 85, 200)
+    ax.plot(Zc, Ry * Zc**2 * mmu / me * 0.75, color=GREY, ls='--', lw=1.5, label='Bohr, point nucleus')
+    fin = [_zwy_levels(z, a, 1.2 * a**(1 / 3)) for z, a in zip(Zs, As)]
+    ax.plot(Zs, fin, 'o-', color=BLUE, lw=1.8, label='uniform-sphere nucleus, R = 1.2 A^(1/3) fm')
+    ax.plot([6], [75.26], '*', color=RED, ms=13, label='measured: carbon 75.26 keV')
+    ax.plot([82], [6020], 's', color=GREEN, ms=8, label='Fitch–Rainwater 1953: lead 6.02 MeV')
+    ax.set_yscale('log'); ax.set_xlabel('atomic number Z'); ax.set_ylabel('2p → 1s X-ray energy (keV)')
+    ax.set_title('muonic X-rays: the muon orbit falls inside heavy nuclei', fontsize=10)
+    ax.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('ZWY-1-xrays')
+
+@fig('ZWY-2-orbit')
+def zwy_orbit():
+    f, axs = plt.subplots(1, 2, figsize=(10.5, 3.9))
+    for a, (Z, A, Rrms, name) in zip(axs, [(6, 12, 2.4829, 'carbon (Z = 6)'), (82, 208, 5.501, 'lead (Z = 82)')]):
+        R = np.sqrt(5 / 3) * Rrms
+        _, (r, u) = _zwy_levels(Z, A, R, want_wf=True)
+        u = u / np.sqrt(np.trapezoid(u**2, r)) if hasattr(np, 'trapezoid') else u / np.sqrt(np.trapz(u**2, r))
+        a.plot(r, u**2, color=BLUE, lw=2, label='muon 1s, |u(r)|²')
+        a.axvspan(0, R, color=ORANGE, alpha=0.2, label=f'nucleus, R = {R:.1f} fm')
+        frac = np.sum((u**2)[r < R]) * (r[1] - r[0])
+        a.set_title(f'{name}: {100 * frac:.2g}% of the muon inside the nucleus', fontsize=10)
+        a.set_xlim(0, 8 * max(R, 52917.72 / Z * 0.51099895 / 105.66) if Z < 20 else 30)
+        a.set_xlabel('r (fm)'); a.set_ylabel('radial probability (1/fm)'); a.legend(fontsize=8)
+    f.tight_layout()
+    save('ZWY-2-orbit')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
