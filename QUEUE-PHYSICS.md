@@ -456,7 +456,7 @@
 - [x] Homestake experiment
 - [x] Hubble Legacy Field
 - [x] Institut Laue–Langevin
-- [ ] International Heliophysical Year
+- [x] International Heliophysical Year
 - [ ] National High Magnetic Field Laboratory
 - [ ] Pacific Tsunami Warning Center
 - [ ] Relativistic Heavy Ion Collider

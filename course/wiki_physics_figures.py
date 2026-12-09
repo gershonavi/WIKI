@@ -27173,6 +27173,53 @@ def ihy_solarwind():
     f.tight_layout()
     save('IHY-1-solarwind')
 
+# ===================================================================== National High Magnetic Field Laboratory (המעבדה הלאומית לשדות מגנטיים חזקים)
+@fig('NHM-1-fields')
+def nhm_fields():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    B = np.linspace(0, 50, 200)
+    mu0 = 4e-7 * np.pi
+    a1.plot(B, B**2 / (2 * mu0) / 1e6, color=BLUE, lw=2, label='magnetic pressure B²/2μ₀')
+    for s, name in [(200, 'copper (≈200 MPa)'), (1000, 'Cu–Nb / strong alloys (≈1 GPa)')]:
+        a1.axhline(s, color=GREY, ls='--', lw=1); a1.text(28, s * 1.03, name, fontsize=8, color=GREY)
+    for b0, lab in [(21.1, '900 MHz NMR'), (41.4, 'resistive record'), (45.5, '45.5 T')]:
+        a1.plot([b0], [b0**2 / (2 * mu0) / 1e6], 'o', color=RED); a1.annotate(lab, (b0, b0**2 / (2 * mu0) / 1e6), textcoords='offset points', xytext=(-60, 6), fontsize=7.5)
+    a1.set_xlabel('field B (T)'); a1.set_ylabel('pressure (MPa)'); a1.set_title('the field tries to burst the coil', fontsize=10)
+    orders = np.arange(1, 6)
+    x = 1 / 137.035999206 / np.pi
+    A = [0.5, -0.328478965579193, 1.181241456587, -1.9122457649, 6.737]
+    partial = np.cumsum([A[i] * x**(i + 1) for i in range(5)])
+    meas = 0.00115965218059
+    a2.semilogy(orders, np.abs(partial - meas), 'o-', color=BLUE, lw=2, label='|QED series − measurement|')
+    a2.axhline(1e-11, color=GREEN, ls='--', label='theory bar 10⁻¹¹ (hadronic, μ and τ loops)')
+    a2.axhline(1.3e-13, color=RED, ls=':', label='measurement uncertainty 1.3×10⁻¹³')
+    a2.set_xticks(orders); a2.set_xlabel('order in α/π'); a2.set_ylabel('difference in a_e'); a2.legend(fontsize=7.5)
+    a2.set_title('electron magnetic moment: QED order by order', fontsize=10)
+    f.tight_layout()
+    save('NHM-1-fields')
+
+# ===================================================================== Pacific Tsunami Warning Center (המרכז להתרעת צונאמי באוקיינוס השקט)
+@fig('PTW-1-tsunami')
+def ptw_tsunami():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    lam = np.logspace(0, 6, 300)  # m
+    g = 9.81
+    for h, col in [(10, ORANGE), (100, GREEN), (5000, BLUE)]:
+        k = 2 * np.pi / lam
+        a1.plot(lam / 1000, np.sqrt(g / k * np.tanh(k * h)), color=col, lw=2, label=f'depth {h} m')
+        a1.axhline(np.sqrt(g * h), color=col, ls=':', lw=1)
+    a1.set_xscale('log'); a1.set_yscale('log'); a1.set_xlabel('wavelength (km)'); a1.set_ylabel('wave speed (m/s)')
+    a1.axvspan(100, 500, color=GREY, alpha=0.12); a1.text(110, 2, 'tsunami', fontsize=8)
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('ω² = gk tanh(kh): long waves feel the bottom', fontsize=9.5)
+    h = np.linspace(3000, 7000, 200)
+    a2.plot(h / 1000, 5960e3 / np.sqrt(g * h) / 3600, color=BLUE, lw=2, label='√(gh) over 5,960 km')
+    a2.axhline(7 + 28 / 60, color=RED, ls='--', label='Honolulu, 11 Mar 2011: 7 h 28 min')
+    a2.axvspan(4.8, 5.2, color=GREEN, alpha=0.15, label='path-mean depth 5.0 ± 0.2 km')
+    a2.set_xlabel('mean ocean depth along the path (km)'); a2.set_ylabel('travel time Japan → Hawaii (h)')
+    a2.legend(fontsize=8); a2.set_title('the Tohoku tsunami crossed the Pacific like a jet', fontsize=9.5)
+    f.tight_layout()
+    save('PTW-1-tsunami')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
