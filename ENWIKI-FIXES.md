@@ -393,3 +393,10 @@
 - John Dawson Award: broken italic markup "researc''h".
 - Polymer Physics Prize: link text "[[The Polymer Physics Prize]]" includes "The".
 - Status: proposed, not yet edited.
+
+## 364. History of classical mechanics
+- Lead: "his laws of motion and his associated development of the mathematical techniques of calculus in 1678": the Principia (laws of motion) is 1687, and Newton's calculus dates from 1665–1666; "1678" matches neither.
+- Medieval: "Nicole Oresme, one of Oxford Calculators at Merton College, Oxford": Oresme worked in Paris and was not one of the Merton (Oxford) Calculators; the mean speed theorem was formulated at Merton (Heytesbury, Swineshead, Dumbleton) and Oresme gave a geometric proof.
+- Modern physics: "Quantum mechanics … was also updated in the 1915 to quantum field theory": quantum field theory dates from the late 1920s (Dirac 1927, Heisenberg–Pauli 1929); 1915 is wrong.
+- Analytical mechanics: "The first was constructed in 1788 by Euler and Joseph Louis Lagrange": Euler died in 1783; 1788 is the date of Lagrange's Mécanique analytique. Suggest "developed by Euler and Lagrange and published by Lagrange in 1788".
+- Status: proposed, not yet edited.
