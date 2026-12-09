@@ -27120,6 +27120,31 @@ def dsy_mixing():
     f.tight_layout()
     save('DSY-1-mixing')
 
+# ===================================================================== Hubble Legacy Field (שדה המורשת של האבל)
+@fig('HLF-1-cosmology')
+def hlf_cosmology():
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    H0, Om, OL, Or = 67.4, 0.315, 0.685, 9.1e-5
+    E = lambda z: np.sqrt(Om * (1 + z)**3 + OL + Or * (1 + z)**4)
+    tH = 977.8 / H0
+    z = np.logspace(-2, np.log10(15), 120)
+    lb = [tH * quad(lambda x: 1 / ((1 + x) * E(x)), 0, zz)[0] for zz in z]
+    DA = [299792.458 / H0 * quad(lambda x: 1 / E(x), 0, zz)[0] / (1 + zz) for zz in z]
+    a1.plot(z, lb, color=BLUE, lw=2, label='lookback time (Gyr)')
+    a1b = a1.twinx(); a1b.plot(z, np.array(DA) * 1e3 / 206265, color=RED, lw=2, ls='--', label='kpc per arcsecond')
+    a1.set_xscale('log'); a1.set_xlabel('redshift z'); a1.set_ylabel('lookback time (Gyr)', color=BLUE); a1b.set_ylabel('kpc per arcsecond', color=RED)
+    a1.axvline(5.8, color=GREY, ls=':'); a1.text(6.2, 2, 'z = 5.8', fontsize=8)
+    a1.set_title('Planck ΛCDM: H₀ = 67.4, Ω_m = 0.315', fontsize=10)
+    zz = np.linspace(0, 3, 100)
+    a2.plot(zz, 2.7255 * (1 + zz), color=BLUE, lw=2, label='T = T₀(1 + z)')
+    a2.axhline(2.7255, color=RED, ls='--', label='no evolution')
+    a2.errorbar([0.89], [5.08], yerr=[0.10], fmt='o', color=INK, capsize=5, label='z = 0.89 absorber: 5.08 ± 0.10 K')
+    a2.set_xlabel('redshift z'); a2.set_ylabel('CMB temperature (K)'); a2.legend(fontsize=8)
+    a2.set_title('the universe was hotter when the light left', fontsize=10)
+    f.tight_layout()
+    save('HLF-1-cosmology')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

@@ -452,7 +452,7 @@
 - [x] Atacama Large Millimeter Array
 - [x] B Reactor
 - [x] Collider Detector at Fermilab
-- [ ] DESY
+- [x] DESY
 - [x] Homestake experiment
 - [ ] Hubble Legacy Field
 - [x] Institut Laue–Langevin
