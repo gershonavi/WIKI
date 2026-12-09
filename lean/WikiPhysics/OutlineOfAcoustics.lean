@@ -19,7 +19,7 @@ namespace WikiPhysics.OutlineOfAcoustics
 axiom cWater : ℝ
 axiom cWater_measured : (pm 1482.3 0.1).mem cWater
 
-def gammaW : ℝ := 1 + 293.15 * (2.07e-4) ^ 2 / (998.21 * 4181.8 * 4.589e-10)
+noncomputable def gammaW : ℝ := 1 + 293.15 * (2.07e-4) ^ 2 / (998.21 * 4181.8 * 4.589e-10)
 
 noncomputable def cLaplace : ℝ := Real.sqrt (gammaW / (998.21 * 4.589e-10))
 noncomputable def cNewton : ℝ := Real.sqrt (1 / (998.21 * 4.589e-10))
