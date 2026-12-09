@@ -365,3 +365,11 @@
 ## 359. SLAC National Accelerator Laboratory
 - Lead/history: implies the 3.2 km SLAC linac stopped being the world's longest linear accelerator only when European XFEL opened (2017). The EuXFEL linac is about 1.7 km (facility 3.4 km incl. undulators/tunnels), so the statement should be sourced or reworded ("longest linac until …" needs a citation).
 - Status: proposed, not yet edited.
+
+## 360. Tevatron
+- Lead: "The main ring of the Tevatron will probably be reused in future experiments, and its components may be transferred to other particle accelerators" is unsourced speculation written before the 2011 shutdown; should be updated or removed.
+- Mechanics: says the Main Injector was "completed in 1999", while History says it "was completed west of the Main Ring in 2000" (Run II began March 2001). The two dates should be reconciled.
+- Mechanics: 774 dipoles at 4.2 T for 980 GeV imply a bending radius of 980/(0.2998×4.2) = 778 m, i.e. 6.3 m of field per dipole; the commonly quoted Tevatron dipole field at 980 GeV is about 4.3 T (ρ ≈ 754 m). Worth checking against a Fermilab source.
+- Discoveries: the Ω_b⁻ paragraph ends with "It is anticipated that new data from LHC experiments will clarify the situation in the near future." LHCb has since measured it (PDG average 6045.8 ± 0.8 MeV), confirming CDF; the sentence is outdated.
+- Discoveries: "1-in-550 chance" for 2.9σ: the one-sided p-value at 2.9σ is 1/536 (1/550 corresponds to 2.91σ). Rounding only.
+- Status: proposed, not yet edited.

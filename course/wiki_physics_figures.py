@@ -27283,6 +27283,33 @@ def sla_tau():
     save('SLA-1-tau')
 
 
+@fig('TEV-1-ring')
+def tev_ring():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    E = np.logspace(0, 3.3, 200)
+    rho = 980 / (0.299792458 * 4.2)
+    Ce = 8.846e-5
+    Cp = Ce * (0.51099895e-3 / 0.93827209)**4
+    a1.loglog(E, Ce * E**4 / rho * 1e9, color=RED, lw=2, label='electrons')
+    Ex = (rho / Ce)**(1 / 3)
+    a1.loglog(E, E * 1e9, color=GREY, ls='--', lw=1, label='beam energy itself')
+    a1.plot([Ex], [Ex * 1e9], 's', color=RED); a1.annotate(f'electron loses its whole energy per turn above {Ex:.0f} GeV', (Ex, Ex * 1e9), textcoords='offset points', xytext=(-150, 14), fontsize=7.5)
+    a1.loglog(E, Cp * E**4 / rho * 1e9, color=BLUE, lw=2, label='protons')
+    a1.axvline(980, color=GREY, ls=':'); a1.text(1010, 1e-6, '980 GeV', fontsize=8, rotation=90, color=GREY)
+    a1.plot([980], [Cp * 980**4 / rho * 1e9], 'o', color=BLUE); a1.annotate('9.2 eV per turn', (980, Cp * 980**4 / rho * 1e9), textcoords='offset points', xytext=(-95, 6), fontsize=8)
+    a1.set_xlabel('beam energy (GeV)'); a1.set_ylabel('energy radiated per turn (eV)')
+    a1.set_title('synchrotron loss in a ring with ρ = 778 m', fontsize=9.5); a1.legend(fontsize=8, loc='lower right')
+    names = ['DØ 2008', 'CDF 2009', 'PDG average']
+    m = [6165, 6054.4, 6045.8]; e = [16.4, 6.8, 0.8]; cols = [RED, BLUE, GREEN]
+    for i, (n, v, s, c) in enumerate(zip(names, m, e, cols)):
+        a2.errorbar(v, i, xerr=s, fmt='o', color=c, capsize=4, lw=2)
+        a2.text(v, i + 0.18, f'{v} ± {s}', ha='center', fontsize=8, color=c)
+    a2.axvspan(6045.0, 6046.6, color=GREEN, alpha=0.15)
+    a2.set_yticks(range(3)); a2.set_yticklabels(names); a2.set_ylim(-0.6, 2.6)
+    a2.set_xlabel('Ω_b⁻ mass (MeV)'); a2.set_title('two Tevatron measurements 6.2σ apart', fontsize=10)
+    f.tight_layout()
+    save('TEV-1-ring')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
