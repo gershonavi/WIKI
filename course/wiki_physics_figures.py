@@ -27003,6 +27003,123 @@ def aps_redshift():
     f.tight_layout()
     save('APS-1-redshift')
 
+# ===================================================================== Argonne National Laboratory (המעבדה הלאומית ארגון)
+@fig('ARG-1-synchrotron')
+def arg_synchrotron():
+    from scipy.special import kv
+    from scipy.integrate import quad
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    Ec = 19.53
+    E = np.logspace(-1, 2.2, 120)
+    def S(x):
+        return 9 * np.sqrt(3) / (8 * np.pi) * x * quad(lambda t: kv(5 / 3, t), x, np.inf, limit=200)[0]
+    a1.plot(E, [S(e / Ec) for e in E], color=BLUE, lw=2, label='bending magnet, E_c = 19.5 keV')
+    a1.axvline(Ec, color=RED, ls=':'); a1.text(Ec * 1.1, 0.55, 'E_c', color=RED, fontsize=9)
+    a1.set_xscale('log'); a1.set_xlabel('photon energy (keV)'); a1.set_ylabel('power spectrum S(E/E_c), half the power above E_c')
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('APS (7 GeV, ρ = 38.96 m): universal synchrotron spectrum', fontsize=9)
+    t = np.linspace(0, 600, 400)
+    rho, beta, lam, ell = 0.0006, 0.0065, 0.08, 1e-3
+    a2.plot(t, np.exp(t * lam * rho / (beta - rho)), color=BLUE, lw=2, label='with delayed neutrons: period ≈ 2 min')
+    tp = np.linspace(0, 12, 200)
+    a2.plot(tp, np.exp(tp * rho / ell), color=RED, lw=2, ls='--', label='prompt neutrons only: period 1.7 s')
+    a2.set_yscale('log'); a2.set_ylim(1, 1e3); a2.set_xlabel('time after reaching k = 1.0006 (s)'); a2.set_ylabel('relative power')
+    a2.legend(fontsize=8); a2.set_title('Chicago Pile-1: why a reactor can be controlled', fontsize=9.5)
+    f.tight_layout()
+    save('ARG-1-synchrotron')
+
+# ===================================================================== ALMA (מערך המילימטר הגדול של אטקמה)
+@fig('ALM-1-resolution')
+def alm_resolution():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    B = np.logspace(2, 7.2, 200)
+    for lam, col, lab in [(3.6e-3, RED, '3.6 mm (band 3)'), (1.3e-3, GREEN, '1.3 mm'), (0.32e-3, BLUE, '0.32 mm (band 10)')]:
+        a1.plot(B / 1e3, lam / B * 206264.806e3, color=col, lw=2, label=lab)
+    a1.axvspan(0.15, 16, color=ORANGE, alpha=0.12); a1.text(0.2, 3e4, 'ALMA configurations', fontsize=8, color=ORANGE)
+    a1.axvline(1.07e4, color=INK, ls=':'); a1.text(1.2e3, 3e2, 'Earth-size\nbaseline (EHT)', fontsize=8)
+    a1.set_xscale('log'); a1.set_yscale('log'); a1.set_ylim(3e-3, 1e5); a1.set_xlabel('longest baseline (km)'); a1.set_ylabel('resolution λ/B (milliarcseconds)')
+    a1.legend(fontsize=8, loc='lower left'); a1.set_title('an interferometer resolves λ/B', fontsize=10)
+    labels = ['shadow, M = 6.6×10⁹ M☉\n(stellar dynamics)', 'shadow, M = 3.5×10⁹ M☉\n(gas dynamics)', 'horizon only\n(4GM/c²D)']
+    vals = [40.3, 21.4, 15.5]
+    a2.bar(range(3), vals, color=[BLUE, GREY, GREY])
+    a2.axhspan(39, 45, color=GREEN, alpha=0.25, label='EHT 2017 ring: 42 ± 3 μas')
+    a2.set_xticks(range(3)); a2.set_xticklabels(labels, fontsize=7.5); a2.set_ylabel('angular diameter of M87* (μas)')
+    a2.legend(fontsize=8, loc='upper right'); a2.set_title('the ring is the photon-orbit shadow 2√27 GM/(c²D)', fontsize=9.5)
+    f.tight_layout()
+    save('ALM-1-resolution')
+
+# ===================================================================== B Reactor (כור B)
+@fig('BRE-1-xenon')
+def bre_xenon():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    lI, lX = np.log(2) / (6.57 * 3600), np.log(2) / (9.14 * 3600)
+    sX, gI, gX, Sf, phi = 2.65e-18, 0.0639, 0.0025, 1.0, 1e13
+    dt = 60.0; t = np.arange(0, 80 * 3600, dt)
+    I = 0.0; X = 0.0; Xs = []
+    for ti in t:
+        on = ti < 40 * 3600
+        ph = phi if on else 0.0
+        dI = gI * Sf * ph - lI * I
+        dX = gX * Sf * ph + lI * I - lX * X - sX * ph * X
+        I += dI * dt; X += dX * dt
+        Xs.append(sX * X / (2.43 * Sf) if True else 0)
+    Xs = np.array(Xs)
+    a1.plot(t / 3600, -Xs * 100, color=BLUE, lw=2)
+    a1.axvline(40, color=GREY, ls=':'); a1.text(41, -0.4, 'shutdown', fontsize=8)
+    a1.set_xlabel('hours'); a1.set_ylabel('reactivity lost to ¹³⁵Xe (%)')
+    a1.set_title('xenon builds up in hours and peaks after shutdown (φ = 10¹³ cm⁻²s⁻¹)', fontsize=8.5)
+    x = np.linspace(1250, 1450, 50)
+    a2.plot(x, 0.1189 * x + 7.3, color=BLUE, lw=2, label='Viola systematics 0.1189 Z²/A^(1/3) + 7.3')
+    a2.fill_between(x, 0.1189 * x + 5.8, 0.1189 * x + 8.8, color=BLUE, alpha=0.15)
+    zc = 92**2 / 236**(1 / 3)
+    a2.errorbar([zc], [170.7], yerr=[0.4], fmt='o', color=RED, capsize=5, label='²³⁵U + n(thermal): 170.7 ± 0.4 MeV')
+    a2.axhline(249, color=GREY, ls='--'); a2.text(1260, 240, 'touching spheres Ba + Kr: 249 MeV', fontsize=8, color=GREY)
+    a2.set_xlabel('Z²/A^(1/3) of the fissioning nucleus'); a2.set_ylabel('fragment kinetic energy (MeV)')
+    a2.set_ylim(140, 260); a2.legend(fontsize=7.5, loc='lower right'); a2.set_title('fission energy is Coulomb energy', fontsize=10)
+    f.tight_layout()
+    save('BRE-1-xenon')
+
+# ===================================================================== CDF (הגלאי המתנגש בפרמילאב)
+@fig('CDF-1-top')
+def cdf_top():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    lab = ['LEP/SLC indirect\n(1994, from loops)', 'CDF 1995\n(discovery)', 'world average\n(2020s)']
+    v = [178, 176, 172.6]; e = [11, 12.8, 0.3]
+    a1.errorbar(range(3), v, yerr=e, fmt='o', color=BLUE, capsize=6, ms=6)
+    a1.axhspan(176 - 12.8, 176 + 12.8, color=GREEN, alpha=0.12)
+    a1.axhline(80.4 + 4.2, color=RED, ls='--'); a1.text(0.05, 88, 'm_W + m_b: below this t → Wb is closed', fontsize=8, color=RED)
+    a1.set_xticks(range(3)); a1.set_xticklabels(lab, fontsize=8); a1.set_ylabel('top-quark mass (GeV)'); a1.set_ylim(60, 200)
+    a1.set_title('the top was predicted from quantum loops before it was seen', fontsize=9)
+    th = np.linspace(-1, 1, 200)
+    B, L = 1.4, 0.97
+    for pT, col in [(5, RED), (20, ORANGE), (40, BLUE)]:
+        R = pT / (0.299792458 * B)
+        x = np.linspace(0, L, 100)
+        y = R - np.sqrt(R**2 - x**2)
+        a2.plot(x * 100, y * 1000, color=col, lw=2, label=f'p_T = {pT} GeV: sagitta {L**2/(8*R)*1e3:.1f} mm')
+    a2.set_xlabel('distance through the tracker (cm)'); a2.set_ylabel('deviation from the initial direction (mm)')
+    a2.legend(fontsize=8); a2.set_title('momentum from curvature in a 1.4 T solenoid', fontsize=9.5)
+    f.tight_layout()
+    save('CDF-1-top')
+
+# ===================================================================== DESY (דזי)
+@fig('DSY-1-mixing')
+def dsy_mixing():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    t = np.linspace(0, 8, 400); dm, tau = 0.5065, 1.519
+    a1.plot(t, np.exp(-t / tau) * np.cos(dm * t / 2)**2, color=BLUE, lw=2, label='still B⁰')
+    a1.plot(t, np.exp(-t / tau) * np.sin(dm * t / 2)**2, color=RED, lw=2, label='turned into B̄⁰')
+    a1.set_xlabel('proper time (ps)'); a1.set_ylabel('probability density × τ'); a1.legend(fontsize=8)
+    a1.set_title('B⁰ ↔ B̄⁰ oscillation, Δm_d = 0.507 ps⁻¹', fontsize=10)
+    x = np.linspace(0, 3, 300)
+    a2.plot(x, x**2 / (2 * (1 + x**2)), color=BLUE, lw=2, label='χ = x²/(2(1 + x²))')
+    a2.axhspan(0.12, 0.22, color=GREEN, alpha=0.2, label='ARGUS 1987: χ_d = 0.17 ± 0.05')
+    a2.plot([0.769], [0.186], 'o', color=RED, ms=7, label='today: x_d = Δm τ = 0.769')
+    a2.axhline(0.5, color=GREY, ls=':'); a2.text(2.0, 0.46, 'full mixing', fontsize=8, color=GREY)
+    a2.set_xlabel('x = Δm · τ'); a2.set_ylabel('time-integrated mixing probability χ'); a2.legend(fontsize=7.5, loc='lower right')
+    a2.set_title('ARGUS saw the mixing in 1987', fontsize=10)
+    f.tight_layout()
+    save('DSY-1-mixing')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

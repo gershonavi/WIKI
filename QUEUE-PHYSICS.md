@@ -447,11 +447,11 @@
 ### מוסדות, מאיצים וניסויים (18)
 
 - [x] American Institute of Physics
-- [ ] American Physical Society
-- [ ] Argonne National Laboratory
-- [ ] Atacama Large Millimeter Array
-- [ ] B Reactor
-- [ ] Collider Detector at Fermilab
+- [x] American Physical Society
+- [x] Argonne National Laboratory
+- [x] Atacama Large Millimeter Array
+- [x] B Reactor
+- [x] Collider Detector at Fermilab
 - [ ] DESY
 - [x] Homestake experiment
 - [ ] Hubble Legacy Field
