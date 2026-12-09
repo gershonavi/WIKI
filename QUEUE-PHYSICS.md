@@ -442,7 +442,7 @@
 - [x] Friedrich Wagner
 - [ ] William Wailes
 - [x] Carl Friedrich von Weizsäcker
-- [ ] Zhang Wenyu
+- [x] Zhang Wenyu
 
 ### מוסדות, מאיצים וניסויים (18)
 

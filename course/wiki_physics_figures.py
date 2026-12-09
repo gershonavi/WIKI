@@ -26714,6 +26714,46 @@ def zwy_orbit():
     f.tight_layout()
     save('ZWY-2-orbit')
 
+# ===================================================================== Edward Libbey (אדוארד ליבי)
+@fig('LIB-1-viscosity')
+def lib_viscosity():
+    f, ax = plt.subplots(figsize=(7.2, 4.6))
+    t = np.linspace(440, 1600, 400)
+    ax.plot(t, -2.5602 + 4852.2 / (t - 192.462), color=BLUE, lw=2, label='Fulcher (VFT) fit, NIST SRM 717a')
+    B, A = 10931.05, -4.9793
+    ax.plot(t, A + B / (t + 273.15), color=RED, ls='--', lw=1.8, label='Arrhenius through 880 and 1555 °C')
+    tc = [1555, 1466, 1388, 1318, 1256, 1201, 1151, 1106, 1065, 1028, 993, 961, 932, 905, 880]
+    lc = [1 + 0.25 * i for i in range(15)]
+    ax.plot(tc, lc, 'o', color=INK, ms=4, label='certified points (rotating cylinder)')
+    for T, err, L, name in [(719, 5, 6.6, 'softening'), (513, 6, 12.0, 'annealing'), (470, 9, 13.5, 'strain')]:
+        ax.errorbar([T], [L], xerr=[err], fmt='s', color=GREEN, capsize=4, ms=6)
+        ax.annotate(name, (T, L), textcoords='offset points', xytext=(8, 4), fontsize=8, color=GREEN)
+    ax.axhspan(3, 6.6, color=ORANGE, alpha=0.08); ax.text(1300, 4.9, 'working range', fontsize=8, color=ORANGE)
+    ax.set_xlabel('temperature (°C)'); ax.set_ylabel('log₁₀ viscosity (Pa·s)')
+    ax.set_ylim(0, 16); ax.legend(fontsize=7.5, loc='upper right')
+    ax.set_title('high-boron glass: Fulcher law vs Arrhenius', fontsize=10)
+    f.tight_layout()
+    save('LIB-1-viscosity')
+
+@fig('LIB-2-fibre')
+def lib_fibre():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    d = np.logspace(-6, -3, 200)
+    for R, col in [(1e-3, BLUE), (1e-2, GREEN)]:
+        a1.plot(d * 1e6, 72e9 * d / (2 * R) / 1e6, color=col, lw=2, label=f'bend radius {R*1e3:g} mm')
+    a1.axhspan(1000, 3000, color=GREEN, alpha=0.12); a1.text(1.3, 1500, 'fresh fibre strength', fontsize=8)
+    a1.axhline(50, color=RED, ls=':', lw=1.2); a1.text(100, 60, 'bulk window glass', fontsize=8, color=RED)
+    a1.set_xscale('log'); a1.set_yscale('log'); a1.set_xlabel('fibre diameter (μm)'); a1.set_ylabel('bending stress E·d/(2R) (MPa)')
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('why thin glass bends without breaking', fontsize=10)
+    dT = np.linspace(0, 250, 200)
+    for E, al, nu, col, lab in [(72e9, 9e-6, 0.22, RED, 'soda-lime'), (64e9, 3.3e-6, 0.20, BLUE, 'borosilicate')]:
+        a2.plot(dT, E * al * dT / (1 - nu) / 1e6, color=col, lw=2, label=lab)
+    a2.axhline(40, color=INK, ls='--', lw=1); a2.text(5, 45, 'typical working strength 40 MPa', fontsize=8)
+    a2.set_xlabel('sudden temperature change ΔT (K)'); a2.set_ylabel('surface stress (MPa)'); a2.set_ylim(0, 200)
+    a2.legend(fontsize=8); a2.set_title('thermal shock: σ = EαΔT/(1−ν)', fontsize=10)
+    f.tight_layout()
+    save('LIB-2-fibre')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
