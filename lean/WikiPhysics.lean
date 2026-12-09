@@ -353,6 +353,7 @@ import WikiPhysics.GeorgeStoney
 import WikiPhysics.LuJeuSham
 import WikiPhysics.FriedrichWagner
 import WikiPhysics.FusaMiyake
+import WikiPhysics.ToshikiTajima
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
