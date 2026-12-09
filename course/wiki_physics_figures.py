@@ -27310,6 +27310,55 @@ def tev_ring():
     f.tight_layout()
     save('TEV-1-ring')
 
+@fig('WYP-1-1905')
+def wyp_1905():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    nu = np.linspace(0, 1.6e15, 300)
+    h = 4.135667696e-15
+    for W, name, col in [(2.28, 'sodium, W = 2.28 eV', BLUE), (4.3, 'zinc, W ≈ 4.3 eV', RED)]:
+        K = h * nu - W
+        a1.plot(nu / 1e15, np.where(K > 0, K, np.nan), color=col, lw=2, label=name)
+        a1.plot(nu / 1e15, K, color=col, lw=0.8, ls=':')
+    a1.axhline(0, color=INK, lw=0.8)
+    a1.plot([299792458 / 400e-9 / 1e15], [h * 299792458 / 400e-9 - 2.28], 'o', color=BLUE)
+    a1.annotate('400 nm: 0.82 eV', (0.7495, 0.82), textcoords='offset points', xytext=(-90, 10), fontsize=8)
+    a1.set_ylim(-1, 3); a1.set_xlabel('light frequency (10¹⁵ Hz)'); a1.set_ylabel('maximum kinetic energy (eV)')
+    a1.set_title('photoelectric effect: K = hν − W, slope h for every metal', fontsize=9.5); a1.legend(fontsize=8)
+    rng = np.random.default_rng(1905)
+    D = 4.2858e-13; dt = 0.01; n = 6000
+    steps = rng.normal(0, np.sqrt(2 * D * dt), size=(n, 2)) * 1e6
+    xy = np.cumsum(steps, axis=0)
+    a2.plot(xy[:, 0], xy[:, 1], color=BLUE, lw=0.5, alpha=0.8)
+    a2.plot([0], [0], 'o', color=INK)
+    t = np.linspace(0, 2 * np.pi, 200); R = np.sqrt(4 * D * 60) * 1e6
+    a2.plot(R * np.cos(t), R * np.sin(t), color=RED, ls='--', label=f'rms after 60 s: {R:.1f} μm')
+    a2.set_aspect('equal'); a2.set_xlabel('x (μm)'); a2.set_ylabel('y (μm)'); a2.legend(fontsize=8, loc='upper right')
+    a2.set_title('Brownian motion of a 1 μm sphere in water, 60 s', fontsize=9.5)
+    f.tight_layout()
+    save('WYP-1-1905')
+
+@fig('OAC-1-room')
+def oac_room():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    V = 12000.0
+    t = np.linspace(0, 4, 400)
+    for A, col in [(500, RED), (1000, BLUE), (2000, GREEN)]:
+        T60 = 0.161 * V / A
+        a1.plot(t, -60 * t / T60, color=col, lw=2, label=f'A = {A} m² → T60 = {T60:.2f} s')
+    a1.axhline(-60, color=GREY, ls=':'); a1.set_ylim(-80, 2)
+    a1.set_xlabel('time after the source stops (s)'); a1.set_ylabel('sound level (dB, relative)')
+    a1.set_title('Sabine: T60 = 0.161 V / A, hall of 12,000 m³', fontsize=9.5); a1.legend(fontsize=8)
+    v = np.linspace(0, 100, 200); c = 343.0
+    a2.plot(v, 440 * c / (c - v), color=RED, lw=2, label='approaching')
+    a2.plot(v, 440 * c / (c + v), color=BLUE, lw=2, label='receding')
+    a2.axhline(440, color=GREY, ls=':')
+    a2.plot([30, 30], [440 * c / (c + 30), 440 * c / (c - 30)], 'o', color=INK)
+    a2.annotate('30 m/s: 482 and 405 Hz', (30, 440 * c / (c - 30)), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    a2.set_xlabel('source speed (m/s)'); a2.set_ylabel('heard frequency (Hz)')
+    a2.set_title('Doppler effect for a 440 Hz source, c = 343 m/s', fontsize=9.5); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('OAC-1-room')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

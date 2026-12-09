@@ -373,3 +373,9 @@
 - Discoveries: the Ω_b⁻ paragraph ends with "It is anticipated that new data from LHC experiments will clarify the situation in the near future." LHCb has since measured it (PDG average 6045.8 ± 0.8 MeV), confirming CDF; the sentence is outdated.
 - Discoveries: "1-in-550 chance" for 2.9σ: the one-sided p-value at 2.9σ is 1/536 (1/550 corresponds to 2.91σ). Rounding only.
 - Status: proposed, not yet edited.
+
+## 361. World Year of Physics 2005
+- Selected celebrations: the wikilink "[[JackLiebeck]]" is missing a space and is red; should be "[[Jack Liebeck]]".
+- History: mentions only the IUPAP resolution and UNESCO endorsement; the UN General Assembly declared 2005 the International Year of Physics (resolution A/RES/58/293, 10 June 2004), which is worth adding with a citation.
+- The article does not mention the "direct test of E=mc²" (Rainville et al., Nature 438, 1096, 2005), published as a World Year of Physics contribution.
+- Status: proposed, not yet edited.

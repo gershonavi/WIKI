@@ -463,7 +463,7 @@
 - [x] Russian Tsunami Warning System
 - [x] SLAC National Accelerator Laboratory
 - [x] Tevatron
-- [ ] World Year of Physics 2005
+- [x] World Year of Physics 2005
 
 ### רשימות, סקירות והיסטוריה (45)
 
