@@ -40,6 +40,8 @@ theorem linewidth_ratio : 130 * (9.80665 * 22.5 / 299792458 ^ 2) < 6.582119569e-
   have h1 := tower_shift.2
   have h2 : (3.2e-13 : ℝ) < 6.582119569e-16 / 1.41e-7 / 14412.5 := by
     rw [lt_div_iff₀ (by norm_num), lt_div_iff₀ (by norm_num)]; norm_num
+  generalize 9.80665 * 22.5 / (299792458:ℝ) ^ 2 = x at h1 ⊢
+  generalize 6.582119569e-16 / 1.41e-7 / (14412.5:ℝ) = y at h2 ⊢
   linarith
 
 /-- GPS: gravitational blueshift GM/c²(1/R − 1/r) minus the velocity term GM/(2rc²), per day, between 38 and 39 μs. -/
