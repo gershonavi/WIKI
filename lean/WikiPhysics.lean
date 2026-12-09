@@ -381,6 +381,7 @@ import WikiPhysics.RHIC
 import WikiPhysics.SLAC
 import WikiPhysics.Tevatron
 import WikiPhysics.WorldYearOfPhysics
+import WikiPhysics.OutlineOfAcoustics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
