@@ -379,3 +379,17 @@
 - History: mentions only the IUPAP resolution and UNESCO endorsement; the UN General Assembly declared 2005 the International Year of Physics (resolution A/RES/58/293, 10 June 2004), which is worth adding with a citation.
 - The article does not mention the "direct test of E=mc²" (Rainville et al., Nature 438, 1096, 2005), published as a World Year of Physics contribution.
 - Status: proposed, not yet edited.
+
+## 362. Outline of acoustics
+- "Influential acoustician": "Christian Andrews Doppler" should be "Christian Andreas Doppler" (and wikilinked); the heading should be plural; Lord Rayleigh and James Lighthill entries are inconsistent (one linked, one not).
+- Branches: "scientific study of the hearing and calls of animal calls" is garbled; should read "the hearing and calls of animals".
+- "Acoustics organizations" is an empty section (tagged since 2017) while the External links list five organizations; they could be moved there.
+- Status: proposed, not yet edited.
+
+## 363. List of American Physical Society prizes and awards
+- Will Allis Prize and George E. Duvall Award: "awarded biannually" (twice a year) should be "biennially" (every two years).
+- Mildred Dresselhaus Prize: "The first recipient of the price" → "prize".
+- Max Delbruck Prize: name should be "Delbrück"; "recognizes and encourage" → "encourages".
+- John Dawson Award: broken italic markup "researc''h".
+- Polymer Physics Prize: link text "[[The Polymer Physics Prize]]" includes "The".
+- Status: proposed, not yet edited.

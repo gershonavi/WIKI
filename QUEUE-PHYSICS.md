@@ -467,8 +467,8 @@
 
 ### רשימות, סקירות והיסטוריה (45)
 
-- [ ] Outline of acoustics
-- [ ] List of American Physical Society prizes and awards
+- [x] Outline of acoustics
+- [x] List of American Physical Society prizes and awards
 - [ ] History of classical mechanics
 - [ ] History of electromagnetic theory
 - [ ] History of entropy

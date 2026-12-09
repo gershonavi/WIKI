@@ -27359,6 +27359,51 @@ def oac_room():
     f.tight_layout()
     save('OAC-1-room')
 
+@fig('APZ-1-dg')
+def apz_dg():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    E = np.linspace(20, 120, 300)
+    lam = 1.22643 / np.sqrt(E)
+    a1.plot(E, lam, color=BLUE, lw=2, label='de Broglie: λ = h / √(2mE)')
+    a1.errorbar([54], [0.165], yerr=[0.003], fmt='s', color=RED, capsize=4, label='Davisson–Germer 1927: 0.165 nm')
+    a1.set_xlabel('electron energy (eV)'); a1.set_ylabel('wavelength (nm)')
+    a1.set_title('electron diffraction on nickel (d = 0.215 nm, φ = 50°)', fontsize=9.5); a1.legend(fontsize=8)
+    n = np.logspace(2, 14, 300)
+    fp = 8.98 * np.sqrt(n)
+    a2.loglog(n, fp, color=BLUE, lw=2)
+    for nn, name in [(1e6, 'ionosphere F layer'), (1e3, 'solar wind near Earth'), (1e14, 'tokamak core (10²⁰ m⁻³)')]:
+        a2.plot([nn], [8.98 * np.sqrt(nn)], 'o', color=RED)
+        a2.annotate(name, (nn, 8.98 * np.sqrt(nn)), textcoords='offset points', xytext=(6, -12) if nn < 1e12 else (-130, -4), fontsize=8)
+    a2.set_xlabel('electron density (cm⁻³)'); a2.set_ylabel('plasma frequency (kHz)')
+    a2.set_title('plasma frequency f_p = 8.98 kHz × √(n / cm⁻³)', fontsize=9.5)
+    f.tight_layout()
+    save('APZ-1-dg')
+
+@fig('HCM-1-moon')
+def hcm_moon():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    t = np.arange(0, 9)
+    d = t**2
+    a1.bar(t[1:] - 0.5, d[1:] - d[:-1], width=0.8, color=BLUE, alpha=0.8)
+    for i in range(1, 9):
+        a1.text(i - 0.5, d[i] - d[i - 1] + 0.3, str(d[i] - d[i - 1]), ha='center', fontsize=8)
+    a1.set_xlabel('time interval (equal units)'); a1.set_ylabel('distance covered in the interval')
+    a1.set_title('Galileo: distances in equal times go as 1 : 3 : 5 : 7 …', fontsize=9.5)
+    names = ['Kepler, Earth mass only', 'Kepler, Earth + Moon', '+ solar tide (1 + m²/4)']
+    T = [27.451786, 27.284499, 27.322665]
+    meas = 27.321661
+    y = np.arange(3)
+    a2.barh(y, [(x - meas) * 24 for x in T], color=[RED, ORANGE, GREEN], alpha=0.85)
+    for i, x in enumerate(T):
+        a2.text((x - meas) * 24 + (0.15 if x > meas else -0.15), i, f'{(x - meas) * 24:+.2f} h', va='center',
+                ha='left' if x > meas else 'right', fontsize=8)
+    a2.axvline(0, color=INK, lw=1)
+    a2.set_yticks(y); a2.set_yticklabels(names, fontsize=8); a2.set_xlim(-2.2, 3.9)
+    a2.set_xlabel('predicted − measured sidereal month (hours)')
+    a2.set_title('the Moon’s period from Newton’s gravity', fontsize=9.5)
+    f.tight_layout()
+    save('HCM-1-moon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
