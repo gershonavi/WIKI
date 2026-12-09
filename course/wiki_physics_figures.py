@@ -26809,6 +26809,30 @@ def pai_gwpower():
     f.tight_layout()
     save('PAI-2-gwpower')
 
+# ===================================================================== Lawrence Saint (לורנס סיינט)
+@fig('SAI-1-plasmon')
+def sai_plasmon():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.1))
+    E = np.linspace(1.6, 3.4, 500)
+    einf, wp, gam = 9.84, 9.03, 0.067
+    eps = einf - wp**2 / (E**2 + 1j * gam * E)
+    a1.plot(E, eps.real, color=BLUE, lw=2, label='Re ε of gold (Drude + ε∞ = 9.84)')
+    for n, col, lab in [(1.0, GREY, 'vacuum'), (1.333, GREEN, 'water'), (1.52, RED, 'glass')]:
+        a1.axhline(-2 * n**2, color=col, ls='--', lw=1.2)
+        a1.text(3.0, -2 * n**2 + 0.25, f'−2n²: {lab}', fontsize=8, color=col)
+    a1.set_ylim(-14, 2); a1.set_xlabel('photon energy (eV)'); a1.set_ylabel('Re ε')
+    a1.set_title('resonance where Re ε = −2 n²', fontsize=10); a1.legend(fontsize=8, loc='lower right')
+    lam = 1239.84 / E
+    for n, col, lab in [(1.333, GREEN, 'gold in water'), (1.52, RED, 'gold in glass')]:
+        em = n**2
+        a = E * n**3 * ((eps - em) / (eps + 2 * em)).imag
+        a2.plot(lam, a / a.max(), color=col, lw=2, label=lab)
+    a2.axvspan(520, 550, color=ORANGE, alpha=0.15); a2.text(522, 0.1, 'measured band,\nruby glass', fontsize=8, color=ORANGE)
+    a2.set_xlim(400, 750); a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('absorption (normalised)')
+    a2.set_title('green absorbed, red transmitted (model: real bands are broader)', fontsize=9); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('SAI-1-plasmon')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

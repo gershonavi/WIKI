@@ -427,7 +427,7 @@
 - [x] Edward Libbey
 - [x] Fusa Miyake
 - [x] Michael Joseph Owens
-- [ ] Salvatore Pais
+- [x] Salvatore Pais
 - [x] Ludwig Prandtl
 - [x] Alexandru Proca
 - [ ] Lawrence Saint
