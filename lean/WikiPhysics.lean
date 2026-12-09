@@ -363,6 +363,7 @@ import WikiPhysics.SalvatorePais
 import WikiPhysics.LawrenceSaint
 import WikiPhysics.SisirKumarSarkar
 import WikiPhysics.DonaldStookey
+import WikiPhysics.PetrVanicek
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

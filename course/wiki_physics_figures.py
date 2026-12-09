@@ -1329,7 +1329,7 @@ def opn_likelihood():
     a2.text(-30, 0.56, r'$\delta t$', color=RED, ha='center')
     a2.set_xlabel('leading edge (ns)')
     a2.set_yticks([])
-    a2.legend(fontsize=7.5, loc='upper left')
+    a2.legend(fontsize=7.5, loc='upper right')
     save('OPN-3-likelihood')
 
 
@@ -15861,7 +15861,7 @@ def ohm_barrier():
         a2.plot(w, b, 'o', color=BLUE); a2.annotate(m, (w, b), xytext=(4, 3), textcoords='offset points', fontsize=8)
     a2.axhline(1.12, color=RED, lw=0.8); a2.text(4.02, 1.15, 'band gap of Si', fontsize=7.5, color=RED)
     a2.set_xlabel('metal work function (eV)'); a2.set_ylabel('barrier height on n-Si (eV)')
-    a2.set_ylim(0, 1.9); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_ylim(0, 1.9); a2.legend(fontsize=7.5, loc='upper right')
     a2.set_title('Fermi-level pinning: measured barriers barely follow the metal', fontsize=8.5)
     f.tight_layout()
     save('OHM-2-barrier')
@@ -15889,7 +15889,7 @@ def ohm_rhoc():
     a2.plot(0, 2, 's', color=RED); a2.annotate(r'intercept $2R_c$ = 2 Ω', (0, 2), xytext=(14, 4), textcoords='data', fontsize=8, color=RED, arrowprops=dict(arrowstyle='->', color=RED))
     a2.plot(-2, 0, 's', color=GREEN); a2.annotate(r'$-2L_T$ = −2 µm', (-2, 0), xytext=(14, -4.5), textcoords='data', fontsize=8, color=GREEN, arrowprops=dict(arrowstyle='->', color=GREEN)); a2.set_ylim(-7, 47)
     a2.set_xlabel('gap between contacts L (µm)'); a2.set_ylabel('total resistance (Ω)')
-    a2.set_title(r'transmission-line method: $R_T=2R_c+R_{sh}L/W$', fontsize=8.5); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title(r'transmission-line method: $R_T=2R_c+R_{sh}L/W$', fontsize=8.5); a2.legend(fontsize=7.5, loc='upper right')
     f.tight_layout()
     save('OHM-3-rhoc')
 
@@ -16206,7 +16206,7 @@ def orb_kepler():
         a2.plot(-3 * k, 0, 'o', color=ORANGE); a2.text(-3 * k, -0.08, f'after {k} orbit' + ('s' if k > 1 else ''), fontsize=7.5, ha='center', va='top')
     a2.annotate('', (0.5, 0.0), (0, 0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); a2.text(0.1, 0.05, 'push forward', color=GREEN, fontsize=7.5)
     a2.set_xlabel(r'along-track position (units of $\Delta v\,T$, + = ahead)'); a2.set_ylabel(r'radial (units of $\Delta v\,T$, + = up)')
-    a2.set_ylim(-0.25, 0.8); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_ylim(-0.25, 0.8); a2.legend(fontsize=7.5, loc='upper right')
     a2.set_title('rendezvous paradox: speeding up makes you fall behind', fontsize=9)
     f.tight_layout()
     save('ORB-3-kepler')
@@ -18055,7 +18055,7 @@ def qfl_osc():
     a2.plot(x, np.exp(-x ** 2 / (2 * s ** 2)), color=BLUE, lw=2, label='ground-state |ψ|² of the H₂ stretch')
     a2.axvspan(-s, s, color=ORANGE, alpha=0.25, label='±x_rms = ±0.09 Å')
     a2.set_xlabel('change in bond length (Å); equilibrium 0.74 Å'); a2.set_yticks([])
-    a2.set_title('H₂ at 0 K: the bond still "jitters" by ~12%', fontsize=9); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('H₂ at 0 K: the bond still "jitters" by ~12%', fontsize=9); a2.legend(fontsize=7.5, loc='upper right')
     f.tight_layout()
     save('QFL-1-oscillator')
 
@@ -18307,7 +18307,7 @@ def qnl_polytope():
     a2.axvline(1 / 3, color=ORANGE, ls=':'); a2.text(0.335, 0.2, 'V = 1/3', fontsize=8)
     a2.axvline(1 / np.sqrt(2), color=RED, ls=':'); a2.text(0.71, 0.2, 'V = 1/√2', fontsize=8)
     a2.set_xlabel('visibility V of V|Φ⁺⟩⟨Φ⁺| + (1−V) I/4'); a2.set_ylabel('S'); a2.set_ylim(0, 3)
-    a2.set_title('entanglement ≠ nonlocality', fontsize=9); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('entanglement ≠ nonlocality', fontsize=9); a2.legend(fontsize=7.5, loc='upper right')
     f.tight_layout()
     save('QNL-1-polytope')
 
@@ -23943,7 +23943,7 @@ def vmq_energy():
     a2.annotate('Z = 27/16: −2.8477', (27 / 16, -(27 / 16) ** 2), (1.75, -2.6), fontsize=8, arrowprops=dict(arrowstyle='->'))
     a2.plot([2], [-2.75], 's', color=ORANGE); a2.annotate('Z = 2 (no screening): −2.75', (2, -2.75), (1.85, -2.45), fontsize=8, arrowprops=dict(arrowstyle='->'))
     a2.set_xlabel('effective nuclear charge Z'); a2.set_ylabel('energy (hartree)')
-    a2.set_title('helium: screening lowers the bound', fontsize=10); a2.legend(fontsize=7.5, loc='upper left'); a2.set_ylim(-3.0, -2.0)
+    a2.set_title('helium: screening lowers the bound', fontsize=10); a2.legend(fontsize=7.5, loc='upper right'); a2.set_ylim(-3.0, -2.0)
     f.tight_layout()
     save('VMQ-1-energy')
 
@@ -24935,7 +24935,7 @@ def kbi_currents():
     for d in (100, 300):
         a2.plot([d], [d * 1e-9 / 1.25663706212e-6 * circ / 1e6], 'o', color=INK)
     a2.set_xlabel('transverse magnetic perturbation ΔB (nT)'); a2.set_ylabel('total sheet current (MA)')
-    a2.set_title('Ampère: ΔB = μ₀K across a current sheet', fontsize=10); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('Ampère: ΔB = μ₀K across a current sheet', fontsize=10); a2.legend(fontsize=7.5, loc='upper right')
     f.tight_layout()
     save('KBI-1-currents')
 
@@ -26183,7 +26183,7 @@ def pho_sumrules():
     a2.errorbar([0], [0.235], yerr=[0.026], fmt='o', color=INK, capsize=6, ms=7, label='NMC 1994: 0.235 +/- 0.026')
     a2.axhline(1 / 3, color=RED, lw=2, ls='--', label=r'flavour-symmetric sea ($\bar u=\bar d$): 1/3')
     a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(0.15, 0.4); a2.set_ylabel('Gottfried sum')
-    a2.set_title('Gottfried sum: the proton sea has more anti-d than anti-u', fontsize=10); a2.legend(fontsize=7.5, loc='upper left'); a2.grid(alpha=0.3, axis='y')
+    a2.set_title('Gottfried sum: the proton sea has more anti-d than anti-u', fontsize=10); a2.legend(fontsize=7.5, loc='upper right'); a2.grid(alpha=0.3, axis='y')
     f_.tight_layout()
     save('PHO-1-sumrules')
 
@@ -26268,7 +26268,7 @@ def lpr_prandtl():
     a2.axhline(1.0, color=ORANGE, lw=1.5, ls=':', label='Reynolds analogy: Pr = 1')
     a2.axhline(5 / 3, color=RED, lw=1.5, ls='--', label='naive mean-free-path theory: Pr = cp/cv = 5/3')
     a2.set_xlim(-1, 1); a2.set_xticks([]); a2.set_ylim(0.5, 2.15); a2.set_ylabel('Prandtl number')
-    a2.set_title('Prandtl number of a monatomic gas', fontsize=10); a2.legend(fontsize=7.5, loc='upper left'); a2.grid(alpha=0.3, axis='y')
+    a2.set_title('Prandtl number of a monatomic gas', fontsize=10); a2.legend(fontsize=7.5, loc='upper right'); a2.grid(alpha=0.3, axis='y')
     fig_.tight_layout()
     save('LPR-2-prandtl')
 
@@ -26477,7 +26477,7 @@ def fwa_threshold():
     a1.plot([0.45], [0.75 * 1.902], 'o', color=INK, ms=7, label='AUG tungsten wall: about 25% below scaling (Ryter et al.)')
     a1.legend(fontsize=7.5, loc='upper left')
     a2.plot([0.5, 1.0], [52.3, 85.9], 's', color=INK, label='52 MW and 86 MW (Martin et al. Table 1)')
-    a2.legend(fontsize=7.5, loc='upper left')
+    a2.legend(fontsize=7.5, loc='upper right')
     f_.tight_layout()
     save('FWA-2-threshold')
 
@@ -26884,6 +26884,53 @@ def stk_glassceramic():
     a2.legend(fontsize=7.5, loc='lower left'); a2.set_title('rule of mixtures (illustrative: glass +3.0, crystal −0.6)', fontsize=9)
     f.tight_layout()
     save('STK-1-glassceramic')
+
+# ===================================================================== Petr Vaníček (פטר ואניצ'ק)
+@fig('VAN-1-lssa')
+def van_lssa():
+    rng = np.random.default_rng(7)
+    t = np.sort(rng.uniform(0, 6 * 365.25, 260))
+    t = t[(t < 700) | (t > 1100)]            # a long gap
+    y = 0.15 * np.cos(2 * np.pi * t / 433.1) + 0.09 * np.cos(2 * np.pi * t / 365.25 + 1.0) + 0.03 * rng.standard_normal(t.size)
+    f = np.linspace(1 / 1000, 1 / 220, 1500)
+    P_ls = []; P_ft = []
+    for fr in f:
+        A = np.column_stack([np.cos(2 * np.pi * fr * t), np.sin(2 * np.pi * fr * t)])
+        c, *_ = np.linalg.lstsq(A, y, rcond=None)
+        P_ls.append((A @ c) @ y / (y @ y))
+        z = np.sum(y * np.exp(-2j * np.pi * fr * t))
+        P_ft.append(abs(z)**2)
+    P_ft = np.array(P_ft); P_ft = P_ft / P_ft.max() * max(P_ls)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 3.9))
+    a1.plot(t / 365.25 + 1900, y, '.', color=INK, ms=3)
+    a1.set_xlabel('year'); a1.set_ylabel('pole position x (arcsec, synthetic)'); a1.set_title('unequally spaced data with a gap', fontsize=10)
+    a2.plot(1 / f, P_ls, color=BLUE, lw=1.8, label='least-squares spectrum (Vaníček)')
+    for p, lab in [(433.1, 'Chandler 433 d'), (365.25, 'annual')]:
+        a2.axvline(p, color=RED, lw=0.8, ls=':'); a2.text(p + 4, max(P_ls) * (0.98 if p > 400 else 0.75), lab, fontsize=8, color=RED)
+    a2.axvline(303.6, color=GREEN, lw=1, ls='--'); a2.text(240, max(P_ls) * 0.4, 'Euler\n(rigid)\n304 d', fontsize=8, color=GREEN)
+    a2.set_xlabel('period (days)'); a2.set_ylabel('fraction of variance explained'); a2.legend(fontsize=7.5, loc='upper right')
+    a2.set_title('spectrum', fontsize=10)
+    fig.tight_layout()
+    save('VAN-1-lssa')
+
+@fig('VAN-2-clairaut')
+def van_clairaut():
+    a, GM, w, J2 = 6378136.6, 3.986004418e14, 7.292115e-5, 1.0826359e-3
+    fm = 1 / 298.25642; b = a * (1 - fm); m = w**2 * a**2 * b / GM
+    f1 = 1.5 * J2 + m / 2
+    f2 = f1 + 9 / 8 * J2**2 + 15 / 28 * J2 * m + 3 / 56 * m**2
+    fig, ax = plt.subplots(figsize=(6.8, 3.8))
+    vals = [1.5 * J2, f1, f2]
+    labs = ['(3/2) J₂ only', '+ m/2 (Clairaut, 1st order)', '+ 2nd-order terms']
+    d = [abs(v - fm) for v in vals]
+    ax.bar(range(3), d, color=[GREY, ORANGE, BLUE])
+    for i, v in enumerate(vals):
+        ax.text(i, d[i] * 1.4, f'1/f = {1/v:.3f}', ha='center', fontsize=8)
+    ax.axhline(3e-8, color=RED, ls='--', lw=1.2); ax.text(1.55, 4e-8, 'theory bar 3×10⁻⁸ (third order)', fontsize=8, color=RED)
+    ax.set_xticks(range(3)); ax.set_xticklabels(labs, fontsize=8); ax.set_yscale('log'); ax.set_ylim(1e-9, 1e-2)
+    ax.set_ylabel('|f_predicted − f_measured|'); ax.set_title('Earth\'s flattening from J₂ and spin: measured 1/f = 298.25642', fontsize=9.5)
+    fig.tight_layout()
+    save('VAN-2-clairaut')
 
 
 if __name__ == '__main__':
