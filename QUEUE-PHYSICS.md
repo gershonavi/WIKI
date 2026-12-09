@@ -446,7 +446,7 @@
 
 ### מוסדות, מאיצים וניסויים (18)
 
-- [ ] American Institute of Physics
+- [x] American Institute of Physics
 - [ ] American Physical Society
 - [ ] Argonne National Laboratory
 - [ ] Atacama Large Millimeter Array

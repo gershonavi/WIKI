@@ -21897,7 +21897,7 @@ def sfp_spr():
     for ed, col, lab in [(1.0, GREY, 'air (ε_d = 1)'), (1.777, BLUE, 'water (ε_d = 1.78)'), (2.25, GREEN, 'glass (ε_d = 2.25)')]:
         sig = E * np.sqrt(ed) ** 3 * np.imag((epsm - ed) / (epsm + 2 * ed))
         a2.plot(1239.84 / E, sig / sig.max(), color=col, lw=2, label=lab)
-    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('absorption (normalised)')
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('absorption (normalised)'); a2.set_ylim(-0.6, 1.25)
     a2.set_xlim(380, 750); a2.legend(fontsize=8)
     a2.set_title('small gold sphere: resonance at ε_m = −2ε_d', fontsize=10)
     f.tight_layout()
@@ -26828,7 +26828,7 @@ def sai_plasmon():
         a = E * n**3 * ((eps - em) / (eps + 2 * em)).imag
         a2.plot(lam, a / a.max(), color=col, lw=2, label=lab)
     a2.axvspan(520, 550, color=ORANGE, alpha=0.15); a2.text(522, 0.1, 'measured band,\nruby glass', fontsize=8, color=ORANGE)
-    a2.set_xlim(400, 750); a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('absorption (normalised)')
+    a2.set_xlim(400, 750); a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('absorption (normalised)'); a2.set_ylim(-0.6, 1.25)
     a2.set_title('green absorbed, red transmitted (model: real bands are broader)', fontsize=9); a2.legend(fontsize=8)
     f.tight_layout()
     save('SAI-1-plasmon')
@@ -26979,6 +26979,29 @@ def aip_sound():
     a2.set_title('Airy pattern and the Rayleigh criterion', fontsize=10)
     f.tight_layout()
     save('AIP-1-sound')
+
+# ===================================================================== American Physical Society (האגודה האמריקאית לפיזיקה)
+@fig('APS-1-redshift')
+def aps_redshift():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    lab = ['Pound–Rebka 1960', 'Pound–Snider 1965']
+    val = [1.05, 0.9990]; err = [0.10, 0.0076]
+    a1.errorbar([0, 1], val, yerr=err, fmt='o', color=BLUE, capsize=6, ms=6)
+    a1.axhline(1, color=GREEN, lw=1.5, label='general relativity: Δν/ν = gh/c²')
+    a1.axhline(0, color=RED, lw=1.5, ls='--', label='no gravitational shift')
+    a1.set_xticks([0, 1]); a1.set_xticklabels(lab); a1.set_xlim(-0.6, 1.6); a1.set_ylim(-0.2, 1.3)
+    a1.set_ylabel('measured shift / predicted shift'); a1.legend(fontsize=8, loc='center right')
+    a1.set_title('22.5 m tower at Harvard, ⁵⁷Fe 14.4 keV γ rays', fontsize=9.5)
+    G = 3.24e-13; s = 2.455e-15
+    x = np.linspace(-3, 3, 600) * G
+    L = lambda x0: 1 / (1 + ((x - x0) / (G / 2))**2)
+    a2.plot(x / G, L(0), color=BLUE, lw=2, label='emitted line (width Γ/E = 3.2×10⁻¹³)')
+    a2.plot(x / G, (L(s) - L(0)) * 50, color=RED, lw=1.5, label='change when shifted by gh/c², ×50')
+    a2.axhline(0, color=GREY, lw=0.6)
+    a2.set_xlabel('relative energy (units of the line width)'); a2.set_ylabel('absorption (normalised)'); a2.set_ylim(-0.6, 1.25)
+    a2.legend(fontsize=7.5, loc='upper right'); a2.set_title('the shift is 1/130 of the Mössbauer line width', fontsize=9.5)
+    f.tight_layout()
+    save('APS-1-redshift')
 
 
 if __name__ == '__main__':

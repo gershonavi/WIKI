@@ -366,6 +366,7 @@ import WikiPhysics.DonaldStookey
 import WikiPhysics.PetrVanicek
 import WikiPhysics.WilliamWailes
 import WikiPhysics.AmericanInstituteOfPhysics
+import WikiPhysics.AmericanPhysicalSociety
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
