@@ -426,7 +426,7 @@
 - [x] Horace Lamb
 - [x] Edward Libbey
 - [x] Fusa Miyake
-- [ ] Michael Joseph Owens
+- [x] Michael Joseph Owens
 - [ ] Salvatore Pais
 - [x] Ludwig Prandtl
 - [x] Alexandru Proca

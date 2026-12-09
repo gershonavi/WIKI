@@ -26754,6 +26754,61 @@ def lib_fibre():
     f.tight_layout()
     save('LIB-2-fibre')
 
+# ===================================================================== Michael Joseph Owens (מייקל ג'וזף אוונס)
+@fig('OWN-1-suction')
+def own_suction():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    r = np.linspace(0.5, 2.5, 200) * 1e-2
+    for eta, col in [(1e2, GREEN), (1e3, BLUE), (1e4, RED)]:
+        Q = np.pi * r**4 * 1e5 / (8 * eta * 0.03)
+        a1.plot(r * 100, 80e-6 / Q, color=col, lw=2, label='η = 10' + {2: '²', 3: '³', 4: '⁴'}[int(round(np.log10(eta)))] + ' Pa·s')
+    a1.axhline(2.5, color=INK, ls='--', lw=1); a1.text(0.55, 2.9, 'one arm cycle at 240 bottles/min (10 arms)', fontsize=7.5)
+    a1.set_yscale('log'); a1.set_ylim(0.01, 1000)
+    a1.set_xlabel('orifice radius (cm)'); a1.set_ylabel('time to suck in 80 cm³ of glass (s)')
+    a1.legend(fontsize=8); a1.set_title('suction gathering: Poiseuille flow, Q ∝ r⁴', fontsize=10)
+    t = np.linspace(440, 620, 300)
+    logeta = -3.012 + 5495.3 / (t - 148.1)
+    a2.plot(t, 10**logeta / 3e10, color=BLUE, lw=2, label='Maxwell time η/G (SRM 717a, G = 30 GPa)')
+    for T, err, name, col in [(513, 6, 'annealing point', GREEN), (470, 9, 'strain point', RED)]:
+        a2.axvspan(T - err, T + err, color=col, alpha=0.15); a2.text(T + err + 2, 3e5 if col == RED else 2e2, name, fontsize=8, color=col)
+    a2.set_yscale('log'); a2.set_xlabel('temperature (°C)'); a2.set_ylabel('stress relaxation time (s)')
+    a2.axhline(60, color=GREY, ls=':', lw=1); a2.text(560, 80, '1 minute', fontsize=7.5, color=GREY)
+    a2.axhline(3600, color=GREY, ls=':', lw=1); a2.text(560, 4800, '1 hour', fontsize=7.5, color=GREY)
+    a2.legend(fontsize=7.5, loc='upper right'); a2.set_title('annealing: how long stresses take to relax', fontsize=10)
+    f.tight_layout()
+    save('OWN-1-suction')
+
+# ===================================================================== Salvatore Pais (סלבטורה פאיס)
+@fig('PAI-1-bubble')
+def pai_bubble():
+    f, ax = plt.subplots(figsize=(6.8, 4.3))
+    g = np.logspace(-4, 0, 200)
+    for dn, col in [(0.5e-3, GREEN), (1e-3, BLUE), (2e-3, RED)]:
+        d = (6 * dn * 0.072 / (1000 * 9.81 * g))**(1 / 3) * 1e3
+        ax.plot(g, d, color=col, lw=2, label=f'nozzle {dn*1e3:g} mm')
+    ax.axvspan(1e-3, 1e-2, color=ORANGE, alpha=0.12); ax.text(1.2e-3, 3, 'parabolic flight\n(10⁻³ – 10⁻² g)', fontsize=8, color=ORANGE)
+    ax.plot([1], [3.53], 'o', color=INK); ax.annotate('3.5 mm on Earth', (1, 3.53), textcoords='offset points', xytext=(-80, -18), fontsize=8)
+    ax.set_xscale('log'); ax.set_yscale('log'); ax.set_xlabel('gravity level (units of g)'); ax.set_ylabel('bubble diameter at detachment (mm)')
+    ax.set_title('Tate balance: buoyancy = surface tension;  without gravity, a liquid flow must pull the bubble off', fontsize=8.5)
+    ax.legend(fontsize=8)
+    f.tight_layout()
+    save('PAI-1-bubble')
+
+@fig('PAI-2-gwpower')
+def pai_gwpower():
+    f, ax = plt.subplots(figsize=(7.2, 3.8))
+    names = ['500 t steel beam, 20 m,\nspun at 30 rad/s', 'Hulse–Taylor pulsar', 'Double Pulsar', 'Sun (light, for scale)', 'GW150914 at peak']
+    P = [3.6e-29, 7.35e24, 2.36e25, 3.83e26, 3.6e49]
+    cols = [RED, BLUE, BLUE, GREY, GREEN]
+    ax.barh(range(5), np.log10(P) + 30, left=-30, color=cols, alpha=0.8)
+    for i, p in enumerate(P):
+        ax.text(np.log10(p) + 0.8, i, f'{p:.2g} W', va='center', fontsize=8)
+    ax.set_yticks(range(5)); ax.set_yticklabels(names, fontsize=8); ax.set_xlim(-30, 58)
+    ax.set_xlabel('log₁₀ of power radiated (W)')
+    ax.set_title('quadrupole formula P = (32/5)(G/c⁵) I² ω⁶: a laboratory source is hopeless', fontsize=9)
+    f.tight_layout()
+    save('PAI-2-gwpower')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
