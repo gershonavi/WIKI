@@ -27260,6 +27260,28 @@ def rhi_qgp():
     f.tight_layout()
     save('RHI-1-qgp')
 
+# ===================================================================== SLAC (המעבדה הלאומית למאיצים SLAC)
+@fig('SLA-1-tau')
+def sla_tau():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    m = np.logspace(1.8, 3.5, 100)
+    tmu, mmu = 2.1969811e-6, 105.6583755
+    a1.loglog(m, tmu * (mmu / m)**5, color=GREY, ls='--', label='τ_μ (m_μ/m)⁵  (only e ν ν̄ decays)')
+    a1.loglog(m, tmu * (mmu / m)**5 * 0.1782, color=BLUE, lw=2, label='× B(τ → e ν ν̄) = 0.1782')
+    a1.plot([mmu], [tmu], 'o', color=INK); a1.annotate('muon', (mmu, tmu), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    a1.plot([1776.86], [290.3e-15], 's', color=RED, ms=7); a1.annotate('tau: 290.3 fs', (1776.86, 290.3e-15), textcoords='offset points', xytext=(-70, -14), fontsize=8)
+    a1.set_xlabel('lepton mass (MeV)'); a1.set_ylabel('lifetime (s)'); a1.legend(fontsize=7.5)
+    a1.set_title('lepton universality: one Fermi constant for μ and τ', fontsize=9.5)
+    E = np.linspace(2, 16, 200)
+    gam = E * 1e3 / 0.51099895
+    for K, col in [(3.5, BLUE), (1.0, GREEN)]:
+        a2.semilogy(E, 0.03 / (2 * gam**2) * (1 + K**2 / 2) * 1e9, color=col, lw=2, label=f'λ_u = 3 cm, K = {K}')
+    a2.axhspan(0.13, 6.2, color=ORANGE, alpha=0.12); a2.text(2.3, 0.18, 'LCLS range 0.13–6.2 nm', fontsize=8, color=ORANGE)
+    a2.set_xlabel('electron energy (GeV)'); a2.set_ylabel('X-ray wavelength (nm)'); a2.legend(fontsize=8)
+    a2.set_title('LCLS: λ = λ_u(1 + K²/2)/(2γ²)', fontsize=10)
+    f.tight_layout()
+    save('SLA-1-tau')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

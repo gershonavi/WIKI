@@ -459,7 +459,7 @@
 - [x] International Heliophysical Year
 - [x] National High Magnetic Field Laboratory
 - [x] Pacific Tsunami Warning Center
-- [ ] Relativistic Heavy Ion Collider
+- [x] Relativistic Heavy Ion Collider
 - [x] Russian Tsunami Warning System
 - [ ] SLAC National Accelerator Laboratory
 - [ ] Tevatron

@@ -378,6 +378,7 @@ import WikiPhysics.NationalHighMagneticFieldLaboratory
 import WikiPhysics.PacificTsunamiWarningCenter
 import WikiPhysics.RussianTsunamiWarningSystem
 import WikiPhysics.RHIC
+import WikiPhysics.SLAC
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
