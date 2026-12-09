@@ -26833,6 +26833,34 @@ def sai_plasmon():
     f.tight_layout()
     save('SAI-1-plasmon')
 
+# ===================================================================== Sisir Kumar Sarkar (שישיר קומאר סרקאר)
+@fig('SKS-1-lines')
+def sks_lines():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0), gridspec_kw={'width_ratios': [1.6, 1]})
+    nu = np.linspace(920, 955, 1500)
+    for c, w, amp, col, lab in [(948.10, 1.2, 1.0, BLUE, '³²SF₆ (95%)'), (939.01, 1.2, 0.0076 / 0.95 * 12, GREEN, '³³SF₆ (×12)'), (930.5, 1.2, 0.042 / 0.95 * 12, RED, '³⁴SF₆ (×12)')]:
+        a1.plot(nu, amp * np.exp(-((nu - c) / w)**2), color=col, lw=2, label=lab)
+    nu0, Bu, Bl = 960.959, 0.387141, 0.390188
+    for J in range(12, 36, 2):
+        x = nu0 - (Bu + Bl) * J + (Bu - Bl) * J**2
+        if x < 920: continue
+        a1.axvline(x, color=ORANGE if J != 16 else INK, lw=0.8 if J != 16 else 1.6, ls='-' if J == 16 else ':')
+        a1.text(x, 1.05, f'P({J})', fontsize=6.5, rotation=90, ha='center', va='bottom', color=INK if J == 16 else ORANGE)
+    a1.set_ylim(0, 1.3); a1.set_xlabel('wavenumber (cm⁻¹)'); a1.set_ylabel('ν₃ absorption (schematic)')
+    a1.legend(fontsize=8, loc='upper left'); a1.set_title('CO₂ laser lines (10.4 μm band) against the SF₆ isotopologues', fontsize=9)
+    mF, ms = 18.998403, {32: 31.972071, 33: 32.971459, 34: 33.967867}
+    g = lambda m: 1 / mF + 2 / m
+    A = [33, 34]
+    model = [948.10 * (1 - np.sqrt(g(ms[a]) / g(ms[32]))) for a in A]
+    meas = [948.10 - 939.01, 17.0]
+    x = np.arange(2)
+    a2.bar(x - 0.18, model, 0.36, color=GREY, label='stretch-only model')
+    a2.bar(x + 0.18, meas, 0.36, color=BLUE, label='measured (³⁴S ≈ 17 from liquid-N₂ spectra)')
+    a2.set_xticks(x); a2.set_xticklabels(['³³S', '³⁴S']); a2.set_ylabel('isotope shift of ν₃ (cm⁻¹)')
+    a2.legend(fontsize=7); a2.set_title('the simple model falls short by 10–15%', fontsize=9)
+    f.tight_layout()
+    save('SKS-1-lines')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

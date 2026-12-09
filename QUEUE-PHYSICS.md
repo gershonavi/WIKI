@@ -430,7 +430,7 @@
 - [x] Salvatore Pais
 - [x] Ludwig Prandtl
 - [x] Alexandru Proca
-- [ ] Lawrence Saint
+- [x] Lawrence Saint
 - [x] Mayly Sánchez
 - [ ] Sisir Kumar Sarkar
 - [x] Roy Schwitters
