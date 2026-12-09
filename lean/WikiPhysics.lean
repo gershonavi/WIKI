@@ -364,6 +364,7 @@ import WikiPhysics.LawrenceSaint
 import WikiPhysics.SisirKumarSarkar
 import WikiPhysics.DonaldStookey
 import WikiPhysics.PetrVanicek
+import WikiPhysics.WilliamWailes
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

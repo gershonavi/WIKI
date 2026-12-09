@@ -20,9 +20,9 @@ axiom finv : ℝ
 axiom finv_measured : (pm 298.25642 0.00001).mem finv
 
 def J2 : ℝ := 1.0826359e-3
-def mRot : ℝ := 7.292115e-5 ^ 2 * 6378136.6 ^ 2 * (6378136.6 * (1 - 1 / 298.25642)) / 3.986004418e14
-def f1 : ℝ := 3 / 2 * J2 + mRot / 2
-def f2 : ℝ := f1 + 9 / 8 * J2 ^ 2 + 15 / 28 * J2 * mRot + 3 / 56 * mRot ^ 2
+noncomputable def mRot : ℝ := 7.292115e-5 ^ 2 * 6378136.6 ^ 2 * (6378136.6 * (1 - 1 / 298.25642)) / 3.986004418e14
+noncomputable def f1 : ℝ := 3 / 2 * J2 + mRot / 2
+noncomputable def f2 : ℝ := f1 + 9 / 8 * J2 ^ 2 + 15 / 28 * J2 * mRot + 3 / 56 * mRot ^ 2
 
 theorem m_value : 0.0034497 < mRot ∧ mRot < 0.0034498 := by
   unfold mRot; constructor <;> norm_num
