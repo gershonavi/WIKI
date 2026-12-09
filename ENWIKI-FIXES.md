@@ -361,3 +361,7 @@
 - [ ] 356. National High Magnetic Field Laboratory — (א) הערך מסווג ב-Category:United States Department of Energy national laboratories, אבל לפי הערך עצמו המעבדה ממומנת בידי NSF ומדינת פלורידה (ומופעלת בידי FSU); אין זו מעבדה לאומית של משרד האנרגיה. גם Category:Particle physics facilities אינה מתאימה. (ב) "hosts an annual open house with about 10,000 attendees" לעומת הציטוט באותו פרק, "about 5,000 people show up".
 - [ ] 357. Pacific Tsunami Warning Center — "The facility became operational in 1948", אבל הערך מסווג ב-Category:1949 establishments in Hawaii. צריך לאחד (מקורות NOAA נותנים 1949).
 - [ ] 358. Relativistic Heavy Ion Collider — (א) בפרק Particle ratios: "very close to the expected QCD phase transition value of approximately 170 MeV obtained by lattice QCD": חישובי הסריג העדכניים נותנים T_c = 156.5 ± 1.5 MeV (HotQCD, 2019), ולא 170. (ב) בפתיח "100 GeV for gold ions and 250 GeV for protons", ובתיבת המידע "255 GeV per beam (p)".
+
+## 359. SLAC National Accelerator Laboratory
+- Lead/history: implies the 3.2 km SLAC linac stopped being the world's longest linear accelerator only when European XFEL opened (2017). The EuXFEL linac is about 1.7 km (facility 3.4 km incl. undulators/tunnels), so the statement should be sourced or reworded ("longest linac until …" needs a citation).
+- Status: proposed, not yet edited.
