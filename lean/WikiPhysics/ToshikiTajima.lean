@@ -43,7 +43,9 @@ theorem linear_scaling_excluded : ¬ (pm 133e9 2e9).mem (238e9 * 2.190 / 6.994) 
 theorem wave_breaking (ω : ℝ) (h1 : 5.6414e13 < ω) (h2 : ω < 5.6415e13) :
     96.1e9 < 9.1093837139e-31 * 299792458 * ω / 1.602176634e-19 ∧
     9.1093837139e-31 * 299792458 * ω / 1.602176634e-19 < (96.2e9 : ℝ) := by
-  constructor <;> nlinarith
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
 
 /-- Tajima–Dawson: γ ≈ 2 n_c/n with n_c = 1741.96 × 10¹⁸ and n = 10¹⁸: 3483.9 × 0.511 MeV ≈ 1.78 GeV. -/
 theorem tajima_dawson : (1.780 : ℝ) < 2 * 1741.96 * 0.51099895 / 1000 ∧ (2 * 1741.96 * 0.51099895 / 1000 : ℝ) < 1.781 := by
