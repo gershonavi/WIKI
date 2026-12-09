@@ -457,7 +457,7 @@
 - [x] Hubble Legacy Field
 - [x] Institut Laue–Langevin
 - [x] International Heliophysical Year
-- [ ] National High Magnetic Field Laboratory
+- [x] National High Magnetic Field Laboratory
 - [ ] Pacific Tsunami Warning Center
 - [ ] Relativistic Heavy Ion Collider
 - [ ] Russian Tsunami Warning System

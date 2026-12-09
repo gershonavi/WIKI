@@ -27220,6 +27220,22 @@ def ptw_tsunami():
     f.tight_layout()
     save('PTW-1-tsunami')
 
+# ===================================================================== Russian Tsunami Warning System (מערכת ההתרעה מפני צונאמי של רוסיה)
+@fig('RTW-1-budget')
+def rtw_budget():
+    f, ax = plt.subplots(figsize=(7.0, 4.2))
+    x = np.linspace(10, 400, 200)  # km
+    ax.plot(x, x / 7.0 / 60, color=RED, lw=2, label='P wave reaches the coast (7 km/s)')
+    ax.plot(x, x / 3.5 / 60, color=ORANGE, lw=1.5, ls='--', label='S / surface waves (3.5 km/s)')
+    for h, col in [(200, GREEN), (2000, BLUE), (5000, INK)]:
+        ax.plot(x, x * 1e3 / np.sqrt(9.81 * h) / 60, color=col, lw=2, label=f'tsunami over {h} m of water')
+    ax.axhspan(0, 3, color=GREY, alpha=0.15); ax.text(15, 1.2, 'first ~3 min: locating and sizing the quake', fontsize=8)
+    ax.set_xlabel('distance from source to coast (km)'); ax.set_ylabel('arrival time (minutes)')
+    ax.set_ylim(0, 60); ax.legend(fontsize=7.5, loc='upper left')
+    ax.set_title('local tsunami warning: the time budget on the Kuril–Kamchatka coast', fontsize=9.5)
+    f.tight_layout()
+    save('RTW-1-budget')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
