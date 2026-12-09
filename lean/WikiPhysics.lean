@@ -355,6 +355,7 @@ import WikiPhysics.FriedrichWagner
 import WikiPhysics.FusaMiyake
 import WikiPhysics.ToshikiTajima
 import WikiPhysics.MaylySanchez
+import WikiPhysics.RoySchwitters
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

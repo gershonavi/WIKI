@@ -431,7 +431,7 @@
 - [x] Ludwig Prandtl
 - [x] Alexandru Proca
 - [ ] Lawrence Saint
-- [ ] Mayly Sánchez
+- [x] Mayly Sánchez
 - [ ] Sisir Kumar Sarkar
 - [ ] Roy Schwitters
 - [x] Lu Jeu Sham

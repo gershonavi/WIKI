@@ -26623,6 +26623,48 @@ def msa_disappearance():
     f.tight_layout()
     save('MSA-1-disappearance')
 
+# ===================================================================== Roy Schwitters (רוי שוויטרס)
+@fig('RSC-1-spin')
+def rsc_spin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    c = np.linspace(-1, 1, 300)
+    a1.plot(c, (1 + c**2) * 3 / 8, color=BLUE, lw=2, label='spin 1/2 quarks: 1 + cos²θ')
+    a1.plot(c, (1 - c**2) * 3 / 4, color=RED, lw=2, label='spin 0: sin²θ')
+    a1.plot(c, np.full_like(c, 0.5), color=GREY, ls='--', lw=1.5, label='isotropic')
+    al = 0.78
+    a1.plot(c, (1 + al * c**2) / (2 + 2 * al / 3), color=GREEN, lw=2, ls='-.', label='SPEAR 1975 jet axis: α = 0.78')
+    a1.set_xlabel('cos θ (jet axis vs beam)'); a1.set_ylabel('normalised rate')
+    a1.legend(fontsize=7, loc='upper center', ncol=2); a1.set_ylim(0, 1.15)
+    a1.set_title('polar-angle distribution of the jet axis', fontsize=10)
+    labels = ['spin 0', 'isotropic', 'SPEAR 1975', 'spin 1/2']
+    a2.errorbar([2], [0.78], yerr=[[0.24], [0.24]], fmt='o', color=GREEN, capsize=6, label='2σ bar')
+    a2.errorbar([2], [0.78], yerr=[[0.12], [0.12]], fmt='o', color=INK, capsize=4, lw=2, label='1σ bar')
+    a2.plot([0, 1, 3], [-1, 0, 1], 's', color=RED, ms=8, label='models')
+    a2.axhspan(0.54, 1.02, color=GREEN, alpha=0.1)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=8); a2.set_ylabel('α in 1 + α cos²θ')
+    a2.set_ylim(-1.2, 1.3); a2.legend(fontsize=7, loc='lower right')
+    a2.set_title('only spin 1/2 fits', fontsize=10)
+    f.tight_layout()
+    save('RSC-1-spin')
+
+@fig('RSC-2-rigidity')
+def rsc_rigidity():
+    f, ax = plt.subplots(figsize=(6.8, 4.4))
+    E = np.logspace(-0.5, 1.6, 200)
+    for B, col in [(4.2, ORANGE), (8.33, BLUE), (6.79, RED), (16, GREEN)]:
+        ax.plot(E, 2 * np.pi * E * 1000 / (0.2998 * B) / 1000, color=col, lw=1.8, label=f'B = {B} T')
+    pts = [('Tevatron', 0.98, 4.2, 6.28), ('LHC', 7, 8.33, 26.7), ('SSC (planned)', 20, 6.79, 87.1), ('FCC-hh (proposed)', 50, 16, 90.7)]
+    for name, e, B, Cr in pts:
+        ax.plot(e, 2 * np.pi * e * 1000 / (0.2998 * B) / 1000, 'o', color=INK)
+        ax.plot(e, Cr, 'x', color=INK, ms=8)
+        ax.annotate(name, (e, Cr), textcoords='offset points', xytext=(-10, 8), fontsize=8, ha='right')
+    ax.set_xscale('log'); ax.set_yscale('log')
+    ax.set_xlabel('beam energy (TeV)'); ax.set_ylabel('length (km)')
+    ax.set_title('dots: bending length 2πp/(0.3B);  crosses: real ring circumference', fontsize=9)
+    ax.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('RSC-2-rigidity')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
