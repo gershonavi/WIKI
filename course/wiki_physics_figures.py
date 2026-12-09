@@ -27236,6 +27236,30 @@ def rtw_budget():
     f.tight_layout()
     save('RTW-1-budget')
 
+# ===================================================================== RHIC (מאיץ היונים הכבדים היחסותי)
+@fig('RHI-1-qgp')
+def rhi_qgp():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    T = np.linspace(100, 400, 300)
+    # schematic pressure/T^4 curve rising to ~ 80% of Stefan–Boltzmann
+    sb_q = (16 + 21 / 2 * 3) * np.pi**2 / 90
+    sb_h = 3 * np.pi**2 / 90
+    x = 1 / (1 + np.exp(-(T - 156.5) / 12))
+    a1.plot(T, (sb_h * (1 - x) + 0.8 * sb_q * x), color=BLUE, lw=2, label='p/T⁴ (schematic crossover)')
+    a1.axhline(sb_q, color=GREY, ls='--'); a1.text(320, sb_q + 0.1, 'free quarks + gluons', fontsize=8, color=GREY)
+    a1.axhline(sb_h, color=GREY, ls=':'); a1.text(320, sb_h + 0.1, 'pion gas', fontsize=8, color=GREY)
+    a1.axvspan(155, 158, color=RED, alpha=0.25, label='lattice T_c = 156.5 ± 1.5 MeV')
+    a1.set_xlabel('temperature (MeV)'); a1.set_ylabel('pressure / T⁴')
+    a1.legend(fontsize=7.5, loc='center right'); a1.set_title('melting hadrons into quarks and gluons', fontsize=10)
+    lab = ['lattice QCD\nT_c', 'hadron-gas fits\n(STAR BES limit)', 'PHENIX photons\n(initial, ≳)']
+    v = [156.5, 158.5, 221]; e = [1.5, 3, 27]
+    a2.errorbar(range(3), v, yerr=e, fmt='o', color=BLUE, capsize=6)
+    a2.axhspan(158.5 - 3, 158.5 + 3, color=GREEN, alpha=0.2)
+    a2.set_xticks(range(3)); a2.set_xticklabels(lab, fontsize=8); a2.set_ylabel('temperature (MeV)')
+    a2.set_title('freeze-out happens right at the transition', fontsize=10)
+    f.tight_layout()
+    save('RHI-1-qgp')
+
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''

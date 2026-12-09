@@ -458,9 +458,9 @@
 - [x] Institut Laue–Langevin
 - [x] International Heliophysical Year
 - [x] National High Magnetic Field Laboratory
-- [ ] Pacific Tsunami Warning Center
+- [x] Pacific Tsunami Warning Center
 - [ ] Relativistic Heavy Ion Collider
-- [ ] Russian Tsunami Warning System
+- [x] Russian Tsunami Warning System
 - [ ] SLAC National Accelerator Laboratory
 - [ ] Tevatron
 - [ ] World Year of Physics 2005
