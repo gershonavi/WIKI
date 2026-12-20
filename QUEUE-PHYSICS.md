@@ -501,7 +501,7 @@
 - [x] List of pseudoscience topics
 - [x] List of publications in physics
 - [x] List of quasiparticles
-- [ ] List of SI electromagnetism units
+- [x] List of SI electromagnetism units
 - [ ] List of textbooks on relativity
 - [ ] Outline of applied physics
 - [ ] Outline of black holes

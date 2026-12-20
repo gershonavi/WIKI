@@ -28163,6 +28163,37 @@ def lqp_roton():
     f.tight_layout()
     save('LQP-1-roton')
 
+@fig('LSE-1-water-dipole')
+def lse_water_dipole():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2), gridspec_kw={'width_ratios': [1, 1.2]})
+    th = np.radians(104.52 / 2); d = 0.9572
+    O = np.array([0, 0]); H1 = np.array([-d * np.sin(th), -d * np.cos(th)]); H2 = np.array([d * np.sin(th), -d * np.cos(th)])
+    for H in (H1, H2):
+        a1.plot([O[0], H[0]], [O[1], H[1]], color=INK, lw=3, zorder=1)
+    a1.add_patch(plt.Circle(O, 0.22, color=RED, zorder=2)); a1.text(0, 0, 'O', ha='center', va='center', color='white', fontsize=11, zorder=3)
+    for H in (H1, H2):
+        a1.add_patch(plt.Circle(H, 0.14, color=GREY, zorder=2)); a1.text(H[0], H[1], 'H', ha='center', va='center', color='white', fontsize=9, zorder=3)
+        a1.text(H[0] * 1.35, H[1] - 0.12, '+0.33e', ha='center', fontsize=8, color=BLUE)
+    a1.text(0, 0.32, '−0.66e', ha='center', fontsize=8, color=RED)
+    a1.annotate('', xy=(0, 0.75), xytext=(0, -0.45), arrowprops=dict(arrowstyle='->', lw=2, color=GREEN))
+    a1.text(0.08, 0.6, 'μ = 1.8546 D\n= 6.186×10⁻³⁰ C·m', fontsize=8, color=GREEN)
+    a1.text(0, -0.55, '104.5°', ha='center', fontsize=8)
+    a1.set_xlim(-1.1, 1.1); a1.set_ylim(-0.95, 0.95); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('H₂O: bond 0.9572 Å, angle 104.52°', fontsize=9.5)
+    E = np.logspace(5, 10, 300)
+    mu = 1.8546 * 3.33564e-30; kT = 1.380649e-23 * 300
+    x = mu * E / kT
+    L = 1 / np.tanh(x) - 1 / x
+    a2.semilogx(E, L, color=BLUE, lw=1.6, label='Langevin: ⟨cos θ⟩ = coth x − 1/x')
+    a2.semilogx(E, x / 3, '--', color=ORANGE, lw=1, label='weak field: x/3')
+    a2.axvline(kT / mu, color=GREY, ls=':', lw=1)
+    a2.text(kT / mu * 1.15, 0.85, 'μE = k_BT\nE = 6.7×10⁸ V/m', fontsize=8)
+    a2.set_ylim(0, 1.05); a2.set_xlabel('electric field E (V/m)'); a2.set_ylabel('mean alignment ⟨cos θ⟩ at 300 K')
+    a2.set_title('aligning free water dipoles takes enormous fields', fontsize=9.5)
+    a2.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('LSE-1-water-dipole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

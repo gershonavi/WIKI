@@ -686,3 +686,8 @@
 - Roton: described as "a quantum of a vortex"; the roton is a high-momentum density excitation, not a quantized vortex of the superfluid.
 - Plasmariton: "Coupled optical phonon and dressed photon consisting of a plasmon and photon" is garbled (it mixes phonon and plasmon coupling).
 - Status: proposed, not yet edited.
+
+## 396. List of SI electromagnetism units
+- The article consists only of the navbox-style template {{SI electromagnetism units}} and a "See also" list: it has no lead sentence explaining what the table is, and no references for the table.
+- Table: the electric field strength and the energy share the symbol E, and magnetic reluctance (R) shares its symbol with electric resistance, without a note.
+- Status: proposed, not yet edited.
