@@ -479,7 +479,7 @@
 - [x] History of optics
 - [x] History of radiation protection
 - [x] History of radio
-- [ ] History of spectroscopy
+- [x] History of spectroscopy
 - [ ] History of the Big Bang theory
 - [ ] History of the periodic table
 - [ ] Introduction to electromagnetism

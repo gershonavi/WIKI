@@ -27609,6 +27609,33 @@ def hrd_radio():
     f.tight_layout()
     save('HRD-1-radio')
 
+@fig('HSP-1-hydrogen')
+def hsp_hydrogen():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    names = ['Hα', 'Hβ', 'Hγ', 'Hδ']
+    n = np.array([3, 4, 5, 6])
+    balmer = 364.56 * n**2 / (n**2 - 4)
+    angstrom = np.array([656.210, 486.074, 434.010, 410.120])
+    res = (angstrom - balmer) * 10  # in ångström
+    a1.bar(names, res, color=[RED, BLUE, GREEN, ORANGE])
+    a1.axhspan(-0.1, 0.1, color=GREY, alpha=0.2, label='±0.1 Å')
+    a1.axhline(0, color=INK, lw=0.8)
+    a1.set_ylabel('Ångström 1868 minus Balmer 1885 (Å)')
+    a1.set_ylim(-0.2, 0.2); a1.legend(fontsize=8, loc='upper right')
+    a1.set_title('Balmer’s formula λ = B n²/(n² − 4), B = 3645.6 Å', fontsize=9.5)
+    labels = ['Bohr, infinite\nnuclear mass', 'Bohr, reduced\nmass', 'measured 2011\n(±10 Hz)']
+    vals = [2467381470188100, 2466038423686918, 2466061413187035]
+    dev = [(v - 2466061413187035) / 1e9 for v in vals]
+    a2.barh(labels, dev, color=[RED, ORANGE, GREEN])
+    a2.axvline(0, color=INK, lw=0.8)
+    for i, d in enumerate(dev):
+        a2.annotate(f'{d:+.1f} GHz', (max(d, 0), i), textcoords='offset points', xytext=(6, -3), fontsize=8)
+    a2.set_xscale('symlog', linthresh=10)
+    a2.set_xlabel('deviation from the measured 1S–2S frequency (GHz)')
+    a2.set_title('hydrogen 1S–2S: f = (3/4) R∞c / (1 + mₑ/mₚ)', fontsize=9.5)
+    f.tight_layout()
+    save('HSP-1-hydrogen')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

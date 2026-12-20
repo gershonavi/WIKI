@@ -499,3 +499,13 @@
 - Telefunken: "Telefunken society for wireless telefon" is an awkward rendering of "Gesellschaft für drahtlose Telegraphie System Telefunken" (wireless telegraphy, not telephony).
 - Nautical: "Marconi's apparatus also helped rescue the 700 people who survived" Titanic: survivor counts are about 706–712; the claim is better phrased as credited by contemporaries (Marconi was praised at the inquiry).
 - Status: proposed, not yet edited.
+
+## 374. History of spectroscopy
+- Early 19th century: Fraunhofer "observed 754 lines": his 1814–1815 map lists 574 lines.
+- Mid-19th century: "In the 1860s the husband-and-wife team of William and Margaret Huggins…": they married in 1875; the stellar-composition work, the Cat's Eye Nebula spectrum (1864) and the Sirius Doppler measurement (1868) were William's alone.
+- Mid-19th century: Doppler shift used on Sirius "to determine its axial speed": the quantity is the radial (line-of-sight) velocity. Huggins's value (about +47 km/s, receding) was also far from the modern −5.5 km/s and could be noted.
+- Late 19th century: "Joseph Larmor, created the first solar system model of the atom in 1897" is disputed (Perrin 1901, Nagaoka 1904 are usually cited); needs a source and hedging.
+- Multiply ionized atoms: "lowest exited electron shells", "lifetimes of exited states", "highly exited energy levels": "excited" (three times).
+- Accuracy: "Stellarator in 1951 by Spitzer": Spitzer conceived it in 1951; the first device (Model A) operated in 1953.
+- Infrared and Raman: the Raman effect is "defined as 'The intensity of the scattered light is dependent on the amount of the polarization potential change'": that is the intensity/selection rule; the effect itself is inelastic scattering of light by molecular vibrations.
+- Status: proposed, not yet edited.
