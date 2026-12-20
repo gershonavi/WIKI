@@ -405,6 +405,7 @@ import WikiPhysics.ListOfCommonPhysicsNotations
 import WikiPhysics.ListOfExperimentsInPhysics
 import WikiPhysics.ListOfFluidFlows
 import WikiPhysics.ListOfGermanPhysicists
+import WikiPhysics.ListOfIndianPhysicists
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
