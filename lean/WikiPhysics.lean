@@ -384,6 +384,7 @@ import WikiPhysics.WorldYearOfPhysics
 import WikiPhysics.OutlineOfAcoustics
 import WikiPhysics.APSPrizes
 import WikiPhysics.HistoryOfClassicalMechanics
+import WikiPhysics.HistoryOfElectromagneticTheory
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
