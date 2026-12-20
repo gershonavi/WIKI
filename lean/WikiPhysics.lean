@@ -385,6 +385,7 @@ import WikiPhysics.OutlineOfAcoustics
 import WikiPhysics.APSPrizes
 import WikiPhysics.HistoryOfClassicalMechanics
 import WikiPhysics.HistoryOfElectromagneticTheory
+import WikiPhysics.HistoryOfEntropy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
