@@ -32,13 +32,16 @@ theorem alpha_relation_within_error_bar : (pm 1.25663706212e-6 0.00000000019e-6)
 theorem old_si_value_excluded : ¬ (pm 1.25663706212e-6 0.00000000019e-6).mem (4 * Real.pi * 1e-7) := by
   have hp := Real.pi_lt_d20
   rintro ⟨h, _⟩
+  change (1.25663706212e-6 : ℝ) - 0.00000000019e-6 ≤ 4 * Real.pi * 1e-7 at h
   linarith
 
 /-- The old value lies within four standard uncertainties. -/
 theorem old_si_value_within_four_sigma : (pm 1.25663706212e-6 (4 * 0.00000000019e-6)).mem (4 * Real.pi * 1e-7) := by
   have hp1 := Real.pi_gt_d20
   have hp2 := Real.pi_lt_d20
-  constructor <;> linarith
+  constructor
+  · change (1.25663706212e-6 : ℝ) - 4 * 0.00000000019e-6 ≤ 4 * Real.pi * 1e-7; linarith
+  · change 4 * Real.pi * 1e-7 ≤ (1.25663706212e-6 : ℝ) + 4 * 0.00000000019e-6; linarith
 
 /-- Coulomb: two 1 μC charges 1 cm apart repel with about 89.9 N. -/
 theorem coulomb_example : (89.8 : ℝ) < 8.9875517923e9 * 1e-6 * 1e-6 / (1e-2) ^ 2 ∧
