@@ -59,7 +59,10 @@ theorem eratosthenes : (360 : ℝ) / 7.2 = 50 ∧ (50 * 5000 * 157.5 : ℝ) = 39
 /-- S−P: 60 s with vP = 6.0, vS = 3.5 km/s gives 504 km, and the formula inverts the travel times. -/
 theorem s_minus_p (d vp vs : ℝ) (hp : 0 < vp) (hs : 0 < vs) (hlt : vs < vp) :
     d = (d / vs - d / vp) * (vp * vs / (vp - vs)) := by
-  have : vp - vs ≠ 0 := by linarith
+  have h0 : vp - vs ≠ 0 := by linarith
+  have h1 : vs ≠ 0 := ne_of_gt hs
+  have h2 : vp ≠ 0 := ne_of_gt hp
+  rw [div_sub_div _ _ h1 h2]
   field_simp
   ring
 
