@@ -485,7 +485,7 @@
 - [x] Introduction to electromagnetism
 - [x] Introduction to entropy
 - [x] Introduction to general relativity
-- [ ] Introduction to quantum mechanics
+- [x] Introduction to quantum mechanics
 - [ ] List of accelerators in particle physics
 - [ ] List of common physics notations
 - [ ] List of experiments in physics

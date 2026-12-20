@@ -557,3 +557,12 @@
 - Cosmology: with a cosmological constant "empty space itself acts as a source of attractive (or, less commonly, repulsive) gravity": a positive Λ (Einstein's 1917 case and the observed one) is repulsive.
 - Probing the gravitational field: geodesics "follow the shortest path between starting and ending points": timelike geodesics in spacetime (locally) maximize proper time; "shortest path" applies to Riemannian surfaces.
 - Status: proposed, not yet edited.
+
+## 380. Introduction to quantum mechanics
+- Photoelectric effect: "Einstein then predicted that the electron velocity would increase in direct proportion to the light frequency": Einstein's prediction is that the maximum kinetic energy, hν − W, is linear in frequency, not the velocity.
+- Bound electrons: "In 1913, Niels Bohr and Ernest Rutherford connected the new atomic models to the mystery of the Rydberg formula": the 1913 model is Bohr's alone (built on Rutherford's nucleus).
+- Further developments: Dirac's 1928 equation is said to be "predicting anti-matter", while the Quantum field theory section says Dirac proposed antimatter in 1931; the 1931 date is correct (the 1928 equation gave negative-energy solutions).
+- Uncertainty principle: the trade-off "is only really noticeable at the smallest (Planck) scale, near the size of elementary particles": it is decisive already at atomic scales (~10⁻¹⁰ m); the Planck length (~10⁻³⁵ m) is irrelevant here.
+- Pauli exclusion principle: the 1924 two-valued quantum number was introduced to explain "a doublet" in "the spectrum of atomic hydrogen": Pauli's motivation was the alkali doublets and the anomalous Zeeman effect; the exclusion principle itself was published in 1925.
+- Quantization of bound electrons: "By 1889, the Rydberg formula": Rydberg published in 1888–1890; usually dated 1888 (presented) or 1890 (published), not 1889.
+- Status: proposed, not yet edited.

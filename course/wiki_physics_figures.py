@@ -27764,6 +27764,29 @@ def igr_tests():
     f.tight_layout()
     save('IGR-1-tests')
 
+@fig('IQM-1-quanta')
+def iqm_quanta():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    hc = 1239.84198
+    nu = np.linspace(0, 1.6, 200)  # PHz
+    for W, name, col in [(2.28, 'sodium, W = 2.28 eV', BLUE), (4.3, 'zinc, W = 4.3 eV', GREEN)]:
+        E = 4.135667696 * nu - W
+        m = E > 0
+        a1.plot(nu[m], E[m], color=col, lw=2, label=name)
+        a1.plot([W / 4.135667696], [0], 'o', color=col)
+    a1.set_xlabel('light frequency (10¹⁵ Hz)'); a1.set_ylabel('maximum electron energy (eV)')
+    a1.set_title('photoelectric effect: slope h for every metal', fontsize=9.5); a1.legend(fontsize=8, loc='upper left')
+    labels = ['Dirac\n(a = 0)', '1st order\nα/2π', '2nd order', '3rd order']
+    dev = [1.15965218059e-3, 1.7575523e-6, 1.4752764e-8, 5.143977e-11]
+    a2.bar(range(4), dev, color=[GREY, RED, ORANGE, GREEN])
+    a2.axhline(1.3e-16, color=BLUE, ls='--', label='measurement uncertainty (1.3 × 10⁻¹⁶)')
+    a2.axhline(1e-10, color=INK, ls=':', label='theory window used here (10⁻¹⁰)')
+    a2.set_yscale('log'); a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=8)
+    a2.set_ylabel('|theory − measured| for (g − 2)/2')
+    a2.set_title('the electron magnetic moment, order by order', fontsize=9.5); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('IQM-1-quanta')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
