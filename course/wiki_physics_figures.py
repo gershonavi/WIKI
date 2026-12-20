@@ -28091,6 +28091,29 @@ def lpa_solar_awards():
     f.tight_layout()
     save('LPA-1-solar-awards')
 
+@fig('LPS-1-dilution-water')
+def lps_dilution_water():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    n = np.arange(0, 31)
+    N = 6.02214076e23 * 100.0 ** (-n)
+    a1.semilogy(n, N, 'o-', color=BLUE, ms=3, lw=1.2, label='expected molecules from 1 mol')
+    a1.axhline(1, color=RED, ls='--', lw=1, label='one molecule')
+    a1.axvline(11.9, color=GREY, ls=':', lw=1)
+    a1.annotate('12C: 0.6 molecule', (12, 0.6), xytext=(15, 1e8), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a1.annotate('30C: 6×10⁻³⁷', (30, 6e-37), xytext=(18, 1e-30), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a1.set_xlabel('centesimal dilution steps (nC = 100⁻ⁿ)'); a1.set_ylabel('expected number of molecules')
+    a1.set_title('homeopathic dilution of one mole', fontsize=9.5); a1.legend(fontsize=8, loc='lower left')
+    stages = ['electricity\nin', 'H₂ chemical\nenergy', 'engine\nwork', 'electricity\nback']
+    vals = [100, 70, 21, 13]
+    a2.bar(stages, vals, color=[BLUE, ORANGE, GREEN, RED])
+    for i, v in enumerate(vals):
+        a2.text(i, v + 2, f'{v}', ha='center', fontsize=9)
+    a2.set_ylabel('energy (arbitrary units)')
+    a2.set_title('a "water car" loop with typical efficiencies (70 %, 30 %, 60 %)', fontsize=9.5)
+    a2.set_ylim(0, 115)
+    f.tight_layout()
+    save('LPS-1-dilution-water')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

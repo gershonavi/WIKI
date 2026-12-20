@@ -668,3 +668,8 @@
 - Europe table: the Kurchatov Medal is listed under "Soviet Union" with sponsor "USSR Academy of Sciences" only; since 1998 it has been awarded by the Russian Academy of Sciences.
 - Americas table: the United States rows are split into two blocks, with the Canadian and Chilean rows in between, so the (unsortable by default) table is not in country order.
 - Status: proposed, not yet edited.
+
+## 393. List of pseudoscience topics
+- Health and medicine, Chromotherapy: "blood irradiation therapy" is described as "a scientifically accepted medical treatment for a number of conditions". The linked article describes light/laser blood irradiation as an alternative-medicine procedure without established efficacy; only irradiation of blood products with ionizing radiation before transfusion is standard practice.
+- Facilitated communication appears twice, under "Health and medicine" and under "Psychology", with different wording; one entry could refer to the other, as is done for Parapsychology.
+- Status: proposed, not yet edited.
