@@ -699,3 +699,9 @@
 - Special relativity: the Silberstein (1914) citation template is broken — its description is swallowed inside the url parameter.
 - Inconsistent spelling of the translator's name: "Megh Nad Saha" and "Meghnad Saha".
 - Status: proposed, not yet edited.
+
+## 398. Outline of applied physics
+- The list of influential persons names only Tesla and Faraday, with no stated selection criterion; the outline would benefit from either a criterion or a broader list (e.g. Kelvin, Shockley, Townes).
+- "Applied Physics" journal: the lead says it was founded in 1972 and published from 1973; it was later split into Applied Physics A and B (1981), which the lead does not mention although both appear in the journals section.
+- Branch list mixes engineering disciplines (nuclear engineering, vehicle dynamics) with physics subfields without distinction.
+- Status: proposed, not yet edited.

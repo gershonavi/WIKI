@@ -28215,6 +28215,27 @@ def ltr_shapiro_gamma():
     f.tight_layout()
     save('LTR-1-shapiro-gamma')
 
+@fig('OAP-1-metre')
+def oap_metre():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    eras = ['1889\nprototype bar', '1960\nkrypton-86 lamp', '1983 → today\nI₂-stabilised He–Ne']
+    unc = [1e-7, 4e-9, 2.1e-11]
+    a1.bar(eras, unc, color=[GREY, ORANGE, RED])
+    a1.set_yscale('log'); a1.set_ylim(1e-12, 1e-6)
+    for i, u in enumerate(unc):
+        a1.text(i, u * 1.6, f'{u:.0e}'.replace('e-0', '×10⁻').replace('e-', '×10⁻'), ha='center', fontsize=8)
+    a1.set_ylabel('relative uncertainty of a length realisation')
+    a1.set_title('realising the metre', fontsize=9.5)
+    lam = np.linspace(0.4, 1.6, 300)
+    s2 = (1 / lam) ** 2
+    n1 = 1e-8 * (8342.13 + 2406030 / (130 - s2) + 15997 / (38.9 - s2))
+    a2.plot(lam * 1000, n1 * 1e6, color=BLUE, lw=1.6, label='dry air, 15 °C, 101.325 kPa (Edlén 1966)')
+    a2.axvline(632.99, color=RED, ls='--', lw=1, label='He–Ne 633 nm')
+    a2.set_xlabel('vacuum wavelength (nm)'); a2.set_ylabel('(n − 1) × 10⁶')
+    a2.set_title('refractive index of air: vacuum vs air wavelength', fontsize=9.5); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('OAP-1-metre')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

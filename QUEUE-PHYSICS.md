@@ -503,7 +503,7 @@
 - [x] List of quasiparticles
 - [x] List of SI electromagnetism units
 - [x] List of textbooks on relativity
-- [ ] Outline of applied physics
+- [x] Outline of applied physics
 - [ ] Outline of black holes
 - [ ] Outline of fluid dynamics
 - [ ] Outline of physical science
