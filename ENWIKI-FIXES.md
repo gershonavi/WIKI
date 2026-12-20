@@ -486,3 +486,16 @@
 - Domestic installation: "Ground fault interrupters" is a mistranslation of German "Netzfreischalter" (demand switches), which are a different device.
 - Legal basis: "Approximately 420,00 persons" (typo).
 - Status: proposed, not yet edited.
+
+## 373. History of radio
+- Color television: "In the 1970s," is a truncated sentence that ends the section.
+- Color television: "Telstar 1, the first communications satellite": earlier communications satellites (SCORE 1958, Echo 1 1960, Courier 1B 1960) preceded it; Telstar 1 was the first active, privately owned one to relay live transatlantic television. The following paragraph then says Telstar "was launched" by 1963, repeating the 1962 launch.
+- Mobile phones: "In 1947 AT&T commercialized the Mobile Telephone Service. From its start in St. Louis in 1946": inconsistent; commercial service began in St. Louis on 17 June 1946.
+- Mobile phones: AMPS "was introduced in the Americas in 1978": 1978 was the Chicago field trial; commercial service began on 13 October 1983.
+- Audio transmission vs. Licensed stations: 8MK/Detroit News is said to begin broadcasting on August 31, 1920 in one section and on August 20, 1920 in another (August 20 is the usual date).
+- Licensed stations: WJZ "received its commercial license on November 7, the same day as KDKA did" contradicts the preceding bullet, which says KDKA was licensed in October 1920.
+- Telecommunications Act of 1996: "Coming only two dozen years after the breakup of AT&T": the breakup took effect on 1 January 1984, twelve years earlier.
+- Wireless Ship Act of 1910: "if they travel more than 200 miles offshore or have more than 50 people on board": the act applied to ocean steamers carrying 50 or more persons and travelling 200 miles or more, both conditions together.
+- Telefunken: "Telefunken society for wireless telefon" is an awkward rendering of "Gesellschaft für drahtlose Telegraphie System Telefunken" (wireless telegraphy, not telephony).
+- Nautical: "Marconi's apparatus also helped rescue the 700 people who survived" Titanic: survivor counts are about 706–712; the claim is better phrased as credited by contemporaries (Marconi was praised at the inquiry).
+- Status: proposed, not yet edited.

@@ -478,7 +478,7 @@
 - [x] History of materials science
 - [x] History of optics
 - [x] History of radiation protection
-- [ ] History of radio
+- [x] History of radio
 - [ ] History of spectroscopy
 - [ ] History of the Big Bang theory
 - [ ] History of the periodic table

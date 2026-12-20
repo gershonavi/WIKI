@@ -27587,6 +27587,28 @@ def hrp_radon():
     f.tight_layout()
     save('HRP-1-radon')
 
+@fig('HRD-1-radio')
+def hrd_radio():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    h = np.logspace(0, 3, 200)
+    a1.loglog(h, np.sqrt(2 * 6371e3 * h) / 1e3, color=BLUE, lw=2, label='radio horizon √(2Rh)')
+    a1.axhline(3500, color=RED, ls='--', label='Poldhu–St John’s, about 3,500 km')
+    a1.plot([150], [np.sqrt(2 * 6371e3 * 150) / 1e3], 'o', color=INK)
+    a1.annotate('150 m kite antenna: 44 km', (150, 43.7), textcoords='offset points', xytext=(-120, 10), fontsize=8)
+    a1.set_xlabel('antenna height (m)'); a1.set_ylabel('distance to the horizon (km)')
+    a1.set_title('why the 1901 transatlantic signal needed the ionosphere', fontsize=9.5); a1.legend(fontsize=8, loc='upper left', bbox_to_anchor=(0, 0.9))
+    names = ['Birge 1941 (optical, recommended)', 'Essen & Gordon-Smith 1948 (cavity)', 'Essen 1950 (cavity)', 'Froome 1958 (radio interferometer)']
+    v = [299776, 299792, 299792.5, 299792.5]; e = [4, 9, 3, 0.1]
+    cols = [RED, BLUE, BLUE, GREEN]
+    for i, (x, s, c) in enumerate(zip(v, e, cols)):
+        a2.errorbar(x, i, xerr=s, fmt='o', color=c, capsize=4, lw=2)
+    a2.axvline(299792.458, color=GREY, ls=':', label='defined today: 299,792.458 km/s')
+    a2.set_yticks(range(4)); a2.set_yticklabels(names, fontsize=8); a2.set_ylim(-0.6, 3.6)
+    a2.set_xticks([299775, 299785, 299795]); a2.set_xticklabels(['299,775', '299,785', '299,795']); a2.set_xlabel('speed of light (km/s)'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('microwave cavities corrected the speed of light', fontsize=9.5)
+    f.tight_layout()
+    save('HRD-1-radio')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
