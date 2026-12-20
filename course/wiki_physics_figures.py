@@ -27543,6 +27543,29 @@ def hms_nacl():
     f.tight_layout()
     save('HMS-1-nacl')
 
+@fig('HOP-1-rainbow')
+def hop_rainbow():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    th = np.linspace(0.01, np.pi / 2 - 0.001, 600)
+    for n, col, lab in [(1.331, RED, 'red light, n = 1.331'), (1.343, BLUE, 'violet light, n = 1.343')]:
+        r = np.arcsin(np.sin(th) / n)
+        ang = np.degrees(4 * r - 2 * th)
+        a1.plot(np.degrees(th), ang, color=col, lw=2, label=lab)
+        i = np.argmax(ang); a1.plot(np.degrees(th[i]), ang[i], 'o', color=col)
+        a1.annotate(f'{ang[i]:.1f}°', (np.degrees(th[i]), ang[i]), textcoords='offset points', xytext=(-10, 6) if n < 1.335 else (-10, -14), fontsize=8)
+    a1.set_xlabel('angle of incidence on the drop (degrees)'); a1.set_ylabel('angle from the antisolar point (degrees)')
+    a1.set_title('Descartes: rays pile up at the maximum → the bow', fontsize=9.5); a1.legend(fontsize=8, loc='lower center')
+    a1.set_ylim(0, 48)
+    names = ['no drag (fixed aether)', 'Fresnel 1 − 1/n²', 'full drag']
+    vals = [0, 1 - 1 / 1.333 ** 2, 1]
+    a2.barh(range(3), vals, color=[GREY, GREEN, RED], alpha=0.8)
+    a2.errorbar([0.434], [1], xerr=[0.02], fmt='o', color=BLUE, capsize=4, label='Michelson & Morley 1886: 0.434 ± 0.02')
+    a2.set_yticks(range(3)); a2.set_yticklabels(names, fontsize=8); a2.set_xlim(0, 1.15)
+    a2.set_xlabel('fraction of the water speed added to the light speed'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('light in moving water (Fizeau experiment)', fontsize=9.5)
+    f.tight_layout()
+    save('HOP-1-rainbow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

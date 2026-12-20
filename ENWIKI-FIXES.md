@@ -453,3 +453,12 @@
 - "General relativity was proven in 1919": overstated; 1919 was a confirmation of light deflection, with sizeable errors.
 - Brahmagupta quotation carries two "failed verification" tags and a stray ").}}" in the text.
 - Status: proposed, not yet edited.
+
+## 370. History of materials science
+- Prehistory: "The use of flint around 300,000 BCE is sometimes considered the beginning of the use of ceramics": flint is a rock (chert), not a ceramic; the sentence conflates knapped stone with fired ceramics.
+- Antiquity: "the medieval goldsmith Benvenuto Cellini": Cellini (1500–1571) was a Renaissance goldsmith.
+- Early modern: "Joseph Aspin invents Portland cement" → "Joseph Aspdin"; "Charles Fritts makes the first solar cells using selenium waffles" → "wafers".
+- Silicon Age: "crystallography … was founded by William Henry Bragg and his son … during and after World War II": X-ray crystallography was founded in 1912–13 (Nobel Prize 1915); W. H. Bragg died in 1942.
+- Antiquity: "the concrete Pantheon of Rome could last for 1,850 years": the present Pantheon dates from about 126 AD, i.e. about 1,900 years.
+- Material science as a field: "ARPA, referred to as DARPA since 1996": the agency was first renamed DARPA in 1972, reverted to ARPA in 1993 and became DARPA again in 1996.
+- Status: proposed, not yet edited.

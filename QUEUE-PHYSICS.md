@@ -475,7 +475,7 @@
 - [x] History of general relativity
 - [x] History of geophysics
 - [x] History of gravitational theory
-- [ ] History of materials science
+- [x] History of materials science
 - [ ] History of optics
 - [ ] History of radiation protection
 - [ ] History of radio
