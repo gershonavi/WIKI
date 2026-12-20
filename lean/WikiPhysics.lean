@@ -401,6 +401,7 @@ import WikiPhysics.IntroductionToEntropy
 import WikiPhysics.IntroductionToGeneralRelativity
 import WikiPhysics.IntroductionToQuantumMechanics
 import WikiPhysics.ListOfAccelerators
+import WikiPhysics.ListOfCommonPhysicsNotations
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
