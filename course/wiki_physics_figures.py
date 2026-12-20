@@ -27955,6 +27955,26 @@ def lmp_ashby():
     f.tight_layout()
     save('LMP-1-ashby')
 
+@fig('LNE-1-neutrinos')
+def lne_neutrinos():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    L = np.linspace(0.01, 200, 4000)
+    E = 0.004
+    P13 = 1 - 0.085 * np.sin(1.267 * 2.5e-3 * L / E) ** 2
+    P12 = 1 - 0.85 * np.sin(1.267 * 7.5e-5 * L / E) ** 2
+    a1.semilogx(L, P13 * P12, color=BLUE, lw=1.6, label='ν̄ₑ survival, 4 MeV')
+    a1.axvline(1.98, color=RED, ls='--', lw=1, label='first Δm²₃₁ dip: 2 km (Daya Bay)')
+    a1.axvline(66, color=ORANGE, ls='--', lw=1, label='first Δm²₂₁ dip: 66 km (KamLAND region)')
+    a1.set_xlabel('distance from the reactor (km)'); a1.set_ylabel('survival probability')
+    a1.set_title('reactor antineutrino oscillations (two-scale sketch)', fontsize=9.5); a1.legend(fontsize=8, loc='lower left')
+    labels = ['νₑ only\n(SNO CC)', 'all flavours\n(SNO NC)', 'solar model\n(B16-GS98)']
+    vals = [1.68, 5.25, 5.46]; errs = [0.11, 0.21, 0.66]
+    a2.bar(labels, vals, yerr=errs, color=[RED, BLUE, GREY], capsize=5)
+    a2.set_ylabel('⁸B flux (10⁶ per cm² per s)')
+    a2.set_title('the solar neutrino problem, resolved by SNO', fontsize=9.5)
+    f.tight_layout()
+    save('LNE-1-neutrinos')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

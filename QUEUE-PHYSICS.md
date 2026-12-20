@@ -493,7 +493,7 @@
 - [x] List of German physicists
 - [x] List of Indian physicists
 - [x] List of materials properties
-- [ ] List of neutrino experiments
+- [x] List of neutrino experiments
 - [ ] List of nominees for the Nobel Prize in Physics
 - [ ] List of physical constants
 - [ ] List of physical quantities

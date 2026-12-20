@@ -624,3 +624,15 @@
 - Optical properties: "Luminosity" links to the astronomical quantity (total power of a star), not a material property.
 - Mechanical properties: the Ductility entry ends with a sentence fragment ("In ductile extension, a material that exhibits …").
 - Status: proposed, not yet edited.
+
+## 388. List of neutrino experiments
+- GERDA, LEGEND, MAJORANA: double beta decay of Ge-76 is written as Ge-76 → As-76; double beta decay raises Z by two, so the daughter is Se-76.
+- NEMO-3, SuperNEMO: the reaction is written as Se-100 → Kr-100; the isotope is Se-82 → Kr-82 (NEMO-3 also used Mo-100 → Ru-100).
+- Homestake: Ar-37 is said to decay by positron emission; it decays by electron capture.
+- ICARUS: listed as a Cherenkov detector; it is a liquid-argon time projection chamber.
+- GALLEX: the 30 t refers to gallium (in about 100 t of GaCl3 solution), not to the GaCl3 itself.
+- Super-Kamiokande: energy threshold given as 200 MeV; the solar-neutrino analysis threshold is about 3.5–5 MeV.
+- INO: "2018– detector operation"; the observatory was never built (construction is stalled).
+- KATRIN: the reaction label "CC" is really tritium beta decay (kinematic endpoint measurement).
+- Dates out of date: OPERA ran 2008–2012; MiniBooNE ended 2019; MicroBooNE ended 2021.
+- Status: proposed, not yet edited.
