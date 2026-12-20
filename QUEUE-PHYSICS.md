@@ -504,7 +504,7 @@
 - [x] List of SI electromagnetism units
 - [x] List of textbooks on relativity
 - [x] Outline of applied physics
-- [ ] Outline of black holes
+- [x] Outline of black holes
 - [ ] Outline of fluid dynamics
 - [ ] Outline of physical science
 - [ ] List of physicists

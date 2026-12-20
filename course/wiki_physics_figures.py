@@ -28236,6 +28236,30 @@ def oap_metre():
     f.tight_layout()
     save('OAP-1-metre')
 
+@fig('OBH-1-s2-hawking')
+def obh_s2_hawking():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    a1.errorbar([1.10], [0], xerr=[0.19], fmt='o', color=INK, capsize=5, label='GRAVITY 2020: 1.10 ± 0.19')
+    for x, lab, col in [(1, 'general relativity', BLUE), (0, 'Newton (closed ellipse)', RED), (-1/6, 'Nordström scalar theory', ORANGE)]:
+        a1.axvline(x, color=col, ls='--', lw=1.3, label=f'{lab}: {x:.3g}')
+    a1.set_xlim(-0.4, 1.6); a1.set_ylim(-1, 1); a1.set_yticks([])
+    a1.set_xlabel('S2 precession / Schwarzschild value  ($f_{SP}$)')
+    a1.set_title('orbit of the star S2 around Sgr A*', fontsize=9.5)
+    a1.legend(fontsize=7.5, loc='upper left')
+    M = np.logspace(10, 32, 300)
+    K = 1.054571817e-34 * 299792458**3 / (8 * np.pi * 6.67430e-11 * 1.380649e-23)
+    a2.loglog(M, K / M, color=BLUE, lw=1.6, label='Hawking temperature $\\hbar c^3/8\\pi G M k_B$')
+    a2.axhline(2.725, color=RED, ls='--', lw=1, label='CMB 2.725 K')
+    a2.axvline(4.5e22, color=GREY, ls=':', lw=1)
+    a2.text(5.5e22, 1e6, '$4.5\\times10^{22}$ kg\n(≈ 0.6 lunar mass)', fontsize=7.5, color=GREY)
+    for m, lab in [(1.98892e30, 'Sun'), (5.972e24, 'Earth')]:
+        a2.plot(m, K / m, 'o', color=INK, ms=4); a2.annotate(lab, (m, K / m), textcoords='offset points', xytext=(5, 5), fontsize=8)
+    a2.set_xlabel('black-hole mass (kg)'); a2.set_ylabel('temperature (K)')
+    a2.set_title('black holes colder than the CMB grow, hotter ones evaporate', fontsize=9.5)
+    a2.legend(fontsize=7.5, loc='lower left')
+    f.tight_layout()
+    save('OBH-1-s2-hawking')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

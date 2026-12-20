@@ -705,3 +705,10 @@
 - "Applied Physics" journal: the lead says it was founded in 1972 and published from 1973; it was later split into Applied Physics A and B (1981), which the lead does not mention although both appear in the journals section.
 - Branch list mixes engineering disciplines (nuclear engineering, vehicle dynamics) with physics subfields without distinction.
 - Status: proposed, not yet edited.
+
+## 399. Outline of black holes
+- Lead: Hawking temperature "on the order of billionths of a kelvin for black holes of stellar mass" — a one-solar-mass black hole has T ≈ 6.2 × 10⁻⁸ K (62 nK), i.e. tens of billionths, and a 10 M☉ hole ≈ 6 nK; "on the order of tens of nanokelvins or less" would be accurate.
+- "Types of black holes, by size" lists Extremal black hole (defined by charge/spin relative to mass, not size) and Quasar/AGN/Blazar (not black-hole types); suggest moving them.
+- Hypernova: "also known as a Type Ic Supernova" — hypernovae are a subset of broad-lined Type Ic supernovae (Ic-BL); most Type Ic supernovae are not hypernovae.
+- Karl Schwarzschild "described the gravitational field of a point mass in 1915" — found late 1915, published January 1916; could say 1915–16.
+- Status: proposed, not yet edited.
