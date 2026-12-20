@@ -603,3 +603,10 @@
 - Stefan flow: "Movement of a chemical species by a flowing fluid": reversed; Stefan flow is the bulk flow of the fluid induced by mass transfer (evaporation, condensation, reaction) of a species at a surface.
 - Oseen flow: described only as "Low Reynolds number flows around sphere", which is Stokes flow; Oseen's contribution is the first inertial correction (the Oseen approximation).
 - Status: proposed, not yet edited.
+
+## 385. List of German physicists
+- Several names are filed under the wrong letter (apparently by first name): Berend Wilhelm Feddersen (under B), Eduard Riecke (under E), Karl Strehl (under K), Johann Gottfried Teske (under J), Werner Hofmann and Wolfgang Kroll (under W).
+- "Göttingen Eighteen" is listed as if it were a person; it is a group of 18 scientists (the 1957 Göttingen Manifesto).
+- "Vitello" (Witelo) is listed as a German physicist without qualification; his nationality is disputed (Silesian, usually described as of Thuringian–Polish parentage).
+- Image caption "Klau von Klitzing": "Klaus".
+- Status: proposed, not yet edited.

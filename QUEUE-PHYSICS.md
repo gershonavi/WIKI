@@ -490,7 +490,7 @@
 - [x] List of common physics notations
 - [x] List of experiments in physics
 - [x] List of fluid flows named after people
-- [ ] List of German physicists
+- [x] List of German physicists
 - [ ] List of Indian physicists
 - [ ] List of materials properties
 - [ ] List of neutrino experiments

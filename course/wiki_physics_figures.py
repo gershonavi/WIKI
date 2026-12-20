@@ -27874,6 +27874,35 @@ def lff_flows():
     f.tight_layout()
     save('LFF-1-flows')
 
+@fig('LGP-1-german')
+def lgp_german():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    RK = 25812.807459
+    B = np.linspace(0.5, 14, 2000)
+    nu_c = 24 / B  # filling factor ∝ 1/B (schematic density)
+    nu = np.maximum(1, np.round(nu_c))
+    smooth = RK / nu_c
+    width = 0.18
+    frac = np.abs(nu_c - np.round(nu_c))
+    Rxy = np.where(frac < width, RK / np.maximum(1, np.round(nu_c)), smooth)
+    a1.plot(B, Rxy / 1e3, color=BLUE, lw=1.8, label='Hall resistance (schematic)')
+    a1.plot(B, smooth / 1e3, color=GREY, ls='--', lw=1, label='classical Hall line')
+    for n in [2, 3, 4, 6]:
+        a1.annotate(f'h/{n}e²', (24 / n, RK / n / 1e3), textcoords='offset points', xytext=(-30, 6), fontsize=7)
+    a1.set_xlabel('magnetic field (T)'); a1.set_ylabel('R_xy (kΩ)')
+    a1.set_title('quantum Hall effect: plateaus at R_K/ν', fontsize=9.5); a1.legend(fontsize=8, loc='upper left')
+    h = 6.62607015e-34; c = 299792458.0; k = 1.380649e-23
+    lam = np.linspace(0.1e-6, 3e-6, 500)
+    for T, col in [(5772, ORANGE), (4500, RED), (3000, GREY)]:
+        Bl = 2 * h * c**2 / lam**5 / np.expm1(h * c / (lam * k * T))
+        a2.plot(lam * 1e9, Bl / 1e13, color=col, lw=2, label=f'T = {T} K')
+        lm = 2.897772e-3 / T
+        a2.plot([lm * 1e9], [2 * h * c**2 / lm**5 / np.expm1(h * c / (lm * k * T)) / 1e13], 'o', color=col)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('spectral radiance (10¹³ W m⁻³ sr⁻¹)')
+    a2.set_title('Planck’s law and Wien’s displacement: λ_max T = 2898 μm·K', fontsize=9.5); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('LGP-1-german')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
