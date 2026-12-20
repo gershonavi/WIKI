@@ -462,3 +462,10 @@
 - Antiquity: "the concrete Pantheon of Rome could last for 1,850 years": the present Pantheon dates from about 126 AD, i.e. about 1,900 years.
 - Material science as a field: "ARPA, referred to as DARPA since 1996": the agency was first renamed DARPA in 1972, reverted to ARPA in 1993 and became DARPA again in 1996.
 - Status: proposed, not yet edited.
+
+## 371. History of optics
+- Quantum optics: "The first indication that light might be quantized came from Max Planck in 1899": Planck's quantum hypothesis dates from December 1900 (in 1899 he introduced the constant b = h in the context of Wien's law, without quantization).
+- Quantum optics: "In 1977, Kimble et al. demonstrated … a single atom that emitted one photon at a time": Kimble, Dagenais and Mandel observed photon antibunching in resonance fluorescence from a dilute atomic beam (on average about one atom in the observation volume), not from a single trapped atom.
+- Islamic world: a stray "]]" fragment follows the al-Kindi quotation ("which fill the whole world." ]]").
+- Renaissance: Huygens's works are listed but the article never states his principle or his 1690 wave theory of light, which the later Diffractive optics section relies on.
+- Status: proposed, not yet edited.
