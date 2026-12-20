@@ -410,6 +410,7 @@ import WikiPhysics.ListOfMaterialsProperties
 import WikiPhysics.ListOfNeutrinoExperiments
 import WikiPhysics.ListOfNobelPhysicsNominees
 import WikiPhysics.ListOfPhysicalConstants
+import WikiPhysics.ListOfPhysicalQuantities
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
