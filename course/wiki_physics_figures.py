@@ -27738,6 +27738,32 @@ def ien_coins():
     f.tight_layout()
     save('IEN-1-coins')
 
+@fig('IGR-1-tests')
+def igr_tests():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    GM = 3.986004418e14; c2 = 299792458.0**2; RE = 6.371e6
+    r = np.linspace(6.6e6, 4.5e7, 400)
+    grav = GM / c2 * (1 / RE - 1 / r) * 86400e6
+    vel = -GM / r / (2 * c2) * 86400e6
+    a1.plot(r / 1e3, grav, color=BLUE, lw=2, label='gravity: clock runs faster up high')
+    a1.plot(r / 1e3, vel, color=RED, lw=2, label='orbital speed: clock runs slower')
+    a1.plot(r / 1e3, grav + vel, color=INK, lw=2, ls='--', label='net')
+    a1.axvline(26561.75, color=GREY, ls=':', lw=1)
+    a1.annotate('GPS: +38.5 μs/day', (26561.75, 38.5), textcoords='offset points', xytext=(6, -14), fontsize=8)
+    a1.plot([26561.75], [38.5], 'o', color=INK)
+    a1.axhline(0, color=GREY, lw=0.6)
+    a1.set_xlabel('orbit radius (km)'); a1.set_ylabel('clock offset vs ground (μs/day)')
+    a1.set_title('relativity in satellite navigation', fontsize=9.5); a1.legend(fontsize=8, loc='lower right')
+    b = np.linspace(1, 6, 200)
+    a2.plot(b, 1.751 / b, color=BLUE, lw=2, label='general relativity: 4GM/(c²b)')
+    a2.plot(b, 0.875 / b, color=GREY, lw=1.5, ls='--', label='equivalence principle alone / Newtonian corpuscle')
+    a2.errorbar([1.0], [1.98], yerr=[0.16], fmt='o', color=RED, capsize=4, label='Sobral 1919 (scaled to the limb)')
+    a2.errorbar([1.08], [1.61], yerr=[0.40], fmt='s', color=ORANGE, capsize=4, label='Príncipe 1919 (scaled to the limb)')
+    a2.set_xlabel('closest approach b (solar radii)'); a2.set_ylabel('deflection (arcseconds)')
+    a2.set_title('bending of starlight by the Sun', fontsize=9.5); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('IGR-1-tests')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

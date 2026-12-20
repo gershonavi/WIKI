@@ -547,3 +547,13 @@
 - Alternate explanations: "the amount of entropy lost by the hot system, multiplied by the temperature of the cold system, is the amount of energy that cannot converted to work": holds for the reversible process; also "cannot be converted" (missing "be").
 - Statistical mechanics: "Suppose we only know the total number of heads?." (stray "?.").
 - Status: proposed, not yet edited.
+
+## 379. Introduction to general relativity
+- Experiments: "a British expedition to West Africa in 1919, directed by Arthur Eddington": there were two expeditions (Príncipe and Sobral, Brazil), organized by Dyson; the more precise result came from Sobral.
+- Experiments: atomic clocks transported "to altitudes of between tens and tens of thousands of kilometers (first by Hafele and Keating in 1971…)": the Hafele–Keating clocks flew on airliners at about 10 km.
+- Experiments: Gravity Probe B "confirming relativity to within 0.5% and 15%, respectively, as of December 2008": the final results (Everitt et al. 2011) are 0.28% and 19%; the article should give the final values.
+- Experiments: "all measurements of gravitational time dilation are tests of the weak version of that principle": clock comparisons test Einstein's equivalence principle (local position invariance); the weak equivalence principle is the universality of free fall.
+- Gravitational waves: the energy loss "was observed in 1974 in a binary pulsar called PSR1913+16": the pulsar was discovered in 1974; the orbital decay was reported in 1978–79.
+- Cosmology: with a cosmological constant "empty space itself acts as a source of attractive (or, less commonly, repulsive) gravity": a positive Λ (Einstein's 1917 case and the observed one) is repulsive.
+- Probing the gravitational field: geodesics "follow the shortest path between starting and ending points": timelike geodesics in spacetime (locally) maximize proper time; "shortest path" applies to Riemannian surfaces.
+- Status: proposed, not yet edited.
