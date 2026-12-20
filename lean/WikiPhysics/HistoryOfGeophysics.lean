@@ -64,7 +64,6 @@ theorem s_minus_p (d vp vs : ℝ) (hp : 0 < vp) (hs : 0 < vs) (hlt : vs < vp) :
   have h2 : vp ≠ 0 := ne_of_gt hp
   rw [div_sub_div _ _ h1 h2]
   field_simp
-  ring
 
 theorem s_minus_p_example : (60 : ℝ) * (6.0 * 3.5 / (6.0 - 3.5)) = 504 := by norm_num
 
