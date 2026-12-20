@@ -678,3 +678,11 @@
 - "Books and treatises before 1900": Galileo's "Dialogue Concerning the Two Chief World Systems" is the only title not italicized.
 - The list is very short for its title: it omits landmark pre-1900 works that have their own articles, e.g. Fourier's "Théorie analytique de la chaleur" (1822), Faraday's "Experimental Researches in Electricity" (1839–55) and Maxwell's "A Treatise on Electricity and Magnetism" (1873), while it includes Maxwell's posthumous "Elementary Treatise" (1881).
 - Status: proposed, not yet edited.
+
+## 395. List of quasiparticles
+- Anyon: "Underlying particles" is given as "exciton"; the best-known anyons (fractional quantum Hall effect) are excitations of a two-dimensional electron gas.
+- Electron hole: "Underlying particles" is given as "crystal lattice"; a hole is the absence of an electron in a nearly full band, so the underlying particles are electrons.
+- Magnetic skyrmion: "In 3D these are sometimes called hopfions" — hopfions are a distinct three-dimensional topological soliton (Hopf invariant), not the 3D name of skyrmions; the Hopfion row itself says "3D counterpart".
+- Roton: described as "a quantum of a vortex"; the roton is a high-momentum density excitation, not a quantized vortex of the superfluid.
+- Plasmariton: "Coupled optical phonon and dressed photon consisting of a plasmon and photon" is garbled (it mixes phonon and plasmon coupling).
+- Status: proposed, not yet edited.

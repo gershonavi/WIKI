@@ -28138,6 +28138,31 @@ def lpp_kepler_carnot():
     f.tight_layout()
     save('LPP-1-kepler-carnot')
 
+@fig('LQP-1-roton')
+def lqp_roton():
+    from scipy.interpolate import PchipInterpolator
+    f, ax = plt.subplots(figsize=(8, 4.2))
+    kpts = [0, 0.2, 0.4, 0.6, 0.85, 1.1, 1.4, 1.7, 1.91, 2.1, 2.3, 2.5]
+    Epts = [0, 3.62, 7.2, 10.3, 12.9, 13.9, 13.0, 10.1, 8.68, 9.4, 11.6, 14.4]
+    k = np.linspace(0, 2.5, 400)
+    E = PchipInterpolator(kpts, Epts)(k)
+    ax.plot(k, E, color=BLUE, lw=1.8, label='excitation spectrum (interpolated from neutron data)')
+    kk = np.linspace(1.6, 2.25, 100)
+    m4 = 6.6464731e-27; hb = 1.054571817e-34; kB = 1.380649e-23
+    mu = 0.16 * m4
+    ax.plot(kk, 8.68 + (hb * (kk - 1.91) * 1e10) ** 2 / (2 * mu) / kB, '--', color=ORANGE, lw=1.2, label='Landau roton parabola Δ + (p − p₀)²/2μ')
+    ax.plot(k[k < 0.7], hb * 238 * k[k < 0.7] * 1e10 / kB, ':', color=GREEN, lw=1.5, label='phonons: ε = ħck, c = 238 m/s')
+    vL = 8.68 * kB / (hb * 1.91e10)
+    ax.plot([0, 2.2], [0, hb * vL * 2.2e10 / kB], color=RED, lw=1, label=f'Landau critical line, slope v_L ≈ {vL:.0f} m/s')
+    ax.annotate('roton minimum\nΔ/k_B = 8.68 K', (1.91, 8.68), xytext=(1.55, 14.5), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    ax.annotate('maxon', (1.1, 13.9), xytext=(0.95, 15.6), fontsize=8)
+    ax.set_xlim(0, 2.5); ax.set_ylim(0, 17)
+    ax.set_xlabel('wave number k (Å⁻¹)'); ax.set_ylabel('excitation energy ε/k_B (K)')
+    ax.set_title('phonons, maxons and rotons in superfluid helium-4', fontsize=9.5)
+    ax.legend(fontsize=7.5, loc='lower right')
+    f.tight_layout()
+    save('LQP-1-roton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

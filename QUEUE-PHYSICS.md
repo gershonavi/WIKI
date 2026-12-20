@@ -500,7 +500,7 @@
 - [x] List of physics awards
 - [x] List of pseudoscience topics
 - [x] List of publications in physics
-- [ ] List of quasiparticles
+- [x] List of quasiparticles
 - [ ] List of SI electromagnetism units
 - [ ] List of textbooks on relativity
 - [ ] Outline of applied physics
