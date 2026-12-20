@@ -27812,6 +27812,23 @@ def lap_livingston():
     f.tight_layout()
     save('LAP-1-livingston')
 
+@fig('LCN-1-overload')
+def lcn_overload():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0), gridspec_kw={'width_ratios': [1.6, 1]})
+    latin = {'A': 5, 'B': 1, 'C': 7, 'D': 9, 'E': 7, 'F': 5, 'G': 5, 'H': 7, 'I': 9, 'J': 5, 'K': 6,
+             'L': 7, 'M': 3, 'N': 5, 'P': 5, 'Q': 5, 'R': 6, 'S': 7, 'T': 4, 'U': 7, 'V': 4, 'W': 3,
+             'X': 4, 'Y': 1, 'Z': 4}
+    ks = list(latin.keys())
+    a1.bar(ks, [latin[k] for k in ks], color=BLUE)
+    a1.set_ylabel('meanings in the list'); a1.set_title('Latin letters (upper and lower case, bold or not)', fontsize=9.5)
+    greek = {'α': 3, 'β': 2, 'γ': 6, 'Δ/δ': 5, 'ε': 3, 'ζ': 1, 'η': 3, 'θ': 1, 'κ': 1, 'Λ/λ': 4,
+             'μ': 7, 'ν': 3, 'ξ': 1, 'π': 1, 'ρ': 3, 'Σ/σ': 7, 'τ': 4, 'Φ/φ': 5, 'Ψ': 1, 'Ω/ω': 3}
+    gk = list(greek.keys())
+    a2.barh(gk[::-1], [greek[k] for k in gk][::-1], color=ORANGE)
+    a2.set_xlabel('meanings in the list'); a2.set_title('Greek letters', fontsize=9.5)
+    f.tight_layout()
+    save('LCN-1-overload')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

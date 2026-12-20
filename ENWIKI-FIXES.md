@@ -576,3 +576,13 @@
 - Hypothetical accelerators: "Fermitron … sketched by Enrico Fermi on a notepad in the 1940s proposing an accelerator in stable orbit around the Earth": Fermi presented his Earth-girdling accelerator (usually called the "Globatron") in his January 1954 APS presidential address, as a ring around the Earth, not in orbit.
 - Hypothetical accelerators: the Planckatron radius "roughly the radius of the Milky Way": with 10 T magnets p = 0.3Bρ gives ρ ≈ 4 × 10¹⁸ m ≈ 430 light-years, far smaller than the Galaxy.
 - Status: proposed, not yet edited.
+
+## 382. List of common physics notations
+- Latin characters: R "radiancy" with unit "meter per second": radiancy (radiant exitance) is in W/m².
+- Latin characters: u listed as "relativistic mass": not a standard use of u (u is commonly the atomic mass unit, or velocity).
+- Greek characters: λ "eigenvalue" with unit "non-zero vector": an eigenvalue is a scalar; its unit depends on the operator.
+- Greek characters: Ω "electric resistance, ohm": Ω is the unit symbol, not a quantity symbol (the quantity is R); Ω is also used for solid angle.
+- Greek characters: φ row merges "[[Higgs field]] [[work function]]" into one entry; these are two different meanings.
+- Greek characters: Λ, cosmological constant, "per second squared": in Einstein's equations Λ has dimension 1/length² (m⁻²); Λc² has s⁻².
+- Other characters: the integral ∫ is given as "unitless"; it carries the units of the integrand times those of the integration variable. A stray table row "|- the area of a shape" also appears before ∂.
+- Status: proposed, not yet edited.
