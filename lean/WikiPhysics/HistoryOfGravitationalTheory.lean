@@ -28,8 +28,8 @@ theorem aristotle_excluded : ¬ (pm (-1.5e-15) 2.7e-15).mem (2 * (10 - 1) / (10 
 theorem fifth_force_scale_excluded : ¬ (pm (-1.5e-15) 2.7e-15).mem (1e-9 : ℝ) := by
   rintro ⟨_, h⟩; norm_num at h
 
-/-- The measured |η| is below 4.2·10⁻¹⁵, an improvement on Newton's 10⁻³ by more than 2·10¹¹. -/
-theorem bound : |eta| < 4.2e-15 ∧ (1e-3 : ℝ) / 4.2e-15 > 2e11 := by
+/-- The measured |η| is below 4.3·10⁻¹⁵, an improvement on Newton's 10⁻³ by more than 2·10¹¹. -/
+theorem bound : |eta| < 4.3e-15 ∧ (1e-3 : ℝ) / 4.3e-15 > 2e11 := by
   obtain ⟨h1, h2⟩ := eta_measured
   change (-1.5e-15:ℝ) - 2.7e-15 ≤ eta at h1
   change eta ≤ (-1.5e-15:ℝ) + 2.7e-15 at h2
@@ -44,7 +44,6 @@ theorem kepler_inverse_square (k r T : ℝ) (hk : 0 < k) (hr : 0 < r) (hT : T ^ 
   have : r ≠ 0 := ne_of_gt hr
   have : k ≠ 0 := ne_of_gt hk
   field_simp
-  ring
 
 /-- Halley: a = 75.3^(2/3) AU lies between 17.8 and 17.9 (checked as a³ against T²). -/
 theorem halley : (17.8 : ℝ) ^ 3 < 75.3 ^ 2 ∧ (75.3 : ℝ) ^ 2 < 17.9 ^ 3 := by
