@@ -9,7 +9,7 @@ import WikiPhysics.Basic
 * Vacuum wavelength λ = c/f: between 632.991 212 55 and 632.991 212 61 nm for every f in the bar.
 * Excluded: 632.8 nm, the nominal He–Ne wavelength usually quoted; it is (approximately) the
   wavelength in *air*, a different quantity: with n_air ∈ (1.000276, 1.000278) the air wavelength
-  lies between 632.8162 and 632.8175 nm.
+  lies between 632.8152 and 632.8167 nm.
 -/
 
 namespace WikiPhysics.OutlineOfAppliedPhysics
@@ -36,7 +36,7 @@ theorem nominal_632_8_excluded : lambdaVac ≠ 632.8 := by
 
 /-- Air wavelength λ/n for a refractive index of air between 1.000276 and 1.000278. -/
 theorem air_wavelength_window (n : ℝ) (hn1 : 1.000276 < n) (hn2 : n < 1.000278) :
-    632.8162 < lambdaVac / n ∧ lambdaVac / n < 632.8175 := by
+    632.8152 < lambdaVac / n ∧ lambdaVac / n < 632.8167 := by
   obtain ⟨l1, l2⟩ := vacuum_wavelength_window
   have hn : 0 < n := by linarith
   constructor
