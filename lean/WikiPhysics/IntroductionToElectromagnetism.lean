@@ -24,7 +24,7 @@ axiom mu0 : ℝ
 axiom codata_2018 : (pm 1.25663706212e-6 0.00000000019e-6).mem mu0
 
 /-- μ₀ = 2αh/(e²c). -/
-def muFromAlpha : ℝ := 2 * 7.2973525693e-3 * 6.62607015e-34 / ((1.602176634e-19) ^ 2 * 299792458)
+noncomputable def muFromAlpha : ℝ := 2 * 7.2973525693e-3 * 6.62607015e-34 / ((1.602176634e-19) ^ 2 * 299792458)
 
 theorem alpha_relation_within_error_bar : (pm 1.25663706212e-6 0.00000000019e-6).mem muFromAlpha := by
   unfold muFromAlpha; constructor <;> norm_num
