@@ -21,7 +21,7 @@ axiom sigmaSB : ℝ
 axiom quinn_martin : (pm 5.66967e-8 0.00076e-8).mem sigmaSB
 
 /-- 2k⁴/(15h³c²), the factor multiplying π⁵. -/
-def bigC : ℝ := 2 * (1.380649e-23) ^ 4 / (15 * (6.62607015e-34) ^ 3 * 299792458 ^ 2)
+noncomputable def bigC : ℝ := 2 * (1.380649e-23) ^ 4 / (15 * (6.62607015e-34) ^ 3 * 299792458 ^ 2)
 
 /-- Bose: σ = π⁵ · 2k⁴/(15h³c²). -/
 noncomputable def sigmaBose : ℝ := Real.pi ^ 5 * bigC
