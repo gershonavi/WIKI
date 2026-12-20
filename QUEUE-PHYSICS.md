@@ -471,7 +471,7 @@
 - [x] List of American Physical Society prizes and awards
 - [x] History of classical mechanics
 - [x] History of electromagnetic theory
-- [ ] History of entropy
+- [x] History of entropy
 - [ ] History of general relativity
 - [ ] History of geophysics
 - [ ] History of gravitational theory

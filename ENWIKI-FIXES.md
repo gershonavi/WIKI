@@ -419,3 +419,10 @@
 - Electroweak theory: "The W and Z bosons were discovered experimentally in 1981": they were discovered at CERN in 1983.
 - 21st century: "electric double-layer capacitors … had been for low-voltage electronics" — a verb is missing.
 - Status: proposed, not yet edited.
+
+## 366. History of entropy
+- Classical views: "Sadi postulated the concept that 'some caloric is always lost' in the conversion into work, even in his idealized reversible heat engine": in Carnot's caloric theory no caloric is lost; it all passes from the hot to the cold body, and work comes from that fall. What is unavoidable is that heat reaches the cold reservoir. The sentence misstates Carnot.
+- 1865 definition: the quotation glosses "en-tropie" as "[intrinsic direction]"; Clausius derived the word from τροπή, "transformation" (Verwandlung).
+- Relation to living systems: Schrödinger's √n rule concerns the relative size of statistical fluctuations (√n in n molecules), not "one thousand mutations per million replications"; the paragraph about "radiant energy focusing in parabolic reflectors" and "dark current in diodes" violating statistical mechanics is unsourced and should be removed.
+- Later developments: "further developed by Maxwell [1871] and Planck [1903]" follows a sentence about Gibbs 1876; the chronology reads oddly.
+- Status: proposed, not yet edited.

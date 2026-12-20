@@ -27428,6 +27428,53 @@ def hem_coulomb():
     f.tight_layout()
     save('HEM-1-coulomb')
 
+@fig('HEY-1-ice')
+def hey_ice():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    Th = np.linspace(300, 900, 300); Tc = 293.0
+    a1.plot(Th - 273.15, 100 * (1 - Tc / Th), color=BLUE, lw=2, label='Carnot limit, cold side 20 °C')
+    a1.plot([100], [100 * (1 - Tc / 373.15)], 'o', color=RED)
+    a1.annotate('steam at 100 °C: 21.5 %', (100, 21.5), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    a1.axhline(0.5, color=ORANGE, ls='--', lw=1.2, label='Newcomen engine, about 0.5 %')
+    a1.set_xlabel('hot-side temperature (°C)'); a1.set_ylabel('efficiency (%)'); a1.set_ylim(0, 70)
+    a1.set_title('Carnot: η = 1 − T_c / T_h', fontsize=9.5); a1.legend(fontsize=8, loc='upper left')
+    R = 1.98720
+    names = ['perfect order', 'Pauling R ln(3/2)', 'Nagle R ln 1.5069', 'no ice rules R ln 4']
+    vals = [0, R * np.log(1.5), R * np.log(1.5069), R * np.log(4)]
+    cols = [GREY, GREEN, GREEN, RED]
+    a2.barh(range(4), vals, color=cols, alpha=0.8)
+    for i, v in enumerate(vals):
+        a2.text(v + 0.04, i, f'{v:.3f}', va='center', fontsize=8)
+    a2.axvspan(0.77, 0.87, color=BLUE, alpha=0.2, label='Giauque & Stout 1936: 0.82 ± 0.05')
+    a2.set_yticks(range(4)); a2.set_yticklabels(names, fontsize=8); a2.set_xlim(0, 3.2)
+    a2.set_xlabel('residual entropy of ice (cal / mol / K)'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('entropy that survives at absolute zero', fontsize=9.5)
+    f.tight_layout()
+    save('HEY-1-ice')
+
+@fig('HGR-1-tests')
+def hgr_tests():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    names = ['Newton (other planets removed)', 'special relativity alone', 'Einstein–Grossmann 1913', 'general relativity 1915']
+    vals = [0, 7.16, 18, 42.98]
+    cols = [GREY, ORANGE, ORANGE, GREEN]
+    a1.barh(range(4), vals, color=cols, alpha=0.85)
+    for i, v in enumerate(vals):
+        a1.text(v + 0.8, i, f'{v:g}″', va='center', fontsize=8)
+    a1.axvspan(42.94, 43.02, color=BLUE, alpha=0.35, label='measured 42.98 ± 0.04″')
+    a1.set_yticks(range(4)); a1.set_yticklabels(names, fontsize=8); a1.set_xlim(0, 55)
+    a1.set_xlabel('anomalous perihelion advance of Mercury (arcsec per century)')
+    a1.legend(fontsize=8, loc='lower right'); a1.set_title('Mercury', fontsize=10)
+    b = np.linspace(1, 6, 200)
+    a2.plot(b, 1.7512 / b, color=GREEN, lw=2, label='general relativity: 1.75″ R/b')
+    a2.plot(b, 0.8756 / b, color=ORANGE, lw=2, ls='--', label='Einstein 1911 / Newtonian: 0.875″ R/b')
+    a2.errorbar([1], [1.98], yerr=[0.12], fmt='o', color=BLUE, capsize=4, label='Sobral 1919: 1.98 ± 0.12″')
+    a2.errorbar([1.05], [1.61], yerr=[0.30], fmt='s', color=RED, capsize=4, label='Príncipe 1919: 1.61 ± 0.30″')
+    a2.set_xlabel('closest approach b (solar radii)'); a2.set_ylabel('deflection of starlight (arcsec)')
+    a2.legend(fontsize=7.5); a2.set_title('bending of light by the Sun', fontsize=10)
+    f.tight_layout()
+    save('HGR-1-tests')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
