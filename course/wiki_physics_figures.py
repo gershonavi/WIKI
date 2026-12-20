@@ -28194,6 +28194,27 @@ def lse_water_dipole():
     f.tight_layout()
     save('LSE-1-water-dipole')
 
+@fig('LTR-1-shapiro-gamma')
+def ltr_shapiro_gamma():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    k = 1.32712440018e20 / 299792458.0 ** 3
+    rE, rM, R = 1.496e11, 2.279e11, 6.957e8
+    b = np.linspace(1, 40, 300) * R
+    for g, col, lab in ((1.0, BLUE, 'general relativity (γ = 1)'), (0.875, ORANGE, 'Brans–Dicke ω = 6 (γ = 7/8)'), (0.0, GREY, 'no space curvature (γ = 0)')):
+        a1.plot(b / R, 2 * (1 + g) * k * np.log(4 * rE * rM / b ** 2) * 1e6, color=col, lw=1.6, label=lab)
+    a1.set_xlabel('closest approach of the radar beam to the Sun (solar radii)'); a1.set_ylabel('extra round-trip delay (μs)')
+    a1.set_title('Shapiro delay, Earth–Mars at superior conjunction', fontsize=9.5); a1.legend(fontsize=8)
+    v = np.linspace(0, 0.999, 500)
+    a2.plot(v, 1 / np.sqrt(1 - v ** 2), color=BLUE, lw=1.6)
+    a2.set_ylim(0, 25); a2.set_xlabel('v / c'); a2.set_ylabel('Lorentz factor γ = 1/√(1 − v²/c²)')
+    a2.set_title('time dilation factor', fontsize=9.5)
+    for vv in (0.5, 0.8, 0.9, 0.99):
+        g = 1 / np.sqrt(1 - vv ** 2)
+        a2.plot([vv], [g], 'o', color=GREEN, ms=4)
+        a2.annotate(f'{g:.2f}', (vv, g), xytext=(-28, 4), textcoords='offset points', fontsize=8)
+    f.tight_layout()
+    save('LTR-1-shapiro-gamma')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

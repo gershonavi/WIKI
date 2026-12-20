@@ -691,3 +691,11 @@
 - The article consists only of the navbox-style template {{SI electromagnetism units}} and a "See also" list: it has no lead sentence explaining what the table is, and no references for the table.
 - Table: the electric field strength and the energy share the symbol E, and magnetic reluctance (R) shares its symbol with electric resistance, without a note.
 - Status: proposed, not yet edited.
+
+## 397. List of textbooks on relativity
+- General relativity: Pauli's "Relativitätstheorie" (Klein's encyclopedia V.19) is dated 1926; it was published in 1921.
+- General relativity: Bridgman's "A Sophisticate's Primer of Relativity" (1962) is placed between 1926 and 1934, breaking the chronological order.
+- Special relativity: Lorentz 1892, journal name "Zittingsverlag Akad." should be "Zittingsverslag"; Cunningham (1914) is listed after Conway (1915).
+- Special relativity: the Silberstein (1914) citation template is broken — its description is swallowed inside the url parameter.
+- Inconsistent spelling of the translator's name: "Megh Nad Saha" and "Meghnad Saha".
+- Status: proposed, not yet edited.
