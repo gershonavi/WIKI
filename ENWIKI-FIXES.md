@@ -712,3 +712,13 @@
 - Hypernova: "also known as a Type Ic Supernova" — hypernovae are a subset of broad-lined Type Ic supernovae (Ic-BL); most Type Ic supernovae are not hypernovae.
 - Karl Schwarzschild "described the gravitational field of a point mass in 1915" — found late 1915, published January 1916; could say 1915–16.
 - Status: proposed, not yet edited.
+
+## 400. Outline of fluid dynamics
+- "What is fluid dynamics?": the line "A subdiscipline of fluid mechanics" appears twice in a row (once with the hydrostatics clause, once without); one should be removed.
+- "Inviscid flow – Flow of fluids with zero viscosity (superfluids)": inviscid flow is mainly an idealisation (viscosity neglected, e.g. outside boundary layers), not only superfluid flow; the annotation (inherited short description) is misleading here.
+- "Convergence/Bifurcation" links to Squeeze mapping#Corner flow and displays the annotation "Linear map that preserves areas", which describes the squeeze map, not the flow phenomenon.
+- "Banked turn – Inclination of road or surface other than flat": annotation describes road banking, not the aircraft/vehicle manoeuvre listed under aerodynamics.
+- "Plasma physics – State of matter", "Ice-sheet dynamics – Large mass of glacial ice", "Cryosphere science – Earth's surface where water is frozen": annotations describe the object, not the discipline.
+- "Airy wave theory – Fluid dynamics theory on gravity waves": could clarify "surface gravity waves" to avoid confusion with gravitational waves.
+- People: "John D. Anderson – American curator" omits that he is an aeronautical engineer and textbook author; Petre Roman listed only as "Prime Minister of Romania" without the fluid-mechanics reason for inclusion.
+- Status: proposed, not yet edited.

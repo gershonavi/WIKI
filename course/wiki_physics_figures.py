@@ -28260,6 +28260,41 @@ def obh_s2_hawking():
     f.tight_layout()
     save('OBH-1-s2-hawking')
 
+@fig('OFD-1-wall-law')
+def ofd_wall_law():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    yp = np.logspace(0, 4, 400)
+    a1.semilogx(yp[yp < 13], yp[yp < 13], color=INK, lw=1.4, label='viscous sublayer $U^+=y^+$')
+    for k, col, ls in [(0.38, ORANGE, ':'), (0.40, BLUE, '-'), (0.42, GREEN, ':')]:
+        m = yp > 25
+        a1.semilogx(yp[m], np.log(yp[m]) / k + 5.0, color=col, ls=ls, lw=1.5,
+                    label=f'log law, $\\kappa={k:.2f}$, $B=5.0$')
+    Up = np.linspace(0, 30, 600); k, B = 0.41, 5.0
+    ys = Up + np.exp(-k * B) * (np.exp(k * Up) - 1 - k * Up - (k * Up) ** 2 / 2 - (k * Up) ** 3 / 6)
+    a1.semilogx(ys, Up, color=GREY, lw=1, ls='--', label='Spalding composite ($\\kappa=0.41$)')
+    a1.set_xlim(1, 1e4); a1.set_ylim(0, 30)
+    a1.set_xlabel('$y^+ = y u_\\tau/\\nu$'); a1.set_ylabel('$U^+ = U/u_\\tau$')
+    a1.set_title('law of the wall', fontsize=9.5); a1.legend(fontsize=7.5, loc='upper left')
+    Re = np.logspace(2.5, 8, 400)
+    a2.loglog(Re[Re < 4000], 64 / Re[Re < 4000], color=RED, lw=1.5, label='laminar $64/Re$ (Poiseuille)')
+    fs = []
+    for r in Re:
+        ff = 0.02
+        for _ in range(60):
+            ff = (1 / (2 * np.log10(r * np.sqrt(ff)) - 0.8)) ** 2
+        fs.append(ff)
+    fs = np.array(fs); m = Re > 2300
+    a2.loglog(Re[m], fs[m], color=BLUE, lw=1.5, label='smooth pipe, Prandtl–Kármán')
+    mb = (Re > 2300) & (Re < 1e5)
+    a2.loglog(Re[mb], 0.3164 / Re[mb] ** 0.25, color=ORANGE, ls='--', lw=1.2, label='Blasius $0.3164\\,Re^{-1/4}$')
+    a2.plot(199323, 0.01565, 'o', color=INK, ms=5)
+    a2.annotate('worked example\nRe = 199 323, f = 0.0156', (199323, 0.01565), textcoords='offset points', xytext=(-30, 30), fontsize=7.5,
+                arrowprops=dict(arrowstyle='->', color=INK, lw=0.7))
+    a2.set_xlabel('Reynolds number $Re = UD/\\nu$'); a2.set_ylabel('Darcy friction factor $f$')
+    a2.set_title('friction factor of a smooth pipe', fontsize=9.5); a2.legend(fontsize=7.5, loc='lower left')
+    f.tight_layout()
+    save('OFD-1-wall-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

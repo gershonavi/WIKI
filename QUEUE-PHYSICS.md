@@ -505,7 +505,7 @@
 - [x] List of textbooks on relativity
 - [x] Outline of applied physics
 - [x] Outline of black holes
-- [ ] Outline of fluid dynamics
+- [x] Outline of fluid dynamics
 - [ ] Outline of physical science
 - [ ] List of physicists
 - [ ] Timeline of chemical element discoveries
