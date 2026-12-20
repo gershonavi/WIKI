@@ -653,3 +653,12 @@
 - Wien entropy displacement law constant (3.002916077… × 10⁻³ m⋅K): no reference and no defining expression, unlike the other two Wien constants.
 - Cosmological constant row: the reference cell is empty, although the footnotes name Planck Collaboration values.
 - Status: proposed, not yet edited.
+
+## 391. List of physical quantities
+- Scalar table, electric potential: listed as "extensive"; electric potential (energy per unit charge) is intensive.
+- Scalar table, electrical resistivity: listed as "extensive, conserved"; resistivity is a material property (intensive) and is not a conserved quantity.
+- Scalar table, specific energy: described as "Energy density per unit mass"; specific energy is energy per unit mass (J/kg, as the unit column says).
+- Scalar table, spring constant: the description is about the torsional constant (N·m/rad, torsional spring), while the unit N/m and dimension M T⁻² are those of a linear spring constant.
+- Vector table, centrifugal force: unit given as "N⋅rad = kg⋅m⋅rad⋅s⁻²" and classified as a bivector; it is a force (unit N) and an ordinary vector.
+- Scalar table, kinetic energy: described as "the work or force in the direction of motion times displacement", which defines work rather than kinetic energy.
+- Status: proposed, not yet edited.

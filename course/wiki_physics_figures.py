@@ -28042,6 +28042,30 @@ def lpc_constants():
     f.tight_layout()
     save('LPC-1-constants')
 
+@fig('LPQ-1-viscosity')
+def lpq_viscosity():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    T = np.linspace(0, 60, 300)
+    eta = 2.414e-2 * 10 ** (247.8 / (T + 273.15 - 140))
+    a1.plot(T, eta, color=INK, lw=1.4, label='Vogel-type fit A·10^(B/(T−C))')
+    pts = [(15, 1.1360), (20, 1.0), (25, 0.8885), (40, 0.6514)]
+    a1.errorbar([p[0] for p in pts], [1.0016 * p[1] for p in pts], yerr=[0.0017 * p[1] for p in pts],
+                fmt='o', color=BLUE, capsize=3, label='ISO/TR 3666 reference values')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('dynamic viscosity of water (mPa·s)')
+    a1.set_title('viscosity falls by ~2 % per kelvin near room temperature', fontsize=9.5)
+    a1.legend(fontsize=8)
+    v = np.linspace(0.01, 0.5, 200)
+    for D, col in ((0.005, GREEN), (0.01, BLUE), (0.02, ORANGE)):
+        a2.plot(v, 998.2 * v * D / 1.0016e-3, color=col, lw=1.5, label=f'pipe diameter {D*100:g} cm')
+    a2.axhline(2000, color=RED, ls='--', lw=1, label='Re ≈ 2000: onset of turbulence')
+    a2.plot([0.2], [998.2 * 0.2 * 0.01 / 1.0016e-3], 'o', color=INK)
+    a2.annotate('Re = 1993', (0.2, 1993), xytext=(0.24, 1100), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a2.set_xlabel('mean flow speed (m/s)'); a2.set_ylabel('Reynolds number ρvD/η')
+    a2.set_title('water at 20 °C in a pipe', fontsize=9.5)
+    a2.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('LPQ-1-viscosity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

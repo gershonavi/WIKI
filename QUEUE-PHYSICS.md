@@ -496,7 +496,7 @@
 - [x] List of neutrino experiments
 - [x] List of nominees for the Nobel Prize in Physics
 - [x] List of physical constants
-- [ ] List of physical quantities
+- [x] List of physical quantities
 - [ ] List of physics awards
 - [ ] List of pseudoscience topics
 - [ ] List of publications in physics
