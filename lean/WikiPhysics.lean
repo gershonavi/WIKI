@@ -412,6 +412,7 @@ import WikiPhysics.ListOfNobelPhysicsNominees
 import WikiPhysics.ListOfPhysicalConstants
 import WikiPhysics.ListOfPhysicalQuantities
 import WikiPhysics.ListOfPhysicsAwards
+import WikiPhysics.ListOfPseudoscienceTopics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
