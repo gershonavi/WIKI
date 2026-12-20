@@ -36,7 +36,7 @@ identity (c/n + v) − (c/n + v(1 − 1/n²))(1 + v/(nc)) = −v²(1 − 1/n²)/
 theorem relativistic_first_order (c n v : ℝ) (hc : c ≠ 0) (hn : n ≠ 0) :
     (c / n + v) - (c / n + v * (1 - 1 / n ^ 2)) * (1 + v / (n * c)) = -(v ^ 2 * (1 - 1 / n ^ 2)) / (n * c) := by
   field_simp
-  ring
+  try ring
 
 /-- Descartes' rainbow condition for n = 1.333: cos²θ = (n² − 1)/3 lies between 0.2589 and 0.2590. -/
 theorem rainbow_condition : (0.2589 : ℝ) < (1.333 ^ 2 - 1) / 3 ∧ ((1.333 : ℝ) ^ 2 - 1) / 3 < 0.2590 := by
