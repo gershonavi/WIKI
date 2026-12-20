@@ -417,6 +417,7 @@ import WikiPhysics.ListOfPublicationsInPhysics
 import WikiPhysics.ListOfQuasiparticles
 import WikiPhysics.ListOfSIElectromagnetismUnits
 import WikiPhysics.ListOfTextbooksOnRelativity
+import WikiPhysics.OutlineOfAppliedPhysics
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
