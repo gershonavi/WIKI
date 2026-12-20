@@ -27975,6 +27975,31 @@ def lne_neutrinos():
     f.tight_layout()
     save('LNE-1-neutrinos')
 
+@fig('NNP-1-rayleigh')
+def nnp_rayleigh():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    atm = [2.3103, 2.3100, 2.3102]; chem = [2.3001, 2.2990, 2.2987, 2.2985, 2.2987]
+    a1.scatter([0] * 3, atm, color=BLUE, s=40, zorder=3, label='atmospheric nitrogen')
+    a1.scatter([1] * 5, chem, color=RED, s=40, zorder=3, label='chemical nitrogen')
+    a1.axhspan(2.3100, 2.3104, color=BLUE, alpha=0.15)
+    a1.axhspan(2.2983, 2.2997, color=RED, alpha=0.15)
+    a1.set_xlim(-0.6, 1.6); a1.set_xticks([0, 1]); a1.set_xticklabels(['from air', 'from compounds'])
+    a1.set_ylabel('mass of gas filling the globe (g)')
+    a1.set_title('Rayleigh & Ramsay 1895: the 0.5 % excess', fontsize=9.5)
+    a1.legend(fontsize=8, loc='center right')
+    x = np.linspace(0, 0.02, 200)
+    m = 2.2990 * (1 + x * (39.948 / 28.0134 - 1))
+    a2.plot(100 * x, m, color=INK, lw=1.6, label='N₂ + argon, mole fraction x')
+    a2.axhspan(2.3100, 2.3104, color=BLUE, alpha=0.2, label='atmospheric nitrogen (bar)')
+    a2.axvspan(1.05, 1.24, color=GREEN, alpha=0.15, label='allowed x: 1.05–1.24 %')
+    a2.axvline(100 * 0.934 / (78.084 + 0.934), color=GREEN, lw=1.2, ls='--', label='modern: 1.18 %')
+    a2.axvline(0.934, color=ORANGE, lw=1.2, ls=':', label='argon in whole air: 0.934 %')
+    a2.set_xlabel('argon mole fraction x (%)'); a2.set_ylabel('predicted globe mass (g)')
+    a2.set_title('how much argon explains the excess', fontsize=9.5)
+    a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('NNP-1-rayleigh')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
