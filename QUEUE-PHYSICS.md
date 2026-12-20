@@ -489,7 +489,7 @@
 - [x] List of accelerators in particle physics
 - [x] List of common physics notations
 - [x] List of experiments in physics
-- [ ] List of fluid flows named after people
+- [x] List of fluid flows named after people
 - [ ] List of German physicists
 - [ ] List of Indian physicists
 - [ ] List of materials properties

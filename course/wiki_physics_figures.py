@@ -27854,6 +27854,26 @@ def lex_experiments():
     f.tight_layout()
     save('LEX-1-experiments')
 
+@fig('LFF-1-flows')
+def lff_flows():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.8))
+    y = np.linspace(-1, 1, 200)
+    a1.plot(1 - y**2, y, color=BLUE, lw=2, label='Poiseuille (pipe or channel): parabola')
+    a1.plot((y + 1) / 2, y, color=ORANGE, lw=2, label='Couette (upper wall moving): straight line')
+    a1.plot(np.maximum(0, 1 - np.exp(-(y + 1) * 3)) * 0.9, y, color=GREEN, lw=1.5, ls='--', label='boundary layer near a wall (schematic)')
+    a1.axhline(1, color=GREY, lw=2); a1.axhline(-1, color=GREY, lw=2)
+    a1.set_xlabel('velocity / maximum velocity'); a1.set_ylabel('position across the gap')
+    a1.set_title('velocity profiles of three named flows', fontsize=9.5); a1.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.17))
+    t = np.logspace(-4, -1, 100)
+    rho = 1.25; E = 24.8 * 4.184e12
+    a2.loglog(t * 1e3, 1.033 * (E * t**2 / rho) ** 0.2, color=BLUE, lw=2, label='Taylor–Sedov: R = 1.033 (E t²/ρ)^(1/5), E = 24.8 kt')
+    a2.loglog(t * 1e3, (E * t**2 / rho) ** 0.2, color=GREY, lw=1.5, ls='--', label='same with the constant set to 1')
+    a2.plot([25], [140], 'o', color=RED, label='Trinity photograph: 140 m at 25 ms')
+    a2.set_xlabel('time after detonation (ms)'); a2.set_ylabel('fireball radius (m)')
+    a2.set_title('blast-wave scaling R ∝ t^(2/5)', fontsize=9.5); a2.legend(fontsize=8, loc='upper center', bbox_to_anchor=(0.5, -0.17))
+    f.tight_layout()
+    save('LFF-1-flows')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

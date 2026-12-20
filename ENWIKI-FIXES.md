@@ -597,3 +597,9 @@
 - 1992 DØ experiment attributed to CERN: DØ is at Fermilab's Tevatron.
 - 1797 Cavendish experiment: Cavendish reported Earth's mean density (1798); G was extracted from his data only later.
 - Status: proposed, not yet edited.
+
+## 384. List of fluid flows named after people
+- Couette flow: "Laminar flow between two parallel flat plates": the defining feature (one plate moving relative to the other, shear-driven flow) is missing; as written it is indistinguishable from the article's "Plane Poiseuille flow" entry.
+- Stefan flow: "Movement of a chemical species by a flowing fluid": reversed; Stefan flow is the bulk flow of the fluid induced by mass transfer (evaporation, condensation, reaction) of a species at a surface.
+- Oseen flow: described only as "Low Reynolds number flows around sphere", which is Stokes flow; Oseen's contribution is the first inertial correction (the Oseen approximation).
+- Status: proposed, not yet edited.
