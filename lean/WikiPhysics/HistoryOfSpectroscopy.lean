@@ -27,10 +27,10 @@ axiom parthey_2011 : (pm 2466061413187035 10).mem f1S2S
 def rinfC : ℝ := 3289841960250800
 
 /-- Bohr's 1S–2S frequency with an infinitely heavy nucleus. -/
-def bohrInf : ℝ := 3 / 4 * rinfC
+noncomputable def bohrInf : ℝ := 3 / 4 * rinfC
 
 /-- Bohr's 1S–2S frequency with the reduced mass (mₚ/mₑ = 1836.15267343). -/
-def bohrRed : ℝ := 3 / 4 * rinfC / (1 + 1 / 1836.15267343)
+noncomputable def bohrRed : ℝ := 3 / 4 * rinfC / (1 + 1 / 1836.15267343)
 
 /-- Theory window ± 3 × 10¹⁰ Hz (see the module docstring: not an experimental bar). -/
 def theoryWindow : Bar := pm 2466061413187035 3e10
