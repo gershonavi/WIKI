@@ -49,13 +49,13 @@ theorem frame_dragging_positive : 4 * 7.2 < frameDragging := by
 
 /-- GPS, gravity: GM/c² (1/R_E − 1/r) per day, between 45.6 and 45.8 μs. -/
 theorem gps_gravity :
-    45.6e-6 < 3.986004418e14 / 299792458 ^ 2 * (1 / 6.371e6 - 1 / 2.656175e7) * 86400 ∧
+    (45.6e-6 : ℝ) < 3.986004418e14 / 299792458 ^ 2 * (1 / 6.371e6 - 1 / 2.656175e7) * 86400 ∧
     3.986004418e14 / (299792458 : ℝ) ^ 2 * (1 / 6.371e6 - 1 / 2.656175e7) * 86400 < 45.8e-6 := by
   constructor <;> norm_num
 
 /-- GPS, speed: v²/(2c²) = GM/(2 r c²) per day, between 7.2 and 7.3 μs. -/
 theorem gps_speed :
-    7.2e-6 < 3.986004418e14 / 2.656175e7 / (2 * 299792458 ^ 2) * 86400 ∧
+    (7.2e-6 : ℝ) < 3.986004418e14 / 2.656175e7 / (2 * 299792458 ^ 2) * 86400 ∧
     3.986004418e14 / 2.656175e7 / (2 * (299792458 : ℝ) ^ 2) * 86400 < 7.3e-6 := by
   constructor <;> norm_num
 
