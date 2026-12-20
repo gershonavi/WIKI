@@ -27931,6 +27931,30 @@ def lip_indian():
     f.tight_layout()
     save('LIP-1-indian')
 
+@fig('LMP-1-ashby')
+def lmp_ashby():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    mats = [('steel', 7850, 200), ('aluminium', 2700, 70), ('titanium', 4500, 116), ('copper', 8960, 120),
+            ('glass', 2500, 70), ('concrete', 2400, 30), ('wood (along grain)', 600, 11), ('CFRP', 1600, 150),
+            ('diamond', 3510, 1050), ('rubber', 1100, 0.01), ('polyethylene', 950, 0.8), ('bone', 1900, 18),
+            ('lead', 11340, 16), ('tungsten', 19300, 411)]
+    for n, r, E in mats:
+        a1.loglog(r, E, 'o', color=BLUE)
+        a1.annotate(n, (r, E), textcoords='offset points', xytext=(-28, -10) if n == 'glass' else (4, 3), fontsize=7)
+    rr = np.logspace(2.5, 4.5, 10)
+    for sm, ls in [(1e-3, ':'), (1e-2, '--'), (1e-1, '-.')]:
+        a1.loglog(rr, sm * rr, color=GREY, ls=ls, lw=0.8)
+    a1.annotate('lines of constant E/ρ', (500, 0.6), fontsize=8, color=GREY)
+    a1.set_xlabel('density (kg/m³)'); a1.set_ylabel("Young's modulus (GPa)")
+    a1.set_title('a materials-selection chart: stiffness against weight', fontsize=9.5)
+    names = ['fused silica', 'invar', 'silicon', 'glass', 'steel', 'copper', 'aluminium', 'lead', 'polyethylene']
+    alpha = [0.55, 1.2, 2.6, 9, 12, 17, 23, 29, 150]
+    a2.barh(names[::-1], alpha[::-1], color=ORANGE)
+    a2.set_xscale('log'); a2.set_xlabel('linear thermal expansion coefficient (10⁻⁶ per K)')
+    a2.set_title('thermal expansion at room temperature', fontsize=9.5)
+    f.tight_layout()
+    save('LMP-1-ashby')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

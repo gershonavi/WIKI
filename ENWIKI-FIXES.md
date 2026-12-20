@@ -615,3 +615,12 @@
 - Image caption "Subrahmanyan Chandrashekhar" while the linked article and his own usage is "Chandrasekhar".
 - The list is sorted by the first letter of the full name as written (mostly given names), unlike other "List of … physicists" articles, which sort by surname; worth stating in the lead.
 - Status: proposed, not yet edited.
+
+## 387. List of materials properties
+- Mechanical properties: Creep is defined as the plastic deformation that remains when the stress exceeds the yield point: that is plastic deformation in general; creep is time-dependent deformation under constant load, occurring also below the yield stress. Typo "If the s in a material exceeds".
+- Mechanical properties: "Specific modulus: Modulus per unit volume (MPa/m^3)": it is modulus per unit density (Pa·m³/kg = m²/s²).
+- Mechanical properties: Fracture toughness given only in J/m² (the fracture energy G_c); the usual measure K_Ic is in MPa·√m.
+- Electrical properties: "Capacitance" is not an intensive material property (it depends on geometry); the material property is permittivity/dielectric constant, already listed.
+- Optical properties: "Luminosity" links to the astronomical quantity (total power of a star), not a material property.
+- Mechanical properties: the Ductility entry ends with a sentence fragment ("In ductile extension, a material that exhibits …").
+- Status: proposed, not yet edited.
