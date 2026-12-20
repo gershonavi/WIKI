@@ -27566,6 +27566,27 @@ def hop_rainbow():
     f.tight_layout()
     save('HOP-1-rainbow')
 
+@fig('HRP-1-radon')
+def hrp_radon():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    c = np.linspace(0, 800, 200)
+    a1.plot(c, 1 + 0.084 * c / 100, color=BLUE, lw=2, label='Darby et al. 2005: +8.4 % per 100 Bq/m³')
+    a1.fill_between(c, 1 + 0.03 * c / 100, 1 + 0.158 * c / 100, color=BLUE, alpha=0.15, label='95 % confidence band')
+    a1.plot(c, 1 + 0.16 * c / 100, color=RED, ls='--', lw=1.5, label='corrected for measurement error: +16 %')
+    for x, lab in [(300, 'Swiss / EU reference level'), (100, 'WHO reference level')]:
+        a1.axvline(x, color=GREY, ls=':'); a1.text(x + 8, 0.95, lab, rotation=90, fontsize=7.5, color=GREY, va='bottom')
+    a1.set_xlabel('long-term radon in the home (Bq/m³)'); a1.set_ylabel('relative risk of lung cancer')
+    a1.set_title('radon: linear risk without a threshold', fontsize=9.5); a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_ylim(0.9, 2.3)
+    t = np.linspace(0, 40, 300)
+    a2.semilogy(t, 3700 * 0.5 ** (t / 8.02), color=BLUE, lw=2, label='physical decay only, T½ = 8.02 d')
+    a2.semilogy(t, 3700 * 0.5 ** (t / 7.29), color=GREEN, lw=2, ls='--', label='thyroid retention, T_eff = 7.29 d')
+    a2.axhline(250, color=RED, ls=':', label='German discharge level ≈ 250 MBq')
+    a2.set_xlabel('days after giving 3.7 GBq of iodine-131'); a2.set_ylabel('activity in the body (MBq)')
+    a2.set_title('radioiodine therapy: when may the patient go home?', fontsize=9.5); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('HRP-1-radon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

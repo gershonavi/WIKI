@@ -469,3 +469,20 @@
 - Islamic world: a stray "]]" fragment follows the al-Kindi quotation ("which fill the whole world." ]]").
 - Renaissance: Huygens's works are listed but the article never states his principle or his 1690 wave theory of light, which the later Diffractive optics section relies on.
 - Status: proposed, not yet edited.
+
+## 372. History of radiation protection
+- X-rays: "Clarence Madison Dally (1845-1904)": Dally was born in 1865.
+- Radiation protective clothing: "Following Rollins' discovery in 1920 that lead aprons protected against X-rays": Rollins's recommendations date from 1901–1902 (as the article itself says earlier); 1920 is wrong.
+- Nuclear accidents: lists the Goiânia accident (1987) among accidents from improper disposal of cobalt-60; Goiânia involved a caesium-137 teletherapy source.
+- Ocean dumping: "Between 1969 and 1982 … London Dumping Convention of June 11, 1974": the London Convention was signed on 29 December 1972 (in force 1975); NEA-supervised dumping began in 1967.
+- Measured variables: "Three years after its establishment in 1958, UNSCEAR adopted the LNT model": UNSCEAR was established in 1955. Also "In 1971, the USAEC reduced the maximum allowable radiation dose by a factor of 100" needs a source (the 1971 AEC proposal concerned design objectives for reactor effluents).
+- Absorbed dose: "Louis Harold Gray … introduced the unit Rad in the 1930s, which was renamed Gray (Gy) in 1978": the rad was introduced by the ICRU in 1953; the gray was adopted as the SI unit in 1975.
+- Regulations: "The ICRP and the ICRU were established at the Second International Congress of Radiology in Stockholm in 1928": the ICRU was founded at the First Congress in London in 1925.
+- Dosimeters: "OSL dosimetry … was developed by Zenobia Jacobs and Richard Roberts at the University of Wollongong": OSL was introduced for dating by Huntley et al. (1985) and for dosimetry with Al₂O₃:C by Akselrod and McKeever in the 1990s; Jacobs and Roberts are later users in archaeology.
+- Whole body counter: "Since 2003, whole-body counters have been used": whole-body counters date from the 1950s.
+- Polonium murder: "murdered under unexplained circumstances": the 2016 UK public inquiry concluded the killing was carried out by Russian agents, probably approved by the Russian state.
+- Lasers: Er:YAG was developed in 1975, not "at the same time" as CO₂ and Nd:YAG lasers (1964).
+- Microwaves: Spencer's invention dates from 1945 (patent granted 1950).
+- Domestic installation: "Ground fault interrupters" is a mistranslation of German "Netzfreischalter" (demand switches), which are a different device.
+- Legal basis: "Approximately 420,00 persons" (typo).
+- Status: proposed, not yet edited.
