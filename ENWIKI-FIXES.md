@@ -673,3 +673,8 @@
 - Health and medicine, Chromotherapy: "blood irradiation therapy" is described as "a scientifically accepted medical treatment for a number of conditions". The linked article describes light/laser blood irradiation as an alternative-medicine procedure without established efficacy; only irradiation of blood products with ionizing radiation before transfusion is standard practice.
 - Facilitated communication appears twice, under "Health and medicine" and under "Psychology", with different wording; one entry could refer to the other, as is done for Parapsychology.
 - Status: proposed, not yet edited.
+
+## 394. List of publications in physics
+- "Books and treatises before 1900": Galileo's "Dialogue Concerning the Two Chief World Systems" is the only title not italicized.
+- The list is very short for its title: it omits landmark pre-1900 works that have their own articles, e.g. Fourier's "Théorie analytique de la chaleur" (1822), Faraday's "Experimental Researches in Electricity" (1839–55) and Maxwell's "A Treatise on Electricity and Magnetism" (1873), while it includes Maxwell's posthumous "Elementary Treatise" (1881).
+- Status: proposed, not yet edited.

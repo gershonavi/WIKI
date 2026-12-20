@@ -28114,6 +28114,30 @@ def lps_dilution_water():
     f.tight_layout()
     save('LPS-1-dilution-water')
 
+@fig('LPP-1-kepler-carnot')
+def lpp_kepler_carnot():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    moons = [('Io', 421700, 1.769137786), ('Europa', 670900, 3.551181), ('Ganymede', 1070400, 7.15455296), ('Callisto', 1882700, 16.6890184)]
+    a = np.array([m[1] for m in moons]); T = np.array([m[2] for m in moons])
+    a1.loglog(a, T, 'o', color=BLUE, ms=7)
+    for name, x, y in moons:
+        a1.annotate(name, (x, y), xytext=(6, -10), textcoords='offset points', fontsize=8)
+    aa = np.logspace(5.5, 6.4, 50)
+    GM = 126686531.9
+    a1.loglog(aa, 2 * np.pi * np.sqrt(aa ** 3 / GM) / 86400, color=INK, lw=1, label='T = 2π√(a³/GM), GM from JUP365')
+    a1.set_xlabel('mean distance from Jupiter (km)'); a1.set_ylabel('orbital period (days)')
+    a1.set_title("Kepler's third law for Galileo's moons", fontsize=9.5); a1.legend(fontsize=8, loc='upper left')
+    Th = np.linspace(300, 1500, 200)
+    for Tc, col in ((300, BLUE), (350, ORANGE)):
+        Tm = Th[Th >= Tc]
+        a2.plot(Tm, 1 - Tc / Tm, color=col, lw=1.6, label=f'cold reservoir {Tc} K')
+    a2.plot([373.15], [1 - 300 / 373.15], 'o', color=RED)
+    a2.annotate('steam at 100 °C: 19.6 %', (373.15, 0.196), xytext=(560, 0.12), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a2.set_xlabel('hot reservoir temperature (K)'); a2.set_ylabel('Carnot efficiency 1 − T_c/T_h')
+    a2.set_title("Carnot's limit (Réflexions, 1824)", fontsize=9.5); a2.legend(fontsize=8, loc='lower right')
+    f.tight_layout()
+    save('LPP-1-kepler-carnot')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

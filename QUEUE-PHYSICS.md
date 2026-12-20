@@ -499,7 +499,7 @@
 - [x] List of physical quantities
 - [x] List of physics awards
 - [x] List of pseudoscience topics
-- [ ] List of publications in physics
+- [x] List of publications in physics
 - [ ] List of quasiparticles
 - [ ] List of SI electromagnetism units
 - [ ] List of textbooks on relativity
