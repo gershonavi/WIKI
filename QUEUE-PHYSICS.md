@@ -491,7 +491,7 @@
 - [x] List of experiments in physics
 - [x] List of fluid flows named after people
 - [x] List of German physicists
-- [ ] List of Indian physicists
+- [x] List of Indian physicists
 - [ ] List of materials properties
 - [ ] List of neutrino experiments
 - [ ] List of nominees for the Nobel Prize in Physics

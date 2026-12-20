@@ -610,3 +610,8 @@
 - "Vitello" (Witelo) is listed as a German physicist without qualification; his nationality is disputed (Silesian, usually described as of Thuringian–Polish parentage).
 - Image caption "Klau von Klitzing": "Klaus".
 - Status: proposed, not yet edited.
+
+## 386. List of Indian physicists
+- Image caption "Subrahmanyan Chandrashekhar" while the linked article and his own usage is "Chandrasekhar".
+- The list is sorted by the first letter of the full name as written (mostly given names), unlike other "List of … physicists" articles, which sort by surname; worth stating in the lead.
+- Status: proposed, not yet edited.

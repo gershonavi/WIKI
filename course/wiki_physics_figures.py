@@ -27903,6 +27903,34 @@ def lgp_german():
     f.tight_layout()
     save('LGP-1-german')
 
+@fig('LIP-1-indian')
+def lip_indian():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    lines = [218, 314, 459, 762, 790]
+    rel = [0.55, 0.45, 1.0, 0.18, 0.22]
+    x = np.linspace(-900, 900, 3000)
+    T = 295.0
+    spec = np.zeros_like(x)
+    for nu0, a in zip(lines, rel):
+        boltz = np.exp(-1.4388 * nu0 / T)
+        spec += a * np.exp(-((x - nu0) / 6) ** 2)
+        spec += a * boltz * np.exp(-((x + nu0) / 6) ** 2)
+    a1.plot(x, spec, color=BLUE, lw=1.4)
+    a1.annotate('Stokes', (459, 1.0), textcoords='offset points', xytext=(8, -4), fontsize=8)
+    a1.annotate('anti-Stokes (×e^(−hcν̃/kT))', (-459, 0.11), textcoords='offset points', xytext=(-40, 14), fontsize=8)
+    a1.set_xlabel('Raman shift (cm⁻¹)'); a1.set_ylabel('intensity (relative)')
+    a1.set_title('Raman spectrum of CCl₄ (schematic, 295 K)', fontsize=9.5)
+    M = np.linspace(0.2, 1.4575, 400); Mch = 1.4575
+    R = 0.0225 / 2 * M ** (-1 / 3) * np.sqrt(np.clip(1 - (M / Mch) ** (4 / 3), 0, None))
+    a2.plot(M, R * 696000, color=INK, lw=2, label='cold white dwarf, μₑ = 2 (Nauenberg fit)')
+    a2.axvline(Mch, color=RED, ls='--', label='Chandrasekhar mass 1.4575 M☉')
+    a2.plot([1.018], [0.00812 * 696000], 'o', color=BLUE, label='Sirius B')
+    a2.plot([1.35], [2140], 's', color=ORANGE, label='ZTF J1901+1458')
+    a2.set_xlabel('mass (solar masses)'); a2.set_ylabel('radius (km)')
+    a2.set_title('the white-dwarf mass–radius relation', fontsize=9.5); a2.legend(fontsize=8, loc='upper right')
+    f.tight_layout()
+    save('LIP-1-indian')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
