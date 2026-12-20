@@ -27829,6 +27829,31 @@ def lcn_overload():
     f.tight_layout()
     save('LCN-1-overload')
 
+@fig('LEX-1-experiments')
+def lex_experiments():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    V = np.linspace(0, 30, 1200)
+    E1 = 4.9
+    I = np.zeros_like(V)
+    frac = (V % E1) / E1
+    I = (0.2 + V / 30) * (frac ** 1.5) * (1 - 0.15 * np.exp(-((frac - 1) / 0.05) ** 2))
+    a1.plot(V, I, color=BLUE, lw=1.8)
+    for k in range(1, 7):
+        a1.axvline(k * E1, color=GREY, ls=':', lw=0.8)
+    a1.annotate('drops every 4.9 V', (9.8, 0.55), textcoords='offset points', xytext=(8, 12), fontsize=8)
+    a1.set_xlabel('accelerating voltage (V)'); a1.set_ylabel('collector current (arbitrary units)')
+    a1.set_title('Franck–Hertz 1914 (schematic): electrons give up 4.9 eV to mercury', fontsize=9.5)
+    years = [1586, 1643, 1654, 1675, 1747, 1752, 1774, 1790, 1797, 1799, 1803, 1804, 1819, 1838, 1843, 1850,
+             1851, 1851, 1852, 1867, 1867, 1885, 1887, 1897, 1903, 1901, 1905, 1908, 1909, 1913, 1914, 1914,
+             1915, 1919, 1922, 1927, 1924, 1925, 1929, 1932, 1938, 1942, 1945, 1947, 1956, 1956, 1957, 1959,
+             1959, 1964, 1965, 1973, 1976, 1977, 1981, 1983, 1995, 1999, 2004, 2012, 2015]
+    bins = np.arange(1575, 2026, 25)
+    a2.hist(years, bins=bins, color=ORANGE, edgecolor='white')
+    a2.set_xlabel('year'); a2.set_ylabel('experiments in the list (per 25 years)')
+    a2.set_title('the list’s historical experiments over time', fontsize=9.5)
+    f.tight_layout()
+    save('LEX-1-experiments')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

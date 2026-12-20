@@ -488,7 +488,7 @@
 - [x] Introduction to quantum mechanics
 - [x] List of accelerators in particle physics
 - [x] List of common physics notations
-- [ ] List of experiments in physics
+- [x] List of experiments in physics
 - [ ] List of fluid flows named after people
 - [ ] List of German physicists
 - [ ] List of Indian physicists

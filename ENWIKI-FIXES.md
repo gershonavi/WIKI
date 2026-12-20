@@ -586,3 +586,14 @@
 - Greek characters: Λ, cosmological constant, "per second squared": in Einstein's equations Λ has dimension 1/length² (m⁻²); Λc² has s⁻².
 - Other characters: the integral ∫ is given as "unitless"; it carries the units of the integrand times those of the integration variable. A stray table row "|- the area of a shape" also appears before ∂.
 - Status: proposed, not yet edited.
+
+## 383. List of experiments in physics
+- 1586 Delft tower experiment: "Same mass objects fall at the same speed on Earth": the point is that objects of different mass (one ten times heavier) fall together.
+- 1843 Faraday's ice pail experiment: listed under "Electromagnetic induction": it concerns electrostatic induction (charge induced on an enclosing conductor, Gauss's law).
+- 1851 Fizeau experiment: listed as a measurement of the "Speed of light": the 1851 experiment measured light speed in moving water (partial aether drag); Fizeau's speed-of-light measurement was the 1849 toothed wheel.
+- 1901 Trouton–Noble experiment: performed 1902–1903, published 1903.
+- 1923 Davisson–Germer experiment: the confirming experiment was 1927 (1923 was Davisson–Kunsman's unexplained scattering).
+- 1958 Hughes–Drever experiment attributed to Cocconi and Salpeter: they proposed it (1958); the experiments were by Hughes (1959–60) and Drever (1961).
+- 1992 DØ experiment attributed to CERN: DØ is at Fermilab's Tevatron.
+- 1797 Cavendish experiment: Cavendish reported Earth's mean density (1798); G was extracted from his data only later.
+- Status: proposed, not yet edited.
