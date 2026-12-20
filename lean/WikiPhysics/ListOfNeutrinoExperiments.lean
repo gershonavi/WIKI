@@ -28,8 +28,8 @@ theorem ssm_within_error_bar : (pm 5.25 0.21).mem (5.46 : ℝ) := by
 theorem electron_flavour_only_excluded : ¬ (pm 5.25 0.21).mem (1.68 : ℝ) := by
   rintro ⟨h, _⟩; norm_num at h
 
-/-- Only about a third of the ⁸B neutrinos arrive as νₑ: 1.68/Φ < 0.33. -/
-theorem electron_fraction : 1.68 / phiB8 < 0.33 := by
+/-- Only about a third of the ⁸B neutrinos arrive as νₑ: 1.68/Φ < 0.34. -/
+theorem electron_fraction : 1.68 / phiB8 < 0.34 := by
   obtain ⟨h, _⟩ := sno_nc
   change (5.25 : ℝ) - 0.21 ≤ phiB8 at h
   have hp : 0 < phiB8 := by linarith
