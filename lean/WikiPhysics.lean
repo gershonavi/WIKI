@@ -397,6 +397,7 @@ import WikiPhysics.HistoryOfSpectroscopy
 import WikiPhysics.HistoryOfTheBigBangTheory
 import WikiPhysics.HistoryOfThePeriodicTable
 import WikiPhysics.IntroductionToElectromagnetism
+import WikiPhysics.IntroductionToEntropy
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
