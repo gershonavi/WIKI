@@ -481,7 +481,7 @@
 - [x] History of radio
 - [x] History of spectroscopy
 - [x] History of the Big Bang theory
-- [ ] History of the periodic table
+- [x] History of the periodic table
 - [ ] Introduction to electromagnetism
 - [ ] Introduction to entropy
 - [ ] Introduction to general relativity

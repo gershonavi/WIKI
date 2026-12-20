@@ -27670,6 +27670,31 @@ def hbb_cosmology():
     f.tight_layout()
     save('HBB-1-cosmology')
 
+@fig('HPT-1-moseley')
+def hpt_moseley():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    Z = np.array([20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30])
+    E = np.array([3691.68, 4090.6, 4510.84, 4952.20, 5414.72, 5898.75, 6403.84, 6930.32, 7478.15, 8047.78, 8638.86])
+    zz = np.linspace(19.5, 30.5, 50)
+    a1.plot(zz, np.sqrt(0.75 * 13.605693 * (zz - 1)**2), color=GREY, ls='--', label='Moseley: √E = √(3R/4)·(Z − 1)')
+    a1.plot(Z, np.sqrt(E), 'o', color=BLUE, label='measured Kα₁ (Ca to Zn)')
+    a1.plot([27, 28], np.sqrt([6930.32, 7478.15]), 'o', color=RED, ms=8, label='cobalt (27) and nickel (28)')
+    a1.set_xlabel('atomic number Z'); a1.set_ylabel('√(Kα energy / eV)')
+    a1.set_title('Moseley 1913: X-rays count the nuclear charge', fontsize=9.5); a1.legend(fontsize=8, loc='upper left')
+    pairs = [('Ar (18)', 39.948, 'K (19)', 39.098), ('Co (27)', 58.933, 'Ni (28)', 58.693), ('Te (52)', 127.60, 'I (53)', 126.904)]
+    x = 0
+    ticks, labs = [], []
+    for a, wa, b, wb in pairs:
+        a2.bar(x, wa - wb, color=RED, width=0.6)
+        ticks.append(x); labs.append(f'{a} minus {b}')
+        x += 1
+    a2.axhline(0, color=INK, lw=0.8)
+    a2.set_xticks(ticks); a2.set_xticklabels(labs, fontsize=8)
+    a2.set_ylabel('difference in atomic weight')
+    a2.set_title('three pairs where weight order and Z order disagree', fontsize=9.5)
+    f.tight_layout()
+    save('HPT-1-moseley')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -518,3 +518,15 @@
 - 1950 to 1990s: CMB discovery "in 1964": the Penzias–Wilson observations began in 1964 and were published in 1965; the sentence that the prediction "failed to predict the exact temperature" should name Alpher and Herman's 1948 estimate (about 5 K).
 - 1950 to 1990s: Hawking "and others" showing the oscillating universe unworkable (citation needed): the singularity theorems are those of Penrose (1965) and Hawking and Penrose (1970).
 - Status: proposed, not yet edited.
+
+## 376. History of the periodic table
+- History of modern elements: the nine elements known since antiquity "are found in their native form": tin and lead essentially never occur native and native iron is rare (meteoritic); all three were obtained by smelting.
+- First classification: "German physicist Johann Wolfgang Döbereiner": he was a chemist (professor of chemistry at Jena).
+- Comprehensive formalizations: Meyer's curve is described with "the atomic weights … plotted as ordinates … and the atomic volumes as abscissas": the axes are reversed; Meyer plotted atomic volume against atomic weight.
+- Mendeleev's predictions table: modern atomic weight of scandium given as 44.6 (it is 44.956) and of gallium as 69.2 (it is 69.723).
+- Recognition: "Hieronymous Theodor Richter": Hieronymus.
+- Inert gases: "In 1896, Ramsay tested a report of … Hillebrand … found a new element, which he named krypton": Ramsay isolated helium from cleveite in March 1895.
+- Ether footnote: "The notion of ether was disproven by … Einstein in 1905 … accepted … rather quickly": special relativity made the ether superfluous rather than disproving it, and prominent physicists (Lorentz, Michelson) kept it for years.
+- Electron shell: "Pauli … to investigate the length of periods in the periodic table in 1924. Pauli demonstrated that this was not the case." — "this" has no antecedent; the exclusion principle was published in 1925.
+- Atomic number: Van den Broek is said to have "correctly determined the atomic number of all elements up to atomic number 50"; this needs a source (his 1913 assignments relied on A/2 and were not all correct).
+- Status: proposed, not yet edited.
