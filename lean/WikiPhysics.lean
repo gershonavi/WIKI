@@ -395,6 +395,7 @@ import WikiPhysics.HistoryOfRadiationProtection
 import WikiPhysics.HistoryOfRadio
 import WikiPhysics.HistoryOfSpectroscopy
 import WikiPhysics.HistoryOfTheBigBangTheory
+import WikiPhysics.HistoryOfThePeriodicTable
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
