@@ -732,3 +732,16 @@
 - Duplicates: History of chemical physics (under physics and under multidisciplinary chemistry), History of climatology and History of atmospheric chemistry (twice each under Earth science), History of environmental chemistry (under biochemistry and environmental science); quantum mechanics/quantum physics share an identical annotation.
 - Earth science: "as of 2018 the only identified life-bearing planet" — stale date; could be "the only planet known to host life".
 - Status: proposed, not yet edited.
+
+## 402. List of physicists
+- Duplicate entries: Alhazen (965–1040) and Ibn al-Haytham (965–1039) are the same person with different death years; Martin Lewis Perl (under L and P); Heike Kamerlingh Onnes (K and O); Maria Goeppert(-)Mayer (G and M); Émilie du Châtelet (C and D); Charlotte Riefenstahl / Charlotte Houtermans (H and R).
+- Andrea M. Ghez "born 1955" — born 16 June 1965.
+- Andrei Sakharov "(1929–1989)" — born 21 May 1921.
+- Hubert Reeves "(born 1932)" — died 13 October 2023.
+- Deborah S. Jin "(born 1968)" — died 15 September 2016.
+- Robert R. Wilson (Fermilab founder) is labelled "Nobel laureate" — he was not; the 1978 Nobel went to Robert Woodrow Wilson, whose entry lacks the label.
+- Missing Nobel labels: Kip Thorne (2017), Roger Penrose (2020; only "Wolf laureate"), Anton Zeilinger (2022).
+- Thomas Edison: "invented the lightbulb" (incandescent lamps predate him, e.g. Joseph Swan, also listed) and no dates.
+- Lev Gor'kov listed only as "United States" (worked mostly in the USSR until 1992).
+- Formatting: "Phyllis S. Freier … (1921–1992))" double parenthesis; "Abu sahl Al-Quhi – İran" (Turkish dotted İ); "Lars Bildsten (1964)" missing "born"; "Valerie Gibson (born 19??)", "Marissa Giustina (born 19??)".
+- Status: proposed, not yet edited.

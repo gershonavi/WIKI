@@ -28326,6 +28326,32 @@ def ops_earth_age():
     f.tight_layout()
     save('OPS-1-earth-age')
 
+@fig('LPH-1-sirius-b')
+def lph_sirius_b():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    meas = [(1925, 19, 0, 'Adams 1925'), (1954, 21, 5, 'Popper 1954'), (1971, 89, 16, 'Greenstein, Oke, Shipman 1971'),
+            (2005, 80.42, 4.83, 'Barstow et al. 2005'), (2018, 80.65, 0.77, 'Joyce et al. 2018')]
+    for y, v, e, lab in meas:
+        a1.errorbar(y, v, yerr=e if e else None, fmt='o', color=INK if y > 2000 else GREY, capsize=3, ms=5)
+        a1.annotate(lab, (y, v), textcoords='offset points', xytext={2005: (-95, -16), 2018: (-75, 10), 1971: (-40, 22)}.get(y, (6, 6)), fontsize=7.5)
+    a1.axhspan(79.99 - 0.97, 79.99 + 0.97, color=BLUE, alpha=0.25)
+    a1.axhline(79.99, color=BLUE, lw=1, label='GR: $GM/Rc$ = 79.99 km/s')
+    a1.axhline(20, color=ORANGE, ls='--', lw=1, label='Eddington 1924 prediction (20 km/s)')
+    a1.set_xlim(1915, 2030); a1.set_ylim(0, 115)
+    a1.set_xlabel('year'); a1.set_ylabel('gravitational redshift of Sirius B (km/s)')
+    a1.set_title('measuring the redshift of a white dwarf', fontsize=9.5); a1.legend(fontsize=7.5, loc='center left')
+    M = np.linspace(0.2, 1.435, 300); x = M / 1.44
+    R = 0.0112 * np.sqrt(x ** (-2 / 3) - x ** (2 / 3))
+    a2.plot(M, R, color=BLUE, lw=1.6, label='zero-temperature white dwarf (Chandrasekhar, approx.)')
+    a2.axvline(1.44, color=RED, ls='--', lw=1, label='Chandrasekhar limit ≈ 1.44 $M_\\odot$')
+    for m, r, lab in [(1.018, 0.008098, 'Sirius B'), (0.592, 0.01234, 'Procyon B'), (0.573, 0.01308, '40 Eridani B')]:
+        a2.plot(m, r, 'o', color=INK, ms=5); a2.annotate(lab, (m, r), textcoords='offset points', xytext=(6, 4), fontsize=7.5)
+    a2.set_xlabel('mass ($M_\\odot$)'); a2.set_ylabel('radius ($R_\\odot$)')
+    a2.set_xlim(0.2, 1.55); a2.set_ylim(0, 0.022)
+    a2.set_title('white-dwarf mass–radius relation', fontsize=9.5); a2.legend(fontsize=7.5, loc='upper right')
+    f.tight_layout()
+    save('LPH-1-sirius-b')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

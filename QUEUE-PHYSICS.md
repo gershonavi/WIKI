@@ -507,7 +507,7 @@
 - [x] Outline of black holes
 - [x] Outline of fluid dynamics
 - [x] Outline of physical science
-- [ ] List of physicists
+- [x] List of physicists
 - [ ] Timeline of chemical element discoveries
 - [ ] Timeline of cosmological theories
 - [ ] Timeline of discovery of Solar System planets and their moons
