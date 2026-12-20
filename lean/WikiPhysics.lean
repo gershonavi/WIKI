@@ -388,6 +388,7 @@ import WikiPhysics.HistoryOfElectromagneticTheory
 import WikiPhysics.HistoryOfEntropy
 import WikiPhysics.HistoryOfGeneralRelativity
 import WikiPhysics.HistoryOfGeophysics
+import WikiPhysics.HistoryOfGravitationalTheory
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

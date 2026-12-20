@@ -473,7 +473,7 @@
 - [x] History of electromagnetic theory
 - [x] History of entropy
 - [x] History of general relativity
-- [ ] History of geophysics
+- [x] History of geophysics
 - [ ] History of gravitational theory
 - [ ] History of materials science
 - [ ] History of optics

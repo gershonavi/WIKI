@@ -27475,6 +27475,53 @@ def hgr_tests():
     f.tight_layout()
     save('HGR-1-tests')
 
+@fig('HGP-1-earth')
+def hgp_earth():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    names = ['surface rocks (granite)', 'Maskelyne & Hutton 1774–78', 'Cavendish 1798', 'today (GM, G, R)']
+    v = [2.7, 4.5, 5.448, 5.5134]; e = [0, 0, 0.033, 0]
+    cols = [GREY, ORANGE, BLUE, GREEN]
+    for i, (x, s, c) in enumerate(zip(v, e, cols)):
+        a1.errorbar(x, i, xerr=s if s else None, fmt='o', color=c, capsize=4, lw=2, ms=7)
+        a1.text(x, i + 0.2, f'{x:g}', ha='center', fontsize=8)
+    a1.set_yticks(range(4)); a1.set_yticklabels(names, fontsize=8); a1.set_xlim(2, 6.3); a1.set_ylim(-0.5, 3.6)
+    a1.set_xlabel('mean density of the Earth (g/cm³)'); a1.set_title('weighing the Earth', fontsize=10)
+    dt = np.linspace(0, 120, 200)
+    for vp, vs, c in [(6.0, 3.5, BLUE), (8.0, 4.5, RED)]:
+        a2.plot(dt, dt * vp * vs / (vp - vs), color=c, lw=2, label=f'vP = {vp}, vS = {vs} km/s')
+    a2.plot([60], [60 * 6 * 3.5 / 2.5], 'o', color=INK)
+    a2.annotate('60 s → 504 km', (60, 504), textcoords='offset points', xytext=(8, -14), fontsize=8)
+    a2.set_xlabel('S minus P arrival time (s)'); a2.set_ylabel('distance to the earthquake (km)')
+    a2.set_title('locating an earthquake from one seismogram', fontsize=10); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('HGP-1-earth')
+
+@fig('HGT-1-equivalence')
+def hgt_equivalence():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    yr = [1687, 1832, 1922, 1964, 1972, 2008, 2022]
+    eta = [1e-3, 2e-5, 5e-9, 1e-11, 1e-12, 2e-13, 2.7e-15]
+    nm = ['Newton (pendulums)', 'Bessel', 'Eötvös, Pekár, Fekete', 'Roll, Krotkov, Dicke', 'Braginsky, Panov', 'Eöt-Wash', 'MICROSCOPE']
+    a1.semilogy(yr, eta, 'o-', color=BLUE)
+    for x, y, n in zip(yr, eta, nm):
+        a1.annotate(n, (x, y), textcoords='offset points', xytext=(-6 if x > 1950 else 6, 5), fontsize=7.5,
+                    ha='right' if x > 1950 else 'left')
+    a1.set_xlabel('year'); a1.set_ylabel('limit on η = Δa / a')
+    a1.set_title('do all bodies fall alike? (weak equivalence principle)', fontsize=9.5)
+    names = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Halley']
+    a = np.array([0.387, 0.723, 1.0, 1.524, 5.203, 9.537, 19.19, 30.07, 17.83])
+    T = np.array([0.241, 0.615, 1.0, 1.881, 11.86, 29.46, 84.01, 164.8, 75.3])
+    aa = np.logspace(-0.5, 1.6, 50)
+    a2.loglog(aa, aa ** 1.5, color=GREY, ls='--', label='T = a^(3/2)')
+    a2.loglog(a[:-1], T[:-1], 'o', color=BLUE, label='planets')
+    a2.loglog(a[-1:], T[-1:], 's', color=RED, label='Halley’s comet')
+    for x, y, n in zip(a, T, names):
+        a2.annotate(n, (x, y), textcoords='offset points', xytext=(-38, 5) if n == 'Halley' else (5, -9), fontsize=7)
+    a2.set_xlabel('semi-major axis (AU)'); a2.set_ylabel('period (years)'); a2.legend(fontsize=8)
+    a2.set_title('Kepler’s third law, explained by inverse-square gravity', fontsize=9.5)
+    f.tight_layout()
+    save('HGT-1-equivalence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

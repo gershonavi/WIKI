@@ -435,3 +435,11 @@
 - Schwarzschild solution: "Since the field equations are non-linear, Einstein assumed that they were unsolvable [citation needed]": unsourced; Einstein himself solved them approximately (Mercury, light bending) in November 1915.
 - Cosmological constant: the order of the paragraph implies Λ was added after Friedmann (1922) and Lemaître; Einstein introduced it in 1917. The "biggest blunder" quote is known only through Gamow and should be attributed.
 - Status: proposed, not yet edited.
+
+## 368. History of geophysics
+- Earth's interior: "This led to scientists like Inge Lehmann discovering the presence of the Earth's core in 1936": Lehmann discovered the inner core in 1936; the core itself was identified by Oldham (1906) and its depth fixed by Gutenberg (1914).
+- Oceanography: "The Ocean Drilling Program started in 1966": the Deep Sea Drilling Project began in 1966–68; the Ocean Drilling Program succeeded it in 1985.
+- Atmospheric influences: "Volcanoes form when two plates meet and one subducts underneath the other. They thus form along most plate boundaries": volcanoes also form at divergent boundaries (mid-ocean ridges, Iceland) and at intraplate hotspots (Hawaii), and transform boundaries are largely non-volcanic.
+- Instrumental period: "The thermoscope, or Galileo thermometer, was constructed by Galileo Galilei in 1607": the floating-sphere "Galileo thermometer" was invented in the 17th century by the Accademia del Cimento, not by Galileo; his thermoscope dates from about 1593.
+- Geomagnetism: the explanation of the aurora as energy "stored" by field lines that "expand" and "contract" is oversimplified and unsourced.
+- Status: proposed, not yet edited.
