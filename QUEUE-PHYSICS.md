@@ -482,7 +482,7 @@
 - [x] History of spectroscopy
 - [x] History of the Big Bang theory
 - [x] History of the periodic table
-- [ ] Introduction to electromagnetism
+- [x] Introduction to electromagnetism
 - [ ] Introduction to entropy
 - [ ] Introduction to general relativity
 - [ ] Introduction to quantum mechanics

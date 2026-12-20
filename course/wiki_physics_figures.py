@@ -27695,6 +27695,27 @@ def hpt_moseley():
     f.tight_layout()
     save('HPT-1-moseley')
 
+@fig('IEM-1-fields')
+def iem_fields():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    r = np.logspace(-3, 1, 200)
+    for I, col in [(1, BLUE), (10, GREEN), (100, RED)]:
+        a1.loglog(r, 2e-7 * I / r * 1e6, color=col, lw=2, label=f'I = {I} A')
+    a1.axhline(50, color=GREY, ls='--', label="Earth's field, about 50 μT")
+    a1.set_xlabel('distance from the wire r (m)'); a1.set_ylabel('B (μT)')
+    a1.set_title('straight wire: B = μ₀I/(2πr)', fontsize=9.5); a1.legend(fontsize=8, loc='upper right')
+    t = np.linspace(0, 5, 300)
+    a2.plot(t, 1 - np.exp(-t), color=BLUE, lw=2, label='capacitor voltage V/V₀ (RC circuit)')
+    a2.plot(t, np.exp(-t), color=ORANGE, lw=2, label='charging current I/I₀ (RC circuit)')
+    a2.plot(t, 1 - np.exp(-t), color=GREEN, lw=1.2, ls=':', label='inductor current I/I₀ (RL circuit), same curve')
+    a2.axvline(1, color=GREY, ls='--', lw=1)
+    a2.annotate('t = τ: 63.2 %', (1, 0.632), textcoords='offset points', xytext=(8, -4), fontsize=8)
+    a2.plot([1], [0.632], 'o', color=INK)
+    a2.set_xlabel('time t / τ   (τ = RC or L/R)'); a2.set_ylabel('fraction of final value')
+    a2.set_title('charging a capacitor, switching on an inductor', fontsize=9.5); a2.legend(fontsize=8, loc='center right')
+    f.tight_layout()
+    save('IEM-1-fields')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

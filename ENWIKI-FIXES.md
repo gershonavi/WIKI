@@ -530,3 +530,13 @@
 - Electron shell: "Pauli … to investigate the length of periods in the periodic table in 1924. Pauli demonstrated that this was not the case." — "this" has no antecedent; the exclusion principle was published in 1925.
 - Atomic number: Van den Broek is said to have "correctly determined the atomic number of all elements up to atomic number 50"; this needs a source (his 1913 assignments relied on A/2 and were not all correct).
 - Status: proposed, not yet edited.
+
+## 377. Introduction to electromagnetism
+- Lead: Einstein "showed that the magnetic field arises through the relativistic motion of the electric field and thus magnetism is merely a side effect of electricity": overstated; relativity shows E and B are components of one field tensor that mix under boosts, but not all magnetism (e.g. spin magnetism) follows from Coulomb's law plus relativity.
+- Inductors: "The greater the current I, the greater the energy stored in the magnetic field and the lower the inductance": inductance of a linear inductor does not depend on the current (Φ_B ∝ I); the energy ½LI² grows with I².
+- Other circuit components: the capacitor "passes low frequency alternating current": reversed; the impedance 1/(ωC) blocks DC and low frequencies and passes high frequencies.
+- Superconductors: "Superconductivity can only be explained by the quantum mechanical Pauli exclusion principle … all the electrons can fall to the same energy level": misleading; pairing comes from the phonon-mediated attraction (BCS), and only the pairs, not the electrons, condense.
+- Conductors: property 4 ("The net electric flux through a surface is proportional to the charge enclosed") is Gauss's law in general, not a property of conductors; the conductor property is that excess charge resides on the surface.
+- Semiconductors: "solar cells which become more conductive the more energy they receive from photons" describes photoconductivity, not how a solar cell produces power (photovoltaic effect at a p–n junction). Also "Silicon is an example of a semiconductors" (grammar).
+- Circuit laws: "the sum of the resultant split currents is equal to the incoming circuit": "incoming current".
+- Status: proposed, not yet edited.
