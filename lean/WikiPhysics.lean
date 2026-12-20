@@ -420,6 +420,7 @@ import WikiPhysics.ListOfTextbooksOnRelativity
 import WikiPhysics.OutlineOfAppliedPhysics
 import WikiPhysics.OutlineOfBlackHoles
 import WikiPhysics.OutlineOfFluidDynamics
+import WikiPhysics.OutlineOfPhysicalScience
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
