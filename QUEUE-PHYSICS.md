@@ -506,7 +506,7 @@
 - [x] Outline of applied physics
 - [x] Outline of black holes
 - [x] Outline of fluid dynamics
-- [ ] Outline of physical science
+- [x] Outline of physical science
 - [ ] List of physicists
 - [ ] Timeline of chemical element discoveries
 - [ ] Timeline of cosmological theories

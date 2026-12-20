@@ -28295,6 +28295,37 @@ def ofd_wall_law():
     f.tight_layout()
     save('OFD-1-wall-law')
 
+@fig('OPS-1-earth-age')
+def ops_earth_age():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    est = [(1650, 6.0e3, 'Ussher', (5, 4)), (1778, 7.5e4, 'Buffon', (5, 4)), (1862, 9.8e7, 'Kelvin', (-38, 4)),
+           (1899, 9.0e7, 'Joly (salt)', (5, -10)), (1913, 1.6e9, 'Holmes 1913', (-40, -14)),
+           (1947, 3.35e9, 'Holmes 1947', (6, -12)), (1956, 4.55e9, 'Patterson 1956', (-30, 8))]
+    for y, a, lab, off in est:
+        a1.semilogy(y, a, 'o', color=GREY if y < 1900 else BLUE, ms=5)
+        a1.annotate(lab, (y, a), textcoords='offset points', xytext=off, fontsize=7.5)
+    a1.errorbar([1862], [9.8e7], yerr=[[7.8e7], [3.0e8]], fmt='none', ecolor=GREY, capsize=3)
+    a1.axhspan(4.49e9, 4.59e9, color=RED, alpha=0.25)
+    a1.axhline(4.54e9, color=RED, lw=1, label='4.54 ± 0.05 Gyr (Dalrymple 2001)')
+    a1.set_xlim(1620, 2010); a1.set_ylim(1e3, 3e10)
+    a1.set_xlabel('year of the estimate'); a1.set_ylabel('estimated age of the Earth (years)')
+    a1.set_title('estimates of the age of the Earth', fontsize=9.5); a1.legend(fontsize=7.5, loc='lower right')
+    t = np.linspace(0, 4.54, 300)
+    l8, l5 = 0.155125, 0.98485
+    a2.plot(t, np.exp(-l8 * t) * 100, color=BLUE, lw=1.6, label='uranium-238 left (half-life 4.47 Gyr)')
+    a2.plot(t, np.exp(-l5 * t) * 100, color=ORANGE, lw=1.6, label='uranium-235 left (half-life 0.70 Gyr)')
+    r = 100 / 137.88 * np.exp((l5 - l8) * (4.54 - t))
+    a2.plot(t, r / (1 + r / 100), color=RED, ls='--', lw=1.4, label='uranium-235 share of uranium (%)')
+    for tt, lab in [(4.54 - 2.0, 'Oklo reactor\n(2 Gyr ago): 3.7%'), (4.54, 'today: 0.72%'), (0, 'at formation: 24%')]:
+        rr = 100 / 137.88 * np.exp((l5 - l8) * (4.54 - tt)); v = rr / (1 + rr / 100)
+        a2.plot(tt, v, 'o', color=RED, ms=4)
+        a2.annotate(lab, (tt, v), textcoords='offset points', xytext=(-60 if tt > 4 else 6, 6), fontsize=7.5, color=RED)
+    a2.set_yscale('log'); a2.set_ylim(0.3, 200)
+    a2.set_xlabel('time since the Earth formed (Gyr)'); a2.set_ylabel('percent')
+    a2.set_title('uranium since the Earth formed', fontsize=9.5); a2.legend(fontsize=7.5, loc='lower left')
+    f.tight_layout()
+    save('OPS-1-earth-age')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

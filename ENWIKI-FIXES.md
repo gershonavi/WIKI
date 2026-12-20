@@ -722,3 +722,13 @@
 - "Airy wave theory – Fluid dynamics theory on gravity waves": could clarify "surface gravity waves" to avoid confusion with gravitational waves.
 - People: "John D. Anderson – American curator" omits that he is an aeronautical engineer and textbook author; Petre Roman listed only as "Prime Minister of Romania" without the fluid-mechanics reason for inclusion.
 - Status: proposed, not yet edited.
+
+## 401. Outline of physical science
+- History list, several annotations are garbled by the "history of the" prefix: "History of psychophysics – history of the quantitatively investigates…", "History of bioinorganic chemistry – history of the examines…", "History of molecular mechanics – history of the uses Newtonian mechanics…", "History of Femtochemistry – history of the Femtochemistry is…", "History of phytochemistry – history of the strict sense…", "History of natural product chemistry – … – history of the found in nature…".
+- "History of Flavor chemistry – history of someone who uses chemistry…" describes the profession (flavorist), not the field.
+- "History of plasma physics – history of the state of matter…" describes plasma, not plasma physics.
+- "History of theory of relativity –" has an empty annotation.
+- "History of stellar astronomy" annotation repeats the definition of astronomy as a whole (planets, comets, nebulae, galaxies, CMB) instead of the study of stars.
+- Duplicates: History of chemical physics (under physics and under multidisciplinary chemistry), History of climatology and History of atmospheric chemistry (twice each under Earth science), History of environmental chemistry (under biochemistry and environmental science); quantum mechanics/quantum physics share an identical annotation.
+- Earth science: "as of 2018 the only identified life-bearing planet" — stale date; could be "the only planet known to host life".
+- Status: proposed, not yet edited.
