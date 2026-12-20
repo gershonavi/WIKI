@@ -28016,6 +28016,32 @@ def nnp_first_nominations():
     f.tight_layout()
     save('NNP-2-first-nominations')
 
+@fig('LPC-1-constants')
+def lpc_constants():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4), gridspec_kw={'width_ratios': [1.15, 1]})
+    data = [('cosmological constant Λ', 0.027), ('sin²θ_W (on-shell)', 1.0e-3), ('m_W / m_Z', 1.5e-4),
+            ('tau mass', 6.8e-5), ('G (gravitation)', 2.2e-5), ('Fermi constant G_F', 5.1e-7),
+            ('molar volume of Si', 4.9e-8), ('muon mass', 2.2e-8), ('neutron mass', 5.1e-10),
+            ('electron mass', 3.1e-10), ('fine-structure α', 1.6e-10), ('m_p / m_e', 1.7e-11),
+            ('Rydberg R∞', 1.1e-12), ('electron g-factor', 1.8e-13)]
+    names = [d[0] for d in data]; vals = [d[1] for d in data]
+    cols = [RED if v > 1e-6 else (ORANGE if v > 1e-10 else BLUE) for v in vals]
+    a1.barh(range(len(data)), vals, color=cols)
+    a1.set_xscale('log'); a1.set_yticks(range(len(data))); a1.set_yticklabels(names, fontsize=8)
+    a1.invert_yaxis(); a1.set_xlabel('relative standard uncertainty (CODATA 2022; Λ: Planck 2018)')
+    a1.set_title('how well the measured constants are known', fontsize=9.5)
+    h = 6.62607015e-34; c = 299792458.0; k = 1.380649e-23; b = 2.897771955e-3
+    lam = np.linspace(0.05e-6, 3e-6, 1500)
+    for T, col in ((5772, ORANGE), (4000, RED), (3000, INK)):
+        B = 2 * h * c**2 / lam**5 / np.expm1(h * c / (lam * k * T))
+        a2.plot(lam * 1e6, B / 1e13, color=col, lw=1.5, label=f'T = {T} K')
+        a2.axvline(b / T * 1e6, color=col, ls=':', lw=1)
+    a2.set_xlabel('wavelength (μm)'); a2.set_ylabel('spectral radiance (10¹³ W·m⁻³·sr⁻¹)')
+    a2.set_title('Planck spectra; dotted: Wien peak λ = b/T', fontsize=9.5)
+    a2.legend(fontsize=8)
+    f.tight_layout()
+    save('LPC-1-constants')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

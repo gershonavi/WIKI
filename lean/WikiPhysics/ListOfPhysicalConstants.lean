@@ -44,7 +44,7 @@ theorem quarter_excluded : ¬ (pm 0.22305 0.00023).mem (0.25 : ℝ) := by
 theorem msbar_excluded : ¬ (pm 0.22305 0.00023).mem (0.23122 : ℝ) := by
   rintro ⟨_, h⟩; norm_num at h
 
-/-- cos θ_W = m_W/m_Z lies between 0.8813 and 0.8816 (its square, 1 − sin²θ_W, between 0.7767 and 0.7773) for any value in the bar. -/
+/-- cos θ_W = m_W/m_Z lies between 0.8813 and 0.8817 (its square, 1 − sin²θ_W, between 0.7767 and 0.7773) for any value in the bar. -/
 theorem cos_sq_window : (0.7767 : ℝ) < 1 - sin2W ∧ 1 - sin2W < 0.7773 := by
   obtain ⟨h1, h2⟩ := codata2022
   change (0.22305 : ℝ) - 0.00023 ≤ sin2W at h1

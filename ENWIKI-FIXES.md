@@ -647,3 +647,9 @@
 - Vladimir Zworykin: nominator's name "Vitomir H. Pavloviћ" mixes a Cyrillic letter into the Latin spelling, and Cyrillic place name "Опланићи" is left untranslated.
 - Henri Bouasse / Neville Chamberlain: the Chamberlain remark and its footnote are placed inside Bouasse's notes cell, so the joint nomination is unclear.
 - Status: proposed, not yet edited.
+
+## 390. List of physical constants
+- Weak mixing angle row: the symbol column defines sin²θ_W = 1 − (m_W/m_Z)², but the value column also lists 0.23121(4) (MS-bar) and 0.23153(4) (effective angle), which are not given by that formula; the row mixes three different definitions under one defining equation.
+- Wien entropy displacement law constant (3.002916077… × 10⁻³ m⋅K): no reference and no defining expression, unlike the other two Wien constants.
+- Cosmological constant row: the reference cell is empty, although the footnotes name Planck Collaboration values.
+- Status: proposed, not yet edited.
