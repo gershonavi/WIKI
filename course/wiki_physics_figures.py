@@ -27404,6 +27404,30 @@ def hcm_moon():
     f.tight_layout()
     save('HCM-1-moon')
 
+@fig('HEM-1-coulomb')
+def hem_coulomb():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    yr = [1773, 1873, 1936, 1970, 1971]
+    bd = [2e-2, 1 / 21600, 2e-9, 1.3e-13, 2.7e-16 + 3.1e-16]
+    nm = ['Cavendish', 'Maxwell', 'Plimpton & Lawton', 'Bartlett et al.', 'Williams, Faller & Hill']
+    a1.semilogy(yr, bd, 'o-', color=BLUE, lw=1.5)
+    for x, y, n in zip(yr, bd, nm):
+        a1.annotate(n, (x, y), textcoords='offset points', xytext=(-10 if x > 1950 else 6, 6), fontsize=8,
+                    ha='right' if x > 1950 else 'left')
+    a1.set_xlabel('year'); a1.set_ylabel('upper limit on |δ| in F ∝ 1/r^(2+δ)')
+    a1.set_title('testing the inverse-square law with a charged shell', fontsize=9.5)
+    names = ['Fizeau 1849 (light)', 'Weber–Kohlrausch 1856 (units)', 'Foucault 1862 (light)', 'Maxwell 1868 (units)']
+    v = [315000, 310740, 298000, 288000]; e = [0, 0, 500, 0]
+    cols = [ORANGE, BLUE, ORANGE, BLUE]
+    for i, (n, x, s, c) in enumerate(zip(names, v, e, cols)):
+        a2.errorbar(x, i, xerr=s if s else None, fmt='o', color=c, capsize=4, lw=2)
+    a2.axvline(299792.458, color=GREEN, ls='--', label='today: 299,792.458 km/s')
+    a2.set_yticks(range(4)); a2.set_yticklabels(names, fontsize=8); a2.set_ylim(-0.6, 3.6)
+    a2.set_xlabel('speed (km/s)'); a2.legend(fontsize=8, loc='lower right')
+    a2.set_title('speed of light vs ratio of electric units, 19th century', fontsize=9.5)
+    f.tight_layout()
+    save('HEM-1-coulomb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

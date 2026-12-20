@@ -400,3 +400,22 @@
 - Modern physics: "Quantum mechanics … was also updated in the 1915 to quantum field theory": quantum field theory dates from the late 1920s (Dirac 1927, Heisenberg–Pauli 1929); 1915 is wrong.
 - Analytical mechanics: "The first was constructed in 1788 by Euler and Joseph Louis Lagrange": Euler died in 1783; 1788 is the date of Lagrange's Mécanique analytique. Suggest "developed by Euler and Lagrange and published by Lagrange in 1788".
 - Status: proposed, not yet edited.
+
+## 365. History of electromagnetic theory
+- Late 18th century: "Nicholson and Cavendish (1780) produced the decomposition of water by means of the electric current, using Volta's pile": it was William Nicholson and Anthony Carlisle, in 1800 (the pile itself dates from 1800).
+- Late 18th century: "In a letter to Peter Comlinson" → "Peter Collinson".
+- Late 18th century: "On 10 May 1742 Thomas-François Dalibard … obtained results … somewhat prior to the date of Franklin's experiment": the Marly experiment was 10 May 1752.
+- Leyden jar: "Capacitance was first observed by Von Kleist of Leyden in 1754": von Kleist was in Pomerania, not Leiden, and his observation was in 1745 (the same section gives "11 October 1744" for the invention; the usual date is 11 October 1745).
+- Electric machine: "Ingenhousz, during 1746, invented electric machines made of plate glass": Ingenhousz was born in 1730; plate machines date from the 1760s–1770s (Ramsden, Ingenhousz).
+- "Prof. Luigi Alyisio Galvani of Bologna" → "Luigi Aloisio Galvani"; "In 1790" — his frog observations were in the 1780s and published in 1791.
+- Aepinus's book title "Tentamen Theoria Electricitatis et Magnetism" → "Tentamen theoriae electricitatis et magnetismi".
+- End of 19th century: "while in 1887, Clifford wrote": W. K. Clifford died in 1879.
+- "coined the term electron in 1894": Stoney coined it in 1891.
+- Michelson–Morley: "Primarily for this work, Michelson was awarded the Nobel Prize in 1907": the citation was for his optical precision instruments and spectroscopic and metrological investigations.
+- 20th century: "Around 1864, Karol Olszewski and Wroblewski predicted…": Wróblewski was born in 1845; their joint work (liquefying oxygen and nitrogen) was in 1883.
+- 20th century: Onnes liquefied helium on 10 July 1908, but superconductivity was discovered in 1911, not "achieved" in 1908.
+- Brush wind turbine: "designed and constructed in 1887–88 … operated from 1886 until 1900": internally inconsistent dates.
+- Mid-20th century: "Paul Dirac, who, during 1920, was first able to compute the coefficient of spontaneous emission": this was 1927.
+- Electroweak theory: "The W and Z bosons were discovered experimentally in 1981": they were discovered at CERN in 1983.
+- 21st century: "electric double-layer capacitors … had been for low-voltage electronics" — a verb is missing.
+- Status: proposed, not yet edited.

@@ -470,7 +470,7 @@
 - [x] Outline of acoustics
 - [x] List of American Physical Society prizes and awards
 - [x] History of classical mechanics
-- [ ] History of electromagnetic theory
+- [x] History of electromagnetic theory
 - [ ] History of entropy
 - [ ] History of general relativity
 - [ ] History of geophysics
