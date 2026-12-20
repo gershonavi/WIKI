@@ -443,3 +443,13 @@
 - Instrumental period: "The thermoscope, or Galileo thermometer, was constructed by Galileo Galilei in 1607": the floating-sphere "Galileo thermometer" was invented in the 17th century by the Accademia del Cimento, not by Galileo; his thermoscope dates from about 1593.
 - Geomagnetism: the explanation of the aurora as energy "stored" by field lines that "expand" and "contract" is oversimplified and unsourced.
 - Status: proposed, not yet edited.
+
+## 369. History of gravitational theory
+- Modern era: "a negative pressure field, a concept later coined 'dark energy'—found in 2013 to have composed around 68.3% of the early universe": the inflaton is not dark energy; and the Planck 2013 fractions (68.3% dark energy, 26.8% dark matter) refer to the present universe, not the early universe (where dark energy was negligible). The same error appears for dark matter.
+- "Jacobus Kapteyn proposed the existence of dark matter, an unseen force": dark matter is unseen matter, not a force.
+- General relativity tests: "The time delay of light … was first identified by Irwin Shapiro in 1964 in interplanetary spacecraft signals": Shapiro predicted it in 1964; it was first measured with radar echoes from Mercury and Venus in 1967–68.
+- "Oskar Klein in 1921 gave a physical interpretation": Klein's paper is from 1926 (Kaluza's is 1921).
+- Newton section: "By the end of the 19th century, Le Verrier showed that the orbit of Mercury…": Le Verrier's analysis was published in 1859 (he died in 1877).
+- "General relativity was proven in 1919": overstated; 1919 was a confirmation of light deflection, with sizeable errors.
+- Brahmagupta quotation carries two "failed verification" tags and a stray ").}}" in the text.
+- Status: proposed, not yet edited.

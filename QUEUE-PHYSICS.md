@@ -474,7 +474,7 @@
 - [x] History of entropy
 - [x] History of general relativity
 - [x] History of geophysics
-- [ ] History of gravitational theory
+- [x] History of gravitational theory
 - [ ] History of materials science
 - [ ] History of optics
 - [ ] History of radiation protection

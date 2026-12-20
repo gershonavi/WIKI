@@ -27522,6 +27522,27 @@ def hgt_equivalence():
     f.tight_layout()
     save('HGT-1-equivalence')
 
+@fig('HMS-1-nacl')
+def hms_nacl():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    a = 0.56402; lam = 0.15406
+    tt = np.linspace(20, 60, 2000); y = np.zeros_like(tt)
+    peaks = [((1, 1, 1), 0.13), ((2, 0, 0), 1.0), ((2, 2, 0), 0.6), ((2, 2, 2), 0.17)]
+    for hkl, I in peaks:
+        d = a / np.sqrt(sum(h * h for h in hkl)); t0 = 2 * np.degrees(np.arcsin(lam / (2 * d)))
+        y += I * np.exp(-0.5 * ((tt - t0) / 0.12) ** 2)
+        a1.annotate(''.join(map(str, hkl)), (t0, I), textcoords='offset points', xytext=(0, 4), ha='center', fontsize=8)
+    a1.plot(tt, y, color=BLUE, lw=1.5)
+    a1.set_xlabel('2θ (degrees), Cu Kα, λ = 0.15406 nm'); a1.set_ylabel('relative intensity (schematic)')
+    a1.set_title('Bragg peaks of rock salt, a = 0.56402 nm', fontsize=9.5); a1.set_ylim(0, 1.15)
+    L = np.logspace(-1, 2, 200)
+    a2.loglog(L, 1 / L, color=RED, lw=2, label='strength ∝ L², weight ∝ L³: ratio ∝ 1/L')
+    a2.axhline(1, color=GREY, ls=':')
+    a2.set_xlabel('scale factor of a beam or a bone'); a2.set_ylabel('strength / weight (relative)')
+    a2.set_title('Galileo’s square–cube law (Two New Sciences, 1638)', fontsize=9.5); a2.legend(fontsize=8)
+    f.tight_layout()
+    save('HMS-1-nacl')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
