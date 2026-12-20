@@ -483,7 +483,7 @@
 - [x] History of the Big Bang theory
 - [x] History of the periodic table
 - [x] Introduction to electromagnetism
-- [ ] Introduction to entropy
+- [x] Introduction to entropy
 - [ ] Introduction to general relativity
 - [ ] Introduction to quantum mechanics
 - [ ] List of accelerators in particle physics

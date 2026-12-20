@@ -540,3 +540,10 @@
 - Semiconductors: "solar cells which become more conductive the more energy they receive from photons" describes photoconductivity, not how a solar cell produces power (photovoltaic effect at a p–n junction). Also "Silicon is an example of a semiconductors" (grammar).
 - Circuit laws: "the sum of the resultant split currents is equal to the incoming circuit": "incoming current".
 - Status: proposed, not yet edited.
+
+## 378. Introduction to entropy
+- Missing information: "If we take the base-2 logarithm of W, it will yield the average number of questions we must ask about the microstate of the physical system to determine its macrostate": reversed; log₂W is the number of yes/no questions needed to determine the microstate given the macrostate (as the same section correctly says a few lines earlier).
+- Explanation: "According to the first law … the loss δq of heat will result in a decrease in the internal energy": only when no work is done on or by the system.
+- Alternate explanations: "the amount of entropy lost by the hot system, multiplied by the temperature of the cold system, is the amount of energy that cannot converted to work": holds for the reversible process; also "cannot be converted" (missing "be").
+- Statistical mechanics: "Suppose we only know the total number of heads?." (stray "?.").
+- Status: proposed, not yet edited.

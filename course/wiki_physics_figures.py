@@ -27716,6 +27716,28 @@ def iem_fields():
     f.tight_layout()
     save('IEM-1-fields')
 
+@fig('IEN-1-coins')
+def ien_coins():
+    from math import lgamma, log
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    for N, col in [(10, GREY), (100, BLUE), (1000, GREEN), (10000, RED)]:
+        n = np.arange(N + 1)
+        lw = np.array([lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1) for k in n])
+        p = np.exp(lw - N * log(2))
+        a1.plot(n / N, p * N, color=col, lw=1.8, label=f'N = {N}')
+    a1.set_xlabel('fraction of heads n/N'); a1.set_ylabel('probability density')
+    a1.set_title('most microstates sit near half heads', fontsize=9.5); a1.legend(fontsize=8, loc='upper right')
+    x = np.linspace(0.001, 0.999, 300)
+    a2.plot(x, -(x * np.log2(x) + (1 - x) * np.log2(1 - x)), color=INK, lw=2, label='Shannon: −x log₂x − (1−x) log₂(1−x)')
+    for N, col in [(10, GREY), (100, BLUE), (1000, GREEN)]:
+        n = np.arange(1, N)
+        lw = np.array([lgamma(N + 1) - lgamma(k + 1) - lgamma(N - k + 1) for k in n]) / log(2)
+        a2.plot(n / N, lw / N, 'o' if N == 10 else '-', color=col, ms=4, lw=1.2, label=f'log₂W / N, N = {N}')
+    a2.set_xlabel('fraction of heads n/N'); a2.set_ylabel('entropy per coin (bits)')
+    a2.set_title('Boltzmann’s log W per coin approaches Shannon’s entropy', fontsize=9.5); a2.legend(fontsize=8, loc='lower center')
+    f.tight_layout()
+    save('IEN-1-coins')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
