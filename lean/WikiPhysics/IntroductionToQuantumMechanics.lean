@@ -72,7 +72,9 @@ theorem schwinger_excluded : ¬ theoryWindow.mem (xa / 2) := by
   linarith
 
 theorem dirac_excluded : ¬ theoryWindow.mem (0 : ℝ) := by
-  rintro ⟨h, _⟩; norm_num at h
+  rintro ⟨h, _⟩
+  change (0.00115965218059 : ℝ) - 1e-10 ≤ 0 at h
+  norm_num at h
 
 /-- The measured anomaly agrees with third-order QED to better than 1.1 × 10⁻¹⁰. -/
 theorem measured_close_to_qed3 : |ae - qed3 xa| < 1.1e-10 := by
