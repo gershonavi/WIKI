@@ -27636,6 +27636,40 @@ def hsp_hydrogen():
     f.tight_layout()
     save('HSP-1-hydrogen')
 
+@fig('HBB-1-cosmology')
+def hbb_cosmology():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    h = 6.62607015e-34; k = 1.380649e-23; c = 299792458.0
+    nu = np.linspace(1e9, 700e9, 600)
+    for T, col in [(2.72548, BLUE), (3.18, GREY)]:
+        B = 2 * h * nu**3 / c**2 / np.expm1(h * nu / (k * T)) * 1e18
+        a1.plot(nu / 1e9, B, color=col, lw=2 if col == BLUE else 1.3,
+                ls='-' if col == BLUE else '--', label=f'black body, T = {T:g} K' + ('' if col == BLUE else ' (Eddington 1926)'))
+    a1.axvline(160.2, color=BLUE, ls=':', lw=1)
+    a1.annotate('peak 160.2 GHz', (160.2, 0.3), textcoords='offset points', xytext=(6, 0), fontsize=8)
+    a1.plot([4.08], [2 * h * 4.08e9**3 / c**2 / np.expm1(h * 4.08e9 / (k * 2.72548)) * 1e18], 'o', color=ORANGE,
+            label='Penzias & Wilson 1965, 4.08 GHz')
+    a1.set_ylim(0, 7)
+    a1.set_xlabel('frequency (GHz)'); a1.set_ylabel('spectral radiance (10⁻¹⁸ W m⁻² sr⁻¹ Hz⁻¹)')
+    a1.set_title('the cosmic microwave background', fontsize=9.5); a1.legend(fontsize=8, loc='upper right')
+    names = ['Lemaître 1927', 'Hubble 1929', 'Sandage 1958', 'Planck 2018', 'SH0ES 2022']
+    H = [625, 500, 75, 67.4, 73.04]
+    err = [0, 0, 25, 0.5, 1.04]
+    cols = [GREY, GREY, ORANGE, BLUE, GREEN]
+    for i, (v, e, col) in enumerate(zip(H, err, cols)):
+        a2.errorbar(i, v, yerr=e if e else None, fmt='o', color=col, capsize=4, ms=7)
+    a2.set_yscale('log'); a2.set_xticks(range(5)); a2.set_xticklabels(names, fontsize=8, rotation=20)
+    a2.set_ylabel('H₀ (km/s/Mpc)')
+    sec = a2.secondary_yaxis('right', functions=(lambda x: 977.8 / np.maximum(x, 1e-3), lambda t: 977.8 / np.maximum(t, 1e-3)))
+    sec.set_ylabel('Hubble time 1/H₀ (billion years)')
+    sec.set_yticks([1.5, 2, 4, 8, 15]); sec.set_yticklabels(['1.5', '2', '4', '8', '15']); sec.minorticks_off()
+    a2.set_yticks([50, 100, 200, 500]); a2.set_yticklabels(['50', '100', '200', '500']); a2.minorticks_off()
+    a2.axhline(977.8 / 4.54, color=RED, ls='--', lw=1)
+    a2.annotate('1/H₀ = age of the Earth (4.54 Gyr)', (0.1, 977.8 / 4.54), textcoords='offset points', xytext=(0, 5), fontsize=8, color=RED)
+    a2.set_title('the Hubble constant and the age problem', fontsize=9.5)
+    f.tight_layout()
+    save('HBB-1-cosmology')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

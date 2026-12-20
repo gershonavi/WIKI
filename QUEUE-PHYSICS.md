@@ -480,7 +480,7 @@
 - [x] History of radiation protection
 - [x] History of radio
 - [x] History of spectroscopy
-- [ ] History of the Big Bang theory
+- [x] History of the Big Bang theory
 - [ ] History of the periodic table
 - [ ] Introduction to electromagnetism
 - [ ] Introduction to entropy

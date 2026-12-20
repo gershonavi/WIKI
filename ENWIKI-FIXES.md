@@ -509,3 +509,12 @@
 - Accuracy: "Stellarator in 1951 by Spitzer": Spitzer conceived it in 1951; the first device (Model A) operated in 1953.
 - Infrared and Raman: the Raman effect is "defined as 'The intensity of the scattered light is dependent on the amount of the polarization potential change'": that is the intensity/selection rule; the effect itself is inelastic scattering of light by molecular vibrations.
 - Status: proposed, not yet edited.
+
+## 375. History of the Big Bang theory
+- Early 20th century: Friedmann's 1924 paper "was published by the Berlin Academy of Sciences on 7 January 1924": it appeared in Zeitschrift für Physik 21, 326 (1924); 7 January 1924 is the date it was received.
+- Early 20th century: the passage stating that "all matter started from a single point a few millimetres across before exploding outward … The theory he [Hubble] devised … is called the Big Bang theory" is wrong (and already tagged): Hubble did not propose the theory and was cautious about interpreting redshifts as velocities.
+- Big Bang vs. steady-state: "Hubble's law had suggested that the universe was expanding, contradicting the cosmological principle": uniform expansion is consistent with (indeed implied by) the cosmological principle; it conflicts with the *perfect* cosmological principle of the steady-state model.
+- 1990 onwards: "In 1990, measurements from the COBE satellite showed that the spectrum of the CMB matches a 2.725 K black-body … deviations do not exceed 2 parts in 100000": the 1990 result (Mather et al.) was 2.735 ± 0.06 K with deviations below about 1% of the peak; 2.725 K and the 50 ppm limit come from the 1994–1996 analyses.
+- 1950 to 1990s: CMB discovery "in 1964": the Penzias–Wilson observations began in 1964 and were published in 1965; the sentence that the prediction "failed to predict the exact temperature" should name Alpher and Herman's 1948 estimate (about 5 K).
+- 1950 to 1990s: Hawking "and others" showing the oscillating universe unworkable (citation needed): the singularity theorems are those of Penrose (1965) and Hawking and Penrose (1970).
+- Status: proposed, not yet edited.
