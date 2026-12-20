@@ -426,3 +426,12 @@
 - Relation to living systems: Schrödinger's √n rule concerns the relative size of statistical fluctuations (√n in n molecules), not "one thousand mutations per million replications"; the paragraph about "radiant energy focusing in parabolic reflectors" and "dark current in diodes" violating statistical mechanics is unsourced and should be removed.
 - Later developments: "further developed by Maxwell [1871] and Planck [1903]" follows a sentence about Gibbs 1876; the chronology reads oddly.
 - Status: proposed, not yet edited.
+
+## 367. History of general relativity
+- Field equations: "The field equations he published in October 1915 were R_μν = κT_μν": these were the November 1915 papers (4 and 11 November); the Mercury calculation was presented on 18 November.
+- Early investigations: "In October 1911, Freundlich contacted astronomer Charles D. Perrine in Berlin": Freundlich was in Berlin; Perrine was director of the Córdoba observatory in Argentina. The sentence places Perrine in Berlin.
+- More exact solutions: "in 1957 … Martin Kruskal published a proof that black holes are called for by the Schwarzschild solution": Kruskal's maximal extension was published in 1960.
+- Alternative theories: "permitting the presence of bipolar gravitational radiation" → "dipole gravitational radiation".
+- Schwarzschild solution: "Since the field equations are non-linear, Einstein assumed that they were unsolvable [citation needed]": unsourced; Einstein himself solved them approximately (Mercury, light bending) in November 1915.
+- Cosmological constant: the order of the paragraph implies Λ was added after Friedmann (1922) and Lemaître; Einstein introduced it in 1917. The "biggest blunder" quote is known only through Gamow and should be attributed.
+- Status: proposed, not yet edited.

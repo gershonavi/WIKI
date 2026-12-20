@@ -472,7 +472,7 @@
 - [x] History of classical mechanics
 - [x] History of electromagnetic theory
 - [x] History of entropy
-- [ ] History of general relativity
+- [x] History of general relativity
 - [ ] History of geophysics
 - [ ] History of gravitational theory
 - [ ] History of materials science
