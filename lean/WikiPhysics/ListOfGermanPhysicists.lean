@@ -27,8 +27,8 @@ theorem exact_si_within_error_bar : (pm 25812.8074555 0.0000059).mem hOverE2 := 
 theorem rk90_excluded : ¬ (pm 25812.8074555 0.0000059).mem (25812.807 : ℝ) := by
   rintro ⟨h, _⟩; norm_num at h
 
-/-- The measured value exceeds R_K-90 by more than 0.00045 Ω. -/
-theorem rk_above_rk90 : 25812.807 + 0.00045 < RK := by
+/-- The measured value exceeds R_K-90 by more than 0.00044 Ω. -/
+theorem rk_above_rk90 : 25812.807 + 0.00044 < RK := by
   obtain ⟨h, _⟩ := codata_2014
   change (25812.8074555 : ℝ) - 0.0000059 ≤ RK at h
   linarith
