@@ -566,3 +566,13 @@
 - Pauli exclusion principle: the 1924 two-valued quantum number was introduced to explain "a doublet" in "the spectrum of atomic hydrogen": Pauli's motivation was the alkali doublets and the anomalous Zeeman effect; the exclusion principle itself was published in 1925.
 - Quantization of bound electrons: "By 1889, the Rydberg formula": Rydberg published in 1888–1890; usually dated 1888 (presented) or 1890 (published), not 1889.
 - Status: proposed, not yet edited.
+
+## 381. List of accelerators in particle physics
+- Cyclotrons: Calutrons are listed among cyclotrons with "Uranium nuclei" as the accelerated particle: a calutron is an industrial-scale mass spectrometer accelerating singly charged uranium ions, not bare nuclei.
+- Other early types: Betatron, "Siemens-Schuckertwerke, Germany, 1935, 1.8 MeV, proof of concept": the first demonstrably working betatron was Kerst's at Illinois (1940, 2.3 MeV); Steenbeck's 1935 device is not reliably documented to have reached 1.8 MeV.
+- Low-intensity hadron accelerators: Antiproton Decelerator, "Protons and antiprotons, 26 GeV": 26 GeV is the PS proton beam on the production target; the AD decelerates antiprotons from 3.57 GeV/c to 100 MeV/c (5.3 MeV kinetic).
+- Synchrotrons: Sirius lists "Electrons, Au, Sn, TiO2" as accelerated particles; the latter are sample materials, not beams.
+- e⁺e⁻ colliders: PETRA energy "20 GeV <!-- check ! -->" (unverified in the source): the maximum was 23.4 GeV per beam. DAΦNE "0.7 GeV" per beam: the φ factory runs at 0.51 GeV per beam.
+- Hypothetical accelerators: "Fermitron … sketched by Enrico Fermi on a notepad in the 1940s proposing an accelerator in stable orbit around the Earth": Fermi presented his Earth-girdling accelerator (usually called the "Globatron") in his January 1954 APS presidential address, as a ring around the Earth, not in orbit.
+- Hypothetical accelerators: the Planckatron radius "roughly the radius of the Milky Way": with 10 T magnets p = 0.3Bρ gives ρ ≈ 4 × 10¹⁸ m ≈ 430 light-years, far smaller than the Galaxy.
+- Status: proposed, not yet edited.

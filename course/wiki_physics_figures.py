@@ -27787,6 +27787,31 @@ def iqm_quanta():
     f.tight_layout()
     save('IQM-1-quanta')
 
+@fig('LAP-1-livingston')
+def lap_livingston():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    prot = [(1931, 1.0e-3, '9-inch cyclotron'), (1932, 0.7e-3, 'Cockcroft–Walton'), (1939, 16e-3, '60-inch'),
+            (1953, 3.3, 'Cosmotron'), (1954, 6.2, 'Bevatron'), (1959, 26, 'PS'), (1960, 33, 'AGS'),
+            (1967, 70, 'U-70'), (1976, 450, 'SPS'), (1983, 980, 'Tevatron'), (2008, 6800, 'LHC')]
+    elec = [(1961, 0.25, 'AdA'), (1966, 50, 'SLAC linac'), (1972, 3, 'SPEAR'), (1978, 20, 'PETRA'),
+            (1989, 104, 'LEP'), (1999, 9, 'PEP-II')]
+    for data, col, lab in [(prot, BLUE, 'proton machines'), (elec, RED, 'electron machines')]:
+        x = [d[0] for d in data]; y = [d[1] for d in data]
+        a1.semilogy(x, y, 'o', color=col, label=lab)
+        for xx, yy, n in data:
+            a1.annotate(n, (xx, yy), textcoords='offset points', xytext=(4, 3), fontsize=7)
+    a1.set_xlabel('year'); a1.set_ylabel('beam energy (GeV)')
+    a1.set_title('beam energy of accelerators in the list', fontsize=9.5); a1.legend(fontsize=8, loc='lower right')
+    E = np.logspace(0, 4, 200); m = 0.938272
+    a2.loglog(E, 2 * E, color=BLUE, lw=2, label='collider: √s = 2E')
+    a2.loglog(E, np.sqrt(2 * m * E + 2 * m**2), color=GREY, lw=2, ls='--', label='fixed target: √s = √(2mE + 2m²)')
+    a2.plot([980, 980], [np.sqrt(2 * m * 980 + 2 * m * m), 1960], 'o', color=INK)
+    a2.annotate('Tevatron: 43 GeV vs 1960 GeV', (980, 43), textcoords='offset points', xytext=(-150, -14), fontsize=8)
+    a2.set_xlabel('beam energy E (GeV)'); a2.set_ylabel('collision energy √s (GeV)')
+    a2.set_title('why colliders replaced fixed targets (protons)', fontsize=9.5); a2.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('LAP-1-livingston')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

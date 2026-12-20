@@ -486,7 +486,7 @@
 - [x] Introduction to entropy
 - [x] Introduction to general relativity
 - [x] Introduction to quantum mechanics
-- [ ] List of accelerators in particle physics
+- [x] List of accelerators in particle physics
 - [ ] List of common physics notations
 - [ ] List of experiments in physics
 - [ ] List of fluid flows named after people
