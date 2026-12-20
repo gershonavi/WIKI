@@ -391,6 +391,7 @@ import WikiPhysics.HistoryOfGeophysics
 import WikiPhysics.HistoryOfGravitationalTheory
 import WikiPhysics.HistoryOfMaterialsScience
 import WikiPhysics.HistoryOfOptics
+import WikiPhysics.HistoryOfRadiationProtection
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
