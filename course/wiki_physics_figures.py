@@ -28066,6 +28066,31 @@ def lpq_viscosity():
     f.tight_layout()
     save('LPQ-1-viscosity')
 
+@fig('LPA-1-solar-awards')
+def lpa_solar_awards():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    pts = [(1838, 1230, 'Pouillet 1838'), (1884, 2142, 'Langley 1884'), (2000, 1366.1, 'ASTM E-490 (2000)'),
+           (2011, 1360.8, 'Kopp & Lean 2011')]
+    for x, y, lab in pts:
+        a1.plot(x, y, 'o', color=RED if lab.startswith(('Pouillet', 'Langley')) else (ORANGE if 'ASTM' in lab else BLUE), ms=7)
+        off = {'ASTM E-490 (2000)': (-95, 18), 'Kopp & Lean 2011': (-60, -22)}.get(lab, (6, 6))
+        a1.annotate(lab, (x, y), xytext=off, textcoords='offset points', fontsize=8)
+    a1.axhspan(1360.3, 1361.3, color=BLUE, alpha=0.25)
+    a1.axhline(1361.2, color=GREEN, ls='--', lw=1, label='σT⁴(R/AU)², T = 5772 K')
+    a1.set_xlim(1820, 2040); a1.set_ylim(1100, 2300)
+    a1.set_xlabel('year'); a1.set_ylabel('solar constant (W/m²)')
+    a1.set_title('the solar constant: from Pouillet to SORCE/TIM', fontsize=9.5)
+    a1.legend(fontsize=8, loc='upper right')
+    regions = ['International', 'Americas', 'Asia', 'Europe', 'Oceania']
+    counts = [14, 82, 14, 90, 8]
+    a2.bar(regions, counts, color=[GREY, BLUE, ORANGE, GREEN, RED])
+    a2.tick_params(axis='x', labelsize=8)
+    for i, c in enumerate(counts):
+        a2.text(i, c + 1.5, str(c), ha='center', fontsize=9)
+    a2.set_ylabel('awards in the list'); a2.set_title('awards in this list by region (208 in total)', fontsize=9.5)
+    f.tight_layout()
+    save('LPA-1-solar-awards')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

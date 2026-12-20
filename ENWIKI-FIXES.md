@@ -662,3 +662,9 @@
 - Vector table, centrifugal force: unit given as "N⋅rad = kg⋅m⋅rad⋅s⁻²" and classified as a bivector; it is a force (unit N) and an ordinary vector.
 - Scalar table, kinetic energy: described as "the work or force in the direction of motion times displacement", which defines work rather than kinetic energy.
 - Status: proposed, not yet edited.
+
+## 392. List of physics awards
+- International table: the Dirac Medal of WATOC is an award in computational chemistry ("outstanding computational chemist ... under the age of 40"), not a physics award.
+- Europe table: the Kurchatov Medal is listed under "Soviet Union" with sponsor "USSR Academy of Sciences" only; since 1998 it has been awarded by the Russian Academy of Sciences.
+- Americas table: the United States rows are split into two blocks, with the Canadian and Chilean rows in between, so the (unsortable by default) table is not in country order.
+- Status: proposed, not yet edited.
