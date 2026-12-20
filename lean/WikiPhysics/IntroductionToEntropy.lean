@@ -39,7 +39,7 @@ theorem net_gain : (1.84 : ℚ) < 6008 / 273.15 - 6008 / 298.15 ∧ (6008 : ℚ)
   constructor <;> norm_num
 
 /-- Heating a mole of water (C_p = 75.3 J/(mol·K)) from 300 K to 310 K: ΔS = C_p ln(31/30),
-between 2.46 and 2.48 J/K (from 1/31 < ln(31/30) < 1/30). -/
+about 2.47 J/K; the bounds 1/31 < ln(31/30) < 1/30 give 2.42 < ΔS < 2.51. -/
 theorem water_heating : 2.42 < 75.3 * Real.log (31 / 30) ∧ 75.3 * Real.log (31 / 30) < 2.51 := by
   have h1 : Real.log (31 / 30) < 31 / 30 - 1 := Real.log_lt_sub_one_of_pos (by norm_num) (by norm_num)
   have h2 : 1 - 1 / (31 / 30) < Real.log (31 / 30) := by
