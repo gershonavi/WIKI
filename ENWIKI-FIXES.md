@@ -636,3 +636,14 @@
 - KATRIN: the reaction label "CC" is really tritium beta decay (kinematic endpoint measurement).
 - Dates out of date: OPERA ran 2008–2012; MiniBooNE ended 2019; MicroBooNE ended 2021.
 - Status: proposed, not yet edited.
+
+## 389. List of nominees for the Nobel Prize in Physics
+- Lead: the statistics are given "from 1901 to 1974" (672 nominees), although the list itself, and the statement that nominations are public, run to 1975.
+- Lead: CERN is said to have been nominated in 1970 and 1975; the table row for CERN gives 1969 and 1975.
+- Richard Henry Dalitz: birthplace given as "Norwich, Dimboola, Australia"; he was born in Dimboola, Victoria ("Norwich" appears to be copied from the Edward Bullard row just above).
+- Pierre Chappuis: birth date written "Oktober 9, 1855" (German spelling), which breaks the date formatting.
+- Mohamed El-Nadi: "Januaty 27, 1918" (typo).
+- William Alfred Fowler: "/ith S.Chandrasekhar" (typo for "with").
+- Vladimir Zworykin: nominator's name "Vitomir H. Pavloviћ" mixes a Cyrillic letter into the Latin spelling, and Cyrillic place name "Опланићи" is left untranslated.
+- Henri Bouasse / Neville Chamberlain: the Chamberlain remark and its footnote are placed inside Bouasse's notes cell, so the joint nomination is unclear.
+- Status: proposed, not yet edited.

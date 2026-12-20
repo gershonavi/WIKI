@@ -494,7 +494,7 @@
 - [x] List of Indian physicists
 - [x] List of materials properties
 - [x] List of neutrino experiments
-- [ ] List of nominees for the Nobel Prize in Physics
+- [x] List of nominees for the Nobel Prize in Physics
 - [ ] List of physical constants
 - [ ] List of physical quantities
 - [ ] List of physics awards

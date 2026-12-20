@@ -28000,6 +28000,22 @@ def nnp_rayleigh():
     f.tight_layout()
     save('NNP-1-rayleigh')
 
+@fig('NNP-2-first-nominations')
+def nnp_first_nominations():
+    data = [(1901, 13), (1902, 10), (1903, 2), (1904, 13), (1905, 5), (1906, 1), (1907, 7), (1908, 3), (1909, 8), (1910, 6), (1911, 5), (1912, 2), (1913, 10), (1914, 8), (1915, 9), (1916, 9), (1917, 3), (1918, 4), (1919, 1), (1920, 5), (1921, 5), (1922, 4), (1923, 6), (1924, 4), (1925, 7), (1926, 2), (1927, 2), (1928, 6), (1929, 10), (1930, 6), (1931, 4), (1932, 3), (1933, 2), (1934, 11), (1935, 15), (1936, 4), (1937, 6), (1938, 2), (1939, 3), (1940, 6), (1941, 3), (1942, 1), (1943, 4), (1944, 4), (1945, 2), (1946, 5), (1947, 11), (1948, 9), (1949, 15), (1950, 7), (1951, 11), (1952, 9), (1953, 10), (1954, 13), (1955, 10), (1956, 14), (1957, 20), (1958, 17), (1959, 16), (1960, 12), (1961, 12), (1962, 10), (1963, 13), (1964, 12), (1965, 14), (1966, 24), (1967, 23), (1968, 19), (1969, 19), (1970, 19), (1971, 22), (1972, 22), (1973, 42), (1974, 25), (1975, 41)]
+    yrs = np.array([d[0] for d in data]); n = np.array([d[1] for d in data])
+    f, ax = plt.subplots(figsize=(10.5, 3.8))
+    ax.bar(yrs, n, color=BLUE, width=0.8)
+    ax.plot(yrs[2:-2], np.convolve(n, np.ones(5) / 5, mode='valid'), color=RED, lw=1.5, label='5-year running mean')
+    for y in (1916, 1931, 1934, 1940, 1941, 1942):
+        ax.axvline(y, color=GREY, lw=0.8, ls=':')
+    ax.text(1941, 38, 'no prize awarded\n(dotted lines)', ha='center', fontsize=8, color=INK)
+    ax.set_xlabel('year of first nomination'); ax.set_ylabel('new nominees')
+    ax.set_title('Nobel Prize in Physics: nominees by year of first nomination, 1901–1975', fontsize=9.5)
+    ax.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('NNP-2-first-nominations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
