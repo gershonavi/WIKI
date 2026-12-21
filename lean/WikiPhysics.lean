@@ -451,6 +451,7 @@ import WikiPhysics.GlassBottle
 import WikiPhysics.GlassCasting
 import WikiPhysics.GlassDatabase
 import WikiPhysics.GlassEtching
+import WikiPhysics.GlassFiber
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

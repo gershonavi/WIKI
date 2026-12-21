@@ -29025,6 +29025,27 @@ def get_frost():
     f.tight_layout()
     save('GET-1-frost')
 
+@fig('GFI-1-fiber')
+def gfi_fiber():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    v = np.linspace(200, 3000, 200)
+    for m, col in [(0.25, GREEN), (0.5, BLUE), (1.0, RED)]:
+        d = np.sqrt(4 * m * 1e-3 / (np.pi * 2580 * v)) * 1e6
+        a1.plot(v, d, color=col, label=f'{m} g/min per nozzle')
+    a1.plot([1000], [15.7], 'o', color=BLUE); a1.annotate('1 km/min → 15.7 μm', (1000, 15.7), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    a1.set_xlabel('winding speed (m/min)'); a1.set_ylabel('filament diameter (μm)'); a1.legend(fontsize=7.5)
+    a1.set_title('mass conservation sets the fiber diameter', fontsize=9.5)
+    names = ['E-glass', 'S-2 glass', 'C-glass', 'steel', 'aluminium', 'carbon (HS)']
+    E = [76.0, 85.5, 69.0, 200, 69, 230]; rho = [2.58, 2.46, 2.49, 7.85, 2.70, 1.80]
+    sp = [e / r for e, r in zip(E, rho)]
+    a2.barh(range(6), sp, color=[BLUE, BLUE, BLUE, GREY, GREY, INK])
+    for i, s in enumerate(sp):
+        a2.text(s + 1, i, f'{s:.1f}', va='center', fontsize=8)
+    a2.set_yticks(range(6)); a2.set_yticklabels(names, fontsize=8); a2.invert_yaxis()
+    a2.set_xlabel('specific stiffness E/ρ (MJ/kg)'); a2.set_title('stiffness per unit mass', fontsize=9.5)
+    f.tight_layout()
+    save('GFI-1-fiber')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
