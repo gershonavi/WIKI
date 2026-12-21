@@ -28611,6 +28611,30 @@ def bog_lead():
     f.tight_layout()
     save('BOG-1-lead')
 
+@fig('BOL-1-stress')
+def bol_stress():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    x = np.linspace(0, 1, 200)
+    for dT, c in [(50, BLUE), (140, RED)]:
+        s = 73.4e9 * 9e-6 * dT / (2 * (1 - 0.22)) / 1e6
+        a1.plot(x, s * (2 * x - 1), color=c, label=f'Bologna bottle, ΔT = {dT} K')
+    a1.plot(x, 30 * (1 - 3 * (2 * x - 1) ** 2), color=GREY, ls='--', label='tempered sheet (both faces quenched)')
+    a1.axhline(0, color=INK, lw=0.6)
+    a1.text(0.02, -66, 'outside\n(compression)', fontsize=7.5); a1.text(0.80, 52, 'inside\n(tension)', fontsize=7.5)
+    a1.set_xlabel('position across the wall (0 = outer surface, 1 = inner)'); a1.set_ylabel('hoop stress (MPa)')
+    a1.set_ylim(-75, 75); a1.legend(fontsize=7, loc='upper left', bbox_to_anchor=(0.0, 0.93))
+    a1.set_title('frozen-in stress through the wall', fontsize=9.5)
+    sig = np.linspace(5, 120, 300)
+    for K, ls in [(0.75, ':'), (0.76, '-'), (0.77, ':')]:
+        a2.plot(sig, (K / (1.12 * sig)) ** 2 / np.pi * 1e6, color=INK, ls=ls, lw=1.2 if ls == '-' else 0.8)
+    for s, ac, c in [(21.17, 326.9, BLUE), (59.28, 41.7, RED)]:
+        a2.plot([s], [ac], 'o', color=c); a2.annotate(f'{s:.0f} MPa → {ac:.0f} μm', (s, ac), textcoords='offset points', xytext=(8, 4), fontsize=8, color=c)
+    a2.set_xscale('log'); a2.set_yscale('log')
+    a2.set_xlabel('tensile stress on the inner surface (MPa)'); a2.set_ylabel('critical scratch depth (μm)')
+    a2.set_title('Griffith–Irwin: K = 1.12 σ √(π a), K_IC = 0.76 ± 0.01', fontsize=9.5)
+    f.tight_layout()
+    save('BOL-1-stress')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
