@@ -1039,3 +1039,9 @@
 - S&P 500: the text says the company "was added to the S&P 500 Index in January 2009", while the infobox lists the membership as 2008–2016 (and S&P 400 2000–2008). One of the two should be corrected and sourced.
 - Infobox "traded_as": the S&P 500/S&P 400/DJIA lines are outside the {{ubl}} list and render as stray paragraphs.
 - Status: proposed, not yet edited.
+
+## 453. Optical coating
+- High-reflection coatings: "silicon dioxide (n=1.49)" — SiO₂ (fused silica and evaporated SiO₂ films) has n ≈ 1.46 in the visible (1.458 at 589 nm).
+- Antireflection coatings: "With such coatings [single-layer MgF₂], reflection as low as 1% can be achieved on common glass" — the quarter-wave formula gives 1.26 % on n = 1.52 and 1.41 % on n = 1.5; 1 % needs n ≳ 1.6.
+- Phase correction coatings: the deposition is linked to "Chemical vapor deposition", but these multilayers are made by physical vapour deposition (evaporation/sputtering) in a vacuum chamber, as the previous paragraph says.
+- Status: proposed, not yet edited.

@@ -561,7 +561,7 @@
 - [x] Nippon Sheet Glass
 - [x] Norwich School (glassmakers)
 - [x] O-I Glass
-- [ ] Optical coating
+- [x] Optical coating
 - [ ] Osram
 - [ ] Overflow downdraw method
 - [ ] Owens Corning
