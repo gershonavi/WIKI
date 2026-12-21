@@ -488,6 +488,7 @@ import WikiPhysics.PrecisionGlassMoulding
 import WikiPhysics.Pyrex
 import WikiPhysics.PyrolyticCoating
 import WikiPhysics.Riedel
+import WikiPhysics.SaintGobain
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

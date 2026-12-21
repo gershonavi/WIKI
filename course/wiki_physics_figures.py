@@ -30094,6 +30094,33 @@ def rdl_riedel():
     f.tight_layout()
     save('RDL-1-riedel')
 
+@fig('SGB-1-saint-gobain')
+def sgb_saint_gobain():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    n = np.linspace(1.0, 2.0, 200)
+    a1.plot(n, ((n - 1) / (n + 1)) ** 2 * 100, color=INK, label='one bare glass surface')
+    a1.axvline(1.52, color=BLUE, ls=':', lw=0.8); a1.text(1.12, 7.5, 'soda-lime glass\nn = 1.52, R = 4.3 %', fontsize=7.5, color=BLUE)
+    a1.set_xlabel('refractive index n'); a1.set_ylabel('reflectance at normal incidence (%)')
+    a1.set_title('why a mirror needs a metal backing', fontsize=9.5)
+    a1.legend(fontsize=7.5, loc='upper left')
+    yr = np.arange(1950, 1970)
+    a2.semilogy(yr, 1.10 ** (yr - 1950), color=INK, label='sales, +10 % per year')
+    a2.semilogy(yr, (45 / 3.5) ** ((yr - 1950) / 19), color=GREEN, label='glass output, 3.5 → 45 million m²')
+    a2.semilogy(yr, (100 / 35) ** ((yr - 1950) / 19), color=ORANGE, label='workforce, 35 000 → 100 000')
+    a2.set_xlabel('year'); a2.set_ylabel('index (1950 = 1)')
+    a2.legend(fontsize=7.5); a2.set_title('compound growth 1950–1969', fontsize=9.5)
+    t = np.linspace(2, 12, 100)
+    area = 950e3 / (2500 * t * 1e-3)
+    a3.plot(t, area / 1000, color=INK)
+    ax3 = a3.twinx()
+    ax3.plot(t, area / 3.3 / 1440, color=RED, ls='--')
+    ax3.set_ylabel('ribbon speed for 3.3 m width (m/min)', color=RED)
+    a3.plot([4], [95], 'o', color=BLUE); a3.text(4.4, 100, '4 mm: 95 000 m²/day, 20 m/min', fontsize=7.5, color=BLUE)
+    a3.set_xlabel('glass thickness (mm)'); a3.set_ylabel('area made per day (thousand m²)')
+    a3.set_title('a 950 t/day float line', fontsize=9.5)
+    f.tight_layout()
+    save('SGB-1-saint-gobain')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
