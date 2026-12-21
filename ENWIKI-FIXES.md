@@ -822,3 +822,7 @@
 - Crystal vs. glass: "In the United States … glass is defined as 'crystal' if it contains only 1% lead" — unsourced; no US legal definition with a 1 % threshold found.
 - Crystal vs. glass: the EU directive's category 3 ("crystallin") needs no lead at all (ZnO, BaO, PbO, K₂O singly or together ≥ 10 %); worth stating, since historic potash Bohemian glass (cf. Corning D, 11.3 % K₂O) meets the composition criterion.
 - Status: proposed, not yet edited.
+
+## 413. Bologna bottle
+- No factual error found. Suggestions: the History section's "publication of the Royal Society around the 1740s" should name the item (Philosophical Transactions) and year; the article could state the mechanism quantitatively (inner-surface tension ≈ EαΔT/2(1−ν), tens of MPa; critical scratch depth from K_IC ≈ 0.75 MPa·m^½) and contrast it with tempered glass, where both surfaces are in compression.
+- Status: proposed, not yet edited.
