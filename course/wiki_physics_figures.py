@@ -28489,6 +28489,26 @@ def asg_composition():
     f.tight_layout()
     save('ASG-1-composition')
 
+@fig('AGL-1-viscosity')
+def agl_viscosity():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    th = np.linspace(800, 1600, 200); tl = np.linspace(450, 850, 200)
+    a1.plot(th, -2.5602 + 4852.2 / (th - 192.462), color=BLUE, lw=1.6, label='certified fit (high temperature)')
+    a1.plot(tl, -3.012 + 5495.3 / (tl - 148.1), color=ORANGE, lw=1.6, label='low-temperature fit (information)')
+    pts = [(1555, 1.0), (1256, 2.0), (1065, 3.0), (932, 4.0)]
+    a1.errorbar([p[0] for p in pts], [p[1] for p in pts], yerr=0.06, fmt='o', color=INK, ms=4, capsize=2, label='certified points')
+    for L, lab in [(3, 'working point'), (6.6, 'softening point'), (12, 'annealing point'), (13.5, 'strain point')]:
+        a1.axhline(L, color=GREY, ls=':', lw=0.8); a1.text(1600, L + 0.15, lab, fontsize=7, ha='right', color=GREY)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('$\\log_{10}\\,\\eta$  (Pa·s)')
+    a1.set_title('viscosity of borosilicate glass (NIST SRM 717a)', fontsize=9.5); a1.legend(fontsize=7, loc='lower left')
+    t = np.linspace(0, 3600, 400)
+    for tau, lab, col in [(33.3, 'annealing point, τ = 33 s', RED), (1054, 'strain point, τ = 18 min', BLUE), (1.9e5, 'strain point − 40 °C, τ ≈ 2 days', GREY)]:
+        a2.plot(t / 60, np.exp(-t / tau), color=col, lw=1.6, label=lab)
+    a2.set_xlabel('time (minutes)'); a2.set_ylabel('remaining stress (fraction)')
+    a2.set_title('Maxwell relaxation of internal stress, $e^{-t/\\tau}$, $\\tau=\\eta/G$', fontsize=9.5); a2.legend(fontsize=7.5)
+    f.tight_layout()
+    save('AGL-1-viscosity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

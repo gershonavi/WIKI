@@ -516,7 +516,7 @@
 ### זכוכית ותעשיית הזכוכית (74)
 
 - [x] Anglo-Saxon glass
-- [ ] Annealing (glass)
+- [x] Annealing (glass)
 - [ ] Australasian strewnfield
 - [ ] Bioactive glass
 - [ ] Bioglass 45S5

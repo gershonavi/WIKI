@@ -788,3 +788,8 @@
 - Glass manufacture: "the production of raw glass from the raw materials., whilst…" — stray punctuation.
 - Vessel typology table: all images were deleted, leaving empty image cells in the layout.
 - Status: proposed, not yet edited.
+
+## 408. Annealing (glass)
+- "For most kinds of glass, this annealing temperature is in the range of 454–482 °C" (citation needed): too low for common glasses — soda-lime container/float glass anneals around 520–550 °C and borosilicate around 510–560 °C (e.g. NIST SRM 717a: 513 °C); 454–482 °C fits lead glasses.
+- The article mixes the definitions in poise without the SI equivalent (10¹³ P = 10¹² Pa·s; 10^14.5 P = 10^13.5 Pa·s); adding them would avoid a common factor-of-10 confusion.
+- Status: proposed, not yet edited.
