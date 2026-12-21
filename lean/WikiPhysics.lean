@@ -436,6 +436,7 @@ import WikiPhysics.BolognaBottle
 import WikiPhysics.BorophosphosilicateGlass
 import WikiPhysics.BroadSheetGlass
 import WikiPhysics.Caneworking
+import WikiPhysics.CobaltGlass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

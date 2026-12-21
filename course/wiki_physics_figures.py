@@ -28705,6 +28705,29 @@ def cnw_pulling():
     f.tight_layout()
     save('CNW-1-pulling')
 
+@fig('COB-1-absorption')
+def cob_absorption():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    lam = np.linspace(380, 800, 500)
+    eps = 150 * (0.75 * np.exp(-((lam - 530) / 22) ** 2) + 1.0 * np.exp(-((lam - 595) / 25) ** 2) + 0.9 * np.exp(-((lam - 645) / 25) ** 2))
+    for w, col, lab in [(0.01, BLUE, '0.01 wt% CoO'), (0.05, INK, '0.05 wt% CoO')]:
+        cc = w / 100 * 2500 / 74.932
+        a1.plot(lam, 100 * 10 ** (-eps * cc * 0.3), color=col, label=lab + ', 3 mm')
+    for x, lab, col in [(589.3, 'Na D', ORANGE), (766.5, 'K', RED), (404.5, 'K', RED)]:
+        a1.axvline(x, color=col, ls='--', lw=1); a1.text(x + 3, 8, lab, color=col, fontsize=8)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('transmittance (%)'); a1.set_ylim(0, 105)
+    a1.legend(fontsize=7.5, loc='lower left', bbox_to_anchor=(0.0, 0.12)); a1.set_title('model spectrum: the Co²⁺ (tetrahedral) triplet', fontsize=9.5)
+    w = np.linspace(0, 0.2, 200)
+    cc = w / 100 * 2500 / 74.932
+    a2.plot(w, 100 * 10 ** (-150 * cc * 0.3), color=BLUE)
+    a2.plot([0.01, 0.1], [70.6, 3.1], 'o', color=BLUE)
+    a2.annotate('0.01 % → 71 %', (0.01, 70.6), textcoords='offset points', xytext=(8, 4), fontsize=8)
+    a2.annotate('0.1 % → 3 %', (0.1, 3.1), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    a2.set_xlabel('CoO content (wt %)'); a2.set_ylabel('transmittance at 595 nm (%)')
+    a2.set_title('Beer–Lambert, ε ≈ 150 L mol⁻¹ cm⁻¹, 3 mm', fontsize=9.5)
+    f.tight_layout()
+    save('COB-1-absorption')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
