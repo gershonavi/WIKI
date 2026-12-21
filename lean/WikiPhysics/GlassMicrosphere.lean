@@ -38,7 +38,7 @@ theorem k1_wall :
   rw [abs_lt]; constructor <;> norm_num
 
 theorem k46_wall :
-    |(1 : ℝ) - 0.93563 ^ 3 - 0.46 / 2.54| < 0.0001 := by
+    |(1 : ℝ) - 0.93558 ^ 3 - 0.46 / 2.54| < 0.0001 := by
   rw [abs_lt]; constructor <;> norm_num
 
 lemma sqrt_between {x a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h1 : a ^ 2 < x) (h2 : x < b ^ 2) :
