@@ -460,6 +460,7 @@ import WikiPhysics.GlassToMetalSeal
 import WikiPhysics.HellenisticGlass
 import WikiPhysics.HoyaCorporation
 import WikiPhysics.JohnsManville
+import WikiPhysics.LaboratoryGlassware
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

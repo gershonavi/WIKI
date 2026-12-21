@@ -29280,6 +29280,31 @@ def jmv_company():
     f.tight_layout()
     save('JMV-1-company')
 
+@fig('LAB-1-glassware')
+def lab_glassware():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    a1c, a2c, a3c, a4c, a5c = -3.983035, 301.797, 522528.9, 69.34881, 999.974950
+    t = np.linspace(0, 40, 400)
+    rho = a5c * (1 - (t + a1c) ** 2 * (t + a2c) / (a3c * (t + a4c)))
+    a1.plot(t, (a5c / rho - 1) * 1e3, color=BLUE, label='water: volume of 1 kg (relative to 4 °C)')
+    a1.plot(t, 3 * 3.3e-6 * (t - 4) * 1e3, color=ORANGE, label='borosilicate flask volume')
+    a1.plot(t, 3 * 9.0e-6 * (t - 4) * 1e3, color=GREY, ls='--', label='soda-lime flask volume')
+    a1.axhline(0.8, color=RED, ls=':', lw=0.9); a1.text(0.5, 0.55, 'class A 100 mL tolerance (±0.08 mL)', fontsize=7.5, color=RED)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('relative volume change (‰)')
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('water expands far more than the glass', fontsize=9.5)
+    names = ['soda-lime', 'borosilicate 3.3', 'fused silica']
+    E = [70e9, 64e9, 72e9]; al = [9.0e-6, 3.3e-6, 0.55e-6]; nu = [0.22, 0.20, 0.17]
+    dT = [50e6 * (1 - n) / (e * a) for e, a, n in zip(E, al, nu)]
+    a2.bar(range(3), dT, color=[GREY, BLUE, GREEN])
+    for i, v in enumerate(dT):
+        a2.text(i, v * 1.08, f'{v:.0f} K', ha='center', fontsize=8.5)
+    a2.set_yscale('log'); a2.set_ylim(20, 3000)
+    a2.set_xticks(range(3)); a2.set_xticklabels(names)
+    a2.set_ylabel('sudden ΔT that cracks the surface (K)')
+    a2.set_title('thermal shock: ΔT = σ(1−ν)/(Eα), σ = 50 MPa', fontsize=9.5)
+    f.tight_layout()
+    save('LAB-1-glassware')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
