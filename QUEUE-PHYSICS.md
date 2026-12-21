@@ -530,7 +530,7 @@
 - [x] Crown glass (window)
 - [x] Cylinder blown sheet glass
 - [x] Dealkalization
-- [ ] Fluorophosphate glass
+- [x] Fluorophosphate glass
 - [ ] Fluorosilicate glass
 - [ ] Forest glass
 - [ ] Fourcault process

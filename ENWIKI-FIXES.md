@@ -864,3 +864,8 @@
 ## 421. Dealkalization
 - No factual error found. Suggestion: give the depth scale of the dealkalized layer and the √(Dt) growth law, and note that a pH 8–9 rinse corresponds to exchanging only a small fraction of the sodium in the top ~10 nm.
 - Status: proposed, not yet edited.
+
+## 422. Fluorophosphate glass
+- Lead: "lower coefficient of thermal expansion of ~13×10⁻⁶/°C" — 13 ppm/K is a *high* CTE (soda-lime ≈ 9, borosilicate 3.25 ppm/K); e.g. SCHOTT N-FK51A has 12.7×10⁻⁶ K⁻¹ (−30/+70 °C). The word "lower" should go, and the high expansion is usually listed as a drawback.
+- "Fluorophosphate glasses are very unusual in nature" — vague and unsourced.
+- Status: proposed, not yet edited.
