@@ -43,13 +43,13 @@ theorem srm622_sodium_mg :
 
 /-- mol Na in the top 10 nm of 0.03 m² of glass, ρ = 2.5e6 g/m³, 9.6 % Na. -/
 theorem surface_layer_sodium :
-    3.1e-6 < 0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990 ∧ 0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990 < 3.2e-6 := by
+    (3.1e-6 : ℝ) < 0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990 ∧ (0.03 : ℝ) * 10e-9 * 2.5e6 * 0.096 / 22.990 < 3.2e-6 := by
   constructor <;> norm_num
 
 /-- pH 9 ⇒ [OH⁻] = 10⁻⁵ M; in 50 mL that is 5 × 10⁻⁷ mol, 15–17 % of the top 10 nm. -/
 theorem rinse_fraction :
-    0.15 < 1e-5 * 0.05 / (0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990) ∧
-      1e-5 * 0.05 / (0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990) < 0.17 := by
+    (0.15 : ℝ) < 1e-5 * 0.05 / (0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990) ∧
+      (1e-5 : ℝ) * 0.05 / (0.03 * 10e-9 * 2.5e6 * 0.096 / 22.990) < 0.17 := by
   constructor <;> norm_num
 
 end WikiPhysics.Dealkalization
