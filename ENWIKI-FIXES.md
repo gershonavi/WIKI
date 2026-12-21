@@ -1117,3 +1117,8 @@
 - Dates for the switch to soda–lime are inconsistent: "In the 1930s" (lead), "Starting around the 1950s" (Composition), "in the 1940s" (Distinguishing), and "the U.S. industry ... switched in the 1980s".
 - European history calls Sunderland "the Pyrex soda–lime factory", while the England section says "All Pyrex made at the factory was borosilicate".
 - Status: proposed, not yet edited.
+
+## 467. Pyrolytic coating
+- "sprayed onto the glass surface" — modern on-line pyrolytic coatings (e.g. fluorine-doped SnO₂ low-e) are mostly applied by atmospheric-pressure CVD onto the hot ribbon, not only by spraying.
+- Applications: "protective or decorative coating on equipment parts ... anti-friction agent in moulding applications" appear to describe pyrolytic carbon/graphite coatings, not the oxide coating on float glass that the article defines; the article conflates two meanings.
+- Status: proposed, not yet edited.
