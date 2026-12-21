@@ -29779,6 +29779,30 @@ def owc_insulation():
     f.tight_layout()
     save('OWC-1-insulation')
 
+@fig('PGL-1-paintedglass')
+def pgl_paintedglass():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    da = np.linspace(-4, 4, 100)
+    for dT, c in [(300, BLUE), (500, INK)]:
+        a1.plot(da, -70e3 * da * 1e-6 * dT / (1 - 0.22), color=c, label='ΔT = %d K on cooling' % dT)
+    a1.axhspan(-50, 50, color=GREEN, alpha=0.08); a1.axhline(0, color=GREY, lw=0.6)
+    a1.text(-3.9, 140, 'enamel in tension: crazing', fontsize=7.5, color=RED); a1.text(0.3, -160, 'enamel in compression: safe', fontsize=7.5, color=BLUE)
+    a1.set_xlabel('α(glass) − α(enamel)  (10⁻⁶ /K)'); a1.set_ylabel('stress in the enamel layer (MPa)')
+    a1.legend(fontsize=7.5, loc='upper right'); a1.set_title('matching thermal expansion', fontsize=9.5)
+    d = np.linspace(0, 6, 100)
+    for a, c, lab in [(0.2, ORANGE, 'weakly coloured, α = 0.2 /mm'), (0.6, BLUE, 'α = 0.6 /mm'), (1.5, INK, 'deep colour, α = 1.5 /mm')]:
+        a2.plot(d, 0.92 * np.exp(-a * d) * 100, color=c, label=lab)
+    a2.set_xlabel('glass thickness (mm)'); a2.set_ylabel('transmitted light (%)')
+    a2.legend(fontsize=7.5); a2.set_title('Beer–Lambert (with 2 × 4 % reflection)', fontsize=9.5)
+    t = np.linspace(0, 200, 200)
+    for lam, k, c in [(500, 1.87, GREEN), (550, 2.35, ORANGE), (700, 3.95, RED)]:
+        a3.semilogy(t, np.exp(-4 * np.pi * k * t / lam), color=c, label='%d nm (k = %.2f)' % (lam, k))
+    a3.axvline(100, color=GREY, ls=':', lw=0.8); a3.text(103, 0.3, 'gold leaf\n≈ 0.1 µm', fontsize=7.5, color=GREY)
+    a3.set_xlabel('gold thickness (nm)'); a3.set_ylabel('transmission (absorption only)')
+    a3.legend(fontsize=7.5); a3.set_title('why gold leaf looks green against the light', fontsize=9.5)
+    f.tight_layout()
+    save('PGL-1-paintedglass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
