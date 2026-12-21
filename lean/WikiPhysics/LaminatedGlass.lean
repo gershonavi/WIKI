@@ -60,7 +60,7 @@ theorem coincidence_frequency :
     linarith [show (343 : ℝ) ^ 4 * (12 * 2500 * (1 - 0.22 ^ 2) / 70e9) / (4 * 0.005 ^ 2) < 2400 ^ 2 * 9.8596 by norm_num]
 
 theorem interface_reflectance :
-    (1.77e-4 : ℝ) < ((1.52 - 1.48) / (1.52 + 1.48)) ^ 2 ∧ ((1.52 : ℝ) - 1.48) / (1.52 + 1.48) ^ 2 < 1 := by
+    (1.77e-4 : ℝ) < ((1.52 - 1.48) / (1.52 + 1.48)) ^ 2 ∧ (((1.52 : ℝ) - 1.48) / (1.52 + 1.48)) ^ 2 < 1.78e-4 := by
   constructor <;> norm_num
 
 /-- 99.9 % blocked means transmittance 10⁻³, absorbance 3. -/
