@@ -793,3 +793,9 @@
 - "For most kinds of glass, this annealing temperature is in the range of 454–482 °C" (citation needed): too low for common glasses — soda-lime container/float glass anneals around 520–550 °C and borosilicate around 510–560 °C (e.g. NIST SRM 717a: 513 °C); 454–482 °C fits lead glasses.
 - The article mixes the definitions in poise without the SI equivalent (10¹³ P = 10¹² Pa·s; 10^14.5 P = 10^13.5 Pa·s); adding them would avoid a common factor-of-10 confusion.
 - Status: proposed, not yet edited.
+
+## 409. Australasian strewnfield
+- "Brunhes–Matuyama reversal of 781,000 years ago": the older astronomically tuned age; recent ⁴⁰Ar/³⁹Ar-calibrated determinations give about 773 ka. Either way it postdates the tektites (788.1 ± 2.8 ka), which the section could state explicitly.
+- "not to be contempraneous" — typo (contemporaneous).
+- "In 1985, Muller and others proposed…" — the Muller & Morris model was published in Geophysical Research Letters in 1986.
+- Status: proposed, not yet edited.

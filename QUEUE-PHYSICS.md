@@ -517,7 +517,7 @@
 
 - [x] Anglo-Saxon glass
 - [x] Annealing (glass)
-- [ ] Australasian strewnfield
+- [x] Australasian strewnfield
 - [ ] Bioactive glass
 - [ ] Bioglass 45S5
 - [ ] Bohemian glass

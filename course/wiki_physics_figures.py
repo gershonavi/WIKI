@@ -28509,6 +28509,31 @@ def agl_viscosity():
     f.tight_layout()
     save('AGL-1-viscosity')
 
+@fig('AUS-1-ejecta-ages')
+def aus_ejecta_ages():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    R, g = 6.371e6, 9.81
+    d = np.linspace(100e3, 15000e3, 300)
+    s = np.sin(d / R / 2)
+    a1.plot(d / 1e3, np.sqrt(2 * s / (1 + s) * g * R) / 1e3, color=BLUE, lw=1.6, label='spherical Earth: $v^2=gR\\,\\frac{2s}{1+s}$')
+    a1.plot(d / 1e3, np.sqrt(g * d) / 1e3, color=GREY, ls='--', lw=1.2, label='flat Earth: $v^2=gd$')
+    a1.axhline(np.sqrt(g * R) / 1e3, color=RED, ls=':', lw=1, label='orbital speed $\\sqrt{gR}$ = 7.9 km/s')
+    for dd, lab in [(4000, 'to Australia'), (9000, 'to Antarctica')]:
+        ss = np.sin(dd * 1e3 / R / 2); v = np.sqrt(2 * ss / (1 + ss) * g * R) / 1e3
+        a1.plot(dd, v, 'o', color=INK, ms=4); a1.annotate(f'{lab}\n{v:.1f} km/s', (dd, v), textcoords='offset points', xytext=(6, -22), fontsize=7.5)
+    a1.set_xlabel('range from the impact (km)'); a1.set_ylabel('minimum launch speed (km/s)')
+    a1.set_title('how fast the tektites had to fly', fontsize=9.5); a1.legend(fontsize=7.5, loc='lower right')
+    ages = [('Ar–Ar, Jourdan 2019', 788.1, 2.8, BLUE), ('Ar–Ar, Bose Basin 2021', 809, 12, GREY), ('fission track, 2021', 822, 20, GREY),
+            ('Brunhes–Matuyama reversal', 773, 2, RED)]
+    for i, (lab, a, e, col) in enumerate(ages):
+        a2.errorbar(a, i, xerr=e, fmt='o', color=col, capsize=3)
+    a2.axvspan(788.1 - 2.8, 788.1 + 2.8, color=BLUE, alpha=0.15)
+    a2.set_yticks(range(len(ages))); a2.set_yticklabels([x[0] for x in ages], fontsize=8)
+    a2.set_xlabel('age (thousand years ago)'); a2.invert_xaxis()
+    a2.set_title('the impact and the magnetic reversal', fontsize=9.5)
+    f.tight_layout()
+    save('AUS-1-ejecta-ages')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
