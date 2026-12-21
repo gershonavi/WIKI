@@ -985,3 +985,8 @@
 - Glass selection: borosilicate "has a more flexible molecular structure from being doped with boron". ~13 % B₂O₃ is not doping, and the low CTE comes from a *more connected* network (fewer alkali modifiers: ~4 % Na₂O vs ~13 % in soda-lime), not a more flexible one.
 - Typos: "used making breads" (beads); "frit or power" (powder).
 - Status: proposed, not yet edited.
+
+## 444. Lehr (glassmaking)
+- "This temperature differential results in mechanical stresses throughout the molten glass" — molten glass relaxes stress instantly; permanent stresses form only while cooling through the transformation (annealing-to-strain) range.
+- "the annealing point, a temperature just below the solidification temperature of the glass" — glass has no solidification temperature; the annealing point is defined by viscosity (10¹³ P = 10¹² Pa·s).
+- Status: proposed, not yet edited.

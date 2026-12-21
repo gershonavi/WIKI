@@ -552,7 +552,7 @@
 - [x] Laboratory glassware
 - [x] Laminated glass
 - [x] Lampworking
-- [ ] Lehr (glassmaking)
+- [x] Lehr (glassmaking)
 - [ ] Low emissivity
 - [ ] Low-dispersion glass
 - [ ] Moldavite
