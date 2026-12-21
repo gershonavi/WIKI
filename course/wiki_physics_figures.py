@@ -28770,6 +28770,28 @@ def crw_spinning():
     f.tight_layout()
     save('CRW-1-spinning')
 
+@fig('CYL-1-flattening')
+def cyl_flattening():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    t = np.linspace(560, 900, 300)
+    a1.plot(t, -2.5602 + 4852.2 / (t - 192.462), color=BLUE, label='certified Fulcher (extrapolated)')
+    a1.plot(t, -3.012 + 5495.3 / (t - 148.1), color=ORANGE, ls='--', label='low-T fit')
+    a1.axhline(6.6, color=GREY, lw=0.8); a1.axvspan(714, 724, color=GREEN, alpha=0.2)
+    a1.text(727, 9.5, 'softening point\n719 ± 5 °C\n(η = 10⁶·⁶ Pa·s)', fontsize=7.5, color=GREEN)
+    a1.axhline(12, color=GREY, lw=0.8, ls=':'); a1.text(565, 12.2, 'annealing point (10¹² Pa·s)', fontsize=7.5, color=GREY)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('log₁₀ viscosity (Pa·s)'); a1.set_ylim(3, 14)
+    a1.legend(fontsize=7.5, loc='upper right'); a1.set_title('NIST SRM 717a near its softening point', fontsize=9.5)
+    eta = np.logspace(6, 13, 200)
+    rate = 5 * 2400 * 9.81 * 0.5 ** 4 / (96 * eta * 0.002 ** 2)
+    a2.loglog(eta, rate * 1000, color=RED)
+    for e, lab in [(10 ** 6.6, 'softening'), (1e9, '10⁹'), (1e12, 'annealing')]:
+        r = 5 * 2400 * 9.81 * 0.5 ** 4 / (96 * e * 0.002 ** 2) * 1000
+        a2.plot([e], [r], 'o', color=RED); a2.annotate(f'{lab}: {r:.3g} mm/s', (e, r), textcoords='offset points', xytext=(6, 4), fontsize=7.5)
+    a2.set_xlabel('viscosity (Pa·s)'); a2.set_ylabel('sag rate of a 0.5 m, 2 mm span (mm/s)')
+    a2.set_title('a split cylinder flattens under its own weight', fontsize=9.5)
+    f.tight_layout()
+    save('CYL-1-flattening')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
