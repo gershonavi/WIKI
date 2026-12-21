@@ -499,6 +499,7 @@ import WikiPhysics.UnitedStatesGlass
 import WikiPhysics.VenetianGlass
 import WikiPhysics.Vycor
 import WikiPhysics.WaterRepellentGlass
+import WikiPhysics.Windshield
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

@@ -30403,6 +30403,39 @@ def wrg_water_repellent_glass():
     f.tight_layout()
     save('WRG-1-water-repellent-glass')
 
+@fig('WSH-1-windshield')
+def wsh_windshield():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    n = 1.52
+    i = np.radians(np.linspace(0, 89, 300)); t = np.arcsin(np.sin(i) / n)
+    rs = ((np.cos(i) - n * np.cos(t)) / (np.cos(i) + n * np.cos(t))) ** 2
+    rp = ((n * np.cos(i) - np.cos(t)) / (n * np.cos(i) + np.cos(t))) ** 2
+    deg = np.degrees(i)
+    a1.plot(deg, rs * 100, color=BLUE, label='s-polarised')
+    a1.plot(deg, rp * 100, color=RED, label='p-polarised')
+    a1.plot(deg, (rs + rp) / 2 * 100, color=INK, label='unpolarised')
+    a1.axvline(np.degrees(np.arctan(n)), color='0.5', ls=':', lw=0.8); a1.text(44, 60, 'Brewster 56.7°', fontsize=7.5, color='0.4')
+    a1.axvspan(55, 65, color=ORANGE, alpha=0.15); a1.text(57, 40, 'raked\nwindshield', fontsize=7.5, color=ORANGE)
+    a1.set_xlabel('angle of incidence (degrees)'); a1.set_ylabel('reflectance of one surface (%)')
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('reflections from a sloping windshield', fontsize=9.5)
+    Rs = np.logspace(0, 3, 200)
+    SE = 20 * np.log10(1 + 376.73 / (2 * Rs))
+    a2.loglog(Rs, 10 ** (-SE / 10), color=INK)
+    a2.axhline(1e-3, color=RED, ls=':', lw=0.8); a2.text(1.2, 1.4e-3, '1 ‰ (quoted for heated glass)', fontsize=7.5, color=RED)
+    a2.axhline(0.1, color=GREEN, ls=':', lw=0.8); a2.text(1.2, 0.13, '10 % (quoted for reinforced concrete)', fontsize=7.5, color=GREEN)
+    a2.set_xlabel('sheet resistance of the coating (Ω per square)'); a2.set_ylabel('fraction of radio power transmitted')
+    a2.set_title('thin conducting film: SE = 20 log(1 + Z₀/2Rₛ)', fontsize=9.5)
+    V = np.linspace(0, 100, 200)
+    for Rsq, c in [(5, BLUE), (10, ORANGE), (20, RED)]:
+        R = Rsq * 0.9 / 1.4
+        a3.plot(V, V ** 2 / R, color=c, label='%d Ω/sq' % Rsq)
+    a3.axvline(12, color='0.5', ls=':', lw=0.8); a3.text(13, 1300, '12 V', fontsize=7.5, color='0.4')
+    a3.set_ylim(0, 1500)
+    a3.set_xlabel('voltage across the windshield (V)'); a3.set_ylabel('heating power (W)')
+    a3.legend(fontsize=7.5); a3.set_title('heated windshield 1.4 m × 0.9 m: P = V²/R', fontsize=9.5)
+    f.tight_layout()
+    save('WSH-1-windshield')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
