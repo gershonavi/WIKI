@@ -532,7 +532,7 @@
 - [x] Dealkalization
 - [x] Fluorophosphate glass
 - [x] Fluorosilicate glass
-- [ ] Forest glass
+- [x] Forest glass
 - [ ] Fourcault process
 - [ ] Fusibility
 - [ ] Glass bead making

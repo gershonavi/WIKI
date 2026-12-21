@@ -874,3 +874,8 @@
 - Lead: "composed primarily of fluorine, silicon and oxygen" — FSG is SiO₂ with a few atomic % F replacing O; fluorine is a minor constituent.
 - Glass-ceramics: "formed by careful cooling of molten fluorosilicate glass" — glass-ceramics are normally made by a controlled reheating (nucleation + crystal growth) of an already-formed glass, not by slow cooling of the melt.
 - Status: proposed, not yet edited.
+
+## 424. Forest glass
+- Location: "In 16th century England, an embargo was placed on the use of wood for fuel for glassmaking" — the Proclamation touching Glasses dates from 1615 (17th century).
+- Preparation of ash: "using Theophilus' recipe of two parts of sand to one part of ash means it would take 63 kg of beech wood to produce one kilogram of glass" — with 1 % ash yield and no losses, one kilogram of glass needs at most 1/3 kg of ash, i.e. ≤ 33 kg of wood; 63 kg implicitly assumes large process losses, which should be stated (or the figure sourced more precisely).
+- Status: proposed, not yet edited.
