@@ -1122,3 +1122,11 @@
 - "sprayed onto the glass surface" — modern on-line pyrolytic coatings (e.g. fluorine-doped SnO₂ low-e) are mostly applied by atmospheric-pressure CVD onto the hot ribbon, not only by spraying.
 - Applications: "protective or decorative coating on equipment parts ... anti-friction agent in moulding applications" appear to describe pyrolytic carbon/graphite coatings, not the oxide coating on float glass that the article defines; the article conflates two meanings.
 - Status: proposed, not yet edited.
+
+## 468. Riedel (glass manufacturer)
+- "That same year Josef handed over the management of Poland to his eldest son Hugo" — "Poland" is a typo for Polaun.
+- Re-founding date: the lead says the Kufstein glassworks was acquired in 1956, while the History section says "The family started again in 1957 with a business in Kufstein".
+- Lighthouse customers: "The modern era of lighthouses began at the turn of the 18th century" (should be the 19th, given the 1823 Fresnel lens), and "Thomas Alva Edison patented the first electric light bulb in 1881" (Edison's US patent 223,898 was granted on 27 January 1880).
+- "5,000 spindles of cotton were produced here annually" — spindles measure mill size, not annual output.
+- "Centrallblatt" (typo for Centralblatt); article carries an {{advert}} tag and the claim that Josef Riedel "was the first to invent uranium glass" needs better sourcing.
+- Status: proposed, not yet edited.

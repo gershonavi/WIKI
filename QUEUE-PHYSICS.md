@@ -576,7 +576,7 @@
 - [x] Precision glass moulding
 - [x] Pyrex
 - [x] Pyrolytic coating
-- [ ] Riedel (glass manufacturer)
+- [x] Riedel (glass manufacturer)
 - [ ] Saint-Gobain
 - [ ] Schott AG
 - [ ] Sodium silicate
