@@ -577,7 +577,7 @@
 - [x] Pyrex
 - [x] Pyrolytic coating
 - [x] Riedel (glass manufacturer)
-- [ ] Saint-Gobain
+- [x] Saint-Gobain
 - [ ] Schott AG
 - [ ] Sodium silicate
 - [ ] Steuben Glass Works

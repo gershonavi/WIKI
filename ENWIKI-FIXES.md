@@ -1130,3 +1130,13 @@
 - "5,000 spindles of cotton were produced here annually" — spindles measure mill size, not annual output.
 - "Centrallblatt" (typo for Centralblatt); article carries an {{advert}} tag and the claim that Josef Riedel "was the first to invent uranium glass" needs better sourcing.
 - Status: proposed, not yet edited.
+
+## 469. Saint-Gobain
+- "In May 2005, Saint-Gobain confirmed its intention to establish its first UK-based production site for low-carbon stone wool insulation at the former Holwell Foundry Works" — placed after late-2024 events; should be May 2025.
+- "In 1830, around the same time as Louis Philippe I became the King of the French as a result of the Bourbon Restoration" — Louis Philippe came to power through the July Revolution, which ended the Bourbon Restoration.
+- Infobox: "operating_income = … €5.251 billion (2023)1930" — stray "1930".
+- Nationalisation section heading "1971–1986" but text says re-privatized "in 1987"; the privatisation took place in November–December 1986.
+- "However, although in 1824, a new glass manufacturer was established…" — ungrammatical sentence.
+- Innovative materials: the same paragraph gives two workforces (35,800 and 37,100) and two 2006 sales figures (4.9 and 5.1 billion euros).
+- "50+ bin Saint-Gobain" (garbled); "[[Commercy|Olivier Bluche]]" links a person's name to a town article; 2008 figures given in pounds sterling for a euro-reporting company; "acquired a 50 percent of SAGE".
+- Status: proposed, not yet edited.
