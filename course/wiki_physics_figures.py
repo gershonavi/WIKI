@@ -29680,6 +29680,43 @@ def oct_coatings():
     f.tight_layout()
     save('OCT-1-coatings')
 
+@fig('OSR-1-osram')
+def osr_osram():
+    f, ((a1, a2), (a3, a4)) = plt.subplots(2, 2, figsize=(10.8, 8.2))
+    hP, cL, kB = 6.62607015e-34, 299792458.0, 1.380649e-23
+    lam = np.linspace(200e-9, 3000e-9, 1000)
+    Vf = lambda l: 1.019 * np.exp(-285.4 * (l * 1e6 - 0.559) ** 2)
+    for T, col in [(2100, RED), (2800, ORANGE), (3200, INK)]:
+        B = 2 * hP * cL ** 2 / lam ** 5 / (np.exp(hP * cL / (lam * kB * T)) - 1)
+        a1.plot(lam * 1e9, B / 1e12, color=col, label='%d K, peak %.0f nm' % (T, 2.897771955e-3 / T * 1e9))
+    a1.axvspan(400, 700, color=GREEN, alpha=0.08); a1.text(430, 0.5, 'visible', fontsize=7.5, color=GREEN)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('spectral radiance (kW m⁻² sr⁻¹ nm⁻¹)')
+    a1.legend(fontsize=7.5); a1.set_title('Planck spectra of filaments: mostly infrared', fontsize=9.5)
+    lam2 = np.linspace(100e-9, 100e-6, 200000); Ts = np.linspace(1500, 7000, 80); eff = []
+    for T in Ts:
+        B = 2 * hP * cL ** 2 / lam2 ** 5 / (np.exp(hP * cL / (lam2 * kB * T)) - 1)
+        eff.append(683 * np.trapezoid(B * Vf(lam2), lam2) / np.trapezoid(B, lam2))
+    a2.plot(Ts, eff, color=INK)
+    for T, lab, dx, ha in [(3306, 'osmium melts\n3306 K', -40, 'right'), (3695, 'tungsten melts\n3695 K', 40, 'left')]:
+        a2.axvline(T, color=GREY, ls=':', lw=0.8); a2.text(T + dx, 70, lab, fontsize=7.5, color=GREY, ha=ha)
+    a2.plot([2800], [14.8], 'o', color=RED); a2.annotate('2800 K: 14.8 lm/W', (2800, 14.8), textcoords='offset points', xytext=(10, -14), fontsize=7.5)
+    a2.set_xlabel('filament temperature (K)'); a2.set_ylabel('luminous efficacy of a black body (lm/W)')
+    a2.set_title('why a hotter filament (osmium → tungsten) mattered', fontsize=9.5)
+    v = np.linspace(0.85, 1.15, 100)
+    a3.plot(v * 100, v ** -13, color=INK, label='life ∝ V⁻¹³ (rule of thumb)')
+    a3.plot(v * 100, v ** 3.4, color=ORANGE, label='light output ∝ V³·⁴')
+    a3.plot(v * 100, v ** 1.6, color=BLUE, ls='--', label='power ∝ V¹·⁶')
+    a3.axvline(100, color=GREY, lw=0.6); a3.set_yscale('log')
+    a3.set_xlabel('supply voltage (% of rated)'); a3.set_ylabel('relative to rated value')
+    a3.legend(fontsize=7.5); a3.set_title('incandescent lamp trade-off (Phoebus 1000 h)', fontsize=9.5)
+    iso = [(184, 0.02), (186, 1.59), (187, 1.96), (188, 13.24), (189, 16.15), (190, 26.26), (192, 40.78)]
+    a4.bar([m for m, _ in iso], [p for _, p in iso], color=BLUE, width=0.7)
+    a4.axvline(190.225, color=RED, ls='--', lw=0.9); a4.text(189.9, 33, 'mean 190.225', fontsize=7.5, color=RED, ha='right')
+    a4.set_xlabel('mass number'); a4.set_ylabel('abundance (%)')
+    a4.set_title('isotopes of osmium (the "Os" in Osram)', fontsize=9.5)
+    f.tight_layout()
+    save('OSR-1-osram')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
