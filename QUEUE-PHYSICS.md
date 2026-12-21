@@ -574,7 +574,7 @@
 - [x] Plate glass
 - [x] Potassium silicate
 - [x] Precision glass moulding
-- [ ] Pyrex
+- [x] Pyrex
 - [ ] Pyrolytic coating
 - [ ] Riedel (glass manufacturer)
 - [ ] Saint-Gobain

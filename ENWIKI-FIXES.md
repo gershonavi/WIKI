@@ -1110,3 +1110,10 @@
 - Tolerances: "5 micrometres Total Internal Reflection of wedge" — TIR here means Total Indicator Reading, not total internal reflection.
 - "This article describes how mould inserts are manufactured" — self-reference inside a section; and the preform bullet points are long verbatim quotations from a manufacturer's document.
 - Status: proposed, not yet edited.
+
+## 466. Pyrex
+- Thermal-shock table: "~270°C (436°F)" — a temperature difference of 270 °C is 486 °F (the other rows convert differences correctly, e.g. 55 → 99).
+- Telescopes: "The mirror was cast by Corning during 1934–1936 ... the blank was completed in 1935" — self-contradictory; the accepted second blank was poured in December 1934 and annealed until late 1935.
+- Dates for the switch to soda–lime are inconsistent: "In the 1930s" (lead), "Starting around the 1950s" (Composition), "in the 1940s" (Distinguishing), and "the U.S. industry ... switched in the 1980s".
+- European history calls Sunderland "the Pyrex soda–lime factory", while the England section says "All Pyrex made at the factory was borosilicate".
+- Status: proposed, not yet edited.
