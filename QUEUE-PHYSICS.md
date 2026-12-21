@@ -572,7 +572,7 @@
 - [x] Phosphosilicate glass
 - [x] Pilkington
 - [x] Plate glass
-- [ ] Potassium silicate
+- [x] Potassium silicate
 - [ ] Precision glass moulding
 - [ ] Pyrex
 - [ ] Pyrolytic coating

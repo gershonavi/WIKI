@@ -1099,3 +1099,8 @@
 ## 463. Plate glass
 - No clear factual error; the composition comparison with container glass ("higher MgO and Na₂O ... lower silica, CaO and Al₂O₃") is unsourced ({{more cn}}) and would benefit from a cited composition table (e.g. NIST SRM 1831 for float glass).
 - Status: proposed, not yet edited.
+
+## 464. Potassium silicate
+- Horticulture: "Stems thicken ... the plant gets larger leaves and fruit (because the stem can support more weight)" — unsourced causal claim; the "spider mite ... powdery mildew" resistance sentence also needs a source.
+- Chembox: "Appearance = White crystals" while the lead says commercial samples are usually colourless solutions; no molar mass or density given (M(K₂SiO₃) = 154.28 g/mol).
+- Status: proposed, not yet edited.
