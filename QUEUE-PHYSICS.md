@@ -583,7 +583,7 @@
 - [x] Steuben Glass Works
 - [x] Tiffany glass
 - [x] Tin-glazing
-- [ ] Ultra low expansion glass
+- [x] Ultra low expansion glass
 - [ ] United States Glass Company
 - [ ] Venetian glass
 - [ ] Vycor

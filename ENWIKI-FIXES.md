@@ -1177,3 +1177,10 @@
 - History image caption: says the Chinese bowl was "found in Iran", but the file name and British Museum record say both bowls were found in Iraq.
 - "In 1947 Arthur Lane wrote it was "now only [made in Europe] in a few places to provide the tourist with souvenirs"" — missing final period; "the first step … is to mix tin and lead in order to form oxides, which was then added" (tense).
 - Status: proposed, not yet edited.
+
+## 475. Ultra low expansion glass
+- Optical: "Stress Optical Coefficient of 4.15 (nm/cm)/(kg/cm3) [0.292(nm/cm) psi]" — the unit must be (nm/cm)/(kg/cm²) (stress is force per area; the quoted psi conversion 4.15 × 0.0703 = 0.292 confirms kg/cm²), and the bracket should read "(nm/cm)/psi".
+- Thermal: thermal diffusion "0.0079 cm2/s" vs k/(ρc) = 1.31/(2210·767) = 0.0077 cm²/s from the article's own values (minor; check source temperature).
+- Thermal: "coefficient of thermal expansion of about 10−8/K at 5–35 °C" — Corning specifies 0 ± 30 ppb/°C over 5–35 °C; "about 10⁻⁸" understates the specification band. "an coefficient" (grammar).
+- Lead: "Such high resistance to thermal expansion makes it very resistant to high temperature thermal shock" — low expansion, not "resistance to thermal expansion"; "Other": "high resistance to weathering because of its hardness" (causal claim unsupported).
+- Status: proposed, not yet edited.
