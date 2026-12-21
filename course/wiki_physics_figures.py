@@ -28635,6 +28635,28 @@ def bol_stress():
     f.tight_layout()
     save('BOL-1-stress')
 
+@fig('BPS-1-boron')
+def bps_boron():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    E = np.logspace(-3, 3, 200)
+    a1.loglog(E, 3838 * np.sqrt(0.0253 / E), color=BLUE, label='¹⁰B, 1/v law from 3838 b at 0.0253 eV')
+    a1.loglog(E, 760.8 * np.sqrt(0.0253 / E), color=ORANGE, label='natural boron (19.8 % ¹⁰B)')
+    a1.plot([0.0253], [3838], 'o', color=BLUE); a1.plot([0.0253], [760.8], 'o', color=ORANGE)
+    a1.axvspan(0.005, 0.1, color=GREEN, alpha=0.12); a1.text(0.0055, 30, 'thermal\nneutrons', fontsize=7.5, color=GREEN)
+    a1.set_xlabel('neutron energy (eV)'); a1.set_ylabel('absorption cross section (barn)')
+    a1.legend(fontsize=7.5); a1.set_title('the 1/v cross section of boron', fontsize=9.5)
+    labels = ['α (94 %)', '⁷Li* (94 %)', 'γ 478 keV (94 %)', 'α (6 %)', '⁷Li (6 %)']
+    vals = [1.472, 0.840, 0.478, 1.776, 1.013]
+    cols = [RED, ORANGE, GREY, RED, ORANGE]
+    a2.bar(range(5), vals, color=cols, alpha=0.85)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.03, f'{v:.3f}', ha='center', fontsize=8)
+    a2.set_xticks(range(5)); a2.set_xticklabels(labels, fontsize=7.5)
+    a2.set_ylabel('energy (MeV)'); a2.set_ylim(0, 2.1)
+    a2.set_title('products of ¹⁰B + n → ⁷Li + α  (Q = 2.790 MeV)', fontsize=9.5)
+    f.tight_layout()
+    save('BPS-1-boron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
