@@ -29854,6 +29854,39 @@ def pau_murrine():
     f.tight_layout()
     save('PAU-1-murrine')
 
+@fig('PHG-1-phosphate')
+def phg_phosphate():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    x = np.linspace(0, 2 / 3, 300)
+    q3 = np.where(x <= 0.5, (1 - 2 * x) / (1 - x), 0)
+    q2 = np.where(x <= 0.5, x / (1 - x), (2 - 3 * x) / (1 - x))
+    q1 = np.where(x <= 0.5, 0, (2 * x - 1) / (1 - x))
+    a1.plot(x, q3, color=BLUE, label='Q³ (three bridges)'); a1.plot(x, q2, color=INK, label='Q² (chains)'); a1.plot(x, q1, color=ORANGE, label='Q¹ (chain ends)')
+    a1.axvline(0.5, color=GREY, ls=':', lw=0.8); a1.text(0.49, 0.45, 'metaphosphate\nx = 0.5', fontsize=7.5, color=GREY, ha='right')
+    a1.set_xlabel('modifier fraction x in x R₂O·(1−x) P₂O₅'); a1.set_ylabel('fraction of P tetrahedra')
+    a1.legend(fontsize=7.5, loc='center left'); a1.set_title('network connectivity (Qⁿ)', fontsize=9.5)
+    lv = [(0, '⁴I₉/₂ ground'), (0.24, '⁴I₁₁/₂'), (1.415, '⁴F₃/₂ (metastable)'), (1.53, '⁴F₅/₂ pump band')]
+    for E, lab in lv:
+        a2.hlines(E, 0, 1, color=INK); a2.text(1.03, E, lab, fontsize=7.5, va='center')
+    a2.annotate('', xy=(0.2, 1.53), xytext=(0.2, 0), arrowprops=dict(arrowstyle='->', color=BLUE))
+    a2.text(0.05, 0.75, 'pump\n808 nm', fontsize=7.5, color=BLUE)
+    a2.annotate('', xy=(0.6, 0.24), xytext=(0.6, 1.415), arrowprops=dict(arrowstyle='->', color=RED))
+    a2.text(0.63, 0.75, 'laser\n1053 nm', fontsize=7.5, color=RED)
+    a2.annotate('', xy=(0.45, 1.415), xytext=(0.45, 1.53), arrowprops=dict(arrowstyle='->', color=GREY))
+    a2.set_xlim(0, 1.9); a2.set_ylim(-0.1, 1.7); a2.set_xticks([]); a2.set_ylabel('energy (eV)')
+    a2.set_title('Nd³⁺ in phosphate glass: four-level laser', fontsize=9.5)
+    lam = np.linspace(300, 2500, 500)
+    hP, cL, kB = 6.62607015e-34, 299792458.0, 1.380649e-23
+    B = 1 / (lam * 1e-9) ** 5 / (np.exp(hP * cL / (lam * 1e-9 * kB * 5772)) - 1); B = B / B.max()
+    a3.plot(lam, B, color=ORANGE, label='sunlight (5772 K black body)')
+    ab = np.exp(-((lam - 1100) / 300) ** 2)
+    a3.plot(lam, np.exp(-2.0 * ab), color=INK, label='transmission, Fe²⁺ band near 1.1 µm')
+    a3.axvspan(400, 700, color=GREEN, alpha=0.08)
+    a3.set_xlabel('wavelength (nm)'); a3.set_ylabel('relative units')
+    a3.legend(fontsize=7.5); a3.set_title('iron-phosphate heat-absorbing glass', fontsize=9.5)
+    f.tight_layout()
+    save('PHG-1-phosphate')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
