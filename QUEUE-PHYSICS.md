@@ -520,7 +520,7 @@
 - [x] Australasian strewnfield
 - [x] Bioactive glass
 - [x] Bioglass 45S5
-- [ ] Bohemian glass
+- [x] Bohemian glass
 - [ ] Bologna bottle
 - [ ] Borophosphosilicate glass
 - [ ] Broad sheet glass

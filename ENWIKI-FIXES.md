@@ -815,3 +815,10 @@
 - Mechanism step 3: condensation "Si⎯OH + Si⎯OH → Si⎯O⎯Si" omits the water released (+ H2O).
 - Characteristics: "45S5 bioactive glass is white in color and is in powder form" — white is the powder; bulk melt-derived 45S5 is transparent.
 - Status: proposed, not yet edited.
+
+## 412. Bohemian glass
+- Crystal vs. glass: "Glass can contain up to 40% lead, if maximum hardness is desired" — the direction is reversed; the preceding sentence says lead softens glass, and hardness falls as PbO rises. What increases is refractive index, dispersion and density (brilliance).
+- Crystal vs. glass: "barium oxide, which ensures high quality light diffraction" — should be refraction (BaO raises the refractive index).
+- Crystal vs. glass: "In the United States … glass is defined as 'crystal' if it contains only 1% lead" — unsourced; no US legal definition with a 1 % threshold found.
+- Crystal vs. glass: the EU directive's category 3 ("crystallin") needs no lead at all (ZnO, BaO, PbO, K₂O singly or together ≥ 10 %); worth stating, since historic potash Bohemian glass (cf. Corning D, 11.3 % K₂O) meets the composition criterion.
+- Status: proposed, not yet edited.
