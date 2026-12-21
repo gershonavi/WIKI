@@ -87,7 +87,7 @@ theorem novamin_specific_surface : 0.11 < (6 : ℝ) / (2.7e6 * 20e-6) ∧ (6 : �
 
 /-- Sodium in 45S5, mmol per gram: 2 · 24.5/61.979 mol per 100 g. -/
 theorem sodium_content_window :
-    7.90 < 2 * (24.5 / 61.979) * 10 ∧ 2 * (24.5 / 61.979) * 10 < 7.91 := by
+    (7.90 : ℝ) < 2 * (24.5 / 61.979) * 10 ∧ (2 : ℝ) * (24.5 / 61.979) * 10 < 7.91 := by
   constructor <;> norm_num
 
 /-- Upper bound on apatite grown per gram of glass, if all phosphorus is used
