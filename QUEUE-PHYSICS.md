@@ -560,7 +560,7 @@
 - [x] Nikon F-mount
 - [x] Nippon Sheet Glass
 - [x] Norwich School (glassmakers)
-- [ ] O-I Glass
+- [x] O-I Glass
 - [ ] Optical coating
 - [ ] Osram
 - [ ] Overflow downdraw method

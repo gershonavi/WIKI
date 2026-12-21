@@ -1034,3 +1034,8 @@
 - "the yellow tones were derived from silver nitrate": medieval silver-stain recipes used silver sulfide, silver chloride or silver filings mixed with ochre/clay, not silver nitrate; the yellow comes from silver nanoparticles formed after Ag⁺/Na⁺ ion exchange. Needs a better source than the 2011 personal web page.
 - General references: a stray ">" after "Retrieved 13 October 2011" in the Cambridge reference.
 - Status: proposed, not yet edited.
+
+## 452. O-I Glass
+- S&P 500: the text says the company "was added to the S&P 500 Index in January 2009", while the infobox lists the membership as 2008–2016 (and S&P 400 2000–2008). One of the two should be corrected and sourced.
+- Infobox "traded_as": the S&P 500/S&P 400/DJIA lines are outside the {{ubl}} list and render as stray paragraphs.
+- Status: proposed, not yet edited.
