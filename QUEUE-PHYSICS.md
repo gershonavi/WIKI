@@ -523,7 +523,7 @@
 - [x] Bohemian glass
 - [x] Bologna bottle
 - [x] Borophosphosilicate glass
-- [ ] Broad sheet glass
+- [x] Broad sheet glass
 - [ ] Caneworking
 - [ ] Cobalt glass
 - [ ] Corning Inc.

@@ -832,3 +832,10 @@
 - "intermetal layers, i.e., insulating layers deposited between succeedingly higher metal … layers" — BPSG was mainly the pre-metal dielectric (below metal 1); its 800–900 °C reflow is incompatible with aluminium interconnect.
 - "Boron-11 is a by-product of the nuclear industry" — more precisely, depleted (¹¹B-rich) boron is the by-product of enriching ¹⁰B for nuclear uses.
 - Status: proposed, not yet edited.
+
+## 415. Broad sheet glass
+- "potash (specifically sodium carbonate)" — potash is potassium carbonate (K₂CO₃); bracken/wood ash gives potassium, sodium carbonate is soda.
+- "for soda-lime glass" — bracken-ash glass is potash-lime ("forest glass", Waldglas), not soda-lime.
+- "beech forests provided charcoal as fuel for the kiln" — Wealden glasshouses are generally described as wood-fired (billets), not charcoal-fired.
+- Internal contradiction: "lasted until the 19th century" vs. final paragraph "ceased by the early 16th century"; the Wealden industry is usually dated to c. 1615 (proclamation banning wood fuel for glass furnaces), i.e. early 17th century.
+- Status: proposed, not yet edited.
