@@ -555,7 +555,7 @@
 - [x] Lehr (glassmaking)
 - [x] Low emissivity
 - [x] Low-dispersion glass
-- [ ] Moldavite
+- [x] Moldavite
 - [ ] Antonio Neri (chemist)
 - [ ] Nikon F-mount
 - [ ] Nippon Sheet Glass

@@ -999,3 +999,8 @@
 ## 446. Low-dispersion glass
 - Relative partial dispersion: "Fraunhofer helium d-line" — the d line (587.56 nm) is a helium line; the Fraunhofer D lines are sodium. Suggest "helium d line" (Fraunhofer's lettering was later extended to it). The "≈ 1/2000" figure checks out (N-BK7/N-F2 from Schott Sellmeier data: ΔP_d,C/ΔV = 1/1961), but no source is given.
 - Status: proposed, not yet edited.
+
+## 447. Moldavite
+- Lead says the impact "occurred about 15 million years ago"; Origin says "about 14.7 million years ago". The best current ⁴⁰Ar/³⁹Ar age (Schmieder et al. 2018, GCA 220:146) is 14.808 ± 0.038 Ma (the value used in the Nördlinger Ries article); harmonise and cite. Di Vincenzo (2022) gives 14.7486 ± 0.025 Ma or 14.7355 ± 0.013 Ma depending on the Fish Canyon monitor age — worth a sentence.
+- Short description "possibly formed by a meteorite impact" is weaker than the body text ("current consensus").
+- Status: proposed, not yet edited.
