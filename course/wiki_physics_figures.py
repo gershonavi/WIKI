@@ -28657,6 +28657,31 @@ def bps_boron():
     f.tight_layout()
     save('BPS-1-boron')
 
+@fig('BSG-1-cylinder')
+def bsg_cylinder():
+    from matplotlib.patches import Ellipse, Rectangle, FancyArrowPatch
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0), gridspec_kw={'width_ratios': [1.3, 1]})
+    # cylinder
+    a1.add_patch(Rectangle((0.3, 0.5), 1.8, 1.0, fc=BLUE, alpha=0.18, ec=BLUE))
+    a1.add_patch(Ellipse((0.3, 1.0), 0.3, 1.0, fc='white', ec=BLUE)); a1.add_patch(Ellipse((2.1, 1.0), 0.3, 1.0, fc=BLUE, alpha=0.3, ec=BLUE))
+    a1.plot([0.3, 2.1], [1.5, 1.5], color=RED, lw=1.5, ls='--'); a1.text(0.5, 1.6, 'cut along the length', fontsize=7.5, color=RED)
+    a1.text(0.9, 0.25, 'blown cylinder\nD ≈ 20 cm, L ≈ 60 cm', fontsize=7.5)
+    a1.add_patch(FancyArrowPatch((2.4, 1.0), (3.0, 1.0), arrowstyle='->', mutation_scale=15, color=INK))
+    a1.text(2.35, 1.12, 'reheat,\nopen out', fontsize=7.5)
+    a1.add_patch(Rectangle((3.2, 0.3), 1.8, 1.6, fc=BLUE, alpha=0.18, ec=BLUE))
+    a1.text(3.3, 0.05, 'flat sheet  πD × L ≈ 63 × 60 cm', fontsize=7.5)
+    a1.set_xlim(0, 5.2); a1.set_ylim(-0.1, 2.1); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('broad sheet: cylinder → split → flattened', fontsize=9.5)
+    names = ['Roman natron glass\n(Corning B)', 'forest potash glass\n(Corning D)', 'modern sheet glass\n(NIST SRM 1831)']
+    data = {'Na₂O': [17.0, 1.20, 13.32], 'K₂O': [1.00, 11.3, 0.33], 'CaO': [8.56, 14.8, 8.20]}
+    w = 0.25
+    for k, (lab, v) in enumerate(data.items()):
+        a2.bar(np.arange(3) + (k - 1) * w, v, w, label=lab, color=[BLUE, GREEN, ORANGE][k])
+    a2.set_xticks(range(3)); a2.set_xticklabels(names, fontsize=7.5)
+    a2.set_ylabel('wt %'); a2.legend(fontsize=8); a2.set_title('the flux: soda, potash, soda', fontsize=9.5)
+    f.tight_layout()
+    save('BSG-1-cylinder')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
