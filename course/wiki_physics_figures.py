@@ -28352,6 +28352,37 @@ def lph_sirius_b():
     f.tight_layout()
     save('LPH-1-sirius-b')
 
+@fig('TCE-1-elements')
+def tce_elements():
+    ancient = ['Au', 'C', 'Cu', 'Pb', 'Ag', 'Fe', 'Sn', 'Sb', 'S', 'Hg', 'Zn', 'Pt', 'As', 'Bi']
+    modern = [('P', 1669), ('H', 1671), ('Na', 1702), ('K', 1702), ('Co', 1735), ('Ca', 1739), ('Si', 1739), ('Al', 1746), ('Ni', 1751), ('Mg', 1755), ('Mn', 1770), ('F', 1771), ('O', 1771), ('N', 1772), ('Ba', 1772), ('Cl', 1774), ('Mo', 1778), ('W', 1781), ('Te', 1782), ('B', 1787), ('Zr', 1789), ('U', 1789), ('Sr', 1790), ('Ti', 1791), ('Y', 1794), ('Cr', 1797), ('Be', 1798), ('V', 1801), ('Nb', 1801), ('Ta', 1802), ('Pd', 1802), ('Ce', 1803), ('Os', 1803), ('Ir', 1803), ('Rh', 1804), ('I', 1811), ('Li', 1817), ('Cd', 1817), ('Se', 1817), ('Br', 1825), ('Th', 1829), ('La', 1838), ('Nd', 1841), ('Er', 1843), ('Tb', 1843), ('Ru', 1844), ('Cs', 1860), ('Rb', 1861), ('Tl', 1861), ('In', 1863), ('He', 1868), ('Ga', 1875), ('Yb', 1878), ('Ho', 1878), ('Sc', 1879), ('Tm', 1879), ('Sm', 1879), ('Gd', 1880), ('Pr', 1885), ('Ge', 1886), ('Dy', 1886), ('Ar', 1894), ('Eu', 1896), ('Kr', 1898), ('Ne', 1898), ('Xe', 1898), ('Po', 1898), ('Ra', 1898), ('Rn', 1899), ('Ac', 1902), ('Lu', 1906), ('Re', 1908), ('Pa', 1913), ('Hf', 1922), ('Tc', 1937), ('Fr', 1939), ('Np', 1940), ('At', 1940), ('Pu', 1941), ('Cm', 1944), ('Am', 1944), ('Pm', 1945), ('Bk', 1949), ('Cf', 1950), ('Es', 1952), ('Fm', 1953), ('Md', 1955), ('Lr', 1961), ('No', 1965), ('Rf', 1969), ('Db', 1970), ('Sg', 1974), ('Bh', 1981), ('Mt', 1982), ('Hs', 1984), ('Ds', 1994), ('Rg', 1994), ('Cn', 1996), ('Fl', 1999), ('Lv', 2000), ('Og', 2002), ('Mc', 2003), ('Nh', 2003), ('Ts', 2009)]
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    years = sorted(y for _, y in modern)
+    xs = [1650] + years + [2026]
+    ys = [len(ancient)] + [len(ancient) + i + 1 for i in range(len(years))] + [118]
+    a1.step(xs, ys, where='post', color=BLUE, lw=1.6, label='elements known')
+    for y, n, lab in [(1789, 33, 'Lavoisier list (33)'), (1869, 63, 'Mendeleev table (63)')]:
+        a1.plot(y, n, 'o', color=RED, ms=5); a1.annotate(lab, (y, n), textcoords='offset points', xytext=(6, -12), fontsize=7.5, color=RED)
+    for x0, x1, lab in [(1807, 1808, 'electrolysis\n(Davy)'), (1860, 1863, 'spectroscopy'), (1894, 1898, 'noble gases'), (1937, 2010, 'synthesis')]:
+        a1.axvspan(x0, x1 + 1, color=GREY, alpha=0.18)
+        a1.text((x0 + x1) / 2, {'spectroscopy': 108, 'synthesis': 40}.get(lab, 123), lab, fontsize=7, ha='center', va='top')
+    a1.set_xlim(1650, 2026); a1.set_ylim(0, 125)
+    a1.set_xlabel('year'); a1.set_ylabel('number of known elements')
+    a1.set_title('cumulative discoveries', fontsize=9.5)
+    ka = [(20, 3.692), (22, 4.511), (24, 5.415), (26, 6.404), (28, 7.478), (29, 8.048), (30, 8.639), (32, 9.886), (35, 11.924),
+          (38, 14.165), (40, 15.775), (42, 17.479), (44, 19.279), (47, 22.163), (50, 25.271)]
+    Z = np.array([z for z, _ in ka]); E = np.array([e for _, e in ka])
+    a2.plot(Z, np.sqrt(E * 1000), 'o', color=INK, ms=4, label='measured Kα₁ lines')
+    zz = np.linspace(10, 80, 100)
+    a2.plot(zz, np.sqrt(0.75 * 13.6057) * (zz - 1), color=BLUE, lw=1.3, label='Moseley: $\\sqrt{E}=\\sqrt{\\frac{3}{4}Ry}\\,(Z-1)$')
+    for zg in (43, 61, 72, 75):
+        a2.axvline(zg, color=RED, ls=':', lw=1)
+        a2.text(zg, 20, str(zg), color=RED, fontsize=7.5, ha='center')
+    a2.set_xlabel('atomic number $Z$'); a2.set_ylabel('$\\sqrt{E}$  ($\\sqrt{\\mathrm{eV}}$)')
+    a2.set_title('Moseley 1913–14: gaps at Z = 43, 61, 72, 75', fontsize=9.5); a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('TCE-1-elements')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

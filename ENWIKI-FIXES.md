@@ -745,3 +745,10 @@
 - Lev Gor'kov listed only as "United States" (worked mostly in the USSR until 1992).
 - Formatting: "Phyllis S. Freier … (1921–1992))" double parenthesis; "Abu sahl Al-Quhi – İran" (Turkish dotted İ); "Lars Bildsten (1964)" missing "born"; "Valerie Gibson (born 19??)", "Marissa Giustina (born 19??)".
 - Status: proposed, not yet edited.
+
+## 403. Timeline of chemical element discoveries
+- Argon row: atmospheric nitrogen is said to have been "prepared by liquefaction from air"; Rayleigh obtained it by chemically removing O₂, CO₂ and water from air (e.g. over hot copper). Liquefaction/fractional distillation was Ramsay's later method for Kr, Ne, Xe (1898).
+- Actinium row: the discoverer column gives F. O. Giesel (1902) while the note says Debierne "has generally been given credit for the discovery" (1899); the row is internally inconsistent.
+- Discoverer abbreviations are inconsistent and sometimes wrong: "W. Scheele" (Carl Wilhelm), "H. Klaproth" (Martin Heinrich), "F. Cronstedt" (Axel Fredrik), "N. Vauquelin" (Louis Nicolas), "G. Ekeberg" (Anders Gustaf), "N. Lockyer" (Joseph Norman), "A. Arfwedson" (Johan August), Rhodium "H. Wollaston" vs Palladium "W. H. Wollaston".
+- Tellurium: discoverer column "F.-J.M. von Reichenstein" but the note says "Muller observed it" without explaining they are the same person (Franz-Joseph Müller von Reichenstein).
+- Status: proposed, not yet edited.
