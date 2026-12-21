@@ -29,7 +29,7 @@ theorem apparent_window : 15.2084 < apparent rho ∧ apparent rho < 15.2087 := b
   change rho ≤ (2548.668 : ℝ) + 0.032 at h2
   have hr : 0 < rho := by linarith
   unfold apparent
-  have e : 25 * (1 - 998.2067 / rho) = 25 - 24955.1675 / rho := by field_simp; ring
+  have e : 25 * (1 - 998.2067 / rho) = 25 - 24955.1675 / rho := by ring
   rw [e]
   constructor
   · have : 24955.1675 / rho < 9.7916 := by rw [div_lt_iff₀ hr]; nlinarith
@@ -40,10 +40,11 @@ theorem apparent_window : 15.2084 < apparent rho ∧ apparent rho < 15.2087 := b
 /-- Hydrostatic weighing recovers the density exactly. -/
 theorem hydrostatic_recovers (r : ℝ) (hr : 998.2067 < r) :
     998.2067 * 25 / (25 - apparent r) = r := by
-  have hr0 : 0 < r := by linarith
+  have hne : r ≠ 0 := by linarith
   unfold apparent
+  have hden : (25 : ℝ) - 25 * (1 - 998.2067 / r) = 25 * 998.2067 / r := by ring
+  rw [hden]
   field_simp
-  ring
 
 theorem hydrostatic_within_error_bar : (pm 2548.668 0.032).mem (998.2067 * 25 / (25 - apparent rho)) := by
   obtain ⟨h1, _⟩ := srm1826b
