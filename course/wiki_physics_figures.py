@@ -29305,6 +29305,36 @@ def lab_glassware():
     f.tight_layout()
     save('LAB-1-glassware')
 
+@fig('LMG-1-laminated')
+def lmg_laminated():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    h1 = h2 = 2.5; t = 0.38
+    G = np.linspace(0, 1, 101)
+    hw = (h1 ** 3 + h2 ** 3 + 12 * G * h1 * h2 * ((h1 + h2) / 2 + t) ** 2 / (h1 + h2)) ** (1 / 3)
+    a1.plot(G, hw, color=BLUE, label='deflection-effective thickness')
+    a1.axhline((h1 ** 3 + h2 ** 3) ** (1 / 3), color=GREY, ls=':', lw=0.9)
+    a1.text(0.02, 3.25, 'no coupling (two loose plies): 3.15 mm', fontsize=7.5, color=GREY)
+    a1.axhline(5.0, color=GREY, ls='--', lw=0.9)
+    a1.text(0.45, 5.05, 'monolithic 5 mm', fontsize=7.5, color=GREY)
+    a1.set_xlabel('shear transfer coefficient Γ (0 = soft/hot, 1 = stiff/cold interlayer)')
+    a1.set_ylabel('effective thickness (mm)'); a1.set_ylim(2.8, 6.0)
+    a1.set_title('2.5 + 0.38 + 2.5 mm: how much the interlayer couples the plies', fontsize=9.5)
+    fr = np.logspace(np.log10(100), np.log10(8000), 400)
+    m = 2500 * 0.005 + 1070 * 0.00038
+    ml = 20 * np.log10(m * fr) - 47
+    fc = 2390.0
+    lf = np.log(fr / fc)
+    tl_mono = ml - 12 / (1 + (lf / 0.12) ** 2)
+    tl_lam = ml - 4 / (1 + (lf / 0.35) ** 2)
+    a2.semilogx(fr, ml, color=GREY, ls=':', label='mass law, 12.9 kg/m²')
+    a2.semilogx(fr, tl_mono, color=RED, label='monolithic glass (schematic)')
+    a2.semilogx(fr, tl_lam, color=BLUE, label='acoustic laminate (schematic)')
+    a2.axvline(fc, color=GREY, lw=0.6); a2.text(fc * 1.05, 18, 'coincidence\n≈2.4 kHz', fontsize=7.5, color=GREY)
+    a2.set_xlabel('frequency (Hz)'); a2.set_ylabel('transmission loss (dB)')
+    a2.legend(fontsize=7.5, loc='upper left'); a2.set_title('sound insulation: the damped interlayer fills the dip', fontsize=9.5)
+    f.tight_layout()
+    save('LMG-1-laminated')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

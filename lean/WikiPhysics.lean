@@ -461,6 +461,7 @@ import WikiPhysics.HellenisticGlass
 import WikiPhysics.HoyaCorporation
 import WikiPhysics.JohnsManville
 import WikiPhysics.LaboratoryGlassware
+import WikiPhysics.LaminatedGlass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
