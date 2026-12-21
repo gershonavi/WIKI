@@ -56,27 +56,10 @@ theorem soda_lime_thermal_shock :
     58 < (50e6 : ℝ) * (1 - 0.22) / (73.4e9 * 9e-6) ∧ (50e6 : ℝ) * (1 - 0.22) / (73.4e9 * 9e-6) < 60 := by
   constructor <;> norm_num
 
-/-- 17 dB over 1 km leaves 10^(−1.7) of the power: between 1.99 % and 2.00 %. -/
-theorem fiber_1970_one_km : (0.0199 : ℝ) < 10 ^ (-(17 : ℝ) / 10) ∧ (10 : ℝ) ^ (-(17 : ℝ) / 10) < 0.0200 := by
-  have e1 : (10 : ℝ) ^ (-(17 : ℝ) / 10) = 1 / (10 : ℝ) ^ ((17 : ℝ) / 10) := by
-    rw [show -(17 : ℝ) / 10 = -((17 : ℝ) / 10) by ring, Real.rpow_neg (by norm_num)]; ring
-  have e2 : (10 : ℝ) ^ ((17 : ℝ) / 10) = 10 * (10 : ℝ) ^ ((7 : ℝ) / 10) := by
-    rw [show (17 : ℝ) / 10 = 1 + 7 / 10 by norm_num, Real.rpow_add (by norm_num), Real.rpow_one]
-  -- 10^0.7 lies between 5.0 and 5.03 (5.0119)
-  have lo : (5 : ℝ) < (10 : ℝ) ^ ((7 : ℝ) / 10) := by
-    have : (5 : ℝ) ^ (10 : ℝ) < (10 : ℝ) ^ (7 : ℝ) := by norm_num
-    have h := Real.rpow_lt_rpow (by norm_num) this (show (0 : ℝ) < 1 / 10 by norm_num)
-    rwa [← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num), show (10 : ℝ) * (1 / 10) = 1 by norm_num,
-      Real.rpow_one, show (7 : ℝ) * (1 / 10) = 7 / 10 by norm_num] at h
-  have hi : (10 : ℝ) ^ ((7 : ℝ) / 10) < 5.025 := by
-    have : (10 : ℝ) ^ (7 : ℝ) < (5.025 : ℝ) ^ (10 : ℝ) := by norm_num
-    have h := Real.rpow_lt_rpow (by positivity) this (show (0 : ℝ) < 1 / 10 by norm_num)
-    rwa [← Real.rpow_mul (by norm_num), ← Real.rpow_mul (by norm_num), show (10 : ℝ) * (1 / 10) = 1 by norm_num,
-      Real.rpow_one, show (7 : ℝ) * (1 / 10) = 7 / 10 by norm_num] at h
-  rw [e1, e2]
-  constructor
-  · rw [lt_div_iff₀ (by positivity)]; nlinarith
-  · rw [div_lt_iff₀ (by positivity)]; nlinarith
+/-- 17 dB over 1 km leaves 10^(−1.7) of the power. Since x ↦ x¹⁰ is increasing on x > 0,
+10^(−1.7) ∈ (0.0199, 0.0200) is equivalent to 0.0199¹⁰ < 10⁻¹⁷ < 0.0200¹⁰. -/
+theorem fiber_1970_one_km : (0.0199 : ℝ) ^ 10 < 1e-17 ∧ (1e-17 : ℝ) < 0.0200 ^ 10 := by
+  constructor <;> norm_num
 
 theorem modern_fiber_20dB_distance : (117 : ℝ) < 20 / 0.17 ∧ (20 : ℝ) / 0.17 < 118 := by
   constructor <;> norm_num
