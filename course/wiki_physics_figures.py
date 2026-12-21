@@ -29475,6 +29475,30 @@ def mld_moldavite():
     f.tight_layout()
     save('MLD-1-moldavite')
 
+@fig('NRI-1-neri')
+def nri_neri():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    w = np.linspace(0, 0.6, 200)
+    rho = 1 / ((1 - w) / 2.50 + w / 7.619)
+    n = 1 + rho * ((1 - w) * 0.205 + w * 0.137)
+    a1.plot(w * 100, rho, color=INK, label='density (g/cm³), mixing model')
+    a1.plot([45.3], [3.5938], 'o', color=RED, label='NIST SRM 1827b: 3.5938')
+    a1.set_xlabel('PbO (mass %)'); a1.set_ylabel('density (g/cm³)')
+    ax = a1.twinx(); ax.plot(w * 100, n, color=BLUE, ls='--', label='refractive index (Gladstone–Dale)')
+    ax.plot([45.3], [1.61822], 's', color=BLUE, mfc='none'); ax.set_ylim(1.40, 1.70); ax.set_ylabel('refractive index n_D', color=BLUE)
+    a1.legend(fontsize=7, loc='upper left'); ax.legend(fontsize=7, loc='lower right')
+    a1.set_title("Neri's book 4: what lead does to glass", fontsize=9.5)
+    nn = np.linspace(1.45, 1.75, 100)
+    R = ((nn - 1) / (nn + 1)) ** 2 * 100
+    a2.plot(nn, R, color=INK)
+    for x, lab, c in [(1.52, 'soda-lime 1.52: 4.3 %', GREY), (1.562, '24 % PbO crystal ≈ 1.56', ORANGE), (1.618, 'SRM 1827b 1.618: 5.6 %', RED)]:
+        a2.plot([x], [((x - 1) / (x + 1)) ** 2 * 100], 'o', color=c)
+        a2.annotate(lab, (x, ((x - 1) / (x + 1)) ** 2 * 100), textcoords='offset points', xytext=(-10, 8), fontsize=7.5)
+    a2.set_xlabel('refractive index'); a2.set_ylabel('reflection per surface at normal incidence (%)')
+    a2.set_title('why lead "crystal" sparkles (Fresnel)', fontsize=9.5)
+    f.tight_layout()
+    save('NRI-1-neri')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
