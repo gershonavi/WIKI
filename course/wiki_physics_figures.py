@@ -28682,6 +28682,29 @@ def bsg_cylinder():
     f.tight_layout()
     save('BSG-1-cylinder')
 
+@fig('CNW-1-pulling')
+def cnw_pulling():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    T = np.array([1555, 1466, 1388, 1318, 1256, 1201, 1151, 1106, 1065, 1028, 993, 961, 932, 905, 880])
+    L = np.array([1.00, 1.25, 1.50, 1.75, 2.00, 2.25, 2.50, 2.75, 3.00, 3.25, 3.50, 3.75, 4.00, 4.25, 4.50])
+    U = np.array([0.06, 0.06, 0.07, 0.08, 0.10, 0.11, 0.12, 0.13, 0.14, 0.14, 0.15, 0.15, 0.16, 0.16, 0.17])
+    tt = np.linspace(650, 1600, 300)
+    a1.plot(tt, -2.5602 + 4852.2 / (tt - 192.462), color=BLUE, label='certified Fulcher fit (high T)')
+    t2 = np.linspace(500, 1100, 200)
+    a1.plot(t2, -3.012 + 5495.3 / (t2 - 148.1), color=ORANGE, ls='--', label='low-T fit (information only)')
+    a1.errorbar(T, L, yerr=U, fmt='o', ms=3, color=INK, capsize=2, label='NIST SRM 717a certified')
+    a1.axhspan(3, 6.6, color=GREEN, alpha=0.12); a1.text(1250, 5.6, 'working range\n10³ – 10⁶·⁶ Pa·s', fontsize=7.5, color=GREEN)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('log₁₀ viscosity (Pa·s)'); a1.set_ylim(0, 9); a1.set_xlim(600, 1600)
+    a1.legend(fontsize=7, loc='upper right'); a1.set_title('viscosity of a reference glass', fontsize=9.5)
+    r = np.linspace(0.6, 15, 200)
+    rate = 0.9 * 5.670374419e-8 * 1000 ** 4 * 2 / (r * 1e-3) / (2500 * 1000)
+    a2.plot(r, rate, color=RED)
+    a2.plot([3.5], [11.66], 'o', color=RED); a2.annotate('pencil-thick cane\n(r = 3.5 mm): 11.7 K/s', (3.5, 11.66), textcoords='offset points', xytext=(10, 10), fontsize=8)
+    a2.set_xlabel('cane radius r (mm)'); a2.set_ylabel('radiative cooling rate at 1000 K (K/s)')
+    a2.set_ylim(0, 60); a2.set_title('thinner cools faster → stiffer → stops thinning', fontsize=9.5)
+    f.tight_layout()
+    save('CNW-1-pulling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
