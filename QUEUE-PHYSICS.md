@@ -549,7 +549,7 @@
 - [x] Hellenistic glass
 - [x] Hoya Corporation
 - [x] Johns Manville
-- [ ] Laboratory glassware
+- [x] Laboratory glassware
 - [ ] Laminated glass
 - [ ] Lampworking
 - [ ] Lehr (glassmaking)

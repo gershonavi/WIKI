@@ -969,3 +969,9 @@
 - Asbestos litigation: "At that time, it was the largest company in United States history to have done so" — Penn Central (1970) was larger by assets; Manville was the largest *industrial* company to file at the time.
 - Lead says the LOF glass-fiber takeover was in 1959; History says December 1958 (deal 1958, effective 1959) — harmonise.
 - Status: proposed, not yet edited.
+
+## 441. Laboratory glassware
+- Ancient era: "the Phoenicians who fused obsidian together in campfires, making the first glassware". Obsidian is natural glass and cannot be fused into vessels in a campfire; man-made glass began in Mesopotamia/Egypt in the 3rd millennium BC. The story seems to garble Pliny's (physically impossible) natron-block legend. Unsourced; suggest removal.
+- Examples: "The Petri dish is a flat dish filled with a nutritious gelatin". The dish is empty; the medium (agar since the 1880s, introduced in Koch's lab by Fanny Hesse) is added. Gelatin melts at 37 °C.
+- Type of glass: amber (actinic) glass blocks UV and blue light; it is not notably IR-blocking. Borosilicate is not just boron oxide + silica (also ~4 % Na₂O, ~2 % Al₂O₃).
+- Status: proposed, not yet edited.
