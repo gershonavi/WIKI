@@ -484,6 +484,7 @@ import WikiPhysics.PhosphosilicateGlass
 import WikiPhysics.Pilkington
 import WikiPhysics.PlateGlass
 import WikiPhysics.PotassiumSilicate
+import WikiPhysics.PrecisionGlassMoulding
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

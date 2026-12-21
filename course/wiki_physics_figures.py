@@ -29989,6 +29989,34 @@ def ksi_potassiumsilicate():
     f.tight_layout()
     save('KSI-1-potassiumsilicate')
 
+@fig('PGM-1-moulding')
+def pgm_moulding():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    t = np.linspace(0, 20, 400)
+    T = np.piecewise(t, [t < 5, (t >= 5) & (t < 10), t >= 10], [lambda x: 20 + x / 5 * 560, 580, lambda x: 580 - (x - 10) / 10 * 380])
+    a1.plot(t, T, color=RED, label='temperature (°C)')
+    ax = a1.twinx()
+    F = np.where((t > 5.5) & (t < 13), np.where(t < 8, (t - 5.5) / 2.5 * 2000, 1200), 0)
+    ax.plot(t, F, color=BLUE, ls='--', label='press force (N)')
+    for x0, lab in [(2.5, 'heat'), (7, 'press'), (11.5, 'hold'), (16, 'cool')]:
+        a1.text(x0, 610, lab, fontsize=7.5, ha='center')
+    a1.set_xlabel('time (min)'); a1.set_ylabel('temperature (°C)'); ax.set_ylabel('force (N)')
+    a1.set_ylim(0, 660); a1.legend(fontsize=7, loc='lower left'); ax.legend(fontsize=7, loc='lower right')
+    a1.set_title('a typical moulding cycle (schematic)', fontsize=9.5)
+    h = np.linspace(0.5, 4, 100) * 1e-3; R = 5e-3; v = 0.1e-3 / 60
+    for mu, c in [(1e7, ORANGE), (1e8, INK), (1e9, BLUE)]:
+        a2.semilogy(h * 1e3, 3 * np.pi * mu * R ** 4 * v / (2 * h ** 3), color=c, label='μ = 10^%d Pa·s' % np.log10(mu))
+    a2.set_xlabel('glass thickness h (mm)'); a2.set_ylabel('force for 0.1 mm/min (N)')
+    a2.legend(fontsize=7.5); a2.set_title("Stefan's squeeze flow, R = 5 mm", fontsize=9.5)
+    dn = np.linspace(0, 0.008, 100)
+    for n, c in [(1.6, INK), (1.8, BLUE)]:
+        a3.plot(dn * 1e3, dn / (n - 1) * 10 * 1e3, color=c, label='n = %.1f, f = 10 mm' % n)
+    a3.axvspan(2, 6, color=ORANGE, alpha=0.12); a3.text(2.2, 120, 'typical index drop', fontsize=7.5, color=ORANGE)
+    a3.set_xlabel('index drop Δn (×10⁻³)'); a3.set_ylabel('focal-length shift (µm)')
+    a3.legend(fontsize=7.5); a3.set_title('why the design must include the index drop', fontsize=9.5)
+    f.tight_layout()
+    save('PGM-1-moulding')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
