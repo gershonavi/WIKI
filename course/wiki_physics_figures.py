@@ -28925,6 +28925,26 @@ def fus_solder():
     f.tight_layout()
     save('FUS-1-solder')
 
+@fig('GBM-1-beads')
+def gbm_beads():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    th = np.linspace(0, 80, 200)
+    for n, d, col in [(2.4, 115, GREEN), (2.4, 95, BLUE), (2.4, 135, RED)]:
+        st = np.sin(np.radians(th)) / n
+        a1.plot(th, 2 * n * d * np.sqrt(1 - st ** 2), color=col, label=f'n = {n}, d = {d} nm')
+    a1.set_xlabel('viewing angle (deg from normal)'); a1.set_ylabel('reflected peak wavelength (nm)')
+    a1.legend(fontsize=7.5); a1.set_title('dichroic film: colour shifts with angle', fontsize=9.5)
+    dcoe = np.linspace(0, 8, 100)
+    a2.plot(dcoe, 70e9 * dcoe * 1e-6 * 450 / 0.78 / 1e6, color=RED)
+    a2.axhspan(20, 60, color=ORANGE, alpha=0.15); a2.text(4.5, 40, 'typical strength of a\nflame-worked surface', fontsize=7.5, color=ORANGE)
+    for x, lab in [(0.8, 'COE 104 on 96'), (7.1, 'COE 104 on 33')]:
+        y = 70e9 * x * 1e-6 * 450 / 0.78 / 1e6
+        a2.plot([x], [y], 'o', color=RED); a2.annotate(f'{lab}: {y:.0f} MPa', (x, y), textcoords='offset points', xytext=(6, 6), fontsize=8)
+    a2.set_xlabel('expansion mismatch Δα (10⁻⁶ /K)'); a2.set_ylabel('mismatch stress (MPa)')
+    a2.set_title('why glasses must be "compatible"', fontsize=9.5)
+    f.tight_layout()
+    save('GBM-1-beads')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
