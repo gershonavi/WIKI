@@ -1199,3 +1199,10 @@
 - "The oldest glass factory is Antica Vetreria Fratelli Toso, founded in 1854" sits beside Barovier & Toso, which traces its origins to the 13th century; the claim needs qualification ("oldest continuously operating under the same name" or similar).
 - Making glass: "Lead and tin were added for white opaque glass (latimo)" vs "lattimo" elsewhere (spelling inconsistency).
 - Status: proposed, not yet edited.
+
+## 478. Vycor
+- Lead: "approximately 96% silica and 4% boron trioxide" — Corning's data for Vycor 7913 give about 96.4% SiO2, 3% B2O3 and ~0.5% Al2O3/other oxides; the 4% B2O3 figure overstates the boron.
+- The article carries a {{Promotional}} tag and nearly every paragraph has {{Citation needed}}; the processing description (phase separation, acid leaching, consolidation above 1200 °C with ~10% linear shrinkage) is well documented in the glass literature (e.g. Hood & Nordberg patent, 1938) and could be cited.
+- "Vycor glass has an approximately 90% transmission spectra from ~300 nm to 3100 nm" (grammar: "transmission spectrum"/"transmittance").
+- "Porous vycor" — brand name should be capitalised.
+- Status: proposed, not yet edited.

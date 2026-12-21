@@ -586,7 +586,7 @@
 - [x] Ultra low expansion glass
 - [x] United States Glass Company
 - [x] Venetian glass
-- [ ] Vycor
+- [x] Vycor
 - [ ] Water-repellent glass
 - [ ] Windshield
 
