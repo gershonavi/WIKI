@@ -565,7 +565,7 @@
 - [x] Osram
 - [x] Overflow downdraw method
 - [x] Owens Corning
-- [ ] Painted glass
+- [x] Painted glass
 - [ ] Passau Glass Museum
 - [ ] Pauly & C. – Compagnia Venezia Murano
 - [ ] Phosphate glass

@@ -1064,3 +1064,8 @@
 - Asbestos section: "filed a class action lawsuit against which alleged" — a word is missing.
 - 1935–1980: "sales surpassed $1 billion in 1976" is placed after a 1977 event; chronological order.
 - Status: proposed, not yet edited.
+
+## 457. Painted glass
+- "The paint is usually not fused to the flat glass by firing, but if it is, it is still called 'stained glass'" — reversed: stained-glass paint (grisaille, iron or copper oxide with a glass flux) is normally fired at ~600–650 °C to fuse it; unfired paint wears off.
+- "There is benefits to glass painting ..." — grammar ("There are"), and the sentence is unsourced promotional prose.
+- Status: proposed, not yet edited.
