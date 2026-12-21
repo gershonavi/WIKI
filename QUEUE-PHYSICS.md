@@ -581,7 +581,7 @@
 - [x] Schott AG
 - [x] Sodium silicate
 - [x] Steuben Glass Works
-- [ ] Tiffany glass
+- [x] Tiffany glass
 - [ ] Tin-glazing
 - [ ] Ultra low expansion glass
 - [ ] United States Glass Company

@@ -1161,3 +1161,10 @@
 - Founding section cites {{sfn|Madigan|2004|p=29}} for the county name while the 1918 sale cites {{sfn|Madigan|2003|p=29}} — one of the two page-29 citations is probably attached to the wrong year.
 - The article does not explain what makes Aurene iridescent (metallic-salt spray forming a thin oxide film) or what the 1933 "new glass formula" was; both would help readers.
 - Status: proposed, not yet edited.
+
+## 473. Tiffany glass
+- Favrile glass: "This iridescent effect of the glass was obtained by mixing different colors of glass together while hot" — mixing colours does not produce iridescence; Favrile's lustre came from exposing hot glass to metallic-salt fumes/solutions that leave a thin oxide film (thin-film interference).
+- Opalescent glass: defined as "glass where more than one color is present, being fused during the manufacture" — opalescence is milky light-scattering by small inclusions; the definition conflates it with streaky/multicolour glass.
+- Locations list: "[[Greensburg, Pennsylvania|Franklin]]" — piped link displays the wrong town (Franklin is listed just above); Minnesota entry is a bare external link "[URL Episcopal Church of the Ascension]".
+- Closing section: stray closing quotation mark after "…subcontractor to Tiffany for many years.""; "He was able to modernize some of the glassworks he has seen" (tense).
+- Status: proposed, not yet edited.
