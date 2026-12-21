@@ -559,7 +559,7 @@
 - [x] Antonio Neri (chemist)
 - [x] Nikon F-mount
 - [x] Nippon Sheet Glass
-- [ ] Norwich School (glassmakers)
+- [x] Norwich School (glassmakers)
 - [ ] O-I Glass
 - [ ] Optical coating
 - [ ] Osram

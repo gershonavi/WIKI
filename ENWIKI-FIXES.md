@@ -1029,3 +1029,8 @@
 - "Main products in Japan" carries an {{Empty section}} tag although the section has text.
 - HOME TOUGH LIGHT: "5 times toughness as normal glass" — toughened glass is stronger (surface compression), not tougher; fracture toughness of the glass is unchanged. "strength" is the correct word.
 - Status: proposed, not yet edited.
+
+## 451. Norwich School (glassmakers)
+- "the yellow tones were derived from silver nitrate": medieval silver-stain recipes used silver sulfide, silver chloride or silver filings mixed with ochre/clay, not silver nitrate; the yellow comes from silver nanoparticles formed after Ag⁺/Na⁺ ion exchange. Needs a better source than the 2011 personal web page.
+- General references: a stray ">" after "Retrieved 13 October 2011" in the Cambridge reference.
+- Status: proposed, not yet edited.
