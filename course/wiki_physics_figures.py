@@ -29101,6 +29101,30 @@ def gms_microspheres():
     f.tight_layout()
     save('GMS-1-microspheres')
 
+@fig('GRC-1-recycling')
+def grc_recycling():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4), gridspec_kw={'width_ratios': [1, 1.25]})
+    x = np.linspace(0, 100, 101)
+    e = 2.671 - (2.671 - 1.886) * x / 100
+    a1.plot(x, e, color=BLUE, label='theoretical melting energy')
+    a1.fill_between(x, 1.886, e, color=BLUE, alpha=0.12)
+    a1.annotate('−0.0785 GJ/t per 10 % cullet\n(2.9 % of the batch value)', (50, 2.28), textcoords='offset points', xytext=(10, 18), fontsize=8)
+    a1.text(2, 1.92, '1.886 GJ/t: heating and melting only', fontsize=7.5, color=GREY)
+    a1.set_xlabel('cullet in the batch (%)'); a1.set_ylabel('energy (GJ per tonne of glass)')
+    a1.set_ylim(1.8, 2.75); a1.set_title('cullet replaces the endothermic batch reactions', fontsize=9.5)
+    a1.legend(fontsize=7.5, loc='upper right')
+    names = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','CH','UK']
+    r = [89,99,84,62,39,86,87,70,100,87,86,31,30,83,91,72,77,95,67,86,83,70,61,60,80,112,75,103,102,85]
+    o = np.argsort(r)
+    cols = [RED if r[i] > 100 else BLUE for i in o]
+    a2.bar(range(len(r)), [r[i] for i in o], color=cols)
+    a2.set_xticks(range(len(r))); a2.set_xticklabels([names[i] for i in o], fontsize=7, rotation=90)
+    a2.axhline(100, color=INK, lw=0.8, ls='--'); a2.axhline(82.2, color=GREY, lw=0.8, ls=':')
+    a2.text(0.3, 84, 'Europe 82.2 %', fontsize=7.5, color=GREY)
+    a2.set_ylabel('reported recycling rate (%)'); a2.set_title('glass packaging, 2024 (red: above 100 %)', fontsize=9.5)
+    f.tight_layout()
+    save('GRC-1-recycling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
