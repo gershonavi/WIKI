@@ -1147,3 +1147,11 @@
 - Solar section: "They had already been making 15 MW of photovoltaics annually in Billerica, Massachusetts, until the factory was closed in 2009" — the sentence says the plant was producing and closed in the same year the new plant opened; needs clarification and a source.
 - "Otto Schott, is credited with the invention of borosilicate glass" — boron-containing glasses predate Schott (e.g. Faraday); "developed the first practical technical borosilicate glass" would be more accurate.
 - Status: proposed, not yet edited.
+
+## 471. Sodium silicate
+- Sealants: "140 quarts (160 liters)" — 140 US quarts are 132.5 L (160 L corresponds to imperial quarts); the purchase was in Seattle.
+- Production: "2x Na2SO4 + C + 2 SiO2 → 2 (Na2O)x·SiO2 + 2 SO2 + CO2" balances only for x = 1 (sulfur needs 2x SO2).
+- Construction: "Na2SiO3 + y H2O + x Ca(OH)2 → x CaO·SiO2·y H2O + 2 NaOH" balances only for x = 1 (hydrogen 2y+2x vs 2y+2).
+- Water treatment: "used as an alum coagulant and an iron flocculant" — garbled; it is a coagulant aid used with alum and iron salts.
+- Ferrosilicon: "aqueous sodium hydroxide (NaOH·H2O) solution" — NaOH·H2O is the solid monohydrate, not the solution.
+- Status: proposed, not yet edited.

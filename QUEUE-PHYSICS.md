@@ -579,7 +579,7 @@
 - [x] Riedel (glass manufacturer)
 - [x] Saint-Gobain
 - [x] Schott AG
-- [ ] Sodium silicate
+- [x] Sodium silicate
 - [ ] Steuben Glass Works
 - [ ] Tiffany glass
 - [ ] Tin-glazing
