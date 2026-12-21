@@ -28945,6 +28945,23 @@ def gbm_beads():
     f.tight_layout()
     save('GBM-1-beads')
 
+@fig('GBO-1-bottle')
+def gbo_bottle():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    t = np.linspace(0, 100, 300)
+    c = 1402.736 + 5.03358 * t - 0.0579506 * t ** 2 + 3.31636e-4 * t ** 3 - 1.45262e-6 * t ** 4 + 3.0449e-9 * t ** 5
+    a1.plot(t, c, color=BLUE, label='Greenspan & Tschiegg (1957)')
+    a1.errorbar([20, 25], [1482.66, 1497.00], yerr=[0.05, 0.05], fmt='o', color=RED, capsize=3, label='tabulated, ± 1 part in 30 000')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('speed of sound in water (m/s)'); a1.legend(fontsize=7.5)
+    a1.set_title('speed of sound in water (maximum near 74 °C)', fontsize=9.5)
+    h = np.linspace(0.05, 0.35, 100)
+    a2.plot(h * 100, 101325 / (1000 * h) / 9.80665, color=RED)
+    a2.plot([20], [51.66], 'o', color=RED); a2.annotate('20 cm of water: 52 g', (20, 51.66), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    a2.set_xlabel('height of liquid column (cm)'); a2.set_ylabel('downward acceleration for cavitation (g)')
+    a2.set_yscale('log'); a2.set_title('the "bottle smash": cavitation at the base', fontsize=9.5)
+    f.tight_layout()
+    save('GBO-1-bottle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

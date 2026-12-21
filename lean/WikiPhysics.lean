@@ -447,6 +447,7 @@ import WikiPhysics.ForestGlass
 import WikiPhysics.FourcaultProcess
 import WikiPhysics.Fusibility
 import WikiPhysics.GlassBeadMaking
+import WikiPhysics.GlassBottle
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
