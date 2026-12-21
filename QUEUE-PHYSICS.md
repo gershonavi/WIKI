@@ -519,7 +519,7 @@
 - [x] Annealing (glass)
 - [x] Australasian strewnfield
 - [x] Bioactive glass
-- [ ] Bioglass 45S5
+- [x] Bioglass 45S5
 - [ ] Bohemian glass
 - [ ] Bologna bottle
 - [ ] Borophosphosilicate glass

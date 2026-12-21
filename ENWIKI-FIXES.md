@@ -806,3 +806,12 @@
 - 13-93 scaffold (Liu et al.): "flexural modulus (13 ± 2 MPa)" — almost certainly GPa (13 MPa would be a thousand times softer than glass or bone).
 - "United States Army Medial Research and Development command" — typo (Medical).
 - Status: proposed, not yet edited.
+
+## 411. Bioglass 45S5
+- History: "U.S. Army Medical Research and Design Command" — the body is the U.S. Army Medical Research and Development Command.
+- Mechanism, step 1: "Alkali ions (such as Na+ and Ca2+)" — Ca2+ is an alkaline-earth ion, not an alkali ion.
+- Mechanism, step 1 equation "Si⎯O⎯Na+ + H+ + OH− → Si⎯OH+ + Na+ (aq) + OH−" — charges do not balance; the silanol product is neutral: Si⎯O⎯Na + H+ → Si⎯OH + Na+(aq) (the OH− left behind raises the pH).
+- Mechanism intro: "Reaction steps 6–10 detail the reaction of the body…" while the list has 12 steps — should be 6–12.
+- Mechanism step 3: condensation "Si⎯OH + Si⎯OH → Si⎯O⎯Si" omits the water released (+ H2O).
+- Characteristics: "45S5 bioactive glass is white in color and is in powder form" — white is the powder; bulk melt-derived 45S5 is transparent.
+- Status: proposed, not yet edited.
