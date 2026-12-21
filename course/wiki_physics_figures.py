@@ -29414,6 +29414,41 @@ def loe_lowe():
     f.tight_layout()
     save('LOE-1-lowe')
 
+@fig('LDG-1-dispersion')
+def ldg_dispersion():
+    import math
+    G = {'N-BK7': (1.03961212, 0.231792344, 1.01046945, 0.00600069867, 0.0200179144, 103.560653),
+         'N-F2': (1.39757037, 0.159201403, 1.2686543, 0.00995906143, 0.0546931752, 119.248346),
+         'N-FK51A': (0.971247817, 0.216901417, 0.904651666, 0.00472301995, 0.0153575612, 168.68133)}
+    def n(g, l):
+        B1, B2, B3, C1, C2, C3 = G[g]; l2 = (l / 1000.0) ** 2
+        return np.sqrt(1 + B1 * l2 / (l2 - C1) + B2 * l2 / (l2 - C2) + B3 * l2 / (l2 - C3))
+    lF, ld, lC, lg = 486.1327, 587.5618, 656.2725, 435.8343
+    def VP(g):
+        F, d, C, gg = n(g, lF), n(g, ld), n(g, lC), n(g, lg)
+        return (d - 1) / (F - C), (gg - F) / (F - C)
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    V = np.linspace(20, 100, 50)
+    a1.plot(V, 0.6438 - 0.001682 * V, color=GREY, ls='--', label='"normal line" (Abbe rule)')
+    for g, c in [('N-BK7', BLUE), ('N-F2', RED), ('N-FK51A', GREEN)]:
+        v, p = VP(g)
+        a1.plot([v], [p], 'o', color=c); a1.annotate(g, (v, p), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    a1.invert_xaxis(); a1.set_xlabel('Abbe number V_d'); a1.set_ylabel('relative partial dispersion P_g,F')
+    a1.legend(fontsize=7.5); a1.set_title('N-FK51A lies above the normal line', fontsize=9.5)
+    lam = np.linspace(430, 700, 300)
+    for (g1, g2), c, lab in [(('N-BK7', 'N-F2'), BLUE, 'N-BK7 + N-F2 achromat'), (('N-FK51A', 'N-F2'), GREEN, 'N-FK51A + N-F2')]:
+        V1, _ = VP(g1); V2, _ = VP(g2)
+        phi = 1 / 100.0
+        p1 = phi * V1 / (V1 - V2); p2 = -phi * V2 / (V1 - V2)
+        P = p1 * (n(g1, lam) - 1) / (n(g1, ld) - 1) + p2 * (n(g2, lam) - 1) / (n(g2, ld) - 1)
+        a2.plot(lam, (1 / P - 100) * 1000, color=c, label=lab)
+    for l in (lF, ld, lC):
+        a2.axvline(l, color=GREY, lw=0.6, ls=':')
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('focal shift (μm), f = 100 mm')
+    a2.legend(fontsize=7.5); a2.set_title('secondary spectrum of thin doublets (C and F joined)', fontsize=9.5)
+    f.tight_layout()
+    save('LDG-1-dispersion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
