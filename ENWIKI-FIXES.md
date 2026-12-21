@@ -932,3 +932,10 @@
 - Cenospheres: "Small amounts of silica in the coal are melted and ... expand". What melts is the mineral matter (mostly aluminosilicate clays, consistent with the article's own "aluminosilicate chemistry"), and the droplets are inflated by gases (CO₂, N₂) released inside them.
 - Dispensing (unreferenced section): "can reduce microsphere breakage as much as 80%" is ambiguous after "a breakage rate of up to 80%"; needs a source and a clear statement (relative reduction vs. absolute rate).
 - Status: proposed, not yet edited.
+
+## 435. Glass recycling
+- Processing of external cullet: "Since they melt at higher temperatures than glass, separation of inorganics, the removal of heat resistant glass and lead glass is critical." True for ceramics/stones/borosilicate, false for lead glass, which softens at lower temperature (~600 °C for lead crystal). Lead glass is removed because of heavy-metal contamination and reduction to metallic lead in the furnace.
+- Lead: "even a small piece [of borosilicate] will alter the viscosity of the fluid in the furnace". A small piece does not measurably change the bulk melt viscosity; it fails to dissolve (softening ~820 °C vs ~720 °C) and leaves stones/knots with mismatched expansion that crack the new container.
+- Europe table: rates above 100 % (Slovenia 112 %, Sweden 103 %, Switzerland 102 %) need an explanatory note (collected vs. placed-on-market methodology).
+- Life Cycle Analysis: "Glass takes up to millions of years to decompose" is unsourced and ill-defined.
+- Status: proposed, not yet edited.

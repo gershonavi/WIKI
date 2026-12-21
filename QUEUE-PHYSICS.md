@@ -543,7 +543,7 @@
 - [x] Glass fiber
 - [x] Glass fusing
 - [x] Glass microsphere
-- [ ] Glass recycling
+- [x] Glass recycling
 - [ ] Glass-ceramic-to-metal seals
 - [ ] Glass-to-metal seal
 - [ ] Hellenistic glass
