@@ -578,7 +578,7 @@
 - [x] Pyrolytic coating
 - [x] Riedel (glass manufacturer)
 - [x] Saint-Gobain
-- [ ] Schott AG
+- [x] Schott AG
 - [ ] Sodium silicate
 - [ ] Steuben Glass Works
 - [ ] Tiffany glass

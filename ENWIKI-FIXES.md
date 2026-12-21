@@ -1140,3 +1140,10 @@
 - Innovative materials: the same paragraph gives two workforces (35,800 and 37,100) and two 2006 sales figures (4.9 and 5.1 billion euros).
 - "50+ bin Saint-Gobain" (garbled); "[[Commercy|Olivier Bluche]]" links a person's name to a town article; 2008 figures given in pounds sterling for a euro-reporting company; "acquired a 50 percent of SAGE".
 - Status: proposed, not yet edited.
+
+## 470. Schott AG
+- Company profile: "SCHOTT reported sales worth 2.2. billion Euros" (stray period) and "around 16.200 people" (German decimal separator; should be 16,200).
+- 2020 figures given in US dollars ("US$2.5 billion", "US$320 million") while all other figures are in euros; Schott reported about €2.24 billion for FY 2020.
+- Solar section: "They had already been making 15 MW of photovoltaics annually in Billerica, Massachusetts, until the factory was closed in 2009" — the sentence says the plant was producing and closed in the same year the new plant opened; needs clarification and a source.
+- "Otto Schott, is credited with the invention of borosilicate glass" — boron-containing glasses predate Schott (e.g. Faraday); "developed the first practical technical borosilicate glass" would be more accurate.
+- Status: proposed, not yet edited.
