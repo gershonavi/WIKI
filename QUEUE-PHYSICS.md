@@ -529,7 +529,7 @@
 - [x] Corning Inc.
 - [x] Crown glass (window)
 - [x] Cylinder blown sheet glass
-- [ ] Dealkalization
+- [x] Dealkalization
 - [ ] Fluorophosphate glass
 - [ ] Fluorosilicate glass
 - [ ] Forest glass

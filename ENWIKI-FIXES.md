@@ -860,3 +860,7 @@
 ## 420. Cylinder blown sheet glass
 - History: "This method was used into the mid 19th century … superseded eventually by plate glass" contradicts the same article ("lasted at least until the end of the 19th century") and history: the Crystal Palace (1851) was glazed with Chance cylinder sheet, and in England the method peaked after the glass excise was repealed (1845); it gave way to machine-drawn cylinders and drawn sheet in the early 20th century.
 - Status: proposed, not yet edited.
+
+## 421. Dealkalization
+- No factual error found. Suggestion: give the depth scale of the dealkalized layer and the √(Dt) growth law, and note that a pH 8–9 rinse corresponds to exchanging only a small fraction of the sodium in the top ~10 nm.
+- Status: proposed, not yet edited.
