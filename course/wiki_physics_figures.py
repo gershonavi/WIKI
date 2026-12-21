@@ -28586,6 +28586,31 @@ def b45_apatite():
     f.tight_layout()
     save('B45-1-apatite')
 
+@fig('BOG-1-lead')
+def bog_lead():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    items = [('Corning D (potash-lime)\nLA-ICP-MS 2012', 0.241, BLUE), ('Corning D\nBrill recommended', 0.48, RED),
+             ('"crystal" in the US (claim)', 1.0, GREY), ('lead crystal (EU, ≥)', 24, ORANGE),
+             ('full lead crystal (EU, ≥)', 30, ORANGE), ('Corning C (lead-barium)', 36.7, INK), ('upper limit in text', 40, GREY)]
+    for i, (lab, v, c) in enumerate(items):
+        a1.barh(i, v, color=c, alpha=0.85)
+        a1.text(v * 1.15, i, f'{v:g}', va='center', fontsize=7.5)
+    a1.errorbar([0.241], [0], xerr=[[0.003], [0.003]], fmt='none', ecolor=INK, capsize=3)
+    a1.set_xscale('log'); a1.set_xlim(0.1, 120)
+    a1.set_yticks(range(len(items))); a1.set_yticklabels([x[0] for x in items], fontsize=7.5); a1.invert_yaxis()
+    a1.set_xlabel('PbO (wt %)'); a1.set_title('lead oxide content', fontsize=9.5)
+    nn = np.linspace(1.45, 1.70, 200)
+    R = ((nn - 1) / (nn + 1)) ** 2 * 100
+    a2.plot(nn, R, color=BLUE, label='normal-incidence reflectance R (%)')
+    a2.set_xlabel('refractive index n'); a2.set_ylabel('R (%)', color=BLUE)
+    b2 = a2.twinx(); b2.plot(nn, np.degrees(np.arcsin(1 / nn)), color=RED, label='critical angle (deg)')
+    b2.set_ylabel('critical angle (deg)', color=RED)
+    for x, lab, y, ha, dx in [(1.52, 'soda-lime /\ncrystallin ≥', 5.9, 'right', -0.003), (1.545, 'lead crystal ≥', 3.2, 'left', 0.003)]:
+        a2.axvline(x, color=GREY, ls='--', lw=0.8); a2.text(x + dx, y, lab, fontsize=7.2, ha=ha)
+    a2.set_ylim(3, 6.5); a2.set_title('why lead glass sparkles', fontsize=9.5)
+    f.tight_layout()
+    save('BOG-1-lead')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
