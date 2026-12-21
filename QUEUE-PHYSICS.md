@@ -568,7 +568,7 @@
 - [x] Painted glass
 - [x] Passau Glass Museum
 - [x] Pauly & C. – Compagnia Venezia Murano
-- [ ] Phosphate glass
+- [x] Phosphate glass
 - [ ] Phosphosilicate glass
 - [ ] Pilkington
 - [ ] Plate glass

@@ -1081,3 +1081,7 @@
 - "Monza Tirennale" — typo; and in 1925 the Monza exhibition was still a Biennale (it became the Triennale in 1930).
 - The new owner's name is spelled both "Tosolini" and "Tosoloni".
 - Status: proposed, not yet edited.
+
+## 460. Phosphate glass
+- No factual error found; the article is very short and almost unsourced (the "Discovery" anecdote and the HF-resistance and heat-absorber claims have no citation). Suggest adding the Qⁿ structural description (Q³ in P₂O₅, Q² at the metaphosphate composition) and Nd-phosphate laser glass, with sources.
+- Status: proposed, not yet edited.
