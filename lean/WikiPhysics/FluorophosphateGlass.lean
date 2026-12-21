@@ -81,7 +81,7 @@ theorem partial_dispersion_gF :
 
 /-- Deviation from the normal line, using ν_d ∈ [84.465, 84.475] and P_g,F ∈ (0.5358, 0.5360). -/
 theorem anomalous_partial_dispersion :
-    0.03 < 0.5358 - (0.6438 - 0.001682 * 84.465) ∧ 0.5360 - (0.6438 - 0.001682 * 84.475) < 0.04 := by
+    (0.03 : ℝ) < 0.5358 - (0.6438 - 0.001682 * 84.465) ∧ (0.5360 : ℝ) - (0.6438 - 0.001682 * 84.475) < 0.04 := by
   constructor <;> norm_num
 
 end WikiPhysics.FluorophosphateGlass
