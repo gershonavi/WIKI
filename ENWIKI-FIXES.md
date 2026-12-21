@@ -782,3 +782,9 @@
 - "220–150 BCE – Apollonius: and Hipparchus: Invention of Astrolabe" — garbled punctuation.
 - "1995 – Wolfgang Ketterle: Bose–Einstein condensate observed": first achieved by Cornell and Wieman (JILA, June 1995), then Ketterle.
 - Status: proposed, not yet edited.
+
+## 407. Anglo-Saxon glass
+- Jewellery glass: the claim that red glass substitutes for garnet in the Sutton Hoo purse-lid is flagged by a hidden editor comment in the source as unsupported by the British Museum pages; needs a source or removal.
+- Glass manufacture: "the production of raw glass from the raw materials., whilst…" — stray punctuation.
+- Vessel typology table: all images were deleted, leaving empty image cells in the layout.
+- Status: proposed, not yet edited.

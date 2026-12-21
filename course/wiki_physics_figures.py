@@ -28458,6 +28458,37 @@ def tfp_mm_compton():
     f.tight_layout()
     save('TFP-1-mm-compton')
 
+@fig('ASG-1-composition')
+def asg_composition():
+    rows = [('Binchester', '1st', 21.2, 0.6, 3.5, 64.5, 0.7, 8.0, 0.05, 0.6, 0.5), ('Castleford', '1st', 16.8, 1.1, 3.8, 69.3, 0.6, 6.6, 0.05, 0.5, 0.6),
+            ('Wroxeter', '1st', 20.3, 0.6, 3.2, 65.4, 1.1, 8.0, 0.05, 0.6, 0.5), ('Cadbury Congresbury', '5-6th', 20.1, 0.6, 3.5, 62.8, 0.7, 9.3, 0.1, 1.8, 1.0),
+            ('Spong Hill', '5-6th', 18.5, 0.7, 3.8, 65.9, 1.1, 7.1, 0.2, 1.3, 1.2), ('Winchester', '5-9th', 16.3, 0.9, 4.6, 67.6, 1.0, 7.2, 0.1, 0.8, 0.9),
+            ('Repton', '7-8th', 19.6, 0.7, 3.4, 64.6, 0.9, 7.7, 0.2, 0.7, 1.3), ('Dorestad', '8-9th', 14.9, 0.9, 3.9, 64.7, 1.1, 10.2, 0.1, 0.7, 1.0),
+            ('Helgö', '8-9th', 17.3, 1.1, 3.8, 65.6, 0.9, 8.1, 0.2, 0.9, 1.1), ('Hamwic', '8-9th', 13.2, 0.7, 4.3, 70.4, 1.1, 7.9, 0.1, 0.5, 1.1),
+            ('Lincoln', '9-11th', 13.8, 0.8, 4.0, 69.5, 0.9, 9.1, 0.1, 0.8, 0.8)]
+    ref = [('Roman, Leicester', 18.4, 6.4, 0.3, 0.6), ('HIMT, Carthage', 18.7, 5.2, 2.7, 2.1), ('Levantine I', 15.2, 8.1, 0.05, 0.4),
+           ('Levantine II', 12.1, 7.2, 0.05, 0.5), ('Egypt II', 15.0, 10.8, 0.2, 0.7)]
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    names = [r[0] for r in rows]; y = np.arange(len(rows))
+    parts = [('SiO₂', 5, GREY), ('Na₂O', 2, BLUE), ('CaO', 7, ORANGE), ('Al₂O₃', 4, GREEN)]
+    left = np.zeros(len(rows))
+    for lab, idx, col in parts:
+        v = np.array([r[idx] for r in rows]); a1.barh(y, v, left=left, color=col, label=lab); left += v
+    other = np.array([sum(r[2:]) for r in rows]) - left
+    a1.barh(y, other, left=left, color=INK, label='other')
+    a1.set_yticks(y); a1.set_yticklabels([f'{r[0]} ({r[1]})' for r in rows], fontsize=7.5); a1.invert_yaxis()
+    a1.set_xlabel('weight %'); a1.set_xlim(0, 101); a1.legend(fontsize=7, ncol=5, loc='lower center', bbox_to_anchor=(0.45, 1.0))
+    for r in rows:
+        col = BLUE if r[1] == '1st' else (ORANGE if r[1] in ('5-6th', '5-9th', '7-8th') else RED)
+        a2.scatter(r[10], r[9], color=col, s=22)
+    for nm, na, ca, mn, fe in ref:
+        a2.scatter(fe, mn, marker='s', color=GREY, s=26); a2.annotate(nm, (fe, mn), textcoords='offset points', xytext={'Levantine I': (-52, 4), 'Levantine II': (6, -3)}.get(nm, (4, 3)), fontsize=7)
+    a2.scatter([], [], color=BLUE, label='Roman Britain, 1st c.'); a2.scatter([], [], color=ORANGE, label='5th–8th c.'); a2.scatter([], [], color=RED, label='8th–11th c.')
+    a2.set_xlabel('Fe₂O₃ (wt %)'); a2.set_ylabel('MnO (wt %)')
+    a2.set_title('iron and manganese: tracing the raw glass', fontsize=9.5); a2.legend(fontsize=7.5, loc='upper left')
+    f.tight_layout()
+    save('ASG-1-composition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
