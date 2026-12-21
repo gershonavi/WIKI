@@ -28728,6 +28728,26 @@ def cob_absorption():
     f.tight_layout()
     save('COB-1-absorption')
 
+@fig('COR-1-fiber-cte')
+def cor_fiber_cte():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    L = np.linspace(0, 120, 400)
+    for a, col, lab in [(17, RED, '1970: 17 dB/km (Ti-doped core)'), (4, ORANGE, 'early 1970s: 4 dB/km (GeO₂ core)'), (0.17, BLUE, 'modern: 0.17 dB/km at 1550 nm')]:
+        a1.semilogy(L, 10 ** (-a * L / 10), color=col, label=lab)
+    a1.axhline(0.01, color=GREY, ls='--', lw=0.8); a1.text(60, 0.013, '1 % of the light left (−20 dB)', fontsize=7.5, color=GREY)
+    a1.set_ylim(1e-4, 1.5); a1.set_xlabel('fiber length (km)'); a1.set_ylabel('fraction of power remaining')
+    a1.legend(fontsize=7.5, loc='lower left'); a1.set_title('optical fiber attenuation', fontsize=9.5)
+    names = ['ULE 7972\n(Hubble)', 'fused silica\nHPFS 7980', 'Pyrex 7740\n(Palomar)', 'soda-lime\nglass']
+    cte = [0.03, 0.52, 3.25, 9.0]
+    a2.bar(range(4), cte, color=[GREEN, BLUE, ORANGE, GREY])
+    for i, v in enumerate(cte):
+        a2.text(i, v * 1.15, ('≤ 0.03' if i == 0 else f'{v:g}'), ha='center', fontsize=8)
+    a2.set_yscale('log'); a2.set_ylim(0.01, 30)
+    a2.set_xticks(range(4)); a2.set_xticklabels(names, fontsize=7.5)
+    a2.set_ylabel('thermal expansion (ppm/K)'); a2.set_title('Corning glasses and expansion', fontsize=9.5)
+    f.tight_layout()
+    save('COR-1-fiber-cte')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
