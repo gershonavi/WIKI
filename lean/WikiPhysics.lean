@@ -456,6 +456,7 @@ import WikiPhysics.GlassFusing
 import WikiPhysics.GlassMicrosphere
 import WikiPhysics.GlassRecycling
 import WikiPhysics.GlassCeramicMetalSeal
+import WikiPhysics.GlassToMetalSeal
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

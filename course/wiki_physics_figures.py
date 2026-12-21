@@ -29158,6 +29158,40 @@ def gcm_seal():
     f.tight_layout()
     save('GCM-1-seal')
 
+@fig('GTM-1-seal')
+def gtm_seal():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.3))
+    pairs = [('tungsten', 4.5, 'borosilicate (W-sealing)', 3.8),
+             ('molybdenum', 4.8, 'aluminosilicate', 4.6),
+             ('Kovar', 5.5, 'Kovar-sealing borosilicate', 5.0),
+             ('Dumet (radial)', 7.3, 'lead glass', 9.1),
+             ('platinum', 9.0, 'soda-lime', 9.0),
+             ('copper', 16.5, 'soda-lime', 9.0)]
+    y = np.arange(len(pairs))
+    a1.barh(y + 0.18, [p[1] for p in pairs], height=0.34, color=GREY, label='metal')
+    a1.barh(y - 0.18, [p[3] for p in pairs], height=0.34, color=BLUE, label='glass')
+    for i, p in enumerate(pairs):
+        a1.text(max(p[1], p[3]) + 0.3, i, p[2], va='center', fontsize=7.5, color=BLUE)
+    a1.set_yticks(y); a1.set_yticklabels([p[0] for p in pairs], fontsize=8)
+    a1.set_xlim(0, 26); a1.invert_yaxis()
+    a1.set_xlabel('thermal expansion (10⁻⁶ /K)'); a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('metal–glass pairs used in seals', fontsize=9.5)
+    da = np.linspace(-4, 8, 200)
+    d = 1.22 / 70e9 + 0.66 / 120e9
+    p = da * 1e-6 * 500 / d / 1e6
+    a2.plot(da, p, color=INK)
+    a2.fill_between(da, 0, p, where=p > 0, color=RED, alpha=0.15)
+    a2.fill_between(da, 0, p, where=p < 0, color=GREEN, alpha=0.15)
+    a2.axhline(0, color=GREY, lw=0.6)
+    a2.axhline(30, color=RED, ls='--', lw=0.9); a2.text(-3.8, 36, 'glass tension limit ~30 MPa', fontsize=7.5, color=RED)
+    a2.plot([7.5], [163.6], 'o', color=RED); a2.annotate('copper wire in soda-lime: +164 MPa', (7.5, 163.6), textcoords='offset points', xytext=(-175, 4), fontsize=8)
+    a2.text(-3.8, -60, 'interface in compression:\nseal tightens on cooling', fontsize=8, color=GREEN)
+    a2.text(1.2, 110, 'interface in tension:\nseal cracks', fontsize=8, color=RED)
+    a2.set_xlabel('α(metal) − α(glass)  (10⁻⁶ /K)'); a2.set_ylabel('radial stress at the wire surface (MPa)')
+    a2.set_title('wire in glass, cooled 500 K', fontsize=9.5)
+    f.tight_layout()
+    save('GTM-1-seal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
