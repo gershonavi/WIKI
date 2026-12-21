@@ -1191,3 +1191,11 @@
 - Glassport closure: "closed after a storm on August 3, 1963" vs the list "destroyed by tornado August 3, 1963"; and "the factories closed until only the Tiffin plant survived" contradicts "The other plant which survived to that point was the Glassport plant".
 - Main office "at South 9th and Bingham Streets … in the former Ripley Glass facility", but Factory F (Ripley Glass) is listed at "S. 8th and Bingham Sts."
 - Status: proposed, not yet edited.
+
+## 477. Venetian glass
+- Aventurine: "It was developed by Venetian glassmakers in the early 15th century. It is first cited in historical documents in 1626." — most sources date aventurine glass to the early 17th century (first documented 1626); "15th" appears to be an error.
+- Island of Murano: "located less than 2 km north of the Venetian mainland" — historic Venice is itself on islands; the mainland (Terraferma) lies to the west. Should be "north of Venice" / "north of the main islands of Venice".
+- "Johan Friedrich Kunkel von Lowenstein" — usually Johann Kunckel (von Löwenstjern).
+- "The oldest glass factory is Antica Vetreria Fratelli Toso, founded in 1854" sits beside Barovier & Toso, which traces its origins to the 13th century; the claim needs qualification ("oldest continuously operating under the same name" or similar).
+- Making glass: "Lead and tin were added for white opaque glass (latimo)" vs "lattimo" elsewhere (spelling inconsistency).
+- Status: proposed, not yet edited.

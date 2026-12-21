@@ -585,7 +585,7 @@
 - [x] Tin-glazing
 - [x] Ultra low expansion glass
 - [x] United States Glass Company
-- [ ] Venetian glass
+- [x] Venetian glass
 - [ ] Vycor
 - [ ] Water-repellent glass
 - [ ] Windshield
