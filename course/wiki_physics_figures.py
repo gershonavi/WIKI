@@ -29256,6 +29256,30 @@ def hoy_optics():
     f.tight_layout()
     save('HOY-1-optics')
 
+@fig('JMV-1-company')
+def jmv_company():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    yr = [1906,1907,1908,1909,1910,1911,1912,1913,1914,1915,1916,1917,1918,1919,1920,1921,1922,1923,1924,1925,1926,1927,1928,1929,1930,1931,1932,1933,1934,1935,1936,1937,1938,1939,1940,1941,1942,1943,1944,1945,1946,1947,1948,1949,1950,1951,1952,1953,1954,1955,1956,1957,1958,1959,1960,1961,1962,1963,1964,1965,1969,1970,1971,1972,1973,1974,1975,1976,1977,1978,1979,1980,1981,1982,1983,1984,1995,1996,1997,1998,1999]
+    rev = [5.7,7.03,5.81,7.58,9.85,11.16,13.75,16.64,15.24,15.67,22.28,29.88,36.54,34.34,45.14,26.40,30.62,38.26,37.63,39.20,45.04,44.31,47.95,61.99,49.49,33.48,20.41,21.23,27.30,34.65,48.92,60.17,46.89,52.05,61.76,92.85,108.02,107.42,101.21,85.99,92.05,133.89,173.46,162.58,203.27,238.0,244.7,252.6,253.2,284.7,310.4,308.3,331.7,377.6,365.2,377.8,392.3,414.9,458.9,480.2,648.3,620.4,696.3,798.7,905.4,1105.5,1107.0,1308.8,1461.4,1648.6,2276.4,2266.8,2186.0,1684.6,1729.5,1814.2,1391.5,1552.4,1647.6,1781.2,2161.8]
+    yr = np.array(yr, float); rev = np.array(rev)
+    for seg in [(yr <= 1965), (yr >= 1969) & (yr <= 1984), (yr >= 1995)]:
+        a1.semilogy(yr[seg], rev[seg], color=BLUE, marker='o', ms=2.5, lw=1)
+    a1.axvspan(1982, 1988, color=RED, alpha=0.15); a1.text(1971, 3.3e3, 'Chapter 11\n1982–1988', fontsize=7.5, color=RED)
+    a1.axvspan(1929, 1933, color=GREY, alpha=0.15); a1.text(1915, 3.3e3, 'Depression', fontsize=7.5, color=GREY)
+    a1.set_xlabel('year'); a1.set_ylabel('revenue (million US$, nominal)'); a1.set_ylim(3, 8e3)
+    a1.set_title('Johns-Manville consolidated revenue', fontsize=9.5)
+    d = np.logspace(-1, 2, 300) * 1e-6
+    v = 2550 * 9.81 * d ** 2 / (18 * 1.81e-5)
+    t = 2.0 / v / 3600
+    a2.loglog(d * 1e6, t, color=INK)
+    a2.axvspan(0.1, 3, color=RED, alpha=0.12); a2.text(0.12, 2e-3, 'fibres thinner than ~3 μm:\nreach the deep lung', fontsize=7.5, color=RED)
+    a2.axhline(8, color=GREY, ls=':', lw=0.8); a2.text(12, 10, 'one working shift', fontsize=7.5, color=GREY)
+    a2.plot([1], [7.24], 'o', color=RED); a2.annotate('1 μm: 7 h to fall 2 m', (1, 7.24), textcoords='offset points', xytext=(8, 8), fontsize=8)
+    a2.set_xlabel('equivalent particle diameter (μm)'); a2.set_ylabel('time to settle 2 m in still air (h)')
+    a2.set_title('why fine mineral dust stays in the air (Stokes)', fontsize=9.5)
+    f.tight_layout()
+    save('JMV-1-company')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
