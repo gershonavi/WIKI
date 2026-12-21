@@ -580,7 +580,7 @@
 - [x] Saint-Gobain
 - [x] Schott AG
 - [x] Sodium silicate
-- [ ] Steuben Glass Works
+- [x] Steuben Glass Works
 - [ ] Tiffany glass
 - [ ] Tin-glazing
 - [ ] Ultra low expansion glass

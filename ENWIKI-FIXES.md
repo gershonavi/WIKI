@@ -1155,3 +1155,9 @@
 - Water treatment: "used as an alum coagulant and an iron flocculant" — garbled; it is a coagulant aid used with alum and iron salts.
 - Ferrosilicon: "aqueous sodium hydroxide (NaOH·H2O) solution" — NaOH·H2O is the solid monohydrate, not the solution.
 - Status: proposed, not yet edited.
+
+## 472. Steuben Glass Works
+- "In September, 1904, Carder patented Aurene" — with {{Use mdy dates}} the comma is not used for month–year ("In September 1904"); also Aurene is usually described as a registered trade name/trademark rather than a patent, so the claim needs a source.
+- Founding section cites {{sfn|Madigan|2004|p=29}} for the county name while the 1918 sale cites {{sfn|Madigan|2003|p=29}} — one of the two page-29 citations is probably attached to the wrong year.
+- The article does not explain what makes Aurene iridescent (metallic-salt spray forming a thin oxide film) or what the 1933 "new glass formula" was; both would help readers.
+- Status: proposed, not yet edited.
