@@ -1089,3 +1089,9 @@
 ## 461. Phosphosilicate glass
 - No factual error found; the article is a three-sentence stub with a {{refimprove}} tag. "succeedingly higher metal or conducting layers" is awkward ("successive"). Suggest adding the mobile-ion (Na⁺) threshold-voltage mechanism that makes gettering necessary, and PSG/BPSG reflow, with sources.
 - Status: proposed, not yet edited.
+
+## 462. Pilkington
+- BTR takeover bid: dated "late 1985" (twice) while the withdrawal is dated February 1987; contemporary reports put the BTR bid in November 1986. Needs checking and a source.
+- "Pilington's management rejected the offer" — typo for Pilkington's.
+- Pilkington Optronics: "In 2000, Thomson-CSF was renamed Thales ... Soon afterward, Thomson-CSF acquired W Vinten Ltd" — after the renaming the acquirer should be called Thales.
+- Status: proposed, not yet edited.

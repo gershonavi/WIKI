@@ -570,7 +570,7 @@
 - [x] Pauly & C. – Compagnia Venezia Murano
 - [x] Phosphate glass
 - [x] Phosphosilicate glass
-- [ ] Pilkington
+- [x] Pilkington
 - [ ] Plate glass
 - [ ] Potassium silicate
 - [ ] Precision glass moulding
