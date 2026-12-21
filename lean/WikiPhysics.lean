@@ -438,6 +438,7 @@ import WikiPhysics.BroadSheetGlass
 import WikiPhysics.Caneworking
 import WikiPhysics.CobaltGlass
 import WikiPhysics.CorningInc
+import WikiPhysics.CrownGlassWindow
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

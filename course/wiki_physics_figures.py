@@ -28748,6 +28748,28 @@ def cor_fiber_cte():
     f.tight_layout()
     save('COR-1-fiber-cte')
 
+@fig('CRW-1-spinning')
+def crw_spinning():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    t = np.linspace(0, 900, 300)
+    w = 2 * np.pi * 2
+    for eta, col in [(300, GREEN), (1e3, BLUE), (1e4, RED)]:
+        h = 5 / np.sqrt(1 + 4 * 2400 * w ** 2 * (5e-3) ** 2 * t / (3 * eta))
+        a1.plot(t / 60, h, color=col, label=f'η = {eta:g} Pa·s')
+    a1.axhline(2, color=GREY, ls='--', lw=0.8); a1.text(10.5, 2.1, 'target 2 mm', fontsize=7.5, color=GREY)
+    a1.set_xlabel('spinning time (min)'); a1.set_ylabel('sheet thickness (mm)')
+    a1.legend(fontsize=7.5); a1.set_title('viscous thinning of a disk spun at 2 rev/s', fontsize=9.5)
+    from matplotlib.patches import Circle, Rectangle
+    a2.add_patch(Circle((0, 0), 0.75, fc=BLUE, alpha=0.15, ec=BLUE))
+    a2.add_patch(Circle((0, 0), 0.3, fc=ORANGE, alpha=0.35, ec=ORANGE))
+    a2.text(0, 0, 'bullseye\n(thick, near\nthe pontil)', ha='center', va='center', fontsize=7.5)
+    for (x, y) in [(-0.55, -0.12), (0.35, -0.12), (-0.12, 0.4), (-0.12, -0.62), (0.32, 0.32), (-0.58, 0.3), (0.32, -0.52), (-0.55, -0.48)]:
+        a2.add_patch(Rectangle((x, y), 0.22, 0.2, fc='none', ec=INK, lw=0.8))
+    a2.set_xlim(-0.85, 0.85); a2.set_ylim(-0.85, 0.85); a2.set_aspect('equal')
+    a2.set_xlabel('m'); a2.set_title('a 1.5 m crown: panes cut from the thin rim', fontsize=9.5)
+    f.tight_layout()
+    save('CRW-1-spinning')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
