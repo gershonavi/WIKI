@@ -1085,3 +1085,7 @@
 ## 460. Phosphate glass
 - No factual error found; the article is very short and almost unsourced (the "Discovery" anecdote and the HF-resistance and heat-absorber claims have no citation). Suggest adding the Qⁿ structural description (Q³ in P₂O₅, Q² at the metaphosphate composition) and Nd-phosphate laser glass, with sources.
 - Status: proposed, not yet edited.
+
+## 461. Phosphosilicate glass
+- No factual error found; the article is a three-sentence stub with a {{refimprove}} tag. "succeedingly higher metal or conducting layers" is awkward ("successive"). Suggest adding the mobile-ion (Na⁺) threshold-voltage mechanism that makes gettering necessary, and PSG/BPSG reflow, with sources.
+- Status: proposed, not yet edited.

@@ -569,7 +569,7 @@
 - [x] Passau Glass Museum
 - [x] Pauly & C. – Compagnia Venezia Murano
 - [x] Phosphate glass
-- [ ] Phosphosilicate glass
+- [x] Phosphosilicate glass
 - [ ] Pilkington
 - [ ] Plate glass
 - [ ] Potassium silicate
