@@ -28812,6 +28812,32 @@ def dea_surface():
     f.tight_layout()
     save('DEA-1-surface')
 
+@fig('FPG-1-dispersion')
+def fpg_dispersion():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    B = (0.971247817, 0.216901417, 0.904651666); C = (0.00472301995, 0.0153575612, 168.68133)
+    Bk = (1.03961212, 0.231792344, 1.01046945); Ck = (0.00600069867, 0.0200179144, 103.560653)
+    lam = np.linspace(0.40, 1.0, 300)
+    def n(l, B, C):
+        return np.sqrt(1 + sum(b * l ** 2 / (l ** 2 - c) for b, c in zip(B, C)))
+    a1.plot(lam * 1000, n(lam, B, C), color=BLUE, label='N-FK51A (fluorophosphate)')
+    a1.plot(lam * 1000, n(lam, Bk, Ck), color=ORANGE, label='N-BK7 (borosilicate)')
+    for x, lab in [(486.1, 'F'), (587.6, 'd'), (656.3, 'C')]:
+        a1.axvline(x, color=GREY, ls=':', lw=0.8); a1.text(x + 4, 1.527, lab, fontsize=8, color=GREY)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('refractive index n'); a1.legend(fontsize=7.5)
+    a1.set_title('Sellmeier dispersion curves', fontsize=9.5)
+    V = np.linspace(20, 95, 100)
+    a2.plot(V, 0.6438 - 0.001682 * V, color=GREY, ls='--', label='normal line')
+    pts = [('N-BK7', 64.17, 0.5349, ORANGE), ('N-FK51A', 84.47, 0.5359, BLUE)]
+    for lab, v, p, col in pts:
+        a2.plot([v], [p], 'o', color=col); a2.annotate(lab, (v, p), textcoords='offset points', xytext=(-10, 8), fontsize=8, color=col)
+    a2.annotate('', xy=(84.47, 0.5359), xytext=(84.47, 0.6438 - 0.001682 * 84.47), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    a2.text(86, 0.517, 'ΔP_g,F ≈ +0.034', fontsize=8, color=BLUE)
+    a2.invert_xaxis(); a2.set_xlabel('Abbe number ν_d'); a2.set_ylabel('relative partial dispersion P_g,F')
+    a2.legend(fontsize=7.5, loc='lower left'); a2.set_title('anomalous partial dispersion', fontsize=9.5)
+    f.tight_layout()
+    save('FPG-1-dispersion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
