@@ -48,7 +48,7 @@ theorem thinning_time :
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have hp : 0 < 4 * 2400 * (16 * Real.pi ^ 2) * 25e-6 := by positivity
-  rw [div_mul_eq_mul_div, div_mul_eq_mul_div]
+  rw [div_mul_eq_mul_div]
   constructor
   · rw [lt_div_iff₀ hp]; nlinarith
   · rw [div_lt_iff₀ hp]; nlinarith
