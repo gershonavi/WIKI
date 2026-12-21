@@ -30345,6 +30345,30 @@ def ven_venetian_glass():
     f.tight_layout()
     save('VNG-1-venetian-glass')
 
+@fig('VYC-1-vycor')
+def vyc_vycor():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    r = np.linspace(0.8, 20, 200)
+    a1.plot(r, np.exp(-2 * 0.072 * 18e-6 / (r * 1e-9 * 8.314 * 298)) * 100, color=BLUE)
+    a1.plot([2], [59.3], 'o', color=RED); a1.text(2.5, 55, 'porous Vycor, r ≈ 2 nm: 59 %', fontsize=7.5, color=RED)
+    a1.set_xscale('log'); a1.set_xlabel('pore radius (nm)'); a1.set_ylabel('relative humidity at which pores fill (%)')
+    a1.set_title('capillary condensation (Kelvin equation)', fontsize=9.5)
+    phi = np.linspace(0, 0.45, 100)
+    a2.plot(phi * 100, (1 - (1 - phi) ** (1 / 3)) * 100, color=INK, label='linear shrinkage')
+    a2.plot(phi * 100, phi * 100, color='0.6', ls=':', label='volume shrinkage')
+    a2.plot([28], [10.4], 'o', color=ORANGE); a2.text(29, 8, '28 % pores → 10.4 %', fontsize=7.5, color=ORANGE)
+    a2.set_xlabel('porosity before consolidation (%)'); a2.set_ylabel('shrinkage when sintered (%)')
+    a2.legend(fontsize=7.5); a2.set_title('consolidation above 1200 °C', fontsize=9.5)
+    mats = ['soda-lime', 'Pyrex', 'Vycor', 'fused silica']
+    E = np.array([70e9, 64e9, 66e9, 72e9]); al = np.array([9e-6, 3.25e-6, 0.75e-6, 0.55e-6]); nu = np.array([0.22, 0.20, 0.19, 0.17])
+    dT = 50e6 * (1 - nu) / (E * al)
+    a3.bar(mats, dT, color=[ORANGE, BLUE, GREEN, RED])
+    for i, v in enumerate(dT):
+        a3.text(i, v * 1.02, '%.0f K' % v, ha='center', fontsize=8)
+    a3.set_ylabel('max. sudden temperature change (K)'); a3.set_title('thermal shock: σ(1−ν)/(Eα), σ = 50 MPa', fontsize=9.5)
+    f.tight_layout()
+    save('VYC-1-vycor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
