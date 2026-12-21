@@ -551,7 +551,7 @@
 - [x] Johns Manville
 - [x] Laboratory glassware
 - [x] Laminated glass
-- [ ] Lampworking
+- [x] Lampworking
 - [ ] Lehr (glassmaking)
 - [ ] Low emissivity
 - [ ] Low-dispersion glass
