@@ -30235,6 +30235,39 @@ def tif_tiffany():
     f.tight_layout()
     save('TIF-1-tiffany')
 
+@fig('TGZ-1-tin-glazing')
+def tgz_tin_glazing():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    d = np.linspace(20, 2000, 400)
+    nm = 1.5
+    for n, lab, c in [(2.0, 'SnO₂ (cassiterite), n = 2.0', BLUE), (1.95, 'zircon, n = 1.95', GREEN), (1.6, 'wollastonite-like, n = 1.6', ORANGE)]:
+        x = 2 * np.pi * (d / 2) * nm / 550
+        rho = 2 * x * (n / nm - 1)
+        Q = 2 - 4 / rho * np.sin(rho) + 4 / rho ** 2 * (1 - np.cos(rho))
+        a1.plot(d, Q, color=c, label=lab)
+    a1.axvspan(200, 800, color='0.9'); a1.text(230, 0.2, 'medieval SnO₂ crystals', fontsize=7.5, color='0.35')
+    a1.set_xlabel('particle diameter (nm)'); a1.set_ylabel('scattering efficiency Q (550 nm)')
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('anomalous-diffraction approximation', fontsize=9.5)
+    w = np.linspace(0.5, 12, 100) / 100
+    phi = (w / 6.95) / (w / 6.95 + (1 - w) / 3.0)
+    for dd, c in [(250, ORANGE), (500, BLUE), (1000, RED)]:
+        r = dd / 2 / 1000
+        x = 2 * np.pi * r * nm / 0.55; rho = 2 * x * (2.0 / nm - 1)
+        Q = 2 - 4 / rho * np.sin(rho) + 4 / rho ** 2 * (1 - np.cos(rho))
+        ell = 1 / (phi / (4 / 3 * np.pi * r ** 3) * Q * np.pi * r ** 2)
+        a2.plot(w * 100, 300 / ell, color=c, label='d = %d nm' % dd)
+    a2.set_yscale('log'); a2.set_xlabel('SnO₂ in the glaze (weight %)')
+    a2.set_ylabel('scattering lengths in a 0.3 mm glaze')
+    a2.legend(fontsize=7.5); a2.set_title('why a few % of tin oxide makes it opaque', fontsize=9.5)
+    da = np.linspace(-3, 3, 100)
+    a3.plot(da, 70e3 * da * 1e-6 * 600 / 0.78, color=INK)
+    a3.axhspan(-200, -50, color=RED, alpha=0.1); a3.text(-2.9, -120, 'glaze in tension: crazing', fontsize=7.5, color=RED)
+    a3.axhline(0, color='0.6', lw=0.6)
+    a3.set_xlabel('α(body) − α(glaze)  (10⁻⁶ /K)'); a3.set_ylabel('compressive stress in glaze, cooled 600 K (MPa)')
+    a3.set_title('matching body and glaze expansion', fontsize=9.5)
+    f.tight_layout()
+    save('TGZ-1-tin-glazing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
