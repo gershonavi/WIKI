@@ -546,7 +546,7 @@
 - [x] Glass recycling
 - [x] Glass-ceramic-to-metal seals
 - [x] Glass-to-metal seal
-- [ ] Hellenistic glass
+- [x] Hellenistic glass
 - [ ] Hoya Corporation
 - [ ] Johns Manville
 - [ ] Laboratory glassware

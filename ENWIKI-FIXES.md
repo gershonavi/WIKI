@@ -952,3 +952,8 @@
 - Tungsten: "has the lowest expansion coefficient of metals" — true only among pure metals; Invar-type alloys expand ~3× less.
 - Silver chloride melting point: 455 °C (article: 457 °C).
 - Status: proposed, not yet edited.
+
+## 438. Hellenistic glass
+- Lead: "Hellenistic period (4th century BC – 5th century AD)". The Hellenistic period is conventionally 323–31 BC (death of Alexander to Actium). The 5th century AD end date is wrong; later material is Roman glass. The lead image (amphoriskos, 1st–2nd century AD) is also Roman, not Hellenistic.
+- Other glass objects: the Erechtheion example (glass inlays in the north porch capitals) is Classical (421–406 BC), not Hellenistic; it should be framed as a precedent.
+- Status: proposed, not yet edited.
