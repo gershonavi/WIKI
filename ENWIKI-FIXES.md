@@ -975,3 +975,8 @@
 - Examples: "The Petri dish is a flat dish filled with a nutritious gelatin". The dish is empty; the medium (agar since the 1880s, introduced in Koch's lab by Fanny Hesse) is added. Gelatin melts at 37 °C.
 - Type of glass: amber (actinic) glass blocks UV and blue light; it is not notably IR-blocking. Borosilicate is not just boron oxide + silica (also ~4 % Na₂O, ~2 % Al₂O₃).
 - Status: proposed, not yet edited.
+
+## 442. Laminated glass
+- Benefits: "Laminated glass can also reduce heating from the sun, allow building interiors to stay cool and reducing energy consumption." Standard PVB is nearly transparent in the near-IR (about half of solar energy); only special IR-absorbing/reflecting interlayers or coatings reduce solar heat gain significantly. Needs qualification and a source.
+- Specifications: the advice to mix 3/4/5/6 mm glass for sound attenuation is unexplained; the reason is that each thickness has a different coincidence frequency (f_c ≈ 12 kHz·mm / h).
+- Status: proposed, not yet edited.

@@ -550,7 +550,7 @@
 - [x] Hoya Corporation
 - [x] Johns Manville
 - [x] Laboratory glassware
-- [ ] Laminated glass
+- [x] Laminated glass
 - [ ] Lampworking
 - [ ] Lehr (glassmaking)
 - [ ] Low emissivity
