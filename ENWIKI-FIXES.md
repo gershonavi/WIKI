@@ -847,3 +847,8 @@
 ## 417. Cobalt glass
 - History: "Zhou dynasty (1122–221 BC)" — the Zhou dynasty ended in 256 BC (221 BC is the Qin unification); 1122 BC is the traditional start date, modern estimates give 1046 BC.
 - Status: proposed, not yet edited.
+
+## 418. Corning Inc.
+- "Corning is involved in two joint ventures: Dow Corning and Pittsburgh Corning" (as of 2014) — outdated: Dow acquired Corning's 50 % of Dow Corning in 2016; the sentence should be updated rather than left under "as of 2014".
+- Other activities: "Over its 160-year history" — the company was founded in 1851 (175 years in 2026); and the employee/sales figures there (61,200; 2021) disagree with the infobox (67,200; 2025) — needs updating.
+- Status: proposed, not yet edited.

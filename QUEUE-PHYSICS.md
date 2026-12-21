@@ -526,7 +526,7 @@
 - [x] Broad sheet glass
 - [x] Caneworking
 - [x] Cobalt glass
-- [ ] Corning Inc.
+- [x] Corning Inc.
 - [ ] Crown glass (window)
 - [ ] Cylinder blown sheet glass
 - [ ] Dealkalization
