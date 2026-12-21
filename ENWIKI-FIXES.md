@@ -904,3 +904,7 @@
 ## 429. Glass casting
 - No factual error found. Suggestions: Pliny's Natural History 36.193 claim is tagged "citation needed"; the article never mentions annealing schedules, the slowest step for thick castings (allowed cooling rate ∝ 1/thickness²; e.g. the Palomar blank's ~10-month cooling).
 - Status: proposed, not yet edited.
+
+## 430. Glass database
+- History: "The database is hosted in the public domain of Friedrich Schiller University Jena" — "public domain" is a copyright term; presumably "on the web domain/servers of" the university is meant (the data themselves are under ODbL, not public domain).
+- Status: proposed, not yet edited.
