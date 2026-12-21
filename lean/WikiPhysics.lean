@@ -489,6 +489,7 @@ import WikiPhysics.Pyrex
 import WikiPhysics.PyrolyticCoating
 import WikiPhysics.Riedel
 import WikiPhysics.SaintGobain
+import WikiPhysics.SchottAG
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

@@ -30121,6 +30121,42 @@ def sgb_saint_gobain():
     f.tight_layout()
     save('SGB-1-saint-gobain')
 
+@fig('SCH-1-schott')
+def sch_schott():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    def sell(lam, B, C):
+        l2 = (lam / 1000) ** 2
+        return np.sqrt(1 + sum(b * l2 / (l2 - c) for b, c in zip(B, C)))
+    BK7 = ((1.03961212, 0.231792344, 1.01046945), (0.00600069867, 0.0200179144, 103.560653))
+    F2 = ((1.39757037, 0.159201403, 1.2686543), (0.00995906143, 0.0546931752, 119.248346))
+    lam = np.linspace(420, 700, 200)
+    nd1, nd2 = sell(587.6, *BK7), sell(587.6, *F2)
+    p1 = 10 * 64.17 / (64.17 - 36.37); p2 = 10 - p1
+    single = 1000 / (10 * (sell(lam, *BK7) - 1) / (nd1 - 1))
+    achro = 1000 / (p1 * (sell(lam, *BK7) - 1) / (nd1 - 1) + p2 * (sell(lam, *F2) - 1) / (nd2 - 1))
+    a1.plot(lam, single - 100, color=INK, label='single N-BK7 lens')
+    a1.plot(lam, achro - 100, color=GREEN, label='N-BK7 + N-F2 achromat')
+    a1.axhline(0, color='0.6', lw=0.6)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('focal length − 100 mm (mm)')
+    a1.legend(fontsize=7.5); a1.set_title('why Abbe needed new glasses', fontsize=9.5)
+    names = ['soda-lime', 'borosilicate', 'fused silica']
+    E = np.array([70e9, 64e9, 72e9]); al = np.array([9e-6, 3.25e-6, 0.55e-6])
+    dT = 50e6 * 0.78 / (E * al)
+    a2.bar(names, dT, color=[ORANGE, BLUE, GREEN])
+    for i, v in enumerate(dT):
+        a2.text(i, v * 1.02, '%.0f K' % v, ha='center', fontsize=8)
+    a2.set_ylabel('max. sudden temperature change (K)')
+    a2.set_title('thermal shock: σ(1−ν)/(Eα), σ = 50 MPa', fontsize=9.5)
+    mats = ['soda-lime', 'borosilicate', 'Zerodur']
+    d = np.array([9e-6, 3.25e-6, 0.02e-6]) * 8.2 * 1e6
+    a3.bar(mats, d, color=[ORANGE, BLUE, RED]); a3.set_yscale('log')
+    for i, v in enumerate(d):
+        a3.text(i, v * 1.15, '%.2g µm' % v, ha='center', fontsize=8)
+    a3.set_ylabel('change of an 8.2 m diameter per kelvin (µm)')
+    a3.set_title('VLT-size mirror blank', fontsize=9.5)
+    f.tight_layout()
+    save('SCH-1-schott')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
