@@ -424,6 +424,7 @@ import WikiPhysics.OutlineOfPhysicalScience
 import WikiPhysics.ListOfPhysicists
 import WikiPhysics.TimelineOfChemicalElementDiscoveries
 import WikiPhysics.TimelineOfCosmologicalTheories
+import WikiPhysics.TimelineOfDiscoveryOfSolarSystemPlanetsAndTheirMoons
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
