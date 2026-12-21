@@ -28962,6 +28962,27 @@ def gbo_bottle():
     f.tight_layout()
     save('GBO-1-bottle')
 
+@fig('GCA-1-anneal')
+def gca_anneal():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    t = np.linspace(420, 760, 300)
+    a1.plot(t, -3.012 + 5495.3 / (t - 148.1), color=ORANGE, label='low-T fit (beam bending, parallel plate)')
+    a1.plot(t, -2.5602 + 4852.2 / (t - 192.462), color=BLUE, ls='--', label='certified high-T Fulcher, extrapolated')
+    a1.axhline(12, color=GREY, lw=0.8); a1.axvspan(507, 519, color=GREEN, alpha=0.2)
+    a1.text(522, 13.3, 'annealing point\n513 ± 6 °C', fontsize=7.5, color=GREEN)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('log₁₀ viscosity (Pa·s)'); a1.set_ylim(6, 16)
+    a1.legend(fontsize=7, loc='upper right'); a1.set_title('NIST SRM 717a near the annealing point', fontsize=9.5)
+    L = np.logspace(-2, 0, 200)
+    q = 12 * 5e-7 * 0.78 * 5e6 / (70e9 * 9e-6 * L ** 2) * 3600
+    a2.loglog(L * 100, q, color=RED)
+    for x, lab in [(2.5, '2.5 cm sculpture'), (10, '10 cm block'), (60, '≈ Palomar disk')]:
+        y = 12 * 5e-7 * 0.78 * 5e6 / (70e9 * 9e-6 * (x / 100) ** 2) * 3600
+        a2.plot([x], [y], 'o', color=RED); a2.annotate(f'{lab}: {y:.3g} K/h', (x, y), textcoords='offset points', xytext=(6, 6), fontsize=7.5)
+    a2.set_xlabel('thickness (cm)'); a2.set_ylabel('allowed cooling rate (K/h)')
+    a2.set_title('annealing time grows as thickness²', fontsize=9.5)
+    f.tight_layout()
+    save('GCA-1-anneal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
