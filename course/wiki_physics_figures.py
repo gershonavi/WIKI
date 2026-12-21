@@ -28562,6 +28562,30 @@ def bag_composition():
     f.tight_layout()
     save('BAG-1-composition')
 
+@fig('B45-1-apatite')
+def b45_apatite():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    a1.axvspan(1.639, 1.714, color=BLUE, alpha=0.18)
+    a1.axvline(1.676, color=BLUE, lw=1.5)
+    a1.text(1.677, 0.93, 'NIST SRM 2910b\n1.676 (1.639–1.714)', color=BLUE, fontsize=7.5, va='top')
+    ph = [('OCP  Ca₈H₂(PO₄)₆·5H₂O', 8 / 6, RED), ('TCP  Ca₃(PO₄)₂', 1.5, RED), ('HA  Ca₁₀(PO₄)₆(OH)₂', 10 / 6, GREEN), ('TTCP  Ca₄(PO₄)₂O', 2.0, RED)]
+    for k, (n, x, c) in enumerate(ph):
+        y = 0.18 + 0.15 * k
+        a1.plot([x], [y], 'o', color=c, ms=7); a1.annotate(n + f'  {x:.3f}', (x, y), textcoords='offset points', xytext=(-6, 7), fontsize=7.5, ha='right' if x > 1.8 else 'left')
+    a1.annotate('45S5 glass: 5.17 →', (2.13, 0.08), fontsize=8, color=ORANGE, ha='right')
+    a1.set_xlim(1.25, 2.15); a1.set_ylim(0, 1); a1.set_yticks([])
+    a1.set_xlabel('Ca/P molar ratio'); a1.set_title('calcium phosphates and the certified apatite', fontsize=9.5)
+    p = [0.86, 0.82, 0.80, 0.75, 0.71, 0.70, 0.68, 0.65, 0.55, 0.52]
+    E = [1.2, 2.0, 2.5, 6.1, 7.3, 8.0, 11.5, 13.0, 16.0, 16.5]
+    pp = np.linspace(0.45, 0.9, 200)
+    a2.plot(p, E, 'o', color=ORANGE, label='45S5 glass-ceramic foams (impulse excitation)')
+    a2.plot(pp, 78 * (1 - pp) ** 2, color=BLUE, label='Gibson–Ashby  E = E₀(1−p)², E₀ = 78 GPa')
+    a2.axhspan(0.1, 0.5, color=GREEN, alpha=0.15); a2.text(0.455, 0.6, 'trabecular bone ~0.1–0.5 GPa', fontsize=7.5, color=GREEN)
+    a2.set_xlabel('porosity p'); a2.set_ylabel('Young modulus E (GPa)'); a2.set_ylim(0, 25)
+    a2.legend(fontsize=7.5); a2.set_title('stiffness of porous 45S5 scaffolds', fontsize=9.5)
+    f.tight_layout()
+    save('B45-1-apatite')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
