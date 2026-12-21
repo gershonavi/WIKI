@@ -30183,6 +30183,35 @@ def nas_sodium_silicate():
     f.tight_layout()
     save('NAS-1-sodium-silicate')
 
+@fig('STB-1-steuben')
+def stb_steuben():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = np.linspace(400, 720, 300)
+    n1, n2 = 2.0, 1.52
+    r01, r12 = (1 - n1) / (1 + n1), (n1 - n2) / (n1 + n2)
+    for d, c in [(60, BLUE), (75, ORANGE), (100, RED)]:
+        e = np.exp(1j * 4 * np.pi * n1 * d / lam)
+        R = np.abs((r01 + r12 * e) / (1 + r01 * r12 * e)) ** 2
+        a1.plot(lam, R * 100, color=c, label='oxide film %d nm' % d)
+    a1.axhline(((n2 - 1) / (n2 + 1)) ** 2 * 100, color='0.5', ls=':', lw=0.8)
+    a1.text(410, 5, 'bare glass', fontsize=7.5, color='0.4')
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('reflectance (%)')
+    a1.legend(fontsize=7.5); a1.set_title('thin-film colour of an iridescent surface (n = 2.0)', fontsize=9.5)
+    n = np.linspace(1.45, 1.75, 100)
+    a2.plot(n, ((n - 1) / (n + 1)) ** 2 * 100, color=INK)
+    for nn, lab, c in [(1.52, 'soda-lime', BLUE), (1.56, 'lead crystal', GREEN), (1.70, 'heavy flint', ORANGE)]:
+        v = ((nn - 1) / (nn + 1)) ** 2 * 100
+        a2.plot([nn], [v], 'o', color=c); a2.text(nn + 0.005, v - 0.35, '%s %.1f %%' % (lab, v), fontsize=7.5, color=c)
+    a2.set_xlabel('refractive index n'); a2.set_ylabel('reflectance of one surface (%)')
+    a2.set_title('why crystal looks brighter', fontsize=9.5)
+    a3.plot(n, np.degrees(np.arcsin(1 / n)), color=INK)
+    for nn, c in [(1.52, BLUE), (1.56, GREEN), (1.70, ORANGE)]:
+        v = np.degrees(np.arcsin(1 / nn)); a3.plot([nn], [v], 'o', color=c); a3.text(nn + 0.005, v + 0.4, '%.1f°' % v, fontsize=7.5, color=c)
+    a3.set_xlabel('refractive index n'); a3.set_ylabel('critical angle (degrees)')
+    a3.set_title('total internal reflection in cut glass', fontsize=9.5)
+    f.tight_layout()
+    save('STB-1-steuben')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
