@@ -29335,6 +29335,30 @@ def lmg_laminated():
     f.tight_layout()
     save('LMG-1-laminated')
 
+@fig('LWK-1-lampwork')
+def lwk_lampwork():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    names = ['natural gas + air', 'propane + air', 'propane + O₂', 'hydrogen + O₂']
+    T = [1950, 1980, 2820, 2800]
+    a1.bar(range(4), T, color=[GREY, GREY, BLUE, GREEN])
+    for i, v in enumerate(T):
+        a1.text(i, v + 40, f'{v} °C', ha='center', fontsize=8)
+    for y, lab, c in [(1000, 'soda-lime: working point ≈ 1000 °C', ORANGE), (1250, 'borosilicate 3.3: ≈ 1250 °C', BLUE), (2000, 'fused quartz: ≈ 2000 °C', GREEN)]:
+        a1.axhline(y, color=c, ls='--', lw=1.0, label=lab)
+    a1.set_xticks(range(4)); a1.set_xticklabels(names, fontsize=7.5)
+    a1.set_ylabel('adiabatic flame temperature (°C)'); a1.set_ylim(0, 3900); a1.legend(fontsize=7, loc='upper left')
+    a1.set_title('flames versus the temperatures glass needs', fontsize=9.5)
+    lam = np.linspace(330, 750, 500); E = 1240 / lam; ed = 2.25
+    for name, einf, wp, g, c in [('silver', 3.7, 9.0, 0.10, ORANGE), ('gold (Drude only)', 9.5, 9.0, 0.07, RED)]:
+        eps = einf - wp ** 2 / (E ** 2 + 1j * g * E)
+        sig = E * np.imag((eps - ed) / (eps + 2 * ed))
+        a2.plot(lam, sig / sig.max(), color=c, label=name)
+    a2.axvline(395, color=ORANGE, ls=':', lw=0.8); a2.axvline(515, color=RED, ls=':', lw=0.8)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('relative absorption of a small particle in glass')
+    a2.legend(fontsize=7.5); a2.set_title('fuming: plasmon resonance ε(ω) = −2ε_glass', fontsize=9.5)
+    f.tight_layout()
+    save('LWK-1-lampwork')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
