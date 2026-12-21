@@ -518,7 +518,7 @@
 - [x] Anglo-Saxon glass
 - [x] Annealing (glass)
 - [x] Australasian strewnfield
-- [ ] Bioactive glass
+- [x] Bioactive glass
 - [ ] Bioglass 45S5
 - [ ] Bohemian glass
 - [ ] Bologna bottle

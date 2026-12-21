@@ -799,3 +799,10 @@
 - "not to be contempraneous" — typo (contemporaneous).
 - "In 1985, Muller and others proposed…" — the Muller & Morris model was published in Geophysical Research Letters in 1986.
 - Status: proposed, not yet edited.
+
+## 410. Bioactive glass
+- Lead/short description: "surface reactive glass-ceramic biomaterials" — 45S5 and S53P4 are amorphous glasses; glass-ceramics (e.g. Ceravital) result only after crystallising heat treatment.
+- "amorphous 2-dimensional glass network" — the network is three-dimensional but of low connectivity (NC ≈ 2.1, mostly Q² chains).
+- 13-93 scaffold (Liu et al.): "flexural modulus (13 ± 2 MPa)" — almost certainly GPa (13 MPa would be a thousand times softer than glass or bone).
+- "United States Army Medial Research and Development command" — typo (Medical).
+- Status: proposed, not yet edited.

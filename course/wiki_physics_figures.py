@@ -28534,6 +28534,34 @@ def aus_ejecta_ages():
     f.tight_layout()
     save('AUS-1-ejecta-ages')
 
+@fig('BAG-1-composition')
+def bag_composition():
+    M = {'SiO2': 60.084, 'Na2O': 61.979, 'CaO': 56.077, 'P2O5': 141.944, 'K2O': 94.196, 'MgO': 40.304}
+    glasses = {'45S5': {'SiO2': 45, 'Na2O': 24.5, 'CaO': 24.5, 'P2O5': 6}, 'S53P4': {'SiO2': 53, 'Na2O': 23, 'CaO': 20, 'P2O5': 4},
+               '58S': {'SiO2': 58, 'CaO': 33, 'P2O5': 9}, '70S30C': {'SiO2': 70, 'CaO': 30},
+               '13-93': {'SiO2': 53, 'Na2O': 6, 'K2O': 12, 'MgO': 5, 'CaO': 20, 'P2O5': 4}}
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    cols = {'SiO2': GREY, 'Na2O': BLUE, 'K2O': GREEN, 'CaO': ORANGE, 'MgO': INK, 'P2O5': RED}
+    labs = {'SiO2': 'SiO₂', 'Na2O': 'Na₂O', 'K2O': 'K₂O', 'CaO': 'CaO', 'MgO': 'MgO', 'P2O5': 'P₂O₅'}
+    names = list(glasses); nc = []; si = []
+    for i, g in enumerate(names):
+        n = {k: v / M[k] for k, v in glasses[g].items()}; t = sum(n.values()); x = {k: 100 * v / t for k, v in n.items()}
+        left = 0
+        for k in ['SiO2', 'Na2O', 'K2O', 'CaO', 'MgO', 'P2O5']:
+            if k in x:
+                a1.barh(i, x[k], left=left, color=cols[k], label=labs[k] if i == 0 or (g == '13-93' and k in ('K2O', 'MgO')) else None); left += x[k]
+        mod = sum(x.get(k, 0) for k in ('Na2O', 'K2O', 'CaO', 'MgO'))
+        nc.append((4 * x['SiO2'] - 2 * (mod - 3 * x.get('P2O5', 0))) / x['SiO2']); si.append(x['SiO2'])
+    a1.set_yticks(range(len(names))); a1.set_yticklabels(names); a1.invert_yaxis(); a1.set_xlim(0, 100)
+    a1.set_xlabel('mol %'); a1.legend(fontsize=7, ncol=6, loc='lower center', bbox_to_anchor=(0.5, 1.0))
+    for g, x, y in zip(names, si, nc):
+        a2.plot(x, y, 'o', color=BLUE if g not in ('58S', '70S30C') else ORANGE, ms=6); a2.annotate(g + (' (sol-gel)' if g in ('58S', '70S30C') else ''), (x, y), textcoords='offset points', xytext=(6, -12) if g == 'S53P4' else (6, 2), fontsize=8)
+    a2.axhspan(2.0, 2.6, color=GREEN, alpha=0.15); a2.text(55, 2.08, 'melt-derived glasses bond to bone (NC ≲ 2.6)', fontsize=7.5)
+    a2.set_xlabel('SiO₂ (mol %)'); a2.set_ylabel('network connectivity NC')
+    a2.set_xlim(40, 75); a2.set_title('network connectivity of bioactive glasses', fontsize=9.5)
+    f.tight_layout()
+    save('BAG-1-composition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
