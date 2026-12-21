@@ -472,6 +472,7 @@ import WikiPhysics.NikonFMount
 import WikiPhysics.NipponSheetGlass
 import WikiPhysics.NorwichSchoolGlass
 import WikiPhysics.OIGlass
+import WikiPhysics.OpticalCoating
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

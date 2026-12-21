@@ -29634,6 +29634,52 @@ def oig_container():
     f.tight_layout()
     save('OIG-1-container')
 
+def _oct_tmm(ns_list, ds_list, n0, nsub, lam):
+    R = []
+    for l in lam:
+        M = np.eye(2, dtype=complex)
+        for n, d in zip(ns_list, ds_list):
+            dl = 2 * np.pi * n * d / l
+            M = M @ np.array([[np.cos(dl), 1j * np.sin(dl) / n], [1j * n * np.sin(dl), np.cos(dl)]])
+        B, C = M @ np.array([1, nsub])
+        r = (n0 * B - C) / (n0 * B + C); R.append(abs(r) ** 2)
+    return np.array(R)
+
+@fig('OCT-1-coatings')
+def oct_coatings():
+    f, ((a1, a2), (a3, a4)) = plt.subplots(2, 2, figsize=(10.8, 8.2))
+    lam = np.linspace(380, 780, 400)
+    a1.plot(lam, np.full_like(lam, ((1.52 - 1) / 2.52) ** 2 * 100), color=GREY, ls=':', label='uncoated glass n = 1.52 (4.3 %)')
+    a1.plot(lam, _oct_tmm([1.38], [550 / 4 / 1.38], 1.0, 1.52, lam) * 100, color=INK, label='quarter-wave MgF₂ (n = 1.38)')
+    a1.plot(lam, _oct_tmm([np.sqrt(1.52)], [550 / 4 / np.sqrt(1.52)], 1.0, 1.52, lam) * 100, color=GREEN, ls='--', label='ideal n = √1.52 = 1.233')
+    a1.plot(lam, _oct_tmm([1.38, 2.1, 1.65], [550 / 4 / 1.38, 550 / 2 / 2.1, 550 / 4 / 1.65], 1.0, 1.52, lam) * 100, color=BLUE, label='3-layer QHQ broadband AR')
+    a1.set_ylim(0, 5); a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('reflectance (%)')
+    a1.legend(fontsize=7, loc='upper right'); a1.set_title('anti-reflection coatings (design at 550 nm)', fontsize=9.5)
+    lam2 = np.linspace(350, 900, 600)
+    for N, c in [(2, ORANGE), (4, BLUE), (8, INK)]:
+        ns = [2.4, 1.38] * N; ds = [550 / 4 / n for n in ns]
+        a2.plot(lam2, _oct_tmm(ns, ds, 1.0, 1.52, lam2) * 100, color=c, label='%d pairs TiO₂/MgF₂' % N)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('reflectance (%)')
+    a2.legend(fontsize=7.5, loc='upper right'); a2.set_title('quarter-wave stack (dielectric mirror)', fontsize=9.5)
+    N = np.arange(1, 13)
+    Y = (2.4 / 1.38) ** (2 * N) * 1.52; Rn = ((1 - Y) / (1 + Y)) ** 2
+    a3.semilogy(N, 1 - Rn, 'o-', color=INK, label='TiO₂ / MgF₂')
+    Y2 = (2.4 / 1.46) ** (2 * N) * 1.52; a3.semilogy(N, 1 - ((1 - Y2) / (1 + Y2)) ** 2, 's--', color=BLUE, label='TiO₂ / SiO₂')
+    a3.axhline(1e-3, color=RED, ls=':', lw=0.8); a3.text(1, 1.3e-3, '99.9 %', fontsize=7.5, color=RED)
+    a3.set_xlabel('number of layer pairs N'); a3.set_ylabel('1 − R at the design wavelength')
+    a3.legend(fontsize=7.5); a3.set_title('each pair multiplies the transmission by (nL/nH)²', fontsize=9)
+    th = np.linspace(41, 89, 300)
+    for n, c in [(1.5168, INK), (1.569, BLUE)]:
+        t = np.radians(th); ok = n * np.sin(t) > 1
+        s = np.sqrt(np.clip(n ** 2 * np.sin(t) ** 2 - 1, 0, None))
+        ds = 2 * np.arctan(s / (n * np.cos(t))); dp = 2 * np.arctan(n * s / np.cos(t))
+        a4.plot(th[ok], np.degrees(dp - ds)[ok], color=c, label='n = %.4g' % n)
+    a4.axvline(60, color=GREY, ls=':', lw=0.8)
+    a4.set_xlabel('angle of incidence inside the glass (degrees)'); a4.set_ylabel('phase difference p − s per reflection (degrees)')
+    a4.legend(fontsize=7.5); a4.set_title('total internal reflection: why roof prisms need P-coatings', fontsize=9)
+    f.tight_layout()
+    save('OCT-1-coatings')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
