@@ -29755,6 +29755,30 @@ def odd_fusion():
     f.tight_layout()
     save('ODD-1-fusion')
 
+@fig('OWC-1-insulation')
+def owc_insulation():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    T = np.linspace(280, 340, 100); lam = 1.10489e-4 * T
+    a1.fill_between(T, lam * 0.99 * 1e3, lam * 1.01 * 1e3, color=BLUE, alpha=0.2, label='±1 % (k = 2)')
+    a1.plot(T, lam * 1e3, color=BLUE, label='SRM 1450d: λ = 1.10489×10⁻⁴·T')
+    a1.plot(T, (0.0241 + 7.6e-5 * (T - 273.15)) * 1e3, color=GREY, ls='--', label='still air (approx.)')
+    a1.plot([297.15], [1.10489e-4 * 297.15 * 1e3], 'o', color=RED)
+    a1.set_xlabel('mean temperature (K)'); a1.set_ylabel('thermal conductivity (mW/(m·K))')
+    a1.legend(fontsize=7); a1.set_title('NIST fibrous-glass board', fontsize=9.5)
+    L = np.linspace(0.01, 0.30, 100)
+    for lmb, c, lab in [(0.0328, BLUE, 'glass board 0.033'), (0.0388, INK, 'R-13 batt 0.039'), (0.6, RED, 'brick 0.6')]:
+        a2.plot(L * 100, 20 * lmb / L, color=c, label=lab)
+    a2.set_yscale('log'); a2.set_xlabel('thickness (cm)'); a2.set_ylabel('heat flux at ΔT = 20 K (W/m²)')
+    a2.legend(fontsize=7.5); a2.set_title('Fourier: q = λ ΔT / L', fontsize=9.5)
+    V = np.linspace(0, 0.7, 100)
+    a3.plot(V, V * 72 + (1 - V) * 3, color=INK, label='along the fibres (Voigt)')
+    a3.plot(V, 1 / (V / 72 + (1 - V) / 3), color=ORANGE, label='across the fibres (Reuss)')
+    a3.plot([0.5], [37.5], 'o', color=INK); a3.plot([0.5], [5.76], 'o', color=ORANGE)
+    a3.set_xlabel('fibre volume fraction'); a3.set_ylabel('Young modulus (GPa)')
+    a3.legend(fontsize=7.5); a3.set_title('E-glass / epoxy: rule of mixtures', fontsize=9.5)
+    f.tight_layout()
+    save('OWC-1-insulation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
