@@ -531,7 +531,7 @@
 - [x] Cylinder blown sheet glass
 - [x] Dealkalization
 - [x] Fluorophosphate glass
-- [ ] Fluorosilicate glass
+- [x] Fluorosilicate glass
 - [ ] Forest glass
 - [ ] Fourcault process
 - [ ] Fusibility

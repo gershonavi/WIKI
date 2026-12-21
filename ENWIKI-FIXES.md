@@ -869,3 +869,8 @@
 - Lead: "lower coefficient of thermal expansion of ~13×10⁻⁶/°C" — 13 ppm/K is a *high* CTE (soda-lime ≈ 9, borosilicate 3.25 ppm/K); e.g. SCHOTT N-FK51A has 12.7×10⁻⁶ K⁻¹ (−30/+70 °C). The word "lower" should go, and the high expansion is usually listed as a drawback.
 - "Fluorophosphate glasses are very unusual in nature" — vague and unsourced.
 - Status: proposed, not yet edited.
+
+## 423. Fluorosilicate glass
+- Lead: "composed primarily of fluorine, silicon and oxygen" — FSG is SiO₂ with a few atomic % F replacing O; fluorine is a minor constituent.
+- Glass-ceramics: "formed by careful cooling of molten fluorosilicate glass" — glass-ceramics are normally made by a controlled reheating (nucleation + crystal growth) of an already-formed glass, not by slow cooling of the melt.
+- Status: proposed, not yet edited.
