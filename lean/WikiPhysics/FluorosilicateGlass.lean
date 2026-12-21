@@ -12,7 +12,7 @@ import WikiPhysics.Basic
   Sellmeier formula (2.1229); the Clausius–Mossotti factor (κ−1)/(κ+2) for κ = 3.9 and 3.5
   and its 7.5 % reduction; the 10.26 % reduction of interconnect delay and dynamic power;
   the coupling capacitance of a 1 mm wire to two neighbours (h/s = 2): 0.138 pF in SiO₂,
-  0.124 pF in FSG; the mass of SiF₄ per mole of SiO₂ structure units for a fluorine budget.
+  0.124 pF in FSG.
 -/
 
 namespace WikiPhysics.FluorosilicateGlass
@@ -31,8 +31,8 @@ theorem neon_excluded : ¬ (pm 18.998403162 0.000000005).mem (20.180 : ℝ) := b
 
 /-- Malitson's Sellmeier n² for fused silica at λ = 0.6328 μm. -/
 noncomputable def n2silica : ℝ :=
-  let l2 : ℝ := 0.6328 ^ 2
-  1 + l2 * (0.6961663 / (l2 - 0.0684043 ^ 2) + 0.4079426 / (l2 - 0.1162414 ^ 2) + 0.8974794 / (l2 - 9.896161 ^ 2))
+  1 + 0.6328 ^ 2 * (0.6961663 / (0.6328 ^ 2 - 0.0684043 ^ 2) + 0.4079426 / (0.6328 ^ 2 - 0.1162414 ^ 2)
+    + 0.8974794 / (0.6328 ^ 2 - 9.896161 ^ 2))
 
 theorem optical_permittivity_window : 2.1228 < n2silica ∧ n2silica < 2.1230 := by
   unfold n2silica; constructor <;> norm_num
