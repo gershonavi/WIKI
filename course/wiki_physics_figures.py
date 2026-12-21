@@ -29942,6 +29942,31 @@ def pil_float():
     f.tight_layout()
     save('PIL-1-float')
 
+@fig('PLG-1-plateglass')
+def plg_plateglass():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    a = np.logspace(-7, -3, 100)
+    a1.loglog(a * 1e6, 0.75 / (1.12 * np.sqrt(np.pi * a)), color=INK, label='Griffith: K_IC / (Y √(πa))')
+    for aa, lab in [(1e-6, 'pristine\n(1 µm)'), (1e-5, 'handled'), (1e-4, 'scratched\n(0.1 mm)')]:
+        a1.plot([aa * 1e6], [0.75 / (1.12 * np.sqrt(np.pi * aa))], 'o', color=RED)
+        a1.annotate(lab, (aa * 1e6, 0.75 / (1.12 * np.sqrt(np.pi * aa))), textcoords='offset points', xytext=(6, 4), fontsize=7)
+    a1.set_xlabel('surface flaw depth a (µm)'); a1.set_ylabel('fracture stress (MPa)')
+    a1.legend(fontsize=7.5); a1.set_title('why scratches weaken glass', fontsize=9.5)
+    t = np.linspace(3, 12, 100) * 1e-3
+    a2.plot(t * 1e3, 0.2874 * 1000 / t ** 2 / 1e6, color=INK, label='max stress (MPa)')
+    a2.plot(t * 1e3, 0.0444 * 1000 / (70e9 * t ** 3) * 1e3, color=BLUE, ls='--', label='centre deflection (mm)')
+    a2.axvline(6, color=GREY, ls=':', lw=0.8)
+    a2.set_xlabel('glass thickness (mm)'); a2.set_ylabel('MPa  /  mm'); a2.set_yscale('log')
+    a2.legend(fontsize=7.5); a2.set_title('1 m × 1 m pane, wind load 1 kPa', fontsize=9.5)
+    n = np.arange(1, 6); R = ((1.52 - 1) / 2.52) ** 2
+    a3.bar(n, (1 - R) ** (2 * n) * 100, color=BLUE)
+    for i in n:
+        a3.text(i, (1 - R) ** (2 * i) * 100 + 1, '%.1f %%' % ((1 - R) ** (2 * i) * 100), ha='center', fontsize=7.5)
+    a3.set_ylim(0, 100); a3.set_xlabel('number of panes'); a3.set_ylabel('light transmitted (reflection only, %)')
+    a3.set_title('each surface reflects 4.3 %', fontsize=9.5)
+    f.tight_layout()
+    save('PLG-1-plateglass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
