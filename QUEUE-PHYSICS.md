@@ -588,7 +588,7 @@
 - [x] Venetian glass
 - [x] Vycor
 - [x] Water-repellent glass
-- [ ] Windshield
+- [x] Windshield
 
 ## חשיבות בינונית, נמוכה ולא מדורגת
 

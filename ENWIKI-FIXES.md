@@ -1214,3 +1214,10 @@
 - Photocatalysts: TiO2 photocatalytic coatings such as CLEARTECT are superhydrophilic (water sheets off), not water-repellent; listing them under WRG is misleading.
 - "precipitous weather conditions" — should be "wet/rainy" (precipitous means steep).
 - Status: proposed, not yet edited.
+
+## 480. Windshield
+- Repair: "Repair of cracks up to 2.4 in (6 cm) is within permissible limits" contradicts the Location list, which treats only cracks "over 18–24 in" as too long to repair.
+- Repair: "A sacrificial outer layer that cracks rather than devitrifies" — devitrification is crystallisation of glass; the intended word is probably "shatters"/"delaminates".
+- Safety: "the Pane vs. Ford case of 1917" — tagged {{citation needed}} since 2015 and not traceable; consider removing.
+- Terminology: "several glass manufacturers have experimented with nano type coatings … none of these have made it to commercial applications" — outdated: water-repellent coated windshields have been sold on Japanese cars since the early 1990s (see the article Water-repellent glass).
+- Status: proposed, not yet edited.
