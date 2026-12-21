@@ -29499,6 +29499,49 @@ def nri_neri():
     f.tight_layout()
     save('NRI-1-neri')
 
+@fig('NFM-1-fmount')
+def nfm_fmount():
+    f, ((a1, a2), (a3, a4)) = plt.subplots(2, 2, figsize=(10.8, 8.4))
+    d_fx = np.hypot(36, 24); d_dx = np.hypot(23.6, 15.6)
+    ff = np.logspace(np.log10(12), np.log10(2000), 300)
+    a1.plot(ff, np.degrees(2 * np.arctan(d_fx / 2 / ff)), color=INK, label='FX 36×24 mm (diagonal 43.27 mm)')
+    a1.plot(ff, np.degrees(2 * np.arctan(d_dx / 2 / ff)), color=BLUE, ls='--', label='DX 23.6×15.6 mm (diagonal 28.29 mm)')
+    tab = [(13, 118), (15, 110), (18, 100), (20, 94), (24, 84), (28, 74), (35, 62), (50, 46), (55, 43), (58, 40 + 50 / 60),
+           (85, 28.5), (105, 23 + 20 / 60), (135, 18), (180, 13 + 40 / 60), (200, 12 + 20 / 60), (300, 8 + 10 / 60),
+           (400, 6 + 10 / 60), (500, 5), (600, 4 + 10 / 60), (800, 3), (1200, 2), (2000, 1 + 10 / 60)]
+    a1.plot([t[0] for t in tab], [t[1] for t in tab], 'o', color=RED, ms=4, label='Nikon table values (manual-focus primes)')
+    a1.set_xscale('log'); a1.set_yscale('log')
+    a1.set_xlabel('focal length (mm)'); a1.set_ylabel('diagonal angle of view (degrees)')
+    a1.legend(fontsize=7.5); a1.set_title('angle of view = 2·arctan(d / 2f)', fontsize=9.5)
+    th = np.linspace(0, np.radians(110), 300); fl = 8.0
+    a2.plot(np.degrees(th), fl * th, color=INK, label='equidistant  r = f·θ')
+    a2.plot(np.degrees(th), 2 * fl * np.sin(th / 2), color=GREEN, label='equisolid  r = 2f·sin(θ/2)')
+    a2.plot(np.degrees(th[th <= np.pi / 2]), fl * np.sin(th[th <= np.pi / 2]), color=ORANGE, label='orthographic  r = f·sin θ')
+    tr = th[th < np.radians(70)]
+    a2.plot(np.degrees(tr), fl * np.tan(tr), color=GREY, ls=':', label='rectilinear  r = f·tan θ')
+    a2.axhline(12, color=RED, lw=0.8, ls='--'); a2.text(2, 12.4, 'half of the 24 mm frame height', fontsize=7.5, color=RED)
+    a2.set_ylim(0, 25); a2.set_xlabel('field angle θ from the axis (degrees)'); a2.set_ylabel('image radius r (mm), f = 8 mm')
+    a2.legend(fontsize=7.5, loc='upper left'); a2.set_title('fisheye mapping functions', fontsize=9.5)
+    t3 = np.linspace(0, np.radians(89), 300)
+    a3.plot(np.degrees(t3), np.cos(t3) ** 4, color=GREY, ls=':', label='rectilinear lens: cos⁴θ fall-off')
+    sinc = np.sin(t3) / np.where(t3 == 0, 1, t3); sinc[0] = 1
+    a3.plot(np.degrees(t3), np.cos(t3) * sinc, color=INK, label='equidistant: cosθ·sinθ/θ')
+    a3.plot(np.degrees(t3), np.cos(t3), color=GREEN, label='equisolid: cosθ')
+    a3.plot(np.degrees(t3), np.ones_like(t3), color=ORANGE, label='orthographic (10 mm OP): uniform')
+    a3.set_ylim(0, 1.15); a3.set_xlabel('field angle θ (degrees)'); a3.set_ylabel('relative image illuminance')
+    a3.legend(fontsize=7.5, loc='lower left'); a3.set_title('edge fall-off, fixed pupil model: OP fisheye is uniform', fontsize=9.5)
+    tele = [('300/2', 300, 2, 183, (6, 0)), ('600/4', 600, 4, 177, (6, -8)), ('400/2.8', 400, 2.8, 163, (-48, 2)),
+            ('800/5.6', 800, 5.6, 163, (6, -6)), ('200/2', 200, 2, 138, (-30, 6)), ('1200/11', 1200, 11, 134, (2, -12)),
+            ('2000/11 reflex', 2000, 11, 262, (-70, 4)), ('1000/6.3 reflex', 1000, 6.3, 232, (-80, 4))]
+    for lab, fo, N, D, off in tele:
+        a4.plot([fo / N], [D], 'o', color=BLUE if 'reflex' not in lab else GREEN)
+        a4.annotate(lab, (fo / N, D), textcoords='offset points', xytext=off, fontsize=7.5)
+    x = np.linspace(40, 200, 10); a4.plot(x, x, color=RED, ls='--', label='barrel diameter = entrance pupil')
+    a4.set_xlabel('entrance pupil D = f / N (mm)'); a4.set_ylabel('barrel diameter (mm)')
+    a4.legend(fontsize=7.5, loc='upper left'); a4.set_title('fast telephotos: the front must exceed f / N', fontsize=9.5)
+    f.tight_layout()
+    save('NFM-1-fmount')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
