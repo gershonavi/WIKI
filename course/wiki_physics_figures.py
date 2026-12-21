@@ -29602,6 +29602,38 @@ def nrw_silverstain():
     f.tight_layout()
     save('NRW-1-silverstain')
 
+@fig('OIG-1-container')
+def oig_container():
+    f, ((a1, a2), (a3, a4)) = plt.subplots(2, 2, figsize=(10.8, 8.2))
+    x = np.linspace(0, 1, 100)
+    a1.plot(x * 100, (0.0923 + 0.0785) * (1 - x) * 1000, color=INK, label='CO₂ released by soda ash + limestone')
+    a1.plot(x * 100, 222.3 * (1 - x), color=BLUE, ls='--', label='soda ash needed')
+    a1.set_xlabel('cullet in the batch (%)'); a1.set_ylabel('kg per tonne of glass')
+    a1.legend(fontsize=7.5); a1.set_title('batch chemistry of soda-lime glass (13 % Na₂O, 10 % CaO)', fontsize=9)
+    p = np.linspace(0, 1.2, 100)
+    for t, c in [(2.0, RED), (2.5, INK), (3.5, BLUE)]:
+        a2.plot(p * 10, p * 32 / t, color=c, label='wall %.1f mm' % t)
+    a2.axvspan(3, 6, color=ORANGE, alpha=0.12); a2.text(3.2, 17, 'carbonated drinks\n3–6 bar', fontsize=7.5, color=ORANGE)
+    a2.set_xlabel('internal gauge pressure (bar)'); a2.set_ylabel('hoop stress p·r/t (MPa), r = 32 mm')
+    a2.legend(fontsize=7.5, loc='upper left'); a2.set_title('a bottle as a thin-walled cylinder', fontsize=9.5)
+    dT = np.linspace(0, 120, 100)
+    a3.plot(dT, 70e9 * 9e-6 * dT / (1 - 0.22) / 1e6, color=INK, label='soda-lime: EαΔT/(1−ν)')
+    a3.plot(dT, 63e9 * 3.3e-6 * dT / (1 - 0.2) / 1e6, color=GREEN, label='borosilicate')
+    a3.axhspan(30, 50, color=RED, alpha=0.1); a3.text(2, 52, 'typical practical strength of\nabraded container glass', fontsize=7.5, color=RED)
+    a3.axvline(42, color=GREY, ls=':', lw=0.8); a3.text(44, 85, 'standard test\nΔT = 42 °C', fontsize=7.5, color=GREY)
+    a3.set_xlabel('sudden temperature change ΔT (K)'); a3.set_ylabel('surface stress (MPa)')
+    a3.legend(fontsize=7.5, loc='upper left'); a3.set_title('thermal shock', fontsize=9.5)
+    pd = np.logspace(-0.5, 2, 400); A, B, g = 4.0, 100.0, 0.1
+    den = np.log(A * pd) - np.log(np.log(1 + 1 / g))
+    V = np.where(den > 0.05, B * pd / np.where(den > 0.05, den, 1), np.nan)
+    a4.loglog(pd, V, color=INK)
+    pmin = np.e * np.log(1 + 1 / g) / A; a4.plot([pmin], [B * pmin], 'o', color=RED)
+    a4.annotate('minimum ≈ %.0f V at p·d ≈ %.1f Torr·cm' % (B * pmin, pmin), (pmin, B * pmin), textcoords='offset points', xytext=(8, 10), fontsize=7.5)
+    a4.set_ylim(80, 5000); a4.set_xlabel('pressure × gap p·d (Torr·cm)'); a4.set_ylabel('breakdown voltage (V)')
+    a4.set_title('Paschen curve, rough constants for neon (Digivue cells)', fontsize=9)
+    f.tight_layout()
+    save('OIG-1-container')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
