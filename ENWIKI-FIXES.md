@@ -927,3 +927,8 @@
 - Compatibility: the article says COE is not sufficient but does not say why. Suggest adding that the published COE is the 20–300 °C mean, while residual stress depends on the total contraction from the set point (~strain point) to room temperature, where expansion curves diverge.
 - The 516/371/260 °C schedule is given without saying it is specific to one glass family (960/700/500 °F); other common fusing glasses anneal near 482 °C (900 °F).
 - Status: proposed, not yet edited.
+
+## 434. Glass microsphere
+- Cenospheres: "Small amounts of silica in the coal are melted and ... expand". What melts is the mineral matter (mostly aluminosilicate clays, consistent with the article's own "aluminosilicate chemistry"), and the droplets are inflated by gases (CO₂, N₂) released inside them.
+- Dispensing (unreferenced section): "can reduce microsphere breakage as much as 80%" is ambiguous after "a breakage rate of up to 80%"; needs a source and a clear statement (relative reduction vs. absolute rate).
+- Status: proposed, not yet edited.

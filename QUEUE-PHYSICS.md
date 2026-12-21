@@ -542,7 +542,7 @@
 - [x] Glass etching
 - [x] Glass fiber
 - [x] Glass fusing
-- [ ] Glass microsphere
+- [x] Glass microsphere
 - [ ] Glass recycling
 - [ ] Glass-ceramic-to-metal seals
 - [ ] Glass-to-metal seal
