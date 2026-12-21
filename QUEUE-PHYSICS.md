@@ -547,7 +547,7 @@
 - [x] Glass-ceramic-to-metal seals
 - [x] Glass-to-metal seal
 - [x] Hellenistic glass
-- [ ] Hoya Corporation
+- [x] Hoya Corporation
 - [ ] Johns Manville
 - [ ] Laboratory glassware
 - [ ] Laminated glass

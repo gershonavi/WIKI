@@ -957,3 +957,7 @@
 - Lead: "Hellenistic period (4th century BC – 5th century AD)". The Hellenistic period is conventionally 323–31 BC (death of Alexander to Actium). The 5th century AD end date is wrong; later material is Roman glass. The lead image (amphoriskos, 1st–2nd century AD) is also Roman, not Hellenistic.
 - Other glass objects: the Erechtheion example (glass inlays in the north porch capitals) is Classical (421–406 BC), not Hellenistic; it should be framed as a precedent.
 - Status: proposed, not yet edited.
+
+## 439. Hoya Corporation
+- MiYOSMART: "A three-year study found that it reduces myopia by 60%". DIMS lenses slow myopia *progression*; they do not reduce existing myopia. The primary RCT (Lam et al., Br J Ophthalmol 2020) was 2 years: 52 % slower refractive progression, 62 % less axial elongation. Suggest "slows myopia progression by about 50–60 %" with that citation.
+- Status: proposed, not yet edited.
