@@ -29223,6 +29223,39 @@ def hel_glass():
     f.tight_layout()
     save('HEL-1-glass')
 
+@fig('HOY-1-optics')
+def hoy_optics():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    x = np.arange(2)
+    a1.bar(x - 0.18, [0.41, 0.85], width=0.34, yerr=[0.06, 0.08], capsize=4, color=BLUE, label='myopia progression (D)')
+    a1.bar(x + 0.18, [0.21, 0.55], width=0.34, yerr=[0.02, 0.02], capsize=4, color=ORANGE, label='axial elongation (mm)')
+    a1.plot([0.18], [0.41 / 2.69], 'D', color=INK, ms=6, label='pure-axial schematic eye: 0.15 mm')
+    a1.set_xticks(x); a1.set_xticklabels(['DIMS lens', 'single-vision lens'])
+    a1.set_ylabel('change over 2 years'); a1.legend(fontsize=7.5, loc='upper left')
+    a1.set_title('Lam et al. 2020 trial (mean ± SE)', fontsize=9.5)
+    def refl(lam, d=6.95, gamma=0.4, N=40, th=6.0):
+        nMo = 1 - 0.0762 + 0.00643j; nSi = 1 - 0.00099 + 0.00183j
+        k0 = 2 * np.pi / lam; s2 = np.sin(np.radians(th)) ** 2
+        kz = lambda n: k0 * np.sqrt(n ** 2 - s2)
+        ns = [1.0 + 0j]; ts = [0.0]
+        for _ in range(N):
+            ns += [nSi, nMo]; ts += [(1 - gamma) * d, gamma * d]
+        ns.append(nSi); ts.append(0.0)
+        k = [kz(n) for n in ns]; R = 0j
+        for j in range(len(ns) - 2, -1, -1):
+            r = (k[j] - k[j + 1]) / (k[j] + k[j + 1])
+            ph = np.exp(2j * k[j + 1] * ts[j + 1])
+            R = (r + R * ph) / (1 + r * R * ph)
+        return abs(R) ** 2
+    lam = np.linspace(12.6, 14.4, 361)
+    for N, c in [(10, GREY), (20, GREEN), (40, BLUE)]:
+        a2.plot(lam, [refl(l, N=N) for l in lam], color=c, label=f'{N} Mo/Si pairs')
+    a2.axvline(13.5, color=RED, ls=':', lw=0.9)
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('reflectance at 6° incidence')
+    a2.legend(fontsize=7.5); a2.set_title('EUV mask blank: Mo/Si Bragg mirror, period 6.95 nm', fontsize=9.5)
+    f.tight_layout()
+    save('HOY-1-optics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -458,6 +458,7 @@ import WikiPhysics.GlassRecycling
 import WikiPhysics.GlassCeramicMetalSeal
 import WikiPhysics.GlassToMetalSeal
 import WikiPhysics.HellenisticGlass
+import WikiPhysics.HoyaCorporation
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
