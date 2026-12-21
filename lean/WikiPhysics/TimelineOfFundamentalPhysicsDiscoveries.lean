@@ -34,8 +34,8 @@ theorem br_window : 1.95 < brKLpipi ∧ brKLpipi < 1.99 := by
   obtain ⟨h1, h2⟩ := pdg
   change (2.232 : ℝ) - 0.011 ≤ etaPM at h1
   change etaPM ≤ (2.232 : ℝ) + 0.011 at h2
-  have hr1 : (395.40 : ℝ) < 5.116e-8 / 8.954e-11 * 0.6920 := by norm_num
-  have hr2 : 5.116e-8 / 8.954e-11 * 0.6920 < (395.42 : ℝ) := by norm_num
+  have hr1 : (395.38 : ℝ) < 5.116e-8 / 8.954e-11 * 0.6920 := by norm_num
+  have hr2 : 5.116e-8 / 8.954e-11 * 0.6920 < (395.39 : ℝ) := by norm_num
   have q1 : (2.221 : ℝ) ^ 2 ≤ etaPM ^ 2 := by nlinarith
   have q2 : etaPM ^ 2 ≤ (2.243 : ℝ) ^ 2 := by nlinarith
   unfold brKLpipi
