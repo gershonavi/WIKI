@@ -496,6 +496,7 @@ import WikiPhysics.TiffanyGlass
 import WikiPhysics.TinGlazing
 import WikiPhysics.UltraLowExpansionGlass
 import WikiPhysics.UnitedStatesGlass
+import WikiPhysics.VenetianGlass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

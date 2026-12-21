@@ -30319,6 +30319,32 @@ def usg_united_states_glass():
     f.tight_layout()
     save('USG-1-united-states-glass')
 
+@fig('VNG-1-venetian-glass')
+def ven_venetian_glass():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = np.linspace(400, 700, 300)
+    fe = 0.05 + 0.08 * np.exp(-((lam - 400) / 50) ** 2) + 0.08 * np.exp(-((lam - 700) / 110) ** 2)
+    mn = 0.07 * np.exp(-((lam - 540) / 90) ** 2)
+    for A, lab, c in [(fe, 'iron only (greenish)', GREEN), (mn, 'manganese only (pinkish)', RED), (fe + mn, 'iron + manganese (grey, neutral)', INK)]:
+        a1.plot(lam, 10 ** (-A * 3) * 100, color=c, label=lab)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('transmission of 3 mm glass (%)')
+    a1.set_ylim(0, 105)
+    a1.legend(fontsize=7.5, loc='lower center'); a1.set_title('decolorising with manganese (schematic)', fontsize=9.5)
+    r = np.logspace(0, 4, 100)
+    a2.loglog(r, 50 / np.sqrt(r), color=BLUE)
+    a2.set_xlabel('stretch ratio (final length / initial length)'); a2.set_ylabel('cane diameter (mm), from a 50 mm gather')
+    for rr in (100, 2500):
+        a2.plot([rr], [50 / np.sqrt(rr)], 'o', color=ORANGE); a2.text(rr * 1.3, 50 / np.sqrt(rr), '×%d: %.1f mm' % (rr, 50 / np.sqrt(rr)), fontsize=7.5)
+    a2.set_title('murrine canes: area is conserved', fontsize=9.5)
+    t = np.linspace(0, 1200, 200)
+    a3.plot(t, np.exp(-t / 8033) * 100, color=INK)
+    a3.axvspan(1950 - 1480, 1950 - 1440, color=ORANGE, alpha=0.3)
+    a3.text(520, 97.5, 'AD 1440–1480', fontsize=7.5, color=ORANGE)
+    a3.set_xlabel('radiocarbon age (years before 1950)'); a3.set_ylabel('¹⁴C remaining (% of modern)')
+    a3.set_title('dating the Alaskan beads: F = exp(−t/8033)', fontsize=9.5)
+    f.tight_layout()
+    save('VNG-1-venetian-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
