@@ -525,7 +525,7 @@
 - [x] Borophosphosilicate glass
 - [x] Broad sheet glass
 - [x] Caneworking
-- [ ] Cobalt glass
+- [x] Cobalt glass
 - [ ] Corning Inc.
 - [ ] Crown glass (window)
 - [ ] Cylinder blown sheet glass

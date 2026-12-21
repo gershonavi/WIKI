@@ -843,3 +843,7 @@
 ## 416. Caneworking
 - Lead: "first invented in southern Italy in the second half of the third century BC" — doubtful; mosaic (cane-slice) glass is known from Mesopotamia in the mid-2nd millennium BC and from the Hellenistic eastern Mediterranean; needs a source or rewording.
 - Status: proposed, not yet edited.
+
+## 417. Cobalt glass
+- History: "Zhou dynasty (1122–221 BC)" — the Zhou dynasty ended in 256 BC (221 BC is the Qin unification); 1122 BC is the traditional start date, modern estimates give 1046 BC.
+- Status: proposed, not yet edited.
