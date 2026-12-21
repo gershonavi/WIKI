@@ -554,7 +554,7 @@
 - [x] Lampworking
 - [x] Lehr (glassmaking)
 - [x] Low emissivity
-- [ ] Low-dispersion glass
+- [x] Low-dispersion glass
 - [ ] Moldavite
 - [ ] Antonio Neri (chemist)
 - [ ] Nikon F-mount

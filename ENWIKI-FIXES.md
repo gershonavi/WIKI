@@ -995,3 +995,7 @@
 - Short description: "State of low thermal energy" — wrong; low emissivity is a surface property (a hot surface can have low emissivity).
 - Low-emissivity windows: the paragraph on "naturally" low-e glass (iron content, borosilicate/Pyrex) conflates near-IR solar absorption (~1 μm, controlled by iron) with thermal emissivity (~10 μm). All silicate glasses, including borosilicate, have thermal emissivity ≈ 0.9; low thermal emissivity requires a conductive coating.
 - Status: proposed, not yet edited.
+
+## 446. Low-dispersion glass
+- Relative partial dispersion: "Fraunhofer helium d-line" — the d line (587.56 nm) is a helium line; the Fraunhofer D lines are sodium. Suggest "helium d line" (Fraunhofer's lettering was later extended to it). The "≈ 1/2000" figure checks out (N-BK7/N-F2 from Schott Sellmeier data: ΔP_d,C/ΔV = 1/1961), but no source is given.
+- Status: proposed, not yet edited.
