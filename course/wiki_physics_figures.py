@@ -29831,6 +29831,29 @@ def psg_iridescence():
     f.tight_layout()
     save('PSG-1-iridescence')
 
+@fig('PAU-1-murrine')
+def pau_murrine():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    s = np.logspace(0, 3, 100)
+    a1.loglog(s, 60 / np.sqrt(s), color=INK, label='cane diameter (mm), from 60 mm')
+    a1.loglog(s, 0.3 * s, color=BLUE, ls='--', label='cane length (m), from 0.3 m')
+    a1.plot([100], [6], 'o', color=RED); a1.annotate('×100 length: 6 mm, 30 m', (100, 6), textcoords='offset points', xytext=(-30, -18), fontsize=7.5)
+    a1.set_xlabel('stretch ratio (final / initial length)'); a1.legend(fontsize=7.5)
+    a1.set_title('murrina cane: the pattern shrinks as 1/√stretch', fontsize=9)
+    lg = np.linspace(9, 15, 100)
+    a2.semilogy(lg, 10 ** lg / 30e9, color=INK)
+    for v, lab in [(12.0, 'annealing point'), (13.5, 'strain point')]:
+        a2.axvline(v, color=GREY, ls=':', lw=0.8); a2.text(v - 0.1, 1e-1, lab, rotation=90, fontsize=7.5, color=GREY, ha='right')
+    a2.set_xlabel('log₁₀ viscosity (Pa·s)'); a2.set_ylabel('stress relaxation time μ/G (s)')
+    a2.set_title('Maxwell relaxation: why glass is annealed', fontsize=9.5)
+    l = np.logspace(-6, -2, 100)
+    for mu, c in [(1e4, ORANGE), (1e5, INK), (1e6, BLUE)]:
+        a3.loglog(l * 1e6, mu * l / 0.3, color=c, label='μ = 10^%d Pa·s' % np.log10(mu))
+    a3.set_xlabel('feature size (µm)'); a3.set_ylabel('capillary blurring time μℓ/γ (s)')
+    a3.legend(fontsize=7.5); a3.set_title('fine detail survives only if the work is quick', fontsize=9.5)
+    f.tight_layout()
+    save('PAU-1-murrine')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
