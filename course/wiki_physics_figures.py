@@ -29911,6 +29911,37 @@ def psi_psg():
     f.tight_layout()
     save('PSI-1-psg')
 
+@fig('PIL-1-float')
+def pil_float():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    t, d = 6.81, 2.62
+    a1.fill_between([-12, 12], -10, 0, color=GREY, alpha=0.35)
+    xs = np.linspace(-8, 8, 200)
+    top = (t - d) * np.sqrt(np.clip(1 - (np.abs(xs) / 8) ** 8, 0, 1))
+    bot = -d * np.sqrt(np.clip(1 - (np.abs(xs) / 8) ** 8, 0, 1))
+    a1.fill_between(xs, bot, top, color=ORANGE, alpha=0.7)
+    a1.text(-11.5, -6, 'molten tin, ρ = 6.5 g/cm³', fontsize=7.5); a1.text(-3.5, 1.5, 'glass, ρ = 2.5', fontsize=7.5)
+    a1.annotate('', xy=(9.5, t - d), xytext=(9.5, -d), arrowprops=dict(arrowstyle='<->', color=INK))
+    a1.text(9.8, 0.5, '6.8 mm', fontsize=7.5)
+    a1.annotate('', xy=(-9.5, 0), xytext=(-9.5, -d), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    a1.text(-12, -1.8, '2.6 mm\nsubmerged', fontsize=7, color=BLUE)
+    a1.set_xlim(-12.5, 12.5); a1.set_ylim(-10, 8); a1.axis('off')
+    a1.set_title('equilibrium thickness of glass on tin', fontsize=9.5)
+    g = np.linspace(0.1, 0.6, 100)
+    for rt, c in [(6.5, INK), (13.5, BLUE)]:
+        a2.plot(g, np.sqrt(2 * g * rt * 1000 / (9.81 * 2500 * (rt - 2.5) * 1000)) * 1e3, color=c, label='bath density %.1f g/cm³' % rt)
+    a2.plot([0.35], [6.81], 'o', color=RED)
+    a2.set_xlabel('γ(glass) + γ(glass–tin) − γ(tin)  (N/m)'); a2.set_ylabel('equilibrium thickness (mm)')
+    a2.legend(fontsize=7.5); a2.set_title('t² = 2Σγ ρ_t / (g ρ_g (ρ_t − ρ_g))', fontsize=9.5)
+    th = np.linspace(2, 19, 100)
+    for tpd, c in [(400, BLUE), (600, INK), (800, RED)]:
+        a3.plot(th, tpd * 1e3 / (86400 * 2500 * 3.3 * th * 1e-3) * 60, color=c, label='%d t/day' % tpd)
+    a3.axvline(6.8, color=GREY, ls=':', lw=0.8); a3.text(7, 22, 'natural\nthickness', fontsize=7.5, color=GREY)
+    a3.set_xlabel('ribbon thickness (mm), width 3.3 m'); a3.set_ylabel('line speed (m/min)')
+    a3.legend(fontsize=7.5); a3.set_title('thinner glass: stretch the ribbon faster', fontsize=9.5)
+    f.tight_layout()
+    save('PIL-1-float')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
