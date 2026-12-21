@@ -990,3 +990,8 @@
 - "This temperature differential results in mechanical stresses throughout the molten glass" — molten glass relaxes stress instantly; permanent stresses form only while cooling through the transformation (annealing-to-strain) range.
 - "the annealing point, a temperature just below the solidification temperature of the glass" — glass has no solidification temperature; the annealing point is defined by viscosity (10¹³ P = 10¹² Pa·s).
 - Status: proposed, not yet edited.
+
+## 445. Low emissivity
+- Short description: "State of low thermal energy" — wrong; low emissivity is a surface property (a hot surface can have low emissivity).
+- Low-emissivity windows: the paragraph on "naturally" low-e glass (iron content, borosilicate/Pyrex) conflates near-IR solar absorption (~1 μm, controlled by iron) with thermal emissivity (~10 μm). All silicate glasses, including borosilicate, have thermal emissivity ≈ 0.9; low thermal emissivity requires a conductive coating.
+- Status: proposed, not yet edited.

@@ -553,7 +553,7 @@
 - [x] Laminated glass
 - [x] Lampworking
 - [x] Lehr (glassmaking)
-- [ ] Low emissivity
+- [x] Low emissivity
 - [ ] Low-dispersion glass
 - [ ] Moldavite
 - [ ] Antonio Neri (chemist)
