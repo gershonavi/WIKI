@@ -29967,6 +29967,28 @@ def plg_plateglass():
     f.tight_layout()
     save('PLG-1-plateglass')
 
+@fig('KSI-1-potassiumsilicate')
+def ksi_potassiumsilicate():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    w = np.linspace(1, 3.5, 100); r = (2 * 39.0983 + 15.999) / (28.085 + 2 * 15.999)
+    a1.plot(w, w * r, color=INK)
+    a1.plot([2.5], [2.5 * r], 'o', color=RED); a1.annotate('weight ratio 2.5 → molar 3.92', (2.5, 2.5 * r), textcoords='offset points', xytext=(-120, 8), fontsize=7.5)
+    a1.set_xlabel('SiO₂ : K₂O weight ratio'); a1.set_ylabel('SiO₂ : K₂O molar ratio n')
+    a1.set_title('the two ways to state a waterglass', fontsize=9.5)
+    pH = np.linspace(6, 11.5, 200); S0 = 120.0
+    S = S0 * (1 + 10 ** (pH - 9.8) + 10 ** (2 * pH - 9.8 - 11.8))
+    a2.semilogy(pH, S, color=BLUE)
+    a2.axhline(S0, color=GREY, ls=':', lw=0.8); a2.text(6.1, 140, 'neutral: ≈ 120 mg/L', fontsize=7.5, color=GREY)
+    a2.set_xlabel('pH'); a2.set_ylabel('solubility of amorphous silica (mg SiO₂/L)')
+    a2.set_title('why silicate solutions must be alkaline', fontsize=9.5)
+    t = np.linspace(0, 4.6, 100)
+    a3.plot(t, 0.5 ** (-t / 1.248), color=INK, label='⁴⁰K relative to today')
+    a3.set_xlabel('billions of years ago'); a3.set_ylabel('⁴⁰K abundance / today'); a3.invert_xaxis()
+    a3.text(4.5, 11, 'T½ = 1.248 Gyr\n→ 31.7 Bq per g of K today', fontsize=7.5)
+    a3.legend(fontsize=7.5, loc='upper right'); a3.set_title('the radioactive potassium in every silicate', fontsize=9.5)
+    f.tight_layout()
+    save('KSI-1-potassiumsilicate')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
