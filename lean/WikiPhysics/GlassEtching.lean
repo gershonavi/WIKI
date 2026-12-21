@@ -49,17 +49,29 @@ theorem hf_to_tetrafluoride :
       4 * (1.008 + 18.998) / (28.085 + 2 * 15.999) < (1.34 : ℝ) := by
   constructor <;> norm_num
 
-/-- Diffuse transmission fraction (2πσ(n−1)/λ)², n = 1.5, λ = 550 nm, σ = 10 nm. -/
+lemma pi_sq_bounds : (9.8690 : ℝ) < Real.pi ^ 2 ∧ Real.pi ^ 2 < 9.8697 := by
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  constructor <;> nlinarith
+
+/-- Diffuse transmission fraction (2πσ(n−1)/λ)², n = 1.5, λ = 550 nm, σ = 10 nm: (π/55)². -/
 theorem haze_10nm :
     0.0032 < (2 * Real.pi * 10e-9 * 0.5 / 550e-9) ^ 2 ∧ (2 * Real.pi * 10e-9 * 0.5 / 550e-9) ^ 2 < 0.0033 := by
-  have p1 := Real.pi_gt_d4
-  have p2 := Real.pi_lt_d4
-  constructor <;> nlinarith [sq_nonneg Real.pi]
+  have e : (2 * Real.pi * 10e-9 * 0.5 / 550e-9) ^ 2 = Real.pi ^ 2 / 3025 := by ring
+  rw [e]
+  obtain ⟨h1, h2⟩ := pi_sq_bounds
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
+/-- σ = 1 nm: (π/550)². -/
 theorem haze_1nm :
     3.2e-5 < (2 * Real.pi * 1e-9 * 0.5 / 550e-9) ^ 2 ∧ (2 * Real.pi * 1e-9 * 0.5 / 550e-9) ^ 2 < 3.3e-5 := by
-  have p1 := Real.pi_gt_d4
-  have p2 := Real.pi_lt_d4
-  constructor <;> nlinarith [sq_nonneg Real.pi]
+  have e : (2 * Real.pi * 1e-9 * 0.5 / 550e-9) ^ 2 = Real.pi ^ 2 / 302500 := by ring
+  rw [e]
+  obtain ⟨h1, h2⟩ := pi_sq_bounds
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 end WikiPhysics.GlassEtching
