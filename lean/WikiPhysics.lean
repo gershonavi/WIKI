@@ -453,6 +453,7 @@ import WikiPhysics.GlassDatabase
 import WikiPhysics.GlassEtching
 import WikiPhysics.GlassFiber
 import WikiPhysics.GlassFusing
+import WikiPhysics.GlassMicrosphere
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

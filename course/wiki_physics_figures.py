@@ -29072,6 +29072,35 @@ def gfu_fusing():
     f.tight_layout()
     save('GFU-1-fusing')
 
+@fig('GMS-1-microspheres')
+def gms_microspheres():
+    from math import erf, log, sqrt as msqrt
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    d = np.arange(100, 401, 4.0)
+    w = np.array([2.6,3.5,4.8,6.4,8.7,10.8,13.4,16.1,18.7,21.4,23.8,26.1,28.7,31.6,34.3,36.8,39.1,41.3,43.4,45.1,47.0,48.7,50.6,52.3,54.1,55.6,57.2,58.7,60.2,61.6,62.9,64.4,65.7,66.8,68.1,69.4,70.7,71.8,72.8,73.8,74.8,75.8,76.7,77.7,78.6,79.5,80.4,81.3,82.2,83.2,84.2,85.1,86.0,86.6,87.1,87.7,88.3,88.9,89.4,90.1,90.8,91.4,92.0,92.5,93.1,93.8,94.3,94.9,95.5,96.1,96.6,97.1,97.6,98.0,98.4,98.7])
+    u = np.array([0.3,0.3,0.3,0.3,0.3,0.4,0.3,0.8,0.9,0.9,0.9,0.7,0.6,0.9,1.0,0.9,0.9,0.9,0.9,0.8,0.9,0.8,0.7,0.8,0.7,0.7,0.7,0.8,0.6,0.4,0.6,0.7,0.7,0.7,0.9,0.9,0.9,0.9,1.0,1.2,0.9,0.9,0.9,0.7,0.9,1.0,1.0,0.7,0.5,0.8,0.6,0.8,0.9,1.1,1.1,1.2,1.2,1.4,1.4,1.4,1.3,1.3,1.3,1.4,1.4,1.4,1.3,1.2,0.9,1.2,1.2,1.2,1.2,1.2,1.0,1.0])
+    a1.errorbar(d, w, yerr=u, fmt='o', ms=2.5, color=INK, elinewidth=0.8, label='NIST SRM 1017b (certified, 95 %)')
+    x = np.linspace(95, 405, 300)
+    ln = [50 * (1 + erf((log(t) - log(190.74)) / (0.4297 * msqrt(2)))) for t in x]
+    a1.plot(x, ln, color=ORANGE, label='best log-normal fit')
+    a1.plot([188], [50.6], 'o', color=RED, ms=7, mfc='none')
+    a1.annotate('188 μm: 50.6 ± 0.7 %', (188, 50.6), textcoords='offset points', xytext=(12, -16), fontsize=8, color=RED)
+    a1.set_xlabel('bead diameter (μm)'); a1.set_ylabel('mass fraction finer (%)')
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('size distribution of solid glass beads', fontsize=9.5)
+    rho = np.linspace(0.08, 0.8, 200)
+    k = 1 - (1 - rho / 2.54) ** (1 / 3)
+    p = 2 * 70e9 / msqrt(3 * (1 - 0.22 ** 2)) * k ** 2 / 1e6
+    a2.semilogy(rho, p, color=BLUE, label='ideal thin shell (Zoelly)')
+    a2.semilogy(rho, 0.12 * p, color=BLUE, ls='--', label='12 % of ideal (real shells)')
+    pr = [0.125, 0.15, 0.20, 0.25, 0.37, 0.46, 0.60]
+    pc = [1.72, 2.07, 3.45, 5.17, 20.7, 41.4, 69.0]
+    a2.semilogy(pr, pc, 's', color=INK, label='catalogue crush strength (90 % survive)')
+    a2.axhline(110.5, color=RED, lw=1, ls=':'); a2.text(0.09, 125, 'Challenger Deep, 110 MPa', fontsize=8, color=RED)
+    a2.set_xlabel('true density of the hollow spheres (g/cm³)'); a2.set_ylabel('collapse pressure (MPa)')
+    a2.legend(fontsize=7.5, loc='lower right'); a2.set_title('thinner walls: lighter but weaker', fontsize=9.5)
+    f.tight_layout()
+    save('GMS-1-microspheres')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
