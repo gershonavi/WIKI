@@ -524,7 +524,7 @@
 - [x] Bologna bottle
 - [x] Borophosphosilicate glass
 - [x] Broad sheet glass
-- [ ] Caneworking
+- [x] Caneworking
 - [ ] Cobalt glass
 - [ ] Corning Inc.
 - [ ] Crown glass (window)

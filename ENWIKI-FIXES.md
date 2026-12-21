@@ -839,3 +839,7 @@
 - "beech forests provided charcoal as fuel for the kiln" — Wealden glasshouses are generally described as wood-fired (billets), not charcoal-fired.
 - Internal contradiction: "lasted until the 19th century" vs. final paragraph "ceased by the early 16th century"; the Wealden industry is usually dated to c. 1615 (proclamation banning wood fuel for glass furnaces), i.e. early 17th century.
 - Status: proposed, not yet edited.
+
+## 416. Caneworking
+- Lead: "first invented in southern Italy in the second half of the third century BC" — doubtful; mosaic (cane-slice) glass is known from Mesopotamia in the mid-2nd millennium BC and from the Hellenistic eastern Mediterranean; needs a source or rewording.
+- Status: proposed, not yet edited.
