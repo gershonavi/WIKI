@@ -1004,3 +1004,9 @@
 - Lead says the impact "occurred about 15 million years ago"; Origin says "about 14.7 million years ago". The best current ⁴⁰Ar/³⁹Ar age (Schmieder et al. 2018, GCA 220:146) is 14.808 ± 0.038 Ma (the value used in the Nördlinger Ries article); harmonise and cite. Di Vincenzo (2022) gives 14.7486 ± 0.025 Ma or 14.7355 ± 0.013 Ma depending on the Fish Canyon monitor age — worth a sentence.
 - Short description "possibly formed by a meteorite impact" is weaker than the body text ("current consensus").
 - Status: proposed, not yet edited.
+
+## 448. Antonio Neri (chemist)
+- "L'Arte Vetraria ... a seven-volume treatise": it is a single volume divided into seven books (libri).
+- "Between 1598 and 1600, Neri published his first compilation ... Il Tesoro del Mondo": it remained a manuscript; L'Arte Vetraria is his only printed book.
+- Early life: the patron's name is spelled both "Bertolini" and "Bartolini" in one paragraph, and the Medici are called a "royal family" (they were grand dukes of Tuscany).
+- Status: proposed, not yet edited.

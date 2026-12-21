@@ -556,7 +556,7 @@
 - [x] Low emissivity
 - [x] Low-dispersion glass
 - [x] Moldavite
-- [ ] Antonio Neri (chemist)
+- [x] Antonio Neri (chemist)
 - [ ] Nikon F-mount
 - [ ] Nippon Sheet Glass
 - [ ] Norwich School (glassmakers)
