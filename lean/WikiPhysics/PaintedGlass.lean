@@ -43,7 +43,7 @@ theorem gold_leaf_area :
 
 /-- Beer–Lambert: T(2d) = T(d)² for any internal transmission per unit thickness. -/
 theorem beer_lambert_double (a d : ℝ) : Real.exp (-(a * (2 * d))) = Real.exp (-(a * d)) ^ 2 := by
-  rw [sq, ← Real.exp_add]; ring_nf
+  rw [sq, ← Real.exp_add]; congr 1; ring
 
 /-- Reverse painting seen through 4 mm of glass with n = 1.5 appears 8/3 mm deep. -/
 theorem apparent_depth : (4 : ℝ) / 1.5 = 8 / 3 := by norm_num
