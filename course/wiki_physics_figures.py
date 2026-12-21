@@ -29449,6 +29449,32 @@ def ldg_dispersion():
     f.tight_layout()
     save('LDG-1-dispersion')
 
+@fig('MLD-1-moldavite')
+def mld_moldavite():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    rows = [('Schmieder et al. 2018\n(full external, 2σ)', 14.808, 0.038, BLUE),
+            ('Di Vincenzo 2022\n(FCs 28.201 Ma)', 14.7486, 0.025, GREEN),
+            ('Di Vincenzo 2022\n(FCs 28.176 Ma, astronomical)', 14.7355, 0.013, ORANGE)]
+    for i, (lab, v, e, c) in enumerate(rows):
+        a1.errorbar([v], [i], xerr=[e], fmt='o', color=c, capsize=4)
+    a1.axvspan(14.808 - 0.038, 14.808 + 0.038, color=BLUE, alpha=0.1)
+    a1.set_yticks(range(3)); a1.set_yticklabels([r[0] for r in rows], fontsize=7.5)
+    a1.set_ylim(-0.6, 2.6); a1.invert_yaxis()
+    a1.set_xlabel('⁴⁰Ar/³⁹Ar age of moldavites (million years)')
+    a1.set_title('the Ries impact: age depends on the calibration standard', fontsize=9.5)
+    R = np.linspace(10, 500, 300) * 1e3
+    v = np.sqrt(R * 9.81)
+    t = 2 * v * np.sin(np.pi / 4) / 9.81
+    a2.plot(R / 1e3, v, color=INK, label='minimum launch speed (45°, no air)')
+    a2.axvline(450, color=RED, ls=':', lw=0.9); a2.text(455, 600, 'farthest\nmoldavites\n≈ 450 km', fontsize=7.5, color=RED)
+    a2.set_xlabel('distance from the crater (km)'); a2.set_ylabel('launch speed (m/s)')
+    a2.plot([450], [np.sqrt(450e3 * 9.81)], 'o', color=RED)
+    a2.annotate('2.1 km/s, flight ≈ 5 min', (450, np.sqrt(450e3 * 9.81)), textcoords='offset points', xytext=(-150, -4), fontsize=8)
+    a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('ballistic flight of the melt', fontsize=9.5)
+    f.tight_layout()
+    save('MLD-1-moldavite')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
