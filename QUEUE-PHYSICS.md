@@ -557,7 +557,7 @@
 - [x] Low-dispersion glass
 - [x] Moldavite
 - [x] Antonio Neri (chemist)
-- [ ] Nikon F-mount
+- [x] Nikon F-mount
 - [ ] Nippon Sheet Glass
 - [ ] Norwich School (glassmakers)
 - [ ] O-I Glass

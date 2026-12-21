@@ -1010,3 +1010,16 @@
 - "Between 1598 and 1600, Neri published his first compilation ... Il Tesoro del Mondo": it remained a manuscript; L'Arte Vetraria is his only printed book.
 - Early life: the patron's name is spelled both "Bertolini" and "Bartolini" in one paragraph, and the Medici are called a "royal family" (they were grand dukes of Tuscany).
 - Status: proposed, not yet edited.
+
+## 449. Nikon F-mount
+- AF FX zoom table: the 24–50 mm f/3.3–4.5D AF is given an angle of view of 104°–62°, which are the values of the 17–35 mm two rows above; for 24–50 mm on full frame it should be 84°–46°.
+- AF FX ultra-wide table: both 20 mm lenses (f/1.8G and f/2.8D) are listed at 90°, while 2·arctan(21.63/20) = 94.5° and the manual-focus 20 mm lenses are listed at 94°.
+- DX wide-zoom table: the 10–24 mm f/3.5-4.5 is given an aperture range "f/4.5~5.6–22~29", apparently copied from the 10–20 mm row above.
+- IX-Nikkor table: the 30–60 mm f/4-5.6 (95 g, 46 mm filter) has size 115×101 mm, the same as the 13 mm f/5.6 (1240 g).
+- Fisheye table: the 8 mm f/8 has aperture range "f/5.6–22", inconsistent with its maximum aperture f/8.
+- 28–80 mm f/3.5–5.6D and 70–300 mm f/4–5.6D are listed with mount type "AF-G"; D lenses with aperture rings are AF-D elsewhere in the tables.
+- AF-P: "First F-Mount lens in 2015" contradicts the Compatibility section ("introduced in 2016") and the DX table (AF-P DX 18–55, 2016-01).
+- PC section: "Nikon currently offers four different PC lenses for sale: the four PC-E Nikkors ... and the 85mm PC-Nikkor" lists five lenses.
+- IX-Nikkor paragraph: the APS-H frame size renders as "16.7 *" (broken convert template); it should be 30.2×16.7 mm.
+- GN: "An updated variant with a lens hood was made through the 1990s alongside the FM3a" — the FM3a and the 45 mm f/2.8 P date from 2001.
+- Status: proposed, not yet edited.
