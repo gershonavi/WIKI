@@ -41,10 +41,10 @@ theorem mass_balance :
   constructor <;> norm_num
 
 /-- Nusselt film: with μ = 3 × 10⁴ Pa·s, q = 2.5 × 10⁻⁵ m²/s, ρ = 2380, g = 9.81 and
-sin β ≥ 0.98, a film of h = 4.6 cm carries between q and 1.03 q (so h ≈ 4.6 cm). -/
+0.98 ≤ sin β ≤ 0.99, a film of h = 4.6 cm carries q to within about 1 % (so h ≈ 4.6 cm). -/
 theorem nusselt_film (s : ℝ) (hs : 0.98 ≤ s ∧ s ≤ 0.99) :
-    (2.5e-5 : ℝ) < 2380 * 9.81 * s * 0.046 ^ 3 / (3 * 3e4) ∧
-      2380 * 9.81 * s * 0.046 ^ 3 / (3 * 3e4) < (2.58e-5 : ℝ) := by
+    (2.47e-5 : ℝ) < 2380 * 9.81 * s * 0.046 ^ 3 / (3 * 3e4) ∧
+      2380 * 9.81 * s * 0.046 ^ 3 / (3 * 3e4) < (2.51e-5 : ℝ) := by
   obtain ⟨h1, h2⟩ := hs
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith
