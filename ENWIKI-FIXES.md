@@ -921,3 +921,9 @@
 - "S-glass ... used when high tensile strength (modulus) is important" conflates strength and modulus. S-2 is ~42% stronger than E-glass but only ~13% stiffer.
 - Safety: the phrase "may reasonably be anticipated to be a carcinogen" is the US NTP Report on Carcinogens wording, not IARC. IARC placed glass wool in Group 2B (1988) and moved insulation glass wool to Group 3 in 2001.
 - Status: proposed, not yet edited.
+
+## 433. Glass fusing
+- Techniques: "ramps (rapid heating)". A ramp is a controlled rate of temperature change, fast or slow (and cooling segments are ramps too); the initial heating ramp is usually deliberately slow to avoid thermal shock.
+- Compatibility: the article says COE is not sufficient but does not say why. Suggest adding that the published COE is the 20–300 °C mean, while residual stress depends on the total contraction from the set point (~strain point) to room temperature, where expansion curves diverge.
+- The 516/371/260 °C schedule is given without saying it is specific to one glass family (960/700/500 °F); other common fusing glasses anneal near 482 °C (900 °F).
+- Status: proposed, not yet edited.

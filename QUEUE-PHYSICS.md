@@ -541,7 +541,7 @@
 - [x] Glass database
 - [x] Glass etching
 - [x] Glass fiber
-- [ ] Glass fusing
+- [x] Glass fusing
 - [ ] Glass microsphere
 - [ ] Glass recycling
 - [ ] Glass-ceramic-to-metal seals
