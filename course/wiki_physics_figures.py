@@ -28983,6 +28983,26 @@ def gca_anneal():
     f.tight_layout()
     save('GCA-1-anneal')
 
+@fig('GDB-1-space')
+def gdb_space():
+    from math import comb
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    k = np.arange(2, 13)
+    n = [comb(100 + kk - 1, kk - 1) for kk in k]
+    a1.semilogy(k, n, 'o-', color=BLUE, label='compositions on a 1 % grid')
+    a1.axhline(422000, color=RED, ls='--'); a1.text(2.2, 2.5e6, 'SciGlass: ~422,000 glasses', fontsize=7.5, color=RED)
+    a1.set_xlabel('number of oxide components'); a1.set_ylabel('number of compositions'); a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('the curse of dimensionality', fontsize=9.5)
+    comps = ['SiO₂', 'Na₂O', 'CaO', 'MgO', 'Al₂O₃', 'K₂O']
+    w = [73.08, 13.32, 8.20, 3.51, 1.21, 0.33]; kk = [0.207, 0.181, 0.225, 0.200, 0.207, 0.189]
+    contrib = [a * b / 100 * 2.49 for a, b in zip(w, kk)]
+    a2.bar(comps, contrib, color=[GREY, BLUE, ORANGE, GREEN, INK, RED])
+    for i, c in enumerate(contrib):
+        a2.text(i, c + 0.005, f'{c:.3f}', ha='center', fontsize=8)
+    a2.set_ylabel('contribution to n − 1'); a2.set_title('Gladstone–Dale estimate for SRM 1831: n ≈ 1.508', fontsize=9.5)
+    f.tight_layout()
+    save('GDB-1-space')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
