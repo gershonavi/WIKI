@@ -1168,3 +1168,12 @@
 - Locations list: "[[Greensburg, Pennsylvania|Franklin]]" — piped link displays the wrong town (Franklin is listed just above); Minnesota entry is a bare external link "[URL Episcopal Church of the Ascension]".
 - Closing section: stray closing quotation mark after "…subcontractor to Tiffany for many years.""; "He was able to modernize some of the glassworks he has seen" (tense).
 - Status: proposed, not yet edited.
+
+## 474. Tin-glazing
+- Properties: "the closer the particle size to the light wavelength (100–1000 nm for visible light)" — visible light is about 380–750 nm.
+- Properties: "Because tin's high refractive index is different from the vitreous matrix" — it is the refractive index of tin oxide (cassiterite), not of tin.
+- "tin(IV) oxide (SnO2), also called stannic acid" — stannic acid normally denotes the hydrated form; SnO2 is stannic oxide.
+- Composition: "fluxes in combination with the silica in silica" (garbled; presumably "silica in sand").
+- History image caption: says the Chinese bowl was "found in Iran", but the file name and British Museum record say both bowls were found in Iraq.
+- "In 1947 Arthur Lane wrote it was "now only [made in Europe] in a few places to provide the tourist with souvenirs"" — missing final period; "the first step … is to mix tin and lead in order to form oxides, which was then added" (tense).
+- Status: proposed, not yet edited.

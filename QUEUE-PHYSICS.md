@@ -582,7 +582,7 @@
 - [x] Sodium silicate
 - [x] Steuben Glass Works
 - [x] Tiffany glass
-- [ ] Tin-glazing
+- [x] Tin-glazing
 - [ ] Ultra low expansion glass
 - [ ] United States Glass Company
 - [ ] Venetian glass
