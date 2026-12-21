@@ -584,7 +584,7 @@
 - [x] Tiffany glass
 - [x] Tin-glazing
 - [x] Ultra low expansion glass
-- [ ] United States Glass Company
+- [x] United States Glass Company
 - [ ] Venetian glass
 - [ ] Vycor
 - [ ] Water-repellent glass

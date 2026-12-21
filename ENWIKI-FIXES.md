@@ -1184,3 +1184,10 @@
 - Thermal: "coefficient of thermal expansion of about 10−8/K at 5–35 °C" — Corning specifies 0 ± 30 ppb/°C over 5–35 °C; "about 10⁻⁸" understates the specification band. "an coefficient" (grammar).
 - Lead: "Such high resistance to thermal expansion makes it very resistant to high temperature thermal shock" — low expansion, not "resistance to thermal expansion"; "Other": "high resistance to weathering because of its hardness" (causal claim unsupported).
 - Status: proposed, not yet edited.
+
+## 476. United States Glass Company
+- "the founding of the company, which included seventeen factories" — the article's own list has 15 factories joining in 1891 (A–P without I) and 3 more in 1892 (R, S, T); neither total is 17.
+- "two new plants were built … Gas City, Indiana … A hand-worked glass operation was also added at Tiffin, Ohio" — the list gives Tiffin (Factory R) as the existing A. J. Beatty & Sons works (joined 1892, rebuilt 1893); the second new plant was Glassport (Factory GP, 1895).
+- Glassport closure: "closed after a storm on August 3, 1963" vs the list "destroyed by tornado August 3, 1963"; and "the factories closed until only the Tiffin plant survived" contradicts "The other plant which survived to that point was the Glassport plant".
+- Main office "at South 9th and Bingham Streets … in the former Ripley Glass facility", but Factory F (Ripley Glass) is listed at "S. 8th and Bingham Sts."
+- Status: proposed, not yet edited.
