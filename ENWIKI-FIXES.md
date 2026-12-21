@@ -1069,3 +1069,8 @@
 - "The paint is usually not fused to the flat glass by firing, but if it is, it is still called 'stained glass'" — reversed: stained-glass paint (grisaille, iron or copper oxide with a glass flux) is normally fired at ~600–650 °C to fuse it; unfired paint wears off.
 - "There is benefits to glass painting ..." — grammar ("There are"), and the sentence is unsourced promotional prose.
 - Status: proposed, not yet edited.
+
+## 458. Passau Glass Museum
+- Period list: "the Empire periods (1650 - 1820)" — the Empire style is c. 1800–1820; and "Baroque era (1590-1750)" sits oddly with the preceding statement that 1650 is the starting point of the collection.
+- "The top floor, the size of a soccer field, is the first exhibition hall" — unsourced and implausible for four joined old-town buildings; needs a source or removal.
+- Status: proposed, not yet edited.

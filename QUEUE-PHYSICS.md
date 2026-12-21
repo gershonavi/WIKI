@@ -566,7 +566,7 @@
 - [x] Overflow downdraw method
 - [x] Owens Corning
 - [x] Painted glass
-- [ ] Passau Glass Museum
+- [x] Passau Glass Museum
 - [ ] Pauly & C. – Compagnia Venezia Murano
 - [ ] Phosphate glass
 - [ ] Phosphosilicate glass
