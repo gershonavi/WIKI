@@ -29383,6 +29383,37 @@ def lhr_lehr():
     f.tight_layout()
     save('LHR-1-lehr')
 
+@fig('LOE-1-lowe')
+def loe_lowe():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    lam = np.logspace(np.log10(0.25), np.log10(50), 500) * 1e-6
+    h_, c_, k_ = 6.62607015e-34, 2.99792458e8, 1.380649e-23
+    def B(T):
+        return 2 * h_ * c_ ** 2 / lam ** 5 / (np.exp(h_ * c_ / (lam * k_ * T)) - 1)
+    sun = B(5772) * (6.957e8 / 1.495978707e11) ** 2 * np.pi
+    room = B(293) * np.pi
+    a1.loglog(lam * 1e6, sun, color=ORANGE, label='sunlight at Earth (5772 K, diluted)')
+    a1.loglog(lam * 1e6, room, color=RED, label='room-temperature surface (293 K)')
+    a1.axvspan(0.38, 0.78, color=GREEN, alpha=0.15); a1.text(0.4, 2e-1, 'visible', fontsize=7.5, color=GREEN)
+    a1.axvline(9.9, color=GREY, ls=':', lw=0.8); a1.text(10.5, 2e8, 'Wien peak\n≈ 10 μm', fontsize=7.5, color=GREY)
+    a1.set_ylim(1e-1, 3e9); a1.set_xlabel('wavelength (μm)'); a1.set_ylabel('spectral irradiance (W m⁻² m⁻¹)')
+    a1.legend(fontsize=7, loc='lower left'); a1.set_title('two separate bands: solar and thermal', fontsize=9.5)
+    labels = ['air gap,\nuncoated', 'air gap,\nlow-e 0.04', 'argon,\nlow-e 0.04']
+    hr = 4 * 5.670374e-8 * 283 ** 3
+    rad = [hr / (2 / 0.84 - 1), hr / (1 / 0.84 + 1 / 0.04 - 1), hr / (1 / 0.84 + 1 / 0.04 - 1)]
+    cond = [0.025 / 0.016, 0.025 / 0.016, 0.0163 / 0.016]
+    U = [1 / (0.13 + 0.04 + 0.008 + 1 / (r + k)) for r, k in zip(rad, cond)]
+    x = np.arange(3)
+    a2.bar(x - 0.2, rad, width=0.4, color=RED, label='radiation across gap')
+    a2.bar(x + 0.2, cond, width=0.4, color=BLUE, label='gas conduction across gap')
+    for i, u in enumerate(U):
+        a2.text(i, 4.1, f'U = {u:.1f}', ha='center', fontsize=8.5)
+    a2.set_xticks(x); a2.set_xticklabels(labels, fontsize=8); a2.set_ylim(0, 4.6)
+    a2.set_ylabel('heat transfer coefficient (W m⁻² K⁻¹)')
+    a2.legend(fontsize=7.5, loc='center right'); a2.set_title('double glazing, 16 mm gap', fontsize=9.5)
+    f.tight_layout()
+    save('LOE-1-lowe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
