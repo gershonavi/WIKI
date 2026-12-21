@@ -764,3 +764,9 @@
 - Chronology out of order: 1852 (Kelvin) before 1848 (Poe); 2009–2013 (Planck) before 2006–2011.
 - "1917 – Willem de Sitter derives an isotropic static cosmology with a cosmological constant": the static model is Einstein's (Feb 1917); de Sitter's 1917 solution is the empty one.
 - Status: proposed, not yet edited.
+
+## 405. Timeline of discovery of Solar System planets and their moons
+- Neptune is designated "13th Planet (1846)" without explanation; a note that the asteroids Ceres–Astraea were then counted as planets would help.
+- "Key info": "The nine objects listed in the third column" refers to a colour/legend table that is not visible in some renderings; the paragraph reads as if a table is missing.
+- 2010s table: the moon of Chiminigagua (2018, Sheppard) is listed inside a block whose other rows are credited to "Sheppard et al.", with no discoverer cell of its own.
+- Status: proposed, not yet edited.

@@ -510,7 +510,7 @@
 - [x] List of physicists
 - [x] Timeline of chemical element discoveries
 - [x] Timeline of cosmological theories
-- [ ] Timeline of discovery of Solar System planets and their moons
+- [x] Timeline of discovery of Solar System planets and their moons
 - [ ] Timeline of fundamental physics discoveries
 
 ### זכוכית ותעשיית הזכוכית (74)
