@@ -30157,6 +30157,32 @@ def sch_schott():
     f.tight_layout()
     save('SCH-1-schott')
 
+@fig('NAS-1-sodium-silicate')
+def nas_sodium_silicate():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    w = np.linspace(0.5, 3.75, 100)
+    a1.plot(w, w * 61.979 / 60.084, color=INK, label='molar ratio = 1.032 × weight ratio')
+    a1.axvline(2.85, color=RED, ls=':', lw=0.8)
+    a1.text(1.0, 3.3, 'alkaline', fontsize=8, color=RED); a1.text(2.95, 1.2, 'neutral', fontsize=8, color=RED)
+    a1.plot([1 / 1.032 * 1.0], [1.0], 'o', color=BLUE); a1.text(1.05, 0.8, 'Na₂SiO₃', fontsize=8, color=BLUE)
+    a1.set_xlabel('SiO₂ : Na₂O weight ratio'); a1.set_ylabel('SiO₂ : Na₂O molar ratio')
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('grades of water glass', fontsize=9.5)
+    c = np.logspace(-4, -0.5, 100)
+    I = 3 * c
+    a2.loglog(c * 1000, 0.304 / np.sqrt(I), color=INK, label='Na₂SiO₃ added to pure water')
+    a2.loglog(c * 1000, 0.304 / np.sqrt(c), color=BLUE, ls='--', label='same molarity of NaCl')
+    a2.set_xlabel('concentration (mmol/L)'); a2.set_ylabel('Debye length (nm)')
+    a2.legend(fontsize=7.5); a2.set_title('double layer shrinks as ions are added', fontsize=9.5)
+    x = np.linspace(0.4, 1.0, 100)
+    a3.plot(x * 100, x * 1000 / 28.085 * 2 * 22.414 / 1000, color=GREEN)
+    for s in (0.45, 0.75, 0.90):
+        v = s * 1000 / 28.085 * 2 * 22.414 / 1000
+        a3.plot([s * 100], [v], 'o', color=ORANGE); a3.text(s * 100 - 4, v + 0.06, 'FeSi%d: %.2f m³' % (s * 100, v), fontsize=7.5)
+    a3.set_xlabel('silicon content of ferrosilicon (%)'); a3.set_ylabel('H₂ per kg of alloy (m³ at 0 °C, 1 atm)')
+    a3.set_title('Si + 2 NaOH + H₂O → Na₂SiO₃ + 2 H₂', fontsize=9.5)
+    f.tight_layout()
+    save('NAS-1-sodium-silicate')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
