@@ -29003,6 +29003,28 @@ def gdb_space():
     f.tight_layout()
     save('GDB-1-space')
 
+@fig('GET-1-frost')
+def get_frost():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    s = np.logspace(-9, -6, 200)
+    tis = np.minimum((2 * np.pi * s * 0.5 / 550e-9) ** 2, 1)
+    a1.loglog(s * 1e9, tis * 100, color=BLUE)
+    for x, lab in [(1, 'polished'), (10, 'light etch'), (100, 'satin'), (1000, 'frosted')]:
+        y = min((2 * np.pi * x * 1e-9 * 0.5 / 550e-9) ** 2, 1) * 100
+        a1.plot([x], [y], 'o', color=RED); a1.annotate(lab, (x, y), textcoords='offset points', xytext=(6, -10), fontsize=8)
+    a1.set_xlabel('rms surface roughness σ (nm)'); a1.set_ylabel('scattered (diffuse) transmission (%)')
+    a1.set_title('why etched glass looks frosted (λ = 550 nm)', fontsize=9.5)
+    iso = ['²⁸Si', '²⁹Si', '³⁰Si']; mass = [27.976926535, 28.976494665, 29.973770136]; ab = [0.92223, 0.04685, 0.03092]
+    a2.bar(mass, ab, width=0.15, color=[BLUE, GREEN, ORANGE])
+    for m, a, l in zip(mass, ab, iso):
+        a2.text(m, a + 0.02, f'{l}\n{a:.5f}', ha='center', fontsize=8)
+    a2.axvline(28.0855, color=RED, ls='--'); a2.text(28.12, 0.6, 'weighted mean\n28.0855', fontsize=8, color=RED)
+    a2.axvspan(28.084, 28.086, color=RED, alpha=0.2)
+    a2.set_xlabel('atomic mass (u)'); a2.set_ylabel('abundance (mole fraction)'); a2.set_ylim(0, 1.1)
+    a2.set_title('the atomic weight of silicon', fontsize=9.5)
+    f.tight_layout()
+    save('GET-1-frost')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
