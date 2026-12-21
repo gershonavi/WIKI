@@ -545,7 +545,7 @@
 - [x] Glass microsphere
 - [x] Glass recycling
 - [x] Glass-ceramic-to-metal seals
-- [ ] Glass-to-metal seal
+- [x] Glass-to-metal seal
 - [ ] Hellenistic glass
 - [ ] Hoya Corporation
 - [ ] Johns Manville

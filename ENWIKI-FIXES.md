@@ -944,3 +944,11 @@
 - Lead: "a type of [[mechanical seal]]". A mechanical seal (as linked) is a rotating-shaft face seal; a glass-ceramic-to-metal seal is a static, fused hermetic joint. Suggest "a hermetic seal (fused joint)".
 - The article is a stub tagged "one source" since 2017; it does not explain why the two-step (nucleation, then growth) schedule is needed or how expansion is tailored. Both could be added with standard references.
 - Status: proposed, not yet edited.
+
+## 437. Glass-to-metal seal
+- Internal contradiction: section "Mercury seal" says "The liquid mercury wets the glass and thus provides for a vacuum tight seal", while section "Mercury" says mercury "does not wet glass". The latter is correct (contact angle ≈ 140°); the barometer seal does not rely on wetting.
+- Lead: "a type of [[mechanical seal]]" — mechanical seal is a rotating-shaft face seal; this is a fused hermetic joint.
+- "the glass itself is about 73% composed of SiO₂" holds for soda-lime only; sealing glasses range from ~80 % (borosilicate) to well under 50 % (lead/solder glasses).
+- Tungsten: "has the lowest expansion coefficient of metals" — true only among pure metals; Invar-type alloys expand ~3× less.
+- Silver chloride melting point: 455 °C (article: 457 °C).
+- Status: proposed, not yet edited.
