@@ -442,6 +442,7 @@ import WikiPhysics.CrownGlassWindow
 import WikiPhysics.CylinderBlownSheetGlass
 import WikiPhysics.Dealkalization
 import WikiPhysics.FluorophosphateGlass
+import WikiPhysics.FluorosilicateGlass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

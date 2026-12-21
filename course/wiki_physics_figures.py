@@ -28838,6 +28838,27 @@ def fpg_dispersion():
     f.tight_layout()
     save('FPG-1-dispersion')
 
+@fig('FSG-1-lowk')
+def fsg_lowk():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    names = ['SiO₂ (thermal)', 'FSG (SiOF)', 'SiCOH', 'air gap']
+    tot = [3.9, 3.5, 2.9, 1.0]
+    el = [2.123, 2.05, 1.95, 1.0]
+    a1.bar(range(4), el, color=BLUE, label='electronic, ≈ n²')
+    a1.bar(range(4), [t - e for t, e in zip(tot, el)], bottom=el, color=ORANGE, label='ionic + orientational')
+    for i, t in enumerate(tot):
+        a1.text(i, t + 0.05, f'κ = {t}', ha='center', fontsize=8)
+    a1.set_xticks(range(4)); a1.set_xticklabels(names, fontsize=8); a1.set_ylabel('relative permittivity κ'); a1.set_ylim(0, 4.5)
+    a1.legend(fontsize=7.5); a1.set_title('where the permittivity comes from (schematic)', fontsize=9.5)
+    k = np.linspace(1, 4.2, 100)
+    a2.plot(k, 100 * k / 3.9, color=BLUE)
+    for kk, lab in [(3.9, 'SiO₂'), (3.5, 'FSG'), (2.9, 'SiCOH')]:
+        a2.plot([kk], [100 * kk / 3.9], 'o', color=RED); a2.annotate(f'{lab}: {100 * kk / 3.9:.1f} %', (kk, 100 * kk / 3.9), textcoords='offset points', xytext=(-60, 6), fontsize=8)
+    a2.set_xlabel('dielectric constant κ'); a2.set_ylabel('wire RC delay and CV²f power (% of SiO₂)')
+    a2.set_title('interconnect delay scales with κ', fontsize=9.5)
+    f.tight_layout()
+    save('FSG-1-lowk')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
