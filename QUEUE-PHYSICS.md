@@ -564,7 +564,7 @@
 - [x] Optical coating
 - [x] Osram
 - [x] Overflow downdraw method
-- [ ] Owens Corning
+- [x] Owens Corning
 - [ ] Painted glass
 - [ ] Passau Glass Museum
 - [ ] Pauly & C. – Compagnia Venezia Murano

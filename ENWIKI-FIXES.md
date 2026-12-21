@@ -1055,3 +1055,12 @@
 ## 455. Overflow downdraw method
 - External links: the first link is labelled "US Patent 851627, June 15, 2004", but it points to US Patent 6748765 (the archived patentstorm URL contains 6748765).
 - Status: proposed, not yet edited.
+
+## 456. Owens Corning
+- Employees: lead "approximately 19,000 people" vs infobox "c. 25,000 (2024)".
+- Pink Panther / PINK trademark dates are inconsistent within the article: "In 1980 ... agreement with United Artists" vs "licensing ... the Pink Panther in 1979"; "The color PINK was trademarked ... in 1986" vs "trademarked the coloring in 1987" (the Federal Circuit decision In re Owens-Corning Fiberglas Corp. is from 1985; registration 1987).
+- Infobox: operating income (US$647 million) is smaller than net income (US$1.127 billion) for 2024 — the two figures look swapped or mislabelled; needs checking against the 2024 10-K.
+- "Perma-Ply roofing material for built-up room insulation covering" — "room" should be "roof".
+- Asbestos section: "filed a class action lawsuit against which alleged" — a word is missing.
+- 1935–1980: "sales surpassed $1 billion in 1976" is placed after a 1977 event; chronological order.
+- Status: proposed, not yet edited.
