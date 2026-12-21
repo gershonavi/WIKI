@@ -29125,6 +29125,39 @@ def grc_recycling():
     f.tight_layout()
     save('GRC-1-recycling')
 
+@fig('GCM-1-seal')
+def gcm_seal():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    Tm = 1306.0
+    T = np.linspace(550, 1305.5, 800)
+    dT = Tm - T
+    Q = 2.0e5 / 8.314
+    nuc = np.exp(-1.0e9 / (T * dT ** 2)) * np.exp(-Q / T)
+    gro = np.exp(-Q / T) * (1 - np.exp(-3.0 * dT / T))
+    a1.plot(T - 273.15, nuc / nuc.max(), color=BLUE, label='nucleation rate I(T)')
+    a1.plot(T - 273.15, gro / gro.max(), color=RED, label='crystal growth rate U(T)')
+    tn = T[np.argmax(nuc)] - 273.15; tg = T[np.argmax(gro)] - 273.15
+    a1.axvline(tn, color=BLUE, ls=':', lw=0.8); a1.axvline(tg, color=RED, ls=':', lw=0.8)
+    a1.text(tn - 5, 1.04, 'step 1:\nnucleate', fontsize=8, color=BLUE, ha='right')
+    a1.text(tg + 5, 1.04, 'step 2:\ngrow', fontsize=8, color=RED)
+    a1.set_ylim(0, 1.22); a1.set_xlabel('temperature (°C)'); a1.set_ylabel('relative rate')
+    a1.set_title('two-step heat treatment (schematic, classical theory)', fontsize=9.5)
+    a1.legend(fontsize=7.5, loc='center left')
+    metals = ['W', 'Mo', 'Kovar', 'alloy 42', 'Ti', 'Crofer 22 APU', 'Inconel 718', 'Ni', '304 stainless']
+    cte = [4.5, 4.8, 5.5, 5.3, 8.6, 11.9, 13.0, 13.3, 17.3]
+    a2.barh(range(len(metals)), cte, color=GREY)
+    for i, c in enumerate(cte):
+        a2.text(c + 0.2, i, f'{c}', va='center', fontsize=8)
+    a2.axvspan(0, 18, color=GREEN, alpha=0.10)
+    a2.text(0.5, 8.6, 'glass-ceramics can be tailored across this range', fontsize=8, color=GREEN)
+    a2.axvspan(3.2, 9.0, color=BLUE, alpha=0.10)
+    a2.text(3.4, -0.9, 'typical sealing glasses', fontsize=8, color=BLUE)
+    a2.set_yticks(range(len(metals))); a2.set_yticklabels(metals, fontsize=8)
+    a2.set_ylim(-1.4, 9.2)
+    a2.set_xlabel('thermal expansion, 20–300 °C (10⁻⁶ /K)'); a2.set_title('matching the metal', fontsize=9.5)
+    f.tight_layout()
+    save('GCM-1-seal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
