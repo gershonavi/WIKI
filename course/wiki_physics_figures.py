@@ -28792,6 +28792,26 @@ def cyl_flattening():
     f.tight_layout()
     save('CYL-1-flattening')
 
+@fig('DEA-1-surface')
+def dea_surface():
+    from scipy.special import erf
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    z = np.linspace(0, 400, 400)
+    a1.plot(z, np.ones_like(z), color=GREY, ls='--', label='untreated (bulk all the way)')
+    for L, col, lab in [(30, BLUE, 'mild leaching, √(Dt) ≈ 30 nm'), (100, RED, 'dealkalized, √(Dt) ≈ 100 nm')]:
+        a1.plot(z, erf(z / (2 * L)), color=col, label=lab)
+    a1.set_xlabel('depth below the inner surface (nm)'); a1.set_ylabel('Na / Na(bulk)')
+    a1.set_ylim(0, 1.1); a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('model sodium depth profiles (erf)', fontsize=9.5)
+    n = np.logspace(-8, -5, 200)
+    pH = 14 + np.log10(n / 0.05)
+    a2.semilogx(n, pH, color=BLUE)
+    a2.axhspan(8, 9, color=ORANGE, alpha=0.15); a2.text(1.2e-8, 8.45, 'untreated bottles: pH 8–9', fontsize=7.5, color=ORANGE)
+    a2.axvline(3.13e-6, color=RED, ls=':'); a2.text(2.9e-6, 7.2, 'all Na in the\ntop 10 nm of\n0.03 m² of glass', fontsize=7.5, color=RED, ha='right')
+    a2.set_xlabel('sodium extracted into 50 mL of water (mol)'); a2.set_ylabel('pH of the rinse')
+    a2.set_ylim(7, 10.5); a2.set_title('the pH rinse test', fontsize=9.5)
+    f.tight_layout()
+    save('DEA-1-surface')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
