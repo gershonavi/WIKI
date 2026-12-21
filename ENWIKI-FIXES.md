@@ -770,3 +770,15 @@
 - "Key info": "The nine objects listed in the third column" refers to a colour/legend table that is not visible in some renderings; the paragraph reads as if a table is missing.
 - 2010s table: the moon of Chiminigagua (2018, Sheppard) is listed inside a block whose other rows are credited to "Sheppard et al.", with no discoverer cell of its own.
 - Status: proposed, not yet edited.
+
+## 406. Timeline of fundamental physics discoveries
+- "1925–27 – Niels Bohr & Max Planck: Quantum mechanics": quantum mechanics was formulated by Heisenberg, Born, Jordan, Schrödinger and Dirac; Planck had no role in it.
+- "1935 – Subrahmanyan Chandrasekhar: Chandrasekhar limit for black hole collapse": the limit is the maximum mass of an electron-degenerate white dwarf (1930–31); collapse above it normally yields a neutron star, not necessarily a black hole.
+- "1948 – Invention of the maser and laser by Charles Townes": the maser dates from 1953–54 and the first laser from 1960 (Maiman).
+- "2008 – First artificial production of antimatter (positrons), by the LLNL": positrons have been produced artificially since the 1930s; LLNL reported a large laser-driven yield.
+- "1984 – W and Z bosons directly observed": discovered at CERN (UA1/UA2) in 1983.
+- "1981 – Fractional quantum Hall effect discovered" is listed after 1982 and the discovery was published in 1982.
+- "1977 – … Van Fleck" should be Van Vleck; "1964 – First black hole, Cygnus X-1, discovered": discovered as an X-ray source in 1964, identified as a black-hole candidate in the early 1970s.
+- "220–150 BCE – Apollonius: and Hipparchus: Invention of Astrolabe" — garbled punctuation.
+- "1995 – Wolfgang Ketterle: Bose–Einstein condensate observed": first achieved by Cornell and Wieman (JILA, June 1995), then Ketterle.
+- Status: proposed, not yet edited.

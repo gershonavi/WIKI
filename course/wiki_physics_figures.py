@@ -28437,6 +28437,27 @@ def tsp_moons():
     f.tight_layout()
     save('TSP-1-moons')
 
+@fig('TFP-1-mm-compton')
+def tfp_mm_compton():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    th = np.linspace(0, 360, 361)
+    a1.plot(th, 0.44 * np.cos(2 * np.radians(th)), color=RED, lw=1.5, label='aether prediction: $0.44\\cos 2\\theta$ fringe')
+    a1.fill_between(th, -0.01, 0.01, color=BLUE, alpha=0.3, label='observed: below 0.01 fringe')
+    a1.axhline(0, color=INK, lw=0.6)
+    a1.set_xlim(0, 360); a1.set_xticks([0, 90, 180, 270, 360])
+    a1.set_xlabel('rotation of the interferometer (degrees)'); a1.set_ylabel('fringe shift')
+    a1.set_ylim(-0.5, 0.8)
+    a1.set_title('Michelson–Morley 1887: expected vs observed', fontsize=9.5); a1.legend(fontsize=7.5, loc='upper center', ncol=2)
+    t = np.linspace(0, 180, 181)
+    lc = 2.4263
+    a2.plot(t, lc * (1 - np.cos(np.radians(t))), color=BLUE, lw=1.6, label='$\\Delta\\lambda=\\frac{h}{m_ec}(1-\\cos\\theta)$')
+    a2.plot(90, lc, 'o', color=INK, ms=5); a2.annotate('2.43 pm at 90°', (90, lc), textcoords='offset points', xytext=(6, -12), fontsize=8)
+    a2.plot(180, 2 * lc, 'o', color=INK, ms=5); a2.annotate('4.85 pm (back-scatter)', (180, 2 * lc), textcoords='offset points', xytext=(-110, -4), fontsize=8)
+    a2.set_xlim(0, 185); a2.set_xlabel('scattering angle θ (degrees)'); a2.set_ylabel('wavelength shift (pm)')
+    a2.set_title('Compton scattering 1923', fontsize=9.5); a2.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('TFP-1-mm-compton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

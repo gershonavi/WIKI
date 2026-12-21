@@ -511,7 +511,7 @@
 - [x] Timeline of chemical element discoveries
 - [x] Timeline of cosmological theories
 - [x] Timeline of discovery of Solar System planets and their moons
-- [ ] Timeline of fundamental physics discoveries
+- [x] Timeline of fundamental physics discoveries
 
 ### זכוכית ותעשיית הזכוכית (74)
 
