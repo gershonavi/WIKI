@@ -480,6 +480,7 @@ import WikiPhysics.PaintedGlass
 import WikiPhysics.PassauGlassMuseum
 import WikiPhysics.PaulyMurano
 import WikiPhysics.PhosphateGlass
+import WikiPhysics.PhosphosilicateGlass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic

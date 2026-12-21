@@ -29887,6 +29887,30 @@ def phg_phosphate():
     f.tight_layout()
     save('PHG-1-phosphate')
 
+@fig('PSI-1-psg')
+def psi_psg():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    N = np.logspace(9, 12, 100)
+    for t, c in [(50, BLUE), (100, INK), (200, RED)]:
+        C = 3.9 * 8.8541878e-12 / (t * 1e-9)
+        a1.loglog(N, 1.602176634e-19 * N * 1e4 / C, color=c, label='oxide %d nm' % t)
+    a1.axhline(0.1, color=GREY, ls=':', lw=0.8); a1.text(1.2e9, 0.12, '0.1 V shift: already significant', fontsize=7.5, color=GREY)
+    a1.set_xlabel('mobile Na⁺ ions (cm⁻²)'); a1.set_ylabel('threshold-voltage shift qN/Cox (V)')
+    a1.legend(fontsize=7.5); a1.set_title('why PSG must getter sodium', fontsize=9.5)
+    ox = ['SiO₂', 'Na₂O', 'CaO', 'P₂O₅']; wt = [45, 24.5, 24.5, 6]; mol = [46.1, 24.4, 26.9, 2.6]
+    xx = np.arange(4)
+    a2.bar(xx - 0.2, wt, 0.4, color=BLUE, label='weight %'); a2.bar(xx + 0.2, mol, 0.4, color=ORANGE, label='mole %')
+    a2.set_xticks(xx); a2.set_xticklabels(ox); a2.legend(fontsize=7.5); a2.set_title('Bioglass 45S5 composition', fontsize=9.5)
+    s = np.linspace(35, 70, 100); P = 2.6; rest = 100 - s - P
+    nc = (4 * s - 2 * (rest - 3 * P)) / s
+    a3.plot(s, nc, color=INK); a3.plot([46.1], [(4 * 46.1 - 2 * (51.3 - 7.8)) / 46.1], 'o', color=RED)
+    a3.annotate('45S5: NC ≈ 2.11', (46.1, 2.11), textcoords='offset points', xytext=(8, -12), fontsize=7.5)
+    a3.axhline(2.6, color=GREY, ls=':', lw=0.8); a3.text(36, 2.65, 'bioactivity fades above ≈ 2.6', fontsize=7.5, color=GREY)
+    a3.set_xlabel('SiO₂ (mol %), P₂O₅ fixed at 2.6 %'); a3.set_ylabel('network connectivity of silicate')
+    a3.set_title("Hill's network connectivity", fontsize=9.5)
+    f.tight_layout()
+    save('PSI-1-psg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
