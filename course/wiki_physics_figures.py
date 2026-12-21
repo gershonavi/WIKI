@@ -29542,6 +29542,42 @@ def nfm_fmount():
     f.tight_layout()
     save('NFM-1-fmount')
 
+@fig('NSG-1-nsg')
+def nsg_nsg():
+    f, ((a1, a2), (a3, a4)) = plt.subplots(2, 2, figsize=(10.8, 8.2))
+    A = 0.326; P = 2 * np.pi / A; z = np.linspace(0, P / 2, 400)
+    a1.axhspan(-0.5, 0.5, color=BLUE, alpha=0.08)
+    for r0 in [-0.4, -0.2, 0.2, 0.4]:
+        a1.plot(z, r0 * np.cos(np.sqrt(A) * 0 + A * z), color=INK, lw=0.9)
+    for th in [-0.12, 0.12]:
+        a1.plot(z, th / A * np.sin(A * z), color=ORANGE, lw=0.9)
+    a1.axvline(P / 4, color=RED, ls='--', lw=0.8); a1.text(P / 4 + 0.15, 0.42, 'quarter pitch\n4.8 mm', fontsize=7.5, color=RED)
+    a1.set_xlabel('distance along the rod z (mm)'); a1.set_ylabel('ray height r (mm)')
+    a1.set_title('SELFOC rod: rays follow r = r0·cos(√A z), pitch 2π/√A = 19.3 mm', fontsize=9)
+    eps = np.logspace(-2, 0, 200); s = 5.670374419e-8; hr0 = 4 * s * 288 ** 3
+    hr = hr0 / (1 / eps + 1 / 0.84 - 1)
+    a2.plot(eps, hr, color=INK, label='radiation across the gap')
+    a2.plot(eps, hr + 1.25, color=BLUE, ls='--', label='+ support pillars (estimate 1.25)')
+    a2.axvline(0.84, color=GREY, ls=':', lw=0.8); a2.text(0.5, 0.05, 'clear glass\n0.84', fontsize=7.5, color=GREY)
+    a2.axvline(0.04, color=GREEN, ls=':', lw=0.8); a2.text(0.042, 3.5, 'low-e\ncoating 0.04', fontsize=7.5, color=GREEN)
+    a2.set_xscale('log'); a2.set_xlabel('emissivity of the coated pane'); a2.set_ylabel('gap conductance (W/m²K)')
+    a2.legend(fontsize=7.5, loc='upper left'); a2.set_title('vacuum glazing: what still carries heat', fontsize=9.5)
+    u = np.linspace(-1, 1, 200)
+    a3.plot(50 * (1 - 3 * u ** 2), (u + 1) * 2.5, color=INK)
+    a3.axvline(0, color=GREY, lw=0.6)
+    a3.fill_betweenx((u + 1) * 2.5, 0, 50 * (1 - 3 * u ** 2), where=(1 - 3 * u ** 2) < 0, color=BLUE, alpha=0.15)
+    a3.fill_betweenx((u + 1) * 2.5, 0, 50 * (1 - 3 * u ** 2), where=(1 - 3 * u ** 2) > 0, color=RED, alpha=0.15)
+    a3.text(-95, 2.4, 'compression\n−100 MPa\nat the faces', fontsize=7.5, color=BLUE); a3.text(12, 2.4, 'tension\n+50 MPa', fontsize=7.5, color=RED)
+    a3.set_xlabel('stress (MPa), compression negative'); a3.set_ylabel('depth in a 5 mm pane (mm)')
+    a3.set_title('toughened glass: parabolic residual stress', fontsize=9.5)
+    p = np.logspace(-3, 5.1, 200); lam = 1.380649e-23 * 293 / (np.sqrt(2) * np.pi * (3.7e-10) ** 2 * p)
+    a4.loglog(p, lam * 1e3, color=INK, label='mean free path of air molecules')
+    a4.axhline(0.2, color=RED, ls='--', lw=0.8, label='gap width ≈ 0.2 mm')
+    a4.set_xlabel('pressure (Pa)'); a4.set_ylabel('mean free path (mm)')
+    a4.legend(fontsize=7.5); a4.set_title('below ~0.1 Pa molecules cross the gap without colliding', fontsize=9)
+    f.tight_layout()
+    save('NSG-1-nsg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
