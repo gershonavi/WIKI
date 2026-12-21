@@ -522,7 +522,7 @@
 - [x] Bioglass 45S5
 - [x] Bohemian glass
 - [x] Bologna bottle
-- [ ] Borophosphosilicate glass
+- [x] Borophosphosilicate glass
 - [ ] Broad sheet glass
 - [ ] Caneworking
 - [ ] Cobalt glass

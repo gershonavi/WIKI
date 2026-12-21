@@ -826,3 +826,9 @@
 ## 413. Bologna bottle
 - No factual error found. Suggestions: the History section's "publication of the Royal Society around the 1740s" should name the item (Philosophical Transactions) and year; the article could state the mechanism quantitatively (inner-surface tension ≈ EαΔT/2(1−ν), tens of MPa; critical scratch depth from K_IC ≈ 0.75 MPa·m^½) and contrast it with tempered glass, where both surfaces are in compression.
 - Status: proposed, not yet edited.
+
+## 414. Borophosphosilicate glass
+- "It then undergoes fission producing a gamma ray, an alpha particle, and a lithium ion" — ¹⁰B(n,α)⁷Li is a neutron-capture (n,α) reaction, not fission; the 478 keV gamma comes only in the 94 % branch (⁷Li*).
+- "intermetal layers, i.e., insulating layers deposited between succeedingly higher metal … layers" — BPSG was mainly the pre-metal dielectric (below metal 1); its 800–900 °C reflow is incompatible with aluminium interconnect.
+- "Boron-11 is a by-product of the nuclear industry" — more precisely, depleted (¹¹B-rich) boron is the by-product of enriching ¹⁰B for nuclear uses.
+- Status: proposed, not yet edited.
