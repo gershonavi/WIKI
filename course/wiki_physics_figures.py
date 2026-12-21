@@ -30295,6 +30295,30 @@ def ule_ultra_low_expansion():
     f.tight_layout()
     save('ULE-1-ultra-low-expansion')
 
+@fig('USG-1-united-states-glass')
+def usg_united_states_glass():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    T = np.linspace(520, 1500, 300)
+    a1.plot(T, -2.66 + 4545 / (T - 253), color=INK, label='soda-lime glass (VFT model)')
+    for lo, hi, lab, c in [(3, 7, 'working range (pressing, blowing)', GREEN), (12, 13.5, 'glass transition: solid', RED)]:
+        a1.axhspan(lo, hi, color=c, alpha=0.15); a1.text(1050, (lo + hi) / 2, lab, fontsize=7.5, color=c, va='center')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('log₁₀ viscosity (Pa·s)')
+    a1.legend(fontsize=7.5, loc='upper right'); a1.set_title('why a cold furnace holds a solid block', fontsize=9.5)
+    eff = np.linspace(0.1, 1.0, 100)
+    E = 250e3 * 1200 * 1430
+    a2.plot(eff * 100, E / 50e6 / eff / 1000, color=ORANGE)
+    a2.set_xlabel('furnace efficiency (%)'); a2.set_ylabel('natural gas to re-melt 250 t (tonnes)')
+    a2.text(22, 70, 'heat needed: m c ΔT ≈ 4.3·10¹¹ J ≈ 119 MWh', fontsize=7.5)
+    a2.set_title('re-melting the Glassport furnace', fontsize=9.5)
+    yrs = [1891, 1892, 1894, 1895]; cum = [15, 18, 19, 20]
+    a3.step(yrs + [1900], cum + [20], where='post', color=BLUE)
+    for y, c in zip(yrs, cum):
+        a3.plot([y], [c], 'o', color=BLUE)
+    a3.set_xlabel('year'); a3.set_ylabel('factory letters assigned (cumulative)')
+    a3.set_ylim(0, 22); a3.set_title('factories in the trust, A to GP', fontsize=9.5)
+    f.tight_layout()
+    save('USG-1-united-states-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
