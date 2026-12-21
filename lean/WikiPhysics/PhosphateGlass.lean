@@ -40,7 +40,7 @@ theorem praseodymium_excluded : ¬ (pm 144.242 0.003).mem (140.90766 : ℝ) := b
 /-- Qⁿ fractions below the metaphosphate composition add up to one. -/
 theorem qn_sum (x : ℝ) (hx : x < 1) : x / (1 - x) + (1 - 2 * x) / (1 - x) = 1 := by
   have h : (1 : ℝ) - x ≠ 0 := by linarith
-  field_simp; ring
+  rw [div_add_div_same, div_eq_one_iff_eq h]; ring
 
 /-- Mean number of bridging oxygens per P: (3 − 4x)/(1 − x) at x = 0, ½, ⅔. -/
 theorem bridging_oxygens :
