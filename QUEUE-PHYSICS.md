@@ -537,7 +537,7 @@
 - [x] Fusibility
 - [x] Glass bead making
 - [x] Glass bottle
-- [ ] Glass casting
+- [x] Glass casting
 - [ ] Glass database
 - [ ] Glass etching
 - [ ] Glass fiber

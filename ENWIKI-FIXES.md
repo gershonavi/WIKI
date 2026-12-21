@@ -900,3 +900,7 @@
 - History says the automatic bottle machine was invented "in 1903"; Manufacture says Owens invented it "In 1904" — the first Owens machine ran in 1903 and the patent issued in 1904; the two dates should be reconciled.
 - Manufacture: "This glass was very thin as the fire was not as hot as modern-day furnaces" — the causation is backwards: cooler fires mean more viscous glass, which is harder to make thin; core-formed vessels were relatively thick-walled.
 - Status: proposed, not yet edited.
+
+## 429. Glass casting
+- No factual error found. Suggestions: Pliny's Natural History 36.193 claim is tagged "citation needed"; the article never mentions annealing schedules, the slowest step for thick castings (allowed cooling rate ∝ 1/thickness²; e.g. the Palomar blank's ~10-month cooling).
+- Status: proposed, not yet edited.
