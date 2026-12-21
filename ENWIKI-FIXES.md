@@ -752,3 +752,15 @@
 - Discoverer abbreviations are inconsistent and sometimes wrong: "W. Scheele" (Carl Wilhelm), "H. Klaproth" (Martin Heinrich), "F. Cronstedt" (Axel Fredrik), "N. Vauquelin" (Louis Nicolas), "G. Ekeberg" (Anders Gustaf), "N. Lockyer" (Joseph Norman), "A. Arfwedson" (Johan August), Rhodium "H. Wollaston" vs Palladium "W. H. Wollaston".
 - Tellurium: discoverer column "F.-J.M. von Reichenstein" but the note says "Muller observed it" without explaining they are the same person (Franz-Joseph Müller von Reichenstein).
 - Status: proposed, not yet edited.
+
+## 404. Timeline of cosmological theories
+- "2nd century BCE – Eratosthenes determines that the radius of the Earth is roughly 6,400 km": Eratosthenes measured the circumference c. 240 BCE (3rd century BCE).
+- "1832–1838 – … Thomas Henderson, Friedrich Bessel, and Otto Struve measure the parallax": the Vega parallax (1837) was measured by Friedrich Georg Wilhelm von Struve; Otto Struve is his 20th-century great-grandson.
+- "1921 – … Galaxies are finally recognized as objects beyond the Milky Way": the Shapley–Curtis debate was not settled in 1921; the extragalactic nature of spiral nebulae was established by Hubble's Cepheid distances (1923–1925).
+- "1948 – George Gamow predicts the existence of the cosmic microwave background": the first numerical prediction (~5 K) was by Ralph Alpher and Robert Herman (1948).
+- "1675 – Ole Rømer … estimate that the speed of light is about 227,000 km/s": Rømer gave a light-travel time (~22 min across the orbit); the km/s value was computed later (Huygens, 1690, ~220,000 km/s).
+- "1781 – … first catalogue of 110 nebulae and star clusters": the 1781 catalogue had 103 objects; M104–M110 were added in the 20th century.
+- "12th century – Robert Grosseteste … De Luce": Grosseteste (c. 1168–1253) wrote De Luce c. 1225 (13th century).
+- Chronology out of order: 1852 (Kelvin) before 1848 (Poe); 2009–2013 (Planck) before 2006–2011.
+- "1917 – Willem de Sitter derives an isotropic static cosmology with a cosmological constant": the static model is Einstein's (Feb 1917); de Sitter's 1917 solution is the empty one.
+- Status: proposed, not yet edited.

@@ -28383,6 +28383,36 @@ def tce_elements():
     f.tight_layout()
     save('TCE-1-elements')
 
+@fig('TCT-1-hubble-baryons')
+def tct_hubble_baryons():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    est = [(1929, 500, 0, 'Hubble'), (1931, 558, 0, 'Hubble & Humason'), (1952, 250, 0, 'Baade'), (1956, 180, 0, 'Humason, Mayall, Sandage'),
+           (1958, 75, 0, 'Sandage'), (1975, 55, 0, 'Sandage & Tammann'), (1976, 100, 0, 'de Vaucouleurs'), (2001, 72, 8, 'HST Key Project'),
+           (2018, 67.4, 0.5, 'Planck'), (2022, 73.04, 1.04, 'SH0ES')]
+    for y, h, e, lab in est:
+        a1.errorbar(y, h, yerr=e if e else None, fmt='o', color=BLUE if y > 2000 else GREY, capsize=3, ms=4)
+        a1.annotate(lab, (y, h), textcoords='offset points', xytext=(5, 3) if y < 2000 else {'HST Key Project': (-10, -24), 'Planck': (6, -10), 'SH0ES': (-12, 8)}[lab], fontsize=7)
+    a1.set_yscale('log'); a1.set_ylim(40, 800); a1.set_xlim(1920, 2035)
+    from matplotlib.ticker import FixedLocator, NullLocator, FuncFormatter
+    a1.yaxis.set_major_locator(FixedLocator([50, 100, 200, 500])); a1.yaxis.set_minor_locator(NullLocator())
+    a1.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}'))
+    a1.set_xlabel('year'); a1.set_ylabel('$H_0$ (km/s/Mpc)')
+    ax = a1.twinx(); ax.set_yscale('log'); ax.set_ylim(977.79 / 40, 977.79 / 800)
+    ax.set_ylabel('Hubble time $1/H_0$ (Gyr)')
+    ax.yaxis.set_major_locator(FixedLocator([2, 5, 10, 20])); ax.yaxis.set_minor_locator(NullLocator())
+    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f'{v:g}'))
+    a1.set_title('the Hubble constant over a century', fontsize=9.5)
+    comp = [('baryons', 0.0493, ORANGE), ('cold dark matter', 0.265, GREY), ('dark energy', 0.6847, BLUE)]
+    for i, (lab, v, col) in enumerate(comp):
+        a2.barh(i, v, color=col); a2.text(v + 0.01, i, f'{v:.3f}', va='center', fontsize=8)
+    a2.set_yticks(range(3)); a2.set_yticklabels([c[0] for c in comp])
+    a2.set_xlim(0, 0.85); a2.set_xlabel('fraction of the critical density today (Planck 2018)')
+    a2.axvline(0.0125 / 0.674 ** 2, color=RED, ls=':', lw=1)
+    a2.text(0.0125 / 0.674 ** 2 + 0.01, 0.5, 'pre-1995 BBN\nestimate of baryons', fontsize=7, color=RED, va='center')
+    a2.set_title('what the universe is made of', fontsize=9.5)
+    f.tight_layout()
+    save('TCT-1-hubble-baryons')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

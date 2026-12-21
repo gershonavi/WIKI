@@ -509,7 +509,7 @@
 - [x] Outline of physical science
 - [x] List of physicists
 - [x] Timeline of chemical element discoveries
-- [ ] Timeline of cosmological theories
+- [x] Timeline of cosmological theories
 - [ ] Timeline of discovery of Solar System planets and their moons
 - [ ] Timeline of fundamental physics discoveries
 
