@@ -528,7 +528,7 @@
 - [x] Cobalt glass
 - [x] Corning Inc.
 - [x] Crown glass (window)
-- [ ] Cylinder blown sheet glass
+- [x] Cylinder blown sheet glass
 - [ ] Dealkalization
 - [ ] Fluorophosphate glass
 - [ ] Fluorosilicate glass

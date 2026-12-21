@@ -856,3 +856,7 @@
 ## 419. Crown glass (window)
 - History: "Crown glass was one of the two most common processes … The other was blown plate." — most sources name the cylinder (broad sheet / cylinder blown sheet) process as crown glass's main rival, which displaced it in England during the 19th century; needs a source or correction.
 - Status: proposed, not yet edited.
+
+## 420. Cylinder blown sheet glass
+- History: "This method was used into the mid 19th century … superseded eventually by plate glass" contradicts the same article ("lasted at least until the end of the 19th century") and history: the Crystal Palace (1851) was glazed with Chance cylinder sheet, and in England the method peaked after the glass excise was repealed (1845); it gave way to machine-drawn cylinders and drawn sheet in the early 20th century.
+- Status: proposed, not yet edited.
