@@ -33,7 +33,7 @@ theorem newton_laplace_rounded_excluded :
     ¬ (pm 1482.66 0.05).mem (Real.sqrt (2.2e9 / 998.2)) := by
   have h := Real.sqrt_lt_sqrt (by norm_num) (show (1484 : ℝ) ^ 2 < 2.2e9 / 998.2 by norm_num)
   rw [Real.sqrt_sq (by norm_num)] at h
-  rintro ⟨_, h2⟩; norm_num at h2; linarith
+  rintro ⟨_, h2⟩; linarith
 
 theorem rounded_table_excluded : ¬ (pm 1482.66 0.05).mem (1481 : ℝ) := by
   rintro ⟨h, _⟩; norm_num at h
