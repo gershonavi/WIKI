@@ -544,7 +544,7 @@
 - [x] Glass fusing
 - [x] Glass microsphere
 - [x] Glass recycling
-- [ ] Glass-ceramic-to-metal seals
+- [x] Glass-ceramic-to-metal seals
 - [ ] Glass-to-metal seal
 - [ ] Hellenistic glass
 - [ ] Hoya Corporation

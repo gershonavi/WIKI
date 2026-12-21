@@ -939,3 +939,8 @@
 - Europe table: rates above 100 % (Slovenia 112 %, Sweden 103 %, Switzerland 102 %) need an explanatory note (collected vs. placed-on-market methodology).
 - Life Cycle Analysis: "Glass takes up to millions of years to decompose" is unsourced and ill-defined.
 - Status: proposed, not yet edited.
+
+## 436. Glass-ceramic-to-metal seals
+- Lead: "a type of [[mechanical seal]]". A mechanical seal (as linked) is a rotating-shaft face seal; a glass-ceramic-to-metal seal is a static, fused hermetic joint. Suggest "a hermetic seal (fused joint)".
+- The article is a stub tagged "one source" since 2017; it does not explain why the two-step (nucleation, then growth) schedule is needed or how expansion is tailored. Both could be added with standard references.
+- Status: proposed, not yet edited.
