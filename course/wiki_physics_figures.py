@@ -28900,6 +28900,31 @@ def fou_tin():
     f.tight_layout()
     save('FOU-1-tin')
 
+@fig('FUS-1-solder')
+def fus_solder():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    R = 8.314462618
+    T = np.linspace(330, 610, 400)
+    xs = np.exp(7030 / R * (1 / 505.078 - 1 / T)); xp = np.exp(4774 / R * (1 / 600.61 - 1 / T))
+    m = xs <= 1
+    a1.plot(100 * xs[m], T[m] - 273.15, color=BLUE, label='ideal liquidus (Sn side)')
+    m2 = xp <= 1
+    a1.plot(100 * (1 - xp[m2]), T[m2] - 273.15, color=ORANGE, label='ideal liquidus (Pb side)')
+    a1.axhline(183, color=RED, ls='--', lw=1); a1.text(2, 188, 'real eutectic 183 °C (73.9 mol % Sn)', fontsize=7.5, color=RED)
+    a1.plot([48.8], [80.3], 'o', color=INK); a1.annotate('ideal "eutectic"\n80 °C', (48.8, 80.3), textcoords='offset points', xytext=(8, -4), fontsize=7.5)
+    a1.plot([73.9], [183], 's', color=RED)
+    a1.set_xlabel('mol % Sn'); a1.set_ylabel('temperature (°C)'); a1.set_ylim(50, 340); a1.legend(fontsize=7.5, loc='upper center')
+    a1.set_title('Pb–Sn: the ideal-solution model fails', fontsize=9.5)
+    names = ['Sn–Pb\neutectic', 'SAC305', 'tin', 'lead', 'fireclay\nbrick', 'alumina']
+    vals = [183, 217, 231.9, 327.5, 1600, 2072]
+    a2.barh(range(6), vals, color=[BLUE, BLUE, GREY, GREY, ORANGE, ORANGE]); a2.set_xscale('log')
+    for i, v in enumerate(vals):
+        a2.text(v * 1.05, i, f'{v:g} °C', va='center', fontsize=8)
+    a2.set_yticks(range(6)); a2.set_yticklabels(names, fontsize=8); a2.invert_yaxis(); a2.set_xlim(100, 5000)
+    a2.set_xlabel('melting / softening temperature (°C)'); a2.set_title('high and low fusibility', fontsize=9.5)
+    f.tight_layout()
+    save('FUS-1-solder')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
