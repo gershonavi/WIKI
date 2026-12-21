@@ -30017,6 +30017,32 @@ def pgm_moulding():
     f.tight_layout()
     save('PGM-1-moulding')
 
+@fig('PYX-1-pyrex')
+def pyx_pyrex():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    mats = [('soda-lime', 70e9, 9e-6, 0.22, RED), ('borosilicate\n(Pyrex 7740)', 64e9, 3.25e-6, 0.20, BLUE), ('fused silica', 72e9, 0.55e-6, 0.17, GREEN)]
+    for i, (lab, E, al, nu, c) in enumerate(mats):
+        dT = 50e6 * (1 - nu) / (E * al)
+        a1.bar(i, dT, color=c); a1.text(i, dT * 1.05, '%.0f K' % dT, ha='center', fontsize=8)
+    a1.set_xticks(range(3)); a1.set_xticklabels([m[0] for m in mats], fontsize=8); a1.set_yscale('log')
+    a1.set_ylabel('ΔT that produces 50 MPa (K)'); a1.set_title('thermal shock: σ(1−ν)/(Eα)', fontsize=9.5)
+    T = np.linspace(850, 1600, 200)
+    a2.plot(T, -2.5602 + 4852.2 / (T - 192.462), color=INK, label='certified Fulcher fit')
+    pts = [(1555, 1.00, 0.06), (1466, 1.25, 0.06), (1388, 1.50, 0.07), (1318, 1.75, 0.08), (1256, 2.00, 0.10), (1201, 2.25, 0.11),
+           (1151, 2.50, 0.12), (1106, 2.75, 0.13), (1065, 3.00, 0.14), (1028, 3.25, 0.14), (993, 3.50, 0.15), (961, 3.75, 0.15),
+           (932, 4.00, 0.16), (905, 4.25, 0.16), (880, 4.50, 0.17)]
+    a2.errorbar([p[0] for p in pts], [p[1] for p in pts], yerr=[p[2] for p in pts], fmt='o', ms=3, color=RED, capsize=2, label='NIST SRM 717a table')
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('log₁₀ viscosity (Pa·s)')
+    a2.legend(fontsize=7.5); a2.set_title('high-boron glass viscosity (Corning glass)', fontsize=9.5)
+    kap = 1.13 / (2230 * 750); dTa = np.logspace(-2, 1, 100)
+    rate = 8 * kap * dTa / 0.6 ** 2
+    a3.loglog(dTa, 500 / (rate * 86400), color=INK)
+    a3.axhline(330, color=GREY, ls=':', lw=0.8); a3.text(0.012, 400, 'about a year (Palomar blank)', fontsize=7.5, color=GREY)
+    a3.set_xlabel('allowed front-to-back temperature difference (K)'); a3.set_ylabel('days to cool 500 K (0.6 m thick)')
+    a3.set_title('why the 200-inch blank cooled for a year', fontsize=9.5)
+    f.tight_layout()
+    save('PYX-1-pyrex')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
