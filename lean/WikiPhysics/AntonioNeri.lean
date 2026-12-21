@@ -40,7 +40,7 @@ theorem gladstone_dale_sum :
   refine ⟨by norm_num, by norm_num, by norm_num⟩
 
 theorem fresnel :
-    (0.0425 : ℝ) < ((1.52 - 1) / (1.52 + 1)) ^ 2 ∧ ((1.52 : ℝ) - 1) / (1.52 + 1) ^ 2 < 1 ∧
+    (0.0425 : ℝ) < ((1.52 - 1) / (1.52 + 1)) ^ 2 ∧ (((1.52 : ℝ) - 1) / (1.52 + 1)) ^ 2 < 0.0426 ∧
       (0.0557 : ℝ) < ((1.61822 - 1) / (1.61822 + 1)) ^ 2 ∧
       (((1.61822 : ℝ) - 1) / (1.61822 + 1)) ^ 2 < 0.0558 := by
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
