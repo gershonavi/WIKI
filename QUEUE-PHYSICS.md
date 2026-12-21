@@ -587,7 +587,7 @@
 - [x] United States Glass Company
 - [x] Venetian glass
 - [x] Vycor
-- [ ] Water-repellent glass
+- [x] Water-repellent glass
 - [ ] Windshield
 
 ## חשיבות בינונית, נמוכה ולא מדורגת

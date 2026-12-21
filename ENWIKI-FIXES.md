@@ -1206,3 +1206,11 @@
 - "Vycor glass has an approximately 90% transmission spectra from ~300 nm to 3100 nm" (grammar: "transmission spectrum"/"transmittance").
 - "Porous vycor" — brand name should be capitalised.
 - Status: proposed, not yet edited.
+
+## 479. Water-repellent glass
+- Hydrophobicity: "The higher the water-sliding angle, or angle of a surface in which a water droplet begins to slide down, the easier a water drop can slide down the film surface" — reversed: a lower sliding angle means easier sliding. The following sentence (FAS gives a higher sliding angle than PDMS) then reads as praise for FAS when it means drops slide more easily on PDMS.
+- Lead: "WRG's were first used by Volvo Cars first on their late-2005 vehicles" contradicts the Applications table, which lists Japanese models (Nissan Cima, Toyota Celsior/Soarer, Honda Legend) fitted with water-repellent glass in the early 1990s; also doubled "first".
+- Applications table: "Central Glass" is linked to the Indian "Central Glass and Ceramic Research Institute" rather than the Japanese Central Glass Co.; "Toyota ([[Lexus LS|Celsio]])" should be "Celsior".
+- Photocatalysts: TiO2 photocatalytic coatings such as CLEARTECT are superhydrophilic (water sheets off), not water-repellent; listing them under WRG is misleading.
+- "precipitous weather conditions" — should be "wet/rainy" (precipitous means steep).
+- Status: proposed, not yet edited.
