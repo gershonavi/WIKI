@@ -30212,6 +30212,29 @@ def stb_steuben():
     f.tight_layout()
     save('STB-1-steuben')
 
+@fig('TIF-1-tiffany')
+def tif_tiffany():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = np.linspace(400, 700, 200)
+    k = 0.9 * (450 / lam) ** 4
+    a1.plot(lam, np.exp(-k) * 100, color=ORANGE, label='transmitted (seen when back-lit)')
+    a1.plot(lam, (1 - np.exp(-k)) * 100, color=BLUE, label='scattered (seen when front-lit)')
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('share of incident light (%)')
+    a1.legend(fontsize=7.5); a1.set_title('opalescent glass: scattering ∝ 1/λ⁴', fontsize=9.5)
+    R = np.linspace(0.05, 0.25, 100)
+    for m, c in [(20, BLUE), (50, GREEN), (100, RED)]:
+        a2.plot(R * 100, m * 1e-3 / (4 * np.pi * R ** 2 * 2500) * 1e6, color=c, label='gather of %d g' % m)
+    a2.axhline(100, color='0.6', ls=':', lw=0.8); a2.text(5.5, 110, 'thickness of a sheet of paper', fontsize=7.5, color='0.4')
+    a2.set_yscale('log'); a2.set_xlabel('bubble radius (cm)'); a2.set_ylabel('wall thickness (µm)')
+    a2.legend(fontsize=7.5); a2.set_title('fracture glass: m = 4πR²tρ', fontsize=9.5)
+    d = np.linspace(0.2, 3, 100)
+    for h, c in [(50, BLUE), (150, RED)]:
+        a3.plot(d, 2500 * 1000 * d * 1e-3 / (4 * h), color=c, label='h = %d W/(m²·K)' % h)
+    a3.set_xlabel('streamer diameter (mm)'); a3.set_ylabel('cooling time constant (s)')
+    a3.legend(fontsize=7.5); a3.set_title('streamer glass: τ = ρcd/(4h)', fontsize=9.5)
+    f.tight_layout()
+    save('TIF-1-tiffany')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

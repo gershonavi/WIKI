@@ -492,6 +492,7 @@ import WikiPhysics.SaintGobain
 import WikiPhysics.SchottAG
 import WikiPhysics.SodiumSilicate
 import WikiPhysics.SteubenGlass
+import WikiPhysics.TiffanyGlass
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
