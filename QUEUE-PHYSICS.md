@@ -540,7 +540,7 @@
 - [x] Glass casting
 - [x] Glass database
 - [x] Glass etching
-- [ ] Glass fiber
+- [x] Glass fiber
 - [ ] Glass fusing
 - [ ] Glass microsphere
 - [ ] Glass recycling

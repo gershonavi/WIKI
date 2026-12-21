@@ -914,3 +914,10 @@
 - Same paragraph: the SiF₄ fumes are absorbed in *water* (3 SiF₄ + 2 H₂O → 2 H₂SiF₆ + SiO₂), not in concentrated sulfuric acid.
 - "Frost etching" (vinyl film) is not an etching process; the section should say so.
 - Status: proposed, not yet edited.
+
+## 432. Glass fiber
+- Chemistry: "softens up to 1200 °C where it starts to degrade. At 1713 °C, most of the molecules can move about freely." Silica glass does not degrade at 1200 °C; that is roughly where devitrification (slow crystallization) can begin, as the next paragraph itself says. 1713 °C is the melting point of crystalline cristobalite; the softening point of fused silica is about 1665 °C.
+- Mechanical properties: "The freshest, thinnest fibers are the strongest because the thinner fibers are more ductile." Glass is fully brittle at room temperature. Thin fibers are stronger because a smaller surface carries smaller flaws (Griffith: strength ∝ 1/√a); at 3445 MPa the critical flaw is ~12 nm.
+- "S-glass ... used when high tensile strength (modulus) is important" conflates strength and modulus. S-2 is ~42% stronger than E-glass but only ~13% stiffer.
+- Safety: the phrase "may reasonably be anticipated to be a carcinogen" is the US NTP Report on Carcinogens wording, not IARC. IARC placed glass wool in Group 2B (1988) and moved insulation glass wool to Group 3 in 2001.
+- Status: proposed, not yet edited.
