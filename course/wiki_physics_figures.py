@@ -29717,6 +29717,44 @@ def osr_osram():
     f.tight_layout()
     save('OSR-1-osram')
 
+@fig('ODD-1-fusion')
+def odd_fusion():
+    f, ((a1, a2), (a3, a4)) = plt.subplots(2, 2, figsize=(10.8, 8.2))
+    th = np.linspace(0, 2 * np.pi, 200)
+    a1.fill([-1, 1, 0.08, -0.08], [0, 0, -2.2, -2.2], color=GREY, alpha=0.35)
+    a1.fill([-1.15, -1, -1, -1.15], [0, 0, 0.5, 0.5], color=GREY, alpha=0.35); a1.fill([1, 1.15, 1.15, 1], [0, 0, 0.5, 0.5], color=GREY, alpha=0.35)
+    a1.fill([-1, 1, 1, -1], [0, 0, 0.45, 0.45], color=ORANGE, alpha=0.5)
+    yy = np.linspace(0.45, -2.2, 100)
+    for s in [-1, 1]:
+        xo = s * (1.15 + 0.12 * (yy < 0) * (1 + yy / 2.2) * 0 + 0.0)
+        xl = np.where(yy > 0, s * 1.15 + s * 0.12, s * (1 + 0.15) * (1 + yy / 2.2) + s * 0.0)
+        xin = np.where(yy > 0, s * 1.15, s * (1.0) * (1 + yy / 2.2) + s * 0.08 * (-yy / 2.2))
+        a1.fill_betweenx(yy, xin, xl, color=ORANGE, alpha=0.6)
+    a1.fill([-0.08, 0.08, 0.03, -0.03], [-2.2, -2.2, -3.4, -3.4], color=ORANGE, alpha=0.8)
+    a1.annotate('molten glass in the trough', (0, 0.25), ha='center', fontsize=7.5)
+    a1.annotate('two films flow down', (1.3, -0.9), fontsize=7.5)
+    a1.annotate('fuse at the root,\nsheet drawn down', (0.15, -3.0), fontsize=7.5)
+    a1.set_xlim(-2, 2.6); a1.set_ylim(-3.6, 1); a1.axis('off'); a1.set_title('overflow (fusion) downdraw, cross-section', fontsize=9.5)
+    y = np.linspace(0, 1, 100)
+    a2.plot(1.5 * (2 * y - y ** 2), y, color=INK)
+    a2.set_xlabel('velocity / mean velocity'); a2.set_ylabel('distance from the wall / film thickness')
+    a2.text(0.1, 0.85, 'u(y) ∝ 2y/h − (y/h)²\nzero at the wall,\nmaximum (1.5×) at the free surface', fontsize=7.5)
+    a2.set_title('Nusselt film on the side of the trough', fontsize=9.5)
+    v = np.linspace(0.02, 0.3, 100)
+    for mdot, c in [(0.2, BLUE), (0.357, INK), (0.6, RED)]:
+        a3.plot(v * 60, mdot / (2380 * 3 * v) * 1e3, color=c, label='%.2f kg/s (%.1f t/h)' % (mdot, mdot * 3.6))
+    a3.axhline(0.5, color=GREY, ls=':', lw=0.8)
+    a3.set_xlabel('draw speed (m/min)'); a3.set_ylabel('sheet thickness (mm), width 3 m')
+    a3.legend(fontsize=7.5); a3.set_title('mass conservation: t = ṁ / (ρ W v)', fontsize=9.5)
+    T = np.linspace(600, 1400, 200); lg = -2.586 + 4893.3 / (T - 189)
+    a4.plot(T, lg, color=INK, label='VFT, borosilicate SRM 717a')
+    a4.axhspan(4, 5, color=ORANGE, alpha=0.15); a4.text(1210, 4.3, 'flow over the trough', fontsize=7.5, color=ORANGE)
+    a4.axhspan(6.6, 9, color=BLUE, alpha=0.1); a4.text(1050, 7.6, 'sheet becomes stiff', fontsize=7.5, color=BLUE)
+    a4.set_xlabel('temperature (°C)'); a4.set_ylabel('log₁₀ viscosity (Pa·s)')
+    a4.legend(fontsize=7.5); a4.set_title('the process runs down the viscosity curve', fontsize=9.5)
+    f.tight_layout()
+    save('ODD-1-fusion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
