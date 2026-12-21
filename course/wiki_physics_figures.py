@@ -30070,6 +30070,30 @@ def pyc_pyrolytic():
     f.tight_layout()
     save('PYC-1-pyrolytic')
 
+@fig('RDL-1-riedel')
+def rdl_riedel():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = np.linspace(300, 650, 400)
+    absb = np.exp(-((lam - 330) / 45) ** 2) + 0.5 * np.exp(-((lam - 420) / 25) ** 2)
+    em = sum(a * np.exp(-((lam - c) / 9) ** 2) for c, a in [(505, 0.6), (525, 1.0), (550, 0.75), (575, 0.35)])
+    a1.plot(lam, absb / absb.max(), color=BLUE, label='absorption (UV / violet)')
+    a1.plot(lam, em / em.max(), color=GREEN, label='green emission of UO₂²⁺')
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('relative intensity (schematic)')
+    a1.legend(fontsize=7.5); a1.set_title('uranium glass ("Annagrün") under UV light', fontsize=9.5)
+    h = np.linspace(5, 120, 100); R = 6.371e6
+    for ho, c in [(0, INK), (10, BLUE)]:
+        a2.plot(h, (np.sqrt(2 * R * h) + np.sqrt(2 * R * ho)) / 1000, color=c, label='observer eye at %d m' % ho)
+    a2.axhline(32, color=RED, ls=':', lw=0.8); a2.text(8, 33, '20 miles = 32 km', fontsize=7.5, color=RED)
+    a2.set_xlabel('height of the lighthouse lamp (m)'); a2.set_ylabel('geometric range (km)')
+    a2.legend(fontsize=7.5); a2.set_title('how far a Fresnel light can be seen', fontsize=9.5)
+    Ta = np.linspace(0, 1200, 100); eta0 = 1 - 1400 / 2000
+    a3.plot(Ta, (1 - eta0 / (1 - (1400 - Ta) / 2000)) * 100, color=INK)
+    a3.axhspan(30, 50, color=ORANGE, alpha=0.15); a3.text(20, 52, 'saving quoted for Siemens furnaces: 30–50 %', fontsize=7.5, color=ORANGE)
+    a3.set_xlabel('combustion-air preheat temperature (°C)'); a3.set_ylabel('fuel saved (%)')
+    a3.set_title('regenerative furnace, simple heat balance', fontsize=9.5)
+    f.tight_layout()
+    save('RDL-1-riedel')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
