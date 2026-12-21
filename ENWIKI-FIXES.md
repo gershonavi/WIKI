@@ -879,3 +879,9 @@
 - Location: "In 16th century England, an embargo was placed on the use of wood for fuel for glassmaking" — the Proclamation touching Glasses dates from 1615 (17th century).
 - Preparation of ash: "using Theophilus' recipe of two parts of sand to one part of ash means it would take 63 kg of beech wood to produce one kilogram of glass" — with 1 % ash yield and no losses, one kilogram of glass needs at most 1/3 kg of ash, i.e. ≤ 33 kg of wood; 63 kg implicitly assumes large process losses, which should be stated (or the figure sourced more precisely).
 - Status: proposed, not yet edited.
+
+## 425. Fourcault process
+- Lead: "a method of manufacturing plate glass" — the Fourcault process makes drawn *sheet* glass; "plate glass" in the trade means cast/rolled glass that is ground and polished.
+- Quenching: "Glass rollers hold the ribbon" — the rollers were steel rollers with heat-resistant (formerly asbestos) covers, not glass.
+- Forming/Operations: first-person original research ("In the author's experience…", "The author has even seen…"); should be sourced or removed.
+- Status: proposed, not yet edited.

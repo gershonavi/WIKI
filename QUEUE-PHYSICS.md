@@ -533,7 +533,7 @@
 - [x] Fluorophosphate glass
 - [x] Fluorosilicate glass
 - [x] Forest glass
-- [ ] Fourcault process
+- [x] Fourcault process
 - [ ] Fusibility
 - [ ] Glass bead making
 - [ ] Glass bottle
