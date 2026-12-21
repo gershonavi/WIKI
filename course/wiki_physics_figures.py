@@ -30043,6 +30043,33 @@ def pyx_pyrex():
     f.tight_layout()
     save('PYX-1-pyrex')
 
+@fig('PYC-1-pyrolytic')
+def pyc_pyrolytic():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    Z0 = 376.73; Rs = np.logspace(0, 3, 200)
+    A = 4 * Rs * Z0 / (Z0 + 2 * Rs) ** 2
+    a1.loglog(Rs, A, color=INK, label='thin conducting film: 4R_sZ₀/(Z₀+2R_s)²')
+    a1.loglog(Rs, 4 * Rs / Z0, color=GREY, ls=':', label='small-R_s limit 4R_s/Z₀ = R_s/94')
+    a1.plot([15], [4 * 15 * Z0 / (Z0 + 30) ** 2], 'o', color=RED); a1.annotate('FTO hard coat, 15 Ω/□', (15, 0.147), textcoords='offset points', xytext=(6, -12), fontsize=7.5)
+    a1.set_xlabel('sheet resistance (Ω per square)'); a1.set_ylabel('thermal-infrared emissivity')
+    a1.set_ylim(5e-3, 1); a1.legend(fontsize=7); a1.set_title('conductivity sets the emissivity', fontsize=9.5)
+    lam = np.linspace(0.3, 15, 600); E = 1.23984 / lam
+    eps_inf, wp, gam = 3.8, 0.85, 0.06
+    eps = eps_inf - wp ** 2 / (E ** 2 + 1j * gam * E); n = np.sqrt(eps)
+    R = np.abs((n - 1) / (n + 1)) ** 2
+    a2.plot(lam, R * 100, color=INK); a2.axvspan(0.4, 0.7, color=GREEN, alpha=0.1); a2.axvspan(5, 15, color=RED, alpha=0.08)
+    a2.text(0.5, 85, 'visible', fontsize=7.5, color=GREEN); a2.text(6, 85, 'room-temperature\nheat radiation', fontsize=7.5, color=RED)
+    a2.set_xscale('log'); a2.set_xlabel('wavelength (µm)'); a2.set_ylabel('reflectance of bulk FTO, Drude model (%)')
+    a2.set_title('free electrons: transparent, then mirror-like', fontsize=9.5)
+    eps2 = np.linspace(0.02, 0.9, 100); s = 5.670374419e-8
+    a3.plot(eps2, 4 * s * 288 ** 3 / (1 / eps2 + 1 / 0.84 - 1), color=INK)
+    a3.axvline(0.84, color=GREY, ls=':', lw=0.8); a3.axvline(0.15, color=RED, ls=':', lw=0.8)
+    a3.text(0.16, 3.5, 'pyrolytic\nlow-e ≈ 0.15', fontsize=7.5, color=RED); a3.text(0.6, 0.5, 'uncoated 0.84', fontsize=7.5, color=GREY)
+    a3.set_xlabel('emissivity of the coated surface'); a3.set_ylabel('radiative conductance in the cavity (W/m²K)')
+    a3.set_title('double glazing: one coated surface', fontsize=9.5)
+    f.tight_layout()
+    save('PYC-1-pyrolytic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

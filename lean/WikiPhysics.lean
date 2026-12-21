@@ -486,6 +486,7 @@ import WikiPhysics.PlateGlass
 import WikiPhysics.PotassiumSilicate
 import WikiPhysics.PrecisionGlassMoulding
 import WikiPhysics.Pyrex
+import WikiPhysics.PyrolyticCoating
 import WikiPhysics.UnifiedFieldTheories
 import WikiPhysics.Baryons
 import WikiPhysics.Basic
