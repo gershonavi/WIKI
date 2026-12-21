@@ -1051,3 +1051,7 @@
 - History: "In fiscal year 2006, the company achieved sales of about 2 billion euros, which comprised 43% of total Osram sales" — the subject is ambiguous (it appears to mean Osram Sylvania, from the preceding paragraph).
 - World War II: "Leitzmeritz" is a misspelling of Leitmeritz (the link target is spelled correctly).
 - Status: proposed, not yet edited.
+
+## 455. Overflow downdraw method
+- External links: the first link is labelled "US Patent 851627, June 15, 2004", but it points to US Patent 6748765 (the archived patentstorm URL contains 6748765).
+- Status: proposed, not yet edited.

@@ -563,7 +563,7 @@
 - [x] O-I Glass
 - [x] Optical coating
 - [x] Osram
-- [ ] Overflow downdraw method
+- [x] Overflow downdraw method
 - [ ] Owens Corning
 - [ ] Painted glass
 - [ ] Passau Glass Museum
