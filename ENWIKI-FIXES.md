@@ -908,3 +908,9 @@
 ## 430. Glass database
 - History: "The database is hosted in the public domain of Friedrich Schiller University Jena" — "public domain" is a copyright term; presumably "on the web domain/servers of" the university is meant (the data themselves are under ODbL, not public domain).
 - Status: proposed, not yet edited.
+
+## 431. Glass etching
+- Techniques: "Acid etching is done using hexafluorosilicic acid (H₂SiF₆) which, when anhydrous, is colourless" — glass is etched with hydrofluoric acid (often buffered with NH₄F); H₂SiF₆ is a reaction *product*, and it is not known in anhydrous form (only as an aqueous solution).
+- Same paragraph: the SiF₄ fumes are absorbed in *water* (3 SiF₄ + 2 H₂O → 2 H₂SiF₆ + SiO₂), not in concentrated sulfuric acid.
+- "Frost etching" (vinyl film) is not an etching process; the section should say so.
+- Status: proposed, not yet edited.

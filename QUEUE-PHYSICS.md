@@ -539,7 +539,7 @@
 - [x] Glass bottle
 - [x] Glass casting
 - [x] Glass database
-- [ ] Glass etching
+- [x] Glass etching
 - [ ] Glass fiber
 - [ ] Glass fusing
 - [ ] Glass microsphere
