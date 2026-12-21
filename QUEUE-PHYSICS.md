@@ -548,7 +548,7 @@
 - [x] Glass-to-metal seal
 - [x] Hellenistic glass
 - [x] Hoya Corporation
-- [ ] Johns Manville
+- [x] Johns Manville
 - [ ] Laboratory glassware
 - [ ] Laminated glass
 - [ ] Lampworking

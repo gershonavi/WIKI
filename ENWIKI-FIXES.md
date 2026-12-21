@@ -961,3 +961,11 @@
 ## 439. Hoya Corporation
 - MiYOSMART: "A three-year study found that it reduces myopia by 60%". DIMS lenses slow myopia *progression*; they do not reduce existing myopia. The primary RCT (Lam et al., Br J Ophthalmol 2020) was 2 years: 52 % slower refractive progression, 62 % less axial elongation. Suggest "slows myopia progression by about 50–60 %" with that citation.
 - Status: proposed, not yet edited.
+
+## 440. Johns Manville
+- Later years: "$100 in 1956 had a purchasing power of $320 in 1901 though, due to inflation." Reversed: prices roughly tripled 1901→1956, so $100 of 1901 ≈ $320 of 1956 (and $100 of 1956 ≈ $31 of 1901).
+- Early years footnote: "In 1960 he moved to 78 William Street and stayed there for 13 years" — should be 1860.
+- Nashua plant: "removed 450,000 of contaminated soil" — unit missing (cubic yards? tons?).
+- Asbestos litigation: "At that time, it was the largest company in United States history to have done so" — Penn Central (1970) was larger by assets; Manville was the largest *industrial* company to file at the time.
+- Lead says the LOF glass-fiber takeover was in 1959; History says December 1958 (deal 1958, effective 1959) — harmonise.
+- Status: proposed, not yet edited.
