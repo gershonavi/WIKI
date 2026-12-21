@@ -28859,6 +28859,26 @@ def fsg_lowk():
     f.tight_layout()
     save('FSG-1-lowk')
 
+@fig('FRG-1-forest')
+def frg_forest():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    labels = ['Egypt\n15th c. BC', 'Roman\n1st c. AD', 'Europe\n13th c. AD', 'Syria\n14th c. AD', 'modern']
+    na = [20, 16, 3, 12, 16]; k = [2, 0.5, 17, 2, 0.5]; ca = [4, 8, 12, 10, 5]; mg = [4, 0.5, 7, 3, 3]
+    x = np.arange(5); w = 0.2
+    for i, (v, lab, col) in enumerate([(na, 'Na₂O', BLUE), (k, 'K₂O', GREEN), (ca, 'CaO', ORANGE), (mg, 'MgO', GREY)]):
+        a1.bar(x + (i - 1.5) * w, v, w, label=lab, color=col)
+    a1.set_xticks(x); a1.set_xticklabels(labels, fontsize=7.5); a1.set_ylabel('wt %'); a1.legend(fontsize=7.5)
+    a1.set_title('fluxes and stabilisers in historical glasses', fontsize=9.5)
+    steps = ['beech wood', 'ash (1 %)', 'batch with\n2 parts sand', 'glass, no\nlosses', 'glass, with\nlosses (text)']
+    vals = [63, 0.63, 1.89, 1.58, 1.0]
+    a2.bar(range(5), vals, color=[GREEN, GREY, ORANGE, BLUE, RED]); a2.set_yscale('log')
+    for i, v in enumerate(vals):
+        a2.text(i, v * 1.15, f'{v:g} kg', ha='center', fontsize=8)
+    a2.set_xticks(range(5)); a2.set_xticklabels(steps, fontsize=7.5); a2.set_ylim(0.3, 150)
+    a2.set_title('mass budget of 63 kg of beech (Theophilus recipe)', fontsize=9.5)
+    f.tight_layout()
+    save('FRG-1-forest')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
