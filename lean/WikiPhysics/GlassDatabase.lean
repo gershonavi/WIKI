@@ -33,7 +33,8 @@ theorem roman_natron_glass_excluded : ¬ (pm 73.08 0.08).mem (61.6 : ℝ) := by
 theorem medieval_potash_glass_excluded : ¬ (pm 73.08 0.08).mem (55.24 : ℝ) := by
   rintro ⟨h, _⟩; norm_num at h
 
-theorem grid_three_components : Nat.choose 102 2 = 5151 := by decide
+theorem grid_three_components : Nat.choose 102 2 = 5151 := by
+  rw [Nat.choose_eq_factorial_div_factorial (by norm_num)]; rfl
 
 theorem grid_five_components : Nat.choose 104 4 = 4598126 := by
   rw [Nat.choose_eq_factorial_div_factorial (by norm_num)]; rfl
