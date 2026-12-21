@@ -527,7 +527,7 @@
 - [x] Caneworking
 - [x] Cobalt glass
 - [x] Corning Inc.
-- [ ] Crown glass (window)
+- [x] Crown glass (window)
 - [ ] Cylinder blown sheet glass
 - [ ] Dealkalization
 - [ ] Fluorophosphate glass
