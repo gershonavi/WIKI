@@ -30369,6 +30369,40 @@ def vyc_vycor():
     f.tight_layout()
     save('VYC-1-vycor')
 
+@fig('WRG-1-water-repellent-glass')
+def wrg_water_repellent_glass():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    V = 20e-9
+    for th, c in [(30, BLUE), (70, GREEN), (110, RED)]:
+        t = np.radians(th); cs = np.cos(t)
+        R = (V / (np.pi * (2 + cs) * (1 - cs) ** 2 / 3)) ** (1 / 3)
+        phi = np.linspace(-t, t, 200)
+        x = R * np.sin(phi) * 1000; y = (R * np.cos(phi) - R * cs) * 1000
+        a1.plot(x, y, color=c, label='θ = %d°' % th)
+    a1.axhline(0, color='0.4', lw=1.2)
+    a1.set_aspect('equal'); a1.set_xlabel('mm'); a1.set_ylabel('mm')
+    a1.legend(fontsize=7.5); a1.set_title('20 µL water drops on glass', fontsize=9.5)
+    r = np.linspace(1, 2, 100)
+    th0 = np.radians(105)
+    a2.plot(r, np.degrees(np.arccos(np.clip(r * np.cos(th0), -1, 1))), color=INK, label='Wenzel, flat-surface θ = 105°')
+    fs = np.linspace(0.05, 1, 100)
+    ax2 = a2.twiny()
+    ax2.plot(fs, np.degrees(np.arccos(fs * (np.cos(th0) + 1) - 1)), color=ORANGE, ls='--', label='Cassie–Baxter (top axis: solid fraction)')
+    ax2.set_xlabel('solid fraction under the drop', color=ORANGE)
+    a2.set_xlabel('roughness factor r'); a2.set_ylabel('apparent contact angle (degrees)')
+    h1, l1 = a2.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    a2.legend(h1 + h2, l1 + l2, fontsize=7, loc='upper left')
+    a2.set_ylim(100, 180)
+    d = np.linspace(1, 40, 100)
+    t = np.radians(110); cs = np.cos(t)
+    R = (V / (np.pi * (2 + cs) * (1 - cs) ** 2 / 3)) ** (1 / 3); w = 2 * R * np.sin(t)
+    F = 0.072 * w * (np.cos(np.radians(110 - d / 2)) - np.cos(np.radians(110 + d / 2)))
+    a3.plot(d, np.degrees(np.arcsin(np.clip(F / (V * 1000 * 9.81), -1, 1))), color=BLUE)
+    a3.set_xlabel('contact-angle hysteresis θ_a − θ_r (degrees)'); a3.set_ylabel('sliding angle (degrees)')
+    a3.set_title('Furmidge: mg sin α = γ w (cos θ_r − cos θ_a)', fontsize=9.5)
+    f.tight_layout()
+    save('WRG-1-water-repellent-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
