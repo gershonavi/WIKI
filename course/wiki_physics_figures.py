@@ -29359,6 +29359,30 @@ def lwk_lampwork():
     f.tight_layout()
     save('LWK-1-lampwork')
 
+@fig('LHR-1-lehr')
+def lhr_lehr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    x = [0, 3, 9, 18, 30]
+    T = [560, 545, 545, 495, 60]
+    a1.plot(x, T, color=RED, marker='o')
+    a1.axhspan(495, 545, color=ORANGE, alpha=0.15)
+    a1.text(9.5, 552, 'annealing → strain range', fontsize=8, color=ORANGE)
+    for xs, lab in [(1.5, 'enter,\nequalise'), (6, 'soak'), (13.5, 'slow cool\n~3 K/min'), (24, 'fast cool')]:
+        a1.text(xs, 300, lab, ha='center', fontsize=8)
+    a1.set_xlabel('position along the lehr (m), belt at 0.5 m/min'); a1.set_ylabel('glass temperature (°C)')
+    a1.set_title('schematic temperature profile of a container lehr', fontsize=9.5)
+    L = np.logspace(np.log10(1e-3), np.log10(0.2), 200)
+    kappa = 1.0 / (2500 * 840)
+    for dT, c in [(1, BLUE), (5, GREEN)]:
+        q = 2 * kappa * dT / L ** 2 * 3600
+        a2.loglog(L * 1000, q, color=c, label=f'allowed ΔT across thickness = {dT} K')
+    a2.axhspan(10, 99, color=GREY, alpha=0.12); a2.text(1.2, 30, '"tens of °C/h"', fontsize=8, color=GREY)
+    a2.axhspan(0.1, 1, color=GREY, alpha=0.12); a2.text(40, 0.3, '"fractions of °C/h"', fontsize=8, color=GREY)
+    a2.set_xlabel('thickness (mm), cooled from one side'); a2.set_ylabel('cooling rate (°C per hour)')
+    a2.legend(fontsize=7.5, loc='upper right'); a2.set_title('rate ∝ 1/thickness²  (q = 2κΔT/L²)', fontsize=9.5)
+    f.tight_layout()
+    save('LHR-1-lehr')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
