@@ -895,3 +895,8 @@
 - Dichroic glass beads: "Dichroic glass has a thin film of metal fused to the surface" — dichroic coatings are vacuum-deposited multilayers of metal *oxides* (e.g. TiO₂/SiO₂); the colour comes from thin-film interference.
 - Lead crystal: "high lead content … makes them inherently fragile" — lead lowers hardness (easier scratching/chipping); "fragile" is imprecise.
 - Status: proposed, not yet edited.
+
+## 428. Glass bottle
+- History says the automatic bottle machine was invented "in 1903"; Manufacture says Owens invented it "In 1904" — the first Owens machine ran in 1903 and the patent issued in 1904; the two dates should be reconciled.
+- Manufacture: "This glass was very thin as the fire was not as hot as modern-day furnaces" — the causation is backwards: cooler fires mean more viscous glass, which is harder to make thin; core-formed vessels were relatively thick-walled.
+- Status: proposed, not yet edited.

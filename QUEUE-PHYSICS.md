@@ -536,7 +536,7 @@
 - [x] Fourcault process
 - [x] Fusibility
 - [x] Glass bead making
-- [ ] Glass bottle
+- [x] Glass bottle
 - [ ] Glass casting
 - [ ] Glass database
 - [ ] Glass etching
