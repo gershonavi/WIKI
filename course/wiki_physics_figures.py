@@ -29803,6 +29803,34 @@ def pgl_paintedglass():
     f.tight_layout()
     save('PGL-1-paintedglass')
 
+def _psg_R(lam, d, n=2.0, ng=1.52, th=0.0):
+    ct = np.sqrt(1 - (np.sin(np.radians(th)) / n) ** 2)
+    dl = 2 * np.pi * n * d * ct / lam
+    r01 = (1 - n) / (1 + n); r12 = (n - ng) / (n + ng)
+    r = (r01 + r12 * np.exp(-2j * dl)) / (1 + r01 * r12 * np.exp(-2j * dl))
+    return np.abs(r) ** 2
+
+@fig('PSG-1-iridescence')
+def psg_iridescence():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = np.linspace(380, 750, 300)
+    a1.axhline(((1 - 1.52) / 2.52) ** 2 * 100, color=GREY, ls=':', label='bare glass 4.3 %')
+    for d, c in [(68.75, ORANGE), (137.5, BLUE), (200, GREEN)]:
+        a1.plot(lam, _psg_R(lam, d) * 100, color=c, label='film %.0f nm' % d)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('reflectance (%)')
+    a1.legend(fontsize=7.5); a1.set_title('oxide film n = 2.0 on glass n = 1.52', fontsize=9.5)
+    D = np.linspace(0, 400, 300); L, DD = np.meshgrid(lam, D)
+    im = a2.pcolormesh(L, DD, _psg_R(L, DD) * 100, cmap='magma', shading='auto')
+    f.colorbar(im, ax=a2, label='reflectance (%)')
+    a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('film thickness (nm)')
+    a2.set_title('colour bands change with thickness', fontsize=9.5)
+    for th, c in [(0, INK), (30, BLUE), (60, RED)]:
+        a3.plot(lam, _psg_R(lam, 200, th=th) * 100, color=c, label='viewing angle %d°' % th)
+    a3.set_xlabel('wavelength (nm)'); a3.set_ylabel('reflectance (%)')
+    a3.legend(fontsize=7.5); a3.set_title('iridescence: the peak moves with angle', fontsize=9.5)
+    f.tight_layout()
+    save('PSG-1-iridescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
