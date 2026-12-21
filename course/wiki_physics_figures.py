@@ -29046,6 +29046,32 @@ def gfi_fiber():
     f.tight_layout()
     save('GFI-1-fiber')
 
+@fig('GFU-1-fusing')
+def gfu_fusing():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.2))
+    A, B, T0 = -2.586, 4893.3, 189.0
+    T = np.linspace(440, 1600, 400)
+    a1.plot(T, A + B / (T - T0), color=BLUE, label='VFT fit to certified points')
+    a1.plot([1555, 1256, 1065, 932], [1, 2, 3, 4], 'o', color=INK, label='SRM 717a certified')
+    a1.plot([834, 758, 697, 647, 606], [5, 6, 7, 8, 9], 's', mfc='none', color=GREY, label='SRM 717a information')
+    a1.errorbar([470], [14.5], xerr=[9], fmt='D', color=RED, capsize=4, label='strain point 470 ± 9 °C (info)')
+    a1.axvspan(700, 820, color=ORANGE, alpha=0.18)
+    a1.text(705, 15.6, 'fusing\n700–820 °C', fontsize=8, color=ORANGE)
+    a1.axhline(13, color=GREY, lw=0.6, ls=':'); a1.text(1300, 13.2, 'annealing: 10^13 P', fontsize=7.5, color=GREY)
+    a1.axhline(14.5, color=GREY, lw=0.6, ls=':'); a1.text(1300, 14.7, 'strain: 10^14.5 P', fontsize=7.5, color=GREY)
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('log10 viscosity (poise)'); a1.set_ylim(0, 17)
+    a1.legend(fontsize=7, loc='center right'); a1.set_title('viscosity of a borosilicate glass (NIST SRM 717a)', fontsize=9.5)
+    dA = np.linspace(0, 1.5, 100)
+    E, nu, dT = 70e9, 0.22, 450
+    s = E * dA * 1e-6 * dT / (2 * (1 - nu)) / 1e6
+    a2.plot(dA, s, color=BLUE)
+    a2.axhline(7, color=RED, ls='--', lw=1); a2.text(0.05, 7.5, 'long-term safe tension ≈ 7 MPa', fontsize=8, color=RED)
+    a2.plot([0.6], [12.1], 'o', color=INK); a2.annotate('"COE 90" on "COE 96": 12 MPa', (0.6, 12.1), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    a2.set_xlabel('expansion mismatch Δα (10⁻⁶ /K)'); a2.set_ylabel('residual stress in each layer (MPa)')
+    a2.set_title('two equal layers, cooled 450 K below the set point', fontsize=9.5)
+    f.tight_layout()
+    save('GFU-1-fusing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
