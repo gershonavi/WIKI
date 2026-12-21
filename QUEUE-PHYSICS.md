@@ -571,7 +571,7 @@
 - [x] Phosphate glass
 - [x] Phosphosilicate glass
 - [x] Pilkington
-- [ ] Plate glass
+- [x] Plate glass
 - [ ] Potassium silicate
 - [ ] Precision glass moulding
 - [ ] Pyrex

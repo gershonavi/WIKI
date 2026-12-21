@@ -1095,3 +1095,7 @@
 - "Pilington's management rejected the offer" — typo for Pilkington's.
 - Pilkington Optronics: "In 2000, Thomson-CSF was renamed Thales ... Soon afterward, Thomson-CSF acquired W Vinten Ltd" — after the renaming the acquirer should be called Thales.
 - Status: proposed, not yet edited.
+
+## 463. Plate glass
+- No clear factual error; the composition comparison with container glass ("higher MgO and Na₂O ... lower silica, CaO and Al₂O₃") is unsourced ({{more cn}}) and would benefit from a cited composition table (e.g. NIST SRM 1831 for float glass).
+- Status: proposed, not yet edited.
