@@ -28879,6 +28879,27 @@ def frg_forest():
     f.tight_layout()
     save('FRG-1-forest')
 
+@fig('FOU-1-tin')
+def fou_tin():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 4.0))
+    T = np.linspace(240, 1100, 200)
+    a1.plot(T, 566.84 - 0.0476 * T, color=BLUE, label='Bureau of Mines 1970 fit (vacuum)')
+    a1.fill_between(T, 566.84 - 0.0476 * T - 1.9, 566.84 - 0.0476 * T + 1.9, color=BLUE, alpha=0.15)
+    T2 = np.linspace(450, 720, 50)
+    a1.plot(T2, 579 - 0.066 * (T2 + 273.15), color=ORANGE, ls='--', label='constrained drop (other O₂ potential)')
+    a1.errorbar([804], [528.5], yerr=[1.9], fmt='o', color=INK, capsize=3, label='804 °C: 528.5 mN/m')
+    a1.set_xlabel('temperature (°C)'); a1.set_ylabel('surface tension of liquid tin (mN/m)')
+    a1.legend(fontsize=7.5); a1.set_title('liquid tin: the float bath metal', fontsize=9.5)
+    S = np.linspace(0.05, 0.6, 200)
+    rt, rg = 6530, 2300
+    h = np.sqrt(2 * S * rt / (9.81 * rg * (rt - rg))) * 1000
+    a2.plot(S, h, color=RED)
+    a2.plot([0.331], [6.73], 'o', color=RED); a2.annotate('S ≈ 0.33 N/m → h ≈ 6.7 mm', (0.331, 6.73), textcoords='offset points', xytext=(8, -14), fontsize=8)
+    a2.set_xlabel('spreading coefficient S = γ_g + γ_gt − γ_t (N/m)'); a2.set_ylabel('equilibrium thickness of float glass (mm)')
+    a2.set_title('why float glass settles at ~6–7 mm', fontsize=9.5)
+    f.tight_layout()
+    save('FOU-1-tin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
