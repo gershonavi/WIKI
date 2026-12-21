@@ -889,3 +889,9 @@
 ## 426. Fusibility
 - No outright factual error found. Suggestions: the "Heat test" section is unsourced and vague; the ash fusibility section could name the four standard characteristic temperatures (ASTM D1857 / ISO 540: initial deformation, softening, hemispherical, fluid); the solder example could give the Pb–Sn eutectic (183 °C, 61.9 wt% Sn).
 - Status: proposed, not yet edited.
+
+## 427. Glass bead making
+- Lead: "People have been making beads out of glass since at least Ancient Roman times" — contradicts the same lead (beads over 3,000 years old; popular in Egypt and Mesopotamia c. 1500 BC).
+- Dichroic glass beads: "Dichroic glass has a thin film of metal fused to the surface" — dichroic coatings are vacuum-deposited multilayers of metal *oxides* (e.g. TiO₂/SiO₂); the colour comes from thin-film interference.
+- Lead crystal: "high lead content … makes them inherently fragile" — lead lowers hardness (easier scratching/chipping); "fragile" is imprecise.
+- Status: proposed, not yet edited.

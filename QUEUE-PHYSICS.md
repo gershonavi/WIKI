@@ -535,7 +535,7 @@
 - [x] Forest glass
 - [x] Fourcault process
 - [x] Fusibility
-- [ ] Glass bead making
+- [x] Glass bead making
 - [ ] Glass bottle
 - [ ] Glass casting
 - [ ] Glass database
