@@ -1074,3 +1074,10 @@
 - Period list: "the Empire periods (1650 - 1820)" — the Empire style is c. 1800–1820; and "Baroque era (1590-1750)" sits oddly with the preceding statement that 1650 is the starting point of the collection.
 - "The top floor, the size of a soccer field, is the first exhibition hall" — unsourced and implausible for four joined old-town buildings; needs a source or removal.
 - Status: proposed, not yet edited.
+
+## 459. Pauly & C. – Compagnia Venezia Murano
+- Dates contradict each other: Pauly & C founded "1902" (lead) vs "1903" (History); MVM Cappellin acquired "1932" (lead) vs "1933" (Post-merger growth).
+- "MVM Cappellin, a glass company formed in 1925 by Paolo Venini and Giacomo Cappellin" — Venini and Cappellin split in 1925; M.V.M. Cappellin was Cappellin's new firm, while Venini founded V.S.M. Venini.
+- "Monza Tirennale" — typo; and in 1925 the Monza exhibition was still a Biennale (it became the Triennale in 1930).
+- The new owner's name is spelled both "Tosolini" and "Tosoloni".
+- Status: proposed, not yet edited.

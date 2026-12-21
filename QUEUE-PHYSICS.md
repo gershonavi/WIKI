@@ -567,7 +567,7 @@
 - [x] Owens Corning
 - [x] Painted glass
 - [x] Passau Glass Museum
-- [ ] Pauly & C. – Compagnia Venezia Murano
+- [x] Pauly & C. – Compagnia Venezia Murano
 - [ ] Phosphate glass
 - [ ] Phosphosilicate glass
 - [ ] Pilkington
