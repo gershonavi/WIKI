@@ -29578,6 +29578,30 @@ def nsg_nsg():
     f.tight_layout()
     save('NSG-1-nsg')
 
+@fig('NRW-1-silverstain')
+def nrw_silverstain():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(10.8, 4.2))
+    lam = np.linspace(330, 750, 500); E = 1239.84 / lam
+    wp, einf, gam, nm = 9.0, 3.7, 0.25, 1.52
+    eps = einf - wp ** 2 / (E ** 2 + 1j * gam * E); em = nm ** 2
+    sig = E * np.imag((eps - em) / (eps + 2 * em)); sig = sig / sig.max()
+    T = np.exp(-2.5 * sig)
+    for lo, hi, col in [(380, 450, '#7b4fd0'), (450, 495, '#3a6fd8'), (495, 570, '#3aa655'), (570, 590, '#e0c020'), (590, 620, '#f08a24'), (620, 750, '#d83a3a')]:
+        a1.axvspan(lo, hi, color=col, alpha=0.10)
+    a1.plot(lam, sig, color=INK, label='absorption of Ag nanospheres (Drude model)')
+    a1.plot(lam, T, color=ORANGE, ls='--', label='transmission of the stained layer')
+    a1.axvline(397, color=RED, lw=0.8, ls=':'); a1.text(402, 0.92, 'Fröhlich peak\n≈ 397 nm', fontsize=7.5, color=RED)
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('relative absorption / transmission')
+    a1.legend(fontsize=7.5, loc='center right'); a1.set_title('silver stain: violet-blue absorbed, yellow passes', fontsize=9.5)
+    n = np.linspace(1.0, 1.8, 100)
+    for ei, c in [(3.7, INK), (5.0, BLUE)]:
+        a2.plot(n, 1239.84 / (wp / np.sqrt(ei + 2 * n ** 2)), color=c, label='ε∞ = %.1f' % ei)
+    a2.axvline(1.52, color=GREY, ls=':', lw=0.8); a2.text(1.53, 340, 'soda-lime\nglass 1.52', fontsize=7.5, color=GREY)
+    a2.set_xlabel('refractive index of the host glass'); a2.set_ylabel('plasmon peak wavelength (nm)')
+    a2.legend(fontsize=7.5); a2.set_title('the host glass shifts the colour', fontsize=9.5)
+    f.tight_layout()
+    save('NRW-1-silverstain')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
