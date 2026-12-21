@@ -40,8 +40,8 @@ theorem carbon_excluded : ¬ boronBar.mem (12.011 : ℝ) := by
 theorem filament_diameter_squared :
     (15.7e-6 : ℝ) ^ 2 < 4 * 0.5e-3 / (Real.pi * 2580 * 1000) ∧
       4 * 0.5e-3 / (Real.pi * 2580 * 1000) < (15.8e-6 : ℝ) ^ 2 := by
-  have p1 := Real.pi_gt_d2
-  have p2 := Real.pi_lt_d2
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
   have hp : 0 < Real.pi * 2580 * 1000 := by positivity
   constructor
   · rw [lt_div_iff₀ hp]; nlinarith
@@ -54,8 +54,8 @@ theorem griffith_flaw :
   have p2 := Real.pi_lt_d2
   have hp : 0 < Real.pi := Real.pi_pos
   constructor
-  · rw [lt_div_iff₀ hp]; norm_num; nlinarith
-  · rw [div_lt_iff₀ hp]; norm_num; nlinarith
+  · rw [lt_div_iff₀ hp]; nlinarith
+  · rw [div_lt_iff₀ hp]; nlinarith
 
 theorem elongation_at_break : (0.0453 : ℝ) < 3445 / 76000 ∧ (3445 : ℝ) / 76000 < 0.0454 := by
   constructor <;> norm_num
