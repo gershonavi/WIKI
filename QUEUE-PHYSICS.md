@@ -562,7 +562,7 @@
 - [x] Norwich School (glassmakers)
 - [x] O-I Glass
 - [x] Optical coating
-- [ ] Osram
+- [x] Osram
 - [ ] Overflow downdraw method
 - [ ] Owens Corning
 - [ ] Painted glass

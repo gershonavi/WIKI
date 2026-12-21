@@ -1045,3 +1045,9 @@
 - Antireflection coatings: "With such coatings [single-layer MgF₂], reflection as low as 1% can be achieved on common glass" — the quarter-wave formula gives 1.26 % on n = 1.52 and 1.41 % on n = 1.5; 1 % needs n ≳ 1.6.
 - Phase correction coatings: the deposition is linked to "Chemical vapor deposition", but these multilayers are made by physical vapour deposition (evaporation/sputtering) in a vacuum chamber, as the previous paragraph says.
 - Status: proposed, not yet edited.
+
+## 454. Osram
+- History: "In 1906, the Osram incandescent lamp was developed by Carl Auer von Welsbach" — Auer von Welsbach's osmium-filament lamp dates from 1902; 1906 is the registration of the OSRAM trademark.
+- History: "In fiscal year 2006, the company achieved sales of about 2 billion euros, which comprised 43% of total Osram sales" — the subject is ambiguous (it appears to mean Osram Sylvania, from the preceding paragraph).
+- World War II: "Leitzmeritz" is a misspelling of Leitmeritz (the link target is spelled correctly).
+- Status: proposed, not yet edited.
