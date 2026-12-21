@@ -1023,3 +1023,9 @@
 - IX-Nikkor paragraph: the APS-H frame size renders as "16.7 *" (broken convert template); it should be 30.2×16.7 mm.
 - GN: "An updated variant with a lens hood was made through the 1990s alongside the FM3a" — the FM3a and the 45 mm f/2.8 P date from 2001.
 - Status: proposed, not yet edited.
+
+## 450. Nippon Sheet Glass
+- Lead: "The company was delisted from the Tokyo Stock Exchange on September 30, 2026", while the "Present" section says the shares were scheduled to leave the exchange on 28 September 2026; one of the two dates should be corrected (and the "Present" sentence updated to past tense).
+- "Main products in Japan" carries an {{Empty section}} tag although the section has text.
+- HOME TOUGH LIGHT: "5 times toughness as normal glass" — toughened glass is stronger (surface compression), not tougher; fracture toughness of the glass is unchanged. "strength" is the correct word.
+- Status: proposed, not yet edited.

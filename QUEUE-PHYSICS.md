@@ -558,7 +558,7 @@
 - [x] Moldavite
 - [x] Antonio Neri (chemist)
 - [x] Nikon F-mount
-- [ ] Nippon Sheet Glass
+- [x] Nippon Sheet Glass
 - [ ] Norwich School (glassmakers)
 - [ ] O-I Glass
 - [ ] Optical coating
