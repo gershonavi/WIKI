@@ -40,7 +40,7 @@ theorem apparent_window : 15.2084 < apparent rho ∧ apparent rho < 15.2087 := b
 /-- Hydrostatic weighing recovers the density exactly. -/
 theorem hydrostatic_recovers (r : ℝ) (hr : 998.2067 < r) :
     998.2067 * 25 / (25 - apparent r) = r := by
-  have hne : r ≠ 0 := by linarith
+  have hne : r ≠ 0 := (by linarith : (0 : ℝ) < r).ne'
   unfold apparent
   have hden : (25 : ℝ) - 25 * (1 - 998.2067 / r) = 25 * 998.2067 / r := by ring
   rw [hden]
