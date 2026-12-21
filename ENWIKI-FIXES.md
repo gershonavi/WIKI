@@ -1104,3 +1104,9 @@
 - Horticulture: "Stems thicken ... the plant gets larger leaves and fruit (because the stem can support more weight)" — unsourced causal claim; the "spider mite ... powdery mildew" resistance sentence also needs a source.
 - Chembox: "Appearance = White crystals" while the lead says commercial samples are usually colourless solutions; no molar mass or density given (M(K₂SiO₃) = 154.28 g/mol).
 - Status: proposed, not yet edited.
+
+## 465. Precision glass moulding
+- "Specifications for aspheres: Surface roughness (Ra): < 3 μm" — should be nm (the tolerance table gives < 3 nm; 3 µm roughness would scatter essentially all light).
+- Tolerances: "5 micrometres Total Internal Reflection of wedge" — TIR here means Total Indicator Reading, not total internal reflection.
+- "This article describes how mould inserts are manufactured" — self-reference inside a section; and the preform bullet points are long verbatim quotations from a manufacturer's document.
+- Status: proposed, not yet edited.

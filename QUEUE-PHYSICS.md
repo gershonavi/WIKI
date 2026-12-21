@@ -573,7 +573,7 @@
 - [x] Pilkington
 - [x] Plate glass
 - [x] Potassium silicate
-- [ ] Precision glass moulding
+- [x] Precision glass moulding
 - [ ] Pyrex
 - [ ] Pyrolytic coating
 - [ ] Riedel (glass manufacturer)
