@@ -29192,6 +29192,37 @@ def gtm_seal():
     f.tight_layout()
     save('GTM-1-seal')
 
+@fig('HEL-1-glass')
+def hel_glass():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw={'width_ratios': [1.3, 1]})
+    rows = [('core-formed vessels', -1525, -50, ORANGE),
+            ('mosaic ("millefiori") bowls', -250, -1, RED),
+            ('monochrome cast bowls', -200, 1, BLUE),
+            ('transparent tableware', -150, 1, GREEN),
+            ('ribbed (pillar-moulded) bowls', -100, 50, INK),
+            ('glassblowing', -50, 400, GREY)]
+    for i, (n, s, e, c) in enumerate(rows):
+        a1.barh(i, e - s, left=s, color=c, height=0.55)
+        a1.text(max(s, -1500) + 10, i - 0.38, n, fontsize=7.5, va='bottom')
+    a1.axvspan(-323, -31, color=GREY, alpha=0.12)
+    a1.text(-315, 5.75, 'Hellenistic period\n323–31 BC', fontsize=7.5, color=GREY)
+    a1.set_xlim(-1550, 420); a1.set_ylim(6.3, -0.8); a1.set_yticks([])
+    a1.set_xlabel('year (negative = BC)'); a1.set_title('glass-forming techniques in the ancient Mediterranean', fontsize=9.5)
+    labels = ['sand (SiO₂)', 'sand (Al₂O₃, MgO, Fe, K)', 'shell CaCO₃', 'natron (trona)']
+    batch = [700, 60, 142.8, 389.0]
+    glass = [700, 60, 80, 160]
+    lost = [b - g for b, g in zip(batch, glass)]
+    x = np.arange(len(labels))
+    a2.bar(x, glass, color=BLUE, label='stays in the glass')
+    a2.bar(x, lost, bottom=glass, color=ORANGE, label='lost as CO₂ and H₂O')
+    for i in range(len(labels)):
+        a2.text(i, batch[i] + 12, f'{batch[i]:.0f}', ha='center', fontsize=8)
+    a2.set_xticks(x); a2.set_xticklabels(labels, fontsize=7.5, rotation=15)
+    a2.set_ylabel('kg per tonne of glass'); a2.set_ylim(0, 790); a2.legend(fontsize=7.5)
+    a2.set_title('batch for 1 t of natron glass (16 % Na₂O, 8 % CaO)', fontsize=9.5)
+    f.tight_layout()
+    save('HEL-1-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
