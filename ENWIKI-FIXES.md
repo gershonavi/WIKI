@@ -885,3 +885,7 @@
 - Quenching: "Glass rollers hold the ribbon" — the rollers were steel rollers with heat-resistant (formerly asbestos) covers, not glass.
 - Forming/Operations: first-person original research ("In the author's experience…", "The author has even seen…"); should be sourced or removed.
 - Status: proposed, not yet edited.
+
+## 426. Fusibility
+- No outright factual error found. Suggestions: the "Heat test" section is unsourced and vague; the ash fusibility section could name the four standard characteristic temperatures (ASTM D1857 / ISO 540: initial deformation, softening, hemispherical, fluid); the solder example could give the Pb–Sn eutectic (183 °C, 61.9 wt% Sn).
+- Status: proposed, not yet edited.

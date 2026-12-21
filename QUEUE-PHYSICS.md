@@ -534,7 +534,7 @@
 - [x] Fluorosilicate glass
 - [x] Forest glass
 - [x] Fourcault process
-- [ ] Fusibility
+- [x] Fusibility
 - [ ] Glass bead making
 - [ ] Glass bottle
 - [ ] Glass casting
