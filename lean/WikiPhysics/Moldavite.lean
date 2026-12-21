@@ -28,7 +28,10 @@ theorem divincenzo_overlaps_error_bar :
 
 theorem astronomical_calibration_excluded :
     ¬ ∃ x : ℝ, (pm 14.808 0.038).mem x ∧ (pm 14.7355 0.013).mem x := by
-  rintro ⟨x, ⟨h1, _⟩, ⟨_, h4⟩⟩
+  rintro ⟨x, hx1, hx2⟩
+  unfold pm Bar.mem at hx1 hx2
+  obtain ⟨h1, _⟩ := hx1
+  obtain ⟨_, h4⟩ := hx2
   norm_num at h1 h4
   linarith
 
