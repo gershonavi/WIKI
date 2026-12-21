@@ -30268,6 +30268,33 @@ def tgz_tin_glazing():
     f.tight_layout()
     save('TGZ-1-tin-glazing')
 
+@fig('ULE-1-ultra-low-expansion')
+def ule_ultra_low_expansion():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    x = np.linspace(0, 10, 100)
+    a1.plot(x, 0.52 - 0.52 / 7.4 * x, color=INK, label='linear model (ppm/K)')
+    a1.axhspan(-0.03, 0.03, color=GREEN, alpha=0.25); a1.text(0.3, 0.06, 'ULE specification 0 ± 0.03 ppm/K', fontsize=7.5, color=GREEN)
+    a1.plot([0], [0.52], 'o', color=BLUE); a1.text(0.3, 0.5, 'fused silica', fontsize=7.5, color=BLUE)
+    a1.axhline(0, color='0.6', lw=0.6)
+    a1.set_xlabel('TiO₂ content (weight %)'); a1.set_ylabel('expansion coefficient near 20 °C (ppm/K)')
+    a1.legend(fontsize=7.5, loc='lower left'); a1.set_title('titania cancels the expansion of silica', fontsize=9.5)
+    mats = ['soda-lime', 'borosilicate', 'fused silica', 'ULE (spec)']
+    al = np.array([9e-6, 3.25e-6, 0.52e-6, 0.03e-6])
+    d = al * 2.4 * 1e9
+    a2.bar(mats, d, color=[ORANGE, BLUE, GREEN, RED]); a2.set_yscale('log')
+    for i, v in enumerate(d):
+        a2.text(i, v * 1.15, '%.3g nm' % v, ha='center', fontsize=8)
+    a2.set_ylabel('change of a 2.4 m diameter per kelvin (nm)')
+    a2.tick_params(axis='x', labelsize=7.5)
+    a2.set_title('Hubble-size mirror', fontsize=9.5)
+    dT = np.logspace(-4, 0, 100)
+    for a, lab, c in [(0.52e-6, 'fused silica spacer', BLUE), (0.03e-6, 'ULE spacer (worst case of spec)', RED)]:
+        a3.loglog(dT * 1000, a * dT * 1.934e14, color=c, label=lab)
+    a3.set_xlabel('temperature error (mK)'); a3.set_ylabel('frequency drift at 1550 nm (Hz)')
+    a3.legend(fontsize=7.5); a3.set_title('laser reference cavity: Δν = ν α ΔT', fontsize=9.5)
+    f.tight_layout()
+    save('ULE-1-ultra-low-expansion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
