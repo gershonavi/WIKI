@@ -30583,6 +30583,35 @@ def xa03_higgs_1964():
     f.tight_layout()
     save('XA03-1-higgs-1964')
 
+@fig('XA04-1-bukit-merah')
+def xa04_bukit_merah():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = np.log(2) / 1.40e10
+    t = np.logspace(-1, 2, 300)
+    lamRa = np.log(2) / 5.75; lamTh228 = np.log(2) / 1.912
+    ra = lamRa / (lamRa) * (1 - np.exp(-lamRa * t))
+    th228 = (1 - np.exp(-lamRa * t)) - (lamTh228 / (lamTh228 - lamRa)) * (np.exp(-lamRa * t) - np.exp(-lamTh228 * t)) * 0
+    a1.semilogx(t, ra * 100, color=BLUE, label='²²⁸Ra (5.75 y) growing in')
+    a1.axhline(100, color=RED, ls='--', label='secular equilibrium with ²³²Th')
+    a1.set_xlabel('years after thorium is separated'); a1.set_ylabel('daughter activity (% of ²³²Th)')
+    a1.legend(fontsize=7.5); a1.set_title('a waste heap regains its full chain', fontsize=9.5)
+    levels = [1 / 8.766, 88 / 8.766, 800 / 8.766]
+    names = ['ICRP public limit\n1 mSv/year', '88 × limit\n(SAM)', '800 × limit\n(Japanese expert)']
+    a2.bar(names, levels, color=[GREEN, ORANGE, RED]); a2.set_yscale('log')
+    for i, v in enumerate(levels):
+        a2.text(i, v * 1.15, '%.2g µSv/h' % v, ha='center', fontsize=8)
+    a2.set_ylabel('equivalent dose rate (µSv per hour)'); a2.tick_params(axis='x', labelsize=7.5)
+    a2.set_title('reported levels as continuous dose rates', fontsize=9.5)
+    k = np.arange(0, 13); mu = 2.75
+    from math import factorial
+    pk = np.array([np.exp(-mu) * mu ** kk / factorial(kk) for kk in k])
+    a3.bar(k, pk, color=[BLUE if kk < 8 else RED for kk in k])
+    a3.set_xlabel('leukaemia cases in 5 years (11 000 people)'); a3.set_ylabel('Poisson probability')
+    a3.text(8.2, 0.15, 'P(≥ 8) ≈ 0.007\nfor 2.75 expected', fontsize=8, color=RED)
+    a3.set_title('how unusual is a cluster of 8?', fontsize=9.5)
+    f.tight_layout()
+    save('XA04-1-bukit-merah')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
