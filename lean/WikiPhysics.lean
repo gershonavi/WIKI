@@ -552,3 +552,4 @@ import WikiPhysics.ActivationProduct
 import WikiPhysics.ActiveLaserMedium
 import WikiPhysics.AdaptiveFeedbackCancellation
 import WikiPhysics.AdiabaticTheorem
+import WikiPhysics.ADMFormalism

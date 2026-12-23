@@ -31522,6 +31522,49 @@ def xa33_adiabatic_theorem():
     fig.tight_layout()
     save('XA33-1-adiabatic-theorem')
 
+@fig('XA34-1-adm-formalism')
+def xa34_adm_formalism():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    x = np.linspace(0, 10, 200)
+    s0 = 0.3 * np.sin(0.5 * x)
+    s1 = 3 + 0.4 * np.sin(0.5 * x + 0.6)
+    a1.plot(x, s0, color=BLUE, lw=2)
+    a1.plot(x, s1, color=BLUE, lw=2)
+    a1.text(10.1, s0[-1], 'Sigma_t', color=BLUE, va='center')
+    a1.text(10.1, s1[-1], 'Sigma_t+dt', color=BLUE, va='center')
+    x0 = 4.0
+    y0 = 0.3 * np.sin(0.5 * x0)
+    y1 = 3 + 0.4 * np.sin(0.5 * x0 + 0.6)
+    xs = 6.2
+    ys = 3 + 0.4 * np.sin(0.5 * xs + 0.6)
+    a1.annotate('', xy=(x0, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a1.text(x0 - 2.4, (y0 + y1) / 2, 'normal: N dt\n(lapse)', color=GREEN, fontsize=9)
+    a1.annotate('', xy=(xs, ys), xytext=(x0, y1), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=2))
+    a1.text((x0 + xs) / 2 - 0.4, y1 + 0.35, 'N^i dt (shift)', color=ORANGE, fontsize=9)
+    a1.annotate('', xy=(xs, ys), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5, ls='--'))
+    a1.text(x0 + 1.6, 1.0, 'curve x^i = const\n(time vector)', color=RED, fontsize=9)
+    a1.plot([x0], [y0], 'o', color=INK)
+    a1.set_xlim(-0.5, 12.5)
+    a1.set_ylim(-1, 4.3)
+    a1.axis('off')
+    a1.set_title('3+1 split: ds^2 = -N^2 dt^2 + g_ij (dx^i + N^i dt)(dx^j + N^j dt)', fontsize=10)
+    r = np.linspace(0.05, 6, 400)
+    psi = 1 + 0.5 / r
+    N = (1 - 0.5 / r) / (1 + 0.5 / r)
+    a2.plot(r, psi, color=BLUE, lw=2, label='conformal factor  psi = 1 + M/2r')
+    a2.plot(r, N, color=GREEN, lw=2, label='lapse  N = (1 - M/2r)/(1 + M/2r)')
+    a2.axvline(0.5, color=RED, ls='--', lw=1)
+    a2.text(0.6, -0.8, 'horizon / throat  r = M/2', color=RED, fontsize=9)
+    a2.axhline(1, color=INK, ls=':', lw=0.8)
+    a2.axhline(0, color=INK, lw=0.6)
+    a2.set_ylim(-1, 3)
+    a2.set_xlabel('isotropic radius  r / M')
+    a2.set_title('Schwarzschild in isotropic coordinates (shift = 0)')
+    a2.legend(frameon=False, loc='upper right')
+    fig.tight_layout()
+    save('XA34-1-adm-formalism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
