@@ -32447,6 +32447,54 @@ def xa59_green_essay():
     a2.set_xlim(1750, 1990)
     save('XA59-1-green-essay')
 
+@fig('XA60-1-e8')
+def xa60_e8():
+    import itertools
+    roots = []
+    for i, j in itertools.combinations(range(8), 2):
+        for si in (1, -1):
+            for sj in (1, -1):
+                v = np.zeros(8); v[i] = si; v[j] = sj; roots.append(v)
+    for signs in itertools.product((0.5, -0.5), repeat=8):
+        if sum(1 for s_ in signs if s_ < 0) % 2 == 0:
+            roots.append(np.array(signs))
+    R = np.array(roots)
+    simple = np.array([
+        [0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5],
+        [1, 1, 0, 0, 0, 0, 0, 0],
+        [-1, 1, 0, 0, 0, 0, 0, 0],
+        [0, -1, 1, 0, 0, 0, 0, 0],
+        [0, 0, -1, 1, 0, 0, 0, 0],
+        [0, 0, 0, -1, 1, 0, 0, 0],
+        [0, 0, 0, 0, -1, 1, 0, 0],
+        [0, 0, 0, 0, 0, -1, 1, 0]], dtype=float)
+    C = np.eye(8)
+    for a_ in simple:
+        C = C @ (np.eye(8) - np.outer(a_, a_) * 2 / (a_ @ a_))
+    w, V = np.linalg.eig(C)
+    k = np.argmin(np.abs(w - np.exp(2j * np.pi / 30)))
+    u, v = np.real(V[:, k]), np.imag(V[:, k])
+    u /= np.linalg.norm(u); v -= (v @ u) * u; v /= np.linalg.norm(v)
+    P = np.c_[R @ u, R @ v]
+    r = np.round(np.hypot(P[:, 0], P[:, 1]), 3)
+    rings = np.unique(r)
+    cols = [BLUE, GREEN, ORANGE, RED, INK, BLUE, GREEN, ORANGE]
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.8))
+    for n_, rr in enumerate(rings):
+        m = r == rr
+        a1.plot(P[m, 0], P[m, 1], 'o', ms=3.5, color=cols[n_ % len(cols)])
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('the 240 roots of E8, Coxeter-plane projection\n(8 rings of 30)', fontsize=10)
+    names = ['SU(3)xSU(2)xU(1)', 'SU(5)', 'Spin(10)', 'E6', 'Spin(16)', 'E8']
+    dims = [12, 24, 45, 78, 120, 248]
+    a2.barh(names, dims, color=[GREEN, BLUE, BLUE, ORANGE, ORANGE, RED])
+    for y_, d_ in enumerate(dims):
+        a2.text(d_ + 3, y_, str(d_), va='center', fontsize=9)
+    a2.set_xlabel('dimension of the Lie algebra (number of generators)')
+    a2.set_title('Standard Model, grand unified groups and E8')
+    a2.set_xlim(0, 280)
+    save('XA60-1-e8')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
