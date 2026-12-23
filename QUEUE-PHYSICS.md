@@ -643,7 +643,7 @@
 - [x] Aerodynamic potential-flow code
 - [x] Aether drag hypothesis
 - [x] Affleck–Dine mechanism
-- [ ] AGT correspondence
+- [x] AGT correspondence
 - [ ] Air separation
 - [ ] Aircraft flight mechanics
 - [ ] Aircraft gross weight

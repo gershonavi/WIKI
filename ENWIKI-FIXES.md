@@ -1462,3 +1462,7 @@
 - "The AD mechanism must have occurred during or after the reheating event that followed cosmic inflation": the AD condensate acquires its large value and initial phase during inflation, and the baryon number is generated when H drops to the soft mass m, which in many scenarios happens before reheating is complete. "During or after reheating" is too restrictive.
 - "This occurs due to interactions of the scalars with the inflaton field, resulting in CP violations": CP violation comes from the relative phase between the condensate and the A-term (and Hubble-induced A-terms); the baryon number is the angular motion r^2 dtheta/dt of the condensate in field space. The article never explains this core mechanism.
 - Status: proposed, not yet edited.
+
+## 524. AGT correspondence
+- The lead says the relationship is with "a certain four-dimensional SU(2) gauge theory"; the correspondence is with the instanton partition function (in the Omega background) of N=2 supersymmetric SU(2) gauge theories of class S, and the identification of parameters (b = eps1/sqrt(eps1 eps2), alpha = Q/2 + a, q = exp(2 pi i tau)) is not stated. Without it the statement has no content.
+- Status: proposed, not yet edited.
