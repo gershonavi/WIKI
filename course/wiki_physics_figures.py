@@ -31356,6 +31356,43 @@ def xa29_action_distance():
     f.tight_layout()
     save('XA29-1-action-at-a-distance')
 
+@fig('XA30-1-activation-product')
+def xa30_activation_product():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    T = 2.695
+    t = np.linspace(0, 25, 600)
+    ti = 10.0
+    lam = np.log(2) / T
+    A = np.where(t <= ti, 1 - np.exp(-lam * t), (1 - np.exp(-lam * ti)) * np.exp(-lam * (t - ti)))
+    a1.plot(t, A, color=BLUE, lw=2)
+    a1.axhline(1, color=INK, ls=':', lw=1)
+    a1.axvline(ti, color=RED, ls='--', lw=1)
+    a1.text(ti + 0.3, 0.95, 'irradiation stops', color=RED, fontsize=9, va='top')
+    a1.text(0.5, 1.03, 'saturation  A_sat = N sigma phi', fontsize=9, color=INK)
+    a1.text(3.5, 0.25, 'build-up\n1 - exp(-lambda t)', fontsize=9, color=BLUE)
+    a1.text(15.5, 0.45, 'decay\nexp(-lambda (t - t_irr))', fontsize=9, color=BLUE)
+    a1.set_xlabel('time (days)')
+    a1.set_ylabel('activity / saturation activity')
+    a1.set_title('Au-198 (half-life 2.695 d): build-up and decay')
+    a1.set_ylim(0, 1.12)
+    names = ['N-16', 'Ar-41', 'Na-24', 'Au-198', 'Cr-51', 'Mn-54', 'Fe-55', 'Co-60', 'H-3', 'Ni-63', 'C-14', 'Cl-36']
+    days = [7.13/86400, 109.61/1440, 0.62329, 2.695, 27.70, 312.29, 1002.7, 1925.23,
+            12.312*365.25, 98.7*365.25, 5700*365.25, 3.01e5*365.25]
+    y = np.arange(len(names))
+    a2.barh(y, days, color=[GREEN if d < 1 else (ORANGE if d < 3650 else RED) for d in days])
+    a2.set_xscale('log')
+    a2.set_yticks(y)
+    a2.set_yticklabels(names)
+    a2.set_xlabel('half-life (days, log scale)')
+    a2.set_title('half-lives of common activation products')
+    for v, lab in [(1, '1 d'), (365.25, '1 y'), (3.6525e5, '1000 y')]:
+        a2.axvline(v, color=INK, ls=':', lw=0.8)
+        a2.text(v * 1.15, len(names) - 0.15, lab, fontsize=8, color=INK)
+    a2.set_ylim(-0.6, len(names) + 0.5)
+    fig.tight_layout()
+    save('XA30-1-activation-product')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
