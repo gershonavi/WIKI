@@ -609,7 +609,7 @@
 - [x] Absolute rotation
 - [x] Absorption (acoustics)
 - [x] Absorption cross section
-- [ ] Absorption refrigerator
+- [x] Absorption refrigerator
 - [ ] Absorption spectroscopy
 - [ ] Accelerating expansion of the universe
 - [ ] Acceptor (semiconductors)

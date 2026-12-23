@@ -1303,3 +1303,8 @@
 - "Although the units are given as an area, it does not refer to an actual size area, at least partially because the density or state of the target molecule will affect the probability of absorption" — the cross section is defined per molecule, so density does not enter it; the reason it is not a geometric size is that absorption is a resonance/quantum effect (e.g. ¹⁹⁷Au thermal capture 98.65 b vs geometric ≈ 1.5 b). Suggest rewording with such an example.
 - The article gives conversion formulas with no units for μ/ρ (cm²/g) or ε (L mol⁻¹ cm⁻¹), which are needed for the 10³ factor to make sense.
 - Status: proposed, not yet edited.
+
+## 495. Absorption refrigerator
+- "Principles": "Common absorption refrigerators use a refrigerant with a very low boiling point (less than −18 °C)" and, in the next sentence, "absorption refrigerators typically use ammonia or water" — water boils at 100 °C at 1 atm; water/LiBr machines work because the evaporator is under deep vacuum (≈ 0.9 kPa at 5 °C). The first sentence should be limited to ammonia systems.
+- "Single pressure absorption refrigeration": "This pressure is typically 14–16 atm, putting the dew point of ammonia at about 35 °C" — ammonia's vapour pressure is 13.5 bar at 35 °C; 14–16 atm (14.2–16.2 bar) corresponds to about 37–41 °C.
+- Status: proposed, not yet edited.
