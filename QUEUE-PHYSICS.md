@@ -645,7 +645,7 @@
 - [x] Affleck–Dine mechanism
 - [x] AGT correspondence
 - [x] Air separation
-- [ ] Aircraft flight mechanics
+- [x] Aircraft flight mechanics
 - [ ] Aircraft gross weight
 - [ ] Airflow
 - [ ] Alfvén wave

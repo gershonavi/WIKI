@@ -33,9 +33,9 @@
 * [אלקטרומגנטיות](categories/%D7%90%D7%9C%D7%A7%D7%98%D7%A8%D7%95%D7%9E%D7%92%D7%A0%D7%98%D7%99%D7%95%D7%AA.md) (28)
 * [תבניות אוטומורפיות](categories/%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA%20%D7%90%D7%95%D7%98%D7%95%D7%9E%D7%95%D7%A8%D7%A4%D7%99%D7%95%D7%AA.md) (28)
 * [ביוטכנולוגיה](categories/%D7%91%D7%99%D7%95%D7%98%D7%9B%D7%A0%D7%95%D7%9C%D7%95%D7%92%D7%99%D7%94.md) (27)
+* [מכניקה קלאסית](categories/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%94%20%D7%A7%D7%9C%D7%90%D7%A1%D7%99%D7%AA.md) (27)
 * [השערות מתמטיות](categories/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA%20%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%95%D7%AA.md) (26)
 * [מחשוב קוונטי](categories/%D7%9E%D7%97%D7%A9%D7%95%D7%91%20%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99.md) (26)
-* [מכניקה קלאסית](categories/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%94%20%D7%A7%D7%9C%D7%90%D7%A1%D7%99%D7%AA.md) (26)
 * [קבועים מתמטיים](categories/%D7%A7%D7%91%D7%95%D7%A2%D7%99%D7%9D%20%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%99%D7%9D.md) (26)
 * [אופטיקה](categories/%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%A7%D7%94.md) (25)
 * [פיזיקה מתמטית](categories/%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%20%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%AA.md) (24)
@@ -722,6 +722,7 @@
 * [תנועה](categories/%D7%AA%D7%A0%D7%95%D7%A2%D7%94.md) (1)
 * [תנועה קווית](categories/%D7%AA%D7%A0%D7%95%D7%A2%D7%94%20%D7%A7%D7%95%D7%95%D7%99%D7%AA.md) (1)
 * [תנע](categories/%D7%AA%D7%A0%D7%A2.md) (1)
+* [תעופה](categories/%D7%AA%D7%A2%D7%95%D7%A4%D7%94.md) (1)
 * [תעשיינים אמריקאים](categories/%D7%AA%D7%A2%D7%A9%D7%99%D7%99%D7%A0%D7%99%D7%9D%20%D7%90%D7%9E%D7%A8%D7%99%D7%A7%D7%90%D7%99%D7%9D.md) (1)
 * [תפיסה](categories/%D7%AA%D7%A4%D7%99%D7%A1%D7%94.md) (1)
 * [תקשורת מדעית](categories/%D7%AA%D7%A7%D7%A9%D7%95%D7%A8%D7%AA%20%D7%9E%D7%93%D7%A2%D7%99%D7%AA.md) (1)
@@ -729,7 +730,7 @@
 * [תרכובות נתרן](categories/%D7%AA%D7%A8%D7%9B%D7%95%D7%91%D7%95%D7%AA%20%D7%A0%D7%AA%D7%A8%D7%9F.md) (1)
 * [תרמודינמיקה אטמוספירית](categories/%D7%AA%D7%A8%D7%9E%D7%95%D7%93%D7%99%D7%A0%D7%9E%D7%99%D7%A7%D7%94%20%D7%90%D7%98%D7%9E%D7%95%D7%A1%D7%A4%D7%99%D7%A8%D7%99%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (2178)
+## כל הערכים לפי סדר האלף-בית (2179)
 
 
 ### א
@@ -1727,6 +1728,7 @@
 * [מכניקה שימושית](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%94%20%D7%A9%D7%99%D7%9E%D7%95%D7%A9%D7%99%D7%AA.md) – Applied mechanics
 * [מכניקה שמימית](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%94%20%D7%A9%D7%9E%D7%99%D7%9E%D7%99%D7%AA.md) – Celestial mechanics
 * [מכניקת זורמים המילטונית](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%AA%20%D7%96%D7%95%D7%A8%D7%9E%D7%99%D7%9D%20%D7%94%D7%9E%D7%99%D7%9C%D7%98%D7%95%D7%A0%D7%99%D7%AA.md) – Hamiltonian fluid mechanics
+* [מכניקת טיסה של כלי טיס](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%AA%20%D7%98%D7%99%D7%A1%D7%94%20%D7%A9%D7%9C%20%D7%9B%D7%9C%D7%99%20%D7%98%D7%99%D7%A1.md) – Aircraft flight mechanics
 * [מכניקת מגע](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%AA%20%D7%9E%D7%92%D7%A2.md) – Contact mechanics
 * [מכניקת קוונטים p-אדית](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%AA%20%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%9D%20p-%D7%90%D7%93%D7%99%D7%AA.md) – P-adic quantum mechanics · בקורס: [שיעור 19](course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md), [שיעור 19](course/19-%D7%AA%D7%95%D7%A8%D7%AA-%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%94%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%AA.md)
 * [מכניקת קוונטים יחסותית](pages/%D7%9E%D7%9B%D7%A0%D7%99%D7%A7%D7%AA%20%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%9D%20%D7%99%D7%97%D7%A1%D7%95%D7%AA%D7%99%D7%AA.md) – Relativistic quantum mechanics

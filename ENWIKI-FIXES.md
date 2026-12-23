@@ -1471,3 +1471,9 @@
 - Steel section: "Modern basic oxygen steelmaking uses almost two tons of oxygen per ton of steel." BOF steelmaking uses about 50-60 Nm3 of O2 per tonne of steel, i.e. roughly 70-90 kg (0.07-0.09 t), not ~2 t.
 - Cryogenic step 5: "The refrigeration required for producing liquid products is obtained using the Joule-Thomson effect in an expander": a turboexpander cools by (nearly isentropic) expansion with work extraction, not by the Joule-Thomson (isenthalpic throttling) effect.
 - Status: proposed, not yet edited.
+
+## 526. Aircraft flight mechanics
+- Lead: "defined in ICAO defined by bala from Erode Document 9110" contains inserted junk text ("by bala from Erode"); it should read "defined in ICAO Document 9110".
+- "Lift acts vertically up through centre of pressure" contradicts the article's own (correct) statement that lift acts perpendicular to the velocity vector relative to the air; lift is not vertical in climbs, descents or turns.
+- Take-off: "the fuselage of the craft holds up the wings before takeoff" - before take-off the landing gear carries the aircraft's weight.
+- Status: proposed, not yet edited.
