@@ -13,7 +13,8 @@ import WikiPhysics.Basic
   η = 0 (universality of free fall for ordinary matter) is inside.
 * Theory (arithmetic): Morrison's cycle gains 2mgh per loop if antimatter fell up;
   Good's kaon argument: the gravitational potential energy of a kaon at the Earth's surface,
-  m_K c² · GM/(Rc²) ≈ 0.35 eV, exceeds the K_L–K_S mass difference 3.48 × 10⁻⁶ eV by > 10⁵.
+  m_K c² · GM/(Rc²) ≈ 0.35 eV; twice this (opposite potentials for K⁰ and K̄⁰) exceeds the K_L–K_S
+  mass difference 3.48 × 10⁻⁶ eV by more than 10⁵.
 -/
 
 namespace WikiPhysics.AntiGravity
@@ -57,7 +58,8 @@ theorem earth_potential :
     3.986004418e14 / (6.371e6 * 299792458^2) ≤ (6.97e-10 : ℝ) := by
   constructor <;> norm_num
 
-/-- Good's argument: 497.6 MeV × 6.95 × 10⁻¹⁰ = 0.346 eV > 10⁵ × 3.484 × 10⁻⁶ eV. -/
-theorem good_kaon : (100000 : ℝ) * 3.484e-6 < 497.6e6 * 6.95e-10 := by norm_num
+/-- Good's argument: if K⁰ and K̄⁰ felt opposite potentials, their energy difference would be
+2 × 497.6 MeV × 6.95 × 10⁻¹⁰ ≈ 0.69 eV, more than 10⁵ times the K_L–K_S mass difference 3.484 × 10⁻⁶ eV. -/
+theorem good_kaon : (100000 : ℝ) * 3.484e-6 < 2 * (497.6e6 * 6.95e-10) := by norm_num
 
 end WikiPhysics.AntiGravity
