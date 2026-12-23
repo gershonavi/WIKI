@@ -655,7 +655,7 @@
 - [x] Altermagnetism
 - [x] Alternative stress measures
 - [x] Aluminium gallium phosphide
-- [ ] Ambient noise level
+- [x] Ambient noise level
 - [ ] Ambient pressure
 - [ ] Amplified spontaneous emission
 - [ ] Amplituhedron

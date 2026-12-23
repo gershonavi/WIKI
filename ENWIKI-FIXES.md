@@ -1525,3 +1525,8 @@
 ## 535. Aluminium gallium phosphide
 - "It is used to manufacture light-emitting diodes emitting green light." AlGaP is an indirect-gap semiconductor for all compositions, so it is a poor light emitter; the classic green LEDs were nitrogen-doped GaP (isoelectronic trap), and efficient green LEDs today use InGaN. The sentence should be qualified and the indirect gap mentioned.
 - Status: proposed, not yet edited.
+
+## 536. Ambient noise level
+- Lead: "In atmospheric sounding and noise pollution": atmospheric sounding (measuring vertical profiles of the atmosphere, e.g. radiosondes) is unrelated; the context is acoustics / environmental noise.
+- "This is because 20 uPa is the faintest sound the human ear can detect": only approximately, near 1-4 kHz for young healthy listeners; the hearing threshold depends strongly on frequency (tens of dB higher at low frequencies).
+- Status: proposed, not yet edited.
