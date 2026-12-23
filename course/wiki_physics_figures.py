@@ -32286,6 +32286,34 @@ def xa54_algap():
     fig.tight_layout()
     save('XA54-1-algap')
 
+@fig('XA55-1-ambient-noise')
+def xa55_ambient_noise():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    d = np.linspace(0, 15, 300)
+    corr = -10 * np.log10(1 - 10 ** (-d / 10))
+    a1.plot(d, corr, color=BLUE, lw=2)
+    a1.axvspan(0, 3, color=RED, alpha=0.15)
+    a1.text(0.3, 5.5, 'difference < 3 dB:\nsource not measurable', color=RED, fontsize=9)
+    a1.axvline(10, color=GREEN, ls=':', lw=1)
+    a1.text(10.2, 1.3, '> 10 dB: correction\n< 0.5 dB', color=GREEN, fontsize=9)
+    a1.set_xlabel('measured total minus background (dB)')
+    a1.set_ylabel('correction to subtract (dB)')
+    a1.set_title('removing the ambient noise from a measurement')
+    a1.set_ylim(0, 8)
+    src = ['threshold of\nhearing (1 kHz)', 'quiet rural\nnight', 'library', 'quiet office', 'conversation\nat 1 m', 'busy street', 'jackhammer\nat 1 m']
+    L = [0, 25, 35, 45, 60, 75, 100]
+    a2.barh(range(len(L)), L, color=[INK, GREEN, GREEN, BLUE, BLUE, ORANGE, RED])
+    for i, v in enumerate(L):
+        a2.text(v + 1.5, i, '%d dB  (%.2g Pa)' % (v, 20e-6 * 10 ** (v / 20)), va='center', fontsize=8)
+    a2.set_yticks(range(len(L)))
+    a2.set_yticklabels(src, fontsize=8)
+    a2.set_xlim(0, 135)
+    a2.set_xlabel('sound pressure level (dB re 20 micropascal)')
+    a2.set_title('typical ambient and source levels')
+    fig.tight_layout()
+    save('XA55-1-ambient-noise')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
