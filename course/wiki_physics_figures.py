@@ -30436,6 +30436,61 @@ def wsh_windshield():
     f.tight_layout()
     save('WSH-1-windshield')
 
+@fig('XB01-1-adv')
+def xb01_adv():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13.0, 4.2))
+    # (1) probe geometry: transmitter at origin, receivers on arms, sampling volume 50 mm below
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.add_patch(Rectangle((-4, 0), 8, 40, fc='#c9d6e3', ec=INK))
+    a1.text(0, 20, 'stem', ha='center', va='center', rotation=90, fontsize=9)
+    for xr in (-30, 30):
+        a1.plot([0, xr], [0, -8], color=INK, lw=2)
+        a1.add_patch(Circle((xr, -8), 2.5, fc=GREEN, ec=INK))
+        a1.plot([xr, 0], [-8, -50], color=GREEN, lw=1, ls='--')
+    a1.add_patch(Circle((0, 0), 3, fc=BLUE, ec=INK))
+    a1.plot([0, 0], [0, -50], color=BLUE, lw=1.2)
+    a1.add_patch(Circle((0, -50), 4, fc='#ffd8a8', ec=ORANGE))
+    a1.text(7, -52, 'sampling volume\n(~6 mm x 9 mm)', fontsize=9, va='center')
+    a1.text(4, -14, 'transmitter', fontsize=9, color=BLUE)
+    a1.text(-40, -2, 'receiver', fontsize=9, color=GREEN)
+    a1.annotate('', xy=(-12, -50), xytext=(-12, 0), arrowprops=dict(arrowstyle='<->', color=INK))
+    a1.text(-14, -25, '50 mm', ha='right', va='center', fontsize=9)
+    a1.set_xlim(-48, 48); a1.set_ylim(-62, 44)
+    a1.set_title('ADV probe (side view)', fontsize=11)
+    # (2) synthetic record with spikes, and phase-space despiking
+    rng = np.random.default_rng(3)
+    n, fs = 2000, 50.0
+    t = np.arange(n) / fs
+    u = 0.30 + 0.03 * np.convolve(rng.standard_normal(n + 20), np.ones(20) / np.sqrt(20), 'valid')[:n]
+    u = u + 0.004 * rng.standard_normal(n)
+    raw = u.copy()
+    idx = rng.choice(n, 25, replace=False)
+    raw[idx] += rng.choice([-1, 1], 25) * rng.uniform(0.15, 0.35, 25)
+    up = raw - np.median(raw)
+    du = np.gradient(up)
+    lam = np.sqrt(2 * np.log(n))
+    a_, b_ = lam * np.std(up), lam * np.std(du)
+    bad = (up / a_) ** 2 + (du / b_) ** 2 > 1
+    clean = raw.copy()
+    good = ~bad
+    clean[bad] = np.interp(t[bad], t[good], raw[good])
+    a2.plot(t, raw, color=GREY, lw=0.6, label='raw')
+    a2.plot(t, clean, color=BLUE, lw=0.8, label='despiked')
+    a2.set_xlim(0, 40); a2.set_xlabel('t (s)'); a2.set_ylabel('u (m/s)')
+    a2.set_title('50 Hz record with aliasing spikes', fontsize=11)
+    a2.legend(fontsize=9, loc='upper right')
+    # (3) phase space u' vs du'
+    a3.scatter(up[good], du[good], s=4, color=BLUE, label='accepted')
+    a3.scatter(up[bad], du[bad], s=14, color=RED, label='rejected')
+    th = np.linspace(0, 2 * np.pi, 200)
+    a3.plot(a_ * np.cos(th), b_ * np.sin(th), color=INK, lw=1.2, label=r'ellipse, $\lambda=\sqrt{2\ln n}$')
+    a3.set_xlabel(r"$u'$ (m/s)"); a3.set_ylabel(r"$\Delta u'$ (m/s)")
+    a3.set_title('phase-space thresholding', fontsize=11)
+    a3.legend(fontsize=8, loc='upper left')
+    f.tight_layout()
+    save('XB01-1-adv')
+
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

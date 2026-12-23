@@ -518,3 +518,4 @@ import WikiPhysics.PhysicalProperty
 import WikiPhysics.QMApplications
 import WikiPhysics.Symmetry
 import WikiPhysics.Thermodynamics
+import WikiPhysics.AcousticDopplerVelocimetry
