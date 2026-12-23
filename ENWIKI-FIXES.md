@@ -1247,3 +1247,10 @@
 - Typos: "Martinus J, G, Veltman" (→ "Martinus J. G. Veltman"); "Standford Linear Collider" (→ Stanford).
 - "The significance of requiring manifest covariance": "the Coulomb potential … states that two charged particles attract or repel each other by a force which varies according to the inverse square" — the potential varies as 1/r; the force as 1/r².
 - Status: proposed, not yet edited.
+
+## 485. 1982 Bukit Merah radioactive pollution
+- Infobox: the location map marker is at 4.980 N, 100.700 E (near Bukit Merah lake, Kerian district), while the coordinates field gives 4.546 N, 101.047 E (Kinta valley near Ipoh, where the ARE plant and Papan are). The map points to a different place named Bukit Merah.
+- "Following the third revelation, the federal government …" — no first or second revelation is described earlier in the article.
+- "the mine in Malaysia was the focus of a US$100 million cleanup" — the site was a monazite-processing plant and waste dumps, not a mine; "the project is expected to entail in the summer of 2011, the removal of …" is garbled and outdated.
+- "$164,000" — currency not specified (US$ or RM?).
+- Status: proposed, not yet edited.

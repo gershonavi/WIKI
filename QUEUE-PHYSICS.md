@@ -599,7 +599,7 @@
 - [x] (2+1)-dimensional topological gravity
 - [x] 1/N expansion
 - [x] 1964 PRL symmetry breaking papers
-- [ ] 1982 Bukit Merah radioactive pollution
+- [x] 1982 Bukit Merah radioactive pollution
 - [ ] 2019 revision of the SI
 - [ ] 6D (2,0) superconformal field theory
 - [ ] A Dynamical Theory of the Electromagnetic Field
