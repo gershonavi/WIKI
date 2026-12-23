@@ -32527,6 +32527,42 @@ def xa61_anderson_impurity():
     a2.set_ylim(0, 2.6)
     save('XA61-1-anderson-impurity')
 
+@fig('XA62-1-anderson-localization')
+def xa62_anderson_localization():
+    rng = np.random.default_rng(7)
+    N, W = 600, 2.0
+    eps = rng.uniform(-W / 2, W / 2, N)
+    H = np.diag(eps) - np.eye(N, k=1) - np.eye(N, k=-1)
+    w, V = np.linalg.eigh(H)
+    E0 = 0.6
+    idx = [i for i in np.argsort(np.abs(w - E0)) if 150 < np.argmax(np.abs(V[:, i])) < 450][0]
+    psi2 = V[:, idx] ** 2
+    n0 = np.argmax(psi2)
+    k = np.arccos(w[idx] / 2)
+    xi = 8 * np.sin(k) ** 2 / (W ** 2 / 12)
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    n = np.arange(N)
+    a1.semilogy(n, psi2, color=BLUE, lw=0.8, label='eigenstate |psi_n|^2, W = 2')
+    a1.semilogy(n, psi2[n0] * np.exp(-2 * np.abs(n - n0) / xi), color=RED, lw=1.5, ls='--',
+                label='exp(-2|n-n0|/xi), Thouless xi = %.0f' % xi)
+    a1.set_ylim(1e-14, 1)
+    a1.set_xlabel('lattice site n'); a1.set_ylabel('probability')
+    a1.set_title('1D Anderson model, eigenstate at E = %.2f' % w[idx])
+    a1.legend(fontsize=8, loc='lower left')
+    g = np.logspace(-2, 2, 400)
+    for d, c in ((1, RED), (2, ORANGE), (3, BLUE)):
+        a2.semilogx(g, d - 2 - np.log(1 + 1 / g), color=c, lw=2, label='d = %d' % d)
+    a2.axhline(0, color=INK, lw=0.6)
+    gc = 1 / (np.e - 1)
+    a2.plot([gc], [0], 'o', color=BLUE)
+    a2.text(gc * 1.3, 0.15, 'mobility edge g_c (3D)', color=BLUE, fontsize=8)
+    a2.set_ylim(-4, 1.5)
+    a2.set_xlabel('dimensionless conductance g')
+    a2.set_ylabel('beta(g) = dln g / dln L')
+    a2.set_title('scaling theory (schematic)')
+    a2.legend(fontsize=9, loc='lower right')
+    save('XA62-1-anderson-localization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
