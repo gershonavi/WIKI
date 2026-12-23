@@ -30897,6 +30897,37 @@ def xa14_absorption_refrigerator():
     f.tight_layout()
     save('XA14-1-absorption-refrigerator')
 
+@fig('XA15-1-absorption-spectroscopy')
+def xa15_absorption_spectroscopy():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    lam = np.linspace(400, 700, 600)
+    eps = 1.0e5 * np.exp(-((lam - 520) / 35) ** 2)
+    for c, col in [(2e-6, BLUE), (5e-6, GREEN), (1e-5, RED)]:
+        A = eps * c * 1.0
+        a1.plot(lam, 10 ** (-A) * 100, color=col, label='c = %g µmol/L' % (c * 1e6))
+    a1.set_xlabel('wavelength (nm)'); a1.set_ylabel('transmittance (%)')
+    a1.legend(fontsize=7.5); a1.set_title('Beer–Lambert: T = 10^(−εcℓ), ε = 10⁵ L mol⁻¹ cm⁻¹', fontsize=9.5)
+    R = 10973731.568160; mr = 1 / 1836.15267343
+    RH = R / (1 + mr)
+    lines = [(n, 1e9 / (RH * (1 / 4 - 1 / n ** 2))) for n in range(3, 9)]
+    a2.imshow(np.linspace(380, 680, 300)[None, :], extent=[380, 680, 0, 1], aspect='auto', cmap='nipy_spectral', alpha=0.35)
+    for n, l in lines:
+        a2.axvline(l, color=INK, lw=1.5)
+        if n <= 5:
+            a2.text(l - 3, 0.5, '%d→2\n%.2f nm' % (n, l), ha='right', fontsize=7)
+    a2.set_xlim(380, 680); a2.set_ylim(0, 1); a2.set_yticks([])
+    a2.set_xlabel('vacuum wavelength (nm)'); a2.set_title('Balmer lines of hydrogen (Bohr, reduced mass)', fontsize=9.5)
+    x = np.linspace(656.15, 656.6, 500)
+    w = 0.0468 / (2 * np.sqrt(2 * np.log(2)))
+    a3.plot(x, 1 - 0.8 * np.exp(-(x - 656.4696) ** 2 / (2 * w ** 2)), color=BLUE, label='H-α (656.470 nm)')
+    a3.plot(x, 1 - 0.2 * np.exp(-(x - 656.2910) ** 2 / (2 * (w / np.sqrt(2)) ** 2)), color=RED, label='D-α (656.291 nm)')
+    a3.annotate('', xy=(656.291, 0.55), xytext=(656.470, 0.55), arrowprops=dict(arrowstyle='<->', color=INK))
+    a3.text(656.30, 0.48, 'isotope shift 0.179 nm', fontsize=8)
+    a3.set_xlabel('vacuum wavelength (nm)'); a3.set_ylabel('relative transmitted intensity')
+    a3.legend(fontsize=7.5, loc='lower left'); a3.set_title('Doppler-broadened lines at 10 000 K', fontsize=9.5)
+    f.tight_layout()
+    save('XA15-1-absorption-spectroscopy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

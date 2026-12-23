@@ -533,3 +533,4 @@ import WikiPhysics.AbsoluteRotation
 import WikiPhysics.AcousticAbsorption
 import WikiPhysics.AbsorptionCrossSection
 import WikiPhysics.AbsorptionRefrigerator
+import WikiPhysics.AbsorptionSpectroscopy
