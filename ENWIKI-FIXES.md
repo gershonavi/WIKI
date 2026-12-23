@@ -1337,3 +1337,8 @@
 - "Accretion of stars": "Classical T Tauri stars evolve into weakly lined T Tauri stars. This happens after about 1 million years" and a few sentences later "The classical T Tauri stage lasts about 10 million years" — contradictory; observed disc lifetimes are a few Myr (half gone by ≈ 2–3 Myr), with ≈ 10 Myr as an upper end.
 - "Accretion of planets": "Some dynamics in the disk, such as dynamical friction, are necessary to allow orbiting gas to lose angular momentum" — gas loses angular momentum through turbulent/magnetic viscosity (e.g. MRI) and winds/jets; dynamical friction acts on massive bodies, not on the gas. The following sentence ("Occasionally, this can result in stellar surface fusion (see Bondi accretion)") does not follow.
 - Status: proposed, not yet edited.
+
+## 501. Acoustic dispersion
+- Lead: "the separation of component frequencies is measured by the rate of change in phase velocities as the radiated waves pass through a given medium" — dispersion is the dependence of phase velocity on frequency (dc/df), not a rate of change in time or along the path; wording is unclear.
+- "Broadband transmission method": the method is described without its formula; it is the substitution relation 1/c_s(f) = 1/c_w − Δφ(f)/(2πf d) (sign depending on convention), which explains why the water velocity and specimen thickness are needed. Suggested addition.
+- Status: proposed, not yet edited.

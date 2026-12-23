@@ -615,7 +615,7 @@
 - [x] Acceptor (semiconductors)
 - [x] Accordion effect
 - [x] Accretion (astrophysics)
-- [ ] Acoustic dispersion
+- [x] Acoustic dispersion
 - [x] Acoustic Doppler velocimetry
 - [ ] Acoustic holography
 - [ ] Acoustic microscopy
