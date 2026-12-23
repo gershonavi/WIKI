@@ -30756,6 +30756,39 @@ def xa09_abraham_lorentz():
     f.tight_layout()
     save('XA09-1-abraham-lorentz')
 
+@fig('XA10-1-abrikosov-vortex')
+def xa10_abrikosov_vortex():
+    from scipy.special import k0
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    r = np.linspace(0.02, 4, 400)
+    a1.semilogy(r, k0(r), color=BLUE, label='K₀(r/λ)  (London)')
+    a1.semilogy(r, np.sqrt(np.pi / (2 * r)) * np.exp(-r), color=RED, ls='--', label='√(πλ/2r)·exp(−r/λ)')
+    kap = 50
+    a1.axhline(np.log(kap), color=GREEN, ls=':', label='core cut-off ln κ  (κ = 50)')
+    a1.axvline(1 / kap, color=GREEN, lw=0.6)
+    a1.set_xlabel('r / λ'); a1.set_ylabel('B(r) in units of Φ₀ / (2πλ²)')
+    a1.set_ylim(1e-2, 20); a1.legend(fontsize=7.5)
+    a1.set_title('field of one vortex', fontsize=9.5)
+    a = 48.86
+    pts = [(i * a + (j % 2) * a / 2, j * a * np.sqrt(3) / 2) for i in range(-3, 4) for j in range(-3, 4)]
+    xs, ys = zip(*pts)
+    a2.plot(xs, ys, 'o', color=INK, ms=5)
+    a2.plot([0, a], [0, 0], color=RED, lw=2)
+    a2.text(a / 2, -9, 'a = 48.9 nm', color=RED, ha='center', fontsize=8)
+    a2.set_aspect('equal'); a2.set_xlim(-110, 110); a2.set_ylim(-110, 110)
+    a2.set_xlabel('x (nm)'); a2.set_ylabel('y (nm)')
+    a2.set_title('triangular vortex lattice at B = 1 T', fontsize=9.5)
+    a3.errorbar([0], [0.70], yerr=[0.05], fmt='o', color=BLUE, capsize=5, label='clean Nb, LE-μSR 2026')
+    a3.axhline(1 / np.sqrt(2), color=RED, ls='--', label='κ = 1/√2: type I | type II')
+    a3.fill_between([-1, 1], 0, 1 / np.sqrt(2), color=ORANGE, alpha=0.12)
+    a3.fill_between([-1, 1], 1 / np.sqrt(2), 1.2, color=GREEN, alpha=0.12)
+    a3.text(-0.9, 0.4, 'type I: no vortices', fontsize=8); a3.text(-0.9, 1.05, 'type II: Abrikosov vortices', fontsize=8)
+    a3.set_xlim(-1, 1); a3.set_ylim(0.3, 1.2); a3.set_xticks([])
+    a3.set_ylabel('Ginzburg–Landau parameter κ = λ/ξ'); a3.legend(fontsize=7.5, loc='lower right')
+    a3.set_title('niobium sits on the boundary', fontsize=9.5)
+    f.tight_layout()
+    save('XA10-1-abrikosov-vortex')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
