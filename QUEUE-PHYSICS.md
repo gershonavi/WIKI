@@ -671,7 +671,7 @@
 - [x] ANNNI model
 - [x] Annular fin
 - [x] Anode ray
-- [ ] Anomalous magnetic dipole moment
+- [x] Anomalous magnetic dipole moment
 - [ ] Anti-de Sitter space
 - [ ] Anti-gravity
 - [ ] Anti-symmetric operator

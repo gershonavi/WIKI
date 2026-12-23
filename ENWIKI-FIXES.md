@@ -1613,3 +1613,9 @@
 - The lead equates "anode ray" with Goldstein's canal rays; canal rays originate in the gas near the cathode, while anode rays in the narrow sense (Gehrcke and Reichenheim, 1907) are ions emitted from a salt-coated anode, as the last section describes. The distinction should be stated.
 - The article omits Thomson's parabola method and the discovery of the neon isotopes (Thomson and Aston, 1913), the main scientific result of positive-ray analysis.
 - Status: proposed, not yet edited.
+
+## 552. Anomalous magnetic dipole moment
+- Muon section: after the May 2025 lattice-based White Paper (a_mu = 0.00116592033(62)) and the final world average (0.001165920715(145)), the article still says only that the two are "compatible"; the difference (38.5 +- 63.7) x 10^-11, about 0.6 sigma, and the 5.8 sigma distance from the 2020 White Paper value 0.00116591810(43) should be stated so readers see what changed.
+- Tau section: "best measured bound for a_tau = 0.0009 (+0.0032 -0.0031)" - this interval contains both the SM value and the Dirac value a = 0, so it does not yet test the anomaly; worth stating.
+- The article never explains how a is measured (Penning-trap frequency ratio nu_a/nu_c for the electron; omega_a = a eB/m at the magic gamma = sqrt(1 + 1/a) = 29.3 for the muon).
+- Status: proposed, not yet edited.
