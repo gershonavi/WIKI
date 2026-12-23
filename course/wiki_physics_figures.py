@@ -32258,6 +32258,34 @@ def xa53_stress_measures():
     fig.tight_layout()
     save('XA53-1-stress-measures')
 
+@fig('XA54-1-algap')
+def xa54_algap():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    x = np.linspace(0, 1, 101)
+    EX = 2.26 + (2.45 - 2.26) * x
+    EG = 2.78 + (3.63 - 2.78) * x
+    a1.plot(x, EG, color=RED, lw=2, label='direct gap at Gamma')
+    a1.plot(x, EX, color=BLUE, lw=2, label='indirect gap at X (lowest)')
+    a1.fill_between(x, EX, EG, color=INK, alpha=0.06)
+    a1.set_xlabel('aluminium fraction  x  in  Al(x)Ga(1-x)P')
+    a1.set_ylabel('band gap at 300 K (eV)')
+    a1.set_title('AlGaP stays indirect for every composition')
+    a1.legend(frameon=False, loc='upper left')
+    ax2 = a1.twinx()
+    ax2.set_ylim(1239.84 / np.array(a1.get_ylim()))
+    ax2.set_ylabel('photon wavelength (nm)')
+    a = 5.4505 + (5.4635 - 5.4505) * x
+    a2.plot(x, a, color=GREEN, lw=2, label="Vegard's law")
+    a2.axhline(5.431020511, color=ORANGE, ls='--', lw=1.5, label='silicon (CODATA)')
+    a2.set_xlabel('aluminium fraction  x')
+    a2.set_ylabel('lattice constant (angstrom)')
+    a2.set_title('lattice constant: nearly matched to GaP and Si')
+    a2.legend(frameon=False, loc='center right')
+    a2.set_ylim(5.425, 5.47)
+    fig.tight_layout()
+    save('XA54-1-algap')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -572,3 +572,4 @@ import WikiPhysics.AlphaProcess
 import WikiPhysics.AlpherBetheGamow
 import WikiPhysics.Altermagnetism
 import WikiPhysics.StressMeasures
+import WikiPhysics.AlGaP
