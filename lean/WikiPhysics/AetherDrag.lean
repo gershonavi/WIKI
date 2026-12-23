@@ -38,9 +38,12 @@ theorem no_drag_excluded : ¬ fizeauWater.mem 0 := by
   norm_num at h'
 
 /-- Exact relativistic velocity addition reorganised: the Fresnel term appears exactly. -/
-theorem velocity_addition (c n v : ℝ) (hc : c ≠ 0) (hn : n ≠ 0) (hd : 1 + v / (n * c) ≠ 0) :
-    (c / n + v) / (1 + v / (n * c)) = c / n + v * (1 - 1 / n ^ 2) / (1 + v / (n * c)) := by
-  rw [eq_div_iff hd] at *
+theorem velocity_addition (c n v D : ℝ) (hc : c ≠ 0) (hn : n ≠ 0) (hd : D ≠ 0)
+    (hD : D = 1 + v / (n * c)) :
+    (c / n + v) / D = c / n + v * (1 - 1 / n ^ 2) / D := by
+  rw [eq_comm, add_div' _ _ _ hd]
+  congr 1
+  rw [hD]
   field_simp
   ring
 
