@@ -566,3 +566,4 @@ import WikiPhysics.AirSeparation
 import WikiPhysics.AircraftFlightMechanics
 import WikiPhysics.AircraftGrossWeight
 import WikiPhysics.Airflow
+import WikiPhysics.AlfvenWave

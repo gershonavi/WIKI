@@ -32058,6 +32058,40 @@ def xa47_airflow():
     fig.tight_layout()
     save('XA47-1-airflow')
 
+@fig('XA48-1-alfven-wave')
+def xa48_alfven_wave():
+    import numpy as np
+    fig = plt.figure(figsize=(11, 4.4))
+    a1 = fig.add_subplot(1, 2, 1, projection='polar')
+    th = np.linspace(0, 2 * np.pi, 721)
+    vA, cs = 1.0, 0.5
+    s = vA ** 2 + cs ** 2
+    disc = np.sqrt(s ** 2 - 4 * vA ** 2 * cs ** 2 * np.cos(th) ** 2)
+    vf = np.sqrt((s + disc) / 2)
+    vs = np.sqrt((s - disc) / 2)
+    va = np.abs(vA * np.cos(th))
+    a1.plot(th, vf, color=BLUE, lw=2, label='fast magnetosonic')
+    a1.plot(th, va, color=RED, lw=2, label='shear Alfven  v_A |cos theta|')
+    a1.plot(th, vs, color=GREEN, lw=2, label='slow magnetosonic')
+    a1.set_theta_zero_location('N')
+    a1.set_rticks([0.5, 1.0])
+    a1.set_title('phase speed vs angle to B (c_s = 0.5 v_A)', fontsize=10)
+    a1.legend(frameon=False, fontsize=8, loc='lower left', bbox_to_anchor=(-0.25, -0.18))
+    a2 = fig.add_subplot(1, 2, 2)
+    names = ['mercury, 1 T\n(Lundquist)', 'interstellar\nmedium', 'solar wind\n1 AU', 'solar\ncorona', 'Earth magneto-\nsphere', 'tokamak\n5 T']
+    v = [7.67, 1.09e4, 4.88e4, 6.90e5, 2.18e6, 7.71e6]
+    a2.barh(range(len(v)), v, color=[INK, GREEN, ORANGE, RED, BLUE, BLUE])
+    a2.set_xscale('log')
+    a2.set_yticks(range(len(v)))
+    a2.set_yticklabels(names, fontsize=8)
+    for i, x in enumerate(v):
+        a2.text(x * 1.3, i, '%.3g m/s' % x, va='center', fontsize=8)
+    a2.set_xlim(1, 1e9)
+    a2.set_xlabel('Alfven speed  v_A = B / sqrt(mu_0 rho)  (m/s)')
+    a2.set_title('Alfven speed in different plasmas')
+    fig.tight_layout()
+    save('XA48-1-alfven-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
