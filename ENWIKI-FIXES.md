@@ -1552,3 +1552,8 @@
 - Lead: "In physics, Green's theorem is mostly used to solve two-dimensional flow integrals" - the theorem of the 1828 Essay is the three-dimensional identity (Green's second identity, surface vs volume integrals); the planar "Green's theorem" is a different (later-named) result. The lead conflates the two.
 - Overview: the list of those who rediscovered the results ends with "Thomson J." - should be William Thomson (Lord Kelvin), who also had the Essay reprinted in Crelle's Journal (1850-1854); this is not mentioned.
 - Status: proposed, not yet edited.
+
+## 541. An Exceptionally Simple Theory of Everything
+- Lead/History: Distler and Garibaldi, "There is no 'Theory of Everything' inside E8", is dated "July 2009"; the paper appeared in Communications in Mathematical Physics 298 (2010) 419-436 (arXiv July 2009). The year of publication should be 2010.
+- Overview: "Since there is a different elementary particle for each dimension of the Lie group" - this holds for the adjoint (gauge bosons) only; fermions sit in other representations (e.g. 5-bar + 10 of SU(5)), so the sentence as written is wrong for GUTs.
+- Status: proposed, not yet edited.
