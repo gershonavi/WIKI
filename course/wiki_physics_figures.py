@@ -30491,6 +30491,35 @@ def xb01_adv():
     save('XB01-1-adv')
 
 
+@fig('XA01-1-topological-gravity')
+def xa01_topological_gravity():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    D = np.arange(3, 12)
+    riem = D ** 2 * (D ** 2 - 1) / 12; ric = D * (D + 1) / 2
+    a1.bar(D - 0.2, riem, width=0.4, color=BLUE, label='Riemann components')
+    a1.bar(D + 0.2, ric, width=0.4, color=ORANGE, label='Ricci components')
+    a1.set_yscale('log'); a1.set_xlabel('spacetime dimension D'); a1.set_ylabel('independent components')
+    ax = a1.twinx(); ax.plot(D, D * (D - 3) / 2, 'o-', color=RED); ax.set_ylabel('graviton polarisations D(D−3)/2', color=RED)
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('D = 3: Riemann = Ricci, no gravitons', fontsize=9.5)
+    for k, (dl, c) in enumerate([(0.0, INK), (np.pi / 3, BLUE), (np.pi, RED)]):
+        th = np.linspace(dl / 2, 2 * np.pi - dl / 2, 200) + np.pi / 2
+        cx = k * 2.4
+        a2.plot(cx + np.cos(th), np.sin(th), color=c)
+        if dl > 0:
+            for t in (th[0], th[-1]):
+                a2.plot([cx, cx + np.cos(t)], [0, np.sin(t)], color=c, lw=0.8)
+        a2.text(cx, -1.4, 'δ = %s' % ['0', 'π/3', 'π'][k], ha='center', fontsize=8, color=c)
+    a2.set_aspect('equal'); a2.axis('off'); a2.set_title('point mass: wedge δ = 8πGm removed', fontsize=9.5)
+    M = np.linspace(0.01, 4, 200)
+    S_bh = 2 * np.pi * np.sqrt(8 * M) / 4
+    S_cardy = 4 * np.pi * np.sqrt((3 / 2) * (M / 2) / 6)
+    a3.plot(M, S_bh, color=INK, lw=3, alpha=0.4, label='Bekenstein–Hawking 2πr₊/4G')
+    a3.plot(M, S_cardy, color=RED, ls='--', label='Cardy, c = 3ℓ/2G')
+    a3.set_xlabel('BTZ mass M (units ℓ = G = 1)'); a3.set_ylabel('entropy S')
+    a3.legend(fontsize=7.5); a3.set_title('BTZ black hole entropy, J = 0', fontsize=9.5)
+    f.tight_layout()
+    save('XA01-1-topological-gravity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
