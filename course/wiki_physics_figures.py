@@ -30641,6 +30641,42 @@ def xa05_si_2019():
     f.tight_layout()
     save('XA05-1-si-2019')
 
+@fig('XA06-1-six-d-2-0')
+def xa06_six_d_2_0():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    N = np.arange(2, 21)
+    cA = 4 * N ** 3 - 3 * N - 1
+    a1.loglog(N, cA, 'o', color=BLUE, ms=4, label='A(N-1):  4N³ − 3N − 1')
+    a1.loglog(N, 4.0 * N ** 3, '-', color=INK, lw=0.8, label='leading term 4N³')
+    ND = np.arange(4, 21)
+    a1.loglog(2 * ND, 16 * ND ** 3 - 24 * ND ** 2 + 9 * ND, 's', color=GREEN, ms=4, label='D(N), plotted at 2N')
+    for nm, x, c in [('E6', 12, 3750), ('E7', 18, 9583), ('E8', 30, 29768)]:
+        a1.loglog([x], [c], '^', color=ORANGE, ms=7)
+        a1.text(x * 1.06, c * 0.8, nm, fontsize=8, color=ORANGE)
+    a1.axhline(21.45, color=RED, ls='--', label='bootstrap bound c > 21.45')
+    a1.axhline(1, color=RED, ls=':', label='free tensor multiplet c = 1')
+    a1.set_xlabel('N  (E types at Coxeter number h)'); a1.set_ylabel('anomaly coefficient c')
+    a1.legend(fontsize=7, loc='upper left'); a1.set_title('c = 4·dim(g)·h + rank', fontsize=9.5)
+    a2.semilogx(N, cA / (4.0 * N ** 3), 'o-', color=BLUE, ms=4)
+    a2.axhline(1, color=INK, lw=0.8)
+    a2.set_xlabel('N'); a2.set_ylabel('c / 4N³')
+    a2.set_title('N³ growth of degrees of freedom', fontsize=9.5)
+    a2.text(6, 0.86, 'N = 2: 25/32 = 0.78\nN = 10: 3969/4000 = 0.992', fontsize=8)
+    from matplotlib.ticker import ScalarFormatter, NullFormatter
+    for ax in (a1, a2):
+        ax.xaxis.set_major_formatter(ScalarFormatter()); ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_xticks([2, 5, 10, 20, 30] if ax is a1 else [2, 5, 10, 20])
+    a3.bar([0], [5], color=BLUE, width=0.6, label='5 scalars (vector of SO(5))')
+    a3.bar([0], [3], bottom=[5], color=GREEN, width=0.6, label='self-dual 2-form: 6/2 = 3')
+    a3.bar([1], [8], color=ORANGE, width=0.6, label='2 symplectic-Majorana–Weyl fermions')
+    a3.set_xticks([0, 1]); a3.set_xticklabels(['bosons', 'fermions'], fontsize=9)
+    a3.set_ylabel('on-shell states'); a3.set_ylim(0, 12); a3.set_xlim(-0.7, 1.7)
+    a3.text(0, 8.2, '8', ha='center'); a3.text(1, 8.2, '8', ha='center')
+    a3.legend(fontsize=7, loc='upper center')
+    a3.set_title('free tensor multiplet: 8 + 8', fontsize=9.5)
+    f.tight_layout()
+    save('XA06-1-six-d-2-0')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
