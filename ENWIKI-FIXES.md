@@ -1607,3 +1607,9 @@
 - Efficiency formula is garbled: the factor 2r1/(beta (r2^2 - r1^2)) belongs outside, and the denominator is I0(beta r1) K1(beta r2) + K0(beta r1) I1(beta r2). Correct: eta = [2 r1 / (beta (r2^2 - r1^2))] [K1(beta r1) I1(beta r2) - I1(beta r1) K1(beta r2)] / [I0(beta r1) K1(beta r2) + K0(beta r1) I1(beta r2)]. As printed, "r2^2 - r1^2 K0(...) I1(...) + I0(...) K1(...)" is dimensionally inconsistent.
 - Heat loss: the sentence says "the maximum possible heat loss ... occurs when the fin is isothermal" and then gives the formula for the actual fin's Q with C1, C2 that are never defined (C1 = K1(beta r2)/D, C2 = I1(beta r2)/D with the D above; adiabatic tip). Q_max = 2 h pi (r2^2 - r1^2)(Tb - Te) is not given.
 - Status: proposed, not yet edited.
+
+## 551. Anode ray
+- "This light-producing process, called fluorescence, causes a glow" - the glow behind the cathode is emission after collisional excitation by the fast ions (as the article itself describes); fluorescence is emission after excitation by absorbed light. The label is wrong.
+- The lead equates "anode ray" with Goldstein's canal rays; canal rays originate in the gas near the cathode, while anode rays in the narrow sense (Gehrcke and Reichenheim, 1907) are ions emitted from a salt-coated anode, as the last section describes. The distinction should be stated.
+- The article omits Thomson's parabola method and the discovery of the neon isotopes (Thomson and Aston, 1913), the main scientific result of positive-ray analysis.
+- Status: proposed, not yet edited.

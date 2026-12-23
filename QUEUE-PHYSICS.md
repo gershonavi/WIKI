@@ -670,7 +670,7 @@
 - [x] Angular velocity tensor
 - [x] ANNNI model
 - [x] Annular fin
-- [ ] Anode ray
+- [x] Anode ray
 - [ ] Anomalous magnetic dipole moment
 - [ ] Anti-de Sitter space
 - [ ] Anti-gravity
