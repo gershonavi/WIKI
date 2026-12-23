@@ -180,7 +180,15 @@ K_{ij} = -\frac{1}{2N}\left(\partial_t\gamma_{ij} - D_iN_j - D_jN_i\right).
 
 
 ```math
-\mathcal H = 0 \quad\text{ו-}\quad \mathcal P^i = 0 ,
+\mathcal H = 0 ,
+```
+
+
+
+
+
+```math
+\mathcal P^i = 0 ,
 ```
 
  ואת פונקציית ההשהיה ווקטור ההזזה עצמם אפשר לבחור בחופשיות, מה שמשקף את העובדה שאפשר לבחור את מערכת הקואורדינטות בחופשיות גם במרחב וגם בזמן.
