@@ -659,7 +659,7 @@
 - [x] Ambient pressure
 - [x] Amplified spontaneous emission
 - [x] Amplituhedron
-- [ ] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
+- [x] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
 - [ ] An Exceptionally Simple Theory of Everything
 - [ ] Anderson impurity model
 - [ ] Anderson localization

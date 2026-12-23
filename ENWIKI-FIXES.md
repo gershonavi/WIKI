@@ -1547,3 +1547,8 @@
 - Description: "The evolution of the various possibilities is called a 'tree'." "Tree" refers to tree-level (loop-free) Feynman diagrams, not to the set of possible outcomes.
 - "The scattering amplitude can thus be thought of as the volume of a certain polytope, the positive Grassmannian" - the amplitude is the canonical form of the amplituhedron (the volume of a dual polytope only in special cases), and the positive Grassmannian is not a polytope.
 - Status: proposed, not yet edited.
+
+## 540. An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
+- Lead: "In physics, Green's theorem is mostly used to solve two-dimensional flow integrals" - the theorem of the 1828 Essay is the three-dimensional identity (Green's second identity, surface vs volume integrals); the planar "Green's theorem" is a different (later-named) result. The lead conflates the two.
+- Overview: the list of those who rediscovered the results ends with "Thomson J." - should be William Thomson (Lord Kelvin), who also had the Essay reprinted in Crelle's Journal (1850-1854); this is not mentioned.
+- Status: proposed, not yet edited.
