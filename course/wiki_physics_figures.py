@@ -32314,6 +32314,40 @@ def xa55_ambient_noise():
     fig.tight_layout()
     save('XA55-1-ambient-noise')
 
+@fig('XA56-1-ambient-pressure')
+def xa56_ambient_pressure():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    h = np.linspace(0, 11000, 300)
+    H = 8.314462618 * 288.15 / (0.0289644 * 9.80665)
+    p_iso = 101.325 * np.exp(-h / H)
+    p_isa = 101.325 * (1 - 0.0065 * h / 288.15) ** 5.25588
+    a1.plot(p_isa, h / 1000, color=BLUE, lw=2, label='standard atmosphere (lapse 6.5 K/km)')
+    a1.plot(p_iso, h / 1000, color=INK, ls=':', lw=1.5, label='isothermal, H = 8.43 km')
+    for hh, pp, lab in [(8.849, 33.7, 'Everest summit (measured 33.7 kPa)'), (2.438, 75.3, 'airliner cabin (8000 ft)')]:
+        a1.plot([pp], [hh], 'o', color=RED)
+        a1.text(pp + 2, hh + 0.2, lab, fontsize=8, color=RED)
+    a1.set_xlabel('ambient pressure (kPa)')
+    a1.set_ylabel('altitude (km)')
+    a1.set_title('pressure falls with altitude')
+    a1.legend(frameon=False, fontsize=8, loc='upper right')
+    d = np.linspace(0, 110, 300)
+    p = 1.01325 + 1025 * 9.80665 * d / 1e5
+    a2.plot(d, p, color=BLUE, lw=2, label='ambient pressure (bar)')
+    a2.plot(d, 0.21 * p, color=GREEN, lw=2, label='oxygen partial pressure breathing air (bar)')
+    a2.axhline(1.6, color=RED, ls='--', lw=1)
+    a2.text(2, 1.8, 'O2 limit 1.6 bar', color=RED, fontsize=8)
+    a2.axvline(66, color=RED, ls=':', lw=1)
+    a2.text(67, 3.4, 'air limit\n~66 m', color=RED, fontsize=8)
+    a2.axvline(40, color=ORANGE, ls=':', lw=1)
+    a2.text(41, 2.6, 'recreational\nlimit 40 m', color=ORANGE, fontsize=8)
+    a2.set_xlabel('depth in seawater (m)')
+    a2.set_ylabel('pressure (bar)')
+    a2.set_title('pressure rises about 1 bar per 10 m of water')
+    a2.legend(frameon=False, fontsize=8, loc='upper left')
+    fig.tight_layout()
+    save('XA56-1-ambient-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
