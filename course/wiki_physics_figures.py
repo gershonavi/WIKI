@@ -30520,6 +30520,38 @@ def xa01_topological_gravity():
     f.tight_layout()
     save('XA01-1-topological-gravity')
 
+@fig('XA02-1-large-n')
+def xa02_large_n():
+    from scipy import integrate
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    lam = 1.0
+    Ns = np.array([1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 128])
+    vals = []
+    for N in Ns:
+        r0 = np.sqrt(N)
+        g = lambda r, N=N: (N - 1) * np.log(r) - r * r / 2 - lam * r ** 4 / (8 * N)
+        w = lambda r, N=N: np.exp(g(r) - g(r0)) if r > 0 else 0.0
+        top = 4 * r0 + 20
+        num = integrate.quad(lambda r: w(r) * r * r / N, 0, top, limit=400, points=[r0])[0]
+        den = integrate.quad(w, 0, top, limit=400, points=[r0])[0]
+        vals.append(num / den)
+    vals = np.array(vals); lim = np.sqrt(1 + 2 * lam) - 1
+    a1.semilogx(Ns, vals, 'o-', color=BLUE, label='exact (numerical integral)')
+    a1.axhline(lim, color=RED, ls='--', label='N → ∞ saddle: √3 − 1')
+    a1.set_xlabel('N'); a1.set_ylabel('⟨φ·φ⟩ / N'); a1.legend(fontsize=7.5)
+    a1.set_title('zero-dimensional O(N) model, λ = 1', fontsize=9.5)
+    a2.semilogx(Ns, (lim - vals) * Ns, 's-', color=GREEN)
+    a2.set_xlabel('N'); a2.set_ylabel('N × (limit − exact)')
+    a2.set_title('the error falls like 1/N', fontsize=9.5)
+    Nc = np.arange(1, 7)
+    G = (1 / 137.036) ** 2 * 134.9768 ** 3 * Nc ** 2 / (576 * np.pi ** 3 * 92.1 ** 2) * 1e6
+    a3.plot(Nc, G, 'o-', color=INK, label='anomaly prediction ∝ N_c²')
+    a3.axhspan(7.802 - 0.117, 7.802 + 0.117, color=ORANGE, alpha=0.4, label='PrimEx-II: 7.802 ± 0.117 eV')
+    a3.set_yscale('log'); a3.set_xlabel('number of colours N_c'); a3.set_ylabel('Γ(π⁰ → γγ) (eV)')
+    a3.legend(fontsize=7.5); a3.set_title('counting colours with the neutral pion', fontsize=9.5)
+    f.tight_layout()
+    save('XA02-1-large-n')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
