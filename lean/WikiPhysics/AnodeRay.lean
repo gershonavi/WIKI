@@ -26,7 +26,7 @@ noncomputable def meanMass : ℝ := 0.9048 * 19.9924402 + 0.0027 * 20.9938467 + 
 theorem abundances_sum : (0.9048 : ℝ) + 0.0027 + 0.0925 = 1 := by norm_num
 
 theorem within_error_bar : neonWeight.mem meanMass := by
-  unfold meanMass; constructor <;> norm_num [neonWeight]
+  unfold meanMass neonWeight; constructor <;> norm_num
 
 theorem whole_number_excluded : ¬ neonWeight.mem 20 := by
   rintro ⟨h, _⟩
@@ -37,7 +37,7 @@ theorem whole_number_excluded : ¬ neonWeight.mem 20 := by
 theorem parabola (q m E B L D v : ℝ) (hq : q ≠ 0) (hm : m ≠ 0) (hE : E ≠ 0) (hL : L ≠ 0)
     (hD : D ≠ 0) (hv : v ≠ 0) :
     (q * B * L * D / (m * v))^2 / (q * E * L * D / (m * v^2)) = (q / m) * (B^2 * L * D / E) := by
-  field_simp; ring
+  field_simp
 
 /-- A proton accelerated through 5 kV: v² = 2eV/m_p ∈ [9.57, 9.59] × 10¹¹ m²/s² (v ≈ 9.8 × 10⁵ m/s). -/
 theorem proton_speed_sq :
