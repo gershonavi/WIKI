@@ -1481,3 +1481,10 @@
 ## 527. Aircraft gross weight
 - No factual errors found. Suggested additions: the physical reason for a maximum zero-fuel weight (fuel in the wings relieves wing-root bending, payload in the fuselage increases it) and the Breguet range equation, which explains why gross weight falling during flight matters.
 - Status: proposed, not yet edited.
+
+## 528. Airflow
+- "Streamlines ... only exist in steady flows": streamlines are defined at every instant in any flow; in steady flow they coincide with pathlines and streaklines.
+- "In a turbulent flow ... curved, spiraling, and often intersecting streamlines": instantaneous streamlines cannot intersect except at stagnation/singular points, since the velocity has a single direction at each point.
+- Reynolds number: "[[Fictitious force|inertial forces]]" links inertial forces in the Reynolds number to fictitious forces, which is unrelated; Re is the ratio of inertial (rho v^2 / L) to viscous (mu v / L^2) forces.
+- Stack effect: "air will rise when its temperature increases (as the volume increases and pressure decreases)": warm air rises because its density is lower at (nearly) the same pressure, not because its pressure decreases.
+- Status: proposed, not yet edited.

@@ -647,7 +647,7 @@
 - [x] Air separation
 - [x] Aircraft flight mechanics
 - [x] Aircraft gross weight
-- [ ] Airflow
+- [x] Airflow
 - [ ] Alfvén wave
 - [ ] Algebraic quantum field theory
 - [ ] Alpha process
