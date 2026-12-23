@@ -30846,6 +30846,33 @@ def xa12_acoustic_absorption():
     f.tight_layout()
     save('XA12-1-acoustic-absorption')
 
+@fig('XA13-1-absorption-cross-section')
+def xa13_absorption_cross_section():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    Sig = 5.827
+    x = np.linspace(0, 5, 300)
+    a1.plot(x, np.exp(-Sig * x / 10), color=BLUE)
+    a1.axvline(10 / Sig, color=RED, ls='--'); a1.text(10 / Sig + 0.08, 0.7, 'mean free path\n1/Σ = 1.72 mm', fontsize=8, color=RED)
+    a1.plot([0.1], [np.exp(-Sig * 0.01)], 'o', color=GREEN); a1.text(1.9, 0.93, '0.1 mm foil: 94.3 % passes', fontsize=8, color=GREEN)
+    a1.set_xlabel('gold thickness (mm)'); a1.set_ylabel('fraction of thermal neutrons transmitted')
+    a1.set_title('N(x) = N₀ exp(−nσx) in gold', fontsize=9.5)
+    names = ['Au nucleus,\ngeometric', 'Au capture\n(thermal)', 'B-10 (n,α)', 'Xe-135\ncapture', 'O₃ at 254 nm\n(photons)']
+    vals = [1.53, 98.65, 3840, 2.65e6, 1.1e7]
+    cols = [INK, BLUE, GREEN, RED, ORANGE]
+    a2.bar(range(5), vals, color=cols); a2.set_yscale('log')
+    a2.set_xticks(range(5)); a2.set_xticklabels(names, fontsize=7)
+    for i, v in enumerate(vals):
+        a2.text(i, v * 1.4, ('%.3g b' % v), ha='center', fontsize=7)
+    a2.set_ylabel('cross section (barn = 10⁻²⁴ cm²)'); a2.set_ylim(0.5, 3e8)
+    a2.set_title('cross sections are not sizes', fontsize=9.5)
+    E = np.logspace(-3, 0, 200)
+    a3.loglog(E, 98.65 * np.sqrt(0.0253 / E), color=BLUE)
+    a3.plot([0.0253], [98.65], 'o', color=RED); a3.text(0.03, 120, '98.65 b at 0.0253 eV\n(2200 m/s)', fontsize=8)
+    a3.set_xlabel('neutron energy (eV)'); a3.set_ylabel('Au capture cross section (b)')
+    a3.set_title('the 1/v law below the 4.9 eV resonance', fontsize=9.5)
+    f.tight_layout()
+    save('XA13-1-absorption-cross-section')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

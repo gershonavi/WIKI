@@ -531,3 +531,4 @@ import WikiPhysics.AbrahamLorentzForce
 import WikiPhysics.AbrikosovVortex
 import WikiPhysics.AbsoluteRotation
 import WikiPhysics.AcousticAbsorption
+import WikiPhysics.AbsorptionCrossSection
