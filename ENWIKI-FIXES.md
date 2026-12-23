@@ -1599,6 +1599,6 @@
 - Status: proposed, not yet edited.
 
 ## 549. ANNNI model
-- "The model has given its name in 1980 by Michael E. Fisher and Walter Selke" - grammar ("was given its name"); and the name ANNNI appears already in Fisher and Selke, Phys. Rev. Lett. 44, 1502 (1980), consistent, but the analysis was first by low-temperature series (multiphase point) together with Monte Carlo by Selke and Fisher (1979, Phys. Rev. B 20, 257); the order "first by Monte Carlo, then by series" is reversed relative to the multiphase-point paper.
-- The article gives no results at all: the T = 0 degeneracy at kappa = -J2/J1 = 1/2 (multiphase point), the mean-field Lifshitz point kappa = 1/4 and modulation cos q = 1/(4 kappa) are missing.
+- Grammar: "The model has given its name in 1980" should be "The model was given its name in 1980".
+- The article gives no results at all: the T = 0 degeneracy at kappa = -J2/J1 = 1/2 (multiphase point, residual entropy ln of the golden ratio per spin in the axial chain), the mean-field Lifshitz point kappa = 1/4 and the modulation cos q = 1/(4 kappa) are missing.
 - Status: proposed, not yet edited.
