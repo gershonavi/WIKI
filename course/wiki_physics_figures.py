@@ -31841,6 +31841,48 @@ def xa41_aether_drag():
     fig.tight_layout()
     save('XA41-1-aether-drag')
 
+@fig('XA42-1-affleck-dine')
+def xa42_affleck_dine():
+    import numpy as np
+    from scipy.integrate import solve_ivp
+
+    def run(th0, eps=0.05, t0=0.01, t1=60):
+        def rhs(t, y):
+            p = y[0] + 1j * y[1]
+            dp = y[2] + 1j * y[3]
+            dd = -3 / (2 * t) * dp - p - eps * np.conj(p) ** 3
+            return [dp.real, dp.imag, dd.real, dd.imag]
+        s = solve_ivp(rhs, [t0, t1], [np.cos(th0), np.sin(th0), 0, 0], rtol=1e-9, atol=1e-12,
+                      dense_output=True, max_step=0.05)
+        t = np.linspace(t0, t1, 4000)
+        Y = s.sol(t)
+        p = Y[0] + 1j * Y[1]
+        dp = Y[2] + 1j * Y[3]
+        return t, np.imag(np.conj(p) * dp) * t ** 1.5, p
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    t, N, p = run(np.pi / 8)
+    a1.plot(t, N, color=BLUE, lw=2, label='comoving baryon number  a^3 n_B')
+    a1.axvline(1.0, color=RED, ls=':', lw=1)
+    a1.text(1.2, 0.001, 'H ~ m: field starts to oscillate', color=RED, fontsize=9)
+    a1.set_xscale('log')
+    a1.set_xlabel('time  m t')
+    a1.set_ylabel('a^3 n_B  (arbitrary units)')
+    a1.set_title('Affleck-Dine condensate, initial phase pi/8')
+    a1.legend(frameon=False, loc='upper left')
+    th = np.linspace(0, np.pi / 2, 13)
+    fin = [run(x, t1=30)[1][-1] for x in th]
+    a2.plot(th / np.pi * 180, fin, 'o', color=RED, label='numerical')
+    tt = np.linspace(0, np.pi / 2, 200)
+    a2.plot(tt / np.pi * 180, max(fin) * np.sin(4 * tt), color=BLUE, lw=2, label='proportional to sin(4 theta_0)')
+    a2.axhline(0, color=INK, lw=0.6)
+    a2.set_xlabel('initial phase of the condensate  theta_0 (degrees)')
+    a2.set_ylabel('final a^3 n_B')
+    a2.set_title('the CP phase sets the sign of the asymmetry')
+    a2.legend(frameon=False)
+    fig.tight_layout()
+    save('XA42-1-affleck-dine')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

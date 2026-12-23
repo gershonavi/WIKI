@@ -560,3 +560,4 @@ import WikiPhysics.AdversePressureGradient
 import WikiPhysics.AerodynamicForce
 import WikiPhysics.PanelMethod
 import WikiPhysics.AetherDrag
+import WikiPhysics.AffleckDine
