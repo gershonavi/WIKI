@@ -31704,6 +31704,47 @@ def xa38_adverse_pressure_gradient():
     fig.tight_layout()
     save('XA38-1-adverse-pressure-gradient')
 
+@fig('XA39-1-aerodynamic-force')
+def xa39_aerodynamic_force():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    t = np.linspace(0, 1, 200)
+    yt = 0.6 * (0.2969 * np.sqrt(t) - 0.126 * t - 0.3516 * t ** 2 + 0.2843 * t ** 3 - 0.1015 * t ** 4)
+    al = np.radians(-8)
+    for sgn in (1, -1):
+        xx, yy = t, sgn * yt
+        a1.plot(xx * np.cos(al) - yy * np.sin(al), xx * np.sin(al) + yy * np.cos(al), color=INK, lw=1.5)
+    cp = (0.25 * np.cos(al), 0.25 * np.sin(al))
+    a1.annotate('', xy=(cp[0], cp[1] + 0.55), xytext=cp, arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a1.text(cp[0] - 0.2, cp[1] + 0.58, 'lift L', color=BLUE)
+    a1.annotate('', xy=(cp[0] + 0.12, cp[1]), xytext=cp, arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.text(cp[0] + 0.14, cp[1] - 0.06, 'drag D', color=RED)
+    a1.annotate('', xy=(cp[0] + 0.12, cp[1] + 0.55), xytext=cp, arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a1.text(cp[0] + 0.15, cp[1] + 0.45, 'resultant R', color=GREEN)
+    a1.annotate('', xy=(-0.05, -0.1), xytext=(-0.45, -0.1), arrowprops=dict(arrowstyle='->', color=INK, lw=1))
+    a1.text(-0.5, -0.17, 'relative wind V', fontsize=9)
+    a1.set_xlim(-0.6, 1.2)
+    a1.set_ylim(-0.4, 0.8)
+    a1.set_aspect('equal')
+    a1.axis('off')
+    a1.set_title('resolving the aerodynamic force')
+    CD0, k = 0.027, 1 / (np.pi * 0.8 * 7.5)
+    CL = np.linspace(0, 1.4, 300)
+    CD = CD0 + k * CL ** 2
+    a2.plot(CL, CL / CD, color=BLUE, lw=2, label='L/D, parabolic polar')
+    cls = np.sqrt(CD0 / k)
+    a2.plot([cls], [cls / (2 * CD0)], 'o', color=RED)
+    a2.text(cls + 0.03, cls / (2 * CD0) + 0.3, 'max L/D = %.1f at C_L = %.2f' % (cls / (2 * CD0), cls), color=RED, fontsize=9)
+    a2.axvline(0.341, color=GREEN, ls='--', lw=1)
+    a2.text(0.36, 2, 'Cessna 172 cruise\nC_L = 0.34', color=GREEN, fontsize=9)
+    a2.set_xlabel('lift coefficient  C_L')
+    a2.set_ylabel('lift-to-drag ratio  L/D')
+    a2.set_title('C_D = 0.027 + C_L^2 / (pi e AR),  e = 0.8, AR = 7.5')
+    a2.set_ylim(0, 15)
+    a2.legend(frameon=False, loc='lower right')
+    fig.tight_layout()
+    save('XA39-1-aerodynamic-force')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

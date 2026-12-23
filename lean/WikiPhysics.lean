@@ -557,3 +557,4 @@ import WikiPhysics.AdSBlackHole
 import WikiPhysics.AdSQCD
 import WikiPhysics.Advection
 import WikiPhysics.AdversePressureGradient
+import WikiPhysics.AerodynamicForce
