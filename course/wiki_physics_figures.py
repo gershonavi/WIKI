@@ -31813,6 +31813,34 @@ def xa40_panel_method():
     fig.tight_layout()
     save('XA40-1-panel-method')
 
+@fig('XA41-1-aether-drag')
+def xa41_aether_drag():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    n = np.linspace(1.0, 1.8, 200)
+    a1.plot(n, 1 - 1 / n ** 2, color=BLUE, lw=2, label='Fresnel / relativity:  1 - 1/n^2')
+    a1.axhline(1, color=RED, ls='--', lw=1.5, label='Stokes complete drag:  1')
+    a1.axhline(0, color=ORANGE, ls='--', lw=1.5, label='stationary aether, no drag:  0')
+    a1.errorbar([1.333], [0.434], yerr=[0.02], fmt='o', color=INK, capsize=4,
+                label='water, Michelson-Morley 1886:  0.434 +- 0.02')
+    a1.set_xlabel('refractive index  n')
+    a1.set_ylabel('drag coefficient  f')
+    a1.set_title('Fizeau experiment: how much light is dragged')
+    a1.legend(frameon=False, fontsize=8, loc='lower right', bbox_to_anchor=(1.0, 0.06))
+    a1.set_ylim(-0.1, 1.15)
+    v = np.linspace(0, 35, 200)
+    L, lam, c = 11.0, 500e-9, 2.998e8
+    a2.plot(v, 2 * L * (v * 1e3) ** 2 / (lam * c ** 2), color=BLUE, lw=2, label='expected shift  2 L v^2 / (lambda c^2)')
+    a2.axhspan(0, 0.02, color=GREEN, alpha=0.3, label='observed bound (1887): < 0.02 fringe')
+    a2.axvline(30, color=RED, ls=':', lw=1)
+    a2.text(30.5, 0.25, 'orbital speed\n30 km/s', color=RED, fontsize=9)
+    a2.set_xlabel('aether wind speed (km/s)')
+    a2.set_ylabel('fringe shift on 90-degree rotation')
+    a2.set_title('Michelson-Morley 1887, L = 11 m')
+    a2.legend(frameon=False, fontsize=8, loc='upper left')
+    fig.tight_layout()
+    save('XA41-1-aether-drag')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
