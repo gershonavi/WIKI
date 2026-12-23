@@ -646,7 +646,7 @@
 - [x] AGT correspondence
 - [x] Air separation
 - [x] Aircraft flight mechanics
-- [ ] Aircraft gross weight
+- [x] Aircraft gross weight
 - [ ] Airflow
 - [ ] Alfvén wave
 - [ ] Algebraic quantum field theory

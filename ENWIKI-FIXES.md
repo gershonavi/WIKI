@@ -1477,3 +1477,7 @@
 - "Lift acts vertically up through centre of pressure" contradicts the article's own (correct) statement that lift acts perpendicular to the velocity vector relative to the air; lift is not vertical in climbs, descents or turns.
 - Take-off: "the fuselage of the craft holds up the wings before takeoff" - before take-off the landing gear carries the aircraft's weight.
 - Status: proposed, not yet edited.
+
+## 527. Aircraft gross weight
+- No factual errors found. Suggested additions: the physical reason for a maximum zero-fuel weight (fuel in the wings relieves wing-root bending, payload in the fuselage increases it) and the Breguet range equation, which explains why gross weight falling during flight matters.
+- Status: proposed, not yet edited.
