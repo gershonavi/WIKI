@@ -624,7 +624,7 @@
 - [x] Acoustic wave
 - [x] Acoustic wave equation
 - [x] Acoustic waveguide
-- [ ] Acousto-optics
+- [x] Acousto-optics
 - [ ] Action at a distance
 - [ ] Activation product
 - [ ] Active laser medium

@@ -1380,3 +1380,9 @@
 - "Only in the exceptional case of a closed end tube (to be compared with electrical short circuit)" — in the usual analogy (pressure ↔ voltage, volume velocity ↔ current) a rigid closed end, where the volume velocity is zero, corresponds to an open circuit; the open end (p ≈ 0) corresponds to a short circuit.
 - "Its length is typically around a quarter of the wavelength" — a general duct has no such typical length; quarter-wave length applies to specific resonators. Also the low/high-impedance load descriptions ("the direction of the pressure wave remains the same") are unclear; the pressure reflection coefficient R = (Z_L − Z_c)/(Z_L + Z_c) = −1, 0, +1 states the three cases precisely.
 - Status: proposed, not yet edited.
+
+## 509. Acousto-optics
+- Eq. (7): n_φ = n₀n_e/√(n₀² cos φ + n_e² sin² φ) — the first term must be n₀² cos² φ (index-ellipse formula).
+- Eq. (11): β = arcsin((λf₀/(n₀v)) sin α + φ) adds an angle φ to a dimensionless sine argument; the formula as printed is not well formed.
+- "AOD technology has made practical the Bose–Einstein condensation for which the 2001 Nobel Prize…" — AOMs/AODs are useful tools in cold-atom experiments, but the claim that they made BEC practical is unsourced and overstated.
+- Status: proposed, not yet edited.
