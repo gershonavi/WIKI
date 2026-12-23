@@ -1574,3 +1574,9 @@
 - Table: electron affinity of AlAs is given as 2.62 eV. The usual value is about 3.5 eV. With 2.62 eV the rule would put the AlAs valence band 0.72 eV ABOVE that of GaAs (a staggered/type-II alignment and a conduction-band offset larger than the gap difference), contradicting the type-I GaAs/AlAs alignment the article's own example describes. The AlAs gap (2.16 eV) is indirect (X); the direct gap is about 3.0 eV.
 - Limitations: the "60:40 rule" is presented without noting that later measurements (1980s) revised the GaAs/AlGaAs split to about 65:35 (valence offset about 0.53 eV for GaAs/AlAs).
 - Status: proposed, not yet edited.
+
+## 545. Angle-resolved photoemission spectroscopy
+- Basic relations: "If a photon's energy is greater than the binding energy of an electron E_B, the electron will ... be observed with kinetic energy E_k = h nu - E_B". With E_B measured from the Fermi level (as later in the article, E_k = E + h nu - W), the photon must exceed E_B + W and E_k = h nu - W - E_B; the two formulas in the article are inconsistent.
+- Many-body effects: the spectral function is described as the probability that the (N-1) system is in "any of the ground states of the (N-1)-particle system"; the sum runs over all (N-1)-particle eigenstates m (excited states included), not ground states.
+- Lead image caption: the Fermi level at 16.64 eV with 21.22 eV photons gives 4.58 eV, which is the analyser work function (sample and analyser share the Fermi level), not the work function of Cu(111) (about 4.9 eV); worth stating.
+- Status: proposed, not yet edited.

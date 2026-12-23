@@ -664,7 +664,7 @@
 - [x] Anderson impurity model
 - [x] Anderson localization
 - [x] Anderson's rule
-- [ ] Angle-resolved photoemission spectroscopy
+- [x] Angle-resolved photoemission spectroscopy
 - [ ] Angular momentum coupling
 - [ ] Angular momentum of light
 - [ ] Angular velocity tensor
