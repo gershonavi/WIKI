@@ -51,12 +51,12 @@ theorem expert_level : (91.26 : ℝ) < 800 * 1000 / 8766 ∧ (800 * 1000 / 8766 
 theorem expected_cases : (11000 : ℝ) * 5 * 5e-5 = 2.75 := by norm_num
 
 /-- Poisson with mean 2.75: Σ_{k<8} μᵏ/k! (to be multiplied by e^(−μ)) — the partial sum is
-15.5013… and e^(−2.75) ≈ 0.063928, giving P(N < 8) ≈ 0.99265; stated here for the partial sum. -/
+15.5277… and e^(−2.75) ≈ 0.063928, giving P(N < 8) ≈ 0.99265; stated here for the partial sum. -/
 theorem poisson_partial_sum :
-    (15.50 : ℝ) < 1 + 2.75 + 2.75 ^ 2 / 2 + 2.75 ^ 3 / 6 + 2.75 ^ 4 / 24 + 2.75 ^ 5 / 120
+    (15.52 : ℝ) < 1 + 2.75 + 2.75 ^ 2 / 2 + 2.75 ^ 3 / 6 + 2.75 ^ 4 / 24 + 2.75 ^ 5 / 120
       + 2.75 ^ 6 / 720 + 2.75 ^ 7 / 5040 ∧
     (1 + 2.75 + 2.75 ^ 2 / 2 + 2.75 ^ 3 / 6 + 2.75 ^ 4 / 24 + 2.75 ^ 5 / 120
-      + 2.75 ^ 6 / 720 + 2.75 ^ 7 / 5040 : ℝ) < 15.51 := by
+      + 2.75 ^ 6 / 720 + 2.75 ^ 7 / 5040 : ℝ) < 15.53 := by
   constructor <;> norm_num
 
 /-- 80 000 barrels of 200 litres hold 16 000 m³. -/
