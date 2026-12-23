@@ -31745,6 +31745,74 @@ def xa39_aerodynamic_force():
     fig.tight_layout()
     save('XA39-1-aerodynamic-force')
 
+@fig('XA40-1-panel-method')
+def xa40_panel_method():
+    import numpy as np
+
+    def source_panel(N):
+        tb = np.linspace(2 * np.pi, 0, N + 1) + np.pi / N
+        X, Y = np.cos(tb), np.sin(tb)
+        xc, yc = (X[:-1] + X[1:]) / 2, (Y[:-1] + Y[1:]) / 2
+        S = np.hypot(np.diff(X), np.diff(Y))
+        phi = np.arctan2(np.diff(Y), np.diff(X))
+        beta = phi + np.pi / 2
+        I = np.zeros((N, N))
+        J = np.zeros((N, N))
+        for i in range(N):
+            for j in range(N):
+                if i == j:
+                    continue
+                A = -(xc[i] - X[j]) * np.cos(phi[j]) - (yc[i] - Y[j]) * np.sin(phi[j])
+                B = (xc[i] - X[j]) ** 2 + (yc[i] - Y[j]) ** 2
+                C = np.sin(phi[i] - phi[j])
+                D = -(xc[i] - X[j]) * np.sin(phi[i]) + (yc[i] - Y[j]) * np.cos(phi[i])
+                E = np.sqrt(max(B - A * A, 1e-14))
+                Lg = np.log((S[j] ** 2 + 2 * A * S[j] + B) / B)
+                T = np.arctan2(S[j] + A, E) - np.arctan2(A, E)
+                I[i, j] = C / 2 * Lg + (D - A * C) / E * T
+                Cn = -np.cos(phi[i] - phi[j])
+                Dn = (xc[i] - X[j]) * np.cos(phi[i]) + (yc[i] - Y[j]) * np.sin(phi[i])
+                J[i, j] = Cn / 2 * Lg + (Dn - A * Cn) / E * T
+        lam = np.linalg.solve(I / (2 * np.pi) + 0.5 * np.eye(N), -np.cos(beta))
+        V = np.sin(beta) + J @ lam / (2 * np.pi)
+        return np.degrees(np.arctan2(yc, xc)) % 360, 1 - V ** 2, X, Y
+
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    th = np.linspace(0, 360, 400)
+    a1.plot(th, 1 - 4 * np.sin(np.radians(th)) ** 2, color=BLUE, lw=2, label='exact  C_p = 1 - 4 sin^2 theta')
+    t8, c8, X, Y = source_panel(8)
+    a1.plot(t8, c8, 'o', color=RED, ms=7, label='8 source panels (control points)')
+    a1.set_xlabel('angle on the cylinder  theta (degrees)')
+    a1.set_ylabel('pressure coefficient  C_p')
+    a1.set_title('panel method for a circular cylinder')
+    a1.set_xticks([0, 90, 180, 270, 360])
+    a1.legend(frameon=False, loc='upper center', fontsize=8)
+    a1.set_ylim(-3.4, 2.8)
+    ins = a1.inset_axes([0.40, 0.03, 0.2, 0.3])
+    tt = np.linspace(0, 2 * np.pi, 200)
+    ins.plot(np.cos(tt), np.sin(tt), color=BLUE, lw=1)
+    ins.plot(X, Y, color=RED, lw=1.5)
+    ins.set_aspect('equal')
+    ins.axis('off')
+    g = 1.4
+    M = np.linspace(0.05, 0.8, 300)
+    cpcr = 2 / (g * M ** 2) * (((2 + (g - 1) * M ** 2) / (g + 1)) ** (g / (g - 1)) - 1)
+    b = np.sqrt(1 - M ** 2)
+    a2.plot(M, cpcr, color=INK, lw=2, label='sonic limit  C_p,cr(M)')
+    a2.plot(M, -3 / b, color=GREEN, lw=2, label='Prandtl-Glauert  -3 / sqrt(1 - M^2)')
+    den = b + M ** 2 / (1 + b) * (-3) / 2
+    a2.plot(M, np.where(den > 0.05, -3 / den, np.nan), color=ORANGE, lw=2, label='Karman-Tsien')
+    a2.axvline(0.416, color=GREEN, ls=':', lw=1)
+    a2.axvline(0.397, color=ORANGE, ls=':', lw=1)
+    a2.text(0.43, -1.0, 'M_cr = 0.40-0.42', fontsize=9)
+    a2.set_ylim(-8, 0)
+    a2.set_xlabel('free-stream Mach number  M')
+    a2.set_ylabel('minimum C_p on the cylinder')
+    a2.set_title('compressibility corrections and critical Mach')
+    a2.legend(frameon=False, loc='lower right', fontsize=8)
+    fig.tight_layout()
+    save('XA40-1-panel-method')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

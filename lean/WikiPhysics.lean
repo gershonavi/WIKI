@@ -558,3 +558,4 @@ import WikiPhysics.AdSQCD
 import WikiPhysics.Advection
 import WikiPhysics.AdversePressureGradient
 import WikiPhysics.AerodynamicForce
+import WikiPhysics.PanelMethod
