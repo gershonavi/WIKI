@@ -41,11 +41,11 @@ theorem reference_intensity (c : ℝ) (h1 : (343.2 : ℝ) ≤ c) (h2 : c ≤ 343
   · rw [le_div_iff₀ hpos]; nlinarith
   · rw [div_le_iff₀ hpos]; nlinarith
 
-theorem two_sources : (10 : ℝ) ^ 301 ≤ 2 ^ 1000 ∧ (2 : ℝ) ^ 1000 ≤ 10 ^ 302 := by
-  constructor <;> norm_num
+theorem two_sources : (10 : ℕ) ^ 301 ≤ 2 ^ 1000 ∧ (2 : ℕ) ^ 1000 ≤ 10 ^ 302 := by
+  constructor <;> decide
 
 theorem background_subtraction :
-    (1e6 : ℝ) - 1e5 = 9e5 ∧ (10 : ℝ) ^ 595 ≤ (9e5) ^ 100 ∧ (9e5 : ℝ) ^ 100 ≤ 10 ^ 596 := by
-  refine ⟨by norm_num, by norm_num, by norm_num⟩
+    (1e6 : ℝ) - 1e5 = 9e5 ∧ (10 : ℕ) ^ 595 ≤ 900000 ^ 100 ∧ (900000 : ℕ) ^ 100 ≤ 10 ^ 596 := by
+  refine ⟨by norm_num, by decide, by decide⟩
 
 end WikiPhysics.AmbientNoise
