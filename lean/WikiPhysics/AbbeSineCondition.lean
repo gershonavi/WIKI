@@ -49,7 +49,7 @@ theorem water_excluded (s : ℝ) (hs : s ≤ 1) : ¬ (pm 1.4 0.0006).mem (1.333 
 
 /-- tan x − sin x = sin x · (1 − cos x)/cos x: the thin-lens law departs from the sine law. -/
 theorem tan_minus_sin (s c : ℝ) (hc : c ≠ 0) : s / c - s = s * (1 - c) / c := by
-  field_simp; ring
+  field_simp
 
 /-- At 30°, cos² = 3/4, so (tan/sin)² = 1/cos² = 4/3 (tan/sin ≈ 1.155). -/
 theorem thirty_degrees : (1 : ℝ) / (3 / 4) = 4 / 3 := by norm_num
