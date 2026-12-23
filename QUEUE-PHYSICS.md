@@ -666,7 +666,7 @@
 - [x] Anderson's rule
 - [x] Angle-resolved photoemission spectroscopy
 - [x] Angular momentum coupling
-- [ ] Angular momentum of light
+- [x] Angular momentum of light
 - [ ] Angular velocity tensor
 - [ ] ANNNI model
 - [ ] Annular fin

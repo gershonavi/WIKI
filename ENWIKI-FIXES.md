@@ -1586,3 +1586,8 @@
 - Term symbols: the selection rules list Delta L = 0, +-1 and Delta J = 0, +-1 without the exclusions L = 0 -> 0 and J = 0 -> 0 (forbidden for electric-dipole transitions).
 - Nuclear coupling: "The 2p3/2 contains four nucleons ... Higher in energy is the 2p1/2" - in the nuclear shell-model labelling the p shell is 1p3/2 and 1p1/2 (the radial index starts at 1 for each l). Also "unlike atomic-electron term symbols, the lowest energy state is not L - S" ignores Hund's third rule (for more than half-filled shells the lowest atomic level is J = L + S).
 - Status: proposed, not yet edited.
+
+## 547. Angular momentum of light
+- The article never states the basic quantitative results: sigma*hbar (sigma = +-1) of spin and l*hbar of orbital angular momentum per photon, J/W = (sigma + l)/omega, and the torque tau = sigma*P/omega on an absorber. It also omits the first measurements (Beth 1936, Phys. Rev. 50, 115; Holbourn 1936, Nature 137, 31, k = 1.05 +- 0.15).
+- "A justification for taking this step is yet to be provided" and the commutation-rule claim are unsourced ({{citation needed}} since 2011); the transverse (gauge-invariant) split is standard (e.g. Cohen-Tannoudji et al., van Enk and Nienhuis 1994, who also showed the two parts are not separately angular momenta).
+- Status: proposed, not yet edited.
