@@ -1321,3 +1321,9 @@
 - "Consequences for the universe": "the density of radiation and ordinary dark matter declines" — should be "radiation and matter (ordinary and dark)".
 - "Gravitational waves as standard sirens": "Abbot et al." → "Abbott et al.".
 - Status: proposed, not yet edited.
+
+## 498. Acceptor (semiconductors)
+- Second paragraph: "The initially electro-neutral acceptor becomes negatively charged (ionised). The unsatisfied bond attracts electrons from the neighbouring bonds." — the acceptor becomes negative only after it captures an electron from a neighbouring bond; the sentence about ionisation should follow the electron jump, not precede it.
+- "This process can sustain in an electric current" — grammar ("can sustain an electric current").
+- The article gives no ionisation energies (B 45.7 meV, Al ≈ 69, Ga ≈ 72, In ≈ 156 meV in Si) and no hydrogenic-model estimate; suggested expansion.
+- Status: proposed, not yet edited.

@@ -612,7 +612,7 @@
 - [x] Absorption refrigerator
 - [x] Absorption spectroscopy
 - [x] Accelerating expansion of the universe
-- [ ] Acceptor (semiconductors)
+- [x] Acceptor (semiconductors)
 - [ ] Accordion effect
 - [ ] Accretion (astrophysics)
 - [ ] Acoustic dispersion
