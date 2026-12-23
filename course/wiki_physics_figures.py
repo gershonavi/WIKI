@@ -32879,6 +32879,30 @@ def xa71_anomalous_moment():
     a2.legend(fontsize=8)
     save('XA71-1-anomalous-moment')
 
+@fig('XA72-1-ads')
+def xa72_ads():
+    fig_ = plt.figure(figsize=(11, 4.6))
+    a1 = fig_.add_subplot(1, 2, 1, projection='3d')
+    rho = np.linspace(-1.6, 1.6, 40)
+    tau = np.linspace(0, 2 * np.pi, 60)
+    R, T = np.meshgrid(rho, tau)
+    X1 = np.cosh(R) * np.cos(T); X2 = np.cosh(R) * np.sin(T); X3 = np.sinh(R)
+    a1.plot_surface(X1, X2, X3, color=BLUE, alpha=0.25, linewidth=0)
+    a1.plot(np.cos(tau), np.sin(tau), 0 * tau, color=RED, lw=2.5)
+    a1.set_xlabel('t1'); a1.set_ylabel('t2'); a1.set_zlabel('x')
+    a1.set_title('AdS2: -t1^2 - t2^2 + x^2 = -alpha^2\n(red: closed timelike curve)', fontsize=10)
+    a2 = fig_.add_subplot(1, 2, 2)
+    t = np.linspace(0, 3 * np.pi, 600)
+    for k, c in ((0.3, GREEN), (0.7, GREEN), (0.95, GREEN)):
+        a2.plot(np.arcsin(k * np.sin(t)), t, color=c, lw=1.4)
+    a2.plot(np.arcsin(np.sin(t)), t, color=ORANGE, lw=1.2, ls='--')
+    a2.axvline(-np.pi / 2, color=INK, lw=2); a2.axvline(np.pi / 2, color=INK, lw=2)
+    a2.text(np.pi / 2 + 0.05, 8.5, 'conformal\nboundary', fontsize=8)
+    a2.set_xlim(-1.9, 2.2)
+    a2.set_xlabel('chi = arctan(sinh rho)'); a2.set_ylabel('global time tau')
+    a2.set_title('AdS (global, conformally rescaled)\ngreen: massive geodesics, dashed: light rays', fontsize=10)
+    save('XA72-1-ads')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
