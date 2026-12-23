@@ -662,7 +662,7 @@
 - [x] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
 - [x] An Exceptionally Simple Theory of Everything
 - [x] Anderson impurity model
-- [ ] Anderson localization
+- [x] Anderson localization
 - [ ] Anderson's rule
 - [ ] Angle-resolved photoemission spectroscopy
 - [ ] Angular momentum coupling

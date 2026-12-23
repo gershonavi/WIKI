@@ -1563,3 +1563,9 @@
 - Typo "The The on-site Coulomb repulsion".
 - The article never mentions Anderson's 1961 mean-field criterion U > pi*Delta (U rho_d(E_F) > 1) for local-moment formation, the main original result of the model.
 - Status: proposed, not yet edited.
+
+## 543. Anderson localization
+- Introduction: in the delocalized case the article writes sum |psi|^2 |n| ~ D sqrt(t), "where D is the diffusion constant". Dimensionally the spread is sqrt(D t) (mean-square displacement 2dDt); D sqrt(t) has the wrong units.
+- "If d is 1 or 2, and W is arbitrary" - W must be nonzero (W > 0); for W = 0 the states are Bloch waves and spread ballistically.
+- "Comparison with diffusion" presents the maximal-entropy random walk as "repairing" the disagreement with quantum mechanics; MERW reproduces the stationary ground-state density, not wave dynamics or localization of excited states, and the section should say so.
+- Status: proposed, not yet edited.
