@@ -18220,7 +18220,7 @@ def qis_grover_qec():
     a1.plot(k, np.sin((2 * k + 1) * th) ** 2, 'o-', color=BLUE, label='quantum: sin²((2k+1)θ)')
     a1.plot(k, np.minimum((k + 1) / N, 1), 's--', color=GREY, ms=4, label='classical guessing: (k+1)/N')
     a1.axvline(6, color=RED, ls=':'); a1.text(6.3, 0.5, 'k ≈ (π/4)√N ≈ 6', color=RED, fontsize=8)
-    a1.set_xlabel('iterations k'); a1.set_ylabel('success probability'); a1.legend(fontsize=8, loc='center right')
+    a1.set_xlabel('iterations k'); a1.set_ylabel('success probability'); a1.legend(fontsize=8, loc='upper left')
     a1.set_title('Grover search, N = 64', fontsize=9)
     p = np.logspace(-4, np.log10(0.5), 200)
     a2.loglog(p, p, color=GREY, ls='--', label='unprotected qubit: p')
@@ -23775,7 +23775,7 @@ def sc2_vortex():
     a1.axvline(xi, color=BLUE, ls=':', lw=1); a1.text(xi + 0.03, 0.55, 'ξ', color=BLUE)
     a1.axvline(lam, color=RED, ls=':', lw=1); a1.text(lam + 0.03, 0.55, 'λ', color=RED)
     a1.set_xlabel('distance from the vortex axis (units of λ)'); a1.set_ylabel('normalized')
-    a1.set_title('one vortex, κ = λ/ξ = 10; it carries Φ₀ = h/2e', fontsize=10); a1.legend(fontsize=8, loc='center right')
+    a1.set_title('one vortex, κ = λ/ξ = 10; it carries Φ₀ = h/2e', fontsize=10); a1.legend(fontsize=8, loc='upper left')
     a = 1.0
     pts = [(i * a + (j % 2) * a / 2, j * a * np.sqrt(3) / 2) for i in range(-1, 6) for j in range(-1, 6)]
     X = np.linspace(-0.5, 5, 300); Y = np.linspace(-0.5, 4.5, 260)
@@ -23803,7 +23803,7 @@ def sc2_kappa():
     for kk, lab in [(1.0, 'Nb ~ 1'), (100, 'YBCO ~ 100')]:
         a1.axvline(kk, color=GREEN, ls=':', lw=1); a1.text(kk * 1.08, 0.004, lab, fontsize=8, color=GREEN, rotation=90)
     a1.set_ylim(3e-3, 400); a1.set_xlabel('Ginzburg–Landau parameter κ = λ/ξ'); a1.set_ylabel('field / H_c')
-    a1.set_title('the window H_c1 < H < H_c2 opens with κ', fontsize=10); a1.legend(fontsize=8, loc='center right')
+    a1.set_title('the window H_c1 < H < H_c2 opens with κ', fontsize=10); a1.legend(fontsize=8, loc='upper left')
     x = np.linspace(-1, 1, 400)
     for Ha, col in [(0.3, BLUE), (0.6, GREEN), (1.0, ORANGE), (1.6, RED)]:
         Bp = np.maximum(Ha - (1 - np.abs(x)), 0)
@@ -26990,7 +26990,7 @@ def aps_redshift():
     a1.axhline(1, color=GREEN, lw=1.5, label='general relativity: Δν/ν = gh/c²')
     a1.axhline(0, color=RED, lw=1.5, ls='--', label='no gravitational shift')
     a1.set_xticks([0, 1]); a1.set_xticklabels(lab); a1.set_xlim(-0.6, 1.6); a1.set_ylim(-0.2, 1.3)
-    a1.set_ylabel('measured shift / predicted shift'); a1.legend(fontsize=8, loc='center right')
+    a1.set_ylabel('measured shift / predicted shift'); a1.legend(fontsize=8, loc='upper left')
     a1.set_title('22.5 m tower at Harvard, ⁵⁷Fe 14.4 keV γ rays', fontsize=9.5)
     G = 3.24e-13; s = 2.455e-15
     x = np.linspace(-3, 3, 600) * G
@@ -27986,7 +27986,7 @@ def nnp_rayleigh():
     a1.set_xlim(-0.6, 1.6); a1.set_xticks([0, 1]); a1.set_xticklabels(['from air', 'from compounds'])
     a1.set_ylabel('mass of gas filling the globe (g)')
     a1.set_title('Rayleigh & Ramsay 1895: the 0.5 % excess', fontsize=9.5)
-    a1.legend(fontsize=8, loc='center right')
+    a1.legend(fontsize=8, loc='upper left')
     x = np.linspace(0, 0.02, 200)
     m = 2.2990 * (1 + x * (39.948 / 28.0134 - 1))
     a2.plot(100 * x, m, color=INK, lw=1.6, label='N₂ + argon, mole fraction x')
@@ -32379,6 +32379,39 @@ def xa57_ase():
     a2.set_ylim(0, 7)
     fig.tight_layout()
     save('XA57-1-ase')
+
+@fig('XA58-1-amplituhedron')
+def xa58_amplituhedron():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    n = np.arange(4, 11)
+    feyn = np.array([4, 25, 220, 2485, 34300, 559405, 10525900])
+    nmhv = (n - 3) * (n - 4) / 2
+    a1.semilogy(n, feyn, 'o-', color=RED, label='Feynman diagrams (n-gluon tree)')
+    a1.semilogy(n, np.ones_like(n), 's-', color=BLUE, label='MHV: one Parke-Taylor term')
+    a1.semilogy(n[2:], nmhv[2:], '^-', color=GREEN, label='NMHV: BCFW terms (n-3)(n-4)/2')
+    a1.set_xlabel('number of gluons n')
+    a1.set_ylabel('number of terms')
+    a1.set_title('tree amplitudes: diagrams vs on-shell terms')
+    a1.legend(fontsize=8, loc='upper left')
+    x = np.linspace(-0.5, 2.5, 3001)
+    a, c, b = 0.0, 0.8, 2.0
+    def om(x, p, q):
+        return (q - p) / ((x - p) * (q - x))
+    with np.errstate(divide='ignore', invalid='ignore'):
+        y1 = om(x, a, c); y2 = om(x, c, b); y = om(x, a, b)
+    for arr in (y1, y2, y):
+        arr[np.abs(arr) > 40] = np.nan
+    a2.plot(x, y1, color=ORANGE, lw=1.2, label='piece [a,c]')
+    a2.plot(x, y2, color=GREEN, lw=1.2, label='piece [c,b]')
+    a2.plot(x, y, color=INK, lw=2.2, label='sum = form of [a,b]')
+    a2.axvline(c, color=RED, ls=':', lw=1)
+    a2.text(c + 0.04, 30, 'spurious pole c\ncancels in the sum', color=RED, fontsize=8)
+    a2.set_ylim(-40, 40)
+    a2.set_xlabel('x')
+    a2.set_ylabel('canonical form coefficient')
+    a2.set_title('positive geometry in 1D: segment [a,b] = [0,2]')
+    a2.legend(fontsize=8, loc='lower left')
+    save('XA58-1-amplituhedron')
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
