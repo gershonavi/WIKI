@@ -34,7 +34,7 @@ theorem chsh_classical (a a' b b' : ℝ) (ha : |a| ≤ 1) (ha' : |a'| ≤ 1)
     rcases abs_le.mp hb' with ⟨hb1', hb2'⟩
     rcases le_total 0 (b + b') with h | h <;> rcases le_total 0 (b - b') with h' | h' <;>
       simp only [abs_of_nonneg, abs_of_nonpos, h, h'] <;> linarith
-  calc |a * (b + b') + a' * (b - b')| ≤ |a * (b + b')| + |a' * (b - b')| := abs_add _ _
+  calc |a * (b + b') + a' * (b - b')| ≤ |a * (b + b')| + |a' * (b - b')| := abs_add_le _ _
     _ ≤ 2 := by linarith
 
 theorem local_realism_excluded (S : ℝ) (hS : S ≤ 2) : ¬ hensen.mem S := by
