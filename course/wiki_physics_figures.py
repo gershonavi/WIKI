@@ -32029,6 +32029,35 @@ def xa46_aircraft_gross_weight():
     fig.tight_layout()
     save('XA46-1-aircraft-gross-weight')
 
+@fig('XA47-1-airflow')
+def xa47_airflow():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    r = np.linspace(-1, 1, 401)
+    lam = 2 * (1 - r ** 2)
+    turb = (60 / 49) * (1 - np.abs(r)) ** (1 / 7)
+    a1.plot(lam, r, color=BLUE, lw=2, label='laminar:\nu_max = 2 u_mean')
+    a1.plot(turb, r, color=RED, lw=2, label='turbulent (1/7):\nu_max = 1.22 u_mean')
+    a1.axvline(1, color=INK, ls=':', lw=1)
+    a1.text(1.02, -0.95, 'mean velocity', fontsize=8)
+    a1.set_xlabel('u / u_mean')
+    a1.set_ylabel('r / R')
+    a1.set_title('velocity profiles across a round duct')
+    a1.legend(frameon=False, fontsize=8, loc='center right')
+    a1.set_xlim(0, 3.0)
+    z = np.linspace(0.5, 100, 400)
+    ust, k = 0.5, 0.41
+    for z0, col, lab in [(0.03, GREEN, 'open grassland, z0 = 0.03 m'), (1.0, ORANGE, 'suburbs / forest, z0 = 1 m')]:
+        u = ust / k * np.log(z / z0)
+        a2.plot(np.where(z > z0, u, np.nan), z, color=col, lw=2, label=lab)
+    a2.set_xlabel('mean wind speed (m/s), friction velocity u* = 0.5 m/s')
+    a2.set_ylabel('height above ground (m)')
+    a2.set_title('logarithmic wind profile  u = (u*/kappa) ln(z / z0)')
+    a2.legend(frameon=False, loc='upper left')
+    a2.set_xlim(0, 12)
+    fig.tight_layout()
+    save('XA47-1-airflow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

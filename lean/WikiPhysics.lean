@@ -565,3 +565,4 @@ import WikiPhysics.AGTCorrespondence
 import WikiPhysics.AirSeparation
 import WikiPhysics.AircraftFlightMechanics
 import WikiPhysics.AircraftGrossWeight
+import WikiPhysics.Airflow
