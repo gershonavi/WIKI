@@ -31106,6 +31106,44 @@ def xa20_acoustic_dispersion():
     f.tight_layout()
     save('XA20-1-acoustic-dispersion')
 
+@fig('XA21-1-acoustic-holography')
+def xa21_acoustic_holography():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    k = 2 * np.pi * 500 / 343
+    kx = np.linspace(0, 150, 400)
+    kz_re = np.sqrt(np.clip(k ** 2 - kx ** 2, 0, None)); kap = np.sqrt(np.clip(kx ** 2 - k ** 2, 0, None))
+    a1.plot(kx, kz_re, color=BLUE, label='propagating: real k_z')
+    a1.plot(kx, kap, color=RED, label='evanescent: decay rate κ')
+    a1.axvline(k, color=INK, ls=':'); a1.text(k + 2, 120, 'k = ω/c\n(500 Hz in air)', fontsize=8)
+    a1.set_xlabel('transverse wavenumber k_x (rad/m)'); a1.set_ylabel('rad/m')
+    a1.legend(fontsize=7.5, loc='center right'); a1.set_title('angular spectrum: k_z² = k² − k_x²', fontsize=9.5)
+    z = np.linspace(0, 0.12, 300)
+    for kxv, col in [(2 * np.pi / 0.05, RED), (2 * np.pi / 0.2, ORANGE), (2 * np.pi / 0.5, GREEN)]:
+        kp = np.sqrt(max(kxv ** 2 - k ** 2, 0))
+        a2.semilogy(z * 100, np.exp(-kp * z), color=col, label='pattern period %.0f cm' % (2 * np.pi / kxv * 100))
+    a2.axvline(2, color=INK, ls=':'); a2.text(2.3, 1e-2, 'hologram 2 cm\nfrom source', fontsize=8)
+    a2.set_xlabel('distance from source (cm)'); a2.set_ylabel('amplitude relative to source')
+    a2.set_ylim(1e-7, 2); a2.legend(fontsize=7.5, loc='lower left'); a2.set_title('why near-field holography must be near', fontsize=9.5)
+    x = np.linspace(-0.3, 0.3, 400)
+    src = (np.abs(x - 0.06) < 0.01).astype(float) + (np.abs(x + 0.06) < 0.01).astype(float)
+    def propagate(p, dz, kmax=None):
+        N = len(x); dx = x[1] - x[0]
+        P = np.fft.fft(p); kxs = 2 * np.pi * np.fft.fftfreq(N, dx)
+        kz = np.sqrt((k ** 2 - kxs ** 2).astype(complex))
+        H = np.exp(1j * kz * dz)
+        if kmax is not None:
+            H = np.where(np.abs(kxs) > kmax, 0, H)
+        return np.fft.ifft(P * H)
+    holo = propagate(src, 0.02)
+    a3.plot(x * 100, src, color=INK, label='true source velocity')
+    a3.plot(x * 100, np.abs(holo), color=BLUE, label='|pressure| on hologram (2 cm)')
+    back = propagate(holo, -0.02, kmax=180)
+    a3.plot(x * 100, np.abs(back), color=RED, ls='--', label='back-propagated, |k_x| < 180 rad/m')
+    a3.set_xlabel('position (cm)'); a3.legend(fontsize=7, loc='upper right'); a3.set_ylim(0, 1.6)
+    a3.set_title('two sources 12 cm apart, λ = 69 cm', fontsize=9.5)
+    f.tight_layout()
+    save('XA21-1-acoustic-holography')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
