@@ -1298,3 +1298,8 @@
 - "Soundproofing aims to absorb as much sound energy … as possible": soundproofing is mainly about blocking transmission; absorption is a secondary measure.
 - "Electrical and mechanical analogy": "since dissipation solely relies on the resistive element it is independent of frequency" — a frequency-independent resistance is an idealisation, not a consequence of dissipation being resistive; the sentence reads as a non-sequitur.
 - Status: proposed, not yet edited.
+
+## 494. Absorption cross section
+- "Although the units are given as an area, it does not refer to an actual size area, at least partially because the density or state of the target molecule will affect the probability of absorption" — the cross section is defined per molecule, so density does not enter it; the reason it is not a geometric size is that absorption is a resonance/quantum effect (e.g. ¹⁹⁷Au thermal capture 98.65 b vs geometric ≈ 1.5 b). Suggest rewording with such an example.
+- The article gives conversion formulas with no units for μ/ρ (cm²/g) or ε (L mol⁻¹ cm⁻¹), which are needed for the 10³ factor to make sense.
+- Status: proposed, not yet edited.

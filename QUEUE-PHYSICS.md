@@ -608,7 +608,7 @@
 - [x] Abrikosov vortex
 - [x] Absolute rotation
 - [x] Absorption (acoustics)
-- [ ] Absorption cross section
+- [x] Absorption cross section
 - [ ] Absorption refrigerator
 - [ ] Absorption spectroscopy
 - [ ] Accelerating expansion of the universe
