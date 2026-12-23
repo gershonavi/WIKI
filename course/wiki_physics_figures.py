@@ -32156,6 +32156,42 @@ def xa50_alpha_process():
     fig.tight_layout()
     save('XA50-1-alpha-process')
 
+@fig('XA51-1-alpher-bethe-gamow')
+def xa51_alpher_bethe_gamow():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    Q, tau = 1.293, 878.4
+    t = np.logspace(-2, 3.3, 400)
+    T = 1.0 / np.sqrt(t)
+    eq = np.exp(-Q / T)
+    tf = 1.0 / 0.72 ** 2
+    xf = np.exp(-Q / 0.72)
+    x = np.where(t < tf, eq, xf * np.exp(-(t - tf) / tau))
+    a1.plot(t, eq / (1 + eq), color=INK, ls=':', lw=1.2, label='equilibrium  exp(-Q/kT)')
+    a1.plot(t, x / (1 + x), color=BLUE, lw=2, label='freeze-out, then neutron decay')
+    a1.axvline(180, color=RED, ls='--', lw=1)
+    a1.text(190, 0.32, 'deuterium bottleneck\nopens (~3 min)', color=RED, fontsize=8)
+    a1.set_xscale('log')
+    a1.set_xlabel('time after the Big Bang (s)  [kT ~ 1 MeV / sqrt(t/s)]')
+    a1.set_ylabel('neutron fraction  n / (n + p)')
+    a1.set_title('neutrons available for helium')
+    a1.legend(frameon=False, fontsize=8, loc='lower left')
+    a1.set_ylim(0, 0.52)
+    A = [2, 3, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16]
+    BA = [1.112, 2.827, 2.573, 7.074, 5.332, 5.606, 6.463, 6.475, 6.928, 7.680, 7.470, 7.476, 7.699, 7.976]
+    a2.plot(A, BA, 'o', color=BLUE)
+    for g in (5, 8):
+        a2.axvspan(g - 0.4, g + 0.4, color=RED, alpha=0.25)
+        a2.text(g, 0.5, 'no stable\nA = %d' % g, ha='center', color=RED, fontsize=8)
+    a2.text(4.3, 7.15, 'He-4', fontsize=8)
+    a2.text(12.3, 7.75, 'C-12', fontsize=8)
+    a2.set_xlabel('mass number  A')
+    a2.set_ylabel('binding energy per nucleon (MeV)')
+    a2.set_title('the mass gaps that stop neutron capture')
+    a2.set_ylim(0, 8.5)
+    fig.tight_layout()
+    save('XA51-1-alpher-bethe-gamow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
