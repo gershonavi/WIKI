@@ -549,3 +549,4 @@ import WikiPhysics.AcousticWaveguide
 import WikiPhysics.AcoustoOptics
 import WikiPhysics.ActionAtADistance
 import WikiPhysics.ActivationProduct
+import WikiPhysics.ActiveLaserMedium

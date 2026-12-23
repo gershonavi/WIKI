@@ -31393,6 +31393,40 @@ def xa30_activation_product():
     fig.tight_layout()
     save('XA30-1-activation-product')
 
+@fig('XA31-1-active-laser-medium')
+def xa31_active_laser_medium():
+    import numpy as np
+    a, b, c, d = 0.75, 0.16, 0.12, 2.0
+    D = a * d - b * c
+    U = (c + d) * a / D
+    V = (a + b) * c / D
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    p = np.linspace(0, 6, 400)
+    for s, col in [(0, BLUE), (1, GREEN), (5, ORANGE)]:
+        a1.plot(p, (p - V) / (1 + p + s), color=col, lw=2, label='s = %g' % s)
+    a1.axhline(0, color=INK, lw=0.8)
+    a1.axvline(V, color=RED, ls='--', lw=1)
+    a1.text(V + 0.08, -0.25, 'transparency p = V = %.3f' % V, color=RED, fontsize=9)
+    a1.set_xlabel('pump intensity  p = I_p / I_po')
+    a1.set_ylabel('gain  G / G_0')
+    a1.set_title('Yb:YAG gain vs pump (two-group model)')
+    a1.legend(frameon=False, loc='lower right')
+    a1.set_ylim(-0.3, 1.0)
+    pp = np.logspace(-1, 2.5, 300)
+    for s, col in [(1, GREEN), (10, ORANGE), (100, BLUE)]:
+        E = (940 / 1030) * (1 - V / pp) / (1 + U / s)
+        a2.plot(pp, np.where(pp > V, E, np.nan), color=col, lw=2, label='s = %g' % s)
+    a2.axhline(940 / 1030, color=RED, ls=':', lw=1)
+    a2.text(0.12, 0.94, 'quantum limit 940/1030 = 0.913', color=RED, fontsize=9)
+    a2.set_xscale('log')
+    a2.set_ylim(0, 1.05)
+    a2.set_xlabel('pump intensity  p (log scale)')
+    a2.set_ylabel('efficiency  E')
+    a2.set_title('efficiency of the gain medium')
+    a2.legend(frameon=False, loc='lower right')
+    fig.tight_layout()
+    save('XA31-1-active-laser-medium')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
