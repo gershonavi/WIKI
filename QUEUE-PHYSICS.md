@@ -629,7 +629,7 @@
 - [x] Activation product
 - [x] Active laser medium
 - [x] Adaptive feedback cancellation
-- [ ] Adiabatic theorem
+- [x] Adiabatic theorem
 - [ ] ADM formalism
 - [ ] AdS black hole
 - [ ] AdS/QCD correspondence

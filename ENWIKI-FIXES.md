@@ -1408,3 +1408,8 @@
 - Phases: describes "background noise ... stored to later be cancelled"; AFC does not store noise, it continuously estimates the loudspeaker-to-microphone path with an adaptive filter (e.g. NLMS) and subtracts the filtered loudspeaker signal.
 - Prediction error method: described as "using audio signals instead of speech signals"; PEM actually prewhitens the loudspeaker and error signals with a linear-prediction filter to remove the bias caused by correlated (e.g. tonal) input.
 - Status: proposed, not yet edited.
+
+## 514. Adiabatic theorem
+- "the characteristic timescale of the evolution ... tau_int = 2*pi*hbar/E_0, where E_0 is the energy of psi(x,t_0)": the relevant timescale is set by the energy gap to neighbouring states, hbar/Delta E (or 2*pi*hbar/Delta E); the absolute energy E_0 depends on the arbitrary zero of energy and cannot set a physical timescale.
+- Section "Deriving conditions for diabatic vs adiabatic passage" (already tagged disputed): it states P_A = zeta for adiabatic passage, but zeta was derived from first-order (short-time) perturbation theory and grows like tau^2; it cannot describe the tau -> infinity adiabatic limit, where the transition probability must decrease with tau.
+- Status: proposed, not yet edited.
