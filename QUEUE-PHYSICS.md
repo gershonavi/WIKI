@@ -641,7 +641,7 @@
 ### בינונית — מושגים, קבוצה 2 (23.12.2026)
 המשך לפי סדר האלף-בית, אחרי "Aerodynamic force" (בלי אישים, מוסדות, מתקנים ורשימות). לפני כל ערך בודקים שוב אם יש ערך עברי בשם אחר.
 - [x] Aerodynamic potential-flow code
-- [ ] Aether drag hypothesis
+- [x] Aether drag hypothesis
 - [ ] Affleck–Dine mechanism
 - [ ] AGT correspondence
 - [ ] Air separation

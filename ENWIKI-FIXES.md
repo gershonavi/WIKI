@@ -1452,3 +1452,8 @@
 - Discretization: "s_i = ln(r)" (2D kernel inside a 3D formulation) and "m_i =" is left blank.
 - Isentropic C_p: the bracket [(1 - |V|^2)/|V_inf|^2] is misplaced; it should be (1 - |V|^2/|V_inf|^2).
 - Status: proposed, not yet edited.
+
+## 522. Aether drag hypothesis
+- "It was already known in the 19th century, that partial aether dragging requires the relative velocity of aether and matter to be different for light of different colours - which is evidently not the case." The drag coefficient does depend on colour: Lorentz (1895) derived the dispersion term -(lambda/n) dn/dlambda and Zeeman confirmed it experimentally (1914-1915). The objection was to Fresnel's mechanical picture, not to the wavelength dependence itself.
+- Lorentz/Einstein section: "This is identical to [[Fresnel equation]]" links to the Fresnel equations (reflection/transmission amplitudes); it should refer to the Fresnel drag coefficient.
+- Status: proposed, not yet edited.
