@@ -1433,3 +1433,8 @@
 - Steady flow: "which shows that psi is constant (because grad psi = 0 for any vector u) along a streamline". The parenthetical is wrong: u . grad psi = 0 means the derivative along u vanishes; grad psi itself need not vanish (psi may vary across streamlines, grad psi is perpendicular to u).
 - "If a vector quantity a (such as a magnetic field) is being advected by the solenoidal velocity field u, then ... da/dt + (u . grad) a = 0": a magnetic field in ideal MHD obeys the induction equation dB/dt + (u . grad)B = (B . grad)u (incompressible), with a stretching term; it is not passively advected. The magnetic field is a poor example.
 - Status: proposed, not yet edited.
+
+## 519. Adverse pressure gradient
+- "Aeroplane wings are often engineered with vortex generators on the upper surface to produce a turbulent boundary layer": vortex generators create streamwise vortices that mix high-momentum outer flow into the (usually already turbulent) near-wall layer; their purpose is to re-energize the boundary layer and delay separation, not to cause transition.
+- The article never states the key quantitative fact: at the wall mu d2u/dy2 = dp/dx, so an adverse gradient forces an inflection point in the profile; laminar separation already occurs for very mild deceleration (Falkner-Skan beta = -0.1988; Howarth's linearly decelerating flow separates after a 12 % velocity drop).
+- Status: proposed, not yet edited.

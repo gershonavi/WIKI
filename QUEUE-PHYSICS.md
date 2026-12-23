@@ -634,6 +634,6 @@
 - [x] AdS black hole
 - [x] AdS/QCD correspondence
 - [x] Advection
-- [ ] Adverse pressure gradient
+- [x] Adverse pressure gradient
 - [ ] Aerodynamic force
 - [x] Feynman checkerboard
