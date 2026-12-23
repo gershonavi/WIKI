@@ -1602,3 +1602,8 @@
 - Grammar: "The model has given its name in 1980" should be "The model was given its name in 1980".
 - The article gives no results at all: the T = 0 degeneracy at kappa = -J2/J1 = 1/2 (multiphase point, residual entropy ln of the golden ratio per spin in the axial chain), the mean-field Lifshitz point kappa = 1/4 and the modulation cos q = 1/(4 kappa) are missing.
 - Status: proposed, not yet edited.
+
+## 550. Annular fin
+- Efficiency formula is garbled: the factor 2r1/(beta (r2^2 - r1^2)) belongs outside, and the denominator is I0(beta r1) K1(beta r2) + K0(beta r1) I1(beta r2). Correct: eta = [2 r1 / (beta (r2^2 - r1^2))] [K1(beta r1) I1(beta r2) - I1(beta r1) K1(beta r2)] / [I0(beta r1) K1(beta r2) + K0(beta r1) I1(beta r2)]. As printed, "r2^2 - r1^2 K0(...) I1(...) + I0(...) K1(...)" is dimensionally inconsistent.
+- Heat loss: the sentence says "the maximum possible heat loss ... occurs when the fin is isothermal" and then gives the formula for the actual fin's Q with C1, C2 that are never defined (C1 = K1(beta r2)/D, C2 = I1(beta r2)/D with the D above; adiabatic tip). Q_max = 2 h pi (r2^2 - r1^2)(Tb - Te) is not given.
+- Status: proposed, not yet edited.

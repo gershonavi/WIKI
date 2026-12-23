@@ -669,7 +669,7 @@
 - [x] Angular momentum of light
 - [x] Angular velocity tensor
 - [x] ANNNI model
-- [ ] Annular fin
+- [x] Annular fin
 - [ ] Anode ray
 - [ ] Anomalous magnetic dipole moment
 - [ ] Anti-de Sitter space
