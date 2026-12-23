@@ -1457,3 +1457,8 @@
 - "It was already known in the 19th century, that partial aether dragging requires the relative velocity of aether and matter to be different for light of different colours - which is evidently not the case." The drag coefficient does depend on colour: Lorentz (1895) derived the dispersion term -(lambda/n) dn/dlambda and Zeeman confirmed it experimentally (1914-1915). The objection was to Fresnel's mechanical picture, not to the wavelength dependence itself.
 - Lorentz/Einstein section: "This is identical to [[Fresnel equation]]" links to the Fresnel equations (reflection/transmission amplitudes); it should refer to the Fresnel drag coefficient.
 - Status: proposed, not yet edited.
+
+## 523. Affleck-Dine mechanism
+- "The AD mechanism must have occurred during or after the reheating event that followed cosmic inflation": the AD condensate acquires its large value and initial phase during inflation, and the baryon number is generated when H drops to the soft mass m, which in many scenarios happens before reheating is complete. "During or after reheating" is too restrictive.
+- "This occurs due to interactions of the scalars with the inflaton field, resulting in CP violations": CP violation comes from the relative phase between the condensate and the A-term (and Hubble-induced A-terms); the baryon number is the angular motion r^2 dtheta/dt of the condensate in field space. The article never explains this core mechanism.
+- Status: proposed, not yet edited.
