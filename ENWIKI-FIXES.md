@@ -1292,3 +1292,9 @@
 ## 492. Absolute rotation
 - "Special relativity": "The Sagnac experiment and later similar experiments showed that a stationary object on the surface of the Earth appears to rotate once per rotation of the Earth" (tagged citation needed). Sagnac's 1913 apparatus rotated on a turntable; the Earth's rotation was detected optically by Michelson and Gale (1925: 0.230 ± 0.005 fringe observed vs 0.236 ± 0.002 expected). Suggest naming Michelson–Gale (and Hafele–Keating 1971) and citing them.
 - Status: proposed, not yet edited.
+
+## 493. Absorption (acoustics)
+- Lead: "soft, pliable, or porous materials (like cloths) serve as good acoustic insulators - absorbing most sound" conflates absorption (reducing reflection inside a room) with insulation (blocking transmission, which needs mass and airtightness); porous absorbers are poor insulators.
+- "Soundproofing aims to absorb as much sound energy … as possible": soundproofing is mainly about blocking transmission; absorption is a secondary measure.
+- "Electrical and mechanical analogy": "since dissipation solely relies on the resistive element it is independent of frequency" — a frequency-independent resistance is an idealisation, not a consequence of dissipation being resistive; the sentence reads as a non-sequitur.
+- Status: proposed, not yet edited.

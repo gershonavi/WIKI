@@ -607,7 +607,7 @@
 - [x] Abraham–Lorentz force
 - [x] Abrikosov vortex
 - [x] Absolute rotation
-- [ ] Absorption (acoustics)
+- [x] Absorption (acoustics)
 - [ ] Absorption cross section
 - [ ] Absorption refrigerator
 - [ ] Absorption spectroscopy
