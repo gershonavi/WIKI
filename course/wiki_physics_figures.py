@@ -31633,6 +31633,41 @@ def xa36_ads_qcd():
     fig.tight_layout()
     save('XA36-1-ads-qcd')
 
+@fig('XA37-1-advection')
+def xa37_advection():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    L, nx = 10.0, 200
+    dx = L / nx
+    x = (np.arange(nx) + 0.5) * dx
+    u, C = 1.0, 0.5
+    dt = C * dx / u
+    psi0 = np.exp(-((x - 2) / 0.3) ** 2)
+    psi = psi0.copy()
+    nsteps = int(round(5.0 / dt))
+    for _ in range(nsteps):
+        psi = psi - C * (psi - np.roll(psi, 1))
+    exact = np.exp(-((x - 7) / 0.3) ** 2)
+    a1.plot(x, psi0, color=INK, ls=':', lw=1.5, label='t = 0')
+    a1.plot(x, exact, color=BLUE, lw=2, label='exact at t = 5:  psi0(x - u t)')
+    a1.plot(x, psi, color=RED, lw=2, label='first-order upwind, C = 0.5')
+    a1.set_xlabel('x')
+    a1.set_ylabel('psi')
+    a1.set_title('advection of a pulse, u = 1: numerical diffusion')
+    a1.legend(frameon=False, fontsize=8, loc='upper left')
+    a1.set_ylim(0, 1.25)
+    xr = np.linspace(-500, 12500, 1200)
+    uu, D = 0.5, 10.0
+    for t, col, lab in [(600, GREEN, 't = 10 min'), (3600, ORANGE, 't = 1 h'), (3 * 3600, BLUE, 't = 3 h'), (6 * 3600, RED, 't = 6 h')]:
+        c = np.exp(-(xr - uu * t) ** 2 / (4 * D * t)) / np.sqrt(4 * np.pi * D * t)
+        a2.plot(xr / 1000, c * 1000, color=col, lw=2, label=lab)
+    a2.set_xlabel('distance downstream (km)')
+    a2.set_ylabel('concentration per unit mass (1/km)')
+    a2.set_title('ink in a river: u = 0.5 m/s, D = 10 m^2/s')
+    a2.legend(frameon=False)
+    fig.tight_layout()
+    save('XA37-1-advection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
