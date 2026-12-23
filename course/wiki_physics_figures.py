@@ -32563,6 +32563,36 @@ def xa62_anderson_localization():
     a2.legend(fontsize=9, loc='lower right')
     save('XA62-1-anderson-localization')
 
+@fig('XA63-1-anderson-rule')
+def xa63_anderson_rule():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4), gridspec_kw={'width_ratios': [1.4, 1]})
+    mats = [('Si', 4.05, 1.12), ('Ge', 4.0, 0.66), ('GaAs', 4.07, 1.43), ('AlAs', 3.5, 2.16),
+            ('GaP', 4.3, 2.21), ('InP', 4.35, 1.35), ('InAs', 4.9, 0.36), ('GaSb', 4.06, 0.73)]
+    for i, (n_, chi, eg) in enumerate(mats):
+        a1.add_patch(plt.Rectangle((i - 0.35, -chi), 0.7, 0.6, color=BLUE, alpha=0.5))
+        a1.add_patch(plt.Rectangle((i - 0.35, -chi - eg - 0.6), 0.7, 0.6, color=RED, alpha=0.5))
+        a1.text(i, -chi + 0.65, n_, ha='center', fontsize=9)
+    a1.axhline(0, color=INK, lw=1)
+    a1.text(-0.4, 0.1, 'vacuum level (aligned by Anderson rule)', fontsize=8)
+    a1.set_xlim(-0.6, len(mats) - 0.4)
+    a1.set_ylim(-7.4, 0.6)
+    a1.set_xticks([])
+    a1.set_ylabel('energy (eV)')
+    a1.set_title('band edges from electron affinity and gap\n(blue: conduction band, red: valence band)', fontsize=10)
+    labels = ['common anion', 'Anderson rule', '60:40 rule', '65:35 rule']
+    vals = [0.0, 0.16, 0.63, 0.55]
+    a2.axhspan(0.48, 0.58, color=GREEN, alpha=0.25)
+    a2.axhline(0.53, color=GREEN, lw=1.5)
+    a2.text(-0.4, 0.60, 'measurements: 0.53 +/- 0.05 eV', color=GREEN, fontsize=8)
+    a2.bar(range(4), vals, color=[INK, BLUE, ORANGE, RED], width=0.6)
+    for i_, v_ in enumerate(vals):
+        a2.text(i_, v_ + 0.015, '%.2f' % v_, ha='center', fontsize=9)
+    a2.set_xticks(range(4)); a2.set_xticklabels(labels, fontsize=8, rotation=15)
+    a2.set_ylabel('valence band offset GaAs/AlAs (eV)')
+    a2.set_title('predictions vs experiment')
+    a2.set_ylim(0, 0.8)
+    save('XA63-1-anderson-rule')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
