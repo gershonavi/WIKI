@@ -32130,6 +32130,32 @@ def xa49_aqft():
     fig.tight_layout()
     save('XA49-1-aqft')
 
+@fig('XA50-1-alpha-process')
+def xa50_alpha_process():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    steps = ['C12>O16', 'O16>Ne20', 'Ne20>Mg24', 'Mg24>Si28', 'Si28>S32', 'S32>Ar36',
+             'Ar36>Ca40', 'Ca40>Ti44', 'Ti44>Cr48', 'Cr48>Fe52', 'Fe52>Ni56']
+    Q = [7.16, 4.73, 9.32, 9.98, 6.95, 6.64, 7.04, 5.13, 7.70, 7.94, 8.00]
+    a1.bar(range(len(Q)), Q, color=[BLUE] * 7 + [ORANGE] * 4)
+    a1.set_xticks(range(len(Q)))
+    a1.set_xticklabels(steps, rotation=60, fontsize=8)
+    a1.set_ylabel('Q value of (alpha, gamma) capture (MeV)')
+    a1.set_title('the alpha ladder (orange: radioactive products)')
+    A = [4, 12, 16, 20, 24, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64]
+    BA = [7.074, 7.680, 7.976, 8.032, 8.261, 8.448, 8.493, 8.520, 8.551, 8.533, 8.572, 8.610, 8.643, 8.583, 8.529]
+    a2.plot(A, BA, 'o-', color=BLUE, lw=1.5, label='alpha nuclides (N = Z)')
+    a2.plot([56, 62], [8.7903, 8.7945], 's', color=RED, label='Fe-56 and Ni-62 (most bound)')
+    a2.text(53, 8.83, 'Ni-62: 8.7945', color=RED, fontsize=8)
+    a2.text(41, 8.75, 'Fe-56: 8.7903', color=RED, fontsize=8)
+    a2.set_xlabel('mass number  A')
+    a2.set_ylabel('binding energy per nucleon (MeV)')
+    a2.set_title('binding energy along the ladder')
+    a2.set_ylim(7.0, 8.95)
+    a2.legend(frameon=False, loc='lower right')
+    fig.tight_layout()
+    save('XA50-1-alpha-process')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
