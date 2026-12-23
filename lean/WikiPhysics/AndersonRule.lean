@@ -66,6 +66,5 @@ theorem voltage_split (q N1 N2 x1 x2 e1 e2 : ℝ) (hq : q ≠ 0) (hN1 : N1 ≠ 0
   have hx1 : x1 = N2 * x2 / N1 := by field_simp; linarith
   subst hx1
   field_simp
-  ring
 
 end WikiPhysics.AndersonRule
