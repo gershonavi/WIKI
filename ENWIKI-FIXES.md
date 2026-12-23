@@ -1332,3 +1332,8 @@
 - Short description "Nonlinear process in fluid dynamics" and "These are examples of nonlinear processes": string instability already appears in linear car-following models (e.g. the linearised optimal-velocity model is unstable when V′ > a/2); nonlinearity only saturates the growing wave. Suggest rewording and adding the linear stability criterion.
 - "In traffic": no figure is given for the backward propagation speed of stop-and-go waves (empirically ≈ 15 ± 5 km/h); suggested addition with a source.
 - Status: proposed, not yet edited.
+
+## 500. Accretion (astrophysics)
+- "Accretion of stars": "Classical T Tauri stars evolve into weakly lined T Tauri stars. This happens after about 1 million years" and a few sentences later "The classical T Tauri stage lasts about 10 million years" — contradictory; observed disc lifetimes are a few Myr (half gone by ≈ 2–3 Myr), with ≈ 10 Myr as an upper end.
+- "Accretion of planets": "Some dynamics in the disk, such as dynamical friction, are necessary to allow orbiting gas to lose angular momentum" — gas loses angular momentum through turbulent/magnetic viscosity (e.g. MRI) and winds/jets; dynamical friction acts on massive bodies, not on the gas. The following sentence ("Occasionally, this can result in stellar surface fusion (see Bondi accretion)") does not follow.
+- Status: proposed, not yet edited.

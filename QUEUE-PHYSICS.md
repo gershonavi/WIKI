@@ -614,7 +614,7 @@
 - [x] Accelerating expansion of the universe
 - [x] Acceptor (semiconductors)
 - [x] Accordion effect
-- [ ] Accretion (astrophysics)
+- [x] Accretion (astrophysics)
 - [ ] Acoustic dispersion
 - [x] Acoustic Doppler velocimetry
 - [ ] Acoustic holography
