@@ -30702,6 +30702,33 @@ def xa07_maxwell_1865():
     f.tight_layout()
     save('XA07-1-maxwell-1865')
 
+@fig('XA08-1-abbe-sine')
+def xa08_abbe_sine():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    M = 4.0
+    ao = np.linspace(0.01, np.radians(60), 300)
+    ai_sine = np.arcsin(np.sin(ao) / M)
+    ai_tan = np.arctan(np.tan(ao) / M)
+    a1.plot(np.degrees(ao), np.sin(ao) / np.sin(ai_sine), color=BLUE, label='aplanatic system: sin law holds')
+    a1.plot(np.degrees(ao), np.sin(ao) / np.sin(ai_tan), color=RED, ls='--', label='thin lens: tan law, sin ratio drifts')
+    a1.axhline(M, color=INK, lw=0.6)
+    a1.set_xlabel('object-space ray angle (degrees)'); a1.set_ylabel('sin(object angle) / sin(image angle)')
+    a1.set_title('magnification seen by each zone of the aperture (M = 4)', fontsize=9.5)
+    a1.legend(fontsize=7.5, loc='upper left')
+    a1.text(3, 2.7, 'zones with different magnification\nsmear an off-axis point: coma', fontsize=8, color=RED)
+    a1.set_ylim(2.0, 4.5)
+    na = np.linspace(0.1, 1.5, 300); lam = 546.07
+    a2.plot(na, lam / (2 * na), color=BLUE)
+    for nm, nmax, col in [('air', 1.0, ORANGE), ('water 1.333', 1.333, GREEN), ('oil 1.518', 1.518, RED)]:
+        a2.axvline(nmax, color=col, ls=':', label='largest possible NA in ' + nm)
+    a2.plot([1.4], [lam / 2.8], 'o', color=INK)
+    a2.text(0.62, 330, '100×/1.40 oil objective:\nd = 546 nm / 2.8 = 195 nm', fontsize=8)
+    a2.set_xlabel('numerical aperture NA = n sin α'); a2.set_ylabel('Abbe resolution λ/(2 NA)  (nm)')
+    a2.set_ylim(0, 1000); a2.legend(fontsize=7.5, loc='upper center')
+    a2.set_title('why the sine condition matters at high aperture', fontsize=9.5)
+    f.tight_layout()
+    save('XA08-1-abbe-sine')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
