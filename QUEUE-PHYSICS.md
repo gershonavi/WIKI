@@ -663,7 +663,7 @@
 - [x] An Exceptionally Simple Theory of Everything
 - [x] Anderson impurity model
 - [x] Anderson localization
-- [ ] Anderson's rule
+- [x] Anderson's rule
 - [ ] Angle-resolved photoemission spectroscopy
 - [ ] Angular momentum coupling
 - [ ] Angular momentum of light

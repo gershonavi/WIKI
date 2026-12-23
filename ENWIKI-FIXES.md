@@ -1569,3 +1569,8 @@
 - "If d is 1 or 2, and W is arbitrary" - W must be nonzero (W > 0); for W = 0 the states are Bloch waves and spread ballistically.
 - "Comparison with diffusion" presents the maximal-entropy random walk as "repairing" the disagreement with quantum mechanics; MERW reproduces the stationary ground-state density, not wave dynamics or localization of excited states, and the section should say so.
 - Status: proposed, not yet edited.
+
+## 544. Anderson's rule
+- Table: electron affinity of AlAs is given as 2.62 eV. The usual value is about 3.5 eV. With 2.62 eV the rule would put the AlAs valence band 0.72 eV ABOVE that of GaAs (a staggered/type-II alignment and a conduction-band offset larger than the gap difference), contradicting the type-I GaAs/AlAs alignment the article's own example describes. The AlAs gap (2.16 eV) is indirect (X); the direct gap is about 3.0 eV.
+- Limitations: the "60:40 rule" is presented without noting that later measurements (1980s) revised the GaAs/AlGaAs split to about 65:35 (valence offset about 0.53 eV for GaAs/AlAs).
+- Status: proposed, not yet edited.
