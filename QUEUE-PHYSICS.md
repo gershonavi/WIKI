@@ -637,3 +637,65 @@
 - [x] Adverse pressure gradient
 - [x] Aerodynamic force
 - [x] Feynman checkerboard
+
+### בינונית — מושגים, קבוצה 2 (23.12.2026)
+המשך לפי סדר האלף-בית, אחרי "Aerodynamic force" (בלי אישים, מוסדות, מתקנים ורשימות). לפני כל ערך בודקים שוב אם יש ערך עברי בשם אחר.
+- [ ] Aerodynamic potential-flow code
+- [ ] Aether drag hypothesis
+- [ ] Affleck–Dine mechanism
+- [ ] AGT correspondence
+- [ ] Air separation
+- [ ] Aircraft flight mechanics
+- [ ] Aircraft gross weight
+- [ ] Airflow
+- [ ] Alfvén wave
+- [ ] Algebraic quantum field theory
+- [ ] Alpha process
+- [ ] Alpher–Bethe–Gamow paper
+- [ ] Altermagnetism
+- [ ] Alternative stress measures
+- [ ] Aluminium gallium phosphide
+- [ ] Ambient noise level
+- [ ] Ambient pressure
+- [ ] Amplified spontaneous emission
+- [ ] Amplituhedron
+- [ ] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
+- [ ] An Exceptionally Simple Theory of Everything
+- [ ] Anderson impurity model
+- [ ] Anderson localization
+- [ ] Anderson's rule
+- [ ] Angle-resolved photoemission spectroscopy
+- [ ] Angular momentum coupling
+- [ ] Angular momentum of light
+- [ ] Angular velocity tensor
+- [ ] ANNNI model
+- [ ] Annular fin
+- [ ] Anode ray
+- [ ] Anomalous magnetic dipole moment
+- [ ] Anti-de Sitter space
+- [ ] Anti-gravity
+- [ ] Anti-symmetric operator
+- [ ] Antibubble
+- [ ] Antimatter tests of Lorentz violation
+- [ ] Antiresonance
+- [ ] Anyon
+- [ ] Apparent horizon
+- [ ] Apparent viscosity
+- [ ] Apparent weight
+- [ ] Appleton–Hartree equation
+- [ ] Apsidal precession
+- [ ] Archaeoacoustics
+- [ ] Area density
+- [ ] Aspect's experiment
+- [ ] Asteroseismology
+- [ ] Astigmatism (optical systems)
+- [ ] Astrophysical fluid dynamics
+- [ ] Astrophysical jet
+- [ ] Astrophysical X-ray source
+- [ ] Asymptotic freedom
+- [ ] Asymptotic homogenization
+- [ ] Asymptotically flat spacetime
+- [ ] Atmospheric diffraction
+
+### ויקיפדיה הרוסית — ערכי פיזיקה בלי מקבילה באנגלית ובעברית
+יתווספו אחרי קבוצה 2.
