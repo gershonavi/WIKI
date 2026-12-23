@@ -675,7 +675,7 @@
 - [x] Anti-de Sitter space
 - [x] Anti-gravity
 - [x] Anti-symmetric operator
-- [ ] Antibubble
+- [x] Antibubble
 - [ ] Antimatter tests of Lorentz violation
 - [ ] Antiresonance
 - [ ] Anyon
