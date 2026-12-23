@@ -55,8 +55,8 @@ theorem quench_factor_two :
 
 theorem landau_zener_gamma :
     (0.6283 : ℝ) ≤ 2 * Real.pi * 0.1 ∧ 2 * Real.pi * 0.1 ≤ (0.6284 : ℝ) := by
-  have h1 := Real.pi_gt_3141592
-  have h2 := Real.pi_lt_3141593
+  have h1 := Real.pi_gt_d6
+  have h2 := Real.pi_lt_d6
   constructor <;> linarith
 
 theorem isotope_ratio_difference :
