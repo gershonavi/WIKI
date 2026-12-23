@@ -1260,3 +1260,8 @@
 - Impetus for change: "drifts of up to 2×10⁻⁸ kilograms (20 μg) per year in the national prototype kilograms" — the observed drifts (≈ 50 µg in the 1989 verification) accumulated over about a century, i.e. well under 1 µg per year; "per year" overstates the drift by about two orders of magnitude.
 - Temperature: "a mise en pratique … last updated in 1990" — ITS-90 dates from 1990, but the mise en pratique for the kelvin (MeP-K) was revised in 2019 for the redefinition.
 - Status: proposed, not yet edited.
+
+## 487. 6D (2,0) superconformal field theory
+- No factual error found. The article is a stub: it never states the ADE classification, the 16/32 supercharge count, the tensor multiplet content, the anomaly coefficient c = 4·d·h + r (c = 4N³ − 3N − 1 for A_{N−1}), the AdS₇×S⁴ dual or the reduction to 5D/4D maximal SYM; suggested expansion with sources (Witten 1995; Strominger 1995; Maldacena 1997; Beem–Lemos–Rastelli–van Rees 2015).
+- "Developed by Mikhail Khovanov around 2000": Khovanov's paper appeared on arXiv in 1999 (published 2000); "around 2000" is acceptable.
+- Status: proposed, not yet edited.
