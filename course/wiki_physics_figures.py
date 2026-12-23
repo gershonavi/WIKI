@@ -31999,6 +31999,36 @@ def xa45_aircraft_flight_mechanics():
     fig.tight_layout()
     save('XA45-1-aircraft-flight-mechanics')
 
+@fig('XA46-1-aircraft-gross-weight')
+def xa46_aircraft_gross_weight():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    oew, mzfw, mlw, mtow, mtw = 41.4, 62.7, 66.4, 79.0, 79.2
+    a1.bar([0], [oew], color=INK, label='operating empty weight')
+    a1.bar([0], [mzfw - oew], bottom=[oew], color=BLUE, label='max payload (to MZFW)')
+    a1.bar([0], [mtow - mzfw], bottom=[mzfw], color=ORANGE, label='fuel (to MTOW)')
+    a1.bar([0], [mtw - mtow], bottom=[mtow], color=RED, label='taxi fuel (to MTW)')
+    for val, lab in [(mzfw, 'MZFW 62.7 t'), (mlw, 'MLW 66.4 t'), (mtow, 'MTOW 79.0 t')]:
+        a1.axhline(val, color=GREEN if lab.startswith('MLW') else INK, ls='--', lw=1)
+        a1.text(0.45, val + (0.5 if not lab.startswith('MZFW') else -3.5), lab, fontsize=9)
+    a1.set_xlim(-0.6, 1.4)
+    a1.set_xticks([])
+    a1.set_ylabel('mass (tonnes)')
+    a1.set_ylim(0, 90)
+    a1.set_title('weight limits of a 737-800 class airliner (approx.)')
+    a1.legend(frameon=False, fontsize=8, loc='lower right')
+    r = np.linspace(1.0, 1.6, 200)
+    V, LD, c, g = 230.0, 17.0, 1.7e-5, 9.81
+    a2.plot(r, V * LD / (c * g) * np.log(r) / 1000, color=BLUE, lw=2)
+    rr = mtow / mlw
+    a2.plot([rr], [V * LD / (c * g) * np.log(rr) / 1000], 'o', color=RED)
+    a2.text(rr + 0.03, V * LD / (c * g) * np.log(rr) / 1000 - 1500, 'MTOW -> MLW:\n%.0f km' % (V * LD / (c * g) * np.log(rr) / 1000), color=RED, fontsize=9)
+    a2.set_xlabel('weight ratio  W_initial / W_final')
+    a2.set_ylabel('range (km)')
+    a2.set_title('Breguet range: V = 230 m/s, L/D = 17, TSFC = 0.6 /h')
+    fig.tight_layout()
+    save('XA46-1-aircraft-gross-weight')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
