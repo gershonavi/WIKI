@@ -1254,3 +1254,9 @@
 - "the mine in Malaysia was the focus of a US$100 million cleanup" — the site was a monazite-processing plant and waste dumps, not a mine; "the project is expected to entail in the summer of 2011, the removal of …" is garbled and outdated.
 - "$164,000" — currency not specified (US$ or RM?).
 - Status: proposed, not yet edited.
+
+## 486. 2019 revision of the SI
+- Impact on base unit definitions: "for example, in 2019, the speed of light was defined as exactly 299792458 metres per second" — c was fixed in 1983 (17th CGPM), as the article itself says under "Impetus for change".
+- Impetus for change: "drifts of up to 2×10⁻⁸ kilograms (20 μg) per year in the national prototype kilograms" — the observed drifts (≈ 50 µg in the 1989 verification) accumulated over about a century, i.e. well under 1 µg per year; "per year" overstates the drift by about two orders of magnitude.
+- Temperature: "a mise en pratique … last updated in 1990" — ITS-90 dates from 1990, but the mise en pratique for the kelvin (MeP-K) was revised in 2019 for the redefinition.
+- Status: proposed, not yet edited.
