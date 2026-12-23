@@ -585,3 +585,4 @@ import WikiPhysics.AndersonRule
 import WikiPhysics.ARPES
 import WikiPhysics.AngularMomentumCoupling
 import WikiPhysics.AngularMomentumOfLight
+import WikiPhysics.AngularVelocityTensor

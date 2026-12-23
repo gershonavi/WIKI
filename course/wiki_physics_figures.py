@@ -32727,6 +32727,41 @@ def xa66_light_angular_momentum():
     a.set_title('torque on a half-wave plate', fontsize=10)
     save('XA66-1-light-angular-momentum')
 
+@fig('XA67-1-angular-velocity-tensor')
+def xa67_angular_velocity_tensor():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    R, w = 1.0, 1.0
+    th = np.linspace(0, 2 * np.pi, 200)
+    a1.plot(R * np.cos(th), R + R * np.sin(th), color=INK, lw=1.5)
+    a1.axhline(0, color=INK, lw=1)
+    pts = []
+    for rr in (0.35, 0.7, 1.0):
+        for t in np.linspace(0, 2 * np.pi, 12, endpoint=False):
+            pts.append((rr * np.cos(t), R + rr * np.sin(t)))
+    pts.append((0, R))
+    P = np.array(pts)
+    V = np.array([w * R, 0.0])
+    rel = P - np.array([0, R])
+    vel = V + np.c_[w * rel[:, 1], -w * rel[:, 0]]
+    a1.quiver(P[:, 0], P[:, 1], vel[:, 0], vel[:, 1], color=BLUE, angles='xy', scale_units='xy', scale=2.5, width=0.004)
+    a1.plot([0], [0], 'o', color=RED, ms=7)
+    a1.text(0.08, -0.22, 'contact point: v = 0\n(instantaneous axis)', color=RED, fontsize=8)
+    a1.text(-1.25, 2.2, 'v = V + omega x r,  V = omega R  (rolling)', fontsize=8)
+    a1.set_aspect('equal'); a1.set_xlim(-1.4, 1.6); a1.set_ylim(-0.5, 2.4)
+    a1.set_title('velocity field of a rolling wheel'); a1.axis('off')
+    lat = np.linspace(5, 90, 300)
+    Tsid = 23.9345
+    a2.plot(lat, Tsid / np.sin(np.radians(lat)), color=GREEN, lw=2)
+    for name, phi in (('Paris 48.85', 48.85), ('Jerusalem 31.78', 31.78), ('North Pole', 90)):
+        T = Tsid / np.sin(np.radians(phi))
+        a2.plot([phi], [T], 'o', color=ORANGE)
+        a2.text(phi + 1.5, T + 3, '%s: %.1f h' % (name, T), fontsize=8)
+    a2.set_ylim(0, 120)
+    a2.set_xlabel('latitude (degrees)')
+    a2.set_ylabel('Foucault precession period (hours)')
+    a2.set_title('vertical component of Earth rotation: omega sin(latitude)')
+    save('XA67-1-angular-velocity-tensor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
