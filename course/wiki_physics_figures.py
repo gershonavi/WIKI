@@ -32348,6 +32348,38 @@ def xa56_ambient_pressure():
     fig.tight_layout()
     save('XA56-1-ambient-pressure')
 
+@fig('XA57-1-ase')
+def xa57_ase():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    nu = np.linspace(-2, 2, 800)
+    g = np.exp(-4 * np.log(2) * nu ** 2)
+    for gL, col in [(0.01, INK), (3, GREEN), (10, ORANGE), (30, RED)]:
+        if gL < 0.1:
+            S = g
+            lab = 'spontaneous (no gain)'
+        else:
+            S = np.exp(gL * g) - 1
+            lab = 'g0 L = %g' % gL
+        a1.plot(nu, S / S.max(), color=col, lw=2, label=lab)
+    a1.set_xlabel('frequency offset / gain bandwidth (FWHM)')
+    a1.set_ylabel('normalised ASE spectrum')
+    a1.set_title('gain narrowing: width ~ gain width / sqrt(g0 L)')
+    a1.legend(frameon=False, fontsize=8)
+    G = np.logspace(0, 4, 300)
+    for nsp, col in [(1.0, BLUE), (1.5, ORANGE), (2.0, RED)]:
+        NF = 2 * nsp * (G - 1) / G + 1 / G
+        a2.plot(10 * np.log10(G), 10 * np.log10(NF), color=col, lw=2, label='n_sp = %g' % nsp)
+    a2.axhline(10 * np.log10(2), color=INK, ls=':', lw=1)
+    a2.text(1, 3.25, 'quantum limit 3 dB', fontsize=8)
+    a2.set_xlabel('amplifier gain (dB)')
+    a2.set_ylabel('noise figure (dB)')
+    a2.set_title('ASE sets the noise figure of an optical amplifier')
+    a2.legend(frameon=False, loc='lower right')
+    a2.set_ylim(0, 7)
+    fig.tight_layout()
+    save('XA57-1-ase')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

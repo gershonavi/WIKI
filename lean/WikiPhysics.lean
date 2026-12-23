@@ -575,3 +575,4 @@ import WikiPhysics.StressMeasures
 import WikiPhysics.AlGaP
 import WikiPhysics.AmbientNoise
 import WikiPhysics.AmbientPressure
+import WikiPhysics.AmplifiedSpontaneousEmission
