@@ -626,7 +626,7 @@
 - [x] Acoustic waveguide
 - [x] Acousto-optics
 - [x] Action at a distance
-- [ ] Activation product
+- [x] Activation product
 - [ ] Active laser medium
 - [ ] Adaptive feedback cancellation
 - [ ] Adiabatic theorem

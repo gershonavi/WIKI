@@ -1392,3 +1392,8 @@
 - "action ... integral over the difference between potential energy and kinetic energy": the Lagrangian is L = T − V (kinetic minus potential), not potential minus kinetic.
 - Newton's law stated as force "proportional to their mass": it is proportional to the product of the two masses.
 - Status: proposed, not yet edited.
+
+## 511. Activation product
+- Table row for Cl-36: half-life printed as "( 0.01 ± 0.03 ) × 10^5 y", which is physically meaningless (consistent with zero). LNHB gives (3.01 ± 0.02) × 10^5 y.
+- Table row for Be-10: (1.51 ± 0.06) × 10^6 y is the old value; the current accepted value is (1.387 ± 0.012) × 10^6 y (Chmeleff et al. 2010; Korschinek et al. 2010).
+- Status: proposed, not yet edited.
