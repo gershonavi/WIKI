@@ -31668,6 +31668,42 @@ def xa37_advection():
     fig.tight_layout()
     save('XA37-1-advection')
 
+@fig('XA38-1-adverse-pressure-gradient')
+def xa38_adverse_pressure_gradient():
+    import numpy as np
+    from scipy.integrate import solve_ivp
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    cases = [(1.0, 1.2326, BLUE, 'beta = 1 (stagnation, favourable)'),
+             (0.0, 0.4696, GREEN, 'beta = 0 (Blasius, flat plate)'),
+             (-0.1, 0.3193, ORANGE, 'beta = -0.1 (adverse)'),
+             (-0.1988, 0.0, RED, 'beta = -0.1988 (separation)')]
+    for b, f2, col, lab in cases:
+        s = solve_ivp(lambda t, y: [y[1], y[2], -y[0] * y[2] - b * (1 - y[1] ** 2)],
+                      [0, 6], [0, 0, f2], rtol=1e-9, atol=1e-12, dense_output=True)
+        eta = np.linspace(0, 6, 300)
+        a1.plot(s.sol(eta)[1], eta, color=col, lw=2, label=lab)
+    a1.set_xlabel('u / U_e')
+    a1.set_ylabel('similarity coordinate  eta')
+    a1.set_title('Falkner-Skan boundary-layer profiles')
+    a1.legend(frameon=False, fontsize=8, loc='upper left')
+    a1.set_xlim(0, 1.05)
+    xi = np.linspace(0, 0.2, 300)
+    lam = -0.075 * (1 - (1 - xi) ** 6) / (1 - xi) ** 6
+    a2.plot(xi, lam, color=BLUE, lw=2, label='Thwaites:  lambda = theta^2 U_e\' / nu')
+    a2.axhline(-0.09, color=RED, ls='--', lw=1)
+    a2.text(0.005, -0.097, 'separation criterion  lambda = -0.09', color=RED, fontsize=9)
+    a2.axvline(0.1232, color=ORANGE, ls=':', lw=1.5)
+    a2.text(0.126, -0.02, 'Thwaites  x/L = 0.123', color=ORANGE, fontsize=9)
+    a2.axvline(0.1199, color=GREEN, ls=':', lw=1.5)
+    a2.text(0.126, -0.035, 'exact (Howarth)  x/L = 0.120', color=GREEN, fontsize=9)
+    a2.set_xlabel('x / L')
+    a2.set_ylabel('Thwaites parameter  lambda')
+    a2.set_title('linearly decelerating flow  U_e = U_0 (1 - x/L)')
+    a2.set_ylim(-0.15, 0.01)
+    a2.legend(frameon=False, loc='lower left')
+    fig.tight_layout()
+    save('XA38-1-adverse-pressure-gradient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
