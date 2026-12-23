@@ -610,7 +610,7 @@
 - [x] Absorption (acoustics)
 - [x] Absorption cross section
 - [x] Absorption refrigerator
-- [ ] Absorption spectroscopy
+- [x] Absorption spectroscopy
 - [ ] Accelerating expansion of the universe
 - [ ] Acceptor (semiconductors)
 - [ ] Accordion effect

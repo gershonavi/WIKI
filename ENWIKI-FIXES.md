@@ -1308,3 +1308,9 @@
 - "Principles": "Common absorption refrigerators use a refrigerant with a very low boiling point (less than −18 °C)" and, in the next sentence, "absorption refrigerators typically use ammonia or water" — water boils at 100 °C at 1 atm; water/LiBr machines work because the evaporator is under deep vacuum (≈ 0.9 kPa at 5 °C). The first sentence should be limited to ammonia systems.
 - "Single pressure absorption refrigeration": "This pressure is typically 14–16 atm, putting the dew point of ammonia at about 35 °C" — ammonia's vapour pressure is 13.5 bar at 35 °C; 14–16 atm (14.2–16.2 bar) corresponds to about 37–41 °C.
 - Status: proposed, not yet edited.
+
+## 496. Absorption spectroscopy
+- "Atomic and molecular physics": "measurements of the Lamb shift are now used to determine the fine-structure constant" — hydrogen spectroscopy is used to determine the Rydberg constant and the proton radius; α is determined from the electron g-factor and atom-recoil measurements (CODATA).
+- Table of types: ESR is listed under "Radio wave"; it is normally a microwave technique (X band ≈ 9.5 GHz).
+- "Experimental methods": "mercury lamps in the visible and ultraviolet" as examples of sources that "inherently emit a broad spectrum" — mercury lamps are line sources; broadband UV–vis spectrophotometers use deuterium and tungsten–halogen lamps. Also "one recently developed, novel source … synchrotron radiation" is dated.
+- Status: proposed, not yet edited.
