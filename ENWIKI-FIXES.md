@@ -1288,3 +1288,7 @@
 - Overview: "B(r) = Φ₀/(2πλ²) K₀(r/λ) ≈ √(λ/r) exp(−r/λ)" — the approximation drops the prefactor; for r ≫ λ it should read (Φ₀/2πλ²)·√(πλ/2r)·exp(−r/λ), since K₀(z) ≈ √(π/2z)e^{−z}.
 - "K₀(z) is a zeroth-order Bessel function" — it is the modified Bessel function of the second kind (Macdonald function), not an ordinary Bessel function.
 - Status: proposed, not yet edited.
+
+## 492. Absolute rotation
+- "Special relativity": "The Sagnac experiment and later similar experiments showed that a stationary object on the surface of the Earth appears to rotate once per rotation of the Earth" (tagged citation needed). Sagnac's 1913 apparatus rotated on a turntable; the Earth's rotation was detected optically by Michelson and Gale (1925: 0.230 ± 0.005 fringe observed vs 0.236 ± 0.002 expected). Suggest naming Michelson–Gale (and Hafele–Keating 1971) and citing them.
+- Status: proposed, not yet edited.

@@ -606,7 +606,7 @@
 - [x] Abbe sine condition
 - [x] Abraham–Lorentz force
 - [x] Abrikosov vortex
-- [ ] Absolute rotation
+- [x] Absolute rotation
 - [ ] Absorption (acoustics)
 - [ ] Absorption cross section
 - [ ] Absorption refrigerator
