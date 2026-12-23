@@ -30973,6 +30973,42 @@ def xa16_accelerating_expansion():
     f.tight_layout()
     save('XA16-1-accelerating-expansion')
 
+@fig('XA17-1-acceptor')
+def xa17_acceptor():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    a1.axhspan(1.12, 1.6, color=BLUE, alpha=0.15); a1.axhspan(-0.5, 0, color=RED, alpha=0.15)
+    a1.axhline(1.12, color=BLUE); a1.axhline(0, color=RED)
+    a1.text(0.05, 1.3, 'conduction band (E_c)', fontsize=8, color=BLUE); a1.text(0.05, -0.3, 'valence band (E_v)', fontsize=8, color=RED)
+    for x in np.linspace(0.15, 0.85, 8):
+        a1.plot([x - 0.03, x + 0.03], [0.0457, 0.0457], color=GREEN, lw=2)
+    a1.text(0.3, 0.075, 'boron acceptor level E_v + 45.7 meV', fontsize=8, color=GREEN)
+    EF = 0.0259 * np.log(1.83e19 / 1e16)
+    a1.axhline(EF, color=INK, ls='--'); a1.text(0.12, EF + 0.07, 'Fermi level, N_A = 10¹⁶ cm⁻³ (E_v + %.2f eV)' % EF, fontsize=7.5)
+    a1.set_xlim(0, 1); a1.set_ylim(-0.5, 1.6); a1.set_xticks([])
+    a1.set_ylabel('energy (eV)'); a1.set_title('band diagram of p-type silicon (300 K)', fontsize=9.5)
+    NA = np.logspace(13, 19, 200); ni = 1.01e10
+    a2.loglog(NA, NA, color=RED, label='holes p ≈ N_A')
+    a2.loglog(NA, ni ** 2 / NA, color=BLUE, label='electrons n = nᵢ²/N_A')
+    a2.fill_between(NA, 0.98e10 ** 2 / NA, 1.04e10 ** 2 / NA, color=BLUE, alpha=0.25, label='nᵢ = (1.01 ± 0.03)·10¹⁰')
+    a2.axhline(ni, color=INK, ls=':', lw=0.8)
+    a2.plot([1e16], [1.0201e4], 'o', color=INK); a2.text(1.4e16, 2e4, 'n ≈ 10⁴ cm⁻³', fontsize=8)
+    a2.set_xlabel('acceptor density N_A (cm⁻³)'); a2.set_ylabel('carrier density (cm⁻³)')
+    a2.legend(fontsize=7, loc='center left'); a2.set_title('mass-action law np = nᵢ²', fontsize=9.5)
+    T = np.linspace(20, 400, 400); k = 8.617333e-5
+    frac = []
+    for t in T:
+        Nv = 1.83e19 * (t / 300) ** 1.5
+        g = 4 / Nv * np.exp(0.0457 / (k * t))
+        p = (-1 + np.sqrt(1 + 4 * g * 1e16)) / (2 * g)
+        frac.append(p / 1e16)
+    a3.plot(T, frac, color=GREEN)
+    a3.axvline(77, color=INK, ls=':'); a3.text(80, 0.1, '77 K: 22 %', fontsize=8)
+    a3.axvline(300, color=INK, ls=':'); a3.text(230, 0.9, '300 K: 99 %', fontsize=8)
+    a3.set_xlabel('temperature (K)'); a3.set_ylabel('fraction of acceptors ionised')
+    a3.set_title('freeze-out, N_A = 10¹⁶ cm⁻³', fontsize=9.5)
+    f.tight_layout()
+    save('XA17-1-acceptor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
