@@ -65,6 +65,6 @@ theorem scalar_curvature_4d (α : ℝ) : -(4 * (4 - 1) : ℝ) / α^2 = 4 * (-3 /
 
 /-- f(r) = 1 + r²/α² equals 2 at r = α. -/
 theorem f_at_alpha (α : ℝ) (h : α ≠ 0) : 1 + α^2 / α^2 = 2 := by
-  field_simp; ring
+  rw [div_self (pow_ne_zero 2 h)]; norm_num
 
 end WikiPhysics.AntiDeSitterSpace
