@@ -32495,6 +32495,38 @@ def xa60_e8():
     a2.set_xlim(0, 280)
     save('XA60-1-e8')
 
+@fig('XA61-1-anderson-impurity')
+def xa61_anderson_impurity():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    xs = np.linspace(0.2, 4, 300)
+    ms = []
+    for x in xs:
+        U = x * np.pi
+        nu, nd = 0.9, 0.1
+        for _ in range(4000):
+            nu_new = 0.5 - np.arctan((-U / 2 + U * nd)) / np.pi
+            nd_new = 0.5 - np.arctan((-U / 2 + U * nu)) / np.pi
+            nu, nd = 0.5 * nu + 0.5 * nu_new, 0.5 * nd + 0.5 * nd_new
+        ms.append(nu - nd)
+    a1.plot(xs, ms, color=BLUE, lw=2)
+    a1.axvline(1, color=RED, ls=':', lw=1)
+    a1.text(1.05, 0.05, 'U = pi Delta', color=RED, fontsize=9)
+    a1.set_xlabel('U / (pi Delta)   (symmetric point, eps_d = -U/2)')
+    a1.set_ylabel('moment  n_up - n_down')
+    a1.set_title('mean-field (Anderson 1961) local-moment formation')
+    w = np.linspace(-1.5, 1.5, 2000)
+    U, D, TK = 2.0, 0.15, 0.03
+    hub = 0.5 * (D / np.pi) / ((w + U / 2) ** 2 + D ** 2) + 0.5 * (D / np.pi) / ((w - U / 2) ** 2 + D ** 2)
+    kondo = 0.35 * (TK / np.pi) / (w ** 2 + TK ** 2) * TK / D
+    a2.plot(w, hub, color=INK, lw=1.5, label='atomic levels eps_d, eps_d+U (width Delta)')
+    a2.plot(w, hub + kondo, color=ORANGE, lw=1.5, label='+ Kondo resonance (width ~ k_B T_K)')
+    a2.set_xlabel('energy relative to Fermi level (units of U/2)')
+    a2.set_ylabel('impurity spectral function (schematic)')
+    a2.set_title('three-peak structure at low temperature')
+    a2.legend(fontsize=8, loc='upper left')
+    a2.set_ylim(0, 2.6)
+    save('XA61-1-anderson-impurity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
