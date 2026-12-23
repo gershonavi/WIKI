@@ -30817,6 +30817,35 @@ def xa11_absolute_rotation():
     f.tight_layout()
     save('XA11-1-absolute-rotation')
 
+@fig('XA12-1-acoustic-absorption')
+def xa12_acoustic_absorption():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    fr = [125, 250, 500, 1000, 2000]
+    mats = [('acoustic ceiling tile', [.80, .90, .90, .95, .90], BLUE), ('heavy curtains', [.15, .35, .55, .75, .70], GREEN),
+            ('carpet over concrete', [.08, .25, .60, .70, .72], ORANGE), ('plywood on studs', [.30, .20, .15, .10, .09], RED),
+            ('brick', [.03, .03, .03, .04, .05], INK)]
+    for nm, v, col in mats:
+        a1.semilogx(fr, v, 'o-', color=col, label=nm, ms=4)
+    from matplotlib.ticker import NullFormatter
+    a1.set_xticks(fr); a1.set_xticklabels([str(x) for x in fr]); a1.xaxis.set_minor_formatter(NullFormatter())
+    a1.set_xlabel('frequency (Hz)'); a1.set_ylabel('absorption coefficient α'); a1.set_ylim(0, 1.05)
+    a1.legend(fontsize=7, loc='upper left', bbox_to_anchor=(0.0, 0.83)); a1.set_title('absorption coefficients of common materials', fontsize=9.5)
+    r = np.logspace(-2, 2, 400)
+    a2.semilogx(r, 4 * r / (r + 1) ** 2, color=BLUE)
+    a2.plot([1], [1], 'o', color=GREEN); a2.text(0.012, 0.95, 'matched: Z = ρc, α = 1', fontsize=8)
+    a2.plot([2], [8 / 9], 'o', color=ORANGE); a2.text(3.0, 0.86, 'Z = 2ρc: α = 8/9', fontsize=8)
+    a2.set_xlabel('surface impedance Z / ρc (real)'); a2.set_ylabel('normal-incidence α = 1 − |R|²')
+    a2.set_title('absorption is an impedance match', fontsize=9.5)
+    t = np.linspace(0, 2, 400)
+    for A, col, lab in [(88.64, BLUE, 'with acoustic ceiling, A = 88.6 m²: T₆₀ = 0.44 s'), (23.04, RED, 'plaster ceiling, A = 23.0 m²: T₆₀ = 1.68 s')]:
+        T60 = 0.161 * 240 / A
+        a3.plot(t, -60 * t / T60, color=col, label=lab)
+    a3.axhline(-60, color=INK, lw=0.6, ls=':')
+    a3.set_ylim(-80, 2); a3.set_xlabel('time after the source stops (s)'); a3.set_ylabel('sound level (dB)')
+    a3.legend(fontsize=7, loc='upper right'); a3.set_title('classroom 10 × 8 × 3 m at 500 Hz', fontsize=9.5)
+    f.tight_layout()
+    save('XA12-1-acoustic-absorption')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
