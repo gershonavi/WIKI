@@ -1418,3 +1418,8 @@
 - Notation is inconsistent: the Overview calls the 3-metric gamma_ij while the derivation calls it g_ij (and uses g for its determinant), without saying they are the same object.
 - The Lagrangian R*sqrt(-g) and the quantum replacement pi^ij -> -i delta/delta g_ij silently set 16*pi*G = 1 and hbar = 1; the units/normalisation should be stated (the Einstein-Hilbert Lagrangian carries 1/(16*pi*G)).
 - Status: proposed, not yet edited.
+
+## 516. AdS black hole
+- "is a generalization of the Kerr vacuum solution": the metric shown is non-rotating; it generalizes the Schwarzschild solution (Schwarzschild-AdS). The rotating generalization is the separate Kerr-AdS (Carter) metric.
+- The (d+1)-dimensional metric writes r^2 dOmega^2; it should be the metric on the (d-1)-sphere, dOmega_{d-1}^2, and the relation Lambda = -d(d-1)k^2/2 is not stated.
+- Status: proposed, not yet edited.

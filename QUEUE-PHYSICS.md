@@ -631,7 +631,7 @@
 - [x] Adaptive feedback cancellation
 - [x] Adiabatic theorem
 - [x] ADM formalism
-- [ ] AdS black hole
+- [x] AdS black hole
 - [ ] AdS/QCD correspondence
 - [ ] Advection
 - [ ] Adverse pressure gradient
