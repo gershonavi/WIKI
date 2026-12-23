@@ -32788,6 +32788,40 @@ def xa68_annni():
     a2.set_ylim(-0.05, 0.6)
     save('XA68-1-annni')
 
+@fig('XA69-1-annular-fin')
+def xa69_annular_fin():
+    from scipy.special import i0, i1, k0, k1
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    r1, r2 = 0.01, 0.03
+    r = np.linspace(r1, r2, 200)
+    for b, c in ((22.36, BLUE), (70.0, GREEN), (150.0, RED)):
+        D = i0(b * r1) * k1(b * r2) + k0(b * r1) * i1(b * r2)
+        th = (i0(b * r) * k1(b * r2) + k0(b * r) * i1(b * r2)) / D
+        m = b
+        th_s = np.cosh(m * (r2 - r)) / np.cosh(m * (r2 - r1))
+        a1.plot(r * 100, th, color=c, lw=2, label='annular, beta = %.0f 1/m' % b)
+        a1.plot(r * 100, th_s, color=c, lw=1, ls='--')
+    a1.plot([], [], color=INK, ls='--', lw=1, label='straight fin, same beta')
+    a1.set_xlabel('radius (cm)'); a1.set_ylabel('theta = (T - Te) / (Tb - Te)')
+    a1.set_title('temperature along the fin (r1 = 1 cm, r2 = 3 cm)')
+    a1.legend(fontsize=8)
+    def eta(b, r1, r2):
+        return 2 * r1 / (b * (r2 ** 2 - r1 ** 2)) * (k1(b * r1) * i1(b * r2) - i1(b * r1) * k1(b * r2)) / \
+            (i0(b * r1) * k1(b * r2) + k0(b * r1) * i1(b * r2))
+    X = np.linspace(0.02, 3, 200)
+    a2.plot(X, np.tanh(X) / X, color=INK, lw=2, label='straight fin (r2/r1 -> 1)')
+    for ratio, c in ((2, BLUE), (3, GREEN), (5, RED)):
+        r1_ = 1.0
+        r2_ = ratio * r1_
+        b = X / (r2_ - r1_)
+        a2.plot(X, eta(b, r1_, r2_), color=c, lw=1.6, label='annular, r2/r1 = %d' % ratio)
+    a2.plot([0.447], [0.897], 'o', color=ORANGE)
+    a2.text(0.5, 0.91, 'worked example', color=ORANGE, fontsize=8)
+    a2.set_xlabel('beta (r2 - r1),  beta = sqrt(h / (k t))'); a2.set_ylabel('fin efficiency')
+    a2.set_title('efficiency of annular fins')
+    a2.legend(fontsize=8); a2.set_ylim(0, 1.05)
+    save('XA69-1-annular-fin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
