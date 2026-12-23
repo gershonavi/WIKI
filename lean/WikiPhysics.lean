@@ -570,3 +570,4 @@ import WikiPhysics.AlfvenWave
 import WikiPhysics.AlgebraicQFT
 import WikiPhysics.AlphaProcess
 import WikiPhysics.AlpherBetheGamow
+import WikiPhysics.Altermagnetism

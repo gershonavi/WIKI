@@ -32192,6 +32192,43 @@ def xa51_alpher_bethe_gamow():
     fig.tight_layout()
     save('XA51-1-alpher-bethe-gamow')
 
+@fig('XA52-1-altermagnetism')
+def xa52_altermagnetism():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    t, J, mu = 1.0, 0.4, 1.0
+    th = np.linspace(0, 2 * np.pi, 400)
+    for s, col, lab in [(1, BLUE, 'spin up'), (-1, RED, 'spin down')]:
+        r = np.sqrt(mu / (t + s * J * np.cos(2 * th)))
+        a1.plot(r * np.cos(th), r * np.sin(th), color=col, lw=2, label=lab)
+    a1.plot([-1.6, 1.6], [-1.6, 1.6], color=INK, ls=':', lw=0.8)
+    a1.plot([-1.6, 1.6], [1.6, -1.6], color=INK, ls=':', lw=0.8)
+    a1.text(1.05, 1.25, 'nodal line\n(no splitting)', fontsize=8)
+    a1.set_aspect('equal')
+    a1.set_xlim(-1.8, 1.8)
+    a1.set_ylim(-1.8, 1.8)
+    a1.set_xlabel('k_x')
+    a1.set_ylabel('k_y')
+    a1.set_title('d-wave altermagnet: spin-split Fermi surface')
+    a1.legend(frameon=False, loc='lower left')
+    k = np.linspace(-1.5, 1.5, 301)
+    up = np.where(k > 0, (t + J) * k ** 2, (t - J) * k ** 2)
+    dn = np.where(k > 0, (t - J) * k ** 2, (t + J) * k ** 2)
+    a2.plot(k, up, color=BLUE, lw=2, label='spin up')
+    a2.plot(k, dn, color=RED, lw=2, label='spin down')
+    a2.axvline(0, color=INK, lw=0.6)
+    a2.text(-1.4, 2.8, 'along k_y', fontsize=9)
+    a2.text(0.9, 2.8, 'along k_x', fontsize=9)
+    a2.axhline(mu, color=INK, ls=':', lw=1)
+    a2.text(-1.45, mu + 0.08, 'Fermi level', fontsize=8)
+    a2.set_xlabel('|k| (left: along k_y, right: along k_x)')
+    a2.set_ylabel('energy  E')
+    a2.set_title('E = t k^2 + s J (k_x^2 - k_y^2): even in k, odd under 90 deg')
+    a2.legend(frameon=False, fontsize=8, loc='upper center')
+    a2.set_ylim(0, 3.2)
+    fig.tight_layout()
+    save('XA52-1-altermagnetism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
