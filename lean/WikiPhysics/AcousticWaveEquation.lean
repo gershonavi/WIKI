@@ -6,7 +6,7 @@ import WikiPhysics.Basic
 * Experimental axiom: speed of sound in pure water at 20 °C, c = 1482.36 ± 0.015 m/s
   (Del Grosso & Mader 1972).
 * Within: the number of wavelengths per metre at 1 kHz, f/c = k/2π, lies in
-  [0.674589, 0.674597] m⁻¹ for every c in the bar (propagation of the bar).
+  [0.674593, 0.674607] m⁻¹ for every c in the bar (propagation of the bar).
 * Excluded: the round oceanographic value 1500 m/s, which would give f/c = 0.6667 m⁻¹.
 * Calculations: the first-order system q_t + A q_x = 0 with A = [[u₀, K₀],[1/ρ₀, u₀]] has
   characteristic speeds λ = u₀ ± c with c² = K₀/ρ₀ (checked: det(A − λI) = 0); spherical waves
@@ -20,14 +20,14 @@ axiom cWater : ℝ
 axiom delGrossoMader : (pm 1482.36 0.015).mem cWater
 
 theorem cycles_per_metre_within_error_bar (c : ℝ) (hc : (pm 1482.36 0.015).mem c) :
-    0.674589 ≤ 1000 / c ∧ 1000 / c ≤ 0.674597 := by
+    0.674593 ≤ 1000 / c ∧ 1000 / c ≤ 0.674607 := by
   unfold pm Bar.mem at hc; obtain ⟨h1, h2⟩ := hc
   have hpos : 0 < c := by linarith
   constructor
   · rw [le_div_iff₀ hpos]; nlinarith
   · rw [div_le_iff₀ hpos]; nlinarith
 
-theorem oceanographic_excluded : ¬ (0.674589 ≤ (1000 : ℝ) / 1500) := by norm_num
+theorem oceanographic_excluded : ¬ (0.674593 ≤ (1000 : ℝ) / 1500) := by norm_num
 
 /-- det(A − λI) = (u₀ − λ)² − K₀/ρ₀ vanishes at λ = u₀ ± c when c² = K₀/ρ₀. -/
 theorem characteristic_speeds (u0 c K ρ : ℝ) (hρ : ρ ≠ 0) (hc : c ^ 2 = K / ρ) :
