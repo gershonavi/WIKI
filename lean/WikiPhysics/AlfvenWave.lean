@@ -47,8 +47,7 @@ theorem relativistic_slower (vA c : ℝ) (hv : 0 < vA) (hc : 0 < c) :
     have : 0 < vA ^ 2 / c ^ 2 := by positivity
     linarith
   have h2 : 1 < Real.sqrt (1 + vA ^ 2 / c ^ 2) := by
-    rw [show (1 : ℝ) = Real.sqrt 1 from Real.sqrt_one.symm]
-    exact Real.sqrt_lt_sqrt (by norm_num) h1
+    rw [Real.lt_sqrt (by norm_num)]; linarith
   rw [div_lt_iff₀ (by linarith)]
   nlinarith
 
