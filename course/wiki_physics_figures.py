@@ -31883,6 +31883,38 @@ def xa42_affleck_dine():
     fig.tight_layout()
     save('XA42-1-affleck-dine')
 
+@fig('XA43-1-agt')
+def xa43_agt():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    b = np.linspace(0.2, 5, 400)
+    a1.plot(b, 1 + 6 * (b + 1 / b) ** 2, color=BLUE, lw=2, label='c = 1 + 6 Q^2,  Q = b + 1/b')
+    a1.plot([1], [25], 'o', color=RED)
+    a1.text(1.3, 55, 'minimum c = 25 at b = 1\n(epsilon_1 = epsilon_2)', color=RED, fontsize=9)
+    a1.set_xscale('log')
+    a1.set_xticks([0.2, 0.5, 1, 2, 5])
+    a1.set_xticklabels(['0.2', '0.5', '1', '2', '5'])
+    a1.minorticks_off()
+    a1.set_ylim(0, 200)
+    a1.set_xlabel('Liouville coupling  b = epsilon_1 / sqrt(epsilon_1 epsilon_2)')
+    a1.set_ylabel('central charge  c')
+    a1.set_title('Liouville central charge and the Omega background')
+    a1.legend(frameon=False)
+    a = np.linspace(0, 2.5, 600)
+    for bb, col in [(1.0, BLUE), (2.0, ORANGE)]:
+        Q = bb + 1 / bb
+        Z1 = 2 / (Q ** 2 - 4 * a ** 2)
+        Z1[np.abs(Q ** 2 - 4 * a ** 2) < 0.05] = np.nan
+        a2.plot(a, Z1, color=col, lw=2, label='b = %g:  pole at a = Q/2 = %.2f' % (bb, Q / 2))
+    a2.axhline(0, color=INK, lw=0.6)
+    a2.set_ylim(-3, 3)
+    a2.set_xlabel('Coulomb parameter  a  (units of sqrt(eps1 eps2))')
+    a2.set_ylabel('one-instanton coefficient  Z_1 = 1/(2 Delta)')
+    a2.set_title('pure SU(2): Nekrasov Z_1 = norm of Gaiotto state')
+    a2.legend(frameon=False, fontsize=8, loc='lower left')
+    fig.tight_layout()
+    save('XA43-1-agt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
