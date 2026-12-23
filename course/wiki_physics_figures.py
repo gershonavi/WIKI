@@ -30677,6 +30677,31 @@ def xa06_six_d_2_0():
     f.tight_layout()
     save('XA06-1-six-d-2-0')
 
+@fig('XA07-1-maxwell-1865')
+def xa07_maxwell_1865():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    c0 = 299792.458
+    data = [('Fizeau 1849\n(as quoted by Maxwell)', 314858, 0, ORANGE), ('stellar aberration\n(as quoted by Maxwell)', 308000, 0, ORANGE), ('Weber–Kohlrausch 1856\n(ratio of units)', 310740, 0, RED),
+            ('Foucault 1862', 298000, 500, BLUE), ('Rosa–Dorsey 1907\n(ratio of units)', 299788, 0, GREEN),
+            ('Froome 1958\n(72 GHz microwaves)', 299792.50, 0.10, INK)]
+    for i, (nm, v, e, col) in enumerate(data):
+        a1.errorbar([v - c0], [i], xerr=[e] if e else None, fmt='o', color=col, capsize=4)
+    a1.axvline(0, color=INK, lw=0.8, ls='--')
+    a1.set_xscale('symlog', linthresh=10)
+    a1.set_yticks(range(len(data))); a1.set_yticklabels([d[0] for d in data], fontsize=7.5)
+    a1.set_xlabel('measured value − 299 792.458 km/s  (km/s, symmetric log scale)')
+    a1.set_title('speed of light: the numbers Maxwell compared, and later', fontsize=9.5)
+    x = np.linspace(0, 2, 400)
+    E = np.cos(2 * np.pi * x)
+    a2.plot(x, E, color=BLUE, label='E (V/m), amplitude 1')
+    a2.plot(x, 376.73 * 0.0026544 * E * 0.6, color=RED, ls='--', label='H × 376.73 Ω × 0.6 (in phase, scaled to see)')
+    a2.set_xlabel('position (wavelengths)'); a2.set_ylabel('field')
+    a2.text(0.05, -1.35, 'H = E / Z₀ = 1 / 376.73 = 2.654 mA/m', fontsize=8)
+    a2.set_ylim(-1.5, 1.5); a2.legend(fontsize=7.5, loc='upper right')
+    a2.set_title('plane wave in vacuum: E and H in phase, E/H = Z₀', fontsize=9.5)
+    f.tight_layout()
+    save('XA07-1-maxwell-1865')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

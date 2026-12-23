@@ -525,3 +525,4 @@ import WikiPhysics.HiggsPapers1964
 import WikiPhysics.BukitMerah1982
 import WikiPhysics.SIRevision2019
 import WikiPhysics.SixDTwoZeroSCFT
+import WikiPhysics.MaxwellDynamicalTheory1865
