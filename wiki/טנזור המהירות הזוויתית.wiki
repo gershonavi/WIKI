@@ -1,0 +1,122 @@
+'''טנזור המהירות הזוויתית''' (Angular velocity tensor) הוא [[מטריצה אנטי-סימטרית]] שמוגדרת על ידי
+:<math>\Omega = \begin{pmatrix} 0 & -\omega_z & \omega_y \\ \omega_z & 0 & -\omega_x \\ -\omega_y & \omega_x & 0 \end{pmatrix} .</math>
+האיברים הסקלריים מתאימים לרכיבים של [[מהירות זוויתית|וקטור המהירות הזוויתית]] <math>\boldsymbol\omega = (\omega_x, \omega_y, \omega_z)</math>.
+
+זוהי [[סיבוב אינפיניטסימלי|מטריצת סיבוב אינפיניטסימלית]]. ההעתקה הלינארית <math>\Omega</math> פועלת כמו [[מכפלה וקטורית]] <math>(\boldsymbol\omega\times)</math>:
+:<math>\boldsymbol\omega\times\mathbf r = \Omega\mathbf r ,</math>
+כאשר <math>\mathbf r</math> הוא [[וקטור מקום]]. '''בדיקה:''' השורה הראשונה של <math>\Omega\mathbf r</math> היא <math>0\cdot x - \omega_zy + \omega_yz = \omega_yz - \omega_zy</math>, וזה בדיוק הרכיב הראשון של <math>\boldsymbol\omega\times\mathbf r</math>; כך גם בשאר השורות. '''דוגמה:''' <math>\boldsymbol\omega = (0, 0, 2)</math> רדיאן לשנייה ו-<math>\mathbf r = (1, 0, 0)</math> מטר: <math>\Omega\mathbf r = (0\cdot1 - 2\cdot0 + 0, 2\cdot1, 0) = (0, 2, 0)</math> מטר לשנייה: נקודה על ציר x נעה בכיוון y, כצפוי מסיבוב נגד כיוון השעון סביב z.
+
+כשמכפילים את הטנזור בהפרש זמן, מתקבל '''[[טנזור ההעתק הזוויתי]]'''.
+
+== חישוב טנזור המהירות הזוויתית של מערכת מסתובבת ==
+וקטור <math>\mathbf r</math> ב[[תנועה מעגלית קצובה]] סביב ציר קבוע מקיים
+:<math>\frac{d\mathbf r}{dt} = \boldsymbol\omega\times\mathbf r = \Omega\mathbf r .</math>
+תהי <math>A(t) = [\mathbf e_1(t)\ \mathbf e_2(t)\ \mathbf e_3(t)]</math> מטריצת הכיוון של מערכת צירים, שעמודותיה <math>\mathbf e_1</math>, <math>\mathbf e_2</math>, <math>\mathbf e_3</math> הן וקטורי הבסיס האורתונורמליים הנעים של המערכת. אפשר לקבל את טנזור המהירות הזוויתית <math>\Omega(t)</math> של <math>A(t)</math> כך. המהירות הזוויתית חייבת להיות זהה לכל אחד מוקטורי העמודה <math>\mathbf e_i</math> (כי הם צמודים זה לזה כגוף קשיח), ולכן
+:<math>\frac{dA}{dt} = \begin{bmatrix}\dfrac{d\mathbf e_1}{dt} & \dfrac{d\mathbf e_2}{dt} & \dfrac{d\mathbf e_3}{dt}\end{bmatrix} = \begin{bmatrix}\boldsymbol\omega\times\mathbf e_1 & \boldsymbol\omega\times\mathbf e_2 & \boldsymbol\omega\times\mathbf e_3\end{bmatrix} = \begin{bmatrix}\Omega\mathbf e_1 & \Omega\mathbf e_2 & \Omega\mathbf e_3\end{bmatrix} = \Omega A ,</math>
+וזה נכון גם אם <math>A(t)</math> אינה מסתובבת באופן קצוב. לכן טנזור המהירות הזוויתית הוא
+:<math>\Omega = \frac{dA}{dt}A^{-1} = \frac{dA}{dt}A^{\mathsf T},</math>
+כי ההופכית של [[מטריצה אורתוגונלית]] <math>A</math> היא המשוחלפת שלה, <math>A^{\mathsf T}</math>.
+
+'''דוגמה מחושבת: סיבוב סביב z.''' <math>A(t) = \begin{pmatrix}\cos\omega t & -\sin\omega t & 0\\ \sin\omega t & \cos\omega t & 0\\ 0 & 0 & 1\end{pmatrix}</math>. אז <math>\dot A = \omega\begin{pmatrix}-\sin & -\cos & 0\\ \cos & -\sin & 0\\ 0 & 0 & 0\end{pmatrix}</math>, וכפל ב-<math>A^{\mathsf T}</math> נותן, בפינה השמאלית העליונה, <math>\omega\begin{pmatrix}-\sin\cos + \cos\sin & -\sin^2 - \cos^2\\ \cos^2 + \sin^2 & \cos\sin - \sin\cos\end{pmatrix} = \omega\begin{pmatrix}0 & -1\\ 1 & 0\end{pmatrix}</math>, ושאר האיברים אפס. זו בדיוק המטריצה <math>\Omega</math> עם <math>\boldsymbol\omega = (0, 0, \omega)</math>, והיא אינה תלויה ב-<math>t</math>.
+
+== תכונות ==
+באופן כללי, המהירות הזוויתית במרחב בממד <math>n</math> היא [[נגזרת לפי הזמן|הנגזרת לפי הזמן]] של טנזור ההעתק הזוויתי, שהוא [[טנזור אנטי-סימטרי]] מדרגה שנייה. לטנזור <math>\Omega</math> יש <math>n(n - 1)/2</math> רכיבים בלתי תלויים, שזה הממד של [[אלגברת לי|אלגברת הלי]] של [[חבורת לי|חבורת]] ה[[סיבוב (גאומטריה)|סיבובים]] של [[מרחב מכפלה פנימית]] בממד <math>n</math>. '''ספירה:''' במטריצה אנטי-סימטרית, האלכסון אפס (כי <math>\Omega_{ii} = -\Omega_{ii}</math>), והאיברים מתחת לאלכסון נקבעים מאלה שמעליו; נשארים <math>n(n - 1)/2</math>. בממד 2: רכיב אחד (מהירות זוויתית היא סקלר); בממד 3: שלושה (ולכן אפשר לזהות אותה עם וקטור); בממד 4: שישה, ואין וקטור מתאים.
+
+=== דואליות לווקטור המהירות ===
+בממד שלוש אפשר לייצג מהירות זוויתית על ידי [[פסאודו-וקטור]], כי בממד שלוש טנזורים אנטי-סימטריים מדרגה שנייה [[מרחב דואלי|דואליים]] לפסאודו-וקטורים. מכיוון ש-<math>\Omega = \Omega(t)</math> היא מטריצה אנטי-סימטרית, ה[[דואל הודג']] שלה הוא וקטור, וזה בדיוק וקטור המהירות הזוויתית <math>\boldsymbol\omega = [\omega_x, \omega_y, \omega_z]</math>. בכתיב אינדקסים: <math>\Omega_{ij} = -\varepsilon_{ijk}\omega_k</math> ו-<math>\omega_k = -\tfrac12\varepsilon_{ijk}\Omega_{ij}</math>, עם [[סמל לוי-צ'יוויטה]] <math>\varepsilon_{ijk}</math>. ('''למה "פסאודו":''' בשיקוף במראה, <math>\mathbf r \to -\mathbf r</math> ו-<math>\mathbf v \to -\mathbf v</math>, ולכן <math>\Omega</math> אינה משתנה; אבל וקטור רגיל היה מחליף סימן.)
+
+=== האקספוננט של <math>\Omega</math> ===
+אם ידועה מערכת התחלתית <math>A(0)</math>, ונתון טנזור מהירות זוויתית '''קבוע''' <math>\Omega</math>, אפשר לקבל את <math>A(t)</math> לכל <math>t</math>. נזכור את [[משוואה דיפרנציאלית|המשוואה הדיפרנציאלית]] המטריציונית
+:<math>\frac{dA}{dt} = \Omega\cdot A .</math>
+אפשר לבצע לה אינטגרציה:
+:<math>A(t) = e^{\Omega t}A(0),</math>
+וזה מראה את הקשר ל[[חבורת לי]] של הסיבובים. '''חישוב מפורש (נוסחת רודריגז).''' נכתוב <math>\boldsymbol\omega = \omega\hat n</math> ו-<math>K</math> המטריצה של <math>\hat n\times</math>. אז <math>K^3 = -K</math> (כי <math>\hat n\times(\hat n\times(\hat n\times\mathbf r)) = -\hat n\times\mathbf r</math>), ולכן בטור החזקות של <math>e^{\theta K}</math>, עם <math>\theta = \omega t</math>, החזקות האי-זוגיות נותנות <math>K\sin\theta</math>, והזוגיות <math>K^2(1 - \cos\theta)</math>:
+:<math>e^{\theta K} = I + \sin\theta\,K + (1 - \cos\theta)K^2 .</math>
+'''בדיקה:''' ב-<math>\theta = 2\pi</math>, <math>\sin = 0</math> ו-<math>1 - \cos = 0</math>, והמטריצה היא <math>I</math>: סיבוב שלם.
+
+=== <math>\Omega</math> אנטי-סימטרית ===
+נוכיח שטנזור המהירות הזוויתית [[מטריצה אנטי-סימטרית|אנטי-סימטרי]], כלומר ש-<math>\Omega = \tfrac{dA}{dt}A^{\mathsf T}</math> מקיים <math>\Omega^{\mathsf T} = -\Omega</math>. מטריצת סיבוב <math>A</math> היא אורתוגונלית, וההופכית שלה היא המשוחלפת שלה, ולכן <math>I = AA^{\mathsf T}</math>. כש-<math>A = A(t)</math> היא מטריצה של מערכת צירים, גזירת המשוואה לפי הזמן נותנת
+:<math>0 = \frac{dA}{dt}A^{\mathsf T} + A\frac{dA^{\mathsf T}}{dt} .</math>
+לפי הנוסחה <math>(AB)^{\mathsf T} = B^{\mathsf T}A^{\mathsf T}</math>,
+:<math>0 = \frac{dA}{dt}A^{\mathsf T} + \left(\frac{dA}{dt}A^{\mathsf T}\right)^{\mathsf T} = \Omega + \Omega^{\mathsf T} .</math>
+לכן <math>\Omega</math> היא מינוס המשוחלפת שלה, כלומר אנטי-סימטרית. '''משמעות:''' <math>\mathbf r\cdot\Omega\mathbf r = 0</math> לכל <math>\mathbf r</math>, כלומר המהירות ניצבת תמיד למקום, ו-<math>|\mathbf r|^2</math> אינו משתנה: סיבוב אינו משנה מרחקים מהציר.
+
+=== תיאור בלי קואורדינטות ===
+בכל רגע <math>t</math>, טנזור המהירות הזוויתית מייצג [[העתקה לינארית]] בין וקטור המקום <math>\mathbf r(t)</math> לווקטור המהירות <math>\mathbf v(t)</math> של נקודה בגוף קשיח שמסתובב סביב הראשית:
+:<math>\mathbf v = \Omega\mathbf r .</math>
+הקשר בין ההעתקה הזו לבין [[פסאודו-וקטור]] המהירות הזוויתית <math>\boldsymbol\omega</math> הוא כזה. מכיוון ש-<math>\Omega</math> היא נגזרת של [[טרנספורמציה אורתוגונלית]], ה[[תבנית בילינארית|תבנית הבילינארית]]
+:<math>B(\mathbf r, \mathbf s) = (\Omega\mathbf r)\cdot\mathbf s</math>
+[[תבנית בילינארית#תבניות סימטריות, אנטי-סימטריות ומתחלפות|אנטי-סימטרית]]. לכן אפשר להשתמש בעובדה מה[[אלגברה חיצונית|אלגברה החיצונית]] שיש [[תבנית לינארית]] יחידה <math>L</math> על <math>\Lambda^2V</math> כך ש
+:<math>L(\mathbf r\wedge\mathbf s) = B(\mathbf r, \mathbf s),</math>
+כאשר <math>\mathbf r\wedge\mathbf s \in \Lambda^2V</math> היא [[מכפלה חיצונית|המכפלה החיצונית]] של <math>\mathbf r</math> ו-<math>\mathbf s</math>. נעבור ל-<math>L^\sharp</math> ([[איזומורפיזם מוזיקלי|"דיאז"]] של <math>L</math>) ונקבל
+:<math>(\Omega\mathbf r)\cdot\mathbf s = L^\sharp\cdot(\mathbf r\wedge\mathbf s) .</math>
+נגדיר <math>\boldsymbol\omega := {\star}(L^\sharp)</math>, [[דואל הודג']] של <math>L^\sharp</math>. בעזרת הגדרת דואל הודג' פעמיים, בהנחה שוקטור-3 היחידה המועדף הוא <math>\star1</math>:
+:<math>(\Omega\mathbf r)\cdot\mathbf s = {\star}({\star}(L^\sharp)\wedge\mathbf r\wedge\mathbf s) = {\star}(\boldsymbol\omega\wedge\mathbf r\wedge\mathbf s) = {\star}(\boldsymbol\omega\wedge\mathbf r)\cdot\mathbf s = (\boldsymbol\omega\times\mathbf r)\cdot\mathbf s ,</math>
+כאשר <math>\boldsymbol\omega\times\mathbf r := {\star}(\boldsymbol\omega\wedge\mathbf r)</math> לפי ההגדרה. מכיוון ש-<math>\mathbf s</math> שרירותי, מאי-הניוון של [[מכפלה סקלרית|המכפלה הסקלרית]] נובע
+:<math>\Omega\mathbf r = \boldsymbol\omega\times\mathbf r .</math>
+
+=== המהירות הזוויתית כשדה וקטורי ===
+טנזור המהירות הזוויתית העצמית (spin) של גוף קשיח (ב[[מערכת מנוחה|מערכת המנוחה]] של נקודת הייחוס שלו) הוא העתקה לינארית ממקומות למהירויות בתוך הגוף. לכן שדה המהירויות <math>\mathbf v(\mathbf r) = \Omega\mathbf r</math> הוא [[שדה וקטורי]] '''לינארי''' (לא קבוע) במקום. בפרט, הוא [[שדה וקטורי של קילינג|שדה קילינג]] ששייך לאיבר באלגברת הלי <math>\mathfrak{so}(3)</math> של [[חבורת הסיבובים SO(3)]]: הזרימה שלו אינה משנה מרחקים.
+
+אפשר גם להראות שווקטור המהירות הזוויתית הוא בדיוק חצי מה[[רוטור (מתמטיקה)|רוטור]] של שדה המהירויות הקווי <math>\mathbf v(\mathbf r)</math> של הגוף הקשיח:
+:<math>\boldsymbol\omega = \frac12\nabla\times\mathbf v .</math>
+'''גזירה:''' <math>v_i = \Omega_{ij}r_j</math>, ולכן <math>\partial_jv_i = \Omega_{ij}</math>. הרכיב <math>x</math> של הרוטור הוא <math>\partial_yv_z - \partial_zv_y = \Omega_{zy} - \Omega_{yz} = \omega_x - (-\omega_x) = 2\omega_x</math>, וכן הלאה. (ב[[מכניקת זורמים]], חצי מהרוטור של שדה המהירות נקרא "מהירות הסיבוב המקומית" של הזורם, ו[[ערבוליות]] היא הרוטור כולו.)
+
+== שיקולים בגוף קשיח ==
+אפשר לקבל את אותן משוואות למהירות הזוויתית בעזרת שיקולים על [[גוף קשיח]] מסתובב. כאן לא מניחים שהגוף מסתובב סביב הראשית. במקום זאת, מניחים שהוא מסתובב סביב נקודה שרירותית, שנעה בכל רגע במהירות קווית <math>\mathbf V(t)</math>.
+
+כדי לקבל את המשוואות, נוח לדמיין גוף קשיח שמחובר למערכות הצירים, ולהתבונן במערכת קואורדינטות קבועה ביחס לגוף. אחר כך חוקרים את הטרנספורמציות בין מערכת הקואורדינטות הזו לבין [[מערכת המעבדה]] הקבועה. ראשית מערכת המעבדה היא בנקודה <math>O</math>, ראשית מערכת הגוף ב-<math>O'</math>, והווקטור מ-<math>O</math> ל-<math>O'</math> הוא <math>\mathbf R</math>. חלקיק <math>i</math> בגוף נמצא בנקודה P, ווקטור המקום שלו הוא <math>\mathbf R_i</math> במערכת המעבדה ו-<math>\mathbf r_i</math> במערכת הגוף. מקום החלקיק הוא
+:<math>\mathbf R_i = \mathbf R + \mathbf r_i .</math>
+התכונה המגדירה של גוף קשיח היא שהמרחק בין כל שתי נקודות בו אינו משתנה בזמן. פירוש הדבר שאורך הווקטור <math>\mathbf r_i</math> אינו משתנה. לפי [[משפט הסיבוב של אוילר]], אפשר להחליף את <math>\mathbf r_i</math> ב-<math>\mathcal R\mathbf r_{io}</math>, כאשר <math>\mathcal R</math> היא [[מטריצת סיבוב]] <math>3\times3</math>, ו-<math>\mathbf r_{io}</math> הוא מקום החלקיק ברגע קבוע מסוים, למשל <math>t = 0</math>. ההחלפה מועילה, כי עכשיו רק מטריצת הסיבוב <math>\mathcal R</math> משתנה בזמן, ולא וקטור הייחוס <math>\mathbf r_{io}</math>, כשהגוף מסתובב סביב <math>O'</math>. בנוסף, מכיוון ששלוש העמודות של מטריצת הסיבוב הן שלושת [[וקטור יחידה|וקטורי היחידה]] של מערכת צירים שמסתובבת עם הגוף, כל סיבוב סביב כל ציר נעשה גלוי. (הווקטור <math>\mathbf r_i</math> לבדו לא היה מסתובב אילו ציר הסיבוב היה מקביל לו, ולכן הוא היה "רואה" רק את רכיב המהירות הזוויתית הניצב לו.) מקום החלקיק הוא עכשיו
+:<math>\mathbf R_i = \mathbf R + \mathcal R\mathbf r_{io} .</math>
+גזירה לפי הזמן נותנת את מהירות החלקיק:
+:<math>\mathbf V_i = \mathbf V + \frac{d\mathcal R}{dt}\mathbf r_{io},</math>
+כאשר <math>\mathbf V_i</math> היא מהירות החלקיק (במערכת המעבדה) ו-<math>\mathbf V</math> היא המהירות של <math>O'</math> (ראשית מערכת הגוף). מכיוון ש-<math>\mathcal R</math> מטריצת סיבוב, ההופכית שלה היא המשוחלפת שלה, ולכן נציב <math>\mathcal I = \mathcal R^{\mathsf T}\mathcal R</math>:
+:<math>\mathbf V_i = \mathbf V + \frac{d\mathcal R}{dt}\mathcal R^{\mathsf T}\mathcal R\mathbf r_{io} = \mathbf V + \frac{d\mathcal R}{dt}\mathcal R^{\mathsf T}\mathbf r_i ,</math>
+או
+:<math>\mathbf V_i = \mathbf V + \Omega\mathbf r_i ,</math>
+כאשר <math>\Omega = \tfrac{d\mathcal R}{dt}\mathcal R^{\mathsf T}</math> הוא טנזור המהירות הזוויתית מלמעלה. כבר הוכח שזו מטריצה אנטי-סימטרית, ולכן אפשר לקחת את הדואל שלה ולקבל פסאודו-וקטור תלת-ממדי, שהוא בדיוק וקטור המהירות הזוויתית <math>\boldsymbol\omega = [\omega_x, \omega_y, \omega_z]</math>. נציב <math>\boldsymbol\omega</math> במקום <math>\Omega</math> בביטוי למהירות, ונחליף את כפל המטריצות במכפלה וקטורית שקולה:
+:<math>\mathbf V_i = \mathbf V + \boldsymbol\omega\times\mathbf r_i .</math>
+רואים שאפשר לפרק את מהירותה של נקודה בגוף קשיח לשני איברים: מהירותה של נקודת ייחוס הקבועה בגוף, ועוד איבר המכפלה הווקטורית של מהירות הסיבוב של הגוף בווקטור המקום ביחס לנקודת הייחוס. את המהירות הזוויתית הזו הפיזיקאים מכנים "המהירות הזוויתית העצמית" (spin) של הגוף, בניגוד למהירות הזוויתית ה'''מסלולית''' של נקודת הייחוס <math>O'</math> סביב הראשית <math>O</math>.
+
+[[קובץ:XA67-1-angular-velocity-tensor.svg|ממוזער|700px|משמאל: שדה המהירויות <math>\mathbf v = \mathbf V + \boldsymbol\omega\times\mathbf r</math> של גלגל שמתגלגל בלי להחליק (<math>V = \omega R</math>): נקודת המגע נייחת, והנקודה העליונה נעה ב-<math>2V</math>. מימין: זמן המחזור של מטוטלת פוקו, <math>T = T_\text{sid}/\sin\varphi</math>, כפונקציה של קו הרוחב.]]
+
+=== עקביות ===
+הנחנו שהגוף מסתובב סביב נקודה שרירותית. צריך להוכיח שהמהירות הזוויתית העצמית שהוגדרה אינה תלויה בבחירת הנקודה, כלומר שהיא תכונה פנימית של הגוף המסתובב. (זה בניגוד בולט למהירות הזוויתית המסלולית של [[חלקיק נקודתי]], שבהחלט תלויה בבחירת הראשית.)
+
+נניח שראשית מערכת המעבדה היא <math>O</math>, ו-<math>O_1</math>, <math>O_2</math> שתי נקודות קבועות בגוף, עם מהירויות <math>\mathbf v_1</math> ו-<math>\mathbf v_2</math>. נניח שהמהירות הזוויתית ביחס ל-<math>O_1</math> היא <math>\boldsymbol\omega_1</math> וביחס ל-<math>O_2</math> היא <math>\boldsymbol\omega_2</math>. נסמן ב-<math>\mathbf r_1</math>, <math>\mathbf r_2</math> את מקום הנקודה P ביחס ל-<math>O_1</math> ול-<math>O_2</math>. מכיוון שלנקודה P ולנקודה <math>O_2</math> יש מהירות אחת בלבד,
+:<math>\mathbf v_1 + \boldsymbol\omega_1\times\mathbf r_1 = \mathbf v_2 + \boldsymbol\omega_2\times\mathbf r_2 ,\qquad \mathbf v_2 = \mathbf v_1 + \boldsymbol\omega_1\times(\mathbf r_1 - \mathbf r_2) .</math>
+נציב את השנייה בראשונה: <math>\boldsymbol\omega_1\times\mathbf r_1 = \boldsymbol\omega_1\times\mathbf r_1 - \boldsymbol\omega_1\times\mathbf r_2 + \boldsymbol\omega_2\times\mathbf r_2</math>, ולכן
+:<math>(\boldsymbol\omega_2 - \boldsymbol\omega_1)\times\mathbf r_2 = 0 .</math>
+מכיוון שהנקודה P (ולכן <math>\mathbf r_2</math>) שרירותית, נובע ש-<math>\boldsymbol\omega_1 = \boldsymbol\omega_2</math>. (מספיק לבחור שני ערכים לא מקבילים של <math>\mathbf r_2</math>: וקטור שמכפלתו הווקטורית עם שני וקטורים לא מקבילים מתאפסת הוא אפס.)
+
+אם נקודת הייחוס נמצאת על [[ציר סיבוב רגעי|ציר הסיבוב הרגעי]], הביטוי למהירות של נקודה בגוף יכיל רק את איבר המהירות הזוויתית, כי מהירות הנקודות על ציר הסיבוב הרגעי היא אפס. דוגמה לציר סיבוב קבוע הוא הציר של צירי דלת; דוגמה לציר סיבוב '''רגעי''' היא נקודת המגע של כדור (או, באופן כללי, גוף קשיח קמור) שמתגלגל בלי להחליק. '''דוגמה: גלגל.''' גלגל ברדיוס <math>R</math> מתגלגל בלי החלקה, ומרכזו נע ב-<math>V</math>. בנקודת המגע, מהירות המרכז <math>V</math> ומהירות הסיבוב <math>\omega R</math> מנוגדות, וסכומן אפס: <math>V = \omega R</math>. הנקודה העליונה נעה ב-<math>V + \omega R = 2V</math>. גלגל של אופניים ב-36 קמ"ש (<math>V = 10</math> מטר לשנייה) ורדיוס 0.35 מטר מסתובב ב-<math>\omega = 28.6</math> רדיאן לשנייה, כ-4.5 סיבובים בשנייה.
+
+== הרכבת מהירויות זוויתיות ==
+אם מערכת <math>B(t)</math> מסתובבת ביחס למעבדה, וגוף מסתובב ביחס ל-<math>B</math> לפי <math>C(t)</math>, הכיוון הכולל הוא <math>A = BC</math>. '''גזירה:''' <math>\dot A A^{\mathsf T} = (\dot BC + B\dot C)C^{\mathsf T}B^{\mathsf T} = \dot BB^{\mathsf T} + B(\dot CC^{\mathsf T})B^{\mathsf T}</math>, כלומר <math>\Omega_A = \Omega_B + B\,\Omega_CB^{\mathsf T}</math>: המהירויות הזוויתיות מתחברות (אחרי שמבטאים את השנייה בצירי המעבדה), כמו וקטורים.
+
+'''דוגמה: סיבוב כדור הארץ.''' כדור הארץ מסתובב סביב צירו ביחס לשמש פעם ב[[יממה סולארית]] (86,400 שניות בממוצע), ובאותו כיוון מקיף את השמש. כדי לקבל את המהירות הזוויתית ביחס לכוכבים הרחוקים (מערכת אינרציאלית), מוסיפים את המהירות הזוויתית של ההקפה ביחס לכוכבים, כלומר משתמשים ב[[שנה כוכבית|שנה הכוכבית]] (365.25636 יממות):
+:<math>\omega = \frac{2\pi}{86400\,\text{s}}\left(1 + \frac1{365.25636}\right) = 7.2921151\times10^{-5}\ \text{rad/s},</math>
+ומשך הסיבוב ביחס לכוכבים הוא <math>2\pi/\omega = 86164.10</math> שניות, כ-23 שעות ו-56 דקות. הערך המקובל של שירות סיבוב כדור הארץ הבינלאומי (IERS) הוא <math>7.2921151467\times10^{-5}</math> רדיאן לשנייה. אורך היממה משתנה בסדר גודל של אלפית שנייה, כלומר <math>\omega</math> משתנה בכ-<math>\pm2\times10^{-12}</math>, והחישוב (שמניח יממה של 86,400 שניות בדיוק) נמצא בתחום הזה. '''שתי טעויות אפשריות:''' אילו התעלמנו מהתנועה המסלולית, היינו מקבלים <math>2\pi/86400 = 7.2722\times10^{-5}</math>, שגוי ב-0.27%. ואילו השתמשנו ב[[שנה טרופית|שנה הטרופית]] (365.2422 יממות), שנמדדת ביחס לנקודת האביב, היינו מקבלים <math>7.2921159\times10^{-5}</math>, גבוה ב-<math>7\times10^{-12}</math>: נקודת האביב עצמה נעה ב[[נקיפת נקודות השוויון|נקיפה]] (פעם ב-26,000 שנה), ולכן "היממה הכוכבית" שנמדדת ביחס אליה (86,164.09 שניות) קצרה ב-8 אלפיות שנייה מהיממה ביחס למערכת אינרציאלית. גם זו הרכבה של מהירויות זוויתיות: של הסיבוב העצמי ושל הנקיפה.
+
+'''מטוטלת פוקו.''' רכיב המהירות הזוויתית של כדור הארץ בניצב לקרקע בקו רוחב <math>\varphi</math> הוא <math>\omega\sin\varphi</math>, ולכן מישור התנודה של [[מטוטלת פוקו]] מסתובב במחזור <math>T = T_\text{sid}/\sin\varphi</math>. '''דוגמאות:''' בפריז (48.85°): <math>23.93/0.753 = 31.8</math> שעות; בירושלים (31.78°): 45.4 שעות; בקוטב: 23.93 שעות; בקו המשווה המישור אינו מסתובב כלל.
+
+== חישובים מפורטים ==
+* '''<math>\Omega\mathbf r = \boldsymbol\omega\times\mathbf r</math>:''' <math>(0, 0, 2)\times(1, 0, 0) = (0, 2, 0)</math>.
+* '''מספר רכיבים:''' <math>n(n - 1)/2</math>: 1, 3, 6 בממדים 2, 3, 4.
+* '''רוטור:''' <math>\nabla\times(\Omega\mathbf r) = 2\boldsymbol\omega</math>.
+* '''גלגל:''' <math>V = \omega R</math>; 28.6 רדיאן לשנייה בדוגמה.
+* '''כדור הארץ:''' <math>7.2921151\times10^{-5}</math> רדיאן לשנייה, 86,164.10 שניות לסיבוב; עם השנה הטרופית, <math>7.2921159\times10^{-5}</math>.
+* '''פוקו:''' 31.8 שעות בפריז, 45.4 בירושלים.
+
+== אימות פורמלי ==
+החישובים בערך נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/AngularVelocityTensor.lean AngularVelocityTensor.lean]. הוכחו הזהות <math>\Omega\mathbf r = \boldsymbol\omega\times\mathbf r</math>, מספר הרכיבים, הרוטור <math>2\boldsymbol\omega</math> ותנאי ההתגלגלות. האקסיומה הניסיונית היא קצב הסיבוב של כדור הארץ לפי IERS, עם פס שגיאה של <math>\pm2\times10^{-12}</math> רדיאן לשנייה שבחרנו כך שיכסה את השינויים באורך היממה (זה אינו פס שגיאה שדווח לערך המקובל). הוכח שהרכבת הסיבוב ביחס לשמש עם ההקפה ביחס לכוכבים נותנת ערך בתוך הפס, ושהתעלמות מההקפה או שימוש בשנה הטרופית נשללים.
+
+== ראו גם ==
+* [[מהירות זוויתית]]
+* [[סיבוב אינפיניטסימלי]]
+* [[טנזור התמד]]
+* [[משוואות אוילר (מכניקה של גוף קשיח)]]
+
+[[קטגוריה:מכניקה קלאסית]]
+[[קטגוריה:טנזורים]]

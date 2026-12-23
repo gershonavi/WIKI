@@ -1591,3 +1591,9 @@
 - The article never states the basic quantitative results: sigma*hbar (sigma = +-1) of spin and l*hbar of orbital angular momentum per photon, J/W = (sigma + l)/omega, and the torque tau = sigma*P/omega on an absorber. It also omits the first measurements (Beth 1936, Phys. Rev. 50, 115; Holbourn 1936, Nature 137, 31, k = 1.05 +- 0.15).
 - "A justification for taking this step is yet to be provided" and the commutation-rule claim are unsourced ({{citation needed}} since 2011); the transverse (gauge-invariant) split is standard (e.g. Cohen-Tannoudji et al., van Enk and Nienhuis 1994, who also showed the two parts are not separately angular momenta).
 - Status: proposed, not yet edited.
+
+## 548. Angular velocity tensor
+- "Angular velocity as a vector field": "the spin angular velocity tensor ... can be regarded as a constant vector field". The field it defines, v(r) = Omega r, is linear in r, not constant (it is a Killing field of rotations; a constant field would be a translation).
+- Rigid body considerations: "the cross product term involving the orbital angular velocity of the particle with respect to the reference point. This angular velocity is what physicists call the spin angular velocity" - the term is the body's spin angular velocity crossed with the relative position; calling it the particle's orbital angular velocity contradicts the next clause.
+- "An example of the instantaneous axis of rotation is the hinge of a door" - a door hinge is a fixed axis; the rolling contact point (given next) is the instantaneous-axis example.
+- Status: proposed, not yet edited.

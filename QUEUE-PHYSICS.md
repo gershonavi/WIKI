@@ -667,7 +667,7 @@
 - [x] Angle-resolved photoemission spectroscopy
 - [x] Angular momentum coupling
 - [x] Angular momentum of light
-- [ ] Angular velocity tensor
+- [x] Angular velocity tensor
 - [ ] ANNNI model
 - [ ] Annular fin
 - [ ] Anode ray
