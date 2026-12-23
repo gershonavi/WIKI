@@ -21,7 +21,7 @@ def neonWeight : Bar := ⟨20.1797 - 0.0006, 20.1797 + 0.0006⟩
 axiom arNe : ℝ
 axiom arNe_measured : neonWeight.mem arNe
 
-def meanMass : ℝ := 0.9048 * 19.9924402 + 0.0027 * 20.9938467 + 0.0925 * 21.9913851
+noncomputable def meanMass : ℝ := 0.9048 * 19.9924402 + 0.0027 * 20.9938467 + 0.0925 * 21.9913851
 
 theorem abundances_sum : (0.9048 : ℝ) + 0.0027 + 0.0925 = 1 := by norm_num
 
