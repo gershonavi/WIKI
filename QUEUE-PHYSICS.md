@@ -622,7 +622,7 @@
 - [x] Acoustic paramagnetic resonance
 - [x] Acoustic theory
 - [x] Acoustic wave
-- [ ] Acoustic wave equation
+- [x] Acoustic wave equation
 - [ ] Acoustic waveguide
 - [ ] Acousto-optics
 - [ ] Action at a distance

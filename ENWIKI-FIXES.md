@@ -1369,3 +1369,8 @@
 - "Phase": the displacement argument writes ∂η·A/V_m = ∂V/V_m and concludes that pressure maximum ⇔ zero displacement; the pressure is proportional to −∂η/∂x (the strain), not to η. The conclusion (p and u in phase in a travelling wave) is right, but the derivation as written is not; the clean proof is ρ₀∂u/∂t = −∂p/∂x ⇒ u = p/(ρ₀c).
 - "Reflection": "the reflection coefficient which is the ratio of the reflected intensity over the incident intensity, R = p_reflected/p_incident" — the formula is a pressure ratio; the intensity ratio is R² (consistent with α = 1 − R² in the next section).
 - Status: proposed, not yet edited.
+
+## 507. Acoustic wave equation
+- "Solution / Cartesian coordinates": "p(r,k) = Ae^{±ikr}" — in Cartesian coordinates the plane-wave solution is Ae^{±i k·r} with |k| = k; e^{±ikr} with scalar r is not a Cartesian solution (and without 1/r not a spherical one either).
+- "Definition in one dimension": the 1D equation is introduced as "describing a standing wave field"; it describes any 1D acoustic field (travelling or standing).
+- Status: proposed, not yet edited.
