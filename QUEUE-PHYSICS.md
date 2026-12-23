@@ -621,7 +621,7 @@
 - [x] Acoustic microscopy
 - [x] Acoustic paramagnetic resonance
 - [x] Acoustic theory
-- [ ] Acoustic wave
+- [x] Acoustic wave
 - [ ] Acoustic wave equation
 - [ ] Acoustic waveguide
 - [ ] Acousto-optics

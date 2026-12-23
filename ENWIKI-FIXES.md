@@ -1362,3 +1362,10 @@
 - Variable list: "ρ′(x,t) is the variance in the density" — it is the perturbation (fluctuation) of the density, not a variance.
 - "Linearized Waves": "p′ = (∂p/∂ρ₀)_s ρ′" — the derivative is (∂p/∂ρ)_s evaluated at ρ₀; writing ∂ρ₀ suggests differentiating with respect to a constant.
 - Status: proposed, not yet edited.
+
+## 506. Acoustic wave
+- "Wave properties": electromagnetic waves are described as transverse with "movement of particles at a right angle to the direction of propagation" — EM waves involve oscillating fields, not moving particles.
+- "Phase": R is given as "8.314 472(15) J/(mol K)", the CODATA 2006 value; since 2019 R = k·N_A = 8.314 462 618… exactly.
+- "Phase": the displacement argument writes ∂η·A/V_m = ∂V/V_m and concludes that pressure maximum ⇔ zero displacement; the pressure is proportional to −∂η/∂x (the strain), not to η. The conclusion (p and u in phase in a travelling wave) is right, but the derivation as written is not; the clean proof is ρ₀∂u/∂t = −∂p/∂x ⇒ u = p/(ρ₀c).
+- "Reflection": "the reflection coefficient which is the ratio of the reflected intensity over the incident intensity, R = p_reflected/p_incident" — the formula is a pressure ratio; the intensity ratio is R² (consistent with α = 1 − R² in the next section).
+- Status: proposed, not yet edited.
