@@ -31600,6 +31600,39 @@ def xa35_ads_black_hole():
     fig.tight_layout()
     save('XA35-1-ads-black-hole')
 
+@fig('XA36-1-ads-qcd')
+def xa36_ads_qcd():
+    import numpy as np
+    from math import gamma, pi, sqrt
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    names = ['rho(770)', 'a2(1320)', 'rho3(1690)', 'a4(1970)']
+    M = np.array([0.77526, 1.3182, 1.6888, 1.967])
+    J = np.array([1, 2, 3, 4])
+    a, b = np.polyfit(M ** 2, J, 1)
+    x = np.linspace(0, 4.5, 50)
+    a1.plot(x, a * x + b, color=BLUE, lw=2, label="fit: J = %.3f M^2 + %.2f" % (a, b))
+    a1.plot(M ** 2, J, 'o', color=RED, ms=7, label='PDG mesons')
+    for n, m2, j in zip(names, M ** 2, J):
+        a1.text(m2 + 0.08, j - 0.25, n, fontsize=8, color=INK)
+    a1.set_xlabel('mass squared  M^2 (GeV^2)')
+    a1.set_ylabel('spin  J')
+    a1.set_title("Regge trajectory: alpha' = %.2f GeV^-2" % a)
+    a1.legend(frameon=False, loc='upper left')
+    k = pi ** 1.5 * gamma(0.75) / gamma(1.25)
+    T = np.linspace(0.15, 0.55, 100)
+    for lam, col, ls in [(6 * pi, ORANGE, '-'), (5.5, ORANGE, '--')]:
+        a2.plot(T * 1000, k * np.sqrt(lam) * T ** 3 / 0.19733, color=col, lw=2, ls=ls,
+                label='AdS/CFT, lambda = %.1f' % lam)
+    a2.errorbar([370], [1.2], yerr=[0.3], fmt='o', color=BLUE, capsize=4, label='JET 2014, RHIC')
+    a2.errorbar([470], [1.9], yerr=[0.7], fmt='s', color=GREEN, capsize=4, label='JET 2014, LHC')
+    a2.set_xlabel('temperature  T (MeV)')
+    a2.set_ylabel('jet quenching  q_hat (GeV^2/fm)')
+    a2.set_title('jet quenching parameter')
+    a2.set_ylim(0, 20)
+    a2.legend(frameon=False, loc='upper left', fontsize=8)
+    fig.tight_layout()
+    save('XA36-1-ads-qcd')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
