@@ -1428,3 +1428,8 @@
 - "conditions similar to those present at around 10^-11 seconds after the Big Bang": deconfinement temperatures (~155 MeV, ~2e12 K) correspond to ~2e-5 s (tens of microseconds) after the Big Bang; 10^-11 s corresponds to ~100 GeV, the electroweak epoch.
 - Jet quenching: "the experimental value of q_hat lies in the range 5-15 GeV^2/fm" is outdated; the JET Collaboration (Burke et al., PRC 90, 014909, 2014) found q_hat = 1.2 +/- 0.3 GeV^2/fm at RHIC and 1.9 +/- 0.7 at LHC for a 10 GeV quark, below the AdS/CFT estimate.
 - Status: proposed, not yet edited.
+
+## 518. Advection
+- Steady flow: "which shows that psi is constant (because grad psi = 0 for any vector u) along a streamline". The parenthetical is wrong: u . grad psi = 0 means the derivative along u vanishes; grad psi itself need not vanish (psi may vary across streamlines, grad psi is perpendicular to u).
+- "If a vector quantity a (such as a magnetic field) is being advected by the solenoidal velocity field u, then ... da/dt + (u . grad) a = 0": a magnetic field in ideal MHD obeys the induction equation dB/dt + (u . grad)B = (B . grad)u (incompressible), with a stretching term; it is not passively advected. The magnetic field is a poor example.
+- Status: proposed, not yet edited.

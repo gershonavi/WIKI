@@ -633,7 +633,7 @@
 - [x] ADM formalism
 - [x] AdS black hole
 - [x] AdS/QCD correspondence
-- [ ] Advection
+- [x] Advection
 - [ ] Adverse pressure gradient
 - [ ] Aerodynamic force
 - [x] Feynman checkerboard
