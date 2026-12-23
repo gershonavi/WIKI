@@ -32695,6 +32695,38 @@ def xa65_ls_jj():
     a2.legend(fontsize=8, loc='upper left')
     save('XA65-1-ls-jj')
 
+@fig('XA66-1-light-angular-momentum')
+def xa66_light_angular_momentum():
+    fig_ = plt.figure(figsize=(11, 4.6))
+    gs = fig_.add_gridspec(2, 4, width_ratios=[1, 1, 1, 1.6], wspace=0.15)
+    x = np.linspace(-2.5, 2.5, 300)
+    X, Y = np.meshgrid(x, x)
+    R2 = X ** 2 + Y ** 2
+    PHI = np.arctan2(Y, X)
+    for c, l in enumerate((1, 2, 3)):
+        ax = fig_.add_subplot(gs[0, c])
+        ax.imshow(np.mod(l * PHI, 2 * np.pi), cmap='hsv', extent=(-2.5, 2.5, -2.5, 2.5))
+        ax.set_title('phase, l = %d' % l, fontsize=9)
+        ax.axis('off')
+        ax2 = fig_.add_subplot(gs[1, c])
+        I = R2 ** l * np.exp(-2 * R2)
+        ax2.imshow(I / I.max(), cmap='inferno', extent=(-2.5, 2.5, -2.5, 2.5))
+        ax2.set_title('LG(0,%d) intensity' % l, fontsize=9)
+        ax2.axis('off')
+    a = fig_.add_subplot(gs[:, 3])
+    a.yaxis.tick_right(); a.yaxis.set_label_position('right')
+    a.axhspan(0.90, 1.20, color=GREEN, alpha=0.3)
+    a.axhline(1.05, color=GREEN, lw=1.5)
+    a.text(0.02, 1.22, 'Holbourn 1936: k = 1.05 +/- 0.15', color=GREEN, fontsize=8, transform=a.get_yaxis_transform())
+    for val, lab, col in ((1.0, 'k = 1 (spin hbar)', BLUE), (0.5, 'k = 1/2', RED), (2.0, 'k = 2', RED)):
+        a.axhline(val, color=col, lw=1.5, ls='-' if val == 1 else '--')
+        a.text(0.55, val + (0.04 if val != 1 else -0.12), lab, color=col, fontsize=8, transform=a.get_yaxis_transform())
+    a.set_ylim(0, 2.3)
+    a.set_xticks([])
+    a.set_ylabel('angular momentum per photon / hbar')
+    a.set_title('torque on a half-wave plate', fontsize=10)
+    save('XA66-1-light-angular-momentum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
