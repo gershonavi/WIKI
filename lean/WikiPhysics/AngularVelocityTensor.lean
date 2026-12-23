@@ -26,11 +26,21 @@ theorem within_error_bar :
     earthOmega.mem (2 * Real.pi / 86400 * (1 + 1 / 365.2422)) := by
   have p1 := Real.pi_gt_d20
   have p2 := Real.pi_lt_d20
+  have e : 2 * Real.pi / 86400 * (1 + 1 / 365.2422) =
+      Real.pi * (2 / 86400 * (1 + 1 / 365.2422)) := by ring
+  have hc : (0 : ℝ) < 2 / 86400 * (1 + 1 / 365.2422) := by norm_num
+  have lo := mul_lt_mul_of_pos_right p1 hc
+  have hi := mul_lt_mul_of_pos_right p2 hc
+  rw [e]
   constructor
-  · show (7.2921150e-5 - 2e-12 : ℝ) ≤ 2 * Real.pi / 86400 * (1 + 1 / 365.2422)
-    nlinarith
-  · show 2 * Real.pi / 86400 * (1 + 1 / 365.2422) ≤ (7.2921150e-5 + 2e-12 : ℝ)
-    nlinarith
+  · show (7.2921150e-5 - 2e-12 : ℝ) ≤ Real.pi * (2 / 86400 * (1 + 1 / 365.2422))
+    have : (7.2921150e-5 - 2e-12 : ℝ) ≤ 3.14159265358979323846 * (2 / 86400 * (1 + 1 / 365.2422)) := by
+      norm_num
+    linarith
+  · show Real.pi * (2 / 86400 * (1 + 1 / 365.2422)) ≤ (7.2921150e-5 + 2e-12 : ℝ)
+    have : 3.14159265358979323847 * (2 / 86400 * (1 + 1 / 365.2422)) ≤ (7.2921150e-5 + 2e-12 : ℝ) := by
+      norm_num
+    linarith
 
 theorem solar_only_excluded : ¬ earthOmega.mem (2 * Real.pi / 86400) := by
   rintro ⟨h, _⟩
