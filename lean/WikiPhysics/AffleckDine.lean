@@ -42,8 +42,7 @@ theorem baryon_number_is_angular_momentum (r θ rdot θdot : ℝ) :
     (r * Real.cos θ) * (rdot * Real.sin θ + r * Real.cos θ * θdot)
       - (r * Real.sin θ) * (rdot * Real.cos θ - r * Real.sin θ * θdot) = r ^ 2 * θdot := by
   have h := Real.cos_sq_add_sin_sq θ
-  have : r ^ 2 * θdot * (Real.cos θ ^ 2 + Real.sin θ ^ 2) = r ^ 2 * θdot := by rw [h, mul_one]
-  nlinarith [this]
+  linear_combination r ^ 2 * θdot * h
 
 theorem best_phase : Real.sin (4 * (Real.pi / 8)) = 1 := by
   have : 4 * (Real.pi / 8) = Real.pi / 2 := by ring
