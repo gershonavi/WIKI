@@ -61,14 +61,14 @@ theorem gain_formula (N a b c d p s : ℝ) (hab : 0 < a + b) (hcd : 0 < c + d)
 /-- U − V = 1. -/
 theorem U_sub_V (a b c d : ℝ) (hD : a * d - b * c ≠ 0) :
     (c + d) * a / (a * d - b * c) - (a + b) * c / (a * d - b * c) = 1 := by
-  field_simp
+  rw [← sub_div, div_eq_one_iff_eq hD]
   ring
 
 /-- A/A₀ + G/G₀ = 1 given U − V = 1. -/
 theorem absorption_plus_gain (U V p s : ℝ) (hUV : U - V = 1) (hp : 0 ≤ p) (hs : 0 ≤ s) :
     (U + s) / (1 + p + s) + (p - V) / (1 + p + s) = 1 := by
   have h1 : (1 + p + s) ≠ 0 := by linarith
-  rw [div_add_div_same, div_eq_one_iff_eq h1]
+  rw [← add_div, div_eq_one_iff_eq h1]
   linarith
 
 theorem ybyag_V : (0.0737 : ℝ) ≤ (0.75 + 0.16) * 0.12 / (0.75 * 2.0 - 0.16 * 0.12) ∧
