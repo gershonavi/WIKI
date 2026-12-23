@@ -38,7 +38,7 @@ theorem ising3d_excluded : ¬ k2cof4.mem 0.326 := by
 /-- Energies per spin (units of J₁) as functions of κ = −J₂/J₁. -/
 def eFerro (k : ℝ) : ℝ := -(1 - k)
 def eAnti2 (k : ℝ) : ℝ := -k
-def eAnti3 (k : ℝ) : ℝ := -(1 + k) / 3
+noncomputable def eAnti3 (k : ℝ) : ℝ := -(1 + k) / 3
 
 theorem multiphase_point : eFerro (1/2) = eAnti2 (1/2) ∧ eAnti2 (1/2) = eAnti3 (1/2) := by
   unfold eFerro eAnti2 eAnti3; constructor <;> norm_num
