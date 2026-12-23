@@ -613,7 +613,7 @@
 - [x] Absorption spectroscopy
 - [x] Accelerating expansion of the universe
 - [x] Acceptor (semiconductors)
-- [ ] Accordion effect
+- [x] Accordion effect
 - [ ] Accretion (astrophysics)
 - [ ] Acoustic dispersion
 - [x] Acoustic Doppler velocimetry

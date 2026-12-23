@@ -1327,3 +1327,8 @@
 - "This process can sustain in an electric current" — grammar ("can sustain an electric current").
 - The article gives no ionisation energies (B 45.7 meV, Al ≈ 69, Ga ≈ 72, In ≈ 156 meV in Si) and no hydrogenic-model estimate; suggested expansion.
 - Status: proposed, not yet edited.
+
+## 499. Accordion effect
+- Short description "Nonlinear process in fluid dynamics" and "These are examples of nonlinear processes": string instability already appears in linear car-following models (e.g. the linearised optimal-velocity model is unstable when V′ > a/2); nonlinearity only saturates the growing wave. Suggest rewording and adding the linear stability criterion.
+- "In traffic": no figure is given for the backward propagation speed of stop-and-go waves (empirically ≈ 15 ± 5 km/h); suggested addition with a source.
+- Status: proposed, not yet edited.
