@@ -31427,6 +31427,61 @@ def xa31_active_laser_medium():
     fig.tight_layout()
     save('XA31-1-active-laser-medium')
 
+@fig('XA32-1-adaptive-feedback-cancellation')
+def xa32_adaptive_feedback_cancellation():
+    import numpy as np
+    rng = np.random.default_rng(3)
+    L = 32
+    n = np.arange(L)
+    F = np.zeros(L)
+    F[4:] = rng.standard_normal(L - 4) * np.exp(-(n[4:] - 4) / 5.0)
+    F *= 0.25 / np.max(np.abs(np.fft.rfft(F, 1024)))
+    K, D, mu, N = 3.0, 16, 0.004, 30000
+
+    def run(x):
+        u = np.zeros(N)
+        Fh = np.zeros(L)
+        mis = np.zeros(N)
+        e = np.zeros(N)
+        nF = np.dot(F, F)
+        for k in range(L + D, N):
+            uv = u[k - L + 1:k + 1][::-1]
+            y = x[k] + np.dot(F, uv)
+            e[k] = y - np.dot(Fh, uv)
+            Fh += mu * e[k] * uv / (1e-6 + np.dot(uv, uv))
+            if k + 1 < N:
+                u[k + 1] = K * e[k + 1 - D]
+            mis[k] = 10 * np.log10(np.dot(F - Fh, F - Fh) / nF)
+        return mis, Fh
+
+    t = np.arange(N)
+    white = rng.standard_normal(N)
+    tone = np.sin(2 * np.pi * 0.06 * t) + 0.02 * rng.standard_normal(N)
+    m1, Fh1 = run(white)
+    m2, Fh2 = run(tone)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    a1.plot(t / 16000 * 1000, m1, color=BLUE, lw=1.5, label='white-noise input')
+    a1.plot(t / 16000 * 1000, m2, color=RED, lw=1.5, label='tonal input (entrainment)')
+    a1.set_xlabel('time (ms at 16 kHz)')
+    a1.set_ylabel('misalignment  |F - F_hat|^2 / |F|^2  (dB)')
+    a1.set_title('NLMS estimate of the feedback path')
+    a1.legend(frameon=False)
+    w = np.linspace(0, 8000, 513)
+    K2 = 8.0
+    H = np.abs(np.fft.rfft(F, 1024)) * K2
+    Hr = np.abs(np.fft.rfft(F - Fh1, 1024)) * K2
+    a2.plot(w, 20 * np.log10(H), color=ORANGE, lw=2, label='loop gain without AFC')
+    a2.plot(w, 20 * np.log10(Hr + 1e-9), color=GREEN, lw=2, label='loop gain with AFC')
+    a2.axhline(0, color=RED, ls='--', lw=1)
+    a2.text(100, 1.5, 'instability limit (0 dB)', color=RED, fontsize=9)
+    a2.set_xlabel('frequency (Hz)')
+    a2.set_ylabel('|K F(w)| (dB)')
+    a2.set_title('open-loop gain at K = 8 (F_hat from white-noise run)')
+    a2.legend(frameon=False, loc='lower left')
+    a2.set_ylim(-50, 12)
+    fig.tight_layout()
+    save('XA32-1-adaptive-feedback-cancellation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
