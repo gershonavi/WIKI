@@ -31177,6 +31177,29 @@ def xa22_acoustic_microscopy():
     f.tight_layout()
     save('XA22-1-acoustic-microscopy')
 
+@fig('XA23-1-acoustic-paramagnetic-resonance')
+def xa23_apr():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    B = np.linspace(0, 0.08, 300)
+    g, mu = 2.00231930436256, 9.2740100783e-24
+    h = 6.62607015e-34
+    E = 0.5 * g * mu * B / h / 1e9
+    a1.plot(B * 1e3, E, color=BLUE, label='m_s = +1/2')
+    a1.plot(B * 1e3, -E, color=RED, label='m_s = −1/2')
+    Bres = h * 1e9 / (g * mu)
+    a1.annotate('', xy=(Bres * 1e3, 0.5), xytext=(Bres * 1e3, -0.5), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    a1.text(Bres * 1e3 + 1.5, 0.05, 'phonon hf = gμ_B B\n1 GHz at %.1f mT' % (Bres * 1e3), fontsize=8, color=GREEN)
+    a1.set_xlabel('magnetic field B (mT)'); a1.set_ylabel('energy / h (GHz)')
+    a1.legend(fontsize=7.5, loc='upper left'); a1.set_title('Zeeman splitting of a spin-½ (g = 2.0023)', fontsize=9.5)
+    fr = np.logspace(8, 11, 200)
+    a2.loglog(fr / 1e9, h * fr / (g * mu) * 1e4, color=BLUE, label='g = 2.0023')
+    a2.plot([0.1, 100], [33, 33000], 's', color=RED, label='33 G and 33 000 G (en.wiki)')
+    a2.plot([0.1, 100], [35.68, 35682], 'o', color=INK, label='35.7 G and 35 700 G')
+    a2.set_xlabel('sound frequency (GHz)'); a2.set_ylabel('resonance field (gauss)')
+    a2.legend(fontsize=7.5); a2.set_title('resonance field vs ultrasound frequency', fontsize=9.5)
+    f.tight_layout()
+    save('XA23-1-acoustic-paramagnetic-resonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
