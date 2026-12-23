@@ -658,7 +658,7 @@
 - [x] Ambient noise level
 - [x] Ambient pressure
 - [x] Amplified spontaneous emission
-- [ ] Amplituhedron
+- [x] Amplituhedron
 - [ ] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
 - [ ] An Exceptionally Simple Theory of Everything
 - [ ] Anderson impurity model

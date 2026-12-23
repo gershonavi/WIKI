@@ -1541,3 +1541,9 @@
 - "If the cavity has no optical feedback, lasing will be inhibited, resulting in a broad emission bandwidth due to the bandwidth of the gain medium." With high single-pass gain the ASE spectrum is narrower than the gain bandwidth (gain narrowing, Delta nu_ASE ~ Delta nu / sqrt(g0 L)); it is broad compared with a laser line, not equal to the full gain bandwidth.
 - The article omits the most important role of ASE today: it is the fundamental noise source of optical amplifiers (P_ASE = n_sp h nu (G-1) B, quantum-limited noise figure 3 dB).
 - Status: proposed, not yet edited.
+
+## 539. Amplituhedron
+- Lead: "an amplituhedron is defined as a mathematical space known as the positive Grassmannian." The amplituhedron is the image Y = C.Z of the positive Grassmannian G+(k,n) under a positive linear map Z; it coincides with G+(k,n) only when n = k + m.
+- Description: "The evolution of the various possibilities is called a 'tree'." "Tree" refers to tree-level (loop-free) Feynman diagrams, not to the set of possible outcomes.
+- "The scattering amplitude can thus be thought of as the volume of a certain polytope, the positive Grassmannian" - the amplitude is the canonical form of the amplituhedron (the volume of a dual polytope only in special cases), and the positive Grassmannian is not a polytope.
+- Status: proposed, not yet edited.
