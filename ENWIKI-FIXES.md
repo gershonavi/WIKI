@@ -1397,3 +1397,8 @@
 - Table row for Cl-36: half-life printed as "( 0.01 ± 0.03 ) × 10^5 y", which is physically meaningless (consistent with zero). LNHB gives (3.01 ± 0.02) × 10^5 y.
 - Table row for Be-10: (1.51 ± 0.06) × 10^6 y is the old value; the current accepted value is (1.387 ± 0.012) × 10^6 y (Chmeleff et al. 2010; Korschinek et al. 2010).
 - Status: proposed, not yet edited.
+
+## 512. Active laser medium
+- "If the externally provided energy required for the signal's amplification is optical, it would necessarily be at the same or higher pump frequency": false in general; upconversion lasers (e.g. Er or Tm fluoride-fibre lasers) are pumped by two or more lower-frequency photons. The statement holds only for single-photon pumping.
+- Notation is inconsistent: the cross-sections are defined as sigma_ap, sigma_ep, sigma_as, sigma_es but the formulas for A, G and D use sigma_pa, sigma_pe, sigma_se, sigma_sa.
+- Status: proposed, not yet edited.

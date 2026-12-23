@@ -627,7 +627,7 @@
 - [x] Acousto-optics
 - [x] Action at a distance
 - [x] Activation product
-- [ ] Active laser medium
+- [x] Active laser medium
 - [ ] Adaptive feedback cancellation
 - [ ] Adiabatic theorem
 - [ ] ADM formalism
