@@ -542,3 +542,4 @@ import WikiPhysics.AcousticDispersion
 import WikiPhysics.AcousticHolography
 import WikiPhysics.AcousticMicroscopy
 import WikiPhysics.AcousticParamagneticResonance
+import WikiPhysics.AcousticTheory

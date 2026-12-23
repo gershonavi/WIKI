@@ -31200,6 +31200,32 @@ def xa23_apr():
     f.tight_layout()
     save('XA23-1-acoustic-paramagnetic-resonance')
 
+@fig('XA24-1-acoustic-theory')
+def xa24_acoustic_theory():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    x = np.linspace(0, 2, 400); c = 1.0
+    for t, col in [(0, BLUE), (0.4, GREEN), (0.8, RED)]:
+        a1.plot(x, np.exp(-((x - 0.3 - c * t) / 0.1) ** 2), color=col, label='t = %.1f' % t)
+    a1.set_xlabel('x'); a1.set_ylabel("p′"); a1.legend(fontsize=7.5)
+    a1.set_title("d'Alembert: p′(x,t) = f(x − ct)", fontsize=9.5)
+    labels = ['Newton\n(isothermal)', 'Laplace\n(adiabatic)', 'measured\n(Wong 1986)']
+    vals = [280.02, 331.32, 331.29]
+    a2.bar(range(3), vals, color=[RED, BLUE, INK]); a2.set_ylim(250, 345)
+    for i, v in enumerate(vals):
+        a2.text(i, v + 1.5, '%.1f' % v, ha='center', fontsize=8)
+    a2.set_xticks(range(3)); a2.set_xticklabels(labels, fontsize=8)
+    a2.set_ylabel('speed of sound in dry air at 0 °C (m/s)'); a2.set_title('air: √(p/ρ) vs √(γp/ρ)', fontsize=9.5)
+    labels = ['isothermal\n√(1/ρκ_T)', 'measured\n(Del Grosso–Mader)']
+    vals = [1477.58, 1482.36]
+    a3.bar([0, 1], vals, color=[RED, INK]); a3.errorbar([1], [1482.36], yerr=[0.015], fmt='none', ecolor=BLUE, capsize=6)
+    a3.set_ylim(1470, 1486)
+    for i, v in enumerate(vals):
+        a3.text(i, v + 0.4, '%.2f' % v, ha='center', fontsize=8)
+    a3.set_xticks([0, 1]); a3.set_xticklabels(labels, fontsize=8)
+    a3.set_ylabel('speed of sound in water at 20 °C (m/s)'); a3.set_title('water: γ = 1.0065 still matters', fontsize=9.5)
+    f.tight_layout()
+    save('XA24-1-acoustic-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
