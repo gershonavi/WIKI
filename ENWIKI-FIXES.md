@@ -1234,3 +1234,10 @@
 - The Chern–Simons gauge groups are given only for Λ < 0 (SO(2,2)) and Λ > 0 (SO(3,1)); the Λ = 0 case, ISO(2,1) (Witten 1988), is missing.
 - Witten 1988 citation contains a stray "url=http://…" outside the {{cite journal}} template.
 - Status: proposed, not yet edited.
+
+## 483. 1/N expansion
+- "This expansion technique was first introduced by Gerard 't Hooft in 1974" — 't Hooft introduced the large-N expansion for gauge theories (matrix fields); for O(N) vector models, like the article's own example, it goes back to H. E. Stanley (1968, spherical model as N → ∞) and K. Wilson (1973).
+- "(but if we have SU(N) instead of SU(2), order reversals aren't valid)" — the comparison is with O(N), the theory of the example, not SU(2).
+- "The vacuum energy density is proportional to N, but can be ignored due to non-compliance with general relativity assumptions" ({{clarify}} since 2020) — the reason is simply that a constant in the action does not affect normalised correlation functions in a theory without gravity.
+- "this expansion allows to construct" (grammar: "allows one to construct").
+- Status: proposed, not yet edited.
