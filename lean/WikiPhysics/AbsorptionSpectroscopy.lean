@@ -39,6 +39,22 @@ theorem deuterium_shift :
         - 36e9 * (1 + 1 / 3670.48296788) / (5 * 10973731.568160) ∧
       36e9 * (1 + 1 / 1836.15267343) / (5 * 10973731.568160)
         - 36e9 * (1 + 1 / 3670.48296788) / (5 * 10973731.568160) ≤ 0.1787 := by
-  constructor <;> norm_num
+  have hK1 : (656.11 : ℝ) ≤ 36e9 / (5 * 10973731.568160) := by
+    rw [le_div_iff₀ (by norm_num)]; norm_num
+  have hK2 : 36e9 / (5 * 10973731.568160) ≤ (656.12 : ℝ) := by
+    rw [div_le_iff₀ (by norm_num)]; norm_num
+  have ha1 : (5.44617e-4 : ℝ) ≤ 1 / 1836.15267343 := by
+    rw [le_div_iff₀ (by norm_num)]; norm_num
+  have ha2 : 1 / 1836.15267343 ≤ (5.446171e-4 : ℝ) := by
+    rw [div_le_iff₀ (by norm_num)]; norm_num
+  have hb1 : (2.724437e-4 : ℝ) ≤ 1 / 3670.48296788 := by
+    rw [le_div_iff₀ (by norm_num)]; norm_num
+  have hb2 : 1 / 3670.48296788 ≤ (2.724438e-4 : ℝ) := by
+    rw [div_le_iff₀ (by norm_num)]; norm_num
+  have e : 36e9 * (1 + 1 / 1836.15267343) / (5 * 10973731.568160)
+        - 36e9 * (1 + 1 / 3670.48296788) / (5 * 10973731.568160)
+      = 36e9 / (5 * 10973731.568160) * (1 / 1836.15267343 - 1 / 3670.48296788 : ℝ) := by ring
+  rw [e]
+  constructor <;> nlinarith
 
 end WikiPhysics.AbsorptionSpectroscopy
