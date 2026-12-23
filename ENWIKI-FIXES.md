@@ -1625,3 +1625,9 @@
 - Non-technical explanation: "The attractive force of gravity created by matter is due to a negative curvature of spacetime" - matter satisfying the energy conditions makes timelike geodesics converge (positive Ricci curvature R_mu nu u^mu u^nu >= 0 in the usual sign convention); the statement conflates the rubber-sheet picture with spacetime curvature.
 - FRW open slicing: the hat x_i with 3 <= i <= n+1 number n-1 components and parameterize S^(n-2), not S^(n-1) as written.
 - Status: proposed, not yet edited.
+
+## 554. Anti-gravity
+- Theoretical probability: "Under that theory, and particle physics, gravity is mass-energy" - the source of gravity (its "charge") is mass-energy; gravity is not mass-energy.
+- Experiments: the 2023 ALPHA-g result is summarized only as "ruling out repulsive gravity"; the measured value a_g = (0.75 +- 0.13 +- 0.16) g (Nature 621, 716) should be given, together with the fact that it is consistent with g at about 1.2 sigma and excludes -g by about 8 sigma.
+- History: Dirac's original interpretation of the second solution (the proton) is not stated, so the sentence about Oppenheimer showing it incorrect is unexplained (Oppenheimer and Weyl showed the hole must have the electron mass).
+- Status: proposed, not yet edited.

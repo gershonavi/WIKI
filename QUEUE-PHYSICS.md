@@ -673,7 +673,7 @@
 - [x] Anode ray
 - [x] Anomalous magnetic dipole moment
 - [x] Anti-de Sitter space
-- [ ] Anti-gravity
+- [x] Anti-gravity
 - [ ] Anti-symmetric operator
 - [ ] Antibubble
 - [ ] Antimatter tests of Lorentz violation
