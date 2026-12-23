@@ -1,0 +1,171 @@
+'''תאוריה אקוסטית''' היא תחום מדעי שעוסק בתיאור [[קול#גלים|גלי קול]]. היא נגזרת מ[[דינמיקת זורמים|דינמיקת הזורמים]]. לגישה ההנדסית ראו [[אקוסטיקה]].
+
+לגלי קול בכל גודל של הפרעה במהירות, בלחץ ובצפיפות מתקיים:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot \mathbf{v} + \nabla\cdot(\rho'\mathbf{v}) & = 0 \qquad \text{(mass conservation)} \\
+(\rho_0+\rho')\frac{\partial \mathbf{v}}{\partial t} + (\rho_0+\rho')(\mathbf{v}\cdot\nabla)\mathbf{v} + \nabla p' & = 0 \qquad \text{(equation of motion)}
+\end{align}</math>
+(הראשונה היא [[שימור מסה]] והשנייה [[משוואת התנועה]].)
+
+כשהתנודות במהירות, בצפיפות ובלחץ קטנות, אפשר לקרב אותן כ:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot \mathbf{v} & = 0 \\
+\frac{\partial \mathbf{v}}{\partial t} + \frac{1}{\rho_0}\nabla p'& = 0
+\end{align}</math>
+כאשר <math>\mathbf{v}(\mathbf{x},t)</math> היא מהירות הזורם המופרעת, <math>p_0</math> הוא לחץ הזורם במנוחה, <math>p'(\mathbf{x},t)</math> הוא הלחץ המופרע של המערכת כפונקציה של המקום והזמן, <math>\rho_0</math> היא צפיפות הזורם במנוחה, ו-<math>\rho'(\mathbf{x},t)</math> היא השינוי (ההפרעה) בצפיפות הזורם במקום ובזמן.
+
+אם המהירות [[שדה חסר מערבולות|חסרת מערבולות]] (<math>\nabla\times\mathbf{v} = 0</math>), מתקבלת משוואת הגלים האקוסטית שמתארת את המערכת:
+:<math>\frac{1}{c^2}\frac{\partial^2 \phi}{\partial t^2} - \nabla^2\phi = 0</math>
+כאשר:
+:<math>\begin{align}
+\mathbf{v} & = -\nabla \phi \\
+c^2 & = \left(\frac{\partial p}{\partial \rho}\right)_s\\
+p' & = \rho_0\frac{\partial \phi}{\partial t}\\
+\rho' & = \frac{\rho_0}{c^2}\frac{\partial \phi}{\partial t}
+\end{align}</math>
+
+== גזירה לתווך במנוחה ==
+מתחילים מ[[משוואת הרציפות]] ומ[[משוואות אוילר (דינמיקת זורמים)|משוואת אוילר]]:
+:<math>\begin{align}
+\frac{\partial \rho}{\partial t} +\nabla\cdot \rho\mathbf{v} & = 0 \\
+\rho\frac{\partial \mathbf{v}}{\partial t} + \rho(\mathbf{v}\cdot\nabla)\mathbf{v} + \nabla p & = 0
+\end{align}</math>
+אם לוקחים הפרעות קטנות של לחץ וצפיפות קבועים:
+:<math>\rho = \rho_0+\rho', \qquad p = p_0 + p'</math>
+משוואות המערכת הן:
+:<math>\begin{align}
+\frac{\partial}{\partial t}(\rho_0+\rho') +\nabla\cdot (\rho_0+\rho')\mathbf{v} & = 0 \\
+(\rho_0+\rho')\frac{\partial \mathbf{v}}{\partial t} + (\rho_0+\rho')(\mathbf{v}\cdot\nabla)\mathbf{v} + \nabla (p_0+p') & = 0
+\end{align}</math>
+כיוון שהלחצים והצפיפויות בשיווי משקל קבועים (הנגזרות שלהם מתאפסות), זה מתפשט ל:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot\mathbf{v}+\nabla\cdot \rho'\mathbf{v} & = 0 \\
+(\rho_0+\rho')\frac{\partial \mathbf{v}}{\partial t} + (\rho_0+\rho')(\mathbf{v}\cdot\nabla)\mathbf{v} + \nabla p' & = 0
+\end{align}</math>
+
+=== תווך נע ===
+מתחילים מ:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot\mathbf{w}+\nabla\cdot \rho'\mathbf{w} & = 0 \\
+(\rho_0+\rho')\frac{\partial \mathbf{w}}{\partial t} + (\rho_0+\rho')(\mathbf{w}\cdot\nabla)\mathbf{w} + \nabla p' & = 0
+\end{align}</math>
+אפשר להתאים את המשוואות האלה לתווך נע בהצבה <math>\mathbf{w} = \mathbf{u} + \mathbf{v}</math>, כאשר <math>\mathbf{u}</math> היא המהירות הקבועה שבה כל הזורם נע לפני ההפרעה (שקול לצופה נע), ו-<math>\mathbf{v}</math> היא מהירות ההפרעה של הזורם. במקרה הזה המשוואות נראות דומות מאוד:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot\mathbf{v}+\mathbf{u}\cdot\nabla\rho' + \nabla\cdot \rho'\mathbf{v} & = 0 \\
+(\rho_0+\rho')\frac{\partial \mathbf{v}}{\partial t} + (\rho_0+\rho')(\mathbf{u}\cdot\nabla)\mathbf{v} + (\rho_0+\rho')(\mathbf{v}\cdot\nabla)\mathbf{v} + \nabla p' & = 0
+\end{align}</math>
+(כאן השתמשנו בכך ש-<math>\nabla\cdot\mathbf{u} = 0</math> ו-<math>(\mathbf{v}\cdot\nabla)\mathbf{u} = 0</math>, כי <math>\mathbf{u}</math> קבוע.) שימו לב שהצבה <math>\mathbf{u} = 0</math> מחזירה את המשוואות במנוחה.
+
+== גלים ליניאריים ==
+מתחילים ממשוואות התנועה שלעיל לתווך במנוחה, ונניח ש-<math>\mathbf{v}, \rho', p'</math> כולם גדלים קטנים.
+
+אם שומרים רק איברים מסדר ראשון, במשוואת הרציפות האיבר <math>\rho'\mathbf{v}</math> מתאפס (הוא מכפלה של שני גדלים קטנים). אותו דבר חל על מכפלת הפרעת הצפיפות בנגזרת הזמן של המהירות. יתרה מזאת, הרכיבים המרחביים של [[נגזרת חומרית|הנגזרת החומרית]], <math>(\mathbf{v}\cdot\nabla)\mathbf{v}</math>, מתאפסים. לכן, אחרי חלוקה בצפיפות שיווי המשקל:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot \mathbf{v} & = 0 \\
+\frac{\partial \mathbf{v}}{\partial t} + \frac{1}{\rho_0}\nabla p' & = 0
+\end{align}</math>
+כיוון שגל הקול מתרחש ב[[זורם אידיאלי]], התנועה [[תהליך אדיאבטי|אדיאבטית]], ואפשר לקשר את השינוי הקטן בלחץ לשינוי הקטן בצפיפות:
+:<math>p' = \left(\frac{\partial p}{\partial \rho}\right)_{s,\rho_0}\rho'</math>
+בתנאי הזה מקבלים:
+:<math>\begin{align}
+\frac{\partial p'}{\partial t} +\rho_{0}\left(\frac{\partial p}{\partial \rho}\right)_{s}\nabla\cdot \mathbf{v} & = 0 \\
+\frac{\partial \mathbf{v}}{\partial t} + \frac{1}{\rho_0}\nabla p' & = 0
+\end{align}</math>
+מגדירים את מהירות הקול של המערכת:
+:<math>c \equiv \sqrt{\left(\frac{\partial p}{\partial \rho}\right)_{s}}</math>
+והכול נעשה:
+:<math>\begin{align}
+\frac{\partial p'}{\partial t} +\rho_0c^2\nabla\cdot \mathbf{v} & = 0 \\
+\frac{\partial \mathbf{v}}{\partial t} + \frac{1}{\rho_0}\nabla p' & = 0
+\end{align}</math>
+
+=== זורמים חסרי מערבולות ===
+אם הזורם חסר מערבולות, כלומר <math>\nabla\times\mathbf{v} = 0</math>, אפשר לכתוב <math>\mathbf{v} = -\nabla\phi</math>, ולכתוב את משוואות התנועה כ:
+:<math>\begin{align}
+\frac{\partial p'}{\partial t} -\rho_0c^2\nabla^2\phi & = 0 \\
+-\nabla\frac{\partial\phi}{\partial t} + \frac{1}{\rho_0}\nabla p' & = 0
+\end{align}</math>
+המשוואה השנייה אומרת ש:
+:<math>p' = \rho_0 \frac{\partial \phi}{\partial t}</math>
+(עד כדי קבוע אינטגרציה, שאפשר לבלוע ב-<math>\phi</math>.) הצבה של המשוואה הזאת במשוואת הרציפות נותנת:
+:<math>\rho_0\frac{\partial^2 \phi}{\partial t^2} -\rho_0c^2\nabla^2\phi = 0</math>
+שמתפשטת ל:
+:<math>\frac{1}{c^2}\frac{\partial^2 \phi}{\partial t^2} -\nabla^2\phi = 0</math>
+לכן פוטנציאל המהירות <math>\phi</math> מקיים את [[משוואת הגלים]] בגבול של הפרעות קטנות. תנאי השפה הדרושים לפתרון הפוטנציאל באים מכך שמהירות הזורם חייבת להיות אפס בכיוון הניצב למשטחים הקבועים של המערכת.
+
+אם גוזרים את משוואת הגלים הזאת לפי הזמן, מכפילים את כל האגפים בצפיפות הבלתי מופרעת, ומשתמשים בכך ש-<math>p' = \rho_0\,\partial\phi/\partial t</math>, מקבלים:
+:<math>\frac{1}{c^2}\frac{\partial^2 p'}{\partial t^2} -\nabla^2p' = 0</math>
+באותו אופן, ראינו ש-<math>p' = (\partial p/\partial\rho)_s\rho' = c^2\rho'</math>. לכן אפשר לחלק את המשוואה שלעיל ב-<math>c^2</math> ולקבל:
+:<math>\frac{1}{c^2}\frac{\partial^2 \rho'}{\partial t^2} -\nabla^2\rho' = 0</math>
+כך שפוטנציאל המהירות, הלחץ והצפיפות מקיימים כולם את משוואת הגלים. יתרה מזאת, צריך לפתור רק משוואה אחת כזאת כדי לקבוע את כל השאר. בפרט:
+:<math>\begin{align}
+\mathbf{v} & = -\nabla \phi \\
+p' & = \rho_0 \frac{\partial \phi}{\partial t}\\
+\rho' & = \frac{\rho_0}{c^2}\frac{\partial\phi}{\partial t}
+\end{align}</math>
+
+=== דוגמאות מחושבות ===
+''התת-פרק הזה נוסף בתרגום.''
+
+'''1. גל מישורי ועכבה.''' פתרון של משוואת הגלים בממד אחד הוא כל פונקציה מהצורה <math>\phi = F(x - ct)</math> ([[פתרון דאלמבר]]). אז <math>v = -\partial\phi/\partial x = -F'</math> ו-<math>p' = \rho_0\partial\phi/\partial t = -\rho_0cF'</math>, ולכן <math>p' = \rho_0c\,v</math>: בגל מתקדם, הלחץ והמהירות באותה פאזה, והיחס ביניהם הוא [[עכבה אקוסטית|העכבה האופיינית]] <math>Z = \rho_0c</math>. '''מספרים:''' באוויר ב-20 °C, <math>Z = 1.204\times343.2 = 413</math> פסקל-שנייה למטר. צליל של 94 דציבל (לחץ אפקטיבי של 1 פסקל) מניע את האוויר במהירות אפקטיבית של <math>1/413 = 2.4</math> מ"מ לשנייה בלבד, והשינוי בצפיפות היחסית הוא <math>\rho'/\rho_0 = p'/(\rho_0c^2) = 1/(1.204\times343.2^2) = 7\times10^{-6}</math>. זה מצדיק היטב את הקירוב הליניארי.
+
+'''2. מדוע אדיאבטי: האוויר.''' [[אייזק ניוטון]] הניח שגל הקול הוא תהליך איזותרמי, ולכן <math>c^2 = (\partial p/\partial\rho)_T = p/\rho = RT/M</math> לגז אידיאלי. לאוויר יבש ב-0 °C (<math>M = 28.9647</math> גרם למול): <math>c = \sqrt{8.3145\times273.15/0.0289647} = 280.0</math> מ' לשנייה, נמוך ב-15% מהנמדד. [[פייר-סימון לפלס]] תיקן זאת: הדחיסות והמיהולים בגל קול מהירים מכדי שחום יעבור ביניהם, והתהליך אדיאבטי, <math>p\propto\rho^\gamma</math>, ולכן <math>c^2 = \gamma p/\rho</math>. עם <math>\gamma = 1.4</math>: <math>c = 280.0\times\sqrt{1.4} = 331.3</math> מ' לשנייה, בהתאמה למדידה של וונג (1986), 331.29 מ' לשנייה.
+
+'''3. מדוע אדיאבטי: המים.''' גם במים ההבדל מורגש, אף שהוא קטן. המהירות הנמדדת ב-20 °C היא <math>1482.36\pm0.015</math> מ' לשנייה, ולכן מודול הנפח האדיאבטי הוא <math>K_s = \rho c^2 = 998.207\times1482.36^2 = 2.1934\times10^9</math> פסקל. הדחיסות האיזותרמית הנמדדת היא <math>\kappa_T = 4.58858\times10^{-10}</math> לפסקל, ואילו היה התהליך איזותרמי, <math>c = \sqrt{1/(\rho\kappa_T)} = 1477.58</math> מ' לשנייה, שונה ב-4.8 מ' לשנייה מהנמדד, פי 300 מאי-הוודאות. היחס <math>\gamma = K_s\kappa_T = 1.0065</math> הוא היחס בין קיבולי החום של המים.
+
+== תווך נע ==
+גם כאן אפשר לגזור את גבול ההפרעות הקטנות לגלי קול בתווך נע. מתחילים מ:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot\mathbf{v}+\mathbf{u}\cdot\nabla\rho' + \nabla\cdot \rho'\mathbf{v} & = 0 \\
+(\rho_0+\rho')\frac{\partial \mathbf{v}}{\partial t} + (\rho_0+\rho')(\mathbf{u}\cdot\nabla)\mathbf{v} + (\rho_0+\rho')(\mathbf{v}\cdot\nabla)\mathbf{v} + \nabla p' & = 0
+\end{align}</math>
+ואפשר להפוך אותן לליניאריות:
+:<math>\begin{align}
+\frac{\partial \rho'}{\partial t} +\rho_0\nabla\cdot\mathbf{v}+\mathbf{u}\cdot\nabla\rho' & = 0 \\
+\frac{\partial \mathbf{v}}{\partial t} + (\mathbf{u}\cdot\nabla)\mathbf{v} + \frac{1}{\rho_0}\nabla p' & = 0
+\end{align}</math>
+
+=== זורמים חסרי מערבולות בתווך נע ===
+אם מניחים כמו קודם שהזורם אידיאלי ושהמהירות חסרת מערבולות, אז:
+:<math>p' = \left(\frac{\partial p}{\partial \rho}\right)_{s}\rho' = c^{2}\rho', \qquad \mathbf{v} = -\nabla\phi</math>
+ובהנחות האלה משוואות הקול הליניאריות הן:
+:<math>\begin{align}
+\frac{1}{c^2}\frac{\partial p'}{\partial t} -\rho_0\nabla^2\phi+\frac{1}{c^2}\mathbf{u}\cdot\nabla p' & = 0 \\
+-\frac{\partial}{\partial t}(\nabla\phi) - (\mathbf{u}\cdot\nabla)[\nabla\phi] + \frac{1}{\rho_0}\nabla p' & = 0
+\end{align}</math>
+חשוב לציין שכיוון ש-<math>\mathbf{u}</math> קבוע, <math>(\mathbf{u}\cdot\nabla)[\nabla\phi] = \nabla[(\mathbf{u}\cdot\nabla)\phi]</math>, ואז המשוואה השנייה אומרת ש:
+:<math>\frac{1}{\rho_0} \nabla p' = \nabla\left[\frac{\partial\phi}{\partial t} + (\mathbf{u}\cdot\nabla)\phi\right]</math>
+או פשוט:
+:<math>p' = \rho_{0}\left[\frac{\partial\phi}{\partial t} + (\mathbf{u}\cdot\nabla)\phi\right]</math>
+כשמציבים את היחס הזה במשוואה הראשונה, מצמצמים ומסדרים מחדש את האיברים, מקבלים:
+:<math>\frac{1}{c^2}\frac{\partial^2 \phi}{\partial t^2} - \nabla^2\phi + \frac{2}{c^2}\frac{\partial}{\partial t}[(\mathbf{u}\cdot\nabla)\phi] + \frac{1}{c^2}\mathbf{u}\cdot\nabla[(\mathbf{u}\cdot\nabla)\phi] = 0</math>
+אפשר לכתוב את זה בצורה מוכרת:
+:<math>\left[\frac{1}{c^2}\left(\frac{\partial}{\partial t} + \mathbf{u}\cdot\nabla\right)^{2} - \nabla^{2}\right]\phi = 0</math>
+(פתיחת הריבוע נותנת בדיוק את שלושת האיברים: <math>\partial_t^2 + 2\partial_t(\mathbf{u}\cdot\nabla) + (\mathbf{u}\cdot\nabla)^2</math>.) את [[משוואה דיפרנציאלית|המשוואה הדיפרנציאלית]] הזאת יש לפתור עם תנאי השפה המתאימים. שימו לב שהצבה <math>\mathbf{u} = 0</math> מחזירה את משוואת הגלים. בכל מקרה, אחרי פתרון המשוואה לתווך נע:
+:<math>\begin{align}
+\mathbf{v} & = -\nabla \phi \\
+p' & = \rho_{0}\left(\frac{\partial}{\partial t} + \mathbf{u}\cdot\nabla\right)\phi\\
+\rho' & = \frac{\rho_{0}}{c^{2}}\left(\frac{\partial}{\partial t} + \mathbf{u}\cdot\nabla\right)\phi
+\end{align}</math>
+
+'''דוגמה: גרירת הקול ברוח.''' מציבים גל מישורי <math>\phi = e^{i(kx - \omega t)}</math> בתווך שנע במהירות <math>u</math> בכיוון <math>x</math>: <math>(\partial_t + u\partial_x)\phi = -i(\omega - uk)\phi</math>, והמשוואה נותנת <math>(\omega - uk)^2 = c^2k^2</math>, כלומר <math>\omega = (u \pm c)k</math>. מהירות הפאזה ביחס לקרקע היא <math>u + c</math> לגל שנע עם הרוח, ו-<math>u - c</math> (כלומר <math>c - u</math> בכיוון ההפוך) לגל שנע נגדה. ברוח של 10 מ' לשנייה, עם <math>c = 343</math> מ' לשנייה, קול עובר קילומטר ב-<math>1000/353 = 2.83</math> שניות במורד הרוח וב-<math>1000/333 = 3.00</math> שניות במעלה הרוח.
+
+[[קובץ:XA24-1-acoustic-theory.svg|ממוזער|700px|משמאל: פתרון דאלמבר, פולס שנע בלי לשנות צורה. באמצע: מהירות הקול באוויר יבש ב-0 °C לפי ניוטון (איזותרמי), לפי לפלס (אדיאבטי) ובמדידה. מימין: אותה השוואה במים ב-20 °C, שבהם <math>\gamma = 1.0065</math> בלבד, ובכל זאת ההבדל גדול פי מאות מפס השגיאה.]]
+
+== חישובים מפורטים ==
+* '''עכבת האוויר:''' 413 פסקל-שנייה למטר; ב-94 דציבל, 2.4 מ"מ לשנייה.
+* '''ניוטון מול לפלס:''' 280.0 לעומת 331.3 מ' לשנייה.
+* '''מים:''' <math>K_s = 2.1934\times10^9</math> פסקל; מהירות איזותרמית 1477.58 מ' לשנייה, נשללת; <math>\gamma = 1.0065</math>.
+* '''רוח של 10 מ' לשנייה:''' 2.83 לעומת 3.00 שניות לקילומטר.
+
+== אימות פורמלי ==
+החישובים בערך נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/AcousticTheory.lean AcousticTheory.lean]. הערך הניסיוני (axiom) הוא מהירות הקול במים טהורים ב-20 °C, ‏<math>1482.36\pm0.015</math> מ' לשנייה (דל גרוסו ומאדר, 1972). המשפט <code>bulk_modulus_within_error_bar</code> מוכיח שמודול הנפח האדיאבטי <math>\rho c^2</math> בין <math>2.19340\times10^9</math> ל-<math>2.19350\times10^9</math> פסקל (העברה של פס השגיאה), ו-<code>isothermal_excluded</code> שהמהירות האיזותרמית, שמחושבת מהדחיסות האיזותרמית הנמדדת, נמצאת מתחת לפס: זו בדיקה אמיתית של הדרישה שהנגזרת ב-<math>c^2 = (\partial p/\partial\rho)_s</math> תיגזר באנטרופיה קבועה. נבדקו גם <math>\gamma</math> של מים בין 1.0064 ל-1.0066 ושתי זהויות אלגבריות מהגזירה.
+
+== ראו גם ==
+* [[ניחות אקוסטי]]
+* [[קול]]
+* [[אנליזת פורייה]]
+* [[משוואת הגלים האקוסטית]]
+
+[[קטגוריה:אקוסטיקה]]
+[[קטגוריה:דינמיקת זורמים]]

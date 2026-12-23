@@ -620,7 +620,7 @@
 - [x] Acoustic holography
 - [x] Acoustic microscopy
 - [x] Acoustic paramagnetic resonance
-- [ ] Acoustic theory
+- [x] Acoustic theory
 - [ ] Acoustic wave
 - [ ] Acoustic wave equation
 - [ ] Acoustic waveguide

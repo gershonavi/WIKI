@@ -1356,3 +1356,9 @@
 - "Experimental setup": "For an electron with spin 1/2 and … g = 2, the required field is 33–33000 Gauss for frequencies 100 MHz – 100 GHz" — B = hf/(gμ_B) gives 35.7 G at 100 MHz and 35 700 G at 100 GHz (35.68 G with g = 2.00232).
 - "Mechanism": "whereas in EPR this process is of second order, and thus involves two phonons, the relaxation takes only one phonon in APR" — spin–lattice relaxation proceeds by the same (direct, Raman, Orbach) processes in both; the difference is that in APR the absorbed quantum is itself a phonon (direct one-phonon coupling via the strain-modulated crystal field). Suggest rewording with a source.
 - Status: proposed, not yet edited.
+
+## 505. Acoustic theory
+- "For Irrotational Fluids": "ρ₀ ∂²φ/∂t − ρ₀c²∇²φ = 0" — the denominator should be ∂t² (typo).
+- Variable list: "ρ′(x,t) is the variance in the density" — it is the perturbation (fluctuation) of the density, not a variance.
+- "Linearized Waves": "p′ = (∂p/∂ρ₀)_s ρ′" — the derivative is (∂p/∂ρ)_s evaluated at ρ₀; writing ∂ρ₀ suggests differentiating with respect to a constant.
+- Status: proposed, not yet edited.
