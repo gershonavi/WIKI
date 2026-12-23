@@ -31335,6 +31335,27 @@ def xa28_acousto_optics():
     f.tight_layout()
     save('XA28-1-acousto-optics')
 
+@fig('XA29-1-action-at-a-distance')
+def xa29_action_distance():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    names = ['Newton:\ninstantaneous', 'GW170817\nbound', 'general relativity']
+    a1.axhspan(-3e-15, 7e-16, color=BLUE, alpha=0.3, label='GW170817: −3·10⁻¹⁵ to 7·10⁻¹⁶')
+    a1.axhline(0, color=GREEN, lw=2, label='GR: gravity moves at c')
+    a1.annotate('Newton: (v − c)/c → +∞', xy=(0.5, 4.5e-15), xytext=(0.15, 3.5e-15), fontsize=8, color=RED,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    a1.set_ylim(-5e-15, 5e-15); a1.set_xticks([]); a1.set_ylabel('(v_gravity − c) / c')
+    a1.legend(fontsize=7.5, loc='lower right'); a1.set_title('the speed of gravity (2017)', fontsize=9.5)
+    labels = ['local hidden\nvariables', 'Hensen et al. 2015\n(loophole-free)', 'quantum ideal\n(Tsirelson)']
+    a2.bar([0, 2], [2, 2 * np.sqrt(2)], color=[RED, BLUE], width=0.6)
+    a2.errorbar([1], [2.42], yerr=[0.20], fmt='o', color=INK, capsize=6)
+    a2.axhline(2, color=RED, ls=':')
+    a2.set_xticks([0, 1, 2]); a2.set_xticklabels(labels, fontsize=8)
+    a2.set_ylabel('CHSH parameter S'); a2.set_ylim(0, 3.2)
+    a2.text(1.1, 2.68, 'S = 2.42 ± 0.20', fontsize=8)
+    a2.set_title('"spooky action": Bell inequality |S| ≤ 2', fontsize=9.5)
+    f.tight_layout()
+    save('XA29-1-action-at-a-distance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
