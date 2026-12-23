@@ -1506,3 +1506,8 @@
 - "All these reactions have a very low rate at the temperatures and densities in stars and therefore do not contribute significant energy to a star's total output." 12C(alpha,gamma)16O is a major energy source during core helium burning (together with the triple-alpha process), and alpha captures supply the energy of neon burning; the statement is true only for the heavier steps.
 - Lead: "The other class is a cycle of reactions called the triple-alpha process": the triple-alpha process is not a cycle (unlike the CNO cycle); it is a two-step sequence 4He + 4He <-> 8Be, 8Be + 4He -> 12C.
 - Status: proposed, not yet edited.
+
+## 532. Alpher-Bethe-Gamow paper
+- "However, the Alpher-Bethe-Gamow theory does correctly explain the relative abundances of the isotopes of hydrogen and helium." The 1948 paper assumed an initial state of pure neutrons; the correct helium abundance needs the weak-interaction n/p equilibrium and freeze-out introduced by Hayashi (1950) and worked out by Alpher, Follin and Herman (1953). The sentence credits the original paper with more than it did.
+- "After this, Bethe did work on Big Bang nucleosynthesis." Unsourced and doubtful; Bethe's nucleosynthesis work (1939) concerned energy generation in stars, not the Big Bang.
+- Status: proposed, not yet edited.

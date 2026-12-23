@@ -651,7 +651,7 @@
 - [x] Alfvén wave
 - [x] Algebraic quantum field theory
 - [x] Alpha process
-- [ ] Alpher–Bethe–Gamow paper
+- [x] Alpher–Bethe–Gamow paper
 - [ ] Altermagnetism
 - [ ] Alternative stress measures
 - [ ] Aluminium gallium phosphide
