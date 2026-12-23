@@ -32,8 +32,8 @@ noncomputable def trans (z1 z2 : ℝ) : ℝ := 4 * z1 * z2 / (z1 + z2) ^ 2
 theorem trans_decreasing (z1 a b : ℝ) (h0 : 0 < z1) (ha : z1 < a) (hab : a ≤ b) :
     trans z1 b ≤ trans z1 a := by
   unfold trans
-  have hA : 0 < (z1 + a) ^ 2 := by positivity
-  have hB : 0 < (z1 + b) ^ 2 := by positivity
+  have hA : 0 < (z1 + a) ^ 2 := pow_pos (by linarith) 2
+  have hB : 0 < (z1 + b) ^ 2 := pow_pos (by linarith) 2
   rw [div_le_div_iff₀ hB hA]
   have key : 0 ≤ (b - a) * (a * b - z1 ^ 2) := by
     apply mul_nonneg <;> nlinarith
