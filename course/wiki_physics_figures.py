@@ -30612,6 +30612,35 @@ def xa04_bukit_merah():
     f.tight_layout()
     save('XA04-1-bukit-merah')
 
+@fig('XA05-1-si-2019')
+def xa05_si_2019():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    yrs = np.array([1998, 2002, 2006, 2010, 2014, 2017])
+    unc = np.array([7.8e-8, 1.7e-7, 5.0e-8, 4.4e-8, 1.2e-8, 1.0e-8])
+    a1.semilogy(yrs, unc, 'o-', color=BLUE, label='CODATA relative uncertainty of h')
+    a1.axhline(2e-8, color=RED, ls='--', label='CCM condition: one result below 2·10⁻⁸')
+    a1.axhline(5e-8, color=ORANGE, ls=':', label='three results below 5·10⁻⁸')
+    a1.set_xlabel('CODATA adjustment'); a1.set_ylabel('relative standard uncertainty')
+    a1.legend(fontsize=7); a1.set_title('Planck constant before it was fixed', fontsize=9.5)
+    units = ['s', 'm', 'kg', 'A', 'K', 'mol', 'cd']
+    consts = ['ΔνCs', 'c', 'h', 'e', 'k', 'N_A', 'K_cd']
+    M = np.array([[1, 0, 0, 0, 0, 0, 0], [1, 1, 0, 0, 0, 0, 0], [1, 1, 1, 0, 0, 0, 0],
+                  [1, 0, 0, 1, 0, 0, 0], [1, 0, 1, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [1, 0, 1, 0, 0, 0, 1]])
+    a2.imshow(M, cmap='Blues', vmin=0, vmax=1.3)
+    a2.set_xticks(range(7)); a2.set_xticklabels(consts, fontsize=8, rotation=45)
+    a2.set_yticks(range(7)); a2.set_yticklabels(units, fontsize=8)
+    a2.set_title('which defining constants fix each unit', fontsize=9.5)
+    r = np.array([1.0, 1.00000000055])
+    vals = [137.0359991587, 137.0359990833]
+    a3.errorbar([0], [(137.035999084 - 137.035999) * 1e9], yerr=[21], fmt='o', color=INK, capsize=4, label='measured α⁻¹ (CODATA 2018)')
+    a3.plot([1], [(vals[0] - 137.035999) * 1e9], 's', color=RED, label='from old exact μ₀ = 4π·10⁻⁷')
+    a3.plot([2], [(vals[1] - 137.035999) * 1e9], 's', color=GREEN, label='from μ₀ = 4π·10⁻⁷ × 1.00000000055')
+    a3.set_xlim(-0.6, 2.6); a3.set_xticks([])
+    a3.set_ylabel('(α⁻¹ − 137.035999) × 10⁹'); a3.legend(fontsize=7, loc='upper right')
+    a3.set_ylim(40, 200); a3.set_title('μ₀ is now measured, not defined', fontsize=9.5)
+    f.tight_layout()
+    save('XA05-1-si-2019')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
