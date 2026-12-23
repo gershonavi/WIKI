@@ -1230,3 +1230,9 @@
 - "Each velocity component is measured along the line joining the sampling volume to a receiver" (paraphrase of the article's wording) — in a bistatic ADV the Doppler shift is f₀ v·(k̂_r − k̂_t)/c, so each receiver measures the velocity component along the bisector of the transmit and receive beams, not along the receiver line itself.
 - The article opens with a truncated maintenance template ("This article is written like a…") and has no section headings; minor.
 - Status: proposed, not yet edited.
+
+## 482. (2+1)-dimensional topological gravity
+- "identifying a particular linear combination of einbein and spin connection with the gauge field" — in three dimensions the frame field is the dreibein (vielbein); an einbein is one-dimensional.
+- The Chern–Simons gauge groups are given only for Λ < 0 (SO(2,2)) and Λ > 0 (SO(3,1)); the Λ = 0 case, ISO(2,1) (Witten 1988), is missing.
+- Witten 1988 citation contains a stray "url=http://…" outside the {{cite journal}} template.
+- Status: proposed, not yet edited.

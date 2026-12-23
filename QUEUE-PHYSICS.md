@@ -596,7 +596,7 @@
 
 ### בינונית — מושגים, קבוצה 1 (23.12.2026)
 מתוך 4,280 ערכי Mid בלי קישור לעברית, 2,410 נראים כמושגים (בלי אישים, מוסדות ורשימות, לפי התיאור הקצר); לפי סדר האלף-בית.
-- [ ] (2+1)-dimensional topological gravity
+- [x] (2+1)-dimensional topological gravity
 - [ ] 1/N expansion
 - [ ] 1964 PRL symmetry breaking papers
 - [ ] 1982 Bukit Merah radioactive pollution
