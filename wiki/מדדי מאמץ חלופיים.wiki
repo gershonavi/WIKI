@@ -1,0 +1,166 @@
+ב[[מכניקת הרצף]], המדד הנפוץ ביותר ל[[מאמץ (הנדסה)|מאמץ]] הוא [[טנזור המאמצים של קושי]], שנקרא לעיתים קרובות פשוט "טנזור המאמצים" או "המאמץ האמיתי". אבל אפשר להגדיר כמה מדדי מאמץ חלופיים:
+# מאמץ קירכהוף (<math>\boldsymbol\tau</math>).
+# המאמץ הנומינלי (<math>\boldsymbol N</math>).
+# [[טנזור המאמצים של פיולה-קירכהוף|טנזורי המאמצים של פיולה-קירכהוף]]:
+## מאמץ פיולה-קירכהוף הראשון (<math>\boldsymbol P</math>). טנזור המאמצים הזה הוא השחלוף של המאמץ הנומינלי (<math>\boldsymbol P = \boldsymbol N^T</math>).
+## מאמץ פיולה-קירכהוף השני, או מאמץ PK2 (<math>\boldsymbol S</math>).
+# מאמץ ביו (<math>\boldsymbol T</math>).
+
+'''למה צריך כמה מדדים.''' בעיוותים קטנים כל המדדים כמעט שווים. אבל בעיוותים גדולים (גומי, רקמות ביולוגיות, עיבוד מתכות, גלגול) הכוח פועל על שטח ששונה מהשטח המקורי, ובכיוון שהסתובב. למדוד את המאמץ ביחס לשטח הנוכחי (קושי) טבעי פיזיקלית, אבל לא נוח לחישוב, כי השטח הנוכחי אינו ידוע מראש; למדוד אותו ביחס לשטח המקורי (פיולה-קירכהוף) נוח לחישוב. בנוסף, לכל מדד מאמץ מתאים מדד עיבור "צמוד באנרגיה", כך שמכפלתם נותנת את ההספק המכני, ובחירה נכונה של הזוג מפשטת את משוואות החומר.
+
+== הגדרות ==
+נתבונן במצב שבאיור, וההגדרות הבאות משתמשות בסימונים שבו.
+[[קובץ:StressMeasures.png|ממוזער|400px|מרכז|הגדלים שמשמשים בהגדרת מדדי המאמץ]]
+ב[[תצורה (מכניקת הרצף)|תצורת הייחוס]] <math>\Omega_0</math>, הנורמל החיצוני לאלמנט שטח <math>d\Gamma_0</math> הוא <math>\mathbf N \equiv \mathbf n_0</math>, והמשיכה (הכוח ליחידת שטח) שפועלת על המשטח (בהנחה שהיא מתעוותת כמו וקטור כללי השייך לעיוות) היא <math>\mathbf t_0</math>, שיוצרת וקטור כוח <math>d\mathbf f_0</math>. בתצורה המעוותת <math>\Omega</math>, אלמנט השטח הופך ל-<math>d\Gamma</math>, עם נורמל חיצוני <math>\mathbf n</math> ווקטור משיכה <math>\mathbf t</math>, שיוצר כוח <math>d\mathbf f</math>. שימו לב שהמשטח יכול להיות חתך היפותטי בתוך הגוף או משטח אמיתי. הגודל <math>\boldsymbol F</math> הוא [[תורת העיבורים הסופיים#טנזור גרדיאנט העיוות|טנזור גרדיאנט העיוות]] (<math>d\mathbf x = \boldsymbol F\cdot d\mathbf X</math>), ו-<math>J</math> הוא הדטרמיננטה שלו (היחס בין נפח מעוות לנפח מקורי).
+
+=== מאמץ קושי ===
+מאמץ קושי (או המאמץ האמיתי) הוא מדד לכוח שפועל על אלמנט שטח בתצורה המעוותת. הטנזור הזה סימטרי (כתוצאה משימור התנע הזוויתי), ומוגדר על ידי
+:<math>d\mathbf f = \mathbf t\,d\Gamma = \boldsymbol\sigma^T\cdot\mathbf n\,d\Gamma</math>
+או
+:<math>\mathbf t = \boldsymbol\sigma^T\cdot\mathbf n ,</math>
+כאשר <math>\mathbf t</math> היא המשיכה ו-<math>\mathbf n</math> הנורמל למשטח שעליו היא פועלת.
+
+=== מאמץ קירכהוף ===
+הגודל
+:<math>\boldsymbol\tau = J\boldsymbol\sigma</math>
+נקרא '''טנזור המאמצים של קירכהוף''', כאשר <math>J</math> הוא הדטרמיננטה של <math>\boldsymbol F</math>. הוא משמש רבות באלגוריתמים נומריים ב[[פלסטיות]] של מתכות (שבה אין שינוי נפח בעיוות הפלסטי, ולכן <math>J \approx 1</math> ו-<math>\boldsymbol\tau \approx \boldsymbol\sigma</math>). אפשר לקרוא לו גם ''טנזור מאמצי קושי משוקלל''.
+
+=== מאמצי פיולה-קירכהוף ===
+{{ערך מורחב|טנזור המאמצים של פיולה-קירכהוף}}
+
+==== המאמץ הנומינלי ומאמץ פיולה-קירכהוף הראשון ====
+המאמץ הנומינלי <math>\boldsymbol N = \boldsymbol P^T</math> הוא השחלוף של מאמץ פיולה-קירכהוף הראשון (מאמץ PK1, שנקרא גם '''המאמץ ההנדסי''') <math>\boldsymbol P</math>, ומוגדר על ידי
+:<math>d\mathbf f = \mathbf t\,d\Gamma = \boldsymbol N^T\cdot\mathbf n_0\,d\Gamma_0 = \boldsymbol P\cdot\mathbf n_0\,d\Gamma_0</math>
+או
+:<math>\mathbf t_0 = \mathbf t\frac{d\Gamma}{d\Gamma_0} = \boldsymbol N^T\cdot\mathbf n_0 = \boldsymbol P\cdot\mathbf n_0 .</math>
+כלומר: הכוח '''האמיתי''' (בתצורה המעוותת), חלקי השטח '''המקורי'''. המאמץ הזה אינו סימטרי, והוא טנזור "דו-נקודתי", כמו גרדיאנט העיוות: לו אינדקס אחד שמחובר לתצורת הייחוס ואחד לתצורה המעוותת, ומכאן חוסר הסימטריה.
+
+==== מאמץ פיולה-קירכהוף השני ====
+אם [[משיכה לאחור (גאומטריה דיפרנציאלית)|מושכים לאחור]] את <math>d\mathbf f</math> לתצורת הייחוס, מקבלים את הכוח שפעל על המשטח לפני העיוות, <math>d\mathbf f_0</math>, בהנחה שהוא מתנהג כמו וקטור כללי השייך לעיוות. בפרט:
+:<math>d\mathbf f_0 = \boldsymbol F^{-1}\cdot d\mathbf f ,</math>
+או
+:<math>d\mathbf f_0 = \boldsymbol F^{-1}\cdot\boldsymbol N^T\cdot\mathbf n_0\,d\Gamma_0 = \boldsymbol F^{-1}\cdot\mathbf t_0\,d\Gamma_0 .</math>
+מאמץ PK2 (<math>\boldsymbol S</math>) סימטרי, ומוגדר על ידי
+:<math>d\mathbf f_0 = \boldsymbol S^T\cdot\mathbf n_0\,d\Gamma_0 = \boldsymbol F^{-1}\cdot\mathbf t_0\,d\Gamma_0 ,</math>
+ולכן
+:<math>\boldsymbol S^T\cdot\mathbf n_0 = \boldsymbol F^{-1}\cdot\mathbf t_0 .</math>
+גם הכוח וגם השטח "מוחזרים" לתצורת הייחוס, ולכן <math>\boldsymbol S</math> הוא טנזור שכולו בתצורת הייחוס. הוא המאמץ הטבעי לניסוח חומרים [[חומר היפר-אלסטי|היפר-אלסטיים]]: <math>\boldsymbol S = \partial W/\partial\boldsymbol E</math>, כאשר <math>W</math> היא צפיפות אנרגיית העיבור ו-<math>\boldsymbol E</math> טנזור העיבור של גרין.
+
+=== מאמץ ביו ===
+מאמץ ביו שימושי כי הוא [[צמידות אנרגטית|צמוד אנרגטית]] ל[[תורת העיבורים הסופיים|טנזור המתיחה הימני]] <math>\boldsymbol U</math>. הוא מוגדר כחלק הסימטרי של הטנזור <math>\boldsymbol P^T\cdot\boldsymbol R</math>, כאשר <math>\boldsymbol R</math> הוא טנזור הסיבוב שמתקבל מ[[פירוק פולרי|הפירוק הפולרי]] של גרדיאנט העיוות, <math>\boldsymbol F = \boldsymbol R\boldsymbol U</math>. לכן טנזור מאמץ ביו מוגדר כ
+:<math>\boldsymbol T = \tfrac12\left(\boldsymbol R^T\cdot\boldsymbol P + \boldsymbol P^T\cdot\boldsymbol R\right).</math>
+למאמץ ביו קוראים לעיתים גם מאמץ יאומן. לגודל <math>\boldsymbol T</math> עצמו אין פירוש פיזיקלי פשוט. אבל לגרסה הלא-מסומטרת שלו, <math>\boldsymbol R^T\boldsymbol P</math>, יש פירוש: זה הכוח האמיתי, מסובב בחזרה בסיבוב <math>\boldsymbol R^T</math>, ליחידת שטח מקורי:
+:<math>\boldsymbol R^T\,d\mathbf f = \left(\boldsymbol P^T\cdot\boldsymbol R\right)^T\cdot\mathbf n_0\,d\Gamma_0 .</math>
+(בטבלת ההמרה שבהמשך, <math>\boldsymbol T</math> מסמן את הגרסה הלא-מסומטרת, <math>\boldsymbol R^T\boldsymbol P</math>; לחומר איזוטרופי שתי הגרסאות זהות.)
+
+== היחסים בין המדדים ==
+=== נוסחת ננסון ===
+'''גזירה.''' נתבונן בגליל קטן בתצורת הייחוס, עם בסיס <math>d\Gamma_0\mathbf n_0</math> וצלע <math>d\mathbf X</math>. נפחו <math>dV_0 = d\mathbf X\cdot\mathbf n_0\,d\Gamma_0</math>. אחרי העיוות, הצלע היא <math>d\mathbf x = \boldsymbol F\cdot d\mathbf X</math>, והנפח <math>dV = d\mathbf x\cdot\mathbf n\,d\Gamma = JdV_0</math>. לכן <math>(\boldsymbol F\cdot d\mathbf X)\cdot\mathbf n\,d\Gamma = J\,d\mathbf X\cdot\mathbf n_0\,d\Gamma_0</math>, כלומר <math>d\mathbf X\cdot\left(\boldsymbol F^T\cdot\mathbf n\,d\Gamma - J\mathbf n_0\,d\Gamma_0\right) = 0</math> לכל <math>d\mathbf X</math>. מכאן '''נוסחת ננסון''':
+:<math>\mathbf n\,d\Gamma = J\boldsymbol F^{-T}\cdot\mathbf n_0\,d\Gamma_0 .</math>
+
+=== היחס בין מאמץ קושי למאמץ הנומינלי ===
+עכשיו,
+:<math>\boldsymbol\sigma^T\cdot\mathbf n\,d\Gamma = d\mathbf f = \boldsymbol N^T\cdot\mathbf n_0\,d\Gamma_0 .</math>
+לכן
+:<math>\boldsymbol\sigma^T\cdot\left(J\boldsymbol F^{-T}\cdot\mathbf n_0\,d\Gamma_0\right) = \boldsymbol N^T\cdot\mathbf n_0\,d\Gamma_0 ,</math>
+או, מאחר שהשוויון מתקיים לכל <math>\mathbf n_0</math>,
+:<math>\boldsymbol N^T = J\left(\boldsymbol F^{-1}\cdot\boldsymbol\sigma\right)^T = J\boldsymbol\sigma^T\cdot\boldsymbol F^{-T},</math>
+:<math>\boldsymbol N = J\boldsymbol F^{-1}\cdot\boldsymbol\sigma \qquad\text{and}\qquad \boldsymbol N^T = \boldsymbol P = J\boldsymbol\sigma^T\cdot\boldsymbol F^{-T}.</math>
+בכתיב אינדקסים:
+:<math>N_{Ij} = JF_{Ik}^{-1}\sigma_{kj} \qquad\text{and}\qquad P_{iJ} = J\sigma_{ki}F^{-1}_{Jk} .</math>
+לכן
+:<math>J\boldsymbol\sigma = \boldsymbol F\cdot\boldsymbol N = \boldsymbol F\cdot\boldsymbol P^T .</math>
+שימו לב ש-<math>\boldsymbol N</math> ו-<math>\boldsymbol P</math> בדרך כלל אינם סימטריים, כי <math>\boldsymbol F</math> בדרך כלל אינו סימטרי.
+
+=== היחס בין המאמץ הנומינלי למאמץ PK2 ===
+נזכור ש
+:<math>\boldsymbol N^T\cdot\mathbf n_0\,d\Gamma_0 = d\mathbf f</math>
+ו-
+:<math>d\mathbf f = \boldsymbol F\cdot d\mathbf f_0 = \boldsymbol F\cdot\left(\boldsymbol S^T\cdot\mathbf n_0\,d\Gamma_0\right).</math>
+לכן
+:<math>\boldsymbol N^T\cdot\mathbf n_0 = \boldsymbol F\cdot\boldsymbol S^T\cdot\mathbf n_0 ,</math>
+או (בעזרת הסימטריה של <math>\boldsymbol S</math>)
+:<math>\boldsymbol N = \boldsymbol S\cdot\boldsymbol F^T \qquad\text{and}\qquad \boldsymbol P = \boldsymbol F\cdot\boldsymbol S .</math>
+בכתיב אינדקסים:
+:<math>N_{Ij} = S_{IK}F^T_{Kj} \qquad\text{and}\qquad P_{iJ} = F_{iK}S_{KJ} .</math>
+לחלופין:
+:<math>\boldsymbol S = \boldsymbol N\cdot\boldsymbol F^{-T} \qquad\text{and}\qquad \boldsymbol S = \boldsymbol F^{-1}\cdot\boldsymbol P .</math>
+
+=== היחס בין מאמץ קושי למאמץ PK2 ===
+נזכור ש-<math>\boldsymbol N = J\boldsymbol F^{-1}\cdot\boldsymbol\sigma</math>. במונחי מאמץ PK2:
+:<math>\boldsymbol S\cdot\boldsymbol F^T = J\boldsymbol F^{-1}\cdot\boldsymbol\sigma ,</math>
+ולכן
+:<math>\boldsymbol S = J\boldsymbol F^{-1}\cdot\boldsymbol\sigma\cdot\boldsymbol F^{-T} = \boldsymbol F^{-1}\cdot\boldsymbol\tau\cdot\boldsymbol F^{-T} .</math>
+בכתיב אינדקסים:
+:<math>S_{IJ} = F_{Ik}^{-1}\tau_{kl}F_{Jl}^{-1} .</math>
+מכיוון שמאמץ קושי (ולכן גם מאמץ קירכהוף) סימטרי, גם מאמץ PK2 סימטרי. לחלופין:
+:<math>\boldsymbol\sigma = J^{-1}\boldsymbol F\cdot\boldsymbol S\cdot\boldsymbol F^T ,</math>
+או
+:<math>\boldsymbol\tau = \boldsymbol F\cdot\boldsymbol S\cdot\boldsymbol F^T .</math>
+מההגדרה של פעולות [[דחיפה קדימה (דיפרנציאל)|הדחיפה קדימה]] וה[[משיכה לאחור]] ברור ש
+:<math>\boldsymbol S = \varphi^*[\boldsymbol\tau] = \boldsymbol F^{-1}\cdot\boldsymbol\tau\cdot\boldsymbol F^{-T}</math>
+ו-
+:<math>\boldsymbol\tau = \varphi_*[\boldsymbol S] = \boldsymbol F\cdot\boldsymbol S\cdot\boldsymbol F^T .</math>
+כלומר, <math>\boldsymbol S</math> הוא המשיכה לאחור של <math>\boldsymbol\tau</math> על ידי <math>\boldsymbol F</math>, ו-<math>\boldsymbol\tau</math> הוא הדחיפה קדימה של <math>\boldsymbol S</math>.
+
+=== זוגות צמודים אנרגטית ===
+ההספק המכני ליחידת נפח מקורי אפשר לכתוב בכמה דרכים שקולות, כל אחת עם זוג "מאמץ-קצב עיבור" אחר:
+:<math>\dot w = J\boldsymbol\sigma : \boldsymbol D = \boldsymbol\tau : \boldsymbol D = \boldsymbol P : \dot{\boldsymbol F} = \boldsymbol S : \dot{\boldsymbol E} = \boldsymbol T : \dot{\boldsymbol U},</math>
+כאשר <math>\boldsymbol D</math> הוא החלק הסימטרי של גרדיאנט המהירות ו-<math>\boldsymbol E = \tfrac12(\boldsymbol F^T\boldsymbol F - \boldsymbol I)</math> טנזור העיבור של גרין. '''בדיקה למקרה של ממד אחד:''' עם מתיחה <math>\lambda</math>, <math>E = (\lambda^2 - 1)/2</math> ולכן <math>\dot E = \lambda\dot\lambda</math>. עם <math>S = P/\lambda</math>: <math>S\dot E = (P/\lambda)\lambda\dot\lambda = P\dot\lambda</math>, בדיוק <math>P\dot F</math>.
+
+== דוגמה מחושבת: מתיחה חד-צירית ==
+מוט מחומר בלתי דחיס נמתח בכיוון 1 ביחס מתיחה <math>\lambda</math>. בגלל אי-הדחיסות, <math>J = \lambda\lambda_2\lambda_3 = 1</math>, ומסימטריה <math>\lambda_2 = \lambda_3 = \lambda^{-1/2}</math>. גרדיאנט העיוות אלכסוני: <math>\boldsymbol F = \mathrm{diag}(\lambda, \lambda^{-1/2}, \lambda^{-1/2})</math>, ובלי סיבוב <math>\boldsymbol R = \boldsymbol I</math>.
+* '''המאמץ הנומינלי (ההנדסי):''' <math>P = f/A_0</math>, הכוח חלקי השטח המקורי. זה מה שמכונת מתיחה מודדת ישירות.
+* '''מאמץ קושי:''' השטח הנוכחי הוא <math>A = A_0\lambda_2\lambda_3 = A_0/\lambda</math>, ולכן <math>\sigma = f/A = \lambda P</math>. (מהנוסחה הכללית: <math>\sigma = J^{-1}PF^T = \lambda P</math>.)
+* '''מאמץ PK2:''' <math>S = F^{-1}P = P/\lambda</math>.
+* '''מאמץ ביו:''' כש-<math>\boldsymbol R = \boldsymbol I</math>, <math>T = P</math>.
+* '''מאמץ קירכהוף:''' <math>\tau = J\sigma = \sigma</math>.
+
+'''מספרים: גומי.''' לגומי נאו-הוקי בלתי דחיס, עם מודול גזירה <math>\mu = 0.4</math> מגה-פסקל, המאמץ הנומינלי במתיחה חד-צירית הוא <math>P = \mu(\lambda - \lambda^{-2})</math>. ב-<math>\lambda = 2</math>: <math>P = 0.4\times(2 - 0.25) = 0.7</math> מגה-פסקל, <math>\sigma = 1.4</math>, <math>S = 0.35</math>. אותו מצב פיזיקלי, שלושה מספרים שונים פי 4. '''כוח אמיתי:''' משקולת של 10 קילוגרם על רצועה בחתך מקורי של סנטימטר רבוע אחד יוצרת <math>P = 10\times9.82/10^{-4} = 982</math> קילופסקל, וכשהרצועה נמתחת פי 2, המאמץ האמיתי כבר כפול.
+
+'''מספרים: מתכת וקריסת הצוואר.''' במתכות, מאמץ קושי עולה כל הזמן עם העיבור (התקשות בעיבוד), למשל לפי חוק הולומון <math>\sigma = K\varepsilon_t^n</math>, כאשר <math>\varepsilon_t = \ln\lambda</math> הוא העיבור האמיתי. המאמץ ההנדסי, לעומת זאת, <math>P = \sigma/\lambda = K\varepsilon_t^ne^{-\varepsilon_t}</math>, מגיע למקסימום ואחר כך יורד: השטח קטן מהר יותר משהמאמץ האמיתי עולה. '''גזירת תנאי קונסידר:''' <math>\frac{d}{d\varepsilon_t}\left(\varepsilon_t^ne^{-\varepsilon_t}\right) = \varepsilon_t^{n-1}e^{-\varepsilon_t}(n - \varepsilon_t) = 0</math>, ולכן המקסימום הוא ב-<math>\varepsilon_t = n</math>. שם מתחילה '''היצרות הצוואר''' (necking): הכוח שהמוט יכול לשאת מתחיל לרדת, והעיוות מתרכז במקום אחד. עם <math>K = 500</math> מגה-פסקל ו-<math>n = 0.2</math>, הצוואר מתחיל בעיבור אמיתי של 0.2 (מתיחה של <math>e^{0.2} = 1.22</math>), והמאמץ ההנדסי המרבי ("חוזק המתיחה") הוא <math>500\times0.2^{0.2}\times e^{-0.2} = 500\times0.725\times0.819 = 297</math> מגה-פסקל, אף שהמאמץ האמיתי באותו רגע הוא 362 מגה-פסקל.
+
+[[קובץ:XA53-1-stress-measures.svg|ממוזער|700px|משמאל: שלושה מדדי מאמץ במתיחה חד-צירית של גומי נאו-הוקי בלתי דחיס: קושי, נומינלי (פיולה-קירכהוף הראשון, שווה כאן לביו) ופיולה-קירכהוף השני. מימין: מתכת לפי חוק הולומון: המאמץ האמיתי עולה כל הזמן, והמאמץ ההנדסי מגיע למקסימום בעיבור אמיתי השווה ל-<math>n</math>, שם מתחילה היצרות הצוואר.]]
+
+== סיכום נוסחאות ההמרה ==
+מפתח:
+:<math>J = \det\boldsymbol F, \quad \boldsymbol C = \boldsymbol F^T\boldsymbol F = \boldsymbol U^2, \quad \boldsymbol F = \boldsymbol R\boldsymbol U, \quad \boldsymbol R^T = \boldsymbol R^{-1},</math>
+:<math>\boldsymbol P = J\boldsymbol\sigma\boldsymbol F^{-T}, \quad \boldsymbol\tau = J\boldsymbol\sigma, \quad \boldsymbol S = J\boldsymbol F^{-1}\boldsymbol\sigma\boldsymbol F^{-T}, \quad \boldsymbol T = \boldsymbol R^T\boldsymbol P, \quad \boldsymbol M = \boldsymbol C\boldsymbol S</math>
+(<math>\boldsymbol M</math> הוא מאמץ מנדל.)
+
+{| class="wikitable" style="text-align: center"
+|+ נוסחאות המרה
+|-
+! משוואה ל- !! <math>\boldsymbol\sigma</math> !! <math>\boldsymbol\tau</math> !! <math>\boldsymbol P</math> !! <math>\boldsymbol S</math> !! <math>\boldsymbol T</math> !! <math>\boldsymbol M</math>
+|-
+| <math>\boldsymbol\sigma =</math> || <math>\boldsymbol\sigma</math> || <math>J^{-1}\boldsymbol\tau</math> || <math>J^{-1}\boldsymbol P\boldsymbol F^T</math> || <math>J^{-1}\boldsymbol F\boldsymbol S\boldsymbol F^T</math> || <math>J^{-1}\boldsymbol R\boldsymbol T\boldsymbol F^T</math> || <math>J^{-1}\boldsymbol F^{-T}\boldsymbol M\boldsymbol F^T</math> (לא איזוטרופי)
+|-
+| <math>\boldsymbol\tau =</math> || <math>J\boldsymbol\sigma</math> || <math>\boldsymbol\tau</math> || <math>\boldsymbol P\boldsymbol F^T</math> || <math>\boldsymbol F\boldsymbol S\boldsymbol F^T</math> || <math>\boldsymbol R\boldsymbol T\boldsymbol F^T</math> || <math>\boldsymbol F^{-T}\boldsymbol M\boldsymbol F^T</math> (לא איזוטרופי)
+|-
+| <math>\boldsymbol P =</math> || <math>J\boldsymbol\sigma\boldsymbol F^{-T}</math> || <math>\boldsymbol\tau\boldsymbol F^{-T}</math> || <math>\boldsymbol P</math> || <math>\boldsymbol F\boldsymbol S</math> || <math>\boldsymbol R\boldsymbol T</math> || <math>\boldsymbol F^{-T}\boldsymbol M</math>
+|-
+| <math>\boldsymbol S =</math> || <math>J\boldsymbol F^{-1}\boldsymbol\sigma\boldsymbol F^{-T}</math> || <math>\boldsymbol F^{-1}\boldsymbol\tau\boldsymbol F^{-T}</math> || <math>\boldsymbol F^{-1}\boldsymbol P</math> || <math>\boldsymbol S</math> || <math>\boldsymbol U^{-1}\boldsymbol T</math> || <math>\boldsymbol C^{-1}\boldsymbol M</math>
+|-
+| <math>\boldsymbol T =</math> || <math>J\boldsymbol R^T\boldsymbol\sigma\boldsymbol F^{-T}</math> || <math>\boldsymbol R^T\boldsymbol\tau\boldsymbol F^{-T}</math> || <math>\boldsymbol R^T\boldsymbol P</math> || <math>\boldsymbol U\boldsymbol S</math> || <math>\boldsymbol T</math> || <math>\boldsymbol U^{-1}\boldsymbol M</math>
+|-
+| <math>\boldsymbol M =</math> || <math>J\boldsymbol F^T\boldsymbol\sigma\boldsymbol F^{-T}</math> (לא איזוטרופי) || <math>\boldsymbol F^T\boldsymbol\tau\boldsymbol F^{-T}</math> (לא איזוטרופי) || <math>\boldsymbol F^T\boldsymbol P</math> || <math>\boldsymbol C\boldsymbol S</math> || <math>\boldsymbol U\boldsymbol T</math> || <math>\boldsymbol M</math>
+|}
+
+== חישובים מפורטים ==
+* '''מתיחה חד-צירית בלתי דחיסה:''' <math>\sigma = \lambda P</math>, <math>S = P/\lambda</math>, <math>T = P</math>.
+* '''גומי, <math>\lambda = 2</math>:''' <math>P = 0.7</math>, <math>\sigma = 1.4</math>, <math>S = 0.35</math> מגה-פסקל.
+* '''משקולת של 10 קילוגרם על סנטימטר רבוע:''' 982 קילופסקל.
+* '''תנאי קונסידר:''' היצרות בעיבור אמיתי <math>n</math>; חוזק מתיחה 297 מגה-פסקל ב-<math>K = 500</math>, <math>n = 0.2</math>.
+* '''צמידות אנרגטית בממד אחד:''' <math>S\dot E = P\dot\lambda</math>.
+
+== אימות פורמלי ==
+החישובים בערך נבדקו פורמלית ב-Lean: [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/StressMeasures.lean StressMeasures.lean]. הוכח באופן כללי, למתיחה חד-צירית בלתי דחיסה, ש-<math>J = 1</math>, שמאמץ קושי הוא <math>\lambda P</math>, ושההספק <math>P\dot\lambda</math> שווה ל-<math>S\dot E</math> (צמידות אנרגטית); נבדקו גם המספרים של הגומי. האקסיומה הניסיונית היא הפרמטר הכבידתי של כדור הארץ (IERS), שממנו נגזר המאמץ הנומינלי של המשקולת, 982.02 עד 982.03 קילופסקל. זו העברה של אי-הוודאות בלבד; את תנאי קונסידר, שתלוי בחזקות לא שלמות, לא בדקנו ב-Lean.
+
+== ראו גם ==
+* [[מאמץ (הנדסה)]]
+* [[תורת העיבורים הסופיים]]
+* [[מכניקת הרצף]]
+* [[חומר היפר-אלסטי]]
+* [[טנזור מאמצים]]
+
+[[קטגוריה:מכניקת הרצף]]

@@ -653,7 +653,7 @@
 - [x] Alpha process
 - [x] Alpher–Bethe–Gamow paper
 - [x] Altermagnetism
-- [ ] Alternative stress measures
+- [x] Alternative stress measures
 - [ ] Aluminium gallium phosphide
 - [ ] Ambient noise level
 - [ ] Ambient pressure

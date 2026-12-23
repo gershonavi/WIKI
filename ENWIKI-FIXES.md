@@ -1517,3 +1517,7 @@
 - Lead: "Unlike in a [[CPT symmetry|parity-time (PT) symmetric]] collinear antiferromagnet" links PT symmetry to the CPT theorem article, which is a different symmetry.
 - The section on the connection to antiferromagnetism appears twice, in two slightly different versions ("Connection of altermagnetism to antiferromagnetism" and "...and other states"); they should be merged.
 - Status: proposed, not yet edited.
+
+## 534. Alternative stress measures
+- The Biot stress is defined in the text as the symmetric part T = 1/2 (R^T P + P^T R), but the "Summary of conversion formula" key and table use T = R^T P (the unsymmetrized tensor). The two coincide only when R^T P is symmetric (e.g. isotropic materials); the summary should say which is meant.
+- Status: proposed, not yet edited.
