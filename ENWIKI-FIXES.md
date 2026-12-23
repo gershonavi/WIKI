@@ -1374,3 +1374,9 @@
 - "Solution / Cartesian coordinates": "p(r,k) = Ae^{±ikr}" — in Cartesian coordinates the plane-wave solution is Ae^{±i k·r} with |k| = k; e^{±ikr} with scalar r is not a Cartesian solution (and without 1/r not a spherical one either).
 - "Definition in one dimension": the 1D equation is introduced as "describing a standing wave field"; it describes any 1D acoustic field (travelling or standing).
 - Status: proposed, not yet edited.
+
+## 508. Acoustic waveguide
+- "A load that matches the characteristic impedance (defined below)" — the characteristic impedance (Z_c = ρc/S) is never defined in the article.
+- "Only in the exceptional case of a closed end tube (to be compared with electrical short circuit)" — in the usual analogy (pressure ↔ voltage, volume velocity ↔ current) a rigid closed end, where the volume velocity is zero, corresponds to an open circuit; the open end (p ≈ 0) corresponds to a short circuit.
+- "Its length is typically around a quarter of the wavelength" — a general duct has no such typical length; quarter-wave length applies to specific resonators. Also the low/high-impedance load descriptions ("the direction of the pressure wave remains the same") are unclear; the pressure reflection coefficient R = (Z_L − Z_c)/(Z_L + Z_c) = −1, 0, +1 states the three cases precisely.
+- Status: proposed, not yet edited.

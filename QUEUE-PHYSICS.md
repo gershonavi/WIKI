@@ -623,7 +623,7 @@
 - [x] Acoustic theory
 - [x] Acoustic wave
 - [x] Acoustic wave equation
-- [ ] Acoustic waveguide
+- [x] Acoustic waveguide
 - [ ] Acousto-optics
 - [ ] Action at a distance
 - [ ] Activation product
