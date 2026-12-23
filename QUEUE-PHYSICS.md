@@ -649,7 +649,7 @@
 - [x] Aircraft gross weight
 - [x] Airflow
 - [x] Alfvén wave
-- [ ] Algebraic quantum field theory
+- [x] Algebraic quantum field theory
 - [ ] Alpha process
 - [ ] Alpher–Bethe–Gamow paper
 - [ ] Altermagnetism

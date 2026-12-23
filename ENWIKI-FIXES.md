@@ -1495,3 +1495,9 @@
 - "Alfven waves propagate in the direction of the magnetic field": they can propagate at any angle except 90 degrees (phase speed v_A cos theta); it is their energy that travels along B.
 - Experimental studies: "The convection zone ... is sensitive to the motion of the core due to the rotation of the Sun" is garbled; Alfven waves are excited by convective motions shaking the footpoints of magnetic field lines.
 - Status: proposed, not yet edited.
+
+## 530. Algebraic quantum field theory
+- Category-theoretic formulation: the pulled-back Poincare action on the quasilocal algebra is said to be "continuous in the norm topology"; for translations it is in general not norm-continuous; continuity is required only in the (vacuum) representation, in the strong operator topology.
+- "If we have a state over A(M), we can take the partial trace to get states associated with A(U)": this is simply the restriction of the state to the subalgebra A(U), not a partial trace.
+- "Each irreducible representation (up to equivalence) is called a superselection sector": superselection sectors are the irreducible representations satisfying a selection criterion (e.g. DHR: unitarily equivalent to the vacuum representation outside bounded regions), not every irreducible representation of the quasilocal algebra.
+- Status: proposed, not yet edited.
