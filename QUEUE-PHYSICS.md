@@ -665,7 +665,7 @@
 - [x] Anderson localization
 - [x] Anderson's rule
 - [x] Angle-resolved photoemission spectroscopy
-- [ ] Angular momentum coupling
+- [x] Angular momentum coupling
 - [ ] Angular momentum of light
 - [ ] Angular velocity tensor
 - [ ] ANNNI model

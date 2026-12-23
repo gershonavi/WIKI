@@ -1580,3 +1580,9 @@
 - Many-body effects: the spectral function is described as the probability that the (N-1) system is in "any of the ground states of the (N-1)-particle system"; the sum runs over all (N-1)-particle eigenstates m (excited states included), not ground states.
 - Lead image caption: the Fermi level at 16.64 eV with 21.22 eV photons gives 4.58 eV, which is the analyser work function (sample and analyser share the Fermi level), not the work function of Cu(111) (about 4.9 eV); worth stating.
 - Status: proposed, not yet edited.
+
+## 546. Angular momentum coupling
+- Spin-orbit coupling section: "spin-orbit coupling, also known as spin-pairing" - spin pairing (two electrons in one orbital with opposite spins) is unrelated to spin-orbit coupling; the alias is wrong.
+- Term symbols: the selection rules list Delta L = 0, +-1 and Delta J = 0, +-1 without the exclusions L = 0 -> 0 and J = 0 -> 0 (forbidden for electric-dipole transitions).
+- Nuclear coupling: "The 2p3/2 contains four nucleons ... Higher in energy is the 2p1/2" - in the nuclear shell-model labelling the p shell is 1p3/2 and 1p1/2 (the radial index starts at 1 for each l). Also "unlike atomic-electron term symbols, the lowest energy state is not L - S" ignores Hund's third rule (for more than half-filled shells the lowest atomic level is J = L + S).
+- Status: proposed, not yet edited.
