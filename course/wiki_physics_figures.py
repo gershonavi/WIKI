@@ -30552,6 +30552,37 @@ def xa02_large_n():
     f.tight_layout()
     save('XA02-1-large-n')
 
+@fig('XA03-1-higgs-1964')
+def xa03_higgs_1964():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.0, 4.0))
+    phi = np.linspace(-1.6, 1.6, 300)
+    a1.plot(phi, 0.5 * phi ** 2 + 0.25 * phi ** 4, color=BLUE, label='μ² > 0: minimum at 0')
+    a1.plot(phi, -0.5 * phi ** 2 + 0.25 * phi ** 4, color=RED, label='μ² < 0: minima at ±φ₀')
+    a1.plot([-1, 1], [-0.25, -0.25], 'o', color=RED)
+    a1.axhline(0, color='0.7', lw=0.6); a1.set_ylim(-0.4, 1.2)
+    a1.set_xlabel('field φ'); a1.set_ylabel('V(φ)'); a1.legend(fontsize=7.5, loc='upper center')
+    a1.set_title('the "Mexican hat" (cross-section)', fontsize=9.5)
+    labels = ['before', 'after']
+    gauge0 = [3 * 2, 2 * 3 + 0]; photon = [2, 2]; scal = [4, 1]
+    a2.bar(labels, [3 * 2 + 2, 3 * 3 + 2], color=BLUE, label='gauge fields (W⁺, W⁻, Z, γ)')
+    a2.bar(labels, scal, bottom=[8, 11], color=ORANGE, label='scalars')
+    for i, (g, sc) in enumerate(zip([8, 11], scal)):
+        a2.text(i, g + sc + 0.2, 'total %d' % (g + sc), ha='center', fontsize=8)
+    a2.text(0, 4, '4 massless vectors\n× 2 polarisations', ha='center', fontsize=7.5, color='w')
+    a2.text(1, 4, '3 massive × 3\n+ photon × 2', ha='center', fontsize=7.5, color='w')
+    a2.set_ylim(0, 17); a2.set_ylabel('physical degrees of freedom'); a2.legend(fontsize=7.5, loc='upper left')
+    a2.set_title('three Goldstone modes are "eaten"', fontsize=9.5)
+    names = ['W', 'Z', 'H']; pred = [80.24, 91.51, np.nan]; meas = [80.37, 91.19, 125.20]
+    x = np.arange(3)
+    a3.bar(x - 0.2, [80.24, 91.51, 0], width=0.4, color=GREEN, label='tree level: gv/2, √(g²+g′²)v/2')
+    a3.bar(x + 0.2, meas, width=0.4, color=INK, label='measured')
+    a3.text(1.8, 40, 'free\nparameter', ha='center', fontsize=7.5, color=GREEN)
+    a3.set_xticks(x); a3.set_xticklabels(names); a3.set_ylabel('mass (GeV)')
+    a3.legend(fontsize=7.5, loc='upper left'); a3.set_ylim(0, 150)
+    a3.set_title('masses from v = 246.22 GeV', fontsize=9.5)
+    f.tight_layout()
+    save('XA03-1-higgs-1964')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
