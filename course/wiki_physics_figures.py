@@ -31043,6 +31043,38 @@ def xa18_accordion_effect():
     f.tight_layout()
     save('XA18-1-accordion-effect')
 
+@fig('XA19-1-accretion')
+def xa19_accretion():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    names = ['Moon', 'Earth', 'Sun', 'white\ndwarf', 'neutron\nstar', 'black hole\n(η ≈ 0.057)']
+    G = 6.674e-11
+    vals = [4.9028e12 / 1.7374e6, 3.986e14 / 6.378e6, 1.327e20 / 6.957e8, 1.327e20 * 0.6 / 7e6, 1.327e20 * 1.4 / 1.2e4, 0.0572 * 8.988e16]
+    cols = [INK, BLUE, ORANGE, GREEN, RED, INK]
+    a1.bar(range(6), vals, color=cols); a1.set_yscale('log')
+    a1.axhline(0.007 * 8.988e16, color=RED, ls='--'); a1.text(-0.3, 0.007 * 8.988e16 * 1.6, 'hydrogen fusion 0.7 % of mc²', fontsize=7.5, color=RED)
+    a1.set_xticks(range(6)); a1.set_xticklabels(names, fontsize=7)
+    a1.set_ylabel('energy released per kg accreted, GM/R (J/kg)')
+    a1.set_title('accretion energy per kilogram', fontsize=9.5)
+    r = np.logspace(0, 3, 300)
+    Tref = None
+    for Rin, col in [(1, BLUE), (3, GREEN)]:
+        T = np.where(r > Rin, (r ** -3 * (1 - np.sqrt(Rin / r))) ** 0.25, np.nan)
+        if Tref is None:
+            Tref = np.nanmax(T)
+        a2.loglog(r, T / Tref, color=col, label='inner edge %g' % Rin)
+    a2.loglog(r, 0.6 * r ** -0.75, color=INK, ls=':', label='T ∝ r^(−3/4)')
+    a2.set_xlabel('radius (units of inner edge for blue)'); a2.set_ylabel('relative disc temperature')
+    a2.set_ylim(1e-3, 2); a2.legend(fontsize=7.5); a2.set_title('steady thin disc: T⁴ ∝ r⁻³(1 − √(R_in/r))', fontsize=9.5)
+    t = np.logspace(4, 8, 300)
+    a3.axvspan(1e4, 1e5, color=BLUE, alpha=0.15); a3.text(1.2e4, 0.85, 'collapse\n~10⁵ yr', fontsize=7.5)
+    a3.axvspan(1e5, 1e6, color=GREEN, alpha=0.15); a3.text(1.3e5, 0.65, 'embryos\n0.1–1 Myr', fontsize=7.5)
+    a3.axvspan(1e6, 1e7, color=ORANGE, alpha=0.15); a3.text(1.3e6, 0.45, 'T Tauri disc\n~1–10 Myr', fontsize=7.5)
+    a3.axvspan(1e7, 1e8, color=RED, alpha=0.15); a3.text(1.3e7, 0.25, 'terrestrial planets\n10–100 Myr', fontsize=7.5)
+    a3.set_xscale('log'); a3.set_xlim(1e4, 1e8); a3.set_ylim(0, 1); a3.set_yticks([])
+    a3.set_xlabel('time since collapse began (years)'); a3.set_title('timescales of stellar and planetary accretion', fontsize=9.5)
+    f.tight_layout()
+    save('XA19-1-accretion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

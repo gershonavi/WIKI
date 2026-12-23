@@ -537,3 +537,4 @@ import WikiPhysics.AbsorptionSpectroscopy
 import WikiPhysics.AcceleratingExpansion
 import WikiPhysics.AcceptorSemiconductor
 import WikiPhysics.AccordionEffect
+import WikiPhysics.AccretionAstrophysics
