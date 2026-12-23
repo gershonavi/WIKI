@@ -31226,6 +31226,35 @@ def xa24_acoustic_theory():
     f.tight_layout()
     save('XA24-1-acoustic-theory')
 
+@fig('XA25-1-acoustic-wave')
+def xa25_acoustic_wave():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    x = np.linspace(0, 2, 400); k = 2 * np.pi
+    for t, col in [(0, BLUE), (0.125, GREEN), (0.25, RED)]:
+        a1.plot(x, np.cos(2 * np.pi * t - k * x) + 2.6, color=col)
+        a1.plot(x, np.cos(2 * np.pi * t) * np.cos(k * x), color=col, label='t = %.3f T' % t)
+    a1.text(0.02, 3.8, 'R = 1: travelling', fontsize=8); a1.text(0.02, 1.2, 'R = ½: standing', fontsize=8)
+    a1.set_yticks([]); a1.set_xlabel('x / λ'); a1.legend(fontsize=7, loc='lower right')
+    a1.set_title('R cos(ωt − kx) + (1 − R) cos(ωt + kx)', fontsize=9.5)
+    t = np.linspace(0, 2, 400)
+    a2.plot(t, np.cos(2 * np.pi * t), color=BLUE, label='pressure (both cases)')
+    a2.plot(t, np.cos(2 * np.pi * t) + 0.04, color=GREEN, ls='--', label='velocity, travelling wave (in phase)')
+    a2.plot(t, np.sin(2 * np.pi * t), color=RED, ls=':', label='velocity, standing wave (90° shift)')
+    a2.set_xlabel('time / period'); a2.set_yticks([]); a2.legend(fontsize=7, loc='lower left')
+    a2.set_title('phase between p and u at a fixed point', fontsize=9.5)
+    labels = ['CODATA\n1973', 'CODATA\n1986', 'Moldover\n1988', 'CODATA\n2006', 'CODATA\n2014', 'SI 2019\n(exact)']
+    vals = [8.31441, 8.314510, 8.314471, 8.314472, 8.3144598, 8.314462618]
+    errs = [0.00026, 0.000070, 0.000014, 0.000015, 0.0000048, 0]
+    ref = 8.314462618
+    for i, (v, e) in enumerate(zip(vals, errs)):
+        a3.errorbar([i], [(v - ref) / ref * 1e6], yerr=[e / ref * 1e6], fmt='o', color=RED if i == 2 else INK, capsize=4)
+    a3.axhline(0, color=BLUE, lw=0.8)
+    a3.set_xticks(range(6)); a3.set_xticklabels(labels, fontsize=7)
+    a3.set_ylabel('(R − k·N_A)/R  (ppm)'); a3.set_ylim(-45, 20)
+    a3.set_title('the gas constant, measured with sound', fontsize=9.5)
+    f.tight_layout()
+    save('XA25-1-acoustic-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
