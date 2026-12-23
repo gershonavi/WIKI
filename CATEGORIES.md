@@ -103,13 +103,13 @@
 * [השערות](categories/%D7%94%D7%A9%D7%A2%D7%A8%D7%95%D7%AA.md) (6)
 * [חבורות אלגבריות](categories/%D7%97%D7%91%D7%95%D7%A8%D7%95%D7%AA%20%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%99%D7%95%D7%AA.md) (6)
 * [כימיה אנליטית](categories/%D7%9B%D7%99%D7%9E%D7%99%D7%94%20%D7%90%D7%A0%D7%9C%D7%99%D7%98%D7%99%D7%AA.md) (6)
+* [כרומודינמיקה קוונטית](categories/%D7%9B%D7%A8%D7%95%D7%9E%D7%95%D7%93%D7%99%D7%A0%D7%9E%D7%99%D7%A7%D7%94%20%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (6)
 * [מאיצי חלקיקים](categories/%D7%9E%D7%90%D7%99%D7%A6%D7%99%20%D7%97%D7%9C%D7%A7%D7%99%D7%A7%D7%99%D7%9D.md) (6)
 * [פונקציות אליפטיות](categories/%D7%A4%D7%95%D7%A0%D7%A7%D7%A6%D7%99%D7%95%D7%AA%20%D7%90%D7%9C%D7%99%D7%A4%D7%98%D7%99%D7%95%D7%AA.md) (6)
 * [קבועים פיזיקליים](categories/%D7%A7%D7%91%D7%95%D7%A2%D7%99%D7%9D%20%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%9C%D7%99%D7%99%D7%9D.md) (6)
 * [תורת ההצגות](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%94%D7%A6%D7%92%D7%95%D7%AA.md) (6)
 * [אתיקה במדע](categories/%D7%90%D7%AA%D7%99%D7%A7%D7%94%20%D7%91%D7%9E%D7%93%D7%A2.md) (5)
 * [גלים](categories/%D7%92%D7%9C%D7%99%D7%9D.md) (5)
-* [כרומודינמיקה קוונטית](categories/%D7%9B%D7%A8%D7%95%D7%9E%D7%95%D7%93%D7%99%D7%A0%D7%9E%D7%99%D7%A7%D7%94%20%D7%A7%D7%95%D7%95%D7%A0%D7%98%D7%99%D7%AA.md) (5)
 * [מוליכים למחצה](categories/%D7%9E%D7%95%D7%9C%D7%99%D7%9B%D7%99%D7%9D%20%D7%9C%D7%9E%D7%97%D7%A6%D7%94.md) (5)
 * [סדרות של שלמים](categories/%D7%A1%D7%93%D7%A8%D7%95%D7%AA%20%D7%A9%D7%9C%20%D7%A9%D7%9C%D7%9E%D7%99%D7%9D.md) (5)
 * [פיזיקאים גרמנים](categories/%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%90%D7%99%D7%9D%20%D7%92%D7%A8%D7%9E%D7%A0%D7%99%D7%9D.md) (5)
@@ -140,6 +140,7 @@
 * [פיזיקת פלזמה](categories/%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%AA%20%D7%A4%D7%9C%D7%96%D7%9E%D7%94.md) (4)
 * [צירי זמן במדע](categories/%D7%A6%D7%99%D7%A8%D7%99%20%D7%96%D7%9E%D7%9F%20%D7%91%D7%9E%D7%93%D7%A2.md) (4)
 * [רדיואקטיביות](categories/%D7%A8%D7%93%D7%99%D7%95%D7%90%D7%A7%D7%98%D7%99%D7%91%D7%99%D7%95%D7%AA.md) (4)
+* [תורת המיתרים](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%99%D7%AA%D7%A8%D7%99%D7%9D.md) (4)
 * [אלגברות לי](categories/%D7%90%D7%9C%D7%92%D7%91%D7%A8%D7%95%D7%AA%20%D7%9C%D7%99.md) (3)
 * [בוטניקה](categories/%D7%91%D7%95%D7%98%D7%A0%D7%99%D7%A7%D7%94.md) (3)
 * [בעיות פתוחות במתמטיקה](categories/%D7%91%D7%A2%D7%99%D7%95%D7%AA%20%D7%A4%D7%AA%D7%95%D7%97%D7%95%D7%AA%20%D7%91%D7%9E%D7%AA%D7%9E%D7%98%D7%99%D7%A7%D7%94.md) (3)
@@ -176,7 +177,6 @@
 * [קורנינג](categories/%D7%A7%D7%95%D7%A8%D7%A0%D7%99%D7%A0%D7%92.md) (3)
 * [שיטות נומריות](categories/%D7%A9%D7%99%D7%98%D7%95%D7%AA%20%D7%A0%D7%95%D7%9E%D7%A8%D7%99%D7%95%D7%AA.md) (3)
 * [תורה ספקטרלית](categories/%D7%AA%D7%95%D7%A8%D7%94%20%D7%A1%D7%A4%D7%A7%D7%98%D7%A8%D7%9C%D7%99%D7%AA.md) (3)
-* [תורת המיתרים](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%9E%D7%99%D7%AA%D7%A8%D7%99%D7%9D.md) (3)
 * [תורת הנפה](categories/%D7%AA%D7%95%D7%A8%D7%AA%20%D7%94%D7%A0%D7%A4%D7%94.md) (3)
 * [אופטיקה לא ליניארית](categories/%D7%90%D7%95%D7%A4%D7%98%D7%99%D7%A7%D7%94%20%D7%9C%D7%90%20%D7%9C%D7%99%D7%A0%D7%99%D7%90%D7%A8%D7%99%D7%AA.md) (2)
 * [אי-שוויונים](categories/%D7%90%D7%99-%D7%A9%D7%95%D7%95%D7%99%D7%95%D7%A0%D7%99%D7%9D.md) (2)
@@ -728,7 +728,7 @@
 * [תרכובות נתרן](categories/%D7%AA%D7%A8%D7%9B%D7%95%D7%91%D7%95%D7%AA%20%D7%A0%D7%AA%D7%A8%D7%9F.md) (1)
 * [תרמודינמיקה אטמוספירית](categories/%D7%AA%D7%A8%D7%9E%D7%95%D7%93%D7%99%D7%A0%D7%9E%D7%99%D7%A7%D7%94%20%D7%90%D7%98%D7%9E%D7%95%D7%A1%D7%A4%D7%99%D7%A8%D7%99%D7%AA.md) (1)
 
-## כל הערכים לפי סדר האלף-בית (2169)
+## כל הערכים לפי סדר האלף-בית (2170)
 
 
 ### א
@@ -1292,6 +1292,7 @@
 * [השערת שפירו](pages/%D7%94%D7%A9%D7%A2%D7%A8%D7%AA%20%D7%A9%D7%A4%D7%99%D7%A8%D7%95.md) – Szpiro's conjecture · בקורס: [שיעור 8](course/08-%D7%9E%D7%A9%D7%95%D7%95%D7%90%D7%95%D7%AA-%D7%93%D7%99%D7%95%D7%A4%D7%A0%D7%98%D7%99%D7%95%D7%AA.md)
 * [השפעה סביבתית של אנרגיית רוח](pages/%D7%94%D7%A9%D7%A4%D7%A2%D7%94%20%D7%A1%D7%91%D7%99%D7%91%D7%AA%D7%99%D7%AA%20%D7%A9%D7%9C%20%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%99%D7%AA%20%D7%A8%D7%95%D7%97.md) – Environmental impact of wind power
 * [התאמת AdS-CFT](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20AdS-CFT.md) – AdS/CFT correspondence
+* [התאמת AdS-QCD](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20AdS-QCD.md) – AdS/QCD correspondence
 * [התאמת ז'אקה–לנגלנדס](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%96%27%D7%90%D7%A7%D7%94%E2%80%93%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md) – Jacquet–Langlands correspondence · בקורס: [שיעור 23](course/23-%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md)
 * [התאמת לנגלנדס הגאומטרית](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1%20%D7%94%D7%92%D7%90%D7%95%D7%9E%D7%98%D7%A8%D7%99%D7%AA.md) – Geometric Langlands correspondence · בקורס: [שיעור 23](course/23-%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md)
 * [התאמת שימורה](pages/%D7%94%D7%AA%D7%90%D7%9E%D7%AA%20%D7%A9%D7%99%D7%9E%D7%95%D7%A8%D7%94.md) – Shimura correspondence · בקורס: [שיעור 21](course/21-%D7%AA%D7%91%D7%A0%D7%99%D7%95%D7%AA-%D7%9E%D7%95%D7%93%D7%95%D7%9C%D7%A8%D7%99%D7%95%D7%AA.md), [שיעור 23](course/23-%D7%AA%D7%95%D7%9B%D7%A0%D7%99%D7%AA-%D7%9C%D7%A0%D7%92%D7%9C%D7%A0%D7%93%D7%A1.md)

@@ -632,7 +632,7 @@
 - [x] Adiabatic theorem
 - [x] ADM formalism
 - [x] AdS black hole
-- [ ] AdS/QCD correspondence
+- [x] AdS/QCD correspondence
 - [ ] Advection
 - [ ] Adverse pressure gradient
 - [ ] Aerodynamic force

@@ -1423,3 +1423,8 @@
 - "is a generalization of the Kerr vacuum solution": the metric shown is non-rotating; it generalizes the Schwarzschild solution (Schwarzschild-AdS). The rotating generalization is the separate Kerr-AdS (Carter) metric.
 - The (d+1)-dimensional metric writes r^2 dOmega^2; it should be the metric on the (d-1)-sphere, dOmega_{d-1}^2, and the relation Lambda = -d(d-1)k^2/2 is not stated.
 - Status: proposed, not yet edited.
+
+## 517. AdS/QCD correspondence
+- "conditions similar to those present at around 10^-11 seconds after the Big Bang": deconfinement temperatures (~155 MeV, ~2e12 K) correspond to ~2e-5 s (tens of microseconds) after the Big Bang; 10^-11 s corresponds to ~100 GeV, the electroweak epoch.
+- Jet quenching: "the experimental value of q_hat lies in the range 5-15 GeV^2/fm" is outdated; the JET Collaboration (Burke et al., PRC 90, 014909, 2014) found q_hat = 1.2 +/- 0.3 GeV^2/fm at RHIC and 1.9 +/- 0.7 at LHC for a 10 GeV quark, below the AdS/CFT estimate.
+- Status: proposed, not yet edited.
