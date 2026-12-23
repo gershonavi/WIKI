@@ -1386,3 +1386,9 @@
 - Eq. (11): β = arcsin((λf₀/(n₀v)) sin α + φ) adds an angle φ to a dimensionless sine argument; the formula as printed is not well formed.
 - "AOD technology has made practical the Bose–Einstein condensation for which the 2001 Nobel Prize…" — AOMs/AODs are useful tools in cold-atom experiments, but the claim that they made BEC practical is unsourced and overstated.
 - Status: proposed, not yet edited.
+
+## 510. Action at a distance
+- "strong interaction mediated by mesons": the fundamental strong force is mediated by gluons; meson exchange describes only the residual nuclear force between nucleons.
+- "action ... integral over the difference between potential energy and kinetic energy": the Lagrangian is L = T − V (kinetic minus potential), not potential minus kinetic.
+- Newton's law stated as force "proportional to their mass": it is proportional to the product of the two masses.
+- Status: proposed, not yet edited.

@@ -625,7 +625,7 @@
 - [x] Acoustic wave equation
 - [x] Acoustic waveguide
 - [x] Acousto-optics
-- [ ] Action at a distance
+- [x] Action at a distance
 - [ ] Activation product
 - [ ] Active laser medium
 - [ ] Adaptive feedback cancellation
