@@ -1488,3 +1488,10 @@
 - Reynolds number: "[[Fictitious force|inertial forces]]" links inertial forces in the Reynolds number to fictitious forces, which is unrelated; Re is the ratio of inertial (rho v^2 / L) to viscous (mu v / L^2) forces.
 - Stack effect: "air will rise when its temperature increases (as the volume increases and pressure decreases)": warm air rises because its density is lower at (nearly) the same pressure, not because its pressure decreases.
 - Status: proposed, not yet edited.
+
+## 529. Alfven wave
+- Definition: "Alfven waves existing at oblique incidences will smoothly change into magnetosonic waves when the propagation is perpendicular to the magnetic field." The shear Alfven branch has omega = k v_A cos(theta), which goes to zero at perpendicular propagation; it does not turn into the magnetosonic (fast) branch, which is a separate, compressive mode.
+- "v_A = B / sqrt(mu0 rho) is the Alfven wave group velocity": v_A is the Alfven speed; the group velocity of the shear Alfven wave has magnitude v_A but is always directed along B, for any wave vector.
+- "Alfven waves propagate in the direction of the magnetic field": they can propagate at any angle except 90 degrees (phase speed v_A cos theta); it is their energy that travels along B.
+- Experimental studies: "The convection zone ... is sensitive to the motion of the core due to the rotation of the Sun" is garbled; Alfven waves are excited by convective motions shaking the footpoints of magnetic field lines.
+- Status: proposed, not yet edited.

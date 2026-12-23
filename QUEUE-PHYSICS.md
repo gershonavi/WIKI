@@ -648,7 +648,7 @@
 - [x] Aircraft flight mechanics
 - [x] Aircraft gross weight
 - [x] Airflow
-- [ ] Alfvén wave
+- [x] Alfvén wave
 - [ ] Algebraic quantum field theory
 - [ ] Alpha process
 - [ ] Alpher–Bethe–Gamow paper
