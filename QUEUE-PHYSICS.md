@@ -654,7 +654,7 @@
 - [x] Alpher–Bethe–Gamow paper
 - [x] Altermagnetism
 - [x] Alternative stress measures
-- [ ] Aluminium gallium phosphide
+- [x] Aluminium gallium phosphide
 - [ ] Ambient noise level
 - [ ] Ambient pressure
 - [ ] Amplified spontaneous emission

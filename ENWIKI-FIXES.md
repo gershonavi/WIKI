@@ -1521,3 +1521,7 @@
 ## 534. Alternative stress measures
 - The Biot stress is defined in the text as the symmetric part T = 1/2 (R^T P + P^T R), but the "Summary of conversion formula" key and table use T = R^T P (the unsymmetrized tensor). The two coincide only when R^T P is symmetric (e.g. isotropic materials); the summary should say which is meant.
 - Status: proposed, not yet edited.
+
+## 535. Aluminium gallium phosphide
+- "It is used to manufacture light-emitting diodes emitting green light." AlGaP is an indirect-gap semiconductor for all compositions, so it is a poor light emitter; the classic green LEDs were nitrogen-doped GaP (isoelectronic trap), and efficient green LEDs today use InGaN. The sentence should be qualified and the indirect gap mentioned.
+- Status: proposed, not yet edited.
