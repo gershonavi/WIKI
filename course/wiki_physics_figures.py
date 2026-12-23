@@ -32630,6 +32630,71 @@ def xa64_arpes():
     a2.set_xlim(-0.65, 0.02)
     save('XA64-1-arpes')
 
+@fig('XA65-1-ls-jj')
+def xa65_ls_jj():
+    import itertools
+    orbs = [(ml, ms) for ml in (-1, 0, 1) for ms in (0.5, -0.5)]
+    n = len(orbs)
+    def one_body(op):
+        return op
+    lz = np.diag([o[0] for o in orbs]).astype(float)
+    sz = np.diag([o[1] for o in orbs]).astype(float)
+    lp = np.zeros((n, n)); sp = np.zeros((n, n))
+    for i, (ml, ms) in enumerate(orbs):
+        for j, (ml2, ms2) in enumerate(orbs):
+            if ms == ms2 and ml == ml2 + 1:
+                lp[i, j] = np.sqrt(1 * 2 - ml2 * (ml2 + 1))
+            if ml == ml2 and ms == ms2 + 1:
+                sp[i, j] = 1.0
+    dets = list(itertools.combinations(range(n), 2))
+    idx = {d: k for k, d in enumerate(dets)}
+    def lift(o):
+        M = np.zeros((len(dets), len(dets)))
+        for k, (a, b) in enumerate(dets):
+            for p in range(n):
+                for occ, other, sgn0 in ((a, b, 1), (b, a, 1)):
+                    amp = o[p, occ]
+                    if amp == 0 or p == other:
+                        continue
+                    new = (p, other)
+                    sgn = 1.0
+                    if occ == b:
+                        new = (other, p)
+                    if new[0] > new[1]:
+                        new = (new[1], new[0]); sgn = -1.0
+                    M[idx[new], k] += sgn * amp
+        return M
+    Lz, Sz, Lp, Sp = lift(lz), lift(sz), lift(lp), lift(sp)
+    Lm, Sm = Lp.T, Sp.T
+    L2 = Lz @ Lz + 0.5 * (Lp @ Lm + Lm @ Lp)
+    S2 = Sz @ Sz + 0.5 * (Sp @ Sm + Sm @ Sp)
+    ls1 = lz @ sz + 0.5 * (lp @ sp.T + lp.T @ sp)
+    HC = 10 * np.eye(len(dets)) - 1.5 * L2 - 6 * S2
+    HSO = lift(ls1)
+    xs = np.linspace(0, 1, 101)
+    ev = np.array([np.linalg.eigvalsh((1 - x) * HC / 5 + x * HSO * 2) for x in xs])
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    for k in range(ev.shape[1]):
+        a1.plot(xs, ev[:, k], color=BLUE, lw=1.2)
+    a1.set_xlabel('x : electrostatic (LS limit, x = 0)  ->  spin-orbit (jj limit, x = 1)')
+    a1.set_ylabel('energy (arb. units)')
+    a1.set_title('np^2 configuration: 15 states, LS to jj coupling')
+    for lab, y in (('1S', 2.0), ('1D', 0.2), ('3P', -1.0)):
+        a1.text(-0.07, y, lab, fontsize=9, ha='right', va='center')
+    for lab, y in (('(3/2,3/2)', 2.0), ('(1/2,3/2)', -1.0), ('(1/2,1/2)', -4.0)):
+        a1.text(1.02, y, lab, fontsize=8, va='center')
+    a1.set_xlim(-0.12, 1.22)
+    ratio_lo, ratio_hi = 16.278 / 16.2569, 16.320 / 16.2415
+    a2.axhspan(ratio_lo, ratio_hi, color=GREEN, alpha=0.3, label='measured tau(3p1/2) / tau(3p3/2)')
+    a2.axhline((16973.366 / 16956.170) ** 3, color=BLUE, lw=2, label='coupling theory: (nu_D2 / nu_D1)^3')
+    a2.axhline(1.0, color=RED, lw=2, ls='--', label='equal lifetimes (no nu^3 factor)')
+    a2.set_ylim(0.998, 1.007)
+    a2.set_xticks([])
+    a2.set_ylabel('lifetime ratio')
+    a2.set_title('sodium 3p fine-structure doublet')
+    a2.legend(fontsize=8, loc='upper left')
+    save('XA65-1-ls-jj')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
