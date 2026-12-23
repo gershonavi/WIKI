@@ -1314,3 +1314,10 @@
 - Table of types: ESR is listed under "Radio wave"; it is normally a microwave technique (X band ≈ 9.5 GHz).
 - "Experimental methods": "mercury lamps in the visible and ultraviolet" as examples of sources that "inherently emit a broad spectrum" — mercury lamps are line sources; broadband UV–vis spectrophotometers use deuterium and tungsten–halogen lamps. Also "one recently developed, novel source … synchrotron radiation" is dated.
 - Status: proposed, not yet edited.
+
+## 497. Accelerating expansion of the universe
+- Lead: "The accelerated expansion … is thought to have begun since the universe entered its dark-energy-dominated era roughly 5 billion years ago" — acceleration starts when ρ_Λ exceeds ρ_m/2, before dark-energy domination (ρ_Λ > ρ_m). With Planck 2018 (Ω_m = 0.315, flat ΛCDM) acceleration began at z ≈ 0.63 (≈ 6 Gyr ago) and Λ overtook matter at z ≈ 0.30 (≈ 3.5 Gyr ago); the sentence conflates the two.
+- "Background": the Friedmann equation is written H² = (8πG/3)ρ − κc²/a² with "ρ is the total energy density"; with that form ρ must be a mass density (energy density / c²).
+- "Consequences for the universe": "the density of radiation and ordinary dark matter declines" — should be "radiation and matter (ordinary and dark)".
+- "Gravitational waves as standard sirens": "Abbot et al." → "Abbott et al.".
+- Status: proposed, not yet edited.

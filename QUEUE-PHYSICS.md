@@ -611,7 +611,7 @@
 - [x] Absorption cross section
 - [x] Absorption refrigerator
 - [x] Absorption spectroscopy
-- [ ] Accelerating expansion of the universe
+- [x] Accelerating expansion of the universe
 - [ ] Acceptor (semiconductors)
 - [ ] Accordion effect
 - [ ] Accretion (astrophysics)
