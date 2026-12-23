@@ -32929,6 +32929,31 @@ def xa73_antigravity():
     a2.set_title('weak equivalence principle for ordinary matter')
     save('XA73-1-antigravity')
 
+@fig('XA74-1-antisymmetrizer')
+def xa74_antisymmetrizer():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12, 3.9), gridspec_kw={'width_ratios': [1, 1, 1.3]})
+    x = np.linspace(0, 1, 200)
+    X1, X2 = np.meshgrid(x, x)
+    p1 = lambda u: np.sqrt(2) * np.sin(np.pi * u)
+    p2 = lambda u: np.sqrt(2) * np.sin(2 * np.pi * u)
+    A = (p1(X1) * p2(X2) - p2(X1) * p1(X2)) / np.sqrt(2)
+    S = (p1(X1) * p2(X2) + p2(X1) * p1(X2)) / np.sqrt(2)
+    for ax, F, t in ((a1, A, 'fermions (antisymmetrized)'), (a2, S, 'bosons (symmetrized)')):
+        ax.imshow(F ** 2, origin='lower', extent=(0, 1, 0, 1), cmap='magma')
+        ax.plot([0, 1], [0, 1], color='white', lw=0.8, ls='--')
+        ax.set_title(t, fontsize=10); ax.set_xlabel('x1 / L'); ax.set_ylabel('x2 / L')
+    yrs = [1990, 2006, 2012, 2018]
+    lim = [1.7e-26, 4.5e-28, 4.7e-29, 3.4e-29]
+    lab = ['Ramberg and Snow', 'VIP', 'VIP', 'VIP-2']
+    a3.semilogy(yrs, lim, 'o-', color=BLUE)
+    for y_, l_, n_ in zip(yrs, lim, lab):
+        a3.text(y_ + 0.5, l_ * 1.5, n_, fontsize=8)
+    a3.set_xlim(1986, 2026); a3.set_ylim(1e-29, 1e-25)
+    a3.yaxis.tick_right(); a3.yaxis.set_label_position('right')
+    a3.set_xlabel('year'); a3.set_ylabel('upper limit on beta^2 / 2')
+    a3.set_title('Pauli-forbidden K-alpha in copper', fontsize=10)
+    save('XA74-1-antisymmetrizer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
