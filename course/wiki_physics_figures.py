@@ -31956,6 +31956,49 @@ def xa44_air_separation():
     fig.tight_layout()
     save('XA44-1-air-separation')
 
+@fig('XA45-1-aircraft-flight-mechanics')
+def xa45_aircraft_flight_mechanics():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    g = np.radians(15)
+    W = 1.0
+    L = W * np.cos(g)
+    D = 0.12
+    T = D + W * np.sin(g)
+    ux, uy = np.cos(g), np.sin(g)
+    nx, ny = -np.sin(g), np.cos(g)
+    o = np.array([0.0, 0.0])
+    def arr(v, col, lab, off):
+        a1.annotate('', xy=(o[0] + v[0], o[1] + v[1]), xytext=(o[0], o[1]),
+                    arrowprops=dict(arrowstyle='->', color=col, lw=2))
+        a1.text(o[0] + v[0] + off[0], o[1] + v[1] + off[1], lab, color=col, fontsize=10)
+    arr((L * nx, L * ny), BLUE, 'L = W cos(gamma)', (-0.35, 0.05))
+    arr((0, -W), RED, 'W', (0.05, -0.08))
+    arr((T * ux, T * uy), GREEN, 'T = D + W sin(gamma)', (-0.1, 0.12))
+    arr((-D * ux, -D * uy), ORANGE, 'D', (-0.12, -0.08))
+    a1.plot([-0.9 * ux, 0.9 * ux], [-0.9 * uy, 0.9 * uy], color=INK, ls=':', lw=1)
+    a1.text(0.35, -0.12, 'flight path, gamma = 15 deg', fontsize=9)
+    a1.set_xlim(-1.0, 1.1)
+    a1.set_ylim(-1.15, 1.15)
+    a1.set_aspect('equal')
+    a1.axis('off')
+    a1.set_title('forces in a steady straight climb')
+    phi = np.linspace(0, 75, 300)
+    n = 1 / np.cos(np.radians(phi))
+    a2.plot(phi, n, color=BLUE, lw=2, label='load factor  n = 1 / cos(phi)')
+    a2.plot(phi, np.sqrt(n), color=RED, lw=2, label='stall-speed ratio  sqrt(n)')
+    a2.plot([60], [2], 'o', color=BLUE)
+    a2.text(46, 2.3, '60 deg: n = 2', color=BLUE, fontsize=9)
+    a2.plot([60], [np.sqrt(2)], 'o', color=RED)
+    a2.text(62, 1.25, 'V_s x 1.41', color=RED, fontsize=9)
+    a2.set_xlabel('bank angle  phi (degrees)')
+    a2.set_ylabel('ratio')
+    a2.set_title('level turn: load factor and stall speed')
+    a2.legend(frameon=False, loc='upper left')
+    a2.set_ylim(0.8, 4.0)
+    fig.tight_layout()
+    save('XA45-1-aircraft-flight-mechanics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

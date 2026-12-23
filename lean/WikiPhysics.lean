@@ -563,3 +563,4 @@ import WikiPhysics.AetherDrag
 import WikiPhysics.AffleckDine
 import WikiPhysics.AGTCorrespondence
 import WikiPhysics.AirSeparation
+import WikiPhysics.AircraftFlightMechanics
