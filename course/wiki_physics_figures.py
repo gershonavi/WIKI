@@ -32593,6 +32593,43 @@ def xa63_anderson_rule():
     a2.set_ylim(0, 0.8)
     save('XA63-1-anderson-rule')
 
+@fig('XA64-1-arpes')
+def xa64_arpes():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    k = np.linspace(-0.35, 0.35, 400)
+    E = np.linspace(-0.6, 0.1, 350)
+    K, EE = np.meshgrid(k, E)
+    E0 = -0.40 + (K / 0.5123) ** 2 / 0.46
+    gam = 0.02 + 0.1 * np.abs(EE)
+    A = (gam / np.pi) / ((EE - E0) ** 2 + gam ** 2)
+    fd = 1 / (1 + np.exp(EE / 0.01))
+    a1.pcolormesh(K, EE, A * fd, cmap='Greys', shading='auto')
+    a1.plot(k, -0.40 + (k / 0.5123) ** 2 / 0.46, color=RED, lw=1, ls='--', label='E = -0.40 eV + (hbar k)^2 / 2m*, m* = 0.46 m_e')
+    a1.axhline(0, color=BLUE, lw=0.8)
+    a1.text(-0.34, 0.02, 'Fermi level', color=BLUE, fontsize=8)
+    a1.set_ylim(-0.6, 0.1)
+    a1.set_xlabel('k parallel (1/Angstrom)'); a1.set_ylabel('E - E_F (eV)')
+    a1.set_title('simulated ARPES map: Cu(111)-like surface state')
+    a1.legend(fontsize=7, loc='lower center')
+    lam, w0, v = 0.6, 0.2, 1.0
+    kk = np.linspace(-0.65, 0.02, 400)
+    Eg = np.linspace(-0.6, 0.02, 400)
+    KK, EG = np.meshgrid(kk, Eg)
+    with np.errstate(divide='ignore'):
+        S1 = -(lam * w0 / 2) * np.log(np.abs((w0 + EG) / (w0 - EG)))
+    S2 = 0.008 + np.where(np.abs(EG) > w0, np.pi * lam * w0 / 2, 0.0)
+    A2 = (S2 / np.pi) / ((EG - v * KK - S1) ** 2 + S2 ** 2)
+    a2.pcolormesh(KK, EG, np.sqrt(A2), cmap='Oranges', shading='auto')
+    a2.plot(kk, v * kk, color=INK, ls='--', lw=1.2, label='bare band E = v k')
+    a2.axhline(-w0, color=GREEN, ls=':', lw=1)
+    a2.text(-0.63, -w0 + 0.015, 'phonon energy (kink)', color=GREEN, fontsize=8)
+    a2.text(-0.63, -0.08, 'near E_F: slope v / (1 + lambda)', fontsize=8)
+    a2.set_xlabel('k (arb. units)'); a2.set_ylabel('E - E_F (eV)')
+    a2.set_title('electron-phonon kink (Einstein mode, lambda = 0.6)')
+    a2.legend(fontsize=8, loc='lower right')
+    a2.set_xlim(-0.65, 0.02)
+    save('XA64-1-arpes')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
