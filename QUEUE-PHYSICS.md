@@ -652,7 +652,7 @@
 - [x] Algebraic quantum field theory
 - [x] Alpha process
 - [x] Alpher–Bethe–Gamow paper
-- [ ] Altermagnetism
+- [x] Altermagnetism
 - [ ] Alternative stress measures
 - [ ] Aluminium gallium phosphide
 - [ ] Ambient noise level

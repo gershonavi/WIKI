@@ -1511,3 +1511,9 @@
 - "However, the Alpher-Bethe-Gamow theory does correctly explain the relative abundances of the isotopes of hydrogen and helium." The 1948 paper assumed an initial state of pure neutrons; the correct helium abundance needs the weak-interaction n/p equilibrium and freeze-out introduced by Hayashi (1950) and worked out by Alpher, Follin and Herman (1953). The sentence credits the original paper with more than it did.
 - "After this, Bethe did work on Big Bang nucleosynthesis." Unsourced and doubtful; Bethe's nucleosynthesis work (1939) concerned energy generation in stars, not the Big Bang.
 - Status: proposed, not yet edited.
+
+## 533. Altermagnetism
+- Electronic structure: "Altermagnetic band structure breaks time-reversal symmetry, E_ks = E_-ks". The displayed relation E(k,s) = E(-k,s) is the (preserved) inversion symmetry; time-reversal breaking means E(k,s) != E(-k,-s).
+- Lead: "Unlike in a [[CPT symmetry|parity-time (PT) symmetric]] collinear antiferromagnet" links PT symmetry to the CPT theorem article, which is a different symmetry.
+- The section on the connection to antiferromagnetism appears twice, in two slightly different versions ("Connection of altermagnetism to antiferromagnetism" and "...and other states"); they should be merged.
+- Status: proposed, not yet edited.
