@@ -32762,6 +32762,32 @@ def xa67_angular_velocity_tensor():
     a2.set_title('vertical component of Earth rotation: omega sin(latitude)')
     save('XA67-1-angular-velocity-tensor')
 
+@fig('XA68-1-annni')
+def xa68_annni():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    k = np.linspace(0, 1, 300)
+    a1.plot(k, -(1 - k), color=BLUE, lw=2, label='ferromagnet ++++')
+    a1.plot(k, -k, color=RED, lw=2, label='antiphase <2> ++--')
+    a1.plot(k, -(1 + k) / 3, color=GREEN, lw=1.5, ls='--', label='<3> +++---')
+    a1.plot(k, -(1 + 2 * k) / 4 - 0 * k, color=ORANGE, lw=1.2, ls=':', label='<2 2 ...> with one 4-block (schematic)') if False else None
+    a1.axvline(0.5, color=INK, lw=0.8, ls=':')
+    a1.text(0.51, -0.95, 'multiphase point\nkappa = 1/2', fontsize=8)
+    a1.set_xlabel('kappa = -J2 / J1'); a1.set_ylabel('ground-state energy per spin / J1')
+    a1.set_title('T = 0 axial chain: competing orders')
+    a1.legend(fontsize=8, loc='lower left')
+    kk = np.linspace(0.25, 1.5, 400)
+    q = np.arccos(1 / (4 * kk)) / np.pi
+    a2.plot(kk, q, color=BLUE, lw=2)
+    a2.plot([0, 0.25], [0, 0], color=BLUE, lw=2)
+    a2.plot([0.25], [0], 'o', color=RED)
+    a2.text(0.27, 0.03, 'Lifshitz point kappa = 1/4', color=RED, fontsize=8)
+    a2.axhline(0.5, color=INK, lw=0.6, ls=':')
+    a2.text(1.0, 0.47, 'q = pi/2 (period 4, <2>)', fontsize=8)
+    a2.set_xlabel('kappa = -J2 / J1'); a2.set_ylabel('ordering wave vector q / pi')
+    a2.set_title('mean field at onset: cos q = 1/(4 kappa)')
+    a2.set_ylim(-0.05, 0.6)
+    save('XA68-1-annni')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
