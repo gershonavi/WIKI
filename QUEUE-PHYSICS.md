@@ -650,7 +650,7 @@
 - [x] Airflow
 - [x] Alfvén wave
 - [x] Algebraic quantum field theory
-- [ ] Alpha process
+- [x] Alpha process
 - [ ] Alpher–Bethe–Gamow paper
 - [ ] Altermagnetism
 - [ ] Alternative stress measures

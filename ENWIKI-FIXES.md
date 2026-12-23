@@ -1501,3 +1501,8 @@
 - "If we have a state over A(M), we can take the partial trace to get states associated with A(U)": this is simply the restriction of the state to the subalgebra A(U), not a partial trace.
 - "Each irreducible representation (up to equivalence) is called a superselection sector": superselection sectors are the irreducible representations satisfying a selection criterion (e.g. DHR: unitarily equivalent to the vacuum representation outside bounded regions), not every irreducible representation of the quasilocal algebra.
 - Status: proposed, not yet edited.
+
+## 531. Alpha process
+- "All these reactions have a very low rate at the temperatures and densities in stars and therefore do not contribute significant energy to a star's total output." 12C(alpha,gamma)16O is a major energy source during core helium burning (together with the triple-alpha process), and alpha captures supply the energy of neon burning; the statement is true only for the heavier steps.
+- Lead: "The other class is a cycle of reactions called the triple-alpha process": the triple-alpha process is not a cycle (unlike the CNO cycle); it is a two-step sequence 4He + 4He <-> 8Be, 8Be + 4He -> 12C.
+- Status: proposed, not yet edited.
