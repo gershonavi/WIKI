@@ -1342,3 +1342,8 @@
 - Lead: "the separation of component frequencies is measured by the rate of change in phase velocities as the radiated waves pass through a given medium" — dispersion is the dependence of phase velocity on frequency (dc/df), not a rate of change in time or along the path; wording is unclear.
 - "Broadband transmission method": the method is described without its formula; it is the substitution relation 1/c_s(f) = 1/c_w − Δφ(f)/(2πf d) (sign depending on convention), which explains why the water velocity and specimen thickness are needed. Suggested addition.
 - Status: proposed, not yet edited.
+
+## 502. Acoustic holography
+- "Forms": the distinction between FAH and NAH is attributed only to "the distance of the sound source to the hologram"; the physical reason — NAH records evanescent waves (k_x² + k_y² > k²), which decay as e^{−κz} and carry sub-wavelength detail, while FAH is limited to about λ/2 — is not stated. Suggested addition.
+- "Method": back-propagation of evanescent components amplifies noise by e^{κd}; regularisation (k-space filtering, Tikhonov) is an essential step and is not mentioned.
+- Status: proposed, not yet edited.

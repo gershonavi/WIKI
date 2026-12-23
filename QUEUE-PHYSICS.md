@@ -617,7 +617,7 @@
 - [x] Accretion (astrophysics)
 - [x] Acoustic dispersion
 - [x] Acoustic Doppler velocimetry
-- [ ] Acoustic holography
+- [x] Acoustic holography
 - [ ] Acoustic microscopy
 - [ ] Acoustic paramagnetic resonance
 - [ ] Acoustic theory
