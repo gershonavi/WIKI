@@ -1283,3 +1283,8 @@
 - "Abraham–Lorentz–Dirac force / Definition": "Liénard's relativistic generalization of Larmor's formula in the co-moving frame, P = μ₀q²a²γ⁶/(6πc)" — in the co-moving frame γ = 1; the γ⁶ form is Liénard's result in the lab frame for acceleration parallel to the velocity (general case γ⁶[a² − |v×a|²/c²]).
 - "Definition and description": Dirac's covariant force is first given with "+ p_μ(…)/m²c²" and no signature, and later "in signature (− + + +)" with "−". Both are right for their signatures, (+ − − −) and (− + + +) respectively; the first occurrence should state its signature.
 - Status: proposed, not yet edited.
+
+## 491. Abrikosov vortex
+- Overview: "B(r) = Φ₀/(2πλ²) K₀(r/λ) ≈ √(λ/r) exp(−r/λ)" — the approximation drops the prefactor; for r ≫ λ it should read (Φ₀/2πλ²)·√(πλ/2r)·exp(−r/λ), since K₀(z) ≈ √(π/2z)e^{−z}.
+- "K₀(z) is a zeroth-order Bessel function" — it is the modified Bessel function of the second kind (Macdonald function), not an ordinary Bessel function.
+- Status: proposed, not yet edited.

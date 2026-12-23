@@ -605,7 +605,7 @@
 - [x] A Dynamical Theory of the Electromagnetic Field
 - [x] Abbe sine condition
 - [x] Abraham–Lorentz force
-- [ ] Abrikosov vortex
+- [x] Abrikosov vortex
 - [ ] Absolute rotation
 - [ ] Absorption (acoustics)
 - [ ] Absorption cross section
