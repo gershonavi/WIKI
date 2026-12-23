@@ -1402,3 +1402,9 @@
 - "If the externally provided energy required for the signal's amplification is optical, it would necessarily be at the same or higher pump frequency": false in general; upconversion lasers (e.g. Er or Tm fluoride-fibre lasers) are pumped by two or more lower-frequency photons. The statement holds only for single-photon pumping.
 - Notation is inconsistent: the cross-sections are defined as sigma_ap, sigma_ep, sigma_as, sigma_es but the formulas for A, G and D use sigma_pa, sigma_pe, sigma_se, sigma_sa.
 - Status: proposed, not yet edited.
+
+## 513. Adaptive feedback cancellation
+- History: "In 1980 a directional microphone was introduced in the digital hearing aid, and adaptive feedback cancellation was created to block external noise that the microphone picked up." AFC does not block external noise (that is the job of directional microphones and noise reduction); it cancels the device's own loudspeaker signal leaking back to the microphone. Fully digital hearing aids appeared commercially only in the mid-1990s, not in 1980.
+- Phases: describes "background noise ... stored to later be cancelled"; AFC does not store noise, it continuously estimates the loudspeaker-to-microphone path with an adaptive filter (e.g. NLMS) and subtracts the filtered loudspeaker signal.
+- Prediction error method: described as "using audio signals instead of speech signals"; PEM actually prewhitens the loudspeaker and error signals with a linear-prediction filter to remove the bias caused by correlated (e.g. tonal) input.
+- Status: proposed, not yet edited.

@@ -628,7 +628,7 @@
 - [x] Action at a distance
 - [x] Activation product
 - [x] Active laser medium
-- [ ] Adaptive feedback cancellation
+- [x] Adaptive feedback cancellation
 - [ ] Adiabatic theorem
 - [ ] ADM formalism
 - [ ] AdS black hole
