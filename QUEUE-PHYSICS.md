@@ -635,5 +635,5 @@
 - [x] AdS/QCD correspondence
 - [x] Advection
 - [x] Adverse pressure gradient
-- [ ] Aerodynamic force
+- [x] Aerodynamic force
 - [x] Feynman checkerboard

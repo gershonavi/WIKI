@@ -1438,3 +1438,8 @@
 - "Aeroplane wings are often engineered with vortex generators on the upper surface to produce a turbulent boundary layer": vortex generators create streamwise vortices that mix high-momentum outer flow into the (usually already turbulent) near-wall layer; their purpose is to re-energize the boundary layer and delay separation, not to cause transition.
 - The article never states the key quantitative fact: at the wall mu d2u/dy2 = dp/dx, so an adverse gradient forces an inflection point in the profile; laminar separation already occurs for very mild deceleration (Falkner-Skan beta = -0.1988; Howarth's linearly decelerating flow separates after a 12 % velocity drop).
 - Status: proposed, not yet edited.
+
+## 520. Aerodynamic force
+- "it generates an aerodynamic force determined by the velocity of relative motion, and the angle of attack": the force also depends on air density, size (reference area), shape, Reynolds and Mach numbers; F = 1/2 rho V^2 S C(alpha, Re, M).
+- "The force created by propellers and jet engines is called thrust, and is a reaction force" presented in contrast to aerodynamic force; propeller thrust is itself an aerodynamic force (the lift of the rotating blades).
+- Status: proposed, not yet edited.
