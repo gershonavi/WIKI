@@ -1631,3 +1631,8 @@
 - Experiments: the 2023 ALPHA-g result is summarized only as "ruling out repulsive gravity"; the measured value a_g = (0.75 +- 0.13 +- 0.16) g (Nature 621, 716) should be given, together with the fact that it is consistent with g at about 1.2 sigma and excludes -g by about 8 sigma.
 - History: Dirac's original interpretation of the second solution (the proton) is not stated, so the sentence about Oppenheimer showing it incorrect is unexplained (Oppenheimer and Weyl showed the hole must have the electron mass).
 - Status: proposed, not yet edited.
+
+## 555. Anti-symmetric operator
+- The article's central claim - an "anti-symmetric operator" in QFT "discovered in the early 1970s" that is a ladder operator creating "two fermions of opposite spin out of a boson" - has no source and does not correspond to any established concept; the established notion is the antisymmetrizer A = (1/N!) sum sgn(pi) P_pi of many-body quantum mechanics. The article needs a rewrite or redirect.
+- Errors: "the Levi-Civita symbol for infinite dimensions is introduced" and "[S_i,S_j] = i hbar S_k eps_ijk" with S^2 summed to n = infinity are meaningless as stated; "A photon can become both a positron and electron" - a single photon cannot pair-produce in vacuum (needs a nucleus to take momentum, threshold 2 m_e c^2 (1 + m_e/M)); "Delta Sx Delta Sy >= (1/2)(i hbar S_z) = (hbar/2) S_z" mixes an operator into a numerical bound (correct: (hbar/2)|<S_z>|); "Two particles can exist in the same state if and only if the spin of the particle is opposite" (then they are not in the same state); the Bosons section ends mid-sentence ("If we apply the linear momentum operator").
+- Status: proposed, not yet edited.

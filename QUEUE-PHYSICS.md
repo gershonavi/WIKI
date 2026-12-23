@@ -674,7 +674,7 @@
 - [x] Anomalous magnetic dipole moment
 - [x] Anti-de Sitter space
 - [x] Anti-gravity
-- [ ] Anti-symmetric operator
+- [x] Anti-symmetric operator
 - [ ] Antibubble
 - [ ] Antimatter tests of Lorentz violation
 - [ ] Antiresonance
