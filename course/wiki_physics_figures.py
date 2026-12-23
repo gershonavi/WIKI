@@ -31255,6 +31255,32 @@ def xa25_acoustic_wave():
     f.tight_layout()
     save('XA25-1-acoustic-wave')
 
+@fig('XA26-1-acoustic-wave-equation')
+def xa26_awe():
+    from scipy.special import hankel1
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    x = np.linspace(-4, 4, 400)
+    F = lambda s: np.exp(-s ** 2 / 0.3)
+    for t, col in [(0, BLUE), (1, GREEN), (2, RED)]:
+        a1.plot(x, 0.5 * F(x - t) + 0.5 * F(x + t) + 0.0, color=col, label='ct = %d' % t)
+    a1.set_xlabel('x'); a1.set_ylabel('p'); a1.legend(fontsize=7.5)
+    a1.set_title("p = ½f(x − ct) + ½f(x + ct): a pulse splits", fontsize=9.5)
+    kr = np.linspace(0.2, 30, 400)
+    H = hankel1(0, kr)
+    a2.plot(kr, np.abs(H), color=BLUE, label='|H₀⁽¹⁾(kr)| (cylindrical)')
+    a2.plot(kr, np.sqrt(2 / (np.pi * kr)), color=RED, ls='--', label='√(2/πkr)')
+    a2.plot(kr, 1 / kr, color=GREEN, label='1/kr (spherical)')
+    a2.set_ylim(0, 2); a2.set_xlabel('kr'); a2.set_ylabel('amplitude'); a2.legend(fontsize=7.5)
+    a2.set_title('spreading: cylinder ∝ r^(−1/2), sphere ∝ r^(−1)', fontsize=9.5)
+    r = np.logspace(0, 3, 200)
+    a3.semilogx(r, -20 * np.log10(r), color=GREEN, label='spherical: −6.02 dB per doubling')
+    a3.semilogx(r, -10 * np.log10(r), color=BLUE, label='cylindrical: −3.01 dB per doubling')
+    a3.semilogx(r, 0 * r, color=INK, label='plane wave: 0 dB')
+    a3.set_xlabel('distance (m, from 1 m)'); a3.set_ylabel('level relative to 1 m (dB)')
+    a3.legend(fontsize=7.5, loc='lower left'); a3.set_title('geometric spreading loss', fontsize=9.5)
+    f.tight_layout()
+    save('XA26-1-acoustic-wave-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

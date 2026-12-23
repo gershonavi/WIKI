@@ -544,3 +544,4 @@ import WikiPhysics.AcousticMicroscopy
 import WikiPhysics.AcousticParamagneticResonance
 import WikiPhysics.AcousticTheory
 import WikiPhysics.AcousticWave
+import WikiPhysics.AcousticWaveEquation
