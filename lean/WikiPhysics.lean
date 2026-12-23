@@ -540,3 +540,4 @@ import WikiPhysics.AccordionEffect
 import WikiPhysics.AccretionAstrophysics
 import WikiPhysics.AcousticDispersion
 import WikiPhysics.AcousticHolography
+import WikiPhysics.AcousticMicroscopy

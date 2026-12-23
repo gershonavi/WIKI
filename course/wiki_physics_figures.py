@@ -31144,6 +31144,39 @@ def xa21_acoustic_holography():
     f.tight_layout()
     save('XA21-1-acoustic-holography')
 
+@fig('XA22-1-acoustic-microscopy')
+def xa22_acoustic_microscopy():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    fr = np.logspace(np.log10(5), np.log10(2000), 300)
+    lam = 1482.36 / (fr * 1e6) * 1e6
+    a1.loglog(fr, lam, color=BLUE, label='wavelength in water (µm)')
+    alpha_w = 25.3e-15 * (fr * 1e6) ** 2
+    depth = 1 / (2 * alpha_w) * 1e6
+    a1.loglog(fr, depth, color=RED, label='water path for 1/e round trip (µm)')
+    a1.axvline(100, color=INK, ls=':'); a1.text(110, 3e4, '100 MHz:\nλ = 14.8 µm,\n1/e path ≈ 2 mm', fontsize=8)
+    a1.set_xlabel('frequency (MHz)'); a1.legend(fontsize=7.5, loc='lower left')
+    a1.set_title('resolution vs penetration', fontsize=9.5)
+    t = np.linspace(0, 4, 2000)
+    def echo(t0, a):
+        return a * np.exp(-((t - t0) / 0.08) ** 2) * np.cos(2 * np.pi * 10 * (t - t0))
+    sig = echo(0.8, 1.0) + echo(1.6, 0.35) + echo(2.4, -0.95) + echo(3.0, 0.2)
+    a2.plot(t, sig, color=INK)
+    a2.axvspan(2.25, 2.55, color=RED, alpha=0.2); a2.text(2.0, 1.1, 'gate on die-attach\n(delamination: R ≈ −1)', fontsize=7.5)
+    a2.text(0.55, 1.1, 'surface', fontsize=7.5); a2.text(1.4, 0.5, 'die top', fontsize=7.5)
+    a2.set_ylim(-1.3, 1.5); a2.set_xlabel('time after pulse (µs)'); a2.set_yticks([])
+    a2.set_title('echoes from different depths and the time gate', fontsize=9.5)
+    names = ['water/\nsilicon', 'water/\naluminium', 'water/\nepoxy', 'epoxy/\nsilicon', 'epoxy/\nair']
+    Zw = 1.4797e6; ZSi = 19.64e6; ZAl = 2700 * 6320; Ze = 6.65e6; Za = 413
+    R = [(ZSi - Zw) / (ZSi + Zw), (ZAl - Zw) / (ZAl + Zw), (Ze - Zw) / (Ze + Zw), (ZSi - Ze) / (ZSi + Ze), (Za - Ze) / (Za + Ze)]
+    a3.bar(range(5), R, color=[BLUE, BLUE, BLUE, GREEN, RED])
+    a3.bar(range(5), np.array(R) ** 2, color='none', edgecolor=INK, hatch='//', label='energy fraction R²')
+    a3.axhline(0, color=INK, lw=0.6)
+    a3.set_xticks(range(5)); a3.set_xticklabels(names, fontsize=7.5)
+    a3.set_ylabel('pressure reflection coefficient R'); a3.legend(fontsize=7.5, loc='lower left')
+    a3.set_title('R = (Z₂ − Z₁)/(Z₂ + Z₁)', fontsize=9.5)
+    f.tight_layout()
+    save('XA22-1-acoustic-microscopy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
