@@ -31281,6 +31281,35 @@ def xa26_awe():
     f.tight_layout()
     save('XA26-1-acoustic-wave-equation')
 
+@fig('XA27-1-acoustic-waveguide')
+def xa27_waveguide():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    c = 343.235; w = 0.05
+    fr = np.linspace(1, 12000, 600)
+    for n, col in [(0, BLUE), (1, GREEN), (2, RED)]:
+        fc = n * c / (2 * w)
+        kz = np.where(fr > fc, np.sqrt(np.clip((2 * np.pi * fr / c) ** 2 - (n * np.pi / w) ** 2, 0, None)), np.nan)
+        a1.plot(fr / 1000, kz, color=col, label='mode n = %d, cut-off %.0f Hz' % (n, fc))
+    a1.set_xlabel('frequency (kHz)'); a1.set_ylabel('axial wavenumber k_z (rad/m)')
+    a1.legend(fontsize=7, loc='upper left'); a1.set_title('5 cm wide duct: only plane waves below 3.4 kHz', fontsize=9.5)
+    x = np.linspace(0, 1, 300)
+    for t, col in [(0, BLUE), (0.15, GREEN), (0.3, RED)]:
+        a2.plot(x * 2.5, np.cos(2 * np.pi * t) * np.cos(np.pi / 2 * x), color=col)
+    a2.axvline(0, color=INK, lw=2); a2.text(1.5, 0.75, 'pressure node\nat the opening', fontsize=7.5)
+    a2.set_xlabel('distance from eardrum (cm)'); a2.set_ylabel('pressure (relative)')
+    a2.set_title('ear canal: quarter wave, f = c/4L ≈ 3.43 kHz', fontsize=9.5)
+    a2.set_xticks([0, 0.5, 1, 1.5, 2, 2.5]); a2.set_xticklabels(['0\n(eardrum)', '0.5', '1', '1.5', '2', '2.5\n(opening)'])
+    fr2 = np.linspace(20, 12000, 3000); L = 0.025
+    Zin = np.abs(1 / np.tan(2 * np.pi * fr2 * L / c))
+    a3.semilogy(fr2 / 1000, Zin, color=BLUE)
+    for nres in range(1, 4):
+        fq = (2 * nres - 1) * c / (4 * L)
+        a3.axvline(fq / 1000, color=RED, ls=':')
+    a3.set_xlim(0, 12); a3.set_xlabel('frequency (kHz)'); a3.set_ylabel('|Z_in| / Z_c at the open end')
+    a3.set_title('closed tube, 2.5 cm: |Z_in| = Z_c|cot kL|', fontsize=9.5)
+    f.tight_layout()
+    save('XA27-1-acoustic-waveguide')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
