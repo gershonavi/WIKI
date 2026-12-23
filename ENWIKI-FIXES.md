@@ -1443,3 +1443,12 @@
 - "it generates an aerodynamic force determined by the velocity of relative motion, and the angle of attack": the force also depends on air density, size (reference area), shape, Reynolds and Mach numbers; F = 1/2 rho V^2 S C(alpha, Re, M).
 - "The force created by propellers and jet engines is called thrust, and is a reaction force" presented in contrast to aerodynamic force; propeller thrust is itself an aerodynamic force (the lift of the rotating blades).
 - Status: proposed, not yet edited.
+
+## 521. Aerodynamic potential-flow code
+- "Let Velocity U be a twice continuously differentiable function ... This function is the stream function phi": phi is the velocity potential, not the stream function.
+- "the incompressible flow assumption may be removed from the potential flow derivation leaving ... nabla^2 phi = 0": compressible potential flow does not satisfy Laplace's equation (the full potential equation is nonlinear); only its linearized small-disturbance form reduces to Laplace after Goethert/Prandtl-Glauert scaling.
+- Source strength written as "sigma = nabla n (nabla phi_U - nabla phi_L)"; it should be the jump in normal derivative, sigma = n . (grad phi_U - grad phi_L).
+- Boundary condition "The velocity potential on the outer surface is normal to the surface and is equal to the freestream velocity. phi_U = -V_inf . n": the potential is a scalar; the Neumann condition is d(phi)/dn = -V_inf . n for the perturbation potential.
+- Discretization: "s_i = ln(r)" (2D kernel inside a 3D formulation) and "m_i =" is left blank.
+- Isentropic C_p: the bracket [(1 - |V|^2)/|V_inf|^2] is misplaced; it should be (1 - |V|^2/|V_inf|^2).
+- Status: proposed, not yet edited.
