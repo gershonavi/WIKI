@@ -31009,6 +31009,40 @@ def xa17_acceptor():
     f.tight_layout()
     save('XA17-1-acceptor')
 
+@fig('XA18-1-accordion-effect')
+def xa18_accordion_effect():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    def run(Vp, N=20, T=120, dt=0.05):
+        a = 1.0; h0 = 20.0; v0 = 15.0
+        Vfun = lambda h: v0 + Vp * (h - h0)
+        x = -h0 * np.arange(N); v = np.full(N, v0)
+        ts = np.arange(0, T, dt); vs = np.zeros((len(ts), N)); xs = np.zeros((len(ts), N))
+        for k, t in enumerate(ts):
+            vlead = v0 - (3.0 if 5 <= t < 10 else 0.0)
+            acc = np.zeros(N)
+            acc[1:] = a * (Vfun(x[:-1] - x[1:]) - v[1:])
+            v[0] = vlead
+            v[1:] = v[1:] + acc[1:] * dt
+            x = x + v * dt
+            vs[k] = v; xs[k] = x
+        return ts, vs, xs
+    for ax, Vp, title in [(a1, 0.8, 'V′ = 0.8 s⁻¹ > a/2: string unstable'), (a2, 0.4, 'V′ = 0.4 s⁻¹ < a/2: string stable')]:
+        ts, vs, xs = run(Vp)
+        for n, col in [(0, INK), (5, BLUE), (10, GREEN), (19, RED)]:
+            ax.plot(ts, vs[:, n], color=col, label='car %d' % (n + 1))
+        ax.set_xlabel('time (s)'); ax.set_ylabel('speed (m/s)')
+        ax.legend(fontsize=7, loc='lower right'); ax.set_title(title, fontsize=9.5)
+    w = np.linspace(0.01, 1.5, 300)
+    for V, col in [(0.8, RED), (0.4, BLUE)]:
+        g = V / np.sqrt((V - w ** 2) ** 2 + w ** 2)
+        a3.plot(w, g, color=col, label='V′ = %.1f s⁻¹' % V)
+    a3.axhline(1, color=INK, lw=0.6)
+    a3.plot([0.3], [1.0379], 'o', color=RED); a3.text(0.55, 0.85, '|G| = 1.038 per car at ω = 0.3\n→ ×2.1 after 20 cars', fontsize=7.5)
+    a3.set_xlabel('angular frequency ω (s⁻¹)'); a3.set_ylabel('|G(iω)|, follower/leader amplitude')
+    a3.legend(fontsize=7.5, loc='lower left'); a3.set_title('amplification per car (a = 1 s⁻¹)', fontsize=9.5)
+    f.tight_layout()
+    save('XA18-1-accordion-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

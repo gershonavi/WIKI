@@ -536,3 +536,4 @@ import WikiPhysics.AbsorptionRefrigerator
 import WikiPhysics.AbsorptionSpectroscopy
 import WikiPhysics.AcceleratingExpansion
 import WikiPhysics.AcceptorSemiconductor
+import WikiPhysics.AccordionEffect
