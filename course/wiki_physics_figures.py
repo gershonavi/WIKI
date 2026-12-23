@@ -31482,6 +31482,46 @@ def xa32_adaptive_feedback_cancellation():
     fig.tight_layout()
     save('XA32-1-adaptive-feedback-cancellation')
 
+@fig('XA33-1-adiabatic-theorem')
+def xa33_adiabatic_theorem():
+    import numpy as np
+    from scipy.integrate import solve_ivp
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    G = np.linspace(0.005, 0.5, 14)
+    PD = []
+    for g in G:
+        a = np.sqrt(g)
+
+        def rhs(t, y):
+            c1 = y[0] + 1j * y[1]
+            c2 = y[2] + 1j * y[3]
+            d1 = -1j * (0.5 * t * c1 + a * c2)
+            d2 = -1j * (a * c1 - 0.5 * t * c2)
+            return [d1.real, d1.imag, d2.real, d2.imag]
+        s = solve_ivp(rhs, [-80, 80], [1, 0, 0, 0], rtol=1e-8, atol=1e-10, max_step=0.05)
+        PD.append(s.y[0, -1] ** 2 + s.y[1, -1] ** 2)
+    gg = np.linspace(0, 0.5, 200)
+    a1.plot(gg, np.exp(-2 * np.pi * gg), color=BLUE, lw=2, label='Landau-Zener  exp(-2 pi Gamma)')
+    a1.plot(G, PD, 'o', color=RED, ms=5, label='numerical Schrodinger equation')
+    a1.set_xlabel('adiabaticity  Gamma = a^2 / (hbar |alpha|)')
+    a1.set_ylabel('diabatic transition probability  P_D')
+    a1.set_title('passage through an avoided crossing')
+    a1.legend(frameon=False)
+    x = np.linspace(-3, 3, 400)
+    psi0 = np.exp(-x ** 2) / np.sqrt(np.pi / 2)
+    psi_ad = np.exp(-2 * x ** 2) / np.sqrt(np.pi / 4)
+    a2.plot(x, 0.08 * x ** 2, color=INK, ls=':', lw=1, label='initial potential  k')
+    a2.plot(x, 0.32 * x ** 2, color=INK, ls='--', lw=1, label='final potential  4k')
+    a2.plot(x, psi0, color=ORANGE, lw=2, label='sudden: density unchanged')
+    a2.plot(x, psi_ad, color=GREEN, lw=2, label='adiabatic: new ground state')
+    a2.set_ylim(0, 1.25)
+    a2.set_xlabel('position  x / x_0')
+    a2.set_ylabel('probability density')
+    a2.set_title('oscillator ground state, spring constant x4')
+    a2.legend(frameon=False, fontsize=8, loc='upper right')
+    fig.tight_layout()
+    save('XA33-1-adiabatic-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
