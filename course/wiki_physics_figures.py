@@ -32413,6 +32413,40 @@ def xa58_amplituhedron():
     a2.legend(fontsize=8, loc='lower left')
     save('XA58-1-amplituhedron')
 
+@fig('XA59-1-green-essay')
+def xa59_green_essay():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    a, d = 1.0, 2.0
+    qi, xi = -a / d, a * a / d
+    X, Y = np.meshgrid(np.linspace(-2.2, 3.2, 500), np.linspace(-2.2, 2.2, 400))
+    with np.errstate(divide='ignore'):
+        V = 1 / np.hypot(X - d, Y) + qi / np.hypot(X - xi, Y)
+    V = np.clip(V, -3, 3)
+    V[np.hypot(X, Y) < a] = np.nan
+    lev = np.linspace(-1.5, 1.5, 13)
+    a1.contour(X, Y, V, levels=lev, colors=INK, linewidths=0.6, alpha=0.6)
+    tt = np.linspace(0, 2 * np.pi, 300)
+    a1.plot(a * np.cos(tt), a * np.sin(tt), color=RED, lw=2)
+    a1.plot([d], [0], 'o', color=BLUE, ms=8)
+    a1.plot([xi], [0], 'o', color=ORANGE, ms=7)
+    a1.text(1.75, -1.0, 'charge q at d = 2a', color=BLUE, fontsize=8)
+    a1.text(xi - 0.6, -0.45, 'image -q/2 at a/2', color=ORANGE, fontsize=8)
+    a1.text(-1.9, 1.85, 'red: V = 0 on the sphere r = a', color=RED, fontsize=8)
+    a1.set_aspect('equal')
+    a1.set_xlabel('x / a'); a1.set_ylabel('y / a')
+    a1.set_title('Green function of a grounded sphere (image charge)')
+    yrs = [1773, 1873, 1936, 1968, 1970, 1971]
+    lim = [2e-2, 4.6e-5, 2e-9, 9.2e-12, 1.3e-13, 6e-16]
+    names = ['Cavendish', 'Maxwell', 'Plimpton-Lawton', 'Cochran-Franken', 'Bartlett et al.', 'Williams-Faller-Hill']
+    a2.semilogy(yrs, lim, 'o-', color=GREEN)
+    for y_, l_, n_ in zip(yrs, lim, names):
+        a2.text(y_ - 3 if y_ > 1950 else y_ + 4, l_ * 2.2, n_, fontsize=8, ha='right' if y_ > 1950 else 'left')
+    a2.set_xlabel('year')
+    a2.set_ylabel('bound on |q| in F ~ 1/r^(2+q)')
+    a2.set_title('null tests of the shielding theorem (charged shell)')
+    a2.set_xlim(1750, 1990)
+    save('XA59-1-green-essay')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
