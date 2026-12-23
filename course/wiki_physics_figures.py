@@ -30789,6 +30789,34 @@ def xa10_abrikosov_vortex():
     f.tight_layout()
     save('XA10-1-abrikosov-vortex')
 
+@fig('XA11-1-absolute-rotation')
+def xa11_absolute_rotation():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    r = np.linspace(-0.1, 0.1, 200); g = 9.80665
+    for rps, col in [(0.5, BLUE), (1.0, GREEN), (2.0, RED)]:
+        Om = 2 * np.pi * rps
+        z = Om ** 2 * r ** 2 / (2 * g)
+        z = z - z.mean() * 0
+        a1.plot(r * 100, z * 100, color=col, label='%.1f rev/s' % rps)
+    a1.axhline(0, color=INK, lw=0.6, ls=':', label='bucket at rest')
+    a1.set_xlabel('distance from axis (cm)'); a1.set_ylabel('surface height above centre (cm)')
+    a1.text(-4.2, 5.2, 'z = Ω²r²/(2g)\n2 rev/s, r = 10 cm: 8.05 cm', fontsize=8)
+    a1.legend(fontsize=7.5, loc='upper center'); a1.set_title("Newton's bucket: rotation shows in the surface", fontsize=9.5)
+    labels = ['eastward', 'westward']
+    meas = [-59, 273]; meas_e = [10, 7]
+    pred = [-40, 275]; pred_e = [23, 21]
+    nonrot = [144 - 44, 179 - 44]
+    x = np.array([0, 1])
+    a2.errorbar(x - 0.12, meas, yerr=meas_e, fmt='o', color=INK, capsize=4, label='measured (Hafele–Keating)')
+    a2.errorbar(x + 0.0, pred, yerr=pred_e, fmt='s', color=BLUE, capsize=4, label='predicted, non-rotating Earth-centred frame')
+    a2.plot(x + 0.12, nonrot, 'x', color=RED, ms=9, mew=2, label='if the rotating surface were inertial')
+    a2.axhline(0, color=INK, lw=0.5)
+    a2.set_xticks(x); a2.set_xticklabels(labels); a2.set_xlim(-0.5, 1.5)
+    a2.set_ylabel('time gained by flown clocks (ns)'); a2.legend(fontsize=7, loc='upper left')
+    a2.set_title('clocks around the world (1971): east ≠ west', fontsize=9.5)
+    f.tight_layout()
+    save('XA11-1-absolute-rotation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

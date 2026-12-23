@@ -529,3 +529,4 @@ import WikiPhysics.MaxwellDynamicalTheory1865
 import WikiPhysics.AbbeSineCondition
 import WikiPhysics.AbrahamLorentzForce
 import WikiPhysics.AbrikosovVortex
+import WikiPhysics.AbsoluteRotation
