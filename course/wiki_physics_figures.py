@@ -32822,6 +32822,32 @@ def xa69_annular_fin():
     a2.legend(fontsize=8); a2.set_ylim(0, 1.05)
     save('XA69-1-annular-fin')
 
+@fig('XA70-1-anode-rays')
+def xa70_anode_rays():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    for mass, lab, c in ((1, 'H+ (m = 1)', RED), (2, 'H2+ (m = 2)', ORANGE), (20, 'Ne-20+', BLUE), (22, 'Ne-22+', GREEN)):
+        v = np.linspace(0.3, 1.0, 200)
+        x = 1.0 / (mass * v ** 2)
+        y = 1.0 / (mass * v)
+        a1.plot(x, y, color=c, lw=2, label=lab)
+    a1.set_xscale('log'); a1.set_yscale('log')
+    a1.set_xlabel('electric deflection x (arb.)  ~ q/(m v^2)')
+    a1.set_ylabel('magnetic deflection y (arb.)  ~ q/(m v)')
+    a1.set_title('Thomson parabolas y^2 ~ (q/m) x (log axes: slope 1/2)', fontsize=10)
+    a1.legend(fontsize=8)
+    masses = [19.9924402, 20.9938467, 21.9913851]
+    ab = [0.9048, 0.0027, 0.0925]
+    a2.bar(masses, ab, width=0.08, color=BLUE)
+    for m_, a_ in zip(masses, ab):
+        a2.text(m_, a_ + 0.02, '%.2f%%' % (100 * a_), ha='center', fontsize=8)
+    mean = sum(m_ * a_ for m_, a_ in zip(masses, ab))
+    a2.axvline(mean, color=RED, lw=1.5, ls='--')
+    a2.text(mean + 0.05, 0.6, 'weighted mean %.4f\natomic weight 20.1797(6)' % mean, color=RED, fontsize=8)
+    a2.set_xlabel('isotope mass (u)'); a2.set_ylabel('abundance')
+    a2.set_title('neon isotopes (found with positive rays, 1913)')
+    a2.set_xlim(19.5, 22.5); a2.set_ylim(0, 1.05)
+    save('XA70-1-anode-rays')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
