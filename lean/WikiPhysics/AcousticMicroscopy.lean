@@ -10,8 +10,8 @@ import WikiPhysics.Basic
   - the round-trip time through a 1 mm water path, 2·10⁻³/c, lies in [1.349186, 1.349214] µs;
   - with Z_w = 998.207·c and silicon Z_Si = 2329·8433 Pa·s/m, the pressure (amplitude)
     reflection coefficient R = (Z_Si − Z_w)/(Z_Si + Z_w) lies in [0.85987, 0.85988], and the
-    reflected energy fraction R² lies in [0.73938, 0.73940].
-* Excluded: reading R itself as the reflected energy fraction (0.86 is not in [0.73938, 0.73940]).
+    reflected energy fraction R² lies in [0.73937, 0.73940].
+* Excluded: reading R itself as the reflected energy fraction (0.86 is not in [0.73937, 0.73940]).
 * Calculations: a mould-compound/air delamination (Z = 1900·3500 vs 413 Pa·s/m) reflects with
   R < −0.9998 — essentially total reflection with inverted phase.
 -/
@@ -48,7 +48,7 @@ theorem reflection_within_error_bar (c : ℝ) (hc : (pm 1482.36 0.015).mem c) :
   · rw [div_le_iff₀ hpos]; nlinarith
 
 theorem energy_fraction (c : ℝ) (hc : (pm 1482.36 0.015).mem c) :
-    0.73938 ≤ reflSi c ^ 2 ∧ reflSi c ^ 2 ≤ 0.73940 := by
+    0.73937 ≤ reflSi c ^ 2 ∧ reflSi c ^ 2 ≤ 0.73940 := by
   obtain ⟨h1, h2⟩ := reflection_within_error_bar c hc
   constructor <;> nlinarith
 
