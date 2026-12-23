@@ -32954,6 +32954,38 @@ def xa74_antisymmetrizer():
     a3.set_title('Pauli-forbidden K-alpha in copper', fontsize=10)
     save('XA74-1-antisymmetrizer')
 
+@fig('XA75-1-antibubble')
+def xa75_antibubble():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    th = np.linspace(0, 2 * np.pi, 400)
+    a1.fill(1.6 * np.cos(th), 1.6 * np.sin(th), color=BLUE, alpha=0.12)
+    a1.fill(1.0 * np.cos(th), 1.0 * np.sin(th), color='white')
+    a1.fill(0.9 * np.cos(th), 0.9 * np.sin(th), color=BLUE, alpha=0.35)
+    a1.plot(1.0 * np.cos(th), 1.0 * np.sin(th), color=INK, lw=1)
+    a1.plot(0.9 * np.cos(th), 0.9 * np.sin(th), color=INK, lw=1)
+    a1.text(0, 0, 'liquid core', ha='center', fontsize=9)
+    a1.text(0, 1.23, 'surrounding liquid', ha='center', fontsize=9)
+    a1.annotate('air film (~1 um, drawn thick)', xy=(0.67, 0.67), xytext=(0.9, 1.35), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ang = np.radians(55)
+    p = np.array([np.cos(np.radians(150)), np.sin(np.radians(150))])
+    d = np.array([np.cos(np.radians(-10)), np.sin(np.radians(-10))])
+    start = p * 1.0 - d * 0.9
+    a1.annotate('', xy=p * 1.0, xytext=start, arrowprops=dict(arrowstyle='->', color=ORANGE, lw=1.5))
+    nrm = p
+    r = d - 2 * np.dot(d, nrm) * nrm
+    a1.annotate('', xy=p * 1.0 + r * 0.8, xytext=p * 1.0, arrowprops=dict(arrowstyle='->', color=ORANGE, lw=1.5))
+    a1.text(-1.75, -1.7, 'orange: light from the liquid hits the film beyond\nthe critical angle (48.6 deg) and is totally reflected', color=ORANGE, fontsize=8)
+    a1.set_aspect('equal'); a1.axis('off'); a1.set_xlim(-1.8, 1.8); a1.set_ylim(-1.8, 1.8)
+    a1.set_title('antibubble: liquid / air film / liquid')
+    R = np.linspace(0.5e-3, 5e-3, 200)
+    for t, c in ((0.3e-6, GREEN), (1e-6, BLUE), (3e-6, RED)):
+        a2.plot(R * 1e3, 100 * 3 * t / R, color=c, lw=2, label='film %.1f um' % (t * 1e6))
+    a2.set_xlabel('antibubble radius R (mm)')
+    a2.set_ylabel('density deficit 3t/R (%)')
+    a2.set_title('buoyancy from the air film; sugar excess needed to sink')
+    a2.legend(fontsize=8)
+    save('XA75-1-antibubble')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
