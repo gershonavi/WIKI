@@ -553,3 +553,4 @@ import WikiPhysics.ActiveLaserMedium
 import WikiPhysics.AdaptiveFeedbackCancellation
 import WikiPhysics.AdiabaticTheorem
 import WikiPhysics.ADMFormalism
+import WikiPhysics.AdSBlackHole

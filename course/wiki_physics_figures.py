@@ -31565,6 +31565,41 @@ def xa34_adm_formalism():
     fig.tight_layout()
     save('XA34-1-adm-formalism')
 
+@fig('XA35-1-ads-black-hole')
+def xa35_ads_black_hole():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    r = np.linspace(0.05, 3, 600)
+    T = (1 + 3 * r ** 2) / (4 * np.pi * r)
+    a1.plot(r, T, color=BLUE, lw=2, label='AdS:  (1 + 3 r^2/L^2) / (4 pi r)')
+    a1.plot(r, 1 / (4 * np.pi * r), color=ORANGE, lw=2, ls='--', label='flat Schwarzschild:  1 / (4 pi r)')
+    rm = 1 / np.sqrt(3)
+    a1.plot([rm], [np.sqrt(3) / (2 * np.pi)], 'o', color=RED)
+    a1.text(rm + 0.05, np.sqrt(3) / (2 * np.pi) - 0.13, 'T_min = sqrt(3)/(2 pi L)', color=RED, fontsize=9)
+    a1.plot([1], [1 / np.pi], 's', color=GREEN)
+    a1.text(1.05, 1 / np.pi + 0.05, 'Hawking-Page  r_+ = L', color=GREEN, fontsize=9)
+    a1.set_ylim(0, 1.2)
+    a1.set_xlabel('horizon radius  r_+ / L')
+    a1.set_ylabel('Hawking temperature  T L')
+    a1.set_title('temperature of a Schwarzschild-AdS black hole')
+    a1.legend(frameon=False, fontsize=8)
+    for lo, hi, col, lab in [(0.05, rm, ORANGE, 'small (unstable)'), (rm, 3, BLUE, 'large (stable)')]:
+        rr = np.linspace(lo, hi, 300)
+        TT = (1 + 3 * rr ** 2) / (4 * np.pi * rr)
+        F = rr * (1 - rr ** 2) / 4
+        a2.plot(TT, F, color=col, lw=2, label=lab)
+    a2.axhline(0, color=INK, lw=1, label='thermal AdS (F = 0)')
+    a2.axvline(1 / np.pi, color=GREEN, ls='--', lw=1)
+    a2.text(1 / np.pi + 0.01, 0.2, 'T_HP = 1/(pi L)', color=GREEN, fontsize=9)
+    a2.set_xlim(0.2, 0.7)
+    a2.set_ylim(-0.8, 0.3)
+    a2.set_xlabel('temperature  T L')
+    a2.set_ylabel('free energy  F / L  (G = 1)')
+    a2.set_title('Hawking-Page transition')
+    a2.legend(frameon=False, fontsize=8, loc='lower left')
+    fig.tight_layout()
+    save('XA35-1-ads-black-hole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
