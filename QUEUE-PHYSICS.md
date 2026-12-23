@@ -603,7 +603,7 @@
 - [x] 2019 revision of the SI
 - [x] 6D (2,0) superconformal field theory
 - [x] A Dynamical Theory of the Electromagnetic Field
-- [ ] Abbe sine condition
+- [x] Abbe sine condition
 - [ ] Abraham–Lorentz force
 - [ ] Abrikosov vortex
 - [ ] Absolute rotation

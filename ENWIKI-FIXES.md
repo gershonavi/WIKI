@@ -1271,3 +1271,9 @@
 - "34 years before Lorentz derived his force law": the v×B force on a moving charge was already given by Heaviside in 1889; "Lorentz force" (1895) is the usual name, but the sentence implies nobody had it between 1861 and 1895.
 - The article says Maxwell's speed was "in close agreement" with experiment but never gives the numbers he printed in §96 (Weber–Kohlrausch 310,740,000 m/s; Fizeau 314,858,000; Foucault 298,000,000; aberration 308,000,000) — suggested addition.
 - Status: proposed, not yet edited.
+
+## 489. Abbe sine condition
+- Lead: "An optical imaging system for which this is true in for all rays" — typo ("in for" → "for").
+- Caption of "Sine condition derivation.svg": says sin(α_o)/sin(α_i) "equals the magnification M"; per the article's own formula the ratio is (n_i/n_o)|M|, so the caption holds only for equal refractive indices — suggest adding that qualifier.
+- The Fourier-optics section introduces k^i = k/M without saying that the change of variables dk_x = M dk^i_x is what produces the M² prefactor; a one-line note would help.
+- Status: proposed, not yet edited.
