@@ -31310,6 +31310,31 @@ def xa27_waveguide():
     f.tight_layout()
     save('XA27-1-acoustic-waveguide')
 
+@fig('XA28-1-acousto-optics')
+def xa28_acousto_optics():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    from scipy.special import jv
+    v = np.linspace(0, 5, 300)
+    for m, col in [(0, INK), (1, BLUE), (2, GREEN), (3, RED)]:
+        a1.plot(v, jv(m, v) ** 2, color=col, label='order %d' % m)
+    a1.set_xlabel('Raman–Nath parameter v (phase modulation depth)'); a1.set_ylabel('diffraction efficiency')
+    a1.legend(fontsize=7); a1.set_title('Raman–Nath: many orders, Jₘ²(v)', fontsize=9.5)
+    V = np.linspace(0, 2 * np.pi, 300)
+    a2.plot(V, np.sin(V / 2) ** 2, color=BLUE, label='first order')
+    a2.plot(V, np.cos(V / 2) ** 2, color=INK, label='zeroth order')
+    a2.set_xlabel('modulation depth v'); a2.set_ylabel('fraction of light')
+    a2.legend(fontsize=7.5); a2.set_title('Bragg: one order, sin²(v/2)', fontsize=9.5)
+    fr = np.logspace(5, 9, 300)
+    for L, col in [(0.001, GREEN), (0.01, BLUE), (0.05, RED)]:
+        Q = 2 * np.pi * 632.8e-9 * L * fr ** 2 / (1.333 * 1482.36 ** 2)
+        a3.loglog(fr / 1e6, Q, color=col, label='water, ℓ = %g cm' % (L * 100))
+    a3.axhline(1, color=INK, ls=':'); a3.text(0.15, 1.6, 'Q = 1', fontsize=8)
+    a3.plot([5], [0.3394], 'o', color=INK); a3.text(6, 0.15, 'Debye–Sears cell\n5 MHz, 1 cm: Q = 0.34', fontsize=7.5)
+    a3.set_xlabel('ultrasound frequency (MHz)'); a3.set_ylabel('Klein–Cook parameter Q')
+    a3.legend(fontsize=7, loc='upper left'); a3.set_title('Raman–Nath (Q ≪ 1) vs Bragg (Q ≫ 1)', fontsize=9.5)
+    f.tight_layout()
+    save('XA28-1-acousto-optics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

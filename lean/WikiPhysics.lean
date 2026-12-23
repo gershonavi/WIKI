@@ -546,3 +546,4 @@ import WikiPhysics.AcousticTheory
 import WikiPhysics.AcousticWave
 import WikiPhysics.AcousticWaveEquation
 import WikiPhysics.AcousticWaveguide
+import WikiPhysics.AcoustoOptics
