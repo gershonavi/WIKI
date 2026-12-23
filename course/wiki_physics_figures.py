@@ -32229,6 +32229,35 @@ def xa52_altermagnetism():
     fig.tight_layout()
     save('XA52-1-altermagnetism')
 
+@fig('XA53-1-stress-measures')
+def xa53_stress_measures():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    mu = 0.4
+    lam = np.linspace(1, 4, 300)
+    P = mu * (lam - lam ** -2)
+    a1.plot(lam, lam * P, color=RED, lw=2, label='Cauchy (true)  sigma = lambda P')
+    a1.plot(lam, P, color=BLUE, lw=2, label='nominal / PK1 = Biot  P')
+    a1.plot(lam, P / lam, color=GREEN, lw=2, label='second Piola-Kirchhoff  S = P / lambda')
+    a1.set_xlabel('stretch  lambda = L / L_0')
+    a1.set_ylabel('stress (MPa)')
+    a1.set_title('incompressible neo-Hookean rubber, mu = 0.4 MPa')
+    a1.legend(frameon=False, fontsize=8, loc='upper left')
+    K, n = 500.0, 0.2
+    lam2 = np.linspace(1.0005, 1.8, 400)
+    et = np.log(lam2)
+    sig = K * et ** n
+    a2.plot(et, sig, color=RED, lw=2, label='true stress  K eps^n')
+    a2.plot(et, sig / lam2, color=BLUE, lw=2, label='engineering stress  sigma / lambda')
+    a2.axvline(n, color=GREEN, ls='--', lw=1)
+    a2.text(n + 0.01, 190, 'necking:\ntrue strain = n = 0.2', color=GREEN, fontsize=9)
+    a2.set_xlabel('true strain  ln(lambda)')
+    a2.set_ylabel('stress (MPa)')
+    a2.set_title('metal (Hollomon, K = 500 MPa, n = 0.2)')
+    a2.legend(frameon=False, fontsize=8, loc='lower right')
+    fig.tight_layout()
+    save('XA53-1-stress-measures')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
