@@ -616,7 +616,7 @@
 - [ ] Accordion effect
 - [ ] Accretion (astrophysics)
 - [ ] Acoustic dispersion
-- [ ] Acoustic Doppler velocimetry
+- [x] Acoustic Doppler velocimetry
 - [ ] Acoustic holography
 - [ ] Acoustic microscopy
 - [ ] Acoustic paramagnetic resonance

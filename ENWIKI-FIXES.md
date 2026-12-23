@@ -1221,3 +1221,9 @@
 - Safety: "the Pane vs. Ford case of 1917" — tagged {{citation needed}} since 2015 and not traceable; consider removing.
 - Terminology: "several glass manufacturers have experimented with nano type coatings … none of these have made it to commercial applications" — outdated: water-repellent coated windshields have been sold on Japanese cars since the early 1990s (see the article Water-repellent glass).
 - Status: proposed, not yet edited.
+
+## 481. Acoustic Doppler velocimetry
+- The reference named "Chanson et al. 2007" is actually García, Cantero, Niño & García (2005), J. Hydraul. Eng. 131(12) — the ref name and the in-text attribution do not match the source.
+- The reference "Lemmin and Lhermitte 1999" lists four authors (Lemmin, Lhermitte, Nikora, Goring) and the same title as Nikora & Goring (1998); it is a discussion/closure, and the author list and title should be corrected. Ref name "Blanckaert and Lhemmin 2006" misspells Lemmin.
+- Grammar: "in laboratory in field applications" (→ "laboratory and field"); "may related to" (→ "may be related to"); "Evidences included by high levels of noise".
+- Status: proposed, not yet edited.
