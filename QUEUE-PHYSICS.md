@@ -657,7 +657,7 @@
 - [x] Aluminium gallium phosphide
 - [x] Ambient noise level
 - [x] Ambient pressure
-- [ ] Amplified spontaneous emission
+- [x] Amplified spontaneous emission
 - [ ] Amplituhedron
 - [ ] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
 - [ ] An Exceptionally Simple Theory of Everything

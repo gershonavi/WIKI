@@ -1536,3 +1536,8 @@
 - Table: "Pressurized passenger aircraft cabin altitude 8000 ft: 0.76 atm"; the ISA pressure at 2438 m is 75.3 kPa = 0.74 atm.
 - Table: "Experimental ambient pressure dive maximum ... 54 atm" corresponds to Comex Hydra 8 (534 m, 1988); the record is Hydra 10 (701 m, 1992, chamber), about 71 bar.
 - Status: proposed, not yet edited.
+
+## 538. Amplified spontaneous emission
+- "If the cavity has no optical feedback, lasing will be inhibited, resulting in a broad emission bandwidth due to the bandwidth of the gain medium." With high single-pass gain the ASE spectrum is narrower than the gain bandwidth (gain narrowing, Delta nu_ASE ~ Delta nu / sqrt(g0 L)); it is broad compared with a laser line, not equal to the full gain bandwidth.
+- The article omits the most important role of ASE today: it is the fundamental noise source of optical amplifiers (P_ASE = n_sp h nu (G-1) B, quantum-limited noise figure 3 dB).
+- Status: proposed, not yet edited.
