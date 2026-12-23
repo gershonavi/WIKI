@@ -562,3 +562,4 @@ import WikiPhysics.PanelMethod
 import WikiPhysics.AetherDrag
 import WikiPhysics.AffleckDine
 import WikiPhysics.AGTCorrespondence
+import WikiPhysics.AirSeparation

@@ -31915,6 +31915,47 @@ def xa43_agt():
     fig.tight_layout()
     save('XA43-1-agt')
 
+@fig('XA44-1-air-separation')
+def xa44_air_separation():
+    import numpy as np
+    from scipy.optimize import brentq
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    R = 8.314
+
+    def ps(T, Tb, dH):
+        return np.exp(dH / R * (1 / Tb - 1 / T))
+    xs = np.linspace(0, 1, 101)
+    Tl, yv = [], []
+    for x in xs:
+        T = brentq(lambda T: x * ps(T, 77.36, 5570) + (1 - x) * ps(T, 90.19, 6820) - 1, 70, 95)
+        Tl.append(T)
+        yv.append(x * ps(T, 77.36, 5570))
+    a1.plot(xs, Tl, color=BLUE, lw=2, label='bubble line (liquid)')
+    a1.plot(yv, Tl, color=RED, lw=2, label='dew line (vapour)')
+    xa = 0.79
+    Ta = np.interp(xa, xs, Tl)
+    ya = np.interp(Ta, Tl[::-1], yv[::-1])
+    a1.plot([xa, ya], [Ta, Ta], color=GREEN, ls='--', lw=1.2)
+    a1.text(0.05, 77.8, 'liquid with 79 %% N2 boils\ninto vapour with %.0f %% N2' % (ya * 100), color=GREEN, fontsize=9)
+    a1.set_xlabel('mole fraction of nitrogen')
+    a1.set_ylabel('temperature (K) at 1 atm')
+    a1.set_title('nitrogen-oxygen boiling diagram (ideal solution)')
+    a1.legend(frameon=False, loc='upper right')
+    gases = ['He', 'Ne', 'N2', 'Ar', 'O2', 'Kr', 'Xe']
+    Tb = [4.22, 27.10, 77.36, 87.30, 90.19, 119.93, 165.05]
+    frac = ['5.2 ppm', '18.2 ppm', '78.08 %', '0.933 %', '20.95 %', '1.14 ppm', '0.087 ppm']
+    cols = [INK, INK, BLUE, ORANGE, RED, INK, INK]
+    a2.bar(range(len(gases)), Tb, color=cols)
+    for i, (t, f) in enumerate(zip(Tb, frac)):
+        a2.text(i, t + 3, f, ha='center', fontsize=8)
+    a2.set_xticks(range(len(gases)))
+    a2.set_xticklabels(gases)
+    a2.set_ylabel('normal boiling point (K)')
+    a2.set_title('boiling points and abundance in dry air')
+    a2.set_ylim(0, 185)
+    fig.tight_layout()
+    save('XA44-1-air-separation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
