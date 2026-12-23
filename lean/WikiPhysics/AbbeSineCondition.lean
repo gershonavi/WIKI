@@ -41,11 +41,11 @@ theorem oil_na : (pm 1.4 0.0006).mem (nOil * 0.9223) := na_within_error_bar nOil
 
 /-- In air the numerical aperture n·sin α is at most 1, so NA 1.40 is impossible dry. -/
 theorem dry_excluded (s : ℝ) (hs : s ≤ 1) : ¬ (pm 1.4 0.0006).mem (1 * s) := by
-  unfold pm Bar.mem; rintro ⟨h, _⟩; norm_num at h; linarith
+  unfold pm Bar.mem; rintro ⟨h, _⟩; linarith
 
 /-- With water (n = 1.333) the bound is 1.333 < 1.3994. -/
 theorem water_excluded (s : ℝ) (hs : s ≤ 1) : ¬ (pm 1.4 0.0006).mem (1.333 * s) := by
-  unfold pm Bar.mem; rintro ⟨h, _⟩; norm_num at h; linarith
+  unfold pm Bar.mem; rintro ⟨h, _⟩; linarith
 
 /-- tan x − sin x = sin x · (1 − cos x)/cos x: the thin-lens law departs from the sine law. -/
 theorem tan_minus_sin (s c : ℝ) (hc : c ≠ 0) : s / c - s = s * (1 - c) / c := by
