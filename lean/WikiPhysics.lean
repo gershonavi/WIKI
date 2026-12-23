@@ -589,3 +589,4 @@ import WikiPhysics.AngularVelocityTensor
 import WikiPhysics.ANNNI
 import WikiPhysics.AnnularFin
 import WikiPhysics.AnodeRay
+import WikiPhysics.AnomalousMagneticMoment

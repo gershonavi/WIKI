@@ -32848,6 +32848,37 @@ def xa70_anode_rays():
     a2.set_xlim(19.5, 22.5); a2.set_ylim(0, 1.05)
     save('XA70-1-anode-rays')
 
+@fig('XA71-1-anomalous-moment')
+def xa71_anomalous_moment():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    rows = [('BNL E821 (2006)', 2089, 63, INK), ('Fermilab final (2025)', 2070.5, 14.8, BLUE),
+            ('world average (2025)', 2071.5, 14.5, BLUE), ('SM, White Paper 2020 (e+e- data)', 1810, 43, RED),
+            ('SM, White Paper 2025 (lattice)', 2033, 62, GREEN)]
+    for i, (lab, v, e, c) in enumerate(rows):
+        a1.errorbar([v], [i], xerr=[e], fmt='o', color=c, capsize=4)
+        a1.text(1700, i + 0.22, lab, fontsize=8, color=c)
+    a1.axvspan(2071.5 - 14.5, 2071.5 + 14.5, color=BLUE, alpha=0.12)
+    a1.set_yticks([]); a1.set_ylim(-0.6, len(rows) - 0.2)
+    a1.set_xlim(1690, 2200)
+    a1.set_xlabel('a_mu x 10^11 - 116590000')
+    a1.set_title('muon anomalous magnetic moment')
+    a = 1 / 137.035999177
+    x = a / np.pi
+    c = [0.5, -0.328478965579, 1.181241456, -1.9122, 6.7]
+    ae = 0.00115965218059
+    s = 0; res = []
+    for i, ci in enumerate(c):
+        s += ci * x ** (i + 1)
+        res.append(abs(s - ae))
+    a2.semilogy(range(1, 6), res, 'o-', color=BLUE, label='|QED series to n loops - a_e measured|')
+    a2.axhline(1.3e-13, color=GREEN, ls='--', label='experimental uncertainty 1.3e-13')
+    a2.set_xlabel('number of loops n'); a2.set_ylabel('difference')
+    a2.set_title('electron: convergence of the QED series')
+    a2.set_xticks(range(1, 6))
+    a2.text(3.2, 3e-10, 'remaining ~5e-12: muon and tau loops,\nhadronic and weak terms', fontsize=8)
+    a2.legend(fontsize=8)
+    save('XA71-1-anomalous-moment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
