@@ -9,7 +9,7 @@ import WikiPhysics.Basic
   would be outside. With the 2σ bar: a_g = 1 g (general relativity, equivalence principle) is
   inside; a_g = −1 g (antigravity) and a_g = 0 are excluded.
 * Experimental axiom 2: MICROSCOPE final result (2022), Eötvös parameter for Ti/Pt,
-  η = (−1.5 ± 2.7) × 10⁻¹⁵ (statistical 2.3 and systematic 1.5 combined in quadrature, rounded).
+  η = (−1.5 ± 2.8) × 10⁻¹⁵ (statistical 2.3 and systematic 1.5 combined in quadrature, 2.75, rounded up).
   η = 0 (universality of free fall for ordinary matter) is inside.
 * Theory (arithmetic): Morrison's cycle gains 2mgh per loop if antimatter fell up;
   Good's kaon argument: the gravitational potential energy of a kaon at the Earth's surface,
@@ -38,7 +38,7 @@ theorem no_gravity_excluded : ¬ alphaG2sigma.mem 0 := by
   have h' : (0.75 - 0.42 : ℝ) ≤ 0 := h
   norm_num at h'
 
-def microscope : Bar := ⟨-1.5e-15 - 2.7e-15, -1.5e-15 + 2.7e-15⟩
+def microscope : Bar := ⟨-1.5e-15 - 2.8e-15, -1.5e-15 + 2.8e-15⟩
 
 axiom etaTiPt : ℝ
 axiom etaTiPt_measured : microscope.mem etaTiPt
@@ -48,7 +48,8 @@ theorem wep_within_error_bar : microscope.mem 0 := by
 
 /-- Morrison's cycle: photons of total energy 2mc² falling a height h gain 2mc² · gh/c² = 2mgh. -/
 theorem morrison_gain (m c g h : ℝ) (hc : c ≠ 0) : 2 * m * c^2 * (g * h / c^2) = 2 * m * g * h := by
-  field_simp
+  rw [show 2 * m * c^2 * (g * h / c^2) = 2 * m * g * h * (c^2 / c^2) by ring,
+    div_self (pow_ne_zero 2 hc), mul_one]
 
 /-- Earth-surface potential GM/(Rc²) ∈ [6.95, 6.97] × 10⁻¹⁰. -/
 theorem earth_potential :
