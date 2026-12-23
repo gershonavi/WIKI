@@ -1466,3 +1466,8 @@
 ## 524. AGT correspondence
 - The lead says the relationship is with "a certain four-dimensional SU(2) gauge theory"; the correspondence is with the instanton partition function (in the Omega background) of N=2 supersymmetric SU(2) gauge theories of class S, and the identification of parameters (b = eps1/sqrt(eps1 eps2), alpha = Q/2 + a, q = exp(2 pi i tau)) is not stated. Without it the statement has no content.
 - Status: proposed, not yet edited.
+
+## 525. Air separation
+- Steel section: "Modern basic oxygen steelmaking uses almost two tons of oxygen per ton of steel." BOF steelmaking uses about 50-60 Nm3 of O2 per tonne of steel, i.e. roughly 70-90 kg (0.07-0.09 t), not ~2 t.
+- Cryogenic step 5: "The refrigeration required for producing liquid products is obtained using the Joule-Thomson effect in an expander": a turboexpander cools by (nearly isentropic) expansion with work extraction, not by the Joule-Thomson (isenthalpic throttling) effect.
+- Status: proposed, not yet edited.

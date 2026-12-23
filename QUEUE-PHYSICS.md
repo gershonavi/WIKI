@@ -644,7 +644,7 @@
 - [x] Aether drag hypothesis
 - [x] Affleck–Dine mechanism
 - [x] AGT correspondence
-- [ ] Air separation
+- [x] Air separation
 - [ ] Aircraft flight mechanics
 - [ ] Aircraft gross weight
 - [ ] Airflow
