@@ -672,7 +672,7 @@
 - [x] Annular fin
 - [x] Anode ray
 - [x] Anomalous magnetic dipole moment
-- [ ] Anti-de Sitter space
+- [x] Anti-de Sitter space
 - [ ] Anti-gravity
 - [ ] Anti-symmetric operator
 - [ ] Antibubble

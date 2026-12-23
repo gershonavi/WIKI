@@ -1619,3 +1619,9 @@
 - Tau section: "best measured bound for a_tau = 0.0009 (+0.0032 -0.0031)" - this interval contains both the SM value and the Dirac value a = 0, so it does not yet test the anomaly; worth stating.
 - The article never explains how a is measured (Penning-trap frequency ratio nu_a/nu_c for the electron; omega_a = a eB/m at the magic gamma = sqrt(1 + 1/a) = 29.3 for the muon).
 - Status: proposed, not yet edited.
+
+## 553. Anti-de Sitter space
+- Hyperboloid model + time coordinate: "the constraint posed by the quasi-sphere requires that t1^2 + t2^2 >= 1" - from sum x_i^2 - t1^2 - t2^2 = -alpha^2 it follows t1^2 + t2^2 = alpha^2 + sum x_i^2 >= alpha^2 (not 1, unless alpha = 1).
+- Non-technical explanation: "The attractive force of gravity created by matter is due to a negative curvature of spacetime" - matter satisfying the energy conditions makes timelike geodesics converge (positive Ricci curvature R_mu nu u^mu u^nu >= 0 in the usual sign convention); the statement conflates the rubber-sheet picture with spacetime curvature.
+- FRW open slicing: the hat x_i with 3 <= i <= n+1 number n-1 components and parameterize S^(n-2), not S^(n-1) as written.
+- Status: proposed, not yet edited.
