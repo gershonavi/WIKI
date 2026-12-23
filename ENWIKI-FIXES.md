@@ -1241,3 +1241,9 @@
 - "The vacuum energy density is proportional to N, but can be ignored due to non-compliance with general relativity assumptions" ({{clarify}} since 2020) — the reason is simply that a constant in the action does not affect normalised correlation functions in a theory without gravity.
 - "this expansion allows to construct" (grammar: "allows one to construct").
 - Status: proposed, not yet edited.
+
+## 484. 1964 PRL symmetry breaking papers
+- Lead: the 2012 particle is described as "consistent with the Higgs boson" and "widely believed to be the Higgs boson"; and "The results of searching for the Higgs boson are expected to provide evidence…" — text frozen in 2012; since then spin-parity and couplings have been measured and the identification is standard.
+- Typos: "Martinus J, G, Veltman" (→ "Martinus J. G. Veltman"); "Standford Linear Collider" (→ Stanford).
+- "The significance of requiring manifest covariance": "the Coulomb potential … states that two charged particles attract or repel each other by a force which varies according to the inverse square" — the potential varies as 1/r; the force as 1/r².
+- Status: proposed, not yet edited.
