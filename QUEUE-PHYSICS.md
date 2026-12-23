@@ -618,7 +618,7 @@
 - [x] Acoustic dispersion
 - [x] Acoustic Doppler velocimetry
 - [x] Acoustic holography
-- [ ] Acoustic microscopy
+- [x] Acoustic microscopy
 - [ ] Acoustic paramagnetic resonance
 - [ ] Acoustic theory
 - [ ] Acoustic wave

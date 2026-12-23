@@ -1347,3 +1347,7 @@
 - "Forms": the distinction between FAH and NAH is attributed only to "the distance of the sound source to the hologram"; the physical reason — NAH records evanescent waves (k_x² + k_y² > k²), which decay as e^{−κz} and carry sub-wavelength detail, while FAH is limited to about λ/2 — is not stated. Suggested addition.
 - "Method": back-propagation of evanescent components amplifies noise by e^{κd}; regularisation (k-space filtering, Tikhonov) is an essential step and is not mentioned.
 - Status: proposed, not yet edited.
+
+## 503. Acoustic microscopy
+- "Scanning process": "R = (z₂ − z₁)/(z₂ + z₁) where R is the fraction of reflection" — this is the pressure-amplitude reflection coefficient; the reflected energy fraction is R². E.g. water/silicon: R = 0.86 but only 74 % of the energy is reflected. Also worth noting that R is negative (phase inversion) at solid/air interfaces, which is how delaminations are distinguished.
+- Status: proposed, not yet edited.
