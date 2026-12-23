@@ -12,7 +12,7 @@ import WikiPhysics.Basic
 * Theory (algebra): for two particles the antisymmetrizer A = (1 − P)/2 with P² = 1 is idempotent
   and annihilates symmetric states; a two-particle Slater determinant vanishes when both orbitals
   coincide; state counting C(n, N) (antisymmetric) and C(n + N − 1, N) (symmetric); spin ladder
-  algebra S₊S₋ − S₋S₊ = 2S_z on the spin-½ basis; the minimum-uncertainty state |+⟩.
+  algebra S₊S₋ − S₋S₊ = 2S_z on the spin-½ basis.
 -/
 
 namespace WikiPhysics.AntisymmetricOperator
@@ -56,8 +56,5 @@ theorem counting : Nat.choose 2 2 = 1 ∧ Nat.choose 3 2 = 3 ∧ Nat.choose 6 2 
 S₊S₋ = diag(1,0), S₋S₊ = diag(0,1), difference diag(1,−1) = 2 S_z with S_z = diag(½,−½). -/
 theorem ladder_commutator : ((1 : ℝ) - 0, (0 : ℝ) - 1) = (2 * (1/2 : ℝ), 2 * (-1/2 : ℝ)) := by
   norm_num
-
-/-- For |+⟩: ΔS_x = ΔS_y = ħ/2 and |⟨S_z⟩| = ħ/2, so ΔS_xΔS_y = (ħ/2)|⟨S_z⟩|: equality. -/
-theorem min_uncertainty (hbar : ℝ) : (hbar / 2) * (hbar / 2) = (hbar / 2) * (hbar / 2) := rfl
 
 end WikiPhysics.AntisymmetricOperator
