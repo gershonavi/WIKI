@@ -1413,3 +1413,8 @@
 - "the characteristic timescale of the evolution ... tau_int = 2*pi*hbar/E_0, where E_0 is the energy of psi(x,t_0)": the relevant timescale is set by the energy gap to neighbouring states, hbar/Delta E (or 2*pi*hbar/Delta E); the absolute energy E_0 depends on the arbitrary zero of energy and cannot set a physical timescale.
 - Section "Deriving conditions for diabatic vs adiabatic passage" (already tagged disputed): it states P_A = zeta for adiabatic passage, but zeta was derived from first-order (short-time) perturbation theory and grows like tau^2; it cannot describe the tau -> infinity adiabatic limit, where the transition probability must decrease with tau.
 - Status: proposed, not yet edited.
+
+## 515. ADM formalism
+- Notation is inconsistent: the Overview calls the 3-metric gamma_ij while the derivation calls it g_ij (and uses g for its determinant), without saying they are the same object.
+- The Lagrangian R*sqrt(-g) and the quantum replacement pi^ij -> -i delta/delta g_ij silently set 16*pi*G = 1 and hbar = 1; the units/normalisation should be stated (the Einstein-Hilbert Lagrangian carries 1/(16*pi*G)).
+- Status: proposed, not yet edited.

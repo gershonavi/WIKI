@@ -630,7 +630,7 @@
 - [x] Active laser medium
 - [x] Adaptive feedback cancellation
 - [x] Adiabatic theorem
-- [ ] ADM formalism
+- [x] ADM formalism
 - [ ] AdS black hole
 - [ ] AdS/QCD correspondence
 - [ ] Advection
