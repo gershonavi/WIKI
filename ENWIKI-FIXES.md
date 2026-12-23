@@ -1277,3 +1277,9 @@
 - Caption of "Sine condition derivation.svg": says sin(α_o)/sin(α_i) "equals the magnification M"; per the article's own formula the ratio is (n_i/n_o)|M|, so the caption holds only for equal refractive indices — suggest adding that qualifier.
 - The Fourier-optics section introduces k^i = k/M without saying that the change of variables dk_x = M dk^i_x is what produces the M² prefactor; a one-line note would help.
 - Status: proposed, not yet edited.
+
+## 490. Abraham–Lorentz force
+- "Signals from the future": the general solution is written "… dt' + C"; solving τ₀ẇ − w = −F/m with an integrating factor gives "+ C·exp(t/τ₀)". With a bare constant C the next sentences (runaway growth, choosing C to cancel the limit) do not follow.
+- "Abraham–Lorentz–Dirac force / Definition": "Liénard's relativistic generalization of Larmor's formula in the co-moving frame, P = μ₀q²a²γ⁶/(6πc)" — in the co-moving frame γ = 1; the γ⁶ form is Liénard's result in the lab frame for acceleration parallel to the velocity (general case γ⁶[a² − |v×a|²/c²]).
+- "Definition and description": Dirac's covariant force is first given with "+ p_μ(…)/m²c²" and no signature, and later "in signature (− + + +)" with "−". Both are right for their signatures, (+ − − −) and (− + + +) respectively; the first occurrence should state its signature.
+- Status: proposed, not yet edited.

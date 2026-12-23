@@ -604,7 +604,7 @@
 - [x] 6D (2,0) superconformal field theory
 - [x] A Dynamical Theory of the Electromagnetic Field
 - [x] Abbe sine condition
-- [ ] Abraham–Lorentz force
+- [x] Abraham–Lorentz force
 - [ ] Abrikosov vortex
 - [ ] Absolute rotation
 - [ ] Absorption (acoustics)
