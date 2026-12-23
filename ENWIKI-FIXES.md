@@ -1557,3 +1557,9 @@
 - Lead/History: Distler and Garibaldi, "There is no 'Theory of Everything' inside E8", is dated "July 2009"; the paper appeared in Communications in Mathematical Physics 298 (2010) 419-436 (arXiv July 2009). The year of publication should be 2010.
 - Overview: "Since there is a different elementary particle for each dimension of the Lie group" - this holds for the adjoint (gauge bosons) only; fermions sit in other representations (e.g. 5-bar + 10 of SU(5)), so the sentence as written is wrong for GUTs.
 - Status: proposed, not yet edited.
+
+## 542. Anderson impurity model
+- SU(4) variant: the interaction term is written as a sum over all (i,sigma,i',sigma') of (U/2) n_{i sigma} n_{i' sigma'}, which includes the diagonal terms (U/2) n^2 = (U/2) n, a one-body shift rather than an interaction. The sum must exclude (i,sigma) = (i',sigma').
+- Typo "The The on-site Coulomb repulsion".
+- The article never mentions Anderson's 1961 mean-field criterion U > pi*Delta (U rho_d(E_F) > 1) for local-moment formation, the main original result of the model.
+- Status: proposed, not yet edited.

@@ -661,7 +661,7 @@
 - [x] Amplituhedron
 - [x] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism
 - [x] An Exceptionally Simple Theory of Everything
-- [ ] Anderson impurity model
+- [x] Anderson impurity model
 - [ ] Anderson localization
 - [ ] Anderson's rule
 - [ ] Angle-resolved photoemission spectroscopy
