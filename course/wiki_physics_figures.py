@@ -32903,6 +32903,32 @@ def xa72_ads():
     a2.set_title('AdS (global, conformally rescaled)\ngreen: massive geodesics, dashed: light rays', fontsize=10)
     save('XA72-1-ads')
 
+@fig('XA73-1-antigravity')
+def xa73_antigravity():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    s = np.hypot(0.13, 0.16)
+    a1.errorbar([0.75], [1], xerr=[2 * s], fmt='none', ecolor=GREEN, elinewidth=1, capsize=6)
+    a1.errorbar([0.75], [1], xerr=[s], fmt='o', color=GREEN, elinewidth=3, capsize=4)
+    a1.text(0.75, 1.12, 'ALPHA-g 2023: a_g = 0.75 g (1 and 2 sigma)', ha='center', fontsize=8, color=GREEN)
+    a1.axvline(1, color=BLUE, lw=1.5)
+    a1.text(1.02, 0.55, 'general relativity\n(equivalence principle)', color=BLUE, fontsize=8)
+    a1.axvline(-1, color=RED, lw=1.5, ls='--')
+    a1.text(-0.98, 0.55, 'antigravity', color=RED, fontsize=8)
+    a1.axvline(0, color=INK, lw=0.8, ls=':')
+    a1.set_xlim(-1.4, 2.3); a1.set_ylim(0.3, 1.4); a1.set_yticks([])
+    a1.set_xlabel('gravitational acceleration of antihydrogen / g')
+    a1.set_title('does antimatter fall down?')
+    yrs = [1922, 1964, 1972, 2008, 2022]
+    eta = [3e-9, 1e-11, 1e-12, 2e-13, 3e-15]
+    lab = ['Eotvos', 'Roll, Krotkov, Dicke', 'Braginsky, Panov', 'Eot-Wash', 'MICROSCOPE']
+    a2.semilogy(yrs, eta, 'o-', color=BLUE)
+    for y_, e_, l_ in zip(yrs, eta, lab):
+        a2.text(y_ + 2, e_ * 1.6, l_, fontsize=8)
+    a2.set_xlim(1910, 2045)
+    a2.set_xlabel('year'); a2.set_ylabel('bound on |eta| (approximate)')
+    a2.set_title('weak equivalence principle for ordinary matter')
+    save('XA73-1-antigravity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
