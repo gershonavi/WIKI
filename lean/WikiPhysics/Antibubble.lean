@@ -5,7 +5,7 @@ import WikiPhysics.Basic
 
 * Experimental axiom: refractive index of water at 589 nm and 20 °C, n = 1.3330 ± 0.0001.
 * Propagated: the critical angle for total internal reflection from water onto the air film,
-  sin θ_c = 1/n, lies in [0.75012, 0.75024] (θ_c ≈ 48.6°). Propagation only: nothing about
+  sin θ_c = 1/n, lies in [0.75012, 0.75025] (θ_c ≈ 48.6°). Propagation only: nothing about
   antibubbles is tested here.
 * Theory (algebra): the air fraction of a shell of thickness t around a drop of radius R,
   (R³ − (R − t)³)/R³ = 3t/R − 3t²/R² + t³/R³ (≈ 3t/R); the worked numbers 0.3 % for
@@ -20,7 +20,7 @@ axiom nWater : ℝ
 axiom nWater_measured : waterIndex.mem nWater
 
 theorem critical_sine (n : ℝ) (hn : waterIndex.mem n) :
-    (0.75012 : ℝ) ≤ 1 / n ∧ 1 / n ≤ (0.75024 : ℝ) := by
+    (0.75012 : ℝ) ≤ 1 / n ∧ 1 / n ≤ (0.75025 : ℝ) := by
   obtain ⟨h1, h2⟩ := hn
   have h1' : (1.3330 - 0.0001 : ℝ) ≤ n := h1
   have h2' : n ≤ (1.3330 + 0.0001 : ℝ) := h2
