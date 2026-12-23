@@ -6,7 +6,7 @@ import WikiPhysics.Basic
 * Experimental axiom: thermal conductivity of pure aluminium at 300 K, k = 237 ± 5 W/(m·K)
   (handbook value; the ±5 bar is ours, covering the spread of tabulated values).
 * Propagated bar: for a fin of half-thickness t = 0.5 mm in air with h = 50 W/(m²·K), the fin
-  parameter β² = h/(k t) lies in [413, 432] m⁻² (β ≈ 20.3–20.8 … 22.4 m⁻¹ for k = 200). This is a
+  parameter β² = h/(k t) lies in [413, 432] m⁻² (β ≈ 20.3 to 20.8 m⁻¹). This is a
   propagation only: nothing about fins is tested.
 * Theory (algebra): the substitution z = βr turns r(rθ′)′ − β²r²θ = 0 into
   z²f″ + zf′ − z²f = 0 (modified Bessel equation of order 0); the energy balance of the
