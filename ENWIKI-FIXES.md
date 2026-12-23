@@ -1265,3 +1265,9 @@
 - No factual error found. The article is a stub: it never states the ADE classification, the 16/32 supercharge count, the tensor multiplet content, the anomaly coefficient c = 4·d·h + r (c = 4N³ − 3N − 1 for A_{N−1}), the AdS₇×S⁴ dual or the reduction to 5D/4D maximal SYM; suggested expansion with sources (Witten 1995; Strominger 1995; Maldacena 1997; Beem–Lemos–Rastelli–van Rees 2015).
 - "Developed by Mikhail Khovanov around 2000": Khovanov's paper appeared on arXiv in 1999 (published 2000); "around 2000" is acceptable.
 - Status: proposed, not yet edited.
+
+## 488. A Dynamical Theory of the Electromagnetic Field
+- "Modern equation methods": the vacuum constants are typeset as μ_o and ε_o (letter o); the standard notation is μ₀ and ε₀ (zero).
+- "34 years before Lorentz derived his force law": the v×B force on a moving charge was already given by Heaviside in 1889; "Lorentz force" (1895) is the usual name, but the sentence implies nobody had it between 1861 and 1895.
+- The article says Maxwell's speed was "in close agreement" with experiment but never gives the numbers he printed in §96 (Weber–Kohlrausch 310,740,000 m/s; Fizeau 314,858,000; Foucault 298,000,000; aberration 308,000,000) — suggested addition.
+- Status: proposed, not yet edited.
