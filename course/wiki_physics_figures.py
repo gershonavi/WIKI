@@ -30729,6 +30729,33 @@ def xa08_abbe_sine():
     f.tight_layout()
     save('XA08-1-abbe-sine')
 
+@fig('XA09-1-abraham-lorentz')
+def xa09_abraham_lorentz():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    t = np.linspace(-4, 6, 1000)
+    F = ((t >= 0) & (t <= 3)).astype(float)
+    acc = np.where(t < 0, np.exp(t) * (1 - np.exp(-3)), np.where(t <= 3, 1 - np.exp(t - 3), 0.0))
+    a1.plot(t, F, color=INK, lw=1, label='external force F/m (pulse from 0 to 3 τ₀)')
+    a1.plot(t, acc, color=BLUE, label='acceleration, non-runaway solution')
+    tp = t[t >= 0]
+    causal = np.where(tp <= 3, 1 - np.exp(tp), (1 - np.exp(3)) * np.exp(tp - 3))
+    a1.plot(tp, causal, color=RED, ls='--', label='if a(0) = 0 is imposed instead: runaway')
+    a1.axvline(0, color=INK, lw=0.5, ls=':')
+    a1.set_xlabel('time (units of τ₀ = 6.27·10⁻²⁴ s for an electron)'); a1.set_ylabel('acceleration (units of F/m)')
+    a1.set_ylim(-2.0, 1.8); a1.legend(fontsize=7, loc='upper left')
+    a1.text(-3.9, -0.6, 'pre-acceleration:\nmotion starts before t = 0', fontsize=8, color=BLUE)
+    a1.set_title('Abraham–Lorentz equation: pre-acceleration and runaway', fontsize=9.5)
+    rate = (1.602176634e-19 / 9.1093837015e-31) ** 2 * 6.266425e-24
+    ts = np.linspace(0, 15, 300)
+    a2.plot(ts, np.exp(-2 * rate * ts), color=BLUE, label='kinetic energy, B = 1 T')
+    a2.plot(ts, np.exp(-2 * rate * 4 * ts), color=GREEN, label='kinetic energy, B = 2 T')
+    a2.axhline(np.exp(-1), color=INK, lw=0.6, ls=':')
+    a2.text(2.7, 0.4, 'energy e-folding time 1/(2ω²τ₀) = 2.58 s at 1 T', fontsize=8)
+    a2.set_xlabel('time (s)'); a2.set_ylabel('E(t) / E(0)')
+    a2.legend(fontsize=7.5); a2.set_title('cyclotron radiation cooling of a slow electron', fontsize=9.5)
+    f.tight_layout()
+    save('XA09-1-abraham-lorentz')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

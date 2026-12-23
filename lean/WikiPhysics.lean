@@ -527,3 +527,4 @@ import WikiPhysics.SIRevision2019
 import WikiPhysics.SixDTwoZeroSCFT
 import WikiPhysics.MaxwellDynamicalTheory1865
 import WikiPhysics.AbbeSineCondition
+import WikiPhysics.AbrahamLorentzForce
