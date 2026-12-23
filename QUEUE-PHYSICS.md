@@ -593,4 +593,47 @@
 ## חשיבות בינונית, נמוכה ולא מדורגת
 
 יתווספו לרשימה כשמגיעים אליהן (4,229 + 14,585 + 1,706 ערכים).
+
+### בינונית — מושגים, קבוצה 1 (23.12.2026)
+מתוך 4,280 ערכי Mid בלי קישור לעברית, 2,410 נראים כמושגים (בלי אישים, מוסדות ורשימות, לפי התיאור הקצר); לפי סדר האלף-בית.
+- [ ] (2+1)-dimensional topological gravity
+- [ ] 1/N expansion
+- [ ] 1964 PRL symmetry breaking papers
+- [ ] 1982 Bukit Merah radioactive pollution
+- [ ] 2019 revision of the SI
+- [ ] 6D (2,0) superconformal field theory
+- [ ] A Dynamical Theory of the Electromagnetic Field
+- [ ] Abbe sine condition
+- [ ] Abraham–Lorentz force
+- [ ] Abrikosov vortex
+- [ ] Absolute rotation
+- [ ] Absorption (acoustics)
+- [ ] Absorption cross section
+- [ ] Absorption refrigerator
+- [ ] Absorption spectroscopy
+- [ ] Accelerating expansion of the universe
+- [ ] Acceptor (semiconductors)
+- [ ] Accordion effect
+- [ ] Accretion (astrophysics)
+- [ ] Acoustic dispersion
+- [ ] Acoustic Doppler velocimetry
+- [ ] Acoustic holography
+- [ ] Acoustic microscopy
+- [ ] Acoustic paramagnetic resonance
+- [ ] Acoustic theory
+- [ ] Acoustic wave
+- [ ] Acoustic wave equation
+- [ ] Acoustic waveguide
+- [ ] Acousto-optics
+- [ ] Action at a distance
+- [ ] Activation product
+- [ ] Active laser medium
+- [ ] Adaptive feedback cancellation
+- [ ] Adiabatic theorem
+- [ ] ADM formalism
+- [ ] AdS black hole
+- [ ] AdS/QCD correspondence
+- [ ] Advection
+- [ ] Adverse pressure gradient
+- [ ] Aerodynamic force
 - [x] Feynman checkerboard
