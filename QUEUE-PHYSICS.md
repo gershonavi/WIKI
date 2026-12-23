@@ -656,7 +656,7 @@
 - [x] Alternative stress measures
 - [x] Aluminium gallium phosphide
 - [x] Ambient noise level
-- [ ] Ambient pressure
+- [x] Ambient pressure
 - [ ] Amplified spontaneous emission
 - [ ] Amplituhedron
 - [ ] An Essay on the Application of Mathematical Analysis to the Theories of Electricity and Magnetism

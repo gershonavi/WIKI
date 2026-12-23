@@ -1530,3 +1530,9 @@
 - Lead: "In atmospheric sounding and noise pollution": atmospheric sounding (measuring vertical profiles of the atmosphere, e.g. radiosondes) is unrelated; the context is acoustics / environmental noise.
 - "This is because 20 uPa is the faintest sound the human ear can detect": only approximately, near 1-4 kHz for young healthy listeners; the hearing threshold depends strongly on frequency (tens of dB higher at low frequencies).
 - Status: proposed, not yet edited.
+
+## 537. Ambient pressure
+- "Near sea level, a change in ambient pressure of 1 millibar is taken to represent a change in height of 9 m (30 ft)." With rho = 1.225 kg/m3, 1 hPa corresponds to 100/(rho g) = 8.3 m (about 27 ft); the usual rule of thumb is 8 m / 27-30 ft per hPa.
+- Table: "Pressurized passenger aircraft cabin altitude 8000 ft: 0.76 atm"; the ISA pressure at 2438 m is 75.3 kPa = 0.74 atm.
+- Table: "Experimental ambient pressure dive maximum ... 54 atm" corresponds to Comex Hydra 8 (534 m, 1988); the record is Hydra 10 (701 m, 1992, chamber), about 71 bar.
+- Status: proposed, not yet edited.
