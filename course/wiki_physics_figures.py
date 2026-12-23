@@ -31075,6 +31075,37 @@ def xa19_accretion():
     f.tight_layout()
     save('XA19-1-accretion')
 
+@fig('XA20-1-acoustic-dispersion')
+def xa20_acoustic_dispersion():
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    t = np.linspace(0, 12e-6, 2000)
+    def pulse(t0):
+        return np.exp(-((t - t0) / 0.6e-6) ** 2) * np.cos(2 * np.pi * 2e6 * (t - t0))
+    t_w = 6.0e-6; dt = 1.373e-6
+    a1.plot(t * 1e6, pulse(t_w), color=BLUE, label='water path only')
+    a1.plot(t * 1e6, pulse(t_w - dt) + 2.4, color=RED, label='5 mm plate in the path')
+    a1.annotate('', xy=((t_w - dt) * 1e6, 1.6), xytext=(t_w * 1e6, 1.6), arrowprops=dict(arrowstyle='<->'))
+    a1.text(7.0, 1.5, 'Δt = 1.373 µs', fontsize=8)
+    a1.set_ylim(-1.3, 3.8)
+    a1.set_yticks([]); a1.set_xlabel('time (µs)'); a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_title('substitution: 1/c_s = 1/c_w − Δt/d', fontsize=9.5)
+    fr = np.linspace(0.5, 15, 300)
+    a0 = 5.7564e-6
+    for alpha, col, lab in [(a0, BLUE, '0.5 dB/(cm·MHz), soft tissue'), (a0 * 4, RED, '2 dB/(cm·MHz)')]:
+        s = 1 / 1540 - alpha / np.pi ** 2 * np.log(fr / 1.0)
+        a2.plot(fr, 1 / s - 1540, color=col, label=lab)
+    a2.set_xscale('log'); a2.set_xlabel('frequency (MHz)'); a2.set_ylabel('c(f) − c(1 MHz)  (m/s)')
+    a2.legend(fontsize=7.5); a2.set_title('Kramers–Kronig: attenuation ∝ f gives c ∝ ln f', fontsize=9.5)
+    k = np.linspace(1, 200, 300)
+    D = 1.0
+    w = D * k ** 2
+    a3.plot(k, w / k, color=BLUE, label='phase velocity ω/k')
+    a3.plot(k, 2 * D * k, color=RED, ls='--', label='group velocity dω/dk = 2 × phase')
+    a3.set_xlabel('wavenumber k (arb.)'); a3.set_ylabel('velocity (arb.)')
+    a3.legend(fontsize=7.5); a3.set_title('bending waves in a plate: ω ∝ k²', fontsize=9.5)
+    f.tight_layout()
+    save('XA20-1-acoustic-dispersion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
