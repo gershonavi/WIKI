@@ -619,7 +619,7 @@
 - [x] Acoustic Doppler velocimetry
 - [x] Acoustic holography
 - [x] Acoustic microscopy
-- [ ] Acoustic paramagnetic resonance
+- [x] Acoustic paramagnetic resonance
 - [ ] Acoustic theory
 - [ ] Acoustic wave
 - [ ] Acoustic wave equation

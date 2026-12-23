@@ -1351,3 +1351,8 @@
 ## 503. Acoustic microscopy
 - "Scanning process": "R = (z₂ − z₁)/(z₂ + z₁) where R is the fraction of reflection" — this is the pressure-amplitude reflection coefficient; the reflected energy fraction is R². E.g. water/silicon: R = 0.86 but only 74 % of the energy is reflected. Also worth noting that R is negative (phase inversion) at solid/air interfaces, which is how delaminations are distinguished.
 - Status: proposed, not yet edited.
+
+## 504. Acoustic paramagnetic resonance
+- "Experimental setup": "For an electron with spin 1/2 and … g = 2, the required field is 33–33000 Gauss for frequencies 100 MHz – 100 GHz" — B = hf/(gμ_B) gives 35.7 G at 100 MHz and 35 700 G at 100 GHz (35.68 G with g = 2.00232).
+- "Mechanism": "whereas in EPR this process is of second order, and thus involves two phonons, the relaxation takes only one phonon in APR" — spin–lattice relaxation proceeds by the same (direct, Raman, Orbach) processes in both; the difference is that in APR the absorbed quantum is itself a phonon (direct one-phonon coupling via the strain-modulated crystal field). Suggest rewording with a source.
+- Status: proposed, not yet edited.
