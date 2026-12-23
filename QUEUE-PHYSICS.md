@@ -668,7 +668,7 @@
 - [x] Angular momentum coupling
 - [x] Angular momentum of light
 - [x] Angular velocity tensor
-- [ ] ANNNI model
+- [x] ANNNI model
 - [ ] Annular fin
 - [ ] Anode ray
 - [ ] Anomalous magnetic dipole moment
