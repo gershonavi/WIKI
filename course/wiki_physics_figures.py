@@ -32092,6 +32092,44 @@ def xa48_alfven_wave():
     fig.tight_layout()
     save('XA48-1-alfven-wave')
 
+@fig('XA49-1-aqft')
+def xa49_aqft():
+    import numpy as np
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+
+    def diamond(cx, ct, r, col, lab):
+        xs = [cx - r, cx, cx + r, cx, cx - r]
+        ts = [ct, ct + r, ct, ct - r, ct]
+        a1.fill(xs, ts, color=col, alpha=0.35)
+        a1.plot(xs, ts, color=col, lw=1.5)
+        a1.text(cx, ct, lab, ha='center', va='center', fontsize=10)
+    diamond(-1.5, 0, 0.8, BLUE, 'O1\nA(O1)')
+    diamond(1.5, 0.3, 0.8, ORANGE, 'O2\nA(O2)')
+    diamond(-1.0, 2.4, 0.5, GREEN, 'O3')
+    x = np.linspace(-3, 3, 10)
+    a1.plot(x, np.abs(x) * 0 + x, color=INK, ls=':', lw=0.8)
+    a1.plot(x, -x, color=INK, ls=':', lw=0.8)
+    a1.text(-2.9, -2.6, 'light cone of the origin', fontsize=8)
+    a1.text(-0.9, -1.4, 'O1 and O2 spacelike:\n[A(O1), A(O2)] = 0', fontsize=8, color=RED)
+    a1.text(-0.35, 2.35, 'O3 in the causal future of O1:\nno commutativity required', fontsize=8, color=GREEN)
+    a1.set_xlim(-3, 3)
+    a1.set_ylim(-3, 3)
+    a1.set_aspect('equal')
+    a1.set_xlabel('x')
+    a1.set_ylabel('c t')
+    a1.set_title('local algebras on double cones')
+    labels = ['local realism\n(classical)', 'Hensen et al. 2015\n(measured)', 'quantum maximum\n(Tsirelson)']
+    a2.bar([0, 2], [2, 2 * np.sqrt(2)], color=[RED, BLUE], width=0.6)
+    a2.errorbar([1], [2.42], yerr=[0.20], fmt='o', color=INK, capsize=5)
+    a2.axhline(2, color=RED, ls=':', lw=1)
+    a2.set_xticks([0, 1, 2])
+    a2.set_xticklabels(labels, fontsize=8)
+    a2.set_ylabel('CHSH value  S')
+    a2.set_ylim(0, 3.2)
+    a2.set_title('Bell-CHSH: the vacuum of AQFT can reach 2 sqrt(2)')
+    fig.tight_layout()
+    save('XA49-1-aqft')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
