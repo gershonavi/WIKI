@@ -51,9 +51,9 @@ theorem ocean_default_excluded : ¬ (pm 1482.36 0.015).mem (1500 : ℝ) := by
 theorem round_1480_excluded : ¬ (pm 1482.36 0.015).mem (1480 : ℝ) := by
   unfold pm Bar.mem; rintro ⟨h, _⟩; norm_num at h
 
-/-- Sampling volume: cylinder 6 mm across and 9 mm high, π·3²·9 mm³, between 254 and 255 mm³. -/
-theorem sampling_volume (p : ℝ) (hp : 3.14 < p ∧ p < 3.15) :
-    254 < p * 3 ^ 2 * 9 ∧ p * 3 ^ 2 * 9 < 255 := by
+/-- Sampling volume: cylinder 6 mm across and 9 mm high, π·3²·9 mm³, between 254.4 and 254.6 mm³. -/
+theorem sampling_volume (p : ℝ) (hp : 3.141 < p ∧ p < 3.142) :
+    254.4 < p * 3 ^ 2 * 9 ∧ p * 3 ^ 2 * 9 < 254.6 := by
   obtain ⟨h1, h2⟩ := hp; constructor <;> nlinarith
 
 /-- Two receivers at ±30° measure Δf₂ − Δf₁ = 2023.8 Hz; u = c(Δf₂ − Δf₁)/f₀ ≈ 0.3000 m/s. -/
