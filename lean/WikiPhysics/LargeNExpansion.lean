@@ -20,7 +20,7 @@ axiom gammaPi0 : ℝ
 axiom primex2 : (pm 7.802 0.117).mem gammaPi0
 
 /-- Numerator α²·m³·9/(576·f²)·10⁶ in eV·(π³ units), as a single constant. -/
-def anomalyNumerator : ℝ := (1 / 137.035999) ^ 2 * 134.9768 ^ 3 * 9 / (576 * 92.1 ^ 2) * 1e6
+noncomputable def anomalyNumerator : ℝ := (1 / 137.035999) ^ 2 * 134.9768 ^ 3 * 9 / (576 * 92.1 ^ 2) * 1e6
 
 theorem anomaly_within_error_bar (q : ℝ) (hq : 31.006 < q ∧ q < 31.007) :
     (pm 7.802 0.117).mem (anomalyNumerator / q) := by
