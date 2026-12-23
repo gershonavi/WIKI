@@ -30928,6 +30928,51 @@ def xa15_absorption_spectroscopy():
     f.tight_layout()
     save('XA15-1-absorption-spectroscopy')
 
+@fig('XA16-1-accelerating-expansion')
+def xa16_accelerating_expansion():
+    from scipy.integrate import quad, solve_ivp
+    f, (a1, a2, a3) = plt.subplots(1, 3, figsize=(12.5, 4.0))
+    H0 = 67.4 / 977.8
+    Om = 0.3153
+    def adot(a, om, ol):
+        return H0 * np.sqrt(om / a + ol * a ** 2 + (1 - om - ol))
+    for om, ol, col, lab in [(Om, 1 - Om, BLUE, 'flat ΛCDM, Ω_m = 0.315'), (1.0, 0.0, RED, 'Einstein–de Sitter, Ω_m = 1'), (0.0, 0.0, INK, 'empty (coasting)')]:
+        sol = solve_ivp(lambda t, y: [-adot(y[0], om, ol)], [0, 20], [1.0], max_step=0.01, events=lambda t, y: y[0] - 0.02)
+        tb = -sol.t; ab = sol.y[0]
+        sol2 = solve_ivp(lambda t, y: [adot(y[0], om, ol)], [0, 15], [1.0], max_step=0.01)
+        tt = np.concatenate([tb[::-1], sol2.t]); aa = np.concatenate([ab[::-1], sol2.y[0]])
+        a1.plot(tt, aa, color=col, label=lab)
+    a1.axvline(0, color=INK, lw=0.5, ls=':'); a1.set_xlim(-15, 15); a1.set_ylim(0, 3)
+    a1.set_xlabel('time from today (Gyr)'); a1.set_ylabel('scale factor a(t)')
+    a1.legend(fontsize=7, loc='upper left'); a1.set_title('same H₀ today, different histories', fontsize=9.5)
+    z = np.linspace(0.01, 1.5, 150)
+    def dl(zz, om, ol):
+        ok = 1 - om - ol
+        I = quad(lambda x: 1 / np.sqrt(om * (1 + x) ** 3 + ol + ok * (1 + x) ** 2), 0, zz)[0]
+        if abs(ok) < 1e-9:
+            dc = I
+        else:
+            dc = np.sinh(np.sqrt(ok) * I) / np.sqrt(ok)
+        return (1 + zz) * dc
+    ref = np.array([dl(x, 0.0, 0.0) for x in z])
+    for om, ol, col, lab in [(Om, 1 - Om, BLUE, 'flat ΛCDM'), (1.0, 0.0, RED, 'Einstein–de Sitter'), (0.2, 0.0, ORANGE, 'open, Ω_m = 0.2, no Λ')]:
+        d = np.array([dl(x, om, ol) for x in z])
+        a2.plot(z, 5 * np.log10(d / ref), color=col, label=lab)
+    a2.axhline(0, color=INK, lw=0.6, label='empty universe')
+    a2.set_xlabel('redshift z'); a2.set_ylabel('Δ(distance modulus) vs empty (mag)')
+    a2.legend(fontsize=7, loc='lower left'); a2.set_title('distant supernovae look fainter with Λ', fontsize=9.5)
+    zz = np.linspace(0, 3, 300)
+    q = (0.5 * Om * (1 + zz) ** 3 - (1 - Om)) / (Om * (1 + zz) ** 3 + (1 - Om))
+    a3.plot(zz, q, color=BLUE)
+    a3.axhline(0, color=INK, lw=0.6)
+    a3.axvline(0.631, color=RED, ls='--'); a3.text(0.68, -0.4, 'acceleration\nbegins z ≈ 0.63', fontsize=8, color=RED)
+    a3.axvline(0.295, color=GREEN, ls=':'); a3.text(0.0, 0.35, 'Λ = matter\nz ≈ 0.30', fontsize=8, color=GREEN)
+    a3.plot([0], [1.5 * Om - 1], 'o', color=INK); a3.text(0.1, -0.47, 'q₀ = −0.53', fontsize=8)
+    a3.set_xlabel('redshift z'); a3.set_ylabel('deceleration parameter q(z)')
+    a3.set_title('flat ΛCDM with Planck 2018 Ω_m', fontsize=9.5)
+    f.tight_layout()
+    save('XA16-1-accelerating-expansion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
