@@ -30873,6 +30873,30 @@ def xa13_absorption_cross_section():
     f.tight_layout()
     save('XA13-1-absorption-cross-section')
 
+@fig('XA14-1-absorption-refrigerator')
+def xa14_absorption_refrigerator():
+    f, (a1, a2) = plt.subplots(1, 2, figsize=(11.0, 4.0))
+    Ta, Te = 303.15, 278.15
+    Tg = np.linspace(310, 450, 300)
+    cop = (1 - Ta / Tg) * Te / (Ta - Te)
+    a1.plot(Tg - 273.15, cop, color=BLUE, label='reversible limit (T_a = 30 °C, T_e = 5 °C)')
+    a1.axhline(0.7, color=ORANGE, ls='--', label='typical single-effect LiBr chiller ≈ 0.7')
+    a1.axhline(1.2, color=GREEN, ls=':', label='typical double-effect chiller ≈ 1.2')
+    a1.plot([90], [1.838], 'o', color=RED); a1.text(93, 1.55, '90 °C: 1.84', fontsize=8, color=RED)
+    a1.set_xlabel('generator temperature (°C)'); a1.set_ylabel('coefficient of performance')
+    a1.legend(fontsize=7, loc='upper left'); a1.set_ylim(0, 4.5)
+    a1.set_title('heat-driven cooling: COP = (1 − T_a/T_g)·T_e/(T_a − T_e)', fontsize=9.5)
+    T = np.linspace(240, 320, 300)
+    P = 10 ** (4.86886 - 1113.928 / (T - 10.409))
+    a2.semilogy(T - 273.15, P, color=BLUE, label='ammonia vapour pressure (Antoine fit)')
+    a2.axhline(14.1855, color=INK, ls='--', label='total pressure 14 atm')
+    a2.plot([-15], [2.363], 'o', color=GREEN); a2.text(-30, 1.3, 'evaporator −15 °C:\nNH₃ 2.36 bar + H₂ 11.8 bar', fontsize=8, color=GREEN)
+    a2.plot([36.9], [14.1855], 'o', color=RED); a2.text(5, 20, 'condenser: NH₃ alone at 14 atm\ncondenses at ≈ 37 °C', fontsize=8, color=RED)
+    a2.set_xlabel('temperature (°C)'); a2.set_ylabel('pressure (bar)'); a2.set_ylim(0.8, 40)
+    a2.legend(fontsize=7, loc='lower right'); a2.set_title('one total pressure, two partial pressures', fontsize=9.5)
+    f.tight_layout()
+    save('XA14-1-absorption-refrigerator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
