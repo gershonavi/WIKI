@@ -1226,9 +1226,7 @@
 - The reference named "Chanson et al. 2007" is actually García, Cantero, Niño & García (2005), J. Hydraul. Eng. 131(12) — the ref name and the in-text attribution do not match the source.
 - The reference "Lemmin and Lhermitte 1999" lists four authors (Lemmin, Lhermitte, Nikora, Goring) and the same title as Nikora & Goring (1998); it is a discussion/closure, and the author list and title should be corrected. Ref name "Blanckaert and Lhemmin 2006" misspells Lemmin.
 - Grammar: "in laboratory in field applications" (→ "laboratory and field"); "may related to" (→ "may be related to"); "Evidences included by high levels of noise".
-## 521. Acoustic Doppler velocimetry
 - "Each velocity component is measured along the line joining the sampling volume to a receiver" (paraphrase of the article's wording) — in a bistatic ADV the Doppler shift is f₀ v·(k̂_r − k̂_t)/c, so each receiver measures the velocity component along the bisector of the transmit and receive beams, not along the receiver line itself.
-- The article opens with a truncated maintenance template ("This article is written like a…") and has no section headings; minor.
 - Status: proposed, not yet edited.
 
 ## 482. (2+1)-dimensional topological gravity
