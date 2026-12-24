@@ -609,3 +609,4 @@ import WikiPhysics.Asteroseismology
 import WikiPhysics.AstigmatismOptics
 import WikiPhysics.AstrophysicalFluidDynamics
 import WikiPhysics.AstrophysicalJet
+import WikiPhysics.AstrophysicalXraySource
