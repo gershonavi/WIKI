@@ -33008,6 +33008,39 @@ def xa76_antimatter_cpt():
     a2.set_title('CPT tests with antimatter (approximate)')
     save('XA76-1-antimatter-cpt')
 
+@fig('XA77-1-antiresonance')
+def xa77_antiresonance():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    m1, k1, m2, k2, c = 1.0, 100.0, 0.1, 10.0, 0.05
+    w = np.linspace(5, 15, 3000)
+    Z11 = k1 + k2 - m1 * w ** 2 + 1j * w * c
+    Z22 = k2 - m2 * w ** 2 + 1j * w * c * 0.1
+    det = Z11 * Z22 - k2 ** 2
+    X1 = Z22 / det
+    X2 = k2 / det
+    a1.semilogy(w, np.abs(X1), color=BLUE, lw=2, label='driven mass x1')
+    a1.semilogy(w, np.abs(X2), color=ORANGE, lw=1.5, label='coupled mass x2')
+    for ww in (8.54, 11.70):
+        a1.axvline(ww, color=INK, ls=':', lw=0.8)
+    a1.axvline(10, color=RED, ls='--', lw=1)
+    a1.text(10.15, 2e-3, 'antiresonance\nsqrt(k2/m2) = 10', color=RED, fontsize=8)
+    a1.text(8.6, 3, 'normal modes 8.54, 11.70', fontsize=8)
+    a1.set_xlabel('drive frequency (rad/s)'); a1.set_ylabel('amplitude per unit force (m/N)')
+    a1.set_title('two coupled oscillators (tuned absorber)')
+    a1.legend(fontsize=8, loc='lower left')
+    f = np.linspace(1, 20, 4000) * 1e6
+    L, C, R = 10e-6, 100e-12, 1.0
+    om = 2 * np.pi * f
+    ZL = R + 1j * om * L
+    ZC = 1 / (1j * om * C)
+    Z = ZL * ZC / (ZL + ZC)
+    a2.semilogy(f / 1e6, np.abs(Z), color=GREEN, lw=2)
+    a2.axvline(1 / (2 * np.pi * np.sqrt(L * C)) / 1e6, color=RED, ls='--', lw=1)
+    a2.text(5.3, 2e4, 'f0 = 5.03 MHz\n|Z| ~ L/(RC) = 100 kOhm', color=RED, fontsize=8)
+    a2.set_xlabel('frequency (MHz)'); a2.set_ylabel('|Z| (ohm)')
+    a2.set_title('parallel LC wave trap (10 uH, 100 pF, 1 ohm)')
+    save('XA77-1-antiresonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -595,3 +595,4 @@ import WikiPhysics.AntiGravity
 import WikiPhysics.AntisymmetricOperator
 import WikiPhysics.Antibubble
 import WikiPhysics.AntimatterLorentzTests
+import WikiPhysics.Antiresonance
