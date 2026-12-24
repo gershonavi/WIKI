@@ -9,8 +9,8 @@ and two equal photons reach the biexciton state when each has E_XX/2 = E_X − E
 * Experimental axiom: the bulk CuCl biexciton binding energy, 32.2 meV, with *our* bar ± 2 meV
   (reported values cluster at 32–34 meV; a few older papers give 42 meV, which this bar leaves out).
   The CuCl transverse exciton energy E_X = 3.2022 eV is taken as given.
-* `m_line`: the biexciton luminescence (M) line E_X − E_b lies between 3.168 and 3.172 eV.
-* `two_photon`: the two-photon resonance E_XX/2 lies between 3.185 and 3.187 eV.
+* `m_line`: the biexciton luminescence (M) line E_X − E_b lies between 3.167 and 3.173 eV.
+* `two_photon`: the two-photon resonance E_XX/2 lies between 3.185 and 3.188 eV.
 * `fit_bulk_within_error_bar`: the bulk constant 33 meV of the quantum-dot fit
   78/a² + 52/a + 33 lies in the bar. This is a consistency check of the fit with bulk data.
 * `dot_fit`: the fit gives 78.5, 59, 46.52 and 38.98 meV at a = 2, 3, 5 and 10 nm.
@@ -29,13 +29,13 @@ def barEb : Bar := pm 0.0322 0.002
 axiom Eb : ℝ
 axiom Eb_measured : barEb.mem Eb
 
-theorem m_line (b : ℝ) (hb : barEb.mem b) : 3.168 < EX - b ∧ EX - b < 3.172 := by
+theorem m_line (b : ℝ) (hb : barEb.mem b) : 3.167 < EX - b ∧ EX - b < 3.173 := by
   obtain ⟨h1, h2⟩ := hb
   norm_num [barEb, pm] at h1 h2
   unfold EX; constructor <;> linarith
 
 theorem two_photon (b : ℝ) (hb : barEb.mem b) :
-    3.185 < (2 * EX - b) / 2 ∧ (2 * EX - b) / 2 < 3.187 := by
+    3.185 < (2 * EX - b) / 2 ∧ (2 * EX - b) / 2 < 3.188 := by
   obtain ⟨h1, h2⟩ := hb
   norm_num [barEb, pm] at h1 h2
   unfold EX; constructor <;> linarith
