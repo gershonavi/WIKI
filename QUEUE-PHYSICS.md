@@ -721,7 +721,7 @@
 - [x] Audio system measurements
 - [x] Auditory masking
 - [x] Aufbau principle
-- [ ] Auroral chorus
+- [x] Auroral chorus
 - [ ] Autocollimation
 - [ ] Autocollimator
 - [ ] Available energy (particle collision)

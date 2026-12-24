@@ -2006,3 +2006,9 @@
 - The lead and the Madelung section never explain *why* the energy depends on ℓ (penetration of low-ℓ orbitals into the core; quantum defects, e.g. δ_s ≈ 2.23, δ_d ≈ 0.15 for potassium), which is the physical basis of the rule.
 - Exceptions: "By filling the 3d subshell, copper can be in a lower energy state" — circular as an explanation; exchange stabilisation of half-filled and filled subshells is the usual reason given.
 - Status: proposed, not yet edited.
+
+## 610. Auroral chorus
+- Detection: "The gyro-frequency ranges from 0.6 kHz to about 1.6 kHz" — in a dipole field the equatorial electron gyrofrequency is ≈ 834 kHz / L³, i.e. 13 kHz at L = 4 and 2.4 kHz at L = 7 where chorus is usually generated; 0.6–1.6 kHz corresponds to L ≈ 8–11. The figure probably refers to chorus frequencies or to half the gyrofrequency at large L.
+- Detection: "Auroral chorus can be detected primarily around the magnetic equator" — chorus is *generated* near the magnetic equator of the field lines (in space); ground stations detect it at mid-to-high latitudes, as the next sentences say. The wording reads as if it meant Earth's geomagnetic equator.
+- Lead and Explanation: the article mixes the electromagnetic VLF chorus with reports of audible "auroral sounds" (hissing, crackling, infrasound correlations); these are different phenomena and should be separated.
+- Status: proposed, not yet edited.

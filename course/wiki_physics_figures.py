@@ -34648,6 +34648,47 @@ def xb29_aufbau_principle():
     fig_.tight_layout()
     save('XB29-1-aufbau-principle')
 
+@fig('XB30-1-auroral-chorus')
+def xb30_auroral_chorus():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    # 1: synthetic chorus spectrogram at L = 6
+    fce = 3863.0
+    rng = np.random.default_rng(3)
+    t = np.linspace(0, 6, 1200); f = np.linspace(0, 4000, 400)
+    S = np.zeros((len(f), len(t)))
+    for _ in range(40):
+        t0 = rng.uniform(0, 5.6); dur = rng.uniform(0.1, 0.6)
+        lower = rng.random() < 0.65
+        f0 = fce * (rng.uniform(0.15, 0.3) if lower else rng.uniform(0.52, 0.6))
+        f1 = fce * (rng.uniform(0.4, 0.48) if lower else rng.uniform(0.65, 0.75))
+        mask = (t >= t0) & (t <= t0 + dur)
+        ft = f0 + (f1 - f0) * (t[mask] - t0) / dur
+        for k, ff in zip(np.where(mask)[0], ft):
+            S[:, k] += np.exp(-((f - ff) / 25.0) ** 2)
+    a1.imshow(S, origin='lower', aspect='auto', extent=[0, 6, 0, 4], cmap='magma')
+    a1.axhline(fce / 2000, color='white', ls='--', lw=1)
+    a1.text(0.1, fce / 2000 + 0.08, 'f_ce / 2 = 1.93 kHz', color='white', fontsize=8)
+    a1.set_xlabel('time (s)'); a1.set_ylabel('frequency (kHz)')
+    a1.set_title('chorus at L = 6 (synthetic): rising tones in two bands', fontsize=10)
+    # 2: gyrofrequency vs L
+    L = np.linspace(3, 11, 300); f = 27.9925e9 * 29.8e-6 / L ** 3
+    a2.semilogy(L, f / 1000, color=BLUE, lw=2, label='f_ce at the equator, dipole')
+    a2.semilogy(L, f / 2000, color=ORANGE, lw=2, ls='--', label='f_ce / 2')
+    a2.axhspan(0.6, 1.6, color=RED, alpha=0.12, label='"0.6-1.6 kHz" (English article)')
+    a2.axvspan(4, 7, color=GREEN, alpha=0.1, label='usual chorus region, L = 4-7')
+    a2.set_xlabel('L shell (Earth radii at the equator)'); a2.set_ylabel('frequency (kHz)')
+    a2.set_title('B = 29.8 uT / L^3: f_ce = 28 GHz/T x B', fontsize=10); a2.legend(fontsize=8)
+    # 3: whistler phase and group velocity
+    x = np.linspace(0.001, 0.999, 500)
+    vp = np.sqrt(x * (1 - x)); vg = 2 * np.sqrt(x) * (1 - x) ** 1.5
+    a3.plot(x, vp / vp.max(), color=BLUE, lw=2, label='phase velocity (max at f_ce/2)')
+    a3.plot(x, vg / vg.max(), color=RED, lw=2, label='group velocity (max at f_ce/4)')
+    a3.axvline(0.5, color='gray', ls=':', lw=1)
+    a3.set_xlabel('f / f_ce'); a3.set_ylabel('normalised velocity')
+    a3.set_title('whistler mode, dense plasma: f_pe >> f_ce', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB30-1-auroral-chorus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
