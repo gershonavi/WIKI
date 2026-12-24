@@ -711,7 +711,7 @@
 - [x] Atomic electron transition
 - [x] Atomic form factor
 - [x] Atomic layer deposition
-- [ ] Atomic manipulation
+- [x] Atomic manipulation
 - [ ] Atomic spacing
 - [ ] Atomic, molecular, and optical physics
 - [ ] Attenuation coefficient

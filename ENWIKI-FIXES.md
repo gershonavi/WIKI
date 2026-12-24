@@ -1932,3 +1932,10 @@
 - Microelectronics: the 45 nm / 65 nm "expected" statements are long out of date (already tagged {{Update inline}}).
 - Surface reaction mechanisms: "R is the rate of adsorption, S is the sticking probability, and F is the incident molar flux" — the Langmuir form S(θ) = S0(1 − θ) and the resulting exponential saturation would make the "S changes with time" statement quantitative.
 - Status: proposed, not yet edited.
+
+## 600. Atomic manipulation
+- Lead: "The first demonstration of atomic manipulation was done by IBM scientists in 1989" — it would help to say what was done (Eigler and Schweizer, 35 Xe atoms on Ni(110) at about 4 K; published in Nature 1990).
+- Lead: "moving single atoms on a substrate using a scanning tunneling microscope" — atomic manipulation is also done with atomic force microscopes (e.g. Sugimoto et al., Si and Sn at room temperature), so "usually" would be more accurate than an exclusive definition.
+- Notable experiments: "the Kondo signature of an adatom was reflected from one focus to another" — the projected signal at the empty focus is weaker (about one-eighth in the original report); the sentence reads as if it were fully transferred.
+- The article never explains why the experiments are done at liquid-helium temperature (thermal hopping), or the exponential distance dependence that makes tip-height control work.
+- Status: proposed, not yet edited.

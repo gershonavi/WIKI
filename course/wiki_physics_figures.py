@@ -34267,6 +34267,47 @@ def xb19_atomic_layer_deposition():
     fig_.tight_layout()
     save('XB19-1-atomic-layer-deposition')
 
+@fig('XB20-1-atomic-manipulation')
+def xb20_atomic_manipulation():
+    from scipy.special import j0, jn_zeros
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.6))
+    # 1: quantum corral, 48 atoms, R = 71.3 A, l = 0 state nearest E_F
+    R = 71.3; j = jn_zeros(0, 5)[-1]
+    x = np.linspace(-90, 90, 361); X, Y = np.meshgrid(x, x); r = np.hypot(X, Y)
+    psi = np.where(r < R, j0(j * r / R) ** 2, 0.0)
+    a1.imshow(psi, extent=[-90, 90, -90, 90], origin='lower', cmap='viridis')
+    th = np.linspace(0, 2 * np.pi, 49)[:-1]
+    a1.plot(R * np.cos(th), R * np.sin(th), 'o', color='white', ms=4)
+    a1.set_xlabel('x (Angstrom)'); a1.set_ylabel('y (Angstrom)')
+    a1.set_title('48-atom corral, R = 71.3 A: |J0(14.93 r/R)|^2', fontsize=10)
+    # 2: elliptical corral and the focal property
+    a, ecc = 71.3, 0.5; b = a * np.sqrt(1 - ecc ** 2); f = a * ecc
+    t = np.linspace(0, 2 * np.pi, 400)
+    a2.plot(a * np.cos(t), b * np.sin(t), color='gray', lw=1)
+    for tt in np.linspace(0.2, 2 * np.pi - 0.2, 9):
+        px, py = a * np.cos(tt), b * np.sin(tt)
+        a2.plot([-f, px, f], [0, py, 0], color=BLUE, lw=0.8, alpha=0.7)
+    a2.plot([-f], [0], 'o', color=RED, ms=8, label='real Co atom at one focus')
+    a2.plot([f], [0], 'o', mfc='none', mec=RED, ms=10, mew=2, label='mirage at the other focus')
+    a2.set_aspect('equal'); a2.set_xlabel('x (Angstrom)'); a2.set_ylabel('y (Angstrom)')
+    a2.set_title('ellipse, e = 1/2: every path focus-wall-focus has length 2a', fontsize=10)
+    a2.legend(fontsize=8, loc='lower center')
+    # 3: Lieb lattice tight-binding bands
+    n = 200
+    path = np.concatenate([np.stack([np.linspace(0, np.pi, n), np.zeros(n)], 1),
+                           np.stack([np.full(n, np.pi), np.linspace(0, np.pi, n)], 1),
+                           np.stack([np.linspace(np.pi, 0, n), np.linspace(np.pi, 0, n)], 1)])
+    eps = 2 * np.sqrt(np.cos(path[:, 0] / 2) ** 2 + np.cos(path[:, 1] / 2) ** 2)
+    s = np.arange(len(path))
+    a3.plot(s, eps, color=BLUE, lw=2, label='+2t sqrt(cos^2(kx/2) + cos^2(ky/2))')
+    a3.plot(s, -eps, color=ORANGE, lw=2, label='-2t sqrt(...)')
+    a3.plot(s, 0 * s, color=RED, lw=2.5, label='flat band, E = 0')
+    a3.set_xticks([0, n, 2 * n, 3 * n]); a3.set_xticklabels(['Gamma', 'X', 'M', 'Gamma'])
+    a3.set_ylabel('E / t'); a3.set_title('Lieb lattice: three bands, one exactly flat', fontsize=10)
+    a3.legend(fontsize=8, loc='upper right')
+    fig_.tight_layout()
+    save('XB20-1-atomic-manipulation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
