@@ -35,7 +35,12 @@ axiom lamObs_observed : barLam.mem lamObs
 theorem eady_within : barLam.mem lamEady := by
   have p1 := Real.pi_gt_d2
   have p2 := Real.pi_lt_d2
-  unfold Bar.mem lamEady R Nb H f barLam
+  have hc : lamEady = Real.pi * (2 * (Nb * H / f) / 1.6061) := by
+    unfold lamEady R; ring
+  have c1 : (1448000 : ℝ) < 2 * (Nb * H / f) / 1.6061 := by unfold Nb H f; norm_num
+  have c2 : 2 * (Nb * H / f) / 1.6061 < (1450000 : ℝ) := by unfold Nb H f; norm_num
+  rw [hc]
+  unfold Bar.mem barLam
   constructor <;> nlinarith
 
 theorem rossby_radius_excluded : ¬ barLam.mem R := by
