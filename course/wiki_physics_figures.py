@@ -33114,6 +33114,31 @@ def xa80_apparent_viscosity():
     a2.legend(fontsize=8)
     save('XA80-1-apparent-viscosity')
 
+@fig('XA81-1-apparent-weight')
+def xa81_apparent_weight():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    t = np.linspace(0, 12, 600)
+    a = np.where(t < 2, 1.5, np.where(t < 8, 0.0, np.where(t < 10, -1.5, 0.0)))
+    m, g = 70.0, 9.81
+    a1.plot(t, m * (g + a), color=BLUE, lw=2, label='scale reading m(g + a)')
+    a1.axhline(m * g, color=INK, ls=':', lw=1, label='true weight mg = 687 N')
+    a1.text(0.2, m * (g + 1.5) + 8, 'accelerating up\n+105 N', fontsize=8)
+    a1.text(8.2, m * (g - 1.5) - 30, 'braking\n-105 N', fontsize=8)
+    a1.set_ylim(500, 850)
+    a1.set_xlabel('time (s)'); a1.set_ylabel('apparent weight (N)')
+    a1.set_title('70 kg person in an elevator going up')
+    a1.legend(fontsize=8, loc='upper right')
+    h = np.linspace(0, 1000, 300)
+    a2.plot(h, (6371 / (6371 + h)) ** 2, color=GREEN, lw=2, label='gravity g(h)/g0')
+    a2.axhline(0, color=RED, lw=2, label='apparent weight in free orbit')
+    a2.plot([420], [(6371 / 6791) ** 2], 'o', color=ORANGE)
+    a2.text(440, 0.85, 'ISS (420 km): g = 0.88 g0,\napparent weight 0', fontsize=8)
+    a2.set_ylim(-0.05, 1.05)
+    a2.set_xlabel('altitude (km)'); a2.set_ylabel('fraction of surface value')
+    a2.set_title('weight versus apparent weight in orbit')
+    a2.legend(fontsize=8, loc='center right')
+    save('XA81-1-apparent-weight')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
