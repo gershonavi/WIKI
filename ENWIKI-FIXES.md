@@ -1671,3 +1671,8 @@
 - Power-law section: the stress is written tau_xy in the first formula and tau_yx in the second; for consistency use one subscript order (they are equal for a symmetric stress tensor, but the change looks like a correction).
 - The article omits the Bingham-plastic apparent viscosity eta = tau_0 / gamma_dot + mu_p shown in its own figure, and the Rabinowitsch correction gamma_dot_w = ((3n+1)/(4n)) 8V/D needed to turn capillary data into apparent viscosity at a defined shear rate.
 - Status: proposed, not yet edited.
+
+## 562. Apparent weight
+- Elevator: "When the elevator begins rising, the object begins exerting a force in the downward direction" - the object exerts a downward force on the floor at all times; what changes is its magnitude, m(g + a) while accelerating upward. As written it implies the force starts only when the elevator moves.
+- The article never gives the defining relation N = m(a - g) (apparent weight |m(g - a)|), Archimedes' W_app = mg(1 - rho_f/rho), or the centrifugal reduction omega^2 R = 0.034 m/s^2 at the equator.
+- Status: proposed, not yet edited.

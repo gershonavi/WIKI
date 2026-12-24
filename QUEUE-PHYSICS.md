@@ -681,7 +681,7 @@
 - [x] Anyon
 - [x] Apparent horizon
 - [x] Apparent viscosity
-- [ ] Apparent weight
+- [x] Apparent weight
 - [ ] Appleton–Hartree equation
 - [ ] Apsidal precession
 - [ ] Archaeoacoustics
