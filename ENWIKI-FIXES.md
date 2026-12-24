@@ -1972,3 +1972,9 @@
 - "This process is entirely time-reversible, i.e. can also occur in the opposite order" — unclear and unsupported as written.
 - Pulse generation: "a more available spectral bandwidth means a potentially shorter pulse duration as this means that there are more high-energy/short-wavelength photons present" — conflates bandwidth with central photon energy; the relevant limit is the time–bandwidth product (0.441 for a Gaussian).
 - Status: proposed, not yet edited.
+
+## 605. Atwood machine
+- External links: "A treatise on the rectilinear motion and rotation of bodies ... by George Atwood, 1764" — the treatise was published in 1784 (the same year the lead gives for the invention); 1764 is a typo.
+- "Both masses experience uniform acceleration" — uniform in magnitude; the directions are opposite (the sign convention is explained only later).
+- The article mentions the Lagrangian method but does not show it, and never gives the tension T = 2m₁m₂g/(m₁+m₂) or the effect of the pulley's moment of inertia, a = (m₁ − m₂)g/(m₁ + m₂ + I/r²), which matters for any real measurement of g.
+- Status: proposed, not yet edited.

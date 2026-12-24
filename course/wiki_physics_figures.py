@@ -34465,6 +34465,46 @@ def xb24_attosecond_physics():
     fig_.tight_layout()
     save('XB24-1-attosecond-physics')
 
+@fig('XB25-1-atwood-machine')
+def xb25_atwood_machine():
+    from matplotlib.patches import Circle, Rectangle
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.6))
+    # 1: schematic with forces
+    a1.add_patch(Circle((0, 0), 0.5, fill=False, lw=2))
+    a1.plot([0, 0], [0, 0.9], color='black', lw=2); a1.plot([-0.4, 0.4], [0.9, 0.9], color='black', lw=3)
+    a1.plot([-0.5, -0.5], [0, -2.0], color='gray', lw=1.5); a1.plot([0.5, 0.5], [0, -1.2], color='gray', lw=1.5)
+    a1.add_patch(Rectangle((-0.8, -2.6), 0.6, 0.6, color=BLUE, alpha=0.6)); a1.text(-0.5, -2.3, 'm1', ha='center', va='center', color='white')
+    a1.add_patch(Rectangle((0.25, -1.7), 0.5, 0.5, color=ORANGE, alpha=0.7)); a1.text(0.5, -1.45, 'm2', ha='center', va='center')
+    kw = dict(arrowstyle='->', lw=1.8)
+    a1.annotate('', xy=(-0.5, -1.5), xytext=(-0.5, -2.0), arrowprops=dict(color=RED, **kw)); a1.text(-0.38, -1.6, 'T', color=RED)
+    a1.annotate('', xy=(-0.5, -3.3), xytext=(-0.5, -2.6), arrowprops=dict(color=GREEN, **kw)); a1.text(-0.38, -3.15, 'm1 g', color=GREEN)
+    a1.annotate('', xy=(0.5, -0.7), xytext=(0.5, -1.2), arrowprops=dict(color=RED, **kw)); a1.text(0.62, -0.85, 'T', color=RED)
+    a1.annotate('', xy=(0.5, -2.3), xytext=(0.5, -1.7), arrowprops=dict(color=GREEN, **kw)); a1.text(0.62, -2.2, 'm2 g', color=GREEN)
+    a1.annotate('', xy=(-1.1, -3.0), xytext=(-1.1, -2.2), arrowprops=dict(color=BLUE, **kw)); a1.text(-1.5, -2.6, 'a', color=BLUE)
+    a1.annotate('', xy=(1.0, -1.0), xytext=(1.0, -1.8), arrowprops=dict(color=BLUE, **kw)); a1.text(1.1, -1.4, 'a', color=BLUE)
+    a1.set_xlim(-2, 2); a1.set_ylim(-3.6, 1.2); a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('forces: m1 g - T = m1 a,  T - m2 g = m2 a', fontsize=10)
+    # 2: a/g vs mass ratio
+    r = np.linspace(1, 6, 300)
+    a2.plot(r, (r - 1) / (r + 1), color=BLUE, lw=2, label='massless pulley: (m1 - m2)/(m1 + m2)')
+    a2.plot(r, (r - 1) / (r + 1 + 0.5), color=ORANGE, lw=2, ls='--', label='disc pulley, I/r^2 = m2 / 2')
+    a2.axhline(1, color='gray', ls=':', lw=1)
+    a2.set_xlabel('mass ratio m1 / m2'); a2.set_ylabel('a / g')
+    a2.set_title('a small mass difference gives a slow, measurable fall', fontsize=10); a2.legend(fontsize=8)
+    # 3: distance vs time, example 105 g / 100 g
+    g = 9.81; t = np.linspace(0, 4, 400)
+    ai = g * 0.005 / 0.205; ap = g * 0.005 / 0.215
+    a3.plot(t, 0.5 * ai * t ** 2, color=BLUE, lw=2, label='ideal: a = 0.239 m/s^2')
+    a3.plot(t, 0.5 * ap * t ** 2, color=ORANGE, lw=2, ls='--', label='with pulley inertia: a = 0.228 m/s^2')
+    t1 = np.sqrt(2 * 0.5 / ai); v1 = ai * t1
+    xr = np.where(t < t1, 0.5 * ai * t ** 2, 0.5 + v1 * (t - t1))
+    a3.plot(t, xr, color=GREEN, lw=1.5, ls=':', label='rider lifted off after 0.5 m: constant speed')
+    a3.axhline(1.0, color='gray', lw=0.8)
+    a3.set_xlabel('time (s)'); a3.set_ylabel('distance fallen by m1 (m)'); a3.set_ylim(0, 2)
+    a3.set_title('m1 = 105 g, m2 = 100 g: 1 m takes 2.9 s', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB25-1-atwood-machine')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
