@@ -9,8 +9,10 @@ import WikiPhysics.Basic
   1/α(Q) = 1/α(M_Z) + 23/(6π).
 * Propagated: 1/α(Q) ∈ [9.62, 9.79], so α_s(248 GeV) ∈ [0.102, 0.104]. This propagates the
   bar through one-loop running only; two-loop terms and thresholds are not included.
-* Exclusions: a non-running coupling (α = 0.118 at 248 GeV) and a QED-like (screening) sign of
-  the beta function (1/α = 1/α(M_Z) − 23/(6π), α ≈ 0.138) are both excluded.
+* Comparisons (weak — there is no measurement at 248 GeV among the axioms): the propagated
+  one-loop value is not the non-running value 0.118, and the QED-like (screening) sign of the
+  beta function gives a different inverse coupling. These only show that the running is
+  resolvable given the bar at M_Z; they do not test QCD against data at 248 GeV.
 * Algebra: b₀ > 0 ⇔ n_f < 33/2 for SU(3); the general one-loop coefficient 11N/3 − 2n_f/3.
 -/
 
