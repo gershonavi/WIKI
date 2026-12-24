@@ -1726,3 +1726,10 @@
 - "This effect is often used deliberately in complex optical systems... Some telescopes deliberately use non-spherical optics to overcome this phenomenon" — already tagged {{why}}/{{failed verification}}; the sentence mixes deliberate astigmatism with its correction. Suggest: deliberately introduced astigmatism (e.g. tilted toroidal elements) can cancel that of other off-axis elements.
 - The article lacks the basic Coddington result for an off-axis spherical mirror (f_t = f cos θ, f_s = f / cos θ), which would make "proportional to the square of the angle" concrete (f_s − f_t ≈ f θ²).
 - Status: proposed, not yet edited.
+
+## 570. Astrophysical fluid dynamics
+- Introduction: "nearly all calculations take place in a vacuum with zero gravity" — wrong (already tagged citation needed). Self-gravity is usually central (stars, collapsing clouds, discs); the media are low-density, not vacuum.
+- Lead: "applications ... include ... Newtonian fluids" — a Newtonian fluid is a constitutive class, not an application.
+- The mass-conservation section only treats steady flow in a tank; suggest adding the differential continuity equation ∂ρ/∂t + ∇·(ρv) = 0 and an astrophysical example (e.g. solar-wind mass loss ≈ 1e9 kg/s from n ≈ 5 cm^-3, v ≈ 400 km/s at 1 AU).
+- "can only happen if the cloud has a mass of several thousands of solar masses" — fine for cold neutral gas (T ≈ 100 K, n ≈ 30 cm^-3 gives M_J ≈ 5600 M_sun), but much larger (~1e7 M_sun) for the warm phase; worth specifying.
+- Status: proposed, not yet edited.

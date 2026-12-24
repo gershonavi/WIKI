@@ -33361,6 +33361,41 @@ def xa88_astigmatism():
     fig_.tight_layout()
     save('XA88-1-astigmatism')
 
+
+@fig('XA89-1-astrophysical-fluid-dynamics')
+def xa89_astrophysical_fluid_dynamics():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    x = np.linspace(0, 2.0, 400)   # k / k_J
+    w2 = x ** 2 - 1.0
+    a1.plot(x, w2, color=BLUE, lw=2)
+    a1.axhline(0, color=INK, lw=0.8)
+    a1.fill_between(x, w2, 0, where=w2 < 0, color=RED, alpha=0.2)
+    a1.text(0.15, -0.55, 'unstable:\ngrowing collapse', color=RED, fontsize=9)
+    a1.text(1.25, 1.2, 'stable sound waves', color=BLUE, fontsize=9)
+    a1.axvline(1, color=INK, ls=':', lw=1)
+    a1.set_xlabel('wavenumber k / k_J')
+    a1.set_ylabel('omega^2 / (4 pi G rho0)')
+    a1.set_title('Jeans dispersion relation  omega^2 = c^2 k^2 - 4 pi G rho0', fontsize=10)
+    kB, mH, G, Ms = 1.380649e-23, 1.6735e-27, 6.6743e-11, 1.989e30
+    n = np.logspace(-2, 6, 200)
+    for T, mu, col, lab in [(10, 2.33, BLUE, 'T = 10 K (molecular gas)'),
+                            (100, 1.27, GREEN, 'T = 100 K (cold neutral gas)'),
+                            (8000, 1.27, RED, 'T = 8000 K (warm neutral gas)')]:
+        c2 = kB * T / (mu * mH); rho = mu * mH * n * 1e6
+        lam = np.sqrt(np.pi * c2 / (G * rho))
+        M = 4 * np.pi / 3 * rho * (lam / 2) ** 3 / Ms
+        a2.loglog(n, M, color=col, lw=2, label=lab)
+    pts = [(1000, 9.07, BLUE), (30, 5574, GREEN), (0.3, 3.99e7, RED)]
+    for nn, mm, col in pts:
+        a2.plot(nn, mm, 'o', color=col)
+    a2.axhline(1, color=INK, ls=':', lw=1); a2.text(2e4, 1.4, '1 solar mass', fontsize=8)
+    a2.set_xlabel('number density (particles per cm3)')
+    a2.set_ylabel('Jeans mass (solar masses)')
+    a2.set_title('Jeans mass of interstellar gas phases', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XA89-1-astrophysical-fluid-dynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

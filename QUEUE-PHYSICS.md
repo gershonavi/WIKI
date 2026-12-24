@@ -689,7 +689,7 @@
 - [x] Aspect's experiment
 - [x] Asteroseismology
 - [x] Astigmatism (optical systems)
-- [ ] Astrophysical fluid dynamics
+- [x] Astrophysical fluid dynamics
 - [ ] Astrophysical jet
 - [ ] Astrophysical X-ray source
 - [ ] Asymptotic freedom
