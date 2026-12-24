@@ -1748,3 +1748,9 @@
 - Ultraluminous X-ray sources: "the Eddington limit of 3 × 10^32 W for a 20 M_sun black hole" — L_Edd = 1.26e31 W per M_sun gives 2.5e32 W.
 - Brown dwarfs: "10 times the mass of Jupiter" — the usual deuterium-burning boundary is ~13 Jupiter masses.
 - Status: proposed, not yet edited.
+
+## 573. Asymptotic freedom
+- Screening and antiscreening: "Each gluon carries both a color charge and an anti-color magnetic moment" — garbled. Gluons carry a colour and an anticolour (they are in the adjoint representation); the antiscreening is usually explained by their spin-1 colour-magnetic (paramagnetic) response (Nielsen–Hughes picture).
+- "Electroweak theory within the Standard Model is not asymptotically free. So a Landau pole exists" — more precisely, the SU(2) coupling is asymptotically free; the Landau pole comes from the U(1) hypercharge coupling.
+- Calculating section: β_1 is never defined as dα/d ln μ; adding it, and the integrated one-loop solution 1/α(Q) = 1/α(μ) + (b0/2π) ln(Q/μ), would make "if this function is negative" concrete (e.g. α_s(M_Z) = 0.118 → ≈ 0.103 at 248 GeV at one loop).
+- Status: proposed, not yet edited.

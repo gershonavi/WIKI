@@ -33457,6 +33457,36 @@ def xa91_xray_sources():
     fig_.tight_layout()
     save('XA91-1-xray-sources')
 
+
+@fig('XA92-1-asymptotic-freedom')
+def xa92_asymptotic_freedom():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    MZ, a0 = 91.1876, 0.1180
+    Q = np.logspace(np.log10(5), 4, 300)
+    b0 = 11 - 2 * 5 / 3
+    for da, ls in [(0, '-'), (0.0009, ':'), (-0.0009, ':')]:
+        a = 1 / (1 / (a0 + da) + b0 / (2 * np.pi) * np.log(Q / MZ))
+        a1.semilogx(Q, a, color=BLUE, lw=2 if da == 0 else 1, ls=ls,
+                    label='one loop, 5 flavours, from alpha_s(M_Z) = 0.1180 +/- 0.0009' if da == 0 else None)
+    a1.errorbar([MZ], [a0], yerr=[0.0009], fmt='o', color=RED, capsize=3, label='world average at M_Z')
+    Qe = MZ * np.e
+    a1.plot(Qe, 1 / (1 / a0 + b0 / (2 * np.pi)), 's', color=ORANGE, label='worked example, Q = e M_Z = 248 GeV')
+    a1.set_xlabel('energy scale Q (GeV)'); a1.set_ylabel('strong coupling alpha_s(Q)')
+    a1.set_title('running of the strong coupling', fontsize=10)
+    a1.legend(fontsize=7.5)
+    nf = np.arange(0, 21)
+    b = 11 - 2 * nf / 3
+    a2.bar(nf, b, color=[BLUE if x > 0 else RED for x in b])
+    a2.axhline(0, color=INK, lw=0.8)
+    a2.axvline(16.5, color=INK, ls=':', lw=1)
+    a2.text(12.3, 6, 'n_f < 33/2:\nasymptotically free', fontsize=8, color=BLUE)
+    a2.text(16.8, -2.6, 'not free', fontsize=8, color=RED)
+    a2.set_xlabel('number of quark flavours n_f')
+    a2.set_ylabel('b0 = 11 - 2 n_f / 3  (SU(3))')
+    a2.set_title('sign of the one-loop beta function', fontsize=10)
+    fig_.tight_layout()
+    save('XA92-1-asymptotic-freedom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
