@@ -35829,6 +35829,48 @@ def xb61_bethe_salpeter():
     fig_.tight_layout()
     save('XB61-1-bethe-salpeter')
 
+@fig('XB62-1-betz-law')
+def xb62_betz_law():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    x = np.linspace(0, 1, 400)
+    cp = 0.5 * (1 + x - x**2 - x**3); ct = 1 - x**2
+    a1.plot(x, cp, color=BLUE, lw=2, label='power coefficient C_P')
+    a1.plot(x, ct, color=ORANGE, lw=1.5, ls='--', label='thrust coefficient C_T')
+    a1.plot([1 / 3], [16 / 27], 'o', color=RED); a1.axhline(16 / 27, color=RED, ls=':', lw=1)
+    a1.annotate('Betz: v2/v1 = 1/3, C_P = 16/27 = 0.593', (1 / 3, 16 / 27), xytext=(0.38, 0.68), fontsize=8, color=RED,
+                arrowprops=dict(arrowstyle='->', color=RED))
+    a1.axhspan(0.45, 0.50, color='gray', alpha=0.25, label='modern large turbines (peak)')
+    a1.set_xlabel('far-wake speed ratio v2 / v1'); a1.set_ylabel('coefficient')
+    a1.set_title('Actuator disk: power and thrust', fontsize=10); a1.legend(fontsize=8, loc='lower left'); a1.set_ylim(0, 1.05)
+    a = 1 / 3; R = 1.0; z = np.linspace(-4, 4, 400)
+    vz = 1 - a * (1 + z / np.sqrt(z**2 + R**2))
+    A = np.pi * R**2 * (1 - a) / vz; r = np.sqrt(A / np.pi)
+    a2.fill_between(z, -r, r, color=BLUE, alpha=0.12)
+    a2.plot(z, r, color=BLUE, lw=1.5); a2.plot(z, -r, color=BLUE, lw=1.5)
+    a2.plot([0, 0], [-1, 1], color='k', lw=4)
+    a2.text(-3.9, 1.05, 'A1 = (2/3) S', fontsize=8); a2.text(2.3, 1.5, 'A2 = 2 S', fontsize=8)
+    a2.text(0.1, -1.25, 'disk S', fontsize=8)
+    ax2b = a2.twinx()
+    ax2b.plot(z, vz, color=RED, lw=1.5, label='axial speed / v1')
+    pp = np.where(z < 0, 0.5 * (1 - vz**2), 0.5 * (1 / 9 - vz**2)) / 0.5
+    ax2b.plot(z, pp, color=GREEN, lw=1.3, ls='--', label='(p - p0) / (rho v1^2 / 2)')
+    ax2b.set_ylim(-1, 1.2); ax2b.legend(fontsize=8, loc='lower right')
+    a2.set_xlabel('axial position z / R'); a2.set_ylabel('stream-tube radius / R')
+    a2.set_title('Stream tube at the Betz optimum (a = 1/3)', fontsize=10); a2.set_ylim(-2, 2)
+    rho = 1.225; S = np.pi * 60**2; v = np.linspace(0, 26, 400)
+    Pw = 0.5 * rho * S * v**3 / 1e6
+    Pr = np.minimum(0.48 * Pw, 6.0); Pr[(v < 3) | (v > 25)] = 0
+    a3.plot(v, Pw, color='gray', lw=1.5, label='power in the wind')
+    a3.plot(v, 16 / 27 * Pw, color=RED, lw=1.5, ls='--', label='Betz limit')
+    a3.plot(v, Pr, color=BLUE, lw=2, label='turbine, C_P = 0.48, rated 6 MW')
+    a3.set_ylim(0, 20); a3.set_xlabel('wind speed (m/s)'); a3.set_ylabel('power (MW)')
+    a3b = a3.twinx(); vv = v[(v >= 3) & (v <= 25)]
+    a3b.plot(vv, np.minimum(0.48, 6.0 / (0.5 * rho * S * vv**3 / 1e6)), color=ORANGE, lw=1.2, ls=':', label='C_P of the turbine')
+    a3b.set_ylim(0, 0.65); a3b.set_ylabel('C_P'); a3b.legend(fontsize=8, loc='center right')
+    a3.set_title('Rotor diameter 120 m, air density 1.225 kg/m^3', fontsize=10); a3.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XB62-1-betz-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

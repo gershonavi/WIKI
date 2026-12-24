@@ -753,7 +753,7 @@
 - [x] Beltrami identity
 - [x] Beta plane
 - [x] Bethe–Salpeter equation
-- [ ] Betz's law
+- [x] Betz's law
 - [ ] Bickley jet
 - [ ] Biexciton
 - [ ] Big Bounce

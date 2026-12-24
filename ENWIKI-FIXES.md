@@ -2198,3 +2198,10 @@
 - The article gives no worked example. A solvable case (contact kernel, 1+1 dimensions: 4πm²Π = 2θ/sin 2θ with M = 2m sin θ) and the positronium hyperfine check (7/6 α²cR∞ = 204.39 GHz at leading order, 203.381 GHz with the Karplus–Klein term, measured 203.389 10(74) GHz) would show what the equation does.
 - "Normalizations to the charge and energy-momentum tensor" — no source given; also "Interaction kernel" capitalised mid-sentence.
 - Status: proposed, not yet edited.
+
+## 642. Betz's law
+- Lead says utility-scale turbines reach "75–80% of the Betz limit"; the Coefficient section says C_P 0.45–0.50, "about 75–85%". 0.45/0.593 = 0.76 and 0.50/0.593 = 0.84, so the lead should read 75–85% for consistency.
+- Proof section: "P = dE/dt = F dx/dt = F v" is presented without noting that v is the speed at the disk; the Froude–Rankine route (Bernoulli separately upstream and downstream, Δp = ½ρ(v₁² − v₂²), T = SΔp equal to the momentum flux) gives v = (v₁ + v₂)/2 without this step and would make the "counter-intuitive stage" transparent.
+- The force derivation writes F = ma = m dv/dt = ṁΔv, which mixes a mass and a mass flow rate; F = d(mv)/dt = ṁ(v₁ − v₂) is the correct statement for a steady control volume.
+- "Upper bounds" section: "Despite the misleading title of his article, Betz (nor Lanchester) never made such an unconditional claim" — "Betz (nor Lanchester)" should be "neither Betz nor Lanchester". Also "Although these do not exceeded Betz limit" → "do not exceed the Betz limit"; double full stop "limit..".
+- Status: proposed, not yet edited.
