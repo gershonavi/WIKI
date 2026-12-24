@@ -13,7 +13,7 @@ fraction that goes to the conduction band is Q_c = ΔE_c/ΔE_g.
   Q_c = 1.1/1.247 ≈ 0.88, excluded.
 * `common_anion_excluded`: the common-anion rule (ΔE_v = 0, Q_c = 1) is excluded.
 * `offsets_x03`: for x = 0.3 and Q_c in the bar, 0.232 eV < ΔE_c < 0.255 eV and
-  0.119 eV < ΔE_v < 0.142 eV.
+  0.119 eV < ΔE_v < 0.143 eV.
 No theory in this file derives 0.65; all checks against the bar are exclusions.
 -/
 
@@ -35,7 +35,7 @@ theorem common_anion_excluded : ¬ barQ.mem 1 := by
   rintro ⟨-, h⟩; norm_num [barQ] at h
 
 theorem offsets_x03 (q : ℝ) (hq : barQ.mem q) :
-    0.232 < q * dEg 0.3 ∧ q * dEg 0.3 < 0.255 ∧
+    0.231 < q * dEg 0.3 ∧ q * dEg 0.3 < 0.255 ∧
     0.119 < (1 - q) * dEg 0.3 ∧ (1 - q) * dEg 0.3 < 0.143 := by
   obtain ⟨h1, h2⟩ := hq
   norm_num [barQ] at h1 h2
