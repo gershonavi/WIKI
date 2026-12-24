@@ -643,3 +643,4 @@ import WikiPhysics.AMOPhysics
 import WikiPhysics.AttenuationCoefficient
 import WikiPhysics.AttosecondPhysics
 import WikiPhysics.AtwoodMachine
+import WikiPhysics.AudioFrequency
