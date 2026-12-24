@@ -746,7 +746,7 @@
 - [x] Barycenter
 - [x] Baryon acoustic oscillations
 - [x] Base unit of measurement
-- [ ] BCS theory
+- [x] BCS theory
 - [ ] Bekenstein bound
 - [ ] Belavkin equation
 - [ ] Bell's spaceship paradox

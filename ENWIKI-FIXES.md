@@ -2154,3 +2154,9 @@
 - Natural units: "The traditional base dimensions are mass, length, time, charge, and temperature" — in the SI (and its predecessors since 1948/1954) the electrical base quantity is current, not charge; the sentence should say "charge (or current)".
 - International System of Units: "the SI base units are no longer strictly necessary" — worth adding the explicit relations, e.g. 1 m = (9 192 631 770 / 299 792 458) c/Δν_Cs and 1 kg = (299 792 458)²/(6.62607015 × 10⁻³⁴ × 9 192 631 770) hΔν_Cs/c² ≈ 1.4755214 × 10⁴⁰ hΔν_Cs/c², which show concretely how the units follow from the defining constants.
 - Status: proposed, not yet edited.
+
+## 635. BCS theory
+- Implications (specific heat): "the ratio of these two values is found to be universally given by 2.5" — BCS gives C_s/C_n = 2.43 at T_c (a jump ΔC/γT_c = 1.43); "2.5" is a rough rounding and the jump value 1.43 is the number usually quoted.
+- Overview: Cooper pairs "have some bosonic properties, and bosons ... can form a large Bose–Einstein condensate" — in BCS superconductors the pairs overlap enormously (millions of pairs within one coherence length, ξ₀ ≈ 1.6 μm in Al), so the state is not a BEC of tightly bound bosons; the BCS–BEC distinction (mentioned later as an open crossover problem) should be stated here to avoid the misleading picture.
+- The weak-coupling numbers are given without the strong-coupling counter-examples: Pb (2Δ/k_BT_c ≈ 4.4) and Hg deviate markedly from 3.53 and are described by Eliashberg theory.
+- Status: proposed, not yet edited.

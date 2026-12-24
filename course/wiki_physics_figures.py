@@ -35580,6 +35580,48 @@ def xb54_base_unit():
     fig_.tight_layout()
     save('XB54-1-base-unit')
 
+@fig('XB55-1-bcs')
+def xb55_bcs():
+    from scipy.optimize import brentq
+    from scipy.integrate import quad
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    def gapeq(D, t):
+        f = lambda x: np.tanh(x / (2 * t)) / x - np.tanh(np.sqrt(x * x + D * D) / (2 * t)) / np.sqrt(x * x + D * D)
+        return quad(f, 1e-12, 60, limit=400)[0] - np.log(1 / t)
+    ts = np.linspace(0.05, 0.995, 50)
+    Ds = np.array([brentq(lambda D: gapeq(D, t), 1e-7, 3) for t in ts])
+    a1.plot(ts, Ds / 1.764, color=BLUE, lw=2, label='BCS gap equation (numerical)')
+    a1.plot(ts, 3.06 / 1.764 * np.sqrt(1 - ts), color=ORANGE, ls='--', lw=1.5, label='near T_c: 3.06 sqrt(1 - T/T_c) k_B T_c')
+    a1.set_ylim(0, 1.1); a1.set_xlabel('T / T_c'); a1.set_ylabel('Delta(T) / Delta(0)')
+    a1.set_title('Energy gap: Delta(0) = 1.764 k_B T_c', fontsize=10); a1.legend(fontsize=8)
+    dD2 = np.gradient(Ds ** 2, ts)
+    Cs = []
+    for t, D, d2 in zip(ts, Ds, dD2):
+        f = lambda x: (lambda E: (1 / (np.exp(E / t) + 1)) * (1 - 1 / (np.exp(E / t) + 1)) * (E * E - t / 2 * d2))(np.sqrt(x * x + D * D))
+        Cs.append(4 / t ** 2 * quad(f, 0, 60 * t + 5, limit=200)[0])
+    Cs = np.array(Cs); gam = 2 * np.pi ** 2 / 3
+    a2.plot(ts, Cs / gam, color=BLUE, lw=2, label='superconductor (BCS)')
+    tn = np.linspace(0, 1.4, 50)
+    a2.plot(tn, tn, color='gray', ls='--', lw=1.5, label='normal metal: C = gamma T')
+    a2.plot([1, 1], [1, Cs[-1] / gam], color=RED, lw=1)
+    a2.text(1.03, 1.9, 'jump: Delta C / (gamma T_c) = 1.43', fontsize=8, color=RED)
+    a2.set_xlabel('T / T_c'); a2.set_ylabel('C / (gamma T_c)')
+    a2.set_title('Electronic specific heat', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    E = np.linspace(-4, 4, 2000)
+    Ns = np.where(np.abs(E) > 1, np.abs(E) / np.sqrt(np.maximum(E ** 2 - 1, 1e-12)), 0)
+    a3.plot(E, np.minimum(Ns, 4), color=BLUE, lw=2, label='BCS density of states N_s / N_n')
+    V = np.linspace(-4, 4, 400); tt = 0.15
+    G = []
+    for v in V:
+        df = -1 / tt * np.exp((E - v) / tt) / (np.exp((E - v) / tt) + 1) ** 2
+        G.append(np.trapezoid(np.minimum(Ns, 20) * (-df), E))
+    a3.plot(V, G, color=ORANGE, lw=1.5, label='tunnel conductance dI/dV at k_B T = 0.15 Delta')
+    a3.axhline(1, color='gray', ls=':', lw=1)
+    a3.set_xlabel('energy E / Delta  (or eV / Delta)'); a3.set_ylabel('normalised')
+    a3.set_title('Quasiparticle states: none inside the gap', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB55-1-bcs')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
