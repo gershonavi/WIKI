@@ -22,9 +22,11 @@ namespace WikiPhysics.BeltramiIdentity
 theorem cycloid_first_integral (A φ : ℝ) (h : Real.cos φ ≠ 1) :
     A * (1 - Real.cos φ) * (1 + (Real.sin φ / (1 - Real.cos φ)) ^ 2) = 2 * A := by
   have h1 : 1 - Real.cos φ ≠ 0 := sub_ne_zero.mpr (Ne.symm h)
-  have hs := Real.sin_sq_add_cos_sq φ
+  have hs2 : Real.sin φ ^ 2 = (1 - Real.cos φ) * (1 + Real.cos φ) := by
+    nlinarith [Real.sin_sq_add_cos_sq φ]
+  rw [div_pow, hs2]
   field_simp
-  nlinarith [hs]
+  ring
 
 theorem catenary_first_integral (a x : ℝ) (ha : 0 < a) :
     a * Real.cosh (x / a) / Real.sqrt (1 + Real.sinh (x / a) ^ 2) = a := by
