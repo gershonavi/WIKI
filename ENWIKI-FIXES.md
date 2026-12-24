@@ -1694,3 +1694,10 @@
 - Typos: "aide" (should be "aid"), "furthered explored" (should be "further explored"); "University of Stanford" should be "Stanford University".
 - The Chichén Itzá section could add the simple estimate of the chirp limits: c/(2·tread) ≈ 652 Hz for near steps and c/(2·step diagonal) ≈ 462 Hz for far steps (tread 0.263 m, riser 0.262 m).
 - Status: proposed, not yet edited.
+
+## 566. Area density
+- "Generalization" list: "specific surface energy, free energy per unit surface are" — typo, should be "area".
+- Column density section: "also columnar mass density or simply column density" repeats the term being defined; suggest dropping "or simply column density".
+- Infobox: "symbols = ρ_A" but the column-density section also uses σ; the article could note both symbols in the lead.
+- Could add the standard worked number: Earth's dry-air column ≈ 5.1352×10^18 kg / 5.10066×10^14 m² ≈ 1.007×10^4 kg/m² (Trenberth & Smith 2005), versus p0/g ≈ 1.033×10^4 kg/m².
+- Status: proposed, not yet edited.

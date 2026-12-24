@@ -685,7 +685,7 @@
 - [x] Appleton–Hartree equation
 - [x] Apsidal precession
 - [x] Archaeoacoustics
-- [ ] Area density
+- [x] Area density
 - [ ] Aspect's experiment
 - [ ] Asteroseismology
 - [ ] Astigmatism (optical systems)
