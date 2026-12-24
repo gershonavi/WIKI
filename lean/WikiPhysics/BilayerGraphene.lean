@@ -54,10 +54,13 @@ theorem gap_reaches_measured :
     rw [Real.lt_sqrt (by norm_num)]; norm_num
   have s2 : Real.sqrt (0.38 ^ 2 + 0.332 ^ 2) < (0.5047 : ℝ) := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  have hpos : (0 : ℝ) < Real.sqrt (0.38 ^ 2 + 0.332 ^ 2) := by linarith
-  constructor
-  · norm_num [barGap, pm]; rw [le_div_iff₀ hpos]; nlinarith
-  · norm_num [barGap, pm]; rw [div_le_iff₀ hpos]; nlinarith
+  set s := Real.sqrt (0.38 ^ 2 + 0.332 ^ 2) with hs
+  have hpos : (0 : ℝ) < s := by linarith
+  refine ⟨?_, ?_⟩
+  · show (0.250 : ℝ) - 0.020 ≤ 0.332 * 0.38 / s
+    rw [le_div_iff₀ hpos]; nlinarith
+  · show 0.332 * 0.38 / s ≤ (0.250 : ℝ) + 0.020
+    rw [div_le_iff₀ hpos]; nlinarith
 
 theorem effective_mass (m : ℝ) (hm : 9.1093837111e-31 ≤ m ∧ m ≤ 9.1093837167e-31) :
     0.0334 < 0.38 * e / (2 * (1e6) ^ 2) / m ∧ 0.38 * e / (2 * (1e6) ^ 2) / m < 0.0335 := by
