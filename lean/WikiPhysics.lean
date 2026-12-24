@@ -682,3 +682,4 @@ import WikiPhysics.BetheSalpeter
 import WikiPhysics.BetzLaw
 import WikiPhysics.BickleyJet
 import WikiPhysics.Biexciton
+import WikiPhysics.BigBounce
