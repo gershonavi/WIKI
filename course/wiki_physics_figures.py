@@ -33616,6 +33616,31 @@ def xa96_wearless_friction():
     fig_.tight_layout()
     save('XA96-1-wearless-friction')
 
+
+@fig('XA97-1-gunn-effect')
+def xa97_gunn_effect():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    E = np.linspace(0, 20, 400)        # kV/cm
+    mu1, vs, E0 = 8000.0, 1.0e7, 4.0   # cm^2/Vs, cm/s, kV/cm
+    v = (mu1 * E * 1e3 + vs * (E / E0) ** 4) / (1 + (E / E0) ** 4)
+    a1.plot(E, v / 1e7, color=BLUE, lw=2)
+    i = np.argmax(v)
+    a1.plot(E[i], v[i] / 1e7, 'o', color=RED)
+    a1.text(E[i] + 0.4, v[i] / 1e7 + 0.05, 'threshold: peak velocity', fontsize=8)
+    a1.fill_between(E, 0, v / 1e7, where=(E > E[i]) & (E < 12), color=RED, alpha=0.1)
+    a1.text(8, 0.4, 'negative differential\nmobility', color=RED, fontsize=8)
+    a1.set_xlabel('electric field (kV/cm)'); a1.set_ylabel('drift velocity (10^7 cm/s)')
+    a1.set_title('GaAs velocity-field curve (empirical two-valley fit)', fontsize=10)
+    Te = np.linspace(300, 3000, 300)
+    kT = 8.617e-5 * Te
+    r = 70 * np.exp(-0.36 / kT)
+    a2.plot(Te, r / (1 + r), color=GREEN, lw=2)
+    a2.axhline(0.5, color=INK, ls=':', lw=1)
+    a2.set_xlabel('electron temperature (K)'); a2.set_ylabel('fraction of electrons in the upper valley')
+    a2.set_title('transfer to the heavy valley: 70 exp(-0.36 eV / kT)', fontsize=10)
+    fig_.tight_layout()
+    save('XA97-1-gunn-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
