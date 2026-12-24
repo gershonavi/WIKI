@@ -648,3 +648,5 @@ import WikiPhysics.AudioSystemMeasurements
 import WikiPhysics.AuditoryMasking
 import WikiPhysics.AufbauPrinciple
 import WikiPhysics.AuroralChorus
+import WikiPhysics.Autocollimation
+import WikiPhysics.Autocollimator
