@@ -33563,6 +33563,35 @@ def xa94_asymptotically_flat():
     fig_.tight_layout()
     save('XA94-1-asymptotically-flat')
 
+
+@fig('XA95-1-atmospheric-diffraction')
+def xa95_atmospheric_diffraction():
+    from scipy.special import j1
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    d = 20e-6
+    th = np.linspace(1e-4, np.radians(6), 2000)
+    for lam, col, lab in [(450e-9, BLUE, '450 nm (blue)'), (550e-9, GREEN, '550 nm (green)'), (650e-9, RED, '650 nm (red)')]:
+        x = np.pi * d * np.sin(th) / lam
+        I = (2 * j1(x) / x) ** 2
+        a1.semilogy(np.degrees(th), I, color=col, lw=1.6, label=lab)
+    a1.axvline(np.degrees(1.22 * 550e-9 / d), color=INK, ls=':', lw=1)
+    a1.text(np.degrees(1.22 * 550e-9 / d) + 0.1, 0.3, 'first dark ring (green)\n1.22 lambda / d = 1.9 deg', fontsize=8)
+    a1.set_ylim(1e-5, 1.5)
+    a1.set_xlabel('angle from the Moon (deg)'); a1.set_ylabel('relative intensity')
+    a1.set_title('corona from droplets of diameter 20 micrometres', fontsize=10)
+    a1.legend(fontsize=8)
+    N = np.logspace(-2, 2, 300)
+    a2.semilogx(N, 10 * np.log10(3 + 20 * N), color=BLUE, lw=2, label='Maekawa: 10 log10(3 + 20 N)')
+    Nex = 2 * 0.5 / (343.2 / 500)
+    a2.plot(Nex, 10 * np.log10(3 + 20 * Nex), 'o', color=RED)
+    a2.text(Nex * 1.2, 10 * np.log10(3 + 20 * Nex) - 2, 'worked example: 500 Hz,\npath difference 0.5 m -> 15 dB', fontsize=8)
+    a2.set_xlabel('Fresnel number N = 2 delta / lambda')
+    a2.set_ylabel('barrier attenuation (dB)')
+    a2.set_title('sound diffracting over a noise barrier', fontsize=10)
+    a2.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XA95-1-atmospheric-diffraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

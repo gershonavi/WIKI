@@ -1768,3 +1768,11 @@
 - "assuming asymptotical flatness" — "asymptotic flatness".
 - The article could add the standard check: isotropic Schwarzschild has h = 2M/r + O(1/r^2), and the ADM surface integral returns M.
 - Status: proposed, not yet edited.
+
+## 576. Atmospheric diffraction
+- Ionosphere: "these gases are ionized by cosmic rays originating on the sun" — wrong; the ionosphere is ionized mainly by solar extreme-UV and X-ray radiation (cosmic rays matter only in the lowest D region at night).
+- The radio section (already tagged disputed) describes ionospheric skip as "diffraction"; it is refraction in a medium with refractive index sqrt(1 − f_p²/f²), f_p = 8.98 sqrt(n) Hz.
+- "This often occurs for 'novice' radio amateurs ... limited by law to transmitters with no more than 65 watts" — unsourced and the figure does not match any licence rule I can verify; suggest removing the number.
+- "Because of the frequencies involved considerable amount of the sound energy (on the order of ten percent)" — unsourced; depends strongly on frequency and geometry (Maekawa's chart gives the quantitative dependence on the Fresnel number).
+- Optical section: the corona angle relation sin θ ≈ 1.22 λ/d (Babinet + Airy) is missing; adding it would explain "depends on the wavelength and the size of the particles".
+- Status: proposed, not yet edited.

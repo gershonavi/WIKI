@@ -695,7 +695,7 @@
 - [x] Asymptotic freedom
 - [x] Asymptotic homogenization
 - [x] Asymptotically flat spacetime
-- [ ] Atmospheric diffraction
+- [x] Atmospheric diffraction
 
 ### ויקיפדיה הרוסית — ערכי פיזיקה בלי מקבילה באנגלית ובעברית
 יתווספו אחרי קבוצה 2.
