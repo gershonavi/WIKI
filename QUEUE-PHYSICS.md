@@ -697,6 +697,194 @@
 - [x] Asymptotically flat spacetime
 - [x] Atmospheric diffraction
 
+### בינונית — מושגים, קבוצה 3 (24.12.2026)
+המשך הרשימה האלפביתית של ערכי פיזיקה בחשיבות בינונית בוויקיפדיה האנגלית שאין להם ערך עברי (בלי ביוגרפיות, חברות, מוסדות וזכוכית, שיש להם רשימות משלהם). לפני תרגום בודקים שוב אם יש ערך עברי בשם אחר.
+- [ ] Atmospheric electricity
+- [ ] Atmospheric methane
+- [ ] Atmospheric optics
+- [ ] Atmospheric radiative transfer codes
+- [ ] Atmospheric thermodynamics
+- [ ] Atmospheric window
+- [ ] Atom optics
+- [ ] Atom probe
+- [ ] Atomic and molecular astrophysics
+- [ ] Atomic electron transition
+- [ ] Atomic form factor
+- [ ] Atomic layer deposition
+- [ ] Atomic manipulation
+- [ ] Atomic spacing
+- [ ] Atomic, molecular, and optical physics
+- [ ] Attenuation coefficient
+- [ ] Attosecond physics
+- [ ] Atwood machine
+- [ ] Audio frequency
+- [ ] Audio system measurements
+- [ ] Auditory masking
+- [ ] Aufbau principle
+- [ ] Auroral chorus
+- [ ] Autocollimation
+- [ ] Autocollimator
+- [ ] Available energy (particle collision)
+- [ ] B − L
+- [ ] Back-reaction
+- [ ] Background noise
+- [ ] Backscatter
+- [ ] Bagger–Lambert–Gustavsson action
+- [ ] Bak–Sneppen model
+- [ ] Baker–Campbell–Hausdorff formula
+- [ ] Ball-pen probe
+- [ ] Ballistic coefficient
+- [ ] Ballistic conduction
+- [ ] Ballistic photon
+- [ ] Balmer series
+- [ ] Band diagram
+- [ ] Band offset
+- [ ] Bargmann–Wigner equations
+- [ ] Barnes–Hut simulation
+- [ ] Baroclinic instability
+- [ ] Barotropic fluid
+- [ ] Barycenter
+- [ ] Baryon acoustic oscillations
+- [ ] Base unit of measurement
+- [ ] BCS theory
+- [ ] Bekenstein bound
+- [ ] Belavkin equation
+- [ ] Bell's spaceship paradox
+- [ ] Beltrami identity
+- [ ] Beta plane
+- [ ] Bethe–Salpeter equation
+- [ ] Betz's law
+- [ ] Bickley jet
+- [ ] Biexciton
+- [ ] Big Bounce
+- [ ] Bilayer graphene
+- [ ] Binary pulsar
+- [ ] Binaural recording
+- [ ] Bingham plastic
+- [ ] Binocular disparity
+- [ ] Biquaternion
+- [ ] Bird flight
+- [ ] Birkeland current
+- [ ] Birkhoff's theorem (electromagnetism)
+- [ ] Birkhoff's theorem (relativity)
+- [ ] Bivector
+- [ ] BKL singularity
+- [ ] Black hole ringdown spectroscopy
+- [ ] Black hole thermodynamics
+- [ ] Blade element theory
+- [ ] Blazed grating
+- [ ] Bloch–Siegert shift
+- [ ] Blondel's experiments
+- [ ] Blue sky catastrophe
+- [ ] Bogoliubov–Parasyuk theorem
+- [ ] Bogomol'nyi–Prasad–Sommerfield bound
+- [ ] Bohr–Sommerfeld model
+- [ ] Boltzmann relation
+- [ ] Bootstrap model
+- [ ] Born reciprocity
+- [ ] Born series
+- [ ] Borrmann effect
+- [ ] Bose–Einstein condensation of polaritons
+- [ ] Bose–Einstein correlations
+- [ ] Boson sampling
+- [ ] Bosonic field
+- [ ] Bosonic string theory
+- [ ] Bottom eta meson
+- [ ] Bottomness
+- [ ] Bouncing ball
+- [ ] Bound state in the continuum
+- [ ] Boundary element method
+- [ ] Boundary layer suction
+- [ ] Boundary layer thickness
+- [ ] Boussinesq approximation (water waves)
+- [ ] Bow wave
+- [ ] Branched flow
+- [ ] Branching fraction
+- [ ] Brans–Dicke theory
+- [ ] Breit equation
+- [ ] Breit–Wheeler process
+- [ ] Bridgman seal
+- [ ] Bridgman's thermodynamic equations
+- [ ] Brown dwarf desert
+- [ ] Brownian dynamics
+- [ ] Brownian ratchet
+- [ ] Brunt–Väisälä frequency
+- [ ] Bubble (physics)
+- [ ] Buckley–Leverett equation
+- [ ] Buffer-gas trap
+- [ ] Building engineering physics
+- [ ] Burgers' equation
+- [ ] Bypass transition
+- [ ] C parity
+- [ ] Cabibbo–Kobayashi–Maskawa matrix
+- [ ] Callan–Symanzik equation
+- [ ] Calorimeter constant
+- [ ] Calorimetry
+- [ ] Candoluminescence
+- [ ] Canonical quantization
+- [ ] Canonical quantum gravity
+- [ ] Capacitance–voltage profiling
+- [ ] Capillary bridge
+- [ ] Capillary condensation
+- [ ] Capillary length
+- [ ] Capillary number
+- [ ] Capillary pressure
+- [ ] Capillary surface
+- [ ] Carbon-burning process
+- [ ] Carrier generation and recombination
+- [ ] Carrier lifetime
+- [ ] Cassie's law
+- [ ] Cassini's laws
+- [ ] Cat state
+- [ ] Categorical quantum mechanics
+- [ ] Cathodoluminescence
+- [ ] Catoptrics
+- [ ] Cauchy horizon
+- [ ] Cauchy momentum equation
+- [ ] Cauchy number
+- [ ] Cauchy surface
+- [ ] Cauchy's equation
+- [ ] Causal contact
+- [ ] Causal fermion systems
+- [ ] Causal perturbation theory
+- [ ] Causal sets
+- [ ] Causal structure
+- [ ] Cavitation modelling
+- [ ] Cavity optomechanics
+- [ ] Cavity quantum electrodynamics
+- [ ] Center of pressure (fluid mechanics)
+- [ ] Center-of-momentum frame
+- [ ] Central charge
+- [ ] Centrifugal acceleration (astrophysics)
+- [ ] Centrosymmetry
+- [ ] Chapman function
+- [ ] Chappuis absorption
+- [ ] Characteristic impedance
+- [ ] Characteristic X-ray
+- [ ] Charge (physics)
+- [ ] Charge conjugation
+- [ ] Charge exchange
+- [ ] Charge invariance
+- [ ] Charge ordering
+- [ ] Charge radius
+- [ ] Charged current
+- [ ] Charged particle
+- [ ] Charged particle beam
+- [ ] Chemical force microscopy
+- [ ] Chemical ionization
+- [ ] Chemical thermodynamics
+- [ ] Chézy formula
+- [ ] Chiral model
+- [ ] Chiral perturbation theory
+- [ ] Chiral symmetry breaking
+- [ ] Chirality (physics)
+- [ ] Chirped pulse amplification
+- [ ] Chord (aeronautics)
+- [ ] CHSH inequality
+- [ ] Circuit quantum electrodynamics
+- [ ] Circular dichroism
+- [ ] Circular orbit
+
 ### ויקיפדיה הרוסית — ערכי פיזיקה בלי מקבילה באנגלית ובעברית (24.12.2026)
 נבחרו מקטגוריות הפיזיקה בוויקיפדיה הרוסית ערכים שאין להם קישור בין-לשוני לאנגלית או לעברית (בלי ביוגרפיות, פרסים, מוסדות ותוכנה). לפני תרגום בודקים שוב אם יש ערך עברי בשם אחר, ואם יש ערך אנגלי מקביל שלא קושר.
 - [x] Эффект безызносности
