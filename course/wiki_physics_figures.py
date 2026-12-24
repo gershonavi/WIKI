@@ -34352,6 +34352,46 @@ def xb21_atomic_spacing():
     fig_.tight_layout()
     save('XB21-1-atomic-spacing')
 
+@fig('XB22-1-amo-physics')
+def xb22_amo_physics():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    # 1: Lorentz oscillator
+    w = np.linspace(0.5, 1.5, 600); g = 0.04
+    chi = 1 / (1 - w ** 2 - 1j * g * w)
+    a1.plot(w, 0.05 * chi.real, color=BLUE, lw=2, label='n - 1 (dispersion)')
+    a1.plot(w, 0.05 * chi.imag, color=RED, lw=2, label='kappa (absorption)')
+    a1.axhline(0, color='gray', lw=0.8)
+    a1.set_xlabel('omega / omega_0'); a1.set_ylabel('response (arb. units)')
+    a1.set_title('Lorentz oscillator: index rises, then dips across a line', fontsize=10); a1.legend(fontsize=8)
+    # 2: Planck vs Rayleigh-Jeans at 5800 K
+    lam = np.linspace(100e-9, 3000e-9, 500); T = 5800
+    hh, cc, kk = 6.62607015e-34, 2.99792458e8, 1.380649e-23
+    planck = 2 * hh * cc ** 2 / lam ** 5 / (np.exp(hh * cc / (lam * kk * T)) - 1)
+    rj = 2 * cc * kk * T / lam ** 4
+    a2.plot(lam * 1e9, planck / 1e13, color=BLUE, lw=2, label='Planck, T = 5800 K')
+    a2.plot(lam * 1e9, rj / 1e13, color=ORANGE, lw=2, ls='--', label='Rayleigh-Jeans (classical)')
+    a2.axvline(2.897771955e-3 / T * 1e9, color=GREEN, ls=':', lw=1.5, label='Wien peak 500 nm')
+    a2.set_ylim(0, 3); a2.set_xlabel('wavelength (nm)'); a2.set_ylabel('spectral radiance (1e13 W m^-3 sr^-1)')
+    a2.set_title('counting standing waves: the ultraviolet catastrophe and its cure', fontsize=10); a2.legend(fontsize=8)
+    # 3: hydrogen levels and Balmer lines
+    for n in range(1, 8):
+        E = -13.6057 / n ** 2
+        a3.hlines(E, 0, 1, color='black', lw=1)
+        if n <= 4:
+            a3.text(1.02, E, 'n = %d' % n, va='center', fontsize=8)
+    a3.text(1.02, 0.05, 'n = 5, 6, ...', va='bottom', fontsize=8)
+    Rinf = 10973731.568160 / (1 + 1 / 1836.15267343)
+    cols = [RED, GREEN, BLUE, 'purple']
+    for i, n in enumerate(range(3, 7)):
+        lamn = 1 / (Rinf * (0.25 - 1 / n ** 2)) * 1e9
+        x = 0.15 + 0.18 * i
+        a3.annotate('', xy=(x, -13.6057 / 4), xytext=(x, -13.6057 / n ** 2), arrowprops=dict(arrowstyle='->', color=cols[i], lw=1.8))
+        a3.text(x + 0.01, -2.4 - 0.55 * i, '%.1f nm' % lamn, color=cols[i], fontsize=8)
+    a3.set_xlim(0, 1.25); a3.set_ylim(-14.5, 0.5); a3.set_xticks([])
+    a3.set_ylabel('energy (eV)'); a3.set_title('hydrogen: Balmer lines from E_n = -13.6 eV / n^2', fontsize=10)
+    fig_.tight_layout()
+    save('XB22-1-amo-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

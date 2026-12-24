@@ -713,7 +713,7 @@
 - [x] Atomic layer deposition
 - [x] Atomic manipulation
 - [x] Atomic spacing
-- [ ] Atomic, molecular, and optical physics
+- [x] Atomic, molecular, and optical physics
 - [ ] Attenuation coefficient
 - [ ] Attosecond physics
 - [ ] Atwood machine

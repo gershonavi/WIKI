@@ -1946,3 +1946,12 @@
 - Lead: the spacing is "extremely large compared to the size of the atomic nucleus" — a number would help (C–C 1.54 Å vs a carbon nucleus of ≈ 2.7 fm, ratio ≈ 5 × 10⁴).
 - Example: "Bond length can be determined ... by using the atomic radii" — this works for covalent radii of non-polar bonds; polar bonds (e.g. Si–O, 1.61 Å vs 1.77 Å from radii) need a correction.
 - Status: proposed, not yet edited.
+
+## 602. Atomic, molecular, and optical physics
+- History: "This theory was developed by John Dalton in the 18th century" — Dalton's atomic theory dates from 1803–1808, i.e. the 19th century.
+- History: "an atom has a central pointlike proton" (Rutherford, 1911) — Rutherford inferred a small positive nucleus; the proton was identified and named only around 1917–1920.
+- History: "spectra of sunlight the due to the unknown element of Helium" — garbled ("the" should be removed).
+- History: spectral lines "notably by Joseph von Fraunhofer, Fresnel, and others" — Fresnel worked on wave optics, not spectral lines; Kirchhoff and Bunsen are the usual names here.
+- Molecular physics: "pure rotational spectra are in the far infrared region (about 30 - 150 μm)" — only for light hydrides; for most molecules they lie in the microwave/millimetre range (e.g. CO J = 0→1 at 2.6 mm).
+- Atomic and molecular physics: "electronic properities" — typo.
+- Status: proposed, not yet edited.
