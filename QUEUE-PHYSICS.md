@@ -727,7 +727,7 @@
 - [x] Available energy (particle collision)
 - [x] B − L
 - [x] Back-reaction
-- [ ] Background noise
+- [x] Background noise
 - [ ] Backscatter
 - [ ] Bagger–Lambert–Gustavsson action
 - [ ] Bak–Sneppen model

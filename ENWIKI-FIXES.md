@@ -2040,3 +2040,9 @@
 - Cosmology: "a measure of the non-commutativity of the averaging procedure ... and the dynamical evolution of spatial slices" — the usual concrete measure is Buchert's kinematical backreaction Q_D = (2/3)(⟨θ²⟩ − ⟨θ⟩²) − 2⟨σ²⟩; quoting it would make the statement testable.
 - Cosmology: "The existence of a homogeneity length scale can be considered to be that at which the calculations with and without backreaction give the same results" — the sentence is garbled ("the existence ... can be considered to be that ... scale").
 - Status: proposed, not yet edited.
+
+## 616. Background noise
+- The lead and the "Description" section repeat the same two sentences ("Background noise is a form of noise pollution or interference; it is any sound other than the sound being monitored").
+- Importance: "Background noise is an important concept in setting noise levels" — the quantitative point is missing: incoherent levels add in power (60 dB + 60 dB = 63 dB), and a source can be measured only if it is well above the background (a 3 dB margin needs a 3 dB correction, 10 dB needs 0.46 dB).
+- Other uses: "The study of avoiding, reducing or using signal noise is information theory" — information theory is the study of information and channel capacity; noise reduction is mostly signal processing. The Shannon–Hartley limit C = B log₂(1 + S/N) is the relevant link.
+- Status: proposed, not yet edited.

@@ -34845,6 +34845,32 @@ def xb35_back_reaction():
     fig_.tight_layout()
     save('XB35-1-back-reaction')
 
+@fig('XB36-1-background-noise')
+def xb36_background_noise():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    d = np.linspace(0.3, 20, 300)
+    a1.plot(d, 10 * np.log10(1 + 10 ** (-d / 10)), color=BLUE, lw=2, label='added to the louder source (dB)')
+    a1.plot(d, -10 * np.log10(1 - 10 ** (-d / 10)), color=RED, lw=2, label='correction for background (dB)')
+    a1.axvline(10, color='gray', ls=':', lw=1)
+    a1.set_ylim(0, 7); a1.set_xlabel('level difference, total minus background (dB)'); a1.set_ylabel('dB')
+    a1.set_title('incoherent sources add in power, not in dB', fontsize=10); a1.legend(fontsize=8)
+    snr = np.linspace(-10, 40, 300)
+    a2.plot(snr, np.log2(1 + 10 ** (snr / 10)), color=BLUE, lw=2)
+    a2.plot([30], [np.log2(1001)], 'o', color=RED); a2.annotate('30 dB: 9.97 bit/s/Hz\n(3 kHz phone line: 29.9 kbit/s)', (30, np.log2(1001)), textcoords='offset points', xytext=(-170, 10), fontsize=8)
+    a2.set_xlabel('signal to background noise (dB)'); a2.set_ylabel('capacity per hertz (bit/s/Hz)')
+    a2.set_title('Shannon: C = B log2(1 + S/N)', fontsize=10)
+    hh, kk, cc, T = 6.62607015e-34, 1.380649e-23, 2.99792458e8, 2.7255
+    nu = np.logspace(9, 12.2, 400)
+    I = 2 * hh * nu ** 3 / cc ** 2 / (np.exp(hh * nu / (kk * T)) - 1)
+    a3.loglog(nu / 1e9, I * 1e20, color=BLUE, lw=2, label='black body at 2.7255 K')
+    a3.loglog(nu / 1e9, 2 * kk * T * nu ** 2 / cc ** 2 * 1e20, color=ORANGE, ls='--', lw=1.2, label='Rayleigh-Jeans limit')
+    a3.axvline(4.08, color=RED, ls=':', lw=1.5, label='Penzias-Wilson, 4.08 GHz')
+    a3.axvline(160.23, color=GREEN, ls=':', lw=1.5, label='peak 160.2 GHz')
+    a3.set_ylim(1e-1, 2e3); a3.set_xlabel('frequency (GHz)'); a3.set_ylabel('spectral radiance (MJy / sr)')
+    a3.set_title('the cosmic microwave background', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB36-1-background-noise')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
