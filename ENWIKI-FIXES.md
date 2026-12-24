@@ -2012,3 +2012,14 @@
 - Detection: "Auroral chorus can be detected primarily around the magnetic equator" — chorus is *generated* near the magnetic equator of the field lines (in space); ground stations detect it at mid-to-high latitudes, as the next sentences say. The wording reads as if it meant Earth's geomagnetic equator.
 - Lead and Explanation: the article mixes the electromagnetic VLF chorus with reports of audible "auroral sounds" (hissing, crackling, infrasound correlations); these are different phenomena and should be separated.
 - Status: proposed, not yet edited.
+
+## 611. Autocollimation
+- Diverging-lens method: "The distance found is the (negative) focal length of the diverging lens" — the relevant distance is from the diverging lens to the former screen position (the converging lens's image point), not to the mirror; the sentence before speaks of "such a distance to the mirror", which makes it ambiguous.
+- Principle: "the image I is displaced laterally from the origin 0" — "0" (zero) should be the letter "O" used just before.
+- Status: proposed, not yet edited.
+
+## 612. Autocollimator
+- Total station autocollimator: "The concept of autocollimation ... was conceived about a century ago for non-contact measurements of angles, as done in total stations" — total stations measure angles to remote targets with theodolite circles and EDM, not by autocollimation; the comparison is misleading.
+- Total station autocollimator: "development in interalingment" — typo for "inter-alignment"; the same paragraph reads like promotional text for one manufacturer.
+- Lead: an "up to 100 times more resolution" (0.01″) electronic autocollimator must locate the image to ≈ 29 nm at f = 300 mm, far below the 3.2″ Airy radius of a 50 mm aperture — worth saying that this comes from centroiding, not from optical resolution.
+- Status: proposed, not yet edited.

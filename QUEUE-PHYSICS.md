@@ -722,8 +722,8 @@
 - [x] Auditory masking
 - [x] Aufbau principle
 - [x] Auroral chorus
-- [ ] Autocollimation
-- [ ] Autocollimator
+- [x] Autocollimation
+- [x] Autocollimator
 - [ ] Available energy (particle collision)
 - [ ] B − L
 - [ ] Back-reaction

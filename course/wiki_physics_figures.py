@@ -34689,6 +34689,76 @@ def xb30_auroral_chorus():
     fig_.tight_layout()
     save('XB30-1-auroral-chorus')
 
+@fig('XB31-1-autocollimation')
+def xb31_autocollimation():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(14, 4.6))
+    # 1: tilt -> 2 theta -> displacement
+    f = 4.0; th = np.radians(4)
+    a1.plot([0, 0], [-1.3, 1.3], color=BLUE, lw=3); a1.text(0.05, 1.35, 'objective, focal length f', fontsize=8, color=BLUE)
+    a1.plot([-f], [0], 'o', color=RED); a1.text(-f - 0.6, 0.15, 'O (source / reticle)', fontsize=8, color=RED)
+    for y in (-1.0, 0.0, 1.0):
+        a1.plot([-f, 0], [0, y], color=ORANGE, lw=1)
+        a1.plot([0, 3.0], [y, y], color=ORANGE, lw=1)
+    mx = 3.0
+    a1.plot([mx - 1.4 * np.sin(th), mx + 1.4 * np.sin(th)], [-1.4 * np.cos(th), 1.4 * np.cos(th)], color='black', lw=3)
+    a1.text(mx + 0.1, 1.45, 'mirror tilted by theta', fontsize=8)
+    d = 2 * th * f
+    for y in (-1.0, 0.0, 1.0):
+        a1.plot([mx, 0], [y, y - 2 * th * mx], color=GREEN, lw=1, ls='--')
+        a1.plot([0, -f], [y - 2 * th * mx, -d], color=GREEN, lw=1, ls='--')
+    a1.plot([-f], [-d], 'o', color=GREEN); a1.text(-f + 0.1, -d - 0.25, 'I (image)', fontsize=8, color=GREEN)
+    a1.annotate('', xy=(-f - 0.4, -d), xytext=(-f - 0.4, 0), arrowprops=dict(arrowstyle='<->', lw=1.2))
+    a1.text(-f - 1.3, -d / 2 - 0.05, 'd = 2 theta f', fontsize=9)
+    a1.set_xlim(-5.6, 4.2); a1.set_ylim(-1.8, 1.8); a1.axis('off')
+    a1.set_title('a tilt of theta turns the returning beam by 2 theta', fontsize=10)
+    # 2: diverging-lens focal length method
+    f1 = 1.0; fd = -0.5
+    a2.plot([0, 0], [-1, 1], color=BLUE, lw=3); a2.text(-0.25, 1.1, 'converging, f1', fontsize=8, color=BLUE)
+    a2.plot([-2], [0], 'o', color=RED); a2.text(-2.3, -0.25, 'source at 2 f1', fontsize=8, color=RED)
+    xi = 2.0; xd = xi + fd
+    for y in (-0.8, 0.8):
+        a2.plot([-2, 0], [0, y], color=ORANGE, lw=1)
+        yd = y * (1 - xd / xi)
+        a2.plot([0, xd], [y, yd], color=ORANGE, lw=1)
+        a2.plot([xd, 2.6], [yd, yd], color=ORANGE, lw=1)
+        a2.plot([xd, xi], [yd, 0], color='gray', lw=0.8, ls=':')
+    a2.plot([xd, xd], [-0.7, 0.7], color=RED, lw=3); a2.text(xd - 0.3, 0.8, 'diverging lens', fontsize=8, color=RED)
+    a2.plot([2.6, 2.6], [-0.8, 0.8], color='black', lw=3); a2.text(2.4, 0.9, 'mirror', fontsize=8)
+    a2.plot([xi], [0], 'x', color=GREEN, ms=8); a2.text(xi - 0.25, -0.3, 'old image point', fontsize=8, color=GREEN)
+    a2.annotate('', xy=(xi, -0.55), xytext=(xd, -0.55), arrowprops=dict(arrowstyle='<->', lw=1.2))
+    a2.text(xd + 0.05, -0.75, '|f_d|', fontsize=9)
+    a2.set_xlim(-2.6, 3.0); a2.set_ylim(-1.2, 1.3); a2.axis('off')
+    a2.set_title('collimated between lens and mirror: distance to old image = |f_d|', fontsize=10)
+    fig_.tight_layout()
+    save('XB31-1-autocollimation')
+
+
+@fig('XB32-1-autocollimator')
+def xb32_autocollimator():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    asec = np.pi / 648000
+    th = np.linspace(0, 20, 200)
+    for fmm, col in [(100, GREEN), (300, BLUE), (500, ORANGE)]:
+        a1.plot(th, 2 * th * asec * fmm * 1000, color=col, lw=2, label='f = %d mm' % fmm)
+    a1.set_xlabel('mirror tilt (arcseconds)'); a1.set_ylabel('image shift (um)')
+    a1.set_title('d = 2 theta f: 2.9 um per arcsecond at f = 300 mm', fontsize=10); a1.legend(fontsize=8)
+    L = np.linspace(0.2, 10, 300)
+    for D, col in [(25, GREEN), (50, BLUE), (100, ORANGE)]:
+        a2.semilogy(L, D / 1000 / (4 * L) / asec / 60, color=col, lw=2, label='aperture %d mm' % D)
+    a2.set_xlabel('working distance to mirror (m)'); a2.set_ylabel('measuring range (arcminutes, rough)')
+    a2.set_title('range shrinks as D / 4L', fontsize=10); a2.legend(fontsize=8)
+    x = np.arange(0, 1100, 100)
+    rng = np.random.default_rng(1)
+    ang = np.concatenate([[0], np.cumsum(rng.normal(0, 0.6, 10))])
+    h = np.concatenate([[0], np.cumsum(ang[1:] * asec * 100e3)])
+    a3.plot(x, h * 1000, 'o-', color=BLUE, lw=2, label='height from summed angle steps')
+    line = h[0] + (h[-1] - h[0]) * x / x[-1]
+    a3.plot(x, line * 1000, color='gray', ls='--', lw=1, label='end-point reference line')
+    a3.set_xlabel('position along guideway (mm)'); a3.set_ylabel('height (nm)')
+    a3.set_title('straightness: 1 arcsec over a 100 mm step = 485 nm', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB32-1-autocollimator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
