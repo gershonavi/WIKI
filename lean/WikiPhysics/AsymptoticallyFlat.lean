@@ -36,12 +36,10 @@ theorem isotropic_expansion (x : ℝ) :
 theorem tail_coefficient (M r : ℝ) : 4 * (M / (2 * r)) = 2 * M / r := by
   ring
 
+/-- 2GM☉/(c² · 1 AU) lies between 1.97e-8 and 1.98e-8 (stated with denominators cleared). -/
 theorem sun_at_earth :
-    (1.97e-8 : ℝ) < 2 * 1.32712440018e20 / (299792458 ^ 2 * 1.495978707e11) ∧
-      2 * 1.32712440018e20 / (299792458 ^ 2 * 1.495978707e11) < 1.98e-8 := by
-  have hpos : (0 : ℝ) < 299792458 ^ 2 * 1.495978707e11 := by positivity
-  constructor
-  · rw [lt_div_iff₀ hpos]; norm_num
-  · rw [div_lt_iff₀ hpos]; norm_num
+    (197 : ℝ) * (299792458 ^ 2 * 1495978707 * 100) < 2 * 132712440018 * 10 ^ 9 * 10 ^ 10 ∧
+      (2 : ℝ) * 132712440018 * 10 ^ 9 * 10 ^ 10 < 198 * (299792458 ^ 2 * 1495978707 * 100) := by
+  constructor <;> norm_num
 
 end WikiPhysics.AsymptoticallyFlat
