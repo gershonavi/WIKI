@@ -675,3 +675,4 @@ import WikiPhysics.BaseUnit
 import WikiPhysics.BCSTheory
 import WikiPhysics.BekensteinBound
 import WikiPhysics.BelavkinEquation
+import WikiPhysics.BellSpaceship
