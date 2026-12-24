@@ -33996,6 +33996,49 @@ def xb11_radiative_transfer_codes():
     fig_.tight_layout()
     save('XB11-1-radiative-transfer-codes')
 
+
+@fig('XB12-1-atmospheric-thermodynamics')
+def xb12_atmospheric_thermodynamics():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    Rv = 461.52; L = 2.501e6; Rd = 287.05; cp = 1004.7; g = 9.80665; eps = 0.622
+    Tc = np.linspace(-30, 40, 300)
+    mag = 6.1094 * np.exp(17.625 * Tc / (Tc + 243.04))
+    cc = 6.112 * np.exp(L / Rv * (1 / 273.15 - 1 / (Tc + 273.15)))
+    a1.semilogy(Tc, mag, color=BLUE, lw=2, label='Magnus fit')
+    a1.semilogy(Tc, cc, color=RED, ls='--', lw=1.5, label='Clausius-Clapeyron, constant L')
+    a1.set_xlabel('temperature (C)'); a1.set_ylabel('saturation vapour pressure (hPa)')
+    b1 = a1.twinx(); b1.plot(Tc, 100 * L / (Rv * (Tc + 273.15) ** 2), color=GREEN, lw=1.5)
+    b1.set_ylabel('growth rate (% per K)', color=GREEN); b1.set_ylim(5, 10)
+    a1.set_title('water vapour capacity', fontsize=10); a1.legend(fontsize=8, loc='upper left')
+    p = np.linspace(1000, 200, 801)
+    def profile(T0, moist):
+        T = np.empty_like(p); z = np.empty_like(p); T[0] = T0; z[0] = 0
+        for i in range(1, p.size):
+            dp = p[i] - p[i - 1]; Ti = T[i - 1]
+            if moist:
+                es = 6.112 * np.exp(17.67 * (Ti - 273.15) / (Ti - 29.65))
+                r = eps * es / (p[i - 1] - es)
+                dT = (Rd * Ti + L * r) / (p[i - 1] * (cp + L * L * r * eps / (Rd * Ti * Ti))) * dp
+            else:
+                dT = Rd * Ti / (cp * p[i - 1]) * dp
+            T[i] = Ti + dT; z[i] = z[i - 1] - Rd * Ti / (g * p[i - 1]) * dp
+        return T, z
+    Td, zd = profile(303.15, False); Tm, zm = profile(303.15, True)
+    a2.plot(Td - 273.15, zd / 1000, color=RED, lw=2, label='dry adiabat (9.8 K/km)')
+    a2.plot(Tm - 273.15, zm / 1000, color=BLUE, lw=2, label='saturated pseudo-adiabat')
+    zz = np.linspace(0, 11, 50); a2.plot(15 - 6.5 * zz, zz, color=INK, ls='--', lw=1.4, label='standard atmosphere (6.5 K/km)')
+    a2.set_xlim(-80, 35); a2.set_ylim(0, 12)
+    a2.set_xlabel('temperature (C)'); a2.set_ylabel('height (km)')
+    a2.set_title('parcel ascent from 30 C at 1000 hPa', fontsize=10); a2.legend(fontsize=8)
+    To = np.linspace(180, 260, 200)
+    for Ts, col in [(300, RED), (303, ORANGE)]:
+        a3.plot(To, 100 * (Ts - To) / Ts, color=col, lw=2, label='sea surface %d K' % Ts)
+    a3.plot([200], [100 / 3], 'o', color=INK); a3.text(203, 34, '33 percent', fontsize=8)
+    a3.set_xlabel('outflow temperature (K)'); a3.set_ylabel('Carnot efficiency (%)')
+    a3.set_title('tropical cyclone as a heat engine', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB12-1-atmospheric-thermodynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
