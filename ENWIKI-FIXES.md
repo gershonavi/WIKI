@@ -1845,3 +1845,10 @@
 - "свехтекучести" — typo ("сверхтекучести"); "а сосуде" — missing "в".
 - The two-fluid model is credited to Kapitsa alone; it is due to Tisza (1938) and Landau (1941), with Kapitsa's experiments.
 - Status: proposed, not yet edited.
+
+## 588. Atmospheric electricity
+- Thunderstorms: "about 10,000,000 kilowatt-hours (3.6e13 joule), which is equivalent to a 20-kiloton nuclear warhead" — 3.6e13 J is ≈ 8.6 kt of TNT (1 kt = 4.184e12 J), not 20 kt.
+- History: "[[Paul Herman]] (1804) theorized ... Peltier (1842) tested and confirmed Erman's idea" — the same person is spelled two ways; it is Paul Erman.
+- "Magnetoplasmaionic Engine" section: unsourced description of a conceptual propulsion system, unrelated to atmospheric electricity as a science; candidate for removal.
+- Description vs. intro: the ionosphere potential is given as "about 400,000 volts" in the lead; most sources give ≈ 250 kV (range 200–300 kV).
+- Status: proposed, not yet edited.
