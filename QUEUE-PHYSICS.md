@@ -726,7 +726,7 @@
 - [x] Autocollimator
 - [x] Available energy (particle collision)
 - [x] B − L
-- [ ] Back-reaction
+- [x] Back-reaction
 - [ ] Background noise
 - [ ] Backscatter
 - [ ] Bagger–Lambert–Gustavsson action

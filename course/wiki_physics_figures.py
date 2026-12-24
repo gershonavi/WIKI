@@ -34816,6 +34816,35 @@ def xb34_b_minus_l():
     fig_.tight_layout()
     save('XB34-1-b-minus-l')
 
+@fig('XB35-1-back-reaction')
+def xb35_back_reaction():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    vals = [27.4518, 27.2845, 27.3217]
+    a1.bar([0, 1, 2], vals, color=[ORANGE, BLUE, GREEN])
+    for i, v in enumerate(vals):
+        a1.text(i, v + 0.005, '%.3f' % v, ha='center', fontsize=9)
+    a1.set_ylim(27.2, 27.5)
+    a1.set_xticks([0, 1, 2]); a1.set_xticklabels(['test particle\n(no recoil)', 'two-body\nG(M + m)', 'measured\nsidereal month'], fontsize=8)
+    a1.set_ylabel('period (days)'); a1.set_title('the Moon: Earth recoil shortens the month by 0.6%', fontsize=10)
+    # 2: classical collapse of a radiating atom
+    a0, re, c = 5.29177210903e-11, 2.8179403262e-15, 299792458.0
+    tc = a0 ** 3 / (4 * re ** 2 * c)
+    t = np.linspace(0, tc, 400)
+    a2.plot(t * 1e12, (a0 ** 3 - 4 * re ** 2 * c * t).clip(0) ** (1 / 3) / a0, color=BLUE, lw=2, label='r(t) with radiation reaction')
+    a2.axhline(1, color=ORANGE, ls='--', lw=1.5, label='no back-reaction: stable orbit')
+    a2.set_xlabel('time (ps)'); a2.set_ylabel('orbit radius / a0')
+    a2.set_title('classical hydrogen falls in after 15.6 ps', fontsize=10); a2.legend(fontsize=8)
+    # 3: black hole evaporation time
+    G, hb, Ms = 6.6743e-11, 1.054571817e-34, 1.98847e30
+    M = np.logspace(10, 31, 300)
+    a3.loglog(M, 5120 * np.pi * G ** 2 * M ** 3 / (hb * c ** 4) / 3.15576e7, color=BLUE, lw=2, label='5120 pi G^2 M^3 / (hbar c^4)')
+    a3.axhline(1.38e10, color=RED, ls='--', lw=1.5, label='age of the Universe')
+    a3.axvline(Ms, color='gray', ls=':', lw=1); a3.text(Ms * 1.3, 1e20, 'Sun', fontsize=8)
+    a3.set_xlabel('black hole mass (kg)'); a3.set_ylabel('evaporation time (years)')
+    a3.set_title('Hawking radiation acting back on the hole', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB35-1-back-reaction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

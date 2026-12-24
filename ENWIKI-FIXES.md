@@ -2034,3 +2034,9 @@
 - Relation to neutrinos: "Neutron-antineutron oscillations and specific nucleon–antinucleon conversion processes may be accessible through electron–deuteron scattering" — it does not say that n–n̄ oscillation changes B − L by 2, which is the reason it belongs in the article; neutrinoless double beta decay (ΔL = 2) is not mentioned at all.
 - Details: the relation X + 2Y_W = 5(B − L) holds only with the convention Q = T₃ + Y_W/2 and a particular sign/normalisation of X (X = 1 on the 10, −3 on the 5̄, 5 on the singlet); the article does not state either.
 - Status: proposed, not yet edited.
+
+## 615. Back-reaction
+- Lead: "back-reaction is often necessary to calculate the self-consistent behaviour of a particle or an object in an external field" — defines the need, not the concept; a definition (the change of the field or background caused by the object, fed back into the object's motion) and a standard example (two-body recoil, radiation reaction, Hawking evaporation) are missing.
+- Cosmology: "a measure of the non-commutativity of the averaging procedure ... and the dynamical evolution of spatial slices" — the usual concrete measure is Buchert's kinematical backreaction Q_D = (2/3)(⟨θ²⟩ − ⟨θ⟩²) − 2⟨σ²⟩; quoting it would make the statement testable.
+- Cosmology: "The existence of a homogeneity length scale can be considered to be that at which the calculations with and without backreaction give the same results" — the sentence is garbled ("the existence ... can be considered to be that ... scale").
+- Status: proposed, not yet edited.
