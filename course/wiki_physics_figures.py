@@ -35500,6 +35500,46 @@ def xb52_barycenter():
     fig_.tight_layout()
     save('XB52-1-barycenter')
 
+@fig('XB53-1-bao')
+def xb53_bao():
+    from scipy.integrate import quad
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    h = 0.674; om = 0.315; ob = 0.0493; c = 299792.458
+    Og = 2.47e-5 / h ** 2; Or = Og * (1 + 0.2271 * 3.046)
+    H = lambda z, Om=om, Ol=1 - om: 100 * h * np.sqrt(Om * (1 + z) ** 3 + Or * (1 + z) ** 4 + Ol)
+    k = np.logspace(-4, 1, 6000)
+    q = k / (om * h ** 2) * 1.0
+    T = np.log(1 + 2.34 * q) / (2.34 * q) * (1 + 3.89 * q + (16.1 * q) ** 2 + (5.46 * q) ** 3 + (6.71 * q) ** 4) ** -0.25
+    rd = 147.09
+    Pnw = k ** 0.965 * T ** 2
+    P = Pnw * (1 + 0.6 * np.sin(k * rd) / (k * rd) * np.exp(-(k * 8) ** 2) * (k > 0.01))
+    s = np.linspace(40, 200, 300)
+    def xi(Pk):
+        return np.array([np.trapezoid(Pk * k ** 2 * np.sinc(k * ss / np.pi), k) for ss in s])
+    x1 = xi(P); x0 = xi(Pnw)
+    nrm = x1[np.argmin(abs(s - 60))]
+    a1.plot(s, s ** 2 * x1 / nrm / 3600, color=BLUE, lw=2, label='with baryon acoustic feature')
+    a1.plot(s, s ** 2 * x0 / nrm / 3600, color='gray', ls='--', lw=1.5, label='no-wiggle reference')
+    a1.axvline(rd, color=RED, ls=':', lw=1.5); a1.text(rd + 2, a1.get_ylim()[1] * 0.85 if False else 0.2, 'r_d = 147 Mpc', color=RED, fontsize=8)
+    a1.set_xlabel('comoving separation s (Mpc)'); a1.set_ylabel('s^2 xi(s) (arbitrary units)')
+    a1.set_title('Correlation function, schematic (BAO amplitude exaggerated)', fontsize=10); a1.legend(fontsize=8)
+    zz = np.logspace(2.5, 5, 200)
+    Rf = lambda z: 3 * ob / (4 * Og) / (1 + z)
+    cs = lambda z: c / np.sqrt(3 * (1 + Rf(z)))
+    rs = [quad(lambda zp: cs(zp) / H(zp), z, np.inf, limit=200)[0] for z in zz]
+    a2.loglog(zz, rs, color=BLUE, lw=2)
+    a2.axvline(1059.9, color=RED, ls='--'); a2.text(1100, 30, 'drag epoch z = 1060', color=RED, fontsize=8)
+    a2.set_xlabel('redshift z'); a2.set_ylabel('comoving sound horizon r_s(z) (Mpc)')
+    a2.set_title('Distance sound travels before z (integral of c_s dt / a)', fontsize=10)
+    z2 = np.linspace(0.2, 2.5, 80)
+    for Om, col, lab in [(om, BLUE, 'Lambda-CDM (Omega_m = 0.315)'), (1.0, ORANGE, 'matter only (Omega_m = 1)')]:
+        DM = np.array([quad(lambda zp: c / H(zp, Om, 1 - Om), 0, zi)[0] for zi in z2])
+        a3.plot(z2, np.degrees(rd / DM), color=col, lw=2, label=lab)
+    a3.set_xlabel('redshift z'); a3.set_ylabel('angle subtended by r_d (deg)')
+    a3.set_title('BAO as a standard ruler: theta(z) = r_d / D_M(z)', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB53-1-bao')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

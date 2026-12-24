@@ -2142,3 +2142,9 @@
 - "Example with the Sun": R☉·M☉ ≈ 2.3 × 10¹¹ M⊕·km "≈ 1530 M⊕·AU" — 2.32 × 10¹¹ / 1.496 × 10⁸ ≈ 1550 M⊕·AU.
 - "If the four giant planets were on a straight line ... the combined center of mass would lie at about 1.17 solar radii ... above the Sun's surface" — ambiguous: the sum of the four contributions is ≈ 2.17 R☉ from the Sun's centre, i.e. 1.17 R☉ above the surface; stating both avoids misreading.
 - Status: proposed, not yet edited.
+
+## 633. Baryon acoustic oscillations
+- Cosmic sound: the sound waves move "with a speed slightly over half the speed of light" — c_s = c/√(3(1 + R)) is c/√3 ≈ 0.58c early on and falls to ≈ 0.45c at recombination (R ≈ 0.62 for Ω_bh² = 0.0224), i.e. slightly under half at the epoch that sets the ruler.
+- Early universe: "the size of BAO bubbles were 450,000 light-years (0.14 Mpc) in radius (490 million light-years today divided by z = 1089)" — dividing by z instead of 1 + z; also the Planck value r_d = 147.09 Mpc corresponds to ≈ 480 million light-years (490 Mly is 150 Mpc), and the relevant redshift for the ruler is the drag epoch z_d ≈ 1060, not z_* ≈ 1090.
+- The mean free path sentence carries an "explain" tag: its role is that the photon–baryon fluid is tightly coupled (mean free path ≪ sound horizon), which is why it can carry sound waves.
+- Status: proposed, not yet edited.

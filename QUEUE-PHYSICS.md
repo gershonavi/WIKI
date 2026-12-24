@@ -744,7 +744,7 @@
 - [x] Baroclinic instability
 - [x] Barotropic fluid
 - [x] Barycenter
-- [ ] Baryon acoustic oscillations
+- [x] Baryon acoustic oscillations
 - [ ] Base unit of measurement
 - [ ] BCS theory
 - [ ] Bekenstein bound
