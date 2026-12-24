@@ -44,10 +44,19 @@ lemma beta_bounds (β : ℝ) (hb0 : 0 < β)
     (0.0014637 : ℝ) < β ∧ β < 0.0014638 := by
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
+  have hc : Tsun * (2 * Real.pi / Pb) * (mp + mc) = (Tsun * 2 * (mp + mc) / Pb) * Real.pi := by
+    ring
+  have c0pos : 0 < Tsun * 2 * (mp + mc) / Pb := by unfold Tsun mp mc Pb; norm_num
   have t1 : (0.0014637 : ℝ) ^ 3 < β ^ 3 := by
-    rw [hb]; unfold Tsun Pb mp mc; nlinarith
+    rw [hb, hc]
+    calc (0.0014637 : ℝ) ^ 3 < (Tsun * 2 * (mp + mc) / Pb) * 3.141592 := by
+          unfold Tsun mp mc Pb; norm_num
+      _ < (Tsun * 2 * (mp + mc) / Pb) * Real.pi := mul_lt_mul_of_pos_left p1 c0pos
   have t2 : β ^ 3 < (0.0014638 : ℝ) ^ 3 := by
-    rw [hb]; unfold Tsun Pb mp mc; nlinarith
+    rw [hb, hc]
+    calc (Tsun * 2 * (mp + mc) / Pb) * Real.pi < (Tsun * 2 * (mp + mc) / Pb) * 3.141593 :=
+          mul_lt_mul_of_pos_left p2 c0pos
+      _ < (0.0014638 : ℝ) ^ 3 := by unfold Tsun mp mc Pb; norm_num
   constructor
   · by_contra h; push_neg at h
     have := pow_le_pow_left₀ hb0.le h 3; linarith
