@@ -736,7 +736,7 @@
 - [x] Ballistic coefficient
 - [x] Ballistic conduction
 - [x] Ballistic photon
-- [ ] Balmer series
+- [x] Balmer series
 - [ ] Band diagram
 - [ ] Band offset
 - [ ] Bargmann–Wigner equations

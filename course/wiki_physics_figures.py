@@ -35141,6 +35141,47 @@ def xb44_ballistic_photon():
     fig_.tight_layout()
     save('XB44-1-ballistic-photon')
 
+@fig('XB45-1-balmer-series')
+def xb45_balmer_series():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    RH = 10973731.568160 / (1 + 5.446170214e-4)
+    ms = np.arange(3, 31)
+    lv = 1e9 / (RH * (0.25 - 1 / ms ** 2))
+    cols = {3: '#d62728', 4: '#17becf', 5: '#1f3fbf', 6: '#7b2fbf'}
+    for m, l in zip(ms, lv):
+        a1.plot([l, l], [0, 1], color=cols.get(m, 'gray'), lw=2 if m < 7 else 0.8)
+    for m, l, nm in [(3, lv[0], 'H-alpha'), (4, lv[1], 'H-beta'), (5, lv[2], 'H-gamma'), (6, lv[3], 'H-delta')]:
+        a1.text(l, 1.04, nm, rotation=90, fontsize=8, ha='center', va='bottom')
+    a1.axvline(4e9 / RH, color='k', ls='--', lw=1); a1.annotate('series limit 364.7 nm (vacuum)', xy=(4e9 / RH, 0.35), xytext=(500, 0.35), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.8))
+    a1.axvspan(360, 400, color='gray', alpha=0.1); a1.text(362, 0.05, 'UV', fontsize=8)
+    a1.set_xlim(355, 680); a1.set_ylim(0, 1.35); a1.set_yticks([])
+    a1.set_xlabel('vacuum wavelength (nm)'); a1.set_title('Balmer lines from the Rydberg formula', fontsize=10)
+    air = {3: 656.279, 4: 486.135, 5: 434.0472, 6: 410.1734, 7: 397.0075, 8: 388.9064, 9: 383.5397}
+    mm = np.array(list(air.keys()))
+    def nair(lv_nm):
+        s2 = (1000 / lv_nm) ** 2
+        return 1 + 1e-8 * (8342.13 + 2406030 / (130 - s2) + 15997 / (38.9 - s2))
+    lvR = 1e9 / (RH * (0.25 - 1 / mm ** 2)); lvI = 1e9 / (10973731.568160 * (0.25 - 1 / mm ** 2))
+    meas = np.array(list(air.values()))
+    a2.plot(mm, (lvR / nair(lvR) - meas) * 1e3, 'o-', color=BLUE, label='R_H (reduced mass), air-corrected')
+    a2.plot(mm, (lvI / nair(lvI) - meas) * 1e3, 's-', color=RED, label='R_inf (infinite nuclear mass)')
+    a2.plot(mm, (lvR - meas) * 1e3, '^-', color=ORANGE, label='R_H, no air correction')
+    a2.axhline(0, color='gray', lw=0.8)
+    a2.set_yscale('symlog', linthresh=10)
+    a2.set_xlabel('upper level m'); a2.set_ylabel('theory - measured (pm)')
+    a2.set_title('Residuals against the tabulated air wavelengths', fontsize=10); a2.legend(fontsize=8)
+    k = 1.380649e-23; hh = 6.62607015e-34; me = 9.1093837e-31; eV = 1.602176634e-19
+    T = np.linspace(4000, 25000, 1000)
+    for Pe, col in [(2.0, GREEN), (20.0, BLUE), (200.0, ORANGE)]:
+        Lam = hh / np.sqrt(2 * np.pi * me * k * T)
+        S = k * T / (Pe * Lam ** 3) * np.exp(-13.598 * eV / (k * T))
+        f2 = 4 * np.exp(-10.199 * eV / (k * T)) / (1 + S)
+        a3.plot(T, f2 * 1e6, color=col, lw=2, label='P_e = %g Pa' % Pe)
+    a3.set_xlabel('stellar surface temperature (K)'); a3.set_ylabel('fraction of H atoms in n = 2 (x 1e-6)')
+    a3.set_title('Saha-Boltzmann: Balmer absorption peaks near 10 000 K', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB45-1-balmer-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2094,3 +2094,9 @@
 - OCT is listed among systems that "rely on ballistic photon detection"; in OCT the detected light is backscattered once in the sample (singly scattered, path-length selected by coherence gating), so it is not ballistic in the transmission sense. The article should say that OCT selects minimally scattered (ballistic in the sense of no additional scattering) backscattered light.
 - "Due to the exponential reduction of ballistic photons as thickness of the scattering medium increases" — the law and the scale are not given: N = N₀ exp(−(μ_s + μ_a)L); in tissue (μ_s ≈ 10 mm⁻¹) this limits ballistic imaging to a few millimetres (roughly 20–40 scattering mean free paths), which explains the "limited imaging depth" mentioned earlier.
 - Status: proposed, not yet edited.
+
+## 625. Balmer series
+- "Balmer's formula": the constant "B = 364.50682 nm" is not Balmer's value; it is 4/R∞ (infinite nuclear mass, vacuum). Balmer fitted Ångström's air wavelengths and gave 3645.6 Å (364.56 nm); the value for hydrogen in air is 4/(R_H·n_air) ≈ 364.60 nm. The closing statement "this value, for an infinitely heavy nucleus, is 4/(3.6450682e−7 m) = 10973731.57 m⁻¹" mixes the two: the Balmer series of hydrogen needs R_H = R∞/(1 + mₑ/mₚ) = 10967758 m⁻¹.
+- Table and lead: the series limit "364.5 nm" (∞→2, "Balmer break") is the R∞ vacuum value; for hydrogen it is 364.705 nm in vacuum and 364.60 nm in air, while the other entries of the same row are air wavelengths.
+- Overview: "n refers to the radial quantum number or principal quantum number" — the radial quantum number is n − l − 1, not n; only the principal quantum number is meant.
+- Status: proposed, not yet edited.
