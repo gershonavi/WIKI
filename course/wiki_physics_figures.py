@@ -33641,6 +33641,33 @@ def xa97_gunn_effect():
     fig_.tight_layout()
     save('XA97-1-gunn-effect')
 
+
+@fig('XA98-1-drain-vortex')
+def xa98_drain_vortex():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    Om = 7.2921e-5
+    lat = np.linspace(-90, 90, 361)
+    f = 2 * Om * np.sin(np.radians(lat))
+    a1.plot(lat, f * 1e4, color=BLUE, lw=2, label='Earth: f = 2 Omega sin(latitude)')
+    a1.axhspan(-20, 20, color=ORANGE, alpha=0.15, label='example of residual vorticity after filling (+/- 2e-3 1/s)')
+    a1.axhline(0, color=INK, lw=0.8)
+    a1.set_xlabel('latitude (deg)'); a1.set_ylabel('vertical vorticity (10^-4 1/s)')
+    a1.set_title('planetary vorticity is tiny next to stirring left over from filling', fontsize=10)
+    a1.legend(fontsize=7.5, loc='lower right')
+    a1.set_ylim(-22, 22)
+    r = np.logspace(-2, np.log10(0.5), 200)
+    R = 0.5
+    f45 = 2 * Om * np.sin(np.radians(45))
+    for w0, col, lab in [(f45 / 2, BLUE, 'only Earth rotation (45 deg N)'), (1e-3, RED, 'residual swirl 1e-3 rad/s')]:
+        w = w0 * (R / r) ** 2
+        a2.loglog(r * 100, w, color=col, lw=2, label=lab)
+    a2.axhline(2 * np.pi / 10, color=INK, ls=':', lw=1); a2.text(1.1, 0.7, 'one turn in 10 s', fontsize=8)
+    a2.set_xlabel('radius reached by the water (cm)'); a2.set_ylabel('angular velocity (rad/s)')
+    a2.set_title('angular-momentum conservation amplifies any initial rotation', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XA98-1-drain-vortex')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

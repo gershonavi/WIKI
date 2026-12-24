@@ -1790,3 +1790,9 @@
 - Missing: Kroemer criterion n0 L > ~1e12 cm^-2 and the dielectric-relaxation argument for domain growth.
 - (he.wikipedia, "דיודת גאן"): states that the effective mass in the "third band" is lower, so electrons there move faster — the reverse is true (the satellite valley is heavier and slower; that is what produces negative differential mobility).
 - Status: proposed, not yet edited.
+
+## 579. (ru.wikipedia) Закручивание воды при стоке
+- The article mentions the laboratory experiments without naming them; Shapiro (MIT, 1962, Nature 196, 1080) and Trefethen et al. (Sydney, 1965, Nature 207, 1084) are the standard references.
+- "число Россби слишком велико" is asserted without numbers; a one-line estimate (U ≈ 1 cm/s, L ≈ 0.5 m, f ≈ 7e-5 s^-1 → Ro ≈ 300) would make it concrete.
+- "Есть наблюдение, что ... однако в тексте статьи не приводится данных" — refers to "the article" without saying which (source missing).
+- Status: proposed, not yet edited.
