@@ -734,7 +734,7 @@
 - [x] Baker–Campbell–Hausdorff formula
 - [x] Ball-pen probe
 - [x] Ballistic coefficient
-- [ ] Ballistic conduction
+- [x] Ballistic conduction
 - [ ] Ballistic photon
 - [ ] Balmer series
 - [ ] Band diagram

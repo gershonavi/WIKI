@@ -2083,3 +2083,9 @@
 - History: Keill's challenge "supposes that air resistance increases exponentially to the velocity" — "in the duplicate ratio of the velocity" means proportional to the square of the velocity, not exponential (the article already flags this with clarify/verify tags).
 - General formula: the article writes F_D = ma with a positive sign and calls a "the acceleration experienced by the object"; it is the magnitude of the deceleration due to drag alone (gravity excluded), which should be stated since C_b = ρ_fluid v²/(2a) depends on it.
 - Status: proposed, not yet edited.
+
+## 623. Ballistic conduction
+- Sharvin resistance: "R_S = λ(ρ₁+ρ₂)/(2a)" is dimensionally wrong (Ω·m²/m = Ω·m, not Ω). For a circular contact of radius a between identical metals the Sharvin resistance is R_S = 4ρλ/(3πa²); the form ρ/(2a) (or (ρ₁+ρ₂)/(4a)) is the classical Maxwell spreading resistance. A dissimilar-metal Sharvin formula needs a cited source.
+- Landauer–Büttiker: "f′(E) is the deviation from the equilibrium electron distribution (perturbation)" — in the integral over the window between the two Fermi levels the integrand is the difference f_A(E) − f_B(E) of the contact distributions; calling f′ a "derivative-like perturbation" is confusing (the "citation needed" tag sits on the same sentence).
+- The key experiment is missing: conductance plateaus at N·2e²/h in GaAs quantum point contacts (van Wees et al. and Wharam et al., 1988).
+- Status: proposed, not yet edited.

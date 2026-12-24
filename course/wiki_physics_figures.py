@@ -35072,6 +35072,37 @@ def xb42_ballistic_coefficient():
     fig_.tight_layout()
     save('XB42-1-ballistic-coefficient')
 
+@fig('XB43-1-ballistic-conduction')
+def xb43_ballistic_conduction():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    Vg = np.linspace(-2.0, -0.6, 400)
+    E = (Vg + 2.0) * 10.0
+    for hw, col, lab in [(1.0, BLUE, 'sharp saddle, T = 0'), (3.0, ORANGE, 'smooth saddle / warmer')]:
+        G = sum(1 / (1 + np.exp(-2 * np.pi * (E - 3.0 * (n + 0.5)) / hw)) for n in range(6))
+        a1.plot(Vg, G, color=col, lw=2, label=lab)
+    for n in range(1, 5):
+        a1.axhline(n, color='gray', lw=0.6, ls=':')
+    a1.set_xlabel('gate voltage (V, model)'); a1.set_ylabel('conductance G / (2e^2/h)')
+    a1.set_title('Quantum point contact: plateaus at N x 2e^2/h (model)', fontsize=10); a1.legend(fontsize=8)
+    L = np.logspace(-2, 2, 200)
+    for M, col in [(1, BLUE), (2, GREEN)]:
+        a2.loglog(L, M / (1 + L), color=col, lw=2, label='M = %d modes: G = M G0 lambda / (lambda + L)' % M)
+        a2.loglog(L, M / L, color=col, ls='--', lw=1)
+    a2.axvline(1, color='gray', ls=':'); a2.text(1.1, 0.02, 'L = lambda', fontsize=8)
+    a2.set_xlabel('channel length L / mean free path'); a2.set_ylabel('G / G0')
+    a2.set_title('From ballistic (constant) to ohmic (G ~ 1/L)', fontsize=10); a2.legend(fontsize=8)
+    a = np.logspace(-9.5, -5.5, 200)
+    rho = 1.68e-8; lam = 39e-9
+    RS = 4 * rho * lam / (3 * np.pi * a ** 2); RM = rho / (2 * a)
+    a3.loglog(a * 1e9, RS, color=RED, lw=2, label='Sharvin (ballistic): 4 rho lambda / (3 pi a^2)')
+    a3.loglog(a * 1e9, RM, color=BLUE, lw=2, label='Maxwell (diffusive): rho / (2a)')
+    a3.loglog(a * 1e9, RS + RM, color='k', ls='--', lw=1.2, label='sum (simple interpolation)')
+    a3.axvline(39, color='gray', ls=':'); a3.text(42, 1e2, 'a = lambda (Cu)', fontsize=8)
+    a3.set_xlabel('contact radius a (nm)'); a3.set_ylabel('constriction resistance (ohm)')
+    a3.set_title('Copper point contact', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB43-1-ballistic-conduction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
