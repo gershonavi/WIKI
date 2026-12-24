@@ -34113,6 +34113,46 @@ def xb14_atom_optics():
     fig_.tight_layout()
     save('XB14-1-atom-optics')
 
+
+@fig('XB15-1-atom-probe')
+def xb15_atom_probe():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    rng = np.random.default_rng(3)
+    species = [  # (m/n, relative counts)
+        (53.9396 / 2, 0.058 * 70), (55.9349 / 2, 0.917 * 70), (56.9354 / 2, 0.021 * 70), (57.9333 / 2, 0.003 * 70),
+        (49.9460 / 2, 0.043 * 18), (51.9405 / 2, 0.838 * 18), (52.9407 / 2, 0.095 * 18), (53.9389 / 2, 0.024 * 18),
+        (57.9353 / 2, 0.68 * 10), (59.9308 / 2, 0.26 * 10), (12.0, 0.5), (6.0, 0.8), (1.008, 3.0)]
+    data = []
+    for m, w in species:
+        n = int(w * 3000); data.append(m + 0.02 * m / 27 * rng.standard_normal(n) + rng.exponential(0.04, n))
+    data = np.concatenate(data); bg = rng.uniform(0, 32, 20000)
+    a1.hist(np.concatenate([data, bg]), bins=np.arange(0, 32, 0.02), color=BLUE, histtype='stepfilled')
+    a1.set_yscale('log'); a1.set_xlabel('mass-to-charge (Da)'); a1.set_ylabel('counts per 0.02 Da')
+    for x, y, t in [(27.97, 6e4, 'Fe2+'), (24.8, 1.5e4, 'Cr2+'), (30.6, 1.5e4, 'Ni2+'), (12, 3e3, 'C+'), (6, 3e3, 'C2+'), (1, 8e3, 'H+')]:
+        a1.text(x, y, t, fontsize=8, ha='center')
+    a1.set_ylim(1, 1e5); a1.set_title('simulated spectrum of a stainless steel', fontsize=10)
+    e = 1.602176634e-19; u = 1.66053906660e-27
+    mq = np.linspace(0.5, 120, 400)
+    for V, col in [(5e3, RED), (10e3, BLUE), (15e3, GREEN)]:
+        a2.plot(mq, 0.1 * np.sqrt(mq * u / (2 * e * V)) * 1e9, color=col, lw=2, label='%d kV' % (V / 1e3))
+    a2.set_xlabel('mass-to-charge (Da)'); a2.set_ylabel('flight time over 10 cm (ns)')
+    a2.set_title('t = L sqrt(m / (2 n e V))', fontsize=10); a2.legend(fontsize=8)
+    R = 1.0; th = np.linspace(-np.pi / 4, np.pi / 4, 9)
+    phi = np.linspace(-np.pi / 2, np.pi / 2, 100)
+    a3.plot(R * np.cos(phi) - 1.0, R * np.sin(phi), color=INK, lw=2)
+    a3.fill_betweenx(R * np.sin(phi), -3, R * np.cos(phi) - 1.0, color=INK, alpha=0.15)
+    xi = 1.6
+    for t in th:
+        x0, y0 = np.cos(t) - 1.0, np.sin(t)
+        L = 8.0; ang = t / xi
+        a3.plot([x0, x0 + L * np.cos(ang)], [y0, y0 + L * np.sin(ang)], color=BLUE, lw=0.8)
+    a3.plot([7, 7], [-5, 5], color=RED, lw=3); a3.text(7.2, 4, 'detector', fontsize=8, color=RED)
+    a3.text(-2.8, 1.3, 'tip, radius r', fontsize=8)
+    a3.set_xlim(-3, 8.5); a3.set_ylim(-5, 5); a3.set_aspect('equal'); a3.axis('off')
+    a3.set_title('point projection, compression factor 1.6 (not to scale)', fontsize=10)
+    fig_.tight_layout()
+    save('XB15-1-atom-probe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

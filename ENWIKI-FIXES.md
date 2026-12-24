@@ -1895,3 +1895,11 @@
 - "Until 2006, the resolution of imaging systems based on atomic beams was not better than that of an optical microscope" — no source and unclear what changed in 2006.
 - Overview: "the 2009 review by Cronin, Jörg, and Pritchard" — the authors are Cronin, Schmiedmayer and Pritchard (Rev. Mod. Phys. 81, 1051 (2009)); "Jörg" is Schmiedmayer's first name.
 - Status: proposed, not yet edited.
+
+## 595. Atom probe
+- Ion flight: "noting that one amu is 1×10−27 kg, the mass-to-charge ratio ... becomes ~3.86 amu/charge" — 1 u = 1.66054×10⁻²⁷ kg; the quoted 3.86 is correct only with that value (with 1×10⁻²⁷ kg one would get 6.4).
+- Ion flight: "E = ½mU² = −neV1" and "m/n = −2eV1/U²" — with V1 the (positive) specimen voltage and e > 0 the minus signs make the mass negative; also "F = ne∇φ" should be F = −ne∇φ, inconsistent with the next line "ma = q∇φ".
+- "given a known flight distance. F, for the ion" — the distance is called f in the formulas; "F" clashes with the force.
+- Magnification: "The magnification in an atom is due to..." → "in an atom probe"; also the formula M = r_screen/r_tip omits the image compression factor (ξ ≈ 1.4–1.8), M = L/(ξ r).
+- "Let's say that for at a certain ionization voltage" — garbled; and "at 10~kV" contains a stray tilde.
+- Status: proposed, not yet edited.
