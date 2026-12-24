@@ -33094,6 +33094,26 @@ def xa79_apparent_horizon():
     a2.set_title('horizon-scale test at the Galactic centre')
     save('XA79-1-apparent-horizon')
 
+@fig('XA80-1-apparent-viscosity')
+def xa80_apparent_viscosity():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    g = np.logspace(-2, 3, 300)
+    a1.loglog(g, 1e-3 * np.ones_like(g), color=BLUE, lw=2, label='Newtonian (water, 1.0 mPa s)')
+    a1.loglog(g, 10 * g ** (0.4 - 1), color=GREEN, lw=2, label='shear thinning, k = 10, n = 0.4')
+    a1.loglog(g, 0.01 * g ** (1.5 - 1), color=RED, lw=2, label='shear thickening, k = 0.01, n = 1.5')
+    a1.loglog(g, 5.0 / g + 0.1, color=ORANGE, lw=2, label='Bingham, tau0 = 5 Pa, mu_p = 0.1 Pa s')
+    a1.set_xlabel('shear rate (1/s)'); a1.set_ylabel('apparent viscosity tau / shear rate (Pa s)')
+    a1.set_title('apparent viscosity depends on shear rate')
+    a1.legend(fontsize=7)
+    r = np.linspace(-1, 1, 300)
+    for n, c in ((1.0, BLUE), (0.5, GREEN), (0.2, ORANGE), (2.0, RED)):
+        u = (3 * n + 1) / (n + 1) * (1 - np.abs(r) ** ((n + 1) / n))
+        a2.plot(u, r, color=c, lw=2, label='n = %.1f' % n)
+    a2.set_xlabel('velocity / mean velocity'); a2.set_ylabel('r / R')
+    a2.set_title('pipe flow of power-law fluids (same flow rate)')
+    a2.legend(fontsize=8)
+    save('XA80-1-apparent-viscosity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

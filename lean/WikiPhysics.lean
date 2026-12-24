@@ -598,3 +598,4 @@ import WikiPhysics.AntimatterLorentzTests
 import WikiPhysics.Antiresonance
 import WikiPhysics.Anyon
 import WikiPhysics.ApparentHorizon
+import WikiPhysics.ApparentViscosity
