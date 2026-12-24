@@ -596,3 +596,4 @@ import WikiPhysics.AntisymmetricOperator
 import WikiPhysics.Antibubble
 import WikiPhysics.AntimatterLorentzTests
 import WikiPhysics.Antiresonance
+import WikiPhysics.Anyon

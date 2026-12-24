@@ -33041,6 +33041,28 @@ def xa77_antiresonance():
     a2.set_title('parallel LC wave trap (10 uH, 100 pF, 1 ohm)')
     save('XA77-1-antiresonance')
 
+@fig('XA78-1-anyon')
+def xa78_anyon():
+    fig_ = plt.figure(figsize=(11, 4.4))
+    a1 = fig_.add_subplot(1, 2, 1, projection='3d')
+    t = np.linspace(0, 1, 300)
+    for ph, c in ((0, BLUE), (np.pi, RED)):
+        ang = ph + 2 * np.pi * t
+        a1.plot(np.cos(ang) * 0.6, np.sin(ang) * 0.6, t, color=c, lw=2.5)
+    a1.set_xlabel('x'); a1.set_ylabel('y'); a1.set_zlabel('time')
+    a1.set_title('worldlines in 2+1 dimensions: a double exchange\n(one full braid) cannot be undone without crossing', fontsize=9)
+    a2 = fig_.add_subplot(1, 2, 2)
+    a2.errorbar([0.31], [1], xerr=[[0.02], [0.04]], fmt='o', color=GREEN, capsize=5)
+    a2.text(0.31, 1.12, 'Purdue interferometer 2020 (nu = 1/3)', ha='center', fontsize=8, color=GREEN)
+    a2.axvline(1 / 3, color=BLUE, lw=1.5)
+    a2.text(1 / 3 + 0.01, 0.55, 'Laughlin anyons:\n2 theta / 2 pi = 1/3', color=BLUE, fontsize=8)
+    a2.axvline(0, color=RED, lw=1.5, ls='--')
+    a2.text(0.01, 0.55, 'bosons and fermions:\nfull braid gives 1', color=RED, fontsize=8)
+    a2.set_xlim(-0.05, 0.6); a2.set_ylim(0.3, 1.4); a2.set_yticks([])
+    a2.set_xlabel('braiding phase / 2 pi')
+    a2.set_title('measured anyonic braiding phase')
+    save('XA78-1-anyon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
