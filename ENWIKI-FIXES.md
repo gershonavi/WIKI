@@ -2208,7 +2208,7 @@
 
 ## 643. Bickley jet
 - Self-similar solution: "M = 72ν²ρ ∫₀^∞ sech⁴η dη = 48ν²ρα³" drops a factor α³ in the middle expression. With F = α tanh αη, ∫F'² dη = α³ ∫ sech⁴ξ dξ = (2/3)α³, so it should read M = 72ν²ρα³ ∫₀^∞ sech⁴ξ dξ = 48ν²ρα³.
-- The text "<nowiki>URL [[self-similar solution]] is obtained…" in the raw wikitext contains a stray <nowiki> wrapper around the opening of the section (the source shows "<nowiki>" before the sentence), which hides the link; it should be removed.
+- The section "Self-similar solution" opens with "<nowiki>https://sites.ualberta.ca/~gswaters/Publications/abstracts/bickley.pdfThe</nowiki> [[self-similar solution]]…": a URL pasted into the text and glued to "The", wrapped in nowiki, so the reader sees a raw URL fused to the first word. The URL should be removed (or turned into a proper <ref>) and the sentence should start "The [[self-similar solution]]".
 - The first integrals F'' + 2FF' = 0 and F' + F² = α² (using F(0) = F''(0) = 0) are not shown; "The exact solution is given by" appears without derivation.
 - "Proof of constant axial momentum flux": after using the identity, both integrals combine to d/dx∫u² dy only because ∫∂(uv)/∂y dy = 0; this boundary term is not mentioned.
 - Status: proposed, not yet edited.
