@@ -741,7 +741,7 @@
 - [x] Band offset
 - [x] Bargmann–Wigner equations
 - [x] Barnes–Hut simulation
-- [ ] Baroclinic instability
+- [x] Baroclinic instability
 - [ ] Barotropic fluid
 - [ ] Barycenter
 - [ ] Baryon acoustic oscillations

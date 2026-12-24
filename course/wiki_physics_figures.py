@@ -35383,6 +35383,40 @@ def xb49_barnes_hut():
     fig_.tight_layout()
     save('XB49-1-barnes-hut')
 
+@fig('XB50-1-baroclinic-instability')
+def xb50_baroclinic_instability():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    mu = np.linspace(0.01, 3.2, 1000)
+    with np.errstate(invalid='ignore'):
+        g = np.sqrt(np.maximum(-(mu / 2 - 1 / np.tanh(mu / 2)) * (mu / 2 - np.tanh(mu / 2)), 0))
+    a1.plot(mu, g, color=BLUE, lw=2)
+    i = g.argmax()
+    a1.plot([mu[i]], [g[i]], 'o', color=RED); a1.text(mu[i] + 0.05, g[i] + 0.01, 'max 0.31 at kR = 1.61', fontsize=9)
+    a1.axvline(2.3994, color='gray', ls='--'); a1.text(2.43, 0.15, 'cutoff kR = 2.40', fontsize=8)
+    a1.set_xlabel('wavenumber k R  (R = N H / f)'); a1.set_ylabel('growth rate sigma N / (f Lambda)')
+    a1.set_title('Eady model: short waves are stable', fontsize=10)
+    y = np.linspace(0, 1, 50)
+    for c in np.linspace(-0.6, 1.0, 9):
+        a2.plot(y, c + 0.5 * y, color='gray', lw=1)
+    a2.text(0.62, 0.95, 'isopycnals, slope s', fontsize=8, color='gray')
+    a2.annotate('', xy=(0.9, 0.5 + 0.25 * 0.9 - 0.05), xytext=(0.1, 0.3 - 0.05), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a2.text(0.45, 0.33, 'C: slope between 0 and s (unstable)', fontsize=8, color=RED)
+    a2.annotate('', xy=(0.6, 0.9), xytext=(0.3, 0.2), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a2.text(0.05, 0.75, 'B: steeper than s (stable)', fontsize=8, color=BLUE)
+    a2.annotate('', xy=(0.9, 0.12), xytext=(0.1, 0.12), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a2.text(0.35, 0.04, 'horizontal: neutral energy', fontsize=8, color=GREEN)
+    a2.set_xlim(0, 1); a2.set_ylim(0, 1.05); a2.set_xlabel('y (towards the pole)'); a2.set_ylabel('z')
+    a2.set_title('Wedge of instability (sloping convection)', fontsize=10)
+    lat = np.linspace(5, 70, 200)
+    fcor = 2 * 7.2921e-5 * np.sin(np.radians(lat))
+    for c, col in [(1.5, GREEN), (2.5, BLUE), (3.5, ORANGE)]:
+        a3.semilogy(lat, c / fcor / 1e3, color=col, lw=2, label='c = %.1f m/s' % c)
+    a3.axhspan(10, 100, color='gray', alpha=0.12); a3.text(40, 60, 'mesoscale eddies 10-100 km', fontsize=8)
+    a3.set_xlabel('latitude (deg)'); a3.set_ylabel('first baroclinic Rossby radius R = c / f (km)')
+    a3.set_title('Ocean: eddy size follows R(latitude)', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB50-1-baroclinic-instability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

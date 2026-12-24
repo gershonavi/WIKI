@@ -2124,3 +2124,9 @@
 - "It is notable for having order O(n log n)" — the cost is O(n log n / θ³) in 3D (O(n log n / θ²) in 2D) and assumes a not too clustered distribution; the θ-dependence should be given.
 - The original reference (Barnes and Hut, Nature 324, 446, 1986) is not cited, and the DEGIMA sentence has a citation-needed tag.
 - Status: proposed, not yet edited.
+
+## 630. Baroclinic instability
+- Thermal-wind relations have the wrong signs: with f u = −(1/ρ₀)∂p/∂y, f v = (1/ρ₀)∂p/∂x and ∂p/∂z = −ρg one gets ∂u/∂z = +(g/ρ₀f)∂ρ/∂y and ∂v/∂z = −(g/ρ₀f)∂ρ/∂x. The article has the opposite signs; with them, density increasing poleward would give westerlies decreasing with height, contrary to the jet streams.
+- "f₀ the Coriolis-parameter at the equator according to the beta-plane approximation" — on a β-plane f₀ is the Coriolis parameter at the reference latitude of the expansion; at the equator f₀ = 0 and the criteria f₀²L²/(g′H) > 1 would never be satisfied.
+- "with U₁ and U₂ the slopes of the top and bottom layer" — U₁ and U₂ are the layer velocities, not slopes; and ΔU is defined as U₂ − U₁ after using U₁ − U₂ two lines earlier.
+- Status: proposed, not yet edited.
