@@ -33724,6 +33724,30 @@ def xb01_magnetoacoustic_emission():
     fig_.tight_layout()
     save('XB01-1-magnetoacoustic-emission')
 
+
+@fig('XB02-1-paper-folding')
+def xb02_paper_folding():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    n = np.arange(0, 16)
+    t = 0.1e-3
+    a1.semilogy(n, 2.0 ** n * t * 1e3, 'o-', color=BLUE, lw=2, label='stack thickness 2^n t (t = 0.1 mm)')
+    W = 210.0
+    a1.semilogy(n, W / 2.0 ** (n / 2), 's-', color=RED, lw=1.5, label='side of the folded A4 sheet (halved every two folds)')
+    a1.axvline(7, color=INK, ls=':', lw=1); a1.text(7.2, 1e3, 'thickness ~ side\nafter about 7 folds', fontsize=8)
+    a1.set_xlabel('number of folds n'); a1.set_ylabel('length (mm)')
+    a1.set_title('a folded sheet becomes a cube of paper', fontsize=10)
+    a1.legend(fontsize=7.5, loc='lower left')
+    nn = np.arange(1, 16)
+    L = np.pi * t / 6 * (2.0 ** nn + 4) * (2.0 ** nn - 1)
+    a2.semilogy(nn, L, 'o-', color=GREEN, lw=2, label='Gallivan: L = (pi t / 6)(2^n + 4)(2^n - 1)')
+    a2.plot([7], [L[6]], 'o', color=RED, ms=8); a2.text(7.3, L[6] / 3, '7 folds: 0.88 m', fontsize=8)
+    a2.plot([12], [L[11]], 'o', color=RED, ms=8); a2.text(12.3, L[11] / 3, '12 folds: 0.88 km', fontsize=8)
+    a2.set_xlabel('number of folds n (single direction)'); a2.set_ylabel('minimum strip length (m)')
+    a2.set_title('length of paper consumed by the curved folds', fontsize=10)
+    a2.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XB02-1-paper-folding')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
