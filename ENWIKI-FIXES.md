@@ -1992,3 +1992,10 @@
 - Dynamic range and SNR: SNR is first defined as "the ratio between the maximum level a component can accommodate and the noise level", then two paragraphs later as "the ratio between the noise floor and an arbitrary reference level" — the first definition is that of dynamic range.
 - Digital: jitter causes "non-linear distortion (FM modulation)" — sampling-time errors act as phase modulation; "FM modulation" is also redundant.
 - Status: proposed, not yet edited.
+
+## 608. Auditory masking
+- Mechanisms: "Cubic difference tones are calculated by the sum. 2F1 – F2" — 2F1 − F2 is a difference, not a sum; it arises from the cubic term of the ear's non-linearity ((cos a + cos b)³ contains (3/4) cos(2a − b)). The "Definition needed"/"Clarify" tags could be resolved this way.
+- Critical bandwidth: "a peak in the pattern of vibration at a specific place on the cilia inside the basilar membrane" — the hair cells (with their stereocilia) sit on the basilar membrane; the cilia are not inside it.
+- Lower frequencies: "This is used in MP3 files ... Parts of the signals which are outside the critical bandwidth are represented with reduced precision" — MP3 coarsens components that fall below the masked threshold computed from the signal, not components "outside the critical bandwidth".
+- Simultaneous masking: "two sine tones at 440 and 450 Hz ... cannot be perceived clearly when presented simultaneously" — they are heard as one tone at 445 Hz beating at 10 Hz; saying so would be clearer.
+- Status: proposed, not yet edited.

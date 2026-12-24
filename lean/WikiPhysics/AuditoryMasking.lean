@@ -13,7 +13,7 @@ auditory filter. Glasberg and Moore summarised them by ERB(f) = 24.7 (4.37 f/kHz
 * `zwicker_excluded`: Zwicker's classical critical bandwidth at 1 kHz, 162 Hz (computed
   outside Lean from 25 + 75 (1 + 1.4 f²)^0.69), lies outside the bar.
 * `fletcher_excluded`: Fletcher's 1940 estimate from the critical ratio, about 63 Hz at
-  1 kHz (taken as given), lies outside the bar — critical-ratio bands are about 2.5 times
+  1 kHz (taken as given), lies outside the bar — critical-ratio bands are about two times
   too narrow.
 -/
 

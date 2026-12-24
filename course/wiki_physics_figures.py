@@ -34574,6 +34574,41 @@ def xb27_audio_system_measurements():
     fig_.tight_layout()
     save('XB27-1-audio-system-measurements')
 
+@fig('XB28-1-auditory-masking')
+def xb28_auditory_masking():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    def bark(f):
+        return 13 * np.arctan(0.00076 * f) + 3.5 * np.arctan((f / 7500) ** 2)
+    f = np.logspace(np.log10(50), np.log10(16000), 600); k = f / 1000
+    quiet = 3.64 * k ** -0.8 - 6.5 * np.exp(-0.6 * (k - 3.3) ** 2) + 1e-3 * k ** 4
+    a1.semilogx(f, quiet, color='gray', lw=1.5, label='threshold in quiet')
+    zm = bark(1000.0)
+    for L, col in [(40, GREEN), (60, BLUE), (80, RED)]:
+        dz = bark(f) - zm
+        su = 24 + 230 / 1000 - 0.2 * L
+        spread = np.where(dz < 0, L + 27 * dz, L - su * dz) - 10
+        a1.semilogx(f, np.maximum(spread, quiet), color=col, lw=2, label='1 kHz masker at %d dB' % L)
+    a1.set_ylim(-10, 90); a1.set_xlabel('frequency (Hz)'); a1.set_ylabel('masked threshold (dB SPL)')
+    a1.set_title('upward spread of masking grows with level', fontsize=10); a1.legend(fontsize=8)
+    # 2: ERB and Zwicker critical band
+    f = np.logspace(np.log10(50), np.log10(15000), 400)
+    a2.loglog(f, 24.7 * (4.37 * f / 1000 + 1), color=BLUE, lw=2, label='ERB, Glasberg-Moore: 24.7 (4.37 f/kHz + 1)')
+    a2.loglog(f, 25 + 75 * (1 + 1.4 * (f / 1000) ** 2) ** 0.69, color=ORANGE, lw=2, ls='--', label='critical band, Zwicker')
+    a2.plot([1000], [132.6], 'o', color=RED); a2.annotate('132.6 Hz at 1 kHz', (1000, 132.6), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    a2.set_xlabel('centre frequency (Hz)'); a2.set_ylabel('bandwidth (Hz)')
+    a2.set_title('auditory filter widths', fontsize=10); a2.legend(fontsize=8)
+    # 3: temporal masking schematic
+    t = np.linspace(-60, 400, 800)
+    on, off = 0, 200
+    pre = 60 * np.exp((t - on) / 5.0); post = 60 * np.exp(-(t - off) / 40.0)
+    thr = np.where(t < on, pre, np.where(t <= off, 60, post))
+    a3.plot(t, thr, color=BLUE, lw=2, label='masked threshold (schematic)')
+    a3.axvspan(on, off, color=ORANGE, alpha=0.2, label='masker on (200 ms)')
+    a3.set_ylim(0, 70); a3.set_xlabel('time (ms)'); a3.set_ylabel('threshold elevation (dB)')
+    a3.set_title('pre-masking ~20 ms, post-masking ~100 ms', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB28-1-auditory-masking')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -719,7 +719,7 @@
 - [x] Atwood machine
 - [x] Audio frequency
 - [x] Audio system measurements
-- [ ] Auditory masking
+- [x] Auditory masking
 - [ ] Aufbau principle
 - [ ] Auroral chorus
 - [ ] Autocollimation
