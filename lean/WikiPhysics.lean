@@ -622,3 +622,4 @@ import WikiPhysics.MagnetoacousticEmission
 import WikiPhysics.PaperFolding
 import WikiPhysics.Radiothermoluminescence
 import WikiPhysics.SpinSeebeck
+import WikiPhysics.TemperatureDrift
