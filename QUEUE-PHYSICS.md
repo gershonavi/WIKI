@@ -701,7 +701,7 @@
 המשך הרשימה האלפביתית של ערכי פיזיקה בחשיבות בינונית בוויקיפדיה האנגלית שאין להם ערך עברי (בלי ביוגרפיות, חברות, מוסדות וזכוכית, שיש להם רשימות משלהם). לפני תרגום בודקים שוב אם יש ערך עברי בשם אחר.
 - [x] Atmospheric electricity
 - [x] Atmospheric methane
-- [ ] Atmospheric optics
+- [x] Atmospheric optics
 - [ ] Atmospheric radiative transfer codes
 - [ ] Atmospheric thermodynamics
 - [ ] Atmospheric window

@@ -1859,3 +1859,11 @@
 - "Measurements of methane in the arctic in 2010 ... more than double at any time in the last 400,000 years" conflicts with the 800,000-year figure used elsewhere in the article.
 - Radiative forcing is defined as "the difference between solar irradiance absorbed by the Earth and energy radiated back to space" — that is the planetary energy imbalance; forcing is the change in that balance caused by a perturbation, relative to a reference year.
 - Status: proposed, not yet edited.
+
+## 590. Atmospheric optics
+- Sky coloration: "Light rays coming from the zenith take the shortest-possible path ({{frac|1|38}}) through the air mass" — the fraction is unexplained; it means the zenith path is about 1/38 of the horizon path (horizon air mass ≈ 38, Kasten & Young 1989), which should be said.
+- Sky coloration: "The scattering due to molecule sized particles (as in air) is greater in the forward and backward directions than it is in the lateral direction" — true (Rayleigh phase function ¾(1+cos²θ)), but the next sentence on droplet rings is about Mie scattering/coronae and needs a transition.
+- Cloud coloration: "When the angle between the Sun and the horizon is less than 10 percent" — an angle is not a percentage; "less than 10°". Also "sunlight becomes too red due to refraction" — the reddening is due to scattering along the long path, not refraction.
+- Rainbow: "It known an Alexander's Dark Band" → "It is known as Alexander's dark band"; "noticeably darker that the sky" → "than the sky"; "Generally speaking, larger the droplets make for brighter bows" is garbled.
+- Halo: "the preferred angular distance are 22 and 46 degrees from the ice crystals which create them" — the distances are from the Sun (or Moon), not from the crystals.
+- Status: proposed, not yet edited.
