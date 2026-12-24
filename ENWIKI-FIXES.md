@@ -2071,3 +2071,9 @@
 - "Questions of convergence": "It is then not hard to show that there does not exist a matrix Z in sl(2;C)" — a one-line reason could be given: the product is a non-diagonalizable matrix with double eigenvalue −1, while any traceless Z with e^Z having eigenvalue −1 has distinct eigenvalues ±iπ(2m+1) and so e^Z is diagonalizable (hence −I).
 - "A complete elementary proof of this formula can be found in the article on the derivative of the exponential map" — that article proves the integral (Poincaré) form; the Dynkin coefficients need the Dynkin–Specht–Wever lemma, which is not mentioned.
 - Status: proposed, not yet edited.
+
+## 621. Ball-pen probe
+- Electron temperature section: "a ball-point probe (whose associated R is close to zero)" — it is ln R (= α_BPP) that is close to zero; R itself is close to one. Also "ball-point" should be "ball-pen" for consistency.
+- The value of the effective coefficient used in practice is missing: Te = (Φ_BPP − V_fl)/2.2 in deuterium on ASDEX Upgrade and COMPASS, validated against Thomson scattering (Adamek et al., Rev. Sci. Instrum. 87, 043510, 2016).
+- "It can be calculated theoretically, its value being about 3 for a non-magnetized hydrogen plasma" — the assumptions behind "about 3" should be stated (Maxwellian electrons, Bohm flux with Ti = Te, no secondary emission: α = ln[½ e^{1/2} √(mi/(π me))] = 2.99 for H, 3.34 for D).
+- Status: proposed, not yet edited.

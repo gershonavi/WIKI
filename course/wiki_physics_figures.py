@@ -35008,6 +35008,38 @@ def xb40_bch():
     fig_.tight_layout()
     save('XB40-1-bch')
 
+@fig('XB41-1-ball-pen-probe')
+def xb41_ball_pen_probe():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    Te = 20.0; Phi = 30.0
+    V = np.linspace(-60, 40, 500)
+    for R, col, lab in [(28.2, BLUE, 'Langmuir probe, R = 28 (ln R = 3.3)'), (1.0, RED, 'ball-pen probe, R = 1')]:
+        I = np.where(V < Phi, R * np.exp((V - Phi) / Te) - 1, R - np.exp(-(V - Phi) / Te))
+        a1.plot(V, I, color=col, lw=2, label=lab)
+        Vfl = Phi - Te * np.log(R)
+        a1.plot([Vfl], [0], 'o', color=col, ms=7)
+    a1.axhline(0, color='gray', lw=0.8); a1.axvline(Phi, color='gray', ls='--', lw=1)
+    a1.text(Phi + 1, -3, 'plasma potential', fontsize=8)
+    a1.set_ylim(-4, 30); a1.set_xlabel('probe voltage (V)'); a1.set_ylabel('current / ion saturation current')
+    a1.set_title('I-V curves (Te = 20 eV): dots mark floating potentials', fontsize=10); a1.legend(fontsize=8, loc='upper left')
+    B = np.linspace(0.2, 3, 200)
+    e = 1.602e-19
+    for m, col, lab in [(9.109e-31, BLUE, 'electrons'), (3.344e-27, RED, 'deuterium ions')]:
+        v = np.sqrt(Te * e / m)
+        a2.semilogy(B, m * v / (e * B) * 1e3, color=col, lw=2, label=lab)
+    a2.set_xlabel('magnetic field B (T)'); a2.set_ylabel('thermal gyroradius (mm)')
+    a2.set_title('Gyroradii at T = 20 eV: ratio sqrt(mi/me) = 61', fontsize=10); a2.legend(fontsize=8)
+    mu = np.logspace(np.log10(500), np.log10(1e5), 200)
+    a3.semilogx(mu, np.log(0.5 * np.sqrt(mu / np.pi) * np.exp(0.5)), color=BLUE, lw=2, label='ideal sheath, Ti = Te')
+    a3.semilogx(mu, np.log(0.5 * np.sqrt(2 * mu / np.pi) * np.exp(0.5)), color=ORANGE, lw=2, label='ideal sheath, Ti = 0')
+    for mx, lab in [(1836.15, 'H'), (3670.48, 'D'), (7294.3, 'He'), (72820, 'Ar')]:
+        a3.axvline(mx, color='gray', ls=':', lw=1); a3.text(mx * 1.05, 2.05, lab, fontsize=9)
+    a3.axhline(2.2, color=RED, ls='--', lw=1.5, label='measured (Phi_BPP - V_fl) / Te = 2.2 (D)')
+    a3.set_ylim(2, 6.5); a3.set_xlabel('mass ratio mi / me'); a3.set_ylabel('sheath coefficient alpha')
+    a3.set_title('Langmuir-probe coefficient alpha = ln R', fontsize=10); a3.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XB41-1-ball-pen-probe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -732,7 +732,7 @@
 - [x] Bagger–Lambert–Gustavsson action
 - [x] Bak–Sneppen model
 - [x] Baker–Campbell–Hausdorff formula
-- [ ] Ball-pen probe
+- [x] Ball-pen probe
 - [ ] Ballistic coefficient
 - [ ] Ballistic conduction
 - [ ] Ballistic photon
