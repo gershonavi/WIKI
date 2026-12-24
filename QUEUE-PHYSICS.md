@@ -684,7 +684,7 @@
 - [x] Apparent weight
 - [x] Appleton–Hartree equation
 - [x] Apsidal precession
-- [ ] Archaeoacoustics
+- [x] Archaeoacoustics
 - [ ] Area density
 - [ ] Aspect's experiment
 - [ ] Asteroseismology

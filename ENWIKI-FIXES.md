@@ -1688,3 +1688,9 @@
 - Newton's theorem of revolving orbits: "it proposed forces which have been found not to exist, making the theorem invalid" - the theorem is a correct mathematical result (adding an inverse-cube force rescales the angular motion); the physical inapplicability of the required force does not make it invalid.
 - The Moon: Newton's first calculation gave about half of the lunar apsidal motion; Clairaut (1749) obtained the full value from second-order perturbation theory without abandoning the inverse-square law - worth stating instead of the vague "did not account for".
 - Status: proposed, not yet edited.
+
+## 565. Archaeoacoustics
+- Chavín de Huántar sentence ("They identified within the site held the same resonance...") is garbled; suggest "They found that the site has resonances similar to those produced by the pututus (conch-shell trumpets) also used by the Chavín culture."
+- Typos: "aide" (should be "aid"), "furthered explored" (should be "further explored"); "University of Stanford" should be "Stanford University".
+- The Chichén Itzá section could add the simple estimate of the chirp limits: c/(2·tread) ≈ 652 Hz for near steps and c/(2·step diagonal) ≈ 462 Hz for far steps (tread 0.263 m, riser 0.262 m).
+- Status: proposed, not yet edited.
