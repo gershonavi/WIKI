@@ -33170,6 +33170,30 @@ def xa82_appleton_hartree():
     a2.legend(fontsize=8, loc='upper left')
     save('XA82-1-appleton-hartree')
 
+@fig('XA83-1-apsidal-precession')
+def xa83_apsidal_precession():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.4))
+    e, dphi = 0.5, np.radians(20)
+    for k in range(9):
+        th = np.linspace(0, 2 * np.pi, 400)
+        r = (1 - e ** 2) / (1 + e * np.cos(th))
+        rot = k * dphi
+        a1.plot(r * np.cos(th + rot), r * np.sin(th + rot), color=BLUE, lw=0.8, alpha=0.3 + 0.07 * k)
+    a1.plot([0], [0], 'o', color=ORANGE, ms=8)
+    a1.set_aspect('equal'); a1.axis('off')
+    a1.set_title('apsidal precession (rosette; e = 0.5, 20 deg per orbit, exaggerated)', fontsize=9)
+    labels = ['other planets', 'general relativity', 'solar oblateness (J2)']
+    vals = [532.3, 42.98, 0.03]
+    a2.bar([0, 1, 2], vals, color=[INK, BLUE, GREEN])
+    for i, v in enumerate(vals):
+        a2.text(i, v + 8, '%.2f' % v, ha='center', fontsize=9)
+    a2.set_xticks([0, 1, 2]); a2.set_xticklabels(labels, fontsize=8)
+    a2.set_ylabel('arcsec per century')
+    a2.set_title("Mercury's perihelion advance (relative to inertial axes)")
+    a2.text(1.3, 300, 'anomalous part measured:\n42.98 +/- 0.04 arcsec/century\nspecial relativity alone: 7.2', fontsize=8)
+    a2.set_ylim(0, 600)
+    save('XA83-1-apsidal-precession')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
