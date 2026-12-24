@@ -49,6 +49,8 @@ theorem lead_strong_coupling : ¬ barPb.mem (2 * 1.764) := by
   rintro ⟨h, -⟩; norm_num [barPb] at h
 
 theorem aluminium_coupling : (0.00242 : ℝ) < 1.175 / (1.134 * 428) ∧ 1.175 / (1.134 * 428) < 0.00243 := by
-  constructor <;> norm_num
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
 end WikiPhysics.BCSTheory
