@@ -33,7 +33,7 @@ theorem quarter_wave (c : ℝ) (hc : soundSpeed.mem c) :
 
 /-- The driven amplitude numerator k₂ − m₂ω² vanishes exactly at ω² = k₂/m₂. -/
 theorem driven_zero (k2 m2 : ℝ) (hm : m2 ≠ 0) : k2 - m2 * (k2 / m2) = 0 := by
-  field_simp; ring
+  rw [mul_div_assoc', mul_comm m2 k2, mul_div_assoc, div_self hm, mul_one, sub_self]
 
 /-- Worked example: D(u) = (110 − u)(10 − 0.1u) − 100 = 0.1(u² − 210u + 10000), roots
 u = 105 ± √1025 (ω ≈ 8.54 and 11.70 rad/s); the antiresonance u = 100 lies between them. -/
@@ -42,7 +42,9 @@ theorem characteristic (u : ℝ) : (110 - u) * (10 - 0.1 * u) - 100 = 0.1 * (u^2
 
 theorem roots (s : ℝ) (hs : s^2 = 1025) :
     (105 + s)^2 - 210 * (105 + s) + 10000 = 0 ∧ (105 - s)^2 - 210 * (105 - s) + 10000 = 0 := by
-  constructor <;> nlinarith
+  constructor
+  · linear_combination hs
+  · linear_combination hs
 
 theorem antiresonance_between : (105 : ℝ) - 33 < 100 ∧ 100 < (105 : ℝ) + 32 ∧ (32 : ℝ)^2 < 1025 ∧ 1025 < (33 : ℝ)^2 := by
   norm_num
