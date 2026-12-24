@@ -653,3 +653,4 @@ import WikiPhysics.Autocollimator
 import WikiPhysics.AvailableEnergy
 import WikiPhysics.BMinusL
 import WikiPhysics.BackReaction
+import WikiPhysics.BackgroundNoise
