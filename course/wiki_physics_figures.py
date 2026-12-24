@@ -35040,6 +35040,38 @@ def xb41_ball_pen_probe():
     fig_.tight_layout()
     save('XB41-1-ball-pen-probe')
 
+@fig('XB42-1-ballistic-coefficient')
+def xb42_ballistic_coefficient():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    x = np.linspace(0, 400, 300)
+    for Cb, col in [(10, BLUE), (50, ORANGE), (96, GREEN), (500, RED)]:
+        a1.plot(x, 40 * np.exp(-x * 1.2 / (2 * Cb)), color=col, lw=2, label='C_b = %d kg/m^2' % Cb)
+    a1.set_xlabel('distance travelled (m)'); a1.set_ylabel('speed (m/s)')
+    a1.set_title('Horizontal flight with constant C_d: v = v0 exp(-x/L), L = 2 C_b / rho', fontsize=10)
+    a1.legend(fontsize=8)
+    d = np.linspace(0.3, 6, 200); rr = d / 2000
+    k = 2 * 9.81 * (4 / 3) * 998.2 / 1.204
+    for cd, col in [(0.45, ORANGE), (0.6, GREEN)]:
+        a2.plot(d, np.sqrt(k * rr / cd), color=col, lw=2, label='quadratic drag, C_d = %.2f (sphere)' % cd)
+    a2.plot(d, 2 / 9 * 997 * 9.81 * rr ** 2 / 1.81e-5, color='gray', ls='--', lw=1.5, label='Stokes law')
+    dd = [0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 5.8]; vv = [2.06, 4.03, 5.40, 6.49, 8.06, 8.83, 9.09, 9.17]
+    a2.plot(dd, vv, 'o', color=BLUE, ms=6, label='raindrops, Gunn and Kinzer 1949')
+    a2.set_ylim(0, 14); a2.set_xlabel('drop diameter (mm)'); a2.set_ylabel('terminal speed (m/s)')
+    a2.set_title('Terminal speed v_t = sqrt(2 g C_b / rho_air)', fontsize=10); a2.legend(fontsize=8)
+    mu = 3.986e14; Re = 6.371e6; H = 60e3
+    for Cb, col in [(50, BLUE), (100, ORANGE), (200, GREEN)]:
+        a = Re + 400e3; t = 0; ts = [0]; hs = [400]; dt = 3600.0
+        while a - Re > 200e3 and t < 3e8:
+            rho = 3e-12 * np.exp(-(a - Re - 400e3) / H)
+            a -= rho * np.sqrt(mu * a) / Cb * dt; t += dt
+            if int(t / dt) % 24 == 0:
+                ts.append(t / 86400); hs.append((a - Re) / 1e3)
+        a3.plot(ts, hs, color=col, lw=2, label='C_b = %d kg/m^2' % Cb)
+    a3.set_xlabel('time (days)'); a3.set_ylabel('altitude (km)')
+    a3.set_title('Orbit decay, model atmosphere (rho = 3e-12 kg/m^3 at 400 km)', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB42-1-ballistic-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

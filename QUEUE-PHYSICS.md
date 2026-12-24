@@ -733,7 +733,7 @@
 - [x] Bak–Sneppen model
 - [x] Baker–Campbell–Hausdorff formula
 - [x] Ball-pen probe
-- [ ] Ballistic coefficient
+- [x] Ballistic coefficient
 - [ ] Ballistic conduction
 - [ ] Ballistic photon
 - [ ] Balmer series

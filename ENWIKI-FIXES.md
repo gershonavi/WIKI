@@ -2077,3 +2077,9 @@
 - The value of the effective coefficient used in practice is missing: Te = (Φ_BPP − V_fl)/2.2 in deuterium on ASDEX Upgrade and COMPASS, validated against Thomson scattering (Adamek et al., Rev. Sci. Instrum. 87, 043510, 2016).
 - "It can be calculated theoretically, its value being about 3 for a non-magnetized hydrogen plasma" — the assumptions behind "about 3" should be stated (Maxwellian electrons, Bohm flux with Ti = Te, no secondary emission: α = ln[½ e^{1/2} √(mi/(π me))] = 2.99 for H, 3.34 for D).
 - Status: proposed, not yet edited.
+
+## 622. Ballistic coefficient
+- Ballistics section: "A drag coefficient can also be calculated mathematically: C_d = 8/(ρ v² π d²)" — the formula is missing the drag force. From F_D = ½ρv²C_d(πd²/4) it is C_d = 8F_D/(ρ v² π d²), and ρ is the air density, not "the density of the projectile" as stated.
+- History: Keill's challenge "supposes that air resistance increases exponentially to the velocity" — "in the duplicate ratio of the velocity" means proportional to the square of the velocity, not exponential (the article already flags this with clarify/verify tags).
+- General formula: the article writes F_D = ma with a positive sign and calls a "the acceleration experienced by the object"; it is the magnitude of the deceleration due to drag alone (gravity excluded), which should be stated since C_b = ρ_fluid v²/(2a) depends on it.
+- Status: proposed, not yet edited.
