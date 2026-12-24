@@ -651,3 +651,4 @@ import WikiPhysics.AuroralChorus
 import WikiPhysics.Autocollimation
 import WikiPhysics.Autocollimator
 import WikiPhysics.AvailableEnergy
+import WikiPhysics.BMinusL
