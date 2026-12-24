@@ -2185,3 +2185,9 @@
 - Derivation: it should be noted that the converse fails where u′ = 0 — d/dx(L − u′∂L/∂u′) = −u′(EL expression), so constant functions satisfy the Beltrami identity without necessarily solving the Euler–Lagrange equation.
 - Brachistochrone: the functional is stated with y measured downward implicitly; the factor 1/√(2g) and the energy-conservation origin v = √(2gy) are not mentioned.
 - Status: proposed, not yet edited.
+
+## 640. Beta plane
+- The article states that Rossby waves "owe their existence" to the variation of f but gives neither the β-plane vorticity equation ∂ₜ∇²ψ + βψₓ = 0 nor the dispersion relation ω = −βk/(k² + l² + R⁻²), which is the main use of the approximation; adding them (with the westward phase speed and the stationary wavelength 2π√(U/β) ≈ 6000 km at 45°, U = 15 m/s) would make the claim concrete.
+- Validity: no criterion is given for when the linear expansion is adequate; the ratio of the quadratic to the linear Taylor term is ½ tan φ₀ (y/a), i.e. ≈ 8 % at 45° for y = 1000 km.
+- The equatorial β-plane (f = βy, β = 2Ω/a, equatorial deformation radius √(c/β)) is a standard special case and is not mentioned.
+- Status: proposed, not yet edited.

@@ -751,7 +751,7 @@
 - [x] Belavkin equation
 - [x] Bell's spaceship paradox
 - [x] Beltrami identity
-- [ ] Beta plane
+- [x] Beta plane
 - [ ] Bethe–Salpeter equation
 - [ ] Betz's law
 - [ ] Bickley jet

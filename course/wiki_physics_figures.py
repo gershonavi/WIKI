@@ -35757,6 +35757,36 @@ def xb59_beltrami():
     fig_.tight_layout()
     save('XB59-1-beltrami')
 
+@fig('XB60-1-beta-plane')
+def xb60_beta_plane():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    Om = 7.292115e-5; aE = 6.371e6
+    lat = np.linspace(-10, 90, 300); phi0 = 45
+    f = 2 * Om * np.sin(np.radians(lat))
+    f0 = 2 * Om * np.sin(np.radians(phi0)); beta = 2 * Om * np.cos(np.radians(phi0)) / aE
+    y = (np.radians(lat) - np.radians(phi0)) * aE
+    a1.plot(lat, f * 1e4, color=BLUE, lw=2, label='exact f = 2 Omega sin(latitude)')
+    a1.plot(lat, f0 * 1e4 + 0 * lat, color='gray', ls=':', lw=1.5, label='f-plane at 45 deg')
+    a1.plot(lat, (f0 + beta * y) * 1e4, color=RED, ls='--', lw=1.5, label='beta-plane at 45 deg')
+    a1.set_xlabel('latitude (deg)'); a1.set_ylabel('Coriolis parameter f (1e-4 / s)')
+    a1.set_title('f-plane and beta-plane approximations', fontsize=10); a1.legend(fontsize=8)
+    k = 2 * np.pi / (np.linspace(300, 20000, 400) * 1e3)
+    for R, col, lab in [(np.inf, BLUE, 'barotropic'), (1000e3, GREEN, 'R = 1000 km (atmosphere)'), (40e3, ORANGE, 'R = 40 km (ocean, x 20)')]:
+        w = -beta * k / (k ** 2 + (0 if np.isinf(R) else 1 / R ** 2))
+        scale = 20 if R == 40e3 else 1
+        a2.plot(2 * np.pi / k / 1e3, -w * 86400 * scale, color=col, lw=2, label=lab)
+    a2.set_yscale('log'); a2.set_xlabel('zonal wavelength (km)'); a2.set_ylabel('westward frequency -omega (1/day)')
+    a2.set_title('Rossby-wave dispersion at 45 deg (l = 0)', fontsize=10); a2.legend(fontsize=8)
+    lam = np.linspace(1000, 12000, 300) * 1e3
+    c = -beta / (2 * np.pi / lam) ** 2
+    for U, col in [(10, GREEN), (15, BLUE), (20, RED)]:
+        a3.plot(lam / 1e3, U + c, color=col, lw=2, label='U = %d m/s' % U)
+    a3.axhline(0, color='k', lw=0.8)
+    a3.set_xlabel('wavelength (km)'); a3.set_ylabel('ground-relative phase speed U - beta/k^2 (m/s)')
+    a3.set_title('Stationary waves where U = beta/k^2', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB60-1-beta-plane')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
