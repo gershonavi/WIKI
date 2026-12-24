@@ -18,7 +18,7 @@ of mass M₂ at rest keeps the fraction K = ((M₂ − M₁)/(M₂ + M₁))² of
 
 namespace WikiPhysics.Backscatter
 
-def kin (m1 m2 : ℝ) : ℝ := ((m2 - m1) / (m2 + m1)) ^ 2
+noncomputable def kin (m1 m2 : ℝ) : ℝ := ((m2 - m1) / (m2 + m1)) ^ 2
 
 def barHe : Bar := ⟨4.00260325413 - 1e-6, 4.00260325413 + 1e-6⟩
 def barAu : Bar := ⟨196.96656879 - 1e-6, 196.96656879 + 1e-6⟩

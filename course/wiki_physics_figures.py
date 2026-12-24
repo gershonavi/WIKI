@@ -34871,6 +34871,38 @@ def xb36_background_noise():
     fig_.tight_layout()
     save('XB36-1-background-noise')
 
+@fig('XB37-1-backscatter')
+def xb37_backscatter():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    m1 = 4.0026
+    M = np.linspace(6, 240, 400)
+    for thd, col in [(180, BLUE), (150, ORANGE), (120, GREEN)]:
+        th = np.radians(thd)
+        K = ((np.sqrt(M ** 2 - m1 ** 2 * np.sin(th) ** 2) + m1 * np.cos(th)) / (m1 + M)) ** 2
+        a1.plot(M, K, color=col, lw=2, label='scattering angle %d deg' % thd)
+    for Mx, lab in [(27.977, 'Si'), (63.55, 'Cu'), (196.97, 'Au')]:
+        a1.axvline(Mx, color='gray', ls=':', lw=1); a1.text(Mx + 2, 0.1, lab, fontsize=8)
+    a1.set_xlabel('target mass (u)'); a1.set_ylabel('K = E1 / E0 for 4He')
+    a1.set_title('Rutherford backscattering: heavier target, harder bounce', fontsize=10); a1.legend(fontsize=8)
+    D = np.logspace(-1, 0.8, 200)
+    Z1 = 1000 * D ** 6
+    a2.semilogx(D, 10 * np.log10(Z1), color=BLUE, lw=2, label='1000 drops per m^3 of diameter D')
+    for Dx, lab in [(0.2, 'drizzle'), (2.0, 'heavy rain'), (5.0, 'large drops')]:
+        a2.axvline(Dx, color='gray', ls=':', lw=1); a2.text(Dx * 1.05, -30, lab, rotation=90, fontsize=8)
+    a2.set_xlabel('drop diameter (mm)'); a2.set_ylabel('reflectivity Z (dBZ)')
+    a2.set_title('Rayleigh regime: Z = sum of D^6, 60 dB per decade', fontsize=10); a2.legend(fontsize=8)
+    x = np.linspace(0, 40, 800)
+    P = -0.2 * x
+    P = np.where(x > 12, P - 0.3, P); P = np.where(x > 25, P - 0.5, P)
+    P = np.where(x > 35, -45, P)
+    spikes = np.zeros_like(x); spikes[np.argmin(abs(x - 25))] = 8; spikes[np.argmin(abs(x - 35))] = 14
+    a3.plot(x, P + spikes, color=BLUE, lw=1.5)
+    a3.text(12.3, -1.5, 'splice -0.3 dB', fontsize=8); a3.text(25.3, 2.5 - 6, 'connector', fontsize=8); a3.text(33, -6, 'fibre end', fontsize=8)
+    a3.set_ylim(-46, 10); a3.set_xlabel('distance along fibre (km)'); a3.set_ylabel('backscattered power (dB, one-way scale)')
+    a3.set_title('OTDR trace: slope 0.2 dB/km = fibre loss', fontsize=10)
+    fig_.tight_layout()
+    save('XB37-1-backscatter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
