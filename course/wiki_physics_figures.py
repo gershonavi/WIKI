@@ -33846,6 +33846,29 @@ def xb06_piezoresistive():
     fig_.tight_layout()
     save('XB06-1-piezoresistive')
 
+
+@fig('XB07-1-fountain-effect')
+def xb07_fountain_effect():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    T = np.linspace(1.0, 2.17, 200)
+    Tl = 2.17
+    rhos_frac = 1 - (T / Tl) ** 5.6
+    a1.plot(T, rhos_frac, color=BLUE, lw=2, label='superfluid fraction (approximate)')
+    a1.plot(T, 1 - rhos_frac, color=RED, lw=2, label='normal fraction')
+    a1.axvline(Tl, color=INK, ls=':', lw=1); a1.text(2.0, 0.5, 'lambda point\n2.17 K', fontsize=8)
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('fraction of the density')
+    a1.set_title('two-fluid model of helium II', fontsize=10)
+    a1.legend(fontsize=8, loc='center left')
+    dT = np.linspace(0, 0.03, 100)
+    for s, col in [(250, GREEN), (300, BLUE), (350, ORANGE)]:
+        a2.plot(dT * 1e3, s * dT / 9.81 * 100, color=col, lw=2, label='s = %d J/(kg K)' % s)
+    a2.axhline(30, color=INK, ls=':', lw=1); a2.text(1, 31.5, 'observed fountains up to ~30 cm', fontsize=8)
+    a2.set_xlabel('temperature excess at the heater (mK)'); a2.set_ylabel('fountain height h = s Delta T / g (cm)')
+    a2.set_title('London relation Delta P = rho s Delta T', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB07-1-fountain-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1839,3 +1839,9 @@
 - The stub omits the piezoresistance coefficients (Smith 1954: p-Si π44 ≈ 138e-11 1/Pa), which give gauge factors ≈ 100–150 in silicon.
 - An English article exists ("Piezoresistive effect") but is not linked from this page.
 - Status: proposed, not yet edited.
+
+## 587. (ru.wikipedia) Термомеханический эффект
+- "Был обнаружен Алленом и Джонсом в 1938 г." — correct, but the quantitative relation ΔP = ρ s ΔT (H. London, 1939) is missing; with it the fountain height h = s ΔT / g ≈ 0.3 m for ΔT ≈ 10 mK explains the "up to 30 cm".
+- "свехтекучести" — typo ("сверхтекучести"); "а сосуде" — missing "в".
+- The two-fluid model is credited to Kapitsa alone; it is due to Tisza (1938) and Landau (1941), with Kapitsa's experiments.
+- Status: proposed, not yet edited.
