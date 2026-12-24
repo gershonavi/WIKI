@@ -610,3 +610,4 @@ import WikiPhysics.AstigmatismOptics
 import WikiPhysics.AstrophysicalFluidDynamics
 import WikiPhysics.AstrophysicalJet
 import WikiPhysics.AstrophysicalXraySource
+import WikiPhysics.AsymptoticFreedom
