@@ -33294,6 +33294,41 @@ def xa86_aspect_experiment():
     fig_.tight_layout()
     save('XA86-1-aspect-experiment')
 
+
+@fig('XA87-1-asteroseismology')
+def xa87_asteroseismology():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.4))
+    dnu, eps, D0, numax, width = 135.1, 1.45, 1.5, 3090.0, 400.0
+    nu = np.linspace(2300, 3900, 16000)
+    P = np.zeros_like(nu)
+    vis = {0: 1.0, 1: 1.5, 2: 0.5}
+    modes = []
+    for n in range(15, 29):
+        for l in (0, 1, 2):
+            f = dnu * (n + l / 2 + eps) - l * (l + 1) * D0
+            amp = vis[l] * np.exp(-0.5 * ((f - numax) / width) ** 2)
+            P += amp / (1 + ((nu - f) / 0.6) ** 2)
+            modes.append((f, l))
+    a1.plot(nu, P, color=INK, lw=0.7)
+    a1.set_xlabel('frequency (microhertz)')
+    a1.set_ylabel('power (arbitrary units)')
+    a1.set_title('model solar-like spectrum: large separation 135.1, envelope at 3090', fontsize=10)
+    f0 = dnu * (22 + eps); f2 = dnu * (21 + 1 + eps) - 6 * D0; f1 = dnu * (22 + 0.5 + eps) - 2 * D0
+    a1.annotate('', xy=(f0 + dnu, 1.25), xytext=(f0, 1.25), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    a1.text(f0 + 10, 1.32, 'large separation', color=BLUE, fontsize=8)
+    a1.text(f0 + 3, 1.08, 'l=0', fontsize=7); a1.text(f1 - 15, 1.62, 'l=1', fontsize=7); a1.text(f2 - 32, 0.55, 'l=2', fontsize=7)
+    a1.set_xlim(2800, 3400); a1.set_ylim(0, 1.8)
+    cols = {0: BLUE, 1: RED, 2: GREEN}
+    for l in (0, 1, 2):
+        fs = np.array([f for f, ll in modes if ll == l])
+        a2.plot(fs % dnu, fs, 'o', color=cols[l], label='l = %d' % l)
+    a2.set_xlabel('frequency modulo 135.1 (microhertz)')
+    a2.set_ylabel('frequency (microhertz)')
+    a2.set_title('echelle diagram: the modes line up in ridges', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XA87-1-asteroseismology')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
