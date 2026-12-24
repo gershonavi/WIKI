@@ -672,3 +672,4 @@ import WikiPhysics.BarotropicFluid
 import WikiPhysics.Barycenter
 import WikiPhysics.BaryonAcousticOscillations
 import WikiPhysics.BaseUnit
+import WikiPhysics.BCSTheory
