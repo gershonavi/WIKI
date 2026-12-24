@@ -1641,3 +1641,9 @@
 - Lifetime: "Such antibubbles have been referred to as walking bubbles and have been proposed to be used as a model of quantum mechanical behavior" - the walking-droplet (pilot-wave hydrodynamics) systems of Couder and Fort are oil droplets bouncing on a vertically vibrated oil bath, not antibubbles.
 - Optics: "light entering them is refracted back toward its source in the same manner as rainbows are produced. Because of this refraction, antibubbles have a bright appearance" - the bright, silvery rim is total internal reflection of light from the liquid at the air film (critical angle arcsin(1/1.333) = 48.6 deg), as for a submerged air bubble; the rainbow mechanism does not apply.
 - Status: proposed, not yet edited.
+
+## 557. Antimatter tests of Lorentz violation
+- Antihydrogen section: the article stops at "creating trapped antihydrogen ... is an enormous experimental challenge" and omits the actual measurements: ALPHA 1S-2S, f = 2 466 061 103 079.4 +- 5.4 kHz, consistent with hydrogen at 2 x 10^-12 (Nature 557, 71, 2018), and the ground-state hyperfine splitting (Nature 548, 66, 2017).
+- BASE 2017: "This measurement represents the first time that a property of antimatter is known more precisely than the equivalent property in matter" - this was true only briefly; the same group measured the proton moment to 0.3 ppb later in 2017 (Science 358, 1081).
+- Penning-trap section omits the 2022 BASE antiproton/proton charge-to-mass comparison, R = 1.000000000003(16) (Nature 601, 53), which supersedes the 1999 result quoted.
+- Status: proposed, not yet edited.
