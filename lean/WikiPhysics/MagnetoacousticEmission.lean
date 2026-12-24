@@ -22,7 +22,7 @@ axiom l100_measured : lam100.mem l100
 axiom l111 : ℝ
 axiom l111_measured : lam111.mem l111
 
-def strain (l c : ℝ) : ℝ := 3 / 2 * l * (c ^ 2 - 1 / 3)
+noncomputable def strain (l c : ℝ) : ℝ := 3 / 2 * l * (c ^ 2 - 1 / 3)
 
 theorem wall180_silent (l c : ℝ) : strain l (-c) = strain l c := by
   unfold strain; ring
