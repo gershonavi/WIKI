@@ -33487,6 +33487,44 @@ def xa92_asymptotic_freedom():
     fig_.tight_layout()
     save('XA92-1-asymptotic-freedom')
 
+
+@fig('XA93-1-homogenization')
+def xa93_homogenization():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    def A(y):
+        return np.where((y % 1.0) < 0.5, 1.0, 10.0)
+    def solve(eps, N=4000):
+        # -(A u')' = 1 on (0,1), u(0)=u(1)=0, exact via flux: A u' = C - x
+        x = np.linspace(0, 1, N + 1)
+        xm = 0.5 * (x[1:] + x[:-1]); h = x[1] - x[0]
+        inv = 1.0 / A(xm / eps)
+        I1 = np.concatenate([[0], np.cumsum(inv * h)])
+        I2 = np.concatenate([[0], np.cumsum(xm * inv * h)])
+        C = I2[-1] / I1[-1]
+        return x, C * I1 - I2
+    Ah = 2 / (1 + 0.1); Aa = 5.5
+    for eps, col in [(1 / 4, ORANGE), (1 / 16, GREEN)]:
+        x, u = solve(eps)
+        a1.plot(x, u, color=col, lw=1.5, label='oscillating coefficient, eps = 1/%d' % round(1 / eps))
+    xx = np.linspace(0, 1, 200)
+    a1.plot(xx, xx * (1 - xx) / (2 * Ah), color=BLUE, lw=2.2, ls='--', label='homogenised, A* = 1.818 (harmonic mean)')
+    a1.plot(xx, xx * (1 - xx) / (2 * Aa), color=RED, lw=1.5, ls=':', label='naive arithmetic mean, A = 5.5')
+    a1.set_xlabel('x'); a1.set_ylabel('u(x)')
+    a1.set_title('-(A(x/eps) u\')\' = 1, layers A = 1 and 10', fontsize=10)
+    a1.legend(fontsize=7.5)
+    epss = 1 / np.array([2, 4, 8, 16, 32, 64, 128])
+    err = []
+    for eps in epss:
+        x, u = solve(eps, N=20000)
+        err.append(np.max(np.abs(u - x * (1 - x) / (2 * Ah))))
+    a2.loglog(epss, err, 'o-', color=BLUE, lw=2, label='max |u_eps - u_0|')
+    a2.loglog(epss, 0.12 * epss, color=INK, ls=':', label='slope 1 (error ~ eps)')
+    a2.set_xlabel('period of the microstructure eps'); a2.set_ylabel('maximum error')
+    a2.set_title('convergence to the homogenised solution', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XA93-1-homogenization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

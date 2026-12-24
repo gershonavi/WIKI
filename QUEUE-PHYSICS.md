@@ -693,7 +693,7 @@
 - [x] Astrophysical jet
 - [x] Astrophysical X-ray source
 - [x] Asymptotic freedom
-- [ ] Asymptotic homogenization
+- [x] Asymptotic homogenization
 - [ ] Asymptotically flat spacetime
 - [ ] Atmospheric diffraction
 

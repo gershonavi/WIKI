@@ -1754,3 +1754,10 @@
 - "Electroweak theory within the Standard Model is not asymptotically free. So a Landau pole exists" — more precisely, the SU(2) coupling is asymptotically free; the Landau pole comes from the U(1) hypercharge coupling.
 - Calculating section: β_1 is never defined as dα/d ln μ; adding it, and the integrated one-loop solution 1/α(Q) = 1/α(μ) + (b0/2π) ln(Q/μ), would make "if this function is negative" concrete (e.g. α_s(M_Z) = 0.118 → ≈ 0.103 at 248 GeV at one loop).
 - Status: proposed, not yet edited.
+
+## 574. Asymptotic homogenization
+- The cell functions w_j should be stated to be 1-periodic with zero mean (needed for uniqueness); the article says only "1-periodic functions".
+- "The analogue of the differential element in the continuum concept (which contains enough atom, ..." — "enough atoms".
+- "differential equations with random coefficients which statistical properties are the same" — "whose statistical properties".
+- The article never gives the one example everyone uses: in 1-D the cell problem gives A* = ⟨1/A⟩^{-1} (harmonic mean), and for laminates the arithmetic/harmonic means along/across the layers (Wiener bounds). Adding these would make the abstract formula concrete.
+- Status: proposed, not yet edited.
