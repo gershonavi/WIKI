@@ -2046,3 +2046,9 @@
 - Importance: "Background noise is an important concept in setting noise levels" — the quantitative point is missing: incoherent levels add in power (60 dB + 60 dB = 63 dB), and a source can be measured only if it is well above the background (a 3 dB margin needs a 3 dB correction, 10 dB needs 0.46 dB).
 - Other uses: "The study of avoiding, reducing or using signal noise is information theory" — information theory is the study of information and channel capacity; noise reduction is mostly signal processing. The Shannon–Hartley limit C = B log₂(1 + S/N) is the relevant link.
 - Status: proposed, not yet edited.
+
+## 617. Backscatter
+- Weather radar: "Water is almost 4 times more reflective than ice" — the dielectric factors are |K|² ≈ 0.93 (water) and ≈ 0.197 (ice, melted-diameter convention) or 0.176 (solid ice), so the ratio is ≈ 4.7–5.3 (about 7 dB), not "almost 4".
+- Weather radar: "proportional to the 6th power of the diameter ... provided the wavelength is larger than the particle diameter" — the Rayleigh condition is that the diameter is much smaller than the wavelength (πD/λ ≪ 1); "larger" understates it, and the λ⁻⁴ factor is not mentioned.
+- Gegenschein: "constructive interference might play a role" (needs verification) — the usual explanation of the opposition surge is shadow hiding, with coherent backscatter as a second contribution; both could be named with a source.
+- Status: proposed, not yet edited.
