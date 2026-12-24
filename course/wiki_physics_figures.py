@@ -33194,6 +33194,34 @@ def xa83_apsidal_precession():
     a2.set_ylim(0, 600)
     save('XA83-1-apsidal-precession')
 
+@fig('XA84-1-archaeoacoustics')
+def xa84_archaeoacoustics():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    c, t, h, L = 343.2, 0.263, 0.262, 10.0
+    i = np.arange(0, 92)
+    r = np.sqrt((L + i * t) ** 2 + (i * h) ** 2)
+    arr = 2 * r / c
+    f = 1 / np.diff(arr)
+    a1.plot(arr[1:] * 1000, f, 'o-', color=BLUE, ms=2.5)
+    a1.axhline(c / (2 * t), color=INK, ls=':', lw=1)
+    a1.text(150, c / (2 * t) + 5, 'c / (2 tread) = 652 Hz', fontsize=8)
+    a1.axhline(c / (2 * np.hypot(t, h)), color=INK, ls=':', lw=1)
+    a1.text(150, c / (2 * np.hypot(t, h)) - 14, 'c / (2 step diagonal) = 462 Hz', fontsize=8)
+    a1.set_ylim(430, 690)
+    a1.set_xlabel('echo arrival time (ms)'); a1.set_ylabel('instantaneous pitch (Hz)')
+    a1.set_title('chirped echo from a 45-degree staircase (listener 10 m away)', fontsize=10)
+    V = np.linspace(2, 40, 200) * 1e-3
+    for rr, Ln, col in ((0.02, 0.05, GREEN), (0.03, 0.05, BLUE), (0.05, 0.08, RED)):
+        A = np.pi * rr ** 2
+        fh = c / (2 * np.pi) * np.sqrt(A / (V * (Ln + 1.7 * rr)))
+        a2.plot(V * 1e3, fh, color=col, lw=2, label='neck radius %d cm, length %d cm' % (rr * 100, Ln * 100))
+    a2.plot([20], [64.6], 'o', color=ORANGE)
+    a2.text(21, 68, 'worked example 64.6 Hz', fontsize=8)
+    a2.set_xlabel('jar volume (litres)'); a2.set_ylabel('Helmholtz frequency (Hz)')
+    a2.set_title('resonance of acoustic jars (echea)')
+    a2.legend(fontsize=8)
+    save('XA84-1-archaeoacoustics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

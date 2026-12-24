@@ -602,3 +602,4 @@ import WikiPhysics.ApparentViscosity
 import WikiPhysics.ApparentWeight
 import WikiPhysics.AppletonHartree
 import WikiPhysics.ApsidalPrecession
+import WikiPhysics.Archaeoacoustics
