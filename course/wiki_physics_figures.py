@@ -35220,6 +35220,53 @@ def xb46_band_diagram():
     fig_.tight_layout()
     save('XB46-1-band-diagram')
 
+@fig('XB47-1-band-offset')
+def xb47_band_offset():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    cases = [('type I (straddling)', (2.0, 0.0), (1.6, 0.3)), ('type II (staggered)', (2.0, 0.6), (1.6, 0.2)),
+             ('type III (broken)', (2.4, 1.4), (1.0, 0.0))]
+    for k, (name, (cA, vA), (cB, vB)) in enumerate(cases):
+        x0 = 3 * k
+        a1.plot([x0, x0 + 1], [cA, cA], color=BLUE, lw=2); a1.plot([x0 + 1, x0 + 2], [cB, cB], color=BLUE, lw=2)
+        a1.plot([x0, x0 + 1], [vA, vA], color=RED, lw=2); a1.plot([x0 + 1, x0 + 2], [vB, vB], color=RED, lw=2)
+        a1.fill_between([x0, x0 + 1], vA, cA, color='gray', alpha=0.15)
+        a1.fill_between([x0 + 1, x0 + 2], vB, cB, color=ORANGE, alpha=0.2)
+        a1.text(x0 + 1, -0.45, name, ha='center', fontsize=8)
+        a1.text(x0 + 0.5, cA + 0.07, 'A', ha='center', fontsize=8); a1.text(x0 + 1.5, cB + 0.07, 'B', ha='center', fontsize=8)
+    a1.set_ylim(-0.6, 2.7); a1.set_xticks([]); a1.set_ylabel('energy (eV, schematic)')
+    a1.set_title('Heterojunction alignments (blue: E_C, red: E_V)', fontsize=10)
+    from scipy.optimize import brentq
+    hb = 1.054571817e-34; m0 = 9.1093837e-31; qe = 1.602176634e-19
+    def E1(V, m, L):
+        kk = lambda E: np.sqrt(2 * m * m0 * E * qe) / hb
+        f = lambda E: kk(E) * np.tan(kk(E) * L / 2) - kk(V - E)
+        Einf = (np.pi * hb / L) ** 2 / (2 * m * m0) / qe
+        return brentq(f, 1e-9, min(V, Einf) * 0.999999)
+    L = 10e-9; dEg = 1.247 * 0.3; Qc = 0.65
+    dEc = Qc * dEg; dEv = (1 - Qc) * dEg
+    x = np.linspace(-15, 15, 600)
+    inw = np.abs(x) < 5
+    Ec = np.where(inw, 1.424, 1.424 + dEc); Ev = np.where(inw, 0, -dEv)
+    a2.plot(x, Ec, color=BLUE, lw=2); a2.plot(x, Ev, color=RED, lw=2)
+    e1 = E1(dEc, 0.067, L); h1 = E1(dEv, 0.5, L)
+    a2.plot([-5, 5], [1.424 + e1] * 2, color=BLUE, ls='--'); a2.plot([-5, 5], [-h1] * 2, color=RED, ls='--')
+    a2.annotate('', xy=(0, 1.424 + e1), xytext=(0, -h1), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    a2.text(0.5, 0.7, '%.3f eV' % (1.424 + e1 + h1), color=GREEN, fontsize=9)
+    a2.text(6, 1.424 + dEc + 0.03, 'dE_C = %.0f meV' % (dEc * 1e3), fontsize=8)
+    a2.text(6, -dEv - 0.1, 'dE_V = %.0f meV' % (dEv * 1e3), fontsize=8)
+    a2.set_xlabel('position (nm)'); a2.set_ylabel('energy (eV)'); a2.set_ylim(-0.4, 1.9)
+    a2.set_title('10 nm GaAs well in Al0.3Ga0.7As, Q_c = 0.65', fontsize=10)
+    names = ['common-anion\nrule', 'Anderson\nrule', 'Dingle 1974', 'revised\n(measured)']
+    vals = [1.0, 1.1 / 1.247, 0.85, 0.65]
+    a3.bar(names, vals, color=['gray', ORANGE, GREEN, BLUE])
+    a3.errorbar([3], [0.65], yerr=[0.03], color='k', capsize=5)
+    for i, v in enumerate(vals):
+        a3.text(i, v + 0.03, '%.2f' % v, ha='center', fontsize=9)
+    a3.set_ylim(0, 1.15); a3.set_ylabel('Q_c = dE_C / dE_g')
+    a3.set_title('GaAs/AlGaAs: share of the gap difference in E_C', fontsize=10)
+    fig_.tight_layout()
+    save('XB47-1-band-offset')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

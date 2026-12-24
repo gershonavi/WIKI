@@ -12,7 +12,7 @@ fraction that goes to the conduction band is Q_c = ΔE_c/ΔE_g.
 * `anderson_excluded`: Anderson's rule with χ(AlGaAs) = χ(GaAs) − 1.1 x gives
   Q_c = 1.1/1.247 ≈ 0.88, excluded.
 * `common_anion_excluded`: the common-anion rule (ΔE_v = 0, Q_c = 1) is excluded.
-* `offsets_x03`: for x = 0.3 and Q_c in the bar, 0.232 eV < ΔE_c < 0.255 eV and
+* `offsets_x03`: for x = 0.3 and Q_c in the bar, 0.231 eV < ΔE_c < 0.255 eV and
   0.119 eV < ΔE_v < 0.143 eV.
 No theory in this file derives 0.65; all checks against the bar are exclusions.
 -/

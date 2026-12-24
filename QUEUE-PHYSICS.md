@@ -738,7 +738,7 @@
 - [x] Ballistic photon
 - [x] Balmer series
 - [x] Band diagram
-- [ ] Band offset
+- [x] Band offset
 - [ ] Bargmann–Wigner equations
 - [ ] Barnes–Hut simulation
 - [ ] Baroclinic instability

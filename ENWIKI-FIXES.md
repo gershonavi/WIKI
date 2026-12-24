@@ -2106,3 +2106,9 @@
 - The quantitative link is missing: Poisson's equation d²E_C/dx² = qρ/ε, which gives the parabolic bands of the depletion approximation; a worked abrupt-junction example (V_bi, W, E_max) would make "band bending" concrete.
 - "Note that band bending is due neither to magnetic field nor temperature gradient" carries a citation-needed tag; the point (bending follows the electrostatic potential of space charge) can be sourced from any device textbook (e.g. Sze).
 - Status: proposed, not yet edited.
+
+## 627. Band offset
+- Introduction: "Both band structures are positioned discontinuously ... This is done to ensure that the Fermi energy level stays continuous" — the discontinuities ΔE_C, ΔE_V are fixed by the interface chemistry and are not "done" to keep the Fermi level flat; it is the band bending (built-in potential) on the micrometre scale that adjusts to make E_F constant. The paragraph conflates the two (the article itself later separates them by length scale).
+- Image caption (type I): "the conduction band which has the higher energy minimum will bend upward, whilst the valence band which has the lower energy maximum will bend upward" — "upward" is written twice; the direction of bending depends on doping and on which side has the higher Fermi level, and the sentence should be rewritten. There is also a stray "$" after "ΔEc".
+- Alignment: "By having the same reference point for both semiconductors, ΔE_c becomes equal to the built-in potential, V_bi = Φ₁ − Φ₂" — in Anderson's rule ΔE_c = χ₂ − χ₁ (difference of electron affinities), while V_bi is the difference of work functions; they are equal only in special doping cases.
+- Status: proposed, not yet edited.
