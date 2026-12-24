@@ -620,3 +620,4 @@ import WikiPhysics.DrainVortex
 import WikiPhysics.ConstitutionalSupercooling
 import WikiPhysics.MagnetoacousticEmission
 import WikiPhysics.PaperFolding
+import WikiPhysics.Radiothermoluminescence
