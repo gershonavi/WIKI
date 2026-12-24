@@ -2089,3 +2089,8 @@
 - Landauer–Büttiker: "f′(E) is the deviation from the equilibrium electron distribution (perturbation)" — in the integral over the window between the two Fermi levels the integrand is the difference f_A(E) − f_B(E) of the contact distributions; calling f′ a "derivative-like perturbation" is confusing (the "citation needed" tag sits on the same sentence).
 - The key experiment is missing: conductance plateaus at N·2e²/h in GaAs quantum point contacts (van Wees et al. and Wharam et al., 1988).
 - Status: proposed, not yet edited.
+
+## 624. Ballistic photon
+- OCT is listed among systems that "rely on ballistic photon detection"; in OCT the detected light is backscattered once in the sample (singly scattered, path-length selected by coherence gating), so it is not ballistic in the transmission sense. The article should say that OCT selects minimally scattered (ballistic in the sense of no additional scattering) backscattered light.
+- "Due to the exponential reduction of ballistic photons as thickness of the scattering medium increases" — the law and the scale are not given: N = N₀ exp(−(μ_s + μ_a)L); in tissue (μ_s ≈ 10 mm⁻¹) this limits ballistic imaging to a few millimetres (roughly 20–40 scattering mean free paths), which explains the "limited imaging depth" mentioned earlier.
+- Status: proposed, not yet edited.

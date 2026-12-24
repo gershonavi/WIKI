@@ -35103,6 +35103,44 @@ def xb43_ballistic_conduction():
     fig_.tight_layout()
     save('XB43-1-ballistic-conduction')
 
+@fig('XB44-1-ballistic-photon')
+def xb44_ballistic_photon():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    L = np.linspace(0, 5, 300)
+    for mus, col in [(5, GREEN), (10, BLUE), (20, RED)]:
+        a1.semilogy(L, 4.03e16 * np.exp(-mus * L), color=col, lw=2, label='mu_s = %d per mm' % mus)
+    a1.axhline(1, color='gray', ls='--', lw=1); a1.text(0.1, 2, 'one photon per second', fontsize=8)
+    a1.set_ylim(1e-6, 1e17); a1.set_xlabel('tissue thickness (mm)')
+    a1.set_ylabel('ballistic photons per second (10 mW, 800 nm)')
+    a1.set_title('Ballistic photons decay as exp(-mu_s L)', fontsize=10); a1.legend(fontsize=8)
+    n = 1.4; v = 3e8 / n * 1e-9   # mm per ps
+    d = 10.0; musp = 1.0; z0 = 1 / musp; D = 1 / (3 * musp); mua = 0.01
+    t = np.linspace(1, 3000, 3000)
+    Tt = np.zeros_like(t)
+    for k in range(-5, 6):
+        z1 = d * (1 - 2 * k) - z0; z2 = d * (1 - 2 * k) + z0
+        Tt += z1 * np.exp(-z1 ** 2 / (4 * D * v * t)) - z2 * np.exp(-z2 ** 2 / (4 * D * v * t))
+    Tt *= t ** -1.5 * np.exp(-mua * v * t)
+    Tt = np.maximum(Tt, 0) / Tt.max()
+    a2.plot(t, Tt, color=BLUE, lw=2, label='diffuse photons (diffusion theory)')
+    tb = n * d / 3e8 * 1e9 * 1e3 / 1e3
+    tb = d * n / (3e8 * 1e3) * 1e12
+    a2.axvline(tb, color=RED, lw=2, label='ballistic arrival n L / c = %.1f ps' % tb)
+    a2.axvspan(tb - 2, tb + 2, color=RED, alpha=0.2)
+    a2.set_xlim(0, 800); a2.set_xlabel('arrival time after the pulse (ps)'); a2.set_ylabel('normalised intensity')
+    a2.set_title('Time of flight through 1 cm of tissue', fontsize=10); a2.legend(fontsize=8)
+    z = np.linspace(-20, 20, 2000)
+    lam0 = 1.31
+    for dl, col in [(0.05, ORANGE), (0.10, BLUE)]:
+        lc = 2 * np.log(2) / np.pi * lam0 ** 2 / dl
+        env = np.exp(-4 * np.log(2) * z ** 2 / lc ** 2)
+        a3.plot(z, env * np.cos(4 * np.pi * z / lam0), color=col, lw=0.8, alpha=0.6)
+        a3.plot(z, env, color=col, lw=2, label='bandwidth %d nm: FWHM %.1f um' % (dl * 1000, lc))
+    a3.set_xlabel('path-length mismatch / 2 (um)'); a3.set_ylabel('interference signal')
+    a3.set_title('OCT coherence gate at 1310 nm', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB44-1-ballistic-photon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

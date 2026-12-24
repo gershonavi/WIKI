@@ -735,7 +735,7 @@
 - [x] Ball-pen probe
 - [x] Ballistic coefficient
 - [x] Ballistic conduction
-- [ ] Ballistic photon
+- [x] Ballistic photon
 - [ ] Balmer series
 - [ ] Band diagram
 - [ ] Band offset
