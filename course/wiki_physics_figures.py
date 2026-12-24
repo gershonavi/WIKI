@@ -33748,6 +33748,31 @@ def xb02_paper_folding():
     fig_.tight_layout()
     save('XB02-1-paper-folding')
 
+
+@fig('XB03-1-radiothermoluminescence')
+def xb03_radiothermoluminescence():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    k = 8.617e-5
+    T = np.linspace(280, 650, 2000)
+    beta = 1.0
+    for E, s, col in [(1.0, 1e12, BLUE), (1.2, 1e12, GREEN), (1.5, 1e13, RED)]:
+        p = s * np.exp(-E / (k * T))
+        integ = np.concatenate([[0], np.cumsum(0.5 * (p[1:] + p[:-1]) * np.diff(T))]) / beta
+        I = p * np.exp(-integ)
+        a1.plot(T, I / I.max(), color=col, lw=2, label='E = %.1f eV, s = %.0e 1/s' % (E, s))
+    a1.set_xlabel('temperature (K), heating rate 1 K/s'); a1.set_ylabel('glow intensity (normalised)')
+    a1.set_title('first-order glow peaks (Randall-Wilkins)', fontsize=10)
+    a1.legend(fontsize=8)
+    D = np.linspace(0, 12, 200)
+    a2.plot(D, 1 - np.exp(-D / 8), color=BLUE, lw=2, label='trap filling (saturating)')
+    a2.plot(D, D / 8, color=INK, ls=':', lw=1, label='linear regime')
+    a2.axvline(5, color=RED, lw=1); a2.text(5.2, 0.15, 'paleodose 5 Gy', color=RED, fontsize=8)
+    a2.set_xlabel('accumulated dose (Gy)'); a2.set_ylabel('stored signal (relative)')
+    a2.set_title('dating: age = paleodose / annual dose', fontsize=10)
+    a2.legend(fontsize=8, loc='lower right')
+    fig_.tight_layout()
+    save('XB03-1-radiothermoluminescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1815,3 +1815,9 @@
 - No derivation: the strip formula follows from summing the half-circles π j t of the 2^(i−1) layers bent at fold i over i = 1…n.
 - "лист обычной бумаги размера А4 можно сложить пополам не более 7 раз" — the stated "law" is a rule of thumb; with very thin paper (e.g. tracing paper, as the article itself notes) 8–9 folds are possible, consistent with W = π t 2^(3(n−1)/2).
 - Status: proposed, not yet edited.
+
+## 583. (ru.wikipedia) Радиотермолюминесценция
+- "явление испускания веществом при нагревании энергии" — the emitted quantity is light (photons); also "Регистрирует температурную зависимость" has no subject (the method records, not the phenomenon).
+- "В спектре данного явления различают фосфоресценцию и флуоресценцию" — the distinction is by time behaviour, not by spectrum.
+- Missing the basic kinetics (Randall–Wilkins 1945) and the peak condition βE/(kT_m²) = s exp(−E/kT_m), and the dating relation age = paleodose / dose rate.
+- Status: proposed, not yet edited.
