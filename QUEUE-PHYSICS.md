@@ -683,7 +683,7 @@
 - [x] Apparent viscosity
 - [x] Apparent weight
 - [x] Appleton–Hartree equation
-- [ ] Apsidal precession
+- [x] Apsidal precession
 - [ ] Archaeoacoustics
 - [ ] Area density
 - [ ] Aspect's experiment

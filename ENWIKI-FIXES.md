@@ -1682,3 +1682,9 @@
 - "k is the vector of the propagation plane" - k is the wave vector.
 - The article does not state the cutoffs and resonances (O mode n^2 = 1 - X across B; X-mode cutoffs X = 1 +- Y; upper hybrid X = 1 - Y^2; R-mode cyclotron resonance Y = 1) that make the equation useful for ionospheric sounding.
 - Status: proposed, not yet edited.
+
+## 564. Apsidal precession
+- General relativity: "In the 1910s, several astronomers calculated the precession of perihelion according to special relativity. They typically obtained a value that is only 1/6 of the correct value, at 7''/year" - one sixth of 43 arcsec per CENTURY is about 7.2 arcsec per century, not per year.
+- Newton's theorem of revolving orbits: "it proposed forces which have been found not to exist, making the theorem invalid" - the theorem is a correct mathematical result (adding an inverse-cube force rescales the angular motion); the physical inapplicability of the required force does not make it invalid.
+- The Moon: Newton's first calculation gave about half of the lunar apsidal motion; Clairaut (1749) obtained the full value from second-order perturbation theory without abandoning the inverse-square law - worth stating instead of the vague "did not account for".
+- Status: proposed, not yet edited.
