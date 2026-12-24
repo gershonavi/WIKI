@@ -661,3 +661,4 @@ import WikiPhysics.BCHFormula
 import WikiPhysics.BallPenProbe
 import WikiPhysics.BallisticCoefficient
 import WikiPhysics.BallisticConduction
+import WikiPhysics.BallisticPhoton
