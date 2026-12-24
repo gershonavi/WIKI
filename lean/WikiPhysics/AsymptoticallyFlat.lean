@@ -39,6 +39,9 @@ theorem tail_coefficient (M r : ℝ) : 4 * (M / (2 * r)) = 2 * M / r := by
 theorem sun_at_earth :
     (1.97e-8 : ℝ) < 2 * 1.32712440018e20 / (299792458 ^ 2 * 1.495978707e11) ∧
       2 * 1.32712440018e20 / (299792458 ^ 2 * 1.495978707e11) < 1.98e-8 := by
-  constructor <;> norm_num
+  have hpos : (0 : ℝ) < 299792458 ^ 2 * 1.495978707e11 := by positivity
+  constructor
+  · rw [lt_div_iff₀ hpos]; norm_num
+  · rw [div_lt_iff₀ hpos]; norm_num
 
 end WikiPhysics.AsymptoticallyFlat
