@@ -1999,3 +1999,10 @@
 - Lower frequencies: "This is used in MP3 files ... Parts of the signals which are outside the critical bandwidth are represented with reduced precision" — MP3 coarsens components that fall below the masked threshold computed from the signal, not components "outside the critical bandwidth".
 - Simultaneous masking: "two sine tones at 440 and 450 Hz ... cannot be perceived clearly when presented simultaneously" — they are heard as one tone at 445 Hz beating at 10 Hz; saying so would be clearer.
 - Status: proposed, not yet edited.
+
+## 609. Aufbau principle
+- History: the section heading "The aufbau principle in the new quantum theory" introduces Bohr's early-1920s work and Sommerfeld's elliptical orbits, which belong to the *old* quantum theory (the text itself says "In the old quantum theory prior to quantum mechanics").
+- Madelung rule: "the s-orbitals ... are closer to those of the next n + ℓ group" — a concrete example would help: in potassium 5s (n + ℓ = 5) lies below 3d (also 5), at 2.607 vs 2.670 eV above the ground state.
+- The lead and the Madelung section never explain *why* the energy depends on ℓ (penetration of low-ℓ orbitals into the core; quantum defects, e.g. δ_s ≈ 2.23, δ_d ≈ 0.15 for potassium), which is the physical basis of the rule.
+- Exceptions: "By filling the 3d subshell, copper can be in a lower energy state" — circular as an explanation; exchange stabilisation of half-filled and filled subshells is the usual reason given.
+- Status: proposed, not yet edited.

@@ -34609,6 +34609,45 @@ def xb28_auditory_masking():
     fig_.tight_layout()
     save('XB28-1-auditory-masking')
 
+@fig('XB29-1-aufbau-principle')
+def xb29_aufbau_principle():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.8))
+    # 1: Madelung order grid
+    letters = 'spdfg'
+    order = sorted([(n + l, n, l) for n in range(1, 9) for l in range(0, min(n, 5)) if n + l <= 9])
+    for k, (s, n, l) in enumerate(order):
+        a1.text(l, n, '%d%s\n#%d' % (n, letters[l], k + 1), ha='center', va='center', fontsize=8,
+                bbox=dict(boxstyle='round', fc='white', ec=BLUE))
+    for s in range(1, 10):
+        pts = [(l, s - l) for l in range(0, 5) if 1 <= s - l <= 8 and l < s - l]
+        if len(pts) > 1:
+            xs, ys = zip(*pts)
+            a1.annotate('', xy=(xs[0], ys[0]), xytext=(xs[-1], ys[-1]), arrowprops=dict(arrowstyle='->', color=RED, lw=1, alpha=0.6))
+    a1.set_xlim(-0.6, 4.6); a1.set_ylim(8.7, 0.3)
+    a1.set_xticks(range(5)); a1.set_xticklabels(['l=0 (s)', 'l=1 (p)', 'l=2 (d)', 'l=3 (f)', 'l=4 (g)'])
+    a1.set_ylabel('principal quantum number n')
+    a1.set_title('Madelung rule: increasing n + l, then n', fontsize=10)
+    # 2: potassium vs hydrogen levels
+    Ry = 13.6057
+    K = {'4s': -4.3407, '4p': -2.7307, '5s': -1.7337, '3d': -1.6707}
+    H = {'n=3 (any l)': -Ry / 9, 'n=4 (any l)': -Ry / 16, 'n=5': -Ry / 25}
+    for lab, E in K.items():
+        a2.hlines(E, 0, 1, color=BLUE, lw=2); a2.text(1.05, E + (0.08 if lab == '3d' else (-0.08 if lab == '5s' else 0)), 'K ' + lab, va='center', fontsize=8)
+    for lab, E in H.items():
+        a2.hlines(E, 2, 3, color=ORANGE, lw=2); a2.text(3.05, E, 'H ' + lab, va='center', fontsize=8)
+    a2.set_xlim(-0.2, 4.2); a2.set_xticks([0.5, 2.5]); a2.set_xticklabels(['potassium (measured)', 'hydrogen'])
+    a2.set_ylabel('energy below ionisation (eV)')
+    a2.set_title('in K the 4s level lies 2.67 eV below 3d', fontsize=10)
+    # 3: electrons per n+l group
+    groups = np.arange(1, 9); cap = [sum(2 * (2 * l + 1) for l in range(0, 5) if s - l > l) for s in groups]
+    a3.bar(groups, cap, color=BLUE)
+    for g, c in zip(groups, cap):
+        a3.text(g, c + 0.5, str(c), ha='center', fontsize=9)
+    a3.set_xlabel('n + l'); a3.set_ylabel('electrons in the group')
+    a3.set_title('2, 2, 8, 8, 18, 18, 32, 32: the period lengths', fontsize=10)
+    fig_.tight_layout()
+    save('XB29-1-aufbau-principle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

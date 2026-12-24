@@ -720,7 +720,7 @@
 - [x] Audio frequency
 - [x] Audio system measurements
 - [x] Auditory masking
-- [ ] Aufbau principle
+- [x] Aufbau principle
 - [ ] Auroral chorus
 - [ ] Autocollimation
 - [ ] Autocollimator
