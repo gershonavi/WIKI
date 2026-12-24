@@ -34759,6 +34759,34 @@ def xb32_autocollimator():
     fig_.tight_layout()
     save('XB32-1-autocollimator')
 
+@fig('XB33-1-available-energy')
+def xb33_available_energy():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    mp = 0.93827208816
+    E = np.logspace(0, 4.2, 300)
+    a1.loglog(E, np.sqrt(2 * mp ** 2 + 2 * mp * (E + mp)), color=BLUE, lw=2, label='fixed target: sqrt(2m^2 + 2m(T + m))')
+    a1.loglog(E, 2 * E, color=RED, lw=2, label='collider, two beams of E: 2E')
+    for x, lab in [(6.2, 'Bevatron 6.2 GeV'), (980, 'Tevatron 0.98 TeV'), (6800, 'LHC 6.8 TeV')]:
+        a1.axvline(x, color='gray', ls=':', lw=1); a1.text(x * 1.1, 1.5, lab, rotation=90, fontsize=8)
+    a1.set_xlabel('beam energy per proton (GeV)'); a1.set_ylabel('available energy sqrt(s) (GeV)')
+    a1.set_title('a collider gains E, a fixed target only sqrt(E)', fontsize=10); a1.legend(fontsize=8)
+    # 2: antiproton threshold budget
+    labels = ['beam kinetic\n(lab)', 'beam rest', 'target rest']
+    vals = [6 * mp, mp, mp]
+    a2.bar([0, 1, 2], vals, color=[ORANGE, BLUE, BLUE])
+    a2.bar([4], [4 * mp], color=GREEN)
+    a2.set_xticks([0, 1, 2, 4]); a2.set_xticklabels(labels + ['sqrt(s) = 4m\n(p p p pbar at rest in CM)'], fontsize=8)
+    a2.set_ylabel('energy (GeV)')
+    a2.set_title('p + p -> p p p pbar: threshold T = 6 m = 5.63 GeV', fontsize=10)
+    # 3: fraction available
+    E = np.logspace(0, 6, 300)
+    a3.semilogx(E, np.sqrt(2 * mp ** 2 + 2 * mp * (E + mp)) / (E + 2 * mp), color=BLUE, lw=2, label='fixed target: sqrt(s) / total lab energy')
+    a3.axhline(1, color=RED, ls='--', lw=1.5, label='symmetric collider: 1')
+    a3.set_xlabel('beam energy (GeV)'); a3.set_ylabel('fraction of energy available')
+    a3.set_title('most of a fixed-target beam goes into motion', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB33-1-available-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

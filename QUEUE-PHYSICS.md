@@ -724,7 +724,7 @@
 - [x] Auroral chorus
 - [x] Autocollimation
 - [x] Autocollimator
-- [ ] Available energy (particle collision)
+- [x] Available energy (particle collision)
 - [ ] B − L
 - [ ] Back-reaction
 - [ ] Background noise

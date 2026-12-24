@@ -2023,3 +2023,8 @@
 - Total station autocollimator: "development in interalingment" — typo for "inter-alignment"; the same paragraph reads like promotional text for one manufacturer.
 - Lead: an "up to 100 times more resolution" (0.01″) electronic autocollimator must locate the image to ≈ 29 nm at f = 300 mm, far below the 3.2″ Airy radius of a 50 mm aperture — worth saying that this comes from centroiding, not from optical resolution.
 - Status: proposed, not yet edited.
+
+## 613. Available energy (particle collision)
+- The article never defines the quantity: the available energy is the invariant mass √s of the colliding pair, s = m₁² + m₂² + 2(E₁E₂ − p₁·p₂). Without it the contrast between fixed-target (√s ≈ √(2mE)) and collider (√s = 2E) experiments, which is the main point, is missing.
+- "In early accelerators both colliding particles usually survived after the collision, so the available energy was the total kinetic energy ... in the center-of-momentum frame" — survival is a property of the reaction, not of the accelerator era; fixed-target experiments also produced new particles (e.g. antiprotons at the Bevatron, threshold T = 6 m_p c²) with the beam and target nucleons surviving.
+- Status: proposed, not yet edited.
