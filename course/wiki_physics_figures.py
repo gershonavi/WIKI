@@ -34505,6 +34505,42 @@ def xb25_atwood_machine():
     fig_.tight_layout()
     save('XB25-1-atwood-machine')
 
+@fig('XB26-1-audio-frequency')
+def xb26_audio_frequency():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    # 1: instrument ranges on equal temperament
+    def note(n):
+        return 440 * 2 ** ((n - 69) / 12)
+    ranges = [('pipe organ (C0-C9)', note(12), note(120)), ('piano, 88 keys (A0-C8)', note(21), note(108)),
+              ('cello (C2-A5)', note(36), note(81)), ('flute (C4-C7)', note(60), note(96)),
+              ('female voice (about F3-C6)', note(53), note(84)), ('male voice (about E2-E4)', note(40), note(64))]
+    for i, (lab, lo, hi) in enumerate(ranges):
+        a1.hlines(i, lo, hi, color=BLUE, lw=6)
+        a1.text(lo, i + 0.25, lab, fontsize=8)
+    for n in range(0, 133, 12):
+        a1.axvline(note(n), color='gray', lw=0.5, ls=':')
+    a1.axvspan(20, 20000, color=GREEN, alpha=0.08, label='20 Hz - 20 kHz')
+    a1.set_xscale('log'); a1.set_xlim(8, 25000); a1.set_ylim(-0.6, len(ranges))
+    a1.set_yticks([]); a1.set_xlabel('frequency (Hz); dotted lines: C notes, octaves apart')
+    a1.set_title('ranges on the equal-tempered scale, A4 = 440 Hz', fontsize=10); a1.legend(fontsize=8, loc='lower right')
+    # 2: wavelength
+    f = np.logspace(1, 5, 300); v = 343.2
+    a2.loglog(f, v / f, color=BLUE, lw=2, label='lambda = v / f, v = 343.2 m/s (20 C)')
+    for ff, lab in [(20, '20 Hz: 17.2 m'), (440, 'A4: 0.78 m'), (20000, '20 kHz: 1.7 cm')]:
+        a2.plot([ff], [v / ff], 'o', color=RED)
+        a2.annotate(lab, (ff, v / ff), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    a2.set_xlabel('frequency (Hz)'); a2.set_ylabel('wavelength in air (m)')
+    a2.set_title('audible wavelengths: from a room to a fingernail', fontsize=10); a2.legend(fontsize=8)
+    # 3: threshold of hearing (Terhardt approximation)
+    f = np.logspace(np.log10(20), np.log10(20000), 400); k = f / 1000
+    th = 3.64 * k ** -0.8 - 6.5 * np.exp(-0.6 * (k - 3.3) ** 2) + 1e-3 * k ** 4
+    a3.semilogx(f, th, color=BLUE, lw=2, label='threshold in quiet (Terhardt approximation)')
+    a3.axhline(0, color='gray', lw=0.8)
+    a3.set_ylim(-10, 90); a3.set_xlabel('frequency (Hz)'); a3.set_ylabel('sound pressure level (dB re 20 uPa)')
+    a3.set_title('the ear is most sensitive near 3-4 kHz', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB26-1-audio-frequency')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

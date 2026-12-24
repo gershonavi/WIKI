@@ -1978,3 +1978,9 @@
 - "Both masses experience uniform acceleration" — uniform in magnitude; the directions are opposite (the sign convention is explained only later).
 - The article mentions the Lagrangian method but does not show it, and never gives the tension T = 2m₁m₂g/(m₁+m₂) or the effect of the pulley's moment of inertia, a = (m₁ − m₂)g/(m₁ + m₂ + I/r²), which matters for any real measurement of g.
 - Status: proposed, not yet edited.
+
+## 606. Audio frequency
+- Note table: the frequencies are computed from C4 = 261.625 Hz (a rounded value), so the low octaves are given with false precision — e.g. C−1 "8.17578125" and C0 "16.3515625" instead of the equal-tempered 8.1758 and 16.3516 Hz (440 × 2^((n − 69)/12)).
+- Note table, C10: "Approximately the tone that a typical CRT television emits" — the horizontal scan rates are 15,625 Hz (PAL) and 15,734 Hz (NTSC), about 1.1 semitones below C10 (16,744 Hz) and closer to B9 (15,804 Hz).
+- Lead: the 17 m – 1.7 cm wavelength range is stated "in air at atmospheric pressure" without a temperature; it corresponds to ≈ 343 m/s, i.e. about 20 °C.
+- Status: proposed, not yet edited.

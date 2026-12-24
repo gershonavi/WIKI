@@ -717,7 +717,7 @@
 - [x] Attenuation coefficient
 - [x] Attosecond physics
 - [x] Atwood machine
-- [ ] Audio frequency
+- [x] Audio frequency
 - [ ] Audio system measurements
 - [ ] Auditory masking
 - [ ] Aufbau principle
