@@ -676,3 +676,4 @@ import WikiPhysics.BCSTheory
 import WikiPhysics.BekensteinBound
 import WikiPhysics.BelavkinEquation
 import WikiPhysics.BellSpaceship
+import WikiPhysics.BeltramiIdentity
