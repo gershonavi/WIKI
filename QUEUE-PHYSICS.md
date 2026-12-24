@@ -742,7 +742,7 @@
 - [x] Bargmann–Wigner equations
 - [x] Barnes–Hut simulation
 - [x] Baroclinic instability
-- [ ] Barotropic fluid
+- [x] Barotropic fluid
 - [ ] Barycenter
 - [ ] Baryon acoustic oscillations
 - [ ] Base unit of measurement

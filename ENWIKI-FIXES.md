@@ -2130,3 +2130,9 @@
 - "f₀ the Coriolis-parameter at the equator according to the beta-plane approximation" — on a β-plane f₀ is the Coriolis parameter at the reference latitude of the expansion; at the equator f₀ = 0 and the criteria f₀²L²/(g′H) > 1 would never be satisfied.
 - "with U₁ and U₂ the slopes of the top and bottom layer" — U₁ and U₂ are the layer velocities, not slopes; and ΔU is defined as U₂ − U₁ after using U₁ − U₂ two lines earlier.
 - Status: proposed, not yet edited.
+
+## 631. Barotropic fluid
+- "The density of most liquids is nearly constant (isopycnic), so it can be stated that their densities vary only weakly with pressure and temperature" — the logic is reversed (nearly constant density is the consequence of weak dependence, not a reason for it), and a liquid whose density depends on temperature is not barotropic unless the temperature is a function of pressure; the article should say that constant density is a trivial (degenerate) barotropic relation.
+- Examples of barotropic flow: "an isothermal ideal gas or an isentropic ideal gas" — correct, but the most famous consequence is missing: sound speed c² = dp/dρ, where Newton's isothermal choice gives 280 m/s at 0 °C and Laplace's isentropic choice 331 m/s (measured ≈ 331.3 m/s).
+- The page has an inline-citations-needed tag; Kelvin's circulation theorem (which requires a barotropic fluid) is the main dynamical reason for the concept and is not mentioned.
+- Status: proposed, not yet edited.

@@ -35417,6 +35417,49 @@ def xb50_baroclinic_instability():
     fig_.tight_layout()
     save('XB50-1-baroclinic-instability')
 
+@fig('XB51-1-barotropic-fluid')
+def xb51_barotropic_fluid():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    x = np.linspace(0, 1, 200); z = np.linspace(0, 1, 200); X, Z = np.meshgrid(x, z)
+    p = 1 - Z
+    rho_bt = p ** 0.7
+    rho_bc = (1 - Z) * (1 + 0.6 * (X - 0.5))
+    a1.contour(X, Z, p, levels=8, colors=[BLUE], linewidths=1.2)
+    a1.contour(X + 1.15, Z, p, levels=8, colors=[BLUE], linewidths=1.2)
+    a1.contour(X, Z, rho_bt, levels=8, colors=[RED], linestyles='--', linewidths=1.2)
+    a1.contour(X + 1.15, Z, rho_bc, levels=8, colors=[RED], linestyles='--', linewidths=1.2)
+    a1.text(0.5, 1.04, 'barotropic', ha='center', fontsize=9); a1.text(1.65, 1.04, 'baroclinic', ha='center', fontsize=9)
+    a1.set_xlim(-0.05, 2.2); a1.set_ylim(0, 1.1); a1.set_xticks([]); a1.set_yticks([])
+    a1.set_title('Isobars (blue) and isopycnals (red dashed)', fontsize=10)
+    zz = np.linspace(0, 30, 300)
+    T0 = 288.15; g = 9.80665; Mm = 0.028965; Rg = 8.314462618; cp = 1004.7
+    H = Rg * T0 / (Mm * g)
+    a2.plot(np.exp(-zz * 1e3 / H), zz, color=BLUE, lw=2, label='isothermal: p = p0 exp(-z/H), H = 8.4 km')
+    Tz = T0 - g / cp * zz * 1e3
+    pad = np.where(Tz > 0, np.maximum(Tz, 0) / T0, 0) ** (cp * Mm / Rg)
+    a2.plot(pad, zz, color=ORANGE, lw=2, label='isentropic: p ~ rho^1.4 (dry adiabat)')
+    Tstd = np.where(zz < 11, T0 - 6.5 * zz, 216.65)
+    pstd = np.where(zz < 11, (Tstd / T0) ** 5.2559, (216.65 / T0) ** 5.2559 * np.exp(-(zz - 11) * 1e3 * g * Mm / (Rg * 216.65)))
+    a2.plot(pstd, zz, color='k', ls=':', lw=1.5, label='standard atmosphere')
+    a2.set_xlabel('pressure / surface pressure'); a2.set_ylabel('height (km)')
+    a2.set_title('Barotropic atmospheres', fontsize=10); a2.legend(fontsize=8)
+    for nn, col in [(0, GREEN), (1, BLUE), (1.5, ORANGE), (3, RED)]:
+        h = 1e-4; xi = [1e-6]; th = [1.0]; dth = [0.0]
+        while th[-1] > 0 and xi[-1] < 15:
+            a, b, c = xi[-1], th[-1], dth[-1]
+            def fz(a, b, c):
+                return c, -max(b, 0) ** nn - 2 * c / a
+            k1 = fz(a, b, c); k2 = fz(a + h / 2, b + h / 2 * k1[0], c + h / 2 * k1[1])
+            k3 = fz(a + h / 2, b + h / 2 * k2[0], c + h / 2 * k2[1]); k4 = fz(a + h, b + h * k3[0], c + h * k3[1])
+            xi.append(a + h); th.append(b + h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])); dth.append(c + h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]))
+            if len(xi) % 10 == 0:
+                h = min(h * 1.0, 2e-3)
+        a3.plot(xi, np.maximum(th, 0), color=col, lw=2, label='n = %g, surface at xi = %.2f' % (nn, xi[-1]))
+    a3.set_xlabel('dimensionless radius xi'); a3.set_ylabel('theta (density = rho_c theta^n)')
+    a3.set_title('Lane-Emden polytropes (p ~ rho^(1+1/n))', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB51-1-barotropic-fluid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
