@@ -33916,6 +33916,42 @@ def xb09_atmospheric_methane():
     fig_.tight_layout()
     save('XB09-1-atmospheric-methane')
 
+
+@fig('XB10-1-atmospheric-optics')
+def xb10_atmospheric_optics():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    ti = np.linspace(0.001, np.pi / 2 - 0.001, 2000)
+    for n, col, nm in [(1.3311, RED, 'red 656 nm'), (1.3428, BLUE, 'violet 405 nm')]:
+        tr = np.arcsin(np.sin(ti) / n)
+        th1 = np.degrees(4 * tr - 2 * ti)
+        th2 = np.degrees(np.pi + 2 * ti - 6 * tr)        # secondary: 180 + 2ti - 6tr
+        a1.plot(np.degrees(ti), th1, color=col, lw=1.8, label='1 reflection, ' + nm)
+        a1.plot(np.degrees(ti), th2, color=col, lw=1.8, ls='--', label='2 reflections, ' + nm)
+    a1.axhspan(42.4, 50.4, color=ORANGE, alpha=0.15)
+    a1.text(3, 45.5, "Alexander's dark band", fontsize=8)
+    a1.set_ylim(0, 90); a1.set_xlabel('angle of incidence on the drop (deg)')
+    a1.set_ylabel('angle from the antisolar point (deg)')
+    a1.set_title('rainbow: extremum of the exit angle (Descartes)', fontsize=10); a1.legend(fontsize=7, loc='lower right')
+    th = np.linspace(0, 90, 2000); t = np.radians(th)
+    for A, col in [(60, GREEN), (90, INK)]:
+        Ar = np.radians(A); n = 1.309
+        t2 = np.arcsin(np.sin(t) / n); t3 = Ar - t2
+        ok = np.abs(n * np.sin(t3)) < 1
+        D = np.full_like(t, np.nan); D[ok] = np.degrees(t[ok] + np.arcsin(n * np.sin(t3[ok])) - Ar)
+        a2.plot(th, D, color=col, lw=2, label='ice prism, apex %d deg' % A)
+        i = np.nanargmin(D); a2.plot(th[i], D[i], 'o', color=col); a2.text(th[i], D[i] - 4, '%.1f deg' % D[i], fontsize=8, ha='center')
+    a2.set_ylim(10, 80); a2.set_xlabel('angle of incidence (deg)'); a2.set_ylabel('deviation (deg)')
+    a2.set_title('halos: minimum deviation, n = 1.309', fontsize=10); a2.legend(fontsize=8)
+    z = np.linspace(0, 90, 500); c = np.cos(np.radians(z)); r = 6371 / 8.434
+    X = np.sqrt((r * c) ** 2 + 2 * r + 1) - r * c
+    a3.semilogy(z, X, color=BLUE, lw=2, label='spherical shell, H = 8.43 km')
+    a3.semilogy(z[z < 88], 1 / c[z < 88], color=RED, ls='--', lw=1.5, label='flat layer, 1/cos z')
+    a3.axhline(38, color=INK, ls=':', lw=1); a3.text(2, 42, 'about 38 at the horizon', fontsize=8)
+    a3.set_xlabel('zenith angle z (deg)'); a3.set_ylabel('relative air mass')
+    a3.set_title('why the horizon sky is pale', fontsize=10); a3.legend(fontsize=8, loc='center left')
+    fig_.tight_layout()
+    save('XB10-1-atmospheric-optics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
