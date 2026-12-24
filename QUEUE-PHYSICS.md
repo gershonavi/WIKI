@@ -682,7 +682,7 @@
 - [x] Apparent horizon
 - [x] Apparent viscosity
 - [x] Apparent weight
-- [ ] Appleton–Hartree equation
+- [x] Appleton–Hartree equation
 - [ ] Apsidal precession
 - [ ] Archaeoacoustics
 - [ ] Area density

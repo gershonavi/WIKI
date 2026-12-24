@@ -1676,3 +1676,9 @@
 - Elevator: "When the elevator begins rising, the object begins exerting a force in the downward direction" - the object exerts a downward force on the floor at all times; what changes is its magnitude, m(g + a) while accelerating upward. As written it implies the force starts only when the elevator moves.
 - The article never gives the defining relation N = m(a - g) (apparent weight |m(g - a)|), Archimedes' W_app = mg(1 - rho_f/rho), or the centrifugal reduction omega^2 R = 0.034 m/s^2 at the equator.
 - Status: proposed, not yet edited.
+
+## 563. Appleton-Hartree equation
+- Quasi-longitudinal section: it neglects the Y^4 sin^4(theta) term but keeps (1/2) Y^2 sin^2(theta)/(1 - X) in the denominator, which is of the same order in sin(theta); the standard QL result is n^2 = 1 - X/(1 +- Y cos(theta)), valid for Y sin^2(theta) << 2|1 - X| cos(theta).
+- "k is the vector of the propagation plane" - k is the wave vector.
+- The article does not state the cutoffs and resonances (O mode n^2 = 1 - X across B; X-mode cutoffs X = 1 +- Y; upper hybrid X = 1 - Y^2; R-mode cyclotron resonance Y = 1) that make the equation useful for ionospheric sounding.
+- Status: proposed, not yet edited.
