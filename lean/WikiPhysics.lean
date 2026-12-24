@@ -670,3 +670,4 @@ import WikiPhysics.BarnesHut
 import WikiPhysics.BaroclinicInstability
 import WikiPhysics.BarotropicFluid
 import WikiPhysics.Barycenter
+import WikiPhysics.BaryonAcousticOscillations
