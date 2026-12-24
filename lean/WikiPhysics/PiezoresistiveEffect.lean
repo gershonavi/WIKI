@@ -8,7 +8,7 @@ import WikiPhysics.Basic
 * Theory: R = ρL/A. For a bar stretched by ε with Poisson ratio ν,
   dR/R = (1 + 2ν) ε + dρ/ρ; the gauge factor is GF = 1 + 2ν + (dρ/ρ)/ε (proved below in its
   first-order algebraic form). Along ⟨110⟩ in p-Si, π_l ≈ π₄₄/2 and dρ/ρ = π_l σ = π_l E ε, so
-  GF ≈ π₄₄ E/2 with E₁₁₀ = 169 GPa (taken as exact): GF ∈ [112.5, 120.9]. Propagation only.
+  GF ≈ π₄₄ E/2 with E₁₁₀ = 169 GPa (taken as exact): GF ∈ [112.4, 121.0]. Propagation only.
 * Exclusion: the metal-like value GF ≈ 2 is excluded for p-Si — consistent with the source
   statement that semiconductor gauge factors reach the hundreds.
 -/
@@ -27,7 +27,7 @@ theorem gauge_factor_linear (ε ν δ : ℝ) (hε : ε ≠ 0) : ((1 + 2 * ν) * 
 
 noncomputable def gfSilicon (p : ℝ) : ℝ := p / 2 * 169e9
 
-theorem gf_within (p : ℝ) (hp : pi44.mem p) : (112.5 : ℝ) ≤ gfSilicon p ∧ gfSilicon p ≤ 120.9 := by
+theorem gf_within (p : ℝ) (hp : pi44.mem p) : (112.4 : ℝ) ≤ gfSilicon p ∧ gfSilicon p ≤ 121.0 := by
   obtain ⟨h1, h2⟩ := hp
   have h1' : (138.1e-11 - 5e-11 : ℝ) ≤ p := h1
   have h2' : p ≤ (138.1e-11 + 5e-11 : ℝ) := h2
