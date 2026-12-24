@@ -36,8 +36,8 @@ theorem bridge_ratio_cancels (R₁ R₂ a dT : ℝ) (hR : R₂ ≠ 0) (hc : 1 + 
   rw [mul_div_mul_right _ _ hc]
 
 /-- Diode drift: (0.65 − 1.12 − 3·0.025852)/300 V/K, with 3 k_B T/q = 0.077556 V at 300 K. -/
-theorem diode_drift : (-1.9e-3 : ℝ) < (0.65 - 1.12 - 0.077556) / 300 ∧
-    (0.65 - 1.12 - 0.077556) / 300 < -1.8e-3 := by
+theorem diode_drift : (-19 / 10000 : ℝ) < (65 / 100 - 112 / 100 - 77556 / 1000000) / 300 ∧
+    (65 / 100 - 112 / 100 - 77556 / 1000000 : ℝ) / 300 < -18 / 10000 := by
   constructor <;> norm_num
 
 end WikiPhysics.TemperatureDrift
