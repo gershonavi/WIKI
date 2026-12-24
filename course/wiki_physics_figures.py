@@ -34153,6 +34153,37 @@ def xb15_atom_probe():
     fig_.tight_layout()
     save('XB15-1-atom-probe')
 
+
+@fig('XB16-1-molecular-astrophysics')
+def xb16_molecular_astrophysics():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    h = 6.62607015e-34; kB = 1.380649e-23; B = 57.6359e9
+    J = np.arange(0, 9)
+    E = h * B * J * (J + 1) / kB
+    for j, e in zip(J, E):
+        a1.hlines(e, 0.2, 0.8, color=INK, lw=1.5); a1.text(0.85, e, 'J = %d' % j, fontsize=7, va='center')
+    for j in range(1, 6):
+        a1.annotate('', xy=(0.2 + 0.1 * j, E[j - 1]), xytext=(0.2 + 0.1 * j, E[j]), arrowprops=dict(arrowstyle='->', color=RED))
+        a1.text(0.2 + 0.1 * j, (E[j] + E[j - 1]) / 2, '%.0f' % (2 * B * j / 1e9), fontsize=6, color=RED, ha='right')
+    a1.set_xlim(0, 1.1); a1.set_xticks([]); a1.set_ylabel('E / k (K)')
+    a1.set_title('CO rotational ladder, lines in GHz', fontsize=10)
+    T = np.linspace(3, 100, 300)
+    Jg = np.arange(0, 40)
+    for j, col in [(0, BLUE), (1, RED), (2, GREEN), (3, ORANGE)]:
+        Z = np.array([np.sum((2 * Jg + 1) * np.exp(-h * B * Jg * (Jg + 1) / (kB * t))) for t in T])
+        a2.plot(T, (2 * j + 1) * np.exp(-h * B * j * (j + 1) / (kB * T)) / Z, color=col, lw=2, label='J = %d' % j)
+    a2.set_xlabel('kinetic temperature (K), LTE'); a2.set_ylabel('fractional population')
+    a2.set_title('who is excited in a cold cloud', fontsize=10); a2.legend(fontsize=8)
+    z = np.linspace(0, 7, 300)
+    a3.plot(z, 115.2712 / (1 + z), color=BLUE, lw=2, label='CO 1-0')
+    a3.plot(z, 230.538 / (1 + z), color=RED, lw=2, label='CO 2-1')
+    a3.plot(z, 345.796 / (1 + z), color=GREEN, lw=2, label='CO 3-2')
+    a3.axvline(0.886, color=INK, ls=':', lw=1); a3.text(0.95, 300, 'PKS 1830-211 lens, z = 0.886', fontsize=7)
+    a3.set_xlabel('redshift z'); a3.set_ylabel('observed frequency (GHz)')
+    a3.set_title('lines move down with redshift', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB16-1-molecular-astrophysics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

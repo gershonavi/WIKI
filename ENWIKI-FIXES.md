@@ -1903,3 +1903,9 @@
 - Magnification: "The magnification in an atom is due to..." → "in an atom probe"; also the formula M = r_screen/r_tip omits the image compression factor (ξ ≈ 1.4–1.8), M = L/(ξ r).
 - "Let's say that for at a certain ionization voltage" — garbled; and "at 10~kV" contains a stray tilde.
 - Status: proposed, not yet edited.
+
+## 596. Atomic and molecular astrophysics
+- "There are 110 currently known interstellar molecules" — outdated (already tagged); the CDMS census lists more than 300 molecules detected in the interstellar or circumstellar medium as of 2025.
+- "The wavelength of the photon emitted when the CO molecule falls from its lowest excited state to its zero energy, or ground, state is 2.6mm, or 115 gigahertz" — correct (115.271 GHz, 2.601 mm), but the ground state is J = 0, not "zero energy" in an absolute sense (there is zero-point vibrational energy); "rotational ground state" is clearer.
+- The lead image caption says the image "spans about two light years and was taken by the orbiting Hubble Space Telescope in 1999" — fine; but the article body has no section on atomic astrophysics beyond the first paragraph (e.g. the 21-cm line, Balmer lines, Saha/Boltzmann).
+- Status: proposed, not yet edited.

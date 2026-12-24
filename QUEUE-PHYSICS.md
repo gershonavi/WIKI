@@ -707,7 +707,7 @@
 - [x] Atmospheric window
 - [x] Atom optics
 - [x] Atom probe
-- [ ] Atomic and molecular astrophysics
+- [x] Atomic and molecular astrophysics
 - [ ] Atomic electron transition
 - [ ] Atomic form factor
 - [ ] Atomic layer deposition
