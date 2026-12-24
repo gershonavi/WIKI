@@ -623,3 +623,4 @@ import WikiPhysics.PaperFolding
 import WikiPhysics.Radiothermoluminescence
 import WikiPhysics.SpinSeebeck
 import WikiPhysics.TemperatureDrift
+import WikiPhysics.PiezoresistiveEffect
