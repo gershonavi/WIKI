@@ -633,3 +633,4 @@ import WikiPhysics.AtmosphericThermodynamics
 import WikiPhysics.AtmosphericWindow
 import WikiPhysics.AtomOptics
 import WikiPhysics.AtomProbe
+import WikiPhysics.MolecularAstrophysics
