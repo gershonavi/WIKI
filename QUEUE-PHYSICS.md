@@ -712,7 +712,7 @@
 - [x] Atomic form factor
 - [x] Atomic layer deposition
 - [x] Atomic manipulation
-- [ ] Atomic spacing
+- [x] Atomic spacing
 - [ ] Atomic, molecular, and optical physics
 - [ ] Attenuation coefficient
 - [ ] Attosecond physics

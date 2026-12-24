@@ -34308,6 +34308,50 @@ def xb20_atomic_manipulation():
     fig_.tight_layout()
     save('XB20-1-atomic-manipulation')
 
+@fig('XB21-1-atomic-spacing')
+def xb21_atomic_spacing():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.6))
+    # 1: graphene/graphite layer, honeycomb
+    a = 2.46; d = a / np.sqrt(3)
+    a1v = np.array([a, 0.0]); a2v = np.array([a / 2, a * np.sqrt(3) / 2])
+    A, B = [], []
+    for i in range(-3, 4):
+        for j in range(-3, 4):
+            p = i * a1v + j * a2v; A.append(p); B.append(p + np.array([0, d]))
+    A = np.array(A); B = np.array(B)
+    for p in A:
+        for q in B:
+            if abs(np.hypot(*(p - q)) - d) < 1e-6:
+                a1.plot([p[0], q[0]], [p[1], q[1]], color='gray', lw=1)
+    a1.plot(A[:, 0], A[:, 1], 'o', color=BLUE, ms=6, label='sublattice A')
+    a1.plot(B[:, 0], B[:, 1], 'o', color=ORANGE, ms=6, label='sublattice B')
+    a1.annotate('', xy=(a, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='<->', color=RED, lw=1.5))
+    a1.text(a / 2, -0.45, 'a = 2.46 A', color=RED, ha='center', fontsize=9)
+    a1.text(0.15, d / 2, 'd = a/sqrt(3) = 1.42 A', color=GREEN, fontsize=9)
+    a1.plot([0, 0], [0, d], color=GREEN, lw=2.5)
+    a1.set_xlim(-4.5, 6.5); a1.set_ylim(-4, 5); a1.set_aspect('equal')
+    a1.set_xlabel('x (Angstrom)'); a1.set_ylabel('y (Angstrom)')
+    a1.set_title('one graphite layer: lattice constant vs bond length', fontsize=10); a1.legend(fontsize=8, loc='upper right')
+    # 2: Lennard-Jones for argon
+    sig, eps = 3.40, 10.3  # Angstrom, meV
+    r = np.linspace(3.1, 8, 400)
+    a2.plot(r, 4 * eps * ((sig / r) ** 12 - (sig / r) ** 6), color=BLUE, lw=2, label='Lennard-Jones, sigma = 3.40 A')
+    a2.axvline(2 ** (1 / 6) * sig, color=RED, ls='--', lw=1.5, label='pair minimum 2^(1/6) sigma = 3.82 A')
+    a2.axvline(3.755, color=GREEN, ls=':', lw=2, label='solid argon, nearest neighbours 3.76 A')
+    a2.set_ylim(-13, 12); a2.set_xlabel('r (Angstrom)'); a2.set_ylabel('V (meV)')
+    a2.set_title('equilibrium spacing sits at the potential minimum', fontsize=10); a2.legend(fontsize=8)
+    # 3: mean spacing vs number density
+    n = np.logspace(-1, 30, 300)
+    a3.loglog(n, n ** (-1 / 3), color=BLUE, lw=2, label='mean spacing n^(-1/3)')
+    pts = [(1.76e29, 'diamond'), (2.687e25, 'air, 0 C, 1 atm'), (1e6, 'interstellar, 1 per cm^3'), (1.0, 'intergalactic, 1 per m^3')]
+    for nn, lab in pts:
+        a3.plot([nn], [nn ** (-1 / 3)], 'o', color=RED)
+        a3.annotate(lab, (nn, nn ** (-1 / 3)), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    a3.set_xlabel('number density n (per m^3)'); a3.set_ylabel('spacing (m)')
+    a3.set_title('from Angstroms in solids to metres between galaxies', fontsize=10); a3.legend(fontsize=8, loc='lower left')
+    fig_.tight_layout()
+    save('XB21-1-atomic-spacing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1939,3 +1939,10 @@
 - Notable experiments: "the Kondo signature of an adatom was reflected from one focus to another" — the projected signal at the empty focus is weaker than at the occupied one; the sentence reads as if it were fully transferred.
 - The article never explains why the experiments are done at liquid-helium temperature (thermal hopping), or the exponential distance dependence that makes tip-height control work.
 - Status: proposed, not yet edited.
+
+## 601. Atomic spacing
+- Short description: "Distance between two nucleus" — should be "nuclei".
+- Lead: "passing an electromagnetic wave of known frequency through the material" — diffraction gives the spacing from a known wavelength (Bragg's law); "frequency" works only implicitly, and electrons and neutrons are also used.
+- Lead: the spacing is "extremely large compared to the size of the atomic nucleus" — a number would help (C–C 1.54 Å vs a carbon nucleus of ≈ 2.7 fm, ratio ≈ 5 × 10⁴).
+- Example: "Bond length can be determined ... by using the atomic radii" — this works for covalent radii of non-polar bonds; polar bonds (e.g. Si–O, 1.61 Å vs 1.77 Å from radii) need a correction.
+- Status: proposed, not yet edited.
