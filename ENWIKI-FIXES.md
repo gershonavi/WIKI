@@ -1888,3 +1888,10 @@
 - "about 200 W/m2 reaches the surface via windows" — the direct+diffuse flux absorbed at the surface is ≈ 160–165 W/m²; ≈ 185–200 is the downward flux before surface reflection. The sentence should say which.
 - Lead: lists only optical, infrared and radio windows but omits the physical edges (ozone cut-off ≈ 0.3 µm; ionospheric plasma frequency ≈ 10 MHz) that define them.
 - Status: proposed, not yet edited.
+
+## 594. Atom optics
+- History: "first observed by Esterman and Stern in 1930, when a Na beam was diffracted off a surface of NaCl" — Estermann and Stern (Z. Phys. 61, 95 (1930)) diffracted helium (and H₂) beams from NaCl and LiF crystal surfaces, not sodium. Also "Esterman" → "Estermann".
+- Lead: "focused with a Fresnel zone plate or a concave atomic mirror" — fine, but the article gives no example of either; a sentence on the 1991 zone-plate focusing of metastable He (Carnal et al.) would support it.
+- "Until 2006, the resolution of imaging systems based on atomic beams was not better than that of an optical microscope" — no source and unclear what changed in 2006.
+- Overview: "the 2009 review by Cronin, Jörg, and Pritchard" — the authors are Cronin, Schmiedmayer and Pritchard (Rev. Mod. Phys. 81, 1051 (2009)); "Jörg" is Schmiedmayer's first name.
+- Status: proposed, not yet edited.

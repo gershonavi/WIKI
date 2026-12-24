@@ -34075,6 +34075,44 @@ def xb13_atmospheric_window():
     fig_.tight_layout()
     save('XB13-1-atmospheric-window')
 
+
+@fig('XB14-1-atom-optics')
+def xb14_atom_optics():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    h = 6.62607015e-34; kB = 1.380649e-23; u = 1.66053906660e-27
+    T = np.logspace(-8, 3, 300)
+    for m, col, nm in [(4.0026, GREEN, 'He'), (22.98977, ORANGE, 'Na'), (86.909, BLUE, 'Rb-87')]:
+        a1.loglog(T, h / np.sqrt(2 * np.pi * m * u * kB * T) * 1e9, color=col, lw=2, label=nm)
+    for Tm, txt in [(295, 'Estermann-Stern 1930'), (235e-6, 'Na Doppler limit'), (1e-7, 'BEC, 100 nK')]:
+        a1.axvline(Tm, color=INK, ls=':', lw=1); a1.text(Tm * 1.3, 3e2, txt, fontsize=7, rotation=90, va='top')
+    a1.axhline(589, color=RED, ls='--', lw=1); a1.text(2e-8, 700, 'optical wavelength', fontsize=7)
+    a1.set_xlabel('temperature (K)'); a1.set_ylabel('thermal de Broglie wavelength (nm)')
+    a1.set_title('cooling makes atoms more wave-like', fontsize=10); a1.legend(fontsize=8, loc='lower left')
+    lam = h / (22.98977 * u * 1000.0); d = 200e-9; a = 100e-9; N = 40
+    th = np.linspace(-4e-4, 4e-4, 4000)
+    bt = np.pi * a * np.sin(th) / lam; gt = np.pi * d * np.sin(th) / lam
+    env = np.sinc(bt / np.pi) ** 2
+    arr = (np.sin(N * gt) / (N * np.sin(gt) + 1e-30)) ** 2
+    arr[np.abs(np.sin(gt)) < 1e-12] = 1
+    a2.plot(th * 1e6, env * arr, color=BLUE, lw=1.2)
+    a2.plot(th * 1e6, env, color=INK, ls='--', lw=0.8, label='single-slit envelope')
+    a2.set_xlabel('diffraction angle (micro-rad)'); a2.set_ylabel('relative intensity')
+    a2.set_title('Na at 1000 m/s on a 200 nm grating', fontsize=10); a2.legend(fontsize=8)
+    Tp = 1.0; g = 0.25
+    t1 = np.linspace(0, Tp, 50); t2 = np.linspace(Tp, 2 * Tp, 50)
+    z_up = 1.0 * t1 - 0.5 * g * t1 ** 2; z_lo = 0.0 * t1 - 0.5 * g * t1 ** 2
+    a3.plot(t1, z_lo, color=BLUE, lw=2); a3.plot(t1, z_up, color=RED, lw=2)
+    zu2 = z_up[-1] + 0.0 * (t2 - Tp) - 0.5 * g * (t2 ** 2 - Tp ** 2) + (-g * Tp) * 0
+    zu2 = z_up[-1] + (1.0 - g * Tp - 1.0) * (t2 - Tp) - 0.5 * g * (t2 - Tp) ** 2
+    zl2 = z_lo[-1] + (1.0 - g * Tp) * (t2 - Tp) - 0.5 * g * (t2 - Tp) ** 2
+    a3.plot(t2, zu2, color=RED, lw=2); a3.plot(t2, zl2, color=BLUE, lw=2)
+    for tt, lab in [(0, 'pi/2'), (Tp, 'pi'), (2 * Tp, 'pi/2')]:
+        a3.axvline(tt, color=ORANGE, lw=3, alpha=0.5); a3.text(tt, 0.9, lab, fontsize=9, ha='center')
+    a3.set_xlabel('time (units of T)'); a3.set_ylabel('height (arbitrary)')
+    a3.set_title('light-pulse atom interferometer in gravity', fontsize=10)
+    fig_.tight_layout()
+    save('XB14-1-atom-optics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

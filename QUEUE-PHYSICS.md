@@ -705,7 +705,7 @@
 - [x] Atmospheric radiative transfer codes
 - [x] Atmospheric thermodynamics
 - [x] Atmospheric window
-- [ ] Atom optics
+- [x] Atom optics
 - [ ] Atom probe
 - [ ] Atomic and molecular astrophysics
 - [ ] Atomic electron transition
