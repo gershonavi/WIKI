@@ -657,3 +657,4 @@ import WikiPhysics.BackgroundNoise
 import WikiPhysics.Backscatter
 import WikiPhysics.BLGAction
 import WikiPhysics.BakSneppen
+import WikiPhysics.BCHFormula
