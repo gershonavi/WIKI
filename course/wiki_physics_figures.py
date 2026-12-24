@@ -34541,6 +34541,39 @@ def xb26_audio_frequency():
     fig_.tight_layout()
     save('XB26-1-audio-frequency')
 
+@fig('XB27-1-audio-system-measurements')
+def xb27_audio_system_measurements():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    # 1: harmonic spectrum of y = x - eps x^3 and y = x + eps2 x^2
+    N = 4096; fs = 48000; f0 = 1000; t = np.arange(N) / fs
+    x = np.sin(2 * np.pi * f0 * t) * 1.0
+    win = np.hanning(N)
+    for y, col, lab in [(x - 0.04 * x ** 3, BLUE, 'odd: y = x - 0.04 x^3 (THD 1.0%)'),
+                        (x + 0.02 * x ** 2, ORANGE, 'even: y = x + 0.02 x^2 (THD 1.0%)')]:
+        Y = np.abs(np.fft.rfft(y * win)); Y = 20 * np.log10(Y / Y.max() + 1e-12)
+        fr = np.fft.rfftfreq(N, 1 / fs)
+        a1.plot(fr / 1000, Y, color=col, lw=1.2, label=lab)
+    a1.set_xlim(0, 6); a1.set_ylim(-120, 5)
+    a1.set_xlabel('frequency (kHz)'); a1.set_ylabel('level (dB re fundamental)')
+    a1.set_title('1 kHz test tone: harmonics at -40 dB = 1% THD', fontsize=10); a1.legend(fontsize=8)
+    # 2: first-order low-pass
+    f = np.logspace(1, 6, 500)
+    for fc, col in [(20000, RED), (92000, BLUE)]:
+        a2.semilogx(f, -10 * np.log10(1 + (f / fc) ** 2), color=col, lw=2, label='first-order, fc = %d kHz' % (fc // 1000))
+    a2.axhspan(-0.2, 0.0, color=GREEN, alpha=0.15, label='flat within 0.2 dB')
+    a2.axvline(20000, color='gray', ls=':', lw=1)
+    a2.set_ylim(-6, 0.5); a2.set_xlabel('frequency (Hz)'); a2.set_ylabel('gain (dB)')
+    a2.set_title('0.2 dB at 20 kHz needs fc above 92 kHz', fontsize=10); a2.legend(fontsize=8, loc='lower left')
+    # 3: quantisation and jitter limits
+    bits = np.arange(8, 25)
+    a3.plot(bits, 6.02 * bits + 1.76, 'o-', color=BLUE, lw=2, label='SQNR, full-scale sine: 6.02 N + 1.76 dB')
+    for sj, col in [(1e-9, RED), (100e-12, ORANGE), (10e-12, GREEN)]:
+        a3.axhline(-20 * np.log10(2 * np.pi * 20000 * sj), color=col, ls='--', lw=1.5, label='jitter %g ps at 20 kHz' % (sj * 1e12))
+    a3.set_xlabel('bit depth N'); a3.set_ylabel('signal to noise (dB)')
+    a3.set_title('16 bits: 98 dB; jitter must stay near 100 ps', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB27-1-audio-system-measurements')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

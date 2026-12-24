@@ -718,7 +718,7 @@
 - [x] Attosecond physics
 - [x] Atwood machine
 - [x] Audio frequency
-- [ ] Audio system measurements
+- [x] Audio system measurements
 - [ ] Auditory masking
 - [ ] Aufbau principle
 - [ ] Auroral chorus

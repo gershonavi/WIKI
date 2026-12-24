@@ -1984,3 +1984,11 @@
 - Note table, C10: "Approximately the tone that a typical CRT television emits" — the horizontal scan rates are 15,625 Hz (PAL) and 15,734 Hz (NTSC), about 1.1 semitones below C10 (16,744 Hz) and closer to B9 (15,804 Hz).
 - Lead: the 17 m – 1.7 cm wavelength range is stated "in air at atmospheric pressure" without a temperature; it corresponds to ≈ 343 m/s, i.e. about 20 °C.
 - Status: proposed, not yet edited.
+
+## 607. Audio system measurements
+- Damping factor: "The ratio of the output impedance of an amplifier and connecting cables to the DC resistance of a voice coil" — reversed. The damping factor is load impedance divided by source (amplifier + cable) impedance; otherwise "a higher number is better" and "20 or greater" make no sense.
+- Bit depth: "SQNR = 20 log10(2^Q) ≈ 6.02·Q dB" and the example "20·log(2^16 − 1) ≈ 96 dB" — for a full-scale sine the standard result is 6.02 Q + 1.76 dB (98.1 dB for 16 bits), from uniform quantisation noise Δ²/12.
+- CMRR: "Unbalanced inputs do not have common mode resistance" — should be "rejection".
+- Dynamic range and SNR: SNR is first defined as "the ratio between the maximum level a component can accommodate and the noise level", then two paragraphs later as "the ratio between the noise floor and an arbitrary reference level" — the first definition is that of dynamic range.
+- Digital: jitter causes "non-linear distortion (FM modulation)" — sampling-time errors act as phase modulation; "FM modulation" is also redundant.
+- Status: proposed, not yet edited.
