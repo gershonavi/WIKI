@@ -1821,3 +1821,9 @@
 - "В спектре данного явления различают фосфоресценцию и флуоресценцию" — the distinction is by time behaviour, not by spectrum.
 - Missing the basic kinetics (Randall–Wilkins 1945) and the peak condition βE/(kT_m²) = s exp(−E/kT_m), and the dating relation age = paleodose / dose rate.
 - Status: proposed, not yet edited.
+
+## 584. (ru.wikipedia) Спиновый эффект Зеебека
+- Stub: no mention of the discovery (Uchida, Saitoh et al., Nature 455, 778, 2008), of detection by the inverse spin Hall effect in Pt, or of the longitudinal effect in the insulator YIG (2010), which shows that magnons, not only conduction electrons, carry the spin current.
+- The two-channel formula is given only for ∇(μ↑ − μ↓); the companion relation for the measured charge thermopower, S = S̄ + (P/2) S_s, would connect it to measurable quantities.
+- (en.wikipedia) "Spin Seebeck effect" is only a redirect; there is no English article.
+- Status: proposed, not yet edited.

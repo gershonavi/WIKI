@@ -33773,6 +33773,31 @@ def xb03_radiothermoluminescence():
     fig_.tight_layout()
     save('XB03-1-radiothermoluminescence')
 
+
+@fig('XB04-1-spin-seebeck')
+def xb04_spin_seebeck():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    x = np.linspace(0, 1, 200)          # mm
+    dT = 20.0                           # K over 1 mm
+    Sup, Sdn = -22e-6, -16e-6           # V/K, illustrative two-channel values
+    a1.plot(x, -Sup * dT * x * 1e6, color=RED, lw=2, label='majority spins: mu_up / e')
+    a1.plot(x, -Sdn * dT * x * 1e6, color=BLUE, lw=2, label='minority spins: mu_down / e')
+    a1.fill_between(x, -Sdn * dT * x * 1e6, -Sup * dT * x * 1e6, color=GREEN, alpha=0.2, label='spin voltage (mu_up - mu_down)/e')
+    a1.set_xlabel('position along the ferromagnet (mm), Delta T = 20 K')
+    a1.set_ylabel('electrochemical potential / e (microvolt)')
+    a1.set_title('two-channel picture: different Seebeck coefficients per spin', fontsize=10)
+    a1.legend(fontsize=7.5, loc='upper left')
+    dTs = np.linspace(-20, 20, 50)
+    a2.plot(dTs, 0.1 * dTs, color=RED, lw=2, label='field +H')
+    a2.plot(dTs, -0.1 * dTs, color=BLUE, lw=2, label='field -H')
+    a2.axhline(0, color=INK, lw=0.8); a2.axvline(0, color=INK, lw=0.8)
+    a2.set_xlabel('temperature difference across the sample (K)')
+    a2.set_ylabel('inverse spin Hall voltage in Pt (microvolt, schematic)')
+    a2.set_title('detection: linear in Delta T, odd in the magnetisation', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB04-1-spin-seebeck')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
