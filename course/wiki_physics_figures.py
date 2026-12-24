@@ -33798,6 +33798,29 @@ def xb04_spin_seebeck():
     fig_.tight_layout()
     save('XB04-1-spin-seebeck')
 
+
+@fig('XB05-1-temperature-drift')
+def xb05_temperature_drift():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    T = np.linspace(-40, 125, 300)
+    a1.plot(T, 100 * 3.93e-3 * (T - 25), color=ORANGE, lw=2, label='copper wire (+3930 ppm/K)')
+    a1.plot(T, 100 * 100e-6 * (T - 25), color=BLUE, lw=2, label='carbon-film resistor (~100 ppm/K)')
+    a1.plot(T, 100 * 5e-6 * (T - 25), color=GREEN, lw=2, label='precision metal foil (~5 ppm/K)')
+    a1.set_xlabel('temperature (deg C)'); a1.set_ylabel('relative drift of resistance (%)')
+    a1.set_title('relative drift D_r = (R_t - R_0)/R_0, R_0 at 25 deg C', fontsize=10)
+    a1.legend(fontsize=8)
+    Tk = T + 273.15
+    k, q = 1.380649e-23, 1.602176634e-19
+    Eg, V300 = 1.12, 0.65
+    # constant-current diode: V(T) = Eg - (Eg - V300) T/300 - (3kT/q) ln(T/300)
+    V = Eg - (Eg - V300) * Tk / 300 - 3 * k * Tk / q * np.log(Tk / 300)
+    a2.plot(T, V * 1e3, color=RED, lw=2, label='silicon diode at constant current')
+    a2.set_xlabel('temperature (deg C)'); a2.set_ylabel('forward voltage (mV)')
+    a2.set_title('diode forward voltage drifts by about -2 mV/K', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB05-1-temperature-drift')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

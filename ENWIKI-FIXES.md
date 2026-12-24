@@ -1827,3 +1827,9 @@
 - The two-channel formula is given only for ∇(μ↑ − μ↓); the companion relation for the measured charge thermopower, S = S̄ + (P/2) S_s, would connect it to measurable quantities.
 - (en.wikipedia) "Spin Seebeck effect" is only a redirect; there is no English article.
 - Status: proposed, not yet edited.
+
+## 585. (ru.wikipedia) Температурный дрейф
+- "параметр изменяется нелинейно при изменении температура" — "температуры".
+- The integral and differential coefficients are introduced without noting how they relate (for constant δ_r, P_t = P_0 exp(δ_r Δt), so Δ_r ≈ δ_r only for small δ_r Δt).
+- No numerical example; standard ones are the copper TCR (3.93e-3 1/K) and the ≈ −2 mV/K drift of a silicon diode, dV/dT = (V − E_g/q)/T − 3k/q.
+- Status: proposed, not yet edited.
