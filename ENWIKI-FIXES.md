@@ -2179,3 +2179,9 @@
 - The same paragraph says "B's timeline contains acceleration and also being at rest in S′ for Δt′"; the cleaner statement is that A keeps moving at −v for |Δt′| after B has stopped, which gives the extra separation v|Δt′| used in L′ = L/γ + γv²L/c² = γL.
 - Constant proper acceleration: the article mentions that the distance in the momentary frame "becomes more complicated" but gives no value; e.g. when A reaches v = 0.848c (γ = 1.89) the proper distance along A's line of simultaneity is ≈ 2.77L, larger than γL, because that line meets B's worldline at a later S-time.
 - Status: proposed, not yet edited.
+
+## 639. Beltrami identity
+- Catenary: the simplified equation is written "(gρy − λ)/√(1 + y′²) = C", but the Lagrangian defined just above is (μgy + λ)√(1 + y′²), which gives (μgy + λ)/√(1 + y′²) = C. Both the symbol (ρ instead of μ) and the sign of λ are inconsistent with the stated solution y = (C/μg)cosh[(μg/C)(x + C₀)] − λ/(μg), which corresponds to +λ.
+- Derivation: it should be noted that the converse fails where u′ = 0 — d/dx(L − u′∂L/∂u′) = −u′(EL expression), so constant functions satisfy the Beltrami identity without necessarily solving the Euler–Lagrange equation.
+- Brachistochrone: the functional is stated with y measured downward implicitly; the factor 1/√(2g) and the energy-conservation origin v = √(2gy) are not mentioned.
+- Status: proposed, not yet edited.

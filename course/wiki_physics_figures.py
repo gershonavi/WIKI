@@ -35722,6 +35722,41 @@ def xb58_bell_spaceship():
     fig_.tight_layout()
     save('XB58-1-bell-spaceship')
 
+@fig('XB59-1-beltrami')
+def xb59_beltrami():
+    g = 9.81
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    ph = np.linspace(1e-4, np.pi, 2000)
+    xc = ph - np.sin(ph); yc = 1 - np.cos(ph)
+    X1, Y1 = np.pi, 2.0
+    def tpath(x, y):
+        ds = np.hypot(np.diff(x), np.diff(y)); ym = 0.5 * (y[1:] + y[:-1])
+        return np.sum(ds / np.sqrt(2 * g * np.maximum(ym, 1e-12)))
+    xl = np.linspace(0, X1, 2000); yl = Y1 / X1 * xl
+    xp = np.linspace(0, X1, 2000); yp = Y1 * np.sqrt(xp / X1)
+    from scipy.integrate import quad
+    t_cyc = np.pi * np.sqrt(1 / g); t_lin = np.sqrt((X1 ** 2 + Y1 ** 2) / g)
+    t_par = quad(lambda s_: np.sqrt(4 * X1 ** 2 * s_ ** 2 + Y1 ** 2) / np.sqrt(2 * g * Y1 * s_), 0, 1)[0]
+    for (x, y, col, lab, tt) in [(xc, yc, BLUE, 'cycloid', t_cyc), (xl, yl, RED, 'straight line', t_lin), (xp, yp, GREEN, 'parabola y ~ sqrt(x)', t_par)]:
+        a1.plot(x, -y, color=col, lw=2, label='%s: %.3f s' % (lab, tt))
+    a1.set_xlabel('x (m)'); a1.set_ylabel('height (m)'); a1.set_aspect('equal')
+    a1.set_title('Brachistochrone to (pi, -2) m: descent times', fontsize=10); a1.legend(fontsize=8, loc='lower left')
+    yd = np.sin(ph) / (1 - np.cos(ph))
+    a2.plot(xc, yc * (1 + yd ** 2), color=BLUE, lw=2, label='cycloid: y(1 + y\'^2) = 2A')
+    dl = np.gradient(yl, xl); a2.plot(xl[5:], (yl * (1 + dl ** 2))[5:], color=RED, lw=2, label='straight line')
+    dp = np.gradient(yp, xp); a2.plot(xp[20:], (yp * (1 + dp ** 2))[20:], color=GREEN, lw=2, label='parabola')
+    a2.set_ylim(0, 4); a2.set_xlabel('x (m)'); a2.set_ylabel("Beltrami first integral y(1 + y'^2)")
+    a2.set_title('Only the extremal keeps the first integral constant', fontsize=10); a2.legend(fontsize=8)
+    a = 1.0; xx = np.linspace(-2, 2, 400)
+    cat = a * np.cosh(xx / a); sag = cat[-1] - cat[200]
+    par = cat[200] + sag * (xx / 2) ** 2
+    a3.plot(xx, cat, color=BLUE, lw=2, label='catenary y = a cosh(x/a)')
+    a3.plot(xx, par, color=ORANGE, ls='--', lw=1.5, label='parabola with the same span and sag')
+    a3.set_xlabel('x (units of a)'); a3.set_ylabel('y'); a3.set_aspect('equal')
+    a3.set_title('Hanging chain: catenary, not parabola', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB59-1-beltrami')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

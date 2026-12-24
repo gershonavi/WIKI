@@ -750,7 +750,7 @@
 - [x] Bekenstein bound
 - [x] Belavkin equation
 - [x] Bell's spaceship paradox
-- [ ] Beltrami identity
+- [x] Beltrami identity
 - [ ] Beta plane
 - [ ] Bethe–Salpeter equation
 - [ ] Betz's law
