@@ -2052,3 +2052,10 @@
 - Weather radar: "proportional to the 6th power of the diameter ... provided the wavelength is larger than the particle diameter" — the Rayleigh condition is that the diameter is much smaller than the wavelength (πD/λ ≪ 1); "larger" understates it, and the λ⁻⁴ factor is not mentioned.
 - Gegenschein: "constructive interference might play a role" (needs verification) — the usual explanation of the opposition surge is shadow hiding, with coherent backscatter as a second contribution; both could be named with a source.
 - Status: proposed, not yet edited.
+
+## 618. Bagger–Lambert–Gustavsson action
+- "the action for the N=8 M2 branes in full" — the BLG action with the A₄ 3-algebra describes two M2-branes (gauge group SO(4)), not M2-branes in general; the N-brane theory is ABJM (N=6, enhanced to 8 for k = 1, 2).
+- "The only known compatible solution however is [ε]" — it is not merely the only known one: for a finite-dimensional 3-algebra with positive-definite metric it is proven unique up to direct sums (Papadopoulos 2008; Gauntlett–Gutowski 2008).
+- The formula uses spacetime-looking indices (μ, ν, τ, η) for the 3-algebra indices and writes the Chern–Simons term as Tr(A∂A + ⅔AAA) with ε^{abc}, mixing algebra and worldvolume indices; the twisted CS term is ½ε^{μνλ}(f^{abcd}A_{μab}∂_νA_{λcd} + ⅔ f^{cda}_g f^{efgb}A_{μab}A_{νcd}A_{λef}).
+- The structure constants carry the level: f^{abcd} = (2π/k)ε^{abcd} with integer k; this is not mentioned.
+- Status: proposed, not yet edited.

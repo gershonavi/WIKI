@@ -34903,6 +34903,31 @@ def xb37_backscatter():
     fig_.tight_layout()
     save('XB37-1-backscatter')
 
+@fig('XB38-1-blg')
+def xb38_blg():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    t = np.linspace(0, 0.8, 300)
+    for k, col in [(1, BLUE), (2, ORANGE), (3, GREEN)]:
+        a1.plot(t, 0.5 * (2 * np.pi / k) ** 2 * t ** 6, color=col, lw=2, label='k = %d' % k)
+    a1.set_xlabel('t   (X1 = t e1, X2 = t e2, X3 = t e3)'); a1.set_ylabel('potential V')
+    a1.set_title('Sextic potential V = (2 pi / k)^2 t^6 / 2', fontsize=10); a1.legend(fontsize=9)
+    labels = ['scalars X^I', 'fermions Psi', 'gauge field A']
+    vals = [8, 8, 0]
+    a2.bar(labels, vals, color=[BLUE, RED, GREEN])
+    for i, v in enumerate(vals):
+        a2.text(i, v + 0.2, str(v), ha='center', fontsize=11)
+    a2.set_ylim(0, 10); a2.set_ylabel('on-shell degrees of freedom (per 3-algebra generator)')
+    a2.set_title('8 + 8 balance; Chern-Simons field carries none', fontsize=10)
+    N = np.logspace(0.3, 3, 100)
+    for k, col in [(1, BLUE), (4, ORANGE)]:
+        a3.loglog(N, np.sqrt(2) * np.pi / 3 * np.sqrt(k) * N ** 1.5, color=col, lw=2, label='M2 branes, k = %d: F ~ N^(3/2)' % k)
+    a3.loglog(N, N ** 2, color='gray', ls='--', lw=1.5, label='N^2 (D3 branes, gauge theory)')
+    a3.loglog(N, N ** 3, color=RED, ls=':', lw=1.5, label='N^3 (M5 branes)')
+    a3.set_xlabel('number of branes N'); a3.set_ylabel('free energy on S^3 (large N)')
+    a3.set_title('Degrees of freedom of N coincident branes', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB38-1-blg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
