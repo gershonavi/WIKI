@@ -33592,6 +33592,30 @@ def xa95_atmospheric_diffraction():
     fig_.tight_layout()
     save('XA95-1-atmospheric-diffraction')
 
+
+@fig('XA96-1-wearless-friction')
+def xa96_wearless_friction():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    F, H, area = 1000.0, 1.0e9, 3.927e-3      # N, Pa, m^2 (half the bushing surface)
+    v = np.pi * 0.05 * 1500 / 60               # m/s sliding speed
+    hours = np.logspace(0, 5, 200)
+    for K, col in [(1e-6, RED), (1e-7, ORANGE), (1e-8, GREEN), (1e-9, BLUE)]:
+        s = v * hours * 3600
+        depth = K * F * s / H / area * 1e3     # mm
+        a1.loglog(hours, depth, color=col, lw=2, label='K = %.0e' % K)
+    a1.axhline(0.1, color=INK, ls=':', lw=1); a1.text(1.3, 0.13, 'allowed wear 0.1 mm', fontsize=8)
+    a1.set_xlabel('operating time (hours)'); a1.set_ylabel('wear depth of the bushing (mm)')
+    a1.set_title('Archard law: bronze bushing, 1 kN, 50 mm shaft, 1500 rpm', fontsize=10)
+    a1.legend(fontsize=8)
+    Ks = np.logspace(-10, -5, 200)
+    life = 0.1e-3 * area * H / (Ks * F * v) / 3600
+    a2.loglog(Ks, life, color=BLUE, lw=2)
+    a2.axhline(8760, color=INK, ls=':', lw=1); a2.text(2e-10, 1.1e4, '1 year of continuous running', fontsize=8)
+    a2.set_xlabel('dimensionless wear coefficient K'); a2.set_ylabel('hours until 0.1 mm of wear')
+    a2.set_title('service life is inversely proportional to K', fontsize=10)
+    fig_.tight_layout()
+    save('XA96-1-wearless-friction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

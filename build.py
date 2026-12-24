@@ -829,10 +829,14 @@ def main():
             foot += '\n\n---\nקטגוריות: ' + ' · '.join(
                 f'[{c}](../categories/{urllib.parse.quote(c)}.md)' if not BIO.match(c) else c for c in cats) + '\n'
         en = sources.get(title)
-        src = (f'מבוסס על הערך [{en}](https://en.wikipedia.org/wiki/{urllib.parse.quote(en.replace(" ", "_"))}) '
-               f'בוויקיפדיה האנגלית ([היסטוריית העריכות ומחברים](https://en.wikipedia.org/w/index.php?title={urllib.parse.quote(en.replace(" ", "_"))}&action=history)). ') if en else ''
+        lang, lname, lsrc = 'en', 'האנגלית', 'הערך האנגלי'
+        if en and en.startswith('ru:'):
+            en = en[3:]
+            lang, lname, lsrc = 'ru', 'הרוסית', 'הערך הרוסי'
+        src = (f'מבוסס על הערך [{en}](https://{lang}.wikipedia.org/wiki/{urllib.parse.quote(en.replace(" ", "_"))}) '
+               f'בוויקיפדיה {lname} ([היסטוריית העריכות ומחברים](https://{lang}.wikipedia.org/w/index.php?title={urllib.parse.quote(en.replace(" ", "_"))}&action=history)). ') if en else ''
         foot += ('\n\n---\n<sub>' + src + 'התוכן מופץ ברישיון [CC BY-SA 4.0]'
-                 '(https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך האנגלי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). '
+                 '(https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — ' + lsrc + ' ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). '
                  f'[קוד הוויקי של הדף](../wiki/{urllib.parse.quote(f)})</sub>\n')
         open(os.path.join(OUT, title + '.md'), 'w', encoding='utf-8').write(head + md + foot)
     write_index(files, sources)

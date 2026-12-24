@@ -1776,3 +1776,8 @@
 - "Because of the frequencies involved considerable amount of the sound energy (on the order of ten percent)" — unsourced; depends strongly on frequency and geometry (Maekawa's chart gives the quantitative dependence on the Fresnel number).
 - Optical section: the corona angle relation sin θ ≈ 1.22 λ/d (Babinet + Airy) is missing; adding it would explain "depends on the wavelength and the size of the particles".
 - Status: proposed, not yet edited.
+
+## 577. (ru.wikipedia) Эффект безызносности
+- Stub of five sentences with no quantitative content. Suggest adding Archard's law V = K F s / H, typical K ranges, and the Bowden–Tabor estimate μ = τ_film / H_substrate that explains low friction through a soft transferred copper film.
+- "Эффект безызносности имеет большое экономическое значение" — unsourced evaluative statement; also no mention that the evidence comes almost entirely from the Soviet/Russian literature (international literature: "selective transfer", "transfer film").
+- Status: proposed, not yet edited (Russian Wikipedia; not covered by the English one-per-day plan).
