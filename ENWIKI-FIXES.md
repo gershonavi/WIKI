@@ -2205,3 +2205,10 @@
 - The force derivation writes F = ma = m dv/dt = ṁΔv, which mixes a mass and a mass flow rate; F = d(mv)/dt = ṁ(v₁ − v₂) is the correct statement for a steady control volume.
 - "Upper bounds" section: "Despite the misleading title of his article, Betz (nor Lanchester) never made such an unconditional claim" — "Betz (nor Lanchester)" should be "neither Betz nor Lanchester". Also "Although these do not exceeded Betz limit" → "do not exceed the Betz limit"; double full stop "limit..".
 - Status: proposed, not yet edited.
+
+## 643. Bickley jet
+- Self-similar solution: "M = 72ν²ρ ∫₀^∞ sech⁴η dη = 48ν²ρα³" drops a factor α³ in the middle expression. With F = α tanh αη, ∫F'² dη = α³ ∫ sech⁴ξ dξ = (2/3)α³, so it should read M = 72ν²ρα³ ∫₀^∞ sech⁴ξ dξ = 48ν²ρα³.
+- The text "<nowiki>URL [[self-similar solution]] is obtained…" in the raw wikitext contains a stray <nowiki> wrapper around the opening of the section (the source shows "<nowiki>" before the sentence), which hides the link; it should be removed.
+- The first integrals F'' + 2FF' = 0 and F' + F² = α² (using F(0) = F''(0) = 0) are not shown; "The exact solution is given by" appears without derivation.
+- "Proof of constant axial momentum flux": after using the identity, both integrals combine to d/dx∫u² dy only because ∫∂(uv)/∂y dy = 0; this boundary term is not mentioned.
+- Status: proposed, not yet edited.

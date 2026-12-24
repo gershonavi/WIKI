@@ -754,7 +754,7 @@
 - [x] Beta plane
 - [x] Bethe–Salpeter equation
 - [x] Betz's law
-- [ ] Bickley jet
+- [x] Bickley jet
 - [ ] Biexciton
 - [ ] Big Bounce
 - [ ] Bilayer graphene

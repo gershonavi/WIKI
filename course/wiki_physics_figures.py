@@ -14630,7 +14630,7 @@ def nff_fieldlines():
     s2 = (X / R) ** 2
     Q = s2 * (np.cos(R) - np.sin(R) / R)
     Q[R < 0.4] = np.nan
-    ax.contour(X, Z, Q, levels=np.linspace(-0.9, 0.9, 16), colors=BLUE, linewidths=0.8)
+    ax.contour(X, Z, Q, levels=np.linspace(-0.9, 0.9, 16), colors=BLUE, linewidths=0.8, linestyles='solid')
     ax.add_patch(Rectangle((-0.12, -0.6), 0.24, 1.2, color=INK))
     th = np.linspace(0, 2 * np.pi, 200)
     ax.plot(np.cos(th), np.sin(th), color=RED, ls='--', lw=1)
@@ -35870,6 +35870,42 @@ def xb62_betz_law():
     a3.set_title('Rotor diameter 120 m, air density 1.225 kg/m^3', fontsize=10); a3.legend(fontsize=8, loc='upper left')
     fig_.tight_layout()
     save('XB62-1-betz-law')
+
+@fig('XB63-1-bickley-jet')
+def xb63_bickley_jet():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    nu, rho, M = 1.0e-6, 1000.0, 0.01
+    al = (M / (48 * nu**2 * rho)) ** (1 / 3)
+    def uv(x, y):
+        xi = al * y / x ** (2 / 3)
+        u = 6 * nu * al**2 / x ** (1 / 3) / np.cosh(xi) ** 2
+        v = 2 * nu * al / x ** (2 / 3) * (2 * xi / np.cosh(xi) ** 2 - np.tanh(xi))
+        return u, v
+    y = np.linspace(-0.02, 0.02, 400)
+    for x, col in [(0.05, BLUE), (0.1, GREEN), (0.2, ORANGE), (0.4, RED)]:
+        u, _ = uv(x, y)
+        a1.plot(u * 100, y * 1000, color=col, lw=1.8, label='x = %.2f m' % x)
+    a1.set_xlabel('streamwise velocity u (cm/s)'); a1.set_ylabel('transverse position y (mm)')
+    a1.set_title('Bickley jet in water, M = 0.01 N/m', fontsize=10); a1.legend(fontsize=8)
+    X, Y = np.meshgrid(np.linspace(0.01, 0.4, 300), np.linspace(-0.03, 0.03, 300))
+    psi = 6 * nu * X ** (1 / 3) * al * np.tanh(al * Y / X ** (2 / 3))
+    a2.contour(X * 100, Y * 1000, psi, levels=np.linspace(-psi.max() * 0.95, psi.max() * 0.95, 21), colors=BLUE, linewidths=0.8, linestyles='solid')
+    U, _ = uv(X, Y)
+    a2.contourf(X * 100, Y * 1000, U, levels=20, cmap='Reds', alpha=0.5)
+    a2.set_xlabel('x (cm)'); a2.set_ylabel('y (mm)')
+    a2.set_title('Streamlines: outer fluid is drawn into the jet', fontsize=10)
+    xs = np.logspace(-2, 0, 100)
+    um = 6 * nu * al**2 / xs ** (1 / 3)
+    yh = 0.8814 * xs ** (2 / 3) / al
+    Q = 12 * rho * nu * al * xs ** (1 / 3)
+    a3.loglog(xs, um / um[0], color=RED, lw=2, label='centreline speed, x^(-1/3)')
+    a3.loglog(xs, yh / yh[0], color=BLUE, lw=2, label='half width, x^(2/3)')
+    a3.loglog(xs, Q / Q[0], color=GREEN, lw=2, label='mass flow Q, x^(1/3)')
+    a3.loglog(xs, um**2 * yh / (um[0]**2 * yh[0]), color='k', lw=1.5, ls='--', label='momentum flux M, constant')
+    a3.set_xlabel('distance from the slit x (m)'); a3.set_ylabel('relative to the value at x = 1 cm')
+    a3.set_title('Similarity scaling laws', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB63-1-bickley-jet')
 
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
