@@ -1874,3 +1874,11 @@
 - Table, Streamer/Fluxnet row: "λ>0.6 mm" and "λ<15 mm" — the near-IR/thermal-IR limits should be micrometres (0.6 µm, 15 µm), not millimetres.
 - Methods: "The radiative transfer equation is a monochromatic equation to calculate radiance in a single layer" — it holds along any path through any number of layers; the per-layer statement describes how codes discretise it.
 - Status: proposed, not yet edited.
+
+## 592. Atmospheric thermodynamics
+- Water vapor and global climate change: "the water-holding capacity of the atmosphere increases by about 8% per Celsius increase in temperature" — L/(R_v T²) gives ≈ 6.5 %/K at 288 K and 7.3 %/K at 273 K; 8 %/K needs T ≈ 260 K. The usual figure is "about 7%".
+- Tropical cyclone Carnot cycle: "200K (−72 °C)" — 200 K = −73.15 °C.
+- History: "In 1911 von [[Alfred Wegener]]" — Wegener was not "von"; drop it.
+- Chronology 1889 and 1894: "John William von Bezold" / "John Wilhelm von Bezold" — Wilhelm von Bezold (no "John"); the two entries spell him differently.
+- Chronology 1893: "Richard Asman" — Richard Assmann.
+- Status: proposed, not yet edited.

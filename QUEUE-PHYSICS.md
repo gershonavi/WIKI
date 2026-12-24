@@ -703,7 +703,7 @@
 - [x] Atmospheric methane
 - [x] Atmospheric optics
 - [x] Atmospheric radiative transfer codes
-- [ ] Atmospheric thermodynamics
+- [x] Atmospheric thermodynamics
 - [ ] Atmospheric window
 - [ ] Atom optics
 - [ ] Atom probe
