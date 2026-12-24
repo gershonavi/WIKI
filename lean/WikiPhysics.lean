@@ -645,3 +645,4 @@ import WikiPhysics.AttosecondPhysics
 import WikiPhysics.AtwoodMachine
 import WikiPhysics.AudioFrequency
 import WikiPhysics.AudioSystemMeasurements
+import WikiPhysics.AuditoryMasking
