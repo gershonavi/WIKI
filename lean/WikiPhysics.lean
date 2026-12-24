@@ -600,3 +600,4 @@ import WikiPhysics.Anyon
 import WikiPhysics.ApparentHorizon
 import WikiPhysics.ApparentViscosity
 import WikiPhysics.ApparentWeight
+import WikiPhysics.AppletonHartree

@@ -33139,6 +33139,37 @@ def xa81_apparent_weight():
     a2.legend(fontsize=8, loc='center right')
     save('XA81-1-apparent-weight')
 
+@fig('XA82-1-appleton-hartree')
+def xa82_appleton_hartree():
+    fp, fH = 7.0, 1.4
+    f = np.linspace(0.3, 12, 4000)
+    X = (fp / f) ** 2; Y = fH / f
+    def n2(theta, sign):
+        s2, c2 = np.sin(theta) ** 2, np.cos(theta) ** 2
+        D = 1 - X - 0.5 * Y ** 2 * s2 + sign * np.sqrt((0.5 * Y ** 2 * s2) ** 2 + (1 - X) ** 2 * Y ** 2 * c2)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            return 1 - X * (1 - X) / D
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    for sgn, c, lab in ((1, BLUE, 'L mode (+)'), (-1, RED, 'R mode (-)')):
+        y = 1 - X / (1 + sgn * Y)
+        y = np.where(np.abs(y) > 6, np.nan, y)
+        a1.plot(f, y, color=c, lw=2, label=lab)
+    a1.axhline(0, color=INK, lw=0.6)
+    a1.set_ylim(-6, 2); a1.set_xlabel('frequency (MHz)'); a1.set_ylabel('n^2')
+    a1.set_title('propagation along B (f_p = 7 MHz, f_H = 1.4 MHz)')
+    a1.legend(fontsize=8)
+    for sgn, c, lab in ((1, GREEN, 'O mode (+)'), (-1, ORANGE, 'X mode (-)')):
+        y = n2(np.pi / 2, sgn)
+        y = np.where(np.abs(y) > 6, np.nan, y)
+        a2.plot(f, y, color=c, lw=2, label=lab)
+    a2.axhline(0, color=INK, lw=0.6)
+    a2.axvline(7.0, color=GREEN, ls=':', lw=1); a2.axvline(7.735, color=ORANGE, ls=':', lw=1)
+    a2.text(8.0, -4.5, 'reflection: O at 7.0 MHz,\nX at 7.735 MHz (difference ~ f_H / 2)', fontsize=8)
+    a2.set_ylim(-6, 2); a2.set_xlabel('frequency (MHz)'); a2.set_ylabel('n^2')
+    a2.set_title('propagation across B')
+    a2.legend(fontsize=8, loc='upper left')
+    save('XA82-1-appleton-hartree')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
