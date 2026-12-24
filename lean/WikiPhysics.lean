@@ -636,3 +636,4 @@ import WikiPhysics.AtomProbe
 import WikiPhysics.MolecularAstrophysics
 import WikiPhysics.AtomicElectronTransition
 import WikiPhysics.AtomicFormFactor
+import WikiPhysics.AtomicLayerDeposition
