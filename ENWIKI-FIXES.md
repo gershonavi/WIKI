@@ -2212,3 +2212,9 @@
 - The first integrals F'' + 2FF' = 0 and F' + F² = α² (using F(0) = F''(0) = 0) are not shown; "The exact solution is given by" appears without derivation.
 - "Proof of constant axial momentum flux": after using the identity, both integrals combine to d/dx∫u² dy only because ∫∂(uv)/∂y dy = 0; this boundary term is not mentioned.
 - Status: proposed, not yet edited.
+
+## 644. Biexciton
+- Dimensionless Hamiltonian: "H_XX = −(∇²_1a + ∇²_2b) − 2σ(1 + σ)² ∇²_r + V" should be "− [2σ/(1 + σ)²] ∇²_r": the coefficient is 2μ/M = 2m_e m_h/(m_e + m_h)² = 2σ/(1 + σ)². As written the fraction bar is missing (the source has {2 \sigma}{(1 + \sigma)^2} without \frac).
+- Nanotube section: "E_XX ≈ 0.195 eV / r" uses the symbol of the biexciton energy for what is the biexciton binding energy (E_b), and the unit of r is not stated.
+- "E_b = 2E_X − E_XX, where E_X is the energy of exciton": in the dimensionless units just introduced E_X = −1 (exciton Rydberg); saying so would make the formula usable.
+- Status: proposed, not yet edited.

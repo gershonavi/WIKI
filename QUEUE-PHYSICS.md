@@ -755,7 +755,7 @@
 - [x] Bethe–Salpeter equation
 - [x] Betz's law
 - [x] Bickley jet
-- [ ] Biexciton
+- [x] Biexciton
 - [ ] Big Bounce
 - [ ] Bilayer graphene
 - [ ] Binary pulsar

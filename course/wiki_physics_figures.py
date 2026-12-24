@@ -35907,6 +35907,46 @@ def xb63_bickley_jet():
     fig_.tight_layout()
     save('XB63-1-bickley-jet')
 
+@fig('XB64-1-biexciton')
+def xb64_biexciton():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    EX, Eb = 1.0, 0.25
+    lv = {'|00>': (0, 0.5), '|01>': (EX, 0.0), '|10>': (EX, 1.0), '|11>': (2 * EX - Eb, 0.5)}
+    for k, (e, xc) in lv.items():
+        a1.plot([xc - 0.25, xc + 0.25], [e, e], color='k', lw=2.5)
+        a1.text(xc + 0.28, e, k, va='center', fontsize=10)
+    a1.plot([0.25, 0.75], [2 * EX, 2 * EX], color='gray', ls=':', lw=1.5)
+    a1.text(0.78, 2 * EX, '2 E_X', va='center', fontsize=9, color='gray')
+    a1.annotate('', xy=(0.5, 2 * EX - Eb), xytext=(0.5, 2 * EX), arrowprops=dict(arrowstyle='<->', color=RED))
+    a1.text(0.53, 2 * EX - Eb / 2, 'E_b', color=RED, fontsize=10, va='center')
+    a1.annotate('', xy=(0.0, EX), xytext=(0.45, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+    a1.annotate('', xy=(0.45, 2 * EX - Eb), xytext=(0.0, EX), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    a1.annotate('', xy=(0.55, 2 * EX - Eb), xytext=(1.0, EX), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    a1.text(-0.32, 0.45, 'E_X', color=BLUE, fontsize=9)
+    a1.text(-0.32, 1.45, 'E_X - E_b', color=GREEN, fontsize=9)
+    a1.set_xlim(-0.4, 1.6); a1.set_ylim(-0.15, 2.2); a1.axis('off')
+    a1.set_title('Four-level system: two excitons and the biexciton', fontsize=10)
+    E = np.linspace(3.15, 3.215, 600)
+    def lor(E0, g): return g**2 / ((E - E0)**2 + g**2)
+    a2.plot(E, lor(3.2022, 0.0012) + 0.45 * lor(3.1700, 0.0015), color=BLUE, lw=2, label='luminescence (X and M lines)')
+    a2.plot(E, 0.7 * lor(3.1861, 0.0008), color=RED, lw=1.5, ls='--', label='two-photon absorption, per photon')
+    for e0, lab in [(3.2022, 'X 3.2022 eV'), (3.1700, 'M 3.1700 eV'), (3.1861, 'E_XX/2 3.1861 eV')]:
+        a2.axvline(e0, color='gray', lw=0.6, ls=':'); a2.text(e0 - 0.0035, 1.05, lab, fontsize=8, rotation=90, va='top')
+    a2.set_xlabel('photon energy (eV)'); a2.set_ylabel('intensity (schematic)')
+    a2.set_title('CuCl, binding energy 32.2 meV (line widths schematic)', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    a2.set_ylim(0, 1.1)
+    a = np.linspace(1.5, 15, 300)
+    B = 78 / a**2 + 52 / a + 33
+    a3.plot(a, B, color=BLUE, lw=2, label='fit 78/a^2 + 52/a + 33 meV')
+    a3.axhline(33, color='gray', ls='--', lw=1, label='bulk value 33 meV')
+    for aa in [2, 3, 5, 10]:
+        bb = 78 / aa**2 + 52 / aa + 33
+        a3.plot([aa], [bb], 'o', color=RED); a3.annotate('%.1f' % bb, (aa, bb), textcoords='offset points', xytext=(5, 5), fontsize=8)
+    a3.set_xlabel('effective dot radius a (nm)'); a3.set_ylabel('biexciton binding energy (meV)')
+    a3.set_title('CuCl quantum dots: confinement raises the binding', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB64-1-biexciton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
