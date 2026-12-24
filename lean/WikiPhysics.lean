@@ -611,3 +611,4 @@ import WikiPhysics.AstrophysicalFluidDynamics
 import WikiPhysics.AstrophysicalJet
 import WikiPhysics.AstrophysicalXraySource
 import WikiPhysics.AsymptoticFreedom
+import WikiPhysics.AsymptoticHomogenization
