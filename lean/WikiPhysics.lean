@@ -650,3 +650,4 @@ import WikiPhysics.AufbauPrinciple
 import WikiPhysics.AuroralChorus
 import WikiPhysics.Autocollimation
 import WikiPhysics.Autocollimator
+import WikiPhysics.AvailableEnergy
