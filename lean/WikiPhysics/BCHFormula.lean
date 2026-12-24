@@ -49,7 +49,7 @@ end algebra
 def alpha : ℝ := 7.2973525643e-3
 def Rc : ℝ := 3.2898419603e9      -- R∞ c in MHz
 def ae : ℝ := 1.15965218e-3
-def mr : ℝ := 1 / (1 + 5.446170e-4)  -- μ / mₑ for hydrogen
+noncomputable def mr : ℝ := 1 / (1 + 5.446170e-4)  -- μ / mₑ for hydrogen
 
 noncomputable def nuTheory : ℝ := alpha ^ 2 * Rc / 16 * (1 + 5 * alpha ^ 2 / 8 + 2 * ae) * mr
 noncomputable def nuNoAnomaly : ℝ := alpha ^ 2 * Rc / 16 * (1 + 5 * alpha ^ 2 / 8) * mr
