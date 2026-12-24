@@ -2100,3 +2100,9 @@
 - Table and lead: the series limit "364.5 nm" (∞→2, "Balmer break") is the R∞ vacuum value; for hydrogen it is 364.705 nm in vacuum and 364.60 nm in air, while the other entries of the same row are air wavelengths.
 - Overview: "n refers to the radial quantum number or principal quantum number" — the radial quantum number is n − l − 1, not n; only the principal quantum number is meant.
 - Status: proposed, not yet edited.
+
+## 626. Band diagram
+- Band bending: "In an n-type semiconductor the band bends upward, while in p-type the band bends downward" — the direction depends on the junction, not on the doping type alone (e.g. n-type surfaces under accumulation bend downward; an n-type contact to a low-work-function metal is ohmic with downward bending). The statement holds for the common case of depletion at a Schottky contact or surface.
+- The quantitative link is missing: Poisson's equation d²E_C/dx² = qρ/ε, which gives the parabolic bands of the depletion approximation; a worked abrupt-junction example (V_bi, W, E_max) would make "band bending" concrete.
+- "Note that band bending is due neither to magnetic field nor temperature gradient" carries a citation-needed tag; the point (bending follows the electrostatic potential of space charge) can be sourced from any device textbook (e.g. Sze).
+- Status: proposed, not yet edited.

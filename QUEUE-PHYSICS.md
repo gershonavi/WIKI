@@ -737,7 +737,7 @@
 - [x] Ballistic conduction
 - [x] Ballistic photon
 - [x] Balmer series
-- [ ] Band diagram
+- [x] Band diagram
 - [ ] Band offset
 - [ ] Bargmann–Wigner equations
 - [ ] Barnes–Hut simulation

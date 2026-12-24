@@ -35182,6 +35182,44 @@ def xb45_balmer_series():
     fig_.tight_layout()
     save('XB45-1-balmer-series')
 
+@fig('XB46-1-band-diagram')
+def xb46_band_diagram():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    q = 1.602e-19; eps = 11.7 * 8.854e-12; N = 1e22; Vbi = 0.714
+    W = np.sqrt(2 * eps * Vbi * (2 / N) / q); xp = xn = W / 2
+    x = np.linspace(-0.6e-6, 0.6e-6, 600)
+    phi = np.where(x < -xp, 0, np.where(x < 0, q * N / (2 * eps) * (x + xp) ** 2,
+                   np.where(x < xn, Vbi - q * N / (2 * eps) * (xn - x) ** 2, Vbi)))
+    Ei = 0.357 - phi
+    a1.plot(x * 1e6, Ei + 0.56, color=BLUE, lw=2, label='E_C')
+    a1.plot(x * 1e6, Ei - 0.56, color=RED, lw=2, label='E_V')
+    a1.plot(x * 1e6, Ei, color='gray', ls=':', lw=1.5, label='E_i')
+    a1.axhline(0, color=GREEN, ls='--', lw=1.5, label='E_F')
+    a1.axvspan(-xp * 1e6, xn * 1e6, color='gray', alpha=0.12)
+    a1.set_xlabel('position x (um)'); a1.set_ylabel('electron energy (eV)')
+    a1.set_title('Si p-n junction, N_A = N_D = 1e16 cm^-3', fontsize=10); a1.legend(fontsize=8, loc='upper right')
+    rho = np.where((x > -xp) & (x < 0), -1, np.where((x > 0) & (x < xn), 1, 0))
+    Ef = np.where((x > -xp) & (x < 0), q * N / eps * (x + xp), np.where((x >= 0) & (x < xn), q * N / eps * (xn - x), 0))
+    a2.plot(x * 1e6, rho, color=ORANGE, lw=2, label='charge density / qN')
+    a2.plot(x * 1e6, Ef / Ef.max(), color=BLUE, lw=2, label='field magnitude / %.1f MV/m' % (Ef.max() / 1e6))
+    a2.plot(x * 1e6, phi / Vbi, color=GREEN, lw=2, label='potential / 0.714 V')
+    a2.axhline(0, color='gray', lw=0.6)
+    a2.set_xlabel('position x (um)'); a2.set_title('Depletion approximation: Poisson equation step by step', fontsize=10)
+    a2.legend(fontsize=8, loc='upper left')
+    Nd = 1e22; d0 = 0.205
+    xs = np.linspace(0, 0.6e-6, 400)
+    for phiB, col, ls, lab in [(0.80, BLUE, '-', 'measured Au/n-Si, 0.80 eV'), (1.05, RED, '--', 'Schottky-Mott, 1.05 eV')]:
+        V = phiB - d0; Wd = np.sqrt(2 * eps * V / (q * Nd))
+        Ec = d0 + np.where(xs < Wd, V * (1 - xs / Wd) ** 2, 0)
+        a3.plot(xs * 1e6, Ec, color=col, ls=ls, lw=2, label='E_C, ' + lab)
+        a3.plot(xs * 1e6, Ec - 1.12, color=col, ls=ls, lw=1)
+    a3.plot([-0.15, 0], [0, 0], color='k', lw=6, solid_capstyle='butt'); a3.text(-0.14, 0.05, 'metal', fontsize=8)
+    a3.axhline(0, color=GREEN, ls=':', lw=1.2); a3.text(0.45, 0.03, 'E_F', fontsize=8, color=GREEN)
+    a3.set_xlim(-0.16, 0.6); a3.set_xlabel('distance from the metal (um)'); a3.set_ylabel('energy relative to E_F (eV)')
+    a3.set_title('Schottky barrier on n-Si (N_D = 1e16 cm^-3)', fontsize=10); a3.legend(fontsize=8, loc='center right')
+    fig_.tight_layout()
+    save('XB46-1-band-diagram')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
