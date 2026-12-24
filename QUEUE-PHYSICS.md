@@ -702,7 +702,7 @@
 - [x] Atmospheric electricity
 - [x] Atmospheric methane
 - [x] Atmospheric optics
-- [ ] Atmospheric radiative transfer codes
+- [x] Atmospheric radiative transfer codes
 - [ ] Atmospheric thermodynamics
 - [ ] Atmospheric window
 - [ ] Atom optics

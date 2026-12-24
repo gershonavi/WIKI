@@ -1867,3 +1867,10 @@
 - Rainbow: "It known an Alexander's Dark Band" → "It is known as Alexander's dark band"; "noticeably darker that the sky" → "than the sky"; "Generally speaking, larger the droplets make for brighter bows" is garbled.
 - Halo: "the preferred angular distance are 22 and 46 degrees from the ice crystals which create them" — the distances are from the Sun (or Moon), not from the crystals.
 - Status: proposed, not yet edited.
+
+## 591. Atmospheric radiative transfer codes
+- Table: the footer header row lists "Microwave" before "mm/sub-mm", but the top header (and the data) have "mm/sub-mm" before "Microwave"; the footer column labels are swapped.
+- Table, SASKTRAN row: "|line-by-line| line-by-line" puts two cells where one is expected, shifting every later cell of that row one column to the right.
+- Table, Streamer/Fluxnet row: "λ>0.6 mm" and "λ<15 mm" — the near-IR/thermal-IR limits should be micrometres (0.6 µm, 15 µm), not millimetres.
+- Methods: "The radiative transfer equation is a monochromatic equation to calculate radiance in a single layer" — it holds along any path through any number of layers; the per-layer statement describes how codes discretise it.
+- Status: proposed, not yet edited.
