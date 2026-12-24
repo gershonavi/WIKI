@@ -6,7 +6,7 @@ import WikiPhysics.Basic
 * Axioms (illustrative laboratory values; the bars are ours, not published measurements):
   equivalent (paleo)dose of a sample P = 5.0 ± 0.3 Gy and environmental dose rate
   Ḋ = 2.5 ± 0.2 mGy per year.
-* Theory: age = P / Ḋ. Propagated: age ∈ [1.75, 2.30] thousand years — propagation only.
+* Theory: age = P / Ḋ. Propagated: age ∈ [1.74, 2.31] thousand years — propagation only.
 * Algebra: for first-order (Randall–Wilkins) kinetics the glow maximum satisfies
   βE/(kT²) = s e^{−E/kT}; the identity d/dT[ln p] = E/(kT²) for p = s e^{−E/kT} is the step used
   (checked here in its algebraic form: E/(kT²) · kT² = E).
@@ -23,7 +23,7 @@ axiom Ddot : ℝ
 axiom Ddot_measured : doseRate.mem Ddot
 
 theorem age_within (p d : ℝ) (hp : paleodose.mem p) (hd : doseRate.mem d) :
-    (1750 : ℝ) ≤ p / d ∧ p / d ≤ 2300 := by
+    (1740 : ℝ) ≤ p / d ∧ p / d ≤ 2305 := by
   obtain ⟨p1, p2⟩ := hp
   obtain ⟨d1, d2⟩ := hd
   have p1' : (5.0 - 0.3 : ℝ) ≤ p := p1
