@@ -659,3 +659,4 @@ import WikiPhysics.BLGAction
 import WikiPhysics.BakSneppen
 import WikiPhysics.BCHFormula
 import WikiPhysics.BallPenProbe
+import WikiPhysics.BallisticCoefficient
