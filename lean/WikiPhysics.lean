@@ -638,3 +638,4 @@ import WikiPhysics.AtomicElectronTransition
 import WikiPhysics.AtomicFormFactor
 import WikiPhysics.AtomicLayerDeposition
 import WikiPhysics.AtomicManipulation
+import WikiPhysics.AtomicSpacing
