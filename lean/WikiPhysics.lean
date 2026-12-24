@@ -665,3 +665,4 @@ import WikiPhysics.BallisticPhoton
 import WikiPhysics.BalmerSeries
 import WikiPhysics.BandDiagram
 import WikiPhysics.BandOffset
+import WikiPhysics.BargmannWigner
