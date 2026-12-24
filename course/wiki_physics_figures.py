@@ -33329,6 +33329,38 @@ def xa87_asteroseismology():
     fig_.tight_layout()
     save('XA87-1-asteroseismology')
 
+
+@fig('XA88-1-astigmatism')
+def xa88_astigmatism():
+    from matplotlib.patches import Ellipse
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    th = np.linspace(0, 25, 200)
+    c = np.cos(np.radians(th))
+    f = 1000.0
+    a1.plot(th, f * c, color=BLUE, lw=2, label='tangential focus  f cos(theta)')
+    a1.plot(th, f / c, color=RED, lw=2, label='sagittal focus  f / cos(theta)')
+    a1.plot(th, 2 * f / (c + 1 / c), color=INK, lw=1.2, ls='--', label='circle of least confusion')
+    a1.axvline(np.degrees(np.arccos(0.98)), color=ORANGE, lw=1, ls=':')
+    a1.text(np.degrees(np.arccos(0.98)) + 0.4, 1060, 'worked example\n(cos = 0.98)', fontsize=8, color=ORANGE)
+    a1.set_xlabel('angle of incidence on the mirror (deg)')
+    a1.set_ylabel('focal distance (mm)')
+    a1.set_title('spherical mirror, f = 1000 mm, object at infinity', fontsize=10)
+    a1.legend(fontsize=8, loc='lower left')
+    ft, fs, D = 980.0, 1000 / 0.98, 100.0
+    zs = np.linspace(970, 1030, 7)
+    for k, z in enumerate(zs):
+        wx = D * abs(z - ft) / ft
+        wy = D * abs(fs - z) / fs
+        a2.add_patch(Ellipse((k * 6.0, 0), max(wx, 0.05), max(wy, 0.05), facecolor=BLUE, alpha=0.5, edgecolor=INK))
+        a2.text(k * 6.0, -4.6, '%.0f' % z, ha='center', fontsize=8)
+    a2.text(6 * 3, -6.2, 'distance from mirror (mm)', ha='center', fontsize=9)
+    a2.text(6 * 1 + 0.3, 3.4, 'tangential line', fontsize=8)
+    a2.text(6 * 5 - 3.5, 3.4, 'sagittal line', fontsize=8)
+    a2.set_xlim(-4, 40); a2.set_ylim(-7, 5); a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('blur spot of a 100 mm beam between the two foci (to scale, mm)', fontsize=10)
+    fig_.tight_layout()
+    save('XA88-1-astigmatism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
