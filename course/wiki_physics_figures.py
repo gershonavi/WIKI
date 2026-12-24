@@ -34392,6 +34392,41 @@ def xb22_amo_physics():
     fig_.tight_layout()
     save('XB22-1-amo-physics')
 
+@fig('XB23-1-attenuation-coefficient')
+def xb23_attenuation_coefficient():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    # 1: Beer-Lambert
+    mu = 0.0707  # 1/cm, water at 1 MeV (rho = 1)
+    z = np.linspace(0, 60, 400)
+    a1.plot(z, np.exp(-mu * z), color=BLUE, lw=2, label='I/I0 = exp(-mu z), mu = 0.0707 1/cm')
+    hvl = np.log(2) / mu
+    for m, lab in [(1, 'HVL = ln2/mu = 9.8 cm'), (2, '2 HVL: 1/4'), (3, '3 HVL: 1/8')]:
+        a1.plot([m * hvl], [0.5 ** m], 'o', color=RED)
+        a1.annotate(lab, (m * hvl, 0.5 ** m), textcoords='offset points', xytext=(6, 6), fontsize=8)
+    a1.axvline(1 / mu, color=GREEN, ls=':', lw=1.5, label='attenuation length 1/mu = 14.1 cm')
+    a1.set_xlabel('water depth z (cm)'); a1.set_ylabel('transmitted fraction')
+    a1.set_title('1 MeV gamma rays in water', fontsize=10); a1.legend(fontsize=8)
+    # 2: Klein-Nishina mass attenuation of water
+    re = 2.8179403262e-13; ne = 6.02214076e23 * 10 / 18.015
+    E = np.logspace(-2, 2, 400); k = E / 0.51099895; L = np.log(1 + 2 * k)
+    sig = 2 * np.pi * re ** 2 * ((1 + k) / k ** 2 * (2 * (1 + k) / (1 + 2 * k) - L / k) + L / (2 * k) - (1 + 3 * k) / (1 + 2 * k) ** 2)
+    a2.loglog(E, ne * sig, color=BLUE, lw=2, label='Compton only, Klein-Nishina')
+    a2.axhline(ne * 8 * np.pi / 3 * re ** 2, color=ORANGE, ls='--', lw=1.5, label='Thomson (classical) limit 0.222')
+    a2.plot([1.0], [0.0707], 's', color=RED, ms=7, label='tabulated total at 1 MeV: 0.0707')
+    a2.set_xlabel('photon energy (MeV)'); a2.set_ylabel('mu / rho (cm^2 / g)')
+    a2.set_title('water: mu = n_e sigma (photoelectric and pair production left out)', fontsize=10); a2.legend(fontsize=8)
+    # 3: decibels in an optical fibre
+    x = np.linspace(0, 100, 300); a_db = 0.2
+    a3.plot(x, -a_db * x, color=BLUE, lw=2, label='loss in dB: linear in distance')
+    ax2 = a3.twinx()
+    ax2.semilogy(x, 10 ** (-a_db * x / 10), color=RED, lw=2, ls='--', label='power fraction: exponential')
+    a3.set_xlabel('fibre length (km)'); a3.set_ylabel('power change (dB)'); ax2.set_ylabel('P / P0')
+    a3.set_title('0.2 dB/km fibre: 100 km = 20 dB = factor 100', fontsize=10)
+    h1, l1 = a3.get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    a3.legend(h1 + h2, l1 + l2, fontsize=8, loc='lower left')
+    fig_.tight_layout()
+    save('XB23-1-attenuation-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

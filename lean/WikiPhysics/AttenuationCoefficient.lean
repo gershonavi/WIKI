@@ -21,7 +21,7 @@ the electrons, so μ/ρ ≈ n_e σ_KN / ρ, with n_e/ρ = N_A · 10 / 18.015 ele
 namespace WikiPhysics.AttenuationCoefficient
 
 def re : ℝ := 2.8179403262e-13
-def k : ℝ := 1 / 0.51099895
+noncomputable def k : ℝ := 1 / 0.51099895
 def L : ℝ := 1.59207
 def NA : ℝ := 6.02214076e23
 
