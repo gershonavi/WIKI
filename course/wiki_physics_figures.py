@@ -33396,6 +33396,32 @@ def xa89_astrophysical_fluid_dynamics():
     fig_.tight_layout()
     save('XA89-1-astrophysical-fluid-dynamics')
 
+
+@fig('XA90-1-astrophysical-jet')
+def xa90_astrophysical_jet():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    th = np.linspace(0.2, 90, 500)
+    t = np.radians(th)
+    for g, col in [(2, GREEN), (5, BLUE), (10, RED)]:
+        b = np.sqrt(1 - 1 / g ** 2)
+        a1.plot(th, b * np.sin(t) / (1 - b * np.cos(t)), color=col, lw=2, label='Lorentz factor %d' % g)
+        a1.plot(np.degrees(np.arccos(b)), g * b, 'o', color=col)
+    a1.axhline(1, color=INK, ls=':', lw=1); a1.text(60, 1.3, 'apparent speed = c', fontsize=8)
+    a1.set_xlabel('angle between jet and line of sight (deg)')
+    a1.set_ylabel('apparent transverse speed / c')
+    a1.set_title('superluminal motion: maximum gamma*beta at cos(theta) = beta', fontsize=10)
+    a1.legend(fontsize=8)
+    days = np.linspace(0, 30, 50)
+    a2.plot(days, 17.6 * days, color=BLUE, lw=2, label='approaching blob: 17.6 mas/day')
+    a2.plot(days, -9.0 * days, color=RED, lw=2, label='receding blob: 9.0 mas/day')
+    a2.axhline(0, color=INK, lw=0.8)
+    a2.set_xlabel('days after ejection (1994 March 19)')
+    a2.set_ylabel('angular offset from core (mas)')
+    a2.set_title('GRS 1915+105 (Mirabel and Rodriguez 1994)', fontsize=10)
+    a2.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XA90-1-astrophysical-jet')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

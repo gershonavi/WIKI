@@ -690,7 +690,7 @@
 - [x] Asteroseismology
 - [x] Astigmatism (optical systems)
 - [x] Astrophysical fluid dynamics
-- [ ] Astrophysical jet
+- [x] Astrophysical jet
 - [ ] Astrophysical X-ray source
 - [ ] Asymptotic freedom
 - [ ] Asymptotic homogenization

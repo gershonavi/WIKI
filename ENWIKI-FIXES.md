@@ -1733,3 +1733,9 @@
 - The mass-conservation section only treats steady flow in a tank; suggest adding the differential continuity equation ∂ρ/∂t + ∇·(ρv) = 0 and an astrophysical example (e.g. solar-wind mass loss ≈ 1e9 kg/s from n ≈ 5 cm^-3, v ≈ 400 km/s at 1 AU).
 - "can only happen if the cloud has a mass of several thousands of solar masses" — fine for cold neutral gas (T ≈ 100 K, n ≈ 30 cm^-3 gives M_J ≈ 5600 M_sun), but much larger (~1e7 M_sun) for the warm phase; worth specifying.
 - Status: proposed, not yet edited.
+
+## 571. Astrophysical jet
+- Lead image caption: Centaurus A is called a "starburst galaxy"; it is a radio galaxy (an elliptical with an active nucleus). "considered as the closest active radio galaxy" — "considered to be".
+- Penrose mechanism: "which was later theoretically proven by Reva Kay Williams" — overstated; Williams's papers model Penrose scattering as a possible jet mechanism, not a proof.
+- The article never explains superluminal motion, the key relativistic signature: β_app = β sinθ/(1 − β cosθ), maximum γβ at cosθ = β; and the distance-free relation β cosθ = (μa − μr)/(μa + μr) used by Mirabel & Rodríguez (1994) for GRS 1915+105 (17.6 ± 0.4 and 9.0 ± 0.1 mas/day, β cosθ ≈ 0.323).
+- Status: proposed, not yet edited.
