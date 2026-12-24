@@ -628,3 +628,4 @@ import WikiPhysics.FountainEffect
 import WikiPhysics.AtmosphericElectricity
 import WikiPhysics.AtmosphericMethane
 import WikiPhysics.AtmosphericOptics
+import WikiPhysics.AtmosphericRadiativeTransfer

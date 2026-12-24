@@ -33952,6 +33952,50 @@ def xb10_atmospheric_optics():
     fig_.tight_layout()
     save('XB10-1-atmospheric-optics')
 
+
+@fig('XB11-1-radiative-transfer-codes')
+def xb11_radiative_transfer_codes():
+    from scipy.special import i0e, i1e
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    x = np.logspace(-3, 3, 300)
+    L = x * (i0e(x) + i1e(x))
+    a1.loglog(x, L, color=INK, lw=2.2, label='Lorentz line, exact (Ladenburg-Reiche)')
+    a1.loglog(x, x, color=BLUE, ls='--', lw=1.4, label='weak limit W = S u')
+    a1.loglog(x, np.sqrt(2 * x / np.pi), color=RED, ls='--', lw=1.4, label='strong limit W = 2 sqrt(S u a)')
+    a1.set_xlabel('x = S u / (2 pi a)'); a1.set_ylabel('W / (2 pi a)')
+    a1.set_title('curve of growth of one spectral line', fontsize=10); a1.legend(fontsize=7)
+    e = np.linspace(0, 1, 200); s = 5.670374419e-8; Ts = 288.0
+    a2.plot(e, (1 - e / 2) * s * Ts ** 4, color=GREEN, lw=2.2, label='one grey layer, Ts = 288 K')
+    a2.axhspan(238, 242, color=ORANGE, alpha=0.35, label='observed OLR 240 +/- 2 W/m2')
+    a2.axvline(0.77, color=INK, ls=':', lw=1)
+    a2.set_xlabel('emissivity of the layer'); a2.set_ylabel('outgoing longwave radiation (W/m2)')
+    a2.set_title('simplest forward model of OLR', fontsize=10); a2.legend(fontsize=8)
+    rng = np.random.default_rng(1)
+    taus = np.array([0.25, 0.5, 1, 2, 4, 8])
+    Tmc = []
+    for tau in taus:
+        N = 20000
+        z = np.zeros(N); mu = np.sqrt(rng.random(N)); alive = np.ones(N, bool); trans = 0
+        while alive.any():
+            idx = np.where(alive)[0]
+            step = -np.log(rng.random(idx.size))
+            z[idx] += step * mu[idx]
+            out_top = z[idx] < 0; out_bot = z[idx] > tau
+            trans += out_bot.sum()
+            alive[idx[out_top | out_bot]] = False
+            idx = np.where(alive)[0]
+            mu[idx] = 2 * rng.random(idx.size) - 1
+        Tmc.append(trans / N)
+    tt = np.linspace(0, 8.5, 200)
+    a3.plot(tt, 1 / (1 + 0.75 * tt), color=BLUE, lw=2, label='two-stream: 1 / (1 + 3 tau / 4)')
+    from scipy.special import expn
+    a3.plot(tt, 2 * expn(3, tt), color=RED, ls='--', lw=1.4, label='pure absorption: 2 E3(tau)')
+    a3.plot(taus, Tmc, 'o', color=INK, label='Monte Carlo, 20000 photons')
+    a3.set_xlabel('optical depth of the slab'); a3.set_ylabel('diffuse transmission')
+    a3.set_title('conservative isotropic scattering', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB11-1-radiative-transfer-codes')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
