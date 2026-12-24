@@ -678,3 +678,4 @@ import WikiPhysics.BelavkinEquation
 import WikiPhysics.BellSpaceship
 import WikiPhysics.BeltramiIdentity
 import WikiPhysics.BetaPlane
+import WikiPhysics.BetheSalpeter
