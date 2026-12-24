@@ -34039,6 +34039,42 @@ def xb12_atmospheric_thermodynamics():
     fig_.tight_layout()
     save('XB12-1-atmospheric-thermodynamics')
 
+
+@fig('XB13-1-atmospheric-window')
+def xb13_atmospheric_window():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.4))
+    h = 6.62607015e-34; c = 299792458; k = 1.380649e-23
+    lam = np.logspace(-1, 2, 2000) * 1e-6
+    def B(T):
+        x = np.clip(h * c / (lam * k * T), None, 700)
+        return 2 * np.pi * h * c ** 2 / lam ** 5 / np.expm1(x)
+    for T, col, nm in [(5772, ORANGE, 'Sun, 5772 K'), (288, RED, 'Earth surface, 288 K')]:
+        y = B(T); a1.semilogx(lam * 1e6, y / y.max(), color=col, lw=2, label=nm)
+    a1.axvspan(0.30, 1.0, color=BLUE, alpha=0.15, label='optical window')
+    a1.axvspan(8, 13, color=GREEN, alpha=0.2, label='infrared window 8-13 um')
+    a1.axvspan(14, 16, color=INK, alpha=0.12, label='CO2 band 15 um')
+    a1.set_xlabel('wavelength (um)'); a1.set_ylabel('spectral exitance B_lambda, normalised')
+    a1.set_title('each source peaks inside the window that carries it', fontsize=10); a1.legend(fontsize=8)
+    lw = np.logspace(-11, 2, 3000)  # wavelength in m
+    op = np.ones_like(lw)
+    l_um = lw * 1e6
+    op[(l_um > 0.30) & (l_um < 1.0)] = 0.1
+    op[(l_um > 1.0) & (l_um < 8)] = 0.55 + 0.4 * np.sin(np.log(l_um[(l_um > 1.0) & (l_um < 8)]) * 6) ** 2
+    op[(l_um > 8) & (l_um < 13)] = 0.25
+    op[(l_um > 13) & (l_um < 1e3)] = 1.0
+    op[(l_um > 1e3) & (l_um < 1e4)] = 0.6
+    op[(lw > 1e-2) & (lw < 15)] = 0.05
+    a2.fill_between(lw, op, color=INK, alpha=0.35, step='mid')
+    a2.set_xscale('log'); a2.set_ylim(0, 1.1)
+    for x, t in [(1e-10, 'X-rays'), (1e-7, 'UV'), (1e-5, 'IR'), (1e-3, 'mm'), (1, 'radio')]:
+        a2.text(x, 1.03, t, fontsize=8, ha='center')
+    a2.text(2e-2, 0.12, 'radio window, about 1 cm to 15 m', fontsize=8)
+    a2.text(3e-7, 0.17, 'optical', fontsize=8)
+    a2.set_xlabel('wavelength (m)'); a2.set_ylabel('fraction absorbed (schematic)')
+    a2.set_title('schematic opacity of the atmosphere to the zenith', fontsize=10)
+    fig_.tight_layout()
+    save('XB13-1-atmospheric-window')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

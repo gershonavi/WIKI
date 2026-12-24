@@ -1882,3 +1882,9 @@
 - Chronology 1889 and 1894: "John William von Bezold" / "John Wilhelm von Bezold" — Wilhelm von Bezold (no "John"); the two entries spell him differently.
 - Chronology 1893: "Richard Asman" — Richard Assmann.
 - Status: proposed, not yet edited.
+
+## 593. Atmospheric window
+- Role in Earth's energy budget: "out of about 340 W/m2 of reflected shortwave (105 W/m2) plus outgoing longwave radiation (235 W/m2)" — the 235 W/m² OLR and the 105 W/m² reflected values are from Kiehl & Trenberth (1997); the article's 340 W/m² incoming and 200 W/m² "reaches the surface" are mixed from different budget diagrams (Trenberth 2009 gives 341 incoming, 102 reflected, 239 OLR, 161 absorbed at the surface). The numbers should come from one source.
+- "about 200 W/m2 reaches the surface via windows" — the direct+diffuse flux absorbed at the surface is ≈ 160–165 W/m²; ≈ 185–200 is the downward flux before surface reflection. The sentence should say which.
+- Lead: lists only optical, infrared and radio windows but omits the physical edges (ozone cut-off ≈ 0.3 µm; ionospheric plasma frequency ≈ 10 MHz) that define them.
+- Status: proposed, not yet edited.
