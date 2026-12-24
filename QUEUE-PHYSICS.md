@@ -680,7 +680,7 @@
 - [x] Antiresonance
 - [x] Anyon
 - [x] Apparent horizon
-- [ ] Apparent viscosity
+- [x] Apparent viscosity
 - [ ] Apparent weight
 - [ ] Appleton–Hartree equation
 - [ ] Apsidal precession

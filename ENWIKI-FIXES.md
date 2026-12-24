@@ -1666,3 +1666,8 @@
 - "The apparent horizon is the outermost of all trapped surfaces, also called the marginally outer trapped surface (MOTS)" - trapped surfaces have theta_+ < 0; the apparent horizon is the outer boundary of the trapped region, a marginally outer trapped surface (theta_+ = 0), not itself a trapped surface.
 - Lead: "Within an apparent horizon, light does not move outward; this is in contrast with the event horizon" - inside the event horizon outgoing light also never escapes; the contrast is local (instantaneous expansion) versus global (escape to infinity).
 - Status: proposed, not yet edited.
+
+## 561. Apparent viscosity
+- Power-law section: the stress is written tau_xy in the first formula and tau_yx in the second; for consistency use one subscript order (they are equal for a symmetric stress tensor, but the change looks like a correction).
+- The article omits the Bingham-plastic apparent viscosity eta = tau_0 / gamma_dot + mu_p shown in its own figure, and the Rabinowitsch correction gamma_dot_w = ((3n+1)/(4n)) 8V/D needed to turn capillary data into apparent viscosity at a defined shear rate.
+- Status: proposed, not yet edited.
