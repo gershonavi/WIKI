@@ -660,3 +660,4 @@ import WikiPhysics.BakSneppen
 import WikiPhysics.BCHFormula
 import WikiPhysics.BallPenProbe
 import WikiPhysics.BallisticCoefficient
+import WikiPhysics.BallisticConduction
