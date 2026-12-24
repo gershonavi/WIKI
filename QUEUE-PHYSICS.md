@@ -745,7 +745,7 @@
 - [x] Barotropic fluid
 - [x] Barycenter
 - [x] Baryon acoustic oscillations
-- [ ] Base unit of measurement
+- [x] Base unit of measurement
 - [ ] BCS theory
 - [ ] Bekenstein bound
 - [ ] Belavkin equation

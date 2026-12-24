@@ -2148,3 +2148,9 @@
 - Early universe: "the size of BAO bubbles were 450,000 light-years (0.14 Mpc) in radius (490 million light-years today divided by z = 1089)" — dividing by z instead of 1 + z; also the Planck value r_d = 147.09 Mpc corresponds to ≈ 480 million light-years (490 Mly is 150 Mpc), and the relevant redshift for the ruler is the drag epoch z_d ≈ 1060, not z_* ≈ 1090.
 - The mean free path sentence carries an "explain" tag: its role is that the photon–baryon fluid is tightly coupled (mean free path ≪ sound horizon), which is why it can carry sound waves.
 - Status: proposed, not yet edited.
+
+## 634. Base unit of measurement
+- Lead: "Systéme International d'unités" — the French is "Système" (grave accent).
+- Natural units: "The traditional base dimensions are mass, length, time, charge, and temperature" — in the SI (and its predecessors since 1948/1954) the electrical base quantity is current, not charge; the sentence should say "charge (or current)".
+- International System of Units: "the SI base units are no longer strictly necessary" — worth adding the explicit relations, e.g. 1 m = (9 192 631 770 / 299 792 458) c/Δν_Cs and 1 kg = (299 792 458)²/(6.62607015 × 10⁻³⁴ × 9 192 631 770) hΔν_Cs/c² ≈ 1.4755214 × 10⁴⁰ hΔν_Cs/c², which show concretely how the units follow from the defining constants.
+- Status: proposed, not yet edited.

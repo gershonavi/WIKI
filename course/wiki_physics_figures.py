@@ -35540,6 +35540,46 @@ def xb53_bao():
     fig_.tight_layout()
     save('XB53-1-bao')
 
+@fig('XB54-1-base-unit')
+def xb54_base_unit():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.8))
+    consts = ['dnu_Cs', 'c', 'h', 'e', 'k_B', 'N_A', 'K_cd']
+    units = ['s', 'm', 'kg', 'A', 'K', 'mol', 'cd']
+    deps = {'s': ['dnu_Cs'], 'm': ['c', 'dnu_Cs'], 'kg': ['h', 'c', 'dnu_Cs'], 'A': ['e', 'dnu_Cs'],
+            'K': ['k_B', 'h', 'dnu_Cs'], 'mol': ['N_A'], 'cd': ['K_cd', 'h', 'dnu_Cs']}
+    yc = {k: 6 - i for i, k in enumerate(consts)}; yu = {k: 6 - i for i, k in enumerate(units)}
+    for u, ds in deps.items():
+        for d in ds:
+            a1.annotate('', xy=(1, yu[u]), xytext=(0, yc[d]), arrowprops=dict(arrowstyle='->', color=BLUE if d != 'dnu_Cs' else 'gray', lw=1))
+    for k in consts:
+        a1.text(-0.05, yc[k], k, ha='right', va='center', fontsize=10, color=RED)
+    for k in units:
+        a1.text(1.05, yu[k], k, ha='left', va='center', fontsize=10, color=GREEN)
+    a1.set_xlim(-0.6, 1.4); a1.set_ylim(-0.7, 6.7); a1.axis('off')
+    a1.set_title('2019 SI: each base unit from fixed constants', fontsize=10)
+    qs = ['force', 'energy', 'power', 'pressure', 'charge', 'voltage', 'resistance', 'capacitance', 'magnetic flux', 'entropy']
+    dims = np.array([[1, 1, -2, 0, 0], [1, 2, -2, 0, 0], [1, 2, -3, 0, 0], [1, -1, -2, 0, 0], [0, 0, 1, 1, 0],
+                     [1, 2, -3, -1, 0], [1, 2, -3, -2, 0], [-1, -2, 4, 2, 0], [1, 2, -2, -1, 0], [1, 2, -2, 0, -1]])
+    im = a2.imshow(dims, cmap='RdBu', vmin=-4, vmax=4)
+    for i in range(dims.shape[0]):
+        for j in range(5):
+            a2.text(j, i, str(dims[i, j]), ha='center', va='center', fontsize=9)
+    a2.set_xticks(range(5)); a2.set_xticklabels(['kg', 'm', 's', 'A', 'K'])
+    a2.set_yticks(range(len(qs))); a2.set_yticklabels(qs, fontsize=9)
+    a2.set_title('Derived units as powers of base units', fontsize=10)
+    hb = 6.62607015e-34 / (2 * np.pi); c0 = 299792458; G = 6.67430e-11; kB = 1.380649e-23
+    lP = np.sqrt(hb * G / c0 ** 3); tP = lP / c0; mP = np.sqrt(hb * c0 / G); TP = mP * c0 ** 2 / kB
+    names = ['Planck length (m)', 'Planck time (s)', 'Planck mass (kg)', 'Planck temperature (K)']
+    vals = [lP, tP, mP, TP]
+    a3.barh(names, np.log10(vals), color=[BLUE, ORANGE, GREEN, RED])
+    for i, v in enumerate(vals):
+        a3.text(np.log10(v) + (0.8 if v > 1 else -0.8), i, '%.3g' % v, va='center', ha='left' if v > 1 else 'right', fontsize=9)
+    a3.axvline(0, color='k', lw=0.8); a3.set_xlim(-55, 45)
+    a3.set_xlabel('log10 of the value in SI units')
+    a3.set_title('Natural (Planck) units against SI units', fontsize=10)
+    fig_.tight_layout()
+    save('XB54-1-base-unit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
