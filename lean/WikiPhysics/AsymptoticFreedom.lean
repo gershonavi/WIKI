@@ -41,6 +41,7 @@ theorem inv_within (a : ℝ) (ha : alphaMZ.mem a) :
   have i2 : 1 / a ≤ (1 / (0.1180 - 0.0009) : ℝ) := one_div_le_one_div_of_le (by norm_num) h1'
   have ht := t_bounds
   norm_num at i1 i2
+  rw [one_div]
   constructor <;> linarith [ht.1, ht.2]
 
 theorem alpha_within (a : ℝ) (ha : alphaMZ.mem a) :
