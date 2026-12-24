@@ -679,7 +679,7 @@
 - [x] Antimatter tests of Lorentz violation
 - [x] Antiresonance
 - [x] Anyon
-- [ ] Apparent horizon
+- [x] Apparent horizon
 - [ ] Apparent viscosity
 - [ ] Apparent weight
 - [ ] Appleton–Hartree equation

@@ -1660,3 +1660,9 @@
 - History: Arovas, Schrieffer and Wilczek, "Fractional statistics and the quantum Hall effect", Phys. Rev. Lett. 53, 722 was published in 1984, not 1985; the coauthor is J. Robert Schrieffer.
 - Experiment: the Purdue result should be given with its uncertainty, theta_a = 2 pi x 0.31 (+0.04 -0.02) (Nat. Phys. 16, 931, 2020), rather than the quoted 2 pi/3.
 - Status: proposed, not yet edited.
+
+## 560. Apparent horizon
+- Definition: "In Euclidean space (i.e. flat and unaffected by gravitational effects), the inward-pointing, lightlike normal vectors converge" - the flat spacetime meant is Minkowski space; Euclidean space has no lightlike vectors.
+- "The apparent horizon is the outermost of all trapped surfaces, also called the marginally outer trapped surface (MOTS)" - trapped surfaces have theta_+ < 0; the apparent horizon is the outer boundary of the trapped region, a marginally outer trapped surface (theta_+ = 0), not itself a trapped surface.
+- Lead: "Within an apparent horizon, light does not move outward; this is in contrast with the event horizon" - inside the event horizon outgoing light also never escapes; the contrast is local (instantaneous expansion) versus global (escape to infinity).
+- Status: proposed, not yet edited.
