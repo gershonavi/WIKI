@@ -33252,6 +33252,48 @@ def xa85_area_density():
     fig_.tight_layout()
     save('XA85-1-area-density')
 
+
+@fig('XA86-1-aspect-experiment')
+def xa86_aspect_experiment():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.4))
+    th = np.linspace(0, 90, 361)
+    S = 3 * np.cos(np.radians(2 * th)) - np.cos(np.radians(6 * th))
+    a1.plot(th, S, color=BLUE, lw=2, label='quantum prediction S = 3 cos 2t - cos 6t')
+    a1.axhspan(-2, 2, color=GREEN, alpha=0.12, label='allowed by local hidden variables')
+    a1.axhline(2, color=GREEN, lw=1); a1.axhline(-2, color=GREEN, lw=1)
+    a1.errorbar([22.5], [2.697], yerr=[0.015], fmt='o', color=RED, ms=5, capsize=4,
+                label='Aspect, Grangier, Roger 1982: 2.697 +/- 0.015')
+    a1.errorbar([67.5], [-2.697], yerr=[0.015], fmt='o', color=RED, ms=5, capsize=4)
+    a1.set_xlabel('relative angle t between successive analyser settings (deg)')
+    a1.set_ylabel('CHSH quantity S')
+    a1.set_title('Bell-CHSH test with two-channel polarisers', fontsize=10)
+    a1.legend(fontsize=7.5, loc='lower left')
+    a1.set_ylim(-3.2, 3.2)
+    # space-time diagram of the 1982 time-varying-analyser run
+    c = 0.2998  # m / ns
+    t = np.linspace(0, 6 / c, 50)
+    a2.plot(c * t, t, color=ORANGE, lw=2, label='entangled photons (to each analyser)')
+    a2.plot(-c * t, t, color=ORANGE, lw=2)
+    a2.axvline(6, color=INK, lw=1); a2.axvline(-6, color=INK, lw=1)
+    a2.text(6.3, 64, 'analyser 2\n(x = +6 m)', fontsize=8)
+    a2.text(-12.5, 64, 'analyser 1\n(x = -6 m)', fontsize=8)
+    for k in range(7):
+        a2.plot([6, 6], [10 * k + 1, 10 * k + 9], color=BLUE, lw=4, alpha=0.45,
+                label='switch states (10 ns each)' if k == 0 else None)
+    ts = 15.0
+    tt = np.linspace(ts, ts + 12 / c, 50)
+    a2.plot(6 - c * (tt - ts), tt, color=RED, lw=1.5, ls=':', label='light signal from a switch at 15 ns')
+    a2.plot([6, -6], [20, 20], 'o', color=ORANGE)
+    a2.plot([-6], [ts + 12 / c], 'o', color=RED)
+    a2.text(-5.6, 22, 'both detections at 20 ns', fontsize=8)
+    a2.text(-5.6, ts + 12 / c + 1.5, 'signal arrives at 55 ns', fontsize=8)
+    a2.set_xlim(-13, 13); a2.set_ylim(0, 72)
+    a2.set_xlabel('position x (m)'); a2.set_ylabel('time after emission (ns)')
+    a2.set_title('analysers 12 m apart: 40 ns light time, 20 ns flight', fontsize=10)
+    a2.legend(fontsize=7.5, loc='upper center')
+    fig_.tight_layout()
+    save('XA86-1-aspect-experiment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

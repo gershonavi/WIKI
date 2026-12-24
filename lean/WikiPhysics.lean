@@ -604,3 +604,4 @@ import WikiPhysics.AppletonHartree
 import WikiPhysics.ApsidalPrecession
 import WikiPhysics.Archaeoacoustics
 import WikiPhysics.AreaDensity
+import WikiPhysics.AspectExperiment
