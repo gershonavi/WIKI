@@ -28,10 +28,10 @@ axiom S_sw : ℝ
 axiom S_sw_measured : Sswitch.mem S_sw
 
 theorem corrected_qm_within : S2channel.mem 2.70 := by
-  constructor <;> norm_num
+  constructor <;> norm_num [S2channel]
 
 theorem corrected_qm_switch_within : Sswitch.mem 0.112 := by
-  constructor <;> norm_num
+  constructor <;> norm_num [Sswitch]
 
 theorem local_bound_excluded : ¬ S2channel.mem 2 := by
   rintro ⟨h, _⟩; have h' : (2.697 - 0.015 : ℝ) ≤ 2 := h; norm_num at h'
