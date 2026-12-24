@@ -43,7 +43,7 @@ theorem K_gold (a b : ℝ) (ha : barHe.mem a) (hb : barAu.mem b) :
   obtain ⟨a1, a2⟩ := ha
   obtain ⟨b1, b2⟩ := hb
   norm_num [barHe, barAu] at a1 a2 b1 b2
-  obtain ⟨r1, r2⟩ := ratio_bounds a b 0.96012 0.96014 (by linarith) (by linarith)
+  obtain ⟨r1, r2⟩ := ratio_bounds a b 0.96016 0.96018 (by linarith) (by linarith)
     (by nlinarith) (by nlinarith)
   unfold kin
   constructor <;> nlinarith
