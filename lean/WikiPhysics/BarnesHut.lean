@@ -35,7 +35,11 @@ theorem error_at_least_3x2 (x : ℝ) (h0 : 0 < x) (h1 : x < 1) :
     have : 0 < 1 - x ^ 2 := by nlinarith
     positivity
   rw [le_sub_iff_add_le, le_div_iff₀ hpos]
-  nlinarith [sq_nonneg x, sq_nonneg (x ^ 2), mul_pos h0 h0, pow_pos h0 4, pow_pos h0 6]
+  have key : 1 + x ^ 2 - (3 * x ^ 2 + 1) * (1 - x ^ 2) ^ 2 = x ^ 4 * (5 - 3 * x ^ 2) := by ring
+  have hx2 : x ^ 2 < 1 := by nlinarith
+  have : 0 ≤ x ^ 4 * (5 - 3 * x ^ 2) := by
+    apply mul_nonneg (by positivity); linarith
+  linarith
 
 theorem pairs_direct : (10 ^ 6 : ℕ) * (10 ^ 6 - 1) / 2 = 499999500000 := by norm_num
 
