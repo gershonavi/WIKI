@@ -709,7 +709,7 @@
 - [x] Atom probe
 - [x] Atomic and molecular astrophysics
 - [x] Atomic electron transition
-- [ ] Atomic form factor
+- [x] Atomic form factor
 - [ ] Atomic layer deposition
 - [ ] Atomic manipulation
 - [ ] Atomic spacing

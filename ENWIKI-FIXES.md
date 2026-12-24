@@ -1917,3 +1917,10 @@
 - Theory: "H_I = e r · E(t)" — with e > 0 this is correct only because the electron charge is −e; worth stating, since the next sentence calls it "analogous to the energy of a classical dipole" (−d·E).
 - "The subsequent radiative emission is also on the order of nanometers" — wavelength of emitted light; garbled.
 - Status: proposed, not yet edited.
+
+## 598. Atomic form factor
+- Magnetic scattering: "Although neutral, neutrons also have a nuclear spin. They are a composite fermion and hence have an associated magnetic moment" — the neutron has spin ½ (not a "nuclear spin"), and being a composite fermion does not by itself imply a magnetic moment; the moment (−1.913 μ_N) comes from its quark structure.
+- Nuclear scattering: "4-5 orders of magnitude larger than the dimension of the nucleus" — thermal neutrons (1.8 Å) vs nuclei (≈ 2–7 fm) is ≈ 4.5 orders; fine, but "cold neutrons (up to tens of Angstroms)" makes it 5–6.
+- X-ray form factors: "there is very little contrast between elements adjacent to each other in the periodic table" — true, but it would help to state the classic example (K⁺ and Cl⁻, isoelectronic, give nearly vanishing odd reflections in KCl).
+- Lead: the definition f(Q) = ∫ρ e^{iQ·r} d³r is given without saying that it is the first Born approximation; for neutrons the article later says "neutrons do not have a form factor", which applies only to nuclear scattering.
+- Status: proposed, not yet edited.

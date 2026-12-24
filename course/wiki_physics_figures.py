@@ -34215,6 +34215,28 @@ def xb17_atomic_electron_transition():
     fig_.tight_layout()
     save('XB17-1-atomic-electron-transition')
 
+
+@fig('XB18-1-atomic-form-factor')
+def xb18_atomic_form_factor():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(13, 4.4))
+    a0 = 0.529177
+    s = np.linspace(0, 1.5, 400); Q = 4 * np.pi * s
+    a1.plot(s, 1 / (1 + (Q * a0 / 2) ** 2) ** 2, color=BLUE, lw=2, label='H 1s, exact: 1/(1+(Q a0/2)^2)^2')
+    Z = 27 / 16
+    a1.plot(s, 2 / (1 + (Q * a0 / (2 * Z)) ** 2) ** 2, color=RED, lw=2, label='He, screened orbitals Z_eff = 27/16')
+    a1.plot(s, 2 - Q ** 2 * 2.387 * a0 ** 2 / 6, color=RED, ls=':', lw=1.2, label='He small-Q: 2 - Q^2 <r^2> / 6')
+    a1.axhline(0.5, color=GREEN, ls='--', lw=1.5, label='neutron nuclear scattering: flat (arbitrary scale)')
+    a1.set_ylim(0, 2.2); a1.set_xlabel('sin(theta) / lambda (1/Angstrom)'); a1.set_ylabel('form factor (electrons)')
+    a1.set_title('X-ray form factors fall off; neutron b does not', fontsize=10); a1.legend(fontsize=8)
+    r = np.linspace(-3, 3, 400); q = np.linspace(0, 12, 400)
+    for sig, col in [(0.3, BLUE), (0.8, ORANGE)]:
+        a2.plot(r, np.exp(-r ** 2 / (2 * sig ** 2)) / np.sqrt(2 * np.pi * sig ** 2) / 3, color=col, lw=1.5, ls='--')
+        a2.plot(q / 4, np.exp(-q ** 2 * sig ** 2 / 2), color=col, lw=2, label='width %.1f A: density (dashed), f (solid)' % sig)
+    a2.set_xlabel('r (Angstrom), dashed  |  Q / 4 (1/Angstrom), solid'); a2.set_ylabel('normalised')
+    a2.set_title('narrow in real space = wide in Q', fontsize=10); a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB18-1-atomic-form-factor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
