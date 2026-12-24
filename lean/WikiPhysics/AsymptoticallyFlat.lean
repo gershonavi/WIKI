@@ -33,8 +33,8 @@ theorem isotropic_expansion (x : ℝ) :
     (1 + x) ^ 4 = 1 + 4 * x + (6 * x ^ 2 + 4 * x ^ 3 + x ^ 4) := by ring
 
 /-- With x = M/(2r): 4x = 2M/r, the O(1/r) tail; the rest is O(1/r²). -/
-theorem tail_coefficient (M r : ℝ) (hr : r ≠ 0) : 4 * (M / (2 * r)) = 2 * M / r := by
-  field_simp; ring
+theorem tail_coefficient (M r : ℝ) : 4 * (M / (2 * r)) = 2 * M / r := by
+  ring
 
 theorem sun_at_earth :
     (1.97e-8 : ℝ) < 2 * 1.32712440018e20 / (299792458 ^ 2 * 1.495978707e11) ∧
