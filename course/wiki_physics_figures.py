@@ -32986,6 +32986,28 @@ def xa75_antibubble():
     a2.legend(fontsize=8)
     save('XA75-1-antibubble')
 
+@fig('XA76-1-antimatter-cpt')
+def xa76_antimatter_cpt():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2))
+    a1.errorbar([79.4], [1], xerr=[5.4], fmt='o', color=RED, capsize=5)
+    a1.errorbar([80.3], [0], xerr=[0.6], fmt='s', color=BLUE, capsize=5)
+    a1.text(79.4, 1.15, 'antihydrogen (ALPHA 2018)', ha='center', fontsize=8, color=RED)
+    a1.text(80.3, 0.15, 'hydrogen, same trap conditions', ha='center', fontsize=8, color=BLUE)
+    a1.axvline(80.3 + 24.66, color=INK, ls=':', lw=1)
+    a1.text(80.3 + 24.66 - 1, 0.5, 'shift of 1e-11\n(excluded)', fontsize=8, ha='right')
+    a1.set_yticks([]); a1.set_ylim(-0.5, 1.5); a1.set_xlim(60, 110)
+    a1.set_xlabel('1S-2S frequency - 2 466 061 103 000 kHz  (kHz)')
+    a1.set_title('antihydrogen spectroscopy')
+    names = ['p-bar magnetic moment\n(BASE 2017)', 'p-bar/p q/m\n(TRAP/ATRAP 1999)', 'p-bar/p q/m\n(BASE 2022)',
+             'e+/e- g factors\n(Dehmelt 1987)', 'H-bar 1S-2S\n(ALPHA 2018)']
+    prec = [1.5e-9, 9e-11, 1.6e-11, 2e-12, 2.2e-12]
+    a2.barh(range(len(names)), prec, color=[ORANGE, GREEN, GREEN, BLUE, RED])
+    a2.set_xscale('log')
+    a2.set_yticks(range(len(names))); a2.set_yticklabels(names, fontsize=8)
+    a2.set_xlabel('relative precision of the matter-antimatter comparison')
+    a2.set_title('CPT tests with antimatter (approximate)')
+    save('XA76-1-antimatter-cpt')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

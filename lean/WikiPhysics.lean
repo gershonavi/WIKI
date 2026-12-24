@@ -594,3 +594,4 @@ import WikiPhysics.AntiDeSitterSpace
 import WikiPhysics.AntiGravity
 import WikiPhysics.AntisymmetricOperator
 import WikiPhysics.Antibubble
+import WikiPhysics.AntimatterLorentzTests
