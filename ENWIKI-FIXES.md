@@ -1909,3 +1909,11 @@
 - "The wavelength of the photon emitted when the CO molecule falls from its lowest excited state to its zero energy, or ground, state is 2.6mm, or 115 gigahertz" — correct (115.271 GHz, 2.601 mm), but the ground state is J = 0, not "zero energy" in an absolute sense (there is zero-point vibrational energy); "rotational ground state" is clearer.
 - The lead image caption says the image "spans about two light years and was taken by the orbiting Hubble Space Telescope in 1999" — fine; but the article body has no section on atomic astrophysics beyond the first paragraph (e.g. the 21-cm line, Balmer lines, Saha/Boltzmann).
 - Status: proposed, not yet edited.
+
+## 597. Atomic electron transition
+- Lead image caption: "The n = 0 orbit, commonly referred to as the ground state" — the Bohr ground state is n = 1; there is no n = 0 orbit.
+- Electromagnetic radiation interactions: "The energy gaps between quantized energy levels of atoms are on the same scale as ultraviolet (UV) and X-ray radiation; therefore ... the gaps between energy levels are on the order of hundreds of nanometers or smaller" — an energy gap is not measured in nanometres; and valence transitions are typically visible/near-UV (eV), core transitions X-ray (keV).
+- Same section: the Franck–Condon principle is presented as governing atomic transitions ("electronic transitions occur in a linear fashion") and as bounding the duration of a quantum jump to attoseconds — Franck–Condon concerns nuclear (vibrational) wavefunction overlap in molecules; it says nothing about atoms' jump duration. Needs rewriting or removal.
+- Theory: "H_I = e r · E(t)" — with e > 0 this is correct only because the electron charge is −e; worth stating, since the next sentence calls it "analogous to the energy of a classical dipole" (−d·E).
+- "The subsequent radiative emission is also on the order of nanometers" — wavelength of emitted light; garbled.
+- Status: proposed, not yet edited.

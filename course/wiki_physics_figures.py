@@ -34184,6 +34184,37 @@ def xb16_molecular_astrophysics():
     fig_.tight_layout()
     save('XB16-1-molecular-astrophysics')
 
+
+@fig('XB17-1-atomic-electron-transition')
+def xb17_atomic_electron_transition():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    for n in range(1, 8):
+        E = -13.6057 / n ** 2; a1.hlines(E, 0, 1, color=INK, lw=1.2); a1.text(1.02, E, 'n = %d' % n, fontsize=7, va='center')
+    for k, (lo, col, nm) in enumerate([(1, BLUE, 'Lyman (UV)'), (2, RED, 'Balmer (visible)'), (3, GREEN, 'Paschen (IR)')]):
+        for j, up in enumerate(range(lo + 1, lo + 5)):
+            x = 0.08 + 0.3 * k + 0.06 * j
+            a1.annotate('', xy=(x, -13.6057 / lo ** 2), xytext=(x, -13.6057 / up ** 2), arrowprops=dict(arrowstyle='->', color=col, lw=1))
+        a1.text(0.08 + 0.3 * k, -13.6057 / lo ** 2 - 0.7, nm, fontsize=7, color=col)
+    a1.set_xlim(0, 1.2); a1.set_ylim(-14.8, 0.5); a1.set_xticks([]); a1.set_ylabel('energy (eV)')
+    a1.set_title('hydrogen levels and series', fontsize=10)
+    t = np.linspace(0, 4, 500)
+    for d, col in [(0, BLUE), (1, RED), (2, GREEN)]:
+        W = np.sqrt(1 + d ** 2)
+        a2.plot(t, np.sin(np.pi * W * t) ** 2 / W ** 2, color=col, lw=2, label='detuning = %d x Rabi frequency' % d)
+    a2.set_xlabel('time (units of 2 pi / Omega)'); a2.set_ylabel('upper-state probability')
+    a2.set_title('Rabi oscillations of a driven two-level atom', fontsize=10); a2.legend(fontsize=8)
+    rng = np.random.default_rng(7); dt = 1e-3; N = 20000; state = 0; s = np.empty(N)
+    for i in range(N):
+        if state == 0 and rng.random() < 0.6 * dt: state = 1
+        elif state == 1 and rng.random() < 1.5 * dt: state = 0
+        s[i] = state
+    counts = rng.poisson(np.where(s == 0, 40, 1.5))
+    a3.plot(np.arange(N) * dt, counts, color=BLUE, lw=0.4)
+    a3.set_xlabel('time (s)'); a3.set_ylabel('fluorescence counts per ms')
+    a3.set_title('simulated quantum jumps (electron shelving)', fontsize=10)
+    fig_.tight_layout()
+    save('XB17-1-atomic-electron-transition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

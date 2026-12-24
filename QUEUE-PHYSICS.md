@@ -708,7 +708,7 @@
 - [x] Atom optics
 - [x] Atom probe
 - [x] Atomic and molecular astrophysics
-- [ ] Atomic electron transition
+- [x] Atomic electron transition
 - [ ] Atomic form factor
 - [ ] Atomic layer deposition
 - [ ] Atomic manipulation
