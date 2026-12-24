@@ -743,7 +743,7 @@
 - [x] Barnes–Hut simulation
 - [x] Baroclinic instability
 - [x] Barotropic fluid
-- [ ] Barycenter
+- [x] Barycenter
 - [ ] Baryon acoustic oscillations
 - [ ] Base unit of measurement
 - [ ] BCS theory

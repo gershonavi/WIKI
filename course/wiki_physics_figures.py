@@ -35460,6 +35460,46 @@ def xb51_barotropic_fluid():
     fig_.tight_layout()
     save('XB51-1-barotropic-fluid')
 
+@fig('XB52-1-barycenter')
+def xb52_barycenter():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.6))
+    th = np.linspace(0, 2 * np.pi, 300)
+    for k, (q, col, lab) in enumerate([(1.0, BLUE, 'm2/m1 = 1'), (0.12, GREEN, 'm2/m1 = 0.12 (Pluto-Charon)'), (0.0123, RED, 'm2/m1 = 0.0123 (Earth-Moon)')]):
+        r1 = q / (1 + q); r2 = 1 / (1 + q)
+        y0 = -2.6 * k
+        a1.plot(r1 * np.cos(th), y0 + r1 * np.sin(th), color=col, lw=1.5)
+        a1.plot(r2 * np.cos(th), y0 + r2 * np.sin(th), color=col, lw=1, ls='--')
+        a1.plot([0], [y0], 'k+', ms=8)
+        a1.plot([r1], [y0], 'o', color=col, ms=10); a1.plot([-r2], [y0], 'o', color=col, ms=4)
+        a1.text(1.15, y0, lab, fontsize=8, va='center')
+    a1.set_xlim(-1.3, 3.2); a1.set_aspect('equal'); a1.set_xticks([]); a1.set_yticks([])
+    a1.set_title('Both bodies orbit the barycenter (+)', fontsize=10)
+    t = np.linspace(1980, 2040, 4000)
+    pl = [(9.5459e-4, 5.2026, 11.862, 34.40), (2.8580e-4, 9.5549, 29.457, 49.94),
+          (4.3662e-5, 19.218, 84.011, 313.23), (5.1514e-5, 30.11, 164.79, 304.88)]
+    X = np.zeros_like(t); Y = np.zeros_like(t)
+    for mq, aa, P, L0 in pl:
+        ang = np.radians(L0) + 2 * np.pi * (t - 2000) / P
+        X -= mq * aa * 215.03 * np.cos(ang); Y -= mq * aa * 215.03 * np.sin(ang)
+    sc = a2.scatter(X, Y, c=t, s=2, cmap='viridis')
+    a2.add_patch(plt.Circle((0, 0), 1, fill=False, color=ORANGE, lw=2))
+    a2.plot([0], [0], 'k+', ms=10)
+    a2.set_aspect('equal'); a2.set_xlabel('x (solar radii)'); a2.set_ylabel('y (solar radii)')
+    a2.set_title("Sun's centre around the Solar System barycenter, 1980-2040", fontsize=10)
+    fig_.colorbar(sc, ax=a2, fraction=0.04, label='year')
+    names = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
+    mq = [1.66e-7, 2.448e-6, 3.003e-6, 3.227e-7, 9.5459e-4, 2.8580e-4, 4.3662e-5, 5.1514e-5]
+    aAU = [0.387, 0.723, 1.0, 1.524, 5.2026, 9.5549, 19.218, 30.11]
+    ratio = [m * a * 215.03 / (1 + m) for m, a in zip(mq, aAU)]
+    a3.bar(names, ratio, color=[GREEN] * 4 + [RED, BLUE, BLUE, BLUE])
+    a3.set_yscale('log'); a3.axhline(1, color='k', ls='--', lw=1); a3.text(-0.4, 1.3, 'solar surface', fontsize=8)
+    for i, v in enumerate(ratio):
+        a3.text(i, v * 1.3, '%.2g' % v, ha='center', fontsize=7)
+    a3.set_ylabel('r1 / R_sun'); a3.set_title('Sun-planet barycenter distance in solar radii', fontsize=10)
+    a3.tick_params(axis='x', labelsize=8, rotation=30)
+    fig_.tight_layout()
+    save('XB52-1-barycenter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

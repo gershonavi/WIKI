@@ -2136,3 +2136,9 @@
 - Examples of barotropic flow: "an isothermal ideal gas or an isentropic ideal gas" — correct, but the most famous consequence is missing: sound speed c² = dp/dρ, where Newton's isothermal choice gives 280 m/s at 0 °C and Laplace's isentropic choice 331 m/s (measured ≈ 331.3 m/s).
 - The page has an inline-citations-needed tag; Kelvin's circulation theorem (which requires a barotropic fluid) is the main dynamical reason for the concept and is not mentioned.
 - Status: proposed, not yet edited.
+
+## 632. Barycenter
+- Lead: the Earth–Moon barycenter "is located on average 4,671 km from Earth's center, which is 74% of Earth's radius of 6,378 km" — the table uses the mean radius 6,371 km and gives 0.733; with 6,378 km (equatorial) the ratio is 0.732. "74%" matches neither; it should be "73% of Earth's mean radius (6,371 km)".
+- "Example with the Sun": R☉·M☉ ≈ 2.3 × 10¹¹ M⊕·km "≈ 1530 M⊕·AU" — 2.32 × 10¹¹ / 1.496 × 10⁸ ≈ 1550 M⊕·AU.
+- "If the four giant planets were on a straight line ... the combined center of mass would lie at about 1.17 solar radii ... above the Sun's surface" — ambiguous: the sum of the four contributions is ≈ 2.17 R☉ from the Sun's centre, i.e. 1.17 R☉ above the surface; stating both avoids misreading.
+- Status: proposed, not yet edited.
