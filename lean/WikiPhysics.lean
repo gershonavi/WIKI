@@ -647,3 +647,4 @@ import WikiPhysics.AudioFrequency
 import WikiPhysics.AudioSystemMeasurements
 import WikiPhysics.AuditoryMasking
 import WikiPhysics.AufbauPrinciple
+import WikiPhysics.AuroralChorus
