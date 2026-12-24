@@ -1786,7 +1786,7 @@
 - "при E > ΔE становится возможным переход" compares a field with an energy; should say when the electron (kinetic) energy exceeds ΔE.
 - ΔE = 0.36 eV for the upper valley is high for the GaAs Γ–L separation (≈0.29–0.31 eV); 0.36 eV is closer to older values.
 - Domain velocity is given as "~10^6 м/с" in one place and 10^7 cm/s (= 10^5 m/s) in the worked example; the latter is correct.
-- "медицинскик" type typos are not here, but "имеющий большее расстояние до потолка валентной зоны" is a roundabout way of saying the satellite minimum lies higher in energy.
+- "имеющий большее расстояние до потолка валентной зоны" is a roundabout way of saying the satellite minimum lies higher in energy.
 - Missing: Kroemer criterion n0 L > ~1e12 cm^-2 and the dielectric-relaxation argument for domain growth.
 - (he.wikipedia, "דיודת גאן"): states that the effective mass in the "third band" is lower, so electrons there move faster — the reverse is true (the satellite valley is heavier and slower; that is what produces negative differential mobility).
 - Status: proposed, not yet edited.
