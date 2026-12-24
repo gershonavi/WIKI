@@ -41,7 +41,7 @@ theorem two_photon (b : ℝ) (hb : barEb.mem b) :
   unfold EX; constructor <;> linarith
 
 theorem fit_bulk_within_error_bar : barEb.mem 0.033 := by
-  norm_num [barEb, pm]
+  constructor <;> norm_num [barEb, pm]
 
 noncomputable def fit (a : ℝ) : ℝ := 78 / a ^ 2 + 52 / a + 33
 
