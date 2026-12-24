@@ -748,7 +748,7 @@
 - [x] Base unit of measurement
 - [x] BCS theory
 - [x] Bekenstein bound
-- [ ] Belavkin equation
+- [x] Belavkin equation
 - [ ] Bell's spaceship paradox
 - [ ] Beltrami identity
 - [ ] Beta plane

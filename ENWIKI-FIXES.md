@@ -2167,3 +2167,9 @@
 - Proof in QFT: the rearranged inequality is the positivity of the relative entropy S(ρ_V‖ρ⁰_V); the article should name it as such in the formula and note that the 2π comes from the Bisognano–Wichmann form of the modular Hamiltonian for a half-space (and a sphere in a CFT).
 - The last paragraph ("Hawking radiation can be explained by dumping localized negative energy into a black hole"; Casimir effect "possible for states with lower localized entropy") is uncited interpretation.
 - Status: proposed, not yet edited.
+
+## 637. Belavkin equation
+- Overview: "L is a self-adjoint operator (or a column vector of operators)" — the equation and the counting-observation section use non-self-adjoint L (e.g. L = √ν(C − I) with a collapse operator C, and the Lindblad limit with L ≠ L*); L is in general an arbitrary (coupling) operator, self-adjoint only for a quadrature/position measurement.
+- Example (free particle): with L = x̂ the measurement strength is set to one and the stated "finite dispersion" result is not quantified; with L = √k x̂ the Gaussian steady state has V_x = √(ħ/4mk) and V_xV_p − C² = ħ²/4 (pure, minimum-uncertainty), which is the concrete resolution of the Zeno-freezing worry.
+- "the random wavefunction ... normalized only in the mean-squared sense ∫‖ψ‖²μ(dω) = ‖ψ₀‖ = 1" — should be ‖ψ₀‖² on the right-hand side (or both sides equal 1).
+- Status: proposed, not yet edited.

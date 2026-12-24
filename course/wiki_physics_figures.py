@@ -35645,6 +35645,41 @@ def xb56_bekenstein():
     fig_.tight_layout()
     save('XB56-1-bekenstein')
 
+@fig('XB57-1-belavkin')
+def xb57_belavkin():
+    rng = np.random.default_rng(11)
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    k = 1.0; dt = 1e-3; T = 4.0; nst = int(T / dt); tt = np.arange(nst) * dt
+    z0 = 0.3; ntraj = 300
+    Z = np.empty((ntraj, nst)); X = np.empty((ntraj, nst))
+    z = np.full(ntraj, z0); x = np.full(ntraj, np.sqrt(1 - z0 ** 2))
+    for i in range(nst):
+        Z[:, i] = z; X[:, i] = x
+        dW = rng.normal(0, np.sqrt(dt), ntraj)
+        z, x = z + 2 * np.sqrt(k) * (1 - z ** 2) * dW, x - 2 * k * x * dt - 2 * np.sqrt(k) * z * x * dW
+        z = np.clip(z, -1, 1)
+    for j in range(12):
+        a1.plot(tt, Z[j], lw=0.8, alpha=0.8)
+    a1.axhline(z0, color='k', ls=':', lw=1)
+    a1.set_xlabel('time (units of 1/k)'); a1.set_ylabel('posterior <sigma_z>')
+    a1.set_title('Diffusive measurement: each trajectory collapses', fontsize=10)
+    a2.plot(tt, np.abs(X.mean(0)) / 2, color=BLUE, lw=2, label='|rho_01| averaged over 300 trajectories')
+    a2.plot(tt, np.sqrt(1 - z0 ** 2) / 2 * np.exp(-2 * k * tt), color=RED, ls='--', lw=1.5, label='Lindblad: exp(-2kt)')
+    pur = (1 + Z[:20] ** 2 + X[:20] ** 2) / 2
+    a2.plot(tt, pur.mean(0) - 0.5, color=GREEN, lw=1.5, label='purity - 1/2 of single trajectories')
+    a2.set_xlabel('time (units of 1/k)'); a2.set_title('Average = Lindblad decoherence; trajectories stay pure', fontsize=10)
+    a2.legend(fontsize=8)
+    frac = (Z[:, -1] > 0).mean()
+    a2.text(1.5, 0.35, 'fraction ending at +1: %.2f (Born: %.2f)' % (frac, (1 + z0) / 2), fontsize=8)
+    n = np.arange(1, 65)
+    P = (1 - np.cos(np.pi / n) ** n) / 2
+    a3.semilogy(n, P, 'o', color=BLUE, ms=4, label='(1 - cos^n(pi/n)) / 2')
+    a3.semilogy(n, np.pi ** 2 / (4 * n), color=GRAY if False else 'gray', ls='--', label='pi^2 / (4n)')
+    a3.set_xlabel('number of measurements n during a pi pulse'); a3.set_ylabel('transition probability')
+    a3.set_title('Quantum Zeno effect', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB57-1-belavkin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
