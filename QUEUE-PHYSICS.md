@@ -749,7 +749,7 @@
 - [x] BCS theory
 - [x] Bekenstein bound
 - [x] Belavkin equation
-- [ ] Bell's spaceship paradox
+- [x] Bell's spaceship paradox
 - [ ] Beltrami identity
 - [ ] Beta plane
 - [ ] Bethe–Salpeter equation

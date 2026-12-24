@@ -2173,3 +2173,9 @@
 - Example (free particle): with L = x̂ the measurement strength is set to one and the stated "finite dispersion" result is not quantified; with L = √k x̂ the Gaussian steady state has V_x = √(ħ/4mk) and V_xV_p − C² = ħ²/4 (pure, minimum-uncertainty), which is the concrete resolution of the Zeno-freezing worry.
 - "the random wavefunction ... normalized only in the mean-squared sense ∫‖ψ‖²μ(dω) = ‖ψ₀‖ = 1" — should be ‖ψ₀‖² on the right-hand side (or both sides equal 1).
 - Status: proposed, not yet edited.
+
+## 638. Bell's spaceship paradox
+- Immediate acceleration: "Δt′ = t′_B − t′_A = γ(t_B − v x_B/c²) − γ(t_A − v x_A/c²) = γvL/c²" — with t_A = t_B and x_B = x_A + L the right-hand side is −γvL/c²; the text then (correctly) says B accelerates before A, so the sign of the displayed result is wrong (or Δt′ should be defined as t′_A − t′_B).
+- The same paragraph says "B's timeline contains acceleration and also being at rest in S′ for Δt′"; the cleaner statement is that A keeps moving at −v for |Δt′| after B has stopped, which gives the extra separation v|Δt′| used in L′ = L/γ + γv²L/c² = γL.
+- Constant proper acceleration: the article mentions that the distance in the momentary frame "becomes more complicated" but gives no value; e.g. when A reaches v = 0.848c (γ = 1.89) the proper distance along A's line of simultaneity is ≈ 2.77L, larger than γL, because that line meets B's worldline at a later S-time.
+- Status: proposed, not yet edited.

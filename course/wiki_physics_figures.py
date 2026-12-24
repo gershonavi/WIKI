@@ -35680,6 +35680,48 @@ def xb57_belavkin():
     fig_.tight_layout()
     save('XB57-1-belavkin')
 
+@fig('XB58-1-bell-spaceship')
+def xb58_bell_spaceship():
+    from scipy.optimize import brentq
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.8))
+    L = 1.0
+    t = np.linspace(0, 6.5, 300)
+    xA = np.sqrt(1 + t ** 2) - 1; xB = xA + L
+    a1.plot(xA, t, color=BLUE, lw=2, label='ship A (proper acceleration 1)')
+    a1.plot(xB, t, color=RED, lw=2, label='ship B (same proper acceleration)')
+    for tt in (0.8, 1.6):
+        a1.plot([np.sqrt(1 + tt ** 2) - 1, np.sqrt(1 + tt ** 2) - 1 + L], [tt, tt], color='gray', lw=1, ls=':')
+    tA = 1.6; xa = np.sqrt(1 + tA ** 2) - 1; v = tA / np.sqrt(1 + tA ** 2)
+    f = lambda tb: (np.sqrt(1 + tb ** 2) - 1 + L - xa) * v - (tb - tA)
+    tb = brentq(f, tA - 3, tA + 200); xb = np.sqrt(1 + tb ** 2) - 1 + L
+    a1.plot([xa, xb], [tA, tb], color=GREEN, lw=2, label="A's line of simultaneity at t = 1.6")
+    a1.set_xlabel('x (c^2 / alpha)'); a1.set_ylabel('c t (c / alpha)'); a1.set_aspect('equal')
+    a1.set_title('Minkowski diagram in the launch frame S', fontsize=10); a1.legend(fontsize=7, loc='upper left')
+    tAs = np.linspace(0, 3, 120); dist = []; gam = []
+    for tA in tAs:
+        xa = np.sqrt(1 + tA ** 2) - 1; v = tA / np.sqrt(1 + tA ** 2)
+        f = lambda tb: (np.sqrt(1 + tb ** 2) - 1 + L - xa) * v - (tb - tA)
+        tb = brentq(f, tA - 5, tA + 500); xb = np.sqrt(1 + tb ** 2) - 1 + L
+        dist.append(np.sqrt((xb - xa) ** 2 - (tb - tA) ** 2)); gam.append(np.sqrt(1 + tA ** 2))
+    vel = tAs / np.sqrt(1 + tAs ** 2)
+    a2.plot(vel, dist, color=BLUE, lw=2, label="Bell ships: proper distance in A's frame")
+    a2.plot(vel, gam, color=ORANGE, ls='--', lw=1.5, label='gamma L (after the ships stop accelerating)')
+    a2.axhline(1, color=GREEN, lw=1.5, label='Born-rigid pair / unstretched thread')
+    a2.set_xlabel('velocity of A, v / c'); a2.set_ylabel('proper distance / L')
+    a2.set_title('The thread would have to stretch', fontsize=10); a2.legend(fontsize=8)
+    for x0, col in [(1.0, BLUE), (2.0, RED)]:
+        a3.plot(x0 * np.cosh(np.linspace(-1.5, 1.5, 200)), x0 * np.sinh(np.linspace(-1.5, 1.5, 200)), color=col, lw=2,
+                label='Born rigid: alpha = c^2/%.0f' % x0)
+    for x0 in (1.0, 2.0):
+        tt = np.linspace(0, 2.2, 200)
+        a3.plot(x0 + np.sqrt(1 + tt ** 2) - 1, tt, color='gray', lw=1, ls='--')
+    a3.plot([0, 3], [0, 3], color='k', lw=0.8, ls=':'); a3.text(2.2, 2.4, 'common Rindler horizon', fontsize=8, rotation=40)
+    a3.set_xlim(0, 4); a3.set_ylim(0, 2.6); a3.set_aspect('equal')
+    a3.set_xlabel('x'); a3.set_ylabel('c t'); a3.legend(fontsize=8, loc='upper left')
+    a3.set_title('Born rigid (solid) vs equal acceleration (dashed)', fontsize=10)
+    fig_.tight_layout()
+    save('XB58-1-bell-spaceship')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
