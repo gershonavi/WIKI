@@ -33063,6 +33063,37 @@ def xa78_anyon():
     a2.set_title('measured anyonic braiding phase')
     save('XA78-1-anyon')
 
+@fig('XA79-1-apparent-horizon')
+def xa79_apparent_horizon():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.3))
+    v = np.linspace(0, 10, 400)
+    m = np.where(v < 2, 0.0, np.where(v < 6, 0.25 * (v - 2), 1.0))
+    a1.plot(2 * m, v, color=RED, lw=2, label='apparent horizon r = 2m(v)')
+    r_eh = np.zeros_like(v)
+    r = 2.0
+    for i in range(len(v) - 1, 0, -1):
+        dv = v[i] - v[i - 1]
+        dr = 0.5 * (1 - 2 * m[i] / r) * dv if r > 1e-6 else 0
+        r_eh[i] = r
+        r = r - dr
+        if r < 0: r = 0
+    r_eh[0] = r
+    r_eh = np.where(r_eh > 0, r_eh, np.nan)
+    a1.plot(r_eh, v, color=BLUE, lw=2, label='event horizon (traced back)')
+    a1.set_xlabel('areal radius r (units of final M)'); a1.set_ylabel('advanced time v')
+    a1.set_title('Vaidya accretion: the event horizon forms first,\nthe apparent horizon lies inside', fontsize=10)
+    a1.legend(fontsize=8, loc='lower right'); a1.set_xlim(0, 2.6)
+    a2.errorbar([51.8], [1], xerr=[2.3], fmt='o', color=GREEN, capsize=5)
+    a2.text(51.8, 1.12, 'EHT 2022: Sgr A* ring 51.8 +/- 2.3 uas', ha='center', fontsize=8, color=GREEN)
+    a2.axvline(52.08, color=BLUE, lw=1.5)
+    a2.text(52.3, 0.6, 'GR shadow\n2 sqrt(27) GM/(c^2 D)\n= 52.1 uas', color=BLUE, fontsize=8)
+    a2.axvline(20.05, color=RED, lw=1.5, ls='--')
+    a2.text(20.4, 0.6, 'no lensing:\n2 R_s / D = 20 uas', color=RED, fontsize=8)
+    a2.set_xlim(10, 65); a2.set_ylim(0.3, 1.4); a2.set_yticks([])
+    a2.set_xlabel('angular diameter (micro-arcseconds)')
+    a2.set_title('horizon-scale test at the Galactic centre')
+    save('XA79-1-apparent-horizon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
