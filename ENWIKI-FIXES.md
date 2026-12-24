@@ -2225,3 +2225,10 @@
 - History: "In 2012, … the BKL instability is unstable to the growth of anisotropic stress" is garbled (an instability cannot be unstable); the intended statement is that the bounce solution is unstable to the growth of anisotropic stress (BKL instability), which the theory resolves.
 - "Martin Bojowald, an assistant professor" — this was his position in 2007; phrase as "then an assistant professor".
 - Status: proposed, not yet edited.
+
+## 646. Bilayer graphene
+- Porous nanoflakes: "electrical conductivity of 107 S cm/1 was retained" — the unit is garbled; it should be 107 S/cm (S cm⁻¹), as in the preceding sentence "438 S/cm".
+- The same section gives the specific surface area twice (1628 m²/g in two consecutive paragraphs), once with the malformed unit "1628 m2 g-1".
+- Characterization: "information on … morphology" links to [[Morphology (linguistics)]]; it should link to a materials/structure sense (e.g. [[Morphology (materials science)]] or no link).
+- The article states that the gap can be tuned but never gives the formula Δ = uγ₁/√(γ₁² + u²) (McCann 2006) or the effective mass m* = γ₁/(2v²) ≈ 0.033 mₑ, both standard and central to the "Tunable bandgap" and FET sections.
+- Status: proposed, not yet edited.

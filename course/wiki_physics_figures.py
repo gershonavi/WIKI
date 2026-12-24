@@ -35975,6 +35975,47 @@ def xb65_big_bounce():
     fig_.tight_layout()
     save('XB65-1-big-bounce')
 
+@fig('XB66-1-bilayer-graphene')
+def xb66_bilayer_graphene():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    g1 = 0.38; hv = 0.6582   # eV and eV nm
+    k = np.linspace(-0.8, 0.8, 600); p = hv * k
+    def bands(u):
+        s = np.sqrt(g1**4 / 4 + p**2 * (g1**2 + u**2))
+        lo = np.sqrt(g1**2 / 2 + u**2 / 4 + p**2 - s); hi = np.sqrt(g1**2 / 2 + u**2 / 4 + p**2 + s)
+        return lo, hi
+    lo, hi = bands(0.0)
+    for sgn in (1, -1):
+        a1.plot(k, sgn * lo, color=BLUE, lw=2, label='bilayer, u = 0' if sgn == 1 else None)
+        a1.plot(k, sgn * hi, color=BLUE, lw=1, ls=':')
+    lo, hi = bands(0.2)
+    for sgn in (1, -1):
+        a1.plot(k, sgn * lo, color=RED, lw=1.8, label='bilayer, u = 0.2 eV' if sgn == 1 else None)
+    a1.plot(k, np.abs(p), color='gray', lw=1, ls='--', label='monolayer, |E| = hbar v k')
+    a1.plot(k, -np.abs(p), color='gray', lw=1, ls='--')
+    a1.set_ylim(-0.6, 0.6); a1.set_xlabel('wave number from the K point (1/nm)'); a1.set_ylabel('energy (eV)')
+    a1.set_title('Bands near K: gamma_1 = 0.38 eV', fontsize=10); a1.legend(fontsize=8, loc='lower right')
+    u = np.linspace(0, 1.0, 400)
+    D = u * g1 / np.sqrt(g1**2 + u**2)
+    a2.plot(u, D * 1000, color=BLUE, lw=2, label='gap u gamma_1 / sqrt(gamma_1^2 + u^2)')
+    a2.plot(u, u * 1000, color='gray', ls=':', lw=1.2, label='gap at the K point, u')
+    a2.axhline(g1 * 1000, color=RED, ls='--', lw=1, label='upper limit gamma_1')
+    a2.axhline(250, color=GREEN, ls='-.', lw=1.2, label='largest measured gap, about 250 meV')
+    a2.set_ylim(0, 450); a2.set_xlabel('interlayer asymmetry u (eV)'); a2.set_ylabel('band gap (meV)')
+    a2.set_title('Tunable gap of biased bilayer graphene', fontsize=10); a2.legend(fontsize=8, loc='lower right')
+    th = np.linspace(0.5, 5, 400); a = 0.246
+    L = a / (2 * np.sin(np.radians(th) / 2))
+    ns = 4 / (np.sqrt(3) / 2 * L**2) * 1e14 / 1e12
+    a3.plot(th, L, color=BLUE, lw=2, label='moire period L (nm)')
+    a3.axvline(1.1, color=RED, ls='--', lw=1); a3.text(1.2, 20, 'magic angle\n1.1 deg\nL = 12.8 nm', color=RED, fontsize=8)
+    a3.set_xlabel('twist angle (deg)'); a3.set_ylabel('moire period (nm)', color=BLUE); a3.set_ylim(0, 30)
+    a3b = a3.twinx(); a3b.plot(th, ns, color=ORANGE, lw=1.5, ls='--', label='density for 4 electrons per cell')
+    a3b.set_ylabel('density, 1e12 per cm^2', color=ORANGE); a3b.set_ylim(0, 60)
+    a3.set_title('Twisted bilayer: moire superlattice', fontsize=10)
+    a3.legend(fontsize=8, loc='upper right'); a3b.legend(fontsize=8, loc='center right')
+    fig_.tight_layout()
+    save('XB66-1-bilayer-graphene')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

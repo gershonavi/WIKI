@@ -757,7 +757,7 @@
 - [x] Bickley jet
 - [x] Biexciton
 - [x] Big Bounce
-- [ ] Bilayer graphene
+- [x] Bilayer graphene
 - [ ] Binary pulsar
 - [ ] Binaural recording
 - [ ] Bingham plastic
