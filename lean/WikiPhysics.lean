@@ -666,3 +666,4 @@ import WikiPhysics.BalmerSeries
 import WikiPhysics.BandDiagram
 import WikiPhysics.BandOffset
 import WikiPhysics.BargmannWigner
+import WikiPhysics.BarnesHut
