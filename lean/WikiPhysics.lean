@@ -626,3 +626,4 @@ import WikiPhysics.TemperatureDrift
 import WikiPhysics.PiezoresistiveEffect
 import WikiPhysics.FountainEffect
 import WikiPhysics.AtmosphericElectricity
+import WikiPhysics.AtmosphericMethane

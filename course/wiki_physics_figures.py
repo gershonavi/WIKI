@@ -33895,6 +33895,27 @@ def xb08_atmospheric_electricity():
     fig_.tight_layout()
     save('XB08-1-atmospheric-electricity')
 
+
+@fig('XB09-1-atmospheric-methane')
+def xb09_atmospheric_methane():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    yr = np.array([1750, 2011, 2017, 2019, 2022, 2025])
+    c = np.array([722, 1803.1, 1850, 1866, 1911.8, 1936])
+    err = np.array([25, 0.6, 0, 0, 0.6, 0])
+    a1.errorbar(yr, c, yerr=err, fmt='o-', color=BLUE, capsize=3, lw=1.5)
+    a1.axhline(722, color=INK, ls=':', lw=1); a1.text(1760, 760, 'pre-industrial 722 ppb', fontsize=8)
+    a1.set_xlabel('year'); a1.set_ylabel('global mean CH4 (ppb)')
+    a1.set_title('values quoted in the article (not a continuous record)', fontsize=10)
+    t = np.linspace(0, 50, 300)
+    for tau, col in [(9.6, GREEN), (12.0, RED)]:
+        a2.plot(t, np.exp(-t / tau), color=col, lw=2, label='lifetime %.1f years' % tau)
+    a2.axhline(0.5, color=INK, ls=':', lw=1)
+    a2.set_xlabel('years after a pulse emission'); a2.set_ylabel('fraction of the pulse remaining')
+    a2.set_title('one-box model: dC/dt = S - C / tau', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB09-1-atmospheric-methane')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
