@@ -35302,6 +35302,87 @@ def xb48_bargmann_wigner():
     fig_.tight_layout()
     save('XB48-1-bargmann-wigner')
 
+@fig('XB49-1-barnes-hut')
+def xb49_barnes_hut():
+    import sys
+    sys.setrecursionlimit(10000)
+    rng = np.random.default_rng(5)
+    def build(pts, m, x0, y0, s, depth=0):
+        node = {'x0': x0, 'y0': y0, 's': s, 'm': m.sum(), 'idx': None, 'kids': []}
+        if len(pts) == 0:
+            return node
+        node['cm'] = (pts * m[:, None]).sum(0) / m.sum()
+        if len(pts) == 1 or depth > 30:
+            node['idx'] = pts[0]
+            return node
+        h = s / 2
+        for dx in (0, 1):
+            for dy in (0, 1):
+                sel = (pts[:, 0] >= x0 + dx * h) & (pts[:, 0] < x0 + (dx + 1) * h) & \
+                      (pts[:, 1] >= y0 + dy * h) & (pts[:, 1] < y0 + (dy + 1) * h)
+                if sel.any():
+                    node['kids'].append(build(pts[sel], m[sel], x0 + dx * h, y0 + dy * h, h, depth + 1))
+        return node
+    def force(node, p, th, cnt):
+        if node['m'] == 0:
+            return np.zeros(2)
+        r = node['cm'] - p; d = np.hypot(*r)
+        if d < 1e-12:
+            return np.zeros(2)
+        if not node['kids'] or node['s'] / d < th:
+            cnt[0] += 1
+            return node['m'] * r / d ** 3
+        return sum(force(k, p, th, cnt) for k in node['kids'])
+    def sample(n):
+        r = np.sqrt(rng.random(n) ** (-2 / 3) - 1) * 0.1
+        r = np.minimum(r, 0.45); a = rng.random(n) * 2 * np.pi
+        return np.c_[0.5 + r * np.cos(a), 0.5 + r * np.sin(a)]
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    P = sample(200); M = np.ones(len(P))
+    root = build(P, M, 0, 0, 1)
+    def draw(node):
+        if node['kids']:
+            a1.add_patch(plt.Rectangle((node['x0'], node['y0']), node['s'], node['s'], fill=False, lw=0.5, color=BLUE))
+            for k in node['kids']:
+                draw(k)
+    draw(root)
+    a1.plot(P[:, 0], P[:, 1], '.', color=RED, ms=3)
+    a1.set_xlim(0, 1); a1.set_ylim(0, 1); a1.set_aspect('equal')
+    a1.set_title('Quadtree of 200 bodies (each leaf holds one body)', fontsize=10)
+    P = sample(1500); M = np.ones(len(P)); root = build(P, M, 0, 0, 1)
+    test = P[:120]
+    exact = []
+    for p in test:
+        r = P - p; d = np.hypot(r[:, 0], r[:, 1]); d[d < 1e-12] = np.inf
+        exact.append((r / d[:, None] ** 3).sum(0))
+    exact = np.array(exact)
+    ths = [0.1, 0.2, 0.3, 0.5, 0.7, 1.0, 1.3]; errs = []; cnts = []
+    for th in ths:
+        e = []; c = [0]
+        for p, fe in zip(test, exact):
+            fb = force(root, p, th, c); e.append(np.hypot(*(fb - fe)) / np.hypot(*fe))
+        errs.append(np.sqrt(np.mean(np.square(e)))); cnts.append(c[0] / len(test))
+    a2.loglog(ths, errs, 'o-', color=BLUE, label='rms relative force error')
+    tt = np.array(ths); a2.loglog(tt, errs[3] * (tt / 0.5) ** 2, '--', color='gray', label='~ theta^2')
+    a2b = a2.twinx(); a2b.semilogy(ths, cnts, 's-', color=ORANGE); a2b.set_ylabel('interactions per body', color=ORANGE)
+    a2.set_xlabel('opening angle theta'); a2.set_ylabel('relative error', color=BLUE)
+    a2.set_title('Accuracy versus cost, n = 1500', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    ns = [250, 500, 1000, 2000, 4000]; per = []
+    for n in ns:
+        P = sample(n); M = np.ones(n); root = build(P, M, 0, 0, 1); c = [0]
+        for p in P[:60]:
+            force(root, p, 0.5, c)
+        per.append(c[0] / 60)
+    ns = np.array(ns, float); per = np.array(per)
+    a3.loglog(ns, ns * (ns - 1) / 2, 'o-', color=RED, label='direct sum: n(n-1)/2')
+    a3.loglog(ns, ns * per, 's-', color=BLUE, label='Barnes-Hut, theta = 0.5')
+    a3.loglog(ns, ns * per[0] * np.log(ns) / np.log(ns[0]), '--', color='gray', label='~ n log n')
+    a3.minorticks_off(); a3.set_xticks(ns); a3.set_xticklabels(['%d' % v for v in ns])
+    a3.set_xlabel('number of bodies n'); a3.set_ylabel('force evaluations per step')
+    a3.set_title('Cost per time step', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB49-1-barnes-hut')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

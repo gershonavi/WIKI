@@ -2118,3 +2118,9 @@
 - Curved spacetime: "Ω_μ = ¼ ∂_μω^{ij}(γ_iγ_j − γ_jγ_i)" — the spinor connection contains the spin connection itself, not its derivative: Ω_μ = ¼ ω_μ^{ij}γ_iγ_j = ⅛ ω_μ^{ij}[γ_i, γ_j].
 - Sign conventions are mixed: the explicit 4 × 4 Dirac-representation matrix uses η = diag(+1, −1, −1, −1), while the curved-spacetime section states η = diag(−1, 1, 1, 1) with the same equation (−γ^μP_μ + mc)ψ = 0; with the second signature the mass term changes sign.
 - Status: proposed, not yet edited.
+
+## 629. Barnes–Hut simulation
+- The opening criterion is stated as s/d < θ "where d is the distance between the body and the node's center of mass", but the article never says why the monopole approximation is accurate: about the centre of mass the dipole moment vanishes, so the relative error is O((s/d)²) = O(θ²). Without this the choice of the centre of mass (rather than the cell centre) is unexplained.
+- "It is notable for having order O(n log n)" — the cost is O(n log n / θ³) in 3D (O(n log n / θ²) in 2D) and assumes a not too clustered distribution; the θ-dependence should be given.
+- The original reference (Barnes and Hut, Nature 324, 446, 1986) is not cited, and the DEGIMA sentence has a citation-needed tag.
+- Status: proposed, not yet edited.

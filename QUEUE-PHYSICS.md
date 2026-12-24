@@ -740,7 +740,7 @@
 - [x] Band diagram
 - [x] Band offset
 - [x] Bargmann–Wigner equations
-- [ ] Barnes–Hut simulation
+- [x] Barnes–Hut simulation
 - [ ] Baroclinic instability
 - [ ] Barotropic fluid
 - [ ] Barycenter
