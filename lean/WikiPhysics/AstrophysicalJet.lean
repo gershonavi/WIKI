@@ -29,15 +29,17 @@ noncomputable def betaCos (a r : ℝ) : ℝ := (a - r) / (a + r)
 /-- Distance-free identity: with μ = K/(1 ∓ x), (μa − μr)/(μa + μr) = x. -/
 theorem betaCos_identity (K x : ℝ) (hK : K ≠ 0) (h1 : 1 - x ≠ 0) (h2 : 1 + x ≠ 0) :
     betaCos (K / (1 - x)) (K / (1 + x)) = x := by
+  have e1 : K / (1 - x) * (1 - x) = K := div_mul_cancel₀ K h1
+  have e2 : K / (1 + x) * (1 + x) = K := div_mul_cancel₀ K h2
+  have hs : K / (1 - x) + K / (1 + x) ≠ 0 := by
+    intro hs
+    have h2K : 2 * K = (K / (1 - x) + K / (1 + x)) * ((1 - x) * (1 + x)) := by
+      linear_combination (-(1 + x)) * e1 + (-(1 - x)) * e2
+    rw [hs, zero_mul] at h2K
+    exact hK (by linarith)
   unfold betaCos
-  have hsum : K / (1 - x) + K / (1 + x) = 2 * K / ((1 - x) * (1 + x)) := by
-    field_simp; ring
-  have hdiff : K / (1 - x) - K / (1 + x) = 2 * K * x / ((1 - x) * (1 + x)) := by
-    field_simp; ring
-  rw [hsum, hdiff]
-  have hp : (1 - x) * (1 + x) ≠ 0 := mul_ne_zero h1 h2
-  rw [div_div_div_cancel_right₀ hp]
-  rw [mul_comm (2 * K) x, mul_div_assoc, div_self (mul_ne_zero two_ne_zero hK), mul_one]
+  rw [div_eq_iff hs]
+  linear_combination e1 - e2
 
 theorem betaCos_within (a r : ℝ) (ha : muApproach.mem a) (hr : muRecede.mem r) :
     (0.30 : ℝ) ≤ betaCos a r ∧ betaCos a r ≤ (0.34 : ℝ) := by
@@ -66,6 +68,6 @@ theorem subluminal_consistent (a r : ℝ) (ha : muApproach.mem a) (hr : muRecede
 theorem max_apparent_sq (b : ℝ) (hb : b ^ 2 ≠ 1) :
     b ^ 2 * (1 - b ^ 2) / (1 - b ^ 2) ^ 2 = b ^ 2 / (1 - b ^ 2) := by
   have h : 1 - b ^ 2 ≠ 0 := sub_ne_zero.mpr (Ne.symm hb)
-  rw [pow_two (1 - b ^ 2), ← mul_div_mul_right (b ^ 2) (1 - b ^ 2) h]
+  rw [pow_two (1 - b ^ 2), mul_div_mul_right _ _ h]
 
 end WikiPhysics.AstrophysicalJet
