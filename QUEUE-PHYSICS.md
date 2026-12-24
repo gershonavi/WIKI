@@ -747,7 +747,7 @@
 - [x] Baryon acoustic oscillations
 - [x] Base unit of measurement
 - [x] BCS theory
-- [ ] Bekenstein bound
+- [x] Bekenstein bound
 - [ ] Belavkin equation
 - [ ] Bell's spaceship paradox
 - [ ] Beltrami identity

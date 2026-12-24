@@ -2160,3 +2160,10 @@
 - Overview: Cooper pairs "have some bosonic properties, and bosons ... can form a large Bose–Einstein condensate" — in BCS superconductors the pairs overlap enormously (millions of pairs within one coherence length, ξ₀ ≈ 1.6 μm in Al), so the state is not a BEC of tightly bound bosons; the BCS–BEC distinction (mentioned later as an open crossover problem) should be stated here to avoid the misleading picture.
 - The weak-coupling numbers are given without the strong-coupling counter-examples: Pb (2Δ/k_BT_c ≈ 4.4) and Hg deviate markedly from 3.53 and are described by Eliashberg theory.
 - Status: proposed, not yet edited.
+
+## 636. Bekenstein bound
+- Equations: "where M is the mass of the stellar-sized object" — the saturation statement holds for black holes of any mass; "stellar-sized" is unnecessary and misleading.
+- The article never shows the saturation explicitly; one line does it: with R = 2GM/c² and E = Mc², 2πkRE/(ħc) = 4πkGM²/(ħc) = kA/(4ℓ_P²).
+- Proof in QFT: the rearranged inequality is the positivity of the relative entropy S(ρ_V‖ρ⁰_V); the article should name it as such in the formula and note that the 2π comes from the Bisognano–Wichmann form of the modular Hamiltonian for a half-space (and a sphere in a CFT).
+- The last paragraph ("Hawking radiation can be explained by dumping localized negative energy into a black hole"; Casimir effect "possible for states with lower localized entropy") is uncited interpretation.
+- Status: proposed, not yet edited.

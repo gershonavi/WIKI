@@ -35622,6 +35622,29 @@ def xb55_bcs():
     fig_.tight_layout()
     save('XB55-1-bcs')
 
+@fig('XB56-1-bekenstein')
+def xb56_bekenstein():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.6))
+    hb = 6.62607015e-34 / (2 * np.pi); c0 = 299792458; G = 6.6743e-11
+    bound = lambda R, m: 2 * np.pi * R * m * c0 / hb
+    objs = [('hydrogen atom', 5.29e-11, 1.67e-27, np.log(2)), ('1 m^3 of air', 0.62, 1.16, 5.8e26),
+            ('the Sun (rough)', 6.96e8, 1.989e30, 2.4e58), ('solar-mass black hole', 2 * G * 1.989e30 / c0 ** 2, 1.989e30, 4 * np.pi * G * 1.989e30 ** 2 / (hb * c0))]
+    x = np.arange(len(objs))
+    a1.bar(x - 0.2, [np.log10(bound(R, m)) for _, R, m, _ in objs], 0.4, color=BLUE, label='Bekenstein bound 2 pi R E / (hbar c)')
+    a1.bar(x + 0.2, [np.log10(s) for *_, s in objs], 0.4, color=ORANGE, label='actual entropy S / k_B')
+    a1.set_xticks(x); a1.set_xticklabels([o[0] for o in objs], fontsize=8, rotation=15)
+    a1.set_ylabel('log10 (entropy / k_B)'); a1.legend(fontsize=8)
+    a1.set_title('Only black holes reach the bound', fontsize=10)
+    M = np.logspace(-8, 40, 200)
+    Sbh = 4 * np.pi * G * M ** 2 / (hb * c0)
+    a2.loglog(M, Sbh / np.log(2), color=BLUE, lw=2, label='black hole entropy (bits), ~ M^2')
+    for R, col in [(1.0, GREEN), (6.96e8, ORANGE)]:
+        a2.loglog(M, bound(R, M) / np.log(2), color=col, ls='--', lw=1.5, label='bound for radius %g m (~ M)' % R)
+    a2.set_xlabel('mass (kg)'); a2.set_ylabel('maximum information (bits)')
+    a2.set_title('Bound versus black-hole entropy', fontsize=10); a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB56-1-bekenstein')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
