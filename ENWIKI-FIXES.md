@@ -1720,3 +1720,9 @@
 - Delta Scuti: "magnitude variations anywhere between." — sentence incomplete (already tagged).
 - PLATO: ESA now gives launch planned for January 2027 (consistent), fine.
 - Status: proposed, not yet edited.
+
+## 569. Astigmatism (optical systems)
+- "To a first order, glass strength increases as the cube of the thickness" — it is the flexural stiffness (rigidity D = E t^3 / 12(1 − ν^2)) that scales as t^3, not the strength.
+- "This effect is often used deliberately in complex optical systems... Some telescopes deliberately use non-spherical optics to overcome this phenomenon" — already tagged {{why}}/{{failed verification}}; the sentence mixes deliberate astigmatism with its correction. Suggest: deliberately introduced astigmatism (e.g. tilted toroidal elements) can cancel that of other off-axis elements.
+- The article lacks the basic Coddington result for an off-axis spherical mirror (f_t = f cos θ, f_s = f / cos θ), which would make "proportional to the square of the angle" concrete (f_s − f_t ≈ f θ²).
+- Status: proposed, not yet edited.

@@ -688,7 +688,7 @@
 - [x] Area density
 - [x] Aspect's experiment
 - [x] Asteroseismology
-- [ ] Astigmatism (optical systems)
+- [x] Astigmatism (optical systems)
 - [ ] Astrophysical fluid dynamics
 - [ ] Astrophysical jet
 - [ ] Astrophysical X-ray source
