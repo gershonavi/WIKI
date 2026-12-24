@@ -731,7 +731,7 @@
 - [x] Backscatter
 - [x] Bagger–Lambert–Gustavsson action
 - [x] Bak–Sneppen model
-- [ ] Baker–Campbell–Hausdorff formula
+- [x] Baker–Campbell–Hausdorff formula
 - [ ] Ball-pen probe
 - [ ] Ballistic coefficient
 - [ ] Ballistic conduction

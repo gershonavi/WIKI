@@ -2065,3 +2065,9 @@
 - "the model proceeds through these avalanches until it reaches a state of relative stability where all species' fitness are above a certain threshold" — the stationary state is critical, not stable: it keeps producing avalanches of all sizes, and sites below the threshold appear during every avalanche.
 - The threshold value is not given: f_c ≈ 0.66702 ± 0.00008 in one dimension (Paczuski, Maslov and Bak 1996), and 1/K exactly in the random-neighbour (mean-field) version.
 - Status: proposed, not yet edited.
+
+## 620. Baker–Campbell–Hausdorff formula
+- Convergence conditions are inconsistent within the article: the "Matrix Lie group illustration" states ‖X‖ + ‖Y‖ < log 2 (with ‖Z‖ < log 2), while "Questions of convergence" states ‖X‖ + ‖Y‖ < (ln 2)/2. Both are sufficient conditions from different arguments; the article should say which is which (the series in non-commuting monomials vs. the Dynkin Lie series) and cite them.
+- "Questions of convergence": "It is then not hard to show that there does not exist a matrix Z in sl(2;C)" — a one-line reason could be given: the product is a non-diagonalizable matrix with double eigenvalue −1, while any traceless Z with e^Z having eigenvalue −1 has distinct eigenvalues ±iπ(2m+1) and so e^Z is diagonalizable (hence −I).
+- "A complete elementary proof of this formula can be found in the article on the derivative of the exponential map" — that article proves the integral (Poincaré) form; the Dynkin coefficients need the Dynkin–Specht–Wever lemma, which is not mentioned.
+- Status: proposed, not yet edited.

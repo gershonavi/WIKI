@@ -34963,6 +34963,51 @@ def xb39_bak_sneppen():
     fig_.tight_layout()
     save('XB39-1-bak-sneppen')
 
+@fig('XB40-1-bch')
+def xb40_bch():
+    from scipy.linalg import expm, logm
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    cm = lambda a, b: a @ b - b @ a
+    ts = np.logspace(-2, -0.2, 25)
+    errs = np.zeros((4, len(ts)))
+    for j, t in enumerate(ts):
+        X = t * np.array([[0, 1], [0, 0.]]); Y = t * np.array([[0, 0], [1, 0.]])
+        Z = logm(expm(X) @ expm(Y)).real
+        b1 = X + Y; b2 = b1 + cm(X, Y) / 2
+        b3 = b2 + (cm(X, cm(X, Y)) + cm(Y, cm(Y, X))) / 12
+        b4 = b3 - cm(Y, cm(X, cm(X, Y))) / 24
+        for k, b in enumerate((b1, b2, b3, b4)):
+            errs[k, j] = np.abs(b - Z).max()
+    for k, col in enumerate((BLUE, ORANGE, GREEN, RED)):
+        a1.loglog(ts, errs[k], 'o-', ms=3, color=col, lw=1.5, label='terms up to order %d (error ~ t^%d)' % (k + 1, k + 2))
+    a1.set_xlabel('size t of X and Y'); a1.set_ylabel('max |Z_truncated - log(e^X e^Y)|')
+    a1.set_title('Truncated BCH series, 2 x 2 example', fontsize=10); a1.legend(fontsize=8)
+    rng = np.random.default_rng(3)
+    def herm(n):
+        m = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n)); return (m + m.conj().T) / 2
+    A = herm(6); B = herm(6); T = 1.0
+    U = expm(-1j * (A + B) * T)
+    ns = np.unique(np.logspace(0, 3, 20).astype(int))
+    e1 = []; e2 = []
+    for n in ns:
+        d = T / n
+        S1 = expm(-1j * A * d) @ expm(-1j * B * d)
+        S2 = expm(-1j * A * d / 2) @ expm(-1j * B * d) @ expm(-1j * A * d / 2)
+        e1.append(np.linalg.norm(np.linalg.matrix_power(S1, n) - U, 2))
+        e2.append(np.linalg.norm(np.linalg.matrix_power(S2, n) - U, 2))
+    a2.loglog(ns, e1, 'o-', ms=3, color=BLUE, label='Lie-Trotter, error ~ 1/n')
+    a2.loglog(ns, e2, 's-', ms=3, color=ORANGE, label='Strang (symmetric), error ~ 1/n^2')
+    a2.set_xlabel('number of time steps n'); a2.set_ylabel('operator-norm error')
+    a2.set_title('Splitting exp(-i(A+B)T), random 6 x 6 Hamiltonians', fontsize=10); a2.legend(fontsize=8)
+    eta = np.linspace(0, 3, 200)
+    a3.plot(eta, np.degrees(2 * np.arctan(np.tanh(eta / 2) ** 2)), color=BLUE, lw=2, label='exact Wigner rotation')
+    a3.plot(eta, np.degrees(eta ** 2 / 2), color=RED, ls='--', lw=1.5, label='BCH second order: eta1 eta2 / 2')
+    a3.set_ylim(0, 100); a3.set_xlabel('rapidity of each boost (eta1 = eta2)')
+    a3.set_ylabel('rotation angle (deg)')
+    a3.set_title('Two perpendicular boosts = boost + rotation', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB40-1-bch')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
