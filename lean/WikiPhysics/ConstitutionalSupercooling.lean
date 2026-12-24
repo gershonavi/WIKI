@@ -42,10 +42,10 @@ theorem fast_pulling_supercooled (d : ℝ) (hd : diffusivity.mem d) : Vc 0.1 50 
 C' = −(V/D) A₂ e^{…}, C'' = (V/D)² A₂ e^{…}. -/
 theorem profile_ode (d v A₂ E : ℝ) (hd : d ≠ 0) :
     d * ((v / d) ^ 2 * A₂ * E) + v * (-(v / d) * A₂ * E) = 0 := by
-  field_simp; ring
+  field_simp <;> ring
 
 theorem interface_value (C₀ k : ℝ) (hk : k ≠ 0) : C₀ + C₀ * (1 - k) / k = C₀ / k := by
-  field_simp; ring
+  field_simp <;> ring
 
 theorem diffusion_time : (1 : ℝ) ^ 2 / 1e-5 = 1e5 := by norm_num
 
