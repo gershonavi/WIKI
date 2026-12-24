@@ -1701,3 +1701,13 @@
 - Infobox: "symbols = ρ_A" but the column-density section also uses σ; the article could note both symbols in the lead.
 - Could add the standard worked number: Earth's dry-air column ≈ 5.1352×10^18 kg / 5.10066×10^14 m² ≈ 1.007×10^4 kg/m² (Trenberth & Smith 2005), versus p0/g ≈ 1.033×10^4 kg/m².
 - Status: proposed, not yet edited.
+
+## 567. Aspect's experiment
+- "Clauser and Horne, along with Horne's doctoral student Abner Shimony, and Francis Pinki's doctoral student Richard Holt": reversed and misspelled. Horne was Shimony's doctoral student; Holt was Francis Pipkin's student ("Pinki" is a typo).
+- Fry and Thompson's experiment was published in 1976 (PRL 37, 465), not 1973.
+- The section on the third (1982 time-varying) experiment describes two-channel polarisers; in Aspect, Dalibard & Roger, PRL 49, 1804 (1982) each switch fed two single-channel polarisers, and a Clauser–Horne-type inequality (−1 ≤ S ≤ 0) was tested: S = 0.101 ± 0.020 vs QM 0.112, a 5σ violation. The two-channel result S = 2.697 ± 0.015 (QM 2.70 ± 0.05) is from Aspect, Grangier & Roger, PRL 49, 91 (1982).
+- "statistical agreement of up to 242 standard deviations": the 242σ figure is from Kwiat et al. (1999), not from Aspect's experiments (≈40σ for the two-channel run).
+- "This source allowed a detection rate of 100 photons per second, thus shortening the length of the experiment to 100 seconds" — it is the run per setting that took ~100 s, not the experiment.
+- The 1998 Geneva experiment did not use random switching; random fast switching with independent local recording was the 1998 Innsbruck experiment (Weihs et al., 400 m). The section merges the two.
+- NIST trapped-ion test (Rowe et al.) was published in 2001 (Nature 409, 791).
+- Status: proposed, not yet edited.

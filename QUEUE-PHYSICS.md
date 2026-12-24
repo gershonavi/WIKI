@@ -686,7 +686,7 @@
 - [x] Apsidal precession
 - [x] Archaeoacoustics
 - [x] Area density
-- [ ] Aspect's experiment
+- [x] Aspect's experiment
 - [ ] Asteroseismology
 - [ ] Astigmatism (optical systems)
 - [ ] Astrophysical fluid dynamics
