@@ -756,7 +756,7 @@
 - [x] Betz's law
 - [x] Bickley jet
 - [x] Biexciton
-- [ ] Big Bounce
+- [x] Big Bounce
 - [ ] Bilayer graphene
 - [ ] Binary pulsar
 - [ ] Binaural recording

@@ -2218,3 +2218,10 @@
 - Nanotube section: "E_XX ≈ 0.195 eV / r" uses the symbol of the biexciton energy for what is the biexciton binding energy (E_b), and the unit of r is not stated.
 - "E_b = 2E_X − E_XX, where E_X is the energy of exciton": in the dimensionless units just introduced E_X = −1 (exciton Rydberg); saying so would make the formula usable.
 - Status: proposed, not yet edited.
+
+## 645. Big Bounce
+- "Expansion and contraction" claims that "all the so-called fundamental physical constants, including the speed of light in vacuum, need not remain constant during a Big Crunch" with a citation-needed tag; no model discussed in the article (LQC, Einstein–Cartan, matter-bounce) makes this claim, and LQC keeps c and G fixed. It should be sourced or removed.
+- The article never gives the central quantitative result it describes: the LQC effective Friedmann equation H² = (8πG/3)ρ(1 − ρ/ρ_c), with ρ_c ≈ 0.41 ρ_Pl, and the exact massless-scalar solution a(t) = a_B(1 + 24πGρ_c t²)^{1/6}.
+- History: "In 2012, … the BKL instability is unstable to the growth of anisotropic stress" is garbled (an instability cannot be unstable); the intended statement is that the bounce solution is unstable to the growth of anisotropic stress (BKL instability), which the theory resolves.
+- "Martin Bojowald, an assistant professor" — this was his position in 2007; phrase as "then an assistant professor".
+- Status: proposed, not yet edited.

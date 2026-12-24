@@ -35947,6 +35947,34 @@ def xb64_biexciton():
     fig_.tight_layout()
     save('XB64-1-biexciton')
 
+@fig('XB65-1-big-bounce')
+def xb65_big_bounce():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    tau = np.linspace(-4, 4, 800)
+    a_lqc = (1 + tau**2) ** (1 / 6)
+    a_cl = np.abs(tau) ** (1 / 3)
+    a1.plot(tau, a_lqc, color=BLUE, lw=2, label='loop quantum cosmology (bounce)')
+    a1.plot(tau[tau > 0], a_cl[tau > 0], color=RED, ls='--', lw=1.5, label='classical, expanding (Big Bang)')
+    a1.plot(tau[tau < 0], a_cl[tau < 0], color=ORANGE, ls='--', lw=1.5, label='classical, contracting (Big Crunch)')
+    a1.set_xlabel('time t * sqrt(24 pi G rho_c)'); a1.set_ylabel('scale factor a / a_B')
+    a1.set_title('Massless scalar field: bounce instead of singularity', fontsize=10); a1.legend(fontsize=8, loc='upper center')
+    x = np.linspace(0, 1.0, 400)
+    a2.plot(x, x * (1 - x), color=BLUE, lw=2, label='effective: x (1 - x)')
+    a2.plot(x, x, color=RED, ls='--', lw=1.5, label='classical Friedmann: x')
+    a2.plot([1], [0], 'o', color=BLUE); a2.annotate('bounce, H = 0', (1, 0), xytext=(0.65, 0.12), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.plot([0.5], [0.25], 'o', color=GREEN); a2.annotate('largest H at rho_c / 2', (0.5, 0.25), xytext=(0.15, 0.45), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a2.set_ylim(0, 1); a2.set_xlabel('density x = rho / rho_c'); a2.set_ylabel('H^2 / (8 pi G rho_c / 3)')
+    a2.set_title('Effective Friedmann equation', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    H = tau / (3 * (1 + tau**2)); rho = 1 / (1 + tau**2)
+    a3.plot(tau, H, color=BLUE, lw=2, label='Hubble rate H (units sqrt(24 pi G rho_c))')
+    a3.plot(tau, rho, color=RED, lw=1.5, label='density rho / rho_c')
+    a3.axvspan(-1, 1, color=GREEN, alpha=0.12, label='super-inflation, dH/dt > 0')
+    a3.axhline(0, color='gray', lw=0.6)
+    a3.set_xlabel('time t * sqrt(24 pi G rho_c)'); a3.set_title('Through the bounce', fontsize=10); a3.legend(fontsize=8, loc='lower right')
+    a3.set_ylim(-0.3, 1.1)
+    fig_.tight_layout()
+    save('XB65-1-big-bounce')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
