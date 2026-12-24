@@ -1653,3 +1653,10 @@
 - "The term antiresonance is used in electrical engineering for a even-numbered resonances in single oscillators that have similar effects" - garbled; in electrical engineering antiresonance is the parallel (current) resonance of an LC tank, not "even-numbered resonances".
 - The article never states where the antiresonance lies in its own model: the numerator of alpha_1,ss vanishes (for small gamma_2) at Delta_2 = 0, i.e. at the undriven oscillator's own frequency omega_2 - which is the "fixed excitation point" result quoted later.
 - Status: proposed, not yet edited.
+
+## 559. Anyon
+- Topological basis: "Anyons are evenly complementary representations of spin polarization by a charged particle." - meaningless sentence; should be removed (anyons correspond to projective representations of SO(2,1) / representations of its universal cover with arbitrary real spin).
+- Non-abelian anyons: "Froehlich showed that it was valid under the spin-statistics theorem for the particle exchange to be monoidal (non-abelian statistics)" - garbled; and "As of 2012, no experiment has conclusively demonstrated ..." is stale (tagged since 2023).
+- History: Arovas, Schrieffer and Wilczek, "Fractional statistics and the quantum Hall effect", Phys. Rev. Lett. 53, 722 was published in 1984, not 1985; the coauthor is J. Robert Schrieffer.
+- Experiment: the Purdue result should be given with its uncertainty, theta_a = 2 pi x 0.31 (+0.04 -0.02) (Nat. Phys. 16, 931, 2020), rather than the quoted 2 pi/3.
+- Status: proposed, not yet edited.

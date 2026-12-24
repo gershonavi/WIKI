@@ -678,7 +678,7 @@
 - [x] Antibubble
 - [x] Antimatter tests of Lorentz violation
 - [x] Antiresonance
-- [ ] Anyon
+- [x] Anyon
 - [ ] Apparent horizon
 - [ ] Apparent viscosity
 - [ ] Apparent weight
