@@ -691,7 +691,7 @@
 - [x] Astigmatism (optical systems)
 - [x] Astrophysical fluid dynamics
 - [x] Astrophysical jet
-- [ ] Astrophysical X-ray source
+- [x] Astrophysical X-ray source
 - [ ] Asymptotic freedom
 - [ ] Asymptotic homogenization
 - [ ] Asymptotically flat spacetime

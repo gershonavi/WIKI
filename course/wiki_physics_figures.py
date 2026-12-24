@@ -33422,6 +33422,41 @@ def xa90_astrophysical_jet():
     fig_.tight_layout()
     save('XA90-1-astrophysical-jet')
 
+
+@fig('XA91-1-xray-sources')
+def xa91_xray_sources():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    E = np.logspace(-1, 2, 400)  # keV
+    for kT, col, lab in [(1.0, ORANGE, 'thermal bremsstrahlung, kT = 1 keV (hot coronae)'),
+                         (6.0, RED, 'thermal bremsstrahlung, kT = 6 keV (cluster gas)')]:
+        F = np.exp(-E / kT) * E ** 0  # photon energy flux per keV, Gaunt factor ~ 1
+        a1.loglog(E, F / F[np.argmin(abs(E - 0.5))], color=col, lw=2, label=lab)
+    kTb = 1.0
+    B = E ** 3 / (np.exp(E / kTb) - 1)
+    a1.loglog(E, B / B[np.argmin(abs(E - 0.5))], color=BLUE, lw=2, label='black body, kT = 1 keV (neutron-star surface)')
+    P = E ** -0.7
+    a1.loglog(E, P / P[np.argmin(abs(E - 0.5))], color=GREEN, lw=2, label='power law (synchrotron / inverse Compton)')
+    a1.set_ylim(1e-4, 30)
+    a1.set_xlabel('photon energy (keV)')
+    a1.set_ylabel('energy flux per keV (normalised at 0.5 keV)')
+    a1.set_title('shapes of X-ray continua', fontsize=10)
+    a1.legend(fontsize=7.5, loc='lower left')
+    M = np.logspace(-0.5, 4, 100)
+    L = 1.257e31 * M
+    a2.loglog(M, L, color=INK, lw=2, label='Eddington luminosity (hydrogen)')
+    a2.fill_between(M, L, 1e36, color=RED, alpha=0.08)
+    a2.plot(1.4, 2.3e31, 'o', color=BLUE); a2.text(1.6, 1.4e31, 'Sco X-1', fontsize=8)
+    a2.plot(20, 3e33, 's', color=RED); a2.text(23, 3e33, 'NGC 1313 X-1 peak\n(if 20 solar masses)', fontsize=8)
+    a2.axvline(20, color=RED, ls=':', lw=1)
+    a2.text(1.0, 2e34, 'super-Eddington region', color=RED, fontsize=8)
+    a2.set_xlabel('accretor mass (solar masses)')
+    a2.set_ylabel('luminosity (W)')
+    a2.set_title('Eddington limit  L = 4 pi G M m_p c / sigma_T', fontsize=10)
+    a2.set_ylim(1e30, 1e36)
+    a2.legend(fontsize=8, loc='lower right')
+    fig_.tight_layout()
+    save('XA91-1-xray-sources')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

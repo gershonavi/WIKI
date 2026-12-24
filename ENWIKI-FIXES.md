@@ -1739,3 +1739,12 @@
 - Penrose mechanism: "which was later theoretically proven by Reva Kay Williams" — overstated; Williams's papers model Penrose scattering as a possible jet mechanism, not a proof.
 - The article never explains superluminal motion, the key relativistic signature: β_app = β sinθ/(1 − β cosθ), maximum γβ at cosθ = β; and the distance-free relation β cosθ = (μa − μr)/(μa + μr) used by Mirabel & Rodríguez (1994) for GRS 1915+105 (17.6 ± 0.4 and 9.0 ± 0.1 mas/day, β cosθ ≈ 0.323).
 - Status: proposed, not yet edited.
+
+## 572. Astrophysical X-ray source
+- Magnetars: "hundreds of thousands of times stronger than any man-made magnet" — understated. Magnetar fields are 1e10–1e11 T versus ~45 T (steady) or ~100 T (pulsed) laboratory magnets, i.e. ~1e8–1e9 times stronger.
+- SS 433: "a velocity of about 12,000 kps" — unit typo ("km/s"); also the transverse-Doppler residual for β = 0.26 is z = γ − 1 ≈ 0.036 (cz ≈ 10,700 km/s), so "about 11,000–12,000 km/s" would be safer.
+- "The material in the jet traveling from the secondary to the primary does so at 26% of light speed" — the jets are ejected from the compact object, not travelling from the secondary to the primary.
+- Leo Minor: "Arp260 is an X-ray source" — the image and coordinates are of Arp 270.
+- Ultraluminous X-ray sources: "the Eddington limit of 3 × 10^32 W for a 20 M_sun black hole" — L_Edd = 1.26e31 W per M_sun gives 2.5e32 W.
+- Brown dwarfs: "10 times the mass of Jupiter" — the usual deuterium-burning boundary is ~13 Jupiter masses.
+- Status: proposed, not yet edited.
