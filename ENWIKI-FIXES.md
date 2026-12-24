@@ -2059,3 +2059,9 @@
 - The formula uses spacetime-looking indices (μ, ν, τ, η) for the 3-algebra indices and writes the Chern–Simons term as Tr(A∂A + ⅔AAA) with ε^{abc}, mixing algebra and worldvolume indices; the twisted CS term is ½ε^{μνλ}(f^{abcd}A_{μab}∂_νA_{λcd} + ⅔ f^{cda}_g f^{efgb}A_{μab}A_{νcd}A_{λef}).
 - The structure constants carry the level: f^{abcd} = (2π/k)ε^{abcd} with integer k; this is not mentioned.
 - Status: proposed, not yet edited.
+
+## 619. Bak–Sneppen model
+- Description: "After a long run there will be a minimum required fitness ... These 'long-run' events are referred to as avalanches" — avalanches are not the long run; they are the runs of consecutive updates in which the minimum fitness stays below a chosen threshold (λ-avalanches).
+- "the model proceeds through these avalanches until it reaches a state of relative stability where all species' fitness are above a certain threshold" — the stationary state is critical, not stable: it keeps producing avalanches of all sizes, and sites below the threshold appear during every avalanche.
+- The threshold value is not given: f_c ≈ 0.66702 ± 0.00008 in one dimension (Paczuski, Maslov and Bak 1996), and 1/K exactly in the random-neighbour (mean-field) version.
+- Status: proposed, not yet edited.

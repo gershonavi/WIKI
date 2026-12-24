@@ -730,7 +730,7 @@
 - [x] Background noise
 - [x] Backscatter
 - [x] Bagger–Lambert–Gustavsson action
-- [ ] Bak–Sneppen model
+- [x] Bak–Sneppen model
 - [ ] Baker–Campbell–Hausdorff formula
 - [ ] Ball-pen probe
 - [ ] Ballistic coefficient

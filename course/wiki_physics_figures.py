@@ -34928,6 +34928,41 @@ def xb38_blg():
     fig_.tight_layout()
     save('XB38-1-blg')
 
+@fig('XB39-1-bak-sneppen')
+def xb39_bak_sneppen():
+    rng = np.random.default_rng(7)
+    N = 300; f = rng.random(N); steps = 600000
+    mins = np.empty(steps)
+    for s in range(steps):
+        i = int(np.argmin(f)); mins[s] = f[i]
+        r = rng.random(3); f[i] = r[0]; f[(i - 1) % N] = r[1]; f[(i + 1) % N] = r[2]
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    a1.hist(f, bins=40, range=(0, 1), density=True, color=BLUE, alpha=0.8)
+    a1.axvline(0.66702, color=RED, ls='--', lw=1.5, label='f_c = 0.66702 (infinite ring)')
+    a1.set_xlabel('fitness f'); a1.set_ylabel('density'); a1.legend(fontsize=8)
+    a1.set_title('Steady state, N = 300: almost all f above f_c', fontsize=10)
+    st = np.arange(1, steps + 1)
+    a2.semilogx(st[::50], mins[::50], '.', ms=1, color='gray', alpha=0.4, label='minimum fitness')
+    a2.semilogx(st, np.maximum.accumulate(mins), color=BLUE, lw=2, label='gap G(s)')
+    a2.axhline(0.66702, color=RED, ls='--', lw=1.5)
+    a2.set_ylim(0, 0.75); a2.set_xlabel('update step s'); a2.set_ylabel('fitness')
+    a2.set_title('The gap climbs in steps towards f_c', fontsize=10); a2.legend(fontsize=8, loc='lower right')
+    lam = 0.64
+    idx = np.where(mins[100000:] >= lam)[0]; S = np.diff(idx)
+    bins = np.unique(np.logspace(0, np.log10(S.max() + 1), 30).astype(int))
+    h, e = np.histogram(S, bins=bins, density=True)
+    c = np.sqrt(e[1:] * e[:-1]); m = h > 0
+    a3.loglog(c[m], h[m], 'o', color=BLUE, ms=4, label='1D simulation, lambda = 0.64')
+    from math import comb
+    s_ = np.arange(1, 200)
+    P = np.array([comb(2 * k, k) / (k + 1) / 4.0 ** k for k in s_])
+    a3.loglog(s_, P, color=ORANGE, lw=2, label='mean field (K = 2, lambda = 1/2): C_s / 4^s')
+    a3.loglog(s_, s_ ** -1.5 / np.sqrt(np.pi), color=GREEN, ls='--', lw=1.2, label='s^(-3/2) / sqrt(pi)')
+    a3.set_xlabel('avalanche size s'); a3.set_ylabel('P(s)')
+    a3.set_title('Avalanche sizes: power laws', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB39-1-bak-sneppen')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
