@@ -687,7 +687,7 @@
 - [x] Archaeoacoustics
 - [x] Area density
 - [x] Aspect's experiment
-- [ ] Asteroseismology
+- [x] Asteroseismology
 - [ ] Astigmatism (optical systems)
 - [ ] Astrophysical fluid dynamics
 - [ ] Astrophysical jet

@@ -1711,3 +1711,12 @@
 - The 1998 Geneva experiment did not use random switching; random fast switching with independent local recording was the 1998 Innsbruck experiment (Weihs et al., 400 m). The section merges the two.
 - NIST trapped-ion test (Rowe et al.) was published in 2001 (Nature 409, 791).
 - Status: proposed, not yet edited.
+
+## 568. Asteroseismology
+- Theoretical background, last paragraph: "we expect p-modes to resonate at frequencies below both curves or frequencies above both curves" — wrong; p-modes are above both N and S_l, g-modes below both (as the previous paragraph says).
+- "In non-rotating stars, modes with the same angular degree must all have the same frequency" — should be modes with the same degree and radial order (the 2l+1 values of m are degenerate).
+- "turbulent fluids motions" — typo ("fluid motions").
+- White dwarfs: "Cooler types are physically possible but the Universe is too young for them to have cooled enough" — cooler spectral types (DC, DQ, DZ) are observed; what the Universe is too young for is black dwarfs. Suggest rewording.
+- Delta Scuti: "magnitude variations anywhere between." — sentence incomplete (already tagged).
+- PLATO: ESA now gives launch planned for January 2027 (consistent), fine.
+- Status: proposed, not yet edited.
