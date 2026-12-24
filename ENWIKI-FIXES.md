@@ -1852,3 +1852,10 @@
 - "Magnetoplasmaionic Engine" section: unsourced description of a conceptual propulsion system, unrelated to atmospheric electricity as a science; candidate for removal.
 - Description vs. intro: the ionosphere potential is given as "about 400,000 volts" in the lead; most sources give ≈ 250 kV (range 200–300 kV).
 - Status: proposed, not yet edited.
+
+## 589. Atmospheric methane
+- Lead: "increased by about 160%" and "a factor of 2.6" (722 → 1936 ppb) do not match each other: 1936/722 = 2.68, i.e. +168%; the 2011 IPCC figure quoted in Global monitoring is "about 150%" (1803.1/722 = 2.50).
+- Global monitoring: "In 1991 and 1998 there was a sudden growth rate..." is followed by a sentence on Mount Pinatubo (VEI-6, 15 June 1991) that does not say how it relates to methane; the link (reduced OH after the eruption) needs to be stated or the sentence removed.
+- "Measurements of methane in the arctic in 2010 ... more than double at any time in the last 400,000 years" conflicts with the 800,000-year figure used elsewhere in the article.
+- Radiative forcing is defined as "the difference between solar irradiance absorbed by the Earth and energy radiated back to space" — that is the planetary energy imbalance; forcing is the change in that balance caused by a perturbation, relative to a reference year.
+- Status: proposed, not yet edited.
