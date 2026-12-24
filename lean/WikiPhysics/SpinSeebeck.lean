@@ -24,8 +24,7 @@ axiom SNi_measured : seebeckNi.mem SNi
 
 theorem two_channel (su sd Su Sd : ℝ) (h : su + sd ≠ 0) :
     (su * Su + sd * Sd) / (su + sd) = (Su + Sd) / 2 + ((su - sd) / (su + sd)) / 2 * (Su - Sd) := by
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-- With P = 0.5 (σ↑ = 3, σ↓ = 1): S = (3·(−22) + (−16))/4 = −20.5 μV/K. -/
 theorem illustrative_channels : ((3 : ℝ) * (-22e-6) + 1 * (-16e-6)) / (3 + 1) = -20.5e-6 := by norm_num
