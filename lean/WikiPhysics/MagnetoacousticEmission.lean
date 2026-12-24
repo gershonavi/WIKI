@@ -17,10 +17,10 @@ namespace WikiPhysics.MagnetoacousticEmission
 def lam100 : Bar := ⟨20.7e-6 - 0.5e-6, 20.7e-6 + 0.5e-6⟩
 def lam111 : Bar := ⟨-21.2e-6 - 0.5e-6, -21.2e-6 + 0.5e-6⟩
 
-axiom λ₁₀₀ : ℝ
-axiom λ₁₀₀_measured : lam100.mem λ₁₀₀
-axiom λ₁₁₁ : ℝ
-axiom λ₁₁₁_measured : lam111.mem λ₁₁₁
+axiom l100 : ℝ
+axiom l100_measured : lam100.mem l100
+axiom l111 : ℝ
+axiom l111_measured : lam111.mem l111
 
 def strain (l c : ℝ) : ℝ := 3 / 2 * l * (c ^ 2 - 1 / 3)
 
