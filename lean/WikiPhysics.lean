@@ -652,3 +652,4 @@ import WikiPhysics.Autocollimation
 import WikiPhysics.Autocollimator
 import WikiPhysics.AvailableEnergy
 import WikiPhysics.BMinusL
+import WikiPhysics.BackReaction
