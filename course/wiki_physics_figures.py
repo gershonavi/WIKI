@@ -35787,6 +35787,48 @@ def xb60_beta_plane():
     fig_.tight_layout()
     save('XB60-1-beta-plane')
 
+@fig('XB61-1-bethe-salpeter')
+def xb61_bethe_salpeter():
+    from scipy.optimize import brentq
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    th = np.linspace(1e-4, np.pi / 2 - 1e-3, 600)
+    M = 2 * np.sin(th)                      # M/m
+    f = 2 * th / np.sin(2 * th)             # 4 pi m^2 * bubble
+    a1.plot(M, f, color=BLUE, lw=2, label='4 pi m^2 Pi(M), bubble')
+    for r, col in [(0.25, GREEN), (0.5, RED), (0.75, ORANGE)]:
+        ph = brentq(lambda p: p / np.sin(p) - 1 / r, 1e-9, np.pi - 1e-9)
+        Mb = 2 * np.sin(ph / 2)
+        a1.axhline(1 / r, color=col, ls='--', lw=1, label='1/g, g = %.2f' % r)
+        a1.plot([Mb], [1 / r], 'o', color=col)
+        a1.annotate('M = %.3f m' % Mb, (Mb, 1 / r), textcoords='offset points', xytext=(-70, 6), fontsize=8, color=col)
+    a1.set_ylim(0, 6); a1.set_xlim(0, 2)
+    a1.set_xlabel('bound-state mass M / m'); a1.set_ylabel('4 pi m^2 Pi(M)')
+    a1.set_title('Contact kernel in 1+1 D: bound state where g Pi = 1', fontsize=10); a1.legend(fontsize=8, loc='upper left')
+    r = 0.5
+    Mm = np.linspace(0, 1.995, 800); thm = np.arcsin(Mm / 2)
+    fm = np.where(thm > 1e-9, 2 * thm / np.sin(2 * np.maximum(thm, 1e-9)), 1.0)
+    full = r / (1 - r * fm)
+    full[np.abs(1 - r * fm) < 0.01] = np.nan
+    a2.plot(Mm, full, color='k', lw=2, label='full ladder sum g/(1 - g Pi)')
+    for N, col in [(1, GREEN), (3, BLUE), (10, ORANGE)]:
+        part = r * sum((r * fm) ** n for n in range(N + 1))
+        a2.plot(Mm, part, color=col, lw=1.3, ls='--', label='%d rungs' % (N + 1))
+    a2.axvline(1.6242, color=RED, ls=':', lw=1); a2.text(1.64, -15, 'pole\nM = 1.624 m', color=RED, fontsize=8)
+    a2.set_ylim(-20, 20); a2.set_xlim(0, 2)
+    a2.set_xlabel('total energy M / m (g = 0.5)'); a2.set_ylabel('scattering amplitude T (units 4 pi m^2)')
+    a2.set_title('Only the infinite ladder has the bound-state pole', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    labels = ['spin-spin\nonly', 'leading\norder', 'one loop\n(Karplus-Klein)', 'experiment\nerror']
+    vals = [abs(4 / 7 * 204386.63 - 203389.10), abs(204386.63 - 203389.10), abs(203381.13 - 203389.10), 0.74]
+    a3.bar(range(4), vals, color=['gray', BLUE, GREEN, RED])
+    for i, v in enumerate(vals):
+        a3.text(i, v * 1.3, '%.3g MHz' % v, ha='center', fontsize=8)
+    a3.set_yscale('log'); a3.set_ylim(0.1, 1e6)
+    a3.set_xticks(range(4)); a3.set_xticklabels(labels, fontsize=8)
+    a3.set_ylabel('|theory - measured| (MHz)')
+    a3.set_title('Positronium ground-state hyperfine splitting', fontsize=10)
+    fig_.tight_layout()
+    save('XB61-1-bethe-salpeter')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

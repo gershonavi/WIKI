@@ -2191,3 +2191,10 @@
 - Validity: no criterion is given for when the linear expansion is adequate; the ratio of the quadratic to the linear Taylor term is ½ tan φ₀ (y/a), i.e. ≈ 8 % at 45° for y = 1000 km.
 - The equatorial β-plane (f = βy, β = 2Ω/a, equatorial deformation radius √(c/β)) is a standard special case and is not mentioned.
 - Status: proposed, not yet edited.
+
+## 641. Bethe–Salpeter equation
+- Derivation: the article says the Ansatz is plugged into the Dyson equation and "on both sides of the term a pole appears", then "comparing the residues yields Ψ = S₁S₂K₁₂Ψ". The residue comparison actually gives ΨΨ̄ = S₁S₂K₁₂ΨΨ̄ (the free term S₁S₂ and the regular part drop out); one then strips Ψ̄. Stating that the regular part of G is dropped would make the step correct.
+- "In the rainbow-ladder approximation this Interaction kernel does not depend on the total momentum": true for the ladder kernel in the usual momentum routing, but the sentence reads as a general property; it should be qualified.
+- The article gives no worked example. A solvable case (contact kernel, 1+1 dimensions: 4πm²Π = 2θ/sin 2θ with M = 2m sin θ) and the positronium hyperfine check (7/6 α²cR∞ = 204.39 GHz at leading order, 203.381 GHz with the Karplus–Klein term, measured 203.389 10(74) GHz) would show what the equation does.
+- "Normalizations to the charge and energy-momentum tensor" — no source given; also "Interaction kernel" capitalised mid-sentence.
+- Status: proposed, not yet edited.

@@ -752,7 +752,7 @@
 - [x] Bell's spaceship paradox
 - [x] Beltrami identity
 - [x] Beta plane
-- [ ] Bethe–Salpeter equation
+- [x] Bethe–Salpeter equation
 - [ ] Betz's law
 - [ ] Bickley jet
 - [ ] Biexciton
