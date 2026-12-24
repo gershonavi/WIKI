@@ -1936,6 +1936,6 @@
 ## 600. Atomic manipulation
 - Lead: "The first demonstration of atomic manipulation was done by IBM scientists in 1989" — it would help to say what was done (Eigler and Schweizer, 35 Xe atoms on Ni(110) at about 4 K; published in Nature 1990).
 - Lead: "moving single atoms on a substrate using a scanning tunneling microscope" — atomic manipulation is also done with atomic force microscopes (e.g. Sugimoto et al., Si and Sn at room temperature), so "usually" would be more accurate than an exclusive definition.
-- Notable experiments: "the Kondo signature of an adatom was reflected from one focus to another" — the projected signal at the empty focus is weaker (about one-eighth in the original report); the sentence reads as if it were fully transferred.
+- Notable experiments: "the Kondo signature of an adatom was reflected from one focus to another" — the projected signal at the empty focus is weaker than at the occupied one; the sentence reads as if it were fully transferred.
 - The article never explains why the experiments are done at liquid-helium temperature (thermal hopping), or the exponential distance dependence that makes tip-height control work.
 - Status: proposed, not yet edited.
