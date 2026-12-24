@@ -38,7 +38,7 @@ theorem surface_state_within : lamBar.mem (lamF 0.38 0.44) := by
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
   have hc : cSq 0.38 0.44 = 4 * 1.054571817e-34 ^ 2 / (2 * 0.38 * 9.1093837015e-31 * 0.44 * 1.602176634e-19) * 1e20 := by
-    unfold cSq hbarJ meKg e; rfl
+    unfold cSq hbarJ meKg e <;> rfl
   have c1 : (91.0 : ℝ) < cSq 0.38 0.44 := by rw [hc]; norm_num
   have c2 : cSq 0.38 0.44 < (91.4 : ℝ) := by rw [hc]; norm_num
   unfold lamBar lamF
@@ -53,7 +53,7 @@ theorem surface_state_within : lamBar.mem (lamF 0.38 0.44) := by
 theorem free_mass_excluded : ¬ lamBar.mem (lamF 1 0.44) := by
   have p2 := Real.pi_lt_d6
   have hc : cSq 1 0.44 = 4 * 1.054571817e-34 ^ 2 / (2 * 1 * 9.1093837015e-31 * 0.44 * 1.602176634e-19) * 1e20 := by
-    unfold cSq hbarJ meKg e; rfl
+    unfold cSq hbarJ meKg e <;> rfl
   have c2 : cSq 1 0.44 < (34.8 : ℝ) := by rw [hc]; norm_num
   have hp : 0 < Real.pi := Real.pi_pos
   have hs : lamF 1 0.44 < 28 := by
