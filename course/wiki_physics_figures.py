@@ -33222,6 +33222,36 @@ def xa84_archaeoacoustics():
     a2.legend(fontsize=8)
     save('XA84-1-archaeoacoustics')
 
+
+@fig('XA85-1-area-density')
+def xa85_area_density():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(13, 4.0))
+    H, rho0 = 8.4, 1.225
+    z = np.linspace(0, 40, 400)
+    frac = 1 - np.exp(-z / H)
+    a1.plot(frac * 100, z, color=BLUE, lw=2)
+    a1.axhline(H * np.log(2), color=INK, ls=':', lw=1)
+    a1.text(3, H * np.log(2) + 0.8, 'half the column below 5.8 km', fontsize=8)
+    a1.set_xlabel('share of air column below height (%)')
+    a1.set_ylabel('height z (km)')
+    a1.set_title('column density of an isothermal atmosphere\n(rho0 = 1.225 kg/m3, H = 8.4 km)', fontsize=10)
+    mu = {'water': (0.07072, 1.0, BLUE), 'aluminium': (0.06146, 2.699, GREEN), 'lead': (0.07102, 11.35, RED)}
+    x = np.linspace(0, 30, 300)
+    for k, (m, d, col) in mu.items():
+        a2.plot(x, np.exp(-m * d * x), color=col, lw=2, label=k)
+    a2.set_xlabel('thickness (cm)')
+    a2.set_ylabel('transmitted fraction of 1 MeV gamma rays')
+    a2.set_title('versus linear thickness', fontsize=10)
+    a2.set_yscale('log'); a2.legend(fontsize=8)
+    s = np.linspace(0, 60, 300)
+    for k, (m, d, col) in mu.items():
+        a3.plot(s, np.exp(-m * s), color=col, lw=2, label=k)
+    a3.set_xlabel('area density (g/cm2)')
+    a3.set_title('versus area density: curves nearly merge', fontsize=10)
+    a3.set_yscale('log'); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XA85-1-area-density')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

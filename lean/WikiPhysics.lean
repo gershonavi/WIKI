@@ -603,3 +603,4 @@ import WikiPhysics.ApparentWeight
 import WikiPhysics.AppletonHartree
 import WikiPhysics.ApsidalPrecession
 import WikiPhysics.Archaeoacoustics
+import WikiPhysics.AreaDensity
