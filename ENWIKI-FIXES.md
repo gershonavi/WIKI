@@ -2028,3 +2028,9 @@
 - The article never defines the quantity: the available energy is the invariant mass √s of the colliding pair, s = m₁² + m₂² + 2(E₁E₂ − p₁·p₂). Without it the contrast between fixed-target (√s ≈ √(2mE)) and collider (√s = 2E) experiments, which is the main point, is missing.
 - "In early accelerators both colliding particles usually survived after the collision, so the available energy was the total kinetic energy ... in the center-of-momentum frame" — survival is a property of the reaction, not of the accelerator era; fixed-target experiments also produced new particles (e.g. antiprotons at the Bevatron, threshold T = 6 m_p c²) with the beam and target nucleons surviving.
 - Status: proposed, not yet edited.
+
+## 614. B − L
+- Details: "Unlike baryon number alone or lepton number alone, this hypothetical symmetry would not be broken by chiral anomalies or gravitational anomalies, as long as this symmetry is global" — for the Standard Model fields alone, the [U(1)_{B−L}]³ and gravitational anomalies of a *gauged* B − L do not cancel (each is −1 per generation); a right-handed neutrino per generation is needed. The sentence would be clearer if it said this.
+- Relation to neutrinos: "Neutron-antineutron oscillations and specific nucleon–antinucleon conversion processes may be accessible through electron–deuteron scattering" — it does not say that n–n̄ oscillation changes B − L by 2, which is the reason it belongs in the article; neutrinoless double beta decay (ΔL = 2) is not mentioned at all.
+- Details: the relation X + 2Y_W = 5(B − L) holds only with the convention Q = T₃ + Y_W/2 and a particular sign/normalisation of X (X = 1 on the 10, −3 on the 5̄, 5 on the singlet); the article does not state either.
+- Status: proposed, not yet edited.

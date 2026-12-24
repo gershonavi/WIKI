@@ -725,7 +725,7 @@
 - [x] Autocollimation
 - [x] Autocollimator
 - [x] Available energy (particle collision)
-- [ ] B − L
+- [x] B − L
 - [ ] Back-reaction
 - [ ] Background noise
 - [ ] Backscatter

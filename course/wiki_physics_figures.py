@@ -34787,6 +34787,35 @@ def xb33_available_energy():
     fig_.tight_layout()
     save('XB33-1-available-energy')
 
+@fig('XB34-1-b-minus-l')
+def xb34_b_minus_l():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    names = ['u, d', 'e-, nu', 'p', 'n', 'pi', 'e+', 'nu-bar']
+    B = [1/3, 0, 1, 1, 0, 0, 0]; L = [0, 1, 0, 0, 0, -1, -1]
+    x = np.arange(len(names)); w = 0.27
+    a1.bar(x - w, B, w, color=BLUE, label='B'); a1.bar(x, L, w, color=ORANGE, label='L')
+    a1.bar(x + w, np.array(B) - np.array(L), w, color=GREEN, label='B - L')
+    a1.axhline(0, color='gray', lw=0.8)
+    a1.set_xticks(x); a1.set_xticklabels(names, fontsize=8); a1.set_ylabel('quantum number')
+    a1.set_title('baryon number, lepton number and B - L', fontsize=10); a1.legend(fontsize=8)
+    # 2: proton lifetime estimate
+    hb, yr, mp = 6.582119569e-25, 3.15576e7, 0.93827208816
+    M = np.logspace(14, 17, 300)
+    for al, col in [(1 / 40, BLUE), (1 / 25, ORANGE)]:
+        a2.loglog(M, M ** 4 / (al ** 2 * mp ** 5) * hb / yr, color=col, lw=2, label='M^4 / (alpha^2 m_p^5), alpha = 1/%d' % round(1 / al))
+    a2.axhline(2.4e34, color=RED, ls='--', lw=1.5, label='Super-K: p -> e+ pi0 above 2.4e34 yr')
+    a2.set_xlabel('mass of the heavy boson M_X (GeV)'); a2.set_ylabel('proton lifetime estimate (years)')
+    a2.set_title('order-of-magnitude estimate vs bound', fontsize=10); a2.legend(fontsize=8)
+    # 3: seesaw
+    MR = np.logspace(8, 16, 300)
+    for mD, col in [(1, GREEN), (10, BLUE), (100, ORANGE)]:
+        a3.loglog(MR, mD ** 2 / MR * 1e9, color=col, lw=2, label='m_D = %g GeV' % mD)
+    a3.axhspan(0.009, 0.06, color=RED, alpha=0.15, label='0.009-0.06 eV (oscillation scales)')
+    a3.set_xlabel('right-handed neutrino mass M_R (GeV)'); a3.set_ylabel('light neutrino mass m_D^2 / M_R (eV)')
+    a3.set_title('seesaw: breaking B - L at M_R', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB34-1-b-minus-l')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
