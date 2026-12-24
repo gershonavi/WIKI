@@ -1803,3 +1803,9 @@
 - "Для разбавленных растворов эти лини можно считать прямыми" — typo "линии".
 - The original TJRC reference (Tiller, Jackson, Rutter & Chalmers 1953) and Mullins–Sekerka (1964) are not named although both results are described.
 - Status: proposed, not yet edited.
+
+## 581. (ru.wikipedia) Магнитоакустическая эмиссия
+- "При необратимых смещениях нечётных доменных границ" and "перестройкой нечётных доменов" — "нечётных" (odd) is presumably a corruption of "не-180-градусных" (non-180° walls); 180° walls produce no magnetostrictive strain change since λ(θ+π) = λ(θ).
+- "пока для регистрации ... не начали использовать пьезокерамические преобразователи" — fine, but the year 1974 and "Хипс" (1924) need sources; the 1924 observer's name should be given in the original spelling.
+- "представляющих сумму" — agreement error ("представляющей").
+- Status: proposed, not yet edited.

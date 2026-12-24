@@ -33693,6 +33693,37 @@ def xa99_constitutional_supercooling():
     fig_.tight_layout()
     save('XA99-1-constitutional-supercooling')
 
+
+@fig('XB01-1-magnetoacoustic-emission')
+def xb01_magnetoacoustic_emission():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    th = np.linspace(0, 360, 721)
+    lam = 1.5 * 20.7 * (np.cos(np.radians(th)) ** 2 - 1 / 3)
+    a1.plot(th, lam, color=BLUE, lw=2, label='strain along the axis, lambda_100 = 20.7e-6')
+    for a, b, col, lab in [(0, 180, GREEN, '180 deg wall: no strain change'), (0, 90, RED, '90 deg wall: strain jump 31 ppm')]:
+        a1.annotate('', xy=(b, 1.5 * 20.7 * (np.cos(np.radians(b)) ** 2 - 1 / 3)),
+                    xytext=(a, 1.5 * 20.7 * (np.cos(np.radians(a)) ** 2 - 1 / 3)),
+                    arrowprops=dict(arrowstyle='->', color=col, lw=1.5))
+        a1.plot([], [], color=col, label=lab)
+    a1.set_xlabel('angle between magnetisation and measuring axis (deg)')
+    a1.set_ylabel('magnetostrictive strain (10^-6)')
+    a1.set_title('why only non-180 deg domain walls emit sound', fontsize=10)
+    a1.set_ylim(-13, 40)
+    a1.legend(fontsize=7.5, loc='upper center')
+    rng = np.random.default_rng(3)
+    H = np.linspace(-1, 1, 2000)
+    rate = np.exp(-((np.abs(H) - 0.15) / 0.12) ** 2) + 0.3 * np.exp(-((np.abs(H) - 0.7) / 0.15) ** 2)
+    sig = rng.normal(0, 1, H.size) * rate
+    a2.plot(H, sig, color=INK, lw=0.5)
+    a2.plot(H, 3 * rate, color=RED, lw=1.5, label='envelope (schematic)')
+    a2.set_xlabel('applied field (relative to saturation)'); a2.set_ylabel('acoustic signal (arbitrary)')
+    a2.set_title('schematic magnetoacoustic emission during one field sweep', fontsize=10)
+    a2.text(-0.95, 2.6, 'wall motion\nnear the coercive field', fontsize=8)
+    a2.text(0.45, 1.6, 'domain rotation', fontsize=8)
+    a2.legend(fontsize=8, loc='lower right')
+    fig_.tight_layout()
+    save('XB01-1-magnetoacoustic-emission')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
