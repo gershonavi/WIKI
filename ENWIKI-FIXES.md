@@ -1955,3 +1955,10 @@
 - Molecular physics: "pure rotational spectra are in the far infrared region (about 30 - 150 μm)" — only for light hydrides; for most molecules they lie in the microwave/millimetre range (e.g. CO J = 0→1 at 2.6 mm).
 - Atomic and molecular physics: "electronic properities" — typo.
 - Status: proposed, not yet edited.
+
+## 603. Attenuation coefficient
+- Overview: "Generally, for electromagnetic radiation, the higher the energy of the incident photons ... the lower the corresponding attenuation coefficient will be" — not true at absorption edges (μ jumps up when the photon energy passes a shell binding energy) or above ~10 MeV in heavy elements, where pair production makes μ rise again.
+- Section heading "Naperian attenuation" introduces the *decadic* coefficient and misspells "Napierian".
+- Napierian and decadic: "Engineers use these equations predict how much shielding" — missing "to".
+- Beer–Lambert section: "The attenuation of light as it moves through a thin layer ... is proportional to the layer thickness d, and the initial intensity I0" — this is the attenuation *in a thin layer* (dI = −μ I dz); the exponential then follows by integration, which the article does not show.
+- Status: proposed, not yet edited.

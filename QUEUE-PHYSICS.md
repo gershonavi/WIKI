@@ -714,7 +714,7 @@
 - [x] Atomic manipulation
 - [x] Atomic spacing
 - [x] Atomic, molecular, and optical physics
-- [ ] Attenuation coefficient
+- [x] Attenuation coefficient
 - [ ] Attosecond physics
 - [ ] Atwood machine
 - [ ] Audio frequency
