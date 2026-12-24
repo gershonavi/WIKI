@@ -33668,6 +33668,31 @@ def xa98_drain_vortex():
     fig_.tight_layout()
     save('XA98-1-drain-vortex')
 
+
+@fig('XA99-1-constitutional-supercooling')
+def xa99_constitutional_supercooling():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    z = np.linspace(0, 4, 400)
+    a1.plot(z, 1 - np.exp(-z), color=INK, lw=2.2, label='liquidus temperature  1 - exp(-z)')
+    for B, col in [(0.3, RED), (0.6, ORANGE), (1.0, GREEN), (1.5, BLUE)]:
+        a1.plot(z, B * z, color=col, lw=1.6, label='actual temperature, B = %.1f' % B)
+    zz = np.linspace(0, 3.5, 300)
+    a1.fill_between(zz, 0.3 * zz, 1 - np.exp(-zz), where=(1 - np.exp(-zz) > 0.3 * zz), color=RED, alpha=0.15)
+    a1.text(1.2, 0.2, 'supercooled zone\n(B = 0.3)', color=RED, fontsize=8)
+    a1.set_xlim(0, 4); a1.set_ylim(0, 1.3)
+    a1.set_xlabel('distance from the front z = x V / D'); a1.set_ylabel('dimensionless temperature')
+    a1.set_title('test for constitutional supercooling: B < 1', fontsize=10)
+    a1.legend(fontsize=7.5, loc='upper left')
+    x = np.linspace(0, 5, 300)
+    for k, col in [(0.1, RED), (0.3, ORANGE), (0.7, BLUE)]:
+        a2.plot(x, 1 + (1 - k) / k * np.exp(-x), color=col, lw=2, label='k = %.1f  (C(0) = C0/k)' % k)
+    a2.axhline(1, color=INK, ls=':', lw=1)
+    a2.set_xlabel('distance from the front in units of D / V'); a2.set_ylabel('impurity concentration C / C0')
+    a2.set_title('steady-state solute pile-up ahead of the front', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XA99-1-constitutional-supercooling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1796,3 +1796,10 @@
 - "число Россби слишком велико" is asserted without numbers; a one-line estimate (U ≈ 1 cm/s, L ≈ 0.5 m, f ≈ 7e-5 s^-1 → Ro ≈ 300) would make it concrete.
 - "Есть наблюдение, что ... однако в тексте статьи не приводится данных" — refers to "the article" without saying which (source missing).
 - Status: proposed, not yet edited.
+
+## 580. (ru.wikipedia) Концентрационное переохлаждение
+- "Если в уравнение линии ликвидуса, T_L = T0 − mC ..." and later "ΔT(x) = m(k−1)(C0/k)[1−exp(−xV/D)] − Gx": sign conventions switch between m as a signed slope and m as a positive magnitude; with T_L = T0 − mC (m > 0) the prefactor should be m(1 − k)C0/k.
+- "в характерных длинах DV" — should be D/V.
+- "При E > ΔE"-type issues not present; but "Для разбавленных растворов эти лини можно считать прямыми" — typo "линии".
+- The original TJRC reference (Tiller, Jackson, Rutter & Chalmers 1953) and Mullins–Sekerka (1964) are not named although both results are described.
+- Status: proposed, not yet edited.
