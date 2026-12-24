@@ -1962,3 +1962,13 @@
 - Napierian and decadic: "Engineers use these equations predict how much shielding" — missing "to".
 - Beer–Lambert section: "The attenuation of light as it moves through a thin layer ... is proportional to the layer thickness d, and the initial intensity I0" — this is the attenuation *in a thin layer* (dI = −μ I dz); the exponential then follows by integration, which the article does not show.
 - Status: proposed, not yet edited.
+
+## 604. Attosecond physics
+- SFA section: "|ψ(t)⟩ = e^{−i∫H0 dt}|0⟩ = e^{I_P t'}|0⟩" — the imaginary unit is missing; it should be e^{+i I_P t'}|0⟩.
+- SFA section: the Volkov evolution is written e^{−i∫(p + A)² dt''}; the factor 1/2 of the kinetic energy is missing (the action S(t,t′) given just below has it).
+- Eq. (1.3): "|c_p(t)|² is the probability amplitude" — c_p is the amplitude; |c_p|² is the probability.
+- Eq. (1.0) is said to be "in atomic units" but still carries ħ; and the SFA equation reuses the label (1.4).
+- Eq. (1.1): the propagator e^{−i∫H dt'} needs time ordering, since H(t) at different times does not commute.
+- "This process is entirely time-reversible, i.e. can also occur in the opposite order" — unclear and unsupported as written.
+- Pulse generation: "a more available spectral bandwidth means a potentially shorter pulse duration as this means that there are more high-energy/short-wavelength photons present" — conflates bandwidth with central photon energy; the relevant limit is the time–bandwidth product (0.441 for a Gaussian).
+- Status: proposed, not yet edited.

@@ -34427,6 +34427,44 @@ def xb23_attenuation_coefficient():
     fig_.tight_layout()
     save('XB23-1-attenuation-coefficient')
 
+@fig('XB24-1-attosecond-physics')
+def xb24_attosecond_physics():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    # 1: 1s-2p quantum beat
+    T = 405.5; t = np.linspace(0, 1500, 800)
+    a1.plot(t, np.cos(2 * np.pi * t / T), color=BLUE, lw=2, label='<z>(t) / <z>max for (1s + 2p0)/sqrt 2')
+    for k in range(1, 4):
+        a1.axvline(k * T, color='gray', ls=':', lw=1)
+    a1.text(T * 1.02, -1.05, 'T = 405.5 as', fontsize=8)
+    a1.set_xlabel('time (as)'); a1.set_ylabel('dipole (normalised)')
+    a1.set_ylim(-1.2, 1.6); a1.set_title('hydrogen 1s-2p superposition: T = h / 10.2 eV', fontsize=10); a1.legend(fontsize=8, loc='upper center')
+    # 2: three-step model return energy
+    phis = np.linspace(0.005, 1.55, 600); Ek = []; tr = []
+    for p0 in phis:
+        ph = np.linspace(p0 + 1e-5, p0 + 2 * np.pi, 6000)
+        x = np.cos(ph) - np.cos(p0) + (ph - p0) * np.sin(p0)
+        s = np.where(np.sign(x[1:]) != np.sign(x[:-1]))[0]
+        if len(s):
+            Ek.append(2 * (np.sin(ph[s[0]]) - np.sin(p0)) ** 2); tr.append(np.degrees(ph[s[0]]))
+        else:
+            Ek.append(np.nan); tr.append(np.nan)
+    a2.plot(np.degrees(phis), Ek, color=BLUE, lw=2, label='return energy / U_p (classical)')
+    a2.axhline(3.17, color=RED, ls='--', lw=1.5, label='maximum 3.17 U_p at birth phase 18 deg')
+    a2.set_xlabel('birth phase after field crest (deg)'); a2.set_ylabel('kinetic energy at return / U_p')
+    a2.set_ylim(0, 4); a2.set_title('three-step model: the 3.17 U_p cutoff', fontsize=10); a2.legend(fontsize=8, loc='upper right')
+    # 3: streaking trace, neon, 800 nm, 5 TW/cm2
+    hb = 6.582119569e-16; w = 2 * np.pi * 2.99792458e8 / 800e-9
+    Up = 9.33e-14 * 5e12 * 0.64; W0 = 33 * 1.5498 - 21.565
+    tau = np.linspace(-8, 8, 600)  # fs
+    A = np.cos(w * tau * 1e-15) * np.exp(-2 * np.log(2) * (tau / 7) ** 2)
+    W = W0 + 2 * np.sqrt(2 * W0 * Up) * A + 2 * Up * A ** 2
+    a3.plot(tau, W, color=BLUE, lw=2, label='final energy vs delay (classical streaking)')
+    a3.axhline(W0, color='gray', ls=':', lw=1)
+    a3.set_xlabel('XUV-IR delay (fs)'); a3.set_ylabel('photoelectron energy (eV)')
+    a3.set_title('Ne, 800 nm, 5 TW/cm^2: swing about +-8 eV', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB24-1-attosecond-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
