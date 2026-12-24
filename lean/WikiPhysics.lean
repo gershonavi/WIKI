@@ -630,3 +630,4 @@ import WikiPhysics.AtmosphericMethane
 import WikiPhysics.AtmosphericOptics
 import WikiPhysics.AtmosphericRadiativeTransfer
 import WikiPhysics.AtmosphericThermodynamics
+import WikiPhysics.AtmosphericWindow
