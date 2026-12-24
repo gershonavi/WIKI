@@ -1924,3 +1924,11 @@
 - X-ray form factors: "there is very little contrast between elements adjacent to each other in the periodic table" — true, but it would help to state the classic example (K⁺ and Cl⁻, isoelectronic, give nearly vanishing odd reflections in KCl).
 - Lead: the definition f(Q) = ∫ρ e^{iQ·r} d³r is given without saying that it is the first Born approximation; for neutrons the article later says "neutrons do not have a form factor", which applies only to nuclear scattering.
 - Status: proposed, not yet edited.
+
+## 599. Atomic layer deposition
+- Metal ALD: the overall tungsten reaction is written "WF6 + Si2H6 → W + SiF3H + 2 H2", which is not balanced (F 6 vs 3, Si 2 vs 1, H 6 vs 5). It should be "WF6 + Si2H6 → W + 2 SiF3H + 2 H2", which is also the sum of the two surface reactions given just above it.
+- Magnetic recording heads: "utilize electric fields to polarize particles" — a write head magnetises the medium with a magnetic field, not an electric field.
+- Catalytic SiO2 ALD: "Typical catalysts for SiO2 ALD include Lewis bases such as NH3 or pyridine and SiO2;" — SiO2 is the product, not a catalyst; the sentence is garbled.
+- Microelectronics: the 45 nm / 65 nm "expected" statements are long out of date (already tagged {{Update inline}}).
+- Surface reaction mechanisms: "R is the rate of adsorption, S is the sticking probability, and F is the incident molar flux" — the Langmuir form S(θ) = S0(1 − θ) and the resulting exponential saturation would make the "S changes with time" statement quantitative.
+- Status: proposed, not yet edited.

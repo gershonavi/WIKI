@@ -34237,6 +34237,36 @@ def xb18_atomic_form_factor():
     fig_.tight_layout()
     save('XB18-1-atomic-form-factor')
 
+@fig('XB19-1-atomic-layer-deposition')
+def xb19_atomic_layer_deposition():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.4))
+    # 1: Langmuir saturation of one half-cycle
+    L = np.logspace(-1, 4, 400)          # exposure in langmuir
+    F1 = 2.39e14                          # TMA molecules per cm2 per langmuir (300 K)
+    ns = 4.0e14                           # saturation density, Al per cm2
+    for S0, col in [(1.0, BLUE), (1e-2, ORANGE), (1e-3, RED)]:
+        a1.semilogx(L, 1 - np.exp(-S0 * F1 * L / ns), color=col, lw=2, label='initial sticking S0 = %g' % S0)
+    a1.axhline(0.99, color='gray', ls=':', lw=1)
+    a1.set_xlabel('TMA exposure (langmuir = 1e-6 Torr s)'); a1.set_ylabel('coverage theta = 1 - exp(-S0 F t / n_s)')
+    a1.set_title('one half-cycle saturates, then stops', fontsize=10); a1.legend(fontsize=8)
+    # 2: thickness vs cycles, ALD window inset-style second axis
+    N = np.arange(0, 501)
+    a2.plot(N, 0.11 * N, color=BLUE, lw=2, label='Al2O3: 0.11 nm per cycle')
+    a2.plot(N, 0.135 * N, color=GREEN, lw=2, label='SiO2 (catalysed): 0.135 nm per cycle')
+    a2.plot(N, np.clip(0.11 * (N - 20), 0, None), color=RED, ls='--', lw=1.5, label='Al2O3 with 20-cycle nucleation delay')
+    a2.set_xlabel('number of cycles N'); a2.set_ylabel('film thickness (nm)')
+    a2.set_title('thickness is set by counting cycles', fontsize=10); a2.legend(fontsize=8)
+    # 3: trench exposure ratio
+    a = np.logspace(0, 2.3, 300)
+    a3.loglog(a, 0.75 * a ** 2, color=BLUE, lw=2, label='slit, Knudsen diffusion: t / t_flat = 3 a^2 / 4')
+    for ar, txt in [(40, 'coupler trench 100 nm x 4 um'), (100, 'a = 100')]:
+        a3.plot([ar], [0.75 * ar ** 2], 'o', color=RED)
+        a3.annotate(txt + ': %d x' % round(0.75 * ar ** 2), (ar, 0.75 * ar ** 2), textcoords='offset points', xytext=(-150, 8), fontsize=8)
+    a3.set_xlabel('aspect ratio a = depth / width'); a3.set_ylabel('dose time relative to a flat wafer')
+    a3.set_title('deep trenches need much longer doses', fontsize=10); a3.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XB19-1-atomic-layer-deposition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
