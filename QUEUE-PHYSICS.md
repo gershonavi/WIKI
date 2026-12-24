@@ -694,7 +694,7 @@
 - [x] Astrophysical X-ray source
 - [x] Asymptotic freedom
 - [x] Asymptotic homogenization
-- [ ] Asymptotically flat spacetime
+- [x] Asymptotically flat spacetime
 - [ ] Atmospheric diffraction
 
 ### ויקיפדיה הרוסית — ערכי פיזיקה בלי מקבילה באנגלית ובעברית

@@ -1761,3 +1761,10 @@
 - "differential equations with random coefficients which statistical properties are the same" — "whose statistical properties".
 - The article never gives the one example everyone uses: in 1-D the cell problem gives A* = ⟨1/A⟩^{-1} (harmonic mean), and for laminates the arithmetic/harmonic means along/across the layers (Wiener bounds). Adding these would make the abstract formula concrete.
 - Status: proposed, not yet edited.
+
+## 575. Asymptotically flat spacetime
+- Coordinate-dependent definition: "lim_{r→∞} h_ab = O(1/r)" mixes a limit with an order symbol; should read "h_ab = O(1/r) as r → ∞" (likewise for the derivatives).
+- Coordinate-free definition: "Roger Penrose imported from algebraic geometry the essential innovation, now called conformal compactification" — conformal compactification comes from conformal (differential) geometry, not algebraic geometry. Similarly in Applications, "concepts from algebraic geometry and differential topology" — differential geometry is meant.
+- "assuming asymptotical flatness" — "asymptotic flatness".
+- The article could add the standard check: isotropic Schwarzschild has h = 2M/r + O(1/r^2), and the ADM surface integral returns M.
+- Status: proposed, not yet edited.

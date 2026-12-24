@@ -33525,6 +33525,44 @@ def xa93_homogenization():
     fig_.tight_layout()
     save('XA93-1-homogenization')
 
+
+@fig('XA94-1-asymptotically-flat')
+def xa94_asymptotically_flat():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.6))
+    r = np.logspace(0, 4, 300)  # in units of GM/c^2
+    M = 1.0
+    htt = 1 - (1 - M / (2 * r)) ** 2 / (1 + M / (2 * r)) ** 2
+    hij = (1 + M / (2 * r)) ** 4 - 1
+    a1.loglog(r, htt, color=BLUE, lw=2, label='|h_tt| (isotropic Schwarzschild)')
+    a1.loglog(r, hij, color=RED, lw=2, label='h_xx = h_yy = h_zz')
+    a1.loglog(r, 2 * M / r, color=INK, ls=':', lw=1.5, label='2M/r')
+    rr = r[1:]
+    a1.loglog(rr, np.abs(np.diff(htt) / np.diff(r)), color=GREEN, lw=1.5, label='|d h_tt / dr| (falls as 1/r^2)')
+    a1.set_xlabel('isotropic radius r (units of GM/c^2)')
+    a1.set_ylabel('metric perturbation')
+    a1.set_title('Schwarzschild: h = O(1/r), dh = O(1/r^2)', fontsize=10)
+    a1.legend(fontsize=7.5)
+    # Penrose diagram of Minkowski space
+    a2.plot([0, np.pi / 2, 0, 0], [-np.pi / 2, 0, np.pi / 2, -np.pi / 2], color=INK, lw=2)
+    s = np.linspace(-60, 60, 4000)
+    for t0 in [-4, -2, -1, 0, 1, 2, 4]:
+        rr = np.linspace(0, 60, 3000)
+        u, v = np.arctan(t0 + rr), np.arctan(t0 - rr)
+        a2.plot((u - v) / 2, (u + v) / 2, color=BLUE, lw=0.8)
+    for r0 in [0.5, 1, 2, 4]:
+        tt = s
+        u, v = np.arctan(tt + r0), np.arctan(tt - r0)
+        a2.plot((u - v) / 2, (u + v) / 2, color=RED, lw=0.8)
+    a2.text(np.pi / 4 + 0.05, np.pi / 4 + 0.05, 'future null infinity', fontsize=8, rotation=-45)
+    a2.text(np.pi / 4 + 0.05, -np.pi / 4 - 0.15, 'past null infinity', fontsize=8, rotation=45)
+    a2.text(np.pi / 2 + 0.04, -0.03, 'i0', fontsize=9)
+    a2.text(-0.05, np.pi / 2 + 0.05, 'i+', fontsize=9)
+    a2.text(-0.05, -np.pi / 2 - 0.15, 'i-', fontsize=9)
+    a2.set_xlim(-0.2, 2.0); a2.set_ylim(-1.8, 1.8); a2.set_aspect('equal'); a2.axis('off')
+    a2.set_title('conformal compactification of Minkowski space\n(blue: constant t, red: constant r)', fontsize=10)
+    fig_.tight_layout()
+    save('XA94-1-asymptotically-flat')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
