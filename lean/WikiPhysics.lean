@@ -618,3 +618,4 @@ import WikiPhysics.WearlessFriction
 import WikiPhysics.GunnEffect
 import WikiPhysics.DrainVortex
 import WikiPhysics.ConstitutionalSupercooling
+import WikiPhysics.MagnetoacousticEmission
