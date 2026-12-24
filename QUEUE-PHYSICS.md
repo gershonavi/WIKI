@@ -677,7 +677,7 @@
 - [x] Anti-symmetric operator
 - [x] Antibubble
 - [x] Antimatter tests of Lorentz violation
-- [ ] Antiresonance
+- [x] Antiresonance
 - [ ] Anyon
 - [ ] Apparent horizon
 - [ ] Apparent viscosity

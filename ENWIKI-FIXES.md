@@ -1647,3 +1647,9 @@
 - BASE 2017: "This measurement represents the first time that a property of antimatter is known more precisely than the equivalent property in matter" - this was true only briefly; the same group measured the proton moment to 0.3 ppb later in 2017 (Science 358, 1081).
 - Penning-trap section omits the 2022 BASE antiproton/proton charge-to-mass comparison, R = 1.000000000003(16) (Nature 601, 53), which supersedes the 1999 result quoted.
 - Status: proposed, not yet edited.
+
+## 558. Antiresonance
+- Coupled oscillators: the complex variable for oscillator 2 is written alpha_2 = omega_2 x_2 + i p_2 / m_1; it should be p_2 / m_2.
+- "The term antiresonance is used in electrical engineering for a even-numbered resonances in single oscillators that have similar effects" - garbled; in electrical engineering antiresonance is the parallel (current) resonance of an LC tank, not "even-numbered resonances".
+- The article never states where the antiresonance lies in its own model: the numerator of alpha_1,ss vanishes (for small gamma_2) at Delta_2 = 0, i.e. at the undriven oscillator's own frequency omega_2 - which is the "fixed excitation point" result quoted later.
+- Status: proposed, not yet edited.
