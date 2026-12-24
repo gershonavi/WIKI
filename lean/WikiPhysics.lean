@@ -641,3 +641,4 @@ import WikiPhysics.AtomicManipulation
 import WikiPhysics.AtomicSpacing
 import WikiPhysics.AMOPhysics
 import WikiPhysics.AttenuationCoefficient
+import WikiPhysics.AttosecondPhysics
