@@ -5,7 +5,7 @@ import WikiPhysics.Basic
 
 * Experimental axioms: vacuum permittivity ε₀ = 8.8541878188(14) × 10⁻¹² F/m and electron mass
   m_e = 9.1093837139(28) × 10⁻³¹ kg (CODATA 2022); e is exact.
-* Propagated: the plasma-frequency constant f_p²/N = e²/(4π² ε₀ m_e) lies in [80.61, 80.62] m³/s²
+* Propagated: the plasma-frequency constant f_p²/N = e²/(4π² ε₀ m_e) lies in [80.61, 80.63] m³/s²
   (f_p ≈ 8.98 √N Hz), and the gyrofrequency per tesla e/(2π m_e) in [2.799, 2.800] × 10¹⁰ Hz/T.
   Propagation only.
 * Theory (algebra): for propagation across B the '+' root gives n² = 1 − X (O mode); along B,
