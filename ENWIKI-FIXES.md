@@ -1833,3 +1833,9 @@
 - The integral and differential coefficients are introduced without noting how they relate (for constant δ_r, P_t = P_0 exp(δ_r Δt), so Δ_r ≈ δ_r only for small δ_r Δt).
 - No numerical example; standard ones are the copper TCR (3.93e-3 1/K) and the ≈ −2 mV/K drift of a silicon diode, dV/dT = (V − E_g/q)/T − 3k/q.
 - Status: proposed, not yet edited.
+
+## 586. (ru.wikipedia) Тензоэффект
+- "сопротивление проводника ... зависит (при неизменном объеме) от его длины" — only for ν = 0.5; in general dR/R = (1 + 2ν)ε + dρ/ρ, and for metals (ν ≈ 0.3) the geometric part is ≈ 1.6.
+- The stub omits the piezoresistance coefficients (Smith 1954: p-Si π44 ≈ 138e-11 1/Pa), which give gauge factors ≈ 100–150 in silicon.
+- An English article exists ("Piezoresistive effect") but is not linked from this page.
+- Status: proposed, not yet edited.

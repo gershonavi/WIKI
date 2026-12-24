@@ -33821,6 +33821,31 @@ def xb05_temperature_drift():
     fig_.tight_layout()
     save('XB05-1-temperature-drift')
 
+
+@fig('XB06-1-piezoresistive')
+def xb06_piezoresistive():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    names = ['constantan', 'platinum', 'nickel', 'p-Si [110]', 'n-Si [100]']
+    geom = [1.66, 1.78, 1.62, 1.56, 1.56]
+    total = [2.05, 6.0, -12.0, 117.0, -133.0]
+    x = np.arange(len(names))
+    a1.bar(x - 0.2, geom, 0.4, color=BLUE, label='geometric part 1 + 2 nu')
+    a1.bar(x + 0.2, total, 0.4, color=RED, label='measured gauge factor (typical)')
+    a1.set_xticks(x); a1.set_xticklabels(names, fontsize=8)
+    a1.axhline(0, color=INK, lw=0.8)
+    a1.set_yscale('symlog', linthresh=3)
+    a1.set_ylabel('gauge factor (symlog scale)')
+    a1.set_title('metals: mostly geometry; semiconductors: resistivity change', fontsize=10)
+    a1.legend(fontsize=8)
+    eps = np.linspace(0, 1e-3, 100)
+    for GF, col, lab in [(2.0, BLUE, 'metal foil, GF = 2'), (117, RED, 'p-Si, GF = 117')]:
+        a2.plot(eps * 1e6, GF * eps * 100, color=col, lw=2, label=lab)
+    a2.set_yscale('log'); a2.set_xlabel('strain (microstrain)'); a2.set_ylabel('dR/R (%)')
+    a2.set_title('resistance change for a given strain', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB06-1-piezoresistive')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
