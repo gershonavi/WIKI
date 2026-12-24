@@ -625,3 +625,4 @@ import WikiPhysics.SpinSeebeck
 import WikiPhysics.TemperatureDrift
 import WikiPhysics.PiezoresistiveEffect
 import WikiPhysics.FountainEffect
+import WikiPhysics.AtmosphericElectricity

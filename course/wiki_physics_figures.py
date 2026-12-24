@@ -33869,6 +33869,32 @@ def xb07_fountain_effect():
     fig_.tight_layout()
     save('XB07-1-fountain-effect')
 
+
+@fig('XB08-1-atmospheric-electricity')
+def xb08_atmospheric_electricity():
+    fig_, (a1, a2) = plt.subplots(1, 2, figsize=(12, 4.3))
+    z = np.linspace(0, 40, 400)   # km
+    E0, H = 100.0, 4.0            # V/m, km (conductivity scale height, illustrative)
+    E = E0 * np.exp(-z / H)
+    V = E0 * H * 1e3 * (1 - np.exp(-z / H)) / 1e3   # kV
+    a1.plot(V, z, color=BLUE, lw=2, label='potential above ground (kV)')
+    a1b = a1.twiny()
+    a1b.semilogx(E, z, color=RED, lw=1.5, ls='--', label='field (V/m)')
+    a1.set_xlabel('potential relative to ground (kV)'); a1b.set_xlabel('fair-weather field (V/m), dashed', color=RED)
+    a1.set_ylabel('height (km)')
+    a1.set_title('constant current, conductivity growing as exp(z / 4 km)', fontsize=10, pad=28)
+    n = np.arange(1, 6)
+    c, R = 2.998e8, 6.371e6
+    ideal = c / (2 * np.pi * R) * np.sqrt(n * (n + 1))
+    obs = np.array([7.83, 14.3, 20.8, 27.3, 33.8])
+    a2.plot(n, ideal, 'o-', color=INK, lw=1.5, label='ideal cavity  (c / 2 pi R) sqrt(n(n+1))')
+    a2.plot(n, obs, 's-', color=GREEN, lw=2, label='observed Schumann resonances')
+    a2.set_xlabel('mode number n'); a2.set_ylabel('frequency (Hz)')
+    a2.set_title('Earth-ionosphere cavity', fontsize=10)
+    a2.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB08-1-atmospheric-electricity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
