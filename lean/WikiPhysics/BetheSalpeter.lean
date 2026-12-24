@@ -9,7 +9,7 @@ formalised here. What is checked are the numbers in the article that come out of
 * Experimental axioms:
   - the fine-structure constant α = 7.2973525643 × 10⁻³, with *our* bar ± 0.5 × 10⁻¹¹ (wider
     than CODATA);
-  - the positronium ground-state hyperfine interval, 203.38865 ± 0.00067 GHz (Ritter et al. 1984);
+  - the positronium ground-state hyperfine interval, 203.38910 ± 0.00074 GHz (Ritter et al. 1984);
   - the positronium 1S–2S interval, 1 233 607 216.4 ± 3.2 MHz (Fee et al. 1993).
   The Rydberg frequency cR∞ = 3.2898419603 × 10⁶ GHz is taken as given.
 * `hfs_one_loop_within_error_bar`: the hyperfine interval from the Bethe–Salpeter kernel to one
@@ -38,12 +38,12 @@ axiom alpha : ℝ
 axiom alpha_measured : barAlpha.mem alpha
 
 /-- Measured positronium hyperfine interval (GHz). -/
-def barHFS : Bar := pm 203.38865 0.00067
+def barHFS : Bar := pm 203.38910 0.00074
 axiom nuHFS : ℝ
 axiom nuHFS_measured : barHFS.mem nuHFS
 
 /-- Our widened bar for the one-loop theory: ± 0.01 GHz around the measurement. -/
-def barHFSwide : Bar := pm 203.38865 0.01
+def barHFSwide : Bar := pm 203.38910 0.01
 
 /-- Measured positronium 1S–2S interval (GHz). -/
 def bar1S2S : Bar := pm 1233607.2164 0.0032
@@ -53,9 +53,9 @@ axiom nu1S2S_measured : bar1S2S.mem nu1S2S
 noncomputable def nuOneLoop (a : ℝ) : ℝ :=
   a ^ 2 * cR * (7 / 6 - a / Real.pi * (16 / 9 + Real.log 2))
 
-def nuLeading (a : ℝ) : ℝ := 7 / 6 * a ^ 2 * cR
+noncomputable def nuLeading (a : ℝ) : ℝ := 7 / 6 * a ^ 2 * cR
 
-def nuBohr : ℝ := 3 / 8 * cR
+noncomputable def nuBohr : ℝ := 3 / 8 * cR
 
 theorem hfs_one_loop_within_error_bar (a : ℝ) (ha : barAlpha.mem a) :
     barHFSwide.mem (nuOneLoop a) := by
