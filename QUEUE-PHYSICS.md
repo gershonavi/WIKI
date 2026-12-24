@@ -739,7 +739,7 @@
 - [x] Balmer series
 - [x] Band diagram
 - [x] Band offset
-- [ ] Bargmann–Wigner equations
+- [x] Bargmann–Wigner equations
 - [ ] Barnes–Hut simulation
 - [ ] Baroclinic instability
 - [ ] Barotropic fluid

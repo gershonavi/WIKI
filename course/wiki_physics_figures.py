@@ -35267,6 +35267,41 @@ def xb47_band_offset():
     fig_.tight_layout()
     save('XB47-1-band-offset')
 
+@fig('XB48-1-bargmann-wigner')
+def xb48_bargmann_wigner():
+    from math import comb
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    n = np.arange(1, 9); j = n / 2
+    a1.semilogy(j, 4.0 ** n, 'o-', color=RED, label='all components: 4^(2j)')
+    a1.semilogy(j, [comb(k + 3, 3) for k in n], 's-', color=BLUE, label='totally symmetric: C(2j+3, 3)')
+    a1.semilogy(j, 2 * (2 * j + 1), '^-', color=GREEN, label='independent solutions: 2(2j+1)')
+    a1.set_xlabel('spin j'); a1.set_ylabel('number of components')
+    a1.set_title('Components of the Bargmann-Wigner field', fontsize=10); a1.legend(fontsize=8)
+    labels = ['(1,0)', '(0,1)', '(1/2,1/2)', '(0,0)', '(0,0)', '(1/2,1/2)']
+    dims = [3, 3, 4, 1, 1, 4]
+    colsb = [BLUE, BLUE, BLUE, ORANGE, ORANGE, ORANGE]
+    a2.bar(range(6), dims, color=colsb)
+    a2.set_xticks(range(6)); a2.set_xticklabels(labels, fontsize=9)
+    a2.text(1, 4.4, 'symmetric: 10 (F_mu_nu and A_mu)', ha='center', fontsize=9, color=BLUE)
+    a2.text(4, 4.4, 'antisymmetric: 6', ha='center', fontsize=9, color=ORANGE)
+    a2.set_ylim(0, 5); a2.set_ylabel('dimension')
+    a2.set_title('j = 1: [(1/2,0) + (0,1/2)] x [(1/2,0) + (0,1/2)] = 16', fontsize=10)
+    s0 = np.eye(2); sx = np.array([[0, 1], [1, 0]]); sz = np.array([[1, 0], [0, -1]])
+    g0 = np.kron(sz, s0); gx = np.kron(np.array([[0, 1], [-1, 0]]), sx)
+    m = 1.0; p = 0.8
+    E = np.linspace(-2.5, 2.5, 2001)
+    smin = [np.linalg.svd(-g0 * e + gx * p + m * np.eye(4), compute_uv=False).min() for e in E]
+    a3.plot(E, smin, color=BLUE, lw=2, label='smallest singular value of (-gamma.P + m)')
+    Ep = np.sqrt(p ** 2 + m ** 2)
+    for s in (-1, 1):
+        a3.axvline(s * Ep, color=RED, ls='--', lw=1)
+    a3.text(Ep + 0.05, 0.9, 'E = +sqrt(p^2 + m^2)', fontsize=8, color=RED)
+    a3.text(-Ep - 1.2, 0.9, 'E = -sqrt(p^2 + m^2)', fontsize=8, color=RED)
+    a3.set_xlabel('E (units c = 1, m = 1, p_x = 0.8)'); a3.set_ylabel('smallest singular value')
+    a3.set_title('Plane waves exist only on the mass shell', fontsize=10); a3.legend(fontsize=8, loc='lower right')
+    fig_.tight_layout()
+    save('XB48-1-bargmann-wigner')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

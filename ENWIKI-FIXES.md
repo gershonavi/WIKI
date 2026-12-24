@@ -2112,3 +2112,9 @@
 - Image caption (type I): "the conduction band which has the higher energy minimum will bend upward, whilst the valence band which has the lower energy maximum will bend upward" — "upward" is written twice; the direction of bending depends on doping and on which side has the higher Fermi level, and the sentence should be rewritten. There is also a stray "$" after "ΔEc".
 - Alignment: "By having the same reference point for both semiconductors, ΔE_c becomes equal to the built-in potential, V_bi = Φ₁ − Φ₂" — in Anderson's rule ΔE_c = χ₂ − χ₁ (difference of electron affinities), while V_bi is the difference of work functions; they are equal only in special doping cases.
 - Status: proposed, not yet edited.
+
+## 628. Bargmann–Wigner equations
+- "a completely symmetric wavefunction reduces the number of independent components to 2(2j + 1)" — symmetry alone reduces the 4^{2j} components to C(2j + 3, 3) (4, 10, 20, 35 for j = ½, 1, 3/2, 2); it is only after imposing the field equations that, per momentum, 2(2j + 1) independent solutions remain (2j + 1 spin states for each sign of frequency).
+- Curved spacetime: "Ω_μ = ¼ ∂_μω^{ij}(γ_iγ_j − γ_jγ_i)" — the spinor connection contains the spin connection itself, not its derivative: Ω_μ = ¼ ω_μ^{ij}γ_iγ_j = ⅛ ω_μ^{ij}[γ_i, γ_j].
+- Sign conventions are mixed: the explicit 4 × 4 Dirac-representation matrix uses η = diag(+1, −1, −1, −1), while the curved-spacetime section states η = diag(−1, 1, 1, 1) with the same equation (−γ^μP_μ + mc)ψ = 0; with the second signature the mass term changes sign.
+- Status: proposed, not yet edited.
