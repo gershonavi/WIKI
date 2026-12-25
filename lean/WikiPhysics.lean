@@ -909,3 +909,4 @@ import WikiPhysics.HoppingConduction
 import WikiPhysics.MagnetoactivePlasma
 import WikiPhysics.AtmosphericAcoustics
 import WikiPhysics.BogoliubovInequality
+import WikiPhysics.SizeEffect
