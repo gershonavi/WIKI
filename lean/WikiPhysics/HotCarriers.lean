@@ -23,8 +23,10 @@ open WikiPhysics Real
 theorem energy_balance (e' μ E kB Te T τ : ℝ) (hk : kB ≠ 0) (hτ : τ ≠ 0)
     (h : e' * μ * E ^ 2 = 3 / 2 * kB * (Te - T) / τ) :
     Te - T = 2 / 3 * e' * μ * τ * E ^ 2 / kB := by
-  field_simp at h ⊢
-  linear_combination (2 / 3 : ℝ) * h
+  have h2 : 3 / 2 * kB * (Te - T) = e' * μ * E ^ 2 * τ := by
+    rw [h]; field_simp
+  rw [eq_div_iff hk]
+  linear_combination (2 / 3 : ℝ) * h2
 
 theorem gaas_heating :
     65.7 < 2 / 3 * e * 0.85 * 1e-12 * (1e5) ^ 2 / kB ∧
@@ -35,12 +37,10 @@ theorem gaas_heating :
   · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
 theorem shockley (s : ℝ) :
-    let x := (1 + Real.sqrt (1 + 3 * π / 8 * s ^ 2)) / 2
-    x * (x - 1) = 3 * π / 32 * s ^ 2 := by
-  intro x
+    (1 + Real.sqrt (1 + 3 * π / 8 * s ^ 2)) / 2 * ((1 + Real.sqrt (1 + 3 * π / 8 * s ^ 2)) / 2 - 1) =
+      3 * π / 32 * s ^ 2 := by
   have hpos : 0 ≤ 1 + 3 * π / 8 * s ^ 2 := by positivity
   have hsq := Real.sq_sqrt hpos
-  simp only [x]
   linear_combination hsq / 4
 
 theorem impact_threshold_equal_masses (Eg : ℝ) : Eg * (1 + 2 * 1) / (1 + 1) = 3 / 2 * Eg := by ring
