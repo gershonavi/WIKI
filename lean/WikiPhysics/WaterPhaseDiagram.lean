@@ -28,7 +28,7 @@ axiom icePointDepression_bounds : 0.0098 ≤ icePointDepression ∧ icePointDepr
 /-- |dT/dp| in K/Pa. -/
 noncomputable def k : ℝ := 273.16 * (1.0907e-3 - 1.00016e-3) / 333550
 
-theorem k_bounds : 7.41e-8 < k ∧ k < 7.42e-8 := by
+theorem k_bounds : 7.414e-8 < k ∧ k < 7.416e-8 := by
   unfold k; constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num
   · rw [div_lt_iff₀ (by norm_num)]; norm_num
