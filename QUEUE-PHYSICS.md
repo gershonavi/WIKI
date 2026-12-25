@@ -834,7 +834,7 @@
 - [ ] Carrier generation and recombination
 - [x] Carrier lifetime
 - [x] Cassie's law
-- [ ] Cassini's laws
+- [x] Cassini's laws
 - [ ] Cat state
 - [ ] Categorical quantum mechanics
 - [ ] Cathodoluminescence

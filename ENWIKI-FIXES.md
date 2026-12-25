@@ -2532,3 +2532,8 @@
 - The article says Klebanoff "first observed" the scenario but gives neither the year nor a citation (Klebanoff 1971, Bull. Am. Phys. Soc. 16, 1323).
 - The lead describes bypass transition as proceeding through "a secondary instability mode" without explaining that the primary step is non-modal transient growth (lift-up) of streaks, which has no exponentially growing eigenmode; the secondary instability acts on the streaks.
 - Status: proposed, not yet edited.
+
+## 689. Cassini's laws
+- The obliquity "about 6.7°" is given without explaining that it is measured from the orbit normal and equals I + i ≈ 1.54° + 5.15° because the spin axis and orbit normal lie on opposite sides of the ecliptic pole (Cassini state 2); readers may confuse it with the 1.5° tilt to the ecliptic stated just before.
+- The article gives no equation for the Cassini states; the standard condition α sin ε cos ε + g sin(ε − i) = 0 (Peale 1969; Ward & Hamilton 2004) would make the "four states" paragraph verifiable.
+- Status: proposed, not yet edited.

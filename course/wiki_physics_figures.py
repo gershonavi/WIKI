@@ -37569,6 +37569,46 @@ def _xc10():
     plt.tight_layout()
     save('XC10-1-bypass-transition')
 
+@fig('XE09-1-cassini-laws')
+def _xe09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    i = np.deg2rad(5.145); I = np.deg2rad(1.5424)
+    ax[0].plot([-1.3, 1.3], [0, 0], color='gray', lw=1); ax[0].text(0.75, -0.12, 'ecliptic', fontsize=9, color='gray')
+    sc = 6
+    for ang, c, lab in [(0, INK, 'K: ecliptic pole'), (i * sc, BLUE, 'k: orbit normal (i = 5.145 deg)'), (-I * sc, RED, 's: spin axis (I = 1.54 deg)')]:
+        ax[0].annotate('', xy=(np.sin(ang), np.cos(ang)), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=c, lw=2))
+        ax[0].text(1.05 * np.sin(ang) - 0.1, 1.05 * np.cos(ang) + 0.02, lab.split(':')[0], color=c, fontsize=11)
+        ax[0].plot([], [], color=c, lw=2, label=lab)
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax[0].plot(0.9 * np.sin(i * sc) * np.cos(t), 0.9 * np.cos(i * sc) + 0.05 * np.sin(t), color=BLUE, ls=':', lw=1)
+    ax[0].plot(0.9 * np.sin(I * sc) * np.cos(t), 0.9 * np.cos(I * sc) + 0.03 * np.sin(t), color=RED, ls=':', lw=1)
+    ax[0].text(-1.25, 0.35, 'both cones precess about K\nwith the 18.6-year nodal\nregression; K, k, s stay\nin one plane (third law)\nangles exaggerated x6', fontsize=8)
+    ax[0].set_xlim(-1.3, 1.3); ax[0].set_ylim(-0.2, 1.25); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Cassini state 2 of the Moon'); ax[0].legend(fontsize=8, loc='lower right')
+    n = 2 * np.pi / 27.321661; g = -2 * np.pi / (18.5996 * 365.25)
+    e = np.linspace(-180, 180, 4000); er = np.deg2rad(e)
+    for ratio, c in [(0.235, RED), (3.0, BLUE)]:
+        a = ratio * abs(g)
+        ax[1].plot(e, (a * np.sin(er) * np.cos(er) + g * np.sin(er - i)) / abs(g), color=c, lw=2, label='alpha / |g| = %.3g' % ratio + (' (Moon, simplified)' if ratio < 1 else ''))
+    ax[1].axhline(0, color='k', lw=0.8)
+    ax[1].set_xlabel('obliquity epsilon (deg)'); ax[1].set_ylabel('f(epsilon) / |g|')
+    ax[1].set_title('Zeros of alpha sin e cos e + g sin(e - i) = Cassini states'); ax[1].legend(fontsize=8)
+    R = np.logspace(-1.5, 1.5, 300); pts = []
+    for ratio in R:
+        a = ratio * abs(g); v = a * np.sin(er) * np.cos(er) + g * np.sin(er - i)
+        idx = np.where(np.sign(v[:-1]) != np.sign(v[1:]))[0]
+        for k in idx:
+            pts.append((ratio, e[k]))
+    pts = np.array(pts)
+    ax[2].semilogx(pts[:, 0], pts[:, 1], '.', ms=2, color=INK)
+    ax[2].axvline(0.235, color=RED, ls='--', label='Moon (simplified alpha)')
+    ax[2].plot([0.235], [6.71], 'o', color=RED)
+    ax[2].annotate('state 2: 6.7 deg', (0.235, 6.71), textcoords='offset points', xytext=(8, 10), fontsize=8)
+    ax[2].set_xlabel('alpha / |g|'); ax[2].set_ylabel('equilibrium obliquity (deg)')
+    ax[2].set_title('Cassini states vs precession ratio (i = 5.145 deg)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE09-1-cassini-laws')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
