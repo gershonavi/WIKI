@@ -730,3 +730,4 @@ import WikiPhysics.BosonSampling
 import WikiPhysics.CassiniLaws
 import WikiPhysics.CParity
 import WikiPhysics.BrownianRatchet
+import WikiPhysics.CatState
