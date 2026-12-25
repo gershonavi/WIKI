@@ -906,3 +906,4 @@ import WikiPhysics.LaserWakefield
 import WikiPhysics.MatthiessenRule
 import WikiPhysics.AcoustomagnetoelectricEffect
 import WikiPhysics.HoppingConduction
+import WikiPhysics.MagnetoactivePlasma
