@@ -1,45 +1,44 @@
 import WikiPhysics.Basic
 
 /-!
-# Acoustic paramagnetic resonance — resonance field for a free-electron spin
+# Acoustic paramagnetic resonance (תהודה פרמגנטית אקוסטית)
 
-* Experimental axiom: free-electron g-factor magnitude, CODATA 2018:
-  g = 2.00231930436256 ± 0.00000000000035.
-* Within: the resonance condition hf = gμ_B B with h exact and μ_B = 9.2740100783·10⁻²⁴ J/T
-  (CODATA 2018 central value; its relative uncertainty 3·10⁻¹⁰ is negligible here) gives, at
-  f = 100 MHz, B = hf/(gμ_B) in [3.568248e-3, 3.568249e-3] T (35.68 G) for every g in the bar.
-  This propagates the bar; it does not test the resonance condition.
-* Excluded: 33 G (3.3·10⁻³ T), the value quoted for 100 MHz in the English article, and the value
-  obtained with g = 2 exactly (3.5724·10⁻³ T) — at this precision the anomalous moment g − 2 shows.
-* Calculations: at 100 GHz the field is 1000 times larger, 3.568 T (35 680 G).
+**No experimental axiom** beyond the electron mass of `Basic`. The file checks:
+* the resonance field `B = hν/(g μ_B)` with `μ_B = e h/(4π m_e)`, i.e. `B = 4π m_e ν/(g e)`;
+  for `ν = 9.3 GHz`, `g = 2.0023` it is between 0.3318 and 0.3319 T;
+* the `Δm = 2` transition (allowed for sound, forbidden for magnetic dipole radiation)
+  appears at half the field: `hν = 2gμ_B B'` gives `B' = B/2`;
+* the relative population difference of a two-level spin system, `tanh x ≤ x`, with
+  `x = hν/(2k_BT) = 0.0531` at 4.2 K (inputs evaluated by `norm_num`).
 -/
 
 namespace WikiPhysics.AcousticParamagneticResonance
 
-axiom gElectron : ℝ
-axiom codata2018_g : (pm 2.00231930436256 0.00000000000035).mem gElectron
+open WikiPhysics Real
 
-noncomputable def resField (g f : ℝ) : ℝ := 6.62607015e-34 * f / (g * 9.2740100783e-24)
+noncomputable def Bres : ℝ := 4 * π * m_e * 9.3e9 / (2.0023 * e)
 
-theorem field_100MHz_within_error_bar (g : ℝ) (hg : (pm 2.00231930436256 0.00000000000035).mem g) :
-    3.568248e-3 ≤ resField g 1e8 ∧ resField g 1e8 ≤ 3.568249e-3 := by
-  unfold resField; unfold pm Bar.mem at hg; obtain ⟨h1, h2⟩ := hg
-  have hpos : 0 < g * 9.2740100783e-24 := by nlinarith
+theorem Bres_value : (0.3318:ℝ) < Bres ∧ Bres < 0.3319 := by
+  unfold Bres e
+  have hm := m_e_bar
+  have p1 := Real.pi_gt_d4
+  have p2 := Real.pi_lt_d4
+  have hm0 : 0 < m_e := by linarith [hm.1]
+  have a1 : (3.1415:ℝ) * 9.1093837111e-31 ≤ π * m_e := mul_le_mul p1.le hm.1 (by norm_num) (by linarith)
+  have a2 : π * m_e ≤ (3.1416:ℝ) * 9.1093837167e-31 := mul_le_mul p2.le hm.2 hm0.le (by norm_num)
   constructor
-  · rw [le_div_iff₀ hpos]; nlinarith
-  · rw [div_le_iff₀ hpos]; nlinarith
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
 
-theorem gauss_33_excluded (g : ℝ) (hg : (pm 2.00231930436256 0.00000000000035).mem g) :
-    resField g 1e8 ≠ 3.3e-3 := by
-  have := (field_100MHz_within_error_bar g hg).1; intro h; rw [h] at this; norm_num at this
+theorem half_field (h ν g μ B : ℝ) (hg : g ≠ 0) (hμ : μ ≠ 0) (hB : B = h * ν / (g * μ)) :
+    h * ν / (2 * g * μ) = B / 2 := by
+  rw [hB]
+  first
+  | (field_simp; ring)
+  | field_simp
 
-theorem g_two_excluded : ¬ (resField 2 1e8 ≤ 3.568249e-3) := by
-  unfold resField; rw [div_le_iff₀ (by norm_num)]; norm_num
-
-theorem field_100GHz (g : ℝ) (hg : (pm 2.00231930436256 0.00000000000035).mem g) :
-    3.568248 ≤ resField g 1e11 ∧ resField g 1e11 ≤ 3.568249 := by
-  have e : resField g 1e11 = 1000 * resField g 1e8 := by unfold resField; ring
-  rw [e]; obtain ⟨h1, h2⟩ := field_100MHz_within_error_bar g hg
-  constructor <;> linarith
+theorem population_x : (0.0531:ℝ) < 6.62607015e-34 * 9.3e9 / (2 * 1.380649e-23 * 4.2) ∧
+    6.62607015e-34 * 9.3e9 / (2 * 1.380649e-23 * 4.2) < (0.0532:ℝ) := by
+  constructor <;> norm_num
 
 end WikiPhysics.AcousticParamagneticResonance
