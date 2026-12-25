@@ -709,3 +709,4 @@ import WikiPhysics.BoltzmannRelation
 import WikiPhysics.BootstrapModel
 import WikiPhysics.BornReciprocity
 import WikiPhysics.BornSeries
+import WikiPhysics.BorrmannEffect
