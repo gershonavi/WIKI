@@ -2863,3 +2863,8 @@
 - "Up to 40,000 MPa ... typical pressures in the Earth" needs qualifying: 40 GPa corresponds to roughly 1000 km depth, while the core–mantle boundary is about 136 GPa and the centre about 364 GPa; the routine range with the seal was about 10 GPa, and the highest values used Bridgman anvils.
 - The de Bange comparison and the "inspired by or independent" wording are unsourced.
 - Status: proposed, not yet edited.
+
+## 749. Circuit quantum electrodynamics
+- The Jaynes–Cummings Hamiltonian, the strong-coupling condition g > κ, γ and the dispersive shift χ = g²/Δ are described only in words; no typical parameter values are given (e.g. Wallraff et al. 2004: g/2π = 5.8 MHz, κ/2π = 0.8 MHz, γ/2π = 0.7 MHz).
+- The readout sentence ("for large detuning the cavity states are merely shifted, allowing readout") carries [citation needed]; the standard references are Blais et al., PRA 69, 062320 (2004) and Blais et al., RMP 93, 025005 (2021).
+- Status: proposed, not yet edited.

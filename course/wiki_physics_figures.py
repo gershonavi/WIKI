@@ -39644,6 +39644,39 @@ def _xd12():
     plt.tight_layout()
     save('XD12-1-bridgman-seal')
 
+@fig('XG07-1-circuit-qed')
+def _xg07():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = 0.1; D = np.linspace(-1, 1, 400)
+    for n, c in [(0, BLUE), (1, GREEN), (2, RED)]:
+        sp = np.sqrt(D**2 / 4 + g**2 * (n + 1))
+        ax[0].plot(D, D / 2 + sp, color=c, lw=2, label='n = %d: splitting 2 g sqrt(n+1) = %.0f MHz' % (n, 2 * g * np.sqrt(n + 1) * 1000))
+        ax[0].plot(D, D / 2 - sp, color=c, lw=2)
+        ax[0].plot(D, D, color=c, ls=':', lw=0.8); ax[0].plot(D, 0 * D, color=c, ls=':', lw=0.8)
+    ax[0].set_xlabel('detuning (omega_q - omega_r) / 2 pi (GHz)'); ax[0].set_ylabel('dressed energy - (n+1) omega_r, (GHz)')
+    ax[0].set_title('Jaynes-Cummings ladder, g / 2 pi = 100 MHz'); ax[0].legend(fontsize=8, loc='upper left')
+    f = np.linspace(-0.3, 0.3, 2000); k = 0.008
+    L = lambda x0: (k / 2)**2 / ((f - x0)**2 + (k / 2)**2)
+    ax[1].plot(f * 1000, 0.5 * (L(-g) + L(g)), color=BLUE, lw=2, label='resonance: vacuum Rabi doublet at +- g')
+    chi = g**2 / 1.0
+    ax[1].plot(f * 1000, L(chi) + 1.2, color=RED, lw=2, label='dispersive, qubit in |e>: + chi')
+    ax[1].plot(f * 1000, L(-chi) + 1.2, color=GREEN, lw=2, label='dispersive, qubit in |g>: - chi')
+    ax[1].set_xlabel('probe frequency - omega_r / 2 pi (MHz)'); ax[1].set_ylabel('transmission (offset)')
+    ax[1].set_title('Resonator spectrum: strong coupling and readout'); ax[1].legend(fontsize=8, loc='upper right'); ax[1].set_ylim(0, 2.9)
+    nbar = 2.0; chi2 = 2 * 0.004; gam = 0.0012
+    fq = np.linspace(-0.01, 0.06, 2000); S = 0
+    for n in range(12):
+        p = np.exp(-nbar) * nbar**n / factorial(n)
+        S = S + p * (gam / 2)**2 / ((fq - n * chi2)**2 + (gam / 2)**2)
+        if p > 0.03:
+            ax[2].text(n * chi2 * 1000, p + 0.03, 'n=%d' % n, ha='center', fontsize=8)
+    ax[2].plot(fq * 1000, S, color=BLUE, lw=2, label='qubit spectrum, coherent field n-bar = 2')
+    ax[2].set_xlabel('qubit frequency shift (MHz), lines at 2 chi n, 2 chi / 2 pi = 8 MHz'); ax[2].set_ylabel('absorption (arb.)')
+    ax[2].set_title('Photon-number splitting (strong dispersive regime)'); ax[2].legend(fontsize=8, loc='upper right'); ax[2].set_ylim(0, 0.45)
+    plt.tight_layout()
+    save('XG07-1-circuit-qed')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

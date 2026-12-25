@@ -881,7 +881,7 @@
 - [x] Chirped pulse amplification
 - [x] Chord (aeronautics)
 - [x] CHSH inequality
-- [ ] Circuit quantum electrodynamics
+- [x] Circuit quantum electrodynamics
 - [ ] Circular dichroism
 - [ ] Circular orbit
 
