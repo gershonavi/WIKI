@@ -2374,3 +2374,11 @@
 - The article never says why the windings themselves contribute nothing: they move along their own length, so (v×B)·dl = 0.
 - The References section is empty; the "Further reading" list contains a garbled citation (the Comptes rendus journal name is inside the URL field).
 - Status: proposed, not yet edited.
+
+## 664. Blue sky catastrophe
+- Lead: "a form of orbital indeterminacy" is not standard terminology and is unexplained; the blue sky catastrophe is a codimension-one bifurcation in which a stable periodic orbit disappears while its period and length diverge.
+- The article does not mention the mechanism (Turaev–Shilnikov 1995: a saddle-node periodic orbit whose unstable manifold returns to it from the node side, winding around it) or the scaling law (period and length grow like μ^(−1/2), from the bottleneck passage time π/√μ).
+- It does not distinguish the phenomenon from the homoclinic and SNIC bifurcations, where the period also diverges but the length stays finite — which is the defining difference.
+- Applications: "More compelling analysis was not performed until the 1990s" — the 1995 Turaev–Shilnikov construction should be named; and the neuroscience application (Shilnikov & Cymbalyuk, PRL 94, 048101, 2005) is only alluded to.
+- Category "Celestial mechanics" is doubtful for this topic.
+- Status: proposed, not yet edited.

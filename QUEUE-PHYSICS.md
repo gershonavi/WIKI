@@ -775,7 +775,7 @@
 - [x] Blazed grating
 - [x] Bloch–Siegert shift
 - [x] Blondel's experiments
-- [ ] Blue sky catastrophe
+- [x] Blue sky catastrophe
 - [ ] Bogoliubov–Parasyuk theorem
 - [ ] Bogomol'nyi–Prasad–Sommerfield bound
 - [ ] Bohr–Sommerfeld model
