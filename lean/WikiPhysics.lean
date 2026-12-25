@@ -843,3 +843,4 @@ import WikiPhysics.ChezyFormula
 import WikiPhysics.PolytropicProcess
 import WikiPhysics.DecayWidth
 import WikiPhysics.BirAronovPikus
+import WikiPhysics.PolytropicGas
