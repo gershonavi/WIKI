@@ -821,7 +821,7 @@
 - [x] Calorimeter constant
 - [x] Calorimetry
 - [x] Candoluminescence
-- [ ] Canonical quantization
+- [x] Canonical quantization
 - [ ] Canonical quantum gravity
 - [x] Capacitance–voltage profiling
 - [x] Capillary bridge

@@ -38662,6 +38662,46 @@ def _xd03():
     plt.tight_layout()
     save('XD03-1-boundary-layer-suction')
 
+@fig('XC17-1-canonical-quantization')
+def _xc17():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    from numpy.polynomial.hermite import hermval
+    from math import factorial
+    xx = np.linspace(-4.5, 4.5, 600)
+    ax[0].plot(xx, 0.5*xx**2, color=INK, lw=1.5, label='V = x^2 / 2  (units hbar omega, sqrt(hbar / m omega))')
+    for n in range(5):
+        cc = np.zeros(n + 1); cc[n] = 1
+        psi = hermval(xx, cc)*np.exp(-xx**2/2)/np.sqrt(2**n*factorial(n)*np.sqrt(np.pi))
+        E = n + 0.5
+        ax[0].axhline(E, color=GREY, lw=0.6, ls=':')
+        ax[0].plot(xx, E + 0.6*psi, color=[BLUE, RED, GREEN, ORANGE, BLUE][n])
+        ax[0].text(3.3, E + 0.08, 'n = %d, E = %.1f' % (n, E), fontsize=8)
+    ax[0].set_ylim(0, 5.6); ax[0].set_xlabel('x'); ax[0].set_ylabel('energy / (hbar omega)')
+    ax[0].set_title('Ladder spectrum E_n = (n + 1/2) hbar omega'); ax[0].legend(fontsize=7, loc='upper left')
+    L = 2*np.pi; mu = 1.0
+    n = np.arange(-12, 13); k = 2*np.pi*n/L; w = np.sqrt(k**2 + mu**2)
+    kk = np.linspace(-12.5, 12.5, 400)
+    ax[1].plot(kk, np.sqrt(kk**2 + mu**2), color=GREY, ls='--', label='omega(k) = sqrt(k^2 + mu^2)')
+    ax[1].plot(k, w, 'o', color=BLUE, label='allowed modes k_n = 2 pi n / L  (L = 2 pi, mu = 1)')
+    ax2 = ax[1].inset_axes([0.33, 0.55, 0.34, 0.4])
+    N = np.arange(0, 60)
+    E0 = [0.5*np.sum(np.sqrt((np.arange(-M, M + 1))**2 + 1.0)) for M in N]
+    ax2.plot(N, E0, color=RED); ax2.plot(N, 0.5*N**2, color=GREY, ls=':')
+    ax2.set_title('sum of omega_n / 2 up to |n| = N', fontsize=7); ax2.tick_params(labelsize=6)
+    ax[1].set_ylim(-3.5, 13.5); ax[1].set_xlabel('k'); ax[1].set_ylabel('omega')
+    ax[1].set_title('Free scalar field on a circle: one oscillator per mode'); ax[1].legend(fontsize=7, loc='lower center')
+    g, m = 1.0, 1.0
+    ph = np.linspace(-1.6, 1.6, 400)
+    V = g*ph**4 - 2*m**2*ph**2
+    ax[2].plot(ph, V, color=BLUE, label='V = g phi^4 - 2 m^2 phi^2  (g = m = 1)')
+    v = m/np.sqrt(g)
+    ax[2].plot([-v, v], [-m**4/g]*2, 'o', color=RED, label='vacua phi = +-m/sqrt(g), V = -m^4/g')
+    ax[2].plot(ph, -m**4/g + 0.5*8*m**2*(ph - v)**2, color=GREEN, ls='--', label="quadratic: V'' = 8 m^2")
+    ax[2].set_ylim(-1.5, 2.0); ax[2].set_xlabel('phi'); ax[2].set_ylabel('V(phi)')
+    ax[2].set_title('Spontaneous symmetry breaking'); ax[2].legend(fontsize=7.5, loc='upper center')
+    plt.tight_layout()
+    save('XC17-1-canonical-quantization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

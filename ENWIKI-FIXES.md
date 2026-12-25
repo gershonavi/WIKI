@@ -2707,3 +2707,9 @@
 - The asymptotic suction profile u = U(1 − e^{−v_w y/ν}), an exact Navier–Stokes solution with δ* = ν/v_w, H = 2 and c_f = 2v_w/U, and the stability criterion v_w/U > about 1/54 000, are the core physics and are missing.
 - The 30% fuel-saving and 500 W glider pump figures are uncited and should be sourced or removed.
 - Status: proposed, not yet edited.
+
+## 720. Canonical quantization
+- The history paragraph says Dirac introduced the method in his 1926 doctoral thesis, but the reference given is his 1925 Proc. R. Soc. A paper "The fundamental equations of quantum mechanics", where the Poisson-bracket-to-commutator rule first appeared; the dates should be reconciled.
+- The Groenewold section is hard to follow: it should state explicitly the counterexample {x³, p³} = 3{x²p, xp²} classically, while with Weyl ordering (1/iħ)[x³, p³] and 3(1/iħ)[Q(x²p), Q(xp²)] differ by 3ħ², and that the four requirements become consistent only if the bracket condition is restricted to polynomials of degree ≤ 2.
+- In the symmetry-breaking example the mass of the excitations around the vacuum (V''(v) = 8m² for V = gφ⁴ − 2m²φ²) is not given, though it is the point of the example.
+- Status: proposed, not yet edited.

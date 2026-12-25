@@ -1,0 +1,139 @@
+ב[[פיזיקה]], '''קוונטיזציה קנונית''' (באנגלית: '''canonical quantization''') היא שיטה ל[[קוונטיזציה (פיזיקה)|קוונטיזציה]] של תאוריה קלאסית, שמנסה לשמר ככל האפשר את המבנה הפורמלי שלה, ובמיוחד את ה[[סימטריה (פיזיקה)|סימטריות]]. נקודת המוצא היא ה[[מכניקה המילטונית|ניסוח ההמילטוני]] של התאוריה הקלאסית, עם [[קואורדינטות קנוניות]] ו[[סוגרי פואסון]]; הצעד המרכזי הוא החלפת סוגרי הפואסון ב[[קומוטטור|קומוטטורים]] של [[אופרטור (פיזיקה)|אופרטורים]], מחולקים ב-<math>i\hbar</math>.
+
+את השיטה הציג לראשונה [[פול דיראק]] במאמרו "המשוואות היסודיות של מכניקת הקוונטים" (1925) ובעבודת הדוקטורט שלו (1926), ופירט אותה בספרו "עקרונות מכניקת הקוונטים". המילה "קנונית" באה מהגישה ההמילטונית למכניקה הקלאסית, שבה הדינמיקה של המערכת נוצרת על ידי סוגרי פואסון קנוניים — מבנה שנשמר רק באופן חלקי בקוונטיזציה. השיטה שימשה בהמשך גם ב[[תורת השדות הקוונטית]], בידי דיראק עצמו כשבנה את [[אלקטרודינמיקה קוונטית|האלקטרודינמיקה הקוונטית]]. בהקשר של תורת השדות היא נקראת גם '''קוונטיזציה שנייה''', בניגוד ל'''קוונטיזציה ראשונה''' של חלקיקים בודדים. המונח "קוונטיזציה שנייה" הופיע לראשונה במאמר של [[פסקואל יורדן]] משנת 1927.
+
+[[קובץ:XC17-1-canonical-quantization.svg|ממוזער|900px|משמאל: האוסצילטור ההרמוני: הפוטנציאל, רמות האנרגיה <math>E_n = (n + \tfrac12)\hbar\omega</math> שמתקבלות מאופרטורי הסולם, ופונקציות הגל של חמש הרמות הראשונות. במרכז: שדה סקלרי חופשי על מעגל בהיקף <math>L = 2\pi</math>: כל אופן תנודה <math>k_n = 2\pi n/L</math> הוא אוסצילטור נפרד בתדירות <math>\omega(k) = \sqrt{k^2 + \mu^2}</math>; בחלונית הפנימית — סכום אנרגיות נקודת האפס <math>\sum\omega_n/2</math> עד <math>|n| = N</math>, שמתבדר כמו <math>N^2/2</math> ומבוטל בסידור נורמלי. מימין: הפוטנציאל <math>V = g\phi^4 - 2m^2\phi^2</math>, שני מצבי הוואקום <math>\phi = \pm m/\sqrt g</math> והקירוב הריבועי סביב אחד מהם, שעקמומיותו <math>8m^2</math>.]]
+
+== מכניקה קלאסית: סוגרי פואסון ==
+במכניקה ההמילטונית מצבה של מערכת נתון על ידי [[קואורדינטות מוכללות]] <math>q_i</math> ו[[תנע צמוד|תנעים צמודים]] <math>p_i</math>. לכל שתי פונקציות <math>f(q, p)</math> ו-<math>g(q, p)</math> מגדירים את '''סוגרי הפואסון'''
+:<math>\{f, g\} = \sum_i\left(\frac{\partial f}{\partial q_i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q_i}\right).</math>
+בפרט, לחלקיק בממד אחד, <math>\{x, p\} = 1</math>. ההתפתחות בזמן של כל גודל <math>f</math> נתונה על ידי ה[[המילטוניאן]] <math>H</math>: <math>\dot f = \{f, H\}</math>.
+
+'''דוגמה: האוסצילטור ההרמוני.''' עבור <math>H = p^2/2m + m\omega^2x^2/2</math>: <math>\dot x = \{x, H\} = \partial H/\partial p = p/m</math>, ו-<math>\dot p = \{p, H\} = -\partial H/\partial x = -m\omega^2x</math>. ביחד, <math>\ddot x = -\omega^2x</math> — משוואת האוסצילטור.
+
+== מכניקת הקוונטים: כלל דיראק ==
+במכניקת הקוונטים מצבה של מערכת הוא וקטור ב[[מרחב הילברט]], והגדלים הפיזיקליים הם [[אופרטור הרמיטי|אופרטורים הרמיטיים]], שה[[ערך עצמי|ערכים העצמיים]] שלהם הם התוצאות האפשריות של מדידה. הקוונטיזציה הקנונית מתאימה לכל פונקציה <math>f(q, p)</math> אופרטור <math>\hat f</math>, ודורשת ש'''סוגרי הפואסון יוחלפו בקומוטטורים''':
+:<math>\{f, g\} \;\longmapsto\; \frac{1}{i\hbar}[\hat f, \hat g],\qquad [\hat f, \hat g] = \hat f\hat g - \hat g\hat f.</math>
+בפרט מתקבל '''יחס החילוף הקנוני''':
+:<math>[\hat x, \hat p] = i\hbar.</math>
+ומשוואת התנועה הופכת ל[[תמונת הייזנברג|משוואת הייזנברג]], <math>\dot{\hat f} = \frac{1}{i\hbar}[\hat f, \hat H]</math>.
+
+'''דוגמה: מימוש במרחב המיקום.''' נממש <math>\hat x</math> ככפל ב-<math>x</math> ו-<math>\hat p</math> כ-<math>-i\hbar\,d/dx</math>, ונפעיל את הקומוטטור על פונקציה <math>f(x)</math>:
+# <math>\hat x\hat pf = x\cdot(-i\hbar f') = -i\hbar xf'</math>;
+# <math>\hat p\hat xf = -i\hbar\frac{d}{dx}(xf) = -i\hbar(f + xf')</math> (כלל המכפלה);
+# <math>[\hat x, \hat p]f = -i\hbar xf' + i\hbar f + i\hbar xf' = i\hbar f</math>.
+התוצאה אינה תלויה ב-<math>f</math>, ולכן <math>[\hat x, \hat p] = i\hbar</math> כזהות אופרטורים.
+
+'''דוגמה: קומוטטור עם חזקה.''' מאותו יחס נובע <math>[\hat x, \hat p^2] = 2i\hbar\hat p</math>: <math>\hat x\hat p^2 - \hat p^2\hat x = (\hat x\hat p - \hat p\hat x)\hat p + \hat p(\hat x\hat p - \hat p\hat x) = i\hbar\hat p + \hat p\,i\hbar = 2i\hbar\hat p</math>. בחלוקה ב-<math>i\hbar</math> זה בדיוק <math>\{x, p^2\} = 2p</math> — כלל דיראק מתקיים כאן במדויק.
+
+=== עקרון אי-הוודאות ===
+יחס החילוף הקנוני מקודד את [[עקרון אי-הוודאות]]. לפי [[אי-שוויון רוברטסון]], לכל שני אופרטורים הרמיטיים <math>\Delta A\,\Delta B \ge \tfrac12|\langle[A, B]\rangle|</math>, ולכן
+:<math>\Delta x\,\Delta p \ge \frac{\hbar}{2}.</math>
+'''דוגמה: מצב היסוד של האוסצילטור''' הוא גאוסיאן, עם <math>(\Delta x)^2 = \hbar/(2m\omega)</math> ו-<math>(\Delta p)^2 = m\hbar\omega/2</math>. המכפלה: <math>\frac{\hbar}{2m\omega}\cdot\frac{m\hbar\omega}{2} = \frac{\hbar^2}{4}</math>, כלומר <math>\Delta x\Delta p = \hbar/2</math> בדיוק — מצב היסוד ממצה את הגבול.
+
+== האוסצילטור ההרמוני: אופרטורי סולם ==
+זו הדוגמה החשובה ביותר, כי כל שדה חופשי הוא אוסף של אוסצילטורים.
+
+'''שלב 1 — הגדרה.''' נגדיר
+:<math>\hat a = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat x + \frac{i\hat p}{m\omega}\right),\qquad \hat a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat x - \frac{i\hat p}{m\omega}\right).</math>
+'''שלב 2 — הקומוטטור.''' <math>[\hat x + i\hat p/m\omega,\ \hat x - i\hat p/m\omega] = -\frac{i}{m\omega}[\hat x, \hat p] + \frac{i}{m\omega}[\hat p, \hat x] = -\frac{i}{m\omega}i\hbar + \frac{i}{m\omega}(-i\hbar) = \frac{2\hbar}{m\omega}</math>. נכפול ב-<math>m\omega/2\hbar</math>:
+:<math>[\hat a, \hat a^\dagger] = 1.</math>
+'''שלב 3 — ההמילטוניאן.''' <math>\hat a^\dagger\hat a = \frac{m\omega}{2\hbar}\left(\hat x^2 + \frac{\hat p^2}{m^2\omega^2} + \frac{i}{m\omega}[\hat x, \hat p]\right) = \frac{\hat H}{\hbar\omega} - \frac12</math>, ולכן
+:<math>\hat H = \hbar\omega\left(\hat a^\dagger\hat a + \tfrac12\right) = \hbar\omega\left(\hat N + \tfrac12\right).</math>
+'''שלב 4 — אלגברת הסולם.''' מ-<math>[\hat a, \hat a^\dagger] = 1</math>: <math>[\hat N, \hat a^\dagger] = \hat a^\dagger\hat a\hat a^\dagger - \hat a^\dagger\hat a^\dagger\hat a = \hat a^\dagger[\hat a, \hat a^\dagger] = \hat a^\dagger</math>, ובאותו אופן <math>[\hat N, \hat a] = -\hat a</math>. לכן אם <math>\hat N|n\rangle = n|n\rangle</math>, אז <math>\hat N\hat a^\dagger|n\rangle = \hat a^\dagger(\hat N + 1)|n\rangle = (n + 1)\hat a^\dagger|n\rangle</math>: <math>\hat a^\dagger</math> מעלה את <math>n</math> באחד, ו-<math>\hat a</math> מוריד באחד.
+'''שלב 5 — הספקטרום.''' <math>\langle n|\hat N|n\rangle = \|\hat a|n\rangle\|^2 \ge 0</math>, ולכן הסולם חייב להיעצר למטה: יש מצב <math>|0\rangle</math> עם <math>\hat a|0\rangle = 0</math>. מכאן <math>n = 0, 1, 2, \ldots</math> ו-
+:<math>E_n = \hbar\omega\left(n + \tfrac12\right).</math>
+
+'''דוגמה מחושבת: מולקולת CO.''' תדירות התנודה של [[פחמן חד-חמצני]] היא <math>\tilde\nu = 2169.8\ \text{cm}^{-1}</math> (במספרי גל).
+# <math>\hbar\omega = hc\tilde\nu = 6.626\times10^{-34}\cdot2.998\times10^8\cdot216\,980 / 1.602\times10^{-19} = 0.2690\ \text{eV}</math>.
+# אנרגיית נקודת האפס: <math>\hbar\omega/2 = 0.1345\ \text{eV}</math> — המולקולה רוטטת גם באפס המוחלט.
+# המסה המצומצמת: <math>\mu = 12\cdot15.995/(12 + 15.995) = 6.856</math> יחידות מסה אטומיות; מכאן קבוע הקפיץ <math>k = \mu\omega^2 \approx 1902\ \text{N/m}</math>.
+# אי-הוודאות במרחק הבין-אטומי במצב היסוד: <math>\Delta x = \sqrt{\hbar/(2\mu\omega)} \approx 3.4\ \text{pm}</math>, כ-3% מאורך הקשר (113 פיקומטר).
+
+== בעיית הסידור ומשפט גרונוולד ==
+לפונקציה קלאסית כמו <math>xp</math> אין אופרטור יחיד: <math>\hat x\hat p</math> ו-<math>\hat p\hat x</math> שונים ב-<math>i\hbar</math>, ושניהם אינם הרמיטיים. הבחירה הסימטרית <math>\tfrac12(\hat x\hat p + \hat p\hat x)</math> הרמיטית; הכללתה לכל פולינום היא '''סידור וייל''' (ממוצע על כל הסידורים).
+
+חשוב לשאול: האם אפשר לבחור התאמה <math>f \mapsto Q(f)</math> כך שכלל דיראק, <math>Q(\{f, g\}) = \frac{1}{i\hbar}[Q(f), Q(g)]</math>, יתקיים '''לכל''' הפולינומים? ההכללה הנאיבית שואפת לארבעה "כללי יסוד":
+# <math>Q(x) = \hat x</math> ו-<math>Q(p) = \hat p</math>;
+# <math>Q(1) = 1</math>;
+# <math>Q</math> ליניארית;
+# <math>Q</math> מתאימה סוגרי פואסון לקומוטטורים (כלל דיראק).
+ב-1946 הוכיח הילברנד גרונוולד שאין התאמה כזו: ארבע הדרישות יחד סותרות זו את זו, והסתירה מופיעה כבר בפולינומים ממעלה ארבע. הן עקביות רק אם מגבילים את כלל דיראק לפולינומים ממעלה שנייה לכל היותר (וזה מספיק לאוסצילטור ההרמוני ולשדות חופשיים).
+
+'''הדוגמה של גרונוולד, מחושבת.''' בצד הקלאסי:
+# <math>\{x^3, p^3\} = \frac{\partial(x^3)}{\partial x}\frac{\partial(p^3)}{\partial p} = 3x^2\cdot3p^2 = 9x^2p^2</math>.
+# <math>\{x^2p, xp^2\} = (2xp)(2xp) - (x^2)(p^2) = 4x^2p^2 - x^2p^2 = 3x^2p^2</math>.
+# לכן <math>\{x^3, p^3\} = 3\{x^2p, xp^2\}</math>.
+ובצד הקוונטי, עם סידור וייל (חישוב ישיר באופרטורים <math>x</math> ו-<math>-i\hbar\,d/dx</math>):
+:<math>\frac{1}{i\hbar}[\hat x^3, \hat p^3] = Q(9x^2p^2) - \tfrac32\hbar^2,\qquad \frac{3}{i\hbar}[Q(x^2p), Q(xp^2)] = Q(9x^2p^2) + \tfrac32\hbar^2.</math>
+ההפרש, <math>3\hbar^2</math>, אינו אפס: אם כלל דיראק היה מתקיים לכל הפולינומים, שני הביטויים היו שווים (כי שני הצדדים הקלאסיים שווים). ההפרש מסדר <math>\hbar^2</math> מראה שכלל דיראק נכון רק עד תיקונים מסדר <math>\hbar^2</math> — וזו בדיוק נקודת המוצא של [[קוונטיזציה בדפורמציה]].
+
+== מערכות של חלקיקים רבים ==
+בקוונטיזציה של מערכת של חלקיקים זהים מתברר שהם מתחלקים לשני סוגים, עם כללי החלפה שונים: '''[[בוזון|בוזונים]]''', שפונקציית הגל שלהם סימטרית בהחלפה של שני חלקיקים, ו'''[[פרמיון|פרמיונים]]''', שפונקציית הגל שלהם אנטי-סימטרית. לפרמיונים, פונקציית הגל של <math>N</math> חלקיקים בלתי תלויים היא [[דטרמיננטת סלייטר]]. לשני חלקיקים במצבים חד-חלקיקיים <math>\phi_a, \phi_b</math>:
+:<math>\Psi(x_1, x_2) = \frac{1}{\sqrt2}\begin{vmatrix}\phi_a(x_1) & \phi_b(x_1)\\ \phi_a(x_2) & \phi_b(x_2)\end{vmatrix} = \frac{\phi_a(x_1)\phi_b(x_2) - \phi_b(x_1)\phi_a(x_2)}{\sqrt2}.</math>
+אם <math>a = b</math> הדטרמיננטה מתאפסת — זה [[עקרון האיסור של פאולי]]. בשפת הקוונטיזציה השנייה, אופרטורי היצירה של פרמיונים מקיימים '''אנטי-קומוטטורים''': <math>\{b, b^\dagger\} = bb^\dagger + b^\dagger b = 1</math> ו-<math>\{b^\dagger, b^\dagger\} = 2(b^\dagger)^2 = 0</math>.
+
+'''דוגמה מפורשת.''' במרחב של שני מצבים (ריק <math>|0\rangle</math> ותפוס <math>|1\rangle</math>), <math>b = \begin{pmatrix}0 & 1\\ 0 & 0\end{pmatrix}</math> ו-<math>b^\dagger = \begin{pmatrix}0 & 0\\ 1 & 0\end{pmatrix}</math>. חישוב ישיר: <math>bb^\dagger = \begin{pmatrix}1 & 0\\ 0 & 0\end{pmatrix}</math> ו-<math>b^\dagger b = \begin{pmatrix}0 & 0\\ 0 & 1\end{pmatrix}</math>, וסכומם מטריצת היחידה; ו-<math>b^2 = 0</math>, כלומר אי אפשר להכניס שני פרמיונים לאותו מצב.
+
+== קוונטיזציה של שדות ==
+כשמקוונטים שדה, המשתנים הקלאסיים (ערכי השדה בכל נקודה והתנע הצמוד להם) הופכים לאופרטורים. כל [[אופן תנודה נורמלי]] של השדה הופך לאוסצילטור קוונטי, וה"חלקיקים" הם עירורים של האוסצילטורים. בגישה ההמילטונית ה[[אינווריאנטיות לורנץ|אינווריאנטיות היחסותית]] אינה גלויה, כי הזמן מקבל מעמד מיוחד; גישת [[אינטגרל מסלול|אינטגרלי המסלול]] שומרת עליה באופן גלוי. שדות פרמיוניים מקוונטים באנטי-קומוטטורים.
+
+=== דוגמה: שדה סקלרי חופשי על מעגל ===
+'''התאוריה הקלאסית.''' נתבונן בשדה סקלרי ממשי <math>\phi(t, x)</math> בממד אחד של מרחב, שבו הכיוון המרחבי מכווץ למעגל בהיקף <math>L</math> (כלומר <math>\phi(t, x + L) = \phi(t, x)</math>). צפיפות הלגראנז'יאן (ביחידות <math>\hbar = c = 1</math>):
+:<math>\mathcal L = \tfrac12(\partial_t\phi)^2 - \tfrac12(\partial_x\phi)^2 - \tfrac12\mu^2\phi^2.</math>
+התנע הצמוד הוא <math>\pi = \partial\mathcal L/\partial(\partial_t\phi) = \partial_t\phi</math>, וההמילטוניאן
+:<math>H = \int_0^Ldx\left[\tfrac12\pi^2 + \tfrac12(\partial_x\phi)^2 + \tfrac12\mu^2\phi^2\right].</math>
+'''פירוק לאופנים.''' בגלל המחזוריות אפשר לכתוב <math>\phi(x) = \frac{1}{\sqrt L}\sum_n\phi_ke^{ikx}</math> עם <math>k = k_n = 2\pi n/L</math>, ובאותו אופן ל-<math>\pi</math>. מכיוון ש-<math>\phi</math> ממשי, <math>\phi_{-k} = \phi_k^\dagger</math>. בהצבה, ההמילטוניאן מתפרק לסכום של אוסצילטורים בלתי תלויים:
+:<math>H = \sum_k\left[\tfrac12\pi_k^\dagger\pi_k + \tfrac12\omega_k^2\phi_k^\dagger\phi_k\right],\qquad \omega_k = \sqrt{k^2 + \mu^2}.</math>
+'''קוונטיזציה.''' יחסי החילוף הקנוניים לכל אופן: <math>[\phi_k, \pi_k^\dagger] = [\phi_k^\dagger, \pi_k] = i\hbar</math> (ושאר הקומוטטורים מתאפסים). מגדירים אופרטורי סולם, כמו באוסצילטור, עם <math>[a_k, a_k^\dagger] = 1</math>, ומקבלים
+:<math>H = \sum_k\hbar\omega_k\left(a_k^\dagger a_k + \tfrac12\right).</math>
+'''מרחב פוק.''' ה[[ואקום (פיזיקה)|ואקום]] <math>|0\rangle</math> מוגדר על ידי <math>a_k|0\rangle = 0</math> לכל <math>k</math>, ומצבים כלליים נבנים בהפעלה של <math>a_k^\dagger</math>: המצב <math>a_k^\dagger|0\rangle</math> הוא חלקיק אחד בתנע <math>\hbar k</math> ובאנרגיה <math>\hbar\omega_k</math>. האוסף הזה הוא [[מרחב פוק]].
+
+'''דוגמה מחושבת: אנרגיית הוואקום.''' עם <math>L = 2\pi</math> ו-<math>\mu = 1</math>, <math>k_n = n</math> ו-<math>\omega_n = \sqrt{n^2 + 1}</math>: <math>\omega_0 = 1</math>, <math>\omega_{\pm1} = 1.414</math>, <math>\omega_{\pm2} = 2.236</math>, ... אנרגיית הוואקום היא <math>\sum_n\omega_n/2</math>. עד <math>|n| \le 10</math> הסכום הוא 56.86, והוא גדל בערך כמו <math>N^2/2</math> — הוא מתבדר. '''סידור נורמלי''' (או '''סידור ויק''') פותר זאת: מגדירים את ההמילטוניאן כך שכל אופרטורי ההשמדה מימין לכל אופרטורי היצירה, ומחסירים בכך את <math>\hbar\omega_k/2</math> מכל אופן. אחרי הסידור, אנרגיית הוואקום היא אפס. (ההבדל באנרגיית הוואקום בין שני אורכי <math>L</math> שונים כן סופי ומדיד — זה [[אפקט קזימיר]].)
+
+=== שבירה ספונטנית של סימטריה ===
+נתבונן בשדה עם הפוטנציאל
+:<math>V(\phi) = g\phi^4 - 2m^2\phi^2,\qquad g > 0,\ m^2 > 0.</math>
+הוא סימטרי תחת <math>\phi \to -\phi</math>. אבל ה"ואקום" הנאיבי, <math>\langle\phi\rangle = 0</math>, הוא מקסימום מקומי, ולא מינימום.
+# '''הנקודות הקריטיות:''' <math>V'(\phi) = 4g\phi^3 - 4m^2\phi = 4\phi(g\phi^2 - m^2) = 0</math>, ולכן <math>\phi = 0</math> או <math>\phi = v = \pm m/\sqrt g</math>.
+# '''ערך הפוטנציאל במינימום:''' <math>V(v) = g\frac{m^4}{g^2} - 2m^2\frac{m^2}{g} = -\frac{m^4}{g}</math>.
+# '''העקמומיות:''' <math>V''(\phi) = 12g\phi^2 - 4m^2</math>; ב-<math>\phi = 0</math> היא <math>-4m^2 < 0</math> (מקסימום), וב-<math>\phi = v</math> היא <math>12m^2 - 4m^2 = 8m^2 > 0</math> (מינימום).
+# '''קוונטיזציה סביב הוואקום:''' כותבים <math>\phi = v + \eta</math> ומקוונטים את <math>\eta</math>. עד סדר שני, <math>V \approx -m^4/g + \tfrac12(8m^2)\eta^2</math>, ולכן עירורי <math>\eta</math> הם חלקיקים בעלי מסה בריבוע <math>8m^2</math>.
+הוואקום בוחר אחד משני הסימנים, והסימטריה <math>\phi \to -\phi</math> שבורה במצב היסוד אף שהיא סימטריה של התאוריה. זה הרעיון שעליו מבוסס [[מנגנון היגס]].
+
+== הכללות מתמטיות ==
+=== קוונטיזציה בדפורמציה ===
+במקום לחפש התאמה מדויקת של פונקציות לאופרטורים, [[קוונטיזציה בדפורמציה]] משנה את '''המכפלה''' של פונקציות במרחב הפאזה: מכפלת [[מכפלת מויאל|מויאל]] <math>f\star g = fg + \frac{i\hbar}{2}\{f, g\} + O(\hbar^2)</math>. הסוגריים המתאימים, [[סוגרי מויאל]], שווים לסוגרי הפואסון ועוד תיקונים מסדר <math>\hbar^2</math> — בדיוק התיקונים שהופיעו בדוגמה של גרונוולד. בכך משפט גרונוולד נעקף: כלל דיראק מתקיים במדויק עבור סוגרי מויאל, ובקירוב עבור סוגרי פואסון.
+
+=== קוונטיזציה גאומטרית ===
+[[קוונטיזציה גאומטרית]] בונה את מרחב ההילברט מתוך הגאומטריה הסימפלקטית של מרחב הפאזה. בשלב '''הקדם-קוונטי''' לוקחים חתכים של [[אגד קווי]] מעל מרחב הפאזה, ומתאימים לכל פונקציה אופרטור שמקיים את כלל דיראק במדויק — אבל המרחב גדול מדי (פונקציות של <math>q</math> ושל <math>p</math> יחד). '''פולריזציה''' בוחרת "חצי" מהמשתנים: פונקציות של <math>q</math> בלבד נותנות את התיאור הרגיל במרחב המיקום, ופונקציות הולומורפיות של <math>z = q + ip</math> נותנות את [[מרחב סגל–ברגמן]]. המחיר: רק חלק מהפונקציות הקלאסיות נשמרות על ידי הפולריזציה ומקבלות אופרטורים פשוטים — שוב ביטוי למשפט גרונוולד.
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/CanonicalQuantization.lean CanonicalQuantization.lean]. '''אין בקובץ אקסיומה ניסיונית''': קוונטיזציה קנונית היא שיטה לבניית תאוריות קוונטיות, והמבחנים שלה הם התחזיות של התאוריות שהיא יוצרת, ולא מספר אחד של השיטה עצמה. מה שהוכח: בכל [[חוג (מבנה אלגברי)|חוג]], <math>[x, p] = c</math> (עם <math>c</math> שמתחלף עם <math>p</math>) גורר <math>[x, p^2] = 2cp</math>; אלגברת הסולם <math>[N, a^\dagger] = a^\dagger</math> ו-<math>[N, a] = -a</math> מתוך <math>[a, a^\dagger] = 1</math>; שהמטריצות של <math>b</math> ושל <math>b^\dagger</math> מקיימות <math>b^2 = 0</math> ו-<math>bb^\dagger + b^\dagger b = 1</math>; זהות סוגרי הפואסון של גרונוולד; שמצב היסוד של האוסצילטור ממצה את אי-הוודאות; את שלוש התוצאות של השבירה הספונטנית (נגזרת אפס, <math>V = -m^4/g</math>, עקמומיות <math>8m^2</math>); ואת אנרגיית נקודת האפס של CO (בין 0.1345 ל-0.1346 אלקטרון-וולט). ההפרש <math>3\hbar^2</math> בצד הקוונטי של דוגמת גרונוולד חושב באלגברה סימבולית ולא ב-Lean.
+
+== ראו גם ==
+* [[קוונטיזציה (פיזיקה)]]
+* [[קוונטיזציה שנייה]]
+* [[סוגרי פואסון]]
+* [[יחס החילוף הקנוני]]
+* [[מרחב פוק]]
+* [[קוונטיזציה בדפורמציה]]
+* [[קוונטיזציה גאומטרית]]
+* [[כבידה קוונטית קנונית]]
+
+== מקורות ==
+* P. A. M. Dirac, "The fundamental equations of quantum mechanics", ''Proceedings of the Royal Society A'' 109 (1925) 642–653.
+* P. A. M. Dirac, ''The Principles of Quantum Mechanics'', Oxford University Press (מהדורה רביעית, 1958; הדפסה 1982).
+* H. J. Groenewold, "On the principles of elementary quantum mechanics", ''Physica'' 12 (1946) 405–460.
+* J. R. Shewell, "On the formation of quantum-mechanical operators", ''American Journal of Physics'' 27 (1959) 16–21.
+* B. L. van der Waerden (עורך), ''Sources of Quantum Mechanics'', Dover, 1968.
+* S. S. Schweber, ''QED and the Men Who Made It'', Princeton University Press, 1994.
+* H. Kragh, "Quantization (first, second)", בתוך ''Compendium of Quantum Physics'', Springer, 2009.
+* B. C. Hall, ''Quantum Theory for Mathematicians'', Springer, 2013.
+* S. T. Ali, M. Engliš, "Quantization methods: a guide for physicists and analysts", ''Reviews in Mathematical Physics'' 17 (2005) 391–490.
+* M. Maggiore, ''A Modern Introduction to Quantum Field Theory'', Oxford University Press, 2005.
+* M. E. Peskin, D. V. Schroeder, ''An Introduction to Quantum Field Theory'', Addison-Wesley, 1995.
+* A. Altland, B. Simons, ''Condensed Matter Field Theory'', Cambridge University Press, מהדורה שנייה, 2010.
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:תורת השדות הקוונטית]]
