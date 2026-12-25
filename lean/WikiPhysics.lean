@@ -726,3 +726,4 @@ import WikiPhysics.BoseEinsteinCorrelations
 import WikiPhysics.CapacitanceVoltageProfiling
 import WikiPhysics.CassieLaw
 import WikiPhysics.BypassTransition
+import WikiPhysics.BosonSampling
