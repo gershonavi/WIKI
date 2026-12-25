@@ -732,3 +732,4 @@ import WikiPhysics.CParity
 import WikiPhysics.BrownianRatchet
 import WikiPhysics.CatState
 import WikiPhysics.BosonicField
+import WikiPhysics.BruntVaisalaFrequency
