@@ -43680,6 +43680,41 @@ def _xk21():
     plt.tight_layout()
     save('XK21-1-tamm-plasmon')
 
+@fig('XM04-1-schroeder-diffuser')
+def _xm04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = 7; s = [(n*n) % N for n in range(N)]
+    d0 = 343/500/(2*N)
+    for period in range(2):
+        for n, sn in enumerate(s):
+            x0 = (period*N + n)*0.05
+            ax[0].add_patch(plt.Rectangle((x0, -sn*d0), 0.048, sn*d0, color=BLUE, alpha=0.6))
+            ax[0].text(x0 + 0.012, 0.01, str(sn), fontsize=8)
+    ax[0].axhline(0, color=INK, lw=1)
+    ax[0].set_xlim(0, 0.7); ax[0].set_ylim(-0.22, 0.05)
+    ax[0].set_xlabel('position (m), well width 5 cm'); ax[0].set_ylabel('well depth (m)')
+    ax[0].set_title('QRD, N = 7, f0 = 500 Hz: depth = s_n x 4.9 cm (two periods)')
+    theta = np.linspace(-np.pi/2, np.pi/2, 721); k = 2*np.pi*1000/343
+    M = 6*N
+    xs = (np.arange(M) + 0.5)*0.05
+    sl = np.array([s[m % N] for m in range(M)])
+    refl = np.exp(-2j*k*sl*d0)
+    pol_qrd = np.abs(np.array([np.sum(refl*np.exp(1j*k*xs*np.sin(t))) for t in theta]))**2
+    pol_flat = np.abs(np.array([np.sum(np.exp(1j*k*xs*np.sin(t))) for t in theta]))**2
+    ax[1].plot(np.degrees(theta), 10*np.log10(pol_flat/pol_flat.max() + 1e-6), color=GREY, label='flat panel of same width')
+    ax[1].plot(np.degrees(theta), 10*np.log10(pol_qrd/pol_flat.max() + 1e-6), color=BLUE, label='QRD (Fraunhofer model)')
+    ax[1].set_ylim(-40, 2); ax[1].set_xlabel('scattering angle (deg)'); ax[1].set_ylabel('relative level (dB)')
+    ax[1].set_title('Scattered intensity at 1 kHz, normal incidence'); ax[1].legend(fontsize=8)
+    kk = np.arange(N)
+    for NN, col, off in [(7, BLUE, -0.2), (11, RED, 0.2)]:
+        ss = np.array([(n*n) % NN for n in range(NN)])
+        F = np.abs(np.fft.fft(np.exp(2j*np.pi*ss/NN)))**2/NN
+        ax[2].bar(np.arange(NN) + off, F, width=0.35, color=col, label='N = %d' % NN)
+    ax[2].set_ylim(0, 1.4); ax[2].set_xlabel('diffraction order k'); ax[2].set_ylabel('|DFT of exp(2 pi i s_n / N)|^2 / N')
+    ax[2].set_title('Equal energy in every diffraction order'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM04-1-schroeder-diffuser')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

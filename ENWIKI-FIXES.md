@@ -3584,3 +3584,7 @@ Status: proposed, not yet edited.
 ## 880. Таммовский плазмон
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 881. Диффузор Шрёдера
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: no edit proposed.
