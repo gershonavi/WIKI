@@ -93,10 +93,10 @@ theorem chemical_relaxation (k k' T A0 t : ℝ) (hk : 0 < k + k') :
 
 /-- Lumped thermal relaxation of a copper sphere, `τ = ρ c r / (3 h)`:
 ρ = 8960, c = 385, r = 5 mm, h = 10 W/(m² K) ⇒ τ ≈ 575 s. -/
-theorem copper_sphere : (574:ℝ) < 8960 * 385 * 0.005 / (3 * 10) ∧
-    8960 * 385 * 0.005 / (3 * 10) < 576 := by
-  constructor
-  · rw [lt_div_iff₀ (by norm_num)]; norm_num
-  · rw [div_lt_iff₀ (by norm_num)]; norm_num
+theorem copper_sphere : (574:ℝ) < 8960 * 385 * (5 / 1000) / (3 * 10) ∧
+    (8960:ℝ) * 385 * (5 / 1000) / (3 * 10) < 576 := by
+  have h : (8960:ℝ) * 385 * (5 / 1000) / (3 * 10) = 8624 / 15 := by ring
+  rw [h]
+  constructor <;> linarith
 
 end WikiPhysics.RelaxationTime
