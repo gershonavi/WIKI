@@ -3564,3 +3564,7 @@ Status: proposed, not yet edited.
 ## 875. Диск Рэлея
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from Rayleigh (1882), König (1891) and standard acoustics texts, and no line-by-line comparison was possible.
 - Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
+
+## 876. Температурные функции Грина
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

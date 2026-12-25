@@ -43527,6 +43527,33 @@ def _xm03():
     plt.tight_layout()
     save('XM03-1-rayleigh-disk')
 
+@fig('XJ45-1-matsubara-green')
+def _xj45():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = 0.5; b = 1/T; xi = 1.0; f = 1/(np.exp(b*xi) + 1)
+    tp = np.linspace(0.001, b, 200); tm = np.linspace(-b, -0.001, 200)
+    ax[0].plot(tp, -np.exp(-xi*tp)*(1 - f), color=BLUE, label='0 < tau < beta')
+    ax[0].plot(tm, -(-np.exp(-xi*(tm + b))*(1 - f)), color=RED, label='-beta < tau < 0 (= -G(tau + beta))')
+    ax[0].axhline(0, color='black', lw=0.5); ax[0].axvline(0, color='gray', ls=':')
+    ax[0].set_xlabel('imaginary time tau'); ax[0].set_ylabel('G(tau)'); ax[0].set_title('Free fermion, xi = 1, T = 0.5'); ax[0].legend(fontsize=8)
+    Ns = np.unique(np.logspace(0, 4, 60).astype(int))
+    part = []
+    for N in Ns:
+        n = np.arange(N); w = (2*n + 1)*np.pi*T
+        part.append(0.5 + T*np.sum(-2*xi/(w**2 + xi**2)))
+    ax[1].semilogx(Ns, part, 'o-', ms=3, color=BLUE, label='partial Matsubara sum')
+    ax[1].axhline(f, color=RED, ls='--', label='f(xi) = 0.1192')
+    ax[1].set_xlabel('number of frequency pairs N'); ax[1].set_ylabel('occupation'); ax[1].set_title('Frequency sum -> Fermi function'); ax[1].legend(fontsize=8)
+    n = np.arange(-4, 5)
+    ax[2].plot(np.zeros_like(n), (2*n + 1)*np.pi*T, 'o', color=BLUE, label='fermions (2n+1) pi T')
+    ax[2].plot(np.zeros_like(n) + 0.15, 2*n*np.pi*T, 's', color=RED, label='bosons 2 n pi T')
+    th = np.linspace(0, 2*np.pi, 200)
+    ax[2].plot(1.0 + 0.3*np.cos(th), 0.3*np.sin(th), color=GREEN, label='contour around pole z = xi')
+    ax[2].plot([1.0], [0], 'x', color=GREEN)
+    ax[2].axhline(0, color='black', lw=0.5); ax[2].set_xlim(-1.5, 2); ax[2].set_xlabel('Re z'); ax[2].set_ylabel('Im z'); ax[2].set_title('Matsubara frequencies'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ45-1-matsubara-green')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
