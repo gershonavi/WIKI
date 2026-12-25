@@ -703,3 +703,4 @@ import WikiPhysics.BlochSiegert
 import WikiPhysics.BlondelExperiments
 import WikiPhysics.BlueSkyCatastrophe
 import WikiPhysics.BogoliubovParasyuk
+import WikiPhysics.BPSBound
