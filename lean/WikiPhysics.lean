@@ -859,3 +859,4 @@ import WikiPhysics.NewtonViscosityLaw
 import WikiPhysics.DietericiEquation
 import WikiPhysics.SternVelocityExperiment
 import WikiPhysics.RelaxationTime
+import WikiPhysics.CrystalField
