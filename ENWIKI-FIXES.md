@@ -3188,3 +3188,6 @@ Status: proposed, not yet edited.
 ## 811. Эффект Т-слоя
 (ru.wikipedia) The ru.wikipedia article "Эффект Т-слоя" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from the original paper (Tikhonov, Samarskii et al., Dokl. Akad. Nauk SSSR 173, 808 (1967)) and the samarskii.ru description of the discovery.
 Status: proposed, not yet edited.
+
+## 812. Опыт Винера
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Wiener's 1890 paper as summarized in Born–Wolf and Hecht, and no line-by-line comparison was possible.

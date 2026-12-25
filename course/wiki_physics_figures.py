@@ -41695,6 +41695,36 @@ def _xg14():
     plt.tight_layout()
     save('XG14-1-t-layer')
 
+@fig('XH03-1-wiener-experiment')
+def _xh03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.linspace(0, 1.5, 500)
+    ax[0].plot(z, np.sin(2*np.pi*z)**2, color=BLUE, label='<E^2> ~ sin^2(kz): node at the mirror')
+    ax[0].plot(z, np.cos(2*np.pi*z)**2, color=RED, ls='--', label='<B^2> ~ cos^2(kz): antinode at the mirror')
+    ax[0].axvline(0, color=INK, lw=3)
+    ax[0].text(0.02, 1.05, 'mirror', fontsize=9)
+    ax[0].set_xlabel('distance from the mirror z / lambda'); ax[0].set_ylabel('time-averaged energy density (arb.)')
+    ax[0].set_ylim(0, 1.25); ax[0].set_title('Standing wave in front of a mirror'); ax[0].legend(fontsize=7.5, loc='upper right')
+    x = np.linspace(0, 1.0, 1000)  # mm along film
+    lam = 550e-6; phi = 0.001164
+    zf = x*phi  # mm
+    dark = np.sin(2*np.pi*zf/lam)**2
+    ax[1].imshow(np.tile(1 - dark, (30, 1)), extent=[0, 1.0, 0, 0.15], aspect='auto', cmap='Greys_r')
+    ax[1].plot(x, 0.2 + 0.05*dark, color=BLUE)
+    ax[1].set_xlabel('position along the film (mm)'); ax[1].set_yticks([])
+    ax[1].set_ylim(0, 0.3)
+    ax[1].set_title('Film tilted by 4 arcmin: bands every lambda/(2 sin phi) = 236 um', fontsize=10)
+    ax[1].text(0.01, 0.27, 'blue: E^2 at the film (darkening);  strip: developed film (dark = exposed)', fontsize=7.5)
+    th = np.linspace(0, 89, 300)
+    ax[2].plot(th, np.ones_like(th), color=BLUE, label='s-polarization (E normal to plane of incidence)')
+    ax[2].plot(th, np.abs(np.cos(2*np.radians(th))), color=RED, label='p-polarization: |cos 2 theta|')
+    ax[2].axvline(45, color=GREY, ls=':')
+    ax[2].text(46, 0.5, '45 deg: no E-fringes for p', fontsize=8)
+    ax[2].set_xlabel('angle of incidence theta (deg)'); ax[2].set_ylabel('visibility of E-field fringes')
+    ax[2].set_title('Polarization test'); ax[2].legend(fontsize=7.5, loc='lower left')
+    plt.tight_layout()
+    save('XH03-1-wiener-experiment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
