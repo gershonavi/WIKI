@@ -783,3 +783,4 @@ import WikiPhysics.BreitEquation
 import WikiPhysics.CenterOfPressure
 import WikiPhysics.BreitWheeler
 import WikiPhysics.ChordAeronautics
+import WikiPhysics.BridgmanSeal
