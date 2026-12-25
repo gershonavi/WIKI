@@ -37201,6 +37201,41 @@ def _xe02():
     plt.tight_layout()
     save('XE02-1-capillary-length')
 
+@fig('XE03-1-capillary-number')
+def _xe03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    items = [('oil reservoir, 1 ft/day', 0.005 * 0.3048 / 86400 / 0.02),
+             ('water rising in soil, 1 mm/s', 1e-3 * 1e-3 / 0.072),
+             ('air bubble in water tube, 1 cm/s', 1e-3 * 0.01 / 0.072),
+             ('silicone oil drop spreading, 10 um/s', 1e-5 / 0.021),
+             ('ganglion mobilisation threshold', 2e-4),
+             ('surfactant flood (IFT 1e-3 mN/m)', 0.005 * 0.3048 / 86400 / 1e-6),
+             ('plate coating, silicone oil, 1 cm/s', 0.1 * 0.01 / 0.021),
+             ('drop breakup in shear, lambda = 1', 0.5),
+             ('oil in a drill pipe', 0.33)]
+    items.sort(key=lambda t: t[1])
+    y = np.arange(len(items))
+    ax[0].barh(y, [v for _, v in items], color=BLUE, left=1e-8)
+    ax[0].set_xscale('log'); ax[0].set_yticks(y); ax[0].set_yticklabels([n for n, _ in items], fontsize=8)
+    ax[0].axvline(1e-5, color=RED, ls='--'); ax[0].text(1.3e-5, -0.7, 'Ca = 1e-5', color=RED, fontsize=8)
+    ax[0].set_xlim(1e-8, 3); ax[0].set_xlabel('capillary number Ca = mu U / gamma')
+    ax[0].set_title('Typical capillary numbers')
+    Ca = np.logspace(-5, 0, 300)
+    ax[1].loglog(Ca, 0.94 * Ca**(2 / 3), color=BLUE, lw=2, label='LLD plate: h / l_c = 0.94 Ca^(2/3)')
+    ax[1].loglog(Ca, 1.34 * Ca**(2 / 3), color=RED, lw=2, label='Bretherton bubble: h / r = 1.34 Ca^(2/3)')
+    ax[1].loglog(Ca, 1.34 * Ca**(2 / 3) / (1 + 3.35 * Ca**(2 / 3)), color=RED, ls='--', label='Aussillous-Quere: saturates at large Ca')
+    ax[1].plot([0.0476], [0.94 * 0.0476**(2 / 3)], 'o', color=BLUE); ax[1].annotate('silicone oil, 1 cm/s: h = 0.18 mm', (0.0476, 0.123), textcoords='offset points', xytext=(-170, 10), fontsize=8)
+    ax[1].set_xlabel('Ca'); ax[1].set_ylabel('film thickness / length scale'); ax[1].set_title('Films left behind by a moving meniscus'); ax[1].legend(fontsize=8)
+    Ca = np.logspace(-6, -1, 300)
+    for te, c in [(0, BLUE), (30, GREEN), (60, ORANGE), (90, RED)]:
+        th = (np.deg2rad(te)**3 + 9 * Ca * 10)**(1 / 3)
+        ax[2].semilogx(Ca, np.degrees(np.minimum(th, np.pi)), color=c, lw=2, label='theta_e = %d deg' % te)
+    ax[2].plot([1e-5 / 0.021], [20.05], 'ko'); ax[2].annotate('20 deg at Ca = 4.8e-4', (4.76e-4, 20), textcoords='offset points', xytext=(-120, 10), fontsize=8)
+    ax[2].set_xlabel('Ca'); ax[2].set_ylabel('dynamic contact angle (deg)')
+    ax[2].set_title('Cox-Voinov: theta_d^3 = theta_e^3 + 9 Ca ln(L / l_m), ln = 10'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE03-1-capillary-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

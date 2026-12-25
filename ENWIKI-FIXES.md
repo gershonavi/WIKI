@@ -2477,3 +2477,7 @@
 ## 678. Capillary length
 - The article does not state which convention it uses relative to Laplace's original "capillary constant" a = √(2γ/ρg) = √2·ℓ_c; values quoted in older literature differ by √2 from ℓ_c = √(γ/Δρg). Suggest a sentence clarifying the two conventions.
 - Status: proposed, not yet edited.
+
+## 679. Capillary number
+- The multiphase-flow paragraph (tagged "clarification needed") does not say which viscosity enters Ca; for drops in a carrier fluid the standard choice is the continuous-phase viscosity, Ca = μ_c γ̇ a/γ, with the viscosity ratio λ = μ_d/μ_c as a second parameter (Taylor 1934, Grace 1982). Suggest stating this explicitly.
+- Status: proposed, not yet edited.
