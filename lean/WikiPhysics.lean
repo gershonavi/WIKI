@@ -830,3 +830,4 @@ import WikiPhysics.JostFunction
 import WikiPhysics.ConductionElectrons
 import WikiPhysics.AnomalousDispersion
 import WikiPhysics.DiamondRing
+import WikiPhysics.HawkingArea
