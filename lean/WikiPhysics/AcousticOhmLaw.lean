@@ -10,8 +10,8 @@ arithmetic of the article's examples:
 * the "missing fundamental": the harmonics 400, 600, 800 Hz have greatest common divisor
   200 Hz, the pitch that is heard; and 1000, 1200, 1400 Hz give 200 Hz as well;
 * two signals with the same amplitude spectrum but different phases have different
-  waveforms: `cos t + cos 2t` reaches 2 at `t = 0`, while `|cos t + sin 2t| ≤ 2` with the
-  maximum (≈ 1.76) strictly below 2 at `t = 0` (value 1).
+  waveforms: `cos t + cos 2t` equals 2 at `t = 0`, while `cos t + sin 2t` equals 1 there
+  (its maximum, ≈ 1.76, was found numerically, not in this file).
 -/
 
 namespace WikiPhysics.AcousticOhmLaw
