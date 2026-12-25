@@ -43386,6 +43386,30 @@ def _xj43():
     plt.tight_layout()
     save('XJ43-1-bogoliubov-inequality')
 
+@fig('XL06-1-magnetoactive-plasma')
+def _xl06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    wc = 0.5; w = np.linspace(0.02, 3, 3000)
+    R = 1 - 1 / (w * (w - wc)); L = 1 - 1 / (w * (w + wc)); P = 1 - 1 / w**2
+    Rm = np.where(np.abs(w - wc) < 0.01, np.nan, R)
+    ax[0].plot(w, Rm, color=RED, lw=2, label='R wave (n^2 = R)')
+    ax[0].plot(w, L, color=BLUE, lw=2, label='L wave (n^2 = L)')
+    ax[0].plot(w, P, color=GREEN, lw=2, ls='--', label='O wave, perpendicular (n^2 = P)')
+    ax[0].axhline(0, color='k', lw=0.8); ax[0].axvline(wc, color='gray', ls=':'); ax[0].text(wc + 0.03, 20, 'cyclotron resonance', fontsize=8)
+    ax[0].set_ylim(-8, 40); ax[0].text(0.08, 33, 'whistler branch (R, omega < omega_c)', fontsize=8, color=RED); ax[0].set_xlabel('omega / omega_p   (omega_c / omega_p = 0.5)'); ax[0].set_ylabel('refractive index squared')
+    ax[0].set_title('Parallel propagation: R and L waves'); ax[0].legend(fontsize=8, loc='lower right')
+    f = np.logspace(7.5, 9.5, 300); lam = 3e8 / f
+    ax[1].loglog(f / 1e6, 1.315 * lam**2 * 180 / np.pi, color=RED, lw=2)
+    for ff, lab in [(100e6, '100 MHz: 678 deg'), (1.5e9, '1.5 GHz: 3 deg')]:
+        ax[1].plot([ff / 1e6], [1.315 * (3e8 / ff)**2 * 180 / np.pi], 'ko'); ax[1].text(ff / 1e6 * 1.1, 1.315 * (3e8 / ff)**2 * 180 / np.pi * 1.3, lab, fontsize=8)
+    ax[1].set_xlabel('frequency (MHz)'); ax[1].set_ylabel('Faraday rotation (degrees)'); ax[1].set_title('Ionosphere, TEC = 1e17 m^-2, B = 50 uT')
+    fw = np.linspace(500, 10000, 300); fp, fce = 1e6, 1e6 * 0 + 600e3; Lpath = 1e7
+    vg = 2 * 3e8 * np.sqrt(fw * fce) / fp
+    ax[2].plot(Lpath / vg, fw / 1e3, color=BLUE, lw=2)
+    ax[2].set_xlabel('arrival delay (s)'); ax[2].set_ylabel('frequency (kHz)'); ax[2].set_title('Whistler: lower tones arrive later')
+    plt.tight_layout()
+    save('XL06-1-magnetoactive-plasma')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

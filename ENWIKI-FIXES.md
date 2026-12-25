@@ -3441,3 +3441,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The proof should be given step by step: the Bogoliubov (Duhamel) inner product with positive weights (w_m − w_n)/(E_n − E_m), Cauchy–Schwarz with B = [C†, H], and the bound tanh y ≤ y giving (A, A) ≤ (β/2)⟨{A, A†}⟩.
 - (ru.wikipedia) A worked example (spin ½ in a field with A = σ_x, C = σ_y reduces the inequality to βh ≥ tanh βh) and the Mermin–Wagner application (divergence of ∫dᵈk/k² for d ≤ 2) would make the result concrete; the separate Gibbs–Bogoliubov free-energy inequality should be distinguished.
 - Status: proposed, not yet edited.
+
+## 871. Магнитоактивная плазма
+(ru.wikipedia) The ru.wikipedia article "Магнитоактивная плазма" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Ginzburg (1967), Stix (1992), Chen (2016) and Budden (1985).
+Status: proposed, not yet edited.
