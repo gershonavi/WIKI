@@ -3012,3 +3012,9 @@
 ## 776. Charged current
 - The article never gives the charged-current Lagrangian (−g/√2)(J⁺W⁺ + h.c.) with its V−A structure, the low-energy matching G_F/√2 = g²/(8M_W²), or a worked example such as the muon lifetime τ = 192π³ħ/(G_F² m_μ⁵) = 2.19 µs; its reference list ([1], [2]) is also missing from the rendered text.
 - Status: proposed, not yet edited.
+
+## 777. Теорема Баргмана
+- (ru.wikipedia) The statement n_l < (2l + 1)⁻¹∫r|U(r)|dr (U = 2mV/ħ², integral over the attractive region) should be accompanied by an outline of the proof (counting nodes of the zero-energy solution via Sturm's theorem and the Volterra integral equation).
+- (ru.wikipedia) Worked examples would help: the square well (bound z₀²/2 vs exact ⌊z₀/π + ½⌋), the delta shell where the bound is sharp (bound state iff gR > 1), and the deuteron (square-well fit gives z₀ ≈ 1.88, bound 1.76, so at most one s-wave state).
+- (ru.wikipedia) The name is ambiguous: Bargmann's 1954 mass superselection rule for Galilean quantum mechanics is also called "Bargmann's theorem"; a hatnote would help.
+- Status: proposed, not yet edited.

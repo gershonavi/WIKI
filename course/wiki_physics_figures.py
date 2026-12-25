@@ -40576,6 +40576,30 @@ def _xf23():
     plt.tight_layout()
     save('XF23-1-charged-current')
 
+@fig('XJ11-1-bargmann-theorem')
+def _xj11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z0 = np.linspace(0.01, 8, 800)
+    ax[0].step(z0, np.floor(z0/np.pi + 0.5), where='post', color=BLUE, label='exact n_0 (square well)')
+    ax[0].plot(z0, z0**2/2, color=RED, label='Bargmann: z0^2/2')
+    ax[0].plot(z0, 2*z0/np.pi, '--', color=GREEN, label='Calogero: 2 z0/pi')
+    ax[0].set_ylim(0, 8); ax[0].set_xlabel('z0 = R sqrt(U0)'); ax[0].set_ylabel('number of s-wave bound states')
+    ax[0].set_title('Square well'); ax[0].legend(fontsize=8)
+    gR = np.linspace(0.01, 5, 500)
+    ax[1].step(gR, (gR > 1).astype(float), where='post', color=BLUE, label='exact n_0 (delta shell)')
+    ax[1].plot(gR, gR, color=RED, label='Bargmann: g R')
+    ax[1].set_ylim(0, 3); ax[1].set_xlabel('g R'); ax[1].set_title('Delta shell: the bound is sharp'); ax[1].legend(fontsize=8)
+    mu = 469.4592; hc = 197.327; R = 2.0; V0 = 36.567; B = 2.2246
+    K = np.sqrt(2*mu*(V0 - B))/hc; g = np.sqrt(2*mu*B)/hc
+    r = np.linspace(0, 10, 500)
+    u = np.where(r < R, np.sin(K*r), np.sin(K*R)*np.exp(-g*(r - R)))
+    ax[2].plot(r, u, color=BLUE, label='deuteron u(r), square well')
+    ax[2].plot(r, np.where(r < R, -V0, 0)/V0, color='black', lw=0.8, label='V(r)/V0, V0 = 36.6 MeV')
+    ax[2].text(4, 0.6, 'z0 = 1.878, Bargmann bound 1.76 < 2', fontsize=8)
+    ax[2].set_xlabel('r (fm)'); ax[2].set_title('Deuteron: at most one s-wave state'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ11-1-bargmann-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
