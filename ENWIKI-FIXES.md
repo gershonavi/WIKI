@@ -3101,3 +3101,8 @@
 - (ru.wikipedia) The article is descriptive only; it could quantify the vanishing crescent (area ≈ (4/3)R☉w√(2w/d), so the visible fraction falls from 1.4e-2 one minute before second contact to ~1e-4 two seconds before) and the bead lifetime (valley depth ~1″ at a relative speed ~0.5″/s).
 - (ru.wikipedia) The brightness argument (a single bead of ~2e-6 of the disk is as bright as the whole corona, ~1e-6) explains why the "diamond" dominates; and the condition for totality (Moon angular radius 932″ at mean distance vs Sun 959″) could be stated.
 - Status: proposed, not yet edited.
+
+## 793. Закон площадей для горизонтов событий чёрных дыр
+- (ru.wikipedia) The proof via the Raychaudhuri equation (dθ/dλ ≤ −θ²/2 under the null energy condition, hence a caustic within λ = 2/|θ₀| if θ₀ < 0, contradicting the absence of future endpoints of horizon generators) should be written out step by step.
+- (ru.wikipedia) Quantitative consequences (no bifurcation, Christodoulou irreducible mass, 29.3% bounds for extraction and equal-mass mergers) and the observational tests (GW150914, 2021; GW250114, 2025: A_f/A_i ≈ 1.57) are missing.
+- Status: proposed, not yet edited.

@@ -41096,6 +41096,37 @@ def _xj22():
     plt.tight_layout()
     save('XJ22-1-diamond-ring')
 
+@fig('XJ23-1-hawking-area')
+def _xj23():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = np.linspace(0, 30, 2000)
+    for t0, c in [(-0.1, RED), (-0.2, 'darkred'), (0.0, 'gray'), (0.1, BLUE)]:
+        den = 1 + t0*lam/2
+        th = np.where(den > 0.02, t0/den, np.nan)
+        ax[0].plot(lam, th, color=c, label=f'theta0 = {t0}')
+    ax[0].axvline(20, color=RED, ls=':', lw=0.8); ax[0].axvline(10, color='darkred', ls=':', lw=0.8)
+    ax[0].set_ylim(-3, 0.3); ax[0].set_xlabel('affine parameter lambda'); ax[0].set_ylabel('expansion theta')
+    ax[0].set_title("Raychaudhuri focusing: theta' = -theta^2/2"); ax[0].legend(fontsize=8)
+    chi = np.linspace(0, 1, 300)
+    A = (1 + np.sqrt(1 - chi**2))/2
+    ax[1].plot(chi, A, color=BLUE, label='A / (16 pi M^2)')
+    ax[1].plot(chi, np.sqrt(A), color=RED, label='M_irr / M')
+    ax[1].axhline(1/np.sqrt(2), color='gray', ls=':', label='1/sqrt(2): 29.3% extractable')
+    ax[1].plot([0.68], [(1+np.sqrt(1-0.68**2))/2], 'o', color=GREEN, label='chi = 0.68 (GW250114 remnant)')
+    ax[1].set_xlabel('spin chi = a/M'); ax[1].set_title('Kerr horizon area at fixed mass'); ax[1].legend(fontsize=8)
+    cf = np.linspace(0, 0.99, 300)
+    Ai = 34.8**2 + 33.0**2
+    Mmin = np.sqrt(2*Ai/(1 + np.sqrt(1 - cf**2)))
+    ax[2].fill_between(cf, 40, Mmin, color=RED, alpha=0.15, label='area decrease (forbidden)')
+    ax[2].plot(cf, Mmin, color=RED)
+    ax[2].axhline(34.8 + 33.0, color='gray', ls='--', label='M_f = m1 + m2 (upper bound)')
+    ax[2].errorbar([0.68], [62.7], xerr=[[0.02], [0.02]], yerr=[[1.0], [1.0]], fmt='o', color=BLUE, capsize=3, label='GW250114 remnant')
+    ax[2].set_xlim(0, 1); ax[2].set_ylim(40, 72)
+    ax[2].set_xlabel('final spin chi_f'); ax[2].set_ylabel('final mass M_f (solar masses)')
+    ax[2].set_title('Area law in the (chi_f, M_f) plane'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XJ23-1-hawking-area')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
