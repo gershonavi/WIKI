@@ -43087,6 +43087,40 @@ def _xh14():
     plt.tight_layout()
     save('XH14-1-quantum-gas')
 
+@fig('XJ41-1-water-phase-diagram')
+def _xj41():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Ttp, ptp = 273.16, 611.657
+    T = np.linspace(Ttp, 647.096, 300)
+    t = T - 273.15
+    # vapour pressure: Wagner-Pruss style simple form via Antoine-like interpolation in ln p vs 1/T through tp and cp
+    def pv(T):
+        Tc, pc = 647.096, 22.064e6
+        tau = 1 - T/Tc
+        a = [-7.85951783, 1.84408259, -11.7866497, 22.6807411, -15.9618719, 1.80122502]
+        e = [1, 1.5, 3, 3.5, 4, 7.5]
+        return pc*np.exp(Tc/T*sum(ai*tau**ei for ai, ei in zip(a, e)))
+    ax[0].semilogy(T, pv(T), color=BLUE, label='liquid-vapour')
+    Ts = np.linspace(200, Ttp, 100)
+    ax[0].semilogy(Ts, ptp*np.exp(2.834e6/461.52*(1/Ttp - 1/Ts)), color='purple', label='ice Ih-vapour')
+    pm = np.logspace(np.log10(ptp), np.log10(209.9e6), 200)
+    ax[0].semilogy(np.interp(pm, [ptp, 209.9e6], [Ttp, 251.165]), pm, color=RED, label='melting (ice Ih)')
+    ax[0].semilogy([251.165, 256.164, 273.31, 355], [209.9e6, 350.1e6, 632.4e6, 2216e6], 'o-', color=RED, ms=3, label='melting of ices III, V, VI, VII')
+    ax[0].plot([Ttp], [ptp], 'ko'); ax[0].plot([647.096], [22.064e6], 'k^')
+    ax[0].text(300, 1e8, 'liquid', fontsize=9); ax[0].text(450, 1e3, 'vapour', fontsize=9); ax[0].text(210, 1e6, 'ice', fontsize=9)
+    ax[0].set_xlabel('T (K)'); ax[0].set_ylabel('p (Pa)'); ax[0].set_title('Phase diagram of water'); ax[0].legend(fontsize=7, loc='lower right')
+    p = np.linspace(0, 30e6, 100)
+    ax[1].plot(Ttp - 7.41e-8*p - 273.15, p/1e6, color=RED, label='slope -13.5 MPa/K')
+    ax[1].plot([Ttp - 7.41e-8*101325 - 273.15], [0.101325], 'o', color=BLUE, label='1 atm: -0.0075 K')
+    ax[1].set_xlabel('melting temperature (C)'); ax[1].set_ylabel('p (MPa)'); ax[1].set_title('Melting curve near the triple point'); ax[1].legend(fontsize=8)
+    T2 = np.linspace(Ttp, 373.15, 200)
+    ax[2].plot(T2 - 273.15, ptp*np.exp(2.45e6/461.52*(1/Ttp - 1/T2))/1e3, color=RED, ls='--', label='Clausius-Clapeyron, L = 2.45 MJ/kg')
+    ax[2].plot(T2 - 273.15, pv(T2)/1e3, color=BLUE, label='accurate vapour pressure')
+    ax[2].plot([100], [101.325], 'ko', label='boiling point 101.325 kPa')
+    ax[2].set_xlabel('t (C)'); ax[2].set_ylabel('p (kPa)'); ax[2].set_title('Vapour pressure'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ41-1-water-phase-diagram')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

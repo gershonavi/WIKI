@@ -3392,3 +3392,8 @@ Status: proposed, not yet edited.
 
 ## 859. Квантовый газ
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Landau–Lifshitz, Huang, Pitaevskii–Stringari) and no line-by-line comparison was possible.
+
+## 860. Фазовая диаграмма воды
+- (ru.wikipedia) The negative slope of the ice-Ih melting curve should be derived from Clausius–Clapeyron with numbers (dp/dT = L/TΔv = −13.5 MPa/K, i.e. −0.0075 K/atm), together with the split of the 0.01 K triple-point/ice-point difference into the pressure effect (0.0075 K) and dissolved air (0.0024 K).
+- (ru.wikipedia) A worked check of the vapour-pressure curve (constant-L Clausius–Clapeyron gives 111.7 kPa at 100 °C instead of 101.3 kPa) and the ice-skating pressure-melting misconception (only 0.085 K for a 70 kg skater) would help; the high-pressure triple points could be tabulated.
+- Status: proposed, not yet edited.
