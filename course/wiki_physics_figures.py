@@ -41867,6 +41867,30 @@ def _xk03():
     plt.tight_layout()
     save('XK03-1-anisotropic-magnetoresistance')
 
+@fig('XJ31-1-dieterici-equation')
+def _xj31():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Vr = np.linspace(0.55, 5, 600)
+    def pD(T, V): return T/(2*V - 1)*np.exp(2 - 2/(T*V))
+    def pW(T, V): return 8*T/(3*V - 1) - 3/V**2
+    for T, c in [(0.85, 'purple'), (0.9, BLUE), (1.0, 'black'), (1.1, GREEN), (1.3, RED)]:
+        ax[0].plot(Vr, pD(T, Vr), color=c, label=f'T/Tc = {T}')
+    ax[0].plot([1], [1], 'o', color='black'); ax[0].set_ylim(0, 2.5)
+    ax[0].set_xlabel('V / Vc'); ax[0].set_ylabel('p / pc'); ax[0].set_title('Dieterici isotherms (reduced)'); ax[0].legend(fontsize=8)
+    Vw = np.linspace(0.4, 5, 600)
+    ax[1].plot(Vr, pD(1, Vr), color=BLUE, label='Dieterici, T = Tc')
+    ax[1].plot(Vw, pW(1, Vw), color=RED, ls='--', label='van der Waals, T = Tc')
+    ax[1].plot([1], [1], 'o', color='black'); ax[1].set_ylim(0, 2.5)
+    ax[1].set_xlabel('V / Vc'); ax[1].set_ylabel('p / pc'); ax[1].set_title('Critical isotherms'); ax[1].legend(fontsize=8)
+    gases = ['He', 'Ar', 'N2', 'O2', 'CH4', 'CO2', 'H2O']
+    Zc = [0.302, 0.290, 0.289, 0.288, 0.286, 0.274, 0.229]
+    ax[2].bar(gases, Zc, color='lightgray', label='measured')
+    ax[2].axhline(2/np.e**2, color=BLUE, label='Dieterici 2/e^2 = 0.271')
+    ax[2].axhline(0.375, color=RED, ls='--', label='van der Waals 3/8')
+    ax[2].set_ylim(0, 0.42); ax[2].set_ylabel('critical compressibility Zc'); ax[2].set_title('Zc: equations vs gases'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XJ31-1-dieterici-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

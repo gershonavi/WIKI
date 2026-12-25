@@ -3213,3 +3213,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The angular law ρ(θ) = ρ⊥ + (ρ∥ − ρ⊥)cos²θ and the accompanying planar Hall effect, ρ_xy = ½(ρ∥ − ρ⊥) sin 2θ, follow from the same resistivity tensor and should both be stated (based on search results only; please verify against the article text).
 - (ru.wikipedia) The microscopic origin (spin–orbit coupling mixing the d sub-bands; Smit 1951; Campbell–Fert–Jaoul two-current model, Δρ/ρ ≈ γ(ρ↓/ρ↑ − 1)) and the barber-pole biasing used in sensors to linearise the response deserve a short section with sources.
 - Status: proposed, not yet edited.
+
+## 818. Уравнение Дитеричи
+- (ru.wikipedia) The critical-point derivation (from ∂ln p/∂V = ∂²ln p/∂V² = 0: V_c = 2b, T_c = a/4Rb, p_c = a/4e²b², Z_c = 2/e² ≈ 0.271) and the reduced form p_r = T_r/(2V_r − 1)·exp(2 − 2/T_rV_r) should be shown step by step.
+- (ru.wikipedia) A worked comparison with argon (measured Z_c = 0.2895; Dieterici V_c 6.5% low vs van der Waals 30% high) and the low-density limit B = b − a/RT (Boyle temperature 4T_c) would make the article's claim of better near-critical accuracy concrete.
+- Status: proposed, not yet edited.
