@@ -42339,6 +42339,43 @@ def _xk08():
     plt.tight_layout()
     save('XK08-1-deformation-potential')
 
+@fig('XH09-1-observability')
+def _xh09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    for n in range(1, 6):
+        E = -13.6057/n**2
+        ax[0].plot([0, 3], [E, E], color=GREY, lw=1)
+        ax[0].text(3.05, E, 'n = %d' % n, fontsize=8, va='center')
+    E = lambda n: -13.6057/n**2
+    ax[0].annotate('', xy=(0.6, E(1)), xytext=(0.6, E(2)), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+    ax[0].text(0.15, -7, 'Ly-alpha\n121.6 nm', fontsize=8, color=BLUE)
+    ax[0].annotate('', xy=(1.4, E(2)), xytext=(1.4, E(3)), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    ax[0].text(1.5, -2.3, 'H-alpha\n656.5 nm', fontsize=8, color=RED)
+    ax[0].annotate('', xy=(2.3, E(1)), xytext=(2.3, E(3)), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    ax[0].text(2.35, -9, 'Ly-beta\n102.6 nm\n= sum', fontsize=8, color=GREEN)
+    ax[0].set_xlim(0, 3.6); ax[0].set_xticks([]); ax[0].set_ylabel('term energy (eV)')
+    ax[0].set_title('Ritz combination: nu(3->1) = nu(3->2) + nu(2->1)')
+    N = 7
+    X = np.zeros((N, N))
+    for n in range(N - 1):
+        X[n, n + 1] = X[n + 1, n] = np.sqrt(n + 1)
+    im = ax[1].imshow(X, cmap='Blues')
+    for i in range(N):
+        for j in range(N):
+            if X[i, j] > 0:
+                ax[1].text(j, i, '%.2f' % X[i, j], ha='center', va='center', fontsize=8, color='white' if X[i, j] > 1.5 else INK)
+    ax[1].set_xlabel('m'); ax[1].set_ylabel('n')
+    ax[1].set_title('Oscillator: |x_nm| in units sqrt(hbar / 2 m omega)')
+    fig_.colorbar(im, ax=ax[1], fraction=0.046, pad=0.04)
+    labs = ['2p', '3p', '4p', '5p', '6p', 'continuum']
+    f = [0.4162, 0.0791, 0.0290, 0.0139, 0.0078, 0.435]
+    ax[2].bar(labs, f, color=[BLUE]*5 + [ORANGE])
+    ax[2].set_ylabel('oscillator strength f(1s -> state)')
+    ax[2].set_title('Hydrogen 1s: sum over all lines = 1 (TRK)')
+    ax[2].text(1.6, 0.36, 'discrete 2p..6p: %.4f\n(all bound np: 0.565)' % sum(f[:5]), fontsize=8)
+    plt.tight_layout()
+    save('XH09-1-observability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
