@@ -41,7 +41,8 @@ theorem stall_iff (ε w T₁ T₂ : ℝ) (h1 : 0 < T₁) (h2 : 0 < T₂) :
 theorem carnot_at_stall (ε T₁ T₂ : ℝ) (hε : 0 < ε) (h1 : 0 < T₁) (h2 : 0 < T₂) :
     ε * (T₁ / T₂ - 1) / (ε + ε * (T₁ / T₂ - 1)) = 1 - T₂ / T₁ := by
   field_simp
-  ring
+  have hh := mul_inv_cancel₀ h1.ne'
+  linear_combination (T₁ - T₂) * hh
 
 theorem forward_below_stall (ε w k T₁ T₂ : ℝ) (hk : 0 < k) (h1 : 0 < T₁) (h2 : 0 < T₂)
     (hw : (ε + w) / T₁ < ε / T₂) :
