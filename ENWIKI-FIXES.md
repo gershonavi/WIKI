@@ -2879,3 +2879,8 @@
 - The article never writes the Virasoro algebra [L_m, L_n] = (m−n)L_{m+n} + (c/12)m(m²−1)δ_{m+n,0} or the Bargmann example (mass as the central charge of the Galilei algebra), the two standard illustrations of the concept.
 - The modular-category section refers to a Gauss sum without stating it, (1/D)Σ d_a² θ_a = e^{2πic/8}; worked cases (toric code c = 0, Ising c = 1/2, semion c = 1) would make it concrete.
 - Status: proposed, not yet edited.
+
+## 752. Circular dichroism
+- The history sentence credits Biot, Fresnel and Cotton with discovering circular dichroism "in the first half of the 19th century"; Biot and Fresnel worked on optical rotation (1810s–1820s), while Cotton discovered circular dichroism and the Cotton effect in 1895.
+- The defining relations ΔA = Δε·c·l, θ[deg] ≈ 32.98 ΔA and [θ] = 3298.2 Δε are missing from the rendered text, and the characteristic far-UV bands (α-helix minima at 208/222 nm, β-sheet minimum near 217 nm) are not stated.
+- Status: proposed, not yet edited.

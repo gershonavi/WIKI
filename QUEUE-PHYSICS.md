@@ -882,7 +882,7 @@
 - [x] Chord (aeronautics)
 - [x] CHSH inequality
 - [x] Circuit quantum electrodynamics
-- [ ] Circular dichroism
+- [x] Circular dichroism
 - [ ] Circular orbit
 
 ### ויקיפדיה הרוסית — ערכי פיזיקה בלי מקבילה באנגלית ובעברית (24.12.2026)

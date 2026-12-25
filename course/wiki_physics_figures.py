@@ -39736,6 +39736,38 @@ def _xf10():
     plt.tight_layout()
     save('XF10-1-central-charge')
 
+@fig('XG08-1-circular-dichroism')
+def _xg08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = np.linspace(185, 260, 400)
+    G = lambda l0, w, A: A * np.exp(-((lam - l0) / w)**2)
+    helix = G(192, 7, 70000) + G(208, 6, -33000) + G(222, 9, -33000)
+    sheet = G(196, 7, 30000) + G(217, 9, -18000)
+    coil = G(198, 6, -40000) + G(218, 6, 4000)
+    for y, c, lab in [(helix, BLUE, 'alpha helix'), (sheet, GREEN, 'beta sheet'), (coil, RED, 'random coil')]:
+        ax[0].plot(lam, y / 1000, color=c, lw=2, label=lab)
+    ax[0].axhline(0, color='k', lw=0.8)
+    ax[0].set_xlabel('wavelength (nm)'); ax[0].set_ylabel('mean residue ellipticity (10^3 deg cm^2 / dmol)')
+    ax[0].set_title('Far-UV CD of secondary structures (model curves)'); ax[0].legend(fontsize=8)
+    dA = np.linspace(0, 2, 300); k = np.log(10) / 2
+    ax[1].plot(dA, np.degrees(np.arctan(np.tanh(k * dA / 2))), color=BLUE, lw=2, label='exact: atan(tanh(ln10 dA / 4))')
+    ax[1].plot(dA, 32.98 * dA, color=RED, ls='--', label='small-dA law: theta = 32.98 dA (deg)')
+    ax[1].set_xlabel('dA = A_L - A_R'); ax[1].set_ylabel('ellipticity theta (deg)')
+    ax[1].set_title('Ellipticity from differential absorbance'); ax[1].legend(fontsize=8); ax[1].set_ylim(0, 45)
+    x = np.linspace(-6, 6, 1200); w = 1.0
+    cd = np.exp(-x**2 / w**2)
+    ord_ = np.zeros_like(x); dx = x[1] - x[0]
+    for i, xi in enumerate(x):
+        d = xi - x; d[i] = np.inf
+        ord_[i] = -np.sum(cd / d) * dx / np.pi
+    ax[2].plot(x, cd, color=BLUE, lw=2, label='CD band (absorptive, Gaussian)')
+    ax[2].plot(x, ord_, color=RED, lw=2, label='ORD from Kramers-Kronig (dispersive)')
+    ax[2].axhline(0, color='k', lw=0.8)
+    ax[2].set_xlabel('(frequency - band centre) / band width'); ax[2].set_ylabel('arb. units')
+    ax[2].set_title('Cotton effect: CD and optical rotation'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG08-1-circular-dichroism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
