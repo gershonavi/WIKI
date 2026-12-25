@@ -2809,3 +2809,9 @@
 ## 738. Cavity optomechanics
 - The article gives no worked numbers for the single-photon coupling g₀, the sideband-cooling limit n_min = (κ/4Ω_m)² or the cooling balance n_f = (Γ_m n_th + Γ_opt n_min)/(Γ_m + Γ_opt); with the Teufel et al. (2011) parameters these show why n_f = 0.34 was bath-limited.
 - Status: proposed, not yet edited.
+
+## 739. Brans–Dicke theory
+- The article should derive the scalar-field equation □φ = 8πT/(3 + 2ω) from the trace of the field equations (the (∂φ)² terms cancel), and give the weak-field results G_eff = (4 + 2ω)/[(3 + 2ω)φ₀] and γ = (1 + ω)/(2 + ω).
+- The step from the Cassini result γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Bertotti, Iess & Tortora 2003) to ω > 40 000 should be shown, noting that it uses the 2σ lower limit (at 1σ the bound would be about 5 × 10⁵).
+- The history could mention Dicke's preferred ω ≈ 6 and the Dicke–Goldenberg (1967) solar-oblateness argument for Mercury's perihelion, later refuted by helioseismology.
+- Status: proposed, not yet edited.

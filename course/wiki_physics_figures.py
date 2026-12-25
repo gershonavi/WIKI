@@ -39362,6 +39362,27 @@ def _xf06():
     plt.tight_layout()
     save('XF06-1-cavity-optomechanics')
 
+@fig('XD09-1-brans-dicke')
+def _xd09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    w = np.logspace(0, 6, 400)
+    ax[0].loglog(w, 1/(2 + w), color=BLUE, label='1 - gamma = 1/(2 + omega)')
+    ax[0].axhline(2.5e-5, ls='--', color=RED, label='Cassini 2003 (2 sigma: 2.5e-5)')
+    ax[0].axvline(6, color='gray', ls=':', label='Dicke 1960s: omega ~ 6')
+    ax[0].axvline(4e4, color='black', ls=':', label='omega > 40 000')
+    ax[0].set_xlabel('omega'); ax[0].set_ylabel('1 - gamma'); ax[0].set_title('Solar-system bound on omega')
+    ax[0].legend(fontsize=7)
+    g = (1 + w)/(2 + w)
+    ax[1].semilogx(w, 0.5*(1 + g)*1.7505, color=BLUE, label='light deflection at the limb (arcsec)')
+    ax[1].semilogx(w, (1 + 2*g)/3*42.98/24.56, color=RED, label='Mercury perihelion / 24.56 (arcsec/century)')
+    ax[1].axhline(1.7505, color=BLUE, ls=':', lw=0.8); ax[1].axhline(42.98/24.56, color=RED, ls=':', lw=0.8)
+    ax[1].set_xlabel('omega'); ax[1].set_title('Classical tests (dotted: general relativity)'); ax[1].legend(fontsize=8)
+    ax[2].semilogx(w, (4 + 2*w)/(3 + 2*w), color=GREEN)
+    ax[2].axhline(1, color='gray', ls=':')
+    ax[2].set_xlabel('omega'); ax[2].set_ylabel('G_eff phi_0'); ax[2].set_title('Scalar contribution to attraction')
+    plt.tight_layout()
+    save('XD09-1-brans-dicke')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

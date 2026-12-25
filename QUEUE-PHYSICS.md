@@ -800,7 +800,7 @@
 - [x] Bow wave
 - [x] Branched flow
 - [x] Branching fraction
-- [ ] Brans–Dicke theory
+- [x] Brans–Dicke theory
 - [ ] Breit equation
 - [ ] Breit–Wheeler process
 - [ ] Bridgman seal
