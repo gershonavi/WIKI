@@ -3406,3 +3406,8 @@ Status: proposed, not yet edited.
 ## 862. Лазерное ускорение ионов
 (ru.wikipedia) The ru.wikipedia article "Лазерное ускорение ионов" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Snavely et al. (2000), Wilks et al. (2001), Mora (2003), Esirkepov et al. (2004) and the review by Macchi, Borghesi & Passoni (RMP 2013).
 Status: proposed, not yet edited.
+
+## 863. Осцилляции Зенера — Блоха
+- (ru.wikipedia) The article should give the explicit semiclassical solution for a tight-binding band, v = (2Ja/ħ) sin(ka), T_B = h/(eFa) and spatial amplitude W/(eF), and explain with numbers why the oscillations are not seen in bulk crystals (T_B ≈ 14 ps at 10⁶ V/m for a = 0.3 nm, versus scattering times of 10–100 fs) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The equivalent quantum picture (Wannier–Stark ladder E_n = neFa, observed by Mendez et al. 1988), the first observations in superlattices (Feldmann et al. 1992) and in optical lattices (Ben Dahan et al. 1996), and the role of Zener tunnelling between bands deserve citations.
+- Status: proposed, not yet edited.

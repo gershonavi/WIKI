@@ -43181,6 +43181,32 @@ def _xl04():
     plt.tight_layout()
     save('XL04-1-laser-ion-acceleration')
 
+@fig('XK16-1-bloch-oscillations')
+def _xk16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ka = np.linspace(-np.pi, np.pi, 400)
+    ax[0].plot(ka/np.pi, -2*np.cos(ka), color=BLUE, label='E(k) = -2J cos(ka)')
+    ax[0].plot(ka/np.pi, 2*np.sin(ka), color=RED, label='v(k) = (2Ja/hbar) sin(ka)')
+    ax[0].annotate('', xy=(0.9, 0.2), xytext=(0.2, 0.2), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[0].text(0.2, 0.4, 'hbar dk/dt = -eF', fontsize=8)
+    ax[0].axhline(0, color=INK, lw=0.6)
+    ax[0].set_xlabel('k a / pi'); ax[0].set_ylabel('E / J  and  v / (Ja/hbar)'); ax[0].set_title('Tight-binding band: velocity reverses at the zone edge')
+    ax[0].legend(fontsize=8)
+    t = np.linspace(0, 3, 600)
+    for F, col in [(1.0, BLUE), (2.0, RED)]:
+        x = (2/F)*(1 - np.cos(2*np.pi*F*t))
+        ax[1].plot(t, x, color=col, label='F = %g: period 1/F, amplitude 4J/(eF) = %g' % (F, 4/F))
+    ax[1].set_xlabel('time (units of h/(e a F0))'); ax[1].set_ylabel('position x (units of J/(e F0))')
+    ax[1].set_title('Bloch oscillation in real space'); ax[1].legend(fontsize=7)
+    h, e = 6.62607015e-34, 1.602176634e-19
+    F = np.logspace(4, 8, 300)
+    for a, col, lab in [(10e-9, GREEN, 'superlattice, d = 10 nm'), (0.3e-9, RED, 'natural crystal, a = 0.3 nm')]:
+        ax[2].loglog(F/1e5, h/(e*F*a)*1e12, color=col, label=lab)
+    ax[2].axhspan(0.01, 0.1, color=GREY, alpha=0.2); ax[2].text(0.15, 0.03, 'typical scattering times in bulk', fontsize=8)
+    ax[2].set_xlabel('electric field (kV/cm)'); ax[2].set_ylabel('Bloch period h/(eFa) (ps)'); ax[2].set_title('Why superlattices are needed'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK16-1-bloch-oscillations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
