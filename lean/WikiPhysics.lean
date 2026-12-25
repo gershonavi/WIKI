@@ -779,3 +779,4 @@ import WikiPhysics.CavityOptomechanics
 import WikiPhysics.BransDicke
 import WikiPhysics.ChirpedPulseAmplification
 import WikiPhysics.CavityQED
+import WikiPhysics.BreitEquation
