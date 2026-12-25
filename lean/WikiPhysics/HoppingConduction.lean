@@ -19,7 +19,7 @@ namespace WikiPhysics.HoppingConduction
 
 open Real
 
-theorem stationary (A B R : ℝ) (hR : R ≠ 0) (h : R ^ 4 = 3 * B / A) (hA : A ≠ 0) :
+theorem stationary (A B R : ℝ) (hR : R ≠ 0) (h : R ^ 4 = 3 * B / A) (hA : A ≠ 0) (hB : B ≠ 0) :
     A - 3 * B / R ^ 4 = 0 := by
   rw [h]; field_simp <;> ring
 
