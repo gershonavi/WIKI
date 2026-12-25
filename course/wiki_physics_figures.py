@@ -43059,6 +43059,34 @@ def _xl03():
     plt.tight_layout()
     save('XL03-1-paschen-curve')
 
+@fig('XH14-1-quantum-gas')
+def _xh14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-1.5, 4, 400)
+    ax[0].plot(x, 1/(np.exp(x) + 1), color=BLUE, label='Fermi-Dirac 1/(e^x + 1)')
+    xb = x[x > 0.05]
+    ax[0].plot(xb, 1/(np.exp(xb) - 1), color=RED, label='Bose-Einstein 1/(e^x - 1)')
+    ax[0].plot(x, np.exp(-x), color=GREY, ls='--', label='Maxwell-Boltzmann e^(-x)')
+    ax[0].set_ylim(0, 2.5); ax[0].set_xlabel('x = (eps - mu) / kT'); ax[0].set_ylabel('mean occupation')
+    ax[0].set_title('Three statistics'); ax[0].legend(fontsize=8)
+    t = np.linspace(0.01, 2, 400)
+    N0 = np.where(t < 1, 1 - t**1.5, 0)
+    ax[1].plot(t, N0, color=BLUE, label='condensate fraction 1 - (T/T_c)^(3/2)')
+    ax[1].axvline(2.1768/3.15, color=RED, ls=':', label='He-4: T_lambda / T_c(ideal) = 0.69')
+    ax[1].set_xlabel('T / T_c'); ax[1].set_ylabel('N_0 / N')
+    ax[1].set_title('Ideal Bose gas: condensation'); ax[1].legend(fontsize=8)
+    systems = [('air, 300 K', 1.6e-7), ('liquid He-4 at T_lambda', 4.5), ('electrons in Cu, 300 K', 6.8e3),
+               ('Rb BEC, ~170 nK', 2.6), ('white-dwarf electrons (order of magnitude)', 1e5), ('neutron-star neutrons (order of magnitude)', 1e3)]
+    for i, (nme, v) in enumerate(systems):
+        ax[2].barh(i, np.log10(v), color=BLUE if v < 1 else RED)
+        ax[2].text(np.log10(v) + 0.2 if v > 1 else 0.2, i, nme, va='center', fontsize=8)
+    ax[2].axvline(0, color=INK, lw=1)
+    ax[2].set_yticks([]); ax[2].set_xlabel('log10 (n lambda_T^3)')
+    ax[2].set_title('Degeneracy parameter: classical (blue) vs quantum (red)')
+    ax[2].set_xlim(-8, 7)
+    plt.tight_layout()
+    save('XH14-1-quantum-gas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3389,3 +3389,6 @@ Status: proposed, not yet edited.
 ## 858. Кривая Пашена
 (ru.wikipedia) The ru.wikipedia article "Кривая Пашена" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Paschen (1889), Townsend (1915), Raizer and Fridman & Kennedy.
 Status: proposed, not yet edited.
+
+## 859. Квантовый газ
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Landau–Lifshitz, Huang, Pitaevskii–Stringari) and no line-by-line comparison was possible.
