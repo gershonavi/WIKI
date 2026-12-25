@@ -773,7 +773,7 @@
 - [x] Black hole thermodynamics
 - [x] Blade element theory
 - [x] Blazed grating
-- [ ] Bloch–Siegert shift
+- [x] Bloch–Siegert shift
 - [ ] Blondel's experiments
 - [ ] Blue sky catastrophe
 - [ ] Bogoliubov–Parasyuk theorem
