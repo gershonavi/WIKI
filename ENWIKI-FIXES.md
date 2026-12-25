@@ -2694,3 +2694,9 @@
 - The selective-emission explanation is described only qualitatively; the article does not mention that the competing explanation can be decided only by an independent measurement of the solid's temperature, since a small temperature error produces a large apparent excess in the visible.
 - The composition of the Welsbach mantle (about 99 % ThO₂ and 1 % CeO₂) and the role of the ceria additive are not given, although the debate summarized in the article turns on it.
 - Status: proposed, not yet edited.
+
+## 718. Cauchy surface
+- The Examples section gives no example of a spacelike surface that fails to be a Cauchy surface; the standard one (the hyperboloid t² − x² = 1, missed by the accelerated worldline x² − t² = 1/4) would clarify that "spacelike" is not sufficient.
+- The text cites Geroch (1970) only in the reference list; Geroch's splitting theorem (globally hyperbolic ⇒ M ≅ ℝ × S), on which the Bernal–Sánchez result explicitly builds, is not stated.
+- The statement that Kerr and others suggest a Cauchy horizon "may never actually form" needs a specific source.
+- Status: proposed, not yet edited.

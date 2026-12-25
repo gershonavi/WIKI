@@ -842,7 +842,7 @@
 - [x] Cauchy horizon
 - [x] Cauchy momentum equation
 - [x] Cauchy number
-- [ ] Cauchy surface
+- [x] Cauchy surface
 - [ ] Cauchy's equation
 - [ ] Causal contact
 - [ ] Causal fermion systems

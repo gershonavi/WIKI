@@ -38597,6 +38597,37 @@ def _xc16():
     plt.tight_layout()
     save('XC16-1-candoluminescence')
 
+@fig('XE17-1-cauchy-surface')
+def _xe17():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-3, 3, 400)
+    ax[0].plot(x, 0 * x - 1.5, color=BLUE, lw=2, label='t = const: Cauchy')
+    ax[0].plot(x, np.abs(x) / 2 - 0.8, color=GREEN, lw=2, label='t = |x|/2 + c: Cauchy (kink allowed)')
+    ax[0].plot(x, np.sqrt(1 + x**2), color=RED, lw=2, label='hyperboloid t^2 - x^2 = 1: not Cauchy')
+    tt = np.linspace(-3, 3, 300); ax[0].plot(np.sqrt(0.25 + tt**2), tt, color=ORANGE, ls='--', lw=2, label='worldline x^2 - t^2 = 1/4 misses it')
+    ax[0].plot(x, np.abs(x), color='gray', ls=':', lw=1); ax[0].plot(x, -np.abs(x), color='gray', ls=':', lw=1)
+    ax[0].set_xlim(-3, 3); ax[0].set_ylim(-3, 3); ax[0].set_aspect('equal')
+    ax[0].set_xlabel('x (c = 1)'); ax[0].set_ylabel('t'); ax[0].set_title('Surfaces in Minkowski space'); ax[0].legend(fontsize=7, loc='lower right')
+    ax[1].fill([-1, 0, 1, 0], [0, 1, 0, -1], color=BLUE, alpha=0.25, label='D(S): |x| + |t| <= 1')
+    ax[1].plot([-1, 1], [0, 0], color='k', lw=3, label='S: segment |x| <= 1 at t = 0')
+    ax[1].plot([-1, 0, 1], [0, 1, 0], color=RED, lw=2, label='Cauchy horizons H+ and H-')
+    ax[1].plot([-1, 0, 1], [0, -1, 0], color=RED, lw=2)
+    ax[1].plot([0.3], [0.4], 'ko'); ax[1].plot([0.3 - 0.4, 0.3 + 0.4], [0, 0], color=GREEN, lw=4, alpha=0.7, label='past light cone of p lands in S')
+    ax[1].plot([0.3, -0.1], [0.4, 0], color=GREEN, lw=1); ax[1].plot([0.3, 0.7], [0.4, 0], color=GREEN, lw=1)
+    ax[1].plot([1.2], [0.6], 'kx', ms=8); ax[1].annotate('q: signals from outside S\ncan reach it', (1.2, 0.6), textcoords='offset points', xytext=(-30, 12), fontsize=8)
+    ax[1].set_xlim(-2, 2.2); ax[1].set_ylim(-1.3, 1.5); ax[1].set_aspect('equal')
+    ax[1].set_xlabel('x'); ax[1].set_ylabel('t'); ax[1].set_title('Domain of dependence of a segment'); ax[1].legend(fontsize=7, loc='lower left')
+    X, T = np.meshgrid(np.linspace(-4, 4, 400), np.linspace(0, 3, 300))
+    f = lambda y: np.clip(1 - np.abs(y), 0, None)
+    U = 0.5 * (f(X + T) + f(X - T))
+    im = ax[2].imshow(U, extent=[-4, 4, 0, 3], origin='lower', aspect='auto', cmap='Blues')
+    plt.colorbar(im, ax=ax[2], fraction=0.046)
+    ax[2].plot(x, np.abs(x) - 1, color=RED, lw=1.5, ls='--', label='|x| = 1 + t: edge of domain of influence')
+    ax[2].set_xlim(-4, 4); ax[2].set_ylim(0, 3)
+    ax[2].set_xlabel('x'); ax[2].set_ylabel('t'); ax[2].set_title("Wave equation: d'Alembert solution of a triangular pulse"); ax[2].legend(fontsize=8, loc='upper center')
+    plt.tight_layout()
+    save('XE17-1-cauchy-surface')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
