@@ -32,7 +32,7 @@ theorem nondegenerate (p1 p2 d1 d2 : ℝ) (h1 : p1 ≠ 0) (h2 : p2 ≠ 0)
 
 theorem delta_bound (m α hb : ℝ) (hm : m ≠ 0) (hh : hb ≠ 0) :
     -(hb ^ 2 * (m * α / hb ^ 2) ^ 2 / (2 * m)) = -(m * α ^ 2 / (2 * hb ^ 2)) := by
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem delta_transmission (β : ℝ) :
     Complex.normSq (1 / (1 + β * Complex.I)) = 1 / (1 + β ^ 2) ∧
@@ -40,8 +40,8 @@ theorem delta_transmission (β : ℝ) :
   have hpos : (0:ℝ) < 1 + β ^ 2 := by positivity
   constructor
   · rw [map_div₀, map_one, Complex.normSq_apply]
-    simp
-  · field_simp
+    first | (simp; ring) | simp
+  · first | (field_simp; ring) | field_simp
 
 theorem delta_numbers :
     0.0761e-9 < (1.054571817e-34:ℝ) ^ 2 / (9.1093837e-31 * (1.602176634e-19 * 1e-9)) ∧
