@@ -39472,6 +39472,30 @@ def _xg04():
     plt.tight_layout()
     save('XG04-1-chirped-pulse-amplification')
 
+@fig('XD11-1-breit-wheeler')
+def _xd11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.logspace(0.0001, 2, 500)
+    b = np.sqrt(1 - 1/x**2)
+    sig = 0.5*(1 - b**2)*((3 - b**4)*np.log((1 + b)/(1 - b)) - 2*b*(2 - b**2))
+    ax[0].semilogx(x, sig, color=BLUE, label='Breit-Wheeler (lowest order)')
+    ax[0].plot([1.40], [0.682], 'o', color=RED); ax[0].text(1.5, 0.66, 'max 0.68 pi r_e^2 at 1.40', fontsize=8)
+    ax[0].set_xlabel('sqrt(s) / 2 m_e c^2'); ax[0].set_ylabel('sigma / (pi r_e^2)'); ax[0].set_title('Cross section')
+    ax[0].legend(fontsize=8)
+    E = np.logspace(9, 17, 200)
+    eth = (0.51099895e6)**2/E
+    ax[1].loglog(E/1e12, eth, color=BLUE, label='head-on threshold (m c^2)^2 / E')
+    ax[1].axhspan(2e-4, 2e-3, color=ORANGE, alpha=0.25, label='CMB photons')
+    ax[1].axhspan(5e-3, 3.0, color=GREEN, alpha=0.2, label='extragalactic light (far IR to optical)')
+    ax[1].set_xlabel('gamma-ray energy (TeV)'); ax[1].set_ylabel('target photon energy (eV)')
+    ax[1].set_title('Who absorbs whom'); ax[1].legend(fontsize=8)
+    E2 = np.logspace(11, 15, 200)
+    ax[2].loglog(E2/1e12, 1.2398/((0.51099895e6)**2/E2), color=RED)
+    ax[2].set_xlabel('gamma-ray energy (TeV)'); ax[2].set_ylabel('longest target wavelength (micron)')
+    ax[2].set_title('Threshold wavelength, head-on')
+    plt.tight_layout()
+    save('XD11-1-breit-wheeler')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2832,3 +2832,9 @@
 - The article gives no formula for the stretching itself (τ = τ₀√(1+(4 ln2 φ₂/τ₀²)²) for a Gaussian pulse) or for the grating-pair dispersion (Treacy 1969), although it discusses both qualitatively.
 - The radar origin of pulse compression (chirped radar of the 1950s), which inspired Strickland and Mourou, is not mentioned.
 - Status: proposed, not yet edited.
+
+## 743. Breit–Wheeler process
+- The lowest-order cross section σ = (πr_e²/2)(1 − β²)[(3 − β⁴) ln((1 + β)/(1 − β)) − 2β(2 − β²)] and the threshold condition E₁E₂ ≥ 2(m_ec²)²/(1 − cos θ) should be stated, with the maximum (about 0.68πr_e² ≈ 1.7 × 10⁻²⁵ cm² at √s ≈ 1.4 × 2m_ec²).
+- The astrophysical role (TeV γ-rays absorbed by extragalactic background light, PeV γ-rays by the CMB above about 400 TeV threshold) deserves a section.
+- The description of the 2021 STAR result should note that the photons are quasi-real (Weizsäcker–Williams), which is why some authors debate calling it the "linear" Breit–Wheeler process; E-144 (1997) observed the multiphoton (nonlinear) version.
+- Status: proposed, not yet edited.

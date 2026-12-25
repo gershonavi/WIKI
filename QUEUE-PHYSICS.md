@@ -802,7 +802,7 @@
 - [x] Branching fraction
 - [x] Brans–Dicke theory
 - [x] Breit equation
-- [ ] Breit–Wheeler process
+- [x] Breit–Wheeler process
 - [ ] Bridgman seal
 - [x] Bridgman's thermodynamic equations
 - [x] Brown dwarf desert
