@@ -761,7 +761,7 @@
 - [x] Binary pulsar
 - [x] Binaural recording
 - [x] Bingham plastic
-- [ ] Binocular disparity
+- [x] Binocular disparity
 - [ ] Biquaternion
 - [ ] Bird flight
 - [ ] Birkeland current

@@ -2253,3 +2253,9 @@
 - Definition: "The material is an elastic solid for shear stress τ less than a critical value" while the lead says "behaves as a rigid body"; the ideal Bingham model is rigid below yield.
 - Laminar flow: the Buckingham–Reiner equation is given without the underlying Buckingham flow-rate formula Q = (πR⁴ΔP/8μL)(1 − 4φ/3 + φ⁴/3), from which it follows directly.
 - Status: proposed, not yet edited.
+
+## 650. Binocular disparity
+- "Horizontal disparity is sometimes called binocular parallax. However, parallax only occurs when the observer and their surroundings are moving relative to each other." Parallax in general (including stellar and binocular parallax) is the apparent displacement from two viewpoints and needs no motion; the sentence describes motion parallax specifically and should say so.
+- The article never gives the basic relation δ ≈ IΔd/d² (I interocular distance), nor the stereo-camera relation Z = fB/d, although the Application section states that "disparity and distance from the cameras are inversely related" and describes the Mars rover use.
+- Horopter: the geometric horopter (Vieth–Müller circle through the fixation point and both eyes, by the inscribed-angle theorem) is not mentioned; "point P has parallel disparity" in the figure caption is non-standard — the usual term is uncrossed disparity.
+- Status: proposed, not yet edited.

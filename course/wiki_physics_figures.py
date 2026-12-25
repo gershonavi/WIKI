@@ -36147,6 +36147,46 @@ def xb69_bingham_plastic():
     fig_.tight_layout()
     save('XB69-1-bingham-plastic')
 
+@fig('XB70-1-binocular-disparity')
+def xb70_binocular_disparity():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    I = 0.063; a = I / 2
+    L, R = np.array([-a, 0]), np.array([a, 0])
+    Fp = np.array([0, 0.30]); C = np.array([0.02, 0.22]); P = np.array([0.07, 0.40])
+    k = (Fp[1]**2 - a**2) / (2 * Fp[1]); rad = np.hypot(a, k)
+    t = np.linspace(0, 2 * np.pi, 400)
+    a1.plot(rad * np.cos(t), k + rad * np.sin(t), color='gray', lw=1, ls='--', label='Vieth-Mueller circle (zero disparity)')
+    for E in (L, R):
+        a1.add_patch(plt.Circle(E, 0.006, color='k', fill=False))
+        for Q, col in [(Fp, BLUE), (C, RED), (P, GREEN)]:
+            a1.plot([E[0], Q[0]], [E[1], Q[1]], color=col, lw=0.9)
+    a1.plot(*Fp, 'o', color=BLUE, label='fixation point F')
+    a1.plot(*C, 'o', color=RED, label='nearer point: crossed disparity')
+    a1.plot(*P, 'o', color=GREEN, label='farther point: uncrossed disparity')
+    a1.set_aspect('equal'); a1.set_xlim(-0.22, 0.22); a1.set_ylim(-0.03, 0.45)
+    a1.set_xlabel('x (m)'); a1.set_ylabel('distance from the eyes (m)')
+    a1.set_title('Geometry of horizontal disparity', fontsize=10); a1.legend(fontsize=7, loc='upper left')
+    d = np.logspace(-1, 3, 300)
+    for s, col in [(5, GREEN), (20, BLUE), (40, ORANGE)]:
+        dl = np.radians(s / 3600)
+        dd = dl * d**2 / I
+        a2.loglog(d, dd, color=col, lw=1.8, label='stereo acuity %d arcsec' % s)
+    a2.loglog(d, d, color='gray', ls=':', lw=1, label='depth step = distance')
+    a2.set_xlabel('viewing distance (m)'); a2.set_ylabel('smallest detectable depth step (m)')
+    a2.set_title('Human depth resolution, I = 6.3 cm', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    Z = np.linspace(1, 30, 300)
+    fpx, B = 1222.5, 0.20
+    disp = fpx * B / Z
+    a3.plot(Z, disp, color=BLUE, lw=2, label='disparity f B / Z (pixels)')
+    a3.set_xlabel('range Z (m)'); a3.set_ylabel('disparity (pixels)', color=BLUE)
+    a3b = a3.twinx()
+    a3b.plot(Z, Z**2 * 0.25 / (fpx * B) * 100, color=RED, lw=1.6, ls='--', label='range error for 0.25 pixel match error (cm)')
+    a3b.set_ylabel('range error (cm)', color=RED)
+    a3.set_title('Stereo camera pair: B = 20 cm, f = 1222 pixels', fontsize=10)
+    a3.legend(fontsize=8, loc='upper center'); a3b.legend(fontsize=8, loc='center right')
+    fig_.tight_layout()
+    save('XB70-1-binocular-disparity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
