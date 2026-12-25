@@ -37726,6 +37726,36 @@ def _xc03():
     plt.tight_layout()
     save('XC03-1-brownian-ratchet')
 
+@fig('XE10-1-cat-state')
+def _xe10():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = 2.0; x = a * a; nn = np.arange(0, 16)
+    pc = np.exp(-x) * x**nn / np.array([factorial(int(k)) for k in nn])
+    pe = np.where(nn % 2 == 0, x**nn / np.array([factorial(int(k)) for k in nn]) / np.cosh(x), 0)
+    po = np.where(nn % 2 == 1, x**nn / np.array([factorial(int(k)) for k in nn]) / np.sinh(x), 0)
+    ax[0].bar(nn - 0.27, pc, width=0.27, color=GREY, label='coherent |alpha>, alpha = 2')
+    ax[0].bar(nn, pe, width=0.27, color=BLUE, label='even cat: <n> = 4 tanh 4 = %.3f' % (x * np.tanh(x)))
+    ax[0].bar(nn + 0.27, po, width=0.27, color=RED, label='odd cat: <n> = 4 coth 4 = %.3f' % (x / np.tanh(x)))
+    ax[0].set_xlabel('photon number n'); ax[0].set_ylabel('probability'); ax[0].set_title('Photon-number distributions'); ax[0].legend(fontsize=8)
+    al = 2.5
+    X, P = np.meshgrid(np.linspace(-4.5, 4.5, 400), np.linspace(-2.5, 2.5, 250))
+    N2 = 1 / (2 * (1 + np.exp(-2 * al**2)))
+    W = N2 * 2 / np.pi * (np.exp(-2 * ((X - al)**2 + P**2)) + np.exp(-2 * ((X + al)**2 + P**2)) + 2 * np.exp(-2 * (X**2 + P**2)) * np.cos(4 * al * P))
+    im = ax[1].imshow(W, extent=[-4.5, 4.5, -2.5, 2.5], origin='lower', cmap='RdBu_r', vmin=-0.65, vmax=0.65, aspect='auto')
+    plt.colorbar(im, ax=ax[1], fraction=0.046)
+    ax[1].set_xlabel('Re beta (x quadrature)'); ax[1].set_ylabel('Im beta (p quadrature)')
+    ax[1].set_title('Wigner function, even cat alpha = 2.5 (fringes: negative)')
+    eta = np.logspace(-4, -0.3, 300)
+    for al, c in [(1, GREEN), (2, BLUE), (5, ORANGE), (10, RED)]:
+        ax[2].semilogx(eta * 100, (1 + np.exp(-2 * eta * al**2)) / 2, color=c, lw=2, label='alpha = %d' % al)
+    ax[2].plot([1], [(1 + np.exp(-2)) / 2], 'ko'); ax[2].annotate('alpha = 10, 1 % lost: 56.8 % even', (1, 0.568), textcoords='offset points', xytext=(-170, -18), fontsize=8)
+    ax[2].axhline(0.5, color='gray', ls=':')
+    ax[2].set_xlabel('fraction of energy lost eta (%)'); ax[2].set_ylabel('probability of even parity')
+    ax[2].set_title('Decoherence of an even cat by photon loss'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE10-1-cat-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

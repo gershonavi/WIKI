@@ -2554,3 +2554,8 @@
 - The statement that Magnasco gave a general proof of no net motion "for any tooth shape" is already flagged on the page as failing verification; the cited paper (Forced thermal ratchets, PRL 71, 1993) is about driven ratchets, and the equilibrium no-current result follows from the Boltzmann distribution having zero flux.
 - The article does not give Feynman's rate formula ω ∝ e^{−(ε+Lθ)/kT₁} − e^{−ε/kT₂} or the stall condition, which make the "no motion at equal temperature" and the Carnot-efficiency claim checkable.
 - Status: proposed, not yet edited.
+
+## 693. Cat state
+- The decoherence statement "for |α| > 2, absorbing a fraction 1/|α|² of the light turns the cat into a nearly equal mixture of even and odd states" overstates the effect: the coherence factor is e^{−2η|α|²} = e^{−2} ≈ 0.135, i.e. a 57 %/43 % mixture (as the article's own α = 10 example says), not "nearly equal".
+- The article does not mention the 1996 experiments of Brune et al. (Haroche group, cavity field) and Monroe et al. (Wineland group, trapped ion), the first realisations of cat states, which were cited in the 2012 Nobel Prize.
+- Status: proposed, not yet edited.

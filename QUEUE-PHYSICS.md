@@ -835,7 +835,7 @@
 - [x] Carrier lifetime
 - [x] Cassie's law
 - [x] Cassini's laws
-- [ ] Cat state
+- [x] Cat state
 - [ ] Categorical quantum mechanics
 - [ ] Cathodoluminescence
 - [ ] Catoptrics
