@@ -2718,3 +2718,8 @@
 - The coefficient table is internally inconsistent: only the BK7 row (A = 1.5046, B = 0.00420 µm²) reproduces the catalogue index at the d line (587.56 nm). For fused silica, K5, BaK4, BaF10 and SF10 the listed "A" equals n_d itself (1.4580/1.4585, 1.5220/1.5225, 1.5690/1.5688, 1.6700/1.6700, 1.7280/1.7283), so A + B/λ_d² overestimates n_d by 0.010–0.039. Corrected A (keeping B): fused silica 1.4482, K5 1.5092, BaK4 1.5534, BaF10 1.6485, SF10 1.6894; a least-squares fit to Malitson's formula over 0.4–0.7 µm gives A = 1.4483, B = 0.00351 for fused silica.
 - The history sentence says Cauchy's theory was "later found to be incorrect" without dating the equation (1836) or naming the underlying elastic-ether model.
 - Status: proposed, not yet edited.
+
+## 722. Causal contact
+- The article states that objects more than 20 billion light-years apart in a 10-billion-year-old non-expanding universe are not in causal contact, but does not explain that this is the condition d ≤ 2cT for intersecting past light cones (a common past event), as opposed to the particle horizon cT; readers can easily confuse the two.
+- The article has a single reference (Ellis & Uzan 2015) and no mention of the horizon problem, the main application of the concept.
+- Status: proposed, not yet edited.

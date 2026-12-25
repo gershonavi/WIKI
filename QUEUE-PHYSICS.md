@@ -844,7 +844,7 @@
 - [x] Cauchy number
 - [x] Cauchy surface
 - [x] Cauchy's equation
-- [ ] Causal contact
+- [x] Causal contact
 - [ ] Causal fermion systems
 - [ ] Causal perturbation theory
 - [ ] Causal sets

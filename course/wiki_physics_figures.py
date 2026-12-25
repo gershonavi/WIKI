@@ -38737,6 +38737,44 @@ def _xe18():
     plt.tight_layout()
     save('XE18-1-cauchy-equation')
 
+@fig('XF00-1-causal-contact')
+def _xf00():
+    from matplotlib.patches import Polygon as Pg
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a0 = ax[0]
+    a0.add_patch(Pg([[0, 0], [2, 2], [-2, 2]], closed=True, fc=BLUE, alpha=0.15))
+    a0.add_patch(Pg([[0, 0], [2, -2], [-2, -2]], closed=True, fc=RED, alpha=0.15))
+    a0.plot([-2, 2], [-2, 2], color=INK); a0.plot([-2, 2], [2, -2], color=INK)
+    a0.plot([0], [0], 'ko')
+    a0.text(0, 1.2, 'inside future cone\n(can be affected by E)', ha='center', fontsize=8)
+    a0.text(0, -1.4, 'inside past cone\n(can affect E)', ha='center', fontsize=8)
+    a0.text(1.35, 0.05, 'elsewhere\n(no causal\nconnection)', ha='center', fontsize=8)
+    a0.text(-1.35, 0.05, 'elsewhere', ha='center', fontsize=8)
+    a0.text(1.25, 1.7, 'future cone', fontsize=8, rotation=45); a0.text(-1.9, -1.6, 'past cone', fontsize=8, rotation=45)
+    a0.text(0.12, -0.15, 'E', fontsize=11)
+    a0.set_xlim(-2, 2); a0.set_ylim(-2, 2); a0.set_aspect('equal')
+    a0.set_xlabel('x (light-seconds)'); a0.set_ylabel('c t (light-seconds)'); a0.set_title('Five classes of events relative to E')
+    # static universe of age T: past cones of A and B
+    a1 = ax[1]; T = 10.0
+    for xA, col, lab in [(-6, BLUE, 'A'), (6, RED, 'B')]:
+        a1.plot([xA, xA], [0, T], color=col, lw=2)
+        a1.add_patch(Pg([[xA, T], [xA - T, 0], [xA + T, 0]], closed=True, fc=col, alpha=0.12))
+        a1.text(xA, T + 0.3, lab, ha='center', color=col)
+    a1.plot([-4, 4], [0, 0], color=GREEN, lw=5, label='events that can affect both A and B')
+    a1.axhline(0, color=INK, lw=1)
+    a1.set_xlim(-17, 17); a1.set_ylim(-0.5, 11.5)
+    a1.set_xlabel('distance (billion light-years)'); a1.set_ylabel('time since t = 0 (billion years)')
+    a1.set_title('Static universe, age 10 Gyr: contact iff d < 2cT = 20 Gly'); a1.legend(fontsize=8, loc='center left')
+    # particle horizon angle on the sky vs redshift (matter domination)
+    z = np.logspace(0, 4, 300)
+    th = 1/np.sqrt(1 + z)
+    ax[2].loglog(z, np.degrees(th/(1 - th)), color=BLUE, label='horizon angle, matter era: ~ (1+z)^(-1/2)')
+    ax[2].axvline(1090, color=RED, ls='--', lw=1, label='recombination z = 1090: 1.8 deg')
+    ax[2].set_xlabel('redshift z'); ax[2].set_ylabel('angular size of a causal patch (deg)')
+    ax[2].set_title('Horizon problem: CMB patches out of contact'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF00-1-causal-contact')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
