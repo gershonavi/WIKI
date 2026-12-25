@@ -2497,3 +2497,9 @@
 - The density threshold "above 3×10⁹ kg/m³" (3×10⁶ g/cm³) is too high for core carbon burning in massive stars, which proceeds at ~10⁵ g/cm³ (and the article itself says more massive stars burn at lower density).
 - The 8–10 M☉ case is described as a carbon flash "lasting milliseconds that disrupts the core"; in super-AGB models the off-centre carbon flash is followed by an inward-propagating flame and does not disrupt the star (it leaves an ONe(Mg) core).
 - Status: proposed, not yet edited.
+
+## 683. Carrier lifetime
+- The article never gives the defining relations it relies on (Δn(t) = Δn₀e^{−t/τ}, 1/τ_eff = Σ1/τ_i, L = √(Dτ)); the "Diffusion length" section is purely qualitative and has no formula.
+- The laser section mentions the A, B, C coefficients but the relation 1/τ = A + Bn + Cn² is missing from the text.
+- The article contains no numerical values of lifetimes for any material (e.g. ms in high-purity Si vs ns in GaAs), which would anchor the statement that lifetimes "vary widely".
+- Status: proposed, not yet edited.

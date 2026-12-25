@@ -37349,6 +37349,39 @@ def _xe06():
     plt.tight_layout()
     save('XE06-1-carbon-burning')
 
+@fig('XE07-1-carrier-lifetime')
+def _xe07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = np.logspace(13, 20, 300)
+    trad = 1 / (4.73e-15 * N); taug = 1 / (9.9e-32 * N**2); tsrh = 1e-3 * np.ones_like(N)
+    teff = 1 / (1 / trad + 1 / taug + 1 / tsrh)
+    ax[0].loglog(N, trad, color=BLUE, ls='--', label='radiative 1/(B N), B = 4.7e-15 cm^3/s')
+    ax[0].loglog(N, taug, color=RED, ls='--', label='Auger 1/(C_p N^2), C_p = 9.9e-32 cm^6/s')
+    ax[0].loglog(N, tsrh, color=GREEN, ls='--', label='SRH, tau_n0 = 1 ms')
+    ax[0].loglog(N, teff, color='k', lw=2, label='effective: 1/tau = sum of 1/tau_i')
+    ax[0].set_ylim(1e-9, 1); ax[0].set_xlabel('acceptor doping N_A (cm^-3)'); ax[0].set_ylabel('electron lifetime (s)')
+    ax[0].set_title('p-type silicon, low injection, 300 K'); ax[0].legend(fontsize=7, loc='lower left')
+    kT = 0.025852; ni = 9.65e9; p0 = 1e16
+    Et = np.linspace(-0.55, 0.55, 400)
+    for tp, c in [(1e-6, BLUE), (1e-5, ORANGE)]:
+        n1 = ni * np.exp(Et / kT); p1 = ni * np.exp(-Et / kT)
+        tau = 1e-6 * (p0 + p1) / p0 + tp * n1 / p0
+        ax[1].semilogy(Et, tau, color=c, lw=2, label='tau_n0 = 1 us, tau_p0 = %g us' % (tp * 1e6))
+    ax[1].axvline(0, color='gray', ls=':')
+    ax[1].set_xlabel('trap level E_t - E_i (eV)'); ax[1].set_ylabel('SRH lifetime (s)')
+    ax[1].set_title('Deep traps kill lifetime (N_A = 1e16 cm^-3)'); ax[1].legend(fontsize=8); ax[1].set_ylim(5e-7, 1e-1)
+    t = np.linspace(0, 50, 400); tau = 10.0
+    ax[2].plot(t, np.exp(-t / tau), color=BLUE, lw=2, label='excess density dn / dn0 = exp(-t/tau)')
+    ax[2].plot([tau], [np.exp(-1)], 'ko'); ax[2].annotate('t = tau: 63.2 % recombined', (tau, 0.368), textcoords='offset points', xytext=(10, 10), fontsize=8)
+    ax[2].set_xlabel('time after switching light off (us)'); ax[2].set_ylabel('dn / dn0', color=BLUE)
+    a2 = ax[2].twinx()
+    V = 0.025852 * np.log(1 + 1e14 * np.exp(-t / tau) * (1e16 + 1e14 * np.exp(-t / tau)) / ni**2)
+    a2.plot(t, V, color=RED, lw=2, label='open-circuit voltage')
+    a2.set_ylabel('V_oc (V); slope -kT/(q tau) = -2.59 mV/us', color=RED)
+    ax[2].set_title('Decay and open-circuit voltage decay, tau = 10 us'); ax[2].legend(fontsize=8, loc='upper right'); a2.legend(fontsize=8, loc='center right')
+    plt.tight_layout()
+    save('XE07-1-carrier-lifetime')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

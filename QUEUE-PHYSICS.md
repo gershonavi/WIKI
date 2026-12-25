@@ -832,7 +832,7 @@
 - [x] Capillary surface
 - [x] Carbon-burning process
 - [ ] Carrier generation and recombination
-- [ ] Carrier lifetime
+- [x] Carrier lifetime
 - [ ] Cassie's law
 - [ ] Cassini's laws
 - [ ] Cat state
