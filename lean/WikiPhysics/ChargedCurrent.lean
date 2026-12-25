@@ -25,16 +25,18 @@ open WikiPhysics Real
 theorem fermi_matching (α MW s2 : ℝ) (hM : MW ≠ 0) (hs : s2 ≠ 0) :
     Real.sqrt 2 * ((4 * π * α / s2) / (8 * MW ^ 2)) = π * α / (Real.sqrt 2 * MW ^ 2 * s2) := by
   have h2 : Real.sqrt 2 ≠ 0 := by positivity
-  have hsq : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num)
   field_simp
-  nlinarith [hsq]
+  rw [Real.sq_sqrt (by norm_num : (0:ℝ) ≤ 2)]
+  ring
 
 theorem lifetime_simplify (α MW s2 m ħ : ℝ) (hα : α ≠ 0) (hm : m ≠ 0) (hM : MW ≠ 0) (hs : s2 ≠ 0) :
     ħ * 192 * π ^ 3 / ((π * α / (Real.sqrt 2 * MW ^ 2 * s2)) ^ 2 * m ^ 5) =
       ħ * 384 * π * MW ^ 4 * s2 ^ 2 / (α ^ 2 * m ^ 5) := by
   have hpi : π ≠ 0 := Real.pi_pos.ne'
   have h2 : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
-  rw [div_pow, mul_pow, mul_pow, h2]
+  have h3 : (Real.sqrt 2 * MW ^ 2 * s2) ^ 2 = 2 * MW ^ 4 * s2 ^ 2 := by
+    rw [mul_pow, mul_pow, h2]; ring
+  rw [div_pow, mul_pow, h3]
   field_simp
   ring
 
