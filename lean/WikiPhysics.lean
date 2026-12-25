@@ -875,3 +875,4 @@ import WikiPhysics.DeformationPotential
 import WikiPhysics.ObservabilityPrinciple
 import WikiPhysics.ScatteringCoefficient
 import WikiPhysics.GrayBody
+import WikiPhysics.CrystalDiffusion
