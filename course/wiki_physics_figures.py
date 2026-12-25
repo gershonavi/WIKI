@@ -36424,6 +36424,48 @@ def _xb77():
     plt.tight_layout()
     save('XB77-1-bkl-singularity')
 
+@fig('XB78-1-ringdown')
+def _xb78():
+    T = 4.925490947e-6
+    fits = {'220': (1.5251, -1.1568, 0.1292, 0.7, 1.4187, -0.4990),
+            '221': (1.3673, -1.0260, 0.1628, 0.1, 0.5436, -0.4731),
+            '330': (1.8956, -1.3043, 0.1818, 0.9, 2.3430, -0.4810)}
+    def W(m, j):
+        f1, f2, f3, q1, q2, q3 = fits[m]
+        return f1 + f2*(1-j)**f3, q1 + q2*(1-j)**q3
+    Md = 62.7*71.5/65.8
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 0.016, 2000)
+    h = np.zeros_like(t)
+    for m, A, ph, c in [('220', 1.0, 0.0, BLUE), ('221', 1.6, 2.0, RED)]:
+        w, Q = W(m, 0.68); f = w/(2*np.pi*Md*T); tau = Q/(np.pi*f)
+        hm = A*np.exp(-t/tau)*np.cos(2*np.pi*f*t + ph); h += hm
+        ax[0].plot(t*1e3, A*np.exp(-t/tau), '--', color=c, lw=1,
+                   label='envelope (%s): f=%.0f Hz, tau=%.2f ms' % (m, f, tau*1e3))
+    ax[0].plot(t*1e3, h, color='k', lw=1.2, label='h(t) = 220 + 221')
+    ax[0].set_xlabel('time after peak (ms)'); ax[0].set_ylabel('strain (arb. units)')
+    ax[0].set_title('Ringdown signal, GW250114-like remnant'); ax[0].legend(fontsize=7)
+    j = np.linspace(0, 0.99, 300)
+    for m, c in [('220', BLUE), ('221', RED), ('330', GREEN)]:
+        ax[1].plot(j, W(m, j)[0], color=c, label='(%s,%s,%s)' % tuple(m))
+    ax[1].plot([0, 0], [0.37367, 0.34671], 'k*', ms=8, label='Leaver (Schwarzschild, exact)')
+    ax[1].axvline(0.68, color='gray', ls=':', lw=1)
+    ax[1].set_xlabel('spin chi'); ax[1].set_ylabel('$M\\omega_R$')
+    ax[1].set_title('Kerr QNM frequencies (Berti-Cardoso-Will fits)'); ax[1].legend(fontsize=8)
+    jj = np.linspace(0, 0.95, 200)
+    w, Q = W('220', jj); f = w/(2*np.pi*Md*T); g = np.pi*f/Q
+    ax[2].plot(f, g, color=BLUE, label='Kerr, M = 68.1 Msun (detector frame)')
+    for jv in [0, 0.3, 0.68, 0.9]:
+        wv, Qv = W('220', jv); fv = wv/(2*np.pi*Md*T)
+        ax[2].plot(fv, np.pi*fv/Qv, 'o', color=BLUE, ms=4)
+        ax[2].annotate('chi=%.2f' % jv, (fv, np.pi*fv/Qv), textcoords='offset points', xytext=(5, 5), fontsize=8)
+    ax[2].errorbar([247], [221], xerr=[[6], [6]], yerr=[[32], [39]], fmt='s', color=RED, capsize=4,
+                   label='GW250114 (220 mode)')
+    ax[2].set_xlabel('frequency f (Hz)'); ax[2].set_ylabel('damping rate 1/tau (Hz)')
+    ax[2].set_title('(2,2,0) mode: theory vs measurement'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB78-1-ringdown')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

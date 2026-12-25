@@ -769,7 +769,7 @@
 - [x] Birkhoff's theorem (relativity)
 - [x] Bivector
 - [x] BKL singularity
-- [ ] Black hole ringdown spectroscopy
+- [x] Black hole ringdown spectroscopy
 - [ ] Black hole thermodynamics
 - [ ] Blade element theory
 - [ ] Blazed grating
