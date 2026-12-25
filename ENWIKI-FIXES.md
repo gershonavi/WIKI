@@ -3208,3 +3208,8 @@ Status: proposed, not yet edited.
 
 ## 816. Опыт Ламмерта
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ramsey, Reif, Miller–Kusch) and no line-by-line comparison was possible.
+
+## 817. Анизотропное магнетосопротивление
+- (ru.wikipedia) The angular law ρ(θ) = ρ⊥ + (ρ∥ − ρ⊥)cos²θ and the accompanying planar Hall effect, ρ_xy = ½(ρ∥ − ρ⊥) sin 2θ, follow from the same resistivity tensor and should both be stated (based on search results only; please verify against the article text).
+- (ru.wikipedia) The microscopic origin (spin–orbit coupling mixing the d sub-bands; Smit 1951; Campbell–Fert–Jaoul two-current model, Δρ/ρ ≈ γ(ρ↓/ρ↑ − 1)) and the barber-pole biasing used in sensors to linearise the response deserve a short section with sources.
+- Status: proposed, not yet edited.

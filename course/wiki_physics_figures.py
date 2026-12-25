@@ -41840,6 +41840,33 @@ def _xh04():
     plt.tight_layout()
     save('XH04-1-lammert-experiment')
 
+@fig('XK03-1-anisotropic-magnetoresistance')
+def _xk03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rho_perp, d = 1.0, 0.025
+    th = np.linspace(0, 360, 721); t = np.radians(th)
+    ax[0].plot(th, (rho_perp + d*np.cos(t)**2 - rho_perp)/rho_perp*100, color=BLUE, label='longitudinal: (rho - rho_perp)/rho_perp')
+    ax[0].plot(th, d/2*np.sin(2*t)/rho_perp*100, color=RED, label='planar Hall: rho_xy / rho_perp')
+    ax[0].axhline(0, color=INK, lw=0.6)
+    ax[0].set_xticks([0, 45, 90, 135, 180, 225, 270, 315, 360])
+    ax[0].set_xlabel('angle between current and magnetization (deg)'); ax[0].set_ylabel('%')
+    ax[0].set_title('AMR 2.5 % (permalloy-like)'); ax[0].legend(fontsize=8)
+    h = np.linspace(-1.5, 1.5, 601); s = np.clip(h, -1, 1)
+    ax[1].plot(h, d*(1 - s**2)*100, color=BLUE, label='current along easy axis')
+    phi = np.arcsin(s)
+    ax[1].plot(h, d*np.cos(np.pi/4 + phi)**2*100, color=GREEN, label='barber pole: current at 45 deg')
+    ax[1].set_xlabel('hard-axis field H / H_K'); ax[1].set_ylabel('(rho - rho_perp)/rho_perp (%)')
+    ax[1].set_title('Stoner-Wohlfarth strip: sin(phi) = H/H_K'); ax[1].legend(fontsize=8)
+    alpha = np.linspace(0.2, 10, 300)
+    for g, col in [(0.005, GREY), (0.01, BLUE), (0.02, RED)]:
+        ax[2].plot(alpha, g*(alpha - 1)*100, color=col, label='gamma = %g' % g)
+    ax[2].plot([3.0], [2.0], 'ko'); ax[2].annotate('alpha = 3, gamma = 0.01: 2 %', (3.0, 2.0), xytext=(8, -14), textcoords='offset points', fontsize=8)
+    ax[2].axhline(0, color=INK, lw=0.6)
+    ax[2].set_xlabel('alpha = rho(down) / rho(up)'); ax[2].set_ylabel('AMR ratio (%)')
+    ax[2].set_title('Two-current model: AMR = gamma (alpha - 1)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK03-1-anisotropic-magnetoresistance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
