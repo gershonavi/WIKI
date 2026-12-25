@@ -876,7 +876,7 @@
 - [ ] Chézy formula
 - [x] Chiral model
 - [x] Chiral perturbation theory
-- [ ] Chiral symmetry breaking
+- [x] Chiral symmetry breaking
 - [ ] Chirality (physics)
 - [ ] Chirped pulse amplification
 - [ ] Chord (aeronautics)

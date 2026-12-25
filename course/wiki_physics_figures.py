@@ -39188,6 +39188,43 @@ def _xd07():
     plt.tight_layout()
     save('XD07-1-branched-flow')
 
+@fig('XG02-1-chiral-symmetry-breaking')
+def _xg02():
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    L = 587.9; Nc, Nf = 3, 2
+    I = lambda M: 0.5 * (L * np.sqrt(L * L + M * M) - M * M * np.log((L + np.sqrt(L * L + M * M)) / M))
+    M = np.linspace(1, 700, 400)
+    for gl, c in [(1.2, BLUE), (np.pi**2 / 6, GREY), (2.44, RED)]:
+        G = gl / L**2
+        ax[0].plot(M, 2 * G * Nc * Nf * M / np.pi**2 * I(M), color=c, lw=2, label='G Lambda^2 = %.3f' % gl)
+    ax[0].plot(M, M, color='k', ls='--', label='left side: M')
+    ax[0].plot([387.9], [387.9], 'ko'); ax[0].annotate('M = 388 MeV', (387.9, 387.9), textcoords='offset points', xytext=(10, -15), fontsize=8)
+    ax[0].set_xlabel('constituent mass M (MeV)'); ax[0].set_ylabel('right side of gap equation (MeV)')
+    ax[0].set_title('NJL gap equation, chiral limit, Lambda = 588 MeV'); ax[0].legend(fontsize=8, loc='upper left'); ax[0].set_ylim(0, 700)
+    gs = np.linspace(0.5, 3.5, 200); M0 = []; M1 = []
+    for gl in gs:
+        G = gl / L**2
+        f0 = lambda x: x - 2 * G * Nc * Nf * x / np.pi**2 * I(x)
+        f1 = lambda x: x - 5.6 - 2 * G * Nc * Nf * x / np.pi**2 * I(x)
+        M0.append(brentq(f0, 1e-3, 3000) if gl > np.pi**2 / 6 + 1e-3 else 0.0)
+        M1.append(brentq(f1, 1e-3, 3000))
+    ax[1].plot(gs, M0, color=BLUE, lw=2, label='chiral limit m = 0')
+    ax[1].plot(gs, M1, color=RED, lw=2, ls='--', label='m = 5.6 MeV')
+    ax[1].axvline(np.pi**2 / 6, color='gray', ls=':'); ax[1].text(1.68, 600, 'critical\npi^2 / (Nc Nf)', fontsize=8)
+    ax[1].plot([2.44], [399.4], 'ko'); ax[1].annotate('Buballa set: M = 399 MeV', (2.44, 399.4), textcoords='offset points', xytext=(-120, 10), fontsize=8)
+    ax[1].set_xlabel('coupling G Lambda^2'); ax[1].set_ylabel('dynamical quark mass M (MeV)')
+    ax[1].set_title('Spontaneous breaking above a critical coupling'); ax[1].legend(fontsize=8, loc='lower right')
+    labs = ['naive sum\n2 m_u + m_d', 'sigma term\n(pionic atoms)', 'proton mass']
+    ax[2].bar([0, 1, 2], [9.02, 59.1, 938.272], color=[BLUE, ORANGE, GREY], log=True)
+    ax[2].errorbar([1], [59.1], yerr=[3.5], fmt='none', ecolor='k', capsize=6)
+    for i, v in enumerate([9.02, 59.1, 938.272]):
+        ax[2].text(i, v * 1.25, '%.4g MeV' % v, ha='center', fontsize=9)
+    ax[2].set_xticks([0, 1, 2]); ax[2].set_xticklabels(labs); ax[2].set_ylim(1, 5000)
+    ax[2].set_ylabel('MeV (log scale)'); ax[2].set_title('Where the nucleon mass does not come from')
+    plt.tight_layout()
+    save('XG02-1-chiral-symmetry-breaking')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

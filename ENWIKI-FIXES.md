@@ -2783,3 +2783,9 @@
 - The kick-and-drift map should be written out (p_{n+1} = p_n − Δx ∂V/∂y /2E, y_{n+1} = y_n + Δx p_{n+1}) and its area preservation noted.
 - The light paragraph seems to attribute the soap-film experiment to Brandstötter et al. (PNAS 2019); the experimental observation in soap films is Patsyk et al. (Nature 2020), while Brandstötter et al. studied shaping of branched flow. Check and correct the attribution.
 - Status: proposed, not yet edited.
+
+## 734. Chiral symmetry breaking
+- The statement that the explicit quark masses supply "only about 9.4 MeV (about 1%)" of the proton mass uses the naive valence sum; the proper measure of the light-quark-mass contribution is the pion–nucleon sigma term, σ_πN ≈ 40–60 MeV (e.g. 59.1 ± 3.5 MeV from Roy–Steiner analysis, Hoferichter et al. 2015), i.e. about 5 %, not 1 %.
+- The quoted quark masses (2.3 and 4.8 MeV) are outdated; current PDG MS-bar values at 2 GeV are m_u ≈ 2.16 MeV and m_d ≈ 4.70 MeV.
+- The article does not state the Gell-Mann–Oakes–Renner relation F_π²m_π² = −(m_u+m_d)⟨q̄q⟩, although it cites the paper and the √(m_q) scaling it implies.
+- Status: proposed, not yet edited.
