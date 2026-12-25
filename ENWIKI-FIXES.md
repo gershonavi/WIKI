@@ -2729,3 +2729,9 @@
 - For the 1/7-power-law turbulent profile, the article should give δ*/δ = 1/8, θ/δ = 7/72 and H = 9/7 ≈ 1.29 with the integrals, and say that δ = 0.37x Re_x^{−1/5} assumes a turbulent layer from the leading edge and uses Blasius's pipe-friction law.
 - A worked numerical example (air at 10 m/s, x = 1 m: δ₉₉ ≈ 6 mm laminar vs about 25 mm turbulent) would help.
 - Status: proposed, not yet edited.
+
+## 724. Canonical quantum gravity
+- The finiteness section asserts that Thiemann "showed" loop quantum gravity to be finite (tagged "citation needed"); what Thiemann (1996) constructed is a finite, anomaly-free regularization of the Hamiltonian constraint, while the correct semiclassical limit of that operator is still open — the claim should be qualified.
+- The ADM section gives the metric split and the Lagrangian but not the expressions of the two constraints (Hamiltonian constraint with the DeWitt supermetric, and −2D_jπ^ij = 0), nor the counting that leaves two physical degrees of freedom per point.
+- The Dirac (1964) "Lectures on Quantum Mechanics" citation has a malformed ISBN/date field.
+- Status: proposed, not yet edited.

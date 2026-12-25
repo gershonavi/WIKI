@@ -822,7 +822,7 @@
 - [x] Calorimetry
 - [x] Candoluminescence
 - [x] Canonical quantization
-- [ ] Canonical quantum gravity
+- [x] Canonical quantum gravity
 - [x] Capacitance–voltage profiling
 - [x] Capillary bridge
 - [x] Capillary condensation

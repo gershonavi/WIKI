@@ -38809,6 +38809,55 @@ def _xd04():
     plt.tight_layout()
     save('XD04-1-boundary-layer-thickness')
 
+@fig('XC18-1-canonical-quantum-gravity')
+def _xc18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    xs = np.linspace(0, 10, 200)
+    s1 = 1.0 + 0.25*np.sin(0.6*xs); s2 = 3.2 + 0.35*np.sin(0.6*xs + 0.5)
+    ax[0].plot(xs, s1, color=BLUE, lw=2); ax[0].plot(xs, s2, color=BLUE, lw=2)
+    ax[0].text(0.2, s1[0] - 0.45, 'Sigma_t  (metric h_ij)', fontsize=9, color=BLUE)
+    ax[0].text(0.2, s2[0] + 0.25, 'Sigma_(t+dt)', fontsize=9, color=BLUE)
+    x0 = 4.0; y0 = 1.0 + 0.25*np.sin(0.6*x0)
+    sl = 0.25*0.6*np.cos(0.6*x0); nrm = np.array([-sl, 1.0]); nrm = nrm/np.linalg.norm(nrm)
+    top = np.array([x0, y0]) + 2.25*nrm
+    ax[0].annotate('', xy=top, xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=RED, lw=1.8))
+    ax[0].text(top[0] - 1.6, (y0 + top[1])/2, 'N dt n\n(lapse)', fontsize=9, color=RED)
+    x1 = x0 + 2.2; y1 = 3.2 + 0.35*np.sin(0.6*x1 + 0.5)
+    ax[0].annotate('', xy=(x1, y1), xytext=top, arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.8))
+    ax[0].text((top[0] + x1)/2 - 0.3, max(top[1], y1) + 0.25, 'N^i dt (shift)', fontsize=9, color=GREEN)
+    ax[0].annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=GREY, ls='--'))
+    ax[0].text(x1 + 0.2, y1 - 0.6, 'same spatial point x^i\non the next slice', fontsize=8, color=GREY)
+    ax[0].set_xlim(0, 10); ax[0].set_ylim(0, 4.6); ax[0].set_xticks([]); ax[0].set_yticks([])
+    ax[0].set_title('ADM 3+1 split: ds^2 = -N^2 dt^2 + h_ij (dx^i + N^i dt)(dx^j + N^j dt)', fontsize=10)
+    a = np.linspace(0, 2.0, 4000); a0 = 1.0; kap = 12.0
+    U = kap**2*a**2*(1 - a**2/a0**2)
+    psi = np.zeros_like(a); dpsi = np.zeros_like(a); psi[0] = 1.0
+    da = a[1] - a[0]
+    for i in range(len(a) - 1):
+        psi[i + 1] = psi[i] + da*dpsi[i]
+        dpsi[i + 1] = dpsi[i] + da*U[i + 1]*psi[i + 1]
+    psi = psi/np.max(np.abs(psi[a > 1.05]))
+    ax[1].plot(a, np.clip(U/np.max(U)*0.9, -1.8, 1.8), color=GREY, ls='--', label='U(a) = kappa^2 a^2 (1 - a^2/a0^2), scaled')
+    ax[1].plot(a, np.clip(psi, -1.5, 1.5), color=BLUE, label='Wheeler-DeWitt: psi\'\' = U(a) psi')
+    ax[1].axvline(a0, color=RED, ls=':', label='a = a0 = sqrt(3 / Lambda)')
+    ax[1].axhline(0, color=INK, lw=0.5)
+    ax[1].set_ylim(-1.8, 1.8)
+    ax[1].text(0.15, 1.1, 'classically forbidden\n(psi grows/decays)', fontsize=8)
+    ax[1].text(1.3, 1.1, 'classical region\n(psi oscillates)', fontsize=8)
+    ax[1].set_xlabel('scale factor a / a0'); ax[1].set_ylabel('psi(a)  (arbitrary units)')
+    ax[1].set_title('Minisuperspace: closed universe with Lambda (toy)'); ax[1].legend(fontsize=7, loc='lower left')
+    gam = 0.2375
+    j = np.arange(1, 21)/2
+    A = 8*np.pi*gam*np.sqrt(j*(j + 1))
+    ax[2].plot(j, A, 'o', color=BLUE, label='A_j = 8 pi gamma sqrt(j(j+1)) l_P^2,  gamma = 0.2375')
+    ax[2].plot(j, 8*np.pi*gam*(j + 0.5), color=GREY, ls=':', label='large-j asymptote 8 pi gamma (j + 1/2)')
+    ax[2].annotate('area gap 4 sqrt(3) pi gamma = 5.17 l_P^2', xy=(0.5, A[0]), xytext=(2.5, 3), fontsize=8,
+                   arrowprops=dict(arrowstyle='->', color=RED))
+    ax[2].set_xlabel('spin j of the puncturing edge'); ax[2].set_ylabel('area eigenvalue (units of l_P^2)')
+    ax[2].set_title('Discrete area spectrum (loop quantum gravity)'); ax[2].legend(fontsize=7.5, loc='upper left')
+    plt.tight_layout()
+    save('XC18-1-canonical-quantum-gravity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
