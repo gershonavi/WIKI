@@ -27,15 +27,14 @@ open WikiPhysics
 theorem ellipse_area (m E ω : ℝ) (hm : 0 < m) (hω : 0 < ω) (hE : 0 ≤ E) :
     (Real.sqrt (2 * m * E) * Real.sqrt (2 * E / (m * ω ^ 2))) ^ 2 = (2 * E / ω) ^ 2 := by
   rw [mul_pow, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem oscillator_exact (E ω hb n : ℝ) (hω : ω ≠ 0)
     (h : 2 * Real.pi * E / ω = 2 * Real.pi * hb * (n + 1 / 2)) : E = hb * ω * (n + 1 / 2) := by
-  have hp : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp at h
-  have : 2 * Real.pi * E = 2 * Real.pi * (hb * ω * (n + 1 / 2)) := by linarith
   have h2 : (2 * Real.pi) ≠ 0 := by positivity
-  exact mul_left_cancel₀ h2 this
+  rw [div_eq_iff hω] at h
+  have h3 : 2 * Real.pi * E = 2 * Real.pi * (hb * ω * (n + 1 / 2)) := by rw [h]; ring
+  exact mul_left_cancel₀ h2 h3
 
 theorem box_exact (L m E hb n : ℝ) (hL : 0 < L) (hm : 0 < m)
     (h : (2 * L) ^ 2 * (2 * m * E) = (2 * Real.pi * hb * (n + 1)) ^ 2) :
