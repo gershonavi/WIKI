@@ -863,7 +863,7 @@
 - [x] Characteristic X-ray
 - [x] Charge (physics)
 - [x] Charge conjugation
-- [ ] Charge exchange
+- [x] Charge exchange
 - [ ] Charge invariance
 - [ ] Charge ordering
 - [ ] Charge radius

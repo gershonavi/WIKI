@@ -40249,6 +40249,37 @@ def _xf18():
     plt.tight_layout()
     save('XF18-1-charge-conjugation')
 
+@fig('XF19-1-charge-exchange')
+def _xf19():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    q, I = 8.0, 0.5
+    Rc = (2*np.sqrt(q) + 1)/I
+    x = np.linspace(-10, Rc + 10, 2000)
+    V = -1/np.abs(x) - q/np.abs(x - Rc)
+    ax[0].plot(x, V, color=BLUE, label='V(x) = -1/|x| - q/|x - R|, q = 8')
+    ax[0].axhline(-I - q/Rc, color=RED, ls='--', label='electron level: -I - q/R (Stark shifted)')
+    xb = Rc/(1 + np.sqrt(q))
+    ax[0].plot([xb], [-1/xb - q/(Rc - xb)], 'o', color=GREEN, label='barrier top touches the level at R = R_c')
+    ax[0].set_ylim(-3, 0.2); ax[0].set_xlabel('position along the axis (a0), H at 0, ion at R'); ax[0].set_ylabel('energy (hartree)')
+    ax[0].set_title('Over-the-barrier capture, R_c = 13.3 a0'); ax[0].legend(fontsize=7, loc='lower left')
+    qs = np.arange(1, 27)
+    Rq = (2*np.sqrt(qs) + 1)/I
+    sig = np.pi*(Rq*0.529177e-8)**2
+    nq = qs/np.sqrt(2*I*(1 + (qs - 1)/(2*np.sqrt(qs) + 1)))
+    ax[1].plot(qs, sig*1e15, 'o-', color=BLUE, label='sigma = pi R_c^2 (1e-15 cm^2)')
+    ax[1].plot(qs, nq, 's--', color=RED, label='captured shell n')
+    ax[1].set_xlabel('ion charge q (target H, I = 13.6 eV)'); ax[1].set_title('Classical over-barrier model')
+    ax[1].legend(fontsize=8)
+    lam = np.linspace(527.5, 530.8, 600); lam0 = 529.09
+    for T, v, col in [(1000, 0, BLUE), (3000, 0, GREEN), (3000, 1e5, RED)]:
+        sig_l = lam0*np.sqrt(1.380649e-23*T*11604.5/(12*1.66054e-27))/299792458
+        cen = lam0*(1 + v/299792458)
+        ax[2].plot(lam, np.exp(-(lam - cen)**2/(2*sig_l**2)), color=col, label='T_i = %d eV, v = %d km/s' % (T, v/1e3))
+    ax[2].set_xlabel('wavelength (nm, air)'); ax[2].set_ylabel('intensity (normalized)')
+    ax[2].set_title('CXRS: C VI n = 8 -> 7 line'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF19-1-charge-exchange')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

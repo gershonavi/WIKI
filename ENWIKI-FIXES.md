@@ -2959,3 +2959,8 @@
 - The Dirac-equation section derives the charge-conjugate solution but defers the explicit charge-conjugation matrix to another article; giving ψ_c = iγ²ψ* (Dirac representation, up to a phase) and the Pauli identity σ₂σ_k*σ₂ = −σ_k would make the derivation self-contained.
 - The article has no worked selection-rule example (e.g. positronium C = (−1)^{L+S}, π⁰ → 2γ allowed vs π⁰ → 3γ forbidden, BR < 3.1 × 10⁻⁸), the standard experimental evidence that electromagnetism conserves C.
 - Status: proposed, not yet edited.
+
+## 767. Charge exchange
+- The article gives no numbers at all (no cross sections, no energy defect, no example line); the classical over-barrier estimate R_c = (1 + 2√q)/I (σ ≈ 1.6 × 10⁻¹⁴ cm² for O⁸⁺ + H) and the CXRS workhorse line C VI n = 8 → 7 at 529 nm would make the mechanism and the diagnostic concrete.
+- Resonant charge exchange (H⁺ + H, ΔE = 0) and the Massey adiabatic criterion, central to the energy dependence of the cross section, are not mentioned.
+- Status: proposed, not yet edited.
