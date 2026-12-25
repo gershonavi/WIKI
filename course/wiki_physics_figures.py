@@ -40541,6 +40541,41 @@ def _xj10():
     plt.tight_layout()
     save('XJ10-1-moyal-distribution')
 
+@fig('XF23-1-charged-current')
+def _xf23():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    # schematic Feynman diagram of muon decay via W exchange
+    a.plot([0, 1], [0, 0], color=INK, lw=2); a.text(-0.1, 0.05, 'mu-', fontsize=11)
+    a.plot([1, 2], [0, 0.6], color=INK, lw=2); a.text(2.05, 0.6, 'nu_mu', fontsize=11)
+    t = np.linspace(0, 1, 200)
+    a.plot(1 + 0.8*t, -0.6*t + 0.05*np.sin(40*t), color=RED, lw=2); a.text(1.2, -0.55, 'W-', color=RED, fontsize=11)
+    a.plot([1.8, 2.6], [-0.48, -0.1], color=INK, lw=2); a.text(2.65, -0.1, 'e-', fontsize=11)
+    a.plot([1.8, 2.6], [-0.48, -0.9], color=INK, lw=2); a.text(2.65, -0.95, 'nu-bar_e', fontsize=11)
+    a.text(0.2, -1.2, 'low energy: g^2/(8 M_W^2) = G_F / sqrt(2)', fontsize=9)
+    a.set_xlim(-0.3, 3.3); a.set_ylim(-1.4, 0.9); a.axis('off'); a.set_title('Muon decay by charged current')
+    # muon lifetime: tree vs corrected vs measured
+    labels = ['tree level\n(alpha, M_W, M_Z)', 'with measured G_F\n(radiative corr. in G_F)', 'measured (MuLan)']
+    vals = [2.3537, 2.1873, 2.1969811]
+    ax[1].bar(range(3), vals, color=[ORANGE, BLUE, GREEN])
+    ax[1].errorbar([2], [2.1969811], yerr=[0.0000022], fmt='none', color=INK)
+    for i, v in enumerate(vals):
+        ax[1].text(i, v + 0.02, '%.4f us' % v, ha='center', fontsize=9)
+    ax[1].set_ylim(2.0, 2.45); ax[1].set_xticks(range(3)); ax[1].set_xticklabels(labels, fontsize=8)
+    ax[1].set_ylabel('muon lifetime (microseconds)'); ax[1].set_title('tau = 192 pi^3 hbar / (G_F^2 m_mu^5)')
+    # neutrino-electron scattering: CC + NC interference for nu_e
+    s2 = np.linspace(0, 0.5, 200)
+    gL, gR = -0.5 + s2, s2
+    sig_e = (gL + 1)**2 + gR**2/3
+    sig_mu = gL**2 + gR**2/3
+    ax[2].plot(s2, sig_e, color=RED, label='nu_e e: CC + NC')
+    ax[2].plot(s2, sig_mu, color=BLUE, label='nu_mu e: NC only')
+    ax[2].axvline(0.2312, color=GREY, ls=':', label='sin^2 theta_W = 0.231')
+    ax[2].set_xlabel('sin^2 theta_W'); ax[2].set_ylabel('sigma / (2 G_F^2 m_e E / pi)')
+    ax[2].set_title('Neutrino-electron scattering'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF23-1-charged-current')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3008,3 +3008,7 @@
 - (ru.wikipedia) The comparison with the Landau distribution should note that Landau's tail falls as 1/λ² (no finite mean in the idealised theory), while Moyal's falls exponentially, so Moyal underestimates the high-loss tail.
 - (ru.wikipedia) A practical sampling recipe (λ = −2 ln|Z| with Z standard normal) and the detector context (mean vs most probable loss in thin silicon) would be useful.
 - Status: proposed, not yet edited.
+
+## 776. Charged current
+- The article never gives the charged-current Lagrangian (−g/√2)(J⁺W⁺ + h.c.) with its V−A structure, the low-energy matching G_F/√2 = g²/(8M_W²), or a worked example such as the muon lifetime τ = 192π³ħ/(G_F² m_μ⁵) = 2.19 µs; its reference list ([1], [2]) is also missing from the rendered text.
+- Status: proposed, not yet edited.

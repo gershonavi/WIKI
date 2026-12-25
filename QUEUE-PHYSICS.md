@@ -867,7 +867,7 @@
 - [x] Charge invariance
 - [x] Charge ordering
 - [x] Charge radius
-- [ ] Charged current
+- [x] Charged current
 - [ ] Charged particle
 - [ ] Charged particle beam
 - [ ] Chemical force microscopy
