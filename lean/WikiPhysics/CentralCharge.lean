@@ -37,9 +37,10 @@ theorem semion : (1 + I) / (Real.sqrt 2 : ℂ) = Complex.exp (↑(Real.pi / 4) *
     exact_mod_cast this.ne'
   have h2 : (Real.sqrt 2 : ℂ) * (Real.sqrt 2 : ℂ) = 2 := by
     rw [← Complex.ofReal_mul, Real.mul_self_sqrt (by norm_num)]; norm_num
-  field_simp
+  rw [div_eq_iff hs]
   push_cast
-  linear_combination (-(1 + I)) * h2
+  have h2' : (Real.sqrt 2 : ℂ) ^ 2 = 2 := by rw [sq]; exact h2
+  linear_combination (-(1 + I) / 2) * h2'
 
 theorem ising (z : ℂ) : (1 + 2 * z - 1) / 2 = z := by ring
 
