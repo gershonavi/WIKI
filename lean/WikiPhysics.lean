@@ -872,3 +872,4 @@ import WikiPhysics.DynamicFactor
 import WikiPhysics.OpenSystem
 import WikiPhysics.KnudsenEffect
 import WikiPhysics.DeformationPotential
+import WikiPhysics.ObservabilityPrinciple
