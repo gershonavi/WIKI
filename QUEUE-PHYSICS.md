@@ -776,7 +776,7 @@
 - [x] Bloch–Siegert shift
 - [x] Blondel's experiments
 - [x] Blue sky catastrophe
-- [ ] Bogoliubov–Parasyuk theorem
+- [x] Bogoliubov–Parasyuk theorem
 - [ ] Bogomol'nyi–Prasad–Sommerfield bound
 - [ ] Bohr–Sommerfeld model
 - [ ] Boltzmann relation

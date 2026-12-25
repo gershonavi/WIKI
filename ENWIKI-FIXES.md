@@ -2382,3 +2382,11 @@
 - Applications: "More compelling analysis was not performed until the 1990s" — the 1995 Turaev–Shilnikov construction should be named; and the neuroscience application (Shilnikov & Cymbalyuk, PRL 94, 048101, 2005) is only alluded to.
 - Category "Celestial mechanics" is doubtful for this topic.
 - Status: proposed, not yet edited.
+
+## 665. Bogoliubov–Parasyuk theorem
+- "these divergent integrals can be made finite in a regular way using a finite (and small) set of certain elementary subtractions" — the number of subtraction *types* (counterterm structures) is finite, but the number of subtractions grows with the order; the sentence conflates the two.
+- The article gives no statement of the R-operation itself (R̄ and R = (1 − T)R̄, the recursive subtraction of subdivergences), which is the content of the theorem.
+- "The proof … was simplified later" should name Hepp (1966) and Zimmermann (1969, forest formula), which is why the result is usually called the BPHZ theorem.
+- The Bogoliubov–Parasyuk paper is from 1957 (Acta Mathematica 97, 227–266); 1955 is the date of the announcement in Doklady. The article gives only 1955.
+- "for any renormalized quantum field theory" should be "for any renormalizable quantum field theory" (power-counting renormalizable).
+- Status: proposed, not yet edited.
