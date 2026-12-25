@@ -3411,3 +3411,6 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should give the explicit semiclassical solution for a tight-binding band, v = (2Ja/ħ) sin(ka), T_B = h/(eFa) and spatial amplitude W/(eF), and explain with numbers why the oscillations are not seen in bulk crystals (T_B ≈ 14 ps at 10⁶ V/m for a = 0.3 nm, versus scattering times of 10–100 fs) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The equivalent quantum picture (Wannier–Stark ladder E_n = neFa, observed by Mendez et al. 1988), the first observations in superlattices (Feldmann et al. 1992) and in optical lattices (Ben Dahan et al. 1996), and the role of Zener tunnelling between bands deserve citations.
 - Status: proposed, not yet edited.
+
+## 864. Акустический парамагнитный резонанс
+(ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Altshuler–Kozyrev, Abragam–Bleaney, original papers) and no line-by-line comparison was possible.

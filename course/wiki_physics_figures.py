@@ -43207,6 +43207,34 @@ def _xk16():
     plt.tight_layout()
     save('XK16-1-bloch-oscillations')
 
+@fig('XM00-1-acoustic-paramagnetic-resonance')
+def _xm00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B = np.linspace(0, 0.5, 200); muB = 9.274e-24; h = 6.626e-34; g = 2.0023
+    for m, col in [(1, RED), (0, GREY), (-1, BLUE)]:
+        ax[0].plot(B, m*g*muB*B/h/1e9, color=col, label='m = %+d' % m if m else 'm = 0')
+    hv = 9.3
+    ax[0].annotate('', xy=(0.3319, 0.3319*g*muB/h/1e9), xytext=(0.3319, 0), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax[0].text(0.34, 2, 'dm = 1 at 0.332 T', fontsize=8, color=GREEN)
+    ax[0].annotate('', xy=(0.166, 0.166*g*muB/h/1e9), xytext=(0.166, -0.166*g*muB/h/1e9), arrowprops=dict(arrowstyle='<->', color=ORANGE))
+    ax[0].text(0.175, -1.5, 'dm = 2 at 0.166 T\n(acoustic only)', fontsize=8, color=ORANGE)
+    ax[0].set_xlabel('magnetic field B (T)'); ax[0].set_ylabel('energy / h (GHz)')
+    ax[0].set_title('Zeeman levels of S = 1, h nu = 9.3 GHz'); ax[0].legend(fontsize=8, loc='upper left')
+    Bs = np.linspace(0.1, 0.42, 600); w = 0.004
+    L = lambda b0: 1/(1 + ((Bs - b0)/w)**2)
+    ax[1].plot(Bs, L(0.3319), color=BLUE, label='EPR (microwave magnetic dipole): dm = 1 only')
+    ax[1].plot(Bs, 0.7*L(0.3319) + 0.5*L(0.166) - 1.2, color=RED, label='APR (ultrasound, strain): dm = 1 and dm = 2')
+    ax[1].set_yticks([]); ax[1].set_xlabel('magnetic field B (T)')
+    ax[1].set_title('Absorption lines (schematic)'); ax[1].legend(fontsize=7.5, loc='upper left')
+    T = np.linspace(0.5, 30, 300); x = h*9.3e9/(2*1.380649e-23*T)
+    ax[2].plot(T, np.tanh(x), color=BLUE, label='tanh(h nu / 2kT)')
+    ax[2].plot(T, x, color=GREY, ls='--', label='high-T limit h nu / 2kT')
+    ax[2].plot([4.2], [np.tanh(h*9.3e9/(2*1.380649e-23*4.2))], 'o', color=RED, label='4.2 K: 0.053')
+    ax[2].set_ylim(0, 0.6); ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('(N_lower - N_upper) / N')
+    ax[2].set_title('Why the experiments are done at low T'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM00-1-acoustic-paramagnetic-resonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
