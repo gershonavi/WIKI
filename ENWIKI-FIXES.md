@@ -3269,3 +3269,6 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article would benefit from the simple energy-balance estimate T_e − T = 2eμτ_E E²/(3k_B) and Shockley's (1951) acoustic-phonon result T_e/T = ½[1 + √(1 + (3π/8)(μ₀E/u)²)], which shows that heating becomes important when the drift velocity approaches the sound velocity (based on search results only; please verify against the article text).
 - (ru.wikipedia) The impact-ionization threshold for parabolic bands, E_th = E_g(1 + 2m_e/m_h)/(1 + m_e/m_h) (3/2 E_g for equal masses), and hot-carrier degradation of MOSFETs deserve a sentence each.
 - Status: proposed, not yet edited.
+
+## 831. Открытая система (физика)
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Prigogine, Breuer–Petruccione, Landau–Lifshitz) and no line-by-line comparison was possible.

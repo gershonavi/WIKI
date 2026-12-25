@@ -42232,6 +42232,34 @@ def _xk07():
     plt.tight_layout()
     save('XK07-1-hot-carriers')
 
+@fig('XH08-1-open-system')
+def _xh08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    for i, (lab, col, mat, en) in enumerate([('isolated', GREY, False, False), ('closed', BLUE, False, True), ('open', RED, True, True)]):
+        x0 = i*1.4
+        ax[0].add_patch(plt.Rectangle((x0, 0.3), 1.0, 1.0, fill=False, ec=col, lw=3 if i == 0 else 2, ls='-' if i < 2 else '--'))
+        ax[0].text(x0 + 0.5, 0.15, lab, ha='center', fontsize=10, color=col)
+        if en:
+            ax[0].annotate('', xy=(x0 + 0.5, 1.3), xytext=(x0 + 0.5, 1.7), arrowprops=dict(arrowstyle='<->', color=ORANGE, lw=2))
+            ax[0].text(x0 + 0.55, 1.55, 'Q, W', fontsize=8, color=ORANGE)
+        if mat:
+            ax[0].annotate('', xy=(x0 + 1.0, 0.8), xytext=(x0 + 1.35, 0.8), arrowprops=dict(arrowstyle='<->', color=GREEN, lw=2))
+            ax[0].text(x0 + 0.85, 0.95, 'matter', fontsize=8, color=GREEN)
+    ax[0].set_xlim(-0.2, 4.0); ax[0].set_ylim(0, 1.9); ax[0].axis('off'); ax[0].set_title('Isolated, closed and open systems')
+    t = np.linspace(0, 5, 300); g = 1.0
+    ax[1].plot(t, np.exp(-g*t), color=BLUE, label='excited population rho_ee = e^(-gamma t)')
+    ax[1].plot(t, 1 - np.exp(-g*t), color=GREEN, label='ground population 1 - e^(-gamma t)')
+    ax[1].plot(t, 0.5*np.exp(-g*t/2), color=RED, ls='--', label='coherence |rho_eg| = 0.5 e^(-gamma t / 2)')
+    ax[1].set_xlabel('gamma t'); ax[1].set_ylabel('density-matrix element')
+    ax[1].set_title('Open quantum system: spontaneous decay (Lindblad)'); ax[1].legend(fontsize=7.5)
+    Tc = 300.0; Th = np.linspace(301, 1000, 300)
+    ax[2].plot(Th, 100*(1/Tc - 1/Th), color=BLUE, label='sigma = Q (1/T_c - 1/T_h), Q = 100 W, T_c = 300 K')
+    ax[2].plot([400], [100*(1/300 - 1/400)], 'o', color=RED, label='T_h = 400 K: 1/12 W/K')
+    ax[2].set_xlabel('hot reservoir T_h (K)'); ax[2].set_ylabel('entropy production (W/K)')
+    ax[2].set_title('Steady heat flow through an open system'); ax[2].legend(fontsize=7.5, loc='lower right')
+    plt.tight_layout()
+    save('XH08-1-open-system')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
