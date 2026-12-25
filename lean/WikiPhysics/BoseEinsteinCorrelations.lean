@@ -58,7 +58,7 @@ theorem two_path_minus (φ : ℝ) : Complex.normSq (1 - Complex.exp (φ * I)) = 
 
 /-- At zero momentum difference: bunching (×2) for bosons, zero for fermions. -/
 theorem bunching : (2 + 2 * Real.cos 0) / 2 = 2 ∧ (2 - 2 * Real.cos 0) / 2 = 0 := by
-  simp; norm_num
+  simp
 
 /-- Spin-½ unpolarised average (¼ singlet, ¾ triplet). -/
 theorem spin_half_average (ρ2 : ℝ) : 1 / 4 * (1 + ρ2) + 3 / 4 * (1 - ρ2) = 1 - ρ2 / 2 := by ring
