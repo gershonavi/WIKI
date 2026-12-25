@@ -790,3 +790,4 @@ import WikiPhysics.CentralCharge
 import WikiPhysics.CircuitQED
 import WikiPhysics.CarrierGeneration
 import WikiPhysics.CircularDichroism
+import WikiPhysics.CentrifugalAccelerationAstro
