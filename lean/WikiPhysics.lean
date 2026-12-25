@@ -852,3 +852,4 @@ import WikiPhysics.TLayerEffect
 import WikiPhysics.SutherlandPotential
 import WikiPhysics.WienerExperiment
 import WikiPhysics.AcoustoelectronicInteraction
+import WikiPhysics.ThreeHalvesLaw
