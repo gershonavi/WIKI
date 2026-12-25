@@ -53,8 +53,10 @@ theorem crosstalk_inverse (a b : ℝ) (h : a ^ 2 - b ^ 2 ≠ 0) :
     a * (a / (a ^ 2 - b ^ 2)) + b * (-b / (a ^ 2 - b ^ 2)) = 1 ∧
     a * (-b / (a ^ 2 - b ^ 2)) + b * (a / (a ^ 2 - b ^ 2)) = 0 := by
   constructor
-  · field_simp; ring
-  · field_simp; ring
+  · have e1 : a * (a / (a ^ 2 - b ^ 2)) + b * (-b / (a ^ 2 - b ^ 2)) =
+        (a ^ 2 - b ^ 2) / (a ^ 2 - b ^ 2) := by ring
+    rw [e1, div_self h]
+  · ring
 
 theorem crosstalk_boost : (5.26 : ℝ) < 1 / (1 - 0.9 ^ 2) ∧ (1 : ℝ) / (1 - 0.9 ^ 2) < 5.27 := by
   norm_num
