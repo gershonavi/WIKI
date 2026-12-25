@@ -36260,6 +36260,43 @@ def xb72_bird_flight():
     fig_.tight_layout()
     save('XB72-1-bird-flight')
 
+@fig('XB73-1-birkeland-current')
+def xb73_birkeland_current():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    a2.remove(); a2 = fig_.add_subplot(1, 3, 2, projection='polar')
+    mu0 = 4e-7 * np.pi
+    lat = np.linspace(60, 80, 600)
+    x = (lat - 60) * 111e3
+    j = np.zeros_like(lat)
+    j[(lat > 64) & (lat < 67)] = -0.8e-6     # Region 2 (dawn: out of ionosphere)
+    j[(lat > 67) & (lat < 70)] = 0.8e-6      # Region 1 (dawn: into ionosphere)
+    dB = mu0 * np.cumsum(j) * (x[1] - x[0])
+    a1.plot(lat, j * 1e6, color=BLUE, lw=2, label='field-aligned current density (uA/m^2)')
+    a1b = a1.twinx(); a1b.plot(lat, dB * 1e9, color=RED, lw=1.8, ls='--', label='east-west field perturbation (nT)')
+    a1.text(65.5, 0.95, 'R2', ha='center', fontsize=9); a1.text(68.5, 0.95, 'R1', ha='center', fontsize=9)
+    a1.set_ylim(-1.2, 1.2); a1b.set_ylim(-400, 400)
+    a1.set_xlabel('magnetic latitude (deg), dawn side'); a1.set_ylabel('current density (uA/m^2), + into ionosphere', color=BLUE)
+    a1b.set_ylabel('Delta B (nT)', color=RED)
+    a1.set_title('Satellite pass: two sheets, model', fontsize=10)
+    a1.legend(fontsize=7, loc='lower left'); a1b.legend(fontsize=7, loc='lower right')
+    dawn = np.linspace(-np.pi / 2, np.pi / 2, 200); dusk = np.linspace(np.pi / 2, 3 * np.pi / 2, 200)
+    a2.plot(dawn, 0 * dawn + 21, color=BLUE, lw=5); a2.plot(dusk, 0 * dusk + 21, color=RED, lw=5)
+    a2.plot(dawn, 0 * dawn + 25, color=RED, lw=5); a2.plot(dusk, 0 * dusk + 25, color=BLUE, lw=5)
+    a2.text(np.radians(30), 17.5, 'R1', fontsize=9); a2.text(np.radians(30), 28, 'R2', fontsize=9)
+    a2.set_rlim(0, 32); a2.set_rticks([10, 20, 30]); a2.set_yticklabels(['80', '70', '60'])
+    a2.set_xticks(np.radians([0, 90, 180, 270])); a2.set_xticklabels(['06 MLT\ndawn', '12 noon', '18 dusk', '00 midnight'])
+    a2.set_title('Region 1 (inner) and Region 2 (outer)\nblue: into ionosphere, red: out', fontsize=9)
+    L = 6.0
+    lam = np.linspace(0, np.degrees(np.arccos(np.sqrt(1 / L))), 400); lr = np.radians(lam)
+    r = L * np.cos(lr) ** 2
+    B = np.sqrt(1 + 3 * np.sin(lr) ** 2) / r**3
+    a3.semilogy(lam, B / B[0], color=BLUE, lw=2, label='B / B_equator along the L = 6 field line')
+    a3.axhline(B[-1] / B[0], color=RED, ls=':', lw=1); a3.text(5, B[-1] / B[0] * 0.55, 'ionosphere: x %.0f' % (B[-1] / B[0]), color=RED, fontsize=8)
+    a3.set_xlabel('magnetic latitude along the field line (deg)'); a3.set_ylabel('current density amplification j / j_eq = B / B_eq')
+    a3.set_title('Flux-tube mapping: j/B is constant', fontsize=10); a3.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XB73-1-birkeland-current')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

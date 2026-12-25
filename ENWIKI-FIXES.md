@@ -2273,3 +2273,10 @@
 - Formation flight: the 1970 claim of a 71 % range increase (Lissaman & Shollenberger) is given without noting that later measurements found much smaller savings; it should be presented as a theoretical estimate.
 - The article gives no quantitative mechanics (lift equation, minimum-power and minimum-drag speeds, actuator-disk hovering power), although the section is titled "Basic mechanics".
 - Status: proposed, not yet edited.
+
+## 653. Birkeland current
+- Characteristics: "parallel Birkeland currents moving in the same direction will attract each other with an electromagnetic force inversely proportional to their distance apart" — correct per unit length (F/L = μ₀I₁I₂/(2πd)); as written it suggests a total force. "There is also a short-range circular component to the force between two Birkeland currents that is opposite to the longer-range parallel forces" has no source and no standard meaning in magnetostatics.
+- "Small scale variations in the upward current sheets (downward flowing electrons) accelerate magnetospheric electrons" mixes cause and effect: the auroral electrons are accelerated by parallel electric fields in upward-current regions; the current is carried by those downward electrons.
+- The article gives no way to obtain the current from data; the standard relation ΔB = μ₀K across a sheet (≈ 0.24 A/m for 300 nT) and the flux-tube mapping j∥/B = const are missing.
+- See also: "Plasma cosmology claims that Birkeland currents happen at galactic level" should note that plasma cosmology is not accepted in mainstream cosmology.
+- Status: proposed, not yet edited.

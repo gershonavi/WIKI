@@ -764,7 +764,7 @@
 - [x] Binocular disparity
 - [x] Biquaternion
 - [x] Bird flight
-- [ ] Birkeland current
+- [x] Birkeland current
 - [ ] Birkhoff's theorem (electromagnetism)
 - [ ] Birkhoff's theorem (relativity)
 - [ ] Bivector
