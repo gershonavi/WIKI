@@ -43,8 +43,7 @@ theorem layer_peak_deriv (S y : ℝ) :
     simpa using (hasDerivAt_neg y).exp
   have h2 := ((hasDerivAt_const y (1:ℝ)).sub (hasDerivAt_id y)).sub (h1.const_mul S)
   convert h2 using 1
-  · simp
-  · ring
+  ring
 
 theorem layer_peak (S : ℝ) (hS : 0 < S) :
     -1 + S * Real.exp (-Real.log S) = 0 ∧ 1 - Real.log S - S * Real.exp (-Real.log S) = -Real.log S := by
