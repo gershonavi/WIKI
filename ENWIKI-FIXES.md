@@ -2938,3 +2938,9 @@
 - The Moseley's-law formula in the K-beta section appears garbled in plain-text renderings; it should read E_Kα ≈ (3/4)·Ry·(Z−1)² = 10.2 eV·(Z−1)², which gives 6.378 keV for iron (measured Kα₁ 6.404 keV).
 - The article mentions that copper Kα is the standard laboratory diffraction source but does not give its energy (8.048 keV) or wavelength (1.5406 Å), nor fluorescence yields, which quantify the competition with the Auger effect described earlier.
 - Status: proposed, not yet edited.
+
+## 763. Носки Бертлмана
+- (ru.wikipedia) The article should reproduce Bell's own inequality from the 1981 paper in the "washing at 0°, 45°, 90°" form, N(0,90) ≤ N(0,45) + N(45,90), with its two-line counting derivation, and show the singlet violation: ½sin²22.5° + ½sin²22.5° = 0.146 < ½sin²45° = 0.25.
+- (ru.wikipedia) The CHSH form (|S| ≤ 2 for any ±1 assignment; quantum 2√2) and the experimental record (Aspect et al. 1982, S = 2.697 ± 0.015; loophole-free tests 2015; Nobel Prize 2022) should be added for context.
+- (ru.wikipedia) It is worth stating explicitly that the violation does not allow signalling (the no-communication theorem).
+- Status: proposed, not yet edited.

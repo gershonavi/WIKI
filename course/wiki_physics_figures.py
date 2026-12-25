@@ -40114,6 +40114,31 @@ def _xf16():
     plt.tight_layout()
     save('XF16-1-characteristic-xray')
 
+@fig('XJ04-1-bertlmann-socks')
+def _xj04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    P = lambda t: 0.5*np.sin(np.radians(t)/2)**2
+    ax[0].bar([0], [P(45)], color=BLUE, label='N(0,45)')
+    ax[0].bar([0], [P(45)], bottom=[P(45)], color=GREEN, label='N(45,90)')
+    ax[0].bar([1], [P(90)], color=RED, label='N(0,90)')
+    ax[0].set_xticks([0, 1]); ax[0].set_xticklabels(['N(0,45) + N(45,90)', 'N(0,90)'])
+    ax[0].set_ylabel('probability (singlet, quantum)'); ax[0].set_title('Local realism needs left >= right')
+    ax[0].text(0, 0.155, '0.146', ha='center'); ax[0].text(1, 0.26, '0.250', ha='center'); ax[0].legend(fontsize=8)
+    th = np.linspace(0, np.pi, 300)
+    ax[1].plot(np.degrees(th), -np.cos(th), color=BLUE, label='quantum: -cos(theta)')
+    ax[1].plot(np.degrees(th), -1 + 2*th/np.pi, '--', color=ORANGE, label='a local model: -1 + 2 theta/pi')
+    ax[1].set_xlabel('angle between analysers (deg)'); ax[1].set_ylabel('correlation E'); ax[1].set_title('Spin correlation')
+    ax[1].legend(fontsize=8)
+    ph = np.linspace(0, np.pi/4, 300)
+    S = np.abs(3*np.cos(2*ph) - np.cos(6*ph))
+    ax[2].plot(np.degrees(ph), S, color=BLUE, label='|S| quantum, photon polarisation, step phi')
+    ax[2].axhline(2, color=RED, ls='--', label='local bound 2')
+    ax[2].axhline(2*np.sqrt(2), color='gray', ls=':', label='Tsirelson bound 2.83')
+    ax[2].errorbar([22.5], [2.697], yerr=[0.015], fmt='o', color='black', capsize=3, label='Aspect et al. 1982 (photons)')
+    ax[2].set_xlabel('polariser step phi (deg); optimum 22.5'); ax[2].set_ylabel('|S|'); ax[2].set_title('CHSH'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ04-1-bertlmann-socks')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
