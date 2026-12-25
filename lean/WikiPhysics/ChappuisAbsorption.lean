@@ -33,13 +33,13 @@ theorem vertical_transmission : (0.957:ℝ) < Real.exp (-tau_v) := by
 theorem tangent_path :
     (462:ℝ) < 2 * (Real.sqrt ((6371 + 35) ^ 2 - 6371 ^ 2) - Real.sqrt ((6371 + 15) ^ 2 - 6371 ^ 2)) ∧
       2 * (Real.sqrt ((6371 + 35) ^ 2 - 6371 ^ 2) - Real.sqrt ((6371 + 15) ^ 2 - 6371 ^ 2)) < (463:ℝ) := by
-  have a1 : (668.6:ℝ) < Real.sqrt ((6371 + 35) ^ 2 - 6371 ^ 2) := by
+  have a1 : (668.7:ℝ) < Real.sqrt ((6371 + 35) ^ 2 - 6371 ^ 2) := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have a2 : Real.sqrt ((6371 + 35) ^ 2 - 6371 ^ 2) < (668.7:ℝ) := by
+  have a2 : Real.sqrt ((6371 + 35) ^ 2 - 6371 ^ 2) < (668.8:ℝ) := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
-  have b1 : (437.3:ℝ) < Real.sqrt ((6371 + 15) ^ 2 - 6371 ^ 2) := by
+  have b1 : (437.4:ℝ) < Real.sqrt ((6371 + 15) ^ 2 - 6371 ^ 2) := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have b2 : Real.sqrt ((6371 + 15) ^ 2 - 6371 ^ 2) < (437.4:ℝ) := by
+  have b2 : Real.sqrt ((6371 + 15) ^ 2 - 6371 ^ 2) < (437.5:ℝ) := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   constructor <;> linarith
 
