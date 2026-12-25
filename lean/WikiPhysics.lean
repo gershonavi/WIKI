@@ -864,3 +864,4 @@ import WikiPhysics.KirpichevNumber
 import WikiPhysics.GalvanomagneticEffects
 import WikiPhysics.ThomsonJumpingRing
 import WikiPhysics.AirKerma
+import WikiPhysics.Hypersound
