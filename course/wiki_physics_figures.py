@@ -40897,6 +40897,37 @@ def _xj16():
     plt.tight_layout()
     save('XJ16-1-phase-integral')
 
+@fig('XJ17-1-shape-invariance')
+def _xj17():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = 4.0; B = 4.0; al = 1.0
+    x = np.linspace(-1.5, 6, 400)
+    for k in range(4):
+        Ak = A - k*al
+        Vk = Ak**2 - (2*Ak + al)*B*np.exp(-al*x) + B**2*np.exp(-2*al*x)
+        shift = A**2 - Ak**2
+        ax[0].plot(x + 7*k, Vk + shift, color=plt.cm.viridis(k/4), label=f'V_-(A - {k} alpha) + {shift:.0f}')
+        for n in range(int(np.ceil(Ak/al))):
+            En = A**2 - (A - (k + n)*al)**2
+            ax[0].hlines(En, 7*k - 0.5, 7*k + 4, color=plt.cm.viridis(k/4), lw=0.8)
+    ax[0].set_ylim(-2, 20); ax[0].set_xticks([]); ax[0].set_ylabel('energy (hbar = 2m = 1)'); ax[0].set_title('Morse hierarchy, A = 4')
+    ax[0].legend(fontsize=7, loc='upper right')
+    hc = 1.0; we = 4397.04; wexe = 126.243
+    n = np.arange(0, 17)
+    E = we*(n + 0.5) - wexe*(n + 0.5)**2
+    ax[1].plot(n, E, 'o', color=BLUE, label='Morse levels (H2)')
+    ax[1].plot(n, we*(n + 0.5), '--', color='gray', label='harmonic, same omega_e')
+    ax[1].axhline(4.747*8065.54, color=RED, ls=':', label='D_e = 4.747 eV')
+    ax[1].set_xlabel('vibrational quantum number n'); ax[1].set_ylabel('energy (cm^-1)'); ax[1].set_title('H2 vibrational ladder')
+    ax[1].legend(fontsize=8)
+    dE = np.diff(E)
+    ax[2].plot(n[:-1], dE, 'o-', color=GREEN, label='Morse: omega_e - 2 omega_e x_e (n + 1)')
+    ax[2].plot([0], [4161.17], 's', color=RED, label='measured fundamental 4161 cm^-1')
+    ax[2].set_xlabel('n (transition n -> n+1)'); ax[2].set_ylabel('spacing (cm^-1)'); ax[2].set_title('Linearly shrinking spacings')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ17-1-shape-invariance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

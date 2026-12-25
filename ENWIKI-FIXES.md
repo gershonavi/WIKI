@@ -3067,3 +3067,9 @@
 - (ru.wikipedia) Worked examples would help: exact results for the harmonic oscillator (area 2πE/ω) and the infinite well; hydrogen (Bohr levels, 1S–2S to 9 × 10⁻⁶); and the quartic oscillator, where the rule errs by 18% for n = 0 but only 0.3% for n = 3.
 - (ru.wikipedia) Mention dJ/dE = T (correspondence principle), the adiabatic invariance of the action (Ehrenfest 1916), EBK quantization and Gutzwiller's trace formula.
 - Status: proposed, not yet edited.
+
+## 787. Форминвариантный потенциал
+- (ru.wikipedia) The algebraic derivation of the spectrum from shape invariance (E_n = Σ_{k=1}^n R(a_k), ψ_n ∝ A†(a₀)⋯A†(a_{n−1})ψ₀(a_n)) should be given step by step, including why H₊ and H₋ are isospectral except for the ground state.
+- (ru.wikipedia) Worked examples: Morse (W = A − Be^{−αx}, R = α(2A − α), E_n = A² − (A − nα)², applied to H₂: ω_e ≈ 4397 cm⁻¹, ω_ex_e ≈ 126 cm⁻¹, fundamental ≈ 4145 vs 4161 cm⁻¹ measured), the oscillator, and Coulomb (l → l + 1).
+- (ru.wikipedia) Mention Gendenshtein (1983) as the originator and the translational vs scaling classes, and the exceptional-polynomial potentials (2008–2009).
+- Status: proposed, not yet edited.
