@@ -38412,6 +38412,46 @@ def _xd01():
     plt.tight_layout()
     save('XD01-1-bound-state-continuum')
 
+@fig('XC15-1-calorimetry')
+def _xc15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ci, Lf, cw, Lv, cs = 2.09, 333.55, 4.184, 2257.0, 2.01
+    Q = [0]; T = [-20]
+    Q.append(Q[-1] + ci*20); T.append(0)
+    Q.append(Q[-1] + Lf); T.append(0)
+    Q.append(Q[-1] + cw*100); T.append(100)
+    Q.append(Q[-1] + Lv); T.append(100)
+    Q.append(Q[-1] + cs*20); T.append(120)
+    ax[0].plot(Q, T, color=BLUE, lw=2)
+    ax[0].text(120, -12, 'melting: L_f = 333.55 J/g', fontsize=8, color=RED)
+    ax[0].text(900, 105, 'boiling: L_v = 2257 J/g', fontsize=8, color=RED)
+    ax[0].text(850, 40, 'liquid: c = 4.184 J/(g K)', fontsize=8)
+    ax[0].set_xlabel('heat supplied to 1 g of H2O (J)'); ax[0].set_ylabel('temperature (deg C)')
+    ax[0].set_title('Sensible and latent heat (Black, 1761)')
+    # Carnot cycle, 1 mol monatomic ideal gas
+    R_ = 8.314; Th, Tc = 500.0, 300.0; g = 5/3
+    V1, V2 = 1e-3, 2e-3
+    V3 = V2*(Th/Tc)**(1/(g - 1)); V4 = V1*(Th/Tc)**(1/(g - 1))
+    v = np.linspace(V1, V2, 100); ax[1].plot(v*1e3, R_*Th/v/1e3, color=RED, label='isotherm T_h = 500 K: heat Q_h in')
+    v = np.linspace(V2, V3, 100); ax[1].plot(v*1e3, R_*Th*V2**(g - 1)/v**g/1e3, color=GREY, label='adiabats: Q = 0')
+    v = np.linspace(V4, V3, 100); ax[1].plot(v*1e3, R_*Tc/v/1e3, color=BLUE, label='isotherm T_c = 300 K: heat Q_c out')
+    v = np.linspace(V1, V4, 100); ax[1].plot(v*1e3, R_*Th*V1**(g - 1)/v**g/1e3, color=GREY)
+    Qh = R_*Th*np.log(V2/V1); Qc = R_*Tc*np.log(V2/V1)
+    ax[1].text(2.4, 2600, 'Q_h = %.0f J,  Q_c = %.0f J\nnet heat = work = %.0f J\nQ_h/T_h = Q_c/T_c = %.3f J/K' % (Qh, Qc, Qh - Qc, Qh/Th), fontsize=8)
+    ax[1].set_xlabel('volume (L)'); ax[1].set_ylabel('pressure (kPa)')
+    ax[1].set_title('Carnot cycle, 1 mol monatomic ideal gas'); ax[1].legend(fontsize=7, loc='upper right')
+    # DSC thermogram (illustrative): baseline step plus melting peak
+    T = np.linspace(40, 90, 500)
+    base = 0.8 + 0.004*(T - 40) + 0.15/(1 + np.exp(-(T - 65)/0.8))
+    peak = 6.0*np.exp(-0.5*((T - 65)/1.5)**2)
+    ax[2].plot(T, base + peak, color=BLUE, label='heat flow (sample - reference)')
+    ax[2].plot(T, base, color=GREY, ls='--', label='baseline (heat capacity)')
+    ax[2].fill_between(T, base, base + peak, color=ORANGE, alpha=0.3, label='area = enthalpy of melting')
+    ax[2].set_xlabel('temperature (deg C), scan 10 K/min'); ax[2].set_ylabel('heat flow (mW)')
+    ax[2].set_title('Differential scanning calorimetry (illustrative)'); ax[2].legend(fontsize=7, loc='upper left')
+    plt.tight_layout()
+    save('XC15-1-calorimetry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

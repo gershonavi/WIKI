@@ -819,7 +819,7 @@
 - [x] Cabibbo–Kobayashi–Maskawa matrix
 - [x] Callan–Symanzik equation
 - [x] Calorimeter constant
-- [ ] Calorimetry
+- [x] Calorimetry
 - [ ] Candoluminescence
 - [ ] Canonical quantization
 - [ ] Canonical quantum gravity

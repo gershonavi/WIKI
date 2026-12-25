@@ -2666,3 +2666,9 @@
 - The Friedrich–Wintgen condition κ(γ₁ − γ₂) = √(γ₁γ₂)(E₁ − E₂) and the 2×2 effective Hamiltonian are not written out.
 - Duplicate references (Hsu et al. 2016 and Zhen et al. 2014 appear twice) should be merged.
 - Status: proposed, not yet edited.
+
+## 713. Calorimetry
+- The article attributes the modern refutation of Lavoisier's "respiration is slow combustion" to biochemistry, but its own description of the Krebs cycle and the electron transport chain is garbled; thermodynamically (Hess's law) Lavoisier's comparison of total heats remains valid, which the article does not say.
+- Joule's mechanical equivalent is stated as "4.184 J per calorie"; that is the modern definition of the thermochemical calorie, while Joule's 1850 result (772.692 ft·lbf per BTU) corresponds to about 4.157 J/cal.
+- In the constant-volume section the formula for ΔH is not stated (ΔH = ΔU + VΔP, and for reactions of ideal gases ΔH = ΔU + Δn_gas RT), although the variables are defined.
+- Status: proposed, not yet edited.
