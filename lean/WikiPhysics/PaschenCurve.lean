@@ -23,6 +23,7 @@ noncomputable def V (B x0 x : ℝ) : ℝ := B * x / Real.log (x / x0)
 
 /-- At `x = e · x0` the voltage is `e · B · x0`. -/
 theorem V_at_min (B x0 : ℝ) (hx0 : 0 < x0) : V B x0 (Real.exp 1 * x0) = Real.exp 1 * B * x0 := by
+  have hx0' : x0 ≠ 0 := hx0.ne'
   unfold V
   rw [show Real.exp 1 * x0 / x0 = Real.exp 1 by field_simp, Real.log_exp]
   ring
@@ -44,8 +45,11 @@ theorem V_ge_min (B x0 x : ℝ) (hB : 0 < B) (hx0 : 0 < x0) (hx : x0 < x) :
     calc Real.exp 1 * Real.log (x / x0) ≤ Real.exp 1 * (x / x0 / Real.exp 1) :=
           mul_le_mul_of_nonneg_left h3 he.le
       _ = x / x0 := by field_simp
-  have h4 : x / x0 * x0 = x := by field_simp
-  nlinarith [mul_le_mul_of_nonneg_left h2 (by positivity : (0:ℝ) ≤ B * x0)]
+  have hx0' : x0 ≠ 0 := hx0.ne'
+  calc Real.exp 1 * B * x0 * Real.log (x / x0)
+      = B * x0 * (Real.exp 1 * Real.log (x / x0)) := by ring
+    _ ≤ B * x0 * (x / x0) := mul_le_mul_of_nonneg_left h2 (by positivity)
+    _ = B * x := by field_simp
 
 /-- Air: `V_min = e · B · K / A = e · 365 · 4.615 / 15 ∈ (305, 306)` V. -/
 theorem air_vmin : (305:ℝ) < Real.exp 1 * 365 * (4.615 / 15) ∧
