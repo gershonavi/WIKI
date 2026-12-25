@@ -39,13 +39,13 @@ theorem falcon_drag_area (v : ℝ) (hv : barStoop.mem v) :
 theorem drag_lower_bound (A B V : ℝ) (hA : 0 < A) (hB : 0 < B) (hV : 0 < V) :
     4 * A * B ≤ (A * V ^ 2 + B / V ^ 2) ^ 2 := by
   have hV2 : V ^ 2 ≠ 0 := by positivity
-  have hy : A * V ^ 2 * (B / V ^ 2) = A * B := by field_simp
+  have hy : A * V ^ 2 * (B / V ^ 2) = A * B := by field_simp <;> ring
   nlinarith [sq_nonneg (A * V ^ 2 - B / V ^ 2)]
 
 theorem speed_ratio (A B Vmd Vmp : ℝ) (hA : 0 < A) (hB : 0 < B)
     (h1 : Vmd ^ 4 = B / A) (h2 : Vmp ^ 4 = B / (3 * A)) : (Vmp / Vmd) ^ 4 = 1 / 3 := by
   have hm : Vmd ^ 4 ≠ 0 := by rw [h1]; positivity
-  rw [div_pow, h1, h2]; field_simp; ring
+  rw [div_pow, h1, h2]; field_simp <;> ring
 
 theorem best_glide_example :
     (24 : ℝ) ^ 2 < 15 * Real.pi / (4 * 0.02) ∧ 15 * Real.pi / (4 * 0.02) < (24.5 : ℝ) ^ 2 := by
