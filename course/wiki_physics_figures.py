@@ -42286,6 +42286,35 @@ def _xg20():
     plt.tight_layout()
     save('XG20-1-dynamic-factor')
 
+@fig('XJ34-1-knudsen-effect')
+def _xj34():
+    from matplotlib.patches import Rectangle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].add_patch(Rectangle((0.05, 0.2), 0.38, 0.6, fill=True, color=RED, alpha=0.25))
+    ax[0].add_patch(Rectangle((0.57, 0.2), 0.38, 0.6, fill=True, color=BLUE, alpha=0.25))
+    ax[0].add_patch(Rectangle((0.43, 0.47), 0.14, 0.06, fill=True, color='gray'))
+    rng = np.random.default_rng(3)
+    ax[0].scatter(rng.uniform(0.07, 0.41, 25), rng.uniform(0.22, 0.78, 25), s=8, color=RED)
+    ax[0].scatter(rng.uniform(0.59, 0.93, 35), rng.uniform(0.22, 0.78, 35), s=8, color=BLUE)
+    ax[0].annotate('', xy=(0.6, 0.56), xytext=(0.4, 0.56), arrowprops=dict(arrowstyle='->'))
+    ax[0].annotate('', xy=(0.4, 0.44), xytext=(0.6, 0.44), arrowprops=dict(arrowstyle='->'))
+    ax[0].text(0.24, 0.85, 'hot T1, p1', ha='center'); ax[0].text(0.76, 0.85, 'cold T2, p2', ha='center')
+    ax[0].text(0.5, 0.08, 'Phi1 = Phi2  =>  p1/sqrt(T1) = p2/sqrt(T2)', ha='center', fontsize=9)
+    ax[0].set_xlim(0, 1); ax[0].set_ylim(0, 1); ax[0].axis('off'); ax[0].set_title('Orifice smaller than the mean free path')
+    r = np.linspace(0.01, 1, 300)
+    ax[1].plot(r, np.sqrt(r), color=BLUE, label='p_cold / p_warm = sqrt(T_cold / T_warm)')
+    ax[1].plot([77/295, 4.2/295], [np.sqrt(77/295), np.sqrt(4.2/295)], 'o', color=RED)
+    ax[1].text(77/295 + 0.02, np.sqrt(77/295) - 0.06, 'LN2: 0.511', fontsize=8)
+    ax[1].text(4.2/295 + 0.02, np.sqrt(4.2/295), 'LHe: 0.119', fontsize=8)
+    ax[1].set_xlabel('T_cold / T_warm'); ax[1].set_ylabel('pressure ratio'); ax[1].set_title('Free-molecular limit'); ax[1].legend(fontsize=8)
+    Kn = np.logspace(-3, 3, 300)
+    for rr, c in [(77/295, BLUE), (4.2/295, RED)]:
+        ax[2].semilogx(Kn, 1 + (np.sqrt(rr) - 1)*Kn/(Kn + 0.3), color=c, label=f'T ratio {rr:.3f}')
+    ax[2].set_xlabel('Knudsen number lambda / d'); ax[2].set_ylabel('p_cold / p_warm')
+    ax[2].set_title('Transition (illustrative interpolation)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ34-1-knudsen-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

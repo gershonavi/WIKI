@@ -3276,3 +3276,8 @@ Status: proposed, not yet edited.
 ## 832. Коэффициент динамичности
 (ru.wikipedia) The ru.wikipedia article "Коэффициент динамичности" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard strength-of-materials and structural-dynamics references (Timoshenko; Belyaev; Chopra; Clough–Penzien).
 Status: proposed, not yet edited.
+
+## 833. Эффект Кнудсена
+- (ru.wikipedia) The derivation of p₁/p₂ = √(T₁/T₂) from equal effusion fluxes Φ = p/√(2πmkT) should be written out, together with the condition λ ≫ d (with a mean-free-path example: N₂ at 1 Pa, λ ≈ 6.8 mm).
+- (ru.wikipedia) Practical consequences are missing: gauge corrections for cryogenic vessels (factor 0.511 at 77 K, 0.119 at 4.2 K vs a 295 K gauge), the Knudsen pump, and the historical link to the Crookes radiometer.
+- Status: proposed, not yet edited.
