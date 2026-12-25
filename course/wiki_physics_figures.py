@@ -37677,6 +37677,55 @@ def _xc11():
     plt.tight_layout()
     save('XC11-1-c-parity')
 
+@fig('XC03-1-brownian-ratchet')
+def _xc03():
+    from math import erf
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # Feynman ratchet: net forward rate in units of nu, eps = 10 kT2
+    w = np.linspace(0, 6, 300)  # load per step in units of kT2
+    for r, col, lab in [(4/3, RED, 'T1/T2 = 4/3 (vanes hotter)'), (1.0, BLUE, 'T1 = T2'), (0.8, GREEN, 'T1/T2 = 0.8 (pawl hotter)')]:
+        rate = np.exp(-(10 + w)/r) - np.exp(-10)
+        ax[0].plot(w, rate*1e4, color=col, label=lab)
+    ax[0].axhline(0, color='gray', lw=0.8)
+    ax[0].axvline(10/3, color=RED, ls=':', lw=1, label='stall: w = eps (T1/T2 - 1)')
+    ax[0].set_xlabel('load per step  L theta / kT2'); ax[0].set_ylabel('net forward rate / nu  (x 1e-4)')
+    ax[0].set_title('Feynman ratchet and pawl, eps = 10 kT2'); ax[0].legend(fontsize=7)
+    # flashing ratchet: sawtooth and diffusion
+    a = 0.2; Lp = 1.0
+    x = np.linspace(-2, 2, 800)
+    s = (x + (1 - a)*Lp) % Lp - (1 - a)*Lp   # position relative to nearest minimum on the left of the next max
+    V = np.where(s < 0, -s/(1 - a), s/a)      # 0 at minima, 1 at maxima
+    ax[1].plot(x, V, color=INK, label='sawtooth (on), a = 0.2')
+    for sig, col in [(0.15, GREEN), (0.313, ORANGE)]:
+        ax[1].plot(x, 0.25*np.exp(-x**2/(2*sig**2))/np.sqrt(2*np.pi)/sig*0.4, color=col,
+                   label='after off time: sigma = %.2f L' % sig)
+    ax[1].axvline(a, color=RED, ls=':', lw=1); ax[1].axvline(-(1 - a), color=BLUE, ls=':', lw=1)
+    ax[1].text(a + 0.03, 0.9, 'forward\nbarrier', fontsize=8, color=RED)
+    ax[1].text(-(1 - a) - 0.55, 0.9, 'backward\nbarrier', fontsize=8, color=BLUE)
+    ax[1].set_xlabel('x / L'); ax[1].set_ylabel('V / V0  and  probability (scaled)')
+    ax[1].set_title('Flashing ratchet: diffuse while off, fall while on'); ax[1].legend(fontsize=7, loc='upper left')
+    ax[1].set_ylim(0, 1.25)
+    # mean displacement per cycle vs sigma
+    def mean_step(sig):
+        n = np.arange(-8, 9)
+        lo = n*Lp - (1 - a)*Lp; hi = n*Lp + a*Lp
+        P = 0.5*(np.array([erf(h/(sig*np.sqrt(2))) for h in hi]) - np.array([erf(l/(sig*np.sqrt(2))) for l in lo]))
+        return (n*P).sum()
+    sg = np.linspace(0.02, 2.0, 200)
+    ax[2].plot(sg, [mean_step(v) for v in sg], color=BLUE, label='theory: sum over wells')
+    rng = np.random.default_rng(3)
+    for sv in [0.1, 0.2, 0.313, 0.5, 0.8, 1.2, 1.8]:
+        xs = rng.normal(0, sv, (20, 5000))
+        nn = np.floor((xs + (1 - a)*Lp)/Lp)
+        mb = nn.mean(axis=1)
+        ax[2].errorbar([sv], [mb.mean()], yerr=[mb.std()/np.sqrt(20)], fmt='o', color=RED, capsize=3,
+                       label='simulation (1e5 cycles)' if sv == 0.1 else None)
+    ax[2].axhline(0, color='gray', lw=0.8)
+    ax[2].set_xlabel('diffusion length sigma = sqrt(2 D t_off) / L'); ax[2].set_ylabel('mean step per cycle / L')
+    ax[2].set_title('Net drift without any net force'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XC03-1-brownian-ratchet')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

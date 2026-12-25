@@ -2549,3 +2549,8 @@
 - The article states that the C operator is Hermitian because it is unitary and squares to one, but presents unitarity without justification; it holds because C is a symmetry of the strong and electromagnetic interactions (it is not a symmetry of the weak interaction, which the article does not mention at all).
 - The two-fermion section lists "a factor from the intrinsic parities" separately from the exchange (Fermi statistics) factor; these are the same minus sign, and counting both would give the wrong result (-1)^(L+S+1).
 - Status: proposed, not yet edited.
+
+## 692. Brownian ratchet
+- The statement that Magnasco gave a general proof of no net motion "for any tooth shape" is already flagged on the page as failing verification; the cited paper (Forced thermal ratchets, PRL 71, 1993) is about driven ratchets, and the equilibrium no-current result follows from the Boltzmann distribution having zero flux.
+- The article does not give Feynman's rate formula ω ∝ e^{−(ε+Lθ)/kT₁} − e^{−ε/kT₂} or the stall condition, which make the "no motion at equal temperature" and the Carnot-efficiency claim checkable.
+- Status: proposed, not yet edited.

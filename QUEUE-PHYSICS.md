@@ -807,7 +807,7 @@
 - [x] Bridgman's thermodynamic equations
 - [x] Brown dwarf desert
 - [x] Brownian dynamics
-- [ ] Brownian ratchet
+- [x] Brownian ratchet
 - [ ] Brunt–Väisälä frequency
 - [ ] Bubble (physics)
 - [ ] Buckley–Leverett equation
