@@ -3320,3 +3320,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The commensurability resonances in antidot lattices (Weiss et al., 1991) should be stated with their condition 2R_c = 2ħk_F/(eB) ≈ a and the √n scaling of the peak field, which identifies them as classical pinned orbits (Fleischmann, Geisel, Ketzmerick 1992) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The single-antidot resonant tunnelling in the quantum Hall regime, with Aharonov–Bohm period ΔB = h/(eA), and its use to measure the e/3 quasiparticle charge (Goldman and Su, 1995) deserve a sentence.
 - Status: proposed, not yet edited.
+
+## 843. Температурный коэффициент электрического сопротивления
+(ru.wikipedia) The ru.wikipedia article "Температурный коэффициент электрического сопротивления" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from IEC 60751, IEC 60028, Ashcroft–Mermin, Ziman and Matula (1979).
+Status: proposed, not yet edited.

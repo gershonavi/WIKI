@@ -42577,6 +42577,38 @@ def _xk10():
     plt.tight_layout()
     save('XK10-1-quantum-antidot')
 
+@fig('XG24-1-temperature-coefficient-resistance')
+def _xg24():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(-50, 200, 300)
+    ax[0].plot(t, 100 * (1 + 3.9083e-3 * t - 5.775e-7 * t**2), color=BLUE, lw=2, label='Pt100 (IEC 60751)')
+    ax[0].plot(t, 100 * (1 + 0.00393 * (t - 20)) / (1 + 0.00393 * (0 - 20)), color=RED, lw=2, label='copper, 100 ohm at 0 C (linear)')
+    ax[0].plot(t, 100 * (1 + 1e-5 * (t - 20)), color=GREEN, lw=2, label='manganin-like alloy (alpha ~ 1e-5 /K)')
+    ax[0].plot([100], [138.5055], 'ko'); ax[0].text(105, 132, 'Pt100 at 100 C: 138.51 ohm', fontsize=8)
+    ax[0].set_xlabel('temperature (C)'); ax[0].set_ylabel('resistance (ohm)'); ax[0].set_title('Metals and alloys')
+    ax[0].legend(fontsize=8)
+    T = np.linspace(250, 400, 300); B = 3950.0; T0 = 298.15
+    R = 10e3 * np.exp(B * (1 / T - 1 / T0))
+    ax[1].semilogy(T - 273.15, R, color=RED, lw=2, label='NTC thermistor, B = 3950 K, 10 kohm at 25 C')
+    ax[1].semilogy(T - 273.15, 10e3 * (1 + 0.00385 * (T - T0)), color=BLUE, lw=2, label='platinum, 10 kohm at 25 C')
+    ax[1].set_xlabel('temperature (C)'); ax[1].set_ylabel('resistance (ohm)'); ax[1].set_title('Negative vs positive coefficient')
+    ax[1].legend(fontsize=8)
+    TT = np.linspace(5, 400, 400); th = 343.0
+    from numpy import trapezoid as _tz
+    def bg(Tk):
+        x = np.linspace(1e-6, th / Tk, 400); f = x**5 / ((np.exp(x) - 1) * (1 - np.exp(-x)))
+        return (Tk / th)**5 * _tz(f, x)
+    rph = np.array([bg(Tk) for Tk in TT]); rph = rph / np.interp(293.15, TT, rph) * 1.68
+    for r0, c, lab in [(0.0, BLUE, 'pure copper'), (0.3, GREEN, '+ residual 0.3'), (1.5, RED, '+ residual 1.5 (alloy)')]:
+        rho = r0 + rph
+        alpha = np.gradient(rho, TT) / rho
+        ax[2].plot(TT, alpha * 1e3, color=c, lw=2, label=lab)
+    ax[2].plot(TT, 1e3 / TT, color='k', ls=':', label='1/T (ideal metal)')
+    ax[2].set_ylim(0, 12); ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('alpha (1e-3 / K)')
+    ax[2].set_title('Bloch-Gruneisen model + Matthiessen rule'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG24-1-temperature-coefficient-resistance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
