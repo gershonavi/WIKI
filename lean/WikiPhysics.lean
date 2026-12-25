@@ -882,3 +882,4 @@ import WikiPhysics.SpinTemperature
 import WikiPhysics.LiquidPhysics
 import WikiPhysics.TemperatureCoefficientResistance
 import WikiPhysics.QuantumAntidot
+import WikiPhysics.RegularThermalRegime
