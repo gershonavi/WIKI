@@ -41281,6 +41281,41 @@ def _xf28():
     plt.tight_layout()
     save('XF28-1-chemical-thermodynamics')
 
+@fig('XJ27-1-supersaturated-vapor')
+def _xj27():
+    import math
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kB = 1.380649e-23; m = 18.015e-3/6.02214076e23; v = m/1000
+    def ps(T): return math.exp(54.842763 - 6763.22/T - 4.210*math.log(T) + 0.000367*T + math.tanh(0.0415*(T - 218.8))*(53.878 - 1331.22/T - 9.44523*math.log(T) + 0.014025*T))
+    def sig(T):
+        t = 1 - T/647.096; return 0.2358*t**1.256*(1 - 0.625*t)
+    T = 268.0; s = sig(T); kT = kB*T
+    n = np.linspace(1, 400, 500)
+    r = (3*n*v/(4*np.pi))**(1/3)
+    for S, c in [(2, 'gray'), (3, GREEN), (4.4, BLUE), (6, RED)]:
+        dG = (-n*kT*np.log(S) + 4*np.pi*r**2*s)/kT
+        ax[0].plot(n, dG, color=c, label=f'S = {S}')
+    ax[0].axhline(0, color='black', lw=0.5); ax[0].plot([81], [60.0], 'o', color=BLUE)
+    ax[0].set_ylim(-60, 140); ax[0].set_xlabel('molecules in the droplet n'); ax[0].set_ylabel('Delta G / kT')
+    ax[0].set_title('Nucleation barrier, water at 268 K'); ax[0].legend(fontsize=8)
+    Ss = np.linspace(2.5, 10, 300)
+    for TT, c in [(268.0, BLUE), (258.0, RED)]:
+        sg = sig(TT); kt = kB*TT
+        J = [(S*ps(TT)/kt)**2*v*math.sqrt(2*sg/(math.pi*m))*math.exp(-16*math.pi*sg**3*v**2/(3*(kt*math.log(S))**2)/kt) for S in Ss]
+        ax[1].semilogy(Ss, J, color=c, label=f'T = {TT:.0f} K')
+    ax[1].axhline(1e6, color='gray', ls=':', label='1 drop per cm^3 per s')
+    ax[1].axvline(4.4, color=BLUE, ls='--', lw=0.7); ax[1].axvline(9.2, color=RED, ls='--', lw=0.7)
+    ax[1].set_ylim(1e-10, 1e30); ax[1].set_xlabel('supersaturation S'); ax[1].set_ylabel('J (m^-3 s^-1)')
+    ax[1].set_title('Classical nucleation rate (dashed: Wilson 1.25, 1.38)'); ax[1].legend(fontsize=8)
+    rr = np.logspace(-9.3, -6, 300); s20 = sig(293.15); kt20 = kB*293.15
+    ax[2].semilogx(rr*1e9, np.exp(2*s20*v/(kt20*rr)), color=BLUE)
+    ax[2].axhline(1, color='gray', ls=':')
+    for rv in [1e-9, 1e-8]:
+        ax[2].plot([rv*1e9], [math.exp(2*s20*v/(kt20*rv))], 'o', color=RED)
+    ax[2].set_xlabel('droplet radius r (nm)'); ax[2].set_ylabel('equilibrium S'); ax[2].set_title('Kelvin equation, water at 20 C')
+    plt.tight_layout()
+    save('XJ27-1-supersaturated-vapor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

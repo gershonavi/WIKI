@@ -3131,3 +3131,8 @@
 - "Gibbs showed how the first two laws could be measured graphically" probably means "applied"; the Clausius 1865 citation shows an 1867 imprint (MDCCCLXVII).
 - The Prigogine paragraph is unsourced and promotional ("completely new and completely unexpected"; applications to traffic, insect colonies and cancer without citations).
 - Status: proposed, not yet edited.
+
+## 799. Пересыщенный пар
+- (ru.wikipedia) The Kelvin equation and the classical nucleation barrier ΔG* = 16πσ³v²/(3(kT ln S)²) should be derived step by step; with water at 268 K and S = 4.4 they give r* = 0.83 nm, n* ≈ 81 molecules and ΔG* ≈ 60 kT.
+- (ru.wikipedia) The steep rate J(S) explaining the near-sharp critical supersaturation, and the Wilson cloud-chamber numbers (expansion 1.25 → S ≈ 4.4, onset on ions; 1.38 → S ≈ 9, dense fog without nuclei), are missing.
+- Status: proposed, not yet edited.
