@@ -2894,3 +2894,8 @@
 - The statement that reaching a large circular orbit such as geostationary "requires more delta-v than an escape trajectory" is true but unquantified; e.g. from a 400 km orbit, a Hohmann transfer to GEO needs ≈3.85 km/s versus ≈3.18 km/s for escape ((√2−1)·7.67 km/s).
 - The Schwarzschild section gives the orbital speed but does not mention its two key consequences: no circular orbits below the photon sphere r = 3M (where v = c), and instability below the ISCO r = 6M (where v = c/2).
 - Status: proposed, not yet edited.
+
+## 755. Centrosymmetry
+- The list of point groups that are neither polar nor chiral appears as "4, 42m, 6, 6m2, 43m" in plain-text renderings; these are the rotoinversion groups 4̄, 4̄2m, 6̄, 6̄m2, 4̄3m, and the overbars should be made robust (e.g. with {{overline}} or <math>) so the list does not seem to contradict the polar and chiral lists.
+- The article does not state the counts (11 centrosymmetric of 32 point groups, 92 centrosymmetric of 230 space groups) or Friedel's law, which explains why diffraction alone cannot detect the absence of an inversion centre.
+- Status: proposed, not yet edited.

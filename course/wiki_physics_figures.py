@@ -39841,6 +39841,39 @@ def _xg09():
     plt.tight_layout()
     save('XG09-1-circular-orbit')
 
+@fig('XF12-1-centrosymmetry')
+def _xf12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    rng = np.random.default_rng(4)
+    P = rng.uniform(-1, 1, (5, 2))
+    for (x, y), col in zip(P, [BLUE, RED, GREEN, ORANGE, INK]):
+        a.plot([x, -x], [y, -y], color=GREY, lw=0.7, ls=':')
+        a.plot([x], [y], 'o', color=col, ms=9); a.plot([-x], [-y], 'o', color=col, ms=9, mfc='white')
+    a.plot([0], [0], 'k+', ms=14, mew=2); a.text(0.05, -0.12, 'inversion centre', fontsize=8)
+    a.set_aspect('equal'); a.set_xlim(-1.2, 1.2); a.set_ylim(-1.2, 1.2)
+    a.set_title('(x, y, z) -> (-x, -y, -z): filled and open pairs'); a.set_xlabel('x'); a.set_ylabel('y')
+    labels = ['centro-\nsymmetric', 'piezoelectric\n(non-centro,\nnot 432)', '432\n(non-centro,\nnot piezo)', 'polar\n(pyroelectric)', 'chiral\n(enantiomorphic)']
+    vals = [11, 20, 1, 10, 11]
+    ax[1].bar(range(5), vals, color=[BLUE, RED, ORANGE, GREEN, INK])
+    for i, v in enumerate(vals):
+        ax[1].text(i, v + 0.3, str(v), ha='center')
+    ax[1].set_xticks(range(5)); ax[1].set_xticklabels(labels, fontsize=8)
+    ax[1].set_ylabel('number of crystallographic point groups (of 32)'); ax[1].set_title('Point groups by symmetry property')
+    # structure factor of a 1D centrosymmetric vs non-centrosymmetric basis
+    h = np.arange(-8, 9)
+    x1 = 0.18
+    Fc = 2*np.cos(2*np.pi*h*x1) + 1.5*2*np.cos(2*np.pi*h*0.37)
+    Fn = np.exp(2j*np.pi*h*x1) + 1.5*np.exp(2j*np.pi*h*0.37) + np.exp(2j*np.pi*h*0.6)
+    ax[2].plot(h, Fc, 'o-', color=BLUE, label='centrosymmetric: F(h) real (phase 0 or pi)')
+    ax[2].plot(h, Fn.imag, 's--', color=RED, label='non-centrosymmetric: Im F(h)')
+    ax[2].plot(h, np.abs(Fn), 'd:', color=GREEN, label='|F(h)| = |F(-h)| (Friedel)')
+    ax[2].axhline(0, color='gray', lw=0.6)
+    ax[2].set_xlabel('reflection index h'); ax[2].set_ylabel('structure factor')
+    ax[2].set_title('1D structure factors'); ax[2].legend(fontsize=7, loc='lower left')
+    plt.tight_layout()
+    save('XF12-1-centrosymmetry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

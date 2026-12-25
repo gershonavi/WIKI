@@ -856,7 +856,7 @@
 - [x] Center-of-momentum frame
 - [x] Central charge
 - [x] Centrifugal acceleration (astrophysics)
-- [ ] Centrosymmetry
+- [x] Centrosymmetry
 - [ ] Chapman function
 - [ ] Chappuis absorption
 - [ ] Characteristic impedance
