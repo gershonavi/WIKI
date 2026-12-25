@@ -30,13 +30,13 @@ theorem su2_unitary (σ p1 p2 p3 F : ℝ) (hF : F ≠ 0) (h : σ ^ 2 + p1 ^ 2 + 
     (σ ^ 2 + p1 ^ 2 + p2 ^ 2 + p3 ^ 2) / F ^ 2 = 1 := by
   rw [h]; field_simp
 
-theorem lax_identity {M : Type*} [AddCommGroup M] [Module ℝ M] (λ' : ℝ) (a b c : M) :
-    (1 - λ') • a - (1 + λ') • b + c = (a - b + c) - λ' • (a + b) := by
+theorem lax_identity {M : Type*} [AddCommGroup M] [Module ℝ M] (k : ℝ) (a b c : M) :
+    (1 - k) • a - (1 + k) • b + c = (a - b + c) - k • (a + b) := by
   simp only [sub_smul, add_smul, one_smul, smul_add]
   abel
 
-theorem lax_flat {M : Type*} [AddCommGroup M] [Module ℝ M] (λ' : ℝ) (a b c : M)
-    (heom : a + b = 0) (hflat : a - b + c = 0) : (1 - λ') • a - (1 + λ') • b + c = 0 := by
+theorem lax_flat {M : Type*} [AddCommGroup M] [Module ℝ M] (k : ℝ) (a b c : M)
+    (heom : a + b = 0) (hflat : a - b + c = 0) : (1 - k) • a - (1 + k) • b + c = 0 := by
   rw [lax_identity, heom, hflat, smul_zero, sub_zero]
 
 theorem unitarity_energy (F m : ℝ) (hF : F ≠ 0) :
