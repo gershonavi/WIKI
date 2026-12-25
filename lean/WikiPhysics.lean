@@ -919,3 +919,4 @@ import WikiPhysics.SchroederDiffuser
 import WikiPhysics.BogoliubovInverseSquare
 import WikiPhysics.PlasmaLens
 import WikiPhysics.TammPlasmon
+import WikiPhysics.PlasmaEcho
