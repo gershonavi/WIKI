@@ -820,7 +820,7 @@
 - [x] Callan–Symanzik equation
 - [x] Calorimeter constant
 - [x] Calorimetry
-- [ ] Candoluminescence
+- [x] Candoluminescence
 - [ ] Canonical quantization
 - [ ] Canonical quantum gravity
 - [x] Capacitance–voltage profiling

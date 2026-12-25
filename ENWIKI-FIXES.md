@@ -2688,3 +2688,9 @@
 - The Cole–Hopf section credits only Cole (1951) and Hopf (1950); the transformation already appears in Forsyth's Theory of Differential Equations (vol. 6, 1906), which the article mentions elsewhere but should connect to the transformation explicitly.
 - The shock-formation discussion does not give the breaking time t_b = −1/min u₀′ (for u₀ = A sin kx, t_b = 1/(Ak)), which is the quantitative content of "whether this happens depends on the initial condition".
 - Status: proposed, not yet edited.
+
+## 717. Candoluminescence
+- The lead says candoluminescence intensity "can exceed the blackbody emission expected from incandescence at the same temperature" without stating that this is forbidden for any body in thermal equilibrium (Kirchhoff's law, emissivity ≤ 1); that is the reason the excess implies a non-equilibrium source, and it is the crux of the historical debate.
+- The selective-emission explanation is described only qualitatively; the article does not mention that the competing explanation can be decided only by an independent measurement of the solid's temperature, since a small temperature error produces a large apparent excess in the visible.
+- The composition of the Welsbach mantle (about 99 % ThO₂ and 1 % CeO₂) and the role of the ceria additive are not given, although the debate summarized in the article turns on it.
+- Status: proposed, not yet edited.

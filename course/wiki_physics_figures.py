@@ -38555,6 +38555,48 @@ def _xc09():
     plt.tight_layout()
     save('XC09-1-burgers-equation')
 
+@fig('XC16-1-candoluminescence')
+def _xc16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h_, c_, k_ = 6.62607015e-34, 299792458.0, 1.380649e-23
+    B = lambda l, T: 2*h_*c_**2/l**5/(np.exp(h_*c_/(l*k_*T)) - 1)
+    l = np.linspace(0.2e-6, 4e-6, 800)
+    for T, col in [(1800, BLUE), (2000, GREEN), (2200, RED)]:
+        ax[0].plot(l*1e6, B(l, T)/1e12, color=col, label='black body %d K' % T)
+    ax[0].axvspan(0.4, 0.7, color=ORANGE, alpha=0.2, label='visible (0.8 % of total at 2000 K)')
+    ax[0].set_xlabel('wavelength (um)'); ax[0].set_ylabel('spectral radiance (kW / m^2 / sr / nm)')
+    ax[0].set_title('Planck spectra at flame temperatures'); ax[0].legend(fontsize=7.5, loc='upper right')
+    sig = 5.670374419e-8; Tg = 2200.0; hc = 200.0
+    eps = np.linspace(0.02, 1.0, 200)
+    Ts = []
+    for e_ in eps:
+        lo, hi = 300.0, Tg
+        for _ in range(60):
+            mid = 0.5*(lo + hi)
+            if hc*(Tg - mid) - e_*sig*mid**4 > 0: lo = mid
+            else: hi = mid
+        Ts.append(lo)
+    Ts = np.array(Ts)
+    ax[1].plot(eps, Ts, color=BLUE, label='steady T: h (T_g - T) = eps sigma T^4')
+    ax[1].axhline(Tg, color=RED, ls='--', label='flame gas T_g = 2200 K')
+    ax[1].plot([0.9, 0.1], [1350.7, 1860.4], 'o', color=ORANGE, label='gray (0.9): 1351 K;  selective (0.1): 1860 K')
+    ax[1].set_xlabel('total (mostly infrared) emissivity eps'); ax[1].set_ylabel('temperature of the solid (K)')
+    ax[1].set_title('Selective emitter runs hotter (h = 200 W/m^2/K)'); ax[1].legend(fontsize=7.5, loc='center right')
+    # schematic spectrum: thermal + non-equilibrium recombination bands
+    lam = np.linspace(0.25, 1.0, 600)*1e-6
+    therm = B(lam, 2000)
+    bb = therm.max()
+    band = 0
+    for lc, w, a in [(0.309e-6, 0.006e-6, 2.5), (0.431e-6, 0.004e-6, 1.2), (0.516e-6, 0.006e-6, 0.8)]:
+        band = band + a*bb*np.exp(-0.5*((lam - lc)/w)**2)
+    ax[2].plot(lam*1e9, therm/bb, color=GREY, ls='--', label='black body 2000 K (upper limit in equilibrium)')
+    ax[2].plot(lam*1e9, (0.5*therm + band)/bb, color=BLUE, label='solid + radical emission (schematic)')
+    ax[2].text(312, 2.5, 'OH* 309 nm', fontsize=8); ax[2].text(436, 1.2, 'CH* 431 nm', fontsize=8); ax[2].text(520, 0.85, 'C2 516 nm', fontsize=8)
+    ax[2].set_xlabel('wavelength (nm)'); ax[2].set_ylabel('radiance / max of 2000 K black body')
+    ax[2].set_title('Emission above the black-body limit (schematic)'); ax[2].legend(fontsize=7, loc='upper right')
+    plt.tight_layout()
+    save('XC16-1-candoluminescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
