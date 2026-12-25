@@ -76,7 +76,7 @@ theorem hadamard_over_stokes (ρ g R μ : ℝ) (hμ : μ ≠ 0) (h : ρ * g * R 
 
 theorem rayleigh_collapse :
     (91e-6:ℝ) < 0.915e-3 * Real.sqrt (998 / 1e5) ∧ 0.915e-3 * Real.sqrt (998 / 1e5) < 92e-6 := by
-  have h1 : (0.0994:ℝ) < Real.sqrt (998 / 1e5) := by
+  have h1 : (0.0998:ℝ) < Real.sqrt (998 / 1e5) := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
   have h2 : Real.sqrt (998 / 1e5) < (0.1:ℝ) := by
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
