@@ -785,3 +785,4 @@ import WikiPhysics.BreitWheeler
 import WikiPhysics.ChordAeronautics
 import WikiPhysics.BridgmanSeal
 import WikiPhysics.CHSHInequality
+import WikiPhysics.CenterOfMomentumFrame
