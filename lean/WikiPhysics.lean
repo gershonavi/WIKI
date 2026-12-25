@@ -699,3 +699,4 @@ import WikiPhysics.BlackHoleRingdown
 import WikiPhysics.BlackHoleThermodynamics
 import WikiPhysics.BladeElementTheory
 import WikiPhysics.BlazedGrating
+import WikiPhysics.BlochSiegert
