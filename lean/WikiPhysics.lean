@@ -737,3 +737,4 @@ import WikiPhysics.CategoricalQM
 import WikiPhysics.BosonicString
 import WikiPhysics.Cathodoluminescence
 import WikiPhysics.CKMMatrix
+import WikiPhysics.BubblePhysics
