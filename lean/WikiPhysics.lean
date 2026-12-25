@@ -740,3 +740,4 @@ import WikiPhysics.CKMMatrix
 import WikiPhysics.BubblePhysics
 import WikiPhysics.BottomEtaMeson
 import WikiPhysics.CallanSymanzik
+import WikiPhysics.Catoptrics
