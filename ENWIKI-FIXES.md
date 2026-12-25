@@ -2650,3 +2650,8 @@
 - The bounce-series results (total time t₀(1 + e)/(1 − e), total distance h₀(1 + e²)/(1 − e²)) are standard and could be added with a worked example.
 - The stacked-ball section gives the factor 9 but not the finite-mass formula v = (3M − m)v₀/(M + m) (about 7× in height for a tennis ball on a basketball).
 - Status: proposed, not yet edited.
+
+## 710. Cauchy momentum equation
+- "Assuming constant density and viscosity gives the Navier–Stokes equations" is incomplete: the Navier–Stokes equations follow only after inserting the Newtonian constitutive relation for the deviatoric stress (τ proportional to the rate of strain); constant density and viscosity alone do not close the Cauchy equation.
+- The nondimensionalisation section introduces the Froude and Euler numbers and the skin-friction coefficient but not the Reynolds number, which multiplies the viscous term once a Newtonian fluid is assumed.
+- Status: proposed, not yet edited.

@@ -840,7 +840,7 @@
 - [x] Cathodoluminescence
 - [x] Catoptrics
 - [x] Cauchy horizon
-- [ ] Cauchy momentum equation
+- [x] Cauchy momentum equation
 - [ ] Cauchy number
 - [ ] Cauchy surface
 - [ ] Cauchy's equation

@@ -38314,6 +38314,34 @@ def _xd00():
     plt.tight_layout()
     save('XD00-1-bouncing-ball')
 
+@fig('XE15-1-cauchy-momentum')
+def _xe15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    L = 0.1; u0 = 1.0; x = np.linspace(0, L, 300)
+    A = 1 - 0.5 * x / L; u = u0 / A; dudx = u0 * 0.5 / L / A**2
+    ax[0].plot(x * 100, u, color=BLUE, lw=2, label='u(x) = u0 A0 / A(x)')
+    a2 = ax[0].twinx(); a2.plot(x * 100, u * dudx, color=RED, lw=2, label='convective acceleration u du/dx')
+    ax[0].set_xlabel('x (cm)'); ax[0].set_ylabel('speed (m/s)', color=BLUE); a2.set_ylabel('acceleration (m/s^2)', color=RED)
+    ax[0].set_title('Steady flow in a converging nozzle (area halves)'); ax[0].legend(fontsize=8, loc='upper left'); a2.legend(fontsize=8, loc='center left')
+    h = 1e-3; mu = 1e-3; G = 100.0
+    y = np.linspace(0, h, 200); uu = G / (2 * mu) * (h * y - y**2); tau = G * (h / 2 - y)
+    ax[1].plot(uu * 1000, y * 1000, color=BLUE, lw=2, label='u(y) = (G/2mu) y (h - y), max 12.5 mm/s')
+    a3 = ax[1].twiny(); a3.plot(tau, y * 1000, color=RED, ls='--', label='shear stress mu du/dy (Pa)')
+    ax[1].set_xlabel('velocity (mm/s)'); ax[1].set_ylabel('y (mm)'); a3.set_xlabel('shear stress (Pa)', color=RED)
+    ax[1].set_title('Plane Poiseuille flow, water, G = 100 Pa/m', pad=28); ax[1].legend(fontsize=8, loc='lower right'); a3.legend(fontsize=8, loc='upper right')
+    W = 2 * np.pi; g = 9.81; r = np.linspace(-0.1, 0.1, 300)
+    R, Z = np.meshgrid(np.linspace(-0.1, 0.1, 200), np.linspace(-0.1, 0.05, 200))
+    zs = W**2 * R**2 / (2 * g) - W**2 * 0.1**2 / (4 * g)
+    P = 1000 * (g * (zs - Z))
+    P = np.where(Z < zs, P, np.nan)
+    cs = ax[2].contourf(R * 100, Z * 100, P, levels=12, cmap='Blues')
+    plt.colorbar(cs, ax=ax[2], fraction=0.046, label='pressure above atmospheric (Pa)')
+    ax[2].plot(r * 100, (W**2 * r**2 / (2 * g) - W**2 * 0.1**2 / (4 * g)) * 100, color='k', lw=2, label='free surface z = Omega^2 r^2 / 2g + const')
+    ax[2].set_xlabel('r (cm)'); ax[2].set_ylabel('z (cm)'); ax[2].set_title('Rigid rotation at 60 rpm: rise of 2.01 cm at the wall')
+    ax[2].legend(fontsize=8, loc='lower center')
+    plt.tight_layout()
+    save('XE15-1-cauchy-momentum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
