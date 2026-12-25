@@ -811,3 +811,4 @@ import WikiPhysics.EvolutionOperator
 import WikiPhysics.TunnelParadox
 import WikiPhysics.ChargeOrdering
 import WikiPhysics.PoschlTeller
+import WikiPhysics.ChargeRadius
