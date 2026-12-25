@@ -68,14 +68,16 @@ theorem heat_capacity_difference (hT : T ≠ 0) (hV : V ≠ 0) (hβ : β ≠ 0) 
   rw [dU_V T P V Cp α β hT]
   unfold jac V_T V_P
   field_simp
-  ring
+  have hh := mul_inv_cancel₀ hβ
+  linear_combination (-(V * T * α ^ 2) + β * Cp) * hh
 
 /-- Joule–Thomson coefficient `(∂T/∂P)_H = V (Tα − 1)/C_P`. -/
 theorem joule_thomson (hT : T ≠ 0) (hC : Cp ≠ 0) :
     jac 1 0 (H_T T Cp) (H_P T V α) / jac 0 1 (H_T T Cp) (H_P T V α) = V * (T * α - 1) / Cp := by
   unfold jac H_T H_P S_T S_P
   field_simp
-  ring
+  have hh := mul_inv_cancel₀ hC
+  linear_combination (V * T * α - V) * hh
 
 /-- Adiabatic compressibility `(∂V/∂P)_S = −Vβ + T V² α² / C_P`. -/
 theorem adiabatic (hT : T ≠ 0) (hC : Cp ≠ 0) :
@@ -83,7 +85,8 @@ theorem adiabatic (hT : T ≠ 0) (hC : Cp ≠ 0) :
       = -(V * β) + T * V ^ 2 * α ^ 2 / Cp := by
   unfold jac V_T V_P S_T S_P
   field_simp
-  ring
+  have hh := mul_inv_cancel₀ hC
+  linear_combination (-(V * Cp * β) + V ^ 2 * α ^ 2 * T) * hh
 
 end table
 
