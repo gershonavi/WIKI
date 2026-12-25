@@ -51,7 +51,8 @@ theorem negative_T_inversion (dE k T : ℝ) (hE : 0 < dE) (hk : 0 < k) (hT : T <
 theorem positive_T_normal (dE k T : ℝ) (hE : 0 < dE) (hk : 0 < k) (hT : 0 < T) :
     Real.exp (-dE / (k * T)) < 1 := by
   have hx : -dE / (k * T) < 0 := div_neg_of_neg_of_pos (by linarith) (by positivity)
-  exact Real.exp_lt_one.mpr hx
+  have := Real.exp_lt_exp.mpr hx
+  rwa [Real.exp_zero] at this
 
 theorem ratio_100K : 2.997 < 3 * Real.exp (-0.000682) := by
   have := Real.add_one_le_exp (-0.000682 : ℝ); linarith
