@@ -876,3 +876,4 @@ import WikiPhysics.ObservabilityPrinciple
 import WikiPhysics.ScatteringCoefficient
 import WikiPhysics.GrayBody
 import WikiPhysics.CrystalDiffusion
+import WikiPhysics.FockSymmetry
