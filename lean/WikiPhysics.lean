@@ -794,3 +794,4 @@ import WikiPhysics.CentrifugalAccelerationAstro
 import WikiPhysics.CircularOrbit
 import WikiPhysics.NatanzonClass
 import WikiPhysics.Centrosymmetry
+import WikiPhysics.ChapmanFunction
