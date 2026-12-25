@@ -43311,6 +43311,36 @@ def _xl05():
     plt.tight_layout()
     save('XL05-1-laser-wakefield')
 
+@fig('XM01-1-acoustomagnetoelectric')
+def _xm01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].add_patch(plt.Rectangle((0, 0), 4, 1.5, fill=False, ec=INK, lw=2))
+    xs = np.linspace(0, 4, 300)
+    ax[0].plot(xs, 0.75 + 0.25*np.sin(2*np.pi*xs/0.8), color=GREY)
+    ax[0].annotate('', xy=(4.6, 0.75), xytext=(-0.6, 0.75), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    ax[0].text(-0.6, 0.9, 'sound wave, intensity I', fontsize=8, color=BLUE)
+    ax[0].text(1.3, 1.65, 'B out of the page', fontsize=8)
+    ax[0].annotate('', xy=(2.0, 1.45), xytext=(2.0, 0.95), arrowprops=dict(arrowstyle='->', color=RED))
+    ax[0].text(2.1, 1.2, 'holes', fontsize=8, color=RED)
+    ax[0].annotate('', xy=(2.6, 0.05), xytext=(2.6, 0.55), arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax[0].text(2.7, 0.25, 'electrons', fontsize=8, color=GREEN)
+    ax[0].text(4.2, 1.4, '+', fontsize=14, color=RED); ax[0].text(4.2, 0.0, '-', fontsize=14, color=GREEN)
+    ax[0].set_xlim(-1, 5); ax[0].set_ylim(-0.3, 2.0); ax[0].axis('off')
+    ax[0].set_title('Both carriers dragged along x, deflected oppositely: transverse EMF', fontsize=10)
+    a = np.linspace(0, 3000, 100)
+    for mu, col in [(0.05, GREEN), (0.1, BLUE), (0.5, RED)]:
+        ax[1].plot(a, mu*a*1e4/5000, color=col, label='mu = %g m^2/(V s)' % mu)
+    ax[1].plot([1000], [200], 'o', color=INK, label='worked example: 200 A/m^2')
+    ax[1].set_xlabel('electronic attenuation alpha (1/m)'); ax[1].set_ylabel('short-circuit current j (A/m^2)')
+    ax[1].set_title('Weinreich relation j = mu alpha I / v_s (I = 1 W/cm^2)'); ax[1].legend(fontsize=7.5)
+    B = np.linspace(0, 5, 200)
+    for mu, col in [(0.1, BLUE), (0.5, RED)]:
+        ax[2].plot(B, 12.5*mu*B/(1 + (mu*B)**2), color=col, label='mu = %g: E_y = E_ae mu B / (1 + (mu B)^2)' % mu)
+    ax[2].set_xlabel('magnetic field B (T)'); ax[2].set_ylabel('transverse field E_y (V/m), E_ae = 12.5 V/m')
+    ax[2].set_title('Transverse field: linear, maximum at mu B = 1 (model)'); ax[2].legend(fontsize=7.5)
+    plt.tight_layout()
+    save('XM01-1-acoustomagnetoelectric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

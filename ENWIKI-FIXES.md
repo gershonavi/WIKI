@@ -3428,3 +3428,6 @@ Status: proposed, not yet edited.
 ## 867. Лазерное ускорение электронов
 (ru.wikipedia) The ru.wikipedia article "Лазерное ускорение электронов" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Tajima & Dawson (1979), Esarey, Schroeder & Leemans (RMP 2009), Lu et al. (2007), the 2004 Nature papers and Gonsalves et al. (2019).
 Status: proposed, not yet edited.
+
+## 868. Акустомагнетоэлектрический эффект
+(ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Weinreich, Parmenter, Gurevich) and no line-by-line comparison was possible.
