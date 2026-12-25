@@ -834,3 +834,4 @@ import WikiPhysics.HawkingArea
 import WikiPhysics.VrevskyLaws
 import WikiPhysics.BoltzmannInequality
 import WikiPhysics.HeatExchangeParadox
+import WikiPhysics.PhotoplasticEffect
