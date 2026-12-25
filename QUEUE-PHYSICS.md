@@ -767,7 +767,7 @@
 - [x] Birkeland current
 - [x] Birkhoff's theorem (electromagnetism)
 - [x] Birkhoff's theorem (relativity)
-- [ ] Bivector
+- [x] Bivector
 - [ ] BKL singularity
 - [ ] Black hole ringdown spectroscopy
 - [ ] Black hole thermodynamics

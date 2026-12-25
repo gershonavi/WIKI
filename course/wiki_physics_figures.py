@@ -36349,6 +36349,40 @@ def xb75_birkhoff_gr():
     fig_.tight_layout()
     save('XB75-1-birkhoff-gr')
 
+@fig('XB76-1-bivector')
+def xb76_bivector():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    a = np.array([3, 1]); b = np.array([1, 2])
+    P = np.array([[0, 0], a, a + b, b, [0, 0]])
+    a1.fill(P[:, 0], P[:, 1], color=BLUE, alpha=0.25)
+    a1.plot(P[:, 0], P[:, 1], color=BLUE, lw=1)
+    a1.annotate('', xy=a, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color='k', lw=2))
+    a1.annotate('', xy=b, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a1.text(1.6, 0.25, 'a = (3, 1)', fontsize=9); a1.text(0.0, 1.6, 'b = (1, 2)', fontsize=9, color=RED)
+    th = np.linspace(0.3, 1.0, 50); a1.plot(2.2 + 0.5 * np.cos(th * 2 * np.pi), 1.5 + 0.5 * np.sin(th * 2 * np.pi), color=GREEN, lw=1.5)
+    a1.annotate('', xy=(2.2 + 0.5 * np.cos(2 * np.pi), 1.5 + 0.5 * np.sin(2 * np.pi) + 0.01), xytext=(2.2 + 0.5 * np.cos(1.95 * np.pi), 1.5 + 0.5 * np.sin(1.95 * np.pi)), arrowprops=dict(arrowstyle='->', color=GREEN))
+    a1.text(1.2, 2.6, 'a ^ b = 5 e12: area 5, counterclockwise', fontsize=8, color=GREEN)
+    a1.set_aspect('equal'); a1.set_xlim(-0.5, 4.5); a1.set_ylim(-0.5, 3.4)
+    a1.set_title('A bivector as an oriented plane segment', fontsize=10)
+    v = np.array([2.0, 1.0])
+    for k, ang in enumerate(np.radians([0, 45, 90, 135, 200])):
+        c, s = np.cos(ang / 2), np.sin(ang / 2)
+        vr = np.array([(c * c - s * s) * v[0] - 2 * c * s * v[1], 2 * c * s * v[0] + (c * c - s * s) * v[1]])
+        a2.annotate('', xy=vr, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=plt.cm.viridis(k / 5), lw=2))
+        a2.text(vr[0] * 1.08, vr[1] * 1.08, '%d deg' % round(np.degrees(ang)), fontsize=8)
+    t = np.linspace(0, 2 * np.pi, 300); a2.plot(np.sqrt(5) * np.cos(t), np.sqrt(5) * np.sin(t), color='gray', ls=':', lw=1)
+    a2.set_aspect('equal'); a2.set_xlim(-3, 3); a2.set_ylim(-3, 3)
+    a2.set_title('Rotor R v R^-1, R = exp(-theta e12 / 2)', fontsize=10)
+    tt = np.linspace(0, 2 * np.pi, 400)
+    for (w1, w2), col, lab in [((1, 1), BLUE, 'isoclinic: angles equal'), ((1, 2), RED, 'double: second plane twice as fast'), ((1, 0), GREEN, 'simple: plane e34 fixed')]:
+        x1, x2 = np.cos(w1 * tt), np.sin(w1 * tt)
+        x3, x4 = np.cos(w2 * tt), np.sin(w2 * tt)
+        a3.plot(np.arctan2(x2, x1), np.arctan2(x4, x3), '.', ms=1.5, color=col, label=lab)
+    a3.set_xlabel('angle in the e1-e2 plane (rad)'); a3.set_ylabel('angle in the e3-e4 plane (rad)')
+    a3.set_title('Rotations in 4D: two independent planes', fontsize=10); a3.legend(fontsize=8, loc='lower right', markerscale=6)
+    fig_.tight_layout()
+    save('XB76-1-bivector')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
