@@ -3366,3 +3366,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should show both historical determinations step by step: Mayer's from C_p − C_V = R (modern air data give 4.19 J/cal; his own 365 kgf·m/kcal = 3.58 J/cal) and Joule's paddle wheel J = 2nmgh/(M_w c ΔT), with a worked example (0.325 K for 8.2 kJ into 6 kg of water).
 - (ru.wikipedia) The conversion of Joule's 772.692 ft·lbf/BTU to 4.157 J/cal (0.7% below the 15 °C calorie, 4.1855) and the modern definitional status (4.184 J thermochemical, 4.1868 J IT) should be stated explicitly.
 - Status: proposed, not yet edited.
+
+## 854. Диффузия в плазме
+(ru.wikipedia) The ru.wikipedia article "Диффузия в плазме" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Chen (2016), Bohm (1949), Artsimovich & Sagdeev (1979) and Helander & Sigmar (2002).
+Status: proposed, not yet edited.

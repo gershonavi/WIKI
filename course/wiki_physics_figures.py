@@ -42904,6 +42904,37 @@ def _xj39():
     plt.tight_layout()
     save('XJ39-1-mechanical-equivalent')
 
+@fig('XL02-1-plasma-diffusion')
+def _xl02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(1)
+    th = rng.uniform(0, 2 * np.pi, 40)
+    x = [0.0]; y = [0.0]
+    for t in th:
+        x.append(x[-1] + np.cos(t)); y.append(y[-1] + np.sin(t))
+    ax[0].plot(x, y, color=BLUE, lw=1.2, label='B = 0: steps of one mean free path')
+    cx, cy = 0.0, 0.0; X = []; Y = []
+    for k in range(40):
+        ph = np.linspace(0, 2 * np.pi * rng.uniform(0.5, 1.5), 40) + rng.uniform(0, 2 * np.pi)
+        X += list(cx + 0.15 * np.cos(ph)); Y += list(cy + 0.15 * np.sin(ph))
+        a = rng.uniform(0, 2 * np.pi); cx += 0.15 * np.cos(a); cy += 0.15 * np.sin(a)
+    ax[0].plot(np.array(X) + 6, Y, color=RED, lw=1, label='strong B: guiding centre jumps by r_L')
+    ax[0].set_aspect('equal'); ax[0].set_title('Random walk across the field'); ax[0].legend(fontsize=8, loc='lower left')
+    ax[0].set_xticks([]); ax[0].set_yticks([])
+    wt = np.logspace(-2, 3, 300)
+    ax[1].loglog(wt, 1 / (1 + wt**2), color=BLUE, lw=2, label='classical  D_perp / D = 1/(1 + (w_c tau)^2)')
+    ax[1].loglog(wt, np.minimum(1, (1 / 16) / wt), color=RED, lw=2, ls='--', label='Bohm-like  ~ 1/(16 w_c tau)')
+    ax[1].set_xlabel('w_c tau (Hall parameter)'); ax[1].set_ylabel('D_perp / D'); ax[1].set_title('Classical (1/B^2) vs Bohm (1/B)')
+    ax[1].legend(fontsize=8)
+    r = np.linspace(0, 1, 200)
+    from scipy.special import j0
+    for t, c in [(0, BLUE), (0.5, GREEN), (1.0, RED)]:
+        ax[2].plot(r, j0(2.405 * r) * np.exp(-t), color=c, lw=2, label='t = %.1f tau' % t)
+    ax[2].set_xlabel('r / R'); ax[2].set_ylabel('n / n0'); ax[2].set_title('Fundamental diffusion mode: J0(2.405 r/R)')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL02-1-plasma-diffusion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
