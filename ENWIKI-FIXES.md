@@ -3096,3 +3096,8 @@
 - (ru.wikipedia) A numerical example (sodium D₂ vapour: (n − 1)_max ≈ 2.6e-3 but absorption length ≈ 9 μm) would show why the effect is observed only in thin layers or by the Rozhdestvensky hook method.
 - (ru.wikipedia) The negative group index inside the line (Sommerfeld–Brillouin: no violation of causality) and the Kramers–Kronig relations deserve a section.
 - Status: proposed, not yet edited.
+
+## 792. Бриллиантовое кольцо
+- (ru.wikipedia) The article is descriptive only; it could quantify the vanishing crescent (area ≈ (4/3)R☉w√(2w/d), so the visible fraction falls from 1.4e-2 one minute before second contact to ~1e-4 two seconds before) and the bead lifetime (valley depth ~1″ at a relative speed ~0.5″/s).
+- (ru.wikipedia) The brightness argument (a single bead of ~2e-6 of the disk is as bright as the whole corona, ~1e-6) explains why the "diamond" dominates; and the condition for totality (Moon angular radius 932″ at mean distance vs Sun 959″) could be stated.
+- Status: proposed, not yet edited.

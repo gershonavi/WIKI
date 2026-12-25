@@ -41049,6 +41049,53 @@ def _xj21():
     plt.tight_layout()
     save('XJ21-1-anomalous-dispersion')
 
+@fig('XJ22-1-diamond-ring')
+def _xj22():
+    import math
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: local geometry near second contact (inward = down)
+    x = np.linspace(-60, 60, 1500)
+    s_edge = -x**2/(2*959.6)
+    g = -0.3 - 27.4*x**2/(2*959.6**2) + 1.0*np.exp(-((x-8)/4)**2) + 0.25*np.exp(-((x+25)/6)**2) \
+        - 0.4*np.exp(-((x-30)/7)**2) + 0.2*np.exp(-((x+45)/5)**2)
+    m_edge = s_edge - g
+    ax[0].fill_between(x, -3, s_edge, color='gold', label='Sun (photosphere)')
+    ax[0].fill_between(x, -3, m_edge, color='black', label='Moon (rugged limb)')
+    ax[0].fill_between(x, s_edge, 1.5, color='#d8dcef', label='inner corona (sky)')
+    ax[0].plot(x, s_edge, color='orange', lw=0.8)
+    ax[0].annotate('diamond: Sun seen through a valley', xy=(8, -0.1), xytext=(-55, 1.0), fontsize=8,
+                   arrowprops=dict(arrowstyle='->', color=RED), color=RED)
+    ax[0].set_xlim(-60, 60); ax[0].set_ylim(-3, 1.5)
+    ax[0].set_xlabel('position along the limb (arcsec)'); ax[0].set_ylabel('arcsec (true scale)')
+    ax[0].set_title('0.6 s after the smooth-limb contact'); ax[0].legend(fontsize=8, loc='lower left')
+    # panel 2: visible fraction
+    def overlap(r1, r2, d):
+        if d >= r1+r2: return 0
+        if d <= abs(r1-r2): return math.pi*min(r1, r2)**2
+        return (r1*r1*math.acos((d*d+r1*r1-r2*r2)/(2*d*r1)) + r2*r2*math.acos((d*d+r2*r2-r1*r1)/(2*d*r2))
+                - 0.5*math.sqrt((-d+r1+r2)*(d+r1-r2)*(d-r1+r2)*(d+r1+r2)))
+    Rs, Rm, v = 959.6, 986.0, 0.5
+    t = np.logspace(-1, 2.3, 200)
+    fex = [1 - overlap(Rs, Rm, Rm-Rs+v*tt)/(math.pi*Rs**2) for tt in t]
+    w = v*t; d = Rm-Rs+w
+    fap = 4/3*Rs*w*np.sqrt(2*w/d)/(math.pi*Rs**2)
+    ax[1].loglog(t, fex, color=BLUE, label='exact crescent (smooth Moon)')
+    ax[1].loglog(t, fap, color=RED, ls='--', label='(4/3) R w sqrt(2w/d)')
+    ax[1].axhline(1e-6, color='gray', ls=':', label='total corona ~ 1e-6')
+    ax[1].axvspan(0.1, 2, color=GREEN, alpha=0.12, label='w < 1 arcsec: beads, diamond')
+    ax[1].set_xlabel('time to second contact (s)'); ax[1].set_ylabel('visible fraction of the solar disk')
+    ax[1].set_title('Vanishing crescent, v = 0.5 arcsec/s'); ax[1].legend(fontsize=8)
+    # panel 3
+    D = np.linspace(355000, 410000, 300)
+    ax[2].plot(D/1000, 1737.4/D*206264.8, color='black', label='Moon angular radius')
+    ax[2].axhspan(943.5, 975.5, color='gold', alpha=0.4, label='Sun: aphelion to perihelion')
+    ax[2].axvline(363.3, color=GREEN, ls=':', label='typical perigee')
+    ax[2].axvline(405.5, color=RED, ls=':', label='typical apogee')
+    ax[2].set_xlabel('Earth-Moon distance (1000 km)'); ax[2].set_ylabel('angular radius (arcsec)')
+    ax[2].set_title('Total (Moon above band) vs annular'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ22-1-diamond-ring')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
