@@ -3061,3 +3061,9 @@
 - (ru.wikipedia) The derivation should be given: the WKB exponent for the triangular barrier, (4√(2m)/3ħeF)W^{3/2}; linearisation around the Fermi level with decay width d = eħF/2√(2mφ); and the supply-function integral ∫εe^{−ε/d}dε = d², which produces a = e³/8πh. The numerical constants a = 1.541434 × 10⁻⁶ A eV V⁻² and b = 6.830890 eV^{−3/2} V nm⁻¹ should be stated.
 - (ru.wikipedia) A worked tungsten example (φ = 4.5 eV, F = 5 V/nm: exponent 13.04, J ≈ 1.9 × 10³ A/cm² without and ≈ 4 × 10⁵ A/cm² with the image-force correction v(f) ≈ 1 − f + (f/6)ln f) and the Fowler–Nordheim plot would help.
 - Status: proposed, not yet edited.
+
+## 786. Фазовый интеграл
+- (ru.wikipedia) The article should state the full quantization rule ∮p dq = 2πħ(n + μ/4) with the Maslov index (½ per soft turning point, 1 per hard wall) and sketch its WKB derivation via the Airy connection formulas.
+- (ru.wikipedia) Worked examples would help: exact results for the harmonic oscillator (area 2πE/ω) and the infinite well; hydrogen (Bohr levels, 1S–2S to 9 × 10⁻⁶); and the quartic oscillator, where the rule errs by 18% for n = 0 but only 0.3% for n = 3.
+- (ru.wikipedia) Mention dJ/dE = T (correspondence principle), the adiabatic invariance of the action (Ehrenfest 1916), EBK quantization and Gutzwiller's trace formula.
+- Status: proposed, not yet edited.

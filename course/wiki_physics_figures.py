@@ -40865,6 +40865,38 @@ def _xj15():
     plt.tight_layout()
     save('XJ15-1-fowler-nordheim')
 
+@fig('XJ16-1-phase-integral')
+def _xj16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2*np.pi, 300)
+    for n in range(5):
+        E = n + 0.5
+        ax[0].plot(np.sqrt(2*E)*np.cos(th), np.sqrt(2*E)*np.sin(th), color=plt.cm.viridis(n/5), label=f'n = {n}: area = 2 pi (n + 1/2)')
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('q (units sqrt(hbar/m omega))'); ax[0].set_ylabel('p (units sqrt(hbar m omega))')
+    ax[0].set_title('Harmonic oscillator orbits'); ax[0].legend(fontsize=7, loc='upper right')
+    I = 1.7480383695
+    n = np.arange(0, 8)
+    Ebs = (np.pi*(n + 0.5)/I)**(4/3)
+    N = 2500; L = 6.0; x = np.linspace(-L, L, N); h = x[1] - x[0]
+    H = np.diag(2/h**2 + x**4) + np.diag(-np.ones(N - 1)/h**2, 1) + np.diag(-np.ones(N - 1)/h**2, -1)
+    w, v = np.linalg.eigh(H)
+    ax[1].plot(n, 100*(Ebs - w[:8])/w[:8], 'o-', color=BLUE)
+    ax[1].axhline(0, color='black', lw=0.5)
+    ax[1].set_xlabel('n'); ax[1].set_ylabel('(E_BS - E_exact)/E_exact (%)'); ax[1].set_title('Quartic oscillator V = x^4')
+    k = 3; E = w[k]; xt = E**0.25
+    psi = v[:, k]/np.sqrt(h); psi *= np.sign(psi[N//2 + 200])
+    inside = np.abs(x) < xt*0.995
+    p = np.sqrt(np.clip(E - x**4, 1e-12, None))
+    phase = np.array([np.trapezoid(p[(x >= -xt) & (x <= xx)], x[(x >= -xt) & (x <= xx)]) if xx > -xt else 0 for xx in x])
+    wkb = np.where(inside, np.cos(phase - np.pi/4)/np.sqrt(p), np.nan)
+    sc = np.nanmax(np.abs(psi[inside]))/np.nanmax(np.abs(wkb[np.abs(x) < 0.8*xt]))
+    ax[2].plot(x, psi, color=BLUE, label='exact n = 3')
+    ax[2].plot(x, sc*wkb*np.sign(wkb[N//2 + 200] if not np.isnan(wkb[N//2 + 200]) else 1)*np.sign(psi[N//2 + 200]), '--', color=RED, label='WKB (allowed region)')
+    ax[2].axvline(xt, color='gray', ls=':'); ax[2].axvline(-xt, color='gray', ls=':')
+    ax[2].set_xlim(-2.5, 2.5); ax[2].set_xlabel('x'); ax[2].set_title('WKB wave function'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ16-1-phase-integral')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
