@@ -3458,3 +3458,6 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should give the Fuchs–Sondheimer result for thin films with its thick-film limit ρ/ρ₀ ≈ 1 + 3(1 − p)/(8κ), κ = d/l, and Dingle's wire result 1 + 3/(4κ), together with the fact that ρl is a material constant (≈ 6.6 × 10⁻¹⁶ Ω m² for Cu, so l ≈ 39 nm at room temperature) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The technological relevance (resistivity increase of nanoscale Cu interconnects; Mayadas–Shatzkes grain-boundary scattering) and the Casimir boundary-limited regime of phonon heat conduction deserve a sentence each.
 - Status: proposed, not yet edited.
+
+## 875. Диск Рэлея
+(ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from Rayleigh (1882), König (1891) and standard acoustics texts, and no line-by-line comparison was possible.

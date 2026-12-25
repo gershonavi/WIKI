@@ -43496,6 +43496,37 @@ def _xk19():
     plt.tight_layout()
     save('XK19-1-size-effect')
 
+@fig('XM03-1-rayleigh-disk')
+def _xm03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(-np.pi/2, np.pi/2, 300)
+    ax[0].plot(np.degrees(th), np.sin(2*th), color=BLUE)
+    ax[0].axhline(0, color=INK, lw=0.5)
+    ax[0].plot([45], [1], 'o', color=RED); ax[0].text(48, 0.92, 'maximum at 45 deg', fontsize=8)
+    ax[0].set_xlabel('angle between disk normal and flow (deg)'); ax[0].set_ylabel('M / ((4/3) rho a^3 v^2)')
+    ax[0].set_title('Konig torque: turns the disk across the flow')
+    x = np.linspace(-3, 3, 30); y = np.linspace(-2, 2, 22); X, Y = np.meshgrid(x, y)
+    ang = np.radians(45); a = 1.0
+    ax[1].plot([-a*np.cos(ang), a*np.cos(ang)], [-a*np.sin(ang), a*np.sin(ang)], color=INK, lw=4)
+    for y0 in np.linspace(-1.8, 1.8, 9):
+        ax[1].annotate('', xy=(2.8, y0), xytext=(-2.8, y0), arrowprops=dict(arrowstyle='->', color=GREY, lw=0.8))
+    ax[1].annotate('', xy=(0.5, -0.4), xytext=(0.6, 0.2), arrowprops=dict(arrowstyle='->', color=RED, lw=2, connectionstyle='arc3,rad=-0.5'))
+    ax[1].text(0.8, -0.3, 'torque', color=RED, fontsize=9)
+    ax[1].text(-1.0, 1.2, 'stagnation points on the front face\n(high pressure) create a couple', fontsize=8)
+    ax[1].set_xlim(-3, 3); ax[1].set_ylim(-2.2, 2.2); ax[1].set_aspect('equal'); ax[1].axis('off')
+    ax[1].set_title('Disk at 45 deg in an oscillating flow')
+    v = np.logspace(-4, -1, 100); rho, c, rad = 1.204, 343.2, 5e-3
+    M = 4/3*rho*rad**3*v**2
+    ax[2].loglog(v, M/1e-9, color=BLUE, label='deflection (rad), kappa = 1e-9 N m/rad')
+    L = 10*np.log10(rho*c*v**2/1e-12)
+    ax2 = ax[2].twiny()
+    ax2.set_xlim(10*np.log10(rho*c*1e-8/1e-12), 10*np.log10(rho*c*1e-2/1e-12)); ax2.set_xlabel('sound intensity level (dB)')
+    ax[2].plot([0.01], [0.02], 'o', color=RED, label='1 cm/s, 106 dB: 0.02 rad')
+    ax[2].set_xlabel('particle velocity v_rms (m/s)'); ax[2].set_ylabel('deflection (rad), disk radius 5 mm')
+    ax[2].legend(fontsize=7.5, loc='upper left'); ax[2].set_title('Sensitivity', pad=28)
+    plt.tight_layout()
+    save('XM03-1-rayleigh-disk')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

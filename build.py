@@ -127,7 +127,7 @@ def write_categories(files, sources, back):
             bycat.setdefault(c, []).append(title)
     def item(t, up):
         en = sources.get(t)
-        s = f'* [{t}]({up}pages/{urllib.parse.quote(t)}.md)' + (f' – {en}' if en else '')
+        s = f'* [{t}]({up}pages/{urllib.parse.quote(t)}.md)' + (f' – {disp_src(en)}' if en else '')
         if back.get(t):
             s += ' · בקורס: ' + ', '.join(f'[{l.split(":")[0]}]({up}{ls})' for l, ls in back[t])
         return s
@@ -581,6 +581,10 @@ def write_school():
     open(os.path.join(ROOT, 'BIOTECH.md'), 'w', encoding='utf-8').write('\n'.join(bio_hub))
 
 
+def disp_src(en):
+    return 'ru:' + en[7:] + ' (ערך מקורי)' if en.startswith('ruorig:') else en
+
+
 def write_index(files, sources):
     bycat = {}
     for f in files:
@@ -610,7 +614,7 @@ def write_index(files, sources):
         lines += [f'### [{cat}](categories/{urllib.parse.quote(cat)}.md)', '']
         for t in sorted(bycat[cat]):
             en = sources.get(t)
-            lines.append(f'* [{t}](pages/{urllib.parse.quote(t)}.md)' + (f' – {en}' if en else ''))
+            lines.append(f'* [{t}](pages/{urllib.parse.quote(t)}.md)' + (f' – {disp_src(en)}' if en else ''))
         lines.append('')
     lines += ['---', '',
               '## רישיון ובנייה', '',
@@ -830,6 +834,16 @@ def main():
                 f'[{c}](../categories/{urllib.parse.quote(c)}.md)' if not BIO.match(c) else c for c in cats) + '\n'
         en = sources.get(title)
         lang, lname, lsrc = 'en', 'האנגלית', 'הערך האנגלי'
+        if en and en.startswith('ruorig:'):
+            ren = en[7:]
+            q = urllib.parse.quote(ren.replace(' ', '_'))
+            foot += ('\n\n---\n<sub>ערך מקורי של המאגר בנושא הערך [' + ren + '](https://ru.wikipedia.org/wiki/' + q + ') בוויקיפדיה הרוסית. '
+                     'הטקסט נכתב באופן עצמאי מספרות מקצועית, ואינו תרגום של הערך הרוסי. '
+                     'התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, '
+                     'בתנאי שמציינים את המקור — WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). '
+                     f'[קוד הוויקי של הדף](../wiki/{urllib.parse.quote(f)})</sub>\n')
+            open(os.path.join(OUT, title + '.md'), 'w', encoding='utf-8').write(head + md + foot)
+            continue
         if en and en.startswith('ru:'):
             en = en[3:]
             lang, lname, lsrc = 'ru', 'הרוסית', 'הערך הרוסי'
