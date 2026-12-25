@@ -787,3 +787,4 @@ import WikiPhysics.BridgmanSeal
 import WikiPhysics.CHSHInequality
 import WikiPhysics.CenterOfMomentumFrame
 import WikiPhysics.CentralCharge
+import WikiPhysics.CircuitQED
