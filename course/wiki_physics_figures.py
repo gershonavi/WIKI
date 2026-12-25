@@ -42547,6 +42547,36 @@ def _xj36():
     plt.tight_layout()
     save('XJ36-1-spin-temperature')
 
+@fig('XK10-1-quantum-antidot')
+def _xk10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a, d = 300.0, 100.0
+    for i in range(-2, 3):
+        for j in range(-2, 3):
+            ax[0].add_patch(plt.Circle((i*a, j*a), d/2, color=GREY))
+    th = np.linspace(0, 2*np.pi, 300)
+    ax[0].plot(a/2*np.cos(th), a/2*np.sin(th), color=BLUE, label='2R_c = a: orbit around 1 antidot')
+    ax[0].plot(a/2 + 0.87*a*np.cos(th), a/2 + 0.87*a*np.sin(th), color=RED, label='orbit around 4 antidots')
+    ax[0].plot(-a + 0.35*a*np.cos(th) - a/2, -a/2 + 0.35*a*np.sin(th), color=GREEN, label='free orbit between antidots')
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-700, 700); ax[0].set_ylim(-700, 700)
+    ax[0].set_xlabel('x (nm)'); ax[0].set_ylabel('y (nm)'); ax[0].set_title('Antidot lattice, a = 300 nm, d = 100 nm')
+    ax[0].legend(fontsize=7, loc='lower right')
+    hb, e = 1.054571817e-34, 1.602176634e-19
+    B = np.linspace(0.05, 2, 400)
+    for n, col in [(2e15, GREEN), (3e15, BLUE), (5e15, RED)]:
+        kF = np.sqrt(2*np.pi*n)
+        ax[1].plot(B, 2*hb*kF/(e*B)*1e9, color=col, label='n = %g cm^-2: 2R_c = a at %.2f T' % (n*1e-4, 2*hb*kF/(e*3e-7)))
+    ax[1].axhline(300, color=INK, ls=':', lw=0.8)
+    ax[1].set_ylim(0, 1500); ax[1].set_xlabel('B (T)'); ax[1].set_ylabel('cyclotron diameter 2R_c (nm)')
+    ax[1].set_title('Commensurability condition 2R_c = a'); ax[1].legend(fontsize=7)
+    r = np.linspace(50, 500, 300)
+    ax[2].plot(r, 4.135667696e-15/(np.pi*(r*1e-9)**2)*1e3, color=BLUE)
+    ax[2].plot([150], [58.5], 'ko'); ax[2].annotate('r = 150 nm: 58.5 mT', (150, 58.5), xytext=(10, 10), textcoords='offset points', fontsize=8)
+    ax[2].set_yscale('log'); ax[2].set_xlabel('radius of the edge state around the antidot (nm)'); ax[2].set_ylabel('Aharonov-Bohm period h/(e pi r^2) (mT)')
+    ax[2].set_title('Single antidot in the quantum Hall regime')
+    plt.tight_layout()
+    save('XK10-1-quantum-antidot')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

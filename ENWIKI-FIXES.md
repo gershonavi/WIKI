@@ -3315,3 +3315,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The derivation of the spin temperature from the two-level entropy (1/T = ∂S/∂E = (k/2ε)ln((1−p)/p)) and the ordering of negative temperatures (+0 < … < +∞ = −∞ < … < −0) should be given, with the Purcell–Pound 1951 LiF experiment.
 - (ru.wikipedia) Worked numbers would help: proton NMR polarization 3.4e-6 at 1 T and 300 K; the 21 cm line T* = hν/k = 0.0682 K, population ratio 2.998 at T_s = 100 K, and the brightness temperature T_b = (T_s − T_CMB)(1 − e^{−τ}).
 - Status: proposed, not yet edited.
+
+## 842. Квантовая антиточка
+- (ru.wikipedia) The commensurability resonances in antidot lattices (Weiss et al., 1991) should be stated with their condition 2R_c = 2ħk_F/(eB) ≈ a and the √n scaling of the peak field, which identifies them as classical pinned orbits (Fleischmann, Geisel, Ketzmerick 1992) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The single-antidot resonant tunnelling in the quantum Hall regime, with Aharonov–Bohm period ΔB = h/(eA), and its use to measure the e/3 quasiparticle charge (Goldman and Su, 1995) deserve a sentence.
+- Status: proposed, not yet edited.
