@@ -43152,6 +43152,35 @@ def _xk15():
     plt.tight_layout()
     save('XK15-1-point-contact-spectroscopy')
 
+@fig('XL04-1-laser-ion-acceleration')
+def _xl04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.add_patch(plt.Rectangle((0, -1), 0.3, 2, color='gray', alpha=0.6)); A.text(0.02, -1.25, 'foil (few um)', fontsize=8)
+    A.annotate('', xy=(-0.05, 0), xytext=(-1.2, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=3)); A.text(-1.2, 0.12, 'laser', fontsize=9, color=RED)
+    xs = np.linspace(0.3, 1.6, 100)
+    A.fill_between(xs, -0.8 * np.exp(-(xs - 0.3) / 0.5), 0.8 * np.exp(-(xs - 0.3) / 0.5), color=BLUE, alpha=0.2)
+    A.text(0.6, 0.65, 'hot-electron sheath', fontsize=8, color=BLUE)
+    for y in [-0.4, 0, 0.4]:
+        A.annotate('', xy=(1.5, y), xytext=(0.35, y), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    A.text(0.9, -0.62, 'protons from rear surface', fontsize=8, color=GREEN)
+    A.set_xlim(-1.3, 1.8); A.set_ylim(-1.4, 1.2); A.axis('off'); A.set_title('TNSA (target normal sheath acceleration)')
+    I = np.logspace(18, 22, 200); a0 = 0.855 * 0.8 * np.sqrt(I / 1e18)
+    Th = 0.511 * (np.sqrt(1 + a0**2 / 2) - 1)
+    ax[1].loglog(I, Th, color=RED, lw=2, label='hot-electron temperature (ponderomotive)')
+    ax[1].loglog(I, 4 * Th, color=BLUE, lw=2, ls='--', label='rough TNSA cut-off ~ 4 T_h')
+    ax[1].plot([1e20], [2.01], 'ko'); ax[1].text(1.3e20, 1.4, '2.0 MeV', fontsize=8)
+    ax[1].set_xlabel('laser intensity (W/cm^2), 0.8 um'); ax[1].set_ylabel('energy (MeV)'); ax[1].set_title('Scaling with intensity')
+    ax[1].legend(fontsize=8)
+    t = np.linspace(0, 100, 300)
+    for Iw, c in [(1e23, BLUE), (3e23, GREEN), (1e24, RED)]:
+        v = 2 * Iw * t * 1e-15 / (3e8 * 2e-5)
+        ax[2].plot(t, 0.5 * 1.66e-27 * v**2 / 1.602e-19 / 1e6, color=c, lw=2, label='I = %.0e W/m^2' % Iw)
+    ax[2].set_xlabel('time (fs)'); ax[2].set_ylabel('energy per nucleon (MeV)'); ax[2].set_ylim(0, 6)
+    ax[2].set_title('Light sail, 10 nm carbon foil (non-relativistic)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL04-1-laser-ion-acceleration')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

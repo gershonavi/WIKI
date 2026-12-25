@@ -3402,3 +3402,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should give the Sharvin resistance R_S = 4ρl/(3πa²) = (h/2e²)(2/k_Fa)² for a ballistic contact (versus Maxwell's ρ/2a for a diffusive one) and state why only ballistic contacts are spectroscopic; the Wexler interpolation connects the two regimes (based on search results only; please verify against the article text).
 - (ru.wikipedia) The relation d²V/dI² ∝ α²_PC F(eV) (Kulik–Omelyanchouk–Shekhter, 1977), the thermal resolution 5.44 k_BT, and the Andreev-reflection (BTK) extension for superconducting gaps and spin polarization deserve explicit statements with sources.
 - Status: proposed, not yet edited.
+
+## 862. Лазерное ускорение ионов
+(ru.wikipedia) The ru.wikipedia article "Лазерное ускорение ионов" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Snavely et al. (2000), Wilks et al. (2001), Mora (2003), Esirkepov et al. (2004) and the review by Macchi, Borghesi & Passoni (RMP 2013).
+Status: proposed, not yet edited.
