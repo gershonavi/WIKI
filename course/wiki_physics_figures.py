@@ -42708,6 +42708,36 @@ def _xj37():
     plt.tight_layout()
     save('XJ37-1-regular-thermal-regime')
 
+@fig('XL00-1-autoionizing-state')
+def _xl00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.hlines(0, 0, 1, color='k', lw=2); A.text(1.05, -0.02, 'He ground 1s^2 (0 eV)', fontsize=8)
+    A.hlines(24.59, 0, 1, color='k', lw=2); A.text(1.05, 24.0, 'ionization limit He+(1s) (24.6 eV)', fontsize=8)
+    A.fill_between([0, 1], 24.59, 80, color=BLUE, alpha=0.12)
+    A.text(0.05, 70, 'continuum He+(1s) + e', fontsize=8, color=BLUE)
+    A.hlines(60.15, 0.3, 0.7, color=RED, lw=3); A.text(0.72, 59, '2s2p (1P), 60.15 eV', fontsize=8, color=RED)
+    A.hlines(65.4, 0, 1, color='gray', ls='--'); A.text(1.05, 65, 'He+(n=2) limit (65.4 eV)', fontsize=8)
+    A.annotate('', xy=(0.5, 60), xytext=(0.5, 0.5), arrowprops=dict(arrowstyle='->', color='k'))
+    A.text(0.15, 30, 'photon', fontsize=8)
+    A.annotate('', xy=(0.9, 45), xytext=(0.6, 59.5), arrowprops=dict(arrowstyle='->', color=GREEN))
+    A.text(0.78, 50, 'autoionization', fontsize=8, color=GREEN)
+    A.set_xlim(0, 2.2); A.set_ylim(-3, 80); A.set_xticks([]); A.set_ylabel('energy above ground state (eV)')
+    A.set_title('Doubly excited state of helium')
+    e = np.linspace(-10, 10, 800)
+    for q, c in [(0.0, 'k'), (1.0, GREEN), (-2.75, RED), (5.0, BLUE)]:
+        ax[1].plot(e, (q + e)**2 / (1 + e**2), color=c, lw=2, label='q = %.2f' % q)
+    ax[1].set_ylim(0, 12); ax[1].set_xlabel('reduced energy eps = (E - E_r)/(Gamma/2)'); ax[1].set_ylabel('(q + eps)^2 / (1 + eps^2)')
+    ax[1].set_title('Fano profiles'); ax[1].legend(fontsize=8)
+    E = np.linspace(59.9, 60.4, 600); Er, G, q = 60.147, 0.037, -2.75
+    eps = (E - Er) / (G / 2)
+    ax[2].plot(E, 1 + 0.05 * ((q + eps)**2 / (1 + eps**2) - 1), color=RED, lw=2)
+    ax[2].axvline(Er - q * G / 2, color='gray', ls=':'); ax[2].text(60.205, 0.97, 'minimum', fontsize=8)
+    ax[2].set_xlabel('photon energy (eV)'); ax[2].set_ylabel('photoionization cross section (relative)')
+    ax[2].set_title('He 2s2p: q = -2.75, Gamma = 37 meV (model)')
+    plt.tight_layout()
+    save('XL00-1-autoionizing-state')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

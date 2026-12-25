@@ -3337,3 +3337,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The eigenfunction argument behind the regular regime (higher modes decay as e^{−(m₂−m₁)t}) and the explicit sphere eigenvalue equation 1 − μ cot μ = Bi with its two Kondratiev limits (m = 3Bi·a/R² = hA/ρcV, and m∞ = π²a/R² = a/K) should be derived.
 - (ru.wikipedia) A worked example (steel ball R = 2 cm: m = 1.99e-3 s⁻¹ in air vs 0.296 s⁻¹ in a stirred bath) and the use of m∞ to measure thermal diffusivity (α-calorimeter) are missing.
 - Status: proposed, not yet edited.
+
+## 847. Автоионизационное состояние
+(ru.wikipedia) The ru.wikipedia article "Автоионизационное состояние" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Fano (1961), Madden & Codling (1963), Friedrich and Miroshnichenko et al. (2010).
+Status: proposed, not yet edited.
