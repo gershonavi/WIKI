@@ -36596,6 +36596,48 @@ def _xb81():
     plt.tight_layout()
     save('XB81-1-blazed-grating')
 
+@fig('XB82-1-bloch-siegert-shift')
+def _xb82():
+    from scipy.optimize import minimize_scalar
+    sx = np.array([[0, 1], [1, 0]], complex); sz = np.array([[1, 0], [0, -1]], complex)
+    def step(a, b, dt):
+        r = np.hypot(a, b); th = r*dt
+        return np.cos(th)*np.eye(2) - 1j*np.sin(th)*(a*sz + b*sx)/r
+    def gap(w, O, N=600):
+        T = 2*np.pi/w; dt = T/N; U = np.eye(2, dtype=complex)
+        for k in range(N):
+            U = step(0.5, O*np.cos(w*(k+0.5)*dt), dt) @ U
+        ev = np.linalg.eigvals(U)
+        return abs(np.angle(ev[0]/ev[1]))/T
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Os = np.array([0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4])
+    wr = [minimize_scalar(lambda w: gap(w, O), bounds=(0.99, 1.06), method='bounded',
+                          options={'xatol': 1e-8}).x for O in Os]
+    Og = np.linspace(0, 0.42, 200)
+    ax[0].plot(Og, Og**2/4, color=BLUE, label='Bloch-Siegert: (Omega0/omega0)^2 / 4')
+    ax[0].plot(Og, (1+2*np.sqrt(1+0.75*Og**2))/3 - 1, '--', color=GREEN, label='self-consistent dressed-state root')
+    ax[0].plot(Os, np.array(wr) - 1, 'o', color=RED, label='exact (Floquet quasienergy gap)')
+    ax[0].set_xlabel('drive strength Omega0 / omega0'); ax[0].set_ylabel('(omega_res - omega0) / omega0')
+    ax[0].set_title('Shift of the true resonance'); ax[0].legend(fontsize=8)
+    O = 0.3; tmax = 60.0; N = 24000; dt = tmax/N; t = np.arange(N)*dt
+    for w, c, lab in [(1.0, ORANGE, 'exact, drive at omega0'), (wr[5], RED, 'exact, drive at shifted resonance')]:
+        psi = np.array([0, 1], complex); P = np.empty(N)
+        for k in range(N):
+            P[k] = abs(psi[0])**2
+            psi = step(0.5, O*np.cos(w*(k+0.5)*dt), dt) @ psi
+        ax[1].plot(t, P, color=c, lw=0.8, label=lab)
+    ax[1].plot(t, np.sin(O*t/2)**2, '--', color=BLUE, lw=1.2, label='RWA (Rabi formula), at omega0')
+    ax[1].set_xlabel('time (units of 1/omega0)'); ax[1].set_ylabel('upper-level population')
+    ax[1].set_title('Strong drive, Omega0 = 0.3 omega0'); ax[1].legend(fontsize=7, loc='lower right')
+    g = np.linspace(0, 1.2, 200)
+    ax[2].plot(g/8.13, 1e3*g**2/(4.20+8.13), color=BLUE, label='g^2/(omega_q + omega_r), omega_q = 4.20, omega_r = 8.13 GHz')
+    ax[2].errorbar([0.82/8.13], [50], xerr=[0.03/8.13], yerr=[0], fmt='s', color=RED, capsize=4, label='Forn-Diaz et al. 2010: about 50 MHz')
+    ax[2].plot([0.82/8.13], [54.5], 'o', color=BLUE, ms=5)
+    ax[2].set_xlabel('coupling g / omega_r'); ax[2].set_ylabel('Bloch-Siegert shift / 2pi (MHz)')
+    ax[2].set_title('Quantum Bloch-Siegert shift (qubit + LC resonator)'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XB82-1-bloch-siegert-shift')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

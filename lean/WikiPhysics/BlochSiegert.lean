@@ -74,7 +74,7 @@ theorem wres_solves (w0 O : ℝ) (hw : 0 < w0) :
   set s := Real.sqrt (1 + 3/4 * (O / w0) ^ 2) with hsdef
   have hO : O ^ 2 = w0 ^ 2 * (O / w0) ^ 2 := by field_simp
   rw [hO]
-  nlinarith [hs]
+  linear_combination (4 * w0 ^ 2 / 3) * hs
 
 /-- The resonance is shifted upward: `ω_res ≥ ω₀`. -/
 theorem wres_ge (w0 eps : ℝ) (hw : 0 < w0) (he : 0 ≤ eps) : w0 ≤ wres w0 eps := by
