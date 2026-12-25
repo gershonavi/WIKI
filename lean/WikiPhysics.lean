@@ -920,3 +920,4 @@ import WikiPhysics.BogoliubovInverseSquare
 import WikiPhysics.PlasmaLens
 import WikiPhysics.TammPlasmon
 import WikiPhysics.PlasmaEcho
+import WikiPhysics.ParticleVelocity
