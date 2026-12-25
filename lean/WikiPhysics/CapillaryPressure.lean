@@ -41,8 +41,8 @@ theorem tube_force_balance (r γ c P : ℝ) (hr : 0 < r) :
 
 theorem height_above_fwl (P dρ g h : ℝ) (hd : dρ * g ≠ 0) : P = dρ * g * h ↔ h = P / (dρ * g) := by
   constructor
-  · intro h1; rw [h1]; field_simp
-  · intro h1; rw [h1]; field_simp
+  · intro h1; rw [eq_div_iff hd]; linear_combination -h1
+  · intro h1; have h2 := (eq_div_iff hd).mp h1; linear_combination -h2
 
 theorem rect_channel (γ ct cb cl cr w d dx : ℝ) (hw : w ≠ 0) (hd : d ≠ 0) (hx : dx ≠ 0) :
     -(-(γ * ((ct + cb) * w + (cl + cr) * d) * dx)) / (w * d * dx)
