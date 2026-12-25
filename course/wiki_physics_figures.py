@@ -38452,6 +38452,31 @@ def _xc15():
     plt.tight_layout()
     save('XC15-1-calorimetry')
 
+@fig('XE16-1-cauchy-number')
+def _xe16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    M = np.linspace(0, 1, 300); g = 1.4
+    ax[0].plot(M, (1 + (g - 1) / 2 * M**2)**(1 / (g - 1)) - 1, color=BLUE, lw=2, label='exact isentropic rho0/rho - 1')
+    ax[0].plot(M, M**2 / 2, color=RED, ls='--', lw=2, label='Ca / 2 = M^2 / 2 (Bernoulli estimate)')
+    ax[0].axhline(0.05, color='gray', ls=':'); ax[0].axvline(0.3, color='gray', ls=':')
+    ax[0].text(0.32, 0.01, 'M = 0.3, Ca = 0.09:\nabout 5 % density change', fontsize=8)
+    ax[0].set_xlabel('Mach number M = sqrt(Ca)'); ax[0].set_ylabel('relative density change at stagnation')
+    ax[0].set_title('When is a flow compressible?'); ax[0].legend(fontsize=8)
+    T = np.linspace(-20, 40, 200) + 273.15; Rs = 287.05
+    ax[1].plot(T - 273.15, np.sqrt(1.4 * Rs * T), color=BLUE, lw=2, label='Laplace (adiabatic): sqrt(gamma p / rho)')
+    ax[1].plot(T - 273.15, np.sqrt(Rs * T), color=RED, lw=2, label='Newton (isothermal): sqrt(p / rho)')
+    ax[1].errorbar([20], [343.2], yerr=[0.5], fmt='ko', capsize=4, label='measured, 343.2 +- 0.5 m/s (our bar)')
+    ax[1].set_xlabel('air temperature (C)'); ax[1].set_ylabel('speed of sound (m/s)')
+    ax[1].set_title('Bulk modulus of air: K = gamma p, not p'); ax[1].legend(fontsize=8, loc='center right')
+    De = np.linspace(1, 200, 300); Kw = 2.2e9; c0 = 1483
+    for name, E, col in [('steel, E = 200 GPa', 200e9, BLUE), ('ductile iron, 170 GPa', 170e9, GREEN), ('PVC, E = 3 GPa', 3e9, RED)]:
+        ax[2].plot(De, c0 / np.sqrt(1 + Kw * De / E), color=col, lw=2, label=name)
+    ax[2].plot([20], [1342.6], 'ko'); ax[2].annotate('steel, D/e = 20: 1343 m/s', (20, 1342.6), textcoords='offset points', xytext=(10, 5), fontsize=8)
+    ax[2].set_xlabel('pipe diameter / wall thickness D/e'); ax[2].set_ylabel('pressure-wave speed (m/s)')
+    ax[2].set_title('Water hammer: Korteweg wave speed'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE16-1-cauchy-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

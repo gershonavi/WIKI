@@ -2672,3 +2672,8 @@
 - Joule's mechanical equivalent is stated as "4.184 J per calorie"; that is the modern definition of the thermochemical calorie, while Joule's 1850 result (772.692 ft·lbf per BTU) corresponds to about 4.157 J/cal.
 - In the constant-volume section the formula for ΔH is not stated (ΔH = ΔU + VΔP, and for reactions of ideal gases ΔH = ΔU + Δn_gas RT), although the variables are defined.
 - Status: proposed, not yet edited.
+
+## 714. Cauchy number
+- The article's sentence "It can be expressed as" ends without the formula; the definition Ca = ρu²/K (equal to M² since c² = K/ρ) is missing from the rendered text.
+- The article does not mention the relation Ca = M², the alternative convention that defines the Cauchy number as the square root (i.e. the Mach number), or the elastic version ρu²/E used for fluid–structure similarity.
+- Status: proposed, not yet edited.

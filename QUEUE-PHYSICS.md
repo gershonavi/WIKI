@@ -841,7 +841,7 @@
 - [x] Catoptrics
 - [x] Cauchy horizon
 - [x] Cauchy momentum equation
-- [ ] Cauchy number
+- [x] Cauchy number
 - [ ] Cauchy surface
 - [ ] Cauchy's equation
 - [ ] Causal contact
