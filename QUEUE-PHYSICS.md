@@ -825,7 +825,7 @@
 - [ ] Canonical quantum gravity
 - [ ] Capacitance–voltage profiling
 - [x] Capillary bridge
-- [ ] Capillary condensation
+- [x] Capillary condensation
 - [ ] Capillary length
 - [ ] Capillary number
 - [ ] Capillary pressure

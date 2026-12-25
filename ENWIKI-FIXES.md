@@ -2463,3 +2463,7 @@
 - The lead says the second derivatives can be expressed with "three material properties" but the table mixes α, κ_T and the raw derivatives (∂V/∂T)_P, (∂V/∂P)_T; the relation (∂V/∂T)_P = Vα, (∂V/∂P)_T = −Vκ_T should be stated.
 - The article has no reference to Bridgman's original paper (Phys. Rev. 3, 273 (1914)).
 - Status: proposed, not yet edited.
+
+## 676. Capillary condensation
+- The claim that capillary adhesion force "depends mainly on particle radius and is largely independent of humidity because surfaces are rough at the molecular scale" reverses the usual reasoning: the sphere–plane force 4πγR cosθ is volume- (hence humidity-) independent for smooth surfaces; molecular-scale roughness is what makes the measured force humidity-dependent (asperity bridges). Suggest rewording.
+- Status: proposed, not yet edited.

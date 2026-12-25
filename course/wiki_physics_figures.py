@@ -37092,6 +37092,42 @@ def _xc00():
     plt.tight_layout()
     save('XC00-1-bridgman-equations')
 
+@fig('XE01-1-capillary-condensation')
+def _xe01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Rg = 8.314462618
+    aW = 0.07197 * 18.07e-6 / (Rg * 298.15) * 1e9
+    rh = np.linspace(0.05, 0.98, 400)
+    ax[0].semilogy(rh * 100, 2 * aW / np.log(1 / rh), color=BLUE, lw=2, label='hemispherical meniscus, r = 2a / ln(p0/p)')
+    ax[0].semilogy(rh * 100, aW / np.log(1 / rh), color=RED, lw=2, label='cylindrical meniscus, r = a / ln(p0/p)')
+    ax[0].plot([50], [2 * aW / np.log(2)], 'o', color=BLUE); ax[0].annotate('1.51 nm at 50 %', (50, 1.51), textcoords='offset points', xytext=(-30, 12), fontsize=8)
+    ax[0].plot([90], [2 * aW / np.log(1 / 0.9)], 'o', color=BLUE); ax[0].annotate('9.96 nm at 90 %', (90, 9.96), textcoords='offset points', xytext=(-85, 6), fontsize=8)
+    ax[0].set_xlabel('relative humidity p / p0 (%)'); ax[0].set_ylabel('Kelvin radius of the pore (nm)')
+    ax[0].set_title('Water at 25 C: a = gamma Vm / RT = 0.525 nm'); ax[0].legend(fontsize=8, loc='upper left')
+    aN = 8.85e-3 * 34.7e-6 / (Rg * 77.35) * 1e9
+    x = np.linspace(0.3, 0.995, 500)
+    t = 0.354 * (5 / np.log(1 / x))**(1 / 3)
+    ax[1].plot(x, 2 * aN / np.log(1 / x), color=BLUE, ls='--', label='desorption, Kelvin only')
+    ax[1].plot(x, 2 * aN / np.log(1 / x) + t, color=BLUE, lw=2, label='desorption, Kelvin + film t')
+    ax[1].plot(x, aN / np.log(1 / x) + t, color=RED, lw=2, label='adsorption (Cohan), Kelvin + film t')
+    ax[1].plot(x, t, color=GREY, label='film thickness t (Halsey)')
+    ax[1].set_ylim(0, 15); ax[1].set_xlabel('relative pressure p / p0'); ax[1].set_ylabel('pore radius filled / emptied (nm)')
+    ax[1].set_title('Nitrogen at 77 K in cylindrical pores'); ax[1].legend(fontsize=8, loc='upper left')
+    rp = np.linspace(1.5, 12, 3000); w = np.exp(-0.5 * ((rp - 5) / 0.6)**2); w /= w.sum()
+    P = np.linspace(0.3, 0.99, 300)
+    def filled(p, cyl):
+        tt = 0.354 * (5 / np.log(1 / p))**(1 / 3)
+        rc = (aN if cyl else 2 * aN) / np.log(1 / p) + tt
+        film = np.sum(w * (1 - ((rp - tt).clip(0) / rp)**2))
+        return np.sum(w * (rp <= rc)) + film * (1 - np.sum(w * (rp <= rc)))
+    ads = [filled(p, True) for p in P]; des = [filled(p, False) for p in P]
+    ax[2].plot(P, ads, color=RED, lw=2, label='adsorption branch')
+    ax[2].plot(P, des, color=BLUE, lw=2, label='desorption branch')
+    ax[2].set_xlabel('relative pressure p / p0'); ax[2].set_ylabel('fraction of pore volume filled')
+    ax[2].set_title('Model isotherm: pores of radius 5 +- 0.6 nm'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XE01-1-capillary-condensation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
