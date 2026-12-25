@@ -878,7 +878,7 @@
 - [x] Chiral perturbation theory
 - [x] Chiral symmetry breaking
 - [x] Chirality (physics)
-- [ ] Chirped pulse amplification
+- [x] Chirped pulse amplification
 - [ ] Chord (aeronautics)
 - [ ] CHSH inequality
 - [ ] Circuit quantum electrodynamics

@@ -39443,6 +39443,35 @@ def _xd10():
     plt.tight_layout()
     save('XD10-1-breit-equation')
 
+@fig('XG04-1-chirped-pulse-amplification')
+def _xg04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(-120, 120, 4000)
+    w0 = 2 * np.pi * 0.375
+    tau0 = 30.0; s0 = tau0 / (2 * np.sqrt(2 * np.log(2)))
+    ax[0].plot(t, np.exp(-t**2 / (4 * s0**2)) * np.cos(w0 * t) + 2.4, color=BLUE, lw=1)
+    tau1 = 150.0; s1 = tau1 / (2 * np.sqrt(2 * np.log(2))); b = 0.006
+    ax[0].plot(t, 0.45 * np.exp(-t**2 / (4 * s1**2)) * np.cos(w0 * t + b * t**2), color=RED, lw=1)
+    ax[0].text(-115, 3.1, 'short pulse (30 fs, illustrative)', fontsize=8, color=BLUE)
+    ax[0].text(-115, 0.7, 'stretched and chirped: frequency rises with time', fontsize=8, color=RED)
+    ax[0].set_xlabel('time (fs)'); ax[0].set_yticks([]); ax[0].set_title('Stretching by group-delay dispersion')
+    stages = ['oscillator\n30 fs, 5 nJ', 'stretched\n300 ps', 'amplified\n300 ps, 1 J', 'compressed (vacuum)\n30 fs, 1 J', 'without CPA\n30 fs, 1 J']
+    I = [5e-9 / 30e-15 / 1e-4 * 1e-4, 5e-9 / 300e-12, 1 / 300e-12, 1 / 30e-15, 1 / 30e-15]
+    cols = [GREY, GREY, BLUE, GREEN, RED]
+    ax[1].bar(range(5), np.array(I) / 1.0, color=cols, log=True)
+    ax[1].axhline(1e10, color='k', ls='--'); ax[1].text(-0.4, 1.6e10, 'damage / self-focusing ~ GW/cm^2 (beam area 1 cm^2)', fontsize=8)
+    ax[1].set_xticks(range(5)); ax[1].set_xticklabels(stages, fontsize=8)
+    ax[1].set_ylabel('peak intensity in a 1 cm^2 beam (W/cm^2)'); ax[1].set_title('Keep the intensity low inside the amplifier', pad=12); ax[1].set_ylim(1, 1e15)
+    yr = [1962, 1965, 1970, 1975, 1985, 1988, 1992, 1996, 2000, 2004, 2008, 2019, 2021]
+    Iy = [1e12, 1e14, 1e15, 1e15, 1e15, 1e18, 1e19, 1e20, 1e21, 2e22, 2e22, 5e22, 1.1e23]
+    ax[2].semilogy(yr, Iy, 'o-', color=BLUE)
+    ax[2].axvline(1985, color=RED, ls='--'); ax[2].text(1986, 1e13, 'CPA (Strickland\nand Mourou, 1985)', fontsize=8, color=RED)
+    ax[2].text(1962, 3e15, 'plateau: amplifier damage', fontsize=8)
+    ax[2].set_xlabel('year'); ax[2].set_ylabel('highest focused intensity (W/cm^2, approx.)')
+    ax[2].set_title('Focused laser intensity over time (approximate milestones)')
+    plt.tight_layout()
+    save('XG04-1-chirped-pulse-amplification')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

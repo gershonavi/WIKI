@@ -2826,3 +2826,9 @@
 - The Brown–Ravenhall problem (1951, continuum dissolution) and the no-pair projection used in practice should be mentioned as the main limitation.
 - A worked application, e.g. the positronium ground-state splitting (4/12 spin–spin + 3/12 annihilation = 7/12 α⁴mc² ≈ 204.39 GHz at lowest order vs 203.39 GHz measured), would make the article concrete.
 - Status: proposed, not yet edited.
+
+## 742. Chirped pulse amplification
+- The motivation section speaks of beams "exceeding 700 GW/cm²" without saying in which medium or for which pulse duration; the damage/self-focusing limit is better expressed through the B-integral B = (2π/λ)∫n₂I dz ≲ 3–5, which the article does not mention.
+- The article gives no formula for the stretching itself (τ = τ₀√(1+(4 ln2 φ₂/τ₀²)²) for a Gaussian pulse) or for the grating-pair dispersion (Treacy 1969), although it discusses both qualitatively.
+- The radar origin of pulse compression (chirped radar of the 1950s), which inspired Strickland and Mourou, is not mentioned.
+- Status: proposed, not yet edited.
