@@ -2430,3 +2430,10 @@
 - "the notion an invariant (quantum) metric operator x_k x^k + p_k p^k" (missing "of"), and the expression is dimensionally inconsistent without a fundamental length/momentum scale.
 - Caianiello's maximal acceleration is mentioned without its formula (a_max = 2mc³/ħ).
 - Status: proposed, not yet edited.
+
+## 671. Born series
+- "In general the n-th Born approximation takes n-terms of the series into account" — it includes the free term plus n terms of order V¹…Vⁿ, i.e. n + 1 terms (the first Born approximation already has two).
+- "The speed of convergence and radius of convergence of the Born series are related to eigenvalues of the operator G0V" — it should state the actual criterion: convergence iff all eigenvalues of G0(E)V have modulus < 1, and that a bound state at E_b means an eigenvalue 1, so the series diverges at low energies for any potential with a bound state.
+- The article has no worked example; the 1D delta potential gives an exactly geometric series r = Σ (iβ)ⁿ (β = mα/ħ²k) that converges iff E > |E_bound|, which makes the abstract statement concrete.
+- The first-Born formula f(q) = −(m/2πħ²) Ṽ(q) (e.g. Yukawa → Rutherford) is missing.
+- Status: proposed, not yet edited.

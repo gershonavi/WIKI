@@ -782,7 +782,7 @@
 - [x] Boltzmann relation
 - [x] Bootstrap model
 - [x] Born reciprocity
-- [ ] Born series
+- [x] Born series
 - [ ] Borrmann effect
 - [ ] Bose–Einstein condensation of polaritons
 - [ ] Bose–Einstein correlations
