@@ -30,8 +30,7 @@ theorem parcel_oscillation (A N t : ℝ) :
     have h2 := (h1.sin).const_mul (A * N)
     have h3 := h2.neg
     convert h3 using 1
-    · funext s; ring
-    · ring
+    ring
   · have h1 : HasDerivAt (fun s => N * s) N t := by
       simpa using (hasDerivAt_id t).const_mul N
     have h2 := (h1.cos).const_mul A
