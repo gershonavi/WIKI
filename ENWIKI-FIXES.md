@@ -3301,3 +3301,7 @@ Status: proposed, not yet edited.
 
 ## 838. Симметрия Фока в теории атома водорода
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Fock (1935), Bargmann (1936), Pauli (1926) and Bander–Itzykson, and no line-by-line comparison was possible.
+
+## 839. Плотность потока энергии
+(ru.wikipedia) The ru.wikipedia article "Плотность потока энергии" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from Umov (1874), Poynting (1884), Jackson, the Feynman Lectures vol. II and Kinsler et al.
+Status: proposed, not yet edited.

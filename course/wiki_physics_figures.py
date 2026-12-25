@@ -42463,6 +42463,35 @@ def _xh10():
     plt.tight_layout()
     save('XH10-1-fock-symmetry')
 
+@fig('XG23-1-energy-flux-density')
+def _xg23():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.add_patch(plt.Rectangle((0, -0.25), 4, 0.5, color='orange', alpha=0.5))
+    A.text(1.3, -0.08, 'resistive wire, current I', fontsize=8)
+    for x0 in np.linspace(0.4, 3.6, 5):
+        A.annotate('', xy=(x0, 0.3), xytext=(x0, 1.1), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+        A.annotate('', xy=(x0, -0.3), xytext=(x0, -1.1), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    A.annotate('', xy=(4.4, 1.3), xytext=(3.2, 1.3), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+    A.text(3.2, 1.4, 'E (along wire)', fontsize=8, color=BLUE)
+    A.text(0.0, 1.25, 'S = E x H points into the wire', fontsize=8, color=RED)
+    A.text(0.0, -1.45, 'flux through surface = V I = Joule heat', fontsize=8)
+    A.set_xlim(-0.3, 4.6); A.set_ylim(-1.6, 1.7); A.axis('off'); A.set_title('Poynting vector around a resistor')
+    x = np.linspace(0, 4, 400); c = 1.0
+    for tt, col in [(0, BLUE), (1, GREEN), (2, RED)]:
+        w = np.exp(-((x - 0.8 - c * tt) / 0.3)**2)
+        ax[1].plot(x, w, color=col, lw=2, label='energy density, t = %d' % tt)
+        ax[1].plot(x, c * w, color=col, lw=1, ls=':')
+    ax[1].set_xlabel('position'); ax[1].set_ylabel('w (solid), S = c w (dotted)')
+    ax[1].set_title('Travelling pulse: dw/dt + dS/dx = 0'); ax[1].legend(fontsize=8)
+    names = ['sound, 60 dB', 'window, 20 K', 'sunlight at Earth', 'laser pointer, 1 mm spot', 'wire surface, 10 A, 1 V/m', 'solar surface']
+    vals = [1e-6, 114, 1361, 1273, 1592, 6.3e7]
+    ax[2].barh(range(len(vals)), np.log10(vals), color=BLUE)
+    ax[2].set_yticks(range(len(vals))); ax[2].set_yticklabels(names, fontsize=8)
+    ax[2].set_xlabel('log10( energy flux density / (W/m^2) )'); ax[2].set_title('Typical energy flux densities')
+    plt.tight_layout()
+    save('XG23-1-energy-flux-density')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

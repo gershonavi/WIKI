@@ -1,0 +1,59 @@
+'''צפיפות שטף אנרגיה''' (ברוסית: '''Плотность потока энергии'''; באנגלית: '''energy flux density''') היא גודל [[וקטור|וקטורי]] שמתאר את זרימת ה[[אנרגיה]] בנקודה: כיוונו הוא כיוון זרימת האנרגיה, וגודלו הוא האנרגיה שעוברת ביחידת זמן דרך יחידת שטח הניצבת לכיוון זה. היחידה שלה ב-SI היא וואט למטר רבוע (W/m²). המושג הכללי הוכנס ב-1874 על ידי הפיזיקאי הרוסי ניקולאי אומוב לגבי גלים בתווכים אלסטיים ובנוזלים, ולכן בספרות הרוסית הוא נקרא '''וקטור אומוב'''. ב-1884 גזר ג'ון הנרי פוינטינג את הביטוי לשדה האלקטרומגנטי, '''[[וקטור פוינטינג]]''' <math>\mathbf S = \mathbf E\times\mathbf H</math> (ובספרות הרוסית: וקטור אומוב–פוינטינג). הערך הממוצע בזמן של גודל צפיפות השטף בגל נקרא '''[[עוצמה (פיזיקה)|עוצמה]]''' או אינטנסיביות. צורות נוספות של המושג הן שטף החום <math>\mathbf q</math> בהולכת חום, ו[[הקרנה (רדיומטריה)|ההקרנה]] (irradiance) ברדיומטריה.
+
+[[קובץ:XG23-1-energy-flux-density.svg|ממוזער|900px|משמאל: וקטור פוינטינג סביב תיל שזורם בו זרם. השדה החשמלי לאורך התיל והשדה המגנטי סביבו יוצרים זרימת אנרגיה '''פנימה''' מהשדה אל התיל, ושטף זה דרך פני התיל שווה לחום ג'אול <math>VI</math>. במרכז: פולס של צפיפות אנרגיה שנע במהירות c, ושטף האנרגיה שלו <math>S = cw</math>; משוואת הרציפות <math>\partial w/\partial t + \partial S/\partial x = 0</math>. מימין: צפיפויות שטף אנרגיה אופייניות מהדוגמאות בערך, בסקלה לוגריתמית.]]
+
+== הגדרה ומשוואת הרציפות ==
+'''צעד 1 — הגדרה.''' ניקח משטח קטן <math>dA</math> עם וקטור יחידה ניצב <math>\hat{\mathbf n}</math>. אם בזמן <math>dt</math> עוברת דרכו אנרגיה <math>dW</math>, אז <math>dW = \mathbf S\cdot\hat{\mathbf n}\,dA\,dt</math>. ההספק דרך משטח כלשהו הוא השטף של <math>\mathbf S</math>: <math>P = \oint\mathbf S\cdot d\mathbf A</math>.
+'''צעד 2 — צפיפות כפול מהירות.''' אם אנרגיה בצפיפות <math>w</math> (ג'אול למטר מעוקב) נעה במהירות <math>\mathbf v</math>, אז בזמן <math>dt</math> עוברת דרך <math>dA</math> האנרגיה שבגליל בנפח <math>v\,dt\,dA</math>. לכן
+:<math>\mathbf S = w\,\mathbf v.</math>
+זו הצורה שבה אומוב הגדיר את המושג. בגל, <math>\mathbf v</math> היא [[מהירות חבורה|מהירות החבורה]], כלומר המהירות שבה האנרגיה נעה.
+'''צעד 3 — שימור אנרגיה (משוואת הרציפות).''' ניקח נפח <math>V</math> שסגור במשטח <math>\partial V</math>. האנרגיה בנפח קטנה בקצב שבו היא יוצאת דרך המשטח, ועוד הקצב שבו היא "נצרכת" בתוכו (חום, עבודה על מטענים) — <math>p</math> ליחידת נפח:
+:<math>\frac{d}{dt}\int_Vw\,dV = -\oint_{\partial V}\mathbf S\cdot d\mathbf A - \int_Vp\,dV.</math>
+לפי [[משפט הדיברגנץ]], <math>\oint\mathbf S\cdot d\mathbf A = \int\nabla\cdot\mathbf S\,dV</math>, ומאחר שהשוויון חל על כל נפח, הוא חל גם נקודתית:
+:<math>\frac{\partial w}{\partial t} + \nabla\cdot\mathbf S = -p.</math>
+'''דוגמה — פולס נע.''' אם <math>w(x,t) = f(x - ct)</math> (פולס שנע במהירות c בלי לשנות צורה) ו-<math>S = c\,f(x - ct)</math>, אז <math>\partial w/\partial t = -cf'</math> ו-<math>\partial S/\partial x = cf'</math>, וסכומם אפס: האנרגיה רק נעה, ולא נוצרת ולא נעלמת.
+
+== גלים מכניים: וקטור אומוב ==
+'''צעד 1 — צפיפות האנרגיה בגל קול.''' בגל מישורי הרמוני <math>\xi = A\cos(\omega t - kx)</math>, מהירות החלקיקים היא <math>\dot\xi = -A\omega\sin(\omega t - kx)</math>, וצפיפות האנרגיה הקינטית <math>\frac12\rho\dot\xi^2</math>. בגל נע, האנרגיה הפוטנציאלית (הדחיסה) שווה בכל רגע לקינטית, ולכן <math>w = \rho A^2\omega^2\sin^2(\omega t - kx)</math>. הממוצע בזמן של <math>\sin^2</math> הוא 1/2, ולכן <math>\langle w\rangle = \frac12\rho A^2\omega^2</math>.
+'''צעד 2 — העוצמה.''' האנרגיה נעה במהירות הקול c, ולכן <math>I = \langle w\rangle c = \frac12\rho c\,\omega^2A^2</math>. במונחי משרעת הלחץ, <math>p_0 = \rho c\omega A</math>: <math>I = p_0^2/(2\rho c)</math>. הגודל <math>\rho c</math> נקרא '''העכבה האקוסטית''' של התווך.
+'''דוגמה — שיחה רגילה, 60 dB.''' <math>I = 10^{-12}\times10^{60/10} = 10^{-6}</math> W/m². באוויר, <math>\rho c = 1.204\times343 = 413</math> Pa·s/m. משרעת הלחץ: <math>p_0 = \sqrt{2\rho cI} = \sqrt{2\times413\times10^{-6}} = 0.0287</math> פסקל — פחות משלוש עשר-מיליוניות של הלחץ האטמוספרי. ב-1 kHz, משרעת התזוזה של מולקולות האוויר היא <math>A = \sqrt{2I/(\rho c\omega^2)} = 1.1\times10^{-8}</math> מ', 11 ננומטר בלבד.
+
+== השדה האלקטרומגנטי: וקטור פוינטינג ==
+'''צעד 1 — העבודה על מטענים.''' השדה החשמלי עושה עבודה על זרם בקצב <math>\mathbf J\cdot\mathbf E</math> ליחידת נפח (השדה המגנטי אינו עושה עבודה).
+'''צעד 2 — הצבת חוק אמפר–מקסוול.''' <math>\mathbf J = \nabla\times\mathbf H - \partial\mathbf D/\partial t</math>, ולכן <math>\mathbf J\cdot\mathbf E = \mathbf E\cdot(\nabla\times\mathbf H) - \mathbf E\cdot\partial\mathbf D/\partial t</math>.
+'''צעד 3 — זהות וקטורית.''' <math>\nabla\cdot(\mathbf E\times\mathbf H) = \mathbf H\cdot(\nabla\times\mathbf E) - \mathbf E\cdot(\nabla\times\mathbf H)</math>, ולפי [[חוק פאראדיי]] <math>\nabla\times\mathbf E = -\partial\mathbf B/\partial t</math>. לכן <math>\mathbf E\cdot(\nabla\times\mathbf H) = -\mathbf H\cdot\partial\mathbf B/\partial t - \nabla\cdot(\mathbf E\times\mathbf H)</math>.
+'''צעד 4 — משפט פוינטינג.''' בתווך ליניארי, <math>\mathbf E\cdot\partial\mathbf D/\partial t + \mathbf H\cdot\partial\mathbf B/\partial t = \partial u/\partial t</math>, עם <math>u = \frac12(\mathbf E\cdot\mathbf D + \mathbf H\cdot\mathbf B)</math>. בהצבה:
+:<math>\frac{\partial u}{\partial t} + \nabla\cdot(\mathbf E\times\mathbf H) = -\mathbf J\cdot\mathbf E,</math>
+וזו בדיוק משוואת הרציפות עם <math>\mathbf S = \mathbf E\times\mathbf H</math>.
+'''גל מישורי.''' בריק, <math>|\mathbf H| = E/(\mu_0c)</math> ו-<math>\mathbf S</math> בכיוון ההתקדמות. עבור <math>E = E_0\cos(\omega t - kz)</math>, <math>S = \varepsilon_0cE_0^2\cos^2(\omega t - kz)</math>, ובממוצע <math>I = \frac12\varepsilon_0cE_0^2</math>.
+'''דוגמה — אור השמש.''' ליד כדור הארץ <math>I = 1361</math> W/m² ([[הקבוע הסולארי]]). משרעת השדה: <math>E_0 = \sqrt{2I/(\varepsilon_0c)} = \sqrt{2\times1361/(8.854\times10^{-12}\times3.00\times10^8)} = 1013</math> V/m, ו-<math>B_0 = E_0/c = 3.4</math> μT (כעשירית מהשדה המגנטי של כדור הארץ). כל ההספק שהשמש פולטת עובר דרך כדור ברדיוס יחידה אסטרונומית אחת: <math>L = 4\pi r^2I = 4\pi\times(1.496\times10^{11})^2\times1361 = 3.83\times10^{26}</math> וואט — זו [[בהירות (אסטרונומיה)|הבהירות]] של השמש. לגל יש גם תנע בצפיפות <math>\mathbf S/c^2</math>, ולכן הוא מפעיל [[לחץ קרינה]]: על משטח בולע, <math>I/c = 1361/(3.00\times10^8) = 4.54</math> μPa.
+'''דוגמה — מצביע לייזר.''' 1 מיליוואט שממוקד לכתם בקוטר 1 מ"מ: <math>I = 10^{-3}/(\pi\times(5\times10^{-4})^2) = 1273</math> W/m² — קרוב לעוצמת אור השמש, ולכן הסכנה לעין כשמסתכלים ישירות לתוך הקרן.
+'''דוגמה מפתיעה — התיל.''' בתיל ברדיוס <math>a</math> ובאורך <math>L</math>, שזורם בו זרם <math>I</math> תחת מתח <math>V</math>, השדה החשמלי על פני התיל הוא <math>V/L</math> (לאורכו), והשדה המגנטי <math>I/2\pi a</math> (סביבו, לפי [[חוק אמפר]]). וקטור פוינטינג <math>\mathbf E\times\mathbf H</math> מכוון '''פנימה''', בגודל <math>S = (V/L)(I/2\pi a)</math>. ההספק דרך כל המעטפת: <math>S\cdot2\pi aL = VI</math> — בדיוק חום ג'אול. לכן, בתמונה של שדות, האנרגיה שמחממת נגד '''אינה זורמת בתוך התיל עם האלקטרונים''', אלא בשדה שסביבו, ונכנסת לתיל מהצד. מספרית: זרם של 10 אמפר בתיל ברדיוס 1 מ"מ, עם שדה של 1 V/m לאורכו, נותן <math>S = 1\times10/(2\pi\times10^{-3}) = 1592</math> W/m² על פני התיל.
+
+== שטף חום ==
+ב[[הולכת חום]], [[חוק פורייה]] קובע <math>\mathbf q = -\kappa\nabla T</math>: צפיפות שטף החום פרופורציונית למפל הטמפרטורה. '''דוגמה — חלון:''' זכוכית בעובי 4 מ"מ (<math>\kappa = 0.8</math> W/(m·K)) והפרש טמפרטורות של 20 K. בחישוב נאיבי, <math>q = 0.8\times20/0.004 = 4000</math> W/m². בפועל רוב ההתנגדות לחום נמצאת בשכבות האוויר הדקות שעל פני הזכוכית: ההתנגדויות התרמיות מתחברות בטור, <math>R = 0.13 + 0.04 + 0.004/0.8 = 0.175</math> m²·K/W, ולכן <math>q = \Delta T/R = 20/0.175 = 114</math> W/m², פי 35 פחות.
+
+== שטף אנרגיה וחוק ריבוע המרחק ==
+ממקור נקודתי שפולט הספק <math>P</math> באופן איזוטרופי, ובלי בליעה, אותו הספק עובר דרך כל כדור סביבו, ולכן <math>S(r) = P/4\pi r^2</math>. זהו [[חוק ריבוע המרחק]] של עוצמת האור, הקול והקרינה. על פני השמש (רדיוס <math>6.96\times10^8</math> מ'), <math>S = 3.83\times10^{26}/(4\pi\times(6.96\times10^8)^2) = 6.3\times10^7</math> W/m², פי 46,000 בערך מאשר ליד כדור הארץ, כמו היחס <math>(r_{\rm AU}/R_\odot)^2 = 215^2</math>.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/EnergyFluxDensity.lean EnergyFluxDensity.lean]. '''אין בקובץ אקסיומה ניסיונית''': הקבוע הסולארי והמרחק לשמש משמשים כקלט. מוכח: שפולס נע <math>w = f(x - ct)</math> עם <math>S = cf(x - ct)</math> מקיים את משוואת הרציפות (כולל הנגזרות); ששטף פוינטינג דרך פני תיל שווה ל-<math>VI</math>; שמשרעת השדה באור השמש היא בין 1012 ל-1013 V/m; שבהירות השמש היא בין <math>3.82\times10^{26}</math> ל-<math>3.84\times10^{26}</math> וואט; שלחץ הקרינה הוא בין 4.53 ל-4.55 μPa; שמשרעת הלחץ בקול של 60 dB היא בין 0.0287 ל-0.0288 פסקל; ושצפיפות שטף החום בחלון היא <math>800/7\approx114</math> W/m².
+
+== ראו גם ==
+* [[וקטור פוינטינג]]
+* [[עוצמה (פיזיקה)]]
+* [[הקרנה (רדיומטריה)]]
+* [[לחץ קרינה]]
+* [[חוק פורייה]]
+* [[גל מישורי סינוסי]]
+* [[שטף חשמלי]]
+
+== ביבליוגרפיה ==
+* Н. А. Умов, ''Уравнения движения энергии в телах'', Одесса, 1874.
+* J. H. Poynting, "On the transfer of energy in the electromagnetic field", ''Philosophical Transactions of the Royal Society'' 175, 343–361 (1884).
+* J. D. Jackson, ''Classical Electrodynamics'', 3rd ed., Wiley, 1999.
+* R. P. Feynman, R. B. Leighton, M. Sands, ''The Feynman Lectures on Physics'', vol. II, ch. 27, Addison-Wesley, 1964.
+* L. E. Kinsler, A. R. Frey, A. B. Coppens, J. V. Sanders, ''Fundamentals of Acoustics'', 4th ed., Wiley, 2000.
+
+[[קטגוריה:אנרגיה]]
+[[קטגוריה:אלקטרומגנטיות]]
