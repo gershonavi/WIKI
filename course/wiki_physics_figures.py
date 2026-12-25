@@ -40280,6 +40280,34 @@ def _xf19():
     plt.tight_layout()
     save('XF19-1-charge-exchange')
 
+@fig('XJ06-1-one-electron')
+def _xj06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    labs = ['no repulsion', '1st-order\nrepulsion', 'variational\nzeta = 27/16', 'Hartree-Fock', 'experiment']
+    vals = [-108.85, -74.83, -77.49, -77.87, -79.005]
+    cols = ['gray', ORANGE, GREEN, BLUE, RED]
+    ax[0].bar(range(5), vals, color=cols)
+    for i, v in enumerate(vals):
+        ax[0].text(i, v - 3, f'{v:.2f}', ha='center', fontsize=8)
+    ax[0].set_ylim(-115, -60); ax[0].set_xticks(range(5)); ax[0].set_xticklabels(labs, fontsize=8)
+    ax[0].set_ylabel('helium ground-state energy (eV)'); ax[0].set_title('Approximations for He')
+    z = np.linspace(1.0, 2.4, 300); Z = 2
+    E = z**2 - 2*Z*z + 5/8*z
+    ax[1].plot(z, E, color=BLUE)
+    ax[1].plot([27/16], [-(27/16)**2], 'o', color=RED); ax[1].text(1.72, -2.84, 'zeta = 27/16, E = -2.848 Ha', fontsize=8)
+    ax[1].axhline(-2.9037, color='gray', ls=':', label='exact -2.9037 Ha')
+    ax[1].set_xlabel('effective charge zeta'); ax[1].set_ylabel('E (hartree)'); ax[1].set_title('Variational screening')
+    ax[1].legend(fontsize=8)
+    atoms = ['He', 'Li', 'Be', 'Ne']
+    koop = [24.98, 5.34, 8.41, 23.14]; exp_ = [24.59, 5.39, 9.32, 21.56]
+    xx = np.arange(4)
+    ax[2].bar(xx - 0.2, koop, 0.4, color=BLUE, label='-epsilon (Hartree-Fock, Koopmans)')
+    ax[2].bar(xx + 0.2, exp_, 0.4, color=RED, label='measured first ionisation energy')
+    ax[2].set_xticks(xx); ax[2].set_xticklabels(atoms); ax[2].set_ylabel('eV'); ax[2].set_title("Koopmans' theorem")
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ06-1-one-electron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

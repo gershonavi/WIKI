@@ -2964,3 +2964,9 @@
 - The article gives no numbers at all (no cross sections, no energy defect, no example line); the classical over-barrier estimate R_c = (1 + 2√q)/I (σ ≈ 1.6 × 10⁻¹⁴ cm² for O⁸⁺ + H) and the CXRS workhorse line C VI n = 8 → 7 at 529 nm would make the mechanism and the diagnostic concrete.
 - Resonant charge exchange (H⁺ + H, ΔE = 0) and the Massey adiabatic criterion, central to the energy dependence of the cross section, are not mentioned.
 - Status: proposed, not yet edited.
+
+## 768. Одноэлектронное приближение
+- (ru.wikipedia) A worked example of the hierarchy of one-electron approximations for helium (no repulsion −108.8 eV; first order −74.8 eV; screened orbital ζ = 27/16, −77.49 eV; Hartree–Fock −77.87 eV; experiment −79.005 eV) would show concretely what the approximation captures and the size of the correlation energy (1.14 eV).
+- (ru.wikipedia) The distinction between the Hartree and Hartree–Fock self-consistent fields (exchange term) and the Kohn–Sham reformulation in DFT should be explained.
+- (ru.wikipedia) Koopmans' theorem and the known failures (strongly correlated systems such as Mott insulators; band-gap underestimation in LDA) deserve mention.
+- Status: proposed, not yet edited.
