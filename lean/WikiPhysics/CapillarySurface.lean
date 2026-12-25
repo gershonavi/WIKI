@@ -37,7 +37,7 @@ theorem area_integrand_variation (a b : ℝ) :
   convert h5 using 1
   simp
   field_simp
-  ring
+  try ring
 
 theorem pressure_from_boundary_circle (r c : ℝ) (hr : r ≠ 0) :
     2 * Real.pi * r * c / (Real.pi * r ^ 2) = 2 * c / r := by
