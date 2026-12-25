@@ -854,3 +854,4 @@ import WikiPhysics.WienerExperiment
 import WikiPhysics.AcoustoelectronicInteraction
 import WikiPhysics.ThreeHalvesLaw
 import WikiPhysics.LammertExperiment
+import WikiPhysics.AnisotropicMagnetoresistance
