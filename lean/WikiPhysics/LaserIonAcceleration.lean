@@ -15,10 +15,10 @@ theorem a0_value : (855 / 1000 : ℝ) * (8 / 10) * Real.sqrt 100 = 684 / 100 := 
   rw [show (100:ℝ) = 10 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
   norm_num
 
-/-- Ponderomotive scaling `T_h = m c² (√(1 + a0²/2) - 1)`: √(1 + 6.84²/2) ∈ (4.93, 4.94),
+/-- Ponderomotive scaling `T_h = m c² (√(1 + a0²/2) - 1)`: √(1 + 6.84²/2) ∈ (4.938, 4.939),
 so T_h ∈ (2.01, 2.02) MeV with m c² = 0.511 MeV. -/
-theorem sqrt_bound : (4.93:ℝ) < Real.sqrt (1 + (684 / 100) ^ 2 / 2) ∧
-    Real.sqrt (1 + (684 / 100) ^ 2 / 2) < 4.94 := by
+theorem sqrt_bound : (4.938:ℝ) < Real.sqrt (1 + (684 / 100) ^ 2 / 2) ∧
+    Real.sqrt (1 + (684 / 100) ^ 2 / 2) < 4.939 := by
   constructor
   · rw [Real.lt_sqrt (by norm_num)]; norm_num
   · rw [Real.sqrt_lt' (by norm_num)]; norm_num
