@@ -58,8 +58,7 @@ theorem puddle (ρ g γ ℓ θ : ℝ) (hℓ : ℓ ^ 2 * (ρ * g) = γ) :
   have hc : Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
     have := Real.cos_sq_half θ
     have h2 := Real.sin_sq_add_cos_sq (θ / 2)
-    rw [show θ = 2 * (θ / 2) by ring, Real.cos_two_mul]
-    nlinarith
+    linarith
   rw [hc, ← hℓ]
   ring
 
