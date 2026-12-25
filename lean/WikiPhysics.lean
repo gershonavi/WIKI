@@ -731,3 +731,4 @@ import WikiPhysics.CassiniLaws
 import WikiPhysics.CParity
 import WikiPhysics.BrownianRatchet
 import WikiPhysics.CatState
+import WikiPhysics.BosonicField
