@@ -40445,6 +40445,39 @@ def _xf21():
     plt.tight_layout()
     save('XF21-1-charge-ordering')
 
+@fig('XJ09-1-poschl-teller')
+def _xj09():
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-5, 5, 600); s = 3
+    ax[0].plot(x, -s*(s + 1)/np.cosh(x)**2, color='black', label='V = -12 sech^2 x')
+    wf = [1/np.cosh(x)**3, np.tanh(x)/np.cosh(x)**2, (5*np.tanh(x)**2 - 1)/np.cosh(x)]
+    for n, (psi, col) in enumerate(zip(wf, [BLUE, GREEN, RED])):
+        E = -(s - n)**2
+        ax[0].plot(x, E + 1.5*psi/np.abs(psi).max(), color=col, label=f'n = {n}, E = {E}')
+        ax[0].hlines(E, -5, 5, color=col, lw=0.5, ls=':')
+    ax[0].set_xlabel('x (units 1/alpha)'); ax[0].set_ylabel('energy (hbar^2 alpha^2 / 2m)'); ax[0].set_title('s = 3: three bound states')
+    ax[0].legend(fontsize=8, loc='lower right')
+    k = np.linspace(0.01, 1.2, 300)
+    for ss, col in [(2, GREEN), (2.25, ORANGE), (2.5, RED)]:
+        T = np.sinh(np.pi*k)**2/(np.sinh(np.pi*k)**2 + np.cos(np.pi*(2*ss + 1)/2)**2)
+        ax[1].plot(k, T, color=col, label=f's = {ss}')
+        for kk in (0.2, 0.5, 0.9):
+            L = 20.0
+            y0 = np.array([np.exp(1j*kk*L), 1j*kk*np.exp(1j*kk*L)], dtype=complex)
+            sol = solve_ivp(lambda xx, y: [y[1], (-ss*(ss + 1)/np.cosh(xx)**2 - kk*kk)*y[0]], [L, -L], y0, rtol=1e-10, atol=1e-12)
+            p, dp = sol.y[0, -1], sol.y[1, -1]
+            A = (p + dp/(1j*kk))/2*np.exp(1j*kk*L)
+            ax[1].plot([kk], [1/abs(A)**2], 'o', color=col)
+    ax[1].set_xlabel('k (units alpha)'); ax[1].set_ylabel('transmission T'); ax[1].set_title('Reflectionless at integer s')
+    ax[1].legend(fontsize=8)
+    sv = np.linspace(0.01, 5, 500)
+    ax[2].step(sv, np.ceil(sv), where='post', color=BLUE, label='number of bound states')
+    ax2 = ax[2].twinx(); ax2.plot(sv, -sv**2, color=RED, label='E_0 = -s^2'); ax2.set_ylabel('E_0', color=RED)
+    ax[2].set_xlabel('s'); ax[2].set_ylabel('number of bound states', color=BLUE); ax[2].set_title('Levels vs depth s(s+1)')
+    plt.tight_layout()
+    save('XJ09-1-poschl-teller')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

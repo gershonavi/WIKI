@@ -2991,3 +2991,9 @@
 - The Senn, Wright & Attfield structure solution is dated 2011 in the text but was published in Nature 481 (2012) 173 (online December 2011).
 - The table entry "Y0.5NiO3" looks like a typo for a rare-earth nickelate formula (e.g. YNiO3, T_MI ≈ 582 K).
 - Status: proposed, not yet edited.
+
+## 773. Потенциал Пёшль — Теллера
+- (ru.wikipedia) The ground state ψ₀ = sechˢ(αx) with E₀ = −(ħ²α²/2m)s² can be verified in three lines and should be shown, together with the full spectrum E_n = −(ħ²α²/2m)(s − n)² from shape invariance (superpotential W = s tanh x).
+- (ru.wikipedia) The transmission coefficient T = sinh²(πk/α)/[sinh²(πk/α) + cos²(π(2s + 1)/2)] and the reflectionless property for integer s (T = 1 at all energies) deserve explicit treatment, with the link to KdV multi-soliton solutions via inverse scattering.
+- (ru.wikipedia) A check of the original trigonometric form: κ = λ = 1 reduces it to the infinite square well with E_n = ħ²π²(n + 1)²/2mL².
+- Status: proposed, not yet edited.
