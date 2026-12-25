@@ -763,3 +763,4 @@ import WikiPhysics.CausalContact
 import WikiPhysics.BoundaryLayerThickness
 import WikiPhysics.CanonicalQuantumGravity
 import WikiPhysics.CausalFermionSystems
+import WikiPhysics.ChiralModel
