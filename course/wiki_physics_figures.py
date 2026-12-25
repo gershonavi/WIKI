@@ -36228,6 +36228,38 @@ def xb71_biquaternion():
     fig_.tight_layout()
     save('XB71-1-biquaternion')
 
+@fig('XB72-1-bird-flight')
+def xb72_bird_flight():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    rho, g = 1.225, 9.81
+    W = 8 * g; b = 3.0; S = 0.6; cd0 = 0.02
+    A = 0.5 * rho * S * cd0; B = 2 * W**2 / (rho * np.pi * b**2)
+    V = np.linspace(6, 35, 400)
+    Di, Dp = B / V**2, A * V**2
+    a1.plot(V, Di, color=BLUE, lw=1.5, ls='--', label='induced drag 2W^2/(rho pi b^2 V^2)')
+    a1.plot(V, Dp, color=ORANGE, lw=1.5, ls='--', label='parasite drag rho S C_D0 V^2 / 2')
+    a1.plot(V, Di + Dp, color='k', lw=2, label='total drag')
+    Vmd = (B / A) ** 0.25; Vmp = Vmd * 3 ** -0.25
+    a1.axvline(Vmd, color=RED, ls=':', lw=1); a1.text(Vmd + 0.3, 9, 'V_md = %.1f m/s' % Vmd, color=RED, fontsize=8)
+    a1.set_ylim(0, 12); a1.set_xlabel('airspeed V (m/s)'); a1.set_ylabel('drag (N)')
+    a1.set_title('8 kg soaring bird, span 3 m, area 0.6 m^2', fontsize=10); a1.legend(fontsize=8, loc='upper right')
+    sink = (Di + Dp) * V / W
+    a2.plot(V, -sink, color=BLUE, lw=2, label='sink rate = power / weight')
+    Vt = np.linspace(0, 35, 10); a2.plot(Vt, -Vt / 24.27, color=RED, ls='--', lw=1.2, label='best glide, L/D = 24.3')
+    a2.plot([Vmp], [-(A * Vmp**3 + B / Vmp) / W], 'o', color=GREEN); a2.annotate('minimum sink, %.2f m/s at %.1f m/s' % ((A * Vmp**3 + B / Vmp) / W, Vmp), (Vmp, -(A * Vmp**3 + B / Vmp) / W), xytext=(12, -0.2), fontsize=8, color=GREEN)
+    a2.plot([Vmd], [-Vmd / 24.27], 'o', color=RED)
+    a2.set_xlim(0, 35); a2.set_ylim(-2.5, 0); a2.set_xlabel('airspeed V (m/s)'); a2.set_ylabel('vertical speed (m/s)')
+    a2.set_title('Glide polar', fontsize=10); a2.legend(fontsize=8, loc='lower left')
+    m = np.logspace(np.log10(0.002), 1, 200)
+    span = 0.11 * (m / 0.004) ** (1 / 3)
+    P = np.sqrt((m * g) ** 3 / (2 * rho * np.pi * (span / 2) ** 2))
+    a3.loglog(m, P / m, color=BLUE, lw=2, label='ideal induced hovering power per kg')
+    a3.plot([0.004], [12.7], 'o', color=RED); a3.annotate('hummingbird, 4 g: 12.7 W/kg', (0.004, 12.7), xytext=(0.006, 17), fontsize=8, color=RED)
+    a3.set_xlabel('body mass (kg), geometric similarity'); a3.set_ylabel('power per mass (W/kg)')
+    a3.set_title('Hovering cost grows as m^(1/6)', fontsize=10); a3.legend(fontsize=8, loc='upper left')
+    fig_.tight_layout()
+    save('XB72-1-bird-flight')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

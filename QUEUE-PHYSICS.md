@@ -763,7 +763,7 @@
 - [x] Bingham plastic
 - [x] Binocular disparity
 - [x] Biquaternion
-- [ ] Bird flight
+- [x] Bird flight
 - [ ] Birkeland current
 - [ ] Birkhoff's theorem (electromagnetism)
 - [ ] Birkhoff's theorem (relativity)

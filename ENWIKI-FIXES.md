@@ -2266,3 +2266,10 @@
 - Associated terminology: "g^⋆ = exp(−0.5ahr) = g^*" uses an undefined star symbol; what is needed for T(exp(ahr)) = 1 is ḡ = g* = exp(−0.5ahr).
 - Scalar-vector representation: "|A|² = AĀ = α² − a²" holds in the complex representation (basis hi, hj, hk); in the standard representation, where AB = (αβ − a·b, …), the same product gives α² + a². The section should say which representation the formula refers to.
 - Status: proposed, not yet edited.
+
+## 652. Bird flight
+- Wing shape: "A high aspect ratio results in long narrow wings that are useful for endurance flight because they generate more lift." The benefit is lower induced drag (better lift-to-drag ratio, (L/D)max = ½√(πeAR/C_D0)), not more lift; a wing's lift at given area, speed and angle of attack is not raised by aspect ratio in a way that explains endurance.
+- High speed wings: "used by the bird with the fastest wing speed, the peregrine falcon" — the record is for dive speed (stated in the next paragraph), not wing speed.
+- Formation flight: the 1970 claim of a 71 % range increase (Lissaman & Shollenberger) is given without noting that later measurements found much smaller savings; it should be presented as a theoretical estimate.
+- The article gives no quantitative mechanics (lift equation, minimum-power and minimum-drag speeds, actuator-disk hovering power), although the section is titled "Basic mechanics".
+- Status: proposed, not yet edited.
