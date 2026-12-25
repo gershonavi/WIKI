@@ -3196,3 +3196,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article would benefit from White's (1962) formula for the attenuation/gain of sound in a piezoelectric semiconductor, α = (K²/2)(ω_c/v_s)γ/[γ² + (ω_c/ω + ω/ω_D)²] with γ = 1 − v_d/v_s, which shows directly that amplification sets in when the carrier drift velocity exceeds the sound velocity (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Weinreich relation for the acoustoelectric field, E = α_I I/(n e v_s), follows from momentum transfer (flux I/v_s) and could be stated with its derivation; the 1961 discovery of ultrasonic amplification in CdS (Hutson, McFee, White) deserves a citation.
 - Status: proposed, not yet edited.
+
+## 814. Потенциал Сазерленда
+- (ru.wikipedia) The closed-form second virial coefficient of the Sutherland potential, B = b₀[1 − Σ 3/(jγ−3)·xʲ/j!], and its first-order van der Waals form (b = 2πN_Aσ³/3, a = 2πN_A²σ³ε/3 for γ = 6) should be derived; the Boyle temperature is T_B = 1.171 ε/k for γ = 6.
+- (ru.wikipedia) The link to Sutherland's viscosity law (effective cross-section σ²(1 + S/T) from attractive focusing) with a numerical check for air (21.73 vs 21.8 μPa·s at 100 °C; hard spheres 20.06) would show why the model was introduced.
+- Status: proposed, not yet edited.

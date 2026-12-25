@@ -41752,6 +41752,32 @@ def _xk02():
     plt.tight_layout()
     save('XK02-1-acoustoelectronic-interaction')
 
+@fig('XJ30-1-sutherland-potential')
+def _xj30():
+    import math
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0.85, 3, 500)
+    Vs = np.where(r >= 1, -(1/r)**6, np.nan)
+    ax[0].plot(r, Vs, color=BLUE, label='Sutherland (gamma = 6)')
+    ax[0].vlines(1, -1, 3, color=BLUE)
+    ax[0].plot(r, 4*((1/r)**12 - (1/r)**6), color=RED, ls='--', label='Lennard-Jones')
+    ax[0].axhline(0, color='black', lw=0.5); ax[0].set_ylim(-1.2, 2)
+    ax[0].set_xlabel('r / sigma'); ax[0].set_ylabel('V / epsilon'); ax[0].set_title('Pair potentials'); ax[0].legend(fontsize=8)
+    F = lambda x: sum(x**j/(math.factorial(j)*(2*j - 1)) for j in range(1, 60))
+    t = np.linspace(0.4, 10, 300)
+    ax[1].plot(t, [1 - F(1/tt) for tt in t], color=BLUE, label='full series')
+    ax[1].plot(t, 1 - 1/t, color=RED, ls='--', label='b - a/RT (first term)')
+    ax[1].axhline(0, color='black', lw=0.5); ax[1].plot([1.171], [0], 'o', color=BLUE)
+    ax[1].set_ylim(-3, 1.1); ax[1].set_xlabel('kT / epsilon'); ax[1].set_ylabel('B / b0'); ax[1].set_title('Second virial coefficient'); ax[1].legend(fontsize=8)
+    T = np.linspace(150, 800, 300)
+    mu = 1.716e-5*(T/273.15)**1.5*(273.15 + 110.4)/(T + 110.4)
+    ax[2].plot(T, mu*1e6, color=BLUE, label='Sutherland, S = 110.4 K')
+    ax[2].plot(T, 1.716e-5*np.sqrt(T/273.15)*1e6, color='gray', ls='--', label='hard spheres ~ sqrt(T)')
+    ax[2].errorbar([373.15], [21.8], yerr=[0.3], fmt='o', color=RED, capsize=3, label='measured at 100 C')
+    ax[2].set_xlabel('T (K)'); ax[2].set_ylabel('viscosity of air (micro Pa s)'); ax[2].set_title('Sutherland viscosity law'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ30-1-sutherland-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
