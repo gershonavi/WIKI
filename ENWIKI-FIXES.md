@@ -3353,3 +3353,8 @@ Status: proposed, not yet edited.
 ## 850. Бетатронное излучение плазмы
 (ru.wikipedia) The ru.wikipedia article "Бетатронное излучение плазмы" was not retrieved (no ru.wikipedia result in searches; direct fetches are not permitted), so its text could not be checked for errors. The Hebrew article was written from Esarey et al. (PRE 2002), Wang et al. (PRL 2002), Rousse et al. (PRL 2004) and Corde et al. (RMP 2013).
 Status: proposed, not yet edited.
+
+## 851. Квантовый эффект Шоттки
+- (ru.wikipedia) The article should state the mechanism explicitly — quantum over-barrier reflection of electrons from the image-force barrier top and from the metal surface, whose interference makes the transmission oscillate — and the resulting periodicity in F^{−1/4}, which follows from the WKB phase Φ = (4/3ħ)√(2meF) x_m^{3/2} with x_m = √(e/16πε₀F) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The original observation (Seifert and Phipps, 1939) and explanation (Guth and Mullin, Phys. Rev. 61, 339, 1942) should be cited.
+- Status: proposed, not yet edited.

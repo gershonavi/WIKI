@@ -42829,6 +42829,28 @@ def _xl01():
     plt.tight_layout()
     save('XL01-1-betatron-radiation')
 
+@fig('XK12-1-quantum-schottky-effect')
+def _xk12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e, ke = 1.602176634e-19, 8.9875517923e9
+    x = np.linspace(0.05e-9, 6e-9, 500)
+    for F, col in [(0, GREY), (1e8, BLUE), (3e8, RED)]:
+        V = 4.5 - ke*e/(4*x) - F*x
+        lab = 'no field (image force only)' if F == 0 else 'F = %.0e V/m: lowering %.2f eV' % (F, np.sqrt(ke*e*F))
+        ax[0].plot(x*1e9, V, color=col, label=lab)
+    ax[0].axhline(4.5, color=INK, ls=':', lw=0.8); ax[0].set_ylim(2.5, 4.8)
+    ax[0].set_xlabel('distance from the metal surface (nm)'); ax[0].set_ylabel('potential energy above Fermi level (eV)')
+    ax[0].set_title('Image-force barrier, work function 4.5 eV'); ax[0].legend(fontsize=8)
+    F = np.logspace(6.5, 8.7, 400); kT = 8.617333e-5*1500
+    xm = np.sqrt(ke*e/(4*F)); ph = 4/3*np.sqrt(2*9.1093837e-31*e*F)*xm**1.5/1.054571817e-34
+    ax[1].plot(np.sqrt(F), 0.05*np.cos(2*ph), color=BLUE, label='model: 0.05 cos(2 Phi), amplitude illustrative')
+    ax[1].axhline(0, color=GREY, ls='--', label='Schottky line ln J = const + sqrt(e^3F/4 pi eps0)/kT')
+    ax[1].set_xlabel('sqrt(F)  (sqrt(V/m))'); ax[1].set_ylabel('deviation of ln J from the Schottky line'); ax[1].set_title('Periodic deviations: period grows with field'); ax[1].legend(fontsize=7)
+    ax[2].plot(F**-0.25, np.cos(2*ph), color=BLUE)
+    ax[2].set_xlabel('F^(-1/4)  ((V/m)^(-1/4))'); ax[2].set_ylabel('cos(2 Phi)'); ax[2].set_title('WKB phase Phi = (4/3) sqrt(2meF) x_m^(3/2) / hbar ~ F^(-1/4)')
+    plt.tight_layout()
+    save('XK12-1-quantum-schottky-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
