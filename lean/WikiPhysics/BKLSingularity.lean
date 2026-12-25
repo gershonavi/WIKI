@@ -81,25 +81,20 @@ theorem bounce_shifts_u (u : ℝ) (hu : 1 < u) :
   refine ⟨?_, ?_, ?_⟩ <;> field_simp <;> ring
 
 /-- The bounce rule preserves both Kasner conditions for any Kasner triple
-with `1 - 2|p1| ≠ 0`. -/
+with `p1 < 0` (so `|p1| = -p1`) and `1 - 2|p1| = 1 + 2 p1 ≠ 0`. -/
 theorem bounce_preserves_kasner (q1 q2 q3 : ℝ)
     (hs : q1 + q2 + q3 = 1) (hq : q1^2 + q2^2 + q3^2 = 1)
     (hd : 1 + 2*q1 ≠ 0) :
-    let a := -q1
-    let l := a / (1 - 2*a)
-    let m := -(2*a - q2) / (1 - 2*a)
-    let n := (q3 - 2*a) / (1 - 2*a)
-    l + m + n = 1 ∧ l^2 + m^2 + n^2 = 1 := by
-  intro a l m n
-  have hd' : 1 - 2*a ≠ 0 := by simp only [a]; intro h; apply hd; linarith
+    (-q1) / (1 + 2*q1) + (-(-2*q1 - q2)) / (1 + 2*q1) + (q3 + 2*q1) / (1 + 2*q1) = 1 ∧
+    ((-q1) / (1 + 2*q1))^2 + ((-(-2*q1 - q2)) / (1 + 2*q1))^2
+      + ((q3 + 2*q1) / (1 + 2*q1))^2 = 1 := by
   have hq3 : q3 = 1 - q1 - q2 := by linarith
   subst hq3
   constructor
-  · simp only [l, m, n, a]
-    field_simp
+  · rw [div_add_div_same, div_add_div_same, div_eq_one_iff_eq hd]
     ring
-  · simp only [l, m, n, a]
-    rw [div_pow, div_pow, div_pow, ← add_div, ← add_div, div_eq_one_iff_eq (pow_ne_zero 2 hd')]
+  · rw [div_pow, div_pow, div_pow, div_add_div_same, div_add_div_same,
+      div_eq_one_iff_eq (pow_ne_zero 2 hd)]
     linear_combination hq
 
 /-- First integral of `ST` (eq. after 79e): with `n = ⌊1/x⌋`,
