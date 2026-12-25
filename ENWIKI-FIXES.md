@@ -2762,3 +2762,8 @@
 - "A boat can easily travel faster than the wave it produces" is misleading for displacement hulls, which are limited to roughly hull speed; only planing craft escape their bow wave.
 - The swimmer-breathing and bulbous-bow statements are unsourced.
 - Status: proposed, not yet edited.
+
+## 730. Causal sets
+- The article lists "Cosmological constant prediction" only as a reference heading; the actual prediction (Λ ~ V^{-1/2} in Planck units, about 10⁻¹²² for the past four-volume of the observable universe, made before the 1998 discovery of accelerated expansion) is not stated in the text.
+- The Myrheim–Meyer estimator is described without its formula f(d) = Γ(d+1)Γ(d/2)/(2Γ(3d/2)) (f(2) = 1/2, f(4) = 1/10).
+- Status: proposed, not yet edited.

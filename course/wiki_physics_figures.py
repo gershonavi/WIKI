@@ -39007,6 +39007,66 @@ def _xd06():
     plt.tight_layout()
     save('XD06-1-bow-wave')
 
+@fig('XF03-1-causal-sets')
+def _xf03():
+    from math import gamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(7)
+    # 2D sprinkling in light-cone coordinates u, v in [0,1]
+    N = 60; u = rng.random(N); v = rng.random(N)
+    t = (u + v)/np.sqrt(2); x = (v - u)/np.sqrt(2)
+    rel = (u[:, None] < u[None, :]) & (v[:, None] < v[None, :])
+    R = rel.astype(int); link = rel & ((R @ R) == 0)
+    for i, j in zip(*np.nonzero(link)):
+        ax[0].plot([x[i], x[j]], [t[i], t[j]], color=GREY, lw=0.6)
+    ax[0].plot(x, t, 'o', color=BLUE, ms=4)
+    s2 = np.sqrt(2)
+    ax[0].plot([0, -1/s2, 0, 1/s2, 0], [0, 1/s2, s2, 1/s2, 0], color=INK, lw=1)
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('x'); ax[0].set_ylabel('t')
+    ax[0].set_title('Poisson sprinkling of 60 points, links drawn')
+    # ordering fraction vs dimension
+    def sprinkle(d, n):
+        pts = []
+        while len(pts) < n:
+            p = rng.random(d)*np.array([2.0] + [2.0]*(d - 1)) - np.array([0.0] + [1.0]*(d - 1))
+            r = np.linalg.norm(p[1:])
+            if r < p[0] and r < 2 - p[0]:
+                pts.append(p)
+        return np.array(pts)
+    dd = np.linspace(1.5, 6, 200)
+    ax[1].semilogy(dd, [gamma(k + 1)*gamma(k/2)/(2*gamma(3*k/2)) for k in dd], color=BLUE,
+                   label='f(d) = Gamma(d+1) Gamma(d/2) / (2 Gamma(3d/2))')
+    for d in [2, 3, 4]:
+        fs = []
+        for _ in range(12):
+            P = sprinkle(d, 200)
+            dt = P[:, None, 0] - P[None, :, 0]; dx = np.linalg.norm(P[:, None, 1:] - P[None, :, 1:], axis=2)
+            fs.append((dt > dx).sum()/(200*199/2))
+        ax[1].errorbar([d], [np.mean(fs)], yerr=[np.std(fs)/np.sqrt(12)], fmt='o', color=RED, capsize=3,
+                       label='sprinklings, N = 200 (12 each)' if d == 2 else None)
+    ax[1].set_xlabel('spacetime dimension d'); ax[1].set_ylabel('ordering fraction')
+    ax[1].set_title('Myrheim-Meyer dimension estimator'); ax[1].legend(fontsize=8)
+    # longest chain in 2D vs sqrt(N)
+    Ns = [25, 50, 100, 200, 400, 800]; Lm = []; Ls = []
+    for n in Ns:
+        vals = []
+        for _ in range(20):
+            uu = rng.random(n); vv = rng.random(n); order = np.argsort(uu); seq = vv[order]
+            tails = []
+            for s in seq:
+                k = np.searchsorted(tails, s)
+                if k == len(tails): tails.append(s)
+                else: tails[k] = s
+            vals.append(len(tails))
+        Lm.append(np.mean(vals)); Ls.append(np.std(vals)/np.sqrt(20))
+    ax[2].errorbar(np.sqrt(Ns), Lm, yerr=Ls, fmt='o', color=RED, capsize=3, label='longest chain (20 sprinklings each)')
+    sq = np.linspace(0, 30, 50)
+    ax[2].plot(sq, 2*sq, color=BLUE, label='asymptotic 2 sqrt(N) (Vershik-Kerov)')
+    ax[2].set_xlabel('sqrt(N)  (proportional to proper time)'); ax[2].set_ylabel('length of longest chain')
+    ax[2].set_title('Geodesic = longest chain, 2D diamond'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF03-1-causal-sets')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
