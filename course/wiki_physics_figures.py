@@ -43121,6 +43121,37 @@ def _xj41():
     plt.tight_layout()
     save('XJ41-1-water-phase-diagram')
 
+@fig('XK15-1-point-contact-spectroscopy')
+def _xk15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb, e = 1.054571817e-34, 1.602176634e-19
+    kF = 1.36e10; a = np.logspace(-9.3, -6, 300)
+    RS = 4*np.pi*hb/(e**2*kF**2*a**2)
+    for rho, col, lab in [(1.7e-8, RED, 'Maxwell, Cu at 300 K'), (1.7e-11, BLUE, 'Maxwell, pure Cu at 4 K')]:
+        ax[0].loglog(a*1e9, rho/(2*a), color=col, ls='--', label=lab)
+    ax[0].loglog(a*1e9, RS, color=INK, label='Sharvin (ballistic) R = 4 pi hbar / (e^2 k_F^2 a^2)')
+    ax[0].set_xlabel('contact radius a (nm)'); ax[0].set_ylabel('contact resistance (Ohm)'); ax[0].set_title('Ballistic vs diffusive contact resistance')
+    ax[0].legend(fontsize=7)
+    eV = np.linspace(0, 40, 800)
+    g = 0.9*(1.5**2/((eV - 17)**2 + 1.5**2)) + 1.0*(2**2/((eV - 28)**2 + 2**2))
+    g = g*(1 - np.exp(-(eV/8)**2))
+    ax[1].plot(eV, g, color=BLUE, label='model spectrum, peaks at 17 and 28 meV')
+    ax[1].set_xlabel('eV (meV)'); ax[1].set_ylabel('d^2V/dI^2 ~ alpha^2 F(eV) (arb.)'); ax[1].set_title('Yanson spectrum of copper (schematic)')
+    ax[1].legend(fontsize=8)
+    D = 1.0; E = np.linspace(0.001, 3, 2000)
+    for Z, col in [(0, RED), (0.5, ORANGE), (1.0, GREEN), (5.0, BLUE)]:
+        A = np.where(E < D, D**2/(E**2 + (D**2 - E**2)*(1 + 2*Z**2)**2), 0.0)
+        Bc = np.where(E < D, 1 - A, 0.0)
+        u2 = 0.5*(1 + np.sqrt(np.clip(E**2 - D**2, 0, None))/E); v2 = 1 - u2
+        gam = u2 + Z**2*(u2 - v2)
+        A2 = u2*v2/gam**2; B2 = (u2 - v2)**2*Z**2*(1 + Z**2)/gam**2
+        A = np.where(E < D, A, A2); Bc = np.where(E < D, Bc, B2)
+        G = (1 + A - Bc)*(1 + Z**2)
+        ax[2].plot(np.concatenate([-E[::-1], E]), np.concatenate([G[::-1], G]), color=col, label='Z = %g' % Z)
+    ax[2].set_ylim(0, 3); ax[2].set_xlabel('eV / Delta'); ax[2].set_ylabel('G_NS / G_NN'); ax[2].set_title('Andreev reflection (BTK, T = 0)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK15-1-point-contact-spectroscopy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

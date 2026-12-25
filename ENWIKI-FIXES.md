@@ -3397,3 +3397,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The negative slope of the ice-Ih melting curve should be derived from Clausius–Clapeyron with numbers (dp/dT = L/TΔv = −13.5 MPa/K, i.e. −0.0075 K/atm), together with the split of the 0.01 K triple-point/ice-point difference into the pressure effect (0.0075 K) and dissolved air (0.0024 K).
 - (ru.wikipedia) A worked check of the vapour-pressure curve (constant-L Clausius–Clapeyron gives 111.7 kPa at 100 °C instead of 101.3 kPa) and the ice-skating pressure-melting misconception (only 0.085 K for a 70 kg skater) would help; the high-pressure triple points could be tabulated.
 - Status: proposed, not yet edited.
+
+## 861. Микроконтактная спектроскопия
+- (ru.wikipedia) The article should give the Sharvin resistance R_S = 4ρl/(3πa²) = (h/2e²)(2/k_Fa)² for a ballistic contact (versus Maxwell's ρ/2a for a diffusive one) and state why only ballistic contacts are spectroscopic; the Wexler interpolation connects the two regimes (based on search results only; please verify against the article text).
+- (ru.wikipedia) The relation d²V/dI² ∝ α²_PC F(eV) (Kulik–Omelyanchouk–Shekhter, 1977), the thermal resolution 5.44 k_BT, and the Andreev-reflection (BTK) extension for superconducting gaps and spin polarization deserve explicit statements with sources.
+- Status: proposed, not yet edited.
