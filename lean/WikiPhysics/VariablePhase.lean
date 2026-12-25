@@ -50,7 +50,7 @@ theorem scattering_length_equation (U k r a a' : ℝ) (hk : k ≠ 0)
     (h : -(k * a') = -(U / k) * (k ^ 2 * (r - a) ^ 2)) : a' = U * (r - a) ^ 2 := by
   have : k * a' = k * (U * (r - a) ^ 2) := by
     have e : (U / k) * (k ^ 2 * (r - a) ^ 2) = k * (U * (r - a) ^ 2) := by
-      field_simp; ring
+      first | (field_simp; ring) | field_simp
     linarith
   exact mul_left_cancel₀ hk this
 
