@@ -27,10 +27,10 @@ theorem two_jumps (a1 a2 a3 b1 b2 b3 : ℝ) :
       (a1 ^ 2 + a2 ^ 2 + a3 ^ 2) + (b1 ^ 2 + b2 ^ 2 + b3 ^ 2) + 2 * (a1 * b1 + a2 * b2 + a3 * b3) := by
   ring
 
-theorem diffusion_coefficient (Γ λ t D : ℝ) (ht : t ≠ 0) (h : 6 * D * t = Γ * t * λ ^ 2) :
-    D = Γ * λ ^ 2 / 6 := by
-  have h2 : 6 * D = Γ * λ ^ 2 := by
-    have := mul_right_cancel₀ ht (by linear_combination h : 6 * D * t = Γ * λ ^ 2 * t)
+theorem diffusion_coefficient (Γ lam t D : ℝ) (ht : t ≠ 0) (h : 6 * D * t = Γ * t * lam ^ 2) :
+    D = Γ * lam ^ 2 / 6 := by
+  have h2 : 6 * D = Γ * lam ^ 2 := by
+    have := mul_right_cancel₀ ht (by linear_combination h : 6 * D * t = Γ * lam ^ 2 * t)
     exact this
   linarith
 
@@ -54,7 +54,7 @@ theorem nernst_einstein (n q μ kT : ℝ) (hkT : kT ≠ 0) :
     n * q * μ = n * q ^ 2 * (μ * kT / q) / kT ∨ q = 0 := by
   by_cases hq : q = 0
   · right; exact hq
-  · left; field_simp <;> ring
+  · left; field_simp
 
 theorem carburizing_depth :
     0.264e-3 < Real.sqrt (1.95e-11 * 3600) ∧ Real.sqrt (1.95e-11 * 3600) < 0.265e-3 := by
