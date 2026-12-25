@@ -24,7 +24,7 @@ open WikiPhysics
 
 theorem riccati_from_deviation (J J' J'' ξ : ℝ) (hJ : J ≠ 0) (h : J'' = -ξ * J) :
     J'' / J - (J' / J) ^ 2 = -(J' / J) ^ 2 - ξ := by
-  rw [h]; field_simp
+  rw [h]; field_simp; ring
 
 theorem rescaled_riccati (a w w' ξ : ℝ) (ha : a ≠ 0)
     (h : w' / a ^ 2 = -(w / a) ^ 2 - ξ) : w' = -w ^ 2 - a ^ 2 * ξ := by
@@ -35,7 +35,7 @@ theorem rescaled_riccati (a w w' ξ : ℝ) (ha : a ≠ 0)
   rw [this, div_pow]; field_simp
 
 theorem noise_rescaling (a D : ℝ) (ha : a ≠ 0) : a ^ 4 * D / a = a ^ 3 * D := by
-  field_simp; ring
+  field_simp
 
 theorem noise_unit (D : ℝ) (hD : 0 < D) : (D ^ (-(1/3:ℝ))) ^ (3:ℕ) * D = 1 := by
   rw [← Real.rpow_natCast, ← Real.rpow_mul (le_of_lt hD)]
