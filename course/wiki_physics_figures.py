@@ -36720,6 +36720,40 @@ def _xb84():
     plt.tight_layout()
     save('XB84-1-blue-sky-catastrophe')
 
+@fig('XB85-1-bogoliubov-parasyuk')
+def _xb85():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    P = np.logspace(-1, 3, 60)
+    def Ibub(p2, L2):
+        f = lambda x: np.log((L2 + 1 + x*(1-x)*p2)/(1 + x*(1-x)*p2)) + (1 + x*(1-x)*p2)/(L2 + 1 + x*(1-x)*p2) - 1
+        return quad(f, 0, 1)[0]/(16*np.pi**2)
+    for L, c in [(10, ORANGE), (100, RED)]:
+        ax[0].semilogx(P, [Ibub(p, L**2) for p in P], color=c, label='I(p^2), cutoff Lambda = %d m' % L)
+    for L, c in [(10, ORANGE), (100, RED)]:
+        ax[0].semilogx(P, [Ibub(p, L**2) - Ibub(0, L**2) for p in P], ':', color=c, lw=2)
+    RI = [-quad(lambda x: np.log(1 + x*(1-x)*p), 0, 1)[0]/(16*np.pi**2) for p in P]
+    ax[0].semilogx(P, RI, color=BLUE, lw=1.2, label='R I, Lambda -> infinity (dotted: finite Lambda, deviates only for p ~ Lambda)')
+    ax[0].set_xlabel('p^2 / m^2'); ax[0].set_ylabel('bubble integral')
+    ax[0].set_title('phi^4 bubble: subtraction removes Lambda'); ax[0].legend(fontsize=7)
+    pp = np.logspace(-1.5, 1.5, 40)
+    def naive(p, L):
+        f = lambda k: (1/(k+p) - 1/(k+1))*np.log((L+k)/k)
+        return quad(f, 0, 1, limit=200)[0] + quad(f, 1, L, limit=400)[0]
+    for L, c in [(1e2, ORANGE), (1e4, RED)]:
+        ax[1].semilogx(pp, [naive(p, L) for p in pp], color=c, label='overall subtraction only, Lambda = %.0e' % L)
+    ax[1].semilogx(pp, 0.5*np.log(pp)**2, color=BLUE, lw=2, label='R-operation: (1/2) ln^2(p/mu)')
+    ax[1].plot([2, 10], [0.240227, 2.650949], 'o', color=BLUE)
+    ax[1].set_xlabel('p / mu'); ax[1].set_ylabel('subtracted value')
+    ax[1].set_title('Toy model with a nested subdivergence'); ax[1].legend(fontsize=7)
+    loops = [1, 2, 3, 4]; diff = [1.7576e-6, 1.4754e-8, 5.07e-11, 5.0e-12]
+    ax[2].semilogy(loops, diff, 'o-', color=BLUE, label='|a_e(theory) - a_e(measured)|')
+    ax[2].axhline(1.3e-13, color=RED, ls='--', label='experimental uncertainty 1.3e-13')
+    ax[2].set_xticks(loops); ax[2].set_xlabel('number of loops included'); ax[2].set_ylabel('|difference|')
+    ax[2].set_title('Electron g-2 in renormalized QED'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB85-1-bogoliubov-parasyuk')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

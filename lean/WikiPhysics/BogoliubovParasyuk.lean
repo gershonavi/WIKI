@@ -48,7 +48,7 @@ theorem subtraction_kernel (k p μ : ℝ) (hp : 0 < k + p) (hμ : 0 < k + μ) :
 
 /-! ## Electron g − 2 -/
 
-def alpha_bar : Bar := ⟨1 / 137.035999198, 1 / 137.035999156⟩
+noncomputable def alpha_bar : Bar := ⟨1 / 137.035999198, 1 / 137.035999156⟩
 def ae_bar : Bar := pm 0.00115965218059 1.3e-13
 axiom alpha : ℝ
 axiom alpha_in : alpha_bar.mem alpha
@@ -59,10 +59,10 @@ def C2 : ℝ := -0.328478965579
 def C3 : ℝ := 1.181241456587
 def C4 : ℝ := -1.9113
 
-def ae1 (x : ℝ) : ℝ := x / 2
-def ae2 (x : ℝ) : ℝ := x / 2 + C2 * x ^ 2
-def ae3 (x : ℝ) : ℝ := x / 2 + C2 * x ^ 2 + C3 * x ^ 3
-def ae4 (x : ℝ) : ℝ := x / 2 + C2 * x ^ 2 + C3 * x ^ 3 + C4 * x ^ 4
+noncomputable def ae1 (x : ℝ) : ℝ := x / 2
+noncomputable def ae2 (x : ℝ) : ℝ := x / 2 + C2 * x ^ 2
+noncomputable def ae3 (x : ℝ) : ℝ := x / 2 + C2 * x ^ 2 + C3 * x ^ 3
+noncomputable def ae4 (x : ℝ) : ℝ := x / 2 + C2 * x ^ 2 + C3 * x ^ 3 + C4 * x ^ 4
 
 lemma x_bounds : (0.0023228194638:ℝ) < alpha / Real.pi ∧ alpha / Real.pi < 0.0023228194646 := by
   obtain ⟨a1, a2⟩ := alpha_in
