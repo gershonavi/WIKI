@@ -687,3 +687,4 @@ import WikiPhysics.BilayerGraphene
 import WikiPhysics.BinaryPulsar
 import WikiPhysics.BinauralRecording
 import WikiPhysics.BinghamPlastic
+import WikiPhysics.BinocularDisparity
