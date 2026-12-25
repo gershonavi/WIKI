@@ -126,7 +126,7 @@ theorem alpha_inv_e_bounds : (134.46:ℝ) < alpha_inv_e ∧ alpha_inv_e < 134.48
   · have : 2 * L / (3 * π) < 2.5754 := by
       rw [div_lt_iff₀ hp]; nlinarith
     linarith
-  · have : 2.5554 < 2 * L / (3 * π) := by
+  · have : 2.5655 < 2 * L / (3 * π) := by
       rw [lt_div_iff₀ hp]; nlinarith
     linarith
 
