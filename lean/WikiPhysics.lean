@@ -760,3 +760,4 @@ import WikiPhysics.BoundaryLayerSuction
 import WikiPhysics.CanonicalQuantization
 import WikiPhysics.CauchyDispersion
 import WikiPhysics.CausalContact
+import WikiPhysics.BoundaryLayerThickness
