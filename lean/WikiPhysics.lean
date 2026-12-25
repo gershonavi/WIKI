@@ -690,3 +690,4 @@ import WikiPhysics.BinghamPlastic
 import WikiPhysics.BinocularDisparity
 import WikiPhysics.Biquaternion
 import WikiPhysics.BirdFlight
+import WikiPhysics.BirkelandCurrent
