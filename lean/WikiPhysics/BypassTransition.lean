@@ -34,7 +34,7 @@ theorem liftup_hasDerivAt (a t0 : ℝ) :
 theorem liftup_bound (a t : ℝ) : a * t * Real.exp (-(a * t)) ≤ Real.exp (-1) := by
   have h := Real.add_one_le_exp (a * t - 1)
   have h2 : Real.exp (a * t - 1) = Real.exp (a * t) * Real.exp (-1) := by
-    rw [← Real.exp_add]; congr 1; ring
+    rw [sub_eq_add_neg, Real.exp_add]
   have hpos := Real.exp_pos (-(a * t))
   have h3 : Real.exp (a * t) * Real.exp (-(a * t)) = 1 := by
     rw [← Real.exp_add]; simp
