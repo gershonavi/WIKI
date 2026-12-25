@@ -883,3 +883,4 @@ import WikiPhysics.LiquidPhysics
 import WikiPhysics.TemperatureCoefficientResistance
 import WikiPhysics.QuantumAntidot
 import WikiPhysics.RegularThermalRegime
+import WikiPhysics.QuantumSizeEffect
