@@ -2815,3 +2815,8 @@
 - The step from the Cassini result γ − 1 = (2.1 ± 2.3) × 10⁻⁵ (Bertotti, Iess & Tortora 2003) to ω > 40 000 should be shown, noting that it uses the 2σ lower limit (at 1σ the bound would be about 5 × 10⁵).
 - The history could mention Dicke's preferred ω ≈ 6 and the Dicke–Goldenberg (1967) solar-oblateness argument for Mercury's perihelion, later refuted by helioseismology.
 - Status: proposed, not yet edited.
+
+## 740. Cavity quantum electrodynamics
+- The article names the Jaynes–Cummings model and vacuum Rabi oscillations but gives neither the Hamiltonian nor the √(n+1) dressed-state splitting, so the statement that a quarter cycle "gives the maximally entangled state" cannot be followed.
+- The strong-coupling condition (g > κ, γ), the Purcell effect and circuit QED, the main modern realization, are not mentioned.
+- Status: proposed, not yet edited.

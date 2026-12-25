@@ -851,7 +851,7 @@
 - [x] Causal structure
 - [x] Cavitation modelling
 - [x] Cavity optomechanics
-- [ ] Cavity quantum electrodynamics
+- [x] Cavity quantum electrodynamics
 - [ ] Center of pressure (fluid mechanics)
 - [ ] Center-of-momentum frame
 - [ ] Central charge

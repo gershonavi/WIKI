@@ -39383,6 +39383,36 @@ def _xd09():
     plt.tight_layout()
     save('XD09-1-brans-dicke')
 
+@fig('XF07-1-cavity-qed')
+def _xf07():
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 4, 800)  # in units of 2 pi / (2g)... use g t / pi
+    gt = np.pi*t
+    ax[0].plot(t, np.cos(gt)**2, color=BLUE, label='P_e = cos^2(g t), ideal')
+    ax[0].plot(t, np.exp(-0.15*gt)*np.cos(gt)**2, color=RED, ls='--', label='with losses, kappa = 0.15 g (illustrative)')
+    for tt, lab in [(0.25, 'Bell state (quarter cycle)'), (0.5, 'swap |e,0> -> |g,1> (half cycle)')]:
+        ax[0].axvline(tt, color=GREY, ls=':', lw=1); ax[0].text(tt + 0.03, 0.9 if tt < 0.3 else 0.05, lab, fontsize=7)
+    ax[0].set_xlabel('g t / pi'); ax[0].set_ylabel('probability atom excited')
+    ax[0].set_title('Vacuum Rabi oscillation, |e, 0>'); ax[0].legend(fontsize=7, loc='upper right')
+    nbar = 10; ns = np.arange(0, 80); pn = np.exp(-nbar)*nbar**ns/np.array([float(factorial(int(k))) for k in ns])
+    T = np.linspace(0, 40, 4000)
+    Pe = (pn[:, None]*np.cos(np.sqrt(ns + 1)[:, None]*T[None, :])**2).sum(axis=0)
+    ax[1].plot(T, Pe, color=BLUE, lw=0.8)
+    ax[1].axvline(2*np.pi*np.sqrt(nbar), color=RED, ls='--', lw=1, label='revival time 2 pi sqrt(nbar)/g')
+    ax[1].set_xlabel('g t'); ax[1].set_ylabel('P_e'); ax[1].set_title('Coherent field nbar = 10: collapse and revival')
+    ax[1].legend(fontsize=8, loc='upper right')
+    for n in range(0, 5):
+        ax[2].plot([n - 0.3, n + 0.3], [n + 1]*2, color=GREY, ls=':')
+        for s in [1, -1]:
+            ax[2].plot([n - 0.3, n + 0.3], [n + 1 + s*0.15*np.sqrt(n + 1)]*2, color=BLUE, lw=2)
+        ax[2].text(n + 0.33, n + 1, '2g sqrt(%d)' % (n + 1), fontsize=7, va='center')
+    ax[2].plot([-0.6, -0.2], [0, 0], color=BLUE, lw=2); ax[2].text(-0.55, 0.12, '|g,0>', fontsize=8)
+    ax[2].set_xlabel('excitation manifold n (|e,n>, |g,n+1>)'); ax[2].set_ylabel('energy / (hbar omega), ground = 0 (g exaggerated)')
+    ax[2].set_title('Jaynes-Cummings ladder at resonance'); ax[2].set_xlim(-0.8, 5)
+    plt.tight_layout()
+    save('XF07-1-cavity-qed')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
