@@ -47,9 +47,10 @@ theorem b_integral :
       2 * Real.pi / 0.8e-6 * 3.2e-20 * 3.33e13 * 0.01 < (0.1:ℝ) := by
   have p1 := Real.pi_gt_d2
   have p2 := Real.pi_lt_d2
-  constructor
-  · nlinarith
-  · nlinarith
+  have e1 : 2 * Real.pi / 0.8e-6 * 3.2e-20 * 3.33e17 * 0.01 = Real.pi * 266.4 := by ring_nf; norm_num
+  have e2 : 2 * Real.pi / 0.8e-6 * 3.2e-20 * 3.33e13 * 0.01 = Real.pi * 0.02664 := by ring_nf; norm_num
+  rw [e1, e2]
+  constructor <;> nlinarith
 
 /-- Treacy factor: `λ³/(πc²d²)` times `[1−(λ/d−sinγ)²]^{−3/2}`; with `q = 1−(λ/d−sinγ)²`
 we check `G = φ₂·√q³ /(λ³/(πc²d²))` through bounds on `q`. -/
