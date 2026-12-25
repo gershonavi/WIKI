@@ -905,3 +905,4 @@ import WikiPhysics.LongRangeOrder
 import WikiPhysics.LaserWakefield
 import WikiPhysics.MatthiessenRule
 import WikiPhysics.AcoustomagnetoelectricEffect
+import WikiPhysics.HoppingConduction
