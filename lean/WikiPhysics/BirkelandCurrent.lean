@@ -44,7 +44,7 @@ theorem example_density :
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
   have e : 300e-9 / mu0 / 333e3 = (300e-9 / (4e-7 * 333e3)) / Real.pi := by
-    unfold mu0; field_simp; ring
+    unfold mu0; field_simp <;> ring
   rw [e]
   have hp : 0 < Real.pi := Real.pi_pos
   constructor
@@ -62,7 +62,7 @@ theorem dipole_amplification :
 theorem parallel_force : mu0 * (1e6) ^ 2 / (2 * Real.pi * 1e6) = 0.2 := by
   unfold mu0
   have hp : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp; ring
+  field_simp <;> ring
 
 theorem joule_heating : (10 : ℝ) * 0.05 ^ 2 = 0.025 := by norm_num
 
