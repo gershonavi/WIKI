@@ -39559,6 +39559,36 @@ def _xf08():
     plt.tight_layout()
     save('XF08-1-center-of-pressure')
 
+@fig('XF09-1-center-of-momentum-frame')
+def _xf09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    rows = [(3.0, 'lab, before', (3, 0)), (2.0, 'lab, after', (1, 4)), (1.0, 'COM, before', (1, -2)), (0.0, 'COM, after', (-1, 2))]
+    for y, lab, (v1, v2) in rows:
+        a.plot([-1.2], [y], 'o', ms=12, color=BLUE); a.plot([1.2], [y], 'o', ms=8, color=RED)
+        if v1: arrow(a, (-1.2, y), (-1.2 + 0.6*v1, y), c=BLUE, lw=2)
+        if v2: arrow(a, (1.2, y), (1.2 + 0.6*v2, y), c=RED, lw=2)
+        a.text(-4.2, y, lab, fontsize=9, va='center')
+        a.text(3.3, y + 0.25, 'u = %+g, %+g m/s' % (v1, v2), fontsize=8)
+    a.set_xlim(-4.3, 5.2); a.set_ylim(-0.6, 3.6); a.axis('off')
+    a.set_title('Elastic collision, m1 = 2 kg, m2 = 1 kg (V = 2 m/s)')
+    mp = 0.93827
+    E = np.logspace(0, 5, 300)
+    ax[1].loglog(E, 2*E, color=BLUE, label='collider, two beams E each: sqrt(s) = 2E')
+    ax[1].loglog(E, np.sqrt(2*mp**2 + 2*mp*E), color=RED, label='fixed target: sqrt(2 m^2 + 2 m E)')
+    ax[1].axhline(4*mp, color=GREY, ls=':', label='antiproton threshold sqrt(s) = 4 m_p')
+    ax[1].set_xlabel('beam energy E (GeV)'); ax[1].set_ylabel('sqrt(s) = invariant mass (GeV)')
+    ax[1].set_title('Energy available in the COM frame (protons)'); ax[1].legend(fontsize=7, loc='upper left')
+    V = np.linspace(-1, 5, 300); m1, m2, u1, u2 = 2, 1, 3, 0
+    K = 0.5*m1*(u1 - V)**2 + 0.5*m2*(u2 - V)**2
+    ax[2].plot(V, K, color=BLUE, label='kinetic energy seen from a frame moving at V')
+    ax[2].plot([2], [3], 'o', color=RED); ax[2].annotate('minimum 3 J at V = V_cm = 2 m/s', (2, 3), textcoords='offset points', xytext=(-60, 20), fontsize=8)
+    ax[2].axhline(9, color=GREY, ls=':', label='lab frame: 9 J = 3 J + (1/2) M V^2')
+    ax[2].set_xlabel('frame velocity V (m/s)'); ax[2].set_ylabel('total kinetic energy (J)')
+    ax[2].set_title('Koenig: K = K_cm + M V_cm^2 / 2'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF09-1-center-of-momentum-frame')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

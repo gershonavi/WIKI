@@ -2847,3 +2847,7 @@
 ## 745. Center of pressure (fluid mechanics)
 - The article contains no formulas at all: neither the definition x_cp = ∫x p dA / ∫p dA, the hydrostatic result (2H/3 for a vertical wall; y_cp = y_c + I_c/(y_c A) for a submerged plate) nor the airfoil relation x_cp/c = 1/4 − C_m,c/4 / C_L that explains why the centre of pressure moves with lift for cambered sections.
 - Status: proposed, not yet edited.
+
+## 746. Center-of-momentum frame
+- The article states that total energy is minimal in the COM frame (Galilean case) without the König decomposition K = K_cm + ½MV_cm² that proves it, and gives no relativistic application such as the collider vs fixed-target invariant mass √s = 2E vs √(2m²c⁴ + 2mc²E) or the antiproton threshold K ≥ 6m_pc².
+- Status: proposed, not yet edited.

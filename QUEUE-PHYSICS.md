@@ -853,7 +853,7 @@
 - [x] Cavity optomechanics
 - [x] Cavity quantum electrodynamics
 - [x] Center of pressure (fluid mechanics)
-- [ ] Center-of-momentum frame
+- [x] Center-of-momentum frame
 - [ ] Central charge
 - [ ] Centrifugal acceleration (astrophysics)
 - [ ] Centrosymmetry
