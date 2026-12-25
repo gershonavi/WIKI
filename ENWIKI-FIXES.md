@@ -3045,3 +3045,8 @@
 - The adhesion section's equations (JKR pull-off force F = (3/2)πRW with the Dupré work of adhesion W = γ_tm + γ_sm − γ_ts, and the JKR contact radius) do not render, so the variables cannot be checked; DMT (F = 2πRW) is not mentioned although for stiff tips and weak adhesion it is the appropriate limit (Tabor parameter).
 - The work estimate quoted for the COOH/COOH pair (39 eV) is far larger than the other values and than any single hydrogen bond (~0.2–0.3 eV), which looks like a unit or transcription error; the claim that bond-energy estimates are "about 3 orders of magnitude smaller" gives no experimental number to compare with (checked against the rendered page only; please verify).
 - Status: proposed, not yet edited.
+
+## 783. Треугольная квантовая яма
+- (ru.wikipedia) The derivation should introduce the natural scales z₀ = (ħ²/2m*eF)^{1/3} and ε₀ = eFz₀, reduce the problem to the Airy equation and give E_n = a_nε₀ (2.338, 4.088, 5.521, …), with the WKB approximation [3π(n − ¼)/2]^{2/3} and the virial result ⟨z⟩ = (2/3)a_nz₀.
+- (ru.wikipedia) A worked GaAs example (m* = 0.067m_e, F = 5 MV/m: ε₀ ≈ 24 meV, E₁ ≈ 57 meV, ⟨z⟩ ≈ 7.6 nm) and the Fang–Howard variational wave function (E = 2.476ε₀, 5.9% above exact) would be useful for readers in semiconductor physics.
+- Status: proposed, not yet edited.

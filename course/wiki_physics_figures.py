@@ -40772,6 +40772,38 @@ def _xf26():
     plt.tight_layout()
     save('XF26-1-chemical-force-microscopy')
 
+@fig('XJ14-1-triangular-well')
+def _xj14():
+    from scipy.special import airy
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hbar = 1.054571817e-34; me = 9.1093837e-31; e = 1.602176634e-19; m = 0.067*me; F = 5e6
+    z0 = (hbar**2/(2*m*e*F))**(1/3); e0 = e*F*z0/e*1000
+    z = np.linspace(0, 40e-9, 600); a = [2.33811, 4.08795, 5.52056]
+    ax[0].plot(z*1e9, e*F*z/e*1000, color='black', label='V = e F z (F = 5 MV/m)')
+    for n, (an, col) in enumerate(zip(a, [BLUE, GREEN, RED])):
+        psi = airy(z/z0 - an)[0]
+        ax[0].plot(z*1e9, an*e0 + 25*psi/np.abs(psi).max(), color=col, label=f'E_{n + 1} = {an*e0:.1f} meV')
+        ax[0].hlines(an*e0, 0, 40, color=col, lw=0.5, ls=':')
+    ax[0].set_ylim(0, 180); ax[0].set_xlabel('distance from interface (nm)'); ax[0].set_ylabel('energy (meV)')
+    ax[0].set_title('GaAs triangular well'); ax[0].legend(fontsize=8)
+    Fs = np.linspace(0.5e6, 2e7, 200)
+    e0F = (hbar**2*(e*Fs)**2/(2*m))**(1/3)/e*1000
+    ax[1].plot(Fs/1e6, 2.33811*e0F, color=BLUE, label='exact: 2.338 epsilon_0')
+    ax[1].plot(Fs/1e6, 3/8*288**(1/3)*e0F, '--', color=ORANGE, label='Fang-Howard: 2.476 epsilon_0')
+    ax[1].plot(Fs/1e6, (9*np.pi/8)**(2/3)*e0F, ':', color=GREEN, label='WKB: 2.320 epsilon_0')
+    ax[1].set_xlabel('field F (MV/m)'); ax[1].set_ylabel('E_1 (meV)'); ax[1].set_title('Ground level scales as F^(2/3)')
+    ax[1].legend(fontsize=8)
+    b = (12*m*e*F/hbar**2)**(1/3)
+    psi_ex = airy(z/z0 - a[0])[0]; psi_ex /= np.sqrt(np.trapezoid(psi_ex**2, z))
+    psi_fh = np.sqrt(b**3/2)*z*np.exp(-b*z/2)
+    ax[2].plot(z*1e9, psi_ex**2*1e-9, color=BLUE, label='exact (Airy)')
+    ax[2].plot(z*1e9, psi_fh**2*1e-9, '--', color=ORANGE, label='Fang-Howard')
+    ax[2].axvline(2/3*a[0]*z0*1e9, color=BLUE, ls=':', lw=0.8); ax[2].axvline(3/b*1e9, color=ORANGE, ls=':', lw=0.8)
+    ax[2].set_xlabel('z (nm)'); ax[2].set_ylabel('|psi|^2 (1/nm)'); ax[2].set_title('<z> = 7.6 nm (exact), 8.0 nm (FH)')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ14-1-triangular-well')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
