@@ -2794,3 +2794,9 @@
 - The bubble-dynamics section says the Rayleigh, Plesset and Gilmore equations "read" as follows, but the article never mentions the transport-equation mass-transfer models actually used in vapor-transport CFD (Schnerr–Sauer, Zwart–Gerber–Belamri, Kunz, Singhal), nor the cavitation number.
 - The Plesset reference is given as Plesset & Prosperetti (1977), a review; Plesset's own extension of Rayleigh's equation dates from 1949 (J. Appl. Mech. 16, 277).
 - Status: proposed, not yet edited.
+
+## 736. Branching fraction
+- The article should give the multi-channel decay law N_i(t) = N₀(Γ_i/Γ)(1 − e^{−t/τ}), which shows that all channels share one lifetime and partial lifetimes are τ/BR_i, with a worked example such as ⁴⁰K (89.28% β⁻, 10.72% EC).
+- A flagship example, the helicity-suppressed π → eν / π → μν ratio (tree level 1.283 × 10⁻⁴; SM 1.2352 × 10⁻⁴; PIENU 2015 measurement 1.2344(30) × 10⁻⁴), would show why branching fractions test the Standard Model.
+- The W leptonic branching fraction 1/(3 + 6(1 + α_s/π)) ≈ 10.8% (measured 10.86 ± 0.09%) and the Z invisible width as a count of neutrino families would be good further examples.
+- Status: proposed, not yet edited.

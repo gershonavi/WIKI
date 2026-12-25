@@ -799,7 +799,7 @@
 - [x] Boussinesq approximation (water waves)
 - [x] Bow wave
 - [x] Branched flow
-- [ ] Branching fraction
+- [x] Branching fraction
 - [ ] Brans–Dicke theory
 - [ ] Breit equation
 - [ ] Breit–Wheeler process

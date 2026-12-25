@@ -39268,6 +39268,37 @@ def _xf05():
     plt.tight_layout()
     save('XF05-1-cavitation-modelling')
 
+@fig('XD08-1-branching-fraction')
+def _xd08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    groups = [('K+', [('mu nu', 63.56), ('pi+ pi0', 20.67), ('pi pi pi', 7.14), ('pi0 e nu', 5.07), ('pi0 mu nu', 3.35), ('other', 0.21)]),
+              ('W+', [('e nu', 10.71), ('mu nu', 10.63), ('tau nu', 11.38), ('hadrons', 67.28)]),
+              ('Z', [('hadrons', 69.91), ('invisible', 20.00), ('e e', 3.363), ('mu mu', 3.366), ('tau tau', 3.370)])]
+    cols = [BLUE, ORANGE, GREEN, RED, '#8e6bbf', '#999999']
+    for i, (name, br) in enumerate(groups):
+        left = 0
+        for j, (lab, v) in enumerate(br):
+            ax[0].barh(i, v, left=left, color=cols[j % len(cols)], edgecolor='white')
+            if v > 6: ax[0].text(left + v/2, i, f'{lab}\n{v:.1f}%', ha='center', va='center', fontsize=7, color='white')
+            left += v
+    ax[0].set_yticks(range(3)); ax[0].set_yticklabels([g[0] for g in groups]); ax[0].set_xlabel('branching fraction (%)')
+    ax[0].set_title('Main decay modes')
+    t = np.linspace(0, 6e9, 300); lam = np.log(2)/1.248e9
+    dec = 1 - np.exp(-lam*t)
+    ax[1].plot(t/1e9, 100*np.exp(-lam*t), color='black', label='K-40 remaining')
+    ax[1].plot(t/1e9, 100*0.8928*dec, color=BLUE, label='Ca-40 produced (beta-, 89.28%)')
+    ax[1].plot(t/1e9, 100*0.1072*dec, color=RED, label='Ar-40 produced (EC, 10.72%)')
+    ax[1].set_xlabel('time (billion years)'); ax[1].set_ylabel('percent of initial K-40'); ax[1].set_title('Two branches, one lifetime')
+    ax[1].legend(fontsize=8)
+    labs = ['phase space\nonly', 'tree level', 'SM with\nradiative corr.', 'PIENU 2015']
+    vals = [5.487, 1.2833e-4, 1.2352e-4, 1.2344e-4]
+    ax[2].bar(range(4), vals, color=['gray', ORANGE, GREEN, BLUE], log=True)
+    ax[2].errorbar([3], [1.2344e-4], yerr=[0.0030e-4], fmt='none', color='black', capsize=4)
+    ax[2].set_xticks(range(4)); ax[2].set_xticklabels(labs, fontsize=8)
+    ax[2].set_ylabel('Gamma(pi -> e nu) / Gamma(pi -> mu nu)'); ax[2].set_title('Helicity suppression')
+    plt.tight_layout()
+    save('XD08-1-branching-fraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
