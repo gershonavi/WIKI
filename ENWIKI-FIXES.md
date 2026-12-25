@@ -3596,3 +3596,7 @@ Status: proposed, not yet edited.
 ## 883. Флуктуон
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 884. Колебательная скорость
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: no edit proposed.

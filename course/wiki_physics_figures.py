@@ -43761,6 +43761,30 @@ def _xk23():
     plt.tight_layout()
     save('XK23-1-fluctuon')
 
+@fig('XM05-1-particle-velocity')
+def _xm05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 2, 400)
+    ax[0].plot(x, np.cos(2*np.pi*x), color=BLUE, label='pressure p')
+    ax[0].plot(x, np.cos(2*np.pi*x), color=RED, ls='--', label='particle velocity v = p / (rho c)  (in phase)')
+    ax[0].plot(x, -np.sin(2*np.pi*x), color=GREEN, label='displacement xi (quarter period out of phase)')
+    ax[0].set_xlabel('x / lambda (fixed time)'); ax[0].set_ylabel('normalized')
+    ax[0].set_title('Plane progressive wave'); ax[0].legend(fontsize=7.5, loc='lower left')
+    kr = np.logspace(-2, 1.5, 300)
+    ax[1].loglog(kr, np.sqrt(1 + 1/kr**2), color=BLUE, label='|v| / (p / rho c) = sqrt(1 + 1/(kr)^2)')
+    ax[1].plot([0.183], [5.555], 'o', color=RED, label='100 Hz at 10 cm: x 5.56 (proximity effect)')
+    ax[1].set_xlabel('kr'); ax[1].set_ylabel('velocity relative to plane wave')
+    ax[1].set_title('Near field of a point source'); ax[1].legend(fontsize=7.5)
+    L = np.linspace(0, 140, 200); p = 2e-5*10**(L/20); v = p/413.2
+    for f, col in [(100, GREEN), (1000, BLUE), (10000, RED)]:
+        ax[2].semilogy(L, v/(2*np.pi*f), color=col, label='displacement at %g Hz' % f)
+    ax[2].semilogy(L, v, color=INK, ls='--', label='particle velocity (m/s)')
+    ax[2].axhline(1e-10, color=GREY, ls=':'); ax[2].text(2, 1.4e-10, 'size of an atom', fontsize=8)
+    ax[2].set_xlabel('sound pressure level (dB re 20 uPa)'); ax[2].set_ylabel('amplitude (m or m/s)')
+    ax[2].set_title('How small the motion is'); ax[2].legend(fontsize=7.5, loc='upper left')
+    plt.tight_layout()
+    save('XM05-1-particle-velocity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
