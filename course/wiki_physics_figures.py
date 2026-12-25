@@ -42102,6 +42102,32 @@ def _xj32():
     plt.tight_layout()
     save('XJ32-1-kirpichev-number')
 
+@fig('XK06-1-hypersound')
+def _xk06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    f = np.logspace(1, 13.5, 400)
+    ax[0].loglog(f, 5970/f, color=BLUE, label='wavelength in fused silica (5970 m/s)')
+    ax[0].loglog(f, 1500/f, color=GREEN, label='wavelength in water (1500 m/s)')
+    for x0, x1, col, lab in [(20, 2e4, GREY, 'audible'), (2e4, 1e9, ORANGE, 'ultrasound'), (1e9, 1e13, RED, 'hypersound')]:
+        ax[0].axvspan(x0, x1, color=col, alpha=0.12); ax[0].text(np.sqrt(x0*x1), 3e2, lab, ha='center', fontsize=9)
+    ax[0].axhline(3e-10, color=INK, ls=':', lw=0.8); ax[0].text(30, 4e-10, 'interatomic distance 0.3 nm', fontsize=8)
+    ax[0].axhline(532e-9, color=GREEN, ls=':', lw=0.8); ax[0].text(30, 7e-7, 'green light 532 nm', fontsize=8)
+    ax[0].set_xlabel('frequency (Hz)'); ax[0].set_ylabel('acoustic wavelength (m)'); ax[0].set_title('Hypersound: wavelength comparable to light')
+    ax[0].legend(fontsize=7, loc='lower left')
+    th = np.linspace(0, 180, 300)
+    for n, v, col, lab in [(1.33, 1500, GREEN, 'water'), (1.46, 5970, BLUE, 'fused silica')]:
+        ax[1].plot(th, 2*n*v/532e-9*np.sin(np.radians(th)/2)/1e9, color=col, label=lab)
+    ax[1].set_xlabel('scattering angle (deg)'); ax[1].set_ylabel('Brillouin shift (GHz)'); ax[1].set_title('Brillouin scattering at 532 nm: 2 n v sin(theta/2) / lambda')
+    ax[1].legend(fontsize=8)
+    a, v = 3e-10, 5000.0
+    q = np.linspace(0, np.pi/a, 300)
+    ax[2].plot(q*a/np.pi, 2*v/a*np.abs(np.sin(q*a/2))/(2*np.pi)/1e12, color=BLUE, label='chain: w = (2v/a) sin(qa/2)')
+    ax[2].plot(q*a/np.pi, v*q/(2*np.pi)/1e12, color=GREY, ls='--', label='sound line w = v q')
+    ax[2].set_xlabel('wave number q a / pi'); ax[2].set_ylabel('frequency (THz)'); ax[2].set_title('Upper limit: zone edge, 5.3 THz for a = 0.3 nm')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK06-1-hypersound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

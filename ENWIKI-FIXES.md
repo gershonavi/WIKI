@@ -3247,3 +3247,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The definition would be much clearer with the standard problem where Ki is the only parameter: a slab under constant surface flux, whose quasi-steady solution θ = Ki(Fo + X²/2 − 1/6) (with surface–centre difference Ki/2) and full cosine series can be derived in a few steps.
 - (ru.wikipedia) The relation Ki = Bi when q = hΔT, and a numerical example (20 mm steel plate, 50 kW/m²: qL/λ = 11.1 K, regular regime after ~4 s), are missing.
 - Status: proposed, not yet edited.
+
+## 826. Гиперзвук
+- (ru.wikipedia) The upper frequency limit of hypersound should be tied explicitly to the lattice: the acoustic branch ends at the Brillouin-zone edge, ω_max = 2v_s/a for a monatomic chain (≈ 5 THz for a = 0.3 nm, v_s = 5 km/s), where the group velocity vanishes (based on search results only; please verify against the article text).
+- (ru.wikipedia) The Mandelstam–Brillouin formula ν_B = (2 n v_s/λ) sin(θ/2), with its derivation from momentum conservation, would show why thermal hypersound in solids and liquids is routinely measured optically (e.g. 32.8 GHz back-scattering shift in fused silica at 532 nm).
+- Status: proposed, not yet edited.
