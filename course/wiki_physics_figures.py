@@ -39874,6 +39874,35 @@ def _xf12():
     plt.tight_layout()
     save('XF12-1-centrosymmetry')
 
+@fig('XJ00-1-natanzon-class')
+def _xj00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-6, 6, 1200); s = 2.5
+    V = -s*(s + 1)/np.cosh(x)**2
+    ax[0].plot(x, V, color=BLUE, label='Poschl-Teller, s = 2.5')
+    for n in range(3):
+        E = -(s - n)**2
+        ax[0].hlines(E, -3, 3, color=BLUE, lw=0.8, ls='--')
+    ax[0].plot(x, 1.5*np.tanh(x) - 6/np.cosh(x)**2, color=ORANGE, label='Rosen-Morse: 1.5 tanh x - 6 sech^2 x')
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('V (units hbar^2/2m = 1)'); ax[0].set_title('Members of the R = 1 family')
+    ax[0].legend(fontsize=8)
+    N = 1500; L = 12.0; xx = np.linspace(-L, L, N); h = xx[1] - xx[0]
+    VV = -s*(s + 1)/np.cosh(xx)**2
+    Hm = np.diag(2/h**2 + VV) + np.diag(-np.ones(N - 1)/h**2, 1) + np.diag(-np.ones(N - 1)/h**2, -1)
+    w, v = np.linalg.eigh(Hm)
+    for n in range(3):
+        psi = v[:, n]/np.sqrt(h); psi *= np.sign(psi[N//2 + 50])
+        ax[1].plot(xx, psi + w[n], label=f'n = {n}: numeric {w[n]:.3f}, exact {-(s - n)**2:.2f}')
+    ax[1].plot(xx, VV, color='gray', lw=0.8)
+    ax[1].set_xlim(-6, 6); ax[1].set_ylim(-9, 1.5); ax[1].set_xlabel('x'); ax[1].set_title('Bound states, s = 2.5')
+    ax[1].legend(fontsize=8)
+    z = (1 + np.tanh(x))/2
+    ax[2].plot(x, z, color=GREEN, label='z = (1 + tanh x)/2')
+    ax[2].plot(x, 2*z*(1 - z), '--', color=RED, label="z' = 2 z (1 - z)")
+    ax[2].set_xlabel('x'); ax[2].set_title('The change of variable'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ00-1-natanzon-class')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

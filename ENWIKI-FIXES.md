@@ -2899,3 +2899,9 @@
 - The list of point groups that are neither polar nor chiral appears as "4, 42m, 6, 6m2, 43m" in plain-text renderings; these are the rotoinversion groups 4̄, 4̄2m, 6̄, 6̄m2, 4̄3m, and the overbars should be made robust (e.g. with {{overline}} or <math>) so the list does not seem to contradict the polar and chiral lists.
 - The article does not state the counts (11 centrosymmetric of 32 point groups, 92 centrosymmetric of 230 space groups) or Friedel's law, which explains why diffraction alone cannot detect the absence of an inversion centre.
 - Status: proposed, not yet edited.
+
+## 756. Класс Натанзона
+- (ru.wikipedia) The article should show how the class arises: the Liouville transformation ψ = (z′)^{−1/2}u(z) of the hypergeometric normal form gives E − V = z′²I(z) + ½{z, x}, and Natanzon's condition z′ = 2z(1 − z)/√R(z) with quadratic R(z) makes V energy-independent.
+- (ru.wikipedia) A worked special case (R = 1, z = (1 + tanh x)/2, Schwarzian −2) leading to the Rosen–Morse and Pöschl–Teller potentials, with E_n = −(s − n)², would make the article usable.
+- (ru.wikipedia) Note the relation to shape-invariant potentials of supersymmetric quantum mechanics: shape-invariant potentials are a subset, and the full class is solvable but not shape invariant.
+- Status: proposed, not yet edited.
