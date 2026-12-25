@@ -2746,3 +2746,8 @@
 - The solitary-wave solution η = a sech²(√(3a/4h³)(x − ct)) with c = √(gh)(1 + a/2h) is stated without derivation; the coefficient-matching steps are short and could be added.
 - The improved (Madsen 1991, Nwogu 1993) Padé-type dispersion (1 + k²h²/15)/(1 + 2k²h²/5) deserves a formula, not only a mention.
 - Status: proposed, not yet edited.
+
+## 727. Chiral model
+- The article gives Faddeev and Reshetikhin's integrability proof as 1982; the standard reference is Ann. Phys. 167, 227 (1986) (a 1982 preprint/conference version exists), so the date should be qualified.
+- The Lagrangian, the Lax matrices and the pion parametrisation are referred to but the formulas are missing from the rendered text; the zero-curvature check (curvature ∝ flatness − λ·equation of motion) is a one-line addition that would make the integrability claim verifiable.
+- Status: proposed, not yet edited.

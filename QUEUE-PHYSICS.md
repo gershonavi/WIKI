@@ -874,7 +874,7 @@
 - [ ] Chemical ionization
 - [ ] Chemical thermodynamics
 - [ ] Chézy formula
-- [ ] Chiral model
+- [x] Chiral model
 - [ ] Chiral perturbation theory
 - [ ] Chiral symmetry breaking
 - [ ] Chirality (physics)

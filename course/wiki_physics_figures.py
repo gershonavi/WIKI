@@ -38922,6 +38922,34 @@ def _xd05():
     plt.tight_layout()
     save('XD05-1-boussinesq-water-waves')
 
+@fig('XG00-1-chiral-model')
+def _xg00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    F = 92.1
+    x = np.linspace(-1.6, 1.6, 300)
+    for eps, c, lab in [(0, BLUE, 'chiral limit (m_q = 0)'), (0.08, RED, 'small explicit breaking')]:
+        V = (x**2 - 1)**2 - eps * x
+        ax[0].plot(x, V, color=c, lw=2, label=lab)
+    ax[0].plot([-1, 1], [0, 0], 'ko'); ax[0].annotate('vacuum manifold: sigma^2 + pi^2 = F^2\n(the target space SU(2) = S^3)', (1, 0), textcoords='offset points', xytext=(-175, 120), fontsize=8)
+    ax[0].set_xlabel('sigma / F (cut through the pi = 0 direction)'); ax[0].set_ylabel('potential (arb. units)')
+    ax[0].set_title('Linear sigma model: Mexican hat'); ax[0].legend(fontsize=8, loc='upper center'); ax[0].set_ylim(-0.3, 2.2)
+    m = 139.57; rs = np.linspace(2 * m, 700, 300); s = rs**2
+    t00 = (2 * s - m**2) / (32 * np.pi * F**2); t02 = -(s - 2 * m**2) / (32 * np.pi * F**2)
+    ax[1].plot(rs, t00, color=BLUE, lw=2, label='I = 0: (2s - m^2) / (32 pi F^2)')
+    ax[1].plot(rs, t02, color=GREEN, lw=2, label='I = 2: -(s - 2m^2) / (32 pi F^2)')
+    ax[1].axhline(0.5, color=RED, ls='--', label='elastic unitarity bound |Re t| <= 1/2')
+    ax[1].axvline(472, color='gray', ls=':'); ax[1].text(480, -0.25, 'bound reached\nat 472 MeV', fontsize=8)
+    ax[1].set_xlabel('centre-of-mass energy sqrt(s) (MeV)'); ax[1].set_ylabel('S-wave partial amplitude t')
+    ax[1].set_title('Lowest-order pi-pi scattering (Weinberg)'); ax[1].legend(fontsize=8, loc='upper left')
+    labs = ['chiral model\n(LO, Weinberg)', 'NA48/2 2010']
+    ax[2].bar([0], [7 * m**2 / (32 * np.pi * F**2)], color=BLUE, width=0.5)
+    ax[2].errorbar([1], [0.2210], yerr=[0.0087], fmt='ko', capsize=6)
+    ax[2].text(0, 0.165, '0.160', ha='center', fontsize=9); ax[2].text(1.08, 0.221, '0.2210 +- 0.0087', fontsize=9)
+    ax[2].set_xticks([0, 1]); ax[2].set_xticklabels(labs); ax[2].set_ylim(0, 0.26); ax[2].set_xlim(-0.6, 1.8)
+    ax[2].set_ylabel('scattering length a_0^0 (units of 1/m_pi)'); ax[2].set_title('Isospin-0 S-wave scattering length')
+    plt.tight_layout()
+    save('XG00-1-chiral-model')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
