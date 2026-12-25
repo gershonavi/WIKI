@@ -33,8 +33,7 @@ theorem qs_space_deriv (Ki Fo X : ℝ) :
   unfold θqs
   have h := (((hasDerivAt_pow 2 X).div_const 2).const_add Fo |>.sub_const (1 / 6)).const_mul Ki
   convert h using 1
-  · funext Y; ring
-  · push_cast; ring
+  push_cast; ring
 
 theorem qs_space_second (Ki X : ℝ) : HasDerivAt (fun Y => Ki * Y) Ki X := by
   simpa using (hasDerivAt_id' X).const_mul Ki
