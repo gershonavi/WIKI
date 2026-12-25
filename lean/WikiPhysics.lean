@@ -885,3 +885,4 @@ import WikiPhysics.QuantumAntidot
 import WikiPhysics.RegularThermalRegime
 import WikiPhysics.QuantumSizeEffect
 import WikiPhysics.CrandallAtom
+import WikiPhysics.AutoionizingState
