@@ -3344,3 +3344,8 @@ Status: proposed, not yet edited.
 
 ## 848. Атом Крэндолла
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Crandall, Whitnell and Bettega (1984) as summarized in later literature and from an independent derivation, and no line-by-line comparison was possible.
+
+## 849. Температурное напряжение
+- (ru.wikipedia) The basic results should be derived step by step: σ = −EαΔT for a restrained bar, σ = −EαΔT/(1−ν) for a biaxially restrained plate, and σ(z) = Eα[T̄ − T(z)]/(1−ν) for a free plate (only the non-linear part of the profile stresses it).
+- (ru.wikipedia) Worked examples are missing: restrained rail (100.8 MPa for 40 K), thermal-shock limit ΔT = σ_f(1−ν)/Eα (62 K soda-lime vs 189 K borosilicate), and the bimetal curvature κ = 3ΔαΔT/2t.
+- Status: proposed, not yet edited.

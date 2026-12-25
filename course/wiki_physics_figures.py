@@ -42770,6 +42770,30 @@ def _xh12():
     plt.tight_layout()
     save('XH12-1-crandall-atom')
 
+@fig('XJ38-1-thermal-stress')
+def _xj38():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    dT = np.linspace(0, 120, 200)
+    for name, E, a, lim, c in [('steel', 210e9, 12e-6, 500, BLUE), ('aluminium', 70e9, 23e-6, 270, GREEN), ('soda-lime glass', 70e9, 9e-6, 50, RED)]:
+        ax[0].plot(dT, E*a*dT/1e6, color=c, label=f'{name} (limit {lim} MPa)')
+        ax[0].axhline(lim, color=c, ls=':', lw=0.8)
+    ax[0].plot([40], [100.8], 'o', color=BLUE)
+    ax[0].set_ylim(0, 550); ax[0].set_xlabel('Delta T (K)'); ax[0].set_ylabel('|stress| (MPa)'); ax[0].set_title('Fully restrained bar: E alpha Delta T'); ax[0].legend(fontsize=8)
+    X = np.linspace(-1, 1, 200); K = 11.1
+    T = K*(X**2/2 - 1/6)
+    s = -210e9*12e-6/0.7*T/1e6
+    ax[1].plot(X, T, color=RED, label='T - mean T (K)')
+    ax[1].plot(X, s, color=BLUE, label='stress (MPa)')
+    ax[1].axhline(0, color='black', lw=0.5)
+    ax[1].set_xlabel('x / L'); ax[1].set_title('Steel plate under 50 kW/m^2 (quasi-steady)'); ax[1].legend(fontsize=8)
+    sf = np.linspace(20, 100, 100)
+    ax[2].plot(sf, sf*1e6*0.78/(70e9*9e-6), color=RED, label='soda-lime')
+    ax[2].plot(sf, sf*1e6*0.8/(64e9*3.3e-6), color=BLUE, label='borosilicate')
+    ax[2].plot([50, 50], [62, 189], 'o', color='black')
+    ax[2].set_xlabel('fracture strength (MPa)'); ax[2].set_ylabel('max quench Delta T (K)'); ax[2].set_title('Thermal-shock resistance'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ38-1-thermal-stress')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
