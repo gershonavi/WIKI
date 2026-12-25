@@ -3592,3 +3592,7 @@ Status: proposed, not yet edited.
 ## 882. Теорема Боголюбова об обратном квадрате импульса
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 883. Флуктуон
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

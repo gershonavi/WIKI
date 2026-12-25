@@ -43735,6 +43735,32 @@ def _xj46():
     plt.tight_layout()
     save('XJ46-1-bogoliubov-inverse-square')
 
+@fig('XK23-1-fluctuon')
+def _xk23():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = np.linspace(0.3, 3, 400)
+    for A, col in [(0.5, GREY), (1.0, BLUE), (2.0, RED)]:
+        ax[0].plot(R, 1/R**2 + R**3/10 - A, color=col, label='A = %g' % A)
+    ax[0].axhline(0, color=INK, ls=':', lw=0.8); ax[0].text(2.2, 0.15, 'free carrier (band bottom)', fontsize=8)
+    ax[0].set_ylim(-3, 3); ax[0].set_xlabel('radius R (arb.)'); ax[0].set_ylabel('E(R) = a/R^2 + b R^3 - A  (a = 1, b = 0.1)')
+    ax[0].set_title('Fluctuon: confinement vs cost of the fluctuation'); ax[0].legend(fontsize=8)
+    h, me, s, e = 6.62607015e-34, 9.1093837e-31, 3.6e-4, 1.602176634e-19
+    r = np.linspace(0.5e-9, 4e-9, 400)
+    kin = h**2/(8*me*r**2)/e; surf = 4*np.pi*r**2*s/e
+    ax[1].plot(r*1e9, kin, color=GREEN, label='zero-point energy h^2/(8 m R^2)')
+    ax[1].plot(r*1e9, surf, color=ORANGE, label='surface energy 4 pi R^2 sigma')
+    ax[1].plot(r*1e9, kin + surf, color=BLUE, label='total')
+    ax[1].axhline(1.0, color=RED, ls='--', label='quasi-free electron in liquid He: ~ +1 eV')
+    ax[1].plot([1.91], [0.206], 'ko'); ax[1].annotate('R = 1.9 nm, 0.21 eV', (1.91, 0.206), xytext=(10, 20), textcoords='offset points', fontsize=8)
+    ax[1].set_ylim(0, 1.5); ax[1].set_xlabel('bubble radius (nm)'); ax[1].set_ylabel('energy (eV)'); ax[1].set_title('Electron bubble in liquid helium-4'); ax[1].legend(fontsize=7)
+    t = np.logspace(-3, 0, 200)
+    Rs = (2*1/(3*0.1*t))**0.2
+    ax[2].loglog(t, Rs, color=BLUE, label='R* ~ (T - T_c)^(-1/5)')
+    ax[2].loglog(t, 5/3/Rs**2, color=RED, label='(5/3) a / R*^2 (energy to beat)')
+    ax[2].set_xlabel('(T - T_c) / T_c  (cost b ~ T - T_c)'); ax[2].set_ylabel('arb. units'); ax[2].set_title('Near a critical point fluctuons grow and bind easier'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK23-1-fluctuon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
