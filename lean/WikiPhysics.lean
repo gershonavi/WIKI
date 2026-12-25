@@ -889,3 +889,4 @@ import WikiPhysics.AutoionizingState
 import WikiPhysics.QuantumSchottkyEffect
 import WikiPhysics.ThermalStress
 import WikiPhysics.BetatronRadiation
+import WikiPhysics.MoshinskyAtom
