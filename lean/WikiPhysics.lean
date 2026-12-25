@@ -865,3 +865,4 @@ import WikiPhysics.GalvanomagneticEffects
 import WikiPhysics.ThomsonJumpingRing
 import WikiPhysics.AirKerma
 import WikiPhysics.Hypersound
+import WikiPhysics.HartreeFockBogoliubov
