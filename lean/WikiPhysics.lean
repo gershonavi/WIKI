@@ -728,3 +728,4 @@ import WikiPhysics.CassieLaw
 import WikiPhysics.BypassTransition
 import WikiPhysics.BosonSampling
 import WikiPhysics.CassiniLaws
+import WikiPhysics.CParity
