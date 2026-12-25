@@ -3218,3 +3218,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The critical-point derivation (from ∂ln p/∂V = ∂²ln p/∂V² = 0: V_c = 2b, T_c = a/4Rb, p_c = a/4e²b², Z_c = 2/e² ≈ 0.271) and the reduced form p_r = T_r/(2V_r − 1)·exp(2 − 2/T_rV_r) should be shown step by step.
 - (ru.wikipedia) A worked comparison with argon (measured Z_c = 0.2895; Dieterici V_c 6.5% low vs van der Waals 30% high) and the low-density limit B = b − a/RT (Boyle temperature 4T_c) would make the article's claim of better near-critical accuracy concrete.
 - Status: proposed, not yet edited.
+
+## 819. Внутрикристаллическое поле
+- (ru.wikipedia) The article would benefit from the explicit fourth-order point-charge potential of an octahedral environment, V₄ ∝ (35Ze/4a⁵)(x⁴ + y⁴ + z⁴ − ⅗r⁴), and the resulting e_g/t_2g splitting (+6Dq/−4Dq, barycentre preserved), together with a note that the point-charge model gives the symmetry correctly but underestimates the magnitude (based on search results only; please verify against the article text).
+- (ru.wikipedia) Kramers' theorem (odd-electron ions always keep at least twofold degeneracy in any electric field) and the quenching of orbital moment in 3d ions versus the weak crystal field of 4f ions deserve a sentence each.
+- Status: proposed, not yet edited.

@@ -41891,6 +41891,37 @@ def _xj31():
     plt.tight_layout()
     save('XJ31-1-dieterici-equation')
 
+@fig('XK04-1-crystal-field')
+def _xk04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def lev(x0, y, n, col, lab=None):
+        for k in range(n):
+            ax[0].plot([x0 + k*0.38, x0 + k*0.38 + 0.28], [y, y], color=col, lw=2)
+        if lab: ax[0].text(x0 + n*0.38 + 0.05, y, lab, va='center', fontsize=9)
+    lev(0, 0, 5, INK, 'free ion d')
+    lev(2.0, 1.0, 5, GREY, 'spherical')
+    lev(4.2, 1.6, 2, RED, 'e_g  (+6 Dq)'); lev(4.2, 0.6, 3, BLUE, 't_2g  (-4 Dq)')
+    lev(4.2, -0.9, 3, RED, 't_2'); lev(4.2, -1.6, 2, BLUE, 'e')
+    ax[0].text(4.2, 2.0, 'octahedral: 10 Dq', fontsize=9); ax[0].text(4.2, -2.1, 'tetrahedral: 4/9 of 10 Dq', fontsize=9)
+    ax[0].set_xlim(-0.2, 8.5); ax[0].set_ylim(-2.4, 2.4); ax[0].axis('off')
+    ax[0].set_title('Splitting of the d level by the crystal field')
+    n = np.arange(1, 11)
+    hs = np.array([1, 2, 3, 4, 5, 4, 3, 2, 1, 0])/2
+    ls = np.array([1, 2, 3, 2, 1, 0, 1, 2, 1, 0])/2
+    w = 0.38
+    ax[1].bar(n - w/2, 2*np.sqrt(hs*(hs + 1)), w, color=RED, label='high spin')
+    ax[1].bar(n + w/2, 2*np.sqrt(ls*(ls + 1)), w, color=BLUE, label='low spin (octahedral)')
+    ax[1].set_xticks(n); ax[1].set_xlabel('number of d electrons'); ax[1].set_ylabel('spin-only moment 2 sqrt(S(S+1))  (mu_B)')
+    ax[1].set_title('Quenched orbital moment: spin-only values'); ax[1].legend(fontsize=8)
+    T = np.linspace(1, 300, 600)
+    for D, col in [(5.0, BLUE), (10.0, GREEN), (20.0, RED)]:
+        x = D/(8.617333e-2*T)
+        ax[2].plot(T, x**2*np.exp(x)/(1 + np.exp(x))**2, color=col, label='splitting %g meV: peak at %.0f K' % (D, 0.4168*D/8.617333e-2))
+    ax[2].set_xlabel('T (K)'); ax[2].set_ylabel('C / (N k_B)'); ax[2].set_title('Schottky anomaly of two crystal-field doublets')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK04-1-crystal-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
