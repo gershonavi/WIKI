@@ -3600,3 +3600,7 @@ Status: proposed, not yet edited.
 ## 884. Колебательная скорость
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: no edit proposed.
+
+## 885. Плазменное эхо
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

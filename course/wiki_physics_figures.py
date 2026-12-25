@@ -43785,6 +43785,33 @@ def _xm05():
     plt.tight_layout()
     save('XM05-1-particle-velocity')
 
+@fig('XL09-1-plasma-echo')
+def _xl09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    v = np.linspace(-4, 4, 2001); fM = np.exp(-v**2 / 2) / np.sqrt(2 * np.pi); dv = v[1] - v[0]
+    k1, k2, tau = 1.0, 1.5, 10.0
+    t = np.linspace(0, 40, 2000)
+    a1 = np.array([np.abs(np.sum(fM * np.exp(-1j * k1 * v * tt))) * dv for tt in t])
+    a2 = np.array([np.abs(np.sum(fM * np.exp(-1j * k2 * v * (tt - tau)))) * dv if tt > tau else 0 for tt in t])
+    a3 = np.array([np.abs(np.sum(fM * np.exp(-1j * v * (k2 * (tt - tau) - k1 * tt)))) * dv if tt > tau else 0 for tt in t])
+    ax[0].plot(t, a1, color=BLUE, lw=2, label='pulse 1 (k1 = 1), t = 0')
+    ax[0].plot(t, a2, color=GREEN, lw=2, label='pulse 2 (k2 = 1.5), t = 10')
+    ax[0].plot(t, 0.5 * a3, color=RED, lw=2, label='echo (k2 - k1 = 0.5), t = 30')
+    ax[0].set_xlabel('time (units of 1/(k v_th) with k = 1 cm^-1)'); ax[0].set_ylabel('density perturbation (arb.)')
+    ax[0].set_title('Temporal plasma echo'); ax[0].legend(fontsize=8)
+    for tt, c in [(0, BLUE), (3, GREEN), (8, RED)]:
+        ax[1].plot(v, np.cos(k1 * v * tt), color=c, lw=1.5, label='t = %d' % tt)
+    ax[1].set_xlabel('velocity / v_th'); ax[1].set_ylabel('phase factor cos(k1 v t)'); ax[1].set_title('Phase mixing: filamentation in velocity')
+    ax[1].legend(fontsize=8)
+    l = np.linspace(1, 20, 300)
+    for f1, f2, c in [(20, 30, BLUE), (20, 25, GREEN), (20, 40, RED)]:
+        ax[2].plot(l, f2 * l / (f2 - f1), color=c, lw=2, label='f1 = %d, f2 = %d MHz' % (f1, f2))
+    ax[2].plot([5], [15], 'ko'); ax[2].text(5.5, 12, '5 cm -> 15 cm', fontsize=8)
+    ax[2].set_xlabel('distance between antennas l (cm)'); ax[2].set_ylabel('echo position (cm)'); ax[2].set_title('Spatial echo: l_echo = f2 l / (f2 - f1)')
+    ax[2].legend(fontsize=8); ax[2].set_ylim(0, 120)
+    plt.tight_layout()
+    save('XL09-1-plasma-echo')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
