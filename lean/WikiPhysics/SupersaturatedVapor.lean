@@ -36,8 +36,8 @@ theorem barrier_closed_form (σ v Δμ : ℝ) (hv : v ≠ 0) (hμ : Δμ ≠ 0) 
   unfold dG; field_simp; ring
 
 theorem radius_268K :
-    8.32e-10 < 2 * 0.07636 * 2.9915e-29 / (3.70014e-21 * 1.4816) ∧
-    2 * 0.07636 * 2.9915e-29 / (3.70014e-21 * 1.4816) < 8.35e-10 := by
+    (8.32e-10 : ℝ) < 2 * 0.07636 * 2.9915e-29 / (3.70014e-21 * 1.4816) ∧
+    (2 * 0.07636 * 2.9915e-29 / (3.70014e-21 * 1.4816) : ℝ) < 8.35e-10 := by
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; norm_num
   · rw [div_lt_iff₀ (by norm_num)]; norm_num
