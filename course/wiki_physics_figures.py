@@ -41316,6 +41316,37 @@ def _xj27():
     plt.tight_layout()
     save('XJ27-1-supersaturated-vapor')
 
+@fig('XH00-1-cyclotron-mass')
+def _xh00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2*np.pi, 300)
+    for E, col in [(1.0, BLUE), (1.3, GREEN), (1.6, RED)]:
+        ax[0].plot(np.sqrt(2*0.5*E)*np.cos(t), np.sqrt(2*2.0*E)*np.sin(t), color=col, label='E = %.1f: area A(E) grows linearly' % E)
+    ax[0].annotate('', xy=(0.0, 2.0), xytext=(0.6, 1.6), arrowprops=dict(arrowstyle='->', color=INK))
+    ax[0].text(0.7, 1.7, 'hbar dk/dt = -e v x B', fontsize=8)
+    ax[0].set_xlim(-3.2, 3.2); ax[0].set_ylim(-3.6, 3.0); ax[0].set_aspect('equal'); ax[0].set_xlabel('k_x (arb.)'); ax[0].set_ylabel('k_y (arb.)')
+    ax[0].set_title('Orbits in k-space: m_c = (hbar^2 / 2 pi) dA/dE'); ax[0].legend(fontsize=6.5, loc='lower center')
+    ml, mt = 0.9163, 0.1905
+    th = np.linspace(0, 90, 300)
+    c2 = np.cos(np.radians(th))**2
+    mc = mt*np.sqrt(ml/(mt*(1 - c2) + ml*c2))
+    ax[1].plot(th, mc, color=BLUE, label='m_c = m_t sqrt(m_l / (m_t sin^2 + m_l cos^2))')
+    for ang, lab in [(0, 'B || valley axis: m_t = 0.1905'), (54.74, 'B || [111]: 0.2773'), (90, 'B perp. axis: sqrt(m_t m_l) = 0.4178')]:
+        cc = np.cos(np.radians(ang))**2
+        ax[1].plot([ang], [mt*np.sqrt(ml/(mt*(1 - cc) + ml*cc))], 'o', color=RED)
+        ax[1].text(ang + 1 if ang < 80 else ang - 33, mt*np.sqrt(ml/(mt*(1 - cc) + ml*cc)) + 0.012, lab, fontsize=7.5)
+    ax[1].set_xlabel('angle between B and valley axis (deg)'); ax[1].set_ylabel('cyclotron mass / m_e')
+    ax[1].set_title('Silicon conduction-band valleys'); ax[1].legend(fontsize=7, loc='lower right')
+    kB, hb, e, me = 1.380649e-23, 1.054571817e-34, 1.602176634e-19, 9.1093837e-31
+    T = np.linspace(0.05, 20, 400); B = 5.0
+    for m, col in [(0.067, BLUE), (0.2, GREEN), (0.6, RED)]:
+        X = 2*np.pi**2*kB*T*m*me/(hb*e*B)
+        ax[2].plot(T, X/np.sinh(X), color=col, label='m_c = %g m_e' % m)
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('R_T = X / sinh X')
+    ax[2].set_title('Lifshitz-Kosevich damping of quantum oscillations, B = 5 T'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XH00-1-cyclotron-mass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3136,3 +3136,6 @@
 - (ru.wikipedia) The Kelvin equation and the classical nucleation barrier ΔG* = 16πσ³v²/(3(kT ln S)²) should be derived step by step; with water at 268 K and S = 4.4 they give r* = 0.83 nm, n* ≈ 81 molecules and ΔG* ≈ 60 kT.
 - (ru.wikipedia) The steep rate J(S) explaining the near-sharp critical supersaturation, and the Wilson cloud-chamber numbers (expansion 1.25 → S ≈ 4.4, onset on ions; 1.38 → S ≈ 9, dense fog without nuclei), are missing.
 - Status: proposed, not yet edited.
+
+## 800. Циклотронная масса
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ashcroft–Mermin, Shoenberg, Lifshitz–Kosevich) and no line-by-line comparison was possible.
