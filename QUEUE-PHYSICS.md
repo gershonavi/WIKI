@@ -772,7 +772,7 @@
 - [x] Black hole ringdown spectroscopy
 - [x] Black hole thermodynamics
 - [x] Blade element theory
-- [ ] Blazed grating
+- [x] Blazed grating
 - [ ] Bloch–Siegert shift
 - [ ] Blondel's experiments
 - [ ] Blue sky catastrophe

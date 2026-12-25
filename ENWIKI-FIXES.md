@@ -2351,3 +2351,11 @@
 - Table I, first column: 2πrn at r = 0.225 ft is 42.4 ft/s and tan φ = 1.383 (not 1.389); the row header "h_v/b" presumably means upper thickness h_u/b.
 - Attribution: Weick's ''Aircraft Propeller Design'' was published in 1930, not 1899 (Fred Weick was born in 1899).
 - Status: proposed, not yet edited.
+
+## 661. Blazed grating
+- Lead: "The direction in which maximum efficiency is achieved is called the blaze angle" — the blaze angle is the tilt of the groove facets relative to the grating surface (as the next section says), not a direction of the diffracted light.
+- Littrow configuration: "All other geometries yield anamorphic Littrow expansion or compression of the beam" — outside Littrow the beam width changes by cos β / cos α; the link to "Littrow expansion" is the wrong concept name for this general effect.
+- The article gives no efficiency curve; in scalar theory η_m(λ) = sinc²[π(m − m_B λ_B/λ)], which explains why the condition holds exactly only at one wavelength, and gives the usual 50 % range ≈ 0.7 λ_B to 1.8 λ_B.
+- The general (non-Littrow) blaze condition m λ_B = 2 d sin θ_B cos(α − θ_B) is missing; only the Littrow form and β = 2θ_B − α are given.
+- The References section is empty while the text has no inline citations.
+- Status: proposed, not yet edited.
