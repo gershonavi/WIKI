@@ -36323,6 +36323,32 @@ def xb74_birkhoff_em():
     fig_.tight_layout()
     save('XB74-1-birkhoff-em')
 
+@fig('XB75-1-birkhoff-gr')
+def xb75_birkhoff_gr():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    x = np.linspace(1.0, 10, 400)
+    a1.plot(x, 1 - 1 / x, color=BLUE, lw=2, label='Schwarzschild: -g_tt = 1 - R_s/r')
+    a1.plot(x, 1 / (1 - 1 / x + 1e-12), color=RED, lw=1.5, ls='--', label='g_rr = 1/(1 - R_s/r)')
+    a1.plot(x, 1 - 1 / x, color=BLUE, lw=0)
+    a1.set_ylim(0, 4); a1.set_xlabel('r / R_s'); a1.set_ylabel('metric component')
+    a1.axvline(1, color='k', lw=1); a1.text(1.1, 3.6, 'horizon', fontsize=8)
+    a1.set_title('The unique spherical vacuum solution', fontsize=10); a1.legend(fontsize=8, loc='center right')
+    t = np.linspace(0, 3, 400)
+    Rstar = 2.5 + 0.4 * np.sin(2 * np.pi * t)
+    a2.plot(t, Rstar, color=ORANGE, lw=2, label='surface of the pulsating star (r / R_s)')
+    a2.plot(t, 0 * t + 1 - 1 / 3.5, color=BLUE, lw=2, label='-g_tt measured at r = 3.5 R_s')
+    a2.set_xlabel('time (pulsation periods)'); a2.set_ylim(0, 3.5)
+    a2.set_title('Spherical pulsation: exterior unchanged, no waves', fontsize=10); a2.legend(fontsize=8, loc='lower right')
+    R = 4.0; r = np.linspace(0.01, 10, 600)
+    lapse = np.where(r < R, np.sqrt(1 - 1 / R), np.sqrt(np.clip(1 - 1 / r, 0, None)))
+    a3.plot(r, lapse, color=BLUE, lw=2, label='clock rate sqrt(-g_tt) relative to infinity')
+    a3.axvline(R, color='gray', ls='--', lw=1); a3.text(R + 0.1, 0.3, 'thin shell, R = 4 R_s', fontsize=8)
+    a3.text(0.3, 0.9, 'inside: flat spacetime,\nclocks slow by a constant factor', fontsize=8)
+    a3.set_ylim(0, 1.05); a3.set_xlabel('r / R_s'); a3.set_ylabel('clock rate')
+    a3.set_title('Hollow shell: Minkowski inside', fontsize=10); a3.legend(fontsize=8, loc='lower right')
+    fig_.tight_layout()
+    save('XB75-1-birkhoff-gr')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

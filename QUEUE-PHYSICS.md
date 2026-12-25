@@ -766,7 +766,7 @@
 - [x] Bird flight
 - [x] Birkeland current
 - [x] Birkhoff's theorem (electromagnetism)
-- [ ] Birkhoff's theorem (relativity)
+- [x] Birkhoff's theorem (relativity)
 - [ ] Bivector
 - [ ] BKL singularity
 - [ ] Black hole ringdown spectroscopy

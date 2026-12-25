@@ -2287,3 +2287,9 @@
 - The Maxwell equations in forms list "⋆d⋆E = Ė"; Ampère–Maxwell involves B: ⋆d⋆B = Ė (in units μ₀ε₀ = 1).
 - First derivation: only the curl equations are used; the divergence equations, which give E = Q/(4πεr²) and B = 0 (no monopoles), are not mentioned, though they give the theorem its physical meaning (no monopole radiation).
 - Status: proposed, not yet edited.
+
+## 655. Birkhoff's theorem (relativity)
+- Lead: "The converse of the theorem is true and is called Israel's theorem." Israel's theorem is a black-hole uniqueness result (a static vacuum black hole with regular horizon is spherically symmetric, hence Schwarzschild); it is not the logical converse of Birkhoff ("static and asymptotically flat ⇒ spherically symmetric" is false in general). "The converse is not true in Newtonian gravity" is unexplained and unsourced.
+- "must be static and asymptotically flat": the solution is static only outside the horizon (it has an extra Killing vector, timelike for r > 2M); inside, r is timelike and the Schwarzschild interior is not static. Asymptotic flatness also fails with Λ (Schwarzschild–de Sitter), which the Generalizations section mentions only for the Einstein–Maxwell case.
+- The article gives no derivation; the standard proof (G_tr = 0 ⇒ ∂_tβ = 0; G_tt + G_rr ⇒ ∂_r(α + β) = 0; rescale t; e^{−2β} = 1 − 2M/r) takes a few lines and is the content of the theorem.
+- Status: proposed, not yet edited.
