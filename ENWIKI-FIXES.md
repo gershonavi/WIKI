@@ -2503,3 +2503,9 @@
 - The laser section mentions the A, B, C coefficients but the relation 1/τ = A + Bn + Cn² is missing from the text.
 - The article contains no numerical values of lifetimes for any material (e.g. ms in high-purity Si vs ns in GaAs), which would anchor the statement that lifetimes "vary widely".
 - Status: proposed, not yet edited.
+
+## 684. Brownian dynamics
+- The article gives the Langevin equation with a friction term "ζ M dX/dt" but then calls ζ both a "friction constant" and a "collision frequency"; the friction coefficient is γ = ζM (units kg/s), while ζ has units of 1/s, and the Stokes law γ = 6πηa applies to γ, not to ζ.
+- The Ermak–McCammon update is quoted without the divergence term Σ_j ∇_j·D_ij Δt, and without stating that it vanishes for the Oseen and Rotne–Prager tensors; for a general position-dependent diffusion matrix the update without it does not sample the Boltzmann distribution.
+- The text does not mention that the Oseen tensor stops being positive definite for overlapping particles (r < 1.5a), which is why the Rotne–Prager tensor is used in practice.
+- Status: proposed, not yet edited.

@@ -37382,6 +37382,47 @@ def _xe07():
     plt.tight_layout()
     save('XE07-1-carrier-lifetime')
 
+@fig('XC02-1-brownian-dynamics')
+def _xc02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # MSD of the full Langevin equation vs overdamped limit (1D), units: tau_p = m/gamma, D
+    t = np.logspace(-3, 3, 400)
+    ax[0].loglog(t, 2*(t - (1 - np.exp(-t))), color=BLUE, label='Langevin: 2D[t - tau_p(1 - exp(-t/tau_p))]')
+    ax[0].loglog(t, 2*t, color=RED, ls='--', label='Brownian dynamics: 2Dt')
+    ax[0].loglog(t[t < 1], t[t < 1]**2, color=GREY, ls=':', label='ballistic: (kT/m) t^2')
+    ax[0].set_xlabel('t / tau_p   (tau_p = m / gamma)'); ax[0].set_ylabel('MSD / (D tau_p)')
+    ax[0].set_title('Inertia matters only for t ~ tau_p'); ax[0].legend(fontsize=7, loc='upper left')
+    # Euler-Maruyama in a harmonic trap, units tau = gamma/k = 1, kT/k = 1
+    rng = np.random.default_rng(1)
+    dt = 0.05; n = 200000
+    x = np.zeros(n); xi = rng.standard_normal(n)
+    for i in range(1, n):
+        x[i] = x[i-1]*(1 - dt) + np.sqrt(2*dt)*xi[i]
+    ax[1].hist(x[1000:], bins=60, density=True, color=BLUE, alpha=0.5, label='Euler-Maruyama, dt = 0.05 tau')
+    xx = np.linspace(-4.5, 4.5, 300)
+    ax[1].plot(xx, np.exp(-xx**2/2)/np.sqrt(2*np.pi), color=RED, label='Boltzmann: exp(-k x^2 / 2kT)')
+    ax2 = ax[1].inset_axes([0.62, 0.62, 0.36, 0.33])
+    ax2.plot(np.arange(400)*dt, x[:400], color=INK, lw=0.7); ax2.set_xticks([]); ax2.set_yticks([])
+    ax2.set_title('trajectory', fontsize=7)
+    ax[1].set_xlabel('x / sqrt(kT/k)'); ax[1].set_ylabel('probability density')
+    ax[1].set_title('Particle in an optical trap'); ax[1].legend(fontsize=7, loc='upper left')
+    # stationary variance vs time step
+    a = np.linspace(0.01, 1.2, 200)
+    ax[2].plot(a, 1/(1 - a/2), color=BLUE, label='Euler-Maruyama: 1/(1 - a/2)')
+    ax[2].axhline(1, color=GREEN, ls='--', label='exact OU update (any step)')
+    pts = [0.1, 0.3, 0.6, 0.9, 1.2]
+    for aa in pts:
+        m = 100000; y = np.zeros(m); z = rng.standard_normal(m)
+        for i in range(1, m):
+            y[i] = y[i-1]*(1 - aa) + np.sqrt(2*aa)*z[i]
+        b = y[200:].reshape(20, -1).var(axis=1)
+        ax[2].errorbar([aa], [b.mean()], yerr=[b.std()/np.sqrt(20)], fmt='o', color=RED, capsize=3,
+                       label='simulation (20 batches)' if aa == pts[0] else None)
+    ax[2].set_xlabel('a = k dt / gamma'); ax[2].set_ylabel('<x^2> / (kT/k)')
+    ax[2].set_title('Time-step error of the stationary variance'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XC02-1-brownian-dynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

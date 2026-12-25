@@ -806,7 +806,7 @@
 - [ ] Bridgman seal
 - [x] Bridgman's thermodynamic equations
 - [x] Brown dwarf desert
-- [ ] Brownian dynamics
+- [x] Brownian dynamics
 - [ ] Brownian ratchet
 - [ ] Brunt–Väisälä frequency
 - [ ] Bubble (physics)
