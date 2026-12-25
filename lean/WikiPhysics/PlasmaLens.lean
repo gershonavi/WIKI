@@ -20,9 +20,8 @@ theorem ampere_inside (μ0 I r R : ℝ) (hr : r ≠ 0) (hR : R ≠ 0) :
 
 /-- Focusing gradient `g = μ0 I / (2π R²)` with μ0 = 4π·10⁻⁷: exactly 400 T/m. -/
 theorem gradient_example : 4 * π * 1e-7 * 500 / (2 * π * (5e-4) ^ 2) = 400 := by
-  have hπ : π ≠ 0 := Real.pi_ne_zero
-  field_simp
-  norm_num
+  rw [div_eq_iff (by positivity)]
+  linarith [Real.pi_pos]
 
 /-- Thin-lens focal length `f = 1/(k L)` with k = 0.2998·400 m⁻² (1 GeV), L = 3 cm:
 f ∈ (0.277, 0.279) m. -/
