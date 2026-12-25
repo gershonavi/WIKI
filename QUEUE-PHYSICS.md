@@ -831,7 +831,7 @@
 - [x] Capillary pressure
 - [x] Capillary surface
 - [x] Carbon-burning process
-- [ ] Carrier generation and recombination
+- [x] Carrier generation and recombination
 - [x] Carrier lifetime
 - [x] Cassie's law
 - [x] Cassini's laws

@@ -2868,3 +2868,9 @@
 - The Jaynes–Cummings Hamiltonian, the strong-coupling condition g > κ, γ and the dispersive shift χ = g²/Δ are described only in words; no typical parameter values are given (e.g. Wallraff et al. 2004: g/2π = 5.8 MHz, κ/2π = 0.8 MHz, γ/2π = 0.7 MHz).
 - The readout sentence ("for large detuning the cavity states are merely shifted, allowing readout") carries [citation needed]; the standard references are Blais et al., PRA 69, 062320 (2004) and Blais et al., RMP 93, 025005 (2021).
 - Status: proposed, not yet edited.
+
+## 750. Carrier generation and recombination
+- The article never states detailed balance, U = R − G_th ∝ (np − n_i²), which explains why net generation occurs in depletion regions and net recombination under injection; it should be stated with the mass-action law n₀p₀ = n_i².
+- Optical generation should be given as G(x) = αΦ₀e^{−αx} (Beer–Lambert), with absorption depths in silicon (about 0.4 μm at 450 nm, 2.4 μm at 600 nm, about 160 μm at 1000 nm).
+- Impact ionization needs the multiplication factor (M = 1/(1 − α_iW) for equal ionization coefficients) and the van Roosbroeck–Shockley relation linking B to the absorption coefficient deserves a mention.
+- Status: proposed, not yet edited.

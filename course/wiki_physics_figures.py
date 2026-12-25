@@ -39677,6 +39677,31 @@ def _xg07():
     plt.tight_layout()
     save('XG07-1-circuit-qed')
 
+@fig('XD13-1-carrier-generation')
+def _xd13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 20, 400)
+    for lam, a, col in [(450, 2.55e4, BLUE), (600, 4.14e3, RED), (1000, 64.0, '#8b0000')]:
+        G = a*1e17*np.exp(-a*x*1e-4)
+        ax[0].semilogy(x, G, color=col, label=f'{lam} nm: 1/alpha = {1e4/a:.2g} um')
+    ax[0].set_ylim(1e17, 1e22); ax[0].set_xlabel('depth (micron)'); ax[0].set_ylabel('generation rate (cm^-3 s^-1)')
+    ax[0].set_title('Optical generation in silicon'); ax[0].legend(fontsize=8)
+    ni = 9.65e9; ND = np.logspace(8, 19, 300)
+    n = ND/2 + np.sqrt((ND/2)**2 + ni**2); p = ni**2/n
+    ax[1].loglog(ND, n, color=BLUE, label='electrons n')
+    ax[1].loglog(ND, p, color=RED, label='holes p = n_i^2 / n')
+    ax[1].axhline(ni, color='gray', ls=':', label='n_i = 9.65e9')
+    ax[1].plot([1e16], [9.3e3], 'o', color=RED)
+    ax[1].set_xlabel('donor density N_D (cm^-3)'); ax[1].set_ylabel('density (cm^-3)'); ax[1].set_title('Mass-action law, Si 300 K')
+    ax[1].legend(fontsize=8)
+    aw = np.linspace(0, 0.99, 300)
+    ax[2].semilogy(aw, 1/(1 - aw), color=GREEN, label='both carriers ionise: 1/(1 - alpha W)')
+    ax[2].semilogy(aw, np.exp(aw), '--', color=ORANGE, label='electrons only: exp(alpha W)')
+    ax[2].set_xlabel('alpha_i W'); ax[2].set_ylabel('multiplication M'); ax[2].set_title('Avalanche multiplication')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD13-1-carrier-generation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
