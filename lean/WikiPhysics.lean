@@ -924,3 +924,4 @@ import WikiPhysics.ParticleVelocity
 import WikiPhysics.Fluctuon
 import WikiPhysics.SmoluchowskiEquation
 import WikiPhysics.PhotomagneticEffect
+import WikiPhysics.AcousticOhmLaw
