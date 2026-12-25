@@ -40804,6 +40804,39 @@ def _xj14():
     plt.tight_layout()
     save('XJ14-1-triangular-well')
 
+@fig('XF27-1-chemical-ionization')
+def _xf27():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    reag = [('CH4 (-> CH5+)', 543.5), ('H2O (-> H3O+)', 691.0), ('isobutene (-> t-C4H9+)', 802.1), ('NH3 (-> NH4+)', 853.6)]
+    anal = [('methanol', 754.3), ('acetone', 812.0), ('ethyl acetate', 835.7), ('pyridine', 930.0)]
+    for name, pa in reag:
+        ax[0].plot([0, 1], [pa, pa], color=BLUE, lw=2); ax[0].text(-0.05, pa, name, ha='right', va='center', fontsize=8, color=BLUE)
+    for name, pa in anal:
+        ax[0].plot([2, 3], [pa, pa], color=RED, lw=2); ax[0].text(3.05, pa, name, ha='left', va='center', fontsize=8, color=RED)
+    ax[0].annotate('', xy=(2.0, 812.0), xytext=(1.0, 543.5), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[0].text(1.05, 650, 'CH5+ + acetone:\n269 kJ/mol = 2.78 eV', fontsize=8, color=INK)
+    ax[0].annotate('', xy=(2.0, 812.0), xytext=(1.0, 802.1), arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax[0].text(1.2, 790, 'isobutane: 10 kJ/mol', fontsize=8, color=GREEN)
+    ax[0].set_xlim(-2.2, 4.6); ax[0].set_xticks([0.5, 2.5]); ax[0].set_xticklabels(['reagent bases', 'analytes'])
+    ax[0].set_ylabel('proton affinity (kJ/mol)'); ax[0].set_title('Proton transfer: energy = PA(M) - PA(B)')
+    t = np.logspace(-9, -3, 400); k = 1.31e-15; kB = 1.380649e-23
+    for p_torr, col in [(1.0, BLUE), (0.01, GREEN), (1e-4, RED)]:
+        n = p_torr*101325/760/(kB*423.15)
+        ax[1].semilogx(t*1e6, np.exp(-k*n*t), color=col, label='%g torr: tau = %.3g us' % (p_torr, 1/(k*n)*1e6))
+    ax[1].set_xlabel('time after ionization (us)'); ax[1].set_ylabel('fraction of CH4+ not yet converted to CH5+')
+    ax[1].set_title('Reagent-ion formation, Langevin k = 1.3e-9 cm^3/s'); ax[1].legend(fontsize=8)
+    RE = [('Ar+', 15.760), ('Xe+', 12.130), ('NO+', 9.264), ('C6H6+', 9.244)]
+    IE = [('n-hexane', 10.13, BLUE), ('acetone', 9.703, GREEN), ('toluene', 8.828, RED)]
+    w = 0.25
+    for j, (an, ie, col) in enumerate(IE):
+        ax[2].bar(np.arange(len(RE)) + (j - 1)*w, [re - ie for _, re in RE], w, color=col, label='%s (IE %.2f eV)' % (an, ie))
+    ax[2].axhline(0, color=INK, lw=0.8)
+    ax[2].set_xticks(range(len(RE))); ax[2].set_xticklabels([r for r, _ in RE])
+    ax[2].set_ylabel('RE(reagent) - IE(analyte) (eV)'); ax[2].set_title('Charge exchange: energy left in the ion')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF27-1-chemical-ionization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

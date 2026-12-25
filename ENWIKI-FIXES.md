@@ -3050,3 +3050,9 @@
 - (ru.wikipedia) The derivation should introduce the natural scales z₀ = (ħ²/2m*eF)^{1/3} and ε₀ = eFz₀, reduce the problem to the Airy equation and give E_n = a_nε₀ (2.338, 4.088, 5.521, …), with the WKB approximation [3π(n − ¼)/2]^{2/3} and the virial result ⟨z⟩ = (2/3)a_nz₀.
 - (ru.wikipedia) A worked GaAs example (m* = 0.067m_e, F = 5 MV/m: ε₀ ≈ 24 meV, E₁ ≈ 57 meV, ⟨z⟩ ≈ 7.6 nm) and the Fang–Howard variational wave function (E = 2.476ε₀, 5.9% above exact) would be useful for readers in semiconductor physics.
 - Status: proposed, not yet edited.
+
+## 784. Chemical ionization
+- The reaction equations for methane, ammonia, isobutane, self-CI and charge-exchange CI do not render (the ammonia sentence ends with a colon and nothing follows), so the mechanism section has no content in the rendered page (checked against the rendered page only; please verify).
+- Several reference dates look wrong: Field's Accounts of Chemical Research paper (vol. 1, 1968) and the Hunt et al. and Dougherty papers are dated 2002; Hunt et al. and Dass appear twice in the reference list.
+- The statement that forming [M+1]+ "eliminates a stable molecule" seems confused (simple protonation does not; loss of a neutral, e.g. H2O from [M+H]+, is a separate fragmentation step), and "PCI" is used without being defined.
+- Status: proposed, not yet edited.
