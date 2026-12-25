@@ -2329,3 +2329,15 @@
 - GW150914 section: the phrase "real time gravitational wave data" is misleading (the analysis was offline), and "conclusively investigate the no-hair theorem" overstates the result: the companion paper (PRL 116, 221101) found consistency with the least-damped mode only; a no-hair test needs at least two modes, and the overtone evidence (Isi et al. 2019) came later and remains debated.
 - The article omits GW250114 (2025), the first event where at least two modes were required by the data.
 - Status: proposed, not yet edited.
+
+## 659. Black hole thermodynamics
+- Lead: "There is no known way to verify black hole thermodynamics" sits uneasily next to the claim that the area law "has already been tested"; it should say there is no known way to observe Hawking radiation from astrophysical black holes, while the classical area theorem has been tested.
+- History: the sentence "...proportional to the area of the event horizon, In 1974, Stephen Hawking..." has a comma splice (period missing before "In 1974").
+- History: "Some work, called no-hair theorems, suggested that black holes could have only a single microstate" misattributes; the no-hair theorems are classical uniqueness theorems and say nothing about microstates (they only imply that the classical description has no internal degrees of freedom).
+- "There seems to be also discussed the calculation of Bekenstein–Hawking entropy from the point of view of LQG" is ungrammatical and vague.
+- "The partition function for black holes results in a negative heat capacity" — the negative heat capacity follows directly from T ∝ 1/M (C = −8πGk_B M²/ħc = −2S for Schwarzschild), not from a partition function.
+- Quantum effects: "as a result of the disappearance of entropy near the exterior of black holes" should be the disappearance of entropy into the black hole (behind the horizon); "it allows for the measurement of interior, common entropy" is unclear.
+- Third law (quantum section): the article gives no formula; for an extremal Kerr hole T = 0 while S = A/4 = 2πM² ≠ 0, which is the reason it is a counterexample to the Nernst form.
+- Interpretation: "by the no-hair theorem, zero entropy" — classically the entropy is undefined/zero only in the sense of having no microstates; the no-hair theorem does not itself assign an entropy.
+- The article lacks the explicit Schwarzschild values (κ = c⁴/4GM, T_H = ħc³/8πGMk_B ≈ 6.17×10⁻⁸ K (M☉/M), S ≈ 1.05×10⁷⁷ k_B (M/M☉)²), the Smarr formula and the evaporation time 5120πG²M³/ħc⁴.
+- Status: proposed, not yet edited.

@@ -770,7 +770,7 @@
 - [x] Bivector
 - [x] BKL singularity
 - [x] Black hole ringdown spectroscopy
-- [ ] Black hole thermodynamics
+- [x] Black hole thermodynamics
 - [ ] Blade element theory
 - [ ] Blazed grating
 - [ ] Bloch–Siegert shift
