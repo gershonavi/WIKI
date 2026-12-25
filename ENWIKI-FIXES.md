@@ -3106,3 +3106,8 @@
 - (ru.wikipedia) The proof via the Raychaudhuri equation (dθ/dλ ≤ −θ²/2 under the null energy condition, hence a caustic within λ = 2/|θ₀| if θ₀ < 0, contradicting the absence of future endpoints of horizon generators) should be written out step by step.
 - (ru.wikipedia) Quantitative consequences (no bifurcation, Christodoulou irreducible mass, 29.3% bounds for extraction and equal-mass mergers) and the observational tests (GW150914, 2021; GW250114, 2025: A_f/A_i ≈ 1.57) are missing.
 - Status: proposed, not yet edited.
+
+## 794. Законы Вревского
+- (ru.wikipedia) The laws are stated without derivation; the first follows in two lines from Raoult's law and Clausius–Clapeyron (∂ln(y₁/y₂)/∂T = (L̄₁ − L̄₂)/RT²), and the second and third from implicit differentiation of the azeotrope condition α(x_az, T) = 1 with the sign of ∂ln α/∂x.
+- (ru.wikipedia) A numerical check (benzene/toluene: α falls from 2.601 at 80.1 °C to 2.348 at 110.6 °C, reproduced by ΔL = −3.77 kJ/mol) and the water–ethanol azeotrope shifting toward ethanol at low pressure would illustrate the laws.
+- Status: proposed, not yet edited.

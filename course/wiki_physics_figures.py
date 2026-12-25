@@ -41127,6 +41127,34 @@ def _xj23():
     plt.tight_layout()
     save('XJ23-1-hawking-area')
 
+@fig('XJ24-1-vrevsky-laws')
+def _xj24():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    pb = lambda T: 10**(6.90565 - 1211.033/(T + 220.79))
+    pt = lambda T: 10**(6.95464 - 1344.8/(T + 219.482))
+    T = np.linspace(80.1, 110.6, 200)
+    x = (760 - pt(T))/(pb(T) - pt(T)); y = x*pb(T)/760
+    ax[0].plot(x, T, color=BLUE, label='bubble line (liquid)')
+    ax[0].plot(y, T, color=RED, label='dew line (vapour)')
+    ax[0].set_xlabel('benzene mole fraction'); ax[0].set_ylabel('T (C)'); ax[0].set_title('Benzene-toluene at 760 mmHg'); ax[0].legend(fontsize=8)
+    al = pb(T)/pt(T)
+    dL = -3772.0; R = 8.314
+    pred = al[0]*np.exp(-dL/R*(1/(T + 273.15) - 1/(80.1 + 273.15)))
+    ax[1].plot(T, al, color=BLUE, lw=3, alpha=0.5, label='vapour-pressure data (Antoine)')
+    ax[1].plot(T, pred, color=RED, ls='--', label='Clausius-Clapeyron, dL = -3.77 kJ/mol')
+    ax[1].set_xlabel('T (C)'); ax[1].set_ylabel('relative volatility alpha'); ax[1].set_title('First law: vapour enriched in toluene on heating'); ax[1].legend(fontsize=8)
+    xx = np.linspace(0, 1, 400); A = 1.0
+    for T0, r, c in [(350, 1.2, BLUE), (370, np.exp(np.log(1.2) + 3000/8.314*(1/350 - 1/370)), RED)]:
+        p2 = 1.0
+        P = xx*np.exp(A*(1 - xx)**2)*r*p2 + (1 - xx)*np.exp(A*xx**2)*p2
+        ax[2].plot(xx, P/P.max(), color=c, label=f'T = {T0} K, r = {r:.3f}')
+        xaz = 0.5*(1 + np.log(r)/A)
+        ax[2].axvline(xaz, color=c, ls=':')
+    ax[2].set_xlabel('x1 (component with larger heat of vaporization)'); ax[2].set_ylabel('total pressure / maximum')
+    ax[2].set_title('Second law: azeotrope 0.591 -> 0.619'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ24-1-vrevsky-laws')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
