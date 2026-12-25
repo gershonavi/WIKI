@@ -2820,3 +2820,9 @@
 - The article names the Jaynes–Cummings model and vacuum Rabi oscillations but gives neither the Hamiltonian nor the √(n+1) dressed-state splitting, so the statement that a quarter cycle "gives the maximally entangled state" cannot be followed.
 - The strong-coupling condition (g > κ, γ), the Purcell effect and circuit QED, the main modern realization, are not mentioned.
 - Status: proposed, not yet edited.
+
+## 741. Breit equation
+- The article should split the Breit operator into the Gaunt (magnetic) term −e²α₁·α₂/r and the retardation term (e²/2r)[α₁·α₂ − (α₁·r̂)(α₂·r̂)], show that they sum to the Breit term, and note its classical counterpart, the Darwin Lagrangian.
+- The Brown–Ravenhall problem (1951, continuum dissolution) and the no-pair projection used in practice should be mentioned as the main limitation.
+- A worked application, e.g. the positronium ground-state splitting (4/12 spin–spin + 3/12 annihilation = 7/12 α⁴mc² ≈ 204.39 GHz at lowest order vs 203.39 GHz measured), would make the article concrete.
+- Status: proposed, not yet edited.

@@ -801,7 +801,7 @@
 - [x] Branched flow
 - [x] Branching fraction
 - [x] Brans–Dicke theory
-- [ ] Breit equation
+- [x] Breit equation
 - [ ] Breit–Wheeler process
 - [ ] Bridgman seal
 - [x] Bridgman's thermodynamic equations

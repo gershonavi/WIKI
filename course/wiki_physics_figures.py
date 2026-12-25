@@ -39413,6 +39413,36 @@ def _xf07():
     plt.tight_layout()
     save('XF07-1-cavity-qed')
 
+@fig('XD10-1-breit-equation')
+def _xd10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].bar([0], [4/12], color=BLUE, label='spin-spin (Breit): 4/12')
+    ax[0].bar([0], [3/12], bottom=[4/12], color=ORANGE, label='virtual annihilation: 3/12')
+    ax[0].text(0, 7/12 + 0.02, 'total 7/12', ha='center')
+    ax[0].set_xlim(-1, 1); ax[0].set_xticks([]); ax[0].set_ylabel('splitting / (alpha^4 m c^2)')
+    ax[0].set_title('Positronium ground-state splitting'); ax[0].legend(fontsize=8, loc='lower center')
+    labs = ['lowest order', 'with O(alpha)', 'full theory', 'Ritter 1984', 'Ishida 2014']
+    vals = [204.385, 203.381, 203.3917, 203.38910, 203.3942]
+    errs = [0, 0, 0.0004, 0.00074, 0.0021]
+    cols = [GREEN, ORANGE, RED, BLUE, BLUE]
+    for i, (v, e, c) in enumerate(zip(vals, errs, cols)):
+        ax[1].errorbar([i], [v], yerr=[e], fmt='o', color=c, capsize=4)
+    ax[1].set_xticks(range(5)); ax[1].set_xticklabels(labs, fontsize=8, rotation=15)
+    ax[1].set_ylabel('frequency (GHz)'); ax[1].set_title('Hyperfine interval of positronium')
+    axin = ax[1].inset_axes([0.45, 0.35, 0.5, 0.5])
+    for i, (v, e, c) in enumerate(zip(vals[1:], errs[1:], cols[1:])):
+        axin.errorbar([i], [v], yerr=[e], fmt='o', color=c, capsize=3)
+    axin.set_xticks(range(4)); axin.set_xticklabels(labs[1:], fontsize=6, rotation=20); axin.tick_params(labelsize=6)
+    th = np.linspace(0, np.pi, 300)
+    ax[2].plot(np.degrees(th), -np.ones_like(th), color=BLUE, label='Gaunt (magnetic): -A')
+    ax[2].plot(np.degrees(th), 0.5*(1 - np.cos(th)**2), color=ORANGE, label='retardation: (A - C)/2')
+    ax[2].plot(np.degrees(th), -0.5*(1 + np.cos(th)**2), color='black', lw=2, label='Breit total: -(A + C)/2')
+    ax[2].set_xlabel('angle between velocity and separation (deg)')
+    ax[2].set_ylabel('energy / ((v/c)^2 e^2 / r)'); ax[2].set_title('Two parallel-moving electrons')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD10-1-breit-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
