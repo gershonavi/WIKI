@@ -3191,3 +3191,8 @@ Status: proposed, not yet edited.
 
 ## 812. Опыт Винера
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Wiener's 1890 paper as summarized in Born–Wolf and Hecht, and no line-by-line comparison was possible.
+
+## 813. Акустоэлектронное взаимодействие
+- (ru.wikipedia) The article would benefit from White's (1962) formula for the attenuation/gain of sound in a piezoelectric semiconductor, α = (K²/2)(ω_c/v_s)γ/[γ² + (ω_c/ω + ω/ω_D)²] with γ = 1 − v_d/v_s, which shows directly that amplification sets in when the carrier drift velocity exceeds the sound velocity (based on search results only; please verify against the article text).
+- (ru.wikipedia) The Weinreich relation for the acoustoelectric field, E = α_I I/(n e v_s), follows from momentum transfer (flux I/v_s) and could be stated with its derivation; the 1961 discovery of ultrasonic amplification in CdS (Hutson, McFee, White) deserves a citation.
+- Status: proposed, not yet edited.

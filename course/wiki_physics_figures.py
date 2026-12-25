@@ -41725,6 +41725,33 @@ def _xh03():
     plt.tight_layout()
     save('XH03-1-wiener-experiment')
 
+@fig('XK02-1-acoustoelectronic-interaction')
+def _xk02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    K2, vs, wD, wc = 0.036, 1750.0, 3.9488e9, 2.0245e7
+    w0 = 2*np.pi*45e6
+    alpha = lambda g, w, wc_=wc: (K2/2)*(wc_/vs)*g/(g**2 + (wc_/w + w/wD)**2)
+    r = np.linspace(0, 3, 400); g = 1 - r
+    ax[0].plot(r, alpha(g, w0)*8.686/100, color=BLUE)
+    ax[0].axhline(0, color=INK, lw=0.6); ax[0].axvline(1, color=GREY, ls=':')
+    ax[0].fill_between(r, alpha(g, w0)*8.686/100, 0, where=r > 1, color=GREEN, alpha=0.3, label='amplification (v_d > v_s)')
+    ax[0].set_xlabel('drift velocity / sound velocity'); ax[0].set_ylabel('attenuation (dB/cm); < 0 = gain')
+    ax[0].set_title('White formula, CdS-like, 45 MHz'); ax[0].legend(fontsize=8)
+    w = np.logspace(6.5, 10.5, 400)
+    for gg, col in [(-0.5, GREEN), (0.5, RED)]:
+        ax[1].semilogx(w/(2*np.pi), alpha(gg, w)*8.686/100, color=col, label='v_d = %.1f v_s' % (1 - gg))
+    ax[1].axvline(np.sqrt(wc*wD)/(2*np.pi), color=GREY, ls=':', label='optimum sqrt(w_c w_D) / 2 pi = 45 MHz')
+    ax[1].axhline(0, color=INK, lw=0.6)
+    ax[1].set_xlabel('frequency (Hz)'); ax[1].set_ylabel('attenuation (dB/cm)'); ax[1].set_title('Frequency dependence'); ax[1].legend(fontsize=8)
+    x = np.logspace(-2, 2, 400)
+    for gg, col in [(-0.5, GREEN), (-0.2, BLUE)]:
+        a = (K2/2)*(x*w0/vs)*gg/(gg**2 + (x + w0/wD)**2)
+        ax[2].semilogx(x, -a*vs/w0*2*np.pi*8.686, color=col, label='v_d = %.1f v_s' % (1 - gg))
+    ax[2].set_xlabel('w_c / w  (conductivity, dielectric relaxation)'); ax[2].set_ylabel('gain per acoustic wavelength (dB)')
+    ax[2].set_title('Gain vs conductivity: peak near w_c = |gamma| w'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK02-1-acoustoelectronic-interaction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
