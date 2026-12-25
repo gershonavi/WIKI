@@ -890,3 +890,4 @@ import WikiPhysics.QuantumSchottkyEffect
 import WikiPhysics.ThermalStress
 import WikiPhysics.BetatronRadiation
 import WikiPhysics.MoshinskyAtom
+import WikiPhysics.MechanicalEquivalentHeat
