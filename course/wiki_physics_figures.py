@@ -40139,6 +40139,43 @@ def _xj04():
     plt.tight_layout()
     save('XJ04-1-bertlmann-socks')
 
+@fig('XF17-1-charge-physics')
+def _xf17():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # baryon octet in (I3, Y) plane with charges Q = I3 + Y/2
+    octet = {'n': (-0.5, 1), 'p': (0.5, 1), 'Sigma-': (-1, 0), 'Sigma0/Lambda': (0, 0), 'Sigma+': (1, 0),
+             'Xi-': (-0.5, -1), 'Xi0': (0.5, -1)}
+    for nm, (i3, y) in octet.items():
+        q = i3 + y/2
+        ax[0].plot([i3], [y], 'o', ms=14, color={-1: BLUE, 0: GREY, 1: RED}[int(round(q))])
+        ax[0].annotate('%s  Q=%+d' % (nm, round(q)), (i3, y), textcoords='offset points', xytext=(-30, 12), fontsize=8)
+    x = np.linspace(-1.4, 1.4, 10)
+    for q in [-1, 0, 1]:
+        ax[0].plot(x, 2*(q - x), color=GREY, lw=0.6, ls=':')
+    ax[0].set_xlim(-1.5, 1.5); ax[0].set_ylim(-1.6, 1.7); ax[0].set_xlabel('isospin I3'); ax[0].set_ylabel('hypercharge Y')
+    ax[0].set_title('Baryon octet: Q = I3 + Y/2 (dotted: Q = const)')
+    # SU(2) weights of spin-j representations: charges are quantized
+    for j in [0, 0.5, 1, 1.5, 2]:
+        m = np.arange(-j, j + 0.1, 1)
+        ax[1].plot(m, [j]*len(m), 'o', color=BLUE, ms=8)
+        ax[1].text(2.4, j, 'dim %d' % int(2*j + 1), va='center', fontsize=8)
+    for k in range(-1, 2):
+        pass
+    ax[1].set_xlabel('weight m (eigenvalue of the charge J3)'); ax[1].set_ylabel('representation label j')
+    ax[1].set_xlim(-2.5, 3.0); ax[1].set_title('SU(2): charges come in integer steps')
+    # charges of one generation, Q = T3 + Y_W/2
+    names = ['u_L', 'd_L', 'u_R', 'd_R', 'nu_L', 'e_L', 'e_R']
+    T3 = np.array([0.5, -0.5, 0, 0, 0.5, -0.5, 0]); YW = np.array([1/3, 1/3, 4/3, -2/3, -1, -1, -2])
+    Q = T3 + YW/2
+    ax[2].bar(range(len(names)), Q, color=[RED if q > 0 else (BLUE if q < 0 else GREY) for q in Q])
+    for i, q in enumerate(Q):
+        ax[2].text(i, q + (0.05 if q >= 0 else -0.12), '%+.2f' % q, ha='center', fontsize=8)
+    ax[2].axhline(0, color='gray', lw=0.6)
+    ax[2].set_xticks(range(len(names))); ax[2].set_xticklabels(names)
+    ax[2].set_ylabel('electric charge Q (units of e)'); ax[2].set_title('One generation: Q = T3 + Y_W/2, sum 3(2/3 - 1/3) - 1 = 0')
+    plt.tight_layout()
+    save('XF17-1-charge-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

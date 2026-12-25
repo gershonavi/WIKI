@@ -2944,3 +2944,7 @@
 - (ru.wikipedia) The CHSH form (|S| ≤ 2 for any ±1 assignment; quantum 2√2) and the experimental record (Aspect et al. 1982, S = 2.697 ± 0.015; loophole-free tests 2015; Nobel Prize 2022) should be added for context.
 - (ru.wikipedia) It is worth stating explicitly that the violation does not allow signalling (the no-communication theorem).
 - Status: proposed, not yet edited.
+
+## 764. Charge (physics)
+- The article states the Noether-charge idea abstractly but gives no worked example (e.g. the U(1) current j^μ = i(φ*∂^μφ − φ∂^μφ*) of a complex scalar and its conservation from the Klein–Gordon equation) and no formula for the electric charge in the Standard Model, Q = T₃ + Y_W/2 (or Gell-Mann–Nishijima Q = I₃ + Y/2).
+- Status: proposed, not yet edited.

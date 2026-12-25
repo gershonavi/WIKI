@@ -861,7 +861,7 @@
 - [x] Chappuis absorption
 - [ ] Characteristic impedance — דולג: קיים ערך עברי: עכבה אופיינית
 - [x] Characteristic X-ray
-- [ ] Charge (physics)
+- [x] Charge (physics)
 - [ ] Charge conjugation
 - [ ] Charge exchange
 - [ ] Charge invariance
