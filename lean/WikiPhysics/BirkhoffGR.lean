@@ -30,7 +30,8 @@ theorem sum_identity (r A Bp X : ℝ) :
     (2 * r * Bp - 1 + X) + (2 * r * A + 1 - X) = 2 * r * (A + Bp) := by ring
 
 theorem schwarzschild_solves (r Rs : ℝ) (hr : r ≠ 0) : r * (1 - (1 - Rs / r)) = Rs := by
-  field_simp
+  have : 1 - (1 - Rs / r) = Rs / r := by ring
+  rw [this, mul_div_cancel₀ Rs hr]
 
 theorem sun_schwarzschild_radius (g : ℝ) (hg : barGMsun.mem g) :
     2953.2 < 2 * g / c ^ 2 ∧ 2 * g / c ^ 2 < 2953.3 := by
