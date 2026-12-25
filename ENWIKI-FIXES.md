@@ -3040,3 +3040,8 @@
 - (ru.wikipedia) The consequences deserve explicit formulas: the quadratic short-time law P ≈ 1 − (ΔE)²t²/ħ² and the Zeno effect (Bernoulli bound (1 − c/N²)^N ≥ 1 − c/N), and the long-time power-law tail from a lower bound on the spectrum (Khalfin 1957, Paley–Wiener).
 - (ru.wikipedia) The experimental record (Itano et al. 1990; Wilkinson et al. 1997; Fischer et al. 2001; Rothe et al. 2006) should be cited.
 - Status: proposed, not yet edited.
+
+## 782. Chemical force microscopy
+- The adhesion section's equations (JKR pull-off force F = (3/2)πRW with the Dupré work of adhesion W = γ_tm + γ_sm − γ_ts, and the JKR contact radius) do not render, so the variables cannot be checked; DMT (F = 2πRW) is not mentioned although for stiff tips and weak adhesion it is the appropriate limit (Tabor parameter).
+- The work estimate quoted for the COOH/COOH pair (39 eV) is far larger than the other values and than any single hydrogen bond (~0.2–0.3 eV), which looks like a unit or transcription error; the claim that bond-energy estimates are "about 3 orders of magnitude smaller" gives no experimental number to compare with (checked against the rendered page only; please verify).
+- Status: proposed, not yet edited.

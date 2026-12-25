@@ -870,7 +870,7 @@
 - [x] Charged current
 - [x] Charged particle
 - [x] Charged particle beam
-- [ ] Chemical force microscopy
+- [x] Chemical force microscopy
 - [ ] Chemical ionization
 - [ ] Chemical thermodynamics
 - [ ] Chézy formula

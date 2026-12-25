@@ -40738,6 +40738,40 @@ def _xj13():
     plt.tight_layout()
     save('XJ13-1-fock-krylov')
 
+@fig('XF26-1-chemical-force-microscopy')
+def _xf26():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R, K = 50e-9, 50e9
+    a = np.linspace(0, 6e-9, 400)
+    for W, col, lab in [(0.04, BLUE, 'CH3 / CH3 in air, W = 40 mJ/m^2'), (0.104, RED, 'CH3 / CH3 in water, W = 104 mJ/m^2')]:
+        P = K*a**3/R - np.sqrt(6*np.pi*W*K*a**3)
+        ax[0].plot(a*1e9, P*1e9, color=col, label=lab)
+        Pmin = -1.5*np.pi*W*R; amin = (3*np.pi*W*R**2/(2*K))**(1/3)
+        ax[0].plot([amin*1e9], [Pmin*1e9], 'o', color=col)
+        ax[0].annotate('pull-off %.1f nN' % (-Pmin*1e9), (amin*1e9, Pmin*1e9), xytext=(8, -4), textcoords='offset points', fontsize=8, color=col)
+    ax[0].plot(a*1e9, K*a**3/R*1e9, color=GREY, ls='--', label='Hertz (no adhesion)')
+    ax[0].axhline(0, color=INK, lw=0.6)
+    ax[0].set_xlabel('contact radius a (nm)'); ax[0].set_ylabel('load P (nN)'); ax[0].set_ylim(-30, 40)
+    ax[0].set_title('JKR contact: tip R = 50 nm, K = 50 GPa'); ax[0].legend(fontsize=7, loc='upper left')
+    kT, xb, k0 = 1.380649e-23*298.15, 0.3e-9, 1.0
+    for r, col in [(1e-9, BLUE), (1e-8, GREEN), (1e-7, ORANGE)]:
+        F = np.linspace(0, 160e-12, 600)
+        k = k0*np.exp(F*xb/kT)
+        p = k/r*np.exp(-k0*kT/(r*xb)*(np.exp(F*xb/kT) - 1))
+        ax[1].plot(F*1e12, p/p.max(), color=col, label='loading rate %g nN/s' % (r*1e9))
+        Fs = kT/xb*np.log(r*xb/(k0*kT)); ax[1].axvline(Fs*1e12, color=col, ls=':', lw=1)
+    ax[1].set_xlabel('rupture force (pN)'); ax[1].set_ylabel('probability density (normalised)')
+    ax[1].set_title('Bell-Evans: x_b = 0.3 nm, k0 = 1/s'); ax[1].legend(fontsize=8)
+    B = np.logspace(1, 5, 200); f0, Q = 2e4, 10
+    for kc, col in [(0.01, BLUE), (0.06, GREEN), (0.5, RED)]:
+        ax[2].loglog(B, np.sqrt(4*kc*kT*B/(2*np.pi*f0*Q))*1e12, color=col, label='k = %g N/m' % kc)
+    ax[2].axhline(1, color=GREY, ls='--', label='1 pN')
+    ax[2].axhline(20, color=ORANGE, ls='--', label='~20 pN: one weak pair (order)')
+    ax[2].set_xlabel('measurement bandwidth (Hz)'); ax[2].set_ylabel('thermal force noise (pN)')
+    ax[2].set_title('Thermal limit, f0 = 20 kHz, Q = 10'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XF26-1-chemical-force-microscopy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
