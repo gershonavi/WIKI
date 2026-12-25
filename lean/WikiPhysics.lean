@@ -897,3 +897,4 @@ import WikiPhysics.QuantumGas
 import WikiPhysics.PsychrometricChart
 import WikiPhysics.PaschenCurve
 import WikiPhysics.ElectronGasMagnetism
+import WikiPhysics.WaterPhaseDiagram
