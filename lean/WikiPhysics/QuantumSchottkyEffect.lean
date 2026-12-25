@@ -23,10 +23,12 @@ open WikiPhysics Real
 
 theorem barrier_top (k eF xm : ℝ) (hx : 0 < xm) (heF : 0 < eF) (h : xm ^ 2 = k / (4 * eF)) :
     k / (4 * xm) = eF * xm ∧ (2 * eF * xm) ^ 2 = k * eF := by
+  have heF' : eF ≠ 0 := heF.ne'
+  have hx' : xm ≠ 0 := hx.ne'
   have hk : k = 4 * eF * xm ^ 2 := by
-    field_simp at h; linarith
+    rw [h]; field_simp
   constructor
-  · rw [hk]; field_simp; ring
+  · rw [hk]; field_simp <;> ring
   · rw [hk]; ring
 
 theorem phase_integral : ∫ s in (0 : ℝ)..1, 2 * (1 - s ^ 2) = 4 / 3 := by
