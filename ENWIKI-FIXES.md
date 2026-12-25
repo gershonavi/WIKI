@@ -3604,3 +3604,7 @@ Status: proposed, not yet edited.
 ## 885. Плазменное эхо
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 886. Уравнение Смолуховского
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

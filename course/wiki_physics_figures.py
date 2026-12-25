@@ -43812,6 +43812,29 @@ def _xl09():
     plt.tight_layout()
     save('XL09-1-plasma-echo')
 
+@fig('XJ47-1-smoluchowski-equation')
+def _xj47():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kT = 1.380649e-23*298.15; g = 6*np.pi*0.89e-3*0.5e-6; kap = 1e-6; tau = g/kap; x0 = 200e-9
+    x = np.linspace(-250e-9, 300e-9, 400)
+    for t, c in [(0.0005, 'purple'), (0.003, BLUE), (0.008, GREEN), (0.05, RED)]:
+        m = x0*np.exp(-t/tau); s2 = kT/kap*(1 - np.exp(-2*t/tau))
+        ax[0].plot(x*1e9, np.exp(-(x - m)**2/(2*s2))/np.sqrt(2*np.pi*s2)*1e-9, color=c, label=f't = {t*1e3:.1f} ms')
+    ax[0].set_xlabel('x (nm)'); ax[0].set_ylabel('P (1/nm)'); ax[0].set_title('Bead in an optical trap (OU process)'); ax[0].legend(fontsize=8)
+    t = np.linspace(0, 0.04, 300)
+    ax[1].plot(t*1e3, x0*np.exp(-t/tau)*1e9, color=BLUE, label='mean <x>')
+    ax[1].plot(t*1e3, np.sqrt(kT/kap*(1 - np.exp(-2*t/tau)))*1e9, color=RED, label='standard deviation')
+    ax[1].axhline(np.sqrt(kT/kap)*1e9, color=RED, ls=':', label='sqrt(kT/kappa) = 64 nm')
+    ax[1].set_xlabel('t (ms)'); ax[1].set_ylabel('nm'); ax[1].set_title('Relaxation, tau = 8.4 ms'); ax[1].legend(fontsize=8)
+    w = 200e-9; dU = 5*kT; xx = np.linspace(-1.6*w, 1.6*w, 400)
+    U = dU*((xx/w)**2 - 1)**2
+    ax[2].plot(xx*1e9, U/kT, color='black', label='U / kT')
+    P = np.exp(-U/kT); P /= P.max()
+    ax[2].fill_between(xx*1e9, 0, 5*P, color=BLUE, alpha=0.3, label='equilibrium P (scaled)')
+    ax[2].set_ylim(0, 8); ax[2].set_xlabel('x (nm)'); ax[2].set_title('Double well, barrier 5 kT: k = 0.37 / s'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ47-1-smoluchowski-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
