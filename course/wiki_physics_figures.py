@@ -37537,6 +37537,38 @@ def _xc19():
     plt.tight_layout()
     save('XC19-1-cv-profiling')
 
+@fig('XC10-1-bypass-transition')
+def _xc10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Tu = np.logspace(-1, np.log10(8), 300)
+    mayle = 400*Tu**-0.625
+    ags = 163 + np.exp(6.91 - Tu)
+    ax[0].loglog(Tu, (mayle/0.664)**2, color=BLUE, label='Mayle (1991): Re_theta = 400 Tu^(-5/8)')
+    ax[0].loglog(Tu, (ags/0.664)**2, color=GREEN, ls='--', label='Abu-Ghannam & Shaw (1980), dp/dx = 0')
+    ax[0].axhline(3e6, color=GREY, ls=':', label='natural (T-S) transition, quiet tunnel ~ 3e6')
+    ax[0].axhline(9.13e4, color=RED, ls='-.', label='T-S critical point, Re_delta* = 520')
+    ax[0].plot([3], [(201.3/0.664)**2], 'o', color=ORANGE, label='worked example: Tu = 3 %')
+    ax[0].set_xlabel('free-stream turbulence Tu (%)'); ax[0].set_ylabel('transition Reynolds number Re_x')
+    ax[0].set_title('Transition location vs free-stream turbulence'); ax[0].legend(fontsize=7, loc='lower left')
+    t = np.linspace(0, 0.15, 400)
+    Up = 5000.0; v0 = 0.01
+    for lz, col in [(4e-3, BLUE), (6e-3, GREEN), (3e-3, RED)]:
+        k = 2*np.pi/lz; a = 1.5e-5*k*k
+        ax[1].plot(t*1e3, Up*v0*t*np.exp(-a*t), color=col, label='lambda_z = %g mm (a = %.0f 1/s)' % (lz*1e3, a))
+        ax[1].plot([1e3/a], [Up*v0/(a*np.e)], 'o', color=col)
+    ax[1].plot(t*1e3, v0*np.exp(-37.0*t), color=INK, ls=':', label='v(t), lambda_z = 4 mm (decays)')
+    ax[1].set_xlabel('time t (ms)'); ax[1].set_ylabel('streak amplitude |u| (m/s)')
+    ax[1].set_title("Lift-up: u = U' v0 t exp(-a t),  v0 = 1 cm/s"); ax[1].legend(fontsize=7, loc='upper right')
+    xi = np.linspace(-0.5, 4, 300)
+    g = np.where(xi > 0, 1 - np.exp(-0.412*np.clip(xi, 0, None)**2), 0)
+    ax[2].plot(xi, g, color=BLUE, label='Narasimha: 1 - exp(-0.412 xi^2)')
+    x1 = 1/(np.sqrt(np.log(4)/np.log(4/3)) - 1)
+    ax[2].plot([x1, x1 + 1], [0.25, 0.75], 's', color=RED, label='gamma = 0.25 and 0.75 (one unit apart)')
+    ax[2].set_xlabel('xi = (x - x_t) / lambda'); ax[2].set_ylabel('intermittency gamma')
+    ax[2].set_title('Growth of turbulent spots'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XC10-1-bypass-transition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2526,3 +2526,9 @@
 - The article never states the basic relations it relies on (C = εA/W, the Mott–Schottky law 1/C² = 2(V_bi − V)/(qεNA²), and the Hilibrand–Gold formula N(W) = C³/(qεA² dC/dV)), although it cites Hilibrand & Gold (1960) for exactly this.
 - The MOS paragraph describes the capacitance "rising" when an inversion layer forms without saying that this happens only at low (quasi-static) frequency; at high frequency the capacitance stays at its minimum.
 - Status: proposed, not yet edited.
+
+## 688. Bypass transition
+- The reference list misspells the author of the 1998 AIAA paper as "Kenndal"; the author is James M. Kendall.
+- The article says Klebanoff "first observed" the scenario but gives neither the year nor a citation (Klebanoff 1971, Bull. Am. Phys. Soc. 16, 1323).
+- The lead describes bypass transition as proceeding through "a secondary instability mode" without explaining that the primary step is non-modal transient growth (lift-up) of streaks, which has no exponentially growing eigenmode; the secondary instability acts on the streaks.
+- Status: proposed, not yet edited.

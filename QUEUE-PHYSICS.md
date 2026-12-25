@@ -814,7 +814,7 @@
 - [ ] Buffer-gas trap
 - [ ] Building engineering physics
 - [ ] Burgers' equation
-- [ ] Bypass transition
+- [x] Bypass transition
 - [ ] C parity
 - [ ] Cabibbo–Kobayashi–Maskawa matrix
 - [ ] Callan–Symanzik equation
