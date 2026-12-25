@@ -848,7 +848,7 @@
 - [x] Causal fermion systems
 - [x] Causal perturbation theory
 - [x] Causal sets
-- [ ] Causal structure
+- [x] Causal structure
 - [ ] Cavitation modelling
 - [ ] Cavity optomechanics
 - [ ] Cavity quantum electrodynamics

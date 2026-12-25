@@ -2772,3 +2772,8 @@
 - The pion decay constant is given as "about 93 MeV" without stating the normalisation; in the convention of the leading-order Lagrangian F²/4·Tr(∂U∂U†) the chiral-limit value is F ≈ 86–87 MeV and the physical F_π ≈ 92.1 MeV (f_π = √2·F_π ≈ 130.2 MeV); the three numbers are often confused.
 - The article never states the Gell-Mann–Oakes–Renner relation m_π² = B(m_u + m_d), F²m_π² = −(m_u+m_d)⟨q̄q⟩, nor any quantitative test (e.g. the ππ scattering lengths a₀⁰ = 0.220 ± 0.005 predicted and 0.2210 ± 0.0062 measured by NA48/2).
 - Status: proposed, not yet edited.
+
+## 732. Causal structure
+- The article says vector classification in Minkowski space is invariant under Lorentz but "not general Poincaré" transformations; for tangent vectors (differences of points) translations act trivially, so the caveat only applies to position vectors relative to an origin and should be phrased that way.
+- Malament's theorem and the causality-condition hierarchy are cited/linked but not stated; a sentence saying that the causal structure fixes the metric up to a conformal factor (in distinguishing spacetimes) would explain why the section on conformal invariance matters.
+- Status: proposed, not yet edited.

@@ -39095,6 +39095,55 @@ def _xg01():
     plt.tight_layout()
     save('XG01-1-chiral-perturbation-theory')
 
+@fig('XF04-1-causal-structure')
+def _xf04():
+    from matplotlib.patches import Polygon as Pg
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot([-2, 2], [-2, 2], color=INK); a.plot([-2, 2], [2, -2], color=INK)
+    for s2, col in [(1.0, BLUE), (-1.0, RED)]:
+        eta = np.linspace(-1.4, 1.4, 200)
+        if s2 > 0:
+            a.plot(np.sinh(eta), np.cosh(eta), color=col, lw=1); a.plot(np.sinh(eta), -np.cosh(eta), color=col, lw=1)
+        else:
+            a.plot(np.cosh(eta), np.sinh(eta), color=col, lw=1); a.plot(-np.cosh(eta), np.sinh(eta), color=col, lw=1)
+    for v, col, lab in [((0.3, 1.2), BLUE, 'timelike'), ((1.0, 1.0), GREEN, 'null'), ((1.3, 0.4), RED, 'spacelike')]:
+        arrow(a, (0, 0), v, c=col); a.text(v[0] + 0.05, v[1] + 0.05, lab, color=col, fontsize=9)
+    a.text(-1.9, 1.75, 'boost orbits: s^2 = +1 (blue), -1 (red)', fontsize=8)
+    a.set_xlim(-2, 2); a.set_ylim(-2, 2); a.set_aspect('equal'); a.set_xlabel('x'); a.set_ylabel('t')
+    a.set_title('Classification of vectors, Minkowski 1+1')
+    b = ax[1]
+    P, Q, R = (0, 0), (1, 1), (0, 2)
+    b.plot([0, 1], [0, 1], color=GREEN, lw=2); b.plot([1, 0], [1, 2], color=GREEN, lw=2)
+    b.plot([0, 0], [0, 2], color=BLUE, ls='--', lw=1.5)
+    for pt, nm in [(P, 'p'), (Q, 'q'), (R, 'r')]:
+        b.plot(*pt, 'ko'); b.text(pt[0] + 0.07, pt[1] - 0.05, nm, fontsize=12)
+    b.text(0.55, 0.3, 'p -> q null', color=GREEN, fontsize=9); b.text(0.55, 1.65, 'q -> r null', color=GREEN, fontsize=9)
+    b.text(-0.95, 1.0, 'p -> r timelike:\nhorismos is not\ntransitive', color=BLUE, fontsize=9)
+    b.add_patch(Pg([[2.6, 0], [3.6, 1], [2.6, 2], [1.6, 1]], closed=True, fc=ORANGE, alpha=0.25))
+    b.plot([2.6], [0], 'ko'); b.plot([2.6], [2], 'ko'); b.text(2.7, 0.0, 'a', fontsize=11); b.text(2.7, 1.95, 'b', fontsize=11)
+    b.text(2.6, 1.0, 'causal\ndiamond\nJ+(a) & J-(b)', ha='center', fontsize=8)
+    b.set_xlim(-1.2, 3.8); b.set_ylim(-0.3, 2.3); b.set_aspect('equal'); b.set_xlabel('x'); b.set_ylabel('t')
+    b.set_title('Horismos and a causal diamond')
+    c = ax[2]
+    def pen(t, x):
+        U, V = np.arctan(t - x), np.arctan(t + x)
+        return (V - U)/2, (V + U)/2
+    s = np.linspace(-60, 60, 2000)
+    for t0 in [-3, -1, 0, 1, 3]:
+        X, T = pen(t0 + 0*s, s); c.plot(X, T, color=BLUE, lw=0.8)
+    for x0 in [-3, -1, 0, 1, 3]:
+        X, T = pen(s, x0 + 0*s); c.plot(X, T, color=RED, lw=0.8)
+    h = np.pi/2
+    c.plot([0, h, 0, -h, 0], [h, 0, -h, 0, h], color=INK, lw=1.5)
+    c.text(0, h + 0.08, 'i+', ha='center'); c.text(0, -h - 0.2, 'i-', ha='center'); c.text(h + 0.05, 0, 'i0')
+    c.text(0.85, 0.85, 'scri+', fontsize=9); c.text(0.85, -0.95, 'scri-', fontsize=9)
+    c.plot([], [], color=BLUE, label='t = const'); c.plot([], [], color=RED, label='x = const')
+    c.set_aspect('equal'); c.set_xlim(-1.9, 1.9); c.set_ylim(-1.9, 1.9); c.legend(fontsize=8, loc='lower left')
+    c.set_title('Penrose diagram: T +- X = arctan(t +- x)'); c.set_xlabel('X'); c.set_ylabel('T')
+    plt.tight_layout()
+    save('XF04-1-causal-structure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
