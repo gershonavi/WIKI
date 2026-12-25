@@ -2905,3 +2905,9 @@
 - (ru.wikipedia) A worked special case (R = 1, z = (1 + tanh x)/2, Schwarzian −2) leading to the Rosen–Morse and Pöschl–Teller potentials, with E_n = −(s − n)², would make the article usable.
 - (ru.wikipedia) Note the relation to shape-invariant potentials of supersymmetric quantum mechanics: shape-invariant potentials are a subset, and the full class is solvable but not shape invariant.
 - Status: proposed, not yet edited.
+
+## 757. Магнитные поверхностные уровни
+- (ru.wikipedia) The derivation should be given: the normal motion of a skipping electron is a triangular well U = e v_F B z with a hard wall, so ε_n = a_n(ħ²F²/2m*)^{1/3} with the Airy zeros a_n (2.338, 4.088, 5.521, …), which explains the B^{2/3} scaling and the (a_n − a_m)^{−3/2} pattern of resonance fields.
+- (ru.wikipedia) A numerical example (free-electron v_F = 10⁶ m/s: ε₀/h ≈ 1.75 GHz at 1 G; the 1→2 line at 10 GHz near 6 G; state height about 0.17 μm) would show why the effect appears at microwave frequencies and fields of a few gauss.
+- (ru.wikipedia) The analogy with gravitational quantum states of neutrons (Nesvizhevsky et al. 2002), which obey the same Airy equation, is worth mentioning.
+- Status: proposed, not yet edited.

@@ -39903,6 +39903,45 @@ def _xj00():
     plt.tight_layout()
     save('XJ00-1-natanzon-class')
 
+@fig('XJ01-1-magnetic-surface-levels')
+def _xj01():
+    from scipy.special import airy
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # skipping orbit: arcs of a circle of radius R, chord on the surface
+    R = 10.0; th = 0.25; xs = []; zs = []
+    for k in range(5):
+        phi = np.linspace(-th, th, 50)
+        xs.append(2*R*np.sin(th)*k + R*np.sin(phi) + R*np.sin(th)); zs.append(R*np.cos(phi) - R*np.cos(th))
+    for x_, z_ in zip(xs, zs):
+        ax[0].plot(x_, z_, color=BLUE)
+    ax[0].axhline(0, color='black', lw=2)
+    ax[0].text(1, -0.12, 'metal surface (specular reflection)', fontsize=8)
+    ax[0].text(12, 0.28, 'B into page, F = e v_F B toward surface', fontsize=8)
+    ax[0].set_ylim(-0.2, 0.4); ax[0].set_xlabel('x along surface (arb.)'); ax[0].set_ylabel('depth into metal z (arb.)')
+    ax[0].set_title('Skipping orbit (vertical scale stretched)')
+    a = [2.33811, 4.08795, 5.52056, 6.78671]
+    z = np.linspace(0, 9, 600)
+    ax[1].plot(z, z, color='gray', lw=1, label='U(z) = F z')
+    for n, an in enumerate(a):
+        Ai = airy(z - an)[0]
+        ax[1].plot(z, an + 0.8*Ai/np.abs(Ai).max(), label=f'n = {n + 1}: epsilon = {an:.3f} epsilon_0')
+        ax[1].hlines(an, 0, an, color='gray', lw=0.5, ls=':')
+    ax[1].set_xlabel('z / z_0'); ax[1].set_ylabel('energy / epsilon_0'); ax[1].set_title('Triangular-well levels (Airy zeros)')
+    ax[1].set_ylim(0, 8.5); ax[1].legend(fontsize=7, loc='lower right')
+    B = np.linspace(0.05, 12, 400)
+    hbar = 1.054571817e-34; me = 9.1093837e-31
+    F = 1.602176634e-19*1e6*B*1e-4
+    e0 = (hbar**2*F**2/(2*me))**(1/3)/6.62607015e-34/1e9
+    for n, an in enumerate(a):
+        ax[2].plot(B, an*e0, label=f'level {n + 1}')
+    ax[2].plot(B, (a[1] - a[0])*e0, '--', color='black', label='level 2 - level 1')
+    ax[2].axhline(10, color=RED, ls=':', label='photon at 10 GHz')
+    ax[2].axvline(5.9, color='gray', lw=0.8)
+    ax[2].set_xlabel('B (gauss)'); ax[2].set_ylabel('energy / h (GHz)'); ax[2].set_title('Levels scale as B^(2/3)')
+    ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XJ01-1-magnetic-surface-levels')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
