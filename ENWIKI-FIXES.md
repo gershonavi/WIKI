@@ -2933,3 +2933,8 @@
 - (ru.wikipedia) The low-energy limit a′ = U(r)(r − a)² for the scattering-length function, and the Born approximation as the first iterate, deserve explicit formulas.
 - (ru.wikipedia) A worked square-well example (exact δ = arctan[(k/K)tan KR] − kR vs the phase equation vs Born) and the remark that the phase equation automatically picks the continuous branch (Levinson's theorem) would make the article concrete.
 - Status: proposed, not yet edited.
+
+## 762. Characteristic X-ray
+- The Moseley's-law formula in the K-beta section appears garbled in plain-text renderings; it should read E_Kα ≈ (3/4)·Ry·(Z−1)² = 10.2 eV·(Z−1)², which gives 6.378 keV for iron (measured Kα₁ 6.404 keV).
+- The article mentions that copper Kα is the standard laboratory diffraction source but does not give its energy (8.048 keV) or wavelength (1.5406 Å), nor fluorescence yields, which quantify the competition with the Auger effect described earlier.
+- Status: proposed, not yet edited.

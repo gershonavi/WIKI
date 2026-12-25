@@ -860,7 +860,7 @@
 - [x] Chapman function
 - [x] Chappuis absorption
 - [ ] Characteristic impedance — דולג: קיים ערך עברי: עכבה אופיינית
-- [ ] Characteristic X-ray
+- [x] Characteristic X-ray
 - [ ] Charge (physics)
 - [ ] Charge conjugation
 - [ ] Charge exchange

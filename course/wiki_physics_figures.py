@@ -40081,6 +40081,39 @@ def _xj03():
     plt.tight_layout()
     save('XJ03-1-variable-phase')
 
+@fig('XF16-1-characteristic-xray')
+def _xf16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Ry = 13.605693e-3  # keV
+    data = {'Al': (13, 1.48670), 'Ti': (22, 4.51084), 'Fe': (26, 6.40384), 'Cu': (29, 8.04778),
+            'Mo': (42, 17.47934), 'Ag': (47, 22.16292), 'W': (74, 59.31824)}
+    Z = np.linspace(5, 80, 200)
+    ax[0].plot(Z, Z - 1, color=BLUE, label='Moseley: sqrt(E / (3/4 Ry)) = Z - 1')
+    ax[0].plot(Z, Z, color=GREY, ls=':', label='no screening: Z')
+    for el, (z, E) in data.items():
+        ax[0].plot([z], [np.sqrt(E/(0.75*Ry))], 'o', color=RED)
+        ax[0].annotate(el, (z, np.sqrt(E/(0.75*Ry))), textcoords='offset points', xytext=(-14, 5), fontsize=8)
+    ax[0].plot([], [], 'o', color=RED, label='measured K-alpha1 (Bearden / NIST)')
+    ax[0].set_xlabel('atomic number Z'); ax[0].set_ylabel('sqrt(E_Kalpha / 10.2 eV)')
+    ax[0].set_title("Moseley's law"); ax[0].legend(fontsize=8, loc='upper left')
+    zs = np.array([v[0] for v in data.values()]); Es = np.array([v[1] for v in data.values()])
+    ax[1].plot(zs, 100*(0.75*Ry*(zs - 1)**2 - Es)/Es, 'o-', color=BLUE)
+    ax[1].axhline(0, color='gray', lw=0.6); ax[1].axhspan(-1, 1, color=GREEN, alpha=0.1, label='within 1 %')
+    ax[1].set_xlabel('atomic number Z'); ax[1].set_ylabel('(Moseley - measured) / measured (%)')
+    ax[1].set_title('Accuracy of the Bohr estimate'); ax[1].legend(fontsize=8)
+    a = ax[2]
+    lev = [('K (1s)', 0.0), ('L1 (2s)', 7.11), ('L2 (2p1/2)', 7.03), ('L3 (2p3/2)', 7.0), ('M2,3 (3p)', 8.8)]
+    ys = {'K': 0, 'L1': 6.4, 'L2': 6.9, 'L3': 7.2, 'M': 8.9}
+    for nm, y in [('K (1s)', 0), ('L1 (2s)', 6.4), ('L2 (2p1/2)', 6.9), ('L3 (2p3/2)', 7.2), ('M2,3 (3p)', 8.9)]:
+        a.plot([0, 3], [y, y], color=INK); a.text(3.1, y, nm, va='center', fontsize=8)
+    for x, y1, lab, col in [(0.6, 7.2, 'K-alpha1 (K-L3)', RED), (1.2, 6.9, 'K-alpha2 (K-L2)', ORANGE), (2.0, 8.9, 'K-beta1,3 (K-M2,3)', BLUE)]:
+        arrow(a, (x, y1), (x, 0.05), c=col, lw=1.8); a.text(x + 0.05, 3.5, lab, rotation=90, fontsize=8, color=col)
+    a.text(0.2, 6.55, '2s -> 1s forbidden', fontsize=7, color=GREY)
+    a.set_xlim(-0.2, 4.6); a.set_ylim(-0.5, 9.6); a.axis('off')
+    a.set_title('Siegbahn and IUPAC labels (energies schematic)')
+    plt.tight_layout()
+    save('XF16-1-characteristic-xray')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
