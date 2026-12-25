@@ -3,124 +3,82 @@ import WikiPhysics.Basic
 /-!
 # Brownian dynamics (דינמיקה בראונית)
 
-**No experimental axiom.** Brownian dynamics is a simulation method; the article's numbers
-(relaxation times of a silica sphere in water, the step-size error of the Euler–Maruyama
-scheme) are evaluations of formulas, not comparisons with a published measurement.
-
-Exact checks:
-* fluctuation–dissipation: the Boltzmann density has zero probability flux in the
-  overdamped Fokker–Planck equation iff `D γ = k_B T` (Einstein relation);
-* the Langevin mean-square displacement `2D(t − τ(1 − e^{−t/τ}))` lies between
-  `2D(t − τ)` and `2Dt` (approach to the Brownian-dynamics limit);
-* Euler–Maruyama in a harmonic trap (`a = kΔt/γ`) is stable iff `0 < a < 2`, and its
-  stationary variance is `(k_BT/k)/(1 − a/2)`, strictly larger than the exact `k_BT/k`;
-* the exact Ornstein–Uhlenbeck update keeps the variance `k_BT/k` for every step;
-* the momentum relaxation time of a sphere `m/γ = 2a²ρ/(9η)` (π cancels) for
-  `a = 0.5 µm`, `ρ = 2000 kg/m³`, `η = 0.89 mPa s`: between 1.248e-7 and 1.249e-7 s;
-* its Stokes–Einstein diffusion coefficient at 298.15 K: between 4.89e-13 and 4.92e-13 m²/s;
-* the Cholesky factor of the two-sphere Oseen mobility `[[1, c], [c, 1]]`.
+**No experimental axiom.** Brownian dynamics is a simulation method (the overdamped
+limit of the Langevin equation); there is no single measured number that the method
+"predicts". The file checks the exact algebra and the arithmetic of the article:
+* the stationary variance of the Euler–Maruyama scheme in a harmonic trap,
+  `v = (1-a)² v + 2a  ⇒  v = 2/(2-a)` (in units of `kT/k`, with `a = k Δt/γ`), which is
+  larger than the exact value 1 for every step `0 < a < 2`;
+* the exact Ornstein–Uhlenbeck update keeps the variance 1 for any step;
+* the derivative of the Langevin mean-square displacement
+  `2D(t - τ(1 - e^{-t/τ}))` is `2D(1 - e^{-t/τ})` (it tends to `2D`, the Brownian slope);
+* the momentum relaxation time of a sphere, `m/γ = (4/3)πρa³/(6πηa) = 2ρa²/(9η)`, and its
+  value `≈ 1.248 × 10⁻⁷ s` for a silica bead (`ρ = 2000 kg/m³`, `a = 0.5 μm`, water);
+* the Stokes–Einstein coefficient of that bead at 298.15 K, `D ≈ 4.91 × 10⁻¹³ m²/s`;
+* the ratio of the Oseen coupling to the self-diffusion, `(kT/8πηr)/(kT/6πηa) = 3a/(4r)`.
+The viscosity `η = 0.89 mPa·s` is used as an input, not as an axiom with a bar.
 -/
 
 namespace WikiPhysics.BrownianDynamics
 
 open WikiPhysics Real
 
-/-- Zero flux of the Boltzmann density `J = −D p' + (F/γ) p` with `p' = −(U'/kT) p`, `F = −U'`. -/
-theorem zero_flux_iff (D γ kT U' p : ℝ) (hγ : 0 < γ) (hkT : 0 < kT) (hU : U' ≠ 0) (hp : p ≠ 0) :
-    (-D * (-(U' / kT) * p) + (-U' / γ) * p = 0) ↔ D * γ = kT := by
-  have e : -D * (-(U' / kT) * p) + (-U' / γ) * p = U' * p * (D * γ - kT) / (kT * γ) := by
-    field_simp; ring
-  rw [e, div_eq_zero_iff]
-  constructor
-  · rintro (h | h)
-    · rcases mul_eq_zero.mp h with h1 | h1
-      · rcases mul_eq_zero.mp h1 with h2 | h2
-        · exact absurd h2 hU
-        · exact absurd h2 hp
-      · linarith
-    · exfalso; have : 0 < kT * γ := by positivity
-      linarith
-  · intro h; left; rw [h]; ring
+/-- Fixed point of the Euler–Maruyama variance recursion `v ← (1-a)² v + 2a`. -/
+theorem em_stationary_variance (a v : ℝ) (ha : 0 < a) (ha2 : a < 2)
+    (hv : v = (1 - a) ^ 2 * v + 2 * a) : v = 2 / (2 - a) := by
+  have h2 : (2 - a) ≠ 0 := by linarith
+  rw [eq_div_iff h2]
+  have h3 : a * (v * (2 - a) - 2) = 0 := by linear_combination hv
+  rcases mul_eq_zero.mp h3 with h4 | h4
+  · linarith
+  · linarith
 
-/-- Langevin MSD is below the Brownian-dynamics line `2Dt`. -/
-theorem msd_le (D τ t : ℝ) (hD : 0 ≤ D) (hτ : 0 < τ) (ht : 0 ≤ t) :
-    2 * D * (t - τ * (1 - Real.exp (-t / τ))) ≤ 2 * D * t := by
-  have h1 : Real.exp (-t / τ) ≤ 1 := by
-    rw [Real.exp_le_one_iff]; exact div_nonpos_of_nonpos_of_nonneg (by linarith) hτ.le
-  have h2 : 0 ≤ τ * (1 - Real.exp (-t / τ)) := mul_nonneg hτ.le (by linarith)
-  nlinarith
+/-- The Euler–Maruyama variance exceeds the exact Boltzmann variance 1. -/
+theorem em_variance_too_large (a : ℝ) (ha : 0 < a) (ha2 : a < 2) : 1 < 2 / (2 - a) := by
+  rw [lt_div_iff₀ (by linarith)]; linarith
 
-/-- ... and above `2D(t − τ)`: the offset is at most `2Dτ`. -/
-theorem msd_ge (D τ t : ℝ) (hD : 0 ≤ D) (hτ : 0 < τ) :
-    2 * D * (t - τ) ≤ 2 * D * (t - τ * (1 - Real.exp (-t / τ))) := by
-  have h1 : 0 < Real.exp (-t / τ) := Real.exp_pos _
-  have : τ * (1 - Real.exp (-t / τ)) ≤ τ := by nlinarith
-  nlinarith
+/-- Exact Ornstein–Uhlenbeck update: variance 1 is preserved for any step. -/
+theorem ou_exact_variance (a : ℝ) : Real.exp (-2 * a) * 1 + (1 - Real.exp (-2 * a)) = 1 := by
+  ring
 
-/-- Stability of Euler–Maruyama for the harmonic trap. -/
-theorem euler_stable_iff (a : ℝ) : |1 - a| < 1 ↔ 0 < a ∧ a < 2 := by
-  rw [abs_lt]; constructor
-  · rintro ⟨h1, h2⟩; constructor <;> linarith
-  · rintro ⟨h1, h2⟩; constructor <;> linarith
+/-- Derivative of the Langevin mean-square displacement. -/
+theorem msd_hasDerivAt (D τ t : ℝ) (hτ : τ ≠ 0) :
+    HasDerivAt (fun s : ℝ => 2 * D * (s - τ * (1 - Real.exp (-s / τ))))
+      (2 * D * (1 - Real.exp (-t / τ))) t := by
+  have h1 : HasDerivAt (fun s : ℝ => -s / τ) (-1 / τ) t := ((hasDerivAt_id' t).neg).div_const τ
+  have h2 := h1.exp
+  have h3 := ((hasDerivAt_id' t).sub (((hasDerivAt_const t (1:ℝ)).sub h2).const_mul τ)).const_mul (2 * D)
+  convert h3 using 1
+  field_simp
+  try ring
 
-/-- Stationary variance of Euler–Maruyama: fixed point of `v ↦ (1−a)² v + 2 (kT/γ) Δt`. -/
-theorem euler_variance (kT k γ dt : ℝ) (hk : 0 < k) (hγ : 0 < γ) (hdt : 0 < dt)
-    (ha : k * dt / γ < 2) :
-    let a := k * dt / γ
-    let v := (kT / k) / (1 - a / 2)
-    v = (1 - a) ^ 2 * v + 2 * (kT / γ) * dt := by
-  intro a v
-  have h2 : 1 - a / 2 ≠ 0 := by
-    have : a < 2 := ha
-    intro h; linarith
-  have hv : v * (1 - a / 2) = kT / k := by
-    simp only [v]; field_simp
-  have hav : a * k = k * k * dt / γ := by simp only [a]; ring
-  have key : v * (1 - (1 - a) ^ 2) = 2 * (kT / γ) * dt := by
-    have : v * (1 - (1 - a) ^ 2) = 2 * a * (v * (1 - a / 2)) := by ring
-    rw [this, hv]; simp only [a]; field_simp
-  linarith
-
-/-- The Euler–Maruyama variance exceeds the exact Boltzmann value `kT/k`. -/
-theorem euler_overestimates (kT k a : ℝ) (hkT : 0 < kT) (hk : 0 < k) (h0 : 0 < a) (h2 : a < 2) :
-    kT / k < (kT / k) / (1 - a / 2) := by
-  have hpos : 0 < kT / k := div_pos hkT hk
-  have hd : 0 < 1 - a / 2 := by linarith
-  rw [lt_div_iff₀ hd]; nlinarith
-
-/-- The exact Ornstein–Uhlenbeck update preserves `kT/k`. -/
-theorem exact_ou (kT k a : ℝ) :
-    kT / k = Real.exp (-a) ^ 2 * (kT / k) + kT / k * (1 - Real.exp (-a) ^ 2) := by ring
-
-/-- Momentum relaxation time `m/γ = (4/3 π a³ ρ)/(6π η a) = 2a²ρ/(9η)`. -/
-theorem tau_p_formula (r ρ η : ℝ) (hr : 0 < r) (hη : 0 < η) :
-    (4 / 3 * π * r ^ 3 * ρ) / (6 * π * η * r) = 2 * r ^ 2 * ρ / (9 * η) := by
-  have hpi : π ≠ 0 := Real.pi_pos.ne'
-  field_simp; ring
+/-- Momentum relaxation time of a sphere: the factors of π cancel. -/
+theorem tau_p_formula (ρ a η : ℝ) (ha : 0 < a) (hη : 0 < η) :
+    ρ * (4 / 3 * π * a ^ 3) / (6 * π * η * a) = 2 * ρ * a ^ 2 / (9 * η) := by
+  have hp := Real.pi_pos
+  field_simp
+  ring
 
 theorem tau_p_silica :
-    (1.248e-7:ℝ) < 2 * (0.5e-6:ℝ) ^ 2 * 2000 / (9 * 0.89e-3) ∧
-      2 * (0.5e-6:ℝ) ^ 2 * 2000 / (9 * 0.89e-3) < 1.249e-7 := by
+    (1.248e-7:ℝ) < 2 * 2000 * (0.5e-6:ℝ) ^ 2 / (9 * 0.89e-3) ∧
+    2 * 2000 * (0.5e-6:ℝ) ^ 2 / (9 * 0.89e-3) < 1.249e-7 := by
   constructor <;> norm_num
 
-/-- Stokes–Einstein `D = k_B T /(6π η a)` for `a = 0.5 µm` in water at 298.15 K. -/
-theorem stokes_einstein_silica :
-    (4.89e-13:ℝ) < kB * 298.15 / (6 * π * 0.89e-3 * 0.5e-6) ∧
-      kB * 298.15 / (6 * π * 0.89e-3 * 0.5e-6) < 4.92e-13 := by
-  have h1 := Real.pi_gt_d2
-  have h2 := Real.pi_lt_d2
-  have hpos : (0:ℝ) < 6 * π * 0.89e-3 * 0.5e-6 := by positivity
-  unfold kB
+/-- Stokes–Einstein diffusion coefficient of a 0.5 μm bead in water at 25 °C. -/
+noncomputable def D_bead : ℝ := kB * 298.15 / (6 * π * 0.89e-3 * 0.5e-6)
+
+theorem D_bead_value : (4.90e-13:ℝ) < D_bead ∧ D_bead < 4.92e-13 := by
+  unfold D_bead kB
+  have hp := Real.pi_pos
   constructor
-  · rw [lt_div_iff₀ hpos]; nlinarith
-  · rw [div_lt_iff₀ hpos]; nlinarith
+  · rw [lt_div_iff₀ (by positivity)]; nlinarith [Real.pi_lt_d4]
+  · rw [div_lt_iff₀ (by positivity)]; nlinarith [Real.pi_gt_d4]
 
-/-- Oseen coupling of two spheres along their line of centres, `c = 3a/(2r)`, for `a = 0.5, r = 2`. -/
-theorem oseen_coupling : (6 * 0.5 / (4 * 2) : ℝ) = 0.375 := by norm_num
-
-/-- Cholesky factor `L = [[1,0],[c,√(1−c²)]]` reproduces `[[1,c],[c,1]]`. -/
-theorem cholesky (c : ℝ) (hc : c ^ 2 ≤ 1) :
-    c * c + Real.sqrt (1 - c ^ 2) * Real.sqrt (1 - c ^ 2) = 1 := by
-  rw [Real.mul_self_sqrt (by linarith)]; ring
+/-- Oseen coupling relative to self-diffusion: `3a/(4r)`. -/
+theorem oseen_ratio (kT η a r : ℝ) (hk : 0 < kT) (hη : 0 < η) (ha : 0 < a) (hr : 0 < r) :
+    (kT / (8 * π * η * r)) / (kT / (6 * π * η * a)) = 3 * a / (4 * r) := by
+  have hp := Real.pi_pos
+  field_simp
+  ring
 
 end WikiPhysics.BrownianDynamics
