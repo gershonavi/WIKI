@@ -35,7 +35,7 @@ theorem n1_flux_deriv (ξ : ℝ) :
 
 /-- `ξ² θ` for `θ = sin ξ / ξ` is `ξ sin ξ`, matching the derivative above. -/
 theorem n1_rhs (ξ : ℝ) (hξ : ξ ≠ 0) : ξ ^ 2 * (Real.sin ξ / ξ) = ξ * Real.sin ξ := by
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem n1_surface : Real.pi * Real.cos Real.pi - Real.sin Real.pi = -Real.pi := by
   simp
