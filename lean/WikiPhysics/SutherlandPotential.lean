@@ -44,14 +44,14 @@ theorem sqrt_bounds : 1.1688 < Real.sqrt ratio ∧ Real.sqrt ratio < 1.1689 := b
 
 theorem muSuth_bounds : 21.70 < muSuth ∧ muSuth < 21.76 := by
   obtain ⟨s1, s2⟩ := sqrt_bounds
-  have hr1 : (1.3661 : ℝ) < ratio := by unfold ratio; rw [lt_div_iff₀ (by norm_num)]; norm_num
-  have hr2 : ratio < (1.3662 : ℝ) := by unfold ratio; rw [div_lt_iff₀ (by norm_num)]; norm_num
+  have hr1 : (1.3660 : ℝ) < ratio := by unfold ratio; rw [lt_div_iff₀ (by norm_num)]; norm_num
+  have hr2 : ratio < (1.3661 : ℝ) := by unfold ratio; rw [div_lt_iff₀ (by norm_num)]; norm_num
   have hq1 : (0.7932 : ℝ) < (273.15 + 110.4) / (373.15 + 110.4) := by
     rw [lt_div_iff₀ (by norm_num)]; norm_num
   have hq2 : (273.15 + 110.4) / (373.15 + 110.4) < (0.7933 : ℝ) := by
     rw [div_lt_iff₀ (by norm_num)]; norm_num
-  have hp1 : 1.3661 * 1.1688 < ratio * Real.sqrt ratio := by nlinarith
-  have hp2 : ratio * Real.sqrt ratio < 1.3662 * 1.1689 := by nlinarith
+  have hp1 : 1.3660 * 1.1688 < ratio * Real.sqrt ratio := by nlinarith
+  have hp2 : ratio * Real.sqrt ratio < 1.3661 * 1.1689 := by nlinarith
   unfold muSuth
   constructor <;> nlinarith
 
