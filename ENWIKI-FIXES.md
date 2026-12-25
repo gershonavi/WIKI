@@ -2916,3 +2916,9 @@
 - The article does not give the Chapman production-layer formula q = q_max exp(1 − y − ch·e^{−y}) or its consequence that the peak lies where the optical depth is 1, the main ionospheric use of the function mentioned in the lead.
 - A short table of ch(X, χ) vs sec χ for Earth (X ≈ 800: e.g. 1.993 vs 2.000 at 60°, 10.14 vs 11.47 at 85°, 35.4 at 90°) would quantify the stated 60–70° validity range of the secant approximation.
 - Status: proposed, not yet edited.
+
+## 759. Метод псевдопотенциала
+- (ru.wikipedia) The Phillips–Kleinman derivation (V_ps = V + Σ_c(E − E_c)|c⟩⟨c|, a repulsive term from orthogonality to core states, the "cancellation theorem") should be written out, since it explains why the pseudopotential is weak.
+- (ru.wikipedia) A worked example with Ashcroft's empty-core model would help: V(q) = −(4πZ/Ωq²)cos(qr_c); for aluminium (r_c = 1.12 a₀) the (111) component nearly vanishes (G₁₁₁r_c ≈ π/2) and the screened V₂₀₀ ≈ 0.70 eV, against 0.76 eV from Ashcroft's 1963 Fermi-surface fit.
+- (ru.wikipedia) The modern families (norm-conserving, Hamann–Schlüter–Chiang 1979; ultrasoft, Vanderbilt 1990; PAW, Blöchl 1994) and their role in plane-wave DFT should be mentioned.
+- Status: proposed, not yet edited.

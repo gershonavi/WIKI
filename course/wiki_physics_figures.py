@@ -39973,6 +39973,45 @@ def _xf13():
     plt.tight_layout()
     save('XF13-1-chapman-function')
 
+@fig('XJ02-1-pseudopotential')
+def _xj02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0.02, 6, 600); rc = 1.12
+    Zeff = 3 + 10*np.exp(-2.0*r)
+    ax[0].plot(r, -Zeff/r, color='gray', label='true ion potential (schematic)')
+    ax[0].plot(r, np.where(r < rc, 0, -3/r), color=BLUE, lw=2, label='empty core, r_c = 1.12 a0')
+    psi = np.sin(3.2*r)*np.exp(-0.5*r)*r
+    ax[0].plot(r, 1.5*psi, color=RED, lw=0.8, label='valence wave function (with core nodes, schematic)')
+    ax[0].plot(r, 1.5*np.where(r < 1.6, np.sin(3.2*1.6)*np.exp(-0.8)*1.6*(r/1.6)**2, psi), '--', color=RED,
+               label='pseudo wave function (smooth)')
+    ax[0].set_ylim(-6, 2); ax[0].set_xlabel('r (bohr)'); ax[0].set_ylabel('hartree'); ax[0].set_title('Aluminium ion')
+    ax[0].legend(fontsize=7, loc='lower right')
+    a = 4.05/0.529177; Om = a**3/4; Z = 3; kF = (3*np.pi**2*Z/Om)**(1/3); kTF2 = 4*kF/np.pi
+    q = np.linspace(0.05, 3.5, 600); x = q/(2*kF)
+    F = 0.5 + (1 - x**2)/(4*x)*np.log(np.abs((1 + x)/(1 - x)))
+    V = -4*np.pi*Z/(q**2*Om)*np.cos(q*rc)/(1 + kTF2/q**2*F)*27.2114
+    ax[1].plot(x, V, color=BLUE, label='screened empty-core V(q)')
+    for G, lab, emp in [(2*np.pi*np.sqrt(3)/a, '(111)', 0.24), (4*np.pi/a, '(200)', 0.76)]:
+        ax[1].axvline(G/(2*kF), color='gray', ls=':')
+        ax[1].plot([G/(2*kF)], [emp], 's', color=RED)
+        ax[1].text(G/(2*kF) + 0.02, -1.5, lab, fontsize=8)
+    ax[1].plot([], [], 's', color=RED, label='Ashcroft 1963 (de Haas-van Alphen fit)')
+    ax[1].axhline(0, color='black', lw=0.5)
+    ax[1].set_ylim(-4, 1.5); ax[1].set_xlabel('q / 2 k_F'); ax[1].set_ylabel('V(q) (eV)'); ax[1].set_title('Form factor of Al')
+    ax[1].legend(fontsize=8)
+    G = 4*np.pi/a; k = np.linspace(0, G, 400); Ha = 27.2114
+    e1 = 0.5*k**2*Ha; e2 = 0.5*(k - G)**2*Ha; V2 = 0.70
+    lo = (e1 + e2)/2 - np.sqrt(((e1 - e2)/2)**2 + V2**2); hi = (e1 + e2)/2 + np.sqrt(((e1 - e2)/2)**2 + V2**2)
+    ax[2].plot(k/G, e1, ':', color='gray', label='free electron')
+    ax[2].plot(k/G, e2, ':', color='gray')
+    ax[2].plot(k/G, lo, color=BLUE, label='nearly free, |V_200| = 0.70 eV')
+    ax[2].plot(k/G, hi, color=BLUE)
+    ax[2].set_xlim(0.3, 0.7); ax[2].set_ylim(5, 15)
+    ax[2].set_xlabel('k / G_200 (along 100)'); ax[2].set_ylabel('energy (eV)'); ax[2].set_title('Gap 2|V| at the zone face')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ02-1-pseudopotential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
