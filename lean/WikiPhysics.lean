@@ -762,3 +762,4 @@ import WikiPhysics.CauchyDispersion
 import WikiPhysics.CausalContact
 import WikiPhysics.BoundaryLayerThickness
 import WikiPhysics.CanonicalQuantumGravity
+import WikiPhysics.CausalFermionSystems
