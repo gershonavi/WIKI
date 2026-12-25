@@ -64,7 +64,7 @@ theorem sabine_derivation (V c A : ℝ) :
     4 * V * Real.log ((10:ℝ) ^ 6) / (c * A) = 24 * V * Real.log 10 / (c * A) := by
   rw [Real.log_pow]; push_cast; ring
 
-theorem sabine_room : (1.44:ℝ) < 0.161 * 240 / 26.8 ∧ 0.161 * 240 / 26.8 < 1.45 := by
+theorem sabine_room : (1.44:ℝ) < 0.161 * 240 / 26.8 ∧ (0.161:ℝ) * 240 / 26.8 < 1.45 := by
   constructor <;> norm_num
 
 theorem mass_law_doubling (m f : ℝ) (hm : 0 < m) (hf : 0 < f) :
