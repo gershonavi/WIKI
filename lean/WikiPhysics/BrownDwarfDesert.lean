@@ -9,8 +9,7 @@ fewer than 1% of Sun-like stars have a brown-dwarf companion with `P < 5 yr`, ag
 number, so there is nothing to compare a definition with. The file checks the exact
 algebra and the arithmetic used in the article:
 * the radial-velocity semi-amplitude: from Kepler's third law
-  `a³ = G(M+m)P²/(4π²)` and `K = 2π a m /((M+m) P)` follows
-  `K³ = 2π G m³ / (P (M+m)²)`;
+  `4π² a³ = G(M+m)P²` and `K (M+m) P = 2π a m` follows `K³ P (M+m)² = 2π G m³`;
 * Kepler's law in solar units: a 5 AU orbit around one solar mass has `P = √125 ≈ 11.18 yr`;
 * mass conversions with `M_sun / M_J = 1047.57`: 13 and 80 Jupiter masses in solar masses,
   and 0.075 solar masses in Jupiter masses;
@@ -24,16 +23,18 @@ namespace WikiPhysics.BrownDwarfDesert
 
 open Real
 
-/-- Radial-velocity semi-amplitude (circular, edge-on orbit). -/
-theorem rv_semi_amplitude_cubed (G M m a P : ℝ) (hP : 0 < P) (hM : 0 < M + m)
-    (hkepler : a ^ 3 = G * (M + m) * P ^ 2 / (4 * π ^ 2)) :
-    (2 * π * a * m / ((M + m) * P)) ^ 3 = 2 * π * G * m ^ 3 / (P * (M + m) ^ 2) := by
-  have hpi : π ≠ 0 := Real.pi_pos.ne'
-  have e : (2 * π * a * m / ((M + m) * P)) ^ 3 = 8 * π ^ 3 * a ^ 3 * m ^ 3 / ((M + m) ^ 3 * P ^ 3) := by
-    ring
-  rw [e, hkepler]
-  field_simp
-  ring
+/-- Radial-velocity semi-amplitude (circular, edge-on orbit), in multiplied form:
+from `K (M+m) P = 2π a m` (star speed on its circle of radius `a m/(M+m)`) and Kepler's
+third law `4π² a³ = G (M+m) P²` follows `K³ P (M+m)² = 2π G m³`. -/
+theorem rv_semi_amplitude_cubed (G M m a P K : ℝ) (hP : 0 < P) (hM : 0 < M + m)
+    (hK : K * ((M + m) * P) = 2 * π * a * m)
+    (hkepler : a ^ 3 * (4 * π ^ 2) = G * (M + m) * P ^ 2) :
+    K ^ 3 * (P * (M + m) ^ 2) = 2 * π * G * m ^ 3 := by
+  have h1 : (K * ((M + m) * P)) ^ 3 = (2 * π * a * m) ^ 3 := by rw [hK]
+  have hne : (M + m) * P ^ 2 * (4 * π ^ 2) ≠ 0 := by
+    have := Real.pi_pos; positivity
+  apply mul_right_cancel₀ hne
+  linear_combination (4 * π ^ 2) * h1 + (8 * π ^ 3 * m ^ 3) * hkepler
 
 /-- Period of a 5 AU orbit around one solar mass: `P² = a³ = 125` (years). -/
 theorem period_5AU : (11.18:ℝ) < Real.sqrt 125 ∧ Real.sqrt 125 < 11.181 := by
