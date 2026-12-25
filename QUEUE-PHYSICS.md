@@ -811,7 +811,7 @@
 - [x] Brunt–Väisälä frequency
 - [x] Bubble (physics)
 - [x] Buckley–Leverett equation
-- [ ] Buffer-gas trap
+- [x] Buffer-gas trap
 - [ ] Building engineering physics
 - [ ] Burgers' equation
 - [x] Bypass transition

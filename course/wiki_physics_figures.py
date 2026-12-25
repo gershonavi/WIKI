@@ -38170,6 +38170,42 @@ def _xb99():
     plt.tight_layout()
     save('XB99-1-bottomness')
 
+@fig('XC07-1-buffer-gas-trap')
+def _xc07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # schematic: on-axis potential and pressure of a three-stage trap
+    z = np.linspace(0, 1, 600)
+    V = np.piecewise(z, [z < 0.05, (z >= 0.05) & (z < 0.4), (z >= 0.4) & (z < 0.7), (z >= 0.7) & (z < 0.92), z >= 0.92],
+                     [lambda x: 30 + 0*x, 22.0, 12.0, 2.0, 30.0])
+    ax[0].plot(z, V, color=INK, lw=2, label='electrode potential on axis')
+    ax[0].set_ylim(-2, 36); ax[0].set_xlabel('position along the trap (arb.)'); ax[0].set_ylabel('potential (V)')
+    for (a_, b_, txt) in [(0.05, 0.4, 'stage I\n~1e-3 torr N2'), (0.4, 0.7, 'stage II\n~1e-4 torr'), (0.7, 0.92, 'stage III\n~1e-6 torr\nN2 + CF4')]:
+        ax[0].axvspan(a_, b_, color=BLUE, alpha=0.06 + 0.1*(0.4 - a_ if a_ < 0.4 else 0))
+        ax[0].text((a_ + b_)/2, 27, txt, ha='center', fontsize=8)
+    E = [33, 33, 22.6, 22.6, 12.6, 12.6, 2.6, 2.6]
+    zz = [0.0, 0.22, 0.22, 0.55, 0.55, 0.81, 0.81, 0.9]
+    ax[0].plot(zz, E, ls='--', color=RED, label='positron total energy (drops ~9-10 eV per N2 excitation)')
+    ax[0].plot([0.22, 0.55, 0.81], [33, 22.6, 12.6], 'v', color=RED, ms=6)
+    ax[0].legend(fontsize=7, loc='lower left'); ax[0].set_title('Three-stage buffer-gas trap (schematic)')
+    # annihilation lifetime vs pressure
+    P = np.logspace(-8, -2, 200)
+    n = P*133.322/(1.380649e-23*300); G = 7.4788e-21*n*30
+    ax[1].loglog(P, 1/G, color=BLUE, label='tau = 1 / (pi r0^2 c n Z_eff), Z_eff = 30 (N2)')
+    for p_, lab in [(1e-3, 'I'), (1e-4, 'II'), (1e-6, 'III')]:
+        t_ = 1/(7.4788e-21*p_*133.322/(1.380649e-23*300)*30)
+        ax[1].plot([p_], [t_], 'o', color=RED); ax[1].annotate('stage %s: %.2g s' % (lab, t_), (p_, t_), textcoords='offset points', xytext=(6, 6), fontsize=8)
+    ax[1].set_xlabel('N2 pressure (torr), 300 K'); ax[1].set_ylabel('annihilation lifetime (s)')
+    ax[1].set_title('Why the last stage has the lowest pressure'); ax[1].legend(fontsize=8, loc='lower left')
+    # accumulation
+    t = np.linspace(0, 600, 600); Rr = 1.7e6
+    for tau, col, lab in [(138, BLUE, 'stage III alone, tau = 138 s'), (1e5, GREEN, 'UHV accumulator, tau ~ 1 day')]:
+        ax[2].plot(t, Rr*tau*(1 - np.exp(-t/tau))/1e8, color=col, label=lab)
+    ax[2].axhline(Rr*138/1e8, color=BLUE, ls=':', lw=1, label='saturation R tau = 2.3e8')
+    ax[2].set_xlabel('filling time (s)'); ax[2].set_ylabel('stored positrons (1e8)')
+    ax[2].set_title('Accumulation at R = 1.7e6 positrons / s'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XC07-1-buffer-gas-trap')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

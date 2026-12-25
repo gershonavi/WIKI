@@ -2627,3 +2627,8 @@
 - The article says bottomness is not conserved in weak interactions but does not say why B hadrons are long-lived (the small |V_cb| ≈ 0.041; lifetime about 1.5 ps, cτ ≈ 0.46 mm), which is what makes b-tagging possible.
 - B⁰–B̄⁰ mixing (ΔB′ = 2, ARGUS 1987) is not mentioned.
 - Status: proposed, not yet edited.
+
+## 706. Buffer-gas trap
+- The article explains that N₂ is chosen because its electronic excitation lies below the positronium-formation threshold, but gives neither number; for N₂ the threshold is E_ion − 6.8 eV ≈ 8.78 eV and the a¹Π_g excitation is ≈ 8.6 eV.
+- It mentions that the final-stage lifetime is "typically 100 seconds or less" without saying that this follows from Γ = π r₀² c n Z_eff at ~10⁻⁶ torr; a sentence with the formula would make the claim checkable.
+- Status: proposed, not yet edited.
