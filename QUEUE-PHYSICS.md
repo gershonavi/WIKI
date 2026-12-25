@@ -816,7 +816,7 @@
 - [ ] Burgers' equation
 - [x] Bypass transition
 - [x] C parity
-- [ ] Cabibbo–Kobayashi–Maskawa matrix
+- [x] Cabibbo–Kobayashi–Maskawa matrix
 - [ ] Callan–Symanzik equation
 - [ ] Calorimeter constant
 - [ ] Calorimetry

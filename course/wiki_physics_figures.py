@@ -37891,6 +37891,45 @@ def _xb97():
     plt.tight_layout()
     save('XB97-1-bosonic-string')
 
+@fig('XC12-1-ckm-matrix')
+def _xc12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    V = np.array([[0.97367, 0.22431, 3.89e-3], [0.2247, 0.969, 40.7e-3], [8.6e-3, 41.5e-3, 1.002]])
+    im = ax[0].imshow(np.log10(V), cmap='Blues', vmin=-3, vmax=0.3)
+    for i in range(3):
+        for j in range(3):
+            ax[0].text(j, i, ('%.4f' % V[i, j]) if V[i, j] > 0.1 else ('%.4f' % V[i, j]), ha='center', va='center',
+                       fontsize=10, color='white' if V[i, j] > 0.5 else INK)
+    ax[0].set_xticks(range(3)); ax[0].set_xticklabels(['d', 's', 'b'])
+    ax[0].set_yticks(range(3)); ax[0].set_yticklabels(['u', 'c', 't'])
+    ax[0].set_title('|V_ij| (PDG 2026, direct); color = log10')
+    fig_.colorbar(im, ax=ax[0], fraction=0.046, pad=0.04)
+    rb, eb = 0.1576, 0.3556
+    ax[1].plot([0, 1, rb, 0], [0, 0, eb, 0], color=BLUE, lw=2)
+    ax[1].errorbar([rb], [eb], xerr=[0.0092], yerr=[0.0070], fmt='o', color=RED, capsize=3, label='global fit apex (rho-bar, eta-bar)')
+    g = np.radians(66.4)
+    for gg, ls in [(66.4, '-'), (63.6, ':'), (69.1, ':')]:
+        r = np.linspace(0, 0.45, 2)
+        ax[1].plot(r*np.cos(np.radians(gg)), r*np.sin(np.radians(gg)), color=GREEN, ls=ls, lw=1)
+    ax[1].plot([], [], color=GREEN, label='direct gamma = 66.4 (+2.7 -2.8) deg')
+    b = np.arcsin(0.710)/2
+    rr = np.linspace(0, 1, 2)
+    ax[1].plot(1 - rr*np.cos(b), rr*np.sin(b)*1.0, color=ORANGE, ls='--', lw=1, label='sin 2beta = 0.710: beta = 22.6 deg')
+    ax[1].text(0.05, 0.03, 'gamma', fontsize=9); ax[1].text(0.83, 0.03, 'beta', fontsize=9); ax[1].text(rb - 0.02, eb + 0.03, 'alpha', fontsize=9)
+    ax[1].set_xlim(-0.05, 1.05); ax[1].set_ylim(-0.05, 0.6); ax[1].set_aspect('equal')
+    ax[1].set_xlabel('rho-bar'); ax[1].set_ylabel('eta-bar')
+    ax[1].set_title('Unitarity triangle (area 1/2 eta-bar)'); ax[1].legend(fontsize=7, loc='upper right')
+    vud = np.linspace(0.9725, 0.9750, 200)
+    ax[2].plot(vud, np.sqrt(1 - vud**2 - 3.89e-3**2), color=INK, label='unitarity: Vud^2 + Vus^2 + Vub^2 = 1')
+    ax[2].axvspan(0.97367 - 0.00032, 0.97367 + 0.00032, color=BLUE, alpha=0.25, label='|Vud| (superallowed beta decays)')
+    ax[2].axhspan(0.22431 - 0.00085, 0.22431 + 0.00085, color=RED, alpha=0.2, label='|Vus| (kaon decays)')
+    ax[2].plot([0.97367], [0.22431], 'o', color=INK)
+    ax[2].set_xlabel('|Vud|'); ax[2].set_ylabel('|Vus|')
+    ax[2].set_xlim(0.9725, 0.9750); ax[2].set_ylim(0.219, 0.232)
+    ax[2].set_title('First-row test: sum = 0.9984 +- 0.0007'); ax[2].legend(fontsize=7, loc='lower left')
+    plt.tight_layout()
+    save('XC12-1-ckm-matrix')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2581,3 +2581,10 @@
 - A consistency check worth adding: the 324 states at open-string level 2 (24 + 300) form exactly one symmetric traceless tensor of SO(25) (25·26/2 − 1 = 324).
 - The closed-string massless decomposition 24² = 576 = 299 + 276 + 1 (graviton, Kalb–Ramond field, dilaton) is not given in numbers.
 - Status: proposed, not yet edited.
+
+## 698. Cabibbo–Kobayashi–Maskawa matrix
+- The Wolfenstein value is printed as "λ = 0.22500 ± 0.0067"; the PDG uncertainty is ± 0.00067 (ten times smaller).
+- The numerical values of the Wolfenstein and Chau–Keung parameters are labelled "as of 2008" but are cited to the PDG 2023 review; the date label is inconsistent with the source.
+- The text says that the first-row unitarity check agrees with 1; the PDG review gives |Vud|² + |Vus|² + |Vub|² = 0.9984 ± 0.0007, a 2.2–2.3σ deficit (the "Cabibbo angle anomaly"), which should be stated.
+- The bottom quark (Upsilon) discovery by Lederman's group at Fermilab is dated 1976; it was announced in 1977 (Herb et al., Phys. Rev. Lett. 39, 252 (1977)).
+- Status: proposed, not yet edited.
