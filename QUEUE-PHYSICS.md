@@ -790,7 +790,7 @@
 - [x] Bosonic field
 - [x] Bosonic string theory
 - [x] Bottom eta meson
-- [ ] Bottomness
+- [x] Bottomness
 - [ ] Bouncing ball
 - [ ] Bound state in the continuum
 - [ ] Boundary element method

@@ -2621,3 +2621,9 @@
 - The article has a citation marker [1] but no reference list; the original paper (S. E. Buckley, M. C. Leverett, "Mechanism of fluid displacement in sands", Trans. AIME 146 (1942) 107–116) should be cited.
 - The "General solution" section mentions the shock + rarefaction profile without the Welge tangent condition f(S_f)/S_f = f'(S_f) that determines the shock saturation.
 - Status: proposed, not yet edited.
+
+## 705. Bottomness
+- The sign convention B′ = −(n_b − n_b̄) should be explained (flavour has the same sign as the quark's charge, as for strangeness), with worked charges from the generalized Gell-Mann–Nishijima formula Q = I₃ + (B + S + C + B′ + T)/2 for B⁺, B⁰, Λ_b⁰, Ξ_b⁻.
+- The article says bottomness is not conserved in weak interactions but does not say why B hadrons are long-lived (the small |V_cb| ≈ 0.041; lifetime about 1.5 ps, cτ ≈ 0.46 mm), which is what makes b-tagging possible.
+- B⁰–B̄⁰ mixing (ΔB′ = 2, ARGUS 1987) is not mentioned.
+- Status: proposed, not yet edited.

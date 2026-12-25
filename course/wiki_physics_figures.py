@@ -38136,6 +38136,40 @@ def _xc06():
     plt.tight_layout()
     save('XC06-1-buckley-leverett')
 
+@fig('XB99-1-bottomness')
+def _xb99():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    pts = [('B+ (u b-bar)', 0.5, 1, BLUE), ('B0 (d b-bar)', -0.5, 0, BLUE), ('Bs0 (s b-bar)', 0, 0, BLUE),
+           ('Bc+ (c b-bar)', 0, 1, BLUE), ('Lambda_b0 (udb)', 0, 0, RED), ('Xi_b- (dsb)', -0.5, -1, RED),
+           ('Sigma_b+ (uub)', 1, 1, RED), ('Omega_b- (ssb)', 0, -1, RED)]
+    offs = {'Bs0 (s b-bar)': (0.05, 0.12), 'Lambda_b0 (udb)': (0.05, -0.15), 'Bc+ (c b-bar)': (0.05, 0.12),
+            'Omega_b- (ssb)': (0.05, 0.12)}
+    for name, i3, q, col in pts:
+        ax[0].plot(i3, q, 'o', color=col, ms=8)
+        dx, dy = offs.get(name, (0.05, 0.05))
+        ax[0].text(i3 + dx, q + dy, name, fontsize=8)
+    ax[0].plot([], [], 'o', color=BLUE, label="mesons, B' = +1"); ax[0].plot([], [], 'o', color=RED, label="baryons, B' = -1")
+    ax[0].set_xlabel('I3'); ax[0].set_ylabel('electric charge Q'); ax[0].set_xlim(-1, 1.6); ax[0].set_ylim(-1.5, 1.5)
+    ax[0].set_title('Hadrons with bottomness'); ax[0].legend(fontsize=8, loc='lower right')
+    names = ['K+ (s)', 'K0_S (s)', 'D+ (c)', 'D0 (c)', 'B+ (b)', 'B0 (b)', 'Bs (b)', 'Lambda_b (b)']
+    tau = [1.238e-8, 8.954e-11, 1.033e-12, 4.10e-13, 1.638e-12, 1.517e-12, 1.520e-12, 1.468e-12]
+    cols = [GREEN, GREEN, ORANGE, ORANGE, BLUE, BLUE, BLUE, BLUE]
+    ax[1].barh(range(len(names)), np.log10(tau) + 14, color=cols)
+    ax[1].set_yticks(range(len(names))); ax[1].set_yticklabels(names)
+    ax[1].set_xticks(range(0, 8)); ax[1].set_xticklabels([f'1e{k - 14}' for k in range(0, 8)], fontsize=8)
+    ax[1].set_xlabel('lifetime (s)'); ax[1].set_title('Weak-decay lifetimes')
+    v = np.linspace(0.035, 0.047, 200)
+    G0 = 1.1663788e-5**2*4.8**5/(192*np.pi**3)
+    t = 6.582119569e-25/(G0*v**2*0.5383*9)*1e12
+    ax[2].plot(v, t, color=ORANGE, label='spectator estimate (m_b = 4.8 GeV)')
+    ax[2].fill_between(v, 0.8*t, 1.2*t, color=ORANGE, alpha=0.2, label='our +-20% model bar')
+    ax[2].axhline(1.517, color=BLUE, label='measured B0: 1.517 ps')
+    ax[2].axvline(0.0411, color='gray', ls=':', label='|V_cb| = 0.0411')
+    ax[2].set_xlabel('|V_cb|'); ax[2].set_ylabel('lifetime (ps)'); ax[2].set_title('Why B mesons live long')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB99-1-bottomness')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
