@@ -838,3 +838,4 @@ import WikiPhysics.PhotoplasticEffect
 import WikiPhysics.SupersaturatedVapor
 import WikiPhysics.CyclotronMass
 import WikiPhysics.ChemicalThermodynamics
+import WikiPhysics.IndexCycle
