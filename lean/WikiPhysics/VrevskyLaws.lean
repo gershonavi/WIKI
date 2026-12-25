@@ -23,8 +23,9 @@ Further checks:
 
 namespace WikiPhysics.VrevskyLaws
 
+/-- Measured central value; the error bar `0.02` is ours. -/
 axiom alphaMeas : ℝ
-axiom alphaMeas_bounds : 2.328 ≤ alphaMeas ∧ alphaMeas ≤ 2.368
+axiom alphaMeas_val : alphaMeas = 2.348
 
 def R : ℝ := 8.314
 def dL : ℝ := -3772
@@ -39,9 +40,9 @@ theorem expo_bounds : -0.1022 < expo ∧ expo < -0.1020 := by
 
 noncomputable def alphaPred : ℝ := 2.601 * Real.exp expo
 
-theorem vrevsky_first_within_error_bar : |alphaPred - alphaMeas| ≤ 0.03 := by
+theorem vrevsky_first_within_error_bar : |alphaPred - alphaMeas| ≤ 0.02 := by
   obtain ⟨e1, e2⟩ := expo_bounds
-  obtain ⟨m1, m2⟩ := alphaMeas_bounds
+  rw [alphaMeas_val]
   -- lower bound: e^x ≥ 1 + x
   have lo : 1 + expo ≤ Real.exp expo := by
     have := Real.add_one_le_exp expo; linarith
