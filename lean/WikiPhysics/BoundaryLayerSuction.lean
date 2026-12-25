@@ -48,7 +48,7 @@ theorem friction (ρ ν U v : ℝ) (hν : ν ≠ 0) (hU : U ≠ 0) (hρ : ρ ≠
     (ρ * ν) * U * (v / ν) = ρ * U * v ∧ (ρ * U * v) / (1 / 2 * ρ * U ^ 2) = 2 * v / U := by
   constructor
   · field_simp
-  · field_simp; ring
+  · field_simp
 
 theorem cruise : (3.5e-5:ℝ) / 0.2 = 1.75e-4 ∧ (200:ℝ) / 0.2 = 1000 := by norm_num
 
