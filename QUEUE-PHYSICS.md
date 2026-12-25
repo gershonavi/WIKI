@@ -815,7 +815,7 @@
 - [ ] Building engineering physics
 - [ ] Burgers' equation
 - [x] Bypass transition
-- [ ] C parity
+- [x] C parity
 - [ ] Cabibbo–Kobayashi–Maskawa matrix
 - [ ] Callan–Symanzik equation
 - [ ] Calorimeter constant

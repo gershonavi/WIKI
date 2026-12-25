@@ -37634,6 +37634,49 @@ def _xb95():
     plt.tight_layout()
     save('XB95-1-boson-sampling')
 
+@fig('XC11-1-c-parity')
+def _xc11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # level scheme of positronium (schematic), J^PC and allowed photon numbers
+    levels = [(0, 0.0, '1 1S0  (para)', '0-+', 'C = +1 -> 2 gamma', BLUE),
+              (1, 0.35, '1 3S1  (ortho)', '1--', 'C = -1 -> 3 gamma', RED),
+              (0, 2.0, '2 1P1', '1+-', 'C = -1', RED),
+              (1, 2.1, '2 3PJ (J = 0,1,2)', '0++ 1++ 2++', 'C = +1', BLUE)]
+    for col_i, y, lab, jpc, cc, col in levels:
+        x0 = col_i*1.2
+        ax[0].plot([x0, x0 + 0.9], [y, y], color=col, lw=3)
+        ax[0].text(x0 + 0.45, y + 0.08, lab, ha='center', fontsize=9)
+        ax[0].text(x0 + 0.45, y - 0.22, 'J^PC = ' + jpc + ';  ' + cc, ha='center', fontsize=7.5, color=col)
+    ax[0].annotate('', xy=(0.45, 0.03), xytext=(0.45, 1.75), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[0].annotate('', xy=(1.65, 0.38), xytext=(1.65, 1.85), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[0].text(1.05, 1.1, 'E1 photon (C = -1):\nC of the atom\nchanges sign', fontsize=7.5, color=GREY, ha='center')
+    ax[0].set_xlim(-0.2, 2.3); ax[0].set_ylim(-0.5, 2.6)
+    ax[0].set_xticks([]); ax[0].set_ylabel('energy (schematic)')
+    ax[0].set_title('Positronium: C = (-1)^(L+S)')
+    # para-positronium decay rate
+    names = ['lowest order', 'O(alpha)', 'full QED']
+    vals = [8032.50, 7985.25, 7989.62]
+    ax[1].plot(range(3), vals, 's', color=BLUE, ms=8, label='theory (this article)')
+    ax[1].errorbar([3], [7990.9], yerr=[1.7], fmt='o', color=RED, capsize=4, label='Al-Ramadhan & Gidley 1994')
+    ax[1].set_xticks(range(4)); ax[1].set_xticklabels(names + ['measured'], fontsize=8)
+    ax[1].set_ylabel('para-Ps 2-gamma rate (1/us)')
+    ax[1].set_title('Para-positronium (C = +1)'); ax[1].legend(fontsize=8, loc='upper right')
+    # ortho-positronium
+    vals_o = [7.2112, 7.0389, 7.03998]
+    ax[2].plot(range(3), vals_o, 's', color=BLUE, ms=8, label='theory')
+    ex = [(3, 7.0482, 0.0016, 'Westbrook 1989 (gas)'), (4, 7.0404, 0.0013, 'Vallery 2003'),
+          (5, 7.0401, 0.0007, 'Kataoka 2009')]
+    for i, (xx, v, er, lab) in enumerate(ex):
+        ax[2].errorbar([xx], [v], yerr=[er], fmt='o', color=[ORANGE, RED, GREEN][i], capsize=4, label=lab)
+    ax[2].set_xticks(range(6)); ax[2].set_xticklabels(names + ['1989', '2003', '2009'], fontsize=8)
+    ax[2].set_ylim(7.02, 7.06)
+    ax[2].annotate('lowest order 7.211 (off scale)', xy=(0, 7.059), xytext=(0.3, 7.055), fontsize=7.5,
+                   arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[2].set_ylabel('ortho-Ps 3-gamma rate (1/us)')
+    ax[2].set_title('Ortho-positronium (C = -1)'); ax[2].legend(fontsize=7, loc='lower right')
+    plt.tight_layout()
+    save('XC11-1-c-parity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

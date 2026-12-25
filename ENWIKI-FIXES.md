@@ -2543,3 +2543,9 @@
 - The hardness section should state the condition m ≳ n² (needed for the collision-free regime and for submatrices to look Gaussian), which the argument relies on.
 - Ryser's formula and its O(n·2ⁿ) cost, the reason the permanent is the bottleneck, are not given.
 - Status: proposed, not yet edited.
+
+## 691. C parity
+- The third reference, cited for C-invariance tests in annihilation (C. Baltay et al., Phys. Rev. Lett. 14 (1965) 591), carries the title "Mössbauer effect in K40 using an accelerator", which belongs to a different paper; the bibliographic data should be checked and the title corrected.
+- The article states that the C operator is Hermitian because it is unitary and squares to one, but presents unitarity without justification; it holds because C is a symmetry of the strong and electromagnetic interactions (it is not a symmetry of the weak interaction, which the article does not mention at all).
+- The two-fermion section lists "a factor from the intrinsic parities" separately from the exchange (Fermi statistics) factor; these are the same minus sign, and counting both would give the wrong result (-1)^(L+S+1).
+- Status: proposed, not yet edited.
