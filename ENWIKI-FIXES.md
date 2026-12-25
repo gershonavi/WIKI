@@ -3242,3 +3242,8 @@ Status: proposed, not yet edited.
 ## 824. Керма воздуха
 (ru.wikipedia) The ru.wikipedia article "Керма воздуха" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from ICRU 85, Attix (1986), IAEA TRS-398, ICRP 74 and the NIST attenuation tables. (Related en.wikipedia "Kerma (physics)", seen via a mirror: the ICRP 74 factor 1.21 for Cs-137 is described loosely as converting "air kerma rate" to "tissue equivalent dose rate"; it is a conversion coefficient from air kerma (Gy) to ambient dose equivalent H*(10) (Sv).)
 Status: proposed, not yet edited.
+
+## 825. Число Кирпичёва
+- (ru.wikipedia) The definition would be much clearer with the standard problem where Ki is the only parameter: a slab under constant surface flux, whose quasi-steady solution θ = Ki(Fo + X²/2 − 1/6) (with surface–centre difference Ki/2) and full cosine series can be derived in a few steps.
+- (ru.wikipedia) The relation Ki = Bi when q = hΔT, and a numerical example (20 mm steel plate, 50 kW/m²: qL/λ = 11.1 K, regular regime after ~4 s), are missing.
+- Status: proposed, not yet edited.

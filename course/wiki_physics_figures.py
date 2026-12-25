@@ -42075,6 +42075,33 @@ def _xg19():
     plt.tight_layout()
     save('XG19-1-air-kerma')
 
+@fig('XJ32-1-kirpichev-number')
+def _xj32():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    X = np.linspace(0, 1, 200)
+    def theta(Fo, X, N=200):
+        s = Fo + X**2/2 - 1/6
+        for n in range(1, N):
+            s = s - 2/np.pi**2*(-1)**n/n**2*np.exp(-n**2*np.pi**2*Fo)*np.cos(n*np.pi*X)
+        return s
+    for Fo, c in [(0.02, 'purple'), (0.1, BLUE), (0.3, GREEN), (0.6, RED)]:
+        ax[0].plot(X, theta(Fo, X), color=c, label=f'Fo = {Fo}')
+        ax[0].plot(X, Fo + X**2/2 - 1/6, color=c, ls=':', lw=0.8)
+    ax[0].set_xlabel('X = x / L'); ax[0].set_ylabel('theta / Ki'); ax[0].set_title('Slab under constant flux (dotted: quasi-steady)'); ax[0].legend(fontsize=8)
+    Fo = np.linspace(0.001, 1.2, 400)
+    ax[1].plot(Fo, theta(Fo, 1.0), color=RED, label='surface')
+    ax[1].plot(Fo, theta(Fo, 0.0), color=BLUE, label='centre')
+    ax[1].plot(Fo, 2*np.sqrt(Fo/np.pi), color=RED, ls='--', lw=0.8, label='2 sqrt(Fo/pi) (semi-infinite)')
+    ax[1].plot(Fo, Fo, color='gray', ls=':', label='mean = Fo')
+    ax[1].set_xlabel('Fourier number Fo'); ax[1].set_ylabel('theta / Ki'); ax[1].set_title('Surface vs centre'); ax[1].legend(fontsize=8)
+    L, q, lam, a = 0.01, 5e4, 45.0, 1.2e-5
+    t = np.linspace(0.05, 60, 400); F = a*t/L**2
+    ax[2].plot(t, q*L/lam*theta(F, 1.0), color=RED, label='surface')
+    ax[2].plot(t, q*L/lam*theta(F, 0.0), color=BLUE, label='centre')
+    ax[2].set_xlabel('t (s)'); ax[2].set_ylabel('T - T0 (K)'); ax[2].set_title('Steel plate 20 mm, q = 50 kW/m^2'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ32-1-kirpichev-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
