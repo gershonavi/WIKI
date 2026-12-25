@@ -39330,6 +39330,38 @@ def _xg03():
     plt.tight_layout()
     save('XG03-1-chirality-physics')
 
+@fig('XF06-1-cavity-optomechanics')
+def _xf06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    D = np.linspace(-3, 3, 800)  # detuning in units of Omega_m
+    for k, col, lab in [(0.2, BLUE, 'resolved sideband, kappa = 0.2 Omega_m'), (3.0, RED, 'unresolved, kappa = 3 Omega_m')]:
+        A = lambda w: k/((D + w)**2 + (k/2)**2)
+        G = A(1.0) - A(-1.0)
+        ax[0].plot(D, G/np.max(np.abs(G)), color=col, label=lab)
+    ax[0].axhline(0, color='gray', lw=0.6); ax[0].axvline(-1, color=GREY, ls=':', lw=1)
+    ax[0].text(-2.9, 0.75, 'red detuned:\ncooling', fontsize=8); ax[0].text(1.5, -0.8, 'blue detuned:\nheating', fontsize=8)
+    ax[0].set_xlabel('laser detuning Delta / Omega_m'); ax[0].set_ylabel('optical damping Gamma_opt (normalized)')
+    ax[0].set_title('Dynamical back-action'); ax[0].legend(fontsize=7, loc='lower left')
+    nth = 39.5; nmin = 2.24e-5
+    r = np.logspace(-1, 4, 300)
+    nf = (nth + r*nmin)/(1 + r)
+    ax[1].loglog(r, nf, color=BLUE, label='n_f = (Gamma_m n_th + Gamma_opt n_min)/(Gamma_m + Gamma_opt)')
+    ax[1].axhline(1, color=GREY, ls=':', label='n = 1')
+    ax[1].errorbar([nth/0.34 - 1], [0.34], yerr=[0.05], fmt='D', color=RED, capsize=3, label='Teufel et al. 2011: 0.34 +- 0.05 (x from the model)')
+    ax[1].set_xlabel('Gamma_opt / Gamma_m'); ax[1].set_ylabel('final phonon occupancy n_f')
+    ax[1].set_title('Sideband cooling from n_th = 39.5 (20 mK)'); ax[1].legend(fontsize=7, loc='lower left')
+    g = 0.15; Dl = np.linspace(-2, 0, 400)
+    w1 = 0.5*((-Dl) + 1) + np.sqrt(0.25*((-Dl) - 1)**2 + g**2)
+    w2 = 0.5*((-Dl) + 1) - np.sqrt(0.25*((-Dl) - 1)**2 + g**2)
+    ax[2].plot(-Dl, w1, color=BLUE, label='normal modes, g = 0.15 Omega_m')
+    ax[2].plot(-Dl, w2, color=BLUE)
+    ax[2].plot(-Dl, -Dl, color=GREY, ls='--', label='bare cavity (-Delta)'); ax[2].axhline(1, color=GREY, ls=':', label='bare mechanics')
+    ax[2].annotate('splitting 2g', (1, 1.15), textcoords='offset points', xytext=(15, 10), fontsize=8)
+    ax[2].set_xlabel('-Delta / Omega_m'); ax[2].set_ylabel('frequency / Omega_m')
+    ax[2].set_title('Strong coupling: avoided crossing'); ax[2].legend(fontsize=7, loc='upper left')
+    plt.tight_layout()
+    save('XF06-1-cavity-optomechanics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -850,7 +850,7 @@
 - [x] Causal sets
 - [x] Causal structure
 - [x] Cavitation modelling
-- [ ] Cavity optomechanics
+- [x] Cavity optomechanics
 - [ ] Cavity quantum electrodynamics
 - [ ] Center of pressure (fluid mechanics)
 - [ ] Center-of-momentum frame

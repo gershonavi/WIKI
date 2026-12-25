@@ -2805,3 +2805,7 @@
 - The statement that photons are "the only confirmed massless particles" omits gluons, which are massless in the Standard Model (though confined).
 - The article gives no quantitative example of chirality ≠ helicity for massive particles; the helicity suppression of π→eν relative to π→μν (tree value 1.283·10⁻⁴, measured 1.2344(30)·10⁻⁴ by PIENU 2015) is the textbook demonstration and would illustrate the V−A projector discussed.
 - Status: proposed, not yet edited.
+
+## 738. Cavity optomechanics
+- The article gives no worked numbers for the single-photon coupling g₀, the sideband-cooling limit n_min = (κ/4Ω_m)² or the cooling balance n_f = (Γ_m n_th + Γ_opt n_min)/(Γ_m + Γ_opt); with the Teufel et al. (2011) parameters these show why n_f = 0.34 was bath-limited.
+- Status: proposed, not yet edited.
