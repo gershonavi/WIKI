@@ -37272,6 +37272,50 @@ def _xe04():
     plt.tight_layout()
     save('XE04-1-capillary-pressure')
 
+@fig('XE05-1-capillary-surface')
+def _xe05():
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = 1.0
+    ax[0].plot([-r, -r], [-1.2, 1.4], color='k', lw=3); ax[0].plot([r, r], [-1.2, 1.4], color='k', lw=3)
+    for th, c in [(0, BLUE), (45, GREEN), (90, GREY), (135, RED)]:
+        t = np.deg2rad(th)
+        x = np.linspace(-r, r, 300)
+        if abs(np.cos(t)) < 1e-9:
+            z = 0 * x
+        else:
+            R = r / np.cos(t)
+            z = np.sign(R) * (abs(R) - np.sqrt(R**2 - x**2)) - (abs(R) - np.sqrt(R**2 - r**2)) * np.sign(R)
+        ax[0].plot(x, z, color=c, lw=2, label='theta = %d deg: 2H r = 2 cos(theta) = %.2f' % (th, 2 * np.cos(t)))
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-1.5, 1.5); ax[0].set_ylim(-1.3, 1.5)
+    ax[0].set_xlabel('x / r'); ax[0].set_ylabel('z / r'); ax[0].set_title('Zero gravity: spherical menisci in a tube'); ax[0].legend(fontsize=7, loc='upper center')
+    a = np.linspace(0, 90, 200)
+    ax[1].fill_between(a, 0, 90 - a, color=RED, alpha=0.25, label='alpha + theta < 90 deg: no bounded surface,\nliquid climbs the corner (Concus-Finn)')
+    ax[1].fill_between(a, 90 - a, 180, color=BLUE, alpha=0.15, label='bounded capillary surface exists')
+    ax[1].plot([45], [30], 'k*', ms=12); ax[1].annotate('square box, water on glass (30 deg)', (45, 30), textcoords='offset points', xytext=(5, -18), fontsize=8)
+    ax[1].plot([45], [60], 'ko'); ax[1].annotate('square box, theta = 60 deg', (45, 60), textcoords='offset points', xytext=(5, 6), fontsize=8)
+    ax[1].plot([30], [70], 'ks'); ax[1].annotate('triangular box, theta = 70 deg', (30, 70), textcoords='offset points', xytext=(5, 6), fontsize=8)
+    ax[1].set_xlim(0, 90); ax[1].set_ylim(0, 180)
+    ax[1].set_xlabel('corner half-angle alpha (deg)'); ax[1].set_ylabel('contact angle theta (deg)')
+    ax[1].set_title('Existence in a wedge, zero gravity'); ax[1].legend(fontsize=8, loc='upper right')
+    th = np.deg2rad(120)
+    for b, c in [(0.2, BLUE), (0.6, GREEN), (1.5, ORANGE), (5.0, RED)]:
+        def rhs(s, y):
+            x, z, ph = y
+            k = 2 / b + z - (np.sin(ph) / x if x > 1e-9 else 1 / b)
+            return [np.cos(ph), np.sin(ph), k]
+        def stop(s, y):
+            return y[2] - th
+        stop.terminal = True
+        sol = solve_ivp(rhs, [0, 50], [1e-9, 0, 0], max_step=0.01, events=stop)
+        x, z = sol.y[0], sol.y[1]; H = z[-1]
+        ax[2].plot(np.concatenate([-x[::-1], x]), np.concatenate([H - z[::-1], H - z]), color=c, lw=2, label='apex radius b = %.1f l_c: height %.2f l_c' % (b, H))
+    ax[2].axhline(2 * np.sin(th / 2), color='gray', ls=':', label='puddle limit 2 sin(theta/2) = %.2f' % (2 * np.sin(th / 2)))
+    ax[2].set_aspect('equal'); ax[2].set_xlabel('x / l_c'); ax[2].set_ylabel('z / l_c')
+    ax[2].set_title('Sessile drops, theta = 120 deg, with gravity'); ax[2].legend(fontsize=7, loc='upper right'); ax[2].set_ylim(0, 3.2)
+    plt.tight_layout()
+    save('XE05-1-capillary-surface')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

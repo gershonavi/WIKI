@@ -2486,3 +2486,8 @@
 - The section "Human circulation" (capillary pressure of 10.5–22.5 mmHg measured by capillaroscopy) describes the hydrostatic blood pressure inside blood capillaries, a different physical quantity from the interfacial capillary pressure p_nw − p_w that the rest of the article defines; it should be marked as a different meaning (or moved to a hatnote/disambiguation) rather than presented as an instance of the same phenomenon.
 - The frost-heave history gives Taber's work as 1929 in the text but 1930 in the reference list; the cited paper (J. Geol. 38, 303–317) is 1930.
 - Status: proposed, not yet edited.
+
+## 681. Capillary surface
+- The statement that the moving contact line is an active research area is dated "as of 2007"; it remains so, but the date tag and the single 1991 reference make the section look stale (suggest citing e.g. Snoeijer & Andreotti, Annu. Rev. Fluid Mech. 45, 269 (2013)).
+- The article does not mention the Concus–Finn corner condition (α + θ < π/2 ⇒ no bounded solution), which is the standard example of the "no solution" property it describes; suggest adding it.
+- Status: proposed, not yet edited.
