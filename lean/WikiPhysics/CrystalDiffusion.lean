@@ -54,7 +54,7 @@ theorem nernst_einstein (n q μ kT : ℝ) (hkT : kT ≠ 0) :
     n * q * μ = n * q ^ 2 * (μ * kT / q) / kT ∨ q = 0 := by
   by_cases hq : q = 0
   · right; exact hq
-  · left; field_simp; ring
+  · left; field_simp <;> ring
 
 theorem carburizing_depth :
     0.264e-3 < Real.sqrt (1.95e-11 * 3600) ∧ Real.sqrt (1.95e-11 * 3600) < 0.265e-3 := by
