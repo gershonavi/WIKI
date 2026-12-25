@@ -38894,6 +38894,34 @@ def _xf01():
     plt.tight_layout()
     save('XF01-1-causal-fermion-systems')
 
+@fig('XD05-1-boussinesq-water-waves')
+def _xd05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    q = np.linspace(0.01, 4, 400)
+    full = np.sqrt(np.tanh(q)/q)
+    bq = 1/np.sqrt(1 + q**2/3)
+    pade = np.sqrt((1 + q**2/15)/(1 + 2*q**2/5))
+    ax[0].plot(q, full, color='black', lw=2, label='linear theory sqrt(tanh(kh)/kh)')
+    ax[0].plot(q, np.ones_like(q), ':', color='gray', label='shallow water (no dispersion)')
+    ax[0].plot(q, bq, color=BLUE, label='classical Boussinesq')
+    ax[0].plot(q, pade, '--', color=RED, label='improved (Pade [2,2])')
+    ax[0].plot([1], [np.sqrt(np.tanh(1))], 'o', color='black')
+    ax[0].set_xlabel('kh'); ax[0].set_ylabel('c / sqrt(gh)'); ax[0].set_title('Phase speed'); ax[0].legend(fontsize=8)
+    ax[1].plot(q, 100*(bq - full)/full, color=BLUE, label='classical Boussinesq')
+    ax[1].plot(q, 100*(pade - full)/full, '--', color=RED, label='improved (Pade)')
+    ax[1].plot(q, 100*(1 - full)/full, ':', color='gray', label='shallow water')
+    ax[1].axhline(0, color='black', lw=0.6)
+    ax[1].set_ylim(-20, 40); ax[1].set_xlabel('kh'); ax[1].set_ylabel('error in phase speed (%)')
+    ax[1].set_title('Relative error'); ax[1].legend(fontsize=8)
+    h = 10.0; x = np.linspace(-150, 150, 600)
+    for a, col in [(1, GREEN), (2, BLUE), (4, RED)]:
+        kap = np.sqrt(3*a/(4*h**3)); c = np.sqrt(9.81*h)*(1 + a/(2*h))
+        ax[2].plot(x, a/np.cosh(kap*x)**2, color=col, label=f'a = {a} m: c = {c:.2f} m/s, 1/kappa = {1/kap:.1f} m')
+    ax[2].set_xlabel('x - ct (m)'); ax[2].set_ylabel('surface elevation (m)'); ax[2].set_title('Solitary waves, h = 10 m')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD05-1-boussinesq-water-waves')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -796,7 +796,7 @@
 - [x] Boundary element method
 - [x] Boundary layer suction
 - [x] Boundary layer thickness
-- [ ] Boussinesq approximation (water waves)
+- [x] Boussinesq approximation (water waves)
 - [ ] Bow wave
 - [ ] Branched flow
 - [ ] Branching fraction

@@ -2740,3 +2740,9 @@
 - The article carries a maintenance banner for relying excessively on sources by the theory's originators; nearly all references are by F. Finster and coauthors, and the article does not say that the approach has no independent experimental test so far.
 - The definition of the causal structure is given without any worked example; the spin-dimension-one case (x = diag(1,−1), y = [[1+γ, β],[β, −1+γ]], where the spectrum of xy gives a "light cone" |γ| = |β| and L = 2(γ² − β²)) would make it concrete.
 - Status: proposed, not yet edited.
+
+## 726. Boussinesq approximation (water waves)
+- The linear dispersion relation of the classical Boussinesq equations, ω² = ghk²/(1 + k²h²/3), should be compared explicitly with gk tanh(kh), e.g. a 0.8% phase-speed error at kh = 1 and 13% at kh = 3, to make the validity range concrete.
+- The solitary-wave solution η = a sech²(√(3a/4h³)(x − ct)) with c = √(gh)(1 + a/2h) is stated without derivation; the coefficient-matching steps are short and could be added.
+- The improved (Madsen 1991, Nwogu 1993) Padé-type dispersion (1 + k²h²/15)/(1 + 2k²h²/5) deserves a formula, not only a mention.
+- Status: proposed, not yet edited.
