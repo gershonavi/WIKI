@@ -42430,6 +42430,39 @@ def _xj35():
     plt.tight_layout()
     save('XJ35-1-gray-body')
 
+@fig('XH10-1-fock-symmetry')
+def _xh10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    for n in range(1, 5):
+        E = -13.6057/n**2
+        for l in range(n):
+            ax[0].plot([l - 0.35, l + 0.35], [E, E], color=[BLUE, RED, GREEN, ORANGE][l], lw=2.5)
+            ax[0].text(l - 0.3, E + 0.25, '%d' % (2*l + 1), fontsize=7)
+        ax[0].text(3.6, E, 'n = %d: n^2 = %d' % (n, n*n), fontsize=8, va='center')
+    ax[0].set_xticks(range(4)); ax[0].set_xticklabels(['s (l=0)', 'p (l=1)', 'd (l=2)', 'f (l=3)'])
+    ax[0].set_xlim(-0.6, 4.8); ax[0].set_ylabel('energy (eV)')
+    ax[0].set_title('Accidental degeneracy: sum of (2l+1) = n^2')
+    t = np.linspace(0, 2*np.pi, 300)
+    ax[1].plot(np.cos(t), np.sin(t), color=GREY)
+    ax[1].plot([-3, 3], [0, 0], color=INK, lw=0.8)
+    for p, col in [(0.4, BLUE), (1.0, GREEN), (2.5, RED)]:
+        u0 = (1 - p**2)/(1 + p**2); u1 = 2*p/(1 + p**2)
+        ax[1].plot([0, p], [-1, 0], color=col, ls=':')
+        ax[1].plot([p], [0], 'o', color=col); ax[1].plot([u1], [u0], 's', color=col)
+        ax[1].plot([p, u1], [0, u0], color=col, lw=0.8)
+        ax[1].text(p, -0.15, 'p/p0 = %g' % p, fontsize=7, color=col)
+    ax[1].plot([0], [-1], 'o', color=INK); ax[1].text(0.05, -1.15, 'south pole', fontsize=7)
+    ax[1].set_aspect('equal'); ax[1].set_xlim(-1.5, 3.0); ax[1].set_ylim(-1.4, 1.4)
+    ax[1].set_title('Stereographic map: momentum space -> sphere (one dimension shown)', fontsize=10)
+    e = 0.6; th = np.linspace(0, 2*np.pi, 400); rr = 1/(1 + e*np.cos(th))
+    ax[2].plot(rr*np.cos(th), rr*np.sin(th), color=BLUE, label='Kepler ellipse, e = 0.6')
+    ax[2].plot([0], [0], 'o', color=ORANGE)
+    ax[2].annotate('', xy=(0.6, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    ax[2].text(0.15, 0.08, 'A (Runge-Lenz), |A| = m k e', fontsize=8, color=RED)
+    ax[2].set_aspect('equal'); ax[2].set_title('The conserved vector points to the perihelion'); ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XH10-1-fock-symmetry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

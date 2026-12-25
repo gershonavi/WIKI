@@ -1,0 +1,73 @@
+'''סימטריית פוק''' של [[אטום המימן]] היא הסימטריה הנסתרת של [[פוטנציאל קולון]], שבזכותה רמות האנרגיה של המימן תלויות רק ב[[מספר קוונטי ראשי|מספר הקוונטי הראשי]] <math>n</math> ולא במספר הקוונטי המסלולי <math>l</math>. ההמילטוניאן של המימן סימטרי כמובן תחת סיבובים במרחב התלת-ממדי (החבורה <math>SO(3)</math>), וסימטריה זו מסבירה את הניוון ב-<math>m</math> (<math>2l + 1</math> מצבים לכל <math>l</math>). אבל לכל <math>n</math> יש <math>n^2</math> מצבים (בלי ספין), ממספר ערכים של <math>l</math>: זהו "ניוון מקרי", שאינו מוסבר על ידי סיבובים. ב-1935 הראה [[ולדימיר פוק]] שבמרחב התנע ניתן למפות את [[משוואת שרדינגר]] של המימן, עבור מצבים קשורים, למשוואה על פני [[ספרה (מתמטיקה)|ספרה]] בארבעה ממדים, ולכן הסימטריה האמיתית היא <math>SO(4)</math> — סיבובים בארבעה ממדים. שנה לאחר מכן הראה ולנטין ברגמן שהסימטריה נוצרת על ידי [[וקטור לפלס–רונגה–לנץ]], שאת השימוש בו לפתרון המימן הציג [[וולפגנג פאולי]] כבר ב-1926.
+
+[[קובץ:XH10-1-fock-symmetry.svg|ממוזער|900px|משמאל: רמות האנרגיה של מימן עד <math>n = 4</math>, מחולקות לפי <math>l</math>; המספר מעל כל קו הוא <math>2l + 1</math>, וסכום המספרים בכל רמה הוא <math>n^2</math>. במרכז: ההטלה הסטריאוגרפית של פוק בממד אחד: נקודה במרחב התנע (על הישר) ממופה לנקודה על המעגל לאורך קו שיוצא מהקוטב הדרומי; בבעיה האמיתית מרחב התנע התלת-ממדי ממופה לספרה בארבעה ממדים. מימין: מסלול קפלר והווקטור הנשמר של לפלס–רונגה–לנץ, שמצביע מהמוקד אל נקודת הפריהליון וגודלו פרופורציוני לאקסצנטריות.]]
+
+== הבעיה: ניוון מקרי ==
+פתרון משוואת שרדינגר של המימן נותן את הרמות
+:<math>E_n = -\frac{mk^2}{2\hbar^2n^2},\qquad k = \frac{e^2}{4\pi\varepsilon_0},</math>
+כלומר <math>E_n = -13.606\ \text{eV}/n^2</math>. לכל <math>n</math>, <math>l</math> יכול לקבל את הערכים <math>0, 1, \ldots, n - 1</math>, ולכל <math>l</math> יש <math>2l + 1</math> ערכים של <math>m</math>. '''מספר המצבים:'''
+:<math>\sum_{l=0}^{n-1}(2l + 1) = 2\cdot\frac{(n - 1)n}{2} + n = n^2 - n + n = n^2.</math>
+'''דוגמה:''' ל-<math>n = 3</math>: <math>1 + 3 + 5 = 9</math> מצבים (3s, 3p, 3d), כולם באנרגיה <math>-13.606/9 = -1.512\ \text{eV}</math>. ב[[פוטנציאל מרכזי]] כללי (למשל באטום הנתרן, שבו האלקטרון החיצוני "רואה" גרעין ממוסך), 3s, 3p ו-3d נבדלים באנרגיה; רק בפוטנציאל <math>1/r</math> הטהור הם מתלכדים. ניוון שאינו נובע מסימטריה גלויה מרמז על סימטריה נסתרת.
+
+== הסימטריה הקלאסית: וקטור לפלס–רונגה–לנץ ==
+=== הווקטור הנשמר ===
+בבעיית קפלר הקלאסית (<math>V = -k/r</math>), בנוסף ל[[תנע זוויתי|תנע הזוויתי]] <math>\mathbf L = \mathbf r\times\mathbf p</math> נשמר הווקטור
+:<math>\mathbf A = \mathbf p\times\mathbf L - mk\,\hat{\mathbf r}.</math>
+'''הוכחת השימור.''' <math>\dot{\mathbf p} = -k\hat{\mathbf r}/r^2</math> ו-<math>\dot{\mathbf L} = 0</math>. לכן <math>\frac{d}{dt}(\mathbf p\times\mathbf L) = -\frac{k}{r^2}\hat{\mathbf r}\times(\mathbf r\times m\dot{\mathbf r}) = -\frac{mk}{r}\left[\hat{\mathbf r}(\hat{\mathbf r}\cdot\dot{\mathbf r}) - \dot{\mathbf r}\right]</math>, בעזרת הזהות <math>\mathbf a\times(\mathbf b\times\mathbf c) = \mathbf b(\mathbf a\cdot\mathbf c) - \mathbf c(\mathbf a\cdot\mathbf b)</math> ו-<math>\hat{\mathbf r}\cdot\mathbf r = r</math>. מצד שני, <math>\frac{d\hat{\mathbf r}}{dt} = \frac{\dot{\mathbf r}}{r} - \frac{\hat{\mathbf r}(\hat{\mathbf r}\cdot\dot{\mathbf r})}{r}</math>. השוואה נותנת <math>\frac{d}{dt}(\mathbf p\times\mathbf L) = mk\frac{d\hat{\mathbf r}}{dt}</math>, ולכן <math>\dot{\mathbf A} = 0</math>.
+
+=== המשמעות ===
+<math>\mathbf A</math> נמצא במישור המסלול, מצביע אל ה[[פריהליון]], וגודלו <math>|\mathbf A| = mke</math>, כאשר <math>e</math> היא ה[[אקסצנטריות]]. השימור שלו פירושו שהמסלול '''סגור''' — האליפסה אינה מסתובבת (אין [[נקיפת הפריהליון|נקיפה]]). כל הפרעה לפוטנציאל <math>1/r</math> (למשל תיקון יחסותי) גורמת לנקיפה, ובמקביל — ברמה הקוונטית — לפירוק הניוון ב-<math>l</math>. '''מבנה דק''' בספקטרום המימן ונקיפת הפריהליון של כוכב חמה הם שני ביטויים של שבירת אותה סימטריה.
+
+== הפתרון האלגברי של פאולי (1926) ==
+פאולי פתר את המימן בעזרת אלגברה בלבד, לפני משוואת שרדינגר.
+'''שלב 1 — הווקטור הקוונטי.''' כדי שיהיה [[אופרטור הרמיטי]], מסמטרים: <math>\mathbf A = \frac12(\mathbf p\times\mathbf L - \mathbf L\times\mathbf p) - mk\,\hat{\mathbf r}</math>. הוא מתחלף עם <math>H</math>.
+'''שלב 2 — נרמול.''' למצבים קשורים (<math>E < 0</math>) מגדירים <math>\mathbf M = \mathbf A/\sqrt{-2mE}</math>. אז מתקבלים יחסי החילוף
+:<math>[L_i, L_j] = i\hbar\varepsilon_{ijk}L_k,\quad [L_i, M_j] = i\hbar\varepsilon_{ijk}M_k,\quad [M_i, M_j] = i\hbar\varepsilon_{ijk}L_k</math>
+— זו האלגברה של <math>SO(4)</math>.
+'''שלב 3 — פירוק לשתי אלגברות של ספין.''' עם <math>\mathbf J_\pm = \tfrac12(\mathbf L \pm \mathbf M)</math>, כל אחד מקיים את יחסי החילוף של תנע זוויתי, והם מתחלפים זה עם זה: <math>SO(4) \cong SU(2)\times SU(2)/\mathbb Z_2</math>. לכן <math>\mathbf J_\pm^2 = \hbar^2j_\pm(j_\pm + 1)</math> עם <math>j_\pm = 0, \tfrac12, 1, \ldots</math>.
+'''שלב 4 — הקשר בין <math>\mathbf L</math> ל-<math>\mathbf A</math>.''' מההגדרה, <math>\mathbf L\cdot\mathbf A = 0</math> (הווקטור במישור המסלול), ולכן <math>\mathbf J_+^2 = \mathbf J_-^2</math>, כלומר <math>j_+ = j_- = j</math>.
+'''שלב 5 — זהות פאולי.''' חישוב ישיר (שימוש ביחסי החילוף הקנוניים) נותן
+:<math>\mathbf A^2 = 2mH(\mathbf L^2 + \hbar^2) + m^2k^2,</math>
+ולכן <math>\mathbf L^2 + \mathbf M^2 + \hbar^2 = -\frac{mk^2}{2E}</math>.
+'''שלב 6 — האנרגיה.''' <math>\mathbf L^2 + \mathbf M^2 = 2(\mathbf J_+^2 + \mathbf J_-^2) = 4\hbar^2j(j + 1)</math>, ולכן <math>\hbar^2[4j(j + 1) + 1] = \hbar^2(2j + 1)^2 = -mk^2/(2E)</math>. נסמן <math>n = 2j + 1 = 1, 2, 3, \ldots</math> ונקבל
+:<math>E_n = -\frac{mk^2}{2\hbar^2n^2}.</math>
+'''שלב 7 — הניוון.''' לכל <math>j</math> יש <math>(2j + 1)</math> מצבים של <math>\mathbf J_+</math> כפול <math>(2j + 1)</math> של <math>\mathbf J_-</math>, כלומר <math>(2j + 1)^2 = n^2</math> — בדיוק הניוון שנמצא קודם. ה-<math>l</math> האפשריים הם התוצאות של חיבור שני ספינים <math>j</math>: <math>l = 0, 1, \ldots, 2j = n - 1</math>.
+
+== גישת פוק: מרחב התנע וספרה בארבעה ממדים ==
+'''שלב 1 — משוואת שרדינגר במרחב התנע.''' בהתמרת פורייה, משוואת שרדינגר של המימן הופכת למשוואה אינטגרלית:
+:<math>\left(\frac{p^2}{2m} - E\right)\phi(\mathbf p) = \frac{k}{2\pi^2\hbar}\int\frac{\phi(\mathbf p')}{|\mathbf p - \mathbf p'|^2}d^3p',</math>
+כי התמרת פורייה של <math>1/r</math> היא פרופורציונית ל-<math>1/|\mathbf p - \mathbf p'|^2</math>.
+'''שלב 2 — ההטלה הסטריאוגרפית.''' מגדירים <math>p_0 = \sqrt{-2mE}</math> וממפים כל וקטור תנע <math>\mathbf p</math> לנקודה <math>u = (u_0, \mathbf u)</math> על ספרת היחידה בארבעה ממדים:
+:<math>u_0 = \frac{p_0^2 - p^2}{p_0^2 + p^2},\qquad \mathbf u = \frac{2p_0\mathbf p}{p_0^2 + p^2}.</math>
+'''בדיקה שהנקודה על הספרה:''' עם <math>q = p_0^2</math> ו-<math>s = p^2</math>, <math>u_0^2 + |\mathbf u|^2 = \frac{(q - s)^2 + 4qs}{(q + s)^2} = \frac{(q + s)^2}{(q + s)^2} = 1</math>. התנע <math>p = 0</math> ממופה לקוטב הצפוני, <math>p = p_0</math> לקו המשווה, ו-<math>p \to \infty</math> לקוטב הדרומי.
+'''שלב 3 — הקסם של ההטלה.''' שתי תכונות של ההטלה הסטריאוגרפית הופכות את המשוואה לפשוטה: (א) המרחק בין שתי נקודות מקיים <math>|\mathbf p - \mathbf p'|^2 = \frac{(p_0^2 + p^2)(p_0^2 + p'^2)}{4p_0^2}|u - u'|^2</math>; (ב) אלמנט הנפח הוא <math>d^3p = \left(\frac{p_0^2 + p^2}{2p_0}\right)^3d\Omega_3</math>. בהצבה, ועם <math>\Phi(u) = (p_0^2 + p^2)^2\phi(\mathbf p)</math>, המשוואה הופכת (עד גורמי נרמול) ל:
+:<math>\Phi(u) = \frac{mk}{2\pi^2\hbar p_0}\int_{S^3}\frac{\Phi(u')}{|u - u'|^2}d\Omega_3'.</math>
+'''שלב 4 — הסימטריה הגלויה.''' המשוואה הזו כתובה כולה במונחים של הספרה <math>S^3</math> ומרחקים עליה, ולכן היא אינווריאנטית תחת כל הסיבובים של הספרה — החבורה <math>SO(4)</math>. הפתרונות הם [[הרמוניות כדוריות]] בארבעה ממדים מדרגה <math>n - 1</math>, ולמרחב שלהן יש ממד <math>n^2</math>. התנאי שהם פתרונות קובע <math>mk/(\hbar p_0) = n</math>, כלומר <math>p_0 = mk/(n\hbar)</math> ו-<math>E = -p_0^2/2m = -mk^2/(2\hbar^2n^2)</math>.
+
+== הכללות ==
+* '''מצבי פיזור:''' עבור <math>E > 0</math>, <math>\mathbf M = \mathbf A/\sqrt{2mE}</math> נותן את החבורה <math>SO(3, 1)</math> ([[חבורת לורנץ]]), וההטלה היא על [[היפרבולואיד]].
+* '''חבורת הספקטרום:''' כל המצבים הקשורים יחד (כל ה-<math>n</math>) נכנסים לייצוג אחד של <math>SO(4, 2)</math>, "חבורת הספקטרום" של המימן (ברוט, קלינרט ואחרים, שנות השישים).
+* '''אוסצילטור הרמוני:''' לאוסצילטור התלת-ממדי יש ניוון דומה, וסימטריה נסתרת <math>SU(3)</math>.
+* '''פיזיקת חלקיקים:''' שבירת סימטריית <math>SO(4)</math> על ידי תיקונים (מבנה דק, [[היסט למב]]) היא דוגמה פשוטה ל"סימטריה שבורה מעט", רעיון מרכזי ב[[פיזיקת חלקיקים]].
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/FockSymmetry.lean FockSymmetry.lean]. '''אין בקובץ אקסיומה ניסיונית''': הסימטריה היא תכונה מדויקת של ההמילטוניאן של קולון. מה שהוכח: הניוון <math>\sum_{l=0}^{n-1}(2l + 1) = n^2</math> (באינדוקציה); הזהות <math>4j(j + 1) + 1 = (2j + 1)^2</math>; גזירת האנרגיה <math>E = -mk^2/(2\hbar^2n^2)</math> מזהות פאולי; ושההטלה הסטריאוגרפית של פוק ממפה לספרת היחידה.
+
+== ראו גם ==
+* [[אטום המימן]]
+* [[וקטור לפלס–רונגה–לנץ]]
+* [[בעיית קפלר]]
+* [[הרמוניות כדוריות]]
+* [[ולדימיר פוק]]
+* [[חבורת סיבובים]]
+
+== מקורות ==
+* V. Fock, "Zur Theorie des Wasserstoffatoms", ''Zeitschrift für Physik'' 98 (1935) 145–154.
+* V. Bargmann, "Zur Theorie des Wasserstoffatoms. Bemerkungen zur gleichnamigen Arbeit von V. Fock", ''Zeitschrift für Physik'' 99 (1936) 576–582.
+* W. Pauli, "Über das Wasserstoffspektrum vom Standpunkt der neuen Quantenmechanik", ''Zeitschrift für Physik'' 36 (1926) 336–363.
+* M. Bander, C. Itzykson, "Group theory and the hydrogen atom", ''Reviews of Modern Physics'' 38 (1966) 330–345 ו-346–358.
+* L. D. Landau, E. M. Lifshitz, ''Quantum Mechanics: Non-Relativistic Theory'', Pergamon, 1977, סעיף 36.
+* G. Valent, "The hydrogen atom in electric and magnetic fields: Pauli's 1926 article", ''American Journal of Physics'' 71 (2003) 171.
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:סימטריה (פיזיקה)]]

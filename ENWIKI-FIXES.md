@@ -3298,3 +3298,6 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The radiative exchange between two gray surfaces (radiosity derivation of q = σ(T₁⁴ − T₂⁴)/(1/ε₁ + 1/ε₂ − 1)) and the 1/(N+1) effect of radiation shields should be derived, with a Dewar example (ε = 0.02: 457 W/m² black-body → 4.6 W/m², 0.42 W/m² with ten shields).
 - (ru.wikipedia) The limits of the gray approximation (solar vs. infrared emissivity of white paint; Earth's effective temperature 255 K vs. 288 K surface, i.e. the greenhouse effect) deserve a section.
 - Status: proposed, not yet edited.
+
+## 838. Симметрия Фока в теории атома водорода
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Fock (1935), Bargmann (1936), Pauli (1926) and Bander–Itzykson, and no line-by-line comparison was possible.
