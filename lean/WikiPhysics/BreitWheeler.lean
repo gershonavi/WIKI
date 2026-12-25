@@ -27,7 +27,7 @@ open WikiPhysics
 theorem invariant_mass (E1 E2 θ : ℝ) :
     (E1 + E2) ^ 2 - ((E1 + E2 * Real.cos θ) ^ 2 + (E2 * Real.sin θ) ^ 2) =
       2 * E1 * E2 * (1 - Real.cos θ) := by
-  nlinarith [Real.sin_sq_add_cos_sq θ]
+  linear_combination (-E2 ^ 2) * Real.sin_sq_add_cos_sq θ
 
 theorem threshold_headon (E1 E2 m : ℝ) :
     (2 * m) ^ 2 ≤ 2 * E1 * E2 * (1 - Real.cos Real.pi) ↔ m ^ 2 ≤ E1 * E2 := by
