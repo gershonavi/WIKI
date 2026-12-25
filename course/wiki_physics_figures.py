@@ -38284,6 +38284,36 @@ def _xc14():
     plt.tight_layout()
     save('XC14-1-calorimeter-constant')
 
+@fig('XD00-1-bouncing-ball')
+def _xd00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = 9.81; e = 0.75; h0 = 1.0
+    t0 = np.sqrt(2*h0/g)
+    tt = np.linspace(0, t0, 100); ax[0].plot(tt, h0 - 0.5*g*tt**2, color=BLUE)
+    t = t0; v = np.sqrt(2*g*h0)
+    for n in range(1, 25):
+        v *= e; T = 2*v/g
+        s = np.linspace(0, T, 60); ax[0].plot(t + s, v*s - 0.5*g*s**2, color=BLUE)
+        t += T
+    ax[0].axvline(t0*(1 + e)/(1 - e), color=RED, ls='--', label='T = t0 (1+e)/(1-e) = 3.16 s')
+    ax[0].set_xlabel('time (s)'); ax[0].set_ylabel('height (m)'); ax[0].set_title('Drop from 1 m, e = 0.75')
+    ax[0].legend(fontsize=8)
+    ee = np.linspace(0, 1, 200)
+    ax[1].plot(ee, 100*ee**2, color='black', label='rebound height / drop height')
+    for lo, hi, col, lab in [(0.729, 0.761, GREEN, 'ITF tennis type 2'), (0.73, 0.80, ORANGE, 'FIBA basketball'),
+                             (0.87, 0.88, BLUE, 'ITTF table tennis')]:
+        ax[1].axvspan(lo, hi, color=col, alpha=0.3, label=lab)
+    ax[1].set_xlabel('coefficient of restitution e'); ax[1].set_ylabel('rebound height (% of drop)')
+    ax[1].set_title('h_after = e^2 h_before'); ax[1].legend(fontsize=8)
+    r = np.linspace(0, 1, 200)
+    ax[2].plot(r, (3 - r)/(1 + r), color=BLUE, label='v_top / v = (3M - m)/(M + m)')
+    ax[2].plot(r, ((3 - r)/(1 + r))**2, color=RED, label='height ratio')
+    ax[2].plot([0.058/0.62], [2.658], 'o', color=BLUE); ax[2].plot([0.058/0.62], [7.06], 'o', color=RED)
+    ax[2].text(0.12, 7.2, 'tennis on basketball: x7.06', fontsize=8)
+    ax[2].set_xlabel('mass ratio m / M'); ax[2].set_title('Stacked-ball launch (elastic)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD00-1-bouncing-ball')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

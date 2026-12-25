@@ -791,7 +791,7 @@
 - [x] Bosonic string theory
 - [x] Bottom eta meson
 - [x] Bottomness
-- [ ] Bouncing ball
+- [x] Bouncing ball
 - [ ] Bound state in the continuum
 - [ ] Boundary element method
 - [ ] Boundary layer suction

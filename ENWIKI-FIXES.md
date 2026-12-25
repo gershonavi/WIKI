@@ -2644,3 +2644,9 @@
 - The equation for ΔH of neutralization that the text announces is missing from the article (the sentence ends with a reference to an equation that is not there); it should be ΔH = −(m_s c_s + C_cal)ΔT/n.
 - The article relies on two web tutorials as sources and gives no method for correcting heat-loss drift (extrapolation of the fore- and after-periods), which dominates the error of simple calorimeters.
 - Status: proposed, not yet edited.
+
+## 709. Bouncing ball
+- The FIBA basketball row (dropped from 1800 mm, rebound 1035–1085 mm, COR 0.758–0.776) does not match the FIBA Official Basketball Rules text, which (e.g. the 2008 edition) says the ball is dropped from about 1800 mm measured from the bottom of the ball and must rebound to between 1200 and 1400 mm measured to the top of the ball (implied COR about 0.73–0.80 after subtracting the ball's diameter). Suggested fix: quote the rule as written and recompute the COR; check the current edition first.
+- The bounce-series results (total time t₀(1 + e)/(1 − e), total distance h₀(1 + e²)/(1 − e²)) are standard and could be added with a worked example.
+- The stacked-ball section gives the factor 9 but not the finite-mass formula v = (3M − m)v₀/(M + m) (about 7× in height for a tennis ball on a basketball).
+- Status: proposed, not yet edited.
