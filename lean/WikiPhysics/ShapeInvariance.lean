@@ -12,7 +12,7 @@ Checks:
 * `partner_spectrum`: `A†A ψ = Eψ ⟹ (AA†)(Aψ) = E(Aψ)` (operator algebra written
   for commuting symbols — the associativity step);
 * `morse_shape_invariance`: `V₊(A) − V₋(A − α) = α(2A − α)` with
-  `V∓ = A² − (2A ± α)Bu + B²u²` (`u = e^{−αx}`);
+  `V∓ = A² − (2A ± α)Bu + B²u²` (`u = e^{−αx}`), i.e. `V₊(A) = A² − (2A − α)Bu + B²u²`;
 * `morse_telescoping`: `Σ_{k=1}^n [(A − (k−1)α)² − (A − kα)²] = A² − (A − nα)²`;
 * `coulomb_R`: `(1/(l+1)² − 1/(l+2)²) = (2l + 3)/((l+1)²(l+2)²)`;
 * `h2_within_error_bar`: `4397.04 − 2 · 126.243` lies in the ±1% bar.
@@ -29,8 +29,8 @@ theorem partner_spectrum (Ad A ψ E : ℝ) (h : Ad * (A * ψ) = E * ψ) :
     _ = E * (A * ψ) := by ring
 
 theorem morse_shape_invariance (A B α u : ℝ) :
-    (A ^ 2 - (2 * A + α) * B * u + B ^ 2 * u ^ 2) -
-      ((A - α) ^ 2 - (2 * (A - α) - α) * B * u + B ^ 2 * u ^ 2) = α * (2 * A - α) := by ring
+    (A ^ 2 - (2 * A - α) * B * u + B ^ 2 * u ^ 2) -
+      ((A - α) ^ 2 - (2 * (A - α) + α) * B * u + B ^ 2 * u ^ 2) = α * (2 * A - α) := by ring
 
 theorem morse_telescoping (A α : ℝ) (n : ℕ) :
     (Finset.range n).sum (fun k => (A - k * α) ^ 2 - (A - (k + 1) * α) ^ 2) = A ^ 2 - (A - n * α) ^ 2 := by
