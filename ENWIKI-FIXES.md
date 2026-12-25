@@ -3380,3 +3380,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The construction of the chart should be explained from its formulas: w = 0.622p_v/(p − p_v), φ = p_v/p_s, h = 1.006t + w(2501 + 1.86t), the dew point, and the adiabatic-saturation (wet-bulb) relation.
 - (ru.wikipedia) A worked example (30 °C, 50 %: w = 13.3 g/kg, h = 64.2 kJ/kg, dew point 18.5 °C, wet bulb 22.0 °C; cooling coil to 14 °C removes 25 kJ/kg and 3.4 g/kg of water) would show how the chart is used; Ramzin's I–d diagram and Carrier's chart could be compared.
 - Status: proposed, not yet edited.
+
+## 857. Магнитные свойства электронного газа
+- (ru.wikipedia) The article should derive why Pauli paramagnetism is small and temperature-independent: only electrons within ~k_BT of E_F can flip, giving χ_P = 3μ₀nμ_B²/(2E_F) and χ_P/χ_Curie = 3k_BT/(2E_F) (≈ 0.01 at room temperature for sodium) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The relation χ_Landau = −(1/3)(m/m*)² χ_Pauli and the Onsager relation for de Haas–van Alphen frequencies, F = ħA_ext/(2πe), deserve explicit statements; the Bohr–van Leeuwen theorem explains why Landau diamagnetism is a purely quantum effect.
+- Status: proposed, not yet edited.

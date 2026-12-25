@@ -43007,6 +43007,33 @@ def _xj40():
     plt.tight_layout()
     save('XJ40-1-psychrometric-chart')
 
+@fig('XK14-1-electron-gas-magnetism')
+def _xk14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.linspace(0, 1.6, 400); d = 0.08
+    up = np.sqrt(np.clip(E + d, 0, None)); dn = np.sqrt(np.clip(E - d, 0, None))
+    ax[0].plot(-up, E, color=BLUE); ax[0].plot(dn, E, color=RED)
+    ax[0].fill_betweenx(E, -up, 0, where=E <= 1.0, color=BLUE, alpha=0.25, label='spin parallel to B (energy - mu_B B)')
+    ax[0].fill_betweenx(E, 0, dn, where=E <= 1.0, color=RED, alpha=0.25, label='spin antiparallel (energy + mu_B B)')
+    ax[0].axhline(1.0, color=INK, ls=':', lw=0.8); ax[0].text(0.75, 1.03, 'E_F', fontsize=9)
+    ax[0].set_xlabel('density of states per spin (left: up, right: down)'); ax[0].set_ylabel('energy / E_F')
+    ax[0].set_title('Pauli paramagnetism: only electrons near E_F flip'); ax[0].legend(fontsize=7, loc='lower right')
+    T = np.logspace(0, 3.5, 200)
+    mu0, muB, kB = 4*np.pi*1e-7, 9.2740100657e-24, 1.380649e-23
+    n, EF = 2.65e28, 3.241*1.602176634e-19
+    ax[1].loglog(T, mu0*n*muB**2/(kB*T), color=GREY, label='Curie law for free spins, n of sodium')
+    ax[1].loglog(T, 3*mu0*n*muB**2/(2*EF)*np.ones_like(T), color=RED, label='Pauli: 8.3e-6')
+    ax[1].loglog(T, 2/3*3*mu0*n*muB**2/(2*EF)*np.ones_like(T), color=BLUE, ls='--', label='Pauli + Landau = (2/3) Pauli')
+    ax[1].set_xlabel('T (K)'); ax[1].set_ylabel('SI volume susceptibility'); ax[1].set_title('Free-electron model of sodium'); ax[1].legend(fontsize=8)
+    invB = np.linspace(0.1, 0.1003, 3000); F = 28000.0
+    for Tt, col in [(1.0, BLUE), (4.0, RED)]:
+        X = 2*np.pi**2*kB*Tt*9.1093837e-31/(1.054571817e-34*1.602176634e-19)*invB
+        ax[2].plot(invB, X/np.sinh(X)*np.sin(2*np.pi*F*invB), color=col, label='T = %g K' % Tt)
+    ax[2].set_xlabel('1/B (1/T)'); ax[2].set_ylabel('oscillatory magnetization (arb.)')
+    ax[2].set_title('de Haas-van Alphen, F = 2.8e4 T, m* = m_e'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK14-1-electron-gas-magnetism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
