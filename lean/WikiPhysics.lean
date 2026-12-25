@@ -711,3 +711,4 @@ import WikiPhysics.BornReciprocity
 import WikiPhysics.BornSeries
 import WikiPhysics.BorrmannEffect
 import WikiPhysics.PolaritonCondensation
+import WikiPhysics.BridgmanEquations
