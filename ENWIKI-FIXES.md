@@ -2570,3 +2570,8 @@
 - The teleportation section only asserts that dagger compact structure gives "an elegant description of teleportation" without showing it; the one-line snake-equation derivation (Abramsky & Coecke 2004) would make the claim concrete.
 - The ZX-calculus paragraph says some versions are "complete for Clifford+T"; it should also mention that complete rule sets for all of qubit quantum mechanics were found in 2018 (Jeandel–Perdrix–Vilmart; Ng–Wang).
 - Status: proposed, not yet edited.
+
+## 696. Brunt–Väisälä frequency
+- The article gives no typical values of N; adding the standard-atmosphere values (troposphere N ≈ 0.0105 s⁻¹, period ≈ 10 min; isothermal lower stratosphere N ≈ 0.021 s⁻¹, period ≈ 5 min) and oceanic values (thermocline ~10⁻² s⁻¹, deep ocean ~10⁻³ s⁻¹) would help readers.
+- The connection to internal gravity waves is stated without the dispersion relation ω = N cos θ, which is what makes N the maximum frequency of those waves.
+- Status: proposed, not yet edited.

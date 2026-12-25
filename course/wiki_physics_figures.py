@@ -37826,6 +37826,45 @@ def _xe11():
     plt.tight_layout()
     save('XE11-1-categorical-qm')
 
+@fig('XC04-1-brunt-vaisala')
+def _xc04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = 9.80665; cp = 3.5*287.05287
+    # US Standard Atmosphere 1976 layers (base height km, lapse K/km)
+    z = np.linspace(0, 47, 941)
+    base = [0, 11, 20, 32, 47]; lap = [-6.5, 0.0, 1.0, 2.8]
+    T = np.empty_like(z); dT = np.empty_like(z); T0 = 288.15
+    Tb = [T0]
+    for i in range(3):
+        Tb.append(Tb[-1] + lap[i]*(base[i+1] - base[i]))
+    for j, zz in enumerate(z):
+        i = min(np.searchsorted(base, zz, side='right') - 1, 3)
+        T[j] = Tb[i] + lap[i]*(zz - base[i]); dT[j] = lap[i]/1000
+    N = np.sqrt(g/T*(dT + g/cp))
+    ax[0].plot(N*100, z, color=BLUE, label='N (1e-2 / s)')
+    ax0b = ax[0].twiny()
+    ax0b.plot(T, z, color=RED, ls='--', label='T (K)'); ax0b.set_xlabel('temperature (K)', color=RED)
+    ax[0].set_xlabel('N = sqrt((g/T)(dT/dz + g/c_p))  (1e-2 / s)', color=BLUE); ax[0].set_ylabel('altitude (km)')
+    ax[0].set_title('US Standard Atmosphere 1976', pad=28)
+    ax[0].text(1.25, 4, 'troposphere\nperiod ~ 10 min', fontsize=8); ax[0].text(1.6, 25, 'stratosphere\nperiod ~ 5 min', fontsize=8)
+    # parcel displacement
+    t = np.linspace(0, 1800, 600); Nn = 0.0105
+    ax[1].plot(t/60, 100*np.cos(Nn*t), color=BLUE, label='N^2 > 0: oscillation, period 2 pi / N')
+    ax[1].plot(t/60, 100 + 0*t, color=GREY, ls='--', label='N^2 = 0: neutral')
+    ax[1].plot(t/60, 100*np.cosh(0.003*t), color=RED, label='N^2 < 0: convection, grows as cosh')
+    ax[1].set_ylim(-150, 400); ax[1].set_xlabel('time (min)'); ax[1].set_ylabel('parcel displacement (m)')
+    ax[1].set_title('Displaced parcel: d^2 z/dt^2 = -N^2 z'); ax[1].legend(fontsize=8, loc='upper left')
+    # internal gravity waves dispersion
+    th = np.linspace(0, 90, 300)
+    ax[2].plot(th, np.cos(np.radians(th)), color=BLUE, label='omega / N = cos(theta) = k_h / |k|')
+    ax[2].axhline(1, color='gray', ls=':', label='upper limit: omega = N')
+    for ang in [30, 60]:
+        ax[2].plot([ang], [np.cos(np.radians(ang))], 'o', color=ORANGE)
+    ax[2].set_xlabel('angle theta of the wave vector to the horizontal (deg)'); ax[2].set_ylabel('omega / N')
+    ax[2].set_title('Internal gravity waves (Boussinesq)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XC04-1-brunt-vaisala')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

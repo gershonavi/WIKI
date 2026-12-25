@@ -808,7 +808,7 @@
 - [x] Brown dwarf desert
 - [x] Brownian dynamics
 - [x] Brownian ratchet
-- [ ] Brunt–Väisälä frequency
+- [x] Brunt–Väisälä frequency
 - [ ] Bubble (physics)
 - [ ] Buckley–Leverett equation
 - [ ] Buffer-gas trap
