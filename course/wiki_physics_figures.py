@@ -37994,6 +37994,34 @@ def _xc05():
     plt.tight_layout()
     save('XC05-1-bubble-physics')
 
+@fig('XB98-1-bottom-eta-meson')
+def _xb98():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lv = {'eta_b(1S)': (0, 9398.7), 'Upsilon(1S)': (1, 9460.4), 'eta_b(2S)': (0, 9999.0),
+          'Upsilon(2S)': (1, 10023.3), 'Upsilon(3S)': (1, 10355.2)}
+    for name, (x, m) in lv.items():
+        ax[0].hlines(m, x - 0.3, x + 0.3, color=BLUE if x == 0 else RED, lw=2)
+        ax[0].text(x + 0.33, m, name, va='center', fontsize=9)
+    ax[0].annotate('', xy=(0.1, 9398.7), xytext=(0.9, 10355.2), arrowprops=dict(arrowstyle='->', color='gray'))
+    ax[0].text(0.62, 9700, 'gamma 921 MeV\n(BaBar 2008)', fontsize=8, color='gray')
+    ax[0].set_xticks([0, 1]); ax[0].set_xticklabels(['J = 0 (spin singlet)', 'J = 1 (spin triplet)'])
+    ax[0].set_xlim(-0.5, 1.9); ax[0].set_ylabel('mass (MeV)'); ax[0].set_title('Low-lying bottomonium')
+    a = np.linspace(0.18, 0.40, 200)
+    ax[1].plot(a, (4/3)**4*a**4*4730/3, color=ORANGE, label='Coulomb: C_F^4 alpha_s^4 m_b / 3')
+    ax[1].axhspan(61.7 - 2.0, 61.7 + 2.0, color=BLUE, alpha=0.3, label='measured 61.7 +- 2.0 MeV')
+    ax[1].axhspan(60.3 - 7.7, 60.3 + 7.7, color=GREEN, alpha=0.15, label='lattice 60.3 +- 7.7 MeV')
+    ax[1].set_xlabel('alpha_s'); ax[1].set_ylabel('Upsilon(1S) - eta_b(1S) (MeV)')
+    ax[1].set_title('Hyperfine splitting'); ax[1].legend(fontsize=8)
+    yrs = [2008, 2009, 2012, 2015, 2018]
+    m = [9388.9, 9394.2, 9402.4, 9400.7, 9394.8]
+    err = [np.hypot(2.7, 2.7), np.hypot(4.9, 2.0), np.hypot(1.5, 1.8), np.hypot(1.7, 1.6), np.hypot(2.9, 3.6)]
+    ax[2].errorbar(yrs, m, yerr=err, fmt='o', color=BLUE, capsize=3, label='BaBar, Belle measurements')
+    ax[2].axhspan(9398.7 - 2.0, 9398.7 + 2.0, color=ORANGE, alpha=0.3, label='PDG average 9398.7 +- 2.0')
+    ax[2].set_xlabel('year'); ax[2].set_ylabel('eta_b(1S) mass (MeV)'); ax[2].set_title('Mass measurements')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB98-1-bottom-eta-meson')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

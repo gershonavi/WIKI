@@ -789,7 +789,7 @@
 - [x] Boson sampling
 - [x] Bosonic field
 - [x] Bosonic string theory
-- [ ] Bottom eta meson
+- [x] Bottom eta meson
 - [ ] Bottomness
 - [ ] Bouncing ball
 - [ ] Bound state in the continuum

@@ -2598,3 +2598,9 @@
 - The pulsation paragraph says large bubbles pulsate adiabatically and small ones isothermally, but the displayed small-bubble formula should then use the polytropic exponent (κ = 1 for isothermal) rather than the specific-heat ratio γ; worth checking that the symbol matches the text.
 - The article does not give the Young–Laplace pressure 2σ/R, which explains both the spherical shape and the fast dissolution of small bubbles.
 - Status: proposed, not yet edited.
+
+## 701. Bottom eta meson
+- The infobox mass 9388.9 (+3.1/−2.3) MeV is the 2008 BaBar first measurement; the current PDG average is 9398.7 ± 2.0 MeV (Belle 2012/2015/2018 measurements are higher). Suggested fix: update the infobox to the PDG value and cite PDG.
+- The article does not give the hyperfine splitting M(Υ(1S)) − M(η_b(1S)) ≈ 61.7 MeV, the main physics result of the discovery, nor the width (about 10 MeV).
+- The η_b(2S) (Belle 2012, 9999.0 ± 3.5 MeV) is not mentioned.
+- Status: proposed, not yet edited.
