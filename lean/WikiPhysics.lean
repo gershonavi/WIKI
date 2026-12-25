@@ -734,3 +734,4 @@ import WikiPhysics.CatState
 import WikiPhysics.BosonicField
 import WikiPhysics.BruntVaisalaFrequency
 import WikiPhysics.CategoricalQM
+import WikiPhysics.BosonicString
