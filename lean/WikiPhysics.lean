@@ -824,3 +824,4 @@ import WikiPhysics.TriangularWell
 import WikiPhysics.ChemicalIonization
 import WikiPhysics.FowlerNordheim
 import WikiPhysics.PhaseIntegral
+import WikiPhysics.ShapeInvariance
