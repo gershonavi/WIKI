@@ -41219,6 +41219,37 @@ def _xj26():
     plt.tight_layout()
     save('XJ26-1-heat-exchange-paradox')
 
+@fig('XG10-1-photoplastic-effect')
+def _xg10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 60, 1200); tau0 = 5.0; dtau = 1.43; trel = 1.5
+    on = [(10, 25), (35, 50)]
+    tau = np.full_like(t, tau0)
+    for a, b in on:
+        tau += dtau * ((t > a) * (1 - np.exp(-(t - a) / trel)) * (t <= b) + (t > b) * (1 - np.exp(-(b - a) / trel)) * np.exp(-(t - b) / trel))
+    ax[0].plot(t, tau, color=BLUE, lw=2)
+    for a, b in on:
+        ax[0].axvspan(a, b, color='gold', alpha=0.3)
+    ax[0].text(11, 6.6, 'light on', fontsize=8); ax[0].text(36, 6.6, 'light on', fontsize=8)
+    ax[0].set_xlabel('time (min, schematic)'); ax[0].set_ylabel('flow stress at constant strain rate (MPa)')
+    ax[0].set_title('Positive photoplastic effect: reversible hardening'); ax[0].set_ylim(4.5, 7)
+    lam = np.linspace(300, 650, 400)
+    for name, eg, c in [('ZnS (3.54 eV)', 3.54, BLUE), ('ZnO (3.37 eV)', 3.37, GREEN), ('CdS (2.42 eV)', 2.42, RED)]:
+        le = 1239.84 / eg
+        ax[1].plot(lam, 1 / (1 + np.exp((lam - le) / 6)), color=c, lw=2, label=name + ': edge %.0f nm' % le)
+    ax[1].set_xlabel('wavelength (nm)'); ax[1].set_ylabel('relative photoplastic response (model)')
+    ax[1].set_title('Spectral response follows the absorption edge'); ax[1].legend(fontsize=8)
+    eps = np.linspace(0, 0.45, 300)
+    dark = 40 + 160 * (1 - np.exp(-eps / 0.08))
+    ax[2].plot(eps * 100, dark, color='k', lw=2, label='in darkness: plastic to 45 % strain')
+    el = np.linspace(0, 0.03, 50); light = 40 + 160 * (1 - np.exp(-el / 0.08)) + 900 * el
+    ax[2].plot(el * 100, light, color=ORANGE, lw=2, label='under UV / white light: fracture at a few %')
+    ax[2].plot([3], [light[-1]], 'x', color=ORANGE, ms=12, mew=3)
+    ax[2].set_xlabel('compressive strain (%)'); ax[2].set_ylabel('stress (MPa, schematic)')
+    ax[2].set_title('ZnS single crystal (after Oshima et al. 2018, schematic)'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XG10-1-photoplastic-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

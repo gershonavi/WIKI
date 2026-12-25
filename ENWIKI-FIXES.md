@@ -3121,3 +3121,6 @@
 - (ru.wikipedia) The paradox would be clearer with a worked discrete example (two "trains" of two portions each: the cold ones end at a mean of 62.5 °C and the hot ones at 37.5 °C; for N portions the mean is 100[1 − C(2N,N)/4^N] → 100).
 - (ru.wikipedia) The continuous counterflow derivation (constant ΔT, effectiveness NTU/(1+NTU) vs. the parallel-flow bound of 1/2) and an explicit entropy-generation check showing no violation of the second law should be added.
 - Status: proposed, not yet edited.
+
+## 797. Фотопластический эффект
+- (ru.wikipedia) The ru.wikipedia article could not be retrieved (fetch failed); no source errors could be checked for this item.
