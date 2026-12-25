@@ -21,19 +21,18 @@ namespace WikiPhysics.MoyalDistribution
 
 open WikiPhysics
 
-theorem change_of_variable (u r : ℝ) (hu : 0 < u) (hr : 0 < r) (hr2 : r ^ 2 = u)
-    (E : ℝ) (hE : E = r) :
-    E * Real.exp (-u / 2) / u = Real.exp (-u / 2) / r := by
-  subst hE
+theorem change_of_variable (u r : ℝ) (hr : 0 < r) (hr2 : r ^ 2 = u) :
+    r * Real.exp (-u / 2) / u = Real.exp (-u / 2) / r := by
   have hr0 : r ≠ 0 := ne_of_gt hr
-  rw [← hr2]; field_simp; ring
+  rw [← hr2]
+  first | (field_simp; ring) | field_simp
 
 theorem mode :
     HasDerivAt (fun l => l + Real.exp (-l)) (1 - Real.exp (-0)) 0 := by
   have h1 : HasDerivAt (fun l : ℝ => -l) (-1) 0 := by simpa using (hasDerivAt_id (0:ℝ)).neg
   have h2 := (hasDerivAt_id (0:ℝ)).add h1.exp
   convert h2 using 1
-  simp; ring
+  first | (simp; ring) | simp
 
 theorem mode_zero : 1 - Real.exp (-0) = 0 := by simp
 
