@@ -36502,6 +36502,58 @@ def _xb79():
     plt.tight_layout()
     save('XB79-1-black-hole-thermodynamics')
 
+@fig('XB80-1-blade-element-theory')
+def _xb80():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; d = np.deg2rad
+    phi = d(25); beta = d(33); gam = d(14)
+    U = 4.0; V = U*np.tan(phi)
+    a.annotate('', xy=(U, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    a.text(U/2, -0.25, '2 pi r n (tangential)', color=BLUE, ha='center', fontsize=9)
+    a.annotate('', xy=(U, V), xytext=(U, 0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    a.text(U+0.1, V/2, 'V (forward)', color=GREEN, fontsize=9)
+    a.annotate('', xy=(U, V), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color='k', lw=2))
+    a.text(1.4, 1.05, 'V_r (relative wind)', rotation=25, fontsize=9)
+    ch = 2.2
+    a.plot([-ch*np.cos(beta)*0.2, ch*np.cos(beta)], [-ch*np.sin(beta)*0.2, ch*np.sin(beta)], color='gray', lw=5, alpha=0.5)
+    a.text(-0.5, -0.45, 'blade chord (grey), angle beta', color='gray', fontsize=8)
+    th = np.linspace(0, phi, 30); a.plot(1.0*np.cos(th), 1.0*np.sin(th), 'k', lw=0.8); a.text(1.05, 0.15, 'phi', fontsize=9)
+    th = np.linspace(phi, beta, 30); a.plot(1.6*np.cos(th), 1.6*np.sin(th), color=RED, lw=0.8); a.text(1.5, 0.95, 'alpha', color=RED, fontsize=9)
+    P0 = np.array([2.6, 2.6])
+    Ld = np.array([-np.sin(phi), np.cos(phi)])*1.8
+    Dd = -np.array([np.cos(phi), np.sin(phi)])*1.8*np.tan(gam)
+    Rd = Ld + Dd
+    for vec, col, lab in [(Ld, ORANGE, 'L'), (Dd, RED, 'D'), (Rd, 'purple', 'R')]:
+        a.annotate('', xy=P0+vec, xytext=P0, arrowprops=dict(arrowstyle='->', color=col, lw=1.8))
+        a.text(*(P0+vec*1.07), lab, color=col, fontsize=10)
+    a.plot([P0[0], P0[0]], [P0[1], P0[1]+2.0], ':', color='gray'); a.text(P0[0]+0.05, P0[1]+1.9, 'thrust axis', fontsize=8, color='gray')
+    a.text(P0[0]-1.6, P0[1]-0.35, 'forces (D exaggerated)', fontsize=8)
+    a.set_xlim(-0.6, 5.6); a.set_ylim(-0.6, 4.6); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Velocity and force triangle of a blade element')
+    ph = np.linspace(0.5, 89, 400)
+    for LD, c in [(28.6, BLUE), (9.5, RED)]:
+        g = np.degrees(np.arctan(1/LD)); p = ph[ph < 90-g]
+        eta = np.tan(d(p))/np.tan(d(p+g))
+        ax[1].plot(p, eta, color=c, label='L/D = %.1f (gamma = %.1f deg)' % (LD, g))
+        po = 45-g/2; em = (1-np.sin(d(g)))/(1+np.sin(d(g)))
+        ax[1].plot(po, em, 'o', color=c); ax[1].annotate('%.3f' % em, (po, em), textcoords='offset points', xytext=(4, 4), fontsize=9)
+    ax[1].axvspan(10, 15, color='gray', alpha=0.15, label='typical working range')
+    ax[1].set_xlabel('path angle phi (deg)'); ax[1].set_ylabel('element efficiency')
+    ax[1].set_title('Efficiency of one blade element'); ax[1].legend(fontsize=8); ax[1].set_ylim(0, 1)
+    r = np.array([0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.35, 1.5])
+    yT = np.array([0, 0, 0.038, 0.253, 0.600, 0.863, 1.050, 1.120, 1.091, 0.912, 0])
+    rt = np.array([0.225, 0.45, 0.675, 0.9, 1.125, 1.35])
+    Tc = np.array([0.0153, 0.254, 0.739, 1.052, 1.124, 0.917]); Qc = np.array([0.0055, 0.0917, 0.269, 0.390, 0.422, 0.355])
+    ax[2].plot(r, yT, '-', color=BLUE, label='thrust grading Tc (Simpson ordinates)')
+    ax[2].plot(rt, Tc, 'o', color=BLUE, label='Tc, table')
+    ax[2].plot(rt, Qc, 's-', color=RED, label='torque grading Qc, table')
+    ax[2].fill_between(r, yT, color=BLUE, alpha=0.1)
+    ax[2].text(0.55, 0.3, 'area = 0.9075 ft', color=BLUE, fontsize=9)
+    ax[2].set_xlabel('radius r (ft)'); ax[2].set_ylabel('Tc (ft), Qc (ft^2)')
+    ax[2].set_title('Grading curves, Durand model propeller'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB80-1-blade-element-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

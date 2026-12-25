@@ -84,7 +84,6 @@ theorem efficiency_excluded : eff_bar.hi < effBET := by
     unfold effBET thrustBET torqueBET rho V n B torqueIntegral
     rw [simpson_value]
     field_simp
-    ring
   rw [hrw]
   unfold eff_bar
   rw [lt_div_iff₀ (by positivity)]
