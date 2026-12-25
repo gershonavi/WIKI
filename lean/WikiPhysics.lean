@@ -738,3 +738,4 @@ import WikiPhysics.BosonicString
 import WikiPhysics.Cathodoluminescence
 import WikiPhysics.CKMMatrix
 import WikiPhysics.BubblePhysics
+import WikiPhysics.BottomEtaMeson
