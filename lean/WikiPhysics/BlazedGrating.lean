@@ -111,6 +111,7 @@ theorem echelle_order :
   have hs : 0 < Real.sqrt 5 := by linarith
   have he : 2 * (1000 / 31.6) * (2 / Real.sqrt 5) / 0.55 = (4000 / (31.6 * 0.55)) / Real.sqrt 5 := by
     field_simp
+    norm_num
   rw [he]
   constructor
   · rw [lt_div_iff₀ hs]; nlinarith

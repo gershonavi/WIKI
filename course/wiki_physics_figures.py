@@ -36554,6 +36554,48 @@ def _xb80():
     plt.tight_layout()
     save('XB80-1-blade-element-theory')
 
+@fig('XB81-1-blazed-grating')
+def _xb81():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; tb = np.deg2rad(20); d = 1.0
+    xs = []; ys = []
+    for k in range(5):
+        x0 = k*d
+        xs += [x0, x0 + d*np.cos(tb)**2, x0 + d]; ys += [0, d*np.cos(tb)*np.sin(tb), 0]
+    a.plot(xs, ys, color='k', lw=1.5)
+    a.fill_between(xs, ys, -0.15, color='gray', alpha=0.3)
+    a.axhline(0, color='gray', lw=0.6, ls=':')
+    nrm = np.array([-np.sin(tb), np.cos(tb)])
+    for k in [1, 2, 3]:
+        P = np.array([k*d + 0.5*d*np.cos(tb)**2, 0.5*d*np.cos(tb)*np.sin(tb)])
+        a.annotate('', xy=P, xytext=P + 2.2*nrm, arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+        a.annotate('', xy=P + 2.0*nrm + np.array([0.12, 0.04]), xytext=P + np.array([0.12, 0.04]), arrowprops=dict(arrowstyle='->', color=RED, lw=1.0, ls='--'))
+    P = np.array([0.5*d*np.cos(tb)**2, 0.5*d*np.cos(tb)*np.sin(tb)])
+    a.plot([P[0], P[0]], [P[1], P[1]+1.4], ':', color='gray'); a.plot([P[0], P[0]-1.4*np.sin(tb)], [P[1], P[1]+1.4*np.cos(tb)], ':', color=GREEN)
+    a.text(P[0]-0.9, P[1]+1.45, 'facet normal', color=GREEN, fontsize=8); a.text(P[0]+0.05, P[1]+0.6, 'grating\nnormal', color='gray', fontsize=8)
+    a.text(1.5, -0.45, 'groove spacing d, blaze angle theta_B = 20 deg', fontsize=9)
+    a.text(2.6, 2.3, 'incident (blue) and Littrow-diffracted (red)\nbeams along the facet normal', fontsize=8)
+    a.set_xlim(-0.3, 5.2); a.set_ylim(-0.6, 2.9); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Sawtooth profile in Littrow configuration')
+    lam = np.linspace(0.4, 3.0, 600)
+    for m, c in [(0, 'gray'), (1, BLUE), (2, RED)]:
+        eta = np.sinc(m - 1/lam)**2
+        ax[1].plot(lam, eta, color=c, label='order m = %d' % m)
+    ax[1].axvline(0.693, color=BLUE, ls=':', lw=1); ax[1].axvline(1.795, color=BLUE, ls=':', lw=1)
+    ax[1].axhline(0.5, color='gray', ls=':', lw=0.8)
+    ax[1].plot([2.0], [(2/np.pi)**2], 'o', color=BLUE); ax[1].annotate('(2/pi)^2 = 0.405', (2.0, 0.405), textcoords='offset points', xytext=(6, 6), fontsize=8)
+    ax[1].set_xlabel('wavelength / blaze wavelength'); ax[1].set_ylabel('efficiency (scalar theory)')
+    ax[1].set_title('Grating blazed for first order at lambda_B'); ax[1].legend(fontsize=8)
+    dd = 1e3/31.6; tbe = np.arctan(2.0); Lc = 2*dd*np.sin(tbe)*1e3
+    ms = np.arange(70, 150)
+    lc = Lc/ms; ok = (lc > 380) & (lc < 780)
+    ax[2].errorbar(ms[ok], lc[ok], yerr=lc[ok]/ms[ok]/2, fmt='o', ms=3, color=BLUE, ecolor=ORANGE, capsize=2, label='blaze wavelength +- FSR/2')
+    ax[2].plot([103], [Lc/103], 's', color=RED, label='m = 103: %.1f nm, FSR %.1f nm' % (Lc/103, Lc/103/103))
+    ax[2].set_xlabel('diffraction order m'); ax[2].set_ylabel('wavelength (nm)')
+    ax[2].set_title('Echelle R2, 31.6 grooves/mm: visible orders'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB81-1-blazed-grating')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
