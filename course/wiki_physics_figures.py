@@ -37164,6 +37164,43 @@ def _xc01():
     plt.tight_layout()
     save('XC01-1-brown-dwarf-desert')
 
+@fig('XE02-1-capillary-length')
+def _xe02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = 9.80665; lc = np.sqrt(0.07274 / (998.21 * g)) * 1e3
+    for th, c in [(0, BLUE), (30, GREEN), (60, ORANGE)]:
+        h = lc * np.sqrt(2 * (1 - np.sin(np.deg2rad(th))))
+        z = np.linspace(h, 0.002, 600)
+        X = lambda zz: lc * (np.arccosh(2 * lc / zz) - np.sqrt(4 - zz**2 / lc**2))
+        x = X(z) - X(h)
+        ax[0].plot(x, z, color=c, lw=2, label='contact angle %d deg: h = %.2f mm' % (th, h))
+    xx = np.linspace(0, 12, 200)
+    ax[0].plot(xx, lc * np.sqrt(2) * np.exp(-xx / lc), color='k', ls=':', label='linearised h exp(-x / l_c)')
+    ax[0].axvline(lc, color='gray', lw=0.8, ls='--'); ax[0].text(lc + 0.2, 3.6, 'l_c = %.2f mm' % lc, fontsize=8)
+    ax[0].set_xlim(0, 12); ax[0].set_ylim(0, 4.2)
+    ax[0].set_xlabel('distance from wall x (mm)'); ax[0].set_ylabel('height z (mm)')
+    ax[0].set_title('Water meniscus at a vertical wall'); ax[0].legend(fontsize=8)
+    r = np.logspace(-2, 1, 200)
+    for name, gam, rho, th, c in [('water', 0.07274, 998.2, 0, BLUE), ('ethanol', 0.0223, 789, 0, GREEN), ('mercury', 0.485, 13534, 140, RED)]:
+        l2 = gam / (rho * g) * 1e6
+        hj = 2 * l2 * np.cos(np.deg2rad(th)) / r
+        ax[1].loglog(r, np.abs(hj), color=c, lw=2, ls='--' if th > 90 else '-', label='%s: l_c = %.2f mm%s' % (name, np.sqrt(l2), ' (depression)' if th > 90 else ''))
+    ax[1].plot([0.5], [29.7], 'o', color=BLUE); ax[1].annotate('r = 0.5 mm: 29.7 mm', (0.5, 29.7), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    ax[1].axvspan(1.9, 10, color='gray', alpha=0.15); ax[1].text(2.2, 300, 'r > l_c:\nJurin fails', fontsize=8)
+    ax[1].set_xlabel('tube radius r (mm)'); ax[1].set_ylabel('|capillary rise| (mm)')
+    ax[1].set_title("Jurin's law h = 2 l_c^2 cos(theta) / r"); ax[1].legend(fontsize=8, loc='lower left')
+    lam = np.logspace(-3, -0.5, 400); k = 2 * np.pi / lam; gr = 0.07274 / 998.21
+    cg = np.sqrt(g / k); cc = np.sqrt(gr * k); cf = np.sqrt(g / k + gr * k)
+    ax[2].loglog(lam * 100, cf * 100, color='k', lw=2, label='c = sqrt(g/k + gamma k / rho)')
+    ax[2].loglog(lam * 100, cg * 100, color=BLUE, ls='--', label='gravity waves sqrt(g/k)')
+    ax[2].loglog(lam * 100, cc * 100, color=RED, ls='--', label='capillary waves sqrt(gamma k / rho)')
+    ax[2].plot([2 * np.pi * lc / 10], [np.sqrt(2 * g * lc * 1e-3) * 100], 'o', color='k')
+    ax[2].annotate('minimum: lambda = 2 pi l_c = 1.71 cm,\nc = 23.1 cm/s', (1.71, 23.1), textcoords='offset points', xytext=(-60, 45), fontsize=8)
+    ax[2].set_ylim(10, 100); ax[2].set_xlabel('wavelength (cm)'); ax[2].set_ylabel('phase speed (cm/s)')
+    ax[2].set_title('Capillary-gravity waves on water'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XE02-1-capillary-length')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

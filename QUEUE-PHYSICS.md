@@ -826,7 +826,7 @@
 - [ ] Capacitance–voltage profiling
 - [x] Capillary bridge
 - [x] Capillary condensation
-- [ ] Capillary length
+- [x] Capillary length
 - [ ] Capillary number
 - [ ] Capillary pressure
 - [ ] Capillary surface

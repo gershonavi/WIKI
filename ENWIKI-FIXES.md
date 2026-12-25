@@ -2473,3 +2473,7 @@
 - The explanation of the desert does not mention that radial-velocity surveys were sensitive enough to detect brown dwarfs at these separations (K of hundreds of m/s), which is the key argument that the desert is not a selection effect.
 - The newer result of Ma & Ge (2014) (driest region at 35–55 M_J for P < 100 d, and different eccentricity distributions above and below ~42.5 M_J) is missing.
 - Status: proposed, not yet edited.
+
+## 678. Capillary length
+- The article does not state which convention it uses relative to Laplace's original "capillary constant" a = √(2γ/ρg) = √2·ℓ_c; values quoted in older literature differ by √2 from ℓ_c = √(γ/Δρg). Suggest a sentence clarifying the two conventions.
+- Status: proposed, not yet edited.
