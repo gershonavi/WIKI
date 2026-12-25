@@ -841,3 +841,4 @@ import WikiPhysics.ChemicalThermodynamics
 import WikiPhysics.IndexCycle
 import WikiPhysics.ChezyFormula
 import WikiPhysics.PolytropicProcess
+import WikiPhysics.DecayWidth
