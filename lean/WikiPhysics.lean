@@ -911,3 +911,4 @@ import WikiPhysics.AtmosphericAcoustics
 import WikiPhysics.BogoliubovInequality
 import WikiPhysics.SizeEffect
 import WikiPhysics.ElectronGasCompressibility
+import WikiPhysics.LangmuirParadox
