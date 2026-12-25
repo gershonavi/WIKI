@@ -25,7 +25,7 @@ theorem bw_near_tc (S t : ℝ) (hS : S ≠ 0) (ht : t ≠ 0)
     (h : S = S / t - S ^ 3 / (3 * t ^ 3)) : S ^ 2 = 3 * t ^ 2 * (1 - t) := by
   have h1 : S * (3 * t ^ 3 - 3 * t ^ 2 + S ^ 2) = 0 := by
     have e : S / t - S ^ 3 / (3 * t ^ 3) = S * (3 * t ^ 2 - S ^ 2) / (3 * t ^ 3) := by
-      field_simp; ring
+      first | (field_simp; ring) | field_simp
     rw [e, eq_div_iff (by positivity)] at h
     linear_combination h
   rcases mul_eq_zero.mp h1 with h3 | h3
