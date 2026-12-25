@@ -813,7 +813,7 @@
 - [x] Buckley–Leverett equation
 - [x] Buffer-gas trap
 - [x] Building engineering physics
-- [ ] Burgers' equation
+- [x] Burgers' equation
 - [x] Bypass transition
 - [x] C parity
 - [x] Cabibbo–Kobayashi–Maskawa matrix

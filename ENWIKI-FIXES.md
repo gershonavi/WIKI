@@ -2683,3 +2683,8 @@
 - A concrete worked example (e.g. the capacitance of the unit square plate, 0.3667874 × 4πε₀a, by collocation with the self-term 4h ln(1 + √2)) would make the method concrete.
 - The irregular-frequency problem of exterior acoustic BEM and the Burton–Miller (1971) remedy are not mentioned.
 - Status: proposed, not yet edited.
+
+## 716. Burgers' equation
+- The Cole–Hopf section credits only Cole (1951) and Hopf (1950); the transformation already appears in Forsyth's Theory of Differential Equations (vol. 6, 1906), which the article mentions elsewhere but should connect to the transformation explicitly.
+- The shock-formation discussion does not give the breaking time t_b = −1/min u₀′ (for u₀ = A sin kx, t_b = 1/(Ak)), which is the quantitative content of "whether this happens depends on the initial condition".
+- Status: proposed, not yet edited.

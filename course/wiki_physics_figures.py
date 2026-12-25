@@ -38509,6 +38509,52 @@ def _xd02():
     plt.tight_layout()
     save('XD02-1-boundary-element-method')
 
+@fig('XC09-1-burgers-equation')
+def _xc09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x0 = np.linspace(0, 2*np.pi, 1200)
+    for t, col in [(0, INK), (0.5, BLUE), (1.0, GREEN), (1.6, RED)]:
+        xs = x0 + np.sin(x0)*t
+        ax[0].plot(xs, np.sin(x0), color=col, ls='-' if t <= 1 else ':', label='t = %g%s' % (t, ' (breaking)' if t == 1 else (' multivalued' if t > 1 else '')))
+    # weak solution at t = 1.6: shock at x = pi by symmetry, u from characteristics on each side
+    t = 1.6; xg = np.linspace(0, 2*np.pi, 800); ug = np.zeros_like(xg)
+    for i, xx in enumerate(xg):
+        lo, hi = (0.0, np.pi) if xx < np.pi else (np.pi, 2*np.pi)
+        for _ in range(60):
+            mid = 0.5*(lo + hi)
+            if mid + np.sin(mid)*t < xx: lo = mid
+            else: hi = mid
+        ug[i] = np.sin(0.5*(lo + hi))
+    ax[0].plot(xg, ug, color=RED, lw=2, label='t = 1.6, weak solution with shock')
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('u'); ax[0].set_xlim(0, 2*np.pi)
+    ax[0].set_title('Inviscid: u0 = sin x, breaking at t_b = 1'); ax[0].legend(fontsize=7, loc='lower left')
+    # viscous solution through Cole-Hopf (spectral heat equation)
+    nu = 0.05; N = 1024; x = np.arange(N)*2*np.pi/N; k = np.fft.fftfreq(N, d=1.0/N)
+    phi0 = np.exp((np.cos(x) - 1)/(2*nu)); P0 = np.fft.fft(phi0)
+    for t, col in [(0, INK), (0.5, BLUE), (1.0, GREEN), (2.0, RED), (4.0, ORANGE)]:
+        Pt = P0*np.exp(-nu*k**2*t)
+        phi = np.real(np.fft.ifft(Pt)); phx = np.real(np.fft.ifft(1j*k*Pt))
+        ax[1].plot(x, -2*nu*phx/phi, color=col, label='t = %g' % t)
+    ax[1].set_xlabel('x'); ax[1].set_ylabel('u'); ax[1].set_xlim(0, 2*np.pi)
+    ax[1].set_title('Viscous, nu = 0.05, exact via Cole-Hopf'); ax[1].legend(fontsize=8, loc='lower left')
+    # Riemann problem uL = 1, uR = 0: Taylor shock vs finite differences
+    L = 4.0; M = 800; dx = 2*L/M; xx = -L + (np.arange(M) + 0.5)*dx
+    for nu_, col in [(0.02, BLUE), (0.1, RED)]:
+        u = 0.5 - 0.5*np.tanh(xx/(4*nu_)); t = 0.0; dt = 0.2*min(dx, dx*dx/nu_); T = 2.0
+        while t < T - 1e-12:
+            F = 0.5*u**2
+            Fp = np.where(u[:-1] + u[1:] > 0, F[:-1], F[1:])
+            diff = nu_*(u[2:] - 2*u[1:-1] + u[:-2])/dx**2
+            u[1:-1] = u[1:-1] - dt/dx*(Fp[1:] - Fp[:-1]) + dt*diff; t += dt
+        ax[2].plot(xx, 0.5 - 0.5*np.tanh((xx - 0.5*T)/(4*nu_)), color=col, label='Taylor shock, nu = %g' % nu_)
+        ax[2].plot(xx[::12], u[::12], 'o', ms=3, color=col, alpha=0.7)
+    ax[2].plot([], [], 'o', color=GREY, label='finite differences')
+    ax[2].axvline(1.0, color='gray', ls=':', lw=1, label='shock position s t = 1 (s = 1/2)')
+    ax[2].set_xlim(-1, 3); ax[2].set_xlabel('x'); ax[2].set_ylabel('u')
+    ax[2].set_title('Riemann problem uL = 1, uR = 0 at t = 2'); ax[2].legend(fontsize=7, loc='lower left')
+    plt.tight_layout()
+    save('XC09-1-burgers-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
