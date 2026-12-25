@@ -3256,3 +3256,6 @@ Status: proposed, not yet edited.
 ## 827. Время релаксации
 (ru.wikipedia) The ru.wikipedia article "Время релаксации" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard references (Landau–Lifshitz; Ashcroft–Mermin; Eigen; Binney–Tremaine; Abragam) with the related en.wikipedia article "Relaxation (physics)" (seen via a mirror) as a guide to scope.
 Status: proposed, not yet edited.
+
+## 828. Метод Хартри — Фока — Боголюбова
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ring–Schuck, Blaizot–Ripka, Bogoliubov 1958) and no line-by-line comparison was possible.

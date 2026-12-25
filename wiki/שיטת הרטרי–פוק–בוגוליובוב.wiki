@@ -1,0 +1,95 @@
+'''שיטת הרטרי–פוק–בוגוליובוב''' (HFB) היא שיטה בתורת [[בעיית הגופים הרבים|הגופים הרבים]] הקוונטית שמכלילה את [[שיטת הרטרי–פוק]] כך שתכלול '''התאמה''' (pairing) בין חלקיקים, כמו ב[[תורת BCS]] של [[מוליכות-על]]. בשיטת הרטרי–פוק פונקציית הגל היא [[דטרמיננטת סלייטר]] — כל חלקיק נע בשדה הממוצע של האחרים. בשיטת HFB פונקציית הגל היא '''ואקום של קוואזי-חלקיקים''': מצב שמוגדר על ידי כך שאופרטורי השמדה של קוואזי-חלקיקים מאפסים אותו, כאשר כל קוואזי-חלקיק הוא צירוף של חלקיק ושל "חור" ([[טרנספורמציית בוגוליובוב]]). בכך השיטה מתארת בתוך מסגרת אחת גם את השדה הממוצע ("הרטרי–פוק") וגם את שדה ההתאמה ("בוגוליובוב").
+
+את השיטה פיתח [[ניקולאי בוגוליובוב]] בשנים 1958–1959, כהכללה של תורת BCS (1957) ושל טרנספורמציית הקוואזי-חלקיקים שלו עצמו. כמעט באותו זמן הציעו [[אגה בוהר]], [[בן מוטלסון]] ודייוויד פיינס (1958) שגם ב[[גרעין האטום]] יש התאמה בין נוקלאונים, וספרטק בליאייב (1959) יישם את הרעיונות לגרעינים. כיום HFB היא הבסיס של [[תורת פונקציונל הצפיפות]] הגרעינית, שבה מחשבים מסות, צורות ורדיוסים של אלפי גרעינים.
+
+[[קובץ:XH07-1-hfb.svg|ממוזער|900px|משמאל: אכלוס המצבים החד-חלקיקיים <math>v^2 = \tfrac12(1 - (\varepsilon - \lambda)/E)</math> סביב [[אנרגיית פרמי|רמת פרמי]] לכמה ערכים של פער ההתאמה <math>\Delta</math>: בלי התאמה (הרטרי–פוק) מתקבלת מדרגה חדה, וההתאמה "מורחת" את פני פרמי על פני תחום ברוחב של כמה <math>\Delta</math>. במרכז: אנרגיית הקוואזי-חלקיק <math>E = \sqrt{(\varepsilon - \lambda)^2 + \Delta^2}</math>: גם הקרובים ביותר לרמת פרמי דורשים לפחות <math>\Delta</math> כדי להיווצר. מימין: קליפה מנוונת עם 6 זוגות מצבים (<math>j = 11/2</math>) והתאמה קבועה <math>G</math>: הפער ותנודות מספר החלקיקים כפונקציה של מספר החלקיקים בקליפה.]]
+
+== רקע: מהרטרי–פוק להתאמה ==
+בשיטת הרטרי–פוק מחפשים את דטרמיננטת הסלייטר בעלת האנרגיה הנמוכה ביותר. התוצאה היא חלקיקים בלתי תלויים שנעים בפוטנציאל ממוצע, ובמצב היסוד <math>N</math> המצבים הנמוכים ביותר מאוכלסים (<math>v^2 = 1</math>) וכל השאר ריקים (<math>v^2 = 0</math>). השיטה מצליחה בהסבר של [[מודל הקליפות]] הגרעיני ושל מבנה האטומים, אבל היא מחמיצה תופעה חשובה: '''התאמה''' של שני פרמיונים בעלי תנע זוויתי הפוך (במצבים <math>k</math> ו-<math>\bar k</math>, תמונת היפוך הזמן של <math>k</math>), שנמשכים זה לזה. בגרעינים הסימנים לכך הם:
+* '''אפקט זוגי–אי-זוגי במסות:''' גרעינים עם מספר זוגי של נייטרונים (או פרוטונים) קשורים חזק יותר משכניהם האי-זוגיים;
+* '''פער בספקטרום:''' בגרעינים זוגיים–זוגיים העירור הראשון שאינו קולקטיבי נמצא באנרגיה של כ-2 מגה-אלקטרון-וולט, הרבה מעל המרווח בין רמות חד-חלקיקיות;
+* '''מומנט ההתמד''' של גרעינים מעוותים קטן מערך הגוף הקשיח — כמו ב[[נוזל-על]].
+ב-BCS (וב-HFB) מתארים זאת במצב שבו כל זוג <math>(k, \bar k)</math> מאוכלס בהסתברות <math>v_k^2</math> וריק בהסתברות <math>u_k^2</math>:
+:<math>|\text{BCS}\rangle = \prod_{k>0}\left(u_k + v_kc_k^\dagger c_{\bar k}^\dagger\right)|0\rangle.</math>
+
+== טרנספורמציית בוגוליובוב ==
+'''ההגדרה.''' אופרטורי הקוואזי-חלקיקים <math>\beta_k</math> הם צירופים ליניאריים של אופרטורי ההשמדה '''והיצירה''' של החלקיקים:
+:<math>\beta_k = \sum_l\left(U_{lk}^*c_l + V_{lk}^*c_l^\dagger\right),\qquad \beta_k^\dagger = \sum_l\left(U_{lk}c_l^\dagger + V_{lk}c_l\right).</math>
+'''תנאי קנוניות.''' כדי ש-<math>\beta</math> יהיו פרמיונים (<math>\{\beta_k, \beta_{k'}^\dagger\} = \delta_{kk'}</math> ו-<math>\{\beta_k, \beta_{k'}\} = 0</math>), המטריצה <math>\mathcal W = \begin{pmatrix}U & V^*\\ V & U^*\end{pmatrix}</math> חייבת להיות יוניטרית:
+:<math>U^\dagger U + V^\dagger V = 1,\qquad U^{\mathsf T}V + V^{\mathsf T}U = 0.</math>
+'''דוגמה: BCS.''' בבסיס המתאים (הבסיס הקנוני) הטרנספורמציה מצמידה רק את <math>k</math> ל-<math>\bar k</math>: <math>\beta_k = u_kc_k - v_kc_{\bar k}^\dagger</math>. אז <math>\{\beta_k, \beta_k^\dagger\} = u_k^2\{c_k, c_k^\dagger\} + v_k^2\{c_{\bar k}^\dagger, c_{\bar k}\} = u_k^2 + v_k^2</math>, ולכן התנאי הוא פשוט <math>u_k^2 + v_k^2 = 1</math>.
+
+'''מטריצות הצפיפות.''' המצב HFB <math>|\Phi\rangle</math> מוגדר על ידי <math>\beta_k|\Phi\rangle = 0</math> לכל <math>k</math>. כל המידע עליו נמצא בשתי מטריצות:
+:<math>\rho_{ll'} = \langle\Phi|c_{l'}^\dagger c_l|\Phi\rangle = (V^*V^{\mathsf T})_{ll'},\qquad \kappa_{ll'} = \langle\Phi|c_{l'}c_l|\Phi\rangle = (V^*U^{\mathsf T})_{ll'}.</math>
+<math>\rho</math> היא מטריצת הצפיפות הרגילה, ו-<math>\kappa</math> היא '''טנזור ההתאמה''' ("פונקציית הגל של הזוגות"). בהרטרי–פוק <math>\kappa = 0</math>. את שתיהן מאחדים ב'''מטריצת הצפיפות המוכללת'''
+:<math>\mathcal R = \begin{pmatrix}\rho & \kappa\\ -\kappa^* & 1 - \rho^*\end{pmatrix},\qquad \mathcal R^2 = \mathcal R,</math>
+והתנאי <math>\mathcal R^2 = \mathcal R</math> (הטלה) הוא הניסוח של כך ש-<math>|\Phi\rangle</math> הוא ואקום של קוואזי-חלקיקים, בדיוק כמו ש-<math>\rho^2 = \rho</math> מאפיין דטרמיננטת סלייטר.
+
+== משוואות HFB ==
+'''הפונקציונל.''' להמילטוניאן עם אנרגיה קינטית <math>t</math> ואינטראקציה דו-גופית <math>\bar v</math> (מנוגדת-סימטרית), האנרגיה במצב HFB היא
+:<math>E[\rho, \kappa] = \operatorname{Tr}(t\rho) + \tfrac12\operatorname{Tr}(\Gamma\rho) - \tfrac12\operatorname{Tr}(\Delta\kappa^*),</math>
+עם '''השדה הממוצע''' <math>\Gamma_{ll'} = \sum_{mm'}\bar v_{lm'l'm}\rho_{mm'}</math> ו'''שדה ההתאמה''' <math>\Delta_{ll'} = \tfrac12\sum_{mm'}\bar v_{ll'mm'}\kappa_{mm'}</math>.
+'''האילוץ.''' מצב HFB אינו מצב עצמי של מספר החלקיקים (ראו להלן), ולכן מקבעים את הממוצע <math>\langle\hat N\rangle = N</math> בעזרת [[כופל לגרנז']] <math>\lambda</math> — '''הפוטנציאל הכימי'''.
+'''הווריאציה.''' דורשים <math>\delta(E - \lambda\langle\hat N\rangle) = 0</math> תחת השינויים שמשמרים את <math>\mathcal R^2 = \mathcal R</math>. התוצאה היא בעיית ערכים עצמיים:
+:<math>\begin{pmatrix}h - \lambda & \Delta\\ -\Delta^* & -(h - \lambda)^*\end{pmatrix}\begin{pmatrix}U_k\\ V_k\end{pmatrix} = E_k\begin{pmatrix}U_k\\ V_k\end{pmatrix},\qquad h = t + \Gamma.</math>
+אלה '''משוואות HFB''': <math>h</math> ו-<math>\Delta</math> תלויים ב-<math>\rho</math> וב-<math>\kappa</math>, ואלה תלויים בפתרונות <math>U, V</math> — ולכן פותרים באיטרציה, כמו בהרטרי–פוק. הערכים העצמיים <math>E_k \ge 0</math> הם אנרגיות הקוואזי-חלקיקים. במרחב המיקום, עם אינטראקציה מקומית, אותן משוואות נקראות [[משוואות בוגוליובוב–דה ז'ן]].
+
+== גבול BCS: גזירה מלאה ==
+כשההתאמה פועלת רק בין <math>k</math> ל-<math>\bar k</math>, משוואות HFB מתפרקות לבעיות של 2×2, אחת לכל זוג.
+'''שלב 1.''' לכל <math>k</math>: <math>\begin{pmatrix}\xi_k & \Delta_k\\ \Delta_k & -\xi_k\end{pmatrix}\begin{pmatrix}u_k\\ v_k\end{pmatrix} = E_k\begin{pmatrix}u_k\\ v_k\end{pmatrix}</math>, עם <math>\xi_k = \varepsilon_k - \lambda</math>.
+'''שלב 2 — הערך העצמי.''' הדטרמיננטה: <math>(\xi_k - E)(-\xi_k - E) - \Delta_k^2 = 0</math>, ולכן
+:<math>E_k = \sqrt{\xi_k^2 + \Delta_k^2}.</math>
+'''שלב 3 — הווקטור העצמי.''' מהשורה הראשונה, <math>v_k/u_k = (E_k - \xi_k)/\Delta_k</math>. עם <math>u_k^2 + v_k^2 = 1</math>:
+:<math>u_k^2 = \frac12\left(1 + \frac{\xi_k}{E_k}\right),\qquad v_k^2 = \frac12\left(1 - \frac{\xi_k}{E_k}\right).</math>
+בדיקה: <math>u_k^2 + v_k^2 = 1</math>, ו-<math>(2u_kv_k)^2 = 1 - \xi_k^2/E_k^2 = \Delta_k^2/E_k^2</math>, כלומר <math>u_kv_k = \Delta_k/(2E_k)</math>.
+'''שלב 4 — משוואת הפער.''' עם התאמה קבועה <math>G</math> (כל מטריצות ההתאמה שוות ל-<math>-G</math>), <math>\Delta = G\sum_{k>0}u_kv_k</math>, ולכן
+:<math>\Delta = \frac G2\sum_{k>0}\frac{\Delta}{\sqrt{(\varepsilon_k - \lambda)^2 + \Delta^2}}\quad\Rightarrow\quad 1 = \frac G2\sum_{k>0}\frac{1}{E_k},</math>
+יחד עם תנאי מספר החלקיקים <math>N = 2\sum_{k>0}v_k^2</math>.
+
+=== דוגמה מחושבת: קליפה מנוונת ===
+נתבונן בקליפה אחת עם <math>\Omega</math> זוגות מצבים (לקליפה בעלת תנע זוויתי <math>j</math>, <math>\Omega = j + \tfrac12</math>), כולם באותה אנרגיה, ובה <math>N</math> חלקיקים.
+# מכיוון שכל המצבים שקולים, <math>v_k^2 = v^2</math> לכולם, ומתנאי המספר <math>v^2 = N/(2\Omega)</math>.
+# הפער: <math>\Delta = G\Omega uv = G\Omega\sqrt{v^2(1 - v^2)}</math>, ובהצבה:
+:<math>\Delta^2 = G^2\Omega^2\cdot\frac{N}{2\Omega}\left(1 - \frac{N}{2\Omega}\right) = \frac{G^2}{4}N(2\Omega - N).</math>
+# '''מספרית''' לקליפה <math>j = 11/2</math> (<math>\Omega = 6</math>) שמלאה עד חציה (<math>N = 6</math>): <math>\Delta^2 = \frac{G^2}{4}\cdot6\cdot6 = 9G^2</math>, כלומר <math>\Delta = 3G</math>. עם <math>G = 0.2\ \text{MeV}</math> (ערך טיפוסי לקליפה כזו), <math>\Delta = 0.6\ \text{MeV}</math>.
+# הפער מרבי בחצי הקליפה ומתאפס בקליפה ריקה או מלאה (החלונית הימנית באיור) — בהתאמה לכך שגרעינים "קסומים" (קליפות סגורות) אינם מראים התאמה.
+התוצאה המדויקת למודל הזה (שאפשר לפתור במדויק בשיטת ה[[סניוריטי]]) נותנת ערכים קרובים, וזו אחת הבדיקות של הקירוב.
+
+== שימור מספר החלקיקים ==
+מצב HFB הוא סופרפוזיציה של מצבים עם מספרים שונים של זוגות: בגלל זה ההתאמה יכולה להיות "קוהרנטית", אבל מספר החלקיקים אינו מוגדר. '''מידת הפיזור:''' במצב BCS,
+:<math>\langle(\Delta\hat N)^2\rangle = 4\sum_{k>0}u_k^2v_k^2.</math>
+'''בקליפה המנוונת:''' <math>4\Omega u^2v^2 = 4\Omega\cdot\frac{N}{2\Omega}\left(1 - \frac{N}{2\Omega}\right) = \frac{N(2\Omega - N)}{\Omega}</math>, ולמקרה <math>\Omega = N = 6</math>: <math>\langle(\Delta N)^2\rangle = 6</math>, כלומר סטיית תקן של <math>\sqrt6 \approx 2.4</math> חלקיקים — כמעט חצי מ-<math>N</math>. בגרעינים כבדים עם מאות נוקלאונים הפיזור היחסי קטן, אבל במערכות קטנות הוא משמעותי. מתקנים זאת ב'''הטלה על מספר חלקיקים''' (לפני הווריאציה או אחריה), או בשיטה המקורבת של ליפקין–נוגאמי.
+
+== הקשר לניסוי: אפקט זוגי–אי-זוגי ==
+בגרעין עם מספר אי-זוגי של נייטרונים, נייטרון אחד אינו מותאם, והוא קוואזי-חלקיק בעל אנרגיה של לפחות <math>\Delta</math>. לכן אנרגיית הקשר שלו נמוכה בכ-<math>\Delta</math> מהממוצע של שני שכניו הזוגיים. הנוסחה בת שלוש הנקודות
+:<math>\Delta^{(3)}(N) = \frac{(-1)^N}{2}\left[B(N - 1) - 2B(N) + B(N + 1)\right],</math>
+כאשר <math>B</math> היא [[אנרגיית קשר|אנרגיית הקשר]], נותנת ערכים שמתאימים בקירוב לכלל האצבע <math>\Delta \approx 12/\sqrt A\ \text{MeV}</math>. '''דוגמה:''' לגרעין עם <math>A = 120</math> (באזור הבדיל), <math>\Delta \approx 12/10.95 = 1.10\ \text{MeV}</math>. בחישובי HFB מכוונים את עוצמת אינטראקציית ההתאמה כך שישחזרו את הפערים האלה.
+
+== שימושים ==
+* '''פונקציונל צפיפות גרעיני:''' חישובי HFB עם אינטראקציות אפקטיביות (סקירם, גוני) משחזרים מסות של כאלפיים גרעינים ידועים בדיוק של כמה מאות קילו-אלקטרון-וולט, ומשמשים לחיזוי מסות של גרעינים לא ידועים — הקלט הנדרש לחישובי [[נוקלאוסינתזה]] בתהליך r.
+* '''קווי הנזילה:''' ליד [[קו הנזילה]] של נייטרונים, נייטרונים במצבים קשורים חלש מתאמים עם מצבים ברצף; HFB במרחב המיקום הוא הכלי הסטנדרטי לתאר זאת.
+* '''כוכבי נייטרונים:''' ה[[נוזל-על]] של נייטרונים בקרום של [[כוכב נייטרונים|כוכבי נייטרונים]] מתואר במשוואות HFB או בוגוליובוב–דה ז'ן, וקשור לתופעת ה"גליצ'ים" בסיבוב של פולסרים.
+* '''גזים אטומיים קרים:''' גזי פרמיונים קרים עם אינטראקציה מתכווננת (תהודת פשבך) מתוארים במשוואות המקבילות, במעבר בין BCS ל[[עיבוי בוזה–איינשטיין]] של מולקולות.
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/HartreeFockBogoliubov.lean HartreeFockBogoliubov.lean]. '''אין בקובץ אקסיומה ניסיונית''': HFB היא שיטה וריאציונית, והתוצאות שלה מושוות לנתונים דרך אינטראקציות אפקטיביות עם פרמטרים מותאמים רבים, ולא דרך מספר אחד. מה שהוכח: <math>u^2 + v^2 = 1</math> ו-<math>(2uv)^2 = \Delta^2/E^2</math> כשמשתמשים ב-<math>u^2 = \tfrac12(1 + \xi/E)</math>, <math>v^2 = \tfrac12(1 - \xi/E)</math> ו-<math>E^2 = \xi^2 + \Delta^2</math>; הנוסחה <math>\Delta^2 = \frac{G^2}{4}N(2\Omega - N)</math> לקליפה מנוונת והמקרה <math>\Delta^2 = 9G^2</math>; ונוסחת פיזור מספר החלקיקים <math>N(2\Omega - N)/\Omega</math> והערך 6 בדוגמה.
+
+== ראו גם ==
+* [[שיטת הרטרי–פוק]]
+* [[טרנספורמציית בוגוליובוב]]
+* [[תורת BCS]]
+* [[משוואות בוגוליובוב–דה ז'ן]]
+* [[מודל הקליפות הגרעיני]]
+* [[אנרגיית התאמה]]
+
+== מקורות ==
+* N. N. Bogoliubov, "On a new method in the theory of superconductivity", ''Il Nuovo Cimento'' 7 (1958) 794–805.
+* N. N. Bogoliubov, "On a variational principle in the many-body problem", ''Soviet Physics Doklady'' 3 (1958) 292.
+* A. Bohr, B. R. Mottelson, D. Pines, "Possible analogy between the excitation spectra of nuclei and those of the superconducting metallic state", ''Physical Review'' 110 (1958) 936.
+* S. T. Belyaev, "Effect of pairing correlations on nuclear properties", ''Matematisk-fysiske Meddelelser'' 31 (1959) 11.
+* P. Ring, P. Schuck, ''The Nuclear Many-Body Problem'', Springer, 1980, פרקים 6–7.
+* J.-P. Blaizot, G. Ripka, ''Quantum Theory of Finite Systems'', MIT Press, 1986.
+* M. Bender, P.-H. Heenen, P.-G. Reinhard, "Self-consistent mean-field models for nuclear structure", ''Reviews of Modern Physics'' 75 (2003) 121.
+
+[[קטגוריה:פיזיקה גרעינית]]
+[[קטגוריה:בעיית הגופים הרבים]]

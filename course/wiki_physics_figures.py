@@ -42159,6 +42159,29 @@ def _xg18():
     plt.tight_layout()
     save('XG18-1-relaxation-time')
 
+@fig('XH07-1-hfb')
+def _xh07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    xi = np.linspace(-5, 5, 400)
+    for D, col in [(0.01, GREY), (0.5, BLUE), (1.0, GREEN), (2.0, RED)]:
+        E = np.sqrt(xi**2 + D**2)
+        ax[0].plot(xi, 0.5*(1 - xi/E), color=col, label='Delta = %g MeV' % D if D > 0.05 else 'Delta -> 0 (Hartree-Fock step)')
+    ax[0].set_xlabel('single-particle energy eps - lambda (MeV)'); ax[0].set_ylabel('occupation v^2')
+    ax[0].set_title('Smearing of the Fermi surface by pairing'); ax[0].legend(fontsize=7.5)
+    D = 1.2
+    ax[1].plot(xi, np.sqrt(xi**2 + D**2), color=BLUE, label='E = sqrt((eps - lambda)^2 + Delta^2)')
+    ax[1].plot(xi, np.abs(xi), color=GREY, ls='--', label='no pairing: |eps - lambda|')
+    ax[1].axhline(D, color=RED, ls=':', label='gap Delta = 1.2 MeV (about 12/sqrt(A), A = 100)')
+    ax[1].set_xlabel('eps - lambda (MeV)'); ax[1].set_ylabel('quasiparticle energy (MeV)')
+    ax[1].set_title('Quasiparticle spectrum'); ax[1].legend(fontsize=7.5)
+    Om = 6; N = np.arange(0, 13)
+    ax[2].plot(N, 0.5*np.sqrt(N*(2*Om - N)), 'o-', color=BLUE, label='Delta / G = sqrt(N (2 Omega - N)) / 2')
+    ax[2].plot(N, N*(2*Om - N)/Om, 's--', color=RED, label='number fluctuation <dN^2> = N (2 Omega - N) / Omega')
+    ax[2].set_xlabel('number of particles N in a j = 11/2 shell (Omega = 6)'); ax[2].set_ylabel('value')
+    ax[2].set_title('Degenerate shell with constant pairing G'); ax[2].legend(fontsize=7.5, loc='upper left')
+    plt.tight_layout()
+    save('XH07-1-hfb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
