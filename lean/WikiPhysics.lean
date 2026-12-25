@@ -893,3 +893,4 @@ import WikiPhysics.MoshinskyAtom
 import WikiPhysics.MechanicalEquivalentHeat
 import WikiPhysics.PlasmaDiffusion
 import WikiPhysics.MagneticFocusing
+import WikiPhysics.QuantumGas
