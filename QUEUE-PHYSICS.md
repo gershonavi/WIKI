@@ -839,7 +839,7 @@
 - [x] Categorical quantum mechanics
 - [x] Cathodoluminescence
 - [x] Catoptrics
-- [ ] Cauchy horizon
+- [x] Cauchy horizon
 - [ ] Cauchy momentum equation
 - [ ] Cauchy number
 - [ ] Cauchy surface

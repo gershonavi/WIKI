@@ -38206,6 +38206,41 @@ def _xc07():
     plt.tight_layout()
     save('XC07-1-buffer-gas-trap')
 
+@fig('XE14-1-cauchy-horizon')
+def _xe14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0.05, 4, 800)
+    for q, c in [(0.0, GREY), (0.6, BLUE), (0.9, GREEN), (1.0, RED)]:
+        f = 1 - 2 / r + q**2 / r**2
+        ax[0].plot(r, f, color=c, lw=2, label='Q/M = %.1f' % q)
+        if 0 < q <= 1:
+            s = np.sqrt(1 - q * q)
+            ax[0].plot([1 + s, 1 - s], [0, 0], 'o', color=c)
+    ax[0].axhline(0, color='k', lw=0.8); ax[0].set_ylim(-3, 3)
+    ax[0].annotate('r- = 0.2 M\n(Cauchy horizon)', (0.2, 0), textcoords='offset points', xytext=(10, 35), fontsize=8)
+    ax[0].annotate('r+ = 1.8 M\n(event horizon)', (1.8, 0), textcoords='offset points', xytext=(10, -40), fontsize=8)
+    ax[0].set_xlabel('r / M'); ax[0].set_ylabel('f(r) = 1 - 2M/r + Q^2/r^2')
+    ax[0].set_title('Reissner-Nordstrom metric function'); ax[0].legend(fontsize=8, loc='lower right')
+    q = np.linspace(0, 1, 300); s = np.sqrt(1 - q**2)
+    rp, rm = 1 + s, 1 - s
+    ax[1].plot(q, rp, color=RED, lw=2, label='r+ = M + sqrt(M^2 - Q^2)')
+    ax[1].plot(q, rm, color=BLUE, lw=2, label='r- = M - sqrt(M^2 - Q^2)')
+    a2 = ax[1].twinx()
+    with np.errstate(divide='ignore', invalid='ignore'):
+        a2.semilogy(q[1:-1], ((rp - rm) / (2 * rm**2))[1:-1], color=BLUE, ls='--', label='kappa- (inner)')
+        a2.semilogy(q[1:-1], ((rp - rm) / (2 * rp**2))[1:-1], color=RED, ls='--', label='kappa+ (outer)')
+    a2.set_ylabel('surface gravity x M (dashed)')
+    ax[1].set_xlabel('Q / M  (or a / M for Kerr)'); ax[1].set_ylabel('horizon radius / M')
+    ax[1].set_title('The two horizons merge at extremality'); ax[1].legend(fontsize=8, loc='center left'); a2.legend(fontsize=8, loc='upper right')
+    v = np.linspace(2, 80, 400)
+    for km, c in [(0.25, GREEN), (0.5, BLUE), (1.0, RED)]:
+        ax[2].semilogy(v, v**-12 * np.exp(km * v), color=c, lw=2, label='kappa- M = %g' % km)
+    ax[2].set_xlabel('advanced time v (units of M, schematic)'); ax[2].set_ylabel('blueshifted flux ~ v^-p exp(kappa- v), p = 12')
+    ax[2].axvline(12, color=RED, ls=':'); ax[2].text(13, 1e-10, 'minimum at v = p / kappa-', fontsize=8, color=RED)
+    ax[2].set_title('Power-law tail vs exponential blueshift (schematic)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE14-1-cauchy-horizon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

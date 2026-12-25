@@ -2632,3 +2632,9 @@
 - The article explains that N₂ is chosen because its electronic excitation lies below the positronium-formation threshold, but gives neither number; for N₂ the threshold is E_ion − 6.8 eV ≈ 8.78 eV and the a¹Π_g excitation is ≈ 8.6 eV.
 - It mentions that the final-stage lifetime is "typically 100 seconds or less" without saying that this follows from Γ = π r₀² c n Z_eff at ~10⁻⁶ torr; a sentence with the formula would make the claim checkable.
 - Status: proposed, not yet edited.
+
+## 707. Cauchy horizon
+- The lead defines a Cauchy horizon as a boundary with "closed space-like geodesics on one side and closed time-like geodesics on the other"; that describes Misner/Taub–NUT-type chronology horizons, not Cauchy horizons in general (e.g. the inner Reissner–Nordström horizon, the article's own main example, has no closed timelike curves outside the maximal analytic extension's identifications). The general definition is the boundary H⁺(S) of the domain of dependence D⁺(S).
+- "In 2018 it was shown that ... strong cosmic censorship is false" overstates the Dafermos–Luk result: it disproves the C⁰ formulation for (near-)Kerr; the Christodoulou (L²-Christoffel) formulation is still believed to hold in asymptotically flat spacetimes.
+- The sentence on the radial coordinate decreasing "until it reaches" a value is missing that value in the rendered text.
+- Status: proposed, not yet edited.
