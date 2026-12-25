@@ -51,7 +51,9 @@ theorem best_glide_example :
     (24 : ℝ) ^ 2 < 15 * Real.pi / (4 * 0.02) ∧ 15 * Real.pi / (4 * 0.02) < (24.5 : ℝ) ^ 2 := by
   have p1 := Real.pi_gt_d2
   have p2 := Real.pi_lt_d2
-  constructor <;> nlinarith
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
 
 theorem hover_example :
     (0.050 : ℝ) ^ 2 < (0.004 * 9.81) ^ 3 / (2 * 1.225 * (Real.pi * 0.055 ^ 2)) ∧
