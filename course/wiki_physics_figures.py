@@ -40355,6 +40355,47 @@ def _xf20():
     plt.tight_layout()
     save('XF20-1-charge-invariance')
 
+@fig('XJ08-1-tunnel-paradox')
+def _xj08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hbar = 1.054571817e-34; me = 9.1093837e-31; eV = 1.602176634e-19
+    E = 1.0; V = 2.0; d = 0.5e-9
+    k = np.sqrt(2*me*E*eV)/hbar; kap = np.sqrt(2*me*(V - E)*eV)/hbar
+    M = np.array([[1, -1, -1, 0], [1j*k, -kap, kap, 0],
+                  [0, np.exp(kap*d), np.exp(-kap*d), -np.exp(1j*k*d)],
+                  [0, kap*np.exp(kap*d), -kap*np.exp(-kap*d), -1j*k*np.exp(1j*k*d)]], dtype=complex)
+    rhs = np.array([-1, -1j*k, 0, 0], dtype=complex)
+    # unknowns r, A, B, t with psi_left = e^{ikx} + r e^{-ikx}
+    M[0, 0] = 1; M[1, 0] = -1j*k
+    r, A, B, t = np.linalg.solve(M, rhs)
+    x = np.linspace(-1.5e-9, 2e-9, 900)
+    psi = np.where(x < 0, np.exp(1j*k*x) + r*np.exp(-1j*k*x),
+                   np.where(x < d, A*np.exp(kap*x) + B*np.exp(-kap*x), t*np.exp(1j*k*x)))
+    ax[0].plot(x*1e9, np.abs(psi)**2, color=BLUE, label='|psi|^2')
+    ax[0].axvspan(0, d*1e9, color='gray', alpha=0.2, label='barrier 2 eV')
+    ax[0].axvline(1/(2*kap)*1e9, color=RED, ls='--', label='penetration depth 1/(2 kappa)')
+    ax[0].set_xlabel('x (nm)'); ax[0].set_title(f'Electron 1 eV, |t|^2 = {abs(t)**2:.3f}'); ax[0].legend(fontsize=8)
+    dx = np.logspace(-11.5, -9, 200)
+    Em = (hbar/(2*dx))**2/(2*me)/eV
+    ax[1].loglog(dx*1e9, Em, color=BLUE, label='(hbar / 2 dx)^2 / 2m')
+    ax[1].axhline(V - E, color=RED, ls='--', label='missing energy V - E = 1 eV')
+    ax[1].axvline(1/(2*kap)*1e9, color='gray', ls=':', label='dx = 1/(2 kappa) = 0.098 nm')
+    ax[1].set_xlabel('localisation dx (nm)'); ax[1].set_ylabel('energy given by the measurement (eV)')
+    ax[1].set_title('Price of finding it inside'); ax[1].legend(fontsize=8)
+    ds = np.linspace(0.05e-9, 3e-9, 200); taus = []
+    def phase(Ev, dd):
+        kk = np.sqrt(2*me*Ev*eV)/hbar; ka = np.sqrt(2*me*(V - Ev)*eV)/hbar
+        tt = np.exp(-1j*kk*dd)/(np.cosh(ka*dd) + 1j*(ka**2 - kk**2)/(2*kk*ka)*np.sinh(ka*dd))
+        return np.unwrap([np.angle(tt)])[0] + kk*dd
+    for dd in ds:
+        taus.append(hbar*(phase(E + 1e-6, dd) - phase(E - 1e-6, dd))/(2e-6*eV))
+    ax[2].plot(ds*1e9, np.array(taus)*1e15, color=BLUE, label='phase (group) delay')
+    ax[2].plot(ds*1e9, ds/(hbar*k/me)*1e15, '--', color='gray', label='d / v (free electron, 1 eV)')
+    ax[2].axhline(hbar/(E*eV)*1e15, color=RED, ls=':', label='Hartman limit hbar/E = 0.66 fs')
+    ax[2].set_xlabel('barrier width (nm)'); ax[2].set_ylabel('time (fs)'); ax[2].set_title('Hartman effect'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ08-1-tunnel-paradox')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

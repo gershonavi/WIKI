@@ -2980,3 +2980,8 @@
 ## 770. Charge invariance
 - The article asserts charge invariance but gives neither the argument (conservation ∂_μ j^μ = 0 plus the four-vector character of j^μ imply that the total charge is the same on every spacelike hyperplane) nor any experimental evidence, such as the neutrality of H₂ and He to ~10⁻²⁰ e (King 1960) despite the very different electron speeds in atoms.
 - Status: proposed, not yet edited.
+
+## 771. Парадокс туннельного эффекта
+- (ru.wikipedia) The resolution via the uncertainty principle can be made exact: localising the particle within the penetration depth Δx = 1/2κ gives Δp ≥ ħκ and an imparted energy ħ²κ²/2m = V − E, exactly the missing kinetic energy. The article should show this two-line computation, with a numerical example (1 eV electron, 2 eV barrier: δ = 0.098 nm).
+- (ru.wikipedia) The related tunnelling-time paradox (Hartman effect: the phase delay saturates at 2m/ħkκ, which is ħ/E for k = κ) and its resolution (reshaping of the transmitted packet; no superluminal signalling) deserve a section, with the experiments of Steinberg, Kwiat & Chiao (1993) and Ramos et al. (2020).
+- Status: proposed, not yet edited.
