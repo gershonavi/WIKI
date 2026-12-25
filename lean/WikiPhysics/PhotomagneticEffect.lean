@@ -24,6 +24,7 @@ theorem ttm_energy (G Te Tl P : ℝ) : (-G * (Te - Tl) + P) + G * (Te - Tl) = P 
 
 theorem electron_temperature (γ T0 Te U : ℝ) (hγ : 0 < γ) (hT : 0 ≤ Te)
     (h : γ / 2 * (Te ^ 2 - T0 ^ 2) = U) : Te = Real.sqrt (T0 ^ 2 + 2 * U / γ) := by
+  have hγ' : γ ≠ 0 := hγ.ne'
   have h2 : T0 ^ 2 + 2 * U / γ = Te ^ 2 := by
     rw [← h]; field_simp <;> ring
   rw [h2, Real.sqrt_sq hT]
