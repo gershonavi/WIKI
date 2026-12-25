@@ -41804,6 +41804,42 @@ def _xg15():
     plt.tight_layout()
     save('XG15-1-child-langmuir')
 
+@fig('XH04-1-lammert-experiment')
+def _xh04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # schematic: two discs, offset slit, beam
+    ax[0].plot([0, 0], [-1, 1], color=INK, lw=4); ax[0].plot([4, 4], [-1, 1], color=INK, lw=4)
+    ax[0].plot([-0.15, 0.15], [0, 0], color='white', lw=6)
+    ax[0].plot([3.85, 4.15], [0.35, 0.35], color='white', lw=6)
+    ax[0].annotate('', xy=(4, 0.0), xytext=(-1.5, 0), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5))
+    ax[0].text(-1.6, 0.1, 'Hg beam from oven', fontsize=8, color=BLUE)
+    ax[0].annotate('', xy=(4.1, 0.35), xytext=(4.1, 0.0), arrowprops=dict(arrowstyle='->', color=RED))
+    ax[0].text(4.25, 0.12, 'slit moves by\nphi = omega L / v', fontsize=8, color=RED)
+    ax[0].text(1.6, -0.25, 'L', fontsize=10)
+    ax[0].text(-0.4, -1.25, 'disc 1', fontsize=8); ax[0].text(3.6, -1.25, 'disc 2 (offset phi)', fontsize=8)
+    ax[0].text(0.2, 0.75, 'common shaft, angular speed omega', fontsize=8)
+    ax[0].set_xlim(-2, 6.5); ax[0].set_ylim(-1.5, 1.2); ax[0].axis('off')
+    ax[0].set_title('Velocity selector with two rotating slotted discs')
+    kB, u = 1.380649e-23, 1.66053906660e-27; m = 200.59*u; T = 400.0
+    v = np.linspace(0, 700, 500); a = m/(2*kB*T)
+    fl = v**3*np.exp(-a*v**2); fl /= fl.max()
+    mx = v**2*np.exp(-a*v**2); mx /= mx.max()
+    ax[1].plot(v, mx, color=GREY, ls='--', label='Maxwell (number density) ~ v^2 exp(-m v^2/2kT)')
+    ax[1].plot(v, fl, color=BLUE, label='beam flux ~ v^3 exp(-m v^2/2kT)')
+    ax[1].axvline(np.sqrt(3*kB*T/m), color=RED, ls=':', label='peak of flux: sqrt(3kT/m) = 223 m/s')
+    ax[1].set_xlabel('speed v (m/s), Hg at 400 K'); ax[1].set_ylabel('relative intensity')
+    ax[1].set_title('What the detector should see'); ax[1].legend(fontsize=7, loc='upper right')
+    L, phi = 0.4, np.radians(2.0)
+    w = np.linspace(1, 60, 400)
+    vsel = w*L/phi
+    sig = np.interp(vsel, v, fl)
+    ax[2].plot(w, sig, color=BLUE, label='transmitted signal vs omega (L = 0.4 m, phi = 2 deg)')
+    ax[2].axvline(19.46, color=RED, ls=':', label='omega = 19.5 rad/s selects 223 m/s')
+    ax[2].set_xlabel('angular speed omega (rad/s)'); ax[2].set_ylabel('detector signal (arb.)')
+    ax[2].set_title('Scanning the selector'); ax[2].legend(fontsize=7.5)
+    plt.tight_layout()
+    save('XH04-1-lammert-experiment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

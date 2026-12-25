@@ -3205,3 +3205,6 @@ Status: proposed, not yet edited.
 ## 815. Закон степени трёх вторых
 (ru.wikipedia) The ru.wikipedia article "Закон степени трёх вторых" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from the Great Russian Encyclopedia entry "Формула Ленгмюра", Child (1911), Langmuir (1913) and the review by Zhang et al. (Appl. Phys. Rev. 2017).
 Status: proposed, not yet edited.
+
+## 816. Опыт Ламмерта
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ramsey, Reif, Miller–Kusch) and no line-by-line comparison was possible.
