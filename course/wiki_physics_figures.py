@@ -40041,6 +40041,46 @@ def _xf14():
     plt.tight_layout()
     save('XF14-1-chappuis-absorption')
 
+@fig('XJ03-1-variable-phase')
+def _xj03():
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    U0 = 1.0; R = 1.0
+    U = lambda r: -U0 if r < R else 0.0
+    rr = np.linspace(1e-6, 2.0, 400)
+    for k, col in [(0.1, BLUE), (0.5, GREEN), (1.0, ORANGE), (2.0, RED)]:
+        s = solve_ivp(lambda r, d: [-(1/k)*U(r)*np.sin(k*r + d[0])**2], [1e-6, 2.0], [0.0], t_eval=rr,
+                      rtol=1e-10, atol=1e-12, max_step=0.002)
+        ax[0].plot(s.t, s.y[0], color=col, label=f'k = {k}')
+    ax[0].axvline(R, color='gray', ls=':')
+    ax[0].set_xlabel('r'); ax[0].set_ylabel('phase function delta(r)'); ax[0].set_title('Square well U0 = 1, R = 1')
+    ax[0].legend(fontsize=8)
+    ks = np.linspace(0.05, 4, 200)
+    K = np.sqrt(ks**2 + U0)
+    ex = np.arctan(ks/K*np.tan(K*R)) - ks*R
+    ex = np.where(ex < -1.0, ex + np.pi, ex)
+    born = U0/ks*(R/2 - np.sin(2*ks*R)/(4*ks))
+    ax[1].plot(ks, ex, color='black', label='exact')
+    kk = np.linspace(0.1, 4, 14); vp = []
+    for k in kk:
+        s = solve_ivp(lambda r, d: [-(1/k)*U(r)*np.sin(k*r + d[0])**2], [1e-9, R], [0.0], rtol=1e-10, atol=1e-12, max_step=0.002)
+        vp.append(s.y[0, -1])
+    ax[1].plot(kk, vp, 'o', color=BLUE, label='phase equation')
+    ax[1].plot(ks, born, '--', color=RED, label='Born approximation')
+    ax[1].set_xlabel('k'); ax[1].set_ylabel('s-wave phase shift'); ax[1].set_title('Phase shift'); ax[1].legend(fontsize=8)
+    rr2 = np.linspace(1e-4, 1.6, 2000)
+    for U0b, col in [(1.0, BLUE), (2.0, GREEN), (3.0, RED)]:
+        K0 = np.sqrt(U0b); rin = np.minimum(rr2, R)
+        ar = rin - np.tan(K0*rin)/K0
+        ar = np.where(np.abs(ar) > 8, np.nan, ar)
+        ax[2].plot(rr2, ar, color=col, label=f'U0 = {U0b}: a = {R*(1 - np.tan(K0*R)/(K0*R)):.3f}')
+    ax[2].axvline(np.pi/2/np.sqrt(3.0), color=RED, lw=0.6, ls='--')
+    ax[2].set_ylim(-8, 8); ax[2].axvline(R, color='gray', ls=':')
+    ax[2].set_xlabel('r'); ax[2].set_ylabel('scattering-length function a(r)'); ax[2].set_title("a' = U (r - a)^2")
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ03-1-variable-phase')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2927,3 +2927,9 @@
 - Reference to Hautefeuille & Chappuis (1880) in Comptes Rendus gives the page range as "552–525", which is impossible (end before start); it should be checked against the original (vol. 91).
 - The twilight effect would be clearer with a number: for 300 DU and σ(603 nm) = 5.23 × 10⁻²¹ cm² the vertical optical depth is only 0.042, but a tangent path through the 15–35 km layer is about 23 times longer (τ ≈ 1), which is why ozone colours the twilight sky.
 - Status: proposed, not yet edited.
+
+## 761. Метод фазовых функций
+- (ru.wikipedia) The derivation of the phase equation δ′ = −(U/k)sin²(kr + δ) from the ansatz u = A sin(kr + δ), u′ = kA cos(kr + δ) (variation of parameters) should be shown step by step, together with the amplitude equation A′/A = (U/2k) sin 2(kr + δ).
+- (ru.wikipedia) The low-energy limit a′ = U(r)(r − a)² for the scattering-length function, and the Born approximation as the first iterate, deserve explicit formulas.
+- (ru.wikipedia) A worked square-well example (exact δ = arctan[(k/K)tan KR] − kR vs the phase equation vs Born) and the remark that the phase equation automatically picks the continuous branch (Levinson's theorem) would make the article concrete.
+- Status: proposed, not yet edited.
