@@ -41493,6 +41493,38 @@ def _xh01():
     plt.tight_layout()
     save('XH01-1-decay-width')
 
+@fig('XK00-1-klimontovich-s-theorem')
+def _xk00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.linspace(0, 12, 6001); dE = E[1] - E[0]
+    norm = lambda w: w/(w.sum()*dE)
+    S = lambda f: -(f[f > 0]*np.log(f[f > 0])).sum()*dE
+    for a, col in [(-2, GREY), (0, BLUE), (2, GREEN), (4, RED)]:
+        ax[0].plot(E, norm(np.exp(a*E - E**2/2)), color=col, label='a = %g' % a)
+    ax[0].set_xlabel('oscillation energy E (units of sqrt(D/b))'); ax[0].set_ylabel('f(E)')
+    ax[0].set_title('Van der Pol generator: f ~ exp[(aE - bE^2/2)/D]'); ax[0].legend(fontsize=8)
+    f = norm(np.exp(2*E - E**2/2)); H0 = E**2/2
+    Dt = 5.1106; ft = norm(np.exp(-H0/Dt))
+    ax[1].plot(E, f, color=GREEN, label='state a = 2 (above threshold)')
+    ax[1].plot(E, norm(np.exp(-H0)), color=BLUE, ls='--', label='reference a0 = 0, D = 1')
+    ax[1].plot(E, ft, color=BLUE, label='reference renormalised, D~ = 5.11')
+    ax[1].set_xlabel('E'); ax[1].set_ylabel('f(E)'); ax[1].set_title('Same mean effective energy <bE^2/2>')
+    ax[1].legend(fontsize=8)
+    from scipy.optimize import brentq
+    av = np.linspace(0.05, 5, 60); dS = []; Sraw = []
+    S0 = S(norm(np.exp(-H0)))
+    for a in av:
+        fa = norm(np.exp(a*E - E**2/2)); tgt = (H0*fa).sum()*dE
+        D_ = brentq(lambda d: (H0*norm(np.exp(-H0/d))).sum()*dE - tgt, 0.5, 200)
+        dS.append(S(norm(np.exp(-H0/D_))) - S(fa)); Sraw.append(S(fa) - S0)
+    ax[2].plot(av, Sraw, color=GREY, ls='--', label='raw S(a) - S(0): looks "more chaotic"')
+    ax[2].plot(av, dS, color=RED, label='renormalised S~0 - S(a) >= 0: more ordered')
+    ax[2].axhline(0, color=INK, lw=0.6)
+    ax[2].set_xlabel('feedback parameter a (reference a0 = 0)'); ax[2].set_ylabel('entropy difference (nats)')
+    ax[2].set_title('S-theorem: entropy at equal mean energy'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK00-1-klimontovich-s-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3162,3 +3162,8 @@ Status: proposed, not yet edited.
 
 ## 805. Ширина распада
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (PDG, LEP Z-pole report, Griffiths) and no line-by-line comparison was possible.
+
+## 806. S-теорема Климонтовича
+- (ru.wikipedia) The article should state the consistency condition of the theorem explicitly: the state chosen as the reference ("physical chaos") must be the one whose renormalisation requires heating (effective noise temperature D̃ ≥ D); otherwise the roles are swapped. Without it the comparison is ambiguous (based on search snippets and the 1989 UFN abstract only; please verify against the article text).
+- (ru.wikipedia) A short proof would help: with ln f̃₀ linear in H_eff and equal mean effective energy, S̃₀ − S equals the relative (Kullback–Leibler) entropy of f with respect to f̃₀, which is non-negative by the Gibbs inequality.
+- Status: proposed, not yet edited.
