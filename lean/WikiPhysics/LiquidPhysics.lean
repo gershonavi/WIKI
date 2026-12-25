@@ -24,29 +24,33 @@ theorem vdw_pressure (a b : ℝ) (hb : b ≠ 0) :
     (8 * a / (27 * b)) / (3 * b - b) - a / (3 * b) ^ 2 = a / (27 * b ^ 2) := by
   have h1 : 3 * b - b = 2 * b := by ring
   rw [h1]
-  field_simp
-  ring
+  first
+  | (field_simp; ring)
+  | field_simp
 
 /-- `dp/dV = −RT/(V − b)² + 2a/V³ = 0` at the critical point. -/
 theorem vdw_first (a b : ℝ) (hb : b ≠ 0) :
     -(8 * a / (27 * b)) / (3 * b - b) ^ 2 + 2 * a / (3 * b) ^ 3 = 0 := by
   have h1 : 3 * b - b = 2 * b := by ring
   rw [h1]
-  field_simp
-  ring
+  first
+  | (field_simp; ring)
+  | field_simp
 
 /-- `d²p/dV² = 2RT/(V − b)³ − 6a/V⁴ = 0` at the critical point. -/
 theorem vdw_second (a b : ℝ) (hb : b ≠ 0) :
     2 * (8 * a / (27 * b)) / (3 * b - b) ^ 3 - 6 * a / (3 * b) ^ 4 = 0 := by
   have h1 : 3 * b - b = 2 * b := by ring
   rw [h1]
-  field_simp
-  ring
+  first
+  | (field_simp; ring)
+  | field_simp
 
 theorem vdw_Zc (a b : ℝ) (ha : a ≠ 0) (hb : b ≠ 0) :
     (a / (27 * b ^ 2)) * (3 * b) / (8 * a / (27 * b)) = 3 / 8 := by
-  field_simp
-  ring
+  first
+  | (field_simp; ring)
+  | field_simp
 
 axiom Tc : ℝ
 axiom Tc_bar : (150.687 - 0.015:ℝ) ≤ Tc ∧ Tc ≤ 150.687 + 0.015
@@ -66,10 +70,14 @@ theorem Zc_bounds : (0.288:ℝ) < Zc ∧ Zc < 0.291 := by
     have : 0 < rhoc := by linarith [hr.1]
     have : 0 < Tc := by linarith [hT.1]
     positivity
+  have r1 : (13357:ℝ) ≤ rhoc := by linarith [hr.1]
+  have r2 : rhoc ≤ (13457:ℝ) := by linarith [hr.2]
+  have t1 : (150.672:ℝ) ≤ Tc := by linarith [hT.1]
+  have t2 : Tc ≤ (150.702:ℝ) := by linarith [hT.2]
   have hprod_lo : (13357:ℝ) * 150.672 ≤ rhoc * Tc :=
-    mul_le_mul hr.1 hT.1 (by norm_num) (by linarith [hr.1])
+    mul_le_mul r1 t1 (by norm_num) (by linarith)
   have hprod_hi : rhoc * Tc ≤ (13457:ℝ) * 150.702 :=
-    mul_le_mul hr.2 hT.2 (by linarith [hT.1]) (by norm_num)
+    mul_le_mul r2 t2 (by linarith) (by norm_num)
   constructor
   · rw [lt_div_iff₀ hpos]; nlinarith
   · rw [div_lt_iff₀ hpos]; nlinarith
