@@ -900,3 +900,4 @@ import WikiPhysics.ElectronGasMagnetism
 import WikiPhysics.WaterPhaseDiagram
 import WikiPhysics.PointContactSpectroscopy
 import WikiPhysics.LaserIonAcceleration
+import WikiPhysics.BlochOscillations
