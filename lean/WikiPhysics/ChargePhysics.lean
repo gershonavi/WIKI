@@ -39,7 +39,7 @@ theorem generation_sum :
 theorem dims : 2 * 2 = 3 + 1 ∧ 3 * 3 = 8 + 1 ∧ 3 * 3 = 6 + 3 := by norm_num
 
 /-- Theory: `q_p + q_e` in units of e. -/
-def neutrality_theory : ℝ := (2/3 + 2/3 - 1/3) + (-1)
+noncomputable def neutrality_theory : ℝ := (2/3 + 2/3 - 1/3) + (-1)
 
 axiom neutrality_measured : ℝ
 def neutrality_bar : Bar := ⟨-1.2e-21, 1.0e-21⟩
