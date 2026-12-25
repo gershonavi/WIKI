@@ -34,7 +34,7 @@ axiom Mf_bounds : 61.7 ≤ Mf ∧ Mf ≤ 63.7
 axiom chif_bounds : 0.66 ≤ chif ∧ chif ≤ 0.70
 
 /-- Upper bound on the initial area (nonspinning), units 16π M☉². -/
-def Ai : ℝ := m1 ^ 2 + m2 ^ 2
+noncomputable def Ai : ℝ := m1 ^ 2 + m2 ^ 2
 
 /-- Kerr remnant area, units 16π M☉². -/
 noncomputable def Af : ℝ := Mf ^ 2 * (1 + Real.sqrt (1 - chif ^ 2)) / 2
@@ -63,10 +63,10 @@ theorem area_law_within_error_bar : Ai < Af := by
 theorem kerr_area_identity (M a r : ℝ) (h : r ^ 2 - 2 * M * r + a ^ 2 = 0) :
     r ^ 2 + a ^ 2 = 2 * M * r := by linarith
 
-theorem focusing_bound (θ₀ θ λ' : ℝ) (h0 : θ₀ < 0) (hθ : θ < 0)
-    (h : 1 / θ₀ + λ' / 2 ≤ 1 / θ) : λ' < -2 / θ₀ := by
+theorem focusing_bound (θ₀ θ lam : ℝ) (h0 : θ₀ < 0) (hθ : θ < 0)
+    (h : 1 / θ₀ + lam / 2 ≤ 1 / θ) : lam < -2 / θ₀ := by
   have h1 : 1 / θ < 0 := by rw [one_div]; exact inv_lt_zero.mpr hθ
-  have h2 : λ' / 2 < -(1 / θ₀) := by linarith
+  have h2 : lam / 2 < -(1 / θ₀) := by linarith
   have h3 : -2 / θ₀ = 2 * (-(1 / θ₀)) := by ring
   rw [h3]; linarith
 
