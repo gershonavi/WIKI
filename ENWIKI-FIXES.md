@@ -2341,3 +2341,13 @@
 - Interpretation: "by the no-hair theorem, zero entropy" — classically the entropy is undefined/zero only in the sense of having no microstates; the no-hair theorem does not itself assign an entropy.
 - The article lacks the explicit Schwarzschild values (κ = c⁴/4GM, T_H = ħc³/8πGMk_B ≈ 6.17×10⁻⁸ K (M☉/M), S ≈ 1.05×10⁷⁷ k_B (M/M☉)²), the Smarr formula and the evaporation time 5120πG²M³/ħc⁴.
 - Status: proposed, not yet edited.
+
+## 660. Blade element theory
+- Aerodynamic forces: the formulas for dR and dT omit the density: dR = ½ρV_r²C_L b dr / cos γ (and likewise dT), while dL and the later dT = ½ρV²T_c dr include ρ.
+- Example: "Q_C = 1.180 × 1.125 × sin 18.5° = 1.421" should be 0.421 (as in Table I and as used in the torque integral 0.340).
+- Example: the Simpson sum contains "0912" (should be 0.912), and the forward velocity is 58.67 ft/s, not 58.65 (40 × 5280/3600 = 58.667).
+- Example: figure references are inconsistent: "From Fig. 7 … γ = 3.0°, and, from Fig. 9, C_L = 0.425", but Fig. 7 is "two flat sections facing each other" and Fig. 9 is the thrust and torque grading curves.
+- Efficiency: "with an L/D of 9.5 it is only 0.812" — the closed form η_max = (1 − sin γ)/(1 + sin γ) with γ = arctan(1/9.5) gives 0.810.
+- Table I, first column: 2πrn at r = 0.225 ft is 42.4 ft/s and tan φ = 1.383 (not 1.389); the row header "h_v/b" presumably means upper thickness h_u/b.
+- Attribution: Weick's ''Aircraft Propeller Design'' was published in 1930, not 1899 (Fred Weick was born in 1899).
+- Status: proposed, not yet edited.

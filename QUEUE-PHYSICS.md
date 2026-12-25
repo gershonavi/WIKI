@@ -771,7 +771,7 @@
 - [x] BKL singularity
 - [x] Black hole ringdown spectroscopy
 - [x] Black hole thermodynamics
-- [ ] Blade element theory
+- [x] Blade element theory
 - [ ] Blazed grating
 - [ ] Bloch–Siegert shift
 - [ ] Blondel's experiments
