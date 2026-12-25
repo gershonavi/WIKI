@@ -2904,12 +2904,14 @@
 - (ru.wikipedia) The article should show how the class arises: the Liouville transformation ψ = (z′)^{−1/2}u(z) of the hypergeometric normal form gives E − V = z′²I(z) + ½{z, x}, and Natanzon's condition z′ = 2z(1 − z)/√R(z) with quadratic R(z) makes V energy-independent.
 - (ru.wikipedia) A worked special case (R = 1, z = (1 + tanh x)/2, Schwarzian −2) leading to the Rosen–Morse and Pöschl–Teller potentials, with E_n = −(s − n)², would make the article usable.
 - (ru.wikipedia) Note the relation to shape-invariant potentials of supersymmetric quantum mechanics: shape-invariant potentials are a subset, and the full class is solvable but not shape invariant.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 757. Магнитные поверхностные уровни
 - (ru.wikipedia) The derivation should be given: the normal motion of a skipping electron is a triangular well U = e v_F B z with a hard wall, so ε_n = a_n(ħ²F²/2m*)^{1/3} with the Airy zeros a_n (2.338, 4.088, 5.521, …), which explains the B^{2/3} scaling and the (a_n − a_m)^{−3/2} pattern of resonance fields.
 - (ru.wikipedia) A numerical example (free-electron v_F = 10⁶ m/s: ε₀/h ≈ 1.75 GHz at 1 G; the 1→2 line at 10 GHz near 6 G; state height about 0.17 μm) would show why the effect appears at microwave frequencies and fields of a few gauss.
 - (ru.wikipedia) The analogy with gravitational quantum states of neutrons (Nesvizhevsky et al. 2002), which obey the same Airy equation, is worth mentioning.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 758. Chapman function
@@ -2921,6 +2923,7 @@
 - (ru.wikipedia) The Phillips–Kleinman derivation (V_ps = V + Σ_c(E − E_c)|c⟩⟨c|, a repulsive term from orthogonality to core states, the "cancellation theorem") should be written out, since it explains why the pseudopotential is weak.
 - (ru.wikipedia) A worked example with Ashcroft's empty-core model would help: V(q) = −(4πZ/Ωq²)cos(qr_c); for aluminium (r_c = 1.12 a₀) the (111) component nearly vanishes (G₁₁₁r_c ≈ π/2) and the screened V₂₀₀ ≈ 0.70 eV, against 0.76 eV from Ashcroft's 1963 Fermi-surface fit.
 - (ru.wikipedia) The modern families (norm-conserving, Hamann–Schlüter–Chiang 1979; ultrasoft, Vanderbilt 1990; PAW, Blöchl 1994) and their role in plane-wave DFT should be mentioned.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 760. Chappuis absorption
@@ -2932,6 +2935,7 @@
 - (ru.wikipedia) The derivation of the phase equation δ′ = −(U/k)sin²(kr + δ) from the ansatz u = A sin(kr + δ), u′ = kA cos(kr + δ) (variation of parameters) should be shown step by step, together with the amplitude equation A′/A = (U/2k) sin 2(kr + δ).
 - (ru.wikipedia) The low-energy limit a′ = U(r)(r − a)² for the scattering-length function, and the Born approximation as the first iterate, deserve explicit formulas.
 - (ru.wikipedia) A worked square-well example (exact δ = arctan[(k/K)tan KR] − kR vs the phase equation vs Born) and the remark that the phase equation automatically picks the continuous branch (Levinson's theorem) would make the article concrete.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 762. Characteristic X-ray
@@ -2943,6 +2947,7 @@
 - (ru.wikipedia) The article should reproduce Bell's own inequality from the 1981 paper in the "washing at 0°, 45°, 90°" form, N(0,90) ≤ N(0,45) + N(45,90), with its two-line counting derivation, and show the singlet violation: ½sin²22.5° + ½sin²22.5° = 0.146 < ½sin²45° = 0.25.
 - (ru.wikipedia) The CHSH form (|S| ≤ 2 for any ±1 assignment; quantum 2√2) and the experimental record (Aspect et al. 1982, S = 2.697 ± 0.015; loophole-free tests 2015; Nobel Prize 2022) should be added for context.
 - (ru.wikipedia) It is worth stating explicitly that the violation does not allow signalling (the no-communication theorem).
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 764. Charge (physics)
@@ -2953,6 +2958,7 @@
 - (ru.wikipedia) The general theorems (constancy of the Wronskian, non-degeneracy of 1D bound states, reality and parity of eigenfunctions, the node/oscillation theorem, existence of a bound state for any 1D attractive well) deserve short proofs, since each follows in a few lines from the ODE.
 - (ru.wikipedia) Worked examples would help: the finite square well (z tan z = √(z₀² − z²); for 1 nm × 1 eV, two states at 0.191 and 0.703 eV above the bottom) and the delta potential (E = −mα²/2ħ², T = 1/(1 + mα²/2ħ²E)).
 - (ru.wikipedia) The transfer-matrix method for piecewise-constant potentials and the rectangular-barrier transmission formula should be included.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 766. Charge conjugation
@@ -2969,12 +2975,14 @@
 - (ru.wikipedia) A worked example of the hierarchy of one-electron approximations for helium (no repulsion −108.8 eV; first order −74.8 eV; screened orbital ζ = 27/16, −77.49 eV; Hartree–Fock −77.87 eV; experiment −79.005 eV) would show concretely what the approximation captures and the size of the correlation energy (1.14 eV).
 - (ru.wikipedia) The distinction between the Hartree and Hartree–Fock self-consistent fields (exchange term) and the Kohn–Sham reformulation in DFT should be explained.
 - (ru.wikipedia) Koopmans' theorem and the known failures (strongly correlated systems such as Mott insulators; band-gap underestimation in LDA) deserve mention.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 769. Оператор эволюции
 - (ru.wikipedia) The derivations of unitarity (d(U†U)/dt = 0), the composition law and the Dyson series with time ordering should be given step by step, with the remark that a plain exponential of ∫H dt is wrong when H(t) at different times do not commute.
 - (ru.wikipedia) Worked examples would help: U = cos(θ/2) − iσ sin(θ/2) for spin precession (sign reversal at 2π, confirmed by neutron interferometry, 716.8 ± 3.8° vs 720°), Rabi oscillations P = sin²(Ωt/2), and the free-particle propagator with wave-packet spreading times.
 - (ru.wikipedia) Stone's theorem (H as the generator of time translations) deserves a mention.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 770. Charge invariance
@@ -2984,6 +2992,7 @@
 ## 771. Парадокс туннельного эффекта
 - (ru.wikipedia) The resolution via the uncertainty principle can be made exact: localising the particle within the penetration depth Δx = 1/2κ gives Δp ≥ ħκ and an imparted energy ħ²κ²/2m = V − E, exactly the missing kinetic energy. The article should show this two-line computation, with a numerical example (1 eV electron, 2 eV barrier: δ = 0.098 nm).
 - (ru.wikipedia) The related tunnelling-time paradox (Hartman effect: the phase delay saturates at 2m/ħkκ, which is ħ/E for k = κ) and its resolution (reshaping of the transmitted packet; no superluminal signalling) deserve a section, with the experiments of Steinberg, Kwiat & Chiao (1993) and Ramos et al. (2020).
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 772. Charge ordering
@@ -2996,6 +3005,7 @@
 - (ru.wikipedia) The ground state ψ₀ = sechˢ(αx) with E₀ = −(ħ²α²/2m)s² can be verified in three lines and should be shown, together with the full spectrum E_n = −(ħ²α²/2m)(s − n)² from shape invariance (superpotential W = s tanh x).
 - (ru.wikipedia) The transmission coefficient T = sinh²(πk/α)/[sinh²(πk/α) + cos²(π(2s + 1)/2)] and the reflectionless property for integer s (T = 1 at all energies) deserve explicit treatment, with the link to KdV multi-soliton solutions via inverse scattering.
 - (ru.wikipedia) A check of the original trigonometric form: κ = λ = 1 reduces it to the infinite square well with E_n = ħ²π²(n + 1)²/2mL².
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 774. Charge radius
@@ -3007,6 +3017,7 @@
 - (ru.wikipedia) The exact relation that e^{−λ} is χ²-distributed with one degree of freedom (if λ ~ Moyal) should be stated and derived (one change of variables); it gives the moments directly: mean γ + ln 2 ≈ 1.2704, variance π²/2, mode 0, P(λ < 0) = 0.3173.
 - (ru.wikipedia) The comparison with the Landau distribution should note that Landau's tail falls as 1/λ² (no finite mean in the idealised theory), while Moyal's falls exponentially, so Moyal underestimates the high-loss tail.
 - (ru.wikipedia) A practical sampling recipe (λ = −2 ln|Z| with Z standard normal) and the detector context (mean vs most probable loss in thin silicon) would be useful.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 776. Charged current
@@ -3017,6 +3028,7 @@
 - (ru.wikipedia) The statement n_l < (2l + 1)⁻¹∫r|U(r)|dr (U = 2mV/ħ², integral over the attractive region) should be accompanied by an outline of the proof (counting nodes of the zero-energy solution via Sturm's theorem and the Volterra integral equation).
 - (ru.wikipedia) Worked examples would help: the square well (bound z₀²/2 vs exact ⌊z₀/π + ½⌋), the delta shell where the bound is sharp (bound state iff gR > 1), and the deuteron (square-well fit gives z₀ ≈ 1.88, bound 1.76, so at most one s-wave state).
 - (ru.wikipedia) The name is ambiguous: Bargmann's 1954 mass superselection rule for Galilean quantum mechanics is also called "Bargmann's theorem"; a hatnote would help.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 778. Charged particle
@@ -3028,6 +3040,7 @@
 - (ru.wikipedia) The theorem should be shown quantitatively: for a half-filled tight-binding chain with SSH coupling, the electronic gain is −(Δ²/2πt)[ln(8t/Δ) − ½] (a logarithm from perfect nesting at 2k_F), while the elastic cost is KΔ²/8α², so the undistorted chain is never the ground state; minimisation gives the non-analytic Δ₀ = (8t/e)exp(−πtK/4α²).
 - (ru.wikipedia) A worked example with the SSH polyacetylene parameters (t = 2.5 eV, α = 4.1 eV/Å, K = 21 eV/Å²: u₀ ≈ 0.040 Å, gap ≈ 1.3 eV) and the experimental systems (K₀.₃MoO₃ 180 K, NbSe₃ 145/59 K, TTF-TCNQ 54 K) would make the article concrete.
 - (ru.wikipedia) Fröhlich's 1954 contribution and Peierls's 1955 book should be cited as the origin.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 780. Charged particle beam
@@ -3039,6 +3052,7 @@
 - (ru.wikipedia) The theorem A(t) = ∫ρ(E)e^{−iEt/ħ}dE follows in three lines from the spectral decomposition, and the article should show them, together with the converse: exponential decay corresponds to a Lorentzian ρ(E) = (Γ/2π)/[(E − E₀)² + Γ²/4].
 - (ru.wikipedia) The consequences deserve explicit formulas: the quadratic short-time law P ≈ 1 − (ΔE)²t²/ħ² and the Zeno effect (Bernoulli bound (1 − c/N²)^N ≥ 1 − c/N), and the long-time power-law tail from a lower bound on the spectrum (Khalfin 1957, Paley–Wiener).
 - (ru.wikipedia) The experimental record (Itano et al. 1990; Wilkinson et al. 1997; Fischer et al. 2001; Rothe et al. 2006) should be cited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 782. Chemical force microscopy
@@ -3049,6 +3063,7 @@
 ## 783. Треугольная квантовая яма
 - (ru.wikipedia) The derivation should introduce the natural scales z₀ = (ħ²/2m*eF)^{1/3} and ε₀ = eFz₀, reduce the problem to the Airy equation and give E_n = a_nε₀ (2.338, 4.088, 5.521, …), with the WKB approximation [3π(n − ¼)/2]^{2/3} and the virial result ⟨z⟩ = (2/3)a_nz₀.
 - (ru.wikipedia) A worked GaAs example (m* = 0.067m_e, F = 5 MV/m: ε₀ ≈ 24 meV, E₁ ≈ 57 meV, ⟨z⟩ ≈ 7.6 nm) and the Fang–Howard variational wave function (E = 2.476ε₀, 5.9% above exact) would be useful for readers in semiconductor physics.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 784. Chemical ionization
@@ -3060,70 +3075,83 @@
 ## 785. Уравнение Фаулера — Нордгейма
 - (ru.wikipedia) The derivation should be given: the WKB exponent for the triangular barrier, (4√(2m)/3ħeF)W^{3/2}; linearisation around the Fermi level with decay width d = eħF/2√(2mφ); and the supply-function integral ∫εe^{−ε/d}dε = d², which produces a = e³/8πh. The numerical constants a = 1.541434 × 10⁻⁶ A eV V⁻² and b = 6.830890 eV^{−3/2} V nm⁻¹ should be stated.
 - (ru.wikipedia) A worked tungsten example (φ = 4.5 eV, F = 5 V/nm: exponent 13.04, J ≈ 1.9 × 10³ A/cm² without and ≈ 4 × 10⁵ A/cm² with the image-force correction v(f) ≈ 1 − f + (f/6)ln f) and the Fowler–Nordheim plot would help.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 786. Фазовый интеграл
 - (ru.wikipedia) The article should state the full quantization rule ∮p dq = 2πħ(n + μ/4) with the Maslov index (½ per soft turning point, 1 per hard wall) and sketch its WKB derivation via the Airy connection formulas.
 - (ru.wikipedia) Worked examples would help: exact results for the harmonic oscillator (area 2πE/ω) and the infinite well; hydrogen (Bohr levels, 1S–2S to 9 × 10⁻⁶); and the quartic oscillator, where the rule errs by 18% for n = 0 but only 0.3% for n = 3.
 - (ru.wikipedia) Mention dJ/dE = T (correspondence principle), the adiabatic invariance of the action (Ehrenfest 1916), EBK quantization and Gutzwiller's trace formula.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 787. Форминвариантный потенциал
 - (ru.wikipedia) The algebraic derivation of the spectrum from shape invariance (E_n = Σ_{k=1}^n R(a_k), ψ_n ∝ A†(a₀)⋯A†(a_{n−1})ψ₀(a_n)) should be given step by step, including why H₊ and H₋ are isospectral except for the ground state.
 - (ru.wikipedia) Worked examples: Morse (W = A − Be^{−αx}, R = α(2A − α), E_n = A² − (A − nα)², applied to H₂: ω_e ≈ 4397 cm⁻¹, ω_ex_e ≈ 126 cm⁻¹, fundamental ≈ 4145 vs 4161 cm⁻¹ measured), the oscillator, and Coulomb (l → l + 1).
 - (ru.wikipedia) Mention Gendenshtein (1983) as the originator and the translational vs scaling classes, and the exceptional-polynomial potentials (2008–2009).
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 788. Фотонный ящик Эйнштейна
 - (ru.wikipedia) Bohr's argument should be written out in four steps (Δp ≳ ħ/Δq from reading the pointer; TgΔm ≳ Δp to detect the mass change; clock-rate uncertainty ΔT = TgΔq/c² from the gravitational redshift; product ΔTΔE ≳ ħ with g, c, T cancelling), with a numerical example.
 - (ru.wikipedia) The later critique (e.g. Unruh & Opat 1979: the result does not really require general relativity) and the status of the energy–time relation (no time operator) deserve mention.
 - (ru.wikipedia) The experimental confirmation of the redshift on which Bohr relied (Pound–Rebka 1960: 1.05 ± 0.10; Pound–Snider 1964: 0.9990 ± 0.0076) could be cited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 789. Функции Йоста
 - (ru.wikipedia) The article gives the definition but no worked example; the square well (F(k) = e^{ikR}[cos KR − i(k/K) sin KR]) shows in a few lines how the phase shift, bound-state condition K cot KR = −κ and S = F(−k)/F(k) all follow.
 - (ru.wikipedia) Levinson's theorem, which is the main application of the analytic properties of F, should be stated with its derivation from the argument principle (including the half-bound-state correction for l = 0).
 - (ru.wikipedia) Resonances and virtual states (zeros in the lower half-plane and on the negative imaginary axis) are not mentioned.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 790. Электроны проводимости
 - (ru.wikipedia) The article is a short definition; it would benefit from the free-electron numbers for a concrete metal (copper: n = 8.49e28 m⁻³, E_F = 7.04 eV, v_F = 1.57e6 m/s, τ = 2.5e-14 s and ℓ = 39 nm at room temperature).
 - (ru.wikipedia) The resolution of the Drude specific-heat paradox (only a layer ~k_BT at the Fermi surface is excited, γ = π²R/2T_F, measured γ/γ_free = 1.38 for Cu) and the Hall-effect sign (holes) should be explained.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 791. Аномальная дисперсия света
 - (ru.wikipedia) The Lorentz-oscillator derivation near a single line should be given step by step, including the result that the anomalous region is exactly |ω − ω₀| < γ/2 (the absorption FWHM) and that κ_max = 2(n − 1)_max.
 - (ru.wikipedia) A numerical example (sodium D₂ vapour: (n − 1)_max ≈ 2.6e-3 but absorption length ≈ 9 μm) would show why the effect is observed only in thin layers or by the Rozhdestvensky hook method.
 - (ru.wikipedia) The negative group index inside the line (Sommerfeld–Brillouin: no violation of causality) and the Kramers–Kronig relations deserve a section.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 792. Бриллиантовое кольцо
 - (ru.wikipedia) The article is descriptive only; it could quantify the vanishing crescent (area ≈ (4/3)R☉w√(2w/d), so the visible fraction falls from 1.4e-2 one minute before second contact to ~1e-4 two seconds before) and the bead lifetime (valley depth ~1″ at a relative speed ~0.5″/s).
 - (ru.wikipedia) The brightness argument (a single bead of ~2e-6 of the disk is as bright as the whole corona, ~1e-6) explains why the "diamond" dominates; and the condition for totality (Moon angular radius 932″ at mean distance vs Sun 959″) could be stated.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 793. Закон площадей для горизонтов событий чёрных дыр
 - (ru.wikipedia) The proof via the Raychaudhuri equation (dθ/dλ ≤ −θ²/2 under the null energy condition, hence a caustic within λ = 2/|θ₀| if θ₀ < 0, contradicting the absence of future endpoints of horizon generators) should be written out step by step.
 - (ru.wikipedia) Quantitative consequences (no bifurcation, Christodoulou irreducible mass, 29.3% bounds for extraction and equal-mass mergers) and the observational tests (GW150914, 2021; GW250114, 2025: A_f/A_i ≈ 1.57) are missing.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 794. Законы Вревского
 - (ru.wikipedia) The laws are stated without derivation; the first follows in two lines from Raoult's law and Clausius–Clapeyron (∂ln(y₁/y₂)/∂T = (L̄₁ − L̄₂)/RT²), and the second and third from implicit differentiation of the azeotrope condition α(x_az, T) = 1 with the sign of ∂ln α/∂x.
 - (ru.wikipedia) A numerical check (benzene/toluene: α falls from 2.601 at 80.1 °C to 2.348 at 110.6 °C, reproduced by ΔL = −3.77 kJ/mol) and the water–ethanol azeotrope shifting toward ethanol at low pressure would illustrate the laws.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 795. Неравенство Больцмана
 - (ru.wikipedia) The symmetrization argument (four equivalent forms of ∫φQ, giving −¼∫(x − y)ln(x/y)dμ) should be shown step by step, together with the equality case (ln f a collision invariant ⟹ Maxwellian).
 - (ru.wikipedia) A solvable example (Carleman's two-velocity model: w = w₀e^{−4t}, H falls from 0.736 to 0) and the BGK version of the inequality would make the result concrete; the role of molecular chaos (Loschmidt, Zermelo, Lanford 1975) deserves mention.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 796. Парадокс теплообмена
 - (ru.wikipedia) The paradox would be clearer with a worked discrete example (two "trains" of two portions each: the cold ones end at a mean of 62.5 °C and the hot ones at 37.5 °C; for N portions the mean is 100[1 − C(2N,N)/4^N] → 100).
 - (ru.wikipedia) The continuous counterflow derivation (constant ΔT, effectiveness NTU/(1+NTU) vs. the parallel-flow bound of 1/2) and an explicit entropy-generation check showing no violation of the second law should be added.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 797. Фотопластический эффект
 - (ru.wikipedia) The ru.wikipedia article could not be retrieved (fetch failed); no source errors could be checked for this item.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 798. Chemical thermodynamics
 - Most equations (the fundamental equation dG = −S dT + V dp + Σ μ_i dN_i, the affinity A = −Σ ν_i μ_i, dG = −A dξ) do not render, so the "chemical potential and affinity" section cannot be followed (checked against the rendered page only; please verify).
@@ -3135,10 +3163,12 @@
 ## 799. Пересыщенный пар
 - (ru.wikipedia) The Kelvin equation and the classical nucleation barrier ΔG* = 16πσ³v²/(3(kT ln S)²) should be derived step by step; with water at 268 K and S = 4.4 they give r* = 0.83 nm, n* ≈ 81 molecules and ΔG* ≈ 60 kT.
 - (ru.wikipedia) The steep rate J(S) explaining the near-sharp critical supersaturation, and the Wilson cloud-chamber numbers (expansion 1.25 → S ≈ 4.4, onset on ions; 1.38 → S ≈ 9, dense fog without nuclei), are missing.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 800. Циклотронная масса
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ashcroft–Mermin, Shoenberg, Lifshitz–Kosevich) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 801. Цикл индекса
 - (ru.wikipedia) The planetary section suggests the Jupiter, Mars and Neptune oscillations may be linked to the 11-year solar cycle without any source; this is speculation and should be tagged or removed.
@@ -3154,310 +3184,383 @@
 ## 803. Показатель политропы
 - (ru.wikipedia) The derivation of the polytropic heat capacity C_n = C_V(n − γ)/(n − 1) from the first law and TV^{n−1} = const, and of Q/W = (γ − n)/(γ − 1), should be given step by step, with the negative-heat-capacity range 1 < n < γ explained.
 - (ru.wikipedia) A worked compression example (air 1 → 8 bar from 300 K: T₂ = 484.8 K for n = 1.3 vs 543.4 K adiabatic) and the Newton/Laplace speed-of-sound case (290.1 vs 343.2 m/s) would illustrate the index; the standard atmosphere corresponds to n = 1.235.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 804. Эффект Бира — Аронова — Пикуса
 (ru.wikipedia) The ru.wikipedia article "Эффект Бира — Аронова — Пикуса" could not be retrieved (the fetch of the search-result URL failed), so its text could not be checked for errors. The Hebrew article was written from the original paper (Bir, Aronov, Pikus, JETP 1975) and the review by Žutić, Fabian, Das Sarma (Rev. Mod. Phys. 76, 323, 2004).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 805. Ширина распада
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (PDG, LEP Z-pole report, Griffiths) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 806. S-теорема Климонтовича
 - (ru.wikipedia) The article should state the consistency condition of the theorem explicitly: the state chosen as the reference ("physical chaos") must be the one whose renormalisation requires heating (effective noise temperature D̃ ≥ D); otherwise the roles are swapped. Without it the comparison is ambiguous (based on search snippets and the 1989 UFN abstract only; please verify against the article text).
 - (ru.wikipedia) A short proof would help: with ln f̃₀ linear in H_eff and equal mean effective energy, S̃₀ − S equals the relative (Kullback–Leibler) entropy of f with respect to f̃₀, which is non-negative by the Gibbs inequality.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 807. Эффект Бойкотта
 (ru.wikipedia) The ru.wikipedia article "Эффект Бойкотта" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from Boycott (Nature 1920), the PNK model (Ponder 1925; Nakamura & Kuroda 1937) and Acrivos & Herbolzheimer (J. Fluid Mech. 1979).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 808. Политропный газ
 - (ru.wikipedia) The article should derive the Lane–Emden equation from hydrostatic equilibrium and the polytropic law step by step (including the length scale a² = (N+1)Kρ_c^{1/N−1}/4πG) and give the exact N = 0, 1, 5 solutions with ξ₁ and ρ_c/ρ̄ (1, π²/3, ∞).
 - (ru.wikipedia) A worked N = 3 solar model (ρ_c = 54.18 ρ̄ ≈ 76 g/cm³, p_c ≈ 1.25e16 Pa, T_c ≈ 1.2e7 K vs. the standard solar model) and the Chandrasekhar-mass argument would make the applications concrete.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 809. Электронная поляризуемость
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Jackson, Kittel, Dalgarno–Lewis) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 810. Абсолютная отрицательная проводимость
 - (ru.wikipedia) The article should distinguish absolute negative conductivity (σ < 0, current against the field at zero bias) clearly from negative differential conductivity (dj/dE < 0), and state the thermodynamic reason it requires a non-equilibrium (pumped) system: j·E = σE² < 0 means energy is delivered to the source (based on search results and the 2005 Physics-Uspekhi session summary; please verify against the article text).
 - (ru.wikipedia) The connection to the microwave-induced zero-resistance states in 2D electron systems (Mani et al. 2002; Zudov et al. 2003) and the domain mechanism of Andreev, Aleiner and Millis (2003), which explains why the measured resistance is zero rather than negative, deserves a sentence with sources.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 811. Эффект Т-слоя
 (ru.wikipedia) The ru.wikipedia article "Эффект Т-слоя" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from the original paper (Tikhonov, Samarskii et al., Dokl. Akad. Nauk SSSR 173, 808 (1967)) and the samarskii.ru description of the discovery.
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 812. Опыт Винера
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Wiener's 1890 paper as summarized in Born–Wolf and Hecht, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 813. Акустоэлектронное взаимодействие
 - (ru.wikipedia) The article would benefit from White's (1962) formula for the attenuation/gain of sound in a piezoelectric semiconductor, α = (K²/2)(ω_c/v_s)γ/[γ² + (ω_c/ω + ω/ω_D)²] with γ = 1 − v_d/v_s, which shows directly that amplification sets in when the carrier drift velocity exceeds the sound velocity (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Weinreich relation for the acoustoelectric field, E = α_I I/(n e v_s), follows from momentum transfer (flux I/v_s) and could be stated with its derivation; the 1961 discovery of ultrasonic amplification in CdS (Hutson, McFee, White) deserves a citation.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 814. Потенциал Сазерленда
 - (ru.wikipedia) The closed-form second virial coefficient of the Sutherland potential, B = b₀[1 − Σ 3/(jγ−3)·xʲ/j!], and its first-order van der Waals form (b = 2πN_Aσ³/3, a = 2πN_A²σ³ε/3 for γ = 6) should be derived; the Boyle temperature is T_B = 1.171 ε/k for γ = 6.
 - (ru.wikipedia) The link to Sutherland's viscosity law (effective cross-section σ²(1 + S/T) from attractive focusing) with a numerical check for air (21.73 vs 21.8 μPa·s at 100 °C; hard spheres 20.06) would show why the model was introduced.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 815. Закон степени трёх вторых
 (ru.wikipedia) The ru.wikipedia article "Закон степени трёх вторых" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from the Great Russian Encyclopedia entry "Формула Ленгмюра", Child (1911), Langmuir (1913) and the review by Zhang et al. (Appl. Phys. Rev. 2017).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 816. Опыт Ламмерта
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ramsey, Reif, Miller–Kusch) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 817. Анизотропное магнетосопротивление
 - (ru.wikipedia) The angular law ρ(θ) = ρ⊥ + (ρ∥ − ρ⊥)cos²θ and the accompanying planar Hall effect, ρ_xy = ½(ρ∥ − ρ⊥) sin 2θ, follow from the same resistivity tensor and should both be stated (based on search results only; please verify against the article text).
 - (ru.wikipedia) The microscopic origin (spin–orbit coupling mixing the d sub-bands; Smit 1951; Campbell–Fert–Jaoul two-current model, Δρ/ρ ≈ γ(ρ↓/ρ↑ − 1)) and the barber-pole biasing used in sensors to linearise the response deserve a short section with sources.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 818. Уравнение Дитеричи
 - (ru.wikipedia) The critical-point derivation (from ∂ln p/∂V = ∂²ln p/∂V² = 0: V_c = 2b, T_c = a/4Rb, p_c = a/4e²b², Z_c = 2/e² ≈ 0.271) and the reduced form p_r = T_r/(2V_r − 1)·exp(2 − 2/T_rV_r) should be shown step by step.
 - (ru.wikipedia) A worked comparison with argon (measured Z_c = 0.2895; Dieterici V_c 6.5% low vs van der Waals 30% high) and the low-density limit B = b − a/RT (Boyle temperature 4T_c) would make the article's claim of better near-critical accuracy concrete.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 819. Внутрикристаллическое поле
 - (ru.wikipedia) The article would benefit from the explicit fourth-order point-charge potential of an octahedral environment, V₄ ∝ (35Ze/4a⁵)(x⁴ + y⁴ + z⁴ − ⅗r⁴), and the resulting e_g/t_2g splitting (+6Dq/−4Dq, barycentre preserved), together with a note that the point-charge model gives the symmetry correctly but underestimates the magnitude (based on search results only; please verify against the article text).
 - (ru.wikipedia) Kramers' theorem (odd-electron ions always keep at least twofold degeneracy in any electric field) and the quenching of orbital moment in 3d ions versus the weak crystal field of 4f ions deserve a sentence each.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 820. Закон вязкости Ньютона
 (ru.wikipedia) The ru.wikipedia article "Закон вязкости Ньютона" did not appear in web search results and its mirror could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard references (Newton's Principia Book II Sec. IX; Batchelor; Landau–Lifshitz vol. 6; Chapman–Cowling; Bird–Stewart–Lightfoot).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 821. Опыт Штерна
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Stern's 1920 papers as summarized in Ramsey and standard textbooks, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 822. Гальваномагнитные эффекты
 - (ru.wikipedia) The article should explain why a single carrier type with an energy-independent relaxation time shows no transverse magnetoresistance (the Hall field exactly cancels the Lorentz force; ρ_xx = 1/σ₀ although σ_xx = σ₀/(1 + ω_c²τ²)), and give the two-band formula that produces magnetoresistance (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Lifshitz–Azbel–Kaganov results for strong fields (saturation for closed orbits in uncompensated metals, unbounded B² growth for compensated metals and open orbits) and the Onsager relation ρ_ik(B) = ρ_ki(−B) deserve a sentence each.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 823. Опыт Элиу Томсона
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Tjossem–Cornejo, Saslow) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 824. Керма воздуха
 (ru.wikipedia) The ru.wikipedia article "Керма воздуха" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from ICRU 85, Attix (1986), IAEA TRS-398, ICRP 74 and the NIST attenuation tables. (Related en.wikipedia "Kerma (physics)", seen via a mirror: the ICRP 74 factor 1.21 for Cs-137 is described loosely as converting "air kerma rate" to "tissue equivalent dose rate"; it is a conversion coefficient from air kerma (Gy) to ambient dose equivalent H*(10) (Sv).)
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 825. Число Кирпичёва
 - (ru.wikipedia) The definition would be much clearer with the standard problem where Ki is the only parameter: a slab under constant surface flux, whose quasi-steady solution θ = Ki(Fo + X²/2 − 1/6) (with surface–centre difference Ki/2) and full cosine series can be derived in a few steps.
 - (ru.wikipedia) The relation Ki = Bi when q = hΔT, and a numerical example (20 mm steel plate, 50 kW/m²: qL/λ = 11.1 K, regular regime after ~4 s), are missing.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 826. Гиперзвук
 - (ru.wikipedia) The upper frequency limit of hypersound should be tied explicitly to the lattice: the acoustic branch ends at the Brillouin-zone edge, ω_max = 2v_s/a for a monatomic chain (≈ 5 THz for a = 0.3 nm, v_s = 5 km/s), where the group velocity vanishes (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Mandelstam–Brillouin formula ν_B = (2 n v_s/λ) sin(θ/2), with its derivation from momentum conservation, would show why thermal hypersound in solids and liquids is routinely measured optically (e.g. 32.8 GHz back-scattering shift in fused silica at 532 nm).
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 827. Время релаксации
 (ru.wikipedia) The ru.wikipedia article "Время релаксации" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard references (Landau–Lifshitz; Ashcroft–Mermin; Eigen; Binney–Tremaine; Abragam) with the related en.wikipedia article "Relaxation (physics)" (seen via a mirror) as a guide to scope.
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 828. Метод Хартри — Фока — Боголюбова
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ring–Schuck, Blaizot–Ripka, Bogoliubov 1958) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 829. Число Лыкова
 - (ru.wikipedia) The article could show where Lu enters: the non-dimensional Luikov heat–moisture equations (with the Kossovich and Posnov numbers), and the uncoupled limit in which moisture diffuses like heat on a clock slower by 1/Lu.
 - (ru.wikipedia) A worked example (moist clay brick, Lu = 0.01: penetration depths 7.5 cm vs 0.75 cm after one hour; heating ~1 h vs moisture equalisation ~4 days for a 12 cm slab) and the relation to the Lewis number and the wet-bulb (Lewis relation) would help.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 830. Горячие носители заряда
 - (ru.wikipedia) The article would benefit from the simple energy-balance estimate T_e − T = 2eμτ_E E²/(3k_B) and Shockley's (1951) acoustic-phonon result T_e/T = ½[1 + √(1 + (3π/8)(μ₀E/u)²)], which shows that heating becomes important when the drift velocity approaches the sound velocity (based on search results only; please verify against the article text).
 - (ru.wikipedia) The impact-ionization threshold for parabolic bands, E_th = E_g(1 + 2m_e/m_h)/(1 + m_e/m_h) (3/2 E_g for equal masses), and hot-carrier degradation of MOSFETs deserve a sentence each.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 831. Открытая система (физика)
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Prigogine, Breuer–Petruccione, Landau–Lifshitz) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 832. Коэффициент динамичности
 (ru.wikipedia) The ru.wikipedia article "Коэффициент динамичности" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard strength-of-materials and structural-dynamics references (Timoshenko; Belyaev; Chopra; Clough–Penzien).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 833. Эффект Кнудсена
 - (ru.wikipedia) The derivation of p₁/p₂ = √(T₁/T₂) from equal effusion fluxes Φ = p/√(2πmkT) should be written out, together with the condition λ ≫ d (with a mean-free-path example: N₂ at 1 Pa, λ ≈ 6.8 mm).
 - (ru.wikipedia) Practical consequences are missing: gauge corrections for cryogenic vessels (factor 0.511 at 77 K, 0.119 at 4.2 K vs a 295 K gauge), the Knudsen pump, and the historical link to the Crookes radiometer.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 834. Деформационный потенциал
 - (ru.wikipedia) The Bardeen–Shockley (1950) mobility formula μ = 2√(2π) e ħ⁴ c_l / [3 m*^{5/2} (k_BT)^{3/2} Ξ²] and its T^{−3/2} dependence are the main quantitative consequence of the concept and should be given with a short derivation (equipartition makes the matrix element independent of q) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The distinction between hydrostatic (a) and uniaxial (Ξ_u) deformation potentials, with an example such as dE_g/dP = −a/B ≈ 11 meV/kbar for GaAs or the Δ-valley splitting in tensile-strained Si, would make the article much more useful.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 835. Принцип наблюдаемости
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Heisenberg's 1925 and 1943 papers and standard histories, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 836. Коэффициент рассеяния
 (ru.wikipedia) The ru.wikipedia article "Коэффициент рассеяния" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from van de Hulst, Bohren–Huffman, Bucholtz (Appl. Opt. 1995), Wang–Wu and Jacques (2013); it is written to complement the existing Hebrew article "מקדם ניחות".
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 837. Серое тело
 - (ru.wikipedia) The radiative exchange between two gray surfaces (radiosity derivation of q = σ(T₁⁴ − T₂⁴)/(1/ε₁ + 1/ε₂ − 1)) and the 1/(N+1) effect of radiation shields should be derived, with a Dewar example (ε = 0.02: 457 W/m² black-body → 4.6 W/m², 0.42 W/m² with ten shields).
 - (ru.wikipedia) The limits of the gray approximation (solar vs. infrared emissivity of white paint; Earth's effective temperature 255 K vs. 288 K surface, i.e. the greenhouse effect) deserve a section.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 838. Симметрия Фока в теории атома водорода
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Fock (1935), Bargmann (1936), Pauli (1926) and Bander–Itzykson, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 839. Плотность потока энергии
 (ru.wikipedia) The ru.wikipedia article "Плотность потока энергии" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from Umov (1874), Poynting (1884), Jackson, the Feynman Lectures vol. II and Kinsler et al.
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 840. Диффузия в кристалле
 - (ru.wikipedia) The article should connect the macroscopic coefficient to the atomic jumps: from the random walk, ⟨R²⟩ = Nλ² = 6Dt gives D = Γλ²/6 (with a correlation factor f for the vacancy mechanism: 0.781 fcc, 0.727 bcc), and for the vacancy mechanism the activation energy is Q = E_f + E_m (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Kirkendall effect (Smigelskas and Kirkendall, 1947), which established the vacancy mechanism, and the erfc solution used for carburizing and doping deserve a short section each.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 841. Спиновая температура
 - (ru.wikipedia) The derivation of the spin temperature from the two-level entropy (1/T = ∂S/∂E = (k/2ε)ln((1−p)/p)) and the ordering of negative temperatures (+0 < … < +∞ = −∞ < … < −0) should be given, with the Purcell–Pound 1951 LiF experiment.
 - (ru.wikipedia) Worked numbers would help: proton NMR polarization 3.4e-6 at 1 T and 300 K; the 21 cm line T* = hν/k = 0.0682 K, population ratio 2.998 at T_s = 100 K, and the brightness temperature T_b = (T_s − T_CMB)(1 − e^{−τ}).
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 842. Квантовая антиточка
 - (ru.wikipedia) The commensurability resonances in antidot lattices (Weiss et al., 1991) should be stated with their condition 2R_c = 2ħk_F/(eB) ≈ a and the √n scaling of the peak field, which identifies them as classical pinned orbits (Fleischmann, Geisel, Ketzmerick 1992) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The single-antidot resonant tunnelling in the quantum Hall regime, with Aharonov–Bohm period ΔB = h/(eA), and its use to measure the e/3 quasiparticle charge (Goldman and Su, 1995) deserve a sentence.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 843. Температурный коэффициент электрического сопротивления
 (ru.wikipedia) The ru.wikipedia article "Температурный коэффициент электрического сопротивления" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from IEC 60751, IEC 60028, Ashcroft–Mermin, Ziman and Matula (1979).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 844. Физика жидкостей
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Frenkel, Hansen–McDonald, NIST argon data) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 845. Квантовый размерный эффект
 - (ru.wikipedia) The article should give the two conditions for observing the effect explicitly — the confining dimension comparable to the carriers' de Broglie wavelength, and level spacing ΔE ≫ k_BT and ≫ ħ/τ — with a worked number (e.g. E₁ = π²ħ²/(2m*L²) ≈ 56 meV for a 10 nm GaAs well) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The change of the density of states with dimensionality (steps m*/(πħ²) in 2D, (E − E_n)^{−1/2} in 1D, δ-functions in 0D) and the Brus formula for quantum-dot gaps deserve a short section; the 2023 Nobel Prize in Chemistry (Ekimov, Brus, Bawendi) could be mentioned.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 846. Регулярные тепловые режимы
 - (ru.wikipedia) The eigenfunction argument behind the regular regime (higher modes decay as e^{−(m₂−m₁)t}) and the explicit sphere eigenvalue equation 1 − μ cot μ = Bi with its two Kondratiev limits (m = 3Bi·a/R² = hA/ρcV, and m∞ = π²a/R² = a/K) should be derived.
 - (ru.wikipedia) A worked example (steel ball R = 2 cm: m = 1.99e-3 s⁻¹ in air vs 0.296 s⁻¹ in a stirred bath) and the use of m∞ to measure thermal diffusivity (α-calorimeter) are missing.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 847. Автоионизационное состояние
 (ru.wikipedia) The ru.wikipedia article "Автоионизационное состояние" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Fano (1961), Madden & Codling (1963), Friedrich and Miroshnichenko et al. (2010).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 848. Атом Крэндолла
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Crandall, Whitnell and Bettega (1984) as summarized in later literature and from an independent derivation, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 849. Температурное напряжение
 - (ru.wikipedia) The basic results should be derived step by step: σ = −EαΔT for a restrained bar, σ = −EαΔT/(1−ν) for a biaxially restrained plate, and σ(z) = Eα[T̄ − T(z)]/(1−ν) for a free plate (only the non-linear part of the profile stresses it).
 - (ru.wikipedia) Worked examples are missing: restrained rail (100.8 MPa for 40 K), thermal-shock limit ΔT = σ_f(1−ν)/Eα (62 K soda-lime vs 189 K borosilicate), and the bimetal curvature κ = 3ΔαΔT/2t.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 850. Бетатронное излучение плазмы
 (ru.wikipedia) The ru.wikipedia article "Бетатронное излучение плазмы" was not retrieved (no ru.wikipedia result in searches; direct fetches are not permitted), so its text could not be checked for errors. The Hebrew article was written from Esarey et al. (PRE 2002), Wang et al. (PRL 2002), Rousse et al. (PRL 2004) and Corde et al. (RMP 2013).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 851. Квантовый эффект Шоттки
 - (ru.wikipedia) The article should state the mechanism explicitly — quantum over-barrier reflection of electrons from the image-force barrier top and from the metal surface, whose interference makes the transmission oscillate — and the resulting periodicity in F^{−1/4}, which follows from the WKB phase Φ = (4/3ħ)√(2meF) x_m^{3/2} with x_m = √(e/16πε₀F) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The original observation (Seifert and Phipps, 1939) and explanation (Guth and Mullin, Phys. Rev. 61, 339, 1942) should be cited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 852. Атом Мошинского
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Moshinsky (1968) and later literature plus an independent derivation, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 853. Тепловой эквивалент работы
 - (ru.wikipedia) The article should show both historical determinations step by step: Mayer's from C_p − C_V = R (modern air data give 4.19 J/cal; his own 365 kgf·m/kcal = 3.58 J/cal) and Joule's paddle wheel J = 2nmgh/(M_w c ΔT), with a worked example (0.325 K for 8.2 kJ into 6 kg of water).
 - (ru.wikipedia) The conversion of Joule's 772.692 ft·lbf/BTU to 4.157 J/cal (0.7% below the 15 °C calorie, 4.1855) and the modern definitional status (4.184 J thermochemical, 4.1868 J IT) should be stated explicitly.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 854. Диффузия в плазме
 (ru.wikipedia) The ru.wikipedia article "Диффузия в плазме" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Chen (2016), Bohm (1949), Artsimovich & Sagdeev (1979) and Helander & Sigmar (2002).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 855. Магнитная фокусировка (физика твёрдого тела)
 - (ru.wikipedia) The article would benefit from the focusing condition derived explicitly: electrons emitted at angle θ₀ land at 2R_c sin θ₀, which is stationary at θ₀ = 90° (a caustic), so peaks appear at B_n = n·2ħk_F/(eL) for specular surface reflection; the ratio of successive peaks then measures the specularity p (based on search results only; please verify against the article text).
 - (ru.wikipedia) Both geometries should be distinguished with their originators — longitudinal focusing proposed by Sharvin (1965) and transverse focusing realised by Tsoi (1974) — and the 2DEG version with quantum point contacts (van Houten et al., 1989) cited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 856. Психрометрическая диаграмма
 - (ru.wikipedia) The construction of the chart should be explained from its formulas: w = 0.622p_v/(p − p_v), φ = p_v/p_s, h = 1.006t + w(2501 + 1.86t), the dew point, and the adiabatic-saturation (wet-bulb) relation.
 - (ru.wikipedia) A worked example (30 °C, 50 %: w = 13.3 g/kg, h = 64.2 kJ/kg, dew point 18.5 °C, wet bulb 22.0 °C; cooling coil to 14 °C removes 25 kJ/kg and 3.4 g/kg of water) would show how the chart is used; Ramzin's I–d diagram and Carrier's chart could be compared.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 857. Магнитные свойства электронного газа
 - (ru.wikipedia) The article should derive why Pauli paramagnetism is small and temperature-independent: only electrons within ~k_BT of E_F can flip, giving χ_P = 3μ₀nμ_B²/(2E_F) and χ_P/χ_Curie = 3k_BT/(2E_F) (≈ 0.01 at room temperature for sodium) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The relation χ_Landau = −(1/3)(m/m*)² χ_Pauli and the Onsager relation for de Haas–van Alphen frequencies, F = ħA_ext/(2πe), deserve explicit statements; the Bohr–van Leeuwen theorem explains why Landau diamagnetism is a purely quantum effect.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 858. Кривая Пашена
 (ru.wikipedia) The ru.wikipedia article "Кривая Пашена" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Paschen (1889), Townsend (1915), Raizer and Fridman & Kennedy.
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 859. Квантовый газ
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Landau–Lifshitz, Huang, Pitaevskii–Stringari) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 860. Фазовая диаграмма воды
 - (ru.wikipedia) The negative slope of the ice-Ih melting curve should be derived from Clausius–Clapeyron with numbers (dp/dT = L/TΔv = −13.5 MPa/K, i.e. −0.0075 K/atm), together with the split of the 0.01 K triple-point/ice-point difference into the pressure effect (0.0075 K) and dissolved air (0.0024 K).
 - (ru.wikipedia) A worked check of the vapour-pressure curve (constant-L Clausius–Clapeyron gives 111.7 kPa at 100 °C instead of 101.3 kPa) and the ice-skating pressure-melting misconception (only 0.085 K for a 70 kg skater) would help; the high-pressure triple points could be tabulated.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 861. Микроконтактная спектроскопия
 - (ru.wikipedia) The article should give the Sharvin resistance R_S = 4ρl/(3πa²) = (h/2e²)(2/k_Fa)² for a ballistic contact (versus Maxwell's ρ/2a for a diffusive one) and state why only ballistic contacts are spectroscopic; the Wexler interpolation connects the two regimes (based on search results only; please verify against the article text).
 - (ru.wikipedia) The relation d²V/dI² ∝ α²_PC F(eV) (Kulik–Omelyanchouk–Shekhter, 1977), the thermal resolution 5.44 k_BT, and the Andreev-reflection (BTK) extension for superconducting gaps and spin polarization deserve explicit statements with sources.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 862. Лазерное ускорение ионов
 (ru.wikipedia) The ru.wikipedia article "Лазерное ускорение ионов" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Snavely et al. (2000), Wilks et al. (2001), Mora (2003), Esirkepov et al. (2004) and the review by Macchi, Borghesi & Passoni (RMP 2013).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 863. Осцилляции Зенера — Блоха
 - (ru.wikipedia) The article should give the explicit semiclassical solution for a tight-binding band, v = (2Ja/ħ) sin(ka), T_B = h/(eFa) and spatial amplitude W/(eF), and explain with numbers why the oscillations are not seen in bulk crystals (T_B ≈ 14 ps at 10⁶ V/m for a = 0.3 nm, versus scattering times of 10–100 fs) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The equivalent quantum picture (Wannier–Stark ladder E_n = neFa, observed by Mendez et al. 1988), the first observations in superlattices (Feldmann et al. 1992) and in optical lattices (Ben Dahan et al. 1996), and the role of Zener tunnelling between bands deserve citations.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 864. Акустический парамагнитный резонанс
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Altshuler–Kozyrev, Abragam–Bleaney, original papers) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 865. Правило Матиссена
 - (ru.wikipedia) The article should explain where the rule comes from — independent scattering rates add, 1/τ = Σ1/τ_i, so ρ = m/(ne²)Σ1/τ_i — and that with an energy- or momentum-dependent τ the Boltzmann equation turns it into an inequality, ρ ≥ ρ₀ + ρ_ph (deviations from Matthiessen's rule; Bass, Adv. Phys. 21, 431, 1972) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The residual resistance ratio (RRR) as a purity measure and the related Nordheim rule ρ₀ ∝ x(1 − x) for disordered binary alloys deserve a sentence each.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 866. Дальний порядок
 - (ru.wikipedia) The article would benefit from the precise criterion (correlation function tending to ⟨s⟩² ≠ 0) and from a solvable contrast: the 1D Ising chain, where ⟨s₀s_r⟩ = tanh^r(J/kT) and ξ = −1/ln tanh K (3.67 sites at K = 1), with the Landau–Peierls domain-wall argument.
 - (ru.wikipedia) The Bragg–Williams order parameter S = (r_A − x_A)/(1 − x_A), its mean-field equation S = tanh(ST_c/T) with S ≈ √(3(1 − T/T_c)), and the 2D Onsager–Yang result (β = 1/8) plus the Mermin–Wagner theorem should be included.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 867. Лазерное ускорение электронов
 (ru.wikipedia) The ru.wikipedia article "Лазерное ускорение электронов" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Tajima & Dawson (1979), Esarey, Schroeder & Leemans (RMP 2009), Lu et al. (2007), the 2004 Nature papers and Gonsalves et al. (2019).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 868. Акустомагнетоэлектрический эффект
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Weinreich, Parmenter, Gurevich) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 869. Прыжковая проводимость
 - (ru.wikipedia) The article should derive Mott's law instead of only stating it: minimising 2R/ξ + 3/(4πgR³k_BT) over the hop length gives R*⁴ = 9ξ/(8πgk_BT) and σ ∝ exp[−(T₀/T)^{1/4}] with T₀ ≈ 18/(k_B g ξ³) (≈ 21 from percolation theory) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Efros–Shklovskii Coulomb gap (g ∝ (E − E_F)² in 3D) and the resulting T^{−1/2} law, and the Miller–Abrahams resistor-network/percolation picture, deserve a short section with sources.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 870. Неравенство Боголюбова (квантовая статистическая физика)
 - (ru.wikipedia) The proof should be given step by step: the Bogoliubov (Duhamel) inner product with positive weights (w_m − w_n)/(E_n − E_m), Cauchy–Schwarz with B = [C†, H], and the bound tanh y ≤ y giving (A, A) ≤ (β/2)⟨{A, A†}⟩.
 - (ru.wikipedia) A worked example (spin ½ in a field with A = σ_x, C = σ_y reduces the inequality to βh ≥ tanh βh) and the Mermin–Wagner application (divergence of ∫dᵈk/k² for d ≤ 2) would make the result concrete; the separate Gibbs–Bogoliubov free-energy inequality should be distinguished.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 871. Магнитоактивная плазма
 (ru.wikipedia) The ru.wikipedia article "Магнитоактивная плазма" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Ginzburg (1967), Stix (1992), Chen (2016) and Budden (1985).
 Status: proposed, not yet edited.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 872. Атмосферная акустика
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Salomons, Pierce, ISO 9613-1) and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 
 ## 873. Сжимаемость электронного газа
 - (ru.wikipedia) The degeneracy-pressure derivation (p = (2/5)nE_F, B = (5/3)p = (2/3)nE_F, κ = g(E_F)/n²) should be shown, with a comparison table for the alkali metals (Na: 9.17 GPa free-electron vs 6.42 GPa measured; Cs: 1.54 vs 1.43).
 - (ru.wikipedia) The Hartree–Fock exchange correction κ₀/κ = 1 − 0.166 r_s (over-correcting to 3.2 GPa for Na and predicting instability for r_s > 6.03) and the compressibility sum rule linking κ to Thomas–Fermi screening deserve sections.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 874. Размерный эффект
 - (ru.wikipedia) The article should give the Fuchs–Sondheimer result for thin films with its thick-film limit ρ/ρ₀ ≈ 1 + 3(1 − p)/(8κ), κ = d/l, and Dingle's wire result 1 + 3/(4κ), together with the fact that ρl is a material constant (≈ 6.6 × 10⁻¹⁶ Ω m² for Cu, so l ≈ 39 nm at room temperature) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The technological relevance (resistivity increase of nanoscale Cu interconnects; Mayadas–Shatzkes grain-boundary scattering) and the Casimir boundary-limited regime of phonon heat conduction deserve a sentence each.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.
 - Status: proposed, not yet edited.
 
 ## 875. Диск Рэлея
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from Rayleigh (1882), König (1891) and standard acoustics texts, and no line-by-line comparison was possible.
+- Note (added later): the ru.wikipedia text of this article was not read when this entry was written; the points above are suggestions for expansion based on the topic, not verified errors in the article.

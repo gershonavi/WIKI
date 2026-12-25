@@ -93,4 +93,4 @@
 
 
 ---
-<sub>מבוסס על הערך [Эффект Т-слоя](https://ru.wikipedia.org/wiki/%D0%AD%D1%84%D1%84%D0%B5%D0%BA%D1%82_%D0%A2-%D1%81%D0%BB%D0%BE%D1%8F) בוויקיפדיה הרוסית ([היסטוריית העריכות ומחברים](https://ru.wikipedia.org/w/index.php?title=%D0%AD%D1%84%D1%84%D0%B5%D0%BA%D1%82_%D0%A2-%D1%81%D0%BB%D0%BE%D1%8F&action=history)). התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, גם בחזרה לוויקיפדיה, בתנאי שמציינים את המקורות — הערך הרוסי ו-WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%90%D7%A4%D7%A7%D7%98%20%D7%A9%D7%9B%D7%91%D7%AA%20T.wiki)</sub>
+<sub>ערך מקורי של המאגר בנושא הערך [Эффект Т-слоя](https://ru.wikipedia.org/wiki/%D0%AD%D1%84%D1%84%D0%B5%D0%BA%D1%82_%D0%A2-%D1%81%D0%BB%D0%BE%D1%8F) בוויקיפדיה הרוסית. הטקסט נכתב באופן עצמאי מספרות מקצועית, ואינו תרגום של הערך הרוסי. התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, בתנאי שמציינים את המקור — WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). [קוד הוויקי של הדף](../wiki/%D7%90%D7%A4%D7%A7%D7%98%20%D7%A9%D7%9B%D7%91%D7%AA%20T.wiki)</sub>
