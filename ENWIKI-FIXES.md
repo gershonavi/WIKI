@@ -3085,3 +3085,8 @@
 - (ru.wikipedia) Levinson's theorem, which is the main application of the analytic properties of F, should be stated with its derivation from the argument principle (including the half-bound-state correction for l = 0).
 - (ru.wikipedia) Resonances and virtual states (zeros in the lower half-plane and on the negative imaginary axis) are not mentioned.
 - Status: proposed, not yet edited.
+
+## 790. Электроны проводимости
+- (ru.wikipedia) The article is a short definition; it would benefit from the free-electron numbers for a concrete metal (copper: n = 8.49e28 m⁻³, E_F = 7.04 eV, v_F = 1.57e6 m/s, τ = 2.5e-14 s and ℓ = 39 nm at room temperature).
+- (ru.wikipedia) The resolution of the Drude specific-heat paradox (only a layer ~k_BT at the Fermi surface is excited, γ = π²R/2T_F, measured γ/γ_free = 1.38 for Cu) and the Hall-effect sign (holes) should be explained.
+- Status: proposed, not yet edited.

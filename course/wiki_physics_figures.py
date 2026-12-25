@@ -40991,6 +40991,32 @@ def _xj19():
     plt.tight_layout()
     save('XJ19-1-jost-function')
 
+@fig('XJ20-1-conduction-electrons')
+def _xj20():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    EF = 7.04; kB = 8.617e-5
+    E = np.linspace(6.0, 8.0, 600)
+    for T, c in [(300, BLUE), (3000, RED)]:
+        ax[0].plot(E, 1/(np.exp((E-EF)/(kB*T))+1), color=c, label=f'T = {T} K')
+    ax[0].plot(E, (E < EF).astype(float), color='gray', ls=':', label='T = 0')
+    ax[0].axvline(EF, color='black', lw=0.6)
+    ax[0].set_xlabel('E (eV)'); ax[0].set_ylabel('occupation f(E)'); ax[0].set_title('Fermi-Dirac, copper E_F = 7.04 eV'); ax[0].legend(fontsize=8)
+    E2 = np.linspace(0, 9, 400); g = np.sqrt(E2)
+    f = 1/(np.exp((E2-EF)/(kB*3000))+1)
+    ax[1].plot(E2, g, color='black', label='g(E) ~ sqrt(E)')
+    ax[1].fill_between(E2, 0, g*f, color=BLUE, alpha=0.4, label='occupied (T = 3000 K)')
+    ax[1].axvline(EF, color=RED, ls='--', label='E_F')
+    ax[1].set_xlabel('E (eV)'); ax[1].set_ylabel('density of states (arb.)'); ax[1].set_title('Free-electron density of states'); ax[1].legend(fontsize=8)
+    T2 = np.linspace(0, 16, 50)
+    gam, beta = 0.695, 0.0475
+    ax[2].plot(T2, gam + beta*T2, color=BLUE, lw=1.6, label='C/T = gamma + beta T^2 (Cu fit parameters)')
+    ax[2].axhline(0.502, color=RED, ls='--', label='free-electron gamma = 0.502')
+    ax[2].axhline(0.695, color=GREEN, ls=':', label='measured gamma = 0.695')
+    ax[2].set_xlabel('T^2 (K^2)'); ax[2].set_ylabel('C/T (mJ / mol K^2)'); ax[2].set_title('Electronic specific heat: m*/m = 1.38'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(0.45, 1.5)
+    plt.tight_layout()
+    save('XJ20-1-conduction-electrons')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
