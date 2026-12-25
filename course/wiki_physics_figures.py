@@ -38022,6 +38022,38 @@ def _xb98():
     plt.tight_layout()
     save('XB98-1-bottom-eta-meson')
 
+@fig('XE13-1-catoptrics')
+def _xe13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a, b, d = 1.0, 2.0, 3.0
+    x = np.linspace(-0.5, 3.5, 400); L = np.hypot(x, a) + np.hypot(d - x, b)
+    ax[0].plot(x, L, color=BLUE, lw=2, label='path length A -> P -> B')
+    ax[0].axhline(np.sqrt(18), color='gray', ls=':', label='straight line to mirror image: sqrt(18) = 4.243')
+    ax[0].plot([1.0], [np.sqrt(18)], 'ko'); ax[0].annotate('x* = ad/(a+b) = 1:\nangle of incidence = angle of reflection', (1, 4.243), textcoords='offset points', xytext=(10, 25), fontsize=8)
+    ax[0].set_xlabel('position of reflection point P on the mirror'); ax[0].set_ylabel('length')
+    ax[0].set_title("Hero's principle: A = (0, 1), B = (3, 2)"); ax[0].legend(fontsize=8, loc='upper center')
+    R = 1.0
+    t = np.linspace(-np.pi / 3, np.pi / 3, 200)
+    ax[1].plot(-R * np.cos(t), R * np.sin(t), color='k', lw=2.5)
+    for h in np.linspace(-0.8, 0.8, 17):
+        th = np.arcsin(h / R); xm = -R * np.cos(th)
+        ax[1].plot([0.3, xm], [h, h], color=ORANGE, lw=0.6)
+        dx, dy = np.cos(2 * th), -np.sin(2 * th)
+        s = np.linspace(0, 1.1, 2)
+        ax[1].plot(xm + s * dx, h + s * dy * 1, color=BLUE, lw=0.7)
+    ax[1].plot([-0.5], [0], 'r*', ms=12, label='paraxial focus R/2')
+    ax[1].set_xlim(-1.05, 0.3); ax[1].set_ylim(-0.9, 0.9); ax[1].set_aspect('equal')
+    ax[1].set_title('Spherical mirror: rays miss the focus (caustic)'); ax[1].legend(fontsize=8, loc='upper right')
+    ax[1].set_xlabel('x / R'); ax[1].set_ylabel('y / R')
+    hh = np.linspace(0, 0.9, 200)
+    ax[2].plot(hh, 1 - 1 / (2 * np.sqrt(1 - hh**2)), color=BLUE, lw=2, label='sphere: f(h) = R (1 - 1/(2 cos theta))')
+    ax[2].axhline(0.5, color=RED, lw=2, label='paraboloid (focal length R/2 for all h)')
+    ax[2].plot([0.2], [0.48969], 'ko'); ax[2].annotate('h = 0.2 R: 10.3 mm short for R = 1 m', (0.2, 0.4897), textcoords='offset points', xytext=(10, -20), fontsize=8)
+    ax[2].set_xlabel('ray height h / R'); ax[2].set_ylabel('crossing point on axis / R')
+    ax[2].set_title('Longitudinal spherical aberration'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XE13-1-catoptrics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2604,3 +2604,9 @@
 - The article does not give the hyperfine splitting M(Υ(1S)) − M(η_b(1S)) ≈ 61.7 MeV, the main physics result of the discovery, nor the width (about 10 MeV).
 - The η_b(2S) (Belle 2012, 9999.0 ± 3.5 MeV) is not mentioned.
 - Status: proposed, not yet edited.
+
+## 702. Catoptrics
+- In the Alhazen paragraph, "the ratio between angle of incidence and refraction is not constant" and the magnifying power of lenses belong to dioptrics (refraction), not catoptrics; the sentence should say so or be moved.
+- The claim that Rafael Mirami's work contributed to the calculations that led to the Gregorian calendar is unsourced in the text and should be checked or marked as uncertain.
+- The article does not mention Hero's shortest-path proof of the law of reflection or Diocles' "On Burning Mirrors" (focal property of the parabola), the two central results of ancient catoptrics.
+- Status: proposed, not yet edited.

@@ -838,7 +838,7 @@
 - [x] Cat state
 - [x] Categorical quantum mechanics
 - [x] Cathodoluminescence
-- [ ] Catoptrics
+- [x] Catoptrics
 - [ ] Cauchy horizon
 - [ ] Cauchy momentum equation
 - [ ] Cauchy number
