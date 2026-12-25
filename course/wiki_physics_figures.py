@@ -42014,6 +42014,38 @@ def _xk05():
     plt.tight_layout()
     save('XK05-1-galvanomagnetic-effects')
 
+@fig('XH06-1-jumping-ring')
+def _xh06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].add_patch(plt.Rectangle((-0.6, 0), 1.2, 1.2, color=ORANGE, alpha=0.5))
+    ax[0].text(-0.55, 0.55, 'coil (AC)', fontsize=9)
+    ax[0].add_patch(plt.Rectangle((-0.15, 0), 0.3, 3.0, color=GREY, alpha=0.6))
+    ax[0].text(0.2, 2.6, 'laminated\niron core', fontsize=8)
+    ax[0].add_patch(plt.Rectangle((-0.45, 1.9), 0.25, 0.15, color=BLUE)); ax[0].add_patch(plt.Rectangle((0.2, 1.9), 0.25, 0.15, color=BLUE))
+    ax[0].text(0.5, 1.95, 'Al ring', fontsize=9, color=BLUE)
+    ax[0].annotate('', xy=(0, 2.7), xytext=(0, 2.1), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    ax[0].text(-0.75, 2.4, 'force', fontsize=9, color=RED)
+    ax[0].set_xlim(-1, 1.2); ax[0].set_ylim(0, 3.2); ax[0].axis('off'); ax[0].set_title('Thomson jumping ring (1887)')
+    t = np.linspace(0, 2, 500); q = 1.5; d = np.arctan(q)
+    I1 = np.cos(2*np.pi*t)
+    I2 = -np.sin(2*np.pi*t - d)*np.cos(d)*1.0
+    I2 = np.cos(d)*np.cos(2*np.pi*t + np.pi/2 - d - np.pi)
+    ax[1].plot(t, I1, color=ORANGE, label='coil current I1')
+    ax[1].plot(t, I2, color=BLUE, label='ring current I2 (q = omega L / R = 1.5)')
+    ax[1].plot(t, -I1*I2, color=RED, ls='--', label='repulsion ~ -I1 I2 (average > 0)')
+    ax[1].axhline(np.mean(-I1*I2), color=RED, lw=0.8)
+    ax[1].set_xlabel('time (periods)'); ax[1].set_ylabel('arb. units')
+    ax[1].set_title('Phase lag of the induced current'); ax[1].legend(fontsize=7.5, loc='lower left')
+    qq = np.linspace(0, 6, 300)
+    ax[2].plot(qq, qq**2/(1 + qq**2), color=BLUE, label='q^2 / (1 + q^2)')
+    ax[2].plot([0.5, 4], [0.2, 16/17], 'o', color=RED)
+    ax[2].text(0.6, 0.15, 'room temperature (q = 0.5): 0.20', fontsize=8)
+    ax[2].text(2.3, 0.85, 'cooled in liquid N2 (q = 4): 0.94', fontsize=8)
+    ax[2].set_xlabel('q = omega L / R'); ax[2].set_ylabel('average force / maximum')
+    ax[2].set_title('Why a cold ring jumps higher'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XH06-1-jumping-ring')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
