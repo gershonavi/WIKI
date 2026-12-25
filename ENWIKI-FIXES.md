@@ -3568,3 +3568,7 @@ Status: proposed, not yet edited.
 ## 876. Температурные функции Грина
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 877. Парадокс Ленгмюра
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

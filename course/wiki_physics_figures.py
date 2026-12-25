@@ -43554,6 +43554,32 @@ def _xj45():
     plt.tight_layout()
     save('XJ45-1-matsubara-green')
 
+@fig('XL07-1-langmuir-paradox')
+def _xl07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.linspace(0, 20, 400); T = 2.0
+    f = 2 * np.sqrt(E / np.pi) * T**-1.5 * np.exp(-E / T)
+    ax[0].semilogy(E, f, color=BLUE, lw=2, label='Maxwellian, T_e = 2 eV (observed)')
+    Vf = 9.37
+    ax[0].semilogy(E[E < Vf], f[E < Vf], color=BLUE, lw=0)
+    ax[0].semilogy(E, np.where(E < Vf, f, f * 1e-3), color=RED, lw=2, ls='--', label='expected if fast electrons escaped')
+    ax[0].axvline(Vf, color='gray', ls=':'); ax[0].text(Vf + 0.3, 1e-2, 'wall potential 9.4 eV', fontsize=8)
+    ax[0].set_ylim(1e-7, 1); ax[0].set_xlabel('electron energy (eV)'); ax[0].set_ylabel('distribution (1/eV)')
+    ax[0].set_title('The paradox'); ax[0].legend(fontsize=8)
+    names = ['wall transit L/v', 'e-e collision time (thermal)', 'e-e collision time at 10 eV', 'plasma period 2 pi/omega_p']
+    vals = [3.4e-8, 9.7e-7, 9.7e-7 * (10 / 2)**1.5, 2 * np.pi / (5.64e4 * np.sqrt(1e11))]
+    ax[1].barh(range(4), np.log10(vals), color=[GREEN, BLUE, RED, 'purple'])
+    ax[1].set_yticks(range(4)); ax[1].set_yticklabels(names, fontsize=8)
+    ax[1].set_xlabel('log10(time / s)'); ax[1].set_title('Time scales: n = 1e11 cm^-3, T_e = 2 eV')
+    x = np.linspace(0, 1, 400)
+    phi = np.where(x < 0.7, -0.5 * x / 0.7, -0.5 - (Vf - 0.5) * ((x - 0.7) / 0.3)**2)
+    ax[2].plot(x, phi, color=RED, lw=2, label='potential: plasma -> presheath -> sheath -> wall')
+    ax[2].plot(x, phi + 1.0 * np.sin(80 * x) * (x > 0.7), color=BLUE, lw=1, ls='--', label='with oscillating sheath field (Gabor)')
+    ax[2].set_xlabel('position (plasma at 0, wall at 1; schematic)'); ax[2].set_ylabel('potential (V)'); ax[2].set_title('Resolution: sheath oscillations scatter electrons')
+    ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XL07-1-langmuir-paradox')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
