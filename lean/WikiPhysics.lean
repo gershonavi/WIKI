@@ -796,3 +796,4 @@ import WikiPhysics.NatanzonClass
 import WikiPhysics.Centrosymmetry
 import WikiPhysics.ChapmanFunction
 import WikiPhysics.MagneticSurfaceLevels
+import WikiPhysics.Pseudopotential
