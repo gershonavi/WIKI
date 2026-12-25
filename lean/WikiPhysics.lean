@@ -839,3 +839,4 @@ import WikiPhysics.SupersaturatedVapor
 import WikiPhysics.CyclotronMass
 import WikiPhysics.ChemicalThermodynamics
 import WikiPhysics.IndexCycle
+import WikiPhysics.ChezyFormula
