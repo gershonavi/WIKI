@@ -41407,6 +41407,33 @@ def _xf29():
     plt.tight_layout()
     save('XF29-1-chezy-formula')
 
+@fig('XJ28-1-polytropic-process')
+def _xj28():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    V = np.linspace(0.3, 3, 300)
+    for n, c, lab in [(0, 'gray', 'n = 0 isobaric'), (1, BLUE, 'n = 1 isothermal'), (1.3, GREEN, 'n = 1.3 compressor'), (1.4, RED, 'n = 1.4 adiabatic')]:
+        ax[0].plot(V, V**(-n), color=c, label=lab)
+    ax[0].axvline(1, color='black', ls=':', label='n = inf isochoric')
+    ax[0].plot([1], [1], 'o', color='black')
+    ax[0].set_ylim(0, 6); ax[0].set_xlabel('V / V1'); ax[0].set_ylabel('p / p1'); ax[0].set_title('Polytropes p V^n = const'); ax[0].legend(fontsize=8)
+    g = 1.4; Cv = 2.5
+    n = np.linspace(-1, 3, 2000)
+    Cn = Cv*(n - g)/(n - 1)
+    Cn[np.abs(n - 1) < 0.01] = np.nan
+    ax[1].plot(n, Cn, color=BLUE)
+    ax[1].axhline(0, color='black', lw=0.5); ax[1].axvspan(1, g, color=RED, alpha=0.12, label='1 < n < gamma: C_n < 0')
+    ax[1].plot([0, 1.3, 1.4], [3.5, Cv*(1.3 - g)/0.3, 0], 'o', color=RED)
+    ax[1].set_ylim(-15, 15); ax[1].set_xlabel('polytropic index n'); ax[1].set_ylabel('C_n / R'); ax[1].set_title('Heat capacity of the process (air)'); ax[1].legend(fontsize=8)
+    R = 8.314462618; M = 0.0289647; T = 293.15
+    ns = np.linspace(1, 1.67, 100)
+    ax[2].plot(ns, np.sqrt(ns*R*T/M), color=BLUE, label='c = sqrt(n R T / M)')
+    ax[2].plot([1], [np.sqrt(R*T/M)], 's', color='gray', label='Newton (n = 1): 290.1 m/s')
+    ax[2].plot([1.4], [np.sqrt(1.4*R*T/M)], 'o', color=RED, label='Laplace (n = 1.4): 343.2 m/s')
+    ax[2].axhline(343.2, color=GREEN, ls=':', label='measured, dry air 20 C')
+    ax[2].set_xlabel('index n assumed for the sound wave'); ax[2].set_ylabel('speed of sound (m/s)'); ax[2].set_title('Sound in air at 20 C'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ28-1-polytropic-process')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

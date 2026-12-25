@@ -3150,3 +3150,8 @@
 - "sheer stress" should be "shear stress"; "Reynold's number" should be "Reynolds number" (checked against the rendered page only; please verify).
 - The claim that Manning's formula is the most widely used, and that Chézy's applies to a wider range of flows, are sourced to a forum post and a course page; the derivation section does not state the Darcy relation C = √(8g/f), which connects the coefficient to the friction factor.
 - Status: proposed, not yet edited.
+
+## 803. Показатель политропы
+- (ru.wikipedia) The derivation of the polytropic heat capacity C_n = C_V(n − γ)/(n − 1) from the first law and TV^{n−1} = const, and of Q/W = (γ − n)/(γ − 1), should be given step by step, with the negative-heat-capacity range 1 < n < γ explained.
+- (ru.wikipedia) A worked compression example (air 1 → 8 bar from 300 K: T₂ = 484.8 K for n = 1.3 vs 543.4 K adiabatic) and the Newton/Laplace speed-of-sound case (290.1 vs 343.2 m/s) would illustrate the index; the standard atmosphere corresponds to n = 1.235.
+- Status: proposed, not yet edited.
