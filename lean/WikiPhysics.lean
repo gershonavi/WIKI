@@ -718,3 +718,4 @@ import WikiPhysics.BrownDwarfDesert
 import WikiPhysics.CapillaryLength
 import WikiPhysics.CapillaryNumber
 import WikiPhysics.CapillaryPressure
+import WikiPhysics.CapillarySurface
