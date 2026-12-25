@@ -33,7 +33,6 @@ theorem coulomb_prefactor (Z a : ℝ) (ha : a ≠ 0) :
     4 * Real.pi * Z / (a ^ 3 / 4 * (4 * Real.pi / a) ^ 2) = Z / (Real.pi * a) := by
   have hp : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp
-  ring
 
 theorem phase_shift (a rc : ℝ) (ha : a ≠ 0) :
     Real.cos (4 * Real.pi / a * rc) = -Real.sin (Real.pi * (4 * rc / a - 1 / 2)) := by
@@ -56,11 +55,16 @@ theorem v200_within_error_bar (ε : ℝ) (he1 : 1.29 ≤ ε) (he2 : ε ≤ 1.30)
   have hc1 : 0.08536 < cAl := by unfold cAl; norm_num
   have hc2 : cAl < 0.08537 := by unfold cAl; norm_num
   set y := Real.pi * cAl with hy
-  have y1 : 0.26816 < y := by rw [hy]; nlinarith
-  have y2 : y < 0.26820 := by rw [hy]; nlinarith
+  have y1 : 0.26815 < y := by
+    have := mul_lt_mul'' p1 hc1 (by norm_num) (by norm_num)
+    rw [hy]; linarith
+  have y2 : y < 0.26820 := by
+    have := mul_lt_mul'' p2 hc2 (le_of_lt hp) (by linarith)
+    rw [hy]; linarith
   have s1 : Real.sin y < y := Real.sin_lt (by linarith)
   have s2 : y - y ^ 3 / 4 < Real.sin y := Real.sin_gt_sub_cube (by linarith) (by linarith)
-  have hs1 : 0.2633 < Real.sin y := by nlinarith
+  have y3 : y ^ 3 < 0.26820 ^ 3 := pow_lt_pow_left₀ y2 (by linarith) (by norm_num)
+  have hs1 : 0.2633 < Real.sin y := by linarith
   have hs2 : Real.sin y < 0.26820 := by linarith
   have k1 : 27.2114 * (3 / (Real.pi * 7.6534)) < 3.3954 := by
     rw [mul_div_assoc', div_lt_iff₀ (by positivity)]; nlinarith
