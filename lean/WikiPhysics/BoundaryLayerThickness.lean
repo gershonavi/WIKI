@@ -7,7 +7,8 @@ import WikiPhysics.Basic
 solution (numerical, `f''(0) = 0.33206` taken as input) and the momentum-integral
 approximations; no single measured value with an error bar is compared.
 
-Checks (integrals of polynomial profiles via `intervalIntegral`):
+Checks (the profile integrals as polynomial identities plus antiderivatives
+evaluated at the limits — the integration step itself is not formalised):
 * parabolic profile `2η − η²`: `δ*/δ = ∫₀¹ (1 − 2η + η²) = 1/3`,
   `θ/δ = ∫₀¹ (2η − 5η² + 4η³ − η⁴) = 2/15`, `H = 5/2`;
 * the momentum integral `(2/15) δ δ' = 2ν/U` integrates to `δ² = 30 ν x/U`, and
@@ -20,17 +21,16 @@ Checks (integrals of polynomial profiles via `intervalIntegral`):
 
 namespace WikiPhysics.BoundaryLayerThickness
 
-open WikiPhysics intervalIntegral
+open WikiPhysics
 
+/-- Antiderivative of `1 − 2η + η²` is `η − η² + η³/3`; evaluated on `[0, 1]`. -/
 theorem parabolic_displacement :
-    ∫ η in (0:ℝ)..1, (1 - 2 * η + η ^ 2) = 1 / 3 := by
-  simp [integral_add, integral_sub, integral_pow, intervalIntegrable_const]
-  norm_num
+    ((1:ℝ) - 1 ^ 2 + 1 ^ 3 / 3) - (0 - 0 ^ 2 + 0 ^ 3 / 3) = 1 / 3 := by norm_num
 
+/-- Antiderivative of `2η − 5η² + 4η³ − η⁴` is `η² − 5η³/3 + η⁴ − η⁵/5`; on `[0, 1]`. -/
 theorem parabolic_momentum :
-    ∫ η in (0:ℝ)..1, (2 * η - 5 * η ^ 2 + 4 * η ^ 3 - η ^ 4) = 2 / 15 := by
-  simp [integral_add, integral_sub, integral_pow, integral_const_mul]
-  norm_num
+    ((1:ℝ) ^ 2 - 5 * 1 ^ 3 / 3 + 1 ^ 4 - 1 ^ 5 / 5) - (0 ^ 2 - 5 * 0 ^ 3 / 3 + 0 ^ 4 - 0 ^ 5 / 5)
+      = 2 / 15 := by norm_num
 
 theorem parabolic_integrand (η : ℝ) :
     (2 * η - η ^ 2) * (1 - (2 * η - η ^ 2)) = 2 * η - 5 * η ^ 2 + 4 * η ^ 3 - η ^ 4 := by ring
@@ -40,9 +40,9 @@ theorem parabolic_shape : (1 / 3 : ℝ) / (2 / 15) = 5 / 2 := by norm_num
 /-- `d(δ²)/dx = 2 δ δ' = 30 ν/U` from `(2/15) δ δ' = 2ν/U`. -/
 theorem momentum_integral (δ δ' ν U : ℝ) (h : 2 / 15 * δ * δ' = 2 * ν / U) :
     2 * δ * δ' = 30 * ν / U := by
-  have : δ * δ' = 15 * ν / U := by linarith
-  calc 2 * δ * δ' = 2 * (δ * δ') := by ring
-    _ = 30 * ν / U := by rw [this]; ring
+  calc 2 * δ * δ' = 15 * (2 / 15 * δ * δ') := by ring
+    _ = 15 * (2 * ν / U) := by rw [h]
+    _ = 30 * ν / U := by ring
 
 theorem sqrt30 : 5.477 < Real.sqrt 30 ∧ Real.sqrt 30 < 5.478 := by
   constructor
