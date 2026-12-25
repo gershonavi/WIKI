@@ -38,13 +38,13 @@ theorem graphene (ħ v E : ℝ) (hħ : ħ ≠ 0) (hv : v ≠ 0) :
     ħ ^ 2 / (2 * π) * (2 * π * E / (ħ * v) ^ 2) = E / v ^ 2 := by
   have hp := Real.pi_pos
   field_simp
-  ring
 
 noncomputable def mc_ell (ml mt c2 : ℝ) : ℝ := mt * Real.sqrt (ml / (mt * (1 - c2) + ml * c2))
 
 theorem along_axis (ml mt : ℝ) (hml : 0 < ml) (hmt : 0 < mt) : mc_ell ml mt 1 = mt := by
   unfold mc_ell
-  have : ml / (mt * (1 - 1) + ml * 1) = 1 := by field_simp
+  have : ml / (mt * (1 - 1) + ml * 1) = 1 := by
+    rw [show mt * (1 - 1) + ml * 1 = ml by ring]; exact div_self hml.ne'
   rw [this, Real.sqrt_one, mul_one]
 
 theorem perpendicular (ml mt : ℝ) (hml : 0 < ml) (hmt : 0 < mt) :
