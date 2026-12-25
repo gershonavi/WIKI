@@ -752,3 +752,4 @@ import WikiPhysics.CauchyMomentum
 import WikiPhysics.Calorimetry
 import WikiPhysics.BoundStateContinuum
 import WikiPhysics.CauchyNumber
+import WikiPhysics.BurgersEquation
