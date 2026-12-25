@@ -721,3 +721,4 @@ import WikiPhysics.CapillaryPressure
 import WikiPhysics.CapillarySurface
 import WikiPhysics.CarbonBurning
 import WikiPhysics.BrownianDynamics
+import WikiPhysics.CarrierLifetime
