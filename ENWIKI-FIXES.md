@@ -3324,3 +3324,6 @@ Status: proposed, not yet edited.
 ## 843. Температурный коэффициент электрического сопротивления
 (ru.wikipedia) The ru.wikipedia article "Температурный коэффициент электрического сопротивления" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from IEC 60751, IEC 60028, Ashcroft–Mermin, Ziman and Matula (1979).
 Status: proposed, not yet edited.
+
+## 844. Физика жидкостей
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Frenkel, Hansen–McDonald, NIST argon data) and no line-by-line comparison was possible.

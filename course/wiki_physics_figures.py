@@ -42609,6 +42609,34 @@ def _xg24():
     plt.tight_layout()
     save('XG24-1-temperature-coefficient-resistance')
 
+@fig('XH11-1-liquid-physics')
+def _xh11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # hard-sphere-like g(r): damped oscillation model (illustrative)
+    r = np.linspace(0.01, 4.0, 600)
+    g = np.where(r < 1, 0, 1 + 1.6*np.exp(-(r - 1)/0.6)*np.cos(2*np.pi*(r - 1)/1.05)/(r))
+    ax[0].plot(r, g, color=BLUE, label='liquid (schematic, near the triple point)')
+    ax[0].plot(r, np.where(r < 1, 0, 1.0), color=GREY, ls='--', label='dilute gas: g = exp(-u/kT) ~ step')
+    ax[0].axhline(1, color=INK, lw=0.5)
+    ax[0].set_xlabel('r / sigma'); ax[0].set_ylabel('radial distribution g(r)')
+    ax[0].set_title('Short-range order'); ax[0].legend(fontsize=7.5)
+    Vr = np.linspace(0.45, 4, 500)
+    for Tr, col in [(0.85, BLUE), (0.95, GREEN), (1.0, RED), (1.1, ORANGE)]:
+        ax[1].plot(Vr, 8*Tr/(3*Vr - 1) - 3/Vr**2, color=col, label='T / T_c = %.2f' % Tr)
+    ax[1].plot([1], [1], 'o', color=INK)
+    ax[1].text(1.05, 1.1, 'critical point: Z_c = 3/8 (vdW), 0.29 (argon)', fontsize=8)
+    ax[1].set_ylim(-1, 3); ax[1].set_xlabel('V / V_c'); ax[1].set_ylabel('p / p_c')
+    ax[1].set_title('van der Waals isotherms (reduced units)'); ax[1].legend(fontsize=7.5)
+    eta = np.linspace(0, 0.52, 300)
+    Z = (1 + eta + eta**2 - eta**3)/(1 - eta)**3
+    ax[2].semilogy(eta, Z, color=BLUE, label='Carnahan-Starling hard spheres: pV/NkT')
+    ax[2].axvline(0.434, color=RED, ls=':', label='liquid argon at 87 K: eta = 0.43')
+    ax[2].axvline(0.494, color=GREY, ls='--', label='hard-sphere freezing: 0.494')
+    ax[2].set_xlabel('packing fraction eta = pi n sigma^3 / 6'); ax[2].set_ylabel('compressibility factor')
+    ax[2].set_title('Liquids are dense: excluded volume dominates'); ax[2].legend(fontsize=7.5, loc='upper left')
+    plt.tight_layout()
+    save('XH11-1-liquid-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
