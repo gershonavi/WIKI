@@ -39702,6 +39702,40 @@ def _xd13():
     plt.tight_layout()
     save('XD13-1-carrier-generation')
 
+@fig('XF10-1-central-charge')
+def _xf10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    m = np.arange(-6, 7)
+    ax[0].bar(m, m*(m**2 - 1)/12, color=BLUE, width=0.6)
+    for mm in [-1, 0, 1]:
+        ax[0].plot([mm], [0], 'o', color=RED)
+    ax[0].text(-5.8, 12, 'zero for m = -1, 0, 1:\nsl(2) subalgebra unchanged', fontsize=8, color=RED)
+    ax[0].set_xlabel('m'); ax[0].set_ylabel('central term in [L_m, L_-m] per unit c')
+    ax[0].set_title('Virasoro cocycle (c/12) m (m^2 - 1)')
+    Ns = np.array([10, 14, 18, 22, 26, 30, 42, 62, 102])
+    E = []
+    for N in Ns:
+        k = 2*np.pi*np.arange(N)/N; e = np.sort(-2*np.cos(k)); E.append(e[:N//2].sum())
+    E = np.array(E); einf = -2/np.pi
+    ax[1].plot(1/Ns**2, (E - Ns*einf)/Ns, 'o', color=RED, label='XX chain (free fermions), exact diagonalization')
+    x = np.linspace(0, 0.011, 50)
+    ax[1].plot(x, -np.pi*2*1/6*x, color=BLUE, label='CFT: -pi v c / (6 N^2), v = 2, c = 1')
+    ax[1].set_xlabel('1 / N^2'); ax[1].set_ylabel('(E_0 - N e_inf) / N')
+    ax[1].set_title('Casimir energy measures c: fit gives c = 1.008'); ax[1].legend(fontsize=8, loc='lower left')
+    th = np.linspace(0, 2*np.pi, 300)
+    ax[2].plot(np.cos(th), np.sin(th), color=GREY, lw=0.8)
+    phi = (1 + 5**0.5)/2
+    cases = [('toric code: c = 0', (1 + 1 + 1 - 1)/2, INK),
+             ('Ising: c = 1/2', (1 + 2*np.exp(2j*np.pi/16) - 1)/2, BLUE),
+             ('semion: c = 1', (1 + 1j)/np.sqrt(2), GREEN),
+             ('Fibonacci: c = 14/5', (1 + phi**2*np.exp(4j*np.pi/5))/np.sqrt(1 + phi**2), RED)]
+    for lab, z, col in cases:
+        ax[2].plot([0, z.real], [0, z.imag], color=col); ax[2].plot([z.real], [z.imag], 'o', color=col, label=lab)
+    ax[2].set_aspect('equal'); ax[2].set_xlim(-1.3, 1.3); ax[2].set_ylim(-1.3, 1.3)
+    ax[2].set_title('Gauss sum (1/D) sum d_a^2 theta_a = exp(2 pi i c / 8)'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XF10-1-central-charge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

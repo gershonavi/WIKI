@@ -854,7 +854,7 @@
 - [x] Cavity quantum electrodynamics
 - [x] Center of pressure (fluid mechanics)
 - [x] Center-of-momentum frame
-- [ ] Central charge
+- [x] Central charge
 - [ ] Centrifugal acceleration (astrophysics)
 - [ ] Centrosymmetry
 - [ ] Chapman function
