@@ -41631,6 +41631,37 @@ def _xh02():
     plt.tight_layout()
     save('XH02-1-electronic-polarizability')
 
+@fig('XK01-1-absolute-negative-conductivity')
+def _xk01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e = np.linspace(1e-4, 2, 20001); de = e[1] - e[0]
+    tau = 0.05 + 0.95/(1 + np.exp((e - 1)/0.01)); g = np.sqrt(e)
+    ax[0].plot(e, tau, color=INK, label='relaxation time tau(e) / tau1')
+    for ep, col in [(0.5, BLUE), (0.97, RED)]:
+        f = np.exp(-(e - ep)**2/(2*0.03**2))
+        ax[0].plot(e, f*0.8, color=col, ls='--', label='injected distribution, peak %.2f' % ep)
+    ax[0].set_xlabel('electron energy e / (hbar w_LO)'); ax[0].set_title('Fast scattering above the phonon threshold')
+    ax[0].legend(fontsize=8)
+    eps = np.linspace(0.3, 1.4, 300); sig = []
+    for ep in eps:
+        f = np.exp(-(e - ep)**2/(2*0.03**2)); fp = np.gradient(f, de); n = (g*f).sum()*de
+        sig.append((2/3)*(g*e*tau*(-fp)).sum()*de/n)
+    ax[1].plot(eps, sig, color=BLUE); ax[1].axhline(0, color=INK, lw=0.6)
+    ax[1].fill_between(eps, sig, 0, where=np.array(sig) < 0, color=RED, alpha=0.3, label='absolute negative conductivity')
+    ax[1].set_xlabel('peak energy of the distribution (units of hbar w_LO)'); ax[1].set_ylabel('sigma / (n e^2 tau1 / m)')
+    ax[1].set_title('Boltzmann equation: sigma ~ integral g e tau (-df/de)'); ax[1].legend(fontsize=8)
+    E = np.linspace(-1.6, 1.6, 300); sd, gm = -1.0, 1.0
+    ax[2].plot(E, sd*E + gm*E**3, color=BLUE, label='j(E) = sigma_d E + gamma E^3, sigma_d < 0')
+    Es = np.sqrt(-sd/gm)
+    ax[2].plot([-Es, 0, Es], [0, 0, 0], 'o', color=RED); ax[2].axhline(0, color=INK, lw=0.6); ax[2].axvline(0, color=INK, lw=0.6)
+    ax[2].annotate('stable: +E*', (Es, 0), xytext=(10, -25), textcoords='offset points', fontsize=8)
+    ax[2].annotate('unstable: E = 0', (0, 0), xytext=(10, 25), textcoords='offset points', fontsize=8)
+    ax[2].annotate('stable: -E*', (-Es, 0), xytext=(-60, 20), textcoords='offset points', fontsize=8)
+    ax[2].set_xlabel('local field E (units of E*)'); ax[2].set_ylabel('current density j')
+    ax[2].set_title('Domains with j = 0: zero-resistance state'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XK01-1-absolute-negative-conductivity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

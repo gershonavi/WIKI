@@ -3179,3 +3179,8 @@ Status: proposed, not yet edited.
 
 ## 809. Электронная поляризуемость
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Jackson, Kittel, Dalgarno–Lewis) and no line-by-line comparison was possible.
+
+## 810. Абсолютная отрицательная проводимость
+- (ru.wikipedia) The article should distinguish absolute negative conductivity (σ < 0, current against the field at zero bias) clearly from negative differential conductivity (dj/dE < 0), and state the thermodynamic reason it requires a non-equilibrium (pumped) system: j·E = σE² < 0 means energy is delivered to the source (based on search results and the 2005 Physics-Uspekhi session summary; please verify against the article text).
+- (ru.wikipedia) The connection to the microwave-induced zero-resistance states in 2D electron systems (Mani et al. 2002; Zudov et al. 2003) and the domain mechanism of Andreev, Aleiner and Millis (2003), which explains why the measured resistance is zero rather than negative, deserves a sentence with sources.
+- Status: proposed, not yet edited.
