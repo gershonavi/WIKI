@@ -3090,3 +3090,9 @@
 - (ru.wikipedia) The article is a short definition; it would benefit from the free-electron numbers for a concrete metal (copper: n = 8.49e28 m⁻³, E_F = 7.04 eV, v_F = 1.57e6 m/s, τ = 2.5e-14 s and ℓ = 39 nm at room temperature).
 - (ru.wikipedia) The resolution of the Drude specific-heat paradox (only a layer ~k_BT at the Fermi surface is excited, γ = π²R/2T_F, measured γ/γ_free = 1.38 for Cu) and the Hall-effect sign (holes) should be explained.
 - Status: proposed, not yet edited.
+
+## 791. Аномальная дисперсия света
+- (ru.wikipedia) The Lorentz-oscillator derivation near a single line should be given step by step, including the result that the anomalous region is exactly |ω − ω₀| < γ/2 (the absorption FWHM) and that κ_max = 2(n − 1)_max.
+- (ru.wikipedia) A numerical example (sodium D₂ vapour: (n − 1)_max ≈ 2.6e-3 but absorption length ≈ 9 μm) would show why the effect is observed only in thin layers or by the Rozhdestvensky hook method.
+- (ru.wikipedia) The negative group index inside the line (Sommerfeld–Brillouin: no violation of causality) and the Kramers–Kronig relations deserve a section.
+- Status: proposed, not yet edited.

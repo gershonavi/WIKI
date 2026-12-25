@@ -41017,6 +41017,38 @@ def _xj20():
     plt.tight_layout()
     save('XJ20-1-conduction-electrons')
 
+@fig('XJ21-1-anomalous-dispersion')
+def _xj21():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    d = np.linspace(-5, 5, 800)
+    nn = d/(d**2+0.25); kk = 0.5/(d**2+0.25)
+    ax[0].plot(-d, nn, color=BLUE, label='n - 1 (units of wp^2/(4 w0 gamma))')
+    ax[0].plot(-d, kk, color=RED, label='kappa')
+    ax[0].axvspan(-0.5, 0.5, color='gray', alpha=0.2, label='anomalous: dn/dw < 0')
+    ax[0].axhline(0, color='black', lw=0.5)
+    ax[0].set_xlabel('(w - w0) / gamma'); ax[0].set_title('Lorentz oscillator near one line'); ax[0].legend(fontsize=8)
+    w = np.linspace(0.05, 3.0, 3000)
+    def eps(w):
+        return 1 + 0.6/(1.0 - w**2 - 1j*0.08*w) + 0.15/(2.4**2 - w**2 - 1j*0.12*w)
+    nt = np.sqrt(eps(w))
+    ax[1].plot(w, nt.real, color=BLUE, label='n')
+    ax[1].plot(w, nt.imag, color=RED, label='kappa')
+    ax[1].axvspan(1.25, 2.2, color=GREEN, alpha=0.12, label='transparent: normal dispersion')
+    ax[1].set_xlabel('w (units of the lower resonance)'); ax[1].set_title('Two absorption bands'); ax[1].legend(fontsize=8)
+    ax[1].set_ylim(-0.1, 3.5)
+    a = 0.02
+    n_ = 1 + a*nn
+    dn_dw = -a*(0.25 - d**2)/(d**2+0.25)**2
+    w0 = 200.0
+    ng = n_ + (w0 - d)*dn_dw
+    ax[2].plot(-d, ng, color=BLUE)
+    ax[2].axhline(1, color='gray', ls=':', label='n_g = 1')
+    ax[2].axhline(0, color='black', lw=0.5)
+    ax[2].set_xlabel('(w - w0) / gamma'); ax[2].set_ylabel('group index n_g')
+    ax[2].set_title('Group index (w0 = 200 gamma, wp^2/4w0 = 0.02 gamma)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ21-1-anomalous-dispersion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
