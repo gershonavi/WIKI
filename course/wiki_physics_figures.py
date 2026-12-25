@@ -39299,6 +39299,37 @@ def _xd08():
     plt.tight_layout()
     save('XD08-1-branching-fraction')
 
+@fig('XG03-1-chirality-physics')
+def _xg03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = np.logspace(-3, 3, 300)
+    for name, m, c in [('electron', 0.51099895, BLUE), ('muon', 105.6583755, RED), ('tau', 1776.86, GREEN)]:
+        g = 1 + T / m; b = np.sqrt(1 - 1 / g**2)
+        ax[0].loglog(T, (1 - b) / 2, color=c, lw=2, label=name)
+    ax[0].plot([1], [0.0295], 'ko'); ax[0].annotate('1 MeV electron: 2.9 %', (1, 0.0295), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    ax[0].set_xlabel('kinetic energy (MeV)'); ax[0].set_ylabel('probability of positive helicity, (1 - beta)/2')
+    ax[0].set_title('A left-chiral massive fermion is not purely left-handed'); ax[0].legend(fontsize=8, loc='lower left')
+    me, mm, mp = 0.51099895, 105.6583755, 139.57039
+    vals = [((mp**2 - me**2) / (mp**2 - mm**2))**2 * 1.0, (me / mm)**2 * ((mp**2 - me**2) / (mp**2 - mm**2))**2, 1.2352e-4]
+    ax[1].bar([0, 1, 2], vals, color=[GREY, BLUE, GREEN], log=True)
+    ax[1].errorbar([3], [1.2344e-4], yerr=[0.0030e-4], fmt='ko', capsize=6)
+    ax[1].set_xticks([0, 1, 2, 3]); ax[1].set_xticklabels(['phase space\nonly', 'tree V-A\n(helicity)', 'SM with\nradiative corr.', 'PIENU 2015'], fontsize=8)
+    for i, v in enumerate(vals + [1.2344e-4]):
+        ax[1].text(i, v * 1.6, '%.4g' % v, ha='center', fontsize=8)
+    ax[1].set_ylim(1e-5, 50); ax[1].set_ylabel('Gamma(pi -> e nu) / Gamma(pi -> mu nu)')
+    ax[1].set_title('Helicity suppression of pion decay')
+    u = np.linspace(-0.99, 0.99, 400)
+    for b0, c in [(0.5, BLUE), (0.9, RED)]:
+        bp = (b0 - u) / (1 - b0 * u)
+        ax[2].plot(u, bp, color=c, lw=2, label='particle speed %.1f c, left-handed in lab' % b0)
+        ax[2].axvline(b0, color=c, ls=':')
+    ax[2].axhline(0, color='k', lw=0.8)
+    ax[2].text(-0.95, -0.45, 'observer faster than particle:\nmomentum reverses,\nhelicity becomes positive', fontsize=8)
+    ax[2].set_xlabel('observer velocity u / c (along the motion)'); ax[2].set_ylabel('particle velocity seen by observer / c')
+    ax[2].set_title('Helicity is frame dependent, chirality is not'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XG03-1-chirality-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

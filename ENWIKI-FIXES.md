@@ -2800,3 +2800,8 @@
 - A flagship example, the helicity-suppressed π → eν / π → μν ratio (tree level 1.283 × 10⁻⁴; SM 1.2352 × 10⁻⁴; PIENU 2015 measurement 1.2344(30) × 10⁻⁴), would show why branching fractions test the Standard Model.
 - The W leptonic branching fraction 1/(3 + 6(1 + α_s/π)) ≈ 10.8% (measured 10.86 ± 0.09%) and the Z invisible width as a count of neutrino families would be good further examples.
 - Status: proposed, not yet edited.
+
+## 737. Chirality (physics)
+- The statement that photons are "the only confirmed massless particles" omits gluons, which are massless in the Standard Model (though confined).
+- The article gives no quantitative example of chirality ≠ helicity for massive particles; the helicity suppression of π→eν relative to π→μν (tree value 1.283·10⁻⁴, measured 1.2344(30)·10⁻⁴ by PIENU 2015) is the textbook demonstration and would illustrate the V−A projector discussed.
+- Status: proposed, not yet edited.
