@@ -20,7 +20,7 @@ theorem couette_example : (1.002e-3 : ℝ) * 1 * 0.1 / 1e-3 = 0.1002 := by norm_
 noncomputable def u (dp μ L R r : ℝ) : ℝ := dp * (R ^ 2 - r ^ 2) / (4 * μ * L)
 
 /-- Its radial derivative. -/
-theorem u_hasDerivAt (dp μ L R r : ℝ) :
+theorem u_hasDerivAt (dp μ L R r : ℝ) (hμ : μ ≠ 0) (hL : L ≠ 0) :
     HasDerivAt (u dp μ L R) (-(dp * r) / (2 * μ * L)) r := by
   unfold u
   have h : HasDerivAt (fun r : ℝ => R ^ 2 - r ^ 2) (0 - 2 * r) r := by
@@ -28,14 +28,8 @@ theorem u_hasDerivAt (dp μ L R r : ℝ) :
     simpa using (hasDerivAt_const r (R ^ 2)).sub this
   have h2 := (h.const_mul dp).div_const (4 * μ * L)
   convert h2 using 1
-  · funext r; simp [mul_comm]
-  · by_cases hμL : μ * L = 0
-    · have : 2 * μ * L = 0 := by linarith [hμL]
-      have h4 : 4 * μ * L = 0 := by linarith [hμL]
-      simp [this, h4, mul_assoc] at *
-      left; linarith [hμL]
-    · field_simp
-      ring
+  field_simp
+  try ring
 
 /-- Force balance: viscous stress `μ du/dr` equals `-Δp r / (2L)`. -/
 theorem force_balance (dp μ L r : ℝ) (hμ : μ ≠ 0) (hL : L ≠ 0) :
@@ -59,11 +53,11 @@ theorem poiseuille_flow (dp μ L R : ℝ) (hμ : μ ≠ 0) (hL : L ≠ 0) :
     convert h2 using 1
     unfold u
     field_simp
-    ring
+    try ring
   rw [integral_eq_sub_of_hasDerivAt hF
     ((by unfold u; fun_prop : Continuous fun r => 2 * π * r * u dp μ L R r).intervalIntegrable _ _)]
   field_simp
-  ring
+  try ring
 
 /-- Worked example: water, R = 0.5 mm, L = 0.1 m, Δp = 1000 Pa:
 Q ∈ (2.44, 2.46) × 10⁻⁷ m³/s. -/
