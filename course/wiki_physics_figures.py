@@ -42205,6 +42205,33 @@ def _xj33():
     plt.tight_layout()
     save('XJ33-1-luikov-number')
 
+@fig('XK07-1-hot-carriers')
+def _xk07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 10, 400)
+    te = 0.5*(1 + np.sqrt(1 + 3*np.pi/8*x**2))
+    ax[0].plot(x, te, color=RED, label='T_e / T')
+    ax[0].plot(x, x/np.sqrt(te), color=BLUE, label='v_d / u = (mu0 E / u) sqrt(T / T_e)')
+    ax[0].plot(x, x, color=GREY, ls='--', label='Ohm: v_d = mu0 E')
+    ax[0].set_ylim(0, 10); ax[0].set_xlabel('mu0 E / u  (u = sound velocity)'); ax[0].set_title('Shockley: acoustic-phonon scattering')
+    ax[0].legend(fontsize=8)
+    E = np.linspace(0, 2e6, 600)
+    E0, mu, vs = 4e5, 0.85, 1e5
+    v_gaas = (mu*E + vs*(E/E0)**4)/(1 + (E/E0)**4)
+    v_si = 0.14*E/np.sqrt(1 + (0.14*E/1.0e5)**2)
+    ax[1].plot(E/1e5, v_gaas/1e5, color=RED, label='GaAs (two-valley model)')
+    ax[1].plot(E/1e5, v_si/1e5, color=BLUE, label='Si electrons (saturation)')
+    ax[1].plot(E/1e5, np.minimum(mu*E, 3e5)/1e5, color=RED, ls=':', lw=0.8, label='GaAs low-field mobility 0.85 m^2/Vs')
+    ax[1].set_xlabel('electric field (kV/cm)'); ax[1].set_ylabel('drift velocity (10^5 m/s)'); ax[1].set_ylim(0, 2.5)
+    ax[1].set_title('Velocity saturation and negative differential mobility'); ax[1].legend(fontsize=8)
+    r = np.linspace(0, 3, 300)
+    ax[2].plot(r, (1 + 2*r)/(1 + r), color=GREEN)
+    ax[2].plot([1], [1.5], 'ko'); ax[2].annotate('m_e = m_h: 3/2 E_g', (1, 1.5), xytext=(10, -20), textcoords='offset points', fontsize=8)
+    ax[2].set_xlabel('m_e / m_h'); ax[2].set_ylabel('threshold energy / band gap')
+    ax[2].set_title('Impact-ionization threshold (parabolic bands)')
+    plt.tight_layout()
+    save('XK07-1-hot-carriers')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

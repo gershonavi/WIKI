@@ -3264,3 +3264,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article could show where Lu enters: the non-dimensional Luikov heat–moisture equations (with the Kossovich and Posnov numbers), and the uncoupled limit in which moisture diffuses like heat on a clock slower by 1/Lu.
 - (ru.wikipedia) A worked example (moist clay brick, Lu = 0.01: penetration depths 7.5 cm vs 0.75 cm after one hour; heating ~1 h vs moisture equalisation ~4 days for a 12 cm slab) and the relation to the Lewis number and the wet-bulb (Lewis relation) would help.
 - Status: proposed, not yet edited.
+
+## 830. Горячие носители заряда
+- (ru.wikipedia) The article would benefit from the simple energy-balance estimate T_e − T = 2eμτ_E E²/(3k_B) and Shockley's (1951) acoustic-phonon result T_e/T = ½[1 + √(1 + (3π/8)(μ₀E/u)²)], which shows that heating becomes important when the drift velocity approaches the sound velocity (based on search results only; please verify against the article text).
+- (ru.wikipedia) The impact-ionization threshold for parabolic bands, E_th = E_g(1 + 2m_e/m_h)/(1 + m_e/m_h) (3/2 E_g for equal masses), and hot-carrier degradation of MOSFETs deserve a sentence each.
+- Status: proposed, not yet edited.
