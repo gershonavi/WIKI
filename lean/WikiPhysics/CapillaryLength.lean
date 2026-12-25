@@ -56,7 +56,8 @@ theorem jurin (γ ρ g r θ : ℝ) (hρ : ρ ≠ 0) (hg : g ≠ 0) (hr : r ≠ 0
 theorem puddle (ρ g γ ℓ θ : ℝ) (hℓ : ℓ ^ 2 * (ρ * g) = γ) :
     ρ * g * (2 * ℓ * Real.sin (θ / 2)) ^ 2 / 2 = γ * (1 - Real.cos θ) := by
   have hc : Real.cos θ = 1 - 2 * Real.sin (θ / 2) ^ 2 := by
-    have := Real.cos_sq_half θ
+    have h1 := Real.cos_sq (θ / 2)
+    rw [show 2 * (θ / 2) = θ by ring] at h1
     have h2 := Real.sin_sq_add_cos_sq (θ / 2)
     linarith
   rw [hc, ← hℓ]
