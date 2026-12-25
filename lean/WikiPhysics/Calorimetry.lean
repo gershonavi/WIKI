@@ -54,6 +54,6 @@ theorem ice_melted : (29.98:ℝ) < 10000 / 333.55 ∧ (10000:ℝ) / 333.55 < 29.
 
 /-- Diatomic ideal gas: `C_V = 5R/2`, `C_P = 7R/2`, `γ = 7/5`. -/
 theorem gamma_diatomic (R : ℝ) (hR : R ≠ 0) : (7 / 2 * R) / (5 / 2 * R) = 7 / 5 := by
-  field_simp; norm_num
+  field_simp
 
 end WikiPhysics.Calorimetry
