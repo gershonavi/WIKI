@@ -3414,3 +3414,8 @@ Status: proposed, not yet edited.
 
 ## 864. Акустический парамагнитный резонанс
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Altshuler–Kozyrev, Abragam–Bleaney, original papers) and no line-by-line comparison was possible.
+
+## 865. Правило Матиссена
+- (ru.wikipedia) The article should explain where the rule comes from — independent scattering rates add, 1/τ = Σ1/τ_i, so ρ = m/(ne²)Σ1/τ_i — and that with an energy- or momentum-dependent τ the Boltzmann equation turns it into an inequality, ρ ≥ ρ₀ + ρ_ph (deviations from Matthiessen's rule; Bass, Adv. Phys. 21, 431, 1972) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The residual resistance ratio (RRR) as a purity measure and the related Nordheim rule ρ₀ ∝ x(1 − x) for disordered binary alloys deserve a sentence each.
+- Status: proposed, not yet edited.

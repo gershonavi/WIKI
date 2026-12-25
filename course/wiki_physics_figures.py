@@ -43235,6 +43235,31 @@ def _xm00():
     plt.tight_layout()
     save('XM00-1-acoustic-paramagnetic-resonance')
 
+@fig('XK17-1-matthiessen-rule')
+def _xk17():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Th = 343.0
+    def J5(y):
+        return quad(lambda x: x**5/((np.exp(x) - 1)*(1 - np.exp(-x))), 0, y)[0]
+    T = np.logspace(0.3, 2.6, 120)
+    rbg = np.array([(t/Th)**5*J5(Th/t) for t in T])
+    rbg = rbg/rbg[np.argmin(abs(T - 293))]*1.68e-8
+    for r0, col in [(1.68e-11, BLUE), (1.68e-10, GREEN), (1.68e-9, RED)]:
+        ax[0].loglog(T, r0 + rbg, color=col, label='rho_0 = %.2g Ohm m (RRR = %.0f)' % (r0, (r0 + 1.68e-8)/r0))
+    ax[0].loglog(T, rbg, color=GREY, ls='--', label='phonon part only (Bloch-Grueneisen, Theta = 343 K)')
+    ax[0].set_xlabel('T (K)'); ax[0].set_ylabel('resistivity (Ohm m)'); ax[0].set_title('Copper-like metal: rho = rho_0 + rho_ph(T)'); ax[0].legend(fontsize=7)
+    Tl = np.linspace(2, 300, 200)
+    rl = np.array([(t/Th)**5*J5(Th/t) for t in Tl]); rl = rl/rl[-1]*1.68e-8*(300/293)
+    for r0, col in [(0.0, BLUE), (0.5e-8, GREEN), (1.0e-8, RED)]:
+        ax[1].plot(Tl, (r0 + rl)*1e8, color=col, label='rho_0 = %.1f x 10^-8' % (r0*1e8))
+    ax[1].set_xlabel('T (K)'); ax[1].set_ylabel('resistivity (10^-8 Ohm m)'); ax[1].set_title('Impurities shift the curve rigidly'); ax[1].legend(fontsize=8)
+    x = np.linspace(0, 1, 200)
+    ax[2].plot(x*100, 4*x*(1 - x), color=BLUE, label='Nordheim: rho_0 ~ x(1 - x)')
+    ax[2].set_xlabel('concentration of B in A-B alloy (at. %)'); ax[2].set_ylabel('residual resistivity / maximum'); ax[2].set_title('Disordered binary alloy (no ordering)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK17-1-matthiessen-rule')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
