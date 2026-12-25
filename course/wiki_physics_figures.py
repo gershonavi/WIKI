@@ -36754,6 +36754,39 @@ def _xb85():
     plt.tight_layout()
     save('XB85-1-bogoliubov-parasyuk')
 
+@fig('XB86-1-bps-bound')
+def _xb86():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = np.linspace(0.2, 2.0, 300)
+    E = 2/3*a + 1/(3*a)
+    ax[0].plot(a, E, color=BLUE, label='E(a) for phi = tanh(a x), lambda = v = 1')
+    ax[0].axhline(2*np.sqrt(2)/3, color=RED, ls='--', label='BPS bound 2 sqrt(2)/3 = 0.9428')
+    ax[0].plot([1/np.sqrt(2)], [2*np.sqrt(2)/3], 'o', color=RED)
+    ax[0].annotate('Bogomolny solution\na = v sqrt(lambda/2)', (0.7071, 0.9428), textcoords='offset points', xytext=(10, 25), fontsize=8)
+    ax[0].set_xlabel('inverse width a'); ax[0].set_ylabel('energy'); ax[0].set_ylim(0.85, 1.6)
+    ax[0].set_title('Kink: the bound and its saturation'); ax[0].legend(fontsize=8)
+    xi = np.linspace(1e-3, 12, 600)
+    K = xi/np.sinh(xi); H = xi/np.tanh(xi) - 1
+    Kp = (np.sinh(xi) - xi*np.cosh(xi))/np.sinh(xi)**2
+    Hp = 1/np.tanh(xi) - xi/np.sinh(xi)**2
+    dens = (xi**2*Kp**2 + 0.5*(xi*Hp - H)**2 + 0.5*(K**2 - 1)**2 + K**2*H**2)/xi**2
+    ax[1].plot(xi, K, color=BLUE, label='K = xi / sinh xi (gauge field)')
+    ax[1].plot(xi, H/xi, color=GREEN, label='|phi|/v = H/xi = coth xi - 1/xi')
+    ax[1].plot(xi, dens, color=RED, label='energy density (integral = 1)')
+    ax[1].set_xlabel('xi = e v r'); ax[1].set_title('Prasad-Sommerfield monopole'); ax[1].legend(fontsize=8)
+    e = 1.0; g = np.linspace(-3, 3, 200); q = np.linspace(-3, 3, 200)
+    G, Q = np.meshgrid(g, q)
+    cs = ax[2].contour(G, Q, np.sqrt(G**2 + Q**2), levels=[1, 2, 3, 4], colors=[BLUE], linestyles='solid')
+    ax[2].clabel(cs, fmt='M/v = %d', fontsize=7)
+    for nm in range(-2, 3):
+        for ne in range(-2, 3):
+            ax[2].plot(nm, ne*0.6, 'o', color=RED if nm != 0 else ORANGE, ms=4)
+    ax[2].set_xlabel('magnetic charge (units of 4 pi / e)'); ax[2].set_ylabel('electric charge (arb. units)')
+    ax[2].set_title('Dyon bound M >= v sqrt(g^2 + q^2)'); ax[2].set_aspect('equal')
+    plt.tight_layout()
+    save('XB86-1-bps-bound')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

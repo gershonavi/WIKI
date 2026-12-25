@@ -78,7 +78,7 @@ theorem dyon_stable (g q : ℝ) (hg : g ≠ 0) (hq : q ≠ 0) :
 theorem monopole_mass (v e : ℝ) (he : e ≠ 0) :
     4 * Real.pi * v / e = (e * v) / (e ^ 2 / (4 * Real.pi)) := by
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp; ring
+  field_simp
 
 /-- Algebraic core of the SUSY bound. -/
 theorem susy_bound (M Z x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) (h : 2 * (M - Z) = x + y) :
