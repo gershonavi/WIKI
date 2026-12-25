@@ -2366,3 +2366,11 @@
 - "with amplitude proportional to (Ω/ω)" for the 2ω population oscillation: the symbol Ω here is undefined in context (Ω is the generalized Rabi frequency above, Ω0 is meant).
 - The article omits the quantum (vacuum) Bloch–Siegert shift g²/(ω_q + ω_r), observed by Forn-Díaz et al., PRL 105, 237001 (2010).
 - Status: proposed, not yet edited.
+
+## 663. Blondel's experiments
+- Lead: "e.m.f. = −d(NΦ)/dt = −Φ dN/dt" is presented as the prediction of the Faraday–Neumann law, but the experiments are then said to show "a change in flux does not always generate an e.m.f."; the article should state explicitly that the flux rule applied to the number of turns predicts the same emf B π R² n in all four configurations, while the Lorentz-force integral ∮(v×B)·dl predicts it only in experiments 1 and 4.
+- Fourth experiment: "The contact f strips against the center of the disk" — "strips" should be "rubs"/"slides".
+- Conclusions: "(in this case the Lorentz force acts)" — the Lorentz force also acts in experiment 1 (on the radial wire); what distinguishes experiment 3 is that the conductor carrying the radial current is at rest.
+- The article never says why the windings themselves contribute nothing: they move along their own length, so (v×B)·dl = 0.
+- The References section is empty; the "Further reading" list contains a garbled citation (the Comptes rendus journal name is inside the URL field).
+- Status: proposed, not yet edited.

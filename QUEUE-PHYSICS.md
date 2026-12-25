@@ -774,7 +774,7 @@
 - [x] Blade element theory
 - [x] Blazed grating
 - [x] Bloch–Siegert shift
-- [ ] Blondel's experiments
+- [x] Blondel's experiments
 - [ ] Blue sky catastrophe
 - [ ] Bogoliubov–Parasyuk theorem
 - [ ] Bogomol'nyi–Prasad–Sommerfield bound
