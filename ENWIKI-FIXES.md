@@ -3349,3 +3349,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The basic results should be derived step by step: σ = −EαΔT for a restrained bar, σ = −EαΔT/(1−ν) for a biaxially restrained plate, and σ(z) = Eα[T̄ − T(z)]/(1−ν) for a free plate (only the non-linear part of the profile stresses it).
 - (ru.wikipedia) Worked examples are missing: restrained rail (100.8 MPa for 40 K), thermal-shock limit ΔT = σ_f(1−ν)/Eα (62 K soda-lime vs 189 K borosilicate), and the bimetal curvature κ = 3ΔαΔT/2t.
 - Status: proposed, not yet edited.
+
+## 850. Бетатронное излучение плазмы
+(ru.wikipedia) The ru.wikipedia article "Бетатронное излучение плазмы" was not retrieved (no ru.wikipedia result in searches; direct fetches are not permitted), so its text could not be checked for errors. The Hebrew article was written from Esarey et al. (PRE 2002), Wang et al. (PRL 2002), Rousse et al. (PRL 2004) and Corde et al. (RMP 2013).
+Status: proposed, not yet edited.

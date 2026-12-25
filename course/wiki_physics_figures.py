@@ -42794,6 +42794,41 @@ def _xj38():
     plt.tight_layout()
     save('XJ38-1-thermal-stress')
 
+@fig('XL01-1-betatron-radiation')
+def _xl01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.linspace(0, 900, 600); lb = 298.6
+    ax[0].fill_between(z, -3, 3, color=BLUE, alpha=0.12)
+    ax[0].plot(z, 1.0 * np.sin(2 * np.pi * z / lb), color=RED, lw=2, label='electron, r_beta = 1 um')
+    for zz in [lb / 4, 5 * lb / 4, 9 * lb / 4]:
+        ax[0].annotate('', xy=(zz + 60, 1.6), xytext=(zz, 1.0), arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax[0].text(20, 2.4, 'ion channel (electrons expelled by the wake)', fontsize=8, color=BLUE)
+    ax[0].text(320, -2.5, 'X-rays emitted at the turning points', fontsize=8, color=GREEN)
+    ax[0].set_ylim(-3, 3); ax[0].set_xlabel('z (um)'); ax[0].set_ylabel('x (um)')
+    ax[0].set_title('Betatron orbit, lambda_beta = 299 um'); ax[0].legend(fontsize=8, loc='lower left')
+    x = np.logspace(-3, 1, 400)
+    from scipy.special import kv
+    def S(xx):
+        out = []
+        for v in xx:
+            t = v * np.logspace(0, np.log10((v + 40) / v), 4000)
+            out.append(v * np.trapezoid(kv(5 / 3, t), t))
+        return np.array(out)
+    ax[1].loglog(x * 8.39, S(x), color=RED, lw=2)
+    ax[1].axvline(8.39, color='gray', ls=':'); ax[1].text(9, 0.02, 'E_c = 8.4 keV', fontsize=8)
+    ax[1].set_xlabel('photon energy (keV)'); ax[1].set_ylabel('dI/dE (synchrotron function, arb.)')
+    ax[1].set_title('Synchrotron-like spectrum (K = 8.4)')
+    g = np.linspace(50, 2000, 300)
+    for n_, c in [(3e18, BLUE), (1e19, RED), (3e19, GREEN)]:
+        n = n_ * 1e6; wp = 56.4 * np.sqrt(n); wb = wp / np.sqrt(2 * g)
+        K = g * wb / 3e8 * 1e-6
+        Ec = 1.5 * K * g**2 * 6.582e-16 * wb / 1e3
+        ax[2].loglog(g * 0.511, Ec, color=c, lw=2, label='n_e = %.0e cm^-3' % n_)
+    ax[2].set_xlabel('electron energy (MeV)'); ax[2].set_ylabel('critical photon energy (keV)')
+    ax[2].set_title('E_c ~ gamma^2 n_e r_beta'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL01-1-betatron-radiation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
