@@ -814,3 +814,4 @@ import WikiPhysics.PoschlTeller
 import WikiPhysics.ChargeRadius
 import WikiPhysics.MoyalDistribution
 import WikiPhysics.ChargedCurrent
+import WikiPhysics.BargmannTheorem
