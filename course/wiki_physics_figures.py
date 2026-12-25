@@ -40509,6 +40509,38 @@ def _xf22():
     plt.tight_layout()
     save('XF22-1-charge-radius')
 
+@fig('XJ10-1-moyal-distribution')
+def _xj10():
+    from scipy.stats import landau
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    l = np.linspace(-4, 15, 800)
+    f = np.exp(-(l + np.exp(-l))/2)/np.sqrt(2*np.pi)
+    L = landau.pdf(l)
+    ax[0].plot(l, f, color=BLUE, label='Moyal')
+    ax[0].plot(l, L, color=RED, label='Landau (numerical)')
+    # Gaussian with same peak height and FWHM
+    half = f.max()/2; idx = np.where(f >= half)[0]; fwhm = l[idx[-1]] - l[idx[0]]
+    sg = fwhm/2.3548
+    ax[0].plot(l, f.max()*np.exp(-l**2/(2*sg**2)), ':', color='gray', label='Gaussian, same peak and FWHM')
+    ax[0].axvline(0.5772156649 + np.log(2), color=BLUE, ls='--', lw=0.8, label='Moyal mean 1.270')
+    ax[0].set_xlabel('lambda'); ax[0].set_ylabel('density'); ax[0].set_title('Energy-loss straggling'); ax[0].legend(fontsize=8)
+    rng = np.random.default_rng(3)
+    z = rng.standard_normal(200000)
+    lam = -np.log(z**2)
+    ax[1].hist(lam, bins=200, range=(-4, 15), density=True, color=GREEN, alpha=0.5, label='-ln(Z^2), Z ~ N(0,1)')
+    ax[1].plot(l, f, color=BLUE, label='Moyal density')
+    ax[1].set_xlabel('lambda'); ax[1].set_title('exp(-lambda) is chi-squared(1)'); ax[1].legend(fontsize=8)
+    xs = np.array([50, 100, 200, 300, 500, 1000])  # micron
+    xi = 0.1535*0.498*2.33*xs*1e-4*1e3/0.925  # keV, beta^2 = 0.925 (beta gamma = 3.5)
+    mean = 1.664*2.33*xs*1e-4*1e3
+    mpv = xi*(np.log(2*0.511e6*12.25*xi*1e3/173.0**2) + 0.2 - 0.925 - 0.2)
+    ax[2].plot(xs, mean/xs, 'o-', color=RED, label='mean loss per micron (Bethe)')
+    ax[2].plot(xs, mpv/xs, 's-', color=BLUE, label='most probable loss per micron (schematic)')
+    ax[2].set_xlabel('silicon thickness (micron)'); ax[2].set_ylabel('keV per micron'); ax[2].set_title('Mean vs most probable')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ10-1-moyal-distribution')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3002,3 +3002,9 @@
 - The article should state the operational definition r_E² = −6 dG_E/dQ²|₀ and the uniform-sphere relation r_rms = √(3/5)·R (with R ≈ 1.2 fm·A^{1/3}, giving 5.51 fm for ²⁰⁸Pb vs measured 5.501 fm), which connect the "rms radius" to scattering data and to nuclear sizes.
 - The proton-radius discussion would benefit from the post-2019 resolution (H 2S–2P, PRad) and the current CODATA 2022 value 0.84075(64) fm.
 - Status: proposed, not yet edited.
+
+## 775. Распределение Мояла
+- (ru.wikipedia) The exact relation that e^{−λ} is χ²-distributed with one degree of freedom (if λ ~ Moyal) should be stated and derived (one change of variables); it gives the moments directly: mean γ + ln 2 ≈ 1.2704, variance π²/2, mode 0, P(λ < 0) = 0.3173.
+- (ru.wikipedia) The comparison with the Landau distribution should note that Landau's tail falls as 1/λ² (no finite mean in the idealised theory), while Moyal's falls exponentially, so Moyal underestimates the high-loss tail.
+- (ru.wikipedia) A practical sampling recipe (λ = −2 ln|Z| with Z standard normal) and the detector context (mean vs most probable loss in thin silicon) would be useful.
+- Status: proposed, not yet edited.
