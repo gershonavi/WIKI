@@ -43715,6 +43715,26 @@ def _xm04():
     plt.tight_layout()
     save('XM04-1-schroeder-diffuser')
 
+@fig('XJ46-1-bogoliubov-inverse-square')
+def _xj46():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb, kB, m = 1.054571817e-34, 1.380649e-23, 6.6464731e-27
+    T = 1.0; A = m*kB*T/hb**2
+    k = np.logspace(6, 10, 300)
+    ax[0].loglog(k, np.maximum(0.1*A/k**2 - 0.5, 1e-3), color=RED, label='Bogoliubov bound, n0/n = 0.1')
+    e = hb**2*k**2/(2*m)
+    ax[0].loglog(k, 1/(np.exp(e/(kB*T)) - 1), color=BLUE, ls='--', label='ideal Bose gas, mu = 0')
+    ax[0].set_ylim(1e-3, 1e8); ax[0].set_xlabel('k (1/m)'); ax[0].set_ylabel('n_k'); ax[0].set_title('He-4 at 1 K'); ax[0].legend(fontsize=8)
+    L = np.logspace(1, 8, 200)
+    ax[1].loglog(L, np.ones_like(L), color=BLUE, label='d = 3: finite')
+    ax[1].loglog(L, np.log(L), color=GREEN, label='d = 2: ln L')
+    ax[1].loglog(L, L, color=RED, label='d = 1: L')
+    ax[1].set_xlabel('system size L (units of 1/k_c)'); ax[1].set_ylabel('sum of 1/k^2 (relative)'); ax[1].set_title('Hohenberg sum'); ax[1].legend(fontsize=8)
+    ax[2].semilogx(L, np.minimum(1, 3.0/np.log(L)), color=GREEN)
+    ax[2].set_xlabel('system size L'); ax[2].set_ylabel('max condensate fraction (illustrative constant)'); ax[2].set_title('2D: n0/n < C / ln L')
+    plt.tight_layout()
+    save('XJ46-1-bogoliubov-inverse-square')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
