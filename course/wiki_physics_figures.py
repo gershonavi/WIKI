@@ -38858,6 +38858,42 @@ def _xc18():
     plt.tight_layout()
     save('XC18-1-canonical-quantum-gravity')
 
+@fig('XF01-1-causal-fermion-systems')
+def _xf01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # x = diag(1,-1), y = [[1+g, b],[b, -1+g]]  ->  xy = [[1+g, b],[-b, 1-g]]
+    g = np.linspace(-1.2, 1.2, 401); b = np.linspace(-1.2, 1.2, 401)
+    G, B = np.meshgrid(g, b)
+    disc = G**2 - B**2
+    L = np.where(disc > 0, 0.5*(np.abs(1 + np.sqrt(np.abs(disc))) - np.abs(1 - np.sqrt(np.abs(disc))))**2, 0.0)
+    inF = G**2 < 1 + B**2
+    Lm = np.ma.masked_where(~inF, L)
+    im = ax[0].pcolormesh(B, G, Lm, shading='auto', cmap='Blues')
+    fig_.colorbar(im, ax=ax[0], label='L(x, y)')
+    ax[0].plot(b, b, color=RED, lw=1.2); ax[0].plot(b, -b, color=RED, lw=1.2, label='|gamma| = |beta|: lightlike boundary')
+    ax[0].contour(B, G, G**2 - 1 - B**2, levels=[0], colors=[INK], linestyles='solid', linewidths=1)
+    ax[0].text(0.75, 0.05, 'spacelike\nL = 0', fontsize=9, ha='center'); ax[0].text(0.0, 0.55, 'timelike', fontsize=9, ha='center')
+    ax[0].text(0.0, 1.08, 'y outside F', fontsize=8, ha='center')
+    ax[0].set_xlabel('beta (off-diagonal part of y)'); ax[0].set_ylabel('gamma (trace part of y)')
+    ax[0].set_title('Causal structure from the spectrum of xy'); ax[0].legend(fontsize=7, loc='lower left')
+    gg = np.linspace(-0.99, 0.99, 400)
+    for bb, col in [(0.0, BLUE), (0.3, GREEN), (0.6, ORANGE)]:
+        d = gg**2 - bb**2
+        LL = np.where(d > 0, 2*np.maximum(d, 0), 0.0)
+        ax[1].plot(gg, LL, color=col, label='beta = %g' % bb)
+    ax[1].set_xlabel('gamma'); ax[1].set_ylabel('L = 2 (gamma^2 - beta^2) if timelike, else 0')
+    ax[1].set_title('Lagrangian = 2 x (Minkowski-like interval)'); ax[1].legend(fontsize=8)
+    bb = 0.5; gg = np.linspace(-0.99, 0.99, 400); d = gg**2 - bb**2
+    lam1 = np.where(d >= 0, 1 + np.sqrt(np.maximum(d, 0)), np.sqrt(1 + np.maximum(-d, 0)))
+    lam2 = np.where(d >= 0, 1 - np.sqrt(np.maximum(d, 0)), np.sqrt(1 + np.maximum(-d, 0)))
+    ax[2].plot(gg, lam1, color=RED, label='|lambda_1|')
+    ax[2].plot(gg, lam2, color=BLUE, ls='--', label='|lambda_2|')
+    ax[2].axvspan(-0.5, 0.5, color=GREY, alpha=0.2, label='complex pair: equal moduli (spacelike)')
+    ax[2].set_xlabel('gamma (beta = 0.5)'); ax[2].set_ylabel('moduli of the eigenvalues of xy')
+    ax[2].set_title('Eigenvalues of xy along beta = 0.5'); ax[2].legend(fontsize=8, loc='lower center')
+    plt.tight_layout()
+    save('XF01-1-causal-fermion-systems')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2735,3 +2735,8 @@
 - The ADM section gives the metric split and the Lagrangian but not the expressions of the two constraints (Hamiltonian constraint with the DeWitt supermetric, and −2D_jπ^ij = 0), nor the counting that leaves two physical degrees of freedom per point.
 - The Dirac (1964) "Lectures on Quantum Mechanics" citation has a malformed ISBN/date field.
 - Status: proposed, not yet edited.
+
+## 725. Causal fermion systems
+- The article carries a maintenance banner for relying excessively on sources by the theory's originators; nearly all references are by F. Finster and coauthors, and the article does not say that the approach has no independent experimental test so far.
+- The definition of the causal structure is given without any worked example; the spin-dimension-one case (x = diag(1,−1), y = [[1+γ, β],[β, −1+γ]], where the spectrum of xy gives a "light cone" |γ| = |β| and L = 2(γ² − β²)) would make it concrete.
+- Status: proposed, not yet edited.

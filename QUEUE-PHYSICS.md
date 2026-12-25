@@ -845,7 +845,7 @@
 - [x] Cauchy surface
 - [x] Cauchy's equation
 - [x] Causal contact
-- [ ] Causal fermion systems
+- [x] Causal fermion systems
 - [ ] Causal perturbation theory
 - [ ] Causal sets
 - [ ] Causal structure
