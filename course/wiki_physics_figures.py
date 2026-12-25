@@ -38979,6 +38979,34 @@ def _xf02():
     plt.tight_layout()
     save('XF02-1-causal-perturbation-theory')
 
+@fig('XD06-1-bow-wave')
+def _xd06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    phi = np.linspace(0, np.pi/2*0.999, 400); t = np.tan(phi)
+    th = np.degrees(np.arctan(t/(1 + 2*t**2)))
+    ax[0].plot(np.degrees(phi), th, color=BLUE, label='wave seen at angle theta')
+    ax[0].axhline(np.degrees(np.arcsin(1/3)), color=RED, ls='--', label='Kelvin angle 19.47 deg')
+    ax[0].axvline(np.degrees(np.arctan(1/np.sqrt(2))), color='gray', ls=':', label='tan(phi) = 1/sqrt(2): 35.26 deg')
+    ax[0].set_xlabel('wave direction phi (deg)'); ax[0].set_ylabel('theta (deg)'); ax[0].set_title('Kelvin wedge')
+    ax[0].legend(fontsize=8)
+    lam = np.logspace(-3, 0, 400); k = 2*np.pi/lam; g = 9.81; s = 0.0728; rho = 1000
+    c = np.sqrt(g/k + s*k/rho)
+    ax[1].semilogx(lam*100, 100*c, color=BLUE, label='water: gravity + capillarity')
+    ax[1].semilogx(lam*100, 100*np.sqrt(g/k), ':', color='gray', label='gravity only')
+    ax[1].semilogx(lam*100, 100*np.sqrt(s*k/rho), '--', color='gray', label='capillarity only')
+    ax[1].plot([1.71], [23.1], 'o', color=RED); ax[1].text(2.0, 21, 'minimum 23.1 cm/s at 1.71 cm', fontsize=8)
+    ax[1].set_ylim(0, 80); ax[1].set_xlabel('wavelength (cm)'); ax[1].set_ylabel('phase speed (cm/s)')
+    ax[1].set_title('No waves below 23 cm/s'); ax[1].legend(fontsize=8)
+    Fr = np.linspace(0.1, 0.8, 500)
+    # schematic: bow and stern wave interference, amplitude ~ Fr^-? times (1 - cos(L k0)), k0 L = 1/Fr^2
+    Cw = Fr**-4*np.exp(-1/Fr**2*0.6)*(1 - np.cos(1/Fr**2))
+    ax[2].plot(Fr, Cw/Cw.max(), color=BLUE, label='bow-stern interference (schematic)')
+    ax[2].axvline(1/np.sqrt(2*np.pi), color=RED, ls='--', label='hull speed Fr = 0.40')
+    ax[2].set_xlabel('Froude number v / sqrt(gL)'); ax[2].set_ylabel('wave-resistance coefficient (normalised)')
+    ax[2].set_title('Humps and hollows'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD06-1-bow-wave')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

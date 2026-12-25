@@ -797,7 +797,7 @@
 - [x] Boundary layer suction
 - [x] Boundary layer thickness
 - [x] Boussinesq approximation (water waves)
-- [ ] Bow wave
+- [x] Bow wave
 - [ ] Branched flow
 - [ ] Branching fraction
 - [ ] Brans–Dicke theory

@@ -2755,3 +2755,10 @@
 ## 728. Causal perturbation theory
 - The article (tagged as needing more citations) never explains the actual Epstein–Glaser construction: the switching function g(x), the causality condition S(g₁+g₂) = S(g₂)S(g₁), the inductive construction D_n = R'_n − A'_n and the splitting of distributions with causal support, or the role of the singular order ω in fixing the renormalization freedom.
 - Status: proposed, not yet edited.
+
+## 729. Bow wave
+- The article has no physics: the Kelvin wedge half-angle arcsin(1/3) = 19.47° (from c_g = c/2 in deep water), hull speed √(gL/2π) (Fr ≈ 0.40, the 1.34√L_ft knots rule) and bow–stern wave interference should be explained, with the Rabaud & Moisy (2013) high-Froude correction.
+- The aircraft paragraph conflates water bow waves with shock waves ("overlapping crests disrupt airflow"); suggested fix: describe the Mach cone (sin μ = 1/M) as an analogy, valid mainly for shallow-water waves, and source it.
+- "A boat can easily travel faster than the wave it produces" is misleading for displacement hulls, which are limited to roughly hull speed; only planing craft escape their bow wave.
+- The swimmer-breathing and bulbous-bow statements are unsourced.
+- Status: proposed, not yet edited.
