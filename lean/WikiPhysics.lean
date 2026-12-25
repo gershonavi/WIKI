@@ -902,3 +902,4 @@ import WikiPhysics.PointContactSpectroscopy
 import WikiPhysics.LaserIonAcceleration
 import WikiPhysics.BlochOscillations
 import WikiPhysics.LongRangeOrder
+import WikiPhysics.LaserWakefield
