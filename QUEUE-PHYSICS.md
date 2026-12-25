@@ -818,7 +818,7 @@
 - [x] C parity
 - [x] Cabibbo–Kobayashi–Maskawa matrix
 - [x] Callan–Symanzik equation
-- [ ] Calorimeter constant
+- [x] Calorimeter constant
 - [ ] Calorimetry
 - [ ] Candoluminescence
 - [ ] Canonical quantization

@@ -38241,6 +38241,49 @@ def _xe14():
     plt.tight_layout()
     save('XE14-1-cauchy-horizon')
 
+@fig('XC14-1-calorimeter-constant')
+def _xc14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # electrical calibration with drifts (illustrative run)
+    t = np.linspace(0, 10, 500)
+    T0, dTtrue, k = 22.0, 2.40, 0.004
+    T = np.where(t < 3, T0 + 0.01*t, 0)
+    on = (t >= 3) & (t < 5)
+    T = np.where(on, T0 + 0.03 + dTtrue*(t - 3)/2, T)
+    after = t >= 5
+    T = np.where(after, T0 + 0.03 + dTtrue - 0.02*(t - 5), T)
+    ax[0].plot(t, T, color=BLUE, label='calorimeter temperature')
+    ax[0].plot([0, 4], [T0, T0 + 0.04], color=GREY, ls='--')
+    ax[0].plot([4, 10], [T0 + 0.03 + dTtrue + 0.02, T0 + 0.03 + dTtrue - 0.10], color=GREY, ls='--', label='extrapolated drifts')
+    ax[0].annotate('', xy=(4, T0 + 0.04), xytext=(4, T0 + 0.03 + dTtrue + 0.02), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax[0].text(4.15, T0 + 1.2, 'Delta T = 2.40 K\nq = V I t = 2160 J\nC_total = 900 J/K', fontsize=8, color=RED)
+    ax[0].axvspan(3, 5, color=ORANGE, alpha=0.15, label='heater on (12 V, 1.5 A, 120 s)')
+    ax[0].set_xlabel('time (min)'); ax[0].set_ylabel('temperature (deg C)')
+    ax[0].set_title('Electrical calibration'); ax[0].legend(fontsize=7, loc='lower right')
+    # mixtures: final temperature vs C
+    C = np.linspace(0, 200, 300); mc = 50*4.184
+    Tf = (mc*60 + (mc + C)*20)/(2*mc + C)
+    ax[1].plot(C, Tf, color=BLUE, label='T_f = [m c T_h + (m c + C) T_c] / (2 m c + C)')
+    ax[1].errorbar([41.38], [38.2], xerr=[3.1], fmt='o', color=RED, capsize=3, label='worked example: C = 41.4 +- 3.1 J/K')
+    ax[1].axhline(40, color=GREY, ls=':', label='ideal calorimeter (C = 0): 40.0 deg C')
+    ax[1].set_xlabel('calorimeter constant C (J/K)'); ax[1].set_ylabel('final temperature T_f (deg C)')
+    ax[1].set_title('Method of mixtures: 50 g at 60 C + 50 g at 20 C'); ax[1].legend(fontsize=7, loc='upper right')
+    # neutralization comparison
+    labels = ['Hess (CODATA)', 'run with C_cal', 'run, C_cal ignored']
+    vals = [-55.815, -55.817, -50.794]; errs = [0.08, 0.6, 0.6]
+    cols = [GREEN, BLUE, RED]
+    ax[2].errorbar([0], [vals[0]], yerr=[errs[0]], fmt='o', color=cols[0], capsize=4, label='Hess law, CODATA bars')
+    ax[2].plot([1], [vals[1]], 's', color=cols[1], label='illustrative run, analysed with C_cal')
+    ax[2].plot([2], [vals[2]], 's', color=cols[2], label='same run, C_cal ignored (-9 %)')
+    ax[2].legend(fontsize=7, loc='center left')
+    ax[2].axhspan(-55.815 - 0.08, -55.815 + 0.08, color=GREEN, alpha=0.2)
+    ax[2].set_xticks(range(3)); ax[2].set_xticklabels(labels, fontsize=8)
+    ax[2].set_xlim(-0.5, 2.5)
+    ax[2].set_ylabel('Delta H neutralization (kJ/mol)')
+    ax[2].set_title('H+ + OH- -> H2O: why C_cal matters')
+    plt.tight_layout()
+    save('XC14-1-calorimeter-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

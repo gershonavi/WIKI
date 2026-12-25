@@ -2638,3 +2638,9 @@
 - "In 2018 it was shown that ... strong cosmic censorship is false" overstates the Dafermos–Luk result: it disproves the C⁰ formulation for (near-)Kerr; the Christodoulou (L²-Christoffel) formulation is still believed to hold in asymptotically flat spacetimes.
 - The sentence on the radial coordinate decreasing "until it reaches" a value is missing that value in the rendered text.
 - Status: proposed, not yet edited.
+
+## 708. Calorimeter constant
+- The definition C_cal = ΔH/ΔT uses the enthalpy change of the process; the calorimeter constant is the heat capacity of the calorimeter hardware alone, C_cal = q_cal/ΔT, and the heat absorbed by the solution (m c ΔT) must be subtracted, which the formula as written does not show.
+- The equation for ΔH of neutralization that the text announces is missing from the article (the sentence ends with a reference to an equation that is not there); it should be ΔH = −(m_s c_s + C_cal)ΔT/n.
+- The article relies on two web tutorials as sources and gives no method for correcting heat-loss drift (extrapolation of the fore- and after-periods), which dominates the error of simple calorimeters.
+- Status: proposed, not yet edited.
