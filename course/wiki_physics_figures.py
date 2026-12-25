@@ -36931,6 +36931,31 @@ def _xb90():
     plt.tight_layout()
     save('XB90-1-born-reciprocity')
 
+@fig('XB91-1-born-series')
+def _xb91():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b = np.linspace(0.01, 1.6, 400)
+    ax[0].plot(b, b**2/(1+b**2), color='k', lw=2, label='exact R = b^2/(1+b^2)')
+    for N, c in [(1, BLUE), (2, GREEN), (3, ORANGE), (6, RED)]:
+        z = 1j*b; r = sum(z**n for n in range(1, N+1))
+        ax[0].plot(b, np.abs(r)**2, color=c, lw=1, label='Born, %d term(s)' % N)
+    ax[0].axvline(1, color='gray', ls=':', label='b = 1: E = |E_bound|')
+    ax[0].set_ylim(0, 1.2); ax[0].set_xlabel('beta = m alpha / (hbar^2 k)'); ax[0].set_ylabel('reflection probability')
+    ax[0].set_title('Delta well: Born series vs exact'); ax[0].legend(fontsize=7)
+    for bb, c in [(0.5, BLUE), (1.2, RED)]:
+        z = 1j*bb; ps = np.cumsum([z**n for n in range(1, 16)])
+        ax[1].plot(ps.real, ps.imag, 'o-', color=c, ms=3, label='beta = %.1f' % bb)
+        ex = z/(1-z); ax[1].plot(ex.real, ex.imag, '*', color=c, ms=14)
+    ax[1].set_xlim(-4, 3); ax[1].set_ylim(-4, 3); ax[1].set_aspect('equal')
+    ax[1].set_xlabel('Re r'); ax[1].set_ylabel('Im r'); ax[1].set_title('Partial sums (stars: exact)'); ax[1].legend(fontsize=8)
+    th = np.linspace(5, 180, 300); s2 = np.sin(np.deg2rad(th)/2)**2
+    for mu, c in [(0.0, 'k'), (0.5, BLUE), (1.0, GREEN), (2.0, RED)]:
+        ax[2].semilogy(th, 1/(4*s2 + mu**2)**2, color=c, label='mu / k = %.1f' % mu + (' (Rutherford)' if mu == 0 else ''))
+    ax[2].set_xlabel('scattering angle (deg)'); ax[2].set_ylabel('d sigma / d Omega (arb. units)')
+    ax[2].set_title('First Born: Yukawa potential'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB91-1-born-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

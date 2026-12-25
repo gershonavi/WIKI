@@ -30,7 +30,6 @@ theorem born_sum (z : ℂ) (hz : ‖z‖ < 1) : HasSum (fun n : ℕ => z ^ (n + 
   rw [this] at h2
   convert h2 using 1
   field_simp
-  intro h1; apply (ne_of_lt hz); rw [show z = 1 by linear_combination -h1]; simp
 
 /-- Reflection probability `|iβ/(1 − iβ)|² = β²/(1+β²)`. -/
 theorem reflection (β : ℝ) :
@@ -55,10 +54,15 @@ theorem boundary_is_bound_state (m α hb k : ℝ) (hm : 0 < m) (ha : 0 < α) (hh
   rw [div_eq_div_iff (by positivity) (by positivity), div_eq_one_iff_eq (by positivity)]
   constructor
   · intro h
-    have h1 : (hb ^ 2 * k) ^ 2 = (m * α) ^ 2 := by nlinarith
-    have := (pow_left_injective₀ (by positivity) (by positivity) two_ne_zero) h1
-    simp at this ⊢; linarith
-  · intro h; rw [← h]; ring
+    have h1 : (hb ^ 2 * k - m * α) * (hb ^ 2 * k + m * α) = 0 := by nlinarith
+    rcases mul_eq_zero.mp h1 with h2 | h2
+    · linarith
+    · have : 0 < hb ^ 2 * k + m * α := by positivity
+      linarith
+  · intro h
+    have e1 : m * α ^ 2 * (2 * m) = 2 * (m * α) ^ 2 := by ring
+    have e2 : hb ^ 2 * k ^ 2 * (2 * hb ^ 2) = 2 * (hb ^ 2 * k) ^ 2 := by ring
+    rw [e1, e2, h]
 
 /-- For `β ≥ 1` the terms `|z|ⁿ = βⁿ` do not go to zero. -/
 theorem terms_large (β : ℝ) (hb : 1 ≤ β) (n : ℕ) : 1 ≤ β ^ n := one_le_pow₀ hb
