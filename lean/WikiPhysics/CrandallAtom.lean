@@ -18,9 +18,9 @@ namespace WikiPhysics.CrandallAtom
 
 open Real
 
-theorem effective_l (l λ : ℝ) (hpos : 0 ≤ (l + 1 / 2) ^ 2 + λ) :
-    (-(1 / 2) + Real.sqrt ((l + 1 / 2) ^ 2 + λ)) * (-(1 / 2) + Real.sqrt ((l + 1 / 2) ^ 2 + λ) + 1)
-      = l * (l + 1) + λ := by
+theorem effective_l (l g : ℝ) (hpos : 0 ≤ (l + 1 / 2) ^ 2 + g) :
+    (-(1 / 2) + Real.sqrt ((l + 1 / 2) ^ 2 + g)) * (-(1 / 2) + Real.sqrt ((l + 1 / 2) ^ 2 + g) + 1)
+      = l * (l + 1) + g := by
   have h := Real.sq_sqrt hpos
   nlinarith [h]
 
@@ -41,8 +41,8 @@ theorem free_limit (ω : ℝ) : ω * (5 / 2 + Real.sqrt (1 / 4 + 0)) = 3 * ω :=
     exact Real.sqrt_sq (by norm_num)
   rw [this]; ring
 
-/-- `√(1/4 + λ) < 1/2 + λ` for `λ > 0`: exact energy below first-order perturbation theory. -/
-theorem below_first_order (λ : ℝ) (hλ : 0 < λ) : Real.sqrt (1 / 4 + λ) < 1 / 2 + λ := by
+/-- `√(1/4 + g) < 1/2 + g` for `g > 0`: exact energy below first-order perturbation theory. -/
+theorem below_first_order (g : ℝ) (hg : 0 < g) : Real.sqrt (1 / 4 + g) < 1 / 2 + g := by
   rw [Real.sqrt_lt' (by linarith)]
   nlinarith
 
