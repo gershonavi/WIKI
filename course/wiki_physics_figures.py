@@ -42492,6 +42492,36 @@ def _xg23():
     plt.tight_layout()
     save('XG23-1-energy-flux-density')
 
+@fig('XK09-1-crystal-diffusion')
+def _xk09():
+    from scipy.special import erfc
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314462618
+    T = np.linspace(500, 1500, 300)
+    for D0, Q, col, lab in [(6.2e-7, 80e3, BLUE, 'C in alpha-Fe (interstitial)'), (2.3e-5, 148e3, GREEN, 'C in gamma-Fe (interstitial)'), (7.8e-5, 211e3, RED, 'Cu in Cu (vacancy, self-diffusion)')]:
+        ax[0].semilogy(1000/T, D0*np.exp(-Q/(R*T)), color=col, label='%s: Q = %d kJ/mol' % (lab, Q/1000))
+    ax[0].set_xlabel('1000 / T (1/K)'); ax[0].set_ylabel('D (m^2/s)'); ax[0].set_title('Arrhenius law D = D0 exp(-Q/RT)')
+    ax[0].legend(fontsize=7)
+    D = 2.3e-5*np.exp(-148e3/(R*1273)); x = np.linspace(0, 2e-3, 300)
+    for th, col in [(1, BLUE), (4, GREEN), (16, RED)]:
+        L = np.sqrt(D*th*3600)
+        ax[1].plot(x*1e3, erfc(x/(2*L)), color=col, label='%d h: sqrt(Dt) = %.2f mm' % (th, L*1e3))
+    ax[1].set_xlabel('depth (mm)'); ax[1].set_ylabel('(c - c0) / (cs - c0)'); ax[1].set_title('Carburizing steel at 1000 C: erfc profile')
+    ax[1].legend(fontsize=8)
+    rng = np.random.default_rng(1)
+    steps = np.array([[1, 0], [-1, 0], [0, 1], [0, -1]])
+    N = 400; W = 2000
+    pos = np.cumsum(steps[rng.integers(0, 4, size=(W, N))], axis=1)
+    r2 = (pos**2).sum(axis=2).mean(axis=0)
+    ax[2].plot(np.arange(1, N + 1), r2, color=BLUE, label='simulation, 2000 walkers (square lattice)')
+    ax[2].plot(np.arange(1, N + 1), np.arange(1, N + 1), color=RED, ls='--', label='<R^2> = N a^2')
+    for k in range(3):
+        ax[2].plot(np.arange(1, N + 1), (pos[k]**2).sum(axis=1), color=GREY, lw=0.5, alpha=0.6)
+    ax[2].set_xlabel('number of jumps N'); ax[2].set_ylabel('R^2 (a^2)'); ax[2].set_title('Random walk: mean square displacement grows linearly')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK09-1-crystal-diffusion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3305,3 +3305,8 @@ Status: proposed, not yet edited.
 ## 839. Плотность потока энергии
 (ru.wikipedia) The ru.wikipedia article "Плотность потока энергии" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from Umov (1874), Poynting (1884), Jackson, the Feynman Lectures vol. II and Kinsler et al.
 Status: proposed, not yet edited.
+
+## 840. Диффузия в кристалле
+- (ru.wikipedia) The article should connect the macroscopic coefficient to the atomic jumps: from the random walk, ⟨R²⟩ = Nλ² = 6Dt gives D = Γλ²/6 (with a correlation factor f for the vacancy mechanism: 0.781 fcc, 0.727 bcc), and for the vacancy mechanism the activation energy is Q = E_f + E_m (based on search results only; please verify against the article text).
+- (ru.wikipedia) The Kirkendall effect (Smigelskas and Kirkendall, 1947), which established the vacancy mechanism, and the erfc solution used for carburizing and doping deserve a short section each.
+- Status: proposed, not yet edited.
