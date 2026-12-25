@@ -41155,6 +41155,36 @@ def _xj24():
     plt.tight_layout()
     save('XJ24-1-vrevsky-laws')
 
+@fig('XJ25-1-boltzmann-inequality')
+def _xj25():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    xs = np.linspace(0.02, 2, 300); X, Y = np.meshgrid(xs, xs)
+    Z = (X - Y)*np.log(X/Y)
+    cs = ax[0].contourf(X, Y, Z, levels=np.linspace(0, 4, 21), cmap='viridis', extend='max')
+    plt.colorbar(cs, ax=ax[0], label='(x - y) ln(x/y)')
+    ax[0].plot(xs, xs, color='white', ls='--', label='x = y: detailed balance')
+    ax[0].plot([0.2], [1.8], 'o', color=RED, label='(0.2, 1.8): 3.52')
+    ax[0].set_xlabel("x = f' f1'"); ax[0].set_ylabel('y = f f1'); ax[0].set_title('Symmetrized integrand is non-negative'); ax[0].legend(fontsize=8)
+    t = np.linspace(0, 1.2, 300); w = 1.6*np.exp(-4*t); u = 1 + w/2; v = 1 - w/2
+    H = u*np.log(u) + v*np.log(v)
+    ax[1].plot(t, u, color=BLUE, label='u'); ax[1].plot(t, v, color=RED, label='v'); ax[1].plot(t, H, color='black', label='H = u ln u + v ln v')
+    ax[1].plot([0, 0.25], [0.7361, 0.0879], 'o', color='black')
+    ax[1].set_xlabel('t'); ax[1].set_title('Carleman model: H decreases to 0'); ax[1].legend(fontsize=8)
+    vv = np.linspace(-5, 5, 800); dv = vv[1] - vv[0]
+    f0 = 0.5*(np.exp(-(vv - 1.5)**2/(2*0.25)) + np.exp(-(vv + 1.5)**2/(2*0.25)))/np.sqrt(2*np.pi*0.25)
+    var = np.sum(f0*vv**2)*dv/(np.sum(f0)*dv)
+    fM = np.exp(-vv**2/(2*var))/np.sqrt(2*np.pi*var)
+    for tt, c in [(0, RED), (0.5, ORANGE if 'ORANGE' in globals() else 'orange'), (1.5, GREEN), (5, BLUE)]:
+        f = fM + (f0 - fM)*np.exp(-tt)
+        ax[2].plot(vv, f, color=c, label=f't / tau = {tt}')
+    ins = ax[2].inset_axes([0.65, 0.55, 0.32, 0.4])
+    ts = np.linspace(0, 5, 100)
+    Hs = [np.sum((lambda f: f*np.log(np.maximum(f, 1e-300)))(fM + (f0 - fM)*np.exp(-s)))*dv for s in ts]
+    ins.plot(ts, Hs, color='black'); ins.set_title('H(t)', fontsize=8); ins.tick_params(labelsize=7)
+    ax[2].set_xlabel('velocity v'); ax[2].set_ylabel('f(v)'); ax[2].set_title('BGK relaxation to the Maxwellian'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XJ25-1-boltzmann-inequality')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

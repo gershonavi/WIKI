@@ -3111,3 +3111,8 @@
 - (ru.wikipedia) The laws are stated without derivation; the first follows in two lines from Raoult's law and Clausius–Clapeyron (∂ln(y₁/y₂)/∂T = (L̄₁ − L̄₂)/RT²), and the second and third from implicit differentiation of the azeotrope condition α(x_az, T) = 1 with the sign of ∂ln α/∂x.
 - (ru.wikipedia) A numerical check (benzene/toluene: α falls from 2.601 at 80.1 °C to 2.348 at 110.6 °C, reproduced by ΔL = −3.77 kJ/mol) and the water–ethanol azeotrope shifting toward ethanol at low pressure would illustrate the laws.
 - Status: proposed, not yet edited.
+
+## 795. Неравенство Больцмана
+- (ru.wikipedia) The symmetrization argument (four equivalent forms of ∫φQ, giving −¼∫(x − y)ln(x/y)dμ) should be shown step by step, together with the equality case (ln f a collision invariant ⟹ Maxwellian).
+- (ru.wikipedia) A solvable example (Carleman's two-velocity model: w = w₀e^{−4t}, H falls from 0.736 to 0) and the BGK version of the inequality would make the result concrete; the role of molecular chaos (Loschmidt, Zermelo, Lanford 1975) deserves mention.
+- Status: proposed, not yet edited.
