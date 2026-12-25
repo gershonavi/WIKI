@@ -845,3 +845,4 @@ import WikiPhysics.DecayWidth
 import WikiPhysics.BirAronovPikus
 import WikiPhysics.PolytropicGas
 import WikiPhysics.KlimontovichSTheorem
+import WikiPhysics.ElectronicPolarizability
