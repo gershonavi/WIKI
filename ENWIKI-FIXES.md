@@ -2408,3 +2408,10 @@
 - The article gives the Wilson–Sommerfeld condition as ∫_0^T p_r dq_r with T "one full orbital period", mixing a time limit with an integral over q; it should be the closed-loop integral ∮ p_r dq_r over one period of the motion.
 - The derivation of the non-relativistic levels (E depends only on n = n_r + n_φ, semi-axes a = n² a0, b = n n_φ a0) and the comparison with Paschen's 1916 He⁺ data are missing.
 - Status: proposed, not yet edited.
+
+## 668. Boltzmann relation
+- Derivation: "F_electric = e n_e ∇φ" is correct only with E = −∇φ, which the article never states; together with the balance equation "−∇p_e − e n_e E = 0" the sign convention (e > 0, electron charge −e) should be made explicit.
+- Derivation: "Integration leads to the expression given above" skips the step that requires T_e constant (∇ ln n_e = e∇φ/k_B T_e); with ∇T_e ≠ 0 the pressure gradient has an extra n_e k_B ∇T_e term and the integral does not close.
+- Magnetic-field case: "a slightly modified assumptions" (grammar); and the result holds only along each field line, n_e0(ψ) — the article should say that across the field the relation does not hold (the force balance then determines drifts, not the density).
+- The article omits the two standard consequences, Debye shielding (λ_D = √(ε0 k_B T_e / n e²)) and the floating/sheath potential (½[ln(2π m_e/m_i) − 1] k_B T_e/e ≈ −3.34 k_B T_e/e for hydrogen).
+- Status: proposed, not yet edited.

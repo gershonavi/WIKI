@@ -779,7 +779,7 @@
 - [x] Bogoliubov–Parasyuk theorem
 - [x] Bogomol'nyi–Prasad–Sommerfield bound
 - [x] Bohr–Sommerfeld model
-- [ ] Boltzmann relation
+- [x] Boltzmann relation
 - [ ] Bootstrap model
 - [ ] Born reciprocity
 - [ ] Born series
