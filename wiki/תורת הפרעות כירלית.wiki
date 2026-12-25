@@ -17,7 +17,7 @@
 == הסדר הנמוך ==
 הלגרנז'יאן בסדר <math>O(p^2)</math> הוא זה של [[מודל כירלי|המודל הכירלי]] עם איבר מסה:
 :<math>\mathcal L_2 = \frac{F^2}{4}{\rm Tr}\left(\partial_\mu U\partial^\mu U^\dagger\right) + \frac{F^2B}{2}{\rm Tr}\left(\mathcal M(U + U^\dagger)\right),</math>
-כאשר <math>U = \exp(i\boldsymbol\pi\cdot\boldsymbol\tau/F)</math>, <math>\mathcal M = {\rm diag}(m_u, m_d)</math> מטריצת מסות הקווארקים, F קבוע הדעיכה של הפיון בגבול הכירלי (כ-92 MeV; בנרמולים אחרים כ-130 MeV — צריך להתאים את הנרמול לקצב הדעיכה של הפיון הטעון), ו-B קבוע שקשור לקונדנסט הקווארקים. יש רק שני קבועים בסדר הזה.
+כאשר <math>U = \exp(i\boldsymbol\pi\cdot\boldsymbol\tau/F)</math>, <math>\mathcal M = {\rm diag}(m_u, m_d)</math> מטריצת מסות הקווארקים, F קבוע הדעיכה של הפיון בגבול הכירלי (כ-86 MeV; הערך הפיזיקלי, עם מסות הקווארקים, הוא <math>F_\pi = 92.1</math> MeV, ובנרמול אחר <math>f_\pi = \sqrt2F_\pi \approx 130</math> MeV — צריך להתאים את הנרמול לקצב הדעיכה של הפיון הטעון; בחישובים המספריים בערך משתמשים ב-<math>F_\pi = 92.1</math> MeV, וההבדל הוא תיקון מסדר גבוה יותר), ו-B קבוע שקשור לקונדנסט הקווארקים. יש רק שני קבועים בסדר הזה.
 
 '''נוסחת גל-מאן–אוקס–רנר (GMOR) — הגזירה.''' בגבול האיזוספין, <math>\mathcal M = \hat m\cdot1</math> עם <math>\hat m = (m_u + m_d)/2</math>. '''צעד 1:''' ל-<math>U = \exp(i\theta\,\hat n\cdot\boldsymbol\tau)</math> עם <math>\theta = |\boldsymbol\pi|/F</math>, <math>U = \cos\theta + i\hat n\cdot\boldsymbol\tau\sin\theta</math>, ולכן <math>{\rm Tr}(U + U^\dagger) = 4\cos\theta</math>. '''צעד 2:''' איבר המסה הוא <math>2F^2B\hat m\cos(|\boldsymbol\pi|/F) = 2F^2B\hat m - B\hat m\,\boldsymbol\pi^2 + O(\pi^4)</math>. '''צעד 3:''' השוואה ל-<math>-\tfrac12m_\pi^2\boldsymbol\pi^2</math> נותנת
 :<math>m_\pi^2 = 2B\hat m = B(m_u + m_d).</math>
