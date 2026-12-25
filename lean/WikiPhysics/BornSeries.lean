@@ -29,7 +29,6 @@ theorem born_sum (z : ℂ) (hz : ‖z‖ < 1) : HasSum (fun n : ℕ => z ^ (n + 
   have : (fun n : ℕ => z * z ^ n) = fun n => z ^ (n + 1) := by funext n; ring
   rw [this] at h2
   convert h2 using 1
-  field_simp
 
 /-- Reflection probability `|iβ/(1 − iβ)|² = β²/(1+β²)`. -/
 theorem reflection (β : ℝ) :
