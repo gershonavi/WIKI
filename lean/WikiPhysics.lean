@@ -847,3 +847,4 @@ import WikiPhysics.PolytropicGas
 import WikiPhysics.KlimontovichSTheorem
 import WikiPhysics.ElectronicPolarizability
 import WikiPhysics.BoycottEffect
+import WikiPhysics.AbsoluteNegativeConductivity
