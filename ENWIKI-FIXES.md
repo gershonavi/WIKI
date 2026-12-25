@@ -3230,3 +3230,8 @@ Status: proposed, not yet edited.
 
 ## 821. Опыт Штерна
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Stern's 1920 papers as summarized in Ramsey and standard textbooks, and no line-by-line comparison was possible.
+
+## 822. Гальваномагнитные эффекты
+- (ru.wikipedia) The article should explain why a single carrier type with an energy-independent relaxation time shows no transverse magnetoresistance (the Hall field exactly cancels the Lorentz force; ρ_xx = 1/σ₀ although σ_xx = σ₀/(1 + ω_c²τ²)), and give the two-band formula that produces magnetoresistance (based on search results only; please verify against the article text).
+- (ru.wikipedia) The Lifshitz–Azbel–Kaganov results for strong fields (saturation for closed orbits in uncompensated metals, unbounded B² growth for compensated metals and open orbits) and the Onsager relation ρ_ik(B) = ρ_ki(−B) deserve a sentence each.
+- Status: proposed, not yet edited.

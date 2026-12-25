@@ -41989,6 +41989,31 @@ def _xh05():
     plt.tight_layout()
     save('XH05-1-stern-experiment')
 
+@fig('XK05-1-galvanomagnetic-effects')
+def _xk05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    w = np.linspace(0, 5, 400)
+    ax[0].plot(w, 1/(1 + w**2), color=BLUE, label='sigma_xx / sigma_0')
+    ax[0].plot(w, w/(1 + w**2), color=RED, label='sigma_xy / sigma_0')
+    ax[0].plot(w, np.ones_like(w), color=BLUE, ls='--', label='rho_xx sigma_0 = 1 (no magnetoresistance)')
+    ax[0].plot(w, w, color=RED, ls='--', label='rho_xy sigma_0 = w_c tau (Hall)')
+    ax[0].set_ylim(0, 3); ax[0].set_xlabel('w_c tau = mu B'); ax[0].set_title('Drude model, one carrier type'); ax[0].legend(fontsize=8)
+    def tensor(B, carriers):
+        S = np.zeros((2, 2))
+        for s, mu in carriers:
+            b = mu*B; S += s/(1 + b**2)*np.array([[1, -b], [b, 1]])
+        return np.linalg.inv(S)
+    B = np.linspace(0.01, 10, 300)
+    cases = [([(1.0, 1.0), (0.5, -0.5)], BLUE, 'compensated, n1 = n2'), ([(1.0, 1.0), (0.25, -0.5)], GREEN, 'uncompensated, n1 = 2 n2')]
+    for car, col, lab in cases:
+        r = np.array([tensor(b, car) for b in B]); r0 = r[0, 0, 0]
+        ax[1].plot(B, (r[:, 0, 0] - r0)/r0, color=col, label=lab)
+        ax[2].plot(B, r[:, 1, 0]/np.maximum(B, 1e-9), color=col, label=lab)
+    ax[1].set_xlabel('B (in units of 1/mu_1)'); ax[1].set_ylabel('Delta rho / rho_0'); ax[1].set_title('Two bands, mu1 = 1, mu2 = -0.5 (opposite charge)'); ax[1].legend(fontsize=8)
+    ax[2].set_xlabel('B (in units of 1/mu_1)'); ax[2].set_ylabel('R_H = rho_xy / B (arb. units)'); ax[2].set_title('Two-band Hall coefficient vs field'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK05-1-galvanomagnetic-effects')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
