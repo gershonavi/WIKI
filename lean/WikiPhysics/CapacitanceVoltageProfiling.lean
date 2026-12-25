@@ -33,7 +33,6 @@ theorem mott_schottky (ε A q N φ W : ℝ) (hε : 0 < ε) (hA : 0 < A) (hq : 0 
     1 / (ε * A / W) ^ 2 = 2 * φ / (q * ε * N * A ^ 2) := by
   rw [div_pow, one_div_div, hWsq]
   field_simp
-  ring
 
 /-- Slope of the Mott–Schottky line. -/
 theorem mott_schottky_slope (ε A q N Vbi V : ℝ) :
@@ -55,7 +54,7 @@ theorem hilibrand_gold (ε A q N C W W' C' : ℝ) (hε : 0 < ε) (hA : 0 < A) (h
     (hC' : C' = -(ε * A * W' / W ^ 2)) :
     N = -C ^ 3 / (q * ε * A ^ 2 * C') := by
   have hC'2 : C' = -(C ^ 3 / (q * N * ε * A ^ 2)) := by
-    rw [hC', hW', hW]; field_simp; ring
+    rw [hC', hW', hW]; field_simp
   rw [hC'2]
   field_simp
 
