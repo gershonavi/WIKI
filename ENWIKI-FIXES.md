@@ -3445,3 +3445,6 @@ Status: proposed, not yet edited.
 ## 871. Магнитоактивная плазма
 (ru.wikipedia) The ru.wikipedia article "Магнитоактивная плазма" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Ginzburg (1967), Stix (1992), Chen (2016) and Budden (1985).
 Status: proposed, not yet edited.
+
+## 872. Атмосферная акустика
+(ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Salomons, Pierce, ISO 9613-1) and no line-by-line comparison was possible.

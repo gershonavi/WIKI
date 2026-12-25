@@ -43410,6 +43410,45 @@ def _xl06():
     plt.tight_layout()
     save('XL06-1-magnetoactive-plasma')
 
+@fig('XM02-1-atmospheric-acoustics')
+def _xm02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    import math
+    def iso(f, T=293.15, h_rel=50.0):
+        T0 = 293.15; T01 = 273.16
+        C = -6.8346*(T01/T)**1.261 + 4.6151
+        h = h_rel*10**C
+        frO = 24 + 4.04e4*h*(0.02 + h)/(0.391 + h)
+        frN = (T/T0)**-0.5*(9 + 280*h*np.exp(-4.170*((T/T0)**(-1/3) - 1)))
+        return 8686*f*f*(1.84e-11*(T/T0)**0.5 + (T/T0)**-2.5*(0.01275*np.exp(-2239.1/T)/(frO + f*f/frO) + 0.1068*np.exp(-3352/T)/(frN + f*f/frN)))
+    f = np.logspace(1.5, 4.3, 200)
+    for hr, col in [(10, RED), (50, BLUE), (90, GREEN)]:
+        ax[0].loglog(f, iso(f, h_rel=hr), color=col, label='20 C, RH = %d %%' % hr)
+    ax[0].plot([1000], [iso(1000.0)], 'o', color=INK)
+    ax[0].text(1100, 3.0, '1 kHz: 4.7 dB/km', fontsize=8)
+    ax[0].set_xlabel('frequency (Hz)'); ax[0].set_ylabel('absorption (dB/km)')
+    ax[0].set_title('Atmospheric absorption (ISO 9613-1)'); ax[0].legend(fontsize=8)
+    z = np.linspace(0, 12, 200)
+    T = 288.15 - 6.5*z; c = 20.05*np.sqrt(T)
+    ax[1].plot(c, z, color=BLUE, label='standard atmosphere: c = 20.05 sqrt(T)')
+    Tinv = np.where(z < 1, 278 + 8*z, 286 - 6.5*(z - 1))
+    ax[1].plot(20.05*np.sqrt(Tinv), z, color=RED, ls='--', label='night with a ground inversion (example)')
+    ax[1].set_xlabel('speed of sound (m/s)'); ax[1].set_ylabel('height (km)')
+    ax[1].set_title('Sound-speed profiles'); ax[1].legend(fontsize=7.5)
+    Rr = 87949.0
+    x = np.linspace(0, 3000, 300)
+    for th, col in [(0.0, BLUE), (0.01, GREEN), (0.02, ORANGE)]:
+        zr = 2 + x*th + x**2/(2*Rr)
+        ax[2].plot(x, zr, color=col, label='ray launched %.2f rad upward' % th if th else 'horizontal ray')
+    xt = np.sqrt(2*Rr*2)
+    ax[2].plot(x, (x - xt)**2/(2*Rr), color=RED, label='limiting ray, grazes the ground at 593 m')
+    ax[2].plot([0, 2*xt], [2, 2], 's', color=INK)
+    ax[2].text(2*xt + 30, 4, 'receiver at 2 m, 1186 m: edge of shadow', fontsize=7.5)
+    ax[2].set_ylim(0, 80); ax[2].set_xlabel('distance (m)'); ax[2].set_ylabel('height of ray (m)')
+    ax[2].set_title('Upward refraction by day: R = c/|dc/dz| = 88 km'); ax[2].legend(fontsize=7.5, loc='upper left')
+    plt.tight_layout()
+    save('XM02-1-atmospheric-acoustics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
