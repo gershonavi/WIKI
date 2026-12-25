@@ -759,3 +759,4 @@ import WikiPhysics.CauchySurface
 import WikiPhysics.BoundaryLayerSuction
 import WikiPhysics.CanonicalQuantization
 import WikiPhysics.CauchyDispersion
+import WikiPhysics.CausalContact
