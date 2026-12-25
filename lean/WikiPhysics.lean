@@ -765,3 +765,4 @@ import WikiPhysics.CanonicalQuantumGravity
 import WikiPhysics.CausalFermionSystems
 import WikiPhysics.ChiralModel
 import WikiPhysics.BoussinesqWaterWaves
+import WikiPhysics.CausalPerturbationTheory
