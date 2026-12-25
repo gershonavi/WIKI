@@ -3375,3 +3375,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article would benefit from the focusing condition derived explicitly: electrons emitted at angle θ₀ land at 2R_c sin θ₀, which is stationary at θ₀ = 90° (a caustic), so peaks appear at B_n = n·2ħk_F/(eL) for specular surface reflection; the ratio of successive peaks then measures the specularity p (based on search results only; please verify against the article text).
 - (ru.wikipedia) Both geometries should be distinguished with their originators — longitudinal focusing proposed by Sharvin (1965) and transverse focusing realised by Tsoi (1974) — and the 2DEG version with quantum point contacts (van Houten et al., 1989) cited.
 - Status: proposed, not yet edited.
+
+## 856. Психрометрическая диаграмма
+- (ru.wikipedia) The construction of the chart should be explained from its formulas: w = 0.622p_v/(p − p_v), φ = p_v/p_s, h = 1.006t + w(2501 + 1.86t), the dew point, and the adiabatic-saturation (wet-bulb) relation.
+- (ru.wikipedia) A worked example (30 °C, 50 %: w = 13.3 g/kg, h = 64.2 kJ/kg, dew point 18.5 °C, wet bulb 22.0 °C; cooling coil to 14 °C removes 25 kJ/kg and 3.4 g/kg of water) would show how the chart is used; Ramzin's I–d diagram and Carrier's chart could be compared.
+- Status: proposed, not yet edited.

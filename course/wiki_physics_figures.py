@@ -42968,6 +42968,45 @@ def _xk13():
     plt.tight_layout()
     save('XK13-1-magnetic-focusing')
 
+@fig('XJ40-1-psychrometric-chart')
+def _xj40():
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 1, figsize=(11, 7))
+    P = 101.325
+    ps = lambda t: 0.61094*np.exp(17.625*t/(t + 243.04))
+    w_of = lambda t, phi: 0.622*phi*ps(t)/(P - phi*ps(t))
+    t = np.linspace(-5, 45, 300)
+    for phi in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+        ax.plot(t, 1000*w_of(t, phi), color=BLUE if phi < 1 else 'black', lw=0.8 if phi < 1 else 2)
+        if phi < 1:
+            for tl in [44, 40, 36, 32, 28]:
+                if 1000*w_of(tl, phi) < 28.5:
+                    ax.text(tl, 1000*w_of(tl, phi) + 0.2, f'{int(round(phi*100))}%', fontsize=7, color=BLUE)
+                    break
+    for h in range(0, 130, 10):
+        tt = np.linspace(-5, 45, 200); ww = (h - 1.006*tt)/(2501 + 1.86*tt)
+        ok = (ww >= 0) & (ww <= w_of(tt, 1.0))
+        ax.plot(tt[ok], 1000*ww[ok], color='gray', ls='--', lw=0.6)
+    ws = lambda tw: w_of(tw, 1.0)
+    for tw in range(0, 36, 5):
+        tt = np.linspace(tw, 45, 100)
+        ww = ((2501 - 2.326*tw)*ws(tw) - 1.006*(tt - tw))/(2501 + 1.86*tt - 4.186*tw)
+        ok = ww >= 0
+        ax.plot(tt[ok], 1000*ww[ok], color=GREEN, lw=0.6)
+    w1 = w_of(30, 0.5)
+    ax.plot([30], [1000*w1], 'o', color=RED, ms=7, label='state: 30 C, 50 %')
+    ax.plot([18.49], [1000*w1], 's', color=RED, label='dew point 18.5 C')
+    ax.plot([22.03], [1000*ws(22.03)], '^', color=RED, label='wet bulb 22.0 C')
+    ax.plot([30, 18.49], [1000*w1, 1000*w1], color=RED, lw=1)
+    tc = np.linspace(14, 18.49, 30)
+    ax.plot(tc, 1000*w_of(tc, 1.0), color=RED, lw=2, label='coil process to 14 C')
+    ax.set_xlim(-5, 46); ax.set_ylim(0, 30)
+    ax.set_xlabel('dry-bulb temperature (C)'); ax.set_ylabel('humidity ratio (g water / kg dry air)')
+    ax.set_title('Psychrometric chart, 101.325 kPa: RH (blue), enthalpy (grey dashed), wet bulb (green)')
+    ax.legend(loc='upper left', fontsize=9)
+    plt.tight_layout()
+    save('XJ40-1-psychrometric-chart')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
