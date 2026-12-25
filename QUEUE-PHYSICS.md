@@ -862,7 +862,7 @@
 - [ ] Characteristic impedance — דולג: קיים ערך עברי: עכבה אופיינית
 - [x] Characteristic X-ray
 - [x] Charge (physics)
-- [ ] Charge conjugation
+- [x] Charge conjugation
 - [ ] Charge exchange
 - [ ] Charge invariance
 - [ ] Charge ordering

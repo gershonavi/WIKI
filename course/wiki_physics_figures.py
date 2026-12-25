@@ -40215,6 +40215,40 @@ def _xj05():
     plt.tight_layout()
     save('XJ05-1-schrodinger-1d')
 
+@fig('XF18-1-charge-conjugation')
+def _xf18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for x, lab, C, ph, tau in [(0, 'para-Ps 1S0\nL=0, S=0', '+1', '2 gamma', '125 ps'), (1.6, 'ortho-Ps 3S1\nL=0, S=1', '-1', '3 gamma', '142 ns')]:
+        a.add_patch(Rectangle((x, 0.4), 1.2, 0.9, fc='#e8eef9', ec=INK))
+        a.text(x + 0.6, 1.05, lab, ha='center', fontsize=9)
+        a.text(x + 0.6, 0.6, 'C = (-1)^(L+S) = %s' % C, ha='center', fontsize=9, color=RED)
+        arrow(a, (x + 0.6, 0.38), (x + 0.6, -0.25), c=BLUE)
+        a.text(x + 0.6, -0.45, '%s  (tau = %s)' % (ph, tau), ha='center', fontsize=9, color=BLUE)
+    a.text(1.4, -0.85, 'n photons have C = (-1)^n', ha='center', fontsize=9)
+    a.set_xlim(-0.2, 3.0); a.set_ylim(-1.0, 1.5); a.axis('off'); a.set_title('Positronium: C selects the photon number')
+    procs = ['pi0 -> 2 gamma\n(allowed)', 'pi0 -> 3 gamma', 'eta -> 3 gamma', 'o-Ps -> 2 gamma']
+    vals = [0.988, 3.1e-8, 4e-5, 0]
+    ax[1].bar([0], [0.988], color=GREEN)
+    ax[1].bar([1, 2], [3.1e-8, 4e-5], color=RED, alpha=0.6)
+    ax[1].set_yscale('log'); ax[1].set_ylim(1e-9, 3)
+    ax[1].set_xticks(range(3)); ax[1].set_xticklabels(procs[:3], fontsize=8)
+    ax[1].text(1, 5e-8, 'upper limit\n3.1e-8', ha='center', fontsize=8); ax[1].text(2, 6e-5, 'upper limit', ha='center', fontsize=8)
+    ax[1].set_ylabel('branching ratio'); ax[1].set_title('C-forbidden decays are not seen (PDG limits)')
+    a = ax[2]
+    rows = [(1.5, 'nu_L', 'left-handed neutrino: exists'), (0.5, 'nu-bar_L', 'C: left-handed antineutrino: not observed'),
+            (-0.5, 'nu-bar_R', 'CP: right-handed antineutrino: exists')]
+    for y, nm, txt in rows:
+        a.plot([0], [y], 'o', ms=14, color=BLUE if 'bar' not in nm else RED)
+        hel = -1 if nm.endswith('_L') else 1
+        arrow(a, (0, y), (0.8, y), c=INK)
+        arrow(a, (0.35, y + 0.22), (0.35 + 0.35*hel, y + 0.22), c=ORANGE)
+        a.text(1.0, y, nm + ': ' + txt, va='center', fontsize=8)
+    a.text(0, 2.05, 'black: momentum, orange: spin', fontsize=8)
+    a.set_xlim(-0.4, 5); a.set_ylim(-1.0, 2.3); a.axis('off'); a.set_title('Weak interaction: C violated maximally, CP almost conserved')
+    plt.tight_layout()
+    save('XF18-1-charge-conjugation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
