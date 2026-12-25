@@ -37423,6 +37423,33 @@ def _xc02():
     plt.tight_layout()
     save('XC02-1-brownian-dynamics')
 
+@fig('XB94-1-bose-einstein-correlations')
+def _xb94():
+    from scipy.special import j1
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 3, 300)
+    ax[0].plot(x, 1 + np.exp(-x**2), color=BLUE, label='bosons: 1 + exp(-q^2 R^2)')
+    ax[0].plot(x, 1 + 0.5*np.exp(-x**2), '--', color=GREEN, label='partly coherent, lambda = 0.5')
+    ax[0].plot(x, 1 - np.exp(-x**2), color=RED, label='identical fermions (same spin)')
+    ax[0].plot(x, 1 - 0.5*np.exp(-x**2), ':', color=RED, label='spin-1/2, unpolarised')
+    ax[0].axhline(1, color='gray', lw=0.6)
+    ax[0].set_xlabel('q R / hbar'); ax[0].set_ylabel('C2'); ax[0].set_title('Two-particle correlation, Gaussian source')
+    ax[0].legend(fontsize=7)
+    q = np.linspace(0, 400, 400)
+    for R, c in [(1.0, ORANGE), (6.0, BLUE)]:
+        ax[1].plot(q, 1 + np.exp(-(q*R/197.327)**2), color=c, label='R = %.0f fm (width %.0f MeV)' % (R, 197.327/R))
+    ax[1].set_xlabel('q (MeV/c)'); ax[1].set_ylabel('C2'); ax[1].set_title('Pion interferometry: source size'); ax[1].legend(fontsize=8)
+    mas = np.pi/180/3600/1000; lam = 443e-9
+    d = np.linspace(0.01, 25, 400)
+    for th, c, lab in [(6.039, BLUE, 'theta = 6.039 mas (VLTI 2003)'), (6.8, RED, 'theta = 6.8 mas (HBT 1956)')]:
+        xx = np.pi*th*mas*d/lam
+        ax[2].plot(d, (2*j1(xx)/xx)**2, color=c, label=lab)
+    ax[2].axvline(18.45, color=BLUE, ls=':', lw=0.8)
+    ax[2].set_xlabel('detector separation d (m), lambda = 443 nm'); ax[2].set_ylabel('normalised intensity correlation')
+    ax[2].set_title('Sirius, uniform disk'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB94-1-bose-einstein-correlations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

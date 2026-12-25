@@ -2509,3 +2509,10 @@
 - The Ermak–McCammon update is quoted without the divergence term Σ_j ∇_j·D_ij Δt, and without stating that it vanishes for the Oseen and Rotne–Prager tensors; for a general position-dependent diffusion matrix the update without it does not sample the Boltzmann distribution.
 - The text does not mention that the Oseen tensor stops being positive definite for overlapping particles (r < 1.5a), which is why the Rotne–Prager tensor is used in practice.
 - Status: proposed, not yet edited.
+
+## 685. Bose–Einstein correlations
+- The article contains no formulas at all; the basic result C₂(q) = 1 ± |ρ̃(q)|² (the correlation function is the squared Fourier transform of the source distribution), which is why the correlations measure source size, should be given.
+- "Only Bose–Einstein correlations can show quantum coherence" is unexplained; the article should state the operational test (a fully coherent source gives C₂ = 1, a chaotic one C₂(0) = 2 and Cₙ(0) = n!).
+- History: Hanbury Brown and Twiss's 1956 optical result (Sirius, 0.0068″ ± 0.0005″) is not mentioned, though intensity interferometry is credited to them.
+- GGLP (1960): the article should give the full names (Gerson and Sulamith Goldhaber, Wonyong Lee, Abraham Pais) and say that the effect showed up as a smaller opening angle for like-sign pion pairs.
+- Status: proposed, not yet edited.

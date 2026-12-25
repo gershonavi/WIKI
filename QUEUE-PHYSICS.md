@@ -785,7 +785,7 @@
 - [x] Born series
 - [x] Borrmann effect
 - [x] Bose–Einstein condensation of polaritons
-- [ ] Bose–Einstein correlations
+- [x] Bose–Einstein correlations
 - [ ] Boson sampling
 - [ ] Bosonic field
 - [ ] Bosonic string theory
