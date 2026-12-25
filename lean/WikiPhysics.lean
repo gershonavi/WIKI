@@ -860,3 +860,4 @@ import WikiPhysics.DietericiEquation
 import WikiPhysics.SternVelocityExperiment
 import WikiPhysics.RelaxationTime
 import WikiPhysics.CrystalField
+import WikiPhysics.KirpichevNumber
