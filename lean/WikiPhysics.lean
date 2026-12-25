@@ -820,3 +820,4 @@ import WikiPhysics.PeierlsTheorem
 import WikiPhysics.ChargedParticleBeam
 import WikiPhysics.FockKrylov
 import WikiPhysics.ChemicalForceMicroscopy
+import WikiPhysics.TriangularWell
