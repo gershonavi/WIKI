@@ -719,3 +719,4 @@ import WikiPhysics.CapillaryLength
 import WikiPhysics.CapillaryNumber
 import WikiPhysics.CapillaryPressure
 import WikiPhysics.CapillarySurface
+import WikiPhysics.CarbonBurning
