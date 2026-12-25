@@ -2997,3 +2997,8 @@
 - (ru.wikipedia) The transmission coefficient T = sinh²(πk/α)/[sinh²(πk/α) + cos²(π(2s + 1)/2)] and the reflectionless property for integer s (T = 1 at all energies) deserve explicit treatment, with the link to KdV multi-soliton solutions via inverse scattering.
 - (ru.wikipedia) A check of the original trigonometric form: κ = λ = 1 reduces it to the infinite square well with E_n = ħ²π²(n + 1)²/2mL².
 - Status: proposed, not yet edited.
+
+## 774. Charge radius
+- The article should state the operational definition r_E² = −6 dG_E/dQ²|₀ and the uniform-sphere relation r_rms = √(3/5)·R (with R ≈ 1.2 fm·A^{1/3}, giving 5.51 fm for ²⁰⁸Pb vs measured 5.501 fm), which connect the "rms radius" to scattering data and to nuclear sizes.
+- The proton-radius discussion would benefit from the post-2019 resolution (H 2S–2P, PRad) and the current CODATA 2022 value 0.84075(64) fm.
+- Status: proposed, not yet edited.

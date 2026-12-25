@@ -40478,6 +40478,37 @@ def _xj09():
     plt.tight_layout()
     save('XJ09-1-poschl-teller')
 
+@fig('XF22-1-charge-radius')
+def _xf22():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hc = 0.1973269804  # GeV fm
+    Q2 = np.linspace(0, 1.0, 300)  # GeV^2
+    r = 0.84075
+    for lab, G, col in [('dipole (1 + Q^2/0.71)^-2', (1 + Q2/0.71)**-2, BLUE),
+                        ('slope: 1 - Q^2 <r^2>/6, r = 0.841 fm', 1 - Q2*(r/hc)**2/6, RED)]:
+        ax[0].plot(Q2, G, color=col, label=lab)
+    ax[0].set_ylim(0, 1.05); ax[0].set_xlabel('Q^2 (GeV^2)'); ax[0].set_ylabel('G_E(Q^2)')
+    ax[0].set_title('Proton electric form factor'); ax[0].legend(fontsize=8)
+    data = [('He-4', 4, 1.6755), ('C-12', 12, 2.4702), ('O-16', 16, 2.6991), ('Ca-40', 40, 3.4776),
+            ('Fe-56', 56, 3.7377), ('Sn-120', 120, 4.6519), ('Pb-208', 208, 5.5012), ('U-238', 238, 5.8571)]
+    A = np.linspace(1, 250, 300)
+    ax[1].plot(A, np.sqrt(0.6)*1.2*A**(1/3), color=BLUE, label='uniform sphere R = 1.2 fm A^(1/3): rms = sqrt(3/5) R')
+    for nm, a, rr in data:
+        ax[1].plot([a], [rr], 'o', color=RED); ax[1].annotate(nm, (a, rr), textcoords='offset points', xytext=(4, -10), fontsize=7)
+    ax[1].plot([], [], 'o', color=RED, label='measured rms charge radii (Angeli & Marinova 2013)')
+    ax[1].set_xlabel('mass number A'); ax[1].set_ylabel('rms charge radius (fm)'); ax[1].set_title('Nuclear charge radii')
+    ax[1].legend(fontsize=7, loc='lower right')
+    meas = [('CODATA 2010 (e-p, H)', 0.8775, 0.0051, GREY), ('muonic H 2010', 0.84184, 0.00067, RED),
+            ('muonic H 2013', 0.84087, 0.00039, RED), ('H 2S-2P 2019', 0.833, 0.010, BLUE),
+            ('PRad e-p 2019', 0.831, 0.014, BLUE), ('CODATA 2018', 0.8414, 0.0019, INK), ('CODATA 2022', 0.84075, 0.00064, INK)]
+    for i, (nm, v, e, col) in enumerate(meas):
+        ax[2].errorbar([v], [i], xerr=[e], fmt='o', color=col, capsize=3)
+        ax[2].text(0.851 if v < 0.86 else 0.812, i, nm, fontsize=8, va='center')
+    ax[2].set_yticks([]); ax[2].set_xlim(0.81, 0.895); ax[2].set_xlabel('proton charge radius (fm)')
+    ax[2].set_title('The proton radius puzzle and its resolution')
+    plt.tight_layout()
+    save('XF22-1-charge-radius')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

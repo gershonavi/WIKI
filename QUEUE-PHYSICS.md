@@ -866,7 +866,7 @@
 - [x] Charge exchange
 - [x] Charge invariance
 - [x] Charge ordering
-- [ ] Charge radius
+- [x] Charge radius
 - [ ] Charged current
 - [ ] Charged particle
 - [ ] Charged particle beam
