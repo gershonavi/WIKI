@@ -32,7 +32,7 @@ theorem mass_term_first (F B m x : ℝ) (hF : F ≠ 0) :
   have h2 := ((Real.hasDerivAt_cos (x / F)).comp x h1).const_mul (2 * F ^ 2 * B * m)
   convert h2 using 1
   field_simp
-  ring
+  try ring
 
 theorem mass_term_curvature (F B m x : ℝ) (hF : F ≠ 0) :
     HasDerivAt (fun y => -(2 * F * B * m * Real.sin (y / F)))
