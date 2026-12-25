@@ -43260,6 +43260,29 @@ def _xk17():
     plt.tight_layout()
     save('XK17-1-matthiessen-rule')
 
+@fig('XJ42-1-long-range-order')
+def _xj42():
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.arange(0, 30)
+    for K, c in [(0.5, RED), (1.0, BLUE), (2.0, GREEN)]:
+        ax[0].semilogy(r, np.tanh(K)**r, 'o-', ms=3, color=c, label=f'J/kT = {K}')
+    ax[0].set_xlabel('distance r (sites)'); ax[0].set_ylabel('G(r)'); ax[0].set_title('1D Ising: always short-range'); ax[0].legend(fontsize=8)
+    t = np.linspace(0.01, 0.999, 200)
+    S = [brentq(lambda s: s - np.tanh(s/tt), 1e-12, 1.0) for tt in t]
+    ax[1].plot(t, S, color=BLUE, label='Bragg-Williams S = tanh(S Tc/T)')
+    ax[1].plot(t, np.sqrt(3*(1 - t)), color=BLUE, ls=':', label='sqrt(3(1 - T/Tc))')
+    Tc = 2/np.log(1 + np.sqrt(2)); tt = np.linspace(0.01, 0.9999, 300)
+    ax[1].plot(tt, (1 - np.sinh(2/(tt*Tc))**-4)**0.125, color=RED, label='2D Ising exact (exponent 1/8)')
+    ax[1].set_ylim(0, 1.1); ax[1].set_xlabel('T / Tc'); ax[1].set_ylabel('order parameter'); ax[1].set_title('Long-range order below Tc'); ax[1].legend(fontsize=8)
+    K = np.linspace(0.2, 4, 200)
+    ax[2].semilogy(K, -1/np.log(np.tanh(K)), color=BLUE, label='xi = -1/ln tanh K')
+    ax[2].semilogy(K, np.exp(2*K)/2, color=RED, ls='--', label='exp(2K)/2')
+    ax[2].plot([1], [3.67], 'o', color=BLUE)
+    ax[2].set_xlabel('K = J / kT'); ax[2].set_ylabel('correlation length (sites)'); ax[2].set_title('1D correlation length'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ42-1-long-range-order')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

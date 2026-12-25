@@ -3419,3 +3419,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should explain where the rule comes from — independent scattering rates add, 1/τ = Σ1/τ_i, so ρ = m/(ne²)Σ1/τ_i — and that with an energy- or momentum-dependent τ the Boltzmann equation turns it into an inequality, ρ ≥ ρ₀ + ρ_ph (deviations from Matthiessen's rule; Bass, Adv. Phys. 21, 431, 1972) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The residual resistance ratio (RRR) as a purity measure and the related Nordheim rule ρ₀ ∝ x(1 − x) for disordered binary alloys deserve a sentence each.
 - Status: proposed, not yet edited.
+
+## 866. Дальний порядок
+- (ru.wikipedia) The article would benefit from the precise criterion (correlation function tending to ⟨s⟩² ≠ 0) and from a solvable contrast: the 1D Ising chain, where ⟨s₀s_r⟩ = tanh^r(J/kT) and ξ = −1/ln tanh K (3.67 sites at K = 1), with the Landau–Peierls domain-wall argument.
+- (ru.wikipedia) The Bragg–Williams order parameter S = (r_A − x_A)/(1 − x_A), its mean-field equation S = tanh(ST_c/T) with S ≈ √(3(1 − T/T_c)), and the 2D Onsager–Yang result (β = 1/8) plus the Mermin–Wagner theorem should be included.
+- Status: proposed, not yet edited.
