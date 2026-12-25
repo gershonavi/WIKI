@@ -3167,3 +3167,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should state the consistency condition of the theorem explicitly: the state chosen as the reference ("physical chaos") must be the one whose renormalisation requires heating (effective noise temperature D̃ ≥ D); otherwise the roles are swapped. Without it the comparison is ambiguous (based on search snippets and the 1989 UFN abstract only; please verify against the article text).
 - (ru.wikipedia) A short proof would help: with ln f̃₀ linear in H_eff and equal mean effective energy, S̃₀ − S equals the relative (Kullback–Leibler) entropy of f with respect to f̃₀, which is non-negative by the Gibbs inequality.
 - Status: proposed, not yet edited.
+
+## 807. Эффект Бойкотта
+(ru.wikipedia) The ru.wikipedia article "Эффект Бойкотта" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from Boycott (Nature 1920), the PNK model (Ponder 1925; Nakamura & Kuroda 1937) and Acrivos & Herbolzheimer (J. Fluid Mech. 1979).
+Status: proposed, not yet edited.

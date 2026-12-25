@@ -41525,6 +41525,51 @@ def _xk00():
     plt.tight_layout()
     save('XK00-1-klimontovich-s-theorem')
 
+@fig('XG13-1-boycott-effect')
+def _xg13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    th = np.radians(35); b = 1.0; L = 5.0
+    ex = np.array([np.sin(th), np.cos(th)]); nx = np.array([np.cos(th), -np.sin(th)])
+    p0 = np.array([0.0, 0.0]); p1 = p0 + L * ex; q0 = p0 + b * nx; q1 = q0 + L * ex
+    A.plot(*zip(p0, p1), 'k', lw=2); A.plot(*zip(q0, q1), 'k', lw=2); A.plot(*zip(p0, q0), 'k', lw=2)
+    hs = 2.6
+    yl = q0[1] + hs
+    # suspension polygon: below horizontal line y=yl inside channel
+    def xat(pa, y): return pa[0] + (y - pa[1]) * np.tan(th)
+    poly = np.array([p0, q0, [xat(q0, yl), yl], [xat(p0, yl), yl]])
+    A.fill(poly[:, 0], poly[:, 1], color='orange', alpha=0.5, label='suspension')
+    clear = np.array([[xat(p0, yl), yl], [xat(p0, yl) + 0.12, yl], [xat(q0, 0.0) + 0.0 + 0.12 + (0 - q0[1]) * 0, 0]])
+    ys = np.linspace(p0[1] + 0.05, yl, 30)
+    A.fill_betweenx(ys, xat(p0, ys), xat(p0, ys) + 0.12, color=BLUE, alpha=0.35, label='clear layer under upper wall')
+    A.plot([xat(p0, yl), xat(q0, yl)], [yl, yl], color=RED, lw=1.5)
+    for xx in np.linspace(0.3, 2.0, 5):
+        A.annotate('', xy=(xx, 0.4), xytext=(xx, 0.9), arrowprops=dict(arrowstyle='->', color='gray'))
+    A.text(2.3, 0.6, 'v0 (vertical settling)', fontsize=8, color='gray')
+    A.text(xat(p0, yl) - 0.2, yl + 0.15, 'top interface', fontsize=8, color=RED)
+    A.text(-0.3, -1.0, 'b = gap width, theta = tilt from vertical', fontsize=8)
+    A.set_aspect('equal'); A.axis('off'); A.legend(fontsize=7, loc='upper left')
+    A.set_title('Inclined channel (PNK geometry)')
+    t = np.linspace(0, 20, 400); h0 = 20.0
+    for deg, c in [(0, 'k'), (15, GREEN), (30, BLUE), (45, RED), (60, 'purple')]:
+        s = np.sin(np.radians(deg))
+        if s == 0:
+            h = np.maximum(h0 - t, 0)
+        else:
+            h = np.maximum((h0 + b / s) * np.exp(-s * t / b) - b / s, 0)
+        ax[1].plot(t, h, color=c, lw=2, label='theta = %d deg' % deg)
+    ax[1].set_xlabel('time (units of 1 cm / v0)'); ax[1].set_ylabel('suspension height h (cm)')
+    ax[1].set_title('PNK model: h0 = 20 cm, b = 1 cm'); ax[1].legend(fontsize=8)
+    d = np.linspace(0.5, 75, 300); s = np.sin(np.radians(d))
+    for bb, c in [(0.5, RED), (1.0, BLUE), (2.0, GREEN)]:
+        T = bb / s * np.log(1 + h0 * s / bb)
+        ax[2].plot(d, h0 / T, color=c, lw=2, label='b = %.1f cm' % bb)
+    ax[2].axhline(1, color='k', ls=':')
+    ax[2].set_xlabel('tilt angle theta (deg)'); ax[2].set_ylabel('speed-up  T_vertical / T_inclined')
+    ax[2].set_title('Clarification speed-up (h0 = 20 cm)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG13-1-boycott-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
