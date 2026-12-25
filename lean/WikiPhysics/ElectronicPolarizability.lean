@@ -31,7 +31,6 @@ theorem lorentz_half (α0 ω0 : ℝ) (hω : ω0 ≠ 0) :
   rw [h]
   have : ω0 ^ 2 ≠ 0 := pow_ne_zero 2 hω
   field_simp
-  ring
 
 theorem clausius_mossotti (ε x : ℝ) (h1 : ε + 2 ≠ 0) (h2 : 1 - x / 3 ≠ 0) :
     (ε - 1) / (ε + 2) = x / 3 ↔ ε = (1 + 2 * x / 3) / (1 - x / 3) := by
