@@ -45,7 +45,6 @@ theorem diameter_form (D d : ℝ) (hD : D ≠ 0) (h : D ^ 2 - d ^ 2 ≠ 0) :
     · exact h5
   rw [div_eq_div_iff h3 h1, div_pow]
   field_simp
-  ring
 
 theorem examples : (1.190:ℝ) < 1 / (1 - 0.4 ^ 2) ∧ (1:ℝ) / (1 - 0.4 ^ 2) < 1.191 ∧
     (2.380:ℝ) < 2 / (1 - 0.4 ^ 2) ∧ (2:ℝ) / (1 - 0.4 ^ 2) < 2.381 ∧
