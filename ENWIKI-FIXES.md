@@ -3139,3 +3139,8 @@
 
 ## 800. Циклотронная масса
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ashcroft–Mermin, Shoenberg, Lifshitz–Kosevich) and no line-by-line comparison was possible.
+
+## 801. Цикл индекса
+- (ru.wikipedia) The planetary section suggests the Jupiter, Mars and Neptune oscillations may be linked to the 11-year solar cycle without any source; this is speculation and should be tagged or removed.
+- (ru.wikipedia) The Rossby index is described only in words; the defining formula I = (g/f̄)(Z₁ − Z₂)/Δy (mean geostrophic zonal wind between two latitudes) is missing, as is the baroclinic (Eady) mechanism that drives the cycle.
+- Status: proposed, not yet edited.

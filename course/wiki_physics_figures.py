@@ -41347,6 +41347,38 @@ def _xh00():
     plt.tight_layout()
     save('XH00-1-cyclotron-mass')
 
+@fig('XG11-1-index-cycle')
+def _xg11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lat = np.linspace(20, 70, 300)
+    hi = 5600 - 150 * np.tanh((lat - 45) / 7)
+    lo = 5600 - 75 * np.tanh((lat - 45) / 7) + 60 * np.exp(-((lat - 50) / 6)**2)
+    ax[0].plot(lat, hi, color=BLUE, lw=2, label='high index: steep, zonal gradient')
+    ax[0].plot(lat, lo, color=RED, lw=2, label='low index: weak gradient, blocks and cut-offs')
+    ax[0].axvspan(35, 55, color='gray', alpha=0.12); ax[0].text(36, 5440, 'Rossby index zone 35-55 N', fontsize=8)
+    ax[0].set_xlabel('latitude (deg N)'); ax[0].set_ylabel('zonal-mean 500 hPa height (m, schematic)')
+    ax[0].set_title('High-index and low-index states'); ax[0].legend(fontsize=8, loc='upper right')
+    mu = np.linspace(0.02, 2.399, 500)
+    s = np.sqrt(np.clip((1 / np.tanh(mu / 2) - mu / 2) * (mu / 2 - np.tanh(mu / 2)), 0, None))
+    ax[1].plot(mu, s, color=BLUE, lw=2)
+    ax[1].plot([1.606], [0.3098], 'ko'); ax[1].annotate('max 0.31 at mu = 1.61:\nwavelength ~ 3900 km, e-folding ~ 1.2 days', (1.606, 0.3098), textcoords='offset points', xytext=(-150, -45), fontsize=8)
+    ax[1].axvline(2.399, color='gray', ls=':'); ax[1].text(2.0, 0.05, 'short-wave\ncut-off', fontsize=8)
+    ax[1].set_xlabel('mu = N k H / f'); ax[1].set_ylabel('growth rate / (f Lambda / N)')
+    ax[1].set_title('Eady baroclinic instability: the engine of the cycle'); ax[1].set_ylim(0, 0.36)
+    th = np.logspace(-3, 1, 200)
+    A = ax[2]
+    A.fill_between(th, 3, 1e9, where=th > 1.0, color=GREY, alpha=0.3)
+    A.text(2.0, 1e6, 'axisymmetric\n(Hadley)', fontsize=8)
+    Ta = np.logspace(5, 9, 200); thc = 0.05 * (Ta / 1e7)**(-0.25) + 0.02
+    A.fill_betweenx(Ta, 1e-3, thc, color=RED, alpha=0.2); A.text(1.2e-3, 3e8, 'irregular', fontsize=8)
+    A.fill_betweenx(Ta, thc, thc * 2.2, color=ORANGE, alpha=0.3); A.text(0.11, 1.3e5, 'vacil-\nlation', fontsize=7)
+    A.fill_betweenx(Ta, thc * 2.2, 1.0, color=BLUE, alpha=0.15); A.text(0.2, 3e8, 'steady waves', fontsize=8)
+    A.set_xscale('log'); A.set_yscale('log'); A.set_xlim(1e-3, 10); A.set_ylim(1e5, 1e9)
+    A.set_xlabel('thermal Rossby number Theta'); A.set_ylabel('Taylor number')
+    A.set_title('Rotating annulus regimes (schematic, after Hide)')
+    plt.tight_layout()
+    save('XG11-1-index-cycle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
