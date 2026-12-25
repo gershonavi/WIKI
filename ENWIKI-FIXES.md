@@ -2575,3 +2575,9 @@
 - The article gives no typical values of N; adding the standard-atmosphere values (troposphere N ≈ 0.0105 s⁻¹, period ≈ 10 min; isothermal lower stratosphere N ≈ 0.021 s⁻¹, period ≈ 5 min) and oceanic values (thermocline ~10⁻² s⁻¹, deep ocean ~10⁻³ s⁻¹) would help readers.
 - The connection to internal gravity waves is stated without the dispersion relation ω = N cos θ, which is what makes N the maximum frequency of those waves.
 - Status: proposed, not yet edited.
+
+## 697. Bosonic string theory
+- The article states D = 26 but the light-cone derivation is only sketched; the normal-ordering constant a = (D − 2)/24 from Σn → −1/12 (with the 1/ε² term absorbed by a worldsheet cosmological counterterm) and the masslessness of the N = 1 vector should be shown explicitly.
+- A consistency check worth adding: the 324 states at open-string level 2 (24 + 300) form exactly one symmetric traceless tensor of SO(25) (25·26/2 − 1 = 324).
+- The closed-string massless decomposition 24² = 576 = 299 + 276 + 1 (graviton, Kalb–Ramond field, dilaton) is not given in numbers.
+- Status: proposed, not yet edited.

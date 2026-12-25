@@ -788,7 +788,7 @@
 - [x] Bose–Einstein correlations
 - [x] Boson sampling
 - [x] Bosonic field
-- [ ] Bosonic string theory
+- [x] Bosonic string theory
 - [ ] Bottom eta meson
 - [ ] Bottomness
 - [ ] Bouncing ball

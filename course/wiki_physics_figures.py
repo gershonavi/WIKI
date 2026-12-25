@@ -37865,6 +37865,32 @@ def _xc04():
     plt.tight_layout()
     save('XC04-1-brunt-vaisala')
 
+@fig('XB97-1-bosonic-string')
+def _xb97():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    deg = [1, 24, 324, 3200, 25650]
+    for N, d in enumerate(deg):
+        ax[0].barh(N - 1, np.log10(d) + 0.15, left=0, height=0.5, color=[RED, GREEN, BLUE, BLUE, BLUE][N])
+        ax[0].text(np.log10(d) + 0.25, N - 1, f'N = {N}: {d} states', va='center', fontsize=9)
+    ax[0].set_xlim(0, 6.5); ax[0].set_xlabel('log10(number of states)')
+    ax[0].set_ylabel("alpha' M^2 = N - 1"); ax[0].set_title('Open bosonic string spectrum (D = 26)')
+    ax[0].axhline(0, color='gray', lw=0.8, ls=':')
+    eps = np.linspace(0.05, 1.5, 300)
+    S = np.exp(eps)/(np.exp(eps) - 1)**2
+    ax[1].plot(eps, S - 1/eps**2, color=BLUE, label='sum n e^(-eps n) minus 1/eps^2')
+    ax[1].axhline(-1/12, color=RED, ls='--', label='-1/12 = zeta(-1)')
+    ax[1].plot(eps, -1/12 + eps**2/240, ':', color='gray', label='-1/12 + eps^2/240')
+    ax[1].set_xlabel('regulator eps'); ax[1].set_title('Origin of a = (D - 2)/24'); ax[1].legend(fontsize=8)
+    M2 = np.array([0.7753, 1.6888])**2
+    ax[2].plot(M2, [1, 3], 'o', color=BLUE, ms=7, label='rho(770), rho3(1690)')
+    m = np.linspace(0, 5, 50)
+    ap = 2/(M2[1] - M2[0])
+    ax[2].plot(m, 1 + ap*(m - M2[0]), color=ORANGE, label="J = alpha(0) + alpha' M^2, alpha' = 0.89 / GeV^2")
+    ax[2].set_xlabel('M^2 (GeV^2)'); ax[2].set_ylabel('spin J'); ax[2].set_title('Regge trajectory: the hadronic string')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB97-1-bosonic-string')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
