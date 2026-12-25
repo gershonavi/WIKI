@@ -859,7 +859,7 @@
 - [x] Centrosymmetry
 - [x] Chapman function
 - [x] Chappuis absorption
-- [ ] Characteristic impedance
+- [ ] Characteristic impedance — דולג: קיים ערך עברי: עכבה אופיינית
 - [ ] Characteristic X-ray
 - [ ] Charge (physics)
 - [ ] Charge conjugation
