@@ -849,7 +849,7 @@
 - [x] Causal perturbation theory
 - [x] Causal sets
 - [x] Causal structure
-- [ ] Cavitation modelling
+- [x] Cavitation modelling
 - [ ] Cavity optomechanics
 - [ ] Cavity quantum electrodynamics
 - [ ] Center of pressure (fluid mechanics)

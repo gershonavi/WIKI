@@ -2789,3 +2789,8 @@
 - The quoted quark masses (2.3 and 4.8 MeV) are outdated; current PDG MS-bar values at 2 GeV are m_u ≈ 2.16 MeV and m_d ≈ 4.70 MeV.
 - The article does not state the Gell-Mann–Oakes–Renner relation F_π²m_π² = −(m_u+m_d)⟨q̄q⟩, although it cites the paper and the √(m_q) scaling it implies.
 - Status: proposed, not yet edited.
+
+## 735. Cavitation modelling
+- The bubble-dynamics section says the Rayleigh, Plesset and Gilmore equations "read" as follows, but the article never mentions the transport-equation mass-transfer models actually used in vapor-transport CFD (Schnerr–Sauer, Zwart–Gerber–Belamri, Kunz, Singhal), nor the cavitation number.
+- The Plesset reference is given as Plesset & Prosperetti (1977), a review; Plesset's own extension of Rayleigh's equation dates from 1949 (J. Appl. Mech. 16, 277).
+- Status: proposed, not yet edited.

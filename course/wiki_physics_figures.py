@@ -39225,6 +39225,49 @@ def _xg02():
     plt.tight_layout()
     save('XG02-1-chiral-symmetry-breaking')
 
+@fig('XF05-1-cavitation-modelling')
+def _xf05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rg, cg, rl, cl = 1.2, 343.0, 998.0, 1482.0
+    a = np.logspace(-5, np.log10(0.99999), 600)
+    cw = 1/np.sqrt((a*rg + (1 - a)*rl)*(a/(rg*cg**2) + (1 - a)/(rl*cl**2)))
+    ax[0].semilogx(a, cw, color=BLUE, label='Wood: 1/(rho c^2) = sum alpha_k/(rho_k c_k^2)')
+    ax[0].axhline(343, color=GREY, ls=':', label='air alone, 343 m/s'); ax[0].axhline(1482, color=GREY, ls='--', label='water alone, 1482 m/s')
+    ax[0].plot([0.5], [23.8], 'o', color=RED); ax[0].annotate('minimum 23.8 m/s at alpha = 0.5', (0.5, 23.8), textcoords='offset points', xytext=(-170, 40), fontsize=8)
+    ax[0].set_yscale('log'); ax[0].set_xlabel('gas volume fraction alpha'); ax[0].set_ylabel('mixture sound speed (m/s)')
+    ax[0].set_title('Homogeneous mixture: air-water, 1 atm'); ax[0].legend(fontsize=7, loc='lower left')
+    # Rayleigh-Plesset: nucleus R0 = 10 um, pressure drops to -0.5 bar for 200 us, then back to 1 bar
+    rho, S, mu, pv, p0, k = 998.0, 0.072, 1.0e-3, 2339.0, 101325.0, 1.4
+    R0 = 10e-6; pg0 = p0 - pv + 2*S/R0
+    def pinf(t):
+        return -0.5e5 if 20e-6 < t < 220e-6 else p0
+    y = np.array([R0, 0.0]); t = 0.0; dt = 2e-9; ts = []; Rs = []
+    while t < 400e-6:
+        R_, V_ = y
+        pB = pv + pg0*(R0/R_)**(3*k) - 2*S/R_ - 4*mu*V_/R_
+        acc = ((pB - pinf(t))/rho - 1.5*V_**2)/R_
+        V_ = V_ + acc*dt; R_ = max(R_ + V_*dt, 1e-7); t += dt
+        y = np.array([R_, V_])
+        if int(t/dt) % 200 == 0:
+            ts.append(t); Rs.append(R_)
+    ax[1].plot(np.array(ts)*1e6, np.array(Rs)*1e6, color=BLUE, label='Rayleigh-Plesset, R0 = 10 um')
+    tt = np.linspace(20, 220, 50)
+    ax[1].plot(tt, R0*1e6 + np.sqrt(2*(pv + 0.5e5)/(3*rho))*(tt - 20)*1, color=RED, ls='--', lw=1,
+               label='asymptotic growth dR/dt = sqrt(2 (p_v - p)/(3 rho))')
+    ax[1].axvspan(20, 220, color=ORANGE, alpha=0.12, label='p = -0.5 bar (tension)')
+    ax[1].set_xlabel('time (us)'); ax[1].set_ylabel('R (um)'); ax[1].set_title('Growth and collapse of a nucleus')
+    ax[1].legend(fontsize=7, loc='upper left')
+    # barotropic model and Schnerr-Sauer
+    p = np.linspace(0, 6000, 400); dp = 1000.0
+    rhov = 0.017
+    frac = np.clip((p - (pv - dp/2))/dp, 0, 1)
+    ax[2].plot(p/1000, rhov + (rl - rhov)*frac, color=BLUE, label='barotropic rho(p), window 1 kPa around p_v')
+    ax[2].axvline(pv/1000, color=GREY, ls=':', label='p_v = 2.34 kPa (20 C)')
+    ax[2].set_xlabel('pressure (kPa)'); ax[2].set_ylabel('mixture density (kg/m3)')
+    ax[2].set_title('Barotropic phase-change model'); ax[2].legend(fontsize=7, loc='center right')
+    plt.tight_layout()
+    save('XF05-1-cavitation-modelling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
