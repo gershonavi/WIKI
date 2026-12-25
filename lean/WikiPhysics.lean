@@ -691,3 +691,4 @@ import WikiPhysics.BinocularDisparity
 import WikiPhysics.Biquaternion
 import WikiPhysics.BirdFlight
 import WikiPhysics.BirkelandCurrent
+import WikiPhysics.BirkhoffEM
