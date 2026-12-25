@@ -2976,3 +2976,7 @@
 - (ru.wikipedia) Worked examples would help: U = cos(θ/2) − iσ sin(θ/2) for spin precession (sign reversal at 2π, confirmed by neutron interferometry, 716.8 ± 3.8° vs 720°), Rabi oscillations P = sin²(Ωt/2), and the free-particle propagator with wave-packet spreading times.
 - (ru.wikipedia) Stone's theorem (H as the generator of time translations) deserves a mention.
 - Status: proposed, not yet edited.
+
+## 770. Charge invariance
+- The article asserts charge invariance but gives neither the argument (conservation ∂_μ j^μ = 0 plus the four-vector character of j^μ imply that the total charge is the same on every spacelike hyperplane) nor any experimental evidence, such as the neutrality of H₂ and He to ~10⁻²⁰ e (King 1960) despite the very different electron speeds in atoms.
+- Status: proposed, not yet edited.

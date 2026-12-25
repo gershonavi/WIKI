@@ -40331,6 +40331,30 @@ def _xj07():
     plt.tight_layout()
     save('XJ07-1-evolution-operator')
 
+@fig('XF20-1-charge-invariance')
+def _xf20():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(Rectangle((0, 0.5), 2, 2, fc=BLUE, alpha=0.25, ec=INK)); a.text(1, 1.5, 'rest frame\nrho0, V0\nQ = rho0 V0', ha='center', fontsize=9)
+    a.add_patch(Rectangle((3, 0.5), 2/1.25, 2, fc=BLUE, alpha=0.25*1.25, ec=INK)); a.text(3.8, 1.5, 'v = 0.6 c\nrho = 1.25 rho0\nV = V0/1.25', ha='center', fontsize=9)
+    arrow(a, (3.2, 0.3), (4.6, 0.3), c=RED); a.text(3.9, 0.05, 'v', color=RED, ha='center')
+    a.set_xlim(-0.2, 5.5); a.set_ylim(-0.2, 3); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Density and volume change, Q does not')
+    v = np.linspace(0, 0.99, 300); g = 1/np.sqrt(1 - v**2)
+    ax[1].plot(v, g, color=BLUE, label='charge density rho/rho0 = gamma')
+    ax[1].plot(v, 1/g, color=GREEN, label='volume V/V0 = 1/gamma')
+    ax[1].plot(v, g/g, color=RED, lw=2, label='charge Q/Q0 = 1')
+    ax[1].set_ylim(0, 4); ax[1].set_xlabel('v / c'); ax[1].set_title('Lorentz transformation of a charged body')
+    ax[1].legend(fontsize=8)
+    Z = np.arange(1, 93)
+    vv = Z/137.036
+    ax[2].semilogy(Z, vv**2, color=BLUE, label='1s electron speed^2 / c^2 ~ (Z alpha)^2')
+    ax[2].axhline(2e-20, color=RED, ls='--', label='net charge per atom < 2e-20 e (H2, He; relative to e)')
+    ax[2].set_xlabel('atomic number Z'); ax[2].set_ylabel('dimensionless')
+    ax[2].set_title('Fast inner electrons, yet atoms are neutral'); ax[2].legend(fontsize=8, loc='center right')
+    plt.tight_layout()
+    save('XF20-1-charge-invariance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
