@@ -828,3 +828,4 @@ import WikiPhysics.ShapeInvariance
 import WikiPhysics.EinsteinPhotonBox
 import WikiPhysics.JostFunction
 import WikiPhysics.ConductionElectrons
+import WikiPhysics.AnomalousDispersion
