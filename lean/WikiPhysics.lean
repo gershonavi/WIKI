@@ -873,3 +873,4 @@ import WikiPhysics.OpenSystem
 import WikiPhysics.KnudsenEffect
 import WikiPhysics.DeformationPotential
 import WikiPhysics.ObservabilityPrinciple
+import WikiPhysics.ScatteringCoefficient
