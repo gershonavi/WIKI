@@ -2655,3 +2655,8 @@
 - "Assuming constant density and viscosity gives the Navier–Stokes equations" is incomplete: the Navier–Stokes equations follow only after inserting the Newtonian constitutive relation for the deviatoric stress (τ proportional to the rate of strain); constant density and viscosity alone do not close the Cauchy equation.
 - The nondimensionalisation section introduces the Froude and Euler numbers and the skin-friction coefficient but not the Reynolds number, which multiplies the viscous term once a Newtonian fluid is assumed.
 - Status: proposed, not yet edited.
+
+## 711. Building engineering physics
+- Reference 2 (King, Engineering a Low Carbon Built Environment) has a malformed citation: the title says "Build Environment" instead of "Built Environment", the publisher (Royal Academy of Engineering) is missing and there is a CS1 "publisher location" maintenance error.
+- The article lists thermal comfort, acoustics, lighting and moisture only in one sentence and contains no physics at all (no U-value, dew point, Sabine or mass-law relations); it reads as a description of a 2010 report rather than of the discipline.
+- Status: proposed, not yet edited.

@@ -812,7 +812,7 @@
 - [x] Bubble (physics)
 - [x] Buckley–Leverett equation
 - [x] Buffer-gas trap
-- [ ] Building engineering physics
+- [x] Building engineering physics
 - [ ] Burgers' equation
 - [x] Bypass transition
 - [x] C parity

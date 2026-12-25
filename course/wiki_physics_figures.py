@@ -38342,6 +38342,42 @@ def _xe15():
     plt.tight_layout()
     save('XE15-1-cauchy-momentum')
 
+@fig('XC08-1-building-physics')
+def _xc08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Rsi, Rse = 0.13, 0.04
+    def profile(layers, Ti, To):
+        R = Rsi + sum(d/l for d, l in layers) + Rse
+        q = (Ti - To)/R
+        x = [0.0]; T = [Ti - q*Rsi]
+        for d, l in layers:
+            x.append(x[-1] + d); T.append(T[-1] - q*d/l)
+        return np.array(x), np.array(T), R
+    ins = [(0.015, 0.5), (0.1, 0.77), (0.1, 0.035), (0.1, 0.77)]
+    bare = [(0.015, 0.5), (0.2, 0.77)]
+    for lay, col, lab in [(ins, BLUE, 'insulated: U = 0.30 W/m2K'), (bare, RED, 'solid brick: U = 2.18 W/m2K')]:
+        x, T, R = profile(lay, 20, 0)
+        ax[0].plot(x*100, T, 'o-', color=col, label=lab)
+    for xx in [1.5, 11.5, 21.5]:
+        ax[0].axvline(xx, color='gray', lw=0.5)
+    ax[0].axhline(9.26, color=GREEN, ls='--', label='dew point of room air (20 C, 50 % RH)')
+    ax[0].set_xlabel('depth from inner surface (cm)'); ax[0].set_ylabel('temperature (C)')
+    ax[0].set_title('Steady temperature profile, 20 C in, 0 C out'); ax[0].legend(fontsize=7, loc='lower left')
+    To = np.linspace(-20, 10, 100)
+    for R, col, lab in [(3.317, BLUE, 'insulated wall, R = 3.32'), (0.460, RED, 'solid brick, R = 0.46'), (0.25, ORANGE, 'thermal bridge, R = 0.25')]:
+        ax[1].plot(To, 20 - Rsi/R*(20 - To), color=col, label=lab)
+    ax[1].axhline(9.26, color=GREEN, ls='--', label='dew point 9.3 C')
+    ax[1].axhline(12.6, color=GREEN, ls=':', label='mould risk (surface RH 80 %): 12.6 C')
+    ax[1].set_xlabel('outdoor temperature (C)'); ax[1].set_ylabel('inner surface temperature (C)')
+    ax[1].set_title('Condensation risk: T_s = T_i - (R_si/R)(T_i - T_o)'); ax[1].legend(fontsize=7, loc='lower right')
+    f = np.logspace(np.log10(100), np.log10(4000), 200)
+    for m, col in [(10, ORANGE), (90, GREEN), (180, BLUE), (360, RED)]:
+        ax[2].semilogx(f, 20*np.log10(m*f) - 47, color=col, label='m = %d kg/m2' % m)
+    ax[2].set_xlabel('frequency (Hz)'); ax[2].set_ylabel('sound reduction index R (dB)')
+    ax[2].set_title('Mass law: R = 20 log10(m f) - 47 dB'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XC08-1-building-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
