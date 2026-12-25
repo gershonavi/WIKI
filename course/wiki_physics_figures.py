@@ -36684,6 +36684,42 @@ def _xb83():
     plt.tight_layout()
     save('XB83-1-blondel-experiments')
 
+@fig('XB84-1-blue-sky-catastrophe')
+def _xb84():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    a0 = fig_.add_subplot(1, 3, 1)
+    mu = np.logspace(-6, -0.5, 200)
+    a0.loglog(mu, np.pi/np.sqrt(mu), color=BLUE, label='bottleneck x\' = mu + x^2: pi / sqrt(mu)')
+    a0.loglog(mu, 2*np.pi/np.sqrt(mu*(2+mu)), '--', color=GREEN, label='circle phi\' = 1 + mu - cos phi (exact)')
+    a0.loglog(mu, -np.log(mu), color=RED, label='near a saddle (homoclinic): -ln mu')
+    for m in [1e-2, 1e-4, 1e-6]:
+        a0.plot(m, np.pi/np.sqrt(m), 'o', color=BLUE, ms=4)
+    a0.set_xlabel('distance to bifurcation mu'); a0.set_ylabel('passage time / period')
+    a0.set_title('Why the period diverges'); a0.legend(fontsize=7)
+    a1 = fig_.add_subplot(1, 3, 2, projection='3d')
+    m = 0.004; K = 14
+    T = 2*np.pi/np.sqrt(m*(2+m)); t = np.linspace(0, T, 6000); dt = t[1]-t[0]
+    ph = np.empty_like(t); ph[0] = np.pi
+    for i in range(1, len(t)):
+        ph[i] = ph[i-1] + dt*(1+m-np.cos(ph[i-1]))
+    th = 2*np.pi*K*t/T
+    Rbig, r = 3.0, 0.6
+    x = (Rbig + r*np.cos(th))*np.cos(ph); y = (Rbig + r*np.cos(th))*np.sin(ph); z = r*np.sin(th)
+    a1.plot(x, y, z, color=BLUE, lw=0.6)
+    a1.plot(Rbig*np.cos(np.linspace(-0.3, 0.3, 50)), Rbig*np.sin(np.linspace(-0.3, 0.3, 50)), 0*np.linspace(-0.3, 0.3, 50), color=RED, lw=2.5)
+    a1.text(Rbig+0.9, 0, 0.7, 'ghost of the\nsaddle-node cycle', color=RED, fontsize=8)
+    a1.set_title('Schematic orbit near the catastrophe'); a1.set_axis_off()
+    a2 = fig_.add_subplot(1, 3, 3)
+    d = np.linspace(0.002, 0.3, 300)
+    a2.plot(d, 2*np.pi*np.ones_like(d), color='gray', label='Hopf / saddle-node of cycles: period finite')
+    a2.plot(d, 2*np.pi + np.log(1/d), color=RED, label='homoclinic: period ~ -ln d, length finite')
+    a2.plot(d, np.pi/np.sqrt(d), color=BLUE, lw=2, label='blue sky: period ~ d^(-1/2)')
+    a2.plot(d, 2*np.pi*(1 + 1/np.sqrt(d)/2), '--', color=BLUE, label='blue sky: length ~ d^(-1/2) (arb. units)')
+    a2.set_yscale('log'); a2.set_xlabel('distance to bifurcation d'); a2.set_ylabel('period or length (log)')
+    a2.set_title('Codimension-one ways for a cycle to disappear'); a2.legend(fontsize=7)
+    plt.tight_layout()
+    save('XB84-1-blue-sky-catastrophe')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

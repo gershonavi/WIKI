@@ -31,7 +31,6 @@ theorem passage_deriv (μ x : ℝ) (hμ : 0 < μ) :
   convert h3 using 1
   field_simp
   rw [hss]
-  ring
 
 /-- The passage time through the bottleneck is below `π/√μ`. -/
 theorem passage_time_bound (μ L : ℝ) (hμ : 0 < μ) :
