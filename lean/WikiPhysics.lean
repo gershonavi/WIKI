@@ -812,3 +812,4 @@ import WikiPhysics.TunnelParadox
 import WikiPhysics.ChargeOrdering
 import WikiPhysics.PoschlTeller
 import WikiPhysics.ChargeRadius
+import WikiPhysics.MoyalDistribution
