@@ -810,7 +810,7 @@
 - [x] Brownian ratchet
 - [x] Brunt–Väisälä frequency
 - [x] Bubble (physics)
-- [ ] Buckley–Leverett equation
+- [x] Buckley–Leverett equation
 - [ ] Buffer-gas trap
 - [ ] Building engineering physics
 - [ ] Burgers' equation

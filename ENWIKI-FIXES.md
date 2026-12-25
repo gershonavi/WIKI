@@ -2616,3 +2616,8 @@
 - The QED form is given without noting that the Ward identity (Z₁ = Z₂) makes β(e) = e γ₃(e), which is the reason the charge renormalization comes only from vacuum polarization.
 - Callan's original 1970 equation was the massive form with an inhomogeneous mass-insertion term (variation of the physical mass m), not the massless variation of the renormalization scale M presented as "the" equation; the article does not distinguish the two.
 - Status: proposed, not yet edited.
+
+## 704. Buckley–Leverett equation
+- The article has a citation marker [1] but no reference list; the original paper (S. E. Buckley, M. C. Leverett, "Mechanism of fluid displacement in sands", Trans. AIME 146 (1942) 107–116) should be cited.
+- The "General solution" section mentions the shock + rarefaction profile without the Welge tangent condition f(S_f)/S_f = f'(S_f) that determines the shock saturation.
+- Status: proposed, not yet edited.

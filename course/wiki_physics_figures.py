@@ -38092,6 +38092,50 @@ def _xc13():
     plt.tight_layout()
     save('XC13-1-callan-symanzik')
 
+@fig('XC06-1-buckley-leverett')
+def _xc06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    S = np.linspace(0, 1, 400)
+    f = lambda s, M: M*s**2/(M*s**2 + (1 - s)**2)
+    fp = lambda s, M: 2*M*s*(1 - s)/(M*s**2 + (1 - s)**2)**2
+    cols = {0.5: GREEN, 1.0: BLUE, 5.0: RED}
+    for M, col in cols.items():
+        ax[0].plot(S, f(S, M), color=col, label='M = %g' % M)
+        Sf = 1/np.sqrt(1 + M)
+        ax[0].plot([0, Sf], [0, f(Sf, M)], ls='--', color=col, lw=1)
+        ax[0].plot([Sf], [f(Sf, M)], 'o', color=col)
+    ax[0].set_xlabel('water saturation S'); ax[0].set_ylabel('fractional flow f(S)')
+    ax[0].set_title('f = M S^2 / (M S^2 + (1-S)^2), Welge tangents'); ax[0].legend(fontsize=8, loc='lower right')
+    # profile at tD = 0.4 for M = 1: exact vs upwind finite volume
+    M = 1.0; tD = 0.4; Sf = 1/np.sqrt(2); vs = f(Sf, M)/Sf
+    Sr = np.linspace(Sf, 1, 300); xr = fp(Sr, M)*tD
+    xs = np.concatenate([[0], xr[::-1], [vs*tD, vs*tD, 1.0]])
+    Ss = np.concatenate([[1], Sr[::-1], [Sf, 0, 0]])
+    ax[1].plot(xs, Ss, color=BLUE, label='exact: rarefaction + shock')
+    nx = 400; dx = 1/nx; u = np.zeros(nx); t = 0.0; dt = 0.2*dx
+    while t < tD - 1e-12:
+        F = f(np.concatenate([[1.0], u]), M)
+        u = u - dt/dx*(F[1:] - F[:-1]); t += dt
+    xc = (np.arange(nx) + 0.5)*dx
+    ax[1].plot(xc[::8], u[::8], 'o', ms=3, color=RED, label='upwind finite volume, 400 cells')
+    ax[1].axvline(vs*tD, color='gray', ls=':', lw=1)
+    ax[1].text(vs*tD + 0.01, 0.75, 'front: S_f = 0.707\nspeed 1.207', fontsize=8)
+    ax[1].set_xlabel('x / L'); ax[1].set_ylabel('water saturation S')
+    ax[1].set_title('Saturation profile, M = 1, t_D = 0.4 PV'); ax[1].legend(fontsize=8, loc='lower left')
+    # recovery vs pore volumes injected
+    for M, col in cols.items():
+        Sf = 1/np.sqrt(1 + M); tb = Sf/f(Sf, M)
+        Sg = np.linspace(Sf, 0.9999, 400)
+        td = 1/fp(Sg, M); rec = Sg + (1 - f(Sg, M))*td
+        T = np.concatenate([[0, tb], td]); Rr = np.concatenate([[0, tb], rec])
+        m = T <= 3
+        ax[2].plot(T[m], Rr[m], color=col, label='M = %g (breakthrough %.3f PV)' % (M, tb))
+        ax[2].plot([tb], [tb], 'o', color=col)
+    ax[2].set_xlabel('pore volumes injected t_D'); ax[2].set_ylabel('oil recovered (fraction of movable oil)')
+    ax[2].set_title('Welge recovery curve'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XC06-1-buckley-leverett')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
