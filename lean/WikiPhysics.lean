@@ -832,3 +832,4 @@ import WikiPhysics.AnomalousDispersion
 import WikiPhysics.DiamondRing
 import WikiPhysics.HawkingArea
 import WikiPhysics.VrevskyLaws
+import WikiPhysics.BoltzmannInequality
