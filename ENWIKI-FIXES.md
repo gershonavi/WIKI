@@ -2452,3 +2452,8 @@
 - The article never gives the polariton dispersion E_UP,LP = (E_c+E_x)/2 ± ½√((E_c−E_x)²+(ħΩ_R)²) or the Hopfield coefficients, so "dressed photons" is left undefined.
 - The References section is empty (the refs list is blank).
 - Status: proposed, not yet edited.
+
+## 674. Capillary bridge
+- The article's equations are rendered as unnumbered images/placeholders in some views; several numbered equations (e.g. the first integral) are given without stating that the first integral equals the axial force F/(2πγ), which is the key physical interpretation (suggest adding).
+- The Plateau sequence is presented without stating where attraction changes to repulsion; for an axisymmetric bridge the axial force F = 2πγ y/√(1+y'²) − πy²Δp vanishes exactly for the spherical bridge (suggest adding).
+- Status: proposed, not yet edited.

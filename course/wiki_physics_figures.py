@@ -37015,6 +37015,45 @@ def _xb93():
     plt.tight_layout()
     save('XB93-1-polariton-condensation')
 
+@fig('XE00-1-capillary-bridge')
+def _xe00():
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    cols = [GREY, BLUE, GREEN, ORANGE, RED, INK, 'purple']
+    for p, c in zip([-0.4, 0.0, 0.5, 1.0, 1.5, 2.0, 2.4], cols):
+        def rhs(x, s):
+            y, yp = s
+            return [yp, (1 + yp**2) / y - p * (1 + yp**2)**1.5]
+        def steep(x, s):
+            return 4 - abs(s[1])
+        steep.terminal = True
+        sol = solve_ivp(rhs, [0, 0.9], [1.0, 0.0], max_step=0.005, events=steep)
+        x = np.concatenate([-sol.t[::-1], sol.t]); y = np.concatenate([sol.y[0][::-1], sol.y[0]])
+        ax[0].plot(x, y, color=c, lw=1.6, label='p = %.1f, F/(2 pi gamma y0) = %+.2f' % (p, 1 - p / 2))
+    ax[0].set_xlabel('axial position x / y0'); ax[0].set_ylabel('radius y / y0')
+    ax[0].set_title('Plateau sequence (p = dp y0 / gamma)'); ax[0].legend(fontsize=7, loc='upper center', ncol=2)
+    ax[0].set_ylim(0, 2.7)
+    u = np.linspace(0.05, 4, 800)
+    hR = 2 * u / np.cosh(u); aR = 1 / np.cosh(u)
+    us = 1.1996786
+    ax[1].plot(hR[u < us], aR[u < us], color=BLUE, lw=2, label='stable branch (wide neck)')
+    ax[1].plot(hR[u >= us], aR[u >= us], color=RED, lw=2, ls='--', label='unstable branch (thin neck)')
+    ax[1].plot([2 * us / np.cosh(us)], [1 / np.cosh(us)], 'ko', label='h/R = 1.3255: last catenoid')
+    ax[1].plot([1, 1], [0.8483, 0.2351], 's', color=GREEN, ms=7, label='h = R: a/R = 0.848 and 0.235')
+    ax[1].set_xlabel('ring separation h / R'); ax[1].set_ylabel('neck radius a / R')
+    ax[1].set_title('Catenoid between two rings'); ax[1].legend(fontsize=8); ax[1].set_xlim(0, 1.45); ax[1].set_ylim(0, 1.05)
+    Rg = np.logspace(-6, -1.5, 200); gam, rho, g = 0.072, 2650, 9.81
+    ax[2].loglog(Rg * 1e3, 2 * np.pi * gam * Rg, color=BLUE, lw=2, label='capillary force 2 pi gamma R')
+    ax[2].loglog(Rg * 1e3, rho * 4 / 3 * np.pi * Rg**3 * g, color=RED, lw=2, label='grain weight (4/3) pi R^3 rho g')
+    Rc = np.sqrt(3 * gam / (2 * rho * g))
+    ax[2].axvline(Rc * 1e3, color='gray', ls=':', label='equal at R = %.1f mm' % (Rc * 1e3))
+    ax[2].plot([0.25], [2 * np.pi * gam * 0.25e-3], 'o', color=BLUE); ax[2].plot([0.25], [rho * 4 / 3 * np.pi * (0.25e-3)**3 * g], 'o', color=RED)
+    ax[2].annotate('R = 0.25 mm: ratio 66', (0.25, 1.1e-4), textcoords='offset points', xytext=(-90, 12), fontsize=8)
+    ax[2].set_xlabel('grain radius R (mm)'); ax[2].set_ylabel('force (N)')
+    ax[2].set_title('Wet sand: bridge force vs weight (water)'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XE00-1-capillary-bridge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
