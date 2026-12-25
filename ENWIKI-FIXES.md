@@ -3385,3 +3385,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should derive why Pauli paramagnetism is small and temperature-independent: only electrons within ~k_BT of E_F can flip, giving χ_P = 3μ₀nμ_B²/(2E_F) and χ_P/χ_Curie = 3k_BT/(2E_F) (≈ 0.01 at room temperature for sodium) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The relation χ_Landau = −(1/3)(m/m*)² χ_Pauli and the Onsager relation for de Haas–van Alphen frequencies, F = ħA_ext/(2πe), deserve explicit statements; the Bohr–van Leeuwen theorem explains why Landau diamagnetism is a purely quantum effect.
 - Status: proposed, not yet edited.
+
+## 858. Кривая Пашена
+(ru.wikipedia) The ru.wikipedia article "Кривая Пашена" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Paschen (1889), Townsend (1915), Raizer and Fridman & Kennedy.
+Status: proposed, not yet edited.

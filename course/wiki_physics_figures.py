@@ -43034,6 +43034,31 @@ def _xk14():
     plt.tight_layout()
     save('XK14-1-electron-gas-magnetism')
 
+@fig('XL03-1-paschen-curve')
+def _xl03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    pd = np.logspace(-0.75, 3.5, 600)
+    A, B = 15.0, 365.0
+    for g, c in [(0.1, GREEN), (0.01, RED), (0.001, BLUE)]:
+        K = np.log(1 + 1 / g); arg = A * pd / K
+        V = np.where(arg > 1.05, B * pd / np.log(np.maximum(arg, 1.0001)), np.nan)
+        ax[0].loglog(pd, V, color=c, lw=2, label='air, gamma = %g' % g)
+    ax[0].plot([0.836], [305.3], 'ko'); ax[0].text(1.0, 230, 'minimum: 305 V at 0.84 Torr cm', fontsize=8)
+    ax[0].set_ylim(100, 1e5); ax[0].set_xlabel('p d (Torr cm)'); ax[0].set_ylabel('breakdown voltage (V)')
+    ax[0].set_title('Paschen curve (Townsend model)'); ax[0].legend(fontsize=8)
+    Er = np.linspace(20, 400, 300)
+    ax[1].plot(Er, A * np.exp(-B / Er), color=RED, lw=2)
+    ax[1].set_xlabel('E / p (V / (cm Torr))'); ax[1].set_ylabel('alpha / p (1 / (cm Torr))')
+    ax[1].set_title('Townsend first coefficient, air')
+    x = np.linspace(0, 1, 200)
+    for ad, c in [(2, BLUE), (3.5, GREEN), (4.615, RED)]:
+        ax[2].plot(x, np.exp(ad * x), color=c, lw=2, label='alpha d = %.2f' % ad)
+    ax[2].axhline(101, color='gray', ls=':'); ax[2].text(0.02, 90, 'breakdown: e^(alpha d) = 1 + 1/gamma = 101', fontsize=8)
+    ax[2].set_xlabel('x / d (cathode to anode)'); ax[2].set_ylabel('electrons per seed electron'); ax[2].set_title('Avalanche growth')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL03-1-paschen-curve')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
