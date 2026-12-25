@@ -33,7 +33,7 @@ theorem schwarzian_const (z : ℝ) (h : 2 * z * (1 - z) ≠ 0) :
   intro z1 z2 z3
   have hz1 : z1 ≠ 0 := h
   have e1 : z3 / z1 = -4 * z1 + (2 - 4 * z) ^ 2 := by
-    simp only [z3, z2]; field_simp; ring
+    simp only [z3, z2]; first | (field_simp; ring) | field_simp
   have e2 : z2 / z1 = 2 - 4 * z := by
     simp only [z2]; field_simp
   rw [e1, e2]; simp only [z1]; ring
@@ -43,7 +43,7 @@ theorem invariant_times_zp2 (z l m n : ℝ) (h0 : z ≠ 0) (h1 : 1 - z ≠ 0) :
       ((1 - l ^ 2) / (4 * z ^ 2) + (1 - m ^ 2) / (4 * (1 - z) ^ 2) +
         (1 - l ^ 2 - m ^ 2 + n ^ 2) / (4 * z * (1 - z))) =
       (1 - l ^ 2) * (1 - z) ^ 2 + (1 - m ^ 2) * z ^ 2 + (1 - l ^ 2 - m ^ 2 + n ^ 2) * (z * (1 - z)) := by
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem rosen_morse_decomposition (t l m n : ℝ) :
     let z := (1 + t) / 2
