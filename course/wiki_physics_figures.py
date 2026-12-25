@@ -36956,6 +36956,33 @@ def _xb91():
     plt.tight_layout()
     save('XB91-1-born-series')
 
+@fig('XB92-1-borrmann-effect')
+def _xb92():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-1.5, 1.5, 600)
+    ax[0].plot(x, 2*np.cos(np.pi*x)**2, color=RED, label='beta branch: 2 cos^2 (antinodes on planes)')
+    ax[0].plot(x, 2*np.sin(np.pi*x)**2, color=BLUE, label='alpha branch: 2 sin^2 (nodes on planes)')
+    for n in [-1, 0, 1]:
+        ax[0].axvline(n, color='gray', lw=3, alpha=0.4)
+    ax[0].plot([-1, 0, 1], [0, 0, 0], 'ko', ms=8, label='atoms on lattice planes')
+    ax[0].set_xlabel('position across planes (units of d)'); ax[0].set_ylabel('|E|^2 / average')
+    ax[0].set_title('Standing wave at the Bragg angle'); ax[0].legend(fontsize=7, loc='upper right'); ax[0].set_ylim(0, 2.8)
+    mu = 361.4; t = np.linspace(0, 0.12, 300)
+    ax[1].semilogy(t*10, np.exp(-mu*t), color='gray', label='normal absorption, mu = 361 / cm')
+    ax[1].semilogy(t*10, 0.5*np.exp(-mu*0.05*t), color=BLUE, label='alpha branch (1 - 0.95)')
+    ax[1].semilogy(t*10, 0.5*np.exp(-mu*1.95*t), color=RED, label='beta branch (1 + 0.95)')
+    ax[1].plot([1.0], [0.082], 'o', color=BLUE); ax[1].annotate('8 % at 1 mm', (1.0, 0.082), textcoords='offset points', xytext=(-60, -15), fontsize=8)
+    ax[1].set_ylim(1e-20, 1.5); ax[1].set_xlabel('thickness (mm)'); ax[1].set_ylabel('transmitted fraction')
+    ax[1].set_title('Germanium, Cu K-alpha'); ax[1].legend(fontsize=7)
+    eta = np.linspace(-6, 6, 400)
+    for sgn, c, lab in [(-1, BLUE, 'alpha branch'), (1, RED, 'beta branch')]:
+        ax[2].plot(eta, 1 + sgn*0.95/np.sqrt(1 + eta**2), color=c, label=lab)
+    ax[2].axhline(1, color='gray', ls=':', label='normal absorption')
+    ax[2].set_xlabel('deviation from Bragg angle (Darwin widths)'); ax[2].set_ylabel('mu_eff / mu_0')
+    ax[2].set_title('Effective absorption of the two branches'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB92-1-borrmann-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

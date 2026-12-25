@@ -2437,3 +2437,10 @@
 - The article has no worked example; the 1D delta potential gives an exactly geometric series r = Σ (iβ)ⁿ (β = mα/ħ²k) that converges iff E > |E_bound|, which makes the abstract statement concrete.
 - The first-Born formula f(q) = −(m/2πħ²) Ṽ(q) (e.g. Yukawa → Rutherford) is missing.
 - Status: proposed, not yet edited.
+
+## 672. Borrmann effect
+- References: Pettifer, Collins & Laundy, "Quadrupole transitions revealed by Borrmann spectroscopy", is Nature 454, 196–199 (2008), not 2009 (the citation's own bibcode says 2008).
+- The explanation "the electric field … approaches zero amplitude at the crystal planes" applies to only one of the two wavefields; the other (with antinodes on the planes) is absorbed about twice as strongly. Without this the effect cannot be quantified (μ± = μ0(1 ± ε)).
+- The article does not say that the effect occurs in Laue (transmission) geometry and requires a nearly perfect crystal.
+- The article (a stub) gives no numbers; e.g. a 1 mm Ge crystal at Cu Kα has normal transmission ~10⁻¹⁶ but anomalous transmission of several percent.
+- Status: proposed, not yet edited.

@@ -783,7 +783,7 @@
 - [x] Bootstrap model
 - [x] Born reciprocity
 - [x] Born series
-- [ ] Borrmann effect
+- [x] Borrmann effect
 - [ ] Bose–Einstein condensation of polaritons
 - [ ] Bose–Einstein correlations
 - [ ] Boson sampling
