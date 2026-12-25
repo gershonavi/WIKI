@@ -2390,3 +2390,13 @@
 - The Bogoliubov–Parasyuk paper is from 1957 (Acta Mathematica 97, 227–266); 1955 is the date of the announcement in Doklady. The article gives only 1955.
 - "for any renormalized quantum field theory" should be "for any renormalizable quantum field theory" (power-counting renormalizable).
 - Status: proposed, not yet edited.
+
+## 666. Bogomol'nyi–Prasad–Sommerfield bound
+- Overview: the anticommutator "{Q_α^I, (Q_β^J)†} = δ^{IJ}σ^μ_{αβ}P_μ + δ_{αβ}Z^{IJ}" puts the central charge in the wrong bracket; in 4D extended SUSY the central charges appear in {Q_α^I, Q_β^J} = ε_{αβ}Z^{IJ} (and its conjugate), while {Q, Q†} contains only P_μ.
+- 't Hooft–Polyakov section: with the quoted normalisation Q_M = (1/4π)∮ B·φ̂ dS, the Bogomolny argument gives E ≥ 4π v |Q_M| (∫B·Dφ = v∮B·φ̂ dS), not E ≥ |Q_M| v.
+- Julia–Zee dyon: it is obtained by allowing a nonzero time component A_0 of the gauge field, not by adding a θ F F̃ term; the θ term gives the separate Witten effect (electric charge −eθ/2π on a monopole).
+- Dyon Bogomolny equations: with E ≥ v√(g² + q²), saturation requires B = cos α Dφ and E = sin α Dφ with tan α = q/g; "B = ±Dφ" together with a nonzero E is inconsistent.
+- Reissner–Nordström: "the electromagnetic contribution is precisely equal to |Q| … the weak energy condition then implies M ≥ |Q|" is not a valid argument; the bound M ≥ √(Q² + P²) is the Gibbons–Hull (1982) generalisation of the positive energy theorem (via Witten's spinor argument).
+- "Their mass is protected from renormalization, meaning it does not change as one varies the parameters" — BPS masses do depend on parameters (moduli) through the central charge; what is protected is the relation M = |Z|, until a wall of marginal stability.
+- The prose carries an AI-generated maintenance tag (February 2026) and has no derivation of the original kink/monopole bound by completing the square.
+- Status: proposed, not yet edited.
