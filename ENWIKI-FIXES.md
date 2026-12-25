@@ -3124,3 +3124,10 @@
 
 ## 797. Фотопластический эффект
 - (ru.wikipedia) The ru.wikipedia article could not be retrieved (fetch failed); no source errors could be checked for this item.
+
+## 798. Chemical thermodynamics
+- Most equations (the fundamental equation dG = −S dT + V dp + Σ μ_i dN_i, the affinity A = −Σ ν_i μ_i, dG = −A dξ) do not render, so the "chemical potential and affinity" section cannot be followed (checked against the rendered page only; please verify).
+- The statement tying the constant-volume heat (ΔU = q_V, bomb calorimeter) to "STP" is misleading: constant volume does not require standard temperature and pressure.
+- "Gibbs showed how the first two laws could be measured graphically" probably means "applied"; the Clausius 1865 citation shows an 1867 imprint (MDCCCLXVII).
+- The Prigogine paragraph is unsourced and promotional ("completely new and completely unexpected"; applications to traffic, insect colonies and cancer without citations).
+- Status: proposed, not yet edited.

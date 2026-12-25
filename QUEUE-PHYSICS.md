@@ -872,7 +872,7 @@
 - [x] Charged particle beam
 - [x] Chemical force microscopy
 - [x] Chemical ionization
-- [ ] Chemical thermodynamics
+- [x] Chemical thermodynamics
 - [ ] Chézy formula
 - [x] Chiral model
 - [x] Chiral perturbation theory

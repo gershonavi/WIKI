@@ -41250,6 +41250,37 @@ def _xg10():
     plt.tight_layout()
     save('XG10-1-photoplastic-effect')
 
+@fig('XF28-1-chemical-thermodynamics')
+def _xf28():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    dH, dS = -92.22, -198.75e-3   # kJ/mol, kJ/(mol K), N2 + 3 H2 -> 2 NH3, standard 298 K values
+    T = np.linspace(200, 800, 300)
+    ax[0].plot(T, dH + 0*T, color=RED, label='Delta H = -92.2 kJ/mol')
+    ax[0].plot(T, -T*dS, color=GREEN, label='-T Delta S (Delta S = -198.8 J/mol K)')
+    ax[0].plot(T, dH - T*dS, color=BLUE, lw=2, label='Delta G = Delta H - T Delta S')
+    ax[0].axhline(0, color=INK, lw=0.6); ax[0].axvline(464, color=GREY, ls=':')
+    ax[0].annotate('Delta G = 0 at 464 K', (464, 0), xytext=(480, 40), fontsize=8, arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[0].plot([298.15], [dH - 298.15*dS], 'o', color=BLUE); ax[0].annotate('-33.0 kJ/mol at 298 K', (298.15, dH - 298.15*dS), xytext=(5, -14), textcoords='offset points', fontsize=8)
+    ax[0].set_xlabel('T (K)'); ax[0].set_ylabel('kJ/mol'); ax[0].set_title('Ammonia synthesis: enthalpy vs entropy'); ax[0].legend(fontsize=8)
+    R = 8.314462618e-3
+    lnK = lambda TT: -(dH - TT*dS)/(R*TT)
+    Ti = np.linspace(280, 900, 200)
+    ax[1].plot(1000/Ti, lnK(Ti), color=BLUE, label='slope = -Delta H / R = 11 092 K')
+    for TT in [298.15, 464, 700]:
+        ax[1].plot([1000/TT], [lnK(TT)], 'ko', ms=4); ax[1].annotate('%g K: K = %.2g' % (TT, np.exp(lnK(TT))), (1000/TT, lnK(TT)), xytext=(5, -12), textcoords='offset points', fontsize=8)
+    ax[1].axhline(0, color=GREY, lw=0.6)
+    ax[1].set_xlabel('1000 / T (1/K)'); ax[1].set_ylabel('ln K'); ax[1].set_title("van 't Hoff plot (constant Delta H)"); ax[1].legend(fontsize=8, loc='upper left')
+    xi = np.linspace(1e-4, 1 - 1e-4, 500); RT = R*298.15; dG0 = -5.0
+    G = xi*dG0 + RT*(xi*np.log(xi) + (1 - xi)*np.log(1 - xi))
+    Keq = np.exp(-dG0/RT); xe = Keq/(1 + Keq)
+    ax[2].plot(xi, G, color=BLUE, label='G(xi) - G(0), ideal mixture A <-> B')
+    ax[2].plot(xi, xi*dG0, color=GREY, ls='--', label='without mixing term')
+    Ge = xe*dG0 + RT*(xe*np.log(xe) + (1 - xe)*np.log(1 - xe))
+    ax[2].plot([xe], [Ge], 'o', color=RED); ax[2].annotate('equilibrium xi = K/(1+K) = %.3f' % xe, (xe, Ge), xytext=(-190, 30), textcoords='offset points', fontsize=8, arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[2].set_xlabel('extent of reaction xi (mol)'); ax[2].set_ylabel('kJ'); ax[2].set_title('Delta G0 = -5 kJ/mol, 298 K: affinity A = -dG/dxi'); ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XF28-1-chemical-thermodynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
