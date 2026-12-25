@@ -2364,6 +2364,5 @@
 - The derivation sets "ω_res + ω = ±√(Ω0² + (ω + ω0)²)" but never states the needed self-consistency step ω = ω_res; with it the condition is the quadratic 3ω² − 2ω0ω − (ω0² + Ω0²) = 0, whose roots (ω0/3)[1 ± 2√(1 + 3Ω0²/4ω0²)] expand to the two quoted solutions. Without that step the two solutions do not follow.
 - The two quoted solutions are only first order in (Ω0/ω0)²; exact (Floquet) numerics give a resonance slightly below ω0(1 + Ω0²/4ω0²) (e.g. 1.0216 ω0 instead of 1.0225 ω0 at Ω0 = 0.3 ω0); the article presents them as if exact.
 - "with amplitude proportional to (Ω/ω)" for the 2ω population oscillation: the symbol Ω here is undefined in context (Ω is the generalized Rabi frequency above, Ω0 is meant).
-- The counter-rotating frame: "the counter-rotating field adds a driving component perpendicular to the detuning, with equal amplitude Ω0" — in this frame it is the co-rotating field that appears as the fast-rotating perturbation; the sentence swaps the roles.
 - The article omits the quantum (vacuum) Bloch–Siegert shift g²/(ω_q + ω_r), observed by Forn-Díaz et al., PRL 105, 237001 (2010).
 - Status: proposed, not yet edited.
