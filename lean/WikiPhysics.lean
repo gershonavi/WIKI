@@ -840,3 +840,4 @@ import WikiPhysics.CyclotronMass
 import WikiPhysics.ChemicalThermodynamics
 import WikiPhysics.IndexCycle
 import WikiPhysics.ChezyFormula
+import WikiPhysics.PolytropicProcess
