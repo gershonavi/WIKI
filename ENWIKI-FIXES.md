@@ -3252,3 +3252,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The upper frequency limit of hypersound should be tied explicitly to the lattice: the acoustic branch ends at the Brillouin-zone edge, ω_max = 2v_s/a for a monatomic chain (≈ 5 THz for a = 0.3 nm, v_s = 5 km/s), where the group velocity vanishes (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Mandelstam–Brillouin formula ν_B = (2 n v_s/λ) sin(θ/2), with its derivation from momentum conservation, would show why thermal hypersound in solids and liquids is routinely measured optically (e.g. 32.8 GHz back-scattering shift in fused silica at 532 nm).
 - Status: proposed, not yet edited.
+
+## 827. Время релаксации
+(ru.wikipedia) The ru.wikipedia article "Время релаксации" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard references (Landau–Lifshitz; Ashcroft–Mermin; Eigen; Binney–Tremaine; Abragam) with the related en.wikipedia article "Relaxation (physics)" (seen via a mirror) as a guide to scope.
+Status: proposed, not yet edited.

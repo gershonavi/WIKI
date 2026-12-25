@@ -42128,6 +42128,37 @@ def _xk06():
     plt.tight_layout()
     save('XK06-1-hypersound')
 
+@fig('XG18-1-relaxation-time')
+def _xg18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 5, 400)
+    ax[0].plot(t, np.exp(-t), color=BLUE, lw=2, label='deviation  exp(-t/tau)')
+    ax[0].axhline(np.exp(-1), color='gray', ls=':'); ax[0].axvline(1, color='gray', ls=':')
+    ax[0].axvline(np.log(2), color=GREEN, ls='--', lw=1)
+    ax[0].plot([1], [np.exp(-1)], 'ko'); ax[0].text(1.08, 0.40, 't = tau: 1/e = 0.368 left', fontsize=8)
+    ax[0].text(0.72, 0.55, 'half-life = tau ln 2', fontsize=8, color=GREEN)
+    ax[0].plot(t, 1 - t, color=RED, ls='--', lw=1, label='initial tangent hits 0 at t = tau')
+    ax[0].set_ylim(0, 1.05); ax[0].set_xlabel('t / tau'); ax[0].set_ylabel('fraction of initial deviation')
+    ax[0].set_title('Exponential relaxation'); ax[0].legend(fontsize=8)
+    T = np.linspace(0, 1.2, 400); k, kp = 3.0, 1.0; Aeq = kp / (k + kp)
+    A = Aeq + (1 - Aeq) * np.exp(-(k + kp) * T)
+    ax[1].plot(T, A, color=BLUE, lw=2, label='[A] / total')
+    ax[1].plot(T, 1 - A, color=RED, lw=2, label='[B] / total')
+    ax[1].axhline(Aeq, color=BLUE, ls=':'); ax[1].axhline(1 - Aeq, color=RED, ls=':')
+    ax[1].axvline(1 / (k + kp), color='gray', ls='--'); ax[1].text(0.27, 0.5, 'tau = 1/(k+k\') = 0.25 s', fontsize=8)
+    ax[1].set_xlabel('time (s)'); ax[1].set_ylabel('fraction'); ax[1].set_title("A <-> B, k = 3/s, k' = 1/s")
+    ax[1].legend(fontsize=8)
+    names = ['Maxwell, copper', 'Drude, copper', 'water (viscoelastic)', 'Maxwell, seawater', 'RC: 10 kohm x 100 uF',
+             'Cu sphere cooling', 'glass at Tg', 'Maxwell, fused quartz', 'globular cluster', 'Milky Way (stars)']
+    vals = [1.49e-19, 2.5e-14, 1e-12, 1.42e-10, 1.0, 575, 100, 3.4e5, 1.09e9 * 3.156e7, 4.9e16 * 3.156e7]
+    order = np.argsort(vals)
+    ax[2].barh(range(len(vals)), np.log10(np.array(vals)[order]), color=BLUE)
+    ax[2].plot(np.log10(np.array(vals)[order]), range(len(vals)), 'k|', ms=10)
+    ax[2].set_yticks(range(len(vals))); ax[2].set_yticklabels([names[i] for i in order], fontsize=8)
+    ax[2].set_xlabel('log10( relaxation time / s )'); ax[2].set_title('Relaxation times span 40 orders of magnitude')
+    plt.tight_layout()
+    save('XG18-1-relaxation-time')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
