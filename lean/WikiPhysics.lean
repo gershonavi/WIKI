@@ -861,3 +861,4 @@ import WikiPhysics.SternVelocityExperiment
 import WikiPhysics.RelaxationTime
 import WikiPhysics.CrystalField
 import WikiPhysics.KirpichevNumber
+import WikiPhysics.GalvanomagneticEffects
