@@ -21,7 +21,7 @@ namespace WikiPhysics.QuantumGas
 open WikiPhysics Real
 
 def mHe : ℝ := 4.0026 * 1.66053906660e-27
-def nHe : ℝ := 146.2 / (4.0026 * 1.66053906660e-27)
+noncomputable def nHe : ℝ := 146.2 / (4.0026 * 1.66053906660e-27)
 
 axiom Tlam : ℝ
 axiom Tlam_bar : (2.1768 - 0.0005:ℝ) ≤ Tlam ∧ Tlam ≤ 2.1768 + 0.0005
