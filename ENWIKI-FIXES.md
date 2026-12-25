@@ -3144,3 +3144,9 @@
 - (ru.wikipedia) The planetary section suggests the Jupiter, Mars and Neptune oscillations may be linked to the 11-year solar cycle without any source; this is speculation and should be tagged or removed.
 - (ru.wikipedia) The Rossby index is described only in words; the defining formula I = (g/f̄)(Z₁ − Z₂)/Δy (mean geostrophic zonal wind between two latitudes) is missing, as is the baroclinic (Eady) mechanism that drives the cycle.
 - Status: proposed, not yet edited.
+
+## 802. Chézy formula
+- The text dates Manning's formula to 1889 while the cited paper is dated 1891 (supplement 1895); both dates are correct in different senses (presented 1889, published 1891) and the article should say so.
+- "sheer stress" should be "shear stress"; "Reynold's number" should be "Reynolds number" (checked against the rendered page only; please verify).
+- The claim that Manning's formula is the most widely used, and that Chézy's applies to a wider range of flows, are sourced to a forum post and a course page; the derivation section does not state the Darcy relation C = √(8g/f), which connects the coefficient to the friction factor.
+- Status: proposed, not yet edited.

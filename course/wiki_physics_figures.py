@@ -41379,6 +41379,34 @@ def _xg11():
     plt.tight_layout()
     save('XG11-1-index-cycle')
 
+@fig('XF29-1-chezy-formula')
+def _xf29():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = np.logspace(-1.3, 1.3, 200)
+    ax[0].axhspan(30, 90, color=GREY, alpha=0.15, label='typical Chezy C: 30-90')
+    for n, col, lab in [(0.012, BLUE, 'n = 0.012 (smooth concrete)'), (0.025, GREEN, 'n = 0.025 (earth canal)'), (0.035, RED, 'n = 0.035 (natural river)')]:
+        ax[0].semilogx(R, R**(1/6)/n, color=col, label=lab)
+    ax[0].set_xlabel('hydraulic radius R (m)'); ax[0].set_ylabel('C = R^(1/6) / n  (m^0.5/s)')
+    ax[0].set_title('Chezy coefficient from Manning n'); ax[0].legend(fontsize=8)
+    th = np.linspace(1e-3, 2*np.pi, 2000)
+    y = (1 - np.cos(th/2))/2; A = (th - np.sin(th))/8; P = th/2; Rr = A/P
+    for e, ls, lab in [(0.5, '--', 'Chezy (R^1/2)'), (2/3, '-', 'Manning (R^2/3)')]:
+        V = (Rr/0.25)**e; Q = V*A/(np.pi/4)
+        ax[1].plot(y, V, color=BLUE, ls=ls, label='velocity, ' + lab)
+        ax[1].plot(y, Q, color=RED, ls=ls, label='discharge, ' + lab)
+    ax[1].axhline(1, color=GREY, lw=0.6)
+    ax[1].set_xlabel('relative depth y/D'); ax[1].set_ylabel('ratio to full-pipe value')
+    ax[1].set_title('Partially full circular pipe'); ax[1].legend(fontsize=7, loc='upper left')
+    yy = np.linspace(0.05, 3, 200); S = 5e-4; b = 4.0
+    Rb = b*yy/(b + 2*yy)
+    ax[2].plot(yy, b*yy*65*np.sqrt(Rb*S), color=BLUE, ls='--', label='Chezy, C = 65 (constant)')
+    ax[2].plot(yy, b*yy*Rb**(2/3)*np.sqrt(S)/0.015, color=BLUE, label='Manning, n = 0.015')
+    ax[2].plot([1.5], [8.07], 'ko'); ax[2].annotate('y = 1.5 m: Q = 8.07 m^3/s', (1.5, 8.07), xytext=(10, -10), textcoords='offset points', fontsize=8)
+    ax[2].set_xlabel('water depth y (m)'); ax[2].set_ylabel('discharge Q (m^3/s)')
+    ax[2].set_title('Rating curve: rectangular channel b = 4 m, S = 0.0005'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF29-1-chezy-formula')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

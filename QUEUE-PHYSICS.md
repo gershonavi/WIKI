@@ -873,7 +873,7 @@
 - [x] Chemical force microscopy
 - [x] Chemical ionization
 - [x] Chemical thermodynamics
-- [ ] Chézy formula
+- [x] Chézy formula
 - [x] Chiral model
 - [x] Chiral perturbation theory
 - [x] Chiral symmetry breaking
