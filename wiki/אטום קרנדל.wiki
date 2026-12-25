@@ -1,0 +1,75 @@
+'''אטום קרנדל''' (באנגלית: Crandall's atom) הוא מודל פתיר במדויק של "אטום" בעל שני אלקטרונים, שהציעו ריצ'רד קרנדל, רוברט ויטנל ורוברט בטגה ב-1984. בניגוד לאטום ה[[הליום]] האמיתי — שבו שני האלקטרונים נמשכים לגרעין בכוח קולון ונדחים זה מזה בכוח קולון, והבעיה אינה פתירה במדויק — באטום קרנדל כל אלקטרון קשור למרכז ב[[אוסצילטור הרמוני|פוטנציאל הרמוני]], והדחייה בין האלקטרונים היא ביחס הפוך '''לריבוע''' המרחק:
+:<math>H = \frac{\mathbf p_1^2}{2m} + \frac{\mathbf p_2^2}{2m} + \frac12m\omega^2(r_1^2 + r_2^2) + \frac{\lambda\hbar^2}{m\,r_{12}^2},</math>
+כאשר <math>r_{12} = |\mathbf r_1 - \mathbf r_2|</math> ו-<math>\lambda \ge 0</math> הוא פרמטר חסר ממד שקובע את עוצמת הדחייה. הבחירה בדחייה <math>1/r_{12}^2</math> אינה מקרית: היא מתנהגת בדיוק כמו "מחסום צנטריפוגלי" נוסף, ולכן הבעיה מתפרקת לבעיות חד-גופיות ידועות. המודל משמש לבדיקת שיטות קירוב של מבנה אלקטרוני — [[שיטת הרטרי–פוק]], [[תורת פונקציונל הצפיפות]] ותורת ההפרעות — מול פתרון מדויק, ולהדגמת המושג [[קורלציה אלקטרונית]]. הוא שייך למשפחה של "אטומים" פתירים, יחד עם [[אטום מושינסקי]] (דחייה הרמונית) ו[[אטום הוק]] (דחייה קולונית, פתיר רק לערכים מסוימים של <math>\omega</math>).
+
+[[קובץ:XH12-1-crandall-atom.svg|ממוזער|900px|משמאל: האנרגיה המדויקת של המצב הנמוך בכל ערך של <math>l</math> (קווים מלאים) כפונקציה של עוצמת הדחייה <math>\lambda</math>, לעומת קירוב סדר ראשון בתורת ההפרעות (קווים מנוקדים): הקירוב מעריך יתר על המידה את אנרגיית הדחייה, והפער גדל עם <math>\lambda</math>. במרכז: התפלגות המרחק בין האלקטרונים במצב היסוד לשלושה ערכים של <math>\lambda</math>: הדחייה "מרחיקה" את האלקטרונים ופותחת "חור" סביב <math>r = 0</math>. מימין: ספקטרום התנועה היחסית בלי דחייה ועם <math>\lambda = 1</math>, בעמודות לפי <math>l = 0, \ldots, 3</math>: הדחייה מסירה את הניוון של האוסצילטור התלת-ממדי.]]
+
+== הפתרון המדויק ==
+נעבוד ביחידות <math>\hbar = m = 1</math>.
+=== שלב 1: הפרדה למרכז מסה ולתנועה יחסית ===
+נגדיר את מיקום מרכז המסה <math>\mathbf R = (\mathbf r_1 + \mathbf r_2)/2</math> ואת המיקום היחסי <math>\mathbf r = \mathbf r_1 - \mathbf r_2</math>. מתקיימות הזהויות
+:<math>r_1^2 + r_2^2 = 2R^2 + \tfrac12r^2,\qquad \mathbf p_1^2 + \mathbf p_2^2 = \tfrac12\mathbf P^2 + 2\mathbf p^2,</math>
+כאשר <math>\mathbf P</math> ו-<math>\mathbf p</math> הם התנעים הצמודים ל-<math>\mathbf R</math> ול-<math>\mathbf r</math>. (בדיקה לזהות הראשונה: <math>2\left|\tfrac{\mathbf r_1 + \mathbf r_2}{2}\right|^2 + \tfrac12|\mathbf r_1 - \mathbf r_2|^2 = \tfrac12(r_1^2 + 2\mathbf r_1\cdot\mathbf r_2 + r_2^2) + \tfrac12(r_1^2 - 2\mathbf r_1\cdot\mathbf r_2 + r_2^2) = r_1^2 + r_2^2</math>.) לכן
+:<math>H = \underbrace{\frac{P^2}{4} + \omega^2R^2}_{H_{cm}} + \underbrace{p^2 + \frac{\omega^2}{4}r^2 + \frac{\lambda}{r^2}}_{H_{rel}}.</math>
+<math>H_{cm}</math> הוא אוסצילטור תלת-ממדי במסה 2 ובתדירות <math>\omega</math>, ו-<math>H_{rel}</math> הוא אוסצילטור במסה מצומצמת <math>\tfrac12</math> (<math>p^2 = p^2/(2\cdot\tfrac12)</math>, <math>\tfrac12\cdot\tfrac12\omega^2r^2 = \tfrac14\omega^2r^2</math>) באותה תדירות — ועוד הדחייה. הדחייה תלויה רק ב-<math>\mathbf r</math>, ולכן <math>H_{cm}</math> אינו מושפע ממנה כלל.
+
+=== שלב 2: מרכז המסה ===
+<math>E_{cm} = \omega\left(N + \tfrac32\right)</math>, <math>N = 0, 1, 2, \ldots</math>, כמו לכל אוסצילטור תלת-ממדי.
+
+=== שלב 3: התנועה היחסית — הטריק של קרנדל ===
+בתנועה היחסית, עם <math>\psi = \frac{u(r)}{r}Y_l^m(\theta, \varphi)</math>, המשוואה הרדיאלית היא
+:<math>-\frac{d^2u}{dr^2} + \left[\frac{l(l + 1)}{r^2} + \frac{\lambda}{r^2} + \frac{\omega^2}{4}r^2\right]u = E_{rel}u.</math>
+(האיבר הצנטריפוגלי הוא <math>l(l + 1)/(2\mu r^2) = l(l + 1)/r^2</math>, כי <math>\mu = \tfrac12</math>.) שני האיברים ביחס ל-<math>1/r^2</math> מתאחדים. נגדיר '''מספר קוונטי מסלולי אפקטיבי''' <math>l'</math> כך ש-<math>l'(l' + 1) = l(l + 1) + \lambda</math>. פתרון המשוואה הריבועית ב-<math>l'</math> (השורש החיובי):
+:<math>l' = -\frac12 + \sqrt{\left(l + \frac12\right)^2 + \lambda}.</math>
+'''בדיקה:''' <math>l'(l' + 1) = \left(l' + \tfrac12\right)^2 - \tfrac14 = \left(l + \tfrac12\right)^2 + \lambda - \tfrac14 = l^2 + l + \lambda</math>.
+
+=== שלב 4: הספקטרום ===
+עכשיו המשוואה זהה למשוואה הרדיאלית של אוסצילטור תלת-ממדי (במסה <math>\tfrac12</math>) עם <math>l'</math> במקום <math>l</math>. הפתרון של האוסצילטור אינו דורש ש-<math>l</math> יהיה שלם — רק שהפונקציה תתנהג כמו <math>r^{l'+1}</math> ליד <math>r = 0</math> ותדעך באינסוף. לכן
+:<math>E_{rel} = \omega\left(2n_r + l' + \tfrac32\right),\qquad u(r) \propto r^{l'+1}L_{n_r}^{(l'+1/2)}\!\left(\frac{\omega r^2}{2}\right)e^{-\omega r^2/4},</math>
+כאשר <math>n_r = 0, 1, 2, \ldots</math> ו-<math>L</math> הם [[פולינומי לגר]] מוכללים. האנרגיה הכוללת:
+:<math>E = \omega\left(N + 2n_r + 3 + l'\right) = \omega\left(N + 2n_r + \frac52 + \sqrt{\left(l + \frac12\right)^2 + \lambda}\right).</math>
+
+=== שלב 5: מצב היסוד ===
+<math>N = n_r = l = 0</math>:
+:<math>E_0 = \omega\left(\frac52 + \sqrt{\frac14 + \lambda}\right).</math>
+'''בדיקות:''' ב-<math>\lambda = 0</math>, <math>E_0 = \omega(5/2 + 1/2) = 3\omega</math> — שני אלקטרונים בלתי תלויים, כל אחד במצב היסוד של אוסצילטור תלת-ממדי (<math>\tfrac32\omega</math>). כש-<math>\lambda \to \infty</math>, <math>E_0 \approx \omega\sqrt\lambda</math>.
+מכיוון שמצב היסוד סימטרי במרחב (<math>l = 0</math>), חלק הספין שלו הוא [[סינגלט]], כמו בהליום.
+
+== דוגמה מחושבת: <math>\lambda = 1</math> ==
+# <math>l'_0 = -\tfrac12 + \sqrt{\tfrac14 + 1} = -\tfrac12 + \tfrac{\sqrt5}{2} = 0.6180</math> — ה[[יחס הזהב|חלק השברי של יחס הזהב]]; אכן <math>x = l'_0</math> מקיים <math>x^2 + x = 1</math>.
+# אנרגיית מצב היסוד: <math>E_0 = \omega(3 + 0.6180) = 3.618\,\omega</math>.
+# '''השוואה לתורת ההפרעות מסדר ראשון.''' בלי דחייה, פונקציית הגל היחסית היא <math>e^{-\omega r^2/4}</math>, וההסתברות פרופורציונית ל-<math>e^{-\omega r^2/2}</math>. הערך הממוצע של <math>1/r^2</math>: <math>\langle r^{-2}\rangle = \frac{\int_0^\infty e^{-\omega r^2/2}dr}{\int_0^\infty r^2e^{-\omega r^2/2}dr} = \frac{\tfrac12\sqrt{2\pi/\omega}}{\tfrac14\sqrt\pi(2/\omega)^{3/2}} = \omega</math>. לכן התיקון מסדר ראשון הוא <math>\lambda\langle r^{-2}\rangle = \lambda\omega = \omega</math>, ו-<math>E^{(1)} = 4\omega</math>.
+# '''הפער:''' <math>4 - 3.618 = 0.382\,\omega</math>. תורת ההפרעות מסדר ראשון מעריכה את אנרגיית הדחייה ביתר של 62%, כי היא אינה מאפשרת לאלקטרונים "להתחמק" זה מזה. באופן כללי, <math>\sqrt{1/4 + \lambda} < 1/2 + \lambda</math> לכל <math>\lambda > 0</math>, כלומר האנרגיה המדויקת תמיד נמוכה מהערכת הסדר הראשון (כמצופה מעקרון הווריאציה).
+# '''ההתחמקות בפועל:''' פונקציית הגל המדויקת מתנהגת כמו <math>r^{0.618}</math> ליד <math>r = 0</math>: ההסתברות למצוא את שני האלקטרונים באותה נקודה מתאפסת. זה '''החור הקולוני''' (Coulomb hole) — ביטוי פשוט של קורלציה אלקטרונית (החלונית האמצעית באיור).
+
+== שימוש: בדיקת שיטות קירוב ==
+=== הרטרי–פוק ואנרגיית הקורלציה ===
+בשיטת הרטרי–פוק פונקציית הגל של מצב היסוד היא מכפלה <math>\phi(\mathbf r_1)\phi(\mathbf r_2)</math> (כפול סינגלט ספין). אנרגיית הקורלציה מוגדרת כהפרש בין האנרגיה המדויקת לאנרגיית הרטרי–פוק, <math>E_c = E_0 - E_{HF} < 0</math>. באטום קרנדל, שבו <math>E_0</math> ידועה במדויק, אפשר לחשב את <math>E_c</math> לכל <math>\lambda</math> ולבחון בעזרתה פונקציונלים של קורלציה ב-DFT. לעומת זאת, באטום מושינסקי (דחייה הרמונית) פונקציית הרטרי–פוק היא גאוסיאן מדויק, ולכן שני המודלים משלימים זה את זה.
+=== מטריצת צפיפות ומספרי אכלוס ===
+מכיוון שפונקציית הגל ידועה, אפשר לחשב במדויק את מטריצת הצפיפות החד-חלקיקית, את ה[[מספרי אכלוס טבעיים|מספרי האכלוס הטבעיים]] ואת ה[[שזירה קוונטית|שזירה]] בין האלקטרונים כפונקציה של <math>\lambda</math> — כלים שמשמשים בבדיקה של שיטות "פונקציונל מטריצת צפיפות".
+=== נקודות קוונטיות ===
+אלקטרונים ב[[נקודה קוונטית]] כלואים בקירוב בפוטנציאל הרמוני. אף שהדחייה שם קולונית, אטום קרנדל ואטום הוק משמשים מודלים איכותיים ל"מולקולות ויגנר" שנוצרות בנקודות קוונטיות כשהדחייה חזקה.
+
+== ניוון והסרתו ==
+בלי דחייה, רמות התנועה היחסית <math>\omega(2n_r + l + \tfrac32)</math> מנוונות בין ערכים שונים של <math>l</math> עם אותו <math>2n_r + l</math> (למשל <math>n_r = 1, l = 0</math> ו-<math>n_r = 0, l = 2</math>), בגלל סימטריית <math>SU(3)</math> של האוסצילטור התלת-ממדי. הדחייה מזיזה כל <math>l</math> בשיעור שונה, <math>l' - l = -\tfrac12 - l + \sqrt{(l + \tfrac12)^2 + \lambda}</math>, שקטן ככל ש-<math>l</math> גדל (המחסום הצנטריפוגלי כבר מרחיק את האלקטרונים), ולכן הניוון מוסר. לסדר ראשון, ההזזה של <math>l</math> היא <math>\lambda\omega/(2l + 1)</math>. '''דוגמה''' עם <math>\lambda = 1</math>: ל-<math>l = 0</math>, <math>l' = 0.618</math>; ל-<math>l = 2</math>, <math>l' = -\tfrac12 + \sqrt{6.25 + 1} = 2.193</math>. לכן הרמה <math>(n_r = 1, l = 0)</math> נמצאת ב-<math>\omega(2 + 0.618 + 1.5) = 4.118\,\omega</math>, והרמה <math>(n_r = 0, l = 2)</math> ב-<math>\omega(2.193 + 1.5) = 3.693\,\omega</math> (באנרגיית התנועה היחסית).
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/CrandallAtom.lean CrandallAtom.lean]. '''אין בקובץ אקסיומה ניסיונית''': אטום קרנדל הוא מודל פתיר, ואין מערכת מדודה שהמספרים שלה מושווים כאן. מה שהוכח: ש-<math>l' = -\tfrac12 + \sqrt{(l + \tfrac12)^2 + \lambda}</math> מקיים <math>l'(l' + 1) = l(l + 1) + \lambda</math>; שעבור <math>\lambda = 1</math> הערך <math>x = -\tfrac12 + \sqrt{5/4}</math> מקיים <math>x^2 + x = 1</math> ונמצא בין 0.618 ל-0.6181; שאנרגיית מצב היסוד שווה ל-<math>3\omega</math> כש-<math>\lambda = 0</math>; ושהיא נמוכה מהערכת הסדר הראשון לכל <math>\lambda > 0</math>.
+
+== ראו גם ==
+* [[אטום מושינסקי]]
+* [[אטום הוק]]
+* [[אוסצילטור הרמוני קוונטי]]
+* [[קורלציה אלקטרונית]]
+* [[אטום הליום]]
+* [[שיטת הרטרי–פוק]]
+
+== מקורות ==
+* R. Crandall, R. Whitnell, R. Bettega, "Exactly soluble two-electron atomic model", ''American Journal of Physics'' 52 (1984) 438–442.
+* M. Moshinsky, "How good is the Hartree–Fock approximation", ''American Journal of Physics'' 36 (1968) 52–53.
+* N. R. Kestner, O. Sinanoğlu, "Study of electron correlation in helium-like systems using an exactly soluble model", ''Physical Review'' 128 (1962) 2687.
+* "Two-electron atom with a screened interaction", arXiv:1702.03960 (2017) — הכללה של המודל לדחייה ממוסכת.
+* S. Flügge, ''Practical Quantum Mechanics'', Springer, 1971 (בעיות על אוסצילטור עם מחסום ביחס ל-<math>1/r^2</math>).
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:פיזיקה אטומית]]

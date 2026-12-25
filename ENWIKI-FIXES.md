@@ -3341,3 +3341,6 @@ Status: proposed, not yet edited.
 ## 847. Автоионизационное состояние
 (ru.wikipedia) The ru.wikipedia article "Автоионизационное состояние" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Fano (1961), Madden & Codling (1963), Friedrich and Miroshnichenko et al. (2010).
 Status: proposed, not yet edited.
+
+## 848. Атом Крэндолла
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Crandall, Whitnell and Bettega (1984) as summarized in later literature and from an independent derivation, and no line-by-line comparison was possible.

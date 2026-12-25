@@ -42738,6 +42738,38 @@ def _xl00():
     plt.tight_layout()
     save('XL00-1-autoionizing-state')
 
+@fig('XH12-1-crandall-atom')
+def _xh12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = np.linspace(0, 6, 300)
+    for l, col in [(0, BLUE), (1, GREEN), (2, RED)]:
+        lp = -0.5 + np.sqrt((l + 0.5)**2 + lam)
+        ax[0].plot(lam, 3 + lp, color=col, label='l = %d: E/omega = 3 + l\'' % l)
+        ax[0].plot(lam, 3 + l + lam/(2*l + 1), color=col, ls=':', lw=1)
+    ax[0].set_ylim(2.8, 7); ax[0].set_xlabel('repulsion strength lambda'); ax[0].set_ylabel('E / omega (lowest state of each l, CM in ground state)')
+    ax[0].set_title('Exact levels (solid) vs first order (dotted)'); ax[0].legend(fontsize=7.5)
+    r = np.linspace(0, 6, 400)
+    for lmb, col in [(0, GREY), (1, BLUE), (5, RED)]:
+        lp = -0.5 + np.sqrt(0.25 + lmb)
+        psi = r**lp*np.exp(-r**2/4)
+        P = r**2*psi**2; P /= np.trapezoid(P, r)
+        ax[1].plot(r, P, color=col, label='lambda = %g: l\' = %.3f' % (lmb, lp))
+    ax[1].set_xlabel('electron-electron distance r (oscillator units, omega = 1)'); ax[1].set_ylabel('radial probability density')
+    ax[1].set_title('Relative motion: the repulsion opens a "Coulomb hole"'); ax[1].legend(fontsize=8)
+    n = np.arange(0, 4)
+    for lmb, x0, col in [(0, 0, GREY), (1, 1.2, BLUE)]:
+        for l in range(0, 4):
+            lp = -0.5 + np.sqrt((l + 0.5)**2 + lmb)
+            for nr in range(0, 2):
+                E = 1.5 + 2*nr + lp + 1.5
+                if E < 8.5:
+                    ax[2].plot([x0 + l*0.25, x0 + l*0.25 + 0.2], [E, E], color=col, lw=2)
+        ax[2].text(x0 + 0.1, 8.7, 'lambda = %g' % lmb, fontsize=9, color=col)
+    ax[2].set_xticks([]); ax[2].set_ylabel('E / omega'); ax[2].set_ylim(2.5, 9.2)
+    ax[2].set_title('Relative-motion spectrum (columns: l = 0..3)')
+    plt.tight_layout()
+    save('XH12-1-crandall-atom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
