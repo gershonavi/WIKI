@@ -43,7 +43,7 @@ def me : ℝ := 0.51099895
 def mmu : ℝ := 105.6583755
 def mpi : ℝ := 139.57039
 
-def R_tree : ℝ := (me / mmu) ^ 2 * ((mpi ^ 2 - me ^ 2) / (mpi ^ 2 - mmu ^ 2)) ^ 2
+noncomputable def R_tree : ℝ := (me / mmu) ^ 2 * ((mpi ^ 2 - me ^ 2) / (mpi ^ 2 - mmu ^ 2)) ^ 2
 
 theorem tree_bounds : 1.283e-4 < R_tree ∧ R_tree < 1.284e-4 := by
   constructor <;> norm_num [R_tree, me, mmu, mpi]
