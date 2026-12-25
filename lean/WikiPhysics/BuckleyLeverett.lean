@@ -53,7 +53,6 @@ theorem welge (M S : ℝ) (hM : 0 < M) (hS : 0 < S) (hS1 : S < 1) (hf : (1 + M) 
   rw [hD]
   have h1 : (1 - S) ≠ 0 := by linarith
   field_simp
-  ring
 
 theorem sqrt2_half_sq : (Real.sqrt 2 / 2) ^ 2 = 1 / 2 := by
   rw [div_pow, Real.sq_sqrt (by norm_num)]; norm_num
