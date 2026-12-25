@@ -2751,3 +2751,7 @@
 - The article gives Faddeev and Reshetikhin's integrability proof as 1982; the standard reference is Ann. Phys. 167, 227 (1986) (a 1982 preprint/conference version exists), so the date should be qualified.
 - The Lagrangian, the Lax matrices and the pion parametrisation are referred to but the formulas are missing from the rendered text; the zero-curvature check (curvature ∝ flatness − λ·equation of motion) is a one-line addition that would make the integrability claim verifiable.
 - Status: proposed, not yet edited.
+
+## 728. Causal perturbation theory
+- The article (tagged as needing more citations) never explains the actual Epstein–Glaser construction: the switching function g(x), the causality condition S(g₁+g₂) = S(g₂)S(g₁), the inductive construction D_n = R'_n − A'_n and the splitting of distributions with causal support, or the role of the singular order ω in fixing the renormalization freedom.
+- Status: proposed, not yet edited.

@@ -846,7 +846,7 @@
 - [x] Cauchy's equation
 - [x] Causal contact
 - [x] Causal fermion systems
-- [ ] Causal perturbation theory
+- [x] Causal perturbation theory
 - [ ] Causal sets
 - [ ] Causal structure
 - [ ] Cavitation modelling

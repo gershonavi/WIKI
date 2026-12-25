@@ -38950,6 +38950,35 @@ def _xg00():
     plt.tight_layout()
     save('XG00-1-chiral-model')
 
+@fig('XF02-1-causal-perturbation-theory')
+def _xf02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(-4, 4, 801)
+    ax[0].plot(t, np.exp(-np.abs(t)), color=INK, lw=2.5, alpha=0.4, label='d(t) = exp(-|t|)')
+    ax[0].plot(t, np.where(t >= 0, np.exp(-t), 0), color=RED, label='retarded part r = theta(t) d(t)')
+    ax[0].plot(t, np.where(t <= 0, -np.exp(t), 0), color=BLUE, label='advanced part a = -theta(-t) d(t)')
+    ax[0].axhline(0, color='gray', lw=0.6)
+    ax[0].set_xlabel('t'); ax[0].set_title('Splitting d = r - a by support'); ax[0].legend(fontsize=8, loc='lower right')
+    w = np.linspace(-6, 6, 600)
+    rh = 1/(1 + 1j*w)
+    ax[1].plot(w, 2/(1 + w**2), color=INK, lw=2.5, alpha=0.4, label='d^(w) = 2/(1+w^2)')
+    ax[1].plot(w, rh.real, color=RED, label='Re r^ = 1/(1+w^2)')
+    ax[1].plot(w, rh.imag, color=RED, ls='--', label='Im r^ = -w/(1+w^2)')
+    ax[1].set_xlabel('frequency w'); ax[1].set_title('In frequency: r^ - a^ = d^ (dispersion relation)'); ax[1].legend(fontsize=8)
+    mu = np.logspace(-1, 1, 200)
+    ax[2].semilogx(mu, -np.euler_gamma - np.log(mu), color=BLUE, label='<r_mu, exp(-t)> = -gamma_E - ln mu')
+    pts = [0.2, 0.5, 1, 2, 5]
+    vals = []
+    for m_ in pts:
+        tt = np.logspace(-8, np.log10(60), 200001); f = (np.exp(-tt) - (tt < m_))/tt
+        vals.append(np.trapezoid(f, tt) + (np.exp(-1e-8) - 1)*0)
+    ax[2].plot(pts, vals, 'o', color=RED, label='numerical integration')
+    ax[2].axhline(-np.euler_gamma, color='gray', ls=':', lw=1, label='mu = 1: -0.5772')
+    ax[2].set_xlabel('renormalization scale mu'); ax[2].set_ylabel('value of the extended distribution on exp(-t)')
+    ax[2].set_title('Extending theta(t)/t: ambiguity C delta(t)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF02-1-causal-perturbation-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
