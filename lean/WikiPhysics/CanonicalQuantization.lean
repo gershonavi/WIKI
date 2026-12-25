@@ -9,7 +9,7 @@ of the procedure itself. The file checks the algebra used in the article:
 * in any ring, `[x, p] = c` with `c` commuting with `p` gives `[x, p²] = 2cp`;
 * ladder algebra: `a a† − a† a = 1` implies `[N, a†] = a†` and `[N, a] = −a` for `N = a† a`;
 * fermions: the 2×2 matrix `b = [[0,1],[0,0]]` satisfies `b² = 0` (Pauli exclusion) and
-  `b bᵀ + bᵀ b = 1`;
+  `b b† + b† b = 1` with `b† = bᵀ`;
 * the classical Poisson-bracket identity behind Groenewold's theorem:
   `{x³, p³} = 9x²p² = 3 {x²p, xp²}` (partial derivatives written out);
 * the harmonic-oscillator ground state saturates the uncertainty bound:
@@ -44,8 +44,17 @@ def bm : Matrix (Fin 2) (Fin 2) ℤ := !![0, 1; 0, 0]
 theorem pauli_exclusion : bm * bm = 0 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [bm, Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem anticommutator : bm * bm.transpose + bm.transpose * bm = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [bm, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+/-- Creation operator `b† = bᵀ`. -/
+def bd : Matrix (Fin 2) (Fin 2) ℤ := !![0, 0; 1, 0]
+
+theorem bd_transpose : bm.transpose = bd := by
+  ext i j; fin_cases i <;> fin_cases j <;> rfl
+
+theorem anticommutator : bm * bd + bd * bm = 1 := by
+  first
+  | (ext i j; fin_cases i <;> fin_cases j <;> simp [bm, bd, Matrix.mul_apply, Fin.sum_univ_two]; done)
+  | (rw [Matrix.one_fin_two]; unfold bm bd; simp [Matrix.mul_fin_two]; done)
+  | (ext i j; fin_cases i <;> fin_cases j <;> rfl)
 
 /-- Poisson brackets with the derivatives written out:
 `{x³,p³} = (3x²)(3p²) − 0` and `{x²p, xp²} = (2xp)(2xp) − (x²)(p²)`. -/
