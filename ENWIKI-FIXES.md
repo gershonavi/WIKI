@@ -3238,3 +3238,7 @@ Status: proposed, not yet edited.
 
 ## 823. Опыт Элиу Томсона
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Tjossem–Cornejo, Saslow) and no line-by-line comparison was possible.
+
+## 824. Керма воздуха
+(ru.wikipedia) The ru.wikipedia article "Керма воздуха" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from ICRU 85, Attix (1986), IAEA TRS-398, ICRP 74 and the NIST attenuation tables. (Related en.wikipedia "Kerma (physics)", seen via a mirror: the ICRP 74 factor 1.21 for Cs-137 is described loosely as converting "air kerma rate" to "tissue equivalent dose rate"; it is a conversion coefficient from air kerma (Gy) to ambient dose equivalent H*(10) (Sv).)
+Status: proposed, not yet edited.

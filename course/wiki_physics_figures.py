@@ -42046,6 +42046,35 @@ def _xh06():
     plt.tight_layout()
     save('XH06-1-jumping-ring')
 
+@fig('XG19-1-air-kerma')
+def _xg19():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.array([0.01, 0.015, 0.02, 0.03, 0.04, 0.05, 0.06, 0.08, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0, 10.0])
+    muen = np.array([4.742, 1.334, 0.5389, 0.1537, 0.06833, 0.04098, 0.03041, 0.02407, 0.02325, 0.02496, 0.02672, 0.02872, 0.02949, 0.02966, 0.02953, 0.02882, 0.02789, 0.02666, 0.02547, 0.02345, 0.02057, 0.01870, 0.01740, 0.01647, 0.01525, 0.01450])
+    mu = np.array([5.120, 1.614, 0.7779, 0.3538, 0.2485, 0.2080, 0.1875, 0.1662, 0.1541, 0.1356, 0.1233, 0.1067, 0.09549, 0.08712, 0.08055, 0.07074, 0.06358, 0.05687, 0.05175, 0.04447, 0.03581, 0.03079, 0.02751, 0.02522, 0.02225, 0.02045])
+    ax[0].loglog(E, mu, color=BLUE, lw=2, label='mu / rho (attenuation)')
+    ax[0].loglog(E, muen, color=RED, lw=2, label='mu_en / rho (energy absorption)')
+    for e0, nm in [(0.6617, 'Cs-137'), (1.25, 'Co-60')]:
+        ax[0].axvline(e0, color='gray', ls=':'); ax[0].text(e0 * 1.05, 2, nm, fontsize=8, rotation=90)
+    ax[0].set_xlabel('photon energy (MeV)'); ax[0].set_ylabel('cm^2 / g'); ax[0].set_title('Dry air: interaction coefficients (NIST)')
+    ax[0].legend(fontsize=8)
+    r = np.linspace(0.3, 5, 300)
+    for A, c in [(1, BLUE), (10, RED), (100, GREEN)]:
+        ax[1].loglog(r, 0.307 * A / r**2, color=c, lw=2, label='Co-60, %d GBq' % A)
+    ax[1].plot([1], [0.307], 'ko'); ax[1].text(1.1, 0.33, '0.307 mGy/h at 1 m per GBq', fontsize=8)
+    ax[1].set_xlabel('distance r (m)'); ax[1].set_ylabel('air-kerma rate (mGy/h)'); ax[1].set_title('Inverse-square law')
+    ax[1].tick_params(axis='x', which='minor', labelbottom=False)
+    ax[1].set_xticks([0.3, 0.5, 1, 2, 5]); ax[1].set_xticklabels(['0.3', '0.5', '1', '2', '5'])
+    ax[1].legend(fontsize=8)
+    x = np.linspace(0, 10, 300); mu_pb = 0.0588 * 11.35
+    ax[2].semilogy(x, np.exp(-mu_pb * x), color=BLUE, lw=2, label='Co-60 in lead, narrow beam')
+    ax[2].semilogy(x, np.exp(-0.112 * 11.35 * x), color=RED, lw=2, label='Cs-137 in lead, narrow beam')
+    ax[2].axvline(5, color='gray', ls=':'); ax[2].text(5.2, 0.05, '5 cm: 3.6 % (Co-60)', fontsize=8)
+    ax[2].set_xlabel('lead thickness (cm)'); ax[2].set_ylabel('kerma transmission'); ax[2].set_title('Shielding (no build-up)')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG19-1-air-kerma')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
