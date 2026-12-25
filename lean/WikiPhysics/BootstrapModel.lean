@@ -78,12 +78,12 @@ theorem slope_bounds : (0.88:ℝ) < 2 / (mRho3 ^ 2 - mRho ^ 2) ∧ 2 / (mRho3 ^ 
 
 /-! ## Veneziano amplitude -/
 
-noncomputable def ven (as at : ℝ) : ℝ :=
-  Real.Gamma (-as) * Real.Gamma (-at) / Real.Gamma (-as - at)
+noncomputable def ven (x y : ℝ) : ℝ :=
+  Real.Gamma (-x) * Real.Gamma (-y) / Real.Gamma (-x - y)
 
 /-- Crossing symmetry. -/
-theorem crossing (as at : ℝ) : ven as at = ven at as := by
-  unfold ven; rw [mul_comm, sub_eq_add_neg, sub_eq_add_neg, add_comm (-at)]
+theorem crossing (x y : ℝ) : ven x y = ven y x := by
+  unfold ven; rw [mul_comm, sub_eq_add_neg, sub_eq_add_neg, add_comm (-y)]
 
 /-- Residue recursion `Γ(−a) = (−1−a) Γ(−1−a)`. -/
 theorem gamma_step (a : ℝ) (h : -1 - a ≠ 0) :
@@ -94,8 +94,8 @@ theorem gamma_step (a : ℝ) (h : -1 - a ≠ 0) :
 
 /-- Hence the ratio `Γ(−α_t)/Γ(−1−α_t)` that multiplies the pole at `α(s) = 1`
 is `−(α_t + 1)`: the residue is a degree-1 polynomial (spin ≤ 1). -/
-theorem residue_one (at : ℝ) (h : -1 - at ≠ 0) (hg : Real.Gamma (-1 - at) ≠ 0) :
-    Real.Gamma (-at) / Real.Gamma (-1 - at) = -(at + 1) := by
-  rw [gamma_step at h, mul_div_assoc, div_self hg]; ring
+theorem residue_one (y : ℝ) (h : -1 - y ≠ 0) (hg : Real.Gamma (-1 - y) ≠ 0) :
+    Real.Gamma (-y) / Real.Gamma (-1 - y) = -(y + 1) := by
+  rw [gamma_step y h, mul_div_assoc, div_self hg]; ring
 
 end WikiPhysics.BootstrapModel

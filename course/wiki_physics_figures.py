@@ -36859,6 +36859,40 @@ def _xb88():
     plt.tight_layout()
     save('XB88-1-boltzmann-relation')
 
+@fig('XB89-1-bootstrap-model')
+def _xb89():
+    from scipy.special import gamma as G
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['rho(770)', 'a2(1320)', 'rho3(1690)', 'a4(1970)']
+    M = np.array([0.77526, 1.3182, 1.6888, 1.967]); dM = np.array([0.00023, 0.0006, 0.0021, 0.016]); J = np.array([1, 2, 3, 4])
+    p = np.polyfit(M**2, J, 1); x = np.linspace(0, 4.5, 50)
+    ax[0].plot(x, np.polyval(p, x), color=BLUE, label='fit: J = %.2f + %.3f m^2' % (p[1], p[0]))
+    ax[0].errorbar(M**2, J, xerr=2*M*dM, fmt='o', color=RED, capsize=3)
+    for n, m2, j in zip(names, M**2, J):
+        ax[0].annotate(n, (m2, j), textcoords='offset points', xytext=(-55, 6), fontsize=8)
+    ax[0].set_xlabel('m^2 (GeV^2)'); ax[0].set_ylabel('spin J'); ax[0].set_title('Chew-Frautschi plot, rho trajectory')
+    ax[0].legend(fontsize=8)
+    a0, ap = 0.5, 0.9
+    s = np.linspace(-1.5, 4.0, 4000); t = -0.3
+    A = G(-(a0+ap*s))*G(-(a0+ap*t))/G(-(a0+ap*s)-(a0+ap*t))
+    A[np.abs(A) > 30] = np.nan
+    ax[1].plot(s, A, color=BLUE)
+    for n in range(4):
+        ax[1].axvline((n - a0)/ap, color='gray', ls=':', lw=0.8)
+    ax[1].set_ylim(-30, 30); ax[1].set_xlabel('s (GeV^2)'); ax[1].set_ylabel('A(s, t = -0.3 GeV^2)')
+    ax[1].set_title('Veneziano amplitude: poles at alpha(s) = 0,1,2,3')
+    at = np.linspace(-4, 1, 200)
+    for n, c in [(1, BLUE), (2, GREEN), (3, RED)]:
+        res = np.ones_like(at)
+        for k in range(1, n+1):
+            res = res*(at + k)
+        ax[2].plot(at, res/[1, 1, 2, 6][n], color=c, label='n = %d: degree-%d polynomial' % (n, n))
+    ax[2].axhline(0, color='gray', lw=0.6)
+    ax[2].set_xlabel('alpha(t)'); ax[2].set_ylabel('residue at alpha(s) = n')
+    ax[2].set_title('Residues: spins up to n'); ax[2].legend(fontsize=8); ax[2].set_ylim(-2, 4)
+    plt.tight_layout()
+    save('XB89-1-bootstrap-model')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
