@@ -40837,6 +40837,34 @@ def _xf27():
     plt.tight_layout()
     save('XF27-1-chemical-ionization')
 
+@fig('XJ15-1-fowler-nordheim')
+def _xj15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    phi = 4.5; F = 5.0
+    x = np.linspace(0.01, 1.5, 400)
+    ax[0].plot(x, phi - F*x, color=BLUE, label='triangular barrier (FN)')
+    ax[0].plot(x, phi - F*x - 1.439964/(4*x), color=RED, label='with image force (Schottky-Nordheim)')
+    ax[0].axhline(0, color='black', lw=0.6, label='Fermi level')
+    ax[0].axvline(0, color='gray')
+    ax[0].set_ylim(-2, 5); ax[0].set_xlabel('distance from surface (nm)'); ax[0].set_ylabel('energy above E_F (eV)')
+    ax[0].set_title('phi = 4.5 eV, F = 5 V/nm'); ax[0].legend(fontsize=8)
+    a = 1.5414338729e-6; b = 6.8308896257
+    Fs = np.linspace(2, 10, 300)
+    J0 = a*(Fs*1e9)**2/phi*np.exp(-b*phi**1.5/Fs)/1e4
+    f = 1.439964*Fs/phi**2; v = 1 - f + f/6*np.log(f)
+    J1 = a*(Fs*1e9)**2/phi*np.exp(-v*b*phi**1.5/Fs)/1e4
+    ax[1].semilogy(Fs, J0, color=BLUE, label='Fowler-Nordheim')
+    ax[1].semilogy(Fs, J1, color=RED, label='with image-force correction v(f)')
+    ax[1].plot([5], [1.86e3], 'o', color=BLUE); ax[1].plot([5], [4.26e5], 'o', color=RED)
+    ax[1].set_xlabel('surface field F (V/nm)'); ax[1].set_ylabel('J (A/cm^2)'); ax[1].set_title('Tungsten, phi = 4.5 eV')
+    ax[1].legend(fontsize=8)
+    ax[2].plot(1/Fs, np.log(J0/Fs**2), color=BLUE, label='FN: slope -b phi^1.5 = -65.2 V/nm')
+    ax[2].plot(1/Fs, np.log(J1/Fs**2), color=RED, label='with image force')
+    ax[2].set_xlabel('1/F (nm/V)'); ax[2].set_ylabel('ln(J / F^2) (arb.)'); ax[2].set_title('Fowler-Nordheim plot')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ15-1-fowler-nordheim')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

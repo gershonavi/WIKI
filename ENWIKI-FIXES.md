@@ -3056,3 +3056,8 @@
 - Several reference dates look wrong: Field's Accounts of Chemical Research paper (vol. 1, 1968) and the Hunt et al. and Dougherty papers are dated 2002; Hunt et al. and Dass appear twice in the reference list.
 - The statement that forming [M+1]+ "eliminates a stable molecule" seems confused (simple protonation does not; loss of a neutral, e.g. H2O from [M+H]+, is a separate fragmentation step), and "PCI" is used without being defined.
 - Status: proposed, not yet edited.
+
+## 785. Уравнение Фаулера — Нордгейма
+- (ru.wikipedia) The derivation should be given: the WKB exponent for the triangular barrier, (4√(2m)/3ħeF)W^{3/2}; linearisation around the Fermi level with decay width d = eħF/2√(2mφ); and the supply-function integral ∫εe^{−ε/d}dε = d², which produces a = e³/8πh. The numerical constants a = 1.541434 × 10⁻⁶ A eV V⁻² and b = 6.830890 eV^{−3/2} V nm⁻¹ should be stated.
+- (ru.wikipedia) A worked tungsten example (φ = 4.5 eV, F = 5 V/nm: exponent 13.04, J ≈ 1.9 × 10³ A/cm² without and ≈ 4 × 10⁵ A/cm² with the image-force correction v(f) ≈ 1 − f + (f/6)ln f) and the Fowler–Nordheim plot would help.
+- Status: proposed, not yet edited.
