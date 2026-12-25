@@ -1,0 +1,51 @@
+'''מספר ליקוב''' (ברוסית: '''Число Лыкова''', סימון <math>\mathrm{Lu}</math>) הוא [[מספר חסר ממד]] שמשווה בין קצב ה[[דיפוזיה]] של לחות (או של חומר אחר) לבין קצב הדיפוזיה של חום באותו תווך:
+:<math>\mathrm{Lu} = \frac{a_m}{a},</math>
+כאשר <math>a_m</math> הוא מקדם הדיפוזיה של המסה (מ"ר לשנייה) ו-<math>a = \lambda/\rho c</math> הוא ה[[פעפעות תרמית|פעפעות התרמית]]. הוא נקרא על שם אלכסיי ליקוב, שפיתח בשנות ה-30 עד ה-60 את תורת ההעברה המצומדת של חום ולחות בגופים נקבוביים-נימיים (ייבוש, בנייה, מזון, קרקע). במקומות אחרים משתמשים בהופכי שלו, [[מספר לואיס]] <math>\mathrm{Le} = a/D</math>, בעיקר לגזים ולזורמים. מספר ליקוב קובע כמה מהר "גל הלחות" נע בגוף ביחס ל"גל החום": מאותו מצב התחלתי, החזית של הלחות מתקדמת כמו <math>\sqrt{a_mt}</math> וחזית החום כמו <math>\sqrt{at}</math>, ולכן היחס בין עומקי החדירה הוא <math>\sqrt{\mathrm{Lu}}</math>, והיחס בין זמני השוויון הוא <math>1/\mathrm{Lu}</math>.
+
+[[קובץ:XJ33-1-luikov-number.svg|ממוזער|900px|משמאל: פרופילי הטמפרטורה והלחות (מנורמלים) בגוף חצי-אינסופי, שעה אחרי שינוי בפני השטח, בלבנת חימר עם <math>a = 5\times10^{-7}</math> ו-<math>a_m = 5\times10^{-9}</math> מ"ר לשנייה (<math>\mathrm{Lu} = 0.01</math>): חזית הלחות חודרת עשירית מעומק חזית החום. במרכז: עומקי החדירה <math>\sqrt{\pi at}</math> כפונקציה של הזמן. מימין: תחומים טיפוסיים של מספר ליקוב: גופים נקבוביים לחים, מומסים בנוזלים, ואדי מים באוויר (קרוב ל-1).]]
+
+== הגזירה: מהיכן בא היחס ==
+'''צעד 1 — משוואות ליקוב.''' בגוף נקבובי עם תכולת לחות u (ק"ג מים לק"ג חומר יבש), החום והלחות מקיימים, בקירוב הליניארי:
+:<math>\frac{\partial T}{\partial t} = a\nabla^2T + \frac{\varepsilon r}{c}\frac{\partial u}{\partial t},\qquad \frac{\partial u}{\partial t} = a_m\nabla^2u + a_m\delta\nabla^2T,</math>
+כאשר r הוא חום האידוי, ε החלק של הלחות שעובר כאדים, ו-δ הוא '''מקדם הגרדיאנט התרמי''': גרדיאנט טמפרטורה דוחף לחות (תרמו-דיפוזיה, בדומה לאפקט סורה).
+'''צעד 2 — משתנים חסרי ממד.''' עם אורך L, <math>\mathrm{Fo} = at/L^2</math>, <math>\theta = (T - T_0)/\Delta T</math> ו-<math>U = (u - u_0)/\Delta u</math>:
+:<math>\frac{\partial\theta}{\partial\mathrm{Fo}} = \nabla^2\theta + \mathrm{Ko}\,\frac{\partial U}{\partial\mathrm{Fo}},\qquad \frac{\partial U}{\partial\mathrm{Fo}} = \mathrm{Lu}\,\nabla^2U + \mathrm{Lu}\,\mathrm{Pn}\,\nabla^2\theta.</math>
+מספר ליקוב מופיע כמקדם של משוואת הלחות. שני המספרים האחרים הם '''מספר קוסוביץ'''' <math>\mathrm{Ko} = \varepsilon r\Delta u/(c\Delta T)</math> (חום האידוי ביחס לחום המוחשי) ו'''מספר פוסנוב''' <math>\mathrm{Pn} = \delta\Delta T/\Delta u</math> (תרמו-דיפוזיה).
+'''צעד 3 — הקירוב הלא-מצומד.''' כש-<math>\mathrm{Ko}</math> ו-<math>\mathrm{Pn}</math> קטנים, המשוואות נפרדות: <math>\partial\theta/\partial\mathrm{Fo} = \nabla^2\theta</math> ו-<math>\partial U/\partial\mathrm{Fo} = \mathrm{Lu}\nabla^2U</math>. הלחות מתנהגת כמו חום, אבל ב"שעון" איטי פי <math>1/\mathrm{Lu}</math>.
+'''צעד 4 — גוף חצי-אינסופי.''' עם שינוי פתאומי בפני השטח, <math>\theta = \mathrm{erfc}\left(\frac{x}{2\sqrt{at}}\right)</math> ו-<math>U = \mathrm{erfc}\left(\frac{x}{2\sqrt{a_mt}}\right)</math>. אותו ערך של שתי הפונקציות מתקבל בעומקים שהיחס ביניהם <math>\sqrt{a_m/a} = \sqrt{\mathrm{Lu}}</math>.
+'''צעד 5 — גוף סופי.''' בלוח בעובי 2L, זמן ההשוואה האופייני הוא <math>t_T \sim L^2/a</math> לחום ו-<math>t_m \sim L^2/a_m</math> ללחות, ולכן <math>t_m/t_T = 1/\mathrm{Lu}</math>.
+
+== דוגמה מחושבת: לבנת חימר לחה ==
+נתונים: <math>a = 5\times10^{-7}</math> מ"ר לשנייה, <math>a_m = 5\times10^{-9}</math> מ"ר לשנייה, ולכן <math>\mathrm{Lu} = 0.01</math>.
+* '''עומק חדירה אחרי שעה''' (<math>\delta = \sqrt{\pi at}</math>): לחום, <math>\sqrt{\pi\times5\times10^{-7}\times3600} = 7.5</math> ס"מ; ללחות, <math>\sqrt{\pi\times5\times10^{-9}\times3600} = 0.75</math> ס"מ, פי <math>\sqrt{0.01} = 0.1</math>.
+* '''הערך בעומק נתון:''' בעומק <math>x = \sqrt{a_mt} = 4.2</math> מ"מ, <math>U = \mathrm{erfc}(0.5) = 0.48</math>, בעוד ש-<math>\theta = \mathrm{erfc}(0.05) = 0.94</math>: החום כבר הגיע, הלחות בקושי.
+* '''זמן ייבוש לעומת זמן חימום''' (לוח בעובי 12 ס"מ, <math>L = 6</math> ס"מ, עם הקריטריון <math>\mathrm{Fo} = 0.5</math>): חימום, <math>0.5\times0.06^2/5\times10^{-7} = 3600</math> שניות, שעה אחת. השוואת לחות, <math>0.5\times0.06^2/5\times10^{-9} = 3.6\times10^5</math> שניות, כ-4.2 ימים. לכן בייבוש, השלב האיטי הוא דיפוזיית הלחות מבפנים, לא החימום.
+
+== מספר לואיס בגזים ==
+באוויר עם אדי מים ב-25°C: <math>a \approx 2.2\times10^{-5}</math> ו-<math>D \approx 2.5\times10^{-5}</math> מ"ר לשנייה, ולכן <math>\mathrm{Lu} \approx 1.1</math> (<math>\mathrm{Le} \approx 0.88</math>). כאן גבולות החום והלחות כמעט זהים, וזה הבסיס ל'''יחס לואיס''' <math>h/(h_m\rho c_p) \approx \mathrm{Le}^{2/3} \approx 1</math> (צ'ילטון–קולבורן). מכאן נובע שטמפרטורת [[מדחום רטוב|המדחום הרטוב]] באוויר שווה בקירוב טוב לטמפרטורת [[רוויה אדיאבטית|הרוויה האדיאבטית]], עובדה שמאפשרת למדוד לחות במדחום רטוב.
+
+== תחומי ערכים ==
+{| class="wikitable"
+! תווך !! <math>\mathrm{Lu} = a_m/a</math>
+|-
+| גז (אדי מים באוויר) || 0.8–1.2
+|-
+| גופים נקבוביים לחים (חימר, עץ, מזון) || <math>10^{-3}</math>–<math>10^{-1}</math>
+|-
+| מומס בנוזל (מלח במים) || כ-<math>10^{-2}</math>
+|-
+| מומס במתכת מוצקה || <math>10^{-8}</math> ומטה
+|}
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/LuikovNumber.lean LuikovNumber.lean]. אין בו אקסיומה ניסיונית: נבדקו תוצאות הסקיילינג של <math>\mathrm{Lu} = a_m/a</math>. נבדקו: שיחס עומקי החדירה הוא <math>\sqrt{a_mt}/\sqrt{at} = \sqrt{\mathrm{Lu}}</math>; שיחס זמני ההשוואה הוא <math>1/\mathrm{Lu}</math>; המספרים של דוגמת הלבנה (<math>\mathrm{Lu} = 0.01</math>, <math>\sqrt{\mathrm{Lu}} = 0.1</math>, שעה לחימום ו-<math>3.6\times10^5</math> שניות ללחות); וש-<math>\mathrm{Le}\cdot\mathrm{Lu} = 1</math>.
+
+== ראו גם ==
+* [[מספר לואיס]]
+* [[מספר פורייה]]
+* [[ייבוש]]
+* [[דיפוזיה]]
+* [[מדחום רטוב]]
+
+[[קטגוריה:העברת חום]]
+[[קטגוריה:מספרים חסרי ממד]]

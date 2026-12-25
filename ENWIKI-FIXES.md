@@ -3259,3 +3259,8 @@ Status: proposed, not yet edited.
 
 ## 828. Метод Хартри — Фока — Боголюбова
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Ring–Schuck, Blaizot–Ripka, Bogoliubov 1958) and no line-by-line comparison was possible.
+
+## 829. Число Лыкова
+- (ru.wikipedia) The article could show where Lu enters: the non-dimensional Luikov heat–moisture equations (with the Kossovich and Posnov numbers), and the uncoupled limit in which moisture diffuses like heat on a clock slower by 1/Lu.
+- (ru.wikipedia) A worked example (moist clay brick, Lu = 0.01: penetration depths 7.5 cm vs 0.75 cm after one hour; heating ~1 h vs moisture equalisation ~4 days for a 12 cm slab) and the relation to the Lewis number and the wet-bulb (Lewis relation) would help.
+- Status: proposed, not yet edited.

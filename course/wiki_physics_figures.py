@@ -42182,6 +42182,29 @@ def _xh07():
     plt.tight_layout()
     save('XH07-1-hfb')
 
+@fig('XJ33-1-luikov-number')
+def _xj33():
+    from scipy.special import erfc
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a, am, t = 5e-7, 5e-9, 3600.0
+    x = np.linspace(0, 0.12, 400)
+    ax[0].plot(x*100, erfc(x/(2*np.sqrt(a*t))), color=RED, label='temperature theta')
+    ax[0].plot(x*100, erfc(x/(2*np.sqrt(am*t))), color=BLUE, label='moisture U')
+    ax[0].axvline(np.sqrt(np.pi*a*t)*100, color=RED, ls=':', lw=0.8); ax[0].axvline(np.sqrt(np.pi*am*t)*100, color=BLUE, ls=':', lw=0.8)
+    ax[0].set_xlabel('depth x (cm)'); ax[0].set_ylabel('normalized change'); ax[0].set_title('After 1 hour, Lu = 0.01'); ax[0].legend(fontsize=8)
+    tt = np.linspace(0, 24, 300)*3600
+    ax[1].plot(tt/3600, np.sqrt(np.pi*a*tt)*100, color=RED, label='heat, sqrt(pi a t)')
+    ax[1].plot(tt/3600, np.sqrt(np.pi*am*tt)*100, color=BLUE, label='moisture, sqrt(pi a_m t)')
+    ax[1].set_xlabel('t (hours)'); ax[1].set_ylabel('penetration depth (cm)'); ax[1].set_title('Penetration depths'); ax[1].legend(fontsize=8)
+    labels = ['vapour in air', 'moist porous', 'solute in liquid', 'solute in metal']
+    lo = [0.8, 1e-3, 5e-3, 1e-12]; hi = [1.2, 1e-1, 2e-2, 1e-8]
+    for i, (l, h) in enumerate(zip(lo, hi)):
+        ax[2].plot([l, h], [i, i], lw=8, color=BLUE, solid_capstyle='butt')
+    ax[2].set_xscale('log'); ax[2].set_yticks(range(4)); ax[2].set_yticklabels(labels)
+    ax[2].axvline(0.01, color=RED, ls=':', label='example: Lu = 0.01'); ax[2].set_xlabel('Lu = a_m / a'); ax[2].set_title('Typical ranges'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ33-1-luikov-number')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
