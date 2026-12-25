@@ -2588,3 +2588,8 @@
 - The text says that the first-row unitarity check agrees with 1; the PDG review gives |Vud|² + |Vus|² + |Vub|² = 0.9984 ± 0.0007, a 2.2–2.3σ deficit (the "Cabibbo angle anomaly"), which should be stated.
 - The bottom quark (Upsilon) discovery by Lederman's group at Fermilab is dated 1976; it was announced in 1977 (Herb et al., Phys. Rev. Lett. 39, 252 (1977)).
 - Status: proposed, not yet edited.
+
+## 699. Cathodoluminescence
+- "a cascade of up to 103 secondary electrons" — the exponent is lost: it should read 10³ (about 10³ electron–hole pairs per 10 keV primary electron, from E_b(1−γ)/E_eh).
+- The statement that secondary electrons excite valence electrons "when their kinetic energy is about three times the band gap" conflates the ionisation threshold with the mean pair-creation energy; Klein's rule E_eh ≈ (14/5)E_g + (0.5–1) eV refers to the average energy spent per pair, while the threshold is lower.
+- Status: proposed, not yet edited.

@@ -37930,6 +37930,33 @@ def _xc12():
     plt.tight_layout()
     save('XC12-1-ckm-matrix')
 
+@fig('XE12-1-cathodoluminescence')
+def _xe12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Eg = np.linspace(0, 6, 100)
+    ax[0].fill_between(Eg, 2.8 * Eg + 0.5, 2.8 * Eg + 1.0, color=BLUE, alpha=0.3, label='Klein: 14/5 E_g + (0.5 to 1.0) eV')
+    mats = [('Ge', 0.66, 2.96), ('Si', 1.12, 3.62), ('GaAs', 1.42, 4.2), ('4H-SiC', 3.26, 7.8), ('GaN', 3.4, 8.9), ('diamond', 5.47, 13.1)]
+    for n_, g_, w_ in mats:
+        ax[0].plot(g_, w_, 'o', color=RED); ax[0].annotate(n_, (g_, w_), textcoords='offset points', xytext=(5, -10), fontsize=8)
+    ax[0].plot([], [], 'o', color=RED, label='measured pair energies (literature, approx.)')
+    ax[0].set_xlabel('band gap E_g (eV)'); ax[0].set_ylabel('energy per electron-hole pair (eV)')
+    ax[0].set_title('Pair-creation energy is about 3 E_g'); ax[0].legend(fontsize=8, loc='upper left')
+    E = np.linspace(1, 30, 200)
+    for name, A, Z, rho, c in [('GaN', 41.87, 19, 6.15, BLUE), ('Si', 28.09, 14, 2.33, GREEN), ('quartz SiO2', 20.03, 10, 2.65, ORANGE)]:
+        ax[1].semilogy(E, 0.0276 * A * E**1.67 / (Z**0.889 * rho), color=c, lw=2, label=name)
+    ax[1].plot([5], [0.2016], 'ko'); ax[1].annotate('GaN, 5 keV: 0.20 um', (5, 0.2016), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    ax[1].set_xlabel('beam energy (keV)'); ax[1].set_ylabel('Kanaya-Okayama range (um)')
+    ax[1].set_title('Size of the generation volume'); ax[1].legend(fontsize=8)
+    for Eb, c in [(5, BLUE), (10, GREEN), (20, RED)]:
+        Rg = 0.0398 * Eb**1.75 / 6.15
+        z = np.linspace(0, 1.1 * Rg, 300); y = z / Rg
+        lam = np.clip(0.60 + 6.21 * y - 12.40 * y**2 + 5.69 * y**3, 0, None)
+        ax[2].plot(z * 1000, lam * 0.8 * Eb * 1000 / 10.12 / Rg / 1000, color=c, lw=2, label='%d keV, R_g = %.0f nm' % (Eb, Rg * 1000))
+    ax[2].set_xlabel('depth z (nm)'); ax[2].set_ylabel('pairs per electron per nm')
+    ax[2].set_title('Depth profile of generation in GaN (Everhart-Hoff)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE12-1-cathodoluminescence')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
