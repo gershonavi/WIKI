@@ -45,18 +45,18 @@ theorem linearisation (x : ℝ) : 1 + x ≤ Real.exp x := by
   have := Real.add_one_le_exp x; linarith
 
 /-- `f(r) = exp(−r/λ)` has `f' = −f/λ` ... -/
-theorem screened_first (λ r : ℝ) :
-    HasDerivAt (fun x => Real.exp (-x / λ)) (-(1 / λ) * Real.exp (-r / λ)) r := by
-  have h1 : HasDerivAt (fun x : ℝ => -x / λ) (-(1 / λ)) r := by
-    have := ((hasDerivAt_id r).neg).div_const λ
+theorem screened_first (L r : ℝ) :
+    HasDerivAt (fun x => Real.exp (-x / L)) (-(1 / L) * Real.exp (-r / L)) r := by
+  have h1 : HasDerivAt (fun x : ℝ => -x / L) (-(1 / L)) r := by
+    have := ((hasDerivAt_id r).neg).div_const L
     simpa [neg_div] using this
-  have := (Real.hasDerivAt_exp (-r / λ)).comp r h1
+  have := (Real.hasDerivAt_exp (-r / L)).comp r h1
   convert this using 1; ring
 
 /-- ... and `f'' = f/λ²`. -/
-theorem screened_second (λ r : ℝ) :
-    HasDerivAt (fun x => -(1 / λ) * Real.exp (-x / λ)) ((1 / λ ^ 2) * Real.exp (-r / λ)) r := by
-  have := (screened_first λ r).const_mul (-(1 / λ))
+theorem screened_second (L r : ℝ) :
+    HasDerivAt (fun x => -(1 / L) * Real.exp (-x / L)) ((1 / L ^ 2) * Real.exp (-r / L)) r := by
+  have := (screened_first L r).const_mul (-(1 / L))
   convert this using 1; ring
 
 def eps0_bar : Bar := pm 8.8541878188e-12 1.4e-21

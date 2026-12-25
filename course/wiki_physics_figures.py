@@ -36827,6 +36827,38 @@ def _xb87():
     plt.tight_layout()
     save('XB87-1-bohr-sommerfeld')
 
+@fig('XB88-1-boltzmann-relation')
+def _xb88():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-5, 2, 300)
+    ax[0].semilogy(x, np.exp(x), color=BLUE, label='n_e / n_0 = exp(e phi / k T_e)')
+    ax[0].semilogy(x[x > -0.99], 1 + x[x > -0.99], '--', color=GREEN, label='linearised 1 + e phi / k T_e')
+    ax[0].axvline(-3.34, color=RED, ls=':', label='floating potential, hydrogen (-3.34)')
+    ax[0].axvline(-5.18, color=ORANGE, ls=':', label='floating potential, argon (-5.18)')
+    ax[0].set_xlim(-5.5, 2)
+    ax[0].set_xlabel('e phi / k T_e'); ax[0].set_ylabel('n_e / n_0'); ax[0].legend(fontsize=7)
+    ax[0].set_title('Boltzmann relation')
+    r = np.linspace(0.05, 5, 400)
+    ax[1].plot(r, 1/r, color='gray', label='bare Coulomb 1/r')
+    ax[1].plot(r, np.exp(-r)/r, color=BLUE, label='screened exp(-r/lambda_D)/r')
+    ax[1].plot(r, np.exp(-r)/r, color=BLUE)
+    ax[1].fill_between(r, 0, np.exp(-r)/r, color=BLUE, alpha=0.1)
+    ax[1].plot(r, np.exp(-r)/r*0.5, '--', color=RED, label='excess electron density (linear theory, arb.)')
+    ax[1].set_ylim(0, 4); ax[1].set_xlabel('r / lambda_D'); ax[1].set_ylabel('potential (arb. units)')
+    ax[1].set_title('Debye shielding of a positive test charge'); ax[1].legend(fontsize=8)
+    eps0 = 8.8541878188e-12; e = 1.602176634e-19
+    data = [('tokamak core', 1e20, 1e4), ('glow discharge', 1e16, 2), ('ionosphere F', 1e12, 0.1),
+            ('solar wind', 5e6, 10), ('interstellar', 1e5, 1)]
+    for i, (nm, n, T) in enumerate(data):
+        lam = np.sqrt(eps0*T/(n*e)); ND = 4/3*np.pi*n*lam**3
+        ax[2].loglog(lam, ND, 'o', color=[BLUE, RED, GREEN, ORANGE, 'gray'][i], ms=7)
+        ax[2].annotate(nm, (lam, ND), textcoords='offset points', xytext=(6, -10), fontsize=8)
+    ax[2].axhline(1, color='k', ls=':', lw=0.8)
+    ax[2].set_xlabel('Debye length (m)'); ax[2].set_ylabel('particles in a Debye sphere')
+    ax[2].set_title('Debye length across plasmas'); ax[2].set_xlim(1e-5, 1e3); ax[2].set_ylim(1e3, 1e12)
+    plt.tight_layout()
+    save('XB88-1-boltzmann-relation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
