@@ -825,3 +825,4 @@ import WikiPhysics.ChemicalIonization
 import WikiPhysics.FowlerNordheim
 import WikiPhysics.PhaseIntegral
 import WikiPhysics.ShapeInvariance
+import WikiPhysics.EinsteinPhotonBox
