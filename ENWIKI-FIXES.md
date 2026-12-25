@@ -2295,7 +2295,7 @@
 - Status: proposed, not yet edited.
 
 ## 656. Bivector
-- Three dimensions: the product AB is given with components on e23, e31, e12, but the split immediately afterwards writes A × B with components on e12, e13 and e23 and in a different order: "(A23B31 − A31B23)e12 + (A12B23 − A23B12)e13 + (A31B12 − A12B31)e23". Using e13 = −e31 and comparing with the AB line, the e23 and e12 coefficients are swapped relative to the product given one line earlier. The commutator should read (A12B31 − A31B12)e23 + (A23B12 − A12B23)e31 + (A31B23 − A23B31)e12.
+- Three dimensions: the product AB is given with components on e23, e31, e12, but the split immediately afterwards writes A × B with components on e12, e13 and e23 and in a different order: "(A23B31 − A31B23)e12 + (A12B23 − A23B12)e13 + (A31B12 − A12B31)e23". Using e13 = −e31 and comparing with the AB line (whose bivector part is exactly A × B), the e13 term agrees but the e12 and e23 coefficients have the wrong sign (check: e12e31 = e23, so the e23 coefficient must contain +A12B31). The commutator should read (A12B31 − A31B12)e23 + (A23B12 − A12B23)e31 + (A31B23 − A23B31)e12.
 - General bivectors and matrices: "By the fundamental theorem of algebra this has three roots (only one of which is real as there is only one eigenvector…)" — for rotation angles 0 and π all roots are real; the claim needs "for a generic rotation".
 - Projective geometry: the meet is defined with J = A ∧ B, which is zero when the two lines meet (as the existing clarify tag notes); J should be the join of the two lines (the pseudoscalar e123 in RP²), not their exterior product.
 - Typos: "This appies in any dimension", "two normal sets of vbectors", "More generally this show how".
