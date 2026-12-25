@@ -686,3 +686,4 @@ import WikiPhysics.BigBounce
 import WikiPhysics.BilayerGraphene
 import WikiPhysics.BinaryPulsar
 import WikiPhysics.BinauralRecording
+import WikiPhysics.BinghamPlastic
