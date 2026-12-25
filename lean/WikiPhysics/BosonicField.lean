@@ -32,7 +32,7 @@ def firas_bar : Bar := ⟨-9e-5, 9e-5⟩
 def mu_theory : ℝ := 0
 
 theorem firas_within_error_bar : firas_bar.mem mu_theory := by
-  simp only [firas_bar, mu_theory]; norm_num
+  constructor <;> norm_num [firas_bar, mu_theory]
 
 def lambda_bar : Bar := pm 2.1768 0.0005
 axiom T_lambda : ℝ
