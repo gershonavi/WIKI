@@ -3293,3 +3293,8 @@ Status: proposed, not yet edited.
 ## 836. Коэффициент рассеяния
 (ru.wikipedia) The ru.wikipedia article "Коэффициент рассеяния" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from van de Hulst, Bohren–Huffman, Bucholtz (Appl. Opt. 1995), Wang–Wu and Jacques (2013); it is written to complement the existing Hebrew article "מקדם ניחות".
 Status: proposed, not yet edited.
+
+## 837. Серое тело
+- (ru.wikipedia) The radiative exchange between two gray surfaces (radiosity derivation of q = σ(T₁⁴ − T₂⁴)/(1/ε₁ + 1/ε₂ − 1)) and the 1/(N+1) effect of radiation shields should be derived, with a Dewar example (ε = 0.02: 457 W/m² black-body → 4.6 W/m², 0.42 W/m² with ten shields).
+- (ru.wikipedia) The limits of the gray approximation (solar vs. infrared emissivity of white paint; Earth's effective temperature 255 K vs. 288 K surface, i.e. the greenhouse effect) deserve a section.
+- Status: proposed, not yet edited.

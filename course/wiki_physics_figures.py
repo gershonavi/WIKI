@@ -42404,6 +42404,32 @@ def _xg21():
     plt.tight_layout()
     save('XG21-1-scattering-coefficient')
 
+@fig('XJ35-1-gray-body')
+def _xj35():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h, c, k = 6.62607015e-34, 299792458.0, 1.380649e-23
+    lam = np.linspace(0.3e-6, 15e-6, 600); T = 1000.0
+    B = 2*h*c**2/lam**5/(np.exp(h*c/(lam*k*T)) - 1)
+    ax[0].plot(lam*1e6, B/1e9, color='black', label='black body')
+    ax[0].plot(lam*1e6, 0.5*B/1e9, color=BLUE, label='gray, eps = 0.5')
+    ax[0].plot(lam*1e6, 0.1*B/1e9, color=GREEN, label='gray, eps = 0.1')
+    eps_sel = 0.1 + 0.8/(1 + np.exp(-(lam*1e6 - 4)*2))
+    ax[0].plot(lam*1e6, eps_sel*B/1e9, color=RED, ls='--', label='selective (not gray)')
+    ax[0].set_xlabel('wavelength (micron)'); ax[0].set_ylabel('spectral radiance (GW / m^3 / sr)'); ax[0].set_title('T = 1000 K'); ax[0].legend(fontsize=8)
+    s = 5.670374419e-8; d = s*(300**4 - 77**4)
+    e = np.logspace(-2, 0, 200)
+    for N, col in [(0, BLUE), (1, GREEN), (10, RED)]:
+        ax[1].loglog(e, d/((N + 1)*(2/e - 1)), color=col, label=f'{N} shields')
+    ax[1].plot([0.02], [d/99], 'o', color=BLUE); ax[1].plot([0.02], [d/99/11], 'o', color=RED)
+    ax[1].set_xlabel('emissivity eps'); ax[1].set_ylabel('heat flux (W/m^2)'); ax[1].set_title('Parallel plates 300 K to 77 K'); ax[1].legend(fontsize=8)
+    A = np.linspace(0.2, 0.4, 100)
+    ax[2].plot(A, 1361*(1 - A)/4, color=BLUE, label='absorbed S(1 - A)/4')
+    ax[2].axhspan(238, 242, color=GREEN, alpha=0.25, label='measured OLR 240 +- 2 (our bar)')
+    ax[2].axvline(0.29, color='gray', ls=':', label='A = 0.29')
+    ax[2].set_xlabel('Bond albedo A'); ax[2].set_ylabel('W/m^2'); ax[2].set_title('Earth as a gray body'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ35-1-gray-body')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
