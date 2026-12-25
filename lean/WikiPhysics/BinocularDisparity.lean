@@ -34,16 +34,16 @@ theorem depth_step_1m (s : ℝ) (hs : barAcuity.mem s) :
     s * (Real.pi / 648000) * 1 ^ 2 / 0.063 < 3.1e-3 := by
   obtain ⟨h1, h2⟩ := hs
   norm_num [barAcuity] at h1 h2
-  have p1 := Real.pi_gt_d2
-  have p2 := Real.pi_lt_d2
+  have p1 := Real.pi_gt_d6
+  have p2 := Real.pi_lt_d6
   constructor <;> nlinarith
 
 theorem stereo_range (s : ℝ) (hs : barAcuity.mem s) :
     320 < 0.063 / (s * (Real.pi / 648000)) ∧ 0.063 / (s * (Real.pi / 648000)) < 2600 := by
   obtain ⟨h1, h2⟩ := hs
   norm_num [barAcuity] at h1 h2
-  have p1 := Real.pi_gt_d2
-  have p2 := Real.pi_lt_d2
+  have p1 := Real.pi_gt_d6
+  have p2 := Real.pi_lt_d6
   have hpos : 0 < s * (Real.pi / 648000) := by positivity
   constructor
   · rw [lt_div_iff₀ hpos]; nlinarith
