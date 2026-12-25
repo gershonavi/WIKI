@@ -19,34 +19,35 @@ Checks for a linearly tapered half-wing `c(y) = c_r − k y` on `0 ≤ y ≤ h` 
 namespace WikiPhysics.ChordAeronautics
 
 theorem half_area (cr k h : ℝ) : ∫ y in (0:ℝ)..h, (cr - k * y) = cr * h - k * h ^ 2 / 2 := by
-  rw [intervalIntegral.integral_sub intervalIntegrable_const
-    ((continuous_const.mul continuous_id).intervalIntegrable _ _)]
-  rw [intervalIntegral.integral_const, intervalIntegral.integral_const_mul, integral_id]
-  simp; ring
+  have hd : ∀ x ∈ Set.uIcc (0:ℝ) h,
+      HasDerivAt (fun y : ℝ => cr * y - k * y ^ 2 / 2) (cr - k * x) x := by
+    intro x _
+    have h1 := ((hasDerivAt_id' x).const_mul cr).sub (((hasDerivAt_pow 2 x).const_mul k).div_const 2)
+    convert h1 using 1 <;> first | rfl | (norm_num; ring) | norm_num | ring | (simp; ring) | simp
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd]
+  · ring
+  · exact (by fun_prop : Continuous fun y : ℝ => cr - k * y).intervalIntegrable _ _
 
 theorem half_second_moment (cr k h : ℝ) :
     ∫ y in (0:ℝ)..h, (cr - k * y) ^ 2 = cr ^ 2 * h - cr * k * h ^ 2 + k ^ 2 * h ^ 3 / 3 := by
-  have e : (fun y : ℝ => (cr - k * y) ^ 2) = fun y => cr ^ 2 - (2 * cr * k) * y + k ^ 2 * y ^ 2 := by
-    funext y; ring
-  rw [e]
-  rw [intervalIntegral.integral_add, intervalIntegral.integral_sub, intervalIntegral.integral_const,
-    intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul, integral_id, integral_pow]
-  · simp; ring
-  all_goals first
-    | exact intervalIntegrable_const
-    | exact ((continuous_const.mul continuous_id).intervalIntegrable _ _)
-    | exact ((continuous_const.mul (continuous_pow 2)).intervalIntegrable _ _)
-    | exact (((continuous_const).sub (continuous_const.mul continuous_id)).intervalIntegrable _ _)
-    | exact ((continuous_const.sub (continuous_const.mul continuous_id)).intervalIntegrable _ _)
+  have hd : ∀ x ∈ Set.uIcc (0:ℝ) h,
+      HasDerivAt (fun y : ℝ => cr ^ 2 * y - cr * k * y ^ 2 + k ^ 2 * y ^ 3 / 3) ((cr - k * x) ^ 2) x := by
+    intro x _
+    have h1 := (((hasDerivAt_id' x).const_mul (cr ^ 2)).sub ((hasDerivAt_pow 2 x).const_mul (cr * k))).add
+      (((hasDerivAt_pow 3 x).const_mul (k ^ 2)).div_const 3)
+    convert h1 using 1 <;> first | rfl | (norm_num; ring) | norm_num | ring | (simp; ring) | simp
+  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd]
+  · ring
+  · exact (by fun_prop : Continuous fun y : ℝ => (cr - k * y) ^ 2).intervalIntegrable _ _
 
 theorem mac_formula (cr l h : ℝ) (hcr : cr ≠ 0) (hh : h ≠ 0) (hl : 1 + l ≠ 0) :
     2 / (2 * (cr * h - cr * (1 - l) / h * h ^ 2 / 2)) *
         (cr ^ 2 * h - cr * (cr * (1 - l) / h) * h ^ 2 + (cr * (1 - l) / h) ^ 2 * h ^ 3 / 3)
       = 2 / 3 * cr * (1 + l + l ^ 2) / (1 + l) := by
-  have h2 : cr * h - cr * (1 - l) / h * h ^ 2 / 2 = cr * h * (1 + l) / 2 := by field_simp; ring
+  have h2 : cr * h - cr * (1 - l) / h * h ^ 2 / 2 = cr * h * (1 + l) / 2 := by field_simp; try ring
   rw [h2]
   field_simp
-  ring
+  try ring
 
 theorem mac_example : 2 / 3 * (2:ℝ) * (1 + 1 / 2 + (1 / 2) ^ 2) / (1 + 1 / 2) = 14 / 9 := by norm_num
 
