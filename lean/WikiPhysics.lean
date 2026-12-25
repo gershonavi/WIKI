@@ -781,3 +781,4 @@ import WikiPhysics.ChirpedPulseAmplification
 import WikiPhysics.CavityQED
 import WikiPhysics.BreitEquation
 import WikiPhysics.CenterOfPressure
+import WikiPhysics.BreitWheeler
