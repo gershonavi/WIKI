@@ -801,3 +801,4 @@ import WikiPhysics.ChappuisAbsorption
 import WikiPhysics.VariablePhase
 import WikiPhysics.CharacteristicXray
 import WikiPhysics.BertlmannSocks
+import WikiPhysics.ChargePhysics
