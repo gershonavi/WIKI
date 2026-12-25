@@ -25,7 +25,7 @@ theorem wall_moment (ρ g w H : ℝ) : ∫ y in (0:ℝ)..H, ρ * g * w * y ^ 2 =
 
 theorem wall_cp (ρ g w H : ℝ) (hρ : ρ ≠ 0) (hg : g ≠ 0) (hw : w ≠ 0) (hH : H ≠ 0) :
     (ρ * g * w * H ^ 3 / 3) / (ρ * g * w * H ^ 2 / 2) = 2 * H / 3 := by
-  field_simp; ring
+  field_simp
 
 theorem dam_example : (998:ℝ) * 9.81 * 1 * 10 ^ 2 / 2 = 489519 := by norm_num
 
