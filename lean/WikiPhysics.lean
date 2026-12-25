@@ -749,3 +749,4 @@ import WikiPhysics.BufferGasTrap
 import WikiPhysics.BouncingBall
 import WikiPhysics.BuildingPhysics
 import WikiPhysics.CauchyMomentum
+import WikiPhysics.Calorimetry
