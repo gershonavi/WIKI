@@ -868,3 +868,4 @@ import WikiPhysics.Hypersound
 import WikiPhysics.HartreeFockBogoliubov
 import WikiPhysics.LuikovNumber
 import WikiPhysics.HotCarriers
+import WikiPhysics.DynamicFactor
