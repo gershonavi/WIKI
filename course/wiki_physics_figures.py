@@ -41778,6 +41778,32 @@ def _xj30():
     plt.tight_layout()
     save('XJ30-1-sutherland-potential')
 
+@fig('XG15-1-child-langmuir')
+def _xg15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 1, 300)
+    ax[0].plot(x, x**(4/3), color=RED, lw=2, label='potential  V / V0 = (x/d)^(4/3)')
+    ax[0].plot(x, x, color='gray', ls=':', lw=1.5, label='no space charge (linear)')
+    ax[0].plot(x, (4/3) * x**(1/3) / (4/3), color=BLUE, lw=2, label='field  E / E(d) = (x/d)^(1/3)')
+    ax[0].plot(x[1:], x[1:]**(-2/3) / 4, color=GREEN, lw=2, label='charge density (arb.) ~ x^(-2/3)')
+    ax[0].set_ylim(0, 1.6); ax[0].set_xlabel('x / d (cathode at 0, anode at 1)'); ax[0].set_ylabel('normalized')
+    ax[0].set_title('Planar diode: space-charge-limited profiles'); ax[0].legend(fontsize=8)
+    V = np.linspace(0, 500, 300); k = 2.334e-6
+    for d, c in [(0.5e-3, RED), (1e-3, BLUE), (2e-3, GREEN)]:
+        ax[1].plot(V, k * V**1.5 / d**2 / 1e4, color=c, lw=2, label='d = %.1f mm' % (d * 1e3))
+    ax[1].plot([100], [k * 1000 / 1e-6 / 1e4], 'ko')
+    ax[1].annotate('100 V, 1 mm: 0.233 A/cm^2', (100, 0.233), (150, 2.0), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax[1].set_xlabel('anode voltage V (V)'); ax[1].set_ylabel('current density (A/cm^2)')
+    ax[1].set_title('Child law  J = 2.33e-6 V^(3/2) / d^2'); ax[1].legend(fontsize=8)
+    Vl = np.logspace(0, 3, 200)
+    ax[2].loglog(Vl, k * Vl**1.5 / 1e-6 / 1e4, color=BLUE, lw=2, label='Child-Langmuir, vacuum (~V^1.5)')
+    eps0 = 8.854e-12
+    ax[2].loglog(Vl, 9/8 * 3 * eps0 * 1e-8 * Vl**2 / (100e-9)**3 / 1e4 * 1e-3, color=RED, lw=2, label='Mott-Gurney, solid (~V^2), scaled x1e-3')
+    ax[2].set_xlabel('voltage (V)'); ax[2].set_ylabel('current density (A/cm^2)')
+    ax[2].set_title('Slopes on log-log axes: 3/2 vs 2'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG15-1-child-langmuir')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3201,3 +3201,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The closed-form second virial coefficient of the Sutherland potential, B = b₀[1 − Σ 3/(jγ−3)·xʲ/j!], and its first-order van der Waals form (b = 2πN_Aσ³/3, a = 2πN_A²σ³ε/3 for γ = 6) should be derived; the Boyle temperature is T_B = 1.171 ε/k for γ = 6.
 - (ru.wikipedia) The link to Sutherland's viscosity law (effective cross-section σ²(1 + S/T) from attractive focusing) with a numerical check for air (21.73 vs 21.8 μPa·s at 100 °C; hard spheres 20.06) would show why the model was introduced.
 - Status: proposed, not yet edited.
+
+## 815. Закон степени трёх вторых
+(ru.wikipedia) The ru.wikipedia article "Закон степени трёх вторых" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from the Great Russian Encyclopedia entry "Формула Ленгмюра", Child (1911), Langmuir (1913) and the review by Zhang et al. (Appl. Phys. Rev. 2017).
+Status: proposed, not yet edited.
