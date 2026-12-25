@@ -908,3 +908,4 @@ import WikiPhysics.AcoustomagnetoelectricEffect
 import WikiPhysics.HoppingConduction
 import WikiPhysics.MagnetoactivePlasma
 import WikiPhysics.AtmosphericAcoustics
+import WikiPhysics.BogoliubovInequality
