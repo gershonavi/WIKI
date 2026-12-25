@@ -2239,3 +2239,10 @@
 - Punctuation: "binary pulsar timing.." and "PSR J1856–0039.." have double full stops; "This test of GR is illustrated in 2026 study" lacks "a".
 - The Peters–Mathews formula and the B1913+16 numbers (Ṗb,GR = −2.40 × 10⁻¹², intrinsic −2.398(4) × 10⁻¹², ratio 0.9983 ± 0.0016) are not given, although the text calls the agreement "near perfect".
 - Status: proposed, not yet edited.
+
+## 648. Binaural recording
+- Recording techniques: dummy heads "typically have two microphones, 15 cm (5.9 in) apart, facing away from each other" — the 15 cm figure is the ear spacing; the 3Dio section then says 14 cm is "slightly narrower than many binaural microphones", without a source for either value.
+- Brüel & Kjær section: "By capturing the full ear canal geometry including the bony part adjoining the eardrum was, this data was post-processed…" is ungrammatical (stray "was").
+- The article never gives the physics it relies on: Woodworth's ITD (r/c)(θ + sin θ) ≈ 0.66 ms at 90°, the head-shadow frequency c/(2r) ≈ 2 kHz, or the Atal–Schroeder cross-talk-cancellation matrix that the "Loudspeaker compatibility" figure illustrates.
+- Several statements in "Known issues" carry citation-needed tags dated November 2026 (Averaging, iPhone personalised HRTF, loudspeaker conversion).
+- Status: proposed, not yet edited.

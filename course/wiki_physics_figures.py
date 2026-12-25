@@ -36069,6 +36069,41 @@ def xb67_binary_pulsar():
     fig_.tight_layout()
     save('XB67-1-binary-pulsar')
 
+@fig('XB68-1-binaural-recording')
+def xb68_binaural_recording():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    r, c = 0.0875, 343.0
+    th = np.linspace(0, 90, 200); t = np.radians(th)
+    a1.plot(th, r / c * (t + np.sin(t)) * 1e3, color=BLUE, lw=2, label='Woodworth: (r/c)(theta + sin theta)')
+    a1.plot(th, 2 * r / c * np.sin(t) * 1e3, color='gray', ls='--', lw=1.3, label='no head: (2r/c) sin theta')
+    a1.plot(th, 3 * r / c * np.sin(t) * 1e3, color=ORANGE, ls=':', lw=1.5, label='low frequencies: (3r/c) sin theta')
+    a1.axhspan(0.60, 0.70, xmin=0.93, color=GREEN, alpha=0.3)
+    a1.set_xlabel('source azimuth from straight ahead (deg)'); a1.set_ylabel('interaural time difference (ms)')
+    a1.set_title('ITD of a spherical head, r = 8.75 cm', fontsize=10); a1.legend(fontsize=8, loc='upper left')
+    f = np.logspace(2, 4.3, 400); w = 2 * np.pi * f; w0 = c / r
+    def H(theta_deg):
+        al = (1 + 0.05) + (1 - 0.05) * np.cos(np.radians(theta_deg / 150 * 180))
+        return (1 + 1j * al * w / (2 * w0)) / (1 + 1j * w / (2 * w0))
+    for az, col in [(15, GREEN), (30, BLUE), (60, ORANGE), (90, RED)]:
+        thR = abs(az - 90); thL = min(az + 90, 180)
+        ild = 20 * np.log10(np.abs(H(thR))) - 20 * np.log10(np.abs(H(thL)))
+        a2.semilogx(f, ild, color=col, lw=1.8, label='azimuth %d deg' % az)
+    a2.axvline(c / (2 * r), color='gray', ls=':', lw=1); a2.text(c / (2 * r) * 1.05, 1, 'wavelength = head diameter', fontsize=8, color='gray')
+    a2.set_xlabel('frequency (Hz)'); a2.set_ylabel('interaural level difference (dB)')
+    a2.set_title('Head shadow (Brown-Duda spherical-head filter)', fontsize=10); a2.legend(fontsize=8, loc='upper left')
+    tau = r / c * (np.pi / 6 + 0.5)
+    f2 = np.linspace(20, 8000, 2000); w2 = 2 * np.pi * f2
+    for g, col in [(0.7, BLUE), (0.9, ORANGE)]:
+        C = 1 / np.abs(1 - g**2 * np.exp(-2j * w2 * tau))
+        a3.plot(f2, 20 * np.log10(C), color=col, lw=1.5, label='cross-talk gain g = %.1f' % g)
+    for n in range(0, 5):
+        a3.axvline(n / (2 * tau), color='gray', ls=':', lw=0.8)
+    a3.set_xlabel('frequency (Hz)'); a3.set_ylabel('cancellation filter boost (dB)')
+    a3.set_title('Cross-talk cancellation, speakers at +-30 deg (tau = %.2f ms)' % (tau * 1e3), fontsize=10)
+    a3.legend(fontsize=8, loc='upper right')
+    fig_.tight_layout()
+    save('XB68-1-binaural-recording')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
