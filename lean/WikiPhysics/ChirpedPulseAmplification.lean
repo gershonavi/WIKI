@@ -15,8 +15,9 @@ Checks:
   the parameter `x = 4 ln2 φ₂/τ₀²` exceeds 10⁴ (`ln 2 > 0.6931471803`);
 * `b_integral`: `B = (2π/λ) n₂ I L` with `n₂ = 3.2·10⁻²⁰ m²/W`, `L = 1 cm`: unstretched
   (`I = 3.33·10¹⁷ W/m²`) `B > 800`, stretched ×10⁴ `B < 0.1`;
-* `treacy_length`: `G = φ₂/(λ³/(πc²d²)·[1−(λ/d−sinγ)²]^{−3/2})` evaluated through the
-  squared bracket, `G ∈ (0.31, 0.33)` m for 1480 lines/mm, `sin γ = 0.5`;
+* `treacy_bracket`: the Treacy bracket `1−(λ/d−sinγ)²` for 1480 lines/mm, `λ = 800 nm`,
+  `sin γ = 0.5` lies in (0.532, 0.533); the resulting compressor length `G ≈ 0.32 m`
+  quoted in the article is computed numerically, not proved here;
 * `peak_power`: `1 J/30 fs = 3.33·10¹³ W`.
 -/
 
