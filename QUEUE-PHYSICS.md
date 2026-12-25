@@ -768,7 +768,7 @@
 - [x] Birkhoff's theorem (electromagnetism)
 - [x] Birkhoff's theorem (relativity)
 - [x] Bivector
-- [ ] BKL singularity
+- [x] BKL singularity
 - [ ] Black hole ringdown spectroscopy
 - [ ] Black hole thermodynamics
 - [ ] Blade element theory

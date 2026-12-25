@@ -36383,6 +36383,47 @@ def xb76_bivector():
     fig_.tight_layout()
     save('XB76-1-bivector')
 
+@fig('XB77-1-bkl-singularity')
+def _xb77():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    u = np.linspace(1, 8, 400); D = 1 + u + u**2
+    ax[0].plot(u, -u/D, color=BLUE, label='$p_1=-u/(1+u+u^2)$')
+    ax[0].plot(u, (1+u)/D, color=RED, label='$p_2=(1+u)/(1+u+u^2)$')
+    ax[0].plot(u, u*(1+u)/D, color=GREEN, label='$p_3=u(1+u)/(1+u+u^2)$')
+    ax[0].axhline(0, color='gray', lw=0.6)
+    for uu in [1, 2, 3]:
+        d = 1+uu+uu**2
+        for v, c in [(-uu/d, BLUE), ((1+uu)/d, RED), (uu*(1+uu)/d, GREEN)]:
+            ax[0].plot(uu, v, 'o', color=c, ms=4)
+    ax[0].set_xlabel('u'); ax[0].set_ylabel('Kasner exponent')
+    ax[0].set_title('Kasner exponents p(u)'); ax[0].legend(fontsize=8)
+    # u sequence from pi
+    seq = []; x = np.pi; eras = []
+    n = 0
+    while len(seq) < 40:
+        seq.append(x)
+        if x > 1: x = x - 1
+        else:
+            x = 1/x
+    ax[1].plot(range(len(seq)), seq, 'o-', color=BLUE, ms=3, lw=0.8)
+    ax[1].set_yscale('log')
+    ax[1].set_xlabel('Kasner epoch number'); ax[1].set_ylabel('u (log scale)')
+    ax[1].set_title('BKL map from $u_0=\\pi$: eras of length 3, 7, 15, 1, 292')
+    # Gauss map histogram
+    rng = np.random.default_rng(1); xs = []
+    x = rng.random()
+    for i in range(200000):
+        y = 1/x; x = y - np.floor(y)
+        if x < 1e-12: x = rng.random()
+        xs.append(x)
+    ax[2].hist(xs, bins=50, density=True, color=ORANGE, alpha=0.6, label='simulation, $2\\times10^5$ eras')
+    xx = np.linspace(0, 1, 200)
+    ax[2].plot(xx, 1/((1+xx)*np.log(2)), color=RED, lw=2, label='$w(x)=1/((1+x)\\ln 2)$')
+    ax[2].set_xlabel('x at the end of an era'); ax[2].set_ylabel('probability density')
+    ax[2].set_title('Stationary (Gauss) distribution'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB77-1-bkl-singularity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

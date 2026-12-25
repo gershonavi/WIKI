@@ -2300,3 +2300,24 @@
 - Projective geometry: the meet is defined with J = A ∧ B, which is zero when the two lines meet (as the existing clarify tag notes); J should be the join of the two lines (the pseudoscalar e123 in RP²), not their exterior product.
 - Typos: "This appies in any dimension", "two normal sets of vbectors", "More generally this show how".
 - Status: proposed, not yet edited.
+
+## 657. BKL singularity
+- Eq. 22: the Lagrangian/energy term should contain 1/(2a²b²c²), not ½(a²b²c²).
+- Eq. 26 carries a spurious "= 0".
+- Eq. 33: the exponent of c² should be (p3 − |p1|).
+- Eq. 46 should use first derivatives; eq. 49 should read χ_ξξ + χ_ξ/ξ + …; eq. 50: "−ξ/4" should be −1/(4ξ), and "2χ_ξ²" should be χ_ξ².
+- "the asymptotic at t → 0 is (30)" should be τ → +∞; "λ²a^{4α}" is a typo; "1/k_2" should be 1/k².
+- Eq. 62 has t/t0 where t0/t1 is meant.
+- Eq. 76b should be 1/((k+x)(k+x+1) ln 2), not (k+x+1)/((k+x) ln 2); eq. 78's denominator should contain (k + x + 1/x).
+- Eq. 79e lacks the fractional part {1/x⁺} and should have 1/x_{s+1}^- ; the transformation T after 79f likewise needs x' = {1/x} and y' = 1/([1/x] + y), and ST needs y'' = {1/x}.
+- Jacobian after 79g: J = (x_{s+1}^-/x_s^+)², not (x_{s+1}^+/x_s^+)².
+- P(δ) integral: with δ = x⁺/(x⁺+x⁻) from 79d, the substitution is x⁻ = x⁺(1−δ)/δ, not x⁺δ/(1−δ).
+- Eq. 82b should be Σ ln(x_p^+/(x_p^- x_{p−1}²)) (the x_{p−1}² factor is dropped), and eq. 82c should read Σ ln x_p^+ = Σ ln x_p^- (not Σξ⁺ = Σξ⁻). Eq. 83 sums to s, not ∞.
+- D_{s_τ} = 3.5 s̄³/τ² with s̄ = 0.47τ gives 0.36τ, not 0.26τ, and eq. 86's denominator should then be 0.72τ (2D), not 0.43τ.
+- After eq. 88: the mean double log of the density over s eras is 2.37 s (eq. 82), not 2.1 s.
+- Eq. 90 and the next line write exp(|−α|) where exp(−|α|) is meant.
+- After eq. 100: contraction of eq. 97 gives G̈ − G'' = 0 (wave equation, consistent with eq. 101), not G'' + G̈ = 0.
+- Eq. 105 has ξ_a^b where ϰ_a^b is meant; eq. 110 should be l1m2 − l2m1 = sin y (a determinant), not a sum.
+- Eq. 115: the φ series should use ω_n in the time exponents, otherwise ω_n is defined but unused; eq. 122–123 lack the dy² after (1 ± χ cos z) and (ch z + χ); eq. 124 with l_a = m_a gives a degenerate matrix (one sign must flip); eq. 126 "n ≠ ±0" should be n ≠ ±1.
+- Eqs. 11–13 are missing from the numbered sequence.
+- Status: proposed, not yet edited.
