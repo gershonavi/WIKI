@@ -41461,6 +41461,38 @@ def _xg12():
     plt.tight_layout()
     save('XG12-1-bir-aronov-pikus')
 
+@fig('XH01-1-decay-width')
+def _xh01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.linspace(-4, 4, 400); G = 1.0
+    bw = (G/2)**2/(E**2 + (G/2)**2)
+    ax[0].plot(E, bw, color=BLUE, label='Breit-Wigner |1/(E - M + i Gamma/2)|^2, normalized')
+    ax[0].annotate('', xy=(-0.5, 0.5), xytext=(0.5, 0.5), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax[0].text(0.6, 0.5, 'FWHM = Gamma', color=RED, fontsize=9)
+    ax[0].plot(E, np.exp(-E**2/(2*0.42**2)), color=GREY, ls=':', label='Gaussian of equal FWHM (tails much smaller)')
+    ax[0].set_xlabel('(E - M) / Gamma'); ax[0].set_ylabel('relative intensity')
+    ax[0].set_title('Line shape of an unstable state'); ax[0].legend(fontsize=7, loc='upper left')
+    M = 91.1876; Gee = 0.08391; Ghad = 1.7444; Gll = 0.08398; Gnn = 0.1672
+    rs = np.linspace(88, 94.5, 400)
+    for N, col in [(2, GREEN), (3, BLUE), (4, RED)]:
+        GZ = Ghad + 3*Gll + N*Gnn
+        s = rs**2
+        sig = 12*np.pi/M**2*Gee*Ghad*s*GZ**2/((s - M**2)**2 + s**2*GZ**2/M**2)/GZ**2*0.3894e6
+        ax[1].plot(rs, sig, color=col, label='N_nu = %d: Gamma_Z = %.3f GeV' % (N, GZ))
+    ax[1].set_xlabel('sqrt(s) (GeV)'); ax[1].set_ylabel('sigma(e+e- -> hadrons), nb (no QED radiation)')
+    ax[1].set_title('Z line shape and the number of neutrinos'); ax[1].legend(fontsize=7.5, loc='upper left')
+    hb = 6.582119569e-25
+    parts = [('Z', 2.4955), ('W', 2.085), ('top', 1.42), ('rho', 0.149), ('J/psi', 92.6e-6), ('pi0', 7.8e-9), ('muon', 3.0e-19), ('neutron', 7.5e-28)]
+    Gs = np.logspace(-29, 1, 10)
+    ax[2].loglog(Gs, hb/Gs, color=GREY, ls='--', label='tau = hbar / Gamma')
+    for n_, g_ in parts:
+        ax[2].loglog([g_], [hb/g_], 'o', color=BLUE)
+        ax[2].text(g_*1.8, hb/g_*1.5, n_, fontsize=8)
+    ax[2].set_xlabel('total width Gamma (GeV)'); ax[2].set_ylabel('mean lifetime tau (s)')
+    ax[2].set_title('Widths and lifetimes: 28 orders of magnitude'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XH01-1-decay-width')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

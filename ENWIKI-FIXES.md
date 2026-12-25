@@ -3159,3 +3159,6 @@
 ## 804. Эффект Бира — Аронова — Пикуса
 (ru.wikipedia) The ru.wikipedia article "Эффект Бира — Аронова — Пикуса" could not be retrieved (the fetch of the search-result URL failed), so its text could not be checked for errors. The Hebrew article was written from the original paper (Bir, Aronov, Pikus, JETP 1975) and the review by Žutić, Fabian, Das Sarma (Rev. Mod. Phys. 76, 323, 2004).
 Status: proposed, not yet edited.
+
+## 805. Ширина распада
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (PDG, LEP Z-pole report, Griffiths) and no line-by-line comparison was possible.
