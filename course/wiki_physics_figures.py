@@ -40706,6 +40706,38 @@ def _xf25():
     plt.tight_layout()
     save('XF25-1-charged-particle-beam')
 
+@fig('XJ13-1-fock-krylov')
+def _xj13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    G = 1.0; E0 = 0.0; Emin = -5.0
+    E = np.linspace(-60, 60, 240001); dE = E[1] - E[0]
+    rho = (G/2)/np.pi/((E - E0)**2 + G**2/4)
+    rho_c = np.where(E > Emin, rho, 0); rho_c /= rho_c.sum()*dE
+    ax[0].plot(E, rho, color=BLUE, label='Lorentzian (Breit-Wigner)')
+    ax[0].plot(E, rho_c, '--', color=RED, label='cut below E0 - 5 Gamma')
+    ax[0].set_xlim(-8, 8); ax[0].set_xlabel('(E - E0) / Gamma'); ax[0].set_ylabel('rho(E)'); ax[0].set_title('Energy distribution')
+    ax[0].legend(fontsize=8)
+    t = np.linspace(0, 40, 400)
+    A = np.array([np.sum(rho*np.exp(-1j*E*tt))*dE for tt in t])
+    Ac = np.array([np.sum(rho_c*np.exp(-1j*E*tt))*dE for tt in t])
+    ax[1].semilogy(t, np.exp(-G*t), color=BLUE, label='full Lorentzian: exp(-Gamma t) (exact)')
+    ax[1].semilogy(t, np.abs(Ac)**2, '--', color=RED, label='cut spectrum: power-law tail')
+    ax[1].set_ylim(1e-14, 1.5); ax[1].set_xlabel('Gamma t / hbar'); ax[1].set_ylabel('survival probability'); ax[1].set_title('Fock-Krylov: P = |FT of rho|^2')
+    ax[1].legend(fontsize=8)
+    ts = np.linspace(0, 1.5, 200)
+    ax[2].plot(ts, np.exp(-ts), color=BLUE, label='exponential')
+    ax[2].plot(ts, np.clip(1 - ts**2, 0, 1), '--', color=ORANGE, label='quadratic start 1 - (dE t)^2')
+    Ns = np.arange(1, 31)
+    axin = ax[2].inset_axes([0.55, 0.45, 0.4, 0.4])
+    axin.plot(Ns, np.clip(1 - 1.0/Ns**2, 0, 1)**Ns, 'o', color=GREEN, ms=3)
+    axin.plot(Ns, 1 - 1.0/Ns, ':', color='gray')
+    axin.set_xlabel('N measurements', fontsize=7); axin.set_ylabel('P_N(T)', fontsize=7); axin.tick_params(labelsize=6)
+    axin.set_title('Zeno, dE T / hbar = 1', fontsize=7)
+    ax[2].set_xlabel('t (units hbar / Delta E)'); ax[2].set_ylabel('survival'); ax[2].set_title('Short times and the Zeno effect')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ13-1-fock-krylov')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

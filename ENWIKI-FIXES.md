@@ -3034,3 +3034,9 @@
 - The perveance is given as "K = I V^(−3/2)" without saying it comes from the Child–Langmuir law (space-charge-limited current I = K V^{3/2}); the list of beam types appears run together (ion beams and RHIC merged into the proton bullet) and the cathode-ray-tube link targets the plural "Cathode ray tubes" (checked against the rendered page only; please verify).
 - The article never defines emittance or the β-function (σ = √(εβ)), and gives no example numbers (e.g. LHC design: 2808 bunches × 1.15e11 protons, 0.58 A, 362 MJ stored energy); the second author of the CERN Accelerator School reference may be misspelled ("Thomashausen").
 - Status: proposed, not yet edited.
+
+## 781. Теорема Фока — Крылова
+- (ru.wikipedia) The theorem A(t) = ∫ρ(E)e^{−iEt/ħ}dE follows in three lines from the spectral decomposition, and the article should show them, together with the converse: exponential decay corresponds to a Lorentzian ρ(E) = (Γ/2π)/[(E − E₀)² + Γ²/4].
+- (ru.wikipedia) The consequences deserve explicit formulas: the quadratic short-time law P ≈ 1 − (ΔE)²t²/ħ² and the Zeno effect (Bernoulli bound (1 − c/N²)^N ≥ 1 − c/N), and the long-time power-law tail from a lower bound on the spectrum (Khalfin 1957, Paley–Wiener).
+- (ru.wikipedia) The experimental record (Itano et al. 1990; Wilkinson et al. 1997; Fischer et al. 2001; Rothe et al. 2006) should be cited.
+- Status: proposed, not yet edited.
