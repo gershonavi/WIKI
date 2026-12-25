@@ -837,3 +837,4 @@ import WikiPhysics.HeatExchangeParadox
 import WikiPhysics.PhotoplasticEffect
 import WikiPhysics.SupersaturatedVapor
 import WikiPhysics.CyclotronMass
+import WikiPhysics.ChemicalThermodynamics
