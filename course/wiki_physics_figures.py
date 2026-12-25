@@ -38775,6 +38775,40 @@ def _xf00():
     plt.tight_layout()
     save('XF00-1-causal-contact')
 
+@fig('XD04-1-boundary-layer-thickness')
+def _xd04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    eta = np.linspace(0, 10, 4001); h = eta[1] - eta[0]
+    y = np.array([0.0, 0.0, 0.33206]); fp = [0.0]
+    def rhs(v): return np.array([v[1], v[2], -0.5*v[0]*v[2]])
+    for _ in eta[1:]:
+        k1 = rhs(y); k2 = rhs(y + h/2*k1); k3 = rhs(y + h/2*k2); k4 = rhs(y + h*k3)
+        y = y + h/6*(k1 + 2*k2 + 2*k3 + k4); fp.append(y[1])
+    fp = np.array(fp)
+    ax[0].plot(fp, eta, color=BLUE, label='Blasius profile')
+    ax[0].fill_betweenx(eta, fp, 1, color=BLUE, alpha=0.15, label='area = U delta*')
+    for v, lab, col in [(4.91, 'delta_99 = 4.91', RED), (1.7208, 'delta* = 1.72', GREEN), (0.664, 'theta = 0.664', ORANGE)]:
+        ax[0].axhline(v, color=col, ls='--', label=lab)
+    ax[0].set_ylim(0, 7); ax[0].set_xlabel('u / U'); ax[0].set_ylabel('eta = y sqrt(U / nu x)')
+    ax[0].set_title('Laminar thicknesses'); ax[0].legend(fontsize=8, loc='upper left')
+    x = np.linspace(0.001, 2, 300); U = 10; nu = 1.5e-5; Re = U*x/nu
+    ax[1].plot(x, 1000*4.91*x/np.sqrt(Re), color=BLUE, label='laminar delta_99')
+    ax[1].plot(x, 1000*1.7208*x/np.sqrt(Re), '--', color=BLUE, label='laminar delta*')
+    ax[1].plot(x, 1000*0.37*x*Re**-0.2, color=RED, label='turbulent delta')
+    ax[1].plot(x, 1000*0.37*x*Re**-0.2/8, '--', color=RED, label='turbulent delta*')
+    ax[1].set_xlabel('x (m)'); ax[1].set_ylabel('thickness (mm)'); ax[1].set_title('Air at 10 m/s')
+    ax[1].legend(fontsize=8)
+    e = np.linspace(0, 1, 200)
+    ax[2].plot(fp, eta/4.91, color='black', lw=2, label='Blasius (scaled to delta_99)')
+    for prof, lab, col in [(e, 'linear, theta = 0.577', GREEN), (2*e - e**2, 'parabolic, theta = 0.730', BLUE),
+                           (np.sin(np.pi*e/2), 'sine, theta = 0.655', ORANGE),
+                           (2*e - 2*e**3 + e**4, 'Pohlhausen quartic, theta = 0.686', RED)]:
+        ax[2].plot(prof, e, color=col, label=lab)
+    ax[2].set_ylim(0, 1.05); ax[2].set_xlabel('u / U'); ax[2].set_ylabel('y / delta')
+    ax[2].set_title('Momentum-integral profiles (exact theta = 0.664)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD04-1-boundary-layer-thickness')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

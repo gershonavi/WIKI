@@ -795,7 +795,7 @@
 - [x] Bound state in the continuum
 - [x] Boundary element method
 - [x] Boundary layer suction
-- [ ] Boundary layer thickness
+- [x] Boundary layer thickness
 - [ ] Boussinesq approximation (water waves)
 - [ ] Bow wave
 - [ ] Branched flow

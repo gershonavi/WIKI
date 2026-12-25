@@ -2723,3 +2723,9 @@
 - The article states that objects more than 20 billion light-years apart in a 10-billion-year-old non-expanding universe are not in causal contact, but does not explain that this is the condition d ≤ 2cT for intersecting past light cones (a common past event), as opposed to the particle horizon cT; readers can easily confuse the two.
 - The article has a single reference (Ellis & Uzan 2015) and no mention of the horizon problem, the main application of the concept.
 - Status: proposed, not yet edited.
+
+## 723. Boundary layer thickness
+- The momentum-integral (von Kármán) derivation with an assumed profile, e.g. the parabolic profile giving δ = 5.48x/√Re_x and θ = 0.730x/√Re_x (10% above Blasius's 0.664), would show readers how the thickness formulas arise.
+- For the 1/7-power-law turbulent profile, the article should give δ*/δ = 1/8, θ/δ = 7/72 and H = 9/7 ≈ 1.29 with the integrals, and say that δ = 0.37x Re_x^{−1/5} assumes a turbulent layer from the leading edge and uses Blasius's pipe-friction law.
+- A worked numerical example (air at 10 m/s, x = 1 m: δ₉₉ ≈ 6 mm laminar vs about 25 mm turbulent) would help.
+- Status: proposed, not yet edited.
