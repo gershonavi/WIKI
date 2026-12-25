@@ -833,3 +833,4 @@ import WikiPhysics.DiamondRing
 import WikiPhysics.HawkingArea
 import WikiPhysics.VrevskyLaws
 import WikiPhysics.BoltzmannInequality
+import WikiPhysics.HeatExchangeParadox
