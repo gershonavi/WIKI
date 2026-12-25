@@ -747,3 +747,4 @@ import WikiPhysics.CauchyHorizon
 import WikiPhysics.CalorimeterConstant
 import WikiPhysics.BufferGasTrap
 import WikiPhysics.BouncingBall
+import WikiPhysics.BuildingPhysics
