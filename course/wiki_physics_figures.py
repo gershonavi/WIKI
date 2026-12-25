@@ -42876,6 +42876,34 @@ def _xh13():
     plt.tight_layout()
     save('XH13-1-moshinsky-atom')
 
+@fig('XJ39-1-mechanical-equivalent')
+def _xj39():
+    from matplotlib.patches import Rectangle, Circle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].add_patch(Rectangle((0.3, 0.1), 0.4, 0.45, fill=True, color=BLUE, alpha=0.25))
+    ax[0].plot([0.3, 0.3, 0.7, 0.7], [0.55, 0.1, 0.1, 0.55], color='black')
+    ax[0].plot([0.5, 0.5], [0.15, 0.85], color='black', lw=2)
+    for y in [0.2, 0.3, 0.4]:
+        ax[0].plot([0.38, 0.62], [y, y], color='gray', lw=4)
+    ax[0].add_patch(Circle((0.5, 0.85), 0.04, fill=False))
+    ax[0].plot([0.46, 0.15], [0.85, 0.85], color='black'); ax[0].plot([0.54, 0.85], [0.85, 0.85], color='black')
+    ax[0].plot([0.15, 0.15], [0.85, 0.45], color='black'); ax[0].plot([0.85, 0.85], [0.85, 0.45], color='black')
+    ax[0].add_patch(Rectangle((0.11, 0.35), 0.08, 0.1, color=RED)); ax[0].add_patch(Rectangle((0.81, 0.35), 0.08, 0.1, color=RED))
+    ax[0].text(0.5, 0.03, 'water in insulated vessel', ha='center', fontsize=9); ax[0].text(0.15, 0.28, 'm', ha='center'); ax[0].text(0.85, 0.28, 'm', ha='center')
+    ax[0].set_xlim(0, 1); ax[0].set_ylim(0, 1); ax[0].axis('off'); ax[0].set_title("Joule's paddle-wheel experiment")
+    n = np.arange(0, 41)
+    ax[1].plot(n, 2*13*9.81*1.6*n/(6000*4.1855), 'o-', ms=3, color=RED)
+    ax[1].plot([20], [0.325], 's', color=BLUE)
+    ax[1].set_xlabel('number of drops'); ax[1].set_ylabel('temperature rise (K)'); ax[1].set_title('2 x 13 kg falling 1.6 m, 6 kg water')
+    names = ['Mayer 1842 (365 kgf m / kcal)', 'Joule 1850 (772.692 ft lbf / BTU)', 'Joule 1878 (772.55 ft lbf / BTU)']
+    vals = [3.58, 4.157, 4.157]
+    ax[2].plot(vals, range(len(vals)), 'o', color=BLUE)
+    ax[2].axvline(4.1855, color=RED, ls='--', label='modern 15 C calorie 4.1855')
+    ax[2].set_yticks(range(len(vals))); ax[2].set_yticklabels(names)
+    ax[2].set_xlabel('J (joule per calorie)'); ax[2].set_title('Historical values'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ39-1-mechanical-equivalent')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

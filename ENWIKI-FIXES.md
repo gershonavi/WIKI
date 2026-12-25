@@ -3361,3 +3361,8 @@ Status: proposed, not yet edited.
 
 ## 852. Атом Мошинского
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Moshinsky (1968) and later literature plus an independent derivation, and no line-by-line comparison was possible.
+
+## 853. Тепловой эквивалент работы
+- (ru.wikipedia) The article should show both historical determinations step by step: Mayer's from C_p − C_V = R (modern air data give 4.19 J/cal; his own 365 kgf·m/kcal = 3.58 J/cal) and Joule's paddle wheel J = 2nmgh/(M_w c ΔT), with a worked example (0.325 K for 8.2 kJ into 6 kg of water).
+- (ru.wikipedia) The conversion of Joule's 772.692 ft·lbf/BTU to 4.157 J/cal (0.7% below the 15 °C calorie, 4.1855) and the modern definitional status (4.184 J thermochemical, 4.1868 J IT) should be stated explicitly.
+- Status: proposed, not yet edited.
