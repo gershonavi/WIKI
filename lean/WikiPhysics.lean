@@ -714,3 +714,4 @@ import WikiPhysics.PolaritonCondensation
 import WikiPhysics.BridgmanEquations
 import WikiPhysics.CapillaryBridge
 import WikiPhysics.CapillaryCondensation
+import WikiPhysics.BrownDwarfDesert
