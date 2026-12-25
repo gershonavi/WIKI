@@ -784,7 +784,7 @@
 - [x] Born reciprocity
 - [x] Born series
 - [x] Borrmann effect
-- [ ] Bose–Einstein condensation of polaritons
+- [x] Bose–Einstein condensation of polaritons
 - [ ] Bose–Einstein correlations
 - [ ] Boson sampling
 - [ ] Bosonic field

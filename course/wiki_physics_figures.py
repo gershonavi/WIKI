@@ -36983,6 +36983,38 @@ def _xb92():
     plt.tight_layout()
     save('XB92-1-borrmann-effect')
 
+@fig('XB93-1-polariton-condensation')
+def _xb93():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb = 1.054571817e-34; me = 9.1093837e-31; eV = 1.602176634e-19; kB = 1.380649e-23
+    k = np.linspace(-3, 3, 400)*1e6
+    mc = 3.84e-5*me; Ec = 1.600 + (hb*k)**2/(2*mc)/eV; Ex = 1.600*np.ones_like(k); W = 0.015
+    Eu = (Ec+Ex)/2 + 0.5*np.sqrt((Ec-Ex)**2 + W**2); El = (Ec+Ex)/2 - 0.5*np.sqrt((Ec-Ex)**2 + W**2)
+    ax[0].plot(k*1e-6, (Ec-1.6)*1e3, '--', color='gray', label='cavity photon')
+    ax[0].plot(k*1e-6, (Ex-1.6)*1e3, ':', color='gray', label='exciton')
+    ax[0].plot(k*1e-6, (Eu-1.6)*1e3, color=RED, label='upper polariton')
+    ax[0].plot(k*1e-6, (El-1.6)*1e3, color=BLUE, label='lower polariton')
+    ax[0].annotate('', xy=(0, 7.5), xytext=(0, -7.5), arrowprops=dict(arrowstyle='<->'))
+    ax[0].text(0.1, 0, 'Rabi 15 meV', fontsize=8)
+    ax[0].set_ylim(-15, 40); ax[0].set_xlabel('in-plane wavevector (1/um)'); ax[0].set_ylabel('E - 1.6 eV (meV)')
+    ax[0].set_title('Strong coupling, zero detuning'); ax[0].legend(fontsize=7)
+    d = Ec - Ex
+    X2 = 0.5*(1 + d/np.sqrt(d**2 + W**2))
+    ax[1].plot(k*1e-6, X2, color=GREEN, label='|X|^2 (exciton part)')
+    ax[1].plot(k*1e-6, 1-X2, color=ORANGE, label='|C|^2 (photon part)')
+    ax[1].set_xlabel('in-plane wavevector (1/um)'); ax[1].set_ylabel('Hopfield coefficient')
+    ax[1].set_title('Lower polariton: light-matter mixture'); ax[1].legend(fontsize=8)
+    m = np.logspace(-5, 3, 200)*me; n = 1e14
+    ax[2].loglog(m/me, 2*np.pi*hb**2*n/(m*kB), color=BLUE)
+    for mm, lab in [(7.7e-5, 'polariton'), (0.2, 'exciton (GaAs)'), (1.0, 'electron'), (87*1822.9, 'Rb-87 atom')]:
+        T = 2*np.pi*hb**2*n/(mm*me*kB)
+        ax[2].plot(mm, T, 'o', color=RED); ax[2].annotate('%s: %.2g K' % (lab, T), (mm, T), textcoords='offset points', xytext=(5, 5), fontsize=8)
+    ax[2].axhline(300, color='gray', ls=':', lw=0.8)
+    ax[2].set_xlabel('mass / m_e'); ax[2].set_ylabel('degeneracy temperature (K)')
+    ax[2].set_title('2D degeneracy at n = 1e10 / cm^2'); ax[2].set_xlim(1e-5, 1e6)
+    plt.tight_layout()
+    save('XB93-1-polariton-condensation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

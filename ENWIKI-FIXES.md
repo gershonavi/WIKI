@@ -2444,3 +2444,11 @@
 - The article does not say that the effect occurs in Laue (transmission) geometry and requires a nearly perfect crystal.
 - The article (a stub) gives no numbers; e.g. a 1 mm Ge crystal at Cu Kα has normal transmission ~10⁻¹⁶ but anomalous transmission of several percent.
 - Status: proposed, not yet edited.
+
+## 673. Bose–Einstein condensation of polaritons
+- History: "Jaqueline Bloch" is misspelled (Jacqueline); "Evidence for polariton superfluidity was reported in by Alberto Amo" has a stray "in" and lacks the year (2009).
+- History: the 2006 result is attributed to "the group of Benoît Deveaud"; the Nature paper (Kasprzak et al., 2006) was a collaboration led from Grenoble (Le Si Dang) with Deveaud's group, in a CdTe microcavity — the article should name the first author and material.
+- Overview: "photons have an effective mass" is stated without the formula m_c = n²E_c(0)/c² (≈ 4·10⁻⁵ m_e in GaAs), which is the key reason the degeneracy temperature is so high.
+- The article never gives the polariton dispersion E_UP,LP = (E_c+E_x)/2 ± ½√((E_c−E_x)²+(ħΩ_R)²) or the Hopfield coefficients, so "dressed photons" is left undefined.
+- The References section is empty (the refs list is blank).
+- Status: proposed, not yet edited.
