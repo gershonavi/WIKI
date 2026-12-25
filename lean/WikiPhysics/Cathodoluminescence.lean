@@ -51,8 +51,8 @@ theorem everhart_hoff_derivative (y : ℝ) :
   have h3 := (hasDerivAt_pow 3 y).const_mul (5.69:ℝ)
   have h4 := (h1.sub h2).add h3
   convert h4 using 1
-  · funext x; simp
-  · push_cast; ring
+  norm_num
+  ring
 
 theorem everhart_hoff_surface : (0.60:ℝ) + 6.21 * 0 - 12.40 * 0 ^ 2 + 5.69 * 0 ^ 3 = 0.60 := by
   norm_num
