@@ -887,3 +887,4 @@ import WikiPhysics.QuantumSizeEffect
 import WikiPhysics.CrandallAtom
 import WikiPhysics.AutoionizingState
 import WikiPhysics.QuantumSchottkyEffect
+import WikiPhysics.ThermalStress
