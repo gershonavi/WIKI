@@ -60,7 +60,7 @@ theorem constants :
   have he : (0:ℝ) < e := by unfold e; norm_num
   have hh : (0:ℝ) < h := by unfold h; norm_num
   have eq : e ^ 3 / (8 * Real.pi * h) / e = e ^ 2 / (8 * Real.pi * h) := by
-    field_simp; ring
+    first | (field_simp; ring) | field_simp
   rw [eq]
   constructor
   · rw [lt_div_iff₀ (by positivity)]; unfold e h; nlinarith
