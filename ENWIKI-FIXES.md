@@ -3358,3 +3358,6 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should state the mechanism explicitly — quantum over-barrier reflection of electrons from the image-force barrier top and from the metal surface, whose interference makes the transmission oscillate — and the resulting periodicity in F^{−1/4}, which follows from the WKB phase Φ = (4/3ħ)√(2meF) x_m^{3/2} with x_m = √(e/16πε₀F) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The original observation (Seifert and Phipps, 1939) and explanation (Guth and Mullin, Phys. Rev. 61, 339, 1942) should be cited.
 - Status: proposed, not yet edited.
+
+## 852. Атом Мошинского
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Moshinsky (1968) and later literature plus an independent derivation, and no line-by-line comparison was possible.

@@ -42851,6 +42851,31 @@ def _xk12():
     plt.tight_layout()
     save('XK12-1-quantum-schottky-effect')
 
+@fig('XH13-1-moshinsky-atom')
+def _xh13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    K = np.linspace(-0.49, 1.0, 400); w = 1.0
+    E0 = 1.5*(w + np.sqrt(w**2 + 2*K)); EHF = 3*np.sqrt(w**2 + K)
+    ax[0].plot(K, E0, color=BLUE, label='exact: (3/2)(omega + sqrt(omega^2 + 2K))')
+    ax[0].plot(K, EHF, color=RED, ls='--', label='Hartree-Fock: 3 sqrt(omega^2 + K)')
+    ax[0].axvline(0, color=GREY, lw=0.5)
+    ax[0].set_xlabel('interaction K (omega = 1; K < 0 repulsive)'); ax[0].set_ylabel('ground-state energy / omega')
+    ax[0].set_title('Exact vs Hartree-Fock'); ax[0].legend(fontsize=7.5)
+    ax[1].plot(K, E0 - EHF, color=GREEN)
+    ax[1].plot([-0.1], [1.5*(1 + np.sqrt(0.8)) - 3*np.sqrt(0.9)], 'o', color=RED)
+    ax[1].text(-0.08, -0.008, 'K = -0.1: E_c = -0.0044', fontsize=8)
+    ax[1].set_xlabel('interaction K'); ax[1].set_ylabel('correlation energy E_c / omega')
+    ax[1].set_title('E_c <= 0 (concavity of the square root)')
+    x = np.linspace(-3, 3, 200); X1, X2 = np.meshgrid(x, x)
+    Kc = -0.3; wr = np.sqrt(1 + 2*Kc)
+    psi = np.exp(-0.5*1.0*((X1 + X2)/2)**2*2 - 0.25*wr*(X1 - X2)**2)
+    ax[2].contour(X1, X2, psi**2, levels=8, cmap='Blues')
+    ax[2].plot(x, x, color=RED, ls=':', label='x1 = x2 (particles together)')
+    ax[2].set_aspect('equal'); ax[2].set_xlabel('x1'); ax[2].set_ylabel('x2')
+    ax[2].set_title('|psi(x1, x2)|^2 along one axis, K = -0.3'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XH13-1-moshinsky-atom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
