@@ -41602,6 +41602,35 @@ def _xj29():
     plt.tight_layout()
     save('XJ29-1-polytropic-gas')
 
+@fig('XH02-1-electronic-polarizability')
+def _xh02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    w = np.linspace(0, 2, 800); g = 0.08
+    a = 1/(1 - w**2 - 1j*g*w)
+    ax[0].plot(w, a.real, color=BLUE, label="Re alpha (refraction)")
+    ax[0].plot(w, a.imag, color=RED, label="Im alpha (absorption)")
+    ax[0].axhline(0, color=INK, lw=0.5)
+    ax[0].set_xlabel('omega / omega_0'); ax[0].set_ylabel('alpha(omega) / alpha(0)')
+    ax[0].set_title('Lorentz oscillator, damping gamma = 0.08 omega_0'); ax[0].legend(fontsize=8)
+    names = ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'H', 'Li', 'Na', 'K', 'Cs']
+    alpha = [1.383, 2.67, 11.08, 16.8, 27.3, 4.5, 164, 163, 290, 401]
+    ion = [24.59, 21.56, 15.76, 14.00, 12.13, 13.60, 5.39, 5.14, 4.34, 3.89]
+    ax[1].loglog(ion, alpha, 'o', color=BLUE)
+    for n_, x_, y_ in zip(names, ion, alpha):
+        ax[1].text(x_*1.03, y_*1.08, n_, fontsize=8)
+    I = np.logspace(np.log10(3.5), np.log10(26), 50)
+    ax[1].loglog(I, 4.5*(13.6/I)**2, color=GREY, ls='--', label='4.5 (13.6 eV / I)^2: hydrogen-like ions')
+    ax[1].set_xlabel('first ionization energy I (eV)'); ax[1].set_ylabel('static polarizability (a_0^3)')
+    ax[1].set_title('Loosely bound electrons are easily polarized'); ax[1].legend(fontsize=7.5)
+    x = np.linspace(0, 2.5, 300)
+    eps = (1 + 2*x/3)/(1 - x/3)
+    ax[2].plot(x, eps, color=BLUE, label='Clausius-Mossotti: eps = (1 + 2x/3)/(1 - x/3)')
+    ax[2].plot(x, 1 + x, color=GREY, ls='--', label='dilute limit: eps = 1 + x')
+    ax[2].set_xlabel('x = N alpha / eps_0'); ax[2].set_ylabel('relative permittivity eps')
+    ax[2].set_ylim(1, 12); ax[2].set_title('Local-field enhancement in dense media'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XH02-1-electronic-polarizability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

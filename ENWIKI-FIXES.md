@@ -3176,3 +3176,6 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should derive the Lane–Emden equation from hydrostatic equilibrium and the polytropic law step by step (including the length scale a² = (N+1)Kρ_c^{1/N−1}/4πG) and give the exact N = 0, 1, 5 solutions with ξ₁ and ρ_c/ρ̄ (1, π²/3, ∞).
 - (ru.wikipedia) A worked N = 3 solar model (ρ_c = 54.18 ρ̄ ≈ 76 g/cm³, p_c ≈ 1.25e16 Pa, T_c ≈ 1.2e7 K vs. the standard solar model) and the Chandrasekhar-mass argument would make the applications concrete.
 - Status: proposed, not yet edited.
+
+## 809. Электронная поляризуемость
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Jackson, Kittel, Dalgarno–Lewis) and no line-by-line comparison was possible.
