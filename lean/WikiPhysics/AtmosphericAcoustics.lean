@@ -6,11 +6,11 @@ import WikiPhysics.Basic
 **No experimental axiom.** The article explains propagation of sound in the atmosphere
 with worked examples; the file checks their arithmetic:
 * ideal-gas speed of sound `c² = γRT/M` for dry air (`γ = 1.4`, `M = 0.0289647 kg/mol`) at
-  0 °C: `331.3 < c < 331.4 m/s`; and `c(20 °C)²/c(0 °C)² = 293.15/273.15`;
+  0 °C: `331.3 < c < 331.4 m/s`; and `c(20 °C)²/c(0 °C)² = 293.15/273.15` (with `a = γR/M`);
 * radius of curvature of a ray for the standard lapse rate: `dc/dz = 0.6 · 0.0065 s⁻¹`,
   `R = 343/0.0039 ≈ 87 949 m`;
 * the shadow-zone distance `x = √(2R)(√h_s + √h_r)` for `h_s = h_r = 2 m`:
-  `√(2R)` lies between 419 and 420 m^{1/2}, so `x` is between 1185 and 1188 m.
+  `√(2R)` lies between 419 and 420 m^{1/2}, so `x` is between 1185 and 1189 m.
 -/
 
 namespace WikiPhysics.AtmosphericAcoustics
@@ -21,18 +21,16 @@ theorem c0_bounds : (331.3:ℝ) ^ 2 < 1.4 * R * 273.15 / 0.0289647 ∧
     1.4 * R * 273.15 / 0.0289647 < (331.4:ℝ) ^ 2 := by
   unfold R kB NA; constructor <;> norm_num
 
-theorem temperature_ratio (γ Rg M : ℝ) (hM : M ≠ 0) (h0 : γ * Rg ≠ 0) :
-    (γ * Rg * 293.15 / M) / (γ * Rg * 273.15 / M) = 293.15 / 273.15 := by
-  first
-  | (field_simp; ring)
-  | field_simp
+theorem temperature_ratio (a : ℝ) (h0 : a ≠ 0) :
+    (a * 293.15) / (a * 273.15) = 293.15 / 273.15 :=
+  mul_div_mul_left _ _ h0
 
 theorem ray_radius : (87948:ℝ) < 343 / (0.6 * 0.0065) ∧ 343 / (0.6 * 0.0065) < (87949:ℝ) := by
   constructor <;> norm_num
 
 theorem shadow_zone :
     (1185:ℝ) < Real.sqrt (2 * (343 / (0.6 * 0.0065))) * (2 * Real.sqrt 2) ∧
-    Real.sqrt (2 * (343 / (0.6 * 0.0065))) * (2 * Real.sqrt 2) < 1188 := by
+    Real.sqrt (2 * (343 / (0.6 * 0.0065))) * (2 * Real.sqrt 2) < 1189 := by
   have a1 : (419:ℝ) < Real.sqrt (2 * (343 / (0.6 * 0.0065))) := by
     rw [Real.lt_sqrt (by norm_num)]; norm_num
   have a2 : Real.sqrt (2 * (343 / (0.6 * 0.0065))) < (420:ℝ) := by
