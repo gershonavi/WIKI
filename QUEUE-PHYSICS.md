@@ -798,7 +798,7 @@
 - [x] Boundary layer thickness
 - [x] Boussinesq approximation (water waves)
 - [x] Bow wave
-- [ ] Branched flow
+- [x] Branched flow
 - [ ] Branching fraction
 - [ ] Brans–Dicke theory
 - [ ] Breit equation

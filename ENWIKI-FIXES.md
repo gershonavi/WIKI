@@ -2777,3 +2777,9 @@
 - The article says vector classification in Minkowski space is invariant under Lorentz but "not general Poincaré" transformations; for tangent vectors (differences of points) translations act trivially, so the caveat only applies to position vectors relative to an origin and should be phrased that way.
 - Malament's theorem and the causality-condition hierarchy are cited/linked but not stated; a sentence saying that the causal structure fixes the metric up to a conformal factor (in distinguishing spacetimes) would explain why the section on conformal invariance matters.
 - Status: proposed, not yet edited.
+
+## 733. Branched flow
+- The length-scale relation is stated with a blank formula; it should read L ∝ ℓ ε^{−2/3} (ε = V/E), from Kaplan, PRL 89, 184103 (2002), with the derivation from the random Riccati equation u′ = −u² − ξ by rescaling x = D^{−1/3}s.
+- The kick-and-drift map should be written out (p_{n+1} = p_n − Δx ∂V/∂y /2E, y_{n+1} = y_n + Δx p_{n+1}) and its area preservation noted.
+- The light paragraph seems to attribute the soap-film experiment to Brandstötter et al. (PNAS 2019); the experimental observation in soap films is Patsyk et al. (Nature 2020), while Brandstötter et al. studied shaping of branched flow. Check and correct the attribution.
+- Status: proposed, not yet edited.

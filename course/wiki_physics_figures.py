@@ -39144,6 +39144,50 @@ def _xf04():
     plt.tight_layout()
     save('XF04-1-causal-structure')
 
+@fig('XD07-1-branched-flow')
+def _xd07():
+    rng = np.random.default_rng(7)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = 512; Lbox = 40.0; ell = 1.0; eps = 0.05
+    kx = np.fft.fftfreq(N, Lbox/N)*2*np.pi
+    KX, KY = np.meshgrid(kx, kx, indexing='ij')
+    noise = np.fft.fft2(rng.standard_normal((N, N)))
+    V = np.real(np.fft.ifft2(noise*np.exp(-(KX**2 + KY**2)*ell**2/4)))
+    V *= eps/V.std()
+    dVy = np.gradient(V, Lbox/N, axis=1)
+    nr = 3000; y = np.linspace(5, 35, nr); p = np.zeros(nr)
+    dx = Lbox/N
+    H = np.zeros((N, N))
+    for i in range(N):
+        j = (y/dx).astype(int) % N
+        H[i] += np.bincount(j, minlength=N)
+        p -= dVy[i, j]*dx
+        y = y + p*dx
+    ax[0].imshow(np.log1p(H.T), origin='lower', extent=[0, Lbox, 0, Lbox], cmap='magma', aspect='auto')
+    ax[0].set_xlabel('x (correlation lengths)'); ax[0].set_ylabel('y'); ax[0].set_title('Rays through a weak random potential (rms V / 2E = 0.05)')
+    # Riccati blow-up statistics
+    Ds = np.array([0.003, 0.01, 0.03, 0.1, 0.3, 1.0]); Tm = []
+    for D in Ds:
+        n = 1500; dt = 0.004*D**(-1/3); u = np.zeros(n); alive = np.ones(n, bool); T = np.zeros(n); s = 0.0
+        while alive.any():
+            u[alive] += -u[alive]**2*dt + np.sqrt(D*dt)*rng.standard_normal(alive.sum())
+            s += dt
+            blow = alive & (u < -0.5/dt)
+            T[blow] = s; alive &= ~blow
+        Tm.append(T.mean())
+    Tm = np.array(Tm)
+    ax[1].loglog(Ds, Tm, 'o', color=BLUE, label='simulation of u\' = -u^2 - xi')
+    ax[1].loglog(Ds, 4.2*Ds**(-1/3), color=RED, label='4.2 D^(-1/3)')
+    ax[1].set_xlabel('noise strength D'); ax[1].set_ylabel('mean distance to first caustic')
+    ax[1].set_title('Caustic distance scales as D^(-1/3)'); ax[1].legend(fontsize=8)
+    e = np.logspace(-3, -0.5, 100)
+    ax[2].loglog(e, e**(-2/3), color=GREEN, label='L / ell ~ (V/E)^(-2/3)')
+    ax[2].loglog(e, e**(-2.0), ':', color='gray', label='diffusive scattering ~ (V/E)^(-2)')
+    ax[2].set_xlabel('potential strength V / E'); ax[2].set_ylabel('length / correlation length')
+    ax[2].set_title('Branching comes long before randomisation'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD07-1-branched-flow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
