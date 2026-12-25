@@ -3227,3 +3227,6 @@ Status: proposed, not yet edited.
 ## 820. Закон вязкости Ньютона
 (ru.wikipedia) The ru.wikipedia article "Закон вязкости Ньютона" did not appear in web search results and its mirror could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard references (Newton's Principia Book II Sec. IX; Batchelor; Landau–Lifshitz vol. 6; Chapman–Cowling; Bird–Stewart–Lightfoot).
 Status: proposed, not yet edited.
+
+## 821. Опыт Штерна
+(ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Stern's 1920 papers as summarized in Ramsey and standard textbooks, and no line-by-line comparison was possible.

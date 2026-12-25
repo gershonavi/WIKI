@@ -41957,6 +41957,38 @@ def _xg16():
     plt.tight_layout()
     save('XG16-1-newton-viscosity')
 
+@fig('XH05-1-stern-experiment')
+def _xh05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2*np.pi, 400)
+    R, r = 0.08, 0.01
+    ax[0].plot(R*np.cos(t), R*np.sin(t), color=INK, lw=2); ax[0].plot(r*np.cos(t), r*np.sin(t), color=GREY, lw=1.5)
+    ax[0].plot([0], [0], 'o', color=ORANGE); ax[0].text(0.003, -0.008, 'Ag-coated Pt wire', fontsize=7.5)
+    ax[0].plot([0, 0], [r, R], color=BLUE, ls='--'); ax[0].text(0.003, 0.045, 'atoms', fontsize=8, color=BLUE)
+    ax[0].plot([0], [R], 's', color=BLUE); ax[0].text(-0.02, R + 0.006, 'A: at rest', fontsize=8, color=BLUE)
+    w = 282.74; s = w*R*0.07/600; ang = s/R
+    ax[0].plot([-R*np.sin(ang)*3], [R*np.cos(ang*3)], 's', color=RED)
+    ax[0].text(-0.075, 0.07, "B: rotating\n(shift s, drawn x3)", fontsize=8, color=RED)
+    ax[0].annotate('', xy=(0.05, 0.065), xytext=(0.065, 0.045), arrowprops=dict(arrowstyle='->', color=GREY))
+    ax[0].text(0.055, 0.03, 'omega', fontsize=8, color=GREY)
+    ax[0].set_aspect('equal'); ax[0].axis('off'); ax[0].set_title('Stern 1920: rotating coaxial cylinders (top view)')
+    kB, u = 1.380649e-23, 1.66053906660e-27; m = 107.8682*u; T = 1473.0; a = m/(2*kB*T)
+    K = w*R*0.07
+    sv = np.linspace(0.5e-3, 8e-3, 500); v = K/sv
+    P = v**3*np.exp(-a*v**2)*K/sv**2; P /= P.max()
+    ax[1].plot(sv*1e3, P, color=BLUE, label='deposit density (flux v^3 e^{-a v^2} mapped to s)')
+    vbar = np.sqrt(8*kB*T/(np.pi*m))
+    ax[1].axvline(K/vbar*1e3, color=RED, ls=':', label='centroid: s = omega R (R - r) / v_mean = 2.94 mm')
+    ax[1].set_xlabel('shift s on the outer cylinder (mm)'); ax[1].set_ylabel('relative thickness')
+    ax[1].set_title('Silver at 1473 K, 2700 rpm, R = 8 cm'); ax[1].legend(fontsize=7, loc='upper right')
+    om = np.linspace(0, 400, 50)
+    for vv, col in [(400, GREEN), (540, BLUE), (700, RED)]:
+        ax[2].plot(om, om*R*0.07/vv*1e3, color=col, label='v = %d m/s' % vv)
+    ax[2].set_xlabel('omega (rad/s)'); ax[2].set_ylabel('shift s (mm)')
+    ax[2].set_title('s = omega R (R - r) / v'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XH05-1-stern-experiment')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
