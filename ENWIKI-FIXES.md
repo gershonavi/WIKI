@@ -2259,3 +2259,10 @@
 - The article never gives the basic relation δ ≈ IΔd/d² (I interocular distance), nor the stereo-camera relation Z = fB/d, although the Application section states that "disparity and distance from the cameras are inversely related" and describes the Mars rover use.
 - Horopter: the geometric horopter (Vieth–Müller circle through the fixation point and both eyes, by the inscribed-angle theorem) is not mentioned; "point P has parallel disparity" in the figure caption is non-standard — the usual term is uncrossed disparity.
 - Status: proposed, not yet edited.
+
+## 651. Biquaternion
+- Algebraic properties: the conjugates are written q* = w − xi − yj − zk with coefficients w, x, y, z, while the Definition section uses q = u + vi + wj + xk; the letters should match (q* = u − vi − wj − xk).
+- Relation to Lorentz transformations, second proof: "= \overline{g^* q \bar{g})}" has a stray closing parenthesis.
+- Associated terminology: "g^⋆ = exp(−0.5ahr) = g^*" uses an undefined star symbol; what is needed for T(exp(ahr)) = 1 is ḡ = g* = exp(−0.5ahr).
+- Scalar-vector representation: "|A|² = AĀ = α² − a²" holds in the complex representation (basis hi, hj, hk); in the standard representation, where AB = (αβ − a·b, …), the same product gives α² + a². The section should say which representation the formula refers to.
+- Status: proposed, not yet edited.

@@ -762,7 +762,7 @@
 - [x] Binaural recording
 - [x] Bingham plastic
 - [x] Binocular disparity
-- [ ] Biquaternion
+- [x] Biquaternion
 - [ ] Bird flight
 - [ ] Birkeland current
 - [ ] Birkhoff's theorem (electromagnetism)
