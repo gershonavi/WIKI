@@ -38,12 +38,15 @@ theorem chsh_deterministic (A A' B B' : ℝ)
     rcases hB' with rfl | rfl <;> norm_num
 
 theorem singlet_probability (θ : ℝ) : (1 - Real.cos θ) / 4 = 1 / 2 * Real.sin (θ / 2) ^ 2 := by
-  have h := Real.cos_sq_half θ
+  have h : Real.cos θ = 2 * Real.cos (θ / 2) ^ 2 - 1 := by
+    rw [← Real.cos_two_mul]; ring_nf
   have h2 := Real.sin_sq_add_cos_sq (θ / 2)
-  nlinarith [h, h2]
+  rw [h]; linarith
 
 theorem socks_violation : (2 - Real.sqrt 2) / 4 < 1 / 4 := by
-  have : 0 < Real.sqrt 2 := Real.sqrt_pos.mpr (by norm_num)
+  have h : 1 < Real.sqrt 2 := by
+    rw [show (1:ℝ) = Real.sqrt 1 by simp]
+    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   linarith
 
 theorem tsirelson : 2 < 4 * (Real.sqrt 2 / 2) ∧ 4 * (Real.sqrt 2 / 2) = 2 * Real.sqrt 2 := by
