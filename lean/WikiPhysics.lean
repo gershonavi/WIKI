@@ -696,3 +696,4 @@ import WikiPhysics.BirkhoffGR
 import WikiPhysics.Bivector
 import WikiPhysics.BKLSingularity
 import WikiPhysics.BlackHoleRingdown
+import WikiPhysics.BlackHoleThermodynamics
