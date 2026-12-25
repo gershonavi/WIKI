@@ -794,7 +794,7 @@
 - [x] Bouncing ball
 - [x] Bound state in the continuum
 - [x] Boundary element method
-- [ ] Boundary layer suction
+- [x] Boundary layer suction
 - [ ] Boundary layer thickness
 - [ ] Boussinesq approximation (water waves)
 - [ ] Bow wave

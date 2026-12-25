@@ -38628,6 +38628,40 @@ def _xe17():
     plt.tight_layout()
     save('XE17-1-cauchy-surface')
 
+@fig('XD03-1-boundary-layer-suction')
+def _xd03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    eta = np.linspace(0, 10, 2001); f = np.zeros(3); sol = [0.0]
+    # Blasius f''' + 0.5 f f'' = 0 by shooting (f''(0) = 0.332)
+    y = np.array([0.0, 0.0, 0.33206]); h = eta[1] - eta[0]; fp = [0.0]
+    def rhs(v): return np.array([v[1], v[2], -0.5*v[0]*v[2]])
+    for _ in eta[1:]:
+        k1 = rhs(y); k2 = rhs(y + h/2*k1); k3 = rhs(y + h/2*k2); k4 = rhs(y + h*k3)
+        y = y + h/6*(k1 + 2*k2 + 2*k3 + k4); fp.append(y[1])
+    fp = np.array(fp)
+    ys = np.linspace(0, 6, 300)
+    ax[0].plot(1 - np.exp(-ys), ys, color=BLUE, label='asymptotic suction, H = 2')
+    ax[0].plot(fp, eta/1.7208, color=RED, label='Blasius (no suction), H = 2.59')
+    ax[0].set_ylim(0, 6); ax[0].set_xlabel('u / U'); ax[0].set_ylabel('y / delta*')
+    ax[0].set_title('Velocity profiles'); ax[0].legend(fontsize=8)
+    cq = np.logspace(-6, -2, 200)
+    ax[1].loglog(cq, 1/cq, color=BLUE, label='suction profile: Re_delta* = U / v_w')
+    ax[1].axhline(54000, color=RED, ls='--', label='critical, suction profile (54 000)')
+    ax[1].axhline(520, color='gray', ls=':', label='critical, Blasius (520)')
+    ax[1].axvline(1/54000, color='black', lw=0.8)
+    ax[1].text(2.1e-5, 3e5, 'stable for v_w/U > 1.8e-5', fontsize=8)
+    ax[1].set_xlabel('suction coefficient v_w / U'); ax[1].set_ylabel('Re based on delta*')
+    ax[1].set_title('How much suction keeps it laminar'); ax[1].legend(fontsize=8, loc='lower left')
+    Re = np.logspace(5, 8, 200)
+    ax[2].loglog(Re, 0.664/np.sqrt(Re), color=RED, label='laminar (Blasius), local')
+    ax[2].loglog(Re, 0.0592*Re**-0.2, color='black', label='turbulent, local')
+    for c, ls in [(1e-3, '-'), (1.8e-5, '--')]:
+        ax[2].axhline(2*c, color=BLUE, ls=ls, label=f'suction profile, v_w/U = {c:g}')
+    ax[2].set_xlabel('Re_x'); ax[2].set_ylabel('skin-friction coefficient c_f'); ax[2].set_title('Friction')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD03-1-boundary-layer-suction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

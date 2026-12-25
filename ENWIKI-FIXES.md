@@ -2700,3 +2700,10 @@
 - The text cites Geroch (1970) only in the reference list; Geroch's splitting theorem (globally hyperbolic ⇒ M ≅ ℝ × S), on which the Bernal–Sánchez result explicitly builds, is not stated.
 - The statement that Kerr and others suggest a Cauchy horizon "may never actually form" needs a specific source.
 - Status: proposed, not yet edited.
+
+## 719. Boundary layer suction
+- The history attributes the X-21 laminar-flow-control tests to NASA; the X-21A was a US Air Force / Northrop programme (1963–1965, two converted WB-66Ds, led by Werner Pfenninger). Suggested fix: name the USAF and Northrop, and mention NASA's later 757 and F-16XL flight tests separately.
+- Boundary layer suction predates Pfenninger: Prandtl demonstrated separation control by suction on a cylinder in 1904. Suggested fix: add this to the history.
+- The asymptotic suction profile u = U(1 − e^{−v_w y/ν}), an exact Navier–Stokes solution with δ* = ν/v_w, H = 2 and c_f = 2v_w/U, and the stability criterion v_w/U > about 1/54 000, are the core physics and are missing.
+- The 30% fuel-saving and 500 W glider pump figures are uncited and should be sourced or removed.
+- Status: proposed, not yet edited.
