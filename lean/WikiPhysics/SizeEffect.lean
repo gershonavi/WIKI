@@ -23,8 +23,11 @@ theorem copper_mfp : 39.2e-9 < (6.6e-16 : ℝ) / 1.68e-8 ∧ (6.6e-16 : ℝ) / 1
   constructor <;> norm_num
 
 theorem kernel_integral : ∫ u in (0 : ℝ)..1, (u - u ^ 3) = 1 / 4 := by
-  rw [intervalIntegral.integral_sub (continuous_id.intervalIntegrable 0 1)
-      ((continuous_pow 3).intervalIntegrable 0 1), integral_id, integral_pow]
+  have h1 : IntervalIntegrable (fun u : ℝ => u) MeasureTheory.volume 0 1 :=
+    continuous_id.intervalIntegrable 0 1
+  have h2 : IntervalIntegrable (fun u : ℝ => u ^ 3) MeasureTheory.volume 0 1 :=
+    (continuous_pow 3).intervalIntegrable 0 1
+  rw [intervalIntegral.integral_sub h1 h2, integral_id, integral_pow]
   norm_num
 
 theorem invert_bound (ε : ℝ) (h0 : 0 ≤ ε) (h1 : ε < 1) : 1 + ε ≤ 1 / (1 - ε) := by
