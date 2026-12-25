@@ -39809,6 +39809,38 @@ def _xf11():
     plt.tight_layout()
     save('XF11-1-centrifugal-acceleration')
 
+@fig('XG09-1-circular-orbit')
+def _xg09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mu = 3.986004418e14; Re = 6371e3
+    r = np.logspace(np.log10(Re + 150e3), np.log10(4.5e8), 400)
+    ax[0].semilogx((r - Re) / 1e3, np.sqrt(mu / r) / 1e3, color=BLUE, lw=2, label='circular speed sqrt(mu / r)')
+    ax[0].semilogx((r - Re) / 1e3, np.sqrt(2 * mu / r) / 1e3, color=RED, lw=2, ls='--', label='escape speed sqrt(2 mu / r)')
+    for name, rr in [('ISS', 6778e3), ('GPS', 26559.7e3), ('GEO', 42164e3), ('Moon (mean)', 384400e3)]:
+        v = np.sqrt(mu / rr) / 1e3; T = 2 * np.pi * np.sqrt(rr**3 / mu)
+        ax[0].plot((rr - Re) / 1e3, v, 'ko')
+        lab = '%s: %.2f km/s, T = %s' % (name, v, ('%.1f min' % (T / 60)) if T < 7200 else ('%.2f h' % (T / 3600) if T < 3e5 else '%.1f d' % (T / 86400)))
+        ax[0].annotate(lab, ((rr - Re) / 1e3, v), textcoords='offset points', xytext=(5, 6), fontsize=7)
+    ax[0].set_xlabel('altitude above Earth (km)'); ax[0].set_ylabel('speed (km/s)')
+    ax[0].set_title('Circular orbits around the Earth'); ax[0].legend(fontsize=8)
+    x = np.linspace(0.5, 5, 300)
+    ax[1].plot(x, 1 / (2 * x), color=GREEN, lw=2, label='kinetic K = mu m / 2r')
+    ax[1].plot(x, -1 / x, color=RED, lw=2, label='potential U = -mu m / r')
+    ax[1].plot(x, -1 / (2 * x), color=BLUE, lw=2, label='total E = -mu m / 2r = -K = U / 2')
+    ax[1].axhline(0, color='k', lw=0.8)
+    ax[1].set_xlabel('orbit radius (arb. units)'); ax[1].set_ylabel('energy (units of mu m / r0)'); ax[1].set_title('Virial theorem for circular orbits'); ax[1].legend(fontsize=8)
+    rr = np.linspace(2.05, 15, 400)
+    ax[2].plot(rr, np.sqrt(1 / (rr - 2)), color=BLUE, lw=2, label='Schwarzschild, static observer: sqrt(M / (r - 2M))')
+    ax[2].plot(rr, np.sqrt(1 / rr), color=GREY, lw=2, ls='--', label='Newton: sqrt(M / r)')
+    ax[2].axvspan(2, 3, color=RED, alpha=0.15); ax[2].axvspan(3, 6, color=ORANGE, alpha=0.15)
+    ax[2].text(2.05, 0.05, 'none', fontsize=8); ax[2].text(3.3, 0.05, 'unstable', fontsize=8)
+    ax[2].plot([3], [1], 'ko'); ax[2].annotate('photon sphere: v = c', (3, 1), textcoords='offset points', xytext=(8, 0), fontsize=8)
+    ax[2].plot([6], [0.5], 'ko'); ax[2].annotate('ISCO: v = c/2', (6, 0.5), textcoords='offset points', xytext=(8, 4), fontsize=8)
+    ax[2].set_ylim(0, 1.3); ax[2].set_xlabel('r / M (G = c = 1)'); ax[2].set_ylabel('orbital speed / c')
+    ax[2].set_title('Circular orbits around a black hole'); ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XG09-1-circular-orbit')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

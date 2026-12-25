@@ -2889,3 +2889,8 @@
 - The article's equation (1) for the Lorentz factor is given without derivation; it follows in two lines from the Jacobi integral of L = −mc²/γ for a bead on a rotating wire, γ(1 − r²/r_L²) = const, which also shows why the radial velocity tends to zero at the light cylinder.
 - The text never gives numerical light-cylinder radii (≈ 1600 km for the Crab, ≈ 48 km for a 1 ms pulsar), which would show where the mechanism operates.
 - Status: proposed, not yet edited.
+
+## 754. Circular orbit
+- The statement that reaching a large circular orbit such as geostationary "requires more delta-v than an escape trajectory" is true but unquantified; e.g. from a 400 km orbit, a Hohmann transfer to GEO needs ≈3.85 km/s versus ≈3.18 km/s for escape ((√2−1)·7.67 km/s).
+- The Schwarzschild section gives the orbital speed but does not mention its two key consequences: no circular orbits below the photon sphere r = 3M (where v = c), and instability below the ISCO r = 6M (where v = c/2).
+- Status: proposed, not yet edited.
