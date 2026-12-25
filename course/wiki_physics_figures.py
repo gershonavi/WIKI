@@ -41922,6 +41922,41 @@ def _xk04():
     plt.tight_layout()
     save('XK04-1-crystal-field')
 
+@fig('XG16-1-newton-viscosity')
+def _xg16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    y = np.linspace(0, 1, 11)
+    A.plot([0, 1.3], [0, 0], 'k', lw=3); A.plot([0, 1.3], [1, 1], 'k', lw=3)
+    for yy in y[1:-1]:
+        A.annotate('', xy=(0.1 + 0.9 * yy, yy), xytext=(0.1, yy), arrowprops=dict(arrowstyle='->', color=BLUE))
+    A.plot(0.1 + 0.9 * y, y, color=RED, lw=1.5, label='linear profile u = U y / h')
+    A.annotate('', xy=(1.25, 1.07), xytext=(0.85, 1.07), arrowprops=dict(arrowstyle='->', color='k', lw=2))
+    A.text(0.6, 1.12, 'moving plate, speed U, force F', fontsize=8)
+    A.text(0.4, -0.12, 'fixed plate', fontsize=8)
+    A.text(1.05, 0.45, 'gap h', fontsize=8)
+    A.set_xlim(-0.1, 1.5); A.set_ylim(-0.25, 1.3); A.axis('off'); A.legend(fontsize=8, loc='lower right')
+    A.set_title('Couette flow: tau = mu U / h')
+    g = np.linspace(0, 10, 200)
+    ax[1].plot(g, g, color='k', lw=2, label='Newtonian, n = 1')
+    ax[1].plot(g, 2.0 * g**0.5, color=BLUE, lw=2, label='shear-thinning, n = 0.5')
+    ax[1].plot(g, 0.3 * g**1.5, color=RED, lw=2, label='shear-thickening, n = 1.5')
+    ax[1].plot(g, 2 + 0.6 * g, color=GREEN, lw=2, label='Bingham plastic (yield stress)')
+    ax[1].set_xlabel('shear rate du/dy (1/s)'); ax[1].set_ylabel('shear stress tau (Pa)')
+    ax[1].set_title('Flow curves: tau = K (du/dy)^n'); ax[1].legend(fontsize=8)
+    T = np.linspace(0, 100, 200)
+    water = 2.414e-5 * 10**(247.8 / (T + 273.15 - 140)) * 1e3
+    air = 1.716e-5 * ((T + 273.15) / 273.15)**1.5 * (273.15 + 110.4) / (T + 273.15 + 110.4) * 1e3
+    a2 = ax[2]; a2.plot(T, water, color=BLUE, lw=2, label='water (falls with T)')
+    a3 = a2.twinx(); a3.plot(T, air * 1e3, color=RED, lw=2, label='air (rises with T)')
+    a2.set_xlabel('temperature (C)'); a2.set_ylabel('water viscosity (mPa s)', color=BLUE)
+    a3.set_ylabel('air viscosity (micro Pa s)', color=RED)
+    a2.set_title('Liquids vs gases (empirical fits)')
+    h1, l1 = a2.get_legend_handles_labels(); h2, l2 = a3.get_legend_handles_labels()
+    a2.legend(h1 + h2, l1 + l2, fontsize=8, loc='upper center')
+    plt.tight_layout()
+    save('XG16-1-newton-viscosity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

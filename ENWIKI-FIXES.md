@@ -3223,3 +3223,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article would benefit from the explicit fourth-order point-charge potential of an octahedral environment, V₄ ∝ (35Ze/4a⁵)(x⁴ + y⁴ + z⁴ − ⅗r⁴), and the resulting e_g/t_2g splitting (+6Dq/−4Dq, barycentre preserved), together with a note that the point-charge model gives the symmetry correctly but underestimates the magnitude (based on search results only; please verify against the article text).
 - (ru.wikipedia) Kramers' theorem (odd-electron ions always keep at least twofold degeneracy in any electric field) and the quenching of orbital moment in 3d ions versus the weak crystal field of 4f ions deserve a sentence each.
 - Status: proposed, not yet edited.
+
+## 820. Закон вязкости Ньютона
+(ru.wikipedia) The ru.wikipedia article "Закон вязкости Ньютона" did not appear in web search results and its mirror could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard references (Newton's Principia Book II Sec. IX; Batchelor; Landau–Lifshitz vol. 6; Chapman–Cowling; Bird–Stewart–Lightfoot).
+Status: proposed, not yet edited.
