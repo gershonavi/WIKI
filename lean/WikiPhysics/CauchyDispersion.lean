@@ -59,8 +59,8 @@ theorem cauchy_deriv (A B l : ℝ) (hl : l ≠ 0) :
   have h2 := (h1.inv (pow_ne_zero 2 hl)).const_mul B
   have h3 := h2.const_add A
   convert h3 using 1
-  · funext x; simp [div_eq_mul_inv]
-  · field_simp; ring
+  field_simp
+  try ring
 
 theorem group_index (A B l : ℝ) (hl : l ≠ 0) :
     (A + B / l ^ 2) - l * (-2 * B / l ^ 3) = A + 3 * B / l ^ 2 := by
