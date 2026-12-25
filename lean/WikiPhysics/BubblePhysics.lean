@@ -70,7 +70,7 @@ theorem minnaert_1mm :
 theorem laplace_1um : 2 * (0.0720:ℝ) / 1e-6 = 1.44e5 := by norm_num
 theorem soap_5cm : 4 * (0.025:ℝ) / 0.05 = 2 := by norm_num
 
-theorem hadamard_over_stokes (ρ g R μ : ℝ) (hμ : μ ≠ 0) (h : ρ * g * R ^ 2 ≠ 0) :
+theorem hadamard_over_stokes (ρ g R μ : ℝ) (hμ : μ ≠ 0) (hρ : ρ ≠ 0) (hg : g ≠ 0) (hR : R ≠ 0) :
     (ρ * g * R ^ 2 / (3 * μ)) / (2 * ρ * g * R ^ 2 / (9 * μ)) = 3 / 2 := by
   field_simp; ring
 
