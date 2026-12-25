@@ -3370,3 +3370,8 @@ Status: proposed, not yet edited.
 ## 854. Диффузия в плазме
 (ru.wikipedia) The ru.wikipedia article "Диффузия в плазме" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Chen (2016), Bohm (1949), Artsimovich & Sagdeev (1979) and Helander & Sigmar (2002).
 Status: proposed, not yet edited.
+
+## 855. Магнитная фокусировка (физика твёрдого тела)
+- (ru.wikipedia) The article would benefit from the focusing condition derived explicitly: electrons emitted at angle θ₀ land at 2R_c sin θ₀, which is stationary at θ₀ = 90° (a caustic), so peaks appear at B_n = n·2ħk_F/(eL) for specular surface reflection; the ratio of successive peaks then measures the specularity p (based on search results only; please verify against the article text).
+- (ru.wikipedia) Both geometries should be distinguished with their originators — longitudinal focusing proposed by Sharvin (1965) and transverse focusing realised by Tsoi (1974) — and the 2DEG version with quantum point contacts (van Houten et al., 1989) cited.
+- Status: proposed, not yet edited.

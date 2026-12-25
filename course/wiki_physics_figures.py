@@ -42935,6 +42935,39 @@ def _xl02():
     plt.tight_layout()
     save('XL02-1-plasma-diffusion')
 
+@fig('XK13-1-magnetic-focusing')
+def _xk13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    L = 3.0
+    ax[0].axhline(0, color=INK, lw=1.5)
+    ax[0].plot([0], [0], 's', color=GREEN, ms=10); ax[0].text(0, -0.35, 'emitter', ha='center', fontsize=8)
+    ax[0].plot([L], [0], 's', color=RED, ms=10); ax[0].text(L, -0.35, 'collector', ha='center', fontsize=8)
+    th0 = np.radians(np.linspace(10, 170, 17))
+    Rc = L/2
+    for t0 in th0:
+        phi = np.linspace(0, 2*t0, 300)
+        x = Rc*(np.sin(t0) - np.sin(t0 - phi)); y = Rc*(np.cos(t0 - phi) - np.cos(t0))
+        ax[0].plot(x, y, color=BLUE, lw=0.6, alpha=0.7)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-0.6, 3.8); ax[0].set_ylim(-0.6, 3.0)
+    ax[0].set_title('Trajectories focus at L = 2 R_c (caustic)'); ax[0].set_xlabel('x (um)'); ax[0].set_ylabel('y (um)')
+    B = np.linspace(0, 0.3, 1500); B1 = 0.0602
+    sig = 0
+    for n, amp in [(1, 1.0), (2, 0.6), (3, 0.36), (4, 0.22)]:
+        sig = sig + amp*np.exp(-((B - n*B1)/0.004)**2)
+    ax[1].plot(B, sig, color=BLUE)
+    for n in range(1, 5):
+        ax[1].axvline(n*B1, color=GREY, ls=':', lw=0.8)
+    ax[1].set_xlabel('B (T)'); ax[1].set_ylabel('collector voltage (arb.)')
+    ax[1].set_title('2DEG, L = 3 um: peaks at B_n = n 2 hbar k_F/(eL), p = 0.6 (model)')
+    Ls = np.linspace(1, 300, 300)
+    ax[2].loglog(Ls, 2*1.054571817e-34*1.36e10/(1.602176634e-19*Ls*1e-6), color=RED, label='copper, k_F = 1.36e10 1/m (transverse)')
+    ax[2].loglog(Ls, 2*np.pi*1.054571817e-34*1.36e10/(1.602176634e-19*Ls*1e-6), color=RED, ls='--', label='copper, longitudinal (Sharvin)')
+    ax[2].loglog(Ls, 2*1.054571817e-34*1.3729e8/(1.602176634e-19*Ls*1e-6), color=BLUE, label='GaAs 2DEG, n = 3e11 cm^-2')
+    ax[2].set_xlabel('contact separation L (um)'); ax[2].set_ylabel('first focusing field B_1 (T)'); ax[2].legend(fontsize=8)
+    ax[2].set_title('First focusing field vs separation')
+    plt.tight_layout()
+    save('XK13-1-magnetic-focusing')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
