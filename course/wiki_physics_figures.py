@@ -41434,6 +41434,33 @@ def _xj28():
     plt.tight_layout()
     save('XJ28-1-polytropic-process')
 
+@fig('XG12-1-bir-aronov-pikus')
+def _xg12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = np.logspace(0, 2.5, 200)
+    bap = 1e8 * np.sqrt(T / 10); dp = 1e8 * (T / 60)**3; ey = 1e8 * (T / 200)**2
+    ax[0].loglog(T, bap, color=BLUE, lw=2, label='BAP ~ p sqrt(T)')
+    ax[0].loglog(T, dp, color=RED, lw=2, label="D'yakonov-Perel' ~ T^3 tau_p")
+    ax[0].loglog(T, ey, color=GREEN, lw=2, label='Elliott-Yafet ~ T^2 / tau_p')
+    ax[0].loglog(T, bap + dp + ey, color='k', ls='--', label='total (rates add)')
+    ax[0].set_xlabel('temperature (K)'); ax[0].set_ylabel('spin relaxation rate (1/s, schematic)')
+    ax[0].set_title('p-type GaAs, fixed hole density (schematic scalings)'); ax[0].legend(fontsize=8)
+    p = np.logspace(15, 19, 200)
+    for TT, c in [(10, BLUE), (77, RED)]:
+        ax[1].loglog(p, 1e8 * (p / 1e17) * np.sqrt(TT / 10), color=c, lw=2, label='BAP, T = %d K' % TT)
+        ax[1].loglog(p, 1e8 * (TT / 60)**3 * (1e17 / p)**0.3 * np.ones_like(p), color=c, ls=':', lw=1.5, label="DP, T = %d K (falls: shorter tau_p)" % TT)
+    ax[1].set_xlabel('hole density p (cm^-3)'); ax[1].set_ylabel('rate (1/s, schematic)')
+    ax[1].set_title('BAP grows linearly with hole density'); ax[1].legend(fontsize=7)
+    A = ax[2]
+    pp = np.logspace(15, 19, 200); Tc = 30 * (pp / 1e16)**(0.4)
+    A.fill_between(pp, 1, Tc, color=BLUE, alpha=0.2); A.fill_between(pp, Tc, 400, color=RED, alpha=0.2)
+    A.text(3e17, 4, 'BAP dominates\n(low T, high p)', fontsize=9); A.text(2e15, 150, "D'yakonov-Perel' dominates", fontsize=9)
+    A.set_xscale('log'); A.set_yscale('log'); A.set_ylim(1, 400)
+    A.set_xlabel('hole density p (cm^-3)'); A.set_ylabel('temperature (K)')
+    A.set_title('Which mechanism wins (schematic)')
+    plt.tight_layout()
+    save('XG12-1-bir-aronov-pikus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

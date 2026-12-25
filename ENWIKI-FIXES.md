@@ -3155,3 +3155,7 @@
 - (ru.wikipedia) The derivation of the polytropic heat capacity C_n = C_V(n − γ)/(n − 1) from the first law and TV^{n−1} = const, and of Q/W = (γ − n)/(γ − 1), should be given step by step, with the negative-heat-capacity range 1 < n < γ explained.
 - (ru.wikipedia) A worked compression example (air 1 → 8 bar from 300 K: T₂ = 484.8 K for n = 1.3 vs 543.4 K adiabatic) and the Newton/Laplace speed-of-sound case (290.1 vs 343.2 m/s) would illustrate the index; the standard atmosphere corresponds to n = 1.235.
 - Status: proposed, not yet edited.
+
+## 804. Эффект Бира — Аронова — Пикуса
+(ru.wikipedia) The ru.wikipedia article "Эффект Бира — Аронова — Пикуса" could not be retrieved (the fetch of the search-result URL failed), so its text could not be checked for errors. The Hebrew article was written from the original paper (Bir, Aronov, Pikus, JETP 1975) and the review by Žutić, Fabian, Das Sarma (Rev. Mod. Phys. 76, 323, 2004).
+Status: proposed, not yet edited.
