@@ -792,3 +792,4 @@ import WikiPhysics.CarrierGeneration
 import WikiPhysics.CircularDichroism
 import WikiPhysics.CentrifugalAccelerationAstro
 import WikiPhysics.CircularOrbit
+import WikiPhysics.NatanzonClass
