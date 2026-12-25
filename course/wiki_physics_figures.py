@@ -40396,6 +40396,55 @@ def _xj08():
     plt.tight_layout()
     save('XJ08-1-tunnel-paradox')
 
+@fig('XF21-1-charge-ordering')
+def _xf21():
+    from scipy.sparse import lil_matrix
+    from scipy.sparse.linalg import eigsh
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def ed(N, V, t=1.0):
+        states = [s for s in range(1 << N) if bin(s).count('1') == N//2]
+        idx = {s: i for i, s in enumerate(states)}
+        H = lil_matrix((len(states), len(states)))
+        mvals = np.zeros(len(states))
+        for s in states:
+            i = idx[s]
+            occ = [(s >> k) & 1 for k in range(N)]
+            H[i, i] = V*sum(occ[k]*occ[(k + 1) % N] for k in range(N))
+            mvals[i] = sum((occ[k] - 0.5)*(-1)**k for k in range(N))
+            for k in range(N):
+                k2 = (k + 1) % N
+                if occ[k] != occ[k2]:
+                    s2 = s ^ (1 << k) ^ (1 << k2)
+                    sign = (-1)**(N//2 - 1) if k2 == 0 else 1
+                    H[idx[s2], i] += -t*sign
+        w, v = eigsh(H.tocsr(), k=1, which='SA')
+        g = v[:, 0]
+        return float((g**2*mvals**2).sum()/(N/2)**2)
+    Vs = np.linspace(0, 6, 13)
+    for N, col in [(8, GREEN), (12, BLUE), (16, RED)]:
+        ax[0].plot(Vs, [ed(N, V) for V in Vs], 'o-', color=col, ms=4, label='N = %d sites' % N)
+    ax[0].axvline(2, color=GREY, ls=':', label='infinite chain: V_c = 2t (XXZ, Delta = 1)')
+    ax[0].set_xlabel('nearest-neighbour repulsion V / t'); ax[0].set_ylabel('charge-order parameter <m^2> / (N/2)^2')
+    ax[0].set_title('Spinless t-V chain at half filling (exact diagonalization)'); ax[0].legend(fontsize=7)
+    a = ax[1]
+    for k in range(8):
+        x, y = k % 4, k // 4
+        for dx in range(4):
+            pass
+    xs, ys = np.meshgrid(np.arange(6), np.arange(6))
+    a.scatter(xs.ravel(), ys.ravel(), s=260, c=list(np.where(((xs + ys) % 2 == 0).ravel(), RED, BLUE)), edgecolors=INK)
+    a.text(2.5, 6.0, 'checkerboard: Fe2+ (red) / Fe3+ (blue)', ha='center', fontsize=9)
+    a.set_xlim(-0.8, 5.8); a.set_ylim(-0.8, 6.6); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Checkerboard charge order (schematic)')
+    T = np.linspace(80, 160, 400)
+    rho = np.where(T < 123, 100.0, 1.0)*np.exp(300*(1/T - 1/123.0))
+    ax[2].semilogy(T, rho, color=BLUE, label='schematic: jump by ~100 at T_V')
+    ax[2].axvline(123, color=RED, ls='--', label='Verwey temperature ~ 123 K')
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('resistivity (relative)')
+    ax[2].set_title('Magnetite: Verwey transition'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF21-1-charge-ordering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -865,7 +865,7 @@
 - [x] Charge conjugation
 - [x] Charge exchange
 - [x] Charge invariance
-- [ ] Charge ordering
+- [x] Charge ordering
 - [ ] Charge radius
 - [ ] Charged current
 - [ ] Charged particle

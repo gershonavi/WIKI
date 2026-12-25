@@ -2985,3 +2985,9 @@
 - (ru.wikipedia) The resolution via the uncertainty principle can be made exact: localising the particle within the penetration depth Δx = 1/2κ gives Δp ≥ ħκ and an imparted energy ħ²κ²/2m = V − E, exactly the missing kinetic energy. The article should show this two-line computation, with a numerical example (1 eV electron, 2 eV barrier: δ = 0.098 nm).
 - (ru.wikipedia) The related tunnelling-time paradox (Hartman effect: the phase delay saturates at 2m/ħkκ, which is ħ/E for k = κ) and its resolution (reshaping of the transmitted packet; no superluminal signalling) deserve a section, with the experiments of Steinberg, Kwiat & Chiao (1993) and Ramos et al. (2020).
 - Status: proposed, not yet edited.
+
+## 772. Charge ordering
+- The Verwey transition temperature of magnetite is given inconsistently in the article (120 K, 122 K and 123 K in different places); one value with a source (≈ 123–125 K for stoichiometric crystals) should be used.
+- The Senn, Wright & Attfield structure solution is dated 2011 in the text but was published in Nature 481 (2012) 173 (online December 2011).
+- The table entry "Y0.5NiO3" looks like a typo for a rare-earth nickelate formula (e.g. YNiO3, T_MI ≈ 582 K).
+- Status: proposed, not yet edited.
