@@ -43283,6 +43283,34 @@ def _xj42():
     plt.tight_layout()
     save('XJ42-1-long-range-order')
 
+@fig('XL05-1-laser-wakefield')
+def _xl05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    xi = np.linspace(-100, 20, 800); lp = 33.4
+    env = np.exp(-((xi - 0) / 6)**2)
+    dn = 0.3 * np.sin(2 * np.pi * xi / lp) * (xi < 0)
+    Ez = 0.3 * np.cos(2 * np.pi * xi / lp) * (xi < 0)
+    ax[0].plot(xi, env * np.cos(2 * np.pi * xi / 0.8 / 5), color=RED, lw=0.6, label='laser pulse (schematic carrier)')
+    ax[0].plot(xi, dn, color=BLUE, lw=2, label='electron density perturbation')
+    ax[0].plot(xi, Ez, color=GREEN, lw=2, ls='--', label='longitudinal field E_z')
+    ax[0].set_xlabel('xi = z - v_g t (um)'); ax[0].set_ylabel('normalized'); ax[0].set_title('Linear wake behind the pulse (lambda_p = 33 um)')
+    ax[0].legend(fontsize=7, loc='lower left')
+    n = np.logspace(16.5, 19.5, 200)
+    E0 = 96 * np.sqrt(n)
+    ax[1].loglog(n, E0, color=RED, lw=2, label='wave-breaking field E0 (V/m)')
+    ax[1].axhline(1e8, color='gray', ls=':'); ax[1].text(5e16, 1.3e8, 'RF linac ~ 0.1 GV/m', fontsize=8)
+    ax[1].plot([1e18], [9.6e10], 'ko'); ax[1].text(1.3e18, 6e10, '96 GV/m', fontsize=8)
+    ax[1].set_xlabel('plasma density (cm^-3)'); ax[1].set_ylabel('field (V/m)'); ax[1].set_title('Accelerating gradient'); ax[1].legend(fontsize=8)
+    nc = 1.742e21; g2 = nc / n; lpm = 3.339e-5 * np.sqrt(1e18 / n)
+    W1 = 9.616e10 * np.sqrt(n / 1e18) * lpm * g2 / 4 / 1e9
+    Wlu = 2 / 3 * 0.511e-3 * g2 * 4
+    ax[2].loglog(n, W1, color=BLUE, lw=2, label='1D estimate e E0 L_d / 2')
+    ax[2].loglog(n, Wlu, color=RED, lw=2, ls='--', label='bubble scaling (2/3) m c^2 (n_c/n) a0, a0 = 4')
+    ax[2].set_xlabel('plasma density (cm^-3)'); ax[2].set_ylabel('energy gain (GeV)'); ax[2].set_title('Energy gain ~ 1/n (0.8 um laser)')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL05-1-laser-wakefield')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

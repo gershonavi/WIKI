@@ -3424,3 +3424,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article would benefit from the precise criterion (correlation function tending to ⟨s⟩² ≠ 0) and from a solvable contrast: the 1D Ising chain, where ⟨s₀s_r⟩ = tanh^r(J/kT) and ξ = −1/ln tanh K (3.67 sites at K = 1), with the Landau–Peierls domain-wall argument.
 - (ru.wikipedia) The Bragg–Williams order parameter S = (r_A − x_A)/(1 − x_A), its mean-field equation S = tanh(ST_c/T) with S ≈ √(3(1 − T/T_c)), and the 2D Onsager–Yang result (β = 1/8) plus the Mermin–Wagner theorem should be included.
 - Status: proposed, not yet edited.
+
+## 867. Лазерное ускорение электронов
+(ru.wikipedia) The ru.wikipedia article "Лазерное ускорение электронов" was not retrieved (direct ru.wikipedia fetches are not permitted and it did not appear in search results), so its text could not be checked for errors. The Hebrew article was written from Tajima & Dawson (1979), Esarey, Schroeder & Leemans (RMP 2009), Lu et al. (2007), the 2004 Nature papers and Gonsalves et al. (2019).
+Status: proposed, not yet edited.
