@@ -48,7 +48,7 @@ theorem five_tau : Real.exp (-5) < 0.0068 := by
   have h5 : Real.exp 5 = Real.exp 1 ^ 5 := by
     rw [← Real.exp_nat_mul]; norm_num
   have hpos : (0:ℝ) < Real.exp 1 := Real.exp_pos 1
-  have hbig : (147:ℝ) < Real.exp 5 := by
+  have hbig : (148:ℝ) < Real.exp 5 := by
     rw [h5]
     have : (2.7182818283:ℝ) ^ 5 < Real.exp 1 ^ 5 := by
       apply pow_lt_pow_left₀ h (by norm_num) (by norm_num)
@@ -95,6 +95,10 @@ theorem chemical_relaxation (k k' T A0 t : ℝ) (hk : 0 < k + k') :
 ρ = 8960, c = 385, r = 5 mm, h = 10 W/(m² K) ⇒ τ ≈ 575 s. -/
 theorem copper_sphere : (574:ℝ) < 8960 * 385 * 0.005 / (3 * 10) ∧
     8960 * 385 * 0.005 / (3 * 10) < 576 := by
-  constructor <;> norm_num
+  have h : (8960:ℝ) * 385 * 0.005 / (3 * 10) = 17248 / 30 := by norm_num
+  rw [h]
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num
 
 end WikiPhysics.RelaxationTime
