@@ -804,7 +804,7 @@
 - [ ] Breit equation
 - [ ] Breit–Wheeler process
 - [ ] Bridgman seal
-- [ ] Bridgman's thermodynamic equations
+- [x] Bridgman's thermodynamic equations
 - [ ] Brown dwarf desert
 - [ ] Brownian dynamics
 - [ ] Brownian ratchet

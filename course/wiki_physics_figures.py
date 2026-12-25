@@ -37054,6 +37054,44 @@ def _xe00():
     plt.tight_layout()
     save('XE00-1-capillary-bridge')
 
+@fig('XC00-1-bridgman-equations')
+def _xc00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # liquid water at 1 atm (IAPWS-95 values): t (C), rho, c_p (J/kg K), alpha (1/K), kappa_T (1/Pa)
+    W = np.array([[5, 999.967, 4205.0, 1.6042e-05, 4.9169e-10], [15, 999.103, 4188.5, 1.5084e-4, 4.6733e-10],
+                  [25, 997.048, 4181.3, 2.5729e-4, 4.5246e-10], [35, 994.033, 4179.3, 3.4589e-4, 4.4439e-10],
+                  [45, 990.213, 4180.1, 4.2264e-4, 4.4152e-10], [55, 985.693, 4183.0, 4.9122e-4, 4.4290e-10],
+                  [65, 980.551, 4187.3, 5.5410e-4, 4.4792e-10], [75, 974.843, 4193.2, 6.1299e-4, 4.5620e-10],
+                  [85, 968.611, 4200.7, 6.6920e-4, 4.6755e-10], [95, 961.888, 4210.2, 7.2372e-4, 4.8191e-10]])
+    t, rho, cp, al, kT = W.T
+    T = t + 273.15
+    cv = cp - T * al**2 / (rho * kT)
+    ax[0].plot(t, cp, 'o-', color=RED, label='c_P (input)')
+    ax[0].plot(t, cv, 's-', color=BLUE, label='c_V = c_P - T alpha^2 / (rho kappa_T)')
+    ax[0].set_xlabel('temperature (C)'); ax[0].set_ylabel('specific heat (J / kg K)')
+    ax[0].set_title('Liquid water at 1 atm: C_P and C_V'); ax[0].legend(fontsize=8, loc='lower left')
+    # Joule-Thomson coefficient of nitrogen at 1 bar
+    R_ = 8.314462618; a_, b_, Cp_ = 0.1370, 3.87e-5, 29.12
+    TT = np.linspace(120, 1000, 300)
+    ax[1].plot(TT, (2*a_/(R_*TT) - b_)/Cp_*1e5, color=BLUE, label='van der Waals: (2a/RT - b)/C_P')
+    Tr = [150, 200, 250, 300, 400, 500, 600, 700, 800]
+    mr = [0.7759, 0.4679, 0.3087, 0.2120, 0.1009, 0.0398, 0.0021, -0.0224, -0.0391]
+    ax[1].plot(Tr, mr, 'o', color=RED, label='reference equation of state (Span et al.)')
+    ax[1].axhline(0, color='gray', lw=0.8, ls=':', label='ideal gas: mu_JT = 0')
+    ax[1].axvline(2*a_/(R_*b_), color=GREEN, ls='--', lw=1, label='vdW inversion T = 2a/Rb = 852 K')
+    ax[1].set_xlabel('T (K)'); ax[1].set_ylabel('mu_JT = (dT/dP)_H  (K / bar)')
+    ax[1].set_title('Nitrogen: mu_JT = V(T alpha - 1)/C_P'); ax[1].legend(fontsize=7)
+    # speed of sound in water
+    cS = 1/np.sqrt(rho*(kT - T*al**2/(rho*cp)))
+    cT = 1/np.sqrt(rho*kT)
+    ax[2].plot(t, cS, 'o-', color=RED, label='adiabatic: 1/sqrt(rho kappa_S)')
+    ax[2].plot(t, cT, 's--', color=GREY, label='isothermal: 1/sqrt(rho kappa_T)')
+    ax[2].errorbar([25], [1496.7], yerr=[0.5], fmt='D', color=INK, ms=6, capsize=4, label='measured, 25 C (Del Grosso & Mader)')
+    ax[2].set_xlabel('temperature (C)'); ax[2].set_ylabel('speed of sound (m/s)')
+    ax[2].set_title('kappa_S = kappa_T - T V alpha^2 / C_P'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XC00-1-bridgman-equations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

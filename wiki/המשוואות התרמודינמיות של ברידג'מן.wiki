@@ -1,0 +1,172 @@
+ב[[תרמודינמיקה]], '''המשוואות התרמודינמיות של ברידג'מן''' (באנגלית: '''Bridgman's thermodynamic equations''') הן אוסף בסיסי של משוואות תרמודינמיות, שמתקבל משיטה כללית ליצירת [[זהות (מתמטיקה)|זהויות]] תרמודינמיות רבות. המשוואות קרויות על שם הפיזיקאי האמריקאי [[פרסי ויליאמס ברידג'מן]], שפרסם אותן ב-1914. לקשרים כלליים נוספים ראו [[דיפרנציאל מדויק]].
+
+המשתנים הבסיסיים הם [[אנטרופיה (תרמודינמיקה)|האנטרופיה]] S, [[נפח]] V, [[טמפרטורה]] T ו[[לחץ]] P, ולצידם ארבעת [[פוטנציאל תרמודינמי|הפוטנציאלים התרמודינמיים]] הנפוצים:
+{| class="wikitable"
+! הפוטנציאל !! הגדרה !! הדיפרנציאל
+|-
+| [[אנרגיה פנימית]] || <math>U</math> || <math>dU = T\,dS - P\,dV</math>
+|-
+| [[אנתלפיה]] || <math>H = U + PV</math> || <math>dH = T\,dS + V\,dP</math>
+|-
+| [[אנרגיה חופשית של הלמהולץ]] || <math>A = U - TS</math> || <math>dA = -S\,dT - P\,dV</math>
+|-
+| [[אנרגיה חופשית של גיבס]] || <math>G = H - TS</math> || <math>dG = -S\,dT + V\,dP</math>
+|}
+הנגזרות הראשונות של האנרגיה הפנימית לפי האנטרופיה והנפח הן הטמפרטורה והלחץ: <math>(\partial U/\partial S)_V = T</math> ו-<math>(\partial U/\partial V)_S = -P</math>. במערכת פשוטה שבה מספר החלקיקים קבוע, הנגזרות השניות של הפוטנציאלים אפשר לבטא בעזרת שלוש תכונות חומר בלבד, שקל למדוד אותן:
+:<math>C_P = \left(\frac{\partial H}{\partial T}\right)_P,\qquad \alpha = \frac1V\left(\frac{\partial V}{\partial T}\right)_P,\qquad \beta_T = -\frac1V\left(\frac{\partial V}{\partial P}\right)_T,</math>
+כלומר [[קיבול חום]] בלחץ קבוע, [[מקדם התפשטות תרמית]] נפחי ו[[דחיסות]] איזותרמית. משוואות ברידג'מן הן סדרה של יחסים בין כל הגדלים האלה: כל [[נגזרת חלקית]] מהצורה <math>(\partial x/\partial y)_z</math>, כאשר x, y, z הם שלושה גדלים כלשהם מבין <math>T, P, V, S, U, H, A, G</math>, נכתבת כמנה של שני ביטויים פשוטים שמופיעים בטבלה אחת.
+
+[[קובץ:XC00-1-bridgman-equations.svg|ממוזער|900px|משמאל: קיבול החום הסגולי של מים נוזליים בלחץ אטמוספירי, <math>c_P</math> (נתון) ו-<math>c_V</math> שמחושב מנוסחת ברידג'מן <math>c_V = c_P - T\alpha^2/(\rho\beta_T)</math>; ב-4 מעלות, שבהן <math>\alpha \approx 0</math>, השניים מתלכדים. במרכז: מקדם ג'ול–תומסון של חנקן בלחץ 1 בר, <math>\mu_{JT} = V(T\alpha - 1)/C_P</math>: קירוב ואן דר ואלס לעומת משוואת מצב הייחוס; לגז אידיאלי <math>\mu_{JT} = 0</math>. מימין: מהירות הקול במים מהדחיסות האדיאבטית <math>\beta_S = \beta_T - TV\alpha^2/C_P</math>, לעומת הערך האיזותרמי, והמדידה ב-25 מעלות.]]
+
+== מבוא: למה צריך טבלה ==
+משוואות תרמודינמיות רבות מנוסחות במונחים של נגזרות חלקיות. למשל, הביטוי לקיבול החום בלחץ קבוע הוא
+:<math>C_P = \left(\frac{\partial H}{\partial T}\right)_P,</math>
+כלומר הנגזרת החלקית של האנתלפיה לפי הטמפרטורה כשהלחץ קבוע. במערכת פשוטה (חומר אחד, פאזה אחת, מספר חלקיקים קבוע) יש רק '''שתי''' דרגות חופש: אחרי שבוחרים שני משתנים, למשל T ו-P, כל שאר הגדלים הם פונקציות שלהם. מהמשתנים <math>T, P, V, S, U, H, A, G</math> אפשר לבנות <math>8\times7\times6 = 336</math> נגזרות חלקיות <math>(\partial x/\partial y)_z</math> (שלושה משתנים שונים, בסדר מסוים). כל אחת מהן אפשר, באופן עקרוני, להמיר לביטוי בתכונות המדידות <math>C_P, \alpha, \beta_T</math>, אבל עבודה כזו בשיטות רגילות (כלל השרשרת, [[יחסי מקסוול]], הזהות המשולשת) ארוכה ומועדת לטעויות.
+
+ברידג'מן (וגם לואיס ורנדל) פיתחו שיטה שבה מספיק לרשום '''56''' ביטויים פשוטים, שמהם מתקבלות כל 336 הנגזרות: את הנגזרת <math>(\partial x/\partial y)_z</math> כותבים כמנה
+:<math>\left(\frac{\partial x}{\partial y}\right)_z = \frac{(\partial x)_z}{(\partial y)_z}.</math>
+'''דוגמה:''' לפי הטבלה שלהלן, <math>(\partial H)_P = C_P</math> ו-<math>(\partial T)_P = 1</math>, ולכן
+:<math>\left(\frac{\partial H}{\partial T}\right)_P = \frac{(\partial H)_P}{(\partial T)_P} = \frac{C_P}{1} = C_P,</math>
+כפי שמצופה. כל הנגזרות החלקיות מתבטאות כך באמצעות הפוטנציאלים, משתני המצב S, T, P, V ושלוש תכונות החומר.
+
+== המשמעות של הסימן <math>(\partial x)_z</math>: יעקוביאנים ==
+המאמר המקורי של ברידג'מן הציג את <math>(\partial x)_z</math> כ"דיפרנציאל של x כש-z קבוע", כמו בבחירה סטנדרטית של שינוי בתנאים. הניסוח המודרני הנוח, של א. נ. שו (1935), משתמש ב[[יעקוביאן|יעקוביאנים]]. נבחר את T ו-P כמשתנים הבלתי תלויים ונגדיר
+:<math>(\partial x)_z \equiv \frac{\partial(x, z)}{\partial(T, P)} = \left(\frac{\partial x}{\partial T}\right)_P\left(\frac{\partial z}{\partial P}\right)_T - \left(\frac{\partial x}{\partial P}\right)_T\left(\frac{\partial z}{\partial T}\right)_P.</math>
+
+'''למה המנה נותנת את הנגזרת הנכונה.''' נכתוב את הדיפרנציאלים של x ושל z במשתנים T, P:
+:<math>dx = x_T\,dT + x_P\,dP, \qquad dz = z_T\,dT + z_P\,dP,</math>
+כאשר <math>x_T = (\partial x/\partial T)_P</math> וכן הלאה. על מסלול שבו z קבוע, <math>dz = 0</math>, ולכן <math>dT = -(z_P/z_T)\,dP</math> (הנחנו <math>z_T \ne 0</math>). כך גם ל-y. נחשב את היחס <math>dx/dy</math> על המסלול הזה:
+:<math>dx = \left(-x_T\frac{z_P}{z_T} + x_P\right)dP = -\frac{x_Tz_P - x_Pz_T}{z_T}\,dP, \qquad dy = -\frac{y_Tz_P - y_Pz_T}{z_T}\,dP.</math>
+בחלוקה, הגורם <math>-dP/z_T</math> מצטמצם:
+:<math>\left(\frac{\partial x}{\partial y}\right)_z = \frac{x_Tz_P - x_Pz_T}{y_Tz_P - y_Pz_T} = \frac{\partial(x,z)/\partial(T,P)}{\partial(y,z)/\partial(T,P)} = \frac{(\partial x)_z}{(\partial y)_z}.</math>
+(אם <math>z_T = 0</math> מבצעים את אותו חישוב עם P במקום T, והתוצאה זהה.) שתי תכונות של היעקוביאן מקטינות את הטבלה:
+* '''אנטי-סימטריה:''' <math>(\partial x)_z = -(\partial z)_x</math>, כי החלפת השורות בדטרמיננטה הופכת סימן. לכן מספיק לרשום 28 ביטויים, ואת השאר מקבלים בהחלפת סימן.
+* <math>(\partial x)_x = 0</math>.
+
+== שבעת הקלטים: הנגזרות הראשונות ב-T ו-P ==
+כדי לבנות את הטבלה צריך את הנגזרות של כל משתנה לפי T ו-P. נגזור אותן אחת אחת.
+
+'''V.''' מההגדרות של α ו-<math>\beta_T</math>:
+:<math>V_T = V\alpha, \qquad V_P = -V\beta_T.</math>
+
+'''S.''' מ-<math>dH = T\,dS + V\,dP</math> בלחץ קבוע: <math>dH = T\,dS</math>, ולכן <math>C_P = (\partial H/\partial T)_P = T(\partial S/\partial T)_P</math>, כלומר <math>S_T = C_P/T</math>. לנגזרת לפי P משתמשים ב[[יחסי מקסוול|יחס מקסוול]] שנובע מ-<math>dG = -S\,dT + V\,dP</math>: כיוון ש-G פונקציה חלקה, <math>\partial^2G/\partial T\partial P = \partial^2G/\partial P\partial T</math>, כלומר
+:<math>-\left(\frac{\partial S}{\partial P}\right)_T = \left(\frac{\partial V}{\partial T}\right)_P \quad\Rightarrow\quad S_P = -V\alpha.</math>
+
+'''U, H, A, G.''' מחלקים את הדיפרנציאלים בטבלה הראשונה ב-dT (ב-P קבוע) או ב-dP (ב-T קבוע):
+{| class="wikitable"
+! הגודל !! הנגזרת לפי T (ב-P קבוע) !! הנגזרת לפי P (ב-T קבוע)
+|-
+| <math>U</math> || <math>TS_T - PV_T = C_P - PV\alpha</math> || <math>TS_P - PV_P = -TV\alpha + PV\beta_T</math>
+|-
+| <math>H</math> || <math>TS_T = C_P</math> || <math>TS_P + V = V - TV\alpha</math>
+|-
+| <math>A</math> || <math>-S - PV_T = -S - PV\alpha</math> || <math>-PV_P = PV\beta_T</math>
+|-
+| <math>G</math> || <math>-S</math> || <math>V</math>
+|}
+
+== הטבלה של ברידג'מן ==
+עם הקלטים האלה, כל יעקוביאן הוא דטרמיננטה של <math>2\times2</math>. נחשב שתי דוגמאות במלואן לפני הטבלה.
+
+'''דוגמה 1: <math>(\partial U)_V</math>.'''
+:<math>(\partial U)_V = U_TV_P - U_PV_T = (C_P - PV\alpha)(-V\beta_T) - (-TV\alpha + PV\beta_T)(V\alpha).</math>
+פותחים סוגריים: האיבר הראשון הוא <math>-C_PV\beta_T + PV^2\alpha\beta_T</math>, והשני הוא <math>+TV^2\alpha^2 - PV^2\alpha\beta_T</math>. האיברים עם P מצטמצמים, ונשאר
+:<math>(\partial U)_V = TV^2\alpha^2 - C_PV\beta_T.</math>
+(את הצמצום אפשר לראות מראש: <math>dU = T\,dS - P\,dV</math>, ולכן <math>(\partial U)_V = T(\partial S)_V - P(\partial V)_V = T(\partial S)_V</math>.)
+
+'''דוגמה 2: <math>(\partial S)_V</math>.'''
+:<math>(\partial S)_V = S_TV_P - S_PV_T = \frac{C_P}{T}(-V\beta_T) - (-V\alpha)(V\alpha) = V^2\alpha^2 - \frac{C_PV\beta_T}{T},</math>
+ואכן <math>T(\partial S)_V = (\partial U)_V</math>.
+
+הטבלה המלאה (בכל שורה <math>(\partial x)_z = -(\partial z)_x</math>):
+{| class="wikitable"
+! z קבוע !! הביטויים
+|-
+| P קבוע ||
+<math>(\partial T)_P = 1</math>; <math>(\partial V)_P = V\alpha</math>; <math>(\partial S)_P = C_P/T</math>; <math>(\partial U)_P = C_P - PV\alpha</math>; <math>(\partial H)_P = C_P</math>; <math>(\partial G)_P = -S</math>; <math>(\partial A)_P = -S - PV\alpha</math>
+|-
+| T קבוע ||
+<math>(\partial V)_T = V\beta_T</math>; <math>(\partial S)_T = V\alpha</math>; <math>(\partial U)_T = TV\alpha - PV\beta_T</math>; <math>(\partial H)_T = -V + TV\alpha</math>; <math>(\partial G)_T = -V</math>; <math>(\partial A)_T = -PV\beta_T</math>
+|-
+| V קבוע ||
+<math>(\partial S)_V = V^2\alpha^2 - C_PV\beta_T/T</math>; <math>(\partial U)_V = TV^2\alpha^2 - C_PV\beta_T</math>; <math>(\partial H)_V = TV^2\alpha^2 - C_PV\beta_T - V^2\alpha</math>; <math>(\partial G)_V = SV\beta_T - V^2\alpha</math>; <math>(\partial A)_V = SV\beta_T</math>
+|-
+| S קבוע ||
+<math>(\partial U)_S = P\left(V^2\alpha^2 - C_PV\beta_T/T\right)</math>; <math>(\partial H)_S = -C_PV/T</math>; <math>(\partial G)_S = SV\alpha - C_PV/T</math>; <math>(\partial A)_S = P\left(V^2\alpha^2 - C_PV\beta_T/T\right) + SV\alpha</math>
+|-
+| U קבוע ||
+<math>(\partial H)_U = -V\left(C_P - PV\alpha\right) + PV\left(C_P\beta_T - TV\alpha^2\right)</math>; <math>(\partial G)_U = -V\left(C_P - PV\alpha\right) + S\left(TV\alpha - PV\beta_T\right)</math>; <math>(\partial A)_U = P\left(TV^2\alpha^2 - C_PV\beta_T\right) + S\left(TV\alpha - PV\beta_T\right)</math>
+|-
+| H קבוע ||
+<math>(\partial G)_H = -V\left(C_P + S\right) + TSV\alpha</math>; <math>(\partial A)_H = -\left(S + PV\alpha\right)\left(V - TV\alpha\right) - PV\beta_TC_P</math>
+|-
+| G קבוע ||
+<math>(\partial A)_G = -S\left(V - PV\beta_T\right) - PV^2\alpha</math>
+|}
+(בטבלה המקורית של ברידג'מן ובחלק מהספרות הביטויים כתובים בעזרת <math>(\partial V/\partial T)_P</math> ו-<math>(\partial V/\partial P)_T</math> במקום <math>V\alpha</math> ו-<math>-V\beta_T</math>; זו אותה טבלה.) לואיס ורנדל משתמשים בסימונים אחרים: F לאנרגיה החופשית של גיבס ו-E לאנרגיה הפנימית, במקום G ו-U כאן. ביטויים שבהם מופיעים S עצמה (ולא רק נגזרותיה) תלויים בבחירת האפס של האנטרופיה, ולכן משמעותם הפיזיקלית מוגבלת לנגזרות של G ו-A, שגם הן תלויות בבחירה הזו.
+
+== שימושים: גזירת נוסחאות מוכרות ==
+=== ההפרש בין <math>C_P</math> ל-<math>C_V</math> ===
+<math>C_V = (\partial U/\partial T)_V</math>. מהטבלה:
+:<math>C_V = \frac{(\partial U)_V}{(\partial T)_V} = \frac{TV^2\alpha^2 - C_PV\beta_T}{-(\partial V)_T} = \frac{TV^2\alpha^2 - C_PV\beta_T}{-V\beta_T} = C_P - \frac{TV\alpha^2}{\beta_T}.</math>
+זו הנוסחה הידועה <math>C_P - C_V = TV\alpha^2/\beta_T</math>, שהתקבלה כאן בשלוש שורות. כיוון ש-<math>\beta_T > 0</math> (תנאי יציבות), תמיד <math>C_P \ge C_V</math>, עם שוויון רק כש-<math>\alpha = 0</math>.
+
+'''בדיקה בגז אידיאלי.''' ל-n מולים, <math>PV = nRT</math>: <math>\alpha = (1/V)(nR/P) = 1/T</math> ו-<math>\beta_T = (1/V)(nRT/P^2) = 1/P</math>. מכאן <math>TV\alpha^2/\beta_T = TV(1/T^2)P = PV/T = nR</math>, כלומר [[יחס מאייר]] <math>C_P - C_V = nR</math>. מספרית: מול אחד ב-300 K וב-<math>10^5</math> Pa תופס <math>V = RT/P = 0.024943</math> מ"ק, ו-<math>300\times0.024943\times(1/300)^2\times10^5 = 8.3145</math> J/K.
+
+'''דוגמה מחושבת: מים ב-25 מעלות.''' לפי נוסחת IAPWS-95: <math>\rho = 997.048</math> ק"ג למ"ק, <math>c_P = 4181.3</math> J/(kg K), <math>\alpha = 2.5729\times10^{-4}</math> K<sup>−1</sup>, <math>\beta_T = 4.5246\times10^{-10}</math> Pa<sup>−1</sup>. לכל מול (<math>M = 18.015</math> גרם):
+* נפח מולרי: <math>V_m = 0.018015/997.048 = 1.8068\times10^{-5}</math> מ"ק.
+* <math>C_P = 4181.3\times0.018015 = 75.33</math> J/(mol K).
+* <math>TV_m\alpha^2/\beta_T = 298.15\times1.8068\times10^{-5}\times(2.5729\times10^{-4})^2/4.5246\times10^{-10} = 0.788</math> J/(mol K).
+* לכן <math>C_V = 74.54</math> J/(mol K) ו-<math>\gamma = C_P/C_V = 1.0106</math>.
+במים ההפרש הוא כ-1% בלבד (לעומת <math>\gamma = 5/3</math> בגז חד-אטומי), משום שהמים כמעט אינם מתפשטים בחימום. ב-3.98 מעלות, שבהן הצפיפות מקסימלית ו-<math>\alpha = 0</math>, מתקיים בדיוק <math>C_P = C_V</math> (הלוח השמאלי באיור).
+
+=== מקדם ג'ול–תומסון ===
+ב[[תהליך ג'ול–תומסון|תהליך ויסות]] (מעבר גז דרך שסתום או פקק נקבובי) האנתלפיה נשמרת, והשינוי בטמפרטורה עם הלחץ הוא <math>\mu_{JT} = (\partial T/\partial P)_H</math>. מהטבלה:
+:<math>\mu_{JT} = \frac{(\partial T)_H}{(\partial P)_H} = \frac{-(\partial H)_T}{-(\partial H)_P} = \frac{-(-V + TV\alpha)}{-C_P} = \frac{V(T\alpha - 1)}{C_P}.</math>
+* '''גז אידיאלי:''' <math>\alpha = 1/T</math>, ולכן <math>\mu_{JT} = 0</math>: אין קירור בוויסות. כל אפקט ג'ול–תומסון נובע מסטייה מגז אידיאלי.
+* '''גז ואן דר ואלס בצפיפות נמוכה:''' מפתחים את [[משוואת ואן דר ואלס]] לסדר ראשון בקבועים a ו-b: <math>V \approx nRT/P + n(b - a/RT)</math>. גוזרים לפי T: <math>(\partial V/\partial T)_P = nR/P + na/RT^2</math>, ולכן <math>TV\alpha - V = T(\partial V/\partial T)_P - V = n(2a/RT - b)</math> (האיבר <math>nRT/P</math> מצטמצם, ו-<math>na/RT</math> מופיע פעמיים). התוצאה למול: <math>\mu_{JT} \approx (2a/RT - b)/C_{P,m}</math>, והגז מתקרר (<math>\mu_{JT} > 0</math>) מתחת ל'''טמפרטורת ההיפוך''' <math>T_{inv} = 2a/Rb</math>.
+'''דוגמה מחושבת: חנקן.''' <math>a = 0.1370</math> Pa m<sup>6</sup>/mol<sup>2</sup>, <math>b = 3.87\times10^{-5}</math> מ"ק למול, <math>C_{P,m} = 29.12</math> J/(mol K). ב-300 K: <math>2a/RT = 2\times0.1370/(8.3145\times300) = 1.0985\times10^{-4}</math>; פחות b נותן <math>7.12\times10^{-5}</math> מ"ק למול; חלקי 29.12 נותן <math>2.44\times10^{-6}</math> K/Pa, כלומר '''0.244 K לבר'''. משוואת המצב המדויקת של חנקן (Span ועמיתיו, 2000) נותנת 0.212 K לבר: קירוב ואן דר ואלס נכון בסדר הגודל וגבוה בכ-15%. טמפרטורת ההיפוך לפי ואן דר ואלס היא <math>2\times0.1370/(8.3145\times3.87\times10^{-5}) = 852</math> K, ולפי משוואת המצב המדויקת בלחץ 1 בר כ-610 K (הלוח האמצעי באיור).
+'''דוגמה: מים נוזליים.''' עם המספרים שלמעלה, <math>T\alpha - 1 = 298.15\times2.5729\times10^{-4} - 1 = -0.9233</math>, ולכן <math>\mu_{JT} = 1.8068\times10^{-5}\times(-0.9233)/75.33 = -2.21\times10^{-7}</math> K/Pa: מים שמווסתים מ-100 בר ל-1 בר '''מתחממים''' בכ-0.22 מעלות. כאן האנרגיה שמשתחררת היא בעיקר עבודת הלחץ <math>V\,dP</math>, כי הנוזל כמעט אינו מתפשט.
+
+=== דחיסות אדיאבטית ומהירות הקול ===
+מהירות הקול נקבעת בדחיסה אדיאבטית (הגל מהיר מכדי שחום יספיק לזרום), <math>c^2 = (\partial P/\partial\rho)_S = 1/(\rho\beta_S)</math>, כאשר <math>\beta_S = -(1/V)(\partial V/\partial P)_S</math>. מהטבלה:
+:<math>\left(\frac{\partial V}{\partial P}\right)_S = \frac{(\partial V)_S}{(\partial P)_S}.</math>
+נחשב כל חלק בנפרד: <math>(\partial V)_S = -(\partial S)_V = C_PV\beta_T/T - V^2\alpha^2</math>, ו-<math>(\partial P)_S = -(\partial S)_P = -C_P/T</math>. במנה:
+:<math>\left(\frac{\partial V}{\partial P}\right)_S = \frac{C_PV\beta_T/T - V^2\alpha^2}{-C_P/T} = -V\beta_T + \frac{TV^2\alpha^2}{C_P}, \qquad \beta_S = \beta_T - \frac{TV\alpha^2}{C_P}.</math>
+בשילוב עם התוצאה של <math>C_P - C_V</math> מקבלים את היחס האלגנטי <math>\beta_T/\beta_S = C_P/C_V = \gamma</math>: <math>\beta_S = \beta_T\left(1 - \frac{TV\alpha^2}{C_P\beta_T}\right) = \beta_T\frac{C_P - (C_P - C_V)}{C_P} = \beta_T\frac{C_V}{C_P}</math>.
+
+'''דוגמה מחושבת: מהירות הקול במים ב-25 מעלות.''' לכל ק"ג: <math>T\alpha^2/(\rho c_P) = 298.15\times(2.5729\times10^{-4})^2/(997.048\times4181.3) = 4.734\times10^{-12}</math> Pa<sup>−1</sup>. לכן <math>\beta_S = 4.5246\times10^{-10} - 0.0473\times10^{-10} = 4.4773\times10^{-10}</math> Pa<sup>−1</sup>, ו-
+:<math>c = \frac{1}{\sqrt{997.048\times4.4773\times10^{-10}}} = \frac{1}{\sqrt{4.4641\times10^{-7}}} = 1496.7\ \text{m/s},</math>
+בהתאמה מלאה למהירות הקול הנמדדת במים טהורים ב-25 מעלות (1496.7 m/s, דל גרוסו ומאדר 1972). אילו השתמשנו בדחיסות האיזותרמית (כמו [[אייזק ניוטון|ניוטון]] באוויר), היינו מקבלים 1488.9 m/s, נמוך ב-7.8 m/s. במים התיקון קטן (כי <math>\gamma = 1.0106</math>), ובאוויר הוא גדול: <math>\sqrt{1.4} = 1.18</math>, הפער המפורסם בין נוסחת ניוטון לנוסחת [[פייר-סימון לפלס|לפלס]].
+
+=== דוגמאות נוספות ===
+* '''הלחץ הפנימי:''' <math>(\partial U/\partial V)_T = (\partial U)_T/(\partial V)_T = (TV\alpha - PV\beta_T)/(V\beta_T) = T\alpha/\beta_T - P</math>. לגז אידיאלי <math>T(1/T)P - P = 0</math> (חוק ג'ול). למים ב-25 מעלות: <math>298.15\times2.5729\times10^{-4}/4.5246\times10^{-10} - 101325 = 1.69\times10^8</math> Pa, כלומר כ-1700 אטמוספרות: מדד לכוחות המשיכה בין המולקולות.
+* '''קירור בהתפשטות אדיאבטית:''' <math>(\partial T/\partial P)_S = (\partial T)_S/(\partial P)_S = -(\partial S)_T/(-(\partial S)_P) = V\alpha/(C_P/T) = TV\alpha/C_P</math>. למים: <math>298.15\times1.8068\times10^{-5}\times2.5729\times10^{-4}/75.33 = 1.84\times10^{-8}</math> K/Pa, כלומר 0.018 מעלות לכל 10 בר. בגז אידיאלי זה נותן <math>V/C_P = R T/(PC_{P,m})</math>, שמוביל ל-<math>T \propto P^{R/C_P}</math> בהתפשטות אדיאבטית.
+* '''קשר בין <math>(\partial G/\partial T)_V</math> לגדלים מדידים:''' <math>(\partial G)_V/(\partial T)_V = (SV\beta_T - V^2\alpha)/(-V\beta_T) = -S + V\alpha/\beta_T</math>.
+
+== היסטוריה ==
+ברידג'מן פרסם את "אוסף שלם של נוסחאות תרמודינמיות" ב-1914 ב-Physical Review, כחלק מעבודתו על תכונות החומר בלחצים גבוהים (עבודה שזיכתה אותו ב[[פרס נובל לפיזיקה]] ב-1946); במדידות אלה הוא היה צריך לעבור כל הזמן בין נגזרות שונות. לואיס ורנדל כללו שיטה דומה בספרם על תרמודינמיה (1923). שו (1935) הראה שהסימנים של ברידג'מן הם יעקוביאנים, וכך הסביר מדוע השיטה תמיד עובדת והרחיב אותה למערכות עם יותר משתנים.
+
+== אימות ==
+החישובים נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/BridgmanEquations.lean BridgmanEquations.lean]. בקובץ מוגדר היעקוביאן כדטרמיננטה של הנגזרות לפי T ו-P, עם יחס מקסוול מובנה, ומוכחים באופן מדויק: האנטי-סימטריה; <math>(\partial U)_V = TV^2\alpha^2 - C_PV\beta_T</math>; <math>C_P - C_V = TV\alpha^2/\beta_T</math>; מקדם ג'ול–תומסון <math>V(T\alpha - 1)/C_P</math>; הדחיסות האדיאבטית; יחס מאייר ו-<math>\mu_{JT} = 0</math> לגז אידיאלי; ו-<math>C_P - C_V</math> של מים ב-25 מעלות בין 0.787 ל-0.789 J/(mol K). '''האקסיומה הניסיונית''' היחידה היא מהירות הקול במים ב-25 מעלות, 1496.7 m/s, עם פס שגיאה '''שלנו''' של ±0.5 m/s (לא הפס שפורסם); מוכח שהחישוב מ-<math>\beta_S</math> נופל בתוכו, ושהערך האיזותרמי (1488.9 m/s) נופל מחוצה לו. יש לציין בהגינות שהקלטים <math>\rho, c_P, \alpha, \beta_T</math> לקוחים מנוסחת IAPWS-95, שהותאמה בעצמה גם למדידות מהירות קול, ולכן זו בדיקת עקביות של הזהות עם המדידה ולא חיזוי בלתי תלוי.
+
+== ראו גם ==
+* [[יחסי מקסוול]]
+* [[פוטנציאל תרמודינמי]]
+* [[דיפרנציאל מדויק]]
+* [[יעקוביאן]]
+* [[תהליך ג'ול–תומסון]]
+* [[קיבול חום]]
+
+== מקורות ==
+* P. W. Bridgman, "A complete collection of thermodynamic formulas", ''Physical Review'' 3 (1914) 273–281.
+* P. W. Bridgman, ''A Condensed Collection of Thermodynamic Formulas'', Harvard University Press, 1925.
+* G. N. Lewis, M. Randall, ''Thermodynamics and the Free Energy of Chemical Substances'', McGraw-Hill, 1923.
+* A. N. Shaw, "The derivation of thermodynamical relations for a simple system", ''Philosophical Transactions of the Royal Society A'' 234 (1935) 299–328.
+* V. A. Del Grosso, C. W. Mader, "Speed of sound in pure water", ''Journal of the Acoustical Society of America'' 52 (1972) 1442–1446.
+* W. Wagner, A. Pruß, "The IAPWS formulation 1995 for the thermodynamic properties of ordinary water substance", ''Journal of Physical and Chemical Reference Data'' 31 (2002) 387.
+* R. Span ועמיתיו, "A reference equation of state for the thermodynamic properties of nitrogen", ''Journal of Physical and Chemical Reference Data'' 29 (2000) 1361.
+* H. B. Callen, ''Thermodynamics and an Introduction to Thermostatistics'', Wiley, 1985, פרק 7.
+
+[[קטגוריה:תרמודינמיקה]]
+[[קטגוריה:משוואות בפיזיקה]]

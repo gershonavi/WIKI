@@ -2457,3 +2457,9 @@
 - The article's equations are rendered as unnumbered images/placeholders in some views; several numbered equations (e.g. the first integral) are given without stating that the first integral equals the axial force F/(2πγ), which is the key physical interpretation (suggest adding).
 - The Plateau sequence is presented without stating where attraction changes to repulsion; for an axisymmetric bridge the axial force F = 2πγ y/√(1+y'²) − πy²Δp vanishes exactly for the spherical bridge (suggest adding).
 - Status: proposed, not yet edited.
+
+## 675. Bridgman's thermodynamic equations
+- The article never explains what the symbol (∂x)_z means; it should state that it is the Jacobian ∂(x,z)/∂(T,P) (Shaw 1935), which is what makes the quotient rule valid.
+- The lead says the second derivatives can be expressed with "three material properties" but the table mixes α, κ_T and the raw derivatives (∂V/∂T)_P, (∂V/∂P)_T; the relation (∂V/∂T)_P = Vα, (∂V/∂P)_T = −Vκ_T should be stated.
+- The article has no reference to Bridgman's original paper (Phys. Rev. 3, 273 (1914)).
+- Status: proposed, not yet edited.
