@@ -2516,3 +2516,8 @@
 - History: Hanbury Brown and Twiss's 1956 optical result (Sirius, 0.0068″ ± 0.0005″) is not mentioned, though intensity interferometry is credited to them.
 - GGLP (1960): the article should give the full names (Gerson and Sulamith Goldhaber, Wonyong Lee, Abraham Pais) and say that the effect showed up as a smaller opening angle for like-sign pion pairs.
 - Status: proposed, not yet edited.
+
+## 686. Cassie's law
+- The wettability thresholds (hydrophilic / hydrophobic / superhydrophobic) are stated without making clear that "superhydrophobic" also requires low contact-angle hysteresis (roll-off), not only θ > 150°; the cited Law (2014) emphasises this.
+- The article does not give the energy derivation (contact-line displacement) or the Wenzel/Cassie crossover condition cos θ_c = (φ − 1)/(r − φ), which explains when the Cassie–Baxter state is only metastable; suggest adding.
+- Status: proposed, not yet edited.

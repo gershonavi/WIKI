@@ -37450,6 +37450,38 @@ def _xb94():
     plt.tight_layout()
     save('XB94-1-bose-einstein-correlations')
 
+@fig('XE08-1-cassie-law')
+def _xe08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t1 = np.deg2rad(30); t2 = np.deg2rad(110)
+    f = np.linspace(0, 1, 200)
+    ax[0].plot(f * 100, np.degrees(np.arccos(f * np.cos(t2) + (1 - f) * np.cos(t1))), color=BLUE, lw=2, label='Cassie: cos = f cos 110 + (1-f) cos 30')
+    ax[0].plot(f * 100, f * 110 + (1 - f) * 30, color='gray', ls=':', label='naive average of angles')
+    a50 = np.degrees(np.arccos(0.5 * np.cos(t2) + 0.5 * np.cos(t1)))
+    ax[0].plot([50], [a50], 'ko'); ax[0].annotate('50/50: %.1f deg (average of angles: 70)' % a50, (50, a50), textcoords='offset points', xytext=(8, -14), fontsize=8)
+    ax[0].set_xlabel('area fraction of the hydrophobic component (%)'); ax[0].set_ylabel('apparent contact angle (deg)')
+    ax[0].set_title('Chemically patterned flat surface'); ax[0].legend(fontsize=8)
+    phi = np.linspace(0.005, 1, 300)
+    for ty, c in [(100, GREEN), (110, BLUE), (120, RED)]:
+        cy = np.cos(np.deg2rad(ty))
+        ax[1].plot(phi, np.degrees(np.arccos(phi * (cy + 1) - 1)), color=c, lw=2, label='Young angle %d deg' % ty)
+    ax[1].axhline(150, color='gray', ls='--', label='superhydrophobic, 150 deg')
+    ax[1].plot([1 / 9], [157.96], 'ko'); ax[1].annotate('pillars, phi = 1/9: 158 deg', (1 / 9, 157.96), textcoords='offset points', xytext=(10, 5), fontsize=8)
+    ax[1].set_xlabel('solid fraction phi under the drop'); ax[1].set_ylabel('apparent contact angle (deg)')
+    ax[1].set_title('Cassie-Baxter: drop on air pockets'); ax[1].legend(fontsize=8, loc='lower left'); ax[1].set_ylim(90, 180)
+    ty = np.linspace(90.01, 179.9, 400); cy = np.cos(np.deg2rad(ty))
+    r, ph = 17 / 9, 1 / 9
+    w = np.clip(r * cy, -1, 1); cb = ph * (cy + 1) - 1
+    ax[2].plot(ty, np.degrees(np.arccos(w)), color=RED, lw=2, label='Wenzel, r = 17/9')
+    ax[2].plot(ty, np.degrees(np.arccos(cb)), color=BLUE, lw=2, label='Cassie-Baxter, phi = 1/9')
+    ax[2].plot(ty, ty, color='gray', ls=':', label='flat surface')
+    ax[2].axvline(120, color='k', ls='--', label='crossover: cos = (phi-1)/(r-phi) = -1/2')
+    ax[2].text(92, 128, 'Cassie metastable\n(Wenzel favoured)', fontsize=8); ax[2].text(150, 128, 'Cassie stable', fontsize=8)
+    ax[2].set_xlabel('Young contact angle (deg)'); ax[2].set_ylabel('apparent contact angle (deg)')
+    ax[2].set_title('Wenzel vs Cassie on a pillar array'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XE08-1-cassie-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

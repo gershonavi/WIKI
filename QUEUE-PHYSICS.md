@@ -833,7 +833,7 @@
 - [x] Carbon-burning process
 - [ ] Carrier generation and recombination
 - [x] Carrier lifetime
-- [ ] Cassie's law
+- [x] Cassie's law
 - [ ] Cassini's laws
 - [ ] Cat state
 - [ ] Categorical quantum mechanics
