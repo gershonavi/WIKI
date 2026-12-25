@@ -36893,6 +36893,44 @@ def _xb89():
     plt.tight_layout()
     save('XB89-1-bootstrap-model')
 
+@fig('XB90-1-born-reciprocity')
+def _xb90():
+    from numpy.polynomial.hermite import hermval
+    from math import factorial
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2*np.pi, 200)
+    for r in [0.5, 1.0, 1.5]:
+        ax[0].plot(r*np.cos(t), r*np.sin(t), color=BLUE, lw=1)
+    ax[0].plot([], [], color=BLUE, label='oscillator orbits (invariant)')
+    xs = np.linspace(-1.8, 1.8, 10)
+    ax[0].plot(xs, 0.8*np.ones_like(xs), color=RED, lw=2, label='free particle, p = 0.8')
+    ax[0].plot(0.8*np.ones_like(xs), -xs, '--', color=RED, lw=2, label='after (x, p) -> (p, -x)')
+    ax[0].annotate('', xy=(0.6, -0.6), xytext=(0.6, 0.6), arrowprops=dict(arrowstyle='->', color='gray', connectionstyle='arc3,rad=-0.5'))
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('x'); ax[0].set_ylabel('p'); ax[0].legend(fontsize=7, loc='lower left')
+    ax[0].set_title('Quarter turn in phase space')
+    x = np.linspace(-6, 6, 2001); dx = x[1]-x[0]
+    pgrid = np.linspace(-5, 5, 41)
+    for n, c in [(0, BLUE), (1, RED), (2, GREEN), (3, ORANGE)]:
+        cf = np.zeros(n+1); cf[n] = 1
+        psi = hermval(x, cf)*np.exp(-x**2/2)/np.sqrt(2**n*factorial(n)*np.sqrt(np.pi))
+        ax[1].plot(x, psi + 0.0*n, color=c, lw=1.2, label='psi_%d' % n)
+        F = np.array([(psi*np.exp(-1j*p*x)).sum()*dx/np.sqrt(2*np.pi) for p in pgrid])
+        val = (F/((-1j)**n)).real
+        ax[1].plot(pgrid, val, 'o', color=c, ms=3)
+    ax[1].set_xlim(-5, 5); ax[1].set_xlabel('x  (dots: Fourier transform / (-i)^n, at p)')
+    ax[1].set_title('Hermite functions are Fourier eigenfunctions'); ax[1].legend(fontsize=8)
+    R = np.logspace(-0.8, 0.8, 300)
+    for (n, w), c in [((1, 0), BLUE), ((0, 1), RED), ((1, 1), GREEN), ((2, 0), ORANGE), ((0, 2), 'gray')]:
+        ax[2].plot(R, (n/R)**2 + (w*R)**2, color=c, label='(n, w) = (%d, %d)' % (n, w))
+    ax[2].axvline(1, color='k', ls=':', lw=0.8)
+    ax[2].set_xscale('log'); ax[2].set_yscale('log'); ax[2].set_ylim(0.05, 50)
+    from matplotlib.ticker import NullFormatter
+    ax[2].xaxis.set_minor_formatter(NullFormatter())
+    ax[2].set_xlabel('R / sqrt(alpha\')'); ax[2].set_ylabel('M^2 alpha\' (momentum + winding part)')
+    ax[2].set_title('T-duality: symmetric under R -> alpha\'/R'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XB90-1-born-reciprocity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

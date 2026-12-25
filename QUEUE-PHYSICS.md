@@ -781,7 +781,7 @@
 - [x] Bohr–Sommerfeld model
 - [x] Boltzmann relation
 - [x] Bootstrap model
-- [ ] Born reciprocity
+- [x] Born reciprocity
 - [ ] Born series
 - [ ] Borrmann effect
 - [ ] Bose–Einstein condensation of polaritons

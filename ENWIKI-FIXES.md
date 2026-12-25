@@ -2423,3 +2423,10 @@
 - Motivation: "The only fully successful implementation of the program required … the narrow resonance approximation" should name the result, the Veneziano amplitude Γ(−α(s))Γ(−α(t))/Γ(−α(s)−α(t)), and its duality property.
 - Zachariasen–Zemach (1962): the article says they "derived the mass of the rho meson to reasonable precision" without saying how (self-consistent ρ exchange producing the ρ resonance in ππ scattering).
 - Status: proposed, not yet edited.
+
+## 670. Born reciprocity
+- "Born noticed a symmetry among configuration space and momentum space representations of a free particle, in that its wave function description is invariant to x → p, p → −x" — for a free particle H = p²/2m is not invariant (it becomes x²/2m); the symmetric case is the harmonic oscillator (with x → p/mω, p → −mωx), whose eigenfunctions are Fourier eigenfunctions.
+- "the transformation x → p and p → −x leaves invariant the Hamilton equations" — the transformation is canonical (Poisson bracket {p, −x} = 1), so Hamilton's equations keep their form for the transformed Hamiltonian; the Hamiltonian itself is invariant only if it is symmetric in x and p. The article should say why the minus sign is needed.
+- "the notion an invariant (quantum) metric operator x_k x^k + p_k p^k" (missing "of"), and the expression is dimensionally inconsistent without a fundamental length/momentum scale.
+- Caianiello's maximal acceleration is mentioned without its formula (a_max = 2mc³/ħ).
+- Status: proposed, not yet edited.
