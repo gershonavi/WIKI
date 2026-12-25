@@ -37957,6 +37957,43 @@ def _xe12():
     plt.tight_layout()
     save('XE12-1-cathodoluminescence')
 
+@fig('XC05-1-bubble-physics')
+def _xc05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    s, rho, P0 = 0.0720, 998.0, 101325.0
+    R = np.logspace(-7, -1, 300)
+    ax[0].loglog(R*1e3, 2*s/R, color=BLUE, label='air bubble in water: 2 sigma / R')
+    ax[0].loglog(R*1e3, 4*0.025/R, color=ORANGE, label='soap bubble in air: 4 sigma / R (sigma = 0.025)')
+    ax[0].axhline(P0, color='gray', ls=':', label='1 atm')
+    ax[0].set_xlabel('radius R (mm)'); ax[0].set_ylabel('excess pressure inside (Pa)')
+    ax[0].set_title('Young-Laplace pressure'); ax[0].legend(fontsize=8)
+    R = np.logspace(-6, -2, 300)
+    fm = np.sqrt(3*1.4*P0/rho)/(2*np.pi*R)
+    fa = np.sqrt((3*1.4*(P0 + 2*s/R) - 2*s/R)/rho)/(2*np.pi*R)
+    fi = np.sqrt((3*1.0*(P0 + 2*s/R) - 2*s/R)/rho)/(2*np.pi*R)
+    ax[1].loglog(R*1e3, fm, color=BLUE, label='Minnaert (adiabatic, no surface tension)')
+    ax[1].loglog(R*1e3, fa, color=RED, ls='--', label='adiabatic + surface tension')
+    ax[1].loglog(R*1e3, fi, color=GREEN, ls=':', label='isothermal + surface tension')
+    ax[1].plot([1.0], [3287], 'o', color=INK); ax[1].annotate('R = 1 mm: 3.3 kHz', (1.0, 3287), textcoords='offset points', xytext=(8, 8), fontsize=8)
+    ax[1].set_xlabel('radius R (mm)'); ax[1].set_ylabel('natural frequency f (Hz)')
+    ax[1].set_title('Breathing-mode resonance of a bubble'); ax[1].legend(fontsize=7, loc='upper right')
+    # Rayleigh collapse of an empty cavity: R Rdd + 1.5 Rd^2 = -dp/rho
+    dp = 1e5; R0 = 1e-3
+    tR = 0.915*R0*np.sqrt(rho/dp)
+    y = np.array([R0, 0.0]); dt = tR/20000; ts = [0.0]; Rs = [R0]; t = 0.0
+    while y[0] > 0.02*R0:
+        Rr, V = y
+        a_ = (-dp/rho - 1.5*V**2)/Rr
+        V = V + a_*dt; Rr = Rr + V*dt; t += dt
+        y = np.array([Rr, V]); ts.append(t); Rs.append(Rr)
+    ts = np.array(ts); Rs = np.array(Rs)
+    ax[2].plot(ts*1e6, Rs*1e3, color=BLUE, label='Rayleigh equation (numerical)')
+    ax[2].axvline(tR*1e6, color=RED, ls='--', label='t_c = 0.915 R0 sqrt(rho/dp) = 91 us')
+    ax[2].set_xlabel('time (us)'); ax[2].set_ylabel('R (mm)')
+    ax[2].set_title('Collapse of a 1 mm cavity, dp = 1 bar'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XC05-1-bubble-physics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

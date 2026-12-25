@@ -2593,3 +2593,8 @@
 - "a cascade of up to 103 secondary electrons" — the exponent is lost: it should read 10³ (about 10³ electron–hole pairs per 10 keV primary electron, from E_b(1−γ)/E_eh).
 - The statement that secondary electrons excite valence electrons "when their kinetic energy is about three times the band gap" conflates the ionisation threshold with the mean pair-creation energy; Klein's rule E_eh ≈ (14/5)E_g + (0.5–1) eV refers to the average energy spent per pair, while the threshold is lower.
 - Status: proposed, not yet edited.
+
+## 700. Bubble (physics)
+- The pulsation paragraph says large bubbles pulsate adiabatically and small ones isothermally, but the displayed small-bubble formula should then use the polytropic exponent (κ = 1 for isothermal) rather than the specific-heat ratio γ; worth checking that the symbol matches the text.
+- The article does not give the Young–Laplace pressure 2σ/R, which explains both the spherical shape and the fast dissolution of small bubbles.
+- Status: proposed, not yet edited.
