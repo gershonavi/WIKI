@@ -38702,6 +38702,41 @@ def _xc17():
     plt.tight_layout()
     save('XC17-1-canonical-quantization')
 
+@fig('XE18-1-cauchy-equation')
+def _xe18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def sell(l, B, C):
+        l2 = l * l
+        return np.sqrt(1 + sum(b * l2 / (l2 - c) for b, c in zip(B, C)))
+    BK7 = ([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653])
+    l = np.linspace(0.32, 2.2, 500)
+    n = sell(l, *BK7)
+    ax[0].plot(l, n, color='k', lw=2, label='BK7, Sellmeier (Schott)')
+    ax[0].plot(l, 1.5046 + 0.00420 / l**2, color=BLUE, ls='--', lw=2, label='Cauchy: 1.5046 + 0.00420 / lambda^2')
+    ax[0].plot(l, 1.50433 + 0.0043475 / l**2 - 1.8468e-5 / l**4, color=RED, ls=':', lw=2, label='Cauchy, 3 terms (fit 0.4-0.7 um)')
+    ax[0].axvspan(0.38, 0.75, color='gold', alpha=0.15)
+    ax[0].plot([0.5875618], [1.5168], 'ko'); ax[0].annotate('n_d = 1.5168', (0.5876, 1.5168), textcoords='offset points', xytext=(8, 8), fontsize=8)
+    ax[0].set_xlabel('vacuum wavelength (um)'); ax[0].set_ylabel('refractive index'); ax[0].set_title('Normal dispersion of BK7 glass'); ax[0].legend(fontsize=8)
+    ax[1].plot(l, (1.5046 + 0.00420 / l**2 - n) * 1e4, color=BLUE, lw=2, label='2-term Cauchy - Sellmeier')
+    ax[1].plot(l, (1.50433 + 0.0043475 / l**2 - 1.8468e-5 / l**4 - n) * 1e4, color=RED, lw=2, label='3-term Cauchy - Sellmeier')
+    ax[1].axvspan(0.38, 0.75, color='gold', alpha=0.15, label='visible')
+    ax[1].axhline(0, color='k', lw=0.8); ax[1].set_ylim(-5, 60)
+    ax[1].set_xlabel('vacuum wavelength (um)'); ax[1].set_ylabel('error in n (units of 1e-4)'); ax[1].set_title('Cauchy fails in the infrared'); ax[1].legend(fontsize=8, loc='upper left')
+    names = ['fused silica', 'BK7', 'K5', 'BaK4', 'BaF10', 'SF10']
+    A = [1.4580, 1.5046, 1.5220, 1.5690, 1.6700, 1.7280]; B = [0.00354, 0.00420, 0.00459, 0.00531, 0.00743, 0.01342]
+    nd = [1.45846, 1.51680, 1.52249, 1.56883, 1.67003, 1.72825]
+    ld = 0.5875618
+    err = [(a + b / ld**2 - m) * 1e3 for a, b, m in zip(A, B, nd)]
+    cols = [GREEN if abs(e) < 0.5 else RED for e in err]
+    ax[2].bar(names, err, color=cols)
+    for i, e in enumerate(err):
+        ax[2].text(i, e + 0.8, '%+.1f' % e, ha='center', fontsize=8)
+    ax[2].set_ylabel('A + B / lambda_d^2 - catalogue n_d (units of 1e-3)')
+    ax[2].set_title('Check of the English-Wikipedia coefficient table'); ax[2].set_ylim(-2, 45)
+    ax[2].tick_params(axis='x', labelsize=8)
+    plt.tight_layout()
+    save('XE18-1-cauchy-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

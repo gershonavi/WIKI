@@ -843,7 +843,7 @@
 - [x] Cauchy momentum equation
 - [x] Cauchy number
 - [x] Cauchy surface
-- [ ] Cauchy's equation
+- [x] Cauchy's equation
 - [ ] Causal contact
 - [ ] Causal fermion systems
 - [ ] Causal perturbation theory
