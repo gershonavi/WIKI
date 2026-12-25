@@ -34,7 +34,7 @@ theorem ellipticity_tanh (k AR AL : ℝ) :
   have hd : 0 < Real.exp u + Real.exp (-u) := by positivity
   rw [h1, h2, Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq]
   field_simp
-  ring
+  try ring
 
 theorem molar_ellipticity_scale (de : ℝ) : 100 * (32.98 * de) = 3298 * de := by ring
 
