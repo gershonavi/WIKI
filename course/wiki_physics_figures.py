@@ -41570,6 +41570,38 @@ def _xg13():
     plt.tight_layout()
     save('XG13-1-boycott-effect')
 
+@fig('XJ29-1-polytropic-gas')
+def _xj29():
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def solve(N, xmax=20):
+        def f(x, y): return [y[1], -np.maximum(y[0], 0)**N - 2*y[1]/x]
+        x0 = 1e-6
+        ev = lambda x, y: y[0]; ev.terminal = True; ev.direction = -1
+        s = solve_ivp(f, [x0, xmax], [1 - x0**2/6, -x0/3], events=ev, rtol=1e-10, atol=1e-12, dense_output=True, max_step=0.02)
+        return s
+    cols = {0: 'gray', 1: BLUE, 1.5: GREEN, 3: RED, 5: 'purple'}
+    for N in [0, 1, 1.5, 3, 5]:
+        s = solve(N)
+        ax[0].plot(s.t, s.y[0], color=cols[N], label=f'N = {N}')
+        if N != 5:
+            x1 = s.t_events[0][0]
+            r = s.t/x1
+            ax[1].plot(r, np.maximum(s.y[0], 0)**N, color=cols[N], label=f'N = {N}')
+    ax[0].axhline(0, color='black', lw=0.5); ax[0].set_xlim(0, 12); ax[0].set_ylim(-0.3, 1.05)
+    ax[0].set_xlabel('xi'); ax[0].set_ylabel('theta'); ax[0].set_title('Lane-Emden solutions'); ax[0].legend(fontsize=8)
+    ax[1].set_xlabel('r / R'); ax[1].set_ylabel('rho / rho_c'); ax[1].set_title('Density profiles'); ax[1].legend(fontsize=8)
+    Ns = np.linspace(0, 4.5, 40); ratio = []
+    for N in Ns:
+        s = solve(N, 200)
+        x1 = s.t_events[0][0]; d = s.y_events[0][0][1]
+        ratio.append(-x1/(3*d))
+    ax[2].semilogy(Ns, ratio, color=BLUE)
+    ax[2].plot([0, 1, 1.5, 3], [1, np.pi**2/3, 5.991, 54.18], 'o', color=RED)
+    ax[2].set_xlabel('polytropic index N'); ax[2].set_ylabel('rho_c / mean rho'); ax[2].set_title('Central condensation')
+    plt.tight_layout()
+    save('XJ29-1-polytropic-gas')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

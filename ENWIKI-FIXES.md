@@ -3171,3 +3171,8 @@ Status: proposed, not yet edited.
 ## 807. Эффект Бойкотта
 (ru.wikipedia) The ru.wikipedia article "Эффект Бойкотта" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from Boycott (Nature 1920), the PNK model (Ponder 1925; Nakamura & Kuroda 1937) and Acrivos & Herbolzheimer (J. Fluid Mech. 1979).
 Status: proposed, not yet edited.
+
+## 808. Политропный газ
+- (ru.wikipedia) The article should derive the Lane–Emden equation from hydrostatic equilibrium and the polytropic law step by step (including the length scale a² = (N+1)Kρ_c^{1/N−1}/4πG) and give the exact N = 0, 1, 5 solutions with ξ₁ and ρ_c/ρ̄ (1, π²/3, ∞).
+- (ru.wikipedia) A worked N = 3 solar model (ρ_c = 54.18 ρ̄ ≈ 76 g/cm³, p_c ≈ 1.25e16 Pa, T_c ≈ 1.2e7 K vs. the standard solar model) and the Chandrasekhar-mass argument would make the applications concrete.
+- Status: proposed, not yet edited.
