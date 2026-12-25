@@ -2326,6 +2326,6 @@
 - The ringdown formula "h(t) = Σ A e^{−t/τ} cos(ωt+φ)" sums over modes without indices; A, τ, ω and φ should carry the mode labels (ℓ, m, n), otherwise the sum is a single repeated term.
 - "ω: Oscillation frequency" — ω here is the angular frequency (f = ω/2π); quoted QNM frequencies (e.g. ~250 Hz for GW150914) are f, not ω.
 - "dampening" (several times) should be "damping"; "a ring down" should be "a ringdown"; "spectrums" should be "spectra"; "mass and spin are only accounted for" should be "only mass and spin are accounted for"; caption: "after 2 black holes combine" should start with a capital letter.
-- GW150914 section: the data gave "real time gravitational wave data" is misleading (the analysis was offline), and "conclusively investigate the no-hair theorem" overstates the result: the companion paper (PRL 116, 221101) found consistency with the least-damped mode only; a no-hair test needs at least two modes, and the overtone evidence (Isi et al. 2019) came later and remains debated.
+- GW150914 section: the phrase "real time gravitational wave data" is misleading (the analysis was offline), and "conclusively investigate the no-hair theorem" overstates the result: the companion paper (PRL 116, 221101) found consistency with the least-damped mode only; a no-hair test needs at least two modes, and the overtone evidence (Isi et al. 2019) came later and remains debated.
 - The article omits GW250114 (2025), the first event where at least two modes were required by the data.
 - Status: proposed, not yet edited.
