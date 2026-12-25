@@ -42671,6 +42671,43 @@ def _xk11():
     plt.tight_layout()
     save('XK11-1-quantum-size-effect')
 
+@fig('XJ37-1-regular-thermal-regime')
+def _xj37():
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def mus(Bi, n=40):
+        out = []
+        for k in range(n):
+            lo, hi = k*np.pi + 1e-9, (k + 1)*np.pi - 1e-9
+            out.append(brentq(lambda m: 1 - m/np.tan(m) - Bi, lo, hi))
+        return np.array(out)
+    Bi = 5.0; mu = mus(Bi)
+    C = 4*(np.sin(mu) - mu*np.cos(mu))/(2*mu - np.sin(2*mu))
+    Fo = np.linspace(0.001, 0.6, 400)
+    def th(r):
+        s = np.zeros_like(Fo)
+        for c, m in zip(C, mu):
+            U = np.sinc(m*r/np.pi) if r > 0 else 1.0
+            s = s + c*U*np.exp(-m**2*Fo)
+        return s
+    ax[0].semilogy(Fo, th(0.0), color=BLUE, label='centre')
+    ax[0].semilogy(Fo, np.abs(th(1.0)), color=RED, label='surface')
+    ax[0].semilogy(Fo, C[0]*np.exp(-mu[0]**2*Fo), color=BLUE, ls=':', lw=0.8, label='first mode')
+    ax[0].set_xlabel('Fo = a t / R^2'); ax[0].set_ylabel('excess temperature (normalized)'); ax[0].set_title('Sphere, Bi = 5'); ax[0].legend(fontsize=8)
+    Bis = np.logspace(-2, 3, 200)
+    m1 = np.array([mus(b, 1)[0] for b in Bis])
+    ax[1].semilogx(Bis, m1, color=BLUE, label='mu1')
+    ax[1].semilogx(Bis, np.sqrt(3*Bis), color=RED, ls='--', label='sqrt(3 Bi)')
+    ax[1].axhline(np.pi, color='gray', ls=':', label='pi'); ax[1].set_ylim(0, 3.5)
+    ax[1].set_xlabel('Biot number'); ax[1].set_ylabel('first eigenvalue mu1'); ax[1].set_title('1 - mu cot mu = Bi'); ax[1].legend(fontsize=8)
+    ax[2].loglog(Bis, m1**2, color=BLUE, label='m R^2 / a = mu1^2')
+    ax[2].loglog(Bis, 3*Bis, color=RED, ls='--', label='lumped 3 Bi')
+    ax[2].axhline(np.pi**2, color='gray', ls=':', label='pi^2 (Kondratiev limit)')
+    ax[2].plot([0.0222], [0.2576**2], 'o', color=GREEN, label='steel ball in air')
+    ax[2].set_ylim(1e-2, 30); ax[2].set_xlabel('Biot number'); ax[2].set_title('Cooling rate'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ37-1-regular-thermal-regime')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

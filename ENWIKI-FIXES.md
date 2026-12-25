@@ -3332,3 +3332,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should give the two conditions for observing the effect explicitly — the confining dimension comparable to the carriers' de Broglie wavelength, and level spacing ΔE ≫ k_BT and ≫ ħ/τ — with a worked number (e.g. E₁ = π²ħ²/(2m*L²) ≈ 56 meV for a 10 nm GaAs well) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The change of the density of states with dimensionality (steps m*/(πħ²) in 2D, (E − E_n)^{−1/2} in 1D, δ-functions in 0D) and the Brus formula for quantum-dot gaps deserve a short section; the 2023 Nobel Prize in Chemistry (Ekimov, Brus, Bawendi) could be mentioned.
 - Status: proposed, not yet edited.
+
+## 846. Регулярные тепловые режимы
+- (ru.wikipedia) The eigenfunction argument behind the regular regime (higher modes decay as e^{−(m₂−m₁)t}) and the explicit sphere eigenvalue equation 1 − μ cot μ = Bi with its two Kondratiev limits (m = 3Bi·a/R² = hA/ρcV, and m∞ = π²a/R² = a/K) should be derived.
+- (ru.wikipedia) A worked example (steel ball R = 2 cm: m = 1.99e-3 s⁻¹ in air vs 0.296 s⁻¹ in a stirred bath) and the use of m∞ to measure thermal diffusivity (α-calorimeter) are missing.
+- Status: proposed, not yet edited.
