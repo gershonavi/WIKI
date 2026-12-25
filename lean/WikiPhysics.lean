@@ -891,3 +891,4 @@ import WikiPhysics.ThermalStress
 import WikiPhysics.BetatronRadiation
 import WikiPhysics.MoshinskyAtom
 import WikiPhysics.MechanicalEquivalentHeat
+import WikiPhysics.PlasmaDiffusion
