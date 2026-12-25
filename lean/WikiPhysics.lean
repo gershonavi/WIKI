@@ -855,3 +855,4 @@ import WikiPhysics.AcoustoelectronicInteraction
 import WikiPhysics.ThreeHalvesLaw
 import WikiPhysics.LammertExperiment
 import WikiPhysics.AnisotropicMagnetoresistance
+import WikiPhysics.NewtonViscosityLaw
