@@ -764,3 +764,4 @@ import WikiPhysics.BoundaryLayerThickness
 import WikiPhysics.CanonicalQuantumGravity
 import WikiPhysics.CausalFermionSystems
 import WikiPhysics.ChiralModel
+import WikiPhysics.BoussinesqWaterWaves
