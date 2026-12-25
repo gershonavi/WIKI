@@ -915,3 +915,4 @@ import WikiPhysics.LangmuirParadox
 import WikiPhysics.RayleighDisk
 import WikiPhysics.MatsubaraGreen
 import WikiPhysics.StaticSkinEffect
+import WikiPhysics.SchroederDiffuser
