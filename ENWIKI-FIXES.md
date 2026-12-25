@@ -2565,3 +2565,8 @@
 - The article gives no formulas; the canonical commutator [φ(x), π(y)] = iδ³(x − y) and [a_k, a†_k'] = (2π)³δ³(k − k') should be shown, with the Bose–Einstein occupation 1/(e^{βε} − 1) that follows.
 - The microcausality reason for commutators (an anticommutator of a scalar field is 2D(x − y), nonzero at spacelike separation) is not explained.
 - Status: proposed, not yet edited.
+
+## 695. Categorical quantum mechanics
+- The teleportation section only asserts that dagger compact structure gives "an elegant description of teleportation" without showing it; the one-line snake-equation derivation (Abramsky & Coecke 2004) would make the claim concrete.
+- The ZX-calculus paragraph says some versions are "complete for Clifford+T"; it should also mention that complete rule sets for all of qubit quantum mechanics were found in 2018 (Jeandel–Perdrix–Vilmart; Ng–Wang).
+- Status: proposed, not yet edited.

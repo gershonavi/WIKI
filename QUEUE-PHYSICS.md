@@ -836,7 +836,7 @@
 - [x] Cassie's law
 - [x] Cassini's laws
 - [x] Cat state
-- [ ] Categorical quantum mechanics
+- [x] Categorical quantum mechanics
 - [ ] Cathodoluminescence
 - [ ] Catoptrics
 - [ ] Cauchy horizon

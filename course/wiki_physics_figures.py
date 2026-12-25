@@ -37786,6 +37786,46 @@ def _xb96():
     plt.tight_layout()
     save('XB96-1-bosonic-field')
 
+@fig('XE11-1-categorical-qm')
+def _xe11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def cup(a, x0, x1, y, depth=0.5, col='k'):
+        t = np.linspace(0, np.pi, 60); xm = (x0 + x1) / 2; r = (x1 - x0) / 2
+        a.plot(xm - r * np.cos(t), y - depth * np.sin(t), color=col, lw=2.5)
+    def cap(a, x0, x1, y, depth=0.5, col='k'):
+        t = np.linspace(0, np.pi, 60); xm = (x0 + x1) / 2; r = (x1 - x0) / 2
+        a.plot(xm - r * np.cos(t), y + depth * np.sin(t), color=col, lw=2.5)
+    A = ax[0]
+    A.plot([0, 0], [0, 2], color='k', lw=2.5); cap(A, 0, 1, 2); A.plot([1, 1], [2, 1], color='k', lw=2.5)
+    cup(A, 1, 2, 1); A.plot([2, 2], [1, 3], color='k', lw=2.5)
+    A.text(2.6, 1.4, '=', fontsize=26); A.plot([3.4, 3.4], [0, 3], color='k', lw=2.5)
+    A.text(-0.3, 2.9, 'cap = effect <00| + <11|', fontsize=8, color=BLUE); A.text(0.7, 0.25, 'cup = state |00> + |11>', fontsize=8, color=RED)
+    A.set_xlim(-0.6, 4); A.set_ylim(-0.2, 3.3); A.axis('off'); A.set_title('Snake (yanking) equation of a compact category')
+    B = ax[1]
+    B.plot([0, 0], [0, 2], color=GREEN, lw=2.5); B.text(-0.35, -0.25, 'psi', fontsize=11, color=GREEN)
+    cup(B, 1, 2, 1, col='k'); B.plot([1, 1], [1, 2], color='k', lw=2.5); B.plot([2, 2], [1, 3.1], color='k', lw=2.5)
+    B.add_patch(plt.Rectangle((-0.3, 2.0), 1.6, 0.55, fc='white', ec=BLUE, lw=2)); B.text(0.05, 2.18, 'Bell effect i', fontsize=9, color=BLUE)
+    B.add_patch(plt.Rectangle((1.65, 2.5), 0.7, 0.45, fc='white', ec=ORANGE, lw=2)); B.text(1.72, 2.63, 'sigma_i', fontsize=9, color=ORANGE)
+    B.plot([0, 1, 2], [0.0, 0.5, 1.5], alpha=0)
+    B.text(2.7, 1.5, '=  1/2 x', fontsize=16); B.plot([4.3, 4.3], [0, 3.1], color=GREEN, lw=2.5); B.text(4.0, -0.25, 'psi', fontsize=11, color=GREEN)
+    B.text(-0.4, 3.25, 'each outcome i has probability (1/2)^2 = 1/4', fontsize=8)
+    B.set_xlim(-0.6, 5); B.set_ylim(-0.5, 3.5); B.axis('off'); B.set_title('Teleportation: the wire is yanked straight')
+    C = ax[2]
+    C.plot([0, 0], [0, 3], color='k', lw=2); C.plot([1, 1], [0, 3], color='k', lw=2)
+    C.add_patch(plt.Circle((0, 1.5), 0.22, fc='#7fd17f', ec='k', zorder=3)); C.add_patch(plt.Circle((1, 1.5), 0.22, fc='#f08080', ec='k', zorder=3))
+    C.plot([0, 1], [1.5, 1.5], color='k', lw=2, zorder=2)
+    C.text(-0.5, -0.35, 'control', fontsize=8); C.text(0.75, -0.35, 'target', fontsize=8)
+    C.text(1.5, 1.4, '= CNOT x sqrt 2', fontsize=13)
+    C.plot([3.4, 3.4], [0.2, 2.8], color='k', lw=2)
+    for y, col, lab in [(0.9, '#7fd17f', 'a'), (2.1, '#7fd17f', 'b')]:
+        C.add_patch(plt.Circle((3.4, y), 0.22, fc=col, ec='k', zorder=3)); C.text(3.7, y - 0.07, lab, fontsize=11)
+    C.text(3.9, 1.4, '=', fontsize=16)
+    C.plot([4.5, 4.5], [0.2, 2.8], color='k', lw=2); C.add_patch(plt.Circle((4.5, 1.5), 0.26, fc='#7fd17f', ec='k', zorder=3)); C.text(4.8, 1.43, 'a+b', fontsize=11)
+    C.text(3.0, -0.35, 'spider fusion: phases add', fontsize=8)
+    C.set_xlim(-0.7, 5.6); C.set_ylim(-0.6, 3.3); C.axis('off'); C.set_title('ZX-calculus: Z (green) and X (red) spiders')
+    plt.tight_layout()
+    save('XE11-1-categorical-qm')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
