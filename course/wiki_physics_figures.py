@@ -36297,6 +36297,32 @@ def xb73_birkeland_current():
     fig_.tight_layout()
     save('XB73-1-birkeland-current')
 
+@fig('XB74-1-birkhoff-em')
+def xb74_birkhoff_em():
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    k = 8.9875517923e9; Q = 1e-9
+    r = np.linspace(0.001, 0.05, 600)
+    for R, col in [(0.01, BLUE), (0.015, GREEN), (0.02, RED)]:
+        E = np.where(r < R, 0, k * Q / r**2)
+        a1.plot(r * 100, E / 1e3, color=col, lw=2, label='sphere radius %.1f cm' % (R * 100))
+    a1.set_ylim(0, 100); a1.set_xlabel('distance from centre r (cm)'); a1.set_ylabel('radial field E (kV/m)')
+    a1.set_title('Pulsating charged sphere, Q = 1 nC', fontsize=10); a1.legend(fontsize=8)
+    t = np.linspace(0, 3, 600)
+    a2.plot(t, 0 * t + k * Q / 0.03**2 / 1e3, color=BLUE, lw=2, label='spherical pulsation: field at r = 3 cm is constant')
+    a2.plot(t, 10 * np.cos(2 * np.pi * t), color=RED, lw=1.5, ls='--', label='oscillating dipole: radiation field (schematic units)')
+    a2.set_xlabel('time (periods of the pulsation)'); a2.set_ylabel('field (kV/m)')
+    a2.set_title('No monopole radiation', fontsize=10); a2.legend(fontsize=8, loc='lower right')
+    a2.set_ylim(-15, 15)
+    R = np.linspace(0.005, 0.05, 300)
+    a3.plot(R * 100, Q**2 / (8 * np.pi * 8.8541878128e-12 * R) * 1e6, color=BLUE, lw=2, label='field energy outside the sphere, Q^2/(8 pi eps0 R)')
+    for RR in [0.01, 0.02]:
+        U = Q**2 / (8 * np.pi * 8.8541878128e-12 * RR) * 1e6
+        a3.plot([RR * 100], [U], 'o', color=RED); a3.annotate('%.3f uJ' % U, (RR * 100, U), xytext=(5, 5), textcoords='offset points', fontsize=8)
+    a3.set_xlabel('sphere radius R (cm)'); a3.set_ylabel('energy (microjoule)')
+    a3.set_title('Energy goes into mechanical work, not radiation', fontsize=10); a3.legend(fontsize=8)
+    fig_.tight_layout()
+    save('XB74-1-birkhoff-em')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

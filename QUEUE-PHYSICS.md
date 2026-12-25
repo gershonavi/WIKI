@@ -765,7 +765,7 @@
 - [x] Biquaternion
 - [x] Bird flight
 - [x] Birkeland current
-- [ ] Birkhoff's theorem (electromagnetism)
+- [x] Birkhoff's theorem (electromagnetism)
 - [ ] Birkhoff's theorem (relativity)
 - [ ] Bivector
 - [ ] BKL singularity

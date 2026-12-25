@@ -2280,3 +2280,10 @@
 - The article gives no way to obtain the current from data; the standard relation ΔB = μ₀K across a sheet (≈ 0.24 A/m for 300 nT) and the flux-tube mapping j∥/B = const are missing.
 - See also: "Plasma cosmology claims that Birkeland currents happen at galactic level" should note that plasma cosmology is not accepted in mainstream cosmology.
 - Status: proposed, not yet edited.
+
+## 654. Birkhoff's theorem (electromagnetism)
+- Lie-derivative derivation: the step "E_i ε_jki dr_k = ε_jki E_k dr_i" renames the indices i ↔ k without changing the Levi-Civita symbol; the correct result is ε_jik E_k dr_i, so the conclusion should be V_j(E_i) = +ε_jki E_k (the components transform like r_i, as the next sentence says), not −ε_jki E_k.
+- The 2-form is written B = ε_ijk B_i dr_j ∧ dr_k; with the usual convention it needs a factor ½.
+- The Maxwell equations in forms list "⋆d⋆E = Ė"; Ampère–Maxwell involves B: ⋆d⋆B = Ė (in units μ₀ε₀ = 1).
+- First derivation: only the curl equations are used; the divergence equations, which give E = Q/(4πεr²) and B = 0 (no monopoles), are not mentioned, though they give the theorem its physical meaning (no monopole radiation).
+- Status: proposed, not yet edited.
