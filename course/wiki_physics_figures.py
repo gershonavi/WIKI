@@ -42260,6 +42260,32 @@ def _xh08():
     plt.tight_layout()
     save('XH08-1-open-system')
 
+@fig('XG20-1-dynamic-factor')
+def _xg20():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 3, 600)
+    ax[0].plot(t, 1 - np.cos(2 * np.pi * t), color=RED, lw=2, label='sudden load (undamped)')
+    ax[0].plot(t, 1 - np.exp(-0.05 * 2 * np.pi * t) * np.cos(2 * np.pi * t), color=BLUE, lw=2, label='sudden load, damping 5 %')
+    tr = np.linspace(0, 3, 600); ramp = np.where(tr < 1.5, tr / 1.5 - np.sin(2 * np.pi * tr) / (2 * np.pi * 1.5), 1 - (np.sin(2 * np.pi * tr) - np.sin(2 * np.pi * (tr - 1.5))) / (2 * np.pi * 1.5))
+    ax[0].plot(tr, ramp, color=GREEN, lw=2, label='slow ramp (1.5 periods)')
+    ax[0].axhline(1, color='k', ls=':'); ax[0].axhline(2, color='gray', ls='--')
+    ax[0].set_xlabel('time / natural period'); ax[0].set_ylabel('deflection / static deflection')
+    ax[0].set_title('Suddenly applied load: factor 2'); ax[0].legend(fontsize=8)
+    q = np.linspace(0, 200, 400)
+    ax[1].plot(q, 1 + np.sqrt(1 + q), color=BLUE, lw=2, label='k_d = 1 + sqrt(1 + 2h/delta_st)')
+    ax[1].plot(q, np.sqrt(q), color=RED, ls='--', lw=1.5, label='large-h limit sqrt(2h/delta_st)')
+    ax[1].plot([120], [12], 'ko'); ax[1].text(125, 10.5, 'beam example: 12', fontsize=8)
+    ax[1].set_xlabel('2h / delta_st'); ax[1].set_ylabel('dynamic factor k_d'); ax[1].set_title('Falling weight')
+    ax[1].legend(fontsize=8)
+    r = np.linspace(0, 3, 600)
+    for z, c in [(0.02, RED), (0.05, BLUE), (0.2, GREEN), (0.7, 'purple')]:
+        ax[2].plot(r, 1 / np.sqrt((1 - r**2)**2 + (2 * z * r)**2), color=c, lw=2, label='zeta = %.2f' % z)
+    ax[2].set_ylim(0, 15); ax[2].axhline(1, color='k', ls=':')
+    ax[2].set_xlabel('forcing / natural frequency'); ax[2].set_ylabel('dynamic factor'); ax[2].set_title('Harmonic forcing')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG20-1-dynamic-factor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

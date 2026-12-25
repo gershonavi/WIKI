@@ -3272,3 +3272,7 @@ Status: proposed, not yet edited.
 
 ## 831. Открытая система (физика)
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Prigogine, Breuer–Petruccione, Landau–Lifshitz) and no line-by-line comparison was possible.
+
+## 832. Коэффициент динамичности
+(ru.wikipedia) The ru.wikipedia article "Коэффициент динамичности" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from standard strength-of-materials and structural-dynamics references (Timoshenko; Belyaev; Chopra; Clough–Penzien).
+Status: proposed, not yet edited.
