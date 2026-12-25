@@ -40928,6 +40928,37 @@ def _xj17():
     plt.tight_layout()
     save('XJ17-1-shape-invariance')
 
+@fig('XJ18-1-einstein-photon-box')
+def _xj18():
+    from matplotlib.patches import Rectangle, Circle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a0 = ax[0]
+    a0.plot([0, 0], [10, 8.6], color='black', lw=1.5)
+    zz = np.linspace(8.6, 7.0, 200); a0.plot(0.3*np.sin(40*zz), zz, color='black', lw=1)
+    a0.add_patch(Rectangle((-1.5, 3.5), 3, 3.5, fill=False, lw=2))
+    a0.add_patch(Circle((0, 5.6), 0.7, fill=False)); a0.text(0, 5.6, 'clock', ha='center', va='center', fontsize=8)
+    a0.add_patch(Rectangle((1.5, 4.0), 0.15, 0.8, color=RED)); a0.text(1.8, 4.3, 'shutter', fontsize=8)
+    a0.annotate('', xy=(3.2, 4.4), xytext=(1.7, 4.4), arrowprops=dict(arrowstyle='->', color=ORANGE))
+    a0.text(2.3, 4.6, 'photon', fontsize=8, color=ORANGE)
+    a0.plot([-1.5, -2.5], [6.5, 6.5], color='black'); a0.plot([-2.5, -2.5], [5.5, 7.5], color='gray', lw=3)
+    a0.text(-3.6, 7.6, 'scale', fontsize=8)
+    a0.add_patch(Rectangle((-0.4, 2.2), 0.8, 0.8, color='gray')); a0.plot([0, 0], [3.0, 3.5], color='black')
+    a0.text(0.6, 2.4, 'weights', fontsize=8)
+    a0.set_xlim(-4.5, 4.5); a0.set_ylim(1.5, 10.5); a0.axis('off'); a0.set_title("Bohr's sketch (schematic)")
+    hbar = 1.054571817e-34; g = 9.81; c = 299792458; T = 1.0
+    dq = np.logspace(-9, -3, 200)
+    dT = T*g*dq/c**2; dE = hbar*c**2/(T*g*dq)
+    ax[1].loglog(dq, dT, color=BLUE, label='Delta T = T g Delta q / c^2 (s)')
+    ax[1].loglog(dq, dE, color=RED, label='Delta E >= hbar c^2/(T g Delta q) (J)')
+    ax[1].loglog(dq, dT*dE, ':', color='black', label='product = hbar')
+    ax[1].set_xlabel('position precision Delta q (m)'); ax[1].set_title('Weighing for T = 1 s'); ax[1].legend(fontsize=8)
+    ax[2].errorbar([1960, 1964], [1.05, 0.9990], yerr=[0.10, 0.0076], fmt='o', color=BLUE, capsize=4)
+    ax[2].axhline(1, color=RED, ls='--', label='general relativity')
+    ax[2].set_xlim(1958, 1966); ax[2].set_xlabel('year'); ax[2].set_ylabel('measured / predicted redshift')
+    ax[2].set_title('Pound-Rebka and Pound-Snider'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ18-1-einstein-photon-box')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

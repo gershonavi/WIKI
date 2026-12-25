@@ -3073,3 +3073,9 @@
 - (ru.wikipedia) Worked examples: Morse (W = A − Be^{−αx}, R = α(2A − α), E_n = A² − (A − nα)², applied to H₂: ω_e ≈ 4397 cm⁻¹, ω_ex_e ≈ 126 cm⁻¹, fundamental ≈ 4145 vs 4161 cm⁻¹ measured), the oscillator, and Coulomb (l → l + 1).
 - (ru.wikipedia) Mention Gendenshtein (1983) as the originator and the translational vs scaling classes, and the exceptional-polynomial potentials (2008–2009).
 - Status: proposed, not yet edited.
+
+## 788. Фотонный ящик Эйнштейна
+- (ru.wikipedia) Bohr's argument should be written out in four steps (Δp ≳ ħ/Δq from reading the pointer; TgΔm ≳ Δp to detect the mass change; clock-rate uncertainty ΔT = TgΔq/c² from the gravitational redshift; product ΔTΔE ≳ ħ with g, c, T cancelling), with a numerical example.
+- (ru.wikipedia) The later critique (e.g. Unruh & Opat 1979: the result does not really require general relativity) and the status of the energy–time relation (no time operator) deserve mention.
+- (ru.wikipedia) The experimental confirmation of the redshift on which Bohr relied (Pound–Rebka 1960: 1.05 ± 0.10; Pound–Snider 1964: 0.9990 ± 0.0076) could be cited.
+- Status: proposed, not yet edited.
