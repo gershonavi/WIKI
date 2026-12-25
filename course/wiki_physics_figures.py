@@ -39612,6 +39612,38 @@ def _xg06():
     plt.tight_layout()
     save('XG06-1-chsh-inequality')
 
+@fig('XD12-1-bridgman-seal')
+def _xd12():
+    from matplotlib.patches import Rectangle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a0 = ax[0]
+    a0.add_patch(Rectangle((0, -1.2), 10, 0.2, color='gray'))
+    a0.add_patch(Rectangle((0, 1.0), 10, 0.2, color='gray'))
+    a0.add_patch(Rectangle((0, -1.0), 3, 2.0, color='#bbbbbb')); a0.text(1.5, 0, 'driving\npiston', ha='center', va='center', fontsize=8)
+    for x0, col, lab in [(3, '#7f7f7f', 'hard\nsteel'), (3.8, '#a6a6a6', 'soft\nsteel'), (4.6, ORANGE, 'soft\npacking')]:
+        a0.add_patch(Rectangle((x0, 0.3), 0.8, 0.7, color=col)); a0.add_patch(Rectangle((x0, -1.0), 0.8, 0.7, color=col))
+        a0.text(x0 + 0.4, 1.35, lab, ha='center', fontsize=7)
+    a0.add_patch(Rectangle((3.2, -0.3), 2.2, 0.6, color=BLUE))
+    a0.add_patch(Rectangle((5.4, -1.0), 0.6, 2.0, color=BLUE)); a0.text(4.3, 0, 'stem (area a)', ha='center', va='center', fontsize=7, color='white')
+    a0.add_patch(Rectangle((6.0, -1.0), 4.0, 2.0, color='#d6e9ff')); a0.text(8, 0, 'sample at P', ha='center', va='center', fontsize=9)
+    a0.annotate('mushroom head (area A)', xy=(5.7, -1.0), xytext=(5.0, -1.9), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a0.set_xlim(-0.5, 10.5); a0.set_ylim(-2.2, 2.0); a0.axis('off'); a0.set_title('Unsupported-area seal (schematic)')
+    r = np.linspace(0, 0.8, 200)
+    ax[1].plot(r, 1/(1 - r**2), color=BLUE)
+    ax[1].plot([0.4, 0.6], [1/0.84, 1/0.64], 'o', color=RED)
+    ax[1].text(0.42, 1.12, 'd/D = 0.4: 1.19', fontsize=8); ax[1].text(0.6, 1.5, 'd/D = 0.6: 1.56', fontsize=8)
+    ax[1].set_xlabel('stem / head diameter d/D'); ax[1].set_ylabel('P_packing / P_sample'); ax[1].set_title('Packing is always over-pressured')
+    depth = np.array([0, 35, 220, 410, 660, 1000, 2891, 5150, 6371])
+    P = np.array([0, 1.0, 7.1, 13.4, 23.8, 38.5, 135.8, 328.9, 363.9])
+    ax[2].plot(depth, P, 'o-', color=GREEN, label='Earth (approximate, PREM-like)')
+    ax[2].axhline(0.5, color='gray', ls=':', label='before the seal (~0.5 GPa)')
+    ax[2].axhline(10, color=ORANGE, ls='--', label='routine with the seal (~10 GPa)')
+    ax[2].axhline(40, color=RED, ls='--', label='Bridgman maximum (~40 GPa)')
+    ax[2].set_xlabel('depth (km)'); ax[2].set_ylabel('pressure (GPa)'); ax[2].set_title('Pressures inside the Earth')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD12-1-bridgman-seal')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

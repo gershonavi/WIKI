@@ -2857,3 +2857,9 @@
 - The experiments section quotes no measured S values; e.g. Aspect et al. 1982 measured S = 2.697 ± 0.015 against a predicted 2.70 ± 0.05, and loophole-free tests gave 2.42 ± 0.20 (Hensen 2015) and 2.0747 ± 0.0033 (Storz 2023).
 - The detection-loophole threshold for CHSH (η > 2(√2−1) ≈ 82.8 %) is not mentioned.
 - Status: proposed, not yet edited.
+
+## 748. Bridgman seal
+- The article asserts that pressure in the packing exceeds the sample pressure but gives no reason; the force balance P·A = P_g(A − a), so P_g = P/(1 − (d/D)²) > P (the unsupported-area principle), should be stated.
+- "Up to 40,000 MPa ... typical pressures in the Earth" needs qualifying: 40 GPa corresponds to roughly 1000 km depth, while the core–mantle boundary is about 136 GPa and the centre about 364 GPa; the routine range with the seal was about 10 GPa, and the highest values used Bridgman anvils.
+- The de Bange comparison and the "inspired by or independent" wording are unsourced.
+- Status: proposed, not yet edited.

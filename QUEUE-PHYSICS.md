@@ -803,7 +803,7 @@
 - [x] Brans–Dicke theory
 - [x] Breit equation
 - [x] Breit–Wheeler process
-- [ ] Bridgman seal
+- [x] Bridgman seal
 - [x] Bridgman's thermodynamic equations
 - [x] Brown dwarf desert
 - [x] Brownian dynamics
