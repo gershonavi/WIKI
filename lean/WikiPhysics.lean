@@ -836,3 +836,4 @@ import WikiPhysics.BoltzmannInequality
 import WikiPhysics.HeatExchangeParadox
 import WikiPhysics.PhotoplasticEffect
 import WikiPhysics.SupersaturatedVapor
+import WikiPhysics.CyclotronMass
