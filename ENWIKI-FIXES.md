@@ -2851,3 +2851,9 @@
 ## 746. Center-of-momentum frame
 - The article states that total energy is minimal in the COM frame (Galilean case) without the König decomposition K = K_cm + ½MV_cm² that proves it, and gives no relativistic application such as the collider vs fixed-target invariant mass √s = 2E vs √(2m²c⁴ + 2mc²E) or the antiproton threshold K ≥ 6m_pc².
 - Status: proposed, not yet edited.
+
+## 747. CHSH inequality
+- The CHSH game section says an entangled strategy wins "about 85%"; the exact optimum is cos²(π/8) = (2+√2)/4 ≈ 85.36 %, related to S by P_win = 1/2 + S/8, which would tie the game to the inequality.
+- The experiments section quotes no measured S values; e.g. Aspect et al. 1982 measured S = 2.697 ± 0.015 against a predicted 2.70 ± 0.05, and loophole-free tests gave 2.42 ± 0.20 (Hensen 2015) and 2.0747 ± 0.0033 (Storz 2023).
+- The detection-loophole threshold for CHSH (η > 2(√2−1) ≈ 82.8 %) is not mentioned.
+- Status: proposed, not yet edited.

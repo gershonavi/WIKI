@@ -39589,6 +39589,29 @@ def _xf09():
     plt.tight_layout()
     save('XF09-1-center-of-momentum-frame')
 
+@fig('XG06-1-chsh-inequality')
+def _xg06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, np.pi, 400)
+    ax[0].plot(np.degrees(th), np.cos(th), color=BLUE, lw=2, label='quantum: E = cos(theta) (photon pairs, 2x polariser angle)')
+    ax[0].plot(np.degrees(th), 1 - 2 * th / np.pi, color=RED, lw=2, ls='--', label='a local hidden-variable model: 1 - 2 theta / pi')
+    ax[0].set_xlabel('angle between analysers, theta (deg)'); ax[0].set_ylabel('correlation E')
+    ax[0].set_title('Correlation functions'); ax[0].legend(fontsize=8, loc='lower left')
+    t = np.linspace(0, np.pi / 2, 400)
+    ax[1].plot(np.degrees(t), 3 * np.cos(t) - np.cos(3 * t), color=BLUE, lw=2, label='quantum S(theta) = 3 cos(theta) - cos(3 theta)')
+    ax[1].axhline(2, color=RED, ls='--', label='local bound 2'); ax[1].axhline(2 * np.sqrt(2), color='gray', ls=':', label='Tsirelson bound 2 sqrt 2')
+    ax[1].plot([45], [2 * np.sqrt(2)], 'ko'); ax[1].annotate('theta = 45 deg: 2.828', (45, 2.828), textcoords='offset points', xytext=(8, -16), fontsize=8)
+    ax[1].set_xlabel('theta (deg) in E-angle units; Bell-test polariser angles are theta/2'); ax[1].set_ylabel('S')
+    ax[1].set_title('CHSH combination vs analyser setting'); ax[1].legend(fontsize=8, loc='lower left'); ax[1].set_ylim(-0.5, 3.2)
+    names = ['Aspect 1982\n(photons)', 'Weihs 1998\n(photons, 400 m)', 'Hensen 2015\n(NV spins, 1.3 km)', 'Storz 2023\n(superconducting, 30 m)']
+    S = [2.697, 2.73, 2.42, 2.0747]; dS = [0.015, 0.02, 0.20, 0.0033]
+    ax[2].errorbar(range(4), S, yerr=dS, fmt='o', color=BLUE, capsize=6)
+    ax[2].axhline(2, color=RED, ls='--', label='local bound'); ax[2].axhline(2 * np.sqrt(2), color='gray', ls=':', label='2 sqrt 2')
+    ax[2].set_xticks(range(4)); ax[2].set_xticklabels(names, fontsize=8); ax[2].set_ylim(1.8, 3.0)
+    ax[2].set_ylabel('measured S'); ax[2].set_title('Selected CHSH experiments'); ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XG06-1-chsh-inequality')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

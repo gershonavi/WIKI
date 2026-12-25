@@ -880,7 +880,7 @@
 - [x] Chirality (physics)
 - [x] Chirped pulse amplification
 - [x] Chord (aeronautics)
-- [ ] CHSH inequality
+- [x] CHSH inequality
 - [ ] Circuit quantum electrodynamics
 - [ ] Circular dichroism
 - [ ] Circular orbit
