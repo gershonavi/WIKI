@@ -710,3 +710,4 @@ import WikiPhysics.BootstrapModel
 import WikiPhysics.BornReciprocity
 import WikiPhysics.BornSeries
 import WikiPhysics.BorrmannEffect
+import WikiPhysics.PolaritonCondensation
