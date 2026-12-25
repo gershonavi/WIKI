@@ -899,3 +899,4 @@ import WikiPhysics.PaschenCurve
 import WikiPhysics.ElectronGasMagnetism
 import WikiPhysics.WaterPhaseDiagram
 import WikiPhysics.PointContactSpectroscopy
+import WikiPhysics.LaserIonAcceleration
