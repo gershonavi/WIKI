@@ -2559,3 +2559,9 @@
 - The decoherence statement "for |α| > 2, absorbing a fraction 1/|α|² of the light turns the cat into a nearly equal mixture of even and odd states" overstates the effect: the coherence factor is e^{−2η|α|²} = e^{−2} ≈ 0.135, i.e. a 57 %/43 % mixture (as the article's own α = 10 example says), not "nearly equal".
 - The article does not mention the 1996 experiments of Brune et al. (Haroche group, cavity field) and Monroe et al. (Wineland group, trapped ion), the first realisations of cat states, which were cited in the 2012 Nobel Prize.
 - Status: proposed, not yet edited.
+
+## 694. Bosonic field
+- "Only the photon field can currently be quantized" with standard methods is wrong: the gluon, W and Z (non-abelian gauge) fields and the Higgs scalar are all quantized with path integrals and Faddeev–Popov ghosts, and 't Hooft and Veltman proved renormalizability (1971); only gravity resists. Suggested fix: say that all Standard Model bosonic fields are quantized and the open problem is the gravitational field.
+- The article gives no formulas; the canonical commutator [φ(x), π(y)] = iδ³(x − y) and [a_k, a†_k'] = (2π)³δ³(k − k') should be shown, with the Bose–Einstein occupation 1/(e^{βε} − 1) that follows.
+- The microcausality reason for commutators (an anticommutator of a scalar field is 2D(x − y), nonzero at spacelike separation) is not explained.
+- Status: proposed, not yet edited.

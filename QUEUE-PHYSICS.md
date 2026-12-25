@@ -787,7 +787,7 @@
 - [x] Bose–Einstein condensation of polaritons
 - [x] Bose–Einstein correlations
 - [x] Boson sampling
-- [ ] Bosonic field
+- [x] Bosonic field
 - [ ] Bosonic string theory
 - [ ] Bottom eta meson
 - [ ] Bottomness

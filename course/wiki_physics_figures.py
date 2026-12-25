@@ -37756,6 +37756,36 @@ def _xe10():
     plt.tight_layout()
     save('XE10-1-cat-state')
 
+@fig('XB96-1-bosonic-field')
+def _xb96():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0.05, 5, 400)
+    ax[0].semilogy(x, 1/(np.exp(x) - 1), color=BLUE, label='Bose-Einstein 1/(e^x - 1)')
+    ax[0].semilogy(x, np.exp(-x), '--', color='gray', label='Boltzmann e^-x')
+    ax[0].semilogy(x, 1/(np.exp(x) + 1), color=RED, label='Fermi-Dirac 1/(e^x + 1)')
+    ax[0].plot([1], [1/(np.e - 1)], 'o', color=BLUE)
+    ax[0].set_xlabel('x = hbar omega / kT'); ax[0].set_ylabel('mean occupation <n>')
+    ax[0].set_title('Occupation of one mode (mu = 0)'); ax[0].legend(fontsize=8)
+    hb = 1.054571817e-34; kB = 1.380649e-23; c = 299792458; T = 2.7255
+    nu = np.linspace(1e9, 7e11, 400)
+    B = 2*6.62607015e-34*nu**3/c**2/(np.exp(6.62607015e-34*nu/(kB*T)) - 1)
+    ax[1].plot(nu/1e9, B*1e20, color=ORANGE, label='Planck law, T = 2.7255 K')
+    nus = np.linspace(68e9, 640e9, 22)
+    Bs = 2*6.62607015e-34*nus**3/c**2/(np.exp(6.62607015e-34*nus/(kB*T)) - 1)
+    ax[1].plot(nus/1e9, Bs*1e20, 'o', ms=4, color=BLUE, label='FIRAS frequencies (schematic)')
+    ax[1].set_xlabel('frequency (GHz)'); ax[1].set_ylabel('intensity (1e-20 W m^-2 sr^-1 Hz^-1)')
+    ax[1].set_title('Photon field in equilibrium: the CMB'); ax[1].legend(fontsize=8)
+    w1 = 0.620
+    for nmode in (1, 2, 3):
+        for q in range(4):
+            ax[2].hlines(q*nmode*w1, nmode - 0.35, nmode + 0.35, color=GREEN)
+    ax[2].hlines(2.48, 0.5, 3.5, color=RED, ls='--', label='state |2,1,0>: 2.48 eV')
+    ax[2].set_xticks([1, 2, 3]); ax[2].set_xlabel('mode number n (k = n pi / L)')
+    ax[2].set_ylabel('energy above vacuum in that mode (eV)')
+    ax[2].set_title('Scalar field in a 1 micron box: q quanta per mode'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB96-1-bosonic-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
