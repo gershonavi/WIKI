@@ -40,7 +40,7 @@ theorem local_bound (a a' b b' : ℝ) (ha : |a| ≤ 1) (ha' : |a'| ≤ 1) (hb : 
     obtain ⟨hc1, hc2⟩ := abs_le.mp hb'
     rcases abs_cases (b - b') with ⟨h, _⟩ | ⟨h, _⟩ <;>
       rcases abs_cases (b + b') with ⟨k, _⟩ | ⟨k, _⟩ <;> linarith
-  calc |a * (b - b') + a' * (b + b')| ≤ |a * (b - b')| + |a' * (b + b')| := abs_add _ _
+  calc |a * (b - b') + a' * (b + b')| ≤ |a * (b - b')| + |a' * (b + b')| := abs_add_le _ _
     _ ≤ |b - b'| + |b + b'| := add_le_add h1 h2
     _ ≤ 2 := h3
 
