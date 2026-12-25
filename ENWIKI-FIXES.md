@@ -3184,3 +3184,7 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should distinguish absolute negative conductivity (σ < 0, current against the field at zero bias) clearly from negative differential conductivity (dj/dE < 0), and state the thermodynamic reason it requires a non-equilibrium (pumped) system: j·E = σE² < 0 means energy is delivered to the source (based on search results and the 2005 Physics-Uspekhi session summary; please verify against the article text).
 - (ru.wikipedia) The connection to the microwave-induced zero-resistance states in 2D electron systems (Mani et al. 2002; Zudov et al. 2003) and the domain mechanism of Andreev, Aleiner and Millis (2003), which explains why the measured resistance is zero rather than negative, deserves a sentence with sources.
 - Status: proposed, not yet edited.
+
+## 811. Эффект Т-слоя
+(ru.wikipedia) The ru.wikipedia article "Эффект Т-слоя" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from the original paper (Tikhonov, Samarskii et al., Dokl. Akad. Nauk SSSR 173, 808 (1967)) and the samarskii.ru description of the discovery.
+Status: proposed, not yet edited.

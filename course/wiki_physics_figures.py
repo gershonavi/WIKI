@@ -41662,6 +41662,39 @@ def _xk01():
     plt.tight_layout()
     save('XK01-1-absolute-negative-conductivity')
 
+@fig('XG14-1-t-layer')
+def _xg14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = np.linspace(0.05, 25, 500); eps = 0.05
+    ax[0].plot(T, T**1.5, color=RED, lw=2, label='Joule heating ~ T^(3/2)')
+    ax[0].plot(T, T**0.5 + eps * T**2.5, color=BLUE, lw=2, label='losses ~ T^(1/2) + eps T^(5/2)')
+    Tu = (1 - np.sqrt(1 - 4 * eps)) / (2 * eps); Ts = (1 + np.sqrt(1 - 4 * eps)) / (2 * eps)
+    ax[0].plot([Tu], [Tu**1.5], 'o', mfc='white', mec='k', ms=8, label='unstable equilibrium')
+    ax[0].plot([Ts], [Ts**1.5], 'ko', ms=8, label='stable hot state (T-layer)')
+    ax[0].set_yscale('log'); ax[0].set_xlabel('temperature (units of T*)'); ax[0].set_ylabel('power per volume (arb.)')
+    ax[0].set_title('Heating vs losses (toy model)'); ax[0].legend(fontsize=8)
+    t = np.linspace(0, 6, 3000); dt = t[1] - t[0]
+    for T0, c in [(0.9, BLUE), (1.0, GREEN), (1.1, RED), (1.3, 'purple')]:
+        y = np.empty_like(t); y[0] = T0
+        for i in range(1, len(t)):
+            yy = y[i - 1]; y[i] = max(yy + dt * (yy**1.5 - yy**0.5 - eps * yy**2.5), 1e-3)
+        ax[1].plot(t, y, color=c, lw=2, label='T(0) = %.1f' % T0)
+    ax[1].axhline(Ts, color='k', ls=':'); ax[1].set_xlabel('time (arb.)'); ax[1].set_ylabel('temperature (units of T*)')
+    ax[1].set_title('Runaway to the hot state'); ax[1].legend(fontsize=8)
+    x = np.linspace(-5, 5, 500)
+    Tp = 1 + 9 * np.exp(-x**2 / 0.5); Bp = 0.5 * (1 - np.tanh(x / 0.5))
+    ax[2].plot(x, Tp / Tp.max(), color=RED, lw=2, label='temperature')
+    ax[2].plot(x, Bp, color=BLUE, lw=2, label='magnetic field')
+    ax[2].plot(x, np.gradient(-Bp, x) / np.max(np.gradient(-Bp, x)), color=GREEN, ls='--', lw=1.5, label='current density')
+    ax[2].annotate('', xy=(-1.3, 0.6), xytext=(-4.5, 0.6), arrowprops=dict(arrowstyle='->', color='gray'))
+    ax[2].text(-4.6, 0.65, 'magnetic pressure', fontsize=8, color='gray')
+    ax[2].annotate('', xy=(1.3, 0.3), xytext=(4.5, 0.3), arrowprops=dict(arrowstyle='->', color='gray'))
+    ax[2].text(1.8, 0.35, 'incoming flow', fontsize=8, color='gray')
+    ax[2].set_xlabel('position (layer widths)'); ax[2].set_ylabel('normalized')
+    ax[2].set_title('Structure of a T-layer (schematic)'); ax[2].legend(fontsize=8, loc='center right')
+    plt.tight_layout()
+    save('XG14-1-t-layer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
