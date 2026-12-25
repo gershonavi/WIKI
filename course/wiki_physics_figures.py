@@ -43449,6 +43449,27 @@ def _xm02():
     plt.tight_layout()
     save('XM02-1-atmospheric-acoustics')
 
+@fig('XJ44-1-electron-gas-compressibility')
+def _xj44():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['Li', 'Na', 'K', 'Cs']; free = [23.8, 9.17, 3.17, 1.54]; meas = [11.5, 6.42, 2.81, 1.43]
+    xx = np.arange(4)
+    ax[0].bar(xx - 0.2, free, 0.4, color=BLUE, label='free electrons (2/3) n E_F')
+    ax[0].bar(xx + 0.2, meas, 0.4, color=RED, label='measured')
+    ax[0].set_xticks(xx); ax[0].set_xticklabels(names); ax[0].set_ylabel('bulk modulus (GPa)'); ax[0].set_title('Alkali metals'); ax[0].legend(fontsize=8)
+    rs = np.linspace(1, 7, 200)
+    ax[1].plot(rs, 1 - 0.166*rs, color=BLUE, label='Hartree-Fock: 1 - 0.166 rs')
+    ax[1].axhline(0, color='black', lw=0.5); ax[1].axvline(6.03, color=RED, ls=':', label='rs = 6.03: instability')
+    for r, nm in zip([3.25, 3.93, 4.86, 5.62], names):
+        ax[1].plot([r], [1 - 0.166*r], 'o', color=BLUE); ax[1].text(r, 1 - 0.166*r + 0.05, nm, fontsize=8)
+    ax[1].set_xlabel('rs (Bohr radii)'); ax[1].set_ylabel('kappa_0 / kappa = B / B_free'); ax[1].set_title('Exchange softens the gas'); ax[1].legend(fontsize=8)
+    ax[2].plot(rs, 2.21/rs**2, color=BLUE, label='kinetic 2.21/rs^2')
+    ax[2].plot(rs, 2.21/rs**2 - 0.916/rs, color=RED, label='Hartree-Fock')
+    ax[2].axhline(0, color='black', lw=0.5)
+    ax[2].set_xlabel('rs'); ax[2].set_ylabel('energy per electron (Ry)'); ax[2].set_title('Electron-gas energy'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ44-1-electron-gas-compressibility')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3448,3 +3448,8 @@ Status: proposed, not yet edited.
 
 ## 872. Атмосферная акустика
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Salomons, Pierce, ISO 9613-1) and no line-by-line comparison was possible.
+
+## 873. Сжимаемость электронного газа
+- (ru.wikipedia) The degeneracy-pressure derivation (p = (2/5)nE_F, B = (5/3)p = (2/3)nE_F, κ = g(E_F)/n²) should be shown, with a comparison table for the alkali metals (Na: 9.17 GPa free-electron vs 6.42 GPa measured; Cs: 1.54 vs 1.43).
+- (ru.wikipedia) The Hartree–Fock exchange correction κ₀/κ = 1 − 0.166 r_s (over-correcting to 3.2 GPa for Na and predicting instability for r_s > 6.03) and the compressibility sum rule linking κ to Thomas–Fermi screening deserve sections.
+- Status: proposed, not yet edited.
