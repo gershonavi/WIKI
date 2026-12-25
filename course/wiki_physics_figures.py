@@ -37482,6 +37482,61 @@ def _xe08():
     plt.tight_layout()
     save('XE08-1-cassie-law')
 
+@fig('XC19-1-cv-profiling')
+def _xc19():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    q = 1.602176634e-19; e0 = 8.8541878188e-12; eS = 11.7*e0; A = 1e-6; Vbi = 0.7
+    V = np.linspace(-10, 0.5, 200)
+    for N, col in [(5e21, GREEN), (1e22, BLUE), (2e22, RED)]:
+        C = eS*A/np.sqrt(2*eS*(Vbi - V)/(q*N))
+        ax[0].plot(V, 1/C**2/1e20, color=col, label='N = %.0e cm^-3' % (N/1e6))
+    ax[0].axvline(Vbi, color='gray', ls=':', label='intercept: V = V_bi = 0.7 V')
+    ax[0].set_xlabel('applied voltage V (V)'); ax[0].set_ylabel('1/C^2  (10^20 F^-2)')
+    ax[0].set_title('Mott-Schottky plot, A = 1 mm^2, silicon'); ax[0].legend(fontsize=8)
+    # profile reconstruction from C-V, depletion approximation, nonuniform doping
+    x = np.linspace(0.05e-6, 3e-6, 4000)
+    Nx = 1e22*(1 + 9*np.exp(-((x - 1.2e-6)/0.25e-6)**2))
+    # potential drop to deplete width W: phi(W) = (q/eS) * int_0^W x N(x) dx
+    phi = q/eS*np.concatenate([[0], np.cumsum(0.5*(x[1:]*Nx[1:] + x[:-1]*Nx[:-1])*np.diff(x))])
+    Vv = Vbi - phi; C = eS*A/x
+    dCdV = np.gradient(C, Vv)
+    Nrec = C**3/(q*eS*A**2*dCdV); Wrec = eS*A/C
+    ax[1].semilogy(x*1e6, Nx/1e6, color=INK, lw=3, alpha=0.3, label='true profile N(x)')
+    sel = slice(40, None, 160)
+    ax[1].semilogy(Wrec[sel]*1e6, Nrec[sel]/1e6, 'o', color=RED, ms=5, label='from C-V: C^3 / (q eps A^2 dC/dV)')
+    ax[1].set_xlabel('depth W = eps A / C (um)'); ax[1].set_ylabel('doping (cm^-3)')
+    ax[1].set_title('Hilibrand-Gold profile reconstruction'); ax[1].legend(fontsize=8, loc='upper right')
+    ax[1].text(1.8, 1.3e16, 'Debye length at 1e16: 41 nm', fontsize=8)
+    # MOS capacitor C-V, p-type 1e17 cm^-3, t_ox = 10 nm
+    NA = 1e23; ni = 9.65e15; kT = 0.025852; tox = 10e-9; Cox = 3.9*e0/tox
+    LDp = np.sqrt(eS*kT/(q*NA)); bpsi = np.linspace(-8, 40, 5000); psi = bpsi*kT
+    def F(bp, minority=True):
+        f = np.exp(-bp) + bp - 1
+        if minority:
+            f = f + (ni/NA)**2*(np.exp(bp) - bp - 1)
+        return np.sqrt(np.maximum(f, 0))
+    Qs = -np.sign(psi)*np.sqrt(2)*eS/LDp*kT*F(bpsi)
+    VG = psi - Qs/Cox
+    Cs_lf = np.gradient(-Qs, psi)
+    C_lf = 1/(1/Cox + 1/Cs_lf)
+    phiF = kT*np.log(NA/ni)
+    Qmaj = -np.sign(psi)*np.sqrt(2)*eS/LDp*kT*F(bpsi, False)
+    Cs_hf = np.gradient(-Qmaj, psi)
+    Wmax = np.sqrt(2*eS*2*phiF/(q*NA))
+    Cs_hf = np.where(psi > 2*phiF, eS/Wmax, Cs_hf)
+    C_hf = 1/(1/Cox + 1/Cs_hf)
+    m = (VG > -3) & (VG < 4)
+    ax[2].plot(VG[m], C_lf[m]/Cox, color=BLUE, label='low frequency (quasi-static)')
+    ax[2].plot(VG[m], C_hf[m]/Cox, color=RED, label='high frequency')
+    VT = 2*phiF + np.sqrt(2*eS*q*NA*2*phiF)/Cox
+    ax[2].axvline(VT, color=GREEN, ls='--', lw=1, label='threshold V_T - V_FB = 1.32 V')
+    ax[2].axvline(0, color='gray', ls=':', lw=1, label='flat band')
+    ax[2].set_xlabel('V_G - V_FB (V)'); ax[2].set_ylabel('C / C_ox')
+    ax[2].set_title('MOS capacitor: p-Si 1e17 cm^-3, t_ox = 10 nm'); ax[2].legend(fontsize=7, loc='lower left')
+    ax[2].set_ylim(0, 1.05)
+    plt.tight_layout()
+    save('XC19-1-cv-profiling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

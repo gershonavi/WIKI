@@ -2521,3 +2521,8 @@
 - The wettability thresholds (hydrophilic / hydrophobic / superhydrophobic) are stated without making clear that "superhydrophobic" also requires low contact-angle hysteresis (roll-off), not only θ > 150°; the cited Law (2014) emphasises this.
 - The article does not give the energy derivation (contact-line displacement) or the Wenzel/Cassie crossover condition cos θ_c = (φ − 1)/(r − φ), which explains when the Cassie–Baxter state is only metastable; suggest adding.
 - Status: proposed, not yet edited.
+
+## 687. Capacitance–voltage profiling
+- The article never states the basic relations it relies on (C = εA/W, the Mott–Schottky law 1/C² = 2(V_bi − V)/(qεNA²), and the Hilibrand–Gold formula N(W) = C³/(qεA² dC/dV)), although it cites Hilibrand & Gold (1960) for exactly this.
+- The MOS paragraph describes the capacitance "rising" when an inversion layer forms without saying that this happens only at low (quasi-static) frequency; at high frequency the capacitance stays at its minimum.
+- Status: proposed, not yet edited.

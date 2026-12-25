@@ -823,7 +823,7 @@
 - [ ] Candoluminescence
 - [ ] Canonical quantization
 - [ ] Canonical quantum gravity
-- [ ] Capacitance–voltage profiling
+- [x] Capacitance–voltage profiling
 - [x] Capillary bridge
 - [x] Capillary condensation
 - [x] Capillary length
