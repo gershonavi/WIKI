@@ -823,3 +823,4 @@ import WikiPhysics.ChemicalForceMicroscopy
 import WikiPhysics.TriangularWell
 import WikiPhysics.ChemicalIonization
 import WikiPhysics.FowlerNordheim
+import WikiPhysics.PhaseIntegral
