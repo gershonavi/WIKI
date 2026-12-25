@@ -830,7 +830,7 @@
 - [x] Capillary number
 - [x] Capillary pressure
 - [x] Capillary surface
-- [ ] Carbon-burning process
+- [x] Carbon-burning process
 - [ ] Carrier generation and recombination
 - [ ] Carrier lifetime
 - [ ] Cassie's law

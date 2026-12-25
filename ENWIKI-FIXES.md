@@ -2491,3 +2491,9 @@
 - The statement that the moving contact line is an active research area is dated "as of 2007"; it remains so, but the date tag and the single 1991 reference make the section look stale (suggest citing e.g. Snoeijer & Andreotti, Annu. Rev. Fluid Mech. 45, 269 (2013)).
 - The article does not mention the Concus–Finn corner condition (α + θ < π/2 ⇒ no bounded solution), which is the standard example of the "no solution" property it describes; suggest adding it.
 - Status: proposed, not yet edited.
+
+## 682. Carbon-burning process
+- The lead says carbon burning occurs in stars of "at least 4 solar masses at birth", while the mass-threshold section says stars below 8 M☉ end as C–O white dwarfs and carbon ignites (degenerately) only from ~8 M☉; modern models put the minimum initial mass for carbon ignition at ~7–8 M☉ (CO core ≈ 1.06 M☉). The two statements are inconsistent.
+- The density threshold "above 3×10⁹ kg/m³" (3×10⁶ g/cm³) is too high for core carbon burning in massive stars, which proceeds at ~10⁵ g/cm³ (and the article itself says more massive stars burn at lower density).
+- The 8–10 M☉ case is described as a carbon flash "lasting milliseconds that disrupts the core"; in super-AGB models the off-centre carbon flash is followed by an inward-propagating flame and does not disrupt the star (it leaves an ONe(Mg) core).
+- Status: proposed, not yet edited.

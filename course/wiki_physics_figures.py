@@ -37316,6 +37316,39 @@ def _xe05():
     plt.tight_layout()
     save('XE05-1-capillary-surface')
 
+@fig('XE06-1-carbon-burning')
+def _xe06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    EG = 7613.7; kB_MeV = 8.617333262e-11
+    E = np.linspace(0.3, 5, 800)
+    for T, c in [(5e8, BLUE), (6e8, GREEN), (8e8, ORANGE), (1e9, RED)]:
+        kT = kB_MeV * T
+        f = np.exp(-E / kT - np.sqrt(EG / E))
+        E0 = (EG * kT**2 / 4)**(1 / 3)
+        ax[0].plot(E, f / f.max(), color=c, lw=2, label='T = %.1f GK: E0 = %.2f MeV' % (T / 1e9, E0))
+    ax[0].axvline(9.43, color='gray')
+    ax[0].set_xlabel('centre-of-mass energy E (MeV)'); ax[0].set_ylabel('exp(-E/kT - sqrt(E_G/E)), normalised')
+    ax[0].set_title('Gamow peak of 12C + 12C (barrier 9.4 MeV)'); ax[0].legend(fontsize=8); ax[0].set_xlim(0.3, 5)
+    labels = ['20Ne + a', '23Na + p', '23Mg + n', '24Mg + g', '16O + 2a']
+    Q = [4.617, 2.241, -2.598, 13.934, -0.113]
+    br = ['~50 %', '~50 %', '<1 %', '~1e-5 ?', 'small']
+    cols = [BLUE, GREEN, RED, ORANGE, GREY]
+    ax[1].bar(labels, Q, color=cols)
+    for i, (q, b) in enumerate(zip(Q, br)):
+        ax[1].text(i, q + (0.4 if q >= 0 else -1.0), '%+.3f MeV' % q, ha='center', fontsize=8)
+    ax[1].axhline(0, color='k', lw=0.8)
+    ax[1].set_ylabel('Q-value (MeV)'); ax[1].set_title('Exit channels of 12C + 12C -> 24Mg*'); ax[1].set_ylim(-4, 16)
+    stages = ['H', 'He', 'C', 'Ne', 'O', 'Si']
+    dur = [6.7e6, 8.4e5, 5.2e2, 0.89, 0.40, 0.73 / 365.25]
+    Tc = [0.04, 0.2, 0.8, 1.6, 2.1, 3.6]
+    ax[2].bar(stages, dur, color=[GREY, ORANGE, INK, GREEN, BLUE, RED], log=True)
+    for i, (d, t) in enumerate(zip(dur, Tc)):
+        ax[2].text(i, d * 1.6, ('%.2g yr' % d) + '\nT ~ %.2g GK' % t, ha='center', fontsize=8)
+    ax[2].set_ylim(1e-4, 1e9); ax[2].set_ylabel('duration of core burning (years)')
+    ax[2].set_title('Burning stages of a 25 M_sun star (model, approx.)')
+    plt.tight_layout()
+    save('XE06-1-carbon-burning')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
