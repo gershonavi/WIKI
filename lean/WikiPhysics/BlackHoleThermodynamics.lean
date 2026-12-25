@@ -61,7 +61,7 @@ theorem solar_hawking_T : (6.16e-8:ℝ) < hawkingT GMsun ∧ hawkingT GMsun < 6.
   obtain ⟨k1, k2⟩ := K_bounds
   have hpos : 0 < Real.pi ^ 2 := by positivity
   have hrw : hawkingT GMsun = (h * c ^ 3 / (16 * kB * GMsun)) / Real.pi ^ 2 := by
-    unfold hawkingT; field_simp; ring
+    unfold hawkingT; field_simp
   rw [hrw]
   set K := h * c ^ 3 / (16 * kB * GMsun)
   constructor

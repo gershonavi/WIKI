@@ -36466,6 +36466,42 @@ def _xb78():
     plt.tight_layout()
     save('XB78-1-ringdown')
 
+@fig('XB79-1-black-hole-thermodynamics')
+def _xb79():
+    hb = 6.62607015e-34/(2*np.pi); c = 299792458.0; kB = 1.380649e-23; G = 6.67430e-11
+    Ms = 1.3271244e20/G
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    M = np.logspace(10, 40, 300)
+    T = hb*c**3/(8*np.pi*G*M*kB); S = 4*np.pi*G*M**2/(hb*c)
+    ax[0].loglog(M, T, color=RED, label='Hawking temperature T_H (K)')
+    ax[0].axhline(2.7255, color='gray', ls='--', lw=1, label='CMB, 2.7255 K')
+    ax0b = ax[0].twinx(); ax0b.loglog(M, S, color=BLUE, label='entropy S/k_B')
+    for m, lab in [(4.5e22, 'equilibrium with CMB'), (Ms, 'Sun'), (4e6*Ms, 'Sgr A*'), (1.7e11, 'evaporating now')]:
+        ax[0].plot(m, hb*c**3/(8*np.pi*G*m*kB), 'o', color=RED, ms=4)
+        ax[0].annotate(lab, (m, hb*c**3/(8*np.pi*G*m*kB)), textcoords='offset points', xytext=(5, 4), fontsize=8)
+    ax[0].set_xlabel('mass (kg)'); ax[0].set_ylabel('T_H (K)'); ax0b.set_ylabel('S / k_B')
+    ax[0].set_title('Schwarzschild black hole')
+    l1, n1 = ax[0].get_legend_handles_labels(); l2, n2 = ax0b.get_legend_handles_labels()
+    ax[0].legend(l1+l2, n1+n2, fontsize=8, loc='lower left')
+    chi = np.linspace(0, 1, 400); rp = 1+np.sqrt(1-chi**2); rm = 1-np.sqrt(1-chi**2)
+    kap = (rp-rm)/(2*(rp**2+chi**2)); A = 4*np.pi*(rp**2+chi**2)
+    ax[1].plot(chi, kap/0.25, color=RED, label='T_H / T_H(Schwarzschild)')
+    ax[1].plot(chi, A/(16*np.pi), color=BLUE, label='A / A(Schwarzschild) = S / S(Schw.)')
+    ax[1].plot(chi, chi/(rp**2+chi**2)*4, color=GREEN, label='horizon angular velocity x 4M')
+    ax[1].plot([0.5], [0.92820], 'o', color=RED, ms=4); ax[1].plot([0.5], [0.93301], 'o', color=BLUE, ms=4)
+    ax[1].set_xlabel('spin a/M'); ax[1].set_ylabel('ratio'); ax[1].set_title('Kerr black hole at fixed mass')
+    ax[1].legend(fontsize=8)
+    q = np.linspace(0.01, 1, 300)
+    eta = 1 - np.sqrt(1+q**2)/(1+q)
+    ax[2].plot(q, 100*eta, color=BLUE, label='area-law bound (non-spinning initial holes)')
+    ax[2].plot([1.0], [100*3.1/65.8], 's', color=RED, label='GW250114: 3.1 of 65.8 Msun')
+    ax[2].plot([0.81], [100*3.1/65.3], '^', color=GREEN, label='GW150914: about 3 of 65 Msun')
+    ax[2].set_xlabel('mass ratio m2/m1'); ax[2].set_ylabel('radiated fraction of mass (%)')
+    ax[2].set_title('Second law: maximum radiated energy'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(0, 32)
+    plt.tight_layout()
+    save('XB79-1-black-hole-thermodynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
