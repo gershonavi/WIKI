@@ -32,6 +32,6 @@ theorem spatial_example : (30 : ℝ) * 5 / (30 - 20) = 15 := by norm_num
 theorem echo_unique (k1 k2 τ t : ℝ) (h : k2 - k1 ≠ 0) (ht : k2 * (t - τ) - k1 * t = 0) :
     t = k2 * τ / (k2 - k1) := by
   rw [eq_div_iff h]
-  linarith
+  linear_combination ht
 
 end WikiPhysics.PlasmaEcho
