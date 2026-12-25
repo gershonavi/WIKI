@@ -2911,3 +2911,8 @@
 - (ru.wikipedia) A numerical example (free-electron v_F = 10⁶ m/s: ε₀/h ≈ 1.75 GHz at 1 G; the 1→2 line at 10 GHz near 6 G; state height about 0.17 μm) would show why the effect appears at microwave frequencies and fields of a few gauss.
 - (ru.wikipedia) The analogy with gravitational quantum states of neutrons (Nesvizhevsky et al. 2002), which obey the same Airy equation, is worth mentioning.
 - Status: proposed, not yet edited.
+
+## 758. Chapman function
+- The article does not give the Chapman production-layer formula q = q_max exp(1 − y − ch·e^{−y}) or its consequence that the peak lies where the optical depth is 1, the main ionospheric use of the function mentioned in the lead.
+- A short table of ch(X, χ) vs sec χ for Earth (X ≈ 800: e.g. 1.993 vs 2.000 at 60°, 10.14 vs 11.47 at 85°, 35.4 at 90°) would quantify the stated 60–70° validity range of the secant approximation.
+- Status: proposed, not yet edited.

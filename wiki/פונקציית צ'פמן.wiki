@@ -1,0 +1,76 @@
+'''פונקציית צ'פמן''' (באנגלית: '''Chapman function'''), שמסומנת <math>\mathrm{ch}(X, \chi)</math>, מתארת את ההצטברות של גודל אטמוספרי לאורך מסלול נטוי ב[[אטמוספירה]] של כדור הארץ, ביחס להצטברות לאורך מסלול אנכי. היא היחס בין '''עומק העמודה הנטוי''' (slant column) לבין '''עומק העמודה האנכי''', עבור גודל שהריכוז שלו יורד מעריכית עם הגובה, כמו צפיפות האוויר באטמוספירה איזותרמית. את הפונקציה הציג [[סידני צ'פמן]] ב-1931, בעבודתו על בליעה של קרינה מונוכרומטית באטמוספירה של כדור ארץ מסתובב. היא משמשת בחישובי בליעה אופטית של אור השמש, ובחקר ה[[יונוספירה]], שם היא קובעת את קצב היינון כפונקציה של זווית השמש.
+
+[[קובץ:XF13-1-chapman-function.svg|ממוזער|900px|משמאל: פונקציית צ'פמן כפונקציה של זווית הזנית χ, לאטמוספירת כדור הארץ (<math>X = R/H = 796</math>) ולאטמוספירה עבה יחסית (<math>X = 50</math>), לעומת הקירוב של ארץ שטוחה, <math>\sec\chi</math>, שמתבדר באופק; באופק הערך המדויק הוא <math>Xe^XK_1(X) = 35.4</math>. במרכז: שכבת הייצור של צ'פמן, קצב היינון כפונקציה של הגובה, בזוויות זנית שונות: השיא יורד ועולה לגובה רב יותר ככל שהשמש נמוכה. מימין: היחס <math>\mathrm{ch}/\sec\chi</math>: הקירוב השטוח טוב לאחוז אחד עד זוויות של כ-70 מעלות באטמוספירת כדור הארץ.]]
+
+== אטמוספירה איזותרמית ==
+'''נוסחת הלחץ הבארומטרית.''' באטמוספירה בטמפרטורה קבועה T, משיווי משקל הידרוסטטי <math>dp/dz = -\rho g</math> ומחוק הגז האידיאלי <math>p = \rho RT/M</math> נובע <math>d\rho/dz = -\rho/H</math>, כלומר
+:<math>\rho(z) = \rho_0e^{-z/H}, \qquad H = \frac{RT}{Mg},</math>
+כאשר <math>\rho_0</math> הצפיפות בגובה פני הים ו-H '''גובה קנה המידה'''. '''דוגמה:''' לאוויר ב-T = 273 K, <math>H = 8.314\times273/(0.02896\times9.81) = 7.99</math> ק"מ, כ-8 ק"מ.
+'''עומק העמודה האנכי''' מגובה z ומעלה:
+:<math>N_v(z) = \int_z^\infty\rho_0e^{-z'/H}\,dz' = \rho_0He^{-z/H} = H\rho(z).</math>
+כלומר, כל האוויר שמעל גובה z "דחוס" לשכבה אחידה בעובי H בצפיפות המקומית. '''דוגמה:''' מעל פני הים, <math>1.29\times8000 = 10{,}300</math> ק"ג למ"ר, בהתאמה ללחץ אטמוספרי חלקי g.
+
+== עומק העמודה הנטוי ==
+אלומה (למשל של אור שמש) מגיעה לנקודה בגובה z בזווית זנית χ. במסלול באורך s לאורך האלומה, הגובה הוא (לפי [[משפט הקוסינוסים]] בכדור ברדיוס R):
+:<math>z(s) = \sqrt{(R + z)^2 + s^2 + 2(R + z)s\cos\chi} - R,</math>
+ועומק העמודה הנטוי הוא <math>N_s = \int_0^\infty\rho_0e^{-z(s)/H}ds</math>.
+'''הקירוב של ארץ שטוחה.''' כש-R גדול מאוד, <math>z(s) \approx z + s\cos\chi</math>, ולכן <math>ds = dz/\cos\chi</math> ו-<math>N_s = N_v\sec\chi</math>: המסלול ארוך יותר בגורם <math>1/\cos\chi</math>. הקירוב מתבדר באופק (<math>\chi = 90^\circ</math>), כי בארץ שטוחה קרן אופקית עוברת אינסוף אוויר.
+'''פונקציית צ'פמן''' מוגדרת כיחס המדויק:
+:<math>\mathrm{ch}(X, \chi) = \frac{N_s}{N_v}, \qquad X = \frac{R + z}{H}.</math>
+הפרמטר X חסר הממד הוא היחס בין רדיוס הכדור (עד הנקודה) לגובה קנה המידה. '''דוגמה:''' לכדור הארץ בגובה פני הים, <math>X = 6371/8 = 796</math>.
+
+== ייצוגים אינטגרליים ==
+'''הצורה המקורית של צ'פמן''':
+:<math>\mathrm{ch}(X, \chi) = X\sin\chi\int_0^\chi\frac{\exp\left[X\left(1 - \frac{\sin\chi}{\sin\lambda}\right)\right]}{\sin^2\lambda}\,d\lambda.</math>
+'''הגזירה:''' מחליפים את משתנה האינטגרציה s בזווית λ שבין האלומה לבין הרדיוס של הנקודה הנוכחית. לפי [[משפט הסינוסים]], המרחק מהמרכז לאורך האלומה הוא <math>r = (R + z)\sin\chi/\sin\lambda</math>, ו-<math>ds = (R + z)\sin\chi\,d\lambda/\sin^2\lambda</math>. מציבים <math>e^{-(r - R - z)/H}</math>, ומחלקים ב-<math>N_v</math>.
+'''הצורה של הוסטיס''' (2001), שנמנעת מבעיות נומריות ליד <math>\lambda = 0</math>:
+:<math>\mathrm{ch}(X, \chi) = 1 + X\sin\chi\int_0^\chi\frac{\exp\left[X\left(1 - \frac{\sin\chi}{\sin\lambda}\right)\right]}{1 + \cos\lambda}\,d\lambda.</math>
+(מתקבלת מהקודמת באינטגרציה בחלקים.)
+
+== מקרים מיוחדים וקירובים ==
+'''אופק (<math>\chi = 90^\circ</math>):''' האינטגרל ניתן בעזרת [[פונקציית בסל|פונקציית בסל המעוותת]] מהסוג השני מסדר 1:
+:<math>\mathrm{ch}(X, 90^\circ) = Xe^XK_1(X) \approx \sqrt{\frac{\pi X}{2}}\left(1 + \frac{3}{8X}\right) \quad (X \gg 1).</math>
+'''דוגמה מחושבת:''' ל-<math>X = 796.4</math>: <math>\sqrt{\pi\times796.4/2} = 35.37</math>, והתיקון <math>1 + 3/6371 = 1.00047</math> נותן 35.385, בהתאמה לחישוב נומרי של האינטגרל (35.385). כלומר, קרן שמש אופקית עוברת כמות אוויר גדולה פי 35 מקרן אנכית, ולא אינסוף.
+'''X גדול:''' כש-<math>X \to \infty</math> (אטמוספירה דקה יחסית לכדור), <math>\mathrm{ch} \to \sec\chi</math> לכל <math>\chi < 90^\circ</math>. קירוב שימושי לכל הזוויות הוא <math>\mathrm{ch}(X, \chi) \approx \sqrt{\pi X/2}\,e^{y^2}\operatorname{erfc}(y)</math> עם <math>y = \sqrt{X/2}\,|\cos\chi|</math>; ב-<math>X = 796</math> השגיאה שלו קטנה מ-0.2%.
+'''דוגמאות מספריות''' (<math>X = 796.4</math>):
+{| class="wikitable"
+! χ !! sec χ !! ch(X, χ)
+|-
+| 30° || 1.155 || 1.154
+|-
+| 60° || 2.000 || 1.993
+|-
+| 75° || 3.864 || 3.800
+|-
+| 85° || 11.47 || 10.14
+|-
+| 90° || ∞ || 35.39
+|}
+'''דיוק הקירוב השטוח:''' עד זווית זנית של 60 עד 70 מעלות (תלוי בדיוק הנדרש), <math>\sec\chi</math> מספיק: ב-60° השגיאה 0.4%, ב-75° כבר 1.7%. עבור X קטן יותר (אטמוספירה עבה, כמו של [[טיטאן (ירח)|טיטאן]]) הסטייה מתחילה בזוויות קטנות יותר (הלוח הימני באיור).
+
+== שכבת צ'פמן ==
+השימוש המרכזי בפונקציה הוא בתאוריה של צ'פמן לייצור שכבות ביונוספירה. קרינה מונוכרומטית בעוצמה <math>I_\infty</math> נבלעת באטמוספירה עם [[חתך פעולה]] σ, כך שהעומק האופטי בגובה z הוא <math>\tau = \sigma N_v(z)\,\mathrm{ch}(X, \chi)</math>. קצב היינון בגובה z פרופורציונלי לצפיפות כפול העוצמה המקומית:
+:<math>q(z) \propto n(z)I_\infty e^{-\tau} \propto \exp\left(-\frac zH - S\,e^{-(z - z_m)/H}\right),</math>
+כאשר <math>z_m</math> הגובה שבו <math>\tau = 1</math> בשמש אנכית, ו-<math>S = \mathrm{ch}(X, \chi)</math>. בכתיב חסר ממד, <math>y = (z - z_m)/H</math>:
+:<math>q(y) = q_{max}\exp\left(1 - y - Se^{-y}\right).</math>
+'''השיא:''' הנגזרת של המעריך היא <math>-1 + Se^{-y}</math>, שמתאפסת ב-<math>y = \ln S</math>, כלומר בדיוק היכן ש-<math>\tau = 1</math>. שם המעריך הוא <math>1 - \ln S - 1 = -\ln S</math>, ולכן <math>q_{peak} = q_{max}/S</math>. '''דוגמה:''' בזווית זנית של 60 מעלות, <math>S = 1.993</math>: השיא עולה ב-<math>H\ln1.993 = 0.69H</math> וקצב הייצור בשיא קטן פי 2; ב-85 מעלות, <math>S = 10.14</math>: עלייה ב-<math>2.32H</math> וקצב קטן פי 10. כך מוסבר מדוע שכבות היונוספירה עולות ונחלשות בשעות הבוקר והערב.
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/ChapmanFunction.lean ChapmanFunction.lean]. '''אין בקובץ אקסיומה ניסיונית''': הפונקציה מחושבת לאטמוספירה איזותרמית מודלית. מה שמוכח: עומק העמודה <math>\int_z^b\rho_0e^{-s/H}ds = \rho_0H(e^{-z/H} - e^{-b/H})</math> (לפי המשפט היסודי של החשבון האינפיניטסימלי), שמכאן הגבול <math>\rho_0He^{-z/H}</math>; גורם ה-<math>\sec\chi</math> של ארץ שטוחה; שהנגזרת של המעריך בשכבת צ'פמן היא <math>-1 + Se^{-y}</math>, שהיא מתאפסת ב-<math>y = \ln S</math> ושהערך שם הוא <math>-\ln S</math>; וקירוב האופק <math>\sqrt{\pi X/2}(1 + 3/8X)</math> ל-<math>X = 6371/8</math> (בין 35.37 ל-35.40).
+
+== ראו גם ==
+* [[יונוספירה]]
+* [[מסת אוויר (אסטרונומיה)]]
+* [[גובה קנה מידה]]
+* [[נוסחה בארומטרית]]
+* [[חוק בר–למברט]]
+
+== מקורות ==
+* S. Chapman, "The absorption and dissociative or ionizing effect of monochromatic radiation in an atmosphere on a rotating earth. Part II. Grazing incidence", ''Proceedings of the Physical Society'' 43 (1931) 483–501.
+* D. L. Huestis, "Accurate evaluation of the Chapman function for atmospheric attenuation", ''Journal of Quantitative Spectroscopy and Radiative Transfer'' 69 (2001) 709–721.
+* D. Vasylyev, "Accurate analytic approximation for the Chapman grazing incidence function", ''Earth, Planets and Space'' 73 (2021).
+* J. A. Fitzmaurice, "Simplification of the Chapman function for atmospheric attenuation", ''Applied Optics'' 3 (1964) 640.
+* F. L. Smith, C. Smith, "Numerical evaluation of Chapman's grazing incidence integral ch(X, χ)", ''Journal of Geophysical Research'' 77 (1972) 3592–3597.
+
+[[קטגוריה:פיזיקה של האטמוספירה]]
+[[קטגוריה:פונקציות מיוחדות]]

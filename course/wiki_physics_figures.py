@@ -39942,6 +39942,37 @@ def _xj01():
     plt.tight_layout()
     save('XJ01-1-magnetic-surface-levels')
 
+@fig('XF13-1-chapman-function')
+def _xf13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def ch(X, chi, n=4000):
+        l = np.linspace(1e-9, chi, n)
+        f = np.exp(X*(1 - np.sin(chi)/np.sin(l)))/(1 + np.cos(l))
+        return 1 + X*np.sin(chi)*np.trapezoid(f, l)
+    deg = np.linspace(0, 90, 181)
+    for X, col in [(796.4, BLUE), (50.0, GREEN)]:
+        ax[0].semilogy(deg, [ch(X, np.radians(d)) if d > 0 else 1.0 for d in deg], color=col, label='ch(X, chi), X = R/H = %g' % X)
+    dd = deg[deg < 89]
+    ax[0].semilogy(dd, 1/np.cos(np.radians(dd)), color=RED, ls='--', label='flat Earth: sec(chi)')
+    ax[0].plot([90], [796.4*np.exp(0)*0 + 35.385], 'o', color=BLUE)
+    ax[0].annotate('horizontal: X e^X K1(X) = 35.4', (90, 35.4), textcoords='offset points', xytext=(-150, 10), fontsize=8)
+    ax[0].set_xlabel('zenith angle chi (deg)'); ax[0].set_ylabel('slant / vertical column')
+    ax[0].set_title('Chapman function vs secant'); ax[0].legend(fontsize=8, loc='upper left')
+    y = np.linspace(-3, 8, 400)
+    for d, col in [(0, BLUE), (60, GREEN), (80, ORANGE), (88, RED)]:
+        s = ch(796.4, np.radians(d)) if d > 0 else 1.0
+        ax[1].plot(np.exp(1 - y - s*np.exp(-y)), y, color=col, label='chi = %d deg' % d)
+    ax[1].set_xlabel('production rate q / q_max'); ax[1].set_ylabel('(z - z_m)/H')
+    ax[1].set_title('Chapman production layer: peak where tau = 1'); ax[1].legend(fontsize=8)
+    for X, col in [(796.4, BLUE), (200.0, GREEN), (50.0, ORANGE)]:
+        dg = np.linspace(1, 88, 150)
+        ax[2].plot(dg, [ch(X, np.radians(d))*np.cos(np.radians(d)) for d in dg], color=col, label='X = %g' % X)
+    ax[2].axhline(1, color=GREY, ls=':'); ax[2].axhline(0.99, color=GREY, ls='--', lw=0.8, label='1 % below secant')
+    ax[2].set_xlabel('zenith angle chi (deg)'); ax[2].set_ylabel('ch(X, chi) / sec(chi)')
+    ax[2].set_title('When the flat-Earth secant fails'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XF13-1-chapman-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

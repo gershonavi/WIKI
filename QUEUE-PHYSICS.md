@@ -857,7 +857,7 @@
 - [x] Central charge
 - [x] Centrifugal acceleration (astrophysics)
 - [x] Centrosymmetry
-- [ ] Chapman function
+- [x] Chapman function
 - [ ] Chappuis absorption
 - [ ] Characteristic impedance
 - [ ] Characteristic X-ray
