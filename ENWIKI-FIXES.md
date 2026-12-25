@@ -3453,3 +3453,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The degeneracy-pressure derivation (p = (2/5)nE_F, B = (5/3)p = (2/3)nE_F, κ = g(E_F)/n²) should be shown, with a comparison table for the alkali metals (Na: 9.17 GPa free-electron vs 6.42 GPa measured; Cs: 1.54 vs 1.43).
 - (ru.wikipedia) The Hartree–Fock exchange correction κ₀/κ = 1 − 0.166 r_s (over-correcting to 3.2 GPa for Na and predicting instability for r_s > 6.03) and the compressibility sum rule linking κ to Thomas–Fermi screening deserve sections.
 - Status: proposed, not yet edited.
+
+## 874. Размерный эффект
+- (ru.wikipedia) The article should give the Fuchs–Sondheimer result for thin films with its thick-film limit ρ/ρ₀ ≈ 1 + 3(1 − p)/(8κ), κ = d/l, and Dingle's wire result 1 + 3/(4κ), together with the fact that ρl is a material constant (≈ 6.6 × 10⁻¹⁶ Ω m² for Cu, so l ≈ 39 nm at room temperature) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The technological relevance (resistivity increase of nanoscale Cu interconnects; Mayadas–Shatzkes grain-boundary scattering) and the Casimir boundary-limited regime of phonon heat conduction deserve a sentence each.
+- Status: proposed, not yet edited.

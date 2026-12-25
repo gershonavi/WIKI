@@ -43470,6 +43470,32 @@ def _xj44():
     plt.tight_layout()
     save('XJ44-1-electron-gas-compressibility')
 
+@fig('XK19-1-size-effect')
+def _xk19():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def FS(k, p=0.0):
+        f = lambda t: (1/t**3 - 1/t**5)*(1 - np.exp(-k*t))/(1 - p*np.exp(-k*t))
+        return 1/(1 - 3*(1 - p)/(2*k)*quad(f, 1, np.inf, limit=200)[0])
+    kap = np.logspace(-1.5, 1.5, 80)
+    for p, col in [(0.0, RED), (0.5, GREEN), (0.9, BLUE)]:
+        ax[0].loglog(kap, [FS(k, p) for k in kap], color=col, label='Fuchs-Sondheimer, p = %g' % p)
+    ax[0].loglog(kap, 1 + 3/(8*kap), color=GREY, ls='--', label='thick-film limit 1 + 3/(8 kappa), p = 0')
+    ax[0].set_xlabel('kappa = thickness / mean free path'); ax[0].set_ylabel('rho_film / rho_bulk'); ax[0].set_title('Thin-film resistivity'); ax[0].legend(fontsize=7)
+    d = np.logspace(0.5, 3, 80)
+    rho0, l = 1.68e-8, 39e-9
+    ax[1].semilogx(d, [rho0*FS(x*1e-9/l)*1e8 for x in d], color=RED, label='Cu film at 300 K (l = 39 nm), p = 0')
+    ax[1].semilogx(d, [rho0*FS(x*1e-9/l, 0.5)*1e8 for x in d], color=GREEN, label='same, p = 0.5')
+    ax[1].axhline(rho0*1e8, color=GREY, ls='--', label='bulk 1.68e-8 Ohm m')
+    ax[1].set_xlabel('film thickness (nm)'); ax[1].set_ylabel('resistivity (10^-8 Ohm m)'); ax[1].set_title('Why thin copper interconnects resist more'); ax[1].legend(fontsize=7)
+    ax[1].set_ylim(0, 8)
+    T = np.logspace(-1, 1.5, 200)
+    for L, col in [(1e-3, BLUE), (1e-4, GREEN), (1e-5, RED)]:
+        ax[2].loglog(T, (T/1.0)**3*L/1e-3, color=col, label='boundary-limited, sample size %g mm' % (L*1e3))
+    ax[2].set_xlabel('T (K)'); ax[2].set_ylabel('thermal conductivity (arb.)'); ax[2].set_title('Casimir regime: phonon mean free path = sample size'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XK19-1-size-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
