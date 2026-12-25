@@ -8,7 +8,7 @@ of the gas-efflux limits of King (1960) for H₂ and He; the bar is *ours* (roun
 exact published number). Toy model of a velocity-dependent charge,
 `q_e(v) = −e(1 + k v²/c²)`, with the nuclear charge unchanged and the 1s electrons of helium
 moving with `⟨v²⟩/c² ≈ (Z_eff α)² = 1.516 × 10⁻⁴` (`Z_eff = 27/16`): then
-`q_He = −2 e k ⟨v²⟩/c²`, and the bar forces `|k| ≤ 6.6 × 10⁻¹⁷` (`velocity_dependence_bounded`);
+`q_He = −2 e k ⟨v²⟩/c²`, and the bar forces `|k| ≤ 6.7 × 10⁻¹⁷` (`velocity_dependence_bounded`);
 charge invariance (`k = 0`) predicts `q_He = 0`, inside the bar (`invariance_within_error_bar`).
 
 Exact checks:
