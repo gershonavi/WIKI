@@ -3580,3 +3580,7 @@ Status: proposed, not yet edited.
 ## 879. Плазменная линза
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 880. Таммовский плазмон
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

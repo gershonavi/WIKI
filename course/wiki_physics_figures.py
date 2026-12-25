@@ -43641,6 +43641,45 @@ def _xl08():
     plt.tight_layout()
     save('XL08-1-plasma-lens')
 
+@fig('XK21-1-tamm-plasmon')
+def _xk21():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def eps_metal(lam):
+        hw = 1239.84/lam; wp, g = 9.0, 0.07
+        return 1 - wp**2/(hw**2 + 1j*g*hw)
+    def refl(lam, f=0.6, dm=30.0, N=20, n1=3.5, n2=2.9, lam0=900.0, ns=3.5, dbr=True):
+        d1, d2 = lam0/(4*n1), lam0/(4*n2)
+        layers = []
+        if dm > 0: layers.append((np.conj(np.sqrt(eps_metal(lam))), dm))
+        if dbr:
+            layers += [(n1, f*d1), (n2, d2)]
+            for k in range(N - 1): layers += [(n1, d1), (n2, d2)]
+        M = np.eye(2, dtype=complex)
+        for n, d in layers:
+            dl = 2*np.pi*n*d/lam
+            M = M @ np.array([[np.cos(dl), 1j*np.sin(dl)/n], [1j*n*np.sin(dl), np.cos(dl)]])
+        B, C = M @ np.array([1, ns])
+        return abs((B - C)/(B + C))**2
+    lam = np.linspace(780, 1020, 1500)
+    ax[0].plot(lam, [refl(l, dm=0, f=1.0) for l in lam], color=GREY, label='Bragg mirror alone (20 pairs)')
+    ax[0].plot(lam, [refl(l, dbr=False) for l in lam], color=ORANGE, label='30 nm metal film alone')
+    ax[0].plot(lam, [refl(l) for l in lam], color=BLUE, label='metal on Bragg mirror: Tamm dip')
+    ax[0].set_xlabel('wavelength (nm)'); ax[0].set_ylabel('reflectance'); ax[0].set_title('Drude metal (9 eV) on GaAs/AlAs-like mirror'); ax[0].legend(fontsize=7, loc='lower left')
+    fs = np.linspace(0.3, 1.0, 15); lam2 = np.linspace(850, 960, 700)
+    pos = []
+    for f in fs:
+        Rr = np.array([refl(l, f=f) for l in lam2]); pos.append(lam2[np.argmin(Rr)])
+    ax[1].plot(fs, pos, 'o-', color=BLUE)
+    ax[1].axhspan(846, 954, color=GREY, alpha=0.15); ax[1].text(0.32, 948, 'stop band of the mirror', fontsize=8)
+    ax[1].set_xlabel('thickness of the first layer / quarter wave'); ax[1].set_ylabel('Tamm resonance wavelength (nm)'); ax[1].set_title('Tuning by the layer next to the metal')
+    dms = np.linspace(5, 70, 20); Rmin = []
+    for dm in dms:
+        Rr = np.array([refl(l, dm=dm) for l in lam2]); Rmin.append(Rr.min())
+    ax[2].plot(dms, Rmin, 'o-', color=RED)
+    ax[2].set_xlabel('metal thickness (nm)'); ax[2].set_ylabel('minimum reflectance'); ax[2].set_title('Critical coupling near 30 nm (this model)')
+    plt.tight_layout()
+    save('XK21-1-tamm-plasmon')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
