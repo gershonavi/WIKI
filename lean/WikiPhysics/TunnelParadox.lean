@@ -31,8 +31,7 @@ theorem measurement_energy (hb m κ V E : ℝ) (hhb : hb ≠ 0) (hm : m ≠ 0) (
 theorem hartman_limit (hb m k E : ℝ) (hhb : hb ≠ 0) (hm : m ≠ 0) (hk : k ≠ 0) (hE : E ≠ 0)
     (h : hb ^ 2 * k ^ 2 / (2 * m) = E) : 2 * m / (hb * k * k) = hb / E := by
   rw [← h]
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem numbers :
     6.5821e-16 < h / (2 * Real.pi) / e ∧ h / (2 * Real.pi) / e < 6.5822e-16 ∧
