@@ -52,9 +52,14 @@ theorem stationary (K α t Δ L : ℝ) (hα : α ≠ 0) (ht : t ≠ 0) (hΔ : Δ
   have hα2 : α ^ 2 ≠ 0 := pow_ne_zero 2 hα
   constructor
   · intro h
-    field_simp at h
-    field_simp
-    nlinarith [h]
+    have h1 : Δ * (K / (4 * α ^ 2) - (L - 1) / (Real.pi * t)) = 0 := by
+      rw [← h]; ring
+    rcases mul_eq_zero.mp h1 with h2 | h2
+    · exact absurd h2 hΔ
+    · have e2 : (L - 1) / (Real.pi * t) = K / (4 * α ^ 2) := by linarith
+      rw [div_eq_iff (mul_ne_zero hp ht)] at e2
+      have e3 : Real.pi * t * K / (4 * α ^ 2) = K / (4 * α ^ 2) * (Real.pi * t) := by ring
+      linarith
   · intro h
     rw [h]; field_simp; ring
 
