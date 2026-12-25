@@ -37609,6 +37609,31 @@ def _xe09():
     plt.tight_layout()
     save('XE09-1-cassini-laws')
 
+@fig('XB95-1-boson-sampling')
+def _xb95():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    tau = np.linspace(-3, 3, 400)
+    ov = np.exp(-tau**2)
+    ax[0].plot(tau, 0.5*(1 - ov), color=BLUE, label='identical bosons (dip to 0)')
+    ax[0].plot(tau, 0.5*np.ones_like(tau), '--', color='gray', label='distinguishable: 1/2')
+    ax[0].plot(tau, 0.5*(1 + ov), color=RED, label='identical fermions (peak to 1)')
+    ax[0].set_xlabel('time delay / coherence time'); ax[0].set_ylabel('coincidence probability P(1,1)')
+    ax[0].set_title('Hong-Ou-Mandel: the 2x2 permanent'); ax[0].legend(fontsize=8); ax[0].set_ylim(-0.05, 1.1)
+    n = np.arange(2, 81)
+    ax[1].semilogy(n, n*2.0**n, color=RED, label='permanent, Ryser: n 2^n')
+    ax[1].semilogy(n, n**3.0, color=BLUE, label='determinant: n^3')
+    ax[1].axhline(1e15*60, color='gray', ls=':', label='1 minute at 1e15 ops/s')
+    ax[1].plot([50], [50*2.0**50], 'o', color=RED)
+    ax[1].set_xlabel('number of photons n'); ax[1].set_ylabel('operations'); ax[1].set_title('Classical cost'); ax[1].legend(fontsize=8)
+    from math import comb
+    nn = np.arange(1, 61)
+    ax[2].semilogy(nn, [comb(k*k + k - 1, k) for k in nn], color=GREEN, label='C(m+n-1, n), m = n^2')
+    ax[2].semilogy(nn, [comb(k*k, k) for k in nn], '--', color=ORANGE, label='collision-free: C(m, n)')
+    ax[2].set_xlabel('number of photons n'); ax[2].set_ylabel('number of output patterns')
+    ax[2].set_title('Size of the sample space'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB95-1-boson-sampling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

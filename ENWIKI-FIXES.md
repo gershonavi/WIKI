@@ -2537,3 +2537,9 @@
 - The obliquity "about 6.7°" is given without explaining that it is measured from the orbit normal and equals I + i ≈ 1.54° + 5.15° because the spin axis and orbit normal lie on opposite sides of the ecliptic pole (Cassini state 2); readers may confuse it with the 1.5° tilt to the ecliptic stated just before.
 - The article gives no equation for the Cassini states; the standard condition α sin ε cos ε + g sin(ε − i) = 0 (Peale 1969; Ward & Hamilton 2004) would make the "four states" paragraph verifiable.
 - Status: proposed, not yet edited.
+
+## 690. Boson sampling
+- The article never writes the output probability; it should give P(S) = |Perm(U_S)|² / (s₁!…s_m!) and the 2×2 Hong–Ou–Mandel case (permanent of the balanced beam splitter is 0) as the simplest instance.
+- The hardness section should state the condition m ≳ n² (needed for the collision-free regime and for submatrices to look Gaussian), which the argument relies on.
+- Ryser's formula and its O(n·2ⁿ) cost, the reason the permanent is the bottleneck, are not given.
+- Status: proposed, not yet edited.

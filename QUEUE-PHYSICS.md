@@ -786,7 +786,7 @@
 - [x] Borrmann effect
 - [x] Bose–Einstein condensation of polaritons
 - [x] Bose–Einstein correlations
-- [ ] Boson sampling
+- [x] Boson sampling
 - [ ] Bosonic field
 - [ ] Bosonic string theory
 - [ ] Bottom eta meson
