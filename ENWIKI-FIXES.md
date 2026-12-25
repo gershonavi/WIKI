@@ -3281,3 +3281,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The derivation of p₁/p₂ = √(T₁/T₂) from equal effusion fluxes Φ = p/√(2πmkT) should be written out, together with the condition λ ≫ d (with a mean-free-path example: N₂ at 1 Pa, λ ≈ 6.8 mm).
 - (ru.wikipedia) Practical consequences are missing: gauge corrections for cryogenic vessels (factor 0.511 at 77 K, 0.119 at 4.2 K vs a 295 K gauge), the Knudsen pump, and the historical link to the Crookes radiometer.
 - Status: proposed, not yet edited.
+
+## 834. Деформационный потенциал
+- (ru.wikipedia) The Bardeen–Shockley (1950) mobility formula μ = 2√(2π) e ħ⁴ c_l / [3 m*^{5/2} (k_BT)^{3/2} Ξ²] and its T^{−3/2} dependence are the main quantitative consequence of the concept and should be given with a short derivation (equipartition makes the matrix element independent of q) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The distinction between hydrostatic (a) and uniaxial (Ξ_u) deformation potentials, with an example such as dE_g/dP = −a/B ≈ 11 meV/kbar for GaAs or the Δ-valley splitting in tensile-strained Si, would make the article much more useful.
+- Status: proposed, not yet edited.

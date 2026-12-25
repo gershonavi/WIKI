@@ -42315,6 +42315,30 @@ def _xj34():
     plt.tight_layout()
     save('XJ34-1-knudsen-effect')
 
+@fig('XK08-1-deformation-potential')
+def _xk08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    P = np.linspace(0, 4, 200)
+    ax[0].plot(P, 1.424 + 0.110*P, color=BLUE, label='GaAs gap: 1.424 eV - (a/B) P, a = -8.3 eV, B = 75.5 GPa')
+    ax[0].set_xlabel('hydrostatic pressure (GPa)'); ax[0].set_ylabel('band gap (eV)')
+    ax[0].set_title('Hydrostatic deformation potential'); ax[0].legend(fontsize=8)
+    x = np.linspace(0, 0.4, 200)
+    eps = 0.042*x; ezz = -2*63.9/165.7*eps
+    ax[1].plot(x, 9.16*(eps - ezz)*1000, color=RED, label='splitting of Delta-valleys, Xi_u = 9.16 eV')
+    ax[1].plot([0.2], [9.16*(0.0084*(1 + 2*63.9/165.7))*1000], 'ko')
+    ax[1].annotate('x = 0.2: 136 meV', (0.2, 136), xytext=(10, -15), textcoords='offset points', fontsize=8)
+    ax[1].set_xlabel('Ge fraction x of the relaxed SiGe substrate'); ax[1].set_ylabel('valley splitting (meV)')
+    ax[1].set_title('Tensile-strained Si: uniaxial deformation potential'); ax[1].legend(fontsize=8)
+    hb, e, me, k = 1.054571817e-34, 1.602176634e-19, 9.1093837e-31, 1.380649e-23
+    T = np.linspace(50, 400, 300)
+    for Xi, col in [(6.0, GREEN), (9.0, BLUE), (12.0, RED)]:
+        mu = 2*np.sqrt(2*np.pi)*e*hb**4*1.66e11/(3*(0.26*me)**2.5*(k*T)**1.5*(Xi*e)**2)
+        ax[2].loglog(T, mu*1e4, color=col, label='Xi = %g eV' % Xi)
+    ax[2].set_xlabel('T (K)'); ax[2].set_ylabel('acoustic-phonon mobility (cm^2/V s)')
+    ax[2].set_title('Bardeen-Shockley: mu ~ T^(-3/2) / Xi^2 (Si-like)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK08-1-deformation-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
