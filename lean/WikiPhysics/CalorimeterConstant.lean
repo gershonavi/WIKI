@@ -47,10 +47,10 @@ theorem mixtures_value :
 
 /-- Neutralization run: total heat capacity `100 · 4.184 + 41.38 = 459.78 J/K`,
 `ΔT = 6.07 K`, `n = 0.0500 mol`: `ΔH = −C_tot ΔT / n` in kJ/mol. -/
-def dH_run : ℝ := -(100 * 4.184 + 41.38) * 6.07 / 0.0500 / 1000
+noncomputable def dH_run : ℝ := -(100 * 4.184 + 41.38) * 6.07 / 0.0500 / 1000
 
 /-- The same run with the calorimeter constant ignored. -/
-def dH_naive : ℝ := -(100 * 4.184) * 6.07 / 0.0500 / 1000
+noncomputable def dH_naive : ℝ := -(100 * 4.184) * 6.07 / 0.0500 / 1000
 
 /-! ## Hess's law against CODATA -/
 
@@ -63,7 +63,7 @@ axiom fH_OH_bar : (-230.015 - 0.040:ℝ) ≤ fH_OH ∧ fH_OH ≤ -230.015 + 0.04
 def neut_bar : Bar := pm (-55.815) 0.080
 
 /-- Hess's law: `H⁺ + OH⁻ → H₂O`. -/
-def dH_hess : ℝ := fH_water - fH_OH
+noncomputable def dH_hess : ℝ := fH_water - fH_OH
 
 theorem hess_within_error_bar : neut_bar.mem dH_hess := by
   unfold neut_bar dH_hess
@@ -76,6 +76,9 @@ theorem run_within_error_bar : neut_bar.mem dH_run := by
   unfold neut_bar dH_run; simp only [pm]; constructor <;> norm_num
 
 theorem naive_outside_error_bar : ¬ neut_bar.mem dH_naive := by
-  unfold neut_bar dH_naive; simp only [pm]; intro h; norm_num at h
+  unfold neut_bar dH_naive
+  intro h
+  have h2 := h.2
+  norm_num at h2
 
 end WikiPhysics.CalorimeterConstant
