@@ -40671,6 +40671,41 @@ def _xj12():
     plt.tight_layout()
     save('XJ12-1-peierls-theorem')
 
+@fig('XF25-1-charged-particle-beam')
+def _xf25():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(3)
+    beta, alpha, eps = 10.0, 1.5, 1.0   # m, -, mm mrad
+    gam = (1 + alpha**2)/beta
+    # sample a Gaussian beam with these Twiss parameters: x = sqrt(eps*beta)*u, x' = sqrt(eps/beta)*(v - alpha*u)
+    u, v = rng.standard_normal(3000), rng.standard_normal(3000)
+    x = np.sqrt(eps*beta)*u; xp = np.sqrt(eps/beta)*(v - alpha*u)
+    ax[0].scatter(x, xp, s=2, color=GREY, alpha=0.5, label='3000 particles (Gaussian)')
+    th = np.linspace(0, 2*np.pi, 400)
+    ex = np.sqrt(eps*beta)*np.cos(th); exp_ = -np.sqrt(eps/beta)*(alpha*np.cos(th) + np.sin(th))
+    ax[0].plot(ex, exp_, color=BLUE, lw=2, label='rms ellipse: area = pi x emittance')
+    emit = np.sqrt(np.mean(x**2)*np.mean(xp**2) - np.mean(x*xp)**2)
+    ax[0].set_xlabel('x (mm)'); ax[0].set_ylabel("x' (mrad)")
+    ax[0].set_title('Phase space: beta = 10 m, alpha = 1.5; rms emittance %.3f' % emit, fontsize=10)
+    ax[0].legend(fontsize=8, loc='upper right')
+    s = np.linspace(-60, 60, 500); en = 3.75e-6/7461.5
+    for bs, col in [(0.55, BLUE), (0.30, RED)]:
+        sig = np.sqrt(en*(bs + s**2/bs))*1e6
+        ax[1].plot(s, sig, color=col, label='beta* = %.2f m: sigma* = %.1f um' % (bs, np.sqrt(en*bs)*1e6))
+    ax[1].set_yscale('log'); ax[1].set_xlabel('distance from interaction point s (m)')
+    ax[1].set_ylabel('rms beam size sigma (um)'); ax[1].set_title('LHC 7 TeV beam near a collision point')
+    ax[1].legend(fontsize=8)
+    T = np.logspace(-3, 7, 400)   # MeV
+    for M, col, lab in [(0.51099895, BLUE, 'electrons'), (938.272, RED, 'protons')]:
+        g = 1 + T/M
+        ax[2].loglog(T, 1/g**2, color=col, label=lab)
+    for TT, M, txt in [(0.01, 0.511, '10 keV e (CRT)'), (1.0, 0.511, '1 MeV e'), (7e6, 938.272, 'LHC 7 TeV p'), (50.0, 938.272, '50 MeV p linac')]:
+        g = 1 + TT/M; ax[2].plot([TT], [1/g**2], 'ko', ms=4); ax[2].annotate(txt, (TT, 1/g**2), xytext=(4, 4), textcoords='offset points', fontsize=8)
+    ax[2].set_xlabel('kinetic energy (MeV)'); ax[2].set_ylabel('net space-charge force / electric force = 1/gamma^2')
+    ax[2].set_title('Magnetic attraction cancels space charge'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XF25-1-charged-particle-beam')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -869,7 +869,7 @@
 - [x] Charge radius
 - [x] Charged current
 - [x] Charged particle
-- [ ] Charged particle beam
+- [x] Charged particle beam
 - [ ] Chemical force microscopy
 - [ ] Chemical ionization
 - [ ] Chemical thermodynamics

@@ -3029,3 +3029,8 @@
 - (ru.wikipedia) A worked example with the SSH polyacetylene parameters (t = 2.5 eV, α = 4.1 eV/Å, K = 21 eV/Å²: u₀ ≈ 0.040 Å, gap ≈ 1.3 eV) and the experimental systems (K₀.₃MoO₃ 180 K, NbSe₃ 145/59 K, TTF-TCNQ 54 K) would make the article concrete.
 - (ru.wikipedia) Fröhlich's 1954 contribution and Peierls's 1955 book should be cited as the origin.
 - Status: proposed, not yet edited.
+
+## 780. Charged particle beam
+- The perveance is given as "K = I V^(−3/2)" without saying it comes from the Child–Langmuir law (space-charge-limited current I = K V^{3/2}); the list of beam types appears run together (ion beams and RHIC merged into the proton bullet) and the cathode-ray-tube link targets the plural "Cathode ray tubes" (checked against the rendered page only; please verify).
+- The article never defines emittance or the β-function (σ = √(εβ)), and gives no example numbers (e.g. LHC design: 2808 bunches × 1.15e11 protons, 0.58 A, 362 MJ stored energy); the second author of the CERN Accelerator School reference may be misspelled ("Thomashausen").
+- Status: proposed, not yet edited.
