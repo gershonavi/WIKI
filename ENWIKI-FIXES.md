@@ -3327,3 +3327,8 @@ Status: proposed, not yet edited.
 
 ## 844. Физика жидкостей
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from standard references (Frenkel, Hansen–McDonald, NIST argon data) and no line-by-line comparison was possible.
+
+## 845. Квантовый размерный эффект
+- (ru.wikipedia) The article should give the two conditions for observing the effect explicitly — the confining dimension comparable to the carriers' de Broglie wavelength, and level spacing ΔE ≫ k_BT and ≫ ħ/τ — with a worked number (e.g. E₁ = π²ħ²/(2m*L²) ≈ 56 meV for a 10 nm GaAs well) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The change of the density of states with dimensionality (steps m*/(πħ²) in 2D, (E − E_n)^{−1/2} in 1D, δ-functions in 0D) and the Brus formula for quantum-dot gaps deserve a short section; the 2023 Nobel Prize in Chemistry (Ekimov, Brus, Bawendi) could be mentioned.
+- Status: proposed, not yet edited.

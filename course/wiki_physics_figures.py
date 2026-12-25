@@ -42637,6 +42637,40 @@ def _xh11():
     plt.tight_layout()
     save('XH11-1-liquid-physics')
 
+@fig('XK11-1-quantum-size-effect')
+def _xk11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb, me, e, eps0 = 1.054571817e-34, 9.1093837139e-31, 1.602176634e-19, 8.8541878188e-12
+    L = 10e-9; E1 = np.pi**2*hb**2/(2*0.067*me*L**2)/e*1000
+    z = np.linspace(0, 1, 300)
+    for n, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        En = E1*n**2
+        ax[0].plot([0, 10], [En, En], color=col, lw=0.8, ls=':')
+        ax[0].plot(z*10, En + 0.8*E1*np.sin(n*np.pi*z), color=col, label='n = %d: %.0f meV' % (n, En))
+    ax[0].plot([0, 0], [0, 600], color=INK, lw=2); ax[0].plot([10, 10], [0, 600], color=INK, lw=2)
+    ax[0].set_xlabel('position across the well (nm)'); ax[0].set_ylabel('energy (meV)')
+    ax[0].set_title('GaAs well, 10 nm, infinite walls: E_n = n^2 E_1'); ax[0].legend(fontsize=8)
+    E = np.linspace(0.001, 4, 2000)
+    ax[1].plot(E, np.sqrt(E), color=GREY, label='3D: ~ sqrt(E)')
+    ax[1].plot(E, 0.8*np.floor(np.sqrt(E/0.4)), color=BLUE, label='2D (well): steps m*/(pi hbar^2)')
+    w1 = sum(0.35/np.sqrt(np.clip(E - 0.4*k**2, 1e-3, None))*(E > 0.4*k**2) for k in range(1, 4))
+    ax[1].plot(E, np.clip(w1, 0, 3), color=GREEN, label='1D (wire): ~ (E - E_n)^(-1/2)')
+    for k in range(1, 4):
+        ax[1].axvline(0.6*k**2, color=RED, lw=1.5, alpha=0.6)
+    ax[1].plot([], [], color=RED, label='0D (dot): delta functions')
+    ax[1].set_ylim(0, 3); ax[1].set_xlabel('energy (arb. units)'); ax[1].set_ylabel('density of states (arb. units)')
+    ax[1].set_title('Confinement changes the density of states'); ax[1].legend(fontsize=7)
+    R = np.linspace(1.2e-9, 6e-9, 300)
+    conf = hb**2*np.pi**2/(2*R**2)*(1/(0.13*me) + 1/(0.45*me))/e
+    coul = 1.786*e/(4*np.pi*10.6*eps0*R)
+    Eg = 1.74 + conf - coul
+    ax[2].plot(R*1e9, 1239.84/Eg, color=RED, label='Brus model, CdSe')
+    ax[2].axhline(1239.84/1.74, color=GREY, ls='--', label='bulk CdSe gap: 713 nm')
+    ax[2].set_xlabel('dot radius (nm)'); ax[2].set_ylabel('absorption-edge wavelength (nm)')
+    ax[2].set_title('Quantum dots: colour set by size'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK11-1-quantum-size-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
