@@ -2467,3 +2467,9 @@
 ## 676. Capillary condensation
 - The claim that capillary adhesion force "depends mainly on particle radius and is largely independent of humidity because surfaces are rough at the molecular scale" reverses the usual reasoning: the sphere–plane force 4πγR cosθ is volume- (hence humidity-) independent for smooth surfaces; molecular-scale roughness is what makes the measured force humidity-dependent (asperity bridges). Suggest rewording.
 - Status: proposed, not yet edited.
+
+## 677. Brown dwarf desert
+- The article says companions at 3–5 AU occur around "fewer than 1%" of Sun-like stars; the source it relies on (Grether & Lineweaver 2006) gives the < 1% figure for brown-dwarf companions with periods under 5 years (roughly a < 3 AU), not for "3–5 AU".
+- The explanation of the desert does not mention that radial-velocity surveys were sensitive enough to detect brown dwarfs at these separations (K of hundreds of m/s), which is the key argument that the desert is not a selection effect.
+- The newer result of Ma & Ge (2014) (driest region at 35–55 M_J for P < 100 d, and different eccentricity distributions above and below ~42.5 M_J) is missing.
+- Status: proposed, not yet edited.

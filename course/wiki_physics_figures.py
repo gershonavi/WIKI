@@ -37128,6 +37128,42 @@ def _xe01():
     plt.tight_layout()
     save('XE01-1-capillary-condensation')
 
+@fig('XC01-1-brown-dwarf-desert')
+def _xc01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    GMs = 1.32712440018e20; q = 1/1047.57; AU = 1.495978707e11; yr = 365.25*86400
+    m = np.logspace(-1, 3, 400)  # companion mass in Jupiter masses
+    for a_, col in [(0.1, RED), (1.0, BLUE), (5.0, GREEN)]:
+        Pp = 2*np.pi*np.sqrt((a_*AU)**3/(GMs*(1 + m*q)))
+        K = (2*np.pi*GMs/Pp)**(1/3)*m*q/(1 + m*q)**(2/3)
+        ax[0].loglog(m, K, color=col, label='a = %g AU' % a_)
+    ax[0].axvspan(13, 80, color=ORANGE, alpha=0.18, label='brown dwarfs, 13-80 M_J')
+    ax[0].axhline(10, color='gray', ls=':', label='typical RV precision ~ 10 m/s (1998-2000)')
+    ax[0].set_xlabel('companion mass m sin i (M_J)'); ax[0].set_ylabel('RV semi-amplitude K (m/s)')
+    ax[0].set_title('Reflex velocity of a 1 M_sun star'); ax[0].legend(fontsize=7, loc='upper left')
+    # schematic mass function: planets falling, stars rising
+    M = np.logspace(-0.5, 3.3, 400)
+    planets = 1.0*M**-0.7; stars = 0.005*M**0.8
+    tot = planets + stars
+    ax[1].loglog(M, planets, color=BLUE, ls='--', label='planetary branch (falls with mass)')
+    ax[1].loglog(M, stars, color=RED, ls='--', label='stellar-companion branch (rises with mass)')
+    ax[1].loglog(M, tot, color=INK, label='sum: minimum = the desert')
+    Mmin = (0.7*1.0/(0.8*0.005))**(1/1.5)
+    ax[1].plot([Mmin], [1.0*Mmin**-0.7 + 0.005*Mmin**0.8], 'o', color=ORANGE)
+    ax[1].axvspan(13, 80, color=ORANGE, alpha=0.18)
+    ax[1].set_xlabel('companion mass (M_J)'); ax[1].set_ylabel('dN / dlog M  (schematic)')
+    ax[1].set_title('Close companions (P < 5 yr): schematic'); ax[1].legend(fontsize=7, loc='upper center')
+    # Toomre Q for scaled minimum-mass solar nebula
+    r = np.logspace(0, 2.5, 300)
+    for f, col in [(1, BLUE), (10, GREEN), (30, RED)]:
+        ax[2].loglog(r, 55.7/f*r**-0.25, color=col, label='%d x MMSN' % f)
+    ax[2].axhline(1, color=INK, ls=':', label='Q = 1 (gravitational instability)')
+    ax[2].axvspan(80, 316, color=ORANGE, alpha=0.15, label='fragmentation possible (fast cooling)')
+    ax[2].set_xlabel('radius (AU)'); ax[2].set_ylabel('Toomre Q = c_s Omega / (pi G Sigma)')
+    ax[2].set_title('Where can a disk fragment?'); ax[2].legend(fontsize=7, loc='upper right')
+    plt.tight_layout()
+    save('XC01-1-brown-dwarf-desert')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
