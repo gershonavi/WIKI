@@ -39,7 +39,6 @@ theorem area_proportional (B ω a R : ℝ) (hR : R ≠ 0) (hB : B ≠ 0) (hω : 
     (B * ω * a ^ 2 / 2) / (B * ω * R ^ 2 / 2) = (Real.pi * a ^ 2) / (Real.pi * R ^ 2) := by
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
   field_simp
-  ring
 
 /-- Cross product in components. -/
 def cross (u w : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=

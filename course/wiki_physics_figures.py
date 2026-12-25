@@ -36638,6 +36638,52 @@ def _xb82():
     plt.tight_layout()
     save('XB82-1-bloch-siegert-shift')
 
+@fig('XB83-1-blondel-experiments')
+def _xb83():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(0, 2*np.pi, 300)
+    a.fill(np.cos(th), np.sin(th), color='#f3e2c7', zorder=0)
+    a.plot(np.cos(th), np.sin(th), color='saddlebrown', lw=2)
+    for k in range(6):
+        r = 0.97 - 0.012*k
+        a.plot(r*np.cos(th), r*np.sin(th), color=ORANGE, lw=0.6)
+    for x in np.linspace(-0.8, 0.8, 5):
+        for y in np.linspace(-0.8, 0.8, 5):
+            if x*x + y*y < 0.7:
+                a.plot(x, y, '.', color='gray', ms=3)
+    a.text(-0.6, 1.12, 'B out of page (dots)', fontsize=8, color='gray')
+    a.plot([0, 0.95], [0, 0], color=RED, lw=2.2)
+    a.text(0.3, 0.05, 'radial wire (exp. 1)', color=RED, fontsize=8)
+    a.plot(0.06*np.cos(th), 0.06*np.sin(th), color='k', lw=1.2)
+    a.text(0.06, -0.15, 'small ring b + brush f', fontsize=8)
+    a.plot(1.06*np.cos(th), 1.06*np.sin(th), color=BLUE, lw=1.5, ls='--')
+    a.text(-0.4, -1.22, 'rim ring (exp. 2): brush here, no radial wire', color=BLUE, fontsize=8)
+    a.annotate('', xy=(0.5*np.cos(1.2), 0.5*np.sin(1.2)), xytext=(0.5*np.cos(0.6), 0.5*np.sin(0.6)),
+               arrowprops=dict(arrowstyle='->', color='k', connectionstyle='arc3,rad=0.3'))
+    a.text(0.38, 0.5, 'omega', fontsize=9)
+    a.text(-1.75, -0.5, 'windings\n(orange)\nunwind to\ndrum T\'', fontsize=8, color=ORANGE)
+    a.set_xlim(-1.8, 1.3); a.set_ylim(-1.35, 1.3); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Drum T between the magnet plates')
+    E0 = 15.7
+    exps = np.arange(1, 5); w = 0.27
+    flux = [E0, E0, E0, E0]; lor = [E0, 0, 0, E0]; obs = [1, 0, 0, 1]
+    ax[1].bar(exps - w, flux, w, color=GREEN, label='flux rule: -Phi dN/dt')
+    ax[1].bar(exps, lor, w, color=BLUE, label='Lorentz force: loop integral of (v x B).dl')
+    ax[1].bar(exps + w, [E0*o for o in obs], w, color='gray', hatch='//', label='Blondel: emf seen (height = nonzero)')
+    ax[1].set_xticks(exps); ax[1].set_xticklabels(['exp. 1', 'exp. 2', 'exp. 3', 'exp. 4'])
+    ax[1].set_ylabel('emf (mV) for B = 0.05 T, R = 0.1 m, n = 10 rev/s')
+    ax[1].set_title('Predictions vs outcome'); ax[1].legend(fontsize=7, loc='upper center'); ax[1].set_ylim(0, 24)
+    av = np.linspace(0, 0.1, 100)
+    ax[2].plot(av*100, 0.5*0.05*2*np.pi*10*av**2*1e3, color=BLUE, label='emf = B omega a^2 / 2 = B n pi a^2')
+    ax[2].plot([5, 10], [3.93, 15.7], 'o', color=RED)
+    ax[2].annotate('a = R/2: 3.9 mV', (5, 3.93), textcoords='offset points', xytext=(5, 8), fontsize=8)
+    ax[2].annotate('a = R: 15.7 mV', (10, 15.7), textcoords='offset points', xytext=(-70, 0), fontsize=8)
+    ax[2].set_xlabel('contact radius a (cm)'); ax[2].set_ylabel('emf (mV)')
+    ax[2].set_title('Experiment 4: rotating disk'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XB83-1-blondel-experiments')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
