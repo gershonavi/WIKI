@@ -8,8 +8,8 @@ with *our* bar of ±1 % (the published uncertainty, 0.0013 fm, is far smaller; t
 model with the empirical `r₀ = 1.2 fm` is only claimed to that level, and `r₀` is itself fitted to
 radii of many nuclei, so this is a consistency check).
 * `pb208_within_error_bar`: `√(3/5) · 1.2 · 208^{1/3}` fm lies in the bar
-  (proved via its square, `0.6 · 1.44 · 208^{2/3}`, using `5.925² < 208^{2/3}`-type bounds on
-  `t = 208^{1/3}` given as `t³ = 208`);
+  (with `t = 208^{1/3}` given by `t³ = 208`, bounded as `5.924 < t < 5.925`, and
+  `0.7745 < √(3/5) < 0.7746`);
 * `old_r0_outside`: with `r₀ = 1.4 fm` the rms radius 6.43 fm falls outside.
 
 Exact checks:
