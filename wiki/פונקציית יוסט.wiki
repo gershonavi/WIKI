@@ -1,0 +1,48 @@
+ב[[תורת הפיזור]] הקוונטית, '''פונקציית יוסט''' (ברוסית: '''Функции Йоста''') היא פונקציה של מספר הגל k שמכילה את כל המידע על הפיזור בפוטנציאל מרכזי ועל המצבים הקשורים שלו. הפיזיקאי השווייצרי רס יוסט הגדיר אותה ב-1947. בונים את '''פתרון יוסט''' <math>f(k, r)</math>, הפתרון של משוואת שרדינגר הרדיאלית שמתנהג כמו גל יוצא טהור, <math>e^{ikr}</math>, במרחקים גדולים, ומגדירים את פונקציית יוסט כערכו (או כוורונסקיאן שלו עם הפתרון הרגולרי) בראשית: <math>F(k) = f(k, 0)</math> לגל s. מפונקציית יוסט מתקבלים: '''מטריצת הפיזור''', <math>S(k) = F(-k)/F(k)</math>; '''היסט הפאזה''', <math>\delta(k) = -\arg F(k)</math>; '''המצבים הקשורים''', כאפסים של F בחצי המישור העליון, <math>F(i\kappa_n) = 0</math>; ו'''תהודות''', כאפסים בחצי המישור התחתון. התכונות האנליטיות של F הן הבסיס ל[[משפט לוינסון]] ול[[בעיית הפיזור ההפוכה]] (גלפנד, לויטן ומרצ'נקו).
+
+[[קובץ:XJ19-1-jost-function.svg|ממוזער|900px|משמאל: פונקציית יוסט של בור ריבועי (<math>U_0 = 3</math>, <math>R = 1</math>, ביחידות <math>\hbar^2/2m = 1</math>) לאורך הציר הממשי של k, בחלק הממשי ובחלק המדומה, והמודולוס שלה; ובציר המדומה, <math>F(i\kappa)</math>, שמתאפסת ב-<math>\kappa = 0.248</math>, המצב הקשור היחיד. במרכז: היסט הפאזה <math>\delta(k) = -\arg F(k)</math> כפונקציה של k: הוא מתחיל ב-π (משפט לוינסון, מצב קשור אחד) ושואף לאפס באנרגיות גבוהות. מימין: מפת המודולוס <math>|F(k)|</math> במישור k המרוכב, עם האפס בציר המדומה החיובי (מצב קשור) ואפסי תהודה בחצי המישור התחתון.]]
+
+== הגדרות (גל s) ==
+'''המשוואה.''' <math>u'' + [k^2 - U(r)]u = 0</math>, עם <math>U = 2mV/\hbar^2</math> שדועך מהר מספיק.
+
+'''הפתרון הרגולרי.''' <math>\varphi(k, r)</math> מוגדר בראשית: <math>\varphi(k, 0) = 0</math>, <math>\varphi'(k, 0) = 1</math>. הוא ממשי עבור k ממשי, וזוגי ב-k.
+
+'''פתרון יוסט.''' <math>f(k, r)</math> מוגדר באינסוף: <math>f(k, r) \to e^{ikr}</math> כש-<math>r \to \infty</math>. ל-k עם <math>\mathrm{Im}\,k > 0</math> הוא דועך מעריכית.
+
+'''פונקציית יוסט.''' <math>F(k) = W[f, \varphi] = f(k, 0)</math> (הוורונסקיאן מחושב בראשית, שם <math>\varphi = 0</math> ו-<math>\varphi' = 1</math>).
+
+'''הקשר לפיזור.''' הפתרון הרגולרי הוא צירוף של שני פתרונות יוסט: <math>\varphi = \frac{1}{2ik}[F(-k)f(k, r) - F(k)f(-k, r)]</math>. במרחקים גדולים:
+:<math>\varphi \to \frac{1}{2ik}[F(-k)e^{ikr} - F(k)e^{-ikr}] = \frac{|F(k)|}{k}\sin(kr + \delta),\qquad F(k) = |F(k)|e^{-i\delta(k)}.</math>
+(עם <math>F(-k) = F(k)^*</math> ל-k ממשי.) מכאן <math>S(k) = e^{2i\delta} = F(-k)/F(k)</math>, ו-<math>|S| = 1</math>.
+
+'''מצבים קשורים.''' ב-<math>k = i\kappa</math>, <math>\kappa > 0</math>, הפתרון <math>f(i\kappa, r) \sim e^{-\kappa r}</math> דועך. אם <math>F(i\kappa) = f(i\kappa, 0) = 0</math>, אותו פתרון מתאפס גם בראשית, ולכן הוא מצב קשור באנרגיה <math>E = -\kappa^2</math>.
+
+== דוגמה מחושבת: בור ריבועי ==
+<math>U = -U_0</math> ל-<math>r < R</math>, עם <math>K = \sqrt{k^2 + U_0}</math>.
+* '''צעד 1:''' מחוץ לבור, <math>f = e^{ikr}</math>.
+* '''צעד 2:''' בתוך הבור, <math>f = A\cos Kr + B\sin Kr</math>. התאמה ב-R: <math>A\cos KR + B\sin KR = e^{ikR}</math>, <math>-AK\sin KR + BK\cos KR = ike^{ikR}</math>.
+* '''צעד 3:''' פתרון למקדם A (שהוא <math>F(k) = f(k, 0)</math>): כופלים את המשוואה הראשונה ב-<math>\cos KR</math> ואת השנייה ב-<math>-\sin KR/K</math>, ומחברים:
+:<math>F(k) = e^{ikR}\left[\cos KR - \frac{ik}{K}\sin KR\right].</math>
+* '''היסט הפאזה:''' <math>\delta = -\arg F = -kR + \arctan\left[\frac kK\tan KR\right]</math>, אותה נוסחה כמו בשיטה הישירה.
+* '''המצב הקשור:''' <math>F(i\kappa) = e^{-\kappa R}[\cos K_bR + \frac{\kappa}{K_b}\sin K_bR] = 0</math>, עם <math>K_b = \sqrt{U_0 - \kappa^2}</math>, כלומר <math>K_b\cot K_bR = -\kappa</math>: תנאי ההתאמה הרגיל.
+'''המספרים''' (<math>U_0 = 3</math>, <math>R = 1</math>): <math>\sqrt{U_0} = 1.732 > \pi/2</math>, ולכן יש מצב קשור אחד, עם <math>\kappa = 0.2476</math> ו-<math>E = -0.0613</math>. אורך הפיזור: <math>a = R[1 - \tan(\sqrt{U_0}R)/\sqrt{U_0}R] = 1 - \tan(1.732)/1.732 = 4.55</math>, גדול וחיובי, כמצופה ממצב קשור רדוד. היסט הפאזה (נומרי): <math>\delta(0.01) = 3.096</math> (קרוב ל-<math>\pi - ka = 3.142 - 0.046</math>), <math>\delta(1) = 1.312</math>, <math>\delta(5) = 0.318</math>, <math>\delta(20) = 0.074</math>.
+
+== משפט לוינסון ==
+פונקציית יוסט אנליטית בחצי המישור העליון של k, שואפת ל-1 כש-<math>|k| \to \infty</math>, ואפסיה שם הם המצבים הקשורים. לפי [[עקרון הארגומנט]] על חצי המישור העליון, השינוי ב-<math>\arg F</math> לאורך הציר הממשי, מ-<math>-\infty</math> ל-<math>+\infty</math>, שווה ל-<math>2\pi</math> כפול מספר האפסים N. כיוון ש-<math>\delta = -\arg F</math> ו-δ אי-זוגי ב-k:
+:<math>\delta(0) - \delta(\infty) = N\pi.</math>
+(ובמקרה שיש "מצב חצי-קשור" באנרגיה אפס, תוספת של <math>\pi/2</math> לגל s.) '''בדוגמה:''' <math>\delta(0) = \pi</math>, <math>\delta(\infty) = 0</math>, ו-<math>N = 1</math>.
+
+== תהודות ==
+אפסים של <math>F(k)</math> בחצי המישור התחתון, <math>k = k_r - i\gamma</math> עם <math>\gamma > 0</math> קטן, מתאימים ל'''תהודות''': מצבים כמעט-קשורים באנרגיה <math>E \approx k_r^2</math> עם רוחב <math>\Gamma \approx 4k_r\gamma</math> (כי <math>E = k^2 = k_r^2 - 2ik_r\gamma + \dots</math>, ו-<math>\Gamma = -2\,\mathrm{Im}E</math>). ליד תהודה, היסט הפאזה עולה מהר ב-π, ונוסחת [[ברייט–ויגנר]] מתקבלת מפיתוח של F סביב האפס. אפסים בציר המדומה השלילי הם '''מצבים וירטואליים''' (כמו מצב הסינגלט של נייטרון–פרוטון, עם אורך פיזור שלילי וגדול).
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/JostFunction.lean JostFunction.lean]. אין בו אקסיומה ניסיונית, כי פונקציית יוסט היא בנייה של תורת הפיזור ולא גודל נמדד. נבדקו: שמשני תנאי ההתאמה ב-R נובע <math>KA = KE\cos KR - ikE\sin KR</math>, כלומר הנוסחה ל-<math>F(k)</math> של הבור הריבועי; ש-<math>|S|^2 = |F^*/F|^2 = 1</math> לכל <math>F \neq 0</math> (אוניטריות); שתנאי האפס <math>\cos x + (\kappa/K)\sin x = 0</math> שקול ל-<math>K\cot KR = -\kappa</math>; ושהקירוב <math>\pi - ka</math> ב-<math>k = 0.01</math> נמצא בין 3.0960 ל-3.0962, בהתאמה לערך הנומרי <math>\delta(0.01) = 3.0961</math>.
+
+== ראו גם ==
+* [[משפט לוינסון]]
+* [[מטריצת פיזור]]
+* [[בעיית הפיזור ההפוכה]]
+* [[שיטת פונקציות הפאזה]]
+
+[[קטגוריה:תורת הפיזור]]
+[[קטגוריה:מכניקת הקוונטים]]

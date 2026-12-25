@@ -40959,6 +40959,38 @@ def _xj18():
     plt.tight_layout()
     save('XJ18-1-einstein-photon-box')
 
+@fig('XJ19-1-jost-function')
+def _xj19():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    U0 = 3.0; R = 1.0
+    def F(k):
+        K = np.sqrt(k**2 + U0 + 0j)
+        return np.exp(1j*k*R)*(np.cos(K*R) - 1j*k/K*np.sin(K*R))
+    k = np.linspace(0.001, 6, 400)
+    Fk = F(k)
+    ax[0].plot(k, Fk.real, color=BLUE, label='Re F(k)'); ax[0].plot(k, Fk.imag, color=RED, label='Im F(k)')
+    ax[0].plot(k, np.abs(Fk), color='black', lw=0.8, label='|F(k)|')
+    kap = np.linspace(0, 1.6, 200); Fi = F(1j*kap).real
+    ax[0].plot(-kap, Fi, color=GREEN, label='F(i kappa) (plotted at -kappa)')
+    ax[0].plot([-0.2476], [0], 'o', color=GREEN)
+    ax[0].axhline(0, color='gray', lw=0.5); ax[0].set_xlabel('k  (left: kappa on the imaginary axis)'); ax[0].set_title('Jost function, U0 = 3, R = 1')
+    ax[0].legend(fontsize=7)
+    delta = -np.unwrap(np.angle(Fk))
+    d_end = -np.angle(Fk[-1])
+    delta = delta + 2*np.pi*np.round((d_end - delta[-1])/(2*np.pi))
+    ax[1].plot(k, delta, color=BLUE, label='delta = -arg F')
+    ax[1].axhline(np.pi, color='gray', ls=':', label='pi (one bound state)')
+    ax[1].set_xlabel('k'); ax[1].set_ylabel('phase shift'); ax[1].set_title("Levinson: delta(0) - delta(inf) = pi"); ax[1].legend(fontsize=8)
+    kr = np.linspace(-6, 6, 300); ki = np.linspace(-3, 2, 250)
+    KR, KI = np.meshgrid(kr, ki); Z = np.abs(F(KR + 1j*KI))
+    im = ax[2].pcolormesh(KR, KI, np.log10(Z + 1e-6), cmap='viridis', shading='auto', vmin=-2, vmax=2)
+    plt.colorbar(im, ax=ax[2], label='log10 |F(k)|')
+    ax[2].plot([0], [0.2476], 'o', color=RED, label='bound state k = 0.248 i')
+    ax[2].set_xlabel('Re k'); ax[2].set_ylabel('Im k'); ax[2].set_title('Zeros: bound state above, resonances below')
+    ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XJ19-1-jost-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

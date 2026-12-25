@@ -3079,3 +3079,9 @@
 - (ru.wikipedia) The later critique (e.g. Unruh & Opat 1979: the result does not really require general relativity) and the status of the energy–time relation (no time operator) deserve mention.
 - (ru.wikipedia) The experimental confirmation of the redshift on which Bohr relied (Pound–Rebka 1960: 1.05 ± 0.10; Pound–Snider 1964: 0.9990 ± 0.0076) could be cited.
 - Status: proposed, not yet edited.
+
+## 789. Функции Йоста
+- (ru.wikipedia) The article gives the definition but no worked example; the square well (F(k) = e^{ikR}[cos KR − i(k/K) sin KR]) shows in a few lines how the phase shift, bound-state condition K cot KR = −κ and S = F(−k)/F(k) all follow.
+- (ru.wikipedia) Levinson's theorem, which is the main application of the analytic properties of F, should be stated with its derivation from the argument principle (including the half-bound-state correction for l = 0).
+- (ru.wikipedia) Resonances and virtual states (zeros in the lower half-plane and on the negative imaginary axis) are not mentioned.
+- Status: proposed, not yet edited.
