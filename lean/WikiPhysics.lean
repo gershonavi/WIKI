@@ -913,3 +913,4 @@ import WikiPhysics.SizeEffect
 import WikiPhysics.ElectronGasCompressibility
 import WikiPhysics.LangmuirParadox
 import WikiPhysics.RayleighDisk
+import WikiPhysics.MatsubaraGreen
