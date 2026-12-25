@@ -855,7 +855,7 @@
 - [x] Center of pressure (fluid mechanics)
 - [x] Center-of-momentum frame
 - [x] Central charge
-- [ ] Centrifugal acceleration (astrophysics)
+- [x] Centrifugal acceleration (astrophysics)
 - [ ] Centrosymmetry
 - [ ] Chapman function
 - [ ] Chappuis absorption

@@ -39768,6 +39768,47 @@ def _xg08():
     plt.tight_layout()
     save('XG08-1-circular-dichroism')
 
+@fig('XF11-1-centrifugal-acceleration')
+def _xf11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # relativistic bead: gamma (1 - x^2) = gamma0 (1 - x0^2), x = r / r_L
+    x = np.linspace(0, 0.999, 500)
+    for g0, col in [(1.0, BLUE), (2.0, GREEN), (10.0, RED)]:
+        x0 = 0.0
+        ax[0].semilogy(x, g0*(1 - x0**2)/(1 - x**2), color=col, label='gamma0 = %g' % g0)
+    ax[0].axvline(1, color=GREY, ls=':', label='light cylinder r = c / Omega')
+    ax[0].set_xlabel('r / r_L'); ax[0].set_ylabel('Lorentz factor gamma')
+    ax[0].set_title('Bead on a rotating wire: gamma = gamma0 / (1 - r^2/r_L^2)'); ax[0].legend(fontsize=8, loc='upper left')
+    # radial velocity: rdot^2/c^2 = 1 - x^2 - 1/gamma^2
+    for g0, col in [(1.0, BLUE), (2.0, GREEN), (10.0, RED)]:
+        gam = g0/(1 - x**2)
+        vr2 = 1 - x**2 - 1/gam**2
+        ax[1].plot(x, np.sqrt(np.maximum(vr2, 0)), color=col, label='radial speed, gamma0 = %g' % g0)
+        ax[1].plot(x, x*0 + x, color=GREY, ls=':', lw=0.8)
+    ax[1].text(0.55, 0.6, 'azimuthal speed Omega r / c', fontsize=8, color=GREY, rotation=40)
+    ax[1].set_xlabel('r / r_L'); ax[1].set_ylabel('dr/dt / c'); ax[1].set_ylim(0, 1)
+    ax[1].set_title('Radial motion stops at the light cylinder'); ax[1].legend(fontsize=8, loc='upper right')
+    # numerical integration of d(gamma rdot)/dt = gamma Omega^2 r, units c = Omega = 1
+    xx, pp, dt = 0.1, 0.0, 1e-4; ts, xs, gs = [], [], []
+    for i in range(200000):
+        gam = np.sqrt((1 + pp**2)/(1 - xx**2))
+        if i % 2000 == 0:
+            ts.append(i*dt); xs.append(xx); gs.append(gam)
+        pp += gam*xx*dt; xx += pp/gam*dt
+        if xx > 0.995: break
+    ts, xs, gs = map(np.array, (ts, xs, gs))
+    ax[2].plot(ts, xs, color=BLUE, label='r / r_L (numerical)')
+    ax[2].plot(ts, 0.1*np.cosh(ts), color=GREY, ls='--', label='Newtonian 0.1 cosh(Omega t)')
+    a2 = ax[2].twinx()
+    a2.plot(ts[::3], gs[::3], 'o', color=RED, ms=3, label='gamma (numerical)')
+    a2.plot(ts, 0.99/(1 - xs**2), color=RED, lw=0.8, label='gamma = 0.99 / (1 - x^2)')
+    a2.set_ylabel('gamma', color=RED); a2.set_yscale('log')
+    ax[2].set_ylim(0, 1.05); ax[2].set_xlabel('Omega t'); ax[2].set_ylabel('r / r_L')
+    ax[2].set_title('Integrating the equation of motion, r0 = 0.1 r_L')
+    ax[2].legend(fontsize=7, loc='upper left'); a2.legend(fontsize=7, loc='center right')
+    plt.tight_layout()
+    save('XF11-1-centrifugal-acceleration')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -2884,3 +2884,8 @@
 - The history sentence credits Biot, Fresnel and Cotton with discovering circular dichroism "in the first half of the 19th century"; Biot and Fresnel worked on optical rotation (1810s–1820s), while Cotton discovered circular dichroism and the Cotton effect in 1895.
 - The defining relations ΔA = Δε·c·l, θ[deg] ≈ 32.98 ΔA and [θ] = 3298.2 Δε are missing from the rendered text, and the characteristic far-UV bands (α-helix minima at 208/222 nm, β-sheet minimum near 217 nm) are not stated.
 - Status: proposed, not yet edited.
+
+## 753. Centrifugal acceleration (astrophysics)
+- The article's equation (1) for the Lorentz factor is given without derivation; it follows in two lines from the Jacobi integral of L = −mc²/γ for a bead on a rotating wire, γ(1 − r²/r_L²) = const, which also shows why the radial velocity tends to zero at the light cylinder.
+- The text never gives numerical light-cylinder radii (≈ 1600 km for the Crab, ≈ 48 km for a 1 ms pulsar), which would show where the mechanism operates.
+- Status: proposed, not yet edited.
