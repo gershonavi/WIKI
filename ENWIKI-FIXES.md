@@ -3023,3 +3023,9 @@
 - (Checked against the rendered page only; please verify.) The "Examples" section's lists of positively and negatively charged particles are incomplete and partly mixed: antiquarks of the opposite sign (e.g. anti-up, −2/3 e, is negative; anti-down, +1/3 e, is positive) should be listed with the charge sign they actually carry, and holes in semiconductors (positive quasiparticles) are missing.
 - The article gives no quantitative content on motion in fields (Larmor radius r = p/(|q|B), cyclotron frequency |q|B/(2πm)) or on passage through matter (Bethe formula, Bragg peak), which are the main physics of charged particles; a short section with links would help.
 - Status: proposed, not yet edited.
+
+## 779. Теорема Пайерлса
+- (ru.wikipedia) The theorem should be shown quantitatively: for a half-filled tight-binding chain with SSH coupling, the electronic gain is −(Δ²/2πt)[ln(8t/Δ) − ½] (a logarithm from perfect nesting at 2k_F), while the elastic cost is KΔ²/8α², so the undistorted chain is never the ground state; minimisation gives the non-analytic Δ₀ = (8t/e)exp(−πtK/4α²).
+- (ru.wikipedia) A worked example with the SSH polyacetylene parameters (t = 2.5 eV, α = 4.1 eV/Å, K = 21 eV/Å²: u₀ ≈ 0.040 Å, gap ≈ 1.3 eV) and the experimental systems (K₀.₃MoO₃ 180 K, NbSe₃ 145/59 K, TTF-TCNQ 54 K) would make the article concrete.
+- (ru.wikipedia) Fröhlich's 1954 contribution and Peierls's 1955 book should be cited as the origin.
+- Status: proposed, not yet edited.

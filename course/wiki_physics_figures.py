@@ -40630,6 +40630,47 @@ def _xf24():
     plt.tight_layout()
     save('XF24-1-charged-particle')
 
+@fig('XJ12-1-peierls-theorem')
+def _xj12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t0 = 2.5; al = 4.1; K = 21.0; u0 = 0.0397
+    k = np.linspace(-np.pi, np.pi, 600)
+    ax[0].plot(k/np.pi, -2*t0*np.cos(k), ':', color='gray', label='undistorted, E = -2t cos ka')
+    kk = np.linspace(-np.pi/2, np.pi/2, 400)
+    t1 = t0 + 2*al*u0; t2 = t0 - 2*al*u0
+    E = np.sqrt(t1**2 + t2**2 + 2*t1*t2*np.cos(2*kk))
+    ax[0].plot(kk/np.pi, -E, color=BLUE, label='dimerised, lower band (filled)')
+    ax[0].plot(kk/np.pi, E, color=RED, label='dimerised, upper band (empty)')
+    ax[0].axhline(0, color='black', lw=0.5)
+    ax[0].set_xlabel('k a / pi'); ax[0].set_ylabel('energy (eV)'); ax[0].set_title('Gap 2 Delta = 1.30 eV at k = pi/2a')
+    ax[0].legend(fontsize=8)
+    q = np.linspace(-np.pi/2, np.pi/2, 40001)[:-1] + np.pi/80000
+    def Eel(u):
+        a1 = t0 + 2*al*u; a2 = t0 - 2*al*u
+        return -np.mean(np.sqrt(a1**2 + a2**2 + 2*a1*a2*np.cos(2*q)))
+    us = np.linspace(0, 0.07, 120)
+    el = np.array([Eel(u) - Eel(0) for u in us])
+    ax[1].plot(us, 1000*el, color=BLUE, label='electronic')
+    ax[1].plot(us, 1000*2*K*us**2, color=GREEN, label='elastic 2 K u^2')
+    ax[1].plot(us, 1000*(el + 2*K*us**2), color='black', lw=2, label='total')
+    ax[1].axvline(u0, color=RED, ls=':', label='u0 = 0.040 A')
+    ax[1].set_xlabel('dimerisation u (angstrom)'); ax[1].set_ylabel('energy per site (meV)'); ax[1].set_title('Peierls instability (SSH)')
+    ax[1].legend(fontsize=8)
+    lams = np.linspace(0.1, 0.4, 13); num = []
+    for lam in lams:
+        Kl = 2*al**2/(np.pi*t0*lam)
+        uu = np.linspace(1e-4, 0.15, 600)
+        F = np.array([Eel(u) for u in uu]) + 2*Kl*uu**2
+        num.append(4*al*uu[np.argmin(F)])
+    lf = np.linspace(0.08, 0.42, 200)
+    ax[2].semilogy(lf, 8*t0/np.e*np.exp(-1/(2*lf)), color=RED, label='(8t/e) exp(-1/2 lambda)')
+    ax[2].semilogy(lams, num, 'o', color=BLUE, label='full numerical minimum')
+    ax[2].axvline(0.204, color='gray', ls=':', label='polyacetylene, lambda = 0.20')
+    ax[2].set_xlabel('coupling lambda = 2 alpha^2 / (pi t K)'); ax[2].set_ylabel('half gap Delta0 (eV)'); ax[2].set_title('Non-analytic in the coupling')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ12-1-peierls-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
