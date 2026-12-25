@@ -716,3 +716,4 @@ import WikiPhysics.CapillaryBridge
 import WikiPhysics.CapillaryCondensation
 import WikiPhysics.BrownDwarfDesert
 import WikiPhysics.CapillaryLength
+import WikiPhysics.CapillaryNumber
