@@ -869,3 +869,4 @@ import WikiPhysics.HartreeFockBogoliubov
 import WikiPhysics.LuikovNumber
 import WikiPhysics.HotCarriers
 import WikiPhysics.DynamicFactor
+import WikiPhysics.OpenSystem
