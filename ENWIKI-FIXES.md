@@ -3018,3 +3018,8 @@
 - (ru.wikipedia) Worked examples would help: the square well (bound z₀²/2 vs exact ⌊z₀/π + ½⌋), the delta shell where the bound is sharp (bound state iff gR > 1), and the deuteron (square-well fit gives z₀ ≈ 1.88, bound 1.76, so at most one s-wave state).
 - (ru.wikipedia) The name is ambiguous: Bargmann's 1954 mass superselection rule for Galilean quantum mechanics is also called "Bargmann's theorem"; a hatnote would help.
 - Status: proposed, not yet edited.
+
+## 778. Charged particle
+- (Checked against the rendered page only; please verify.) The "Examples" section's lists of positively and negatively charged particles are incomplete and partly mixed: antiquarks of the opposite sign (e.g. anti-up, −2/3 e, is negative; anti-down, +1/3 e, is positive) should be listed with the charge sign they actually carry, and holes in semiconductors (positive quasiparticles) are missing.
+- The article gives no quantitative content on motion in fields (Larmor radius r = p/(|q|B), cyclotron frequency |q|B/(2πm)) or on passage through matter (Bethe formula, Bragg peak), which are the main physics of charged particles; a short section with links would help.
+- Status: proposed, not yet edited.

@@ -868,7 +868,7 @@
 - [x] Charge ordering
 - [x] Charge radius
 - [x] Charged current
-- [ ] Charged particle
+- [x] Charged particle
 - [ ] Charged particle beam
 - [ ] Chemical force microscopy
 - [ ] Chemical ionization

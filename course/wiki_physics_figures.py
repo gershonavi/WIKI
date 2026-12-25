@@ -40600,6 +40600,36 @@ def _xj11():
     plt.tight_layout()
     save('XJ11-1-bargmann-theorem')
 
+@fig('XF24-1-charged-particle')
+def _xf24():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2*np.pi, 300)
+    for r, col, lab in [(4.74, BLUE, 'electron, 1 MeV: r = 4.7 mm'), (6.8, GREEN, 'positron, 2 MeV: r = 8.4 mm')]:
+        pass
+    ax[0].plot(4.74*np.cos(th) - 4.74, 4.74*np.sin(th), color=BLUE, label='electron 1 MeV: r = 4.74 mm (counterclockwise)')
+    ax[0].plot(4.74*np.cos(th) + 4.74, 4.74*np.sin(th), color=RED, ls='--', label='positron 1 MeV: same r, clockwise')
+    ax[0].plot([0], [0], 'ko'); ax[0].text(0.3, 0.3, 'start, v along +y', fontsize=8)
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('x (mm)'); ax[0].set_ylabel('y (mm)')
+    ax[0].set_title('Circular orbits in B = 1 T (out of page)'); ax[0].legend(fontsize=7, loc='lower center')
+    K, ZA, I, me, Mp = 0.307075, 0.5551, 75e-6, 0.51099895, 938.272
+    def dedx(T, M=Mp, z=1):
+        g = 1 + T/M; b2 = 1 - 1/g**2
+        Tmax = 2*me*b2*g*g/(1 + 2*g*me/M + (me/M)**2)
+        return K*z*z*ZA/b2*(0.5*np.log(2*me*b2*g*g*Tmax/I**2) - b2)
+    T = np.logspace(0, 4, 300)
+    ax[1].loglog(T, dedx(T), color=BLUE, label='protons in water (Bethe, I = 75 eV)')
+    ax[1].loglog(4*T, dedx(T, M=3727.4, z=2), color=RED, label='alpha particles (kinetic energy 4T)')
+    ax[1].set_xlabel('kinetic energy (MeV)'); ax[1].set_ylabel('stopping power -dE/dx (MeV cm^2/g)')
+    ax[1].set_title('Bethe formula'); ax[1].legend(fontsize=8)
+    E0 = 150.0; Ts = np.linspace(E0, 0.05, 30000)
+    x = np.concatenate([[0], np.cumsum(-np.diff(Ts)/dedx(0.5*(Ts[1:] + Ts[:-1])))])
+    ax[2].plot(x, dedx(Ts), color=BLUE, label='stopping power along the track (Bragg peak)')
+    ax[2].axvline(15.77, color=RED, ls='--', label='NIST PSTAR CSDA range 15.77 cm')
+    ax[2].set_xlabel('depth in water (cm)'); ax[2].set_ylabel('-dE/dx (MeV/cm)'); ax[2].set_xlim(0, 17)
+    ax[2].set_ylim(0, 60); ax[2].set_title('150 MeV proton: range %.2f cm from Bethe' % x[-1]); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XF24-1-charged-particle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
