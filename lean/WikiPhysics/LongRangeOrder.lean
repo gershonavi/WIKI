@@ -23,9 +23,12 @@ theorem order_param_random (x : ℝ) : (x - x) / (1 - x) = 0 := by simp
 
 theorem bw_near_tc (S t : ℝ) (hS : S ≠ 0) (ht : t ≠ 0)
     (h : S = S / t - S ^ 3 / (3 * t ^ 3)) : S ^ 2 = 3 * t ^ 2 * (1 - t) := by
-  field_simp at h
-  have h2 : S * (3 * t ^ 3 - 3 * t ^ 2 + S ^ 2) = 0 := by linear_combination h
-  rcases mul_eq_zero.mp h2 with h3 | h3
+  have h1 : S * (3 * t ^ 3 - 3 * t ^ 2 + S ^ 2) = 0 := by
+    have e : S / t - S ^ 3 / (3 * t ^ 3) = S * (3 * t ^ 2 - S ^ 2) / (3 * t ^ 3) := by
+      field_simp; ring
+    rw [e, eq_div_iff (by positivity)] at h
+    linear_combination h
+  rcases mul_eq_zero.mp h1 with h3 | h3
   · exact absurd h3 hS
   · linarith
 
