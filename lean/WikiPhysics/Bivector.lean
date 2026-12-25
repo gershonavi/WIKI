@@ -50,7 +50,7 @@ theorem rotor_double_angle (θ : ℝ) :
   · conv_rhs => rw [h]
     rw [Real.cos_two_mul, ← Real.cos_sq_add_sin_sq (θ / 2)]; ring
   · conv_rhs => rw [h]
-    rw [Real.sin_two_mul]
+    rw [Real.sin_two_mul]; ring
 
 theorem dimensions : 4 * 3 / 2 = 6 ∧ 2 ^ (4 - 1) = 8 ∧ 3 * 2 / 2 = 3 ∧ 2 ^ (3 - 1) = 4 := by
   decide
