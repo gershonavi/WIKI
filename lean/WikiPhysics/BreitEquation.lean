@@ -34,7 +34,7 @@ theorem parallel_electrons (β θ : ℝ) :
 
 theorem fraction_sum : (4 / 12 : ℚ) + 3 / 12 = 7 / 12 := by norm_num
 
-def alpha : ℝ := 1 / 137.035999177
+noncomputable def alpha : ℝ := 1 / 137.035999177
 def mec2 : ℝ := 510998.95
 
 /-- Lowest-order splitting in GHz. -/
