@@ -828,7 +828,7 @@
 - [x] Capillary condensation
 - [x] Capillary length
 - [x] Capillary number
-- [ ] Capillary pressure
+- [x] Capillary pressure
 - [ ] Capillary surface
 - [ ] Carbon-burning process
 - [ ] Carrier generation and recombination

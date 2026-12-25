@@ -2481,3 +2481,8 @@
 ## 679. Capillary number
 - The multiphase-flow paragraph (tagged "clarification needed") does not say which viscosity enters Ca; for drops in a carrier fluid the standard choice is the continuous-phase viscosity, Ca = μ_c γ̇ a/γ, with the viscosity ratio λ = μ_d/μ_c as a second parameter (Taylor 1934, Grace 1982). Suggest stating this explicitly.
 - Status: proposed, not yet edited.
+
+## 680. Capillary pressure
+- The section "Human circulation" (capillary pressure of 10.5–22.5 mmHg measured by capillaroscopy) describes the hydrostatic blood pressure inside blood capillaries, a different physical quantity from the interfacial capillary pressure p_nw − p_w that the rest of the article defines; it should be marked as a different meaning (or moved to a hatnote/disambiguation) rather than presented as an instance of the same phenomenon.
+- The frost-heave history gives Taber's work as 1929 in the text but 1930 in the reference list; the cited paper (J. Geol. 38, 303–317) is 1930.
+- Status: proposed, not yet edited.

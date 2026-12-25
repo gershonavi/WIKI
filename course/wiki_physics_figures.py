@@ -37236,6 +37236,42 @@ def _xe03():
     plt.tight_layout()
     save('XE03-1-capillary-number')
 
+@fig('XE04-1-capillary-pressure')
+def _xe04():
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.logspace(-8.5, -3, 300)
+    for lab, gc, c in [('air-water, theta = 0', 0.072, BLUE), ('oil-water, gamma = 30 mN/m', 0.03, GREEN),
+                       ('mercury-air, theta = 140 deg', 485e-3 * 0.766, RED)]:
+        ax[0].loglog(r * 1e6, 2 * gc / r, color=c, lw=2, label=lab)
+    ax[0].plot([1], [6e4], 'o', color=GREEN); ax[0].annotate('1 um pore: 60 kPa\n= 30.6 m above free water level', (1, 6e4), textcoords='offset points', xytext=(8, 8), fontsize=8)
+    ax[0].plot([0.01], [1e7], 'o', color=GREY); ax[0].annotate('10 nm seal throat: 10 MPa', (0.01, 1e7), textcoords='offset points', xytext=(8, 4), fontsize=8)
+    ax[0].set_xlabel('pore (tube) radius r (um)'); ax[0].set_ylabel('capillary pressure 2 gamma cos(theta) / r (Pa)')
+    ax[0].set_title('Capillary pressure of a cylindrical pore'); ax[0].legend(fontsize=8, loc='lower left')
+    Sw = np.linspace(0.201, 1.0, 400); Swr = 0.2; Se = (Sw - Swr) / (1 - Swr); Pd = 20.0
+    for lam, c in [(0.7, RED), (2.0, BLUE), (5.0, GREEN)]:
+        ax[1].plot(Sw, Pd * Se**(-1 / lam), color=c, lw=2, label='Brooks-Corey, lambda = %.1f' % lam)
+    ax[1].axhline(Pd, color='gray', ls=':', label='entry pressure P_d = 20 kPa')
+    ax[1].axvline(Swr, color='gray', ls='--', label='irreducible S_wr = 0.2')
+    ax[1].plot([0.5], [32.66], 'ko'); ax[1].annotate('S_w = 0.5: 32.7 kPa', (0.5, 32.66), textcoords='offset points', xytext=(8, 8), fontsize=8)
+    ax[1].set_ylim(0, 150); ax[1].set_xlabel('water saturation S_w'); ax[1].set_ylabel('capillary pressure (kPa)')
+    sec = ax[1].secondary_yaxis('right', functions=(lambda p: p * 1e3 / (200 * 9.81), lambda h: h * 200 * 9.81 / 1e3))
+    sec.set_ylabel('height above free water level (m), oil-water')
+    ax[1].set_title('Drainage curve and transition zone'); ax[1].legend(fontsize=8)
+    g, mu, rho = 0.072, 1e-3, 1000.0
+    for rr, c in [(10e-6, BLUE), (30e-6, GREEN), (100e-6, RED)]:
+        def rhs(t, y):
+            L = y[0]
+            return [rr**2 / (8 * mu * L) * (2 * g / rr - rho * 9.81 * L)]
+        sol = solve_ivp(rhs, [0, 600], [1e-4], max_step=0.5, dense_output=True)
+        t = np.linspace(0.01, 600, 600)
+        ax[2].plot(t, sol.sol(t)[0] * 100, color=c, lw=2, label='r = %d um, Jurin limit %.1f cm' % (rr * 1e6, 2 * g / (rho * 9.81 * rr) * 100))
+        ax[2].plot(t, np.sqrt(g * rr * t / (2 * mu)) * 100, color=c, ls=':', lw=1)
+    ax[2].set_ylim(0, 100); ax[2].set_xlabel('time (s)'); ax[2].set_ylabel('height of liquid front (cm)')
+    ax[2].set_title('Vertical imbibition (dotted: Washburn, no gravity)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XE04-1-capillary-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
