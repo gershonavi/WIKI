@@ -2767,3 +2767,8 @@
 - The article lists "Cosmological constant prediction" only as a reference heading; the actual prediction (Λ ~ V^{-1/2} in Planck units, about 10⁻¹²² for the past four-volume of the observable universe, made before the 1998 discovery of accelerated expansion) is not stated in the text.
 - The Myrheim–Meyer estimator is described without its formula f(d) = Γ(d+1)Γ(d/2)/(2Γ(3d/2)) (f(2) = 1/2, f(4) = 1/10).
 - Status: proposed, not yet edited.
+
+## 731. Chiral perturbation theory
+- The pion decay constant is given as "about 93 MeV" without stating the normalisation; in the convention of the leading-order Lagrangian F²/4·Tr(∂U∂U†) the chiral-limit value is F ≈ 86–87 MeV and the physical F_π ≈ 92.1 MeV (f_π = √2·F_π ≈ 130.2 MeV); the three numbers are often confused.
+- The article never states the Gell-Mann–Oakes–Renner relation m_π² = B(m_u + m_d), F²m_π² = −(m_u+m_d)⟨q̄q⟩, nor any quantitative test (e.g. the ππ scattering lengths a₀⁰ = 0.220 ± 0.005 predicted and 0.2210 ± 0.0062 measured by NA48/2).
+- Status: proposed, not yet edited.

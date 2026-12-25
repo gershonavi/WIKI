@@ -875,7 +875,7 @@
 - [ ] Chemical thermodynamics
 - [ ] Chézy formula
 - [x] Chiral model
-- [ ] Chiral perturbation theory
+- [x] Chiral perturbation theory
 - [ ] Chiral symmetry breaking
 - [ ] Chirality (physics)
 - [ ] Chirped pulse amplification

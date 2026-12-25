@@ -39067,6 +39067,34 @@ def _xf03():
     plt.tight_layout()
     save('XF03-1-causal-sets')
 
+@fig('XG01-1-chiral-perturbation-theory')
+def _xg01():
+    from matplotlib.patches import Ellipse, Rectangle
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.add_patch(Rectangle((0.2210 - 0.0087, -0.0429 - 0.0072), 2 * 0.0087, 2 * 0.0072, fc=GREY, alpha=0.35, label='NA48/2 2010 (stat + syst, linear)'))
+    A.add_patch(Ellipse((0.220, -0.0444), 2 * 0.005, 2 * 0.0010, fc=RED, alpha=0.6, label='two loops + Roy eqs (CGL 2001)'))
+    A.plot([0.160], [-0.0457], 'o', color=BLUE, ms=8, label='leading order (Weinberg 1966)')
+    A.plot([0.200], [-0.042], 's', color=GREEN, ms=8, label='one loop (Gasser-Leutwyler 1983)')
+    A.set_xlim(0.15, 0.24); A.set_ylim(-0.055, -0.03)
+    A.set_xlabel('a_0^0 (units of 1/m_pi)'); A.set_ylabel('a_0^2 (units of 1/m_pi)')
+    A.set_title('pi-pi scattering lengths order by order'); A.legend(fontsize=7, loc='upper left')
+    B0 = 135.0**2 / 6.9; F = 92.1; mq = np.linspace(0.01, 40, 300)
+    M2 = B0 * mq; lam3 = 135.0 * np.exp(3.0 / 2)
+    ax[1].plot(mq, np.sqrt(M2), color=BLUE, lw=2, label='LO (GMOR): m_pi^2 = B (m_u + m_d)')
+    ax[1].plot(mq, np.sqrt(M2 * (1 + M2 / (32 * np.pi**2 * F**2) * np.log(M2 / lam3**2))), color=RED, lw=2, ls='--', label='NLO chiral log, l3-bar = 3')
+    ax[1].plot([6.9], [135], 'ko'); ax[1].annotate('physical point', (6.9, 135), textcoords='offset points', xytext=(10, -12), fontsize=8)
+    ax[1].set_xlabel('m_u + m_d (MeV, MS-bar at 2 GeV)'); ax[1].set_ylabel('pion mass (MeV)')
+    ax[1].set_title('Pion mass vs quark mass'); ax[1].legend(fontsize=8, loc='lower right')
+    p = np.linspace(0, 600, 300); Lam = 4 * np.pi * F
+    for k, c, lab in [(1, BLUE, 'NLO correction ~ (p / 4 pi F)^2'), (2, GREEN, 'NNLO ~ (p / 4 pi F)^4'), (3, RED, 'N3LO ~ (p / 4 pi F)^6')]:
+        ax[2].semilogy(p, (np.maximum(p, 135) / Lam)**(2 * k), color=c, lw=2, label=lab)
+    ax[2].axvline(135, color='gray', ls=':'); ax[2].text(140, 2e-5, 'm_pi', fontsize=8)
+    ax[2].set_xlabel('typical momentum p (MeV)'); ax[2].set_ylabel('relative size of the correction')
+    ax[2].set_title('Power counting: Lambda_chi = 4 pi F = 1.16 GeV'); ax[2].legend(fontsize=8, loc='lower right'); ax[2].set_ylim(1e-6, 1)
+    plt.tight_layout()
+    save('XG01-1-chiral-perturbation-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
