@@ -29,9 +29,9 @@ theorem group_velocity (J a k : ℝ) :
   convert h3 using 1
   ring
 
-theorem bloch_period (hb e' F a : ℝ) (he : e' ≠ 0) (hF : F ≠ 0) (ha : a ≠ 0) :
+theorem bloch_period (hb e' F a : ℝ) (hhb : hb ≠ 0) (he : e' ≠ 0) (hF : F ≠ 0) (ha : a ≠ 0) :
     (2 * π / a) / (e' * F / hb) = 2 * π * hb / (e' * F * a) := by
-  field_simp
+  field_simp <;> ring
 
 theorem amplitude (W e' F dx : ℝ) (hF : 0 < e' * F) (h : e' * F * |dx| ≤ W) :
     |dx| ≤ W / (e' * F) := by
