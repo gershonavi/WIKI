@@ -918,3 +918,4 @@ import WikiPhysics.StaticSkinEffect
 import WikiPhysics.SchroederDiffuser
 import WikiPhysics.BogoliubovInverseSquare
 import WikiPhysics.PlasmaLens
+import WikiPhysics.TammPlasmon
