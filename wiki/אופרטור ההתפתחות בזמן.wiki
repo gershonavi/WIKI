@@ -1,0 +1,52 @@
+ב[[מכניקת הקוונטים]], '''אופרטור ההתפתחות בזמן''' (ברוסית: '''Оператор эволюции''') הוא האופרטור <math>U(t, t_0)</math> שמעביר את מצב המערכת מזמן <math>t_0</math> לזמן t:
+:<math>|\psi(t)\rangle = U(t, t_0)|\psi(t_0)\rangle.</math>
+הוא מקיים את [[משוואת שרדינגר]], הוא [[אופרטור אוניטרי|אוניטרי]] (שומר על ההסתברות הכוללת), ובמערכת שההמילטוניאן שלה אינו תלוי בזמן הוא האקספוננט <math>U = e^{-iH(t - t_0)/\hbar}</math>. אופרטור ההתפתחות הוא נקודת המוצא של [[תמונת הייזנברג]] ושל [[תמונת האינטראקציה]], של [[טור דייסון]] ושל [[תורת ההפרעות]] התלויה בזמן, ושל [[אינטגרל מסלול|אינטגרלי המסלול]] של פיינמן, שבהם רכיבי המטריצה שלו, <math>\langle x|U|x_0\rangle</math>, נקראים '''המפיץ'''.
+
+[[קובץ:XJ07-1-evolution-operator.svg|ממוזער|900px|משמאל: תנודות ראבי: ההסתברות להימצא במצב העליון של מערכת דו-רמתית, <math>\sin^2(\Omega t/2)</math>, לאיפוס תדר, ועם התאמה לא מדויקת (Δ = Ω). במרכז: התפשטות של חבילת גלים גאוסית של אלקטרון (רוחב התחלתי 1 ננומטר), שמחושבת עם המפיץ החופשי, ב-0, ב-30 וב-100 פמטו-שניות. מימין: ספינור בסיבוב: עוצמת ההתאבכות בניסוי נייטרונים כפונקציה של זווית הנקיפה, <math>\cos^2(\alpha/4)</math>, עם מחזור של 720°, ותוצאת ראוך ועמיתיו (1978), <math>716.8 \pm 3.8^\circ</math>.]]
+
+== הגדרה ותכונות ==
+'''משוואת התנועה.''' מציבים <math>|\psi(t)\rangle = U(t, t_0)|\psi(t_0)\rangle</math> במשוואת שרדינגר, <math>i\hbar\,\partial_t|\psi\rangle = H|\psi\rangle</math>. כיוון שזה צריך להתקיים לכל מצב התחלתי:
+:<math>i\hbar\frac{\partial}{\partial t}U(t, t_0) = H(t)U(t, t_0),\qquad U(t_0, t_0) = 1.</math>
+
+'''אוניטריות.''' <math>\frac{d}{dt}(U^\dagger U) = \frac{1}{i\hbar}(-U^\dagger H^\dagger U + U^\dagger HU) = 0</math>, כי H הרמיטי. כיוון ש-<math>U^\dagger U = 1</math> ב-<math>t = t_0</math>, זה נכון תמיד: <math>\langle\psi(t)|\psi(t)\rangle = \langle\psi(t_0)|\psi(t_0)\rangle</math>.
+
+'''הרכבה.''' <math>U(t_2, t_0) = U(t_2, t_1)U(t_1, t_0)</math>, ו-<math>U(t_0, t) = U(t, t_0)^{-1} = U(t, t_0)^\dagger</math>.
+
+'''המילטוניאן שאינו תלוי בזמן.''' הפתרון הוא <math>U(t) = e^{-iHt/\hbar}</math> (עם <math>t_0 = 0</math>). בבסיס של מצבים עצמיים של H, <math>H|n\rangle = E_n|n\rangle</math>:
+:<math>U(t) = \sum_ne^{-iE_nt/\hbar}|n\rangle\langle n|,</math>
+כלומר כל מצב עצמי צובר פאזה בקצב שלו, וזו הסיבה שמצבים עצמיים נקראים '''נייחים'''. לפי [[משפט סטון]], כל משפחה רציפה של אופרטורים אוניטריים עם <math>U(t + s) = U(t)U(s)</math> היא מהצורה <math>e^{-iHt/\hbar}</math> עם H הרמיטי, ולכן ההמילטוניאן הוא "המחולל" של הזזות בזמן.
+
+'''המילטוניאן תלוי בזמן: טור דייסון.''' מבצעים אינטגרציה של משוואת התנועה: <math>U(t) = 1 - \frac{i}{\hbar}\int_{t_0}^tH(t_1)U(t_1)\,dt_1</math>, ומציבים שוב ושוב:
+:<math>U(t, t_0) = 1 - \frac i\hbar\int_{t_0}^tH(t_1)dt_1 + \left(-\frac i\hbar\right)^2\int_{t_0}^tdt_1\int_{t_0}^{t_1}dt_2\,H(t_1)H(t_2) + \dots = \mathcal T\exp\left[-\frac i\hbar\int_{t_0}^tH(t')dt'\right],</math>
+כאשר <math>\mathcal T</math> הוא אופרטור '''סידור הזמן''' (מסדר מכפלות כך שהזמנים המאוחרים משמאל). כאשר ההמילטוניאנים בזמנים שונים אינם מתחלפים, אי אפשר לכתוב סתם אקספוננט של האינטגרל.
+
+== דוגמה מחושבת: ספין בשדה מגנטי ותנודות ראבי ==
+'''נקיפה.''' לספין ½ בשדה מגנטי B בכיוון z, <math>H = -\gamma\frac\hbar2B\sigma_z = \frac{\hbar\omega}{2}\sigma_z</math> (עם <math>\omega = -\gamma B</math>). כיוון ש-<math>\sigma_z^2 = 1</math>, הטור של האקספוננט מתפרק:
+:<math>U(t) = e^{-i\omega t\sigma_z/2} = \cos\frac{\omega t}{2} - i\sigma_z\sin\frac{\omega t}{2}.</math>
+(הוכחה: <math>e^{-i\theta\sigma} = \sum(-i\theta)^n\sigma^n/n!</math>; האיברים הזוגיים נותנים <math>\cos\theta</math> והאי-זוגיים <math>-i\sigma\sin\theta</math>.) ספין שהתחיל בכיוון x נוקף סביב z בתדר ω, [[תדר לרמור]].
+
+'''הסימן המינוס בסיבוב של 360°.''' ב-<math>\omega t = 2\pi</math> (סיבוב שלם של הספין), <math>U = \cos\pi - i\sigma_z\sin\pi = -1</math>: פונקציית הגל של הספינור מחליפה סימן! רק אחרי 720° היא חוזרת לעצמה. זה נבדק ב-1975 בניסויי התאבכות של נייטרונים: אלומה מפוצלת, בזרוע אחת הספין נוקף בשדה מגנטי, ועוצמת ההתאבכות משתנה כמו <math>\cos^2(\alpha/4)</math> בזווית הנקיפה α, עם מחזור של 720°. ראוך ועמיתיו מדדו (1978) מחזור של <math>716.8 \pm 3.8^\circ</math>.
+
+'''תנודות ראבי.''' למערכת דו-רמתית שמצומדת בשדה מתנודד בתהודה, במערכת המסתובבת, <math>H = \frac{\hbar\Omega}{2}\sigma_x</math>, ולכן <math>U = \cos\frac{\Omega t}{2} - i\sigma_x\sin\frac{\Omega t}{2}</math>. המצב <math>|{\downarrow}\rangle</math> הופך ל-<math>\cos\frac{\Omega t}2|{\downarrow}\rangle - i\sin\frac{\Omega t}2|{\uparrow}\rangle</math>, וההסתברות למצב העליון היא
+:<math>P_\uparrow(t) = \sin^2\frac{\Omega t}{2}.</math>
+'''מספרים:''' אחרי זמן <math>t = \pi/\Omega</math> ("פולס π") המערכת עברה במלואה; אחרי <math>\pi/2\Omega</math> ("פולס π/2") היא בסופרפוזיציה שווה. בהיסט תדר Δ מהתהודה, <math>P_\uparrow = \frac{\Omega^2}{\Omega^2 + \Delta^2}\sin^2\left(\frac{\sqrt{\Omega^2 + \Delta^2}}{2}t\right)</math>: עם <math>\Delta = \Omega</math> המשרעת המרבית היא <math>1/2</math>. אלה הבסיס ל[[תהודה מגנטית גרעינית]] ולשערים של [[מחשב קוונטי|מחשבים קוונטיים]].
+
+== דוגמה מחושבת: המפיץ של חלקיק חופשי ==
+לחלקיק חופשי, <math>H = p^2/2m</math>, ורכיבי המטריצה של U בבסיס המקום הם
+:<math>K(x, t; x_0) = \langle x|e^{-iHt/\hbar}|x_0\rangle = \sqrt{\frac{m}{2\pi i\hbar t}}\exp\left[\frac{im(x - x_0)^2}{2\hbar t}\right].</math>
+'''הגזירה:''' מכניסים פירוק של היחידה בבסיס התנע, <math>\int\frac{dp}{2\pi\hbar}e^{ip(x - x_0)/\hbar}e^{-ip^2t/2m\hbar}</math>, ומשלימים לריבוע באינטגרל הגאוסי.
+'''התפשטות חבילה.''' חבילה גאוסית עם רוחב התחלתי <math>\sigma_0</math> מתפשטת כמו <math>\sigma(t) = \sigma_0\sqrt{1 + (\hbar t/2m\sigma_0^2)^2}</math>. '''מספרים:''' לאלקטרון עם <math>\sigma_0 = 1</math> ננומטר, <math>\hbar/2m\sigma_0^2 = 5.79\times10^{13}\ \mathrm{s^{-1}}</math>, והרוחב מוכפל (<math>\sigma = 2\sigma_0</math>, כלומר <math>\hbar t/2m\sigma_0^2 = \sqrt3</math>) אחרי <math>t = 2m\sigma_0^2\sqrt3/\hbar = 3.0\times10^{-14}</math> שניות. לגרגר אבק של מיקרוגרם עם <math>\sigma_0 = 1\ \mu\mathrm m</math>, אותו זמן הוא <math>3.3\times10^{13}</math> שניות, כמיליון שנים (ובפועל, אינטראקציה עם הסביבה הורסת את הקוהרנטיות הרבה לפני כן): זו הסיבה שאיננו רואים חפצים יומיומיים "מתמרחים".
+
+== תמונות שונות ==
+'''תמונת שרדינגר:''' המצבים מתפתחים, <math>|\psi(t)\rangle = U|\psi(0)\rangle</math>, והאופרטורים קבועים. '''תמונת הייזנברג:''' האופרטורים מתפתחים, <math>A_H(t) = U^\dagger AU</math>, והמצבים קבועים. ערכי התצפית זהים: <math>\langle\psi(t)|A|\psi(t)\rangle = \langle\psi(0)|U^\dagger AU|\psi(0)\rangle</math>. גזירה של <math>A_H</math> נותנת את [[משוואת התנועה של הייזנברג]], <math>dA_H/dt = (i/\hbar)[H, A_H]</math>. '''תמונת האינטראקציה:''' כש-<math>H = H_0 + V</math>, מפרקים <math>U = U_0U_I</math>, עם <math>U_0 = e^{-iH_0t/\hbar}</math>, ו-<math>U_I</math> מקיים משוואה עם <math>V_I(t) = U_0^\dagger VU_0</math> בלבד. טור דייסון עבור <math>U_I</math> הוא תורת ההפרעות התלויה בזמן, והגבול <math>t \to \pm\infty</math> שלו הוא [[מטריצת פיזור|מטריצת S]].
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/EvolutionOperator.lean EvolutionOperator.lean]. האקסיומה הניסיונית היא המחזור של עוצמת ההתאבכות בניסוי הנייטרונים של ראוך ועמיתיו (1978), <math>716.8 \pm 3.8^\circ</math>. הבדיקה מראה שהחיזוי, 720° (מ-<math>U = \cos(\theta/2) - i\sigma\sin(\theta/2)</math>), נמצא בתוך הפס. בנוסף נבדקו: <math>\cos^2 + \sin^2 = 1</math> (האוניטריות של U); ש-<math>U = -1</math> בסיבוב של 2π ו-<math>U = 1</math> בסיבוב של 4π; משרעת ראבי המרבית <math>1/2</math> בהיסט <math>\Delta = \Omega</math>; וזמן ההכפלה של רוחב חבילת אלקטרון (בין <math>2.99\times10^{-14}</math> ל-<math>3.00\times10^{-14}</math> שניות).
+
+== ראו גם ==
+* [[משוואת שרדינגר]]
+* [[טור דייסון]]
+* [[תמונת האינטראקציה]]
+* [[מפיץ (תורת השדות)|מפיץ]]
+
+[[קטגוריה:מכניקת הקוונטים]]

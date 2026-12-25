@@ -40308,6 +40308,29 @@ def _xj06():
     plt.tight_layout()
     save('XJ06-1-one-electron')
 
+@fig('XJ07-1-evolution-operator')
+def _xj07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 4*np.pi, 400)
+    ax[0].plot(t/np.pi, np.sin(t/2)**2, color=BLUE, label='on resonance')
+    W = np.sqrt(2.0)
+    ax[0].plot(t/np.pi, 0.5*np.sin(W*t/2)**2, color=ORANGE, label='detuning Delta = Omega')
+    ax[0].set_xlabel('Omega t / pi'); ax[0].set_ylabel('P(upper)'); ax[0].set_title('Rabi oscillations'); ax[0].legend(fontsize=8)
+    hbar = 1.054571817e-34; me = 9.1093837e-31; s0 = 1e-9
+    x = np.linspace(-15e-9, 15e-9, 600)
+    for tt, col in [(0, BLUE), (30e-15, GREEN), (100e-15, RED)]:
+        s = s0*np.sqrt(1 + (hbar*tt/(2*me*s0**2))**2)
+        ax[1].plot(x*1e9, np.exp(-x**2/(2*s**2))/(np.sqrt(2*np.pi)*s)*1e-9, color=col, label=f't = {tt*1e15:.0f} fs: sigma = {s*1e9:.2f} nm')
+    ax[1].set_xlabel('x (nm)'); ax[1].set_ylabel('|psi|^2 (1/nm)'); ax[1].set_title('Free Gaussian packet, electron'); ax[1].legend(fontsize=8)
+    al = np.linspace(0, 1440, 500)
+    ax[2].plot(al, np.cos(np.radians(al)/4)**2, color=BLUE, label='spinor: cos^2(alpha/4), period 720 deg')
+    ax[2].plot(al, np.cos(np.radians(al)/2)**2, ':', color='gray', label='a vector would give period 360 deg')
+    ax[2].axvspan(716.8 - 3.8, 716.8 + 3.8, color=RED, alpha=0.3, label='Rauch et al. 1978: 716.8 +- 3.8 deg')
+    ax[2].set_xlabel('precession angle alpha (deg)'); ax[2].set_ylabel('relative intensity'); ax[2].set_title('4 pi symmetry of spinors')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ07-1-evolution-operator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

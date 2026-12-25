@@ -2970,3 +2970,9 @@
 - (ru.wikipedia) The distinction between the Hartree and Hartree–Fock self-consistent fields (exchange term) and the Kohn–Sham reformulation in DFT should be explained.
 - (ru.wikipedia) Koopmans' theorem and the known failures (strongly correlated systems such as Mott insulators; band-gap underestimation in LDA) deserve mention.
 - Status: proposed, not yet edited.
+
+## 769. Оператор эволюции
+- (ru.wikipedia) The derivations of unitarity (d(U†U)/dt = 0), the composition law and the Dyson series with time ordering should be given step by step, with the remark that a plain exponential of ∫H dt is wrong when H(t) at different times do not commute.
+- (ru.wikipedia) Worked examples would help: U = cos(θ/2) − iσ sin(θ/2) for spin precession (sign reversal at 2π, confirmed by neutron interferometry, 716.8 ± 3.8° vs 720°), Rabi oscillations P = sin²(Ωt/2), and the free-particle propagator with wave-packet spreading times.
+- (ru.wikipedia) Stone's theorem (H as the generator of time translations) deserves a mention.
+- Status: proposed, not yet edited.
