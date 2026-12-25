@@ -3289,3 +3289,7 @@ Status: proposed, not yet edited.
 
 ## 835. Принцип наблюдаемости
 (ru.wikipedia) No errors recorded: the ru.wikipedia page could not be fetched directly in this session (permission-gated), so the Hebrew article was written from Heisenberg's 1925 and 1943 papers and standard histories, and no line-by-line comparison was possible.
+
+## 836. Коэффициент рассеяния
+(ru.wikipedia) The ru.wikipedia article "Коэффициент рассеяния" did not appear in web search results and could not be retrieved, so its text could not be checked for errors. The Hebrew article was written from van de Hulst, Bohren–Huffman, Bucholtz (Appl. Opt. 1995), Wang–Wu and Jacques (2013); it is written to complement the existing Hebrew article "מקדם ניחות".
+Status: proposed, not yet edited.

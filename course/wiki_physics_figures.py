@@ -42376,6 +42376,34 @@ def _xh09():
     plt.tight_layout()
     save('XH09-1-observability')
 
+@fig('XG21-1-scattering-coefficient')
+def _xg21():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = np.linspace(380, 780, 300)
+    mus = 1.1515e-5 * (550 / lam)**4
+    ax[0].plot(lam, mus * 1e5, color=BLUE, lw=2, label='Rayleigh, air at sea level')
+    ax[0].plot([550], [1.1515], 'ko'); ax[0].text(560, 1.4, '550 nm: 1.15e-5 /m (path 87 km)', fontsize=8)
+    ax[0].set_xlabel('wavelength (nm)'); ax[0].set_ylabel('scattering coefficient (1e-5 / m)')
+    ax[0].set_title('Rayleigh scattering of air ~ lambda^-4'); ax[0].legend(fontsize=8)
+    x = np.logspace(-1, 2.3, 400)
+    # van de Hulst anomalous diffraction approximation for extinction efficiency, m = 1.33
+    rho = 2 * x * 0.33
+    Q = 2 - 4 / rho * np.sin(rho) + 4 / rho**2 * (1 - np.cos(rho))
+    ray = (8 / 3) * x**4 * ((1.33**2 - 1) / (1.33**2 + 2))**2
+    m_ = x > 0.8
+    ax[1].loglog(x[m_], Q[m_], color=RED, lw=2, label='water sphere, anomalous diffraction (x > 1)')
+    ax[1].loglog(x[x < 1.2], ray[x < 1.2], color=BLUE, lw=2, ls='--', label='Rayleigh limit ~ x^4')
+    ax[1].axhline(2, color='k', ls=':'); ax[1].text(12, 1.2, 'extinction paradox: Q -> 2', fontsize=8)
+    ax[1].set_ylim(1e-4, 6); ax[1].set_xlabel('size parameter x = 2 pi a / lambda'); ax[1].set_ylabel('efficiency Q = sigma / (pi a^2)')
+    ax[1].set_title('From Rayleigh to geometric optics'); ax[1].legend(fontsize=8, loc='lower right')
+    z = np.linspace(0, 20, 300)
+    ax[2].semilogy(z, np.exp(-10 * z), color=RED, lw=2, label='ballistic light, exp(-mu_s z), mu_s = 10/mm')
+    ax[2].semilogy(z, np.exp(-0.174 * z), color=BLUE, lw=2, label='diffuse light, exp(-mu_eff z), mu_eff = 0.174/mm')
+    ax[2].set_ylim(1e-8, 1.5); ax[2].set_xlabel('depth in tissue (mm)'); ax[2].set_ylabel('relative fluence')
+    ax[2].set_title('Tissue: g = 0.9, mu_a = 0.01/mm'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG21-1-scattering-coefficient')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
