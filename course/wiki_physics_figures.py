@@ -43580,6 +43580,42 @@ def _xl07():
     plt.tight_layout()
     save('XL07-1-langmuir-paradox')
 
+@fig('XK20-1-static-skin-effect')
+def _xk20():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Rc = 1.0
+    ax[0].axhline(0, color=INK, lw=2); ax[0].axhline(12, color=INK, lw=2)
+    phi = np.linspace(0, 2*np.pi, 200)
+    for cx, cy in [(3, 6), (8, 7.5), (13, 4.5)]:
+        ax[0].plot(cx + Rc*np.cos(phi), cy + Rc*np.sin(phi), color=GREY)
+    x0 = 0.0
+    for k in range(6):
+        h = [0.5, -0.3, 0.2][k % 3]*Rc
+        a0 = np.arcsin(h/Rc)
+        t = np.linspace(-a0, np.pi + a0, 80)
+        half = Rc*np.cos(a0)
+        xs = x0 + half + Rc*np.cos(t); ys = h + Rc*np.sin(t)
+        ax[0].plot(xs, ys, color=BLUE)
+        x0 += 2*half
+    ax[0].text(1, 2.5, 'skipping orbits carry current along the surface', fontsize=8, color=BLUE)
+    ax[0].text(2, 8.3, 'closed orbits in the bulk: drift only by collisions', fontsize=8, color=GREY)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-0.5, 16); ax[0].set_ylim(-1, 13); ax[0].axis('off')
+    ax[0].set_title('Plate in a strong field B (out of page)')
+    y = np.linspace(0, 1, 600)
+    for g, col in [(0.05, BLUE), (0.1, GREEN), (0.2, RED)]:
+        rc = g
+        j = g**2 + g*(np.exp(-y/rc) + np.exp(-(1 - y)/rc))
+        ax[1].plot(y, j/g**2, color=col, label='omega_c tau = %g, R_c = %.2f d (model)' % (1/g, rc))
+    ax[1].set_yscale('log'); ax[1].set_xlabel('position across the plate y / d'); ax[1].set_ylabel('current density / bulk value')
+    ax[1].set_title('Current concentrates within ~R_c of the surfaces'); ax[1].legend(fontsize=7)
+    B = np.logspace(-1, 1, 100)
+    for ratio, col in [(0.0, GREY), (1.0, BLUE), (5.0, RED)]:
+        ax[2].loglog(B, (1 + ratio)/B**2, color=col, label='l/d = %g' % ratio)
+    ax[2].set_xlabel('B (arb.)'); ax[2].set_ylabel('conductance of the plate (arb.)')
+    ax[2].set_title('Estimate: G ~ sigma0 gamma^2 (d + l) for a compensated metal'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK20-1-static-skin-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
