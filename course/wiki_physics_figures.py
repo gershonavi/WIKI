@@ -43341,6 +43341,32 @@ def _xm01():
     plt.tight_layout()
     save('XM01-1-acoustomagnetoelectric')
 
+@fig('XK18-1-hopping-conduction')
+def _xk18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = np.linspace(1.5, 100, 400)
+    T0, Tes, Ea = 2.1e4, 300.0, 50.0
+    ax[0].plot(T**-0.25, -(T0/T)**0.25, color=BLUE, label='Mott VRH: (T0/T)^(1/4), T0 = 2.1e4 K')
+    ax[0].plot(T**-0.25, -(Tes/T)**0.5, color=RED, label='Efros-Shklovskii: (T_ES/T)^(1/2)')
+    ax[0].plot(T**-0.25, -Ea/T, color=GREY, label='nearest-neighbour: E_a/kT')
+    ax[0].set_ylim(-20, 0); ax[0].set_xlabel('T^(-1/4)  (K^(-1/4))'); ax[0].set_ylabel('ln(sigma / sigma_0)')
+    ax[0].set_title('Only Mott VRH is a straight line here'); ax[0].legend(fontsize=7)
+    k, g, xi, Tt = 1.380649e-23, 6.24e43, 1e-8, 10.0
+    R = np.linspace(0.3e-8, 8e-8, 400)
+    tun = 2*R/xi; en = 3/(4*np.pi*g*R**3)/(k*Tt)
+    ax[1].plot(R*1e9, tun, color=GREEN, label='tunnelling 2R/xi'); ax[1].plot(R*1e9, en, color=ORANGE, label='activation W/kT, W = 3/(4 pi g R^3)')
+    ax[1].plot(R*1e9, tun + en, color=BLUE, label='sum')
+    Rs = (9*xi/(8*np.pi*g*k*Tt))**0.25
+    ax[1].plot([Rs*1e9], [2*Rs/xi + 3/(4*np.pi*g*Rs**3)/(k*Tt)], 'ko'); ax[1].annotate('optimum R = 25 nm, exponent 6.8', (Rs*1e9, 6.77), xytext=(10, 20), textcoords='offset points', fontsize=8)
+    ax[1].set_ylim(0, 25); ax[1].set_xlabel('hop length R (nm)'); ax[1].set_ylabel('exponent'); ax[1].set_title('Mott optimisation at 10 K (xi = 10 nm)')
+    ax[1].legend(fontsize=7)
+    E = np.linspace(-3, 3, 400)
+    ax[2].plot(E, np.ones_like(E), color=BLUE, label='Mott: constant g(E_F)')
+    ax[2].plot(E, np.minimum(1, (E/1.2)**2), color=RED, label='Coulomb gap: g ~ (E - E_F)^2')
+    ax[2].set_xlabel('(E - E_F) / Delta_C'); ax[2].set_ylabel('density of localized states (arb.)'); ax[2].set_title('Efros-Shklovskii Coulomb gap'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK18-1-hopping-conduction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

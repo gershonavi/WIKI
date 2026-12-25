@@ -3431,3 +3431,8 @@ Status: proposed, not yet edited.
 
 ## 868. Акустомагнетоэлектрический эффект
 (ru.wikipedia) No errors recorded: the ru.wikipedia page was not fetched (ru.wikipedia URLs are permission-gated in this session), so the Hebrew article was written from standard references (Weinreich, Parmenter, Gurevich) and no line-by-line comparison was possible.
+
+## 869. Прыжковая проводимость
+- (ru.wikipedia) The article should derive Mott's law instead of only stating it: minimising 2R/ξ + 3/(4πgR³k_BT) over the hop length gives R*⁴ = 9ξ/(8πgk_BT) and σ ∝ exp[−(T₀/T)^{1/4}] with T₀ ≈ 18/(k_B g ξ³) (≈ 21 from percolation theory) (based on search results only; please verify against the article text).
+- (ru.wikipedia) The Efros–Shklovskii Coulomb gap (g ∝ (E − E_F)² in 3D) and the resulting T^{−1/2} law, and the Miller–Abrahams resistor-network/percolation picture, deserve a short section with sources.
+- Status: proposed, not yet edited.
