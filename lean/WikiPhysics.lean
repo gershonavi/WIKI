@@ -705,3 +705,4 @@ import WikiPhysics.BlueSkyCatastrophe
 import WikiPhysics.BogoliubovParasyuk
 import WikiPhysics.BPSBound
 import WikiPhysics.BohrSommerfeld
+import WikiPhysics.BoltzmannRelation
