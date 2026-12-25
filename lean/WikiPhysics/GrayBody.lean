@@ -30,8 +30,13 @@ theorem two_plates (σ T1 T2 e1 e2 q J1 J2 : ℝ) (h1 : e1 ≠ 0) (h2 : e2 ≠ 0
     (hJ1 : J1 = σ * T1 ^ 4 - q * (1 - e1) / e1) (hJ2 : J2 = σ * T2 ^ 4 + q * (1 - e2) / e2)
     (hq : q = J1 - J2) : q * (1 / e1 + 1 / e2 - 1) = σ * (T1 ^ 4 - T2 ^ 4) := by
   rw [hJ1, hJ2] at hq
-  field_simp at hq ⊢
-  linear_combination e1 * e2 * hq
+  field_simp at hq
+  have key : q * (e1 + e2 - e1 * e2) = σ * (T1 ^ 4 - T2 ^ 4) * (e1 * e2) := by
+    linear_combination hq
+  have hs : 1 / e1 + 1 / e2 - 1 = (e1 + e2 - e1 * e2) / (e1 * e2) := by
+    first | (field_simp; ring) | field_simp
+  rw [hs, mul_div_assoc', div_eq_iff (mul_ne_zero h1 h2)]
+  linarith [key]
 
 theorem dewar_factor : (1 / 0.02 + 1 / 0.02 - 1 : ℝ) = 99 := by norm_num
 
