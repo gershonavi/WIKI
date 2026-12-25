@@ -2948,3 +2948,9 @@
 ## 764. Charge (physics)
 - The article states the Noether-charge idea abstractly but gives no worked example (e.g. the U(1) current j^μ = i(φ*∂^μφ − φ∂^μφ*) of a complex scalar and its conservation from the Klein–Gordon equation) and no formula for the electric charge in the Standard Model, Q = T₃ + Y_W/2 (or Gell-Mann–Nishijima Q = I₃ + Y/2).
 - Status: proposed, not yet edited.
+
+## 765. Одномерное стационарное уравнение Шрёдингера
+- (ru.wikipedia) The general theorems (constancy of the Wronskian, non-degeneracy of 1D bound states, reality and parity of eigenfunctions, the node/oscillation theorem, existence of a bound state for any 1D attractive well) deserve short proofs, since each follows in a few lines from the ODE.
+- (ru.wikipedia) Worked examples would help: the finite square well (z tan z = √(z₀² − z²); for 1 nm × 1 eV, two states at 0.191 and 0.703 eV above the bottom) and the delta potential (E = −mα²/2ħ², T = 1/(1 + mα²/2ħ²E)).
+- (ru.wikipedia) The transfer-matrix method for piecewise-constant potentials and the rectangular-barrier transmission formula should be included.
+- Status: proposed, not yet edited.

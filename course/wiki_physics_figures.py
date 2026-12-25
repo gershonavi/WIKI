@@ -40176,6 +40176,45 @@ def _xf17():
     plt.tight_layout()
     save('XF17-1-charge-physics')
 
+@fig('XJ05-1-schrodinger-1d')
+def _xj05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hbar = 1.054571817e-34; me = 9.1093837e-31; eV = 1.602176634e-19
+    a = 0.5e-9; V0 = 1.0
+    z0 = a*np.sqrt(2*me*V0*eV)/hbar
+    x = np.linspace(-1.5e-9, 1.5e-9, 800)
+    for z, par, col in [(1.1188009, 'even', BLUE), (2.1474102, 'odd', RED)]:
+        k = z/a; kap = np.sqrt(z0**2 - z**2)/a; E = (hbar*k)**2/(2*me)/eV
+        if par == 'even':
+            psi = np.where(np.abs(x) < a, np.cos(k*x), np.cos(k*a)*np.exp(-kap*(np.abs(x) - a)))
+        else:
+            psi = np.where(np.abs(x) < a, np.sin(k*x), np.sign(x)*np.sin(k*a)*np.exp(-kap*(np.abs(x) - a)))
+        ax[0].plot(x*1e9, E + 0.12*psi, color=col, label=f'{par}: E = {E:.3f} eV above bottom')
+        ax[0].hlines(E, -1.5, 1.5, color=col, lw=0.5, ls=':')
+    ax[0].plot(x*1e9, np.where(np.abs(x) < a, 0, V0), color='black')
+    ax[0].set_xlabel('x (nm)'); ax[0].set_ylabel('energy (eV)'); ax[0].set_title('Finite well: 1 nm, 1 eV')
+    ax[0].legend(fontsize=8)
+    z = np.linspace(0.01, z0, 500)
+    r = np.sqrt(z0**2 - z**2)
+    te = z*np.tan(z); te[np.abs(te) > 6] = np.nan
+    to = -z/np.tan(z); to[np.abs(to) > 6] = np.nan
+    ax[1].plot(z, r, color='black', label='sqrt(z0^2 - z^2)')
+    ax[1].plot(z, te, color=BLUE, label='z tan z (even)'); ax[1].plot(z, to, color=RED, label='-z cot z (odd)')
+    ax[1].plot([1.1188, 2.1474], [np.sqrt(z0**2 - 1.1188**2), np.sqrt(z0**2 - 2.1474**2)], 'o', color='black')
+    ax[1].set_ylim(0, 3.5); ax[1].set_xlabel('z = k a'); ax[1].set_title(f'Graphical solution, z0 = {z0:.3f}'); ax[1].legend(fontsize=8)
+    E = np.linspace(0.01, 3, 400); d = 0.5e-9; V0b = 1.0
+    kap = np.sqrt(2*me*np.abs(V0b - E)*eV)/hbar
+    T = np.where(E < V0b, 1/(1 + V0b**2*np.sinh(kap*d)**2/(4*E*(V0b - E))),
+                 1/(1 + V0b**2*np.sin(kap*d)**2/(4*E*(E - V0b))))
+    al = 1*eV*1e-9
+    Td = 1/(1 + me*al**2/(2*hbar**2*E*eV))
+    ax[2].plot(E, T, color=BLUE, label='rectangular barrier, 1 eV x 0.5 nm')
+    ax[2].plot(E, Td, color=ORANGE, label='repulsive delta, alpha = 1 eV nm')
+    ax[2].axvline(1, color='gray', ls=':')
+    ax[2].set_xlabel('energy (eV)'); ax[2].set_ylabel('transmission T'); ax[2].set_title('Scattering'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ05-1-schrodinger-1d')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
