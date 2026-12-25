@@ -26,7 +26,7 @@ theorem pauli_magnetization (μB g B : ℝ) :
 theorem pauli_chi (μ0 n μB EF : ℝ) (hE : EF ≠ 0) :
     μ0 * μB ^ 2 * (3 * n / (2 * EF)) = 3 * μ0 * n * μB ^ 2 / (2 * EF) := by ring
 
-theorem pauli_over_curie (μ0 n μB EF kT : ℝ) (hE : EF ≠ 0) (hk : kT ≠ 0) (hμ : μ0 * n * μB ^ 2 ≠ 0) :
+theorem pauli_over_curie (μ0 n μB EF kT : ℝ) (hE : EF ≠ 0) (hk : kT ≠ 0) (h0 : μ0 ≠ 0) (hn : n ≠ 0) (hB : μB ≠ 0) :
     (3 * μ0 * n * μB ^ 2 / (2 * EF)) / (μ0 * n * μB ^ 2 / kT) = 3 * kT / (2 * EF) := by
   field_simp <;> ring
 
