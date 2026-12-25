@@ -36787,6 +36787,46 @@ def _xb86():
     plt.tight_layout()
     save('XB86-1-bps-bound')
 
+@fig('XB87-1-bohr-sommerfeld')
+def _xb87():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2*np.pi, 400)
+    n = 3; a = n**2
+    for k, c in [(1, RED), (2, GREEN), (3, BLUE)]:
+        b = n*k; eps = np.sqrt(1 - (k/n)**2)
+        ax[0].plot(-a*eps + a*np.cos(t), b*np.sin(t), color=c, label='k = %d: b = %d a0, e = %.3f' % (k, b, eps))
+    ax[0].plot(0, 0, 'ko', ms=5); ax[0].text(0.4, 0.4, 'nucleus', fontsize=8)
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('x / a0'); ax[0].set_ylabel('y / a0')
+    ax[0].set_title('Sommerfeld orbits, n = 3 (a = 9 a0)'); ax[0].legend(fontsize=8, loc='lower left')
+    phi = np.linspace(0, 8*2*np.pi, 6000); w0 = 0.93
+    u = 1 + 0.6*np.cos(w0*phi); r = 1/u
+    ax[1].plot(r*np.cos(phi), r*np.sin(phi), color=BLUE, lw=0.8)
+    for j in range(4):
+        pj = 2*np.pi*j/w0
+        ax[1].plot([0, 1/1.6*np.cos(pj)], [0, 1/1.6*np.sin(pj)], color=RED, lw=1)
+    ax[1].plot(0, 0, 'ko', ms=4)
+    ax[1].set_aspect('equal'); ax[1].axis('off')
+    ax[1].set_title('Relativistic rosette (precession exaggerated)')
+    ax[1].text(-2.3, -2.4, 'red: successive perihelia, shift 2 pi (1/omega0 - 1)\nhydrogen, n_phi = 1: 1.67e-4 rad per turn', fontsize=8)
+    L = [(0, 'Bohr: n = 2', 'gray', -0.4)]
+    ax[2].hlines(0, 0, 1, color='gray', lw=2); ax[2].text(0.02, 0.4, 'Bohr, n = 2', fontsize=8, color='gray')
+    ax[2].hlines([-10.944*2/3, 10.944/3], 1.5, 2.5, color=BLUE, lw=2)
+    ax[2].text(1.52, -10.944*2/3 + 0.4, 'n_phi = 1 (2S1/2 = 2P1/2)', fontsize=8, color=BLUE)
+    ax[2].text(1.52, 10.944/3 + 0.4, 'n_phi = 2 (2P3/2)', fontsize=8, color=BLUE)
+    base = -10.944*2/3
+    ax[2].hlines([base, base + 1.0578, base + 10.969], 3.0, 4.0, color=RED, lw=2)
+    ax[2].text(3.02, base - 0.9, '2P1/2', fontsize=8, color=RED); ax[2].text(3.02, base + 1.4, '2S1/2 (+1.058 GHz Lamb)', fontsize=8, color=RED)
+    ax[2].text(3.02, base + 10.969 + 0.4, '2P3/2', fontsize=8, color=RED)
+    ax[2].annotate('', xy=(2.6, 10.944/3), xytext=(2.6, base), arrowprops=dict(arrowstyle='<->', color=BLUE))
+    ax[2].text(2.62, -2.5, '10.944', fontsize=8, color=BLUE)
+    ax[2].annotate('', xy=(4.1, base + 10.969), xytext=(4.1, base), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax[2].text(4.12, -2.5, '10.969', fontsize=8, color=RED)
+    ax[2].set_xticks([0.5, 2.0, 3.5]); ax[2].set_xticklabels(['Bohr', 'Sommerfeld = Dirac', 'measured'])
+    ax[2].set_ylabel('energy relative to Bohr level (GHz)'); ax[2].set_xlim(-0.2, 4.8); ax[2].set_ylim(-9.5, 5)
+    ax[2].set_title('Hydrogen n = 2 fine structure')
+    plt.tight_layout()
+    save('XB87-1-bohr-sommerfeld')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

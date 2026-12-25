@@ -778,7 +778,7 @@
 - [x] Blue sky catastrophe
 - [x] Bogoliubov–Parasyuk theorem
 - [x] Bogomol'nyi–Prasad–Sommerfield bound
-- [ ] Bohr–Sommerfeld model
+- [x] Bohr–Sommerfeld model
 - [ ] Boltzmann relation
 - [ ] Bootstrap model
 - [ ] Born reciprocity

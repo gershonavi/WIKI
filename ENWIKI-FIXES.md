@@ -2400,3 +2400,11 @@
 - "Their mass is protected from renormalization, meaning it does not change as one varies the parameters" — BPS masses do depend on parameters (moduli) through the central charge; what is protected is the relation M = |Z|, until a wall of marginal stability.
 - The prose carries an AI-generated maintenance tag (February 2026) and has no derivation of the original kink/monopole bound by completing the square.
 - Status: proposed, not yet edited.
+
+## 667. Bohr–Sommerfeld model
+- History: "Sommerfeld made a crucial contribution by quantizing the z-component of the angular momentum … This allowed the orbits of the electron to be ellipses instead of circles" — the elliptical orbits come from the radial (Wilson–Sommerfeld) quantization ∮p_r dr = n_r h, not from space quantization; space quantization fixes the orientation of the orbital plane.
+- Relativistic orbit: the solution of u'' = −ω0² u + K is u = K/ω0² + A cos ω0φ, not "u = K + A cos ω0φ".
+- Relativistic orbit: p_r = m ṙ and p_φ = m r² φ̇ should state that m is the relativistic mass γm0 (otherwise p_r/p_φ = −du/dφ and the Binet equation shown do not follow).
+- The article gives the Wilson–Sommerfeld condition as ∫_0^T p_r dq_r with T "one full orbital period", mixing a time limit with an integral over q; it should be the closed-loop integral ∮ p_r dq_r over one period of the motion.
+- The derivation of the non-relativistic levels (E depends only on n = n_r + n_φ, semi-axes a = n² a0, b = n n_φ a0) and the comparison with Paschen's 1916 He⁺ data are missing.
+- Status: proposed, not yet edited.
