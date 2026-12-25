@@ -799,3 +799,4 @@ import WikiPhysics.MagneticSurfaceLevels
 import WikiPhysics.Pseudopotential
 import WikiPhysics.ChappuisAbsorption
 import WikiPhysics.VariablePhase
+import WikiPhysics.CharacteristicXray
