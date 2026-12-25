@@ -2415,3 +2415,11 @@
 - Magnetic-field case: "a slightly modified assumptions" (grammar); and the result holds only along each field line, n_e0(ψ) — the article should say that across the field the relation does not hold (the force balance then determines drifts, not the density).
 - The article omits the two standard consequences, Debye shielding (λ_D = √(ε0 k_B T_e / n e²)) and the floating/sheath potential (½[ln(2π m_e/m_i) − 1] k_B T_e/e ≈ −3.34 k_B T_e/e for hydrogen).
 - Status: proposed, not yet edited.
+
+## 669. Bootstrap model
+- Lead: "hadron boostrap" is a typo for "hadron bootstrap"; "made physicist think" should be "made physicists think".
+- History: "In 1969, the bootstrap procedure was used by Gabriele Veneziano to construct the Veneziano amplitude" — Veneziano's paper appeared in 1968 (Nuovo Cimento A 57, 190).
+- Motivation: the article never defines the Regge trajectory J = α0 + α′m² or gives the Chew–Frautschi plot, although "Regge behavior" is central to the argument; e.g. ρ(770), a2(1320), ρ3(1690), a4(1970) lie on a line with α′ ≈ 0.9 GeV⁻².
+- Motivation: "The only fully successful implementation of the program required … the narrow resonance approximation" should name the result, the Veneziano amplitude Γ(−α(s))Γ(−α(t))/Γ(−α(s)−α(t)), and its duality property.
+- Zachariasen–Zemach (1962): the article says they "derived the mass of the rho meson to reasonable precision" without saying how (self-consistent ρ exchange producing the ρ resonance in ππ scattering).
+- Status: proposed, not yet edited.

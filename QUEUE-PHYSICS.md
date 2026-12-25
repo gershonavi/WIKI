@@ -780,7 +780,7 @@
 - [x] Bogomol'nyi–Prasad–Sommerfield bound
 - [x] Bohr–Sommerfeld model
 - [x] Boltzmann relation
-- [ ] Bootstrap model
+- [x] Bootstrap model
 - [ ] Born reciprocity
 - [ ] Born series
 - [ ] Borrmann effect
