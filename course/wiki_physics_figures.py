@@ -41185,6 +41185,40 @@ def _xj25():
     plt.tight_layout()
     save('XJ25-1-boltzmann-inequality')
 
+@fig('XJ26-1-heat-exchange-paradox')
+def _xj26():
+    from math import comb
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def conveyor(N):
+        c = [0.0]*N; h = [100.0]*N
+        for s in range(1, 2*N):
+            for i in range(N):
+                j = s - 1 - i
+                if 0 <= j < N:
+                    m = (c[i] + h[j])/2; c[i] = m; h[j] = m
+        return sum(c)/N
+    Ns = np.arange(1, 61)
+    ax[0].plot(Ns, [conveyor(int(n)) for n in Ns], 'o', ms=3, color=BLUE, label='simulation')
+    ax[0].plot(Ns, [100*(1 - comb(2*int(n), int(n))/4**int(n)) for n in Ns], color=RED, lw=0.8, label='100 [1 - C(2N,N)/4^N]')
+    ax[0].axhline(50, color='gray', ls=':', label='single contact: 50 C')
+    ax[0].set_xlabel('number of portions N'); ax[0].set_ylabel('mean final T of the cold portions (C)')
+    ax[0].set_title('Two trains passing in counterflow'); ax[0].legend(fontsize=8)
+    x = np.linspace(0, 1, 200); NTU = 4
+    dT = 100/(1 + NTU)
+    ax[1].plot(x, NTU*dT*x, color=BLUE, label='counterflow: cold')
+    ax[1].plot(x, NTU*dT*x + dT, color=RED, label='counterflow: hot')
+    Th = 50 + 50*np.exp(-2*NTU*x); Tc = 50 - 50*np.exp(-2*NTU*x)
+    ax[1].plot(x, Tc, color=BLUE, ls='--', label='parallel: cold'); ax[1].plot(x, Th, color=RED, ls='--', label='parallel: hot')
+    ax[1].set_xlabel('position x / L'); ax[1].set_ylabel('T (C)'); ax[1].set_title('Profiles at NTU = 4 (equal capacity rates)'); ax[1].legend(fontsize=8)
+    n = np.linspace(0, 10, 300)
+    ax[2].plot(n, n/(1 + n), color=BLUE, label='counterflow NTU/(1+NTU)')
+    ax[2].plot(n, 0.5*(1 - np.exp(-2*n)), color=RED, label='parallel (1 - exp(-2 NTU))/2')
+    ax[2].axhline(0.5, color='gray', ls=':')
+    ax[2].plot([4], [0.8], 'o', color=BLUE)
+    ax[2].set_xlabel('NTU = UA / C'); ax[2].set_ylabel('effectiveness'); ax[2].set_title('Effectiveness'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ26-1-heat-exchange-paradox')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

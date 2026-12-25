@@ -3116,3 +3116,8 @@
 - (ru.wikipedia) The symmetrization argument (four equivalent forms of ∫φQ, giving −¼∫(x − y)ln(x/y)dμ) should be shown step by step, together with the equality case (ln f a collision invariant ⟹ Maxwellian).
 - (ru.wikipedia) A solvable example (Carleman's two-velocity model: w = w₀e^{−4t}, H falls from 0.736 to 0) and the BGK version of the inequality would make the result concrete; the role of molecular chaos (Loschmidt, Zermelo, Lanford 1975) deserves mention.
 - Status: proposed, not yet edited.
+
+## 796. Парадокс теплообмена
+- (ru.wikipedia) The paradox would be clearer with a worked discrete example (two "trains" of two portions each: the cold ones end at a mean of 62.5 °C and the hot ones at 37.5 °C; for N portions the mean is 100[1 − C(2N,N)/4^N] → 100).
+- (ru.wikipedia) The continuous counterflow derivation (constant ΔT, effectiveness NTU/(1+NTU) vs. the parallel-flow bound of 1/2) and an explicit entropy-generation check showing no violation of the second law should be added.
+- Status: proposed, not yet edited.
