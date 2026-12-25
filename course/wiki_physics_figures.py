@@ -40012,6 +40012,35 @@ def _xj02():
     plt.tight_layout()
     save('XJ02-1-pseudopotential')
 
+@fig('XF14-1-chappuis-absorption')
+def _xf14():
+    from matplotlib.patches import Circle as Ci
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = np.linspace(380, 760, 500)
+    sig = (3.2*np.exp(-((lam - 590)/75)**2) + 1.6919*np.exp(-((lam - 575)/15)**2) + 2.0728*np.exp(-((lam - 603)/15)**2))*1e-21
+    ax[0].plot(lam, sig*1e21, color=BLUE, label='schematic band shape (two-maximum continuum)')
+    ax[0].plot([575, 603], [4.83, 5.23], 'o', color=RED, label='measured maxima (Brion et al.): 4.83 and 5.23 e-21 cm^2')
+    ax[0].set_xlabel('wavelength (nm)'); ax[0].set_ylabel('ozone cross section (1e-21 cm^2)')
+    ax[0].set_title('Chappuis band of ozone'); ax[0].legend(fontsize=7, loc='lower center')
+    N = 300*2.6867e16
+    tauR = 0.0088*(lam/1000)**(-4.05)
+    for fac, col, lab in [(1, BLUE, 'sun overhead (300 DU)'), (23.1, RED, 'twilight, tangent path (x 23)')]:
+        ax[1].plot(lam, np.exp(-sig*N*fac), color=col, label='ozone only, ' + lab)
+    ax[1].plot(lam, np.exp(-tauR), color=GREY, ls='--', label='Rayleigh scattering, vertical')
+    ax[1].set_xlabel('wavelength (nm)'); ax[1].set_ylabel('transmission')
+    ax[1].set_title('Ozone removes orange-red light at twilight'); ax[1].legend(fontsize=7, loc='lower left')
+    a = ax[2]; R = 6371.0
+    th = np.linspace(np.radians(70), np.radians(110), 300)
+    for h, col in [(0, INK), (15, BLUE), (35, BLUE)]:
+        a.plot((R + h)*np.cos(th), (R + h)*np.sin(th) - R, color=col, lw=1 if h else 2)
+    a.fill_between((R + 35)*np.cos(th), (R + 15)*np.sin(th) - R, (R + 35)*np.sin(th) - R, color=BLUE, alpha=0.15)
+    a.plot([-1200, 1200], [0, 0], color=ORANGE, lw=2, label='sunlight grazing the ground (tangent)')
+    a.text(-100, 45, 'ozone layer 15-35 km', fontsize=8, color=BLUE)
+    a.set_xlim(-1200, 1200); a.set_ylim(-120, 80); a.set_xlabel('km along the ray'); a.set_ylabel('km (vertical exaggerated)')
+    a.set_title('Tangent path through the layer: 462 km vs 20 km'); a.legend(fontsize=8, loc='lower center')
+    plt.tight_layout()
+    save('XF14-1-chappuis-absorption')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

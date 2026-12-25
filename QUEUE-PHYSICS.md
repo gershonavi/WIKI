@@ -858,7 +858,7 @@
 - [x] Centrifugal acceleration (astrophysics)
 - [x] Centrosymmetry
 - [x] Chapman function
-- [ ] Chappuis absorption
+- [x] Chappuis absorption
 - [ ] Characteristic impedance
 - [ ] Characteristic X-ray
 - [ ] Charge (physics)

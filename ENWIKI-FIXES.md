@@ -2922,3 +2922,8 @@
 - (ru.wikipedia) A worked example with Ashcroft's empty-core model would help: V(q) = −(4πZ/Ωq²)cos(qr_c); for aluminium (r_c = 1.12 a₀) the (111) component nearly vanishes (G₁₁₁r_c ≈ π/2) and the screened V₂₀₀ ≈ 0.70 eV, against 0.76 eV from Ashcroft's 1963 Fermi-surface fit.
 - (ru.wikipedia) The modern families (norm-conserving, Hamann–Schlüter–Chiang 1979; ultrasoft, Vanderbilt 1990; PAW, Blöchl 1994) and their role in plane-wave DFT should be mentioned.
 - Status: proposed, not yet edited.
+
+## 760. Chappuis absorption
+- Reference to Hautefeuille & Chappuis (1880) in Comptes Rendus gives the page range as "552–525", which is impossible (end before start); it should be checked against the original (vol. 91).
+- The twilight effect would be clearer with a number: for 300 DU and σ(603 nm) = 5.23 × 10⁻²¹ cm² the vertical optical depth is only 0.042, but a tangent path through the 15–35 km layer is about 23 times longer (τ ≈ 1), which is why ozone colours the twilight sky.
+- Status: proposed, not yet edited.
