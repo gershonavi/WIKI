@@ -756,3 +756,4 @@ import WikiPhysics.BurgersEquation
 import WikiPhysics.BoundaryElementMethod
 import WikiPhysics.Candoluminescence
 import WikiPhysics.CauchySurface
+import WikiPhysics.BoundaryLayerSuction
