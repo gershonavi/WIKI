@@ -48,8 +48,9 @@ theorem comoving_horizon_radiation (t : ℝ) (ht : 0 < t) :
 
 theorem particle_horizon_radiation (c t : ℝ) (ht : 0 ≤ t) :
     Real.sqrt t * (2 * Real.sqrt t) * c = 2 * c * t := by
-  have := Real.mul_self_sqrt ht
-  nlinarith [this]
+  have h := Real.mul_self_sqrt ht
+  calc Real.sqrt t * (2 * Real.sqrt t) * c = 2 * c * (Real.sqrt t * Real.sqrt t) := by ring
+    _ = 2 * c * t := by rw [h]
 
 /-- Patch angle at recombination, in degrees: `(180/π)/√1091`. -/
 theorem cmb_patch_angle :
