@@ -723,3 +723,4 @@ import WikiPhysics.CarbonBurning
 import WikiPhysics.BrownianDynamics
 import WikiPhysics.CarrierLifetime
 import WikiPhysics.BoseEinsteinCorrelations
+import WikiPhysics.CapacitanceVoltageProfiling
