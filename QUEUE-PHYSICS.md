@@ -760,7 +760,7 @@
 - [x] Bilayer graphene
 - [x] Binary pulsar
 - [x] Binaural recording
-- [ ] Bingham plastic
+- [x] Bingham plastic
 - [ ] Binocular disparity
 - [ ] Biquaternion
 - [ ] Bird flight

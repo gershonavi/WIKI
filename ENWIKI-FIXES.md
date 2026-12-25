@@ -2246,3 +2246,10 @@
 - The article never gives the physics it relies on: Woodworth's ITD (r/c)(θ + sin θ) ≈ 0.66 ms at 90°, the head-shadow frequency c/(2r) ≈ 2 kHz, or the Atal–Schroeder cross-talk-cancellation matrix that the "Loudspeaker compatibility" figure illustrates.
 - Several statements in "Known issues" carry citation-needed tags dated November 2026 (Averaging, iPhone personalised HRTF, loudspeaker conversion).
 - Status: proposed, not yet edited.
+
+## 649. Bingham plastic
+- Danish–Kumar section: the formula is labelled f_L (and the section says it gives "the friction factor f"), but with K₁ = 16/Re + 16He/(6Re²) and K₂ = −16He⁴/(3Re⁸) it gives the Fanning factor f_F = f_L/4: substituting f_L = 4f_F into Buckingham–Reiner gives f_F = K₁ + K₂/f_F³. For the mud example (Re = 4000, He = 133 333) it returns 0.02447, a quarter of the Darcy value 0.0979.
+- Turbulent flow: "f_T = 4 × 10^a Re^−0.193" already contains the factor 4, but the note then says the Darby–Melson expression "is for a Fanning friction factor, and needs to be multiplied by 4". Either drop the 4 from the formula or drop the note.
+- Definition: "The material is an elastic solid for shear stress τ less than a critical value" while the lead says "behaves as a rigid body"; the ideal Bingham model is rigid below yield.
+- Laminar flow: the Buckingham–Reiner equation is given without the underlying Buckingham flow-rate formula Q = (πR⁴ΔP/8μL)(1 − 4φ/3 + φ⁴/3), from which it follows directly.
+- Status: proposed, not yet edited.

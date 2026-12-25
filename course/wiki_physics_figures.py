@@ -36104,6 +36104,49 @@ def xb68_binaural_recording():
     fig_.tight_layout()
     save('XB68-1-binaural-recording')
 
+@fig('XB69-1-bingham-plastic')
+def xb69_bingham_plastic():
+    from scipy.optimize import brentq
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    gd = np.linspace(0, 100, 400)
+    a1.plot(gd, 0.03 * gd, color=RED, lw=1.8, label='Newtonian, mu = 0.03 Pa s')
+    a1.plot(gd, 10 + 0.03 * gd, color=BLUE, lw=2, label='Bingham, tau_0 = 10 Pa, mu_p = 0.03 Pa s')
+    for m, col in [(0.2, GREEN), (0.05, ORANGE)]:
+        a1.plot(gd, 10 * (1 - np.exp(-gd * m)) + 0.03 * gd,
+                color=col, lw=1.2, ls='--', label='Papanastasiou, m = %g s' % m)
+    a1.set_xlim(0, 100); a1.set_ylim(0, 14)
+    a1.set_xlabel('shear rate (1/s)'); a1.set_ylabel('shear stress (Pa)')
+    a1.set_title('Flow curves', fontsize=10); a1.legend(fontsize=8, loc='lower right')
+    x = np.linspace(0, 1, 400)
+    for phi, col in [(0.0, RED), (0.3, GREEN), (0.68, BLUE), (0.9, ORANGE)]:
+        u = np.where(x <= phi, (1 - phi) ** 2, (1 - x**2) - 2 * phi * (1 - x))
+        a2.plot(u, x, color=col, lw=2, label='tau_0 / tau_w = %.2f' % phi)
+        a2.plot(u, -x, color=col, lw=2)
+    a2.set_xlabel('velocity / (tau_w R / 2 mu_p)'); a2.set_ylabel('radius r / R')
+    a2.set_title('Pipe flow: a solid plug in the middle', fontsize=10); a2.legend(fontsize=8, loc='upper right')
+    Re = np.logspace(1, 6, 300)
+    for He, col in [(0, RED), (1e3, GREEN), (1e4, BLUE), (1e5, ORANGE), (1e6, 'purple')]:
+        fl = []
+        for R in Re:
+            if He == 0:
+                fl.append(64 / R); continue
+            # Buckingham equation in phi = tau_0 / tau_w:  64/(f Re) = 1 - 4 phi/3 + phi^4/3, phi = 8 He/(f Re^2)
+            A = He / (8 * R)   # 64/(f Re) = phi / A ... since phi/A = 64/(f Re)
+            h = lambda p: 1 - 4 * p / 3 + p**4 / 3 - p / A
+            p = brentq(h, 1e-15, 1 - 1e-15)
+            fl.append(8 * He / (p * R**2))
+        fl = np.array(fl)
+        a = -1.47 * (1 + 0.146 * np.exp(-2.9e-5 * He))
+        ft = 4 * 10**a * Re ** -0.193
+        mm = 1.7 + 40000 / Re
+        f = (fl**mm + ft**mm) ** (1 / mm)
+        a3.loglog(Re, f, color=col, lw=1.6, label='He = %g' % He)
+    a3.plot([4000], [0.0979], 'ko', ms=4); a3.annotate('drilling-mud example', (4000, 0.0979), xytext=(8000, 0.3), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    a3.set_xlabel('Reynolds number Re'); a3.set_ylabel('Darcy friction factor f')
+    a3.set_ylim(3e-3, 10); a3.set_title('Buckingham-Reiner + Darby-Melson', fontsize=10); a3.legend(fontsize=8, loc='upper right')
+    fig_.tight_layout()
+    save('XB69-1-bingham-plastic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
