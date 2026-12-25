@@ -43367,6 +43367,25 @@ def _xk18():
     plt.tight_layout()
     save('XK18-1-hopping-conduction')
 
+@fig('XJ43-1-bogoliubov-inequality')
+def _xj43():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0.001, 3, 300)
+    ax[0].plot(x, 4*x*np.tanh(x), color=BLUE, label='LHS = 4 x tanh x')
+    ax[0].plot(x, 4*np.tanh(x)**2, color=RED, label='RHS = 4 tanh^2 x')
+    ax[0].set_xlabel('beta h'); ax[0].set_title('Spin 1/2 in a field: A = sx, C = sy'); ax[0].legend(fontsize=8)
+    y = np.linspace(0.001, 10, 300)
+    ax[1].plot(y, np.tanh(y/2)/(y/2), color=BLUE)
+    ax[1].axhline(1, color='gray', ls=':')
+    ax[1].set_xlabel('x = beta (E_n - E_m)'); ax[1].set_ylabel('tanh(x/2) / (x/2)'); ax[1].set_title('Key step: Bogoliubov product <= anticommutator')
+    eps = np.logspace(-4, -0.5, 200)
+    ax[2].loglog(eps, 2*(1/np.sqrt(eps) - 1), color=RED, label='d = 1: ~ 1/sqrt(cutoff)')
+    ax[2].loglog(eps, 2*np.pi*0.5*np.log(1/eps), color=GREEN, label='d = 2: ~ ln(1/cutoff)')
+    ax[2].loglog(eps, 4*np.pi*(1 - np.sqrt(eps)), color=BLUE, label='d = 3: finite')
+    ax[2].set_xlabel('infrared cutoff (k_min^2 or |h m|/D)'); ax[2].set_ylabel('integral of d^dk / k^2'); ax[2].set_title('Mermin-Wagner sum'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ43-1-bogoliubov-inequality')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

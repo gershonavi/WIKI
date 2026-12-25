@@ -1,0 +1,42 @@
+'''אי-שוויון בוגוליובוב''' (ברוסית: '''Неравенство Боголюбова''') ב[[מכניקה סטטיסטית קוונטית]] הוא חסם על ערכים ממוצעים תרמיים של אופרטורים במערכת בשיווי משקל בטמפרטורה T (<math>\beta = 1/k_BT</math>). לכל שני אופרטורים A ו-C:
+:<math>\frac{\beta}{2}\left\langle\{A, A^\dagger\}\right\rangle\left\langle\left[[C, H], C^\dagger\right]\right\rangle \ge \left|\left\langle[C, A]\right\rangle\right|^2,</math>
+כאשר H הוא ההמילטוניאן, <math>[\cdot,\cdot]</math> הוא קומוטטור, <math>\{\cdot,\cdot\}</math> אנטי-קומוטטור, והממוצע הוא על פי [[צבר קנוני|הצבר הקנוני]], <math>\langle X\rangle = \mathrm{Tr}(Xe^{-\beta H})/Z</math>. ניקולאי בוגוליובוב הוכיח אותו ב-1961, בעבודתו על "משפט <math>1/q^2</math>" לנוזלי-על ולמוליכי-על. השימוש המפורסם ביותר שלו הוא בהוכחת [[משפט מרמין–וגנר]] (1966): אין פרומגנטיות או אנטי-פרומגנטיות של הייזנברג בממד אחד ושתיים בטמפרטורה סופית. (יש גם '''אי-שוויון גיבס–בוגוליובוב''' לאנרגיה החופשית, <math>F \le F_0 + \langle H - H_0\rangle_0</math>, שהוא עיקרון וריאציוני אחר.)
+
+[[קובץ:XJ43-1-bogoliubov-inequality.svg|ממוזער|900px|משמאל: הצד השמאלי והצד הימני של אי-השוויון לספין 1/2 בשדה מגנטי (<math>A = \sigma_x</math>, <math>C = \sigma_y</math>), כפונקציה של <math>\beta h</math>: אי-השוויון שקול ל-<math>x \ge \tanh x</math>. במרכז: היחס בין המכפלה הפנימית של בוגוליובוב לבין חצי הממוצע של האנטי-קומוטטור, <math>\tanh(x/2)/(x/2)</math>, שתמיד קטן מ-1: זה הצעד המרכזי בהוכחה. מימין: הסכום על מספרי הגל במשפט מרמין–וגנר, <math>\int d^dk/k^2</math>, כפונקציה של גבול החיתוך התחתון (גודל המערכת): בממד אחד ושתיים הוא מתבדר, ובממד שלוש מתכנס.]]
+
+== ההוכחה צעד אחר צעד ==
+'''צעד 1 — מכפלה פנימית של בוגוליובוב.''' בבסיס של מצבים עצמיים <math>|n\rangle</math> של H עם אנרגיות <math>E_n</math> ומשקלים <math>w_n = e^{-\beta E_n}/Z</math>, מגדירים
+:<math>(A, B) = \sum_{m \ne n}\langle n|A^\dagger|m\rangle\langle m|B|n\rangle\frac{w_m - w_n}{E_n - E_m}.</math>
+המקדמים <math>(w_m - w_n)/(E_n - E_m)</math> חיוביים תמיד (אם <math>E_n > E_m</math> אז <math>w_m > w_n</math>), ולכן זו מכפלה פנימית חצי-מוגדרת חיובית, ומקיימת את [[אי-שוויון קושי–שוורץ]]: <math>|(A, B)|^2 \le (A, A)(B, B)</math>.
+'''צעד 2 — הבחירה <math>B = [C^\dagger, H]</math>.''' מאחר ש-<math>\langle m|[C^\dagger, H]|n\rangle = (E_n - E_m)\langle m|C^\dagger|n\rangle</math>, המכנה מתבטל: <math>(A, B) = \sum(w_m - w_n)\langle n|A^\dagger|m\rangle\langle m|C^\dagger|n\rangle = \langle[C^\dagger, A^\dagger]\rangle</math>. באותה דרך, <math>(B, B) = \langle[C^\dagger, [H, C]]\rangle</math>.
+'''צעד 3 — חסם על <math>(A, A)</math>.''' לכל זוג רמות, עם <math>x = \beta(E_n - E_m)</math>: <math>\frac{w_m - w_n}{E_n - E_m} = \frac{\beta}{2}(w_m + w_n)\cdot\frac{\tanh(x/2)}{x/2} \le \frac\beta2(w_m + w_n)</math>, כי <math>\tanh y \le y</math>. לכן <math>(A, A) \le \frac\beta2\langle\{A, A^\dagger\}\rangle</math>.
+'''צעד 4 — הצבה.''' <math>|\langle[C, A]\rangle|^2 = |(A, B)|^2 \le (A, A)(B, B) \le \frac\beta2\langle\{A, A^\dagger\}\rangle\langle[[C, H], C^\dagger]\rangle</math>. ∎
+
+== דוגמה מחושבת: ספין בשדה ==
+<math>H = -h\sigma_z</math>, <math>A = \sigma_x</math>, <math>C = \sigma_y</math>. עם <math>\langle\sigma_z\rangle = \tanh(\beta h)</math>:
+* '''האנטי-קומוטטור:''' <math>\{\sigma_x, \sigma_x\} = 2</math>, ולכן <math>\langle\{A, A^\dagger\}\rangle = 2</math>.
+* '''הקומוטטור:''' <math>[\sigma_y, \sigma_x] = -2i\sigma_z</math>, ולכן <math>|\langle[C, A]\rangle|^2 = 4\tanh^2(\beta h)</math>.
+* '''הקומוטטור הכפול:''' <math>[\sigma_y, -h\sigma_z] = -2ih\sigma_x</math>, ו-<math>[-2ih\sigma_x, \sigma_y] = -2ih\cdot2i\sigma_z = 4h\sigma_z</math>, ולכן <math>\langle[[C, H], C^\dagger]\rangle = 4h\tanh(\beta h)</math>.
+* '''אי-השוויון:''' <math>\frac\beta2\cdot2\cdot4h\tanh(\beta h) \ge 4\tanh^2(\beta h)</math>, כלומר <math>\beta h \ge \tanh(\beta h)</math>. למשל, ב-<math>\beta h = 0.5</math>: <math>0.5 \ge 0.462</math>; ב-<math>\beta h = 2</math>: <math>2 \ge 0.964</math>. השוויון מתקרב רק בגבול הטמפרטורה הגבוהה, <math>\beta h \to 0</math>.
+
+== היישום: משפט מרמין–וגנר ==
+'''המודל.''' פרומגנט הייזנברג, <math>H = -\sum J_{ij}\mathbf S_i\cdot\mathbf S_j - h\sum S_i^z e^{-i\mathbf Q\cdot\mathbf R_i}</math>, עם שדה חיצוני h קטן שבוחר כיוון, ומגנטיזציה <math>m = \frac1N\sum\langle S_i^z\rangle</math>.
+'''הבחירה.''' <math>C = S^+(\mathbf k) = \sum_ie^{-i\mathbf k\cdot\mathbf R_i}S_i^+</math> ו-<math>A = S^-(-\mathbf k)</math>.
+'''הצד הימני.''' <math>\langle[C, A]\rangle = 2Nm</math>.
+'''הקומוטטור הכפול''' חסום: <math>\langle[[C, H], C^\dagger]\rangle \le 2N(Dk^2 + |h||m|)</math>, כאשר D תלוי בצימודים ובספין. זה נובע מכך שבהיעדר שדה, H סימטרי לסיבוב, וכל הפרעה ב-<math>\mathbf k \to 0</math> עולה רק <math>\propto k^2</math> (ממש כמו מצב גולדסטון).
+'''הסכימה.''' מאי-השוויון: <math>\langle\{A, A^\dagger\}\rangle \ge \frac{2Nm^2}{\beta(Dk^2 + |hm|)}</math>. סכום של הצד השמאלי על כל k חסום מלמעלה על ידי <math>\sum_k\langle\{S^-, S^+\}\rangle \le 2N^2S(S + 1)</math>. לכן
+:<math>S(S + 1) \ge \frac{m^2}{\beta}\cdot\frac{1}{N}\sum_k\frac{1}{Dk^2 + |hm|}.</math>
+'''הממד.''' כש-<math>h \to 0</math>, הסכום הופך לאינטגרל <math>\int d^dk/k^2</math>. בממד שלוש הוא סופי, ואין סתירה. בממד אחד ושתיים הוא מתבדר (כמו <math>1/\sqrt{|h|}</math> וכמו <math>\ln(1/|h|)</math>), ולכן <math>m \to 0</math>: אין סדר ארוך-טווח בטמפרטורה סופית. בממד שתיים, <math>m^2 \lesssim \frac{\mathrm{const}}{\beta\ln(1/|h|)}</math>.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/BogoliubovInequality.lean BogoliubovInequality.lean]. אין בו אקסיומה ניסיונית: זה משפט של מכניקה סטטיסטית קוונטית, ונבדקו המרכיבים הסקלריים של ההוכחה ושל הדוגמה. נבדקו: שהמקדמים של המכפלה הפנימית של בוגוליובוב חיוביים; שהחסם <math>\tanh x \le x</math> (בצורה <math>e^{2x} - 1 \le x(e^{2x} + 1)</math>) מתקיים ל-<math>x \ge 1</math> ובמקרה <math>x = 1/2</math> (התחום <math>x < 1</math> במלואו לא פורמלז); שבדוגמת הספין <math>(-2ih)(2i) = 4h</math>; ושאי-השוויון בדוגמה שקול ל-<math>\beta h \ge \tanh\beta h</math>.
+
+== ראו גם ==
+* [[משפט מרמין–וגנר]]
+* [[סדר ארוך-טווח]]
+* [[אי-שוויון קושי–שוורץ]]
+* [[צבר קנוני]]
+* [[מודל הייזנברג]]
+
+[[קטגוריה:מכניקה סטטיסטית]]
+[[קטגוריה:אי-שוויונים]]

@@ -3436,3 +3436,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should derive Mott's law instead of only stating it: minimising 2R/ξ + 3/(4πgR³k_BT) over the hop length gives R*⁴ = 9ξ/(8πgk_BT) and σ ∝ exp[−(T₀/T)^{1/4}] with T₀ ≈ 18/(k_B g ξ³) (≈ 21 from percolation theory) (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Efros–Shklovskii Coulomb gap (g ∝ (E − E_F)² in 3D) and the resulting T^{−1/2} law, and the Miller–Abrahams resistor-network/percolation picture, deserve a short section with sources.
 - Status: proposed, not yet edited.
+
+## 870. Неравенство Боголюбова (квантовая статистическая физика)
+- (ru.wikipedia) The proof should be given step by step: the Bogoliubov (Duhamel) inner product with positive weights (w_m − w_n)/(E_n − E_m), Cauchy–Schwarz with B = [C†, H], and the bound tanh y ≤ y giving (A, A) ≤ (β/2)⟨{A, A†}⟩.
+- (ru.wikipedia) A worked example (spin ½ in a field with A = σ_x, C = σ_y reduces the inequality to βh ≥ tanh βh) and the Mermin–Wagner application (divergence of ∫dᵈk/k² for d ≤ 2) would make the result concrete; the separate Gibbs–Bogoliubov free-energy inequality should be distinguished.
+- Status: proposed, not yet edited.
