@@ -3310,3 +3310,8 @@ Status: proposed, not yet edited.
 - (ru.wikipedia) The article should connect the macroscopic coefficient to the atomic jumps: from the random walk, ⟨R²⟩ = Nλ² = 6Dt gives D = Γλ²/6 (with a correlation factor f for the vacancy mechanism: 0.781 fcc, 0.727 bcc), and for the vacancy mechanism the activation energy is Q = E_f + E_m (based on search results only; please verify against the article text).
 - (ru.wikipedia) The Kirkendall effect (Smigelskas and Kirkendall, 1947), which established the vacancy mechanism, and the erfc solution used for carburizing and doping deserve a short section each.
 - Status: proposed, not yet edited.
+
+## 841. Спиновая температура
+- (ru.wikipedia) The derivation of the spin temperature from the two-level entropy (1/T = ∂S/∂E = (k/2ε)ln((1−p)/p)) and the ordering of negative temperatures (+0 < … < +∞ = −∞ < … < −0) should be given, with the Purcell–Pound 1951 LiF experiment.
+- (ru.wikipedia) Worked numbers would help: proton NMR polarization 3.4e-6 at 1 T and 300 K; the 21 cm line T* = hν/k = 0.0682 K, population ratio 2.998 at T_s = 100 K, and the brightness temperature T_b = (T_s − T_CMB)(1 − e^{−τ}).
+- Status: proposed, not yet edited.

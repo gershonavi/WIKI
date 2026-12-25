@@ -42522,6 +42522,31 @@ def _xk09():
     plt.tight_layout()
     save('XK09-1-crystal-diffusion')
 
+@fig('XJ36-1-spin-temperature')
+def _xj36():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.concatenate([np.linspace(-10, -0.05, 300), np.linspace(0.05, 10, 300)])
+    r = np.exp(-1/t)
+    ax[0].plot(t[t < 0], r[t < 0], color=RED, label='negative T_s')
+    ax[0].plot(t[t > 0], r[t > 0], color=BLUE, label='positive T_s')
+    ax[0].axhline(1, color='gray', ls=':', label='equal populations (T = +-inf)')
+    ax[0].set_ylim(0, 5); ax[0].set_xlabel('k T_s / Delta E'); ax[0].set_ylabel('n2 / n1'); ax[0].set_title('Two-level populations'); ax[0].legend(fontsize=8)
+    p = np.linspace(0.001, 0.999, 400)
+    S = -(p*np.log(p) + (1 - p)*np.log(1 - p))
+    E = 2*p - 1
+    ax[1].plot(E, S, color=BLUE)
+    ax[1].axvline(0, color='gray', ls=':')
+    ax[1].text(-0.8, 0.2, 'T > 0', color=BLUE); ax[1].text(0.5, 0.2, 'T < 0', color=RED)
+    ax[1].set_xlabel('E / (N eps)'); ax[1].set_ylabel('S / (N k)'); ax[1].set_title('Entropy of N spins: 1/T = dS/dE')
+    Ts = np.linspace(1, 120, 300)
+    for tau, c in [(0.01, GREEN), (0.1, BLUE), (1.0, RED)]:
+        ax[2].plot(Ts, (Ts - 2.725)*(1 - np.exp(-tau)), color=c, label=f'tau = {tau}')
+    ax[2].plot([80], [(80 - 2.725)*(1 - np.exp(-0.1))], 'o', color=BLUE)
+    ax[2].axhline(0, color='black', lw=0.5)
+    ax[2].set_xlabel('spin temperature T_s (K)'); ax[2].set_ylabel('brightness temperature T_b (K)'); ax[2].set_title('21 cm line against the CMB'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ36-1-spin-temperature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
