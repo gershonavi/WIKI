@@ -2677,3 +2677,9 @@
 - The article's sentence "It can be expressed as" ends without the formula; the definition Ca = ρu²/K (equal to M² since c² = K/ρ) is missing from the rendered text.
 - The article does not mention the relation Ca = M², the alternative convention that defines the Cauchy number as the square root (i.e. the Mach number), or the elastic version ρu²/E used for fluid–structure similarity.
 - Status: proposed, not yet edited.
+
+## 715. Boundary element method
+- The article never derives the boundary integral equation; the step from Green's second identity to c(x)u(x) = ∮(Gq − u ∂G/∂n)dS, with c = 1/2 at a smooth boundary point (from the small excluded hemisphere), should be shown.
+- A concrete worked example (e.g. the capacitance of the unit square plate, 0.3667874 × 4πε₀a, by collocation with the self-term 4h ln(1 + √2)) would make the method concrete.
+- The irregular-frequency problem of exterior acoustic BEM and the Burton–Miller (1971) remedy are not mentioned.
+- Status: proposed, not yet edited.

@@ -38477,6 +38477,38 @@ def _xe16():
     plt.tight_layout()
     save('XE16-1-cauchy-number')
 
+@fig('XD02-1-boundary-element-method')
+def _xd02():
+    def cap(n):
+        h = 1.0/n; c = (np.arange(n) + 0.5)*h
+        X, Y = np.meshgrid(c, c); X = X.ravel(); Y = Y.ravel()
+        D = np.hypot(X[:, None] - X[None, :], Y[:, None] - Y[None, :])
+        np.fill_diagonal(D, 1.0)
+        A = h*h/D
+        np.fill_diagonal(A, 4*h*np.log(1 + np.sqrt(2)))
+        s = np.linalg.solve(A, np.ones(n*n))
+        return s.sum()*h*h, s.reshape(n, n)
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    _, sig = cap(32)
+    im = ax[0].imshow(sig, origin='lower', extent=[0, 1, 0, 1], cmap='viridis')
+    plt.colorbar(im, ax=ax[0], label='charge density (units 4 pi eps0 V / a)')
+    ax[0].set_title('Charge on a square plate, 32 x 32 elements')
+    ns = [1, 2, 4, 8, 16, 32]
+    Cs = [cap(n)[0] for n in ns]
+    ax[1].semilogx(ns, Cs, 'o-', color=BLUE, label='BEM, constant elements')
+    ax[1].plot([32], [2*Cs[-1] - Cs[-2]], 's', color=ORANGE, label='Richardson: 2 C32 - C16')
+    ax[1].axhline(0.3667874, color=RED, ls='--', label='accurate value 0.36679')
+    ax[1].set_xlabel('elements per side n'); ax[1].set_ylabel('C / (4 pi eps0 a)'); ax[1].set_title('Convergence')
+    ax[1].legend(fontsize=8)
+    n = np.logspace(1, 3, 50)
+    ax[2].loglog(n, 6*n**2, color=BLUE, label='BEM unknowns 6 n^2')
+    ax[2].loglog(n, n**3, color=GREEN, label='FEM unknowns n^3')
+    ax[2].loglog(n, 36*n**4, '--', color=BLUE, label='BEM matrix entries (dense)')
+    ax[2].loglog(n, 27*n**3, '--', color=GREEN, label='FEM matrix entries (sparse)')
+    ax[2].set_xlabel('points per side n'); ax[2].set_title('Cost on a cube'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD02-1-boundary-element-method')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
