@@ -39496,6 +39496,37 @@ def _xd11():
     plt.tight_layout()
     save('XD11-1-breit-wheeler')
 
+@fig('XG05-1-chord-aeronautics')
+def _xg05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b = 10.0; cr = 2.0; y = np.linspace(0, b / 2, 200)
+    shapes = [('rectangular, c = 1.5 m', np.full_like(y, 1.5), GREY, 0),
+              ('tapered, c_r = 2 m, lambda = 0.5', cr * (1 - 0.5 * 2 * y / b), BLUE, -3),
+              ('elliptical, c_0 = 1.91 m', 4 * 15 / (np.pi * b) * np.sqrt(1 - (2 * y / b)**2), RED, -6)]
+    for lab, c, col, off in shapes:
+        le = 0.25 * c
+        ax[0].fill_between(y, off + le, off + le - c, color=col, alpha=0.35, label=lab)
+        ax[0].plot(y, off + le, color=col); ax[0].plot(y, off + le - c, color=col)
+        S2 = np.trapezoid(c, y); mac = np.trapezoid(c**2, y) / S2; ybar = np.trapezoid(c * y, y) / S2
+        cm = np.interp(ybar, y, c)
+        ax[0].plot([ybar, ybar], [off + 0.25 * cm, off + 0.25 * cm - cm], color='k', lw=2)
+        ax[0].text(ybar + 0.1, off + 0.4, 'MAC %.2f m at y = %.2f m' % (mac, ybar), fontsize=8)
+    ax[0].set_xlabel('spanwise position y (m), half wing, S = 15 m^2 each'); ax[0].set_yticks([])
+    ax[0].set_title('Planforms and mean aerodynamic chord'); ax[0].set_ylim(-10.5, 1.2); ax[0].legend(fontsize=7, loc='lower left', ncol=2)
+    l = np.linspace(0, 1, 200)
+    ax[1].plot(l, 2 / 3 * (1 + l + l * l) / (1 + l), color=BLUE, lw=2, label='MAC / c_r = (2/3)(1 + l + l^2)/(1 + l)')
+    ax[1].plot(l, (1 + l) / 2, color=GREEN, lw=2, ls='--', label='SMC / c_r = (1 + l)/2')
+    ax[1].plot(l, (1 + 2 * l) / (3 * (1 + l)), color=RED, lw=2, label='MAC position y / (b/2) = (1 + 2l)/(3(1 + l))')
+    ax[1].plot([0.5], [14 / 18], 'ko'); ax[1].annotate('l = 0.5: 0.778 c_r', (0.5, 0.778), textcoords='offset points', xytext=(8, 8), fontsize=8)
+    ax[1].set_xlabel('taper ratio lambda = c_tip / c_root'); ax[1].set_ylabel('fraction'); ax[1].set_title('Linear taper'); ax[1].legend(fontsize=8)
+    AR = np.linspace(3, 40, 200)
+    ax[2].plot(AR, 1 / (np.pi * 0.85 * AR), color=BLUE, lw=2, label='C_Di / C_L^2 = 1/(pi e AR), e = 0.85')
+    for name, a in [('fighter', 3.5), ('light aircraft', 7.5), ('airliner', 9.5), ('glider', 25)]:
+        ax[2].plot([a], [1 / (np.pi * 0.85 * a)], 'o', color=RED); ax[2].annotate(name, (a, 1 / (np.pi * 0.85 * a)), textcoords='offset points', xytext=(6, 4), fontsize=8)
+    ax[2].set_xlabel('aspect ratio AR = b^2 / S'); ax[2].set_ylabel('induced-drag factor'); ax[2].set_title('Why gliders have long, narrow wings'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XG05-1-chord-aeronautics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -879,7 +879,7 @@
 - [x] Chiral symmetry breaking
 - [x] Chirality (physics)
 - [x] Chirped pulse amplification
-- [ ] Chord (aeronautics)
+- [x] Chord (aeronautics)
 - [ ] CHSH inequality
 - [ ] Circuit quantum electrodynamics
 - [ ] Circular dichroism

@@ -2838,3 +2838,8 @@
 - The astrophysical role (TeV γ-rays absorbed by extragalactic background light, PeV γ-rays by the CMB above about 400 TeV threshold) deserves a section.
 - The description of the 2021 STAR result should note that the photons are quasi-real (Weizsäcker–Williams), which is why some authors debate calling it the "linear" Breit–Wheeler process; E-144 (1997) observed the multiphoton (nonlinear) version.
 - Status: proposed, not yet edited.
+
+## 744. Chord (aeronautics)
+- The taper-ratio and mean-aerodynamic-chord formulas are referred to but missing from the rendered text; for a linearly tapered wing the closed form MAC = (2/3)c_r(1+λ+λ²)/(1+λ), located at ȳ = (b/6)(1+2λ)/(1+λ), would make the section usable.
+- The article does not mention the chord as the reference length of the Reynolds number or of the lift and moment coefficients, its main aerodynamic role.
+- Status: proposed, not yet edited.
