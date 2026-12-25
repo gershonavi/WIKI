@@ -43616,6 +43616,31 @@ def _xk20():
     plt.tight_layout()
     save('XK20-1-static-skin-effect')
 
+@fig('XL08-1-plasma-lens')
+def _xl08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0, 1.5, 300); R = 0.5
+    B = np.where(r < R, 4e-7 * np.pi * 500 * (r * 1e-3) / (2 * np.pi * (R * 1e-3)**2), 4e-7 * np.pi * 500 / (2 * np.pi * r * 1e-3 + 1e-12))
+    ax[0].plot(r, B, color=RED, lw=2)
+    ax[0].axvline(R, color='gray', ls=':'); ax[0].text(R + 0.03, 0.1, 'capillary wall', fontsize=8)
+    ax[0].text(0.05, 0.17, 'inside: B = mu0 I r / (2 pi R^2)\ngradient 400 T/m', fontsize=8)
+    ax[0].set_xlabel('radius (mm)'); ax[0].set_ylabel('azimuthal field B (T)'); ax[0].set_title('Active plasma lens: I = 500 A, R = 0.5 mm')
+    z = np.linspace(0, 0.6, 400); k = 0.2998 * 400; L = 0.03; f = 1 / (k * L)
+    for x0, c in [(0.3, BLUE), (0.15, GREEN), (-0.2, 'purple')]:
+        x = np.where(z < 0.1, x0, x0 - x0 * (z - 0.1) / f)
+        ax[1].plot(z * 100, x, color=c, lw=1.5)
+    ax[1].axvspan(10 - 1.5, 10 + 1.5, color=ORANGE if False else 'orange', alpha=0.4)
+    ax[1].axvline((0.1 + f) * 100, color='gray', ls=':'); ax[1].text((0.1 + f) * 100 + 0.5, 0.25, 'focus, f = 0.28 m', fontsize=8)
+    ax[1].set_xlabel('z (cm)'); ax[1].set_ylabel('x (mm)'); ax[1].set_title('1 GeV electrons, both planes focused equally')
+    n = np.logspace(14, 18, 200)
+    g = 1.602e-19 * n * 1e6 / (2 * 8.854e-12 * 3e8)
+    ax[2].loglog(n, g, color=BLUE, lw=2, label='ion channel / passive lens  e n / (2 eps0 c)')
+    ax[2].axhline(400, color=RED, ls='--', label='active lens example, 400 T/m')
+    ax[2].axhline(150, color='gray', ls=':', label='strong quadrupole magnet ~ 150 T/m')
+    ax[2].set_xlabel('density (cm^-3)'); ax[2].set_ylabel('focusing gradient (T/m)'); ax[2].set_title('Focusing gradients'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL08-1-plasma-lens')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
