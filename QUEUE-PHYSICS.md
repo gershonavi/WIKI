@@ -758,7 +758,7 @@
 - [x] Biexciton
 - [x] Big Bounce
 - [x] Bilayer graphene
-- [ ] Binary pulsar
+- [x] Binary pulsar
 - [ ] Binaural recording
 - [ ] Bingham plastic
 - [ ] Binocular disparity

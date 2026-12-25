@@ -36016,6 +36016,59 @@ def xb66_bilayer_graphene():
     fig_.tight_layout()
     save('XB66-1-bilayer-graphene')
 
+@fig('XB67-1-binary-pulsar')
+def xb67_binary_pulsar():
+    from scipy.integrate import solve_ivp
+    fig_, (a1, a2, a3) = plt.subplots(1, 3, figsize=(15, 4.5))
+    T = 4.925490947e-6; Pb = 27906.98; e0 = 0.617134; yr = 3.15576e7
+    years = np.linspace(0, 45, 300)
+    shift = 0.5 * 2.398e-12 / Pb * (years * yr) ** 2
+    a1.plot(1975 + years, -shift, color=BLUE, lw=2, label='GR prediction, dPb/dt = -2.40e-12')
+    a1.plot(1975 + years, 0 * years, color='gray', ls='--', lw=1, label='no gravitational radiation')
+    a1.set_xlabel('year'); a1.set_ylabel('cumulative shift of periastron time (s)')
+    a1.set_title('PSR B1913+16: orbital decay', fontsize=10); a1.legend(fontsize=8, loc='lower left')
+    mpg = np.linspace(1.0, 1.9, 400)
+    Mt = 2.8284
+    a2.plot(mpg, Mt - mpg, color=BLUE, lw=1.8, label='periastron advance: m_p + m_c = 2.828')
+    def gam(mp, mc):
+        M = mp + mc
+        return e0 * (Pb / (2 * np.pi)) ** (1 / 3) * T ** (2 / 3) * M ** (-4 / 3) * mc * (mp + 2 * mc)
+    def pbd(mp, mc):
+        M = mp + mc; b = (T * 2 * np.pi / Pb * M) ** (1 / 3); s = np.sqrt(1 - e0**2)
+        f = (1 + 73 / 24 * e0**2 + 37 / 96 * e0**4) / s**7
+        return -(192 * np.pi / 5) * b**5 * mp * mc / M**2 * f
+    MC = np.linspace(1.0, 1.9, 400); MPg, MCg = np.meshgrid(mpg, MC)
+    a2.contour(MPg, MCg, gam(MPg, MCg), levels=[0.004307], colors=[GREEN], linewidths=1.8)
+    a2.contour(MPg, MCg, pbd(MPg, MCg), levels=[-2.398e-12], colors=[RED], linewidths=1.8, linestyles='solid')
+    a2.plot([], [], color=GREEN, label='Einstein delay gamma = 4.307 ms')
+    a2.plot([], [], color=RED, label='orbital decay dPb/dt = -2.398e-12')
+    a2.plot([1.438], [1.390], 'ko', ms=4)
+    a2.set_xlim(1.2, 1.7); a2.set_ylim(1.15, 1.65)
+    a2.set_xlabel('pulsar mass (solar masses)'); a2.set_ylabel('companion mass (solar masses)')
+    a2.set_title('Mass-mass diagram: three curves, one point', fontsize=10); a2.legend(fontsize=7, loc='upper right')
+    m1, m2 = 1.438, 1.390; M = m1 + m2
+    a0 = (T * M * (Pb / (2 * np.pi)) ** 2) ** (1 / 3)   # light seconds
+    def rhs(t, y):
+        a, e = y
+        k = T**3 * m1 * m2 * M
+        da = -(64 / 5) * k / a**3 * (1 + 73 / 24 * e**2 + 37 / 96 * e**4) / (1 - e**2) ** 3.5
+        de = -(304 / 15) * e * k / a**4 * (1 + 121 / 304 * e**2) / (1 - e**2) ** 2.5
+        return [da, de]
+    def hit(t, y): return y[0] - 0.002
+    hit.terminal = True
+    sol = solve_ivp(rhs, [0, 1e18], [a0, e0], events=hit, rtol=1e-9, atol=1e-14, max_step=1e15)
+    tM = sol.t / yr / 1e6
+    P = 2 * np.pi * np.sqrt(sol.y[0] ** 3 / (T * M)) / 3600
+    a3.plot(tM, P, color=BLUE, lw=2, label='orbital period (hours)')
+    a3b = a3.twinx(); a3b.plot(tM, sol.y[1], color=ORANGE, lw=1.5, ls='--', label='eccentricity')
+    a3b.set_ylim(0, 0.7); a3b.set_ylabel('eccentricity', color=ORANGE)
+    a3.set_xlabel('time from now (million years)'); a3.set_ylabel('orbital period (hours)', color=BLUE)
+    a3.set_title('Inspiral to merger in %.0f million years' % tM[-1], fontsize=10)
+    a3.legend(fontsize=8, loc='lower left'); a3b.legend(fontsize=8, loc='upper right')
+    print('merger Myr', tM[-1])
+    fig_.tight_layout()
+    save('XB67-1-binary-pulsar')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

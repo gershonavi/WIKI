@@ -2232,3 +2232,10 @@
 - Characterization: "information on … morphology" links to [[Morphology (linguistics)]]; it should link to a materials/structure sense (e.g. [[Morphology (materials science)]] or no link).
 - The article states that the gap can be tuned but never gives the formula Δ = uγ₁/√(γ₁² + u²) (McCann 2006) or the effective mass m* = γ₁/(2v²) ≈ 0.033 mₑ, both standard and central to the "Tunable bandgap" and FET sections.
 - Status: proposed, not yet edited.
+
+## 647. Binary pulsar
+- Short description "Two pulsars orbiting each other" is wrong: a binary pulsar is a pulsar with any binary companion (usually a white dwarf or neutron star); only PSR J0737−3039 has two pulsars, as the lead itself says.
+- History: the paragraph speaks first of "a difference in the observed minimum separation" (periastron) and then says the pulsar was "approaching its maximum separation more than a second earlier". The measured quantity is the cumulative shift of periastron time, i.e. minimum separation; "maximum" should be "minimum".
+- Punctuation: "binary pulsar timing.." and "PSR J1856–0039.." have double full stops; "This test of GR is illustrated in 2026 study" lacks "a".
+- The Peters–Mathews formula and the B1913+16 numbers (Ṗb,GR = −2.40 × 10⁻¹², intrinsic −2.398(4) × 10⁻¹², ratio 0.9983 ± 0.0016) are not given, although the text calls the agreement "near perfect".
+- Status: proposed, not yet edited.
