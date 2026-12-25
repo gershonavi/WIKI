@@ -36,7 +36,13 @@ theorem depth_step_1m (s : ℝ) (hs : barAcuity.mem s) :
   norm_num [barAcuity] at h1 h2
   have p1 := Real.pi_gt_d6
   have p2 := Real.pi_lt_d6
-  constructor <;> nlinarith
+  have e : s * (Real.pi / 648000) * 1 ^ 2 / 0.063 = s * Real.pi / 40824 := by ring
+  have m1 : 5 * 3.141592 ≤ s * Real.pi := mul_le_mul h1 p1.le (by norm_num) (by linarith)
+  have m2 : s * Real.pi ≤ 40 * 3.141593 := mul_le_mul h2 p2.le (by linarith) (by norm_num)
+  rw [e]
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; linarith
+  · rw [div_lt_iff₀ (by norm_num)]; linarith
 
 theorem stereo_range (s : ℝ) (hs : barAcuity.mem s) :
     320 < 0.063 / (s * (Real.pi / 648000)) ∧ 0.063 / (s * (Real.pi / 648000)) < 2600 := by
