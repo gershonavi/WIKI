@@ -49,7 +49,7 @@ theorem poiseuille_second (G μ h y : ℝ) (hμ : μ ≠ 0) :
   have h2 := h1.const_mul (G / (2 * μ))
   convert h2 using 1
   field_simp
-  ring
+  try ring
 
 theorem bucket_pressure (ρ Ω r : ℝ) :
     HasDerivAt (fun s => ρ * Ω ^ 2 * s ^ 2 / 2) (ρ * Ω ^ 2 * r) r := by
