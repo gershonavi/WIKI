@@ -38378,6 +38378,40 @@ def _xc08():
     plt.tight_layout()
     save('XC08-1-building-physics')
 
+@fig('XD01-1-bound-state-continuum')
+def _xd01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = 1.0; A = 1.0
+    r = np.linspace(0.01, 30, 3000)
+    s = (2*k*r - np.sin(2*k*r))/(4*k)
+    V = 2*k*np.sin(2*k*r)*(-2*s/(A*A + s*s)) + np.sin(k*r)**4*(6*s*s - 2*A*A)/(A*A + s*s)**2
+    u = np.sin(k*r)/(A*A + s*s)
+    ax[0].plot(r, V, color=BLUE, label='V(r), von Neumann-Wigner')
+    ax[0].plot(r, -8*k*np.sin(2*k*r)/r, ':', color='gray', label='-8k sin(2kr)/r')
+    ax[0].plot(r, 3*u, color=RED, label='3 u(r) (bound state, E = k^2 = 1)')
+    ax[0].axhline(1, color=GREEN, ls='--', lw=0.8, label='energy E = 1')
+    ax[0].set_ylim(-2.5, 2.5); ax[0].set_xlabel('r (units 1/k)'); ax[0].set_title('Bound state above the threshold')
+    ax[0].legend(fontsize=7, loc='lower right')
+    d = np.linspace(-4, 2, 400)
+    g1, g2, kap = 1.0, 4.0, 1.0
+    re1, re2, im1, im2 = [], [], [], []
+    for dd in d:
+        H = np.array([[dd - 1j*g1, kap - 1j*np.sqrt(g1*g2)], [kap - 1j*np.sqrt(g1*g2), -1j*g2]])
+        ev = np.linalg.eigvals(H); ev = ev[np.argsort(-ev.imag)]
+        re1.append(ev[0].real); im1.append(-ev[0].imag); re2.append(ev[1].real); im2.append(-ev[1].imag)
+    ax[1].plot(d, im1, color=BLUE, label='width of state 1')
+    ax[1].plot(d, im2, color=RED, label='width of state 2')
+    ax[1].axvline(-1.5, color='gray', ls=':', label='BIC: E1 - E2 = -1.5')
+    ax[1].set_xlabel('E1 - E2 (E2 = 0)'); ax[1].set_ylabel('-Im(eigenvalue)')
+    ax[1].set_title('Friedrich-Wintgen: g1 = 1, g2 = 4, kappa = 1'); ax[1].legend(fontsize=8)
+    al = np.logspace(-3, -0.5, 100)
+    ax[2].loglog(al, 10*al**-2, color=BLUE, label='Q_rad = Q0 / alpha^2')
+    ax[2].loglog(al, 1/(1/(10*al**-2) + 1/1e6), color=ORANGE, label='with Q_abs = 1e6')
+    ax[2].set_xlabel('asymmetry alpha'); ax[2].set_ylabel('quality factor Q'); ax[2].set_title('Quasi-BIC')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XD01-1-bound-state-continuum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

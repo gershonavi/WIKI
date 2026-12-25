@@ -2660,3 +2660,9 @@
 - Reference 2 (King, Engineering a Low Carbon Built Environment) has a malformed citation: the title says "Build Environment" instead of "Built Environment", the publisher (Royal Academy of Engineering) is missing and there is a CS1 "publisher location" maintenance error.
 - The article lists thermal comfort, acoustics, lighting and moisture only in one sentence and contains no physics at all (no U-value, dew point, Sabine or mass-law relations); it reads as a description of a 2010 report rather than of the discipline.
 - Status: proposed, not yet edited.
+
+## 712. Bound state in the continuum
+- The von Neumann–Wigner potential is rendered as "2/r² − 9r⁴" with a note about a corrected arithmetical error; this does not match the construction. The standard form (s-wave, ħ²/2m = 1) is V = 2k sin(2kr) g′/g + sin⁴(kr) g″/g with g = 1/(A² + s²), s = (2kr − sin 2kr)/(4k), which behaves as −8k sin(2kr)/r at large r. Suggested fix: give this form, citing von Neumann & Wigner (1929) and Stillinger & Herrick (1975), and check against the original.
+- The Friedrich–Wintgen condition κ(γ₁ − γ₂) = √(γ₁γ₂)(E₁ − E₂) and the 2×2 effective Hamiltonian are not written out.
+- Duplicate references (Hsu et al. 2016 and Zhen et al. 2014 appear twice) should be merged.
+- Status: proposed, not yet edited.

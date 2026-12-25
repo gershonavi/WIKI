@@ -792,7 +792,7 @@
 - [x] Bottom eta meson
 - [x] Bottomness
 - [x] Bouncing ball
-- [ ] Bound state in the continuum
+- [x] Bound state in the continuum
 - [ ] Boundary element method
 - [ ] Boundary layer suction
 - [ ] Boundary layer thickness
