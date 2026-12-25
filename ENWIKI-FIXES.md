@@ -2843,3 +2843,7 @@
 - The taper-ratio and mean-aerodynamic-chord formulas are referred to but missing from the rendered text; for a linearly tapered wing the closed form MAC = (2/3)c_r(1+λ+λ²)/(1+λ), located at ȳ = (b/6)(1+2λ)/(1+λ), would make the section usable.
 - The article does not mention the chord as the reference length of the Reynolds number or of the lift and moment coefficients, its main aerodynamic role.
 - Status: proposed, not yet edited.
+
+## 745. Center of pressure (fluid mechanics)
+- The article contains no formulas at all: neither the definition x_cp = ∫x p dA / ∫p dA, the hydrostatic result (2H/3 for a vertical wall; y_cp = y_c + I_c/(y_c A) for a submerged plate) nor the airfoil relation x_cp/c = 1/4 − C_m,c/4 / C_L that explains why the centre of pressure moves with lift for cambered sections.
+- Status: proposed, not yet edited.

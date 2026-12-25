@@ -39527,6 +39527,38 @@ def _xg05():
     plt.tight_layout()
     save('XG05-1-chord-aeronautics')
 
+@fig('XF08-1-center-of-pressure')
+def _xf08():
+    from matplotlib.patches import Polygon as Pg
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; H = 10.0; rg = 998*9.81
+    a.add_patch(Pg([[0, 0], [0, H], [-3, H], [-3, 0]], closed=True, fc='#d9d9d9', ec=INK))
+    y = np.linspace(0, H, 11)
+    for yy in y[1:]:
+        L = 0.5*yy
+        arrow(a, (L + 0.05, H - yy), (0.05, H - yy), c=BLUE, lw=1, ms=8)
+    a.plot([0.05, 5.05], [H, 0], color=BLUE, lw=1)
+    a.add_patch(Pg([[0, 0], [0, H], [10.5, H], [10.5, 0]], closed=True, fc=BLUE, alpha=0.06))
+    arrow(a, (8.5, H/3), (0.1, H/3), c=RED, lw=2.5, ms=14)
+    a.text(3.4, H/3 + 0.4, 'F = rho g w H^2 / 2 at depth 2H/3', color=RED, fontsize=9)
+    a.axhline(H, color=BLUE, ls=':', lw=1); a.text(4, H + 0.2, 'water surface', fontsize=8, color=BLUE)
+    a.set_xlim(-3.5, 10.5); a.set_ylim(-0.5, 11.5); a.set_xlabel('pressure arrows: length proportional to depth'); a.set_ylabel('height above base (m)')
+    a.set_title('Dam, H = 10 m: 489.5 kN per metre')
+    CL = np.linspace(0.05, 1.4, 300)
+    for cm, col, lab in [(0.0, INK, 'symmetric: Cm = 0'), (-0.0531, BLUE, 'NACA 2412, thin airfoil: Cm = -0.053'),
+                         (0.02, GREEN, 'reflex camber: Cm = +0.02')]:
+        ax[1].plot(CL, 0.25 - cm/CL, color=col, label=lab)
+    ax[1].axhline(0.25, color=GREY, ls=':', lw=1)
+    ax[1].set_ylim(0, 1.0); ax[1].set_xlabel('lift coefficient C_L'); ax[1].set_ylabel('x_cp / c')
+    ax[1].set_title('x_cp / c = 1/4 - C_m,c/4 / C_L'); ax[1].legend(fontsize=8)
+    yc = np.linspace(1.6, 15, 300); h = 3.0
+    ax[2].plot(yc, h**2/(12*yc), color=BLUE, label='y_cp - y_c = I / (y_c A) = h^2 / (12 y_c), h = 3 m')
+    ax[2].plot([3.5], [9/42], 'o', color=RED); ax[2].annotate('gate top at 2 m: 0.214 m', (3.5, 9/42), textcoords='offset points', xytext=(10, 5), fontsize=8)
+    ax[2].set_xlabel('depth of centroid y_c (m)'); ax[2].set_ylabel('centre of pressure below centroid (m)')
+    ax[2].set_title('Submerged vertical gate'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XF08-1-center-of-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
