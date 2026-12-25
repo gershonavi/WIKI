@@ -24,7 +24,7 @@ theorem lumped_identity (h R lam rho c : ℝ) (hR : R ≠ 0) (hl : lam ≠ 0) (h
     3 * (h * R / lam) * (lam / (rho * c)) / R ^ 2 =
       h * (4 * Real.pi * R ^ 2) / (rho * c * (4 / 3 * Real.pi * R ^ 3)) := by
   have hpi : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem steel_lumped : (3 : ℝ) * (50 * 0.02 / 45) * 1.2e-5 / 0.02 ^ 2 = 0.002 := by norm_num
 
@@ -32,6 +32,8 @@ theorem kondratiev_limit :
     0.2960 < Real.pi ^ 2 * 1.2e-5 / 0.02 ^ 2 ∧ Real.pi ^ 2 * 1.2e-5 / 0.02 ^ 2 < 0.2962 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
+  have e : Real.pi ^ 2 * 1.2e-5 / 0.02 ^ 2 = Real.pi ^ 2 * 0.03 := by ring
+  rw [e]
   constructor <;> nlinarith
 
 end WikiPhysics.RegularThermalRegime
