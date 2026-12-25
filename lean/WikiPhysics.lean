@@ -870,3 +870,4 @@ import WikiPhysics.LuikovNumber
 import WikiPhysics.HotCarriers
 import WikiPhysics.DynamicFactor
 import WikiPhysics.OpenSystem
+import WikiPhysics.KnudsenEffect
