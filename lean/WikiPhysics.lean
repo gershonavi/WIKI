@@ -850,3 +850,4 @@ import WikiPhysics.BoycottEffect
 import WikiPhysics.AbsoluteNegativeConductivity
 import WikiPhysics.TLayerEffect
 import WikiPhysics.SutherlandPotential
+import WikiPhysics.WienerExperiment
