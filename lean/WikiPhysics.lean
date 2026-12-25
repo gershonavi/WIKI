@@ -771,3 +771,4 @@ import WikiPhysics.ChiralPerturbationTheory
 import WikiPhysics.CausalSets
 import WikiPhysics.BranchedFlow
 import WikiPhysics.CausalStructure
+import WikiPhysics.ChiralSymmetryBreaking
