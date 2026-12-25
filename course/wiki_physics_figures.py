@@ -38054,6 +38054,44 @@ def _xe13():
     plt.tight_layout()
     save('XE13-1-catoptrics')
 
+@fig('XC13-1-callan-symanzik')
+def _xc13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 60, 2000)
+    for lam, col in [(0.5, BLUE), (1.0, GREEN), (2.0, RED)]:
+        b = 3/(16*np.pi**2); tp = 1/(b*lam)
+        tt = t[t < tp*0.995]
+        ax[0].semilogy(tt, lam/(1 - b*lam*tt), color=col, label='lambda(M) = %g: pole at t = %.1f' % (lam, tp))
+        ax[0].axvline(tp, color=col, ls=':', lw=1)
+    ax[0].set_ylim(0.3, 300); ax[0].set_xlim(0, 60)
+    ax[0].set_xlabel('t = ln(p / M)'); ax[0].set_ylabel('running coupling lambda-bar(t)')
+    ax[0].set_title('phi^4: beta = 3 lambda^2 / 16 pi^2 (one loop)'); ax[0].legend(fontsize=8, loc='upper left')
+    me, mmu, mtau, MZ = 0.51099895e-3, 0.1056584, 1.77686, 91.1876
+    mu = np.logspace(np.log10(me), 3, 400)
+    ae = 137.036 - 2/(3*np.pi)*np.log(mu/me)
+    al = 137.036 - sum(2/(3*np.pi)*np.log(np.maximum(mu/m, 1)) for m in [me, mmu, mtau])
+    ax[1].semilogx(mu, ae, color=BLUE, label='electron loop only')
+    ax[1].semilogx(mu, al, color=GREEN, ls='--', label='e, mu, tau (one loop, step thresholds)')
+    ax[1].plot([MZ], [137.036 - 2/(3*np.pi)*np.log(MZ/me)], 'o', color=BLUE)
+    ax[1].plot([MZ], [127.95], 's', color=RED, label='all fermions incl. hadrons: about 128 at M_Z')
+    ax[1].set_xlabel('scale mu (GeV)'); ax[1].set_ylabel('1 / alpha(mu)')
+    ax[1].set_title('QED: the charge grows at short distance'); ax[1].legend(fontsize=7.5, loc='lower left')
+    mb = 4.18
+    def as1(m, a0):
+        inv = 1/a0 + (23/3)/(2*np.pi)*np.log(np.minimum(m, MZ*1e3)/MZ)
+        return 1/inv
+    m = np.logspace(np.log10(1.3), 3, 400)
+    for a0, ls in [(0.1180, '-'), (0.1171, ':'), (0.1189, ':')]:
+        inv = 1/a0 + np.where(m >= mb, (23/3)/(2*np.pi)*np.log(m/MZ),
+                              (23/3)/(2*np.pi)*np.log(mb/MZ) + (25/3)/(2*np.pi)*np.log(m/mb))
+        ax[2].semilogx(m, 1/inv, color=ORANGE, ls=ls, label='one loop, alpha_s(M_Z) = %.4f' % a0)
+    ax[2].errorbar([MZ], [0.1180], yerr=[0.0009], fmt='o', color=RED, capsize=3, label='world average at M_Z')
+    ax[2].axvline(mb, color=GREY, ls=':', lw=1); ax[2].text(mb*1.05, 0.29, 'n_f: 4 -> 5', fontsize=8, color=GREY)
+    ax[2].set_xlabel('scale mu (GeV)'); ax[2].set_ylabel('alpha_s(mu)')
+    ax[2].set_title('QCD: asymptotic freedom, b0 = 11 - 2 n_f / 3'); ax[2].legend(fontsize=7.5, loc='upper right')
+    plt.tight_layout()
+    save('XC13-1-callan-symanzik')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

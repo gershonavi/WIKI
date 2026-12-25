@@ -1,0 +1,141 @@
+ב[[פיזיקה]], ובמיוחד ב[[תורת השדות הקוונטית]], '''משוואת קאלן–סימנזיק''' (באנגלית: '''Callan–Symanzik equation''') היא [[משוואה דיפרנציאלית]] שמתארת כיצד [[פונקציית קורלציה|פונקציות הקורלציה]] בנות <math>n</math> הנקודות משתנות כשמשנים את סקאלת האנרגיה שבה התאוריה מוגדרת. במשוואה מופיעות [[פונקציית בטא (פיזיקה)|פונקציית הבטא]] של התאוריה וה[[ממד אנומלי|ממדים האנומליים]] של השדות. היא הצורה המדויקת, בתורת ההפרעות המרונרמלת, של הרעיון של [[חבורת הרנורמליזציה]]: הפיזיקה אינה תלויה בסקאלה השרירותית <math>M</math> שבה מגדירים את הצימוד, ולכן שינוי של <math>M</math> חייב להתקזז בשינוי מתאים של הצימוד ושל נרמול השדות.
+
+את המשוואה גילו באופן בלתי תלוי קרטיס קאלן וקורט סימנזיק ב-1970. מאוחר יותר היא שימשה להבנת [[חופש אסימפטוטי|החופש האסימפטוטי]] של [[כרומודינמיקה קוונטית|הכרומודינמיקה הקוונטית]] (גרוס, וילצ'ק ופוליצר, 1973), להסבר ה"ריצה" של [[קבוע המבנה הדק]] באלקטרודינמיקה הקוונטית, ולתורת ה[[אקספוננט קריטי|אקספוננטים הקריטיים]] של [[מעבר פאזה|מעברי פאזה]].
+
+[[קובץ:XC13-1-callan-symanzik.svg|ממוזער|900px|משמאל: הצימוד הרץ של תאוריית <math>\phi^4</math> בסדר לולאה אחת, <math>\bar\lambda(t) = \lambda/(1 - 3\lambda t/16\pi^2)</math> עם <math>t = \ln(p/M)</math>, לשלושה ערכים התחלתיים; הקווים המקווקווים הם קטבי לנדאו. במרכז: ההופכי של קבוע המבנה הדק כפונקציה של הסקאלה, בלולאה אחת: עם האלקטרון בלבד (הנקודה הכחולה ב-<math>M_Z</math>, כ-134.5), עם שלושת הלפטונים, ולעומתם הערך שכולל את כל הפרמיונים הטעונים, כ-128. מימין: צימוד הכוח החזק <math>\alpha_s</math> בלולאה אחת, מהממוצע העולמי ב-<math>M_Z</math> (עם פס השגיאה), עם מעבר מ-5 ל-4 טעמים במסת הקווארק b: הצימוד קטן באנרגיות גבוהות.]]
+
+== היסטוריה ==
+קאלן פרסם את המשוואה במאמרו "שבירת אינווריאנטיות סקאלה בתורת שדה סקלרי" (1970), וסימנזיק במאמר על "התנהגות במרחקים קצרים בתורת השדות וספירת חזקות" (1970) ובמאמר המשך (1971). שניהם חיפשו את הסיבה לכך שתורות שדות שנראות קלאסית אינווריאנטיות תחת שינוי סקאלה אינן כאלה ברמה הקוונטית. הניסוח המקורי כלל איבר מסה: המשוואה תיארה כיצד פונקציות הקורלציה משתנות כשמשנים את המסה הפיזיקלית <math>m</math>, ובאגף ימין הופיעה פונקציית קורלציה עם "הכנסה" של איבר המסה — מדד לשבירת הסימטריה. הניסוח המודרני, שבו משנים את סקאלת הרנורמליזציה <math>M</math> בתאוריה חסרת מסה, מקביל לניסוח של [[קנת וילסון]] לחבורת הרנורמליזציה ושל גל-מאן ולואו (1954).
+
+== ההקשר: רנורמליזציה ==
+=== התאוריה ===
+נתבונן בתורת שדות קוונטית עם [[שדה סקלרי]] חסר מסה אחד ואיבר צימוד עצמי אחד, בארבעה ממדים:
+:<math>\mathcal L = \tfrac12(\partial_\mu\phi_0)^2 - \frac{\lambda_0}{4!}\phi_0^4,</math>
+כאשר <math>\phi_0</math> הוא השדה "החשוף" (bare) ו-<math>\lambda_0</math> הוא קבוע הצימוד החשוף. פונקציות הקורלציה החשופות,
+:<math>G_0^{(n)}(x_1, \ldots, x_n) = \langle\Omega|T\phi_0(x_1)\cdots\phi_0(x_n)|\Omega\rangle,</math>
+מתבדרות בתורת ההפרעות, ותלויות ב[[סף קטיעה]] <math>\Lambda</math>.
+
+=== תנאי הרנורמליזציה ===
+בתהליך ה[[רנורמליזציה]] בוחרים סקאלת מסה <math>M</math>. בהתאם לבחירה זו מכפילים את השדה בקבוע, <math>\phi_0 = Z^{1/2}\phi</math>, ומחליפים את הצימוד החשוף בצימוד מרונרמל <math>\lambda</math>, שמוגדר כערך של פונקציית ארבע הנקודות בנקודה סימטרית שבה כל התנעים מסדר <math>M</math>. פונקציות הקורלציה המרונרמלות, שמחושבות מ[[דיאגרמת פיינמן|דיאגרמות פיינמן]] קשורות, הן
+:<math>G^{(n)}(x_1, \ldots, x_n;\, M, \lambda) = Z^{-n/2}\,G_0^{(n)}(x_1, \ldots, x_n;\, \lambda_0, \Lambda).</math>
+הן סופיות כש-<math>\Lambda \to \infty</math>, אבל ערכן תלוי בבחירה של <math>M</math> — דרך <math>Z</math> ודרך <math>\lambda</math>.
+
+== גזירת המשוואה ==
+'''שלב 1 — שינוי קטן של הסקאלה.''' נשנה את <math>M</math> ל-<math>M + \delta M</math>, ונשאיר קבועים את הגדלים החשופים <math>\lambda_0</math> ו-<math>\Lambda</math> (התאוריה הפיזיקלית לא משתנה). כדי ששתי ההגדרות יתארו את אותה תאוריה, הצימוד המרונרמל משתנה ב-<math>\delta\lambda</math>, והשדה המרונרמל מוכפל בקבוע: <math>\phi \to (1 + \delta\eta)\phi</math>.
+
+'''שלב 2 — מה קורה לפונקציה.''' מכיוון שבפונקציה בת <math>n</math> נקודות יש <math>n</math> שדות, היא מוכפלת ב-<math>(1 + \delta\eta)^n \approx 1 + n\,\delta\eta</math>:
+:<math>dG^{(n)} = n\,\delta\eta\,G^{(n)}.</math>
+
+'''שלב 3 — כלל השרשרת.''' מצד שני, <math>G^{(n)}</math> היא פונקציה של <math>M</math> ושל <math>\lambda</math>, ולכן
+:<math>dG^{(n)} = \frac{\partial G^{(n)}}{\partial M}\delta M + \frac{\partial G^{(n)}}{\partial\lambda}\delta\lambda.</math>
+
+'''שלב 4 — השוואה.''' נשווה את שני הביטויים ונכפול ב-<math>M/\delta M</math>:
+:<math>\left[M\frac{\partial}{\partial M} + \frac{M\,\delta\lambda}{\delta M}\frac{\partial}{\partial\lambda} - n\frac{M\,\delta\eta}{\delta M}\right]G^{(n)} = 0.</math>
+
+'''שלב 5 — הגדרות.''' נגדיר את פונקציית הבטא ואת הממד האנומלי:
+:<math>\beta \equiv \frac{M}{\delta M}\delta\lambda,\qquad \gamma \equiv -\frac{M}{\delta M}\delta\eta.</math>
+אלה גדלים חסרי ממד. כש-<math>\Lambda \to \infty</math> הם אינם יכולים להיות תלויים ב-<math>\Lambda</math>, וגם לא ב-<math>M</math> (אין גודל אחר בעל ממד מסה שיוצר איתו יחס חסר ממד), ולכן הם פונקציות של <math>\lambda</math> בלבד. מתקבלת '''משוואת קאלן–סימנזיק''' בצורתה המקובלת:
+:<math>\left[M\frac{\partial}{\partial M} + \beta(\lambda)\frac{\partial}{\partial\lambda} + n\,\gamma(\lambda)\right]G^{(n)}(x_1, \ldots, x_n;\, M, \lambda) = 0.</math>
+
+'''גזירה שקולה דרך <math>Z</math>.''' הפונקציה החשופה אינה תלויה ב-<math>M</math>. נפעיל <math>M\,d/dM</math> (ב-<math>\lambda_0, \Lambda</math> קבועים) על <math>G_0^{(n)} = Z^{n/2}G^{(n)}</math>:
+:<math>0 = M\frac{d}{dM}\left[Z^{n/2}G^{(n)}\right] = Z^{n/2}\left[M\frac{\partial}{\partial M} + M\frac{d\lambda}{dM}\frac{\partial}{\partial\lambda} + \frac n2 M\frac{d\ln Z}{dM}\right]G^{(n)}.</math>
+זו אותה משוואה עם <math>\beta = M\,d\lambda/dM</math> ו-<math>\gamma = \tfrac12 M\,d\ln Z/dM</math>.
+
+== פתרון המשוואה: הצימוד הרץ ==
+=== פונקציית שתי הנקודות ===
+'''שלב 1 — ניתוח ממדים.''' בתנע, פונקציית שתי הנקודות <math>G^{(2)}(p)</math> היא בעלת ממד מסה <math>-2</math>, ולכן היא חייבת להיות מהצורה
+:<math>G^{(2)}(p) = \frac{i}{p^2}\,g\!\left(\frac{-p^2}{M^2}, \lambda\right).</math>
+'''שלב 2 — החלפת <math>M\partial_M</math> ב-<math>p\partial_p</math>.''' מכיוון ש-<math>g</math> תלויה ב-<math>p</math> וב-<math>M</math> רק דרך היחס <math>p/M</math>, <math>M\partial_M g = -p\partial_p g</math>. משוואת קאלן–סימנזיק עם <math>n = 2</math> הופכת ל:
+:<math>\left[p\frac{\partial}{\partial p} - \beta(\lambda)\frac{\partial}{\partial\lambda} + 2 - 2\gamma(\lambda)\right]G^{(2)}(p) = 0.</math>
+'''שלב 3 — הצימוד הרץ.''' זו משוואה ליניארית מסדר ראשון, ופותרים אותה ב[[שיטת האופיינים]]. מגדירים '''צימוד רץ''' <math>\bar\lambda(p; \lambda)</math> שמקיים
+:<math>\frac{d\bar\lambda}{d\ln(p/M)} = \beta(\bar\lambda),\qquad \bar\lambda(M; \lambda) = \lambda.</math>
+'''שלב 4 — הפתרון.''' בעזרת <math>\bar\lambda</math>, הפתרון הכללי הוא
+:<math>G^{(2)}(p) = \frac{i}{p^2}\,\mathcal G\big(\bar\lambda(p; \lambda)\big)\exp\left[2\int_{p'=M}^{p}d\ln\frac{p'}{M}\,\gamma\big(\bar\lambda(p'; \lambda)\big)\right],</math>
+כאשר <math>\mathcal G</math> היא פונקציה כלשהי (נקבעת מתנאי ההתחלה). '''בדיקה:''' נפעיל <math>p\partial_p</math>. על <math>1/p^2</math> הוא נותן <math>-2</math>, שמתקזז עם ה-<math>+2</math> במשוואה; על האקספוננט הוא נותן <math>2\gamma(\bar\lambda(p))</math>, שמתקזז עם <math>-2\gamma</math> (ההפרש בין <math>\gamma(\bar\lambda)</math> ל-<math>\gamma(\lambda)</math> מתקזז עם הנגזרת של גבול האינטגרל לפי <math>\lambda</math>); ועל <math>\mathcal G(\bar\lambda)</math> הוא נותן <math>\mathcal G'\,\beta(\bar\lambda)</math>, ששווה ל-<math>\beta(\lambda)\,\partial_\lambda\mathcal G(\bar\lambda)</math> בזכות התכונה <math>\beta(\lambda)\,\partial\bar\lambda/\partial\lambda = \beta(\bar\lambda)</math> של זרימה אוטונומית. המשמעות: כל התלות בתנע נכנסת דרך הצימוד הרץ ודרך הממד האנומלי. אם מחשבים את <math>G^{(2)}</math> בתורת ההפרעות כטור ב-<math>\lambda</math>, אפשר להחליף בו את <math>\lambda</math> ב-<math>\bar\lambda(p)</math> — והטור יהיה טוב כל עוד <math>\bar\lambda(p)</math> קטן, גם כש-<math>\ln(p/M)</math> גדול.
+
+=== דוגמה: נקודה קבועה וממד אנומלי ===
+המקרה הפשוט ביותר הוא '''נקודה קבועה''', <math>\beta(\lambda_*) = 0</math>. אז <math>\bar\lambda = \lambda_*</math> לכל <math>p</math>, <math>\gamma_* = \gamma(\lambda_*)</math> קבוע, והאינטגרל במעריך הוא <math>\gamma_*\ln(p/M)</math>:
+:<math>G^{(2)}(p) \propto \frac{1}{p^2}\left(\frac{p}{M}\right)^{2\gamma_*} = \frac{M^{-2\gamma_*}}{p^{2 - 2\gamma_*}}.</math>
+'''בדיקה ישירה במשוואה המקורית.''' עם <math>\beta = 0</math> ו-<math>n = 2</math> המשוואה היא <math>[M\partial_M + 2\gamma_*]G = 0</math>. הפונקציה תלויה ב-<math>M</math> דרך <math>M^{-2\gamma_*}</math>, ו-<math>M\partial_M M^{-2\gamma_*} = -2\gamma_*M^{-2\gamma_*}</math>, כך שהסכום מתאפס. במשתנה <math>s = \ln M</math>: <math>G = Ce^{-2\gamma_*s}</math> ו-<math>dG/ds = -2\gamma_*G</math>.
+
+'''המשמעות.''' בתאוריה קלאסית חסרת מסה, <math>G^{(2)} = i/p^2</math>: הממד של השדה הוא 1, כפי שקובע ניתוח ממדים. בנקודה קבועה קוונטית החזקה משתנה ל-<math>2 - 2\gamma_*</math>, כאילו לשדה ממד <math>1 + \gamma_*</math> — ומכאן השם '''ממד אנומלי'''. ב[[תופעות קריטיות]] כותבים <math>G(p) \propto 1/p^{2 - \eta}</math>, כלומר <math>\eta = 2\gamma_*</math>. בנקודה הקריטית של [[מודל איזינג]] התלת-ממדי, למשל, <math>\eta \approx 0.036</math>: התיקון קטן, אבל נמדד בפיזור נייטרונים ובסימולציות. הנקודה הקבועה הזו (של וילסון ופישר) היא נקודה קבועה של פונקציית הבטא של <math>\phi^4</math> ב-<math>4 - \epsilon</math> ממדים.
+
+== תאוריית <math>\phi^4</math>: חישוב מפורש ==
+=== פונקציית הבטא ===
+בלולאה אחת, פונקציית ארבע הנקודות מקבלת תיקון משלוש דיאגרמות "בועה" (בערוצים s, t, u). כל אחת מהן מתבדרת לוגריתמית, ולאחר החיסור בסקאלה <math>M</math> נשאר בפונקציה איבר מהצורה
+:<math>-i\lambda + \frac{-i\lambda^2}{32\pi^2}\left[\ln\frac{M^2}{-s} + \ln\frac{M^2}{-t} + \ln\frac{M^2}{-u}\right] + \ldots</math>
+בגבול שבו כל התנעים מסדר <math>p</math>, התלות ב-<math>M</math> היא <math>3\cdot\frac{\lambda^2}{32\pi^2}\cdot2\ln M = \frac{3\lambda^2}{16\pi^2}\ln M</math>. כדי שהפונקציה (שמנורמלת ל-<math>-i\lambda</math> בסקאלה <math>M</math>) לא תשתנה כשמזיזים את <math>M</math>, <math>\lambda</math> חייב לגדול באותו שיעור:
+:<math>\beta(\lambda) = \frac{3\lambda^2}{16\pi^2} + O(\lambda^3).</math>
+הממד האנומלי של <math>\phi^4</math> מתחיל רק בשתי לולאות, <math>\gamma = \lambda^2/12(4\pi)^4</math>, כי בלולאה אחת דיאגרמת ה"ראש" אינה תלויה בתנע.
+
+=== הצימוד הרץ: פתרון צעד אחר צעד ===
+נכתוב <math>t = \ln(p/M)</math> ו-<math>b = 3/16\pi^2 \approx 0.0190</math>. המשוואה היא <math>d\bar\lambda/dt = b\bar\lambda^2</math>.
+# הפרדת משתנים: <math>d\bar\lambda/\bar\lambda^2 = b\,dt</math>.
+# אינטגרציה מ-0 עד <math>t</math>: <math>1/\lambda - 1/\bar\lambda = bt</math>.
+# פתרון: <math>\bar\lambda(t) = \dfrac{\lambda}{1 - b\lambda t}.</math>
+# בדיקה: <math>d\bar\lambda/dt = \lambda\cdot b\lambda/(1 - b\lambda t)^2 = b\bar\lambda^2</math>. ✓
+'''דוגמה מספרית''' עם <math>\lambda = 1</math> בסקאלה <math>M</math>:
+* בתנע גבוה פי 10 (<math>t = \ln 10 = 2.303</math>): <math>\bar\lambda = 1/(1 - 0.0190\cdot2.303) = 1.046</math>.
+* בתנע גבוה פי <math>10^{10}</math> (<math>t = 23.03</math>): <math>\bar\lambda = 1/(1 - 0.4375) = 1.78</math>.
+* '''קוטב לנדאו:''' המכנה מתאפס ב-<math>t_* = 1/(b\lambda) = 16\pi^2/3 \approx 52.6</math>, כלומר בתנע <math>p_* = e^{52.6}M \approx 7\times10^{22}M</math>.
+הצימוד גדל באנרגיות גבוהות, ובתורת ההפרעות הוא "מתפוצץ" בסקאלה סופית. זה סימן לכך שתאוריית <math>\phi^4</math> בארבעה ממדים כנראה "טריוויאלית": היא יכולה להתקיים רק כתאוריה אפקטיבית עם סף קטיעה (וזו אחת הסיבות שבגללן מחפשים מנגנון מעבר ל[[מודל הסטנדרטי]] לפוטנציאל של [[בוזון היגס]]).
+
+== אלקטרודינמיקה קוונטית ==
+ב[[אלקטרודינמיקה קוונטית]] (QED) המשוואה מקבלת את הצורה
+:<math>\left[M\frac{\partial}{\partial M} + \beta(e)\frac{\partial}{\partial e} + n\,\gamma_2(e) + m\,\gamma_3(e)\right]G^{(n,m)}(x_1, \ldots, x_n;\, y_1, \ldots, y_m;\, M, e) = 0,</math>
+כאשר <math>n</math> ו-<math>m</math> הם מספרי שדות האלקטרון והפוטון בפונקציית הקורלציה, והצימוד המרונרמל הוא [[מטען יסודי|המטען היסודי]] המרונרמל <math>e</math>. שדה האלקטרון ושדה הפוטון מנורמלים מחדש באופן שונה (קבועים <math>Z_2</math> ו-<math>Z_3</math>), ולכן יש שתי פונקציות, <math>\gamma_2</math> ו-<math>\gamma_3</math>, אחת לכל שדה. מ[[זהות וורד]] (<math>Z_1 = Z_2</math>) נובע שהמטען מנורמל מחדש רק דרך קיטוב הוואקום: <math>e = Z_3^{1/2}e_0</math>, ולכן <math>\beta(e) = e\,\gamma_3(e)</math>.
+
+=== ריצת קבוע המבנה הדק ===
+בלולאה אחת, דיאגרמת קיטוב הוואקום של האלקטרון נותנת
+:<math>\beta(e) = \frac{e^3}{12\pi^2}.</math>
+'''מעבר ל-<math>\alpha</math>.''' עם <math>\alpha = e^2/4\pi</math>: <math>\frac{d\alpha}{d\ln\mu} = \frac{2e}{4\pi}\beta(e) = \frac{2e}{4\pi}\cdot\frac{e^3}{12\pi^2} = \frac{2}{3\pi}\cdot\frac{e^4}{16\pi^2} = \frac{2\alpha^2}{3\pi}.</math>
+'''פתרון:''' כמו בדוגמה של <math>\phi^4</math>, <math>\frac{d(1/\alpha)}{d\ln\mu} = -\frac{2}{3\pi}</math>, ולכן
+:<math>\frac{1}{\alpha(\mu)} = \frac{1}{\alpha(m_e)} - \frac{2}{3\pi}\ln\frac{\mu}{m_e}.</math>
+'''דוגמה מחושבת:''' מה ערכו של <math>1/\alpha</math> בסקאלת [[בוזון Z|בוזון ה-Z]], <math>M_Z = 91.1876\ \text{GeV}</math>?
+# <math>M_Z/m_e = 91.1876/0.00051099895 = 1.7845\times10^5</math>, ולכן <math>\ln(M_Z/m_e) = 12.092</math>.
+# <math>\frac{2}{3\pi}\cdot12.092 = 0.21221\cdot12.092 = 2.566</math>.
+# עם האלקטרון בלבד: <math>1/\alpha(M_Z) = 137.036 - 2.566 = 134.47</math>.
+# כל לפטון טעון נוסף תורם איבר דומה מעל מסתו: המיואון (<math>\ln(M_Z/m_\mu) = 6.76</math>) מוסיף <math>-1.43</math>, והטאו (<math>\ln(M_Z/m_\tau) = 3.94</math>) מוסיף <math>-0.84</math>, ובסך הכול כ-132.2.
+# הקווארקים תורמים עוד כ-4 יחידות, אבל את התרומה שלהם אי אפשר לחשב בתורת ההפרעות באנרגיות נמוכות; היא נקבעת מנתוני <math>e^+e^- \to</math> הדרונים. התוצאה הכוללת היא <math>1/\alpha(M_Z) \approx 128</math>, בהתאמה למדידות במאיצי LEP.
+המטען האפקטיבי '''גדל''' במרחקים קצרים: זוגות אלקטרון–פוזיטרון וירטואליים "ממסכים" את המטען, וכשמתקרבים אליו חודרים דרך המיסוך. גם כאן יש קוטב לנדאו, אבל רחוק מאוד: <math>\ln(\mu/m_e) = 3\pi\cdot137/2 \approx 646</math>.
+
+== כרומודינמיקה קוונטית וחופש אסימפטוטי ==
+בתאוריות כיול לא-אבליות, פונקציית הבטא של לולאה אחת היא
+:<math>\beta(g) = -\frac{g^3}{16\pi^2}\left(\frac{11}{3}C_A - \frac43 T_F n_f\right),</math>
+וב-QCD (<math>C_A = 3</math>, <math>T_F = \tfrac12</math>) זה <math>\beta(g) = -\frac{g^3}{16\pi^2}b_0</math> עם <math>b_0 = 11 - \tfrac23n_f</math>. האיבר <math>11</math> בא מהגלואונים (שנושאים מטען צבע בעצמם ולכן "ממסכים בהיפוך"), והאיבר <math>-\tfrac23n_f</math> מהקווארקים (שממסכים כמו אלקטרונים).
+
+'''מתי יש חופש אסימפטוטי?''' כש-<math>b_0 > 0</math>, כלומר <math>11 - 2n_f/3 > 0</math>, או <math>n_f < 16.5</math>. בטבע <math>n_f = 6</math>, ולכן <math>b_0 \ge 7</math> בכל הסקאלות. התגלית הזו (1973) זיכתה את גרוס, וילצ'ק ופוליצר ב[[פרס נובל לפיזיקה]] לשנת 2004.
+
+'''הצימוד הרץ.''' עם <math>\alpha_s = g^2/4\pi</math>, כמו ב-QED: <math>d(1/\alpha_s)/d\ln\mu = b_0/2\pi</math>, ולכן
+:<math>\frac{1}{\alpha_s(\mu)} = \frac{1}{\alpha_s(M_Z)} + \frac{b_0}{2\pi}\ln\frac{\mu}{M_Z}.</math>
+'''דוגמה מחושבת''' מהממוצע העולמי <math>\alpha_s(M_Z) = 0.1180</math>:
+# '''עד מסת הקווארק b''' (<math>m_b = 4.18\ \text{GeV}</math>), עם <math>n_f = 5</math>, <math>b_0 = 23/3</math>: <math>\ln(4.18/91.19) = -3.083</math>, ולכן <math>1/\alpha_s = 8.475 + 1.2202\cdot(-3.083) = 4.713</math>, כלומר <math>\alpha_s(m_b) \approx 0.212</math>.
+# '''עד מסת הטאו''' (<math>1.777\ \text{GeV}</math>), עם <math>n_f = 4</math>, <math>b_0 = 25/3</math>: <math>\ln(1.777/4.18) = -0.855</math>, ו-<math>1/\alpha_s = 4.713 + 1.3263\cdot(-0.855) = 3.579</math>, כלומר <math>\alpha_s(m_\tau) \approx 0.279</math>.
+# מדידות בהתפרקויות טאו נותנות ערך גבוה יותר, כ-0.31: הפער הוא תוצאה של הקירוב של לולאה אחת, וחישובים בארבע ובחמש לולאות מתאימים לנתונים.
+הצימוד '''קטן''' באנרגיות גבוהות (קווארקים מתנהגים כמעט כחופשיים בהתנגשויות קשות) ו'''גדל''' באנרגיות נמוכות, שם תורת ההפרעות נכשלת ומתקבלת [[כליאת צבע]].
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/CallanSymanzik.lean CallanSymanzik.lean]. '''אין בקובץ אקסיומה ניסיונית''': משוואת קאלן–סימנזיק היא זהות מבנית של תורת ההפרעות המרונרמלת, והיא לבדה אינה נותנת מספר אחד שאפשר להשוות למדידה; הדוגמאות המספריות בערך הן חישובי לולאה אחת, שידוע שהם רק הקירוב המוביל. מה שהוכח: שהצימוד הרץ <math>g/(1 - bgt)</math> פותר את <math>d\bar g/dt = b\bar g^2</math> ושיש לו קוטב ב-<math>t = 1/bg</math>; שהפונקציה <math>Ce^{-2\gamma s}</math> פותרת את המשוואה בנקודה קבועה; שתנאי החופש האסימפטוטי <math>11 - 2n_f/3 > 0</math> שקול ל-<math>n_f \le 16</math>; שקוטב לנדאו של <math>\phi^4</math> עם <math>\lambda = 1</math> נמצא בין <math>t = 52.6</math> ל-52.7; ש-<math>\ln(M_Z/m_e)</math> בין 12.09 ל-12.1 (מחסמים על e ועל <math>e^{\pm0.01}</math>), ולכן הריצה בלולאה אחת עם האלקטרון בלבד נותנת <math>1/\alpha(M_Z)</math> בין 134.46 ל-134.48. התרומות של המיואון, הטאו והקווארקים, וחישוב <math>\alpha_s</math> של QCD, נבדקו רק בחישוב נומרי ולא בקובץ.
+
+== ראו גם ==
+* [[חבורת הרנורמליזציה]]
+* [[פונקציית בטא (פיזיקה)]]
+* [[רנורמליזציה]]
+* [[חופש אסימפטוטי]]
+* [[קוטב לנדאו]]
+* [[ממד אנומלי]]
+* [[קבוע המבנה הדק]]
+
+== מקורות ==
+* C. G. Callan, "Broken scale invariance in scalar field theory", ''Physical Review D'' 2 (1970) 1541–1547.
+* K. Symanzik, "Small distance behaviour in field theory and power counting", ''Communications in Mathematical Physics'' 18 (1970) 227–246.
+* K. Symanzik, "Small-distance-behaviour analysis and Wilson expansions", ''Communications in Mathematical Physics'' 23 (1971) 49–86.
+* M. Gell-Mann, F. E. Low, "Quantum electrodynamics at small distances", ''Physical Review'' 95 (1954) 1300.
+* D. J. Gross, F. Wilczek, "Ultraviolet behavior of non-abelian gauge theories", ''Physical Review Letters'' 30 (1973) 1343; H. D. Politzer, "Reliable perturbative results for strong interactions?", שם, 1346.
+* J. Zinn-Justin, ''Quantum Field Theory and Critical Phenomena'', Oxford University Press, 2003.
+* J. C. Collins, ''Renormalization'', Cambridge University Press, 1986.
+* M. E. Peskin, D. V. Schroeder, ''An Introduction to Quantum Field Theory'', Addison-Wesley, 1995 (פרק 12).
+
+[[קטגוריה:תורת השדות הקוונטית]]
+[[קטגוריה:רנורמליזציה]]
+[[קטגוריה:משוואות בפיזיקה]]

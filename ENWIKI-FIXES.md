@@ -2610,3 +2610,9 @@
 - The claim that Rafael Mirami's work contributed to the calculations that led to the Gregorian calendar is unsourced in the text and should be checked or marked as uncertain.
 - The article does not mention Hero's shortest-path proof of the law of reflection or Diocles' "On Burning Mirrors" (focal property of the parabola), the two central results of ancient catoptrics.
 - Status: proposed, not yet edited.
+
+## 703. Callan–Symanzik equation
+- The article never states the solution of the equation (running coupling and the exponential of the integrated anomalous dimension), nor the one-loop beta functions of φ⁴ (3λ²/16π²), QED (e³/12π²) and QCD (−(11 − 2n_f/3)g³/16π²), so the claim that it "was later used to understand asymptotic freedom" is left without content.
+- The QED form is given without noting that the Ward identity (Z₁ = Z₂) makes β(e) = e γ₃(e), which is the reason the charge renormalization comes only from vacuum polarization.
+- Callan's original 1970 equation was the massive form with an inhomogeneous mass-insertion term (variation of the physical mass m), not the massless variation of the renormalization scale M presented as "the" equation; the article does not distinguish the two.
+- Status: proposed, not yet edited.

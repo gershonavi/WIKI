@@ -817,7 +817,7 @@
 - [x] Bypass transition
 - [x] C parity
 - [x] Cabibbo–Kobayashi–Maskawa matrix
-- [ ] Callan–Symanzik equation
+- [x] Callan–Symanzik equation
 - [ ] Calorimeter constant
 - [ ] Calorimetry
 - [ ] Candoluminescence
