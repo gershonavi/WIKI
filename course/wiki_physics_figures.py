@@ -47623,6 +47623,87 @@ def _xr01():
     plt.tight_layout()
     save('XR01-1-de-broglie-relations')
 
+@fig('XV00-1-gravitational-field-strength')
+def _xv00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    GM = 3.986004418e14
+    R = 6371.0
+    # (a) g(r) inside and outside the Earth: uniform sphere vs two-layer model
+    a = ax[0]
+    rc = 3480.0
+    fc = 0.325
+    r = np.linspace(1, 3 * R, 900)
+    g_out = GM / (r * 1e3) ** 2
+    g_uni = np.where(r < R, GM * (r * 1e3) / (R * 1e3) ** 3, g_out)
+    m_core = fc * np.minimum(r / rc, 1) ** 3
+    m_mant = (1 - fc) * np.clip((r ** 3 - rc ** 3) / (R ** 3 - rc ** 3), 0, 1)
+    g_two = GM * (m_core + m_mant) / (r * 1e3) ** 2
+    a.plot(r, g_uni, color=BLUE, lw=2, label='uniform sphere: g = GM r / R^3 inside')
+    a.plot(r, g_two, color=RED, lw=2, label='two layers: core 0.325 M below 3480 km')
+    a.axvline(R, color='gray', ls=':', lw=1)
+    a.axvline(rc, color='gray', ls=':', lw=1)
+    a.text(R + 150, 0.4, 'surface', fontsize=8, color='gray')
+    a.text(rc - 150, 0.4, 'core-mantle\nboundary', fontsize=8, color='gray', ha='right')
+    a.plot(rc, GM * fc / (rc * 1e3) ** 2, 'o', color=RED, ms=6)
+    a.annotate('10.70 m/s^2', (rc, GM * fc / (rc * 1e3) ** 2), xytext=(-20, -45),
+               textcoords='offset points', fontsize=9, arrowprops=dict(arrowstyle='-', color='gray', lw=0.7))
+    a.plot(R + 400, GM / ((R + 400) * 1e3) ** 2, 's', color=GREEN, ms=6)
+    a.annotate('ISS, 400 km: 8.69', (R + 400, GM / ((R + 400) * 1e3) ** 2), xytext=(15, 10),
+               textcoords='offset points', fontsize=9, color=GREEN)
+    a.set_xlabel('distance from the centre r (km)')
+    a.set_ylabel('field strength g (m/s^2 = N/kg)')
+    a.set_title('(a) Field of the Earth versus r')
+    a.legend(fontsize=8, loc='upper right')
+    a.set_xlim(0, 3 * R)
+    a.set_ylim(0, 11.5)
+    # (b) thin shell: the integrand and the resulting field (shell theorem)
+    b = ax[1]
+    Rs = 1.0
+    rr = np.linspace(0.02, 4, 800)
+    gs = np.where(rr < Rs, 0.0, 1.0 / rr ** 2)
+    b.plot(rr, gs, color=BLUE, lw=2.2, label='thin shell (exact integral)')
+    b.plot(rr, 1.0 / rr ** 2, color='gray', ls='--', lw=1.2, label='point mass at the centre')
+    # numeric check of the ring integral
+    th = np.linspace(0, np.pi, 4001)
+    pts = [0.3, 0.6, 0.9, 1.2, 1.6, 2.0, 3.0]
+    vals = []
+    for r0 in pts:
+        s = np.sqrt(r0 ** 2 + Rs ** 2 - 2 * r0 * Rs * np.cos(th))
+        integrand = 0.5 * np.sin(th) * (r0 - Rs * np.cos(th)) / s ** 3
+        vals.append((np.trapezoid if hasattr(np, "trapezoid") else np.trapz)(integrand, th))
+    b.plot(pts, vals, 'o', color=RED, ms=6, label='numerical sum over rings')
+    b.axvline(Rs, color='gray', ls=':', lw=1)
+    b.set_xlabel('distance from the centre r / R')
+    b.set_ylabel('g / (G M / R^2)')
+    b.set_title('(b) Shell theorem: zero inside, GM/r^2 outside')
+    b.legend(fontsize=8, loc='upper right')
+    b.set_ylim(-0.05, 1.6)
+    b.set_xlim(0, 4)
+    # (c) g versus latitude at sea level
+    c = ax[2]
+    phi = np.linspace(0, 90, 300)
+    p = np.radians(phi)
+    ge, gp = 9.7803253359, 9.8321849378
+    k = 0.00193185265241
+    e2 = 0.00669437999013
+    gnorm = ge * (1 + k * np.sin(p) ** 2) / np.sqrt(1 - e2 * np.sin(p) ** 2)
+    w = 7.292115e-5
+    gsph = GM / (R * 1e3) ** 2 * np.ones_like(p)
+    grot = GM / (R * 1e3) ** 2 - w ** 2 * R * 1e3 * np.cos(p) ** 2
+    c.plot(phi, gsph, color='gray', ls='--', lw=1.5, label='non-rotating sphere, GM/R^2')
+    c.plot(phi, grot, color=GREEN, lw=2, label='sphere + centrifugal term')
+    c.plot(phi, gnorm, color=BLUE, lw=2.2, label='rotating ellipsoid (WGS 84 normal gravity)')
+    c.axhline(9.80665, color=RED, ls=':', lw=1.2)
+    c.text(2, 9.8075, 'standard g_n = 9.80665', fontsize=8, color=RED)
+    c.set_xlabel('geographic latitude (degrees)')
+    c.set_ylabel('g at sea level (m/s^2)')
+    c.set_title('(c) Latitude dependence of g')
+    c.legend(fontsize=8, loc='lower right')
+    c.set_xlim(0, 90)
+    c.set_ylim(9.75, 9.84)
+    plt.tight_layout()
+    save('XV00-1-gravitational-field-strength')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
