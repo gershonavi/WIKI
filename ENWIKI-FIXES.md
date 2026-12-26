@@ -3880,3 +3880,7 @@ Status: proposed, not yet edited.
 ## 954. Интеграл Коши — Лагранжа
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 955. Коэффициент дилюции
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -45761,6 +45761,37 @@ def _xl28():
     plt.tight_layout()
     save('XL28-1-cauchy-lagrange')
 
+@fig('XO00-1-dilution-factor')
+def _xo00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.logspace(0, 9, 500)
+    Wex = 0.5*(1/x**2)/(1 + np.sqrt(1 - 1/x**2))
+    ax[0].loglog(x, Wex, color=BLUE, label='exact: (1 - sqrt(1 - R^2/r^2)) / 2')
+    ax[0].loglog(x, 1/(4*x**2), color=RED, ls='--', label='far field: R^2 / (4 r^2)')
+    ax[0].plot([215.0], [5.41e-6], 'o', color=GREEN); ax[0].text(300, 1e-5, 'Earth (W = 5.4e-6)', fontsize=8)
+    ax[0].plot([4.4e7], [1.3e-16], 'o', color=ORANGE); ax[0].text(3e3, 1e-17, 'planetary nebula (1.3e-16)', fontsize=8)
+    ax[0].set_xlabel('r / R'); ax[0].set_ylabel('dilution factor W')
+    ax[0].set_title('Dilution factor versus distance'); ax[0].legend(fontsize=8)
+    h_, c_, k_ = 6.62607015e-34, 2.99792458e8, 1.380649e-23
+    lam = np.logspace(-8, -3, 500)
+    def B(lam, T):
+        return 2*h_*c_**2/lam**5/np.expm1(np.minimum(h_*c_/(lam*k_*T), 700))
+    Ts, W = 5e4, 1.3e-16
+    Teq = Ts*W**0.25
+    ax[1].loglog(lam*1e9, W*B(lam, Ts), color=BLUE, label='diluted 50 000 K: W B(T*)')
+    ax[1].loglog(lam*1e9, B(lam, Teq), color=RED, label='black body, same energy: %.1f K' % Teq)
+    ax[1].set_ylim(1e-12, 1e5)
+    ax[1].set_xlabel('wavelength (nm)'); ax[1].set_ylabel('spectral intensity (W m^-3 sr^-1)')
+    ax[1].set_title('Hot photons, few of them'); ax[1].legend(fontsize=8)
+    xx = np.linspace(0.1, 10, 300)
+    for Wv, cc in [(1, INK), (1e-2, GREEN), (1e-6, ORANGE), (1e-14, BLUE)]:
+        ax[2].semilogy(xx, Wv/(np.exp(xx) - 1 + Wv), color=cc, label='W = %g' % Wv)
+    ax[2].semilogy(xx, np.exp(-xx), color=RED, ls=':', label='Boltzmann exp(-x)')
+    ax[2].set_xlabel('x = h nu / k T*'); ax[2].set_ylabel('(n2/n1) (g1/g2)')
+    ax[2].set_title('Level populations in diluted radiation'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XO00-1-dilution-factor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
