@@ -1038,3 +1038,4 @@ import WikiPhysics.DiracComb
 import WikiPhysics.PotentialBarrier
 import WikiPhysics.ZerothLaw
 import WikiPhysics.LatentHeatPhaseTransition
+import WikiPhysics.FreeNeutron
