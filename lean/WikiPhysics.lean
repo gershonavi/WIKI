@@ -1034,3 +1034,4 @@ import WikiPhysics.StaticIsotropicMetric
 import WikiPhysics.WaterVaporPressure
 import WikiPhysics.BornOppenheimer
 import WikiPhysics.CrystalMomentum
+import WikiPhysics.DiracComb
