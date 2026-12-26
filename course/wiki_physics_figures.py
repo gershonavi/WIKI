@@ -49012,6 +49012,48 @@ def _xs06():
     plt.tight_layout()
     save('XS06-1-collision-integral')
 
+@fig('XU04-1-fuchs-boundary')
+def _xu04():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def ratio(k, p):
+        f = lambda t: (1 / t**3 - 1 / t**5) * (1 - np.exp(-k * t)) / (1 - p * np.exp(-k * t))
+        return 1 - 3 * (1 - p) / (2 * k) * quad(f, 1, np.inf, limit=400)[0]
+    kap = np.logspace(-2, 1.3, 60)
+    for p, col in [(0, RED), (0.5, BLUE), (0.9, GREEN)]:
+        ax[0].loglog(kap, [1 / ratio(k, p) for k in kap], color=col, lw=2, label='p = %g' % p)
+    kk = np.logspace(-0.3, 1.3, 50)
+    ax[0].loglog(kk, 1 + 3 / (8 * kk), color=RED, ls='--', lw=1, label='thick-film limit, p = 0')
+    kt = np.logspace(-2, -0.7, 50)
+    ax[0].loglog(kt, 1 / (0.75 * kt * (np.log(1 / kt) + 1 - np.euler_gamma)), color=INK, ls=':', lw=1.5,
+                 label='thin-film limit, p = 0')
+    ax[0].plot([10 / 39], [1 / ratio(10 / 39, 0)], 'ko', ms=5)
+    ax[0].annotate('Cu, 10 nm, 300 K', xy=(10 / 39, 2.69), xytext=(0.4, 6), fontsize=8,
+                   arrowprops=dict(arrowstyle='-', color=GREY))
+    ax[0].set_xlabel('kappa = d / l'); ax[0].set_ylabel('rho / rho_0')
+    ax[0].set_title('Fuchs-Sondheimer resistivity of a film'); ax[0].legend(fontsize=8)
+    # schematic
+    a1 = ax[1]
+    a1.fill_between([0, 10], 0, 2, color='#c9d6e3', alpha=0.6)
+    a1.plot([0, 10], [0, 0], color=INK, lw=2); a1.plot([0, 10], [2, 2], color=INK, lw=2)
+    a1.plot([0.5, 1.5, 3.5, 5.5, 7.5, 8.0], [1.0, 2.0, 0.0, 2.0, 0.0, 0.5], color=BLUE, lw=1.8,
+            label='specular (p): angle kept')
+    a1.plot([1.0, 2.6, 3.0, 3.3, 4.6, 6.9], [0.6, 0.0, 1.3, 2.0, 0.0, 1.1], color=RED, lw=1.8, ls='--',
+            label='diffuse (1 - p): random new direction')
+    a1.text(5, 2.2, 'z = d', ha='center', fontsize=9); a1.text(5, -0.35, 'z = 0', ha='center', fontsize=9)
+    arrow(a1, (8.2, 1.0), (9.8, 1.0)); a1.text(9.0, 1.15, 'E, current', ha='center', fontsize=9)
+    a1.set_xlim(0, 10); a1.set_ylim(-0.6, 3.2); a1.axis('off')
+    a1.set_title('Two kinds of surface reflection'); a1.legend(fontsize=8, loc='upper left')
+    # Ziman-Soffer
+    th = np.linspace(0, 90, 400); ct = np.cos(np.radians(th)); lamF = 0.462
+    for hh, col in [(0.05, GREEN), (0.1, BLUE), (0.2, RED)]:
+        ax[2].plot(th, np.exp(-(4 * np.pi * hh * ct / lamF)**2), color=col, lw=2, label='roughness h = %.2f nm' % hh)
+    ax[2].set_xlabel('angle of incidence from the normal (deg)'); ax[2].set_ylabel('specularity p(theta)')
+    ax[2].set_title('Ziman-Soffer model, Cu (lambda_F = 0.462 nm)'); ax[2].legend(fontsize=8, loc='upper left')
+    ax[2].set_xlim(0, 90); ax[2].set_ylim(0, 1.02)
+    plt.tight_layout()
+    save('XU04-1-fuchs-boundary')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
