@@ -51825,6 +51825,42 @@ def _l3011():
     plt.tight_layout()
     save('L3011-1-fem')
 
+@fig('L4010-1-fick')
+def _l4010():
+    from scipy.special import erfc
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    D = 1.0
+    x = np.linspace(-6, 6, 600)
+    for t, col in [(0.05, RED), (0.25, GREEN), (1.0, BLUE), (4.0, INK)]:
+        ax[0].plot(x, np.exp(-x**2 / (4 * D * t)) / np.sqrt(4 * np.pi * D * t), color=col, lw=2,
+                   label='D t = %.2f' % t)
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('c(x, t) / N')
+    ax[0].set_title('Point source: Gaussian of width sqrt(2 D t)'); ax[0].legend(fontsize=8)
+    ax[0].set_ylim(0, 1.3)
+    xs = np.linspace(0, 2.0, 400)          # um
+    Dsi = 1e-17
+    for th, col in [(0.25, RED), (1, GREEN), (4, BLUE)]:
+        L = np.sqrt(Dsi * th * 3600) * 1e6
+        ax[1].semilogy(xs, erfc(xs / (2 * L)), color=col, lw=2, label='%.2g h: sqrt(D t) = %.2f um' % (th, L))
+    ax[1].axhline(1e-3, color='0.5', ls=':', lw=1); ax[1].text(1.3, 1.4e-3, 'c = c0 / 1000', fontsize=8)
+    ax[1].set_xlabel('depth below surface (um)'); ax[1].set_ylabel('c / c0')
+    ax[1].set_title('Constant surface source: c = c0 erfc(x / 2 sqrt(D t))'); ax[1].legend(fontsize=8)
+    ax[1].set_ylim(1e-5, 2)
+    rng = np.random.default_rng(3)
+    steps = rng.choice([-1, 1], size=(2000, 400))
+    pos = np.cumsum(steps, axis=1)
+    n = np.arange(1, 401)
+    ax[2].plot(n, (pos**2).mean(axis=0), color=RED, lw=2, label='simulated <x^2>, 2000 walkers')
+    ax[2].plot(n, n, color=INK, lw=1.4, ls='--', label='N a^2 = 2 D t with D = a^2 / (2 tau)')
+    for k in range(5):
+        ax[2].plot(n, 4 * pos[k] + 250, color='0.7', lw=0.7)
+    ax[2].text(10, 360, 'five walks x(N) (scaled x4, offset)', fontsize=8, color='0.4')
+    ax[2].set_xlabel('number of steps N'); ax[2].set_ylabel('mean squared displacement (a^2)')
+    ax[2].set_title('Random walk: <x^2> grows linearly with time'); ax[2].legend(fontsize=8, loc='lower right')
+    ax[2].set_ylim(0, 450)
+    plt.tight_layout()
+    save('L4010-1-fick')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
