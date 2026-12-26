@@ -3864,3 +3864,7 @@ Status: proposed, not yet edited.
 ## 950. Уравнение трёх моментов
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 951. Инерционные колебания
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

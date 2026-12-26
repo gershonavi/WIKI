@@ -45648,6 +45648,25 @@ def _xm21():
     plt.tight_layout()
     save('XM21-1-three-moment-equation')
 
+@fig('XL27-1-inertial-oscillations')
+def _xl27():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    f = 1.0313e-4; V = 0.2
+    t = np.linspace(0, 3 * 60925, 2000)
+    x = V / f * np.sin(f * t); y = V / f * (np.cos(f * t) - 1)
+    ax[0].plot(x / 1e3 + 0.02 * t / 1e3, y / 1e3, color=BLUE, lw=2, label='with a 2 cm/s mean drift')
+    ax[0].plot(x / 1e3, y / 1e3, color=RED, lw=1.5, ls='--', label='pure inertial circle, r = V/f = 1.94 km')
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('east (km)'); ax[0].set_ylabel('north (km)'); ax[0].set_title('Drifter at 45 N: clockwise loops'); ax[0].legend(fontsize=8)
+    lat = np.linspace(5, 90, 200)
+    ax[1].plot(lat, 2 * np.pi / (2 * 7.2921e-5 * np.sin(np.radians(lat))) / 3600, color=BLUE, lw=2)
+    ax[1].plot([45], [16.92], 'ko'); ax[1].text(47, 19, '45 deg: 16.9 h', fontsize=8)
+    ax[1].set_ylim(0, 80); ax[1].set_xlabel('latitude (deg)'); ax[1].set_ylabel('inertial period (h)'); ax[1].set_title('Period = half a pendulum day')
+    th = np.linspace(0, np.pi / 2, 200)
+    ax[2].plot(np.degrees(th), np.cos(th), color=RED, lw=2)
+    ax[2].set_xlabel('angle between k and rotation axis (deg)'); ax[2].set_ylabel('omega / (2 Omega)'); ax[2].set_title('Inertial waves: omega = 2 Omega cos(theta)')
+    plt.tight_layout()
+    save('XL27-1-inertial-oscillations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
