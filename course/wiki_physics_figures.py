@@ -44967,6 +44967,38 @@ def _xn03():
     plt.tight_layout()
     save('XN03-1-inversion-layer')
 
+@fig('XM15-1-hyperhydrogen')
+def _xm15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    labs = ['emulsion 1973', 'STAR 2020', 'ALICE 2023']
+    B = [0.13, 0.41, 0.102]
+    eB = [0.05, np.hypot(0.12, 0.11), np.hypot(0.063, 0.067)]
+    ax[0].errorbar(range(3), B, yerr=eB, fmt='o', color=BLUE, capsize=4)
+    ax[0].set_xticks(range(3)); ax[0].set_xticklabels(labs)
+    ax[0].axhline(0, color=GREY, lw=0.8)
+    ax[0].set_ylabel('Lambda separation energy B (MeV)')
+    ax[0].set_title('Hypertriton binding energy'); ax[0].set_xlim(-0.5, 2.5)
+    labs2 = ['bubble ch. 1960s', 'STAR 2010', 'ALICE 2016', 'STAR 2018', 'ALICE 2023']
+    tau = [180, 182, 181, 142, 253]
+    et = [60, 89, 54, 36, 12.5]
+    ax[1].errorbar(range(5), tau, yerr=et, fmt='s', color=RED, capsize=4, label='hypertriton (illustrative compilation)')
+    ax[1].axhspan(260.7, 262.7, color=GREEN, alpha=0.4, label='free Lambda: 261.7 +- 1.0 ps')
+    ax[1].set_xticks(range(5)); ax[1].set_xticklabels(labs2, fontsize=8, rotation=15)
+    ax[1].set_ylabel('lifetime (ps)'); ax[1].set_title('The lifetime puzzle'); ax[1].legend(fontsize=8, loc='lower right')
+    mu, hc = 699.56, 197.327
+    Bs = np.logspace(-2, 0.5, 300)
+    k = np.sqrt(2*mu*Bs)/hc
+    ax[2].loglog(Bs, 1/(np.sqrt(2)*k), color=BLUE, label='rms Lambda-d distance, zero-range model')
+    ax[2].axhline(2.13, color=RED, ls='--', label='deuteron charge radius (2.13 fm)')
+    for b, cc in zip(B, [BLUE, GREEN, ORANGE]):
+        ax[2].plot([b], [1/(np.sqrt(2)*np.sqrt(2*mu*b)/hc)], 'o', color=cc)
+    ax[2].text(0.11, 13, '0.10-0.13 MeV: 10-12 fm', fontsize=8)
+    ax[2].text(0.45, 6.3, '0.41 MeV: 5.8 fm', fontsize=8)
+    ax[2].set_xlabel('B (MeV)'); ax[2].set_ylabel('size (fm)')
+    ax[2].set_title('A halo nucleus: r_rms = 1 / (sqrt(2) kappa)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM15-1-hyperhydrogen')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
