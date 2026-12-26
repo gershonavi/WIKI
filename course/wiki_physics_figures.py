@@ -44582,6 +44582,39 @@ def _xk32():
     plt.tight_layout()
     save('XK32-1-ioffe-effect')
 
+@fig('XM11-1-thermoacoustic-refrigerator')
+def _xm11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kx = np.linspace(0, np.pi/2, 300)
+    ax[0].plot(kx, np.cos(kx), color=BLUE, label='pressure amplitude  p1 / pA')
+    ax[0].plot(kx, np.sin(kx), color=RED, label='velocity amplitude  u1 rho c / pA')
+    ax[0].axvspan(0.42, 0.58, color=GREY, alpha=0.4, label='stack (kx = 0.5)')
+    ax[0].set_xlabel('kx  (0 = driver end, pi/2 = pressure node)')
+    ax[0].set_ylabel('normalised amplitude')
+    ax[0].set_title('Quarter-wave standing wave')
+    ax[0].legend(fontsize=8, loc='center left')
+    g, T, k = 5/3, 300.0, 2*np.pi*400/1019.13
+    kk = np.linspace(0.08, 1.5, 300)
+    grad = (g-1)*T*k/np.tan(kk)
+    ax[1].semilogy(kk, grad, color=BLUE, label='critical gradient (He, 300 K, 400 Hz)')
+    ax[1].fill_between(kk, 1, grad, color=GREEN, alpha=0.15, label='below: refrigerator')
+    ax[1].fill_between(kk, grad, 1e5, color=RED, alpha=0.10, label='above: prime mover')
+    ax[1].plot([0.5], [(g-1)*T*k/np.tan(0.5)], 'o', color=RED)
+    ax[1].text(0.55, 1100, '903 K/m at kx = 0.5', fontsize=8)
+    ax[1].set_ylim(10, 1e5)
+    ax[1].set_xlabel('kx'); ax[1].set_ylabel('temperature gradient (K/m)')
+    ax[1].set_title('Critical temperature gradient'); ax[1].legend(fontsize=8)
+    G = np.linspace(0, 1, 200)
+    ax[2].plot(G, 100*(1-G), color=BLUE, label='heat flux  (1 - Gamma), % of max')
+    ax[2].plot(G, 100*G, color=RED, label='COP / COP_Carnot = Gamma, %')
+    ax[2].plot(G, 100*G*(1-G)*4, color=GREEN, ls='--', label='product (normalised)')
+    ax[2].axvline(0.5, color=GREY, ls=':')
+    ax[2].set_xlabel('Gamma = actual gradient / critical gradient')
+    ax[2].set_ylabel('percent'); ax[2].set_title('Power versus efficiency (short stack, inviscid)')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM11-1-thermoacoustic-refrigerator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
