@@ -4116,3 +4116,7 @@ Status: proposed, not yet edited.
 ## 1013. Диффузионная длина
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1014. Теплота парообразования
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

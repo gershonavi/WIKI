@@ -47936,6 +47936,51 @@ def _xu00():
     plt.tight_layout()
     save('XU00-1-diffusion-length')
 
+
+@fig('XS02-1-heat-of-vaporization')
+def _xs02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    M = 0.018015; Tc = 647.096; Rg = 8.314462618
+    # panel 1: L(T) for water
+    a = ax[0]
+    tC = np.array([0.01, 25, 50, 100, 150, 200, 250, 300, 350, 370])
+    hfg = np.array([2500.9, 2441.7, 2382.0, 2256.4, 2113.8, 1940.7, 1715.5, 1404.8, 893.4, 441.6])
+    T = np.linspace(273.15, Tc, 500)
+    a.plot(T - 273.15, 40.66 * ((1 - T / Tc) / (1 - 373.15 / Tc)) ** 0.38, color=BLUE, lw=2, label='Watson, exponent 0.38, from 100 C')
+    a.plot(T - 273.15, 40.66 - 0.0417 * (T - 373.15), color=ORANGE, lw=1.6, ls='--', label='Kirchhoff, constant dCp = -41.7 J/(mol K)')
+    a.plot(tC, hfg * M, 's', color=RED, ms=5, label='steam tables (approx.)')
+    a.axvline(Tc - 273.15, color=GREY, ls=':', label='critical point 374 C')
+    a.set_xlabel('temperature (C)'); a.set_ylabel('dH_vap (kJ/mol)')
+    a.set_title('Water: heat of vaporization vanishes at T_c'); a.legend(fontsize=8, loc='lower left')
+    a.set_ylim(0, 50)
+    # panel 2: dU and p dV
+    a = ax[1]
+    names = ['water\n100 C', 'benzene\n80 C', 'nitrogen\n-196 C']
+    dH = np.array([40.66, 30.72, 5.57]); pdv = np.array([3.05, Rg * 353.2 / 1000, Rg * 77.36 / 1000])
+    x = np.arange(3)
+    a.bar(x, dH - pdv, color=BLUE, width=0.55, label='dU (separating the molecules)')
+    a.bar(x, pdv, bottom=dH - pdv, color=ORANGE, width=0.55, label='p dV (pushing back the atmosphere)')
+    for i in range(3):
+        a.text(x[i], dH[i] + 0.8, '%.2f kJ/mol\np dV = %.0f%%' % (dH[i], 100 * pdv[i] / dH[i]), ha='center', fontsize=8)
+    a.set_xticks(x); a.set_xticklabels(names)
+    a.set_ylabel('energy per mole (kJ/mol)'); a.set_ylim(0, 50)
+    a.set_title('dH_vap = dU + p dV at the normal boiling point'); a.legend(fontsize=8, loc='upper right')
+    # panel 3: deviation of ln p from the straight Clausius-Clapeyron line through 100 C
+    a = ax[2]
+    tp = np.array([80, 90, 100, 110, 120]); pp = np.array([47.41, 70.18, 101.42, 143.38, 198.67])
+    def line(invT, dHm):
+        return np.log(101.42) - dHm / Rg * (invT - 1 / 373.15)
+    invT = 1 / (tp + 273.15)
+    a.plot(1000 * invT, 1000 * (np.log(pp) - line(invT, 40660)), 'o', color=RED, label='steam tables (approx.)')
+    xx = np.linspace(1 / 395.0, 1 / 352.0, 100)
+    a.plot(1000 * xx, 0 * xx, color=BLUE, lw=1.8, label='straight line, slope -dH/R, dH = 40.66 kJ/mol')
+    a.plot(1000 * xx, 1000 * (line(xx, 41480) - line(xx, 40660)), color=GREEN, lw=1.2, ls='--', label='secant through 90 and 100 C: 41.48 kJ/mol')
+    a.axhline(0, color=GREY, lw=0.5)
+    a.set_xlabel('1000 / T (1/K)'); a.set_ylabel('1000 x [ln p - straight line]')
+    a.set_title('Clausius-Clapeyron: residuals for water, 80-120 C'); a.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XS02-1-heat-of-vaporization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
