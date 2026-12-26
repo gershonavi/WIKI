@@ -32,8 +32,7 @@ theorem Beq_L4 : Beq 30000 4 = 468.75 := by
 /-- the equatorial field falls as L^-3: doubling L divides it by 8 -/
 theorem Beq_double (B0 L : ℝ) (hL : L ≠ 0) : Beq B0 (2 * L) = Beq B0 L / 8 := by
   unfold Beq
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem sqrt_325_bounds : 1.802 < Real.sqrt 3.25 ∧ Real.sqrt 3.25 < 1.803 := by
   constructor
@@ -68,8 +67,7 @@ theorem driftPeriod_example :
 theorem driftPeriod_scaling (q B0 RE L W : ℝ) (hL : L ≠ 0) (hW : W ≠ 0) :
     driftPeriod q B0 RE (2 * L) W = driftPeriod q B0 RE L W / 2 := by
   unfold driftPeriod
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 end
 
