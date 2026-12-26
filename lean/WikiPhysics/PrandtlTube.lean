@@ -24,7 +24,7 @@ theorem stagnation (p ρ v p0 : ℝ) (h : p + ρ * v ^ 2 / 2 = p0 + ρ * 0 ^ 2 /
 /-- second binomial term n(n-1)/2 · x², x = (γ-1)M²/2, n = γ/(γ-1), divided by γM²/2 equals M²/4 -/
 theorem second_term (γ M : ℝ) (hγ : γ - 1 ≠ 0) (hg : γ ≠ 0) (hM : M ≠ 0) :
     (γ / (γ - 1)) * (γ / (γ - 1) - 1) / 2 * ((γ - 1) * M ^ 2 / 2) ^ 2 / (γ * M ^ 2 / 2) = M ^ 2 / 4 := by
-  have h1 : γ / (γ - 1) - 1 = 1 / (γ - 1) := by field_simp
+  have h1 : γ / (γ - 1) - 1 = 1 / (γ - 1) := by first | (field_simp; ring) | field_simp
   rw [h1]
   first | (field_simp; ring) | field_simp
 
@@ -32,8 +32,8 @@ theorem second_term (γ M : ℝ) (hγ : γ - 1 ≠ 0) (hg : γ ≠ 0) (hM : M �
 theorem third_term (γ M : ℝ) (hγ : γ - 1 ≠ 0) (hg : γ ≠ 0) (hM : M ≠ 0) :
     (γ / (γ - 1)) * (γ / (γ - 1) - 1) * (γ / (γ - 1) - 2) / 6 * ((γ - 1) * M ^ 2 / 2) ^ 3
       / (γ * M ^ 2 / 2) = (2 - γ) * M ^ 4 / 24 := by
-  have h1 : γ / (γ - 1) - 1 = 1 / (γ - 1) := by field_simp
-  have h2 : γ / (γ - 1) - 2 = (2 - γ) / (γ - 1) := by field_simp; ring
+  have h1 : γ / (γ - 1) - 1 = 1 / (γ - 1) := by first | (field_simp; ring) | field_simp
+  have h2 : γ / (γ - 1) - 2 = (2 - γ) / (γ - 1) := by first | (field_simp; ring) | field_simp
   rw [h1, h2]
   first | (field_simp; ring) | field_simp
 
