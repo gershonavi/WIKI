@@ -1,0 +1,84 @@
+'''משוואת דיראק לגרפן''' (ברוסית: '''Уравнение Дирака для графена'''; באנגלית: '''Dirac equation for graphene''') היא המשוואה האפקטיבית שמתארת את האלקטרונים ב[[גרפן]] — שכבה בודדת של אטומי פחמן בסריג משושים — באנרגיות נמוכות, ליד רמת פרמי. בשונה ממוליכים למחצה רגילים, שבהם האנרגיה של האלקטרון ליד שולי הפס היא ריבועית בתנע (<math>E = p^2/2m^*</math>, כמו במשוואת שרדינגר), בגרפן היא '''ליניארית''': <math>E = \pm v_F|\mathbf p|</math>, בדיוק כמו של חלקיק יחסותי חסר מסה. ההמילטוניאן האפקטיבי הוא
+:<math>\hat H = v_F\,\boldsymbol\sigma\cdot\hat{\mathbf p} = v_F(\sigma_x\hat p_x + \sigma_y\hat p_y),</math>
+[[משוואת דיראק|משוואת דיראק]] (ליתר דיוק משוואת ויל) הדו-ממדית, שבה מטריצות פאולי <math>\sigma_x</math>, <math>\sigma_y</math> פועלות לא על הספין אלא על '''הספין המדומה''' (pseudospin) — האינדקס של שני תת-הסריגים של המשושה — ומהירות האור <math>c</math> מוחלפת ב'''מהירות פרמי''' <math>v_F \approx 10^6</math> מטר לשנייה, קטנה פי 300. התיאור ניתן כבר ב-1947 בידי פיליפ ואלאס (מבנה הפסים של גרפיט) והוצג במפורש כמשוואת דיראק בידי סמנוף ודי-וינצ'נצו ומלה (1984). אחרי בידוד הגרפן בניסוי (גיים ונובוסלוב, 2004) נצפו תוצאותיו הישירות: [[אפקט הול הקוונטי]] "בחצאים", מסת ציקלוטרון שתלויה בצפיפות, [[מנהור קליין]] ו[[פאזת ברי]] של <math>\pi</math>. גרפן הפך בכך למעבדה ל[[אלקטרודינמיקה קוונטית]] בשדות "חזקים", כי קבוע המבנה הדק האפקטיבי שלו, <math>e^2/(4\pi\varepsilon_0\hbar v_F) \approx 2.2</math>, גדול פי 300 מזה של האלקטרודינמיקה.
+
+[[קובץ:XN10-1-graphene-dirac.svg|ממוזער|900px|משמאל: שני פסי π של גרפן לאורך המסלול Γ–K–M–Γ בתבנית הקשירה ההדוקה (<math>t = 2.8</math> אלקטרון-וולט). בנקודה K שני הפסים נוגעים, וקרוב אליה הם ישרים — חרוט דיראק (מנוקד). במרכז: רמות לנדאו בגרפן, שגדלות כשורש של השדה המגנטי, לעומת המרווח הציקלוטרוני הליניארי של גז אלקטרונים דו-ממדי ב-GaAs. מימין: הסתברות המעבר של אלקטרון דרך מחסום פוטנציאל בגרפן כפונקציה של זווית הפגיעה; בפגיעה ניצבת המעבר מושלם — מנהור קליין.]]
+
+== גזירה מקשירה הדוקה ==
+=== הסריג ===
+סריג המשושים של גרפן אינו [[סריג בראווה]]: הוא מורכב משני תת-סריגים משולשים, A ו-B, וכל אטום A מוקף בשלושה שכנים B. המרחק בין שכנים הוא <math>a = 0.142</math> ננומטר. וקטורי השכנים הקרובים מ-A הם
+:<math>\boldsymbol\delta_1 = \frac a2(1, \sqrt3), \quad \boldsymbol\delta_2 = \frac a2(1, -\sqrt3), \quad \boldsymbol\delta_3 = -a(1, 0).</math>
+=== ההמילטוניאן ===
+בכל אטום פחמן יש אורביטל <math>p_z</math> אחד שתורם אלקטרון לפס π. בתבנית הקשירה ההדוקה, אלקטרון יכול "לקפוץ" רק לשכן קרוב, עם אנרגיית קפיצה <math>t \approx 2.8</math> אלקטרון-וולט.
+'''שלב 1 — גל בלוך.''' נכתוב את פונקציית הגל כצירוף של גלי בלוך על שני תת-הסריגים, <math>\psi = (\psi_A, \psi_B)</math>. בבסיס הזה, ההמילטוניאן לתנע <math>\mathbf k</math> הוא מטריצה <math>2\times2</math>:
+:<math>H(\mathbf k) = \begin{pmatrix} 0 & -tf(\mathbf k) \\ -tf^*(\mathbf k) & 0\end{pmatrix}, \qquad f(\mathbf k) = \sum_{j=1}^3e^{i\mathbf k\cdot\boldsymbol\delta_j}.</math>
+האלכסון אפס כי אין קפיצה בתוך תת-סריג (ובחירת אפס האנרגיה), והאיברים מחוץ לאלכסון אוספים את שלוש הקפיצות לשכנים, כל אחת עם הפאזה שלה.
+'''שלב 2 — הפסים.''' הערכים העצמיים של מטריצה מהצורה <math>\begin{pmatrix}0 & z\\ z^* & 0\end{pmatrix}</math> הם <math>\pm|z|</math>, ולכן <math>E_\pm(\mathbf k) = \pm t|f(\mathbf k)|</math> (איור, משמאל). בגרפן נייטרלי כל אטום תורם אלקטרון אחד, הפס התחתון מלא בדיוק והעליון ריק.
+=== נקודות דיראק ===
+'''שלב 3 — היכן הפסים נוגעים?''' צריך <math>f(\mathbf k) = 0</math>: סכום של שלושה מספרים מרוכבים בגודל 1 מתאפס רק כשהפאזות שלהם הן <math>0, 2\pi/3, 4\pi/3</math> (משולש שווה צלעות). זה קורה בפינות אזור ברילואן, למשל
+:<math>\mathbf K = \left(\frac{2\pi}{3a}, \frac{2\pi}{3\sqrt3a}\right).</math>
+'''בדיקה''': <math>\mathbf K\cdot\boldsymbol\delta_1 = \frac{\pi}{3} + \frac{\pi}{3} = \frac{2\pi}{3}</math>, <math>\mathbf K\cdot\boldsymbol\delta_2 = \frac\pi3 - \frac\pi3 = 0</math>, <math>\mathbf K\cdot\boldsymbol\delta_3 = -\frac{2\pi}{3}</math>. הסכום <math>e^{2\pi i/3} + 1 + e^{-2\pi i/3} = 1 + 2\cos(2\pi/3) = 0</math>. יש שתי נקודות לא שקולות, <math>K</math> ו-<math>K'</math> ("עמקים"), שקשורות בהיפוך זמן.
+'''שלב 4 — פיתוח טיילור.''' נכתוב <math>\mathbf k = \mathbf K + \mathbf q</math> עם <math>|\mathbf q|a \ll 1</math>: <math>f(\mathbf K + \mathbf q) \approx \sum_je^{i\mathbf K\cdot\boldsymbol\delta_j}(i\mathbf q\cdot\boldsymbol\delta_j)</math>. חישוב ישיר של הסכום נותן
+:<math>f(\mathbf K + \mathbf q) \approx \frac{3a}{2}e^{i\varphi_0}(q_x - iq_y),</math>
+כאשר <math>\varphi_0</math> פאזה קבועה שאפשר לבלוע בבחירת הבסיס. לכן <math>t|f| \approx \frac{3ta}{2}|\mathbf q|</math>.
+'''שלב 5 — משוואת דיראק.''' עם <math>\mathbf p = \hbar\mathbf q</math> ההמילטוניאן הופך ל
+:<math>H = v_F\begin{pmatrix} 0 & p_x - ip_y\\ p_x + ip_y & 0\end{pmatrix} = v_F(\sigma_xp_x + \sigma_yp_y), \qquad v_F = \frac{3ta}{2\hbar}.</math>
+'''הספקטרום''': הפולינום האופייני הוא <math>E^2 - v_F^2(p_x - ip_y)(p_x + ip_y) = E^2 - v_F^2(p_x^2 + p_y^2)</math>, ולכן <math>E = \pm v_F|\mathbf p|</math> — חרוט.
+'''דוגמה מספרית''': <math>v_F = 3\times2.8\ \mathrm{eV}\times0.142\ \mathrm{nm}/(2\times6.582\times10^{-16}\ \mathrm{eV\,s}) = 9.06\times10^5</math> מטר לשנייה. בדיקה נומרית של הקירוב: ב-<math>q = 10^8</math> מ<sup>−1</sup> (<math>qa = 0.014</math>), <math>t|f| = 59.64</math> מילי-אלקטרון-וולט, לעומת <math>\tfrac32taq = 59.64</math> — זהה בארבע ספרות; ב-<math>q = 10^9</math> (<math>qa = 0.14</math>) ההבדל כבר 0.2%–3%, תלוי בכיוון (הסטייה מהחרוט נקראת "עיוות משולשי", trigonal warping).
+
+== תכונות הפתרונות ==
+=== ספין מדומה וכיראליות ===
+פונקציות הגל העצמיות של <math>H</math> הן
+:<math>\psi_\pm(\mathbf q) = \frac{1}{\sqrt2}\begin{pmatrix}1\\ \pm e^{i\theta_{\mathbf q}}\end{pmatrix}e^{i\mathbf q\cdot\mathbf r}, \qquad \theta_{\mathbf q} = \arctan(q_y/q_x).</math>
+'''בדיקה''': <math>H\psi_+ = v_F\hbar q\begin{pmatrix}e^{-i\theta}\cdot e^{i\theta}\\ e^{i\theta}\cdot1\end{pmatrix}/\sqrt2 = v_F\hbar q\,\psi_+</math>, כי <math>p_x \pm ip_y = \hbar qe^{\pm i\theta}</math>. כלומר, '''הספין המדומה מצביע בכיוון התנע''' (באלקטרונים) או נגדו (בחורים). התכונה הזאת, '''כיראליות''' (helicity), נשמרת: האופרטור <math>\boldsymbol\sigma\cdot\hat{\mathbf p}/|\mathbf p|</math> מתחלף עם <math>H</math>.
+=== פאזת ברי ===
+כשמסובבים את <math>\mathbf q</math> סיבוב שלם סביב נקודת דיראק, <math>\theta</math> עולה ב-<math>2\pi</math>, והספינור צובר [[פאזת ברי]] של <math>\pi</math> (כמו ספין ½ מסתובב). הפאזה הזו היא שמזיזה את רמות לנדאו, ונמדדה ישירות כ"חצי" בתנודות [[אפקט דה האס–ואן אלפן|שובניקוב–דה האס]] (נובוסלוב ואחרים; ג'אנג ואחרים, 2005).
+=== צפיפות מצבים ומסת ציקלוטרון ===
+'''צפיפות המצבים''': במעגל ברדיוס <math>q</math> במרחב התנע יש <math>\pi q^2/(2\pi)^2</math> מצבים ליחידת שטח, לכל ספין ועמק; עם ניוון 4 (שני ספינים, שני עמקים), <math>n = q_F^2/\pi</math>. לכן <math>k_F = \sqrt{\pi n}</math> ו-<math>E_F = \hbar v_F\sqrt{\pi n}</math>, וצפיפות המצבים <math>g(E) = 2|E|/(\pi\hbar^2v_F^2)</math> מתאפסת בנקודת דיראק.
+'''דוגמה''': <math>n = 10^{12}</math> סמ<sup>−2</sup> <math>= 10^{16}</math> מ<sup>−2</sup> (צפיפות טיפוסית שמשרה מתח שער): <math>k_F = \sqrt{\pi\times10^{16}} = 1.77\times10^8</math> מ<sup>−1</sup>, ועם <math>v_F = 10^6</math> מטר לשנייה, <math>E_F = 6.582\times10^{-16}\times10^6\times1.77\times10^8 = 0.117</math> אלקטרון-וולט.
+'''מסת ציקלוטרון''': לחלקיקים עם פיזור כללי, <math>m_c = \hbar k_F/v_F</math> (בפרבולה זה מחזיר את <math>m^*</math>). כאן <math>m_c = 1.0546\times10^{-34}\times1.77\times10^8/10^6 = 1.87\times10^{-32}</math> ק"ג <math>= 0.021m_e</math>, ו-<math>m_c \propto \sqrt n</math>. התלות הזו, שנמדדה בתנודות שובניקוב–דה האס, הייתה אחת ההוכחות הראשונות לחרוט הדיראק.
+
+== רמות לנדאו ואפקט הול הקוונטי ==
+'''הגזירה''': בשדה מגנטי <math>B</math> בכיוון z מחליפים <math>\mathbf p \to \boldsymbol\pi = \mathbf p + e\mathbf A</math>. האופרטורים <math>\pi_x</math> ו-<math>\pi_y</math> אינם מתחלפים: <math>[\pi_x, \pi_y] = -ie\hbar B</math>. נגדיר אופרטור הורדה <math>\hat a = (\pi_x - i\pi_y)/\sqrt{2e\hbar B}</math>, ואז <math>[\hat a, \hat a^\dagger] = 1</math> ו
+:<math>H = v_F\sqrt{2e\hbar B}\begin{pmatrix}0 & \hat a\\ \hat a^\dagger & 0\end{pmatrix}.</math>
+'''ריבוע ההמילטוניאן''': <math>H^2 = 2e\hbar Bv_F^2\begin{pmatrix}\hat a\hat a^\dagger & 0\\ 0 & \hat a^\dagger\hat a\end{pmatrix}</math>, שהערכים העצמיים שלו הם <math>2e\hbar Bv_F^2|n|</math> עם <math>n = 0, 1, 2, \dots</math> (כמו מתנד הרמוני). לכן
+:<math>E_n = \mathrm{sgn}(n)\,v_F\sqrt{2e\hbar B|n|}.</math>
+ההבדלים מגז אלקטרונים רגיל: הרמות '''אינן שוות מרווח''' (הן גדלות כ-<math>\sqrt{|n|}</math> וכ-<math>\sqrt B</math>), ויש '''רמה באנרגיה אפס''' (<math>n = 0</math>), שחצייה שייכת לאלקטרונים וחצייה לחורים.
+'''דוגמה''': ב-<math>B = 10</math> טסלה, <math>E_1 = 10^6\times\sqrt{2\times1.602\times10^{-19}\times1.0546\times10^{-34}\times10} = 1.84\times10^{-20}</math> ג'אול = 115 מילי-אלקטרון-וולט. המרווח בגז אלקטרונים ב-GaAs באותו שדה, <math>\hbar eB/m^*</math>, הוא 17 מילי-אלקטרון-וולט — פי 7 קטן (איור, במרכז). בגלל המרווח הגדול, אפקט הול הקוונטי בגרפן נצפה '''בטמפרטורת החדר''' (נובוסלוב ואחרים, 2007), כש-<math>E_1 - E_0</math> ב-29 טסלה גדול פי 7 עד 8 מ-<math>k_BT</math>.
+'''אפקט הול "בחצאים"''': כל רמה מנוונת פי 4 (ספין ועמק), ורמת האפס חציה מלאה בגרפן נייטרלי. לכן מישורי מוליכות הול הם
+:<math>\sigma_{xy} = \pm\frac{4e^2}{h}\left(N + \frac12\right), \qquad N = 0, 1, 2, \dots</math>
+כלומר <math>\pm2, \pm6, \pm10, \dots</math> כפול <math>e^2/h</math>, ולא כפולות שלמות של <math>4e^2/h</math>. התוצאה, שנמדדה ב-2005, היא חתימה ישירה של פאזת ברי <math>\pi</math>.
+
+== מנהור קליין ==
+בפיזיקה היחסותית, חלקיק דיראק שפוגע במחסום פוטנציאל גבוה יכול לעבור דרכו בהסתברות גבוהה, כי מעבר למחסום יש מצבים של אנטי-חלקיקים באותה אנרגיה ("[[פרדוקס קליין]]"). בגרפן, האנטי-חלקיקים הם החורים: באזור שבו <math>V_0 > E</math>, האלקטרון הופך לחור. '''בפגיעה ניצבת המעבר מושלם''' — לא משנה כמה גבוה ורחב המחסום. ההסבר הוא שימור הכיראליות: אלקטרון שנע ימינה וספינו המדומה ימינה יכול להחזיר רק למצב שנע שמאלה וספינו המדומה שמאלה, אבל הפוטנציאל (שאינו תלוי בתת-הסריג) אינו יכול להפוך את הספין המדומה, ולכן החזרה אסורה.
+כצנלסון, נובוסלוב וגיים (2006) פתרו את הבעיה עבור מחסום ריבועי ברוחב <math>D</math>: עם זווית פגיעה <math>\phi</math>, זווית שבירה <math>\theta</math> ותנע <math>q_x</math> במחסום,
+:<math>T = \frac{\cos^2\theta\cos^2\phi}{[\cos(Dq_x)\cos\phi\cos\theta]^2 + \sin^2(Dq_x)(1 - ss'\sin\phi\sin\theta)^2},</math>
+כאשר <math>s = \mathrm{sgn}(E)</math> ו-<math>s' = \mathrm{sgn}(E - V_0)</math>. '''בדיקה''': ב-<math>\phi = \theta = 0</math>, <math>T = 1/(\cos^2 + \sin^2) = 1</math>, ללא תלות ב-<math>D</math> וב-<math>V_0</math>. באיור (<math>E = 80</math>, <math>V_0 = 200</math> מילי-אלקטרון-וולט, <math>D = 100</math> ננומטר) יש גם תהודות של מעבר מלא בזוויות אחרות. בתוצאה: '''אי אפשר לכלוא אלקטרונים בגרפן בעזרת פוטנציאל חשמלי''' — לכן אין טרנזיסטור גרפן שנכבה לגמרי בלי פער, אחת המגבלות העיקריות של גרפן באלקטרוניקה. בגרפן דו-שכבתי, שבו הפיזור פרבולי והכיראליות שונה, בפגיעה ניצבת דווקא יש החזרה מלאה.
+
+== מגבלות המודל ==
+* '''פער''': משוואת דיראק חסרת מסה מניחה ששני תת-הסריגים שקולים. מצע שמבדיל ביניהם (בורון ניטריד מיושר) מוסיף איבר <math>\Delta\sigma_z</math> — מסה — ופותח פער <math>2\Delta</math>. גם צימוד ספין-מסלול פותח פער זעום (מיקרו-אלקטרון-וולט), שהוא הבסיס למודל קיין–מלה של [[מבודד טופולוגי]].
+* '''אינטראקציות''': קבוע המבנה הדק האפקטיבי גדול, אבל הסיכוך מקטין אותו, והתיקון העיקרי הוא עלייה לוגריתמית של <math>v_F</math> ליד נקודת דיראק (נצפתה ב-2011).
+* '''אנרגיות גבוהות''': מעל כ-1 אלקטרון-וולט מהנקודה K, העיוות המשולשי והתוספות לא ליניאריות; ב-M (2.8 אלקטרון-וולט, איור משמאל) יש [[סינגולריות ואן הוב]].
+* '''גרפן דו-שכבתי''': בשתי שכבות הפיזור פרבולי, וההמילטוניאן מכיל <math>(p_x \pm ip_y)^2</math> — "פרמיוני דיראק מסיביים" עם פאזת ברי <math>2\pi</math> (ראו [[גרפן דו-שכבתי]]).
+
+== אימות ==
+החישובים בערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/GrapheneDirac.lean GrapheneDirac.lean]. '''אין בקובץ אקסיומה ניסיונית'''; אנרגיית הקפיצה, המרחק בין האטומים, מהירות פרמי והצפיפות בדוגמאות, וערכים עשרוניים של <math>e</math> ו-<math>\hbar</math>, הם מספרי קלט. מוכח: ש-<math>(p_x - ip_y)(p_x + ip_y) = p_x^2 + p_y^2</math> ולכן הפולינום האופייני של ההמילטוניאן הוא <math>E^2 - v^2|\mathbf p|^2</math>; שמהירות פרמי מקשירה הדוקה בין <math>9.0\times10^5</math> ל-<math>9.1\times10^5</math> מטר לשנייה; שרמת לנדאו הראשונה ב-10 טסלה בין 0.114 ל-0.115 אלקטרון-וולט; ושאנרגיית פרמי ב-<math>10^{12}</math> סמ<sup>−2</sup> בין 0.1166 ל-0.1167 אלקטרון-וולט. מבנה הפסים, פיתוח טיילור והסתברות המעבר חושבו נומרית.
+
+== ראו גם ==
+* [[גרפן]]
+* [[גרפן דו-שכבתי]]
+* [[משוואת דיראק]]
+* [[אפקט הול הקוונטי]]
+* [[פאזת ברי]]
+* [[עמק (פיזיקה של מוליכים למחצה)]]
+
+== מקורות ==
+* P. R. Wallace, "The band theory of graphite", ''Physical Review'' 71 (1947) 622.
+* G. W. Semenoff, "Condensed-matter simulation of a three-dimensional anomaly", ''Physical Review Letters'' 53 (1984) 2449.
+* K. S. Novoselov ואחרים, "Two-dimensional gas of massless Dirac fermions in graphene", ''Nature'' 438 (2005) 197.
+* Y. Zhang, Y.-W. Tan, H. L. Stormer ו-P. Kim, "Experimental observation of the quantum Hall effect and Berry's phase in graphene", ''Nature'' 438 (2005) 201.
+* M. I. Katsnelson, K. S. Novoselov ו-A. K. Geim, "Chiral tunnelling and the Klein paradox in graphene", ''Nature Physics'' 2 (2006) 620.
+* A. H. Castro Neto, F. Guinea, N. M. R. Peres, K. S. Novoselov ו-A. K. Geim, "The electronic properties of graphene", ''Reviews of Modern Physics'' 81 (2009) 109.
+
+[[קטגוריה:גרפן]]
+[[קטגוריה:פיזיקה של מצב מוצק]]

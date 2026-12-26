@@ -3884,3 +3884,7 @@ Status: proposed, not yet edited.
 ## 955. Коэффициент дилюции
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 956. Уравнение Дирака для графена
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

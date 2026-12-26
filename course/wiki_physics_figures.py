@@ -45792,6 +45792,52 @@ def _xo00():
     plt.tight_layout()
     save('XO00-1-dilution-factor')
 
+@fig('XN10-1-graphene-dirac')
+def _xn10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a, t = 0.142, 2.8
+    d = np.array([[a/2, a*np.sqrt(3)/2], [a/2, -a*np.sqrt(3)/2], [-a, 0.0]])
+    G = np.array([0.0, 0.0]); K = np.array([2*np.pi/(3*a), 2*np.pi/(3*np.sqrt(3)*a)]); M = np.array([2*np.pi/(3*a), 0.0])
+    path = [G, K, M, G]; ks = []; xs = []; x0 = 0.0
+    for p0, p1 in zip(path[:-1], path[1:]):
+        L = np.linalg.norm(p1 - p0)
+        for s in np.linspace(0, 1, 200):
+            ks.append(p0 + s*(p1 - p0)); xs.append(x0 + s*L)
+        x0 += L
+    ks = np.array(ks); xs = np.array(xs)
+    fk = np.abs(np.exp(1j*ks@d.T).sum(axis=1))
+    ax[0].plot(xs, t*fk, color=BLUE, label='tight binding +t|f(k)|')
+    ax[0].plot(xs, -t*fk, color=RED, label='-t|f(k)|')
+    xK = np.linalg.norm(K - G); xM = xK + np.linalg.norm(M - K)
+    q = np.abs(xs - xK); sel = q < 4
+    ax[0].plot(xs[sel], 1.5*t*a*q[sel], color=INK, ls=':', label='Dirac cone (3ta/2)|q|')
+    ax[0].plot(xs[sel], -1.5*t*a*q[sel], color=INK, ls=':')
+    ax[0].set_xticks([0, xK, xM, x0]); ax[0].set_xticklabels(['Gamma', 'K', 'M', 'Gamma'])
+    ax[0].set_ylim(-9, 9); ax[0].set_ylabel('energy (eV)'); ax[0].set_title('pi bands of graphene, t = 2.8 eV')
+    ax[0].legend(fontsize=7, loc='upper right')
+    e, hbar, v = 1.602176634e-19, 1.054571817e-34, 1e6
+    B = np.linspace(0, 15, 300)
+    for n_, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        ax[1].plot(B, v*np.sqrt(2*e*hbar*B*n_)/e*1000, color=col, label='graphene n = %d' % n_)
+    ax[1].plot(B, hbar*e*B/(0.067*9.1093837e-31)/e*1000, color=GREY, ls='--', label='GaAs 2DEG cyclotron gap')
+    ax[1].set_xlabel('B (T)'); ax[1].set_ylabel('Landau level energy (meV)')
+    ax[1].set_title('E_n = sgn(n) v sqrt(2 e hbar B |n|)'); ax[1].legend(fontsize=8)
+    hv = 6.582119569e-16*1e6*1e9   # eV nm
+    E, V0, D = 0.080, 0.200, 100.0
+    phi = np.linspace(-np.pi/2 + 1e-3, np.pi/2 - 1e-3, 721)
+    kF = E/hv; ky = kF*np.sin(phi)
+    qx = np.sqrt(((E - V0)/hv)**2 - ky**2 + 0j)
+    th = np.arctan2(ky, qx.real + 1e-30)
+    s, sp = np.sign(E), np.sign(E - V0)
+    den = (np.cos(D*qx)*np.cos(phi)*np.cos(th))**2 + np.sin(D*qx)**2*(1 - s*sp*np.sin(phi)*np.sin(th))**2
+    T = np.real(np.cos(th)**2*np.cos(phi)**2/den)
+    ax[2].plot(np.degrees(phi), T, color=INK, label='graphene barrier (Katsnelson et al. 2006)')
+    ax[2].axvline(0, color=GREY, ls=':')
+    ax[2].set_ylim(0, 1.05); ax[2].set_xlabel('angle of incidence (deg)'); ax[2].set_ylabel('transmission')
+    ax[2].set_title('Klein tunnelling: E = 80 meV, V0 = 200 meV, D = 100 nm'); ax[2].legend(fontsize=8, loc='lower center')
+    plt.tight_layout()
+    save('XN10-1-graphene-dirac')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
