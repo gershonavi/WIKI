@@ -4329,3 +4329,8 @@ Status: proposed, not yet edited.
 - The reference list cites an SI brochure dated "June 2026" and an access date of 24 October 2025 that precedes edits citing it; the dates should be checked.
 - The claims that the molar mass constant remains about 1 g/mol to high accuracy and the 19th-century terminology claims carry "citation needed" tags; the first can be sourced to CODATA 2018 (M_u = 0.999 999 999 65(30) g/mol).
 - Status: proposed, not yet edited.
+
+## 1060. Larmor formula
+- Section "Issues and implications / Radiation reaction": the statement that the resolution of the runaway solutions is that there is no true self-force and that the effect is simply a reduced acceleration is presented as settled, without a source; the standard treatments (Landau–Lifshitz reduction of order, or the quantum-electrodynamical resolution below the time scale 2r_e/3c) should be cited instead.
+- The sentence "Its nonrelativistic reduction reduces to Larmor's original formula" is redundant ("reduction reduces").
+- Status: proposed, not yet edited.

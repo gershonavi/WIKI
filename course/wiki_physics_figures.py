@@ -50208,6 +50208,39 @@ def _l2006():
     plt.tight_layout()
     save('L2006-1-mole')
 
+
+@fig('L2005-1-larmor')
+def _l2005():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    ax0 = fig_.add_subplot(1, 3, 1, projection='polar')
+    th = np.linspace(0, 2 * np.pi, 721)
+    for b, c, lab in [(0.0, 'k', 'beta = 0 (Larmor): sin^2'), (0.5, BLUE, 'beta = 0.5'), (0.9, RED, 'beta = 0.9')]:
+        g = np.sin(th) ** 2 / (1 - b * np.cos(th)) ** 5
+        ax0.plot(th, g / g.max(), color=c, lw=2, label=lab)
+    ax0.set_title('Angular pattern, acceleration parallel to velocity\n(velocity along 0 deg, each curve normalised)', fontsize=10)
+    ax0.legend(fontsize=7, loc='lower left', bbox_to_anchor=(-0.15, -0.12)); ax0.set_yticklabels([])
+    ax1 = fig_.add_subplot(1, 3, 2)
+    re = 2.8179403262e-15; c = 299792458.0; a0 = 5.29177210903e-11
+    tc = a0 ** 3 / (4 * c * re ** 2)
+    t = np.linspace(0, tc, 400)
+    r = np.cbrt(a0 ** 3 - 4 * c * re ** 2 * t)
+    ax1.plot(t * 1e12, r / a0, color=BLUE, lw=2, label='r(t)^3 = a0^3 - 4 c r_e^2 t')
+    ax1.axvline(tc * 1e12, color=RED, ls='--', label='collapse after %.1f ps' % (tc * 1e12))
+    ax1.set_xlabel('time (ps)'); ax1.set_ylabel('orbit radius / Bohr radius')
+    ax1.set_title('Classical hydrogen atom spirals into the nucleus'); ax1.legend(fontsize=8)
+    ax2 = fig_.add_subplot(1, 3, 3)
+    E = np.logspace(0, 4.2, 300)
+    Cg = 8.8463e-5
+    Ee = np.logspace(0, 2.6, 200)
+    ax2.loglog(Ee, Cg * Ee ** 4 / 3096 * 1e6, color=BLUE, lw=2, label='electrons, rho = 3096 m (LEP)')
+    ax2.loglog(E, Cg * (0.51099895e-3 / 0.938272) ** 4 * E ** 4 / 2804 * 1e6, color=RED, lw=2, label='protons, rho = 2804 m (LHC)')
+    ax2.plot([100], [Cg * 1e8 / 3096 * 1e6], 'o', color=BLUE); ax2.annotate('2.86 GeV/turn at 100 GeV', (100, 2.86e6), textcoords='offset points', xytext=(-150, 5), fontsize=8)
+    ax2.plot([7000], [6.66], 'o', color=RED); ax2.annotate('6.7 keV/turn at 7 TeV', (7000, 6.66), textcoords='offset points', xytext=(-110, 8), fontsize=8)
+    ax2.set_xlabel('beam energy (GeV)'); ax2.set_ylabel('synchrotron loss per turn (keV)')
+    ax2.set_title('Energy loss per turn, U0 = C E^4 / rho'); ax2.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L2005-1-larmor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

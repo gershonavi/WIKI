@@ -1,0 +1,99 @@
+'''נוסחת לרמור''' (באנגלית: '''Larmor formula''') ב[[אלקטרודינמיקה]] נותנת את ה[[הספק]] הכולל שמקרין [[מטען חשמלי|מטען]] נקודתי שנע ב[[תאוצה]], כשמהירותו קטנה בהרבה ממהירות האור:
+:<math>P = \frac{q^2a^2}{6\pi\varepsilon_0c^3}\qquad\text{(SI)}, \qquad P = \frac{2}{3}\frac{q^2a^2}{c^3}\qquad\text{(Gaussian)},</math>
+כאשר q המטען, a גודל התאוצה, <math>\varepsilon_0</math> [[מקדם הדיאלקטריות של הריק]] ו-c [[מהירות האור]]. את הנוסחה גזר הפיזיקאי האירי [[ג'וזף לרמור]] ב-1897, במסגרת תורת הגלים של האור. היא מבטאת עיקרון יסודי: '''מטען במנוחה או בתנועה קצובה אינו מקרין; רק מטען מאיץ מקרין'''. ההספק פרופורציוני לריבוע התאוצה ואינו תלוי בסימן המטען או בכיוון התאוצה.
+
+על הנוסחה מבוססים הבנת הקרינה מ[[אנטנה|אנטנות]], [[פיזור תומסון]] ו[[פיזור ריילי]], [[קרינת בלימה]], ו[[קרינת סינכרוטרון]] ממאיצים — שאת ההכללה היחסותית שלה נתן [[אלפרד-מארי לינאר|לינאר]] ב-1898. היא גם הובילה לאחד המשברים של הפיזיקה הקלאסית: אלקטרון שמקיף גרעין נמצא בתאוצה מתמדת, ולפי לרמור היה צריך להקרין את האנרגיה שלו ולקרוס לגרעין בתוך כ-16 פיקו-שניות. הסתירה עם יציבות האטומים הייתה אחד המניעים ל[[מודל בוהר]] ול[[מכניקת הקוונטים]]. הקרינה גם מפעילה על המטען כוח תגובה, [[כוח אברהם-לורנץ]].
+
+[[קובץ:L2005-1-larmor.svg|ממוזער|900px|משמאל: ההתפלגות הזוויתית של ההספק המוקרן ממטען שהתאוצה שלו מקבילה למהירותו (המהירות בכיוון 0°). במהירות נמוכה זו התבנית של לרמור, <math>\sin^2\theta</math>, בצורת "סופגנייה" סביב כיוון התאוצה; במהירות גבוהה הקרינה מוטה קדימה לחרוט צר. מימין לה: רדיוס המסלול של אלקטרון באטום מימן קלאסי, שמאבד אנרגיה לפי נוסחת לרמור — הוא נופל לגרעין אחרי 15.6 פיקו-שניות. מימין: איבוד האנרגיה לקרינת סינכרוטרון בכל סיבוב במאיץ מעגלי, <math>U_0\propto E^4/\rho</math>, לאלקטרונים במאיץ בגודל של LEP ולפרוטונים במאיץ בגודל של LHC.]]
+
+== גזירה ==
+=== גזירת תומסון: "הקפיצה" בקווי השדה ===
+גזירה גאומטרית יפה, שנתן [[ג'וזף ג'ון תומסון]], מראה מאין בא השדה המוקרן. נניח מטען שנמצא במנוחה, ובזמן <math>t = 0</math> מקבל תאוצה a למשך זמן קצר <math>\Delta t</math>, כך שמהירותו הסופית <math>\Delta v = a\Delta t\ll c</math>.
+# '''שני אזורים.''' בזמן t מאוחר, מחוץ לכדור ברדיוס <math>r = ct</math> "המידע" על התאוצה עוד לא הגיע, והשדה הוא [[חוק קולון|שדה קולון]] של מטען במנוחה בראשית. בתוך הכדור ברדיוס <math>c(t - \Delta t)</math> השדה הוא שדה קולון של מטען שנע במהירות <math>\Delta v</math>, ונמצא עכשיו (בקירוב) ב-<math>\Delta v\,t</math>.
+# '''המעטפת.''' קווי השדה חייבים להיות רציפים, ולכן בקליפה הדקה בעובי <math>c\Delta t</math> ביניהם הם מתעקמים: הקו "קופץ" בכיוון המשיקי מרחק <math>\Delta v\,t\sin\theta</math>, כאשר θ הזווית בין כיוון התאוצה לכיוון התצפית, ובכיוון הרדיאלי מרחק <math>c\Delta t</math>.
+# '''היחס בין הרכיבים.''' בקליפה, היחס בין הרכיב המשיקי של השדה לרכיב הרדיאלי שווה ליחס בין שתי ההעתקות: <math>E_\perp/E_r = \Delta v\,t\sin\theta/(c\Delta t) = at\sin\theta/c</math>.
+# '''הצבה.''' הרכיב הרדיאלי הוא שדה קולון, <math>E_r = q/(4\pi\varepsilon_0r^2)</math>, ו-<math>t = r/c</math>, ולכן
+:<math>E_\perp = \frac{q}{4\pi\varepsilon_0r^2}\cdot\frac{ar\sin\theta}{c^2} = \frac{qa\sin\theta}{4\pi\varepsilon_0c^2r}.</math>
+השדה המשיקי דועך כ-<math>1/r</math> בלבד, לעומת <math>1/r^2</math> של שדה קולון. זה '''שדה הקרינה''': הוא נושא אנרגיה עד אינסוף.
+
+=== מהשדה להספק ===
+# '''[[וקטור פוינטינג]]''': בגל מתקדם השדה המגנטי הוא <math>B = E_\perp/c</math>, ושטף האנרגיה הוא <math>S = E_\perp B/\mu_0 = \varepsilon_0cE_\perp^2</math>.
+# '''ההספק לזווית מרחבית''': דרך שטח <math>r^2d\Omega</math> עובר <math>dP = Sr^2d\Omega</math>, ולכן
+:<math>\frac{dP}{d\Omega} = \varepsilon_0c\left(\frac{qa}{4\pi\varepsilon_0c^2}\right)^2\sin^2\theta = \frac{q^2a^2}{16\pi^2\varepsilon_0c^3}\sin^2\theta.</math>
+ה-r מצטמצם — ההספק שעובר כל כדור זהה. ההתפלגות היא <math>\sin^2\theta</math>: אין קרינה בכיוון התאוצה, והמקסימום בניצב לה.
+# '''אינטגרל זוויתי''': <math>\int\sin^2\theta\,d\Omega = 2\pi\int_0^\pi\sin^3\theta\,d\theta</math>. עם ההצבה <math>u = \cos\theta</math>, <math>\int_0^\pi\sin^3\theta\,d\theta = \int_{-1}^{1}(1 - u^2)\,du = 2 - \tfrac23 = \tfrac43</math>, ולכן האינטגרל הוא <math>8\pi/3</math>.
+# '''התוצאה''':
+:<math>P = \frac{q^2a^2}{16\pi^2\varepsilon_0c^3}\cdot\frac{8\pi}{3} = \frac{q^2a^2}{6\pi\varepsilon_0c^3}.</math>
+
+=== גזירה מפוטנציאלי לינאר–ויכרט ===
+הגזירה המלאה יוצאת מ[[פוטנציאלי לינאר–ויכרט]], שנותנים את השדות המדויקים של מטען נקודתי בתנועה כלשהי. השדה החשמלי מתפרק לשני חלקים: "שדה מהירות", שדועך כ-<math>1/R^2</math>, ו"שדה תאוצה":
+:<math>\vec E_{\rm rad} = \frac{q}{4\pi\varepsilon_0c}\left[\frac{\hat n\times\left((\hat n - \vec\beta)\times\dot{\vec\beta}\right)}{(1 - \hat n\cdot\vec\beta)^3R}\right]_{\rm ret},</math>
+כאשר <math>\vec\beta = \vec v/c</math>, <math>\hat n</math> כיוון התצפית ו-R המרחק, כולם בזמן המעוכב. במהירות נמוכה (<math>\beta\to0</math>) נשאר <math>\vec E_{\rm rad} = q\,\hat n\times(\hat n\times\vec a)/(4\pi\varepsilon_0c^2R)</math>, שגודלו <math>qa\sin\theta/(4\pi\varepsilon_0c^2R)</math> — בדיוק שדה תומסון. מכאן ההספק כמו קודם.
+
+'''צורה בעזרת רדיוס האלקטרון:''' עם [[רדיוס האלקטרון הקלאסי]], <math>r_e = e^2/(4\pi\varepsilon_0m_ec^2) = 2.818\times10^{-15}</math> מטר, אפשר לכתוב לאלקטרון
+:<math>P = \frac23\frac{r_em_ea^2}{c}.</math>
+
+== דוגמאות מחושבות ==
+=== דיפול מתנודד ואנטנה ===
+מטען שמתנודד, <math>x(t) = x_0\cos\omega t</math>, נמצא בתאוצה <math>a = -\omega^2x_0\cos\omega t</math>. ממוצע <math>\cos^2</math> על מחזור הוא ½, ולכן ההספק הממוצע הוא
+:<math>\langle P\rangle = \frac{q^2\omega^4x_0^2}{12\pi\varepsilon_0c^3} = \frac{p_0^2\omega^4}{12\pi\varepsilon_0c^3},</math>
+כאשר <math>p_0 = qx_0</math> משרעת [[מומנט דיפול חשמלי|מומנט הדיפול]]. זו נוסחת הקרינה של [[קרינה דיפולית|דיפול הרץ]]. התלות ב-<math>\omega^4</math> היא מקור [[פיזור ריילי]], ומכאן הכחול של השמיים: אור כחול (450 ננומטר) מתפזר פי <math>(700/450)^4 = 5.9</math> יותר מאדום (700 ננומטר).
+
+=== פיזור תומסון ===
+גל אלקטרומגנטי בשדה <math>E_0\cos\omega t</math> מאיץ אלקטרון חופשי: <math>a = (eE_0/m_e)\cos\omega t</math>. '''הצעדים:''' (1) ההספק המוקרן הממוצע: <math>\langle P\rangle = e^2(eE_0/m_e)^2/(12\pi\varepsilon_0c^3)</math>. (2) השטף הממוצע של הגל: <math>\langle S\rangle = \tfrac12\varepsilon_0cE_0^2</math>. (3) [[חתך פעולה|חתך הפעולה]] הוא היחס:
+:<math>\sigma_T = \frac{\langle P\rangle}{\langle S\rangle} = \frac{8\pi}{3}\left(\frac{e^2}{4\pi\varepsilon_0m_ec^2}\right)^2 = \frac{8\pi}{3}r_e^2.</math>
+'''מספרית:''' <math>\sigma_T = (8\pi/3)\times(2.8179\times10^{-15})^2 = 6.652\times10^{-29}</math> מ"ר. השדה <math>E_0</math> והתדירות מצטמצמים: חתך תומסון אינו תלוי בתדירות (כל עוד אנרגיית הפוטון קטנה בהרבה מ-<math>m_ec^2</math>).
+
+=== האטום הקלאסי קורס ===
+'''הנתונים:''' במודל של בוהר, אלקטרון במצב היסוד של מימן נע ברדיוס <math>a_0 = 5.292\times10^{-11}</math> מטר במהירות <math>v = 2.188\times10^6</math> מ'/ש'. תאוצתו הצנטריפטלית <math>a = v^2/a_0 = 9.04\times10^{22}</math> מ'/ש"ר. לפי לרמור, <math>P = \tfrac23\times2.818\times10^{-15}\times9.109\times10^{-31}\times(9.04\times10^{22})^2/(3.00\times10^8) = 4.67\times10^{-8}</math> וואט. האנרגיה של המצב, 13.6 eV = <math>2.18\times10^{-18}</math> ג'אול, הייתה אובדת בקצב הזה בתוך <math>4.7\times10^{-11}</math> שנייה. '''החישוב המדויק:''' בזמן שהאלקטרון יורד, הוא מאיץ יותר ומקרין מהר יותר. נסמן <math>a = r_ec^2/r^2</math> (מכוח קולון, <math>e^2/(4\pi\varepsilon_0m_er^2)</math>), ולכן <math>P = \tfrac23m_ec^3r_e^3/r^4</math>. האנרגיה במסלול מעגלי היא <math>E = -m_ec^2r_e/(2r)</math>, ו-<math>dE/dr = m_ec^2r_e/(2r^2)</math>. מאזן האנרגיה, <math>dE/dt = -P</math>, נותן
+:<math>\frac{dr}{dt} = -\frac{P}{dE/dr} = -\frac{4}{3}\frac{cr_e^2}{r^2}.</math>
+נכפיל ב-<math>r^2</math> ונבצע אינטגרציה: <math>r^3(t) = a_0^3 - 4cr_e^2t</math>. הרדיוס מגיע לאפס אחרי
+:<math>t_{\rm collapse} = \frac{a_0^3}{4cr_e^2} = \frac{(5.292\times10^{-11})^3}{4\times2.998\times10^8\times(2.818\times10^{-15})^2} = 1.56\times10^{-11}\ {\rm s}.</math>
+בפרק זמן זה האלקטרון היה מקיף את הגרעין כ-<math>(a_0/r_e)^{3/2}/4\pi\approx2\times10^5</math> פעמים (סכום של <math>\omega\,dt/2\pi</math> לאורך הספירלה), והספקטרום היה רציף — בניגוד גמור לאטומים יציבים שפולטים קווים חדים. בוהר פתר את הבעיה ב-1913 בהנחה שבמסלולים "מותרים" האלקטרון אינו מקרין, ומכניקת הקוונטים הסבירה זאת: במצב עצמי של אנרגיה, התפלגות המטען אינה תלויה בזמן, ואין תאוצה של מטען שתקרין.
+
+== ההכללה היחסותית ==
+=== נוסחת לינאר ===
+ההספק המוקרן במערכת שבה המטען נע ברגע זה במהירות <math>\vec v</math> נתון ב'''נוסחת לינאר''' (1898):
+:<math>P = \frac{q^2\gamma^6}{6\pi\varepsilon_0c}\left[\dot{\vec\beta}^2 - \left(\vec\beta\times\dot{\vec\beta}\right)^2\right], \qquad \gamma = \frac{1}{\sqrt{1 - \beta^2}}.</math>
+'''הגזירה בקצרה:''' ההספק המוקרן הוא [[אינווריאנט לורנץ|סקלר לורנץ]] — גם האנרגיה וגם הזמן הם הרכיב הרביעי של וקטורי ארבע (האנרגיה והתנע המוקרנים, והזמן והמקום), ובמערכת המנוחה הרגעית של המטען הקרינה סימטרית קדימה ואחורה ואינה נושאת תנע נטו, ולכן <math>dE/dt</math> אינווריאנטי. במערכת המנוחה תקפה נוסחת לרמור, ולכן מספיק לכתוב אותה בצורה קווריאנטית: <math>a^2\to a^\mu a_\mu</math>, כאשר <math>a^\mu = d^2x^\mu/d\tau^2</math> [[תאוצת ארבע]]:
+:<math>P = \frac{q^2}{6\pi\varepsilon_0c^3}a^\mu a_\mu</math>
+(בחתימה <math>(-,+,+,+)</math>, שבה <math>a^\mu a_\mu > 0</math>). כשמבטאים את <math>a^\mu</math> במהירות ובתאוצה הרגילות מקבלים את נוסחת לינאר.
+
+=== תאוצה קווית ותאוצה מעגלית ===
+* '''תאוצה במקביל למהירות''' (<math>\vec\beta\times\dot{\vec\beta} = 0</math>): <math>P = q^2\gamma^6a^2/(6\pi\varepsilon_0c^3)</math>. אבל הכוח הדרוש הוא <math>dp/dt = \gamma^3ma</math>, ולכן <math>P = \frac{q^2}{6\pi\varepsilon_0m^2c^3}\left(\frac{dp}{dt}\right)^2</math> — אותו דבר כמו במהירות נמוכה, לכוח נתון.
+* '''תאוצה בניצב למהירות''' (תנועה מעגלית, <math>|\vec\beta\times\dot{\vec\beta}| = \beta\dot\beta</math>): <math>\dot\beta^2(1 - \beta^2) = \dot\beta^2/\gamma^2</math>, ולכן <math>P = q^2\gamma^4a^2/(6\pi\varepsilon_0c^3)</math>. כאן <math>dp/dt = \gamma ma</math>, ו-<math>P = \frac{q^2\gamma^2}{6\pi\varepsilon_0m^2c^3}\left(\frac{dp}{dt}\right)^2</math> — גדול פי <math>\gamma^2</math> לאותו כוח.
+'''משמעות למאיצים:''' במאיץ קווי, שבו הכוח במקביל למהירות, ההקרנה זניחה. '''דוגמה:''' במאיץ אלקטרונים בשדה מאיץ של 20 MeV למטר, היחס בין ההספק המוקרן להספק שמקבל האלקטרון הוא <math>\tfrac23r_e(dE/dx)/(m_ec^2) = \tfrac23\times2.818\times10^{-15}\times20\times10^6/0.511\times10^6 = 7.4\times10^{-14}</math>. במאיץ מעגלי, לעומת זאת, הגורם <math>\gamma^4</math> שולט.
+
+=== איבוד אנרגיה במאיץ מעגלי ===
+באלקטרון אולטרה-יחסותי (<math>\beta\approx1</math>) שנע במעגל ברדיוס ρ, <math>a = c^2/\rho</math>, ולכן <math>P = \tfrac23r_em_e\gamma^4c^3/\rho^2</math>. סיבוב אחד אורך <math>2\pi\rho/c</math>, והאנרגיה שאובדת בכל סיבוב היא
+:<math>U_0 = \frac{4\pi}{3}\frac{r_e\,m_ec^2\gamma^4}{\rho} = C_\gamma\frac{E^4}{\rho}, \qquad C_\gamma = \frac{4\pi r_e}{3(m_ec^2)^3} = 8.85\times10^{-5}\ \frac{\rm m}{{\rm GeV}^3}.</math>
+'''דוגמה — LEP:''' ב[[המאיץ הגדול של אלקטרונים ופוזיטרונים|LEP]] ב-[[CERN]] (רדיוס כיפוף של כ-3,096 מטר), אלקטרון של 100 GeV מאבד <math>8.85\times10^{-5}\times100^4/3096 = 2.86</math> GeV בכל סיבוב — כ-3% מהאנרגיה שלו, שצריך להחזיר בכל סיבוב בחללי תהודה. זו הסיבה שמאיצי אלקטרונים מעגליים מוגבלים לכמה מאות GeV, ושמאיצים עתידיים הם קוויים או ענקיים. '''פרוטונים:''' <math>C_\gamma</math> גדל כ-<math>r/m^3\propto1/m^4</math>, ולפרוטון הוא קטן פי <math>(938.27/0.511)^4 = 1.1\times10^{13}</math>. ב-[[LHC]] (רדיוס כיפוף 2,804 מטר, 7 TeV), האיבוד הוא כ-6.7 keV לסיבוב בלבד. ההתפלגות הזוויתית במהירות גבוהה מרוכזת בחרוט ברוחב <math>\sim1/\gamma</math> סביב כיוון התנועה (האיור, משמאל) — מקור הקרן הצרה והבהירה של [[קרינת סינכרוטרון]].
+
+== תגובת הקרינה ==
+הקרינה נושאת אנרגיה ותנע, ולכן חייב לפעול על המטען כוח "חיכוך". '''הגזירה של כוח אברהם–לורנץ ממאזן אנרגיה:''' נדרוש שהעבודה של כוח התגובה <math>\vec F_{\rm rad}</math> בין שני זמנים <math>t_1, t_2</math> שבהם התנועה חוזרת על עצמה (או שבהם <math>\vec v\cdot\vec a = 0</math>) תהיה שווה במינוס לאנרגיה שהוקרנה:
+:<math>\int_{t_1}^{t_2}\vec F_{\rm rad}\cdot\vec v\,dt = -\frac{q^2}{6\pi\varepsilon_0c^3}\int_{t_1}^{t_2}\dot{\vec v}\cdot\dot{\vec v}\,dt.</math>
+אינטגרציה בחלקים באגף ימין: <math>\int\dot{\vec v}\cdot\dot{\vec v}\,dt = [\vec v\cdot\dot{\vec v}]_{t_1}^{t_2} - \int\ddot{\vec v}\cdot\vec v\,dt</math>, ואיבר השפה מתאפס. לכן אפשר לזהות
+:<math>\vec F_{\rm rad} = \frac{q^2}{6\pi\varepsilon_0c^3}\dot{\vec a} = m\tau\dot{\vec a}, \qquad \tau = \frac{2r_e}{3c} = 6.27\times10^{-24}\ {\rm s}</math>
+לאלקטרון. זה כוח אברהם–לורנץ; הגרסה היחסותית היא [[משוואת אברהם–לורנץ–דיראק]]. כיוון שהכוח תלוי בנגזרת השלישית של המקום, למשוואה יש פתרונות לא פיזיקליים: "פתרונות בורחים", שבהם מטען חופשי מאיץ מעצמו מעריכית, <math>a\propto e^{t/\tau}</math>, ופתרונות "פרה-אקסלרציה", שבהם המטען מתחיל להאיץ לפני שהכוח פועל. הבעיות מופיעות רק בקנה זמן של τ, שבו האלקטרודינמיקה הקלאסית ממילא אינה תקפה (אורך הגל המתאים, <math>c\tau</math>, קטן מ[[אורך גל קומפטון]] של האלקטרון), והן נפתרות ב[[אלקטרודינמיקה קוונטית]]. בפועל, משתמשים בקירוב של לנדאו–ליפשיץ, שמציב בכוח את הנגזרת של כוח לורנץ החיצוני במקום <math>\dot{\vec a}</math>.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/LarmorFormula.lean LarmorFormula.lean]. '''אין בקובץ אקסיומה ניסיונית''': המספרים הם הערכות של הנוסחה עם ערכי CODATA (שצוטטו מהזיכרון) ועם רדיוס כיפוף מעוגל של LEP. מה שמוכח: האלגברה של גזירת תומסון — משדה הקרינה <math>qa\sin\theta/(4\pi\varepsilon_0c^2r)</math> ומהאינטגרל הזוויתי <math>8\pi/3</math> מתקבל <math>q^2a^2/(6\pi\varepsilon_0c^3)</math> (האינטגרל <math>\int_0^\pi\sin^3\theta\,d\theta = 4/3</math> עצמו אינו מוכח); הצורה <math>\tfrac23r_ema^2/c</math>; קצב הקריסה של האטום הקלאסי <math>dr/dt = -\tfrac43cr_e^2/r^2</math> ופתרונו <math>r^3 = a_0^3 - 4cr_e^2t</math>; שחתך תומסון הוא <math>(8\pi/3)r_e^2</math>; זמן הקריסה (בין <math>1.55\times10^{-11}</math> ל-<math>1.57\times10^{-11}</math> שנייה); <math>\sigma_T</math> (בין <math>6.652\times10^{-29}</math> ל-<math>6.653\times10^{-29}</math> מ"ר); <math>C_\gamma</math> (בין <math>8.84\times10^{-5}</math> ל-<math>8.85\times10^{-5}</math> מ'/GeV³) והאיבוד של 2.85–2.87 GeV לסיבוב ב-100 GeV; וקבוע הזמן של אברהם–לורנץ (בין <math>6.26\times10^{-24}</math> ל-<math>6.27\times10^{-24}</math> שנייה).
+
+== ראו גם ==
+* [[כוח אברהם-לורנץ]]
+* [[קרינת סינכרוטרון]]
+* [[רדיוס האלקטרון הקלאסי]]
+* [[פיזור תומסון]]
+* [[קרינה דיפולית]]
+* [[פוטנציאלי לינאר–ויכרט]]
+
+== ביבליוגרפיה ==
+* J. Larmor, "On a dynamical theory of the electric and luminiferous medium", ''Philosophical Transactions of the Royal Society A'' 190, 205 (1897).
+* A. Liénard, "Champ électrique et magnétique produit par une charge électrique concentrée en un point et animée d'un mouvement quelconque", ''L'Éclairage Électrique'' 16, 5 (1898).
+* J. D. Jackson, ''Classical Electrodynamics'', 3rd ed., Wiley, 1999, פרקים 14 ו-16.
+* D. J. Griffiths, ''Introduction to Electrodynamics'', 4th ed., Cambridge University Press, 2017, פרק 11.
+* E. M. Purcell, D. J. Morin, ''Electricity and Magnetism'', 3rd ed., Cambridge University Press, 2013.
+* M. Sands, ''The Physics of Electron Storage Rings: An Introduction'', SLAC-121, 1970.
+
+[[קטגוריה:אלקטרודינמיקה]]
+[[קטגוריה:קרינה אלקטרומגנטית]]
