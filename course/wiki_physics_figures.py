@@ -44918,6 +44918,31 @@ def _xj57():
     plt.tight_layout()
     save('XJ57-1-mesonic-atom')
 
+@fig('XL19-1-unipolar-induction')
+def _xl19():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    th = np.linspace(0, 2 * np.pi, 200)
+    A.fill(np.cos(th), np.sin(th), color='orange', alpha=0.35); A.plot(np.cos(th), np.sin(th), 'k', lw=2)
+    for r in [0.3, 0.6, 0.9]:
+        A.annotate('', xy=(r + 0.12, 0.0), xytext=(r, 0.0), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    A.text(0.15, 0.1, 'force q v x B, radial', fontsize=8, color=RED)
+    A.annotate('', xy=(0.5, 0.85), xytext=(0.85, 0.5), arrowprops=dict(arrowstyle='->', color='k', connectionstyle='arc3,rad=0.3')); A.text(0.75, 0.85, 'omega', fontsize=9)
+    for x, y in [(-0.5, -0.5), (0.5, -0.4), (-0.3, 0.5)]:
+        A.plot(x, y, 'o', mfc='none', mec=BLUE, ms=8); A.plot(x, y, '.', color=BLUE)
+    A.text(-0.95, -1.25, 'B out of page; EMF between axle and rim', fontsize=8, color=BLUE)
+    A.plot([0, 1.3], [0, 0], color='gray', ls=':'); A.set_aspect('equal'); A.axis('off'); A.set_title('Faraday disc')
+    r = np.linspace(0, 0.1, 200); w = 2 * np.pi * 50
+    ax[1].plot(r * 100, 0.5 * w * 1.0 * r**2, color=BLUE, lw=2, label='potential difference from axle')
+    ax[1].plot([10], [np.pi / 2], 'ko'); ax[1].text(6, 1.4, '1.571 V at the rim', fontsize=8)
+    ax[1].set_xlabel('radius (cm)'); ax[1].set_ylabel('EMF (V)'); ax[1].set_title('a = 10 cm, B = 1 T, 50 rev/s'); ax[1].legend(fontsize=8)
+    names = ['lab Faraday disc', 'Io - Jupiter circuit', 'Crab pulsar (unipolar inductor)']
+    vals = [1.571, 3.94e5, 9.5e17]
+    ax[2].barh(range(3), np.log10(vals), color=[BLUE, GREEN, RED]); ax[2].set_yticks(range(3)); ax[2].set_yticklabels(names, fontsize=8)
+    ax[2].set_xlabel('log10(EMF / V)'); ax[2].set_title('Unipolar induction across scales')
+    plt.tight_layout()
+    save('XL19-1-unipolar-induction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

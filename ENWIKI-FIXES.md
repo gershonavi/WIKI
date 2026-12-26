@@ -3768,3 +3768,7 @@ Status: proposed, not yet edited.
 ## 926. Мезоатом
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 927. Униполярная индукция
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
