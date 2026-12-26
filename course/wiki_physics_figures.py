@@ -46844,6 +46844,35 @@ def _xj77():
     plt.tight_layout()
     save('XJ77-1-venturi')
 
+@fig('XJ78-1-prandtl-tube')
+def _xj78():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.add_patch(plt.Rectangle((1, -0.15), 6, 0.3, color='gray'))
+    a.add_patch(plt.Circle((1, 0), 0.15, color='gray'))
+    a.add_patch(plt.Rectangle((6.7, -2), 0.3, 1.85, color='gray'))
+    a.plot([0.85], [0], 'o', color=RED); a.text(0.2, 0.3, 'stagnation hole: p0', color=RED, fontsize=8)
+    for xx in [2.5, 2.7]:
+        a.plot([xx], [0.15], 's', color=BLUE, ms=4); a.plot([xx], [-0.15], 's', color=BLUE, ms=4)
+    a.text(2.0, 0.45, 'static holes: p', color=BLUE, fontsize=8)
+    for y in [-0.9, -0.6, 0.6, 0.9]:
+        a.annotate('', xy=(5, y), xytext=(-1, y), arrowprops=dict(arrowstyle='->', color='black', lw=0.8))
+    a.text(-1, 1.1, 'free stream v', fontsize=8)
+    a.text(4.0, -1.6, 'to differential gauge: p0 - p', fontsize=8)
+    a.set_xlim(-1.2, 8); a.set_ylim(-2.1, 1.5); a.set_aspect('equal'); a.axis('off'); a.set_title('Prandtl (pitot-static) tube')
+    q = np.linspace(0, 8000, 300)
+    ax[1].plot(q, np.sqrt(2*q/1.225), color=BLUE)
+    ax[1].plot([500], [28.57], 'ko'); ax[1].plot([6000], [98.97], 'o', color=RED)
+    ax[1].set_xlabel('dynamic pressure (Pa)'); ax[1].set_ylabel('air speed (m/s)'); ax[1].set_title('Incompressible calibration, sea level')
+    M = np.linspace(0.01, 0.95, 300); g = 1.4; p = 101325.0; rho = 1.225; a0 = np.sqrt(g*p/rho)
+    qc = p*((1 + 0.2*M**2)**3.5 - 1)
+    v_inc = np.sqrt(2*qc/rho); v_true = M*a0
+    ax[2].plot(M, 100*(v_inc/v_true - 1), color=BLUE, label='exact')
+    ax[2].plot(M, 100*M**2/8, color=RED, ls='--', label='M^2 / 8')
+    ax[2].set_xlabel('Mach number'); ax[2].set_ylabel('overestimate of speed (%)'); ax[2].set_title('Compressibility error'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ78-1-prandtl-tube')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
