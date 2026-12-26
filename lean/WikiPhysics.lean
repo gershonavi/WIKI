@@ -1044,3 +1044,4 @@ import WikiPhysics.CentralForceFields
 import WikiPhysics.CharacteristicImpedance
 import WikiPhysics.IsotopicInvariance
 import WikiPhysics.PointDynamics
+import WikiPhysics.DeBroglieRelations
