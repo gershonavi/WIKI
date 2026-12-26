@@ -43,6 +43,6 @@ theorem stromgren_radius (R : ℝ) (hR : 0 < R) (h : R ^ 3 = 3e49 / (4 * π * 1e
   obtain ⟨a, b⟩ := stromgren_cube
   constructor
   · exact lt_of_pow_lt_pow_left₀ 3 hR.le (by rw [h]; exact a)
-  · exact lt_of_pow_lt_pow_left₀ 3 (by norm_num) (by rw [h] at b; exact b)
+  · exact lt_of_pow_lt_pow_left₀ 3 (by norm_num) (by rw [h]; exact b)
 
 end WikiPhysics.RecombinationRadiation
