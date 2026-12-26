@@ -4208,3 +4208,7 @@ Status: proposed, not yet edited.
 ## 1036. Metric tensor
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1037. Polarization (waves)
+- No errors found.
+- Status: proposed, not yet edited.

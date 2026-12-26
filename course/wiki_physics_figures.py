@@ -49172,6 +49172,54 @@ def _l5000():
     plt.tight_layout()
     save('L5000-1-metric-tensor')
 
+@fig('L3000-1-polarization')
+def _l3000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2 * np.pi, 400)
+    cases = [(1, 1, 0, 'phi = 0 (linear, 45 deg)', GREEN), (1, 1, np.pi / 2, 'phi = 90 deg (circular)', BLUE),
+             (2, 1, np.pi / 3, 'a = 2, b = 1, phi = 60 deg', RED)]
+    for a, b, ph, lab, col in cases:
+        ax[0].plot(a * np.cos(t), b * np.cos(t - ph), color=col, lw=2, label=lab)
+        k = 25
+        ax[0].annotate('', xy=(a * np.cos(t[k + 6]), b * np.cos(t[k + 6] - ph)),
+                       xytext=(a * np.cos(t[k]), b * np.cos(t[k] - ph)),
+                       arrowprops=dict(arrowstyle='->', color=col, lw=1.5))
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-2.4, 2.4); ax[0].set_ylim(-1.6, 2.2)
+    ax[0].set_xlabel('E_x'); ax[0].set_ylabel('E_y')
+    ax[0].set_title('Field tip at z = 0: Ex = a cos(wt), Ey = b cos(wt - phi)')
+    ax[0].legend(fontsize=8, loc='upper left'); ax[0].grid(alpha=0.3)
+    th = np.linspace(0, 180, 361)
+    ax[1].plot(th, np.cos(np.radians(th))**2, color=BLUE, lw=2, label='Malus: I/I0 = cos^2(theta)')
+    N = np.arange(1, 31)
+    ax[1].plot([], [], ' ')
+    ax2 = ax[1].twiny()
+    ax2.plot(N, np.cos(np.pi / 2 / N)**(2 * N), 'o', color=RED, ms=4, label='N polarizers over 90 deg')
+    ax2.set_xlabel('number of polarizers N (red dots)', color=RED); ax2.set_xlim(0, 31)
+    ax[1].set_xlabel('angle between polarizer axes theta (deg)'); ax[1].set_ylabel('transmitted fraction')
+    ax[1].set_ylim(0, 1.05); ax[1].set_xlim(0, 180)
+    ax[1].set_title('Malus law, and [cos^2(90/N)]^N', pad=28)
+    h1, l1 = ax[1].get_legend_handles_labels(); h2, l2 = ax2.get_legend_handles_labels()
+    ax[1].legend(h1[:1] + h2, l1[:1] + l2, fontsize=8, loc='lower right')
+    n = 1.5
+    ti = np.radians(np.linspace(0, 89.9, 500))
+    tt = np.arcsin(np.sin(ti) / n)
+    rs = (np.cos(ti) - n * np.cos(tt)) / (np.cos(ti) + n * np.cos(tt))
+    rp = (n * np.cos(ti) - np.cos(tt)) / (n * np.cos(ti) + np.cos(tt))
+    d = np.degrees(ti)
+    ax[2].plot(d, rs**2, color=RED, lw=2, label='R_s')
+    ax[2].plot(d, rp**2, color=BLUE, lw=2, label='R_p')
+    ax[2].plot(d, (rs**2 + rp**2) / 2, color=GREEN, lw=1.5, ls='--', label='unpolarized')
+    tb = np.degrees(np.arctan(n))
+    ax[2].axvline(tb, color='k', lw=0.8, ls=':')
+    ax[2].text(tb - 2, 0.55, 'Brewster 56.3 deg', rotation=90, fontsize=9, ha='right')
+    ax[2].plot([tb], [(5 / 13)**2], 'ko', ms=4)
+    ax[2].text(tb + 1.5, 0.20, 'R_s = (5/13)^2 = 0.148', fontsize=8)
+    ax[2].set_xlabel('angle of incidence (deg)'); ax[2].set_ylabel('reflectance')
+    ax[2].set_title('Fresnel reflectance, air to glass (n = 1.5)')
+    ax[2].legend(fontsize=8, loc='upper left'); ax[2].set_xlim(0, 90); ax[2].set_ylim(0, 1)
+    plt.tight_layout()
+    save('L3000-1-polarization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
