@@ -50825,6 +50825,39 @@ def _l2010():
     plt.tight_layout()
     save('L2010-1-shell-model')
 
+@fig('L3006-1-drag')
+def _l3006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Re = np.logspace(-1, 6.5, 600)
+    cd = 24 / Re + 2.6 * (Re / 5) / (1 + (Re / 5)**1.52) + 0.411 * (Re / 263000)**-7.94 / (1 + (Re / 263000)**-8) \
+        + 0.25 * (Re / 1e6) / (1 + Re / 1e6)
+    ax[0].loglog(Re, cd, color=BLUE, lw=2, label='smooth sphere (Morrison fit)')
+    r1 = Re[Re < 10]
+    ax[0].loglog(r1, 24 / r1, color=RED, lw=1.5, ls='--', label='Stokes: 24 / Re')
+    ax[0].axvspan(2e5, 5e5, color=GREY, alpha=0.15)
+    ax[0].text(2.2e4, 0.12, 'drag crisis', fontsize=8)
+    ax[0].set_xlabel('Reynolds number Re = rho v d / mu'); ax[0].set_ylabel('drag coefficient C_D')
+    ax[0].set_title('Sphere: C_D against Re'); ax[0].legend(fontsize=8); ax[0].set_ylim(0.05, 300)
+    g = 9.81; vt = np.sqrt(2 * 80 * g / (1.2 * 0.43))
+    t = np.linspace(0, 20, 400)
+    ax[1].plot(t, vt * np.tanh(g * t / vt), color=BLUE, lw=2, label='quadratic drag: v_t tanh(g t / v_t)')
+    ax[1].plot(t, g * t, color=GREY, lw=1.5, ls='--', label='no drag: g t')
+    ax[1].axhline(vt, color=RED, lw=1, ls=':'); ax[1].text(12, vt + 2, 'v_t = 55.2 m/s', color=RED, fontsize=8)
+    ax[1].plot([10.3], [0.95 * vt], 'ko', ms=4); ax[1].text(10.8, 0.95 * vt - 7, '95 % after 10.3 s', fontsize=8)
+    ax[1].set_xlabel('time (s)'); ax[1].set_ylabel('speed (m/s)'); ax[1].set_ylim(0, 75)
+    ax[1].set_title('Skydiver, m = 80 kg, C_D A = 0.43 m^2'); ax[1].legend(fontsize=8, loc='lower right')
+    v = np.linspace(0, 200, 400) / 3.6
+    Pd = 0.5 * 1.2 * 0.30 * 2.2 * v**3 / 1000
+    Pr = 0.010 * 1500 * g * v / 1000
+    ax[2].plot(v * 3.6, Pd, color=BLUE, lw=2, label='aerodynamic drag (C_D = 0.30, A = 2.2 m^2)')
+    ax[2].plot(v * 3.6, Pr, color=GREEN, lw=2, label='rolling resistance (C_rr = 0.010, 1500 kg)')
+    ax[2].plot(v * 3.6, Pd + Pr, color=RED, lw=1.5, ls='--', label='total')
+    ax[2].plot([100], [8.49], 'ko', ms=4); ax[2].text(104, 6, '8.5 kW at 100 km/h', fontsize=8)
+    ax[2].set_xlabel('speed (km/h)'); ax[2].set_ylabel('power at the wheels (kW)')
+    ax[2].set_title('Car: drag power grows as v^3'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3006-1-drag')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

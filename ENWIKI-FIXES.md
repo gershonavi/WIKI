@@ -4402,3 +4402,8 @@ Status: proposed, not yet edited.
 - Section "Including a spin-orbit interaction": the text says that for j = ℓ + 1/2 "the interaction energy is positive" and for j = ℓ − 1/2 "negative". In nuclei the opposite is true for the energy shift: the j = ℓ + 1/2 level is pushed down (which is why the highest-j level of each oscillator shell intrudes into the shell below). The sentence evidently refers to the sign of ⟨ℓ·s⟩ (ℓ/2 versus −(ℓ+1)/2), and should say so and give the sign of the coupling.
 - The history section credits only Ivanenko–Gapon (1932) and Mayer and Jensen (1949); Elsasser's 1933–34 identification of the magic numbers and Haxel and Suess as Jensen's co-authors (Physical Review 75, 1766, 1949) are missing.
 - Status: proposed, not yet edited.
+
+## 1075. Drag (physics)
+- Section on form drag: the sentence says that behind a blunt body "the pressure recovery is infective"; the intended word is "ineffective".
+- Section "Types": the sentence "There are two types of which are primarily relevant for aircraft" is garbled (a word is missing, e.g. "There are two types of drag that are primarily relevant for aircraft").
+- Status: proposed, not yet edited.
