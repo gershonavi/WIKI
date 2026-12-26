@@ -46672,6 +46672,40 @@ def _xl38():
     plt.tight_layout()
     save('XL38-1-thermal-stress-convection')
 
+@fig('XJ74-1-turbulent-kinetic-energy')
+def _xj74():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(1)
+    n = 2000; t = np.linspace(0, 60, n)
+    # Kolmogorov-like signal: sum of modes with amplitude ~ f^(-5/6)
+    f = np.logspace(-1.3, 1.3, 400)
+    ph = rng.uniform(0, 2*np.pi, f.size)
+    sig = (f**(-1/3))[None, :]*np.cos(2*np.pi*f[None, :]*t[:, None] + ph[None, :])
+    up = sig.sum(1); up = 0.55*up/up.std()
+    U = 5.0
+    ax[0].plot(t, U + up, color=BLUE, lw=0.6, label='u = U + u\'')
+    ax[0].axhline(U, color=RED, label='mean U')
+    ax[0].set_xlabel('time (s)'); ax[0].set_ylabel('streamwise velocity (m/s)'); ax[0].set_title('Reynolds decomposition'); ax[0].legend(fontsize=8)
+    eps = 0.00675; L = 4.0; eta = 8.4e-4
+    kap = np.logspace(-2, 4, 400)
+    E = 1.5*eps**(2/3)*kap**(-5/3)*np.exp(-5.2*((kap*eta)**4 + 0.4**4)**0.25 + 5.2*0.4) * ((kap*L)/np.sqrt((kap*L)**2 + 6.78))**(5/3 + 2)
+    ax[1].loglog(kap, E, color=BLUE)
+    k53 = kap[(kap > 2) & (kap < 100)]
+    ax[1].loglog(k53, 3*1.5*eps**(2/3)*k53**(-5/3), color=RED, ls='--', label='slope -5/3')
+    ax[1].axvline(1/L, color='gray', ls=':'); ax[1].text(1/L*1.1, 1e-7, '1/L', fontsize=8)
+    ax[1].axvline(1/eta, color='gray', ls=':'); ax[1].text(1/eta*1.1, 1e-7, '1/eta', fontsize=8)
+    ax[1].set_ylim(1e-9, 10)
+    ax[1].set_xlabel('wavenumber (1/m)'); ax[1].set_ylabel('E (m^3/s^2)'); ax[1].set_title('Energy spectrum'); ax[1].legend(fontsize=8)
+    z = np.linspace(2, 50, 200); us = 0.3; kv = 0.4
+    P = us**3/(kv*z)
+    ax[2].plot(P*1e3, z, color=BLUE, label='production P')
+    ax[2].plot(-P*1e3, z, color=RED, label='dissipation -eps')
+    ax[2].axvline(0, color='black', lw=0.6)
+    ax[2].plot([6.75], [10], 'ko')
+    ax[2].set_xlabel('budget term (mW/kg)'); ax[2].set_ylabel('height z (m)'); ax[2].set_title('Neutral surface-layer TKE budget'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ74-1-turbulent-kinetic-energy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
