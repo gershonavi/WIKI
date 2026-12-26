@@ -45988,6 +45988,49 @@ def _xn11():
     plt.tight_layout()
     save('XN11-1-electron-hole-liquid')
 
+@fig('XO02-1-neutronization')
+def _xo02():
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hc, me, mu = 197.327, 0.51099895, 1.66054e-24
+    rho = np.logspace(5, 11, 400)
+    for mue, cc, lab in [(1.0, BLUE, 'mu_e = 1 (hydrogen)'), (56/26, RED, 'mu_e = 2.15 (Fe-56)')]:
+        ne = rho/(mue*mu)*1e-39
+        pf = hc*(3*np.pi**2*ne)**(1/3)
+        ax[0].loglog(rho, np.sqrt(pf**2 + me**2), color=cc, label=lab)
+    ax[0].axhline(1.2933, color=BLUE, ls=':', label='p + e -> n threshold, 1.293 MeV')
+    ax[0].axhline(3.7, color=RED, ls=':', label='Fe-56 -> Mn-56 threshold, about 3.7 MeV')
+    ax[0].plot([1.22e7], [1.2933], 'o', color=BLUE); ax[0].plot([7.7e8], [3.7], 'o', color=RED)
+    ax[0].set_xlabel('density (g/cm^3)'); ax[0].set_ylabel('electron Fermi energy incl. rest mass (MeV)')
+    ax[0].set_title('When electrons can enter protons'); ax[0].legend(fontsize=8)
+    x = np.logspace(-2, 2, 400)
+    P = (x*(2*x**2 - 3)*np.sqrt(1 + x**2) + 3*np.arcsinh(x))
+    G = np.gradient(np.log(P), np.log(x))/3
+    ax[1].semilogx(x, G, color=BLUE, label='ideal degenerate electrons')
+    Gn = G - 0.08/(1 + np.exp(-(np.log(x) - np.log(2.3))*4))
+    ax[1].semilogx(x, Gn, color=RED, ls='--', label='with neutronization (schematic)')
+    ax[1].axhline(4/3, color=GREY, ls=':', label='4/3: stability limit')
+    ax[1].set_xlabel('x = p_F / (m_e c)'); ax[1].set_ylabel('adiabatic index dlnP/dlnrho')
+    ax[1].set_title('Softening of the equation of state'); ax[1].legend(fontsize=8)
+    mn, mp = 939.565, 938.272
+    def f(xp, n):
+        kp = hc*(3*np.pi**2*xp*n)**(1/3); kn = hc*(3*np.pi**2*(1 - xp)*n)**(1/3)
+        return np.sqrt(kn**2 + mn**2) - np.sqrt(kp**2 + mp**2) - np.sqrt(kp**2 + me**2)
+    nb = np.logspace(-4, 2, 200)
+    xs = []
+    for n in nb:
+        try:
+            xs.append(brentq(f, 1e-9, 0.5, args=(n,)))
+        except ValueError:
+            xs.append(np.nan)
+    ax[2].semilogx(nb, xs, color=BLUE, label='free n-p-e gas in beta equilibrium')
+    ax[2].axhline(1/9, color=RED, ls='--', label='ultra-relativistic limit 1/9')
+    ax[2].axvline(0.16, color=GREY, ls=':'); ax[2].text(0.18, 0.08, 'n0 = 0.16 fm^-3: x_p = 0.005', fontsize=8)
+    ax[2].set_xlabel('baryon density (fm^-3)'); ax[2].set_ylabel('proton fraction')
+    ax[2].set_title('Proton fraction of neutron-star matter'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XO02-1-neutronization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
