@@ -89,22 +89,31 @@ theorem qw_sheet : (2.79e15 : ℝ) < 4 * Real.pi * (0.067 * me) / hP ^ 2 * (0.01
     4 * Real.pi * (0.067 * me) / hP ^ 2 * (0.010 * eC) < 2.81e15 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
+  have e : 4 * Real.pi * (0.067 * me) / hP ^ 2 * (0.010 * eC)
+      = (4 * (0.067 * me) / hP ^ 2 * (0.010 * eC)) * Real.pi := by ring
+  rw [e]
   unfold me hP eC
-  constructor <;> nlinarith
+  constructor <;> norm_num <;> linarith
 
 /-- `E²/(πħ²v_F²) = 4π E²/(h² v_F²)`. -/
 theorem graphene_n : (7.34e15 : ℝ) < 4 * Real.pi * (0.1 * eC) ^ 2 / (hP ^ 2 * 1e12) ∧
     4 * Real.pi * (0.1 * eC) ^ 2 / (hP ^ 2 * 1e12) < 7.36e15 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
+  have e : 4 * Real.pi * (0.1 * eC) ^ 2 / (hP ^ 2 * 1e12)
+      = (4 * (0.1 * eC) ^ 2 / (hP ^ 2 * 1e12)) * Real.pi := by ring
+  rw [e]
   unfold hP eC
-  constructor <;> nlinarith
+  constructor <;> norm_num <;> linarith
 
 theorem photon_count : (4.02e11 : ℝ) < 8 * Real.pi * 1e-6 * 1e-9 / (5e-7) ^ 4 ∧
     8 * Real.pi * 1e-6 * 1e-9 / (5e-7 : ℝ) ^ 4 < 4.03e11 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
-  constructor <;> nlinarith
+  have e : 8 * Real.pi * 1e-6 * 1e-9 / (5e-7 : ℝ) ^ 4 = (8 * 1e-6 * 1e-9 / (5e-7 : ℝ) ^ 4) * Real.pi := by
+    ring
+  rw [e]
+  constructor <;> norm_num <;> linarith
 
 /-- Measured Sommerfeld coefficient of copper, J/(mol K²). -/
 axiom gamma_Cu : ℝ
