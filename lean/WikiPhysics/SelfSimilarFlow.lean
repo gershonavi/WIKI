@@ -26,10 +26,10 @@ theorem stokes_ode (C η : ℝ) :
   have h := ((hasDerivAt_pow 2 η).neg.exp).const_mul C
   convert h using 1
   first
-  | ring
+  | (simp only [Pi.neg_apply]; ring)
+  | (simp only [Pi.neg_apply, Nat.cast_ofNat]; ring)
   | (simp; ring)
-  | (norm_num; ring)
-  | norm_num
+  | simp
 
 theorem energy_inversion (R ξ E t ρ : ℝ) (hξ : ξ ≠ 0) (ht : t ≠ 0) (hρ : ρ ≠ 0)
     (hR : R ^ 5 = ξ ^ 5 * E * t ^ 2 / ρ) : E = ρ * R ^ 5 / (ξ ^ 5 * t ^ 2) := by
