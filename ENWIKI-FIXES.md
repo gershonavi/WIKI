@@ -3684,3 +3684,7 @@ Status: proposed, not yet edited.
 ## 905. Электронная температура
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 906. Размагничивающий фактор
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

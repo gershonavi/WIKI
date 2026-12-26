@@ -44354,6 +44354,36 @@ def _xk29():
     plt.tight_layout()
     save('XK29-1-electron-temperature')
 
+@fig('XJ52-1-demagnetizing-factor')
+def _xj52():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def Nz(m):
+        if m > 1:
+            s = np.sqrt(m*m - 1); return (m/s*np.arccosh(m) - 1)/(m*m - 1)
+        if m < 1:
+            s = np.sqrt(1 - m*m); return (1 - m/s*np.arccos(m))/(1 - m*m)
+        return 1/3
+    ms = np.logspace(-2, 2, 300)
+    ax[0].semilogx(ms, [Nz(m) for m in ms], color=BLUE, label='N_z (along symmetry axis)')
+    ax[0].semilogx(ms, [(1 - Nz(m))/2 for m in ms], color=RED, label='N_x = N_y')
+    ax[0].plot([1, 2], [1/3, 0.1736], 'o', color=BLUE)
+    ax[0].set_xlabel('aspect ratio m = c / a'); ax[0].set_ylabel('N'); ax[0].set_title('Ellipsoid of revolution'); ax[0].legend(fontsize=8)
+    N = np.logspace(-4, 0, 200)
+    ax[1].loglog(N, 1000/(1 + N*1000), color=BLUE, label='chi_eff, chi = 1000')
+    ax[1].loglog(N, 1/N, color='gray', ls=':', label='1 / N')
+    ax[1].set_xlabel('demagnetizing factor N'); ax[1].set_ylabel('apparent susceptibility'); ax[1].set_title('Shape limits the response'); ax[1].legend(fontsize=8)
+    x = np.linspace(-2.5, 2.5, 300); X, Z = np.meshgrid(x, x)
+    r = np.sqrt(X**2 + Z**2); R = 1.0
+    # superconducting sphere: outside field = uniform + dipole with moment -1/2 R^3 H0
+    Bz = np.where(r < R, 0, 1 - 0.5*R**3*(3*Z**2/r**2 - 1)/r**3)
+    Bx = np.where(r < R, 0, -1.5*R**3*X*Z/r**5)
+    ax[2].streamplot(X, Z, Bx, Bz, density=1.2, color=np.sqrt(Bx**2 + Bz**2), cmap='viridis')
+    ax[2].add_patch(plt.Circle((0, 0), R, color='lightgray'))
+    ax[2].text(1.05, 0.05, 'B = 1.5 B0', fontsize=8, color=RED)
+    ax[2].set_aspect('equal'); ax[2].set_title('Superconducting sphere in a uniform field'); ax[2].set_xlabel('x / R'); ax[2].set_ylabel('z / R')
+    plt.tight_layout()
+    save('XJ52-1-demagnetizing-factor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
