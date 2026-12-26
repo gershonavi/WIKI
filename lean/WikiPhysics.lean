@@ -959,3 +959,4 @@ import WikiPhysics.BufferLayer
 import WikiPhysics.DeltaDoping
 import WikiPhysics.AmpereShellTheorem
 import WikiPhysics.ThetaTauPuzzle
+import WikiPhysics.ElectroacousticAnalogies
