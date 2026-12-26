@@ -3932,3 +3932,7 @@ Status: proposed, not yet edited.
 ## 967. Теорема Росселанда
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 968. Миллислабое взаимодействие
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

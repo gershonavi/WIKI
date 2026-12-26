@@ -46210,6 +46210,28 @@ def _xo04():
     plt.tight_layout()
     save('XO04-1-rosseland-theorem')
 
+@fig('XJ67-1-milliweak')
+def _xj67():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['millistrong', 'milliweak (dim.)', 'milliweak (supp.)', 'superweak', 'Standard Model']
+    vals = [1e-20, 2.2e-22, 1e-24, 1e-29, 1e-31]
+    cols = [RED, RED, RED, GREEN, GREEN]
+    ax[0].barh(range(5), vals, left=1e-33, color=cols)
+    ax[0].axvline(1.8e-26, color='black', ls='--', label='limit 1.8e-26 (2020)')
+    ax[0].set_xscale('log'); ax[0].set_xlim(1e-33, 1e-18)
+    ax[0].set_yticks(range(5)); ax[0].set_yticklabels(names, fontsize=8); ax[0].invert_yaxis()
+    ax[0].set_xlabel('neutron EDM estimate (e cm)'); ax[0].set_title('Model estimates vs experiment'); ax[0].legend(fontsize=8)
+    yrs = [1957, 1999, 2006, 2020]; lim = [5e-20, 6.3e-26, 2.9e-26, 1.8e-26]
+    ax[1].semilogy(yrs, lim, 'o-', color=BLUE)
+    ax[1].set_xlabel('year'); ax[1].set_ylabel('upper limit on |d_n| (e cm)'); ax[1].set_title('Neutron EDM limits')
+    eta = np.logspace(-6, -1, 100)
+    ax[2].loglog(eta, 2.16e-19*eta, color=BLUE, label='d_n ~ e G_F m_n eta')
+    ax[2].axhline(1.8e-26, color='black', ls='--', label='2020 limit')
+    ax[2].axvline(3.2e-3, color=RED, ls=':', label='eta needed for epsilon')
+    ax[2].set_xlabel('relative CP-violating strength eta'); ax[2].set_ylabel('d_n (e cm)'); ax[2].set_title('Dimensional estimate'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ67-1-milliweak')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
