@@ -44205,6 +44205,37 @@ def _xl13():
     plt.tight_layout()
     save('XL13-1-spread-f')
 
+@fig('XK27-1-wannier-mott-exciton')
+def _xk27():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Eg, Ry = 2.1720, 0.092
+    E = np.linspace(2.135, 2.178, 3000)
+    spec = np.zeros_like(E)
+    for n in range(2, 26):
+        En = Eg - Ry/n**2; w = 0.00004 + 0.0002/n**2
+        spec += (1/n**3)*w**2/((E - En)**2 + w**2)
+    ax[0].plot(E*1000, spec/spec.max(), color=BLUE)
+    for n in [2, 3, 4, 5]:
+        ax[0].annotate('n = %d' % n, (1000*(Eg - Ry/n**2), 1.02*(1/n**3)/(1/8)), fontsize=7, ha='center')
+    ax[0].axvline(Eg*1000, color=GREY, ls=':'); ax[0].text(Eg*1000 - 7, 0.6, 'band gap', fontsize=8)
+    ax[0].set_xlabel('photon energy (meV)'); ax[0].set_ylabel('absorption (model, strength 1/n^3)')
+    ax[0].set_title('Rydberg series, Cu2O-like: E_n = E_g - 92 meV / n^2'); ax[0].set_ylim(0, 1.2)
+    Ryh = 13.605693; mats = [('GaAs', 0.0591, 12.9, 4.2), ('GaN', 0.18, 9.5, 25.0), ('CdS', 0.16, 8.9, 28.0), ('ZnO', 0.24, 8.1, 60.0), ('Cu2O', 0.38, 7.5, 92.0)]
+    x = np.array([m[1]/m[2]**2 for m in mats])
+    ax[1].loglog(x, Ryh*x*1000, 's', color=BLUE, label='hydrogen model Ry mu / eps^2')
+    ax[1].loglog(x, [m[3] for m in mats], 'o', color=RED, label='approximate measured values')
+    for (nm, mu, ep, me), xx in zip(mats, x):
+        off = {'GaN': (-30, 6), 'CdS': (6, -12)}.get(nm, (5, -10))
+        ax[1].annotate(nm, (xx, Ryh*xx*1000), xytext=off, textcoords='offset points', fontsize=8)
+    xs = np.logspace(-3.6, -1.8, 10); ax[1].loglog(xs, Ryh*xs*1000, color=GREY, lw=0.8)
+    ax[1].set_xlabel('mu / eps^2  (mu in units of m_e)'); ax[1].set_ylabel('binding energy (meV)'); ax[1].set_title('Exciton binding energy scaling'); ax[1].legend(fontsize=8)
+    n = np.arange(1, 6)
+    ax[2].plot(n, -1/n**2, 'o-', color=BLUE, label='3D: -Ry*/n^2')
+    ax[2].plot(n, -1/(n - 0.5)**2, 's-', color=RED, label='2D: -Ry*/(n - 1/2)^2')
+    ax[2].set_xlabel('n'); ax[2].set_ylabel('E_n / Ry*'); ax[2].set_title('Strict 2D: ground state bound 4 times stronger'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK27-1-wannier-mott-exciton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
