@@ -52282,6 +52282,32 @@ def _l1010():
     plt.tight_layout()
     save('L1010-1-high-tc')
 
+@fig('L5017-1-polarizability')
+def _l5017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(1e-3, 10, 400)
+    a.plot(x, 1/np.tanh(x) - 1/x, color=BLUE, lw=2, label='Langevin: coth a - 1/a')
+    a.plot(x, x/3, color=RED, ls='--', label='linear: a / 3')
+    a.set_ylim(0, 1.1); a.set_xlabel('a = p0 E / kT'); a.set_ylabel('<cos theta>'); a.set_title('Orientational polarisation')
+    a.legend(fontsize=8)
+    a = ax[1]
+    els = ['He', 'Ne', 'Ar', 'Kr', 'Xe', 'H', 'Li', 'Na', 'K', 'Cs']
+    vals = [0.205, 0.39, 1.64, 2.48, 4.04, 0.667, 24.3, 24.1, 43.4, 59.4]
+    cols = [BLUE]*5 + [GREEN] + [RED]*4
+    a.bar(range(len(els)), vals, color=cols)
+    a.set_yscale('log'); a.set_xticks(range(len(els))); a.set_xticklabels(els)
+    a.set_ylabel("polarizability volume (A^3, approx.)"); a.set_title('Noble gases (blue), H, alkali metals (red)')
+    a = ax[2]
+    f = np.logspace(6, 17, 600)
+    eps = 1 + 1.0/(1 + (f/2e10)**2) * 75 + 1.5/(1 + (f/1e13)**4) + 0.8/(1 + (f/2e15)**4)
+    a.semilogx(f, eps, color=BLUE, lw=2)
+    a.text(1e8, 60, 'orientational', fontsize=8); a.text(3e11, 6, 'ionic', fontsize=8); a.text(3e13, 3.5, 'electronic', fontsize=8)
+    a.set_yscale('log'); a.set_xlabel('frequency (Hz)'); a.set_ylabel('relative permittivity (schematic)')
+    a.set_title('Polarisation mechanisms vs frequency (schematic)')
+    plt.tight_layout()
+    save('L5017-1-polarizability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

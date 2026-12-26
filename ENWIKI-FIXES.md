@@ -4597,3 +4597,7 @@ Status: proposed, not yet edited.
 - The 2006 Hosono entry quotes 56 K, but the 2006 discovery (LaFePO) was at about 4 K; the 55–56 K values belong to 2008 rare-earth iron arsenides.
 - Mercury's critical temperature is given as 4.15 K in one table and as 3 K in another.
 - Status: proposed, not yet edited.
+
+## 1116. Polarizability
+- No errors found.
+- Status: proposed, not yet edited.
