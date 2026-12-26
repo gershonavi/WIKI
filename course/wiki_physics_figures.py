@@ -52146,6 +52146,43 @@ def _l2018():
     plt.tight_layout()
     save('L2018-1-gut')
 
+@fig('L1013-1-virasoro')
+def _l1013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    m = np.arange(-5, 6)
+    a.bar(m, (m ** 3 - m) / 12.0, color=[GREEN if abs(k) <= 1 else BLUE for k in m])
+    for k in m:
+        a.text(k, (k ** 3 - k) / 12.0 + (0.4 if k >= 0 else -0.9), '%g' % ((k ** 3 - k) / 12.0), ha='center', fontsize=8)
+    a.axhline(0, color='k', lw=0.8)
+    a.set_xlabel('m'); a.set_ylabel('(m^3 - m) / 12  (coefficient of c in [L_m, L_-m])')
+    a.set_title('Central term vanishes for m = 0, +-1: sl(2) subalgebra'); a.set_xticks(m)
+    b = ax[1]
+    c = np.linspace(0, 1.2, 400)
+    disc = np.maximum((2 * (c - 5)) ** 2 - 4 * 16 * c, 0)
+    hp = (-(2 * (c - 5)) + np.sqrt(disc)) / 32
+    hm = (-(2 * (c - 5)) - np.sqrt(disc)) / 32
+    b.plot(c, hp, color=BLUE, lw=2, label='level-2 null vector: h_+(c)')
+    b.plot(c, hm, color=RED, lw=2, label='level-2 null vector: h_-(c)')
+    b.axhline(0, color='gray', lw=1, label='h = 0 (L_-1 |0> is null)')
+    for cc, hs, lab in [(0.5, [0.5, 1 / 16], 'Ising c = 1/2'), (0.7, [7 / 16, 0.1], 'tricritical Ising c = 7/10')]:
+        for hh in hs:
+            b.plot(cc, hh, 'ko')
+        b.annotate(lab, (cc, max(hs)), textcoords='offset points', xytext=(5, 8), fontsize=8)
+    b.set_xlabel('central charge c'); b.set_ylabel('highest weight h')
+    b.set_title('Kac determinant at level 2: where it vanishes'); b.legend(fontsize=7.5, loc='upper right'); b.set_ylim(-0.05, 1.3)
+    d = ax[2]
+    mm = np.arange(2, 21)
+    cm = 1 - 6 / (mm * (mm + 1))
+    d.plot(mm, cm, 'o-', color=BLUE, label='unitary minimal models c = 1 - 6 / (m (m + 1))')
+    d.axhline(1, color='k', ls='--', lw=1, label='c = 1: free boson')
+    for k, lab in [(3, 'Ising 1/2'), (4, 'tricritical Ising 7/10'), (5, '3-state Potts 4/5')]:
+        d.annotate(lab, (k, 1 - 6 / (k * (k + 1))), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    d.set_xlabel('m'); d.set_ylabel('central charge c'); d.set_ylim(-0.05, 1.08)
+    d.set_title('Unitary representations with c < 1'); d.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L1013-1-virasoro')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

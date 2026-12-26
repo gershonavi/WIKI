@@ -4579,3 +4579,7 @@ Status: proposed, not yet edited.
 - The proton-lifetime figures of 6×10³⁹ and 1.4×10³⁶ years are calculated theoretical upper values, but the wording ("maximum upper limit") reads as if they were experimental limits.
 - The group described as 4×4 quaternionic matrices is called Sp(8) and, in the same sentence, Sp(4) "in the article symplectic group"; one naming convention should be used.
 - Status: proposed, not yet edited.
+
+## 1112. Virasoro algebra
+- No errors found.
+- Status: proposed, not yet edited.
