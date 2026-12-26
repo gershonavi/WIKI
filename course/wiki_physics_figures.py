@@ -51744,6 +51744,87 @@ def _l3007():
     plt.tight_layout()
     save('L3007-1-gauge')
 
+@fig('L3011-1-fem')
+def _l3011():
+    import matplotlib.tri as mtri
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) 1D, -u'' = 1, N = 4
+    x = np.linspace(0, 1, 400)
+    ax[0].plot(x, x * (1 - x) / 2, color=GREY, lw=2, ls='--', label='exact: x (1 - x) / 2')
+    xn = np.linspace(0, 1, 5); un = xn * (1 - xn) / 2
+    ax[0].plot(xn, un, 'o-', color=BLUE, lw=2, label='finite elements, 4 linear elements')
+    for i in range(1, 4):
+        hat = np.clip(1 - np.abs(x - xn[i]) * 4, 0, None)
+        ax[0].plot(x, 0.03 * hat, color=GREEN, lw=1)
+    ax[0].text(0.02, 0.034, 'hat functions (scaled)', fontsize=8, color=GREEN)
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('u(x)')
+    ax[0].set_title('-u" = 1, u(0) = u(1) = 0: exact at the nodes'); ax[0].legend(fontsize=8, loc='upper right')
+    ax[0].set_ylim(0, 0.16)
+    # (b) convergence for -u'' = pi^2 sin(pi x)
+    hs, emid, egrad = [], [], []
+    for N in [4, 8, 16, 32, 64, 128]:
+        h = 1.0 / N; xn = np.linspace(0, 1, N + 1)
+        K = (np.diag(2 * np.ones(N - 1)) - np.diag(np.ones(N - 2), 1) - np.diag(np.ones(N - 2), -1)) / h
+        # exact load: integral of pi^2 sin(pi x) * hat_i
+        xi = xn[1:-1]
+        F = (2 - 2 * np.cos(np.pi * h)) / h * np.sin(np.pi * xi)
+        U = np.linalg.solve(K, F)
+        Uf = np.concatenate([[0], U, [0]])
+        xm = (xn[:-1] + xn[1:]) / 2
+        emid.append(np.max(np.abs(np.sin(np.pi * xm) - (Uf[:-1] + Uf[1:]) / 2)))
+        slope = np.diff(Uf) / h
+        egrad.append(np.max(np.abs(np.pi * np.cos(np.pi * xm) - slope)))
+        hs.append(h)
+    hs = np.array(hs)
+    ax[1].loglog(hs, emid, 'o-', color=BLUE, lw=2, label='max error of u (midpoints)')
+    ax[1].loglog(hs, egrad, 's-', color=RED, lw=2, label="error of u' at midpoints (superconvergent)")
+    ax[1].loglog(hs, hs**2, color=GREY, ls=':', label='slope 2')
+    ax[1].loglog(hs, hs, color=GREY, ls='--', label='slope 1 (generic energy-norm rate)')
+    ax[1].set_xlabel('element size h'); ax[1].set_ylabel('error')
+    ax[1].set_title('Convergence, -u" = pi^2 sin(pi x)'); ax[1].legend(fontsize=8)
+    # (c) 2D Poisson on an L-shaped domain
+    n = 12
+    g = np.linspace(-1, 1, 2 * n + 1)
+    X, Y = np.meshgrid(g, g)
+    keep = ~((X > 1e-9) & (Y > 1e-9))
+    idx = -np.ones(X.shape, dtype=int); pts = []
+    for i in range(X.shape[0]):
+        for j in range(X.shape[1]):
+            if keep[i, j]:
+                idx[i, j] = len(pts); pts.append((X[i, j], Y[i, j]))
+    pts = np.array(pts); tris = []
+    for i in range(X.shape[0] - 1):
+        for j in range(X.shape[1] - 1):
+            a, b, c, d = idx[i, j], idx[i, j + 1], idx[i + 1, j], idx[i + 1, j + 1]
+            if min(a, b, c, d) < 0: continue
+            cx = (X[i, j] + X[i, j + 1]) / 2; cy = (Y[i, j] + Y[i + 1, j]) / 2
+            if cx > 0 and cy > 0: continue
+            tris.append((a, b, d)); tris.append((a, d, c))
+    tris = np.array(tris); M = len(pts)
+    Kg = np.zeros((M, M)); Fg = np.zeros(M)
+    for t in tris:
+        P = pts[t]
+        B = np.array([[P[1, 0] - P[0, 0], P[2, 0] - P[0, 0]], [P[1, 1] - P[0, 1], P[2, 1] - P[0, 1]]])
+        area = abs(np.linalg.det(B)) / 2
+        G = np.linalg.inv(B).T @ np.array([[-1, 1, 0], [-1, 0, 1]])
+        Ke = area * G.T @ G
+        for a_ in range(3):
+            Fg[t[a_]] += area / 3
+            for b_ in range(3):
+                Kg[t[a_], t[b_]] += Ke[a_, b_]
+    bnd = np.array([abs(p[0]) > 1 - 1e-9 or abs(p[1]) > 1 - 1e-9 or (p[0] > -1e-9 and p[1] > -1e-9) for p in pts])
+    inner = ~bnd
+    U = np.zeros(M)
+    U[inner] = np.linalg.solve(Kg[np.ix_(inner, inner)], Fg[inner])
+    tri = mtri.Triangulation(pts[:, 0], pts[:, 1], tris)
+    cs = ax[2].tripcolor(tri, U, shading='gouraud', cmap='viridis')
+    ax[2].triplot(tri, color='white', lw=0.3)
+    fig_.colorbar(cs, ax=ax[2], label='u')
+    ax[2].set_aspect('equal'); ax[2].set_title('L-shaped domain: -Lap u = 1, %d triangles' % len(tris), fontsize=10)
+    ax[2].set_xlabel('x'); ax[2].set_ylabel('y')
+    plt.tight_layout()
+    save('L3011-1-fem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

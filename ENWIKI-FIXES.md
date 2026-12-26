@@ -4528,3 +4528,7 @@ Status: proposed, not yet edited.
 ## 1100. Gauge fixing
 - In the discussion of gauge fixing in other algebraic settings, the sentence containing "This applies regularly in higher algebras ... Clifford Algebra and as it is regularly" is garbled and has no clear meaning; it should be rewritten or removed.
 - Status: proposed, not yet edited.
+
+## 1101. Finite element method
+- Section on variants, "Augmented finite element method": the sentence containing "as PuM stated" is garbled; "PuM" (partition of unity method) is used as if it were an author, and the sentence lacks the context needed to parse it. It should be rewritten.
+- Status: proposed, not yet edited.
