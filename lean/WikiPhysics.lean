@@ -1150,3 +1150,4 @@ import WikiPhysics.Piezoelectricity
 import WikiPhysics.CyclotronFrequency
 import WikiPhysics.EnergyBand
 import WikiPhysics.ActiveGalacticNucleus
+import WikiPhysics.EffectiveFieldTheory
