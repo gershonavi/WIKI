@@ -3976,3 +3976,7 @@ Status: proposed, not yet edited.
 ## 978. Спиновая асимметрия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 979. Приземный слой атмосферы
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

@@ -46506,6 +46506,29 @@ def _xj70():
     plt.tight_layout()
     save('XJ70-1-spin-asymmetry')
 
+@fig('XL35-1-surface-layer')
+def _xl35():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.logspace(-0.7, 2, 300)
+    for z0, c, lab in [(0.0002, BLUE, 'sea, z0 = 0.2 mm'), (0.1, GREEN, 'crops, z0 = 10 cm'), (1.0, RED, 'suburb, z0 = 1 m')]:
+        u = 0.4 / 0.4 * np.log(z / z0); m = z > z0
+        ax[0].plot(u[m], z[m], color=c, lw=2, label=lab)
+    ax[0].set_yscale('log'); ax[0].set_xlabel('wind speed (m/s), u* = 0.4 m/s'); ax[0].set_ylabel('height (m)')
+    ax[0].plot([4.605], [10], 'ko'); ax[0].text(4.8, 8, '10 m: 4.6 m/s', fontsize=8)
+    ax[0].set_title('Logarithmic wind profile'); ax[0].legend(fontsize=8)
+    zeta = np.linspace(-2, 1, 300)
+    phi = np.where(zeta < 0, (1 - 16 * zeta)**-0.25, 1 + 5 * zeta)
+    ax[1].plot(zeta, phi, color=BLUE, lw=2)
+    ax[1].axvline(0, color='gray', ls=':'); ax[1].text(-1.9, 2.5, 'unstable (day)', fontsize=8); ax[1].text(0.2, 2.5, 'stable (night)', fontsize=8)
+    ax[1].set_xlabel('z / L (Monin-Obukhov)'); ax[1].set_ylabel('dimensionless shear phi_m'); ax[1].set_title('Businger-Dyer similarity functions')
+    us = np.linspace(0.05, 0.6, 200)
+    for F, c in [(0.05, BLUE), (0.1, GREEN), (0.2, RED)]:
+        ax[2].plot(us, -us**3 * 300 / (0.4 * 9.81 * F), color=c, lw=2, label='heat flux %.2f K m/s' % F)
+    ax[2].plot([0.3], [-20.6], 'ko'); ax[2].text(0.32, -25, 'L = -20.6 m', fontsize=8)
+    ax[2].set_xlabel('friction velocity u* (m/s)'); ax[2].set_ylabel('Obukhov length L (m)'); ax[2].set_title('Obukhov length (convective)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL35-1-surface-layer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
