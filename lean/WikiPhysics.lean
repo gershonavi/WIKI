@@ -987,3 +987,4 @@ import WikiPhysics.Helmholtzian
 import WikiPhysics.GeomagneticTrap
 import WikiPhysics.ThreeMomentEquation
 import WikiPhysics.Superinjection
+import WikiPhysics.InertialOscillations
