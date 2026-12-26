@@ -13,7 +13,7 @@ are quoted constants, our inputs.
 * **Unit conversion** `α = 4πε₀ α'`: for hydrogen, between `7.42 × 10⁻⁴¹` and `7.43 × 10⁻⁴¹ C m²/V`.
 * **Orientational (Langevin–Debye) polarizability** `p²/(3k_BT)` of water at 300 K: between
   `3.07 × 10⁻³⁹` and `3.09 × 10⁻³⁹ C m²/V`.
-* **Small-field condition**: `pE/(k_BT)` for `E = 10⁵ V/m` is below `10⁻⁴`, justifying the
+* **Small-field condition**: `pE/(k_BT)` for `E = 10⁵ V/m` is below `2 × 10⁻⁴`, justifying the
   linear expansion `⟨cos θ⟩ ≈ pE/(3k_BT)`.
 * **Debye equation** is linear in `1/T`: `A + B/T` evaluated at two temperatures recovers
   `B` from the slope (symbolic).
@@ -41,7 +41,7 @@ def pWater : ℝ := 1.8546 * 3.33564e-30
 theorem orientational : 3.07e-39 < pWater ^ 2 / (3 * kB * 300) ∧ pWater ^ 2 / (3 * kB * 300) < 3.09e-39 := by
   unfold pWater kB; constructor <;> norm_num
 
-theorem small_field : pWater * 1e5 / (kB * 300) < 1e-4 := by
+theorem small_field : pWater * 1e5 / (kB * 300) < 2e-4 := by
   unfold pWater kB; norm_num
 
 theorem debye_slope (A B T₁ T₂ : ℝ) (h₁ : T₁ ≠ 0) (h₂ : T₂ ≠ 0) (h : 1 / T₁ - 1 / T₂ ≠ 0) :
