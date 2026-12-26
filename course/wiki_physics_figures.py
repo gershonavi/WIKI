@@ -50517,6 +50517,56 @@ def _l1005():
     plt.tight_layout()
     save('L1005-1-lattice-qcd')
 
+@fig('L4004-1-anisotropy')
+def _l4004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5.2))
+    # panel 1: calcite index surfaces
+    no, ne = 1.6584, 1.4864
+    t = np.linspace(0, 2 * np.pi, 600)
+    ax[0].plot(no * np.sin(t), no * np.cos(t), color=BLUE, lw=2, label='ordinary ray: n_o = 1.6584 (sphere)')
+    nt = 1 / np.sqrt(np.cos(t)**2 / no**2 + np.sin(t)**2 / ne**2)
+    ax[0].plot(nt * np.sin(t), nt * np.cos(t), color=RED, lw=2, label='extraordinary ray: n(theta) (ellipse)')
+    ax[0].annotate('', xy=(0, 1.9), xytext=(0, -1.9), arrowprops=dict(arrowstyle='->', color='0.4'))
+    ax[0].text(-0.75, 1.75, 'optic axis', fontsize=8)
+    th = np.radians(45); n45 = 1 / np.sqrt(np.cos(th)**2 / no**2 + np.sin(th)**2 / ne**2)
+    ax[0].plot([0, n45 * np.sin(th)], [0, n45 * np.cos(th)], color=INK, lw=1)
+    ax[0].plot(n45 * np.sin(th), n45 * np.cos(th), 'ko')
+    ax[0].text(n45 * np.sin(th) + 0.05, n45 * np.cos(th) + 0.05, 'n(45 deg) = %.4f' % n45, fontsize=8)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-2.2, 2.2); ax[0].set_ylim(-2.0, 2.9)
+    ax[0].set_title('Calcite: refractive index vs direction'); ax[0].legend(fontsize=8, loc='upper center')
+    ax[0].set_xlabel('n sin(theta)'); ax[0].set_ylabel('n cos(theta)')
+    # panel 2: Young's modulus in the (1-10) plane for cubic crystals
+    def Edir(C11, C12, C44, ang):
+        D = (C11 - C12) * (C11 + 2 * C12); S11 = (C11 + C12) / D; S12 = -C12 / D; S44 = 1 / C44
+        # direction in (1-10) plane: [sin(a)/sqrt2, sin(a)/sqrt2, cos(a)], a from [001]
+        l = np.sin(ang) / np.sqrt(2); m = l; n = np.cos(ang)
+        G = l**2 * m**2 + m**2 * n**2 + n**2 * l**2
+        return 1 / (S11 - 2 * (S11 - S12 - S44 / 2) * G)
+    a = np.linspace(0, 2 * np.pi, 720)
+    for name, C, col in [('copper (A = 3.2)', (168.4, 121.4, 75.4), RED), ('aluminium (A = 1.2)', (106.8, 60.7, 28.2), GREEN),
+                         ('tungsten / 4 (A = 1.01)', (523.3 / 4, 204.5 / 4, 160.7 / 4), BLUE)]:
+        E = Edir(*C, a)
+        ax[1].plot(E * np.sin(a), E * np.cos(a), color=col, lw=2, label=name)
+    for ang, lab in [(0, '[001]'), (np.arccos(1 / np.sqrt(3)), '[111]'), (np.pi / 2, '[110]')]:
+        ax[1].plot([0, 230 * np.sin(ang)], [0, 230 * np.cos(ang)], color='0.6', lw=0.8, ls=':')
+        ax[1].text(235 * np.sin(ang), 235 * np.cos(ang), lab, fontsize=8)
+    ax[1].set_aspect('equal'); ax[1].set_xlim(-250, 270); ax[1].set_ylim(-250, 260)
+    ax[1].set_title("Young's modulus (GPa) by direction, (1-10) plane"); ax[1].legend(fontsize=8, loc='lower left')
+    # panel 3: diffusion tensors and fractional anisotropy
+    def FA(l):
+        l = np.array(l); return np.sqrt(0.5) * np.sqrt(((l[0]-l[1])**2 + (l[1]-l[2])**2 + (l[2]-l[0])**2)) / np.sqrt((l**2).sum())
+    cases = [((3.0, 3.0, 3.0), 'free water / CSF'), ((1.0, 0.8, 0.7), 'grey matter'), ((1.7, 0.3, 0.3), 'white matter tract')]
+    for i, (lam, lab) in enumerate(cases):
+        x0 = 2.6 * i
+        ax[2].add_patch(plt.matplotlib.patches.Ellipse((x0, 0), 2 * np.sqrt(lam[0]) * 0.6, 2 * np.sqrt(lam[1]) * 0.6,
+                                                        color=[BLUE, GREEN, RED][i], alpha=0.5))
+        ax[2].text(x0, -1.6, lab + '\nFA = %.2f' % FA(lam), ha='center', fontsize=9)
+        ax[2].text(x0, 1.35, 'eigenvalues\n%.1f, %.1f, %.1f' % lam, ha='center', fontsize=8)
+    ax[2].set_xlim(-1.4, 6.6); ax[2].set_ylim(-2.2, 2.1); ax[2].set_aspect('equal'); ax[2].axis('off')
+    ax[2].set_title('Diffusion ellipses and fractional anisotropy (1e-3 mm^2/s)')
+    plt.tight_layout()
+    save('L4004-1-anisotropy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

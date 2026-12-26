@@ -4367,3 +4367,7 @@ Status: proposed, not yet edited.
 - The lead says lattice QCD is "a way to solve the theory exactly from first principles, without any assumptions", while the article itself later lists the approximations every calculation needs (finite lattice spacing and volume, extrapolation in quark masses, quenching in older work). The claim should be qualified (systematically improvable, not exact).
 - The statement that the methods apply in condensed matter physics carries a "citation needed" tag and no source.
 - Status: proposed, not yet edited.
+
+## 1068. Anisotropy
+- Section "Materials science and engineering", on the tensorial anisotropy index: "takes into consideration all the 27 components of the fully anisotropic stiffness tensor". The fourth-rank stiffness tensor has 3^4 = 81 components, of which 21 are independent for the most general (triclinic) elastic material; "27" is neither number.
+- Status: proposed, not yet edited.
