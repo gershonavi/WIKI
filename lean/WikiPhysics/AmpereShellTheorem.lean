@@ -49,7 +49,9 @@ theorem centre_value : (6.28e-5:ℝ) < 4 * π * 1e-7 * 10 / (2 * 0.1) ∧
     4 * π * 1e-7 * 10 / (2 * 0.1) < 6.29e-5 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
-  constructor <;> nlinarith
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
 
 /-- The shell potential jumps by exactly I across the shell (Ω jumps by 4π). -/
 theorem potential_jump (I Ω : ℝ) : I * (Ω + 4 * π) / (4 * π) - I * Ω / (4 * π) = I := by
