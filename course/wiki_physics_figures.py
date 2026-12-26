@@ -44407,6 +44407,30 @@ def _xm10():
     plt.tight_layout()
     save('XM10-1-galton-whistle')
 
+@fig('XL15-1-retarded-potential')
+def _xl15():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 10, 500)
+    q = np.where((t > 1) & (t < 2), 1.0, 0.0)
+    for r, c in [(0, 'k'), (3, BLUE), (6, RED)]:
+        ax[0].plot(t, np.where((t - r > 1) & (t - r < 2), 1.0, 0.0) / max(r, 1) + 0 * t, color=c, lw=2, label='r = %d (c = 1)' % r if r else 'source q(t)')
+    ax[0].set_xlabel('time'); ax[0].set_ylabel('phi (arb.)'); ax[0].set_title('Signal arrives after r / c'); ax[0].legend(fontsize=8)
+    A = ax[1]
+    tt = np.linspace(-10, 0, 100)
+    A.plot(0.5 * tt, tt, color=RED, lw=2, label='charge worldline, v = 0.5 c')
+    A.plot([-4, 4], [-8, 0], color=BLUE, lw=1.5, ls='--', label='past light cone of observer')
+    A.plot([4], [0], 'ko'); A.text(4.1, 0.1, 'observer (x = 4, t = 0)', fontsize=8)
+    A.plot([-4], [-8], 'o', color=GREEN); A.text(-3.7, -8.4, 'retarded point (R_ret = 8)', fontsize=8, color=GREEN); A.plot([0], [0], 's', color=RED); A.text(0.2, -0.6, 'present position (distance 4)', fontsize=8, color=RED)
+    A.set_xlabel('x'); A.set_ylabel('c t'); A.set_title('Retarded time on the axis'); A.legend(fontsize=8, loc='upper left')
+    kr = np.logspace(-1.5, 1.5, 300)
+    ax[2].loglog(kr, 1 / kr**3, color=BLUE, lw=2, label='static (quasi-static) term ~ 1/r^3')
+    ax[2].loglog(kr, 1 / kr**2, color=GREEN, lw=2, label='induction term ~ 1/r^2')
+    ax[2].loglog(kr, 1 / kr, color=RED, lw=2, label='radiation term ~ 1/r')
+    ax[2].axvline(1, color='gray', ls=':'); ax[2].text(1.1, 1e3, 'k r = 1 (r = lambda / 2 pi)', fontsize=8)
+    ax[2].set_xlabel('k r'); ax[2].set_ylabel('relative field magnitude'); ax[2].set_title('Oscillating dipole: near and far zones'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL15-1-retarded-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

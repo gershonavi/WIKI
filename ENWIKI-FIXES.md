@@ -3692,3 +3692,7 @@ Status: proposed, not yet edited.
 ## 907. Свисток Гальтона
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: no edit proposed.
+
+## 908. Запаздывание потенциала
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
