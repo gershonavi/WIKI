@@ -46979,6 +46979,53 @@ def _xp00():
     plt.tight_layout()
     save('XP00-1-water-vapor-pressure')
 
+@fig('XP01-1-zeroth-law')
+def _xp01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]; a.set_xlim(0, 10); a.set_ylim(0, 7); a.axis('off')
+    from matplotlib.patches import Rectangle, FancyArrowPatch
+    for x, y, n, col in [(0.6, 3.6, 'A', BLUE), (3.9, 3.6, 'B', GREEN), (7.2, 3.6, 'C', RED)]:
+        a.add_patch(Rectangle((x, y), 2.2, 2.2, fc=col, alpha=0.25, ec=col, lw=2))
+        a.text(x + 1.1, y + 1.1, n, ha='center', va='center', fontsize=22, color=col)
+    a.add_patch(FancyArrowPatch((1.7, 3.5), (8.3, 3.5), connectionstyle='arc3,rad=0.35', arrowstyle='<->', mutation_scale=14, color='k'))
+    a.add_patch(FancyArrowPatch((5.0, 3.5), (8.3, 3.5), connectionstyle='arc3,rad=0.35', arrowstyle='<->', mutation_scale=14, color='k'))
+    a.add_patch(FancyArrowPatch((1.7, 5.9), (5.0, 5.9), connectionstyle='arc3,rad=-0.45', arrowstyle='<->', mutation_scale=14, color=ORANGE, ls='--'))
+    a.text(5.0, 1.2, 'A ~ C  and  B ~ C  (contact through diathermal walls)', ha='center', fontsize=9)
+    a.text(3.35, 6.75, 'therefore  A ~ B : same empirical temperature', ha='center', fontsize=9, color=ORANGE)
+    a.text(5.0, 0.4, 'C acts as a thermometer', ha='center', fontsize=9, style='italic')
+    a.set_title('Zeroth law: thermal equilibrium is transitive')
+    t = np.linspace(-2, 100, 300)
+    A, B = 3.9083e-3, -5.775e-7
+    Rr = A * t + B * t**2
+    th_pt = 100 * Rr / (A * 100 + B * 1e4)
+    tk = np.array([0, 4, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.0])
+    rho = np.array([999.84, 999.97, 999.70, 998.21, 995.65, 992.22, 988.03, 983.20, 977.76, 971.80, 965.31, 958.37])
+    vol = 1 / rho
+    th_w = 100 * (vol - vol[0]) / (vol[-1] - vol[0])
+    ax[1].plot(tk, th_w, 'o-', color=RED, label='water-volume thermometer reading')
+    ax[1].plot([0, 100], [0, 100], color='k', lw=1, label='ideal-gas thermometer (reference)')
+    ax[1].set_xlabel('ideal-gas temperature t (deg C)'); ax[1].set_ylabel('reading (deg C)')
+    ax[1].set_title('Scales fixed at 0 and 100 C disagree in between'); ax[1].legend(fontsize=8, loc='lower right')
+    ax[1].annotate('water reads below 0 at 4 C', (4, th_w[1]), textcoords='offset points', xytext=(20, -5), fontsize=8, arrowprops=dict(arrowstyle='->', lw=0.7))
+    ins = ax[1].inset_axes([0.08, 0.5, 0.32, 0.27])
+    ins.plot(t, th_pt - t, color=BLUE, lw=2); ins.axhline(0, color='k', lw=0.8)
+    ins.set_title('platinum resistance: reading - t', fontsize=7); ins.tick_params(labelsize=7)
+    ins.plot([50], [100 * (A * 50 + B * 2500) / (A * 100 + B * 1e4) - 50], 'o', color=BLUE, ms=4)
+    ins.text(50, 0.08, '+0.375 C at 50 C', ha='center', fontsize=7)
+    ins.set_ylim(-0.05, 0.5)
+    tt = np.linspace(0, 30, 300)
+    mA, mB, c = 0.2, 0.3, 4186.0
+    Tf = (mA * 80 + mB * 20) / (mA + mB)
+    k = 0.15
+    TA = Tf + (80 - Tf) * np.exp(-k * tt); TB = Tf + (20 - Tf) * np.exp(-k * tt)
+    ax[2].plot(tt, TA, color=RED, lw=2, label='A: 0.2 kg water, starts at 80 C')
+    ax[2].plot(tt, TB, color=BLUE, lw=2, label='B: 0.3 kg water, starts at 20 C')
+    ax[2].axhline(Tf, color='gray', ls='--', label='common final temperature 44 C')
+    ax[2].set_xlabel('time (arbitrary units)'); ax[2].set_ylabel('temperature (deg C)')
+    ax[2].set_title('Approach to thermal equilibrium (energy conserved)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XP01-1-zeroth-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

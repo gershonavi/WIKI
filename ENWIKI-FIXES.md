@@ -4044,3 +4044,7 @@ Status: proposed, not yet edited.
 ## 995. Упругость водяного пара
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 996. Закон транзитивности термического равновесия
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
