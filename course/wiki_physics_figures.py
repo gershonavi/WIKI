@@ -46756,6 +46756,33 @@ def _xj73():
     plt.tight_layout()
     save('XJ73-1-friedmann-vorticity')
 
+@fig('XJ75-1-hagen-poiseuille')
+def _xj75():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(-1, 1, 200)
+    u = 1 - r**2
+    ax[0].plot(u, r, color=BLUE)
+    for rr in np.linspace(-0.9, 0.9, 9):
+        uu = 1 - rr**2
+        ax[0].annotate('', xy=(uu, rr), xytext=(0, rr), arrowprops=dict(arrowstyle='->', color=BLUE, lw=0.8))
+    ax[0].axvline(0.5, color=RED, ls='--', label='mean velocity = u_max / 2')
+    ax[0].axhline(1, color='black', lw=2); ax[0].axhline(-1, color='black', lw=2)
+    ax[0].set_xlabel('u / u_max'); ax[0].set_ylabel('r / R'); ax[0].set_title('Parabolic velocity profile'); ax[0].legend(fontsize=8, loc='lower right')
+    R = np.logspace(-4, -2, 100)
+    Q = np.pi*R**4*1632/(8*1.0016e-3*0.025)
+    ax[1].loglog(R*1e3, Q*1e6, color=BLUE)
+    ax[1].plot([0.25], [0.1], 'ko')
+    ax[1].set_xlabel('radius (mm)'); ax[1].set_ylabel('flow rate (mL/s)'); ax[1].set_title('Q ~ R^4 at fixed pressure drop')
+    Re = np.logspace(2, 5, 300)
+    ax[2].loglog(Re[Re < 2300], 64/Re[Re < 2300], color=BLUE, label='laminar: 64/Re')
+    ax[2].loglog(Re[Re > 3000], 0.316*Re[Re > 3000]**-0.25, color=RED, label='turbulent, smooth (Blasius)')
+    ax[2].loglog(Re[Re >= 2300], 64/Re[Re >= 2300], color=BLUE, ls=':')
+    ax[2].plot([254], [64/254], 'ko')
+    ax[2].axvspan(2300, 3000, color='gray', alpha=0.2)
+    ax[2].set_xlabel('Reynolds number'); ax[2].set_ylabel('Darcy friction factor'); ax[2].set_title('Friction factor'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ75-1-hagen-poiseuille')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
