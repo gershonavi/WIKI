@@ -44,7 +44,7 @@ theorem shell_energy (R R' : ℝ) (hR : 0 < R) (hR' : R ≤ R') :
     intro x hx
     rw [Set.uIcc_of_le hR'] at hx
     have : 0 < x := by linarith [hx.1]
-    positivity
+    exact pow_ne_zero 2 this.ne'
 
 /-- Abraham–Lorentz runaway: `a(t) = a0 e^{t/τ}` satisfies `a = τ ȧ` with no force. -/
 theorem runaway (a0 τ t : ℝ) (hτ : τ ≠ 0) :
