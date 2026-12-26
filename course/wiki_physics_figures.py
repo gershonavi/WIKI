@@ -48197,6 +48197,52 @@ def _xu01():
     plt.tight_layout()
     save('XU01-1-shockley-read-hall')
 
+@fig('XT01-1-photoelectric-threshold')
+def _xt01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hc = 1239.84
+    metals = [('Cs (W = 2.14 eV)', 2.14, ORANGE), ('Na (W = 2.36 eV)', 2.36, BLUE), ('Zn (W = 4.33 eV)', 4.33, GREEN)]
+    nu = np.linspace(0, 1.6, 400)  # 10^15 Hz
+    E = 4.135667696 * nu  # eV
+    for lab, W, col in metals:
+        K = E - W
+        ax[0].plot(nu[K >= 0], K[K >= 0], color=col, lw=2, label=lab)
+        ax[0].plot(nu[K < 0], 0 * nu[K < 0], color=col, lw=1, ls=':')
+        ax[0].plot([W / 4.135667696], [0], 'o', color=col)
+    ax[0].set_xlabel('frequency (10^15 Hz)')
+    ax[0].set_ylabel('maximum kinetic energy (eV)')
+    ax[0].set_title('Einstein: K = h nu - W, same slope h for all metals')
+    ax[0].legend(fontsize=8); ax[0].set_ylim(-0.2, 3.2)
+    # Millikan-type plot
+    lines = np.array([435.83, 404.66, 365.0, 312.6, 253.65])
+    f = 299792458 / (lines * 1e-9) / 1e15
+    V = 4.135667696 * f - 2.36 + 0.03 * np.array([-0.8, 0.3, 0.6, -0.4, 0.2])
+    p = np.polyfit(f, V, 1)
+    ax[1].plot(f, V, 's', color=RED, ms=7, label='stopping voltage (illustrative)')
+    ff = np.linspace(0.5, 1.25, 10)
+    ax[1].plot(ff, np.polyval(p, ff), color='k', lw=1.5, label='fit: slope h/e = %.3f x 10^-15 V s' % p[0])
+    for x, l in zip(f, lines):
+        ax[1].text(x, np.polyval(p, x) - 0.35, '%.0f nm' % l, fontsize=7, ha='center')
+    ax[1].axhline(0, color=GREY, lw=0.8)
+    ax[1].plot([-p[1] / p[0]], [0], 'o', color=BLUE)
+    ax[1].text(-p[1] / p[0] + 0.02, 0.1, 'red limit', color=BLUE, fontsize=9)
+    ax[1].set_xlabel('frequency (10^15 Hz)')
+    ax[1].set_ylabel('stopping voltage (V)')
+    ax[1].set_title('Millikan method: mercury lines on sodium')
+    ax[1].legend(fontsize=8, loc='upper left'); ax[1].set_xlim(0.5, 1.25)
+    # Fowler-type yield near threshold, vs wavelength
+    lam = np.linspace(150, 700, 600)
+    for lab, W, col in metals:
+        x = np.clip(hc / lam - W, 0, None)
+        ax[2].plot(lam, x ** 2, color=col, lw=2, label=lab.split(' ')[0] + ': red limit %.0f nm' % (hc / W))
+        ax[2].axvline(hc / W, color=col, ls='--', lw=1)
+    ax[2].set_xlabel('wavelength (nm)')
+    ax[2].set_ylabel('photoelectric yield (arb., ~ (h nu - W)^2)')
+    ax[2].set_title('No emission beyond lambda_0 = hc/W at any intensity')
+    ax[2].legend(fontsize=8); ax[2].set_yscale('log'); ax[2].set_ylim(1e-3, 40)
+    plt.tight_layout()
+    save('XT01-1-photoelectric-threshold')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

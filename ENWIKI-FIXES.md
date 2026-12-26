@@ -4136,3 +4136,7 @@ Status: proposed, not yet edited.
 ## 1018. Модель Шокли — Рида — Холла
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1019. Красная граница фотоэффекта
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
