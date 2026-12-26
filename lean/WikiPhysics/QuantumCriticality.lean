@@ -51,6 +51,7 @@ theorem ground_energy_bound : -1.2733 < -4 / Real.pi ∧ -4 / Real.pi < -1.2731 
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have hp : 0 < Real.pi := Real.pi_pos
+  rw [show -4 / Real.pi = -(4 / Real.pi) by ring]
   constructor
   · have : 4 / Real.pi < 1.2733 := by rw [div_lt_iff₀ hp]; nlinarith
     linarith
