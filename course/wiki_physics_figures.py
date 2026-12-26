@@ -50737,6 +50737,44 @@ def _l2011():
     plt.tight_layout()
     save('L2011-1-stress')
 
+@fig('L5009-1-fourier-law')
+def _l5009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    layers = [('inside air film', 0.13, None), ('brick 20 cm', 0.2/0.7, 0.20), ('insulation 5 cm', 0.05/0.04, 0.05), ('outside film', 0.04, None)]
+    Rt = sum(r for _, r, _ in layers); Ti, To = 20.0, 0.0
+    q = (Ti - To)/Rt
+    x = 0.0; T = Ti
+    xs, Ts = [0.0], [Ti]
+    xb = [0.0]
+    for name, r, th in layers:
+        w = th if th else 0.02
+        T2 = T - q*r
+        a.plot([x, x + w], [T, T2], color=BLUE if th else GREY, lw=2)
+        a.text(x + w/2, T2 - 1.5 if th else T + 0.8, name, ha='center', fontsize=7)
+        x += w; T = T2
+        a.axvline(x, color=INK, lw=0.5)
+    a.set_xlabel('position (m), films drawn 2 cm wide'); a.set_ylabel('temperature (C)')
+    a.set_title('Composite wall, q = %.1f W/m^2' % q)
+    a = ax[1]
+    k, h, r1, dT = 0.05, 10.0, 0.002, 50.0
+    r = np.linspace(r1, 0.03, 300)
+    Q = dT/(np.log(r/r1)/(2*np.pi*k) + 1/(2*np.pi*r*h))
+    a.plot(r*1000, Q, color=RED, lw=2, label='heat loss per metre')
+    a.axvline(k/h*1000, color=GREY, ls='--', label='critical radius k/h = 5 mm')
+    a.set_xlabel('outer radius of insulation (mm)'); a.set_ylabel('Q / L (W/m)')
+    a.set_title('Thin pipe: r1 = 2 mm, k = 0.05, h = 10'); a.legend(fontsize=8)
+    a = ax[2]
+    al = 5e-7
+    z = np.linspace(0, 8, 400)
+    for P, lab, col in [(86400, 'daily cycle', BLUE), (365*86400, 'annual cycle', GREEN)]:
+        d = np.sqrt(2*al/(2*np.pi/P))
+        a.semilogy(z, np.exp(-z/d), color=col, lw=2, label='%s, delta = %.2f m' % (lab, d))
+    a.set_ylim(1e-3, 1.1); a.set_xlabel('depth (m)'); a.set_ylabel('relative amplitude')
+    a.set_title('Temperature waves in soil, alpha = 5e-7 m^2/s'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5009-1-fourier-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4393,3 +4393,7 @@ Status: proposed, not yet edited.
 - The article uses "stress" both for the traction vector and for the stress tensor without always distinguishing them.
 - Some bibliography entries are incomplete (e.g. Pilkey 1974 without a publisher), and Sharma 2019 is cited for viscosity rather than for stress.
 - Status: proposed, not yet edited.
+
+## 1073. Thermal conduction
+- In the transient-conduction section, "the Biot number increases as the Fourier number decreases" is stated as a general rule, but the Biot number (hL/k) and the Fourier number (αt/L²) are independent dimensionless groups; one does not determine the other.
+- Status: proposed, not yet edited.
