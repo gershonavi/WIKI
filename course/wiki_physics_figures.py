@@ -47435,6 +47435,74 @@ def _xr02():
     plt.tight_layout()
     save('XR02-1-central-force-orbits')
 
+@fig('XR00-1-characteristic-impedance')
+def _xr00():
+    fig_, ax = plt.subplots(2, 2, figsize=(14, 9.2))
+    eta0 = 376.730313412
+    # (a) coax Z0 versus D/d
+    a = ax[0, 0]
+    x = np.linspace(1.05, 12, 400)
+    for er, col, lab in [(1.0, BLUE, 'air, eps_r = 1'), (2.25, RED, 'solid PE, eps_r = 2.25'),
+                         (1.45, GREEN, 'foam PE, eps_r = 1.45')]:
+        a.plot(x, eta0 / (2 * np.pi * np.sqrt(er)) * np.log(x), color=col, lw=2, label=lab)
+    xr = 2.95 / 0.81
+    zr = eta0 / (2 * np.pi * 1.5) * np.log(xr)
+    a.plot(xr, zr, 'o', color=RED, ms=7)
+    a.annotate('RG-58: D/d = %.2f, Z0 = %.1f Ohm' % (xr, zr), (xr, zr), textcoords='offset points',
+               xytext=(18, -22), fontsize=9, arrowprops=dict(arrowstyle='-', color='gray', lw=0.7))
+    a.axhline(50, color='gray', ls=':', lw=1); a.axhline(75, color='gray', ls=':', lw=1)
+    a.text(11.9, 51, '50 Ohm', ha='right', fontsize=8); a.text(11.9, 76, '75 Ohm', ha='right', fontsize=8)
+    a.set_xlabel('ratio of diameters D/d'); a.set_ylabel('characteristic impedance Z0 (Ohm)')
+    a.set_title('(a) Coaxial line: Z0 = (eta0 / 2 pi sqrt(eps_r)) ln(D/d)')
+    a.legend(fontsize=9, loc='lower right'); a.set_xlim(1, 12); a.set_ylim(0, 160)
+    # (b) why 50 ohm: attenuation and power handling at fixed outer diameter (air line)
+    b = ax[0, 1]
+    x = np.linspace(1.2, 10, 500)
+    Z = eta0 / (2 * np.pi) * np.log(x)
+    att = (1 + x) / np.log(x); att = att / att.min()
+    pw = np.log(x) / x ** 2; pw = pw / pw.max()
+    vb = np.log(x) / x; vb = vb / vb.max()
+    b.plot(Z, att, color=BLUE, lw=2, label='conductor loss (relative to minimum)')
+    b.plot(Z, pw, color=RED, lw=2, label='power at breakdown (relative to maximum)')
+    b.plot(Z, vb, color=GREEN, lw=2, ls='--', label='voltage at breakdown (relative to maximum)')
+    for z0, txt in [(76.7, 'min loss\n76.7'), (30.0, 'max power\n30.0'), (59.96, 'max voltage\n60.0'),
+                    (50, '50')]:
+        b.axvline(z0, color='gray', ls=':', lw=1)
+        b.text(z0 + 1, 0.06 if z0 != 50 else 0.3, txt + ' Ohm', fontsize=8)
+    b.set_xlabel('Z0 of an air-filled coax (Ohm), fixed outer diameter'); b.set_ylabel('relative value')
+    b.set_title('(b) Why 50 Ohm: a compromise between 30 and 77 Ohm'); b.set_ylim(0, 2.1); b.set_xlim(10, 140)
+    b.legend(fontsize=8, loc='upper right')
+    # (c) standing waves on a 50 ohm line
+    cc = ax[1, 0]
+    z = np.linspace(0, 1.0, 600)    # distance from the load in wavelengths
+    for ZL, col, lab in [(50, INK, 'Z_L = 50 (matched)'), (75, BLUE, 'Z_L = 75'), (100, GREEN, 'Z_L = 100'),
+                         (50 + 50j, ORANGE, 'Z_L = 50 + 50j'), (0, RED, 'short circuit')]:
+        G = (ZL - 50) / (ZL + 50)
+        V = np.abs(1 + G * np.exp(-4j * np.pi * z))
+        s = (1 + abs(G)) / (1 - abs(G)) if abs(G) < 1 else np.inf
+        cc.plot(z, V, color=col, lw=1.8, label=lab + ('   VSWR = %.2f' % s if np.isfinite(s) else '   VSWR = inf'))
+    cc.set_xlabel('distance from the load (wavelengths)'); cc.set_ylabel('|V| / |V+|')
+    cc.set_title('(c) Standing-wave pattern, |V| = |V+| |1 + Gamma exp(-2j beta l)|')
+    cc.legend(fontsize=8, loc='upper right', ncol=1); cc.set_ylim(0, 2.9); cc.set_xlim(0, 1)
+    # (d) quarter-wave transformer 100 -> 50 ohm
+    dd = ax[1, 1]
+    fr = np.linspace(0.01, 2.0, 800)
+    Z1 = np.sqrt(50 * 100)
+    t = np.tan(np.pi / 2 * fr)
+    Zin = Z1 * (100 + 1j * Z1 * t) / (Z1 + 1j * 100 * t)
+    G = np.abs((Zin - 50) / (Zin + 50))
+    dd.plot(fr, G, color=BLUE, lw=2, label='with a lambda/4 section of 70.7 Ohm')
+    dd.axhline(1 / 3, color=RED, ls='--', lw=1.5, label='100 Ohm load connected directly')
+    dd.axhline(0.1, color='gray', ls=':', lw=1)
+    dd.text(1.98, 0.11, '|Gamma| = 0.1 (VSWR 1.22)', ha='right', fontsize=8)
+    dd.axvspan(0.8165, 1.1835, color=BLUE, alpha=0.08)
+    dd.text(1.0, 0.2, 'bandwidth 37 %\n(|Gamma| < 0.1)', ha='center', fontsize=9, color=BLUE)
+    dd.set_xlabel('frequency / design frequency'); dd.set_ylabel('|Gamma| seen from the 50 Ohm line')
+    dd.set_title('(d) Quarter-wave transformer, Z1 = sqrt(Z0 Z_L)')
+    dd.legend(fontsize=9, loc='upper center'); dd.set_ylim(0, 0.45); dd.set_xlim(0, 2)
+    plt.tight_layout()
+    save('XR00-1-characteristic-impedance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

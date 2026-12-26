@@ -4084,3 +4084,7 @@ Status: proposed, not yet edited.
 ## 1005. Центральные силы и их поля
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1006. Characteristic impedance
+- See also section: "space cloth" is described as a plane with a "resistivity of 376.7 ohms per square". Ohms per square is a sheet resistance (surface resistivity), not a resistivity (which has units of ohm metre); suggested wording: "a sheet resistance of 376.7 ohms per square".
+- Status: proposed, not yet edited.
