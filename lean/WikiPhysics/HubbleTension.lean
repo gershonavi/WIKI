@@ -22,7 +22,7 @@ axiom H0early : ℝ
 axiom H0loc_bounds : 72.69 ≤ H0loc ∧ H0loc ≤ 74.31
 axiom H0early_bounds : 66.89 ≤ H0early ∧ H0early ≤ 67.59
 
-theorem intervals_disjoint : 67.24 + 3 * 0.35 < 73.50 - 3 * 0.81 := by norm_num
+theorem intervals_disjoint : (67.24 : ℝ) + 3 * 0.35 < 73.50 - 3 * 0.81 := by norm_num
 
 theorem measured_gap : H0early < H0loc := by
   have := H0loc_bounds; have := H0early_bounds; linarith
