@@ -950,3 +950,4 @@ import WikiPhysics.AnisotropyField
 import WikiPhysics.ElectronParadoxes
 import WikiPhysics.GantmakherEffect
 import WikiPhysics.CentrifugalBarrier
+import WikiPhysics.IoffeEffect
