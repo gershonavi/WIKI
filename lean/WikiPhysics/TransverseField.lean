@@ -27,9 +27,8 @@ theorem transverse_orth (k1 k2 k3 F1 F2 F3 : ℝ) (hk : dot k1 k2 k3 k1 k2 k3 �
 
 /-- Projecting twice changes nothing: the longitudinal coefficient of `F⊥` is zero. -/
 theorem idempotent (k1 k2 k3 F1 F2 F3 : ℝ) (hk : dot k1 k2 k3 k1 k2 k3 ≠ 0) :
-    coef k1 k2 k3 (F1 - coef k1 k2 k3 F1 F2 F3 * k1) (F2 - coef k1 k2 k3 F1 F2 F3 * k2)
-      (F3 - coef k1 k2 k3 F1 F2 F3 * k3) = 0 := by
-  unfold coef
+    dot k1 k2 k3 (F1 - coef k1 k2 k3 F1 F2 F3 * k1) (F2 - coef k1 k2 k3 F1 F2 F3 * k2)
+      (F3 - coef k1 k2 k3 F1 F2 F3 * k3) / dot k1 k2 k3 k1 k2 k3 = 0 := by
   rw [transverse_orth k1 k2 k3 F1 F2 F3 hk, zero_div]
 
 /-- Trace of the transverse projector `δᵢⱼ - kᵢkⱼ/k²` is 2. -/
