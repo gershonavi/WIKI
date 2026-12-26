@@ -44999,6 +44999,31 @@ def _xm15():
     plt.tight_layout()
     save('XM15-1-hyperhydrogen')
 
+@fig('XJ58-1-bjorken-scaling')
+def _xj58():
+    from scipy.special import beta as B
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0.001, 0.999, 400)
+    def uv(x): return 2*x**-0.5*(1 - x)**3/B(0.5, 4)
+    def dv(x): return x**-0.5*(1 - x)**4/B(0.5, 5)
+    sea = lambda x: 0.2*(1 - x)**7/x
+    def F2(x, Q2):
+        L = np.log(Q2/1.0)
+        s = 1 + 0.08*L*(0.3 - x)  # schematic log scaling violation
+        return s*x*(4/9*uv(x) + 1/9*dv(x) + 2*(4/9 + 1/9 + 1/9)*sea(x))
+    Q2 = np.logspace(0, 2, 100)
+    ax[0].semilogx(Q2, F2(0.25, Q2), color=BLUE, label='x = 0.25')
+    ax[0].semilogx(Q2, F2(0.05, Q2), color=GREEN, label='x = 0.05')
+    ax[0].semilogx(Q2, F2(0.6, Q2), color=RED, label='x = 0.6')
+    ax[0].set_ylim(0, 0.6); ax[0].set_xlabel('Q^2 (GeV^2)'); ax[0].set_ylabel('F2'); ax[0].set_title('Approximate scaling (schematic model)'); ax[0].legend(fontsize=8)
+    ax[1].plot(x, x*uv(x), color=BLUE, label='x u_v (integral of u_v = 2)')
+    ax[1].plot(x, x*dv(x), color=RED, label='x d_v (integral of d_v = 1)')
+    ax[1].set_xlabel('x'); ax[1].set_title('Valence distributions (model)'); ax[1].legend(fontsize=8)
+    ax[2].bar(['naive 1/3', 'NMC measurement'], [1/3, 0.235], yerr=[0, 0.026], color=[GREEN, BLUE], capsize=4)
+    ax[2].set_ylabel('Gottfried sum S_G'); ax[2].set_title('Gottfried sum rule')
+    plt.tight_layout()
+    save('XJ58-1-bjorken-scaling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

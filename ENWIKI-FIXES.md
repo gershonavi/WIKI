@@ -3780,3 +3780,7 @@ Status: proposed, not yet edited.
 ## 929. Гиперводород
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 930. Скейлинг Бьёркена
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
