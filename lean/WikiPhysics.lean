@@ -942,3 +942,4 @@ import WikiPhysics.DiracQuantization
 import WikiPhysics.MagneticTorque
 import WikiPhysics.FrenkelExciton
 import WikiPhysics.GaltonWhistle
+import WikiPhysics.DemagnetizingFactor
