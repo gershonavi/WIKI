@@ -21,6 +21,8 @@ between 6.0 and 6.3 times k_B T at 300 K.
 
 namespace WikiPhysics.ElectricDipoleMoment
 
+noncomputable section
+
 theorem origin_shift (q1 q2 r1 r2 a : ℝ) :
     q1 * (r1 - a) + q2 * (r2 - a) = (q1 * r1 + q2 * r2) - (q1 + q2) * a := by ring
 
@@ -35,7 +37,10 @@ theorem axis_potential (r d : ℝ) (h1 : r - d / 2 ≠ 0) (h2 : r + d / 2 ≠ 0)
 
 theorem axis_potential_remainder (r d : ℝ) (hr : r ≠ 0) (h : r ^ 2 - d ^ 2 / 4 ≠ 0) :
     d / (r ^ 2 - d ^ 2 / 4) - d / r ^ 2 = d ^ 3 / (4 * r ^ 2 * (r ^ 2 - d ^ 2 / 4)) := by
-  first | (field_simp; ring) | field_simp
+  have hr2 : r ^ 2 ≠ 0 := pow_ne_zero 2 hr
+  rw [div_sub_div _ _ h hr2, div_eq_div_iff (mul_ne_zero h hr2)
+    (mul_ne_zero (mul_ne_zero (by norm_num) hr2) h)]
+  ring
 
 theorem energy_extremes (p E : ℝ) :
     -(p * E * Real.cos 0) = -(p * E) ∧ -(p * E * Real.cos (Real.pi / 2)) = 0 ∧
@@ -77,5 +82,7 @@ theorem water_pair_energy :
     unfold ke debye c kB; norm_num
   obtain ⟨k1a, k1b⟩ := k1
   constructor <;> nlinarith
+
+end
 
 end WikiPhysics.ElectricDipoleMoment
