@@ -104,7 +104,11 @@ theorem drift_lengths_difference (D τ v Q : ℝ) (hD : 0 < D) (hτ : 0 < τ)
 theorem particular_solution (Φ α τ L : ℝ) (hτ : τ ≠ 0) (hden : 1 - α ^ 2 * L ^ 2 ≠ 0) :
     (L ^ 2 / τ) * (Φ * α * τ / (1 - α ^ 2 * L ^ 2)) * α ^ 2
       - (Φ * α * τ / (1 - α ^ 2 * L ^ 2)) / τ = -(Φ * α) := by
-  first | (field_simp; ring) | field_simp
+  have hτ' : τ * τ⁻¹ = 1 := mul_inv_cancel₀ hτ
+  have hK' : (1 - α ^ 2 * L ^ 2) * (1 - α ^ 2 * L ^ 2)⁻¹ = 1 := mul_inv_cancel₀ hden
+  simp only [div_eq_mul_inv]
+  linear_combination (Φ * α ^ 3 * L ^ 2 * (1 - α ^ 2 * L ^ 2)⁻¹ - Φ * α * (1 - α ^ 2 * L ^ 2)⁻¹) * hτ'
+    - Φ * α * hK'
 
 theorem collection_efficiency (Φ α L D : ℝ) (hL : 0 < L) (hD : 0 < D) (hα : 0 < α)
     (h1 : α * L ≠ 1) :
