@@ -17,7 +17,7 @@ import WikiPhysics.Basic
   (`codata_b_within_derived_interval`); likewise `k_B x'/h` for `x'` in (2.82, 2.823) brackets the
   CODATA `b'`. This is a check of our arithmetic, not a measurement.
 * **Measured input (published bar).** The CMB temperature `T₀ = 2.72548 ± 0.00057 K`
-  (Fixsen 2009). Theorems: `λ_max = b/T₀ ∈ (1.0630, 1.0635) mm` and
+  (Fixsen 2009). Theorems: `λ_max = b/T₀ ∈ (1.0629, 1.0635) mm` and
   `ν_max = b' T₀ ∈ (160.19, 160.27) GHz`. These propagate the bar; they do not test Planck's law.
 * **Other arithmetic.** The Sun (`T = 5772 K`, the IAU nominal value, as a definition):
   `λ_max ≈ 502.0 nm` and `c/ν_max ≈ 883.5 nm`; the iteration step `x₁ = 5(1 − e^{−5})`.
@@ -211,7 +211,7 @@ axiom T0 : ℝ
 /-- Fixsen (2009): T₀ = 2.72548 ± 0.00057 K. -/
 axiom T0_bar : (pm 2.72548 0.00057).mem T0
 
-theorem cmb_peak_wavelength : 1.0630e-3 < bCODATA / T0 ∧ bCODATA / T0 < 1.0635e-3 := by
+theorem cmb_peak_wavelength : 1.0629e-3 < bCODATA / T0 ∧ bCODATA / T0 < 1.0635e-3 := by
   have h1 : 2.72548 - 0.00057 ≤ T0 := T0_bar.1
   have h2 : T0 ≤ 2.72548 + 0.00057 := T0_bar.2
   have hT : 0 < T0 := by linarith
