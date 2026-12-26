@@ -1020,3 +1020,4 @@ import WikiPhysics.Chronogeometry
 import WikiPhysics.CoriolisWork
 import WikiPhysics.RayleighInflection
 import WikiPhysics.Hypomagnetism
+import WikiPhysics.ThermalStressConvection
