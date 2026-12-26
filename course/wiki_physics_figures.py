@@ -48809,6 +48809,59 @@ def _xt05():
     plt.tight_layout()
     save('XT05-1-cabibbo-angle')
 
+@fig('XT06-1-luminosity-class')
+def _xt06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) approximate absolute-magnitude loci of MK classes
+    tV = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65]
+    MV = [-5.7, -4.0, -1.2, 0.6, 1.9, 2.7, 3.5, 4.4, 5.1, 5.9, 7.4, 8.8, 12.3]
+    tIII = [10, 20, 30, 40, 45, 50, 55, 60, 65]
+    MIII = [-5.1, 0.0, 1.5, 0.8, 0.9, 0.7, -0.2, -0.4, -0.8]
+    tIV = [10, 20, 30, 40, 45, 50]
+    MIV = [-4.6, 0.2, 2.0, 3.0, 3.1, 3.2]
+    tII = [10, 20, 30, 40, 50, 60]
+    MII = [-5.8, -2.5, -2.3, -2.2, -2.3, -2.4]
+    tI = [10, 20, 30, 40, 50, 60]
+    MIb = [-6.0, -5.0, -4.7, -4.6, -4.6, -4.8]
+    MIa = [-7.0, -7.2, -7.8, -7.8, -7.8, -7.5]
+    for t, M, lab, col in [(tI, MIa, 'Ia', 'purple'), (tI, MIb, 'Ib', RED), (tII, MII, 'II', ORANGE),
+                           (tIII, MIII, 'III', GREEN), (tIV, MIV, 'IV', 'teal'), (tV, MV, 'V', BLUE)]:
+        ax[0].plot(t, M, '-o', color=col, ms=4, lw=2, label=lab)
+    ax[0].plot([20, 50], [11.0, 14.5], '--', color=GREY, lw=2, label='VII (white dwarfs)')
+    ax[0].plot([40], [4.83], '*', color='gold', ms=16, mec='k', label='Sun, G2 V')
+    ax[0].plot([42], [0.8], 'D', color=GREEN, ms=7, mec='k')
+    ax[0].text(43, 0.2, 'G2 III (approx.)', fontsize=8)
+    ax[0].invert_yaxis()
+    ax[0].set_xticks([0, 10, 20, 30, 40, 50, 60]); ax[0].set_xticklabels(['O0', 'B0', 'A0', 'F0', 'G0', 'K0', 'M0'])
+    ax[0].set_xlabel('spectral type'); ax[0].set_ylabel('absolute visual magnitude M_V')
+    ax[0].set_title('MK luminosity classes (approximate calibration)')
+    ax[0].legend(fontsize=7, ncol=2, loc='lower left')
+    # (b) pressure broadening: same line in a dwarf, a giant, a supergiant
+    x = np.linspace(-3, 3, 1201)
+    g = np.exp(-x ** 2 / (2 * 0.08 ** 2))
+    for lab, w, col in [('dwarf V: log g = 4.4', 0.5, BLUE), ('giant III: log g = 3.1', 0.12, GREEN),
+                        ('supergiant Ib: log g = 1.5', 0.02, RED)]:
+        prof = np.convolve(1 / (1 + (x / w) ** 2), g, mode='same')
+        prof = prof / prof.max()
+        ax[1].plot(x, 1 - 0.7 * prof, color=col, lw=2, label=lab)
+    ax[1].set_ylim(0, 1.05)
+    ax[1].set_xlabel('distance from line centre (Angstrom, schematic)'); ax[1].set_ylabel('relative flux')
+    ax[1].set_title('Lower gravity: narrower pressure-broadened wings')
+    ax[1].legend(fontsize=8, loc='lower left')
+    # (c) spectroscopic parallax: distance of a G2 star with m_V = 9.83 vs assumed class
+    classes = ['V', 'IV', 'III', 'II', 'Ib', 'Ia']
+    Ms = [4.83, 3.0, 0.83, -2.2, -4.6, -7.8]
+    d = 10 ** ((9.83 - np.array(Ms) + 5) / 5)
+    ax[2].bar(range(6), d, color=[BLUE, 'teal', GREEN, ORANGE, RED, 'purple'])
+    for i, v in enumerate(d):
+        ax[2].text(i, v * 1.15, '%.0f pc' % v, ha='center', fontsize=9)
+    ax[2].set_yscale('log'); ax[2].set_ylim(50, 1e6)
+    ax[2].set_xticks(range(6)); ax[2].set_xticklabels(['G2 ' + c for c in classes])
+    ax[2].set_ylabel('distance (pc), no extinction')
+    ax[2].set_title('Same spectral type, m_V = 9.83: the class sets the distance')
+    plt.tight_layout()
+    save('XT06-1-luminosity-class')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
