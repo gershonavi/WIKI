@@ -51106,6 +51106,50 @@ def _l4007():
     plt.tight_layout()
     save('L4007-1-spin-group')
 
+@fig('L1008-1-simultaneity')
+def _l1008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-2, 2, 10)
+    a.plot([-2, 2], [-2, 2], color=ORANGE, lw=1, ls=':'); a.plot([-2, 2], [2, -2], color=ORANGE, lw=1, ls=':')
+    for v, col in [(0.0, 'k'), (0.25, BLUE), (0.6, RED)]:
+        a.plot(x, v * x, color=col, lw=1.8, label='t\' = 0 for v = %.2f c  (slope v / c)' % v)
+        if v > 0:
+            a.plot(v * x, x, color=col, lw=1, ls='--')
+    a.plot([-1, 1], [0, 0], 'ko', ms=7); a.text(-1, -0.25, 'A', ha='center'); a.text(1, -0.25, 'B', ha='center')
+    a.annotate('in the frame with v = 0.6c,\nB happens before A', (1, 0), textcoords='offset points', xytext=(-10, -60), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    a.set_xlim(-2, 2); a.set_ylim(-2, 2); a.set_aspect('equal')
+    a.set_xlabel('x (light-seconds)'); a.set_ylabel('c t (light-seconds)')
+    a.set_title('Minkowski diagram: lines of simultaneity tilt'); a.legend(fontsize=7.5, loc='upper left')
+    b = ax[1]
+    L = 1.0; v = 0.6; g = 1 / np.sqrt(1 - v ** 2)
+    t = np.linspace(0, 1.3, 50)
+    b.plot(-L / (2 * g) + v * t, t, color=BLUE, lw=2, label='rear of train')
+    b.plot(L / (2 * g) + v * t, t, color=GREEN, lw=2, label='front of train')
+    tr = (L / (2 * g)) / (1 + v); tf = (L / (2 * g)) / (1 - v)
+    b.plot([0, -tr], [0, tr], color=ORANGE, lw=1.5); b.plot([0, tf], [0, tf], color=ORANGE, lw=1.5, label='light from the midpoint flash')
+    b.plot([-L / (2 * g) + v * tr], [tr], 'o', color=BLUE); b.plot([L / (2 * g) + v * tf], [tf], 'o', color=GREEN)
+    b.text(-L / (2 * g) + v * tr - 0.05, tr + 0.05, 'rear lit: ct = %.3f' % tr, fontsize=8, ha='right')
+    b.text(L / (2 * g) + v * tf + 0.04, tf, 'front lit: ct = %.3f' % tf, fontsize=8)
+    b.text(-0.85, 1.15, 'difference = gamma v L / c^2 = %.2f' % (g * v * L), fontsize=8.5,
+           bbox=dict(fc='white', ec='gray'))
+    b.set_xlim(-0.9, 1.6); b.set_ylim(0, 1.3)
+    b.set_xlabel('x (platform frame, units of L)'); b.set_ylabel('c t (units of L)')
+    b.set_title('Train of rest length L at v = 0.6c, seen from the platform'); b.legend(fontsize=7.5, loc='lower right')
+    c = ax[2]
+    vv = np.linspace(-0.99, 0.99, 400)
+    gg = 1 / np.sqrt(1 - vv ** 2)
+    for dt, dx, col, lab in [(0.0, 1.0, RED, 'spacelike: dt = 0, dx = 1'), (0.5, 1.0, ORANGE, 'spacelike: c dt = 0.5, dx = 1'),
+                             (1.0, 0.5, BLUE, 'timelike: c dt = 1, dx = 0.5'), (1.0, 1.0, 'gray', 'lightlike: c dt = dx = 1')]:
+        c.plot(vv, gg * (dt - vv * dx), color=col, lw=2, label=lab)
+    c.axhline(0, color='k', lw=0.8)
+    c.plot([0.5], [0], 'o', color=ORANGE); c.annotate('order reverses at v = c^2 dt / dx = 0.5 c', (0.5, 0), textcoords='offset points', xytext=(-150, -40), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    c.set_ylim(-4, 4); c.set_xlabel('velocity of the observer v / c'); c.set_ylabel('c dt\' = gamma (c dt - v dx / c)')
+    c.set_title('Time order of two events in a moving frame'); c.legend(fontsize=7.5, loc='upper right')
+    plt.tight_layout()
+    save('L1008-1-simultaneity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

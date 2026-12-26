@@ -4440,3 +4440,8 @@ Status: proposed, not yet edited.
 - Lead section: "Its complexification, Spinc, is used to describe electrically charged fermions" — Spin^c is (Spin(n) × U(1))/Z2, as the article's own Spin^c section says, not the complexification of Spin(n) (which would be Spin(n, C)).
 - Lead section: the short exact sequence 1 → Z2 → Spin(n) → SO(n) → 1 is said to hold "when n ≠ 2"; it also holds for n = 2 (Spin(2) = U(1) → SO(2), z ↦ z², kernel {±1}). What fails for n = 2 is that Spin(2) is not the universal cover.
 - Status: proposed, not yet edited.
+
+## 1083. Relativity of simultaneity
+- Einstein's train thought experiment is cited to "Einstein (2017)", a modern reprint; the original is the popular book Über die spezielle und die allgemeine Relativitätstheorie (Vieweg, first printed in December 1916, title page 1917).
+- Minkowski's spacetime work is dated 1908 in the text but cited with the year 1909 (the published lecture "Raum und Zeit" appeared in 1909; the lecture was given in 1908), without saying which is meant.
+- Status: proposed, not yet edited.
