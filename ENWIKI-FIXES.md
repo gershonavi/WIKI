@@ -3696,3 +3696,7 @@ Status: proposed, not yet edited.
 ## 908. Запаздывание потенциала
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 909. Электронная теория металлов
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

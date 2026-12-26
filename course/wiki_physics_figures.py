@@ -44431,6 +44431,29 @@ def _xl15():
     plt.tight_layout()
     save('XL15-1-retarded-potential')
 
+@fig('XK30-1-electron-theory-metals')
+def _xk30():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mets = [('Cu', 2.23), ('Ag', 2.31), ('Au', 2.35), ('Zn', 2.31), ('Pt', 2.51), ('Pb', 2.47), ('W', 3.04)]
+    x = np.arange(len(mets))
+    ax[0].bar(x, [m[1] for m in mets], color=BLUE, label='measured L at 273 K (Kittel)')
+    ax[0].axhline(2.443, color=RED, ls='--', label='Sommerfeld: (pi^2/3)(k/e)^2 = 2.443')
+    ax[0].axhline(1.114, color=GREY, ls=':', label='Drude (classical): (3/2)(k/e)^2 = 1.11')
+    ax[0].set_xticks(x); ax[0].set_xticklabels([m[0] for m in mets]); ax[0].set_ylabel('Lorenz number (10^-8 W Ohm / K^2)')
+    ax[0].set_title('Wiedemann-Franz law'); ax[0].legend(fontsize=7, loc='lower right')
+    hw = np.linspace(1, 10, 500); wp = 6.04; g = 0.1
+    eps = 1 - wp**2/(hw**2 + 1j*g*hw); n = np.sqrt(eps)
+    R = abs((n - 1)/(n + 1))**2
+    ax[1].plot(hw, R, color=BLUE, label='Drude metal, hbar w_p = 6.04 eV (free-electron sodium)')
+    ax[1].axvline(wp, color=GREY, ls=':')
+    ax[1].set_xlabel('photon energy (eV)'); ax[1].set_ylabel('reflectance'); ax[1].set_title('Ultraviolet transparency above the plasma frequency'); ax[1].legend(fontsize=7)
+    T = np.linspace(1500, 3000, 300); kB = 8.617333e-5
+    for phi, col in [(4.5, BLUE), (2.6, RED)]:
+        ax[2].semilogy(T, 1.2017e6*T**2*np.exp(-phi/(kB*T)), color=col, label='work function %.1f eV' % phi)
+    ax[2].set_xlabel('T (K)'); ax[2].set_ylabel('thermionic current density (A/m^2)'); ax[2].set_title('Richardson-Dushman law, A = 1.2e6 A/m^2K^2'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK30-1-electron-theory-metals')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
