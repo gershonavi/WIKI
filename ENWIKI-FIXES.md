@@ -3968,3 +3968,7 @@ Status: proposed, not yet edited.
 ## 976. Радиоспектроскопия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 977. Размер элементарной частицы
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

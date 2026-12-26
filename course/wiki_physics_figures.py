@@ -46461,6 +46461,33 @@ def _xo08():
     plt.tight_layout()
     save('XO08-1-radio-spectroscopy')
 
+@fig('XJ69-1-particle-size')
+def _xj69():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Q2 = np.linspace(0, 3, 300)
+    G = (1 + Q2/0.71)**-2
+    ax[0].plot(Q2, G, color=BLUE, label='proton, dipole fit')
+    ax[0].plot(Q2, np.ones_like(Q2), color=RED, ls='--', label='point particle')
+    ax[0].plot(Q2[:60], 1 - 2*Q2[:60]/0.71, color=GREEN, ls=':', label='slope at 0: -<r^2>/6')
+    ax[0].set_ylim(0, 1.1); ax[0].set_xlabel('Q^2 (GeV^2)'); ax[0].set_ylabel('G_E(Q^2)'); ax[0].set_title('Form factor'); ax[0].legend(fontsize=8)
+    a = 4.27
+    r = np.linspace(0, 2.5, 300)
+    rho = a**3/(8*np.pi)*np.exp(-a*r)
+    ax[1].plot(r, rho/rho.max(), color=BLUE, label='rho(r), normalised')
+    w = r**2*rho
+    ax[1].plot(r, w/w.max(), color=RED, label='r^2 rho(r), normalised')
+    ax[1].axvline(np.sqrt(12)/a, color='gray', ls=':', label='rms radius 0.81 fm')
+    ax[1].set_xlabel('r (fm)'); ax[1].set_title('Dipole charge distribution'); ax[1].legend(fontsize=8)
+    names = ['Bohr radius', 'e Compton length', 'classical e radius', 'proton radius', 'quark limit (ZEUS)', 'e limit (g-2)', 'lepton limit (LEP)', 'Planck length']
+    L = [5.29e-11, 3.86e-13, 2.82e-15, 8.41e-16, 4.3e-19, 3.9e-19, 2e-20, 1.6e-35]
+    cols = [BLUE, BLUE, BLUE, BLUE, RED, RED, RED, 'gray']
+    ax[2].barh(range(8), L, left=1e-36, color=cols)
+    ax[2].set_xscale('log'); ax[2].set_xlim(1e-36, 1e-9)
+    ax[2].set_yticks(range(8)); ax[2].set_yticklabels(names, fontsize=8); ax[2].invert_yaxis()
+    ax[2].set_xlabel('length (m)'); ax[2].set_title('Length scales and limits')
+    plt.tight_layout()
+    save('XJ69-1-particle-size')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
