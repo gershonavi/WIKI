@@ -9,7 +9,7 @@ numbers (textbook values).
 Exact checks:
 * Matthiessen's rule with idealised power laws: writing `x = T^{3/2}`, the inverse mobility
   `a x + b / x` is never below `2√(ab)`, so the peak mobility is `1/(2√(ab))`;
-* with `μ_L(300 K) = 1450` and `μ_I(300 K) = 6000` cm²/(V s) the peak value `√(μ_L μ_I)/2`
+* with `μ_L(300 K) = 1450` and `μ_I(300 K) = 6000` cm²/(V s) the peak value `√(μ_L μ_I)/2 = √8700000/2`
   lies between 1474 and 1475 cm²/(V s);
 * the combined mobility at 300 K, `μ_L μ_I/(μ_L + μ_I)`, lies between 1167 and 1168 cm²/(V s);
 * the resistivity of Si:P with `n = 10¹⁶ cm⁻³` and `μ = 1250 cm²/(V s)` lies between
@@ -42,16 +42,16 @@ theorem inverse_mobility_ge (a b x : ℝ) (ha : 0 < a) (hb : 0 < b) (hx : 0 < x)
   linarith
 
 theorem peak_mobility :
-    (1474 : ℝ) < √(1450 * 6000) / 2 ∧ √(1450 * 6000) / 2 < (1475 : ℝ) := by
-  have hlo : (2948 : ℝ) < √(1450 * 6000) := by
-    have h := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 2948 ^ 2)
-      (by norm_num : (2948 : ℝ) ^ 2 < 1450 * 6000)
-    rwa [Real.sqrt_sq (by norm_num)] at h
-  have hhi : √(1450 * 6000) < (2950 : ℝ) := by
-    have h := Real.sqrt_lt_sqrt (by norm_num : (0:ℝ) ≤ 1450 * 6000)
-      (by norm_num : (1450 * 6000 : ℝ) < 2950 ^ 2)
-    rwa [Real.sqrt_sq (by norm_num)] at h
-  constructor <;> linarith
+    (1474 : ℝ) < Real.sqrt 8700000 / 2 ∧ Real.sqrt 8700000 / 2 < (1475 : ℝ) := by
+  have hs0 : 0 ≤ Real.sqrt 8700000 := Real.sqrt_nonneg _
+  have hs2 : Real.sqrt 8700000 ^ 2 = 8700000 := Real.sq_sqrt (by norm_num)
+  have hlo : (2948 : ℝ) < Real.sqrt 8700000 := by
+    nlinarith [hs0, hs2]
+  have hhi : Real.sqrt 8700000 < (2950 : ℝ) := by
+    nlinarith [hs0, hs2]
+  constructor
+  · linarith
+  · linarith
 
 theorem combined_mobility_300K :
     (1167 : ℝ) < 1450 * 6000 / (1450 + 6000) ∧ 1450 * 6000 / (1450 + 6000) < (1168 : ℝ) := by
