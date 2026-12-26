@@ -3836,3 +3836,7 @@ Status: proposed, not yet edited.
 ## 943. Вихревая линия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 944. Примесная проводимость полупроводников
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

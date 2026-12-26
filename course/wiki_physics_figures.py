@@ -45406,6 +45406,46 @@ def _xl23():
     plt.tight_layout()
     save('XL23-1-vortex-line')
 
+@fig('XN07-1-impurity-conduction')
+def _xn07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kB, Ed, ND = 8.617333e-5, 0.045, 1e16
+    Nc = lambda T: 2.8e19*(T/300)**1.5
+    Nv = lambda T: 1.04e19*(T/300)**1.5
+    Eg = lambda T: 1.17 - 4.73e-4*T**2/(T + 636)
+    ni = lambda T: np.sqrt(Nc(T)*Nv(T))*np.exp(-Eg(T)/(2*kB*T))
+    def nfull(T):
+        n1 = Nc(T)/2*np.exp(-Ed/(kB*T))
+        nd = 2*ND*n1/(n1 + np.sqrt(n1*n1 + 4*ND*n1))
+        return nd/2 + np.sqrt(nd**2/4 + ni(T)**2)
+    T = np.linspace(25, 1000, 1500)
+    ax[0].semilogy(1000/T, nfull(T), color=BLUE, label='n, Si:P, N_D = 1e16 cm^-3')
+    ax[0].semilogy(1000/T, ni(T), color=GREY, ls='--', label='intrinsic n_i')
+    ax[0].axvline(1000/94.7, color=GREY, ls=':'); ax[0].axvline(1000/674, color=GREY, ls=':')
+    ax[0].text(13, 2e16, 'freeze-out', fontsize=8); ax[0].text(3.2, 2e16, 'saturation', fontsize=8); ax[0].text(0.3, 2e16, 'intr.', fontsize=8)
+    ax[0].set_ylim(1e12, 1e18); ax[0].set_xlim(0, 25)
+    ax[0].set_xlabel('1000 / T (1/K)'); ax[0].set_ylabel('electron density (cm^-3)')
+    ax[0].set_title('Three regimes of extrinsic conduction'); ax[0].legend(fontsize=8, loc='lower left')
+    T2 = np.linspace(20, 600, 600)
+    muL = 1450*(T2/300)**-1.5; muI = 6000*(T2/300)**1.5
+    mu = 1/(1/muL + 1/muI)
+    ax[1].semilogy(T2, muL, color=GREEN, ls='--', label='lattice 1450 (T/300)^-3/2')
+    ax[1].semilogy(T2, muI, color=RED, ls='--', label='ionised impurities 6000 (T/300)^3/2')
+    ax[1].semilogy(T2, mu, color=INK, label='Matthiessen sum')
+    ax[1].plot(187, 1475, 'o', color=INK); ax[1].text(230, 1150, 'peak 1475 at 187 K', fontsize=8)
+    ax[1].set_ylim(100, 1e5); ax[1].set_xlabel('T (K)'); ax[1].set_ylabel('mobility (cm^2 / V s)')
+    ax[1].set_title('Mobility (idealised power laws)'); ax[1].legend(fontsize=8)
+    x = np.linspace(0, 1, 500)
+    rho = np.minimum.reduce([-2 + 20*x, 1 + 8*x, 4 + 2*x])
+    ax[2].plot(x, rho, color=INK)
+    for xx, yy, lab in [(0.0, 3.6, 'epsilon_1: band'), (0.3, 3.6, 'epsilon_2'), (0.6, 4.2, 'slope epsilon_3: hopping')]:
+        ax[2].text(xx, yy, lab, fontsize=8)
+    ax[2].set_ylim(-2, 7)
+    ax[2].set_xlabel('1 / T (arb.)'); ax[2].set_ylabel('log10 resistivity (arb.)')
+    ax[2].set_title('Low-T impurity-band conduction (schematic)')
+    plt.tight_layout()
+    save('XN07-1-impurity-conduction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
