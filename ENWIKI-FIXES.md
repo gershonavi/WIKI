@@ -4508,3 +4508,8 @@ Status: proposed, not yet edited.
 - The statement that the Fermi level is "directly related to the voltage on that component, as measured with a voltmeter" is unsourced and oversimplified: a voltmeter measures differences of electrochemical potential, including contact potentials.
 - The nearly-free-electron section says the explanation of gaps is "subtle" but never gives it (Bragg reflection at the zone boundary and the resulting 2|V_G| splitting).
 - Status: proposed, not yet edited.
+
+## 1097. Positronium
+- Section "Natural occurrence": the quoted fractions of positron fates (about 60 % direct annihilation, 10 % para-positronium, 30 % ortho-positronium quenched by pick-off, 0.5 % ortho-positronium self-annihilation) add up to 100.5 %; the rounding should be stated or the numbers adjusted.
+- Section "Energy states": in the reduced-mass formula the positron mass is written m_p, a symbol that normally denotes the proton mass; m_e+ (or simply m_e for both particles) would avoid confusion.
+- Status: proposed, not yet edited.

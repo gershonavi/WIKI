@@ -51615,6 +51615,40 @@ def _l2019():
     plt.tight_layout()
     save('L2019-1-band-theory')
 
+@fig('L4008-1-positronium')
+def _l4008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Ry = 13.605693
+    for n in range(1, 6):
+        ax[0].hlines(-Ry / n**2, 0.1, 0.9, color=BLUE, lw=2)
+        ax[0].hlines(-Ry / 2 / n**2, 1.1, 1.9, color=RED, lw=2)
+        if n <= 3:
+            ax[0].text(0.92, -Ry / n**2, 'n=%d: %.2f eV' % (n, -Ry / n**2), va='center', fontsize=8)
+            ax[0].text(1.92, -Ry / 2 / n**2, '%.2f eV' % (-Ry / 2 / n**2), va='center', fontsize=8)
+    ax[0].set_xticks([0.5, 1.5]); ax[0].set_xticklabels(['hydrogen', 'positronium'])
+    ax[0].set_ylabel('energy (eV)'); ax[0].set_xlim(0, 2.4); ax[0].set_ylim(-14.5, 0.5)
+    ax[0].set_title('Reduced mass m_e/2 halves every level')
+    # panel 2: decay curves
+    t = np.logspace(-12, -6, 500)
+    ax[1].semilogx(t * 1e9, np.exp(-t / 125.2e-12), color=BLUE, lw=2, label='para-Ps (singlet): 125 ps, 2 photons')
+    ax[1].semilogx(t * 1e9, np.exp(-t / 142.05e-9), color=RED, lw=2, label='ortho-Ps (triplet): 142 ns, 3 photons')
+    ax[1].set_xlabel('time (ns)'); ax[1].set_ylabel('fraction surviving in vacuum')
+    ax[1].set_title('Two ground states, lifetimes 1100 times apart'); ax[1].legend(fontsize=8, loc='lower left')
+    # panel 3: hyperfine splitting
+    vals = [('lowest order\n(7/12) alpha^4 m c^2', 204.387, '0.6'), ('with order-alpha\ncorrection', 203.381, BLUE),
+            ('full QED theory', 203.392, GREEN)]
+    for i, (lab, v, col) in enumerate(vals):
+        ax[2].plot([v], [i], 'o', color=col, ms=9)
+        ax[2].text(v, i + 0.25, lab + '\n%.3f GHz' % v, ha='center', fontsize=8)
+    ax[2].errorbar([203.3875], [3], xerr=[0.0016], fmt='ks', capsize=4)
+    ax[2].errorbar([203.3942], [3.5], xerr=[0.0016], fmt='ks', capsize=4)
+    ax[2].text(203.62, 3.2, 'measurements\n(1984, 2014)', fontsize=8)
+    ax[2].set_yticks([]); ax[2].set_ylim(-0.5, 4.3); ax[2].set_xlim(203.2, 204.6)
+    ax[2].set_xlabel('ground-state hyperfine interval (GHz)')
+    ax[2].set_title('Ortho-para splitting: QED test')
+    plt.tight_layout()
+    save('L4008-1-positronium')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
