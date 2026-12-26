@@ -1101,3 +1101,4 @@ import WikiPhysics.IsolatedSystem
 import WikiPhysics.MoleUnit
 import WikiPhysics.TemperedGlass
 import WikiPhysics.ReflectionPhysics
+import WikiPhysics.AcousticImpedance
