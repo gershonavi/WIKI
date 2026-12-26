@@ -1134,3 +1134,4 @@ import WikiPhysics.EulerLagrange
 import WikiPhysics.CrossSection
 import WikiPhysics.TSymmetry
 import WikiPhysics.GrandUnification
+import WikiPhysics.ScatteringPhysics
