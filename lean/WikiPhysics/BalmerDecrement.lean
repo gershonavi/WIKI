@@ -43,7 +43,10 @@ theorem coeff_bounds : 2.31 < coeff ∧ coeff < 2.32 := by
 /-- dust reddens: since k(Hα) < k(Hβ), positive extinction raises the observed ratio
 (stated for the exponent, independent of the base) -/
 theorem reddening_raises_ratio (E : ℝ) (hE : 0 < E) : 0 < 0.4 * (kHb - kHa) * E := by
-  unfold kHa kHb; nlinarith
+  unfold kHa kHb
+  have h : (0.4 : ℝ) * (3.61 - 2.53) = 0.432 := by norm_num
+  rw [h]
+  linarith
 
 /-- consistency of the worked example: 4.0 × 2.19 / 3.07 ≈ 2.86 -/
 theorem example_closes : 2.84 < 4.0 * 2.19 / 3.07 ∧ 4.0 * 2.19 / 3.07 < 2.87 := by
