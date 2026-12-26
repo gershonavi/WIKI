@@ -38,8 +38,8 @@ theorem equator_field : (1 : ℝ) - 1 / 2 * (3 * 0 - 1) = 3 / 2 := by norm_num
 theorem kittel_film :
     (0.1 : ℝ) * (0.1 + 2.15) = 0.225 ∧ 13.2 < 28 * Real.sqrt 0.225 ∧ 28 * Real.sqrt 0.225 < 13.4 := by
   refine ⟨by norm_num, ?_, ?_⟩
-  · have : (0.4714 : ℝ) < Real.sqrt 0.225 := by
-      rw [show (0.4714 : ℝ) = Real.sqrt (0.4714 ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
+  · have : (0.4743 : ℝ) < Real.sqrt 0.225 := by
+      rw [show (0.4743 : ℝ) = Real.sqrt (0.4743 ^ 2) by rw [Real.sqrt_sq (by norm_num)]]
       exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
     linarith
   · have : Real.sqrt 0.225 < (0.4744 : ℝ) := by
