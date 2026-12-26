@@ -33,8 +33,13 @@ theorem ratio_10_1 : Real.log (10 / (1/10)) / Real.log (1 / (1/10)) = 2 := by
 /-- Surface stress `ρ u*²` = 1.2 · 0.4² = 0.192 Pa. -/
 theorem stress : (1.2:ℝ) * 0.4 ^ 2 = 0.192 := by norm_num
 
-/-- Obukhov length `L = -u*³ θ / (κ g F)` with u* = 0.3, θ = 300 K, F = 0.1 K m/s: ∈ (-20.7, -20.6) m. -/
-theorem obukhov : (-20.7:ℝ) < -(0.3 ^ 3 * 300) / (0.4 * 9.81 * 0.1) ∧ -(0.3 ^ 3 * 300) / (0.4 * 9.81 * 0.1) < -20.6 := by
-  constructor <;> norm_num
+/-- Obukhov length `L = -u*³ θ / (κ g F)` with u* = 0.3, θ = 300 K, F = 0.1 K m/s, κ = 0.4,
+g = 9.81: `L = -(81/10)/(3924/10000) = -20250/981 ∈ (-20.7, -20.6)` m. -/
+theorem obukhov : -(((3:ℝ)/10) ^ 3 * 300) / (4/10 * (981/100) * (1/10)) = -(20250 / 981) ∧
+    (-207/10 : ℝ) < -(20250 / 981) ∧ -(20250 / 981 : ℝ) < -206/10 := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [neg_div]; congr 1; norm_num
+  · norm_num
+  · norm_num
 
 end WikiPhysics.SurfaceLayer
