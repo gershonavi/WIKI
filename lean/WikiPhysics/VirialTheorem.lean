@@ -40,7 +40,6 @@ theorem virial_hasDeriv (m : ℝ) (x v : ℝ → ℝ) (t a : ℝ)
     HasDerivAt (fun s => m * v s * x s) (m * a * x t + m * v t * v t) t := by
   have h := (hv.const_mul m).mul hx
   convert h using 1
-  ring
 
 theorem power_law_homogeneity (k r : ℝ) (n : ℕ) :
     r * (k * (n : ℝ) * r ^ (n - 1)) = n * (k * r ^ n) := by
@@ -67,8 +66,8 @@ theorem ultrarelativistic_energy (T V : ℝ) (h : T = -V) : T + V = 0 := by lina
 theorem virial_mass_formula (M σ R G : ℝ) (hM : M ≠ 0) (hR : R ≠ 0) (hG : G ≠ 0)
     (h : 3 * M * σ ^ 2 = (3 / 5) * G * M ^ 2 / R) : M = 5 * σ ^ 2 * R / G := by
   rw [eq_div_iff hG]
-  field_simp at h
-  have h2 : M * (5 * σ ^ 2 * R - M * G) = 0 := by linear_combination h / 3
+  rw [eq_div_iff hR] at h
+  have h2 : M * (5 * σ ^ 2 * R - M * G) = 0 := by linear_combination (5 / 3) * h
   rcases mul_eq_zero.mp h2 with h3 | h3
   · exact absurd h3 hM
   · linarith
