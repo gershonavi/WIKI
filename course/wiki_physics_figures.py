@@ -44943,6 +44943,30 @@ def _xl19():
     plt.tight_layout()
     save('XL19-1-unipolar-induction')
 
+@fig('XN03-1-inversion-layer')
+def _xn03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kT, ni, NA = 0.025852, 1e10, 1e17
+    psi = np.linspace(-0.2, 1.1, 500)
+    p = NA*np.exp(-psi/kT); n = ni**2/NA*np.exp(psi/kT)
+    ax[0].semilogy(psi, p, color=RED, label='holes p_s')
+    ax[0].semilogy(psi, n, color=BLUE, label='electrons n_s')
+    phiF = kT*np.log(NA/ni)
+    ax[0].axvline(phiF, color=GREY, ls=':'); ax[0].axvline(2*phiF, color=INK, ls='--')
+    ax[0].text(phiF + 0.01, 1e3, 'psi_s = phi_F: intrinsic', fontsize=8); ax[0].text(2*phiF + 0.01, 1e9, 'strong inversion 2 phi_F', fontsize=8)
+    ax[0].set_ylim(1, 1e20); ax[0].set_xlabel('surface potential psi_s (V)'); ax[0].set_ylabel('surface density (cm^-3)'); ax[0].set_title('p-Si, N_A = 1e17 cm^-3'); ax[0].legend(fontsize=8)
+    VG = np.linspace(-1, 3, 300); VT = 1.07
+    ax[1].plot(VG, np.clip(VG - VT, 0, None)*4.31, color=BLUE, label='n_inv = C_ox (V_G - V_T) / e, 5 nm oxide')
+    ax[1].axvline(VT, color=GREY, ls=':'); ax[1].text(VT + 0.05, 1, 'V_T - V_FB = 1.07 V', fontsize=8)
+    ax[1].set_xlabel('V_G - V_FB (V)'); ax[1].set_ylabel('inversion electrons (10^12 cm^-2)'); ax[1].set_title('Threshold and inversion charge'); ax[1].legend(fontsize=8)
+    z = np.linspace(0, 12e-9, 300); F = 1.6055e7
+    ax[2].plot(z*1e9, F*z*1000, color=INK, label='triangular well e F z, F = 1.6e7 V/m')
+    for E0, col, lab in [(51.2, BLUE, 'E_0, m_z = 0.916 (2 valleys)'), (86.4, GREEN, "E_0', m_z = 0.19 (4 valleys)")]:
+        ax[2].plot([0, E0/1000/F*1e9], [E0, E0], color=col, lw=2, label='%s: %.0f meV' % (lab, E0))
+    ax[2].set_ylim(0, 150); ax[2].set_xlabel('depth below the oxide (nm)'); ax[2].set_ylabel('energy above band edge (meV)'); ax[2].set_title('Quantised subbands of the Si inversion layer'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XN03-1-inversion-layer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

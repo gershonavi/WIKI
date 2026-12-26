@@ -3772,3 +3772,7 @@ Status: proposed, not yet edited.
 ## 927. Униполярная индукция
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 928. Инверсный слой
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
