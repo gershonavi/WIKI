@@ -45,7 +45,8 @@ theorem detailed_balance (A B g1 g2 y N2 : ℝ) (hB : B ≠ 0) (hy : 1 < y)
   have hy1 : y - 1 ≠ 0 := by linarith
   have h1 : g1 ≠ 0 := ne_of_gt hg1
   have h2 : g2 ≠ 0 := ne_of_gt hg2
-  first | (field_simp; ring) | field_simp
+  field_simp
+  ring
 
 theorem stim_over_spont_microwave :
     (1.599e-4 : ℝ) < h * 1e9 / (kB * 300) ∧ h * 1e9 / (kB * 300) < 1.600e-4 := by
