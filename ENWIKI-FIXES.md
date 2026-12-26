@@ -3764,3 +3764,7 @@ Status: proposed, not yet edited.
 ## 925. Взаимодействие нейтронов с веществом
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 926. Мезоатом
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

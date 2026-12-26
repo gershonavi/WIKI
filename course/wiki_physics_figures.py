@@ -44890,6 +44890,34 @@ def _xm14():
     plt.tight_layout()
     save('XM14-1-neutron-matter-interaction')
 
+@fig('XJ57-1-mesonic-atom')
+def _xj57():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mp = 938.272; hc = 197.327; a = 1/137.036
+    names = ['e', 'mu', 'pi', 'K', 'pbar']; m = np.array([0.511, 105.658, 139.570, 493.677, 938.272])
+    mu = m*mp/(m + mp)
+    ax[0].loglog(mu, hc/(a*mu), 'o-', color=BLUE)
+    for n_, x, y in zip(names, mu, hc/(a*mu)):
+        ax[0].text(x*1.1, y*1.1, n_, fontsize=9)
+    ax[0].axhline(0.84, color=RED, ls=':', label='proton radius 0.84 fm')
+    ax[0].set_xlabel('reduced mass (MeV)'); ax[0].set_ylabel('Bohr radius (fm)'); ax[0].set_title('Hydrogen-like exotic atoms'); ax[0].legend(fontsize=8)
+    r = np.linspace(0.80, 0.90, 100)
+    ax[1].plot(r, 5.197*r**2, color=BLUE, label='Delta E_fs(2S) = 5.197 r^2 meV')
+    ax[1].errorbar([0.84087], [5.197*0.84087**2], xerr=[0.00039], fmt='o', color=GREEN, capsize=3, label='muonic H (2010/2013)')
+    ax[1].errorbar([0.8775], [5.197*0.8775**2], xerr=[0.0051], fmt='s', color=RED, capsize=3, label='electronic value before 2010')
+    ax[1].set_xlabel('proton charge radius (fm)'); ax[1].set_ylabel('finite-size shift (meV)'); ax[1].set_title('The proton-radius puzzle'); ax[1].legend(fontsize=8)
+    R = 7.1; Za = 82*a; rr = np.linspace(0.01, 20, 400)
+    ax[2].plot(rr, -Za*hc/rr, color='gray', ls='--', label='point nucleus')
+    Vs = np.where(rr < R, -Za*hc/(2*R)*(3 - rr**2/R**2), -Za*hc/rr)
+    ax[2].plot(rr, Vs, color=BLUE, label='uniform sphere R = 7.1 fm')
+    b = (hc**2/(105.66*Za*hc/R**3))**0.25  # oscillator length
+    psi2 = rr**2*np.exp(-rr**2/b**2)
+    ax2 = ax[2].twinx(); ax2.plot(rr, psi2/psi2.max(), color=RED, label='|r psi|^2 (oscillator approx)'); ax2.set_yticks([])
+    ax[2].axvline(R, color='black', lw=0.5); ax[2].set_ylim(-40, 0)
+    ax[2].set_xlabel('r (fm)'); ax[2].set_ylabel('V (MeV)'); ax[2].set_title('Muonic lead'); ax[2].legend(fontsize=8, loc='lower right'); ax2.legend(fontsize=8, loc='center right')
+    plt.tight_layout()
+    save('XJ57-1-mesonic-atom')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
