@@ -1023,3 +1023,4 @@ import WikiPhysics.Hypomagnetism
 import WikiPhysics.ThermalStressConvection
 import WikiPhysics.TurbulentKineticEnergy
 import WikiPhysics.GromekaLamb
+import WikiPhysics.FriedmannVorticity
