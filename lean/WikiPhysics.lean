@@ -929,3 +929,4 @@ import WikiPhysics.FokkerPlanckApprox
 import WikiPhysics.BeckerDoring
 import WikiPhysics.PhotopiezoelectricEffect
 import WikiPhysics.Optoacoustics
+import WikiPhysics.RecombinationRadiation
