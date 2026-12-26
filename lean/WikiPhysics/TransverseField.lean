@@ -12,21 +12,24 @@ namespace WikiPhysics.TransverseField
 
 def dot (a1 a2 a3 b1 b2 b3 : ℝ) : ℝ := a1 * b1 + a2 * b2 + a3 * b3
 
+/-- Longitudinal coefficient `k·F / k·k`. -/
+noncomputable def coef (k1 k2 k3 F1 F2 F3 : ℝ) : ℝ :=
+  dot k1 k2 k3 F1 F2 F3 / dot k1 k2 k3 k1 k2 k3
+
 /-- The transverse part is orthogonal to k. -/
 theorem transverse_orth (k1 k2 k3 F1 F2 F3 : ℝ) (hk : dot k1 k2 k3 k1 k2 k3 ≠ 0) :
-    let s := dot k1 k2 k3 F1 F2 F3 / dot k1 k2 k3 k1 k2 k3
-    dot k1 k2 k3 (F1 - s * k1) (F2 - s * k2) (F3 - s * k3) = 0 := by
-  intro s
-  have hs : s * dot k1 k2 k3 k1 k2 k3 = dot k1 k2 k3 F1 F2 F3 := by
-    simp only [s]; field_simp
-  unfold dot at *
+    dot k1 k2 k3 (F1 - coef k1 k2 k3 F1 F2 F3 * k1) (F2 - coef k1 k2 k3 F1 F2 F3 * k2)
+      (F3 - coef k1 k2 k3 F1 F2 F3 * k3) = 0 := by
+  have hs : coef k1 k2 k3 F1 F2 F3 * dot k1 k2 k3 k1 k2 k3 = dot k1 k2 k3 F1 F2 F3 := by
+    unfold coef; field_simp
+  unfold dot at hs ⊢
   linear_combination -hs
 
 /-- Projecting twice changes nothing: the longitudinal coefficient of `F⊥` is zero. -/
 theorem idempotent (k1 k2 k3 F1 F2 F3 : ℝ) (hk : dot k1 k2 k3 k1 k2 k3 ≠ 0) :
-    let s := dot k1 k2 k3 F1 F2 F3 / dot k1 k2 k3 k1 k2 k3
-    dot k1 k2 k3 (F1 - s * k1) (F2 - s * k2) (F3 - s * k3) / dot k1 k2 k3 k1 k2 k3 = 0 := by
-  intro s
+    coef k1 k2 k3 (F1 - coef k1 k2 k3 F1 F2 F3 * k1) (F2 - coef k1 k2 k3 F1 F2 F3 * k2)
+      (F3 - coef k1 k2 k3 F1 F2 F3 * k3) = 0 := by
+  unfold coef
   rw [transverse_orth k1 k2 k3 F1 F2 F3 hk, zero_div]
 
 /-- Trace of the transverse projector `δᵢⱼ - kᵢkⱼ/k²` is 2. -/
