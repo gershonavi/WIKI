@@ -1003,3 +1003,4 @@ import WikiPhysics.Magnetricity
 import WikiPhysics.InertialCircle
 import WikiPhysics.HopfBronstein
 import WikiPhysics.SuperweakInteraction
+import WikiPhysics.RosselandTheorem
