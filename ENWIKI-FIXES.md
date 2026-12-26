@@ -3832,3 +3832,7 @@ Status: proposed, not yet edited.
 ## 942. Проблема постоянной Хаббла
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 943. Вихревая линия
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

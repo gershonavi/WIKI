@@ -45381,6 +45381,31 @@ def _xj61():
     plt.tight_layout()
     save('XJ61-1-hubble-tension')
 
+@fig('XL23-1-vortex-line')
+def _xl23():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0, 400, 500); a = 50.0; G = 2 * np.pi * 50 * 60
+    v = np.where(r < a, G * r / (2 * np.pi * a**2), G / (2 * np.pi * np.maximum(r, 1e-9)))
+    w = np.where(r < a, G / (np.pi * a**2), 0)
+    ax[0].plot(r, v, color=BLUE, lw=2, label='azimuthal wind (m/s)')
+    ax[0].plot(r, w * 100, color=RED, lw=2, ls='--', label='vorticity x 100 (1/s)')
+    ax[0].axvline(a, color='gray', ls=':'); ax[0].text(a + 5, 55, 'core radius 50 m', fontsize=8)
+    ax[0].set_xlabel('distance from axis (m)'); ax[0].set_title('Rankine vortex: tornado, Gamma = 18 850 m^2/s'); ax[0].legend(fontsize=8)
+    from mpl_toolkits.mplot3d import Axes3D
+    ax[1].remove(); a3 = fig_.add_subplot(1, 3, 2, projection='3d')
+    z = np.linspace(0, 1, 100)
+    for ph in np.linspace(0, 2 * np.pi, 8, endpoint=False):
+        rr = 0.3 + 0.15 * np.cos(np.pi * z)
+        a3.plot(rr * np.cos(ph + 0.3 * z), rr * np.sin(ph + 0.3 * z), z, color=RED, lw=1)
+    a3.set_title('Vortex tube: narrower part spins faster'); a3.set_xticks([]); a3.set_yticks([]); a3.set_zticks([])
+    s = np.linspace(1, 4, 100)
+    ax[2].plot(s, s, color=BLUE, lw=2, label='vorticity omega / omega0 (= stretch)')
+    ax[2].plot(s, 1 / s, color=GREEN, lw=2, label='cross-section A / A0')
+    ax[2].plot([2], [2], 'ko'); ax[2].text(2.05, 1.8, 'stretch 2: omega doubles', fontsize=8)
+    ax[2].set_xlabel('stretch factor of the tube'); ax[2].set_title('Vortex stretching (omega A = const)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL23-1-vortex-line')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
