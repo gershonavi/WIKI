@@ -49807,6 +49807,63 @@ def _l5003():
     plt.tight_layout()
     save('L5003-1-kerr-metric')
 
+@fig('L5004-1-doping')
+def _l5004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    Eg = 1.12
+    a.fill_between([0, 1], [Eg, Eg], [Eg + 0.4, Eg + 0.4], color=BLUE, alpha=0.2)
+    a.fill_between([0, 1], [-0.4, -0.4], [0, 0], color=RED, alpha=0.2)
+    a.text(0.5, Eg + 0.2, 'conduction band', ha='center', fontsize=9)
+    a.text(0.5, -0.2, 'valence band', ha='center', fontsize=9)
+    for x in np.linspace(0.06, 0.44, 7):
+        a.plot([x, x + 0.03], [Eg - 0.045]*2, color=BLUE, lw=2)
+    for x in np.linspace(0.56, 0.94, 7):
+        a.plot([x, x + 0.03], [0.045]*2, color=RED, lw=2)
+    a.text(0.25, Eg - 0.13, 'donor levels, Ec - 0.045 eV', ha='center', fontsize=8, color=BLUE)
+    a.text(0.75, 0.1, 'acceptor levels, Ev + 0.045 eV', ha='center', fontsize=8, color=RED)
+    a.plot([0, 0.5], [Eg - 0.21]*2, ls='--', color=INK)
+    a.text(0.02, Eg - 0.30, 'E_F, n-type 1e16', fontsize=8)
+    a.plot([0.5, 1], [0.18]*2, ls='--', color=INK)
+    a.text(0.62, 0.22, 'E_F, p-type 1e16', fontsize=8)
+    a.axhline(Eg/2, xmin=0, xmax=1, color=GREY, ls=':', lw=1)
+    a.text(0.5, Eg/2 + 0.03, 'midgap', ha='center', fontsize=8, color=GREY)
+    a.set_xlim(0, 1); a.set_ylim(-0.4, Eg + 0.4); a.set_xticks([])
+    a.set_ylabel('energy above E_v (eV)'); a.set_title('Silicon band diagram with dopants')
+    a = ax[1]
+    kB = 8.617e-5; ND = 1e16; Ed = 0.045
+    Ts = np.linspace(20, 900, 400); ns = []
+    for T in Ts:
+        Nc = 2.8e19*(T/300)**1.5; Nv = 1.04e19*(T/300)**1.5; kT = kB*T
+        lo, hi = -0.5, Eg + 0.5
+        for _ in range(200):
+            EF = 0.5*(lo + hi)
+            n = Nc*np.exp(-(Eg - EF)/kT); p = Nv*np.exp(-EF/kT)
+            NDp = ND/(1 + 2*np.exp((EF - (Eg - Ed))/kT))
+            if n - p - NDp > 0: hi = EF
+            else: lo = EF
+        ns.append(n)
+    ns = np.array(ns)
+    a.plot(Ts, ns/ND, color=BLUE, lw=2, label='n / N_D')
+    ni = np.sqrt(2.8e19*1.04e19*(Ts/300)**3)*np.exp(-Eg/(2*kB*Ts))
+    a.plot(Ts, ni/ND, color=GREY, ls='--', label='n_i / N_D')
+    a.axhline(1, color=INK, lw=0.8, ls=':')
+    a.text(40, 1.6, 'freeze-out', fontsize=9); a.text(250, 1.15, 'extrinsic', fontsize=9); a.text(650, 1.6, 'intrinsic', fontsize=9)
+    a.set_ylim(0, 2); a.set_xlabel('T (K)'); a.set_ylabel('electron density / N_D')
+    a.set_title('Si with N_D = 1e16 cm^-3'); a.legend(fontsize=8, loc='upper left')
+    a = ax[2]
+    N = np.logspace(13, 20, 200)
+    mun = 65 + (1330 - 65)/(1 + (N/8.5e16)**0.72)
+    mup = 47.7 + (495 - 47.7)/(1 + (N/6.3e16)**0.76)
+    q = 1.602e-19
+    a.loglog(N, 1/(q*N*mun), color=BLUE, lw=2, label='n-type')
+    a.loglog(N, 1/(q*N*mup), color=RED, lw=2, label='p-type')
+    a.plot([1e16], [0.5], 'o', color=INK, label='example: 1e16, 0.5 ohm cm')
+    a.set_xlabel('dopant density (cm^-3)'); a.set_ylabel('resistivity (ohm cm)')
+    a.set_title('Resistivity of doped Si, 300 K (empirical mobility fit)'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5004-1-doping')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

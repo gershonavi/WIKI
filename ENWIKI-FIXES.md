@@ -4281,3 +4281,8 @@ Status: proposed, not yet edited.
 ## 1050. Kerr metric
 - In the section on the Kerr interior (maximally extended solution), the factor e^{2π} is described as "about 500"; e^{2π} ≈ 535.
 - Status: proposed, not yet edited.
+
+## 1051. Doping (semiconductor)
+- "Degenerately doped silicon contains a proportion of impurity to silicon on the order of parts per thousand" is inconsistent with the article's own threshold ("above about 10^18 cm^−3 is considered degenerate") and silicon density (≈5×10^22 cm^−3): 10^18/5×10^22 ≈ 2×10^−5, i.e. tens of parts per million, not parts per thousand.
+- "A semiconductor can be considered i-type semiconductor if it has been doped in equal quantities of p and n" confuses intrinsic (undoped) material with compensated material, which the article itself treats separately under compensation.
+- Status: proposed, not yet edited.
