@@ -47704,6 +47704,81 @@ def _xv00():
     plt.tight_layout()
     save('XV00-1-gravitational-field-strength')
 
+@fig('XV01-1-direct-action-electrodynamics')
+def _xv01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) space-time diagram: particle 1 at x = 0, particle 2 moving; the light cone of an event
+    a = ax[0]
+    t = np.linspace(-3, 3, 400)
+    x2 = 2.0 + 0.35 * np.sin(0.8 * t)
+    a.plot(np.zeros_like(t), t, color=BLUE, lw=2.2, label='world line of charge 1')
+    a.plot(x2, t, color=RED, lw=2.2, label='world line of charge 2')
+    t1 = 0.0
+    # find the two intersections of the light cone of (0, t1) with world line 2
+    f_ret = x2 - (t1 - t)
+    f_adv = x2 - (t - t1)
+    i_r = np.argmin(np.abs(f_ret[t < t1]))
+    i_a = np.argmin(np.abs(f_adv[t > t1])) + np.sum(t <= t1)
+    tr, ta = t[t < t1][i_r], t[i_a]
+    xr, xa = x2[t < t1][i_r], x2[i_a]
+    s = np.linspace(0, 3, 10)
+    a.plot(s, t1 + s, color='gray', ls='--', lw=1)
+    a.plot(s, t1 - s, color='gray', ls='--', lw=1)
+    a.plot([0], [t1], 'o', color=BLUE, ms=8)
+    a.plot([xr], [tr], 's', color=GREEN, ms=8)
+    a.plot([xa], [ta], 's', color=GREEN, ms=8)
+    a.annotate('retarded point, weight 1/2', (xr, tr), xytext=(-140, 30), textcoords='offset points', fontsize=9,
+               arrowprops=dict(arrowstyle='->', color='gray', lw=0.8))
+    a.annotate('advanced point, weight 1/2', (xa, ta), xytext=(-150, 25), textcoords='offset points', fontsize=9,
+               arrowprops=dict(arrowstyle='->', color='gray', lw=0.8))
+    a.text(0.08, 0.15, 'event on 1', fontsize=9, color=BLUE)
+    a.set_xlabel('position x (units of r)')
+    a.set_ylabel('time ct (units of r)')
+    a.set_title('(a) The delta of the Fokker action picks two points')
+    a.set_xlim(-0.3, 3.0)
+    a.set_ylim(-3, 3)
+    a.legend(fontsize=8, loc='lower right')
+    # (b) half-difference field of an oscillating dipole near the charge, units c = omega = p0 = 1
+    b = ax[1]
+    R = np.logspace(-2, 0.3, 300)
+    t0 = 0.0
+    def Eperp(tt, RR, sgn):
+        # field at 90 degrees from a dipole p = cos(t); sgn = +1 retarded, -1 advanced
+        p = np.cos(tt)
+        pd = -np.sin(tt)
+        pdd = -np.cos(tt)
+        return -(p / RR ** 3 + sgn * pd / RR ** 2 + pdd / RR)
+    tt0 = np.pi / 3
+    Er = Eperp(tt0 - R, R, 1)
+    Ea = Eperp(tt0 + R, R, -1)
+    Eminus = 0.5 * (Er - Ea)
+    Eplus = 0.5 * (Er + Ea)
+    pddd = np.sin(tt0)
+    b.semilogx(R, Eminus, color=BLUE, lw=2.2, label='half (retarded - advanced)')
+    b.semilogx(R, np.clip(Eplus, -3, 3), color=RED, lw=1.6, ls='--', label='half (retarded + advanced), clipped')
+    b.axhline(2.0 / 3.0 * pddd, color=GREEN, lw=1.4, ls=':', label='limit (2/3) third derivative of p')
+    b.set_xlabel('distance from the dipole R (units of c / omega)')
+    b.set_ylabel('field along p (units p0 omega^3 / c^3)')
+    b.set_title('(b) The reaction field is finite at the charge')
+    b.set_ylim(-2.0, 1.6)
+    b.legend(fontsize=8, loc='upper right')
+    # (c) Abraham-Lorentz: pre-acceleration for a force switched on at t = 0
+    c = ax[2]
+    tt = np.linspace(-5, 5, 600)
+    acc = np.where(tt < 0, np.exp(tt), 1.0)
+    c.plot(tt, acc, color=BLUE, lw=2.2, label='physical solution (no runaway)')
+    c.plot(tt, np.where(tt >= 0, 1.0, 0.0), color='gray', lw=1.4, ls='--', label='force / m (step)')
+    tr2 = np.linspace(0, 1.2, 100)
+    c.plot(tr2, 1 + 0.15 * (np.exp(tr2) - 1), color=RED, lw=1.6, ls='-.', label='runaway branch, a ~ exp(t / tau)')
+    c.set_xlabel('time t / tau  (tau = 6.27e-24 s for an electron)')
+    c.set_ylabel('acceleration / (F / m)')
+    c.set_title('(c) Pre-acceleration over a time tau')
+    c.set_xlim(-5, 3)
+    c.set_ylim(-0.1, 1.6)
+    c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XV01-1-direct-action-electrodynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

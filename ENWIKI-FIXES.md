@@ -4100,3 +4100,7 @@ Status: proposed, not yet edited.
 ## 1009. Напряжённость гравитационного поля
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1010. Теория прямого межчастичного электромагнитного взаимодействия
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
