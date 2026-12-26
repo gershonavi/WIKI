@@ -51720,6 +51720,30 @@ def _l2020():
     plt.tight_layout()
     save('L2020-1-wave-propagation')
 
+@fig('L3007-1-gauge')
+def _l3007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x, y = np.meshgrid(np.linspace(-1, 1, 11), np.linspace(-1, 1, 11))
+    B = 1.0
+    ax[0].quiver(x, y, -B * y / 2, B * x / 2, color=BLUE, angles='xy', scale_units='xy', scale=3.0)
+    ax[0].set_title('Symmetric gauge: A = (-B y / 2, B x / 2, 0)')
+    ax[1].quiver(x, y, -B * y, 0 * x, color=RED, angles='xy', scale_units='xy', scale=3.0)
+    ax[1].set_title('Landau gauge: A = (-B y, 0, 0)')
+    for a in ax[:2]:
+        a.set_aspect('equal'); a.set_xlim(-1.25, 1.25); a.set_ylim(-1.25, 1.25)
+        a.set_xlabel('x'); a.set_ylabel('y')
+        a.text(-1.2, -1.2, 'curl A = B z-hat, same field', fontsize=8, color=GREY)
+    Phi = np.linspace(-2, 2, 800)
+    xs = np.linspace(-3, 3, 7)
+    for f, col in [(0, GREY), (0.25, GREEN), (0.5, RED)]:
+        X = np.linspace(-2, 2, 600)
+        ax[2].plot(X, np.cos(np.pi * (X - f))**2, color=col, lw=2, label='flux = %.2f h/e' % f)
+    ax[2].set_xlabel('position on the screen (fringe units)'); ax[2].set_ylabel('intensity')
+    ax[2].set_title('Aharonov-Bohm: fringes shift by flux / (h/e)')
+    ax[2].legend(fontsize=8, loc='lower right'); ax[2].set_ylim(0, 1.35)
+    plt.tight_layout()
+    save('L3007-1-gauge')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
