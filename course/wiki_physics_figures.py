@@ -48343,6 +48343,58 @@ def _xs04():
     plt.tight_layout()
     save('XS04-1-debye-temperature')
 
+@fig('XT02-1-humphreys-series')
+def _xt02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Rinf = 10973731.568157
+    RH = Rinf / (1 + 1 / 1836.152673426)
+    RD = Rinf / (1 + 1 / 3670.482967655)
+    lam = lambda R, lo, n: 1e6 / (R * (1 / lo ** 2 - 1 / n ** 2))
+    # (a) level diagram, transitions to n = 6
+    Ry = 13.598434
+    for n in range(5, 16):
+        ax[0].hlines(-Ry / n ** 2 * 1000, 0, 1, color='k', lw=1.5 if n <= 8 else 0.8)
+        if n <= 10:
+            ax[0].text(1.02, -Ry / n ** 2 * 1000 - 8, 'n = %d' % n, fontsize=8)
+    ax[0].hlines(0, 0, 1, color=GREY, ls='--'); ax[0].text(1.02, 3, 'n = inf', fontsize=8)
+    names = ['Hu alpha 12.37', 'Hu beta 7.50', 'Hu gamma 5.91', 'Hu delta 5.13', '', '', '']
+    for i, n in enumerate(range(7, 14)):
+        x = 0.08 + 0.1 * i
+        ax[0].annotate('', xy=(x, -Ry / 36 * 1000), xytext=(x, -Ry / n ** 2 * 1000),
+                       arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    ax[0].annotate('', xy=(0.85, -Ry / 36 * 1000), xytext=(0.85, 0),
+                   arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5, ls='--'))
+    ax[0].text(0.87, -330, 'limit\n3.282 um', color=BLUE, fontsize=8)
+    ax[0].set_xlim(0, 1.25); ax[0].set_xticks([])
+    ax[0].set_ylabel('energy (meV)')
+    ax[0].set_title('Humphreys series: n -> 6 (energy of n = 6 is -378 meV)')
+    # (b) wavelength ranges of series n' = 4, 5, 6 (overlap)
+    for k, (lo, name, col) in enumerate([(4, 'Brackett', GREEN), (5, 'Pfund', ORANGE), (6, 'Humphreys', RED)]):
+        ns = np.arange(lo + 1, 60)
+        L = lam(RH, lo, ns)
+        ax[1].vlines(L, k + 0.6, k + 1.4, color=col, lw=1)
+        ax[1].text(lo ** 2 / RH * 1e6 * 0.98, k + 1.5, name + ' limit %.2f um' % (lo ** 2 / RH * 1e6), fontsize=8, color=col)
+    ax[1].set_xscale('log'); ax[1].set_xlim(1.3, 15)
+    ax[1].set_xticks([1.5, 2, 3, 4, 5, 7.5, 10, 12.4]); ax[1].set_xticklabels(['1.5', '2', '3', '4', '5', '7.5', '10', '12.4']); ax[1].minorticks_off()
+    ax[1].set_yticks([1, 2, 3]); ax[1].set_yticklabels(["n' = 4", "n' = 5", "n' = 6"])
+    ax[1].set_ylim(0.4, 3.9)
+    ax[1].set_xlabel('vacuum wavelength (um)')
+    ax[1].set_title('Infrared hydrogen series overlap')
+    # (c) Hu alpha: effect of the reduced mass
+    vals = [('R_inf (infinite mass)', lam(Rinf, 6, 7), GREY), ('R_D (deuterium)', lam(RD, 6, 7), ORANGE),
+            ('R_H (hydrogen)', lam(RH, 6, 7), BLUE)]
+    for i, (lab, v, col) in enumerate(vals):
+        ax[2].plot([v], [i], 'o', color=col, ms=9)
+        ax[2].text(v + 0.0004, i + 0.12, '%s: %.4f um' % (lab, v), fontsize=9, color=col)
+    ax[2].axvspan(12.371, 12.373, color=GREEN, alpha=0.2)
+    ax[2].text(12.3712, -0.6, 'observed 12.372 +- 0.001', color=GREEN, fontsize=9)
+    ax[2].set_ylim(-0.9, 2.8); ax[2].set_yticks([])
+    ax[2].set_xlim(12.364, 12.376)
+    ax[2].set_xlabel('wavelength of Hu alpha, n = 7 -> 6 (um)')
+    ax[2].set_title('Reduced-mass correction: 6.7 nm at 12.37 um')
+    plt.tight_layout()
+    save('XT02-1-humphreys-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
