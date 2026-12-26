@@ -157,22 +157,35 @@ theorem z_peak_within_error_bar : |sigma_pred - sigma0| < 0.3 := by
   have gu : GZ ^ 2 ≤ (2497.5 : ℝ) ^ 2 := by
     rw [sq, sq]; exact mul_self_le_mul_self (by linarith) g2'
   have q1 : (0.023406 : ℝ) ≤ Gee * Ghad / GZ ^ 2 := by
-    rw [le_div_iff₀ hG]; linarith
+    rw [le_div_iff₀ hG]; linarith only [gu, n1]
   have q2 : Gee * Ghad / GZ ^ 2 ≤ (0.023614 : ℝ) := by
-    rw [div_le_iff₀ hG]; linarith
+    rw [div_le_iff₀ hG]; linarith only [gl, n2]
   have hM : 0 < MZ ^ 2 := by positivity
   have ml : (91.1855 : ℝ) ^ 2 ≤ MZ ^ 2 := by
     rw [sq, sq]; exact mul_self_le_mul_self (by norm_num) m1'
   have mu : MZ ^ 2 ≤ (91.1897 : ℝ) ^ 2 := by
     rw [sq, sq]; exact mul_self_le_mul_self (by linarith) m2'
-  set q := Gee * Ghad / GZ ^ 2 with hq
-  have pq1 : (3.1415 : ℝ) * 0.023406 ≤ π * q := mul_le_mul p1.le q1 (by norm_num) (by linarith)
-  have pq2 : π * q ≤ (3.1416 : ℝ) * 0.023614 := mul_le_mul p2.le q2 (by linarith) (by norm_num)
-  have lo : (41.31 : ℝ) < sigma_pred := by
-    unfold sigma_pred; rw [← hq, lt_div_iff₀ hM]; linarith
-  have hi : sigma_pred < (41.70 : ℝ) := by
-    unfold sigma_pred; rw [← hq, div_lt_iff₀ hM]; linarith
-  rw [abs_sub_lt_iff]; constructor <;> linarith
+  obtain ⟨q, hq⟩ : ∃ q : ℝ, q = Gee * Ghad / GZ ^ 2 := ⟨_, rfl⟩
+  rw [← hq] at q1 q2
+  have hs : sigma_pred = 12 * π * 389379.4 * q / MZ ^ 2 := by rw [hq]; rfl
+  have pq1 : (3.1415 : ℝ) * 0.023406 ≤ π * q := mul_le_mul p1.le q1 (by norm_num) (by linarith only [q1])
+  have pq2 : π * q ≤ (3.1416 : ℝ) * 0.023614 :=
+    mul_le_mul p2.le q2 (by linarith only [q1]) (by norm_num)
+  have A : 41.31 * MZ ^ 2 < 12 * π * 389379.4 * q :=
+    calc 41.31 * MZ ^ 2 ≤ 41.31 * (91.1897 : ℝ) ^ 2 := mul_le_mul_of_nonneg_left mu (by norm_num)
+      _ < 12 * 389379.4 * ((3.1415 : ℝ) * 0.023406) := by norm_num
+      _ ≤ 12 * 389379.4 * (π * q) := mul_le_mul_of_nonneg_left pq1 (by norm_num)
+      _ = 12 * π * 389379.4 * q := by ring
+  have B : 12 * π * 389379.4 * q < 41.70 * MZ ^ 2 :=
+    calc 12 * π * 389379.4 * q = 12 * 389379.4 * (π * q) := by ring
+      _ ≤ 12 * 389379.4 * ((3.1416 : ℝ) * 0.023614) := mul_le_mul_of_nonneg_left pq2 (by norm_num)
+      _ < 41.70 * (91.1855 : ℝ) ^ 2 := by norm_num
+      _ ≤ 41.70 * MZ ^ 2 := mul_le_mul_of_nonneg_left ml (by norm_num)
+  have lo : (41.31 : ℝ) < sigma_pred := by rw [hs, lt_div_iff₀ hM]; exact A
+  have hi : sigma_pred < (41.70 : ℝ) := by rw [hs, div_lt_iff₀ hM]; exact B
+  rw [abs_sub_lt_iff]; constructor
+  · linarith only [lo, hi, s1, s2]
+  · linarith only [lo, hi, s1, s2]
 
 end
 
