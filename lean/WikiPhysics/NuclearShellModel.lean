@@ -96,7 +96,7 @@ theorem schmidt_17O_outside_error_bar : -3.82608545 / 2 < mu_17O := by
 
 theorem schmidt_17O_within_two_percent : |(-3.82608545 / 2 : ℝ) - mu_17O| < 0.02 * |mu_17O| := by
   have h := mu_17O_bar
-  rw [abs_of_neg (by linarith), abs_lt]
+  rw [abs_of_neg (show mu_17O < 0 by linarith), abs_lt]
   constructor <;> linarith
 
 end
