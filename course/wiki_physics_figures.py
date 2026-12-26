@@ -45505,6 +45505,39 @@ def _xm19():
     plt.tight_layout()
     save('XM19-1-self-similar-flow')
 
+@fig('XM20-1-coast-down')
+def _xm20():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 3, 400)
+    ax[0].plot(t, np.clip(1 - t, 0, None), color=BLUE, label='constant torque: linear, stops at t = T')
+    ax[0].plot(t, np.exp(-t), color=GREEN, label='viscous torque: exp(-t/T)')
+    ax[0].plot(t, 1/(1 + t), color=RED, label='quadratic torque: 1/(1 + t/T)')
+    ax[0].set_xlabel('time / T'); ax[0].set_ylabel('omega / omega0')
+    ax[0].set_title('Run-down for three loss laws (same initial slope)'); ax[0].legend(fontsize=8)
+    m, A, C, v0 = 1500.0, 147.15, 0.396, 100/3.6
+    tt = np.linspace(0, 300, 600)
+    vA = np.clip(v0 - A/m*tt, 0, None)
+    vC = v0/(1 + C*v0*tt/m)
+    k = np.sqrt(A*C)/m; s = np.sqrt(A/C)
+    ts = np.arctan(v0/s)/k
+    vb = np.where(tt < ts, s*np.tan(np.arctan(v0/s) - k*tt), 0)
+    ax[1].plot(tt, vA*3.6, color=BLUE, label='rolling resistance only (stops at 283 s)')
+    ax[1].plot(tt, vC*3.6, color=GREEN, label='aerodynamic drag only')
+    ax[1].plot(tt, vb*3.6, color=RED, label='both (stops at 189 s, 2.13 km)')
+    ax[1].set_xlabel('time (s)'); ax[1].set_ylabel('speed (km/h)')
+    ax[1].set_title('Car coasting from 100 km/h'); ax[1].legend(fontsize=8)
+    v = np.linspace(3, 33, 12)
+    rng = np.random.default_rng(3)
+    a = (A + C*v**2)/m + rng.normal(0, 0.004, v.size)
+    p = np.polyfit(v**2, a, 1)
+    ax[2].errorbar(v**2, a, yerr=0.006, fmt='o', color=BLUE, capsize=3, label='simulated coast-down data')
+    vv = np.linspace(0, 1100, 50)
+    ax[2].plot(vv, np.polyval(p, vv), color=RED, label='fit: A = %.0f N, C = %.3f' % (p[1]*m, p[0]*m))
+    ax[2].set_xlabel('v^2 (m^2/s^2)'); ax[2].set_ylabel('deceleration (m/s^2)')
+    ax[2].set_title('Coast-down test: a = (A + C v^2) / m'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM20-1-coast-down')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

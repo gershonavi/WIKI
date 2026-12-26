@@ -3848,3 +3848,7 @@ Status: proposed, not yet edited.
 ## 946. Автомодельное течение
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 947. Выбег
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
