@@ -46529,6 +46529,31 @@ def _xl35():
     plt.tight_layout()
     save('XL35-1-surface-layer')
 
+@fig('XL36-1-coriolis-work')
+def _xl36():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    th = np.linspace(0, 2 * np.pi, 200)
+    A.plot(np.cos(th), np.sin(th), color='gray', ls=':')
+    for a in np.linspace(0, 2 * np.pi, 8, endpoint=False):
+        p = np.array([np.cos(a), np.sin(a)]); v = np.array([np.sin(a), -np.cos(a)]); F = -p
+        A.annotate('', xy=p + 0.35 * v, xytext=p, arrowprops=dict(arrowstyle='->', color=BLUE))
+        A.annotate('', xy=p + 0.3 * F, xytext=p, arrowprops=dict(arrowstyle='->', color=RED))
+    A.plot([], [], color=BLUE, label='velocity'); A.plot([], [], color=RED, label='Coriolis force (perpendicular)')
+    A.set_aspect('equal'); A.axis('off'); A.legend(fontsize=8, loc='lower left'); A.set_title('Force always perpendicular: zero work')
+    t = np.linspace(0, 20, 400); f = 1.0
+    u = np.cos(f * t); v = -np.sin(f * t)
+    ax[1].plot(t, u, color=BLUE, lw=1.5, label='u'); ax[1].plot(t, v, color=GREEN, lw=1.5, label='v')
+    ax[1].plot(t, u**2 + v**2, color=RED, lw=2.5, label='u^2 + v^2 (constant)')
+    ax[1].set_xlabel('f t'); ax[1].set_title('Energy moves between components, total is fixed'); ax[1].legend(fontsize=8)
+    lat = np.linspace(0, 85, 200)
+    for V, c in [(5, BLUE), (10, GREEN), (250, RED)]:
+        ax[2].semilogy(lat, 2 * 7.2921e-5 * V * np.cos(np.radians(lat)) / 1e-5, color=c, lw=2, label='V = %d m/s east' % V)
+    ax[2].plot([45], [103.1], 'ko'); ax[2].text(47, 120, 'ship 10 m/s at 45 deg: 103 mGal', fontsize=8)
+    ax[2].set_ylim(1, 1e4); ax[2].set_xlabel('latitude (deg)'); ax[2].set_ylabel('Eotvos correction (mGal)'); ax[2].set_title('Vertical Coriolis effect on gravimetry'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL36-1-coriolis-work')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
