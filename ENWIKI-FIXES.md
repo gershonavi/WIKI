@@ -4265,3 +4265,7 @@ Status: proposed, not yet edited.
 - Section "Mean free path in kinetic theory", vacuum-range table: the ambient row gives a molecular density of 2.7 × 10^25 m^-3 for air "at room temperature"; that density corresponds to 0 °C (Loschmidt constant). At 20–25 °C and 1013 hPa it is about 2.4–2.5 × 10^25 m^-3.
 - Same table, "Low vacuum" row: 300 hPa is 225 Torr, not 220 Torr (1 hPa = 0.750 Torr); likewise 1 hPa is 0.75 Torr rather than 0.8 Torr.
 - Status: proposed, not yet edited.
+
+## 1048. Two-dimensional electron gas
+- Section "Mobility": the sentence introducing the mean free path ends without its formula ("can be estimated ... as" followed by nothing, and "depends on ." with the variables missing). The intended relation is l = ħ k_F μ / e with k_F = sqrt(2π n_s) for a spin-degenerate 2DEG.
+- Status: proposed, not yet edited.

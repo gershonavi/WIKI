@@ -49670,6 +49670,61 @@ def _l4001():
     plt.tight_layout()
     save('L4001-1-mean-free-path')
 
+@fig('L1002-1-2deg')
+def _l1002():
+    from scipy.special import airy, ai_zeros
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    # triangular well at a GaAs/AlGaAs interface, n = 3e11 cm^-2
+    hbar = 1.054571817e-34; me = 9.1093837e-31; q = 1.602176634e-19
+    ms = 0.067 * me; F = 4.208e6
+    z0 = (hbar ** 2 / (2 * ms * q * F)) ** (1 / 3); E0 = (hbar ** 2 * (q * F) ** 2 / (2 * ms)) ** (1 / 3) / q * 1e3
+    zs = -ai_zeros(3)[0]
+    z = np.linspace(0, 40e-9, 600)
+    a.plot(z * 1e9, q * F * z / q * 1e3, color='k', lw=2, label='V(z) = e F z,  F = 4.2 MV/m')
+    a.fill_betweenx([0, 250], -6, 0, color='gray', alpha=0.25)
+    a.text(-3, 200, 'AlGaAs\nbarrier', ha='center', fontsize=8)
+    for k, col in zip(range(3), [BLUE, GREEN, RED]):
+        Ek = zs[k] * E0
+        psi = airy(z / z0 - zs[k])[0]
+        psi = psi / np.max(abs(psi))
+        a.plot(z * 1e9, Ek + 18 * psi, color=col, lw=1.5, label='E%d = %.1f meV' % (k + 1, Ek))
+        a.axhline(Ek, color=col, ls=':', lw=0.8)
+    a.axhline(10.7 + zs[0] * E0, color=ORANGE, ls='--', lw=1.2, label='Fermi level, E_F - E1 = 10.7 meV')
+    a.set_xlim(-6, 40); a.set_ylim(0, 230); a.set_xlabel('distance from interface z (nm)'); a.set_ylabel('energy (meV)')
+    a.set_title('Triangular well: Airy-function subbands (GaAs)'); a.legend(fontsize=7.5, loc='upper right')
+    b = ax[1]
+    E = np.linspace(0, 260, 2000)
+    g2 = 2.80  # 1e13 states / (eV cm^2), m* = 0.067 m_e, spin included
+    W = 20e-9
+    E1 = (np.pi * hbar) ** 2 / (2 * ms * W ** 2) / q * 1e3
+    dos = sum(g2 * (E > k * k * E1) for k in range(1, 6))
+    b.plot(E, dos, color=BLUE, lw=2, label='2D subbands, square well W = 20 nm: E_n = %.1f n^2 meV' % E1)
+    g3 = (1 / (2 * np.pi ** 2)) * (2 * ms / hbar ** 2) ** 1.5 * np.sqrt(E * 1e-3 * q) * q * W / 1e4 / 1e13
+    b.plot(E, g3, color=RED, ls='--', label='bulk 3D DOS times W (touches the steps)')
+    m = E < E1 + 10.7
+    b.fill_between(E[m], 0, dos[m], color=ORANGE, alpha=0.4, label='filled up to E_F: n = 3e11 cm^-2')
+    b.set_xlabel('energy above conduction-band edge (meV)'); b.set_ylabel('DOS (1e13 states / (eV cm^2))')
+    b.set_title('Step-like 2D density of states'); b.legend(fontsize=7.5, loc='upper left'); b.set_xlim(0, 260); b.set_ylim(0, 13)
+    c = ax[2]
+    B = np.linspace(0.3, 14, 3000)
+    n = 3e15; h = 6.62607015e-34
+    nu = n * h / (q * B)
+    w = 0.06
+    nu_pl = np.floor(nu) + 0.5 * (1 + np.tanh(((nu % 1) - 0.5) / w))
+    nu_pl = np.maximum(nu_pl, 1)
+    rxy = h / q ** 2 / nu_pl / 1e3
+    c.plot(B, rxy, color=BLUE, lw=2, label='Hall resistance R_xy (k Ohm)')
+    c.plot(B, B * 1 / (n * q) / 1e3, color=BLUE, ls=':', lw=1, label='classical B/(n e)')
+    rxx = 0.4 * np.exp(-((nu % 1) - 0.5) ** 2 / (2 * 0.08 ** 2)) * np.minimum(B, 3) / 3
+    c.plot(B, 10 * rxx, color=RED, lw=1.2, label='R_xx (schematic, arb.)')
+    for k in [1, 2, 3, 4]:
+        c.text(n * h / (q * k) + 0.2, h / q ** 2 / k / 1e3 + 0.6, 'nu = %d' % k, ha='center', fontsize=8)
+    c.set_xlabel('magnetic field B (T)'); c.set_ylabel('resistance (k Ohm)'); c.set_ylim(0, 29)
+    c.set_title('Quantum Hall plateaus h/(nu e^2), n = 3e11 cm^-2'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1002-1-2deg')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
