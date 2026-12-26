@@ -1008,3 +1008,4 @@ import WikiPhysics.NeutralCurve
 import WikiPhysics.MilliweakInteraction
 import WikiPhysics.TeukolskyEquation
 import WikiPhysics.LuminosityFunction
+import WikiPhysics.FermionMassHierarchy
