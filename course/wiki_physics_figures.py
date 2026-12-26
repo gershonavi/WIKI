@@ -46374,6 +46374,34 @@ def _xl33():
     plt.tight_layout()
     save('XL33-1-du-buat-paradox')
 
+@fig('XO07-1-orotron')
+def _xo07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(5, 175, 300)
+    for b, cc in [(0.1, BLUE), (0.3, GREEN), (0.78, RED)]:
+        ax[0].semilogy(th, (1/b - np.cos(np.radians(th))), color=cc, label='beta = %.2f' % b)
+        ax[0].plot([90], [1/b], 'o', color=cc)
+    ax[0].axvline(90, color=GREY, ls=':'); ax[0].text(93, 1.3, 'orotron: theta = 90 deg,\nlambda = d / beta', fontsize=8)
+    ax[0].set_xlabel('emission angle theta (deg)'); ax[0].set_ylabel('lambda / d  (n = 1)')
+    ax[0].set_title('Smith-Purcell relation'); ax[0].legend(fontsize=8)
+    V = np.linspace(0.5, 20, 300)
+    g = 1 + V/510.99895; b = np.sqrt(1 - 1/g**2)
+    for f, cc in [(100e9, BLUE), (300e9, RED)]:
+        lam = 2.99792458e8/f
+        ax[1].plot(V, b*lam*1e3, color=cc, label='%d GHz' % (f/1e9))
+    ax[1].plot([2], [0.2645], 'o', color=BLUE); ax[1].text(2.5, 0.22, '2 kV, 100 GHz: d = 0.265 mm', fontsize=8)
+    ax[1].set_xlabel('beam voltage (kV)'); ax[1].set_ylabel('grating period d (mm)')
+    ax[1].set_title('Synchronism: d = beta lambda'); ax[1].legend(fontsize=8)
+    z = np.linspace(0, 0.25, 300)
+    for Vk, cc in [(2, BLUE), (5, RED)]:
+        gg = 1 + Vk/510.99895; bb = np.sqrt(1 - 1/gg**2)
+        dl = bb*gg*3.0/(2*np.pi)
+        ax[2].plot(z, np.exp(-z/dl), color=cc, label='%d kV: delta = %.0f um' % (Vk, dl*1e3))
+    ax[2].set_xlabel('height above grating z (mm)'); ax[2].set_ylabel('field amplitude (relative)')
+    ax[2].set_title('Evanescent field at 100 GHz'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XO07-1-orotron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
