@@ -1055,3 +1055,4 @@ import WikiPhysics.SpectralSeries
 import WikiPhysics.JJCoupling
 import WikiPhysics.CabibboAngle
 import WikiPhysics.LuminosityClass
+import WikiPhysics.ShockleyReadHall
