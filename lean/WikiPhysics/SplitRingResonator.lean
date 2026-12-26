@@ -43,8 +43,7 @@ theorem lossless_response (w L C : ℝ) (hw : w ≠ 0) (hL : L ≠ 0) (hC : C �
 theorem filling_fraction (mu0 r a l : ℝ) (hm : mu0 ≠ 0) (hr : r ≠ 0) (ha : a ≠ 0) (hl : l ≠ 0) :
     mu0 * Real.pi ^ 2 * r ^ 4 / (a ^ 2 * l * (mu0 * Real.pi * r ^ 2 / l)) = Real.pi * r ^ 2 / a ^ 2 := by
   have hp : Real.pi ≠ 0 := Real.pi_ne_zero
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 theorem negative_band (F w w0 : ℝ) (h1 : w0 ^ 2 < w ^ 2) (h2 : w ^ 2 * (1 - F) < w0 ^ 2) :
     1 - F * w ^ 2 / (w ^ 2 - w0 ^ 2) < 0 := by
