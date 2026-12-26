@@ -1163,3 +1163,4 @@ import WikiPhysics.GravitationalLens
 import WikiPhysics.Dielectric
 import WikiPhysics.ShearModulus
 import WikiPhysics.ReflectionCoefficient
+import WikiPhysics.CPTTheorem
