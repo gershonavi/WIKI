@@ -50100,6 +50100,44 @@ def _l1004():
     plt.tight_layout()
     save('L1004-1-raman')
 
+@fig('L5005-1-neutron-scattering')
+def _l5005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    lam = np.logspace(-1, 2, 300)
+    a.loglog(lam, 81.80/lam**2, color=BLUE, lw=2, label='neutron: E = 81.8 / lambda^2 meV')
+    a.loglog(lam, 12398.4e3/lam, color=RED, lw=2, label='photon: E = hc / lambda')
+    a.loglog(lam, 150.4e3/lam**2, color=GREEN, lw=2, label='electron (non-rel.)')
+    for (l1, l2, cname, col) in [(4, 30, 'cold', '#cfe2ff'), (1, 4, 'thermal', '#ffe0b3'), (0.4, 1, 'hot', '#ffd1d1')]:
+        a.axvspan(l1, l2, color=col, alpha=0.6)
+        a.text(np.sqrt(l1*l2), 2e-3, cname, ha='center', fontsize=8)
+    a.plot([1.8], [25.3], 'o', color=INK, label='2200 m/s: 1.8 A, 25.3 meV')
+    a.set_xlabel('wavelength (A)'); a.set_ylabel('energy (meV)'); a.set_ylim(1e-3, 1e8)
+    a.set_title('Energy vs wavelength'); a.legend(fontsize=7, loc='upper right')
+    a = ax[1]
+    el = ['H', 'D', 'C', 'N', 'O', 'Al', 'Si', 'V', 'Fe', 'Ni', 'Cu', 'Pb']
+    Z = [1, 1, 6, 7, 8, 13, 14, 23, 26, 28, 29, 82]
+    b = [-3.739, 6.671, 6.646, 9.36, 5.803, 3.449, 4.149, -0.38, 9.45, 10.3, 7.718, 9.405]
+    x = np.arange(len(el))
+    a.bar(x - 0.2, b, 0.4, color=BLUE, label='neutron b (fm)')
+    a.bar(x + 0.2, [2.818*z/10 for z in Z], 0.4, color=RED, label='X-ray Z r_e / 10 (fm)')
+    a.axhline(0, color=INK, lw=0.8)
+    a.set_xticks(x); a.set_xticklabels(el)
+    a.set_ylabel('scattering length (fm)'); a.set_title('Neutron vs X-ray scattering power (approx.)')
+    a.legend(fontsize=8, loc='upper left')
+    a = ax[2]
+    f = np.linspace(0, 1, 50)
+    rho = -0.56 + f*(6.36 + 0.56)
+    a.plot(100*f, rho, color=BLUE, lw=2, label='H2O / D2O mixture')
+    for val, name, col in [(2.4, 'protein (approx.)', RED), (4.4, 'nucleic acid (approx.)', GREEN), (-0.4, 'H-lipid tails (approx.)', ORANGE)]:
+        a.axhline(val, color=col, ls='--', lw=1.2, label=name)
+        fm = (val + 0.56)/6.92
+        a.plot([100*fm], [val], 'o', color=col)
+    a.set_xlabel('D2O fraction (%)'); a.set_ylabel('scattering length density (1e10 cm^-2)')
+    a.set_title('Contrast matching'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L5005-1-neutron-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4314,3 +4314,8 @@ Status: proposed, not yet edited.
 ## 1056. Raman spectroscopy
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1057. Neutron scattering
+- The interaction paragraph says that neutrons interact with the nucleus "since it has a net electric charge of zero"; the reason is that the neutron itself is uncharged (it has no Coulomb coupling to the electron cloud or the nucleus), not a property of the nucleus.
+- The text describes thermal neutrons as having "energies below 1 eV (T < 500 K)", which is inconsistent: 1 eV corresponds to about 11,600 K, and the article's own table gives thermal moderator temperatures of 60–1000 K.
+- Status: proposed, not yet edited.
