@@ -4519,3 +4519,8 @@ Status: proposed, not yet edited.
 - References: Newton's letter on light and colours is cited as published in 1665 in Philosophical Transactions; the "New Theory about Light and Colors" appeared in Philosophical Transactions in 1672 (vol. 6, pp. 3075–3087). The journal itself began in 1665.
 - References: Rutherford's 1911 paper is cited as "The Scattering of α and β rays by Matter and the Structure of the Atom"; the published title is "The scattering of α and β particles by matter and the structure of the atom" (Philosophical Magazine 21, 669).
 - Status: proposed, not yet edited.
+
+## 1099. Wave propagation
+- ("Wave propagation" redirects to "Wave".) The de Broglie example says electrons in a cathode-ray tube have a wavelength of "about 1013 m", a garbled exponent; for accelerating voltages of 10–30 kV the wavelength is about 10⁻¹¹ m (8.7 pm at 20 kV), not 10⁻¹³ m.
+- The P-SV reflection passage is tagged "clarification needed", and several equations (wave equation, group velocity, modulated wave) appear only in words in the text version.
+- Status: proposed, not yet edited.

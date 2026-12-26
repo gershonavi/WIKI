@@ -51690,6 +51690,36 @@ def _l4009():
     plt.tight_layout()
     save('L4009-1-scattering')
 
+
+@fig('L2020-1-wave-propagation')
+def _l2020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-10, 10, 600)
+    pulse = lambda s: np.exp(-s ** 2)
+    for t, c in [(0, BLUE), (2, GREEN), (4, RED)]:
+        ax[0].plot(x, 0.5 * pulse(x - 2 * t) + 0.5 * pulse(x + 2 * t) + 1.3 * t / 2, color=c, lw=2, label='t = %d' % t)
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('u(x, t) (offset by time)')
+    ax[0].set_title("d'Alembert: a pulse splits into F(x - vt) + G(x + vt), v = 2"); ax[0].legend(fontsize=8)
+    xx = np.linspace(0, 60, 2000); k0 = 2 * np.pi / 5
+    ks = np.linspace(k0 * 0.6, k0 * 1.4, 161); w = np.exp(-((ks - k0) / (0.1 * k0)) ** 2)
+    for t, c, off in [(0, BLUE, 0), (20, RED, -2.5)]:
+        om = np.sqrt(9.81 * ks)
+        u = sum(wi * np.cos(ki * (xx - 10) - oi * t) for wi, ki, oi in zip(w, ks, om)) / w.sum()
+        ax[1].plot(xx, u + off, color=c, lw=1, label='t = %d s' % t)
+    vp = np.sqrt(9.81 / k0); vg = vp / 2
+    ax[1].axvline(10, color=BLUE, ls=':'); ax[1].axvline(10 + vg * 20, color=GREEN, ls='--', label='envelope moved at v_g = %.2f m/s' % vg)
+    ax[1].set_xlabel('distance (m)'); ax[1].set_ylabel('surface height (arb.)')
+    ax[1].set_title('Deep-water waves: crests at v_p, packet at v_p / 2'); ax[1].legend(fontsize=7, loc='lower left')
+    xx2 = np.linspace(0, 60, 2000)
+    r = np.logspace(0, 3, 200)
+    ax[2].loglog(r, 1 / (4 * np.pi * r ** 2), color=BLUE, lw=2, label='spherical spreading 1 / (4 pi r^2), 1 W source')
+    ax[2].loglog(r, np.exp(-r / 100) / (4 * np.pi * r ** 2), color=RED, lw=2, ls='--', label='with absorption, 1/e length 100 m')
+    ax[2].plot([10], [7.96e-4], 'ko'); ax[2].annotate('7.96e-4 W/m^2 at 10 m (89 dB)', (10, 7.96e-4), textcoords='offset points', xytext=(8, 5), fontsize=8)
+    ax[2].set_xlabel('distance r (m)'); ax[2].set_ylabel('intensity (W/m^2)')
+    ax[2].set_title('Inverse-square law and attenuation'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L2020-1-wave-propagation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
