@@ -4407,3 +4407,9 @@ Status: proposed, not yet edited.
 - Section on form drag: the sentence says that behind a blunt body "the pressure recovery is infective"; the intended word is "ineffective".
 - Section "Types": the sentence "There are two types of which are primarily relevant for aircraft" is garbled (a word is missing, e.g. "There are two types of drag that are primarily relevant for aircraft").
 - Status: proposed, not yet edited.
+
+## 1076. Chiral anomaly
+- Section on the pion decay: the article says that the decay rate counts "the grand total number of leptons" in the loop and that the width requires "exactly three generations of quarks". The triangle loop of π⁰ → γγ runs over quarks, and the factor that the measured width fixes is the number of colours, N_c(Q_u² − Q_d²) = N_c/3 with N_c = 3; the number of generations enters instead through anomaly cancellation in the electroweak theory.
+- The sentence on electroweak baryon-number violation ("appears through the Adler–Bell–Jackiw anomaly of the group") omits the group, SU(2)_L.
+- Instantons are said to be classified by "the third 3-sphere group"; this should read the third homotopy group π₃ of the gauge group.
+- Status: proposed, not yet edited.

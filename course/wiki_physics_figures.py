@@ -50858,6 +50858,43 @@ def _l3006():
     plt.tight_layout()
     save('L3006-1-drag')
 
+
+@fig('L2014-1-chiral-anomaly')
+def _l2014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    p = np.linspace(-1, 1, 21)
+    ax[0].plot(p, p, color=RED, lw=1, label='right-movers E = +p')
+    ax[0].plot(p, -p, color=BLUE, lw=1, label='left-movers E = -p')
+    dp = 0.2
+    for q in p:
+        occR = q <= dp; occL = q >= dp
+        ax[0].plot(q, q, 'o', color=RED, mfc=RED if occR else 'white', ms=6)
+        ax[0].plot(q, -q, 's', color=BLUE, mfc=BLUE if occL else 'white', ms=6)
+    ax[0].axhline(0, color='gray', lw=0.5, ls=':')
+    ax[0].annotate('', xy=(0.45, -0.85), xytext=(0.05, -0.85), arrowprops=dict(arrowstyle='->', color='k'))
+    ax[0].text(0.05, -0.78, 'E field: every p shifts by eE t', fontsize=8)
+    ax[0].set_xlabel('momentum p'); ax[0].set_ylabel('energy')
+    ax[0].set_title('1+1 D: field creates right-movers, removes left-movers'); ax[0].legend(fontsize=8, loc='upper left')
+    k = np.linspace(-3, 3, 300); B = 1.0
+    for n in range(1, 4):
+        En = np.sqrt(k ** 2 + 2 * n * B)
+        ax[1].plot(k, En, color='gray', lw=1.5); ax[1].plot(k, -En, color='gray', lw=1.5)
+    ax[1].plot(k, k, color=RED, lw=2.5, label='lowest Landau level, chirality +: E = +v k_z')
+    ax[1].plot(k, -k, color=BLUE, lw=2.5, ls='--', label='opposite-chirality node: E = -v k_z')
+    ax[1].set_ylim(-3.5, 3.5); ax[1].set_xlabel('k_z (along B)'); ax[1].set_ylabel('energy')
+    ax[1].set_title('3+1 D in a magnetic field: 1-D chiral channels'); ax[1].legend(fontsize=7, loc='upper left')
+    ax[1].text(0.5, -3.0, 'degeneracy eB / 2 pi per area', fontsize=8)
+    vals = [7.785 / 9, 7.785, 0.0]
+    labels = ['N_c = 1', 'N_c = 3 (anomaly)', 'no anomaly\n(Sutherland-Veltman)']
+    ax[2].bar(labels, vals, color=[GREEN, BLUE, 'gray'])
+    ax[2].errorbar([1], [7.80], yerr=[0.12], fmt='o', color=RED, capsize=6, label='measured 7.80 +- 0.12 eV')
+    for i, v in enumerate(vals):
+        ax[2].text(i, v + 0.2, '%.2f eV' % v, ha='center', fontsize=9)
+    ax[2].set_ylabel('width of pi0 -> 2 gamma (eV)'); ax[2].set_ylim(0, 9.5)
+    ax[2].set_title('Neutral pion decay counts colours'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L2014-1-chiral-anomaly')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
