@@ -45315,6 +45315,47 @@ def _xl22():
     plt.tight_layout()
     save('XL22-1-vacillation')
 
+@fig('XM18-1-nuclear-paramagnetism')
+def _xm18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb, kB_ = 1.054571817e-34, 1.380649e-23
+    gp = 2.6752218708e8
+    muB = 9.2740100783e-24
+    BT = np.logspace(-3, 5, 400)
+    ax[0].semilogx(BT, np.tanh(gp*hb*BT/(2*kB_)), color=BLUE, label='protons (I = 1/2)')
+    ax[0].semilogx(BT, np.tanh(muB*BT/kB_), color=RED, label='free electrons')
+    ax[0].axvline(1/300, color=GREY, ls=':'); ax[0].text(1/300*1.3, 0.55, '1 T at 300 K', fontsize=8)
+    ax[0].axvline(1000, color=GREY, ls=':'); ax[0].text(1100, 0.2, '10 T at 10 mK', fontsize=8)
+    ax[0].set_xlabel('B / T  (tesla per kelvin)'); ax[0].set_ylabel('polarisation P')
+    ax[0].set_title('Spin polarisation, P = tanh(mu B / kT)'); ax[0].legend(fontsize=8)
+    N = 6.6656e28
+    T = np.logspace(-1, 3, 300)
+    chi = 4*np.pi*1e-7*N*gp**2*hb**2/(4*kB_*T)
+    ax[1].loglog(T, chi, color=BLUE, label='proton spins at water density (Curie law)')
+    ax[1].axhline(9.04e-6, color=RED, ls='--', label='|diamagnetic susceptibility| of water')
+    ax[1].plot([300], [4.02e-9], 'o', color=INK); ax[1].text(120, 2e-9, '4.0e-9 at 300 K', fontsize=8)
+    ax[1].set_xlabel('temperature (K)'); ax[1].set_ylabel('SI volume susceptibility')
+    ax[1].set_title('Curie law for nuclear spins'); ax[1].legend(fontsize=8)
+    g63 = 2*np.pi*11.319e6
+    T = np.logspace(-7, -1, 600)
+    def S(B, T):
+        x = g63*hb*B/(2*kB_*T)
+        m = np.array([-1.5, -0.5, 0.5, 1.5])
+        w = np.exp(2*np.outer(x, m))
+        Z = w.sum(1)
+        mm = (w*m).sum(1)/Z
+        return (np.log(Z) - 2*x*mm)/np.log(4)
+    ax[2].semilogx(T, S(8.0, T), color=BLUE, label='B = 8 T')
+    ax[2].semilogx(T, S(0.01, T), color=RED, label='B = 0.01 T')
+    s0 = S(8.0, np.array([0.01]))[0]
+    ax[2].annotate('', xy=(12.5e-6, s0), xytext=(0.01, s0), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    ax[2].text(2e-5, s0 + 0.04, 'adiabatic demagnetisation', color=GREEN, fontsize=8)
+    ax[2].plot([0.01, 12.5e-6], [s0, s0], 'o', color=GREEN)
+    ax[2].set_xlabel('spin temperature (K)'); ax[2].set_ylabel('S / (N k ln 4)')
+    ax[2].set_title('Copper nuclear spins (I = 3/2)'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XM18-1-nuclear-paramagnetism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

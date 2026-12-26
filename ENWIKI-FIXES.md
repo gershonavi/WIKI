@@ -3824,3 +3824,7 @@ Status: proposed, not yet edited.
 ## 940. Васцилляция
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 941. Ядерный парамагнетизм
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
