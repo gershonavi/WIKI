@@ -937,3 +937,4 @@ import WikiPhysics.PlasmaElectrodynamics
 import WikiPhysics.LandauDiamagnetism
 import WikiPhysics.WannierMottExciton
 import WikiPhysics.HelmholtzResonance
+import WikiPhysics.SpreadF
