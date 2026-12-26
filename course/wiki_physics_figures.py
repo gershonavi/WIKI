@@ -48058,6 +48058,58 @@ def _xv02():
     plt.tight_layout()
     save('XV02-1-closed-mechanical-system')
 
+@fig('XT00-1-quantum-transition')
+def _xt00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) sinc^2 transition probability vs detuning for growing t
+    D = np.linspace(-30, 30, 2000)
+    for t, col in [(0.5, GREY), (1.0, BLUE), (2.0, RED)]:
+        y = np.where(np.abs(D) < 1e-9, t ** 2, np.sin(D * t / 2) ** 2 / (D / 2 + 1e-300) ** 2)
+        ax[0].plot(D, y, color=col, lw=2, label='t = %.1f (area = 2 pi t = %.2f)' % (t, 2 * np.pi * t))
+    ax[0].set_xlabel(r'detuning $\Delta = \omega_{fi} - \omega$ (arb. units)')
+    ax[0].set_ylabel(r'$\sin^2(\Delta t/2)/(\Delta/2)^2$')
+    ax[0].set_title('First-order transition probability: peak t^2, width 2pi/t')
+    ax[0].legend(fontsize=8)
+    # (b) ratio of stimulated to spontaneous emission vs frequency at 300 K and 5772 K
+    nu = np.logspace(8, 16, 400)
+    h_, k_ = 6.62607015e-34, 1.380649e-23
+    for T, col in [(300, BLUE), (5772, ORANGE)]:
+        x = h_ * nu / (k_ * T)
+        ax[1].loglog(nu, 1 / np.expm1(np.minimum(x, 700)), color=col, lw=2, label='T = %d K' % T)
+    ax[1].axhline(1, color=GREY, ls='--', lw=1)
+    for v, lab in [(1e9, '1 GHz'), (4.74e14, 'He-Ne 633 nm'), (2.47e15, 'Lyman-alpha')]:
+        ax[1].axvline(v, color=GREY, lw=0.8, ls=':')
+        ax[1].text(v * 1.15, 1e-12, lab, rotation=90, fontsize=8)
+    ax[1].set_ylim(1e-30, 1e8)
+    ax[1].set_xlabel('frequency (Hz)')
+    ax[1].set_ylabel(r'stimulated / spontaneous $= 1/(e^{h\nu/kT}-1)$')
+    ax[1].set_title('Einstein coefficients in thermal radiation')
+    ax[1].legend(fontsize=9)
+    # (c) hydrogen n=1,2,3 levels with allowed E1 transitions
+    levels = {'1s': (0, 1), '2s': (0, 2), '2p': (1, 2), '3s': (0, 3), '3p': (1, 3), '3d': (2, 3)}
+    E = lambda n: -13.606 / n ** 2
+    for k, (l, n) in levels.items():
+        ax[2].hlines(E(n), l - 0.3, l + 0.3, color='k', lw=2.5)
+        ax[2].text(l + 0.33, E(n) - 0.15, k, fontsize=10)
+    def arrow(a, b, col, txt):
+        (la, na), (lb, nb) = levels[a], levels[b]
+        ax[2].annotate('', xy=(lb, E(nb)), xytext=(la, E(na)),
+                       arrowprops=dict(arrowstyle='->', color=col, lw=1.8))
+        ax[2].text((la + lb) / 2 + 0.05, (E(na) + E(nb)) / 2, txt, color=col, fontsize=8)
+    arrow('2p', '1s', BLUE, '1.6 ns')
+    arrow('3p', '1s', BLUE, '')
+    arrow('3s', '2p', RED, '')
+    arrow('3d', '2p', RED, '15.6 ns')
+    arrow('3p', '2s', GREEN, '')
+    ax[2].plot([0, 0], [E(2) + 0.05, E(1) - 0.05], color=GREY, ls=':', lw=1.5)
+    ax[2].text(-0.45, -7.5, '2s: E1 forbidden\n(two photons, 0.12 s)', fontsize=8, color=GREY)
+    ax[2].set_xticks([0, 1, 2]); ax[2].set_xticklabels(['l = 0 (s)', 'l = 1 (p)', 'l = 2 (d)'])
+    ax[2].set_xlim(-0.6, 2.7); ax[2].set_ylim(-14.5, 0.5)
+    ax[2].set_ylabel('energy (eV)')
+    ax[2].set_title('Hydrogen: allowed dipole transitions have l -> l +- 1')
+    plt.tight_layout()
+    save('XT00-1-quantum-transition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
