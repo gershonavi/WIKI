@@ -1007,3 +1007,4 @@ import WikiPhysics.RosselandTheorem
 import WikiPhysics.NeutralCurve
 import WikiPhysics.MilliweakInteraction
 import WikiPhysics.TeukolskyEquation
+import WikiPhysics.LuminosityFunction
