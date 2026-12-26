@@ -17,7 +17,8 @@ What is proved:
 * `kL_bounds`: for the electron example, `κL = √(8π² m_e e L²/h²)` (E = 1 eV, `V₀ − E = 1 eV`,
   `L = 0.5 nm`; exact SI `h`, `e`, CODATA bar of `m_e` from `Basic`) lies between 2.56 and 2.57;
 * `T_example`: hence `0.022 < T < 0.025` (the article's value is 0.0235). The exponential is
-  bounded by `1.01²⁵⁶ ≤ e^{2.56}` and `e^{2.57} ≤ (1/0.99)²⁵⁷`, from `1 + x ≤ eˣ`.
+  bounded by `1.1725¹⁶ ≤ (1.01¹⁶)¹⁶ ≤ e^{2.56}` and
+  `e^{2.57} ≤ ((1 − 2.57/256)⁻¹⁶)¹⁶ ≤ 1.1753¹⁶`, both from `1 + x ≤ eˣ`.
 * Not formalised: the WKB formula, the STM and alpha-decay estimates (stated in the article
   as approximate numbers).
 -/
@@ -83,41 +84,51 @@ theorem kL_bounds : (2.56 : ℝ) < kL ∧ kL < 2.57 := by
   · have hs := Real.sqrt_lt_sqrt (le_of_lt (lt_trans (by norm_num : (0:ℝ) < 2.56 ^ 2) h1)) h2
     rwa [Real.sqrt_sq (by norm_num)] at hs
 
-lemma exp_lo : (1.01 : ℝ) ^ 256 ≤ Real.exp 2.56 := by
-  have h1 : (1.01 : ℝ) ≤ Real.exp 0.01 := by
+lemma exp_lo : (1.1725 : ℝ) ^ 16 ≤ Real.exp 2.56 := by
+  have a1 : (1.01 : ℝ) ≤ Real.exp 0.01 := by
     have := Real.add_one_le_exp (0.01 : ℝ); linarith
-  have h2 : Real.exp 2.56 = Real.exp 0.01 ^ 256 := by
+  have a2 : Real.exp 0.16 = Real.exp 0.01 ^ 16 := by
     rw [← Real.exp_nat_mul]; norm_num
-  rw [h2]
-  exact pow_le_pow_left₀ (by norm_num) h1 256
+  have a3 : (1.1725 : ℝ) ≤ Real.exp 0.16 := by
+    rw [a2]; exact le_trans (by norm_num) (pow_le_pow_left₀ (by norm_num) a1 16)
+  have a4 : Real.exp 2.56 = Real.exp 0.16 ^ 16 := by
+    rw [← Real.exp_nat_mul]; norm_num
+  rw [a4]
+  exact pow_le_pow_left₀ (by norm_num) a3 16
 
-lemma exp_hi : Real.exp 2.57 ≤ (1 / 0.99 : ℝ) ^ 257 := by
-  have hneg := Real.add_one_le_exp (-0.01 : ℝ)
-  have hprod : Real.exp 0.01 * Real.exp (-0.01) = 1 := by
+lemma exp_hi : Real.exp 2.57 ≤ (1.1753 : ℝ) ^ 16 := by
+  have hneg := Real.add_one_le_exp (-(2.57 / 256) : ℝ)
+  have hprod : Real.exp (2.57 / 256) * Real.exp (-(2.57 / 256)) = 1 := by
     rw [← Real.exp_add]; norm_num
-  have hpos := Real.exp_pos (0.01 : ℝ)
-  have h1 : Real.exp 0.01 ≤ 1 / 0.99 := by
+  have hpos := Real.exp_pos (2.57 / 256 : ℝ)
+  have b1 : Real.exp (2.57 / 256) ≤ 25600 / 25343 := by
     rw [le_div_iff₀ (by norm_num)]; nlinarith
-  have h2 : Real.exp 2.57 = Real.exp 0.01 ^ 257 := by
+  have b2 : Real.exp (2.57 / 16) = Real.exp (2.57 / 256) ^ 16 := by
     rw [← Real.exp_nat_mul]; norm_num
-  rw [h2]
-  exact pow_le_pow_left₀ hpos.le h1 257
+  have b3 : Real.exp (2.57 / 16) ≤ 1.1753 := by
+    rw [b2]; exact le_trans (pow_le_pow_left₀ hpos.le b1 16) (by norm_num)
+  have b4 : Real.exp 2.57 = Real.exp (2.57 / 16) ^ 16 := by
+    rw [← Real.exp_nat_mul]; norm_num
+  rw [b4]
+  exact pow_le_pow_left₀ (Real.exp_pos _).le b3 16
 
 theorem T_example : (0.022 : ℝ) < Tsub (1 / 2) kL ∧ Tsub (1 / 2) kL < 0.025 := by
   rw [Tsub_half]
   obtain ⟨hk1, hk2⟩ := kL_bounds
-  have hX1 : (12.77 : ℝ) < Real.exp kL :=
+  have hX1 : (12.7 : ℝ) < Real.exp kL :=
     lt_of_lt_of_le (by norm_num) (le_trans exp_lo (Real.exp_le_exp.mpr hk1.le))
-  have hX2 : Real.exp kL < 13.24 :=
+  have hX2 : Real.exp kL < 13.4 :=
     lt_of_le_of_lt (le_trans (Real.exp_le_exp.mpr hk2.le) exp_hi) (by norm_num)
   have hc : Real.cosh kL = (Real.exp kL + Real.exp (-kL)) / 2 := Real.cosh_eq kL
   have hn : Real.exp (-kL) * Real.exp kL = 1 := by
     rw [← Real.exp_add]; simp
   have hnpos : 0 < Real.exp (-kL) := Real.exp_pos _
-  have hnup : Real.exp (-kL) < 0.0784 := by nlinarith
-  have hC1 : (6.385 : ℝ) < Real.cosh kL := by rw [hc]; linarith
-  have hC2 : Real.cosh kL < 6.66 := by rw [hc]; linarith
+  have hnup : Real.exp (-kL) < 0.079 := by nlinarith
+  have hC1 : (6.35 : ℝ) < Real.cosh kL := by rw [hc]; linarith
+  have hC2 : Real.cosh kL < 6.74 := by rw [hc]; linarith
   have hCpos : 0 < Real.cosh kL ^ 2 := by positivity
+  have hsq1 : Real.cosh kL ^ 2 < (6.74 : ℝ) ^ 2 := by nlinarith
+  have hsq2 : (6.35 : ℝ) ^ 2 < Real.cosh kL ^ 2 := by nlinarith
   constructor
   · rw [lt_div_iff₀ hCpos]; nlinarith
   · rw [div_lt_iff₀ hCpos]; nlinarith
