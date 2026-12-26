@@ -1143,3 +1143,4 @@ import WikiPhysics.FicksLaws
 import WikiPhysics.FiniteElementMethod
 import WikiPhysics.Polarizability
 import WikiPhysics.WavePropagation
+import WikiPhysics.HighTcSuperconductivity
