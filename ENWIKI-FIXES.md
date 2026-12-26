@@ -4347,3 +4347,7 @@ Status: proposed, not yet edited.
 ## 1063. Lead glass
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1064. Tempered glass
+- Section "Properties": the surface compression required for safety glass is given as "100 megapascals (15,000 psi)". 100 MPa is 14,500 psi; 15,000 psi is 103 MPa. One of the two figures should be adjusted so that they agree.
+- Status: proposed, not yet edited.

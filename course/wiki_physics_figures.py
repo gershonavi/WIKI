@@ -50358,6 +50358,47 @@ def _l5006():
     plt.tight_layout()
     save('L5006-1-lead-glass')
 
+@fig('L3004-1-tempered-glass')
+def _l3004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h = 10.0
+    z = np.linspace(-h / 2, h / 2, 400)
+    sm = 50.0
+    s = sm * (1 - 12 * z**2 / h**2)
+    ax[0].plot(s, z, color=BLUE, lw=2.5)
+    ax[0].fill_betweenx(z, 0, s, where=s > 0, color=RED, alpha=0.2, label='tension (core)')
+    ax[0].fill_betweenx(z, 0, s, where=s < 0, color=BLUE, alpha=0.2, label='compression (surfaces)')
+    d = h / 2 - h / (2 * np.sqrt(3))
+    for zz in [h / 2 - d, -(h / 2 - d)]:
+        ax[0].axhline(zz, color=GREY, lw=0.8, ls=':')
+    ax[0].text(-95, h / 2 - d + 0.25, 'depth 0.211 h = 2.1 mm', fontsize=8)
+    ax[0].axvline(0, color='k', lw=0.6)
+    ax[0].set_xlabel('residual stress (MPa)'); ax[0].set_ylabel('position z across a 10 mm pane (mm)')
+    ax[0].set_title('Parabolic profile: surface -100, core +50 MPa'); ax[0].legend(fontsize=8, loc='upper right')
+    ax[0].set_xlim(-110, 70)
+    # (b) superposition with bending
+    for sb, col in [(0, GREY), (100, GREEN), (180, RED)]:
+        bend = -sb * (2 * z / h)
+        ax[1].plot(s + bend, z, color=col, lw=2, label='applied bending %d MPa at surface' % sb)
+    ax[1].axvline(0, color='k', lw=0.6)
+    ax[1].set_xlabel('total stress (MPa)'); ax[1].set_ylabel('z (mm)')
+    ax[1].set_title('Load must first cancel the surface compression')
+    ax[1].legend(fontsize=8, loc='upper right')
+    # (c) Griffith strength vs flaw size
+    a = np.logspace(-6, -3, 300)
+    KIC = 0.75e6; Y = 1.12
+    sf = KIC / (Y * np.sqrt(np.pi * a)) / 1e6
+    ax[2].loglog(a * 1e6, sf, color=GREY, lw=2, label='annealed: K_IC / (1.12 sqrt(pi a))')
+    ax[2].loglog(a * 1e6, sf + 40, color=GREEN, lw=2, label='heat-strengthened (+40 MPa)')
+    ax[2].loglog(a * 1e6, sf + 100, color=BLUE, lw=2, label='fully tempered (+100 MPa)')
+    ax[2].plot([20], [84.5], 'ko', ms=4); ax[2].text(23, 70, '20 um flaw: 84 MPa', fontsize=8)
+    ax[2].plot([20], [184.5], 'o', color=BLUE, ms=4); ax[2].text(23, 200, '184 MPa', fontsize=8, color=BLUE)
+    ax[2].set_xlabel('surface flaw depth a (micrometres)'); ax[2].set_ylabel('tensile strength (MPa)')
+    ax[2].set_title('Griffith strength plus residual compression'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(10, 2000)
+    plt.tight_layout()
+    save('L3004-1-tempered-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
