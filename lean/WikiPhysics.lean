@@ -1036,3 +1036,4 @@ import WikiPhysics.BornOppenheimer
 import WikiPhysics.CrystalMomentum
 import WikiPhysics.DiracComb
 import WikiPhysics.PotentialBarrier
+import WikiPhysics.ZerothLaw
