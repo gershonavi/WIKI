@@ -964,3 +964,4 @@ import WikiPhysics.SemiconductorValley
 import WikiPhysics.MesonicAtom
 import WikiPhysics.NeutronMatterInteraction
 import WikiPhysics.UnipolarInduction
+import WikiPhysics.InversionLayer
