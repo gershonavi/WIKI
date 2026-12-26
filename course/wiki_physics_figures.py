@@ -46428,6 +46428,39 @@ def _xl34():
     plt.tight_layout()
     save('XL34-1-atmospheric-boundary-layer')
 
+@fig('XO08-1-radio-spectroscopy')
+def _xo08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    items = [('NQR Cl-35', 3.5e7), ('NMR 1H, 9.4 T', 4.0e8), ('21 cm line', 1.4204e9),
+             ('Cs clock', 9.1926e9), ('EPR X band', 9.81e9), ('NH3 inversion', 2.3694e10),
+             ('CO J=1-0', 1.15271e11), ('kT/h at 300 K', 6.25e12)]
+    for i, (n, f) in enumerate(items):
+        cc = RED if 'kT' in n else BLUE
+        ax[0].plot([f], [i], 'o', color=cc)
+        ax[0].text(f*1.4, i - 0.15, n, fontsize=8)
+    ax[0].set_xscale('log'); ax[0].set_xlim(1e7, 1e15); ax[0].set_yticks([])
+    ax[0].set_xlabel('frequency (Hz)'); ax[0].set_title('Radio-spectroscopy landmarks')
+    h_, k_ = 6.62607015e-34, 1.380649e-23
+    f = np.logspace(6, 12.5, 400)
+    for T, cc in [(300, BLUE), (77, GREEN), (4.2, RED)]:
+        ax[1].loglog(f, np.tanh(h_*f/(2*k_*T)), color=cc, label='T = %g K' % T)
+    ax[1].plot([1e10], [np.tanh(h_*1e10/(2*k_*300))], 'o', color=INK)
+    ax[1].text(1.4e10, 5e-4, '8e-4 at 10 GHz, 300 K', fontsize=8)
+    ax[1].set_xlabel('frequency (Hz)'); ax[1].set_ylabel('(n1 - n2) / (n1 + n2)')
+    ax[1].set_title('Small population difference'); ax[1].legend(fontsize=8)
+    B = 57.6355e9
+    J = np.arange(0, 30)
+    nu = 2*B*(J + 1)
+    EJ = h_*B*J*(J + 1)
+    w = (2*J + 1)*np.exp(-EJ/(k_*300))
+    inten = w*(J + 1)*nu*(1 - np.exp(-h_*nu/(k_*300)))
+    ax[2].vlines(nu/1e9, 0, inten/inten.max(), color=BLUE)
+    ax[2].text(150, 0.08, 'J=0-1 at 115.27 GHz', fontsize=8)
+    ax[2].set_xlabel('frequency (GHz)'); ax[2].set_ylabel('relative absorption (300 K)')
+    ax[2].set_title('Rotational lines of CO: nu = 2B(J+1)')
+    plt.tight_layout()
+    save('XO08-1-radio-spectroscopy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
