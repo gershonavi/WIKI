@@ -961,3 +961,4 @@ import WikiPhysics.AmpereShellTheorem
 import WikiPhysics.ThetaTauPuzzle
 import WikiPhysics.ElectroacousticAnalogies
 import WikiPhysics.SemiconductorValley
+import WikiPhysics.MesonicAtom
