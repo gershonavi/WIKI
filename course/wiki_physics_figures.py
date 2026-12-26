@@ -45608,6 +45608,46 @@ def _xn08():
     plt.tight_layout()
     save('XN08-1-superinjection')
 
+@fig('XM21-1-three-moment-equation')
+def _xm21():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    w, L = 10.0, 4.0
+    def bmd(Ms):
+        xs, ms = [], []
+        for i in range(len(Ms) - 1):
+            x = np.linspace(0, L, 200)
+            m = w*x*(L - x)/2 + Ms[i]*(1 - x/L) + Ms[i+1]*x/L
+            xs.append(x + i*L); ms.append(m)
+        return np.concatenate(xs), np.concatenate(ms)
+    x, m = bmd([0, -w*L**2/8, 0])
+    ax[0].plot(x, m, color=BLUE, label='continuous: M1 = -wL^2/8 = -20 kN m')
+    x2, m2 = bmd([0, 0, 0])
+    ax[0].plot(x2, m2, color=GREY, ls='--', label='two separate simple spans')
+    ax[0].plot([1.5, 6.5], [11.25, 11.25], 'o', color=RED); ax[0].text(1.0, 13, '9wL^2/128 = 11.25', fontsize=8)
+    ax[0].axhline(0, color=INK, lw=0.8)
+    ax[0].plot([0, 4, 8], [0, 0, 0], '^', color=INK, ms=10)
+    ax[0].invert_yaxis()
+    ax[0].set_xlabel('x (m)'); ax[0].set_ylabel('bending moment (kN m), sagging down')
+    ax[0].set_title('Two equal spans, w = 10 kN/m, L = 4 m'); ax[0].legend(fontsize=8, loc='upper left')
+    x, m = bmd([0, -w*L**2/10, -w*L**2/10, 0])
+    ax[1].plot(x, m, color=BLUE, label='M1 = M2 = -wL^2/10 = -16 kN m')
+    ax[1].axhline(0, color=INK, lw=0.8)
+    ax[1].plot([0, 4, 8, 12], [0, 0, 0, 0], '^', color=INK, ms=10)
+    ax[1].axhline(-w*L**2/12, color=GREEN, ls=':', label='-wL^2/12 (limit of many spans)')
+    ax[1].invert_yaxis()
+    ax[1].set_xlabel('x (m)'); ax[1].set_ylabel('bending moment (kN m)')
+    ax[1].set_title('Three equal spans'); ax[1].legend(fontsize=8, loc='upper left')
+    r = np.linspace(0.2, 3, 300)
+    L1 = 4.0; L2 = r*L1
+    M1 = -(w*L1**3 + w*L2**3)/(4*2*(L1 + L2))
+    ax[2].plot(r, -M1/(w*L1**2), color=BLUE, label='|M1| / (w L1^2), two spans')
+    ax[2].plot(r, np.full_like(r, 1/8), color=GREY, ls='--', label='1/8 (equal spans)')
+    ax[2].plot([1.5], [35/160], 'o', color=RED); ax[2].text(1.6, 0.2, 'L1 = 4 m, L2 = 6 m: 35 kN m', fontsize=8)
+    ax[2].set_xlabel('span ratio L2 / L1'); ax[2].set_ylabel('normalised support moment')
+    ax[2].set_title('Unequal spans'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM21-1-three-moment-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
