@@ -48954,6 +48954,64 @@ def _xv05():
     plt.tight_layout()
     save('XV05-1-last-scattering-surface')
 
+
+@fig('XS06-1-collision-integral')
+def _xs06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: hard-sphere collision geometry (diameter d = 1)
+    a = ax[0]
+    d = 1.0; b = 0.6
+    P = np.array([-np.sqrt(d ** 2 - b ** 2), b])
+    eh = P / np.linalg.norm(P)
+    g = np.array([1.0, 0.0])
+    gp = g - 2 * np.dot(g, eh) * eh
+    a.add_patch(Circle((0, 0), d / 2, fc=BLUE, alpha=0.35, ec=BLUE))
+    a.add_patch(Circle((0, 0), d, fc='none', ec=GREY, ls='--'))
+    a.add_patch(Circle(tuple(P), d / 2, fc=RED, alpha=0.35, ec=RED))
+    a.plot([-2.6, P[0]], [b, b], color=RED, lw=1.5)
+    a.annotate('', xy=(P[0] - 0.9, b), xytext=(-2.5, b), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a.annotate('', xy=tuple(P + 1.6 * gp), xytext=tuple(P), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a.plot([0, P[0]], [0, P[1]], color=INK, lw=1)
+    a.plot([-2.6, 1.8], [0, 0], color=GREY, lw=0.6, ls=':')
+    a.annotate('', xy=(-2.2, b), xytext=(-2.2, 0), arrowprops=dict(arrowstyle='<->', color=INK))
+    a.text(-2.15, b / 2 - 0.05, 'b', fontsize=11)
+    chi = np.degrees(np.arccos(np.dot(g, gp)))
+    a.text(P[0] + 0.25, b + 0.55, 'chi = 2 arccos(b/d) = %.0f deg' % chi, fontsize=9)
+    a.text(0.55, -0.85, 'exclusion circle\nradius d: sigma = pi d^2', fontsize=8, color=INK)
+    a.text(-0.2, -0.3, 'target', fontsize=8)
+    a.set_xlim(-2.7, 1.9); a.set_ylim(-1.3, 2.3); a.set_aspect('equal')
+    a.axis('off')
+    a.set_title('Hard spheres: impact parameter b = 0.6 d')
+    # panel 2: BGK relaxation in 1D
+    a = ax[1]
+    v = np.linspace(-6, 6, 600)
+    w = 0.5
+    f_init = 0.5 * (np.exp(-(v - 2) ** 2 / (2 * w ** 2)) + np.exp(-(v + 2) ** 2 / (2 * w ** 2))) / np.sqrt(2 * np.pi * w ** 2)
+    var = 4 + w ** 2
+    f0 = np.exp(-v ** 2 / (2 * var)) / np.sqrt(2 * np.pi * var)
+    for tt, col in [(0, INK), (0.5, BLUE), (1, GREEN), (2, ORANGE), (4, RED)]:
+        a.plot(v, f0 + (f_init - f0) * np.exp(-tt), color=col, lw=1.6, label='t = %g tau' % tt)
+    a.plot(v, f0, color=GREY, lw=2, ls='--', label='Maxwellian f0, same n, u, T')
+    a.set_ylim(0, 0.6)
+    a.set_xlabel('velocity v (units of sqrt(kT0/m))'); a.set_ylabel('f(v, t)')
+    a.set_title('Relaxation-time (BGK) approximation'); a.legend(fontsize=8, loc='upper left')
+    # panel 3: mean free path in nitrogen vs pressure
+    a = ax[2]
+    kB_ = 1.380649e-23; T = 273.15; dN = 3.7e-10
+    p = np.logspace(-5, 6, 200)
+    lam = kB_ * T / (np.sqrt(2) * np.pi * dN ** 2 * p)
+    a.loglog(p, lam, color=BLUE, lw=2, label='lambda = k_B T / (sqrt2 pi d^2 p), d = 3.7 A')
+    for pp, lab in [(101325, '1 atm: 61 nm'), (1.0, '1 Pa: 6.2 mm'), (1e-4, '1e-4 Pa: 62 m')]:
+        ll = kB_ * T / (np.sqrt(2) * np.pi * dN ** 2 * pp)
+        a.plot([pp], [ll], 'o', color=RED)
+        a.annotate(lab, (pp, ll), textcoords='offset points', xytext=(8, 6), fontsize=8)
+    a.axhline(0.1, color=GREY, ls=':', label='size of a typical vacuum chamber (0.1 m)')
+    a.axhline((101325 / (kB_ * T)) ** (-1 / 3), color=GREEN, ls=':', label='spacing between molecules at 1 atm (3.3 nm)')
+    a.set_xlabel('pressure p (Pa)'); a.set_ylabel('mean free path (m)')
+    a.set_title('Nitrogen at 0 C: mean free path'); a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XS06-1-collision-integral')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
