@@ -4356,3 +4356,9 @@ Status: proposed, not yet edited.
 - The surface-charge derivation calls the charged spherical shell a "conducting sphere"; the argument needs only a charged shell, conducting or not, and the wording should say so.
 - The statement that including the energy of the magnetic dipole field "would give a substantially larger radius" is unsourced and should be cited or removed.
 - Status: proposed, not yet edited.
+
+## 1066. Density of states
+- Section "Calculation of the density of states" / Wang–Landau: the sentence saying that the Wang–Landau algorithm requires previous knowledge of the density of states states the opposite of the method's main property; it builds g(E) without any prior knowledge of it ("is required" should read "is not required").
+- The sentence "LDOS can be used to gain profit into a solid-state device" is garbled (presumably "insight").
+- Several references are broken: the Lodahl et al. (Nature) citation gives "430 (1)" instead of issue 7000; the titles of the Sprik et al. and Krachmalnicoff et al. references are copied from other entries; one link points to an unreliable site.
+- Status: proposed, not yet edited.

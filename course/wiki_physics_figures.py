@@ -50430,6 +50430,40 @@ def _l2009():
     plt.tight_layout()
     save('L2009-1-electron-radius')
 
+
+@fig('L2007-1-dos')
+def _l2007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.linspace(0.001, 3, 400)
+    ax[0].plot(E, 1 / np.sqrt(E), color=RED, lw=2, label='1D: g ~ E^(-1/2)')
+    ax[0].plot(E, np.ones_like(E), color=GREEN, lw=2, label='2D: g = m / (pi hbar^2), constant')
+    ax[0].plot(E, np.sqrt(E), color=BLUE, lw=2, label='3D: g ~ E^(1/2)')
+    En = [0.0, 1.0, 2.2]
+    stair = sum(np.where(E > e0, 1.0, 0.0) for e0 in En)
+    ax[0].plot(E, stair * 0.5, color='gray', lw=1.5, ls='--', label='quantum well: steps (subbands)')
+    ax[0].set_ylim(0, 3); ax[0].set_xlabel('energy (arbitrary units)'); ax[0].set_ylabel('density of states (arb.)')
+    ax[0].set_title('Free particles: dimension sets the shape'); ax[0].legend(fontsize=8)
+    N = 4000; t = 1.0
+    k = 2 * np.pi * np.arange(N) / N
+    ev = -2 * t * np.cos(k)
+    ax[1].hist(ev, bins=60, density=True, color=BLUE, alpha=0.5, label='eigenvalues of a 4000-site ring')
+    Ex = np.linspace(-1.995, 1.995, 400)
+    ax[1].plot(Ex, 1 / (np.pi * np.sqrt(4 - Ex ** 2)), color=RED, lw=2, label='1 / (pi sqrt(4t^2 - E^2))')
+    ax[1].set_xlabel('E / t'); ax[1].set_ylabel('states per site per unit energy')
+    ax[1].set_ylim(0, 1.2); ax[1].set_title('Tight-binding chain: Van Hove singularities at +-2t'); ax[1].legend(fontsize=8)
+    Rs = np.arange(1, 16)
+    cnt = []
+    for R in Rs:
+        r = np.arange(-R, R + 1); X, Y, Z = np.meshgrid(r, r, r)
+        cnt.append((X ** 2 + Y ** 2 + Z ** 2 <= R * R).sum())
+    ax[2].plot(Rs, cnt, 'o', color=BLUE, label='exact count of k-points (n_x, n_y, n_z) with n^2 <= R^2')
+    Rc = np.linspace(0, 15.5, 200)
+    ax[2].plot(Rc, 4 / 3 * np.pi * Rc ** 3, color=RED, lw=2, label='continuum: (4/3) pi R^3')
+    ax[2].set_xlabel('radius R in k-space (units of 2 pi / L)'); ax[2].set_ylabel('number of states')
+    ax[2].set_title('Counting states: R = 10 gives 4169 vs 4189'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2007-1-dos')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
