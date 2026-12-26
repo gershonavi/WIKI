@@ -29,8 +29,7 @@ theorem dipole_slope (L2 : ℝ) (hL : 0 < L2) :
   have h2 := h1.pow 2
   have h3 := h2.inv (by norm_num)
   convert h3 using 1
-  field_simp
-  ring
+  first | (simp; ring) | simp | (field_simp; ring)
 
 /-- moment check for ρ = a³/(8π) e^{-ar}: (a³/2)·(24/a⁵) = 12/a² -/
 theorem moment_algebra (a : ℝ) (ha : a ≠ 0) : a ^ 3 / 2 * (24 / a ^ 5) = 12 / a ^ 2 := by
@@ -38,8 +37,8 @@ theorem moment_algebra (a : ℝ) (ha : a ≠ 0) : a ^ 3 / 2 * (24 / a ^ 5) = 12 
 
 theorem dipole_radius_bounds : 0.810 < dipoleRadius 0.71 ∧ dipoleRadius 0.71 < 0.812 := by
   unfold dipoleRadius hbarc
-  have s1 : (4.104 : ℝ) < Real.sqrt (12 / 0.71) := by
-    rw [show (4.104 : ℝ) = Real.sqrt (4.104 ^ 2) by rw [Real.sqrt_sq]; norm_num]
+  have s1 : (4.1105 : ℝ) < Real.sqrt (12 / 0.71) := by
+    rw [show (4.1105 : ℝ) = Real.sqrt (4.1105 ^ 2) by rw [Real.sqrt_sq]; norm_num]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have s2 : Real.sqrt (12 / 0.71) < 4.1115 := by
     rw [show (4.1115 : ℝ) = Real.sqrt (4.1115 ^ 2) by rw [Real.sqrt_sq]; norm_num]
