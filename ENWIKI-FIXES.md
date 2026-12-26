@@ -4351,3 +4351,8 @@ Status: proposed, not yet edited.
 ## 1064. Tempered glass
 - Section "Properties": the surface compression required for safety glass is given as "100 megapascals (15,000 psi)". 100 MPa is 14,500 psi; 15,000 psi is 103 MPa. One of the two figures should be adjusted so that they agree.
 - Status: proposed, not yet edited.
+
+## 1065. Classical electron radius
+- The surface-charge derivation calls the charged spherical shell a "conducting sphere"; the argument needs only a charged shell, conducting or not, and the wording should say so.
+- The statement that including the energy of the magnetic dipole field "would give a substantially larger radius" is unsourced and should be cited or removed.
+- Status: proposed, not yet edited.

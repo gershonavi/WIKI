@@ -50399,6 +50399,37 @@ def _l3004():
     plt.tight_layout()
     save('L3004-1-tempered-glass')
 
+
+@fig('L2009-1-electron-radius')
+def _l2009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    re = 2.8179403205e-15
+    r = np.logspace(-16.5, -13, 300)
+    ax[0].loglog(r * 1e15, 0.5 * re / r, color=BLUE, lw=2, label='field energy outside r (point charge): k e^2 / 2r')
+    ax[0].axhline(1, color=RED, ls='--', label='rest energy m c^2 = 0.511 MeV')
+    for c0, col, lab in [(0.6, GREEN, 'uniform ball: R = 0.6 r_e'), (0.5, 'purple', 'shell: R = 0.5 r_e'), (1.0, 'k', 'definition: r_e')]:
+        ax[0].axvline(c0 * re * 1e15, color=col, ls=':', label=lab)
+    ax[0].set_xlabel('radius (fm)'); ax[0].set_ylabel('electrostatic energy / (m_e c^2)')
+    ax[0].set_title('Where field energy equals the rest energy'); ax[0].legend(fontsize=7, loc='upper right')
+    names = ['proton radius', 'r_e', 'reduced Compton', 'Bohr radius']
+    vals = [0.8409e-15, 2.8179e-15, 3.8616e-13, 5.2918e-11]
+    cols = [GREEN, BLUE, RED, 'purple']
+    for i, (n, v, c) in enumerate(zip(names, vals, cols)):
+        ax[1].barh(i, np.log10(v) + 16, left=-16, color=c)
+        ax[1].text(np.log10(v) + 0.1, i, '%.4g m' % v, va='center', fontsize=9)
+    ax[1].set_yticks(range(4)); ax[1].set_yticklabels(names)
+    ax[1].set_xlim(-16, -8.5); ax[1].set_xlabel('log10(length / m)')
+    ax[1].set_title('r_e, Compton, Bohr: each step a factor 1/alpha = 137')
+    x = np.logspace(-3, 3, 400)
+    s = 0.75 * ((1 + x) / x ** 3 * (2 * x * (1 + x) / (1 + 2 * x) - np.log(1 + 2 * x)) + np.log(1 + 2 * x) / (2 * x) - (1 + 3 * x) / (1 + 2 * x) ** 2)
+    ax[2].semilogx(x * 511, s, color=BLUE, lw=2, label='Klein-Nishina / Thomson')
+    ax[2].axhline(1, color=RED, ls='--', label='Thomson: (8 pi / 3) r_e^2 = 0.665 barn')
+    ax[2].axvline(511, color='gray', ls=':', label='photon energy = m_e c^2')
+    ax[2].set_xlabel('photon energy (keV)'); ax[2].set_ylabel('sigma / sigma_T')
+    ax[2].set_title('Scattering of light by a free electron'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2009-1-electron-radius')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
