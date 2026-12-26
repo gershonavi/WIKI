@@ -45222,6 +45222,38 @@ def _xj60():
     plt.tight_layout()
     save('XJ60-1-phase-matching')
 
+@fig('XM17-1-compound-nucleus')
+def _xm17():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Er, Gn, Gg = 6.674, 1.493e-3, 23.0e-3
+    G = Gn + Gg
+    E = np.linspace(6.55, 6.80, 1500)
+    lb2 = (197.327e-15*1e6)**2/(2*939.565e6*E)
+    s0 = 4*np.pi*lb2/1e-28*Gn/G
+    shape = (G/2)**2/((E - Er)**2 + (G/2)**2)*np.sqrt(Er/E)
+    ax[0].semilogy(E, s0*shape + 9, color=BLUE, label='total (resonance + 9 b potential)')
+    ax[0].semilogy(E, s0*shape*Gg/G, color=RED, label='capture (n,gamma)')
+    ax[0].axvspan(Er - G/2, Er + G/2, color=GREY, alpha=0.3, label='Gamma = 24.5 meV')
+    ax[0].set_xlabel('neutron energy (eV)'); ax[0].set_ylabel('cross section (barn)')
+    ax[0].set_title('U-238 resonance at 6.67 eV (Breit-Wigner, no Doppler)'); ax[0].legend(fontsize=8)
+    Ex = np.linspace(0.5, 20, 300)
+    for A, cc in [(27, GREEN), (100, ORANGE), (209, BLUE), (239, RED)]:
+        a = A/8.0
+        rho = np.exp(2*np.sqrt(a*Ex))/(12*np.sqrt(2)*a**0.25*Ex**1.25)
+        ax[1].semilogy(Ex, rho, color=cc, label='A = %d' % A)
+    ax[1].set_xlabel('excitation energy (MeV)'); ax[1].set_ylabel('level density (1/MeV)')
+    ax[1].set_title('Fermi-gas level density, a = A/8 per MeV'); ax[1].legend(fontsize=8)
+    T = np.sqrt(17.87/26.125)
+    eps = np.linspace(0, 8, 400)
+    N = eps*np.exp(-eps/T)/T**2
+    ax[2].plot(eps, N, color=BLUE, label='Weisskopf: eps exp(-eps/T), T = %.2f MeV' % T)
+    ax[2].axvline(T, color=RED, ls='--', label='peak at eps = T')
+    ax[2].axvline(2*T, color=GREEN, ls=':', label='mean = 2T = %.2f MeV' % (2*T))
+    ax[2].set_xlabel('neutron energy (MeV)'); ax[2].set_ylabel('relative yield (1/MeV)')
+    ax[2].set_title('Evaporation from Pb-209*, E* = 17.9 MeV'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM17-1-compound-nucleus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

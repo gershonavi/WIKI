@@ -3812,3 +3812,7 @@ Status: proposed, not yet edited.
 ## 937. Фазовый синхронизм в нелинейной оптике
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 938. Составное ядро
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
