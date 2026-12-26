@@ -4056,3 +4056,7 @@ Status: proposed, not yet edited.
 ## 998. Адиабатическое приближение
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 999. Теплота фазового перехода
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -47135,6 +47135,53 @@ def _xq00():
     plt.tight_layout()
     save('XQ00-1-born-oppenheimer')
 
+@fig('XP02-1-latent-heat')
+def _xp02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314462618; Ttp, Ptp = 273.16, 611.657
+    Ts = np.linspace(200, Ttp, 200)
+    Psub = Ptp * np.exp(-51059 / R * (1 / Ts - 1 / Ttp))
+    tv = np.linspace(0.01, 200, 300)
+    Pvap = 611.21 * np.exp((18.678 - tv / 234.5) * (tv / (257.14 + tv)))
+    Pm = np.logspace(np.log10(Ptp), 8, 100)
+    Tmelt = Ttp - 7.425e-8 * (Pm - Ptp)
+    ax[0].semilogy(Ts - 273.15, Psub, color=BLUE, lw=2, label='sublimation (L_sub = 51.1 kJ/mol)')
+    ax[0].semilogy(tv, Pvap, color=RED, lw=2, label='vaporization (L_vap = 45.0 kJ/mol at 0 C)')
+    ax[0].semilogy(Tmelt - 273.15, Pm, color=GREEN, lw=2, label='melting: dT/dP = -7.4e-8 K/Pa')
+    ax[0].plot([0.01], [Ptp], 'ko'); ax[0].annotate('triple point 0.01 C, 611.657 Pa', (0.01, Ptp), textcoords='offset points', xytext=(10, -14), fontsize=8)
+    ax[0].text(-55, 3e6, 'ICE', fontsize=12); ax[0].text(40, 3e6, 'LIQUID', fontsize=12); ax[0].text(100, 300, 'VAPOUR', fontsize=12)
+    ax[0].set_xlabel('temperature (deg C)'); ax[0].set_ylabel('pressure (Pa)'); ax[0].set_xlim(-75, 200)
+    ax[0].set_title('Water: three Clapeyron boundaries'); ax[0].legend(fontsize=7.5, loc='lower right')
+    ci, cw, cs, Lf, Lv = 2.09, 4.186, 2.03, 333.5, 2256.4
+    Q = [0, 20 * ci, 20 * ci + Lf, 20 * ci + Lf + 100 * cw, 20 * ci + Lf + 100 * cw + Lv, 20 * ci + Lf + 100 * cw + Lv + 20 * cs]
+    T = [-20, 0, 0, 100, 100, 120]
+    ax[1].plot(Q, T, color=BLUE, lw=2.5, marker='o')
+    ax[1].annotate('', xy=(Q[2], -8), xytext=(Q[1], -8), arrowprops=dict(arrowstyle='<->', color=GREEN))
+    ax[1].text(Q[2] + 40, -12, 'melting 333.5 kJ', ha='left', fontsize=8, color=GREEN)
+    ax[1].annotate('', xy=(Q[4], 108), xytext=(Q[3], 108), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax[1].text((Q[3] + Q[4]) / 2, 112, 'boiling 2256 kJ (enthalpy jump)', ha='center', fontsize=8, color=RED)
+    ax[1].text(Q[2] + 20, 50, 'liquid: 418.6 kJ', fontsize=8)
+    ax[1].set_xlabel('heat added to 1 kg (kJ)'); ax[1].set_ylabel('temperature (deg C)')
+    ax[1].set_title('Heating curve of 1 kg of water at 1 atm, total %.0f kJ' % Q[-1]); ax[1].set_ylim(-25, 130)
+    vap = [('He', 4.22, 19.6), ('H2', 20.3, 44.4), ('N2', 77.4, 72.0), ('Ar', 87.3, 73.7), ('CH4', 111.7, 73.3),
+           ('benzene', 353.2, 87.0), ('water', 373.1, 109.0), ('ethanol', 351.4, 109.7), ('Hg', 629.9, 93.8)]
+    fus = [('Na', 370.9, 7.01), ('Pb', 600.6, 7.95), ('Al', 933.5, 11.47), ('Cu', 1357.8, 9.77),
+           ('Fe', 1811, 7.63), ('ice', 273.15, 22.0), ('Ga', 302.9, 18.5), ('Si', 1687, 29.8)]
+    offs = {'N2': (-14, 6), 'Ar': (-4, -11), 'CH4': (4, 4), 'water': (-30, 4), 'ethanol': (4, 5), 'benzene': (4, -10)}
+    for n, t, s in vap:
+        ax[2].plot(t, s / R, 'o', color=RED); ax[2].annotate(n, (t, s / R), textcoords='offset points', xytext=offs.get(n, (4, 3)), fontsize=7.5)
+    for n, t, s in fus:
+        ax[2].plot(t, s / R, 's', color=BLUE); ax[2].annotate(n, (t, s / R), textcoords='offset points', xytext=(4, 3), fontsize=7.5)
+    ax[2].axhspan(85 / R, 88 / R, color=RED, alpha=0.2, label='Trouton: 85-88 J/(mol K) = 10.3-10.6 R')
+    ax[2].axhline(1.0, color=BLUE, ls='--', label='Richards: dS_fus = R')
+    ax[2].plot([], [], 'o', color=RED, label='vaporization at normal boiling point')
+    ax[2].plot([], [], 's', color=BLUE, label='fusion at melting point')
+    ax[2].set_xscale('log'); ax[2].set_yscale('log')
+    ax[2].set_xlabel('transition temperature (K)'); ax[2].set_ylabel('entropy of transition / R')
+    ax[2].set_title('Trouton and Richards rules'); ax[2].legend(fontsize=7, loc='upper left'); ax[2].set_ylim(0.6, 80)
+    plt.tight_layout()
+    save('XP02-1-latent-heat')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
