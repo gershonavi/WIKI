@@ -4324,3 +4324,8 @@ Status: proposed, not yet edited.
 - Section "Physics", fluid dynamics: "The apparent surface separating two differing isotropic fluids would be referred to as an isotrope." The term "isotrope" for such an interface is not standard in fluid dynamics and the sentence is unsourced; it should be sourced or removed.
 - Section "Materials science": metals are listed as isotropic materials without qualification. Single crystals of most metals are elastically anisotropic (copper's Young's modulus varies by a factor of about 3 with direction); only polycrystalline metals with random grain orientation are isotropic on scales much larger than the grains.
 - Status: proposed, not yet edited.
+
+## 1059. Mole (unit)
+- The reference list cites an SI brochure dated "June 2026" and an access date of 24 October 2025 that precedes edits citing it; the dates should be checked.
+- The claims that the molar mass constant remains about 1 g/mol to high accuracy and the 19th-century terminology claims carry "citation needed" tags; the first can be sourced to CODATA 2018 (M_u = 0.999 999 999 65(30) g/mol).
+- Status: proposed, not yet edited.

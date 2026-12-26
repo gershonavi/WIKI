@@ -50178,6 +50178,36 @@ def _l3003():
     plt.tight_layout()
     save('L3003-1-isotropy')
 
+
+@fig('L2006-1-mole')
+def _l2006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['H2', 'He', 'H2O', 'NaCl', 'Si', 'Fe', 'Au', 'Hg']
+    M = [2.016, 4.0026, 18.015, 58.44, 28.0855, 55.845, 196.967, 200.59]
+    ax[0].bar(names, M, color=BLUE)
+    for i, m in enumerate(M):
+        ax[0].text(i, m + 4, '%.1f g' % m, ha='center', fontsize=8)
+    ax[0].set_ylabel('mass of one mole (g)'); ax[0].set_ylim(0, 230)
+    ax[0].set_title('One mole = 6.02214076e23 entities, different masses')
+    yrs = [1986, 1998, 2002, 2006, 2010, 2014, 2018]
+    val = [6.0221367, 6.02214199, 6.0221415, 6.02214179, 6.02214129, 6.022140857, 6.02214076]
+    err = [0.0000036, 0.00000047, 0.0000010, 0.00000030, 0.00000027, 0.000000074, 0.0]
+    ex = 6.02214076
+    dev = [(v - ex) / ex * 1e9 for v in val]; de = [e / ex * 1e9 for e in err]
+    ax[1].errorbar(yrs[:-1], dev[:-1], yerr=de[:-1], fmt='o', color=BLUE, capsize=4, label='CODATA recommended values')
+    ax[1].plot([2018], [0], '*', color=RED, ms=14, label='fixed exactly in 2018 (in force 2019)')
+    ax[1].axhline(0, color='gray', lw=0.5)
+    ax[1].set_xlabel('CODATA adjustment'); ax[1].set_ylabel('deviation from 6.02214076e23 (parts per billion)')
+    ax[1].set_title('Avogadro constant: from measurement to definition'); ax[1].legend(fontsize=8)
+    T = np.linspace(200, 400, 200); R = 8.314462618
+    ax[2].plot(T - 273.15, R * T / 101325 * 1e3, color=BLUE, lw=2, label='ideal gas at 101.325 kPa')
+    ax[2].plot([0], [22.414], 'o', color=RED, label='0 C: 22.414 L/mol')
+    ax[2].plot([25], [24.465], 's', color=GREEN, label='25 C: 24.465 L/mol')
+    ax[2].set_xlabel('temperature (C)'); ax[2].set_ylabel('molar volume (L/mol)')
+    ax[2].set_title('Molar volume V_m = R T / p'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2006-1-mole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
