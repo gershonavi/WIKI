@@ -48395,6 +48395,60 @@ def _xt02():
     plt.tight_layout()
     save('XT02-1-humphreys-series')
 
+@fig('XT03-1-spectral-series')
+def _xt03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 109734.7; Ei = 41449.45
+    dl = {0: 1.35, 1: 0.86, 2: 0.014, 3: 0.001}
+    nmin = {0: 3, 1: 3, 2: 3, 3: 4}
+    known = {(3, 0): 0.0, (4, 0): 25739.999, (5, 0): 33200.673, (6, 0): 36372.618, (3, 1): 16967.64,
+             (4, 1): 30270.725, (3, 2): 29172.855, (4, 2): 34548.745, (4, 3): 34586.92}
+    E = lambda n, l: known.get((n, l), Ei - R / (n - dl[l]) ** 2)
+    for l in range(4):
+        for n in range(nmin[l], 9):
+            ax[0].hlines(E(n, l) / 1000, l - 0.3, l + 0.3, color='k', lw=1.4)
+        ax[0].text(l - 0.12, E(nmin[l], l) / 1000 - 1.6, '%d%s' % (nmin[l], 'spdf'[l]), fontsize=9)
+    ax[0].hlines(Ei / 1000, -0.4, 3.4, color=GREY, ls='--'); ax[0].text(2.3, Ei / 1000 + 0.5, 'ionisation 41449 cm-1', fontsize=8, color=GREY)
+    for n in range(3, 7):
+        ax[0].annotate('', xy=(0, 0), xytext=(1, E(n, 1) / 1000), arrowprops=dict(arrowstyle='->', color=ORANGE, lw=1.2))
+    for n in range(4, 7):
+        ax[0].annotate('', xy=(0.95, E(3, 1) / 1000), xytext=(0.05, E(n, 0) / 1000), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.0))
+    for n in range(3, 6):
+        ax[0].annotate('', xy=(1.05, E(3, 1) / 1000), xytext=(2, E(n, 2) / 1000), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.0))
+    ax[0].text(0.15, 8, 'principal\n(np -> 3s)', color=ORANGE, fontsize=8)
+    ax[0].text(-0.45, 30.5, 'sharp\n(ns -> 3p)', color=GREEN, fontsize=8)
+    ax[0].text(1.95, 25.0, 'diffuse\n(nd -> 3p)', color=BLUE, fontsize=8)
+    ax[0].set_xticks(range(4)); ax[0].set_xticklabels(['s', 'p', 'd', 'f'])
+    ax[0].set_ylabel('energy above 3s (10^3 cm-1)'); ax[0].set_ylim(-2, 44)
+    ax[0].set_title('Sodium: series from s, p, d, f levels')
+    # (b) quantum defects from tabulated levels
+    data = {'s': [(3, 0.0), (4, 25739.999), (5, 33200.673), (6, 36372.618)],
+            'p': [(3, 16967.64), (4, 30270.725)],
+            'd': [(3, 29172.855), (4, 34548.745)], 'f': [(4, 34586.92)]}
+    cols = {'s': ORANGE, 'p': GREEN, 'd': BLUE, 'f': RED}
+    for k, pts in data.items():
+        ns = np.array([p[0] for p in pts]); En = np.array([p[1] for p in pts])
+        d = ns - np.sqrt(R / (Ei - En))
+        ax[1].plot(ns, d, 'o-', color=cols[k], ms=7, label='l = ' + k)
+    ax[1].set_xlabel('principal quantum number n'); ax[1].set_ylabel(r'quantum defect $\delta_l = n - n^*$')
+    ax[1].set_title('Quantum defects of Na: nearly independent of n')
+    ax[1].legend(fontsize=9); ax[1].set_xticks([3, 4, 5, 6])
+    # (c) Balmer lines of H and Pickering lines of He II
+    RH = 109677.58; RHe = 109722.27
+    for n in range(3, 12):
+        lH = 1e7 / (RH * (1 / 4 - 1 / n ** 2))
+        ax[2].vlines(lH, 0.55, 1.45, color=BLUE, lw=1.5)
+    for n in range(5, 23):
+        lHe = 1e7 / (4 * RHe * (1 / 16 - 1 / n ** 2))
+        ax[2].vlines(lHe, 1.55, 2.45, color=RED if n % 2 else ORANGE, lw=1.5)
+    ax[2].text(500, 1.0, 'H I Balmer (n -> 2)', fontsize=9, color=BLUE, va='center')
+    ax[2].text(440, 2.6, 'He II Pickering (n -> 4)\neven n: next to Balmer, odd n: between', fontsize=8, color=RED)
+    ax[2].set_xlim(370, 700); ax[2].set_ylim(0.3, 2.9); ax[2].set_yticks([])
+    ax[2].set_xlabel('vacuum wavelength (nm)')
+    ax[2].set_title('Hydrogen-like ion: Z^2 R (1/16 - 1/n^2)')
+    plt.tight_layout()
+    save('XT03-1-spectral-series')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
