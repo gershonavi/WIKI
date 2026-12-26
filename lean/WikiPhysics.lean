@@ -1009,3 +1009,4 @@ import WikiPhysics.MilliweakInteraction
 import WikiPhysics.TeukolskyEquation
 import WikiPhysics.LuminosityFunction
 import WikiPhysics.FermionMassHierarchy
+import WikiPhysics.DuBuatParadox
