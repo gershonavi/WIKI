@@ -3752,3 +3752,7 @@ Status: proposed, not yet edited.
 ## 922. Электроакустические аналогии
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 923. Теорема Ампера (об эквивалентности магнитного поля тока и магнитного листка)
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

@@ -44797,6 +44797,35 @@ def _xm13():
     plt.tight_layout()
     save('XM13-1-electroacoustic-analogies')
 
+@fig('XL18-1-ampere-shell')
+def _xl18():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    th = np.linspace(0, 2 * np.pi, 200)
+    A.plot(np.cos(th), 0.35 * np.sin(th), color='k', lw=2, label='current loop I')
+    A.fill(np.cos(th), 0.35 * np.sin(th), color=ORANGE if False else 'orange', alpha=0.35, label='equivalent magnetic shell')
+    for x in np.linspace(-0.7, 0.7, 5):
+        A.annotate('', xy=(x, 0.3), xytext=(x, -0.05), arrowprops=dict(arrowstyle='->', color=RED, lw=1.2))
+    A.text(0.75, 0.25, 'dipoles, moment I per unit area', fontsize=8, color=RED)
+    A.plot([0], [1.5], 'ko'); A.text(0.05, 1.55, 'P: potential = I Omega / (4 pi)', fontsize=8)
+    for x in [-1, 1]:
+        A.plot([0, x], [1.5, 0], color='gray', ls=':')
+    A.set_xlim(-1.5, 2.2); A.set_ylim(-0.6, 1.9); A.set_aspect('equal'); A.axis('off'); A.legend(fontsize=8, loc='lower left')
+    A.set_title('Loop = magnetic shell (double layer)')
+    z = np.linspace(-0.4, 0.4, 400); R = 0.1; I = 10; mu = 4e-7 * np.pi
+    B = mu * I * R**2 / (2 * (z**2 + R**2)**1.5)
+    ax[1].plot(z * 100, B * 1e6, color=BLUE, lw=2, label='B on the axis (from the shell potential)')
+    ax[1].plot([0, 10], [62.83, 22.21], 'ko'); ax[1].text(11, 25, '22.2 uT at z = 10 cm', fontsize=8); ax[1].text(1, 60, '62.8 uT at centre', fontsize=8)
+    ax[1].set_xlabel('z (cm)'); ax[1].set_ylabel('B (microtesla)'); ax[1].set_title('Circular loop: R = 10 cm, I = 10 A'); ax[1].legend(fontsize=8)
+    Om = 2 * np.pi * (1 - z / np.sqrt(z**2 + R**2))
+    phi = I * Om / (4 * np.pi)
+    ax[2].plot(z * 100, phi, color=RED, lw=2, label='I Omega / 4 pi (one branch)')
+    ax[2].plot(z * 100, phi - I, color=RED, lw=1, ls='--', label='same branch minus I')
+    ax[2].axvline(0, color='gray', ls=':'); ax[2].text(-38, 3, 'a loop around the wire\nshifts the value by I', fontsize=8)
+    ax[2].set_xlabel('z (cm)'); ax[2].set_ylabel('magnetic scalar potential (A)'); ax[2].set_title('Multivalued potential: circulation = I'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL18-1-ampere-shell')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
