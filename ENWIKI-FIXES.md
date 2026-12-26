@@ -4498,3 +4498,7 @@ Status: proposed, not yet edited.
 ## 1094. Josiah Willard Gibbs
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1095. Top quark
+- No errors found.
+- Status: proposed, not yet edited.

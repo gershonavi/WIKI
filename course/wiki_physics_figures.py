@@ -51532,6 +51532,39 @@ def _l1015():
     plt.tight_layout()
     save('L1015-1-gibbs')
 
+@fig('L3010-1-top-quark')
+def _l3010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    GF = 1.1663788e-5; MW = 80.377
+    mt = np.linspace(120, 220, 300)
+    x = (MW / mt)**2
+    G = GF * mt**3 / (8 * np.pi * np.sqrt(2)) * (1 - x)**2 * (1 + 2 * x)
+    ax[0].plot(mt, G, color=BLUE, lw=2, label='leading order, |V_tb| = 1')
+    ax[0].plot(mt, 0.915 * G, color=GREEN, lw=1.5, ls='--', label='with QCD correction, about -8.5 %')
+    ax[0].errorbar([172.69], [1.42], yerr=[[0.15], [0.19]], fmt='o', color=RED, capsize=4, label='measured width (PDG)')
+    ax[0].set_xlabel('top mass (GeV)'); ax[0].set_ylabel('width Gamma(t -> W b) (GeV)')
+    ax[0].set_title('Top width grows as m_t^3'); ax[0].legend(fontsize=8, loc='upper left')
+    labels = ['all hadronic', 'lepton + jets', 'two leptons']
+    vals = [45.4, 43.9, 10.6]
+    ax[1].bar(labels, vals, color=[GREY, BLUE, RED])
+    for i, v in enumerate(vals):
+        ax[1].text(i, v + 1, '%.1f %%' % v, ha='center', fontsize=9)
+    ax[1].set_ylabel('share of t t-bar pairs (%)'); ax[1].set_ylim(0, 55)
+    ax[1].set_title('t t-bar -> W+ b W- b-bar: channels from W branching')
+    names = ['e', 'u', 'd', 'mu', 's', 'c', 'tau', 'b', 't']
+    m = np.array([0.000511, 0.0022, 0.0047, 0.10566, 0.093, 1.27, 1.777, 4.18, 172.69])
+    v = 246.22
+    mm = np.logspace(-4, 3, 50)
+    ax[2].loglog(mm, np.sqrt(2) * mm / v, color=GREY, lw=1, ls='--', label='y = sqrt(2) m / v')
+    ax[2].loglog(m, np.sqrt(2) * m / v, 'o', color=BLUE, ms=6)
+    for n_, mi in zip(names, m):
+        ax[2].text(mi * 1.25, np.sqrt(2) * mi / v * 0.7, n_, fontsize=9)
+    ax[2].axhline(1, color=RED, lw=0.8, ls=':'); ax[2].text(2e-4, 1.25, 'y = 1', color=RED, fontsize=8)
+    ax[2].set_xlabel('fermion mass (GeV)'); ax[2].set_ylabel('Yukawa coupling to the Higgs')
+    ax[2].set_title('Top: the only fermion with y close to 1'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('L3010-1-top-quark')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
