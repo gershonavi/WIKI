@@ -1165,3 +1165,4 @@ import WikiPhysics.ShearModulus
 import WikiPhysics.ReflectionCoefficient
 import WikiPhysics.CPTTheorem
 import WikiPhysics.TeslaUnit
+import WikiPhysics.ElectronicBandStructure
