@@ -51400,6 +51400,38 @@ def _l1009():
     plt.tight_layout()
     save('L1009-1-t-symmetry')
 
+
+@fig('L2017-1-dislocation')
+def _l2017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 2, 400)
+    ax[0].plot(x, np.sin(2 * np.pi * x), color=BLUE, lw=2, label='tau / tau_max = sin(2 pi x / b)')
+    ax[0].plot(x[x < 0.25], 2 * np.pi * x[x < 0.25], color=RED, ls='--', label='Hooke: tau = G x / a (small x)')
+    ax[0].axhline(1, color='gray', ls=':'); ax[0].text(1.05, 1.03, 'tau_max = G b / (2 pi a) ~ G / 2 pi', fontsize=8)
+    ax[0].set_ylim(-1.2, 1.5); ax[0].set_xlabel('displacement of one plane over the other, x / b')
+    ax[0].set_ylabel('shear stress / tau_max'); ax[0].set_title('Frenkel: strength of a perfect crystal'); ax[0].legend(fontsize=8, loc='lower left')
+    nu = 0.34
+    X, Y = np.meshgrid(np.linspace(-5, 5, 300), np.linspace(-5, 5, 300))
+    r2 = X ** 2 + Y ** 2 + 0.05
+    sxx = -Y * (3 * X ** 2 + Y ** 2) / (2 * np.pi * (1 - nu) * r2 ** 2)
+    im = ax[1].contourf(X, Y, np.clip(sxx, -0.4, 0.4), levels=21, cmap='RdBu_r')
+    fig_.colorbar(im, ax=ax[1], label='sigma_xx / (G b / length unit)')
+    ax[1].plot([0, 0], [0, 5], color='k', lw=2); ax[1].plot([-0.5, 0.5], [0, 0], color='k', lw=2)
+    ax[1].text(0.2, 4.0, 'extra half-plane', fontsize=8)
+    ax[1].set_aspect('equal'); ax[1].set_xlabel('x / b'); ax[1].set_ylabel('y / b')
+    ax[1].set_title('Edge dislocation: compression above, tension below')
+    rho = np.logspace(9, 16, 200)
+    tau = 0.3 * 46e9 * 2.556e-10 * np.sqrt(rho) / 1e6
+    ax[2].loglog(rho, tau, color=BLUE, lw=2, label='Taylor: tau = 0.3 G b sqrt(rho), copper')
+    ax[2].axvspan(1e10, 1e12, color=GREEN, alpha=0.15); ax[2].text(1.2e10, 300, 'annealed', fontsize=8, color=GREEN)
+    ax[2].axvspan(1e14, 1e16, color=RED, alpha=0.12); ax[2].text(1.2e14, 300, 'heavily cold-worked', fontsize=8, color=RED)
+    ax[2].plot([1e14], [35.3], 'ko'); ax[2].annotate('35 MPa at 1e14 m^-2', (1e14, 35.3), textcoords='offset points', xytext=(-120, 5), fontsize=8)
+    ax[2].axhline(7320, color='gray', ls=':'); ax[2].text(2e9, 4000, 'Frenkel limit G/2pi = 7.3 GPa', fontsize=8)
+    ax[2].set_xlabel('dislocation density rho (m^-2)'); ax[2].set_ylabel('flow stress (MPa)')
+    ax[2].set_title('Work hardening'); ax[2].legend(fontsize=8, loc='lower right'); ax[2].set_ylim(0.1, 2e4)
+    plt.tight_layout()
+    save('L2017-1-dislocation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

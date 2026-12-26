@@ -4480,3 +4480,9 @@ Status: proposed, not yet edited.
 - Section on electric dipole moments: the example of water is explained confusingly. Water's dipole moment is not a sign of T violation because the molecule has nearly degenerate states of different orientation (it is not in a non-degenerate eigenstate of angular momentum), and the text should say this explicitly; as written it suggests the permanent dipole comes "from degenerate ground states" in a way that does not distinguish it from an elementary-particle EDM.
 - The statement that arrow-of-time asymmetries fall into "three categories" carries a "citation needed" tag.
 - Status: proposed, not yet edited.
+
+## 1091. Dislocation
+- The history section states Volterra's 1907 work and the 1934 introduction of dislocations twice, and the 1956 TEM observation by Hirsch, Horne and Whelan is also repeated.
+- The constancy of the Burgers vector along a dislocation line is tagged "citation needed"; it is a basic, sourceable result (e.g. Hull and Bacon, Introduction to Dislocations, ch. 1).
+- The theoretical shear strength range (3,000–24,000 MPa for shear moduli of 20,000–150,000 MPa) is given without the formula behind it (Frenkel's estimate τ ≈ G/2π).
+- Status: proposed, not yet edited.
