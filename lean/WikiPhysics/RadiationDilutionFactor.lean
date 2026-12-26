@@ -25,7 +25,7 @@ axiom S_sun_bar : (pm 1361 1).mem S_sun
 /-- Stefan–Boltzmann constant (value of the exact CODATA expression, rounded). -/
 def sigmaSB : ℝ := 5.670374419e-8
 
-def solar_flux : ℝ := (6.957e8 / 1.495978707e11) ^ 2 * sigmaSB * 5772 ^ 4
+noncomputable def solar_flux : ℝ := (6.957e8 / 1.495978707e11) ^ 2 * sigmaSB * 5772 ^ 4
 
 theorem solar_flux_within_error_bar : (pm 1361 1).mem solar_flux := by
   unfold solar_flux sigmaSB
