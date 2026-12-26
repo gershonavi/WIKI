@@ -1108,3 +1108,4 @@ import WikiPhysics.ClassicalElectronRadius
 import WikiPhysics.NuclearShellModel
 import WikiPhysics.StressMechanics
 import WikiPhysics.LatticeQCD
+import WikiPhysics.Anisotropy
