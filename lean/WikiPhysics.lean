@@ -1107,3 +1107,4 @@ import WikiPhysics.VirialTheorem
 import WikiPhysics.ClassicalElectronRadius
 import WikiPhysics.NuclearShellModel
 import WikiPhysics.StressMechanics
+import WikiPhysics.LatticeQCD
