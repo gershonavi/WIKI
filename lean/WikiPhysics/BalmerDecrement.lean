@@ -49,7 +49,7 @@ theorem reddening_raises_ratio (E : ℝ) (hE : 0 < E) : 0 < 0.4 * (kHb - kHa) * 
   linarith
 
 /-- consistency of the worked example: 4.0 × 2.19 / 3.07 ≈ 2.86 -/
-theorem example_closes : 2.84 < 4.0 * 2.19 / 3.07 ∧ 4.0 * 2.19 / 3.07 < 2.87 := by
+theorem example_closes : (2.84 : ℝ) < 4.0 * 2.19 / 3.07 ∧ (4.0 : ℝ) * 2.19 / 3.07 < 2.87 := by
   constructor <;> norm_num
 
 /-- A_V = R_V E(B-V) for the example: 3.1 × 0.337 ≈ 1.05 -/
