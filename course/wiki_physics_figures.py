@@ -47322,6 +47322,26 @@ def _xp03():
     plt.tight_layout()
     save('XP03-1-free-neutron')
 
+@fig('XR04-1-indistinguishability')
+def _xr04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].bar(['distinguishable', 'bosons', 'fermions'], [4, 3, 1], color=[GREEN, BLUE, RED])
+    for i, (n, p) in enumerate([(4, '1/2'), (3, '2/3'), (1, '0')]):
+        ax[0].text(i, n + 0.1, f'{n} states, P(same level) = {p}', ha='center', fontsize=8)
+    ax[0].set_ylim(0, 4.8); ax[0].set_ylabel('number of two-particle states'); ax[0].set_title('Two particles in two levels')
+    r = np.linspace(0, 2, 300)
+    g = np.exp(-2*np.pi*r**2)
+    ax[1].plot(r, 1 + g, color=BLUE, label='bosons: 1 + exp(-2 pi r^2/lambda^2)')
+    ax[1].plot(r, 1 - g, color=RED, label='fermions (same spin): 1 - exp(...)')
+    ax[1].plot(r, np.ones_like(r), color=GREEN, ls='--', label='distinguishable')
+    ax[1].set_xlabel('separation r / thermal wavelength'); ax[1].set_ylabel('pair correlation g(r)'); ax[1].set_title('Exchange correlation of an ideal gas'); ax[1].legend(fontsize=7)
+    tau = np.linspace(-3, 3, 400)
+    ax[2].plot(tau, 0.5*(1 - np.exp(-tau**2)), color=BLUE)
+    ax[2].axhline(0.5, color='gray', ls=':', label='distinguishable photons: 1/2')
+    ax[2].set_xlabel('delay / coherence time'); ax[2].set_ylabel('coincidence probability'); ax[2].set_title('Hong-Ou-Mandel dip'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XR04-1-indistinguishability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
