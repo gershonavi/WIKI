@@ -49441,6 +49441,75 @@ def _l5001():
     plt.tight_layout()
     save('L5001-1-electron-hole')
 
+@fig('L1001-1-critical-point')
+def _l1001():
+    from scipy.optimize import fsolve
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def pr(v, T):
+        return 8 * T / (3 * v - 1) - 3 / v ** 2
+    from scipy.optimize import brentq
+    def outer_roots(P, T):
+        r = np.roots([3 * P, -(P + 8 * T), 9, -3])
+        r = np.sort(r[abs(r.imag) < 1e-9].real)
+        return r[0], r[-1]
+    def area(P, T):
+        vl, vg = outer_roots(P, T)
+        return 8 * T / 3 * np.log((3 * vg - 1) / (3 * vl - 1)) + 3 / vg - 3 / vl - P * (vg - vl)
+    Ts = np.linspace(0.9995, 0.80, 120)
+    vls, vgs, ps = [], [], []
+    vv = np.linspace(0.36, 10, 200000)
+    for T in Ts:
+        P = pr(vv, T)
+        d = np.diff(P)
+        i_min = np.where((d[:-1] < 0) & (d[1:] > 0))[0][0] + 1
+        i_max = np.where((d[:-1] > 0) & (d[1:] < 0))[0][0] + 1
+        lo, hi = max(P[i_min], 1e-6) + 1e-9, P[i_max] - 1e-9
+        P0 = brentq(lambda q: area(q, T), lo, hi, xtol=1e-13)
+        vl, vg = outer_roots(P0, T)
+        vls.append(vl); vgs.append(vg); ps.append(P0)
+    vls, vgs, ps = map(np.array, (vls, vgs, ps))
+    a = ax[0]
+    v = np.linspace(0.45, 5, 800)
+    for T, col in [(0.85, BLUE), (0.9, GREEN), (0.95, ORANGE), (1.0, 'k'), (1.1, RED)]:
+        P = pr(v, T)
+        a.plot(v, P, color=col, lw=1.2 if T != 1.0 else 2, ls='--' if T < 1 else '-', label='T/Tc = %.2f' % T)
+        if T < 1:
+            i = np.argmin(abs(Ts - T)); vl, vg, p0 = vls[i], vgs[i], ps[i]
+            m = (v < vl) | (v > vg)
+            a.plot(v[m], P[m], color=col, lw=1.6)
+            a.plot([vl, vg], [p0, p0], color=col, lw=1.6)
+    a.plot(np.r_[vls[::-1], 1, vgs], np.r_[ps[::-1], 1, ps], color='gray', lw=1, ls=':', label='coexistence (Maxwell)')
+    a.plot(1, 1, 'ko'); a.annotate('critical point', (1, 1), textcoords='offset points', xytext=(15, 15), fontsize=9)
+    a.set_xlim(0.4, 5); a.set_ylim(0, 2); a.set_xlabel('reduced volume v / vc'); a.set_ylabel('reduced pressure p / pc')
+    a.set_title('van der Waals isotherms, equal-area rule'); a.legend(fontsize=7.5)
+    b = ax[1]
+    t = 1 - Ts
+    b.plot(1 / vls, Ts, color=BLUE, lw=2, label='van der Waals (Maxwell)')
+    b.plot(1 / vgs, Ts, color=BLUE, lw=2)
+    mf = t < 0.06
+    s = 2 * np.sqrt(t[mf])
+    b.plot(1 / (1 - s), Ts[mf], color=BLUE, ls=':', lw=1, label='mean field: v / vc = 1 -/+ 2 sqrt(1 - T/Tc)')
+    b.plot(1 / (1 + s), Ts[mf], color=BLUE, ls=':', lw=1)
+    tt = np.linspace(0, 0.45, 200)
+    b.plot(1 + 0.75 * tt + 1.75 * tt ** (1 / 3), 1 - tt, color=RED, lw=2, label='Guggenheim fit to real fluids (beta = 1/3)')
+    b.plot(1 + 0.75 * tt - 1.75 * tt ** (1 / 3), 1 - tt, color=RED, lw=2)
+    b.plot(1, 1, 'ko')
+    b.set_xlim(0, 2.8); b.set_ylim(0.55, 1.03); b.set_xlabel('reduced density rho / rho_c'); b.set_ylabel('T / Tc')
+    b.set_title('Coexistence curve: flatter top in real fluids'); b.legend(fontsize=7.5, loc='lower center')
+    c = ax[2]
+    x = np.linspace(0.001, 0.999, 999)
+    xb = x[x > 0.5005]
+    Tb = 2 * (2 * xb - 1) / np.log(xb / (1 - xb))
+    c.plot(xb, Tb, color=BLUE, lw=2, label='binodal (coexistence)')
+    c.plot(1 - xb, Tb, color=BLUE, lw=2)
+    c.plot(x, 4 * x * (1 - x), color=RED, ls='--', lw=1.5, label='spinodal: T/Tc = 4x(1 - x)')
+    c.plot(0.5, 1, 'ko'); c.annotate('upper critical solution point', (0.5, 1), textcoords='offset points', xytext=(20, 12), fontsize=9)
+    c.text(0.5, 0.45, 'two liquid phases', ha='center', fontsize=9); c.text(0.15, 1.07, 'one phase', ha='center', fontsize=9)
+    c.set_xlim(0, 1); c.set_ylim(0, 1.15); c.set_xlabel('mole fraction x'); c.set_ylabel('T / Tc,  Tc = Omega / (2R)')
+    c.set_title('Regular-solution mixture: liquid-liquid critical point'); c.legend(fontsize=8, loc='lower center')
+    plt.tight_layout()
+    save('L1001-1-critical-point')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

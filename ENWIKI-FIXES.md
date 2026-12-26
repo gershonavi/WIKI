@@ -4237,3 +4237,10 @@ Status: proposed, not yet edited.
 ## 1042. Electron hole
 - Section comparing holes with positrons says "the hole is a quasiparticle whose inertial mass is negative", which contradicts the article's own conclusion a few paragraphs earlier ("Hole is a positive-charge, positive-mass quasiparticle"); it is the electron near the valence-band top that has negative effective mass, the hole's mass is positive.
 - Status: proposed, not yet edited.
+
+## 1043. Critical point (thermodynamics)
+- Table, ethane row: 31.17 °C (304.32 K) is wrong by one kelvin; the accepted value, also given in the article's own ethane image caption, is 32.17 °C (305.32 K).
+- History paragraph credits Cagniard de la Tour with liquefying CO2 at 31 °C and 73 atm; that result is Thomas Andrews' (1869). The cited 1822 Cagniard paper deals with water, alcohol, ether and petroleum spirit.
+- Table, water row: 217.7 atm (22,060 kPa) is inconsistent with the 22.064 MPa (217.75 atm) given in the text and by IAPWS.
+- Table, carbon dioxide row: 304.19 K (31.04 °C) differs from the reference value 304.1282 K (30.98 °C) of Span and Wagner (1996).
+- Status: proposed, not yet edited.
