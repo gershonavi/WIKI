@@ -1005,3 +1005,4 @@ import WikiPhysics.HopfBronstein
 import WikiPhysics.SuperweakInteraction
 import WikiPhysics.RosselandTheorem
 import WikiPhysics.NeutralCurve
+import WikiPhysics.MilliweakInteraction
