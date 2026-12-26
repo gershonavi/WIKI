@@ -40,8 +40,7 @@ theorem helmholtz_centre (R : ℝ) (hR : 0 < R) :
     2 * (R ^ 2 / (2 * ((5 / 4) * R ^ 2 * (Real.sqrt (5 / 4) * R))))
       = 1 / ((5 / 4) * Real.sqrt (5 / 4) * R) := by
   have hs : 0 < Real.sqrt (5 / 4) := Real.sqrt_pos.mpr (by norm_num)
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 /-- (4/5)^{3/2} = 0.8·√0.8 is between 0.7155 and 0.7156 -/
 theorem k_bounds : 0.7155 < 0.8 * Real.sqrt 0.8 ∧ 0.8 * Real.sqrt 0.8 < 0.7156 := by
