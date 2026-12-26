@@ -1039,3 +1039,4 @@ import WikiPhysics.PotentialBarrier
 import WikiPhysics.ZerothLaw
 import WikiPhysics.LatentHeatPhaseTransition
 import WikiPhysics.FreeNeutron
+import WikiPhysics.IndistinguishabilityPrinciple
