@@ -4286,3 +4286,9 @@ Status: proposed, not yet edited.
 - "Degenerately doped silicon contains a proportion of impurity to silicon on the order of parts per thousand" is inconsistent with the article's own threshold ("above about 10^18 cm^−3 is considered degenerate") and silicon density (≈5×10^22 cm^−3): 10^18/5×10^22 ≈ 2×10^−5, i.e. tens of parts per million, not parts per thousand.
 - "A semiconductor can be considered i-type semiconductor if it has been doped in equal quantities of p and n" confuses intrinsic (undoped) material with compensated material, which the article itself treats separately under compensation.
 - Status: proposed, not yet edited.
+
+## 1052. Euler equations (fluid dynamics)
+- The article gives two different years for Euler's first presentation of the equations: 1752 in the History section and 1755 in the Conclusion.
+- The section on the two forms of the equations calls the convective form "Lagrangian" and the conservation form "Eulerian"; this clashes with the standard meaning of Lagrangian and Eulerian descriptions in fluid mechanics (frames, not forms of the equations), and both forms are written in Eulerian (fixed) coordinates.
+- Numerical-methods section: the claim that finite-difference methods need too many points "for the memory of computers now and in the near future" is dated and unsourced.
+- Status: proposed, not yet edited.

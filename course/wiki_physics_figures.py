@@ -49864,6 +49864,67 @@ def _l5004():
     plt.tight_layout()
     save('L5004-1-doping')
 
+@fig('L1003-1-euler-equations')
+def _l1003():
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = 1.4
+    rL, uL, pL, rR, uR, pR = 1.0, 0.0, 1.0, 0.125, 0.0, 0.1
+    cL, cR = np.sqrt(g * pL / rL), np.sqrt(g * pR / rR)
+    def fK(p, r, pk, ck):
+        if p > pk:
+            A = 2 / ((g + 1) * r); B = (g - 1) / (g + 1) * pk
+            return (p - pk) * np.sqrt(A / (p + B))
+        return 2 * ck / (g - 1) * ((p / pk) ** ((g - 1) / (2 * g)) - 1)
+    ps = brentq(lambda p: fK(p, rL, pL, cL) + fK(p, rR, pR, cR) + uR - uL, 1e-6, 5)
+    us = 0.5 * (uL + uR) + 0.5 * (fK(ps, rR, pR, cR) - fK(ps, rL, pL, cL))
+    rsL = rL * (ps / pL) ** (1 / g)
+    rsR = rR * ((ps / pR + (g - 1) / (g + 1)) / ((g - 1) / (g + 1) * ps / pR + 1))
+    csL = cL * (ps / pL) ** ((g - 1) / (2 * g))
+    S = uR + cR * np.sqrt((g + 1) / (2 * g) * ps / pR + (g - 1) / (2 * g))
+    sH, sT = uL - cL, us - csL
+    def sol(xi):
+        if xi < sH: return rL, uL, pL
+        if xi < sT:
+            u = 2 / (g + 1) * (cL + (g - 1) / 2 * uL + xi)
+            c = 2 / (g + 1) * (cL + (g - 1) / 2 * (uL - xi))
+            r = rL * (c / cL) ** (2 / (g - 1)); return r, u, pL * (c / cL) ** (2 * g / (g - 1))
+        if xi < us: return rsL, us, ps
+        if xi < S: return rsR, us, ps
+        return rR, uR, pR
+    t = 0.2; x = np.linspace(-0.5, 0.5, 1500)
+    W = np.array([sol(xx / t) for xx in x])
+    a = ax[0]
+    a.plot(x, W[:, 0], color=BLUE, lw=2, label='density')
+    a.plot(x, W[:, 2], color=RED, lw=2, label='pressure')
+    a.plot(x, W[:, 1], color=GREEN, lw=2, label='velocity')
+    a.text(-0.33, 0.55, 'rarefaction', fontsize=8); a.text(0.07, 0.36, 'contact', fontsize=8); a.text(0.36, 0.2, 'shock', fontsize=8)
+    a.set_xlabel('x'); a.set_ylabel('value'); a.set_title('Sod shock tube, exact solution at t = 0.2 (p* = %.4f, u* = %.4f)' % (ps, us), fontsize=10)
+    a.legend(fontsize=8)
+    b = ax[1]
+    for xi0 in np.linspace(sH, sT, 7):
+        b.plot([0, xi0 * 0.25], [0, 0.25], color=BLUE, lw=0.8)
+    b.plot([0, us * 0.25], [0, 0.25], color=GREEN, lw=2, ls='--', label='contact: dx/dt = u* = %.3f' % us)
+    b.plot([0, S * 0.25], [0, 0.25], color=RED, lw=2, label='shock: dx/dt = S = %.3f' % S)
+    b.plot([], [], color=BLUE, lw=0.8, label='rarefaction fan: from u - c = %.3f to %.3f' % (sH, sT))
+    b.set_xlim(-0.5, 0.5); b.set_ylim(0, 0.25); b.set_xlabel('x'); b.set_ylabel('t')
+    b.set_title('Waves of the Riemann problem in the x-t plane'); b.legend(fontsize=8, loc='lower left')
+    c = ax[2]
+    M = np.linspace(1, 5, 400)
+    p21 = 1 + 2 * g / (g + 1) * (M ** 2 - 1)
+    r21 = (g + 1) * M ** 2 / ((g - 1) * M ** 2 + 2)
+    M2 = np.sqrt(((g - 1) * M ** 2 + 2) / (2 * g * M ** 2 - (g - 1)))
+    c.plot(M, p21, color=RED, lw=2, label='p2 / p1')
+    c.plot(M, r21, color=BLUE, lw=2, label='rho2 / rho1 (limit 6)')
+    c.plot(M, p21 / r21, color=ORANGE, lw=2, label='T2 / T1')
+    c.plot(M, 10 * M2, color=GREEN, lw=2, ls='--', label='10 x downstream Mach M2')
+    c.axhline(6, color=BLUE, ls=':', lw=1)
+    c.plot([2, 2, 2], [4.5, 8 / 3, 4.5 / (8 / 3)], 'ko'); c.annotate('M = 2: 4.5, 2.667, 1.688', (2, 4.5), textcoords='offset points', xytext=(10, 25), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    c.set_ylim(0, 15); c.set_xlabel('upstream Mach number M1'); c.set_title('Normal shock in air (gamma = 1.4)'); c.legend(fontsize=8)
+    plt.tight_layout()
+    save('L1003-1-euler-equations')
+    print('SOD', ps, us, rsL, rsR, S, sH, sT)
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
