@@ -977,3 +977,4 @@ import WikiPhysics.CompoundNucleus
 import WikiPhysics.PhaseMatching
 import WikiPhysics.Vacillation
 import WikiPhysics.AugerRecombination
+import WikiPhysics.HubbleTension
