@@ -1022,3 +1022,4 @@ import WikiPhysics.RayleighInflection
 import WikiPhysics.Hypomagnetism
 import WikiPhysics.ThermalStressConvection
 import WikiPhysics.TurbulentKineticEnergy
+import WikiPhysics.GromekaLamb
