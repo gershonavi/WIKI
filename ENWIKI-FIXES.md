@@ -4587,3 +4587,7 @@ Status: proposed, not yet edited.
 ## 1113. Opacity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1114. Radiant intensity
+- No errors found.
+- Status: proposed, not yet edited.

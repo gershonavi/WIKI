@@ -52209,6 +52209,35 @@ def _l5015():
     plt.tight_layout()
     save('L5015-1-opacity')
 
+@fig('L1017-1-radiant-intensity')
+def _l1017():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = fig_.add_subplot(1, 3, 1, projection='polar'); ax[0].remove()
+    th = np.linspace(-np.pi / 2, np.pi / 2, 400)
+    a.plot(th, np.cos(th), color=BLUE, lw=2, label='Lambertian: I = I0 cos(theta), flux = pi I0')
+    a.plot(np.linspace(0, 2 * np.pi, 400), np.ones(400) * 0.25, color=RED, lw=2, label='isotropic: I = const, flux = 4 pi I')
+    a.plot(th, np.cos(th) ** 20, color=GREEN, lw=2, label='narrow beam (cos^20, e.g. LED with lens)')
+    a.set_theta_zero_location('N'); a.set_theta_direction(-1); a.set_yticks([])
+    a.set_title('Radiant intensity patterns I(theta)', fontsize=10)
+    a.legend(fontsize=7, loc='lower left', bbox_to_anchor=(-0.25, -0.18))
+    b = ax[1]
+    r = np.linspace(0.5, 5, 200)
+    I = 10.0
+    b.plot(r, I / r ** 2, color=BLUE, lw=2, label='irradiance E = I / r^2 (falls off)')
+    b.plot(r, I * np.ones_like(r), color=RED, lw=2, ls='--', label='radiant intensity I = 10 W/sr (constant)')
+    b.set_xlabel('distance r (m)'); b.set_ylabel('E (W/m^2) or I (W/sr)'); b.set_ylim(0, 42)
+    b.set_title('Intensity does not depend on distance'); b.legend(fontsize=8)
+    c = ax[2]
+    names = ['100 W lamp\n(isotropic)', '1 W LED\n(Lambertian)', '5 mW laser\n1 mrad', 'Sun']
+    vals = [100 / (4 * np.pi), 1 / np.pi, 5e-3 / (np.pi * (0.5e-3) ** 2), 3.828e26 / (4 * np.pi)]
+    c.bar(range(4), vals, color=[RED, BLUE, GREEN, ORANGE]); c.set_yscale('log')
+    for i, v in enumerate(vals):
+        c.text(i, v * 1.6, '%.3g W/sr' % v, ha='center', fontsize=8)
+    c.set_xticks(range(4)); c.set_xticklabels(names, fontsize=8); c.set_ylim(1e-2, 1e28)
+    c.set_ylabel('radiant intensity (W/sr)'); c.set_title('Examples (worked in the text)')
+    plt.tight_layout()
+    save('L1017-1-radiant-intensity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
