@@ -49627,6 +49627,49 @@ def _l5002():
     plt.tight_layout()
     save('L5002-1-color-confinement')
 
+@fig('L4001-1-mean-free-path')
+def _l4001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rng = np.random.default_rng(1)
+    # panel 1: free paths are exponential
+    ell = 1.0
+    paths = rng.exponential(ell, 20000)
+    ax[0].hist(paths, bins=60, range=(0, 6), density=True, color=BLUE, alpha=0.45,
+               label='Monte Carlo: 20000 free paths')
+    x = np.linspace(0, 6, 300)
+    ax[0].plot(x, np.exp(-x / ell) / ell, color=RED, lw=2, label='p(x) = exp(-x/l) / l')
+    ax[0].axvline(paths.mean(), color=INK, ls='--', lw=1.2, label='sample mean = %.3f l' % paths.mean())
+    ax[0].set_xlabel('distance travelled before a collision (units of l)')
+    ax[0].set_ylabel('probability density')
+    ax[0].set_title('Free paths follow the Beer-Lambert exponential'); ax[0].legend(fontsize=8)
+    # panel 2: air mean free path vs pressure
+    p = np.logspace(-11, 5.3, 400)          # Pa
+    l_air = 67.83e-9 * 1e5 / p              # m, T = 298 K
+    ax[1].loglog(p, l_air, color=RED, lw=2, label='air, 298 K: l = 67.8 nm x (1 bar / p)')
+    bands = [(3e4, 1.013e5, 'low'), (0.1, 3e4, ''), (1e-5, 0.1, 'high'), (1e-10, 1e-5, 'ultra-high')]
+    cols = ['0.93', '0.86', '0.93', '0.86']
+    edges = [1.013e5, 1e2, 0.1, 1e-5, 1e-10]
+    names = ['low', 'medium', 'high', 'ultra-high']
+    for i in range(4):
+        ax[1].axvspan(edges[i + 1], edges[i], color=cols[i], zorder=0)
+        ax[1].text(np.sqrt(edges[i] * edges[i + 1]), 3e-9, names[i], ha='center', fontsize=8)
+    for L, lab in [(1e-2, '1 cm'), (1.0, '1 m'), (1e3, '1 km')]:
+        ax[1].axhline(L, color='0.5', lw=0.6, ls=':'); ax[1].text(3e-11, L * 1.4, lab, fontsize=8)
+    ax[1].set_xlabel('pressure (Pa)'); ax[1].set_ylabel('mean free path (m)')
+    ax[1].set_title('Vacuum ranges: l grows as 1/p'); ax[1].legend(fontsize=8, loc='upper right')
+    ax[1].set_xlim(1e-11, 2e5); ax[1].set_ylim(1e-9, 1e10)
+    # panel 3: relative speed in a Maxwell gas
+    v1 = rng.normal(size=(200000, 3)); v2 = rng.normal(size=(200000, 3))
+    s1 = np.linalg.norm(v1, axis=1); sr = np.linalg.norm(v1 - v2, axis=1)
+    ax[2].hist(s1, bins=80, range=(0, 6), density=True, color=BLUE, alpha=0.45, label='speed |v1| of one molecule')
+    ax[2].hist(sr, bins=80, range=(0, 6), density=True, color=GREEN, alpha=0.45, label='relative speed |v1 - v2|')
+    ax[2].axvline(s1.mean(), color=BLUE, lw=1.5); ax[2].axvline(sr.mean(), color=GREEN, lw=1.5)
+    ax[2].text(3.3, 0.45, 'ratio of means = %.3f\nsqrt(2) = 1.414' % (sr.mean() / s1.mean()), fontsize=9)
+    ax[2].set_xlabel('speed (units of sqrt(kT/m))'); ax[2].set_ylabel('probability density')
+    ax[2].set_title('Moving targets: collisions sqrt(2) times more often'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L4001-1-mean-free-path')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

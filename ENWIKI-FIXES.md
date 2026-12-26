@@ -4260,3 +4260,8 @@ Status: proposed, not yet edited.
 ## 1046. Color confinement
 - The lead gives the Hagedorn/deconfinement temperature as "approximately 2 tera kelvin (corresponding to energies of approximately 130–140 MeV per particle)". The two numbers do not match (140 MeV/k_B ≈ 1.6 × 10¹² K), and current lattice QCD places the crossover at about 156 MeV (HotQCD 2019: 156.5 ± 1.5 MeV, ≈ 1.8 × 10¹² K), above the quoted 130–140 MeV.
 - Status: proposed, not yet edited.
+
+## 1047. Mean free path
+- Section "Mean free path in kinetic theory", vacuum-range table: the ambient row gives a molecular density of 2.7 × 10^25 m^-3 for air "at room temperature"; that density corresponds to 0 °C (Loschmidt constant). At 20–25 °C and 1013 hPa it is about 2.4–2.5 × 10^25 m^-3.
+- Same table, "Low vacuum" row: 300 hPa is 225 Torr, not 220 Torr (1 hPa = 0.750 Torr); likewise 1 hPa is 0.75 Torr rather than 0.8 Torr.
+- Status: proposed, not yet edited.
