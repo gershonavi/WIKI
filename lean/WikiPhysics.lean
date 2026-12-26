@@ -1099,3 +1099,4 @@ import WikiPhysics.LeadGlass
 import WikiPhysics.LarmorFormula
 import WikiPhysics.IsolatedSystem
 import WikiPhysics.MoleUnit
+import WikiPhysics.TemperedGlass
