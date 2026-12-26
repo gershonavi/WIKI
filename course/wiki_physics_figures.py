@@ -45356,6 +45356,31 @@ def _xm18():
     plt.tight_layout()
     save('XM18-1-nuclear-paramagnetism')
 
+@fig('XJ61-1-hubble-tension')
+def _xj61():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['H0DN 2026 (local)', 'SH0ES 2022', 'TRGB', 'Planck + LCDM', 'early-Universe combined']
+    vals = [73.50, 73.04, 69.8, 67.4, 67.24]; errs = [0.81, 1.04, 1.9, 0.5, 0.35]
+    cols = [RED, RED, 'gray', BLUE, BLUE]
+    for i, (v, e, c) in enumerate(zip(vals, errs, cols)):
+        ax[0].errorbar([v], [i], xerr=[e], fmt='o', color=c, capsize=3)
+    ax[0].set_yticks(range(5)); ax[0].set_yticklabels(names); ax[0].set_xlabel('H0 (km/s/Mpc)'); ax[0].set_title('Representative measurements')
+    H = np.linspace(64, 77, 600)
+    g = lambda m, s: np.exp(-(H - m)**2/(2*s**2))/np.sqrt(2*np.pi*s**2)
+    ax[1].plot(H, g(67.24, 0.35), color=BLUE, label='early 67.24 +- 0.35')
+    ax[1].plot(H, g(73.50, 0.81), color=RED, label='local 73.50 +- 0.81')
+    ax[1].annotate('', xy=(73.5, 0.3), xytext=(67.24, 0.3), arrowprops=dict(arrowstyle='<->'))
+    ax[1].text(69.4, 0.33, '7.1 sigma', fontsize=10)
+    ax[1].set_xlabel('H0 (km/s/Mpc)'); ax[1].set_ylabel('probability density'); ax[1].set_title('The tension'); ax[1].legend(fontsize=8)
+    Om = 0.315; OL = 1 - Om
+    t0 = 977.79/H*2/(3*np.sqrt(OL))*np.arcsinh(np.sqrt(OL/Om))
+    ax[2].plot(H, t0, color=BLUE, label='flat LCDM age, Om = 0.315')
+    ax[2].axhspan(12.0, 13.0, color='gray', alpha=0.3, label='oldest stars (approx.)')
+    ax[2].axvline(67.24, color=BLUE, ls=':'); ax[2].axvline(73.5, color=RED, ls=':')
+    ax[2].set_xlabel('H0 (km/s/Mpc)'); ax[2].set_ylabel('age (Gyr)'); ax[2].set_title('Age of the Universe'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ61-1-hubble-tension')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
