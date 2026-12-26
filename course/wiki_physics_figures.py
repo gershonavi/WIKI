@@ -44615,6 +44615,34 @@ def _xm11():
     plt.tight_layout()
     save('XM11-1-thermoacoustic-refrigerator')
 
+@fig('XN00-1-buffer-layer')
+def _xn00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b, nu, ca, cl = 0.384e-9, 0.28, 0.5, 0.5
+    def hc(f):
+        h = 10*b
+        for i in range(200):
+            h = b*(1 - nu*ca**2)/(8*np.pi*f*(1 + nu)*cl)*(np.log(h/b) + 1)
+        return h
+    x = np.linspace(0.05, 1.0, 100)
+    ax[0].semilogy(x, [hc(0.042*xx)*1e9 for xx in x], color=BLUE, label='Matthews-Blakeslee (equilibrium)')
+    ax[0].plot([0.2], [hc(0.0084)*1e9], 'ko'); ax[0].annotate('x = 0.2: 12 nm', (0.2, hc(0.0084)*1e9), xytext=(10, 5), textcoords='offset points', fontsize=8)
+    ax[0].set_xlabel('Ge fraction x in Si(1-x)Ge(x) on Si'); ax[0].set_ylabel('critical thickness (nm)'); ax[0].set_title('Above h_c a strained layer relaxes by dislocations'); ax[0].legend(fontsize=8)
+    mu, f = 64e9, 0.0084
+    h = np.linspace(0, 40e-9, 200)
+    Es = 2*mu*(1 + nu)/(1 - nu)*f**2*h
+    ax[1].plot(h*1e9, Es, color=RED, label='elastic energy 2 mu (1+nu)/(1-nu) f^2 h')
+    ax[1].set_xlabel('layer thickness (nm)'); ax[1].set_ylabel('strain energy per area (J/m^2)'); ax[1].set_title('Strain energy grows linearly with thickness'); ax[1].legend(fontsize=8)
+    z = np.linspace(0, 6, 600)
+    lin = np.clip(z/5*0.5, 0, 0.5)
+    step = np.clip(np.floor(z)/10, 0, 0.5)
+    ax[2].plot(z, lin, color=BLUE, label='linearly graded buffer, 10 %/um')
+    ax[2].plot(z, step, color=GREEN, label='step-graded buffer')
+    ax[2].axvspan(5, 6, color=ORANGE, alpha=0.2); ax[2].text(5.05, 0.1, 'relaxed cap', fontsize=8)
+    ax[2].set_xlabel('distance from Si substrate (um)'); ax[2].set_ylabel('Ge fraction'); ax[2].set_title('Virtual substrate Si(0.5)Ge(0.5) on Si'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XN00-1-buffer-layer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

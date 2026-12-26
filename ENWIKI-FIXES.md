@@ -3724,3 +3724,7 @@ Status: proposed, not yet edited.
 ## 915. Термоакустический холодильник
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 916. Буферный слой
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
