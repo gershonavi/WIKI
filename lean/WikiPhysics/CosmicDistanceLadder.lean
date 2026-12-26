@@ -49,7 +49,7 @@ theorem modulus_example : 5 * Real.logb 10 ((10 : ℝ) ^ (7 : ℝ) / 10) = 30 :=
   rw [Real.logb_rpow (by norm_num) (by norm_num)]
   norm_num
 
-theorem hubble_example : 42.8 < 0.01 * 299792.458 / 70 ∧ (0.01 : ℝ) * 299792.458 / 70 < 42.9 := by
+theorem hubble_example : (42.8 : ℝ) < 0.01 * 299792.458 / 70 ∧ (0.01 : ℝ) * 299792.458 / 70 < 42.9 := by
   constructor <;> norm_num
 
 axiom H0ladder : ℝ
