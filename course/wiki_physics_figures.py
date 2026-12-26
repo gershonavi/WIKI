@@ -44826,6 +44826,35 @@ def _xl18():
     plt.tight_layout()
     save('XL18-1-ampere-shell')
 
+@fig('XN02-1-semiconductor-valley')
+def _xn02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2*np.pi, 200)
+    for cx, cy, a, b in [(0.85, 0, 0.32, 0.12), (-0.85, 0, 0.32, 0.12), (0, 0.85, 0.12, 0.32), (0, -0.85, 0.12, 0.32)]:
+        ax[0].fill(cx + a*np.cos(th), cy + b*np.sin(th), color=BLUE, alpha=0.5)
+    ax[0].plot([0], [0], 'o', color=RED)
+    ax[0].plot([-1, 1, 1, -1, -1], [-1, -1, 1, 1, -1], color=GREY, lw=0.8)
+    ax[0].text(0.6, 0.18, 'Delta valley (Si)', fontsize=8); ax[0].text(0.05, 0.05, 'Gamma point', fontsize=8, color=RED)
+    ax[0].text(-0.98, 0.9, 'k_z = 0 section: 4 of the 6 valleys', fontsize=8)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-1.1, 1.1); ax[0].set_ylim(-1.1, 1.1); ax[0].set_xlabel('k_x / (2 pi / a)'); ax[0].set_ylabel('k_y / (2 pi / a)')
+    ax[0].set_title('Silicon: six ellipsoidal valleys near X')
+    names = ['Si', 'Ge']; md = [1.06, 0.555]; mc = [0.258, 0.120]
+    xx = np.arange(2); w = 0.35
+    ax[1].bar(xx - w/2, md, w, color=BLUE, label='density-of-states mass g^(2/3)(m_l m_t^2)^(1/3)')
+    ax[1].bar(xx + w/2, mc, w, color=GREEN, label='conductivity mass 3/(1/m_l + 2/m_t)')
+    ax[1].set_xticks(xx); ax[1].set_xticklabels(names); ax[1].set_ylabel('mass / m_e'); ax[1].set_title('Many valleys: two different effective masses'); ax[1].legend(fontsize=7)
+    k = np.linspace(-1, 1, 400)
+    ax[2].plot(k, 0.0 + 3.8*k**2*(abs(k) < 0.5) + (abs(k) >= 0.5)*0.95, color=BLUE, alpha=0)
+    Gam = 1.42 + 3.0*k**2
+    L = 1.71 + 0.8*(k - 0.8)**2
+    X = 1.90 + 0.8*(k + 0.85)**2
+    ax[2].plot(k, Gam, color=RED, label='Gamma valley (m* = 0.067)')
+    ax[2].plot(k, L, color=GREEN, label='L valleys: +0.29 eV, heavy')
+    ax[2].plot(k, X, color=BLUE, label='X valleys: +0.48 eV')
+    ax[2].set_ylim(1.3, 2.6); ax[2].set_xlabel('wave vector (schematic)'); ax[2].set_ylabel('energy (eV)'); ax[2].set_title('GaAs conduction band (schematic)'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XN02-1-semiconductor-valley')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
