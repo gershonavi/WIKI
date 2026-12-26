@@ -1069,3 +1069,4 @@ import WikiPhysics.BoussinesqWaveEquation
 import WikiPhysics.LastScatteringSurface
 import WikiPhysics.FermiMomentum
 import WikiPhysics.CollisionIntegral
+import WikiPhysics.FuchsBoundary
