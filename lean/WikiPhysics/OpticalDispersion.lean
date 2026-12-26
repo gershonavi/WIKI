@@ -119,8 +119,7 @@ theorem wavenumber_deriv (n : ℝ → ℝ) (n' w : ℝ) (hn : HasDerivAt n n' w)
 theorem omega_dn_eq (lam w c0 dndl : ℝ) (hw : w ≠ 0) (hl : lam = 2 * Real.pi * c0 / w) :
     w * (dndl * (-(2 * Real.pi * c0) / w ^ 2)) = -lam * dndl := by
   subst hl
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp
 
 /-! ## Numbers in the article -/
 
