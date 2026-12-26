@@ -48537,6 +48537,61 @@ def _xv04():
     plt.tight_layout()
     save('XV04-1-boussinesq-wave-equation')
 
+@fig('XT04-1-jj-coupling')
+def _xt04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def levels(F, z):
+        A0 = np.array([[-5 * F - z, -np.sqrt(2) * z], [-np.sqrt(2) * z, 10 * F]])
+        A2 = np.array([[-5 * F + z / 2, z / np.sqrt(2)], [z / np.sqrt(2), F]])
+        a0 = np.linalg.eigvalsh(A0); a2 = np.linalg.eigvalsh(A2)
+        return np.array([a0[0], -5 * F - z / 2, a2[0], a2[1], a0[1]])
+    chi = np.linspace(0, 1, 300)
+    L = np.array([levels((1 - x) / 15, x / 3) for x in chi])
+    labs = ['J=0 (3P0)', 'J=1 (3P1)', 'J=2 (3P2)', 'J=2 (1D2)', 'J=0 (1S0)']
+    cols = [BLUE, GREEN, RED, ORANGE, 'purple']
+    for i in range(5):
+        ax[0].plot(chi, L[:, i], color=cols[i], lw=2, label=labs[i])
+    ax[0].axvline(0.0034, color=GREY, ls=':'); ax[0].text(0.01, 0.62, 'C', fontsize=10)
+    ax[0].axvline(0.616, color=GREY, ls=':'); ax[0].text(0.625, 0.62, 'Pb', fontsize=10)
+    ax[0].text(0.03, 0.2, 'LS limit:\n3P, 1D, 1S', fontsize=8)
+    ax[0].text(0.70, 0.5, 'jj limit:\n(1/2,1/2), (1/2,3/2),\n(3/2,3/2)', fontsize=8)
+    ax[0].set_xlabel(r'coupling parameter $\chi$ (0 = pure LS, 1 = pure jj)')
+    ax[0].set_ylabel('energy (units of the total spread)')
+    ax[0].set_title('np^2: from LS to jj coupling (intermediate-coupling model)')
+    ax[0].legend(fontsize=7, loc='lower left')
+    # (b) Pb measured vs fit
+    meas = np.array([0, 7819.263, 10650.327, 21457.798, 29466.830])
+    fit = levels(914.6, 7337.8) + 16078.1
+    jj = np.array([0, 1.5, 1.5, 3, 3]) * 7337.8 - 0
+    for i in range(5):
+        ax[1].hlines(meas[i] / 1000, 0, 0.8, color=cols[i], lw=2.5)
+        ax[1].hlines(fit[i] / 1000, 1.2, 2.0, color=cols[i], lw=2.5)
+        ax[1].hlines(jj[i] / 1000, 2.4, 3.2, color=cols[i], lw=2.5)
+        ax[1].plot([0.8, 1.2], [meas[i] / 1000, fit[i] / 1000], color=cols[i], lw=0.8, ls=':')
+    ax[1].set_xticks([0.4, 1.6, 2.8]); ax[1].set_xticklabels(['Pb I measured', 'intermediate fit', 'pure jj (zeta only)'])
+    ax[1].set_ylabel('energy above ground (10^3 cm-1)')
+    ax[1].set_title('Lead 6p^2: close to jj, but not pure')
+    # (c) state counting for two equivalent p electrons
+    groups = [('LS: 1S', [0]), ('LS: 3P', [0, 1, 2]), ('LS: 1D', [2]),
+              ('jj: (1/2,1/2)', [0]), ('jj: (1/2,3/2)', [1, 2]), ('jj: (3/2,3/2)', [0, 2])]
+    y = 0
+    for name, Js in groups:
+        left = 0
+        for J in Js:
+            ax[2].barh(y, 2 * J + 1, left=left, color=cols[[0, 1, 2].index(J) if J < 3 else 0] if True else BLUE,
+                       edgecolor='k', alpha=0.8)
+            ax[2].text(left + (2 * J + 1) / 2, y, 'J=%d' % J, ha='center', va='center', fontsize=8)
+            left += 2 * J + 1
+        ax[2].text(left + 0.2, y, '%d states' % left, va='center', fontsize=8)
+        y -= 1
+    ax[2].axhline(-2.5, color=GREY, lw=1)
+    ax[2].set_yticks(range(0, -6, -1)); ax[2].set_yticklabels([g[0] for g in groups])
+    ax[2].set_xlim(0, 12)
+    ax[2].set_xlabel('number of states (2J + 1 each)')
+    ax[2].set_title('np^2: 15 states and J = 0, 0, 1, 2, 2 in both schemes')
+    plt.tight_layout()
+    save('XT04-1-jj-coupling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
