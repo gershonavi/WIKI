@@ -46892,6 +46892,30 @@ def _xj79():
     plt.tight_layout()
     save('XJ79-1-planck-area')
 
+@fig('XJ80-1-planck-volume')
+def _xj80():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    V = 4.2221e-105
+    names = ['proton', 'atom', 'human cell', '1 cm^3', 'Earth', 'Sun', 'observable universe']
+    R = [0.841e-15, 5.3e-11, 1e-5, 0.62e-2, 6.371e6, 6.957e8, 4.4e26]
+    N = [4/3*np.pi*r**3/V for r in R]
+    ax[0].barh(range(7), N, left=1, color=BLUE); ax[0].set_xscale('log')
+    ax[0].set_yticks(range(7)); ax[0].set_yticklabels(names, fontsize=8); ax[0].invert_yaxis()
+    ax[0].set_xlabel('number of Planck volumes'); ax[0].set_title('Counting Planck volumes')
+    dn = ['critical density today', 'water', 'atomic nucleus', 'Planck density']
+    dv = [8.53e-27, 1e3, 2.3e17, 5.155e96]
+    ax[1].barh(range(4), dv, left=1e-30, color=[GREEN, BLUE, RED, 'black']); ax[1].set_xscale('log')
+    ax[1].set_yticks(range(4)); ax[1].set_yticklabels(dn, fontsize=8); ax[1].invert_yaxis()
+    ax[1].set_xlabel('density (kg/m^3)'); ax[1].set_title('Densities vs Planck density')
+    g = 0.2375; rc = np.sqrt(3)/(32*np.pi**2*g**3)
+    rho = np.linspace(0, rc, 300)
+    ax[2].plot(rho, rho*(1 - rho/rc), color=RED, label='LQC: rho (1 - rho/rho_crit)')
+    ax[2].plot(rho, rho, color=BLUE, ls='--', label='classical Friedmann: rho')
+    ax[2].axvline(rc, color='gray', ls=':'); ax[2].text(rc*0.72, 0.3, 'rho_crit = 0.41', fontsize=8)
+    ax[2].set_xlabel('density / Planck density'); ax[2].set_ylabel('H^2 (arb. units)'); ax[2].set_title('Loop quantum cosmology bounce'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ80-1-planck-volume')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

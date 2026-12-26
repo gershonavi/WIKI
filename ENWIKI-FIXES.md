@@ -4032,3 +4032,7 @@ Status: proposed, not yet edited.
 ## 992. Планковская площадь
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 993. Планковский объём
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
