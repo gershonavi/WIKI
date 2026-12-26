@@ -978,3 +978,4 @@ import WikiPhysics.PhaseMatching
 import WikiPhysics.Vacillation
 import WikiPhysics.AugerRecombination
 import WikiPhysics.HubbleTension
+import WikiPhysics.NuclearParamagnetism
