@@ -51954,6 +51954,33 @@ def _l5013():
     plt.tight_layout()
     save('L5013-1-universal-gravitation')
 
+@fig('L5019-1-cyclotron-frequency')
+def _l5019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 2*np.pi, 400)
+    for r, col in [(1, BLUE), (2, GREEN), (3, RED)]:
+        a.plot(r*np.cos(t) - r, r*np.sin(t), color=col, lw=2, label='radius %d (energy x %d)' % (r, r*r))
+        for k in range(8):
+            ph = 2*np.pi*k/8
+            a.plot(r*np.cos(ph) - r, r*np.sin(ph), 'o', color=col, ms=4)
+    a.set_aspect('equal'); a.set_xlabel('x'); a.set_ylabel('y')
+    a.set_title('Same period for every energy (dots: equal time steps)'); a.legend(fontsize=8, loc='upper left')
+    a = ax[1]
+    B = np.logspace(-5, np.log10(30), 200)
+    a.loglog(B, 27.99e9*B, color=BLUE, lw=2, label='electron: 27.99 GHz per T')
+    a.loglog(B, 15.25e6*B, color=RED, lw=2, label='proton: 15.25 MHz per T')
+    a.axvline(5e-5, color=GREY, ls=':', lw=1); a.text(6e-5, 1e3, 'Earth field', fontsize=8)
+    a.axhline(2.45e9, color=GREEN, ls='--', lw=1, label='2.45 GHz: ECR at 0.0875 T')
+    a.set_xlabel('B (T)'); a.set_ylabel('cyclotron frequency (Hz)'); a.set_title('f_c = q B / (2 pi m)'); a.legend(fontsize=8)
+    a = ax[2]
+    K = np.logspace(-3, 2, 300)
+    a.semilogx(K, 1/(1 + K/0.51099895), color=BLUE, lw=2, label='electron, 1 / gamma')
+    a.plot([1.0], [1/(1 + 1/0.51099895)], 'o', color=RED, label='1 MeV: 0.34')
+    a.set_xlabel('kinetic energy (MeV)'); a.set_ylabel('f_c / f_c(non-relativistic)'); a.set_title('Relativistic slowing'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5019-1-cyclotron-frequency')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

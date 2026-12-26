@@ -4551,3 +4551,7 @@ Status: proposed, not yet edited.
 ## 1105. Newton's law of universal gravitation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1106. Cyclotron motion
+- The derivation paragraph states that "the period is the reciprocal of the cyclotron frequency" while the formula given is for the angular frequency ω = qB/m; the period is 2π/ω (it is the reciprocal only of the ordinary frequency f = ω/2π).
+- Status: proposed, not yet edited.
