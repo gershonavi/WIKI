@@ -51,7 +51,7 @@ theorem kappa_example : (150e-9 : ℝ) / 1.5e-9 = 100 := by norm_num
 theorem bcs_gap_93K : (0.01413 : ℝ) < 1.764 * kB * 93 / e ∧ 1.764 * kB * 93 / e < 0.01414 := by
   unfold kB e; norm_num
 
-theorem cryogen_ratio : (62 : ℝ) < 199.2 * 0.807 / (20.7 * 0.125) ∧ 199.2 * 0.807 / (20.7 * 0.125) < 63 := by
+theorem cryogen_ratio : (62 : ℝ) < 199.2 * 0.807 / (20.7 * 0.125) ∧ (199.2 : ℝ) * 0.807 / (20.7 * 0.125) < 63 := by
   norm_num
 
 /-- Maximal critical temperature of optimally doped YBCO (K). -/
