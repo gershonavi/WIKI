@@ -123,17 +123,30 @@ theorem step_clausius (mc T1 T2 : ℝ) (hm : 0 < mc) (h1 : 0 < T1) (h2 : 0 < T2)
 
 /-- Staged sums for 1 kg of water, c = 4186 J/(kg K), 20 °C → 80 °C. -/
 theorem staged_N1 : (711.1 : ℝ) < 4186 * 60 / 353.15 ∧ 4186 * 60 / 353.15 < 711.3 := by
-  constructor <;> norm_num
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; norm_num
+  · rw [div_lt_iff₀ (by norm_num)]; norm_num
+
+theorem term_bounds (q T lo hi : ℝ) (hT : 0 < T) (h1 : lo * T < q) (h2 : q < hi * T) :
+    lo < q / T ∧ q / T < hi := by
+  constructor
+  · rw [lt_div_iff₀ hT]; exact h1
+  · rw [div_lt_iff₀ hT]; exact h2
 
 theorem staged_N2 :
     (744.1 : ℝ) < 4186 * 30 / 323.15 + 4186 * 30 / 353.15 ∧
     4186 * 30 / 323.15 + 4186 * 30 / 353.15 < 744.3 := by
-  constructor <;> norm_num
+  obtain ⟨a1, a2⟩ := term_bounds (4186 * 30) 323.15 388.60 388.62 (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨b1, b2⟩ := term_bounds (4186 * 30) 353.15 355.59 355.61 (by norm_num) (by norm_num) (by norm_num)
+  constructor <;> linarith
 
 theorem staged_N3 :
     (755.6 : ℝ) < 4186 * 20 / 313.15 + 4186 * 20 / 333.15 + 4186 * 20 / 353.15 ∧
     4186 * 20 / 313.15 + 4186 * 20 / 333.15 + 4186 * 20 / 353.15 < 755.8 := by
-  constructor <;> norm_num
+  obtain ⟨a1, a2⟩ := term_bounds (4186 * 20) 313.15 267.34 267.36 (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨b1, b2⟩ := term_bounds (4186 * 20) 333.15 251.29 251.31 (by norm_num) (by norm_num) (by norm_num)
+  obtain ⟨c1, c2⟩ := term_bounds (4186 * 20) 353.15 237.06 237.08 (by norm_num) (by norm_num) (by norm_num)
+  constructor <;> linarith
 
 /-! ## Mixing hot and cold water -/
 
