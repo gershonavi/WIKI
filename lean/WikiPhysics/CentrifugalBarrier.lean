@@ -18,7 +18,7 @@ namespace WikiPhysics.CentrifugalBarrier
 
 theorem kinetic_split (μ r φd : ℝ) (hμ : μ ≠ 0) (hr : r ≠ 0) :
     1 / 2 * μ * r ^ 2 * φd ^ 2 = (μ * r ^ 2 * φd) ^ 2 / (2 * μ * r ^ 2) := by
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem regular_solution' (l : ℕ) (r : ℝ) (hl : 1 ≤ l) :
     ((l : ℝ) + 1) * l * r ^ (l - 1) * r ^ 2 = (l : ℝ) * (l + 1) * r ^ (l + 1) := by
@@ -34,7 +34,7 @@ theorem barrier_height :
 
 theorem kepler_minimum (k L μ : ℝ) (hk : k ≠ 0) (hL : L ≠ 0) (hμ : μ ≠ 0) :
     k / (L ^ 2 / (k * μ)) ^ 2 - L ^ 2 / (μ * (L ^ 2 / (k * μ)) ^ 3) = 0 := by
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 theorem penetrability_small (x : ℝ) (hx : 0 < x) : x ^ 3 / (1 + x ^ 2) < x ^ 3 := by
   have h3 : 0 < x ^ 3 := by positivity
