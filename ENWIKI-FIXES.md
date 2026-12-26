@@ -4454,3 +4454,9 @@ Status: proposed, not yet edited.
 ## 1085. Fractional quantum Hall effect
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1086. Grand canonical ensemble
+- The lead says the ensemble "applies to systems of any size, small or large", while the section on applicability says it can be highly inaccurate for small systems with fixed particle number (such as nuclei); the lead should be qualified.
+- The bullet on thermal and chemical equilibrium contains a sentence without a subject ("will remain unchanged").
+- The quantum density-operator expression carries a "citation needed" tag although it is the standard textbook form (e.g. Landau–Lifshitz, Statistical Physics §35).
+- Status: proposed, not yet edited.

@@ -51222,6 +51222,34 @@ def _l5010():
     plt.tight_layout()
     save('L5010-1-fractional-quantum-hall')
 
+
+@fig('L2016-1-grand-canonical')
+def _l2016():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-4, 6, 400)
+    ax[0].plot(x, 1 / (np.exp(x) + 1), color=BLUE, lw=2, label='Fermi-Dirac 1/(e^x + 1)')
+    xb = x[x > 0.05]
+    ax[0].plot(xb, 1 / (np.exp(xb) - 1), color=RED, lw=2, label='Bose-Einstein 1/(e^x - 1)')
+    ax[0].plot(x, np.exp(-x), color=GREEN, lw=2, ls='--', label='Maxwell-Boltzmann e^(-x)')
+    ax[0].plot([1, 1, 1], [0.2689, 0.5820, 0.3679], 'ko', ms=4)
+    ax[0].set_ylim(0, 2); ax[0].set_xlabel('x = (epsilon - mu) / kT'); ax[0].set_ylabel('mean occupation of one orbital')
+    ax[0].set_title('One orbital as a grand canonical system'); ax[0].legend(fontsize=8)
+    from math import lgamma
+    Nm = 20; N = np.arange(0, 45)
+    P = np.exp(N * np.log(Nm) - Nm - np.array([lgamma(n + 1) for n in N]))
+    ax[1].bar(N, P, color=BLUE, alpha=0.7, label='Poisson, <N> = 20 (ideal gas in a small volume)')
+    g = np.exp(-(N - Nm) ** 2 / (2 * Nm)) / np.sqrt(2 * np.pi * Nm)
+    ax[1].plot(N, g, color=RED, lw=2, label='Gaussian, variance <N>')
+    ax[1].set_xlabel('number of particles N in the subvolume'); ax[1].set_ylabel('probability')
+    ax[1].set_title('Number fluctuations: Var N = <N>'); ax[1].legend(fontsize=8)
+    Pp = np.linspace(0, 10, 300)
+    for P0, c in [(0.5, BLUE), (2.0, GREEN), (8.0, RED)]:
+        ax[2].plot(Pp, Pp / (Pp + P0), color=c, lw=2, label='P0 = %.1f (higher T or weaker binding ->)' % P0 if P0 == 8.0 else 'P0 = %.1f' % P0)
+    ax[2].set_xlabel('gas pressure P (arb.)'); ax[2].set_ylabel('fraction of occupied sites theta')
+    ax[2].set_title('Langmuir adsorption isotherm theta = P / (P + P0)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2016-1-grand-canonical')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
