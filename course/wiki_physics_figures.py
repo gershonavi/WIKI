@@ -50700,6 +50700,43 @@ def _l1006():
     plt.tight_layout()
     save('L1006-1-fermi-dirac')
 
+
+@fig('L2011-1-stress')
+def _l2011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    sx, sy, t = 80.0, 20.0, 40.0
+    c = (sx + sy) / 2; R = np.hypot((sx - sy) / 2, t)
+    ph = np.linspace(0, 2 * np.pi, 400)
+    ax[0].plot(c + R * np.cos(ph), R * np.sin(ph), color=BLUE, lw=2)
+    ax[0].plot([sx, sy], [t, -t], 'o-', color=RED, label='faces x (80, 40) and y (20, -40)')
+    ax[0].plot([c + R, c - R], [0, 0], 's', color=GREEN, ms=8, label='principal stresses 100 and 0 MPa')
+    ax[0].plot([c, c], [R, -R], '^', color='purple', ms=8, label='max shear 50 MPa')
+    ax[0].axhline(0, color='gray', lw=0.5); ax[0].axvline(0, color='gray', lw=0.5)
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('normal stress (MPa)'); ax[0].set_ylabel('shear stress (MPa)')
+    ax[0].set_title('Mohr circle: centre 50, radius 50 MPa'); ax[0].legend(fontsize=7, loc='lower right')
+    ax[0].set_xlim(-10, 110); ax[0].set_ylim(-60, 60)
+    th = np.linspace(0, 180, 400); r = np.radians(th)
+    sn = c + (sx - sy) / 2 * np.cos(2 * r) + t * np.sin(2 * r)
+    tn = -(sx - sy) / 2 * np.sin(2 * r) + t * np.cos(2 * r)
+    ax[1].plot(th, sn, color=BLUE, lw=2, label='normal stress on the plane')
+    ax[1].plot(th, tn, color=RED, lw=2, label='shear stress on the plane')
+    tp = 0.5 * np.degrees(np.arctan2(2 * t, sx - sy))
+    ax[1].axvline(tp, color=GREEN, ls='--', label='principal plane, %.1f deg' % tp)
+    ax[1].axvline(tp + 45, color='purple', ls=':', label='max shear plane, %.1f deg' % (tp + 45))
+    ax[1].set_xlabel('angle of the plane normal from x (deg)'); ax[1].set_ylabel('stress (MPa)')
+    ax[1].set_title('Stress on a rotated plane'); ax[1].legend(fontsize=7)
+    h = 100.0; b = 50.0; M = 5e6; V = 1e4
+    y = np.linspace(-h / 2, h / 2, 200); I = b * h ** 3 / 12
+    sb = -M * y / I
+    tau = 1.5 * V / (b * h) * (1 - (2 * y / h) ** 2)
+    ax[2].plot(sb, y, color=BLUE, lw=2, label='bending stress -M y / I (M = 5 kN m)')
+    ax[2].plot(tau * 10, y, color=RED, lw=2, label='shear stress x 10 (V = 10 kN), max 3 MPa')
+    ax[2].axvline(0, color='gray', lw=0.5); ax[2].axhline(0, color='gray', lw=0.5, ls=':')
+    ax[2].set_xlabel('stress (MPa)'); ax[2].set_ylabel('height in the section y (mm)')
+    ax[2].set_title('Rectangular beam 50 x 100 mm: +-60 MPa at the faces'); ax[2].legend(fontsize=7, loc='lower left')
+    plt.tight_layout()
+    save('L2011-1-stress')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

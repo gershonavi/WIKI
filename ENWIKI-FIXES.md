@@ -4386,3 +4386,10 @@ Status: proposed, not yet edited.
 - Reference to Sommerfeld (1927), "Zur Elektronentheorie der Metalle", Naturwissenschaften 15: the pages are given as 824–32, but the article starts on page 825 (as its own Bibcode indicates).
 - In the Fowler–Nordheim (1928) citation, the author link for Fowler points to Lothar Nordheim's article.
 - Status: proposed, not yet edited.
+
+## 1072. Stress (mechanics)
+- The statement that the stress tensor has six independent components carries a "citation needed" tag although it follows directly from the symmetry derived in the same section (and is standard in every textbook, e.g. Timoshenko and Goodier).
+- "Most stress is analysed by mathematical methods" should read "Most stress analysis is done by mathematical methods".
+- The article uses "stress" both for the traction vector and for the stress tensor without always distinguishing them.
+- Some bibliography entries are incomplete (e.g. Pilkey 1974 without a publisher), and Sharma 2019 is cited for viscosity rather than for stress.
+- Status: proposed, not yet edited.
