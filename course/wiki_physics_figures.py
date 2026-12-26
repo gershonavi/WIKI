@@ -51034,6 +51034,43 @@ def _l5012():
     plt.tight_layout()
     save('L5012-1-dirac-spinor')
 
+@fig('L3005-1-clausius-clapeyron')
+def _l3005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314462618; L = 40660.0
+    Tc = np.linspace(0, 150, 300); T = Tc + 273.15
+    P_cc = 101.325 * np.exp(-L / R * (1 / T - 1 / 373.15))
+    P_mag = 0.61094 * np.exp(17.625 * Tc / (Tc + 243.04))
+    tab_T = np.array([20, 40, 60, 80, 100, 120, 140]); tab_P = np.array([2.339, 7.385, 19.95, 47.41, 101.42, 198.67, 361.53])
+    ax[0].semilogy(Tc, P_cc, color=BLUE, lw=2, label='Clausius-Clapeyron, L = 40.66 kJ/mol fixed')
+    ax[0].semilogy(Tc, P_mag, color=GREEN, lw=1.5, ls='--', label='Magnus formula')
+    ax[0].semilogy(tab_T, tab_P, 'o', color=RED, ms=5, label='steam tables')
+    ax[0].set_xlabel('temperature (deg C)'); ax[0].set_ylabel('saturation vapour pressure (kPa)')
+    ax[0].set_title('Vapour pressure of water'); ax[0].legend(fontsize=8)
+    ax[0].axhline(33.7, color=GREY, lw=0.6, ls=':'); ax[0].text(2, 38, 'Everest summit, about 33.7 kPa: boils near 71 C', fontsize=8)
+    x = 1000 / (tab_T + 273.15)
+    ax[1].plot(x, np.log(tab_P), 'o', color=RED, ms=5, label='steam tables')
+    p = np.polyfit(x, np.log(tab_P), 1)
+    xx = np.linspace(x.min(), x.max(), 50)
+    ax[1].plot(xx, np.polyval(p, xx), color=BLUE, lw=1.5, label='fit: slope %.0f K, L = %.1f kJ/mol' % (p[0] * 1000, -p[0] * 1000 * R / 1000))
+    ax[1].set_xlabel('1000 / T (1/K)'); ax[1].set_ylabel('ln P (P in kPa)')
+    ax[1].set_title('ln P vs 1/T is nearly a straight line'); ax[1].legend(fontsize=8)
+    # (c) phase diagram near triple point
+    Tt, Pt = 273.16, 611.657
+    Ts = np.linspace(240, Tt, 100); Tv = np.linspace(Tt, 330, 100)
+    Ps = Pt * np.exp(-51060 / R * (1 / Ts - 1 / Tt)); Pv = Pt * np.exp(-45050 / R * (1 / Tv - 1 / Tt))
+    Pm = np.logspace(np.log10(Pt), 8, 100); Tm = Tt + (Pm - Pt) / (-1.346e7)
+    ax[2].semilogy(Ts - 273.15, Ps, color=BLUE, lw=2, label='solid-gas (L_sub = 51.1 kJ/mol)')
+    ax[2].semilogy(Tv - 273.15, Pv, color=RED, lw=2, label='liquid-gas (L_vap = 45.1 kJ/mol)')
+    ax[2].semilogy(Tm - 273.15, Pm, color=GREEN, lw=2, label='solid-liquid: dP/dT = -13.5 MPa/K')
+    ax[2].plot([0.01], [Pt], 'ko'); ax[2].text(2, 400, 'triple point', fontsize=8)
+    ax[2].text(-28, 2e5, 'ice', fontsize=11); ax[2].text(25, 3e4, 'liquid', fontsize=11); ax[2].text(25, 200, 'vapour', fontsize=11)
+    ax[2].set_xlabel('temperature (deg C)'); ax[2].set_ylabel('pressure (Pa)')
+    ax[2].set_title('Water near its triple point'); ax[2].legend(fontsize=8, loc='upper right')
+    ax[2].set_xlim(-33, 57); ax[2].set_ylim(10, 1e8)
+    plt.tight_layout()
+    save('L3005-1-clausius-clapeyron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
