@@ -4164,3 +4164,7 @@ Status: proposed, not yet edited.
 ## 1025. JJ-связь
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1026. Теплоёмкость электронного газа
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

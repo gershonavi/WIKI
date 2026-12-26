@@ -48592,6 +48592,60 @@ def _xt04():
     plt.tight_layout()
     save('XT04-1-jj-coupling')
 
+
+@fig('XS05-1-electron-heat-capacity')
+def _xs05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Rg = 8.314462618
+    # panel 1: Fermi function and the thermal window
+    a = ax[0]
+    eps = np.linspace(0, 1.5, 600)
+    t = 0.05
+    f = 1 / (np.exp((eps - 1) / t) + 1)
+    a.plot(eps, (eps < 1).astype(float), color=GREY, lw=1.5, ls='--', label='f at T = 0')
+    a.plot(eps, f, color=BLUE, lw=2, label='f at k_B T = 0.05 E_F')
+    w = np.exp((eps - 1) / t) / (np.exp((eps - 1) / t) + 1) ** 2 / t
+    a.plot(eps, w / w.max(), color=RED, lw=1.5, label='-df/de (scaled to 1)')
+    a.fill_between(eps, 0, np.sqrt(eps) * f / 1.3, color=GREEN, alpha=0.18, label='occupied states g f (g ~ sqrt e)')
+    a.axvspan(1 - 2 * t, 1 + 2 * t, color=ORANGE, alpha=0.12, label='window of width ~ 4 k_B T')
+    a.set_xlabel('energy e / E_F'); a.set_ylabel('occupation')
+    a.set_title('Only electrons near E_F can absorb heat'); a.legend(fontsize=8, loc='upper left', ncol=2)
+    a.set_ylim(0, 1.6)
+    # panel 2: C/T vs T^2 for copper
+    a = ax[1]
+    gam = 0.695; beta = 12 * np.pi ** 4 / 5 * Rg / 343.0 ** 3 * 1e3
+    T2 = np.linspace(0, 25, 100)
+    a.plot(T2, gam + beta * T2, color=BLUE, lw=2, label='C/T = gamma + beta T^2, Theta_D = 343 K')
+    a.plot(T2, 0.505 + beta * T2, color=GREY, lw=1.5, ls='--', label='free-electron gamma = 0.505')
+    a.plot([0], [gam], 'o', color=RED, label='intercept gamma = 0.695 mJ/(mol K^2)')
+    a.annotate('slope beta = %.4f mJ/(mol K^4)' % beta, (15, gam + beta * 15), textcoords='offset points', xytext=(-30, -45), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=GREY))
+    a.set_xlabel('T^2 (K^2)'); a.set_ylabel('C / T (mJ mol^-1 K^-2)')
+    a.set_title('Copper: separating electrons from phonons'); a.legend(fontsize=8, loc='upper left')
+    a.set_xlim(0, 25); a.set_ylim(0.4, 2.0)
+    # panel 3: contributions vs T (log-log)
+    a = ax[2]
+    T = np.logspace(-1, np.log10(400), 300)
+    def debye(tt):
+        x = np.linspace(1e-6, 1 / tt, 3001)
+        xm = np.minimum(x, 300)
+        return 9 * Rg * tt ** 3 * np.trapezoid(x ** 4 * np.exp(xm) / np.expm1(xm) ** 2, x)
+    Cl = np.array([debye(tt / 343.0) for tt in T])
+    Ce = gam * 1e-3 * T
+    a.loglog(T, Ce, color=RED, lw=2, label='electrons gamma T')
+    a.loglog(T, Cl, color=BLUE, lw=2, label='lattice (Debye, 343 K)')
+    a.loglog(T, Ce + Cl, color=INK, lw=1, ls='--', label='total')
+    a.axhline(3 * Rg, color=GREY, ls=':', label='3R = 24.9')
+    a.axhline(1.5 * Rg, color=ORANGE, ls=':', label='classical electron gas 3R/2 (Drude)')
+    Ts = np.sqrt(gam / beta)
+    a.plot([Ts], [gam * 1e-3 * Ts], 'ko')
+    a.annotate('equal at %.1f K' % Ts, (Ts, gam * 1e-3 * Ts), textcoords='offset points', xytext=(10, -15), fontsize=8)
+    a.set_xlabel('temperature T (K)'); a.set_ylabel('C (J mol^-1 K^-1)')
+    a.set_title('Copper: electronic and lattice heat capacity'); a.legend(fontsize=8, loc='lower right')
+    a.set_ylim(1e-5, 80)
+    plt.tight_layout()
+    save('XS05-1-electron-heat-capacity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
