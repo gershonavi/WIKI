@@ -4144,3 +4144,7 @@ Status: proposed, not yet edited.
 ## 1020. Неравновесные носители заряда
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1021. Температура Дебая
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

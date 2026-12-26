@@ -48282,6 +48282,67 @@ def _xu02():
     plt.tight_layout()
     save('XU02-1-nonequilibrium-carriers')
 
+
+@fig('XS04-1-debye-temperature')
+def _xs04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def debye(t):
+        out = []
+        for tt in np.atleast_1d(t):
+            x = np.linspace(1e-6, 1 / tt, 4001)
+            f = x ** 4 * np.exp(np.minimum(x, 300)) / np.expm1(np.minimum(x, 300)) ** 2
+            out.append(3 * np.trapezoid(f, x) * tt ** 3)
+        return np.array(out)
+    def einstein(t):
+        x = np.minimum(1 / t, 300)
+        return x ** 2 * np.exp(x) / np.expm1(x) ** 2
+    # panel 1
+    a = ax[0]
+    t = np.linspace(0.01, 1.6, 300)
+    a.plot(t, debye(t), color=BLUE, lw=2.2, label='Debye')
+    a.plot(t, einstein(t), color=ORANGE, lw=1.6, ls='--', label='Einstein, Theta_E = Theta_D')
+    a.plot(t, 4 * np.pi ** 4 / 5 * t ** 3, color=RED, lw=1.2, ls=':', label='T^3 law: (4 pi^4 / 5)(T / Theta_D)^3')
+    a.axhline(1, color=GREY, lw=0.8, ls=':')
+    a.plot([300 / 343], [debye(300 / 343)[0]], 'o', color=GREEN, label='copper at 300 K: 0.938')
+    a.set_ylim(0, 1.1); a.set_xlim(0, 1.6)
+    a.set_xlabel('T / Theta_D'); a.set_ylabel('C_V / 3Nk_B')
+    a.set_title('Universal Debye heat capacity'); a.legend(fontsize=8, loc='lower right')
+    # panel 2: density of states of copper
+    a = ax[1]
+    nuD = 7.12
+    nu = np.linspace(0, nuD, 200)
+    gnu = 9 * nu ** 2 / nuD ** 3
+    a.fill_between(nu, gnu, color=BLUE, alpha=0.3)
+    a.plot(nu, gnu, color=BLUE, lw=2, label='g(nu) = 9 nu^2 / nu_D^3 per atom')
+    a.plot([nuD, nuD], [0, 9 / nuD], color=BLUE, lw=2)
+    a.axvline(nuD, color=GREY, ls=':', label='nu_D = 7.12 THz (Theta_D = 342 K)')
+    kT = 1.380649e-23 * 300 / 6.62607015e-34 / 1e12
+    a.axvline(kT, color=RED, ls='--', lw=1, label='k_B T / h at 300 K = %.2f THz' % kT)
+    kT10 = 1.380649e-23 * 10 / 6.62607015e-34 / 1e12
+    a.axvline(kT10, color=GREEN, ls='--', lw=1, label='k_B T / h at 10 K = %.2f THz' % kT10)
+    a.text(1.5, 0.9, 'area = 3 modes per atom', fontsize=9)
+    a.set_xlabel('frequency nu (THz)'); a.set_ylabel('modes per atom per THz')
+    a.set_title('Debye density of states, copper'); a.legend(fontsize=8, loc='upper left')
+    a.set_xlim(0, 8.5); a.set_ylim(0, 1.6)
+    # panel 3: Lindemann
+    a = ax[2]
+    data = [('Pb', 105, 600.6, 207.2, 18.27), ('Na', 158, 371.0, 22.99, 23.78), ('Au', 165, 1337.3, 196.97, 10.21),
+            ('Ag', 225, 1234.9, 107.87, 10.27), ('Cu', 343, 1357.8, 63.546, 7.11), ('Al', 428, 933.5, 26.98, 10.0),
+            ('Fe', 470, 1811.0, 55.85, 7.09)]
+    xs = []
+    for nm, th, Tm, A, Vm in data:
+        xv = np.sqrt(Tm / (A * Vm ** (2 / 3))); xs.append(xv)
+        a.plot([xv], [th], 'o', color=RED)
+        a.annotate(nm, (xv, th), textcoords='offset points', xytext=(5, 4), fontsize=9)
+    xx = np.linspace(0, 3.3, 10)
+    a.plot(xx, 150 * xx, color=BLUE, lw=1.5, label='Theta_D = 150 sqrt(T_m / (A V_m^(2/3)))')
+    a.set_xlabel('sqrt(T_m / (A V_m^(2/3)))  [T_m in K, A in g/mol, V_m in cm^3/mol]')
+    a.set_ylabel('Debye temperature Theta_D (K)')
+    a.set_title('Lindemann rule: melting and Debye temperature'); a.legend(fontsize=8, loc='upper left')
+    a.set_xlim(0, 3.3); a.set_ylim(0, 520)
+    plt.tight_layout()
+    save('XS04-1-debye-temperature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
