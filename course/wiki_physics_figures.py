@@ -44454,6 +44454,34 @@ def _xk30():
     plt.tight_layout()
     save('XK30-1-electron-theory-metals')
 
+@fig('XJ53-1-anisotropy-field')
+def _xj53():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(-np.pi, np.pi, 400)
+    for h, c in [(0, 'gray'), (0.5, BLUE), (0.9, GREEN), (1.0, RED), (1.2, 'purple')]:
+        ax[0].plot(np.degrees(th), np.sin(th)**2 + 2*h*np.cos(th), color=c, label=f'h = {h}')
+    ax[0].set_xlabel('theta (deg)'); ax[0].set_ylabel('energy / K1'); ax[0].set_title('Stoner-Wohlfarth grain, reversed field'); ax[0].legend(fontsize=8)
+    def loop(psi):
+        hs = np.concatenate([np.linspace(2, -2, 400), np.linspace(-2, 2, 400)])
+        t = 0.0; m = []
+        for h in hs:
+            for _ in range(200):
+                g = np.sin(2*t) + 2*h*np.sin(t - psi)
+                t -= 0.05*g
+            m.append(np.cos(t - psi))
+        return hs, np.array(m)
+    for psi, c in [(0.01, RED), (np.radians(30), GREEN), (np.radians(60), BLUE), (np.radians(89), 'gray')]:
+        hs, m = loop(psi)
+        ax[1].plot(hs, m, color=c, label=f'psi = {np.degrees(psi):.0f} deg')
+    ax[1].set_xlabel('H / H_K'); ax[1].set_ylabel('M / Ms along H'); ax[1].set_title('Single-domain hysteresis'); ax[1].legend(fontsize=8)
+    psi = np.linspace(0, 2*np.pi, 400)
+    hsw = (np.abs(np.cos(psi))**(2/3) + np.abs(np.sin(psi))**(2/3))**(-1.5)
+    ax[2].plot(hsw*np.cos(psi), hsw*np.sin(psi), color=BLUE)
+    ax[2].plot([0.5*np.cos(np.pi/4)], [0.5*np.sin(np.pi/4)], 'o', color=RED)
+    ax[2].set_aspect('equal'); ax[2].set_xlabel('h along easy axis'); ax[2].set_ylabel('h perpendicular'); ax[2].set_title('Stoner-Wohlfarth astroid')
+    plt.tight_layout()
+    save('XJ53-1-anisotropy-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

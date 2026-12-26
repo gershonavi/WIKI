@@ -3700,3 +3700,7 @@ Status: proposed, not yet edited.
 ## 909. Электронная теория металлов
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 910. Поле анизотропии
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
