@@ -44329,6 +44329,31 @@ def _xl14():
     plt.tight_layout()
     save('XL14-1-magnetic-torque')
 
+@fig('XK29-1-electron-temperature')
+def _xk29():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.linspace(0, 12, 400)
+    for Te, col in [(0.5, BLUE), (2.0, GREEN), (5.0, RED)]:
+        f = 2*np.sqrt(E/np.pi)*Te**-1.5*np.exp(-E/Te)
+        ax[0].plot(E, f, color=col, label='T_e = %g eV (= %.0f K)' % (Te, Te*11604.5))
+    ax[0].axvline(11.55, color=GREY, ls=':'); ax[0].text(9.0, 0.9, 'Ar excitation 11.5 eV', fontsize=8)
+    ax[0].set_xlabel('electron energy (eV)'); ax[0].set_ylabel('Maxwell distribution f(E) (1/eV)'); ax[0].set_title('Electron temperature sets the tail above thresholds')
+    ax[0].legend(fontsize=8)
+    V = np.linspace(-15, 0, 300); Vp = 0.0
+    for Te, col in [(1.0, BLUE), (3.0, RED)]:
+        Ie = np.exp((V - Vp)/Te); Ii = -0.02
+        ax[1].semilogy(V, Ie + 0.0*Ii, color=col, label='T_e = %g eV: slope 1/T_e' % Te)
+    ax[1].set_xlabel('probe bias V - V_plasma (V)'); ax[1].set_ylabel('electron current / saturation current')
+    ax[1].set_title('Langmuir probe: retarding-field region'); ax[1].legend(fontsize=8)
+    k, amu = 1.380649e-23, 1.66053906892e-27
+    vd = np.linspace(0, 6e3, 200)
+    for M, col, lab in [(4.0026, GREEN, 'He'), (39.95, BLUE, 'Ar')]:
+        ax[2].plot(vd/1e3, M*amu*vd**2/(3*k)/11604.5, color=col, label=lab)
+    ax[2].set_xlabel('electron drift velocity (km/s)'); ax[2].set_ylabel('T_e - T_gas (eV)')
+    ax[2].set_title('Elastic collisions only: T_e - T = M v_d^2 / 3k'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK29-1-electron-temperature')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

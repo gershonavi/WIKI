@@ -3680,3 +3680,7 @@ Status: proposed, not yet edited.
 ## 904. Вращающий магнитный момент
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 905. Электронная температура
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
