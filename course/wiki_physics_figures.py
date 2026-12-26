@@ -45024,6 +45024,36 @@ def _xj58():
     plt.tight_layout()
     save('XJ58-1-bjorken-scaling')
 
+@fig('XL20-1-ehd-analogy')
+def _xl20():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x, y = np.meshgrid(np.linspace(-3, 3, 400), np.linspace(-2, 2, 300))
+    z = x + 1j * y; a = 1.0
+    w = z + a**2 / z
+    m = np.abs(z) > a
+    phi = np.where(m, w.real, np.nan); psi = np.where(m, w.imag, np.nan)
+    ax[0].contour(x, y, psi, levels=np.linspace(-2, 2, 17), colors=BLUE, linewidths=1, linestyles='solid')
+    ax[0].contour(x, y, phi, levels=np.linspace(-4, 4, 17), colors=RED, linewidths=0.7, linestyles='--')
+    ax[0].add_patch(plt.Circle((0, 0), a, color='gray'))
+    ax[0].set_aspect('equal'); ax[0].set_title('Flow past a cylinder = current around an insulating hole'); ax[0].set_xticks([]); ax[0].set_yticks([])
+    ax[0].text(-2.9, 1.75, 'solid: streamlines / current lines', fontsize=8, color=BLUE); ax[0].text(-2.9, -1.9, 'dashed: equipotentials / velocity potential', fontsize=8, color=RED)
+    A = ax[1]
+    A.add_patch(plt.Rectangle((0, 0), 6, 2, color='orange', alpha=0.3)); A.text(2.3, 0.2, 'soil (conductive paper)', fontsize=8)
+    A.plot([3, 3], [2, 0.8], 'k', lw=4); A.text(3.1, 1.6, 'sheet pile', fontsize=8)
+    A.plot([0, 3], [2.0, 2.0], color=BLUE, lw=3); A.text(0.3, 2.15, 'upstream: h1 (electrode V1)', fontsize=8, color=BLUE)
+    A.plot([3, 6], [2.0, 2.0], color=GREEN, lw=3); A.text(3.3, 2.15, 'downstream: h2 (electrode V2)', fontsize=8, color=GREEN)
+    th = np.linspace(0, np.pi, 50)
+    for rr in [0.15, 0.4, 0.7]:
+        A.plot(3 - (0.8 + 2 * rr) * np.cos(th), 2 - (1.25 + rr) * np.sin(th), color=RED, lw=1)
+    A.text(0.2, 0.6, 'flow lines pass under the pile tip', fontsize=8, color=RED)
+    A.set_xlim(-0.2, 6.2); A.set_ylim(-0.2, 2.6); A.axis('off'); A.set_title("Pavlovsky's method: seepage under a dam")
+    S = np.linspace(0.05, 1, 100)
+    ax[2].plot(S, 1e-5 * 5 * S * 86400, color=BLUE, lw=2)
+    ax[2].plot([0.2], [0.864], 'ko'); ax[2].text(0.23, 0.75, 'S = 0.2: 0.864 m^3/day per m', fontsize=8)
+    ax[2].set_xlabel('shape factor S = I / (sigma_s dV) from the model'); ax[2].set_ylabel('seepage (m^3/day per m)'); ax[2].set_title('K = 1e-5 m/s, head difference 5 m')
+    plt.tight_layout()
+    save('XL20-1-ehd-analogy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
