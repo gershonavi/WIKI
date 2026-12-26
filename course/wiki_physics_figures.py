@@ -46783,6 +46783,40 @@ def _xj75():
     plt.tight_layout()
     save('XJ75-1-hagen-poiseuille')
 
+@fig('XJ76-1-gyroturbulent')
+def _xj76():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.annotate('', xy=(1.2, 0.6), xytext=(0, 0.6), arrowprops=dict(arrowstyle='->', lw=2, color=BLUE)); a.text(0.0, 0.75, 'Omega cos(lat), toward north', color=BLUE, fontsize=9)
+    a.annotate('', xy=(0, -0.9), xytext=(0, 0.3), arrowprops=dict(arrowstyle='->', lw=2, color=RED)); a.text(0.1, -0.4, "S = <rho' w'> (downward)", color=RED, fontsize=9)
+    a.plot([-0.9], [-0.2], 'o', mfc='white', mec=GREEN, ms=16, mew=2); a.plot([-0.9], [-0.2], '.', color=GREEN, ms=8)
+    a.text(-1.5, -0.65, '-2 Omega x S: eastward', color=GREEN, fontsize=9); a.text(-1.5, -0.85, '(out of the page)', color=GREEN, fontsize=8)
+    a.text(-1.4, -1.3, 'work on mean flow: -2 U.(Omega x S)', fontsize=9)
+    a.text(-1.4, -1.55, 'work on turbulence: +2 U.(Omega x S)', fontsize=9)
+    a.set_xlim(-1.6, 2.4); a.set_ylim(-1.8, 1.5); a.axis('off'); a.set_title('Turbulent Coriolis force (schematic)')
+    b = 3.3e-7; F = 1e-5; tau = 5*86400.0
+    ks, Us = F/b, 1/(b*tau)
+    dt = 600.0; N = int(120*86400/dt)
+    def rhs(U, k):
+        return F - b*k, k*(b*U - 1/tau)
+    for amp, c in [(0.3, BLUE), (0.6, RED)]:
+        U, k = Us*(1 + amp), ks
+        tt, UU, KK = [], [], []
+        for n in range(N):
+            k1 = rhs(U, k); k2 = rhs(U + dt/2*k1[0], k + dt/2*k1[1]); k3 = rhs(U + dt/2*k2[0], k + dt/2*k2[1]); k4 = rhs(U + dt*k3[0], k + dt*k3[1])
+            U += dt/6*(k1[0] + 2*k2[0] + 2*k3[0] + k4[0]); k += dt/6*(k1[1] + 2*k2[1] + 2*k3[1] + k4[1])
+            if n % 36 == 0:
+                tt.append(n*dt/86400); UU.append(U); KK.append(k)
+        if amp == 0.3:
+            ax[1].plot(tt, UU, color=BLUE, label='U (m/s)')
+            ax[1].plot(tt, np.array(KK)/ks*Us, color=RED, label='k scaled to U*')
+        ax[2].plot(UU, KK, color=c, label=f'start U = {1 + amp:.1f} U*')
+    ax[2].plot([Us], [ks], 'ko')
+    ax[1].set_xlabel('time (days)'); ax[1].set_title('Toy model: energy exchange, period about 40 days'); ax[1].legend(fontsize=8)
+    ax[2].set_xlabel('U (m/s)'); ax[2].set_ylabel('k (m^2/s^2)'); ax[2].set_title('Closed orbits in the (U, k) plane'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ76-1-gyroturbulent')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
