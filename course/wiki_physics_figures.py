@@ -45862,6 +45862,30 @@ def _xl29():
     plt.tight_layout()
     save('XL29-1-wake-flow')
 
+@fig('XJ64-1-balmer-decrement')
+def _xj64():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['H-alpha', 'H-beta', 'H-gamma', 'H-delta', 'H-epsilon']
+    R0 = np.array([2.86, 1.0, 0.468, 0.259, 0.159])
+    k = np.array([2.53, 3.61, 4.17, 4.44, 4.60])
+    E = 0.3
+    Robs = R0*10**(-0.4*(k - 3.61)*E)
+    x = np.arange(5)
+    ax[0].bar(x - 0.2, R0, 0.4, color=BLUE, label='Case B, 10^4 K')
+    ax[0].bar(x + 0.2, Robs, 0.4, color=RED, label='observed, E(B-V) = 0.3')
+    ax[0].set_xticks(x); ax[0].set_xticklabels(names, fontsize=8)
+    ax[0].set_ylabel('flux relative to H-beta'); ax[0].set_title('Balmer decrement'); ax[0].legend(fontsize=8)
+    r = np.linspace(2.86, 8, 300)
+    ax[1].plot(r, 2.5/(3.61 - 2.53)*np.log10(r/2.86), color=BLUE)
+    ax[1].plot([4.0], [0.337], 'o', color=RED); ax[1].annotate('example: 4.0 -> 0.34', (4.0, 0.337), (4.6, 0.25), fontsize=8)
+    ax[1].set_xlabel('observed H-alpha / H-beta'); ax[1].set_ylabel('E(B-V) (mag)'); ax[1].set_title('Colour excess from the decrement')
+    T = np.array([5000, 10000, 20000]); Rt = np.array([3.04, 2.86, 2.75])
+    ax[2].plot(T, Rt, 'o-', color=GREEN)
+    ax[2].set_xlabel('electron temperature (K)'); ax[2].set_ylabel('intrinsic H-alpha / H-beta')
+    ax[2].set_title('Weak temperature dependence (Case B)'); ax[2].set_ylim(2.5, 3.2)
+    plt.tight_layout()
+    save('XJ64-1-balmer-decrement')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

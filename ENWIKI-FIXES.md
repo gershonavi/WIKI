@@ -3892,3 +3892,7 @@ Status: proposed, not yet edited.
 ## 957. Кильватерная струя
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 958. Бальмеровский декремент
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
