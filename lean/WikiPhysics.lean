@@ -1011,3 +1011,4 @@ import WikiPhysics.LuminosityFunction
 import WikiPhysics.FermionMassHierarchy
 import WikiPhysics.DuBuatParadox
 import WikiPhysics.Orotron
+import WikiPhysics.ParticleSize
