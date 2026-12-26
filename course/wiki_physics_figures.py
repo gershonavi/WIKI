@@ -43949,6 +43949,36 @@ def _xl10():
     plt.tight_layout()
     save('XL10-1-fokker-planck')
 
+@fig('XK25-1-photopiezoelectric-effect')
+def _xk25():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].add_patch(plt.Rectangle((0, 0), 10, 6, fill=False, lw=1.5))
+    for x in np.linspace(1, 9, 5):
+        ax[0].annotate('', xy=(x, 6.05), xytext=(x, 7.3), arrowprops=dict(arrowstyle='->', color=ORANGE))
+    ax[0].text(3.6, 7.5, 'strongly absorbed light', fontsize=8, color=ORANGE)
+    ax[0].annotate('', xy=(5, 2.2), xytext=(5, 5.6), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2))
+    ax[0].text(5.2, 3.8, 'diffusion of electron-hole pairs', fontsize=8, color=BLUE)
+    ax[0].annotate('', xy=(8.8, 1.2), xytext=(5.2, 1.2), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    ax[0].text(5.3, 0.5, 'transverse current', fontsize=8, color=RED)
+    for s in [-1, 1]:
+        ax[0].annotate('', xy=(5 + s*2.0, 3 + s*2.0), xytext=(5 + s*3.2, 3 + s*3.2), arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    ax[0].text(7.6, 5.4, 'uniaxial stress at 45 deg', fontsize=8, color=GREEN)
+    ax[0].set_xlim(-0.5, 11); ax[0].set_ylim(-0.3, 8.2); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Geometry of the photopiezoelectric effect')
+    th = np.linspace(0, 180, 300)
+    for dn, col in [(0.05, BLUE), (0.1, GREEN), (0.2, RED)]:
+        ax[1].plot(th, 1.602e-19*1e21*1e-3*(dn - 0.01)/2*np.sin(2*np.radians(th))*1e3, color=col, label='Delta D_n / D = %g, Delta D_p / D = 0.01' % dn)
+    ax[1].axhline(0, color=INK, lw=0.6)
+    ax[1].set_xlabel('angle between stress axis and diffusion direction (deg)'); ax[1].set_ylabel('short-circuit current per width (mA/m)')
+    ax[1].set_title('I_y = e Phi L (dD_n - dD_p)/(2D) sin 2 theta'); ax[1].legend(fontsize=7)
+    sig = np.linspace(0, 600, 300)
+    dDn = 0.3*np.tanh(sig/200.0)
+    ax[2].plot(sig, 1.602e-19*1e21*1e-3*(dDn - 0.0001*sig/10)/2*1e3, color=BLUE, label='model: Delta D_n/D = 0.3 tanh(stress / 200 MPa)')
+    ax[2].set_xlabel('uniaxial stress (MPa)'); ax[2].set_ylabel('current per width at 45 deg (mA/m)')
+    ax[2].set_title('Linear at low stress, saturating (valley repopulation)'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XK25-1-photopiezoelectric-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

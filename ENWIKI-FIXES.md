@@ -3624,3 +3624,7 @@ Status: proposed, not yet edited.
 ## 890. Приближение Фоккера — Планка
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 891. Фотопьезоэлектрический эффект
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
