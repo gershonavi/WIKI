@@ -1162,3 +1162,4 @@ import WikiPhysics.RadiantIntensity
 import WikiPhysics.GravitationalLens
 import WikiPhysics.Dielectric
 import WikiPhysics.ShearModulus
+import WikiPhysics.ReflectionCoefficient
