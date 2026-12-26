@@ -45446,6 +45446,29 @@ def _xn07():
     plt.tight_layout()
     save('XN07-1-impurity-conduction')
 
+@fig('XL24-1-helmholtzian')
+def _xl24():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0, 0.08, 300); nu = 1e-6; G = 1e-3
+    for t, c in [(10, BLUE), (100, GREEN), (400, RED)]:
+        ax[0].plot(r * 100, G / (4 * np.pi * nu * t) * np.exp(-r**2 / (4 * nu * t)), color=c, lw=2, label='t = %d s, r_c = %.1f cm' % (t, 100 * np.sqrt(4 * nu * t)))
+    ax[0].set_xlabel('r (cm)'); ax[0].set_ylabel('vorticity (1/s)'); ax[0].set_title('Viscous H != 0: Lamb-Oseen vortex spreads (water)'); ax[0].legend(fontsize=8)
+    A = ax[1]
+    A.add_patch(plt.Rectangle((0, 0), 10, 1, color='#dddddd'))
+    A.add_patch(plt.Rectangle((0, -0.15), 5, 0.15, color='tan')); A.add_patch(plt.Rectangle((5, -0.15), 5, 0.15, color=BLUE, alpha=0.5))
+    A.text(1.5, -0.4, 'warm land', fontsize=8); A.text(6.5, -0.4, 'cool sea', fontsize=8)
+    for (x0, y0, x1, y1) in [(9, 0.15, 1, 0.15), (1, 0.15, 1, 0.85), (1, 0.85, 9, 0.85), (9, 0.85, 9, 0.15)]:
+        A.annotate('', xy=(x1 * 0.5 + x0 * 0.5, y1 * 0.5 + y0 * 0.5), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    A.text(3.5, 0.05, 'sea breeze toward land', fontsize=8, color=RED)
+    A.text(0.2, 1.05, 'p = 900 hPa', fontsize=8); A.text(0.2, 0.2, 'p = 1000 hPa', fontsize=8)
+    A.set_xlim(0, 10); A.set_ylim(-0.6, 1.25); A.axis('off'); A.set_title('Baroclinic generation: dGamma/dt = R ln(p1/p2) dT')
+    t = np.linspace(0, 3, 100)
+    ax[2].plot(t, 7.2e-3 * t * 3600, color=RED, lw=2, label='no friction: 7.2 mm/s^2')
+    ax[2].plot(t, 7.2e-3 / 2e-4 * (1 - np.exp(-2e-4 * t * 3600)), color=BLUE, lw=2, label='with friction (1/5000 s)')
+    ax[2].set_xlabel('time (h)'); ax[2].set_ylabel('loop-mean wind (m/s)'); ax[2].set_title('Sea-breeze spin-up (loop 20 km x 1 km)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL24-1-helmholtzian')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1,0 +1,43 @@
+'''הלמהולציאן''' (ברוסית: '''Гельмгольциан''') הוא כינוי, שמקובל בעיקר בספרות הרוסית של דינמיקת הזורמים (למשל בספרם של קוצ'ין, קיבל ורוזה), לגודל הווקטורי
+:<math>\mathbf H = \frac{\partial\boldsymbol\omega}{\partial t} - \nabla\times(\mathbf v\times\boldsymbol\omega),</math>
+כאשר <math>\mathbf v</math> שדה המהירות ו-<math>\boldsymbol\omega = \nabla\times\mathbf v</math> ה[[ערבוליות]]. ההלמהולציאן מודד את הקצב שבו משתנה שטף הערבוליות דרך משטח ש"נע עם הזורם": הוא אפס בדיוק כשקווי המערבולת "קפואים" בזורם, כפי שקובעים [[קו מערבולת|משפטי הלמהולץ]] לזורם אידיאלי וברוטרופי. כשההלמהולציאן אינו אפס, הוא שווה למקורות של ערבוליות: [[צמיגות]], כוחות גוף שאינם פוטנציאליים, ואפקט ה'''ברוקליניות''' — כשמשטחים של לחץ שווה ושל צפיפות שווה אינם מקבילים. המשוואה <math>\mathbf H = \nabla\times\mathbf f + \frac{\nabla\rho\times\nabla p}{\rho^2} + \nu\nabla^2\boldsymbol\omega</math> היא [[משוואת הערבוליות]] (משוואת הלמהולץ), והיא הבסיס להבנת היווצרות של בריזות ים, סופות וזרמים אוקייניים, ושל דעיכת מערבולות.
+
+[[קובץ:XL24-1-helmholtzian.svg|ממוזער|900px|משמאל: כשיש צמיגות, ההלמהולציאן אינו אפס: מערבולת למב–אוסין במים מתפשטת, ורדיוס הליבה שלה גדל כמו <math>\sqrt{4\nu t}</math>. במרכז (סכמטי): היווצרות ערבוליות ברוקלינית — מחזור בריזת הים בין יבשה חמה לים קר. מימין: הגדלת הרוח במחזור בריזת הים בדוגמה המחושבת בערך, בלי חיכוך ועם חיכוך.]]
+
+== משמעות: שטף דרך משטח נע ==
+'''צעד 1 — נגזרת של שטף.''' למשטח S(t) שנע עם הזורם, ולשדה וקטורי כלשהו <math>\mathbf A</math>, מתקיים (משפט ההובלה לשטפים):
+:<math>\frac{d}{dt}\int_{S(t)}\mathbf A\cdot d\mathbf S = \int_{S(t)}\left[\frac{\partial\mathbf A}{\partial t} + \mathbf v(\nabla\cdot\mathbf A) - \nabla\times(\mathbf v\times\mathbf A)\right]\cdot d\mathbf S.</math>
+האיבר האחרון נובע מכך שקצה המשטח זז, ו"סורק" שטח <math>\mathbf v\,dt\times d\mathbf l</math>; לפי [[משפט סטוקס]] התרומה שלו היא אינטגרל של רוטור.
+'''צעד 2 — הצבת הערבוליות.''' מאחר ש-<math>\nabla\cdot\boldsymbol\omega = 0</math> תמיד, עבור <math>\mathbf A = \boldsymbol\omega</math> נשאר בדיוק <math>\frac{d}{dt}\int\boldsymbol\omega\cdot d\mathbf S = \int\mathbf H\cdot d\mathbf S</math>.
+'''צעד 3 — צורה שקולה.''' לפי הזהות <math>\nabla\times(\mathbf v\times\boldsymbol\omega) = (\boldsymbol\omega\cdot\nabla)\mathbf v - (\mathbf v\cdot\nabla)\boldsymbol\omega - \boldsymbol\omega(\nabla\cdot\mathbf v)</math> (שוב עם <math>\nabla\cdot\boldsymbol\omega = 0</math>):
+:<math>\mathbf H = \frac{D\boldsymbol\omega}{Dt} - (\boldsymbol\omega\cdot\nabla)\mathbf v + \boldsymbol\omega(\nabla\cdot\mathbf v).</math>
+שלושת האיברים: שינוי הערבוליות של חלקיק, '''מתיחה והטיה''' של קווי מערבולת, ודחיסה.
+'''דוגמה — זרימה דו-ממדית:''' כשהזרימה במישור, <math>\boldsymbol\omega = \omega\hat z</math> ניצבת לה ו-<math>(\boldsymbol\omega\cdot\nabla)\mathbf v = \omega\,\partial_z\mathbf v = 0</math>. בזורם אי-דחיס, <math>\mathbf H = D\omega/Dt\,\hat z</math>, ולכן <math>\mathbf H = 0</math> פירושו שהערבוליות של כל חלקיק נשמרת — הבסיס לשימור ה[[ערבוליות פוטנציאלית|ערבוליות הפוטנציאלית]] במטאורולוגיה.
+
+== מקורות של ערבוליות ==
+'''צעד 1 — רוטור של משוואת התנע.''' ממשוואת [[משוואות נאוויה–סטוקס|נאוויה–סטוקס]] <math>\partial_t\mathbf v + \boldsymbol\omega\times\mathbf v + \nabla(v^2/2) = -\nabla p/\rho + \mathbf f + \nu\nabla^2\mathbf v</math> (בצורת [[משוואת גרומקה–למב|גרומקה–למב]]), לוקחים רוטור. הגרדיאנט נעלם, ו-<math>\nabla\times(\boldsymbol\omega\times\mathbf v) = -\nabla\times(\mathbf v\times\boldsymbol\omega)</math>, ולכן
+:<math>\mathbf H = \nabla\times\mathbf f + \frac{\nabla\rho\times\nabla p}{\rho^2} + \nu\nabla^2\boldsymbol\omega</math>
+(האיבר הצמיגי בזורם אי-דחיס).
+'''צעד 2 — משפטי הלמהולץ.''' בזורם אידיאלי (<math>\nu = 0</math>), ברוטרופי (<math>\nabla\rho\parallel\nabla p</math>) ועם כוחות פוטנציאליים (<math>\nabla\times\mathbf f = 0</math>): <math>\mathbf H = 0</math>, כלומר שטף הערבוליות דרך כל משטח חומרי נשמר — וזה '''משפט קלווין''' ותוכן משפטי הלמהולץ.
+'''דוגמה 1 — דיפוזיה צמיגית:''' במערבולת למב–אוסין, <math>\omega = \frac{\Gamma}{4\pi\nu t}e^{-r^2/4\nu t}</math>, ההלמהולציאן הוא האיבר הצמיגי. השטף הכולל (Γ) נשמר, אבל הערבוליות מתפזרת החוצה, ורדיוס הליבה הוא <math>r_c = \sqrt{4\nu t}</math>. במים (<math>\nu = 10^{-6}</math> מ"ר/שנייה), אחרי 100 שניות <math>r_c = \sqrt{4\times10^{-6}\times100} = 0.02</math> מ', 2 ס"מ; שטח הליבה גדל ליניארית בזמן.
+'''דוגמה 2 — בריזת ים (משפט ביירקנס):''' האיבר הברוקליני יוצר זרימה מעגלית: <math>d\Gamma/dt = -\oint dp/\rho</math>. בגז אידיאלי (<math>1/\rho = RT/p</math>), למחזור מלבני בין הלחצים <math>p_1 = 1000</math> ו-<math>p_2 = 900</math> hPa, עם יבשה חמה מהים ב-<math>\Delta T = 10</math> K: <math>d\Gamma/dt = R\ln(p_1/p_2)\,\Delta T = 287\times\ln(10/9)\times10 = 287\times0.105\times10 = 302</math> מ"ר/שנייה². על לולאה באורך 20 ק"מ ובגובה 1 ק"מ (היקף 42 ק"מ), תאוצת הרוח הממוצעת היא <math>302/42{,}000 = 7.2\times10^{-3}</math> מ'/שנייה² — כ-26 מ'/שנייה בשעה אחת בלי חיכוך. בפועל, חיכוך ופיזור חום מגבילים את בריזת הים לכמה מטרים בשנייה.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/Helmholtzian.lean Helmholtzian.lean]. '''אין בקובץ אקסיומה ניסיונית''': אלה הערכות עם פרמטרים להמחשה. מוכח: שרדיוס הליבה של מערבולת למב–אוסין במים אחרי 100 שניות הוא 2 ס"מ; ששטח הליבה הוא <math>4\pi\nu t</math>; ש-<math>\ln(10/9)</math> בין 1/10 ל-1/9; שקצב יצירת הזרימה המעגלית בבריזת הים בין 287 ל-319 מ"ר/שנייה²; ושהתאוצה הממוצעת על הלולאה בין <math>6.8\times10^{-3}</math> ל-<math>7.6\times10^{-3}</math> מ'/שנייה². הזהויות הווקטוריות עצמן אינן מוכחות בקובץ.
+
+== ראו גם ==
+* [[ערבוליות]]
+* [[קו מערבולת]]
+* [[משוואת גרומקה–למב]]
+* [[משוואות נאוויה–סטוקס]]
+* [[משפט קלווין]]
+* [[בריזת ים]]
+
+== ביבליוגרפיה ==
+* Н. Е. Кочин, И. А. Кибель, Н. В. Розе, ''Теоретическая гидромеханика'', ч. 1, 6-е изд., Физматгиз, 1963.
+* H. Helmholtz, "Über Integrale der hydrodynamischen Gleichungen, welche den Wirbelbewegungen entsprechen", ''Journal für die reine und angewandte Mathematik'' 55, 25–55 (1858).
+* V. Bjerknes, "Über einen hydrodynamischen Fundamentalsatz und seine Anwendung besonders auf die Mechanik der Atmosphäre und des Weltmeeres", ''Kongl. Svenska Vetenskaps-Akademiens Handlingar'' 31, 1–35 (1898).
+* J. R. Holton, G. J. Hakim, ''An Introduction to Dynamic Meteorology'', 5th ed., Academic Press, 2013, ch. 5.
+* P. G. Saffman, ''Vortex Dynamics'', Cambridge University Press, 1992.
+
+[[קטגוריה:דינמיקת זורמים]]
