@@ -46939,6 +46939,46 @@ def _xj81():
     plt.tight_layout()
     save('XJ81-1-static-isotropic-metric')
 
+@fig('XP00-1-water-vapor-pressure')
+def _xp00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = np.linspace(0, 100, 400)
+    buck = lambda t: 611.21 * np.exp((18.678 - t / 234.5) * (t / (257.14 + t)))
+    magnus = lambda t: 610.94 * np.exp(17.625 * t / (t + 243.04))
+    antoine = lambda t: 133.322 * 10 ** (8.07131 - 1730.63 / (233.426 + t))
+    Tr = np.array([0.01, 10, 20, 25, 30, 40, 50, 60, 80, 100])
+    Pr = np.array([611.657, 1228.2, 2339.3, 3169.9, 4246.9, 7384.9, 12352, 19946, 47414, 101418])
+    ax[0].semilogy(T, buck(T) / 1e3, color=BLUE, lw=2, label='Buck (1996)')
+    ax[0].semilogy(T, magnus(T) / 1e3, color=RED, ls='--', lw=1.5, label='Magnus (Alduchov-Eskridge)')
+    ax[0].semilogy(Tr, Pr / 1e3, 'ko', ms=5, label='reference table (IAPWS-95)')
+    ax[0].axhline(101.325, color='gray', ls=':'); ax[0].text(3, 70, '1 atm = 101.325 kPa', fontsize=8)
+    ax[0].set_xlabel('temperature (deg C)'); ax[0].set_ylabel('saturation vapour pressure (kPa)')
+    ax[0].set_title('Vapour pressure of water, 0-100 C'); ax[0].legend(fontsize=8, loc='lower right')
+    for f, c, lab in [(buck, BLUE, 'Buck'), (magnus, RED, 'Magnus'), (antoine, GREEN, 'Antoine (1-100 C)')]:
+        ax[1].plot(Tr, 100 * (f(Tr) / Pr - 1), 'o-', color=c, label=lab)
+    R = 8.314462618
+    cc = 101418 * np.exp(-40657 / R * (1 / (Tr + 273.15) - 1 / 373.15))
+    ax[1].plot(Tr, 100 * (cc / Pr - 1) / 10, 's:', color='k', label='Clausius-Clapeyron, constant L (error / 10)')
+    ax[1].axhline(0, color='gray', lw=0.8)
+    ax[1].set_xlabel('temperature (deg C)'); ax[1].set_ylabel('relative error (%)')
+    ax[1].set_title('Accuracy of the empirical formulas'); ax[1].legend(fontsize=8, loc='upper center')
+    P = np.linspace(25e3, 220e3, 400)
+    from scipy.optimize import brentq
+    Tb = np.array([brentq(lambda t: buck(t) - p, 0, 150) for p in P])
+    ax[2].plot(P / 1e3, Tb, color=BLUE, lw=2)
+    sites = [('Everest summit', 33.7e3), ('Jerusalem (~800 m)', 92.0e3), ('sea level', 101.325e3),
+             ('Dead Sea shore', 106.7e3), ('pressure cooker', 202.65e3)]
+    for i, (n, p) in enumerate(sites):
+        tb = brentq(lambda t: buck(t) - p, 0, 150)
+        ax[2].plot(p / 1e3, tb, 'o', color=RED)
+        off = [(8, -4), (-40, 22), (10, -16), (12, -4), (-110, 6)][i]
+        ax[2].annotate('%s: %.1f C' % (n, tb), (p / 1e3, tb), textcoords='offset points',
+                       xytext=off, fontsize=8, arrowprops=dict(arrowstyle='-', color='gray', lw=0.6))
+    ax[2].set_xlabel('ambient pressure (kPa)'); ax[2].set_ylabel('boiling temperature (deg C)')
+    ax[2].set_title('Boiling point = T where p_sat(T) = ambient p'); ax[2].set_xlim(20, 240)
+    plt.tight_layout()
+    save('XP00-1-water-vapor-pressure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
