@@ -50138,6 +50138,46 @@ def _l5005():
     plt.tight_layout()
     save('L5005-1-neutron-scattering')
 
+@fig('L3003-1-isotropy')
+def _l3003():
+    fig_ = plt.figure(figsize=(16, 4.8))
+    ax0 = fig_.add_subplot(1, 3, 1, projection='polar')
+    def young(C11, C12, C44, th):
+        D = (C11 - C12) * (C11 + 2 * C12)
+        S11 = (C11 + C12) / D; S12 = -C12 / D; S44 = 1 / C44
+        n1, n2 = np.cos(th), np.sin(th)
+        g = n1**2 * n2**2
+        return 1 / (S11 - 2 * (S11 - S12 - S44 / 2) * g)
+    th = np.linspace(0, 2 * np.pi, 721)
+    ax0.plot(th, young(168.4, 121.4, 75.4, th), color=RED, lw=2, label='copper (A = 3.2)')
+    ax0.plot(th, young(108, 62, 28.3, th), color=GREEN, lw=2, label='aluminium (A = 1.23)')
+    ax0.plot(th, young(523, 203, 160, th) / 3, color=BLUE, lw=2, label='tungsten (A = 1.00), E / 3')
+    ax0.set_title("Young's modulus (GPa) vs direction\nin the (001) plane of cubic crystals", fontsize=10)
+    ax0.legend(fontsize=8, loc='lower left', bbox_to_anchor=(-0.25, -0.18))
+    ax0.set_rlim(0, 150)
+    ax1 = fig_.add_subplot(1, 3, 2)
+    t = np.linspace(0, 180, 361)
+    ax1.plot(t, 3.362 * np.cos(np.radians(t)), color=BLUE, lw=2, label='dipole: T0 (v/c) cos(theta), 3.362 mK')
+    rng = np.random.default_rng(1)
+    noise = np.convolve(rng.normal(0, 1, 361), np.ones(9) / 3, mode='same') * 0.03
+    ax1.plot(t, 3.362 * np.cos(np.radians(t)) + noise, color=GREY, lw=0.8, label='plus fluctuations of order 0.03 mK')
+    ax1.axhline(0, color='k', lw=0.5)
+    ax1.set_xlabel('angle from dipole direction (deg)'); ax1.set_ylabel('T - T0 (mK)')
+    ax1.set_title('CMB: T0 = 2.7255 K, isotropic to 1 part in 1000')
+    ax1.legend(fontsize=8); ax1.set_xlim(0, 180)
+    ax2 = fig_.add_subplot(1, 3, 3)
+    a = np.linspace(0, 90, 181)
+    r = np.radians(a)
+    ax2.plot(a, np.sin(r), color=GREY, lw=1.5, ls='--', label='solid angle weight sin(theta)')
+    ax2.plot(a, np.cos(r), color=GREEN, lw=1.5, ls=':', label='projection on the surface cos(theta)')
+    ax2.plot(a, np.sin(r) * np.cos(r), color=RED, lw=2, label='flux integrand sin cos (area 1/2)')
+    ax2.fill_between(a, 0, np.sin(r) * np.cos(r), color=RED, alpha=0.15)
+    ax2.set_xlabel('angle from the normal theta (deg)'); ax2.set_ylabel('weight')
+    ax2.set_title('Isotropic field: one-sided flux = pi I = c u / 4')
+    ax2.legend(fontsize=8, loc='upper left'); ax2.set_xlim(0, 90); ax2.set_ylim(0, 1.25)
+    plt.tight_layout()
+    save('L3003-1-isotropy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4319,3 +4319,8 @@ Status: proposed, not yet edited.
 - The interaction paragraph says that neutrons interact with the nucleus "since it has a net electric charge of zero"; the reason is that the neutron itself is uncharged (it has no Coulomb coupling to the electron cloud or the nucleus), not a property of the nucleus.
 - The text describes thermal neutrons as having "energies below 1 eV (T < 500 K)", which is inconsistent: 1 eV corresponds to about 11,600 K, and the article's own table gives thermal moderator temperatures of 60–1000 K.
 - Status: proposed, not yet edited.
+
+## 1058. Isotropy
+- Section "Physics", fluid dynamics: "The apparent surface separating two differing isotropic fluids would be referred to as an isotrope." The term "isotrope" for such an interface is not standard in fluid dynamics and the sentence is unsourced; it should be sourced or removed.
+- Section "Materials science": metals are listed as isotropic materials without qualification. Single crystals of most metals are elastically anisotropic (copper's Young's modulus varies by a factor of about 3 with direction); only polycrystalline metals with random grain orientation are isotropic on scales much larger than the grains.
+- Status: proposed, not yet edited.
