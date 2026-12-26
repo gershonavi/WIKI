@@ -50775,6 +50775,56 @@ def _l5009():
     plt.tight_layout()
     save('L5009-1-fourier-law')
 
+
+@fig('L2010-1-shell-model')
+def _l2010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k, mu = 0.06, 0.4
+    names = 'spdfghi'
+    lv = []
+    for N in range(7):
+        for l in range(N % 2, N + 1, 2):
+            for j2 in ([2 * l + 1, 2 * l - 1] if l > 0 else [1]):
+                j = j2 / 2; ls = (j * (j + 1) - l * (l + 1) - 0.75) / 2
+                E0 = N + 1.5
+                E1 = E0 - k * mu * (l * (l + 1) - N * (N + 3) / 2)
+                E2 = E1 - 2 * k * ls
+                lv.append((E0, E1, E2, N, l, j2))
+    for E0, E1, E2, N, l, j2 in lv:
+        ax[0].plot([0, 0.8], [E0, E0], color='k', lw=1.5)
+        ax[0].plot([1.4, 2.2], [E1, E1], color=BLUE, lw=1.5)
+        ax[0].plot([2.8, 3.6], [E2, E2], color=RED, lw=1.5)
+        ax[0].plot([2.2, 2.8], [E1, E2], color='gray', lw=0.5)
+        ax[0].plot([0.8, 1.4], [E0, E1], color='gray', lw=0.5)
+    lv.sort(key=lambda t: t[2]); cum = 0
+    for i, (E0, E1, E2, N, l, j2) in enumerate(lv):
+        cum += j2 + 1
+        if cum in (2, 8, 20, 28, 50, 82, 126):
+            ax[0].text(3.7, E2 + 0.12, str(cum), fontsize=9, color=RED, fontweight='bold')
+    ax[0].set_xticks([0.4, 1.8, 3.2]); ax[0].set_xticklabels(['oscillator', '+ l^2 term', '+ spin-orbit'])
+    ax[0].set_ylabel('single-particle energy (units of hbar omega)'); ax[0].set_ylim(1, 7.4); ax[0].set_xlim(-0.2, 4.3)
+    ax[0].set_title('Magic numbers from the spin-orbit force (schematic)')
+    r = np.linspace(0, 12, 400); A = 208; R = 1.25 * A ** (1 / 3); a = 0.65; V0 = 50.0
+    ax[1].plot(r, -V0 / (1 + np.exp((r - R) / a)), color=BLUE, lw=2, label='Woods-Saxon, R = 7.41 fm, a = 0.65 fm')
+    hw = 41 / A ** (1 / 3)
+    ax[1].plot(r, -V0 + 0.5 * 939 * (hw / 197.327) ** 2 * r ** 2, color=RED, lw=2, ls='--', label='harmonic oscillator, hbar omega = 6.9 MeV')
+    ax[1].set_ylim(-55, 10); ax[1].set_xlabel('r (fm)'); ax[1].set_ylabel('potential (MeV)')
+    ax[1].set_title('Mean-field potential for lead-208'); ax[1].legend(fontsize=8, loc='lower right')
+    gs_p, gs_n = 5.585694689, -3.82608545
+    j = np.linspace(0.5, 6.5, 100)
+    ax[2].plot(j, j - 0.5 + gs_p / 2, color=RED, lw=2, label='odd proton, j = l + 1/2')
+    ax[2].plot(j, j - (gs_p - 1) / 2 * j / (j + 1), color=RED, lw=2, ls='--', label='odd proton, j = l - 1/2')
+    ax[2].plot(j, gs_n / 2 * np.ones_like(j), color=BLUE, lw=2, label='odd neutron, j = l + 1/2')
+    ax[2].plot(j, -gs_n / 2 * j / (j + 1), color=BLUE, lw=2, ls='--', label='odd neutron, j = l - 1/2')
+    pts = [(2.5, -1.8938, 'O-17', BLUE), (0.5, -0.2832, 'N-15', RED), (4.5, 4.1106, 'Bi-209', RED),
+           (1.5, 0.3915, 'K-39', RED), (0.5, 0.5925, 'Pb-207', BLUE), (3.5, -1.5948, 'Ca-41', BLUE)]
+    for jj, m, nm, c in pts:
+        ax[2].plot(jj, m, 'o', color=c); ax[2].annotate(nm, (jj, m), textcoords='offset points', xytext=(5, 4), fontsize=8)
+    ax[2].set_xlabel('nuclear spin j'); ax[2].set_ylabel('magnetic moment (nuclear magnetons)')
+    ax[2].set_title('Schmidt lines and measured moments'); ax[2].legend(fontsize=7, loc='upper left')
+    plt.tight_layout()
+    save('L2010-1-shell-model')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

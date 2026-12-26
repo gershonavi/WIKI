@@ -4397,3 +4397,8 @@ Status: proposed, not yet edited.
 ## 1073. Thermal conduction
 - In the transient-conduction section, "the Biot number increases as the Fourier number decreases" is stated as a general rule, but the Biot number (hL/k) and the Fourier number (αt/L²) are independent dimensionless groups; one does not determine the other.
 - Status: proposed, not yet edited.
+
+## 1074. Nuclear shell model
+- Section "Including a spin-orbit interaction": the text says that for j = ℓ + 1/2 "the interaction energy is positive" and for j = ℓ − 1/2 "negative". In nuclei the opposite is true for the energy shift: the j = ℓ + 1/2 level is pushed down (which is why the highest-j level of each oscillator shell intrudes into the shell below). The sentence evidently refers to the sign of ⟨ℓ·s⟩ (ℓ/2 versus −(ℓ+1)/2), and should say so and give the sign of the coupling.
+- The history section credits only Ivanenko–Gapon (1932) and Mayer and Jensen (1949); Elsasser's 1933–34 identification of the magic numbers and Haxel and Suess as Jensen's co-authors (Physical Review 75, 1766, 1949) are missing.
+- Status: proposed, not yet edited.
