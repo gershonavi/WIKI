@@ -49,9 +49,11 @@ theorem shell_energy (R R' : ℝ) (hR : 0 < R) (hR' : R ≤ R') :
 /-- Abraham–Lorentz runaway: `a(t) = a0 e^{t/τ}` satisfies `a = τ ȧ` with no force. -/
 theorem runaway (a0 τ t : ℝ) (hτ : τ ≠ 0) :
     HasDerivAt (fun t => a0 * Real.exp (t / τ)) (a0 * Real.exp (t / τ) / τ) t := by
-  have h := ((hasDerivAt_id t).div_const τ).exp.const_mul a0
+  have h1 : HasDerivAt (fun t : ℝ => t / τ) (1 / τ) t := by
+    simpa using (hasDerivAt_id t).div_const τ
+  have h := h1.exp.const_mul a0
   convert h using 1
-  first | (field_simp; ring) | field_simp | simp
+  first | ring | (field_simp; ring) | field_simp
 
 /-- Abraham–Lorentz time `τ0 = 2 r_e / (3c)` ∈ (6.26, 6.27) × 10⁻²⁴ s. -/
 theorem tau0 : (6.26e-24:ℝ) < 2 * 2.8179403262e-15 / (3 * 299792458) ∧
