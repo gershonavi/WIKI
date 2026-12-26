@@ -1152,3 +1152,4 @@ import WikiPhysics.EnergyBand
 import WikiPhysics.ActiveGalacticNucleus
 import WikiPhysics.EffectiveFieldTheory
 import WikiPhysics.KibbleBalance
+import WikiPhysics.PenningTrap
