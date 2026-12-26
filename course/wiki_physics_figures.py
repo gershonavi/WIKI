@@ -44061,6 +44061,33 @@ def _xj49():
     plt.tight_layout()
     save('XJ49-1-quantum-criticality')
 
+@fig('XK26-1-azbel-kaner-resonance')
+def _xk26():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ax[0].axhspan(0, 0.35, color=ORANGE, alpha=0.25); ax[0].text(0.2, 0.08, 'skin layer (delta << R_c), rf field E e^(-i w t)', fontsize=8)
+    ax[0].axhline(0, color=INK, lw=2); ax[0].text(0.2, -0.5, 'vacuum / metal surface', fontsize=8)
+    th = np.linspace(0, 2*np.pi, 300)
+    for cx, col in [(2, BLUE), (6, GREEN), (10, RED)]:
+        ax[0].plot(cx + 2*np.cos(th), 2.2 + 2*np.sin(th), color=col)
+        ax[0].plot([cx], [0.2], 'o', color=col, ms=4)
+    ax[0].text(0.5, 4.8, 'B parallel to the surface (out of page)', fontsize=8)
+    ax[0].set_xlim(-0.5, 12.5); ax[0].set_ylim(-1, 5.5); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Electrons dip into the skin layer once per orbit')
+    wtau = 14.4; B1 = 1.672
+    B = np.linspace(0.12, 2.2, 4000)
+    wc_over_w = B/B1
+    s = 1/(1 - np.exp(-2*np.pi*(1/(wtau*wc_over_w) - 1j/wc_over_w)))
+    Z = s**(-1/3)
+    ax[1].plot(B, Z.real/Z.real.max(), color=BLUE)
+    for n in range(1, 8):
+        ax[1].axvline(B1/n, color=GREY, ls=':', lw=0.8)
+    ax[1].set_xlabel('B (T)'); ax[1].set_ylabel('surface resistance (normalised)'); ax[1].set_title('Model: Cu, m* = 1.3 m_e, 36 GHz, omega tau = 14')
+    n = np.arange(1, 9)
+    ax[2].plot(n, 1/(B1/n), 'o-', color=RED, label='1/B_n = n e / (m* omega): equal spacing 0.598 1/T')
+    ax[2].set_xlabel('harmonic n'); ax[2].set_ylabel('1/B_n (1/T)'); ax[2].set_title('Resonances are periodic in 1/B'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK26-1-azbel-kaner-resonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

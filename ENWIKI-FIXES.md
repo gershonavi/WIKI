@@ -3640,3 +3640,7 @@ Status: proposed, not yet edited.
 ## 894. Квантовая критичность
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 895. Циклотронный резонанс Азбеля — Канера
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
