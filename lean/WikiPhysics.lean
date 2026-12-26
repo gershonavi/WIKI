@@ -1041,3 +1041,4 @@ import WikiPhysics.LatentHeatPhaseTransition
 import WikiPhysics.FreeNeutron
 import WikiPhysics.IndistinguishabilityPrinciple
 import WikiPhysics.CentralForceFields
+import WikiPhysics.CharacteristicImpedance
