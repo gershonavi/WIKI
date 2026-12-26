@@ -1118,3 +1118,4 @@ import WikiPhysics.DragPhysics
 import WikiPhysics.ChiralAnomaly
 import WikiPhysics.RadiantFlux
 import WikiPhysics.SelfAdjointOperator
+import WikiPhysics.ProjectiveRepresentation
