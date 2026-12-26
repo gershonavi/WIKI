@@ -47503,6 +47503,63 @@ def _xr00():
     plt.tight_layout()
     save('XR00-1-characteristic-impedance')
 
+@fig('XR03-1-isotopic-invariance')
+def _xr03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    # (a) square-well singlet scattering length vs strength g = V0 / V_crit, R = 2.5 fm
+    hm, Rw = 41.47, 2.5
+    Vc = hm * (np.pi / 2 / Rw) ** 2
+    g = np.linspace(0.70, 0.995, 600)
+    K = np.sqrt(g * Vc / hm)
+    a_sw = Rw * (1 - np.tan(K * Rw) / (K * Rw))
+    ax[0].plot(g, a_sw, color=BLUE, lw=2, label='square well, R = 2.5 fm')
+    from scipy.optimize import brentq
+
+    def g_of(at):
+        return brentq(lambda gg: Rw * (1 - np.tan(np.sqrt(gg * Vc / hm) * Rw) / (np.sqrt(gg * Vc / hm) * Rw)) - at,
+                      0.5, 0.9999)
+    for at, lab, col in [(-23.74, 'np: a = -23.7 fm', RED), (-18.9, 'nn: a = -18.9 fm', GREEN),
+                         (-17.3, 'pp (nuclear): a = -17.3 fm', ORANGE)]:
+        gg = g_of(at)
+        ax[0].plot([gg], [at], 'o', color=col, ms=7, label=lab + ',  g = %.3f' % gg)
+        ax[0].hlines(at, 0.70, gg, color=col, ls=':', lw=1)
+    ax[0].set_ylim(-40, 0); ax[0].set_xlim(0.70, 1.0)
+    ax[0].set_xlabel('strength g = V0 / V0(first bound state)')
+    ax[0].set_ylabel('singlet scattering length a (fm)')
+    ax[0].set_title('3% change in strength, 30% change in a'); ax[0].legend(fontsize=7.5, loc='lower left')
+    # (b) isospin Clebsch-Gordan predictions
+    labels = ['pi+ p\ntotal', 'pi- p\ntotal', 'pi- p ->\npi- p', 'pi- p ->\npi0 n',
+              'pp ->\nd pi+', 'np ->\nd pi0']
+    vals = [1, 1 / 3, 1 / 9, 2 / 9, 1, 1 / 2]
+    cols = [BLUE, BLUE, GREEN, GREEN, RED, RED]
+    xs = np.array([0, 1, 2, 3, 4.6, 5.6])
+    ax[1].bar(xs, vals, color=cols, width=0.7)
+    for x_, v_, t_ in zip(xs, vals, ['1', '1/3', '1/9', '2/9', '1', '1/2']):
+        ax[1].text(x_, v_ + 0.02, t_, ha='center', fontsize=10)
+    ax[1].set_xticks(xs); ax[1].set_xticklabels(labels, fontsize=8)
+    ax[1].axvline(3.8, color=GREY, lw=0.8)
+    ax[1].text(1.5, 1.12, 'Delta(1232): pure I = 3/2', ha='center', fontsize=9)
+    ax[1].text(5.1, 1.12, 'final d pi: I = 1', ha='center', fontsize=9)
+    ax[1].set_ylim(0, 1.22); ax[1].set_ylabel('relative cross section (isospin only)')
+    ax[1].set_title('Clebsch-Gordan predictions')
+    # (c) 3He - 3H: Coulomb energy of a uniformly charged sphere vs radius
+    ac = 1.439964
+    R = np.linspace(1.6, 4.0, 300)
+    ax[2].plot(R, 1.2 * ac / R, color=BLUE, lw=2, label='E_C = (6/5) alpha hbar c / R  (two protons)')
+    ax[2].axhline(0.7638, color=RED, lw=1.8, label='measured B(3H) - B(3He) = 0.764 MeV')
+    R0 = np.sqrt(5 / 3) * 1.97
+    ax[2].plot(R0, 1.2 * ac / R0, 'ko', ms=7)
+    ax[2].annotate('R = sqrt(5/3) x 1.97 fm = 2.54 fm\nE_C = 0.679 MeV', (R0, 1.2 * ac / R0),
+                   textcoords='offset points', xytext=(12, -38), fontsize=8)
+    ax[2].annotate('', xy=(R0, 0.7638), xytext=(R0, 1.2 * ac / R0),
+                   arrowprops=dict(arrowstyle='<->', color=ORANGE, lw=1.4))
+    ax[2].text(R0 + 0.08, 0.745, '~85 keV not Coulomb\n(charge-symmetry breaking)', fontsize=8, color=ORANGE, va='top')
+    ax[2].set_xlabel('equivalent sphere radius R (fm)'); ax[2].set_ylabel('energy (MeV)')
+    ax[2].set_ylim(0.4, 1.1)
+    ax[2].set_title('Mirror nuclei 3H and 3He'); ax[2].legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XR03-1-isotopic-invariance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
