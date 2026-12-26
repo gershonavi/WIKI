@@ -3944,3 +3944,7 @@ Status: proposed, not yet edited.
 ## 970. Нейтральная кривая
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 971. Функция блеска
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

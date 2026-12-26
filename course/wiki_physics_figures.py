@@ -46286,6 +46286,40 @@ def _xl32():
     plt.tight_layout()
     save('XL32-1-neutral-curve')
 
+@fig('XO06-1-luminosity-function')
+def _xo06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.logspace(-3, 1.2, 400)
+    for al, cc in [(-1.0, GREEN), (-1.25, BLUE), (-1.5, RED)]:
+        ax[0].loglog(x, x**al*np.exp(-x), color=cc, label='alpha = %.2f' % al)
+    ax[0].axvline(1, color=GREY, ls=':'); ax[0].text(1.1, 1e2, 'L = L*', fontsize=8)
+    ax[0].set_ylim(1e-5, 1e5)
+    ax[0].set_xlabel('L / L*'); ax[0].set_ylabel('phi(L) L* / phi*')
+    ax[0].set_title('Schechter function'); ax[0].legend(fontsize=8)
+    dM = np.linspace(-4, 8, 400)
+    for al, cc in [(-1.0, GREEN), (-1.25, BLUE), (-1.5, RED)]:
+        y = 0.4*np.log(10)*10**(0.4*(al + 1)*(-dM))*np.exp(-10**(-0.4*dM))
+        ax[1].semilogy(dM, y, color=cc, label='alpha = %.2f' % al)
+    ax[1].axvline(0, color=GREY, ls=':')
+    ax[1].set_ylim(1e-6, 10)
+    ax[1].set_xlabel('M - M*  (magnitudes; fainter to the right)'); ax[1].set_ylabel('phi(M) / phi*')
+    ax[1].set_title('Magnitude form, knee at M*'); ax[1].legend(fontsize=8)
+    M = np.linspace(-3, 3, 400)
+    s = 0.5
+    g = np.exp(-M**2/(2*s**2)); g /= g.max()
+    k = 0.6*np.log(10)
+    gb = np.exp(-(M + k*s**2)**2/(2*s**2)); gb /= gb.max()
+    ax[2].plot(M, g, color=GREY, label='true distribution, sigma = 0.5 mag')
+    ax[2].plot(M, gb, color=BLUE, label='magnitude-limited sample')
+    ax[2].axvline(0, color=GREY, ls=':'); ax[2].axvline(-k*s**2, color=BLUE, ls=':')
+    ax[2].annotate('', xy=(-k*s**2, 1.05), xytext=(0, 1.05), arrowprops=dict(arrowstyle='->', color=RED))
+    ax[2].text(-1.2, 1.1, 'shift -1.38 sigma^2 = -0.35 mag', color=RED, fontsize=8)
+    ax[2].set_ylim(0, 1.25)
+    ax[2].set_xlabel('M - M0'); ax[2].set_ylabel('relative number')
+    ax[2].set_title('Malmquist bias'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XO06-1-luminosity-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
