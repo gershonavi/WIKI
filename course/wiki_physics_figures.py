@@ -49725,6 +49725,46 @@ def _l1002():
     plt.tight_layout()
     save('L1002-1-2deg')
 
+
+@fig('L2003-1-cosmology')
+def _l2003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    tH = 14.506
+    Om, OL = 0.315, 0.685
+    t = np.linspace(0.001, 30, 600)
+    a_l = (Om / OL) ** (1 / 3) * np.sinh(1.5 * np.sqrt(OL) * t / tH) ** (2 / 3)
+    t0_l = 2 / (3 * np.sqrt(OL)) * np.arcsinh(np.sqrt(OL / Om)) * tH
+    t0_e = 2 / 3 * tH
+    tt = np.linspace(0.001, 30, 600)
+    a_e = (tt / t0_e) ** (2 / 3)
+    ax[0].plot(t - t0_l, a_l, color=BLUE, lw=2, label='Lambda-CDM (0.315, 0.685): age %.2f Gyr' % t0_l)
+    ax[0].plot(tt - t0_e, a_e, color=RED, lw=2, ls='--', label='matter only (Einstein-de Sitter): age %.2f Gyr' % t0_e)
+    ax[0].plot(t - t0_l, np.exp((t - t0_l) / tH), color=GREEN, lw=1.5, ls=':', label='empty, exponential (de Sitter), H = H0')
+    ax[0].axvline(0, color='gray', lw=0.5); ax[0].axhline(1, color='gray', lw=0.5)
+    ax[0].set_xlim(-15, 12); ax[0].set_ylim(0, 3)
+    ax[0].set_xlabel('time from today (Gyr)'); ax[0].set_ylabel('scale factor a (today = 1)')
+    ax[0].set_title('Expansion histories, H0 = 67.4 km/s/Mpc'); ax[0].legend(fontsize=7, loc='upper left')
+    a = np.logspace(-6, 1, 500); Or = 9.2e-5
+    E2 = Or / a ** 4 + Om / a ** 3 + OL
+    ax[1].semilogx(a, Or / a ** 4 / E2, color=RED, lw=2, label='radiation, a^-4')
+    ax[1].semilogx(a, Om / a ** 3 / E2, color=BLUE, lw=2, label='matter, a^-3')
+    ax[1].semilogx(a, OL / E2, color=GREEN, lw=2, label='dark energy (Lambda), constant')
+    ax[1].axvline(Or / Om, color='gray', ls=':'); ax[1].text(Or / Om * 1.3, 0.86, 'equality\nz ~ 3400', fontsize=8)
+    ax[1].axvline(1 / 1101, color='gray', ls='--'); ax[1].text(1 / 1101 * 1.3, 0.68, 'CMB released\nz = 1100', fontsize=8)
+    ax[1].axvline(1, color='k', lw=0.5)
+    ax[1].set_xlabel('scale factor a = 1/(1+z)'); ax[1].set_ylabel('fraction of total energy density')
+    ax[1].set_title('Who dominates when'); ax[1].legend(fontsize=8, loc='center left')
+    h = 6.62607015e-34; k = 1.380649e-23; c = 299792458.0; T0 = 2.7255
+    nu = np.linspace(1, 1000, 500) * 1e9
+    I = 2 * h * nu ** 3 / c ** 2 / (np.exp(h * nu / (k * T0)) - 1)
+    ax[2].plot(nu / 1e9, I * 1e20, color=BLUE, lw=2, label='Planck spectrum, T = 2.7255 K')
+    nup = 2.8214 * k * T0 / h
+    ax[2].axvline(nup / 1e9, color=RED, ls='--', label='peak %.1f GHz' % (nup / 1e9))
+    ax[2].set_xlabel('frequency (GHz)'); ax[2].set_ylabel('specific intensity (1e-20 W m^-2 Hz^-1 sr^-1)')
+    ax[2].set_title('Cosmic microwave background (blackbody)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2003-1-cosmology')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

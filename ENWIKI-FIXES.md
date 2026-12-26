@@ -4269,3 +4269,11 @@ Status: proposed, not yet edited.
 ## 1048. Two-dimensional electron gas
 - Section "Mobility": the sentence introducing the mean free path ends without its formula ("can be estimated ... as" followed by nothing, and "depends on ." with the variables missing). The intended relation is l = ħ k_F μ / e with k_F = sqrt(2π n_s) for a spin-degenerate 2DEG.
 - Status: proposed, not yet edited.
+
+## 1049. Physical cosmology
+- Section "Dark matter" / "Dark energy": the shares 23 % dark matter, 4 % baryons and 73 % dark energy are WMAP-era values; the Planck 2018 values are about 26 %, 5 % and 69 %. The dark-matter share is also called a share of "mass" in one place and of energy density in another.
+- The sentence giving the expansion time scale ("is with being the Hubble parameter") has lost its formula (1/H).
+- "Isotropic to one part in 105" should read 10⁵.
+- The Cheng (2005) and Baumann (2022) references carry the same ISBN, 978-0-19-852957-6, which cannot be right for both.
+- The "biophysical cosmology" paragraph states that life is inherent to the universe "and therefore frequent" as fact, without a source.
+- Status: proposed, not yet edited.
