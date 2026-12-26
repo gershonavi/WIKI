@@ -63,7 +63,13 @@ noncomputable def yieldPerCm : ℝ := 2 * π / 137.036 * (1 - 1 / 1.65 ^ 2) * (1
 
 theorem yield_bounds : 480 < yieldPerCm ∧ yieldPerCm < 490 := by
   have p1 := pi_gt_d4; have p2 := pi_lt_d4
-  unfold yieldPerCm; constructor <;> nlinarith
+  have hk : yieldPerCm = π * (2 / 137.036 * (1 - 1 / 1.65 ^ 2) * (1 / 300e-9 - 1 / 600e-9) / 100) := by
+    unfold yieldPerCm; ring
+  have c1 : (153.8 : ℝ) < 2 / 137.036 * (1 - 1 / 1.65 ^ 2) * (1 / 300e-9 - 1 / 600e-9) / 100 := by norm_num
+  have c2 : (2 / 137.036 * (1 - 1 / 1.65 ^ 2) * (1 / 300e-9 - 1 / 600e-9) / 100 : ℝ) < 154 := by norm_num
+  rw [hk]
+  generalize (2 / 137.036 * (1 - 1 / 1.65 ^ 2) * (1 / 300e-9 - 1 / 600e-9) / 100 : ℝ) = k at c1 c2 ⊢
+  constructor <;> nlinarith
 
 theorem hvl_bounds : 1.47 < Real.log 2 / 0.47 ∧ Real.log 2 / 0.47 < 1.48 := by
   have l1 := Real.log_two_gt_d9; have l2 := Real.log_two_lt_d9
