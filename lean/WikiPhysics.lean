@@ -1131,3 +1131,4 @@ import WikiPhysics.UniversalGravitation
 import WikiPhysics.CrystalDislocation
 import WikiPhysics.Positronium
 import WikiPhysics.EulerLagrange
+import WikiPhysics.CrossSection
