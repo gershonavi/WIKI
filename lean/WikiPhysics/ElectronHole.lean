@@ -73,7 +73,7 @@ theorem hall_sign : 0 < hallV ∧ -hallV < 0 := by
   have := hallV_bounds; constructor <;> linarith [this.1]
 
 /-- Moseley estimate for Cu Kα. -/
-def moseleyCu : ℝ := 13.6 * (29 - 1) ^ 2 * (3 / 4)
+noncomputable def moseleyCu : ℝ := 13.6 * (29 - 1) ^ 2 * (3 / 4)
 
 theorem moseleyCu_value : moseleyCu = 7996.8 := by unfold moseleyCu; norm_num
 
