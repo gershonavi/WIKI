@@ -4490,3 +4490,7 @@ Status: proposed, not yet edited.
 ## 1092. Euler–Lagrange equation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1093. William Thomson, 1st Baron Kelvin
+- No errors found.
+- Status: proposed, not yet edited.

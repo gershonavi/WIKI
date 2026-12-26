@@ -51468,6 +51468,39 @@ def _l5014():
     plt.tight_layout()
     save('L5014-1-euler-lagrange')
 
+@fig('L5023-1-lord-kelvin')
+def _l5023():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8))
+    a = ax[0]
+    ev = [(1824, 'born in Belfast'), (1834, 'Glasgow University, age 10'), (1845, 'Second Wrangler, Cambridge'),
+          (1846, 'chair at Glasgow'), (1848, 'absolute temperature scale'), (1851, 'second law'),
+          (1852, 'Joule-Thomson effect'), (1858, 'mirror galvanometer'), (1862, 'cooling of the Earth'),
+          (1866, 'Atlantic cable; knighted'), (1867, 'Treatise with Tait'), (1883, 'Copley Medal'),
+          (1890, 'President, Royal Society'), (1892, 'Baron Kelvin'), (1899, 'retires'),
+          (1900, '"two clouds" lecture'), (1907, 'dies at Largs')]
+    a.plot([1820, 1910], [0, 0], color=INK, lw=1.5)
+    for i, (y, t) in enumerate(ev):
+        h = (1 if i % 2 == 0 else -1)*(0.25 + 0.24*((i//2) % 5))
+        a.plot([y, y], [0, h], color=BLUE if h > 0 else RED, lw=1)
+        a.plot([y], [0], 'o', color=INK, ms=4)
+        a.text(y, h + (0.05 if h > 0 else -0.12), '%d %s' % (y, t), fontsize=7, ha='center')
+    a.set_xlim(1815, 1915); a.set_ylim(-1.5, 1.5); a.set_yticks([]); a.set_xlabel('year')
+    a.set_title('William Thomson, Lord Kelvin: timeline')
+    for sp in ['left']:
+        a.spines[sp].set_visible(False)
+    a = ax[1]
+    kap = 1.2e-6; yr = 3.156e7
+    G = np.linspace(0.01, 0.1, 300)
+    for T0, col in [(2000, BLUE), (3900, GREEN), (6000, RED)]:
+        t = T0**2/(np.pi*kap*G**2)/yr
+        a.semilogy(G*1000, t/1e6, color=col, lw=2, label='T0 = %d K' % T0)
+    a.axvline(36.5, color=GREY, ls='--', lw=1, label='1 F per 50 ft = 36.5 mK/m')
+    a.axhline(4500, color=INK, ls=':', lw=1, label='modern age, 4.5 Gyr')
+    a.set_xlabel('surface temperature gradient (mK / m)'); a.set_ylabel('age (million years)')
+    a.set_title("Kelvin's cooling estimate t = T0^2 / (pi kappa G^2)"); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5023-1-lord-kelvin')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
