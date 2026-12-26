@@ -992,3 +992,4 @@ import WikiPhysics.MagnetoacousticResonance
 import WikiPhysics.ThermalBreakdown
 import WikiPhysics.RadiationDilutionFactor
 import WikiPhysics.CauchyLagrangeIntegral
+import WikiPhysics.GrapheneDirac
