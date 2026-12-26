@@ -43927,6 +43927,28 @@ def _xm06():
     plt.tight_layout()
     save('XM06-1-acoustic-ohm-law')
 
+@fig('XL10-1-fokker-planck')
+def _xl10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    b = np.logspace(-3, 0, 300)
+    ax[0].semilogx(b, 2 * np.arctan(1e-3 / b) * 180 / np.pi * 0 + 2 * np.degrees(np.arctan(0.003 / b)), color=RED, lw=2)
+    ax[0].axvline(0.003, color='gray', ls=':'); ax[0].text(0.0035, 150, 'b_90', fontsize=8)
+    ax[0].set_xlabel('impact parameter (units of Debye length)'); ax[0].set_ylabel('deflection angle (deg)')
+    ax[0].set_title('Rutherford deflection: most collisions are distant'); ax[0].set_ylim(0, 185)
+    lnL = np.linspace(2, 25, 200)
+    ax[1].plot(lnL, 8 * lnL, color=BLUE, lw=2)
+    ax[1].plot([11.95], [95.6], 'ko'); ax[1].text(12.5, 85, 'T = 10 eV, n = 1e19 m^-3: ln L = 12, ratio 96', fontsize=8)
+    ax[1].set_xlabel('Coulomb logarithm ln Lambda'); ax[1].set_ylabel('cumulative small-angle / single large-angle rate')
+    ax[1].set_title('Why the Fokker-Planck expansion works: 8 ln Lambda')
+    v = np.linspace(-4, 4, 400)
+    for t, c in [(0.05, RED), (0.3, GREEN), (1.0, BLUE), (5.0, 'k')]:
+        s2 = 1 - np.exp(-2 * t) + 0.02 * np.exp(-2 * t); mu = 2.5 * np.exp(-t)
+        ax[2].plot(v, np.exp(-(v - mu)**2 / (2 * s2)) / np.sqrt(2 * np.pi * s2), color=c, lw=2, label='t = %.2f / gamma' % t)
+    ax[2].set_xlabel('velocity / v_th'); ax[2].set_ylabel('f(v)'); ax[2].set_title('Beam relaxing to a Maxwellian (drag + diffusion)')
+    ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL10-1-fokker-planck')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

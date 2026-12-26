@@ -3620,3 +3620,7 @@ Status: proposed, not yet edited.
 ## 889. Акустический закон Ома
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: no edit proposed.
+
+## 890. Приближение Фоккера — Планка
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
