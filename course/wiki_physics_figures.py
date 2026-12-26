@@ -49969,6 +49969,51 @@ def _l2004():
     plt.tight_layout()
     save('L2004-1-equipartition')
 
+@fig('L3002-1-plasma')
+def _l3002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e = 1.602176634e-19; kB = 1.380649e-23; A = 2.414683044502387e21; eps0 = 8.8541878188e-12
+    T = np.linspace(3000, 40000, 800)
+    for n, col in [(1e14, GREEN), (1e20, BLUE), (1e26, RED)]:
+        S = A * T**1.5 * np.exp(-13.598 * e / (kB * T)) / n
+        x = (-S + np.sqrt(S * S + 4 * S)) / 2
+        ax[0].plot(T / 1000, x, color=col, lw=2, label='n = 1e%d per m^3' % int(np.log10(n)))
+    ax[0].plot([10], [0.807], 'ko', ms=4); ax[0].text(10.6, 0.76, 'worked example: 0.81', fontsize=8)
+    ax[0].set_xlabel('temperature (1000 K)'); ax[0].set_ylabel('ionized fraction x')
+    ax[0].set_title('Saha equation, pure hydrogen'); ax[0].legend(fontsize=8, loc='lower right')
+    ax[0].set_xlim(3, 40); ax[0].set_ylim(0, 1.02)
+    # (b) n-T map
+    lg_n = np.linspace(4, 34, 300)
+    for ld, ls in [(1e-9, ':'), (1e-6, ':'), (1e-3, ':'), (1, ':'), (1e3, ':')]:
+        Tev = ld**2 * 10**lg_n * e / eps0
+        ax[1].plot(lg_n, np.log10(Tev), color=GREY, lw=0.8, ls=ls)
+        xl = np.log10(10**5.3 * eps0 / (ld**2 * e))
+        if 4 < xl < 33:
+            ax[1].text(xl - 0.9, 5.4, '%g m' % ld, fontsize=7, color=GREY)
+    # N_D = 1 line: (4pi/3) n lambda^3 = 1
+    Tev1 = (3 / (4 * np.pi * 10**lg_n))**(2 / 3) * 10**lg_n * e / eps0
+    ax[1].plot(lg_n, np.log10(Tev1), color=RED, lw=2, label='N_D = 1 (strong coupling below)')
+    pts = [('solar wind', 6.7, 1), ('ionosphere', 12, -1), ('glow discharge', 16, 0.3), ('solar corona', 15, 2),
+           ('tokamak', 20, 4), ('laser fusion', 31, 3.5), ('Sun core', 32, 3.1),
+           ('interstellar', 6, 0)]
+    for name, ln, lt in pts:
+        ax[1].plot([ln], [lt], 'o', color=BLUE, ms=5)
+        ax[1].text(ln + 0.3, lt + 0.15, name, fontsize=8, ha='right' if ln > 28 else 'left')
+    ax[1].set_xlim(4, 34); ax[1].set_ylim(-2, 6)
+    ax[1].set_xlabel('log10 electron density (per m^3)'); ax[1].set_ylabel('log10 temperature (eV)')
+    ax[1].set_title('Plasmas in the density-temperature plane (grey: Debye length)'); ax[1].legend(fontsize=8, loc='lower right')
+    # (c) Debye shielding
+    r = np.linspace(0.05, 5, 400)
+    ax[2].plot(r, 1 / r, color=GREY, lw=1.5, ls='--', label='bare Coulomb: 1/r')
+    ax[2].plot(r, np.exp(-r) / r, color=BLUE, lw=2, label='shielded: exp(-r/lambda_D)/r')
+    ax[2].plot(r, (1 / r) * (1 - np.exp(-r)), color=RED, lw=1.5, label='potential of the screening cloud (negated)')
+    ax[2].axvline(1, color='k', lw=0.6, ls=':'); ax[2].text(1.05, 3.2, 'r = lambda_D', fontsize=8)
+    ax[2].set_ylim(0, 4); ax[2].set_xlim(0, 5)
+    ax[2].set_xlabel('r / lambda_D'); ax[2].set_ylabel('potential (q / 4 pi eps0 lambda_D)')
+    ax[2].set_title('Debye shielding of a test charge'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L3002-1-plasma')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

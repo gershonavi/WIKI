@@ -4298,3 +4298,9 @@ Status: proposed, not yet edited.
 - Section "History": the account of Waterston's paper (proposed 1843/1845, refused by the Royal Society, an abstract published 1851, the manuscript found by Rayleigh in 1891) is ordered confusingly, so that it reads as if the 1891 rediscovery preceded the 1851 publication.
 - Section "Limitations": the sentence attributing superconductivity to "superfluid electrons" as a fermionic analogue of Bose–Einstein condensation carries a "dubious" tag and should be rephrased in terms of Cooper pairs or removed.
 - Status: proposed, not yet edited.
+
+## 1054. Plasma (physics)
+- Section "Generation of artificial plasma" (arc discharge): "For example, it is used to smelt minerals containing Al2O3 to produce aluminium." Primary aluminium is produced by Hall–Héroult electrolysis of alumina dissolved in cryolite, not by arc smelting; arc furnaces are used for fused alumina and some alloys. The sentence should be corrected or sourced.
+- Section on electrodes and ionization: "...while the cathode (negative electrode) pulls the nucleus." The cathode attracts the positive ions (atoms that have lost electrons), not bare nuclei.
+- References: the citation of von Engel's book gives the place of publication as "Kiribati: Clarendon Press". Clarendon Press is in Oxford; the place should read "Oxford".
+- Status: proposed, not yet edited.
