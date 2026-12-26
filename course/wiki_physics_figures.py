@@ -43869,6 +43869,41 @@ def _xk24():
     plt.tight_layout()
     save('XK24-1-photomagnetic-effect')
 
+@fig('XJ48-1-becker-doring')
+def _xj48():
+    import math
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kB = 1.380649e-23; v = 2.9915e-29; m = 18.015e-3/6.02214076e23
+    def setup(T, S, sg, ps, N=2500):
+        kT = kB*T; th = (36*math.pi)**(1/3)*v**(2/3)*sg/kT
+        n = np.arange(1, N); dG = -n*math.log(S) + th*n**(2/3)
+        p = S*ps; flux = p/math.sqrt(2*math.pi*m*kT); s1 = (36*math.pi)**(1/3)*v**(2/3)
+        a = s1*n**(2/3)*flux; c1 = p/kT
+        return n, dG, a, c1, th
+    n, dG, a, c1, th = setup(268.0, 4.4, 0.07636, 417.0)
+    ax[0].plot(n, dG, color=BLUE, label='Delta G / kT')
+    ax[0].axvline(81, color='gray', ls=':'); ax[0].set_xlim(0, 300); ax[0].set_ylim(-20, 70)
+    ax[0].set_xlabel('cluster size n'); ax[0].set_title('Water, 268 K, S = 4.4'); ax[0].legend(fontsize=8)
+    w = 1/(a*c1*np.exp(-dG))
+    J = 1/np.sum(w)
+    ratio = 1 - np.cumsum(w)*J
+    ax[1].plot(n, ratio, color=BLUE, label='steady state c_n / C_n')
+    ax[1].axvline(81, color='gray', ls=':', label='n* = 81')
+    ax[1].set_xlim(0, 200); ax[1].set_xlabel('cluster size n'); ax[1].set_title('Becker-Doring steady state'); ax[1].legend(fontsize=8)
+    Ss = np.linspace(3.6, 6, 25); Jbd = []; Jz = []
+    for S in Ss:
+        n, dG, a, c1, th = setup(268.0, S, 0.07636, 417.0)
+        with np.errstate(over='ignore'):
+            Jbd.append(1/np.sum(1/(a*c1*np.exp(-dG))))
+        ns = (2*th/(3*math.log(S)))**3; Z = math.sqrt((2/9)*th*ns**(-4/3)/(2*math.pi))
+        s1 = (36*math.pi)**(1/3)*v**(2/3); flux = S*417.0/math.sqrt(2*math.pi*m*kB*268.0)
+        Jz.append(Z*s1*ns**(2/3)*flux*c1*math.exp(-4*th**3/(27*math.log(S)**2)))
+    ax[2].semilogy(Ss, Jbd, 'o', ms=4, color=BLUE, label='Becker-Doring sum')
+    ax[2].semilogy(Ss, Jz, color=RED, label='Zeldovich formula')
+    ax[2].set_xlabel('supersaturation S'); ax[2].set_ylabel('J (m^-3 s^-1)'); ax[2].set_title('Steady nucleation rate'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ48-1-becker-doring')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

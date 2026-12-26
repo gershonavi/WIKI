@@ -3612,3 +3612,7 @@ Status: proposed, not yet edited.
 ## 887. Фотомагнитный эффект
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 888. Уравнения Беккера-Дёринга
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
