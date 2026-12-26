@@ -970,3 +970,4 @@ import WikiPhysics.BjorkenScaling
 import WikiPhysics.EHDAnalogy
 import WikiPhysics.NuclearOpticalModel
 import WikiPhysics.CompensatedSemiconductor
+import WikiPhysics.FeynmanScaling
