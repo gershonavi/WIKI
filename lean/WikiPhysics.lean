@@ -1065,3 +1065,4 @@ import WikiPhysics.PoissonAdiabat
 import WikiPhysics.DebyeTemperature
 import WikiPhysics.ElectronHeatCapacity
 import WikiPhysics.WienConstant
+import WikiPhysics.BoussinesqWaveEquation
