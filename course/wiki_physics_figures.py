@@ -48764,6 +48764,51 @@ def _xu03():
     plt.tight_layout()
     save('XU03-1-fermi-momentum')
 
+@fig('XT05-1-cabibbo-angle')
+def _xt05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.arcsin(0.2243)
+    # (a) rotation of the d, s basis
+    ax[0].annotate('', xy=(1, 0), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=2, color='k'))
+    ax[0].annotate('', xy=(0, 1), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=2, color='k'))
+    ax[0].annotate('', xy=(np.cos(th), np.sin(th)), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=2, color=RED))
+    ax[0].annotate('', xy=(-np.sin(th), np.cos(th)), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=2, color=RED))
+    ax[0].text(1.03, -0.05, 'd (mass state)', fontsize=10)
+    ax[0].text(0.03, 1.05, 's (mass state)', fontsize=10)
+    ax[0].text(np.cos(th) + 0.02, np.sin(th) + 0.02, "d' = d cos + s sin", color=RED, fontsize=10)
+    ax[0].text(-np.sin(th) - 0.55, np.cos(th) + 0.05, "s' = -d sin + s cos", color=RED, fontsize=10)
+    a = np.linspace(0, th, 30)
+    ax[0].plot(0.45 * np.cos(a), 0.45 * np.sin(a), color=BLUE, lw=1.5)
+    ax[0].text(0.5, 0.04, r'$\theta_C \approx 13.0^\circ$', color=BLUE, fontsize=11)
+    ax[0].set_xlim(-0.7, 1.6); ax[0].set_ylim(-0.15, 1.25); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('The weak partner of u is a rotated d-s state')
+    # (b) unitarity plane
+    vud = np.linspace(0.970, 0.978, 10)
+    ax[1].axvspan(0.97373 - 0.00031, 0.97373 + 0.00031, color=BLUE, alpha=0.3, label='Vud: superallowed beta decays')
+    ax[1].axhspan(0.2231 - 0.0006, 0.2231 + 0.0006, color=GREEN, alpha=0.3, label='Vus: K -> pi l nu (approx.)')
+    ax[1].plot(vud, 0.2313 * vud, color=ORANGE, lw=2, label='Vus/Vud = 0.2313: K/pi -> mu nu')
+    x = np.linspace(0.970, 0.978, 200)
+    ax[1].plot(x, np.sqrt(np.clip(1 - x ** 2 - 0.00382 ** 2, 0, None)), color='k', lw=2, label='unitarity: Vud^2 + Vus^2 + Vub^2 = 1')
+    ax[1].errorbar([0.97373], [0.2243], xerr=[0.00031], yerr=[0.0008], fmt='o', color=RED, capsize=3, label='PDG averages')
+    ax[1].set_xlim(0.9715, 0.9765); ax[1].set_ylim(0.219, 0.232)
+    ax[1].set_xlabel('|Vud|'); ax[1].set_ylabel('|Vus|')
+    ax[1].set_title('First-row unitarity test')
+    ax[1].legend(fontsize=7, loc='lower left')
+    # (c) first-row sum, zoomed
+    s = 0.97373 ** 2 + 0.2243 ** 2 + 0.00382 ** 2
+    eud = 2 * 0.97373 * 0.00031; eus = 2 * 0.2243 * 0.0008; tot = np.hypot(eud, eus)
+    ax[2].errorbar([s], [2], xerr=[2 * tot], color=GREY, capsize=5, lw=1.5)
+    ax[2].errorbar([s], [2], xerr=[tot], fmt='o', color=RED, capsize=5, lw=3, label='sum: %.4f (1 and 2 sigma)' % s)
+    ax[2].errorbar([s], [1], xerr=[eud], fmt='s', color=BLUE, capsize=4, label='error from |Vud| only: %.4f' % eud)
+    ax[2].errorbar([s], [0.5], xerr=[eus], fmt='s', color=GREEN, capsize=4, label='error from |Vus| only: %.4f' % eus)
+    ax[2].axvline(1, color='k', ls='--', lw=1.2); ax[2].text(1.0001, 0.3, 'unitarity', fontsize=9)
+    ax[2].set_xlim(0.9960, 1.0015); ax[2].set_ylim(0, 3.7); ax[2].set_yticks([])
+    ax[2].set_xlabel('|Vud|^2 + |Vus|^2 + |Vub|^2')
+    ax[2].set_title('Deficit 0.0015 +- 0.0007: about 2 sigma')
+    ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XT05-1-cabibbo-angle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
