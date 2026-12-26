@@ -927,3 +927,4 @@ import WikiPhysics.PhotomagneticEffect
 import WikiPhysics.AcousticOhmLaw
 import WikiPhysics.FokkerPlanckApprox
 import WikiPhysics.BeckerDoring
+import WikiPhysics.PhotopiezoelectricEffect
