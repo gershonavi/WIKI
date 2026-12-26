@@ -1,0 +1,163 @@
+'''מחסום פוטנציאל''' (ברוסית "потенциальный барьер") הוא אזור במרחב שבו ה[[אנרגיה פוטנציאלית|אנרגיה הפוטנציאלית]] של חלקיק גבוהה מהאנרגיה שלו משני צדי האזור. ב[[מכניקה קלאסית]] חלקיק שהאנרגיה הכוללת שלו <math>E</math> קטנה מגובה המחסום <math>V_0</math> לא יכול לעבור אותו: הוא נעצר בנקודת המפנה ומוחזר לאחור, וחלקיק שהאנרגיה שלו גבוהה מ-<math>V_0</math> עובר תמיד. ב[[מכניקת הקוונטים]] התמונה שונה בשני הכיוונים: חלקיק עם <math>E<V_0</math> עובר את המחסום בהסתברות קטנה אך שונה מאפס — זהו ה[[מנהור קוונטי]] — וחלקיק עם <math>E>V_0</math> מוחזר לפעמים, ועובר בוודאות רק באנרגיות מסוימות (תהודות). המודל הפשוט ביותר שבו אפשר לחשב את כל זה עד הסוף הוא '''המחסום המלבני''': פוטנציאל קבוע <math>V_0</math> ברוחב <math>L</math>, ואפס מחוצה לו. הערך הזה גוזר את מקדם המעבר של המחסום המלבני צעד אחר צעד, בשני התחומים <math>E<V_0</math> ו-<math>E>V_0</math>; מסביר את התהודות ואת גבול המחסום העבה; מראה את הקשר לקירוב WKB; מחשב דוגמה מספרית מלאה — [[אלקטרון]] באנרגיה 1 אלקטרון-וולט מול מחסום של 2 אלקטרון-וולט ברוחב חצי ננומטר; ומסיים בשני יישומים מרכזיים: ה[[מיקרוסקופ מנהור סורק]] ו[[דעיכת אלפא]].
+
+[[קובץ:XQ03-1-potential-barrier.svg|ממוזער|900px|משמאל: פונקציית הגל של אלקטרון באנרגיה 1 אלקטרון-וולט מול מחסום מלבני בגובה 2 אלקטרון-וולט וברוחב 0.5 ננומטר (החלק הממשי ועוצמת הגל, מוזזים לגובה האנרגיה). משמאל למחסום יש גל עומד כמעט מלא — כמעט הכול מוחזר; בתוך המחסום הגל דועך; מימינו נשאר גל עובר קטן, עם <math>T\approx 0.0235</math>. במרכז: מקדם המעבר כפונקציה של האנרגיה, לעומת הצפי הקלאסי (מדרגה ב-<math>E=V_0</math>), עם תהודות המעבר המלא. מימין: מקדם המעבר כפונקציה של רוחב המחסום, בסקלה לוגריתמית — הפתרון המדויק, קירוב המחסום העבה, והמעריך של WKB בלבד.]]
+
+== הגדרת הבעיה ==
+מחסום מלבני חד-ממדי מוגדר כך:
+:<math>V(x)=\begin{cases}0, & x<0 \\ V_0, & 0<x<L \\ 0, & x>L\end{cases}</math>
+חלקיק במסה <math>m</math> ובאנרגיה <math>E>0</math> מגיע משמאל. מצב עמיד (סטציונרי) מקיים את [[משוואת שרדינגר]] הבלתי-תלויה בזמן
+:<math>-\frac{\hbar^2}{2m}\psi''(x)+V(x)\psi(x)=E\psi(x).</math>
+בכל אחד משלושת האזורים הפוטנציאל קבוע, ולכן המשוואה היא משוואה לינארית עם מקדמים קבועים, שפתרונותיה אקספוננטים. מגדירים את מספר הגל מחוץ למחסום
+:<math>k=\frac{\sqrt{2mE}}{\hbar},</math>
+ובתוך המחסום שני מקרים: אם <math>E<V_0</math> מגדירים את '''מקדם הדעיכה'''
+:<math>\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar},</math>
+ואם <math>E>V_0</math> מגדירים את מספר הגל הפנימי
+:<math>k_2=\frac{\sqrt{2m(E-V_0)}}{\hbar}.</math>
+
+'''תנאי השפה הפיזיקליים.''' משמאל יש גל נכנס <math>e^{ikx}</math> (משרעת 1, נורמליזציה נוחה) וגל מוחזר <math>re^{-ikx}</math>. מימין יש רק גל יוצא <math>te^{ikx}</math> — אין שם מקור שמשגר גל שמאלה. המספרים <math>r</math> ו-<math>t</math> הם משרעות ההחזרה והמעבר.
+
+'''למה תנאי ההדבקה.''' בנקודות <math>x=0</math> ו-<math>x=L</math> הפוטנציאל קופץ בקפיצה סופית. אם נבצע אינטגרציה של משוואת שרדינגר על קטע קטן <math>(x_0-\epsilon,x_0+\epsilon)</math>, נקבל <math>\psi'(x_0+\epsilon)-\psi'(x_0-\epsilon)=\tfrac{2m}{\hbar^2}\int(V-E)\psi\,dx</math>. האינטגרנד חסום, ולכן האינטגרל שואף לאפס כש-<math>\epsilon\to0</math>: הנגזרת רציפה. ומכיוון שהנגזרת סופית, גם הפונקציה עצמה רציפה. לכן בכל קפיצה סופית של הפוטנציאל דורשים '''רציפות של <math>\psi</math> ושל <math>\psi'</math>'''. (כשהפוטנציאל הוא [[פונקציית דלתא]] התמונה שונה — ראו [[מסרק פוטנציאל דיראק]].)
+
+'''זרם ההסתברות.''' את מקדמי ההחזרה והמעבר מגדירים דרך [[זרם הסתברות|זרם ההסתברות]] <math>j=\tfrac{\hbar}{m}\,\mathrm{Im}(\psi^*\psi')</math>. לגל <math>Ae^{ikx}</math> הזרם הוא <math>\tfrac{\hbar k}{m}|A|^2</math>. מכיוון שמספר הגל זהה משני צדי המחסום,
+:<math>T=\frac{j_{\rm out}}{j_{\rm in}}=|t|^2,\qquad R=\frac{j_{\rm refl}}{j_{\rm in}}=|r|^2,</math>
+ושימור ההסתברות (הזרם קבוע במרחב במצב עמיד) נותן <math>R+T=1</math>.
+
+== גזירת מקדם המעבר עבור <math>E<V_0</math> ==
+=== שלב 1: הפתרון בשלושת האזורים ===
+:<math>\psi(x)=\begin{cases}e^{ikx}+re^{-ikx}, & x<0\\ Ce^{\kappa x}+De^{-\kappa x}, & 0<x<L\\ te^{ikx}, & x>L\end{cases}</math>
+בתוך המחסום הפתרון אינו גל נע אלא צירוף של אקספוננט עולה ויורד. אסור לזרוק את <math>e^{\kappa x}</math>: המחסום סופי, ואין שום סיבה שהפתרון יישאר חסום כש-<math>x\to\infty</math> בתוך האזור הזה. יש ארבעה נעלמים (<math>r,C,D,t</math>) וארבעה תנאים (רציפות <math>\psi</math> ו-<math>\psi'</math> בשתי הנקודות).
+
+=== שלב 2: ההדבקה ב-<math>x=L</math> ===
+:<math>Ce^{\kappa L}+De^{-\kappa L}=te^{ikL},\qquad \kappa\left(Ce^{\kappa L}-De^{-\kappa L}\right)=ik\,te^{ikL}.</math>
+מחלקים את המשוואה השנייה ב-<math>\kappa</math>, ואז מחברים ומחסרים אותה מהראשונה:
+:<math>C=\frac{te^{ikL}}{2}\left(1+\frac{ik}{\kappa}\right)e^{-\kappa L},\qquad D=\frac{te^{ikL}}{2}\left(1-\frac{ik}{\kappa}\right)e^{\kappa L}.</math>
+כך <math>C</math> ו-<math>D</math> מבוטאים דרך <math>t</math> בלבד.
+
+=== שלב 3: ההדבקה ב-<math>x=0</math> ===
+:<math>1+r=C+D,\qquad ik(1-r)=\kappa(C-D).</math>
+כדי לסלק את <math>r</math>, כופלים את המשוואה הראשונה ב-<math>ik</math> ומחברים לשנייה:
+:<math>2ik=ik(C+D)+\kappa(C-D)\quad\Longrightarrow\quad 2=C\left(1+\frac{\kappa}{ik}\right)+D\left(1-\frac{\kappa}{ik}\right)=C\left(1-\frac{i\kappa}{k}\right)+D\left(1+\frac{i\kappa}{k}\right).</math>
+
+=== שלב 4: הצבה ===
+מציבים את <math>C</math> ו-<math>D</math> משלב 2:
+:<math>2=\frac{te^{ikL}}{2}\left[\left(1+\frac{ik}{\kappa}\right)\left(1-\frac{i\kappa}{k}\right)e^{-\kappa L}+\left(1-\frac{ik}{\kappa}\right)\left(1+\frac{i\kappa}{k}\right)e^{\kappa L}\right].</math>
+פותחים את המכפלות. ב-<math>\left(1+\tfrac{ik}{\kappa}\right)\left(1-\tfrac{i\kappa}{k}\right)</math> המכפלה של שני האיברים המדומים היא <math>-i^2=+1</math>, ולכן
+:<math>\left(1+\frac{ik}{\kappa}\right)\left(1-\frac{i\kappa}{k}\right)=2+i\left(\frac{k}{\kappa}-\frac{\kappa}{k}\right),\qquad \left(1-\frac{ik}{\kappa}\right)\left(1+\frac{i\kappa}{k}\right)=2+i\left(\frac{\kappa}{k}-\frac{k}{\kappa}\right).</math>
+מקבצים את האיברים הממשיים ואת המדומים, ומזהים <math>e^{\kappa L}+e^{-\kappa L}=2\cosh\kappa L</math> ו-<math>e^{\kappa L}-e^{-\kappa L}=2\sinh\kappa L</math>:
+:<math>2=te^{ikL}\left[2\cosh\kappa L+i\left(\frac{\kappa}{k}-\frac{k}{\kappa}\right)\sinh\kappa L\right].</math>
+ומכאן התוצאה המרכזית:
+:<math>\frac{1}{t}=e^{ikL}\left[\cosh\kappa L+i\,\frac{\kappa^2-k^2}{2k\kappa}\sinh\kappa L\right].</math>
+
+=== שלב 5: הערך המוחלט בריבוע ===
+הערך המוחלט של המופע <math>e^{ikL}</math> הוא 1, ולכן
+:<math>\frac{1}{T}=\frac{1}{|t|^2}=\cosh^2\kappa L+\left(\frac{\kappa^2-k^2}{2k\kappa}\right)^2\sinh^2\kappa L.</math>
+משתמשים בזהות <math>\cosh^2=1+\sinh^2</math>:
+:<math>\frac{1}{T}=1+\sinh^2\kappa L\left[1+\frac{(\kappa^2-k^2)^2}{4k^2\kappa^2}\right]=1+\frac{(\kappa^2+k^2)^2}{4k^2\kappa^2}\sinh^2\kappa L,</math>
+כי <math>4k^2\kappa^2+(\kappa^2-k^2)^2=(\kappa^2+k^2)^2</math>. עכשיו מציבים את ההגדרות: <math>\kappa^2+k^2=2mV_0/\hbar^2</math> ו-<math>k^2\kappa^2=(2m/\hbar^2)^2E(V_0-E)</math>, וכל הקבועים מצטמצמים:
+:<math>\boxed{T=\left[1+\frac{V_0^2\sinh^2(\kappa L)}{4E(V_0-E)}\right]^{-1}},\qquad E<V_0.</math>
+זו הנוסחה המדויקת למקדם המעבר של מחסום מלבני. היא תלויה רק ביחס <math>E/V_0</math> ובגודל חסר הממד <math>\kappa L</math>.
+
+=== שלב 6: משרעת ההחזרה ===
+מחסירים את משוואות שלב 3 (במקום לחבר) ומקבלים את <math>r</math>; בפועל קל יותר להשתמש בשימור הזרם: <math>R=1-T=\dfrac{V_0^2\sinh^2\kappa L}{4E(V_0-E)+V_0^2\sinh^2\kappa L}</math>.
+
+== המקרה <math>E>V_0</math> ותהודות ==
+כשהאנרגיה גבוהה מהמחסום, הפתרון בתוך המחסום הוא גל נע עם מספר גל <math>k_2</math>. אפשר לחזור על כל השלבים, אבל יש קיצור: הנוסחה של שלב 4 היא פונקציה אנליטית של <math>\kappa</math>, ומעבר ל-<math>E>V_0</math> מתאים להחלפה <math>\kappa\to ik_2</math>. אז <math>\sinh(ik_2L)=i\sin(k_2L)</math>, ו-<math>\sinh^2\to-\sin^2</math>, ו-<math>V_0-E\to-(E-V_0)</math>; שני סימני המינוס מתבטלים:
+:<math>\boxed{T=\left[1+\frac{V_0^2\sin^2(k_2 L)}{4E(E-V_0)}\right]^{-1}},\qquad E>V_0.</math>
+הנוסחה מראה שתי תופעות קוונטיות:
+* '''החזרה מעל המחסום.''' כל עוד <math>\sin(k_2L)\ne0</math>, המקדם קטן מ-1: חלק מהגל מוחזר אף שקלאסית החלקיק עובר תמיד. ההחזרה נובעת מהשינוי הפתאומי של מספר הגל בשולי המחסום, בדיוק כמו החזרה חלקית של אור משטח זכוכית.
+* '''תהודות מעבר מלא.''' כש-<math>k_2L=n\pi</math> (<math>n=1,2,\dots</math>), <math>T=1</math> בדיוק. במצב הזה רוחב המחסום הוא מספר שלם של חצאי אורכי גל פנימיים, והגלים המוחזרים משתי הדפנות מגיעים בפאזות מנוגדות ומבטלים זה את זה — אותו מנגנון כמו ב[[ציפוי נגד החזרה]] וב[[אינטרפרומטר פברי-פרו]]. האנרגיות של התהודות הן
+:<math>E_n=V_0+\frac{n^2\pi^2\hbar^2}{2mL^2}.</math>
+זו בדיוק סדרת הרמות של [[חלקיק בקופסה]] ברוחב <math>L</math>, מוזזת ב-<math>V_0</math>. ב[[פיזיקה אטומית]] מנגנון דומה (הפעם עבור בור משיכה ולא מחסום) מסביר את [[אפקט רמזאואר–טאונסנד|אפקט רמזאואר]]: אלקטרונים איטיים עוברים כמעט ללא פיזור דרך אטומי גז אציל.
+
+'''הגבול <math>E=V_0</math>.''' בשתי הנוסחאות המונה והמכנה שואפים לאפס. משתמשים ב-<math>\sinh x\approx x</math> (או <math>\sin x\approx x</math>) לקבלת <math>\sinh^2(\kappa L)/(V_0-E)\to 2mL^2/\hbar^2</math>, ולכן
+:<math>T(E=V_0)=\left[1+\frac{mV_0L^2}{2\hbar^2}\right]^{-1}.</math>
+המעבר רציף, והמקדם עובר ברציפות בין שני התחומים.
+
+== גבול המחסום העבה וקירוב WKB ==
+כש-<math>\kappa L\gg1</math>, <math>\sinh\kappa L\approx\tfrac12e^{\kappa L}</math>, והאחד במכנה זניח:
+:<math>T\approx\frac{16E(V_0-E)}{V_0^2}\,e^{-2\kappa L}.</math>
+המקדם הוא מכפלה של "גורם מבוא" שתלוי רק ביחס <math>E/V_0</math> (מקסימום 4 ב-<math>E=V_0/2</math>), ושל אקספוננט שדועך עם הרוחב. הדעיכה האקספוננציאלית היא העיקר: הגדלת הרוחב פי 2 מעלה את <math>T</math> בריבוע (כלומר מקטינה אותו פי <math>e^{2\kappa L}</math> נוספים).
+
+'''קירוב WKB.''' עבור מחסום בצורה כללית <math>V(x)</math>, קירוב [[קירוב WKB|WKB]] נותן
+:<math>T\approx\exp\left(-\frac{2}{\hbar}\int_{x_1}^{x_2}\sqrt{2m\,(V(x)-E)}\,dx\right),</math>
+כאשר <math>x_1,x_2</math> הן נקודות המפנה הקלאסיות (<math>V=E</math>). הנימוק: בתוך המחסום הפתרון נראה מקומית כמו <math>e^{-\int\kappa(x)dx}</math>, עם <math>\kappa(x)=\sqrt{2m(V(x)-E)}/\hbar</math> משתנה לאט, והמשרעת בריבוע דועכת פי <math>e^{-2\int\kappa\,dx}</math>. עבור מחסום מלבני האינטגרל הוא פשוט <math>\kappa L</math>, ומקבלים <math>e^{-2\kappa L}</math> — כלומר WKB תופס את המעריך הנכון ומפספס רק את גורם המבוא (המחסום המלבני, עם הדפנות החדות שלו, הוא בדיוק המקרה שבו WKB פחות מדויק בגורם הזה).
+
+== דוגמה מחושבת: אלקטרון, 1 אלקטרון-וולט, מחסום של 2 אלקטרון-וולט ברוחב 0.5 ננומטר ==
+'''נתונים.''' <math>E=1\ \mathrm{eV}</math>, <math>V_0=2\ \mathrm{eV}</math>, <math>L=0.5\ \mathrm{nm}</math>, מסת האלקטרון <math>m_e</math>. קבוע נוח: <math>\hbar^2/(2m_e)=0.0381\ \mathrm{eV\,nm^2}</math>.
+
+'''שלב א: מקדם הדעיכה.''' <math>V_0-E=1\ \mathrm{eV}</math>, ולכן
+:<math>\kappa=\sqrt{\frac{1\ \mathrm{eV}}{0.0381\ \mathrm{eV\,nm^2}}}=5.123\ \mathrm{nm^{-1}},\qquad \kappa L=2.562.</math>
+(במקרה הזה גם <math>k=5.123\ \mathrm{nm^{-1}}</math>, כי <math>E=V_0-E</math>.) עומק החדירה <math>1/\kappa=0.195\ \mathrm{nm}</math>: הגל דועך פי <math>e</math> בכל חמישית ננומטר בערך.
+
+'''שלב ב: גורם האנרגיה.''' <math>\frac{V_0^2}{4E(V_0-E)}=\frac{4}{4\cdot1\cdot1}=1</math>. במקרה המיוחד <math>E=V_0/2</math> הנוסחה מתפשטת יפה: <math>1/T=1+\sinh^2\kappa L=\cosh^2\kappa L</math>, ולכן
+:<math>T=\frac{1}{\cosh^2(\kappa L)}.</math>
+
+'''שלב ג: המספרים.''' <math>e^{2.562}=12.96</math>, <math>e^{-2.562}=0.0772</math>, ולכן <math>\cosh(2.562)=(12.96+0.077)/2=6.517</math> ו-<math>\cosh^2=42.47</math>:
+:<math>T=\frac{1}{42.47}=0.0235,\qquad R=0.9765.</math>
+בערך אלקטרון אחד מכל 42 עובר.
+
+'''שלב ד: השוואה לקירובים.''' קירוב המחסום העבה: <math>16\cdot\tfrac14\cdot e^{-5.123}=4\times0.00596=0.0238</math> — שגיאה של 1.2% בלבד, כי <math>\kappa L=2.56</math> כבר "עבה". המעריך של WKB לבדו נותן <math>e^{-2\kappa L}=0.0060</math>, קטן פי 4 בערך: גורם המבוא חשוב כאן.
+
+'''שלב ה: רגישות לרוחב.''' אם מכפילים את הרוחב ל-1 ננומטר, <math>\kappa L=5.123</math> ו-<math>T=1/\cosh^2(5.123)\approx 1.4\times10^{-4}</math> — ירידה פי 170 בערך. אם מקטינים ל-0.25 ננומטר, <math>T=1/\cosh^2(1.281)\approx0.27</math>. זו הרגישות האקספוננציאלית שעליה בנוי מיקרוסקופ המנהור.
+
+'''שלב ו: מעל המחסום.''' באותו מחסום, התהודה הראשונה מעליו היא ב-<math>E_1=V_0+\pi^2\hbar^2/(2m_eL^2)=2+\pi^2\times0.0381/0.25=2+1.504=3.504\ \mathrm{eV}</math>, והשנייה ב-<math>2+4\times1.504=8.02\ \mathrm{eV}</math>. בין התהודות המקדם יורד, למשל ל-<math>T\approx0.91</math> ב-3 אלקטרון-וולט ול-<math>T\approx0.57</math> ב-2.5 אלקטרון-וולט. בדיוק בגובה המחסום, <math>E=V_0=2\ \mathrm{eV}</math>: <math>m_eV_0L^2/(2\hbar^2)=V_0L^2/(4\times0.0381)=3.28</math> ו-<math>T=1/4.28=0.234</math>.
+
+== יישומים ==
+=== מיקרוסקופ מנהור סורק ===
+ב[[מיקרוסקופ מנהור סורק]] (STM) מקרבים חוד מתכתי למשטח מוליך עד מרחק <math>d</math> של כמה אנגסטרם, ומפעילים מתח קטן. בין החוד למשטח יש ואקום, ואלקטרון בתחום האנרגיות של [[רמת פרמי]] רואה מחסום שגובהו מעל האנרגיה שלו הוא בערך [[פונקציית העבודה]] <math>\phi</math>. לפי גבול המחסום העבה, זרם המנהור פרופורציוני ל-
+:<math>I\propto e^{-2\kappa d},\qquad \kappa=\frac{\sqrt{2m_e\phi}}{\hbar}.</math>
+'''דוגמה.''' עבור <math>\phi=4.5\ \mathrm{eV}</math>: <math>\kappa=\sqrt{4.5/0.0381}\ \mathrm{nm^{-1}}=10.87\ \mathrm{nm^{-1}}=1.087\ \mathrm{\AA^{-1}}</math>. שינוי של אנגסטרם אחד במרחק משנה את הזרם פי <math>e^{-2\times1.087}=0.114</math> — כמעט סדר גודל. עבור <math>\phi=4</math> ו-5 אלקטרון-וולט הגורם הוא 0.13 ו-0.10 בהתאמה. משום כך שינויי גובה של מאיות אנגסטרם משנים את הזרם בכמה אחוזים, ו-STM מסוגל להבחין באטומים בודדים: כמעט כל הזרם עובר דרך האטום הקרוב ביותר בקצה החוד.
+
+=== דעיכת אלפא ונוסחת גאמוב ===
+ב[[דעיכת אלפא]] [[חלקיק אלפא]] נמצא בתוך הגרעין, ולמרות שהאנרגיה שלו <math>Q</math> (כמה מגה-אלקטרון-וולט) נמוכה בהרבה מגובה מחסום קולון (כ-28 מגה-אלקטרון-וולט באורניום), הוא בורח במנהור. המחסום כאן אינו מלבני אלא <math>V(r)=Z_1Z_2e^2/(4\pi\varepsilon_0r)</math> מחוץ לרדיוס הגרעין <math>R</math>, ולכן משתמשים ב-WKB. נקודת המפנה החיצונית <math>b</math> מוגדרת על ידי <math>V(b)=Q</math>. המעריך הוא
+:<math>G=\frac{2}{\hbar}\int_R^b\sqrt{2\mu\left(\frac{Z_1Z_2e^2}{4\pi\varepsilon_0r}-Q\right)}dr=\frac{2\sqrt{2\mu Q}}{\hbar}\int_R^b\sqrt{\frac{b}{r}-1}\,dr.</math>
+'''חישוב האינטגרל.''' מציבים <math>r=b\cos^2\theta</math>, <math>dr=-2b\cos\theta\sin\theta\,d\theta</math>, ו-<math>\sqrt{b/r-1}=\tan\theta</math>. האינטגרנד הופך ל-<math>2b\sin^2\theta\,d\theta=b(1-\cos2\theta)d\theta</math>, והגבולות הם <math>\theta=0</math> (ב-<math>r=b</math>) עד <math>\theta_0=\arccos\sqrt{x}</math>, עם <math>x=R/b</math>:
+:<math>\int_R^b\sqrt{\frac{b}{r}-1}\,dr=b\left[\arccos\sqrt{x}-\sqrt{x(1-x)}\right].</math>
+'''ניסוח דרך פרמטר זומרפלד.''' מגדירים <math>\eta=Z_1Z_2\alpha c/v</math>, כאשר <math>v</math> מהירות חלקיק האלפא בחוץ. אז <math>\tfrac{\sqrt{2\mu Q}}{\hbar}b=2\eta</math>, ולכן
+:<math>G=4\eta\left[\arccos\sqrt{x}-\sqrt{x(1-x)}\right]\ \xrightarrow{\,x\to0\,}\ 2\pi\eta,</math>
+ו-<math>T\approx e^{-G}</math>. הגבול <math>e^{-2\pi\eta}</math> הוא '''גורם גאמוב''', על שם [[ג'ורג' גאמוב]], שהסביר בכך ב-1928 (במקביל לגרני ולקונדון) את [[חוק גייגר–נאטל]] — הקשר בין אנרגיית האלפא לזמן מחצית החיים.
+
+'''דוגמה מספרית, אורניום-238.''' <math>Q\approx4.27\ \mathrm{MeV}</math>, הגרעין הבת תוריום-234 עם <math>Z_2=90</math>, <math>Z_1=2</math>. מהירות האלפא: <math>v/c=\sqrt{2Q/\mu c^2}\approx0.0483</math>, ולכן <math>\eta=2\times90/(137.036\times0.0483)\approx27.2</math> ו-<math>2\pi\eta\approx171</math>. נקודת המפנה: <math>b=Z_1Z_2\times1.44\ \mathrm{MeV\,fm}/Q\approx60.7\ \mathrm{fm}</math>. עם רדיוס מגע <math>R\approx9.3\ \mathrm{fm}</math> (סכום רדיוסי הגרעין הבת וחלקיק האלפא, <math>1.2A^{1/3}</math> פמטומטר לכל אחד), <math>x\approx0.153</math> ו-<math>G\approx88</math>, כלומר <math>T\approx10^{-38}</math>. חלקיק האלפא "פוגע" בדופן בתדירות של כ-<math>10^{21}</math> פעמים בשנייה, ולכן זמן החיים יוצא בסדר גודל של <math>10^{9}</math> שנים — קרוב לזמן מחצית החיים הנמדד של אורניום-238 (כ-4.5 מיליארד שנה). ההערכה רגישה מאוד לרדיוס: עם <math>R=7.4\ \mathrm{fm}</math> בלבד היא עולה פי אלפים. הרגישות האקספוננציאלית הזו היא גם הסיבה ששינוי של אנרגיית האלפא פי 2 משנה את זמן החיים בעשרים סדרי גודל ויותר.
+
+=== יישומים נוספים ===
+* '''[[דיודת מנהור]]''' ו'''[[צומת ג'וזפסון]]''' — מנהור של אלקטרונים או זוגות קופר דרך שכבת בידוד דקה.
+* '''[[זיכרון הבזק]]''' — מטען נכתב ונמחק במנהור פאולר–נורדהיים דרך שכבת תחמוצת.
+* '''[[פליטת שדה]]''' — אלקטרונים יוצאים ממתכת דרך מחסום משולש שנוצר בשדה חשמלי חזק.
+* '''[[היתוך גרעיני]] בכוכבים''' — אותו גורם גאמוב, הפעם לחלקיקים נכנסים, קובע את קצב התגובות ב[[שמש]] ואת "חלון גאמוב" של האנרגיות.
+* '''[[פיצול מנהור]]''' ב[[אמוניה]] ובבורות כפולים — מנהור הלוך ושוב דרך מחסום פנימי.
+
+== השוואה בין התמונה הקלאסית לקוונטית ==
+{| class="wikitable"
+! תחום !! קלאסי !! קוונטי (מחסום מלבני)
+|-
+| <math>E<V_0</math> || החזרה מלאה, <math>T=0</math> || <math>T=\left[1+\frac{V_0^2\sinh^2\kappa L}{4E(V_0-E)}\right]^{-1}>0</math>, דועך כ-<math>e^{-2\kappa L}</math>
+|-
+| <math>E=V_0</math> || לא מוגדר (נקודת מפנה) || <math>T=\left[1+mV_0L^2/2\hbar^2\right]^{-1}</math>
+|-
+| <math>E>V_0</math> || מעבר מלא, <math>T=1</math> || <math>T\le1</math>, ו-<math>T=1</math> רק ב-<math>k_2L=n\pi</math>
+|-
+| <math>E\gg V_0</math> || <math>T=1</math> || <math>T\to1</math>
+|}
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PotentialBarrier.lean PotentialBarrier.lean]. '''אין בקובץ אקסיומה ניסיונית''': המספרים בערך הם חישובי מודל, ואין לנו מדידה של מעבר דרך מחסום מלבני עם פס שגיאה שפורסם שאפשר להשוות אליה. מה שמוכח: הזהות האלגברית שמובילה מ-<math>1/t</math> לנוסחת מקדם המעבר (בעזרת <math>\cosh^2=1+\sinh^2</math>); שמעל המחסום <math>T=1</math> בדיוק כאשר <math>k_2L=n\pi</math>; שעבור <math>E=V_0/2</math> הנוסחה מצטמצמת ל-<math>T=1/\cosh^2\kappa L</math>; שבדוגמת האלקטרון (עם הקבועים המדויקים <math>h</math> ו-<math>e</math> של SI ופס השגיאה של CODATA למסת האלקטרון) <math>2.56<\kappa L<2.57</math>; ומכאן <math>0.022<T<0.025</math>, בהתאמה לערך 0.0235 שבערך. החסמים על האקספוננט נגזרים מאי-השוויון <math>1+x\le e^x</math> בלבד. נוסחת WKB, ההערכות של STM ושל דעיכת אלפא לא נבדקו בקובץ, והן מוצגות בערך כמספרים מקורבים.
+
+== ראו גם ==
+* [[מנהור קוונטי]]
+* [[פרדוקס המנהור]]
+* [[מסרק פוטנציאל דיראק]]
+* [[קירוב WKB]]
+* [[מיקרוסקופ מנהור סורק]]
+* [[דעיכת אלפא]]
+* [[מחסום צנטריפוגלי]]
+* [[חלקיק בקופסה]]
+
+== מקורות ==
+* D. J. Griffiths, D. F. Schroeter, ''Introduction to Quantum Mechanics'', 3rd ed., Cambridge University Press, 2018, פרק 2.
+* L. D. Landau, E. M. Lifshitz, ''Quantum Mechanics: Non-Relativistic Theory'', 3rd ed., Pergamon, 1977, §25 ו-§50.
+* E. Merzbacher, ''Quantum Mechanics'', 3rd ed., Wiley, 1998, פרק 6.
+* G. Gamow, "Zur Quantentheorie des Atomkernes", ''Zeitschrift für Physik'' 51 (1928) 204–212.
+* G. Binnig, H. Rohrer, "Scanning tunneling microscopy", ''IBM Journal of Research and Development'' 30 (1986) 355–369.
+
+[[קטגוריה:מכניקת הקוונטים]]
+[[קטגוריה:מנהור קוונטי]]

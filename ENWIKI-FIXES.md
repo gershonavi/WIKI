@@ -4048,3 +4048,7 @@ Status: proposed, not yet edited.
 ## 996. Закон транзитивности термического равновесия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 997. Потенциальный барьер
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

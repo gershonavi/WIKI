@@ -47026,6 +47026,60 @@ def _xp01():
     plt.tight_layout()
     save('XP01-1-zeroth-law')
 
+@fig('XQ03-1-potential-barrier')
+def _xq03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    c0 = 0.0380998  # hbar^2 / 2m for an electron, eV nm^2
+    V0, L = 2.0, 0.5
+    # Panel 1: wave function for E = 1 eV
+    E = 1.0
+    k = np.sqrt(E / c0); kap = np.sqrt((V0 - E) / c0)
+    t = 1 / (np.exp(1j * k * L) * (np.cosh(kap * L) + 1j * (kap ** 2 - k ** 2) / (2 * k * kap) * np.sinh(kap * L)))
+    C = t * np.exp(1j * k * L) / 2 * (1 + 1j * k / kap) * np.exp(-kap * L)
+    D = t * np.exp(1j * k * L) / 2 * (1 - 1j * k / kap) * np.exp(kap * L)
+    r = C + D - 1
+    x1 = np.linspace(-1.5, 0, 300); x2 = np.linspace(0, L, 100); x3 = np.linspace(L, 2.0, 300)
+    p1 = np.exp(1j * k * x1) + r * np.exp(-1j * k * x1)
+    p2 = C * np.exp(kap * x2) + D * np.exp(-kap * x2)
+    p3 = t * np.exp(1j * k * x3)
+    xs = np.concatenate([x1, x2, x3]); ps = np.concatenate([p1, p2, p3])
+    ax[0].fill_between([0, L], 0, V0, color='gray', alpha=0.25, label='barrier V0 = 2 eV, L = 0.5 nm')
+    ax[0].plot(xs, E + 0.45 * ps.real, color=BLUE, lw=1.5, label='Re psi (offset to E = 1 eV)')
+    ax[0].plot(xs, E + 0.45 * np.abs(ps), color=RED, lw=2, label='|psi| (offset)')
+    ax[0].axhline(E, color='k', ls=':', lw=0.8)
+    ax[0].text(1.0, 1.25, '|t|^2 = %.4f' % abs(t) ** 2, fontsize=9)
+    ax[0].set_xlabel('x (nm)'); ax[0].set_ylabel('energy (eV)')
+    ax[0].set_title('Electron at 1 eV tunnelling through 2 eV'); ax[0].legend(fontsize=8, loc='upper left')
+    ax[0].set_ylim(0, 2.6)
+    # Panel 2: T(E)
+    Es = np.linspace(0.01, 12, 3000)
+    T = np.empty_like(Es)
+    lo = Es < V0
+    kp = np.sqrt((V0 - Es[lo]) / c0)
+    T[lo] = 1 / (1 + V0 ** 2 * np.sinh(kp * L) ** 2 / (4 * Es[lo] * (V0 - Es[lo])))
+    k2 = np.sqrt((Es[~lo] - V0) / c0)
+    T[~lo] = 1 / (1 + V0 ** 2 * np.sin(k2 * L) ** 2 / (4 * Es[~lo] * (Es[~lo] - V0)))
+    ax[1].plot(Es, T, color=BLUE, lw=2, label='quantum transmission')
+    ax[1].plot(Es, (Es > V0).astype(float), color='gray', ls='--', lw=1, label='classical')
+    En = V0 + c0 * (np.pi / L) ** 2 * np.arange(1, 3) ** 2
+    ax[1].plot(En, np.ones_like(En), 'ro', label='resonances k2 L = n pi')
+    ax[1].plot([1.0], [0.02355], 'ks', label='worked example, T = 0.0235')
+    ax[1].axvline(V0, color='k', ls=':', lw=0.8)
+    ax[1].set_xlabel('E (eV)'); ax[1].set_ylabel('T'); ax[1].set_ylim(0, 1.08)
+    ax[1].set_title('Transmission vs energy (V0 = 2 eV, L = 0.5 nm)'); ax[1].legend(fontsize=8, loc='lower right')
+    # Panel 3: T vs width at E = 1 eV
+    Ls = np.linspace(0.05, 1.5, 300)
+    kap = np.sqrt((V0 - E) / c0)
+    Tex = 1 / (1 + V0 ** 2 * np.sinh(kap * Ls) ** 2 / (4 * E * (V0 - E)))
+    ax[2].semilogy(Ls, Tex, color=BLUE, lw=2, label='exact')
+    ax[2].semilogy(Ls, 16 * E * (V0 - E) / V0 ** 2 * np.exp(-2 * kap * Ls), color=RED, ls='--', lw=1.5, label='thick barrier: 16 e(1-e) exp(-2 kappa L)')
+    ax[2].semilogy(Ls, np.exp(-2 * kap * Ls), color=GREEN, ls=':', lw=2, label='WKB exponent only: exp(-2 kappa L)')
+    ax[2].plot([0.5], [0.02355], 'ks')
+    ax[2].set_xlabel('barrier width L (nm)'); ax[2].set_ylabel('T (log scale)')
+    ax[2].set_title('Exponential decay with width, E = 1 eV'); ax[2].legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('XQ03-1-potential-barrier')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
