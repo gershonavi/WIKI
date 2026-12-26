@@ -51250,6 +51250,38 @@ def _l2016():
     plt.tight_layout()
     save('L2016-1-grand-canonical')
 
+
+@fig('L2012-1-degeneracy')
+def _l2012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    from collections import Counter
+    cnt = Counter(a * a + b * b for a in range(1, 30) for b in range(1, 30))
+    Es = sorted(e for e in cnt if e <= 130)
+    ax[0].vlines(Es, 0, [cnt[e] for e in Es], color=BLUE, lw=2)
+    for e in Es:
+        if cnt[e] >= 3:
+            ax[0].text(e, cnt[e] + 0.1, str(e), ha='center', fontsize=8, color=RED)
+    ax[0].set_xlabel('energy n_x^2 + n_y^2 (units of hbar^2 pi^2 / 2 m L^2)'); ax[0].set_ylabel('degeneracy')
+    ax[0].set_ylim(0, 5); ax[0].set_title('Particle in a square box: degeneracies 1, 2, 3, 4')
+    r = np.linspace(1.0, 1.6, 300)
+    levels = [(a, b) for a in range(1, 5) for b in range(1, 5)]
+    for a, b in levels:
+        E = a * a + b * b / r ** 2
+        ax[1].plot(r, E, color=BLUE if a == b else (RED if a < b else GREEN), lw=1.5)
+    ax[1].set_xlabel('aspect ratio L_y / L_x'); ax[1].set_ylabel('energy (units of hbar^2 pi^2 / 2 m L_x^2)')
+    ax[1].set_ylim(0, 22); ax[1].set_title('Stretching the box lifts the degeneracy')
+    ax[1].plot([], [], color=RED, label='(n_x, n_y), n_x < n_y'); ax[1].plot([], [], color=GREEN, label='n_x > n_y'); ax[1].plot([], [], color=BLUE, label='n_x = n_y')
+    ax[1].legend(fontsize=8, loc='upper right')
+    F = np.linspace(0, 1e7, 100)
+    w = 3 * 5.29177e-11 * F
+    ax[2].plot(F / 1e6, w * 1e3, color=RED, lw=2, label='one 2s-2p0 mixture: +3 e a0 F')
+    ax[2].plot(F / 1e6, -w * 1e3, color=BLUE, lw=2, label='the other mixture: -3 e a0 F')
+    ax[2].plot(F / 1e6, 0 * F, color='k', lw=2, label='2p(m = +1), 2p(m = -1): unshifted')
+    ax[2].set_xlabel('electric field (MV/m)'); ax[2].set_ylabel('energy shift of n = 2 (meV)')
+    ax[2].set_title('Linear Stark effect in hydrogen: 4 states -> 3 levels'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2012-1-degeneracy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

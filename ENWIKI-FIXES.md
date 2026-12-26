@@ -4460,3 +4460,9 @@ Status: proposed, not yet edited.
 - The bullet on thermal and chemical equilibrium contains a sentence without a subject ("will remain unchanged").
 - The quantum density-operator expression carries a "citation needed" tag although it is the standard textbook form (e.g. Landau–Lifshitz, Statistical Physics §35).
 - Status: proposed, not yet edited.
+
+## 1087. Degenerate energy levels
+- Section on the hydrogen atom: the degeneracy that follows from the absence of a preferred direction is described as degeneracy "with respect to ℓ"; it is the (2ℓ+1)-fold degeneracy in m_ℓ. The degeneracy between different ℓ of the same n is the accidental one (Laplace–Runge–Lenz vector).
+- The reference to Messiah (1967) carries ISBN 0-471-88702-1, which belongs to Merzbacher's Quantum Mechanics.
+- The statement that degenerate states in statistical mechanics "all have an equal probability of being filled" holds only in equilibrium and without further constraints; it should be qualified.
+- Status: proposed, not yet edited.
