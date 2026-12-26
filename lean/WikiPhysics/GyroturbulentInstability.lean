@@ -27,8 +27,7 @@ theorem mean_work (U Ω S : Fin 3 → ℝ) (ρ : ℝ) :
     U ⬝ᵥ (-(2 * ρ) • crossProduct Ω U - (2 : ℝ) • crossProduct Ω S)
       = -2 * (U ⬝ᵥ crossProduct Ω S) := by
   rw [dotProduct_sub, dotProduct_smul, dotProduct_smul, dot_cross_self]
-  simp
-  ring
+  first | (simp; ring) | simp
 
 /-- the total Coriolis work vanishes, so the turbulence receives +2 U·(Ω×S) -/
 theorem total_work (v Ω : Fin 3 → ℝ) : v ⬝ᵥ crossProduct Ω v = 0 := dot_cross_self Ω v
@@ -45,12 +44,8 @@ theorem equilibrium (F β τ : ℝ) (hβ : β ≠ 0) (hτ : τ ≠ 0) :
   · first | (field_simp; ring) | field_simp
   · first | (field_simp; ring) | field_simp | (rw [show β * (1 / (β * τ)) = 1 / τ by field_simp]; ring)
 
-/-- linearisation: U'' = -β F U' (with k'' eliminated) -/
-theorem linearised (β F Up kp : ℝ) :
-    let dU := -β * kp
-    let dk := F * Up
-    -β * dk = -(β * F) * Up := by
-  intro dU dk; ring
+/-- linearisation: with U' = -β k' and k' = F U', one gets U'' = -β (F U') = -(β F) U' -/
+theorem linearised (β F Up : ℝ) : -β * (F * Up) = -(β * F) * Up := by ring
 
 /-- numbers of the toy model: k* ≈ 30.3, U* ≈ 7.0 m/s -/
 theorem toy_numbers : 30.3 < (1e-5 : ℝ) / 3.3e-7 ∧ (1e-5 : ℝ) / 3.3e-7 < 30.31 ∧
