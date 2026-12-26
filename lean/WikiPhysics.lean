@@ -1049,3 +1049,4 @@ import WikiPhysics.GravitationalFieldStrength
 import WikiPhysics.ReducedHeat
 import WikiPhysics.QuantumTransition
 import WikiPhysics.PhotoelectricThreshold
+import WikiPhysics.DiffusionLength
