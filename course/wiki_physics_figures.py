@@ -46320,6 +46320,35 @@ def _xo06():
     plt.tight_layout()
     save('XO06-1-luminosity-function')
 
+@fig('XJ68-1-fermion-masses')
+def _xj68():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    sets = {'up quarks': ([2.16e-3, 1.273, 172.57], BLUE), 'down quarks': ([4.70e-3, 93.5e-3, 4.183], GREEN),
+            'charged leptons': ([0.511e-3, 0.10566, 1.77686], RED)}
+    off = {'up quarks': -0.15, 'down quarks': 0.0, 'charged leptons': 0.15}
+    for k, (m, c) in sets.items():
+        ax[0].semilogy(np.arange(1, 4) + off[k], m, 'o', color=c, ms=9, label=k)
+    ax[0].semilogy([3.3], [0.45e-9], 'v', color='purple', ms=9, label='neutrino (upper limit)')
+    ax[0].semilogy([3.3], [0.05e-9], '^', color='purple', ms=9, label='heaviest neutrino (lower bound)')
+    ax[0].set_xticks([1, 2, 3]); ax[0].set_xticklabels(['gen 1', 'gen 2', 'gen 3'])
+    ax[0].set_ylabel('mass (GeV)'); ax[0].set_title('Fermion masses'); ax[0].legend(fontsize=7)
+    v = 246.22
+    names = ['t', 'b', 'tau', 'c', 'mu', 's', 'd', 'u', 'e']
+    ms = [172.57, 4.183, 1.77686, 1.273, 0.10566, 0.0935, 0.0047, 0.00216, 0.000511]
+    y = np.sqrt(2)*np.array(ms)/v
+    ax[1].semilogy(range(9), y, 'o', color=BLUE)
+    for n in range(0, 10):
+        ax[1].axhline(0.225**n, color='gray', lw=0.5, ls=':')
+        ax[1].text(8.6, 0.225**n, f'lambda^{n}', fontsize=6, va='center')
+    ax[1].set_xticks(range(9)); ax[1].set_xticklabels(names)
+    ax[1].set_ylabel('Yukawa coupling'); ax[1].set_title('Yukawa couplings vs powers of 0.225')
+    ax[2].errorbar([0], [0.2243], yerr=[0.0008], fmt='o', color=RED, capsize=4, label='|V_us| measured')
+    ax[2].plot([1], [np.sqrt(4.70/93.5)], 's', color=BLUE, label='sqrt(m_d/m_s)')
+    ax[2].set_xlim(-0.8, 1.8); ax[2].set_ylim(0.215, 0.232); ax[2].set_xticks([0, 1]); ax[2].set_xticklabels(['CKM', 'masses'])
+    ax[2].set_title('Gatto-Sartori-Tonin relation'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ68-1-fermion-masses')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
