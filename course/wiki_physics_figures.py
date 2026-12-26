@@ -44148,6 +44148,36 @@ def _xl12():
     plt.tight_layout()
     save('XL12-1-plasma-electrodynamics')
 
+@fig('XJ50-1-landau-diamagnetism')
+def _xj50():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    B = np.linspace(0, 1, 200)
+    for n in range(8):
+        ax[0].plot(B, (n + 0.5)*B, color=BLUE, lw=0.8)
+    ax[0].axhline(2.0, color=RED, ls='--', label='Fermi level')
+    ax[0].set_ylim(0, 4); ax[0].set_xlabel('B (arb.)'); ax[0].set_ylabel('E (units of hbar omega_c at B = 1)'); ax[0].set_title('Landau levels'); ax[0].legend(fontsize=8)
+    # 2D electron gas at fixed density: E(B) = sum over filled levels
+    n2 = 1.0
+    Bs = np.linspace(0.02, 1.5, 3000); E = []
+    for b in Bs:
+        deg = b
+        left = n2; tot = 0; k = 0
+        while left > 1e-12:
+            occ = min(deg, left); tot += occ*(k + 0.5)*b; left -= occ; k += 1
+        E.append(tot)
+    E = np.array(E)
+    ax[1].plot(Bs, E, color=BLUE, label='E(B) at fixed density')
+    ax[1].plot(Bs, 0.5*n2**2 + Bs**2/24, color=RED, ls='--', label='E(0) + B^2 / 24 (Landau)')
+    ax[1].set_xlabel('B (units of n h / e)'); ax[1].set_ylabel('energy (arb.)'); ax[1].set_title('2D gas: dHvA oscillations on a rising mean'); ax[1].legend(fontsize=8)
+    names = ['Pauli', 'Landau', 'sum', 'measured spin (CESR)']
+    vals = [0.66, -0.22, 0.44, 0.95]
+    cols = [BLUE, RED, GREEN, 'gray']
+    ax[2].bar(names, vals, color=cols)
+    ax[2].errorbar([3], [0.95], yerr=[0.10], fmt='none', color='black', capsize=4)
+    ax[2].axhline(0, color='black', lw=0.5); ax[2].set_ylabel('susceptibility (1e-6, cgs volume)'); ax[2].set_title('Conduction electrons in sodium')
+    plt.tight_layout()
+    save('XJ50-1-landau-diamagnetism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

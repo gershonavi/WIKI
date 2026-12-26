@@ -3652,3 +3652,7 @@ Status: proposed, not yet edited.
 ## 897. Электродинамика плазмы
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 898. Диамагнетизм Ландау
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
