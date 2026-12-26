@@ -45126,6 +45126,28 @@ def _xn04():
     plt.tight_layout()
     save('XN04-1-compensated-semiconductor')
 
+@fig('XJ59-1-feynman-scaling')
+def _xj59():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    y = np.linspace(-11, 11, 800)
+    for rs, c in [(53, GREEN), (900, BLUE), (13000, RED)]:
+        ym = np.log(rs/0.5)
+        ax[0].plot(y, 2.0/(1 + np.exp((np.abs(y) - (ym - 1.5))/0.6)), color=c, label=f'sqrt s = {rs} GeV')
+    ax[0].set_xlabel('rapidity y'); ax[0].set_ylabel('dN/dy (schematic)'); ax[0].set_title('Feynman plateau'); ax[0].legend(fontsize=8)
+    rs = np.array([900, 2360, 7000]); d = np.array([3.48, 4.47, 5.78]); e = np.array([0.13, 0.16, 0.23])
+    ax[1].errorbar(rs, d, yerr=e, fmt='o', color=BLUE, capsize=3, label='CMS 2010 (NSD, eta = 0)')
+    xx = np.logspace(np.log10(500), np.log10(14000), 100)
+    ax[1].semilogx(xx, 3.48*(xx/900)**(2*0.124), color=RED, label='s^0.124 fit')
+    ax[1].axhline(3.48, color='gray', ls=':', label='Feynman scaling (constant)')
+    ax[1].set_xlabel('sqrt s (GeV)'); ax[1].set_ylabel('dN/deta at eta = 0'); ax[1].set_title('Central particle density'); ax[1].legend(fontsize=8)
+    yy = np.linspace(0, 10, 300)
+    for rs, c in [(53, GREEN), (900, BLUE), (13000, RED)]:
+        ax[2].semilogy(yy, np.clip(2*0.5*np.sinh(yy)/rs, 1e-6, 1), color=c, label=f'sqrt s = {rs} GeV')
+    ax[2].axhline(1, color='black', lw=0.5)
+    ax[2].set_ylim(1e-5, 2); ax[2].set_xlabel('rapidity y'); ax[2].set_ylabel('x_F'); ax[2].set_title('x_F = (2 m_T / sqrt s) sinh y'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ59-1-feynman-scaling')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
