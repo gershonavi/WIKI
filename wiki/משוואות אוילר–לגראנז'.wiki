@@ -1,0 +1,101 @@
+ב[[חשבון וריאציות]] וב[[מכניקה קלאסית]], '''משוואות אוילר–לגראנז'''' (באנגלית: '''Euler–Lagrange equations''') הן מערכת של [[משוואה דיפרנציאלית רגילה|משוואות דיפרנציאליות רגילות]] מסדר שני, שפתרונותיהן הן ה[[נקודה סטציונרית|נקודות הסטציונריות]] של [[פונקציונל]] [[אינטגרל|אינטגרלי]] נתון. עבור פונקציונל מהצורה
+:<math>S[q] = \int_a^b L\bigl(t, q(t), \dot q(t)\bigr)\,dt ,</math>
+משוואת אוילר–לגראנז' היא
+:<math>\frac{\partial L}{\partial q} - \frac{d}{dt}\frac{\partial L}{\partial\dot q} = 0 .</math>
+את המשוואות פיתחו [[לאונרד אוילר]] ו[[ז'וזף-לואי לגראנז']] בשנות ה-50 של המאה ה-18. מכיוון ש[[פונקציה גזירה]] מקבלת ערך קיצון רק בנקודה שבה הנגזרת שלה מתאפסת, משוואת אוילר–לגראנז' היא '''תנאי הכרחי''' לכך שפונקציה <math>q(t)</math> תמזער (או תמקסם) את הפונקציונל; היא האנלוג של התנאי <math>f'(x) = 0</math> בחשבון דיפרנציאלי רגיל.
+
+ב[[מכניקה לגראנז'יאנית]], לפי [[עקרון המילטון]] (עקרון הפעולה המינימלית), התנועה של מערכת פיזיקלית היא נקודה סטציונרית של [[פעולה (פיזיקה)|הפעולה]], שבה <math>L = T - V</math> ([[אנרגיה קינטית]] פחות [[אנרגיה פוטנציאלית]]). במקרה זה משוואות אוילר–לגראנז' שקולות ל[[חוקי ניוטון]], אבל יש להן יתרון גדול: הן נכונות בכל מערכת של [[קואורדינטות מוכללות]], ולכן קל לנסח בהן בעיות עם אילוצים. בצורה המוכללת לשדות, הן נותנות את [[משוואת הגלים]], את [[משוואות מקסוול]], את [[משוואת דיראק]] ואת [[משוואות השדה של איינשטיין]].
+
+== היסטוריה ==
+המשוואות צמחו בשנות ה-50 של המאה ה-18 מעבודתם המשותפת של אוילר ולגראנז' על [[בעיית הטאוטוכרון]]: מציאת עקומה שעליה חלקיק כבד מגיע לנקודה קבועה באותו זמן, בלי תלות בנקודת ההתחלה. לגראנז' פתר את הבעיה ב-1755, כשהיה בן 19, ושלח את הפתרון לאוילר. השניים פיתחו את השיטה הלאה ויישמו אותה במכניקה, וכך נוצרה המכניקה הלגראנז'יאנית. קודם לכן נפתרו בעיות מיוחדות, כמו [[בעיית הברכיסטוכרון]] של [[יוהאן ברנולי]] (1696), בשיטות גאומטריות; אוילר הכליל אותן ב-1744 בשיטה של קירובים מצולעים, ולגראנז' החליף את השיטה ב"וריאציה" <math>\delta q</math>, שעליה מבוסס הניסוח המודרני.
+
+== הגזירה ==
+נניח ש-<math>q(t)</math> הוא מסלול שבו <math>S</math> סטציונרי, עם קצוות קבועים <math>q(a) = q_a</math>, <math>q(b) = q_b</math>.
+* '''צעד 1: וריאציה.''' נבחן מסלולים סמוכים <math>q_\varepsilon(t) = q(t) + \varepsilon\eta(t)</math>, כאשר <math>\eta</math> היא פונקציה גזירה כלשהי שמתאפסת בקצוות, <math>\eta(a) = \eta(b) = 0</math>, כדי שהמסלול הסמוך יעבור באותן נקודות. <math>S[q_\varepsilon]</math> הוא פונקציה רגילה של המשתנה <math>\varepsilon</math>, ויש לה נקודה סטציונרית ב-<math>\varepsilon = 0</math>.
+* '''צעד 2: גזירה תחת האינטגרל.''' לפי [[כלל השרשרת]]:
+:<math>0 = \left.\frac{dS[q_\varepsilon]}{d\varepsilon}\right|_{\varepsilon=0} = \int_a^b\left(\frac{\partial L}{\partial q}\eta + \frac{\partial L}{\partial\dot q}\dot\eta\right)dt .</math>
+* '''צעד 3: אינטגרציה בחלקים''' של האיבר השני:
+:<math>\int_a^b\frac{\partial L}{\partial\dot q}\dot\eta\,dt = \left[\frac{\partial L}{\partial\dot q}\eta\right]_a^b - \int_a^b\frac{d}{dt}\frac{\partial L}{\partial\dot q}\,\eta\,dt .</math>
+איבר השפה מתאפס כי <math>\eta(a) = \eta(b) = 0</math>.
+* '''צעד 4: הלמה היסודית.''' נשאר <math>\int_a^b\left(\frac{\partial L}{\partial q} - \frac{d}{dt}\frac{\partial L}{\partial\dot q}\right)\eta\,dt = 0</math> לכל <math>\eta</math> כזו. לפי [[הלמה היסודית של חשבון הווריאציות]], אם אינטגרל של פונקציה רציפה כפול <math>\eta</math> מתאפס לכל <math>\eta</math> שמתאפסת בקצוות, הפונקציה עצמה אפס. (אחרת היא חיובית, נניח, בקטע קטן, ובוחרים <math>\eta</math> שהיא "גבעה" חיובית באותו קטע בלבד, ואז האינטגרל חיובי.) מכאן משוואת אוילר–לגראנז'.
+
+=== כמה פונקציות ===
+אם הפונקציונל תלוי ב-<math>n</math> פונקציות <math>q_1, \dots, q_n</math>, עושים וריאציה בכל אחת לחוד, ומקבלים <math>n</math> משוואות: <math>\frac{\partial L}{\partial q_i} - \frac d{dt}\frac{\partial L}{\partial\dot q_i} = 0</math> לכל <math>i</math>.
+
+=== נגזרות מסדר גבוה ===
+אם <math>L</math> תלוי גם ב-<math>\ddot q</math>, אינטגרציה בחלקים פעמיים נותנת את '''משוואת אוילר–פואסון''': <math>\frac{\partial L}{\partial q} - \frac d{dt}\frac{\partial L}{\partial\dot q} + \frac{d^2}{dt^2}\frac{\partial L}{\partial\ddot q} = 0</math>. דוגמה: האנרגיה של קורה כפופה, <math>\int\left(\tfrac12EI\,y''^2 - qy\right)dx</math>, נותנת את משוואת הקורה <math>EI\,y'''' = q</math>.
+
+=== כמה משתנים בלתי תלויים: שדות ===
+אם הפונקציה תלויה בכמה משתנים, למשל <math>\phi(t, x)</math>, והפונקציונל הוא <math>S = \int\mathcal L(\phi, \partial_\mu\phi)\,d^nx</math>, אז
+:<math>\frac{\partial\mathcal L}{\partial\phi} - \sum_\mu\frac{\partial}{\partial x^\mu}\frac{\partial\mathcal L}{\partial(\partial_\mu\phi)} = 0 .</math>
+'''דוגמה: מיתר רוטט.''' לחוט במתיחות <math>T</math> ובצפיפות אורך <math>\mu</math>, עם העתק <math>y(x,t)</math>: <math>\mathcal L = \tfrac12\mu y_t^2 - \tfrac12Ty_x^2</math> (קינטית פחות אנרגיית המתיחה). <math>\partial\mathcal L/\partial y = 0</math>, <math>\partial\mathcal L/\partial y_t = \mu y_t</math>, <math>\partial\mathcal L/\partial y_x = -Ty_x</math>, והמשוואה היא <math>-\partial_t(\mu y_t) + \partial_x(Ty_x) = 0</math>, כלומר <math>y_{tt} = (T/\mu)y_{xx}</math>: משוואת הגלים עם מהירות <math>c = \sqrt{T/\mu}</math>. למיתר [[גיטרה]] (<math>T = 70</math> ניוטון, <math>\mu = 1.1</math> גרם למטר): <math>c = \sqrt{70/0.0011} = 252</math> מ'/ש', ובאורך 65 ס"מ תדירות היסוד היא <math>c/(2L) = 194</math> Hz, קרוב לצליל G3 (196 Hz).
+
+'''דוגמה: משטח מינימלי.''' משטח <math>z = u(x,y)</math> עם שטח <math>\int\sqrt{1 + u_x^2 + u_y^2}\,dx\,dy</math> מינימלי מקיים <math>(1+u_y^2)u_{xx} - 2u_xu_yu_{xy} + (1+u_x^2)u_{yy} = 0</math>, [[משטח מינימלי|משוואת המשטח המינימלי]] של לגראנז', שמתארת [[בועת סבון|קרומי סבון]].
+
+== דוגמאות במתמטיקה ==
+=== הקו הקצר ביותר במישור ===
+אורך עקומה <math>y(x)</math> הוא <math>\int_a^b\sqrt{1+y'^2}\,dx</math>, כלומר <math>L = \sqrt{1+y'^2}</math>. <math>L</math> אינו תלוי ב-<math>y</math>, ולכן <math>\frac d{dx}\frac{\partial L}{\partial y'} = 0</math>: <math>\frac{y'}{\sqrt{1+y'^2}} = C</math>, קבוע. מכאן <math>y' = C/\sqrt{1-C^2}</math> קבוע, כלומר <math>y = mx + b</math>: '''הקו הישר'''. זו ההוכחה הווריאציונית לכך שהמרחק הקצר ביותר בין שתי נקודות הוא קו ישר. על משטח עקום, אותה שיטה נותנת את ה[[גאודזה|גאודזות]].
+
+=== זהות בלטרמי ===
+אם <math>L</math> אינו תלוי במפורש במשתנה <math>x</math>, אפשר להחליף את המשוואה מסדר שני במשוואה מסדר ראשון:
+:<math>L - y'\frac{\partial L}{\partial y'} = C .</math>
+'''גזירה:''' <math>\frac{d}{dx}\left(L - y'L_{y'}\right) = L_yy' + L_{y'}y'' - y''L_{y'} - y'\frac d{dx}L_{y'} = y'\left(L_y - \frac d{dx}L_{y'}\right) = 0</math>, לפי משוואת אוילר–לגראנז'. במכניקה, כש-<math>x</math> הוא הזמן, זו '''שימור האנרגיה'''. בזהות הזו נפתרות [[הקטנרית]] והברכיסטוכרון (ראו [[עקרון וריאציוני]]).
+
+=== אילוצים וכופלי לגראנז' ===
+כשמחפשים קיצון של <math>S</math> בתנאי שפונקציונל אחר, <math>K = \int G\,dx</math>, קבוע, מוסיפים [[כופל לגראנז']] <math>\lambda</math> ומחפשים נקודה סטציונרית של <math>\int(L - \lambda G)\,dx</math>. '''[[הבעיה האיזופרימטרית]]''' (בעיית דידו): מבין כל העקומות הסגורות באורך נתון, איזו תוחמת שטח מרבי? כאן <math>L</math> הוא השטח ו-<math>G</math> האורך, והמשוואה נותנת שעקמומיות העקומה קבועה, <math>1/\lambda</math>: '''מעגל'''. למשל, חבל באורך 100 מטר תוחם במעגל <math>100^2/(4\pi) = 796</math> מ"ר, לעומת 625 מ"ר בריבוע.
+
+== דוגמאות במכניקה ==
+עם <math>L = T - V</math>, משוואת אוילר–לגראנז' לכל קואורדינטה מוכללת היא משוואת תנועה. הכמות <math>p_i = \partial L/\partial\dot q_i</math> נקראת '''התנע הצמוד''' ל-<math>q_i</math>. אם <math>L</math> אינו תלוי ב-<math>q_i</math> (קואורדינטה "מחזורית"), <math>dp_i/dt = 0</math>: התנע הצמוד נשמר. זה המקרה הפשוט של [[משפט נתר]].
+
+=== חלקיק חופשי ונפילה ===
+<math>L = \tfrac12m\dot x^2 - V(x)</math>: <math>\partial L/\partial x = -V'(x) = F</math> ו-<math>\frac d{dt}(m\dot x) = m\ddot x</math>, ולכן <math>m\ddot x = F</math>: החוק השני של ניוטון.
+
+=== מתנד הרמוני ===
+<math>L = \tfrac12m\dot x^2 - \tfrac12kx^2</math> נותן <math>m\ddot x + kx = 0</math>. נבדוק את <math>x = A\cos\omega t</math>: <math>\dot x = -A\omega\sin\omega t</math>, <math>\ddot x = -A\omega^2\cos\omega t</math>, ולכן <math>m\ddot x + kx = (k - m\omega^2)A\cos\omega t</math>, שמתאפס כש-<math>\omega = \sqrt{k/m}</math>.
+
+=== מטוטלת מתמטית ===
+מסה <math>m</math> על מוט באורך <math>l</math>, בזווית <math>\theta</math> מהאנך. במקום לפרק כוחות ולהתמודד עם המתיחות במוט, כותבים את האנרגיות בקואורדינטה היחידה <math>\theta</math>: <math>T = \tfrac12ml^2\dot\theta^2</math>, <math>V = -mgl\cos\theta</math>.
+* <math>\partial L/\partial\theta = -mgl\sin\theta</math>; <math>\partial L/\partial\dot\theta = ml^2\dot\theta</math>.
+* המשוואה: <math>ml^2\ddot\theta = -mgl\sin\theta</math>, כלומר <math>\ddot\theta = -(g/l)\sin\theta</math>.
+* בזוויות קטנות <math>\sin\theta\approx\theta</math>, וזה מתנד הרמוני עם <math>\omega = \sqrt{g/l}</math> וזמן מחזור <math>T = 2\pi\sqrt{l/g}</math>. למטוטלת באורך 1 מטר: <math>2\pi\sqrt{1/9.81} = 2.006</math> שניות.
+המתיחות במוט לא הופיעה כלל: כוחות אילוץ שאינם עושים עבודה נעלמים מהניסוח הלגראנז'יאני.
+
+=== מכונת אטווד ===
+שתי מסות, <math>m_1 = 3</math> ק"ג ו-<math>m_2 = 2</math> ק"ג, תלויות משני צדי גלגלת אידיאלית. קואורדינטה אחת מספיקה: <math>x</math>, הירידה של <math>m_1</math> (ו-<math>m_2</math> עולה באותה מידה). <math>T = \tfrac12(m_1+m_2)\dot x^2</math>, <math>V = -m_1gx + m_2gx</math>. המשוואה: <math>(m_1+m_2)\ddot x = (m_1 - m_2)g</math>, ולכן <math>\ddot x = g/5 = 1.962</math> מ'/ש². את המתיחות מקבלים ממשוואת ניוטון לאחת המסות: <math>T_{\rm rope} = m_1(g - \ddot x) = 3\times(9.81 - 1.962) = 23.544</math> ניוטון; בדיקה במסה השנייה: <math>T_{\rm rope} - m_2g = 23.544 - 19.62 = 3.924 = m_2\ddot x</math> ✓.
+
+=== בעיית קפלר ===
+כוכב לכת בשדה כבידה של השמש, בקואורדינטות קוטביות: <math>L = \tfrac12m(\dot r^2 + r^2\dot\phi^2) + \frac{GMm}r</math>.
+* '''<math>\phi</math> מחזורית:''' <math>p_\phi = mr^2\dot\phi = \ell</math> נשמר. זה [[שימור התנע הזוויתי]], ו[[חוקי קפלר|החוק השני של קפלר]].
+* '''משוואת <math>r</math>:''' <math>m\ddot r = mr\dot\phi^2 - GMm/r^2</math>. במסלול מעגלי <math>\ddot r = 0</math>, ולכן <math>\dot\phi^2 = GM/r^3</math>, כלומר <math>T = 2\pi\sqrt{r^3/(GM)}</math>: החוק השלישי של קפלר.
+* '''המספרים לכדור הארץ:''' <math>r = 1</math> au <math>= 1.495978707\times10^{11}</math> מ', <math>GM_\odot = 1.32712\times10^{20}</math> מ"ק/ש²: <math>\sqrt{r^3/GM_\odot} = \sqrt{2.5227\times10^{13}} = 5.0226\times10^6</math> שניות, ו-<math>T = 2\pi\times5.0226\times10^6 = 3.1558\times10^7</math> שניות <math>= 365.257</math> ימים. השנה הכוכבית הנמדדת היא 365.256 ימים.
+
+[[קובץ:L5014-1-euler-lagrange.svg|ממוזער|900px|משמאל: הפעולה <math>S[q + \varepsilon\eta]</math> של חלקיק חופשי כפונקציה של <math>\varepsilon</math>, עבור הפרעה <math>\eta = \sin(\pi t)</math> למסלול הישר; המינימום ב-<math>\varepsilon = 0</math> הוא בדיוק מה שמשוואת אוילר–לגראנז' מבטאת. במרכז: תנודות של מטוטלת באורך 1 מטר לפי <math>\ddot\theta = -(g/l)\sin\theta</math>, מחושבים נומרית, לעומת הקירוב ההרמוני; בזווית התחלתית גדולה זמן המחזור ארוך יותר. מימין: הפוטנציאל האפקטיבי של בעיית קפלר, <math>-GMm/r + \ell^2/(2mr^2)</math>, ביחידות חסרות ממד; המינימום הוא המסלול המעגלי.]]
+
+== הכללות ==
+* '''על יריעות:''' אם <math>M</math> יריעה חלקה ו-<math>L</math> פונקציה על [[האגד המשיק]] שלה, משוואות אוילר–לגראנז' מוגדרות בכל מפה של קואורדינטות ואינן תלויות בבחירתה. כשהלגראנז'יאן הוא <math>\tfrac12g_{ij}\dot q^i\dot q^j</math>, כאשר <math>g</math> [[טנזור מטרי]], פתרונות המשוואות הן הגאודזות של המטריקה.
+* '''[[מכניקה המילטונית]]:''' [[התמרת לז'נדר]] <math>H = p\dot q - L</math> מחליפה את המשוואה מסדר שני ב-<math>n</math> משתנים בזוג משוואות מסדר ראשון ב-<math>2n</math> משתנים, [[משוואות המילטון]].
+* '''תנאים מספיקים:''' משוואת אוילר–לגראנז' מבטיחה רק נקודה סטציונרית. כדי שזה יהיה מינימום מקומי צריך גם, למשל, ש-<math>\partial^2L/\partial\dot q^2 > 0</math> (תנאי לז'נדר) ושלא יהיו [[נקודה צמודה|נקודות צמודות]] בדרך (תנאי יעקובי). במכניקה, הפעולה היא בדרך כלל מינימום רק למסלולים קצרים מספיק.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/EulerLagrange.lean EulerLagrange.lean]. בקובץ נבדקים: הנגזרות של <math>x = A\cos\omega t</math> (מהירות ותאוצה, בעזרת HasDerivAt) ושהוא פותר את משוואת אוילר–לגראנז' של המתנד ההרמוני כש-<math>m\omega^2 = k</math>; זמן המחזור של מטוטלת באורך מטר אחד (בין 2.005 ל-2.007 שניות); התאוצה והמתיחות במכונת אטווד, כולל משוואות ניוטון לשתי המסות; ומהירות הגל במיתר (בין 252 ל-253 מ'/ש'). '''האקסיומה הניסיונית''' היא השנה הכוכבית, 365.25636 ימים, עם פס שגיאה '''שלנו''' של ±0.05 יום (הערך מצוטט מהזיכרון; הדיוק האמיתי טוב בהרבה); מוכח שהתחזית של משוואות אוילר–לגראנז' לבעיית קפלר, <math>2\pi\sqrt{a^3/GM_\odot}</math> עם <math>a = 1</math> au ו-<math>GM_\odot = 1.32712440018\times10^{20}</math> (קלט שלנו), נופלת בתוך הפס. מסת כדור הארץ והסטת מרכז המסה הוזנחו. גזירת המשוואה עצמה וזהות בלטרמי לא נבדקו בקובץ.
+
+== ראו גם ==
+* [[עקרון וריאציוני]]
+* [[מכניקה לגראנז'יאנית]]
+* [[עקרון המילטון]]
+* [[משפט נתר]]
+* [[משוואה דיפרנציאלית חלקית לא ליניארית]]
+* [[אינטגרל קושי–לגראנז׳]]
+* [[גאודזות בתורת היחסות הכללית]]
+* [[טנזור מטרי]]
+
+== מקורות ==
+* L. Euler, ''Methodus inveniendi lineas curvas maximi minimive proprietate gaudentes'', Lausanne, 1744.
+* J.-L. Lagrange, ''Mécanique analytique'', Paris, 1788.
+* I. M. Gelfand, S. V. Fomin, ''Calculus of Variations'', Prentice-Hall, 1963.
+* H. Goldstein, C. Poole, J. Safko, ''Classical Mechanics'', Addison-Wesley, 2002, פרקים 1–2.
+* C. Fraser, "J. L. Lagrange's early contributions to the principles and methods of mechanics", ''Archive for History of Exact Sciences'' 28 (1983) 197–241.
+
+[[קטגוריה:חשבון וריאציות]]
+[[קטגוריה:מכניקה קלאסית]]
+[[קטגוריה:משוואות דיפרנציאליות]]

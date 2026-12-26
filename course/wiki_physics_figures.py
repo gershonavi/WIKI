@@ -51432,6 +51432,42 @@ def _l2017():
     plt.tight_layout()
     save('L2017-1-dislocation')
 
+@fig('L5014-1-euler-lagrange')
+def _l5014():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 1, 2001)
+    eps = np.linspace(-1, 1, 81)
+    S = []
+    for e_ in eps:
+        q = t + e_*np.sin(np.pi*t)
+        qd = np.gradient(q, t)
+        S.append(np.trapezoid(0.5*qd**2, t) if hasattr(np, 'trapezoid') else np.sum(0.5*qd**2)*(t[1] - t[0]))
+    a.plot(eps, S, color=BLUE, lw=2, label='S = 0.5 + (pi^2 / 4) eps^2')
+    a.plot([0], [0.5], 'o', color=RED, label='straight line: stationary')
+    a.set_xlabel('epsilon'); a.set_ylabel('action S[q + eps eta]'); a.set_title('Free particle, q(0) = 0, q(1) = 1'); a.legend(fontsize=8)
+    a = ax[1]
+    g, l = 9.81, 1.0
+    dt = 1e-3; ts = np.arange(0, 6, dt)
+    for th0, col in [(0.2, BLUE), (1.5, RED), (2.8, GREEN)]:
+        th, w = th0, 0.0; out = []
+        for _ in ts:
+            out.append(th)
+            w1 = w - 0.5*dt*(g/l)*np.sin(th); th = th + dt*w1; w = w1 - 0.5*dt*(g/l)*np.sin(th)
+        a.plot(ts, np.array(out)/th0, color=col, lw=1.6, label='theta0 = %.1f rad' % th0)
+    a.plot(ts, np.cos(np.sqrt(g/l)*ts), color=GREY, ls='--', lw=1, label='harmonic approximation')
+    a.set_xlabel('t (s)'); a.set_ylabel('theta / theta0'); a.set_title('Pendulum, l = 1 m (numerical)'); a.legend(fontsize=7, loc='lower left')
+    a = ax[2]
+    r = np.linspace(0.3, 5, 400)
+    a.plot(r, -1/r + 1/(2*r**2), color=BLUE, lw=2, label='V_eff = -1/r + l^2 / (2 r^2), l = 1')
+    a.plot(r, -1/r, color=GREY, ls='--', label='gravity alone')
+    a.plot(r, 1/(2*r**2), color=GREY, ls=':', label='centrifugal term')
+    a.plot([1], [-0.5], 'o', color=RED, label='circular orbit')
+    a.set_ylim(-1.5, 1.5); a.set_xlabel('r (units of l^2 / G M m^2)'); a.set_ylabel('energy (dimensionless)')
+    a.set_title('Kepler problem: effective potential'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5014-1-euler-lagrange')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

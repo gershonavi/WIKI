@@ -4486,3 +4486,7 @@ Status: proposed, not yet edited.
 - The constancy of the Burgers vector along a dislocation line is tagged "citation needed"; it is a basic, sourceable result (e.g. Hull and Bacon, Introduction to Dislocations, ch. 1).
 - The theoretical shear strength range (3,000–24,000 MPa for shear moduli of 20,000–150,000 MPa) is given without the formula behind it (Frenkel's estimate τ ≈ G/2π).
 - Status: proposed, not yet edited.
+
+## 1092. Euler–Lagrange equation
+- No errors found.
+- Status: proposed, not yet edited.
