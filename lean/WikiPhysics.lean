@@ -1073,3 +1073,4 @@ import WikiPhysics.FuchsBoundary
 import WikiPhysics.SharvinFormula
 import WikiPhysics.Femtoscopy
 import WikiPhysics.MetricTensor
+import WikiPhysics.LeanProofAssistant
