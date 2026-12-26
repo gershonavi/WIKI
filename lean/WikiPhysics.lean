@@ -1111,3 +1111,4 @@ import WikiPhysics.LatticeQCD
 import WikiPhysics.Anisotropy
 import WikiPhysics.FermiDiracStatistics
 import WikiPhysics.QuantumDegeneracy
+import WikiPhysics.FourierLaw
