@@ -926,3 +926,4 @@ import WikiPhysics.SmoluchowskiEquation
 import WikiPhysics.PhotomagneticEffect
 import WikiPhysics.AcousticOhmLaw
 import WikiPhysics.FokkerPlanckApprox
+import WikiPhysics.BeckerDoring
