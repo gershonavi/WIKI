@@ -983,3 +983,4 @@ import WikiPhysics.ImpurityConduction
 import WikiPhysics.VortexLine
 import WikiPhysics.SelfSimilarFlow
 import WikiPhysics.CoastDown
+import WikiPhysics.Helmholtzian
