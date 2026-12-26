@@ -4076,3 +4076,7 @@ Status: proposed, not yet edited.
 ## 1003. Принцип тождественности
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1004. Динамика точки
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

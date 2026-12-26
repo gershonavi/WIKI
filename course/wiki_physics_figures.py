@@ -47342,6 +47342,40 @@ def _xr04():
     plt.tight_layout()
     save('XR04-1-indistinguishability')
 
+@fig('XR05-1-point-dynamics')
+def _xr05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g = 9.81; vt = 42.78
+    t = np.linspace(0, 15, 300)
+    ax[0].plot(t, vt*np.tanh(g*t/vt), color=BLUE, label='quadratic drag')
+    ax[0].plot(t, g*t, color='gray', ls='--', label='no drag')
+    ax[0].axhline(vt, color=RED, ls=':', label='terminal 42.8 m/s')
+    ax[0].plot([6.42], [0.9*vt], 'ko')
+    ax[0].set_ylim(0, 80); ax[0].set_xlabel('time (s)'); ax[0].set_ylabel('speed (m/s)'); ax[0].set_title('Skydiver'); ax[0].legend(fontsize=8)
+    v0 = 30.0; th = np.pi/4
+    def traj(kind):
+        dt = 1e-3; x, y = 0.0, 0.0; vx, vy = v0*np.cos(th), v0*np.sin(th); X, Y = [x], [y]
+        while y >= 0:
+            v = np.hypot(vx, vy)
+            if kind == 0: ax_, ay_ = 0, -g
+            elif kind == 1: ax_, ay_ = -0.1*vx, -g - 0.1*vy
+            else: ax_, ay_ = -0.004*v*vx, -g - 0.004*v*vy
+            vx += ax_*dt; vy += ay_*dt; x += vx*dt; y += vy*dt; X.append(x); Y.append(y)
+        return X, Y
+    for k, c, l in [(0, 'gray', 'no drag'), (1, GREEN, 'linear drag, b/m = 0.1 /s'), (2, RED, 'quadratic drag, k/m = 0.004 /m')]:
+        X, Y = traj(k); ax[1].plot(X, Y, color=c, label=l)
+    ax[1].set_xlabel('x (m)'); ax[1].set_ylabel('y (m)'); ax[1].set_title('Projectile, 30 m/s at 45 deg'); ax[1].legend(fontsize=8)
+    ph = np.linspace(0, np.pi/2, 100); R = 100
+    ax[2].plot(R*np.cos(ph), R*np.sin(ph), color='black')
+    p0 = np.pi/4; P = np.array([R*np.cos(p0), R*np.sin(p0)])
+    tau = np.array([-np.sin(p0), np.cos(p0)]); n = -P/R
+    ax[2].annotate('', xy=P + 4*1.5*tau, xytext=P, arrowprops=dict(arrowstyle='->', color=BLUE, lw=2)); ax[2].text(*(P + 7*tau + [2, 0]), 'a_t = 1.5', color=BLUE)
+    ax[2].annotate('', xy=P + 4*6.25*n, xytext=P, arrowprops=dict(arrowstyle='->', color=RED, lw=2)); ax[2].text(*(P + 4*6.25*n + [-8, -6]), 'a_n = v^2/R = 6.25', color=RED)
+    ax[2].set_aspect('equal'); ax[2].set_xlim(0, 110); ax[2].set_ylim(0, 110)
+    ax[2].set_xlabel('x (m)'); ax[2].set_ylabel('y (m)'); ax[2].set_title('Natural components of acceleration (m/s^2)')
+    plt.tight_layout()
+    save('XR05-1-point-dynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
