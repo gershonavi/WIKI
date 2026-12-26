@@ -50321,6 +50321,43 @@ def _l5007():
     plt.tight_layout()
     save('L5007-1-isolated-system')
 
+@fig('L5006-1-lead-glass')
+def _l5006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    g = [('soda-lime', 0, 1.52, 2.5), ('lead crystal 24%', 24, 1.545, 2.9), ('full lead crystal 30%', 30, 1.56, 3.1),
+         ('flint F2', 45, 1.62, 3.6), ('dense flint SF5', 55, 1.67, 4.1), ('dense flint SF6', 71, 1.81, 5.2)]
+    pb = [x[1] for x in g]
+    a.plot(pb, [x[2] for x in g], 'o-', color=BLUE, label='refractive index n_d')
+    a2 = a.twinx()
+    a2.plot(pb, [x[3] for x in g], 's--', color=RED, label='density (g/cm^3)')
+    for name, p, n, d in g:
+        a.annotate(name, (p, n), textcoords='offset points', xytext=(4, 6), fontsize=7)
+    a.set_xlabel('PbO content (mass %, approx.)'); a.set_ylabel('refractive index', color=BLUE)
+    a2.set_ylabel('density (g/cm^3)', color=RED); a.set_title('Typical glasses (approximate values)')
+    a2.spines['right'].set_visible(True)
+    a = ax[1]
+    n = np.linspace(1.3, 2.5, 200)
+    a.plot(n, 100*((n - 1)/(n + 1))**2, color=BLUE, lw=2, label='normal-incidence reflectance R (%)')
+    a.plot([1.52, 1.7, 2.42], [100*((x - 1)/(x + 1))**2 for x in [1.52, 1.7, 2.42]], 'o', color=INK)
+    for x, lab in [(1.52, 'glass'), (1.7, 'lead crystal'), (2.42, 'diamond')]:
+        a.annotate(lab, (x, 100*((x - 1)/(x + 1))**2), textcoords='offset points', xytext=(-10, 8), fontsize=8)
+    a2 = a.twinx()
+    a2.plot(n, np.degrees(np.arcsin(1/n)), color=GREEN, lw=2, ls='--', label='critical angle (deg)')
+    a2.spines['right'].set_visible(True)
+    a.set_xlabel('refractive index n'); a.set_ylabel('reflectance (%)', color=BLUE); a2.set_ylabel('critical angle (deg)', color=GREEN)
+    a.set_title('Fresnel reflection and total internal reflection')
+    a = ax[2]
+    n = np.linspace(1.3, 2.0, 200)
+    gam = n/np.sqrt(n**2 - 1)
+    for m, lab, col in [(0.511, 'electron', BLUE), (105.66, 'muon', RED), (139.57, 'pion', GREEN)]:
+        a.semilogy(n, (gam - 1)*m, color=col, lw=2, label=lab)
+    a.axvline(1.65, color=GREY, ls='--', lw=1, label='lead glass, n = 1.65')
+    a.set_xlabel('refractive index n'); a.set_ylabel('threshold kinetic energy (MeV)')
+    a.set_title('Cherenkov threshold'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5006-1-lead-glass')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

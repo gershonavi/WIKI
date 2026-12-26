@@ -4343,3 +4343,7 @@ Status: proposed, not yet edited.
 ## 1062. Isolated system
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1063. Lead glass
+- No errors found.
+- Status: proposed, not yet edited.
