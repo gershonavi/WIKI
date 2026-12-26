@@ -126,12 +126,12 @@ theorem saha_root (S : ℝ) (hS : 0 ≤ S) :
 theorem saha_example :
     (0.8074 : ℝ) < (-3.3866 + sqrt (3.3866 ^ 2 + 4 * 3.3866)) / 2 ∧
     (-3.3866 + sqrt (3.3866 ^ 2 + 4 * 3.3866)) / 2 < (0.8076 : ℝ) := by
-  have hv : (3.3866 : ℝ) ^ 2 + 4 * 3.3866 = 25.01591956 := by norm_num
+  have hv : (3.3866 : ℝ) ^ 2 + 4 * 3.3866 = 25.01545956 := by norm_num
   rw [hv]
-  have lo : (5.0015 : ℝ) < sqrt 25.01591956 := by
+  have lo : (5.0015 : ℝ) < sqrt 25.01545956 := by
     rw [show (5.0015 : ℝ) = sqrt (5.0015 ^ 2) from (sqrt_sq (by norm_num)).symm]
     exact sqrt_lt_sqrt (by norm_num) (by norm_num)
-  have hi : sqrt 25.01591956 < (5.0017 : ℝ) := by
+  have hi : sqrt 25.01545956 < (5.0017 : ℝ) := by
     rw [show (5.0017 : ℝ) = sqrt (5.0017 ^ 2) from (sqrt_sq (by norm_num)).symm]
     exact sqrt_lt_sqrt (by norm_num) (by norm_num)
   constructor <;> linarith
