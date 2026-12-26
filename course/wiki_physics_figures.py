@@ -45886,6 +45886,45 @@ def _xj64():
     plt.tight_layout()
     save('XJ64-1-balmer-decrement')
 
+@fig('XO01-1-dispersion-measure')
+def _xo01():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    K = 4148.808
+    nu = np.linspace(300, 2000, 400)
+    for dm, cc in [(10, GREEN), (56.77, BLUE), (375, RED), (1000, ORANGE)]:
+        ax[0].semilogy(nu, K*dm/nu**2*1e3, color=cc, label='DM = %g pc/cm^3' % dm)
+    ax[0].plot([400, 1400], [K*56.77/400**2*1e3, K*56.77/1400**2*1e3], 'o', color=BLUE)
+    ax[0].text(450, 1600, 'Crab: 1.47 s at 400 MHz', fontsize=8)
+    ax[0].set_xlabel('frequency (MHz)'); ax[0].set_ylabel('delay relative to infinite frequency (ms)')
+    ax[0].set_title('Dispersive delay, dt = k DM / nu^2'); ax[0].legend(fontsize=8)
+    chans = np.linspace(400, 800, 24)
+    t = np.linspace(0, 2.0, 800)
+    P = 0.0337
+    for i, f in enumerate(chans):
+        d = K*56.77/f**2 - K*56.77/800**2
+        prof = np.zeros_like(t)
+        for n in [0]:
+            prof += np.exp(-0.5*((t - 0.05 - d - n*P)/0.0015)**2)
+        ax[1].plot(t, i + 0.8*prof, color=BLUE, lw=0.8)
+        prof2 = np.exp(-0.5*((t - 0.05)/0.0015)**2)
+        ax[1].plot(t + 2.2, i + 0.8*prof2, color=RED, lw=0.8)
+    ax[1].set_yticks([0, 11, 23]); ax[1].set_yticklabels(['400', '600', '800'])
+    ax[1].set_xticks([0, 1, 2.2, 3.2]); ax[1].set_xticklabels(['0', '1 s', '0', '1 s'])
+    ax[1].set_ylabel('channel frequency (MHz)')
+    ax[1].set_title('One pulse, DM = 56.77: raw (blue), dedispersed (red)')
+    H0 = 67.7e3/3.0857e22; G = 6.674e-11; mp = 1.6726e-27; c_ = 2.998e8
+    Ob, Om, OL = 0.049, 0.31, 0.69
+    pref = 3*c_*H0*Ob*0.84*(7/8)/(8*np.pi*G*mp)/3.0857e22
+    zz = np.linspace(0, 3, 100)
+    DMc = [pref*quad(lambda x: (1 + x)/np.sqrt(Om*(1 + x)**3 + OL), 0, z)[0] for z in zz]
+    ax[2].plot(zz, DMc, color=BLUE, label='Macquart relation (mean, cosmic part)')
+    ax[2].plot(zz, 1000*zz, color=GREY, ls='--', label='1000 z')
+    ax[2].set_xlabel('redshift z'); ax[2].set_ylabel('DM_cosmic (pc cm^-3)')
+    ax[2].set_title('Fast radio bursts weigh the baryons'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XO01-1-dispersion-measure')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

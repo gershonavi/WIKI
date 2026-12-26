@@ -3896,3 +3896,7 @@ Status: proposed, not yet edited.
 ## 958. Бальмеровский декремент
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 959. Мера дисперсии
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
