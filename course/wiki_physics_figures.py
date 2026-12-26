@@ -48646,6 +48646,79 @@ def _xs05():
     plt.tight_layout()
     save('XS05-1-electron-heat-capacity')
 
+@fig('XV03-1-wien-constant')
+def _xv03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hP, cL, kB_ = 6.62607015e-34, 299792458.0, 1.380649e-23
+    b = 2.897771955e-3
+    # (a) Planck curves per unit wavelength, peaks on lambda T = b
+    a = ax[0]
+    lam = np.linspace(0.1e-6, 3.0e-6, 800)
+    for T, col in [(3000, RED), (4000, ORANGE), (5000, GREEN), (5772, BLUE)]:
+        x = hP * cL / (lam * kB_ * T)
+        B = 2 * hP * cL ** 2 / lam ** 5 / np.expm1(x)
+        a.plot(lam * 1e6, B / 1e13, color=col, lw=2, label='T = %d K' % T)
+        lm = b / T
+        Bm = 2 * hP * cL ** 2 / lm ** 5 / np.expm1(hP * cL / (lm * kB_ * T))
+        a.plot(lm * 1e6, Bm / 1e13, 'o', color=col, ms=5)
+    TT = np.linspace(2500, 6500, 200)
+    lmT = b / TT
+    Bmax = 2 * hP * cL ** 2 / lmT ** 5 / np.expm1(hP * cL / (b * kB_))
+    a.plot(lmT * 1e6, Bmax / 1e13, color='gray', ls='--', lw=1.2, label='peaks: lambda_max = b / T')
+    a.set_xlabel('wavelength (micrometres)')
+    a.set_ylabel('spectral radiance B_lambda (10^13 W m^-3 sr^-1)')
+    a.set_title('(a) Wien displacement: lambda_max T = b')
+    a.legend(fontsize=8, loc='upper right')
+    a.set_xlim(0, 3.0)
+    a.set_ylim(0, 2.8)
+    # (b) graphical solution of n (1 - exp(-x)) = x
+    bb = ax[1]
+    xx = np.linspace(0, 6.5, 400)
+    bb.plot(xx, xx, color='gray', lw=1.4, label='y = x')
+    bb.plot(xx, 5 * (1 - np.exp(-xx)), color=BLUE, lw=2.2, label='y = 5 (1 - exp(-x)): per wavelength')
+    bb.plot(xx, 3 * (1 - np.exp(-xx)), color=RED, lw=2.2, label='y = 3 (1 - exp(-x)): per frequency')
+    bb.plot(xx, 4 * (1 - np.exp(-xx)), color=GREEN, lw=1.4, ls='--', label='y = 4 (1 - exp(-x)): per log interval')
+    for xr, col in [(4.965114, BLUE), (2.821439, RED), (3.920690, GREEN)]:
+        bb.plot(xr, xr, 'o', color=col, ms=7)
+        bb.annotate('%.6f' % xr, (xr, xr), xytext=(8, -16), textcoords='offset points', fontsize=9, color=col)
+    # cobweb of the iteration from x0 = 5 for n = 3 (slower convergence)
+    xc = 5.0
+    for i in range(6):
+        yn = 3 * (1 - np.exp(-xc))
+        bb.plot([xc, xc], [xc, yn], color=RED, lw=0.7, alpha=0.6)
+        bb.plot([xc, yn], [yn, yn], color=RED, lw=0.7, alpha=0.6)
+        xc = yn
+    bb.set_xlabel('x = h c / (lambda k T)  or  h nu / (k T)')
+    bb.set_ylabel('y')
+    bb.set_title('(b) The transcendental equations and their roots')
+    bb.legend(fontsize=8, loc='upper left')
+    bb.set_xlim(0, 6.5)
+    bb.set_ylim(0, 6.5)
+    # (c) the Sun: the same spectrum per wavelength and per frequency peaks at different places
+    c = ax[2]
+    T = 5772.0
+    lam = np.linspace(0.1e-6, 3.0e-6, 800)
+    x = hP * cL / (lam * kB_ * T)
+    Bl = 2 * hP * cL ** 2 / lam ** 5 / np.expm1(x)
+    nu = cL / lam
+    Bn = 2 * hP * nu ** 3 / cL ** 2 / np.expm1(x)
+    c.plot(lam * 1e9, Bl / Bl.max(), color=BLUE, lw=2.2, label='per unit wavelength, B_lambda')
+    c.plot(lam * 1e9, Bn / Bn.max(), color=RED, lw=2.2, label='per unit frequency, B_nu')
+    c.axvline(b / T * 1e9, color=BLUE, ls=':', lw=1.2)
+    c.axvline(cL / (5.878925757e10 * T) * 1e9, color=RED, ls=':', lw=1.2)
+    c.text(b / T * 1e9 + 15, 0.08, '502 nm', color=BLUE, fontsize=9)
+    c.text(cL / (5.878925757e10 * T) * 1e9 + 15, 0.08, '883 nm', color=RED, fontsize=9)
+    c.axvspan(380, 750, color=GREEN, alpha=0.08)
+    c.text(565, 1.04, 'visible', ha='center', fontsize=8, color=GREEN)
+    c.set_xlabel('wavelength (nm)')
+    c.set_ylabel('normalised spectral radiance')
+    c.set_title('(c) Sun at 5772 K: two different peaks')
+    c.legend(fontsize=8, loc='upper right')
+    c.set_xlim(100, 3000)
+    c.set_ylim(0, 1.12)
+    plt.tight_layout()
+    save('XV03-1-wien-constant')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4168,3 +4168,7 @@ Status: proposed, not yet edited.
 ## 1026. Теплоёмкость электронного газа
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1027. Постоянная Вина
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
