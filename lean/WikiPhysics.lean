@@ -981,3 +981,4 @@ import WikiPhysics.HubbleTension
 import WikiPhysics.NuclearParamagnetism
 import WikiPhysics.ImpurityConduction
 import WikiPhysics.VortexLine
+import WikiPhysics.SelfSimilarFlow
