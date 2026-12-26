@@ -50241,6 +50241,53 @@ def _l2005():
     plt.tight_layout()
     save('L2005-1-larmor')
 
+@fig('L4003-1-reflection')
+def _l4003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def fres(n1, n2, th):
+        s = n1 * np.sin(th) / n2
+        ct = np.sqrt(1 - s.astype(complex)**2)
+        ci = np.cos(th)
+        rs = (n1 * ci - n2 * ct) / (n1 * ci + n2 * ct)
+        rp = (n2 * ci - n1 * ct) / (n2 * ci + n1 * ct)
+        return np.abs(rs)**2, np.abs(rp)**2
+    th = np.linspace(0, np.pi / 2 - 1e-4, 900); deg = np.degrees(th)
+    Rs, Rp = fres(1.0, 1.5, th)
+    ax[0].plot(deg, Rs, color=BLUE, lw=2, label='R_s (s-polarised)')
+    ax[0].plot(deg, Rp, color=RED, lw=2, label='R_p (p-polarised)')
+    ax[0].plot(deg, (Rs + Rp) / 2, color=INK, lw=1.2, ls='--', label='unpolarised')
+    thB = np.degrees(np.arctan(1.5))
+    ax[0].plot(thB, 0, 'ko'); ax[0].text(thB - 18, 0.08, 'Brewster angle %.1f deg' % thB, fontsize=8)
+    ax[0].text(2, 0.06, 'normal incidence: 4 %', fontsize=8)
+    ax[0].set_xlabel('angle of incidence (deg)'); ax[0].set_ylabel('reflectance')
+    ax[0].set_title('Air to glass (n = 1.5): Fresnel equations'); ax[0].legend(fontsize=8, loc='upper left')
+    ax[0].set_xlim(0, 90); ax[0].set_ylim(0, 1)
+    Rs, Rp = fres(1.5, 1.0, th)
+    ax[1].plot(deg, Rs, color=BLUE, lw=2, label='R_s')
+    ax[1].plot(deg, Rp, color=RED, lw=2, label='R_p')
+    thc = np.degrees(np.arcsin(1 / 1.5)); thB2 = np.degrees(np.arctan(1 / 1.5))
+    ax[1].axvspan(thc, 90, color='0.9', zorder=0)
+    ax[1].text(thc + 2, 0.5, 'total internal\nreflection\nabove %.1f deg' % thc, fontsize=8)
+    ax[1].plot(thB2, 0, 'ko'); ax[1].text(thB2 - 22, 0.08, 'Brewster %.1f deg' % thB2, fontsize=8)
+    ax[1].set_xlabel('angle of incidence (deg)'); ax[1].set_ylabel('reflectance')
+    ax[1].set_title('Glass to air: internal reflection'); ax[1].legend(fontsize=8, loc='upper left')
+    ax[1].set_xlim(0, 90); ax[1].set_ylim(0, 1.03)
+    # panel 3: quarter-wave antireflection coating
+    lam = np.linspace(400, 800, 400); lam0 = 550.0; ns = 1.52
+    R0 = ((ns - 1) / (ns + 1))**2 * np.ones_like(lam)
+    ax[2].plot(lam, 100 * R0, color=INK, lw=2, label='uncoated glass, n = 1.52')
+    for n1, col, lab in [(1.38, BLUE, 'MgF2 quarter-wave, n = 1.38'), (np.sqrt(ns), GREEN, 'ideal, n = sqrt(1.52) = 1.233')]:
+        d = lam0 / (4 * n1); delta = 2 * np.pi * n1 * d / lam
+        r01 = (1 - n1) / (1 + n1); r12 = (n1 - ns) / (n1 + ns)
+        r = (r01 + r12 * np.exp(-2j * delta)) / (1 + r01 * r12 * np.exp(-2j * delta))
+        ax[2].plot(lam, 100 * np.abs(r)**2, color=col, lw=2, label=lab)
+    ax[2].axvline(lam0, color='0.6', lw=0.8, ls=':')
+    ax[2].set_xlabel('wavelength (nm)'); ax[2].set_ylabel('reflectance (%)')
+    ax[2].set_title('Destructive interference of two reflections'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(0, 5)
+    plt.tight_layout()
+    save('L4003-1-reflection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

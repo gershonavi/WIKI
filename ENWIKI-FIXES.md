@@ -4334,3 +4334,8 @@ Status: proposed, not yet edited.
 - Section "Issues and implications / Radiation reaction": the statement that the resolution of the runaway solutions is that there is no true self-force and that the effect is simply a reduced acceleration is presented as settled, without a source; the standard treatments (Landau–Lifshitz reduction of order, or the quantum-electrodynamical resolution below the time scale 2r_e/3c) should be cited instead.
 - The sentence "Its nonrelativistic reduction reduces to Larmor's original formula" is redundant ("reduction reduces").
 - Status: proposed, not yet edited.
+
+## 1061. Reflection (physics)
+- References: the citation "M. Iona (1982)" carries the bibcode 1982PhTea..20..278G; the final letter of a bibcode is the first author's initial, so either the author or the bibcode is wrong and should be checked.
+- Section "Other types of reflection" (radio): "reflection of VHF and higher frequencies is important for radio transmission" is misleading as worded; long-distance sky-wave propagation relies on ionospheric reflection, which works mainly below the VHF band. At VHF and above, reflections matter mainly for multipath and radar.
+- Status: proposed, not yet edited.
