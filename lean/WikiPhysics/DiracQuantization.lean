@@ -51,13 +51,17 @@ theorem energy_in_field :
     h / e / (4 * Real.pi * 1e-7) / 1.602176634e-10 < 20.6 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
-  have hp : 0 < 4 * Real.pi * 1e-7 := by positivity
-  have hf := dirac_flux
-  unfold h e at *
-  rw [div_div, div_div]
-  have hd : 0 < 4 * Real.pi * 1e-7 * 1.602176634e-10 := by positivity
+  have hp : 0 < Real.pi := Real.pi_pos
+  have e1 : h / e / (4 * Real.pi * 1e-7) / 1.602176634e-10 =
+      (h / e / (4 * 1e-7 * 1.602176634e-10)) / Real.pi := by
+    field_simp
+  have k1 : (64.53 : ℝ) < h / e / (4 * 1e-7 * 1.602176634e-10) := by
+    unfold h e; rw [lt_div_iff₀ (by norm_num)]; rw [lt_div_iff₀ (by norm_num)]; norm_num
+  have k2 : h / e / (4 * 1e-7 * 1.602176634e-10) < (64.54 : ℝ) := by
+    unfold h e; rw [div_lt_iff₀ (by norm_num)]; rw [div_lt_iff₀ (by norm_num)]; norm_num
+  rw [e1]
   constructor
-  · rw [lt_div_iff₀ hd]; nlinarith
-  · rw [div_lt_iff₀ hd]; nlinarith
+  · rw [lt_div_iff₀ hp]; nlinarith
+  · rw [div_lt_iff₀ hp]; nlinarith
 
 end WikiPhysics.DiracQuantization
