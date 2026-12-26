@@ -44664,6 +44664,24 @@ def _xj55():
     plt.tight_layout()
     save('XJ55-1-moller-formula')
 
+@fig('XL17-1-transverse-field')
+def _xl17():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    k = np.array([1, 1]) / np.sqrt(2); F = np.array([1.0, 0.0])
+    Fl = k * (k @ F); Ft = F - Fl
+    for v, c, lab in [(k * 1.3, 'k', 'k direction'), (F, BLUE, 'F = (1, 0, 0)'), (Fl, RED, 'longitudinal (1/2, 1/2, 0)'), (Ft, GREEN, 'transverse (1/2, -1/2, 0)')]:
+        A.annotate('', xy=v, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=c, lw=2)); A.plot([], [], color=c, lw=2, label=lab)
+    A.plot([Fl[0], F[0]], [Fl[1], F[1]], color='gray', ls=':')
+    A.set_xlim(-0.3, 1.3); A.set_ylim(-0.8, 1.1); A.set_aspect('equal'); A.legend(fontsize=8, loc='lower left'); A.set_title('Splitting F(k) along and across k')
+    x, y = np.meshgrid(np.linspace(-2, 2, 15), np.linspace(-2, 2, 15))
+    ax[1].quiver(x, y, x, y, color=RED, alpha=0.7)
+    ax[1].set_title('Longitudinal example: F = r (curl-free)'); ax[1].set_aspect('equal'); ax[1].set_xticks([]); ax[1].set_yticks([])
+    ax[2].quiver(x, y, -y, x, color=GREEN, alpha=0.7)
+    ax[2].set_title('Transverse example: F = z x r (divergence-free)'); ax[2].set_aspect('equal'); ax[2].set_xticks([]); ax[2].set_yticks([])
+    plt.tight_layout()
+    save('XL17-1-transverse-field')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

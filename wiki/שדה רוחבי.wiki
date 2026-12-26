@@ -1,0 +1,43 @@
+'''שדה רוחבי''' (ברוסית: '''Поперечное поле'''; באנגלית: '''transverse field''') הוא החלק של [[שדה וקטורי]] שה[[דיברגנץ]] שלו אפס (<math>\nabla\cdot\mathbf F_\perp = 0</math>); השלמתו היא ה'''שדה האורכי''', שה[[רוטור]] שלו אפס (<math>\nabla\times\mathbf F_\parallel = 0</math>). השמות באים מהתמונה ב[[התמרת פורייה|מרחב פורייה]]: בכל רכיב גל <math>e^{i\mathbf k\cdot\mathbf r}</math>, החלק הרוחבי ניצב לווקטור הגל <math>\mathbf k</math> (<math>\mathbf k\cdot\mathbf F_\perp = 0</math>), והחלק האורכי מקביל לו. לפי [[פירוק הלמהולץ]], כל שדה וקטורי שדועך מספיק מהר באינסוף מתפרק באופן יחיד לסכום כזה. באלקטרודינמיקה, הפירוק חשוב משום שהוא מפריד את החלק של [[שדה חשמלי|השדה החשמלי]] שקובע [[חוק קולון]] (החלק האורכי, שנקבע מיידית לפי המטענים) מהחלק שמתפשט כגל (החלק הרוחבי). השדה המגנטי הוא תמיד רוחבי (<math>\nabla\cdot\mathbf B = 0</math>), ו[[קרינה אלקטרומגנטית|גלים אלקטרומגנטיים]] בריק הם רוחביים לגמרי — ולכן יש להם רק שתי [[קיטוב (גלים)|קיטובים]]. בפלזמה, לעומת זאת, יש גם גלים אורכיים ([[גל לנגמיור|גלי לנגמיור]]).
+
+[[קובץ:XL17-1-transverse-field.svg|ממוזער|900px|משמאל: הפירוק של וקטור פורייה F = (1, 0, 0) עבור k בכיוון (1, 1, 0): חלק אורכי (1/2, 1/2, 0) לאורך k, וחלק רוחבי (1/2, −1/2, 0) ניצב לו — הדוגמה המחושבת בערך. במרכז: דוגמה לשדה אורכי (חסר רוטור), F = r. מימין: דוגמה לשדה רוחבי (חסר דיברגנץ), שדה של סיבוב.]]
+
+== הפירוק במרחב פורייה ==
+'''צעד 1 — רכיב פורייה.''' נכתוב <math>\mathbf F(\mathbf r) = \int\tilde{\mathbf F}(\mathbf k)e^{i\mathbf k\cdot\mathbf r}d^3k/(2\pi)^3</math>. במרחב פורייה הנגזרות הופכות לכפל: <math>\nabla\cdot\to i\mathbf k\cdot</math> ו-<math>\nabla\times\to i\mathbf k\times</math>.
+'''צעד 2 — ההטלה.''' לכל <math>\mathbf k\ne0</math>, עם <math>\hat{\mathbf k} = \mathbf k/k</math>:
+:<math>\tilde{\mathbf F}_\parallel = \hat{\mathbf k}(\hat{\mathbf k}\cdot\tilde{\mathbf F}),\qquad\tilde{\mathbf F}_\perp = \tilde{\mathbf F} - \hat{\mathbf k}(\hat{\mathbf k}\cdot\tilde{\mathbf F}).</math>
+'''צעד 3 — בדיקה.''' <math>\mathbf k\cdot\tilde{\mathbf F}_\perp = \mathbf k\cdot\tilde{\mathbf F} - k(\hat{\mathbf k}\cdot\tilde{\mathbf F}) = 0</math>, ולכן <math>\nabla\cdot\mathbf F_\perp = 0</math>. ו-<math>\mathbf k\times\tilde{\mathbf F}_\parallel = 0</math> (מכפלה וקטורית של וקטורים מקבילים), ולכן <math>\nabla\times\mathbf F_\parallel = 0</math>.
+'''צעד 4 — אופרטור ההטלה.''' ברכיבים: <math>(\tilde F_\perp)_i = P_{ij}\tilde F_j</math> עם <math>P_{ij} = \delta_{ij} - k_ik_j/k^2</math>. זהו אופרטור הטלה: <math>P^2 = P</math> (הטלה כפולה לא משנה דבר), והעקבה שלו <math>3 - k^2/k^2 = 2</math> — מספר הכיוונים הרוחביים, כלומר שני קיטובים של האור.
+'''דוגמה מחושבת:''' <math>\mathbf k = (1, 1, 0)</math> ו-<math>\tilde{\mathbf F} = (1, 0, 0)</math>. <math>\mathbf k\cdot\tilde{\mathbf F} = 1</math> ו-<math>k^2 = 2</math>, ולכן <math>\tilde{\mathbf F}_\parallel = \frac12(1, 1, 0) = (\frac12, \frac12, 0)</math>, ו-<math>\tilde{\mathbf F}_\perp = (1, 0, 0) - (\frac12, \frac12, 0) = (\frac12, -\frac12, 0)</math>. בדיקה: <math>\mathbf k\cdot\tilde{\mathbf F}_\perp = \frac12 - \frac12 = 0</math>, כנדרש, ו-<math>\tilde{\mathbf F}_\parallel\cdot\tilde{\mathbf F}_\perp = \frac14 - \frac14 = 0</math>: שני החלקים ניצבים זה לזה.
+
+== הפירוק במרחב הרגיל ==
+החלק האורכי הוא גרדיאנט של פוטנציאל סקלרי, והחלק הרוחבי הוא רוטור של פוטנציאל וקטורי:
+:<math>\mathbf F = -\nabla\Phi + \nabla\times\mathbf W,\qquad\Phi(\mathbf r) = \frac1{4\pi}\int\frac{\nabla'\cdot\mathbf F(\mathbf r')}{|\mathbf r - \mathbf r'|}dV',\qquad\mathbf W(\mathbf r) = \frac1{4\pi}\int\frac{\nabla'\times\mathbf F(\mathbf r')}{|\mathbf r - \mathbf r'|}dV'.</math>
+'''גזירה:''' ניקח את הזהות <math>\nabla^2\frac{1}{|\mathbf r - \mathbf r'|} = -4\pi\delta^3(\mathbf r - \mathbf r')</math>, ונכתוב <math>\mathbf F = -\nabla^2\mathbf G</math> עם <math>\mathbf G = \frac1{4\pi}\int\mathbf F(\mathbf r')/|\mathbf r - \mathbf r'|\,dV'</math>. לפי הזהות <math>\nabla^2\mathbf G = \nabla(\nabla\cdot\mathbf G) - \nabla\times(\nabla\times\mathbf G)</math>, מתקבל <math>\mathbf F = -\nabla(\nabla\cdot\mathbf G) + \nabla\times(\nabla\times\mathbf G)</math>, ובהעברת הנגזרות לתוך האינטגרל מקבלים את הנוסחאות שלמעלה.
+'''אי-מקומיות:''' גם כשהשדה <math>\mathbf F</math> מרוכז באזור קטן, החלקים האורכי והרוחבי שלו משתרעים על כל המרחב (דועכים כמו <math>1/r^3</math>). פונקציית הדלתא הרוחבית <math>\delta^\perp_{ij}(\mathbf r) = \int P_{ij}(\mathbf k)e^{i\mathbf k\cdot\mathbf r}d^3k/(2\pi)^3</math> אינה מקומית, אף על פי שסכומה עם החלק האורכי, <math>\delta_{ij}\delta^3(\mathbf r)</math>, מקומי.
+
+== השדה הרוחבי באלקטרודינמיקה ==
+'''צעד 1 — השדה החשמלי.''' לפי [[חוק גאוס]], <math>\nabla\cdot\mathbf E = \rho/\varepsilon_0</math>. רק החלק האורכי תורם לדיברגנץ, ולכן <math>\mathbf E_\parallel</math> נקבע לגמרי, '''ובאותו רגע''', ממיקומי המטענים: זהו שדה קולון המיידי <math>\mathbf E_\parallel = -\nabla\phi_C</math>.
+'''צעד 2 — כיול קולון.''' בכיול שבו <math>\nabla\cdot\mathbf A = 0</math>, הפוטנציאל הווקטורי רוחבי, <math>\mathbf E_\perp = -\partial\mathbf A/\partial t</math>, ו-<math>\mathbf A</math> מקיים משוואת גלים שמקורה <math>\mathbf J_\perp</math> — הזרם הרוחבי. לכן '''רק הזרם הרוחבי יוצר קרינה''', והחלק הרוחבי הוא שמתאר את הפוטונים בקוונטיזציה של השדה.
+'''צעד 3 — סיבתיות.''' נראה שהחלק האורכי "מיידי" ומפר את היחסות; אבל גם <math>\mathbf J_\perp</math> אינו מקומי, ושני החלקים האי-סיבתיים מתבטלים בשדה הכולל, שמתנהג תמיד לפי [[פוטנציאלים מושהים|הפוטנציאלים המושהים]].
+'''דוגמה — גל מישורי:''' בגל <math>\mathbf E = E_0\hat{\mathbf x}\cos(kz - \omega t)</math>, <math>\mathbf k = k\hat{\mathbf z}</math> ניצב ל-<math>\mathbf E</math>, ולכן הגל רוחבי לגמרי. בתווך שבו <math>\varepsilon(\omega,k) = 0</math> (פלזמה ב-<math>\omega\approx\omega_p</math>) יכול להתקיים גל '''אורכי''', שבו <math>\mathbf E\parallel\mathbf k</math> ואין לו שדה מגנטי.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/TransverseField.lean TransverseField.lean]. '''אין בקובץ אקסיומה ניסיונית''': מוכחת האלגברה של הפירוק. מוכח: שהחלק הרוחבי <math>\mathbf F - (\mathbf k\cdot\mathbf F/k^2)\mathbf k</math> ניצב ל-k; שהטלה כפולה אינה משנה (המקדם האורכי של החלק הרוחבי הוא אפס); שעקבת אופרטור ההטלה היא 2; ואת המספרים בדוגמה.
+
+== ראו גם ==
+* [[פירוק הלמהולץ]]
+* [[שדה וקטורי]]
+* [[כיול (פיזיקה)]]
+* [[פוטנציאלים מושהים]]
+* [[אלקטרודינמיקה של פלזמה]]
+* [[קיטוב (גלים)]]
+
+== ביבליוגרפיה ==
+* C. Cohen-Tannoudji, J. Dupont-Roc, G. Grynberg, ''Photons and Atoms: Introduction to Quantum Electrodynamics'', Wiley, 1989, ch. I.
+* J. D. Jackson, "From Lorenz to Coulomb and other explicit gauge transformations", ''American Journal of Physics'' 70, 917 (2002).
+* G. B. Arfken, H. J. Weber, F. E. Harris, ''Mathematical Methods for Physicists'', 7th ed., Academic Press, 2013, §3.9.
+* Л. Д. Ландау, Е. М. Лифшиц, ''Теория поля'', §46, §52.
+
+[[קטגוריה:אלקטרומגנטיות]]
+[[קטגוריה:אנליזה וקטורית]]
