@@ -46349,6 +46349,31 @@ def _xj68():
     plt.tight_layout()
     save('XJ68-1-fermion-masses')
 
+@fig('XL33-1-du-buat-paradox')
+def _xl33():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.add_patch(plt.Circle((1, 2.2), 0.3, color='gray')); A.annotate('', xy=(0.2, 2.2), xytext=(0.6, 2.2), arrowprops=dict(arrowstyle='<-', color='k', lw=2))
+    A.text(0.0, 2.7, 'body towed through still water', fontsize=8)
+    A.add_patch(plt.Circle((1, 0.7), 0.3, color='gray'))
+    for yy in np.linspace(0.2, 1.2, 6):
+        A.annotate('', xy=(0.5, yy + 0.03 * np.sin(9 * yy)), xytext=(-0.3, yy), arrowprops=dict(arrowstyle='->', color=BLUE))
+    A.text(0.0, 1.35, 'fixed body in a (turbulent) stream', fontsize=8)
+    A.set_xlim(-0.5, 2); A.set_ylim(0, 3); A.axis('off'); A.set_title('Same relative speed, different force')
+    Re = np.logspace(4, 6.5, 400)
+    def cd(Re, Rc):
+        return 0.47 - 0.37 / (1 + np.exp(-(np.log10(Re) - np.log10(Rc)) * 12)) + 0.05 * (Re / Rc > 1) * np.log10(np.maximum(Re / Rc, 1))
+    ax[1].semilogx(Re, cd(Re, 3.5e5), color=BLUE, lw=2, label='quiet stream (crisis near 3.5e5)')
+    ax[1].semilogx(Re, cd(Re, 8e4), color=RED, lw=2, label='turbulent stream (crisis earlier)')
+    ax[1].axvline(1e5, color='gray', ls=':'); ax[1].text(1.1e5, 0.3, 'sphere 10 cm at 1 m/s in water', fontsize=8)
+    ax[1].set_xlabel('Reynolds number'); ax[1].set_ylabel('drag coefficient (schematic)'); ax[1].set_title('Sphere drag: free-stream turbulence matters'); ax[1].legend(fontsize=8)
+    I = np.linspace(0, 0.3, 100)
+    ax[2].plot(I * 100, 100 * I**2, color=GREEN, lw=2)
+    ax[2].plot([10], [1], 'ko'); ax[2].text(11, 1.5, '10 %: +1 %', fontsize=8)
+    ax[2].set_xlabel('turbulence intensity I (%)'); ax[2].set_ylabel('extra mean dynamic pressure (%)'); ax[2].set_title('<(U+u)^2> = U^2 (1 + I^2)')
+    plt.tight_layout()
+    save('XL33-1-du-buat-paradox')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

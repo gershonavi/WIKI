@@ -3952,3 +3952,7 @@ Status: proposed, not yet edited.
 ## 972. Проблема иерархии фермионных масс
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 973. Парадокс Дюбюа
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
