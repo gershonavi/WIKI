@@ -44007,6 +44007,37 @@ def _xm07():
     plt.tight_layout()
     save('XM07-1-optoacoustics')
 
+@fig('XL11-1-recombination-radiation')
+def _xl11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    for n in range(1, 6):
+        E = -13.6 / n**2
+        A.hlines(E, 0, 1, color='k', lw=1.5); A.text(1.02, E - 0.2, 'n = %d (%.2f eV)' % (n, E), fontsize=8)
+    A.fill_between([0, 1], 0, 4, color=BLUE, alpha=0.12); A.text(0.05, 3.2, 'free electrons (continuum)', fontsize=8, color=BLUE)
+    for x0, Ek, n, c in [(0.2, 1.0, 1, RED), (0.45, 2.0, 2, GREEN), (0.7, 0.5, 2, 'purple')]:
+        A.annotate('', xy=(x0, -13.6 / n**2), xytext=(x0, Ek), arrowprops=dict(arrowstyle='->', color=c, lw=1.5))
+    A.set_xlim(0, 1.6); A.set_ylim(-14.5, 4); A.set_xticks([]); A.set_ylabel('energy (eV)'); A.set_title('Free-bound transitions in hydrogen')
+    hv = np.linspace(1.5, 25, 2000); kT = 1.0
+    spec = np.zeros_like(hv)
+    for n in range(1, 8):
+        chi = 13.6 / n**2
+        m = hv > chi
+        spec[m] += (1 / n**3) * np.exp(-(hv[m] - chi) / kT) / hv[m]
+    ax[1].semilogy(1239.84 / hv, spec, color=RED, lw=1.5)
+    for lam, lab in [(91.2, 'Lyman edge'), (364.6, 'Balmer edge'), (820.4, 'Paschen edge')]:
+        ax[1].axvline(lam, color='gray', ls=':'); ax[1].text(lam * 1.03, 1e-3, lab, fontsize=8, rotation=90)
+    ax[1].set_xscale('log'); ax[1].set_ylim(1e-7, 3); ax[1].tick_params(axis='x', which='minor', labelbottom=False); ax[1].set_xticks([100, 200, 400, 800]); ax[1].set_xticklabels(['100', '200', '400', '800']); ax[1].set_xlabel('wavelength (nm)'); ax[1].set_ylabel('emissivity (arb., kT = 1 eV)')
+    ax[1].set_title('Recombination continuum with edges')
+    nn = np.logspace(0, 4, 200)
+    for Q, c in [(1e48, BLUE), (1e49, RED), (1e50, GREEN)]:
+        R = (3 * Q / (4 * np.pi * nn**2 * 2.6e-13))**(1 / 3) / 3.086e18
+        ax[2].loglog(nn, R, color=c, lw=2, label='Q = %.0e photons/s' % Q)
+    ax[2].plot([100], [3.15], 'ko'); ax[2].text(120, 3.6, 'O star, n = 100: 3.15 pc', fontsize=8)
+    ax[2].set_xlabel('gas density (cm^-3)'); ax[2].set_ylabel('Stromgren radius (pc)'); ax[2].set_title('Ionization-recombination balance'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL11-1-recombination-radiation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

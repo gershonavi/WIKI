@@ -3632,3 +3632,7 @@ Status: proposed, not yet edited.
 ## 892. Оптоакустика
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: no edit proposed.
+
+## 893. Рекомбинационное излучение
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
