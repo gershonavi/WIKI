@@ -4541,3 +4541,9 @@ Status: proposed, not yet edited.
 ## 1103. Ricci curvature
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1104. Beta function (physics)
+- The section on the Gell-Mann–Low equation says the equation "is given by" without giving it, and the history sentence "The modern name is also indicated" names nothing; both need the missing content.
+- The statement that "almost all scale-invariant QFTs are also conformally invariant" should be qualified and sourced (the general statement is a conjecture proved in two dimensions; in four dimensions it is supported by the a-theorem results but not proved in general).
+- Typos: "Renomalization", "Most all of the quarks'".
+- Status: proposed, not yet edited.

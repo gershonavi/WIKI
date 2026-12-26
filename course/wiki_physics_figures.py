@@ -51892,6 +51892,35 @@ def _l4011():
     plt.tight_layout()
     save('L4011-1-ricci')
 
+
+@fig('L2015-1-beta-function')
+def _l2015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mu = np.logspace(np.log10(5), 4, 400); mZ = 91.1876
+    for a0, c, lab in [(0.1180, BLUE, 'alpha_s(m_Z) = 0.1180'), (0.1171, 'gray', '0.1171'), (0.1189, 'gray', '0.1189')]:
+        inv = 1 / a0 + 23 / (6 * np.pi) * np.log(mu / mZ)
+        ax[0].semilogx(mu, 1 / inv, color=c, lw=2 if c == BLUE else 1, ls='-' if c == BLUE else ':', label=lab)
+    ax[0].axvline(mZ, color=RED, ls='--', lw=1); ax[0].text(mZ * 1.1, 0.2, 'm_Z', color=RED)
+    ax[0].axvline(np.e ** 2 * mZ, color=GREEN, ls='--', lw=1); ax[0].text(np.e ** 2 * mZ * 1.1, 0.18, '674 GeV: 0.091', color=GREEN)
+    ax[0].set_xlabel('energy scale mu (GeV)'); ax[0].set_ylabel('alpha_s (one loop, n_f = 5)')
+    ax[0].set_title('Asymptotic freedom: the strong coupling runs down'); ax[0].legend(fontsize=8)
+    g = np.linspace(0, 1.2, 300)
+    ax[1].plot(g, g ** 2 * 0.3, color=RED, lw=2, label='QED-like: beta > 0 (Landau pole)')
+    ax[1].plot(g, -g ** 2 * 0.3, color=BLUE, lw=2, label='QCD-like: beta < 0 (asymptotic freedom)')
+    ax[1].plot(g, -0.3 * g ** 2 + 0.6 * g ** 3, color=GREEN, lw=2, label='Banks-Zaks-like: IR fixed point at g* = 0.5')
+    ax[1].plot([0.5], [0], 'o', color=GREEN)
+    ax[1].axhline(0, color='k', lw=0.5); ax[1].set_ylim(-0.45, 0.45)
+    ax[1].set_xlabel('coupling g'); ax[1].set_ylabel('beta(g) = d g / d ln mu (schematic)')
+    ax[1].set_title('Signs and zeros of the beta function'); ax[1].legend(fontsize=7, loc='lower left')
+    t = np.linspace(np.log(mZ), np.log(1e17), 300)
+    inv0 = [59.0, 29.6, 8.47]; b = [41 / 10, -19 / 6, -7.0]
+    for i, (c, lab) in enumerate([(RED, 'U(1)_Y (GUT normalised)'), (GREEN, 'SU(2)_L'), (BLUE, 'SU(3)_c')]):
+        ax[2].plot(t / np.log(10), inv0[i] - b[i] / (2 * np.pi) * (t - np.log(mZ)), color=c, lw=2, label=lab)
+    ax[2].set_xlabel('log10(mu / GeV)'); ax[2].set_ylabel('1 / alpha_i')
+    ax[2].set_title('Standard Model couplings, one loop'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2015-1-beta-function')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
