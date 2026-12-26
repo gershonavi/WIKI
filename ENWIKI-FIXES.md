@@ -3760,3 +3760,7 @@ Status: proposed, not yet edited.
 ## 924. Долина (физика полупроводников)
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 925. Взаимодействие нейтронов с веществом
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -44855,6 +44855,41 @@ def _xn02():
     plt.tight_layout()
     save('XN02-1-semiconductor-valley')
 
+@fig('XM14-1-neutron-matter-interaction')
+def _xm14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = np.sort(np.concatenate([np.logspace(-4, 3, 2000), np.linspace(6.5, 6.85, 600)]))
+    ax[0].loglog(E, 3840*np.sqrt(0.0253/E), color=BLUE, label='B-10 (n,alpha): 1/v law, 3840 b at 0.0253 eV')
+    Er, G, s0 = 6.67, 0.027, 2.2e4
+    bw = s0*np.sqrt(Er/E)*(G/2)**2/((E-Er)**2+(G/2)**2) + 10*np.sqrt(0.0253/E)*0.27
+    ax[0].loglog(E, bw, color=RED, label='Breit-Wigner resonance at 6.67 eV (illustrative)')
+    ax[0].axvline(0.0253, color=GREY, ls=':'); ax[0].text(0.03, 1e-1, 'thermal', fontsize=8)
+    ax[0].set_ylim(1e-2, 1e6)
+    ax[0].set_xlabel('neutron energy (eV)'); ax[0].set_ylabel('absorption cross section (barn)')
+    ax[0].set_title('1/v law and a resonance'); ax[0].legend(fontsize=8)
+    th = np.linspace(0, np.pi, 300)
+    for A, n, cc in [(1, 'H (A = 1)', BLUE), (2, 'D (A = 2)', GREEN), (12, 'C (A = 12)', ORANGE), (238, 'U-238', RED)]:
+        ax[1].plot(np.degrees(th), (A*A + 2*A*np.cos(th) + 1)/(A + 1)**2, color=cc, label=n)
+    ax[1].set_xlabel('scattering angle in CM frame (degrees)'); ax[1].set_ylabel("E' / E")
+    ax[1].set_title('Energy kept after an elastic collision'); ax[1].legend(fontsize=8)
+    names = ['H', 'D', 'Be', 'C', 'O', 'Fe', 'U-238']
+    As = [1, 2, 9, 12, 16, 56, 238]
+    xi = []
+    for A in As:
+        if A == 1:
+            xi.append(1.0)
+        else:
+            a = ((A-1)/(A+1))**2; xi.append(1 + a*np.log(a)/(1-a))
+    N = np.log(2e6/0.025)/np.array(xi)
+    ax[2].bar(names, N, color=[BLUE, GREEN, GREEN, ORANGE, ORANGE, RED, RED])
+    ax[2].set_yscale('log')
+    for i, v in enumerate(N):
+        ax[2].text(i, v*1.15, '%d' % round(v), ha='center', fontsize=8)
+    ax[2].set_ylabel('collisions from 2 MeV to 0.025 eV')
+    ax[2].set_title('N = ln(E0/E) / xi'); ax[2].set_ylim(5, 6000)
+    plt.tight_layout()
+    save('XM14-1-neutron-matter-interaction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
