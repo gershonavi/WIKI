@@ -3748,3 +3748,7 @@ Status: proposed, not yet edited.
 ## 921. Тета-тау-парадокс
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 922. Электроакустические аналогии
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -44758,6 +44758,45 @@ def _xj56():
     plt.tight_layout()
     save('XJ56-1-theta-tau')
 
+@fig('XM13-1-electroacoustic-analogies')
+def _xm13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    m, k = 0.01, 1000.0
+    w0 = np.sqrt(k/m)
+    f = np.linspace(5, 150, 600)
+    w = 2*np.pi*f
+    for Q, cc in zip([1, 3.16, 10], [GREEN, BLUE, RED]):
+        rm = np.sqrt(m*k)/Q
+        Zm = rm + 1j*(w*m - k/w)
+        ax[0].plot(f, np.abs(1/Zm)*rm, color=cc, label='mechanical, Q = %.3g' % Q)
+        L, C, R = m, 1/k, rm
+        Z = R + 1j*(w*L - 1/(w*C))
+        ax[0].plot(f[::25], (np.abs(1/Z)*R)[::25], 'o', color=cc, ms=4, mfc='none')
+    ax[0].plot([], [], 'o', color=INK, mfc='none', label='equivalent RLC (circles)')
+    ax[0].set_xlabel('frequency (Hz)'); ax[0].set_ylabel('|v/F| r_m  =  |i/V| R')
+    ax[0].set_title('Mass-spring-damper = series RLC'); ax[0].legend(fontsize=8)
+    V = np.logspace(-4, -1, 300)
+    a, l = 0.01, 0.05
+    S = np.pi*a**2; lp = l + 1.5*a
+    ax[1].loglog(V*1e3, 343/(2*np.pi)*np.sqrt(S/(V*lp)), color=BLUE, label='neck r = 1 cm, l = 5 cm')
+    S2 = np.pi*0.005**2; lp2 = l + 1.5*0.005
+    ax[1].loglog(V*1e3, 343/(2*np.pi)*np.sqrt(S2/(V*lp2)), color=RED, label='neck r = 0.5 cm, l = 5 cm')
+    ax[1].plot([1], [120.0], 'o', color=INK); ax[1].text(1.2, 130, '1 L bottle: 120 Hz', fontsize=8)
+    ax[1].set_xlabel('cavity volume (litre)'); ax[1].set_ylabel('resonance frequency (Hz)')
+    ax[1].set_title('Helmholtz resonator as an LC circuit'); ax[1].legend(fontsize=8)
+    Bl, Re, rm = 7.0, 6.0, 1.0
+    f = np.logspace(1, 3, 600); w = 2*np.pi*f
+    Zm = rm + 1j*(w*m - k/w)
+    Le = 0.5e-3
+    Zin = Re + 1j*w*Le + Bl**2/Zm
+    ax[2].semilogx(f, np.abs(Zin), color=BLUE, label='|Z_in|, Bl = 7 T m, Re = 6 ohm')
+    ax[2].axhline(Re, color=GREY, ls=':', label='voice-coil resistance')
+    ax[2].plot([50.3], [55], 'o', color=RED); ax[2].text(60, 52, '55 ohm at 50.3 Hz', fontsize=8)
+    ax[2].set_xlabel('frequency (Hz)'); ax[2].set_ylabel('input impedance (ohm)')
+    ax[2].set_title('Loudspeaker: motional impedance (Bl)^2 / Z_m'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM13-1-electroacoustic-analogies')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
