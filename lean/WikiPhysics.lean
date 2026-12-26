@@ -1145,3 +1145,4 @@ import WikiPhysics.Polarizability
 import WikiPhysics.WavePropagation
 import WikiPhysics.HighTcSuperconductivity
 import WikiPhysics.FizeauExperiment
+import WikiPhysics.RicciTensor
