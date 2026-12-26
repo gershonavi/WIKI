@@ -1120,3 +1120,4 @@ import WikiPhysics.RadiantFlux
 import WikiPhysics.SelfAdjointOperator
 import WikiPhysics.ProjectiveRepresentation
 import WikiPhysics.GaugeInvariance
+import WikiPhysics.BetaFunctionPhysics
