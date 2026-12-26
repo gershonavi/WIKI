@@ -938,3 +938,4 @@ import WikiPhysics.LandauDiamagnetism
 import WikiPhysics.WannierMottExciton
 import WikiPhysics.HelmholtzResonance
 import WikiPhysics.SpreadF
+import WikiPhysics.DiracQuantization
