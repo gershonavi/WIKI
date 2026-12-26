@@ -48719,6 +48719,51 @@ def _xv03():
     plt.tight_layout()
     save('XV03-1-wien-constant')
 
+@fig('XU03-1-fermi-momentum')
+def _xu03():
+    import itertools
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    M = 6
+    s_all = np.array([a * a + b * b + c_ * c_ for a, b, c_ in itertools.product(range(-M, M + 1), repeat=3)])
+    R = np.linspace(0, 3.2, 1000)
+    N = np.array([2 * np.sum(s_all <= r * r) for r in R])
+    ax[0].plot(R, N, color=BLUE, lw=2, label='exact count of lattice points x 2')
+    ax[0].plot(R, 8 * np.pi / 3 * R**3, color=RED, ls='--', lw=1.5, label='continuum (8 pi/3) R^3')
+    for s, nn in [(1, 14), (2, 38), (3, 54), (4, 66), (5, 114), (6, 162), (8, 186), (9, 246)]:
+        ax[0].annotate(str(nn), xy=(np.sqrt(s), nn), xytext=(np.sqrt(s) - 0.3, nn + 25), fontsize=8,
+                       arrowprops=dict(arrowstyle='-', color=GREY, lw=0.6))
+    ax[0].set_xlabel('radius R in units of 2 pi / L'); ax[0].set_ylabel('number of states N')
+    ax[0].set_title('Filling a box: shells and the Fermi sphere'); ax[0].legend(fontsize=8, loc='upper left')
+    ax[0].set_xlim(0, 3.2); ax[0].set_ylim(0, 320)
+    # k_F vs density
+    n = np.logspace(18, 45, 300)
+    for g, col, lab in [(2, BLUE, 'g = 2 (spin 1/2)'), (4, GREEN, 'g = 4 (spin x isospin)')]:
+        ax[1].loglog(n, (6 * np.pi**2 * n / g)**(1 / 3), color=col, lw=2, label=lab)
+    ax[1].loglog(n, (6 * np.pi**2 * n)**(1 / 3), color=GREY, lw=1, ls=':', label='g = 1 (one spin state)')
+    pts = [('cold 6Li gas', 1e19, 1), ('Na', 2.65e28, 2), ('Cu', 8.49e28, 2), ('Al', 18.1e28, 2),
+           ('white dwarf', 5.87e35, 2), ('nuclear matter', 0.16e45, 4), ('neutron matter', 0.16e45, 2)]
+    for lab, nn, g in pts:
+        k = (6 * np.pi**2 * nn / g)**(1 / 3)
+        ax[1].plot([nn], [k], 'o', color=RED, ms=5)
+        dy = 0.35 if lab not in ('Cu', 'neutron matter') else 2.2
+        dx = 3 if lab not in ('nuclear matter', 'neutron matter') else 1e-6
+        ax[1].text(nn * dx, k * dy, lab, fontsize=8, ha='right' if dx < 1 else 'left')
+    ax[1].set_xlabel('number density n (m^-3)'); ax[1].set_ylabel('Fermi wave number k_F (1/m)')
+    ax[1].set_title('k_F = (6 pi^2 n / g)^(1/3)'); ax[1].legend(fontsize=8, loc='upper left')
+    # white dwarf: v_F/c vs rho
+    hbar_ = 1.054571817e-34; mu = 1.66053906660e-27
+    rho = np.logspace(6, 12, 400)
+    ne = rho / (2 * mu); pF = hbar_ * (3 * np.pi**2 * ne)**(1 / 3); x = pF / (me * c)
+    ax[2].semilogx(rho, x / np.sqrt(1 + x * x), color=BLUE, lw=2, label='relativistic: x / sqrt(1 + x^2)')
+    ax[2].semilogx(rho, x, color=RED, ls='--', lw=1.5, label='non-relativistic: p_F / m_e')
+    ax[2].axhline(1, color=INK, lw=0.6)
+    ax[2].axvline(1.95e9, color=GREY, ls=':', lw=1); ax[2].text(2.3e9, 0.08, 'p_F = m_e c', color=GREY, fontsize=9)
+    ax[2].plot([2.42e9], [0.73], 'o', color=GREEN, ms=7); ax[2].text(3e9, 0.62, 'Sirius B (mean)', color=GREEN, fontsize=9)
+    ax[2].set_xlabel('mass density (kg/m^3), Y_e = 1/2'); ax[2].set_ylabel('v_F / c')
+    ax[2].set_title('Electrons in a white dwarf'); ax[2].legend(fontsize=8, loc='upper left'); ax[2].set_ylim(0, 1.6)
+    plt.tight_layout()
+    save('XU03-1-fermi-momentum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

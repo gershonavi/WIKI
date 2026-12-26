@@ -4172,3 +4172,7 @@ Status: proposed, not yet edited.
 ## 1027. Постоянная Вина
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1028. Ферми-импульс
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
