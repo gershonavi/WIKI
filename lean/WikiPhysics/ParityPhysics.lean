@@ -41,8 +41,8 @@ namespace WikiPhysics.ParityPhysics
 
 noncomputable section
 
-theorem parity_det_3d : !![(-1 : ℝ), 0, 0; 0, -1, 0; 0, 0, -1].det = -1 := by
-  norm_num [Matrix.det_fin_three]
+theorem parity_det_3d : (Matrix.diagonal (fun _ : Fin 3 => (-1 : ℝ))).det = -1 := by
+  rw [Matrix.det_diagonal, Fin.prod_univ_three]; norm_num
 
 theorem inversion_det_2d : !![(-1 : ℝ), 0; 0, -1].det = 1 := by
   norm_num [Matrix.det_fin_two]
