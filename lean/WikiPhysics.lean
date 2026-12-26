@@ -1001,3 +1001,4 @@ import WikiPhysics.Neutronization
 import WikiPhysics.ComplexPotential
 import WikiPhysics.Magnetricity
 import WikiPhysics.InertialCircle
+import WikiPhysics.HopfBronstein
