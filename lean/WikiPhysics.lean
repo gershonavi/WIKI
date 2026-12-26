@@ -1010,3 +1010,4 @@ import WikiPhysics.TeukolskyEquation
 import WikiPhysics.LuminosityFunction
 import WikiPhysics.FermionMassHierarchy
 import WikiPhysics.DuBuatParadox
+import WikiPhysics.Orotron
