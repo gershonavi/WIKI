@@ -3844,3 +3844,7 @@ Status: proposed, not yet edited.
 ## 945. Гельмгольциан
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 946. Автомодельное течение
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -45469,6 +45469,42 @@ def _xl24():
     plt.tight_layout()
     save('XL24-1-helmholtzian')
 
+@fig('XM19-1-self-similar-flow')
+def _xm19():
+    from scipy.special import erfc
+    from scipy.integrate import solve_ivp
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    nu = 1e-6
+    y = np.linspace(0, 0.03, 400)
+    for t, cc in [(1, BLUE), (10, GREEN), (60, RED)]:
+        ax[0].plot(erfc(y/(2*np.sqrt(nu*t))), y*1e3, color=cc, label='t = %d s' % t)
+    ax[0].set_xlabel('u / U'); ax[0].set_ylabel('distance from plate y (mm)')
+    ax[0].set_title('Stokes first problem (water)'); ax[0].legend(fontsize=8, loc='upper right')
+    ins = ax[0].inset_axes([0.45, 0.35, 0.5, 0.35])
+    for t, cc in [(1, BLUE), (10, GREEN), (60, RED)]:
+        eta = y/(2*np.sqrt(nu*t))
+        m = eta < 3
+        ins.plot(erfc(eta[m]), eta[m], color=cc, lw=3 if t == 1 else 1.2)
+    ins.set_xlabel('u/U', fontsize=7); ins.set_ylabel('eta', fontsize=7)
+    ins.tick_params(labelsize=7); ins.set_title('collapse: erfc(eta)', fontsize=7)
+    def rhs(e, s):
+        return [s[1], s[2], -0.5*s[0]*s[2]]
+    sol = solve_ivp(rhs, [0, 10], [0, 0, 0.33206], dense_output=True, rtol=1e-9, atol=1e-11)
+    eta = np.linspace(0, 8, 300)
+    fp = sol.sol(eta)[1]
+    ax[1].plot(fp, eta, color=BLUE, label="Blasius f'(eta), f''(0) = 0.332")
+    ax[1].axhline(5.0, color=RED, ls='--', label='eta = 5: 99 % of U')
+    ax[1].set_xlabel('u / U'); ax[1].set_ylabel('eta = y sqrt(U / (nu x))')
+    ax[1].set_title('Blasius boundary layer'); ax[1].legend(fontsize=8, loc='upper left')
+    t = np.logspace(-4, -1, 200)
+    for E, cc, lab in [(4.184e12, GREEN, '1 kt'), (8.4e13, BLUE, '20 kt'), (4.184e15, RED, '1 Mt')]:
+        ax[2].loglog(t*1e3, 1.033*(E*t**2/1.25)**0.2, color=cc, label=lab)
+    ax[2].plot([25], [130], 'o', color=INK); ax[2].text(28, 110, 'Trinity, 25 ms: 130 m', fontsize=8)
+    ax[2].set_xlabel('time (ms)'); ax[2].set_ylabel('shock radius (m)')
+    ax[2].set_title('Taylor-Sedov blast wave, R ~ t^(2/5)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM19-1-self-similar-flow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
