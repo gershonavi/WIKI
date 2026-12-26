@@ -3664,3 +3664,7 @@ Status: proposed, not yet edited.
 ## 900. Экситон Ванье — Мотта
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 901. Резонанс Гельмгольца
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: no edit proposed.

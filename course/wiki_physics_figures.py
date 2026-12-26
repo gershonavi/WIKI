@@ -44236,6 +44236,32 @@ def _xk27():
     plt.tight_layout()
     save('XK27-1-wannier-mott-exciton')
 
+@fig('XM09-1-helmholtz-resonance')
+def _xm09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2*np.pi, 200)
+    ax[0].plot(1.0*np.cos(th), 1.0*np.sin(th) - 0.3, color=INK, lw=2)
+    ax[0].plot([-0.15, -0.15], [0.68, 1.6], color=INK, lw=2); ax[0].plot([0.15, 0.15], [0.68, 1.6], color=INK, lw=2)
+    ax[0].add_patch(plt.Rectangle((-0.15, 0.9), 0.3, 0.45, color=BLUE, alpha=0.5))
+    ax[0].text(0.25, 1.1, 'air plug: mass rho A L', fontsize=9, color=BLUE)
+    ax[0].text(-0.45, -0.4, 'cavity V:\nair spring\nk = rho c^2 A^2 / V', fontsize=9)
+    ax[0].annotate('', xy=(0, 1.55), xytext=(0, 1.0), arrowprops=dict(arrowstyle='<->', color=RED))
+    ax[0].set_xlim(-1.5, 1.8); ax[0].set_ylim(-1.5, 1.8); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Mass on an air spring')
+    A = np.pi*0.0095**2; L = 0.08 + 1.7*0.0095
+    V = np.linspace(0.1e-3, 1.5e-3, 200)
+    ax[1].plot(V*1e3, 343/(2*np.pi)*np.sqrt(A/(V*L)), color=BLUE, label='f = (c / 2 pi) sqrt(A / (V L_eff))')
+    ax[1].plot([0.75, 0.375], [108.2, 153.1], 'o', color=RED, label='empty: 108 Hz; half full: 153 Hz')
+    ax[1].set_xlabel('air volume in the bottle (L)'); ax[1].set_ylabel('resonance frequency (Hz)')
+    ax[1].set_title('Wine bottle, neck radius 0.95 cm, length 8 cm'); ax[1].legend(fontsize=8)
+    f = np.linspace(40, 250, 500); f0 = 108.2
+    for Q, col in [(5, GREEN), (20, BLUE), (60, RED)]:
+        ax[2].plot(f, 1/np.sqrt((1 - (f/f0)**2)**2 + (f/(f0*Q))**2), color=col, label='Q = %d' % Q)
+    ax[2].set_yscale('log'); ax[2].set_xlabel('frequency (Hz)'); ax[2].set_ylabel('cavity pressure / outside pressure')
+    ax[2].set_title('Response of the resonator'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM09-1-helmholtz-resonance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
