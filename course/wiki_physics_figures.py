@@ -49510,6 +49510,60 @@ def _l1001():
     plt.tight_layout()
     save('L1001-1-critical-point')
 
+@fig('L3001-1-cp-violation')
+def _l3001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) K0 -> pi+ pi- decay rate vs proper time, in units of tau_S
+    tS = 0.8954; tL = 511.6; dm = 0.5293  # 1e-10 s and 1e10/s
+    eta = 2.232e-3; phi = np.radians(43.5)
+    t = np.linspace(0, 25, 2000)  # in units of tau_S
+    T = t * tS
+    gS, gL = 1 / tS, 1 / tL
+    R = np.exp(-gS * T) + eta**2 * np.exp(-gL * T) + 2 * eta * np.exp(-(gS + gL) * T / 2) * np.cos(dm * T - phi)
+    Rb = np.exp(-gS * T) + eta**2 * np.exp(-gL * T) - 2 * eta * np.exp(-(gS + gL) * T / 2) * np.cos(dm * T - phi)
+    ax[0].semilogy(t, R, color=BLUE, lw=2, label='initial K0')
+    ax[0].semilogy(t, Rb, color=RED, lw=1.5, ls='--', label='initial anti-K0')
+    ax[0].semilogy(t, np.exp(-gS * T), color=GREY, lw=1, ls=':', label='K_S term only')
+    ax[0].semilogy(t, eta**2 * np.exp(-gL * T), color=GREEN, lw=1, ls=':', label='|eta+-|^2 K_L term only')
+    ax[0].axvline(12.2, color='k', lw=0.6, ls=':')
+    ax[0].text(12.7, 1e-2, 'terms equal\nat t = 12.2 tau_S', fontsize=8)
+    ax[0].set_ylim(1e-7, 1.5); ax[0].set_xlim(0, 25)
+    ax[0].set_xlabel('proper time t / tau_S'); ax[0].set_ylabel('rate to pi+ pi- (relative)')
+    ax[0].set_title('Neutral kaons: K_S - K_L interference'); ax[0].legend(fontsize=8, loc='lower left')
+    # (b) unitarity triangle
+    rb, eb = 0.16, 0.35
+    ax[1].fill([0, 1, rb], [0, 0, eb], color=BLUE, alpha=0.15)
+    ax[1].plot([0, 1, rb, 0], [0, 0, eb, 0], color=BLUE, lw=2)
+    ax[1].plot([rb], [eb], 'o', color=RED)
+    ax[1].text(rb + 0.02, eb + 0.02, '(rho-bar, eta-bar) = (0.16, 0.35)', fontsize=9)
+    ax[1].text(0.06, 0.03, 'gamma = 65 deg', fontsize=9)
+    ax[1].text(0.70, 0.03, 'beta = 22.6 deg', fontsize=9)
+    ax[1].text(rb - 0.03, eb - 0.08, 'alpha = 92 deg', fontsize=9)
+    ax[1].text(0.5, 0.25, 'area = J / 2 (rescaled)', fontsize=8, color=GREY)
+    ax[1].set_xlim(-0.1, 1.1); ax[1].set_ylim(-0.05, 0.6); ax[1].set_aspect('equal')
+    ax[1].set_xlabel('rho-bar'); ax[1].set_ylabel('eta-bar')
+    ax[1].set_title('Unitarity triangle (approximate values)')
+    # (c) B0 -> J/psi K_S time-dependent asymmetry, and direct CP asymmetry
+    tt = np.linspace(0, 8, 400); dmd = 0.5065
+    ax[2].plot(tt, 0.70 * np.sin(dmd * tt), color=BLUE, lw=2, label='mixing-induced: sin(2 beta) sin(dm_d t)')
+    ax[2].plot([1.5], [0.70 * np.sin(dmd * 1.5)], 'o', color=BLUE)
+    ax[2].text(1.6, 0.36, 't = 1.5 ps: 0.48', fontsize=8, color=BLUE)
+    dd = np.linspace(-180, 180, 361)
+    r, dphi = 0.1, np.radians(60)
+    A2 = 1 + r**2 + 2 * r * np.cos(np.radians(dd) + dphi)
+    Ab2 = 1 + r**2 + 2 * r * np.cos(np.radians(dd) - dphi)
+    ax3 = ax[2].twiny()
+    ax3.plot(dd, (Ab2 - A2) / (Ab2 + A2), color=RED, lw=2, label='direct: r = 0.1, weak phase diff 60 deg')
+    ax3.set_xlabel('strong phase difference (deg), red curve', color=RED); ax3.set_xlim(-180, 180)
+    ax[2].axhline(0, color=GREY, lw=0.6)
+    ax[2].set_xlabel('decay time t (ps), blue curve'); ax[2].set_ylabel('CP asymmetry')
+    ax[2].set_ylim(-0.8, 0.8); ax[2].set_xlim(0, 8)
+    h1, l1 = ax[2].get_legend_handles_labels(); h2, l2 = ax3.get_legend_handles_labels()
+    ax[2].legend(h1 + h2, l1 + l2, fontsize=8, loc='lower left')
+    ax[2].set_title('B mesons: two kinds of asymmetry', pad=28)
+    plt.tight_layout()
+    save('L3001-1-cp-violation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

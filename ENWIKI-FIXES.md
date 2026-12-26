@@ -4244,3 +4244,8 @@ Status: proposed, not yet edited.
 - Table, water row: 217.7 atm (22,060 kPa) is inconsistent with the 22.064 MPa (217.75 atm) given in the text and by IAPWS.
 - Table, carbon dioxide row: 304.19 K (31.04 °C) differs from the reference value 304.1282 K (30.98 °C) of Span and Wagner (1996).
 - Status: proposed, not yet edited.
+
+## 1044. CP violation
+- Section "Experimental status" / recent results: the sentence beginning "In May 2024, a team of theoretical physicists at Brown University" says they "determined the third half-life asymmetry of hydrogen-based quark valve amplifiers". "Quark valve amplifier" and "third half-life asymmetry" are not physics terms, and the cited source (a Fermilab NOvA news item) does not support the claim. The sentence should be removed.
+- Section "Strong CP problem": the naive QCD expectation for the neutron electric dipole moment is quoted as about 10^-18 e·m (that is, 10^-16 e·cm, correct for theta of order 1), with the experimental upper bound "roughly one trillionth that size". The current bound is about 1.8 × 10^-26 e·cm = 1.8 × 10^-28 e·m, about 10^-10 of the expectation: roughly one ten-billionth, not one trillionth (10^-12).
+- Status: proposed, not yet edited.
