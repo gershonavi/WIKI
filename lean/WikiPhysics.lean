@@ -939,3 +939,4 @@ import WikiPhysics.WannierMottExciton
 import WikiPhysics.HelmholtzResonance
 import WikiPhysics.SpreadF
 import WikiPhysics.DiracQuantization
+import WikiPhysics.MagneticTorque
