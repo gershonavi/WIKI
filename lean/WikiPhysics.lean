@@ -930,3 +930,4 @@ import WikiPhysics.BeckerDoring
 import WikiPhysics.PhotopiezoelectricEffect
 import WikiPhysics.Optoacoustics
 import WikiPhysics.RecombinationRadiation
+import WikiPhysics.QuantumCriticality
