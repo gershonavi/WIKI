@@ -1053,3 +1053,4 @@ import WikiPhysics.DiffusionLength
 import WikiPhysics.HumphreysSeries
 import WikiPhysics.SpectralSeries
 import WikiPhysics.JJCoupling
+import WikiPhysics.CabibboAngle
