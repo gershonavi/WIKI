@@ -1127,3 +1127,4 @@ import WikiPhysics.SpinGroup
 import WikiPhysics.RelativityOfSimultaneity
 import WikiPhysics.GrandCanonicalEnsemble
 import WikiPhysics.Maser
+import WikiPhysics.UniversalGravitation
