@@ -963,3 +963,4 @@ import WikiPhysics.ElectroacousticAnalogies
 import WikiPhysics.SemiconductorValley
 import WikiPhysics.MesonicAtom
 import WikiPhysics.NeutronMatterInteraction
+import WikiPhysics.UnipolarInduction
