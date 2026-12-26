@@ -1050,3 +1050,4 @@ import WikiPhysics.ReducedHeat
 import WikiPhysics.QuantumTransition
 import WikiPhysics.PhotoelectricThreshold
 import WikiPhysics.DiffusionLength
+import WikiPhysics.HumphreysSeries
