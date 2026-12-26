@@ -1117,3 +1117,4 @@ import WikiPhysics.FractionalQuantumHall
 import WikiPhysics.DragPhysics
 import WikiPhysics.ChiralAnomaly
 import WikiPhysics.RadiantFlux
+import WikiPhysics.SelfAdjointOperator
