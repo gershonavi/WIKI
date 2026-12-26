@@ -1138,3 +1138,4 @@ import WikiPhysics.ScatteringPhysics
 import WikiPhysics.OpacityOptics
 import WikiPhysics.TopQuark
 import WikiPhysics.BandTheory
+import WikiPhysics.FokkerPlanck
