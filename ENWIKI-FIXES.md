@@ -4445,3 +4445,8 @@ Status: proposed, not yet edited.
 - Einstein's train thought experiment is cited to "Einstein (2017)", a modern reprint; the original is the popular book Über die spezielle und die allgemeine Relativitätstheorie (Vieweg, first printed in December 1916, title page 1917).
 - Minkowski's spacetime work is dated 1908 in the text but cited with the year 1909 (the published lecture "Raum und Zeit" appeared in 1909; the lecture was given in 1908), without saying which is meant.
 - Status: proposed, not yet edited.
+
+## 1084. Fritz London
+- The citation of the Physics Today article gives the page as "(3): 9332", which is not a valid page reference.
+- The infobox caption "Fritz London (1928)" is not explained, and the article omits his 1921 Munich doctorate in philosophy, his work with Sommerfeld, Ewald and Schrödinger, the London–Bauer monograph (1939) and the two volumes of Superfluids (1950, 1954), all of which are standard biographical facts.
+- Status: proposed, not yet edited.

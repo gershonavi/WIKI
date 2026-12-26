@@ -51150,6 +51150,38 @@ def _l1008():
     plt.tight_layout()
     save('L1008-1-simultaneity')
 
+
+@fig('L2013-1-fritz-london')
+def _l2013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    ev = [(1900, 'born in Breslau'), (1921, 'doctorate (philosophy), Munich'), (1925, 'physics with Sommerfeld'),
+          (1927, 'Heitler-London: H2 bond'), (1930, 'dispersion forces'), (1933, 'leaves Berlin'),
+          (1935, 'London equations (with Heinz)'), (1938, 'He-4 and Bose-Einstein condensation'),
+          (1939, 'London-Bauer; moves to Duke'), (1950, 'Superfluids I'), (1953, 'Lorentz Medal'), (1954, 'Superfluids II; dies')]
+    for i, (y, t) in enumerate(ev):
+        row = len(ev) - i
+        ax[0].plot([y], [row], 'o', color=BLUE)
+        ax[0].plot([1900, y], [row, row], color='gray', lw=0.5, ls=':')
+        ax[0].text(y + 0.8, row, '%d  %s' % (y, t), fontsize=8, va='center')
+    ax[0].set_xlim(1898, 1990); ax[0].set_ylim(0.3, len(ev) + 0.7)
+    ax[0].set_yticks([]); ax[0].set_xlabel('year'); ax[0].set_title('Fritz London (1900-1954)')
+    x = np.linspace(-150, 300, 400); lam = 53.0
+    B = np.where(x < 0, 1.0, np.exp(-x / lam))
+    ax[1].plot(x, B, color=BLUE, lw=2, label='B(x) / B0, lambda_L = 53 nm (n = 1e28 m^-3)')
+    ax[1].axvspan(0, 300, color=GREEN, alpha=0.1)
+    ax[1].text(150, 0.8, 'superconductor', ha='center', color=GREEN)
+    ax[1].axvline(lam, color=RED, ls=':', label='x = lambda_L: field down to 1/e')
+    ax[1].set_xlabel('distance from the surface (nm)'); ax[1].set_ylabel('magnetic field / applied field')
+    ax[1].set_title('London equation: field decays inside a superconductor'); ax[1].legend(fontsize=8)
+    T = np.linspace(0, 4, 400); Tc = 3.13
+    f = np.where(T < Tc, 1 - (T / Tc) ** 1.5, 0)
+    ax[2].plot(T, f, color=BLUE, lw=2, label='ideal Bose gas at liquid-He density, T_c = 3.13 K')
+    ax[2].axvline(2.17, color=RED, ls='--', label='observed lambda point 2.17 K')
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('condensate fraction 1 - (T/T_c)^(3/2)')
+    ax[2].set_title("London's 1938 estimate for helium-4"); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2013-1-fritz-london')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
