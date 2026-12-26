@@ -3608,3 +3608,7 @@ Status: proposed, not yet edited.
 ## 886. Уравнение Смолуховского
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 887. Фотомагнитный эффект
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

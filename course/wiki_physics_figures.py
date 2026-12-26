@@ -43835,6 +43835,40 @@ def _xj47():
     plt.tight_layout()
     save('XJ47-1-smoluchowski-equation')
 
+@fig('XK24-1-photomagnetic-effect')
+def _xk24():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    g, Cl, G, T0, U, tp = 1065.0, 3.0e6, 8e17, 300.0, 1e9, 60e-15
+    dt = 2e-16; t = np.arange(-0.3e-12, 4e-12, dt)
+    P = U/(np.sqrt(2*np.pi)*tp)*np.exp(-t**2/(2*tp**2))
+    Te = np.empty_like(t); Tl = np.empty_like(t); Te[0] = Tl[0] = T0
+    for i in range(1, len(t)):
+        Te[i] = Te[i-1] + dt*(-G*(Te[i-1] - Tl[i-1]) + P[i-1])/(g*Te[i-1])
+        Tl[i] = Tl[i-1] + dt*G*(Te[i-1] - Tl[i-1])/Cl
+    ax[0].plot(t*1e12, Te, color=RED, label='electrons T_e')
+    ax[0].plot(t*1e12, Tl, color=BLUE, label='lattice T_l')
+    ax[0].axhline(627, color=GREY, ls=':', label='Curie temperature of Ni, 627 K')
+    ax[0].set_xlabel('time after the pulse (ps)'); ax[0].set_ylabel('temperature (K)'); ax[0].set_title('Two-temperature model, Ni-like film, 1e9 J/m^3 absorbed')
+    ax[0].legend(fontsize=7)
+    Tc = 627.0
+    M = lambda T: np.sqrt(np.clip(1 - (T/Tc)**2, 0, None))
+    ax[1].plot(t*1e12, M(Te)/M(T0), color=RED, label='if spins followed T_e (upper bound of the effect)')
+    ax[1].plot(t*1e12, M(Tl)/M(T0), color=BLUE, label='if spins followed T_l')
+    ax[1].set_xlabel('time (ps)'); ax[1].set_ylabel('M / M(300 K)  (mean-field shape)'); ax[1].set_title('Ultrafast demagnetisation (schematic)'); ax[1].legend(fontsize=7)
+    R, kB = 8.314, 8.617333e-5
+    T = np.linspace(5, 250, 500)
+    gth = 1/(1 + np.exp(15000/R*(1/T - 1/150)))
+    Ea, tau0, rate = 0.08, 8.6e-5, 0.005
+    gam = np.empty_like(T); gam[0] = 1.0
+    for i in range(1, len(T)):
+        tau = tau0*np.exp(Ea/(kB*T[i]))
+        gam[i] = gth[i] + (gam[i-1] - gth[i])*np.exp(-(T[i] - T[i-1])/(rate*tau))
+    ax[2].plot(T, 3.0*gth, color=GREY, label='thermal spin crossover, T_1/2 = 150 K')
+    ax[2].plot(T, 3.0*gam, color=GREEN, label='after green light at 5 K (LIESST), heating 0.3 K/min')
+    ax[2].set_xlabel('T (K)'); ax[2].set_ylabel('chi T (cm^3 K/mol)'); ax[2].set_title('Fe(II) spin crossover: S = 0 to S = 2 (model)'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XK24-1-photomagnetic-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
