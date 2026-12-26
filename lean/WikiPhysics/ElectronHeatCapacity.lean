@@ -213,11 +213,11 @@ theorem mu_shift_Cu_300 :
     have := mul_lt_mul'' s2 s2 h0 h0
     nlinarith
   have e1 : (1.3639e-5 : ℝ) < (300 / 81232) ^ 2 := by norm_num
-  have e2 : (300 / 81231 : ℝ) ^ 2 < 1.36395e-5 := by norm_num
+  have e2 : (300 / 81231 : ℝ) ^ 2 < 1.36396e-5 := by norm_num
   constructor
   · have := mul_lt_mul'' a (show (1.3639e-5 : ℝ) < (300 / TF) ^ 2 by linarith) (by norm_num) (by norm_num)
     linarith
-  · have := mul_lt_mul'' b (show (300 / TF) ^ 2 < (1.36395e-5 : ℝ) by linarith) (by positivity) (by positivity)
+  · have := mul_lt_mul'' b (show (300 / TF) ^ 2 < (1.36396e-5 : ℝ) by linarith) (by positivity) (by positivity)
     linarith
 
 end
