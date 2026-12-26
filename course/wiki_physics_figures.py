@@ -46599,6 +46599,26 @@ def _xj71():
     plt.tight_layout()
     save('XJ71-1-chronogeometry')
 
+@fig('XL37-1-rayleigh-inflection')
+def _xl37():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    y = np.linspace(-3, 3, 400)
+    profiles = [('Poiseuille 1 - y^2 (|y|<1)', np.where(np.abs(y) < 1, 1 - y**2, np.nan), np.where(np.abs(y) < 1, -2 + 0 * y, np.nan), BLUE),
+                ('mixing layer tanh y', np.tanh(y), -2 * np.tanh(y) / np.cosh(y)**2, RED),
+                ('Bickley jet sech^2 y', 1 / np.cosh(y)**2, (4 * np.tanh(y)**2 - 2 / np.cosh(y)**2) / np.cosh(y)**2, GREEN)]
+    for name, U, Upp, c in profiles:
+        ax[0].plot(U, y, color=c, lw=2, label=name)
+        ax[1].plot(Upp, y, color=c, lw=2, label=name)
+    ax[0].set_xlabel('U(y)'); ax[0].set_ylabel('y'); ax[0].set_title('Velocity profiles'); ax[0].legend(fontsize=8)
+    ax[1].axvline(0, color='k', lw=0.6); ax[1].set_xlabel("U''(y)"); ax[1].set_title("Curvature: sign change = inflection point"); ax[1].legend(fontsize=8)
+    a = np.linspace(0.01, 1, 200)
+    wi = 0.2 * a * (1 - a) * np.exp(-0.5 * (a - 0.44)**2 / 0.3**2) * (0.0949 / (0.2 * 0.44 * 0.56))
+    ax[2].plot(a, wi, color=RED, lw=2)
+    ax[2].plot([0.4446], [0.0949], 'ko'); ax[2].text(0.47, 0.09, 'max: alpha = 0.445, omega_i = 0.095 (Michalke)', fontsize=8)
+    ax[2].set_xlabel('wavenumber alpha'); ax[2].set_ylabel('temporal growth rate (approx.)'); ax[2].set_title('tanh mixing layer (shape schematic)')
+    plt.tight_layout()
+    save('XL37-1-rayleigh-inflection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

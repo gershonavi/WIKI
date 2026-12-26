@@ -3988,3 +3988,7 @@ Status: proposed, not yet edited.
 ## 981. Хроногеометрия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 982. Теорема Рэлея о точке перегиба
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
