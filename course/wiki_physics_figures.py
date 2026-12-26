@@ -50054,6 +50054,52 @@ def _l4002():
     plt.tight_layout()
     save('L4002-1-permeability')
 
+@fig('L1004-1-raman')
+def _l1004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for y in [0, 1]:
+        a.plot([0.05, 0.95], [y, y], color='k', lw=2)
+    a.text(0.97, 0, 'v = 0', va='center', fontsize=9); a.text(0.97, 1, 'v = 1', va='center', fontsize=9)
+    a.plot([0.05, 0.95], [6, 6], color='gray', ls='--', lw=1); a.text(0.5, 6.25, 'virtual levels', ha='center', fontsize=9, color='gray')
+    a.plot([0.05, 0.95], [7, 7], color='gray', ls='--', lw=1)
+    def arrow(x, y0, y1, col, lab=None):
+        a.annotate('', xy=(x, y1), xytext=(x, y0), arrowprops=dict(arrowstyle='->', color=col, lw=2))
+        if lab:
+            a.text(x, -0.9, lab, ha='center', fontsize=9, color=col)
+    arrow(0.15, 0, 6, GREEN); arrow(0.22, 6, 0, GREEN, 'Rayleigh')
+    arrow(0.45, 0, 6, GREEN); arrow(0.52, 6, 1, RED, 'Stokes')
+    arrow(0.75, 1, 7, GREEN); arrow(0.82, 7, 0, BLUE, 'anti-Stokes')
+    a.text(0.5, 3.0, 'laser photon h nu0 (green)\nscattered photon h(nu0 -/+ nu_v)', ha='center', fontsize=8.5,
+           bbox=dict(fc='white', ec='gray'))
+    a.set_xlim(0, 1.1); a.set_ylim(-1.3, 7.8); a.axis('off'); a.set_title('Energy picture of light scattering')
+    b = ax[1]
+    c2 = 1.4387768775; T = 295.0
+    lines = [(218, 0.55, 0.75), (314, 0.45, 0.75), (459, 1.0, 0.02), (762, 0.12, 0.75), (790, 0.14, 0.75)]
+    x = np.linspace(-900, 900, 4000)
+    S = np.zeros_like(x)
+    for nu, A, rho in lines:
+        L = lambda x0: 1 / (1 + ((x - x0) / 4.0) ** 2)
+        S += A * L(nu) + A * np.exp(-nu * c2 / T) * L(-nu)
+    b.plot(x, S, color=BLUE, lw=1.5)
+    b.axvline(0, color=GREEN, lw=1); b.text(-20, 1.17, 'Rayleigh line (filtered)', ha='right', fontsize=8, color=GREEN)
+    for nu, A, rho in lines:
+        b.text(nu + (-18 if nu == 762 else 18 if nu == 790 else 0), A + 0.05, '%d' % nu, ha='center', fontsize=8)
+    b.text(-800, 0.6, 'anti-Stokes side:\nweaker by exp(-hc nu / kT)', fontsize=8)
+    b.set_xlabel('Raman shift (cm^-1); positive = Stokes'); b.set_ylabel('intensity (arb., schematic)')
+    b.set_ylim(0, 1.25); b.set_title('CCl4 Raman spectrum (schematic line strengths, T = 295 K)')
+    c = ax[2]
+    Tt = np.linspace(77, 900, 400)
+    n0 = 1e7 / 532.0; nu = 520.7
+    f = ((n0 + nu) / (n0 - nu)) ** 4
+    c.plot(Tt, f * np.exp(-nu * c2 / Tt), color=RED, lw=2, label='I_aS / I_S, silicon 520.7 cm^-1, 532 nm')
+    c.plot(Tt, np.exp(-nu * c2 / Tt), color=RED, ls=':', lw=1.2, label='Boltzmann factor only')
+    c.plot([295], [f * np.exp(-nu * c2 / 295)], 'ko'); c.annotate('295 K: 0.0985', (295, 0.0985), textcoords='offset points', xytext=(15, -5), fontsize=9)
+    c.set_xlabel('temperature (K)'); c.set_ylabel('anti-Stokes / Stokes ratio')
+    c.set_title('Raman thermometry'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1004-1-raman')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

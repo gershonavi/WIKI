@@ -4310,3 +4310,7 @@ Status: proposed, not yet edited.
 - Same table, row "Sapphire": χ = −2.1×10^-7 implies μr = 1 + χ = 0.99999979, but the table gives 0.99999976.
 - Same table, row "Water": χ = −8.0×10^-6; the commonly tabulated SI volume susceptibility of water at room temperature is about −9.0×10^-6 (molar −12.97×10^-6 cm^3/mol in Gaussian units, × 4π / 18.07 cm^3/mol). Should be checked against the cited source.
 - Status: proposed, not yet edited.
+
+## 1056. Raman spectroscopy
+- No errors found.
+- Status: proposed, not yet edited.
