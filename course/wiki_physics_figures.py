@@ -46619,6 +46619,34 @@ def _xl37():
     plt.tight_layout()
     save('XL37-1-rayleigh-inflection')
 
+@fig('XJ72-1-hypomagnetism')
+def _xj72():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['Earth, poles', 'Earth, South Atlantic', 'hypomagnetic threshold', 'interplanetary (1 AU)', 'three-layer shield', 'human brain (MEG)']
+    B = [65e-6, 25e-6, 1e-6, 5e-9, 0.8e-9, 1e-13]
+    ax[0].barh(range(6), B, left=1e-14, color=[BLUE, BLUE, 'gray', GREEN, RED, 'purple'])
+    ax[0].set_xscale('log'); ax[0].set_xlim(1e-14, 1e-3)
+    ax[0].set_yticks(range(6)); ax[0].set_yticklabels(names, fontsize=8); ax[0].invert_yaxis()
+    ax[0].set_xlabel('field (T)'); ax[0].set_title('Field scale')
+    mu = 2e4; a = 0.25
+    t = np.linspace(1e-5, 5e-3, 300)
+    b = a + t
+    S = ((mu + 1)**2 - (mu - 1)**2*(a/b)**2)/(4*mu)
+    ax[1].plot(t*1e3, S, color=BLUE, label='exact thin-shell cylinder')
+    ax[1].plot(t*1e3, 1 + mu*t/(2*a), color=RED, ls='--', label='1 + mu t / D')
+    ax[1].plot([1], [41], 'ko')
+    ax[1].set_xlabel('wall thickness (mm)'); ax[1].set_ylabel('shielding factor'); ax[1].set_title('Mu-metal cylinder, D = 0.5 m'); ax[1].legend(fontsize=8)
+    R = 0.5; z = np.linspace(-1, 1, 400)
+    loop = lambda z0: R**2/(2*(R**2 + (z - z0)**2)**1.5)
+    Bh = loop(R/2) + loop(-R/2)
+    ax[2].plot(z, Bh/Bh[200], color=BLUE, label='Helmholtz pair')
+    B1 = loop(0)
+    ax[2].plot(z, B1/B1[200], color=GREEN, ls='--', label='single loop')
+    ax[2].axvspan(-R/2, R/2, color='gray', alpha=0.15)
+    ax[2].set_xlabel('z (m)'); ax[2].set_ylabel('B / B(centre)'); ax[2].set_title('On-axis field, R = 0.5 m'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ72-1-hypomagnetism')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

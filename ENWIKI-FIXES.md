@@ -3992,3 +3992,7 @@ Status: proposed, not yet edited.
 ## 982. Теорема Рэлея о точке перегиба
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 983. Гипомагнетизм
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
