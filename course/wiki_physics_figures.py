@@ -48862,6 +48862,98 @@ def _xt06():
     plt.tight_layout()
     save('XT06-1-luminosity-class')
 
+@fig('XV05-1-last-scattering-surface')
+def _xv05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) toy optical depth tau = A (z/1000)^n and visibility g = (d tau / dz) exp(-tau)
+    a = ax[0]
+    n, A = 14.25, 0.37
+    z = np.linspace(700, 1500, 800)
+    tau = A * (z / 1000.0) ** n
+    g = n * tau / z * np.exp(-tau)
+    zp = 1000 * ((n - 1) / (n * A)) ** (1 / n)
+    sig = zp / np.sqrt(n * (n - 1))
+    a.plot(z, g / g.max(), color=BLUE, lw=2.4, label='visibility g(z), normalised')
+    a.plot(z, np.exp(-tau), color=GREEN, lw=1.8, ls='--', label='exp(-tau): probability of no later scattering')
+    a.plot(z, np.exp(-(z - zp) ** 2 / (2 * sig ** 2)), color=RED, lw=1.2, ls=':', label='Gaussian, sigma = 77.6')
+    a.axvline(zp, color='gray', ls=':', lw=1)
+    a.text(zp - 12, 1.08, 'peak: tau = (n-1)/n = 0.93', fontsize=8, color='gray', ha='right')
+    a2 = a.twinx()
+    a2.semilogy(z, tau, color='k', lw=1.2, alpha=0.6)
+    a2.set_ylabel('optical depth tau (grey, log scale)')
+    a2.set_ylim(1e-2, 1e3)
+    a.set_xlabel('redshift z')
+    a.set_ylabel('relative value')
+    a.set_title('(a) Toy model: tau = 0.37 (z/1000)^14.25')
+    a.legend(fontsize=7.5, loc='center right')
+    a.set_xlim(700, 1500)
+    a.set_ylim(0, 1.25)
+    # (b) sound horizon and comoving distance versus redshift (flat LCDM, Planck-like)
+    b = ax[1]
+    h = 0.6736
+    c = 299792.458
+    H0 = 100 * h
+    og = 2.473e-5 / h ** 2
+    orr = og * (1 + 0.2271 * 3.046)
+    Om = 0.1430 / h ** 2
+    OL = 1 - Om - orr
+    ob = 0.02237 / h ** 2
+
+    def Hz(zz):
+        return H0 * np.sqrt(Om * (1 + zz) ** 3 + orr * (1 + zz) ** 4 + OL)
+    lz = np.linspace(0.0, np.log(1 + 1e7), 20000)
+    zz = np.exp(lz) - 1
+    Hv = Hz(zz)
+    R = 3 * ob / (4 * og) / (1 + zz)
+    cs = c / np.sqrt(3 * (1 + R))
+    # comoving distance from 0 to z: integral of c dz / H = integral of c (1+z) d ln(1+z) / H
+    dchi = c * (1 + zz) / Hv
+    DM = np.concatenate([[0], np.cumsum(0.5 * (dchi[1:] + dchi[:-1]) * np.diff(lz))])
+    drs = cs * (1 + zz) / Hv
+    tail = np.concatenate([np.cumsum((0.5 * (drs[1:] + drs[:-1]) * np.diff(lz))[::-1])[::-1], [0]])
+    b.loglog(zz, DM, color=BLUE, lw=2.2, label='comoving distance to redshift z')
+    mk = zz > 300
+    b.loglog(zz[mk], tail[mk], color=RED, lw=2.2, label='sound horizon r_s(z)')
+    zs = 1089.92
+    i = np.argmin(np.abs(zz - zs))
+    b.plot(zz[i], DM[i], 'o', color=BLUE, ms=6)
+    b.plot(zz[i], tail[i], 'o', color=RED, ms=6)
+    b.annotate('D_M = %.0f Mpc' % DM[i], (zz[i], DM[i]), xytext=(-120, -22), textcoords='offset points', fontsize=9, color=BLUE)
+    b.annotate('r_s = %.1f Mpc' % tail[i], (zz[i], tail[i]), xytext=(10, -18), textcoords='offset points', fontsize=9, color=RED)
+    b.axvline(zs, color='gray', ls=':', lw=1)
+    b.set_xlabel('redshift z')
+    b.set_ylabel('comoving length (Mpc)')
+    b.set_title('(b) theta* = r_s / D_M = %.3f degrees' % (tail[i] / DM[i] * 180 / np.pi))
+    b.legend(fontsize=8, loc='lower right')
+    b.set_xlim(0.01, 1e6)
+    b.set_ylim(1, 3e4)
+    # (c) the shell around us, to scale in comoving distance (thickness exaggerated tenfold)
+    cc = ax[2]
+    th = np.linspace(0, 2 * np.pi, 600)
+    Dls = DM[i]
+    thick = 80 * c / Hz(zs)
+    for r_, col, lw, ls in [(14150, 'gray', 1.2, '--'), (Dls, RED, 2.2, '-')]:
+        cc.plot(r_ * np.cos(th), r_ * np.sin(th), color=col, lw=lw, ls=ls)
+    ring_in = Dls - 5 * thick
+    ring_out = Dls + 5 * thick
+    cc.fill(np.concatenate([ring_out * np.cos(th), ring_in * np.cos(th[::-1])]),
+            np.concatenate([ring_out * np.sin(th), ring_in * np.sin(th[::-1])]), color=RED, alpha=0.25, lw=0)
+    cc.plot([0], [0], '*', color=BLUE, ms=14)
+    cc.text(600, -900, 'observer', fontsize=9, color=BLUE)
+    cc.text(-7600, 9500, 'last scattering: 13 870 Mpc', fontsize=9, color=RED)
+    cc.text(-6000, 14700, 'particle horizon: 14 150 Mpc', fontsize=8, color='gray')
+    for ang in [0.0, 2.1, 4.2]:
+        cc.annotate('', xy=(0.93 * Dls * np.cos(ang), 0.93 * Dls * np.sin(ang)), xytext=(0, 0),
+                    arrowprops=dict(arrowstyle='<-', color=BLUE, lw=1.0))
+    cc.set_aspect('equal')
+    cc.set_xlim(-16500, 16500)
+    cc.set_ylim(-16500, 16500)
+    cc.set_xlabel('comoving x (Mpc)')
+    cc.set_ylabel('comoving y (Mpc)')
+    cc.set_title('(c) The shell (thickness 15 Mpc, drawn x10)')
+    plt.tight_layout()
+    save('XV05-1-last-scattering-surface')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

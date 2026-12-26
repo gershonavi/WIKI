@@ -4184,3 +4184,7 @@ Status: proposed, not yet edited.
 ## 1030. Класс светимости
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1031. Поверхность последнего рассеяния
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
