@@ -4008,3 +4008,7 @@ Status: proposed, not yet edited.
 ## 986. Уравнение Громеки — Лэмба
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 987. Уравнение Фридмана (гидродинамика)
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

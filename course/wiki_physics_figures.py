@@ -46728,6 +46728,34 @@ def _xl39():
     plt.tight_layout()
     save('XL39-1-gromeka-lamb')
 
+@fig('XJ73-1-friedmann-vorticity')
+def _xj73():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-20, 20, 200)
+    for z in np.linspace(0.2, 1.8, 6):
+        ax[0].plot(x, np.full_like(x, z), color=BLUE, lw=0.8)
+    for c in np.linspace(-0.5, 3.5, 6):
+        ax[0].plot(x, c - 0.04*x, color=RED, lw=0.8, ls='--')
+    ax[0].text(-19, 1.9, 'isobars (blue), isopycnals (red)', fontsize=8)
+    ax[0].text(-18, 0.05, 'cool sea', fontsize=9, color=BLUE); ax[0].text(10, 0.05, 'warm land', fontsize=9, color=RED)
+    ax[0].annotate('', xy=(8, 0.35), xytext=(-8, 0.35), arrowprops=dict(arrowstyle='->', lw=1.5))
+    ax[0].annotate('', xy=(-8, 1.6), xytext=(8, 1.6), arrowprops=dict(arrowstyle='->', lw=1.5))
+    ax[0].annotate('', xy=(10, 1.5), xytext=(10, 0.45), arrowprops=dict(arrowstyle='->', lw=1.5))
+    ax[0].annotate('', xy=(-10, 0.45), xytext=(-10, 1.5), arrowprops=dict(arrowstyle='->', lw=1.5))
+    ax[0].set_xlim(-20, 20); ax[0].set_ylim(0, 2.1); ax[0].set_xlabel('x (km)'); ax[0].set_ylabel('z (km)'); ax[0].set_title('Baroclinic vorticity generation')
+    dT = np.linspace(0, 15, 100)
+    ax[1].plot(dT, 9.81/290*dT/20000*1e6, color=BLUE)
+    ax[1].plot([5], [8.46], 'ko')
+    ax[1].set_xlabel('land-sea temperature difference (K)'); ax[1].set_ylabel('g |dT/dx| / T  (1e-6 s^-2)'); ax[1].set_title('Generation rate over 20 km')
+    t = np.linspace(0, 4, 200)
+    a = 3.6e-3
+    ax[2].plot(t, a*t*3600, color=RED, label='no friction')
+    tau = 3600.0
+    ax[2].plot(t, a*tau*(1 - np.exp(-t*3600/tau)), color=BLUE, label='linear friction, 1 h')
+    ax[2].set_xlabel('time (h)'); ax[2].set_ylabel('wind speed (m/s)'); ax[2].set_title('Bjerknes circulation: sea breeze'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ73-1-friedmann-vorticity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
