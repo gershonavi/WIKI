@@ -47225,6 +47225,62 @@ def _xq01():
     plt.tight_layout()
     save('XQ01-1-crystal-momentum')
 
+@fig('XQ02-1-dirac-comb')
+def _xq02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    P = 1.5
+    E0 = 0.1524  # eV, hbar^2 / (2 m a^2) for an electron, a = 0.5 nm
+    x = np.linspace(1e-4, 3.2 * np.pi, 3000)
+    f = np.cos(x) + P * np.sin(x) / x
+    ax[0].plot(x / np.pi, f, color=BLUE, lw=2, label='cos(qa) + P sin(qa)/(qa), P = 1.5')
+    ax[0].axhspan(-1, 1, color=GREEN, alpha=0.12, label='|cos ka| <= 1: allowed')
+    ax[0].axhline(1, color=GREEN, lw=0.8); ax[0].axhline(-1, color=GREEN, lw=0.8)
+    ok = np.abs(f) <= 1
+    ax[0].fill_between(x / np.pi, -3, -2.6, where=ok, color=BLUE, alpha=0.6, label='allowed bands of qa')
+    ax[0].plot([1.0, 3.8795 / np.pi], [-1, -1], 'ro', ms=5)
+    ax[0].annotate('first gap: qa from pi to 1.235 pi', xy=(1.1, -1.05), xytext=(1.25, -1.9), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax[0].set_ylim(-3, 2.7); ax[0].set_xlabel('qa / pi'); ax[0].set_ylabel('right-hand side')
+    ax[0].set_title('Graphical solution of the dispersion relation'); ax[0].legend(fontsize=8, loc='upper right')
+    # Panel 2: band structure E(k)
+    from scipy.optimize import brentq
+    ks = np.linspace(0, np.pi, 200)
+    for n in range(3):
+        Es = []
+        for kk in ks:
+            g = lambda q: np.cos(q) + P * np.sin(q) / q - np.cos(kk)
+            lo, hi = n * np.pi + 1e-9, (n + 1) * np.pi - 1e-9
+            try:
+                q = brentq(g, lo, hi)
+            except ValueError:
+                q = np.nan
+            Es.append(E0 * q ** 2)
+        Es = np.array(Es)
+        ax[1].plot(ks / np.pi, Es, color=BLUE, lw=2, label='Dirac comb, P = 1.5' if n == 0 else None)
+        ax[1].plot(-ks / np.pi, Es, color=BLUE, lw=2)
+    kf = np.linspace(-1, 1, 200)
+    for G in [0, 2, -2]:
+        ax[1].plot(kf, E0 * (np.pi * (kf + G)) ** 2, color='gray', ls=':', lw=1, label='free electron (folded)' if G == 0 else None)
+    for lo_, hi_ in [(1.504, 2.294), (6.016, 6.887)]:
+        ax[1].axhspan(lo_, hi_, color=RED, alpha=0.12)
+    ax[1].text(-0.95, 1.75, 'gap 0.79 eV', fontsize=8, color=RED); ax[1].text(-0.95, 6.35, 'gap 0.87 eV', fontsize=8, color=RED)
+    ax[1].set_ylim(0, 9); ax[1].set_xlabel('k (units of pi/a)'); ax[1].set_ylabel('E (eV), electron, a = 0.5 nm')
+    ax[1].set_title('Bands and gaps (alpha = 0.229 eV nm)'); ax[1].legend(fontsize=8, loc='center right', bbox_to_anchor=(1.0, 0.72), framealpha=0.95)
+    # Panel 3: allowed energies versus strength P
+    Ps = np.linspace(0, 12, 300)
+    qs = np.linspace(1e-4, 3 * np.pi, 1500)
+    PP, QQ = np.meshgrid(Ps, qs)
+    F = np.cos(QQ) + PP * np.sin(QQ) / QQ
+    ax[2].contourf(PP, (QQ / np.pi) ** 2, (np.abs(F) <= 1).astype(float), levels=[0.5, 1.5], colors=[BLUE], alpha=0.5)
+    for n in [1, 2, 3]:
+        ax[2].axhline(n ** 2, color='k', ls=':', lw=0.8)
+    ax[2].axvline(1.5, color=RED, ls='--', lw=1, label='P = 1.5 (panels 1, 2)')
+    ax[2].text(5.5, 1.6, 'bands shrink towards\nE = n^2 x (hbar^2 pi^2/2ma^2)', fontsize=8)
+    ax[2].set_xlabel('strength P = m alpha a / hbar^2'); ax[2].set_ylabel('E / (hbar^2 pi^2 / 2 m a^2)')
+    ax[2].set_title('Allowed bands (shaded): free to tight-binding'); ax[2].legend(fontsize=8, loc='upper right')
+    ax[2].set_ylim(0, 9.5)
+    plt.tight_layout()
+    save('XQ02-1-dirac-comb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

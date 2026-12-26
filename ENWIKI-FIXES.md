@@ -4064,3 +4064,7 @@ Status: proposed, not yet edited.
 ## 1000. Квазиволновой вектор
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1001. Дираковская потенциальная гребёнка
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

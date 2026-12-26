@@ -1,0 +1,149 @@
+'''מסרק פוטנציאל דיראק''' (ברוסית "дираковская потенциальная гребёнка") הוא מודל חד-ממדי של חלקיק קוונטי בגביש, שבו הפוטנציאל הוא שורה אינסופית של [[פונקציית דלתא|פונקציות דלתא]] במרווחים שווים:
+:<math>V(x)=\alpha\sum_{n=-\infty}^{\infty}\delta(x-na).</math>
+זהו הגבול הפשוט ביותר של [[מודל קרוניג–פני]] (1931): מחסומים מלבניים שגובהם שואף לאינסוף ורוחבם לאפס, כך שהמכפלה "גובה כפול רוחב" נשארת קבועה ושווה ל-<math>\alpha</math>. בגבול הזה אפשר לפתור את [[משוואת שרדינגר]] בדיוק, ולקבל את יחס הנפיצה בצורה סגורה:
+:<math>\cos(ka)=\cos(qa)+P\,\frac{\sin(qa)}{qa},\qquad P=\frac{m\alpha a}{\hbar^2},\qquad E=\frac{\hbar^2q^2}{2m}.</math>
+מהמשוואה הזו נובע כל מה שמאפיין [[תורת הפסים]]: [[פס אנרגיה|פסי אנרגיה]] מותרים, [[פער אנרגיה|פערים]] אסורים ביניהם, ו[[תנע גבישי]] <math>\hbar k</math> שמוגדר עד כדי <math>2\pi\hbar/a</math>. המודל משמש בספרי לימוד כמעבדה שבה רואים במדויק את שני הגבולות של תורת המוצק — האלקטרון הכמעט חופשי (מסרק חלש) ו[[מודל הקשר ההדוק|הקשר ההדוק]] (מסרק חזק). הערך גוזר את יחס הנפיצה צעד אחר צעד, מסביר את מבנה הפסים, מנתח את שני הגבולות ומחשב דוגמה מספרית מלאה לאלקטרון. (הערך [[מסרק דיראק]] עוסק ב[[התפלגות (אנליזה)|התפלגות]] המתמטית — סכום של פונקציות דלתא כאובייקט של [[אנליזת פורייה]]; כאן היא משמשת כפוטנציאל.)
+
+[[קובץ:XQ02-1-dirac-comb.svg|ממוזער|900px|משמאל: הפתרון הגרפי של יחס הנפיצה — אגף ימין, <math>\cos qa+P\sin(qa)/(qa)</math> עם <math>P=1.5</math>, כפונקציה של <math>qa/\pi</math>; ערכים של <math>qa</math> שבהם הוא בין <math>-1</math> ל-1 הם הפסים המותרים (מסומנים למטה). במרכז: מבנה הפסים <math>E(k)</math> של אלקטרון במסרק עם <math>a=0.5</math> ננומטר ו-<math>\alpha=0.229</math> אלקטרון-וולט כפול ננומטר, לעומת פרבולת האלקטרון החופשי המקופלת; הפערים מוצללים. מימין: האנרגיות המותרות (מוצללות) כפונקציה של עוצמת המסרק <math>P</math>, ממעבר כמעט חופשי (<math>P\to0</math>) ועד פסים צרים סביב רמות של בור אינסופי (<math>P\to\infty</math>).]]
+
+== הכנה: פונקציית דלתא אחת ==
+=== תנאי הקפיצה ===
+משוואת שרדינגר עם פוטנציאל <math>\alpha\delta(x)</math> היא
+:<math>-\frac{\hbar^2}{2m}\psi''+\alpha\delta(x)\psi=E\psi.</math>
+מבצעים אינטגרציה על קטע <math>(-\epsilon,\epsilon)</math>. האיבר הראשון נותן <math>-\tfrac{\hbar^2}{2m}\left[\psi'(\epsilon)-\psi'(-\epsilon)\right]</math>; האיבר השני, לפי הגדרת פונקציית הדלתא, נותן <math>\alpha\psi(0)</math>; והאגף הימני, <math>E\int_{-\epsilon}^{\epsilon}\psi\,dx</math>, שואף לאפס כש-<math>\epsilon\to0</math>, כי <math>\psi</math> חסומה. לכן
+:<math>\boxed{\psi'(0^+)-\psi'(0^-)=\frac{2m\alpha}{\hbar^2}\psi(0)}.</math>
+הפונקציה עצמה רציפה (קפיצה בפונקציה הייתה נותנת <math>\psi''</math> עם נגזרת של דלתא, שאין לה מקבילה במשוואה), אבל לנגזרת שלה יש '''שבר''' בגודל שפרופורציוני לערך הפונקציה בנקודה. מסמנים <math>g=2m\alpha/\hbar^2</math>; ל-<math>g</math> יש ממד של אחד חלקי אורך.
+
+=== דוגמה: מצב קשור של דלתא מושכת ===
+עבור <math>\alpha<0</math> יש מצב קשור יחיד. מחוץ לראשית <math>\psi''=\kappa^2\psi</math> עם <math>E=-\hbar^2\kappa^2/2m</math>, והפתרון הדועך משני הצדדים הוא <math>\psi=e^{-\kappa|x|}</math>. הנגזרת קופצת מ-<math>+\kappa</math> ל-<math>-\kappa</math>, כלומר בגודל <math>-2\kappa</math>, ותנאי הקפיצה נותן <math>-2\kappa=g</math>, כלומר
+:<math>\kappa=\frac{m|\alpha|}{\hbar^2},\qquad E_b=-\frac{m\alpha^2}{2\hbar^2}.</math>
+'''מספרים.''' לאלקטרון עם <math>|\alpha|=0.229\ \mathrm{eV\,nm}</math>: בעזרת <math>\hbar^2/(2m_e)=0.0381\ \mathrm{eV\,nm^2}</math>, <math>\kappa=|\alpha|/(2\times0.0381\ \mathrm{eV\,nm^2})=3.0\ \mathrm{nm^{-1}}</math> ו-<math>E_b=-0.0381\times3.0^2=-0.343\ \mathrm{eV}</math>. רוחב המצב הוא <math>1/\kappa=0.33</math> ננומטר.
+
+== גזירת יחס הנפיצה ==
+=== שלב 1: הפתרון בין שתי דלתאות ===
+בקטע <math>0<x<a</math> הפוטנציאל אפס, ולכן (עבור <math>E>0</math>) הפתרון הכללי הוא
+:<math>\psi(x)=A\sin(qx)+B\cos(qx),\qquad q=\frac{\sqrt{2mE}}{\hbar}.</math>
+
+=== שלב 2: הפתרון בקטע הקודם, ממשפט בלוך ===
+הפוטנציאל מחזורי, ולכן לפי [[משפט בלוך]] יש מצבי עצמי שמקיימים <math>\psi(x+a)=e^{ika}\psi(x)</math>. בקטע <math>-a<x<0</math> מקבלים, עבור <math>x+a\in(0,a)</math>:
+:<math>\psi(x)=e^{-ika}\psi(x+a)=e^{-ika}\left[A\sin q(x+a)+B\cos q(x+a)\right].</math>
+כך כל הפונקציה נקבעת על ידי שני קבועים בלבד, <math>A</math> ו-<math>B</math>.
+
+=== שלב 3: רציפות ב-<math>x=0</math> ===
+מימין <math>\psi(0^+)=B</math>; משמאל <math>\psi(0^-)=e^{-ika}\left[A\sin qa+B\cos qa\right]</math>. מסמנים <math>z=e^{ika}</math>, <math>s=\sin qa</math>, <math>c=\cos qa</math>, ומשווים. אחרי הכפלה ב-<math>z</math>:
+:<math>zB=As+Bc\quad\Longrightarrow\quad As=B(z-c).\qquad(1)</math>
+
+=== שלב 4: קפיצת הנגזרת ב-<math>x=0</math> ===
+הנגזרות: מימין <math>\psi'(0^+)=qA</math>; משמאל <math>\psi'(0^-)=z^{-1}q\left[Ac-Bs\right]</math>. תנאי הקפיצה, <math>\psi'(0^+)-\psi'(0^-)=g\psi(0)=gB</math>, אחרי הכפלה ב-<math>z</math>:
+:<math>qAz-qAc+qBs=gBz\quad\Longrightarrow\quad qA(z-c)=B(gz-qs).\qquad(2)</math>
+
+=== שלב 5: סילוק המשרעות ===
+יש שתי משוואות לינאריות הומוגניות ב-<math>A,B</math>. כופלים את (2) ב-<math>s</math> ומציבים את (1), <math>As=B(z-c)</math>:
+:<math>q(z-c)\cdot B(z-c)=B\,s\,(gz-qs).</math>
+מצמצמים ב-<math>B</math> (אם <math>B=0</math> אז מ-(1) גם <math>As=0</math>, וזה מקרה מיוחד שנטפל בו בהמשך):
+:<math>q(z-c)^2=s(gz-qs).</math>
+פותחים את הריבוע ומעבירים אגפים: <math>qz^2-2qcz+qc^2+qs^2-gsz=0</math>. מאחר ש-<math>s^2+c^2=1</math>:
+:<math>qz^2+q=(2cq+gs)\,z.</math>
+
+=== שלב 6: חזרה לווקטור הגל ===
+מחלקים ב-<math>qz</math>: <math>z+z^{-1}=2c+(g/q)s</math>. אבל <math>z+z^{-1}=e^{ika}+e^{-ika}=2\cos ka</math>. לכן <math>\cos ka=\cos qa+\tfrac{g}{2q}\sin qa</math>, ועם <math>g/(2q)=m\alpha/(\hbar^2q)=P/(qa)</math>:
+:<math>\boxed{\cos(ka)=\cos(qa)+P\,\frac{\sin(qa)}{qa}},\qquad P=\frac{m\alpha a}{\hbar^2}.</math>
+'''המשמעות.''' אגף שמאל הוא בין <math>-1</math> ל-1 לכל <math>k</math> ממשי. לכן אנרגיה <math>E=\hbar^2q^2/2m</math> '''מותרת''' רק אם אגף ימין, שנסמן <math>f(qa)</math>, נמצא בתחום הזה; כש-<math>|f|>1</math>, <math>k</math> חייב להיות מרוכב, הפתרון גדל אקספוננציאלית לאחד הכיוונים, ואינו מצב פיזיקלי. כך נוצרים הפסים והפערים (האיור, משמאל).
+
+'''אנרגיות שליליות.''' עבור <math>E<0</math> מציבים <math>q=i\kappa</math>; אז <math>\cos(qa)\to\cosh(\kappa a)</math> ו-<math>\sin(qa)/(qa)\to\sinh(\kappa a)/(\kappa a)</math>, ומקבלים <math>\cos ka=\cosh\kappa a+P\sinh(\kappa a)/(\kappa a)</math>. במסרק דוחה (<math>P>0</math>) אגף ימין גדול מ-1 תמיד, ואין מצבים באנרגיה שלילית. במסרק מושך (<math>P<0</math>) יש פס כזה — ראו בהמשך.
+
+== תכונות כלליות של מבנה הפסים ==
+* '''קצוות הפסים ב-<math>qa=n\pi</math>.''' לכל <math>P</math>, <math>f(n\pi)=\cos n\pi=(-1)^n</math>. לכן <math>qa=n\pi</math> הוא תמיד קצה של פס, עם <math>ka=0</math> או <math>\pi</math>. זה המקרה המיוחד <math>s=0</math> של שלב 5: הפונקציה <math>\sin(qx)</math> מתאפסת בדיוק בנקודות <math>x=na</math>, ולכן אינה "מרגישה" את פונקציות הדלתא כלל — האנרגיה שלה <math>E=n^2\pi^2\hbar^2/(2ma^2)</math> זהה לזו של חלקיק חופשי וגם לרמות של [[חלקיק בקופסה]] ברוחב <math>a</math>.
+* '''במסרק דוחה''' (<math>P>0</math>) הקצה <math>qa=n\pi</math> הוא '''הקצה העליון''' של הפס ה-<math>n</math>: ממש מעליו, ב-<math>qa=n\pi+\epsilon</math>, <math>f=(-1)^n\left[\cos\epsilon+P\sin\epsilon/(n\pi+\epsilon)\right]</math>, והגודל בסוגריים, <math>1+P\epsilon/(n\pi)+O(\epsilon^2)</math>, גדול מ-1 — כלומר <math>|f|>1</math>. הפער ה-<math>n</math> מתחיל ב-<math>qa=n\pi</math> ומסתיים בפתרון הבא של <math>f=(-1)^n</math>. הדלתאות דוחפות למעלה את המצבים שיש להם משרעת על הדלתאות (קוסינוס), ומשאירות במקום את אלה שמתאפסים עליהן (סינוס).
+* '''תחתית הפס הראשון.''' כש-<math>qa\to0</math>, <math>f\to1+P>1</math>, כך שהפס הראשון מתחיל ב-<math>qa_0>0</math>: האנרגיה המינימלית חיובית, כמו אנרגיית האפס של חלקיק כלוא.
+* '''מחזוריות ב-<math>k</math>.''' יחס הנפיצה תלוי ב-<math>k</math> רק דרך <math>\cos ka</math>, ולכן <math>k</math> ו-<math>k+2\pi/a</math> נותנים אותו מצב: מספיק להסתכל ב[[אזור ברילואן]] הראשון. בכל פס יש <math>E(k)=E(-k)</math>, והשיפוע <math>dE/dk</math> מתאפס במרכז האזור ובשפתו, כך שמהירות החבורה של האלקטרון שם אפס.
+
+== דוגמה מחושבת: אלקטרון במסרק עם <math>P=1.5</math> ==
+'''נתונים.''' <math>a=0.5\ \mathrm{nm}</math>; יחידת האנרגיה הטבעית היא
+:<math>E_0=\frac{\hbar^2}{2m_ea^2}=\frac{0.0381\ \mathrm{eV\,nm^2}}{0.25\ \mathrm{nm^2}}=0.1524\ \mathrm{eV},</math>
+כך ש-<math>E=E_0(qa)^2</math>. בוחרים <math>P=1.5</math>, כלומר <math>\alpha=P\hbar^2/(m_ea)=1.5\times2\times0.0381/0.5=0.229\ \mathrm{eV\,nm}</math> (מחסום שגובהו, למשל, 2.29 אלקטרון-וולט ורוחבו 0.1 ננומטר, בקירוב הדלתא).
+
+'''בדיקה ידנית של שתי נקודות.''' ממש מתחת לקצה <math>qa=\pi</math> וממש מעליו:
+* <math>qa=\pi-\tfrac12=2.642</math>: <math>\cos(2.642)=-\cos(0.5)=-0.878</math>, <math>\sin(2.642)=\sin(0.5)=0.479</math>. אז <math>f=-0.878+1.5\times0.479/2.642=-0.878+0.272=-0.605</math>. בין <math>-1</math> ל-1: '''מותר'''.
+* <math>qa=\pi+\tfrac12=3.642</math>: <math>\cos=-0.878</math>, <math>\sin=-0.479</math>. אז <math>f=-0.878-1.5\times0.479/3.642=-0.878-0.197=-1.075</math>. קטן מ-<math>-1</math>: '''אסור''' — הנקודה בתוך הפער הראשון.
+
+'''קצוות הפסים.''' פתרון מספרי של <math>f(qa)=\pm1</math> נותן:
+{| class="wikitable"
+! !! <math>qa</math> !! <math>E</math> (eV)
+|-
+| תחתית פס 1 (<math>f=+1</math>) || 1.543 || 0.363
+|-
+| ראש פס 1 (<math>qa=\pi</math>) || 3.142 || 1.504
+|-
+| תחתית פס 2 (<math>f=-1</math>) || 3.879 || 2.294
+|-
+| ראש פס 2 (<math>qa=2\pi</math>) || 6.283 || 6.016
+|-
+| תחתית פס 3 (<math>f=+1</math>) || 6.722 || 6.887
+|}
+'''הפער הראשון''' הוא <math>2.294-1.504=0.79\ \mathrm{eV}</math>, ו'''השני''' <math>6.887-6.016=0.87\ \mathrm{eV}</math> (האיור, במרכז). רוחב הפס הראשון 1.14 אלקטרון-וולט, והשני 3.72 — הפסים מתרחבים עם האנרגיה, כי אלקטרון מהיר "רואה" את הדלתאות כחלשות יותר.
+
+== גבול המסרק החלש: אלקטרון כמעט חופשי ==
+כש-<math>P\to0</math>, יחס הנפיצה הופך ל-<math>\cos ka=\cos qa</math>, כלומר <math>q=\pm k+2\pi n/a</math>: זו פרבולת האלקטרון החופשי, מקופלת לאזור הראשון. הפערים נפתחים רק ליד <math>qa=n\pi</math>.
+
+'''רוחב הפער לפי חישוב מדויק.''' נגזור את הפער הראשון לסדר ראשון ב-<math>P</math>. בקצה העליון שלו, <math>qa=\pi+\epsilon</math> עם <math>f=-1</math>: <math>-\cos\epsilon-P\sin\epsilon/(\pi+\epsilon)=-1</math>. לסדר הנמוך, <math>-1+\epsilon^2/2-P\epsilon/\pi=-1</math>, ולכן <math>\epsilon=2P/\pi</math>. הפער באנרגיה:
+:<math>\Delta E=E_0\left[(\pi+\epsilon)^2-\pi^2\right]\approx2\pi E_0\epsilon=4PE_0=4\cdot\frac{m\alpha a}{\hbar^2}\cdot\frac{\hbar^2}{2ma^2}=\frac{2\alpha}{a}.</math>
+'''אותה תוצאה מתורת ההפרעות.''' לפי מודל האלקטרון הכמעט חופשי, הפער בגבול האזור ה-<math>n</math> הוא <math>2|V_G|</math>, כאשר <math>V_G=\tfrac1a\int_0^aV(x)e^{-iGx}dx</math> הוא רכיב פורייה של הפוטנציאל ב-<math>G=2\pi n/a</math>. עבור דלתא בתא: <math>V_G=\alpha/a</math> לכל <math>G</math> — הספקטרום של מסרק דיראק שטוח (זו בדיוק התכונה של ה[[מסרק דיראק]] כהתפלגות: התמרת פורייה שלו היא שוב מסרק). לכן <math>\Delta E=2\alpha/a</math>, זהה לחישוב המדויק, ו'''לכל''' הפערים אותו רוחב בסדר הראשון — בניגוד לפוטנציאל חלק, שרכיבי הפורייה שלו דועכים מהר.
+
+'''השוואה לדוגמה.''' עם <math>\alpha=0.229\ \mathrm{eV\,nm}</math> ו-<math>a=0.5\ \mathrm{nm}</math>, <math>2\alpha/a=0.914\ \mathrm{eV}</math>, לעומת 0.79 ו-0.87 אלקטרון-וולט בחישוב המדויק. <math>P=1.5</math> אינו קטן, אבל הקירוב טוב יותר בפער השני, כי העוצמה האפקטיבית היא בערך <math>P/(n\pi)</math> — הדלתא נחלשת ביחס לאנרגיה הקינטית.
+
+== גבול המסרק החזק: קשר הדוק ==
+כש-<math>P\gg1</math>, האיבר <math>P\sin(qa)/(qa)</math> גדול מ-1 כמעט בכל מקום, ו-<math>|f|\le1</math> רק כש-<math>\sin qa</math> קטן, כלומר ליד <math>qa=n\pi</math>. הפסים מתכווצים לרמות של בור אינסופי ברוחב <math>a</math> (האיור, מימין): הדלתאות החזקות חוצצות את הישר ל"קופסאות", והאלקטרון עובר מקופסה לקופסה רק במנהור.
+
+'''גזירת צורת הפס.''' מציבים <math>qa=\pi-\delta</math> עם <math>\delta</math> קטן. אז <math>\cos qa\approx-1</math>, <math>\sin qa\approx\delta</math>, ו-<math>qa\approx\pi</math>:
+:<math>\cos ka\approx-1+\frac{P\delta}{\pi}\quad\Longrightarrow\quad\delta=\frac{\pi}{P}(1+\cos ka).</math>
+האנרגיה: <math>E=E_0(\pi-\delta)^2\approx E_0(\pi^2-2\pi\delta)</math>, ולכן
+:<math>E(k)\approx\pi^2E_0\left(1-\frac2P\right)-\frac{2\pi^2E_0}{P}\cos ka.</math>
+זו בדיוק הצורה <math>E=\varepsilon_0-2t\cos ka</math> של [[מודל הקשר ההדוק]], עם אמפליטודת קפיצה <math>t=\pi^2E_0/P</math> ורוחב פס
+:<math>W=4t=\frac{4\pi^2E_0}{P}=\frac{2\pi^2\hbar^4}{m^2\alpha a^3}.</math>
+אמפליטודת הקפיצה פרופורציונית ל-<math>1/\alpha</math>: ככל שהמחסום חזק יותר, המנהור חלש יותר.
+
+'''בדיקה מספרית''' (אלקטרון, <math>a=0.5\ \mathrm{nm}</math>, הפס הראשון):
+{| class="wikitable"
+! <math>P</math> !! רוחב מדויק (eV) !! <math>4\pi^2E_0/P</math> (eV) !! יחס
+|-
+| 10 || 0.452 || 0.602 || 0.75
+|-
+| 30 || 0.182 || 0.201 || 0.91
+|-
+| 100 || 0.0584 || 0.0602 || 0.97
+|}
+הקירוב משתפר כ-<math>1-O(1/P)</math>, כצפוי מהזנחת <math>\delta</math> לעומת <math>\pi</math>.
+
+== מסרק מושך ==
+עבור <math>\alpha<0</math> כל דלתא לבדה קושרת מצב (ראו למעלה). בשרשרת, המצבים הקשורים של הדלתאות השכנות מצטמדים במנהור ויוצרים פס, בדיוק כמו ב[[מודל הקשר ההדוק]]. עם <math>P=-1.5</math> ו-<math>a=0.5</math> ננומטר (אותו <math>|\alpha|</math> כמו בדוגמה): המצב הקשור של דלתא בודדת הוא ב-<math>-0.343</math> אלקטרון-וולט, והפס הראשון של המסרק משתרע מ-<math>-0.598</math> (פתרון של <math>\cosh\kappa a-1.5\sinh(\kappa a)/(\kappa a)=1</math>, עם <math>\kappa a=1.98</math>) ועד <math>+0.435</math> אלקטרון-וולט. במקרה הזה הדלתאות קרובות מכדי שהקירוב של מצבים מבודדים יהיה טוב — רוחב הפס גדול מאנרגיית הקשירה — אבל המצב הקשור אכן נמצא בתוך הפס.
+
+== שימושים והקשר ==
+* '''מודל צעצוע לגביש.''' המודל מראה בשורה אחת את המעבר מרמות אטומיות בדידות לפסים, ואת הקשר בין עוצמת הפוטנציאל, רוחב הפסים ורוחב הפערים.
+* '''[[סופרשריג|סופרשריגים]]''' של מוליכים-למחצה, שבהם שכבות דקות של חומר אחד מפרידות בין שכבות עבות של חומר אחר, מתוארים היטב במודל קרוניג–פני, ובגבול של מחסומים דקים — במסרק דלתא.
+* '''[[שריג אופטי|שריגים אופטיים]]''' של אטומים קרים: אפשר ליצור שריגים עם מחסומים צרים מאוד, וגם בהם המודל משמש לתיאור.
+* '''[[גביש פוטוני|גבישים פוטוניים]]''' חד-ממדיים: אותה מתמטיקה (עם שבירות במקום פוטנציאל) מתארת מראות בראג ו[[מסנן אינטרפרנציה|מסנני אינטרפרנציה]], עם "פערי פס פוטוניים".
+* '''מודל קרוניג–פני המלא''', עם מחסומים ברוחב סופי <math>b</math> ובגובה <math>V_0</math>, נותן יחס נפיצה מסובך יותר; בגבול <math>V_0\to\infty</math>, <math>b\to0</math>, <math>V_0b=\alpha</math> הוא מתכנס לנוסחה שלמעלה.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/DiracComb.lean DiracComb.lean]. '''אין בקובץ אקסיומה ניסיונית''': מסרק דיראק הוא מודל, ואין ערך מדוד שהוא אמור לשחזר. מה שמוכח: שמשני תנאי ההדבקה — רציפות, <math>As=B(z-c)</math>, וקפיצת הנגזרת, <math>qA(z-c)=B(gz-qs)</math> — נובע <math>q(z-c)^2=s(gz-qs)</math>, ועם <math>s^2+c^2=1</math> גם <math>qz^2+q=(2cq+gs)z</math>, כלומר יחס הנפיצה לפני החלוקה ב-<math>qz</math> (הצעד האחרון, <math>z+1/z=2\cos ka</math> עבור <math>z=e^{ika}</math>, לא נבדק בקובץ); ש-<math>f(\pi)=-1</math> ו-<math>f(2\pi)=1</math> לכל עוצמה <math>P</math>; ש-<math>f=\cos</math> כאשר <math>P=0</math>; שרוחב הפער בגבול החלש, <math>4PE_0</math>, שווה ל-<math>2\alpha/a</math>; ושבדוגמה עם <math>P=3/2</math> הנקודה <math>qa=\pi-\tfrac12</math> נמצאת בפס מותר והנקודה <math>qa=\pi+\tfrac12</math> בפער (בעזרת חסמים אלמנטריים על <math>\sin\tfrac12</math> ו-<math>\cos\tfrac12</math>). קצוות הפסים המספריים בטבלה ורוחבי הפסים בגבול החזק חושבו בפייתון ולא נבדקו בקובץ.
+
+== ראו גם ==
+* [[מודל קרוניג–פני]]
+* [[משפט בלוך]]
+* [[תנע גבישי]]
+* [[מחסום פוטנציאל]]
+* [[מסרק דיראק]]
+* [[מודל הקשר ההדוק]]
+* [[מודל האלקטרון הכמעט חופשי]]
+* [[פונקציית דלתא]]
+
+== מקורות ==
+* R. de L. Kronig, W. G. Penney, "Quantum mechanics of electrons in crystal lattices", ''Proceedings of the Royal Society A'' 130 (1931) 499–513.
+* D. J. Griffiths, D. F. Schroeter, ''Introduction to Quantum Mechanics'', 3rd ed., Cambridge University Press, 2018.
+* S. Flügge, ''Practical Quantum Mechanics'', Springer, 1971.
+* N. W. Ashcroft, N. D. Mermin, ''Solid State Physics'', Holt, Rinehart and Winston, 1976, פרק 8.
+* C. Kittel, ''Introduction to Solid State Physics'', 8th ed., Wiley, 2005, פרק 7.
+
+[[קטגוריה:פיזיקה של המצב המוצק]]
+[[קטגוריה:מכניקת הקוונטים]]
