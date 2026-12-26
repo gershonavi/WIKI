@@ -995,3 +995,4 @@ import WikiPhysics.CauchyLagrangeIntegral
 import WikiPhysics.GrapheneDirac
 import WikiPhysics.BalmerDecrement
 import WikiPhysics.WakeFlow
+import WikiPhysics.DispersionMeasure
