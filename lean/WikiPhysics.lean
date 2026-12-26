@@ -1122,3 +1122,4 @@ import WikiPhysics.ProjectiveRepresentation
 import WikiPhysics.GaugeInvariance
 import WikiPhysics.BetaFunctionPhysics
 import WikiPhysics.ClausiusClapeyron
+import WikiPhysics.DiracSpinor
