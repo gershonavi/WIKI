@@ -51008,6 +51008,32 @@ def _l1007():
     plt.tight_layout()
     save('L1007-1-projective-rep')
 
+@fig('L5012-1-dirac-spinor')
+def _l5012():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    p = np.linspace(0, 5, 300); E = np.sqrt(1 + p**2)
+    a = ax[0]
+    a.plot(p, np.sqrt(E + 1), color=BLUE, lw=2, label='large component sqrt(E + m)')
+    a.plot(p, p/np.sqrt(E + 1), color=RED, lw=2, label='small component p / sqrt(E + m)')
+    a.plot([0.75, 0.75], [1.5, 0.5], 'o', color=INK, label='worked example p = 3/4: 3/2 and 1/2')
+    a.set_xlabel('p / m'); a.set_ylabel('component (units of sqrt(m))'); a.set_title('Plane-wave spinor u(p), spin up')
+    a.legend(fontsize=8)
+    a = ax[1]
+    a.plot(p, 2 + 0*p, color=BLUE, lw=2, label='u-bar u = 2m (Lorentz scalar)')
+    a.plot(p, 2*E, color=RED, lw=2, label='u-dagger u = 2E (density)')
+    a.plot([0.75, 0.75], [2, 2.5], 'o', color=INK)
+    a.set_xlabel('p / m'); a.set_ylabel('units of m'); a.set_title('Normalisation'); a.legend(fontsize=8)
+    a = ax[2]
+    th = np.linspace(0, 760, 400)
+    a.plot(th, np.cos(np.radians(th)/2), color=BLUE, lw=2, label='spinor: cos(theta / 2)')
+    a.plot(th, np.cos(np.radians(th)), color=GREY, lw=1.5, ls='--', label='vector: cos(theta)')
+    a.errorbar([716.8], [1.0], xerr=[3.8], fmt='o', color=RED, capsize=4, label='neutron interferometer, 716.8 +/- 3.8 deg')
+    a.axvline(360, color=INK, lw=0.6, ls=':'); a.axvline(720, color=INK, lw=0.6, ls=':')
+    a.set_xlabel('rotation angle (degrees)'); a.set_ylabel('overlap with initial state')
+    a.set_title('A 360 degree rotation flips the sign'); a.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L5012-1-dirac-spinor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4426,3 +4426,7 @@ Status: proposed, not yet edited.
 - Section on Bargmann's theorem: the universal cover of the Poincaré group is described as a "double cover of SL₂(ℂ) ⋊ ℝ⁴"; the universal cover is SL(2,ℂ) ⋉ ℝ⁴ itself, which double-covers the (restricted) Poincaré group SO⁺(1,3) ⋉ ℝ⁴.
 - The defining sentence of the lead is cut off ("normal subgroup of ... consisting of"): the group GL(V) and the subgroup F* of nonzero scalar multiples of the identity are missing.
 - Status: proposed, not yet edited.
+
+## 1080. Dirac spinor
+- No errors found.
+- Status: proposed, not yet edited.
