@@ -1097,3 +1097,4 @@ import WikiPhysics.NeutronScattering
 import WikiPhysics.RamanSpectroscopy
 import WikiPhysics.LeadGlass
 import WikiPhysics.LarmorFormula
+import WikiPhysics.IsolatedSystem
