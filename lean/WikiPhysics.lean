@@ -980,3 +980,4 @@ import WikiPhysics.AugerRecombination
 import WikiPhysics.HubbleTension
 import WikiPhysics.NuclearParamagnetism
 import WikiPhysics.ImpurityConduction
+import WikiPhysics.VortexLine
