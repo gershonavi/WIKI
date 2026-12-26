@@ -51,7 +51,7 @@ theorem classical_delay : (3700 : ℝ) < 2.36 * e / (1e-2 * 1e-20) := by
   simp only [e]; norm_num
 
 /-- Millikan (1916): h/e in V s. -/
-def millikanSlope : ℝ := 6.57e-34 / (4.774e-10 / (10 * 299792458))
+noncomputable def millikanSlope : ℝ := 6.57e-34 / (4.774e-10 / (10 * 299792458))
 
 theorem millikanSlope_value : (4.1257e-15 : ℝ) < millikanSlope ∧ millikanSlope < 4.1258e-15 := by
   unfold millikanSlope; constructor <;> norm_num
