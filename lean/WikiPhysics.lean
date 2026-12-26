@@ -1124,3 +1124,4 @@ import WikiPhysics.BetaFunctionPhysics
 import WikiPhysics.ClausiusClapeyron
 import WikiPhysics.DiracSpinor
 import WikiPhysics.SpinGroup
+import WikiPhysics.RelativityOfSimultaneity
