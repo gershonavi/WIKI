@@ -47981,6 +47981,83 @@ def _xs02():
     plt.tight_layout()
     save('XS02-1-heat-of-vaporization')
 
+@fig('XV02-1-closed-mechanical-system')
+def _xv02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) elastic collision of 2 kg (3 m/s) with 1 kg at rest: x-t diagram and centre of mass
+    a = ax[0]
+    m1, m2 = 2.0, 1.0
+    v1, v2 = 3.0, 0.0
+    w1 = ((m1 - m2) * v1 + 2 * m2 * v2) / (m1 + m2)
+    w2 = ((m2 - m1) * v2 + 2 * m1 * v1) / (m1 + m2)
+    tc = 1.0
+    x2c = 3.0
+    t = np.linspace(0, 2.2, 300)
+    x1 = np.where(t < tc, x2c + v1 * (t - tc), x2c + w1 * (t - tc))
+    x2 = np.where(t < tc, x2c + v2 * (t - tc), x2c + w2 * (t - tc))
+    xcm = (m1 * x1 + m2 * x2) / (m1 + m2)
+    a.plot(t, x1, color=BLUE, lw=2.2, label='cart 1 (2 kg): 3 m/s, then 1 m/s')
+    a.plot(t, x2, color=RED, lw=2.2, label='cart 2 (1 kg): at rest, then 4 m/s')
+    a.plot(t, xcm, color=GREEN, lw=1.8, ls='--', label='centre of mass: 2 m/s throughout')
+    a.axvline(tc, color='gray', ls=':', lw=1)
+    a.text(tc + 0.03, 0.3, 'collision', fontsize=8, color='gray')
+    a.set_xlabel('time t (s)')
+    a.set_ylabel('position x (m)')
+    a.set_title('(a) Elastic collision in a closed system')
+    a.legend(fontsize=8, loc='upper left')
+    a.set_xlim(0, 2.2)
+    a.set_ylim(0, 8.5)
+    # (b) rocket: speed gained versus mass ratio, continuous and in N equal portions
+    b = ax[1]
+    ratio = np.linspace(1, 10, 300)
+    b.plot(ratio, np.log(ratio), color=BLUE, lw=2.4, label='continuous: dv / u = ln(M0 / M1)')
+    for N, col, ls in [(1, RED, '-'), (3, ORANGE, '--'), (10, GREEN, '-.')]:
+        dv = []
+        for r_ in ratio:
+            M0 = r_
+            dm = (M0 - 1.0) / N
+            v = 0.0
+            M = M0
+            for k in range(N):
+                v += dm / M  # momentum: M v = (M - dm)(v + dv) + dm (v + dv - u)  ->  dv = u dm / M
+                M -= dm
+            dv.append(v)
+        b.plot(ratio, dv, color=col, lw=1.6, ls=ls, label='%d portion%s' % (N, '' if N == 1 else 's'))
+    b.plot([4], [np.log(4)], 'o', color=BLUE, ms=6)
+    b.annotate('ratio 4: ln 4 = 1.386', (4, np.log(4)), xytext=(10, 12), textcoords='offset points', fontsize=9)
+    b.plot([4], [13 / 12], 's', color=ORANGE, ms=6)
+    b.annotate('3 portions: 13/12', (4, 13 / 12), xytext=(15, -18), textcoords='offset points', fontsize=9)
+    b.set_xlabel('mass ratio M0 / M1')
+    b.set_ylabel('speed gained / exhaust speed u')
+    b.set_title('(b) Rocket and exhaust: a closed system')
+    b.legend(fontsize=8, loc='upper left')
+    b.set_xlim(1, 10)
+    b.set_ylim(0, 2.5)
+    # (c) Earth-Moon barycentre, to scale near the Earth
+    c = ax[2]
+    mu = 81.3006
+    d = 384400.0
+    rb = d / (1 + mu)
+    th = np.linspace(0, 2 * np.pi, 400)
+    c.plot(rb * np.cos(th), rb * np.sin(th), color=BLUE, lw=1.4, ls='--', label='path of the Earth centre (r = 4671 km)')
+    for ang, alpha in [(0.0, 1.0), (np.pi / 2, 0.35), (np.pi, 0.35)]:
+        cx, cy = -rb * np.cos(ang), -rb * np.sin(ang)
+        c.plot(cx + 6371 * np.cos(th), cy + 6371 * np.sin(th), color=BLUE, lw=2.0, alpha=alpha)
+        c.plot([cx], [cy], '.', color=BLUE, alpha=alpha)
+        c.annotate('', xy=(cx + 9000 * np.cos(ang), cy + 9000 * np.sin(ang)), xytext=(cx, cy),
+                   arrowprops=dict(arrowstyle='->', color='gray', lw=0.8, alpha=alpha))
+    c.plot([0], [0], 'x', color=RED, ms=10, mew=2, label='barycentre')
+    c.text(-12500, 11500, 'to the Moon: 384 400 km', fontsize=8, color='gray')
+    c.set_aspect('equal')
+    c.set_xlim(-14000, 14000)
+    c.set_ylim(-13000, 13000)
+    c.set_xlabel('x (km)')
+    c.set_ylabel('y (km)')
+    c.set_title('(c) The Earth circles the barycentre inside itself')
+    c.legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XV02-1-closed-mechanical-system')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
