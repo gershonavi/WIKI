@@ -47376,6 +47376,65 @@ def _xr05():
     plt.tight_layout()
     save('XR05-1-point-dynamics')
 
+@fig('XR02-1-central-force-orbits')
+def _xr02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    # (a) effective potential of the Kepler problem, units k = m = 1
+    r = np.linspace(0.12, 6, 600)
+    for Lv, col in [(0.6, GREEN), (0.8, BLUE), (1.0, ORANGE), (1.2, RED)]:
+        ax[0].plot(r, Lv ** 2 / (2 * r ** 2) - 1 / r, color=col, lw=2, label='L = %.1f' % Lv)
+    ax[0].plot(r, -1 / r, color=INK, ls='--', lw=1.2, label='V(r) = -k/r')
+    L0 = 1.0; E1 = -0.35
+    disc = np.sqrt(1 + 2 * E1 * L0 ** 2)
+    rmin, rmax = L0 ** 2 / (1 + disc), L0 ** 2 / (1 - disc)
+    ax[0].hlines(E1, rmin, rmax, color=ORANGE, lw=1.5, ls=':')
+    ax[0].plot([rmin, rmax], [E1, E1], 'o', color=ORANGE, ms=5)
+    ax[0].annotate('turning points\nr_min, r_max', ((rmin + rmax) / 2, E1), textcoords='offset points',
+                   xytext=(20, 10), fontsize=8, ha='left', color=ORANGE)
+    ax[0].plot(1.0, -0.5, 'k*', ms=10)
+    ax[0].annotate('circular orbit r0 = L^2/(mk)', (1.0, -0.5), textcoords='offset points',
+                   xytext=(-5, -30), fontsize=8)
+    ax[0].axhline(0, color=GREY, lw=0.8)
+    ax[0].set_ylim(-1.6, 1.0); ax[0].set_xlim(0, 6)
+    ax[0].set_xlabel('r  (units of k = m = 1)'); ax[0].set_ylabel('U_eff(r) = L^2/(2mr^2) - k/r')
+    ax[0].set_title('Effective potential, Kepler problem'); ax[0].legend(fontsize=8, loc='upper right')
+    # (b) orbits for power-law forces F = -k r^n: closed for n = -2 and n = 1 only
+    from scipy.integrate import solve_ivp
+
+    def orbit(n, r0, vt, tmax):
+        def rhs(t, y):
+            x, yy, vx, vy = y
+            rr = np.hypot(x, yy)
+            f = -rr ** n / rr
+            return [vx, vy, f * x, f * yy]
+        s = solve_ivp(rhs, (0, tmax), [r0, 0, 0, vt], rtol=1e-10, atol=1e-12, max_step=0.01)
+        return s.y[0], s.y[1]
+    x, y = orbit(-2, 1.0, 1.2, 2 * np.pi * 2.8)
+    ax[1].plot(x, y, color=BLUE, lw=1.6, label='n = -2 (Kepler): closed ellipse, focus at centre')
+    x, y = orbit(1, 1.0, 0.55, 2 * np.pi * 1.0)
+    ax[1].plot(x, y, color=GREEN, lw=1.6, label='n = 1 (harmonic): closed ellipse, centre at centre')
+    x, y = orbit(-2.5, 1.0, 0.85, 30)
+    ax[1].plot(x, y, color=RED, lw=0.8, alpha=0.85, label='n = -2.5: rosette, never closes')
+    ax[1].plot(0, 0, 'k+', ms=12, mew=2)
+    ax[1].set_aspect('equal'); ax[1].set_xlim(-3.4, 1.6); ax[1].set_ylim(-2.3, 2.3)
+    ax[1].set_xlabel('x'); ax[1].set_ylabel('y')
+    ax[1].set_title('Orbits for F = -k r^n  (Bertrand)'); ax[1].legend(fontsize=7.5, loc='lower left')
+    # (c) Kepler's third law for the planets, GM_sun only
+    names = ['Mercury', 'Venus', 'Earth', 'Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune']
+    a_au = np.array([0.38710, 0.72333, 1.00000, 1.52368, 5.20260, 9.55491, 19.21845, 30.11039])
+    T_d = np.array([87.969, 224.701, 365.256, 686.980, 4332.59, 10759.22, 30688.5, 60182.0])
+    GMs, AU = 1.32712440018e20, 1.495978707e11
+    aa = np.logspace(-0.6, 1.6, 50)
+    ax[2].loglog(aa, 2 * np.pi * np.sqrt((aa * AU) ** 3 / GMs) / 86400 / 365.25, color=BLUE, lw=1.5,
+                 label='T = 2 pi sqrt(a^3 / GM_sun)')
+    ax[2].loglog(a_au, T_d / 365.25, 'o', color=RED, ms=6, label='planets (sidereal periods)')
+    for nme, a_, t_ in zip(names, a_au, T_d / 365.25):
+        ax[2].annotate(nme, (a_, t_), textcoords='offset points', xytext=(6, -10), fontsize=8)
+    ax[2].set_xlabel('semi-major axis a (au)'); ax[2].set_ylabel('period T (years)')
+    ax[2].set_title("Kepler's third law: slope 3/2"); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XR02-1-central-force-orbits')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
