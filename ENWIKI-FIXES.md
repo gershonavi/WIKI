@@ -3900,3 +3900,7 @@ Status: proposed, not yet edited.
 ## 959. Мера дисперсии
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 960. Комплексный потенциал
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

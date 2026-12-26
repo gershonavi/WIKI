@@ -45925,6 +45925,28 @@ def _xo01():
     plt.tight_layout()
     save('XO01-1-dispersion-measure')
 
+@fig('XL30-1-complex-potential')
+def _xl30():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x, y = np.meshgrid(np.linspace(-3, 3, 500), np.linspace(-2.2, 2.2, 400)); z = x + 1j * y
+    U, a = 1.0, 1.0
+    for k, G in [(0, 0.0), (1, 2 * np.pi * U * a)]:
+        w = U * (z + a**2 / z) - 1j * G / (2 * np.pi) * np.log(z)
+        psi = np.where(np.abs(z) > a, w.imag, np.nan)
+        ax[k].contour(x, y, psi, levels=np.linspace(-3, 3, 31), colors=BLUE, linewidths=0.9, linestyles='solid')
+        ax[k].add_patch(plt.Circle((0, 0), a, color='gray'))
+        if G > 0:
+            for s in [np.pi / 6, 5 * np.pi / 6]:
+                ax[k].plot(a * np.cos(s), -a * np.sin(s), 'ro')
+        ax[k].set_aspect('equal'); ax[k].set_xticks([]); ax[k].set_yticks([])
+        ax[k].set_title('w = U(z + a^2/z)' if G == 0 else 'with circulation Gamma = 2 pi U a (lift)')
+    th = np.linspace(0, 2 * np.pi, 400)
+    ax[2].plot(np.degrees(th), 1 - 4 * np.sin(th)**2, color=RED, lw=2, label='C_p = 1 - 4 sin^2(theta)')
+    ax[2].axhline(0, color='k', lw=0.6); ax[2].set_xlabel('angle on the cylinder (deg)'); ax[2].set_ylabel('pressure coefficient')
+    ax[2].set_title('Surface pressure, no circulation'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL30-1-complex-potential')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
