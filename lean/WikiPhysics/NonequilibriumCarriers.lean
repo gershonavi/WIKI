@@ -19,7 +19,8 @@ What is checked:
   `2 D_n D_p/(D_n + D_p)`.
 * `gain_formula`: `τ / (ℓ²/(μV)) = τ μ V/ℓ²`.
 * `surface_lifetime_low`: `1/(1/τ_b + 2S/W)` with the article's numbers lies in
-  (130.4, 130.5) μs; `surface_lifetime_high`: with `π² D/W²` it lies in (7.5, 7.6) μs.
+  (130.4, 130.5) μs; `surface_lifetime_high`: with `π² D/W²` (`D/W² = 40000/3` s⁻¹) it lies
+  in (7.5, 7.6) μs.
 * Numbers: `p₀ = n_i²/N_D = 93122.5`; the majority quasi-Fermi shift `kT ln 1.01` lies in
   (0.255, 0.259) meV (from `1 − 1/x ≤ ln x ≤ x − 1`); `Δσ`, `σ₀`, their ratio, the transit
   time and the gain 13.5; `D_n`, `D_p`; `D_a` at three injection levels; the PCD lifetime
@@ -132,13 +133,16 @@ theorem surface_lifetime_low : (130.4e-6 : ℝ) < 1 / (1 / 1e-3 + 2 * 100 / 0.03
     1 / (1 / (1e-3 : ℝ) + 2 * 100 / 0.03) < 130.5e-6 := by
   constructor <;> norm_num
 
-theorem surface_lifetime_high : (7.5e-6 : ℝ) < 1 / (1 / 1e-3 + Real.pi ^ 2 * 12 / 0.03 ^ 2) ∧
-    1 / (1 / (1e-3 : ℝ) + Real.pi ^ 2 * 12 / 0.03 ^ 2) < 7.6e-6 := by
+/-- `D/W² = 12/0.03² = 40000/3` s⁻¹ (D = 12 cm²/s, W = 0.03 cm). -/
+theorem diffusion_mode_rate : (12 : ℝ) / 0.03 ^ 2 = 40000 / 3 := by norm_num
+
+theorem surface_lifetime_high : (7.5e-6 : ℝ) < 1 / (1000 + 40000 / 3 * Real.pi ^ 2) ∧
+    1 / (1000 + 40000 / 3 * Real.pi ^ 2) < (7.6e-6 : ℝ) := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have q1 : (3.1415 : ℝ) ^ 2 ≤ Real.pi ^ 2 := pow_le_pow_left₀ (by norm_num) p1.le 2
   have q2 : Real.pi ^ 2 ≤ (3.1416 : ℝ) ^ 2 := pow_le_pow_left₀ Real.pi_pos.le p2.le 2
-  have hp : (0 : ℝ) < 1 / 1e-3 + Real.pi ^ 2 * 12 / 0.03 ^ 2 := by positivity
+  have hp : (0 : ℝ) < 1000 + 40000 / 3 * Real.pi ^ 2 := by positivity
   constructor
   · rw [lt_div_iff₀ hp]; nlinarith
   · rw [div_lt_iff₀ hp]; nlinarith
