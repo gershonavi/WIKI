@@ -3792,3 +3792,7 @@ Status: proposed, not yet edited.
 ## 932. Оптическая модель ядра
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 933. Компенсированный полупроводник
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

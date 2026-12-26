@@ -45085,6 +45085,47 @@ def _xm16():
     plt.tight_layout()
     save('XM16-1-nuclear-optical-model')
 
+@fig('XN04-1-compensated-semiconductor')
+def _xn04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kB, Ed, ND = 8.617333e-5, 0.045, 1e16
+    def n1(T):
+        return 2.8e19*(T/300)**1.5/2*np.exp(-Ed/(kB*T))
+    def nn(T, NA):
+        a = NA + n1(T)
+        return 2*(ND - NA)*n1(T)/(a + np.sqrt(a*a + 4*(ND - NA)*n1(T)))
+    T = np.linspace(12, 400, 800)
+    cols = [INK, BLUE, GREEN, RED]
+    for NA, col in zip([0, 1e14, 1e15, 5e15], cols):
+        ax[0].semilogy(1000/T, nn(T, NA), color=col, label='N_A = %.0e (K = %.2f)' % (NA, NA/ND))
+    ax[0].set_ylim(1e6, 3e16); ax[0].set_xlim(0, 80)
+    ax[0].set_xlabel('1000 / T (1/K)'); ax[0].set_ylabel('electron density n (cm^-3)')
+    ax[0].set_title('Freeze-out, N_D = 1e16 cm^-3, E_d = 45 meV'); ax[0].legend(fontsize=7)
+    Tl = np.linspace(8, 120, 600); beta = 1/(kB*Tl)
+    for NA, col in zip([0, 1e14, 1e15, 5e15], cols):
+        y = np.log(nn(Tl, NA))
+        slope = -np.gradient(y, beta) - 1.5*kB*Tl  # remove T^(3/2) prefactor
+        ax[1].plot(Tl, slope*1000, color=col, label='K = %.2f' % (NA/ND))
+    ax[1].axhline(45, color=GREY, ls='--'); ax[1].axhline(22.5, color=GREY, ls=':')
+    ax[1].text(100, 46.5, 'E_d', fontsize=8); ax[1].text(100, 24, 'E_d / 2', fontsize=8)
+    ax[1].set_ylim(0, 55); ax[1].set_xlabel('T (K)'); ax[1].set_ylabel('activation energy -d ln n / d(1/kT) (meV)')
+    ax[1].set_title('Compensation doubles the activation energy'); ax[1].legend(fontsize=7)
+    rng = np.random.default_rng(3)
+    x = np.linspace(0, 10, 2000)
+    noise = rng.normal(size=x.size)
+    ker = np.exp(-np.linspace(-3, 3, 301)**2/0.5)
+    u = np.convolve(noise, ker/ker.sum(), mode='same')
+    u = u/np.std(u)*20
+    ax[2].plot(x, 100 + u, color=BLUE, label='conduction band edge E_c(x)')
+    ax[2].plot(x, -20 + u, color=RED, label='donor level E_c(x) - E_d')
+    ax[2].axhline(-5, color=INK, ls='--', label='Fermi level')
+    ax[2].fill_between(x, -20 + u, -5, where=(-20 + u) < -5, color=RED, alpha=0.3, label='occupied donors (electron puddles)')
+    ax[2].set_xlabel('position (units of screening length r_s)'); ax[2].set_ylabel('energy (meV, schematic)')
+    ax[2].set_title('Strong compensation: random potential relief'); ax[2].legend(fontsize=7, loc='upper right')
+    ax[2].set_ylim(-90, 190)
+    plt.tight_layout()
+    save('XN04-1-compensated-semiconductor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
