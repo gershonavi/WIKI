@@ -56,10 +56,10 @@ theorem nonlinear_strictMono : StrictMono (fun u : ℝ => u + 0.6 * Real.sin u) 
   rw [hd]
   linarith [deriv_lower u]
 
-/-- the map is not linear: f(π) = π but f(π/2) ≠ π/2 · (f(π)/π) -/
+/-- the map is not the identity (and, since f(0) = 0 and f(π) = π, not linear): f(π/2) ≠ π/2 -/
 theorem nonlinear_not_linear :
     (fun u : ℝ => u + 0.6 * Real.sin u) (Real.pi / 2) ≠ Real.pi / 2 := by
-  simp [Real.sin_pi_div_two]
+  first | (simp [Real.sin_pi_div_two]; norm_num) | simp [Real.sin_pi_div_two]
 
 /-- boost with β = 0.6, γ = 1.25 in light-cone coordinates -/
 theorem boost_lightcone (t x : ℝ) :
