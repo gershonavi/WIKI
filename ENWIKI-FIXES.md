@@ -4216,3 +4216,9 @@ Status: proposed, not yet edited.
 ## 1038. Parity (physics)
 - Section "Classical mechanics": the sentence saying that "at the low-energy quantum level, gravitational force is a second order tensor" is unsourced and misleading; in Newtonian gravity the force is a polar vector, and in general relativity the field is described by the metric, a rank-2 tensor that is even under parity. The point the paragraph needs (gravity is parity-even) holds without the claim.
 - Status: proposed, not yet edited.
+
+## 1039. Dispersion (optics)
+- Section "Material dispersion" table (gemology): the column headers read "n_B − n_G" and "n_C − n_F", but all entries are positive; under normal dispersion n_G > n_B and n_F > n_C, so the headers should read "n_G − n_B" and "n_F − n_C".
+- Same table, row "Brookite (TiO2)": the C–F entry "0.12–1.80" cannot be right; the C–F interval lies inside the B–G interval, so for normal dispersion its index difference must be smaller than the B–G value 0.131. It is presumably a typo for "0.12–0.18" (as in the rutile row) and should be checked against the cited source.
+- Same table: the mineral name "Whe Vinay wellite" is garbled (apparently "whewellite").
+- Status: proposed, not yet edited.

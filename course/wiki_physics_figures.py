@@ -49262,6 +49262,53 @@ def _l2000():
     plt.tight_layout()
     save('L2000-1-parity')
 
+@fig('L4000-1-dispersion')
+def _l4000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def sell(l, B, C):
+        l2 = l * l
+        return np.sqrt(1 + sum(b * l2 / (l2 - c_) for b, c_ in zip(B, C)))
+    BK7 = ([1.03961212, 0.231792344, 1.01046945], [0.00600069867, 0.0200179144, 103.560653])
+    FS = ([0.6961663, 0.4079426, 0.8974794], [0.0684043**2, 0.1162414**2, 9.896161**2])
+    l = np.linspace(0.38, 1.7, 1000)
+    nb, nf = sell(l, *BK7), sell(l, *FS)
+    ax[0].plot(l, nb, color=BLUE, lw=2, label='N-BK7 (crown glass)')
+    ax[0].plot(l, nf, color=RED, lw=2, label='fused silica')
+    for lam, name in [(0.4861, 'F'), (0.5876, 'd'), (0.6563, 'C')]:
+        ax[0].axvline(lam, color='0.6', lw=0.8, ls=':')
+        ax[0].text(lam + 0.01, 1.535, name, fontsize=9)
+    ax[0].set_xlabel('vacuum wavelength (um)'); ax[0].set_ylabel('refractive index n')
+    ax[0].set_title('Normal dispersion: n falls with wavelength'); ax[0].legend(fontsize=9)
+    ax[0].set_ylim(1.435, 1.545)
+    # phase and group index of fused silica
+    h = 1e-4
+    d1 = (sell(l + h, *FS) - sell(l - h, *FS)) / (2 * h)
+    ng = nf - l * d1
+    ax[1].plot(l, nf, color=RED, lw=2, label='phase index n')
+    ax[1].plot(l, ng, color=GREEN, lw=2, label='group index n_g = n - lambda dn/dlambda')
+    i0 = np.argmin(ng)
+    ax[1].plot(l[i0], ng[i0], 'ko'); ax[1].text(l[i0] - 0.1, ng[i0] - 0.004, 'minimum of n_g: zero GVD', fontsize=8)
+    ax[1].set_xlabel('vacuum wavelength (um)'); ax[1].set_ylabel('index')
+    ax[1].set_title('Fused silica: phase vs group index'); ax[1].legend(fontsize=9)
+    # D parameter
+    d2 = (sell(l + h, *FS) - 2 * nf + sell(l - h, *FS)) / h**2
+    c0 = 299792458.0
+    D = -(l * 1e-6 / c0) * d2 * 1e12 * 1e12 / 1e9 * 1e3   # ps/(nm km)
+    ax[2].plot(l, D, color=RED, lw=2, label='bulk fused silica (material only)')
+    ax[2].axhline(0, color='0.4', lw=0.8)
+    ax[2].axhline(17, color=BLUE, lw=1, ls='--')
+    ax[2].text(0.75, 22, 'standard single-mode fibre at 1550 nm: about 17', fontsize=8, color=BLUE)
+    ax[2].axvline(1.55, color='0.6', lw=0.8, ls=':')
+    lz = l[np.argmin(np.abs(D))]
+    ax[2].plot(lz, 0, 'ko'); ax[2].text(lz + 0.02, -25, 'zero dispersion near %.2f um' % lz, fontsize=8)
+    ax[2].text(0.62, -180, 'normal GVD (D < 0):\nred travels faster', fontsize=8)
+    ax[2].text(1.33, -75, 'anomalous GVD (D > 0):\nblue travels faster', fontsize=8)
+    ax[2].set_xlabel('vacuum wavelength (um)'); ax[2].set_ylabel('D (ps / (nm km))')
+    ax[2].set_title('Dispersion parameter D'); ax[2].legend(fontsize=8, loc='lower right')
+    ax[2].set_ylim(-250, 60); ax[2].set_xlim(0.6, 1.7)
+    plt.tight_layout()
+    save('L4000-1-dispersion')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
