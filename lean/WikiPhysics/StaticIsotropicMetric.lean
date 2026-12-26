@@ -31,15 +31,15 @@ theorem worked_point : (2 : ℝ) * (1 + 1 / 4) ^ 2 = 3.125 ∧ ((1 - 1 / 4 : ℝ
   refine ⟨?_, ?_, ?_⟩ <;> norm_num
 
 /-- B = ((1-x)/(1+x))² satisfies B·(1+x)² = (1-x)², and (1-4x+8x²)(1+x)² - (1-x)² = O(x³):
-the difference is exactly 4x³ + 8x⁴, so β = 1 -/
-theorem B_expansion (x : ℝ) : (1 - 4 * x + 8 * x ^ 2) * (1 + x) ^ 2 - (1 - x) ^ 2 = -4 * x ^ 3 + 8 * x ^ 4 := by
+the difference is exactly 12x³ + 8x⁴, so β = 1 -/
+theorem B_expansion (x : ℝ) : (1 - 4 * x + 8 * x ^ 2) * (1 + x) ^ 2 - (1 - x) ^ 2 = 12 * x ^ 3 + 8 * x ^ 4 := by
   ring
 
 /-- C = (1+x)⁴ = 1 + 4x + O(x²), so γ = 1 (with 4x = 2M/ρ) -/
 theorem C_expansion (x : ℝ) : (1 + x) ^ 4 - (1 + 4 * x) = 6 * x ^ 2 + 4 * x ^ 3 + x ^ 4 := by ring
 
 /-- deflection 4 GM☉/(c² R☉) in arcsec: 5906.5 / 6.957e8 · 206264.806 between 1.750 and 1.752 -/
-theorem deflection : 1.750 < 5906.5 / 6.957e8 * 206264.806 ∧ (5906.5 : ℝ) / 6.957e8 * 206264.806 < 1.752 := by
+theorem deflection : (1.750 : ℝ) < 5906.5 / 6.957e8 * 206264.806 ∧ (5906.5 : ℝ) / 6.957e8 * 206264.806 < 1.752 := by
   constructor <;> norm_num
 
 /-- Cassini measurement of γ - 1 -/
