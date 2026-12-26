@@ -1076,3 +1076,4 @@ import WikiPhysics.MetricTensor
 import WikiPhysics.LeanProofAssistant
 import WikiPhysics.ParityPhysics
 import WikiPhysics.WavePolarization
+import WikiPhysics.OpticalDispersion
