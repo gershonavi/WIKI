@@ -47779,6 +47779,60 @@ def _xv01():
     plt.tight_layout()
     save('XV01-1-direct-action-electrodynamics')
 
+
+@fig('XS00-1-reduced-heat')
+def _xs00():
+    Rg = 8.314462618
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: Carnot cycle, 1 mol monatomic gas
+    g = 5.0 / 3.0
+    T1, T2 = 500.0, 300.0
+    VA, VB = 10e-3, 20e-3
+    VC = VB * (T1 / T2) ** (1 / (g - 1)); VD = VA * (T1 / T2) ** (1 / (g - 1))
+    a = ax[0]
+    V = np.linspace(VA, VB, 100); a.plot(V * 1e3, Rg * T1 / V / 1e3, color=RED, lw=2, label='isotherm 500 K: Q1 = 2882 J')
+    V = np.linspace(VB, VC, 100); a.plot(V * 1e3, Rg * T1 * VB ** (g - 1) / V ** g / 1e3, color=INK, lw=1.5, ls='--', label='adiabats (Q = 0)')
+    V = np.linspace(VD, VC, 100); a.plot(V * 1e3, Rg * T2 / V / 1e3, color=BLUE, lw=2, label='isotherm 300 K: Q2 = 1729 J')
+    V = np.linspace(VA, VD, 100); a.plot(V * 1e3, Rg * T1 * VA ** (g - 1) / V ** g / 1e3, color=INK, lw=1.5, ls='--')
+    for lab, VV, TT in [('A', VA, T1), ('B', VB, T1), ('C', VC, T2), ('D', VD, T2)]:
+        a.plot([VV * 1e3], [Rg * TT / VV / 1e3], 'ko', ms=4)
+        a.annotate(lab, (VV * 1e3, Rg * TT / VV / 1e3), textcoords='offset points', xytext=(6, 4))
+    a.text(22, 300, 'Q1/T1 = 5.763 J/K\nQ2/T2 = 5.763 J/K\nsum of Q/T = 0', fontsize=10)
+    a.set_xlabel('volume V (L)'); a.set_ylabel('pressure p (kPa)')
+    a.set_title('Carnot cycle, 1 mol monatomic ideal gas'); a.legend(fontsize=8, loc='upper right')
+    # panel 2: general reversible cycle in the T-S plane, covered by Carnot strips
+    a = ax[1]
+    t = np.linspace(0, 2 * np.pi, 600)
+    Sc, Tc, rS, rT = 10.0, 400.0, 4.0, 80.0
+    a.plot(Sc + rS * np.cos(t), Tc + rT * np.sin(t), color=RED, lw=2, label='reversible cycle')
+    edges = np.linspace(Sc - rS, Sc + rS, 13)
+    for k in range(len(edges) - 1):
+        sm = 0.5 * (edges[k] + edges[k + 1]); dT = rT * np.sqrt(max(0.0, 1 - ((sm - Sc) / rS) ** 2))
+        a.add_patch(Rectangle((edges[k], Tc - dT), edges[k + 1] - edges[k], 2 * dT, fc=(GREEN if k % 2 else ORANGE), alpha=0.35, ec=INK, lw=0.7))
+    for x in edges:
+        a.axvline(x, color=GREY, lw=0.6, ls=':')
+    a.plot([], [], color=GREY, lw=0.6, ls=':', label='adiabats (S = const)')
+    a.add_patch(Rectangle((0, 0), 0, 0, fc=GREEN, alpha=0.35, label='small Carnot cycles'))
+    a.annotate('top: dQ/T in at T_top\nbottom: dQ/T out at T_bot\neach strip: sum = 0', (12.6, 300), fontsize=8)
+    a.set_xlim(5, 16); a.set_ylim(290, 510)
+    a.set_xlabel('adiabat label: entropy S (J/K)'); a.set_ylabel('temperature T (K)')
+    a.set_title('Any reversible cycle = sum of Carnot strips'); a.legend(fontsize=8, loc='upper left')
+    # panel 3: Clausius sum vs efficiency
+    a = ax[2]
+    eta = np.linspace(0, 0.6, 300); Q1 = 1000.0
+    S = Q1 / T1 - Q1 * (1 - eta) / T2
+    a.plot(eta, S, color=BLUE, lw=2, label='Q1/T1 - Q2/T2,  Q1 = 1000 J')
+    a.axhline(0, color=INK, lw=0.8)
+    a.axvline(0.4, color=GREY, ls=':', label='Carnot efficiency 1 - T2/T1 = 0.4')
+    a.axvspan(0.4, 0.6, color=RED, alpha=0.12, label='forbidden by the second law')
+    for et, col in [(0.3, GREEN), (0.4, INK), (0.5, RED)]:
+        a.plot([et], [Q1 / T1 - Q1 * (1 - et) / T2], 'o', color=col)
+    a.annotate('eta = 0.3: -0.333 J/K\nlost work 300 K x 0.333 = 100 J', (0.3, -0.333), textcoords='offset points', xytext=(40, -60), fontsize=8, arrowprops=dict(arrowstyle='->', color=GREY))
+    a.set_xlabel('engine efficiency W / Q1'); a.set_ylabel('Clausius sum (J/K)')
+    a.set_title('Clausius inequality, reservoirs 500 K and 300 K'); a.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XS00-1-reduced-heat')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

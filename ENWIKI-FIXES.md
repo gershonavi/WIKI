@@ -4104,3 +4104,7 @@ Status: proposed, not yet edited.
 ## 1010. Теория прямого межчастичного электромагнитного взаимодействия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1011. Приведённое количество теплоты
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
