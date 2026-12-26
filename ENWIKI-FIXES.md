@@ -4565,3 +4565,7 @@ Status: proposed, not yet edited.
 ## 1108. Active galactic nucleus
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1109. Kibble balance
+- The article says the Kibble balance is "not an instrument to measure the Planck constant" but elsewhere describes its measurements as "a direct measurement of the Planck constant"; before 2019 it was used precisely to measure h (with the kilogram fixed by the prototype), and since 2019 it realises the kilogram from the fixed h. The two statements should be reconciled by stating which definition of the kilogram is in force.
+- Status: proposed, not yet edited.

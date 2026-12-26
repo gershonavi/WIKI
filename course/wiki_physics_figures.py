@@ -52060,6 +52060,37 @@ def _l5020():
     plt.tight_layout()
     save('L5020-1-active-galactic-nucleus')
 
+@fig('L5021-1-kibble-balance')
+def _l5021():
+    from matplotlib.patches import Rectangle, FancyArrow
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    for x0, title in [(0, 'weighing mode'), (5, 'velocity mode')]:
+        a.add_patch(Rectangle((x0 + 0.8, 0.5), 2.4, 1.2, fc='#d9d9d9', ec=INK))
+        a.add_patch(Rectangle((x0 + 1.2, 1.0), 1.6, 0.25, fc=ORANGE, ec=INK))
+        a.text(x0 + 2.0, 0.2, 'magnet + coil', ha='center', fontsize=8)
+        a.text(x0 + 2.0, 3.6, title, ha='center', fontsize=10)
+    a.add_patch(Rectangle((1.5, 2.6), 1.0, 0.6, fc=BLUE, ec=INK)); a.text(2.0, 2.85, 'm', ha='center', color='white')
+    a.annotate('', (2.0, 1.9), (2.0, 2.55), arrowprops=dict(arrowstyle='->', color=RED, lw=2)); a.text(2.2, 2.2, 'mg', color=RED)
+    a.annotate('', (1.0, 2.0), (1.0, 1.3), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2)); a.text(0.1, 1.6, 'B L I', color=GREEN)
+    a.annotate('', (7.0, 2.4), (7.0, 1.3), arrowprops=dict(arrowstyle='->', color=BLUE, lw=2)); a.text(7.2, 1.9, 'v', color=BLUE)
+    a.text(5.4, 2.8, 'U = B L v', color=GREEN)
+    a.set_xlim(0, 9.5); a.set_ylim(0, 4); a.axis('off'); a.set_title('Two modes: UI = mgv')
+    a = ax[1]
+    yrs = [1998, 2007, 2014, 2017]
+    unc = [8.7e-8, 3.6e-8, 1.8e-8, 9.1e-9]
+    a.semilogy(yrs, unc, 'o-', color=BLUE, label='NIST 1998, NIST 2007, NRC 2014, NRC 2017')
+    a.axhline(2e-8, color=RED, ls='--', lw=1, label='CGPM 2013 criterion: one below 2e-8')
+    a.axhline(5e-8, color=ORANGE, ls=':', lw=1, label='three below 5e-8')
+    a.set_xlabel('year'); a.set_ylabel('relative uncertainty of h'); a.set_title('Towards the 2019 redefinition'); a.legend(fontsize=8)
+    a = ax[2]
+    phi = np.linspace(0, 90, 200); s = np.sin(np.radians(phi))
+    g = 9.780327*(1 + 0.0053024*s**2 - 0.0000058*np.sin(np.radians(2*phi))**2)
+    a.plot(phi, g, color=GREEN, lw=2, label='international gravity formula, sea level')
+    a.set_xlabel('latitude (degrees)'); a.set_ylabel('g (m/s^2)'); a.set_title('Why g must be measured on site'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5021-1-kibble-balance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
