@@ -44126,6 +44126,28 @@ def _xm08():
     plt.tight_layout()
     save('XM08-1-sound-refraction')
 
+@fig('XL12-1-plasma-electrodynamics')
+def _xl12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = np.linspace(0, 3, 300)
+    ax[0].plot(k, np.sqrt(1 + k**2), color=RED, lw=2, label='EM wave: w^2 = w_p^2 + c^2 k^2')
+    ax[0].plot(k, np.sqrt(1 + 3 * 0.1**2 * k**2), color=BLUE, lw=2, label='Langmuir (Bohm-Gross), v_th = 0.1 c')
+    ax[0].plot(k, k, color='gray', ls=':', label='light line w = c k')
+    ax[0].axhline(1, color='k', lw=0.6)
+    ax[0].set_xlabel('c k / w_p'); ax[0].set_ylabel('w / w_p'); ax[0].set_title('Dispersion in an unmagnetized plasma'); ax[0].legend(fontsize=8)
+    w = np.linspace(0.2, 3, 300)
+    ax[1].plot(w, 1 - 1 / w**2, color=RED, lw=2, label='epsilon(w) = 1 - w_p^2 / w^2')
+    ax[1].axhline(0, color='k', lw=0.6); ax[1].axvline(1, color='gray', ls=':')
+    ax[1].text(0.25, -8, 'w < w_p: reflection,\nevanescent (skin depth c / w_p)', fontsize=8)
+    ax[1].text(1.4, -3, 'w > w_p: transparent', fontsize=8)
+    ax[1].set_ylim(-12, 2); ax[1].set_xlabel('w / w_p'); ax[1].set_ylabel('dielectric function'); ax[1].set_title('Cold-plasma permittivity'); ax[1].legend(fontsize=8)
+    r = np.linspace(0.05, 5, 300)
+    ax[2].semilogy(r, 1 / r, color='gray', ls='--', label='bare Coulomb 1/r')
+    ax[2].semilogy(r, np.exp(-r) / r, color=BLUE, lw=2, label='Debye-screened exp(-r/lambda_D)/r')
+    ax[2].set_xlabel('r / lambda_D'); ax[2].set_ylabel('potential (arb.)'); ax[2].set_title('Static screening'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL12-1-plasma-electrodynamics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

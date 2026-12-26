@@ -3648,3 +3648,7 @@ Status: proposed, not yet edited.
 ## 896. Рефракция звука
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: no edit proposed.
+
+## 897. Электродинамика плазмы
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
