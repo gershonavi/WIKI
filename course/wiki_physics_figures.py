@@ -46402,6 +46402,32 @@ def _xo07():
     plt.tight_layout()
     save('XO07-1-orotron')
 
+@fig('XL34-1-atmospheric-boundary-layer')
+def _xl34():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    z = np.linspace(0, 2000, 400); g = np.sqrt(1e-5); ug = 10
+    u = ug * (1 - np.exp(-g * z) * np.cos(g * z)); v = ug * np.exp(-g * z) * np.sin(g * z)
+    ax[0].plot(u, v, color=BLUE, lw=2)
+    for zz in [50, 200, 500, 993]:
+        i = np.argmin(np.abs(z - zz)); ax[0].plot(u[i], v[i], 'ko', ms=4); ax[0].text(u[i] + 0.1, v[i] + 0.1, '%d m' % zz, fontsize=8)
+    ax[0].plot([0, ug], [0, 0], color='gray', ls=':')
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('u (m/s, along geostrophic wind)'); ax[0].set_ylabel('v (m/s)'); ax[0].set_title('Ekman spiral: K = 5 m^2/s, f = 1e-4 /s')
+    A = ax[1]
+    hours = np.linspace(0, 24, 300)
+    h = np.where((hours > 7) & (hours < 18), 200 + 1400 * np.sin(np.pi * (hours - 7) / 11)**0.8, 200)
+    A.fill_between(hours, 0, h, color='orange', alpha=0.4, label='convective mixed layer')
+    A.fill_between(hours, 0, np.where((hours < 7) | (hours > 18), 200, 0), color=BLUE, alpha=0.3, label='stable nocturnal layer')
+    A.plot(hours, np.where((hours > 7) & (hours < 18), h, np.nan), 'k', lw=1)
+    A.plot(hours, np.full_like(hours, 1700), color='gray', ls='--', label='residual layer top')
+    A.set_xlabel('local time (h)'); A.set_ylabel('height (m)'); A.set_title('Diurnal cycle over land (schematic)'); A.legend(fontsize=8, loc='upper left')
+    t = np.linspace(0, 8, 200) * 3600
+    for F, c in [(0.08, BLUE), (0.166, GREEN), (0.3, RED)]:
+        ax[2].plot(t / 3600, np.sqrt(2 * F * t / 0.005), color=c, lw=2, label='heat flux %.0f W/m^2' % (F * 1.2 * 1005))
+    ax[2].plot([6], [1198], 'ko'); ax[2].text(5.2, 1300, '1.2 km', fontsize=8)
+    ax[2].set_xlabel('hours after sunrise'); ax[2].set_ylabel('mixed-layer depth (m)'); ax[2].set_title('Encroachment: h = sqrt(2 F t / gamma)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL34-1-atmospheric-boundary-layer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

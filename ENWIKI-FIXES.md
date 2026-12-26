@@ -3960,3 +3960,7 @@ Status: proposed, not yet edited.
 ## 974. Оротрон
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 975. Пограничный слой атмосферы
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
