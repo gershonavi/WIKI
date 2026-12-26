@@ -985,3 +985,4 @@ import WikiPhysics.SelfSimilarFlow
 import WikiPhysics.CoastDown
 import WikiPhysics.Helmholtzian
 import WikiPhysics.GeomagneticTrap
+import WikiPhysics.ThreeMomentEquation
