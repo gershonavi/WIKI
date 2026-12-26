@@ -1105,3 +1105,4 @@ import WikiPhysics.AcousticImpedance
 import WikiPhysics.DensityOfStates
 import WikiPhysics.VirialTheorem
 import WikiPhysics.ClassicalElectronRadius
+import WikiPhysics.NuclearShellModel
