@@ -45166,6 +45166,36 @@ def _xl21():
     plt.tight_layout()
     save('XL21-1-absolute-instability')
 
+@fig('XN05-1-nondegenerate-semiconductor')
+def _xn05():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-4, 6, 500)
+    ax[0].plot(x, 1/(1 + np.exp(x)), color=INK, label='Fermi-Dirac 1/(1+exp x)')
+    ax[0].plot(x, np.exp(-x), color=BLUE, ls='--', label='Boltzmann exp(-x)')
+    ax[0].axvspan(3, 6, color=GREEN, alpha=0.12)
+    ax[0].text(3.2, 0.8, 'x > 3: error < 5%', fontsize=8)
+    ax[0].set_ylim(0, 1.05); ax[0].set_xlabel('x = (E - E_F) / kT'); ax[0].set_ylabel('occupation')
+    ax[0].set_title('Occupation of a state'); ax[0].legend(fontsize=8)
+    F = lambda eta: 2/np.sqrt(np.pi)*quad(lambda u: np.sqrt(u)/(1 + np.exp(u - eta)), 0, 80 + max(eta, 0))[0]
+    eta = np.linspace(-6, 6, 121)
+    Fv = np.array([F(e) for e in eta])
+    ax[1].semilogy(eta, Fv, color=INK, label='exact n / N_c = F_1/2(eta)')
+    ax[1].semilogy(eta, np.exp(eta), color=BLUE, ls='--', label='nondegenerate exp(eta)')
+    ax[1].semilogy(eta, 4/(3*np.sqrt(np.pi))*np.clip(eta, 1e-9, None)**1.5, color=RED, ls=':', label='fully degenerate (4/3 sqrt pi) eta^3/2')
+    ax[1].axvline(-3, color=GREY, ls=':')
+    ax[1].set_ylim(1e-3, 50); ax[1].set_xlabel('eta = (E_F - E_c) / kT'); ax[1].set_ylabel('n / N_c')
+    ax[1].set_title('Fermi integral and its limits'); ax[1].legend(fontsize=7)
+    ND = np.logspace(14, 20, 200); kT = 0.025852; Nc = 2.8e19
+    ax[2].semilogx(ND, kT*np.log(Nc/ND)*1000, color=BLUE, label='E_c - E_F = kT ln(N_c / N_D)')
+    ax[2].axhline(3*kT*1000, color=RED, ls='--', label='3 kT = 78 meV')
+    ax[2].axvline(Nc*np.exp(-3), color=GREY, ls=':')
+    ax[2].text(1.6e18, 250, 'N_c e^-3 = 1.4e18', fontsize=8)
+    ax[2].set_ylim(-60, 400); ax[2].set_xlabel('donor density N_D (cm^-3)'); ax[2].set_ylabel('E_c - E_F (meV)')
+    ax[2].set_title('n-Si at 300 K: when is it nondegenerate?'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XN05-1-nondegenerate-semiconductor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

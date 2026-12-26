@@ -3804,3 +3804,7 @@ Status: proposed, not yet edited.
 ## 935. Абсолютная неустойчивость
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 936. Невырожденный полупроводник
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
