@@ -342,7 +342,7 @@ E(R)=\frac{3x\hbar c}{R}+\frac{4\pi}3BR^3 .
 
 ## אימות פורמלי
 
-החישובים שבערך מוכחים ב-[Lean](https://he.wikipedia.org/wiki/Lean_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), בקובץ [QCDVacuum.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/QCDVacuum.lean). הערך הניסיוני הוא אקסיומה עם פס שגיאה: הקונדנסט הכירלי לטעם, $`\Sigma^{1/3}=272\pm5`$ MeV (סריג, FLAG 2021).
+החישובים שבערך מוכחים ב-[Lean](Lean%20%28%D7%A9%D7%A4%D7%AA%20%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29.md), בקובץ [QCDVacuum.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/QCDVacuum.lean). הערך הניסיוני הוא אקסיומה עם פס שגיאה: הקונדנסט הכירלי לטעם, $`\Sigma^{1/3}=272\pm5`$ MeV (סריג, FLAG 2021).
 
 - נוסחת GMOR נותנת $`\Sigma`$ בין $`268^3`$ ל-$`270^3`$ MeV³, ולכן בתוך פס השגיאה (`gmor_within_error_bar`); ריק פרטורבטיבי, בלי קונדנסט, נשלל (`perturbative_vacuum_excluded`).
 - ספירת בוזוני גולדסטון: 3 ו-8.

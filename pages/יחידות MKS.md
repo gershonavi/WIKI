@@ -84,7 +84,7 @@
 
 ## אימות פורמלי
 
-החישובים שבערך מוכחים ב-[Lean](https://he.wikipedia.org/wiki/Lean_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), בקובץ [MKSUnits.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/MKSUnits.lean):
+החישובים שבערך מוכחים ב-[Lean](Lean%20%28%D7%A9%D7%A4%D7%AA%20%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29.md), בקובץ [MKSUnits.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/MKSUnits.lean):
 
 - ארג = $`10^{-7}`$ ג'אול, דין = $`10^{-5}`$ ניוטון, אבוולט = $`10^{-8}`$ וולט, אבאוהם = $`10^{-9}`$ אוהם.
 - וקטורי הממדים של הוולט, האוהם, הסימנס, הפרד, הובר, הטסלה וההנרי, ו-וולט × קולון = ג'אול.

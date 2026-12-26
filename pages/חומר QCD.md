@@ -186,7 +186,7 @@ p=g\,\frac{\pi^2}{90}T^4,\qquad \varepsilon=3p,\qquad g=g_B+\tfrac78g_F .
 
 ## אימות פורמלי
 
-החישובים שבערך מוכחים ב-[Lean](https://he.wikipedia.org/wiki/Lean_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), בקובץ [QCDMatter.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/QCDMatter.lean). הערך הניסיוני (מחישוב הסריג) הוא אקסיומה עם פס שגיאה: $`T_\text{pc}=156.5\pm1.5`$ MeV.
+החישובים שבערך מוכחים ב-[Lean](Lean%20%28%D7%A9%D7%A4%D7%AA%20%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29.md), בקובץ [QCDMatter.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/QCDMatter.lean). הערך הניסיוני (מחישוב הסריג) הוא אקסיומה עם פס שגיאה: $`T_\text{pc}=156.5\pm1.5`$ MeV.
 
 - $`T_\text{pc}/k_B`$ בין $`1.816\times10^{12}`$ ל-$`1.817\times10^{12}`$ קלווין; ספירת דרגות החופש: 37 ו-47.5.
 - מודל השק עם $`B^{1/4}=218`$ MeV נותן טמפרטורת מעבר בתוך פס השגיאה (`bag218_within_error_bar`); קבוע השק המקורי של MIT, $`B^{1/4}=145`$ MeV, נשלל (`mit_bag_excluded`).

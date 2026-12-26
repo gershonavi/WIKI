@@ -4222,3 +4222,7 @@ Status: proposed, not yet edited.
 - Same table, row "Brookite (TiO2)": the C–F entry "0.12–1.80" cannot be right; the C–F interval lies inside the B–G interval, so for normal dispersion its index difference must be smaller than the B–G value 0.131. It is presumably a typo for "0.12–0.18" (as in the rutile row) and should be checked against the cited source.
 - Same table: the mineral name "Whe Vinay wellite" is garbled (apparently "whewellite").
 - Status: proposed, not yet edited.
+
+## 1040. Lean (proof assistant)
+- No errors found.
+- Status: proposed, not yet edited.

@@ -49309,6 +49309,51 @@ def _l4000():
     plt.tight_layout()
     save('L4000-1-dispersion')
 
+@fig('L1000-1-lean-timeline')
+def _l1000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.35, 1, 1]})
+    a = ax[0]
+    ev = [(2013, 'Lean 1 and 2 (experimental): de Moura, MSR', BLUE),
+          (2017.05, 'Lean 3 (first stable), Jan 2017', BLUE),
+          (2017.6, 'mathlib project starts', GREEN),
+          (2021, 'Lean 4 released; Scholze result verified', BLUE),
+          (2023, 'Lean FRO founded; PFR conjecture formalized', GREEN),
+          (2024, 'AlphaProof: IMO silver level', RED),
+          (2025, 'ACM SIGPLAN Software Award; 2HDM error found', GREEN),
+          (2026, 'Demailly Prize for Mathlib', GREEN)]
+    a.axhline(0, color='k', lw=1.5)
+    for i, (y, s, col) in enumerate(ev):
+        h = (1 + (i % 3)) * (1 if i % 2 == 0 else -1)
+        a.plot([y, y], [0, h], color=col, lw=1)
+        a.plot(y, 0, 'o', color=col)
+        a.text(y, h + (0.15 if h > 0 else -0.15), s, ha='center', va='bottom' if h > 0 else 'top', fontsize=7.5,
+               bbox=dict(boxstyle='round', fc='white', ec=col, lw=0.8))
+    a.set_xlim(2011.5, 2027.5); a.set_ylim(-4.6, 4.6); a.set_yticks([])
+    a.set_xlabel('year'); a.set_title('Lean: versions (blue), libraries and results (green), AI (red)')
+    for sp in ['left', 'right', 'top']:
+        a.spines[sp].set_visible(False)
+    b = ax[1]
+    boxes = [(0.5, 0.88, 'source file (.lean)\ndefinitions, theorems, tactics', 'white'),
+             (0.5, 0.64, 'elaborator + tactic framework\n(large, untrusted, written in Lean)', '#dbe8f5'),
+             (0.5, 0.40, 'proof term in the calculus of\ninductive constructions', 'white'),
+             (0.5, 0.16, 'kernel: small type checker\n(the only trusted code)', '#f6d6d6')]
+    for x, y, s, fc in boxes:
+        b.text(x, y, s, ha='center', va='center', fontsize=9, bbox=dict(boxstyle='round,pad=0.5', fc=fc, ec='k'))
+    for y0, y1 in [(0.81, 0.71), (0.57, 0.47), (0.33, 0.23)]:
+        b.annotate('', xy=(0.5, y1), xytext=(0.5, y0), arrowprops=dict(arrowstyle='->', lw=1.5))
+    b.text(0.97, 0.03, 'accept / reject', ha='right', fontsize=9, color=RED)
+    b.set_xlim(0, 1); b.set_ylim(0, 1); b.axis('off'); b.set_title('De Bruijn criterion: only the kernel is trusted')
+    c = ax[2]
+    n = np.arange(0, 11)
+    S = np.cumsum(n)
+    c.bar(n, 2 * S, color=BLUE, alpha=0.6, label='2 x (0 + 1 + ... + n), summed term by term')
+    c.plot(n, n * (n + 1), 'o-', color=RED, label='n (n + 1)  (theorem gauss_sum)')
+    c.annotate('n = 10: 2 x 55 = 110', (10, 110), textcoords='offset points', xytext=(-150, -10), fontsize=9, bbox=dict(fc='white', ec='gray'), arrowprops=dict(arrowstyle='->'))
+    c.set_xlabel('n'); c.set_ylabel('value'); c.legend(fontsize=8, loc='center left')
+    c.set_title('Worked example proved by induction')
+    plt.tight_layout()
+    save('L1000-1-lean-timeline')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -57,7 +57,7 @@
 
 ## אימות פורמלי
 
-החישובים שבערך מוכחים ב-[Lean](https://he.wikipedia.org/wiki/Lean_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), בקובץ [HydrogenAlpha.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/HydrogenAlpha.lean):
+החישובים שבערך מוכחים ב-[Lean](Lean%20%28%D7%A9%D7%A4%D7%AA%20%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29.md), בקובץ [HydrogenAlpha.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/HydrogenAlpha.lean):
 
 - אורך הגל לפי בוהר, בריק ובאוויר, ואנרגיית הפוטון.
 - 12.09 eV לעירור ל-$`n=3`$.

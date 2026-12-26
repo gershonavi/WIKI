@@ -193,7 +193,7 @@ J=J_s\left(e^{qV/kT}-1\right),\qquad J_s=qn_i^2\left(\frac{D_n}{L_nN_A}+\frac{D_
 
 ## אימות פורמלי
 
-החישובים שבערך מוכחים ב-[Lean](https://he.wikipedia.org/wiki/Lean_%28%D7%A9%D7%A4%D7%AA_%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29), בקובץ [PNJunction.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PNJunction.lean):
+החישובים שבערך מוכחים ב-[Lean](Lean%20%28%D7%A9%D7%A4%D7%AA%20%D7%AA%D7%9B%D7%A0%D7%95%D7%AA%29.md), בקובץ [PNJunction.lean](https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/PNJunction.lean):
 
 - חוק פעולת המסות: $`p=10^4`$ ב-$`n=10^{16}`$.
 - רוחב אזור המחסור בצומת החד-צדדי: בין 0.965 ל-0.967 מיקרומטר; $`d_p/d_n=1/100`$; התרחבות פי 3.87–3.88 ב-10 וולט אחורי.
