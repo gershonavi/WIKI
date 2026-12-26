@@ -46261,6 +46261,31 @@ def _xo05():
     plt.tight_layout()
     save('XO05-1-teukolsky-equation')
 
+@fig('XL32-1-neutral-curve')
+def _xl32():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = np.linspace(0.5, 8, 400)
+    Ra = (k**2 + np.pi**2)**3 / k**2
+    ax[0].plot(k, Ra, color=BLUE, lw=2, label='free-free: (k^2 + pi^2)^3 / k^2')
+    ax[0].fill_between(k, Ra, 6000, color=RED, alpha=0.12); ax[0].text(4, 4000, 'unstable', fontsize=9, color=RED); ax[0].text(6, 500, 'stable', fontsize=9)
+    ax[0].plot([np.pi / np.sqrt(2)], [27 * np.pi**4 / 4], 'ko'); ax[0].text(2.4, 300, 'Ra_c = 657.5 at k_c = 2.22', fontsize=8)
+    ax[0].axhline(1707.76, color=GREEN, ls='--', label='rigid-rigid minimum 1708 (k = 3.12)')
+    ax[0].set_ylim(0, 6000); ax[0].set_xlabel('wavenumber k (units of 1/d)'); ax[0].set_ylabel('Rayleigh number'); ax[0].set_title('Rayleigh-Benard neutral curve'); ax[0].legend(fontsize=8)
+    Re = np.logspace(3.6, 5, 300)
+    up = 1.02 * (Re / 5772)**(-1 / 11) * (1 + 0.25 * (1 - 5772 / Re))
+    lo = 1.02 * (Re / 5772)**(-1 / 7)
+    m = Re >= 5772
+    ax[1].semilogx(Re[m], up[m], color=BLUE, lw=2); ax[1].semilogx(Re[m], lo[m], color=BLUE, lw=2)
+    ax[1].plot([5772], [1.02], 'ko'); ax[1].text(6200, 0.9, 'Re_c = 5772, alpha = 1.02', fontsize=8)
+    ax[1].text(1.5e4, 0.9, 'unstable', fontsize=9, color=RED)
+    ax[1].set_xlabel('Reynolds number'); ax[1].set_ylabel('wavenumber alpha'); ax[1].set_title('Plane Poiseuille flow (schematic shape)')
+    t = np.linspace(0, 10, 300)
+    for s, c, lab in [(0.2, RED, 'inside: grows'), (0.0, 'k', 'on the neutral curve'), (-0.2, BLUE, 'outside: decays')]:
+        ax[2].plot(t, np.exp(s * t) * np.cos(2 * t), color=c, lw=1.5, label=lab)
+    ax[2].set_xlabel('time'); ax[2].set_ylabel('perturbation'); ax[2].set_title('Growth rate changes sign on the curve'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL32-1-neutral-curve')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

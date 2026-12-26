@@ -3940,3 +3940,7 @@ Status: proposed, not yet edited.
 ## 969. Уравнение Тьюкольского
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 970. Нейтральная кривая
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
