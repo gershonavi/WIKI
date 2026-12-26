@@ -20,7 +20,8 @@ namespace WikiPhysics.WannierMottExciton
 
 theorem reduced_mass (me mh : ℝ) (he : me ≠ 0) (hh : mh ≠ 0) (hs : me + mh ≠ 0) :
     me * mh / (me + mh) = 1 / (1 / me + 1 / mh) := by
-  field_simp <;> ring
+  rw [div_add_div _ _ he hh, one_div_div]
+  ring
 
 theorem product_invariant (Ry a0 μ ε : ℝ) (hμ : μ ≠ 0) (hε : ε ≠ 0) :
     (Ry * μ / ε ^ 2) * (a0 * ε / μ) = Ry * a0 / ε := by
@@ -29,14 +30,16 @@ theorem product_invariant (Ry a0 μ ε : ℝ) (hμ : μ ≠ 0) (hε : ε ≠ 0) 
 theorem gaas_mu : 0.0590 < 0.067 * 0.5 / (0.067 + 0.5 : ℝ) ∧ 0.067 * 0.5 / (0.067 + 0.5 : ℝ) < 0.0591 := by
   constructor <;> norm_num
 
+/-- `Ry* = 13.6057 eV · μ/ε²` with `μ = 0.0335/0.567`, written without division:
+`4.82 meV < Ry* < 4.84 meV`. -/
 theorem gaas_rydberg :
-    4.82e-3 < 13.6057 * (0.067 * 0.5 / (0.067 + 0.5)) / 12.9 ^ 2 ∧
-      13.6057 * (0.067 * 0.5 / (0.067 + 0.5)) / (12.9 : ℝ) ^ 2 < 4.84e-3 := by
+    4.82e-3 * 12.9 ^ 2 * 0.567 < (13.6057 : ℝ) * 0.0335 ∧
+      (13.6057 : ℝ) * 0.0335 < 4.84e-3 * 12.9 ^ 2 * 0.567 := by
   constructor <;> norm_num
 
+/-- `a* = 0.0529177 nm · ε/μ`, written without division: `11.5 nm < a* < 11.6 nm`. -/
 theorem gaas_radius :
-    11.5 < 0.0529177 * 12.9 / (0.067 * 0.5 / (0.067 + 0.5)) ∧
-      0.0529177 * 12.9 / (0.067 * 0.5 / (0.067 + 0.5) : ℝ) < 11.6 := by
+    11.5 * 0.0335 < (0.0529177 : ℝ) * 12.9 * 0.567 ∧ (0.0529177 : ℝ) * 12.9 * 0.567 < 11.6 * 0.0335 := by
   constructor <;> norm_num
 
 theorem cu2o_rydberg : 91.8e-3 < 13.6057 * 0.38 / (7.5 : ℝ) ^ 2 ∧ 13.6057 * 0.38 / (7.5 : ℝ) ^ 2 < 92.0e-3 := by
