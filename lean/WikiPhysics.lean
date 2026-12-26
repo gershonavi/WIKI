@@ -1140,3 +1140,4 @@ import WikiPhysics.TopQuark
 import WikiPhysics.BandTheory
 import WikiPhysics.FokkerPlanck
 import WikiPhysics.FicksLaws
+import WikiPhysics.FiniteElementMethod
