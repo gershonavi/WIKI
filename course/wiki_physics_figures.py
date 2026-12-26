@@ -46077,6 +46077,49 @@ def _xj65():
     plt.tight_layout()
     save('XJ65-1-magnetricity')
 
+@fig('XO03-1-hopf-bronstein')
+def _xo03():
+    from scipy.special import expn
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    edges = np.concatenate([[0], np.geomspace(1e-4, 60, 800)])
+    mid = 0.5*(edges[1:] + edges[:-1])
+    a, b = edges[:-1], edges[1:]
+    def row(t):
+        r = np.zeros_like(a)
+        lo = b <= t; hi = a >= t; ins = ~(lo | hi)
+        r[lo] = 0.5*(expn(2, t - b[lo]) - expn(2, t - a[lo]))
+        r[hi] = 0.5*(expn(2, a[hi] - t) - expn(2, b[hi] - t))
+        r[ins] = 0.5*((1 - expn(2, t - a[ins])) + (1 - expn(2, b[ins] - t)))
+        return r
+    M = np.array([row(t) for t in mid])
+    M[:, -1] += 0.5*expn(2, edges[-1] - mid)
+    q = np.linalg.solve(np.eye(len(mid)) - M, 0.5*expn(3, mid))
+    m = mid < 6
+    ax[0].plot(mid[m], q[m], color=BLUE, label='Hopf function q(tau), numerical')
+    ax[0].axhline(2/3, color=RED, ls='--', label='Eddington: 2/3')
+    ax[0].axhline(0.710446, color=GREY, ls=':', label='Hopf constant 0.7104')
+    ax[0].plot([0], [1/np.sqrt(3)], 'o', color=GREEN); ax[0].text(0.15, 0.575, 'q(0) = 1/sqrt(3)', fontsize=8)
+    ax[0].set_xlabel('optical depth tau'); ax[0].set_ylabel('q(tau)')
+    ax[0].set_title('Exact solution of the Milne problem'); ax[0].legend(fontsize=8, loc='lower right')
+    tt = np.linspace(0, 3, 300)
+    qi = np.interp(tt, mid, q)
+    ax[1].plot(tt, (0.75*(tt + qi))**0.25, color=BLUE, label='exact (Hopf)')
+    ax[1].plot(tt, (0.75*(tt + 2/3))**0.25, color=RED, ls='--', label='Eddington approximation')
+    ax[1].axhline(1, color=GREY, ls=':')
+    ax[1].plot([0, 0], [0.8112, 0.8409], 'o', color=INK)
+    ax[1].text(0.08, 0.80, '0.8112', fontsize=8); ax[1].text(0.08, 0.845, '0.8409', fontsize=8)
+    ax[1].set_xlabel('optical depth tau'); ax[1].set_ylabel('T / T_eff')
+    ax[1].set_title('Grey-atmosphere temperature profile'); ax[1].legend(fontsize=8, loc='lower right')
+    names = ['Eddington\n2^(-1/4)', 'Hopf-Bronstein\n(sqrt3/4)^(1/4)', 'deep limit\n(3 q_inf / 4)^(1/4)']
+    vals = [2**-0.25, (np.sqrt(3)/4)**0.25, (0.75*0.710446)**0.25]
+    ax[2].bar(names, vals, color=[RED, BLUE, GREY])
+    for i, v in enumerate(vals):
+        ax[2].text(i, v + 0.005, '%.4f' % v, ha='center', fontsize=9)
+    ax[2].set_ylim(0.75, 0.88); ax[2].set_ylabel('T(tau = 0) / T_eff  (third bar: extrapolated)')
+    ax[2].set_title('Surface temperature of a grey atmosphere')
+    plt.tight_layout()
+    save('XO03-1-hopf-bronstein')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

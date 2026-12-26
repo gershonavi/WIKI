@@ -3916,3 +3916,7 @@ Status: proposed, not yet edited.
 ## 963. Магнетричество
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 964. Соотношение Хопфа — Бронштейна
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
