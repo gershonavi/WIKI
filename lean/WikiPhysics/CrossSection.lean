@@ -140,26 +140,38 @@ theorem z_peak_within_error_bar : |sigma_pred - sigma0| < 0.3 := by
   obtain ⟨s1, s2⟩ := sigma0_bar
   simp only [pm] at m1 m2 g1 g2 e1 e2 h1 h2 s1 s2
   have p1 := pi_gt_d4; have p2 := pi_lt_d4
+  have e1' : (83.79 : ℝ) ≤ Gee := by linarith
+  have e2' : Gee ≤ (84.03 : ℝ) := by linarith
+  have h1' : (1742.4 : ℝ) ≤ Ghad := by linarith
+  have h2' : Ghad ≤ (1746.4 : ℝ) := by linarith
+  have g1' : (2492.9 : ℝ) ≤ GZ := by linarith
+  have g2' : GZ ≤ (2497.5 : ℝ) := by linarith
+  have m1' : (91.1855 : ℝ) ≤ MZ := by linarith
+  have m2' : MZ ≤ (91.1897 : ℝ) := by linarith
   -- numerator Γ_ee Γ_had
-  have n1 : (83.79 : ℝ) * 1742.4 ≤ Gee * Ghad := mul_le_mul e1 h1 (by norm_num) (by linarith)
-  have n2 : Gee * Ghad ≤ (84.03 : ℝ) * 1746.4 := mul_le_mul e2 h2 (by linarith) (by norm_num)
+  have n1 : (83.79 : ℝ) * 1742.4 ≤ Gee * Ghad := mul_le_mul e1' h1' (by norm_num) (by linarith)
+  have n2 : Gee * Ghad ≤ (84.03 : ℝ) * 1746.4 := mul_le_mul e2' h2' (by linarith) (by norm_num)
   have hG : 0 < GZ ^ 2 := by positivity
-  have gl : (2492.9 : ℝ) ^ 2 ≤ GZ ^ 2 := by nlinarith
-  have gu : GZ ^ 2 ≤ (2497.5 : ℝ) ^ 2 := by nlinarith
+  have gl : (2492.9 : ℝ) ^ 2 ≤ GZ ^ 2 := by
+    rw [sq, sq]; exact mul_self_le_mul_self (by norm_num) g1'
+  have gu : GZ ^ 2 ≤ (2497.5 : ℝ) ^ 2 := by
+    rw [sq, sq]; exact mul_self_le_mul_self (by linarith) g2'
   have q1 : (0.023406 : ℝ) ≤ Gee * Ghad / GZ ^ 2 := by
-    rw [le_div_iff₀ hG]; nlinarith
+    rw [le_div_iff₀ hG]; linarith
   have q2 : Gee * Ghad / GZ ^ 2 ≤ (0.023614 : ℝ) := by
-    rw [div_le_iff₀ hG]; nlinarith
+    rw [div_le_iff₀ hG]; linarith
   have hM : 0 < MZ ^ 2 := by positivity
-  have ml : (8314.79 : ℝ) ≤ MZ ^ 2 := by nlinarith
-  have mu : MZ ^ 2 ≤ (8315.57 : ℝ) := by nlinarith
+  have ml : (91.1855 : ℝ) ^ 2 ≤ MZ ^ 2 := by
+    rw [sq, sq]; exact mul_self_le_mul_self (by norm_num) m1'
+  have mu : MZ ^ 2 ≤ (91.1897 : ℝ) ^ 2 := by
+    rw [sq, sq]; exact mul_self_le_mul_self (by linarith) m2'
   set q := Gee * Ghad / GZ ^ 2 with hq
-  have k1 : 12 * 3.1415 * 389379.4 * 0.023406 ≤ 12 * π * 389379.4 * q := by nlinarith
-  have k2 : 12 * π * 389379.4 * q ≤ 12 * 3.1416 * 389379.4 * 0.023614 := by nlinarith
+  have pq1 : (3.1415 : ℝ) * 0.023406 ≤ π * q := mul_le_mul p1.le q1 (by norm_num) (by linarith)
+  have pq2 : π * q ≤ (3.1416 : ℝ) * 0.023614 := mul_le_mul p2.le q2 (by linarith) (by norm_num)
   have lo : (41.31 : ℝ) < sigma_pred := by
-    unfold sigma_pred; rw [← hq, lt_div_iff₀ hM]; nlinarith
+    unfold sigma_pred; rw [← hq, lt_div_iff₀ hM]; linarith
   have hi : sigma_pred < (41.70 : ℝ) := by
-    unfold sigma_pred; rw [← hq, div_lt_iff₀ hM]; nlinarith
+    unfold sigma_pred; rw [← hq, div_lt_iff₀ hM]; linarith
   rw [abs_sub_lt_iff]; constructor <;> linarith
 
 end
