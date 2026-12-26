@@ -4450,3 +4450,7 @@ Status: proposed, not yet edited.
 - The citation of the Physics Today article gives the page as "(3): 9332", which is not a valid page reference.
 - The infobox caption "Fritz London (1928)" is not explained, and the article omits his 1921 Munich doctorate in philosophy, his work with Sommerfeld, Ewald and Schrödinger, the London–Bauer monograph (1939) and the two volumes of Superfluids (1950, 1954), all of which are standard biographical facts.
 - Status: proposed, not yet edited.
+
+## 1085. Fractional quantum Hall effect
+- No errors found.
+- Status: proposed, not yet edited.

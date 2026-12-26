@@ -51182,6 +51182,46 @@ def _l2013():
     plt.tight_layout()
     save('L2013-1-fritz-london')
 
+@fig('L5010-1-fractional-quantum-hall')
+def _l5010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    fr = [(1, 1), (2, 3), (3, 5), (4, 7), (4, 9), (3, 7), (2, 5), (1, 3)]
+    wd = {(1, 1): 0.12, (2, 3): 0.07, (3, 5): 0.03, (4, 7): 0.015, (4, 9): 0.03, (3, 7): 0.04, (2, 5): 0.07, (1, 3): 0.25}
+    x = np.linspace(0.8, 3.6, 4000)
+    Rxy = x.copy()
+    for (p, q) in fr:
+        c0 = q/p
+        m = np.abs(x - c0) < wd[(p, q)]
+        Rxy[m] = c0
+    kern = np.exp(-np.linspace(-3, 3, 121)**2); kern /= kern.sum()
+    Rs = np.convolve(np.pad(Rxy, 60, mode='edge'), kern, mode='valid')
+    Rxx = np.gradient(Rs, x)
+    a.plot(x, Rs, color=BLUE, lw=2, label='R_xy (h / e^2)')
+    Rxx = 1.5*np.clip(Rxx, 0, None)/np.clip(Rxx, 0, None).max()
+    a.plot(x, Rxx, color=RED, lw=1.2, label='R_xx (arb. units)')
+    for (p, q) in fr:
+        if (p, q) != (4, 7):
+            a.text(q/p, q/p + 0.15, '%d/%d' % (p, q), ha='center', fontsize=8)
+    a.set_xlabel('1 / nu  (proportional to B)'); a.set_ylabel('resistance')
+    a.set_title('Schematic: fractional plateaus (not data)'); a.legend(fontsize=8, loc='upper left')
+    a = ax[1]
+    p = np.arange(1, 9)
+    a.plot(p, p/(2*p + 1), 'o-', color=BLUE, label='nu = p / (2p + 1): 1/3, 2/5, 3/7 ...')
+    a.plot(p[1:], p[1:]/(2*p[1:] - 1), 's-', color=RED, label='nu = p / (2p - 1): 2/3, 3/5, 4/7 ...')
+    a.axhline(0.5, color=GREY, ls='--', label='nu = 1/2: composite-fermion Fermi sea')
+    a.set_xlabel('filled composite-fermion Landau levels p'); a.set_ylabel('filling factor nu')
+    a.set_title('Jain sequences'); a.legend(fontsize=8)
+    a = ax[2]
+    r = np.linspace(0, 8, 400)
+    for m, col in [(1, BLUE), (3, RED), (5, GREEN)]:
+        P = r**(2*m + 1)*np.exp(-r**2/4)
+        a.plot(r, P/(P.sum()*(r[1] - r[0])), color=col, lw=2, label='m = %d, peak at %.1f l_B' % (m, np.sqrt(2*(2*m + 1))))
+    a.set_xlabel('electron separation r / l_B'); a.set_ylabel('probability density')
+    a.set_title('Two electrons in the Laughlin state'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5010-1-fractional-quantum-hall')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
