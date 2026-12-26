@@ -51921,6 +51921,39 @@ def _l2015():
     plt.tight_layout()
     save('L2015-1-beta-function')
 
+@fig('L5013-1-universal-gravitation')
+def _l5013():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    RE = 6.371e6
+    r = np.logspace(0, 2, 300)
+    a.loglog(r, 9.80665/r**2, color=BLUE, lw=2, label='g (R_E / r)^2')
+    T = 27.321661*86400; rm = 3.844e8
+    a.loglog([rm/RE], [4*np.pi**2*rm/T**2], 'o', color=RED, ms=8, label='Moon: 4 pi^2 r / T^2 = 2.72e-3')
+    a.loglog([1], [9.80665], 's', color=GREEN, ms=7, label='surface: 9.81 m/s^2')
+    a.set_xlabel('distance from Earth centre (Earth radii)'); a.set_ylabel('acceleration (m/s^2)')
+    a.set_title("Newton's Moon test"); a.legend(fontsize=8)
+    a = ax[1]
+    pl = [('Mercury', 0.387, 0.241), ('Venus', 0.723, 0.615), ('Earth', 1.0, 1.0), ('Mars', 1.524, 1.881),
+          ('Jupiter', 5.203, 11.86), ('Saturn', 9.537, 29.45), ('Uranus', 19.19, 84.0), ('Neptune', 30.07, 164.8)]
+    aa = np.array([p[1] for p in pl]); tt = np.array([p[2] for p in pl])
+    x = np.logspace(-0.6, 1.6, 50)
+    a.loglog(x, x**1.5, color=GREY, ls='--', label='T = a^(3/2)')
+    a.loglog(aa, tt, 'o', color=BLUE)
+    for n, ai, ti in pl:
+        a.annotate(n, (ai, ti), textcoords='offset points', xytext=(5, -10), fontsize=7)
+    a.set_xlabel('semi-major axis a (AU)'); a.set_ylabel('period T (years)'); a.set_title("Kepler's third law (approx. values)")
+    a.legend(fontsize=8)
+    a = ax[2]
+    rr = np.linspace(0, 4, 400)
+    g = np.where(rr < 1, 9.81*rr, 9.81/np.maximum(rr, 1e-9)**2)
+    a.plot(rr, g, color=BLUE, lw=2, label='uniform sphere model')
+    a.axvline(1, color=GREY, ls=':', lw=1)
+    a.text(0.3, 2, 'inside: g = G M r / R^3', fontsize=8); a.text(1.6, 5, 'outside: g = G M / r^2', fontsize=8)
+    a.set_xlabel('r / R_E'); a.set_ylabel('g (m/s^2)'); a.set_title('Shell theorem: field of the Earth'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5013-1-universal-gravitation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

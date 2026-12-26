@@ -4547,3 +4547,7 @@ Status: proposed, not yet edited.
 - The statement that "almost all scale-invariant QFTs are also conformally invariant" should be qualified and sourced (the general statement is a conjecture proved in two dimensions; in four dimensions it is supported by the a-theorem results but not proved in general).
 - Typos: "Renomalization", "Most all of the quarks'".
 - Status: proposed, not yet edited.
+
+## 1105. Newton's law of universal gravitation
+- No errors found.
+- Status: proposed, not yet edited.
