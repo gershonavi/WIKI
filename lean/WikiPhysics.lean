@@ -1093,3 +1093,4 @@ import WikiPhysics.MagneticPermeability
 import WikiPhysics.EulerEquationsFluid
 import WikiPhysics.EquipartitionTheorem
 import WikiPhysics.Isotropy
+import WikiPhysics.NeutronScattering
