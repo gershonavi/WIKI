@@ -92,13 +92,12 @@ theorem alpha_s_674_bounds : (10.84 : ℝ) < inv_alpha_674 ∧ inv_alpha_674 < 1
   have p2 := Real.pi_lt_d4
   have ha := alpha_s_mZ_bar
   have hpos : 0 < alpha_s_mZ := by linarith
-  have i1 : 1 / alpha_s_mZ ≤ 1 / 0.1171 := one_div_le_one_div_of_le (by norm_num) ha.1
-  have i2 : 1 / 0.1189 ≤ 1 / alpha_s_mZ := one_div_le_one_div_of_le hpos ha.2
+  have i1 : 1 / alpha_s_mZ ≤ 8.5399 := by rw [div_le_iff₀ hpos]; linarith
+  have i2 : 8.41 ≤ 1 / alpha_s_mZ := by rw [le_div_iff₀ hpos]; linarith
   have hpi : 0 < 3 * Real.pi := by positivity
   have j1 : 23 / (3 * Real.pi) < 2.441 := by rw [div_lt_iff₀ hpi]; nlinarith
   have j2 : 2.440 < 23 / (3 * Real.pi) := by rw [lt_div_iff₀ hpi]; nlinarith
   unfold inv_alpha_674
-  norm_num at i1 i2
   constructor <;> linarith
 
 end
