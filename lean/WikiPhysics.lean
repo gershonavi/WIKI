@@ -1047,3 +1047,4 @@ import WikiPhysics.PointDynamics
 import WikiPhysics.DeBroglieRelations
 import WikiPhysics.GravitationalFieldStrength
 import WikiPhysics.ReducedHeat
+import WikiPhysics.QuantumTransition
