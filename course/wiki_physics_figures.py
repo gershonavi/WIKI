@@ -50464,6 +50464,59 @@ def _l2007():
     plt.tight_layout()
     save('L2007-1-dos')
 
+@fig('L1005-1-lattice-qcd')
+def _l1005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    N = 6
+    for i in range(N):
+        for j in range(N):
+            if i < N - 1:
+                a.plot([i, i + 1], [j, j], color='lightgray', lw=1.5)
+            if j < N - 1:
+                a.plot([i, i], [j, j + 1], color='lightgray', lw=1.5)
+    xs, ys = np.meshgrid(range(N), range(N))
+    a.plot(xs.ravel(), ys.ravel(), 'o', color='k', ms=4)
+    # a link
+    a.annotate('', xy=(1, 4), xytext=(0, 4), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2.5))
+    a.text(0.5, 4.15, 'link U_mu(x)', ha='center', fontsize=8, color=GREEN)
+    # plaquette
+    sq = [(3, 4), (4, 4), (4, 5), (3, 5), (3, 4)]
+    for (x0, y0), (x1, y1) in zip(sq[:-1], sq[1:]):
+        a.annotate('', xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=RED, lw=2))
+    a.text(3.5, 4.5, 'U_P', ha='center', va='center', fontsize=9, color=RED)
+    # Wilson loop R=3, T=2
+    lp = [(1, 0.0), (4, 0.0), (4, 2), (1, 2), (1, 0.0)]
+    a.plot([p[0] for p in lp], [p[1] for p in lp], color=BLUE, lw=2.5)
+    a.text(2.5, 1.0, 'Wilson loop\nR = 3a, T = 2a', ha='center', va='center', fontsize=8, color=BLUE)
+    a.text(0.0, 5.45, 'quark fields on sites, gluon fields on links', fontsize=8)
+    a.set_xlim(-0.4, 5.4); a.set_ylim(-0.6, 5.8); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Lattice: sites, links, plaquette, Wilson loop')
+    b = ax[1]
+    p = np.linspace(-np.pi, np.pi, 600)
+    b.plot(p, abs(p), color='k', ls='--', lw=1.2, label='continuum |p|')
+    b.plot(p, abs(np.sin(p)), color=RED, lw=2, label='naive: |sin(pa)| / a  (zero again at pa = pi)')
+    r = 1.0
+    b.plot(p, np.sqrt(np.sin(p) ** 2 + (r * (1 - np.cos(p))) ** 2), color=BLUE, lw=2,
+           label='Wilson, r = 1: doubler gets mass 2r/a')
+    b.plot([np.pi, -np.pi], [0, 0], 'o', color=RED)
+    b.set_xlabel('p a'); b.set_ylabel('a E(p) for a massless quark')
+    b.set_title('Fermion doubling on the lattice'); b.legend(fontsize=8, loc='upper center'); b.set_ylim(0, 3.3)
+    c = ax[2]
+    aw = np.linspace(0.01, 1.6, 300)
+    dE = 2 * np.arcsinh(aw / 2) / aw
+    c.plot(aw, dE, color=BLUE, lw=2, label='lattice gap: cosh(a dE) = 1 + a^2 w^2 / 2')
+    c.plot(aw, 1 - aw ** 2 / 24, color=RED, ls='--', lw=1.5, label='leading error: 1 - (a w)^2 / 24')
+    c.axhline(1, color='k', ls=':', lw=1, label='continuum: dE = hbar w')
+    for x0 in [0.25, 0.5, 1.0]:
+        y0 = 2 * np.arcsinh(x0 / 2) / x0
+        c.plot(x0, y0, 'ko'); c.text(x0 + 0.03, y0 + 0.006, '%.4f' % y0, fontsize=8)
+    c.set_xlabel('lattice spacing a w'); c.set_ylabel('dE / (hbar w)')
+    c.set_title('Continuum limit: harmonic oscillator on a time lattice'); c.legend(fontsize=8, loc='lower left')
+    c.set_ylim(0.85, 1.02)
+    plt.tight_layout()
+    save('L1005-1-lattice-qcd')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4362,3 +4362,8 @@ Status: proposed, not yet edited.
 - The sentence "LDOS can be used to gain profit into a solid-state device" is garbled (presumably "insight").
 - Several references are broken: the Lodahl et al. (Nature) citation gives "430 (1)" instead of issue 7000; the titles of the Sprik et al. and Krachmalnicoff et al. references are copied from other entries; one link points to an unreliable site.
 - Status: proposed, not yet edited.
+
+## 1067. Lattice QCD
+- The lead says lattice QCD is "a way to solve the theory exactly from first principles, without any assumptions", while the article itself later lists the approximations every calculation needs (finite lattice spacing and volume, extrapolation in quark masses, quenching in older work). The claim should be qualified (systematically improvable, not exact).
+- The statement that the methods apply in condensed matter physics carries a "citation needed" tag and no source.
+- Status: proposed, not yet edited.
