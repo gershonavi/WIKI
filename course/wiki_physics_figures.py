@@ -46554,6 +46554,51 @@ def _xl36():
     plt.tight_layout()
     save('XL36-1-coriolis-work')
 
+@fig('XJ71-1-chronogeometry')
+def _xj71():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    x = np.linspace(-3, 3, 10)
+    ax[0].fill_between([-3, 0, 3], [3, 0, 3], [3, 3, 3], color=BLUE, alpha=0.25, label='causal future')
+    ax[0].fill_between([-3, 0, 3], [-3, 0, -3], [-3, -3, -3], color=RED, alpha=0.25, label='causal past')
+    ax[0].plot([-3, 3], [-3, 3], color='black', lw=0.8); ax[0].plot([-3, 3], [3, -3], color='black', lw=0.8)
+    ax[0].plot([0], [0], 'ko'); ax[0].plot([1], [3], 'o', color=BLUE); ax[0].text(1.1, 3.05, 'q = (3, 1)')
+    ax[0].plot([3], [1], 'o', color='gray'); ax[0].text(2.2, 1.25, 'r = (1, 3)')
+    ax[0].set_xlim(-3.5, 3.5); ax[0].set_ylim(-3.5, 3.5); ax[0].set_aspect('equal')
+    ax[0].set_xlabel('x'); ax[0].set_ylabel('t'); ax[0].set_title('Causal order in 1+1 dimensions'); ax[0].legend(fontsize=8, loc='lower left')
+    f = lambda u: u + 0.6*np.sin(u)
+    s = np.linspace(-6, 6, 400)
+    for c in np.arange(-6, 6.1, 1.0):
+        for (t, xx) in [((s + c)/2, (c - s)/2), ((c + s)/2, (s - c)/2)]:
+            pass
+    for c in np.arange(-6, 7, 1.0):
+        # line u = c: t - x = c ; line v = c
+        u = np.full_like(s, c); v = s
+        U, V = f(u), v
+        ax[1].plot((V - U)/2, (V + U)/2, color=BLUE, lw=0.7)
+        u = s; v = np.full_like(s, c)
+        U, V = f(u), v
+        ax[1].plot((V - U)/2, (V + U)/2, color=RED, lw=0.7)
+    for c in np.arange(-4, 4.1, 1.0):
+        t = s; xx = np.full_like(s, c)
+        U, V = f(t - xx), t + xx
+        ax[1].plot((V - U)/2, (V + U)/2, color='black', lw=0.9)
+    ax[1].set_xlim(-3, 3); ax[1].set_ylim(-3, 3); ax[1].set_aspect('equal')
+    ax[1].set_xlabel('x'); ax[1].set_ylabel('t'); ax[1].set_title('Nonlinear causal map u -> u + 0.6 sin u')
+    b = 0.6; g = 1/np.sqrt(1 - b*b)
+    for c in np.arange(-3, 3.1, 1.0):
+        t = s; xx = np.full_like(s, c)
+        ax[2].plot(g*(xx - b*t), g*(t - b*xx), color=BLUE, lw=0.6)
+        t = np.full_like(s, c); xx = s
+        ax[2].plot(g*(xx - b*t), g*(t - b*xx), color=RED, lw=0.6)
+    th = np.linspace(-2, 2, 200)
+    for k in [1, 2]:
+        ax[2].plot(k*np.sinh(th), k*np.cosh(th), color='black', lw=1.2)
+    ax[2].plot([-3, 3], [-3, 3], color='black', lw=0.5, ls='--'); ax[2].plot([-3, 3], [3, -3], color='black', lw=0.5, ls='--')
+    ax[2].set_xlim(-3, 3); ax[2].set_ylim(-3, 3); ax[2].set_aspect('equal')
+    ax[2].set_xlabel("x'"); ax[2].set_ylabel("t'"); ax[2].set_title('Lorentz boost, beta = 0.6')
+    plt.tight_layout()
+    save('XJ71-1-chronogeometry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
