@@ -4377,3 +4377,7 @@ Status: proposed, not yet edited.
 - The astrophysical relations for virial mass and radius are given with their numerical prefactors dropped; the article should say explicitly that they hold only to order of magnitude and state the prefactor for a uniform sphere (M = 5σ²R/G with σ the line-of-sight dispersion).
 - The Coma-cluster discrepancy is quoted as "450" and "500" times in different places without saying which analysis each refers to (Zwicky 1933 and 1937).
 - Status: proposed, not yet edited.
+
+## 1070. Acoustic impedance
+- No errors found.
+- Status: proposed, not yet edited.

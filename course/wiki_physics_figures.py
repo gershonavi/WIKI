@@ -50614,6 +50614,44 @@ def _l2008():
     plt.tight_layout()
     save('L2008-1-virial')
 
+@fig('L5008-1-acoustic-impedance')
+def _l5008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    c = 343.2; L = 0.25
+    f = np.linspace(20, 2500, 4000)
+    k = 2*np.pi*f/c*(1 - 0.004j)
+    a = ax[0]
+    a.semilogy(f, np.abs(-1j/np.tan(k*L)), color=BLUE, lw=1.6, label='closed far end: -i cot kL')
+    a.semilogy(f, np.abs(1j*np.tan(k*L)), color=RED, lw=1.6, label='open far end: i tan kL')
+    for n in [1, 3, 5]:
+        a.axvline(n*c/(4*L), color=BLUE, ls=':', lw=0.8)
+    a.set_xlabel('frequency (Hz)'); a.set_ylabel('|Z_in| / Z_0'); a.set_title('Input impedance of a 25 cm pipe')
+    a.legend(fontsize=8, loc='lower right')
+    a = ax[1]
+    rho = 1.204; S = np.pi*0.009**2; V = 7.5e-4; l = 0.0953
+    M = rho*l/S; C = V/(rho*c**2)
+    f2 = np.linspace(30, 250, 800); w = 2*np.pi*f2
+    Rrad = rho*c/S*(w/c*0.009)**2/2*4
+    X = w*M - 1/(w*C)
+    a.plot(f2, X/1e6, color=BLUE, lw=2, label='reactance  omega M - 1/(omega C)')
+    a.plot(f2, Rrad/1e6, color=RED, lw=2, label='resistance (radiation + losses, approx.)')
+    f0 = c/(2*np.pi)*np.sqrt(S/(l*V))
+    a.axvline(f0, color=GREY, ls='--', lw=1, label='f0 = %.0f Hz' % f0)
+    a.axhline(0, color=INK, lw=0.6)
+    a.set_ylim(-1.5, 1.5); a.set_xlabel('frequency (Hz)'); a.set_ylabel('impedance (10^6 Pa s / m^3)')
+    a.set_title('Helmholtz resonator: 0.75 L bottle'); a.legend(fontsize=8)
+    a = ax[2]
+    s = np.logspace(-2, 2, 300)
+    r = (1 - s)/(1 + s)
+    a.semilogx(s, r, color=BLUE, lw=2, label='pressure reflection r = (S1 - S2)/(S1 + S2)')
+    a.semilogx(s, 1 - r**2, color=GREEN, lw=2, label='transmitted power 1 - r^2')
+    a.plot([4], [-0.6], 'o', color=RED); a.plot([4], [0.64], 'o', color=RED, label='S2 = 4 S1: r = -0.6, 64 %')
+    a.axhline(0, color=INK, lw=0.6)
+    a.set_xlabel('area ratio S2 / S1'); a.set_ylabel('coefficient'); a.set_title('Step change of duct area')
+    a.legend(fontsize=8, loc='lower left')
+    plt.tight_layout()
+    save('L5008-1-acoustic-impedance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
