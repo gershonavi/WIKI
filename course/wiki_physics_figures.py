@@ -52238,6 +52238,50 @@ def _l1017():
     plt.tight_layout()
     save('L1017-1-radiant-intensity')
 
+@fig('L1010-1-high-tc')
+def _l1010():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    conv = [(1911, 4.2, 'Hg'), (1913, 7.2, 'Pb'), (1930, 9.2, 'Nb'), (1941, 16, 'NbN'), (1954, 18, 'Nb3Sn'), (1973, 23, 'Nb3Ge'), (2001, 39, 'MgB2')]
+    cup = [(1986, 35, 'LBCO'), (1987, 93, 'YBCO'), (1988, 110, 'BSCCO'), (1988.6, 125, 'Tl-2223'), (1993, 133, 'Hg-1223'), (1994, 164, 'Hg-1223, high p')]
+    fe = [(2008, 26, 'LaFeAs(O,F)'), (2008.4, 55, 'SmFeAs(O,F)')]
+    hyd = [(2015, 203, 'H3S, ~150 GPa'), (2019, 250, 'LaH10, 170 GPa')]
+    ni = [(2019, 15, '(Nd,Sr)NiO2'), (2023, 80, 'La3Ni2O7, ~14 GPa')]
+    for data, col, mk, lab in [(conv, 'k', 'o', 'conventional (BCS)'), (cup, BLUE, 's', 'cuprates'), (fe, GREEN, '^', 'iron-based'),
+                               (hyd, RED, 'D', 'hydrides under pressure'), (ni, ORANGE, 'v', 'nickelates')]:
+        a.plot([d[0] for d in data], [d[1] for d in data], mk, color=col, ms=7, label=lab)
+        for y, T, n in data:
+            a.annotate(n, (y, T), textcoords='offset points', xytext=(4, 3), fontsize=6.5)
+    a.axhline(77.4, color='gray', ls='--'); a.text(1912, 82, 'liquid nitrogen 77 K', fontsize=8, color='gray')
+    a.axhline(4.2, color='gray', ls=':'); a.text(1955, 6.5, 'liquid helium 4.2 K', fontsize=7, color='gray')
+    a.set_xlabel('year'); a.set_ylabel('critical temperature Tc (K)'); a.set_ylim(0, 280); a.set_xlim(1905, 2030)
+    a.set_title('Record critical temperatures (approximate)'); a.legend(fontsize=7.5, loc='upper left')
+    b = ax[1]
+    p = np.linspace(0, 0.3, 400)
+    Tc = 93 * (1 - 82.6 * (p - 0.16) ** 2); Tc[Tc < 0] = np.nan
+    TN = 400 * (1 - p / 0.03); TN[TN < 0] = np.nan
+    Ts = 300 * (1 - p / 0.19); Ts[Ts < 0] = np.nan
+    b.plot(p, TN, color=RED, lw=2, label='Neel temperature: antiferromagnetic Mott insulator')
+    b.fill_between(p, 0, np.nan_to_num(Tc), color=BLUE, alpha=0.35)
+    b.plot(p, Tc, color=BLUE, lw=2, label='Tc = Tc,max [1 - 82.6 (p - 0.16)^2], Tc,max = 93 K')
+    b.plot(p, Ts, color='gray', ls='--', lw=1.5, label='pseudogap T* (schematic)')
+    b.plot([0.10], [93 * (1 - 82.6 * 0.06 ** 2)], 'ko'); b.annotate('p = 0.10: 65 K', (0.10, 65.3), textcoords='offset points', xytext=(-70, 10), fontsize=8)
+    b.text(0.16, 40, 'superconductor', ha='center', fontsize=9)
+    b.set_xlabel('hole doping p per Cu'); b.set_ylabel('temperature (K)'); b.set_ylim(0, 420)
+    b.set_title('Cuprate phase diagram (schematic)'); b.legend(fontsize=7.5, loc='upper right')
+    c = fig_.add_subplot(1, 3, 3, projection='polar'); ax[2].remove()
+    ph = np.linspace(0, 2 * np.pi, 600)
+    c.plot(ph, 1 + 0 * ph, color='gray', lw=1, ls=':', label='Fermi surface (schematic circle)')
+    c.plot(ph, 1 + 0.35 * np.ones_like(ph), color=GREEN, lw=1.5, label='s-wave: |Delta| constant')
+    c.plot(ph, 1 + 0.35 * np.abs(np.cos(2 * ph)), color=BLUE, lw=2, label='d-wave: |Delta| ~ |cos 2 phi|')
+    for k in range(4):
+        c.text(k * np.pi / 2, 1.5, '+' if k % 2 == 0 else '-', fontsize=12, ha='center', color=BLUE)
+    c.set_yticks([]); c.set_ylim(0, 1.6)
+    c.set_title('d-wave gap: sign changes, nodes along the diagonals', fontsize=10)
+    c.legend(fontsize=7, loc='lower left', bbox_to_anchor=(-0.25, -0.12))
+    plt.tight_layout()
+    save('L1010-1-high-tc')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

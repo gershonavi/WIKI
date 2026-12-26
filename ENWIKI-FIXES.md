@@ -4591,3 +4591,9 @@ Status: proposed, not yet edited.
 ## 1114. Radiant intensity
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1115. High-temperature superconductivity
+- In the history of hydrogen sulfide, one paragraph gives a transition temperature of 80 K for H2S (2014–2015), while the table and the title of the cited 2015 paper give 203 K.
+- The 2006 Hosono entry quotes 56 K, but the 2006 discovery (LaFePO) was at about 4 K; the 55–56 K values belong to 2008 rare-earth iron arsenides.
+- Mercury's critical temperature is given as 4.15 K in one table and as 3 K in another.
+- Status: proposed, not yet edited.
