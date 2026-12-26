@@ -957,3 +957,4 @@ import WikiPhysics.SpecificAcousticImpedance
 import WikiPhysics.MollerFormula
 import WikiPhysics.BufferLayer
 import WikiPhysics.DeltaDoping
+import WikiPhysics.AmpereShellTheorem
