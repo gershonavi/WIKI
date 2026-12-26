@@ -17,7 +17,8 @@ namespace WikiPhysics.MollerFormula
 
 theorem angle_variables (s θ : ℝ) :
     s + (-s * Real.sin (θ / 2) ^ 2) + (-s * Real.cos (θ / 2) ^ 2) = 0 := by
-  have := Real.sin_sq_add_cos_sq (θ / 2); nlinarith [this]
+  have h := Real.sin_sq_add_cos_sq (θ / 2)
+  linear_combination (-s) * h
 
 theorem bracket_90 :
     (1 + (1 / 2 : ℝ) ^ 2) / (1 / 2) ^ 2 + 2 / ((1 / 2) * (1 / 2)) + (1 + (1 / 2 : ℝ) ^ 2) / (1 / 2) ^ 2 = 18 := by
