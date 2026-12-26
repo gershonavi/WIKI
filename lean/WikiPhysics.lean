@@ -1160,3 +1160,4 @@ import WikiPhysics.CosmicDistanceLadder
 import WikiPhysics.QuantumWell
 import WikiPhysics.RadiantIntensity
 import WikiPhysics.GravitationalLens
+import WikiPhysics.Dielectric
