@@ -1059,3 +1059,4 @@ import WikiPhysics.ShockleyReadHall
 import WikiPhysics.DirectActionElectrodynamics
 import WikiPhysics.IdealGasHeatCapacity
 import WikiPhysics.NonequilibriumCarriers
+import WikiPhysics.HeatOfVaporization
