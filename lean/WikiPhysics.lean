@@ -1078,3 +1078,4 @@ import WikiPhysics.ParityPhysics
 import WikiPhysics.WavePolarization
 import WikiPhysics.OpticalDispersion
 import WikiPhysics.CarnotCycle
+import WikiPhysics.ElectronHole
