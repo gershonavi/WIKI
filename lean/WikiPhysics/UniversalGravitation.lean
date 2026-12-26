@@ -88,7 +88,11 @@ axiom GMearth_bar : (pm 3.986004418e14 8e5).mem GMearth
 
 theorem gmKepler_bounds : 3.9748e14 < gmKepler ∧ gmKepler < 3.9755e14 := by
   obtain ⟨a1, a2⟩ := moonAcc_tight
-  unfold gmKepler
+  have hk : gmKepler = moonAcc * ((3.844e8 : ℝ) ^ 2 / 1.0123) := by unfold gmKepler; ring
+  have c1 : (1.45967e17 : ℝ) < (3.844e8 : ℝ) ^ 2 / 1.0123 := by norm_num
+  have c2 : (3.844e8 : ℝ) ^ 2 / 1.0123 < 1.45969e17 := by norm_num
+  rw [hk]
+  generalize ((3.844e8 : ℝ) ^ 2 / 1.0123) = K at c1 c2 ⊢
   constructor <;> nlinarith
 
 theorem kepler_moon_within_half_percent : |gmKepler - GMearth| < 0.005 * GMearth := by
