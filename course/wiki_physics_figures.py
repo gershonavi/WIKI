@@ -48161,6 +48161,42 @@ def _xs03():
     plt.tight_layout()
     save('XS03-1-poisson-adiabat')
 
+@fig('XU01-1-shockley-read-hall')
+def _xu01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kT = 0.025852
+    dE = np.linspace(-0.4, 0.4, 801)
+    ax[0].semilogy(dE, 1 / np.cosh(dE / kT), color=BLUE, lw=2)
+    for d in [0.1, 0.2]:
+        ax[0].plot([d], [1 / np.cosh(d / kT)], 'o', color=RED)
+        ax[0].annotate('%.1f eV: 1/%.0f' % (d, np.cosh(d / kT)), xy=(d, 1 / np.cosh(d / kT)),
+                       xytext=(d + 0.03, 3 / np.cosh(d / kT)), fontsize=9)
+    ax[0].set_xlabel(r'trap level $E_t - E_i$ (eV)'); ax[0].set_ylabel('relative generation rate')
+    ax[0].set_title('Depletion-region generation, 300 K'); ax[0].set_ylim(1e-7, 2)
+    # injection dependence
+    ni = 9.65e9; NA = 1e16; n0 = ni**2 / NA; p0 = NA; n1 = p1 = ni; tn = 10e-6
+    dn = np.logspace(11, 19, 400)
+    for k, col in [(0.1, GREEN), (1, INK), (10, RED)]:
+        tp = k * tn
+        tau = (tp * (n0 + n1 + dn) + tn * (p0 + p1 + dn)) / (n0 + p0 + dn)
+        ax[1].semilogx(dn, tau * 1e6, color=col, lw=2, label='k = sigma_n/sigma_p = %g' % k)
+    ax[1].axvline(NA, color=GREY, ls=':', lw=1); ax[1].text(1.3e16, 2, 'N_A', color=GREY)
+    ax[1].set_xlabel(r'excess carrier density $\Delta n$ (cm$^{-3}$)'); ax[1].set_ylabel('SRH lifetime (us)')
+    ax[1].set_title('p-Si, midgap trap, tau_n0 = 10 us'); ax[1].legend(fontsize=8, loc='upper left')
+    ax[1].set_ylim(0, 115)
+    # temperature dependence
+    T = np.linspace(200, 500, 300); kt = 8.617333e-5 * T
+    n1T = 2.86e19 * (T / 300)**1.5 * np.exp(-0.25 / kt)
+    tauT = (1 + n1T / 1e15) * np.sqrt(300 / T)
+    tau300 = (1 + 2.86e19 * np.exp(-0.25 / (8.617333e-5 * 300)) / 1e15)
+    ax[2].semilogy(1000 / T, tauT / tau300, color=BLUE, lw=2, label='SRH, n-Si, N_D = 1e15')
+    ax[2].semilogy(1000 / T, 2.86e4 * (T / 300) * np.exp(-0.25 / kt) / tau300, color=GREY, ls='--', lw=1.2,
+                   label='high-T asymptote, slope E_c - E_t = 0.25 eV')
+    ax[2].set_xlabel('1000 / T (1/K)'); ax[2].set_ylabel('tau(T) / tau(300 K)')
+    ax[2].set_title('Temperature dependence (TDLS)'); ax[2].legend(fontsize=8); ax[2].set_ylim(0.2, 150)
+    plt.tight_layout()
+    save('XU01-1-shockley-read-hall')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
