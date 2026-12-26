@@ -3936,3 +3936,7 @@ Status: proposed, not yet edited.
 ## 968. Миллислабое взаимодействие
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 969. Уравнение Тьюкольского
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

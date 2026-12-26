@@ -46232,6 +46232,35 @@ def _xj67():
     plt.tight_layout()
     save('XJ67-1-milliweak')
 
+@fig('XO05-1-teukolsky-equation')
+def _xo05():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = np.linspace(0, 0.9999, 400)
+    rp = 1 + np.sqrt(1 - a**2); rm = 1 - np.sqrt(1 - a**2)
+    ax[0].plot(a, rp, color=BLUE, label='outer horizon r+ / M')
+    ax[0].plot(a, rm, color=RED, label='inner horizon r- / M')
+    ax[0].plot(a, a/(2*rp), color=GREEN, label='horizon angular velocity M Omega_H')
+    ax[0].plot([0.9], [1.4359], 'o', color=BLUE); ax[0].plot([0.9], [0.3134], 'o', color=GREEN)
+    ax[0].text(0.6, 1.5, 'a = 0.9 M: r+ = 1.436 M', fontsize=8)
+    ax[0].text(0.55, 0.36, 'M Omega_H = 0.313', fontsize=8)
+    ax[0].set_xlabel('spin a / M'); ax[0].set_title('Kerr horizons, Delta = r^2 - 2Mr + a^2 = 0'); ax[0].legend(fontsize=8)
+    for m, cc in [(1, GREEN), (2, BLUE), (3, RED)]:
+        ax[1].fill_between(a, 0, m*a/(2*rp), color=cc, alpha=0.15)
+        ax[1].plot(a, m*a/(2*rp), color=cc, label='m = %d: omega < m Omega_H' % m)
+    ax[1].plot([0.9], [0.6268], 'o', color=INK); ax[1].text(0.5, 0.75, 'm = 2, a = 0.9 M:\nM omega < 0.627\n(f < 2.0 kHz for 10 Msun)', fontsize=8)
+    ax[1].set_xlabel('spin a / M'); ax[1].set_ylabel('M omega')
+    ax[1].set_title('Superradiant amplification region'); ax[1].legend(fontsize=8, loc='upper left')
+    tM = 62*4.9265e-6
+    t = np.linspace(0, 0.02, 2000)
+    w = 0.37367/tM; g = 0.08896/tM
+    ax[2].plot(t*1e3, np.exp(-g*t)*np.cos(w*t), color=BLUE, label='l = m = 2, n = 0: f = 195 Hz, tau = 3.4 ms')
+    ax[2].plot(t*1e3, np.exp(-g*t), color=GREY, ls='--')
+    ax[2].plot(t*1e3, -np.exp(-g*t), color=GREY, ls='--')
+    ax[2].set_xlabel('time after peak (ms)'); ax[2].set_ylabel('strain (normalised)')
+    ax[2].set_title('Quasinormal ringing, Schwarzschild, 62 Msun'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XO05-1-teukolsky-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
