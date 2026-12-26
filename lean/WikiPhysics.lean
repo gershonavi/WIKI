@@ -1045,3 +1045,4 @@ import WikiPhysics.CharacteristicImpedance
 import WikiPhysics.IsotopicInvariance
 import WikiPhysics.PointDynamics
 import WikiPhysics.DeBroglieRelations
+import WikiPhysics.GravitationalFieldStrength
