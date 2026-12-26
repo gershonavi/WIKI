@@ -4196,3 +4196,7 @@ Status: proposed, not yet edited.
 ## 1033. Граничные условия Фукса
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1034. Формула Шарвина
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

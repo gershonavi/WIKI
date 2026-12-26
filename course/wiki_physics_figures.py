@@ -49054,6 +49054,49 @@ def _xu04():
     plt.tight_layout()
     save('XU04-1-fuchs-boundary')
 
+@fig('XU05-1-sharvin-formula')
+def _xu05():
+    from scipy.special import jn_zeros
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hb = 1.054571817e-34
+    n = 19300 * NA / 0.19697; kF = (3 * np.pi**2 * n)**(1 / 3); rl = hb * kF / (n * e**2)
+    a = np.logspace(-9.8, -6, 300)
+    RS = 4 * rl / (3 * np.pi * a**2)
+    for rho, col, lab in [(2.2e-8, RED, '300 K'), (2.2e-10, BLUE, '4 K (RRR 100)')]:
+        RM = rho / (2 * a)
+        ax[0].loglog(a * 1e9, RM, color=col, ls='--', lw=1.2, label='Maxwell, ' + lab)
+        ax[0].loglog(a * 1e9, RS + RM, color=col, lw=2, label='Sharvin + Maxwell, ' + lab)
+        ax[0].axvline(rl / rho * 1e9, color=col, ls=':', lw=0.8)
+    ax[0].loglog(a * 1e9, RS, color=INK, lw=1.2, label='Sharvin alone')
+    ax[0].set_xlabel('contact radius a (nm)'); ax[0].set_ylabel('contact resistance (ohm)')
+    ax[0].set_title('Gold contact: ballistic vs diffusive'); ax[0].legend(fontsize=7, loc='lower left')
+    ax[0].set_ylim(1e-3, 1e5)
+    # mode counting in a hard-wall circular waveguide
+    zs = [jn_zeros(m, 60) for m in range(0, 80)]
+    def modes(ka):
+        c = 0
+        for m, z in enumerate(zs):
+            k = np.sum(z < ka)
+            c += k * (1 if m == 0 else 2)
+        return c
+    ka = np.linspace(0.1, 30, 1500)
+    ax[1].plot(ka, [modes(x) for x in ka], color=BLUE, lw=1.5, label='exact count, hard walls')
+    ax[1].plot(ka, (ka / 2)**2, color=RED, ls='--', lw=1.5, label='Sharvin (k_F a/2)^2')
+    ax[1].plot(ka, np.maximum((ka / 2)**2 - ka / 2, 0), color=GREEN, ls=':', lw=2, label='(k_F a/2)^2 - k_F a/2')
+    ax[1].axvline(kF * 1e-9, color=GREY, lw=0.8); ax[1].text(kF * 1e-9 + 0.4, 190, 'Au, a = 1 nm', fontsize=8, color=GREY)
+    ax[1].set_xlabel('k_F a'); ax[1].set_ylabel('G / (2e^2/h)')
+    ax[1].set_title('Conductance of a circular orifice'); ax[1].legend(fontsize=8, loc='upper left')
+    ax[1].set_xlim(0, 30); ax[1].set_ylim(0, 230)
+    # 2D slit
+    k2 = 1.373e8; W = np.linspace(0, 400e-9, 2000)
+    ax[2].plot(W * 1e9, np.floor(k2 * W / np.pi), color=BLUE, lw=2, label='hard-wall slit: integer part of k_F W/pi')
+    ax[2].plot(W * 1e9, k2 * W / np.pi, color=RED, ls='--', lw=1.5, label='2D Sharvin: k_F W / pi')
+    ax[2].plot([250], [10], 'ko'); ax[2].text(255, 8.6, 'W = 250 nm: 10 channels', fontsize=8)
+    ax[2].set_xlabel('slit width W (nm)'); ax[2].set_ylabel('G / (2e^2/h)')
+    ax[2].set_title('2D constriction, GaAs (lambda_F = 46 nm)'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XU05-1-sharvin-formula')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
