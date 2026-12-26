@@ -9,7 +9,7 @@ Exact checks of the derivations in the article:
   two-term truncation `1 + 0.09` differs from `1/(1 − 0.09)` by less than 0.9%;
 * `fermi_matching`: `G_F/√2 = g²/(8M_W²)` gives `g² = 8M_W²G_F/√2 ∈ (0.4261, 0.4263)` for
   M_W = 80.3692 GeV, G_F = 1.1663788·10⁻⁵ GeV⁻² (inputs);
-* `seesaw_scale`: `Λ = v²/m_ν` for v = 246 GeV, m_ν = 0.05 eV is 1.2103·10¹⁵ GeV;
+* `seesaw_scale`: `Λ = v²/m_ν` for v = 246 GeV, m_ν = 0.05 eV is 1.21032·10¹⁵ GeV;
 * `chiral_scale`: `4π f_π ∈ (1.158, 1.159)` GeV for f_π = 92.2 MeV;
 * `rayleigh_ratio`: `(700/450)⁴ ∈ (5.85, 5.86)` (the ω⁴ law of Rayleigh scattering);
 * `schwinger_field`: `E_c = m_e²c³/(eħ) ∈ (1.32, 1.33)·10¹⁸ V/m` (CODATA bar on m_e).
@@ -48,7 +48,7 @@ theorem fermi_matching : (0.4261 : ℝ) < 8 * 80.3692 ^ 2 * 1.1663788e-5 / Real.
   · rw [lt_div_iff₀ hs]; nlinarith
   · rw [div_lt_iff₀ hs]; nlinarith
 
-theorem seesaw_scale : (246 : ℝ) ^ 2 / 0.05e-9 = 1.2103e15 := by norm_num
+theorem seesaw_scale : (246 : ℝ) ^ 2 / 0.05e-9 = 1.21032e15 := by norm_num
 
 theorem chiral_scale : (1.158 : ℝ) < 4 * π * 0.0922 ∧ 4 * π * 0.0922 < 1.159 := by
   have p1 := Real.pi_gt_d4
