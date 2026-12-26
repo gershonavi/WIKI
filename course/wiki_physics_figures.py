@@ -51071,6 +51071,41 @@ def _l3005():
     plt.tight_layout()
     save('L3005-1-clausius-clapeyron')
 
+@fig('L4007-1-spin-group')
+def _l4007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 4 * np.pi, 800)
+    ax[0].plot(th / np.pi, np.cos(th), color=BLUE, lw=2, label='rotation matrix entry cos(theta): period 2 pi')
+    ax[0].plot(th / np.pi, np.cos(th / 2), color=RED, lw=2, label='spinor (quaternion) part cos(theta/2): period 4 pi')
+    ax[0].axvline(2, color='0.6', lw=0.8, ls=':'); ax[0].axhline(0, color='0.6', lw=0.6)
+    ax[0].plot([2], [-1], 'ko'); ax[0].text(2.1, -1.2, 'theta = 2 pi: q = -1', fontsize=8)
+    ax[0].set_xlabel('rotation angle theta / pi'); ax[0].set_ylabel('value')
+    ax[0].set_title('A 360 degree rotation flips the sign of a spinor'); ax[0].legend(fontsize=8, loc='upper center')
+    ax[0].set_ylim(-1.3, 1.9)
+    # panel 2: neutron interferometry
+    a = np.linspace(0, 1500, 600)
+    ax[1].plot(a, 1 + np.cos(np.radians(a) / 2), color=RED, lw=2, label='spin 1/2: period 720 deg')
+    ax[1].plot(a, 1 + np.cos(np.radians(a)), color=BLUE, lw=1.4, ls='--', label='a vector would give 360 deg')
+    ax[1].axvspan(704 - 38, 704 + 38, color=GREEN, alpha=0.25, label='measured period 704 +/- 38 deg (1975)')
+    ax[1].set_xlabel('precession angle in the magnetic field (deg)'); ax[1].set_ylabel('relative count rate')
+    ax[1].set_title('Neutron interferometer: sign change after 360 deg'); ax[1].legend(fontsize=8, loc='upper right')
+    ax[1].set_ylim(0, 2.9)
+    # panel 3: Spin(2) -> SO(2), z -> z^2
+    t = np.linspace(0, 2 * np.pi, 400)
+    ax[2].plot(np.cos(t) - 1.4, np.sin(t), color=INK, lw=1.5)
+    ax[2].plot(np.cos(t) + 1.4, np.sin(t), color=INK, lw=1.5)
+    for phi, col in [(0.5, RED), (0.5 + np.pi, BLUE)]:
+        ax[2].plot(np.cos(phi) - 1.4, np.sin(phi), 'o', color=col, ms=8)
+    ax[2].plot(np.cos(1.0) + 1.4, np.sin(1.0), 'o', color=GREEN, ms=9)
+    ax[2].annotate('', xy=(1.4 + 0.45, 0.75), xytext=(-1.4 + 0.95, 0.5), arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    ax[2].annotate('', xy=(1.4 + 0.5, 0.8), xytext=(-1.4 - 0.85, -0.5), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.5, connectionstyle='arc3,rad=0.35'))
+    ax[2].text(-1.4, -1.35, 'Spin(2) = U(1)\nz and -z', ha='center', fontsize=9)
+    ax[2].text(1.4, -1.35, 'SO(2)\nrotation by angle of z^2', ha='center', fontsize=9)
+    ax[2].set_xlim(-2.7, 2.7); ax[2].set_ylim(-1.7, 1.4); ax[2].set_aspect('equal'); ax[2].axis('off')
+    ax[2].set_title('The double cover z -> z^2: two spins per rotation')
+    plt.tight_layout()
+    save('L4007-1-spin-group')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

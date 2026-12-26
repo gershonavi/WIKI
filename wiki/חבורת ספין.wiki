@@ -1,0 +1,137 @@
+ב[[מתמטיקה]], '''חבורת הספין''' (באנגלית: spin group), המסומנת <math>\mathrm{Spin}(n)</math>, היא [[חבורת לי]] שהיריעה שלה היא '''כיסוי כפול''' של [[החבורה האורתוגונלית המיוחדת]] <math>\mathrm{SO}(n)</math>, חבורת הסיבובים של המרחב האוקלידי ה-n-ממדי. לכל סיבוב מתאימים בדיוק שני איברים של חבורת הספין, שנבדלים זה מזה בסימן, וההתאמה שומרת על הכפל. במונחים של [[סדרה מדויקת]]:
+:<math>1 \to \mathbb Z_2 \to \mathrm{Spin}(n) \to \mathrm{SO}(n) \to 1.</math>
+הממד של <math>\mathrm{Spin}(n)</math> הוא <math>n(n - 1)/2</math>, כמו של <math>\mathrm{SO}(n)</math>, ול[[אלגברת לי|אלגברות הלי]] שלהן אותו מבנה. עבור <math>n > 2</math>, <math>\mathrm{Spin}(n)</math> [[קשירות פשוטה|קשירה פשוטה]], ולכן היא ה[[מרחב כיסוי|כיסוי האוניברסלי]] של <math>\mathrm{SO}(n)</math>. האיבר הלא-טריוויאלי בגרעין של ההעתקה מסומן <math>-1</math>. אין לבלבל אותו עם השיקוף <math>-I</math> של המרחב.
+
+חבורת הספין היא המקום שבו "חיים" ה[[ספינור]]ים: אובייקטים שמחליפים סימן כשמסובבים אותם ב-360 מעלות, וחוזרים לעצמם רק אחרי 720 מעלות. ב[[פיזיקה]] היא מתארת את ה[[פרמיון|פרמיונים]] (אלקטרונים, קווארקים, נייטרונים), שה[[ספין]] שלהם חצי-שלם. הגרסה <math>\mathrm{Spin}(3) \cong \mathrm{SU}(2)</math> היא הבסיס לתיאור הספין במכניקת הקוונטים, והגרסה הלורנצית <math>\mathrm{Spin}(3,1) \cong \mathrm{SL}(2,\mathbb C)</math> היא הבסיס ל[[משוואת דיראק]].
+
+[[קובץ:L4007-1-spin-group.svg|ממוזער|900px|משמאל: אברי מטריצת הסיבוב סביב ציר z תלויים בזווית דרך <math>\cos\theta</math>, שהמחזור שלו 360 מעלות. הקווטרניון שמייצג את אותו סיבוב תלוי ב-<math>\cos(\theta/2)</math>, שהמחזור שלו 720 מעלות. אחרי סיבוב שלם הקווטרניון הוא <math>-1</math>: אותו סיבוב, איבר אחר של חבורת הספין. באמצע: ניסוי האינטרפרומטריה של נייטרונים מ-1975. נייטרונים באחת הזרועות עוברים נקיפה בשדה מגנטי, וקצב הספירה תלוי בזווית הנקיפה. לספין 1/2 צפוי מחזור של 720 מעלות (קו רציף); לווקטור היה צפוי מחזור של 360 מעלות (קו מקווקו). המחזור שנמדד, <math>704^\circ \pm 38^\circ</math>, מתאים לספינור. מימין: הכיסוי הכפול <math>\mathrm{Spin}(2) \to \mathrm{SO}(2)</math>, <math>z \mapsto z^2</math>: שני איברים מנוגדים, <math>z</math> ו-<math>-z</math>, נשלחים לאותו סיבוב.]]
+
+== מוטיבציה: סיבוב של 360 מעלות ==
+'''הבעיה.''' בתורת הקוונטים, מצב של חלקיק בספין 1/2 הוא וקטור בשני רכיבים, והסיבוב פועל עליו דרך המטריצה <math>U(\theta) = e^{-i\theta\sigma_z/2}</math>, כאשר <math>\sigma_z</math> היא [[מטריצות פאולי|מטריצת פאולי]]. בסיבוב ב-<math>\theta = 2\pi</math>:
+:<math>U(2\pi) = \begin{pmatrix}e^{-i\pi} & 0 \\ 0 & e^{i\pi}\end{pmatrix} = -I.</math>
+הסיבוב השלם, שהוא זהות במרחב, הופך את הסימן של פונקציית הגל. ההעתקה מסיבובים למטריצות של ספין 1/2 אינה מוגדרת היטב על <math>\mathrm{SO}(3)</math>: לכל סיבוב יש שתי מטריצות מתאימות, <math>\pm U</math>. הפתרון הוא להחליף את <math>\mathrm{SO}(3)</math> בחבורה שבה שתי האפשרויות הן איברים שונים, <math>\mathrm{SU}(2) = \mathrm{Spin}(3)</math>, ולראות את <math>\mathrm{SO}(3)</math> כמנה שלה ב-<math>\{\pm1\}</math>.
+
+'''האם הסימן נמדד?''' סימן כולל של פונקציית גל אינו נמדד, אבל סימן '''יחסי''' כן. ב-1975 פיצלו ורנר, קולֶלה, אוברהאוזר ואיגן (ובמקביל ראוך ועמיתיו) אלומת נייטרונים לשתי זרועות של [[אינטרפרומטר]] גבישי, והעבירו זרוע אחת בשדה מגנטי שגרם לספין שלה לבצע נקיפה בזווית <math>\alpha</math>. עוצמת ההתאבכות פרופורציונית ל-<math>1 + \cos(\alpha/2)</math> לספינור, ול-<math>1 + \cos\alpha</math> לווקטור. המחזור שנמדד היה <math>704^\circ \pm 38^\circ</math>, בהתאמה ל-720 מעלות, ורחוק מ-360. סיבוב ב-360 מעלות באמת הופך את הסימן של ספינור.
+
+== הדוגמה המרכזית: Spin(3) והקווטרניונים ==
+=== סיבובים בעזרת קווטרניונים ===
+[[קווטרניון|הקווטרניונים]] הם מספרים מהצורה <math>q = a + bi + cj + dk</math>, עם הכללים של [[ויליאם רואן המילטון|המילטון]]: <math>i^2 = j^2 = k^2 = ijk = -1</math>. מכאן <math>ij = k</math>, <math>jk = i</math>, <math>ki = j</math>, ובסדר ההפוך הסימן מתהפך: <math>ji = -k</math> וכן הלאה. ה[[נורמה (מתמטיקה)|נורמה]] היא <math>|q|^2 = a^2 + b^2 + c^2 + d^2</math>, והיא כפלית: <math>|pq| = |p||q|</math> (זו [[זהות ארבעת הריבועים של אוילר]]). לכן הקווטרניונים בעלי נורמה 1 יוצרים חבורה, והיריעה שלה היא הספירה התלת-ממדית <math>S^3</math>.
+
+מזהים וקטור <math>\mathbf v = (x, y, z)</math> עם הקווטרניון המדומה <math>xi + yj + zk</math>. לכל קווטרניון יחידה <math>q</math> ההעתקה
+:<math>R_q(\mathbf v) = q\mathbf v\bar q</math>
+(כאשר <math>\bar q = a - bi - cj - dk</math> הוא הצמוד, וגם ההופכי) שומרת על אורכים ושולחת וקטורים מדומים לווקטורים מדומים, ולכן היא סיבוב.
+
+'''דוגמה מחושבת: סיבוב סביב z.''' ניקח <math>q = c + sk</math>, עם <math>c = \cos(\theta/2)</math> ו-<math>s = \sin(\theta/2)</math>, ונסובב את הווקטור <math>i</math> (ציר x).
+* '''צעד 1.''' <math>qi = (c + sk)i = ci + s(ki) = ci + sj</math>.
+* '''צעד 2.''' <math>(ci + sj)(c - sk) = c^2i - cs(ik) + cs(j) - s^2(jk)</math>. עם <math>ik = -j</math> ו-<math>jk = i</math>: <math>= c^2i + csj + csj - s^2i = (c^2 - s^2)i + 2cs\,j</math>.
+* '''צעד 3.''' לפי זהויות הזווית הכפולה, <math>c^2 - s^2 = \cos\theta</math> ו-<math>2cs = \sin\theta</math>. לכן <math>q\,i\,\bar q = \cos\theta\,i + \sin\theta\,j</math>: הווקטור הסתובב ב-<math>\theta</math> סביב z.
+'''הקווטרניון תלוי בחצי הזווית''', והסיבוב בזווית המלאה. כש-<math>\theta = 90^\circ</math>, <math>q = (1 + k)/\sqrt2</math> ו-<math>q\,i\,\bar q = j</math>. כש-<math>\theta = 360^\circ</math>, <math>q = \cos180^\circ + \sin180^\circ\,k = -1</math>: הסיבוב הוא זהות, אבל הקווטרניון הוא <math>-1</math>. רק ב-<math>720^\circ</math> חוזרים ל-<math>q = 1</math>.
+
+'''הכיסוי הכפול.''' מאחר ש-<math>(-q)\mathbf v(-\bar q) = q\mathbf v\bar q</math>, הקווטרניונים <math>q</math> ו-<math>-q</math> נותנים אותו סיבוב. אפשר להראות שאלה הזוגות היחידים, ולכן <math>R : S^3 \to \mathrm{SO}(3)</math> היא העתקה של שניים-לאחד, והגרעין שלה הוא <math>\{\pm1\}</math>. זו בדיוק ההגדרה של <math>\mathrm{Spin}(3)</math>. מאותה סיבה <math>\mathrm{SO}(3)</math> היא הספירה <math>S^3</math> אחרי זיהוי נקודות נגדיות, כלומר [[המרחב הפרויקטיבי הממשי]] <math>\mathbb{RP}^3</math>.
+
+=== הקשר ל-SU(2) ===
+כל קווטרניון יחידה <math>a + bi + cj + dk</math> מתאים למטריצה
+:<math>U = \begin{pmatrix}\alpha & \beta \\ -\bar\beta & \bar\alpha\end{pmatrix}, \qquad |\alpha|^2 + |\beta|^2 = 1,</math>
+עם <math>\alpha = a + ib</math> ו-<math>\beta = c + id</math>, והכפל של קווטרניונים הופך לכפל מטריצות. (בהתאמה הזו <math>i \mapsto \mathrm{diag}(i, -i)</math>, ו-<math>j</math> ו-<math>k</math> הולכים למטריצות שאינן אלכסוניות; למשל, מכפלת המטריצות של <math>i</math> ושל <math>j</math> היא המטריצה של <math>k</math>.) זהו האיזומורפיזם <math>\mathrm{Spin}(3) \cong \mathrm{Sp}(1) \cong \mathrm{SU}(2)</math>. מטריצות פאולי מתאימות (עד כדי גורם <math>i</math>) ליחידות <math>i, j, k</math>.
+
+== הבנייה הכללית: אלגברת קליפורד ==
+=== אלגברת קליפורד ===
+יהי <math>V</math> מרחב וקטורי ממשי בממד <math>n</math> עם [[תבנית ריבועית]] חיובית <math>q</math>. '''[[אלגברת קליפורד]]''' <math>\mathrm{Cl}(V)</math> היא האלגברה שנוצרת על ידי הווקטורים של <math>V</math> תחת הכלל היחיד
+:<math>v\cdot v = q(v)</math>
+(במוסכמות אחרות <math>v\cdot v = -q(v)</math>; כאן נבחר הסימן החיובי). פורמלית: [[אלגברת טנזורים|אלגברת הטנזורים]] של <math>V</math> חלקי האידיאל הדו-צדדי שנוצר על ידי <math>v\otimes v - q(v)</math>. בבסיס אורתונורמלי <math>e_1, \dots, e_n</math>:
+:<math>e_i^2 = 1, \qquad e_ie_j = -e_je_i\ \ (i \ne j).</math>
+(השני נובע מהראשון: <math>(e_i + e_j)^2 = 2</math>, ומצד שני <math>(e_i + e_j)^2 = e_i^2 + e_j^2 + e_ie_j + e_je_i = 2 + e_ie_j + e_je_i</math>.) האלגברה בממד <math>2^n</math>, ובסיס שלה הם המכפלות <math>e_{i_1}\cdots e_{i_k}</math> עם <math>i_1 < \dots < i_k</math>. מבחינת מרחבים וקטוריים היא איזומורפית ל[[אלגברה חיצונית|אלגברה החיצונית]] <math>\bigoplus_k\Lambda^kV</math>, ויש לה דירוג זוגי ואי-זוגי.
+
+=== שיקופים וסיבובים ===
+'''צעד 1: שיקוף.''' לווקטור יחידה <math>u</math>, ההעתקה <math>v \mapsto -uvu</math> היא [[שיקוף]] במישור הניצב ל-<math>u</math>. בדיקה: אם <math>v = u</math>, <math>-uuu = -u</math>; אם <math>v \perp u</math>, אז <math>uv = -vu</math> ו-<math>-uvu = vuu = v</math>.
+
+'''צעד 2: שני שיקופים הם סיבוב.''' שיקוף במישור ניצב ל-<math>u_1</math> ואחריו שיקוף במישור ניצב ל-<math>u_2</math> הוא <math>v \mapsto u_2u_1\,v\,u_1u_2</math>. לפי [[משפט קרטן–דיודונה]], כל סיבוב הוא מכפלה של מספר זוגי של שיקופים. הרכבה של שני שיקופים, במישורים שהזווית ביניהם <math>\alpha</math>, היא סיבוב בזווית '''<math>2\alpha</math>'''. מכאן חצי הזווית: האיבר <math>u_2u_1</math> "יודע" על הזווית <math>\alpha</math>, והסיבוב הוא בזווית הכפולה.
+
+'''צעד 3: חבורות Pin ו-Spin.''' '''<math>\mathrm{Pin}(n)</math>''' היא החבורה שנוצרת (בכפל של קליפורד) על ידי וקטורי היחידה, ו-'''<math>\mathrm{Spin}(n)</math>''' היא תת-החבורה של המכפלות הזוגיות. כל איבר <math>x</math> פועל על <math>V</math> לפי <math>v \mapsto \alpha(x)\,v\,x^{-1}</math> (כאשר <math>\alpha</math> הופך את הסימן של החלק האי-זוגי). פעולה זו נותנת כיסויים כפולים <math>\mathrm{Pin}(n) \to \mathrm{O}(n)</math> ו-<math>\mathrm{Spin}(n) \to \mathrm{SO}(n)</math>: <math>x</math> ו-<math>-x</math> נותנים אותה העתקה.
+
+'''דוגמה מחושבת: Spin(2).''' ב-<math>\mathrm{Cl}(\mathbb R^2)</math> מסמנים <math>I = e_1e_2</math>. אז <math>I^2 = e_1e_2e_1e_2 = -e_1e_1e_2e_2 = -1</math>, ולכן <math>I</math> מתנהג כמו <math>i</math> המרוכב. האיברים הזוגיים מהצורה <math>a + bI</math> מזדהים עם המספרים המרוכבים, ואלה שנורמתם 1 עם מעגל היחידה: <math>\mathrm{Spin}(2) \cong \mathrm{U}(1)</math>. האיבר <math>R = \cos(\theta/2) + \sin(\theta/2)I</math> פועל על <math>e_1</math> כמו בדוגמת הקווטרניונים, ומסובב אותו ב-<math>\theta</math>. במונחים מרוכבים, האיבר <math>u</math> של <math>\mathrm U(1)</math> פועל על <math>z \in \mathbb C</math> לפי <math>z \mapsto u^2z</math>. ההעתקה <math>u \mapsto u^2</math> היא כיסוי כפול של המעגל על עצמו (ראו האיור).
+
+=== אלגברת הלי: ביווקטורים ===
+אלגברת הלי של <math>\mathrm{Spin}(n)</math> היא מרחב ה[[ביווקטור]]ים, הצירופים של <math>e_ie_j</math> עם <math>i < j</math>, עם המכפל <math>[A, B] = AB - BA</math>. יש <math>\binom n2 = n(n - 1)/2</math> כאלה: 3 ב-<math>n = 3</math>, 6 ב-<math>n = 4</math>. ההתאמה <math>\tfrac12e_ie_j \leftrightarrow</math> הסיבוב האינפיניטסימלי במישור <math>(i, j)</math> היא איזומורפיזם עם <math>\mathfrak{so}(n)</math>. הגורם <math>\tfrac12</math> הוא שמסביר את חצי הזווית: <math>\exp(\tfrac\theta2e_2e_1)</math> מסובב ב-<math>\theta</math>, ובזווית <math>2\pi</math> נותן <math>\exp(\pi e_2e_1) = \cos\pi + e_2e_1\sin\pi = -1</math>.
+
+== איזומורפיזמים מקריים ==
+בממדים נמוכים חבורות הספין שוות לחבורות מוכרות. אלה '''האיזומורפיזמים המקריים''':
+{| class="wikitable"
+! <math>n</math> !! <math>\mathrm{Cl}^{\mathrm{even}}(n)</math> !! <math>\mathrm{Spin}(n)</math> !! ממד
+|-
+| 1 || <math>\mathbb R</math> || <math>\mathrm O(1) = \{\pm1\}</math> || 0
+|-
+| 2 || <math>\mathbb C</math> || <math>\mathrm U(1) = \mathrm{SO}(2)</math>, שפועלת לפי <math>z \mapsto u^2z</math> || 1
+|-
+| 3 || <math>\mathbb H</math> (קווטרניונים) || <math>\mathrm{Sp}(1) = \mathrm{SU}(2)</math> || 3
+|-
+| 4 || <math>\mathbb H\oplus\mathbb H</math> || <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math> || 6
+|-
+| 5 || <math>M(2, \mathbb H)</math> || <math>\mathrm{Sp}(2)</math> || 10
+|-
+| 6 || <math>M(4, \mathbb C)</math> || <math>\mathrm{SU}(4)</math> || 15
+|}
+בדיקת ממדים: <math>n(n - 1)/2</math> נותן 0, 1, 3, 6, 10, 15. מצד שני, <math>\dim\mathrm{SU}(2) = 3</math>, <math>\dim(\mathrm{SU}(2)\times\mathrm{SU}(2)) = 6</math>, <math>\dim\mathrm{Sp}(2) = 2(2\cdot2 + 1) = 10</math> ו-<math>\dim\mathrm{SU}(4) = 4^2 - 1 = 15</math>. במונחי [[דיאגרמת דינקין|דיאגרמות דינקין]] אלה הזהויות <math>B_1 = C_1 = A_1</math>, <math>D_2 = A_1\times A_1</math>, <math>B_2 = C_2</math> ו-<math>D_3 = A_3</math>. שרידים של התופעה קיימים גם ב-<math>n = 7, 8</math> (הקשורים ל[[אוקטוניון|אוקטוניונים]] ול[[טריאליות]] של <math>\mathrm{Spin}(8)</math>), ומעבר לכך האיזומורפיזמים נעלמים.
+
+== סיגנטורה לא-מוגדרת ==
+לתבנית ריבועית בסיגנטורה <math>(p, q)</math> מוגדרת חבורה <math>\mathrm{Spin}(p, q)</math>, שהיא כיסוי כפול של [[רכיב קשירות|רכיב הזהות]] של החבורה האורתוגונלית הלא-מוגדרת <math>\mathrm{SO}(p, q)</math>. היא אינה בהכרח קשירה או קשירה פשוטה. האיזומורפיזמים המקריים כוללים:
+* <math>\mathrm{Spin}(1,1) \cong \mathrm{GL}(1, \mathbb R)</math>
+* <math>\mathrm{Spin}(2,1) \cong \mathrm{SL}(2, \mathbb R)</math>
+* <math>\mathrm{Spin}(3,1) \cong \mathrm{SL}(2, \mathbb C)</math>: הכיסוי הכפול של [[חבורת לורנץ]], שעליו מבוססת [[תורת ההצגות של חבורת לורנץ]] ותורת הספינורים של ויל ודיראק.
+* <math>\mathrm{Spin}(2,2) \cong \mathrm{SL}(2, \mathbb R)\times\mathrm{SL}(2, \mathbb R)</math>
+* <math>\mathrm{Spin}(4,1) \cong \mathrm{Sp}(1,1)</math> ו-<math>\mathrm{Spin}(5,1) \cong \mathrm{SL}(2, \mathbb H)</math>
+* <math>\mathrm{Spin}(4,2) \cong \mathrm{SU}(2,2)</math>: הכיסוי של החבורה הקונפורמית של [[מרחב מינקובסקי]], שמופיע גם ב[[מרחב אנטי-דה סיטר]] בחמישה ממדים.
+* <math>\mathrm{Spin}(3,3) \cong \mathrm{SL}(4, \mathbb R)</math>
+תת-החבורה הקומפקטית המקסימלית של <math>\mathrm{Spin}(p, q)</math> היא <math>(\mathrm{Spin}(p)\times\mathrm{Spin}(q))/\{(1,1), (-1,-1)\}</math>.
+
+== טופולוגיה ==
+'''<math>\mathrm{Spin}(n)</math> קשירה פשוטה כש-<math>n > 2</math>.''' ההוכחה משתמשת ב[[סיבוב (טופולוגיה)|סיב]] <math>\mathrm{SO}(n - 1) \to \mathrm{SO}(n) \to S^{n-1}</math>: סיבוב נקבע על ידי המקום שאליו הוא שולח את הקוטב הצפוני, ועל ידי סיבוב סביב הקוטב. מ[[הסדרה המדויקת הארוכה של הומוטופיה]], ומכך ש-<math>\pi_k(S^{n-1}) = 0</math> ל-<math>k < n - 1</math>, נובע ש-<math>\pi_1(\mathrm{SO}(n)) \cong \pi_1(\mathrm{SO}(n - 1))</math> לכל <math>n > 3</math>. לכן <math>\pi_1(\mathrm{SO}(n)) \cong \pi_1(\mathrm{SO}(3)) = \pi_1(\mathbb{RP}^3) = \mathbb Z_2</math>. הכיסוי הכפול <math>\mathrm{Spin}(n)</math> "פותח" את הלולאה הלא-טריוויאלית, ולכן הוא קשיר פשוט. ב-<math>n = 2</math>, <math>\pi_1(\mathrm{SO}(2)) = \mathbb Z</math>, והכיסוי הכפול <math>\mathrm U(1) \to \mathrm U(1)</math> אינו הכיסוי האוניברסלי.
+
+ההמחשה הפיזיקלית היא '''תעלול החגורה''' של [[פול דיראק|דיראק]] (או "תעלול הצלחת"): עצם שקשור בחגורות לסביבתו וסובב ב-360 מעלות משאיר את החגורות מסובכות, אבל אחרי 720 מעלות אפשר להתיר אותן בלי לסובב את העצם. לולאה של סיבוב יחיד אינה ניתנת לכיווץ ב-<math>\mathrm{SO}(3)</math>; לולאה של שני סיבובים ניתנת.
+
+== מרכז ומנות ==
+מרכז החבורה <math>\mathrm{Spin}(n)</math> (עבור <math>n \ge 3</math>) תלוי ב-<math>n</math> מודולו 4:
+* <math>n</math> אי-זוגי: <math>\mathbb Z_2 = \{\pm1\}</math>.
+* <math>n \equiv 0 \pmod 4</math>: <math>\mathbb Z_2\times\mathbb Z_2</math>.
+* <math>n \equiv 2 \pmod 4</math>: <math>\mathbb Z_4</math>.
+בדיקה מול הטבלה: ל-<math>\mathrm{SU}(2) = \mathrm{Spin}(3)</math> מרכז <math>\mathbb Z_2</math>; ל-<math>\mathrm{SU}(2)\times\mathrm{SU}(2) = \mathrm{Spin}(4)</math> מרכז <math>\mathbb Z_2\times\mathbb Z_2</math>; ל-<math>\mathrm{SU}(4) = \mathrm{Spin}(6)</math> מרכז <math>\mathbb Z_4</math> (המטריצות <math>\pm I, \pm iI</math>). חלוקה ב-<math>\{\pm1\}</math> נותנת את <math>\mathrm{SO}(n)</math>, וחלוקה במרכז כולו נותנת את <math>\mathrm{PSO}(n)</math>, שהמרכז שלה טריוויאלי. בממד אי-זוגי שתי המנות זהות.
+
+מעל חבורת הספין אפשר להמשיך ב"[[מגדל ווייטהד]]" של החבורה האורתוגונלית: <math>\mathrm O(n) \leftarrow \mathrm{Spin}(n) \leftarrow \mathrm{String}(n)</math>, כשבכל שלב "הורגים" חבורת הומוטופיה נוספת. חבורת ה-String מתקבלת מהריגת <math>\pi_3</math>, והיא מופיעה ב[[תורת המיתרים]].
+
+== תת-חבורות סופיות ==
+לכל [[חבורת סימטריה|חבורת סיבובים]] סופית <math>G \subset \mathrm{SO}(3)</math> יש מקור הפוך כפול ב-<math>\mathrm{Spin}(3)</math>, שגודלו פי 2. אלה '''החבורות הבינאריות הפוליהדרליות''':
+* החבורה הטטרהדרלית הבינארית: <math>2\cdot12 = 24</math> איברים.
+* החבורה האוקטהדרלית הבינארית: <math>2\cdot24 = 48</math> איברים.
+* החבורה האיקוסהדרלית הבינארית: <math>2\cdot60 = 120</math> איברים. 120 האיברים שלה, כקווטרניונים יחידה, הם הקודקודים של [[600-תא|המצולע הרביעי בעל 600 התאים]].
+בממדים גבוהים יותר יש סדרות דומות. לדוגמה, <math>2\cdot A_n \to A_n</math> הוא הכיסוי הכפול של [[החבורה המתחלפת]], שהיא חבורת הסימטריה הסיבובית של הסימפלקס ה-n-ממדי.
+
+== חבורת Spin<sup>c</sup> ==
+'''<math>\mathrm{Spin}^c(n)</math>''' היא המנה <math>(\mathrm{Spin}(n)\times\mathrm U(1))/\mathbb Z_2</math>, שבה מזהים את <math>(a, u)</math> עם <math>(-a, -u)</math>. היא מתארת פרמיונים טעונים, כמו האלקטרון, שבהם ה-<math>\mathrm U(1)</math> הוא חבורת הכיול של האלקטרומגנטיות: גם אם על יריעה מסוימת אין [[מבנה ספין]], אפשר לפעמים "לתקן" את סימן המינוס של הספינור בעזרת פאזה אלקטרומגנטית. <math>\mathrm{Spin}^c</math> היא כלי מרכזי ב[[טופולוגיה של יריעות ארבע-ממדיות]] וב[[תורת סייברג–ויטן]].
+
+== חבורת הספין בפיזיקה ==
+* '''ספין וחלקיקים.''' כל [[הצגה (מתמטיקה)|הצגה]] של <math>\mathrm{SO}(3)</math> היא גם הצגה של <math>\mathrm{Spin}(3)</math>, אבל לא להפך. ההצגות של <math>\mathrm{SU}(2)</math> מסווגות לפי ספין <math>j = 0, \tfrac12, 1, \tfrac32, \dots</math>, וההצגות בעלות <math>j</math> חצי-שלם הן אלה שבהן <math>-1</math> פועל כ-<math>-I</math>. הן מתאימות לפרמיונים. הקשר בין הספין לסטטיסטיקה ([[משפט הספין-סטטיסטיקה]]) קושר את סימן המינוס הזה להתנהגות תחת החלפת חלקיקים (ראו [[סטטיסטיקת חלקיקים]]).
+* '''ספינורים במרחב-זמן.''' <math>\mathrm{Spin}(3,1) = \mathrm{SL}(2, \mathbb C)</math> פועלת על ספינורים של ויל בשני רכיבים מרוכבים, ו[[ספינור דיראק]] מורכב משניים כאלה. ב[[תורת היחסות הכללית]] צריך '''[[מבנה ספין]]''' על המרחב-זמן כדי להגדיר ספינורים, ו'''קשר הספין''' (spin connection) מאפשר לכתוב את משוואת דיראק במרחב-זמן עקום.
+* '''ספינורים של ויל בממד זוגי.''' בממד <math>n = 2m</math> מרחב הספינורים המרוכב מתפצל לשני חלקים, ספינורים ואנטי-ספינורים, וכל אחד מהם הוא הצגה אי-פריקה של <math>\mathrm{Spin}(2m)</math>. מרחב הספינורים עצמו אפשר לבנות כאלגברה החיצונית של תת-מרחב בחצי הממד.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/SpinGroup.lean SpinGroup.lean]. '''האקסיומה הניסיונית''' היא המחזור שנמדד בניסוי האינטרפרומטריה של נייטרונים מ-1975, <math>704^\circ \pm 38^\circ</math>, עם פס השגיאה שפורסם (מצוטט מהזיכרון). המשפט <code>spinor_period_within_error_bar</code> מוכיח שהמחזור שחבורת הספין צופה, 720 מעלות, נמצא בתוך הפס, והמשפט <code>vector_period_outside_error_bar</code> מוכיח שמחזור של 360 מעלות, של וקטור, מחוץ לו. בקווטרניונים, כרביעיות של מספרים ממשיים עם מכפלת המילטון, מוכחים: <math>ki = j</math> ו-<math>i^2 = -1</math>; ההצמדה של <math>i</math> בקווטרניון <math>c + sk</math> נותנת <math>(c^2 - s^2)i + 2cs\,j</math>, ועם <math>c = \cos(\theta/2)</math>, <math>s = \sin(\theta/2)</math> זה <math>\cos\theta\,i + \sin\theta\,j</math>; <math>q</math> ו-<math>-q</math> נותנים אותו סיבוב; הקווטרניון הוא <math>-1</math> ב-<math>\theta = 2\pi</math> ו-1 ב-<math>4\pi</math>; וזהות ארבעת הריבועים של אוילר, <math>|pq|^2 = |p|^2|q|^2</math>. נבדקים גם הממדים 3, 6, 10 ו-15 של <math>\mathrm{Spin}(3)</math> עד <math>\mathrm{Spin}(6)</math> מול <math>\mathrm{SU}(2)</math>, <math>\mathrm{SU}(2)\times\mathrm{SU}(2)</math>, <math>\mathrm{Sp}(2)</math> ו-<math>\mathrm{SU}(4)</math>, והסדרים 24, 48 ו-120 של החבורות הבינאריות הפוליהדרליות. הבנייה הכללית באלגברת קליפורד, הקשירות הפשוטה, טבלת המרכזים והאיזומורפיזמים בסיגנטורה לא-מוגדרת אינם נבדקים בקובץ.
+
+== ראו גם ==
+* [[ספינור]]
+* [[ביווקטור]]
+* [[חבורת לורנץ]]
+* [[תורת ההצגות של חבורת לורנץ]]
+* [[גנוס ספינורי]]
+* [[סטטיסטיקת חלקיקים]]
+* [[אלגברת קליפורד]]
+* [[קווטרניון]]
+
+== מקורות ==
+* H. B. Lawson, M.-L. Michelsohn, ''Spin Geometry'', Princeton University Press (1989).
+* T. Friedrich, ''Dirac Operators in Riemannian Geometry'', American Mathematical Society (2000).
+* W. Fulton, J. Harris, ''Representation Theory: A First Course'', Springer (1991).
+* S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, "Observation of the phase shift of a neutron due to precession in a magnetic field", ''Physical Review Letters'' '''35''' (1975) 1053.
+* H. Rauch ''et al.'', "Verification of coherent spinor rotation of fermions", ''Physics Letters A'' '''54''' (1975) 425.
+
+[[קטגוריה:חבורות לי]]
+[[קטגוריה:פיזיקה מתמטית]]

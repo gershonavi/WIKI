@@ -4434,3 +4434,9 @@ Status: proposed, not yet edited.
 ## 1081. Clausius–Clapeyron relation
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1082. Spin group
+- Section "Discrete subgroups": "this group can also be considered as the double cover of the symmetric group, 2⋅An → An, with the alternating group being the (rotational) symmetry group of the n-simplex" — the map 2⋅An → An is the double cover of the alternating group An, not of the symmetric group.
+- Lead section: "Its complexification, Spinc, is used to describe electrically charged fermions" — Spin^c is (Spin(n) × U(1))/Z2, as the article's own Spin^c section says, not the complexification of Spin(n) (which would be Spin(n, C)).
+- Lead section: the short exact sequence 1 → Z2 → Spin(n) → SO(n) → 1 is said to hold "when n ≠ 2"; it also holds for n = 2 (Spin(2) = U(1) → SO(2), z ↦ z², kernel {±1}). What fails for n = 2 is that Spin(2) is not the universal cover.
+- Status: proposed, not yet edited.
