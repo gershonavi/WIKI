@@ -4200,3 +4200,7 @@ Status: proposed, not yet edited.
 ## 1034. Формула Шарвина
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1035. Фемтоскопия
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

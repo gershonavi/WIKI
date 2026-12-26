@@ -49097,6 +49097,39 @@ def _xu05():
     plt.tight_layout()
     save('XU05-1-sharvin-formula')
 
+@fig('XU06-1-femtoscopy')
+def _xu06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    hc = 197.3269804; lam = 0.5
+    q = np.linspace(0.5, 400, 800)
+    for R, col in [(1, GREEN), (5, BLUE), (7, RED)]:
+        ax[0].plot(q, 1 + lam * np.exp(-(q * R / hc)**2), color=col, lw=2, label='R = %d fm' % R)
+    aB = 387.5; eta = 1 / ((q / 2 / hc) * aB); G = 2 * np.pi * eta / np.expm1(2 * np.pi * eta)
+    ax[0].plot(q, G * (1 + lam * np.exp(-(q * 5 / hc)**2)), color=BLUE, ls='--', lw=1.5,
+               label='R = 5 fm with Gamow factor')
+    ax[0].axhline(1, color=GREY, lw=0.6)
+    ax[0].set_xlabel('q = |p1 - p2| (MeV/c)'); ax[0].set_ylabel('C(q)')
+    ax[0].set_title('Identical pions, Gaussian source, lambda = 0.5'); ax[0].legend(fontsize=8)
+    ax[0].set_xlim(0, 400); ax[0].set_ylim(0, 1.6)
+    # out vs side
+    qq = np.linspace(0, 150, 400); Rs = 5.0; bT = 0.907
+    ax[1].plot(qq, 1 + lam * np.exp(-(qq * Rs / hc)**2), color=INK, lw=2, label='side (any duration): R = 5 fm')
+    for dt, col in [(0, GREEN), (5, RED)]:
+        Ro = np.sqrt(Rs**2 + bT**2 * dt**2)
+        ax[1].plot(qq, 1 + lam * np.exp(-(qq * Ro / hc)**2), color=col, lw=2, ls='--',
+                   label='out, duration %d fm/c: R_out = %.2f fm' % (dt, Ro))
+    ax[1].set_xlabel('q_out or q_side (MeV/c)'); ax[1].set_ylabel('C')
+    ax[1].set_title('Emission duration widens the source in "out"'); ax[1].legend(fontsize=8)
+    # mT dependence
+    mT = np.linspace(0.15, 1.0, 200); T = 0.12
+    ax[2].plot(mT, 10 * np.sqrt(T / mT), color=BLUE, lw=2, label='R_long = tau_f sqrt(T/m_T), tau_f = 10 fm/c')
+    ax[2].plot(mT, 7 / np.sqrt(1 + mT * 0.25 / T), color=RED, lw=2, label='R_side, R_geo = 7 fm, beta_f = 0.5')
+    ax[2].plot([0.331], [6.0], 'ko'); ax[2].text(0.35, 6.2, 'k_T = 0.3 GeV pions', fontsize=8)
+    ax[2].set_xlabel('m_T (GeV)'); ax[2].set_ylabel('radius (fm)')
+    ax[2].set_title('m_T dependence from collective expansion'); ax[2].legend(fontsize=8); ax[2].set_ylim(0, 10)
+    plt.tight_layout()
+    save('XU06-1-femtoscopy')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
