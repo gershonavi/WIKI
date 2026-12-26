@@ -45196,6 +45196,32 @@ def _xn05():
     plt.tight_layout()
     save('XN05-1-nondegenerate-semiconductor')
 
+@fig('XJ60-1-phase-matching')
+def _xj60():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Lc = 14.2; dk = np.pi/Lc
+    L = np.linspace(0, 120, 2000)
+    ax[0].plot(L, L**2, color=GREEN, label='perfect phase matching ~ L^2')
+    ax[0].plot(L, (2/dk)**2*np.sin(dk*L/2)**2, color=RED, label='no phase matching (Lc = 14.2 um)')
+    # QPM: flip sign every Lc
+    z = np.linspace(0, 120, 6000); dz = z[1] - z[0]
+    sgn = np.where((z//Lc) % 2 == 0, 1, -1)
+    E = np.cumsum(sgn*np.exp(1j*dk*z))*dz
+    ax[0].plot(z, np.abs(E)**2, color=BLUE, label='quasi phase matching')
+    ax[0].set_ylim(0, 4000); ax[0].set_xlabel('crystal length (micron)'); ax[0].set_ylabel('SH intensity (arb.)'); ax[0].set_title('Growth of the second harmonic'); ax[0].legend(fontsize=8)
+    x = np.linspace(-4*np.pi, 4*np.pi, 800)
+    ax[1].plot(x/np.pi, np.sinc(x/(2*np.pi))**2, color=BLUE)
+    ax[1].set_xlabel('Delta k L / (2 pi)'); ax[1].set_ylabel('sinc^2(Delta k L / 2)'); ax[1].set_title('Phase-matching factor')
+    th = np.linspace(0, 90, 300); t = np.radians(th)
+    no1, no2, ne2 = 1.4942, 1.5129, 1.4709
+    ne_t = 1/np.sqrt(np.cos(t)**2/no2**2 + np.sin(t)**2/ne2**2)
+    ax[2].plot(th, ne_t, color=BLUE, label='n_e(theta) at 532 nm')
+    ax[2].axhline(no1, color=RED, ls='--', label='n_o at 1064 nm')
+    ax[2].axvline(41.3, color='gray', ls=':', label='theta_m = 41.3 deg')
+    ax[2].set_xlabel('angle to optic axis (deg)'); ax[2].set_ylabel('refractive index'); ax[2].set_title('KDP type-I phase matching'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ60-1-phase-matching')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

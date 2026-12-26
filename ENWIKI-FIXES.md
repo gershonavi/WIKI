@@ -3808,3 +3808,7 @@ Status: proposed, not yet edited.
 ## 936. Невырожденный полупроводник
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 937. Фазовый синхронизм в нелинейной оптике
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
