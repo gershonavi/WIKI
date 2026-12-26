@@ -49130,6 +49130,48 @@ def _xu06():
     plt.tight_layout()
     save('XU06-1-femtoscopy')
 
+@fig('L5000-1-metric-tensor')
+def _l5000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: polar grid with basis vectors
+    a = ax[0]
+    th = np.linspace(0, 2*np.pi, 300)
+    for r in [1, 2, 3]:
+        a.plot(r*np.cos(th), r*np.sin(th), color=GREY, lw=0.8)
+    for t in np.arange(0, 2*np.pi, np.pi/6):
+        a.plot([0, 3.3*np.cos(t)], [0, 3.3*np.sin(t)], color=GREY, lw=0.8)
+    sc = 0.3
+    for r in [1, 2, 3]:
+        for t in [np.pi/6, 2*np.pi/3, 7*np.pi/6, 5*np.pi/3]:
+            x, y = r*np.cos(t), r*np.sin(t)
+            a.annotate('', (x + sc*np.cos(t), y + sc*np.sin(t)), (x, y),
+                       arrowprops=dict(arrowstyle='->', color=BLUE, lw=1.6))
+            a.annotate('', (x - sc*r*np.sin(t), y + sc*r*np.cos(t)), (x, y),
+                       arrowprops=dict(arrowstyle='->', color=RED, lw=1.6))
+    a.plot([], [], color=BLUE, label='d/dr : length 1')
+    a.plot([], [], color=RED, label='d/dtheta : length r')
+    a.set_aspect('equal'); a.set_xlim(-4, 4); a.set_ylim(-4, 4)
+    a.set_title('Polar coordinates: ds^2 = dr^2 + r^2 dtheta^2'); a.legend(fontsize=8, loc='lower right')
+    # panel 2: length of a parallel on Earth
+    a = ax[1]
+    R = 6371.0
+    lat = np.linspace(0, 90, 200)
+    a.plot(lat, 2*np.pi*R*np.cos(np.radians(lat))/1000, color=BLUE, label='2 pi R sin(theta), theta = 90 - latitude')
+    a.plot([60], [np.pi*R/1000], 'o', color=RED, ms=8, label='60 N: pi R = 20015 km')
+    a.plot([0], [2*np.pi*R/1000], 's', color=GREEN, ms=8, label='equator: 40030 km')
+    a.set_xlabel('latitude (degrees)'); a.set_ylabel('length of the parallel (1000 km)')
+    a.set_title('Sphere: ds^2 = R^2 (dtheta^2 + sin^2 theta dphi^2)'); a.legend(fontsize=8)
+    # panel 3: Schwarzschild components
+    a = ax[2]
+    x = np.linspace(1.02, 10, 400)
+    a.plot(x, 1 - 1/x, color=BLUE, label='-g_tt / c^2 = 1 - r_s/r')
+    a.plot(x, 1/(1 - 1/x), color=RED, label='g_rr = 1/(1 - r_s/r)')
+    a.axhline(1, color=GREY, ls='--', lw=1, label='flat space')
+    a.set_ylim(0, 5); a.set_xlabel('r / r_s'); a.set_ylabel('metric component')
+    a.set_title('Schwarzschild metric'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5000-1-metric-tensor')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -1,0 +1,180 @@
+ב[[גאומטריה דיפרנציאלית]], '''טנזור מטרי''' (או '''מטריקה'''; באנגלית: '''Metric tensor''') הוא מבנה נוסף על [[יריעה (מתמטיקה)|יריעה]] <math>M</math>, למשל על [[משטח (טופולוגיה)|משטח]], שמאפשר להגדיר [[מרחק|מרחקים]] ו[[זווית|זוויות]], בדיוק כפי ש[[מכפלה פנימית|המכפלה הפנימית]] עושה זאת ב[[מרחב אוקלידי]]. ליתר דיוק, טנזור מטרי בנקודה <math>p</math> של <math>M</math> הוא [[תבנית בילינארית]] סימטרית ולא מנוונת על [[המרחב המשיק]] ב-<math>p</math>, ו'''שדה טנזור מטרי''' על <math>M</math> הוא בחירה של טנזור מטרי כזה בכל נקודה, שמשתנה באופן [[פונקציה חלקה|חלק]] מנקודה לנקודה. כשהתבנית [[תבנית ריבועית מוגדרת חיובית|מוגדרת חיובית]] בכל נקודה, היריעה עם הטנזור נקראת [[יריעה רימנית]]; כשהיא רק לא מנוונת, היריעה נקראת [[יריעה פסאודו-רימנית]]. המקרה הפסאודו-רימני החשוב ביותר בפיזיקה הוא [[המרחב של מינקובסקי]] ו[[מרחב-זמן|המרחב-זמן]] העקום של [[תורת היחסות הכללית]], שבה הטנזור המטרי ממלא את תפקיד [[פוטנציאל כבידתי|הפוטנציאל הכבידתי]].
+
+על ידי [[אינטגרל|אינטגרציה]] הטנזור המטרי מאפשר להגדיר ולחשב את אורכן של [[עקומה|עקומות]] על היריעה, ואת השטח והנפח של תחומים בה. מהמטריקה נגזרים גם [[קשר לוי-צ'יוויטה]], [[גאודזה|הגאודזות]] ו[[טנזור רימן|טנזור העקמומיות]], ולכן היא נקודת המוצא של כל הגאומטריה הרימנית.
+
+== מבוא: מ-<math>dx^2+dy^2</math> לטנזור מטרי ==
+במישור האוקלידי, בקואורדינטות קרטזיות, ההעתק האינפיניטסימלי <math>(dx, dy)</math> אורכו <math>ds</math>, שנתון על ידי [[משפט פיתגורס]]:
+:<math>ds^2 = dx^2 + dy^2 .</math>
+אבל אותו מרחק נכתב אחרת כשמשתמשים בקואורדינטות אחרות, ועל משטח עקום (כמו כדור הארץ) כבר אין בכלל קואורדינטות שבהן הנוסחה הפשוטה נכונה בכל מקום. הרעיון של [[קרל פרידריך גאוס|גאוס]] היה לכתוב באופן כללי
+:<math>ds^2 = E\,du^2 + 2F\,du\,dv + G\,dv^2 ,</math>
+כאשר <math>u, v</math> הן קואורדינטות כלשהן על המשטח, ו-<math>E, F, G</math> הן פונקציות של המקום. שלוש הפונקציות האלה, שגאוס קרא להן '''[[התבנית היסודית הראשונה]]''', מספיקות כדי לחשב כל אורך, זווית ושטח על המשטח, בלי להתייחס כלל למרחב שבו המשטח שקוע. הטנזור המטרי הוא ההכללה של הרעיון לכל מספר ממדים: <math>ds^2 = g_{ij}\,dx^i\,dx^j</math> (עם [[הסכם הסכימה של איינשטיין]]: סוכמים על אינדקס שמופיע פעמיים, פעם למעלה ופעם למטה).
+
+== הגדרה ==
+תהי <math>M</math> יריעה חלקה מממד <math>n</math>, ו-<math>T_pM</math> המרחב המשיק לה בנקודה <math>p</math>. '''טנזור מטרי''' ב-<math>p</math> הוא העתקה <math>g_p : T_pM \times T_pM \to \mathbb{R}</math> שמקיימת:
+# '''בילינאריות:''' <math>g_p(aX + bY, Z) = a\,g_p(X,Z) + b\,g_p(Y,Z)</math>, ובאותו אופן בארגומנט השני;
+# '''סימטריה:''' <math>g_p(X,Y) = g_p(Y,X)</math>;
+# '''אי-ניוון:''' אם <math>g_p(X,Y) = 0</math> לכל <math>Y</math>, אז <math>X = 0</math>.
+אם בנוסף <math>g_p(X,X) > 0</math> לכל <math>X \ne 0</math>, הטנזור '''מוגדר חיובית''' (רימני). שדה טנזור מטרי הוא בחירה של <math>g_p</math> לכל <math>p</math>, כך שלכל שני [[שדה וקטורי|שדות וקטוריים]] חלקים <math>X, Y</math> הפונקציה <math>p \mapsto g_p(X_p, Y_p)</math> חלקה.
+
+בעזרת הטנזור המטרי מגדירים, כמו במרחב אוקלידי:
+* '''אורך''' של וקטור משיק: <math>|X| = \sqrt{g(X,X)}</math>;
+* '''זווית''' <math>\alpha</math> בין שני וקטורים: <math>\cos\alpha = \dfrac{g(X,Y)}{\sqrt{g(X,X)\,g(Y,Y)}}</math>.
+
+== רכיבים ==
+נבחר קואורדינטות מקומיות <math>x^1,\dots,x^n</math>. וקטורי הבסיס של המרחב המשיק הם <math>\partial_i = \partial/\partial x^i</math>, וכל וקטור משיק נכתב <math>X = X^i\partial_i</math>. מהבילינאריות:
+:<math>g(X,Y) = g(X^i\partial_i, Y^j\partial_j) = X^iY^j\,g(\partial_i,\partial_j) = g_{ij}\,X^iY^j ,</math>
+כאשר '''רכיבי הטנזור המטרי''' הם <math>g_{ij} = g(\partial_i,\partial_j)</math>. אלה <math>n^2</math> פונקציות שיוצרות מטריצה סימטרית <math>G = (g_{ij})</math>, כך ש-<math>g(X,Y) = X^{\mathsf T}GY</math>. מהסימטריה יש רק <math>n(n+1)/2</math> רכיבים בלתי תלויים: 3 על משטח ו-10 במרחב-זמן ארבע-ממדי.
+
+=== דוגמה מחושבת: בסיס אלכסוני במישור ===
+נשתמש במישור האוקלידי בבסיס הלא-אורתוגונלי <math>e_1 = (1,1)</math>, <math>e_2 = (1,0)</math>. הרכיבים הם המכפלות הסקלריות בין וקטורי הבסיס:
+:<math>g_{11} = e_1\cdot e_1 = 2,\qquad g_{12} = e_1\cdot e_2 = 1,\qquad g_{22} = e_2\cdot e_2 = 1,\qquad G = \begin{pmatrix}2&1\\1&1\end{pmatrix}.</math>
+* '''אורך:''' לווקטור שרכיביו בבסיס הזה הם <math>v^1 = v^2 = 1</math>, כלומר <math>v = e_1+e_2 = (2,1)</math>, הטנזור נותן <math>g(v,v) = 2\cdot1\cdot1 + 2\cdot1\cdot1\cdot1 + 1\cdot1\cdot1 = 5</math>, ובאמת <math>2^2+1^2 = 5</math>, כלומר <math>|v| = \sqrt5 \approx 2.236</math>.
+* '''זווית:''' בין <math>e_1</math> ל-<math>e_2</math>: <math>\cos\alpha = g_{12}/\sqrt{g_{11}g_{22}} = 1/\sqrt2</math>, כלומר <math>\alpha = 45^\circ</math>, כפי שרואים ישירות בציור.
+הדוגמה מראה שהרכיבים <math>g_{ij}</math> אינם "תכונה של המישור" לבדה אלא תלויים בבסיס, ובכל זאת הם נותנים את האורכים והזוויות הנכונים.
+
+== טרנספורמציית קואורדינטות ==
+נניח שעוברים מקואורדינטות <math>x^k</math> לקואורדינטות <math>x'^i</math>. לפי [[כלל השרשרת]], העתק אינפיניטסימלי עובר כך:
+:<math>dx^k = \frac{\partial x^k}{\partial x'^i}\,dx'^i .</math>
+'''צעד 1:''' מציבים בביטוי של <math>ds^2</math> בקואורדינטות הישנות:
+:<math>ds^2 = g_{kl}\,dx^k\,dx^l = g_{kl}\,\frac{\partial x^k}{\partial x'^i}\,dx'^i\,\frac{\partial x^l}{\partial x'^j}\,dx'^j .</math>
+'''צעד 2:''' מסדרים מחדש: כל מה שאינו <math>dx'^i dx'^j</math> הוא המקדם החדש:
+:<math>ds^2 = g'_{ij}\,dx'^i\,dx'^j,\qquad g'_{ij} = \frac{\partial x^k}{\partial x'^i}\frac{\partial x^l}{\partial x'^j}\,g_{kl} .</math>
+'''צעד 3:''' בכתיב מטריציוני, עם [[יעקוביאן|מטריצת היעקוביאן]] <math>J^k{}_i = \partial x^k/\partial x'^i</math>:
+:<math>G' = J^{\mathsf T}\,G\,J .</math>
+זהו חוק הטרנספורמציה של [[טנזור]] קו-וריאנטי מסדר 2. החוק מבטיח ש-<math>ds^2</math> הוא [[אינווריאנט]]: האורך של עקומה אינו תלוי בקואורדינטות שבהן מחשבים אותו.
+
+=== דוגמה: קואורדינטות קוטביות ===
+במעבר <math>x = r\cos\theta,\ y = r\sin\theta</math> היעקוביאן הוא
+:<math>J = \begin{pmatrix}\partial x/\partial r & \partial x/\partial\theta\\ \partial y/\partial r & \partial y/\partial\theta\end{pmatrix} = \begin{pmatrix}\cos\theta & -r\sin\theta\\ \sin\theta & r\cos\theta\end{pmatrix}.</math>
+עם <math>G = I</math> (המטריקה הקרטזית) מחשבים את שלושת הרכיבים:
+* <math>g_{rr} = \cos^2\theta + \sin^2\theta = 1</math>;
+* <math>g_{r\theta} = \cos\theta\,(-r\sin\theta) + \sin\theta\,(r\cos\theta) = 0</math>;
+* <math>g_{\theta\theta} = r^2\sin^2\theta + r^2\cos^2\theta = r^2</math>.
+ולכן
+:<math>ds^2 = dr^2 + r^2\,d\theta^2 .</math>
+הפירוש: צעד <math>dr</math> ברדיוס אורכו <math>dr</math>, אבל צעד <math>d\theta</math> בזווית אורכו <math>r\,d\theta</math>, כי ככל שמתרחקים מהראשית אותה זווית מכסה קשת ארוכה יותר.
+
+'''בדיקה מספרית.''' בנקודה <math>r = 2,\ \theta = \pi/2</math> (כלומר <math>(x,y) = (0,2)</math>) ניקח <math>dr = 0.1</math>, <math>d\theta = 0.05</math>. בקוטביות: <math>ds^2 = 0.1^2 + 2^2\cdot0.05^2 = 0.01 + 0.01 = 0.02</math>. בקרטזיות: <math>dx = \cos\theta\,dr - r\sin\theta\,d\theta = 0 - 2\cdot0.05 = -0.1</math> ו-<math>dy = \sin\theta\,dr + r\cos\theta\,d\theta = 0.1</math>, ולכן <math>ds^2 = 0.01 + 0.01 = 0.02</math>. שני החישובים נותנים <math>ds \approx 0.1414</math>, כפי שחוק הטרנספורמציה מבטיח.
+
+באותו אופן, במרחב התלת-ממדי ב[[קואורדינטות כדוריות]] <math>(r,\theta,\phi)</math>:
+:<math>ds^2 = dr^2 + r^2\,d\theta^2 + r^2\sin^2\theta\,d\phi^2,\qquad G = \operatorname{diag}(1,\ r^2,\ r^2\sin^2\theta).</math>
+
+== סיגנטורה ==
+מטריצה סימטרית ממשית אפשר תמיד ללכסן, ולפי [[חוק האינרציה של סילבסטר]] מספר הערכים העצמיים החיוביים ומספר השליליים אינם תלויים בבסיס. הזוג הזה נקרא '''[[סיגנטורה (אלגברה)|הסיגנטורה]]''' של הטנזור המטרי. ביריעה קשירה עם מטריקה לא מנוונת הסיגנטורה קבועה בכל היריעה, כי ערך עצמי אינו יכול לעבור דרך אפס בלי שהמטריקה תתנוון.
+* מטריקה '''רימנית''': סיגנטורה <math>(n,0)</math>, כל הערכים העצמיים חיוביים.
+* מטריקה '''לורנצית''': ערך עצמי אחד בסימן שונה מכל השאר, למשל <math>(-,+,+,+)</math> (או <math>(+,-,-,-)</math>). זו המטריקה של המרחב-זמן.
+* סיגנטורות אחרות, כמו <math>(n,n)</math>, מופיעות במתמטיקה (מטריקות "אולטרה-היפרבוליות") ופחות בפיזיקה.
+במטריקה לורנצית ל-<math>g(X,X)</math> יש סימן: וקטור הוא [[וקטור דמוי-זמן|דמוי-זמן]] (<math>g(X,X)<0</math> בסיגנטורה <math>-+++</math>), [[וקטור דמוי-אור|דמוי-אור]] (<math>=0</math>) או [[וקטור דמוי-מרחב|דמוי-מרחב]] (<math>>0</math>).
+
+== המטריקה ההפוכה, הורדה והעלאה של אינדקסים ==
+כיוון ש-<math>G</math> לא מנוונת, יש לה מטריצה הפוכה, שרכיביה נכתבים עם אינדקסים עליונים:
+:<math>g^{ij}g_{jk} = \delta^i{}_k .</math>
+<math>g^{ij}</math> הוא טנזור קונטרה-וריאנטי מסדר 2 ('''המטריקה ההפוכה'''). מחוק הטרנספורמציה של <math>G</math> נובע ש-<math>G'^{-1} = J^{-1}G^{-1}(J^{-1})^{\mathsf T}</math>, כלומר הוא עובר עם היעקוביאן ההפוך. המטריקה ההפוכה מודדת אורכים של [[וקטור קו-וריאנטי|קו-וקטורים]] (למשל של [[גרדיאנט]]).
+
+הטנזור המטרי מגדיר [[איזומורפיזם]] בין המרחב המשיק למרחב הקו-משיק: לכל וקטור <math>v^j</math> מתאים קו-וקטור
+:<math>v_i = g_{ij}\,v^j \qquad(\text{lowering}),</math>
+ובכיוון ההפוך <math>v^i = g^{ij}v_j</math>. זו "הורדה" ו"העלאה" של אינדקסים, והן הפוכות זו לזו בדיוק משום ש-<math>g^{ij}g_{jk} = \delta^i{}_k</math>.
+
+'''המשך הדוגמה של הבסיס האלכסוני.''' ל-<math>G = \begin{pmatrix}2&1\\1&1\end{pmatrix}</math> הדטרמיננטה היא <math>2-1 = 1</math>, ולכן <math>G^{-1} = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}</math>. בדיקה: <math>\begin{pmatrix}2&1\\1&1\end{pmatrix}\begin{pmatrix}1&-1\\-1&2\end{pmatrix} = \begin{pmatrix}2-1&-2+2\\1-1&-1+2\end{pmatrix} = I</math>. עבור <math>v^i = (1,1)</math>:
+* הורדה: <math>v_1 = 2\cdot1+1\cdot1 = 3</math>, <math>v_2 = 1\cdot1+1\cdot1 = 2</math>. אלה בדיוק המכפלות הסקלריות <math>v\cdot e_1 = (2,1)\cdot(1,1) = 3</math> ו-<math>v\cdot e_2 = (2,1)\cdot(1,0) = 2</math>: הרכיבים הקו-וריאנטיים הם ההיטלים על וקטורי הבסיס.
+* העלאה בחזרה: <math>v^1 = 1\cdot3-1\cdot2 = 1</math>, <math>v^2 = -1\cdot3+2\cdot2 = 1</math>.
+* האורך בריבוע הוא הצמצום <math>v_iv^i = 3\cdot1+2\cdot1 = 5</math>, כמו קודם.
+'''ובקוטביות.''' ב-<math>r=2</math> המטריקה היא <math>\operatorname{diag}(1,4)</math> וההפוכה <math>\operatorname{diag}(1,1/4)</math>. הווקטור <math>v = (v^r, v^\theta) = (3,1)</math> יורד ל-<math>(v_r, v_\theta) = (3,4)</math>, עולה בחזרה ל-<math>(3, 4/4) = (3,1)</math>, ואורכו בריבוע <math>3\cdot3 + 4\cdot1 = 13</math>.
+
+== המטריקה המושרית ==
+כשמשטח (או יריעה) נתון כ[[שיכון (מתמטיקה)|שיכון]] <math>\varphi : U\subset\mathbb{R}^n \to \mathbb{R}^m</math>, הוא יורש מטריקה מהמרחב החיצוני: האורך של וקטור משיק הוא אורכו האוקלידי במרחב הגדול. אם <math>D\varphi</math> היא מטריצת היעקוביאן (<math>m\times n</math>), וקטור משיק <math>X</math> בפרמטרים עובר ל-<math>D\varphi\,X</math>, ולכן
+:<math>g(X,Y) = (D\varphi X)\cdot(D\varphi Y) = X^{\mathsf T}\,(D\varphi^{\mathsf T}D\varphi)\,Y,\qquad G = D\varphi^{\mathsf T}D\varphi .</math>
+במקרה <math>n=2,\ m=3</math> זו התבנית היסודית הראשונה של גאוס: <math>E = \vec r_u\cdot\vec r_u</math>, <math>F = \vec r_u\cdot\vec r_v</math>, <math>G = \vec r_v\cdot\vec r_v</math>.
+
+=== דוגמה: הספרה ===
+ספרה ברדיוס <math>R</math>: <math>\vec r(\theta,\phi) = R(\sin\theta\cos\phi,\ \sin\theta\sin\phi,\ \cos\theta)</math>.
+* <math>\vec r_\theta = R(\cos\theta\cos\phi,\ \cos\theta\sin\phi,\ -\sin\theta)</math>, ולכן <math>E = R^2(\cos^2\theta(\cos^2\phi+\sin^2\phi) + \sin^2\theta) = R^2</math>.
+* <math>\vec r_\phi = R(-\sin\theta\sin\phi,\ \sin\theta\cos\phi,\ 0)</math>, ולכן <math>G = R^2\sin^2\theta</math>.
+* <math>F = R^2(-\cos\theta\sin\theta\cos\phi\sin\phi + \cos\theta\sin\theta\sin\phi\cos\phi + 0) = 0</math>.
+:<math>ds^2 = R^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right).</math>
+'''דוגמה מספרית: כדור הארץ''' (<math>R = 6371</math> ק"מ, <math>\theta</math> נמדדת מהקוטב הצפוני, כלומר <math>\theta = 90^\circ - </math> קו הרוחב).
+* '''מקביל 60° צפון''' (<math>\theta = 30^\circ</math>): העקומה <math>\phi = t,\ 0\le t\le2\pi</math> עם <math>\theta</math> קבוע. האורך הוא <math>\int_0^{2\pi}\sqrt{g_{\phi\phi}}\,dt = 2\pi R\sin30^\circ = \pi R \approx 20{,}015</math> ק"מ, חצי מאורך קו המשווה.
+* '''מהמשווה לקוטב''' לאורך קו אורך (<math>\phi</math> קבוע): <math>\int_0^{\pi/2}\sqrt{g_{\theta\theta}}\,d\theta = R\pi/2 \approx 10{,}007</math> ק"מ (זה בדיוק המקור ההיסטורי של ה[[מטר]]: עשרת אלפים קילומטר מהקוטב למשווה).
+* '''זווית''' בין קו אורך למקביל: <math>F = 0</math>, ולכן הם ניצבים זה לזה בכל נקודה.
+
+== אורך קשת, שטח ונפח ==
+=== אורך קשת ===
+לעקומה <math>\gamma(t),\ a\le t\le b</math>, וקטור המהירות הוא <math>\dot\gamma^i = dx^i/dt</math>, ואורכה
+:<math>L(\gamma) = \int_a^b \sqrt{g_{ij}(\gamma(t))\,\dot\gamma^i\dot\gamma^j}\;dt .</math>
+הנוסחה אינה תלויה בפרמטריזציה: אם <math>t = t(s)</math>, אז <math>\dot\gamma</math> מוכפל ב-<math>dt/ds</math>, השורש מוכפל ב-<math>|dt/ds|</math>, ו-<math>dt</math> מוכפל ב-<math>ds/dt</math>; המכפלות מתבטלות. '''המרחק''' בין שתי נקודות ביריעה רימנית הוא ה[[אינפימום]] של <math>L</math> על כל העקומות שמחברות ביניהן. הדוגמה הפשוטה ביותר: מעגל ברדיוס <math>R_0</math> בקוטביות, <math>r = R_0,\ \theta = t</math>: <math>L = \int_0^{2\pi}\sqrt{0 + R_0^2\cdot1}\,dt = 2\pi R_0</math>.
+
+=== פונקציונל האנרגיה וגאודזות ===
+במקום האורך נוח לעבוד עם '''האנרגיה''' <math>E(\gamma) = \tfrac12\int_a^b g_{ij}\dot\gamma^i\dot\gamma^j\,dt</math>, שאין בה שורש. העקומות הקריטיות של <math>E</math> הן הגאודזות בפרמטריזציה פרופורציונית לאורך הקשת. [[משוואות אוילר–לגראנז']] של <math>E</math> נותנות את [[משוואת הגאודזה]]:
+:<math>\ddot x^k + \Gamma^k{}_{ij}\,\dot x^i\dot x^j = 0,\qquad \Gamma^k{}_{ij} = \tfrac12 g^{kl}\left(\partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij}\right),</math>
+כאשר <math>\Gamma</math> הם [[סמלי כריסטופל]], שנבנים כולם מהמטריקה ומנגזרותיה הראשונות.
+
+'''דוגמה: קוטביות.''' הלגראנז'יאן הוא <math>\mathcal L = \tfrac12(\dot r^2 + r^2\dot\theta^2)</math>.
+* משוואת <math>r</math>: <math>\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot r} = \frac{\partial\mathcal L}{\partial r}</math> נותנת <math>\ddot r = r\dot\theta^2</math>, כלומר <math>\ddot r - r\dot\theta^2 = 0</math>. השוואה לצורה הכללית: <math>\Gamma^r{}_{\theta\theta} = -r</math>.
+* משוואת <math>\theta</math>: <math>\frac{d}{dt}(r^2\dot\theta) = 0</math>, כלומר <math>r^2\ddot\theta + 2r\dot r\dot\theta = 0</math>, או <math>\ddot\theta + \frac{2}{r}\dot r\dot\theta = 0</math>. מכאן <math>\Gamma^\theta{}_{r\theta} = \Gamma^\theta{}_{\theta r} = 1/r</math> (הגורם 2 מתחלק בין שני הסדרים הסימטריים).
+אותם ערכים יוצאים מהנוסחה: למשל <math>\Gamma^r{}_{\theta\theta} = \tfrac12 g^{rr}(0 + 0 - \partial_r g_{\theta\theta}) = \tfrac12(-2r) = -r</math>. הפתרונות של המשוואות הם קווים ישרים, כפי שצריך במישור; למשל <math>r(t) = \sqrt{1+t^2},\ \theta(t) = \arctan t</math> הוא הישר <math>x = 1</math>.
+
+=== שטח ונפח ===
+מקבילית שצלעותיה <math>\vec r_u\,du</math> ו-<math>\vec r_v\,dv</math> שטחה <math>|\vec r_u\times\vec r_v|\,du\,dv</math>, ולפי [[זהות לגראנז']] <math>|\vec r_u\times\vec r_v|^2 = |\vec r_u|^2|\vec r_v|^2 - (\vec r_u\cdot\vec r_v)^2 = EG - F^2</math>. לכן
+:<math>A = \int_D \sqrt{EG-F^2}\;du\,dv = \int_D \sqrt{\det G}\;du\,dv ,</math>
+ובאופן כללי, ביריעה מממד <math>n</math>, '''תבנית הנפח''' היא <math>\mathrm{vol}_g = \sqrt{|\det g|}\;dx^1\wedge\cdots\wedge dx^n</math>. הערך המוחלט מאפשר להשתמש בה גם במטריקה לורנצית, שבה <math>\det g < 0</math>.
+* '''שטח הספרה:''' <math>\sqrt{EG-F^2} = R^2\sin\theta</math>, ולכן <math>A = \int_0^{2\pi}\!\int_0^\pi R^2\sin\theta\,d\theta\,d\phi = 2\pi R^2\cdot[-\cos\theta]_0^\pi = 4\pi R^2</math>. לכדור הארץ: <math>4\pi\cdot6371^2 \approx 5.10\times10^8</math> קמ"ר.
+* '''נפח הכדור:''' בקואורדינטות כדוריות <math>\det G = 1\cdot r^2\cdot r^2\sin^2\theta = (r^2\sin\theta)^2</math>, ולכן <math>\sqrt{\det G} = r^2\sin\theta</math> (ל-<math>0\le\theta\le\pi</math>, שבו <math>\sin\theta\ge0</math>), ו-<math>V = \int_0^R r^2dr\cdot\int_0^\pi\sin\theta\,d\theta\cdot\int_0^{2\pi}d\phi = \frac{R^3}{3}\cdot2\cdot2\pi = \frac43\pi R^3</math>.
+
+[[קובץ:L5000-1-metric-tensor.svg|ממוזער|900px|משמאל: רשת הקואורדינטות הקוטביות; בכל נקודה מסומנים וקטורי הבסיס <math>\partial_r</math> (אורך 1) ו-<math>\partial_\theta</math> (אורך <math>r=\sqrt{g_{\theta\theta}}</math>, מוקטן בציור), כך שאותו צעד בזווית ארוך יותר ככל שמתרחקים מהראשית. במרכז: אורך המקביל על כדור הארץ, <math>2\pi R\sin\theta</math>, כפונקציה של קו הרוחב; מסומן המקביל 60°, שאורכו חצי מאורך קו המשווה. מימין: רכיבי מטריקת שוורצשילד, <math>-g_{tt} = 1-r_s/r</math> ו-<math>g_{rr} = (1-r_s/r)^{-1}</math>, כפונקציה של <math>r/r_s</math>; הקו המקווקו הוא המרחב השטוח.]]
+
+== מטריקות לורנציות ==
+=== המרחב של מינקובסקי ===
+ב[[תורת היחסות הפרטית]] המרחב-זמן הוא <math>\mathbb{R}^4</math> עם המטריקה
+:<math>ds^2 = -c^2dt^2 + dx^2 + dy^2 + dz^2,\qquad \eta = \operatorname{diag}(-1,1,1,1)\ \ (x^0 = ct).</math>
+[[טרנספורמציית לורנץ|טרנספורמציות לורנץ]] הן בדיוק טרנספורמציות הקואורדינטות הליניאריות <math>\Lambda</math> שמקיימות <math>\Lambda^{\mathsf T}\eta\Lambda = \eta</math>, כלומר משאירות את רכיבי המטריקה ללא שינוי, כפי ש[[סיבוב (גאומטריה)|סיבובים]] משאירים את <math>\delta_{ij}</math> ללא שינוי. לעקומה דמוית-זמן, האורך הלורנצי הוא [[זמן עצמי|הזמן העצמי]] שמודד שעון שנע לאורכה:
+:<math>\tau = \frac1c\int\sqrt{-g_{\mu\nu}\,\dot x^\mu\dot x^\nu}\;d\lambda = \int\sqrt{1 - v^2/c^2}\;dt .</math>
+'''דוגמה 1: אינטרוול.''' שני אירועים מופרדים ב-<math>\Delta t = 5</math> שניות וב-<math>\Delta x = 3</math> שניות-אור. אז <math>\Delta s^2 = -25 + 9 = -16</math> (שניות-אור בריבוע): האינטרוול דמוי-זמן, ושעון שעובר ביניהם בתנועה קצובה מודד <math>\Delta\tau = 4</math> שניות. כל צופה אינרציאלי יקבל אותו <math>\Delta s^2</math>, אף שה-<math>\Delta t</math> וה-<math>\Delta x</math> שלו שונים.
+
+'''דוגמה 2: [[פרדוקס התאומים]].''' תאום טס במהירות <math>v = 0.6c</math> הלוך וחזור, והמסע נמשך 10 שנים לפי השעון של התאום שנשאר בבית. בכל אחת משתי הרגליים <math>\sqrt{1-v^2/c^2} = \sqrt{1-0.36} = \sqrt{0.64} = 0.8</math>, ולכן התאום הנוסע מזדקן <math>10\times0.8 = 8</math> שנים. במטריקה לורנצית הקו הישר (הגאודזה דמוית-הזמן) הוא העקומה '''הארוכה''' ביותר בין שני אירועים, ההפך מהמצב הרימני.
+
+=== מטריקה של שדה כבידה חלש ===
+ב[[קירוב השדה החלש]] של תורת היחסות הכללית, סביב גוף שהפוטנציאל הניוטוני שלו <math>\Phi</math> (עם <math>|\Phi|\ll c^2</math>):
+:<math>ds^2 \approx -\left(1+\frac{2\Phi}{c^2}\right)c^2dt^2 + \left(1-\frac{2\Phi}{c^2}\right)\left(dx^2+dy^2+dz^2\right).</math>
+'''גזירת [[הסטה לאדום כבידתית|ההסטה הכבידתית לאדום]], צעד אחר צעד.'''
+# שעון שעומד במקום (<math>dx^i = 0</math>) מודד זמן עצמי <math>d\tau^2 = -ds^2/c^2 = (1+2\Phi/c^2)\,dt^2</math>, כלומר <math>d\tau = \sqrt{1+2\Phi/c^2}\;dt</math>.
+# המטריקה אינה תלויה ב-<math>t</math>, ולכן שני פולסים של אור שנשלחים מנקודה A בהפרש <math>dt</math> מגיעים לנקודה B באותו הפרש <math>dt</math> (המסלול של הפולס השני הוא העתקה בזמן של הראשון).
+# לכן יחס התדירויות שמודדים שני השעונים הוא יחס הפוך של הזמנים העצמיים: <math>\nu_B/\nu_A = d\tau_A/d\tau_B = \sqrt{(1+2\Phi_A/c^2)/(1+2\Phi_B/c^2)} \approx 1 + (\Phi_A-\Phi_B)/c^2</math>.
+# ליד פני כדור הארץ <math>\Phi = gz</math>, ולכן אור שעולה לגובה <math>h</math> מוסט ב-<math>\Delta\nu/\nu = -gh/c^2</math>.
+'''דוגמה מספרית: [[ניסוי פאונד–רבקה]].''' במגדל של [[אוניברסיטת הרווארד]], <math>h = 22.5</math> מטר: <math>gh/c^2 = 9.8\times22.5/(2.998\times10^8)^2 \approx 2.45\times10^{-15}</math>. פאונד ורבקה (1960) החליפו את מקום המקור והבולע, ומדדו את ההפרש בין שני הכיוונים, שהתאוריה צופה לו <math>2gh/c^2 \approx 4.9\times10^{-15}</math>. הם מדדו <math>(5.13\pm0.51)\times10^{-15}</math>, בהתאמה לתחזית. מטריקה שטוחה (<math>\Phi = 0</math> ב-<math>g_{tt}</math>) צופה אפס, ונפסלת בפער של כעשר סטיות תקן.
+
+=== מטריקת שוורצשילד ===
+מחוץ לגוף כדורי סימטרי בעל מסה <math>M</math>, הפתרון המדויק של [[משוואות השדה של איינשטיין]] בריק הוא [[מטריקת שוורצשילד]]:
+:<math>ds^2 = -\left(1-\frac{r_s}{r}\right)c^2dt^2 + \left(1-\frac{r_s}{r}\right)^{-1}dr^2 + r^2\left(d\theta^2 + \sin^2\theta\,d\phi^2\right),\qquad r_s = \frac{2GM}{c^2}.</math>
+החלק הזוויתי הוא בדיוק המטריקה של ספרה; <math>g_{rr}>1</math> פירושו שהמרחק הרדיאלי האמיתי בין שתי ספרות גדול מהפרש ה-<math>r</math> שלהן, ו-<math>g_{tt}</math> נותן התארכות זמן כבידתית. רדיוס שוורצשילד של כדור הארץ הוא <math>r_s \approx 8.9</math> מ"מ ושל השמש כ-2.95 ק"מ, ולכן מחוץ לגופים רגילים <math>r_s/r</math> זעיר.
+
+'''דוגמה מספרית: שעוני [[GPS]].''' שעון במסלול GPS (<math>r \approx 26{,}560</math> ק"מ) לעומת שעון על פני כדור הארץ (<math>R_E \approx 6371</math> ק"מ). עם <math>GM_E/c^2 = 3.986\times10^{14}/(8.988\times10^{16}) \approx 4.435\times10^{-3}</math> מ':
+:<math>\frac{\Delta\nu}{\nu} \approx \frac{GM_E}{c^2}\left(\frac1{R_E}-\frac1r\right) = 4.435\times10^{-3}\left(1.570\times10^{-7} - 3.765\times10^{-8}\right) \approx 5.29\times10^{-10},</math>
+כלומר כ-45.7 מיקרו-שניות ביום שהשעון במסלול "מקדים". מהירות הלוויין גורמת להאטה של כ-7 מיקרו-שניות ביום, ולכן השעונים מכוונים מראש לתדירות נמוכה מעט. בלי התיקון הזה שגיאת המיקום הייתה מצטברת לקילומטרים ביום.
+
+== היסטוריה ==
+המושג צמח מעבודתו של [[קרל פרידריך גאוס]] על משטחים עקומים, "חקירות כלליות על משטחים עקומים" (''Disquisitiones generales circa superficies curvas'', 1827). גאוס התייחס למשטח באופן פרמטרי, וחקר את הגדלים שאינם משתנים כשהמשטח מתכופף בלי להימתח: אורך קשת, זווית ושטח. גדלים אלה נקבעים כולם על ידי <math>E, F, G</math>, ו[[המשפט המצוין]] שלו הראה שגם [[עקמומיות גאוס]] נקבעת על ידם בלבד. [[ברנהרד רימן]] הכליל את הרעיון ליריעות מכל ממד בהרצאת ההביליטציה שלו (1854). [[גרגוריו ריצ'י-קורבסטרו]] ו[[טוליו לוי-צ'יוויטה]] פיתחו ב-1900 את [[חשבון טנזורים|החשבון הטנזורי]], וזיהו שהמקדמים <math>g_{ij}</math> עוברים בטרנספורמציית קואורדינטות כמו טנזור. [[אלברט איינשטיין]] השתמש בחשבון זה בתורת היחסות הכללית (1915), שבה עשרת הרכיבים של הטנזור המטרי של המרחב-זמן הם המשתנים הדינמיים של הכבידה.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/MetricTensor.lean MetricTensor.lean]. בקובץ מוכחים באופן סימבולי שלושת הרכיבים של המטריקה הקוטבית מחוק הטרנספורמציה <math>G' = J^{\mathsf T}GJ</math> (<math>g_{rr}=1</math>, <math>g_{r\theta}=0</math>, <math>g_{\theta\theta}=r^2</math>, בעזרת <math>\sin^2+\cos^2=1</math>); הבדיקה המספרית של אינווריאנטיות <math>ds^2 = 0.02</math> בשתי מערכות הקואורדינטות; ההורדה וההעלאה של אינדקסים במטריקה <math>\operatorname{diag}(1,4)</math>; ההפוכה של <math>\begin{pmatrix}2&1\\1&1\end{pmatrix}</math>; <math>\sqrt{\det g} = r^2\sin\theta</math> בקואורדינטות כדוריות; הזמן העצמי של התאום (8 שנים) והאינטרוול <math>\Delta\tau = 4</math> שניות. '''האקסיומה הניסיונית''' היחידה היא תוצאת ניסוי פאונד–רבקה, <math>(5.13\pm0.51)\times10^{-15}</math> (הערך והפס שפורסמו, כפי שצוטטו מהזיכרון); מוכח שהתחזית של המטריקה בשדה חלש, <math>2gh/c^2</math> עם <math>g = 9.8</math> מ'/ש² (ערך מעוגל) ו-<math>h = 22.5</math> מ', נופלת בתוך הפס, ושמטריקה שטוחה (תחזית אפס) נופלת מחוצה לו. חישובי האורך, השטח וה-GPS בערך לא נבדקו בקובץ.
+
+== ראו גם ==
+* [[טנזור מטרי (תורת היחסות הכללית)]]
+* [[יריעה רימנית]]
+* [[התבנית היסודית הראשונה]]
+* [[סמלי כריסטופל]]
+* [[גאודזות בתורת היחסות הכללית]]
+* [[מטריקת שוורצשילד]]
+* [[המתמטיקה של תורת היחסות הכללית]]
+* [[מטריקה סטטית איזוטרופית]]
+
+== מקורות ==
+* C. F. Gauss, ''Disquisitiones generales circa superficies curvas'', 1827.
+* B. Riemann, "Über die Hypothesen, welche der Geometrie zu Grunde liegen", 1854 (פורסם 1868).
+* G. Ricci, T. Levi-Civita, "Méthodes de calcul différentiel absolu et leurs applications", ''Mathematische Annalen'' 54 (1900) 125–201.
+* R. V. Pound, G. A. Rebka, "Apparent weight of photons", ''Physical Review Letters'' 4 (1960) 337–341.
+* M. P. do Carmo, ''Riemannian Geometry'', Birkhäuser, 1992.
+* C. W. Misner, K. S. Thorne, J. A. Wheeler, ''Gravitation'', Freeman, 1973.
+
+[[קטגוריה:גאומטריה דיפרנציאלית]]
+[[קטגוריה:טנזורים]]
+[[קטגוריה:תורת היחסות הכללית]]
