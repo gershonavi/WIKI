@@ -78,10 +78,10 @@ theorem isotropic_power_density :
 
 theorem volume_expansion (α : ℝ) : (1 + α) ^ 3 = 1 + 3 * α + 3 * α ^ 2 + α ^ 3 := by ring
 
-theorem shear_modulus_steel : (76.92 : ℝ) < 200 / (2 * (1 + 0.3)) ∧ 200 / (2 * (1 + 0.3)) < 76.93 := by
+theorem shear_modulus_steel : (76.92 : ℝ) < 200 / (2 * (1 + 0.3)) ∧ (200 : ℝ) / (2 * (1 + 0.3)) < 76.93 := by
   constructor <;> norm_num
 
-theorem zener_copper : (3.20 : ℝ) < 2 * 75.4 / (168.4 - 121.4) ∧ 2 * 75.4 / (168.4 - 121.4) < 3.21 := by
+theorem zener_copper : (3.20 : ℝ) < 2 * 75.4 / (168.4 - 121.4) ∧ (2 : ℝ) * 75.4 / (168.4 - 121.4) < 3.21 := by
   constructor <;> norm_num
 
 theorem zener_tungsten : (2 : ℝ) * 160 / (523 - 203) = 1 := by norm_num
