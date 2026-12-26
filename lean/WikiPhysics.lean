@@ -1070,3 +1070,4 @@ import WikiPhysics.LastScatteringSurface
 import WikiPhysics.FermiMomentum
 import WikiPhysics.CollisionIntegral
 import WikiPhysics.FuchsBoundary
+import WikiPhysics.SharvinFormula
