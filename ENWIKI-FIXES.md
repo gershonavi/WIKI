@@ -3904,3 +3904,7 @@ Status: proposed, not yet edited.
 ## 960. Комплексный потенциал
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 961. Электронно-дырочная жидкость
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

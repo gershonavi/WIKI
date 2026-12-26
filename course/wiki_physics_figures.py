@@ -45947,6 +45947,47 @@ def _xl30():
     plt.tight_layout()
     save('XL30-1-complex-potential')
 
+@fig('XN11-1-electron-hole-liquid')
+def _xn11():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(1.5, 15, 400)
+    hf = 2*(2*2.21/r**2 - 2*0.916/r)
+    co = hf + 2*(-2*0.88/(r + 7.8))
+    ax[0].plot(r, hf, color=BLUE, label='kinetic + exchange (Hartree-Fock)')
+    ax[0].plot(r, co, color=INK, label='+ Wigner correlation (crude)')
+    ax[0].axhline(-1, color=RED, ls='--', label='free exciton, -1 Ry_x')
+    ax[0].set_ylim(-1.3, 1.0); ax[0].set_xlabel('r_s (units of a_0 for one carrier mass)')
+    ax[0].set_ylabel('energy per pair (exciton Rydbergs)')
+    ax[0].set_title('Toy model: equal masses, one valley'); ax[0].legend(fontsize=7)
+    Tc, nc, n0 = 6.5, 0.8, 2.4
+    t = np.linspace(0, 1, 300)
+    A = n0 - nc
+    nl = nc + 0.15*(1 - t) + (A - 0.15)*(1 - t)**(1/3)
+    ng = np.maximum(nc + 0.15*(1 - t) - (nc + 0.15)*(1 - t)**(1/3), 0)
+    ax[1].plot(nl, t*Tc, color=INK); ax[1].plot(ng, t*Tc, color=INK)
+    ax[1].plot(nc, Tc, 'o', color=RED); ax[1].text(nc + 0.05, Tc + 0.1, 'critical point 6.5 K', fontsize=8)
+    ax[1].text(1.0, 2.0, 'liquid + exciton gas', fontsize=8); ax[1].text(2.0, 5.5, 'electron-hole plasma', fontsize=8)
+    ax[1].set_xlabel('pair density (10^17 cm^-3)'); ax[1].set_ylabel('T (K)'); ax[1].set_ylim(0, 7.5)
+    ax[1].set_title('Ge phase diagram (schematic, data-anchored)')
+    hb, me, e = 1.054571817e-34, 9.1093837e-31, 1.602176634e-19
+    EFe, EFh = 2.54e-3, 4.02e-3
+    kT = 8.617333e-5*2.0
+    w = np.linspace(-0.002, 0.009, 600)
+    eps = np.linspace(0, 0.012, 1200); de = eps[1] - eps[0]
+    fe = 1/(1 + np.exp((eps - EFe)/kT)); fh = 1/(1 + np.exp((eps - EFh)/kT))
+    I = []
+    for x in w:
+        eh = x - eps
+        m = eh > 0
+        I.append(np.sum(np.sqrt(eps[m])*fe[m]*np.sqrt(eh[m])*(1/(1 + np.exp((eh[m] - EFh)/kT))))*de)
+    I = np.array(I); I /= I.max()
+    ax[2].plot(w*1000, I, color=INK, label='EHL line from the two Fermi seas, 2 K')
+    ax[2].axvline((EFe + EFh)*1000, color=GREY, ls=':', label='E_Fe + E_Fh = 6.6 meV')
+    ax[2].set_xlabel('photon energy above the low-energy edge (meV)'); ax[2].set_ylabel('intensity (normalised)')
+    ax[2].set_title('Luminescence: E_Fe = 2.5, E_Fh = 4.0 meV'); ax[2].legend(fontsize=7, loc='upper left')
+    plt.tight_layout()
+    save('XN11-1-electron-hole-liquid')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
