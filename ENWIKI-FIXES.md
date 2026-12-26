@@ -4108,3 +4108,7 @@ Status: proposed, not yet edited.
 ## 1011. Приведённое количество теплоты
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1012. Теплоёмкость идеального газа
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

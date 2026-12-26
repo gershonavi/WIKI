@@ -47833,6 +47833,68 @@ def _xs00():
     plt.tight_layout()
     save('XS00-1-reduced-heat')
 
+
+@fig('XS01-1-ideal-gas-heat-capacity')
+def _xs01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    def Ein(x):
+        x = np.minimum(x, 300.0)
+        return x ** 2 * np.exp(x) / np.expm1(x) ** 2
+    def rot_var(T, th, Js, w):
+        Jarr = np.array(Js, dtype=float)
+        E = Jarr * (Jarr + 1) * th
+        out = []
+        for t in T:
+            b = np.exp(-(E - E.min()) / t) * w
+            Z = b.sum(); m1 = (b * E).sum() / Z; m2 = (b * E ** 2).sum() / Z
+            out.append((m2 - m1 ** 2) / t ** 2)
+        return np.array(out)
+    # panel 1: normal and equilibrium hydrogen
+    a = ax[0]
+    T = np.logspace(np.log10(10), np.log10(3000), 500)
+    th, tv = 85.3, 6332.0
+    Je = list(range(0, 40, 2)); Jo = list(range(1, 41, 2))
+    Cpara = rot_var(T, th, Je, np.array([2 * j + 1 for j in Je], float))
+    Cortho = rot_var(T, th, Jo, np.array([2 * j + 1 for j in Jo], float))
+    Jall = list(range(0, 40))
+    weq = np.array([(2 * j + 1) * (1 if j % 2 == 0 else 3) for j in Jall], float)
+    Ceq = rot_var(T, th, Jall, weq)
+    vib = Ein(tv / T)
+    a.semilogx(T, 1.5 + 0.25 * Cpara + 0.75 * Cortho + vib, color=BLUE, lw=2.2, label='normal H2 (ortho:para = 3:1 frozen)')
+    a.semilogx(T, 1.5 + Ceq + vib, color=ORANGE, lw=1.5, ls='--', label='equilibrium H2')
+    for yv, lab in [(1.5, 'translation only, 3/2'), (2.5, '+ rotation, 5/2'), (3.5, '+ vibration, 7/2')]:
+        a.axhline(yv, color=GREY, ls=':', lw=1)
+        a.text(11, yv + 0.05, lab, fontsize=8, color=INK)
+    a.set_xlabel('temperature T (K)'); a.set_ylabel('C_V / R')
+    a.set_title('Molecular hydrogen: rotation and vibration freeze out'); a.legend(fontsize=8, loc='lower right')
+    a.set_ylim(1.2, 4.0)
+    # panel 2: Einstein function
+    a = ax[1]
+    tt = np.linspace(0.02, 2.0, 400)
+    a.plot(tt, Ein(1 / tt), color=BLUE, lw=2, label='E(x) = x^2 e^x / (e^x - 1)^2,  x = Theta_v / T')
+    a.plot(tt, 1 - 1 / (12 * tt ** 2), color=GREY, ls='--', lw=1, label='high-T expansion 1 - x^2/12')
+    a.axhline(1, color=INK, lw=0.8, ls=':')
+    pts = [(300 / 3374, 'N2, 300 K: 0.0017', GREEN), (1000 / 3374, 'N2, 1000 K: 0.418', RED), (300 / 960.2, 'CO2 bend, 300 K: 0.453', ORANGE)]
+    for t0, lab, col in pts:
+        a.plot([t0], [Ein(1 / t0)], 'o', color=col, label=lab)
+    a.set_ylim(0, 1.1); a.set_xlim(0, 2)
+    a.set_xlabel('T / Theta_v'); a.set_ylabel('C_vib / R')
+    a.set_title('Vibrational heat capacity (Einstein function)'); a.legend(fontsize=8, loc='lower right')
+    # panel 3: Cp of N2
+    a = ax[2]
+    T = np.linspace(250, 2200, 400)
+    Rg = 8.314462618
+    a.plot(T, Rg * (3.5 + Ein(3374.0 / T)), color=BLUE, lw=2, label='model: 7/2 R + R E(3374 K / T)')
+    a.axhline(3.5 * Rg, color=GREY, ls=':', label='rigid rotor 7/2 R = 29.10')
+    a.axhline(4.5 * Rg, color=GREY, ls='--', label='classical equipartition 9/2 R = 37.41')
+    Td = [300, 500, 600, 800, 1000, 1500, 2000]; Cd = [29.12, 29.58, 30.11, 31.43, 32.70, 34.85, 36.04]
+    a.errorbar(Td, Cd, yerr=0.15, fmt='s', color=RED, ms=5, capsize=3, label='tabulated values (JANAF, approx.)')
+    a.set_xlabel('temperature T (K)'); a.set_ylabel('C_p (J mol^-1 K^-1)')
+    a.set_title('Nitrogen: vibration thaws above ~500 K'); a.legend(fontsize=8, loc='upper left')
+    a.set_ylim(28, 38.5)
+    plt.tight_layout()
+    save('XS01-1-ideal-gas-heat-capacity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
