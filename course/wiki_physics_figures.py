@@ -46141,6 +46141,35 @@ def _xl31():
     plt.tight_layout()
     save('XL31-1-inertial-circle')
 
+@fig('XJ66-1-superweak')
+def _xj66():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    a.plot([0, 1], [1, 1], color=BLUE, lw=3); a.text(0.3, 1.08, 'K0  (S = +1)', fontsize=10)
+    a.plot([2, 3], [1, 1], color=RED, lw=3); a.text(2.2, 1.08, 'anti-K0  (S = -1)', fontsize=10)
+    a.annotate('', xy=(2, 1.0), xytext=(1, 1.0), arrowprops=dict(arrowstyle='<->', lw=1.5))
+    a.text(1.05, 0.88, 'weak, 2nd order: Re M12', fontsize=8)
+    a.annotate('', xy=(2, 0.7), xytext=(1, 0.7), arrowprops=dict(arrowstyle='<->', lw=1.5, color=GREEN, ls='--'))
+    a.text(1.05, 0.58, 'superweak, Delta S = 2: Im M12', fontsize=8, color=GREEN)
+    a.plot([0.5, 2.5], [0.25, 0.25], color='gray', lw=2); a.text(0.5, 0.12, 'K_S, K_L split by Delta m = 3.5e-15 GeV', fontsize=8)
+    a.set_xlim(-0.2, 3.3); a.set_ylim(0, 1.3); a.axis('off'); a.set_title('Neutral kaon two-state system')
+    names = ['strong', 'electromagnetic', 'weak (G_F m_p^2)', 'milliweak', 'superweak']
+    vals = [1, 7.3e-3, 1.0e-5, 1e-8, 1e-15]
+    ax[1].barh(range(5), vals, left=1e-17, color=[BLUE, BLUE, BLUE, 'gray', RED])
+    ax[1].set_xscale('log'); ax[1].set_xlim(1e-17, 3); ax[1].set_yticks(range(5)); ax[1].set_yticklabels(names, fontsize=8)
+    ax[1].invert_yaxis(); ax[1].set_xlabel('relative strength (order of magnitude)'); ax[1].set_title('Interaction strengths')
+    yrs = [1988, 1993, 1993, 1999, 2001, 2002, 2011]
+    vals = [3.3, 2.3, 0.74, 2.8, 1.53, 1.47, 1.97]
+    errs = [1.1, 0.65, 0.59, 0.41, 0.26, 0.22, 0.30]
+    labs = ['NA31 88', 'NA31 93', 'E731 93', 'KTeV 99', 'NA48 01', 'NA48 02', 'KTeV 11']
+    ax[2].errorbar(range(7), vals, yerr=errs, fmt='o', color=BLUE, capsize=3)
+    ax[2].axhline(0, color=RED, label='superweak: 0')
+    ax[2].axhspan(1.66 - 0.23, 1.66 + 0.23, color=GREEN, alpha=0.25, label='world average 1.66 +- 0.23')
+    ax[2].set_xticks(range(7)); ax[2].set_xticklabels(labs, rotation=40, fontsize=7)
+    ax[2].set_ylabel('Re(eps\'/eps)  x 1000'); ax[2].set_title('Direct CP violation'); ax[2].legend(fontsize=7)
+    plt.tight_layout()
+    save('XJ66-1-superweak')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3924,3 +3924,7 @@ Status: proposed, not yet edited.
 ## 965. Круг инерции
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 966. Сверхслабое взаимодействие
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
