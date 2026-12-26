@@ -4413,3 +4413,7 @@ Status: proposed, not yet edited.
 - The sentence on electroweak baryon-number violation ("appears through the Adler–Bell–Jackiw anomaly of the group") omits the group, SU(2)_L.
 - Instantons are said to be classified by "the third 3-sphere group"; this should read the third homotopy group π₃ of the gauge group.
 - Status: proposed, not yet edited.
+
+## 1077. Self-adjoint operator
+- No errors found.
+- Status: proposed, not yet edited.

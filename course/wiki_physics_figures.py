@@ -50895,6 +50895,31 @@ def _l2014():
     plt.tight_layout()
     save('L2014-1-chiral-anomaly')
 
+@fig('L5011-1-self-adjoint-operator')
+def _l5011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(0, 2*np.pi, 200)
+    for n in range(-2, 3):
+        a.plot(th, th + 2*np.pi*n, color=BLUE, lw=2)
+    a.axvline(0, color=GREY, ls=':', lw=1); a.axvline(np.pi, color=GREY, ls=':', lw=1)
+    a.text(0.1, 12.6, 'periodic, theta = 0', fontsize=8); a.text(np.pi + 0.1, -11, 'antiperiodic, theta = pi', fontsize=8)
+    a.set_xlabel('extension parameter theta'); a.set_ylabel('eigenvalues p_n = theta + 2 pi n')
+    a.set_title('Momentum on [0, 1]: a family of spectra')
+    a = ax[1]
+    x = np.linspace(0, 4, 200)
+    a.semilogy(x, np.exp(-x), color=GREEN, lw=2, label='exp(-x): in L^2(0, inf), n+ = 1')
+    a.semilogy(x, np.exp(x), color=RED, lw=2, label='exp(+x): not in L^2, n- = 0')
+    a.set_xlabel('x'); a.set_ylabel('solution of P* f = +/- i f'); a.set_title('Half-line: unequal deficiency indices')
+    a.legend(fontsize=8)
+    a = ax[2]
+    for al, col in [(-1, BLUE), (-2, RED)]:
+        a.plot(x, np.exp(al*x), color=col, lw=2, label="alpha = %d: f'(0) = alpha f(0), E = %d" % (al, -al**2))
+    a.set_xlabel('x'); a.set_ylabel('bound state f(x) = exp(alpha x)'); a.set_title('Robin extensions of -d^2/dx^2 on [0, inf)')
+    a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5011-1-self-adjoint-operator')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
