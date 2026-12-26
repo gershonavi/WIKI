@@ -49765,6 +49765,48 @@ def _l2003():
     plt.tight_layout()
     save('L2003-1-cosmology')
 
+@fig('L5003-1-kerr-metric')
+def _l5003():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    chi = np.linspace(0, 0.9999, 400)
+    def isco(c, s):
+        z1 = 1 + (1 - c**2)**(1/3)*((1 + c)**(1/3) + (1 - c)**(1/3))
+        z2 = np.sqrt(3*c**2 + z1**2)
+        return 3 + z2 - s*np.sqrt((3 - z1)*(3 + z1 + 2*z2))
+    a = ax[0]
+    a.plot(chi, 1 + np.sqrt(1 - chi**2), color=BLUE, lw=2, label='outer horizon r+')
+    a.plot(chi, 1 - np.sqrt(1 - chi**2), color=BLUE, ls='--', label='inner horizon r-')
+    a.plot(chi, 2 + 0*chi, color=ORANGE, label='static limit (equator) = 2M')
+    a.plot(chi, isco(chi, 1), color=RED, label='ISCO prograde')
+    a.plot(chi, isco(chi, -1), color=GREEN, label='ISCO retrograde')
+    a.set_xlabel('spin a / M'); a.set_ylabel('r / M'); a.set_title('Characteristic radii (Boyer-Lindquist r)')
+    a.legend(fontsize=8)
+    a = ax[1]
+    sp = 0.9
+    th = np.linspace(0, 2*np.pi, 600)
+    rp, rm = 1 + np.sqrt(1 - sp**2), 1 - np.sqrt(1 - sp**2)
+    rE = 1 + np.sqrt(1 - sp**2*np.cos(th)**2)
+    X = lambda r: np.sqrt(r**2 + sp**2)*np.sin(th)
+    Z = lambda r: r*np.cos(th)
+    a.fill(X(rE), Z(rE), color=ORANGE, alpha=0.3, label='ergosphere')
+    a.fill(X(rp), Z(rp), color='white')
+    a.plot(X(rE), Z(rE), color=ORANGE)
+    a.plot(X(rp), Z(rp), color=BLUE, lw=2, label='outer horizon')
+    a.plot(X(rm), Z(rm), color=BLUE, ls='--', label='inner horizon')
+    a.plot([-sp, sp], [0, 0], 'o', color=RED, ms=6, label='ring singularity (radius a)')
+    a.set_aspect('equal'); a.set_xlim(-2.6, 2.6); a.set_ylim(-2, 2)
+    a.set_xlabel('x / M'); a.set_ylabel('z / M'); a.set_title('Meridional cut, a = 0.9 M'); a.legend(fontsize=7, loc='lower right')
+    a = ax[2]
+    E = np.sqrt(1 - 2/(3*isco(chi, 1)))
+    a.plot(chi, 100*(1 - E), color=RED, lw=2, label='accretion efficiency 1 - E_ISCO')
+    rpp = 1 + np.sqrt(1 - chi**2)
+    a.plot(chi, 100*(1 - np.sqrt(rpp/2)), color=BLUE, lw=2, label='Penrose limit 1 - M_irr / M')
+    a.plot([0, 0.9, 1], [5.72, 15.6, 42.3], 'o', color=INK, ms=5)
+    a.set_xlabel('spin a / M'); a.set_ylabel('percent of rest mass'); a.set_title('Energy that can be released')
+    a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5003-1-kerr-metric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

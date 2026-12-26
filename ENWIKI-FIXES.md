@@ -4277,3 +4277,7 @@ Status: proposed, not yet edited.
 - The Cheng (2005) and Baumann (2022) references carry the same ISBN, 978-0-19-852957-6, which cannot be right for both.
 - The "biophysical cosmology" paragraph states that life is inherent to the universe "and therefore frequent" as fact, without a source.
 - Status: proposed, not yet edited.
+
+## 1050. Kerr metric
+- In the section on the Kerr interior (maximally extended solution), the factor e^{2π} is described as "about 500"; e^{2π} ≈ 535.
+- Status: proposed, not yet edited.
