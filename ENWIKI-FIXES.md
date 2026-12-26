@@ -4068,3 +4068,7 @@ Status: proposed, not yet edited.
 ## 1001. Дираковская потенциальная гребёнка
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1002. Свободный нейтрон
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

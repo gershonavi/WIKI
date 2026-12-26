@@ -47281,6 +47281,47 @@ def _xq02():
     plt.tight_layout()
     save('XQ02-1-dirac-comb')
 
+@fig('XP03-1-free-neutron')
+def _xp03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    me_ = 0.51099895; W0 = 1.29333236 / me_
+    W = np.linspace(1 + 1e-6, W0, 500); p = np.sqrt(W**2 - 1)
+    eta = W / (137.036 * p); F = 2 * np.pi * eta / (1 - np.exp(-2 * np.pi * eta))
+    sp0 = p * W * (W0 - W)**2; sp = sp0 * F
+    Tk = (W - 1) * me_ * 1e3
+    norm = np.trapezoid(sp, Tk) if hasattr(np, 'trapezoid') else np.trapz(sp, Tk)
+    ax[0].plot(Tk, sp / norm * 1e3, color=BLUE, lw=2, label='with Coulomb (Fermi) function')
+    ax[0].plot(Tk, sp0 / norm * 1e3, color=RED, ls='--', lw=1.5, label='no Coulomb correction')
+    ax[0].axvline(782.3, color='gray', ls=':'); ax[0].text(770, 0.9, 'endpoint 782 keV', rotation=90, ha='right', fontsize=8)
+    ax[0].set_xlabel('electron kinetic energy (keV)'); ax[0].set_ylabel('probability per MeV')
+    ax[0].set_title('Electron spectrum of n -> p e antineutrino'); ax[0].legend(fontsize=8, loc='upper right')
+    bottle = [('Serebrov 2005', 878.5, 0.76), ('Pichlmaier 2010', 880.7, 1.77), ('Steyerl 2012', 882.5, 2.05),
+              ('Arzumanov 2015', 880.2, 1.2), ('Serebrov 2018', 881.5, 0.92), ('Pattie 2018 (UCNtau)', 877.7, 0.81),
+              ('Ezhov 2018', 878.3, 1.89), ('UCNtau 2021', 877.75, 0.36), ('UCNtau 2025', 877.82, 0.30)]
+    beam = [('Byrne 1996', 889.2, 4.8), ('Yue 2013', 887.7, 2.25)]
+    y = 0; names = []
+    for n, v, e in bottle:
+        ax[1].errorbar(v, y, xerr=e, fmt='o', color=BLUE, capsize=3); names.append(n); y += 1
+    for n, v, e in beam:
+        ax[1].errorbar(v, y, xerr=e, fmt='s', color=RED, capsize=3); names.append(n); y += 1
+    ax[1].axvspan(878.3 - 0.4, 878.3 + 0.4, color=BLUE, alpha=0.2, label='PDG average of bottle data 878.3(4) s')
+    ax[1].axvspan(879.3 - 0.9, 879.3 + 0.9, color=GREEN, alpha=0.15, label='SM from g_A and V_ud: 879.3(9) s')
+    ax[1].errorbar([], [], xerr=[], fmt='o', color=BLUE, label='bottle (UCN storage)')
+    ax[1].errorbar([], [], xerr=[], fmt='s', color=RED, label='beam (proton counting)')
+    ax[1].set_yticks(range(len(names))); ax[1].set_yticklabels(names, fontsize=7.5); ax[1].set_xlim(872, 898); ax[1].set_ylim(-1, y + 2.6)
+    ax[1].set_xlabel('neutron lifetime (s)'); ax[1].set_title('Beam-bottle discrepancy (about 4 sigma)')
+    ax[1].legend(fontsize=7, loc='upper left')
+    v = np.linspace(0, 9, 300); mn = 1.67492749804e-27; eV = 1.602176634e-19
+    E = 0.5 * mn * v**2 / eV * 1e9
+    ax[2].plot(v, E, color='k', lw=2, label='kinetic energy m v^2 / 2')
+    for n, V, c in [('58Ni 343 neV', 343, RED), ('Be 250 neV', 250, ORANGE), ('Fe 209 neV', 209, GREEN), ('Cu 171 neV', 171, BLUE), ('Al 54 neV', 54, 'gray')]:
+        ax[2].axhline(V, color=c, ls='--', lw=1.2); ax[2].text(0.2, V + 6, n, fontsize=8, color=c)
+    ax[2].set_xlabel('neutron speed (m/s)'); ax[2].set_ylabel('energy (neV)')
+    a2 = ax[2].twinx(); a2.set_ylim(np.array(ax[2].get_ylim()) / 102.52); a2.set_ylabel('height a neutron can climb (m), 102.5 neV/m')
+    ax[2].set_title('Ultracold neutrons: reflected when E < V_F'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XP03-1-free-neutron')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
