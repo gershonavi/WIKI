@@ -49,13 +49,12 @@ axiom chiO2_bar : (⟨4.20e-8, 4.47e-8⟩ : Bar).mem chiO2
 /-- Curie law, molar susceptibility, with `p2 = g² S(S+1)`. -/
 def curie (p2 T : ℝ) : ℝ := mu0 * NA * p2 * muB ^ 2 / (3 * kB * T)
 
-lemma prod_bounds : 1.2566370e-6 * 9.27400e-24 ^ 2 < mu0 * muB ^ 2 ∧
-    mu0 * muB ^ 2 < 1.2566371e-6 * 9.27402e-24 ^ 2 := by
+lemma prod_bounds : 1.2566370e-6 * 9.27399e-24 ^ 2 < mu0 * muB ^ 2 ∧
+    mu0 * muB ^ 2 < 1.2566371e-6 * 9.27403e-24 ^ 2 := by
   obtain ⟨a1, a2⟩ := mu0_bar
   obtain ⟨b1, b2⟩ := muB_bar
-  simp only [pm] at a1 a2 b1 b2
-  have hb1 : (9.27400e-24 : ℝ) ^ 2 < muB ^ 2 := sq_lt_sq' (by linarith) (by linarith)
-  have hb2 : muB ^ 2 < (9.27402e-24 : ℝ) ^ 2 := sq_lt_sq' (by linarith) (by linarith)
+  have hb1 : (9.27399e-24 : ℝ) ^ 2 < muB ^ 2 := sq_lt_sq' (by linarith) (by linarith)
+  have hb2 : muB ^ 2 < (9.27403e-24 : ℝ) ^ 2 := sq_lt_sq' (by linarith) (by linarith)
   have hm1 : (1.2566370e-6 : ℝ) < mu0 := by linarith
   have hm2 : mu0 < (1.2566371e-6 : ℝ) := by linarith
   constructor
@@ -69,13 +68,13 @@ theorem curie_triplet_within_error_bar : (⟨4.20e-8, 4.47e-8⟩ : Bar).mem (cur
   obtain ⟨p1, p2⟩ := prod_bounds
   rw [curie_eq]
   have hk : (0 : ℝ) < NA * 8 / (3 * kB * 293.15) := by unfold NA kB; norm_num
-  have l1 : NA * 8 / (3 * kB * 293.15) * (1.2566370e-6 * 9.27400e-24 ^ 2) <
+  have l1 : NA * 8 / (3 * kB * 293.15) * (1.2566370e-6 * 9.27399e-24 ^ 2) <
       NA * 8 / (3 * kB * 293.15) * (mu0 * muB ^ 2) := mul_lt_mul_of_pos_left p1 hk
   have l2 : NA * 8 / (3 * kB * 293.15) * (mu0 * muB ^ 2) <
-      NA * 8 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27402e-24 ^ 2) := mul_lt_mul_of_pos_left p2 hk
-  have e1 : (4.28e-8 : ℝ) < NA * 8 / (3 * kB * 293.15) * (1.2566370e-6 * 9.27400e-24 ^ 2) := by
+      NA * 8 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27403e-24 ^ 2) := mul_lt_mul_of_pos_left p2 hk
+  have e1 : (4.28e-8 : ℝ) < NA * 8 / (3 * kB * 293.15) * (1.2566370e-6 * 9.27399e-24 ^ 2) := by
     unfold NA kB; norm_num
-  have e2 : NA * 8 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27402e-24 ^ 2) < (4.30e-8 : ℝ) := by
+  have e2 : NA * 8 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27403e-24 ^ 2) < (4.30e-8 : ℝ) := by
     unfold NA kB; norm_num
   show (4.20e-8 : ℝ) ≤ _ ∧ _ ≤ (4.47e-8 : ℝ)
   constructor <;> linarith
@@ -85,8 +84,8 @@ theorem curie_doublet_outside_error_bar : ¬ (⟨4.20e-8, 4.47e-8⟩ : Bar).mem 
   rw [curie_eq]
   have hk : (0 : ℝ) < NA * 3 / (3 * kB * 293.15) := by unfold NA kB; norm_num
   have l2 : NA * 3 / (3 * kB * 293.15) * (mu0 * muB ^ 2) <
-      NA * 3 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27402e-24 ^ 2) := mul_lt_mul_of_pos_left p2 hk
-  have e2 : NA * 3 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27402e-24 ^ 2) < (1.62e-8 : ℝ) := by
+      NA * 3 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27403e-24 ^ 2) := mul_lt_mul_of_pos_left p2 hk
+  have e2 : NA * 3 / (3 * kB * 293.15) * (1.2566371e-6 * 9.27403e-24 ^ 2) < (1.62e-8 : ℝ) := by
     unfold NA kB; norm_num
   rintro ⟨h, _⟩
   have h' : (4.20e-8 : ℝ) ≤ NA * 3 / (3 * kB * 293.15) * (mu0 * muB ^ 2) := h
@@ -117,17 +116,25 @@ theorem gap_value : 192.3 < (5000 : ℝ) / (1 + 5000 * 0.001 / 0.2) ∧
     (5000 : ℝ) / (1 + 5000 * 0.001 / 0.2) < 192.31 := by
   constructor <;> norm_num
 
-theorem inductances :
-    1.20e-3 < mu0 * (5000 / 26) * 100 ^ 2 * 1e-4 / 0.2 ∧ mu0 * (5000 / 26) * 100 ^ 2 * 1e-4 / 0.2 < 1.21e-3 ∧
-    31.4e-3 < mu0 * 5000 * 100 ^ 2 * 1e-4 / 0.2 ∧ mu0 * 5000 * 100 ^ 2 * 1e-4 / 0.2 < 31.5e-3 := by
+/-- Gapped core: `μ_eff = 5000/26`, `N = 100`, `A = 10⁻⁴ m²`, `l = 0.2 m`. -/
+theorem inductance_gapped :
+    1.20e-3 < mu0 * 5000 * 10000 * 1e-4 / (26 * 0.2) ∧ mu0 * 5000 * 10000 * 1e-4 / (26 * 0.2) < 1.21e-3 := by
   obtain ⟨a1, a2⟩ := mu0_bar
-  simp only [pm] at a1 a2
-  refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
+
+/-- Ungapped core, `μ_r = 5000`. -/
+theorem inductance_ungapped :
+    31.4e-3 < mu0 * 5000 * 10000 * 1e-4 / 0.2 ∧ mu0 * 5000 * 10000 * 1e-4 / 0.2 < 31.5e-3 := by
+  obtain ⟨a1, a2⟩ := mu0_bar
+  constructor
+  · rw [lt_div_iff₀ (by norm_num)]; nlinarith
+  · rw [div_lt_iff₀ (by norm_num)]; nlinarith
 
 theorem levitation_field_gradient :
     1369 < mu0 * 1000 * 9.81 / 9.0e-6 ∧ mu0 * 1000 * 9.81 / 9.0e-6 < 1371 := by
   obtain ⟨a1, a2⟩ := mu0_bar
-  simp only [pm] at a1 a2
   constructor
   · rw [lt_div_iff₀ (by norm_num)]; nlinarith
   · rw [div_lt_iff₀ (by norm_num)]; nlinarith
