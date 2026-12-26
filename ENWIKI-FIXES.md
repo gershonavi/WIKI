@@ -4573,3 +4573,9 @@ Status: proposed, not yet edited.
 ## 1110. Kinetic theory of gases
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1111. Grand Unified Theory
+- Section "Doublet–triplet splitting problem": the text says SU(5) and SO(10) predict a coloured Higgs triplet "with a very small mass"; the problem is the opposite — the triplet partner of the light Higgs doublet must be superheavy (near the GUT scale) to avoid rapid proton decay, while the doublet must stay light, and the theories give no natural reason for the splitting.
+- The proton-lifetime figures of 6×10³⁹ and 1.4×10³⁶ years are calculated theoretical upper values, but the wording ("maximum upper limit") reads as if they were experimental limits.
+- The group described as 4×4 quaternionic matrices is called Sp(8) and, in the same sentence, Sp(4) "in the article symplectic group"; one naming convention should be used.
+- Status: proposed, not yet edited.

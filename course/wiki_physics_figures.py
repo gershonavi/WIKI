@@ -52121,6 +52121,31 @@ def _l5022():
     plt.tight_layout()
     save('L5022-1-kinetic-theory-of-gases')
 
+
+@fig('L2018-1-gut')
+def _l2018():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mZ = 91.19
+    t = np.linspace(0, np.log(1e18 / mZ), 400); lg = np.log10(mZ * np.exp(t))
+    inv0 = [59.0, 29.6, 8.47]
+    for k, (bs, ttl) in enumerate([((41 / 10, -19 / 6, -7.0), 'Standard Model: no common point'), ((33 / 5, 1.0, -3.0), 'MSSM: unification near 2e16 GeV')]):
+        for i, (c, lab) in enumerate([(RED, '1/alpha_1'), (GREEN, '1/alpha_2'), (BLUE, '1/alpha_3')]):
+            ax[k].plot(lg, inv0[i] - bs[i] / (2 * np.pi) * t, color=c, lw=2, label=lab)
+        ax[k].set_xlabel('log10(mu / GeV)'); ax[k].set_ylabel('inverse coupling'); ax[k].set_title(ttl)
+        ax[k].set_ylim(0, 62); ax[k].legend(fontsize=8)
+    ax[1].axvline(np.log10(2e16), color='gray', ls=':')
+    M = np.logspace(14, 17, 200)
+    tau = M ** 4 / ((1 / 25) ** 2 * 0.938 ** 5) * 6.582e-25 / 3.156e7
+    ax[2].loglog(M, tau, color=BLUE, lw=2, label='estimate M_X^4 / (alpha_G^2 m_p^5), alpha_G = 1/25')
+    ax[2].axhline(2.4e34, color=RED, ls='--', label='Super-Kamiokande: tau(p -> e+ pi0) > 2.4e34 yr')
+    ax[2].axhspan(1e28, 2.4e34, color=RED, alpha=0.08)
+    ax[2].plot([1e15], [1.8e31], 'ko'); ax[2].annotate('minimal SU(5), M_X ~ 1e15', (1e15, 1.8e31), textcoords='offset points', xytext=(8, -12), fontsize=8)
+    ax[2].plot([2e16], [2.9e36], 's', color=GREEN); ax[2].annotate('SUSY scale 2e16', (2e16, 2.9e36), textcoords='offset points', xytext=(-90, 8), fontsize=8)
+    ax[2].set_xlabel('mass of the X, Y bosons (GeV)'); ax[2].set_ylabel('proton lifetime (years)')
+    ax[2].set_title('Proton decay (order of magnitude)'); ax[2].legend(fontsize=7, loc='upper left'); ax[2].set_ylim(1e28, 1e42)
+    plt.tight_layout()
+    save('L2018-1-gut')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
