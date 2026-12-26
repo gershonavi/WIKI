@@ -4583,3 +4583,7 @@ Status: proposed, not yet edited.
 ## 1112. Virasoro algebra
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1113. Opacity
+- No errors found.
+- Status: proposed, not yet edited.

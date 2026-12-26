@@ -52183,6 +52183,32 @@ def _l1013():
     plt.tight_layout()
     save('L1013-1-virasoro')
 
+@fig('L5015-1-opacity')
+def _l5015():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    tau = np.linspace(0, 6, 300)
+    a.plot(tau, np.exp(-tau), color=BLUE, lw=2, label='I / I0 = exp(-tau)')
+    a.plot([1, np.log(100)], [np.exp(-1), 0.01], 'o', color=RED, label='tau = 1: 36.8 %;  tau = 4.6: 1 %')
+    a.set_xlabel('optical depth tau'); a.set_ylabel('transmitted fraction'); a.set_title('Attenuation law'); a.legend(fontsize=8)
+    a = ax[1]
+    T = np.logspace(5.5, 8, 200)
+    kr = (T/1e6)**-3.5
+    a.loglog(T, kr, color=RED, lw=2, label='Kramers: proportional to T^-3.5 (arb.)')
+    a.loglog(T, 0.34/0.34*0.2*np.ones_like(T), color=BLUE, lw=2, label='electron scattering: constant')
+    a.loglog(T, kr + 0.2, color=INK, lw=1, ls='--', label='sum')
+    a.set_xlabel('temperature (K), fixed density'); a.set_ylabel('opacity (relative units)')
+    a.set_title('Which process dominates'); a.legend(fontsize=8)
+    a = ax[2]
+    x = np.linspace(0.01, 15, 500)
+    B = x**3/(np.exp(x) - 1)
+    dB = x**4*np.exp(x)/(np.exp(x) - 1)**2
+    a.plot(x, B/B.max(), color=BLUE, lw=2, label='Planck weight B_nu')
+    a.plot(x, dB/dB.max(), color=RED, lw=2, label='Rosseland weight dB_nu/dT')
+    a.set_xlabel('h nu / k T'); a.set_ylabel('normalised weight'); a.set_title('Weights of the mean opacities'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5015-1-opacity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
