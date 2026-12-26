@@ -51649,6 +51649,47 @@ def _l4008():
     plt.tight_layout()
     save('L4008-1-positronium')
 
+@fig('L4009-1-scattering')
+def _l4009():
+    from scipy.special import spherical_jn, spherical_yn
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: Rutherford vs hard sphere
+    th = np.linspace(5, 180, 500); t = np.radians(th)
+    K = 2 * 79 * 1.44 / (4 * 5.0)        # fm, alpha 5 MeV on gold
+    ax[0].semilogy(th, K**2 / np.sin(t / 2)**4 / 100, color=RED, lw=2, label='Rutherford: 5 MeV alpha on gold')
+    ax[0].semilogy(th, np.full_like(th, 7.0**2 / 4 / 100), color=BLUE, lw=2, ls='--', label='classical hard sphere, a = 7 fm')
+    ax[0].plot([90], [K**2 / 0.25 / 100], 'ko'); ax[0].text(95, 7, '90 deg: 5.2 b/sr', fontsize=8)
+    ax[0].set_xlabel('scattering angle (deg)'); ax[0].set_ylabel('d sigma / d Omega (barn/sr)')
+    ax[0].set_title('Differential cross sections'); ax[0].legend(fontsize=8)
+    # panel 2: Rayleigh -> Mie -> geometric (anomalous diffraction for water droplets)
+    x = np.logspace(-1.5, 2.5, 500); m = 1.33
+    rho = 2 * x * (m - 1)
+    Qad = 2 - 4 / rho * np.sin(rho) + 4 / rho**2 * (1 - np.cos(rho))
+    Qr = 8 / 3 * x**4 * ((m**2 - 1) / (m**2 + 2))**2
+    sm = x < 1.0; lg = x > 0.8
+    ax[1].loglog(x[sm], Qr[sm], color=BLUE, lw=2, label='Rayleigh (x << 1): Q = (8/3) x^4 |(m^2-1)/(m^2+2)|^2')
+    ax[1].loglog(x[lg], Qad[lg], color=RED, lw=2, label='anomalous diffraction (x >> 1), m = 1.33')
+    ax[1].axhline(2, color='0.5', lw=0.8, ls=':'); ax[1].text(60, 2.4, 'Q -> 2', fontsize=8)
+    for xx, lab in [(0.1, 'Rayleigh'), (3, 'Mie'), (100, 'geometric')]:
+        ax[1].text(xx, 2e-5, lab, ha='center', fontsize=9)
+    ax[1].set_xlabel('size parameter x = pi D / lambda'); ax[1].set_ylabel('efficiency Q = sigma / (pi D^2 / 4)')
+    ax[1].set_title('Scattering by a sphere: three regimes'); ax[1].legend(fontsize=7, loc='upper left')
+    ax[1].set_ylim(1e-5, 20)
+    # panel 3: quantum hard sphere, partial waves
+    ka = np.linspace(0.02, 12, 600); sig = np.zeros_like(ka)
+    for l in range(0, 40):
+        d = np.arctan(spherical_jn(l, ka) / spherical_yn(l, ka))
+        sig += 4 * np.pi / ka**2 * (2 * l + 1) * np.sin(d)**2
+    ax[2].plot(ka, sig / np.pi, color=RED, lw=2, label='partial-wave sum, l = 0..39')
+    ax[2].plot(ka, 4 * np.sin(ka)**2 / ka**2, color=BLUE, lw=1.4, ls='--', label='s-wave only: 4 sin^2(ka)/(ka)^2')
+    ax[2].axhline(4, color='0.5', lw=0.8, ls=':'); ax[2].axhline(2, color='0.5', lw=0.8, ls=':')
+    ax[2].axhline(1, color=GREEN, lw=1.2, label='classical value pi a^2')
+    ax[2].set_xlabel('k a'); ax[2].set_ylabel('sigma / (pi a^2)')
+    ax[2].set_title('Quantum hard sphere: 4 pi a^2 at low energy, 2 pi a^2 at high'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(0, 4.5)
+    plt.tight_layout()
+    save('L4009-1-scattering')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

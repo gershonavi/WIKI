@@ -4513,3 +4513,9 @@ Status: proposed, not yet edited.
 - Section "Natural occurrence": the quoted fractions of positron fates (about 60 % direct annihilation, 10 % para-positronium, 30 % ortho-positronium quenched by pick-off, 0.5 % ortho-positronium self-annihilation) add up to 100.5 %; the rounding should be stated or the numbers adjusted.
 - Section "Energy states": in the reduced-mass formula the positron mass is written m_p, a symbol that normally denotes the proton mass; m_e+ (or simply m_e for both particles) would avoid confusion.
 - Status: proposed, not yet edited.
+
+## 1098. Scattering
+- Section "Electromagnetic scattering": "scattering by spheres larger than the Rayleigh range is therefore usually known as Mie scattering" — "Rayleigh range" is a Gaussian-beam term (the distance over which a beam stays focused); the intended meaning is the Rayleigh regime (size parameter well below 1).
+- References: Newton's letter on light and colours is cited as published in 1665 in Philosophical Transactions; the "New Theory about Light and Colors" appeared in Philosophical Transactions in 1672 (vol. 6, pp. 3075–3087). The journal itself began in 1665.
+- References: Rutherford's 1911 paper is cited as "The Scattering of α and β rays by Matter and the Structure of the Atom"; the published title is "The scattering of α and β particles by matter and the structure of the atom" (Philosophical Magazine 21, 669).
+- Status: proposed, not yet edited.
