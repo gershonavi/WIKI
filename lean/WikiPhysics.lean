@@ -1147,3 +1147,4 @@ import WikiPhysics.HighTcSuperconductivity
 import WikiPhysics.FizeauExperiment
 import WikiPhysics.RicciTensor
 import WikiPhysics.Piezoelectricity
+import WikiPhysics.CyclotronFrequency
