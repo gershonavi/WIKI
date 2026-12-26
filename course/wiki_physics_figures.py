@@ -44736,6 +44736,28 @@ def _xn01():
     plt.tight_layout()
     save('XN01-1-delta-doping')
 
+@fig('XJ56-1-theta-tau')
+def _xj56():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mK, mp = 493.677, 139.570
+    rng = np.random.default_rng(2)
+    Q = mK - 3*mp
+    T1 = rng.uniform(0, Q, 40000); T2 = rng.uniform(0, Q, 40000); T3 = Q - T1 - T2
+    ok = T3 > 0
+    T1, T2, T3 = T1[ok], T2[ok], T3[ok]
+    p1, p2, p3 = [np.sqrt(T*(T + 2*mp)) for T in (T1, T2, T3)]
+    ok = (p3 <= p1 + p2) & (p3 >= np.abs(p1 - p2))
+    ax[0].plot(T1[ok][:5000], T2[ok][:5000], '.', ms=1.5, color=BLUE)
+    ax[0].set_xlabel('T(pi+ 1) (MeV)'); ax[0].set_ylabel('T(pi+ 2) (MeV)'); ax[0].set_title('Dalitz plot, J^P = 0- (uniform phase space)')
+    ax[1].bar(['K -> pi+ pi0 (theta)', 'K -> pi+ pi+ pi- (tau)', "K -> pi+ pi0 pi0 (tau')"], [219.130, 74.967, 84.153], color=[GREEN, RED, BLUE])
+    ax[1].set_ylabel('Q (MeV)'); ax[1].set_title('Released kinetic energy'); ax[1].tick_params(axis='x', labelsize=8)
+    lab = ['mu nu', 'pi+ pi0', 'pi+ pi+ pi-', 'pi0 e nu', 'pi0 mu nu', 'pi+ pi0 pi0']
+    br = [63.56, 20.67, 5.583, 5.07, 3.352, 1.760]
+    ax[2].barh(lab, br, color=['gray', GREEN, RED, 'gray', 'gray', BLUE])
+    ax[2].set_xlabel('branching fraction (%)'); ax[2].set_title('K+ decay modes (PDG)')
+    plt.tight_layout()
+    save('XJ56-1-theta-tau')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
