@@ -44510,6 +44510,31 @@ def _xk31():
     plt.tight_layout()
     save('XK31-1-gantmakher-effect')
 
+@fig('XL16-1-electron-paradoxes')
+def _xl16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = np.logspace(-17, -12, 300); re = 2.818e-15
+    U = 0.5 * 0.511 * re / R
+    ax[0].loglog(R, U, color=RED, lw=2, label='field energy of a charged shell')
+    ax[0].axhline(0.511, color=BLUE, ls='--', label='m c^2 = 0.511 MeV')
+    ax[0].axvline(re / 2, color='gray', ls=':'); ax[0].text(re / 2 * 1.2, 1e2, 'R = r_e / 2', fontsize=8)
+    ax[0].set_xlabel('radius of the charged sphere (m)'); ax[0].set_ylabel('self-energy (MeV)'); ax[0].set_title('Self-energy diverges as R -> 0'); ax[0].legend(fontsize=8)
+    t = np.linspace(-3, 3, 300)
+    ax[1].plot(t, np.exp(t), color=RED, lw=2, label='runaway: a = a0 exp(t / tau0), no force')
+    F = np.where(t > 0, 1.0, 0.0)
+    pre = np.where(t < 0, np.exp(t), 1.0)
+    ax[1].plot(t, F, color='k', ls='--', label='force switched on at t = 0')
+    ax[1].plot(t, pre, color=BLUE, lw=2, label='pre-acceleration solution')
+    ax[1].set_ylim(0, 3); ax[1].set_xlabel('t / tau0  (tau0 = 6.3e-24 s)'); ax[1].set_ylabel('acceleration (arb.)')
+    ax[1].set_title('Abraham-Lorentz equation'); ax[1].legend(fontsize=8)
+    names = ['proton charge radius (0.84 fm)', 'classical radius r_e (2.82 fm)', 'Compton wavelength / 2 pi (386 fm)', 'Bohr radius (52 918 fm)', 'upper bound on electron size (~1e-3 fm)']
+    vals = [0.84, 2.818, 386.16, 52918, 1e-3]
+    ax[2].barh(range(5), np.log10(vals), color=[GREEN, RED, BLUE, 'purple', 'gray'])
+    ax[2].set_yticks(range(5)); ax[2].set_yticklabels(names, fontsize=8); ax[2].set_xlabel('log10(length / fm)')
+    ax[2].set_title('Length scales of the electron')
+    plt.tight_layout()
+    save('XL16-1-electron-paradoxes')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
