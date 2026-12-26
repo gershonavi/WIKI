@@ -17,7 +17,7 @@ constants (`K₁`, `M_s`) are handbook inputs.
 
 namespace WikiPhysics.AnisotropyField
 
-theorem effective_field (K Ms H θ μ0 : ℝ) (hM : μ0 * Ms ≠ 0) :
+theorem effective_field (K Ms H θ μ0 : ℝ) (hμ : μ0 ≠ 0) (hM : Ms ≠ 0) :
     K * θ ^ 2 + 1 / 2 * (μ0 * Ms) * H * θ ^ 2 = 1 / 2 * (μ0 * Ms) * (H + 2 * K / (μ0 * Ms)) * θ ^ 2 := by
   field_simp; ring
 
@@ -27,15 +27,14 @@ theorem stability (h : ℝ) :
   have h2 := (Real.hasDerivAt_sin 0).const_mul (2 * h)
   have := h1.sub h2
   convert this using 1
-  · funext θ; ring
-  · simp
+  simp
 
 theorem cobalt :
     0.63 < 2 * 4.5e5 / (1.79 / (4 * Real.pi * 1e-7)) ∧ 2 * 4.5e5 / (1.79 / (4 * Real.pi * 1e-7)) < 0.64 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have e : 2 * 4.5e5 / (1.79 / (4 * Real.pi * 1e-7)) = Real.pi * (2 * 4.5e5 * 4 * 1e-7 / 1.79) := by
-    field_simp; ring
+    first | (field_simp; ring) | field_simp
   rw [e]; constructor <;> nlinarith
 
 theorem switching_45 (c : ℝ) (hc : c ^ 3 = 1 / 2) : (2 * c) ^ 3 = 4 := by
