@@ -51358,6 +51358,48 @@ def _l4005():
     plt.tight_layout()
     save('L4005-1-split-ring')
 
+@fig('L1009-1-t-symmetry')
+def _l1009():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    t = np.linspace(0, 10, 600)
+    g = 0.3; w = 2.0
+    x = np.exp(-g * t / 2) * np.cos(w * t)
+    a.plot(t, x, color=BLUE, lw=2, label='damped oscillator x(t): m x\'\' = -k x - b x\'')
+    a.plot(t, x[::-1], color=RED, lw=1.5, ls='--', label='time-reversed film x(T - t): amplitude grows')
+    a.plot(t, np.cos(w * t) * 0.15 - 1.55, color=GREEN, lw=1.5, label='undamped (shifted down): reversal is also a solution')
+    a.set_xlabel('t (s)'); a.set_ylabel('x (arb.)'); a.set_ylim(-1.9, 1.6)
+    a.set_title('Friction breaks time-reversal symmetry'); a.legend(fontsize=7.5, loc='upper right')
+    b = ax[1]
+    rng = np.random.default_rng(3)
+    N = 100; steps = 2000
+    left = N; hist = [left]
+    for _ in range(steps):
+        if rng.random() < left / N:
+            left -= 1
+        else:
+            left += 1
+        hist.append(left)
+    hist = np.array(hist) / N
+    b.plot(hist, color=BLUE, lw=1, label='Ehrenfest urn, N = 100 (one random run)')
+    tt = np.arange(steps + 1)
+    b.plot(tt, 0.5 + 0.5 * (1 - 2 / N) ** tt, color=RED, lw=2, label='mean: 1/2 + (1/2)(1 - 2/N)^t')
+    b.axhline(0.5, color='gray', ls=':')
+    b.text(900, 0.85, 'chance to find all 100 in the left half\nat a random moment: 2^-100 = 7.9e-31', fontsize=8,
+           bbox=dict(fc='white', ec='gray'))
+    b.set_xlabel('steps'); b.set_ylabel('fraction of balls in the left urn'); b.set_ylim(0.2, 1.05)
+    b.set_title('Reversible rules, irreversible behaviour'); b.legend(fontsize=7.5, loc='lower right')
+    c = ax[2]
+    B = np.linspace(0, 1.0, 100)
+    muB = 0.05788  # meV / T
+    for E0, gf, col in [(0, 2.0, BLUE), (3, 1.2, GREEN), (6, 4.0, RED)]:
+        c.plot(B, E0 + 0.5 * gf * muB * B * 10, color=col, lw=2)
+        c.plot(B, E0 - 0.5 * gf * muB * B * 10, color=col, lw=2, label='Kramers doublet, g = %.1f' % gf)
+    c.set_xlabel('magnetic field B (T)'); c.set_ylabel('energy (meV, levels offset; splitting x10)')
+    c.set_title('Kramers degeneracy is lifted only by a T-odd field'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1009-1-t-symmetry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
