@@ -967,3 +967,4 @@ import WikiPhysics.UnipolarInduction
 import WikiPhysics.InversionLayer
 import WikiPhysics.Hyperhydrogen
 import WikiPhysics.BjorkenScaling
+import WikiPhysics.EHDAnalogy
