@@ -46817,6 +46817,33 @@ def _xj76():
     plt.tight_layout()
     save('XJ76-1-gyroturbulent')
 
+@fig('XJ77-1-venturi')
+def _xj77():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(0, 10, 500)
+    R = np.where(x < 2, 1.0, np.where(x < 4, 1.0 - 0.5*(x - 2)/2, np.where(x < 5, 0.5, np.where(x < 9, 0.5 + 0.5*(x - 5)/4, 1.0))))
+    b4 = R**4
+    p_ideal = 1 - (1/R**4 - 1)/(1/0.5**4 - 1)
+    loss = np.where(x < 5, 0, 0.15*np.clip((x - 5)/4, 0, 1))
+    ax0 = ax[0]
+    ax0.fill_between(x, R, 1.3, color='gray', alpha=0.3); ax0.fill_between(x, -R, -1.3, color='gray', alpha=0.3)
+    ax0.plot(x, R, color='black'); ax0.plot(x, -R, color='black')
+    ax0b = ax0.twinx()
+    ax0b.plot(x, p_ideal, color=BLUE, ls='--', label='ideal (Bernoulli)')
+    ax0b.plot(x, p_ideal - loss, color=RED, label='with 15% permanent loss')
+    ax0b.set_ylabel('(p - p_throat)/(p1 - p_throat)'); ax0b.legend(fontsize=7, loc='lower right')
+    ax0.set_xlabel('position (D)'); ax0.set_ylabel('radius / (D/2)'); ax0.set_title('Venturi tube and pressure profile')
+    dp = np.linspace(0, 50e3, 200)
+    A2 = np.pi*0.025**2
+    Q = 0.995*A2*np.sqrt(2*dp/(998*0.9375))
+    ax[1].plot(dp/1e3, Q*1e3, color=BLUE); ax[1].plot([20], [12.77], 'ko')
+    ax[1].set_xlabel('pressure difference (kPa)'); ax[1].set_ylabel('flow rate (L/s)'); ax[1].set_title('D = 100 mm, d = 50 mm, water')
+    b = np.linspace(0, 0.8, 200)
+    ax[2].plot(b, 1/np.sqrt(1 - b**4), color=GREEN); ax[2].plot([0.5], [1/np.sqrt(0.9375)], 'ko')
+    ax[2].set_xlabel('diameter ratio beta = d/D'); ax[2].set_ylabel('approach factor'); ax[2].set_title('Velocity-of-approach factor')
+    plt.tight_layout()
+    save('XJ77-1-venturi')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

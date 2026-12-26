@@ -4020,3 +4020,7 @@ Status: proposed, not yet edited.
 ## 989. Гиротурбулентная неустойчивость
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 990. Сопло Вентури
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
