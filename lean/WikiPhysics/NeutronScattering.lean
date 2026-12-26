@@ -80,7 +80,7 @@ theorem incoherent_within_error_bar : (pm 80.26 0.06).mem sigmaIncPred := by
 
 /-- Coherent length from the same inputs: `(3b₊ + b₋)/4`, between −3.75 and −3.74 fm. -/
 theorem coherent_from_free :
-    -3.75 < 2.001378 * (3 * 5.419 + (-23.748)) / 4 ∧ 2.001378 * (3 * 5.419 + (-23.748)) / 4 < (-3.74 : ℝ) := by
+    (-3.75 : ℝ) < 2.001378 * (3 * 5.419 + (-23.748)) / 4 ∧ 2.001378 * (3 * 5.419 + (-23.748)) / 4 < (-3.74 : ℝ) := by
   constructor <;> norm_num
 
 end WikiPhysics.NeutronScattering
