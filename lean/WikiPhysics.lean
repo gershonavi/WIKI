@@ -948,3 +948,4 @@ import WikiPhysics.RetardedPotential
 import WikiPhysics.ElectronTheoryMetals
 import WikiPhysics.AnisotropyField
 import WikiPhysics.ElectronParadoxes
+import WikiPhysics.GantmakherEffect
