@@ -1021,3 +1021,4 @@ import WikiPhysics.CoriolisWork
 import WikiPhysics.RayleighInflection
 import WikiPhysics.Hypomagnetism
 import WikiPhysics.ThermalStressConvection
+import WikiPhysics.TurbulentKineticEnergy
