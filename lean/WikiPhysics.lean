@@ -936,3 +936,4 @@ import WikiPhysics.SoundRefraction
 import WikiPhysics.PlasmaElectrodynamics
 import WikiPhysics.LandauDiamagnetism
 import WikiPhysics.WannierMottExciton
+import WikiPhysics.HelmholtzResonance
