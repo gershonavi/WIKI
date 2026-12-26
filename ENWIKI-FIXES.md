@@ -3868,3 +3868,7 @@ Status: proposed, not yet edited.
 ## 951. Инерционные колебания
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 952. Тепловой пробой
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -45667,6 +45667,35 @@ def _xl27():
     plt.tight_layout()
     save('XL27-1-inertial-oscillations')
 
+@fig('XN09-1-thermal-breakdown')
+def _xn09():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kB, E, T0, G0, al = 8.617333e-5, 0.5, 300.0, 1e-3, 0.01
+    G = lambda T: G0*np.exp(E/kB*(1/T0 - 1/T))
+    T = np.linspace(295, 345, 400)
+    ax[0].plot(T, al*(T - T0)*1000, color=INK, lw=2, label='heat removal alpha (T - T0)')
+    for U, col in [(6.0, GREEN), (7.76, RED), (9.0, BLUE)]:
+        ax[0].plot(T, U**2*G(T)*1000, color=col, ls='--', label='Joule heat U^2 G(T), U = %.2f V' % U)
+    ax[0].plot(317.36, al*17.36*1000, 'o', color=RED)
+    ax[0].set_ylim(0, 400); ax[0].set_xlabel('sample temperature T (K)'); ax[0].set_ylabel('power (mW)')
+    ax[0].set_title('Semenov diagram: E_a = 0.5 eV, T0 = 300 K'); ax[0].legend(fontsize=7, loc='upper left')
+    Ts = np.linspace(300.01, 420, 800)
+    U = np.sqrt(al*(Ts - T0)/G(Ts)); I = G(Ts)*U
+    ax[1].plot(U, I*1000, color=INK)
+    i = np.argmax(U)
+    ax[1].plot(U[i], I[i]*1000, 'o', color=RED); ax[1].text(U[i] - 3.2, I[i]*1000 + 10, 'U_c = 7.76 V', fontsize=8)
+    ax[1].set_xlabel('voltage U (V)'); ax[1].set_ylabel('current I (mA)')
+    ax[1].set_title('Steady-state current-voltage curve (S-shaped)')
+    a = np.linspace(0.01, 4, 400)
+    d = 2*a**2/np.cosh(a)**2; th = 2*np.log(np.cosh(a))
+    ax[2].plot(d, th, color=BLUE)
+    ax[2].axvline(0.878, color=RED, ls='--'); ax[2].text(0.6, 3.5, 'delta_c = 0.878', fontsize=8)
+    ax[2].plot(0.8785, 1.187, 'o', color=RED)
+    ax[2].set_xlabel('Frank-Kamenetskii parameter delta'); ax[2].set_ylabel('central temperature rise theta_m')
+    ax[2].set_title('Distributed (Fock) theory, plane slab'); ax[2].set_ylim(0, 6); ax[2].set_xlim(0, 1)
+    plt.tight_layout()
+    save('XN09-1-thermal-breakdown')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
