@@ -3712,3 +3712,7 @@ Status: proposed, not yet edited.
 ## 912. Парадоксы электрона
 - (ru.wikipedia) Source text not read; no corrections recorded.
 Status: proposed, not yet edited.
+
+## 913. Центробежный барьер
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -44535,6 +44535,29 @@ def _xl16():
     plt.tight_layout()
     save('XL16-1-electron-paradoxes')
 
+@fig('XJ54-1-centrifugal-barrier')
+def _xj54():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0.5, 15, 500); R = 6.0
+    V = np.where(r < R, -40.0, 0.0)
+    for l, c in [(0, 'gray'), (1, BLUE), (2, RED)]:
+        ax[0].plot(r, V + 0.576*l*(l + 1)*36/r**2, color=c, label=f'l = {l}')
+    ax[0].set_ylim(-45, 15); ax[0].axhline(0, color='black', lw=0.5)
+    ax[0].set_xlabel('r (fm)'); ax[0].set_ylabel('V_eff (MeV)'); ax[0].set_title('Neutron + nucleus (R = 6 fm)'); ax[0].legend(fontsize=8)
+    E = np.logspace(-6, 1, 300); x = np.sqrt(2*939.565*E)/197.327*R
+    ax[1].loglog(E, x, color='gray', label='P0 = kR')
+    ax[1].loglog(E, x**3/(1 + x**2), color=BLUE, label='P1')
+    ax[1].loglog(E, x**5/(9 + 3*x**2 + x**4), color=RED, label='P2')
+    ax[1].axvline(1e-6, color=GREEN, ls=':', label='1 eV')
+    ax[1].set_xlabel('neutron energy (MeV)'); ax[1].set_ylabel('penetrability'); ax[1].set_title('Barrier penetration factors'); ax[1].legend(fontsize=8)
+    rr = np.linspace(0.2, 5, 400)
+    for L, c in [(0.6, BLUE), (1.0, GREEN), (1.3, RED)]:
+        ax[2].plot(rr, -1/rr + L**2/(2*rr**2), color=c, label=f'L = {L}')
+    ax[2].set_ylim(-1.5, 1); ax[2].axhline(0, color='black', lw=0.5)
+    ax[2].set_xlabel('r (units GM mu^2 = 1)'); ax[2].set_ylabel('V_eff'); ax[2].set_title('Kepler problem: barrier keeps planets out'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ54-1-centrifugal-barrier')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
