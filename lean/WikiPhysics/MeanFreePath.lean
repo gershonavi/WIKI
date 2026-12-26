@@ -82,12 +82,10 @@ theorem mean_path_antideriv (l x : ℝ) (hl : l ≠ 0) :
     HasDerivAt (fun y => -(y + l) * Real.exp (-y / l)) (x / l * Real.exp (-x / l)) x := by
   have h1 : HasDerivAt (fun y => -y / l) (-1 / l) x := by
     simpa using ((hasDerivAt_id x).neg).div_const l
-  have h0 : HasDerivAt (fun y => -(y + l)) (-1) x := by
-    simpa using ((hasDerivAt_id x).add_const l).neg
+  have h0 : HasDerivAt (fun y => -(y + l)) (-1) x := ((hasDerivAt_id x).add_const l).neg
   have h2 := h0.mul h1.exp
   refine h2.congr_deriv ?_
-  field_simp
-  ring
+  first | (field_simp; ring) | field_simp | ring
 
 theorem suspension_formula (d Φ Q : ℝ) (hd : d ≠ 0) (hΦ : Φ ≠ 0) (hQ : Q ≠ 0) :
     1 / ((Φ / (Real.pi * d ^ 3 / 6)) * (Q * Real.pi * d ^ 2 / 4)) = 2 * d / (3 * Φ * Q) := by
