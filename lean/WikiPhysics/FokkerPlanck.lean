@@ -8,7 +8,7 @@ calculations (Stokes–Einstein, optical trap) with rounded inputs (ours): `T = 
 water viscosity `10⁻³ Pa s`, bead radius `0.5 μm`, trap stiffness `10⁻⁶ N/m`.
 
 * **Ornstein–Uhlenbeck stationary state**: for drift `μ(x) = −θx` and constant `D`, the
-  Gaussian `p(x) = exp(−θx²/(2D))` has `p'(x) = −(θx/D) p(x)` (checked with `HasDerivAt`), so
+  Gaussian `p(x) = exp((−θ/(2D)) x²)` has `p'(x) = −(θx/D) p(x)` (checked with `HasDerivAt`), so
   the probability current `J = μp − D p'` vanishes identically.
 * **Boltzmann form**: with `μ = −U'/γ`, `D = k_BT/γ`, the zero-current condition
   `μp = Dp'` is solved by `p' = −(U'/k_BT) p` (symbolic identity `μ/D = −U'/k_BT`).
@@ -22,15 +22,15 @@ namespace WikiPhysics.FokkerPlanck
 open WikiPhysics Real
 
 theorem ou_gaussian_deriv (θ D x : ℝ) (hD : D ≠ 0) :
-    HasDerivAt (fun x => Real.exp (-(θ * x ^ 2) / (2 * D)))
-      (-(θ * x / D) * Real.exp (-(θ * x ^ 2) / (2 * D))) x := by
-  have h := (((hasDerivAt_pow 2 x).const_mul θ).neg.div_const (2 * D)).exp
-  convert h using 1
+    HasDerivAt (fun x => Real.exp (-θ / (2 * D) * x ^ 2))
+      (-(θ * x / D) * Real.exp (-θ / (2 * D) * x ^ 2)) x := by
+  have h := ((hasDerivAt_pow 2 x).const_mul (-θ / (2 * D))).exp
+  refine h.congr_deriv ?_
   first
-    | (field_simp; ring)
-    | (simp; field_simp; ring)
     | (norm_num; field_simp; ring)
-    | (push_cast; field_simp; ring)
+    | (simp; field_simp; ring)
+    | (field_simp; ring)
+    | (norm_num; ring)
 
 theorem ou_zero_current (θ D x p : ℝ) (hD : D ≠ 0) :
     (-θ * x) * p - D * (-(θ * x / D) * p) = 0 := by
