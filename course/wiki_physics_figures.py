@@ -44262,6 +44262,24 @@ def _xm09():
     plt.tight_layout()
     save('XM09-1-helmholtz-resonance')
 
+@fig('XJ51-1-dirac-quantization')
+def _xj51():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2*np.pi, 25, endpoint=False)
+    for t in th:
+        ax[0].arrow(0.15*np.cos(t), 0.15*np.sin(t), 0.6*np.cos(t), 0.6*np.sin(t), head_width=0.04, color=BLUE, alpha=0.7)
+    ax[0].plot([0, 0], [-1.2, 0], color=RED, lw=3, label='Dirac string (flux g inward)')
+    ax[0].plot([0], [0], 'ko', ms=8)
+    ax[0].set_xlim(-1.2, 1.2); ax[0].set_ylim(-1.2, 1.2); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Monopole field B = g r / (4 pi r^3)'); ax[0].legend(fontsize=8, loc='upper left')
+    n = np.arange(-3, 4)
+    ax[1].stem(n, n*0.5, basefmt='gray')
+    ax[1].set_xlabel('n in q g = n h'); ax[1].set_ylabel('field angular momentum / hbar'); ax[1].set_title('L = q g / (4 pi) = n hbar / 2')
+    ax[2].bar(['alpha (electric)', 'alpha_g (Dirac monopole)'], [1/137.036, 34.26], color=[BLUE, RED])
+    ax[2].set_yscale('log'); ax[2].set_ylabel('coupling'); ax[2].set_title('alpha_g = 1/(4 alpha) = 34.3')
+    plt.tight_layout()
+    save('XJ51-1-dirac-quantization')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
