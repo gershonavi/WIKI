@@ -52091,6 +52091,36 @@ def _l5021():
     plt.tight_layout()
     save('L5021-1-kibble-balance')
 
+@fig('L5022-1-kinetic-theory-of-gases')
+def _l5022():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = 1.380649e-23; m = 28.0134*1.66053906660e-27
+    a = ax[0]
+    v = np.linspace(0, 1800, 500)
+    for T, col in [(100, BLUE), (300, GREEN), (1000, RED)]:
+        f = 4*np.pi*v**2*(m/(2*np.pi*k*T))**1.5*np.exp(-m*v**2/(2*k*T))
+        a.plot(v, f*1e3, color=col, lw=2, label='T = %d K' % T)
+    for val, lab, ls in [(422, 'most probable 422', ':'), (476, 'mean 476', '--'), (517, 'rms 517', '-.')]:
+        a.axvline(val, color=INK, ls=ls, lw=0.9, label=lab + ' m/s (300 K)')
+    a.set_xlabel('speed (m/s)'); a.set_ylabel('probability density (per km/s)'); a.set_title('Maxwell-Boltzmann speeds of N2'); a.legend(fontsize=7)
+    a = ax[1]
+    gases = ['He', 'Ne', 'Ar', 'N2', 'O2', 'CO']
+    meas = [12.5, 12.5, 12.5, 20.8, 21.0, 20.8]
+    pred = [12.47, 12.47, 12.47, 20.79, 20.79, 20.79]
+    x = np.arange(len(gases))
+    a.bar(x - 0.2, pred, 0.4, color=BLUE, label='equipartition: (3/2)R or (5/2)R')
+    a.bar(x + 0.2, meas, 0.4, color=RED, label='measured, room temperature (approx.)')
+    a.axhline(3.5*8.314, color=GREY, ls=':', lw=1, label='(7/2)R if vibration were active')
+    a.set_xticks(x); a.set_xticklabels(gases); a.set_ylabel('C_V (J / mol K)'); a.set_title('Heat capacities'); a.legend(fontsize=7, loc='upper left')
+    a = ax[2]
+    T = np.linspace(100, 600, 200); R = 8.314462618; M = 0.039948
+    a.plot(T, np.sqrt(5/3*R*T/M), color=BLUE, lw=2, label='gamma = 5/3 (monatomic)')
+    a.plot(T, np.sqrt(7/5*R*T/M), color=GREY, ls='--', lw=1.5, label='gamma = 7/5 (would be diatomic)')
+    a.errorbar([273.16], [307.8], yerr=[0.1], fmt='o', color=RED, capsize=4, label='measured, 273.16 K')
+    a.set_xlabel('T (K)'); a.set_ylabel('speed of sound in argon (m/s)'); a.set_title('Speed of sound in argon'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5022-1-kinetic-theory-of-gases')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
