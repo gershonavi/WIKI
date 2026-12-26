@@ -50014,6 +50014,46 @@ def _l3002():
     plt.tight_layout()
     save('L3002-1-plasma')
 
+@fig('L4002-1-permeability')
+def _l4002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    mu0 = 4e-7 * np.pi
+    Ms, Ha = 1.7e6, 300.0
+    H = np.linspace(1, 3000, 1500)
+    B = mu0 * (H + Ms * np.tanh(H / Ha))
+    a0 = ax[0]; a1 = a0.twinx()
+    a0.plot(H, B, color=BLUE, lw=2, label='B(H), soft iron model')
+    a0.set_xlabel('H (A/m)'); a0.set_ylabel('B (T)', color=BLUE)
+    mur = B / (mu0 * H)
+    mud = np.gradient(B, H) / mu0
+    a1.plot(H, mur, color=RED, lw=2, label='relative permeability B/(mu0 H)')
+    a1.plot(H, mud, color=GREEN, lw=1.6, ls='--', label='incremental dB/dH / mu0')
+    a1.set_ylabel('relative permeability'); a1.set_ylim(0, 6500)
+    a0.set_title('Ferromagnet: mu depends on the operating point')
+    l1, n1 = a0.get_legend_handles_labels(); l2, n2 = a1.get_legend_handles_labels()
+    a0.legend(l1 + l2, n1 + n2, fontsize=8, loc='center right')
+    # panel 2: gapped core
+    g = np.logspace(-6, -2, 300); l = 0.2
+    for mr, col in [(5000, RED), (2000, BLUE), (100, GREEN)]:
+        ax[1].loglog(g * 1e3, mr / (1 + mr * g / l), color=col, lw=2, label='core mu_r = %d' % mr)
+    ax[1].plot([1.0], [5000 / 26], 'ko'); ax[1].text(1.15, 230, 'mu_r = 5000, 1 mm gap:\nmu_eff = 192', fontsize=8)
+    ax[1].loglog(g * 1e3, l / g, color='0.5', ls=':', lw=1.2, label='gap-dominated limit l/g')
+    ax[1].set_xlabel('air gap g (mm), core path l = 200 mm'); ax[1].set_ylabel('effective permeability')
+    ax[1].set_title('An air gap controls the effective permeability'); ax[1].legend(fontsize=8)
+    ax[1].set_ylim(10, 1e4)
+    # panel 3: Curie law for oxygen
+    T = np.linspace(60, 400, 300)
+    NA, kB, muB = 6.02214076e23, 1.380649e-23, 9.2740100657e-24
+    chi = lambda p2: mu0 * NA * p2 * muB**2 / (3 * kB * T) * 1e8
+    ax[2].plot(T, chi(8.0), color=RED, lw=2, label='Curie law, S = 1 (triplet O2)')
+    ax[2].plot(T, chi(3.0), color=BLUE, lw=2, ls='--', label='Curie law, S = 1/2')
+    ax[2].errorbar([293.15], [4.334], yerr=[0.13], fmt='ko', capsize=4, label='measured, gas at 293 K')
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('molar susceptibility (1e-8 m^3/mol)')
+    ax[2].set_title('Paramagnetism of oxygen: chi = C / T'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(0, 22)
+    plt.tight_layout()
+    save('L4002-1-permeability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

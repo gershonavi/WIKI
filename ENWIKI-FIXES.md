@@ -4304,3 +4304,9 @@ Status: proposed, not yet edited.
 - Section on electrodes and ionization: "...while the cathode (negative electrode) pulls the nucleus." The cathode attracts the positive ions (atoms that have lost electrons), not bare nuclei.
 - References: the citation of von Engel's book gives the place of publication as "Kiribati: Clarendon Press". Clarendon Press is in Oxford; the place should read "Oxford".
 - Status: proposed, not yet edited.
+
+## 1055. Permeability (electromagnetism)
+- Table "Values for some common materials", row "Austenitic stainless steel": the relative permeability is given as 1.003–1.05, but the absolute permeability as 1.260×10^-6 – 8.8×10^-6 H/m. The upper value 8.8×10^-6 H/m corresponds to μr ≈ 7, not 1.05 (μ0 × 1.05 ≈ 1.32×10^-6 H/m).
+- Same table, row "Sapphire": χ = −2.1×10^-7 implies μr = 1 + χ = 0.99999979, but the table gives 0.99999976.
+- Same table, row "Water": χ = −8.0×10^-6; the commonly tabulated SI volume susceptibility of water at room temperature is about −9.0×10^-6 (molar −12.97×10^-6 cm^3/mol in Gaussian units, × 4π / 18.07 cm^3/mol). Should be checked against the cited source.
+- Status: proposed, not yet edited.
