@@ -4561,3 +4561,7 @@ Status: proposed, not yet edited.
 - Crystal-class lists: the non-polar piezoelectric classes are printed as "4", "6", "42m", "62m", which coincide with polar classes; the overbars are missing (they should read 4̄, 6̄, 4̄2m, 6̄m2).
 - The claimed step-up ratio of piezoelectric transformers ("more than 1,000:1") carries a "citation needed" tag.
 - Status: proposed, not yet edited.
+
+## 1108. Active galactic nucleus
+- No errors found.
+- Status: proposed, not yet edited.

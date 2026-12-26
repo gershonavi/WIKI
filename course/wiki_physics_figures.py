@@ -52030,6 +52030,36 @@ def _l1011():
     plt.tight_layout()
     save('L1011-1-piezoelectricity')
 
+@fig('L5020-1-active-galactic-nucleus')
+def _l5020():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.radians(np.linspace(0.1, 90, 400))
+    for g, col in [(2, GREEN), (5, BLUE), (10, RED)]:
+        b = np.sqrt(1 - 1/g**2)
+        a.plot(np.degrees(th), b*np.sin(th)/(1 - b*np.cos(th)), color=col, lw=2, label='gamma = %d (max = %.1f)' % (g, b*g))
+    a.axhline(1, color=GREY, ls=':', lw=1)
+    a.set_xlabel('angle to line of sight (degrees)'); a.set_ylabel('apparent speed / c'); a.set_title('Superluminal motion'); a.legend(fontsize=8)
+    a = ax[1]
+    G, c, s = 6.674e-11, 2.998e8, 5.670e-8
+    M = 1e8*1.989e30; Md = 1.989e30/3.156e7
+    rg = G*M/c**2
+    r = np.logspace(np.log10(6.05), 4, 300)*rg
+    T = (3*G*M*Md/(8*np.pi*s*r**3)*(1 - np.sqrt(6*rg/r)))**0.25
+    a.loglog(r/rg, T, color=BLUE, lw=2, label='thin disc, M = 1e8 Msun, 1 Msun / yr')
+    a.loglog([10], [1.53e5], 'o', color=RED, label='r = 10 GM/c^2: T ~ 1.5e5 K (no inner-edge factor)')
+    a.set_xlabel('r / (G M / c^2)'); a.set_ylabel('T (K)'); a.set_title('Accretion-disc temperature'); a.legend(fontsize=8)
+    a = ax[2]
+    aa, e_ = 1031.0, 0.88
+    E = np.linspace(0, 2*np.pi, 400)
+    x = aa*(np.cos(E) - e_); y = aa*np.sqrt(1 - e_**2)*np.sin(E)
+    a.plot(x, y, color=BLUE, lw=2, label='S2 orbit (a = 1031 au, e = 0.88, approx.)')
+    a.plot([0], [0], '*', color=INK, ms=14, label='Sgr A*: a^3 / T^2 = 4.25e6 Msun')
+    a.set_aspect('equal'); a.set_xlabel('x (au)'); a.set_ylabel('y (au)'); a.set_title('Weighing the Milky Way black hole')
+    a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L5020-1-active-galactic-nucleus')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
