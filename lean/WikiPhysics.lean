@@ -1090,3 +1090,4 @@ import WikiPhysics.TwoDimElectronGas
 import WikiPhysics.SemiconductorDoping
 import WikiPhysics.PlasmaPhysics
 import WikiPhysics.MagneticPermeability
+import WikiPhysics.EulerEquationsFluid
