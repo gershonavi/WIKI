@@ -44710,6 +44710,32 @@ def _xm12():
     plt.tight_layout()
     save('XM12-1-specific-acoustic-impedance')
 
+@fig('XN01-1-delta-doping')
+def _xn01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e, eps0, hb, me = 1.602176634e-19, 8.8541878188e-12, 1.054571817e-34, 9.1093837e-31
+    m = 0.067*me
+    def levels(N):
+        F = e*N/(2*12.9*eps0)
+        return F, [((3*np.pi/4)*(n + 0.5)*hb*e*F/np.sqrt(2*m))**(2/3)/e for n in range(4)]
+    F, Es = levels(5e16)
+    z = np.linspace(-15e-9, 15e-9, 400)
+    ax[0].plot(z*1e9, F*abs(z), color=INK, label='unscreened V-shaped well, N = 5e12 cm^-2')
+    for n, En in enumerate(Es):
+        zz = En/F
+        ax[0].plot([-zz*1e9, zz*1e9], [En, En], color=[BLUE, GREEN, ORANGE, RED][n], label='E_%d = %.0f meV' % (n, En*1000))
+    ax[0].set_ylim(0, 0.5); ax[0].set_xlabel('z (nm)'); ax[0].set_ylabel('energy (eV)'); ax[0].set_title('GaAs:Si delta layer, WKB subbands'); ax[0].legend(fontsize=7)
+    zz = np.linspace(-20, 20, 400)
+    for L, col in [(0.5, BLUE), (2.0, GREEN), (5.0, RED)]:
+        ax[1].plot(zz, np.exp(-zz**2/(4*L**2))/np.sqrt(4*np.pi*L**2), color=col, label='diffusion length sqrt(Dt) = %g nm' % L)
+    ax[1].set_xlabel('z (nm)'); ax[1].set_ylabel('dopant density per nm (normalised to 1)'); ax[1].set_title('A delta layer spreads as a Gaussian'); ax[1].legend(fontsize=8)
+    N = np.logspace(15.5, 17.5, 100)
+    for n, col in enumerate([BLUE, GREEN, ORANGE]):
+        ax[2].loglog(N*1e-4, [levels(x)[1][n]*1000 for x in N], color=col, label='E_%d' % n)
+    ax[2].set_xlabel('sheet density (cm^-2)'); ax[2].set_ylabel('subband energy (meV)'); ax[2].set_title('E_n ~ N^(2/3) (unscreened estimate)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XN01-1-delta-doping')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

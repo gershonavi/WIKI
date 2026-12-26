@@ -3740,3 +3740,7 @@ Status: proposed, not yet edited.
 ## 919. Удельное акустическое сопротивление
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 920. Дельта-легирование
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
