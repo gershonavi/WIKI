@@ -51981,6 +51981,55 @@ def _l5019():
     plt.tight_layout()
     save('L5019-1-cyclotron-frequency')
 
+@fig('L1011-1-piezoelectricity')
+def _l1011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    # 2D toy: hexagonal ring of alternating + and - ions, before and after compression along y
+    ang = np.deg2rad(np.arange(6) * 60 + 30)
+    q = np.array([1, -1, 1, -1, 1, -1])
+    for shift, s, lab in [(-1.6, 0.0, 'unstrained: P = 0'), (1.6, 0.25, 'compressed along y: P != 0')]:
+        x = np.cos(ang); y = np.sin(ang) * (1 - s)
+        # non-affine internal relaxation: the ions on the compressed axis move further inward (toy)
+        if s > 0:
+            y = y - 0.12 * np.sign(np.sin(ang)) * (np.abs(np.sin(ang)) > 0.6)
+        xs = x + shift
+        a.plot(np.r_[xs, xs[0]], np.r_[y, y[0]], color='gray', lw=1)
+        for xi, yi, qi in zip(xs, y, q):
+            a.plot(xi, yi, 'o', ms=14, color=RED if qi > 0 else BLUE)
+            a.text(xi, yi, '+' if qi > 0 else '-', ha='center', va='center', color='white', fontsize=11)
+        Py = np.sum(q * y)
+        if abs(Py) > 1e-6:
+            a.annotate('', xy=(shift, 0.6 * np.sign(Py)), xytext=(shift, -0.2 * np.sign(Py)), arrowprops=dict(arrowstyle='->', lw=2.5, color=GREEN))
+            a.text(shift + 0.15, 0.3, 'P', color=GREEN, fontsize=11)
+        a.text(shift, -1.45, lab, ha='center', fontsize=9)
+    a.annotate('', xy=(1.6, 1.05), xytext=(1.6, 1.45), arrowprops=dict(arrowstyle='->', lw=1.5))
+    a.annotate('', xy=(1.6, -0.95), xytext=(1.6, -1.3), arrowprops=dict(arrowstyle='->', lw=1.5))
+    a.set_xlim(-3, 3); a.set_ylim(-1.7, 1.6); a.set_aspect('equal'); a.axis('off')
+    a.set_title('Toy picture: strain shifts charge centres in a non-centrosymmetric cell', fontsize=10)
+    b = ax[1]
+    mats = ['quartz\nd11', 'AlN\nd33', 'ZnO\nd33', 'PVDF\n|d33|', 'BaTiO3\nd33', 'PZT-5A\nd33', 'PZT-5H\nd33', 'PMN-PT\nd33']
+    vals = [2.3, 5.5, 12, 25, 190, 374, 593, 2000]
+    cols = [GREEN, GREEN, GREEN, ORANGE, BLUE, BLUE, BLUE, RED]
+    b.bar(range(len(vals)), vals, color=cols)
+    b.set_yscale('log'); b.set_xticks(range(len(vals))); b.set_xticklabels(mats, fontsize=8)
+    for i, v in enumerate(vals):
+        b.text(i, v * 1.15, '%g' % v, ha='center', fontsize=8)
+    b.set_ylabel('piezoelectric coefficient d (pC/N), typical'); b.set_ylim(1, 6000)
+    b.set_title('Typical d coefficients (order of magnitude)')
+    c = ax[2]
+    F = np.linspace(0, 2000, 100)
+    e0 = 8.8541878188e-12
+    C = 4.5 * e0 * 1e-4 / 0.01
+    for d, col in [(2.2e-12, 'gray'), (2.3e-12, BLUE), (2.4e-12, 'gray')]:
+        c.plot(F, d * F / C / 1e3, color=col, lw=2 if col == BLUE else 1, ls='-' if col == BLUE else ':',
+               label='d = %.1f pC/N' % (d * 1e12))
+    c.plot([2000], [2.3e-12 * 2000 / C / 1e3], 'ko'); c.annotate('2 kN: 11.5 kV', (2000, 11.55), textcoords='offset points', xytext=(-90, 5), fontsize=9)
+    c.set_xlabel('force on a 1 cm quartz cube (N)'); c.set_ylabel('open-circuit voltage (kV)')
+    c.set_title('Direct effect: V = d F / C, C = eps A / t'); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L1011-1-piezoelectricity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

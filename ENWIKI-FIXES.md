@@ -4555,3 +4555,9 @@ Status: proposed, not yet edited.
 ## 1106. Cyclotron motion
 - The derivation paragraph states that "the period is the reciprocal of the cyclotron frequency" while the formula given is for the angular frequency ω = qB/m; the period is 2π/ω (it is the reciprocal only of the ordinary frequency f = ω/2π).
 - Status: proposed, not yet edited.
+
+## 1107. Piezoelectricity
+- Section "Mechanism"/examples: the quartz-cube example converts 2 kN to "500 lbf"; 2 kN is about 450 lbf (2000 N / 4.448 N per lbf = 449.6 lbf).
+- Crystal-class lists: the non-polar piezoelectric classes are printed as "4", "6", "42m", "62m", which coincide with polar classes; the overbars are missing (they should read 4̄, 6̄, 4̄2m, 6̄m2).
+- The claimed step-up ratio of piezoelectric transformers ("more than 1,000:1") carries a "citation needed" tag.
+- Status: proposed, not yet edited.
