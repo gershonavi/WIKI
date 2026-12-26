@@ -953,3 +953,4 @@ import WikiPhysics.CentrifugalBarrier
 import WikiPhysics.IoffeEffect
 import WikiPhysics.ThermoacousticRefrigerator
 import WikiPhysics.TransverseField
+import WikiPhysics.SpecificAcousticImpedance
