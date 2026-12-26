@@ -46706,6 +46706,28 @@ def _xj74():
     plt.tight_layout()
     save('XJ74-1-turbulent-kinetic-energy')
 
+@fig('XL39-1-gromeka-lamb')
+def _xl39():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0, 0.1, 200); W = 10.0
+    ax[0].plot(r * 100, W**2 * r / 1, color=BLUE, lw=2, label='grad(v^2/2) = Omega^2 r')
+    ax[0].plot(r * 100, 2 * W**2 * r, color=RED, lw=2, label='Lamb vector v x omega = 2 Omega^2 r')
+    ax[0].plot(r * 100, -W**2 * r, color=GREEN, lw=2, label='(v.grad)v = -Omega^2 r (centripetal)')
+    ax[0].axhline(0, color='k', lw=0.6); ax[0].set_xlabel('r (cm)'); ax[0].set_ylabel('radial component (m/s^2)')
+    ax[0].set_title('Solid-body rotation, Omega = 10 /s'); ax[0].legend(fontsize=8)
+    rr = np.linspace(-0.1, 0.1, 200)
+    ax[1].fill_between(rr * 100, -0.05, W**2 * rr**2 / (2 * 9.81) * 100, color=BLUE, alpha=0.4)
+    ax[1].plot(rr * 100, W**2 * rr**2 / (2 * 9.81) * 100, color=BLUE, lw=2)
+    ax[1].text(-9, 4.6, 'rise 5.1 cm at r = 10 cm', fontsize=8)
+    ax[1].set_xlabel('r (cm)'); ax[1].set_ylabel('free surface height (cm)'); ax[1].set_title("Newton's bucket: paraboloid")
+    rr2 = np.linspace(0.01, 3, 300); a = 1.0
+    H_rankine = np.where(rr2 < a, (rr2 / a)**2 - 1, 0 * rr2)
+    ax[2].plot(rr2, np.where(rr2 < a, rr2 / a, a / rr2), color=BLUE, lw=2, label='Rankine vortex speed')
+    ax[2].plot(rr2, H_rankine, color=RED, lw=2, label='Bernoulli constant H - H_inf (units v_max^2)')
+    ax[2].axvline(a, color='gray', ls=':'); ax[2].set_xlabel('r / a'); ax[2].set_title('H varies only where omega != 0'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL39-1-gromeka-lamb')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4004,3 +4004,7 @@ Status: proposed, not yet edited.
 ## 985. Энергия турбулентности
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 986. Уравнение Громеки — Лэмба
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

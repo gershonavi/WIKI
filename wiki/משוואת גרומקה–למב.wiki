@@ -1,0 +1,42 @@
+'''משוואת גרומקה–למב''' (ברוסית: '''Уравнение Громеки — Лэмба'''; באנגלית: '''Lamb's form of the momentum equation''' או '''Gromeka–Lamb equation''') היא צורה של משוואת התנע של זורם — [[משוואות אוילר (דינמיקת זורמים)|משוואת אוילר]] או [[משוואות נאוויה–סטוקס|נאוויה–סטוקס]] — שבה התאוצה ההסעתית מפוצלת לגרדיאנט של [[אנרגיה קינטית|האנרגיה הקינטית]] ולאיבר שמכיל את ה[[ערבוליות]] במפורש:
+:<math>\frac{\partial\mathbf v}{\partial t} + \nabla\frac{v^2}{2} - \mathbf v\times\boldsymbol\omega = -\frac{\nabla p}{\rho} + \mathbf f\;(+\nu\nabla^2\mathbf v),\qquad\boldsymbol\omega = \nabla\times\mathbf v.</math>
+הצורה הוצעה ב-1881 בידי הפיזיקאי הרוסי איפוליט גרומקה (Громека) מקאזאן, ובאופן עצמאי בידי [[הוראס למב]] ב-1878–1879 בספרו על הידרודינמיקה. הווקטור <math>\mathbf l = \boldsymbol\omega\times\mathbf v</math> נקרא '''וקטור למב'''. הצורה הזו נוחה במיוחד, כי היא מראה מיד מתי אפשר לבצע אינטגרציה של משוואת התנע: מקבלים ממנה את [[עקרון ברנולי|משוואת ברנולי]] לאורך קווי זרם ולאורך קווי מערבולת, את [[אינטגרל קושי–לגראנז']] לזרימות פוטנציאליות, ואת התנאים של [[זרימת בלטרמי]] (שבה המהירות מקבילה לערבוליות). גרומקה גם חקר לראשונה זרימות שבהן וקטור למב מתאפס — "זרימות בורגיות".
+
+[[קובץ:XL39-1-gromeka-lamb.svg|ממוזער|900px|משמאל: בסיבוב קשיח במהירות 10 s⁻¹, הרכיבים הרדיאליים של שני האיברים במשוואה: <math>\nabla(v^2/2) = \Omega^2r</math> ווקטור למב <math>2\Omega^2r</math>; ההפרש הוא התאוצה הצנטריפטלית <math>-\Omega^2r</math>. במרכז: פני השטח של מים בדלי מסתובב (פרבולואיד), לפי הדוגמה בערך. מימין: במערבולת רנקין, קבוע ברנולי משתנה רק בליבה, שבה יש ערבוליות.]]
+
+== גזירה ==
+'''צעד 1 — הזהות הווקטורית.''' לכל שדה מהירות:
+:<math>(\mathbf v\cdot\nabla)\mathbf v = \nabla\frac{v^2}{2} - \mathbf v\times(\nabla\times\mathbf v).</math>
+'''בדיקה בשני ממדים:''' עם <math>\mathbf v = (u, w)</math> ו-<math>\omega = w_x - u_y</math>. רכיב x: <math>uu_x + wu_y = (uu_x + ww_x) - w(w_x - u_y)</math>, כלומר <math>\partial_x(v^2/2) - w\omega</math>; ו-<math>(\mathbf v\times\boldsymbol\omega)_x = w\omega</math>. רכיב y: <math>uw_x + ww_y = (uu_y + ww_y) + u(w_x - u_y) = \partial_y(v^2/2) + u\omega</math>, ו-<math>(\mathbf v\times\boldsymbol\omega)_y = -u\omega</math>. שני הרכיבים מתאימים.
+'''צעד 2 — הצבה.''' מציבים את הזהות בתאוצה <math>D\mathbf v/Dt = \partial_t\mathbf v + (\mathbf v\cdot\nabla)\mathbf v</math> במשוואת התנע, ומקבלים את משוואת גרומקה–למב.
+'''צעד 3 — עם כוחות פוטנציאליים וזורם ברוטרופי.''' אם <math>\mathbf f = -\nabla\Pi</math> ו-<math>\nabla p/\rho = \nabla\mathcal P</math> (כאשר <math>\mathcal P = \int dp/\rho</math>), נגדיר את '''פונקציית ברנולי''' <math>H = v^2/2 + \mathcal P + \Pi</math>, ומקבלים את הצורה הקומפקטית
+:<math>\frac{\partial\mathbf v}{\partial t} - \mathbf v\times\boldsymbol\omega = -\nabla H.</math>
+
+== תוצאות ==
+* '''ברנולי לאורך קווי זרם ומערבולת:''' בזרימה סטציונרית, <math>\nabla H = \mathbf v\times\boldsymbol\omega</math>. וקטור זה ניצב גם ל-<math>\mathbf v</math> וגם ל-<math>\boldsymbol\omega</math> (ברכיבים: <math>\mathbf v\cdot(\mathbf v\times\boldsymbol\omega) = 0</math>). לכן H קבוע לאורך כל קו זרם ולאורך כל קו מערבולת — אבל יכול להשתנות ביניהם. המשטחים H = קבוע ("משטחי למב") מכילים את שתי משפחות הקווים.
+* '''זרימה פוטנציאלית:''' כש-<math>\boldsymbol\omega = 0</math>, <math>\mathbf v = \nabla\varphi</math> ו-<math>\nabla(\partial_t\varphi + H) = 0</math>: אינטגרל קושי–לגראנז', ו-H קבוע בכל הזורם בזרימה סטציונרית.
+* '''זרימות בלטרמי:''' כש-<math>\boldsymbol\omega\parallel\mathbf v</math> (וקטור למב אפס), H קבוע בכל הזורם גם כשיש ערבוליות. דוגמאות: זרימות ABC, וזרימות בורגיות בצינורות (גרומקה, 1881).
+* '''ערבוליות מהמשוואה:''' לקיחת רוטור של המשוואה מבטלת את <math>\nabla H</math> ונותנת את משוואת הערבוליות של הלמהולץ (ראו [[הלמהולציאן]]).
+
+== דוגמאות מחושבות ==
+'''סיבוב קשיח.''' <math>\mathbf v = \Omega r\hat\phi</math>, <math>\boldsymbol\omega = 2\Omega\hat z</math>. אז <math>\nabla(v^2/2) = \Omega^2r\,\hat r</math>, ו-<math>\mathbf v\times\boldsymbol\omega = (\Omega r\hat\phi)\times(2\Omega\hat z) = 2\Omega^2r\,\hat r</math>. התאוצה <math>(\mathbf v\cdot\nabla)\mathbf v = \Omega^2r\hat r - 2\Omega^2r\hat r = -\Omega^2r\,\hat r</math> — התאוצה הצנטריפטלית, כצפוי. מאזן הכוחות הרדיאלי נותן <math>dp/dr = \rho\Omega^2r</math>, ועם הכבידה — פני שטח בצורת [[פרבולואיד]], <math>z = \Omega^2r^2/2g</math> ("הדלי של ניוטון"). '''דוגמה:''' <math>\Omega = 10</math> s⁻¹ (95 סיבובים לדקה), ברדיוס 10 ס"מ: <math>z = 100\times0.01/19.62 = 0.051</math> מ' — המים בדופן גבוהים ב-5.1 ס"מ מאשר במרכז. כאן H אינו קבוע: <math>H = p/\rho + v^2/2 + gz</math> גדל מהציר החוצה, כי הקווים בעלי ערבוליות.
+'''מערבולת רנקין.''' מחוץ לליבה הזרימה חסרת ערבוליות, ו-H קבוע; בתוך הליבה (סיבוב קשיח) H יורד לכיוון המרכז, ובמרכז <math>H - H_\infty = -v_{\max}^2</math>. מכאן ירידת הלחץ במרכז: <math>p_\infty - p_c = \rho v_{\max}^2</math> — לרוח של 60 מ'/שנייה, כ-4,300 Pa (ראו [[קו מערבולת]]).
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/GromekaLamb.lean GromekaLamb.lean]. '''אין בקובץ אקסיומה ניסיונית''': מוכחות זהויות ומוכח החשבון. מוכחים: שני הרכיבים של הזהות <math>(\mathbf v\cdot\nabla)\mathbf v = \nabla(v^2/2) - \mathbf v\times\boldsymbol\omega</math> בשני ממדים (עם הנגזרות החלקיות כסמלים); ש-<math>\mathbf v\cdot(\mathbf v\times\boldsymbol\omega) = 0</math>; שבסיבוב קשיח התאוצה היא <math>-\Omega^2r</math>; ושעליית פני המים בדוגמת הדלי בין 5.09 ל-5.10 ס"מ.
+
+== ראו גם ==
+* [[עקרון ברנולי]]
+* [[אינטגרל קושי–לגראנז']]
+* [[ערבוליות]]
+* [[הלמהולציאן]]
+* [[זרימת בלטרמי]]
+* [[משוואות נאוויה–סטוקס]]
+
+== ביבליוגרפיה ==
+* И. С. Громека, ''Некоторые случаи движения несжимаемой жидкости'', Казань, 1881 (переиздано в: И. С. Громека, ''Собрание сочинений'', Изд-во АН СССР, 1952).
+* H. Lamb, ''A Treatise on the Mathematical Theory of the Motion of Fluids'', Cambridge, 1879 (later ''Hydrodynamics'', 6th ed., 1932).
+* Н. Е. Кочин, И. А. Кибель, Н. В. Розе, ''Теоретическая гидромеханика'', ч. 1, Физматгиз, 1963.
+* G. K. Batchelor, ''An Introduction to Fluid Dynamics'', Cambridge University Press, 1967, §3.5.
+
+[[קטגוריה:דינמיקת זורמים]]
