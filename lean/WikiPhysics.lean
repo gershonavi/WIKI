@@ -1094,3 +1094,4 @@ import WikiPhysics.EulerEquationsFluid
 import WikiPhysics.EquipartitionTheorem
 import WikiPhysics.Isotropy
 import WikiPhysics.NeutronScattering
+import WikiPhysics.RamanSpectroscopy
