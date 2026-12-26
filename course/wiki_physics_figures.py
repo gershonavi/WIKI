@@ -45054,6 +45054,37 @@ def _xl20():
     plt.tight_layout()
     save('XL20-1-ehd-analogy')
 
+@fig('XM16-1-nuclear-optical-model')
+def _xm16():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    r = np.linspace(0, 12, 400)
+    R, a = 7.41, 0.65
+    f = 1/(1 + np.exp((r - R)/a))
+    df = -np.exp((r - R)/a)/(a*(1 + np.exp((r - R)/a))**2)
+    ax[0].plot(r, -50*f, color=BLUE, label='real part  -V f(r),  V = 50 MeV')
+    ax[0].plot(r, -3*f, color=RED, label='volume absorption  -W_V f(r),  W_V = 3 MeV')
+    ax[0].plot(r, 4*a*6*df, color=GREEN, label='surface absorption  4 a W_D df/dr,  W_D = 6 MeV')
+    ax[0].axvline(R, color=GREY, ls=':'); ax[0].text(R + 0.2, -45, 'R = 7.41 fm', fontsize=8)
+    ax[0].set_xlabel('r (fm)'); ax[0].set_ylabel('potential (MeV)')
+    ax[0].set_title('Optical potential, n + Pb-208'); ax[0].legend(fontsize=8, loc='center left')
+    W = np.linspace(1, 25, 300)
+    for v, cc, lab in [(0.366, BLUE, 'E = 20 MeV (v = 0.366 c inside)'), (0.428, RED, 'E = 100 MeV (v = 0.428 c)')]:
+        ax[1].plot(W, 197.327*v/(2*W), color=cc, label=lab)
+    ax[1].axhline(7.41, color=GREY, ls='--', label='radius of Pb-208')
+    ax[1].plot([7], [197.327*0.366/14], 'o', color=INK); ax[1].text(7.5, 5.6, '5.2 fm at W = 7 MeV', fontsize=8)
+    ax[1].set_ylim(0, 30)
+    ax[1].set_xlabel('W (MeV)'); ax[1].set_ylabel('mean free path (fm)')
+    ax[1].set_title('lambda = hbar v / (2 W)'); ax[1].legend(fontsize=8)
+    l = np.arange(0, 13)
+    kR = 6.09
+    ax[2].bar(l - 0.2, (l <= kR).astype(float), width=0.4, color=GREY, label='black disk (l <= kR = 6.09)')
+    T = 0.85/(1 + np.exp((l - kR)/0.9))
+    ax[2].bar(l + 0.2, T, width=0.4, color=BLUE, label='cloudy nucleus, diffuse edge (illustrative)')
+    ax[2].set_xlabel('orbital angular momentum l'); ax[2].set_ylabel('transmission  1 - |S_l|^2')
+    ax[2].set_title('14 MeV neutron on Pb-208'); ax[2].set_ylim(0, 1.3); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM16-1-nuclear-optical-model')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
