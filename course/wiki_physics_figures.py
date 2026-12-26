@@ -49925,6 +49925,50 @@ def _l1003():
     save('L1003-1-euler-equations')
     print('SOD', ps, us, rsL, rsR, S, sH, sT)
 
+
+@fig('L2004-1-equipartition')
+def _l2004():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314462618; T = 300.0
+    v = np.linspace(0, 3000, 600)
+    for M, c, lab in [(4.0026e-3, RED, 'He'), (28.014e-3, BLUE, 'N2'), (131.29e-3, GREEN, 'Xe')]:
+        a = M / (2 * R * T)
+        f = 4 * np.pi * (a / np.pi) ** 1.5 * v ** 2 * np.exp(-a * v ** 2)
+        vr = np.sqrt(3 * R * T / M)
+        ax[0].plot(v, f * 1e3, color=c, lw=2, label='%s: v_rms = %.0f m/s' % (lab, vr))
+        ax[0].axvline(vr, color=c, ls=':', lw=1)
+    ax[0].set_xlabel('speed (m/s)'); ax[0].set_ylabel('probability density (per km/s)')
+    ax[0].set_title('Same mean kinetic energy 3kT/2, different speeds (300 K)'); ax[0].legend(fontsize=8)
+    Ts = np.logspace(0.5, 4.3, 400)
+    th_r, th_v = 85.3, 6332.0
+    Cv = []
+    for t in Ts:
+        J = np.arange(0, 60)
+        g = 2 * J + 1; E = J * (J + 1) * th_r / t
+        w = g * np.exp(-E)
+        Z = w.sum(); E1 = (w * E).sum() / Z; E2 = (w * E * E).sum() / Z
+        crot = E2 - E1 ** 2
+        x = th_v / t
+        cvib = x * x * np.exp(-x) / (1 - np.exp(-x)) ** 2
+        Cv.append(1.5 + crot + cvib)
+    ax[1].semilogx(Ts, Cv, color=BLUE, lw=2, label='model diatomic gas (theta_rot = 85 K, theta_vib = 6332 K)')
+    for y, t in [(1.5, 'translation only: 3/2'), (2.5, '+ rotation: 5/2'), (3.5, '+ vibration: 7/2 (equipartition)')]:
+        ax[1].axhline(y, color='gray', ls=':'); ax[1].text(4, y + 0.06, t, fontsize=8)
+    ax[1].set_xlabel('temperature (K)'); ax[1].set_ylabel('C_V / R')
+    ax[1].set_ylim(1, 4); ax[1].set_title('Degrees of freedom freeze out'); ax[1].legend(fontsize=7, loc='lower right')
+    Tt = np.linspace(5, 1500, 400)
+    for th, c, lab in [(240.0, RED, 'Einstein model, theta_E = 240 K (copper-like)'),
+                       (1320.0, BLUE, 'Einstein model, theta_E = 1320 K (diamond)')]:
+        x = th / Tt
+        ax[2].plot(Tt, 3 * x * x * np.exp(x) / (np.exp(x) - 1) ** 2, color=c, lw=2, label=lab)
+    ax[2].axhline(3, color='k', ls='--', label='Dulong-Petit 3R (classical equipartition)')
+    ax[2].plot([298], [24.44 / R], 'o', color=RED, label='copper, 298 K: 24.44 J/(mol K)')
+    ax[2].plot([298], [6.11 / R], 's', color=BLUE, label='diamond, 298 K: 6.11 J/(mol K)')
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('C / R per mole of atoms')
+    ax[2].set_title('Heat capacity of solids'); ax[2].legend(fontsize=7, loc='lower right'); ax[2].set_ylim(0, 3.4)
+    plt.tight_layout()
+    save('L2004-1-equipartition')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4292,3 +4292,9 @@ Status: proposed, not yet edited.
 - The section on the two forms of the equations calls the convective form "Lagrangian" and the conservation form "Eulerian"; this clashes with the standard meaning of Lagrangian and Eulerian descriptions in fluid mechanics (frames, not forms of the equations), and both forms are written in Eulerian (fixed) coordinates.
 - Numerical-methods section: the claim that finite-difference methods need too many points "for the memory of computers now and in the near future" is dated and unsourced.
 - Status: proposed, not yet edited.
+
+## 1053. Equipartition theorem
+- Section "Stellar physics": the estimate "T = 14 million kelvins" for the Sun should be checked. With the article's own ingredients (uniform density, U = −(3/5)GM²/R, K = (3/2)N k_B T, virial 2K + U = 0, N = M/m_p) one gets T = GM m_p/(5 k_B R) ≈ 4.6 × 10⁶ K; 14 × 10⁶ K is three times larger, and its closeness to the 15 × 10⁶ K core temperature looks accidental. (The formulas of the paragraph did not survive in the text version read here, so the factor could not be traced exactly.)
+- Section "History": the account of Waterston's paper (proposed 1843/1845, refused by the Royal Society, an abstract published 1851, the manuscript found by Rayleigh in 1891) is ordered confusingly, so that it reads as if the 1891 rediscovery preceded the 1851 publication.
+- Section "Limitations": the sentence attributing superconductivity to "superfluid electrons" as a fermionic analogue of Bose–Einstein condensation carries a "dubious" tag and should be rephrased in terms of Cooper pairs or removed.
+- Status: proposed, not yet edited.
