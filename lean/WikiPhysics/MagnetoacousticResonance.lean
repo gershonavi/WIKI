@@ -64,8 +64,7 @@ theorem diameter_ratio : 1.87 < 2 * rc 1.36e10 0.1 / 9.52e-5 ∧ 2 * rc 1.36e10 
 theorem period_halves (s f kF : ℝ) (hf : f ≠ 0) :
     period (wavelength s (2 * f)) kF = period (wavelength s f) kF / 2 := by
   unfold period wavelength
-  rw [div_div, div_div]
-  rw [show s / (2 * f) = (s / f) / 2 by field_simp]
+  rw [show s / (2 * f) = (s / f) / 2 by rw [div_div, mul_comm 2 f]]
   ring
 
 end
