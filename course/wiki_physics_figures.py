@@ -47560,6 +47560,69 @@ def _xr03():
     plt.tight_layout()
     save('XR03-1-isotopic-invariance')
 
+@fig('XR01-1-de-broglie-relations')
+def _xr01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.9))
+    mc2 = me * c ** 2
+    # (a) electron wavelength versus accelerating voltage
+    a = ax[0]
+    V = np.logspace(0, 6.5, 400)
+    K = e * V
+    lam_rel = h / np.sqrt(2 * me * K + K ** 2 / c ** 2)
+    lam_nr = h / np.sqrt(2 * me * K)
+    a.loglog(V, lam_rel * 1e12, color=BLUE, lw=2, label='relativistic, h / sqrt(2mK + K^2/c^2)')
+    a.loglog(V, lam_nr * 1e12, color=RED, ls='--', lw=1.5, label='non-relativistic, h / sqrt(2mK)')
+    lc = h / (me * c)
+    a.axhline(lc * 1e12, color='gray', ls=':', lw=1)
+    a.text(1.5, lc * 1e12 * 1.25, 'Compton wavelength h/(m c) = 2.43 pm', fontsize=8)
+    for v0, txt, off in [(54, '54 V (Davisson-Germer): 167 pm', (8, 6)),
+                         (3e4, '30 kV (SEM): 6.98 pm', (-115, -14))]:
+        l0 = h / np.sqrt(2 * me * e * v0 + (e * v0) ** 2 / c ** 2) * 1e12
+        a.plot(v0, l0, 'o', color=INK, ms=5)
+        a.annotate(txt, (v0, l0), textcoords='offset points', xytext=off, fontsize=8)
+    Kx = (np.sqrt(2) - 1) * mc2 / e
+    a.plot(Kx, lc * 1e12, 's', color=GREEN, ms=6)
+    a.annotate('lambda_dB = lambda_C at 212 kV', (Kx, lc * 1e12), textcoords='offset points',
+               xytext=(-175, -30), fontsize=8, color=GREEN,
+               arrowprops=dict(arrowstyle='-', color=GREEN, lw=0.6))
+    a.set_xlabel('accelerating voltage (V)'); a.set_ylabel('electron de Broglie wavelength (pm)')
+    a.set_title('(a) lambda = h/p for electrons'); a.legend(fontsize=8, loc='upper right')
+    # (b) dispersion: phase and group velocity
+    b = ax[1]
+    p = np.linspace(0, 2.5, 300)        # momentum in units of m c
+    E = np.sqrt(p ** 2 + 1)            # energy in units of m c^2
+    b.plot(p, E, color=BLUE, lw=2, label='E = sqrt(p^2 c^2 + m^2 c^4)  (hbar omega vs hbar k c)')
+    b.plot(p, p, color='gray', ls='--', lw=1, label='light line, E = p c')
+    p0 = 1.0; E0 = np.sqrt(2.0)
+    b.plot([0, 2.2], [0, 2.2 * E0 / p0], color=RED, lw=1.4, label='chord: v_ph = E/p = %.3f c' % (E0 / p0))
+    b.plot(p, E0 + (p0 / E0) * (p - p0), color=GREEN, lw=1.4,
+           label='tangent: v_g = dE/dp = %.3f c' % (p0 / E0))
+    b.plot(p0, E0, 'o', color=INK, ms=6)
+    b.text(p0 + 0.12, E0 - 0.32, 'v_ph * v_g = c^2', fontsize=9)
+    b.set_xlim(0, 2.5); b.set_ylim(0, 3.2)
+    b.set_xlabel('p / (m c)   (proportional to k)'); b.set_ylabel('E / (m c^2)   (proportional to omega)')
+    b.set_title('(b) Phase and group velocity of a matter wave'); b.legend(fontsize=8, loc='upper left')
+    # (c) Davisson-Germer: angle of the surface-grating maximum
+    cc = ax[2]
+    d = 2.15e-10
+    Vv = np.linspace(20, 400, 600)
+    lam = h / np.sqrt(2 * me * e * Vv + (e * Vv) ** 2 / c ** 2)
+    for n, col in [(1, BLUE), (2, ORANGE), (3, GREEN)]:
+        s = n * lam / d
+        ok = s <= 1
+        cc.plot(Vv[ok], np.degrees(np.arcsin(s[ok])), color=col, lw=2, label='n = %d' % n)
+    cc.errorbar([54], [50], yerr=[2], fmt='o', color=RED, ms=6, capsize=4,
+                label='D-G 1927 (bar: ours)')
+    l54 = h / np.sqrt(2 * me * e * 54 + (e * 54) ** 2 / c ** 2)
+    cc.annotate('prediction %.1f deg' % np.degrees(np.arcsin(l54 / d)), (54, np.degrees(np.arcsin(l54 / d))),
+                textcoords='offset points', xytext=(20, 18), fontsize=8,
+                arrowprops=dict(arrowstyle='-', color='gray', lw=0.6))
+    cc.set_xlabel('accelerating voltage (V)'); cc.set_ylabel('scattering angle theta (deg)')
+    cc.set_title('(c) Ni(111), d = 2.15 A, normal incidence'); cc.set_ylim(0, 92); cc.set_xlim(20, 400)
+    cc.legend(fontsize=8, loc='lower left', title='d sin(theta) = n lambda', title_fontsize=8)
+    plt.tight_layout()
+    save('XR01-1-de-broglie-relations')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

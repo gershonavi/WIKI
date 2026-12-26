@@ -4092,3 +4092,7 @@ Status: proposed, not yet edited.
 ## 1007. Изотопическая инвариантность
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1008. Формулы де Бройля
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
