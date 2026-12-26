@@ -43904,6 +43904,29 @@ def _xj48():
     plt.tight_layout()
     save('XJ48-1-becker-doring')
 
+@fig('XM06-1-acoustic-ohm-law')
+def _xm06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 2, 2000)
+    sq = np.sign(np.sin(2*np.pi*t))
+    s3 = sum(4/np.pi*np.sin(2*np.pi*(2*k + 1)*t)/(2*k + 1) for k in range(3))
+    ax[0].plot(t, sq, color=GREY, label='square wave')
+    ax[0].plot(t, 4/np.pi*np.sin(2*np.pi*t), color=BLUE, label='fundamental: 8/pi^2 = 81 % of the power')
+    ax[0].plot(t, s3, color=RED, label='sum of harmonics 1, 3, 5')
+    ax[0].set_xlabel('time (periods)'); ax[0].set_title('Fourier decomposition'); ax[0].legend(fontsize=7.5, loc='lower left')
+    tt = np.linspace(0, 2*np.pi, 1000)
+    ax[1].plot(tt/(2*np.pi), np.cos(tt) + np.cos(2*tt), color=BLUE, label='cos t + cos 2t (peak 2.00)')
+    ax[1].plot(tt/(2*np.pi), np.cos(tt) + np.sin(2*tt), color=RED, label='cos t + sin 2t (peak 1.76)')
+    ax[1].set_xlabel('time (periods)'); ax[1].set_title('Same spectrum, different phase: sounds (almost) the same')
+    ax[1].legend(fontsize=7.5, loc='lower left')
+    f = [400, 600, 800]
+    ax[2].stem(f, [1, 0.8, 0.6], basefmt=' ', linefmt='C0-', markerfmt='C0o', label='presented harmonics')
+    ax[2].stem([200], [1.0], basefmt=' ', linefmt='C3--', markerfmt='C3x', label='perceived pitch 200 Hz (absent from spectrum)')
+    ax[2].set_xlim(0, 1000); ax[2].set_ylim(0, 1.3); ax[2].set_xlabel('frequency (Hz)'); ax[2].set_ylabel('amplitude')
+    ax[2].set_title('Missing fundamental (Seebeck): limit of Ohm law'); ax[2].legend(fontsize=7.5)
+    plt.tight_layout()
+    save('XM06-1-acoustic-ohm-law')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -3616,3 +3616,7 @@ Status: proposed, not yet edited.
 ## 888. Уравнения Беккера-Дёринга
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 889. Акустический закон Ома
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: no edit proposed.
