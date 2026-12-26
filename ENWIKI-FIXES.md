@@ -3728,3 +3728,7 @@ Status: proposed, not yet edited.
 ## 916. Буферный слой
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 917. Формула Мёллера
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

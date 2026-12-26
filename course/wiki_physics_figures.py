@@ -44643,6 +44643,27 @@ def _xn00():
     plt.tight_layout()
     save('XN00-1-buffer-layer')
 
+@fig('XJ55-1-moller-formula')
+def _xj55():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.radians(np.linspace(20, 160, 400)); S = np.sin(th/2); C = np.cos(th/2)
+    full = (1 + C**4)/S**4 + 2/(S**2*C**2) + (1 + S**4)/C**4
+    direct = (1 + C**4)/S**4 + (1 + S**4)/C**4
+    ax[0].semilogy(np.degrees(th), full, color=BLUE, label='Moller (full)')
+    ax[0].semilogy(np.degrees(th), direct, color=RED, ls='--', label='t- and u-channel terms only')
+    ax[0].semilogy(np.degrees(th), (1 + C**4)/S**4, color='gray', ls=':', label='t-channel only')
+    ax[0].plot([90], [18], 'o', color=BLUE)
+    ax[0].set_xlabel('CM angle (deg)'); ax[0].set_ylabel('bracket'); ax[0].set_title('Ultra-relativistic Moller cross section'); ax[0].legend(fontsize=8)
+    names = ['distinguishable', 'spin-0 bosons', 'spin-1/2 fermions']
+    ax[1].bar(names, [8, 16, 4], color=[BLUE, GREEN, RED])
+    ax[1].set_ylabel('bracket at 90 deg (eta -> 0)'); ax[1].set_title('Mott: exchange interference')
+    th2 = np.linspace(0, np.pi, 300)
+    ax[2].plot(np.degrees(th2), -(7 + np.cos(th2)**2)*np.sin(th2)**2/(3 + np.cos(th2)**2)**2, color=BLUE)
+    ax[2].plot([90], [-7/9], 'o', color=RED)
+    ax[2].set_xlabel('CM angle (deg)'); ax[2].set_ylabel('A_zz'); ax[2].set_title('Moller polarimeter analysing power')
+    plt.tight_layout()
+    save('XJ55-1-moller-formula')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
