@@ -1080,3 +1080,4 @@ import WikiPhysics.OpticalDispersion
 import WikiPhysics.CarnotCycle
 import WikiPhysics.ElectronHole
 import WikiPhysics.CriticalPointThermo
+import WikiPhysics.CPViolation
