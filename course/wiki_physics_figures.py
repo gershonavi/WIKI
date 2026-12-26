@@ -46916,6 +46916,29 @@ def _xj80():
     plt.tight_layout()
     save('XJ80-1-planck-volume')
 
+@fig('XJ81-1-static-isotropic-metric')
+def _xj81():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    rho = np.linspace(0.05, 6, 400)
+    r = rho*(1 + 1/(2*rho))**2
+    ax[0].plot(rho, r, color=BLUE, label='r = rho (1 + M/2rho)^2')
+    ax[0].plot(rho, rho, color='gray', ls=':', label='r = rho')
+    ax[0].axhline(2, color=RED, ls='--', label='horizon r = 2M'); ax[0].axvline(0.5, color=RED, ls=':')
+    ax[0].set_ylim(0, 8); ax[0].set_xlabel('isotropic rho (units of M)'); ax[0].set_ylabel('areal r (units of M)'); ax[0].set_title('Schwarzschild: r vs rho'); ax[0].legend(fontsize=8)
+    rho = np.linspace(0.6, 10, 400); x = 1/(2*rho)
+    ax[1].plot(rho, ((1 - x)/(1 + x))**2, color=BLUE, label='B exact')
+    ax[1].plot(rho, 1 - 2/rho + 2/rho**2, color=BLUE, ls='--', label='B: 1 - 2M/rho + 2M^2/rho^2')
+    ax[1].plot(rho, (1 + x)**4, color=RED, label='C exact')
+    ax[1].plot(rho, 1 + 2/rho, color=RED, ls='--', label='C: 1 + 2M/rho')
+    ax[1].set_ylim(0, 4); ax[1].set_xlabel('rho (units of M)'); ax[1].set_title('Isotropic metric functions'); ax[1].legend(fontsize=7)
+    b = np.linspace(1, 10, 200)
+    ax[2].plot(b, 1.7512/b, color=BLUE, label='GR (gamma = 1)')
+    ax[2].plot(b, 0.8756/b, color='gray', ls='--', label='Newtonian (gamma = 0)')
+    ax[2].errorbar([1, 1], [1.61, 1.98], yerr=[0.30, 0.12], fmt='o', color=RED, capsize=3, label='1919 eclipse')
+    ax[2].set_xlabel('impact parameter b (solar radii)'); ax[2].set_ylabel('deflection (arcsec)'); ax[2].set_title('Light deflection by the Sun'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ81-1-static-isotropic-metric')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
