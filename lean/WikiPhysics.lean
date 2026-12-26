@@ -955,3 +955,4 @@ import WikiPhysics.ThermoacousticRefrigerator
 import WikiPhysics.TransverseField
 import WikiPhysics.SpecificAcousticImpedance
 import WikiPhysics.MollerFormula
+import WikiPhysics.BufferLayer
