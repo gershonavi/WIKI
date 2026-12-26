@@ -43979,6 +43979,34 @@ def _xk25():
     plt.tight_layout()
     save('XK25-1-photopiezoelectric-effect')
 
+@fig('XM07-1-optoacoustics')
+def _xm07():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    t = np.linspace(0, 6, 1200)
+    light = (np.sin(2*np.pi*t) > 0).astype(float)
+    T = np.zeros_like(t); tau = 0.3; dt = t[1] - t[0]
+    for i in range(1, len(t)):
+        T[i] = T[i-1] + dt*(light[i] - T[i-1]/tau)
+    keep = t >= 3
+    t = t[keep] - 3; light = light[keep]; T = T[keep]; T = T - T.mean()
+    ax[0].plot(t, light, color=ORANGE, label='chopped light')
+    ax[0].plot(t, T/np.max(np.abs(T))*0.5, color=RED, label='gas temperature and pressure (delayed)')
+    ax[0].set_xlabel('time (modulation periods)'); ax[0].set_title('Bell 1880: light heard as sound'); ax[0].legend(fontsize=7.5, loc='lower left')
+    r = np.linspace(0.01, 5, 800); R = 1.0
+    ax[1].plot(r, np.where(r < R, 1.0, 0.0), color=BLUE, label='c t / R = 0 (heated sphere)')
+    for tt, col in [(2.0, GREEN), (3.5, RED)]:
+        p = np.where(np.abs(r - tt) < R, (r - tt)/(2*r), 0.0)
+        ax[1].plot(r, p, color=col, label='c t / R = %g' % tt)
+    ax[1].set_xlabel('r / R (outgoing wave only)'); ax[1].set_ylabel('pressure / p0')
+    ax[1].set_title('Spherical absorber: N-shaped outgoing pulse'); ax[1].legend(fontsize=8)
+    mu = np.logspace(-1, 3, 100)
+    ax[2].loglog(mu, 0.12*mu*100, color=BLUE, label='p0 = Gamma mu_a F, F = 10 mJ/cm^2')
+    ax[2].plot([100], [1200], 'o', color=RED, label='mu_a = 1 /cm: 1.2 kPa')
+    ax[2].set_xlabel('absorption coefficient mu_a (1/m)'); ax[2].set_ylabel('initial pressure (Pa)')
+    ax[2].set_title('Photoacoustic imaging in tissue'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM07-1-optoacoustics')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

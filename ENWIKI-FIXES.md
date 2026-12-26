@@ -3628,3 +3628,7 @@ Status: proposed, not yet edited.
 ## 891. Фотопьезоэлектрический эффект
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 892. Оптоакустика
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: no edit proposed.
