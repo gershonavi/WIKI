@@ -45696,6 +45696,44 @@ def _xn09():
     plt.tight_layout()
     save('XN09-1-thermal-breakdown')
 
+@fig('XJ63-1-magnetoacoustic')
+def _xj63():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = 1.0
+    for k in range(-1, 4):
+        ax[0].axvline(k*lam, color='gray', ls='--', lw=0.8)
+    t = np.linspace(0, 2*np.pi, 300)
+    rc = 1.0
+    ax[0].plot(rc + rc*np.cos(t), rc*np.sin(t), color=BLUE, label='orbit, 2 r_c = 2 lambda')
+    ax[0].plot([0, 2], [0, 0], 'o', color=RED, label='effective points')
+    ax[0].plot([3.3], [0.9], 'o', mfc='white', mec='black', ms=12); ax[0].plot([3.3], [0.9], '.', color='black')
+    ax[0].text(3.05, 0.55, 'B out of page', fontsize=8)
+    ax[0].annotate('', xy=(3.5, -1.3), xytext=(2.5, -1.3), arrowprops=dict(arrowstyle='->', color=GREEN))
+    ax[0].text(2.6, -1.2, 'q (sound)', color=GREEN, fontsize=8)
+    ax[0].set_aspect('equal'); ax[0].set_xlim(-1.3, 4); ax[0].set_ylim(-1.6, 1.6)
+    ax[0].set_xlabel('x / lambda'); ax[0].set_title('Geometric resonance condition'); ax[0].legend(fontsize=7, loc='upper left')
+    # toy absorption: oscillating term ~ cos(q D) envelope, D = 2 r_c ~ 1/B
+    P = 5.32
+    invB = np.linspace(3, 60, 3000)
+    x = invB/P
+    ql = 33.0
+    l_over_lam = ql/(2*np.pi)
+    damp = np.exp(-np.pi*(x/2)/l_over_lam)
+    A = 1 + 0.6*np.cos(2*np.pi*(x - 0.25))*damp/np.sqrt(x)
+    ax[1].plot(invB, A, color=BLUE)
+    ax[1].set_xlabel('1/B (1/T)'); ax[1].set_ylabel('relative absorption')
+    ax[1].set_title('Pippard oscillations, Cu, 50 MHz (toy model)')
+    w = np.linspace(0.3, 4.5, 2000)
+    wt = 8.0
+    S = np.zeros_like(w)
+    for n in range(1, 6):
+        S += 1/(1 + (wt*(w - n))**2)/n
+    ax[2].plot(w, S, color=RED)
+    ax[2].set_xlabel('omega / omega_c'); ax[2].set_ylabel('absorption (arb.)')
+    ax[2].set_title('Acoustic cyclotron resonance')
+    plt.tight_layout()
+    save('XJ63-1-magnetoacoustic')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
