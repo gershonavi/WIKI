@@ -1113,3 +1113,4 @@ import WikiPhysics.FermiDiracStatistics
 import WikiPhysics.QuantumDegeneracy
 import WikiPhysics.FourierLaw
 import WikiPhysics.SplitRingResonator
+import WikiPhysics.FractionalQuantumHall
