@@ -4249,3 +4249,10 @@ Status: proposed, not yet edited.
 - Section "Experimental status" / recent results: the sentence beginning "In May 2024, a team of theoretical physicists at Brown University" says they "determined the third half-life asymmetry of hydrogen-based quark valve amplifiers". "Quark valve amplifier" and "third half-life asymmetry" are not physics terms, and the cited source (a Fermilab NOvA news item) does not support the claim. The sentence should be removed.
 - Section "Strong CP problem": the naive QCD expectation for the neutron electric dipole moment is quoted as about 10^-18 e·m (that is, 10^-16 e·cm, correct for theta of order 1), with the experimental upper bound "roughly one trillionth that size". The current bound is about 1.8 × 10^-26 e·cm = 1.8 × 10^-28 e·m, about 10^-10 of the expectation: roughly one ten-billionth, not one trillionth (10^-12).
 - Status: proposed, not yet edited.
+
+## 1045. Borosilicate glass
+- Thermal-shock figures: a withstood temperature *difference* of 330 °F corresponds to 183 K (330 × 5/9), not 166 °C; 166 °C is the conversion of the absolute temperature 330 °F. Likewise the soda-lime figure of a 100 °F difference is about 56 K, not 40 °C. The article also gives the 330 °F figure as 170 °C elsewhere, inconsistent with its own 166 °C.
+- The statement that the glass undergoes a "liquid transition from 288 °C (550 °F)" is not physically meaningful for borosilicate glass, whose glass-transition temperature is above 500 °C; the sentence should be sourced or removed.
+- The maximum service temperature is given as about 500 °C in one section and 268 °C for "lower-cost" borosilicate in another, without saying which grades are meant.
+- The expansion coefficients of the molybdenum, tungsten and Kovar sealing glasses are given without units (presumably 10⁻⁶ K⁻¹).
+- Status: proposed, not yet edited.

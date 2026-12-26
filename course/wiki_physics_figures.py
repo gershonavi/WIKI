@@ -49564,6 +49564,37 @@ def _l3001():
     plt.tight_layout()
     save('L3001-1-cp-violation')
 
+
+@fig('L2002-1-borosilicate')
+def _l2002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    T = np.linspace(20, 500, 200)
+    for a, c, lab in [(0.55e-6, GREEN, 'fused silica, 0.55e-6 /K'), (3.3e-6, BLUE, 'borosilicate 3.3, 3.3e-6 /K'),
+                      (9.0e-6, RED, 'soda-lime, 9.0e-6 /K')]:
+        ax[0].plot(T, a * (T - 20) * 1e3, color=c, lw=2, label=lab)
+    ax[0].set_xlabel('temperature (C)'); ax[0].set_ylabel('elongation of a 1 m rod (mm)')
+    ax[0].set_title('Linear thermal expansion (constant-alpha approximation)'); ax[0].legend(fontsize=8)
+    names = ['soda-lime', 'borosilicate', 'fused silica']
+    E = np.array([72e9, 64e9, 73e9]); al = np.array([9.0e-6, 3.3e-6, 0.55e-6]); nu = np.array([0.22, 0.20, 0.17])
+    R = 40e6 * (1 - nu) / (E * al)
+    b = ax[1].bar(names, R, color=[RED, BLUE, GREEN])
+    for i, r in enumerate(R):
+        ax[1].text(i, r * 1.08, '%.0f K' % r, ha='center', fontsize=10)
+    ax[1].set_yscale('log'); ax[1].set_ylim(10, 3000)
+    ax[1].set_ylabel('R = sigma_f (1 - nu) / (E alpha)   (K)')
+    ax[1].set_title('Thermal-shock parameter, sigma_f = 40 MPa (illustrative)')
+    B = [1.03961212, 0.231792344, 1.01046945]; C = [0.00600069867, 0.0200179144, 103.560653]
+    lam = np.linspace(0.35, 1.6, 400)
+    n = np.sqrt(1 + sum(bb * lam ** 2 / (lam ** 2 - cc) for bb, cc in zip(B, C)))
+    ax[2].plot(lam * 1000, n, color=BLUE, lw=2, label='BK7 (Sellmeier fit)')
+    for l, c, t in [(0.4861, 'b', 'F 486 nm'), (0.5876, 'gold', 'd 588 nm'), (0.6563, 'r', 'C 656 nm')]:
+        nn = np.sqrt(1 + sum(bb * l ** 2 / (l ** 2 - cc) for bb, cc in zip(B, C)))
+        ax[2].plot(l * 1000, nn, 'o', color=c, label='%s: n = %.5f' % (t, nn))
+    ax[2].set_xlabel('wavelength (nm)'); ax[2].set_ylabel('refractive index')
+    ax[2].set_title('Dispersion of BK7 borosilicate crown, Abbe number 64.1'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2002-1-borosilicate')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
