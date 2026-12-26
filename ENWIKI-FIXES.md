@@ -4060,3 +4060,7 @@ Status: proposed, not yet edited.
 ## 999. Теплота фазового перехода
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1000. Квазиволновой вектор
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

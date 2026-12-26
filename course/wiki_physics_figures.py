@@ -47182,6 +47182,49 @@ def _xp02():
     plt.tight_layout()
     save('XP02-1-latent-heat')
 
+@fig('XQ01-1-crystal-momentum')
+def _xq01():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # Panel 1: extended vs reduced zone (free electron, units of hbar^2 pi^2 / 2 m a^2)
+    k = np.linspace(-3, 3, 600)
+    ax[0].plot(k, k ** 2, color='gray', ls=':', lw=1.5, label='free electron, extended zone')
+    kr = np.linspace(-1, 1, 300)
+    for n, c in [(0, BLUE), (-2, RED), (2, RED), (-4, GREEN), (4, GREEN)]:
+        ax[0].plot(kr, (kr + n) ** 2, color=c, lw=2, label=None)
+    ax[0].plot([], [], color=BLUE, lw=2, label='band 1 (G = 0)')
+    ax[0].plot([], [], color=RED, lw=2, label='folded with G = +-2 pi/a')
+    ax[0].plot([], [], color=GREEN, lw=2, label='folded with G = +-4 pi/a')
+    ax[0].axvline(-1, color='k', lw=0.8); ax[0].axvline(1, color='k', lw=0.8)
+    ax[0].plot([1.3], [1.69], 'ko'); ax[0].plot([-0.7], [1.69], 'ks', mfc='white')
+    ax[0].annotate('', xy=(-0.7, 1.69), xytext=(1.3, 1.69), arrowprops=dict(arrowstyle='->', color='k'))
+    ax[0].text(-0.95, 2.6, 'k = 1.3 pi/a  ->  -0.7 pi/a', fontsize=8)
+    ax[0].set_xlim(-3, 3); ax[0].set_ylim(0, 12)
+    ax[0].set_xlabel('k (units of pi/a)'); ax[0].set_ylabel('E (units of hbar^2 pi^2 / 2ma^2)')
+    ax[0].set_title('Reduced-zone scheme: k modulo 2 pi/a'); ax[0].legend(fontsize=7, loc='upper left', framealpha=0.95)
+    # Panel 2: aliasing on the lattice
+    a = 1.0
+    x = np.linspace(0, 6, 1000)
+    k1 = 0.3 * np.pi / a; k2 = k1 + 2 * np.pi / a
+    ax[1].plot(x, np.cos(k1 * x), color=BLUE, lw=2, label='cos(kx), k = 0.3 pi/a')
+    ax[1].plot(x, np.cos(k2 * x), color=RED, lw=1, label='cos((k+G)x), G = 2 pi/a')
+    n = np.arange(0, 7)
+    ax[1].plot(n * a, np.cos(k1 * n * a), 'ko', ms=7, label='values at the atoms x = na')
+    ax[1].set_xlabel('x (units of a)'); ax[1].set_ylabel('wave amplitude')
+    ax[1].set_title('k and k+G look the same on the lattice'); ax[1].legend(fontsize=8, loc='lower left')
+    ax[1].set_ylim(-1.6, 1.3)
+    # Panel 3: Bloch oscillation in a tight-binding band
+    t = np.linspace(0, 2.5, 1000)
+    kk = 2 * t  # k a / pi grows linearly, F t a / hbar = 2 pi t / T_B
+    kf = (kk + 1) % 2 - 1
+    ax[2].plot(t, kf, color=BLUE, lw=2, label='crystal momentum k (units of pi/a)')
+    ax[2].plot(t, np.sin(np.pi * kk), color=RED, lw=2, label='velocity, sin(ka) (units of 2ta/hbar)')
+    ax[2].plot(t, -np.cos(np.pi * kk), color=GREEN, lw=2, ls='--', label='position, -cos(ka) (units of 2t/F)')
+    ax[2].set_xlabel('time (units of Bloch period T_B = 2 pi hbar / F a)'); ax[2].set_ylabel('dimensionless')
+    ax[2].set_title('hbar dk/dt = F: Bloch oscillation'); ax[2].legend(fontsize=8, loc='lower left')
+    ax[2].set_ylim(-1.9, 1.3)
+    plt.tight_layout()
+    save('XQ01-1-crystal-momentum')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
