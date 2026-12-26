@@ -1030,3 +1030,4 @@ import WikiPhysics.VenturiTube
 import WikiPhysics.PrandtlTube
 import WikiPhysics.PlanckArea
 import WikiPhysics.PlanckVolume
+import WikiPhysics.StaticIsotropicMetric
