@@ -49400,6 +49400,47 @@ def _l2001():
     plt.tight_layout()
     save('L2001-1-carnot')
 
+@fig('L5001-1-electron-hole')
+def _l5001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    kk = np.linspace(-np.pi, np.pi, 400)
+    a.plot(kk, -2*np.cos(kk), color=GREY, lw=1)
+    N = 16
+    ks = 2*np.pi*np.arange(-N//2 + 1, N//2 + 1)/N
+    miss = ks[np.argmin(abs(ks - np.pi/4))]
+    for k in ks:
+        if k == miss:
+            a.plot(k, -2*np.cos(k), 'o', mfc='white', mec=RED, ms=10, mew=2)
+        else:
+            a.plot(k, -2*np.cos(k), 'o', color=BLUE, ms=7)
+    a.annotate('', (np.pi*0.88, -2*np.cos(np.pi*0.88) + 0.15), (miss + 0.1, -2*np.cos(miss) + 0.25),
+               arrowprops=dict(arrowstyle='->', color=RED, lw=1.5))
+    a.text(miss - 0.2, -2*np.cos(miss) + 0.45, 'hole floats up', color=RED, fontsize=9, ha='right')
+    a.set_xlabel('k a'); a.set_ylabel('E / t'); a.set_title('Tight-binding band, one empty state')
+    a = ax[1]
+    k1 = np.linspace(-np.pi, np.pi, 2000)
+    m = 1/np.cos(k1)
+    m[abs(np.cos(k1)) < 0.08] = np.nan
+    a.plot(k1, m, color=BLUE, label='m* (electron)')
+    a.plot(k1, np.where(np.cos(k1) < 0, -m, np.nan), color=RED, ls='--', label='m_h = -m* (hole), upper half')
+    a.axhline(0, color=GREY, lw=0.8)
+    a.set_ylim(-6, 6); a.set_xlabel('k a'); a.set_ylabel('m* in units of hbar^2/(2 t a^2)')
+    a.set_title('Effective mass changes sign'); a.legend(fontsize=8, loc='lower center')
+    a = ax[2]
+    ni = 1e10
+    NA = np.logspace(11, 19, 200)
+    p = NA/2 + np.sqrt(NA**2/4 + ni**2)
+    n = ni**2/p
+    a.loglog(NA, p, color=RED, label='holes p')
+    a.loglog(NA, n, color=BLUE, label='electrons n = n_i^2 / p')
+    a.axhline(ni, color=GREY, ls=':', label='n_i = 1e10 cm^-3')
+    a.plot([1e16, 1e16], [1e4, 1e16], 'o', color=INK, label='example: N_A = 1e16')
+    a.set_xlabel('acceptor density N_A (cm^-3)'); a.set_ylabel('carrier density (cm^-3)')
+    a.set_title('p-type silicon at 300 K'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5001-1-electron-hole')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

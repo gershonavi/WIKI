@@ -4233,3 +4233,7 @@ Status: proposed, not yet edited.
 - The heading of stage 4 says only "Compression", omitting "adiabatic", although the text describes an adiabatic stage.
 - The claim that a reversible Carnot engine has zero power cites a paper on charged AdS black holes, which is not a suitable source for the general statement.
 - Status: proposed, not yet edited.
+
+## 1042. Electron hole
+- Section comparing holes with positrons says "the hole is a quasiparticle whose inertial mass is negative", which contradicts the article's own conclusion a few paragraphs earlier ("Hole is a positive-charge, positive-mass quasiparticle"); it is the electron near the valence-band top that has negative effective mass, the hole's mass is positive.
+- Status: proposed, not yet edited.
