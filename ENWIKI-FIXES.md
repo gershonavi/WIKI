@@ -4156,3 +4156,7 @@ Status: proposed, not yet edited.
 ## 1023. Спектральная серия
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1024. Уравнение Буссинеска
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

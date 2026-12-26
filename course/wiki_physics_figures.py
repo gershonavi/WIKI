@@ -48449,6 +48449,94 @@ def _xt03():
     plt.tight_layout()
     save('XT03-1-spectral-series')
 
+@fig('XV04-1-boussinesq-wave-equation')
+def _xv04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # (a) dispersion relations of water waves, omega h / c0 versus kh
+    a = ax[0]
+    q = np.linspace(0.001, 4, 500)
+    a.plot(q, np.sqrt(q * np.tanh(q)), color='k', lw=2.2, label='full linear theory: omega^2 = g k tanh(kh)')
+    a.plot(q, q / np.sqrt(1 + q ** 2 / 3), color=BLUE, lw=2, label='improved form (IBq): k h / sqrt(1 + (kh)^2 / 3)')
+    qb = q[q < np.sqrt(3)]
+    a.plot(qb, qb * np.sqrt(1 - qb ** 2 / 3), color=RED, lw=2, label='classical ("bad") form: k h sqrt(1 - (kh)^2 / 3)')
+    qu = q[q > np.sqrt(3)]
+    a.plot(qu, qu * np.sqrt(qu ** 2 / 3 - 1), color=RED, lw=1.5, ls='--', label='classical form: growth rate sigma h / c0')
+    a.plot(q, q, color='gray', lw=1, ls=':', label='no dispersion: omega = c0 k')
+    a.axvline(np.sqrt(3), color='gray', lw=0.8, ls=':')
+    a.text(np.sqrt(3) + 0.05, 0.15, 'kh = sqrt(3)', fontsize=8, color='gray')
+    a.set_xlabel('k h')
+    a.set_ylabel('omega h / c0  (c0 = sqrt(g h))')
+    a.set_title('(a) Water waves: dispersion relations')
+    a.legend(fontsize=7.5, loc='upper left')
+    a.set_xlim(0, 4)
+    a.set_ylim(0, 4)
+    # (b) mass-spring lattice: exact dispersion and its continuum (Boussinesq) approximations
+    b = ax[1]
+    ql = np.linspace(0.001, np.pi, 400)
+    b.plot(ql, 2 * np.sin(ql / 2), color='k', lw=2.2, label='lattice: omega = 2 sqrt(K/m) sin(q l / 2)')
+    b.plot(ql, ql * np.sqrt(np.clip(1 - ql ** 2 / 12, 0, None)), color=RED, lw=2,
+           label='Boussinesq: q l sqrt(1 - (q l)^2 / 12)')
+    b.plot(ql, ql / np.sqrt(1 + ql ** 2 / 12), color=BLUE, lw=2, label='improved form: q l / sqrt(1 + (q l)^2 / 12)')
+    b.plot(ql, ql, color='gray', lw=1, ls=':', label='continuum string: omega = c q')
+    b.plot([1.0], [2 * np.sin(0.5)], 'o', color='k', ms=6)
+    b.annotate('q l = 1: 0.9589 vs 0.9574', (1.0, 2 * np.sin(0.5)), xytext=(18, -30), textcoords='offset points',
+               fontsize=8, arrowprops=dict(arrowstyle='-', color='gray', lw=0.7))
+    b.set_xlabel('wavenumber q l (l = lattice spacing)')
+    b.set_ylabel('omega / sqrt(K / m)')
+    b.set_title('(b) Fermi-Pasta-Ulam chain and its continuum limit')
+    b.legend(fontsize=7.5, loc='upper left')
+    b.set_xlim(0, np.pi)
+    b.set_ylim(0, 3.2)
+    # (c) head-on collision of two solitary waves of the good Boussinesq equation (normalised units)
+    c = ax[2]
+    N = 1024
+    Lx = 240.0
+    X = (np.arange(N) - N / 2) * Lx / N
+    k = 2 * np.pi * np.fft.fftfreq(N, d=Lx / N)
+
+    def sol(U, x0, sgn):
+        cc = np.sqrt(1 + 2 * U / 3)
+        K = np.sqrt(U / 6) / cc
+        u = U / np.cosh(K * (X - x0)) ** 2
+        du = U * (-2 * K) * np.tanh(K * (X - x0)) / np.cosh(K * (X - x0)) ** 2
+        return u, -sgn * cc * du
+    u1, v1 = sol(0.6, -50.0, 1)
+    u2, v2 = sol(0.3, 50.0, -1)
+    u = u1 + u2
+    v = v1 + v2
+
+    def rhs(u, v):
+        uh = np.fft.fft(u)
+        nh = np.fft.fft(u * u)
+        acc = np.real(np.fft.ifft(-k ** 2 * (uh + nh) / (1 + k ** 2)))
+        return v, acc
+    dt = 0.05
+    snaps = {}
+    times = [0, 15, 30, 44, 58, 74, 90]
+    nsteps = int(times[-1] / dt)
+    for n in range(nsteps + 1):
+        tn = n * dt
+        for tt in times:
+            if abs(tn - tt) < dt / 2:
+                snaps[tt] = u.copy()
+        k1u, k1v = rhs(u, v)
+        k2u, k2v = rhs(u + dt / 2 * k1u, v + dt / 2 * k1v)
+        k3u, k3v = rhs(u + dt / 2 * k2u, v + dt / 2 * k2v)
+        k4u, k4v = rhs(u + dt * k3u, v + dt * k3v)
+        u = u + dt / 6 * (k1u + 2 * k2u + 2 * k3u + k4u)
+        v = v + dt / 6 * (k1v + 2 * k2v + 2 * k3v + k4v)
+    for i, tt in enumerate(times):
+        off = i * 0.55
+        c.plot(X, snaps[tt] + off, color=BLUE if tt != 44 else RED, lw=1.6)
+        c.text(-118, off + 0.06, 't = %d' % tt, fontsize=8)
+    c.set_xlabel('position X = x sqrt(3) / h')
+    c.set_ylabel('u = 3 eta / (2 h), shifted upwards with time')
+    c.set_title('(c) Head-on collision, improved Boussinesq')
+    c.set_xlim(-120, 120)
+    c.set_yticks([])
+    plt.tight_layout()
+    save('XV04-1-boussinesq-wave-equation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
