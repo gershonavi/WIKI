@@ -1092,3 +1092,4 @@ import WikiPhysics.PlasmaPhysics
 import WikiPhysics.MagneticPermeability
 import WikiPhysics.EulerEquationsFluid
 import WikiPhysics.EquipartitionTheorem
+import WikiPhysics.Isotropy
