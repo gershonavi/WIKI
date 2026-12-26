@@ -48243,6 +48243,45 @@ def _xt01():
     plt.tight_layout()
     save('XT01-1-photoelectric-threshold')
 
+@fig('XU02-1-nonequilibrium-carriers')
+def _xu02():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    kT = 0.025852; ni = 9.65e9; n0 = 1e15; p0 = ni**2 / n0
+    dn = np.logspace(2, 17, 400)
+    Fn = kT * np.log((n0 + dn) / ni); Fp = -kT * np.log((p0 + dn) / ni)
+    ax[0].semilogx(dn, Fn, color=BLUE, lw=2, label=r'$F_n - E_i$ (electrons, majority)')
+    ax[0].semilogx(dn, Fp, color=RED, lw=2, label=r'$F_p - E_i$ (holes, minority)')
+    ax[0].axhline(kT * np.log(n0 / ni), color=GREY, ls=':', lw=1)
+    ax[0].text(2e2, kT * np.log(n0 / ni) + 0.02, 'equilibrium E_F', color=GREY, fontsize=9)
+    ax[0].axhline(0, color=INK, lw=0.6)
+    ax[0].plot([1e13, 1e13], [-kT * np.log((p0 + 1e13) / ni), kT * np.log((n0 + 1e13) / ni)], color=GREEN, lw=3,
+               label='splitting 0.478 eV at 1e13')
+    ax[0].set_xlabel(r'excess density $\Delta n = \Delta p$ (cm$^{-3}$)'); ax[0].set_ylabel('energy relative to E_i (eV)')
+    ax[0].set_title('Quasi-Fermi levels, n-Si, N_D = 1e15, 300 K'); ax[0].legend(fontsize=8, loc='lower left')
+    ax[0].set_ylim(-0.45, 0.45)
+    # PCD decay
+    t = np.linspace(0, 1000, 500)
+    teff = 1 / (1 / 1e-3 + 2 * 100 / 0.03) * 1e6
+    ax[1].plot(t, np.exp(-t / 1000), color=GREY, lw=2, label='bulk only, tau_b = 1000 us')
+    ax[1].plot(t, np.exp(-t / teff), color=BLUE, lw=2, label='with S = 100 cm/s: tau_eff = %.0f us' % teff)
+    axin = ax[1].inset_axes([0.5, 0.42, 0.45, 0.33])
+    axin.semilogy(t, np.exp(-t / 1000), color=GREY); axin.semilogy(t, np.exp(-t / teff), color=BLUE)
+    axin.set_ylim(1e-3, 1.2); axin.set_title('log scale: slope -1/tau', fontsize=8); axin.tick_params(labelsize=7)
+    ax[1].set_xlabel('time after the light pulse (us)'); ax[1].set_ylabel(r'$\Delta\sigma(t)/\Delta\sigma(0)$')
+    ax[1].set_title('Photoconductive decay, 300 um wafer'); ax[1].legend(fontsize=8, loc='upper right')
+    # ambipolar
+    Dn = 1350 * kT; Dp = 480 * kT
+    r = np.logspace(-4, 3, 400); n = n0 * (1 + r); p = n0 * r + p0
+    Da = (n + p) * Dn * Dp / (n * Dn + p * Dp)
+    ax[2].semilogx(r, Da, color=BLUE, lw=2, label='D_a')
+    ax[2].axhline(Dp, color=RED, ls='--', lw=1, label='D_p = %.1f (minority)' % Dp)
+    ax[2].axhline(2 * Dn * Dp / (Dn + Dp), color=GREEN, ls='--', lw=1,
+                  label='2 D_n D_p/(D_n + D_p) = %.1f' % (2 * Dn * Dp / (Dn + Dp)))
+    ax[2].set_xlabel(r'injection level $\Delta n / n_0$'); ax[2].set_ylabel('diffusion coefficient (cm^2/s)')
+    ax[2].set_title('Ambipolar diffusion in n-Si'); ax[2].legend(fontsize=8, loc='upper left'); ax[2].set_ylim(10, 21)
+    plt.tight_layout()
+    save('XU02-1-nonequilibrium-carriers')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
