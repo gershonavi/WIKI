@@ -44088,6 +44088,44 @@ def _xk26():
     plt.tight_layout()
     save('XK26-1-azbel-kaner-resonance')
 
+@fig('XM08-1-sound-refraction')
+def _xm08():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    c1, c2 = 343.0, 1480.0
+    ax[0].axhline(0, color=INK); ax[0].fill_between([-1, 1], -1, 0, color=BLUE, alpha=0.1)
+    ax[0].text(-0.95, 0.85, 'air, c = 343 m/s', fontsize=9); ax[0].text(0.2, -0.3, 'water, c = 1480 m/s', fontsize=9)
+    for th, col in [(5, GREEN), (10, ORANGE), (13.4, RED)]:
+        t1 = np.radians(th); s2 = np.sin(t1)*c2/c1
+        ax[0].plot([-np.tan(t1)*0.9, 0], [0.9, 0], color=col)
+        if s2 < 1:
+            t2 = np.arcsin(s2); ax[0].plot([0, np.tan(t2)*0.9 if t2 < np.radians(85) else 1], [0, -0.9 if t2 < np.radians(85) else -0.9/np.tan(t2)], color=col, label='%g deg -> %.1f deg' % (th, np.degrees(t2)))
+        else:
+            ax[0].plot([0, 1], [0, -0.0], color=col, label='%g deg: critical' % th)
+    ax[0].set_xlim(-1, 1); ax[0].set_ylim(-1, 1); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Air -> water: rays bend away from the normal'); ax[0].legend(fontsize=7.5, loc='lower left')
+    z = np.linspace(0, 5000, 300)
+    zc = 1000.0; eps = 0.0057; B = 1300.0
+    eta = 2*(z - zc)/B
+    cz = 1480*(1 + eps*(eta + np.exp(-eta) - 1))
+    ax[1].plot(cz, z, color=BLUE)
+    ax[1].invert_yaxis(); ax[1].set_xlabel('sound speed (m/s)'); ax[1].set_ylabel('depth (m)')
+    ax[1].set_title('Munk profile: SOFAR axis near 1000 m')
+    from math import cos, radians
+    for th0, col in [(3, GREEN), (6, ORANGE), (8, RED)]:
+        x = [0.0]; zz = [zc]; th = radians(th0); dx = 200.0; cc0 = 1480.0/np.cos(th)
+        zcur = zc; sgn = 1
+        for i in range(1500):
+            e = 2*(zcur - zc)/B; cl = 1480*(1 + eps*(e + np.exp(-e) - 1))
+            ct = cl/cc0
+            if ct >= 1: sgn = -sgn; ct = 0.99999
+            ang = np.arccos(ct)
+            zcur = zcur + sgn*dx*np.tan(ang); x.append(x[-1] + dx); zz.append(zcur)
+        ax[2].plot(np.array(x)/1000, zz, color=col, label='%d deg at the axis' % th0)
+    ax[2].invert_yaxis(); ax[2].set_xlabel('range (km)'); ax[2].set_ylabel('depth (m)')
+    ax[2].set_title('Rays trapped in the SOFAR channel'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM08-1-sound-refraction')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
