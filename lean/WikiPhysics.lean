@@ -1063,3 +1063,4 @@ import WikiPhysics.HeatOfVaporization
 import WikiPhysics.ClosedMechanicalSystem
 import WikiPhysics.PoissonAdiabat
 import WikiPhysics.DebyeTemperature
+import WikiPhysics.ElectronHeatCapacity
