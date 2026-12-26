@@ -45838,6 +45838,30 @@ def _xn10():
     plt.tight_layout()
     save('XN10-1-graphene-dirac')
 
+@fig('XL29-1-wake-flow')
+def _xl29():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    y = np.linspace(-0.06, 0.06, 400); U, nu, A = 1.0, 1.5e-5, 1.0
+    for x, c in [(0.5, BLUE), (2.0, GREEN), (8.0, RED)]:
+        ud = A / np.sqrt(x) * np.exp(-U * y**2 / (4 * nu * x))
+        ax[0].plot(U - 0.05 * ud, y * 100, color=c, lw=2, label='x = %.1f m' % x)
+    ax[0].set_xlabel('u / U'); ax[0].set_ylabel('y (cm)'); ax[0].set_title('Laminar far wake: deficit ~ x^-1/2, width ~ x^1/2'); ax[0].legend(fontsize=8)
+    d = np.linspace(0.002, 0.05, 200)
+    for U_, c in [(2, BLUE), (5, GREEN), (10, RED)]:
+        ax[1].loglog(d * 100, 0.2 * U_ / d, color=c, lw=2, label='U = %d m/s' % U_)
+    ax[1].plot([1], [100], 'ko'); ax[1].text(1.1, 120, '1 cm wire, 5 m/s: 100 Hz', fontsize=8)
+    ax[1].tick_params(axis='x', which='minor', labelbottom=False); ax[1].set_xticks([0.2, 0.5, 1, 2, 5]); ax[1].set_xticklabels(['0.2', '0.5', '1', '2', '5']); ax[1].set_xlabel('cylinder diameter (cm)'); ax[1].set_ylabel('shedding frequency (Hz)'); ax[1].set_title('Karman street: f = St U / d, St = 0.2'); ax[1].legend(fontsize=8)
+    th = np.radians(19.47)
+    xs = np.linspace(0, 10, 100)
+    ax[2].plot(-xs, xs * np.tan(th), 'k', lw=1); ax[2].plot(-xs, -xs * np.tan(th), 'k', lw=1)
+    for k in range(1, 9):
+        s = np.linspace(-1, 1, 50)
+        ax[2].plot(-k * 1.1 + 0.15 * k * s**2, 0.36 * k * s, color=BLUE, lw=1)
+    ax[2].plot([0], [0], 'r>', ms=10); ax[2].text(-9.5, -4.6, 'half-angle arcsin(1/3) = 19.47 deg', fontsize=8)
+    ax[2].set_aspect('equal'); ax[2].set_xlim(-10.5, 1); ax[2].axis('off'); ax[2].set_title('Kelvin ship wake (schematic)')
+    plt.tight_layout()
+    save('XL29-1-wake-flow')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
