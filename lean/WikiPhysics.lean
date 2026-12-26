@@ -1061,3 +1061,4 @@ import WikiPhysics.IdealGasHeatCapacity
 import WikiPhysics.NonequilibriumCarriers
 import WikiPhysics.HeatOfVaporization
 import WikiPhysics.ClosedMechanicalSystem
+import WikiPhysics.PoissonAdiabat
