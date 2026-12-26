@@ -933,3 +933,4 @@ import WikiPhysics.RecombinationRadiation
 import WikiPhysics.QuantumCriticality
 import WikiPhysics.AzbelKanerResonance
 import WikiPhysics.SoundRefraction
+import WikiPhysics.PlasmaElectrodynamics
