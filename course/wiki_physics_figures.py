@@ -49595,6 +49595,38 @@ def _l2002():
     plt.tight_layout()
     save('L2002-1-borosilicate')
 
+@fig('L5002-1-color-confinement')
+def _l5002():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    hc, kap, sig = 0.1973, 0.5, 0.18/0.1973
+    r = np.linspace(0.08, 1.8, 400)
+    a.plot(r, -kap*hc/r + sig*r, color=BLUE, lw=2, label='Cornell V(r)')
+    a.plot(r, -kap*hc/r, color=RED, ls='--', label='Coulomb: -kappa hbar c / r')
+    a.plot(r, sig*r, color=GREEN, ls='--', label='string: sigma r')
+    a.axhline(1.0, color=GREY, ls=':', label='string breaking (approx.)')
+    a.set_ylim(-1.5, 2); a.set_xlabel('r (fm)'); a.set_ylabel('V (GeV)')
+    a.set_title('Quark-antiquark potential'); a.legend(fontsize=8, loc='lower right')
+    a = ax[1]
+    rho = [(0.77526, 1), (1.3182, 2), (1.6888, 3)]
+    om = [(0.78266, 1), (1.2754, 2), (1.667, 3)]
+    a.plot([m**2 for m, j in rho], [j for m, j in rho], 'o', color=BLUE, ms=8, label='rho, a2, rho3')
+    a.plot([m**2 for m, j in om], [j for m, j in om], 's', mfc='none', mec=RED, color=RED, ms=9, label='omega, f2, omega3')
+    M2 = np.linspace(0, 3.5, 50)
+    al = 1/(2*np.pi*0.18)
+    a.plot(M2, 1 + al*(M2 - 0.601), color=GREY, ls='--', label='string slope 1/(2 pi sigma) = 0.88 GeV^-2')
+    a.set_xlabel('M^2 (GeV^2)'); a.set_ylabel('spin J'); a.set_title('Regge trajectories')
+    a.legend(fontsize=8, loc='upper left')
+    a = ax[2]
+    R = np.linspace(0, 2, 100)
+    T = 1.0
+    a.plot(R, sig*R*T/hc, color=BLUE, lw=2, label='area law: sigma R T')
+    a.plot(R, 0.6*2*(R + T)/hc*0.2, color=RED, ls='--', label='perimeter law: mu 2(R+T)')
+    a.set_xlabel('R (fm), with T = 1 fm/c'); a.set_ylabel('-ln W'); a.set_title('Wilson loop criterion')
+    a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5002-1-color-confinement')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4256,3 +4256,7 @@ Status: proposed, not yet edited.
 - The maximum service temperature is given as about 500 °C in one section and 268 °C for "lower-cost" borosilicate in another, without saying which grades are meant.
 - The expansion coefficients of the molybdenum, tungsten and Kovar sealing glasses are given without units (presumably 10⁻⁶ K⁻¹).
 - Status: proposed, not yet edited.
+
+## 1046. Color confinement
+- The lead gives the Hagedorn/deconfinement temperature as "approximately 2 tera kelvin (corresponding to energies of approximately 130–140 MeV per particle)". The two numbers do not match (140 MeV/k_B ≈ 1.6 × 10¹² K), and current lattice QCD places the crossover at about 156 MeV (HotQCD 2019: 156.5 ± 1.5 MeV, ≈ 1.8 × 10¹² K), above the quoted 130–140 MeV.
+- Status: proposed, not yet edited.
