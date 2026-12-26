@@ -46873,6 +46873,25 @@ def _xj78():
     plt.tight_layout()
     save('XJ78-1-prandtl-tube')
 
+@fig('XJ79-1-planck-area')
+def _xj79():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lp2 = 2.6123e-70; G = 6.6743e-11; c = 2.99792458e8; Ms = 1.98847e30; mP = 2.1764e-8
+    M = np.logspace(np.log10(mP), np.log10(1e10*Ms), 300)
+    A = 16*np.pi*G**2*M**2/c**4
+    ax[0].loglog(M/Ms, A/(4*lp2), color=BLUE)
+    ax[0].plot([1], [1.049e77], 'ko'); ax[0].text(1.5, 2e74, 'Sun mass: 1.05e77', fontsize=8)
+    ax[0].set_xlabel('black-hole mass (solar masses)'); ax[0].set_ylabel('S / k_B'); ax[0].set_title('Bekenstein-Hawking entropy')
+    j = np.arange(0.5, 5.01, 0.5); g = 0.2375
+    ax[1].stem(j, 8*np.pi*g*np.sqrt(j*(j + 1)))
+    ax[1].set_xlabel('spin label j'); ax[1].set_ylabel('area / l_P^2'); ax[1].set_title('LQG area eigenvalues (single puncture)')
+    R = np.logspace(-35, 27, 300)
+    ax[2].loglog(R, 4*np.pi*R**2/(4*lp2*np.log(2)), color=RED, label='holographic bound (bits)')
+    ax[2].loglog(R, (4*np.pi/3)*R**3/lp2**1.5, color=BLUE, ls='--', label='number of Planck volumes')
+    ax[2].set_xlabel('radius (m)'); ax[2].set_title('Area law vs volume law'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ79-1-planck-area')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
