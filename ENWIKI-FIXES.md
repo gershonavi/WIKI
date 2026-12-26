@@ -3972,3 +3972,7 @@ Status: proposed, not yet edited.
 ## 977. Размер элементарной частицы
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 978. Спиновая асимметрия
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

@@ -46488,6 +46488,24 @@ def _xj69():
     plt.tight_layout()
     save('XJ69-1-particle-size')
 
+@fig('XJ70-1-spin-asymmetry')
+def _xj70():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    N = np.logspace(2, 7, 200)
+    for P, c in [(1.0, BLUE), (0.8, GREEN), (0.4, RED)]:
+        ax[0].loglog(N, np.sqrt(1/N)/P, color=c, label=f'P = {P}')
+    ax[0].plot([2e4], [0.00706/0.8], 'o', color='black')
+    ax[0].set_xlabel('total events N'); ax[0].set_ylabel('statistical error on A'); ax[0].set_title('Asymmetry error ~ 1/(P sqrt(N))'); ax[0].legend(fontsize=8)
+    ax[1].errorbar([1], [0.126], yerr=[0.018], fmt='o', color=RED, capsize=4, label='EMC 1988 (stat+sys)')
+    ax[1].axhline(0.185, color=BLUE, ls='--', label='Ellis-Jaffe 0.185')
+    ax[1].axhline(0.2006, color=BLUE, ls=':', label='Ellis-Jaffe, no QCD corr.')
+    ax[1].set_xlim(0, 2); ax[1].set_xticks([]); ax[1].set_ylabel('Gamma_1 (proton)'); ax[1].set_title('Proton spin crisis'); ax[1].legend(fontsize=8)
+    ax[2].bar(['Delta u', 'Delta d', 'Delta s', 'Delta Sigma'], [0.832, -0.438, -0.093, 0.30], color=[BLUE, RED, GREEN, 'gray'])
+    ax[2].axhline(0, color='black', lw=0.8)
+    ax[2].set_ylabel('helicity contribution'); ax[2].set_title('Quark spin content (approx. global values)')
+    plt.tight_layout()
+    save('XJ70-1-spin-asymmetry')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
