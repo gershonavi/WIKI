@@ -45289,6 +45289,32 @@ def _xn06():
     plt.tight_layout()
     save('XN06-1-auger-recombination')
 
+@fig('XL22-1-vacillation')
+def _xl22():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    Ta = np.logspace(5, 10, 200)
+    A.loglog(Ta, 5e3 / Ta**0.5 + 0 * Ta, color='k', lw=1.5)
+    A.text(1e8, 1.5, 'axisymmetric\n(Hadley) flow', fontsize=8)
+    A.text(1.5e6, 0.25, 'steady waves', fontsize=8)
+    A.fill_between(Ta, 0.02 * (Ta / 1e7)**0.1, 0.04 * (Ta / 1e7)**0.1, where=Ta > 3e7, color=RED, alpha=0.25)
+    A.text(2e8, 0.03, 'vacillation', fontsize=8, color=RED)
+    A.text(2e9, 0.01, 'irregular\n(geostrophic turbulence)', fontsize=8)
+    A.plot([1.438e7, 1.294e8], [0.94, 0.104], 'ko'); A.text(1.6e7, 1.1, 'Omega = 1', fontsize=8); A.text(1.4e8, 0.13, 'Omega = 3', fontsize=8)
+    A.set_ylim(5e-3, 5); A.set_xlabel('Taylor number Ta'); A.set_ylabel('thermal Rossby number Ro_T'); A.set_title('Regime diagram of the annulus (schematic)')
+    t = np.linspace(0, 60, 1200)
+    amp = 1 + 0.3 * np.sin(2 * np.pi * t / 15)
+    ax[1].plot(t, amp * np.cos(2 * np.pi * t / 1.5), color=BLUE, lw=0.8, label='wave at a fixed probe')
+    ax[1].plot(t, amp, color=RED, lw=2, label='amplitude: vacillation period ~ 10 wave periods')
+    ax[1].set_xlabel('time (rotation periods)'); ax[1].set_ylabel('temperature anomaly (arb.)'); ax[1].set_title('Amplitude vacillation (schematic)'); ax[1].legend(fontsize=8)
+    th = np.linspace(0, 2 * np.pi, 400)
+    for ph, c in [(0, BLUE), (np.pi, RED)]:
+        r = 1 + 0.25 * np.cos(4 * th) * (1 + 0.5 * np.cos(ph)) + 0.12 * np.cos(4 * th + 0.8 * np.sin(4 * th)) * np.cos(ph)
+        ax[2].plot(r * np.cos(th), r * np.sin(th), color=c, lw=2, label='phase %s' % ('0' if ph == 0 else 'half period'))
+    ax[2].set_aspect('equal'); ax[2].axis('off'); ax[2].set_title('Shape (structural) vacillation, wavenumber 4'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XL22-1-vacillation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
