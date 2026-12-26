@@ -45254,6 +45254,41 @@ def _xm17():
     plt.tight_layout()
     save('XM17-1-compound-nucleus')
 
+@fig('XN06-1-auger-recombination')
+def _xn06():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = np.linspace(-1.2, 1.2, 300)
+    Eg, me, mh = 1.0, 0.2, 0.8
+    ax[0].plot(k, Eg + k**2/me*0.5, color=BLUE, label='conduction band')
+    ax[0].plot(k, -k**2/mh*0.5, color=RED, label='heavy-hole band')
+    pts = {'e1': (0.28, Eg + 0.28**2/me*0.5), 'e2': (-0.18, Eg + 0.18**2/me*0.5),
+           'h': (0.32, -0.32**2/mh*0.5), 'e3': (0.62, Eg + 0.62**2/me*0.5)}
+    for key, (x0, y0) in pts.items():
+        ax[0].plot(x0, y0, 'o', color=INK if key != 'h' else 'white', mec=INK, ms=7)
+        ax[0].text(x0 + 0.04, y0 - 0.12, key, fontsize=9)
+    ax[0].annotate('', xy=pts['h'], xytext=pts['e1'], arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    ax[0].annotate('', xy=pts['e3'], xytext=pts['e2'], arrowprops=dict(arrowstyle='->', color=GREEN, lw=1.5))
+    ax[0].text(-1.15, 1.9, 'CHCC: e1 falls into h, e2 takes the energy', fontsize=8)
+    ax[0].set_xlabel('wave vector (arb.)'); ax[0].set_ylabel('energy (arb.)'); ax[0].set_ylim(-1, 2.1)
+    ax[0].set_title('Band-to-band Auger process'); ax[0].legend(fontsize=8, loc='lower left')
+    mu = np.linspace(0, 1, 200)
+    ax[1].plot(mu, mu/(1 + mu), color=INK, label='activation energy / E_g = mu / (1 + mu)')
+    for name, m, col in [('InSb', 0.014/0.43, BLUE), ('InGaAsP 1.55 um', 0.041/0.46, GREEN), ('GaAs', 0.067/0.5, RED)]:
+        ax[1].plot(m, m/(1 + m), 'o', color=col, label=name)
+    ax[1].set_xlabel('mass ratio mu = m_e / m_h'); ax[1].set_ylabel('Delta E / E_g')
+    ax[1].set_title('CHCC threshold (parabolic bands)'); ax[1].legend(fontsize=8)
+    n = np.logspace(16, 21, 300); A, B, C = 1e7, 1e-11, 1e-30
+    tot = A + B*n + C*n**2
+    ax[2].semilogx(n, B*n/tot, color=INK, label='internal quantum efficiency Bn / (A + Bn + Cn^2)')
+    ax[2].semilogx(n, A/tot, color=GREY, ls='--', label='defect (SRH) share')
+    ax[2].semilogx(n, C*n**2/tot, color=RED, ls='--', label='Auger share')
+    ax[2].axvline(np.sqrt(A/C), color=GREY, ls=':')
+    ax[2].text(3.6e18, 0.9, 'n* = sqrt(A/C)', fontsize=8)
+    ax[2].set_ylim(0, 1); ax[2].set_xlabel('carrier density n (cm^-3)'); ax[2].set_ylabel('fraction of recombination')
+    ax[2].set_title('ABC model: efficiency droop (A=1e7, B=1e-11, C=1e-30)'); ax[2].legend(fontsize=7, loc='center left')
+    plt.tight_layout()
+    save('XN06-1-auger-recombination')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

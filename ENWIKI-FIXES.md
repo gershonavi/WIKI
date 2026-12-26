@@ -3816,3 +3816,7 @@ Status: proposed, not yet edited.
 ## 938. Составное ядро
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 939. Оже-рекомбинация
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
