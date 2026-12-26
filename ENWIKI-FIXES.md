@@ -4417,3 +4417,7 @@ Status: proposed, not yet edited.
 ## 1077. Self-adjoint operator
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1078. Radiant flux
+- The article states the defining formulas for radiant flux and spectral flux but never gives the conversion between spectral flux per unit frequency and per unit wavelength, Φe,λ = (c/λ²) Φe,ν, nor notes that the two spectra peak at different places; this is an omission rather than an error.
+- Status: proposed, not yet edited.

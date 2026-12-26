@@ -50920,6 +50920,58 @@ def _l5011():
     plt.tight_layout()
     save('L5011-1-self-adjoint-operator')
 
+@fig('L4006-1-radiant-flux')
+def _l4006():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h, c, k = 6.62607015e-34, 299792458.0, 1.380649e-23
+    T = 5772.0; R = 6.957e8
+    lam = np.linspace(0.1e-6, 3e-6, 2000)
+    Bl = 2 * h * c**2 / lam**5 / np.expm1(h * c / (lam * k * T))         # W sr^-1 m^-3
+    Phil = 4 * np.pi * R**2 * np.pi * Bl                                  # W per m of wavelength
+    a0 = ax[0]
+    a0.plot(lam * 1e9, Phil / Phil.max(), color=RED, lw=2, label='per wavelength (peak 5.0e23 W/nm)')
+    nu = c / lam
+    Bn = 2 * h * nu**3 / c**2 / np.expm1(h * nu / (k * T))
+    Phin = 4 * np.pi * R**2 * np.pi * Bn
+    a0.plot(lam * 1e9, Phin / Phin.max(), color=BLUE, lw=2, ls='--', label='per frequency, plotted at lambda = c/nu')
+    a0.axvline(2.8978e-3 / T * 1e9, color=RED, lw=0.8, ls=':')
+    a0.axvline(c / (2.8214 * k * T / h) * 1e9, color=BLUE, lw=0.8, ls=':')
+    a0.text(520, 0.15, 'peak per nm:\n502 nm', fontsize=8, color=RED)
+    a0.text(910, 0.5, 'peak per THz:\n883 nm\n(339 THz)', fontsize=8, color=BLUE)
+    a0.set_xlabel('wavelength (nm)'); a0.set_ylabel('spectral radiant flux (normalised)')
+    a0.set_title('Sun as a 5772 K blackbody: L = 3.83e26 W'); a0.legend(fontsize=8)
+    a0.set_xlim(100, 3000)
+    # panel 2: Earth energy budget
+    S = 1361.0
+    bars = [('solar constant S', S, '0.6'), ('average over sphere S/4', S / 4, BLUE),
+            ('absorbed (1 - 0.30) S/4', 0.7 * S / 4, GREEN), ('measured outgoing longwave', 240.0, RED)]
+    for i, (lab, v, col) in enumerate(bars):
+        ax[1].barh(i, v, color=col, alpha=0.8)
+        ax[1].text(v + 15, i, '%.0f W/m^2' % v, va='center', fontsize=9)
+    ax[1].set_yticks(range(4)); ax[1].set_yticklabels([b[0] for b in bars], fontsize=9)
+    ax[1].invert_yaxis(); ax[1].set_xlim(0, 1700)
+    ax[1].set_xlabel('flux per unit area of Earth (W/m^2)')
+    ax[1].set_title('Earth: absorbed solar flux = emitted infrared flux')
+    # panel 3: photopic efficacy
+    l = np.linspace(380, 780, 400)
+    lt = np.array([380, 390, 400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 510, 520, 530, 540, 550, 555,
+                   560, 570, 580, 590, 600, 610, 620, 630, 640, 650, 660, 670, 680, 690, 700, 710, 720, 730, 740,
+                   750, 760, 770, 780])
+    vt = np.array([4e-5, 1.2e-4, 4e-4, 1.2e-3, 4e-3, 0.0116, 0.023, 0.038, 0.060, 0.091, 0.139, 0.208, 0.323, 0.503,
+                   0.710, 0.862, 0.954, 0.995, 1.0, 0.995, 0.952, 0.870, 0.757, 0.631, 0.503, 0.381, 0.265, 0.175,
+                   0.107, 0.061, 0.032, 0.017, 0.0082, 0.0041, 0.0021, 0.00105, 0.00052, 0.00025, 0.00012, 6e-5,
+                   3e-5, 1.5e-5])
+    V = np.interp(l, lt, vt)
+    ax[2].plot(l, 683 * V, color=GREEN, lw=2, label='683 lm/W x V(lambda), CIE photopic')
+    ax[2].axvline(555, color='0.6', lw=0.8, ls=':'); ax[2].text(565, 650, '555 nm:\n683 lm/W', fontsize=8)
+    ax[2].plot([532], [683 * np.interp(532, lt, vt)], 'ko')
+    ax[2].text(385, 680, '532 nm green laser:\nV = 0.88, about 600 lm/W', fontsize=8)
+    ax[2].set_xlabel('wavelength (nm)'); ax[2].set_ylabel('luminous efficacy (lm/W)')
+    ax[2].set_title('Radiant flux (W) vs luminous flux (lm)'); ax[2].legend(fontsize=8, loc='lower right')
+    ax[2].set_ylim(0, 760)
+    plt.tight_layout()
+    save('L4006-1-radiant-flux')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
