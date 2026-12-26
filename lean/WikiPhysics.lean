@@ -935,3 +935,4 @@ import WikiPhysics.AzbelKanerResonance
 import WikiPhysics.SoundRefraction
 import WikiPhysics.PlasmaElectrodynamics
 import WikiPhysics.LandauDiamagnetism
+import WikiPhysics.WannierMottExciton
