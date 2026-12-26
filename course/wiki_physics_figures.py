@@ -50288,6 +50288,39 @@ def _l4003():
     plt.tight_layout()
     save('L4003-1-reflection')
 
+@fig('L5007-1-isolated-system')
+def _l5007():
+    from math import comb, lgamma
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    q = np.arange(7)
+    p = np.array([comb(k + 2, 2)*comb(6 - k + 2, 2) for k in q], float)
+    a.bar(q/6, p/p.sum()*6, width=0.12, color=BLUE, alpha=0.7, label='3 + 3 oscillators, 6 quanta')
+    N, Q = 300, 600
+    qq = np.arange(Q + 1)
+    lw = np.array([lgamma(k + N) - lgamma(k + 1) - lgamma(N) + lgamma(Q - k + N) - lgamma(Q - k + 1) - lgamma(N) for k in qq])
+    w = np.exp(lw - lw.max()); w = w/w.sum()*Q
+    a.plot(qq/Q, w, color=RED, lw=2, label='300 + 300 oscillators, 600 quanta')
+    a.set_xlabel('fraction of energy in solid A'); a.set_ylabel('probability density')
+    a.set_title('Energy sharing in an isolated system'); a.legend(fontsize=8)
+    a = ax[1]
+    mc = 385.0; T1, T2 = 373.15, 273.15
+    Tf = np.linspace(280, 365, 300)
+    S = mc*np.log(Tf/T1) + mc*np.log((T1 + T2 - Tf)/T2)
+    a.plot(Tf - 273.15, S, color=BLUE, lw=2, label='total entropy change')
+    a.plot([50], [mc*np.log(323.15**2/(T1*T2))], 'o', color=RED, label='equilibrium: 50 C, +9.3 J/K')
+    a.axhline(0, color=GREY, lw=0.8)
+    a.set_xlabel('final temperature of the hot block (C)'); a.set_ylabel('Delta S (J/K)')
+    a.set_title('Two copper blocks, energy conserved'); a.legend(fontsize=8)
+    a = ax[2]
+    r = np.linspace(1, 5, 200)
+    a.plot(r, 8.314*np.log(r), color=GREEN, lw=2, label='Delta S = R ln(V_f / V_i)')
+    a.plot([2], [8.314*np.log(2)], 'o', color=RED, label='doubling: 5.76 J/K')
+    a.set_xlabel('V_f / V_i'); a.set_ylabel('Delta S (J/K per mole)')
+    a.set_title('Joule free expansion'); a.legend(fontsize=8)
+    plt.tight_layout()
+    save('L5007-1-isolated-system')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

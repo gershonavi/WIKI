@@ -4339,3 +4339,7 @@ Status: proposed, not yet edited.
 - References: the citation "M. Iona (1982)" carries the bibcode 1982PhTea..20..278G; the final letter of a bibcode is the first author's initial, so either the author or the bibcode is wrong and should be checked.
 - Section "Other types of reflection" (radio): "reflection of VHF and higher frequencies is important for radio transmission" is misleading as worded; long-distance sky-wave propagation relies on ionospheric reflection, which works mainly below the VHF band. At VHF and above, reflections matter mainly for multipath and radar.
 - Status: proposed, not yet edited.
+
+## 1062. Isolated system
+- No errors found.
+- Status: proposed, not yet edited.
