@@ -1154,3 +1154,4 @@ import WikiPhysics.EffectiveFieldTheory
 import WikiPhysics.KibbleBalance
 import WikiPhysics.PenningTrap
 import WikiPhysics.VirasoroAlgebra
+import WikiPhysics.KineticTheoryGases
