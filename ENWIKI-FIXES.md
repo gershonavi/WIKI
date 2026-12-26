@@ -3996,3 +3996,7 @@ Status: proposed, not yet edited.
 ## 983. Гипомагнетизм
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 984. Термострессовая конвекция
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

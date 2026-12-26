@@ -46647,6 +46647,31 @@ def _xj72():
     plt.tight_layout()
     save('XJ72-1-hypomagnetism')
 
+@fig('XL38-1-thermal-stress-convection')
+def _xl38():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x, y = np.meshgrid(np.linspace(-3, 3, 300), np.linspace(-3, 3, 300))
+    r = np.sqrt(x**2 + y**2); th = np.arctan2(y, x)
+    T = np.where(r > 1, 1 + 1 / r, np.nan)
+    ax[0].contourf(x, y, T, levels=20, cmap='inferno')
+    psi = np.where(r > 1, (1 - 1 / r**2)**2 * np.sin(2 * th) / r, np.nan)
+    ax[0].contour(x, y, psi, levels=12, colors='w', linewidths=0.8, linestyles='solid')
+    ax[0].add_patch(plt.Circle((0, 0), 1, color='gray'))
+    ax[0].set_aspect('equal'); ax[0].set_xticks([]); ax[0].set_yticks([])
+    ax[0].set_title('Heated body, quadrupole flow pattern (schematic)')
+    th_ = np.linspace(0, 1, 200)
+    ax[1].plot(th_, 1.5e-5 / 0.01 * th_**2 * 1e3, color=RED, lw=2, label='thermal stress: (nu/L) theta^2')
+    ax[1].plot(th_, 9.81e-6 * th_ * 0.01**2 / 1.5e-5 * 1e3, color=BLUE, lw=2, label='buoyancy at 1e-6 g')
+    ax[1].plot(th_, 9.81e-4 * th_ * 0.01**2 / 1.5e-5 * 1e3, color=GREEN, lw=2, ls='--', label='buoyancy at 1e-4 g')
+    ax[1].plot([0.5], [0.375], 'ko'); ax[1].text(0.52, 0.3, '0.38 mm/s', fontsize=8)
+    ax[1].set_xlabel('theta = dT / T'); ax[1].set_ylabel('velocity scale (mm/s), L = 1 cm air'); ax[1].set_title('Who wins in microgravity?'); ax[1].legend(fontsize=8)
+    L = np.logspace(-4, -1, 200)
+    ax[2].loglog(L * 1e3, 1.5e-5 / L * 0.25, color=RED, lw=2, label='thermal stress, theta = 0.5')
+    ax[2].loglog(L * 1e3, 9.81 * 0.5 * L**2 / 1.5e-5, color=BLUE, lw=2, label='buoyancy, 1 g')
+    ax[2].set_xlabel('length scale (mm)'); ax[2].set_ylabel('velocity scale (m/s)'); ax[2].set_title('On Earth only at tiny scales'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL38-1-thermal-stress-convection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
