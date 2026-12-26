@@ -47,7 +47,7 @@ theorem tensionN_bounds : 1.44e5 < tensionN ∧ tensionN < 1.45e5 := by
 theorem regge_relation (σ R : ℝ) (hσ : σ ≠ 0) :
     (π * σ * R) ^ 2 / (2 * π * σ) = π * σ * R ^ 2 / 2 := by
   have hp : π ≠ 0 := pi_ne_zero
-  field_simp; ring
+  first | (field_simp; ring) | field_simp
 
 /-- `156.5 MeV / k_B` in kelvin. -/
 noncomputable def TcK : ℝ := 156.5e6 * e / kB
