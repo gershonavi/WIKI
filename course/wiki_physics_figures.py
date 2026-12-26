@@ -49354,6 +49354,52 @@ def _l1000():
     plt.tight_layout()
     save('L1000-1-lean-timeline')
 
+
+@fig('L2001-1-carnot')
+def _l2001():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    R = 8.314; TH, TC = 500.0, 300.0
+    V1, V2 = 10.0, 20.0
+    V3 = V2 * (TH / TC) ** 1.5; V4 = V1 * (TH / TC) ** 1.5
+    def iso(Va, Vb, T):
+        V = np.linspace(Va, Vb, 200); return V, R * T / (V * 1e-3) / 1e3
+    def adi(Va, Vb, T0, Va0):
+        V = np.linspace(Va, Vb, 200); T = T0 * (Va0 / V) ** (2 / 3); return V, R * T / (V * 1e-3) / 1e3
+    segs = [iso(V1, V2, TH), adi(V2, V3, TH, V2), iso(V3, V4, TC), adi(V4, V1, TC, V4)]
+    cols = [RED, 'gray', BLUE, 'gray']
+    labs = ['1-2 isothermal expansion, 500 K (Q_H in)', '2-3 adiabatic expansion',
+            '3-4 isothermal compression, 300 K (Q_C out)', '4-1 adiabatic compression']
+    for (V, p), c, l in zip(segs, cols, labs):
+        ax[0].plot(V, p, color=c, lw=2, label=l)
+    Vall = np.concatenate([s[0] for s in segs]); pall = np.concatenate([s[1] for s in segs])
+    ax[0].fill(Vall, pall, color=GREEN, alpha=0.15)
+    for i, (V, p) in enumerate(segs):
+        ax[0].annotate(str(i + 1), (V[0], p[0]), textcoords='offset points', xytext=(5, 5), fontsize=11)
+    ax[0].text(13.2, 262, 'W = 1153 J', fontsize=9, color=GREEN)
+    ax[0].set_xlabel('volume (L)'); ax[0].set_ylabel('pressure (kPa)')
+    ax[0].set_title('1 mol monatomic ideal gas, 500 K / 300 K'); ax[0].legend(fontsize=7)
+    S1 = 0.0; S2 = R * np.log(2)
+    ax[1].plot([S1, S2], [TH, TH], color=RED, lw=2, label='Q_H = T_H dS = 2881 J')
+    ax[1].plot([S2, S2], [TH, TC], color='gray', lw=2)
+    ax[1].plot([S2, S1], [TC, TC], color=BLUE, lw=2, label='Q_C = T_C dS = 1729 J')
+    ax[1].plot([S1, S1], [TC, TH], color='gray', lw=2)
+    ax[1].fill([S1, S2, S2, S1], [TH, TH, TC, TC], color=GREEN, alpha=0.15)
+    ax[1].fill([S1, S2, S2, S1], [TC, TC, 0, 0], color=BLUE, alpha=0.08)
+    ax[1].text(1.6, 390, 'W = 1153 J', color=GREEN); ax[1].text(1.6, 140, 'heat rejected', color=BLUE)
+    ax[1].set_xlim(-0.5, 6.3); ax[1].set_ylim(0, 600)
+    ax[1].set_xlabel('entropy change S - S_1 (J/K); dS = R ln 2 = 5.76 J/K'); ax[1].set_ylabel('temperature (K)')
+    ax[1].set_title('The same cycle on a T-S diagram'); ax[1].legend(fontsize=8, loc='upper right')
+    x = np.linspace(0.01, 1, 300)
+    ax[2].plot(x, 1 - x, color=RED, lw=2, label='Carnot limit 1 - T_C/T_H')
+    ax[2].plot(x, 1 - np.sqrt(x), color=BLUE, lw=2, ls='--', label='Curzon-Ahlborn 1 - sqrt(T_C/T_H)')
+    r = 298 / 838
+    ax[2].plot([r], [0.36], 'ko', label='coal plant, 838 K / 298 K (reported 0.36)')
+    ax[2].plot([300 / 500], [0.4], 's', color=GREEN, label='example cycle, 0.40')
+    ax[2].set_xlabel('T_C / T_H'); ax[2].set_ylabel('efficiency')
+    ax[2].set_title('Efficiency limits'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L2001-1-carnot')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

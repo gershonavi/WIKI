@@ -4226,3 +4226,10 @@ Status: proposed, not yet edited.
 ## 1040. Lean (proof assistant)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1041. Carnot cycle
+- Section "Stages": stage 3 says Q_C < 0 (heat leaving the gas), while the efficiency section treats Q_C > 0 as the heat given up by the system; the article should use one sign convention throughout.
+- The sentence "This is true as Q_C and T_C are both smaller in magnitude and in fact are in the same ratio as Q_H/T_H" is garbled; the point is the equality Q_C/T_C = Q_H/T_H.
+- The heading of stage 4 says only "Compression", omitting "adiabatic", although the text describes an adiabatic stage.
+- The claim that a reversible Carnot engine has zero power cites a paper on charged AdS black holes, which is not a suitable source for the general statement.
+- Status: proposed, not yet edited.
