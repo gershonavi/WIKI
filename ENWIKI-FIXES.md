@@ -3912,3 +3912,7 @@ Status: proposed, not yet edited.
 ## 962. Нейтронизация
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 963. Магнетричество
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

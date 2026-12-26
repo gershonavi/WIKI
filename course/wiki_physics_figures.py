@@ -46031,6 +46031,52 @@ def _xo02():
     plt.tight_layout()
     save('XO02-1-neutronization')
 
+@fig('XJ65-1-magnetricity')
+def _xj65():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 5))
+    N = 4
+    # square ice: horizontal bonds h[i][j] (+1 right), vertical bonds v[i][j] (+1 up)
+    rng = np.random.default_rng(3)
+    # simple ice-rule state: horizontal all right on even rows, left on odd rows; vertical up on even cols, down on odd cols
+    a = ax[0]
+    def arrow(x0, y0, dx, dy, c='black'):
+        a.annotate('', xy=(x0 + 0.5 + 0.3*dx, y0 + 0.3*dy) if dy == 0 else (x0 + 0.3*dx, y0 + 0.5 + 0.3*dy),
+                   xytext=(x0 + 0.5 - 0.3*dx, y0 - 0.3*dy) if dy == 0 else (x0 - 0.3*dx, y0 + 0.5 - 0.3*dy),
+                   arrowprops=dict(arrowstyle='->', color=c, lw=1.5))
+    for i in range(N):
+        for j in range(N + 1):
+            d = 1 if i % 2 == 0 else -1
+            c = 'black'
+            if (i, j) == (1, 2):
+                d = -d; c = RED
+            if j < N:
+                arrow(j, i, d, 0, c)
+    for i in range(N - 1):
+        for j in range(N + 1):
+            d = 1 if j % 2 == 0 else -1
+            arrow(j, i, 0, d)
+    for i in range(N):
+        for j in range(N + 1):
+            a.plot(j, i, 'o', color='gray', ms=4)
+    a.plot([3], [1], 'o', color=RED, ms=14, alpha=0.4); a.text(3.1, 1.15, '+Q (3 in)', color=RED, fontsize=8)
+    a.plot([2], [1], 'o', color=BLUE, ms=14, alpha=0.4); a.text(1.55, 1.15, '-Q (3 out)', color=BLUE, fontsize=8)
+    a.set_aspect('equal'); a.set_xlim(-0.5, N + 0.5); a.set_ylim(-0.5, N - 0.5); a.axis('off')
+    a.set_title('Square ice: one flipped spin = monopole pair')
+    r = np.linspace(4.34, 40, 300)
+    ax[1].plot(r, 3.05*4.34/r, color=BLUE)
+    ax[1].axhline(0.3, color='gray', ls=':', label='T = 0.3 K')
+    ax[1].plot([4.34], [3.05], 'o', color=RED)
+    ax[1].set_xlabel('monopole separation (Angstrom)'); ax[1].set_ylabel('Coulomb energy / k_B (K)')
+    ax[1].set_title('Magnetic Coulomb energy in Dy2Ti2O7'); ax[1].legend(fontsize=8)
+    from scipy.special import iv
+    b = np.linspace(1e-3, 2, 300)
+    ax[2].plot(b, iv(1, 2*np.sqrt(2*b))/np.sqrt(2*b), color=GREEN, label='Onsager I1(2 sqrt(2b))/sqrt(2b)')
+    ax[2].plot(b, 1 + b, color='gray', ls='--', label='linear: 1 + b')
+    ax[2].plot([0.227], [1.245], 'o', color=RED)
+    ax[2].set_xlabel('b = l_B / l_T'); ax[2].set_ylabel('K(B) / K(0)'); ax[2].set_title('Second Wien effect'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XJ65-1-magnetricity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
