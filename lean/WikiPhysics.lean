@@ -975,3 +975,4 @@ import WikiPhysics.AbsoluteInstability
 import WikiPhysics.NondegenerateSemiconductor
 import WikiPhysics.CompoundNucleus
 import WikiPhysics.PhaseMatching
+import WikiPhysics.Vacillation
