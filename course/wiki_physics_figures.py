@@ -44682,6 +44682,34 @@ def _xl17():
     plt.tight_layout()
     save('XL17-1-transverse-field')
 
+@fig('XM12-1-specific-acoustic-impedance')
+def _xm12():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    names = ['air', 'water', 'sea water', 'soft tissue', 'bone', 'PZT', 'aluminium', 'steel', 'tungsten']
+    vals = [413, 1.48e6, 1.57e6, 1.63e6, 7.8e6, 30e6, 17.3e6, 46e6, 101e6]
+    order = np.argsort(vals)
+    cols = [BLUE if vals[i] < 2e6 else (GREEN if vals[i] < 2e7 else RED) for i in order]
+    ax[0].barh([names[i] for i in order], [vals[i] for i in order], color=cols)
+    ax[0].set_xscale('log'); ax[0].set_xlabel('characteristic impedance rho c (rayl = Pa s / m)')
+    ax[0].set_title('rho c of common media')
+    kr = np.logspace(-2, 2, 400)
+    ax[1].semilogx(kr, kr**2/(1+kr**2), color=BLUE, label='resistance  Re z / rho c')
+    ax[1].semilogx(kr, kr/(1+kr**2), color=RED, label='reactance  Im z / rho c')
+    ax[1].semilogx(kr, kr/np.sqrt(1+kr**2), color=GREEN, ls='--', label='|z| / rho c')
+    ax[1].plot([0.916]*2, [0.456, 0.498], 'o', color=INK)
+    ax[1].text(1.05, 0.30, '100 Hz, r = 0.5 m\n(kr = 0.92)', fontsize=8)
+    ax[1].set_xlabel('kr'); ax[1].set_ylabel('normalised impedance')
+    ax[1].set_title('Spherical wave: z = rho c ikr / (1 + ikr)'); ax[1].legend(fontsize=8)
+    m = np.logspace(-4, 4, 400)
+    ax[2].semilogx(m, 4*m/(1+m)**2, color=BLUE, label='T_I = 4 z1 z2 / (z1 + z2)^2')
+    pts = [('air-water', 1.48e6/413), ('tissue-bone', 7.8/1.63), ('tissue-PZT', 30/1.63)]
+    for (n, r), cc in zip(pts, [RED, GREEN, ORANGE]):
+        ax[2].plot([r], [4*r/(1+r)**2], 'o', color=cc, label='%s: T_I = %.3g' % (n, 4*r/(1+r)**2))
+    ax[2].set_xlabel('impedance ratio z2 / z1'); ax[2].set_ylabel('intensity transmission')
+    ax[2].set_title('Normal incidence on a boundary'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XM12-1-specific-acoustic-impedance')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
