@@ -40,12 +40,12 @@ theorem retarded_time (x v c t : ℝ) (hc : c ≠ 0) (h : 1 - v / c ≠ 0) :
 `R_ret (1 - v/c) = x - v t` with `R_ret = c (t - t_r)`. -/
 theorem lw_axis (x v c t : ℝ) (hc : c ≠ 0) (h : 1 - v / c ≠ 0) :
     c * (t - (t - x / c) / (1 - v / c)) * (1 - v / c) = x - v * t := by
-  have e : c * (t - (t - x / c) / (1 - v / c)) * (1 - v / c)
-      = c * (t * (1 - v / c) - (t - x / c)) := by
-    field_simp
-  rw [e]
-  field_simp
-  ring
+  rw [mul_assoc, sub_mul, div_mul_cancel₀ _ h]
+  have e1 : c * (v / c) = v := by field_simp
+  have e2 : c * (x / c) = x := by field_simp
+  calc c * (t * (1 - v / c) - (t - x / c))
+      = c * t - t * (c * (v / c)) - c * t + c * (x / c) := by ring
+    _ = x - v * t := by rw [e1, e2]; ring
 
 /-- Earth–Moon light delay: 3.844e8 m / c ∈ (1.282, 1.283) s. -/
 theorem moon_delay : (1.282:ℝ) < 3.844e8 / 299792458 ∧ (3.844e8:ℝ) / 299792458 < 1.283 := by
