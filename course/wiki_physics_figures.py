@@ -50652,6 +50652,54 @@ def _l5008():
     plt.tight_layout()
     save('L5008-1-acoustic-impedance')
 
+@fig('L1006-1-fermi-dirac')
+def _l1006():
+    from scipy.optimize import brentq
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    x = np.linspace(-8, 8, 800)
+    a.plot(x, 1 / (np.exp(x) + 1), color=BLUE, lw=2.5, label='Fermi-Dirac  1 / (exp(x) + 1)')
+    a.plot(x, np.exp(-x), color=RED, ls='--', lw=1.5, label='Maxwell-Boltzmann  exp(-x)')
+    a.plot(x[x > 0.05], 1 / (np.exp(x[x > 0.05]) - 1), color=GREEN, ls=':', lw=1.5, label='Bose-Einstein  1 / (exp(x) - 1)')
+    a.plot(x, (1 / (np.exp(x) + 1)) * (1 - 1 / (np.exp(x) + 1)) * 4, color='gray', lw=1, label='4 f (1 - f) = -4 kT df/dE')
+    a.plot([1], [1 / (np.e + 1)], 'ko'); a.annotate('x = 1: f = 0.269', (1, 0.269), textcoords='offset points', xytext=(15, 15), fontsize=8)
+    a.set_ylim(0, 1.5); a.set_xlabel('x = (E - mu) / kT'); a.set_ylabel('mean occupation')
+    a.set_title('Occupation of one state'); a.legend(fontsize=7.5, loc='upper right')
+    b = ax[1]
+    E = np.linspace(0, 2.0, 600)
+    g = np.sqrt(E)
+    def mu_of(t):
+        if t == 0:
+            return 1.0
+        N = 2 / 3
+        f = lambda m: quad(lambda e_: np.sqrt(e_) / (np.exp(np.clip((e_ - m) / t, -700, 700)) + 1), 0, 1 + 60 * t + 5)[0] - N
+        return brentq(f, -5, 1.5)
+    for t, col in [(0.0, 'k'), (0.05, BLUE), (0.15, GREEN), (0.4, RED)]:
+        m = mu_of(t)
+        occ = (E < 1.0).astype(float) if t == 0 else 1 / (np.exp((E - m) / t) + 1)
+        b.plot(E, g * occ, color=col, lw=2, label='kT = %.2f E_F, mu = %.3f E_F' % (t, m))
+    b.plot(E, g, color='gray', ls=':', lw=1, label='density of states ~ sqrt(E)')
+    b.set_xlabel('E / E_F'); b.set_ylabel('g(E) f(E)  (arb.)')
+    b.set_title('Free electron gas at fixed density'); b.legend(fontsize=7.5, loc='upper right'); b.set_ylim(0, 1.55)
+    c = ax[2]
+    lev = np.array([0, 1, 2])
+    Z = np.exp(-1) + np.exp(-2) + np.exp(-3)
+    can = [(np.exp(-1) + np.exp(-2)) / Z, (np.exp(-1) + np.exp(-3)) / Z, (np.exp(-2) + np.exp(-3)) / Z]
+    mu = brentq(lambda m: sum(1 / (np.exp(lev - m) + 1)) - 2, -5, 5)
+    fd = 1 / (np.exp(lev - mu) + 1)
+    w = 0.38
+    c.bar(lev - w / 2, can, w, color=BLUE, label='exact canonical, N = 2')
+    c.bar(lev + w / 2, fd, w, color=ORANGE, label='Fermi-Dirac formula, mu = %.3f kT' % mu)
+    for i in range(3):
+        c.text(i - w / 2, can[i] + 0.02, '%.3f' % can[i], ha='center', fontsize=8)
+        c.text(i + w / 2, fd[i] + 0.02, '%.3f' % fd[i], ha='center', fontsize=8)
+    c.set_xticks(lev); c.set_xticklabels(['E = 0', 'E = kT', 'E = 2 kT'])
+    c.set_ylim(0, 1.15); c.set_ylabel('mean occupation')
+    c.set_title('Two fermions on three levels: why N must be large'); c.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('L1006-1-fermi-dirac')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

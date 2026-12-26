@@ -4381,3 +4381,8 @@ Status: proposed, not yet edited.
 ## 1070. Acoustic impedance
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1071. Fermi–Dirac statistics
+- Reference to Sommerfeld (1927), "Zur Elektronentheorie der Metalle", Naturwissenschaften 15: the pages are given as 824–32, but the article starts on page 825 (as its own Bibcode indicates).
+- In the Fowler–Nordheim (1928) citation, the author link for Fowler points to Lothar Nordheim's article.
+- Status: proposed, not yet edited.
