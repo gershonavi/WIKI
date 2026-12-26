@@ -1,0 +1,47 @@
+'''אינטגרל קושי–לגראנז'''' (ברוסית: '''Интеграл Коши — Лагранжа'''; נקרא גם '''משוואת ברנולי לזרימה לא-סטציונרית''') הוא אינטגרל ראשון של [[משוואות אוילר (דינמיקת זורמים)|משוואות אוילר]] לזרימה '''פוטנציאלית''' (חסרת ערבוליות) של זורם אידיאלי וברוטרופי בשדה כוחות פוטנציאלי:
+:<math>\frac{\partial\varphi}{\partial t} + \frac{v^2}{2} + \int\frac{dp}{\rho} + \Pi = F(t),</math>
+כאשר <math>\varphi</math> [[פוטנציאל מהירות|פוטנציאל המהירות]] (<math>\mathbf v = \nabla\varphi</math>), Π פוטנציאל הכוחות (בשדה הכבידה <math>\Pi = gz</math>), ו-F(t) פונקציה של הזמן בלבד — '''אותה פונקציה בכל נקודה של הזורם''' (בניגוד ל[[עקרון ברנולי|משוואת ברנולי]] הסטציונרית, שבה הקבוע שונה בכל קו זרם, אבל הזרימה אינה תלויה בזמן). לזורם אי-דחיס, <math>\int dp/\rho = p/\rho</math>. האינטגרל נגזר בידי [[ז'וזף-לואי לגראנז']] (1781) ו[[אוגוסטן לואי קושי]] (1815, בעבודתו על גלי מים), והוא הכלי הבסיסי לחישוב זרימות פוטנציאליות לא-סטציונריות: גלי מים, תנודות נוזל בצינורות, תנועת בועות ו[[קוויטציה]], והמסה הנלווית של גופים מאיצים.
+
+[[קובץ:XL28-1-cauchy-lagrange.svg|ממוזער|900px|משמאל (סכמטי): נוזל בצינור U, שמפלסיו בשתי הזרועות מוזזים ב-<math>\pm h</math>. במרכז: תנודות המפלס שמתקבלות מאינטגרל קושי–לגראנז', לשני אורכים של עמודת הנוזל. מימין: קריסה של בועה ריקה ברדיוס 1 מ"מ במים תחת הפרש לחץ של 1 בר, בפתרון נומרי של משוואת ריילי — שנגזרת מהאינטגרל.]]
+
+== גזירה ==
+'''צעד 1 — משוואת אוילר בצורת למב.''' בזורם אידיאלי: <math>\partial_t\mathbf v + (\mathbf v\cdot\nabla)\mathbf v = -\nabla p/\rho - \nabla\Pi</math>. לפי הזהות <math>(\mathbf v\cdot\nabla)\mathbf v = \nabla(v^2/2) - \mathbf v\times\boldsymbol\omega</math> (ראו [[משוואת גרומקה–למב]]):
+:<math>\frac{\partial\mathbf v}{\partial t} + \nabla\frac{v^2}{2} - \mathbf v\times\boldsymbol\omega = -\frac{\nabla p}{\rho} - \nabla\Pi.</math>
+'''צעד 2 — זרימה פוטנציאלית.''' אם <math>\boldsymbol\omega = 0</math>, אז <math>\mathbf v = \nabla\varphi</math> ו-<math>\partial_t\mathbf v = \nabla(\partial_t\varphi)</math>.
+'''צעד 3 — ברוטרופיה.''' אם הצפיפות פונקציה של הלחץ בלבד, <math>\nabla p/\rho = \nabla\int dp/\rho</math> (למשל, בזורם אי-דחיס, <math>\nabla(p/\rho)</math>).
+'''צעד 4 — אינטגרציה.''' כל האיברים הם גרדיאנטים: <math>\nabla\left(\partial_t\varphi + v^2/2 + \int dp/\rho + \Pi\right) = 0</math>. לכן הביטוי שבסוגריים אינו תלוי במקום, אלא רק בזמן: F(t). מאחר שאפשר להוסיף לפוטנציאל כל פונקציה של הזמן בלבד בלי לשנות את המהירות, נוהגים לבחור <math>F(t) = 0</math> או קבוע.
+
+== דוגמאות מחושבות ==
+=== תנודות בצינור U ===
+'''צעד 1:''' עמודת נוזל באורך כולל L בצינור U, והמפלסים מוזזים ב-<math>+h</math> בזרוע אחת וב-<math>-h</math> בשנייה. כל הנוזל נע באותה מהירות <math>\dot h</math> לאורך הצינור, ולכן <math>\varphi = \dot h\,s</math> (s — מרחק לאורך הצינור).
+'''צעד 2:''' נשווה את האינטגרל בשני המשטחים החופשיים (שבהם הלחץ אטמוספרי): <math>\ddot h\,s_1 + \dot h^2/2 + gh = \ddot h\,s_2 + \dot h^2/2 - gh</math>, עם <math>s_2 - s_1 = L</math>. מכאן <math>L\ddot h = -2gh</math>.
+'''צעד 3:''' תנודה הרמונית עם <math>\omega = \sqrt{2g/L}</math>. '''דוגמה:''' L = 1 מ': <math>\omega = \sqrt{19.62} = 4.43</math> s⁻¹, ומחזור <math>2\pi/4.43 = 1.42</math> שניות — כמו מטוטלת באורך L/2. המחזור אינו תלוי בצפיפות הנוזל או בשטח החתך. עם L = 25 ס"מ המחזור קצר פי 2, 0.71 שנייה.
+
+=== בועה מתמוטטת: משוואת ריילי ===
+'''צעד 1 — הפוטנציאל.''' בועה כדורית ברדיוס R(t) בנוזל אי-דחיס. שימור מסה: <math>4\pi r^2v = 4\pi R^2\dot R</math>, ולכן <math>v = R^2\dot R/r^2</math> ו-<math>\varphi = -R^2\dot R/r</math>.
+'''צעד 2 — האינטגרל בדופן הבועה.''' ב-<math>r = R</math>: <math>\partial_t\varphi = -(2R\dot R^2 + R^2\ddot R)/R = -2\dot R^2 - R\ddot R</math>, ו-<math>v^2/2 = \dot R^2/2</math>. השוואה לאינסוף (שבו <math>\varphi = 0</math>, <math>v = 0</math>, והלחץ <math>p_\infty</math>):
+:<math>-\left(R\ddot R + \tfrac32\dot R^2\right) + \frac{p_b}{\rho} = \frac{p_\infty}{\rho}\;\Rightarrow\;R\ddot R + \frac32\dot R^2 = \frac{p_b - p_\infty}{\rho}.</math>
+'''צעד 3 — זמן הקריסה.''' לבועה ריקה (<math>p_b = 0</math>), ריילי (1917) מצא את זמן הקריסה <math>t_c = 0.915R_0\sqrt{\rho/\Delta p}</math>. '''דוגמה:''' <math>R_0 = 1</math> מ"מ, מים, <math>\Delta p = 10^5</math> Pa: <math>t_c = 0.915\times10^{-3}\times\sqrt{1000/10^5} = 0.915\times10^{-3}\times0.1 = 91.5</math> מיקרו-שניות. בסוף הקריסה המהירות שואפת לאינסוף (<math>\dot R\propto R^{-3/2}</math>), וזו הסיבה ל[[קוויטציה|נזקי קוויטציה]] במדחפים ובמשאבות, ולפליטת אור ב[[סונולומינסנציה]].
+
+=== גלים על פני מים עמוקים ===
+באינטגרל המלינארי על פני השטח (<math>p = </math> קבוע): <math>\partial_t\varphi + g\eta = 0</math>, יחד עם תנאי קינמטי <math>\partial_t\eta = \partial_z\varphi</math>, ועם <math>\varphi\propto e^{kz}\cos(kx - \omega t)</math> שמקיים את משוואת לפלס — מתקבל יחס הנפיצה של גלים בים עמוק, <math>\omega^2 = gk</math>.
+
+== אימות ==
+החישובים של הערך נבדקו בקובץ Lean [https://github.com/gershonavi/WIKI/blob/main/lean/WikiPhysics/CauchyLagrangeIntegral.lean CauchyLagrangeIntegral.lean]. '''אין בקובץ אקסיומה ניסיונית''': מוכחים התוצאות של האינטגרל והחשבון. מוכח: ש-<math>h = A\cos\omega t</math> מקיים <math>L\ddot h + 2gh = 0</math> כש-<math>L\omega^2 = 2g</math> (כולל הנגזרת); ש-<math>\omega</math> לצינור של 1 מ' בין 4.42 ל-4.43 s⁻¹, והמחזור בין 1.41 ל-1.43 שניות; שהצבת הפוטנציאל בדופן הבועה נותנת את אגף שמאל של משוואת ריילי; ושזמן הקריסה בדוגמה הוא 91.5 מיקרו-שניות.
+
+== ראו גם ==
+* [[עקרון ברנולי]]
+* [[זרימה פוטנציאלית]]
+* [[משוואת גרומקה–למב]]
+* [[קוויטציה]]
+* [[משוואת ריילי–פלסט]]
+* [[פוטנציאל מרוכב]]
+
+== ביבליוגרפיה ==
+* J.-L. Lagrange, "Mémoire sur la théorie du mouvement des fluides", ''Nouveaux Mémoires de l'Académie Royale de Berlin'' (1781).
+* A.-L. Cauchy, "Théorie de la propagation des ondes à la surface d'un fluide pesant", ''Mémoires présentés par divers savants'' 1, 1827 (prix 1815).
+* Lord Rayleigh, "On the pressure developed in a liquid during the collapse of a spherical cavity", ''Philosophical Magazine'' 34, 94–98 (1917).
+* Л. Г. Лойцянский, ''Механика жидкости и газа'', 7-е изд., Дрофа, 2003.
+* G. K. Batchelor, ''An Introduction to Fluid Dynamics'', Cambridge University Press, 1967, §6.2.
+
+[[קטגוריה:דינמיקת זורמים]]

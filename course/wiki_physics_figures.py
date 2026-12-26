@@ -45734,6 +45734,33 @@ def _xj63():
     plt.tight_layout()
     save('XJ63-1-magnetoacoustic')
 
+@fig('XL28-1-cauchy-lagrange')
+def _xl28():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.plot([0, 0, 2, 2], [3, 0, 0, 3], 'k', lw=3); A.plot([0.4, 0.4, 1.6, 1.6], [3, 0.4, 0.4, 3], 'k', lw=3)
+    A.fill_between([0.0, 0.4], 0.4, 2.3, color=BLUE, alpha=0.5); A.fill_between([1.6, 2.0], 0.4, 1.7, color=BLUE, alpha=0.5)
+    A.fill_between([0.0, 2.0], 0.0, 0.4, color=BLUE, alpha=0.5)
+    A.annotate('', xy=(-0.2, 2.3), xytext=(-0.2, 2.0), arrowprops=dict(arrowstyle='<->')); A.text(-0.9, 2.1, '+h', fontsize=9)
+    A.annotate('', xy=(2.2, 1.7), xytext=(2.2, 2.0), arrowprops=dict(arrowstyle='<->')); A.text(2.3, 1.8, '-h', fontsize=9)
+    A.set_xlim(-1.2, 3); A.set_ylim(-0.2, 3.2); A.axis('off'); A.set_title('U-tube: column length L')
+    t = np.linspace(0, 5, 400); w = np.sqrt(2 * 9.81 / 1.0)
+    ax[1].plot(t, 0.1 * np.cos(w * t), color=BLUE, lw=2, label='L = 1 m: T = 1.42 s')
+    ax[1].plot(t, 0.1 * np.cos(np.sqrt(2 * 9.81 / 0.25) * t), color=RED, lw=1.5, label='L = 0.25 m: T = 0.71 s')
+    ax[1].set_xlabel('time (s)'); ax[1].set_ylabel('h (m)'); ax[1].set_title('Oscillation from the Cauchy-Lagrange integral'); ax[1].legend(fontsize=8)
+    from scipy.integrate import solve_ivp
+    rho, dp, R0 = 1000.0, 1e5, 1e-3
+    def rhs(t, y):
+        R, Rd = y
+        return [Rd, (-dp / rho - 1.5 * Rd**2) / R]
+    ev = lambda t, y: y[0] - 0.02 * R0; ev.terminal = True
+    sol = solve_ivp(rhs, [0, 2e-4], [R0, 0], events=ev, max_step=1e-7, rtol=1e-8)
+    ax[2].plot(sol.t * 1e6, sol.y[0] * 1e3, color=BLUE, lw=2)
+    ax[2].axvline(91.5, color='gray', ls=':'); ax[2].text(60, 0.2, 'Rayleigh time 91.5 us', fontsize=8)
+    ax[2].set_xlabel('time (us)'); ax[2].set_ylabel('bubble radius (mm)'); ax[2].set_title('Empty bubble collapse, R0 = 1 mm, dp = 1 bar')
+    plt.tight_layout()
+    save('XL28-1-cauchy-lagrange')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
