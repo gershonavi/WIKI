@@ -4466,3 +4466,7 @@ Status: proposed, not yet edited.
 - The reference to Messiah (1967) carries ISBN 0-471-88702-1, which belongs to Merzbacher's Quantum Mechanics.
 - The statement that degenerate states in statistical mechanics "all have an equal probability of being filled" holds only in equilibrium and without further constraints; it should be qualified.
 - Status: proposed, not yet edited.
+
+## 1088. Maser
+- Section "Technologies", list of maser types: "liquid-dye and chemical laser" appears in the list of maser types under gas masers. Dye and chemical lasers are optical devices; the entry is misplaced (or should name a maser variant explicitly).
+- Status: proposed, not yet edited.

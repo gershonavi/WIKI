@@ -51282,6 +51282,36 @@ def _l2012():
     plt.tight_layout()
     save('L2012-1-degeneracy')
 
+@fig('L3008-1-maser')
+def _l3008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    h = 6.62607015e-34; kB = 1.380649e-23
+    nu = np.logspace(8, 15.5, 400)
+    for T, col in [(300, RED), (4.2, BLUE), (5800, GREEN)]:
+        x = h * nu / (kB * T)
+        ax[0].loglog(nu, 1 / np.expm1(x), color=col, lw=2, label='T = %g K' % T)
+    ax[0].axvline(23.87e9, color=GREY, ls=':', lw=1); ax[0].text(26e9, 1e-12, 'NH3 23.87 GHz', fontsize=8, rotation=90)
+    ax[0].axvline(5e14, color=GREY, ls=':', lw=1); ax[0].text(5.5e14, 1e-12, 'visible 600 nm', fontsize=8, rotation=90)
+    ax[0].set_xlabel('frequency (Hz)'); ax[0].set_ylabel('stimulated / spontaneous = 1 / (exp(h nu / kT) - 1)')
+    ax[0].set_title('Thermal radiation: stimulated vs spontaneous'); ax[0].legend(fontsize=8, loc='lower left')
+    ax[0].set_ylim(1e-15, 1e6)
+    d = 0.5 * 23.87  # GHz, half splitting
+    Ef = np.linspace(0, 60, 300)  # kV/cm
+    muE = 1.47 * 3.33564e-30 * Ef * 1e5 / h / 1e9  # GHz
+    ax[1].plot(Ef, np.sqrt(d**2 + muE**2), color=RED, lw=2, label='upper inversion state: seeks low field')
+    ax[1].plot(Ef, -np.sqrt(d**2 + muE**2), color=BLUE, lw=2, label='lower inversion state: seeks high field')
+    ax[1].axhline(0, color=GREY, lw=0.5)
+    ax[1].set_xlabel('electric field (kV/cm)'); ax[1].set_ylabel('energy / h (GHz)')
+    ax[1].set_title('Ammonia in a field: two-level Stark effect'); ax[1].legend(fontsize=8)
+    r = np.linspace(0.1, 0.3, 200)
+    GM = 1.32712440018e20 * 3.4877e7; pc = 3.0857e16
+    ax[2].plot(r, np.sqrt(GM / (r * pc)) / 1000, color=BLUE, lw=2, label='Kepler: v = sqrt(G M / r), M = 3.5e7 M_sun')
+    ax[2].plot([0.15], [1000], 'ko'); ax[2].text(0.155, 1010, 'worked example: 1000 km/s at 0.15 pc', fontsize=8)
+    ax[2].set_xlabel('radius in the disk (pc)'); ax[2].set_ylabel('orbital speed (km/s)')
+    ax[2].set_title('Water megamaser disk: Keplerian model'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L3008-1-maser')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
