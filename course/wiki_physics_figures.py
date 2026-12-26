@@ -44280,6 +44280,31 @@ def _xj51():
     plt.tight_layout()
     save('XJ51-1-dirac-quantization')
 
+@fig('XK28-1-frenkel-exciton')
+def _xk28():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 90, 300)
+    ax[0].plot(th, 1 - 3*np.cos(np.radians(th))**2, color=BLUE)
+    ax[0].axhline(0, color=INK, lw=0.6); ax[0].axvline(54.74, color=GREY, ls=':')
+    ax[0].text(56, -1.2, 'magic angle 54.7 deg', fontsize=8)
+    ax[0].text(5, -1.8, 'J-aggregate (red shift)', fontsize=8, color=RED); ax[0].text(62, 0.6, 'H-aggregate (blue shift)', fontsize=8, color=BLUE)
+    ax[0].set_xlabel('angle between dipoles and chain axis (deg)'); ax[0].set_ylabel('coupling J / (mu^2 / 4 pi eps0 r^3)')
+    ax[0].set_title('Dipole-dipole coupling in a chain of parallel molecules')
+    k = np.linspace(-np.pi, np.pi, 300)
+    for J, col, lab in [(-0.125, RED, 'J < 0 (head-to-tail)'), (0.06, BLUE, 'J > 0 (side-by-side)')]:
+        ax[1].plot(k/np.pi, 2*J*np.cos(k), color=col, label=lab + ': bright state at k = 0')
+        ax[1].plot([0], [2*J], 'o', color=col)
+    ax[1].axhline(0, color=GREY, ls=':', lw=0.8)
+    ax[1].set_xlabel('k a / pi'); ax[1].set_ylabel('E(k) - E_monomer - D (eV)'); ax[1].set_title('Exciton band E = 2J cos(ka); light couples to k = 0'); ax[1].legend(fontsize=7)
+    E = np.linspace(1.9, 2.6, 800)
+    mono = np.exp(-((E - 2.30)/0.06)**2)
+    J = np.exp(-((E - 2.05)/0.012)**2)
+    ax[2].plot(E, mono, color=GREY, label='monomer (broad)')
+    ax[2].plot(E, J, color=RED, label='J-aggregate: red-shifted, narrowed (model)')
+    ax[2].set_xlabel('photon energy (eV)'); ax[2].set_ylabel('absorption (normalised)'); ax[2].set_title('Shift 2J and exchange narrowing'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK28-1-frenkel-exciton')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

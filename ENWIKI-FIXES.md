@@ -3672,3 +3672,7 @@ Status: proposed, not yet edited.
 ## 902. Квантование Дирака
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 903. Экситон Френкеля
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
