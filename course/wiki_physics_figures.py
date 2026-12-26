@@ -44558,6 +44558,30 @@ def _xj54():
     plt.tight_layout()
     save('XJ54-1-centrifugal-barrier')
 
+@fig('XK32-1-ioffe-effect')
+def _xk32():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E, g = 4e10, 0.3
+    a = np.logspace(-10, -2, 300)
+    ax[0].loglog(a, np.sqrt(2*E*g/(np.pi*a)), color=BLUE, label='Griffith: sqrt(2 E gamma / (pi a)), NaCl-like')
+    ax[0].axhline(6.5e9, color=GREY, ls='--', label='ideal strength ~ sqrt(E gamma / a0) = 6.5 GPa')
+    ax[0].plot([3.8e-4], [4.5e6], 'o', color=RED); ax[0].annotate('dry crystal 4.5 MPa: a ~ 0.4 mm', (3.8e-4, 4.5e6), xytext=(-150, -20), textcoords='offset points', fontsize=8)
+    ax[0].plot([3.0e-9], [1.6e9], 'o', color=GREEN); ax[0].annotate('surface dissolved in water: 1.6 GPa, a ~ 3 nm', (3e-9, 1.6e9), xytext=(10, 10), textcoords='offset points', fontsize=8)
+    ax[0].set_xlabel('crack half-length a (m)'); ax[0].set_ylabel('fracture stress (Pa)'); ax[0].set_title('Strength is set by the largest surface crack'); ax[0].legend(fontsize=7, loc='lower left')
+    aa = np.linspace(0, 2e-6, 300)
+    for s, col in [(5e7, BLUE), (8e7, GREEN), (1.2e8, RED)]:
+        U = -np.pi*s**2*aa**2/E + 4*aa*g
+        ax[1].plot(aa*1e6, U, color=col, label='sigma = %g MPa: a* = %.2f um' % (s/1e6, 2*E*g/(np.pi*s**2)*1e6))
+    ax[1].axhline(0, color=INK, lw=0.6)
+    ax[1].set_xlabel('crack half-length a (um)'); ax[1].set_ylabel('energy per unit thickness (J/m)'); ax[1].set_title('Griffith energy balance: 4 a gamma - pi sigma^2 a^2 / E'); ax[1].legend(fontsize=7)
+    labels = ['dry NaCl', 'in water (Ioffe)', 'ideal crystal']
+    vals = [4.5e6, 1.6e9, 6.5e9]
+    ax[2].bar(range(3), vals, color=[RED, GREEN, GREY]); ax[2].set_yscale('log')
+    ax[2].set_xticks(range(3)); ax[2].set_xticklabels(labels); ax[2].set_ylabel('tensile strength (Pa)')
+    ax[2].set_title('About 350 times stronger after dissolving the surface')
+    plt.tight_layout()
+    save('XK32-1-ioffe-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

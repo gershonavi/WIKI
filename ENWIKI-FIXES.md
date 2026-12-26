@@ -3716,3 +3716,7 @@ Status: proposed, not yet edited.
 ## 913. Центробежный барьер
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 914. Эффект Иоффе
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
