@@ -969,3 +969,4 @@ import WikiPhysics.Hyperhydrogen
 import WikiPhysics.BjorkenScaling
 import WikiPhysics.EHDAnalogy
 import WikiPhysics.NuclearOpticalModel
+import WikiPhysics.CompensatedSemiconductor
