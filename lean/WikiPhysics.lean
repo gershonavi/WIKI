@@ -990,3 +990,4 @@ import WikiPhysics.Superinjection
 import WikiPhysics.InertialOscillations
 import WikiPhysics.MagnetoacousticResonance
 import WikiPhysics.ThermalBreakdown
+import WikiPhysics.RadiationDilutionFactor
