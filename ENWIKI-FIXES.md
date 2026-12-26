@@ -3852,3 +3852,7 @@ Status: proposed, not yet edited.
 ## 947. Выбег
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 948. Геомагнитная ловушка
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

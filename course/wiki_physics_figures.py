@@ -45538,6 +45538,37 @@ def _xm20():
     plt.tight_layout()
     save('XM20-1-coast-down')
 
+@fig('XJ62-1-geomagnetic-trap')
+def _xj62():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    lam = np.linspace(-np.pi/2, np.pi/2, 400)
+    for L, c in [(2, GREEN), (4, BLUE), (6, RED)]:
+        r = L*np.cos(lam)**2
+        ok = r >= 1
+        ax[0].plot((r*np.cos(lam))[ok], (r*np.sin(lam))[ok], color=c, label=f'L = {L}')
+        ax[0].plot(-(r*np.cos(lam))[ok], (r*np.sin(lam))[ok], color=c)
+    # schematic bouncing helix on L = 4 between +-30 deg
+    lm = 30*np.pi/180*np.sin(np.linspace(0, 6*np.pi, 3000))
+    rr = 4*np.cos(lm)**2
+    wig = 0.08*np.sin(np.linspace(0, 300, 3000))
+    ax[0].plot(rr*np.cos(lm) + wig, rr*np.sin(lm), color='black', lw=0.6)
+    ax[0].add_patch(plt.Circle((0, 0), 1, color='skyblue'))
+    ax[0].set_aspect('equal'); ax[0].set_xlabel('x (Earth radii)'); ax[0].set_ylabel('z (Earth radii)'); ax[0].set_title('Dipole field lines and a trapped particle'); ax[0].legend(fontsize=8)
+    L = 4; lmax = np.degrees(np.arccos(np.sqrt(1/L)))
+    l = np.radians(np.linspace(-lmax, lmax, 400))
+    B = 30000/L**3*np.sqrt(1 + 3*np.sin(l)**2)/np.cos(l)**6
+    ax[1].semilogy(np.degrees(l), B, color=BLUE, label='B along L = 4 line')
+    for a, c in [(80, GREEN), (45, RED), (20, 'purple')]:
+        Bm = 30000/L**3/np.sin(np.radians(a))**2
+        ax[1].axhline(Bm, color=c, ls=':', label=f'mirror field, alpha_eq = {a} deg')
+    ax[1].set_xlabel('magnetic latitude (deg)'); ax[1].set_ylabel('B (nT)'); ax[1].set_title('Mirror points'); ax[1].legend(fontsize=7)
+    Ls = np.linspace(1.5, 8, 200)
+    ax[2].plot(Ls, np.degrees(np.arcsin(np.sqrt(1/(Ls**3*np.sqrt(4 - 3/Ls))))), color=BLUE)
+    ax[2].plot([4], [5.34], 'o', color=RED)
+    ax[2].set_xlabel('L shell'); ax[2].set_ylabel('loss-cone angle (deg)'); ax[2].set_title('Equatorial loss cone')
+    plt.tight_layout()
+    save('XJ62-1-geomagnetic-trap')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
