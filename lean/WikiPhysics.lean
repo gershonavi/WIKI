@@ -1158,3 +1158,4 @@ import WikiPhysics.KineticTheoryGases
 import WikiPhysics.ElectricDipoleMoment
 import WikiPhysics.CosmicDistanceLadder
 import WikiPhysics.QuantumWell
+import WikiPhysics.RadiantIntensity
