@@ -4112,3 +4112,7 @@ Status: proposed, not yet edited.
 ## 1012. Теплоёмкость идеального газа
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1013. Диффузионная длина
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

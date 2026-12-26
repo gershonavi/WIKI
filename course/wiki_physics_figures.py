@@ -47895,6 +47895,47 @@ def _xs01():
     plt.tight_layout()
     save('XS01-1-ideal-gas-heat-capacity')
 
+@fig('XU00-1-diffusion-length')
+def _xu00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: profiles
+    u = np.linspace(0, 3, 400)
+    ax[0].plot(u, np.exp(-u), color=INK, lw=2, label='semi-infinite: exp(-x/L)')
+    for w, col in [(0.5, RED), (1.0, BLUE), (2.0, GREEN)]:
+        uu = np.linspace(0, w, 200)
+        ax[0].plot(uu, np.sinh(w - uu) / np.sinh(w), color=col, lw=2, ls='--',
+                   label='ohmic contact at W = %.1f L' % w)
+    ax[0].axvline(1, color=GREY, lw=0.8, ls=':')
+    ax[0].text(1.03, 0.9, 'x = L', color=GREY, fontsize=9)
+    ax[0].set_xlabel('depth x / L'); ax[0].set_ylabel(r'$\Delta n(x)/\Delta n_0$')
+    ax[0].set_title('Steady-state minority-carrier profile'); ax[0].legend(fontsize=8)
+    ax[0].set_xlim(0, 3); ax[0].set_ylim(0, 1.05)
+    # panel 2: drift
+    D = 1200 * 0.025852; tau = 1e-6; L = np.sqrt(D * tau) * 1e4
+    v = 1200 * 10.0; Q = np.sqrt(v**2 + 4 * D / tau)
+    Ld = 2 * D / (Q - v) * 1e4; Lu = 2 * D / (Q + v) * 1e4
+    x = np.linspace(-150, 400, 800)
+    ax[1].plot(x, np.exp(-np.abs(x) / L), color=GREY, lw=2, label='E = 0: L = %.1f um' % L)
+    ax[1].plot(x, np.where(x > 0, np.exp(-x / Ld), np.exp(x / Lu)), color=BLUE, lw=2,
+               label='E = 10 V/cm: L_down = %.0f um, L_up = %.1f um' % (Ld, Lu))
+    ax[1].annotate('drift direction', xy=(330, 0.62), xytext=(190, 0.62),
+                   arrowprops=dict(arrowstyle='->', color=INK), fontsize=9, va='center')
+    ax[1].set_xlabel('distance from injection point (um)'); ax[1].set_ylabel('relative excess density')
+    ax[1].set_title('Electrons in p-Si, mu = 1200, tau = 1 us'); ax[1].legend(fontsize=8, loc='upper right')
+    ax[1].set_ylim(0, 1.1)
+    # panel 3: Haynes-Shockley pulses at the collector, d = 0.5 cm, mu = 2000, D = 51.9, tau = 36 us
+    d = 0.5; mu = 2000.0; Dh = 36 / np.log(2); tauh = 25e-6 / np.log(2)
+    t = np.linspace(1e-6, 110e-6, 2000)
+    for E, col in [(20, RED), (10, BLUE), (5, GREEN)]:
+        vv = mu * E
+        p = 1 / np.sqrt(4 * np.pi * Dh * t) * np.exp(-(d - vv * t)**2 / (4 * Dh * t) - t / tauh)
+        ax[2].plot(t * 1e6, p, color=col, lw=2, label='E = %d V/cm, t_d = %.1f us' % (E, d / vv * 1e6))
+    ax[2].set_xlabel('time after injection (us)'); ax[2].set_ylabel('collector signal (arb. units)')
+    ax[2].set_title('Haynes-Shockley: d = 0.5 cm, mu = 2000, D = 51.9'); ax[2].legend(fontsize=8)
+    ax[2].set_xlim(0, 110)
+    plt.tight_layout()
+    save('XU00-1-diffusion-length')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
