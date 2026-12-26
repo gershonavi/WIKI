@@ -34,10 +34,10 @@ theorem du (G μ R r : ℝ) (hμ : μ ≠ 0) :
 /-- r du/dr = -G r²/(2μ) has derivative -G r/μ, i.e. (1/r)(r u')' = -G/μ -/
 theorem flux_derivative (G μ r : ℝ) (hμ : μ ≠ 0) :
     HasDerivAt (fun r : ℝ => -(G * r ^ 2 / (2 * μ))) (-(G * r / μ)) r := by
-  have h := ((hasDerivAt_id r).pow 2).const_mul (G / (2 * μ))
+  have h := (hasDerivAt_pow 2 r).const_mul (G / (2 * μ))
   convert h.neg using 1
-  · funext x; simp; ring
-  · first | (field_simp; ring) | ring | field_simp
+  · funext x; ring
+  · first | (simp; field_simp; ring) | (field_simp; ring) | (simp; field_simp) | (norm_num; field_simp; ring)
 
 /-- the flow-rate integral: ∫₀ᴿ (R² r - r³) dr = R⁴/4 -/
 theorem integral_profile (R : ℝ) : ∫ r in (0 : ℝ)..R, (R ^ 2 * r - r ^ 3) = R ^ 4 / 4 := by
