@@ -51312,6 +51312,52 @@ def _l3008():
     plt.tight_layout()
     save('L3008-1-maser')
 
+@fig('L4005-1-split-ring')
+def _l4005():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # panel 1: schematic of a double split ring
+    from matplotlib.patches import Arc
+    for R, gap_at, col in [(1.0, 90, BLUE), (0.72, 270, RED)]:
+        g = 14
+        ax[0].add_patch(Arc((0, 0), 2 * R, 2 * R, theta1=gap_at + g, theta2=gap_at - g + 360, lw=7, color=col))
+    ax[0].text(0, 1.18, 'gap (capacitor)', ha='center', fontsize=8)
+    ax[0].text(0, -0.55, 'gap', ha='center', fontsize=8, color=RED)
+    ax[0].text(1.25, 0.55, 'outer ring', fontsize=8, color=BLUE)
+    ax[0].text(0.15, 0.15, 'inner ring', fontsize=8, color=RED)
+    ax[0].text(-0.5, -1.45, 'H oscillates out of the page', fontsize=9)
+    ax[0].plot([0], [0], 'o', ms=12, mfc='none', mec=INK); ax[0].plot([0], [0], 'k.', ms=4)
+    ax[0].annotate('', xy=(-1.05, 0.6), xytext=(-1.25, -0.3), arrowprops=dict(arrowstyle='->', color=GREEN, lw=2))
+    ax[0].text(-1.75, 0.15, 'induced\ncurrent', fontsize=8, color=GREEN)
+    ax[0].set_xlim(-1.9, 1.9); ax[0].set_ylim(-1.6, 1.5); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Double split ring: an LC circuit driven by Faraday induction')
+    # panel 2: effective permeability
+    f0, F, Q = 8.654, 0.25, 100.0
+    f = np.linspace(6, 12, 3000)
+    w, w0 = f, f0
+    mu = 1 - F * w**2 / (w**2 - w0**2 + 1j * w * w0 / Q)
+    ax[1].plot(f, mu.real, color=BLUE, lw=2, label='Re mu_eff')
+    ax[1].plot(f, mu.imag, color=RED, lw=1.6, ls='--', label='Im mu_eff (loss)')
+    fmp = f0 / np.sqrt(1 - F)
+    ax[1].axvspan(f0, fmp, color='0.9', zorder=0)
+    ax[1].text(f0 + 0.45, -3.9, 'Re mu < 0\n%.2f-%.2f GHz' % (f0, fmp), fontsize=8)
+    ax[1].axhline(0, color='0.4', lw=0.8)
+    ax[1].set_xlabel('frequency (GHz)'); ax[1].set_ylabel('relative permeability')
+    ax[1].set_title('mu_eff = 1 - F w^2/(w^2 - w0^2 + i g w), F = 0.25, Q = 100'); ax[1].legend(fontsize=8)
+    ax[1].set_ylim(-4.5, 6)
+    # panel 3: scaling and saturation
+    mu0 = 4e-7 * np.pi; e0 = 8.854e-12; mk = 9.109e-31 / (5.9e28 * (1.602e-19)**2)
+    r = np.logspace(-8, -2.5, 300)
+    Lg = mu0 * np.pi * r**2 / (r / 2)
+    t = 35e-6 * r / 2e-3; d = 2e-4 * r / 2e-3; wd = 5e-4 * r / 2e-3
+    C = e0 * 1.0 * t * np.pi * r / (2 * d)
+    Lk = mk * 2 * np.pi * r / (wd * t)
+    ax[2].loglog(r * 1e6, 1 / (2 * np.pi * np.sqrt(Lg * C)) / 1e12, color=INK, ls=':', lw=1.5, label='geometric L only: f ~ 1/size')
+    ax[2].loglog(r * 1e6, 1 / (2 * np.pi * np.sqrt((Lg + Lk) * C)) / 1e12, color=RED, lw=2, label='with kinetic inductance of electrons')
+    ax[2].set_xlabel('ring radius (um)'); ax[2].set_ylabel('resonance frequency (THz)')
+    ax[2].set_title('Scaling down: resonance saturates near 100 THz'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('L4005-1-split-ring')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

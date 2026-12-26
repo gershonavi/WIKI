@@ -4470,3 +4470,8 @@ Status: proposed, not yet edited.
 ## 1088. Maser
 - Section "Technologies", list of maser types: "liquid-dye and chemical laser" appears in the list of maser types under gas masers. Dye and chemical lasers are optical devices; the entry is misplaced (or should name a maser variant explicitly).
 - Status: proposed, not yet edited.
+
+## 1089. Split-ring resonator
+- Section on Smith et al. (2000) and the prism experiment: the article says the negative index of refraction was demonstrated "for the first time in the year 2000", yet gives the prism paper's dates as submitted 8 January 2001, accepted 22 February and published 6 April 2001 (Shelby, Smith, Schultz, Science 292, 77). The 2000 paper (Smith et al., PRL 84, 4184) showed a transmission band with simultaneously negative ε and μ, not refraction; the refraction measurement is 2001.
+- "Permeability for only the red wavelength at 780 nm has been analyzed": 780 nm is in the near infrared, not red.
+- Status: proposed, not yet edited.
