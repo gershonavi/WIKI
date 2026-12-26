@@ -1006,3 +1006,4 @@ import WikiPhysics.SuperweakInteraction
 import WikiPhysics.RosselandTheorem
 import WikiPhysics.NeutralCurve
 import WikiPhysics.MilliweakInteraction
+import WikiPhysics.TeukolskyEquation
