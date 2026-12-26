@@ -3656,3 +3656,7 @@ Status: proposed, not yet edited.
 ## 898. Диамагнетизм Ландау
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 899. F-рассеяние
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

@@ -44178,6 +44178,33 @@ def _xj50():
     plt.tight_layout()
     save('XJ50-1-landau-diamagnetism')
 
+@fig('XL13-1-spread-f')
+def _xl13():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    f = np.linspace(2, 8.9, 300); fo = 9.0
+    h = 250 + 60 / np.sqrt(1 - (f / fo)**2 + 1e-3) - 60
+    ax[0].plot(f, h, color=BLUE, lw=2, label='quiet F layer: sharp trace')
+    rng = np.random.default_rng(3)
+    for d in np.linspace(-40, 60, 9):
+        ax[0].plot(f + rng.normal(0, 0.05, f.size) * 0 + 0.15 * d / 60, h + d + rng.normal(0, 4, f.size), color=RED, lw=0.6, alpha=0.6)
+    ax[0].plot([], [], color=RED, lw=1, label='spread F: diffuse echoes')
+    ax[0].set_ylim(150, 700); ax[0].set_xlabel('sounding frequency (MHz)'); ax[0].set_ylabel('virtual height (km)'); ax[0].set_title('Ionogram (schematic)'); ax[0].legend(fontsize=8)
+    z = np.linspace(200, 600, 300)
+    n0 = np.exp(-((z - 400) / 80)**2)
+    ax[1].plot(n0, z, color=BLUE, lw=2, label='background density')
+    xs = np.linspace(0, 1, 200)
+    ax[1].fill_betweenx(np.linspace(250, 470, 100), 0.05, 0.12, color=RED, alpha=0.4, label='rising depletion (plasma bubble)')
+    ax[1].annotate('', xy=(0.3, 300), xytext=(0.3, 340), arrowprops=dict(arrowstyle='->', color='k')); ax[1].text(0.32, 315, 'g', fontsize=10)
+    ax[1].text(0.45, 260, 'heavy over light on the\nbottomside: Rayleigh-Taylor unstable', fontsize=8)
+    ax[1].set_xlabel('electron density (normalized)'); ax[1].set_ylabel('altitude (km)'); ax[1].set_title('Equatorial F region after sunset'); ax[1].legend(fontsize=8, loc='upper right')
+    t = np.linspace(0, 3600, 300)
+    for gam, c, lab in [(4.75e-3, BLUE, 'g/(nu L) only: 4.75e-3 /s'), (7.75e-3, RED, 'with 30 m/s upward drift: 7.75e-3 /s')]:
+        ax[2].semilogy(t / 60, np.exp(gam * t), color=c, lw=2, label=lab)
+    ax[2].axhline(1e4, color='gray', ls=':'); ax[2].text(2, 1.5e4, 'factor 1e4 (nonlinear bubbles)', fontsize=8)
+    ax[2].set_xlabel('time after sunset onset (min)'); ax[2].set_ylabel('perturbation amplitude'); ax[2].set_title('Linear growth, L = 10 km, nu_in = 0.2 /s'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL13-1-spread-f')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
