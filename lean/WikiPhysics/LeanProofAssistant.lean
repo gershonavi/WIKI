@@ -95,7 +95,7 @@ theorem gauss_sum (n : ℕ) : 2 * (∑ i ∈ Finset.range (n + 1), i) = n * (n +
 
 /-- n = 100: the sum is 5050. -/
 theorem gauss_sum_100 : (∑ i ∈ Finset.range 101, i) = 5050 := by
-  have h := gauss_sum 100
+  have h : 2 * (∑ i ∈ Finset.range 101, i) = 100 * 101 := gauss_sum 100
   omega
 
 /-- A recursive program. -/
