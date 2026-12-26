@@ -1089,3 +1089,4 @@ import WikiPhysics.PhysicalCosmology
 import WikiPhysics.TwoDimElectronGas
 import WikiPhysics.SemiconductorDoping
 import WikiPhysics.PlasmaPhysics
+import WikiPhysics.MagneticPermeability
