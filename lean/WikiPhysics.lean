@@ -944,3 +944,4 @@ import WikiPhysics.FrenkelExciton
 import WikiPhysics.GaltonWhistle
 import WikiPhysics.DemagnetizingFactor
 import WikiPhysics.ElectronTemperature
+import WikiPhysics.RetardedPotential
