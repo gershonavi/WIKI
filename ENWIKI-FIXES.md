@@ -3704,3 +3704,7 @@ Status: proposed, not yet edited.
 ## 910. Поле анизотропии
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 911. Эффект Гантмахера
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

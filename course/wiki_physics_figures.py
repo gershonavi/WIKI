@@ -44482,6 +44482,34 @@ def _xj53():
     plt.tight_layout()
     save('XJ53-1-anisotropy-field')
 
+@fig('XK31-1-gantmakher-effect')
+def _xk31():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    d = 4.0
+    ax[0].axvline(0, color=INK, lw=2); ax[0].axvline(d, color=INK, lw=2)
+    ax[0].axvspan(0, 0.25, color=ORANGE, alpha=0.3); ax[0].axvspan(d - 0.25, d, color=ORANGE, alpha=0.3)
+    th = np.linspace(0, 2*np.pi, 300)
+    ax[0].plot(d/2 + d/2*np.cos(th), 3 + d/2*np.sin(th), color=BLUE, label='orbit diameter = d: carries the rf field across')
+    ax[0].plot(1.2 + 1.0*np.cos(th), -1.5 + 1.0*np.sin(th), color=GREY, label='smaller orbit: stays near one surface')
+    ax[0].text(-1.6, 6.0, 'rf field side', fontsize=8, color=ORANGE); ax[0].text(d + 0.1, 6.0, 'far side', fontsize=8, color=ORANGE)
+    ax[0].set_xlim(-2, 6); ax[0].set_ylim(-3, 6.5); ax[0].set_aspect('equal'); ax[0].axis('off')
+    ax[0].set_title('Plate of thickness d, B along the surface'); ax[0].legend(fontsize=7, loc='lower right')
+    B = np.linspace(5, 90, 1500); B1 = 19.7
+    sig = 0*B
+    for n, a in [(1, 1.0), (2, 0.45), (3, 0.2), (4, 0.09)]:
+        x = (B - n*B1)/0.8
+        sig += a*(np.where(x > 0, np.exp(-x), 0)*(1 - np.exp(-3*np.clip(x, 0, None))))
+    ax[1].plot(B, sig, color=BLUE)
+    for n in range(1, 5): ax[1].axvline(n*B1, color=GREY, ls=':', lw=0.8)
+    ax[1].set_xlabel('B (mT)'); ax[1].set_ylabel('d(surface resistance)/dB (arb., model)')
+    ax[1].set_title('Lines at B_n = n 2 hbar k / (e d): k = 0.75e10 1/m, d = 0.5 mm')
+    dd = np.linspace(0.1, 2, 200)
+    for k, col, lab in [(0.75e10, BLUE, 'k = 0.75e10 1/m'), (1.36e10, RED, 'k = 1.36e10 1/m (Cu belly)')]:
+        ax[2].loglog(dd, 2*1.054571817e-34*k/(1.602176634e-19*dd*1e-3)*1e3, color=col, label=lab)
+    ax[2].set_xlabel('plate thickness d (mm)'); ax[2].set_ylabel('B_1 (mT)'); ax[2].set_title('Field of the first line vs thickness'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XK31-1-gantmakher-effect')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
