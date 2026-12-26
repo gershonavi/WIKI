@@ -1068,3 +1068,4 @@ import WikiPhysics.WienConstant
 import WikiPhysics.BoussinesqWaveEquation
 import WikiPhysics.LastScatteringSurface
 import WikiPhysics.FermiMomentum
+import WikiPhysics.CollisionIntegral
