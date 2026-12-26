@@ -44384,6 +44384,29 @@ def _xj52():
     plt.tight_layout()
     save('XJ52-1-demagnetizing-factor')
 
+@fig('XM10-1-galton-whistle')
+def _xm10():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    f = np.linspace(5e3, 60e3, 300)
+    ax[0].plot(f/1e3, 343/(4*f)*1e3, color=BLUE, label='closed pipe: L = c / (4 f)')
+    for ff in [10e3, 20e3, 30e3]:
+        ax[0].plot([ff/1e3], [343/(4*ff)*1e3], 'o', color=RED)
+        ax[0].text(ff/1e3 + 1, 343/(4*ff)*1e3 + 0.3, '%.2f mm' % (343/(4*ff)*1e3), fontsize=8)
+    ax[0].set_xlabel('frequency (kHz)'); ax[0].set_ylabel('resonator length (mm)')
+    ax[0].set_title('How short the pipe must be'); ax[0].legend(fontsize=8)
+    age = np.array([10, 20, 30, 40, 50, 60, 70])
+    flim = np.array([19.5, 18.5, 17, 15.5, 13.5, 11.5, 9.5])
+    ax[1].plot(age, flim, 'o-', color=BLUE, label='typical upper limit (illustrative trend)')
+    ax[1].set_xlabel('age (years)'); ax[1].set_ylabel('highest audible frequency (kHz)')
+    ax[1].set_title('Presbycusis: what Galton measured with his whistle'); ax[1].legend(fontsize=8)
+    names = ['human', 'dog', 'cat', 'mouse', 'bat']
+    lims = [20, 45, 64, 90, 150]
+    ax[2].barh(names, lims, color=[BLUE, ORANGE, GREEN, RED, GREY])
+    ax[2].set_xlabel('approximate upper hearing limit (kHz)')
+    ax[2].set_title('Upper limits of hearing (approximate)')
+    plt.tight_layout()
+    save('XM10-1-galton-whistle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

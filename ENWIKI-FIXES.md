@@ -3688,3 +3688,7 @@ Status: proposed, not yet edited.
 ## 906. Размагничивающий фактор
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 907. Свисток Гальтона
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: no edit proposed.
