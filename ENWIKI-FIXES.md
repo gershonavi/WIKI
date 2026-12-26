@@ -3920,3 +3920,7 @@ Status: proposed, not yet edited.
 ## 964. Соотношение Хопфа — Бронштейна
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 965. Круг инерции
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

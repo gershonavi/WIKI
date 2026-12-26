@@ -46120,6 +46120,27 @@ def _xo03():
     plt.tight_layout()
     save('XO03-1-hopf-bronstein')
 
+@fig('XL31-1-inertial-circle')
+def _xl31():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    th = np.linspace(0, 2 * np.pi, 300)
+    for lat, c in [(60, BLUE), (40, GREEN), (20, RED)]:
+        f = 2 * 7.2921e-5 * np.sin(np.radians(lat)); r = 10 / f / 1e3
+        ax[0].plot(r * np.sin(th), r * (np.cos(th) - 1), color=c, lw=2, label='%d deg: r = %.0f km' % (lat, r))
+    ax[0].plot([0], [0], 'ko'); ax[0].set_aspect('equal'); ax[0].set_xlabel('east (km)'); ax[0].set_ylabel('north (km)')
+    ax[0].set_title('Inertial circles for a 10 m/s wind'); ax[0].legend(fontsize=8)
+    t = np.linspace(0, 2 * 2 * np.pi, 1000)
+    for Ug, c in [(0, 'k'), (0.5, BLUE), (1.0, GREEN), (1.5, RED)]:
+        x = np.sin(t) + Ug * t; y = np.cos(t) - 1
+        ax[1].plot(x, y, color=c, lw=1.5, label='mean drift / V = %.1f' % Ug)
+    ax[1].set_ylim(-3.5, 0.5); ax[1].set_xlabel('x (units of V/f)'); ax[1].set_ylabel('y'); ax[1].set_title('Circle + uniform drift: trochoids'); ax[1].legend(fontsize=8, loc='lower left', ncol=2)
+    tt = np.linspace(0, 60, 200)
+    ax[2].plot(tt, 0.5 * 1.117e-4 * 800 * tt**2, color=RED, lw=2, label='0.5 f V t^2, V = 800 m/s, 50 deg')
+    ax[2].plot([30], [40.2], 'ko'); ax[2].text(32, 35, '30 s: 40 m', fontsize=8)
+    ax[2].set_xlabel('flight time (s)'); ax[2].set_ylabel('sideways deflection (m)'); ax[2].set_title('Start of the circle: projectile deflection'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL31-1-inertial-circle')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
