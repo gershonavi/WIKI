@@ -44305,6 +44305,30 @@ def _xk28():
     plt.tight_layout()
     save('XK28-1-frenkel-exciton')
 
+@fig('XL14-1-magnetic-torque')
+def _xl14():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    A = ax[0]
+    A.add_patch(plt.Rectangle((-1, -0.6), 2, 1.2, fill=False, lw=2, color='k'))
+    A.annotate('', xy=(1.0, 0.0), xytext=(1.0, 0.6), arrowprops=dict(arrowstyle='->', color='k')); A.text(1.05, 0.25, 'I', fontsize=10)
+    for y in [-0.9, 0.9]:
+        A.annotate('', xy=(1.8, y), xytext=(-1.8, y), arrowprops=dict(arrowstyle='->', color=BLUE, lw=1))
+    A.text(-1.8, 1.0, 'B', color=BLUE, fontsize=10)
+    A.annotate('', xy=(-1.0, 0.0), xytext=(-1.0, 0.0), arrowprops=dict(arrowstyle='->'))
+    A.annotate('', xy=(0, 0.6), xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=RED, lw=2)); A.text(0.05, 0.35, 'm = I A n', color=RED, fontsize=9)
+    A.annotate('', xy=(1.0, -0.1), xytext=(1.0, 0.0), arrowprops=dict(arrowstyle='-'))
+    A.text(-1.6, -1.25, 'forces I L B on the two sides form a couple:\ntorque = m B sin(theta), turning m toward B', fontsize=8)
+    A.set_xlim(-2, 2); A.set_ylim(-1.5, 1.3); A.set_aspect('equal'); A.axis('off'); A.set_title('Current loop in a uniform field')
+    th = np.linspace(-np.pi, np.pi, 400)
+    ax[1].plot(th * 180 / np.pi, np.sin(th), color=RED, lw=2, label='dU/dtheta / (m B) = sin(theta) (restoring)')
+    ax[1].plot(th * 180 / np.pi, -np.cos(th), color=BLUE, lw=2, label='energy / (m B) = -cos(theta)')
+    ax[1].axhline(0, color='k', lw=0.6); ax[1].set_xlabel('angle between m and B (deg)'); ax[1].set_title('Torque and potential energy'); ax[1].legend(fontsize=8)
+    t = np.linspace(0, 12, 600); w = 2 * np.pi / 4.44
+    ax[2].plot(t, 20 * np.cos(w * t), color=GREEN, lw=2, label='compass needle, T = 4.44 s')
+    ax[2].set_xlabel('time (s)'); ax[2].set_ylabel('deflection (deg)'); ax[2].set_title('Small oscillations: T = 2 pi sqrt(I / (m B))'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL14-1-magnetic-torque')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

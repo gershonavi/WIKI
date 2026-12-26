@@ -3676,3 +3676,7 @@ Status: proposed, not yet edited.
 ## 903. Экситон Френкеля
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 904. Вращающий магнитный момент
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.
