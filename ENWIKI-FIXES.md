@@ -4128,3 +4128,7 @@ Status: proposed, not yet edited.
 ## 1016. Квантовый переход
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 1017. Уравнение Пуассона (термодинамика)
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.

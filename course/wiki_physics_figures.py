@@ -48110,6 +48110,57 @@ def _xt00():
     plt.tight_layout()
     save('XT00-1-quantum-transition')
 
+
+@fig('XS03-1-poisson-adiabat')
+def _xs03():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Rg = 8.314462618; g = 1.4
+    # panel 1: isotherm vs adiabat through (1 bar, 300 K), 1 mol
+    a = ax[0]
+    p0 = 1e5; T0 = 300.0; V0 = Rg * T0 / p0
+    V = np.linspace(0.25 * V0, 2.2 * V0, 300)
+    a.plot(V * 1e3, p0 * V0 / V / 1e5, color=BLUE, lw=2, label='isotherm pV = const (300 K)')
+    a.plot(V * 1e3, p0 * (V0 / V) ** g / 1e5, color=RED, lw=2, label='adiabat pV^1.4 = const')
+    for slope, col in [(-p0 / V0, BLUE), (-g * p0 / V0, RED)]:
+        vv = np.linspace(0.75 * V0, 1.25 * V0, 10)
+        a.plot(vv * 1e3, (p0 + slope * (vv - V0)) / 1e5, color=col, lw=1, ls=':')
+    a.plot([V0 * 1e3], [1], 'ko')
+    a.annotate('common point: 1 bar, 24.9 L\nslope ratio = gamma = 1.4', (V0 * 1e3, 1), textcoords='offset points', xytext=(15, 40), fontsize=8,
+               arrowprops=dict(arrowstyle='->', color=GREY))
+    a.set_xlabel('volume V (L)'); a.set_ylabel('pressure p (bar)')
+    a.set_title('Adiabat is steeper than isotherm'); a.legend(fontsize=8, loc='upper right')
+    a.set_ylim(0, 7.5)
+    # panel 2: diesel compression
+    a = ax[1]
+    r = np.linspace(1, 24, 300)
+    for ge, col, ls in [(1.4, RED, '-'), (1.35, ORANGE, '--')]:
+        a.plot(r, 300 * r ** (ge - 1), color=col, lw=2, ls=ls, label='T2 = T1 r^(gamma-1), gamma = %.2f' % ge)
+    a.axhline(483, color=GREY, ls=':', label='diesel autoignition ~ 210 C (483 K)')
+    a.plot([18], [300 * 18 ** 0.4], 'o', color=RED); a.plot([18], [300 * 18 ** 0.35], 'o', color=ORANGE)
+    a.annotate('r = 18: 953 K, 57.2 bar', (18, 300 * 18 ** 0.4), textcoords='offset points', xytext=(-120, 15), fontsize=8)
+    a.annotate('825 K, 49.5 bar', (18, 300 * 18 ** 0.35), textcoords='offset points', xytext=(-40, -22), fontsize=8)
+    a.set_xlabel('compression ratio r = V1 / V2'); a.set_ylabel('temperature after compression T2 (K)')
+    a.set_title('Diesel engine, intake air 300 K, 1 bar'); a.legend(fontsize=8, loc='lower right')
+    # panel 3: rising air parcel
+    a = ax[2]
+    p = np.linspace(300, 1000, 300)
+    Tp = 293.15 * (p / 1000) ** (2 / 7)
+    a.plot(Tp - 273.15, p, color=RED, lw=2, label='dry adiabat T = 293.15 K (p/1000 hPa)^(2/7)')
+    # standard atmosphere temperature vs pressure (troposphere, 6.5 K/km)
+    z = np.linspace(0, 9000, 300); Ts = 288.15 - 0.0065 * z
+    ps = 1013.25 * (Ts / 288.15) ** (9.80665 * 0.0289644 / (Rg * 0.0065))
+    a.plot(Ts - 273.15, ps, color=BLUE, lw=1.6, ls='--', label='standard atmosphere (6.5 K/km)')
+    a.plot([293.15 * 0.7 ** (2 / 7) - 273.15], [700], 'o', color=RED)
+    a.annotate('700 hPa: -8.4 C (about 2.9 km)', (293.15 * 0.7 ** (2 / 7) - 273.15, 700), textcoords='offset points', xytext=(-150, 10), fontsize=8)
+    a.set_yscale('log'); a.invert_yaxis()
+    from matplotlib.ticker import NullFormatter
+    a.yaxis.set_minor_formatter(NullFormatter())
+    a.set_yticks([1000, 850, 700, 500, 300]); a.set_yticklabels(['1000', '850', '700', '500', '300'])
+    a.set_xlabel('temperature (C)'); a.set_ylabel('pressure (hPa)')
+    a.set_title('Rising dry air parcel'); a.legend(fontsize=8, loc='upper right')
+    plt.tight_layout()
+    save('XS03-1-poisson-adiabat')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
