@@ -998,3 +998,4 @@ import WikiPhysics.WakeFlow
 import WikiPhysics.DispersionMeasure
 import WikiPhysics.ElectronHoleLiquid
 import WikiPhysics.Neutronization
+import WikiPhysics.ComplexPotential
