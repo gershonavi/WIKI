@@ -44038,6 +44038,29 @@ def _xl11():
     plt.tight_layout()
     save('XL11-1-recombination-radiation')
 
+@fig('XJ49-1-quantum-criticality')
+def _xj49():
+    from scipy.integrate import quad
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    k = np.linspace(-np.pi, np.pi, 400)
+    for h, c in [(0.5, BLUE), (1.0, 'black'), (1.5, RED)]:
+        ax[0].plot(k, 2*np.sqrt(1 + h*h - 2*h*np.cos(k)), color=c, label=f'h/J = {h}')
+    ax[0].set_xlabel('k'); ax[0].set_ylabel('epsilon_k / J'); ax[0].set_title('Transverse-field Ising chain'); ax[0].legend(fontsize=8)
+    hs = np.linspace(0, 2, 200)
+    E0 = [quad(lambda q: -np.sqrt(1 + h*h - 2*h*np.cos(q))/np.pi, 0, np.pi)[0] for h in hs]
+    ax[1].plot(hs, 2*np.abs(1 - hs), color=BLUE, label='gap 2|J - h|')
+    ax[1].plot(hs, E0, color=RED, label='E0 / N')
+    ax[1].plot([1], [-4/np.pi], 'o', color=RED)
+    ax[1].axhline(0, color='black', lw=0.5); ax[1].set_xlabel('h / J'); ax[1].set_title('Gap closes at h = J'); ax[1].legend(fontsize=8)
+    g = np.linspace(0, 2, 200)
+    ax[2].fill_between(g, np.abs(g - 1), 1.2, color=GREEN, alpha=0.25, label='quantum critical fan')
+    ax[2].fill_between(g[g < 1], 0, np.abs(g[g < 1] - 1)*0.6, color=BLUE, alpha=0.3, label='ordered (T = 0 only in 1D)')
+    ax[2].fill_between(g[g > 1], 0, np.abs(g[g > 1] - 1), color=RED, alpha=0.2, label='quantum disordered')
+    ax[2].plot([1], [0], 'ko'); ax[2].set_ylim(0, 1.2)
+    ax[2].set_xlabel('h / J'); ax[2].set_ylabel('k T / J (schematic)'); ax[2].set_title('Finite-temperature crossovers'); ax[2].legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('XJ49-1-quantum-criticality')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
