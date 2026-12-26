@@ -363,12 +363,31 @@ def fix_math(md):
     return re.sub(r'(\$`)(.+?)(`\$)', lambda m: m.group(1) + lt.sub(r'\\lt ', m.group(2)) + m.group(3), md)
 
 
+def load_aliases():
+    p = os.path.join(ROOT, 'LINK-ALIASES.tsv')
+    al = {}
+    if os.path.exists(p):
+        for line in open(p, encoding='utf-8').read().splitlines():
+            if '\t' in line and not line.startswith('#'):
+                a, b = line.split('\t', 1)
+                al[a.strip()] = b.strip()
+    return al
+
+
+ALIASES = None
+
+
 def fix_links(md, local):
+    global ALIASES
+    if ALIASES is None:
+        ALIASES = load_aliases()
     def repl(m):
         label, target = m.group(1), m.group(2)
         if re.match(r'https?://', target):
             return m.group(0)
         t = urllib.parse.unquote(target).replace('_', ' ').split('#')[0].strip()
+        if t not in local:
+            t = ALIASES.get(t, t)
         if t in local:
             return f'[{label}]({urllib.parse.quote(t)}.md)'
         return f'[{label}](https://he.wikipedia.org/wiki/{urllib.parse.quote(t.replace(" ", "_"))})'
@@ -582,6 +601,8 @@ def write_school():
 
 
 def disp_src(en):
+    if en.startswith('orig:'):
+        return 'ערך מקורי'
     return 'ru:' + en[7:] + ' (ערך מקורי)' if en.startswith('ruorig:') else en
 
 
@@ -840,6 +861,13 @@ def main():
             foot += ('\n\n---\n<sub>ערך מקורי של המאגר בנושא הערך [' + ren + '](https://ru.wikipedia.org/wiki/' + q + ') בוויקיפדיה הרוסית. '
                      'הטקסט נכתב באופן עצמאי מספרות מקצועית, ואינו תרגום של הערך הרוסי. '
                      'התוכן מופץ ברישיון [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): מותר להעתיק ולשנות, '
+                     'בתנאי שמציינים את המקור — WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). '
+                     f'[קוד הוויקי של הדף](../wiki/{urllib.parse.quote(f)})</sub>\n')
+            open(os.path.join(OUT, title + '.md'), 'w', encoding='utf-8').write(head + md + foot)
+            continue
+        if en and en.startswith('orig:'):
+            foot += ('\n\n---\n<sub>ערך מקורי של המאגר. הטקסט נכתב באופן עצמאי מספרות מקצועית. '
+                     'התוכן מופץ ברישיון [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): מותר להעתיק ולשנות, '
                      'בתנאי שמציינים את המקור — WIKI — gershonavi ([פרטים](../LICENSE-CONTENT.md)). '
                      f'[קוד הוויקי של הדף](../wiki/{urllib.parse.quote(f)})</sub>\n')
             open(os.path.join(OUT, title + '.md'), 'w', encoding='utf-8').write(head + md + foot)
