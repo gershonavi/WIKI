@@ -1017,3 +1017,4 @@ import WikiPhysics.RadioSpectroscopy
 import WikiPhysics.SurfaceLayer
 import WikiPhysics.SpinAsymmetry
 import WikiPhysics.Chronogeometry
+import WikiPhysics.CoriolisWork
