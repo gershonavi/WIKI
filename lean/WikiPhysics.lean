@@ -1058,3 +1058,4 @@ import WikiPhysics.LuminosityClass
 import WikiPhysics.ShockleyReadHall
 import WikiPhysics.DirectActionElectrodynamics
 import WikiPhysics.IdealGasHeatCapacity
+import WikiPhysics.NonequilibriumCarriers
