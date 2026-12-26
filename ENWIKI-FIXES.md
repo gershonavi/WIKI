@@ -4494,3 +4494,7 @@ Status: proposed, not yet edited.
 ## 1093. William Thomson, 1st Baron Kelvin
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1094. Josiah Willard Gibbs
+- No errors found.
+- Status: proposed, not yet edited.

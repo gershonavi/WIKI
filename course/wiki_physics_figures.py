@@ -51501,6 +51501,37 @@ def _l5023():
     plt.tight_layout()
     save('L5023-1-lord-kelvin')
 
+@fig('L1015-1-gibbs')
+def _l1015():
+    fig_, ax = plt.subplots(1, 2, figsize=(16, 4.8), gridspec_kw={'width_ratios': [1.5, 1]})
+    a = ax[0]
+    ev = [(1839, 'born in New Haven (Feb 11)'), (1858, 'graduates from Yale College'),
+          (1863, 'first US PhD in engineering (gear teeth)'), (1866, 'Paris, Berlin, Heidelberg (1866-69)'),
+          (1871, 'professor of mathematical physics, Yale'), (1873, 'graphical thermodynamics papers'),
+          (1876, 'Equilibrium of Heterogeneous Substances (1875-78)'), (1880, 'Rumford Prize'),
+          (1884, 'vector analysis notes (1881-84)'), (1889, 'optics papers (1882-89)'),
+          (1899, 'Gibbs phenomenon note in Nature'), (1901, 'Copley Medal; Wilson\'s Vector Analysis'),
+          (1902, 'Elementary Principles in Statistical Mechanics'), (1903, 'dies in New Haven (Apr 28)')]
+    a.axvline(0, color='k', lw=1.5)
+    n = len(ev)
+    for i, (y, txt) in enumerate(ev):
+        yy = n - i
+        a.plot(0, yy, 'o', color=BLUE)
+        a.text(0.04, yy, '%d   %s' % (y, txt), va='center', fontsize=9)
+    a.set_xlim(-0.05, 1.0); a.set_ylim(0.3, n + 0.7); a.axis('off')
+    a.set_title('Josiah Willard Gibbs: life and main works')
+    b = ax[1]
+    x = np.linspace(-np.pi, np.pi, 4000)
+    for N, col in [(5, GREEN), (21, ORANGE), (101, RED)]:
+        S = sum(4 / (np.pi * k) * np.sin(k * x) for k in range(1, N + 1, 2))
+        b.plot(x, S, color=col, lw=1.2, label='partial sum up to k = %d (max %.3f)' % (N, S.max()))
+    b.plot(x, np.sign(x), color='k', lw=1, ls='--', label='square wave')
+    b.axhline(1.17898, color='gray', ls=':', lw=1); b.text(-3.0, 1.21, 'limit of overshoot: 1.179 (9% of the jump)', fontsize=8)
+    b.set_xlim(-np.pi, np.pi); b.set_ylim(-1.4, 1.4); b.set_xlabel('x'); b.set_ylabel('f(x)')
+    b.set_title('The Gibbs phenomenon (1899)'); b.legend(fontsize=7.5, loc='lower right')
+    plt.tight_layout()
+    save('L1015-1-gibbs')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
