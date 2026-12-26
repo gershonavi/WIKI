@@ -47080,6 +47080,61 @@ def _xq03():
     plt.tight_layout()
     save('XQ03-1-potential-barrier')
 
+@fig('XQ00-1-born-oppenheimer')
+def _xq00():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    # Panel 1: Morse potential of H2 with vibrational levels
+    De, Re, we, wexe = 4.748, 0.7414, 4401.2, 121.3
+    cm = 1.239842e-4
+    hw = we * cm
+    mu = 1.67262192e-27 / 2
+    hbar = 1.054571817e-34; eV = 1.602176634e-19
+    omega = hw * eV / hbar
+    a = omega * np.sqrt(mu / (2 * De * eV)) * 1e-10  # 1/Angstrom
+    R = np.linspace(0.4, 3.0, 400)
+    V = De * (1 - np.exp(-a * (R - Re))) ** 2 - De
+    ax[0].plot(R, V, color=BLUE, lw=2, label='Morse fit to the H2 ground state')
+    for v in range(0, 7):
+        Ev = hw * (v + 0.5) - wexe * cm * (v + 0.5) ** 2 - De
+        x1 = Re - np.log(1 + np.sqrt((Ev + De) / De)) / a
+        x2 = Re - np.log(1 - np.sqrt((Ev + De) / De)) / a
+        ax[0].plot([x1, x2], [Ev, Ev], color=RED, lw=1)
+    E0 = hw * 0.5 - wexe * cm * 0.25 - De
+    E1 = hw * 1.5 - wexe * cm * 2.25 - De
+    ax[0].annotate('', xy=(1.25, E1), xytext=(1.25, E0), arrowprops=dict(arrowstyle='<->', color='k'))
+    ax[0].text(1.3, (E0 + E1) / 2, 'fundamental\n4161 cm-1 = 0.516 eV', fontsize=8, va='center')
+    ax[0].axhline(0, color='gray', ls=':')
+    ax[0].set_xlim(0.4, 3.0); ax[0].set_ylim(-5, 1.0)
+    ax[0].set_xlabel('internuclear distance R (Angstrom)'); ax[0].set_ylabel('energy (eV)')
+    ax[0].set_title('Potential-energy curve and vibrational levels'); ax[0].legend(fontsize=8, loc='lower right')
+    # Panel 2: energy scales
+    Eh = 27.211; r = 1 / 1836.15
+    names = ['electronic\n(B-X excitation)', 'vibration\nH2 fundamental', 'rotation\nH2, J=0 to 1']
+    meas = [11.4, 4161.17 * cm, 2 * 60.85 * cm]
+    est = [Eh, Eh * r ** 0.5, Eh * r]
+    xs = np.arange(3)
+    ax[1].bar(xs - 0.18, est, width=0.36, color='lightgray', edgecolor='k', label='BO scale: E_h (m/M)^n, n = 0, 1/2, 1')
+    ax[1].bar(xs + 0.18, meas, width=0.36, color=BLUE, label='H2 value (electronic: about 11.4 eV)')
+    for x_, m_ in zip(xs, meas):
+        ax[1].text(x_ + 0.18, m_ * 1.3, '%.3g eV' % m_, ha='center', fontsize=8)
+    ax[1].set_yscale('log'); ax[1].set_ylim(5e-3, 200)
+    ax[1].set_xticks(xs); ax[1].set_xticklabels(names, fontsize=9)
+    ax[1].set_ylabel('energy (eV, log scale)'); ax[1].set_title('Three energy scales, kappa^2 apart')
+    ax[1].legend(fontsize=8, loc='upper right')
+    # Panel 3: avoided crossing
+    x = np.linspace(-3, 3, 400)
+    ax[2].plot(x, x, color='gray', ls='--', lw=1, label='diabatic states')
+    ax[2].plot(x, -x, color='gray', ls='--', lw=1)
+    for D, c in [(0.6, BLUE), (0.15, RED)]:
+        w = np.sqrt(x ** 2 + D ** 2)
+        ax[2].plot(x, w, color=c, lw=2, label='adiabatic, coupling = %.2f' % D)
+        ax[2].plot(x, -w, color=c, lw=2)
+    ax[2].annotate('gap 2 x coupling', xy=(0, 0.6), xytext=(0.6, 1.9), fontsize=8, arrowprops=dict(arrowstyle='->'))
+    ax[2].set_xlabel('nuclear coordinate (arb. units)'); ax[2].set_ylabel('electronic energy (arb. units)')
+    ax[2].set_title('Avoided crossing: where BO can fail'); ax[2].legend(fontsize=8, loc='lower right')
+    plt.tight_layout()
+    save('XQ00-1-born-oppenheimer')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
