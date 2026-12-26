@@ -972,3 +972,4 @@ import WikiPhysics.NuclearOpticalModel
 import WikiPhysics.CompensatedSemiconductor
 import WikiPhysics.FeynmanScaling
 import WikiPhysics.AbsoluteInstability
+import WikiPhysics.NondegenerateSemiconductor
