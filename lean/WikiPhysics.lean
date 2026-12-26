@@ -952,3 +952,4 @@ import WikiPhysics.GantmakherEffect
 import WikiPhysics.CentrifugalBarrier
 import WikiPhysics.IoffeEffect
 import WikiPhysics.ThermoacousticRefrigerator
+import WikiPhysics.TransverseField
