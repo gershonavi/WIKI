@@ -1025,3 +1025,4 @@ import WikiPhysics.TurbulentKineticEnergy
 import WikiPhysics.GromekaLamb
 import WikiPhysics.FriedmannVorticity
 import WikiPhysics.HagenPoiseuille
+import WikiPhysics.GyroturbulentInstability
