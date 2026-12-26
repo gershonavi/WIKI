@@ -50567,6 +50567,53 @@ def _l4004():
     plt.tight_layout()
     save('L4004-1-anisotropy')
 
+
+@fig('L2008-1-virial')
+def _l2008():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    e = 0.6
+    Mt = np.linspace(0, 4 * np.pi, 4000)
+    Ea = Mt.copy()
+    for _ in range(60):
+        Ea = Ea - (Ea - e * np.sin(Ea) - Mt) / (1 - e * np.cos(Ea))
+    r = 1 - e * np.cos(Ea)
+    V = -1 / r; T = 1 / r - 0.5
+    ax[0].plot(Mt / (2 * np.pi), T, color=RED, lw=2, label='kinetic T(t)')
+    ax[0].plot(Mt / (2 * np.pi), V, color=BLUE, lw=2, label='potential V(t)')
+    ax[0].axhline(T.mean(), color=RED, ls='--', label='<T> = %.3f' % T.mean())
+    ax[0].axhline(V.mean(), color=BLUE, ls='--', label='<V> = %.3f = -2<T>' % V.mean())
+    ax[0].axhline(-0.5, color='k', ls=':', label='E = -0.5 = -<T>')
+    ax[0].set_xlabel('time (orbital periods)'); ax[0].set_ylabel('energy (units GMm/a)')
+    ax[0].set_title('Kepler orbit, eccentricity 0.6'); ax[0].legend(fontsize=7, loc='lower right'); ax[0].set_ylim(-6, 4)
+    t = np.linspace(0, 40, 8000); dt = t[1] - t[0]
+    x = 1.0; v = 0.0; xs = []; vs = []
+    for _ in t:
+        a = -4 * x ** 3
+        v += 0.5 * dt * a; x += dt * v; a = -4 * x ** 3; v += 0.5 * dt * a
+        xs.append(x); vs.append(v)
+    xs = np.array(xs); vs = np.array(vs)
+    Tq = 0.5 * vs ** 2; Vq = xs ** 4
+    cT = np.cumsum(Tq) / np.arange(1, len(t) + 1); cV = np.cumsum(Vq) / np.arange(1, len(t) + 1)
+    ax[1].plot(t, Tq, color=RED, lw=0.8, alpha=0.5, label='T(t)')
+    ax[1].plot(t, Vq, color=BLUE, lw=0.8, alpha=0.5, label='V(t) = x^4')
+    ax[1].plot(t, cT, color=RED, lw=2, label='running mean of T')
+    ax[1].plot(t, 2 * cV, color=GREEN, lw=2, ls='--', label='2 x running mean of V')
+    ax[1].set_xlabel('time'); ax[1].set_ylabel('energy')
+    ax[1].set_title('Quartic oscillator: <T> = 2<V> (n = 4)'); ax[1].legend(fontsize=8, loc='upper right')
+    G = 6.674e-11; M = 1.989e30; L = 3.828e26; R0 = 6.957e8 * 3; kB = 1.380649e-23; mp = 1.67262e-27
+    tt = np.linspace(0, 10e6 * 3.156e7, 400)
+    invR = 1 / R0 + L * tt / (0.3 * G * M ** 2)
+    Rt = 1 / invR
+    Tv = G * M * mp / (5 * kB * Rt)
+    ax[2].plot(tt / 3.156e13, Rt / 6.957e8, color=BLUE, lw=2, label='radius (solar radii)')
+    a2 = ax[2].twinx()
+    a2.plot(tt / 3.156e13, Tv / 1e6, color=RED, lw=2, label='mean virial temperature (MK)')
+    ax[2].set_xlabel('time (Myr), luminosity fixed at 1 L_sun'); ax[2].set_ylabel('radius / R_sun', color=BLUE)
+    a2.set_ylabel('virial temperature (million K)', color=RED)
+    ax[2].set_title('Contracting star: loses energy, heats up'); ax[2].legend(fontsize=8, loc='upper center'); a2.legend(fontsize=8, loc='center right')
+    plt.tight_layout()
+    save('L2008-1-virial')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

@@ -4371,3 +4371,9 @@ Status: proposed, not yet edited.
 ## 1068. Anisotropy
 - Section "Materials science and engineering", on the tensorial anisotropy index: "takes into consideration all the 27 components of the fully anisotropic stiffness tensor". The fourth-rank stiffness tensor has 3^4 = 81 components, of which 21 are independent for the most general (triclinic) elastic material; "27" is neither number.
 - Status: proposed, not yet edited.
+
+## 1069. Virial theorem
+- Several statements are tagged "citation needed" or "failed verification", among them the attribution of an inverse-square generalisation to Pollard (1964) and the simplified form for central potentials.
+- The astrophysical relations for virial mass and radius are given with their numerical prefactors dropped; the article should say explicitly that they hold only to order of magnitude and state the prefactor for a uniform sphere (M = 5σ²R/G with σ the line-of-sight dispersion).
+- The Coma-cluster discrepancy is quoted as "450" and "500" times in different places without saying which analysis each refers to (Zwicky 1933 and 1937).
+- Status: proposed, not yet edited.
