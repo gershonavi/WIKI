@@ -46170,6 +46170,46 @@ def _xj66():
     plt.tight_layout()
     save('XJ66-1-superweak')
 
+@fig('XO04-1-rosseland-theorem')
+def _xo04():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    E = {1: 0.0, 2: 10.2, 3: 12.09}
+    for k, v in E.items():
+        ax[0].plot([0, 10], [v, v], color=INK, lw=2)
+        ax[0].text(10.2, v - 0.2, 'level %d' % k, fontsize=9)
+    def arr(x0, y0, y1, cc, ls='-'):
+        ax[0].annotate('', xy=(x0, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle='->', color=cc, lw=2, ls=ls))
+    arr(1.0, 0, 12.09, BLUE); arr(2.0, 12.09, 10.2, BLUE, '--'); arr(3.0, 10.2, 0, BLUE, '--')
+    ax[0].text(3.4, 6, 'cycle I\n1->3->2->1', color=BLUE, fontsize=9)
+    arr(6.5, 0, 10.2, RED); arr(7.5, 10.2, 12.09, RED); arr(8.5, 12.09, 0, RED, '--')
+    ax[0].text(8.8, 4, 'cycle II\n1->2->3->1', color=RED, fontsize=9)
+    ax[0].text(0.3, -1.4, 'solid: absorption   dashed: emission', fontsize=8)
+    ax[0].set_xlim(0, 12); ax[0].set_ylim(-2, 13.5); ax[0].set_xticks([])
+    ax[0].set_ylabel('energy (eV), hydrogen n = 1, 2, 3'); ax[0].set_title('Two opposite cycles')
+    kT = 8.617333e-5*5e4
+    x12, x23 = 10.2/kT, 1.89/kT
+    x13 = x12 + x23
+    nb = lambda x: 1/np.expm1(x)
+    W = np.logspace(-16, 0, 300)
+    full = nb(x13)*(1 + W*nb(x23))*(1 + W*nb(x12))/(W*nb(x12)*nb(x23)*(1 + W*nb(x13)))
+    ax[1].loglog(W, 1/W, color=RED, ls='--', label='Wien limit: 1/W')
+    ax[1].loglog(W, full, color=BLUE, label='full Planck + stimulated emission')
+    ax[1].plot([1e-14], [3.43e13], 'o', color=INK); ax[1].text(3e-14, 1e13, '3.4e13 at W = 1e-14', fontsize=8)
+    ax[1].set_xlabel('dilution factor W'); ax[1].set_ylabel('N_I / N_II')
+    ax[1].set_title('Rosseland: splitting wins by about 1/W (T* = 50 000 K)'); ax[1].legend(fontsize=8)
+    T = np.linspace(2e3, 1e5, 300)
+    kTs = 8.617333e-5*T
+    a, b = 10.2/kTs, 1.89/kTs
+    r = nb(a + b)*(1 + nb(b))*(1 + nb(a))/(nb(a)*nb(b)*(1 + nb(a + b)))
+    ax[2].plot(T, r, color=BLUE, label='W = 1, with stimulated emission')
+    r2 = nb(a + b)/(nb(a)*nb(b))
+    ax[2].plot(T, r2, color=RED, ls='--', label='W = 1, stimulated emission ignored')
+    ax[2].set_ylim(0, 1.5)
+    ax[2].set_xlabel('temperature (K)'); ax[2].set_ylabel('N_I / N_II')
+    ax[2].set_title('Equilibrium: detailed balance'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XO04-1-rosseland-theorem')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
