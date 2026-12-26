@@ -4537,3 +4537,7 @@ Status: proposed, not yet edited.
 - Section "Fick's first law": the diffusion coefficient "is proportional to the squared velocity of the diffusing particles, which depends on the temperature". In kinetic theory D ≈ (1/3) v̄ ℓ, proportional to the mean speed times the mean free path, not to the squared velocity; in liquids it follows the Stokes–Einstein relation D = k_BT/(6πηr).
 - Section "Fick's second law": the fundamental solution is said to be the heat kernel "except switching thermal conductivity with diffusion coefficient"; the heat equation contains the thermal diffusivity κ = k/(ρc_p), not the thermal conductivity k.
 - Status: proposed, not yet edited.
+
+## 1103. Ricci curvature
+- No errors found.
+- Status: proposed, not yet edited.

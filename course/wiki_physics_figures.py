@@ -51861,6 +51861,37 @@ def _l4010():
     plt.tight_layout()
     save('L4010-1-fick')
 
+@fig('L4011-1-ricci')
+def _l4011():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    s = np.linspace(0, np.pi, 400)
+    ax[0].plot(s, np.sin(s), color=RED, lw=2, label='sphere, K = +1: J = sin s')
+    ax[0].plot(s, s, color=INK, lw=1.6, ls='--', label='flat, K = 0: J = s')
+    ax[0].plot(s[:220], np.sinh(s[:220]), color=BLUE, lw=2, label='hyperbolic, K = -1: J = sinh s')
+    ax[0].set_xlabel('distance along the geodesics s (units of 1/sqrt|K|)')
+    ax[0].set_ylabel('separation J of neighbouring geodesics')
+    ax[0].set_title('Positive curvature focuses geodesics'); ax[0].legend(fontsize=8, loc='upper left')
+    ax[0].set_ylim(0, 3.5)
+    x = np.linspace(0.01, 2.5, 400)
+    ax[1].plot(x, 2 * (1 - np.cos(x)) / x**2, color=RED, lw=2, label='sphere: 2(1 - cos x)/x^2')
+    ax[1].plot(x, 2 * (np.cosh(x) - 1) / x**2, color=BLUE, lw=2, label='hyperbolic plane: 2(cosh x - 1)/x^2')
+    ax[1].plot(x, 1 - x**2 / 12, color=RED, lw=1, ls=':', label='1 - x^2/12 = 1 - R r^2/24')
+    ax[1].plot(x, 1 + x**2 / 12, color=BLUE, lw=1, ls=':', label='1 + x^2/12')
+    ax[1].axhline(1, color=INK, lw=1.2, ls='--')
+    ax[1].set_xlabel('geodesic radius x = r / a'); ax[1].set_ylabel('area of disc / (pi r^2)')
+    ax[1].set_title('Ricci curvature measures the volume deficit'); ax[1].legend(fontsize=8, loc='upper left')
+    ax[1].set_ylim(0.4, 2.0)
+    t = np.linspace(0, 0.6, 400)
+    for n, col in [(2, RED), (3, BLUE), (4, GREEN)]:
+        a2 = 1 - 2 * (n - 1) * t
+        ok = a2 > 0
+        ax[2].plot(t[ok], np.sqrt(a2[ok]), color=col, lw=2, label='S^%d: extinction at t = 1/%d' % (n, 2 * (n - 1)))
+    ax[2].set_xlabel('Ricci-flow time t (units of a0^2)'); ax[2].set_ylabel('radius a(t) / a0')
+    ax[2].set_title('Ricci flow dg/dt = -2 Ric shrinks a round sphere'); ax[2].legend(fontsize=8)
+    ax[2].set_ylim(0, 1.05)
+    plt.tight_layout()
+    save('L4011-1-ricci')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
