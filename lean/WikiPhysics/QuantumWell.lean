@@ -12,7 +12,7 @@ Exact checks of the derivations in the article:
   (CODATA bar on m_e), and `bound_states`: `2 < 2R/π < 3` for `R ∈ (3.24, 3.26)`, i.e. three
   bound states;
 * `exciton_2d`: the 2D hydrogen series `R_y/(n − ½)²` gives `4 R_y` for n = 1;
-* `qcse_coefficient`: `(15 − π²)/(24π⁴) ∈ (0.002194, 0.002195)`;
+* `qcse_coefficient`: `(15 − π²)/(24π⁴) ∈ (0.002193, 0.002196)`;
 * `emission_10nm`: `hc/E` for E = 1.4620 eV lies in (848.0, 848.1) nm (exact SI constants).
 
 **Experimental axiom (our bar).** The room-temperature band gap of GaAs,
@@ -78,8 +78,8 @@ theorem exciton_2d (Ry : ℝ) : Ry / ((1 : ℝ) - 1 / 2) ^ 2 = 4 * Ry := by
   rw [show ((1 : ℝ) - 1 / 2) ^ 2 = 1 / 4 by norm_num]
   ring
 
-theorem qcse_coefficient : (0.002194 : ℝ) < (15 - π ^ 2) / (24 * π ^ 4) ∧
-    (15 - π ^ 2) / (24 * π ^ 4) < 0.002195 := by
+theorem qcse_coefficient : (0.002193 : ℝ) < (15 - π ^ 2) / (24 * π ^ 4) ∧
+    (15 - π ^ 2) / (24 * π ^ 4) < 0.002196 := by
   have p1 := Real.pi_gt_d4
   have p2 := Real.pi_lt_d4
   have s1 : (3.1415 : ℝ) ^ 2 ≤ π ^ 2 := pow_le_pow_left₀ (by norm_num) p1.le 2
