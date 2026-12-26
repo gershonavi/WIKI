@@ -50972,6 +50972,42 @@ def _l4006():
     plt.tight_layout()
     save('L4006-1-radiant-flux')
 
+@fig('L1007-1-projective-rep')
+def _l1007():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    th = np.linspace(0, 4 * np.pi, 800)
+    a.plot(th / np.pi, np.cos(th / 2), color=BLUE, lw=2, label='spin 1/2: amplitude cos(theta / 2)')
+    a.plot(th / np.pi, np.cos(th), color=RED, lw=1.5, ls='--', label='vector (spin 1): component cos(theta)')
+    a.axhline(0, color='gray', lw=0.8)
+    a.plot([2], [-1], 'o', color=BLUE); a.annotate('theta = 2 pi: state x (-1)', (2, -1), textcoords='offset points', xytext=(10, 12), fontsize=8)
+    a.plot([4], [1], 'o', color=BLUE); a.annotate('theta = 4 pi: back to +1', (4, 1), textcoords='offset points', xytext=(-110, -18), fontsize=8)
+    a.set_xlabel('rotation angle theta / pi'); a.set_ylabel('<up | U(theta) | up>  (rotation about x)')
+    a.set_title('U(2 pi) = -1 for spin 1/2: a sign, not a new state'); a.legend(fontsize=8, loc='lower left'); a.set_ylim(-1.3, 1.3)
+    b = ax[1]
+    names = ['1', 'X', 'Z', 'XZ']
+    els = [(0, 0), (1, 0), (0, 1), (1, 1)]
+    C = np.array([[(-1) ** (g[1] * h[0]) for h in els] for g in els])
+    b.imshow(C, cmap='coolwarm_r', vmin=-1.6, vmax=1.6)
+    for i in range(4):
+        for j in range(4):
+            b.text(j, i, '%+d' % C[i, j], ha='center', va='center', fontsize=12)
+    b.set_xticks(range(4)); b.set_xticklabels(['h = ' + n for n in names]); b.set_yticks(range(4)); b.set_yticklabels(['g = ' + n for n in names])
+    b.set_title('Klein four-group: cocycle c(g, h) for U(g) U(h) = c(g, h) U(gh)', fontsize=10)
+    c = ax[2]
+    js = np.arange(0, 3.01, 0.5)
+    cols = [GREEN if abs(j - round(j)) < 1e-9 else ORANGE for j in js]
+    c.bar(js, 2 * js + 1, width=0.35, color=cols)
+    for j in js:
+        c.text(j, 2 * j + 1.15, 'U(2 pi) = %s' % ('+1' if abs(j - round(j)) < 1e-9 else '-1'), ha='center', fontsize=7.5, rotation=90, va='bottom')
+    from matplotlib.patches import Patch
+    c.legend(handles=[Patch(color=GREEN, label='integer j: linear reps of SO(3)'),
+                      Patch(color=ORANGE, label='half-integer j: projective for SO(3), linear for SU(2)')], fontsize=7.5, loc='upper left')
+    c.set_xlabel('spin j'); c.set_ylabel('dimension 2j + 1'); c.set_xticks(js)
+    c.set_ylim(0, 11); c.set_title('Irreducible representations of SU(2)')
+    plt.tight_layout()
+    save('L1007-1-projective-rep')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

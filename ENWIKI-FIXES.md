@@ -4421,3 +4421,8 @@ Status: proposed, not yet edited.
 ## 1078. Radiant flux
 - The article states the defining formulas for radiant flux and spectral flux but never gives the conversion between spectral flux per unit frequency and per unit wavelength, Φe,λ = (c/λ²) Φe,ν, nor notes that the two spectra peak at different places; this is an omission rather than an error.
 - Status: proposed, not yet edited.
+
+## 1079. Projective representation
+- Section on Bargmann's theorem: the universal cover of the Poincaré group is described as a "double cover of SL₂(ℂ) ⋊ ℝ⁴"; the universal cover is SL(2,ℂ) ⋉ ℝ⁴ itself, which double-covers the (restricted) Poincaré group SO⁺(1,3) ⋉ ℝ⁴.
+- The defining sentence of the lead is cut off ("normal subgroup of ... consisting of"): the group GL(V) and the subgroup F* of nonzero scalar multiples of the identity are missing.
+- Status: proposed, not yet edited.
