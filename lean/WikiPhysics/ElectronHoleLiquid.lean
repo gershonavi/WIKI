@@ -9,9 +9,9 @@ in the article are literature values used as input numbers, not verified data.
 Exact checks:
 * the Hartree–Fock-type energy `a x² - b x` (with `x = 1/r_s`, `a, b > 0`) is never below
   `-b²/(4a)`, written without division as `-b² ≤ 4a(a x² - b x)`;
-* for the toy model (`a = 4 × 2.21 × 2`, `b = 4 × 0.916 × 2`, exciton Rydbergs, equal masses) that
-  bound is above `-0.8`, i.e. above the free-exciton energy `-1`: Hartree–Fock alone does not
-  bind the liquid;
+* for the toy model (`a = 4 × 2.21`, `b = 4 × 0.916`, exciton Rydbergs, equal masses, one valley)
+  that bound is above `-0.4`, far above the free-exciton energy `-1`: kinetic and exchange energy
+  alone do not bind the liquid;
 * Auger consistency: `1/(τ n₀²)` for Ge (`τ = 40 μs`, `n₀ = 2.4 × 10¹⁷ cm⁻³`) lies between
   4.3 × 10⁻³¹ and 4.4 × 10⁻³¹ cm⁶/s, and for Si (`τ = 0.15 μs`, `n₀ = 3.3 × 10¹⁸ cm⁻³`) between
   6.1 × 10⁻³¹ and 6.2 × 10⁻³¹ cm⁶/s.
@@ -23,8 +23,8 @@ theorem quadratic_lower_bound (a b x : ℝ) : -b ^ 2 ≤ 4 * a * (a * x ^ 2 - b 
   nlinarith [sq_nonneg (2 * a * x - b)]
 
 theorem hartree_fock_unbound (x : ℝ) :
-    (-0.8 : ℝ) < (4 * 2.21 * 2) * x ^ 2 - (4 * 0.916 * 2) * x := by
-  nlinarith [sq_nonneg (x - (4 * 0.916 * 2) / (2 * (4 * 2.21 * 2)))]
+    (-0.4 : ℝ) < (4 * 2.21) * x ^ 2 - (4 * 0.916) * x := by
+  nlinarith [sq_nonneg (x - (4 * 0.916) / (2 * (4 * 2.21)))]
 
 theorem auger_Ge :
     (4.3e-31 : ℝ) < 1 / (40e-6 * (2.4e17) ^ 2) ∧ 1 / (40e-6 * (2.4e17) ^ 2) < (4.4e-31 : ℝ) := by
