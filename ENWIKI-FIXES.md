@@ -4502,3 +4502,9 @@ Status: proposed, not yet edited.
 ## 1095. Top quark
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1096. Electronic band structure
+- The claim that DFT underestimates band gaps by about 30–40 % cites a paper on copper in TiO₂ polymorphs, which does not support the general figure.
+- The statement that the Fermi level is "directly related to the voltage on that component, as measured with a voltmeter" is unsourced and oversimplified: a voltmeter measures differences of electrochemical potential, including contact potentials.
+- The nearly-free-electron section says the explanation of gaps is "subtle" but never gives it (Bragg reflection at the zone boundary and the resulting 2|V_G| splitting).
+- Status: proposed, not yet edited.

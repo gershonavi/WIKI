@@ -51565,6 +51565,56 @@ def _l3010():
     plt.tight_layout()
     save('L3010-1-top-quark')
 
+
+@fig('L2019-1-band-theory')
+def _l2019():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    Ns = [1, 2, 4, 8, 16, 64]
+    for i, N in enumerate(Ns):
+        if N == 1:
+            E = np.array([0.0])
+        else:
+            E = -2 * np.cos(2 * np.pi * np.arange(N) / N) if N > 2 else np.array([-1.0, 1.0])
+        for e in E:
+            ax[0].plot([i - 0.35, i + 0.35], [e, e], color=BLUE, lw=1.2)
+    ax[0].axhspan(-2, 2, xmin=0.86, xmax=0.99, color=BLUE, alpha=0.15)
+    ax[0].set_xticks(range(len(Ns))); ax[0].set_xticklabels(['%d' % n for n in Ns])
+    ax[0].set_xlabel('number of atoms in the ring'); ax[0].set_ylabel('energy (units of t, from E0)')
+    ax[0].set_title('Tight binding: N levels fill a band of width 4t')
+    P = 1.5 * np.pi
+    q = np.linspace(1e-4, 4 * np.pi, 20000)
+    f = np.cos(q) + P * np.sin(q) / q
+    ok = np.abs(f) <= 1
+    ka = np.arccos(np.clip(f, -1, 1))
+    E = q ** 2
+    ax[1].plot(np.where(ok, ka, np.nan), np.where(ok, E, np.nan), '.', color=BLUE, ms=1.2)
+    ax[1].plot(np.where(ok, -ka, np.nan), np.where(ok, E, np.nan), '.', color=BLUE, ms=1.2)
+    kk = np.linspace(-np.pi, np.pi, 200)
+    for G in [0, 2 * np.pi, -2 * np.pi]:
+        ax[1].plot(kk, (kk + G) ** 2, color='gray', lw=0.6, ls=':')
+    ax[1].set_ylim(0, 110); ax[1].set_xlabel('k a (first Brillouin zone)'); ax[1].set_ylabel('energy (units of hbar^2 / 2 m a^2)')
+    ax[1].set_title('Kronig-Penney (P = 3 pi / 2): bands and gaps')
+    ax[1].text(-3.0, 100, 'dotted: free electron, folded', fontsize=8, color='gray')
+    labels = ['metal', 'semiconductor', 'insulator']
+    gaps = [None, 1.1, 5.5]
+    for i, (lab, g) in enumerate(zip(labels, gaps)):
+        x0 = i * 1.2
+        if g is None:
+            ax[2].add_patch(plt.Rectangle((x0, -4), 0.8, 3.5, color=BLUE, alpha=0.7))
+            ax[2].add_patch(plt.Rectangle((x0, -0.5), 0.8, 3.0, color=BLUE, alpha=0.25))
+            ax[2].plot([x0 - 0.1, x0 + 0.9], [-0.5, -0.5], color=RED, lw=2)
+            ax[2].text(x0 + 0.4, 2.7, 'partly filled band', ha='center', fontsize=8)
+        else:
+            ax[2].add_patch(plt.Rectangle((x0, -4), 0.8, 3.0, color=BLUE, alpha=0.7))
+            ax[2].add_patch(plt.Rectangle((x0, -1 + g), 0.8, 3.0, color=BLUE, alpha=0.25))
+            ax[2].plot([x0 - 0.1, x0 + 0.9], [-1 + g / 2, -1 + g / 2], color=RED, lw=2)
+            ax[2].text(x0 + 0.4, -1 + g / 2 + 0.15, 'gap %.1f eV' % g, ha='center', fontsize=8)
+        ax[2].text(x0 + 0.4, -4.6, lab, ha='center')
+    ax[2].set_xlim(-0.3, 3.4); ax[2].set_ylim(-5, 8); ax[2].set_xticks([])
+    ax[2].set_ylabel('energy (eV, schematic)'); ax[2].set_title('Filled (dark) and empty (light) bands; red: Fermi level')
+    plt.tight_layout()
+    save('L2019-1-band-theory')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
