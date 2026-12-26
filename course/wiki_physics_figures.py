@@ -45569,6 +45569,45 @@ def _xj62():
     plt.tight_layout()
     save('XJ62-1-geomagnetic-trap')
 
+@fig('XN08-1-superinjection')
+def _xn08():
+    from scipy.integrate import quad
+    from scipy.optimize import brentq
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-1, 1, 400)
+    Ec = np.where(x < 0, 0.25, 0.0); Ev = np.where(x < 0, 0.25 - 1.80, -1.42)
+    ax[0].plot(x, Ec, color=BLUE, label='conduction band E_c')
+    ax[0].plot(x, Ev, color=RED, label='valence band E_v')
+    ax[0].axhline(0.198, color=INK, ls='--', label='electron quasi-Fermi level')
+    ax[0].fill_between(x, 0, 0.198, where=x > 0, color=BLUE, alpha=0.25)
+    ax[0].text(-0.95, 0.33, 'n-AlGaAs emitter, n = 1e17', fontsize=8)
+    ax[0].text(0.1, 0.33, 'p-GaAs active layer', fontsize=8)
+    ax[0].annotate('', xy=(0.05, 0.0), xytext=(0.05, 0.25), arrowprops=dict(arrowstyle='<->', color=GREY))
+    ax[0].text(0.08, 0.1, 'Delta E_c = 0.25 eV', fontsize=8)
+    ax[0].set_ylim(-1.7, 0.5); ax[0].set_xlabel('position (arb.)'); ax[0].set_ylabel('energy (eV)')
+    ax[0].set_title('Heterojunction near flat band'); ax[0].legend(fontsize=7, loc='lower left')
+    kT = 0.025852
+    F = lambda eta: 2/np.sqrt(np.pi)*quad(lambda u: np.sqrt(u)/(1 + np.exp(u - eta)), 0, 200)[0]
+    Nc2 = 4.7e17; Nc1 = Nc2*((0.067 + 0.083*0.3)/0.067)**1.5
+    n1 = np.logspace(14, 18, 40)
+    nFD = []
+    for v in n1:
+        e1 = brentq(lambda e: Nc1*F(e) - v, -30, 10)
+        nFD.append(Nc2*F(e1 + 0.2506/kT))
+    ax[1].loglog(n1, n1, color=GREY, ls=':', label='n_active = n_emitter')
+    ax[1].loglog(n1, n1*(Nc2/Nc1)*np.exp(0.2506/kT), color=BLUE, ls='--', label='Boltzmann: x (N_c2/N_c1) exp(Delta E_c/kT)')
+    ax[1].loglog(n1, nFD, color=INK, label='Fermi-Dirac (degenerate GaAs)')
+    ax[1].set_xlabel('electron density in emitter (cm^-3)'); ax[1].set_ylabel('electron density in GaAs (cm^-3)')
+    ax[1].set_title('Superinjection ratio, 300 K'); ax[1].legend(fontsize=7)
+    dE = np.linspace(0, 0.5, 200)
+    for T, col in [(300, INK), (400, RED)]:
+        ax[2].semilogy(dE, np.exp(-dE/(8.617333e-5*T)), color=col, label='T = %d K' % T)
+    ax[2].axvline(0.374, color=GREY, ls=':'); ax[2].text(0.38, 1e-2, 'Al0.3Ga0.7As / GaAs', fontsize=8)
+    ax[2].set_xlabel('band-gap difference Delta E_g (eV)'); ax[2].set_ylabel('suppression of hole back-injection')
+    ax[2].set_title('Heterojunction bipolar transistor'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XN08-1-superinjection')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

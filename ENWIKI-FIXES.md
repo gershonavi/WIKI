@@ -3856,3 +3856,7 @@ Status: proposed, not yet edited.
 ## 948. Геомагнитная ловушка
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 949. Суперинжекция
+- (ru.wikipedia) Source text not read; no corrections recorded.
+- Status: proposed, not yet edited.
