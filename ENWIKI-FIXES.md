@@ -3800,3 +3800,7 @@ Status: proposed, not yet edited.
 ## 934. Скейлинг Фейнмана
 - (ru.wikipedia) Source text not read; no corrections recorded.
 - Status: proposed, not yet edited.
+
+## 935. Абсолютная неустойчивость
+- (ru.wikipedia) Source text not read; no corrections recorded.
+Status: proposed, not yet edited.

@@ -45148,6 +45148,24 @@ def _xj59():
     plt.tight_layout()
     save('XJ59-1-feynman-scaling')
 
+@fig('XL21-1-absolute-instability')
+def _xl21():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    x = np.linspace(-10, 40, 600); U, D = 1.0, 1.0
+    for k, mu, ttl in [(0, 0.1, 'Convective: mu = 0.1 < U^2/4D'), (1, 0.5, 'Absolute: mu = 0.5 > U^2/4D')]:
+        for t, c in [(5, BLUE), (10, GREEN), (20, RED)]:
+            G = np.exp(mu * t - (x - U * t)**2 / (4 * D * t)) / np.sqrt(4 * np.pi * D * t)
+            ax[k].semilogy(x, G, color=c, lw=2, label='t = %d' % t)
+        ax[k].axvline(0, color='k', ls=':'); ax[k].text(0.5, 1e-5, 'source', fontsize=8)
+        ax[k].set_ylim(1e-6, 1e4); ax[k].set_xlabel('x'); ax[k].set_ylabel('impulse response G(x, t)'); ax[k].set_title(ttl); ax[k].legend(fontsize=8)
+    V = np.linspace(-2, 4, 300)
+    for mu, c in [(0.1, BLUE), (0.25, 'k'), (0.5, RED)]:
+        ax[2].plot(V, mu - (V - U)**2 / (4 * D), color=c, lw=2, label='mu = %.2f' % mu)
+    ax[2].axhline(0, color='gray', lw=0.6); ax[2].axvline(0, color='gray', ls=':'); ax[2].text(0.05, -0.8, 'V = 0: fixed observer', fontsize=8)
+    ax[2].set_ylim(-1, 0.7); ax[2].set_xlabel('ray velocity V = x / t'); ax[2].set_ylabel('growth rate sigma(V)'); ax[2].set_title('Growth along rays (U = D = 1)'); ax[2].legend(fontsize=8)
+    plt.tight_layout()
+    save('XL21-1-absolute-instability')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
