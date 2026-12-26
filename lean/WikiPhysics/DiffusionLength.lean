@@ -20,7 +20,7 @@ What is checked:
   `drift_lengths_difference`: `L_down − L_up = vτ`.
 * `collection_efficiency`: the junction flux `D C (1/L − α)` of the particular solution with
   `C = Φατ/(1 − α²L²)` equals `Φ αL/(1+αL)`; `particular_solution` checks
-  `D C α² − C/τ = −Φα`.
+  `D C α² − C/τ = −Φα` with `D = L²/τ`.
 * Numbers: `D_p = 450 · 0.025852`, `L_p ∈ (0.01078, 0.01079)` cm; `D_n = 1200 · 0.025852`,
   `L ∈ (0.005569, 0.005571)` cm; `Q ∈ (16373, 16374)` cm/s, `L_down ∈ (0.014186, 0.014188)` cm,
   `L_up ∈ (0.0021866, 0.0021868)` cm; Haynes–Shockley `μ = 2000`, `D = 36/ln 2 ∈ (51.93, 51.95)`,
@@ -64,9 +64,8 @@ theorem lifetime_moment_antideriv (τ t : ℝ) (hτ : τ ≠ 0) :
   have h1 : HasDerivAt (fun s : ℝ => -s / τ) (-1 / τ) t := by
     have := (hasDerivAt_id' t).neg.div_const τ
     simpa using this
-  have h2 : HasDerivAt (fun s : ℝ => -(s + τ)) (-1) t := by
-    have := ((hasDerivAt_id' t).add_const τ).neg
-    simpa using this
+  have h2 : HasDerivAt (fun s : ℝ => -(s + τ)) (-1) t :=
+    ((hasDerivAt_id' t).add_const τ).neg
   have h3 := h2.mul h1.exp
   convert h3 using 1
   first | (field_simp; ring) | field_simp
@@ -102,11 +101,9 @@ theorem drift_lengths_difference (D τ v Q : ℝ) (hD : 0 < D) (hτ : 0 < τ)
 
 /-! ## Collection efficiency of a thick base -/
 
-theorem particular_solution (Φ α τ D L : ℝ) (hτ : τ ≠ 0) (hL : L ^ 2 = D * τ)
-    (hden : 1 - α ^ 2 * L ^ 2 ≠ 0) :
-    D * (Φ * α * τ / (1 - α ^ 2 * L ^ 2)) * α ^ 2 - (Φ * α * τ / (1 - α ^ 2 * L ^ 2)) / τ
-      = -(Φ * α) := by
-  rw [hL] at hden ⊢
+theorem particular_solution (Φ α τ L : ℝ) (hτ : τ ≠ 0) (hden : 1 - α ^ 2 * L ^ 2 ≠ 0) :
+    (L ^ 2 / τ) * (Φ * α * τ / (1 - α ^ 2 * L ^ 2)) * α ^ 2
+      - (Φ * α * τ / (1 - α ^ 2 * L ^ 2)) / τ = -(Φ * α) := by
   first | (field_simp; ring) | field_simp
 
 theorem collection_efficiency (Φ α L D : ℝ) (hL : 0 < L) (hD : 0 < D) (hα : 0 < α)
