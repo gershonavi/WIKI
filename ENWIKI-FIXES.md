@@ -4212,3 +4212,7 @@ Status: proposed, not yet edited.
 ## 1037. Polarization (waves)
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1038. Parity (physics)
+- Section "Classical mechanics": the sentence saying that "at the low-energy quantum level, gravitational force is a second order tensor" is unsourced and misleading; in Newtonian gravity the force is a polar vector, and in general relativity the field is described by the metric, a rank-2 tensor that is even under parity. The point the paragraph needs (gravity is parity-even) holds without the claim.
+- Status: proposed, not yet edited.

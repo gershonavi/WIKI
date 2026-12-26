@@ -49220,6 +49220,48 @@ def _l3000():
     plt.tight_layout()
     save('L3000-1-polarization')
 
+
+@fig('L2000-1-parity')
+def _l2000():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    r = np.array([1.0, 2.0]); p = np.array([-1.2, 0.6])
+    for sgn, c, lab in [(1, BLUE, 'original'), (-1, RED, 'inverted (P)')]:
+        a.annotate('', xy=sgn * r, xytext=(0, 0), arrowprops=dict(arrowstyle='->', color=c, lw=2))
+        a.annotate('', xy=sgn * r + sgn * p, xytext=sgn * r, arrowprops=dict(arrowstyle='->', color=c, lw=2, ls='--'))
+        a.text(*(sgn * r * 0.5 + np.array([0.15, 0])), 'r', color=c, fontsize=12)
+        a.text(*(sgn * r + sgn * p * 0.5 + np.array([0.1, 0.15])), 'p', color=c, fontsize=12)
+        a.plot([], [], color=c, lw=2, label=lab)
+    a.plot(0, 0, 'ko')
+    a.text(-0.25, 0.3, 'L = r x p\n(out of page, same for both)', fontsize=9, ha='right')
+    a.scatter([0.35], [-0.55], s=200, facecolors='none', edgecolors=GREEN, lw=2)
+    a.plot([0.35], [-0.55], '.', color=GREEN, ms=8)
+    a.set_xlim(-3, 3); a.set_ylim(-3, 3); a.set_aspect('equal')
+    a.axhline(0, color='gray', lw=0.5); a.axvline(0, color='gray', lw=0.5)
+    a.set_title('Polar vectors flip, the axial vector L does not'); a.legend(fontsize=8, loc='lower right')
+    a.set_xlabel('x'); a.set_ylabel('y')
+    x = np.linspace(-4, 4, 400); g = np.exp(-x ** 2 / 2)
+    H = [np.ones_like(x), 2 * x, 4 * x ** 2 - 2, 8 * x ** 3 - 12 * x]
+    cols = [BLUE, RED, GREEN, 'purple']
+    for n in range(4):
+        psi = H[n] * g / np.sqrt(2 ** n * [1, 1, 2, 6][n] * np.sqrt(np.pi))
+        ax[1].plot(x, psi + 1.6 * n, color=cols[n], lw=2, label='n = %d, parity %+d' % (n, (-1) ** n))
+        ax[1].axhline(1.6 * n, color='gray', lw=0.5)
+    ax[1].axvline(0, color='k', ls=':')
+    ax[1].set_xlabel('x (oscillator units)'); ax[1].set_ylabel('psi_n(x), offset')
+    ax[1].set_title('Harmonic oscillator: psi_n(-x) = (-1)^n psi_n(x)'); ax[1].legend(fontsize=8, loc='upper left')
+    th = np.linspace(0, np.pi, 300); beta = 0.695; Pol = 0.6
+    W = 1 - beta * Pol * np.cos(th); Wm = 1 + beta * Pol * np.cos(th)
+    ax[2].plot(np.degrees(th), W, color=BLUE, lw=2, label='observed (Co-60, A = -1): 1 - P beta cos(theta)')
+    ax[2].plot(np.degrees(th), Wm, color=RED, lw=2, ls='--', label='mirror image: 1 + P beta cos(theta)')
+    ax[2].axhline(1, color=GREEN, lw=2, ls=':', label='parity conserved: isotropic')
+    ax[2].set_ylim(0.3, 1.5)
+    ax[2].set_xlabel('angle between nuclear spin and electron momentum (deg)')
+    ax[2].set_ylabel('relative electron rate')
+    ax[2].set_title('Wu experiment: P = 0.6, T = 0.2 MeV (beta = 0.695)'); ax[2].legend(fontsize=8, loc='lower center')
+    plt.tight_layout()
+    save('L2000-1-parity')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():

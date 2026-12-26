@@ -34,7 +34,7 @@
 
 **שלב 3 — הרמיטיות.** משני השלבים יחד: $`\mathcal C^\dagger = \mathcal C^{-1} = \mathcal C`$. אופרטור הרמיטי מתאים ל[גודל נצפה](https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%93%D7%9C_%D7%A0%D7%A6%D7%A4%D7%94), ולכן ל-$`\mathcal C`$ יש משמעות של גודל פיזיקלי שאפשר למדוד.
 
-**שלב 4 — הערכים העצמיים.** אם $`\mathcal C|\psi\rangle = \eta_C|\psi\rangle`$, אז $`|\psi\rangle = \mathcal C^2|\psi\rangle = \eta_C^2|\psi\rangle`$, ולכן $`\eta_C^2 = 1`$, כלומר $`\eta_C = \pm1`$. זה אותו טיעון בדיוק שנותן ל[זוגיות המרחבית](https://he.wikipedia.org/wiki/%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29) P את הערכים $`\pm1`$.
+**שלב 4 — הערכים העצמיים.** אם $`\mathcal C|\psi\rangle = \eta_C|\psi\rangle`$, אז $`|\psi\rangle = \mathcal C^2|\psi\rangle = \eta_C^2|\psi\rangle`$, ולכן $`\eta_C^2 = 1`$, כלומר $`\eta_C = \pm1`$. זה אותו טיעון בדיוק שנותן ל[זוגיות המרחבית](%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29.md) P את הערכים $`\pm1`$.
 
 ### אילו מצבים הם מצבים עצמיים?
 
@@ -202,7 +202,7 @@
 ## ראו גם
 
 - [צמידות מטען](https://he.wikipedia.org/wiki/%D7%A6%D7%9E%D7%99%D7%93%D7%95%D7%AA_%D7%9E%D7%98%D7%A2%D7%9F)
-- [זוגיות (פיזיקה)](https://he.wikipedia.org/wiki/%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29)
+- [זוגיות (פיזיקה)](%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA%20%28%D7%A4%D7%99%D7%96%D7%99%D7%A7%D7%94%29.md)
 - [זוגיות G](https://he.wikipedia.org/wiki/%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA_G)
 - [סימטריית CP](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%99%D7%AA_CP)
 - [סימטריית CPT](https://he.wikipedia.org/wiki/%D7%A1%D7%99%D7%9E%D7%98%D7%A8%D7%99%D7%99%D7%AA_CPT)
