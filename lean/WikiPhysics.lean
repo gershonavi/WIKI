@@ -1103,3 +1103,4 @@ import WikiPhysics.TemperedGlass
 import WikiPhysics.ReflectionPhysics
 import WikiPhysics.AcousticImpedance
 import WikiPhysics.DensityOfStates
+import WikiPhysics.VirialTheorem
