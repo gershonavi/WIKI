@@ -135,7 +135,7 @@ theorem kl_pipi_within_error_bar : |bL_pred - bL| < 0.045 := by
   have t1 : (3.4104 : ℝ) * 568.7 ≤ eta ^ 2 * bS * (tauL / tauS) :=
     mul_le_mul p1 r1 (by norm_num) (by linarith)
   have t2 : eta ^ 2 * bS * (tauL / tauS) ≤ (3.4847 : ℝ) * 574 :=
-    mul_le_mul p2 r2 (by positivity) (by norm_num)
+    mul_le_mul p2 r2 (by linarith) (by norm_num)
   unfold bL_pred
   rw [abs_sub_lt_iff]
   constructor <;> linarith
