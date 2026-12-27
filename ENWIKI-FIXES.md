@@ -5365,3 +5365,7 @@ Status: proposed, not yet edited.
 ## 1278. Rayleigh wave
 - No errors found.
 - Status: proposed, not yet edited.
+
+## 1279. Goldstone boson
+- No errors found.
+- Status: proposed, not yet edited.

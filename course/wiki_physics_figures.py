@@ -59943,6 +59943,42 @@ def _l5412():
     plt.tight_layout()
     save('L5412-1-rayleigh-wave')
 
+@fig('L1120-1-goldstone')
+def _l1120():
+    f_ = plt.figure(figsize=(16, 5))
+    a = f_.add_subplot(1, 3, 1)
+    g = np.linspace(-1.5, 1.5, 300); X, Y = np.meshgrid(g, g)
+    a.contourf(X, Y, np.minimum((X ** 2 + Y ** 2 - 1) ** 2, 1.6), levels=16, cmap='Blues')
+    t = np.linspace(0, 2 * np.pi, 200)
+    a.plot(np.cos(t), np.sin(t), color=GREEN, lw=3)
+    a.plot([1], [0], 'o', color=RED, ms=10, zorder=5)
+    a.annotate('', (1.45, 0), (1.05, 0), arrowprops=dict(arrowstyle='-|>', color=RED, lw=2.5))
+    a.annotate('', (0.84, 0.62), (1.0, 0.1), arrowprops=dict(arrowstyle='-|>', color='w', lw=2.5, connectionstyle='arc3,rad=0.15'))
+    a.text(0.93, -0.3, 'uphill:\nmassive', color=RED, fontsize=10, va='top')
+    a.text(-0.55, 0.62, 'along the valley:\nmassless', color=GREEN, fontsize=10, va='top')
+    a.text(-0.13, -0.05, 'hill', fontsize=10)
+    a.set_aspect('equal'); a.set_xlabel('phi_1 / v'); a.set_ylabel('phi_2 / v')
+    a.set_title('V = (|phi|^2 - 1)^2 seen from above')
+    b = f_.add_subplot(1, 3, 2)
+    k = np.linspace(0, 1.6, 300)
+    b.plot(k, k, color=GREEN, lw=2.2, label='type A: w = c k (phonon, antiferromagnet)')
+    b.plot(k, -0.5 + np.sqrt(0.25 + k ** 2), color=BLUE, lw=2.2, label='type B: w ~ k^2 (ferromagnet)')
+    b.plot(k, 0.5 + np.sqrt(0.25 + k ** 2), color=BLUE, lw=1.4, ls='--', label='gapped partner of type B')
+    b.plot(k, np.sqrt(0.36 + k ** 2), color=RED, lw=1.6, ls='-.', label='pseudo-Goldstone (tilted potential)')
+    b.set_xlabel('wave number k'); b.set_ylabel('frequency w'); b.set_ylim(0, 2.6); b.legend(fontsize=8, loc='upper left')
+    b.set_title('Gapless modes')
+    c_ = f_.add_subplot(1, 3, 3)
+    S = 272.0 ** 3; F = 92.1 / 1.062
+    m = np.linspace(0, 110, 200)
+    c_.plot(m, m * S / F ** 2 / 1e6, color=BLUE, lw=2, label='leading order: M^2 = (m1 + m2) S / F^2')
+    lo = 267.0 ** 3 / (92.1 / 1.055) ** 2; hi = 277.0 ** 3 / (92.1 / 1.069) ** 2
+    c_.fill_between(m, m * lo / 1e6, m * hi / 1e6, color=BLUE, alpha=0.15)
+    c_.plot([2 * 3.381], [134.977 ** 2 / 1e6], 'o', color=RED, label='neutral pion'); c_.plot([92.2 + 3.381], [0.4956 ** 2], 's', color=GREEN, label='kaon (mean)')
+    c_.set_xlabel('sum of the two quark masses (MeV)'); c_.set_ylabel('meson mass squared (GeV^2)')
+    c_.set_title('Quark masses give the pion its mass'); c_.legend(fontsize=8)
+    plt.tight_layout()
+    save('L1120-1-goldstone')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
