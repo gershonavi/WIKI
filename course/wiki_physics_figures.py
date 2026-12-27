@@ -53936,6 +53936,51 @@ def _l4200():
     plt.tight_layout()
     save('L4200-1-stream-function')
 
+@fig('L3202-1-energy-conservation')
+def _l3202():
+    fig_, ax = plt.subplots(1, 3, figsize=(16, 4.8))
+    a = ax[0]
+    m, g, h = 2.0, 9.81, 5.0
+    tf = np.sqrt(2 * h / g)
+    t = np.linspace(0, tf, 300)
+    x = h - g * t ** 2 / 2; v = -g * t
+    K = 0.5 * m * v ** 2; U = m * g * x
+    a.plot(t, U, color=BLUE, lw=2, label='potential  m g x')
+    a.plot(t, K, color=RED, lw=2, label='kinetic  m v^2 / 2')
+    a.plot(t, K + U, color='k', lw=2.4, label='total = 98.1 J')
+    a.set_xlabel('time (s)'); a.set_ylabel('energy (J)')
+    a.set_title('Free fall: m = 2 kg from h = 5 m'); a.legend(fontsize=8, loc='center left')
+    a.text(tf - 0.02, 5, 'lands at 9.90 m/s', ha='right', fontsize=8)
+    b = ax[1]
+    mm = 0.5; k0 = 200.0; A = 0.1
+    T = np.linspace(0, 3, 30000); dt = T[1] - T[0]
+    def run(kfun, gam=0.0):
+        xx, vv = A, 0.0; E = []
+        for ti in T:
+            E.append(0.5 * mm * vv ** 2 + 0.5 * kfun(ti) * xx ** 2)
+            acc = -kfun(ti) / mm * xx - gam * vv
+            vv += acc * dt; xx += vv * dt
+        return np.array(E)
+    b.plot(T, run(lambda s: k0), color='k', lw=2, label='k constant: E = 1 J conserved')
+    b.plot(T, run(lambda s: k0 * (1 + 0.05 * np.sin(2 * 20 * s))), color=RED, lw=1.6,
+           label='k(t) pumped at twice the frequency: E grows')
+    b.plot(T, run(lambda s: k0, 1.0), color=BLUE, lw=1.6, label='friction: E turns into heat')
+    b.set_xlabel('time (s)'); b.set_ylabel('oscillator energy (J)')
+    b.set_title('Noether: E is conserved only if nothing depends on t'); b.legend(fontsize=8, loc='upper left')
+    b.set_ylim(0, 5)
+    c = ax[2]
+    W = np.linspace(0, 4000, 100)
+    c.plot(W, W / 4186.0, color=BLUE, lw=2, label='Delta T = W / (m_w c),  m_w = 1 kg')
+    n = np.arange(0, 21, 4)
+    Wn = n * 10 * 9.81 * 2
+    c.plot(Wn, Wn / 4186.0, 'o', color=RED, label='n drops of 10 kg through 2 m')
+    c.annotate('20 drops: 3924 J -> 0.94 K', xy=(3924, 0.9374), xytext=(2200, 0.3), fontsize=8,
+               arrowprops=dict(arrowstyle='->'))
+    c.set_xlabel('mechanical work done on the water (J)'); c.set_ylabel('temperature rise (K)')
+    c.set_title("Joule's paddle-wheel experiment"); c.legend(fontsize=8, loc='upper left')
+    plt.tight_layout()
+    save('L3202-1-energy-conservation')
+
 if __name__ == '__main__':
     pref = sys.argv[1] if len(sys.argv) > 1 else ''
     for k, f in FIGS.items():
