@@ -1482,3 +1482,4 @@ import WikiPhysics.TauLepton
 import WikiPhysics.WattUnit
 import WikiPhysics.ConservationLaw
 import WikiPhysics.SingletState
+import WikiPhysics.SnellsLaw
